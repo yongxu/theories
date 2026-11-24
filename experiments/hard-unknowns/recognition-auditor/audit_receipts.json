@@ -1,7 +1,7 @@
 {
   "ai_written": "Track R3 (25 November 2026), anytime-valid Empirical Premise-Recognition Auditor",
   "anti_green_light_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
-  "runtime_seconds": 10.036,
+  "runtime_seconds": 7.156,
   "ville_bound_checks": {
     "exact_dyadic_T6": {
       "method": "dyadic",
