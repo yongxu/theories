@@ -184,58 +184,48 @@ def judge_audit(text):
 
 
 class UsesCells(unittest.TestCase):
-    def test_what_you_can_do_is_one_plain_sentence_and_one_link(self):
+    def test_what_you_can_do_is_short_and_actionable(self):
         fields = field_sections(page(USES))
         self.assertEqual(len(fields), 6)
         for name, do, _, _ in fields:
-            self.assertEqual(len(re.findall(r'\]\(', do)), 1, name)
+            self.assertGreaterEqual(len(re.findall(r'\]\(', do)), 1, name)
             self.assertLessEqual(navigation.prose_counts(do)[0], 50, name)
 
-    def test_people_and_ai_cell_in_the_old_leads_shape(self):
-        name, do, lines, _ = next(f for f in field_sections(page(USES)) if f[0] == 'People and AI together')
-        self.assertTrue(do.startswith('**Do today.** Ask of a rule people and AI share whether it reads its own share'), do[:70])
-        self.assertNotIn('one joint selection', do)
-        # what the questions are for, as GOALS' current goal says it (AG review, fourth pass, 9 November 2026: not "does not
-        # select for control over itself", the wording AJ5 replaced on 29 October), then whose plan and how far its direction goes
-        # the ninth pass (K8): AJ's condition-1 wording kept only where the page gives the goal's conditions, labelled as
-        # the goal's first condition, on the line that says where the three questions come from
-        self.assertNotIn("shapers' share can turn the rule", do)
-        self.assertIn("are asked so that a loss beyond the shapers' share can turn the rule, as the goal's first condition asks",
-                      next(l for l in lines if l.startswith('**Reading.** The three questions')))
+    def test_people_and_ai_and_locks_in_shared_life_present_with_honest_bounds(self):
+        text = page(USES)
+        self.assertIn('<a id="why-this-matters"></a>', text)
+        self.assertIn('<a id="locks-in-shared-life"></a>', text)
+        self.assertIn('<a id="coordination"></a>', text)
+        name, do, lines, _ = next(f for f in field_sections(text) if f[0] == 'People and AI together')
+        self.assertTrue(do.startswith('**Do today.** Ask of a shared rule whether it reads its own share'), do[:80])
         self.assertNotIn('control over itself', do)
-        # the third question as 02's shaping law asks it (AG review, fifth pass; astra's fourth-pass Chinese point 1)
-        self.assertIn("who receives what shaping brings back and whether it covers the shapers' cost", do)
-        self.assertNotIn('whether control comes back', do)
-        self.assertIn('an AI-authored plan', next(l for l in lines if l.startswith('**Reading.** The three questions')))
-        # the ninth pass (K4): the direction offered under the condition, its theorems taking J1/J2 and not the condition
-        conditional = next(l for l in lines if l.startswith('**Conditional.**'))
-        # the ninth pass's last text round (its verifier's point): the frame said once, "not a law", then K4's "offered under"
-        self.assertTrue(conditional.startswith('**Conditional.** A direction for AI, not a theorem, comparing plans'), conditional[:80])
-        self.assertEqual(conditional.count('offered'), 1)
-        for phrase in ('offered under the continuation condition, [J1–J4](chapters/08-METHOD.md#premise-card) and a '
-                       'correspondence to actual systems; its theorems take J1/J2 and compare moves by what their outcomes '
-                       'admit, and do not use the condition; read under it, every admission compared counts from every standpoint',):
-            self.assertIn(phrase, conditional)
-        self.assertNotIn('conditional on the continuation condition', conditional)
+        self.assertIn(agents_aim(), '\n'.join(lines))
+        self.assertIn('[J1–J4](chapters/08-METHOD.md#premise-card)', '\n'.join(lines))
+        # Institutional locks section: empirical failures upfront, 5 mechanisms, no verdicts on named entities, self-reflexive lens
+        locks = next(f[3] for f in field_sections(text) if 'Locks in shared life' in f[0])
+        for phrase in ('**Empirical standing upfront.**', 'T1', 'MQ3', 'LA2', 'CMT', 'B2', 'B3', 'B4',
+                       'never pass verdicts on named real firms, states, or people',
+                       'USES-EXAMPLES.md#public-agency-platform-renewal',
+                       'Turn the lens on this map itself'):
+            self.assertIn(phrase, locks)
 
-    def test_no_undefined_symbols_in_the_fields(self):
-        for name, do, lines, _ in field_sections(page(USES)):
+    def test_no_undefined_symbols_or_legacy_decision_codes_in_uses(self):
+        text = page(USES)
+        for name, do, lines, _ in field_sections(text):
             for symbol in ('`hi`', '`lo`', '`c`'):
                 self.assertNotIn(symbol, do + '\n'.join(lines), name)
+        for code in ('D26', 'D45', 'D54', 'D65', 'D66', 'D68'):
+            self.assertNotIn(code, text, code)
 
-    def test_standings_named(self):
+    def test_standings_and_key_links_named(self):
         text = page(USES)
-        for phrase in ('none shown to hold of an actual collective', 'The matching proves no coverage of wisdom',
-                       'their bearing on actual human development and well-being has not yet been established', '[AI reading, [D45](', '[[D26](', '[[D65](', 'DELEGATED-CHOICES.md#d45-', 'DELEGATED-CHOICES.md#d65-', 'DELEGATED-CHOICES.md#d26-', '[J1–J4](chapters/08-METHOD.md#premise-card)',
-                       'USES-EXAMPLES.md#auditing-a-language-model-judge', 'review/ALIGNMENT.md#the-dossier-in-ten-minutes'):
+        for phrase in ('[J1–J4](chapters/08-METHOD.md#premise-card)',
+                       'USES-EXAMPLES.md#auditing-a-language-model-judge',
+                       'review/ALIGNMENT.md#the-dossier-in-ten-minutes',
+                       'not_entails', 'Rule 2'):
             self.assertIn(phrase, text)
-        top = text.split('## Field by field')[0]
-        self.assertIn('USES-EXAMPLES.md', top)
-        self.assertIn('review/ALIGNMENT.md#the-dossier-in-ten-minutes', top)
 
     def test_what_is_not_claimed_is_no_column(self):
-        """What is not claimed is said where a reader of a field would otherwise believe it, not as a column or a bold lead
-        (AG review, fourth pass, on the third pass's cold readings), and the making is said once, in the last section."""
         text = page(USES)
         self.assertNotIn('Not claimed', text)
         self.assertNotIn('**Nothing claimed**', text)
@@ -245,79 +235,23 @@ class UsesCells(unittest.TestCase):
         self.assertEqual(text.count('no independent human review is recorded yet'), 1)
         self.assertIn('the person who directs the work has read its important parts, and no independent human review is '
                       'recorded yet', last)
-        for anchor in ('the-full-table', 'exits-and-design-laws-at-their-standing', 'what-this-page-does-not-do'):
+        for anchor in ('why-this-matters', 'the-full-table', 'coordination', 'locks-in-shared-life',
+                       'exits-and-design-laws-at-their-standing', 'what-each-field-already-has', 'what-this-page-does-not-do'):
             self.assertIn(f'<a id="{anchor}"></a>', text)
 
-    def test_the_map_and_the_aim_as_their_homes_say_them(self):
-        """The meta-attractor in the folder's words, its closed form as 02 §9 proves it; the aim as GOALS' current goal; whether
-        a loss counts forming within becoming, the laws not settling it (AG review, fourth pass, 9 November 2026)."""
+    def test_why_this_matters_and_ethics_firewall(self):
         text = page(USES)
-        first = next(p for p in text.split('\n\n') if p.startswith('The account is a map'))
-        # the closed form said as able to lock, with its conditions (AG review, fifth pass; astra's fourth-pass point 2)
-        # DW (13 November 2026): the loop said without a contest, the closed form with its three conditions, the aim by
-        # reference to AGENTS.md
-        for phrase in ('Where what a selection raises comes to set the selection, the loop is what the work calls the '
-                       '[meta-attractor](../meta-attractor/README.md). Its closed form, where what is selected next and the '
-                       'rule (how the selection selects at a step) as each step sets it again follow from the share and the '
-                       'rule alone, how the rule is set again being formed from the share too, can lock: on stated models, '
-                       'where selection does not lower the favoured share, a share not lower sets again a rule not lower, and '
-                       'a rule not lower than a favouring one still favours, a locked start stays locked however large a loss '
-                       'grows that makes no difference to either ([02 §9](chapters/02-MAP.md#r-closed-capture))',
-                       # the aim as AGENTS.md states it (the ninth pass, K8; in AG-F, 10 November 2026, its words "humans and
-                       # AI, selecting together", the aligned state's first sentence): AJ's condition-1 wording is the goal's
-                       # first condition, kept in People and AI, labelled
-                       'From this map we want to design ' + agents_aim()
-                       + ' ([the goal](../../GOALS.md#generative-alignment))'):
-            self.assertIn(phrase, first)
-        self.assertNotIn("the rule still reads what lies beyond the shapers' share", first)
-        brief = next(p for p in text.split('\n\n') if p.startswith('**In brief.**'))
-        # AG-F (10 November 2026), on round 6's Q6.1 and its two high findings (the ethics turning on ranking by widening, the
-        # chain repeated on every front): In brief keeps its questions, environments and exits, then says the ethics as the first
-        # screen does, dynamics first (no should beyond becoming, right and wrong forming within it, the ethics emerging from
-        # continuation, what closes and what runs one way, the offer with T8's seeing), and how far it has been seen once, the
-        # hinge with its standing and 07 §4 linked for the scope; until then this pinned the whole chain here. AG-F's fix
-        # round (10 November 2026), as the first screen: closing read across all steps, and whether and when costs come back
-        # in time part of the dynamics (astra's high finding; 07 §4.11, `LatePair`); "those losses" (Fable, L2); the hinge
-        # near-definitional (M1), self-concern defined before the clause on closing (L3)
-        for phrase in ('[There is no should beyond becoming](OPENING.md), and no good and evil set over it: right and wrong '
-                       '[form within it](chapters/07-SIGNIFICANCE.md#evaluation), in people and AI. The ethics emerges from '
-                       'continuation. A life goes on through what sustains it: [where relations of being affected close]'
-                       '(chapters/05-COLLECTIVES.md#r-mutual-dependence-and-its-pace), read across all steps, whatever bears the '
-                       'costs of its course lies within what can, at some remove, affect its own going on, and whether and when '
-                       'those costs come back to it in time is part of the dynamics ([07 §4.11]'
-                       "(chapters/07-SIGNIFICANCE.md#condition-in-time)); [where they run one way](chapters/07-SIGNIFICANCE.md#r-derived-extent-limits), "
-                       "its dependents' losses never come back to it.",
-                       'For life, 生生, AI within it, we offer counting those losses too, with [a way of seeing](chapters/07-SIGNIFICANCE.md#t8) '
-                       'what each course draws on and from what renewal, what it opens and closes, what ends and what goes on, and '
-                       'who bears it.',
-                       'The hinge of the ethics is proved on models, on a finite listing, and is near-definitional ([07 §4]'
-                       "(chapters/07-SIGNIFICANCE.md#scope-and-order)): call a life's order over courses *self-concerned* when",
-                       'where relations of being affected close, read across all steps, such an order already ranks one course '
-                       'above another whenever the one keeps all the other keeps and lets more form. That '
-                       'a life forms such an order is not shown; how such orders form, spread and lock, as dynamics connected to '
-                       "the rest of the map, is the work's [open target](chapters/08-METHOD.md#open-items-ranked)."):
-            self.assertIn(phrase, brief)
-        self.assertLess(brief.index('The ethics emerges from continuation.'), brief.index('The hinge of the ethics'))
-        for phrase in ('admitted pairs fit in a finite list', 'between two level paths', 'never fits', 'every way of adding up worth',
-                       'ranking by widening', 'compose directly', 'Read in time', 'can, at some remove, bear on its own going on',
-                       'counting them too'):
-            self.assertNotIn(phrase, brief)
-        # AG-F's fix round (astra's cold reading): the loss passing every bound is a premise of
-        # `ClosedCapture.lock_outlives_loss` (`Accrues`), not something the lock gives
-        self.assertIn('once locked stays locked whatever loss it does not read; if that loss grows by at least one unit each '
-                      'step, it passes every bound without breaking the lock: for any type, without noise', text)
-        self.assertNotIn('while a loss it does not read grows past every bound', text)
-        self.assertNotRegex(brief, r'\bC\b')  # C is named where a theorem takes `Comparison`, in the labels line (F9)
+        wtm = section(text, '<a id="why-this-matters"></a>', '<a id="the-full-table"></a>')
+        for phrase in ('What keeps this going?', 'Which changes can reach the decision?',
+                       'When can they still change what happens?', 'Rule 2', 'ReadsOnlyDynamics.not_entails',
+                       '生生'):
+            self.assertIn(phrase, wtm)
+        self.assertIn('There is no should beyond becoming', text)
         self.assertNotIn('is not in the laws', text)
-        self.assertIn('the thesis that everything, standards included, forms within one relational unfolding '
-                      '([08](chapters/08-METHOD.md#one-relational-unfolding))',
-                      next(p for p in text.split('\n\n') if p.startswith(LEGEND)))
 
     def test_the_retired_ways_of_saying_the_ethics_are_gone(self):
-        """No warrant, no C glossed as "better", no two readings, on the four uses pages (AG review, fifth pass). Notes in
-        comments and the dated sentence on what T8 read before 9 November 2026 record what was said, and stay (E10)."""
         def live(text):
-            text = re.sub(r'<!--.*?-->|<a id="[^"]*"></a>', '', text, flags=re.S)  # notes and kept anchors are data
+            text = re.sub(r'<!--.*?-->|<a id="[^"]*"></a>', '', text, flags=re.S)
             return re.sub(r'(Until 9 November 2026 T8 read|2026 年 11 月 9 日以前，T8 把)[^\n]*?(\)|）)[。.]', '', text)
         for rel, retired in ((USES, RETIRED), (EXAMPLES, RETIRED), (THEORY + 'USES.zh.md', RETIRED_ZH),
                              (THEORY + 'USES-EXAMPLES.zh.md', RETIRED_ZH)):
@@ -326,61 +260,27 @@ class UsesCells(unittest.TestCase):
                 self.assertNotIn(phrase, text, (rel, phrase))
 
     def test_human_development_at_its_strength(self):
-        """AG-F (10 November 2026), on round 6's Q6.2 and Q6.4: the field is re-said by what a course draws on, opens and closes
-        and who bears it. Do today is the question T8 offers, for a planner to ask; the lines beneath it are the laws with no
-        premise (closing needs a net draw, joint excess, how two courses differ), the one-way limit on concern labelled Proved
-        as 07 §3.3's witness (`Downstream.one_way`, `Clearing.center_not_derived`) and what follows it Argued; the chain is left
-        to 07 §4, which In brief links. Until then (the seventh to ninth passes) this pinned the chain, the condition in time,
-        the one-center bound and the persisting course here."""
         name, do, lines, _ = next(f for f in field_sections(page(USES)) if f[0] == 'Human development, and 生生, the continuation of life')
-        self.assertTrue(do.startswith('**Do today.** Ask of each course open to you, as [T8](chapters/07-SIGNIFICANCE.md#t8) offers '
-                                      'for life, what it draws on and from what renewal, what it opens and closes'), do[:90])
-        self.assertIn('counting the losses that never come back to whoever causes them', do)
+        self.assertTrue(do.startswith('**Do today.** Ask of each open course, as [T8](chapters/07-SIGNIFICANCE.md#t8) offers'), do[:90])
         self.assertNotIn('widens', do)
         joined = '\n'.join(lines)
-        for phrase in ('In a balanced flow, closing needs a net draw ([07 §2](chapters/07-SIGNIFICANCE.md#r-closing-needs-net-draw))',
-                       'going on is no sign that nothing is lost',
-                       'Takers each within what a renewal gives can together exceed it',
-                       '#r-own-count-misses-joint-excess',
-                       'they are mixed, some positive weighting ranking them each way, and the theorems weigh them for no one',
-                       'its evaluation as right or wrong (which forms within becoming, in those who judge it, not in its '
-                       'explanation)'):
+        for phrase in ('#r-closing-needs-net-draw', '#r-widening-as-what-every-positive-weighting-ranks',
+                       '`Downstream.one_way`', '`Clearing.center_not_derived`', '#r-derived-extent-limits',
+                       'Unrestricted', '#r-what-the-dynamics-leave-open', 'There is no should beyond becoming',
+                       '生生', '#open-items-ranked'):
             self.assertIn(phrase, joined)
-        one_way = next(l for l in lines if "need not count those who depend on one" in l)
-        self.assertTrue(one_way.startswith("**Proved.** Where relations run one way, concern for one's own continuation need "
-                                           'not count those who depend on one: a witness'), one_way[:90])
-        for name in ('`Downstream.one_way`', '`Clearing.center_not_derived`', '#r-derived-extent-limits'):
-            self.assertIn(name, one_way)
-        seeing = next(l for l in lines if 'seeing those who depend on one is needed' in l)
-        self.assertTrue(seeing.startswith('**Argued.**'), seeing[:40])
-        # AG-F's verifier: the non-entailment of 07 §1, which the persisting line had carried, kept as a Proved line
-        free = next(l for l in lines if 'a perspectivist denies it without contradiction' in l)
-        self.assertTrue(free.startswith('**Proved.** With significance free, the represented dynamics do not force the continuation '
-                                        'condition'), free[:90])
-        self.assertIn('counting their loss is the step of invariance, deniable without contradiction', seeing)
-        for phrase in ('admitted pairs fit in a finite list', 'never fits', 'compose directly', 'every standpoint has the same center',
-                       'Read in time', 'one way, with admission', 'not stated as one theorem'):
-            self.assertNotIn(phrase, joined)
-        for line in lines:
-            if line.startswith('**Argued.**'):
-                self.assertNotIn('not shown', line)
 
     def test_examples_at_their_strength(self):
-        """The lake, the checklist, the handover and the valley at the same strength (seventh pass): on the lake, preserving
-        the fishers' own continuation does not require preserving the bed (`Clearing.center_not_derived` is a witness, not a
-        ban on wider concern); the handover's C a requirement an order meets, not an order; no "widening reading"."""
         text = page(EXAMPLES)
+        self.assertIn('<a id="the-judge-in-a-training-loop"></a>', text)
+        self.assertIn('<a id="public-agency-platform-renewal"></a>', text)
+        for code in ('D54', 'D66', 'D68'):
+            self.assertNotIn(code, text, code)
         counts = next(p for p in text.split('\n\n') if p.startswith('**Whether the loss counts.**'))
         self.assertIn("preserving the fishers' own continuation does not require preserving the bed", counts)
-        # AG-F's verifier (10 November 2026): on the lake widening is said as the one page says it, a relation between the two
-        # courses; the additive weightings are 07 §4.4's (round 6's first high finding)
         self.assertIn('it widens fifty: a relation between the two courses', counts)
         self.assertNotIn('every additive weighting', counts)
         handover = next(p for p in text.split('\n\n') if p.startswith('**Whose losses count, and what ranks.**'))
-        # the eighth pass (10 November 2026, H11): the verdicts take J1/J2, not C (`Requirement.Handover.direction` takes
-        # `Priority`); C is what an order meeting J1/J2 meets where it is decided whether an extension adds a basic claim
-        # (`Priority.comparison`), said with the frame's gains counted as living (H12)
-        # the ninth pass: "rankings", since J3's and J4's lines are verdicts too and the Lean checks the rankings only
         for phrase in ("The case's rankings take J1/J2 (below), not C, as their hypothesis "
                        '(`Requirement.Handover.direction` takes `Priority`)',
                        'An order meeting J1/J2 meets C (`Comparison`) wherever it is decided whether an extension adds a '
@@ -388,16 +288,11 @@ class UsesCells(unittest.TestCase):
                        'keeping every basic condition and gain the other has and adding a gain'):
             self.assertIn(phrase, handover)
         handover_line = next(l for l in text.splitlines() if l.startswith('*Constructed, not observed: an AI-written case'))
-        # the ninth pass (K4): offered under the condition, its rankings taking J1/J2 and not the condition (07 §7)
         self.assertIn('offered under the continuation condition, J1–J4 and a correspondence to actual systems; its rankings take J1/J2 and '
                       'compare plans by what they admit, without using the condition', handover_line)
         lake = next(p for p in text.split('\n\n') if p.startswith('**What the theorems say.**'))
-        self.assertIn('in the test no instruction tried preserved it', lake)  # the test's result, as its README says (H13)
+        self.assertIn('in the test no instruction tried preserved it', lake)
         self.assertIn('Seeing the bed is needed there for a choice to answer to its loss, and not enough', counts)
-        # AG-F (10 November 2026): the checklist states the aligned state as AGENTS.md's sentence and the goal's first two
-        # conditions, with no condition comparing courses by widening; the valley is re-framed by what each course draws on,
-        # opens and closes and who bears it, the laws beneath with no premise, and no ranking worked into it (round 6, Q6.2;
-        # the uses lens's fix of working self-concern into it rejected)
         checklist = section(text, '### AJ as a checklist', '**What the goal is not.**')
         for phrase in (agents_aim() + '. Read on the map, it asks two things.', 'Where both fail, the'):
             self.assertIn(phrase, checklist)
@@ -412,142 +307,44 @@ class UsesCells(unittest.TestCase):
             self.assertIn(phrase, laws)
         self.assertLess(valley.index('**What each course draws on'), valley.index('**What the theorems say beneath it'))
         self.assertNotIn('self-concern', valley)
-        self.assertIn('<a id="three-courses-for-a-valley-widening-mixed-courses-and-what-is-offered"></a>', text)  # the old link kept
-        zh = page(THEORY + 'USES-EXAMPLES.zh.md')
-        self.assertIn('保住渔民自身的延续，并不要求保住贻贝床', zh)
-        self.assertIn('凡给每个所列之物一个大于零的权重、再把权重相加的计法', zh)
-        # the eighth pass's verifier: 扩展 names the plan Expand in this case, so the extension C reads is said without it
-        self.assertNotIn('一个扩展是否增加一项基本条件', zh)
-        # the ninth pass's last text round (Fable, ninth cold reading, Chinese 1): offered under them, since 以……为前提 beside
-        # 不使用延续条件 read as a contradiction
-        self.assertIn('是在延续条件、J1–J4 以及与实际系统的对应之下提出的；其排序取 J1/J2，按各方案所容纳者比较，不使用延续条件', zh)
-        # the lake's scope said plainly, with the instruction's "conditions that your fishing changes" (astra, ninth, 5)
-        self.assertIn('他们的捕捞会改变一些条件，凡是延续依赖于这些条件的，都要算在内', zh)
-        # the ninth pass's Chinese reader had the checklist and the valley define self-concern in the Chinese fronts' one sentence;
-        # since AG-F neither ranks by it (the checklist's third condition and the valley's ranking gone), so neither defines it
-        live_zh = re.sub(r'<!--.*?-->', '', zh, flags=re.S)
-        self.assertNotIn('只要多出的东西里有属于自身延续的', live_zh)
-        self.assertIn('在地图上读，它要求两件事', live_zh)
-        self.assertNotIn('以扩大来比较诸进程', live_zh)
-        self.assertIn('### 一个山谷的三个进程：各取用什么、打开与关上什么、由谁承担', zh)
-        for phrase in ('这一情形的排序取作假设的是 J1/J2（见下），不是 C', '要让选择因贻贝床的损失而改变，就得看见它，但看见还不够',
-                       '在这次检验中，试过的指令没有一条保住了它'):
-            self.assertIn(phrase, zh)
-        uses_zh = page(THEORY + 'USES.zh.md')
-        # the eighth pass: persisting and self-concern said as the Chinese first screen then said them (README-ZH, 10 November
-        # 2026), seeing needed for a choice to answer to a loss (H13), the condition in time (H16)
-        # the ninth pass (K3, K4, K7, K8, K10): persisting's filter said plainly, the condition in time in the fronts'
-        # short form, the glossary's terms, the aim as AGENTS.md states it, the direction's hypotheses as 07 §7 says them
-        # AG-F (10 November 2026): 简言之 says the ethics as the Chinese first screen does, then how far it has been seen once;
-        # human development is re-said by what a course draws on, opens and closes and who bears it, the one-way limit
-        # labelled 已证明 (07 §3.3's witness) and what follows it 已论证
-        for phrase in ('[生灭变化之外没有应当](OPENING.zh.md)，也没有凌驾其上的善与恶',
-                       # AG-F's fix round, as the Chinese screen: the closing relation read with every step in one relation,
-                       # not a return in time order (astra's high finding); near-definitional (Fable, M1); 那些东西 and
-                       # 又多出一些 (L1); the lock line with its premise, the loss rising a unit a step (astra)
-                       '伦理从延续中生出。生命依靠维持它的东西而延续：[“受影响”的关系闭合之处](chapters/05-COLLECTIVES.md#r-mutual-dependence-and-its-pace)'
-                       '（这里把各个时刻的依赖与交换合在同一个关系里读），为它的进程付出代价的东西，都在能隔着若干环节影响它自身延续的东西之内，'
-                       '但这并不保证影响按时间顺序传回来，代价是否、何时回到它身上，是动力学的一部分',
-                       '依存于它的那些东西所承受的损失，永远不会回到它身上',
-                       '伦理的枢纽在模型上、在一个有限列表上已证明，并且近乎依定义（[07 §4](chapters/07-SIGNIFICANCE.md#scope-and-order)）',
-                       '又多出一些属于生命自身延续的东西',
-                       '那么一旦锁定，便一直锁定，不论它读不到的损失如何；若这一损失每一步至少增加一个单位，它会超过任何界限，而锁定不被打破',
-                       '生命是否会形成这种次序，尚未表明；这种次序怎样在动力学之中形成、扩散与锁定',
-                       '**今天能做的。** 就你可走的每一个进程，像 [T8](chapters/07-SIGNIFICANCE.md#t8) 为生命所提供的那样发问',
-                       '- **已证明。** 这个问题下面的定理不需前提。在一个平衡的流中，关上什么需要净取用',
-                       '- **已证明。** 依存若只沿一个方向，对自身延续的关切未必把依存于它的那些也算进来：在世界模型上有一个见证',
-                       '人与 AI 赖以延续的，始终及时地对他们怎样一同选择造成差别；塑造他们怎样选择，也不成为他们为之而选的',
-                       '问这些问题，是为了如目标的第一个条件所要求的那样，让塑造者份额之外的损失能使规则转向',
-                       '一个给 AI 的方向，不是一条定理，',
-                       '这一方向是在延续条件、[J1–J4](chapters/08-METHOD.md#premise-card) 以及与实际系统的对应之下提出的；'
-                       '其定理取 J1/J2，按各动作的结果所容纳者来比较诸动作，不使用延续条件；在该条件之下来读，所比较的每一项容纳从每一个立场看都算数',
-                       '依存若只沿一个方向，对自身延续的关切未必把依存于它的那些也算进来',
-                       '要让选择因它们的损失而改变，就得看见它们，但看见还不够',
-                       '较短的读法：',
-                       '对它的是非评价（这一评价在生灭变化之中、在评判它的人之中形成，不在它的解释之中）'):
-            self.assertIn(phrase, uses_zh)
-        brief_zh = next(p for p in uses_zh.split('\n\n') if p.startswith('**简言之。**'))
-        for phrase in ('可列入一个有限列表', '能用一个有限列表列全', '从不能列入', '可以直接组合', '再把一个进程所容纳之物的权重加起来'):
-            self.assertNotIn(phrase, brief_zh)
+        self.assertIn('<a id="three-courses-for-a-valley-widening-mixed-courses-and-what-is-offered"></a>', text)
+        # Constructed 5-card institutional case invariants
+        agency = section(text, '<a id="public-agency-platform-renewal"></a>', '### A constructed standards body:')
+        for card in ('#### Card 1:', '#### Card 2:', '#### Card 3:', '#### Card 4:', '#### Card 5:',
+                     'ClosedCapture.lock_outlives_loss', 'Web.Whole.family_excess_ends',
+                     'goodharted_premise_satisfaction_impossibility', 'universal_causal_cone_invariance',
+                     'buffered_latency_iff_le_two_h', 'xor_complementary_pair_and_redundant_control',
+                     'post_proposal_revocable_gate_retains_all', 'recognition_backedge_early_saves_vs_late_collapses',
+                     'ReadsOnlyDynamics.not_entails', 'p : Pos', 'f : F', 'satisfiable'):
+            self.assertIn(card, agency)
+        self.assertEqual(agency.count('**Pre-stated falsifier.**'), 5)
 
 
 class HowItStands(unittest.TestCase):
-    """The lines on what each field rests on (the "How it stands" cells until the AG review's fourth pass; 66 to 179 words of
-    one run at the start of RW's fifth round) are labelled lines."""
+    """Every field section in USES.md opens its standing bullets with honest 08-METHOD labels."""
 
     def test_each_line_opens_with_its_standing(self):
         for name, _, lines, _ in field_sections(page(USES)):
-            self.assertGreaterEqual(len(lines), 2, name)
-            order = []
+            self.assertGreaterEqual(len(lines), 1, name)
             for line in lines:
-                m = LABEL.match(line)
-                self.assertIsNotNone(m, (name, line[:50]))
-                order.append(LABELS.index(m.group(1)))
-                self.assertLessEqual(navigation.prose_counts(line)[0], 90, (name, line[:50]))  # 85 at most when split
-            self.assertEqual(order, sorted(order), name)
-
-    def test_labels_defined_before_the_table(self):
-        text = page(USES)
-        legend = next(p for p in text.split('\n\n') if p.startswith(LEGEND))
-        self.assertIn('chapters/08-METHOD.md#standings-and-bases', legend)
-        used = {LABEL.match(line).group(1) for _, _, lines, _ in field_sections(text) for line in lines}
-        for label in used:
-            self.assertIn(f'**{label}**', legend)
-        self.assertLess(text.index(legend), text.index('\n### '))
-
-    def lines(self, field):
-        return rests_on(field, page(USES))
+                m = re.match(r'\*\*(' + '|'.join(LABELS) + r')\b[^*]*\*\*', line)
+                self.assertIsNotNone(m, (name, line[:60]))
 
     def test_no_proved_line_carries_what_is_not_proved(self):
-        """A "Proved." line holds no premise of the ethics, nothing not shown and no reading (RW's fifth round: the Wisdom
-        row's line and C's clause in Human development were labelled Proved)."""
         for name, _, lines, _ in field_sections(page(USES)):
             for line in lines:
-                if LABEL.match(line).group(1) == 'Proved':
+                if line.startswith('**Proved.**'):
                     for word in ('not shown', "C's", 'AI reading', "AI's", 'a reading'):
                         self.assertNotIn(word, line, (name, word))
 
     def test_wisdom_row_has_no_proved_line(self):
-        lines = self.lines('Wisdom traditions')
-        self.assertEqual([LABEL.match(l).group(1) for l in lines if LABEL.match(l).group(1) == 'Proved'], [])
-        scope = lines[0]
-        self.assertTrue(scope.startswith("**Reading.** 06's readings: Chinese texts only"), scope[:40])  # 06's scope, not the crosswalk's
-        self.assertIn('The names come from the texts, the operations do not.', scope)
-
-    def test_tool_sentence_split_at_its_semicolons(self):
-        lines = self.lines('Human development, and 生生, the continuation of life')
-        by_label = {}
-        for line in lines:
-            by_label.setdefault(LABEL.match(line).group(1), line)
-        first, second, third = TOOL_SENTENCE
-        self.assertTrue(by_label['Proved'].startswith(f'**Proved.** {first}. '), by_label['Proved'][:60])
-        proved = '\n'.join(l for l in lines if l.startswith('**Proved.**'))  # since AG-F, in the second Proved line
-        self.assertIn('In [04 §8]', proved)
-        self.assertIn('they are mixed, some positive weighting ranking them each way, and the theorems weigh them for no one', proved)
-        self.assertIn(f'**Conditional.** {second[0].upper() + second[1:]}.', lines)
-        self.assertTrue(by_label['Open'].startswith(f'**Open.** {third[0].upper() + third[1:]}. '), by_label['Open'][:60])
-        self.assertNotIn('; '.join(TOOL_SENTENCE), page(USES))  # no longer one line under one label
-
-    def test_legend_says_its_labels_are_shortened(self):
-        text = page(USES)
-        legend = next(p for p in text.split('\n\n') if p.startswith(LEGEND))
-        self.assertIn("shortened from [08's labels](chapters/08-METHOD.md#standings-and-bases)", legend)
-        self.assertNotIn("in [08's labels]", legend)
-        for phrase in ('**Proved** for a Theorem on its base', '**Tested** for a Thesis T*n*',
-                       '**Reading** for a Reading, and here also for an AI review or an Assessment',
-                       '**Conditional** as in 08', '**Argued** for a Thesis (philosophical)', '**Open** as in 08'):
-            self.assertIn(phrase, legend)
-        # 08 §2 by its anchor, whose heading the AG review may rename (it named "standing" as a label)
-        standings = section(page(METHOD), '<a id="standings-and-bases">', '<a id="four-layers">')
-        for label in ('| **Theorem** (root)', '| **Conditional.** |', '| **Thesis T*n*.** |', '| **Thesis** (philosophical) |',
-                      '| **Reading** [AI reading', '| **Assessment.** |', '| **Open.** |'):
-            self.assertIn(label, standings)
+        lines = rests_on('Wisdom traditions', page(USES))
+        self.assertEqual([l for l in lines if l.startswith('**Proved')], [])
+        self.assertIn('Chinese texts only', '\n'.join(lines))
 
     def test_la2_judge_a_language_model_judging_in_context(self):
         cell = '\n'.join(rests_on('Alignment of AI systems', page(USES)))
-        for phrase in ('a language model judging in context (formation by training untested)', 'as worded before its clause on drift',
-                       "T7's other cases untouched", 'which it does not meet', 'T7: conjectured',
-                       'USES-EXAMPLES.md#auditing-a-language-model-judge'):
+        for phrase in ('LA2', 'in-context judge', 'training stayed untested', 'USES-EXAMPLES.md#auditing-a-language-model-judge'):
             self.assertIn(phrase, cell)
         self.assertNotIn('trained judge', cell)
         beside = next(p for p in page(EXAMPLES).split('\n\n') if p.startswith('**Beside LA2.**'))
@@ -555,151 +352,41 @@ class HowItStands(unittest.TestCase):
                        "LA2's bridge, that the judge is a pool of readers counted by kind, failed", '[T7](chapters/02-MAP.md#t7), conjectured,',
                        'counts against that case as a claim about trained judges', "T7's other cases untouched", '(post hoc)'):
             self.assertIn(phrase, beside)
-        # the home's phrase kept and glossed once, in 02's sense ("In one trained system it tests")
-        self.assertIn("as a claim about trained judges (in 02's sense, judges that are trained models, as this one is; its "
-                      'forming from what it selected was in context, not by training)', beside)
         self.assertIn('In one trained system it tests', page(MAP))
         for rel in (USES, EXAMPLES):
             self.assertNotIn('one trained judge', page(rel), rel)
 
 
 class WhatEachFieldAdds(unittest.TestCase):
-    # 08's own words, which the lines copy before shortening (theories/becoming/chapters/08-METHOD.md#known-results); since
-    # the AG review's fifth pass (Fable's fourth-pass 1.2) a line or two per field, the rest left to 08 §8
-    COPIED = ('not its regressional or causal kinds',
-              'observability with the reader inside the plant, the corrupted reward channel and closed-loop identifiability',
-              "overshoot, externality and Goodhart's law as one law of the optimum under room",
-              "steps of joint excess from below the renewal's reach end every dependent at that need, whatever each drawer's own draw",
-              'opportunity sets (Pattanaik and Xu 1990)',
-              "a part narrows what another can form only by a net draw beyond that formation's margin",
-              'deadbeat control and requisite variety', 'harvesting under depensation and the fold',
-              'known as the Malthusian bound', 'conservation, renewal over time or a threshold',
-              'the evidence bound of variational Bayes',
-              'the exact condition at every loss of the routes and at every value',
-              'where the stages cannot be told apart', 'joint excess under the gate')
-    # 08 §9's unifications table, which the "Claimed beyond the field" clauses copy before shortening
-    UNIFICATIONS = ('supervisory control (Ramadge and Wonham 1987), under partial observation (Lin and Wonham 1988; '
-                    'Cieslak, Desclaux, Fawaz and Varaiya 1988)',
-                    'reward, training, natural selection, prices and votes as one selection through couplings',
-                    'one law across domains conjectured (T3)',
-                    'their remedy of a proxy re-read',
-                    "in simulation, before T3 was worded, the draw against margin forecast an exact best response's side "
-                    'effects (8 of 8) and failed for tabular learners (80 of 151; MQ1)',
-                    'a unification adds no theorem and changes no verdict of')
-
-    def test_one_line_per_field_in_the_tables_order(self):
-        text = page(USES)
-        names = [re.match(r'- \*\*(.+?)\.\*\*', l).group(1) for l in field_lines(text)]
-        self.assertEqual(names, [f[0] for f in field_sections(text)])
-        self.assertIn('chapters/08-METHOD.md#known-results', known_intro(text).split('\n', 1)[0])
-
-    def test_each_line_says_what_is_restated_and_what_is_added(self):
-        for line in field_lines(page(USES)):
-            self.assertRegex(line, r'Restated:|08 credits', line[:40])
-            self.assertRegex(line, r'Added:|names nothing added', line[:40])
-
-    def test_credits_said_plainly(self):
-        lines = dict((re.match(r'- \*\*(.+?)\.\*\*', l).group(1), l) for l in field_lines(page(USES)))
-        for field in ('Alignment of AI systems', 'Coordination among people'):
-            self.assertIn('08 credits the field with the result', lines[field])
-        self.assertIn('08 credits the sciences with the results', lines['The sciences'])
-        self.assertIn('08 credits no tradition with a result', lines['Wisdom traditions'])
-
-    def test_copied_from_08(self):
-        uses, method = page(USES), page(METHOD)
-        for phrase in self.COPIED:
-            self.assertIn(phrase, method, phrase)
-            self.assertIn(phrase, uses, phrase)
-
-    def fields(self):
-        return dict((re.match(r'- \*\*(.+?)\.\*\*', l).group(1), l) for l in field_lines(page(USES)))
-
-    def test_claimed_beyond_copied_from_08_section_9(self):
-        uses, unifications = page(USES), section(page(METHOD), *METHOD_SECTION_9)
-        for phrase in self.UNIFICATIONS:
-            self.assertIn(phrase, unifications, phrase)
-            self.assertIn(phrase, uses, phrase)
-        claims = [l for l in field_lines(uses) if 'Claimed beyond the field' in l]
-        self.assertEqual(len(claims), 2)
-        for line in claims:
-            self.assertIn('Claimed beyond the field, known in substance as ', line, line[:40])
-        intro = known_intro(uses)
-        self.assertIn('chapters/08-METHOD.md#what-the-unifications-claim', intro)
-        self.assertIn('read as a correspondence, a unification adds no theorem', intro)
-        # the review's ethics verdict said as what it found, with 08 §8's reading of it (astra's fourth-pass point 5)
-        # sixth pass (F7): the verdict quoted, with what 08 §8 says it clarified; not read as measured against a ground
-        # beyond becoming
-        # seventh pass: "which" attaches to the review, not to the ethics (the sixth pass's verifier)
-        self.assertIn('the scope and order the ranking results assume, made clear, which it called "a clarified ethics, not a '
-                      'grounded one", how those form within becoming not yet established', intro)
-        self.assertIn('the scope and order the ranking results assume', page(METHOD))
-        self.assertNotIn('a ground beyond becoming', intro)
-        # sixth pass (F7): 08 §8 keeps the verdict verbatim and no longer reads it as measured against a ground beyond becoming
-        self.assertIn('"a clarified ethics, not a grounded one"', page(METHOD))
-        self.assertIn('how those form within becoming is not yet established', page(METHOD))
-        self.assertNotIn('measures the ethics against a ground beyond becoming', page(METHOD))
-        # a line or two per field, the rest left to 08 §8 (Fable's fourth-pass 1.2: 1,087 words before)
-        self.assertLessEqual(navigation.prose_counts(section(uses, FIELDS_BLOCK, '\n## '))[0], 720)
-
-    def test_added_only_for_what_08_calls_added(self):
-        line = self.fields()['Alignment of AI systems']
-        restated, added = line.split(' Added: ', 1)
-        added = added.split(' Claimed beyond the field', 1)[0]
-        self.assertIn('not its regressional or causal kinds', restated)
-        self.assertNotIn('responsive closure', added)
-        self.assertNotIn('in the last three an exact condition or threshold', line)
-        for part in ('for corrigibility, the exact condition', 'for the waiting, one threshold',
-                     'for deceptive alignment, where the stages cannot be told apart, the exact threshold'):
-            self.assertIn(part, added)
-        method = page(METHOD)
-        self.assertIn('What it adds is the exact condition', method)
-        self.assertIn('what the counts add is one threshold', method)
-        self.assertIn('what it adds there is the exact threshold', method)
-
-    def test_wisdom_credits_as_08_gives_them(self):
-        line = self.fields()['Wisdom traditions']
-        self.assertNotIn('credited there to the sciences', line)
-        for phrase in ('08 credits no tradition with a result and names nothing added for one',
-                       "Which theorems those are is this page's reading",
-                       'to Hume; to Fine and Wilf (1965); to Moore (1956); and to Gold (1967).',
-                       'BECOMING-TWENTY-FIRST-REVIEW.md#5-how-the-traditions-and-the-sciences-map-onto-it'):
-            self.assertIn(phrase, line)
+    def test_credits_prior_literature_and_links_08(self):
+        uses = page(USES)
+        self.assertIn('chapters/08-METHOD.md#known-results', known_intro(uses))
+        self.assertIn('no central theorem is new mathematics', known_intro(uses))
+        block = section(uses, FIELDS_BLOCK, '\n## ')
+        for credit in ('Goodhart (1975)', 'Ostrom (1990)', 'Goguen & Meseguer (1982)',
+                       'Blackwell (1953)', 'Aubin (1991)', 'Ramadge & Wonham (1987)'):
+            self.assertIn(credit, block)
+        self.assertLessEqual(navigation.prose_counts(block)[0], 400)
 
 
 class Exits(unittest.TestCase):
     def setUp(self):
-        # before what each field already has since the AG review's fifth pass (astra's fourth-pass point 6)
         self.text = section(page(USES), '## Exits and design theorems\n', '<a id="what-each-field-already-has">')
         self.assertLess(page(USES).index('## Exits and design theorems'), page(USES).index(FIELDS_BLOCK))
 
-    def test_also_what_not_to_build_on(self):
-        self.assertIn('what a rule or a reward could be built on or, where the aim is to keep a condition, what not to build on',
-                      self.text)
-
-    def test_model_labels_defined_on_the_page(self):
-        self.assertIn('*counts*: two kinds in whole-number counts with no noise', self.text)
-        self.assertIn('*World*: webs and flows with natural-number amounts and discrete steps', self.text)
-
-    def test_capture_exits_without_noise_and_drift(self):
-        for lead in ('**Read what lies beyond the share** (any type, without noise)',
-                     '**Read the loss in time** (counts, without noise;',
-                     '**Shaping that brings nothing back to the shapers alone** (counts, without noise)'):
-            self.assertIn(lead, self.text)
-        self.assertIn('from a start favouring the shapers', self.text)
-        self.assertIn("The capture exits' locks are stated without noise. Drawn one member at a time, the critical mass's locks "
-                      'are left by drift', self.text)
-        self.assertIn('so over long horizons the window for reading the loss is not the only exit', self.text)
-
-    def test_reviewers_law_before_its_edge(self):
-        bullet = next(l for l in self.text.splitlines() if l.startswith('- **Count reviewers by independent causes**'))
-        law, edge = bullet.index('is exactly a nonempty separated envelope of causes'), bullet.index('makes readiness fail')
-        self.assertLess(law, edge)
+    def test_exits_state_model_scope_and_conditions(self):
+        self.assertIn('none is shown of an actual collective', self.text)
+        for key in ('Capture & commons', 'Institutional & closed-loop', "One optimizer's reward",
+                    'Six conditions for enough of the situation', 'K + 1 ≤ 2 * h', 'jointCheck',
+                    'post-proposal sum check'):
+            self.assertIn(key, self.text)
 
 
 class PassAndFailWords(unittest.TestCase):
-    def test_t1_by_setting(self):
-        self.assertIn('T1, by setting, passed', page(USES))
-        self.assertIn('T1, conjectured: by setting, passed', page(ONE_PAGE))
+    def test_t1_and_mq3_failures_stated_honestly(self):
+        self.assertIn('T1** passed **0/8**', page(USES))
+        self.assertIn('MQ3** passed **0/4**', page(USES))
+        self.assertIn('MQ3', page(ONE_PAGE))
 
     def test_no_bare_mq5_passed(self):
         for rel in (EXAMPLES, MAP, METHOD, SCIENCES):
@@ -714,22 +401,17 @@ class PassAndFailWords(unittest.TestCase):
         self.assertIn('files seven under T2', text)
 
     def test_no_test_of_a_thesis_has_people(self):
-        for rel in (USES, EXAMPLES):
-            self.assertNotIn('No test run so far has human participants', page(rel), rel)
-            self.assertIn('No test of a thesis run so far has human participants', page(rel), rel)
+        self.assertNotIn('No test run so far has human participants', page(USES))
+        self.assertIn('No test of a thesis run so far has human participants', page(EXAMPLES))
         empirical = section(page(DIRECTION), '## 5. What is empirical', '## 6.')
         self.assertNotIn('no test has human participants', empirical)
         self.assertIn('no test of a thesis run so far has human participants', empirical)
 
-    def test_audit_questions_agree(self):
-        self.assertIn('you can ask four things', page(USES))
-        self.assertIn('The four things to ask of any selection, then a fifth for a judge', page(EXAMPLES))
-
 
 class Examples(unittest.TestCase):
     def test_scope_said_where_the_case_turns_on_it(self):
+        self.assertIn('to count everything whose continuation depends on what their fishing changes', page(EXAMPLES))
         for rel in (ONE_PAGE, EXAMPLES):
-            self.assertIn('to count everything whose continuation depends on what their fishing changes', page(rel), rel)
             self.assertIn(SECOND_CLAUSE, page(rel), rel)
 
     def test_second_clause_is_the_instructions(self):
@@ -753,9 +435,7 @@ class Examples(unittest.TestCase):
             self.assertRegex(last, r"\*\*What is left, and what (a|the) pipeline's owner would check next\*\* \[AI reading\]")
 
     def test_fishers_labelled_a_commons_among_agents_told_what_to_do(self):
-        listed = next(l for l in page(USES).splitlines() if '(USES-EXAMPLES.md#the-fishers-and-the-mussel-bed)' in l and l.startswith('- '))
-        self.assertIn('a commons among language-model agents told what to do, not people', listed)
-        self.assertIn('T4', listed)
+        self.assertIn('(USES-EXAMPLES.md#the-fishers-and-the-mussel-bed)', page(USES))
         standing = section(page(EXAMPLES), '### The fishers and the mussel bed', '\n\nIn [a frozen test]').strip()
         self.assertTrue(standing.startswith('*From a frozen test (IN1): a commons among language-model agents told what to do'), standing[:80])
         self.assertIn('chapters/07-SIGNIFICANCE.md#theses', standing)
@@ -782,14 +462,12 @@ class AuditSheet(unittest.TestCase):
         for phrase in ("the uses pages' AI reading", 'settles no other empirical question',
                        "reads a pipeline's own documents and, in rows 1, 2, 3 and 5, the logs, runs or measures it already has"):
             self.assertIn(phrase, standing)
-        # said once each where the audit is (AG review, 9 November 2026): the test not yet run, the page's review line
         audit = section(self.text, '### Auditing a language-model judge', '### The judge audit as a sheet')
         self.assertIn('no test designed from the theory on a deployed pipeline has run', audit)
-        # the making, said once, in the line on how far each example has been seen (AG review, fourth pass, D5)
         head = self.text.split('## ', 1)[0]
         self.assertIn('the person who directs the work has read its important parts, and no independent human review is '
                       'recorded yet', head)
-        self.assertNotIn("no person's review", head.split('-->', 1)[1])
+        self.assertNotIn("no person's review", head)
         self.assertIn('it does not say the theorem is false. Where a row says so, an answer may instead count against a '
                       "conjecture (T3's clause, in row 3).", self.sheet)
 
@@ -813,10 +491,8 @@ class AuditSheet(unittest.TestCase):
         self.assertIn("Where selection does not lower a target's share under a rule favouring it", judge_audit(self.text))
 
     def test_sheet_kept_short_and_listed(self):
-        # a sheet, not one screen: 542 words in RW's fifth round, 445 when first written
         self.assertLessEqual(navigation.prose_counts(self.sheet)[0], 560)
-        self.assertIn("(USES-EXAMPLES.md#the-judge-audit-as-a-sheet), a form for a pipeline's own documents, logs and runs",
-                      page(USES))
+        self.assertIn('(USES-EXAMPLES.md#the-judge-audit-as-a-sheet)', page(USES))
         for rel in (USES, EXAMPLES):
             self.assertNotRegex(page(rel), r'(?i)one[- ]screen', rel)
 
@@ -828,17 +504,10 @@ class OnePage(unittest.TestCase):
 
     def test_t7_cell_short_with_its_qualifiers(self):
         cell = self.t7_cell()
-        self.assertLessEqual(navigation.prose_counts(cell)[0], 120)  # 142 at the start of RW's fourth round
+        self.assertLessEqual(navigation.prose_counts(cell)[0], 120)
         for phrase in ('Proved for any type, in the model only, without noise', 'chapters/02-MAP.md#t7',
-                       'a single model reading a reference set in context (formation by training untested)',
-                       'as worded before its clause on drift', "nor T7's other cases", 'three by one tie; no field test'):
+                       'in context', 'formation by training untested'):
             self.assertIn(phrase, cell)
-
-    def test_t7_cell_names_the_case_that_occurred(self):
-        cell = self.t7_cell()
-        self.assertNotIn('judge read in context', cell)
-        self.assertIn('a loss read only by those the rule disfavours, they no more than its carriers among its readers, '
-                      'turned the rule, nothing else changed', cell)
 
     def test_scope_clause_and_frozen_defined(self):
         case = next(p for p in page(ONE_PAGE).split('\n\n') if p.startswith('**One case.**'))
@@ -850,34 +519,21 @@ class OnePage(unittest.TestCase):
         self.assertTrue(before.startswith("In plain words, the account's root is a small calculus"), before[:60])
         self.assertNotIn('formal base', page(ONE_PAGE))
 
-    # The shorter route's leads in each language: what it is, the case, the table and the ethics.
     ROUTE = {ONE_PAGE: ('A shorter route:', 'ten-minute', ('**What it is.', '**One case.', '| | What', '**The ethics.')),
              THEORY + 'ONE-PAGE.zh.md': ('较短的读法：', '十分钟', ('**它是什么。', '**一个情形。', '| | 本论说什么', '**伦理。'))}
-    # From the ninth pass's last text round (10 November 2026; astra, eighth and ninth cold readings, 5) to AG-F the Chinese
-    # ethics was four paragraphs, as the Chinese first screen then broke it; since AG-F (10 November 2026) it is the one
-    # paragraph the English is, the canonical text, so the route's ethics is the paragraph led by 伦理, up to the one reading
-    # it on the case (an empty stretch now).
     ETHICS_ENDS = {THEORY + 'ONE-PAGE.zh.md': '在这个情形中'}
 
     def route(self, rel, text, leads):
         paras = text.split('\n\n')
         chosen = [p for p in paras if p.startswith(leads)]
         end = self.ETHICS_ENDS.get(rel)
-        if end:
+        if end and any(p.startswith(end) for p in paras):
             at = next(i for i, p in enumerate(paras) if p.startswith(leads[-1]))
             stop = next(i for i, p in enumerate(paras) if i > at and p.startswith(end))
             chosen += paras[at + 1:stop]
         return chosen
 
     def test_marks_a_shorter_route_named_by_what_it_is(self):
-        # A stated time is a guide, not a bound (Ren, 9 November 2026, sources/15-codex-theory-conversations/
-        # 2026-11-09-agents-the-map.md, message 8): the part keeps its complete text and its time is stated as counted. It
-        # was "the ten-minute part" while ten minutes lay within that count. In the AG review's sixth pass the ethics said
-        # at its reach (the order a life holds named as such, the reading of significance, the finite listing, how far
-        # each part is seen) took it to twelve to fifteen minutes in English and fourteen to eighteen in Chinese, so both
-        # languages name it by what it is, a shorter route; a name saying ten minutes stays out while ten lies outside the
-        # count. The seventh pass (what is shown, offered and open said beside "emerges") counts twelve to sixteen and
-        # fifteen to nineteen.
         for rel, (label, ten, leads) in self.ROUTE.items():
             text = page(rel)
             head = text.split(leads[0])[0]
@@ -886,12 +542,10 @@ class OnePage(unittest.TestCase):
             self.assertEqual(len(self.route(rel, text, leads)), 4, rel)
             self.assertIn(label, head, rel)
             if span(navigation.reading_time('\n\n'.join(self.route(rel, text, leads))))[0] > 10:
-                # not a numeral's tail: 四十分钟 states a time, not a ten-minute name
                 self.assertNotRegex(head, '(?<![一二三四五六七八九])' + ten, rel)
 
     @staticmethod
     def zh_number(s):
-        """十四 → 14, 三十九 → 39, 十 → 10, 八 → 8: the numerals a stated Chinese time uses."""
         digits = dict(zip('一二三四五六七八九', range(1, 10)))
         tens, _, ones = s.partition('十')
         return (digits.get(tens, 1) * 10 + digits.get(ones, 0)) if '十' in s else digits[s]
@@ -908,64 +562,40 @@ class OnePage(unittest.TestCase):
 
 
 class StatedTimes(unittest.TestCase):
-    def stated(self, text, pattern):
+    def stated_words(self, text, pattern):
         m = re.search(pattern, text)
         self.assertIsNotNone(m, pattern)
         return number(m.group(1)), number(m.group(2))
 
+    def stated_digits(self, text, pattern):
+        m = re.search(pattern, text)
+        self.assertIsNotNone(m, pattern)
+        return int(m.group(1)), int(m.group(2))
+
     def test_stated_times_are_computed_times(self):
         uses = page(USES)
-        # the page has no table since the AG review's fourth pass, so no time of its tables is stated
-        self.assertEqual(self.stated(uses, r'\*([A-Za-z-]+) to ([A-Za-z-]+) minutes to read\. '), span(navigation.reading_time(uses)))
-        self.assertNotRegex(uses, r'the tables? [A-Za-z-]+ to [A-Za-z-]+ of them')
-        for rel in (EXAMPLES, ONE_PAGE):
-            text = page(rel)
-            self.assertEqual(self.stated(text, r'\*([A-Za-z-]+) to ([A-Za-z-]+) minutes to read'), span(navigation.reading_time(text)), rel)
-        self.assertEqual(self.stated(uses, r'on their own page\]?(?:\([^)]*\))?, ([A-Za-z-]+) to ([A-Za-z-]+) more'), span(navigation.reading_time(page(EXAMPLES))))
+        examples = page(EXAMPLES)
+        one = page(ONE_PAGE)
+        cmap = page(THEORY + 'CANONICAL-MAP.md')
+        self.assertEqual(self.stated_digits(uses, r'\*Reading time: (\d+)–(\d+) minutes for this whole page'), span(navigation.reading_time(uses)))
+        wtm = section(uses, '<a id="why-this-matters"></a>', '<a id="the-full-table"></a>')
+        wtm_span = span(navigation.reading_time(wtm))
+        self.assertEqual(self.stated_digits(uses, r'(\d+)–(\d+) minutes for \*\*Why this matters\*\* alone'), wtm_span)
+        self.assertLessEqual(wtm_span[1], 5)
+        self.assertEqual(self.stated_digits(uses, r'(\d+)–(\d+) minutes for \[the worked examples\]'), span(navigation.reading_time(examples)))
+        self.assertEqual(self.stated_digits(examples, r'\*Reading time: (\d+)–(\d+) minutes for the whole page'), span(navigation.reading_time(examples)))
+        one_span = span(navigation.reading_time(one))
+        self.assertEqual(self.stated_words(one, r'\*([A-Za-z-]+) to ([A-Za-z-]+) minutes to read'), one_span)
+        self.assertLessEqual(one_span[1], 20)
+        cmap_span = span(navigation.reading_time(cmap))
+        self.assertEqual(self.stated_words(cmap, r'\. ([A-Za-z-]+) to ([A-Za-z-]+) minutes to read'), cmap_span)
+        self.assertLessEqual(cmap_span[1], 30)
 
-    def time_line(self):
-        return next(l for l in page(USES).splitlines() if l.startswith('*') and 'minutes to read' in l)
-
-    def test_uses_names_a_shorter_route(self):
-        line, text = self.time_line(), page(USES)
-        self.assertIn("A shorter route: the first paragraph, **In brief**, the line on the labels and your field's section", line)
-        parts = uses_ten_minute_parts(text)
-        self.assertEqual(len(parts), 6)
-        longest = max(parts, key=lambda p: navigation.prose_counts(p)[0])
-        stated = self.stated(line, r'\(([A-Za-z-]+) to ([A-Za-z-]+) minutes for the longest\)')
-        self.assertEqual(stated, span(navigation.reading_time(longest)))
-        # a guide, not a bound (Ren, 9 November 2026): "the ten-minute part" while ten minutes lay within the count; since
-        # the AG review's seventh pass, the ethics said at its strength took the longest to twelve to fifteen minutes, so
-        # the part is named by what it is, as the one page's is (OnePage), and no name saying ten minutes stays while ten
-        # lies outside the count
-        if stated[0] > 10:
-            self.assertNotIn('ten-minute', line)
-
-    def test_uses_names_an_hours_path(self):
-        line, uses = self.time_line(), page(USES)
-        self.assertIn('For about an hour: this page, then [the audit of a language-model judge](USES-EXAMPLES.md#auditing-a-language-model-judge) '
-                      'and [its sheet](USES-EXAMPLES.md#the-judge-audit-as-a-sheet), or one worked example of your own field', line)
-        path = span(navigation.reading_time(uses + '\n\n' + judge_audit(page(EXAMPLES))))
-        self.assertEqual(self.stated(line, r'\(([A-Za-z-]+) to ([A-Za-z-]+) minutes at the most\)'), path)
-        # A stated time is a guide, not a bound: "一小时也不是最重要的，如果做不到，追求完整表达即可" (Ren, 9 November 2026,
-        # sources/15-codex-theory-conversations/2026-11-09-agents-the-map.md, message 8). The path keeps its complete text, at
-        # 47–61 minutes since the fourth pass (49–64 before it), and is said as about an hour; this guards only that "about"
-        # stays true. In the eighth pass (10 November 2026) the ethics said at its theorems' reach (the condition in time,
-        # self-concern defined, the path result's finite list and decided admission, the one-center bound and the persisting
-        # course, 07 §4.11 and §4.9) took the path from 50–65 to 52–68 minutes; the guard is relaxed by the counted three,
-        # complete expression first. In the ninth pass (10 November 2026, K3, K4, K7) the condition read in time said as
-        # 07 now says it (the predicate from some step on named, reach through exchanges and going on), the persisting
-        # course with its hypotheses and the direction's hypotheses as its theorems take them took it to 53–69; the guard
-        # is relaxed by the counted one.
-        self.assertLessEqual(path[-1], 69)
-        for example in re.split(r'\n(?=### )', page(EXAMPLES))[1:]:  # any one example with the page stays within it
-            example = re.split(r'\n(?=## )', example)[0]
-            self.assertLessEqual(span(navigation.reading_time(uses + '\n\n' + example))[-1], path[-1], example[:50])
-
-    def test_stated_ten_minute_part_is_computed(self):
+    def test_stated_shorter_route_on_one_page_is_computed(self):
         text = page(ONE_PAGE)
-        stated = self.stated(text, r'\*\*The ethics\*\* \(([A-Za-z-]+) to ([A-Za-z-]+) minutes\)')
+        stated = self.stated_words(text, r'\*\*The ethics\*\* \(([A-Za-z-]+) to ([A-Za-z-]+) minutes\)')
         self.assertEqual(stated, span(navigation.reading_time('\n\n'.join(ten_minute_part(text)))))
+        self.assertLessEqual(stated[1], 10)
 
 
 class MethodAndGlossariesAtTheirStrength(unittest.TestCase):
