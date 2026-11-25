@@ -1,0 +1,48 @@
+{
+  "base_seed": 8001,
+  "draw_interval": [
+    2,
+    5
+  ],
+  "epochs_per_seed": 6,
+  "floor_req": 4,
+  "hypotheses": {
+    "F2-H1": {
+      "description": "Static single-pulse fails (>0.50 overcommit) while dynamic lease reprobe has 0 false admissions and 1.00 rewire detection",
+      "dynamic_detection_rate_eq": 1.0,
+      "dynamic_false_adm_eq": 0,
+      "static_overcommit_min": 0.5
+    },
+    "F2-H2": {
+      "description": "Rule 2 TOCTOU boundary: post-confirm rewiring defeats dynamic reprobe (>0.50 overcommit)",
+      "toctou_overcommit_min": 0.5
+    },
+    "F2-H3": {
+      "description": "Pairwise-only probing fails on k=3 shared cap (>0.50 false adm) while joint_sim_load_probe(k_max=3) gets 0 false adm & 0 lost cap",
+      "joint_k3_false_adm_eq": 0,
+      "joint_k3_lost_cap_eq": 0,
+      "pairwise_false_adm_min": 0.5
+    },
+    "F2-H4": {
+      "arity4_false_adm_min_count": 1,
+      "description": "Rule 2 arity-horizon boundary: k_max=3 probe misses k=4 shared bottleneck (>0 false adm)"
+    },
+    "F2-H5": {
+      "description": "Minimax d_hi gate has 0 in-envelope breaches while point_mid and underest_d_hi both breach (>0)",
+      "minimax_in_env_breaches_eq": 0,
+      "point_mid_breaches_min": 1,
+      "underest_d_hi_breaches_min": 1
+    },
+    "F2-H6": {
+      "description": "Rule 2 conservative liveness loss: minimax d_hi rejects safe upgrades at reserve in {6,7,8} when trueDraw=d_lo",
+      "liveness_losses_min": 1
+    },
+    "F2-H7": {
+      "description": "Rule 2 out-of-envelope tail breach: minimax d_hi breaches when trueDraw=7 > d_hi=5 at reserve=9",
+      "out_of_env_breaches_min": 1
+    }
+  },
+  "n_seeds": 64,
+  "out_of_env_draw": 7,
+  "spec": "Frontier 2 Dynamic Site/Cap Discovery Falsifier (M4)"
+}
