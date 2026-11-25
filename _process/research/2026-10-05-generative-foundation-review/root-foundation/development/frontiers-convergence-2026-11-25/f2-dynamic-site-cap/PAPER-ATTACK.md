@@ -1,6 +1,6 @@
 # Frontier 2 Paper Attack: Dynamic `Site`/`cap` Discovery Beyond `PulseSiteCapDiscovery`
 
-*AI-written pre-Lean and falsifier specification (`25–26 November 2026`, branch `fc-m4-frontier2`). Follows [`AGENTS.md`](../../../../../../AGENTS.md) Rules 1, 2, 5, 6, 7, [`_process/DIRECTION.md`](../../../../../DIRECTION.md), and [`_process/BECOMING-WORKBOARD.md`](../../../../../BECOMING-WORKBOARD.md).*
+*AI-written pre-Lean and falsifier specification (`25–26 November 2026`, branch `fc-m4-frontier2`). Follows [`AGENTS.md`](../../../../../../../AGENTS.md) Rules 1, 2, 5, 6, 7, [`_process/DIRECTION.md`](../../../../../../DIRECTION.md), and [`_process/BECOMING-WORKBOARD.md`](../../../../../../BECOMING-WORKBOARD.md).*
 
 ---
 

@@ -1,6 +1,6 @@
 # Lean Verification: `Becoming.DynamicSiteCapDiscovery`
 
-*AI-written verification record (`25–26 November 2026`, branch `fc-m4-frontier2`). Follows [`AGENTS.md`](../../../../../../AGENTS.md) Rules 1, 5, 7.*
+*AI-written verification record (`25–26 November 2026`, branch `fc-m4-frontier2`). Follows [`AGENTS.md`](../../../../../../../AGENTS.md) Rules 1, 5, 7.*
 
 ---
 

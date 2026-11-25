@@ -1,6 +1,6 @@
 # Frontiers Convergence (`frontiers-convergence-2026-11-25`) — Coordination, Collision Audit & Scope
 
-*AI-written coordination and scope specification (`25 November 2026`, branch `frontiers-convergence-2026-11-25`, worktree `.claude/worktrees/frontiers-convergence-2026-11-25`, anchored off `main` `fd2868daf`). Follows [`AGENTS.md`](../../../../../../AGENTS.md) Rules 1–7, [`_process/DIRECTION.md`](../../../../../DIRECTION.md), [`_process/BECOMING-WORKBOARD.md`](../../../../../BECOMING-WORKBOARD.md), and [`_process/RESULT-WORKFLOW.md`](../../../../../RESULT-WORKFLOW.md).*
+*AI-written coordination and scope specification (`25–26 November 2026`, branch `frontiers-convergence-2026-11-25`, worktree `.claude/worktrees/frontiers-convergence-2026-11-25`, anchored off `main` `fd2868daf`). Follows [`AGENTS.md`](../../../../../../AGENTS.md) Rules 1–7, [`_process/DIRECTION.md`](../../../../../DIRECTION.md), [`_process/BECOMING-WORKBOARD.md`](../../../../../BECOMING-WORKBOARD.md), and [`_process/RESULT-WORKFLOW.md`](../../../../../RESULT-WORKFLOW.md).*
 
 ---
 
@@ -137,13 +137,47 @@ Full audit of `experiments/integrated-correction/general-framework/generative-ba
 
 ## 5. Prioritization & Scope Summary Across `R2`–`R7`
 
-| Track / Req | Frontier / Scope | Status in Plan | Non-Collision & Deliverable Contract |
+| Track / Req | Frontier / Scope | Final Status | Non-Collision & Deliverable Contract |
 |---|---|---|---|
-| **M1 (`R1`)** | Isolation, collision audit, cross-pollination & workboard claim | **Active (This Milestone)** | Worktree `.claude/worktrees/frontiers-convergence-2026-11-25` off `main` `fd2868daf`; `COORDINATION-AND-SCOPE.md`; active claim row in `_process/BECOMING-WORKBOARD.md`. |
-| **M2 (`R4`)** | **Frontier 6: Atlas / Store Convergence** | **Primary — Planned** | `23` pending premises already `0` (`227/227` on `main`); target **`280 of 575` uncited live theorem records**, **`7` recordless dynamics**, and normalizing **`1,354` distinct hypothesis wordings (`1,382` live hypotheses)** in `dynamics.json` + non-colliding `records/*.json`, avoiding all `26` `fc7e219ff` records and regenerating cleanly via `make research-render` + `make research-check-strict`. |
-| **M3 (`R3`)** | **Frontier 5: Endogenous Emergence & One-Way Downstream Concern (`08 §12` #12)** | **Primary — Planned** | Additive `0`-axiom `.lean.txt` + CPU falsifier under `f5-downstream-concern/`: Astra `P4` chain-context mask acquisition + paid crossover + reversed-efficacy twin countermodel (`not_entails` even with acquired disposition), tripartite separation (epistemic detection vs self-concerned return vs `StepOfInvariance`), and mediated multi-step return vs true one-way drain. |
-| **M4 (`R2`)** | **Frontier 2: Dynamic `Site`/`cap` Discovery Beyond `PulseSiteCapDiscovery`** | **Primary — Planned** | Additive `0`-axiom `.lean.txt` + CPU falsifier under `f2-dynamic-site-cap/`: extends beyond `93d4fcd6c`'s `PulseSiteCapDiscovery` to post-probe rewiring / lease-epoch re-verification, hidden shared-cap multi-resource bottleneck discovery via joint probing, and unknown bounded `switchDraw ∈ [lo, hi]` `SwitchoverHandoffGate` certificate. |
-| **M5 (`R5`)** | **Frontier 1 Additive: Affected-Party Pre-Capture Verification** | **Additive — Planned** | Additive `0`-axiom `.lean.txt` + CPU check under `f1-affected-party-verification/`, strictly disjoint from `EndogenousDetectionRace.lean` and `93d4fcd6c`'s `EndogenousHeadroomDP.lean.txt`: pre-capture local verification + actuation race (`t_verify + t_act < t_lock ∧ t_breach`) and exact truth-port vs intact varying-task `40/40` false-alarm boundary. |
-| **M6 (`R1, R7`)** | Final integration, full checks & workboard sync | **Planned** | Full `make research-render`, `make research-check-strict`, `make research-links`, `scratch_build.py` checks, collision audit vs `fc7e219ff`/`5b62e5fff`, and `BECOMING-WORKBOARD.md` sync. |
-| **R6** | Optional Round 3 Empirical Closed Loop (`27 > 20` stationary FAs, EWMA lag, `14/30` live lag at `K=1`) | **Explicitly Deferred** | Deferred so primary frontiers M2–M5 land 100% verified with zero half-done claims (note separate branch `empirical-closed-loop-round3-2026-11-26` already exists at `fd2868daf`). |
-| **R7 (Item 4)** | Live deployed LLM testing outside local CPU labs & external push/send/license/paid actions | **Completely Excluded** | Strictly local CPU on this Mac; zero pushes, zero external sends, zero paid runs (`AGENTS.md` Rule 7). |
+| **M1 (`R1`)** | Isolation, collision audit, cross-pollination & workboard claim | **DONE (`0931a54fc`)** | Worktree `.claude/worktrees/frontiers-convergence-2026-11-25` off `main` `fd2868daf`; `COORDINATION-AND-SCOPE.md`; active claim row in `_process/BECOMING-WORKBOARD.md`. |
+| **M2 (`R4`)** | **Frontier 6: Atlas / Store Convergence** | **DONE (`bdec98489`, merged)** | `23` pending premises verified already `0` (`227/227` on `main`, now `239/239` with `+12` new `premises.json` entries); reduced uncited live theorem records `280 -> 118` of `575` (`457/575` = `79.5%`), preserved all `7` `standing_without_record` dynamics, normalized distinct hypothesis wordings `1,354 -> 1,331` (`1,410` live hypotheses; `shared_uses: 28 -> 79`), closed `transitions_between` `101 -> 105 / 110` and `tests_nothing` `9 -> 8`, avoided all `26` `fc7e219ff` records and `atlas_index.py`, regenerated cleanly via `make research-render` + `make research-check-strict`. |
+| **M3 (`R3`)** | **Frontier 5: Endogenous Emergence & One-Way Downstream Concern (`08 §12` #12)** | **DONE (`fb02de174`, merged)** | Additive `0`-axiom `PreludeOnly` prototype `f5-downstream-concern/lean/Becoming/DownstreamConcernAndMediatedReturn.lean.txt` (`41` thms, `84` decls) + CPU falsifier `f5_downstream_cpu_falsifier.py` (`predictions.json` SHA `eef4c647751599f68433ab1bcd4ff4a23385a27eba4f40997eb7f44b41ff0e8f`, `34,560` grid + `40` seeds, `7/7` `-B -O` unit tests): `P4` chain-mask acquisition + paid crossover + reversed-efficacy twin (`not_entails`), tripartite separation, and `L`-hop mediated return (`K+1 <= 2h`) vs open drain (`0%`). |
+| **M4 (`R2`)** | **Frontier 2: Dynamic `Site`/`cap` Discovery Beyond `PulseSiteCapDiscovery`** | **DONE (`b3e541268`, merged)** | Additive `0`-axiom `PreludeOnly` prototype `f2-dynamic-site-cap/lean/Becoming/DynamicSiteCapDiscovery.lean.txt` (`22` thms, `55` decls) + CPU falsifier `f2_dynamic_site_cap_sim.py` (`predictions.json` SHA `d7acbcd80b6944442993d44b38b1666be2e89cd2cec05925212e6493a90399e2`, `64` seeds × `6` epochs, `7/7` hypotheses PASS, `9/9` `-B -O` unit tests): post-probe rewiring & lease-epoch re-verification (`TOCTOU` boundary preserved), hidden shared-cap joint probing (`k_max=3` vs `k=4` boundary), and unknown bounded `switchDraw in [d_lo, d_hi]` `SwitchoverHandoffGate` bridge. |
+| **M5 (`R5`)** | **Frontier 1 Additive: Affected-Party Pre-Capture Verification** | **DONE (`18587292a`, merged)** | Additive `0`-axiom `PreludeOnly` prototype `f1-affected-party-verification/lean/Becoming/AffectedPartyVerification.lean.txt` (`40` thms, `71` decls) + CPU benchmark `f1_affected_party_sim.py` (`predictions.json` SHA `2d8ef7fc3e3974c390c5a1a30c009c856d0c81801daf0b606960385e5a4c2f20`, `800` trials across `seeds 8401..8420`, `7/7` falsifiers PASS, `9/9` Lean tamper + `6/6` CPU sim `-B -O` tests): pre-capture local verification race (`readyStep < tCaptureLock`) + multi-site `0` healthy-site queries + truth-port vs intact varying-task `40/40` false-alarm boundary + `first_error_latency` stealthy 2-slot Rule 2 failure regime preserved. Disjoint from `EndogenousDetectionRace.lean` and `EndogenousHeadroomDP.lean.txt`. |
+| **M6 (`R1, R7`)** | Final integration, full checks & workboard sync | **DONE (Integrated)** | Clean `--no-ff` merges of M2–M5, `make research-render`, `make research-check-strict`, `make research-links`, `research.py secrets`, `lean_catalogue.py --check`, all 3 `scratch_build.py` `0`-axiom builds (`103` additive thms / `210` decls), all 4 `-B -O` unit/tamper suites (`31/31` tests), collision audit vs `fd2868daf..fc7e219ff`, and `_process/BECOMING-WORKBOARD.md` sync. |
+| **R6** | Optional Round 3 Empirical Closed Loop (`27 > 20` stationary FAs, EWMA lag, `14/30` live lag at `K=1`) | **Explicitly Deferred** | Deferred as lower-priority optional so primary frontiers M2–M5 landed 100% verified with zero half-done claims (separate branch `empirical-closed-loop-round3-2026-11-26` holds dedicated Round 3 work). |
+| **R7 (Item 4)** | Live deployed LLM testing outside local CPU labs & external push/send/license/paid actions | **Completely Excluded** | Completely excluded per R7; strictly local CPU on this Mac with zero pushes, zero external sends, zero licenses, and zero paid runs (`AGENTS.md` Rule 7). |
+
+---
+
+## 6. Integrated Metrics, Collision Check & Re-Verification Commands
+
+### 6.1 Exact Before (`0931a54fc`) vs. After (Merged M2–M5) Deliverables
+
+1. **Atlas / Store Convergence (M2, `JOINS.md` & `tmp/atlas-index.sqlite`):**
+   - `dynamics`: `227 -> 239` (`+12`, all `239/239` `dynamics_premises_read`, `0` pending; `7` legitimate `standing_without_record` preserved).
+   - `uncited_live_theorems`: `280 of 575 -> 118 of 575` (`-162` / `-57.9%`; `cited_live_theorems`: `295 -> 457` = `79.5%`; `uncited_crosswalk`: `151 -> 57`; `cw_reach`: `732 -> 832` of `1,183`).
+   - `hypothesis_wordings_distinct` (live): `1,354 -> 1,331` (`-23`) across `1,410` live hypotheses (`shared_hypothesis_uses`: `28 -> 79`, `2.82x`; `k3_premise_hypotheses`: `451 -> 455`).
+   - `exits`: `463 -> 474` (`457` with law / `17` no law); `transitions_between`: `101 -> 105` of `110`; `tests_nothing`: `9 -> 8` of `74` (`WL-B123` joined).
+2. **Additive `0`-Axiom Lean `v4.29.1` Prototypes (`103` theorems, `210` declarations, `with_axioms: {}`, `PreludeOnly`):**
+   - `f5-downstream-concern/lean/Becoming/DownstreamConcernAndMediatedReturn.lean.txt`: `41` theorems, `84` declarations (`0` axioms).
+   - `f2-dynamic-site-cap/lean/Becoming/DynamicSiteCapDiscovery.lean.txt`: `22` theorems, `55` declarations (`0` axioms).
+   - `f1-affected-party-verification/lean/Becoming/AffectedPartyVerification.lean.txt`: `40` theorems, `71` declarations (`0` axioms).
+3. **Collision Boundary (`git diff --name-only fd2868daf..HEAD`):**
+   - `0` edits to `Becoming/*.lean`, `Becoming.lean`, `becoming-verification.json`, `periphery-manifest.json`, or `tools/research/atlas_index.py`.
+   - `0` edits to the `26` `theories/becoming/results/records/*.json` files modified by `lean-foundation-v1-stage` (`dbed85180..fc7e219ff` / `fd2868daf..5b62e5fff`). *(Note: `lean-foundation-v1-stage` subsequently advanced to `f4ec5e6c8` and edited `observational-fidelity-and-multi-regime-error.json`, which lies outside the `fc7e219ff`/`5b62e5fff` lock.)*
+   - `0` absolute local-home-path leaks across all changed files.
+
+### 6.2 Verification Commands (Run inside `.claude/worktrees/frontiers-convergence-2026-11-25`)
+
+```bash
+make research-check-strict
+make research-links
+python3 -B tools/research/research.py secrets
+python3 -B tools/research/lean_catalogue.py --check
+python3 -B -O -m unittest discover -s _process/research/2026-10-05-generative-foundation-review/root-foundation/development/frontiers-convergence-2026-11-25/f5-downstream-concern/experiments -p "test_*.py" -v
+python3 -B -O -m unittest discover -s _process/research/2026-10-05-generative-foundation-review/root-foundation/development/frontiers-convergence-2026-11-25/f2-dynamic-site-cap/experiments -p "test_*.py" -v
+python3 -B -O -m unittest discover -s _process/research/2026-10-05-generative-foundation-review/root-foundation/development/frontiers-convergence-2026-11-25/f1-affected-party-verification/lean -p "test_*.py" -v
+python3 -B -O -m unittest discover -s _process/research/2026-10-05-generative-foundation-review/root-foundation/development/frontiers-convergence-2026-11-25/f1-affected-party-verification/experiments -p "test_*.py" -v
+```
+*(Plus isolated `scratch_build.py` verification in temporary `TREE` directories for each `.lean.txt` prototype.)*
