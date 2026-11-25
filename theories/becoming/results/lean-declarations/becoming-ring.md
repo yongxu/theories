@@ -54,7 +54,7 @@ Definitions and types:
 - `def` [Becoming.Coverage.placement](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Coverage.lean#L75) (L75)
 - `def` [Becoming.Coverage.Realizes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Coverage.lean#L79) (L79)
 - `def` [Becoming.Coverage.Global](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Coverage.lean#L84) (L84)
-- `def` [Becoming.Coverage.charge](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Coverage.lean#L131) (L131)
+- `def` [Becoming.Coverage.colorSign](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Coverage.lean#L131) (L131)
 - `def` [Becoming.Coverage.balance](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Coverage.lean#L134) (L134)
 - `abbrev` [Becoming.Coverage.Square](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Coverage.lean#L191) (L191)
 - `def` [Becoming.Coverage.chessColor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Coverage.lean#L193) (L193)

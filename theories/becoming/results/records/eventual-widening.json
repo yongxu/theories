@@ -589,7 +589,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ContinuedClasses.lean",
       "role": "proof",
-      "sha256": "07174474dff1d5a08b280076e672a1f64b404372484e9dfdef5a5bba43524409"
+      "sha256": "80401f4d3c109b66e805b390c6d4bc16d16a044f3ac487737f0c2ca65a78c893"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Verification.lean",

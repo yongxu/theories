@@ -111,7 +111,7 @@
         "Becoming.WitnessRefinementRuns.copied_witnesses_same",
         "Becoming.WitnessRefinementRuns.witnessed_copy"
       ],
-      "sha256": "1298363a6960f61f4fb4e04419fa678a90b0d910a9912de9c08e0d64a69295b8"
+      "sha256": "b647182107f43fb8071ad805807abf6674b5fea5e715c7ba43352f4249e661e1"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261022T060905.150236Z/verification.json",
@@ -142,6 +142,12 @@
       "path": "theories/becoming/history/THE-THEORY-OF-BECOMING.md",
       "role": "statement",
       "sha256": "e9c7cf980a8ec9c0e6cbf83a838853a8deac0225d2dfaa9fabe286ba4399ee39"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261125T131745.089463Z/verification.json",
+      "role": "receipt",
+      "sha256": "be52879ee9ddf9bf4d8aa1029907691e6bdd9985599710ab9af8caeb9b384814",
+      "declarations": []
     }
   ],
   "proof_bindings": [
@@ -154,7 +160,7 @@
     },
     {
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WitnessRefinementRuns.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261022T060905.150236Z/verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261125T131745.089463Z/verification.json",
       "sha256_pointer": "/source_sha256/Becoming.WitnessRefinementRuns",
       "success_pointer": "/status",
       "success_value": "passed"

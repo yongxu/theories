@@ -2205,7 +2205,7 @@ Definitions and types:
 - `def` [Becoming.Weighting.AnotherReads.present](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RoutesToC.lean#L493) (L493)
 - `def` [Becoming.Weighting.AnotherReads.Takes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RoutesToC.lean#L496) (L496)
 - `def` [Becoming.Weighting.MutualBest](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RoutesToC.lean#L534) (L534)
-- `def` [Becoming.Weighting.Restraint.pays](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RoutesToC.lean#L556) (L556)
+- `def` [Becoming.Weighting.Restraint.ownScore](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RoutesToC.lean#L556) (L556)
 - `def` [Becoming.Weighting.Restraint.items](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RoutesToC.lean#L562) (L562)
 - `def` [Becoming.Weighting.Restraint.narrow](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RoutesToC.lean#L563) (L563)
 - `def` [Becoming.Weighting.Restraint.wide](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RoutesToC.lean#L564) (L564)

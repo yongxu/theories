@@ -4579,7 +4579,7 @@ Definitions and types:
 <a id="module-14e9a16c1bc9"></a>
 
 <details>
-<summary>WitnessRefinementRuns.lean — 29 explicit declarations</summary>
+<summary>WitnessRefinementRuns.lean — 27 explicit declarations</summary>
 
 [Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WitnessRefinementRuns.lean) · [Theory](../../history/THE-THEORY-OF-BECOMING-2026-10-20.md) · [Study](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/rf-formations-that-read/evidence/REVIEW-PLAN.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/README.md) · Core receipt: core layer, bytes as checked
 
@@ -4601,19 +4601,17 @@ Imports: `Becoming.WitnessRefinement`
 | [Becoming.WitnessRefinementRuns.covering_step_keeps_both](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WitnessRefinementRuns.lean#L180) | 180 |
 | [Becoming.WitnessRefinementRuns.diagnosable_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WitnessRefinementRuns.lean#L196) | 196 |
 | [Becoming.WitnessRefinementRuns.all_append](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WitnessRefinementRuns.lean#L213) | 213 |
-| [Becoming.WitnessRefinementRuns.and_self'](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WitnessRefinementRuns.lean#L218) | 218 |
-| [Becoming.WitnessRefinementRuns.any_congr](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WitnessRefinementRuns.lean#L220) | 220 |
-| [Becoming.WitnessRefinementRuns.filter_congr](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WitnessRefinementRuns.lean#L227) | 227 |
-| [Becoming.WitnessRefinementRuns.any_congr_on](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WitnessRefinementRuns.lean#L235) | 235 |
-| [Becoming.WitnessRefinementRuns.and_absorbed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WitnessRefinementRuns.lean#L243) | 243 |
-| [Becoming.WitnessRefinementRuns.witnessed_copy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WitnessRefinementRuns.lean#L251) | 251 |
-| [Becoming.WitnessRefinementRuns.copied_witnesses_same](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WitnessRefinementRuns.lean#L265) | 265 |
-| [Becoming.WitnessRefinementRuns.doubled_roster_same](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WitnessRefinementRuns.lean#L289) | 289 |
-| [Becoming.WitnessRefinementRuns.total_fault_kept](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WitnessRefinementRuns.lean#L297) | 297 |
-| [Becoming.WitnessRefinementRuns.total_fault_blocks](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WitnessRefinementRuns.lean#L305) | 305 |
-| [Becoming.WitnessRefinementRuns.test_emptied](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WitnessRefinementRuns.lean#L317) | 317 |
-| [Becoming.WitnessRefinementRuns.test_step_completes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WitnessRefinementRuns.lean#L327) | 327 |
-| [Becoming.WitnessRefinementRuns.inquiry_step_testing](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WitnessRefinementRuns.lean#L366) | 366 |
+| [Becoming.WitnessRefinementRuns.filter_congr](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WitnessRefinementRuns.lean#L218) | 218 |
+| [Becoming.WitnessRefinementRuns.any_congr_on](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WitnessRefinementRuns.lean#L226) | 226 |
+| [Becoming.WitnessRefinementRuns.and_absorbed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WitnessRefinementRuns.lean#L234) | 234 |
+| [Becoming.WitnessRefinementRuns.witnessed_copy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WitnessRefinementRuns.lean#L242) | 242 |
+| [Becoming.WitnessRefinementRuns.copied_witnesses_same](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WitnessRefinementRuns.lean#L256) | 256 |
+| [Becoming.WitnessRefinementRuns.doubled_roster_same](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WitnessRefinementRuns.lean#L280) | 280 |
+| [Becoming.WitnessRefinementRuns.total_fault_kept](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WitnessRefinementRuns.lean#L288) | 288 |
+| [Becoming.WitnessRefinementRuns.total_fault_blocks](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WitnessRefinementRuns.lean#L296) | 296 |
+| [Becoming.WitnessRefinementRuns.test_emptied](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WitnessRefinementRuns.lean#L308) | 308 |
+| [Becoming.WitnessRefinementRuns.test_step_completes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WitnessRefinementRuns.lean#L318) | 318 |
+| [Becoming.WitnessRefinementRuns.inquiry_step_testing](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WitnessRefinementRuns.lean#L357) | 357 |
 
 Definitions and types:
 

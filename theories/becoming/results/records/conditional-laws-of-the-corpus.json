@@ -362,7 +362,7 @@
         "Becoming.«相须之例»",
         "Becoming.«异而未亡之例»"
       ],
-      "sha256": "035339b4fa6fb0d31ffff03ef3a68ec991c8844d81a229964dbe9b5d4f22d3cb"
+      "sha256": "4453c7f2ca103c50201f7414a62ff62cc229a1d2ecc24313740650fbd2679417"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261101T094230.205342Z/verification.json",
@@ -405,12 +405,18 @@
       "role": "receipt",
       "sha256": "dac80f65775ddd4cadc4f15f5eb5a29a9f0d246bf62cb7617bf0082401271366",
       "declarations": []
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261125T131745.089463Z/verification.json",
+      "role": "receipt",
+      "sha256": "be52879ee9ddf9bf4d8aa1029907691e6bdd9985599710ab9af8caeb9b384814",
+      "declarations": []
     }
   ],
   "proof_bindings": [
     {
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarConditionals.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261106T132906.779148Z/verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261125T131745.089463Z/verification.json",
       "sha256_pointer": "/source_sha256/Becoming.GrammarConditionals",
       "success_pointer": "/status",
       "success_value": "passed"

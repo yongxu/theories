@@ -297,7 +297,7 @@
         "Becoming.Optimum.Season.unshared_no_room",
         "Becoming.Optimum.Season.unshared_optima"
       ],
-      "sha256": "c3e01c8cd00e5a6ae73b004278d94b180d601beed832a15c0d5ca072fc7f0bc4"
+      "sha256": "f49222700b72211b81efc08c140f8edea87799c7c99842ddc96cce2cdf9f1889"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261030T202529.410234Z/verification.json",
@@ -328,12 +328,18 @@
       "path": "theories/becoming/chapters/05-COLLECTIVES.md",
       "role": "statement",
       "sha256": "de43b80a8d97034c1e6e9f7814a9f094f0000669e32453e48db5c187f6f27883"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261125T131745.089463Z/verification.json",
+      "role": "receipt",
+      "sha256": "be52879ee9ddf9bf4d8aa1029907691e6bdd9985599710ab9af8caeb9b384814",
+      "declarations": []
     }
   ],
   "proof_bindings": [
     {
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OptimumSeason.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261030T202529.410234Z/verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261125T131745.089463Z/verification.json",
       "sha256_pointer": "/source_sha256/Becoming.OptimumSeason",
       "success_pointer": "/status",
       "success_value": "passed"

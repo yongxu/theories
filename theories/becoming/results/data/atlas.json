@@ -210413,18 +210413,18 @@
   "printer_sha256": "0fc888421a6cee8283a8e74f7622eeb0e9fb96a77bbeaee4cfb2cb9d5b4d48a6",
   "toolchain": "leanprover/lean4:v4.29.1",
   "printed_from": {
-   "commit": "c2444a570c8e471a00653077eace0cae5f2c5bb8",
-   "core_run": "20261125T073030.514409Z"
+   "commit": "638fbc8a88fbb581f45e043dcb4e6ed92d14952d",
+   "core_run": "20261125T131745.089463Z"
   },
-  "core_sources_sha256": "e9cfcdb6e04262d25d99a0daef135c35945bed229da55318a244eee3d006ee45",
+  "core_sources_sha256": "71faf43aa1f151a9d5d4971ddc4f773790a1f78b6fb6121308bff47e4b31cee4",
   "counts": {
    "modules": 444,
-   "theorems": 23174,
+   "theorems": 23173,
    "uses_without_row": 60
   },
   "counted": {
    "modules": 444,
-   "theorems": 23174,
+   "theorems": 23173,
    "uses_without_row": 60
   },
   "binds_receipt": true,

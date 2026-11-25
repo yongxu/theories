@@ -17,12 +17,12 @@ This group's 426 modules are listed on 8 parts of about equal size, the largest 
 |---|---|---:|
 | [Part 1 of 8](../lean-declarations/becoming-core-part-1.md) | 60, from GenerativeCore.lean to ContinuedClasses.lean | 2,446 |
 | [Part 2 of 8](../lean-declarations/becoming-core-part-2.md) | 54, from ContinuingRevision.lean to Feedback.lean | 2,657 |
-| [Part 3 of 8](../lean-declarations/becoming-core-part-3.md) | 58, from Feeding.lean to Interdependence.lean | 2,849 |
+| [Part 3 of 8](../lean-declarations/becoming-core-part-3.md) | 58, from Feeding.lean to Interdependence.lean | 2,850 |
 | [Part 4 of 8](../lean-declarations/becoming-core-part-4.md) | 56, from Interleavings.lean to MasterSpine.lean | 2,818 |
 | [Part 5 of 8](../lean-declarations/becoming-core-part-5.md) | 36, from MatchedCourses.lean to PersistingChoices.lean | 2,517 |
 | [Part 6 of 8](../lean-declarations/becoming-core-part-6.md) | 49, from PolyComposition.lean to RelativePosition.lean | 2,680 |
 | [Part 7 of 8](../lean-declarations/becoming-core-part-7.md) | 58, from Relevance.lean to Situations.lean | 2,727 |
-| [Part 8 of 8](../lean-declarations/becoming-core-part-8.md) | 55, from Space.lean to InquirySufficiency.lean | 2,746 |
+| [Part 8 of 8](../lean-declarations/becoming-core-part-8.md) | 55, from Space.lean to InquirySufficiency.lean | 2,744 |
 
 | Module | Page | theorem/lemma |
 |---|---|---:|
@@ -161,7 +161,7 @@ This group's 426 modules are listed on 8 parts of about equal size, the largest 
 | <a id="module-6f8602838f87"></a>[Grammar.lean](../lean-declarations/becoming-core-part-3.md#module-6f8602838f87) | part 3 | 75 |
 | <a id="module-6e15a912d51f"></a>[GrammarCandidates.lean](../lean-declarations/becoming-core-part-3.md#module-6e15a912d51f) | part 3 | 73 |
 | <a id="module-eb5da91cd5d4"></a>[GrammarCases.lean](../lean-declarations/becoming-core-part-3.md#module-eb5da91cd5d4) | part 3 | 40 |
-| <a id="module-a4c1ca9cdf38"></a>[GrammarConditionals.lean](../lean-declarations/becoming-core-part-3.md#module-a4c1ca9cdf38) | part 3 | 49 |
+| <a id="module-a4c1ca9cdf38"></a>[GrammarConditionals.lean](../lean-declarations/becoming-core-part-3.md#module-a4c1ca9cdf38) | part 3 | 50 |
 | <a id="module-cc6fc7f03b4e"></a>[GrammarCourse.lean](../lean-declarations/becoming-core-part-3.md#module-cc6fc7f03b4e) | part 3 | 32 |
 | <a id="module-e861b9c79f9d"></a>[GrammarCrossing.lean](../lean-declarations/becoming-core-part-3.md#module-e861b9c79f9d) | part 3 | 9 |
 | <a id="module-9ff25be30275"></a>[GrammarLaws.lean](../lean-declarations/becoming-core-part-3.md#module-9ff25be30275) | part 3 | 224 |
@@ -446,7 +446,7 @@ This group's 426 modules are listed on 8 parts of about equal size, the largest 
 | <a id="module-a4e5251ffe09"></a>[WindowedWaiting.lean](../lean-declarations/becoming-core-part-8.md#module-a4e5251ffe09) | part 8 | 128 |
 | <a id="module-f047a0ccf338"></a>[Withholding.lean](../lean-declarations/becoming-core-part-8.md#module-f047a0ccf338) | part 8 | 40 |
 | <a id="module-0717096c6252"></a>[WitnessRefinement.lean](../lean-declarations/becoming-core-part-8.md#module-0717096c6252) | part 8 | 44 |
-| <a id="module-14e9a16c1bc9"></a>[WitnessRefinementRuns.lean](../lean-declarations/becoming-core-part-8.md#module-14e9a16c1bc9) | part 8 | 25 |
+| <a id="module-14e9a16c1bc9"></a>[WitnessRefinementRuns.lean](../lean-declarations/becoming-core-part-8.md#module-14e9a16c1bc9) | part 8 | 23 |
 | <a id="module-a2a40d448b25"></a>[Witnesses.lean](../lean-declarations/becoming-core-part-8.md#module-a2a40d448b25) | part 8 | 0 |
 | <a id="module-7d8b73829c63"></a>[World.lean](../lean-declarations/becoming-core-part-8.md#module-7d8b73829c63) | part 8 | 2 |
 | <a id="module-9ee3e643d082"></a>[WorldRepresentation.lean](../lean-declarations/becoming-core-part-8.md#module-9ee3e643d082) | part 8 | 34 |

@@ -65,6 +65,7 @@ Correlated evidence: a source that is a function of another and fails with it ca
 | integration | [passages.json](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/zhonghua/passages.json) | — |
 | statement | [CIVILIZATION-THOUGHT-AND-BECOMING.md](../../history/CIVILIZATION-THOUGHT-AND-BECOMING.md) | — |
 | statement | [THE-THEORY-OF-BECOMING.md](../../history/THE-THEORY-OF-BECOMING.md) | — |
+| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261125T131745.089463Z/verification.json) | — |
 
 Aliases: `Copied witnesses change nothing`, `抄录之见证不改任何检查`, `Becoming.FaultEnvelopes.or_absorbed`
 

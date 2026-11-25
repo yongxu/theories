@@ -1786,7 +1786,7 @@ Definitions and types:
 <a id="module-a4c1ca9cdf38"></a>
 
 <details>
-<summary>GrammarConditionals.lean — 50 explicit declarations</summary>
+<summary>GrammarConditionals.lean — 51 explicit declarations</summary>
 
 [Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarConditionals.lean) · [Theory](../../chapters/06-CLASSICAL-TEXTS.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/README.md) · Core receipt: core layer, bytes as checked
 
@@ -1799,56 +1799,57 @@ Imports: `Becoming.GrammarCandidates`, `Becoming.GrammarLaws`
 | [Becoming.«亡者异当且仅当有后»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarConditionals.lean#L43) | 43 |
 | [Becoming.«亡而息之例»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarConditionals.lean#L49) | 49 |
 | [Becoming.«两向有常而无前不通之例»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarConditionals.lean#L57) | 57 |
-| [Becoming.«不有常而通之例»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarConditionals.lean#L67) | 67 |
-| [Becoming.«亡而通则异»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarConditionals.lean#L108) | 108 |
-| [Becoming.«有后而两向有常则通»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarConditionals.lean#L115) | 115 |
-| [Becoming.«异而两向有常则通»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarConditionals.lean#L127) | 127 |
-| [Becoming.«亡而两向有常则异当且仅当通»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarConditionals.lean#L138) | 138 |
-| [Becoming.«异而未亡之例»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarConditionals.lean#L146) | 146 |
-| [Becoming.«异而不通之例»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarConditionals.lean#L154) | 154 |
-| [Becoming.«通而不异之例»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarConditionals.lean#L165) | 165 |
-| [Becoming.«步皆分则皆亡»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarConditionals.lean#L174) | 174 |
-| [Becoming.«不有常而异且通之例»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarConditionals.lean#L181) | 181 |
-| [Becoming.«皆有后而步皆分则全生成»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarConditionals.lean#L226) | 226 |
-| [Becoming.«昼夜全生成»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarConditionals.lean#L233) | 233 |
-| [Becoming.«有亡而不全生成之例»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarConditionals.lean#L240) | 240 |
-| [Becoming.«步不分而不全生成之例»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarConditionals.lean#L245) | 245 |
-| [Becoming.«线不返则短于所列»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarConditionals.lean#L264) | 264 |
-| [Becoming.«不返而有限则非不穷»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarConditionals.lean#L287) | 287 |
-| [Becoming.counting_reach_lt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarConditionals.lean#L301) | 301 |
-| [Becoming.«无环而不穷之例»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarConditionals.lean#L308) | 308 |
-| [Becoming.«返而不穷之例»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarConditionals.lean#L315) | 315 |
-| [Becoming.«有限遍后而不返之例»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarConditionals.lean#L325) | 325 |
-| [Becoming.«遍后定前而无环之例»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarConditionals.lean#L342) | 342 |
-| [Becoming.«无异当且仅当不分续»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarConditionals.lean#L361) | 361 |
-| [Becoming.«静分续而有异之例»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarConditionals.lean#L367) | 367 |
-| [Becoming.«非有常之类不含于核之例»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarConditionals.lean#L373) | 373 |
-| [Becoming.«皆不生当且仅当皆非无缘»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarConditionals.lean#L394) | 394 |
-| [Becoming.«所依无则依者无»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarConditionals.lean#L407) | 407 |
-| [Becoming.«依之传»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarConditionals.lean#L414) | 414 |
-| [Becoming.«不依之例»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarConditionals.lean#L422) | 422 |
-| [Becoming.«无环则无俱有»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarConditionals.lean#L430) | 430 |
-| [Becoming.«生亡并之例»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarConditionals.lean#L444) | 444 |
-| [Becoming.«亡于静而住于一之例»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarConditionals.lean#L451) | 451 |
-| [Becoming.«无缘不住而他有后之例»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarConditionals.lean#L461) | 461 |
-| [Becoming.«自缘而不生之例»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarConditionals.lean#L470) | 470 |
-| [Becoming.«有前不有常而亡之例»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarConditionals.lean#L476) | 476 |
-| [Becoming.«不有常而不穷之例»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarConditionals.lean#L484) | 484 |
-| [Becoming.«无相而非亦无相之例»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarConditionals.lean#L511) | 511 |
-| [Becoming.«无能无所之例»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarConditionals.lean#L516) | 516 |
-| [Becoming.«像不保之例»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarConditionals.lean#L521) | 521 |
-| [Becoming.«类内有常则线相随»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarConditionals.lean#L539) | 539 |
-| [Becoming.«核同则同不穷»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarConditionals.lean#L560) | 560 |
-| [Becoming.«生于核下可变之例»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarConditionals.lean#L577) | 577 |
-| [Becoming.«不穷与亡不同核之例»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarConditionals.lean#L595) | 595 |
-| [Becoming.«逆核不含于核之例»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarConditionals.lean#L619) | 619 |
-| [Becoming.«无始而有终之例»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarConditionals.lean#L636) | 636 |
-| [Becoming.«依于无始而有始之例»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarConditionals.lean#L645) | 645 |
-| [Becoming.«相须之例»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarConditionals.lean#L671) | 671 |
+| [Becoming.toggling_option_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarConditionals.lean#L62) | 62 |
+| [Becoming.«不有常而通之例»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarConditionals.lean#L103) | 103 |
+| [Becoming.«亡而通则异»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarConditionals.lean#L113) | 113 |
+| [Becoming.«有后而两向有常则通»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarConditionals.lean#L120) | 120 |
+| [Becoming.«异而两向有常则通»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarConditionals.lean#L132) | 132 |
+| [Becoming.«亡而两向有常则异当且仅当通»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarConditionals.lean#L143) | 143 |
+| [Becoming.«异而未亡之例»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarConditionals.lean#L151) | 151 |
+| [Becoming.«异而不通之例»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarConditionals.lean#L159) | 159 |
+| [Becoming.«通而不异之例»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarConditionals.lean#L170) | 170 |
+| [Becoming.«步皆分则皆亡»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarConditionals.lean#L179) | 179 |
+| [Becoming.«不有常而异且通之例»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarConditionals.lean#L186) | 186 |
+| [Becoming.«皆有后而步皆分则全生成»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarConditionals.lean#L200) | 200 |
+| [Becoming.«昼夜全生成»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarConditionals.lean#L207) | 207 |
+| [Becoming.«有亡而不全生成之例»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarConditionals.lean#L214) | 214 |
+| [Becoming.«步不分而不全生成之例»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarConditionals.lean#L219) | 219 |
+| [Becoming.«线不返则短于所列»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarConditionals.lean#L238) | 238 |
+| [Becoming.«不返而有限则非不穷»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarConditionals.lean#L261) | 261 |
+| [Becoming.counting_reach_lt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarConditionals.lean#L275) | 275 |
+| [Becoming.«无环而不穷之例»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarConditionals.lean#L282) | 282 |
+| [Becoming.«返而不穷之例»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarConditionals.lean#L289) | 289 |
+| [Becoming.«有限遍后而不返之例»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarConditionals.lean#L299) | 299 |
+| [Becoming.«遍后定前而无环之例»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarConditionals.lean#L316) | 316 |
+| [Becoming.«无异当且仅当不分续»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarConditionals.lean#L335) | 335 |
+| [Becoming.«静分续而有异之例»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarConditionals.lean#L341) | 341 |
+| [Becoming.«非有常之类不含于核之例»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarConditionals.lean#L347) | 347 |
+| [Becoming.«皆不生当且仅当皆非无缘»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarConditionals.lean#L368) | 368 |
+| [Becoming.«所依无则依者无»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarConditionals.lean#L381) | 381 |
+| [Becoming.«依之传»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarConditionals.lean#L388) | 388 |
+| [Becoming.«不依之例»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarConditionals.lean#L396) | 396 |
+| [Becoming.«无环则无俱有»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarConditionals.lean#L404) | 404 |
+| [Becoming.«生亡并之例»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarConditionals.lean#L418) | 418 |
+| [Becoming.«亡于静而住于一之例»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarConditionals.lean#L425) | 425 |
+| [Becoming.«无缘不住而他有后之例»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarConditionals.lean#L435) | 435 |
+| [Becoming.«自缘而不生之例»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarConditionals.lean#L444) | 444 |
+| [Becoming.«有前不有常而亡之例»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarConditionals.lean#L450) | 450 |
+| [Becoming.«不有常而不穷之例»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarConditionals.lean#L458) | 458 |
+| [Becoming.«无相而非亦无相之例»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarConditionals.lean#L485) | 485 |
+| [Becoming.«无能无所之例»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarConditionals.lean#L490) | 490 |
+| [Becoming.«像不保之例»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarConditionals.lean#L495) | 495 |
+| [Becoming.«类内有常则线相随»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarConditionals.lean#L513) | 513 |
+| [Becoming.«核同则同不穷»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarConditionals.lean#L534) | 534 |
+| [Becoming.«生于核下可变之例»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarConditionals.lean#L551) | 551 |
+| [Becoming.«不穷与亡不同核之例»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarConditionals.lean#L569) | 569 |
+| [Becoming.«逆核不含于核之例»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarConditionals.lean#L593) | 593 |
+| [Becoming.«无始而有终之例»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarConditionals.lean#L610) | 610 |
+| [Becoming.«依于无始而有始之例»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarConditionals.lean#L619) | 619 |
+| [Becoming.«相须之例»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarConditionals.lean#L645) | 645 |
 
 Definitions and types:
 
-- `def` [Becoming.«依»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarConditionals.lean#L401) (L401)
+- `def` [Becoming.«依»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarConditionals.lean#L375) (L375)
 
 </details>
 

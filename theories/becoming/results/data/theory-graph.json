@@ -10073,7 +10073,7 @@
    "type": "module",
    "name": "Becoming.WitnessRefinementRuns",
    "level": "L1",
-   "theorems": 25,
+   "theorems": 23,
    "region": "knowing",
    "base": "frame",
    "on_grammar": false,

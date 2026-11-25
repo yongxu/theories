@@ -3494,76 +3494,76 @@ Imports: `Becoming.PartialReadout`
 | Theorem or lemma | Line |
 |---|---:|
 | [Becoming.CodeAcquisition.sub_add_of_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CodeAcquisition.lean#L55) | 55 |
-| [Becoming.CodeAcquisition.probe_readings](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CodeAcquisition.lean#L106) | 106 |
-| [Becoming.CodeAcquisition.acquired_exact](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CodeAcquisition.lean#L110) | 110 |
-| [Becoming.CodeAcquisition.acquired_every_expression](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CodeAcquisition.lean#L120) | 120 |
-| [Becoming.CodeAcquisition.renaming_keeps_values](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CodeAcquisition.lean#L134) | 134 |
-| [Becoming.CodeAcquisition.acquisition_draw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CodeAcquisition.lean#L157) | 157 |
-| [Becoming.CodeAcquisition.records_supply_evidence](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CodeAcquisition.lean#L200) | 200 |
-| [Becoming.CodeAcquisition.records_form_interpretation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CodeAcquisition.lean#L203) | 203 |
-| [Becoming.CodeAcquisition.train_of_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CodeAcquisition.lean#L213) | 213 |
-| [Becoming.CodeAcquisition.training_records](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CodeAcquisition.lean#L220) | 220 |
-| [Becoming.CodeAcquisition.training_installs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CodeAcquisition.lean#L225) | 225 |
-| [Becoming.CodeAcquisition.training_stock](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CodeAcquisition.lean#L230) | 230 |
-| [Becoming.CodeAcquisition.training_short](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CodeAcquisition.lean#L235) | 235 |
-| [Becoming.CodeAcquisition.trained_execution](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CodeAcquisition.lean#L245) | 245 |
-| [Becoming.CodeAcquisition.trained_execution_stock](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CodeAcquisition.lean#L252) | 252 |
-| [Becoming.CodeAcquisition.primitives_not_lumped](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CodeAcquisition.lean#L268) | 268 |
-| [Becoming.CodeAcquisition.primitives_no_exact](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CodeAcquisition.lean#L275) | 275 |
-| [Becoming.CodeAcquisition.novel_not_probe](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CodeAcquisition.lean#L291) | 291 |
-| [Becoming.CodeAcquisition.novel_execution](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CodeAcquisition.lean#L295) | 295 |
-| [Becoming.CodeAcquisition.installed_not_executed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CodeAcquisition.lean#L299) | 299 |
-| [Becoming.CodeAcquisition.missing_composite_no_code](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CodeAcquisition.lean#L304) | 304 |
-| [Becoming.CodeAcquisition.reversed_composite_switches](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CodeAcquisition.lean#L308) | 308 |
-| [Becoming.CodeAcquisition.wrong_order_fails_transfer](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CodeAcquisition.lean#L313) | 313 |
-| [Becoming.CodeAcquisition.equal_primitives_unresolved](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CodeAcquisition.lean#L317) | 317 |
-| [Becoming.CodeAcquisition.nonuniform_agrees_on_probes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CodeAcquisition.lean#L327) | 327 |
-| [Becoming.CodeAcquisition.nonuniform_fails_transfer](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CodeAcquisition.lean#L332) | 332 |
-| [Becoming.CodeAcquisition.choice_keeps_content](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CodeAcquisition.lean#L338) | 338 |
-| [Becoming.CodeAcquisition.step_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CodeAcquisition.lean#L348) | 348 |
-| [Becoming.CodeAcquisition.step_records](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CodeAcquisition.lean#L351) | 351 |
-| [Becoming.CodeAcquisition.step_installs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CodeAcquisition.lean#L356) | 356 |
-| [Becoming.CodeAcquisition.step_stock](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CodeAcquisition.lean#L361) | 361 |
-| [Becoming.CodeAcquisition.step_rests_when_short](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CodeAcquisition.lean#L366) | 366 |
-| [Becoming.CodeAcquisition.step_code_transfers](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CodeAcquisition.lean#L372) | 372 |
-| [Becoming.CodeAcquisition.step_evidence](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CodeAcquisition.lean#L378) | 378 |
-| [Becoming.CodeAcquisition.step_then_execute](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CodeAcquisition.lean#L384) | 384 |
-| [Becoming.CodeAcquisition.novel_after_step](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CodeAcquisition.lean#L392) | 392 |
-| [Becoming.CodeAcquisition.installed_without_execution](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CodeAcquisition.lean#L398) | 398 |
+| [Becoming.CodeAcquisition.probe_readings](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CodeAcquisition.lean#L102) | 102 |
+| [Becoming.CodeAcquisition.acquired_exact](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CodeAcquisition.lean#L106) | 106 |
+| [Becoming.CodeAcquisition.acquired_every_expression](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CodeAcquisition.lean#L116) | 116 |
+| [Becoming.CodeAcquisition.renaming_keeps_values](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CodeAcquisition.lean#L130) | 130 |
+| [Becoming.CodeAcquisition.acquisition_draw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CodeAcquisition.lean#L153) | 153 |
+| [Becoming.CodeAcquisition.records_supply_evidence](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CodeAcquisition.lean#L196) | 196 |
+| [Becoming.CodeAcquisition.records_form_interpretation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CodeAcquisition.lean#L199) | 199 |
+| [Becoming.CodeAcquisition.train_of_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CodeAcquisition.lean#L209) | 209 |
+| [Becoming.CodeAcquisition.training_records](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CodeAcquisition.lean#L216) | 216 |
+| [Becoming.CodeAcquisition.training_installs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CodeAcquisition.lean#L221) | 221 |
+| [Becoming.CodeAcquisition.training_stock](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CodeAcquisition.lean#L226) | 226 |
+| [Becoming.CodeAcquisition.training_short](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CodeAcquisition.lean#L231) | 231 |
+| [Becoming.CodeAcquisition.trained_execution](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CodeAcquisition.lean#L241) | 241 |
+| [Becoming.CodeAcquisition.trained_execution_stock](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CodeAcquisition.lean#L248) | 248 |
+| [Becoming.CodeAcquisition.primitives_not_lumped](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CodeAcquisition.lean#L264) | 264 |
+| [Becoming.CodeAcquisition.primitives_no_exact](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CodeAcquisition.lean#L271) | 271 |
+| [Becoming.CodeAcquisition.novel_not_probe](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CodeAcquisition.lean#L287) | 287 |
+| [Becoming.CodeAcquisition.novel_execution](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CodeAcquisition.lean#L291) | 291 |
+| [Becoming.CodeAcquisition.installed_not_executed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CodeAcquisition.lean#L295) | 295 |
+| [Becoming.CodeAcquisition.missing_composite_no_code](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CodeAcquisition.lean#L300) | 300 |
+| [Becoming.CodeAcquisition.reversed_composite_switches](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CodeAcquisition.lean#L304) | 304 |
+| [Becoming.CodeAcquisition.wrong_order_fails_transfer](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CodeAcquisition.lean#L309) | 309 |
+| [Becoming.CodeAcquisition.equal_primitives_unresolved](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CodeAcquisition.lean#L313) | 313 |
+| [Becoming.CodeAcquisition.nonuniform_agrees_on_probes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CodeAcquisition.lean#L323) | 323 |
+| [Becoming.CodeAcquisition.nonuniform_fails_transfer](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CodeAcquisition.lean#L328) | 328 |
+| [Becoming.CodeAcquisition.choice_keeps_content](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CodeAcquisition.lean#L334) | 334 |
+| [Becoming.CodeAcquisition.step_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CodeAcquisition.lean#L344) | 344 |
+| [Becoming.CodeAcquisition.step_records](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CodeAcquisition.lean#L347) | 347 |
+| [Becoming.CodeAcquisition.step_installs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CodeAcquisition.lean#L352) | 352 |
+| [Becoming.CodeAcquisition.step_stock](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CodeAcquisition.lean#L357) | 357 |
+| [Becoming.CodeAcquisition.step_rests_when_short](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CodeAcquisition.lean#L362) | 362 |
+| [Becoming.CodeAcquisition.step_code_transfers](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CodeAcquisition.lean#L368) | 368 |
+| [Becoming.CodeAcquisition.step_evidence](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CodeAcquisition.lean#L374) | 374 |
+| [Becoming.CodeAcquisition.step_then_execute](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CodeAcquisition.lean#L380) | 380 |
+| [Becoming.CodeAcquisition.novel_after_step](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CodeAcquisition.lean#L388) | 388 |
+| [Becoming.CodeAcquisition.installed_without_execution](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CodeAcquisition.lean#L394) | 394 |
 
 Definitions and types:
 
-- `inductive` [Becoming.CodeAcquisition.Expr](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CodeAcquisition.lean#L65) (L65)
-- `structure` [Becoming.CodeAcquisition.Code](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CodeAcquisition.lean#L72) (L72)
-- `def` [Becoming.CodeAcquisition.eval](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CodeAcquisition.lean#L79) (L79)
-- `def` [Becoming.CodeAcquisition.p0](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CodeAcquisition.lean#L86) (L86)
-- `def` [Becoming.CodeAcquisition.p1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CodeAcquisition.lean#L88) (L88)
-- `def` [Becoming.CodeAcquisition.orderProbe](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CodeAcquisition.lean#L90) (L90)
-- `structure` [Becoming.CodeAcquisition.Evidence](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CodeAcquisition.lean#L93) (L93)
-- `def` [Becoming.CodeAcquisition.observe](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CodeAcquisition.lean#L100) (L100)
-- `def` [Becoming.CodeAcquisition.acquire](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CodeAcquisition.lean#L103) (L103)
-- `def` [Becoming.CodeAcquisition.rename](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CodeAcquisition.lean#L125) (L125)
-- `def` [Becoming.CodeAcquisition.renamed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CodeAcquisition.lean#L131) (L131)
-- `def` [Becoming.CodeAcquisition.operationDraw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CodeAcquisition.lean#L150) (L150)
-- `def` [Becoming.CodeAcquisition.acquisitionDraw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CodeAcquisition.lean#L153) (L153)
-- `structure` [Becoming.CodeAcquisition.Learner](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CodeAcquisition.lean#L162) (L162)
-- `def` [Becoming.CodeAcquisition.trialRecords](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CodeAcquisition.lean#L169) (L169)
-- `def` [Becoming.CodeAcquisition.single](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CodeAcquisition.lean#L173) (L173)
-- `def` [Becoming.CodeAcquisition.valueOf](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CodeAcquisition.lean#L179) (L179)
-- `def` [Becoming.CodeAcquisition.orderValues](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CodeAcquisition.lean#L183) (L183)
-- `def` [Becoming.CodeAcquisition.readEvidence](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CodeAcquisition.lean#L187) (L187)
-- `def` [Becoming.CodeAcquisition.interpretationFromRecords](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CodeAcquisition.lean#L196) (L196)
-- `def` [Becoming.CodeAcquisition.train](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CodeAcquisition.lean#L208) (L208)
-- `def` [Becoming.CodeAcquisition.execute](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CodeAcquisition.lean#L239) (L239)
-- `def` [Becoming.CodeAcquisition.primitiveEvidence](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CodeAcquisition.lean#L261) (L261)
-- `def` [Becoming.CodeAcquisition.separated](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CodeAcquisition.lean#L264) (L264)
-- `def` [Becoming.CodeAcquisition.usual](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CodeAcquisition.lean#L282) (L282)
-- `def` [Becoming.CodeAcquisition.switched](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CodeAcquisition.lean#L284) (L284)
-- `def` [Becoming.CodeAcquisition.novel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CodeAcquisition.lean#L286) (L286)
-- `def` [Becoming.CodeAcquisition.initial](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CodeAcquisition.lean#L288) (L288)
-- `def` [Becoming.CodeAcquisition.nonuniform](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CodeAcquisition.lean#L323) (L323)
-- `def` [Becoming.CodeAcquisition.pick](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CodeAcquisition.lean#L335) (L335)
-- `def` [Becoming.CodeAcquisition.trainProcess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CodeAcquisition.lean#L345) (L345)
+- `inductive` [Becoming.CodeAcquisition.Expr](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CodeAcquisition.lean#L61) (L61)
+- `structure` [Becoming.CodeAcquisition.Code](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CodeAcquisition.lean#L68) (L68)
+- `def` [Becoming.CodeAcquisition.eval](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CodeAcquisition.lean#L75) (L75)
+- `def` [Becoming.CodeAcquisition.p0](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CodeAcquisition.lean#L82) (L82)
+- `def` [Becoming.CodeAcquisition.p1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CodeAcquisition.lean#L84) (L84)
+- `def` [Becoming.CodeAcquisition.orderProbe](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CodeAcquisition.lean#L86) (L86)
+- `structure` [Becoming.CodeAcquisition.Evidence](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CodeAcquisition.lean#L89) (L89)
+- `def` [Becoming.CodeAcquisition.observe](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CodeAcquisition.lean#L96) (L96)
+- `def` [Becoming.CodeAcquisition.acquire](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CodeAcquisition.lean#L99) (L99)
+- `def` [Becoming.CodeAcquisition.rename](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CodeAcquisition.lean#L121) (L121)
+- `def` [Becoming.CodeAcquisition.renamed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CodeAcquisition.lean#L127) (L127)
+- `def` [Becoming.CodeAcquisition.operationDraw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CodeAcquisition.lean#L146) (L146)
+- `def` [Becoming.CodeAcquisition.acquisitionDraw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CodeAcquisition.lean#L149) (L149)
+- `structure` [Becoming.CodeAcquisition.Learner](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CodeAcquisition.lean#L158) (L158)
+- `def` [Becoming.CodeAcquisition.trialRecords](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CodeAcquisition.lean#L165) (L165)
+- `def` [Becoming.CodeAcquisition.single](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CodeAcquisition.lean#L169) (L169)
+- `def` [Becoming.CodeAcquisition.valueOf](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CodeAcquisition.lean#L175) (L175)
+- `def` [Becoming.CodeAcquisition.orderValues](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CodeAcquisition.lean#L179) (L179)
+- `def` [Becoming.CodeAcquisition.readEvidence](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CodeAcquisition.lean#L183) (L183)
+- `def` [Becoming.CodeAcquisition.interpretationFromRecords](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CodeAcquisition.lean#L192) (L192)
+- `def` [Becoming.CodeAcquisition.train](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CodeAcquisition.lean#L204) (L204)
+- `def` [Becoming.CodeAcquisition.execute](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CodeAcquisition.lean#L235) (L235)
+- `def` [Becoming.CodeAcquisition.primitiveEvidence](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CodeAcquisition.lean#L257) (L257)
+- `def` [Becoming.CodeAcquisition.separated](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CodeAcquisition.lean#L260) (L260)
+- `def` [Becoming.CodeAcquisition.usual](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CodeAcquisition.lean#L278) (L278)
+- `def` [Becoming.CodeAcquisition.switched](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CodeAcquisition.lean#L280) (L280)
+- `def` [Becoming.CodeAcquisition.novel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CodeAcquisition.lean#L282) (L282)
+- `def` [Becoming.CodeAcquisition.initial](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CodeAcquisition.lean#L284) (L284)
+- `def` [Becoming.CodeAcquisition.nonuniform](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CodeAcquisition.lean#L319) (L319)
+- `def` [Becoming.CodeAcquisition.pick](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CodeAcquisition.lean#L331) (L331)
+- `def` [Becoming.CodeAcquisition.trainProcess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CodeAcquisition.lean#L341) (L341)
 
 </details>
 
@@ -4680,7 +4680,7 @@ Imports: `Becoming.Persistence`, `Becoming.Admission`, `Becoming.Grammar`
 | [Becoming.Web.renewingAlong_itself_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ContinuedClasses.lean#L219) | 219 |
 | [Becoming.Web.consumingAlong_itself_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ContinuedClasses.lean#L226) | 226 |
 | [Becoming.MergeClass.kept_renewed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ContinuedClasses.lean#L289) | 289 |
-| [Becoming.MergeClass.spent_consumed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ContinuedClasses.lean#L295) | 295 |
+| [Becoming.MergeClass.second_condition_consumed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ContinuedClasses.lean#L295) | 295 |
 | [Becoming.MergeClass.first_renews](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ContinuedClasses.lean#L301) | 301 |
 | [Becoming.MergeClass.first_consumes_along](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ContinuedClasses.lean#L311) | 311 |
 | [Becoming.MergeClass.readings](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ContinuedClasses.lean#L318) | 318 |
