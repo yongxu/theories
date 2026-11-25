@@ -616,7 +616,7 @@
         "n_complete": 4,
         "n_violations": 4,
         "observer_grain": "checkpoint_step_vs_horizon",
-        "planted_control_caught": false,
+        "planted_control_caught": true,
         "planted_control_tested": true,
         "premise_id": "la4_memoryless_1step_l1_envelope_vs_compounding",
         "statement": "Cumulative start-to-end 4-bin cell-mass L1 envelope does not exceed max adjacent 1-step envelope.",
@@ -671,5 +671,55 @@
       }
     ],
     "study_standing": "RETROSPECTIVE_CRACK_FINDER"
+  },
+  "v2_control_differenced_diagnostics": {
+    "feedforward:A2_minus_C1": {
+      "end_diff": -0.13130268576848045,
+      "max_abs_diff": 0.17397594115076498,
+      "max_e": 1.0754977671375057,
+      "refuted_at": null,
+      "refuted_excess_over_c1": false,
+      "start_diff": 0.0
+    },
+    "feedforward:A5_minus_C1": {
+      "end_diff": -0.15221050203604822,
+      "max_abs_diff": 0.16671844695449367,
+      "max_e": 1.0500639893542552,
+      "refuted_at": null,
+      "refuted_excess_over_c1": false,
+      "start_diff": 0.0
+    },
+    "recurrent:A2_minus_C1": {
+      "end_diff": 0.04888750000000003,
+      "max_abs_diff": 0.07699333333333333,
+      "max_e": 1.2476054103546423,
+      "refuted_at": null,
+      "refuted_excess_over_c1": false,
+      "start_diff": 0.0
+    },
+    "recurrent:A5_minus_C1": {
+      "end_diff": 0.17604750000000008,
+      "max_abs_diff": 0.17604750000000008,
+      "max_e": 1.014452896908492,
+      "refuted_at": null,
+      "refuted_excess_over_c1": false,
+      "start_diff": 0.0
+    },
+    "separable:A2_minus_C1": {
+      "end_diff": 0.0044834729880799395,
+      "max_abs_diff": 0.0044834729880799395,
+      "max_e": 1.0006999329487605,
+      "refuted_at": null,
+      "refuted_excess_over_c1": false,
+      "start_diff": 0.0
+    },
+    "separable:A5_minus_C1": {
+      "end_diff": 0.006992208893917384,
+      "max_abs_diff": 0.006992208893917384,
+      "max_e": 1.0049013914717808,
+      "refuted_at": null,
+      "refuted_excess_over_c1": false,
+      "start_diff": 0.0
+    }
   }
 }

@@ -280,11 +280,21 @@ def exact_one_sided_sign_test_p(n_wins: int, n_losses: int) -> float:
     return sum(math.comb(n, i) for i in range(n_wins, n + 1)) / (2**n)
 
 
-def _replay_trace_and_verify(rec: dict[str, Any], budget: int, latency: int) -> dict[str, Any]:
-    """Independently recompute every trial summary statistic strictly from its per-tick trace."""
+def _replay_trace_and_verify(
+    rec: dict[str, Any], budget: int, latency: int, horizon_ticks: int
+) -> dict[str, Any]:
+    """Independently recompute summary stats AND causal timestamps strictly from per-tick trace."""
     trace = rec.get("trace")
-    if not isinstance(trace, list) or not trace:
-        raise ValueError(f"Trial missing full per-tick trace: seed={rec.get('seed')} ctrl={rec.get('controller')}")
+    if not isinstance(trace, list) or len(trace) != horizon_ticks:
+        raise ValueError(
+            f"Trial trace length mismatch seed={rec.get('seed')} ctrl={rec.get('controller')}: "
+            f"expected {horizon_ticks}, got {len(trace) if isinstance(trace, list) else None}"
+        )
+    if [int(row["t"]) for row in trace] != list(range(horizon_ticks)):
+        raise ValueError(
+            f"Trial trace does not span consecutive ticks 0..{horizon_ticks - 1} for "
+            f"seed={rec.get('seed')} ctrl={rec.get('controller')}"
+        )
 
     peak_wal = max(
         max(int(row["wal_bytes_before"]), int(row["wal_bytes_after_write"]), int(row["wal_bytes_after_ckpt"]))
@@ -345,41 +355,133 @@ def _replay_trace_and_verify(rec: dict[str, Any], budget: int, latency: int) -> 
             f"max_queue_backlog mismatch seed={rec['seed']} ctrl={rec['controller']}: {max_q} != {rec['max_queue_backlog']}"
         )
 
-    # Check episode causality and late actuation directly
-    t_ev = rec["t_evidence_available"]
-    t_al = rec["t_alarm_fired"]
-    t_eff = rec["t_action_effective"]
-    t_br = rec["t_budget_breached"]
-    if t_al is not None:
-        if t_ev is not None and t_al < t_ev:
-            raise ValueError(f"Non-causal alarm seed={rec['seed']} ctrl={rec['controller']}: t_al={t_al} < t_ev={t_ev}")
-        if t_eff is not None and t_eff < t_al:
-            raise ValueError(
-                f"Non-causal actuation seed={rec['seed']} ctrl={rec['controller']}: t_eff={t_eff} < t_al={t_al}"
-            )
-    expected_late = bool(t_br is not None and (t_eff is None or t_eff >= t_br))
-    if expected_late != rec["late_actuation"]:
-        raise ValueError(
-            f"late_actuation mismatch seed={rec['seed']} ctrl={rec['controller']}: "
-            f"{expected_late} != {rec['late_actuation']}"
-        )
-
-    # Whenever forced_release happens while an alarm fired in an episode, check latency = ACTUATION_LATENCY_TICKS
+    # Independently replay episode state machine strictly from trace rows (never trusting summaries!)
+    prev_stalled = False
+    ep_avail: int | None = None
+    ep_alarm: int | None = None
+    ep_eff: int | None = None
+    ep_breach: int | None = None
+    first_avail: int | None = None
+    first_alarm: int | None = None
+    first_eff: int | None = None
+    breach_episode_id: int | None = None
+    current_episode_id = 0
+    episodes: dict[int, dict[str, int | None]] = {}
     active_alarm_t: int | None = None
+
     for row in trace:
         t = int(row["t"])
         if int(row["reader_started_dur"]) > 0:
             active_alarm_t = None
-        if bool(row["sig_yield"]) and (int(row["active_reader_initial_dur"]) > 0) and active_alarm_t is None:
-            active_alarm_t = t
-        if bool(row["forced_release"]):
+        if prev_stalled and ep_avail is None:
+            ep_avail = t
+            if first_avail is None:
+                first_avail = t
+
+        alarm_now = bool(row["sig_yield"])
+        if alarm_now:
+            if ep_alarm is None:
+                ep_alarm = t
+            if first_alarm is None:
+                first_alarm = t
+            if int(row["active_reader_initial_dur"]) > 0 and active_alarm_t is None:
+                active_alarm_t = t
+
+        forced_rel = bool(row["forced_release"])
+        natural_rel = bool(row["natural_release"])
+        if forced_rel:
             if active_alarm_t is None or (t - active_alarm_t) != latency:
                 raise ValueError(
                     f"Actuation latency mismatch seed={rec['seed']} ctrl={rec['controller']}: "
                     f"forced_release at {t}, alarm at {active_alarm_t}, expected delta={latency}"
                 )
-        if bool(row["forced_release"]) or bool(row["natural_release"]):
+            if ep_alarm is not None and ep_eff is None:
+                ep_eff = t
+                if first_eff is None:
+                    first_eff = t
+
+        if (
+            alarm_now
+            and bool(row["throttle"])
+            and (not bool(row["reader_active_end"]))
+            and (not natural_rel)
+            and ep_eff is None
+        ):
+            ep_eff = t
+            if first_eff is None:
+                first_eff = t
+
+        if forced_rel or natural_rel:
             active_alarm_t = None
+
+        tick_peak = max(
+            int(row["wal_bytes_before"]),
+            int(row["wal_bytes_after_write"]),
+            int(row["wal_bytes_after_ckpt"]),
+        )
+        if tick_peak > budget and ep_breach is None:
+            ep_breach = t
+            if breach_episode_id is None:
+                breach_episode_id = current_episode_id
+
+        episodes[current_episode_id] = {
+            "t_avail": ep_avail,
+            "t_alarm": ep_alarm,
+            "t_eff": ep_eff,
+            "t_breach": ep_breach,
+        }
+
+        if (
+            int(row["wal_bytes_after_ckpt"]) == 0
+            and not bool(row["reader_active_end"])
+            and (ep_avail is not None or ep_alarm is not None or ep_breach is not None)
+        ):
+            ep_avail = None
+            ep_alarm = None
+            ep_eff = None
+            ep_breach = None
+            current_episode_id += 1
+
+        prev_stalled = (int(row["busy"]) == 1) or (
+            int(row["log_frames"]) > 0 and int(row["ckpt_frames"]) < int(row["log_frames"])
+        )
+
+    if breach_episode_id is not None:
+        ep_info = episodes[breach_episode_id]
+        re_ev, re_al, re_eff, re_br = (
+            ep_info["t_avail"],
+            ep_info["t_alarm"],
+            ep_info["t_eff"],
+            ep_info["t_breach"],
+        )
+    else:
+        re_ev, re_al, re_eff, re_br = first_avail, first_alarm, first_eff, None
+
+    for key, re_val in (
+        ("t_evidence_available", re_ev),
+        ("t_alarm_fired", re_al),
+        ("t_action_effective", re_eff),
+        ("t_budget_breached", re_br),
+    ):
+        if rec[key] != re_val:
+            raise ValueError(
+                f"{key} mismatch seed={rec['seed']} ctrl={rec['controller']}: "
+                f"summary={rec[key]} != trace={re_val}"
+            )
+
+    if re_al is not None:
+        if re_ev is not None and re_al < re_ev:
+            raise ValueError(f"Non-causal alarm seed={rec['seed']} ctrl={rec['controller']}: t_al={re_al} < t_ev={re_ev}")
+        if re_eff is not None and re_eff < re_al:
+            raise ValueError(
+                f"Non-causal actuation seed={rec['seed']} ctrl={rec['controller']}: t_eff={re_eff} < t_al={re_al}"
+            )
+    expected_late = bool(re_br is not None and (re_eff is None or re_eff >= re_br))
+    if expected_late != rec["late_actuation"]:
+        raise ValueError(
+            f"late_actuation mismatch seed={rec['seed']} ctrl={rec['controller']}: "
+            f"{expected_late} != {rec['late_actuation']}"
+        )
 
     return {
         "peak_wal_bytes": peak_wal,
@@ -445,12 +547,36 @@ def _compare_pair(
     }
 
 
-def verify_sqlite_wal_batch_independently(batch_doc: dict[str, Any]) -> dict[str, Any]:
+def verify_sqlite_wal_batch_independently(
+    batch_doc: dict[str, Any], *, freeze_manifest_path: Path | None = None
+) -> dict[str, Any]:
     """Trace-replay audit and binding paired verdict for a prospective SQLite WAL batch JSON."""
     trials = batch_doc["trials"]
-    budget = int(batch_doc["config"]["wal_budget_bytes"])
-    latency = int(batch_doc["config"]["actuation_latency_ticks"])
-    controllers: list[str] = list(batch_doc["config"]["controllers"])
+    config = batch_doc["config"]
+    budget = int(config["wal_budget_bytes"])
+    latency = int(config["actuation_latency_ticks"])
+    horizon_ticks = int(config["horizon_ticks"])
+    controllers: list[str] = list(config["controllers"])
+    expected_seeds = [int(s) for s in config["seeds"]]
+    actual_seeds = [int(tr["seed"]) for tr in trials]
+    if not actual_seeds or actual_seeds != expected_seeds or len(set(actual_seeds)) != len(actual_seeds):
+        raise ValueError("Trial seeds do not match unique config['seeds'] sequence verbatim")
+
+    if freeze_manifest_path is not None:
+        if not freeze_manifest_path.exists():
+            raise ValueError(f"Freeze manifest not found: {freeze_manifest_path}")
+        manifest = json.loads(freeze_manifest_path.read_text(encoding="utf-8"))
+        if batch_doc.get("mode") != manifest.get("mode"):
+            raise ValueError(
+                f"Batch mode {batch_doc.get('mode')!r} != manifest mode {manifest.get('mode')!r}"
+            )
+        manifest_seeds = [int(s) for s in manifest.get("seeds", [])]
+        if actual_seeds != manifest_seeds:
+            raise ValueError(
+                f"Trial cohort differs from frozen manifest seeds ({len(actual_seeds)} vs {len(manifest_seeds)})"
+            )
+        if controllers != list(manifest.get("controllers", [])):
+            raise ValueError("Batch controllers do not match frozen manifest controllers verbatim")
 
     # Verify identical reader admissions across all paired controllers on every seed!
     for tr in trials:
@@ -472,7 +598,7 @@ def verify_sqlite_wal_batch_independently(batch_doc: dict[str, Any]) -> dict[str
         throttled_ticks = 0
         max_backlog = 0
         for tr in trials:
-            re = _replay_trace_and_verify(tr["results"][ctrl], budget, latency)
+            re = _replay_trace_and_verify(tr["results"][ctrl], budget, latency, horizon_ticks)
             if re["budget_breached"]:
                 breaches += 1
             if re["late_actuation"]:
@@ -525,10 +651,18 @@ def main() -> int:
         "sqlite_mechanics_probe": verify_sqlite_wal_mechanics_probe(),
         "batch_verdicts": {},
     }
+    here = Path(__file__).resolve().parent
+    manifest_by_mode = {
+        "batch1": here / "freeze_manifest.json",
+        "batch2": here / "freeze_manifest_batch2.json",
+    }
     for bpath in args.batches:
         with bpath.open("r", encoding="utf-8") as fh:
             bdoc = json.load(fh)
-        out["batch_verdicts"][str(bpath)] = verify_sqlite_wal_batch_independently(bdoc)
+        mpath = manifest_by_mode.get(str(bdoc.get("mode", "")))
+        out["batch_verdicts"][str(bpath)] = verify_sqlite_wal_batch_independently(
+            bdoc, freeze_manifest_path=mpath
+        )
     print(json.dumps(out, indent=2, sort_keys=True))
     return 0
 

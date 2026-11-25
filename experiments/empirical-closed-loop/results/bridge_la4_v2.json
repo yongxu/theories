@@ -616,7 +616,7 @@
         "n_complete": 4,
         "n_violations": 4,
         "observer_grain": "checkpoint_step_vs_horizon",
-        "planted_control_caught": false,
+        "planted_control_caught": true,
         "planted_control_tested": true,
         "premise_id": "la4_memoryless_1step_l1_envelope_vs_compounding",
         "statement": "Cumulative start-to-end 4-bin cell-mass L1 envelope does not exceed max adjacent 1-step envelope.",

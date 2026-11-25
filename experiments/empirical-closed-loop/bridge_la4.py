@@ -265,8 +265,8 @@ def run_bridge(
     shared_arm_rows = [{"group": k, **l1_stats[k]} for k in shared_arm_keys]
     planted_group = _checkpoint_l1_drift_stats(
         {
-            0: [{"disturbance": 0.1, "kept": 1.0}, {"disturbance": 0.24, "kept": 1.0}, {"disturbance": 0.35, "kept": 0.0}],
-            1: [{"disturbance": 0.1, "kept": 1.0}, {"disturbance": 0.24, "kept": 1.0}, {"disturbance": 0.35, "kept": 0.0}],
+            0: [{"disturbance": 0.10, "kept": 1.0}, {"disturbance": 0.26, "kept": 1.0}, {"disturbance": 0.26, "kept": 1.0}],
+            1: [{"disturbance": 0.10, "kept": 1.0}, {"disturbance": 0.10, "kept": 1.0}, {"disturbance": 0.26, "kept": 1.0}],
         },
         field="disturbance",
         scale=1000,

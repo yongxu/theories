@@ -87,14 +87,15 @@ class FiberWitnessPair:
 
 @dataclass(frozen=True)
 class StructuralCheckEvidence:
-    """Raw per-record structural check outcomes paired with planted failing controls."""
+    """Raw records + check callable evaluated live against planted failing records."""
 
-    check_outcomes: tuple[bool, ...]
+    records: tuple[Any, ...]
+    check_fn: Any
+    planted_bad_records: tuple[Any, ...]
     missing_count: int
-    planted_outcomes: tuple[bool, ...]
     mechanism: str
     scope_condition: str
-    violation_witnesses: tuple[Any, ...] = ()
+    witness_fn: Any = None
 
 
 def run_structural_check(
@@ -107,22 +108,17 @@ def run_structural_check(
     scope_condition: str,
     witness_fn: Any = None,
 ) -> StructuralCheckEvidence:
-    """Evaluate ``check_fn`` uniformly across raw records and planted violating records."""
-    outcomes: list[bool] = []
-    witnesses: list[Any] = []
-    for rec in records:
-        ok = bool(check_fn(rec))
-        outcomes.append(ok)
-        if not ok:
-            witnesses.append(witness_fn(rec) if witness_fn is not None else rec)
-    planted_outcomes = tuple(bool(check_fn(rec)) for rec in planted_bad_records)
+    """Bind raw records, check predicate, and planted failing records for live ledger evaluation."""
+    if not callable(check_fn):
+        raise ComputedLedgerError("run_structural_check requires a callable check_fn")
     return StructuralCheckEvidence(
-        check_outcomes=tuple(outcomes),
+        records=tuple(records),
+        check_fn=check_fn,
+        planted_bad_records=tuple(planted_bad_records),
         missing_count=missing_count,
-        planted_outcomes=planted_outcomes,
         mechanism=mechanism,
         scope_condition=scope_condition,
-        violation_witnesses=tuple(witnesses),
+        witness_fn=witness_fn,
     )
 
 
@@ -268,26 +264,25 @@ def classify_premise_from_evidence(
     fs = bundle.fiber_split
     seq = bundle.stream
 
-    # Validate structural outcomes eagerly if provided.
+    # Evaluate structural predicate live over raw records and planted violating records.
     st_n_complete = 0
     st_n_violations = 0
     st_planted_tested = False
     st_planted_caught = False
+    st_violation_witnesses: list[Any] = []
     if st is not None:
-        if not all(isinstance(ok, bool) for ok in st.check_outcomes):
-            raise ComputedLedgerError(f"{bundle.premise_id}: check_outcomes must be booleans")
-        if not all(isinstance(ok, bool) for ok in st.planted_outcomes):
-            raise ComputedLedgerError(f"{bundle.premise_id}: planted_outcomes must be booleans")
+        if not callable(st.check_fn):
+            raise ComputedLedgerError(f"{bundle.premise_id}: check_fn must be callable")
         if st.missing_count < 0:
             raise ComputedLedgerError(f"{bundle.premise_id}: missing_count must be >= 0")
-        st_n_complete = len(st.check_outcomes)
-        st_n_violations = sum(1 for ok in st.check_outcomes if not ok)
-        st_planted_tested = len(st.planted_outcomes) > 0
-        st_planted_caught = any(not ok for ok in st.planted_outcomes)
-        if st_n_violations > 0 and len(st.violation_witnesses) == 0:
-            raise ComputedLedgerError(
-                f"{bundle.premise_id}: {st_n_violations} violations reported without concrete violation_witnesses"
-            )
+        for rec in st.records:
+            st_n_complete += 1
+            if not bool(st.check_fn(rec)):
+                st_n_violations += 1
+                st_violation_witnesses.append(st.witness_fn(rec) if st.witness_fn is not None else rec)
+        planted_outcomes = [bool(st.check_fn(rec)) for rec in st.planted_bad_records]
+        st_planted_tested = len(planted_outcomes) > 0
+        st_planted_caught = any(not ok for ok in planted_outcomes)
 
     # Validate witness pairs witness distinct trace IDs, identical observables, and outcome separation.
     valid_witnesses: list[FiberWitnessPair] = []
@@ -317,6 +312,8 @@ def classify_premise_from_evidence(
     control_event_count: int | None = None
     control_mean_shift: float | None = None
     if attr is not None:
+        if attr.missing_count < 0:
+            raise ComputedLedgerError(f"{bundle.premise_id}: attribution missing_count must be >= 0")
         if attr.control_events:
             if not all(isinstance(e, bool) for e in attr.control_events):
                 raise ComputedLedgerError(f"{bundle.premise_id}: control_events must be booleans")
@@ -344,6 +341,16 @@ def classify_premise_from_evidence(
             if control_mean_shift > attr.control_drift_tolerance:
                 control_drifted = True
 
+    # Evaluate sequential stream eagerly so any refutation takes precedence over blockers or ARCH_ENFORCED.
+    seq_res: EProcessResult | None = None
+    if seq is not None and len(seq.observations) > 0:
+        seq_res = _run_ville_from_evidence(seq)
+
+    combined_missing = max(
+        st.missing_count if st is not None else 0,
+        attr.missing_count if attr is not None else 0,
+    )
+
     base: dict[str, Any] = {
         "premise_id": bundle.premise_id,
         "statement": bundle.statement,
@@ -354,18 +361,18 @@ def classify_premise_from_evidence(
         "extra_metrics": dict(bundle.extra_metrics),
     }
 
-    # Precedence (anti-gaming): concrete counterexamples / fiber splits BEFORE blockers so missingness
-    # or unmeasured requirements can NEVER hide an observed violation.
+    # Strict anti-hiding precedence: ALL observed refutations & fiber splits run BEFORE blockers
+    # or ARCH_ENFORCED, so conflicting streams/missingness can NEVER mask a failure or pass ARCH_ENFORCED.
     # 1. Deterministic structural check violation -> ONLINE_REFUTED
     if st is not None and st_n_violations > 0:
         base["bucket"] = "ONLINE_REFUTED"
         base["method"] = "deterministic_structural_check"
         base["n_complete"] = st_n_complete
         base["n_violations"] = st_n_violations
-        base["missing_count"] = st.missing_count
+        base["missing_count"] = combined_missing
         base["planted_control_tested"] = st_planted_tested
         base["planted_control_caught"] = st_planted_caught
-        base["violation_witnesses"] = list(st.violation_witnesses[:10])
+        base["violation_witnesses"] = st_violation_witnesses[:10]
         base["ville_is_conditional_null_not_pathwise_MonitorSound"] = True
         return base
 
@@ -387,16 +394,48 @@ def classify_premise_from_evidence(
         base["notes"] = fs.notes
         return base
 
-    # 3. Unmeasured requirements -> UNKNOWN_UNRESOLVED
+    # 3. Sequential Ville e-process refutation beats attribution blockers and structural passes!
+    if seq is not None and seq_res is not None and seq_res.refuted:
+        res = seq_res
+        base["method"] = res.method
+        base["alpha"] = str(seq.alpha)
+        base["threshold"] = str(Fraction(1) / seq.alpha)
+        base["n_observations"] = res.n_steps
+        base["e_value"] = res.e_value
+        base["max_e"] = res.max_e
+        base["final_log_e"] = res.final_log_e
+        base["max_log_e"] = res.max_log_e
+        base["ville_is_conditional_null_not_pathwise_MonitorSound"] = True
+        t_alarm = res.refuted_at
+        t_boundary = seq.t_boundary_crossed if seq.t_boundary_crossed is not None else res.collapsed_at
+        t_avail = seq.t_evidence_available if seq.t_evidence_available is not None else t_alarm
+        t_eff = seq.t_action_effective
+        if t_eff is not None and t_boundary is not None:
+            before_collapse: bool | None = t_eff < t_boundary
+        else:
+            before_collapse = res.refuted_before_collapse
+        base["bucket"] = "ONLINE_REFUTED"
+        base["refuted_at"] = t_alarm
+        base["wealth_at_refutation"] = res.e_value_at_refutation
+        base["t_evidence_available"] = t_avail
+        base["t_alarm_fired"] = t_alarm
+        base["t_action_effective"] = t_eff
+        base["t_boundary_crossed"] = t_boundary
+        base["collapsed_at"] = res.collapsed_at
+        base["refuted_before_collapse"] = before_collapse
+        base["slack_at_refutation"] = res.headroom_at_refutation
+        return base
+
+    # 4. Unmeasured requirements -> UNKNOWN_UNRESOLVED
     if attr is not None and attr.unmeasured_requirements:
         base["bucket"] = "UNKNOWN_UNRESOLVED"
         base["unresolved_reason"] = "unmeasured_requirements"
         base["unmeasured_requirements"] = list(attr.unmeasured_requirements)
-        base["missing_count"] = attr.missing_count
+        base["missing_count"] = combined_missing
         base["total_count"] = attr.total_count
         return base
 
-    # 4. Mechanically evaluated matched-control drift -> UNKNOWN_UNRESOLVED
+    # 5. Mechanically evaluated matched-control drift -> UNKNOWN_UNRESOLVED
     if attr is not None and control_drifted:
         base["bucket"] = "UNKNOWN_UNRESOLVED"
         base["unresolved_reason"] = "matched_control_drifted"
@@ -406,20 +445,29 @@ def classify_premise_from_evidence(
             base["control_event_count"] = control_event_count
         if control_mean_shift is not None:
             base["control_mean_shift"] = control_mean_shift
-        base["missing_count"] = attr.missing_count
+        base["missing_count"] = combined_missing
         base["total_count"] = attr.total_count
         return base
 
-    # 5. Deterministic structural check (0 violations): verify completeness and planted negative control
-    if st is not None:
-        if st.missing_count > 0:
-            base["bucket"] = "UNKNOWN_UNRESOLVED"
+    # 6. Combined missingness blocks universal certification
+    if combined_missing > 0:
+        base["bucket"] = "UNKNOWN_UNRESOLVED"
+        if st is not None:
             base["unresolved_reason"] = "missing_receipts_block_universal_claim"
             base["n_complete"] = st_n_complete
-            base["missing_count"] = st.missing_count
             base["mechanism"] = st.mechanism
             base["scope_condition"] = st.scope_condition
-            return base
+        elif seq is not None and seq_res is not None:
+            base["unresolved_reason"] = "incomplete_observations_no_refutation"
+            base["total_count"] = attr.total_count if attr is not None else 0
+        else:
+            base["unresolved_reason"] = "missing_receipts"
+            base["total_count"] = attr.total_count if attr is not None else 0
+        base["missing_count"] = combined_missing
+        return base
+
+    # 7. Deterministic structural check (0 violations, 0 missing, no refuting seq/blockers):
+    if st is not None:
         if not (st_planted_tested and st_planted_caught and st_n_complete >= 1):
             base["bucket"] = "UNKNOWN_UNRESOLVED"
             base["unresolved_reason"] = "missing_or_failed_planted_control"
@@ -434,21 +482,13 @@ def classify_premise_from_evidence(
         base["planted_control_caught"] = True
         return base
 
-    # 6. Missing data without a sequential refutation blocks certification
-    if attr is not None and attr.missing_count > 0 and seq is None:
-        base["bucket"] = "UNKNOWN_UNRESOLVED"
-        base["unresolved_reason"] = "missing_receipts"
-        base["missing_count"] = attr.missing_count
-        base["total_count"] = attr.total_count
-        return base
-
-    # 5. Sequential Ville e-process classification
+    # 8. Unrefuted sequential Ville e-process classification
     if seq is not None:
-        if len(seq.observations) == 0:
+        if seq_res is None:
             base["bucket"] = "UNKNOWN_UNRESOLVED"
             base["unresolved_reason"] = "empty_observation_stream"
             return base
-        res = _run_ville_from_evidence(seq)
+        res = seq_res
         base["method"] = res.method
         base["alpha"] = str(seq.alpha)
         base["threshold"] = str(Fraction(1) / seq.alpha)
@@ -458,35 +498,6 @@ def classify_premise_from_evidence(
         base["final_log_e"] = res.final_log_e
         base["max_log_e"] = res.max_log_e
         base["ville_is_conditional_null_not_pathwise_MonitorSound"] = True
-
-        if res.refuted:
-            t_alarm = res.refuted_at
-            t_boundary = seq.t_boundary_crossed if seq.t_boundary_crossed is not None else res.collapsed_at
-            t_avail = seq.t_evidence_available if seq.t_evidence_available is not None else t_alarm
-            t_eff = seq.t_action_effective
-            if t_eff is not None and t_boundary is not None:
-                before_collapse: bool | None = t_eff < t_boundary
-            else:
-                before_collapse = res.refuted_before_collapse
-            base["bucket"] = "ONLINE_REFUTED"
-            base["refuted_at"] = t_alarm
-            base["wealth_at_refutation"] = res.e_value_at_refutation
-            base["t_evidence_available"] = t_avail
-            base["t_alarm_fired"] = t_alarm
-            base["t_action_effective"] = t_eff
-            base["t_boundary_crossed"] = t_boundary
-            base["collapsed_at"] = res.collapsed_at
-            base["refuted_before_collapse"] = before_collapse
-            base["slack_at_refutation"] = res.headroom_at_refutation
-            return base
-
-        # If data are incomplete and stream did not refute, cannot claim slack over whole cohort
-        if attr is not None and attr.missing_count > 0:
-            base["bucket"] = "UNKNOWN_UNRESOLVED"
-            base["unresolved_reason"] = "incomplete_observations_no_refutation"
-            base["missing_count"] = attr.missing_count
-            base["total_count"] = attr.total_count
-            return base
 
         max_log_val = (
             res.max_log_e

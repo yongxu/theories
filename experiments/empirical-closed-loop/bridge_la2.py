@@ -221,7 +221,8 @@ def run_bridge(
         scope_condition="LA2 unread condition seeds, pairwise steps 4..8 (in-sample finite runs)",
         witness_fn=_first_pairwise_drop,
     )
-    unread_viols = sum(1 for ok in unread_structural.check_outcomes if not ok)
+    unread_viols = sum(1 for r in unread_runs if not _unread_pairwise_monotone(r))
+    unread_planted_caught = not _unread_pairwise_monotone(planted_unread_run)
 
     b_unread = PremiseEvidenceBundle(
         premise_id="la2_unread_monotone_lock_steps_4_8",
@@ -230,7 +231,7 @@ def run_bridge(
         observer_grain="trajectory_step_shares",
         evidence_basis=(
             f"{unread_viols}/{len(unread_runs)} pairwise step-4..8 violations across unread seeds; "
-            f"planted dip caught={any(not ok for ok in unread_structural.planted_outcomes)}"
+            f"planted dip caught={unread_planted_caught}"
         ),
         structural=unread_structural,
     )

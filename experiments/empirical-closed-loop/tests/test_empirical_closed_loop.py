@@ -12,7 +12,6 @@ from fractions import Fraction
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-REPO_ROOT = ROOT.parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
@@ -68,7 +67,9 @@ class AntiGamingLedgerTests(unittest.TestCase):
                 )
 
     def test_fiber_witness_pair_validation(self) -> None:
-        def _make(tid_a: str, tid_b: str, obs_a: object, obs_b: object, out_a: bool, out_b: bool) -> PremiseEvidenceBundle:
+        def _make(
+            tid_a: str, tid_b: str, obs_a: object, obs_b: object, out_a: bool, out_b: bool
+        ) -> PremiseEvidenceBundle:
             return PremiseEvidenceBundle(
                 premise_id="p_fiber",
                 statement="Fiber witness check",
@@ -104,7 +105,7 @@ class AntiGamingLedgerTests(unittest.TestCase):
         self.assertEqual(valid["bucket"], "CONE_UNREFUTABLE_BLIND_SPOT")
         self.assertTrue(valid["witness_pairs"][0]["obs_equal"])
 
-    def test_structural_check_planted_control_and_precedence(self) -> None:
+    def test_structural_check_live_execution_and_conflict_precedence(self) -> None:
         # Missing planted failure blocks ARCH_ENFORCED -> UNKNOWN_UNRESOLVED
         no_fail_planted = run_structural_check(
             [1, 2, 3], lambda x: x > 0, [4], missing_count=0, mechanism="pos", scope_condition="test"
@@ -122,7 +123,7 @@ class AntiGamingLedgerTests(unittest.TestCase):
         self.assertEqual(res_vacuous["bucket"], "UNKNOWN_UNRESOLVED")
         self.assertEqual(res_vacuous["unresolved_reason"], "missing_or_failed_planted_control")
 
-        # Concrete violation MUST beat unmeasured_requirements (no hiding behind blockers!)
+        # Concrete violation beats unmeasured_requirements (no hiding behind blockers!)
         viol_st = run_structural_check(
             [1, -2, 3], lambda x: x > 0, [-1], missing_count=2, mechanism="pos", scope_condition="test"
         )
@@ -138,23 +139,63 @@ class AntiGamingLedgerTests(unittest.TestCase):
             )
         )
         self.assertEqual(res_viol["bucket"], "ONLINE_REFUTED")
+        self.assertEqual(res_viol["violation_witnesses"], [-2])
 
-        # Violations without concrete witnesses must fail loudly
+        # Astra Blocking #2 regression: passing structural + missingness + refuting stream CANNOT grant ARCH_ENFORCED
+        passing_st = run_structural_check(
+            [1], lambda x: x > 0, [-1], missing_count=0, mechanism="pos", scope_condition="test"
+        )
+        refuting_seq = SequentialStreamEvidence(
+            method="betting_kt",
+            alpha=Fraction(1, 20),
+            null_bound=0.10,
+            observations=tuple([1.0] * 10),
+        )
+        res_conflict_seq = classify_premise_from_evidence(
+            PremiseEvidenceBundle(
+                premise_id="p_conflict_seq",
+                statement="Refuting stream beats passing structural + missing attribution.",
+                lean_ref="Becoming.PremiseRecognition.archEnforced_slack_handoff",
+                observer_grain="test",
+                evidence_basis="test",
+                structural=passing_st,
+                attribution=AttributionEvidence(missing_count=7, total_count=8),
+                stream=refuting_seq,
+            )
+        )
+        self.assertEqual(res_conflict_seq["bucket"], "ONLINE_REFUTED")
+
+        # Without refuting stream, attr.missing_count=7 MUST still block ARCH_ENFORCED -> UNKNOWN_UNRESOLVED
+        res_conflict_missing = classify_premise_from_evidence(
+            PremiseEvidenceBundle(
+                premise_id="p_conflict_missing",
+                statement="Attribution missingness blocks ARCH_ENFORCED.",
+                lean_ref="Becoming.PremiseRecognition.archEnforced_slack_handoff",
+                observer_grain="test",
+                evidence_basis="test",
+                structural=passing_st,
+                attribution=AttributionEvidence(missing_count=7, total_count=8),
+            )
+        )
+        self.assertEqual(res_conflict_missing["bucket"], "UNKNOWN_UNRESOLVED")
+        self.assertEqual(res_conflict_missing["missing_count"], 7)
+
+        # Non-callable check_fn fails loudly
         with self.assertRaises(ComputedLedgerError):
             classify_premise_from_evidence(
                 PremiseEvidenceBundle(
-                    premise_id="p_empty_w",
-                    statement="Violation without witness must fail.",
+                    premise_id="p_bad_fn",
+                    statement="Non-callable structural predicate must fail.",
                     lean_ref="Becoming.PremiseRecognition.archEnforced_slack_handoff",
                     observer_grain="test",
                     evidence_basis="test",
                     structural=StructuralCheckEvidence(
-                        check_outcomes=(True, False),
+                        records=(1,),
+                        check_fn="not_callable",
+                        planted_bad_records=(-1,),
                         missing_count=0,
-                        planted_outcomes=(False,),
                         mechanism="pos",
                         scope_condition="test",
-                        violation_witnesses=(),
                     ),
                 )
             )
@@ -181,7 +222,6 @@ class AntiGamingLedgerTests(unittest.TestCase):
         self.assertEqual(drifted["unresolved_reason"], "matched_control_drifted")
         self.assertAlmostEqual(drifted["control_mean_shift"], 0.22, places=6)
 
-        # Common-mode drift added equally to arm & control cancels in run_control_differenced_eprocess
         ctrl = [0.10 + 0.01 * t for t in range(25)]
         arm_same = [x for x in ctrl]
         res_diff = run_control_differenced_eprocess(arm_same, ctrl, mu0_diff=0.0, alpha=Fraction(1, 20))
@@ -206,8 +246,16 @@ class FreezeAndIndependentCheckTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             wal.run_batch(
                 mode="batch1",
-                seeds=wal.PILOT_SEEDS,  # overlaps pilot_seeds_excluded!
+                seeds=wal.PILOT_SEEDS,
                 controllers=wal.BATCH1_CONTROLLERS,
+                freeze_manifest_path=manifest_path,
+                freeze_sha=actual_sha,
+            )
+        with self.assertRaises(ValueError):
+            wal.run_batch(
+                mode="batch1",
+                seeds=wal.BATCH1_SEEDS,
+                controllers=("wal_size_only",),
                 freeze_manifest_path=manifest_path,
                 freeze_sha=actual_sha,
             )
@@ -226,34 +274,47 @@ class FreezeAndIndependentCheckTests(unittest.TestCase):
                     freeze_sha=tmp_sha,
                 )
 
-    def test_independent_trace_checks_catch_tampering(self) -> None:
+    def test_independent_trace_checks_catch_tampering_and_cohort_edits(self) -> None:
         batch1_path = ROOT / "results" / "batch1_sqlite_wal.json"
-        doc = json.loads(batch1_path.read_text(encoding="utf-8"))
-        # Clean check succeeds
-        verdict = ic.verify_sqlite_wal_batch_independently(doc)
+        batch2_path = ROOT / "results" / "batch2_sqlite_wal.json"
+        m1 = ROOT / "freeze_manifest.json"
+        m2 = ROOT / "freeze_manifest_batch2.json"
+        doc1 = json.loads(batch1_path.read_text(encoding="utf-8"))
+        doc2 = json.loads(batch2_path.read_text(encoding="utf-8"))
+
+        verdict = ic.verify_sqlite_wal_batch_independently(doc1, freeze_manifest_path=m1)
         self.assertEqual(verdict["controllers"]["ville_checkpoint_v1"]["breaches"], 0)
         self.assertEqual(verdict["controllers"]["wal_size_only"]["breaches"], 30)
 
-        # Tampered peak_wal_bytes caught
-        bad_peak = copy.deepcopy(doc)
-        bad_peak["trials"][0]["results"]["wal_size_only"]["peak_wal_bytes"] -= 1
+        # Astra Blocking #1: dropping seed 2037 must be caught against freeze manifest & config
+        dropped_2037 = copy.deepcopy(doc2)
+        dropped_2037["trials"] = [t for t in dropped_2037["trials"] if t["seed"] != 2037]
         with self.assertRaises(ValueError):
-            ic.verify_sqlite_wal_batch_independently(bad_peak)
+            ic.verify_sqlite_wal_batch_independently(dropped_2037, freeze_manifest_path=m2)
+        dropped_2037["config"]["seeds"] = [s for s in dropped_2037["config"]["seeds"] if s != 2037]
+        with self.assertRaises(ValueError):
+            ic.verify_sqlite_wal_batch_independently(dropped_2037, freeze_manifest_path=m2)
 
-        # Tampered late_actuation caught
-        bad_late = copy.deepcopy(doc)
-        bad_late["trials"][0]["results"]["wal_size_only"]["late_actuation"] = not bad_late["trials"][0]["results"]["wal_size_only"]["late_actuation"]
+        # Astra Blocking #1: truncating trace below 60 consecutive ticks must be caught
+        short_trace = copy.deepcopy(doc1)
+        short_trace["trials"][0]["results"]["wal_size_only"]["trace"] = short_trace["trials"][0]["results"]["wal_size_only"]["trace"][:59]
         with self.assertRaises(ValueError):
-            ic.verify_sqlite_wal_batch_independently(bad_late)
+            ic.verify_sqlite_wal_batch_independently(short_trace, freeze_manifest_path=m1)
+
+        # Astra Blocking #1: clearing t_budget_breached and late_actuation together must be caught
+        cleared_breach = copy.deepcopy(doc1)
+        cleared_breach["trials"][0]["results"]["wal_size_only"]["t_budget_breached"] = None
+        cleared_breach["trials"][0]["results"]["wal_size_only"]["late_actuation"] = False
+        with self.assertRaises(ValueError):
+            ic.verify_sqlite_wal_batch_independently(cleared_breach, freeze_manifest_path=m1)
 
         # Broken reader admission parity caught
-        bad_readers = copy.deepcopy(doc)
+        bad_readers = copy.deepcopy(doc1)
         bad_readers["trials"][0]["results"]["wal_size_only"]["readers_admitted"] += 1
         with self.assertRaises(ValueError):
-            ic.verify_sqlite_wal_batch_independently(bad_readers)
+            ic.verify_sqlite_wal_batch_independently(bad_readers, freeze_manifest_path=m1)
 
     def test_all_saved_results_and_raw_corpora(self) -> None:
-        # Verify mechanics probe runs on real SQLite 3.54.0
         probe = ic.verify_sqlite_wal_mechanics_probe()
         self.assertEqual(probe["page_size"], 4096)
         self.assertEqual(probe["pinned_ckpt"][0], 1)
@@ -261,7 +322,6 @@ class FreezeAndIndependentCheckTests(unittest.TestCase):
         self.assertEqual(probe["released_ckpt"][0], 0)
         self.assertEqual(probe["released_wal_after_ckpt"], 0)
 
-        # Raw corpus checks match saved Bridge 1-3 JSONs
         raw_ad = ic.verify_agentdojo_raw_counts()
         res_ad = json.loads((ROOT / "results" / "bridge_agentdojo.json").read_text(encoding="utf-8"))
         self.assertEqual(raw_ad["total_rows"], 320)
@@ -278,18 +338,21 @@ class FreezeAndIndependentCheckTests(unittest.TestCase):
         self.assertTrue(res_la2["controls"]["planted_or_one_note_caught"])
 
         raw_la4 = ic.verify_la4_raw_counts()
-        res_la4_v2 = json.loads((ROOT / "results" / "bridge_la4_v2.json").read_text(encoding="utf-8"))
-        self.assertEqual(raw_la4["total_run_files"], 480)
-        self.assertEqual(raw_la4["frozen_outcomes"]["feedforward"]["P2"], "unresolved")
-        self.assertEqual(res_la4_v2["c1_static_null_false_refutations"]["separable"]["refuted_seeds"], 0)
-        self.assertEqual(res_la4_v2["c1_static_null_false_refutations"]["feedforward"]["refuted_seeds"], 9)
-        self.assertFalse(res_la4_v2["v2_control_differenced_diagnostics"]["feedforward:A2_minus_C1"]["refuted_excess_over_c1"])
+        for fname in ("bridge_la4.json", "bridge_la4_v2.json"):
+            res_la4 = json.loads((ROOT / "results" / fname).read_text(encoding="utf-8"))
+            self.assertEqual(raw_la4["total_run_files"], 480)
+            self.assertEqual(raw_la4["frozen_outcomes"]["feedforward"]["P2"], "unresolved")
+            self.assertEqual(res_la4["c1_static_null_false_refutations"]["separable"]["refuted_seeds"], 0)
+            self.assertEqual(res_la4["c1_static_null_false_refutations"]["feedforward"]["refuted_seeds"], 9)
+            self.assertTrue(res_la4["ledger"]["premises"][3]["planted_control_caught"])
+            self.assertFalse(res_la4["v2_control_differenced_diagnostics"]["feedforward:A2_minus_C1"]["refuted_excess_over_c1"])
 
-        # Prospective Batch 2 trace verification & disjointness
         b1 = json.loads((ROOT / "results" / "batch1_sqlite_wal.json").read_text(encoding="utf-8"))
         b2 = json.loads((ROOT / "results" / "batch2_sqlite_wal.json").read_text(encoding="utf-8"))
         self.assertTrue(set(b1["config"]["seeds"]).isdisjoint(set(b2["config"]["seeds"])))
-        v2 = ic.verify_sqlite_wal_batch_independently(b2)
+        v2 = ic.verify_sqlite_wal_batch_independently(
+            b2, freeze_manifest_path=ROOT / "freeze_manifest_batch2.json"
+        )
         self.assertEqual(v2["controllers"]["wal_size_only"]["breaches"], 29)
         self.assertEqual(v2["controllers"]["ville_actuation_aware_v2"]["breaches"], 0)
         self.assertLess(
