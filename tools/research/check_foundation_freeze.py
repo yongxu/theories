@@ -59,12 +59,17 @@ _STRIP_NEXT = {
 _DECL_NAME_RE = re.compile(
     r"\b(?:theorem|lemma|def|structure|inductive)\s+((?:«[^»\n]+»|[\w\'.])+)"
 )
-_TOP_DECL_RE = re.compile(
-    r"^(?:@\[[^\]]+\]\s*)*(?:(?:protected|local|scoped)\s+)*(?:theorem|lemma|def|abbrev|structure|inductive|class)\s+((?:«[^»\n]+»|[\w\'.])+)(?=\s|[:(\[{⦃]|$)"
-    r"|^(?:@\[[^\]]+\]\s*)*(?:(?:protected|local|scoped)\s+)*instance(?:\s*\(\s*priority\s*:=[^)]+\))?\s+((?:«[^»\n]+»|[\w\'.])+)(?=\s|[:(\[{⦃]|$)"
-)
-_NS_LINE_RE = re.compile(
-    r"^(?:(namespace)\s+([\w\'.«»]+)|(section)(?:\s+([\w\'.«»]+))?|(end)(?:\s+([\w\'.«»]+))?)\b"
+_DECL_MODS = r"(?:@\[[^\]]+\]\s+|(?:protected|local|scoped|noncomputable|partial|unsafe)\s+)*"
+_LEAN_TOKEN = r"(?:«[^»\n]+»|[\w\'.])+"
+_SCOPE_DECL_SCAN_RE = re.compile(
+    r"^[ \t]*(?:"
+    r"(namespace)[ \t]+(" + _LEAN_TOKEN + r")"
+    r"|(section)(?:[ \t]+(" + _LEAN_TOKEN + r"))?(?=[ \t]*$)"
+    r"|(end)(?:[ \t]+(" + _LEAN_TOKEN + r"))?(?=[ \t]*$)"
+    r"|(?:" + _DECL_MODS + r")(theorem|lemma|def|abbrev|structure|inductive|class)\s+(" + _LEAN_TOKEN + r")(?=\s|[:(\[{⦃]|$)"
+    r"|(?:" + _DECL_MODS + r")instance(?:\s*\(\s*priority\s*:=[^)]+\))?\s+(" + _LEAN_TOKEN + r")(?=\s|[:(\[{⦃]|$)"
+    r")",
+    re.M,
 )
 _LEAN_IDENT_RE = re.compile(r"(?:«[^»\n]+»|[\w']+)(?:\.(?:«[^»\n]+»|[\w']+))*")
 _IMPORT_RE = re.compile(
@@ -93,6 +98,39 @@ def _split_lean_name(name: str) -> tuple[str, ...]:
     if cur or not comps:
         comps.append("".join(cur))
     return tuple(comps)
+
+
+def _pop_lean_scope(
+    stack: list[tuple[int, str, str | None, bool]],
+    end_name: str | None,
+) -> None:
+    """Pop matching namespace/section frame(s) including compound `end A.B` closers."""
+    if not stack:
+        return
+    if not end_name:
+        top_gid = stack[-1][0]
+        while stack and stack[-1][0] == top_gid:
+            stack.pop()
+        return
+    e_comps = _split_lean_name(end_name)
+    pos = len(stack) - 1
+    e_idx = len(e_comps) - 1
+    while pos >= 0 and e_idx >= 0:
+        if stack[pos][2] == e_comps[e_idx]:
+            e_idx -= 1
+            pos -= 1
+        else:
+            break
+    if e_idx < 0:
+        del stack[pos + 1 :]
+        return
+    for idx in range(len(stack) - 1, -1, -1):
+        if stack[idx][2] == e_comps[0]:
+            del stack[idx:]
+            return
+    top_gid = stack[-1][0]
+    while stack and stack[-1][0] == top_gid:
+        stack.pop()
 
 
 def _is_lean_true_ident(token: str) -> bool:
@@ -446,33 +484,33 @@ def _find_missing_source_decls(
     receipt_decl_names: set[str],
 ) -> list[str]:
     rnames_tuples = {_split_lean_name(rn) for rn in receipt_decl_names}
-    stack: list[tuple[str, list[str]]] = []
+    stack: list[tuple[int, str, str | None, bool]] = []
     missing: list[str] = []
-    for line in stripped_src.splitlines():
-        s = line.strip()
-        if not s:
-            continue
-        nm_m = _NS_LINE_RE.match(s)
-        if nm_m:
-            if nm_m.group(1) == "namespace":
-                stack.append(("ns", list(_split_lean_name(nm_m.group(2)))))
-            elif nm_m.group(3) == "section":
-                sec_name = nm_m.group(4)
-                stack.append(("sec", list(_split_lean_name(sec_name)) if sec_name else []))
-            elif nm_m.group(5) == "end":
-                if stack:
-                    stack.pop()
-            continue
-        dm = _TOP_DECL_RE.match(s)
-        if dm:
-            raw_tok = dm.group(1) or dm.group(2)
-            if dm.group(2) and raw_tok == "where":
+    gid = 0
+    for sm in _SCOPE_DECL_SCAN_RE.finditer(stripped_src):
+        if sm.group(1) == "namespace":
+            gid += 1
+            for comp in _split_lean_name(sm.group(2)):
+                stack.append((gid, "ns", comp, False))
+        elif sm.group(3) == "section":
+            gid += 1
+            sec_name = sm.group(4)
+            if sec_name:
+                for comp in _split_lean_name(sec_name):
+                    stack.append((gid, "sec", comp, False))
+            else:
+                stack.append((gid, "sec", None, False))
+        elif sm.group(5) == "end":
+            _pop_lean_scope(stack, sm.group(6))
+        else:
+            raw_tok = sm.group(8) or sm.group(9)
+            if sm.group(9) and raw_tok == "where":
                 continue
             comps = _split_lean_name(raw_tok)
             if comps and comps[0] == "_root_":
                 full = comps[1:]
             else:
-                ns_parts = [p for kind, parts in stack if kind == "ns" for p in parts]
+                ns_parts = [comp for _, kind, comp, _ in stack if kind == "ns" and comp is not None]
                 full = tuple(ns_parts) + comps
             if full not in rnames_tuples:
                 missing.append(f"{mod_name}:{'.'.join(full)}")
@@ -1166,8 +1204,8 @@ def scan_flagship_lean_files(
         r"\b(" + "|".join(re.escape(tok) for tok in forbidden_tokens) + r")\b"
     )
     hollow_raw = bar2.get("hollow_firewall_patterns") or [
-        r"(?:fun|λ)\s*\(*\s*(?:«[^»\n]+»|[\w']+)\s*:\s*(?:(?:«?_root_»?)\.)?«?Unit»?\s*\)*\s*(?:=>|↦)",
-        r"(?:K6EthicsFirewallProp|masterSpine_cannot_entail_unrestricted|whole_becoming_master_theorem|seamLoop_metaethical_firewall).{0,160}?(?:fun|λ)\s*\(*\s*(?:«[^»\n]+»|[\w']+)\s*(?::\s*(?:(?:«?_root_»?)\.)?«?Unit»?\s*)?\)*\s*(?:=>|↦)",
+        r"(?:fun|λ)\s*\(*\s*(?:«[^»\n]+»|[\w']+)\s*:\s*\(*\s*(?:(?:«?_root_»?)\.)?«?Unit»?\s*\)*\s*(?:=>|↦)",
+        r"(?:K6EthicsFirewallProp|masterSpine_cannot_entail_unrestricted|whole_becoming_master_theorem|seamLoop_metaethical_firewall).{0,160}?(?:fun|λ)\s*\(*\s*(?:«[^»\n]+»|[\w']+)\s*(?::\s*\(*\s*(?:(?:«?_root_»?)\.)?«?Unit»?\s*\)*\s*)?\)*\s*(?:=>|↦)",
     ]
     hollow_prefix_res: list[re.Pattern[str]] = []
     for pat in hollow_raw:
@@ -1267,57 +1305,39 @@ def scan_flagship_lean_files(
                 if decl_name not in raw_matched_decls:
                     raw_matched_decls.append(decl_name)
 
-        part_c_thm_re = re.compile(
-            r"^(?:@\[[^\]]+\]\s*)*(?:(?:protected|local|scoped)\s+)*(?:theorem|lemma)\s+((?:«[^»\n]+»|[\w'.])+)(?=\s|[:(\[{⦃]|$)"
-        )
-        pc_stack: list[tuple[str, tuple[str, ...], bool]] = []
-        offset = 0
-        for raw_line in part_c_code.splitlines(keepends=True):
-            s = raw_line.strip()
-            if s:
-                nm_m = _NS_LINE_RE.match(s)
-                if nm_m:
-                    if nm_m.group(1) == "namespace":
-                        comps = _split_lean_name(nm_m.group(2))
-                        pc_stack.append(("ns", comps, allow_ns and ("PartC" in comps)))
-                    elif nm_m.group(3) == "section":
-                        sec_name = nm_m.group(4)
-                        comps = _split_lean_name(sec_name) if sec_name else ()
-                        pc_stack.append(("sec", comps, allow_sec and ("PartC" in comps)))
-                    elif nm_m.group(5) == "end":
-                        end_name = nm_m.group(6)
-                        if not end_name:
-                            if pc_stack:
-                                pc_stack.pop()
-                        else:
-                            e_comps = _split_lean_name(end_name)
-                            popped = False
-                            for idx in range(len(pc_stack) - 1, -1, -1):
-                                f_comps = pc_stack[idx][1]
-                                if len(f_comps) >= len(e_comps) and f_comps[-len(e_comps):] == e_comps:
-                                    del pc_stack[idx:]
-                                    popped = True
-                                    break
-                            if not popped and pc_stack:
-                                pc_stack.pop()
-                elif any(is_pc for _, _, is_pc in pc_stack):
-                    dm = part_c_thm_re.match(s)
-                    if dm:
-                        first_pc = next(i for i, (_, _, is_pc) in enumerate(pc_stack) if is_pc)
-                        ns_parts = [
-                            p
-                            for kind, comps, _ in pc_stack[first_pc:]
-                            if kind == "ns"
-                            for p in comps
-                        ]
-                        q_name = ".".join(ns_parts + [dm.group(1)]) if ns_parts else dm.group(1)
-                        abs_end = offset + raw_line.find(s) + dm.end()
-                        if reject_trivial and _is_trivial_true_decl(part_c_code, abs_end):
-                            if q_name not in part_c_rejected_trivial:
-                                part_c_rejected_trivial.append(q_name)
-                        elif q_name not in raw_matched_decls:
-                            raw_matched_decls.append(q_name)
-            offset += len(raw_line)
+        pc_stack: list[tuple[int, str, str | None, bool]] = []
+        pc_gid = 0
+        for sm in _SCOPE_DECL_SCAN_RE.finditer(part_c_code):
+            if sm.group(1) == "namespace":
+                pc_gid += 1
+                comps = _split_lean_name(sm.group(2))
+                for comp in comps:
+                    pc_stack.append((pc_gid, "ns", comp, allow_ns and (comp == "PartC")))
+            elif sm.group(3) == "section":
+                pc_gid += 1
+                sec_name = sm.group(4)
+                if sec_name:
+                    comps = _split_lean_name(sec_name)
+                    for comp in comps:
+                        pc_stack.append((pc_gid, "sec", comp, allow_sec and (comp == "PartC")))
+                else:
+                    pc_stack.append((pc_gid, "sec", None, False))
+            elif sm.group(5) == "end":
+                _pop_lean_scope(pc_stack, sm.group(6))
+            elif sm.group(7) in ("theorem", "lemma") and any(is_pc for _, _, _, is_pc in pc_stack):
+                first_pc = next(i for i, (_, _, _, is_pc) in enumerate(pc_stack) if is_pc)
+                ns_parts = [
+                    comp
+                    for _, kind, comp, _ in pc_stack[first_pc:]
+                    if kind == "ns" and comp is not None
+                ]
+                tok = sm.group(8)
+                q_name = ".".join(ns_parts + [tok]) if ns_parts else tok
+                if reject_trivial and _is_trivial_true_decl(part_c_code, sm.end()):
+                    if q_name not in part_c_rejected_trivial:
+                        part_c_rejected_trivial.append(q_name)
+                elif q_name not in raw_matched_decls:
+                    raw_matched_decls.append(q_name)
 
         rejected_set = set(part_c_rejected_trivial)
         part_c_matched_decls = [d for d in raw_matched_decls if d not in rejected_set]
