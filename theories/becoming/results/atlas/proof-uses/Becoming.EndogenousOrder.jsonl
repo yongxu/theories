@@ -1,3 +1,56 @@
+{"name": "Becoming.EndogenousOrder.CoupledEndingOrderCase.adds_ord", "uses": []}
+{"name": "Becoming.EndogenousOrder.CoupledEndingOrderCase.agree_ord", "uses": []}
+{"name": "Becoming.EndogenousOrder.CoupledEndingOrderCase.bad_acting", "uses": []}
+{"name": "Becoming.EndogenousOrder.CoupledEndingOrderCase.bad_balances", "uses": []}
+{"name": "Becoming.EndogenousOrder.CoupledEndingOrderCase.bad_dependent", "uses": []}
+{"name": "Becoming.EndogenousOrder.CoupledEndingOrderCase.bad_descended", "uses": []}
+{"name": "Becoming.EndogenousOrder.CoupledEndingOrderCase.coupled_ord", "uses": []}
+{"name": "Becoming.EndogenousOrder.CoupledEndingOrderCase.enough_ord", "uses": []}
+{"name": "Becoming.EndogenousOrder.CoupledEndingOrderCase.excess_ord", "uses": []}
+{"name": "Becoming.EndogenousOrder.CoupledEndingOrderCase.gated_ord", "uses": []}
+{"name": "Becoming.EndogenousOrder.CoupledEndingOrderCase.offBase_ord", "uses": []}
+{"name": "Becoming.EndogenousOrder.CoupledEndingOrderCase.ownBase_ord", "uses": []}
+{"name": "Becoming.EndogenousOrder.CoupledEndingOrderCase.ownEq_ord", "uses": []}
+{"name": "Becoming.EndogenousOrder.CoupledEndingOrderCase.probed_ord", "uses": []}
+{"name": "Becoming.EndogenousOrder.CoupledEndingOrderCase.ranks", "uses": ["Becoming.EndogenousOrder.CoupledEndingOrderCase.adds_ord", "Becoming.EndogenousOrder.CoupledEndingOrderCase.agree_ord", "Becoming.EndogenousOrder.CoupledEndingOrderCase.bad_acting", "Becoming.EndogenousOrder.CoupledEndingOrderCase.bad_balances", "Becoming.EndogenousOrder.CoupledEndingOrderCase.bad_dependent", "Becoming.EndogenousOrder.CoupledEndingOrderCase.bad_descended", "Becoming.EndogenousOrder.CoupledEndingOrderCase.coupled_ord", "Becoming.EndogenousOrder.CoupledEndingOrderCase.enough_ord", "Becoming.EndogenousOrder.CoupledEndingOrderCase.excess_ord", "Becoming.EndogenousOrder.CoupledEndingOrderCase.gated_ord", "Becoming.EndogenousOrder.CoupledEndingOrderCase.offBase_ord", "Becoming.EndogenousOrder.CoupledEndingOrderCase.ownBase_ord", "Becoming.EndogenousOrder.CoupledEndingOrderCase.ownEq_ord", "Becoming.EndogenousOrder.CoupledEndingOrderCase.probed_ord", "Becoming.EndogenousOrder.CoupledEndingOrderCase.reads_ord", "Becoming.EndogenousOrder.CoupledEndingOrderCase.start_ord", "Becoming.EndogenousOrder.adaptive_order_joins_coupledEnding"]}
+{"name": "Becoming.EndogenousOrder.CoupledEndingOrderCase.reads_ord", "uses": []}
+{"name": "Becoming.EndogenousOrder.CoupledEndingOrderCase.start_ord", "uses": []}
+{"name": "Becoming.EndogenousOrder.CourseMenuGateCase.apart_cr", "uses": []}
+{"name": "Becoming.EndogenousOrder.CourseMenuGateCase.dMem_cr", "uses": []}
+{"name": "Becoming.EndogenousOrder.CourseMenuGateCase.drop₁_cr", "uses": []}
+{"name": "Becoming.EndogenousOrder.CourseMenuGateCase.drop₂_cr", "uses": []}
+{"name": "Becoming.EndogenousOrder.CourseMenuGateCase.gdd_cut₁", "uses": []}
+{"name": "Becoming.EndogenousOrder.CourseMenuGateCase.gdd_cut₂", "uses": []}
+{"name": "Becoming.EndogenousOrder.CourseMenuGateCase.gdr_adm₂", "uses": []}
+{"name": "Becoming.EndogenousOrder.CourseMenuGateCase.gdr_cut₁", "uses": []}
+{"name": "Becoming.EndogenousOrder.CourseMenuGateCase.grd_adm₁", "uses": []}
+{"name": "Becoming.EndogenousOrder.CourseMenuGateCase.grd_cut₂", "uses": []}
+{"name": "Becoming.EndogenousOrder.CourseMenuGateCase.grr_adm₁", "uses": []}
+{"name": "Becoming.EndogenousOrder.CourseMenuGateCase.grr_adm₂", "uses": []}
+{"name": "Becoming.EndogenousOrder.CourseMenuGateCase.narrow_spec_cr", "uses": []}
+{"name": "Becoming.EndogenousOrder.CourseMenuGateCase.obstruction", "uses": ["Becoming.EndogenousOrder.CourseMenuGateCase.apart_cr", "Becoming.EndogenousOrder.CourseMenuGateCase.dMem_cr", "Becoming.EndogenousOrder.CourseMenuGateCase.drop₁_cr", "Becoming.EndogenousOrder.CourseMenuGateCase.drop₂_cr", "Becoming.EndogenousOrder.CourseMenuGateCase.narrow_spec_cr", "Becoming.EndogenousOrder.CourseMenuGateCase.overtaken₁_cr", "Becoming.EndogenousOrder.CourseMenuGateCase.overtaken₂_cr", "Becoming.EndogenousOrder.CourseMenuGateCase.rMem_cr", "Becoming.EndogenousOrder.CourseMenuGateCase.tc_le", "Becoming.EndogenousOrder.CourseMenuGateCase.tempt₁_cr", "Becoming.EndogenousOrder.CourseMenuGateCase.tempt₂_cr", "Becoming.EndogenousOrder.CourseMenuGateCase.tu1_le", "Becoming.EndogenousOrder.CourseMenuGateCase.tu2_le", "Becoming.EndogenousOrder.CourseMenuGateCase.udd_adm₁", "Becoming.EndogenousOrder.CourseMenuGateCase.udd_adm₂", "Becoming.EndogenousOrder.CourseMenuGateCase.udd_cut₁", "Becoming.EndogenousOrder.CourseMenuGateCase.udd_cut₂", "Becoming.EndogenousOrder.CourseMenuGateCase.udr_adm₁", "Becoming.EndogenousOrder.CourseMenuGateCase.udr_cut₂", "Becoming.EndogenousOrder.CourseMenuGateCase.urd_adm₂", "Becoming.EndogenousOrder.CourseMenuGateCase.urd_cut₁", "Becoming.EndogenousOrder.CourseMenuGateCase.urr_adm₁", "Becoming.EndogenousOrder.CourseMenuGateCase.urr_adm₂", "Becoming.EndogenousOrder.CourseMenuGateCase.wide_spec_cr", "Becoming.EndogenousOrder.course_menu_widening_nash_obstruction"]}
+{"name": "Becoming.EndogenousOrder.CourseMenuGateCase.overtaken₁_cr", "uses": []}
+{"name": "Becoming.EndogenousOrder.CourseMenuGateCase.overtaken₂_cr", "uses": []}
+{"name": "Becoming.EndogenousOrder.CourseMenuGateCase.rMem_cr", "uses": []}
+{"name": "Becoming.EndogenousOrder.CourseMenuGateCase.restoration", "uses": ["Becoming.EndogenousOrder.CourseMenuGateCase.gdd_cut₁", "Becoming.EndogenousOrder.CourseMenuGateCase.gdd_cut₂", "Becoming.EndogenousOrder.CourseMenuGateCase.gdr_adm₂", "Becoming.EndogenousOrder.CourseMenuGateCase.gdr_cut₁", "Becoming.EndogenousOrder.CourseMenuGateCase.grd_adm₁", "Becoming.EndogenousOrder.CourseMenuGateCase.grd_cut₂", "Becoming.EndogenousOrder.CourseMenuGateCase.grr_adm₁", "Becoming.EndogenousOrder.CourseMenuGateCase.grr_adm₂", "Becoming.EndogenousOrder.CourseMenuGateCase.restored₁_cr", "Becoming.EndogenousOrder.CourseMenuGateCase.restored₂_cr", "Becoming.EndogenousOrder.CourseMenuGateCase.wide_spec_cr", "Becoming.EndogenousOrder.reciprocal_gate_restores_viable_nash"]}
+{"name": "Becoming.EndogenousOrder.CourseMenuGateCase.restored₁_cr", "uses": []}
+{"name": "Becoming.EndogenousOrder.CourseMenuGateCase.restored₂_cr", "uses": []}
+{"name": "Becoming.EndogenousOrder.CourseMenuGateCase.tc_le", "uses": []}
+{"name": "Becoming.EndogenousOrder.CourseMenuGateCase.tempt₁_cr", "uses": []}
+{"name": "Becoming.EndogenousOrder.CourseMenuGateCase.tempt₂_cr", "uses": []}
+{"name": "Becoming.EndogenousOrder.CourseMenuGateCase.tu1_le", "uses": []}
+{"name": "Becoming.EndogenousOrder.CourseMenuGateCase.tu2_le", "uses": []}
+{"name": "Becoming.EndogenousOrder.CourseMenuGateCase.udd_adm₁", "uses": []}
+{"name": "Becoming.EndogenousOrder.CourseMenuGateCase.udd_adm₂", "uses": []}
+{"name": "Becoming.EndogenousOrder.CourseMenuGateCase.udd_cut₁", "uses": []}
+{"name": "Becoming.EndogenousOrder.CourseMenuGateCase.udd_cut₂", "uses": []}
+{"name": "Becoming.EndogenousOrder.CourseMenuGateCase.udr_adm₁", "uses": []}
+{"name": "Becoming.EndogenousOrder.CourseMenuGateCase.udr_cut₂", "uses": []}
+{"name": "Becoming.EndogenousOrder.CourseMenuGateCase.urd_adm₂", "uses": []}
+{"name": "Becoming.EndogenousOrder.CourseMenuGateCase.urd_cut₁", "uses": []}
+{"name": "Becoming.EndogenousOrder.CourseMenuGateCase.urr_adm₁", "uses": []}
+{"name": "Becoming.EndogenousOrder.CourseMenuGateCase.urr_adm₂", "uses": []}
+{"name": "Becoming.EndogenousOrder.CourseMenuGateCase.wide_spec_cr", "uses": []}
 {"name": "Becoming.EndogenousOrder.CourseNashObstructionWitness.adm1Bool_iff", "uses": ["Becoming.EndogenousOrder.CourseNashObstructionWitness.nash_dependent", "Becoming.ListTests.and_true_iff"]}
 {"name": "Becoming.EndogenousOrder.CourseNashObstructionWitness.adm2Bool_iff", "uses": ["Becoming.EndogenousOrder.CourseNashObstructionWitness.nash_dependent", "Becoming.ListTests.and_true_iff"]}
 {"name": "Becoming.EndogenousOrder.CourseNashObstructionWitness.gateOpen_true_iff_p1", "uses": ["Becoming.EndogenousOrder.CourseNashObstructionWitness.waitsAll_restrain_p1", "Becoming.Withholding.withholding_spreads"]}

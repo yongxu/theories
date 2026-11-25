@@ -2,30 +2,48 @@
 {"name": "Becoming.EndogenousDetectionRace.cadence2_readAtSpanEnd", "uses": ["Becoming.EndogenousDetectionRace.cadence2_mod", "Becoming.Naturals.lt_of_add_lt_add_left", "Becoming.le_dest"]}
 {"name": "Becoming.EndogenousDetectionRace.cadence3_mod", "uses": []}
 {"name": "Becoming.EndogenousDetectionRace.cadence3_readAtSpanEnd", "uses": ["Becoming.EndogenousDetectionRace.cadence3_mod", "Becoming.Naturals.lt_of_add_lt_add_left", "Becoming.le_dest"]}
+{"name": "Becoming.EndogenousDetectionRace.capture_locks_registration", "uses": ["Becoming.CoreHelpers.natBlt_false_iff", "Becoming.EndogenousDetectionRace.gated_eq_closed", "Becoming.EndogenousDetectionRace.lockout_pure_extract", "Becoming.EndogenousDetectionRace.loopOrbit_strainWorld", "Becoming.EndogenousDetectionRace.watch_thin_in_time", "Becoming.le_dest"]}
+{"name": "Becoming.EndogenousDetectionRace.clockLoop_state", "uses": ["Becoming.EndogenousDetectionRace.extractClock_snd"]}
+{"name": "Becoming.EndogenousDetectionRace.clock_reading_survives", "uses": ["Becoming.CoreHelpers.natBle_true_iff", "Becoming.EndogenousDetectionRace.clockLoop_state", "Becoming.le_dest"]}
 {"name": "Becoming.EndogenousDetectionRace.closedSplit_exchange_saves_stock", "uses": ["Becoming.EndogenousDetectionRace.hi_lo_hc", "Becoming.EndogenousDetectionRace.hi_lo_ho", "Becoming.EndogenousDetectionRace.hi_strict", "Becoming.EndogenousDetectionRace.mark_beyond_succ", "Becoming.EndogenousDetectionRace.mark_eq_thinned", "Becoming.EndogenousDetectionRace.mark_turned_admits_iff", "Becoming.EndogenousDetectionRace.mask_involutive", "Becoming.le_dest"]}
 {"name": "Becoming.EndogenousDetectionRace.closedSplit_silenced_collapses", "uses": ["Becoming.CoreHelpers.natBlt_true_iff", "Becoming.EndogenousDetectionRace.closed_trap_outlives_loss", "Becoming.EndogenousDetectionRace.gate_extract", "Becoming.EndogenousDetectionRace.mark_beyond_succ", "Becoming.EndogenousDetectionRace.mark_never_eq_pre", "Becoming.EndogenousDetectionRace.not_admits_of_le", "Becoming.EndogenousDetectionRace.silencing_consensus"]}
 {"name": "Becoming.EndogenousDetectionRace.closedSplit_unstrained_no_false_turn", "uses": ["Becoming.ClosedCapture.Drawn.pool_favours", "Becoming.EndogenousDetectionRace.mark_beyond_succ", "Becoming.EndogenousDetectionRace.mark_never_eq_pre", "Becoming.EndogenousDetectionRace.mask_involutive", "Becoming.EndogenousDetectionRace.region_stays"]}
 {"name": "Becoming.EndogenousDetectionRace.closed_race_registration_irrelevant", "uses": ["Becoming.ClosedCapture.join_alike"]}
 {"name": "Becoming.EndogenousDetectionRace.closed_trap_outlives_loss", "uses": ["Becoming.ClosedCapture.Drawn.pool_reads", "Becoming.ClosedCapture.Drawn.through_locks", "Becoming.ClosedCapture.Thinned.lossStep_accrues", "Becoming.ClosedCapture.join_course", "Becoming.ClosedCapture.lock_outlives_loss", "Becoming.EndogenousDetectionRace.mark_never_eq_pre", "Becoming.Pace.paced_shift", "Becoming.RuleCapture.CarrierCounts.raises", "Becoming.RuleCapture.CarrierCounts.upper"]}
+{"name": "Becoming.EndogenousDetectionRace.cond_same", "uses": []}
 {"name": "Becoming.EndogenousDetectionRace.count_view_invariant", "uses": []}
 {"name": "Becoming.EndogenousDetectionRace.emergentRace_eq_closedOrbit_before", "uses": ["Becoming.EndogenousDetectionRace.gated_eq_closed", "Becoming.EndogenousDetectionRace.race_stock_is_gated"]}
 {"name": "Becoming.EndogenousDetectionRace.emergentRace_stabilizes_from", "uses": ["Becoming.EndogenousDetectionRace.gate.eq_1", "Becoming.EndogenousDetectionRace.race_stock_is_gated", "Becoming.EndogenousDetectionRace.wEndo_stepStock_safe_ge", "Becoming.total_congr"]}
 {"name": "Becoming.EndogenousDetectionRace.exchangeLoop_eq_of_d01", "uses": ["Becoming.EndogenousDetectionRace.exchange_detects", "Becoming.le_dest"]}
 {"name": "Becoming.EndogenousDetectionRace.exchangeLoop_never_of_safe", "uses": ["Becoming.EndogenousDetectionRace.exchange_detects"]}
 {"name": "Becoming.EndogenousDetectionRace.exchange_detects", "uses": ["Becoming.EndogenousDetectionRace.mask_involutive"]}
+{"name": "Becoming.EndogenousDetectionRace.exo_no_rescue", "uses": ["Becoming.EndogenousDetectionRace.strainWatch_holds_stock", "Becoming.EndogenousDetectionRace.wEndo_stepStock_safe_ge", "Becoming.le_dest"]}
+{"name": "Becoming.EndogenousDetectionRace.extractClock_snd", "uses": ["Becoming.CausalConeDownstream.upOrbit_clockMech_snd"]}
 {"name": "Becoming.EndogenousDetectionRace.feedList_prefix", "uses": ["Becoming.EndogenousDetectionRace.feedList_snoc", "Becoming.EndogenousDetectionRace.streamPrefix_succ"]}
 {"name": "Becoming.EndogenousDetectionRace.feedList_snoc", "uses": []}
 {"name": "Becoming.EndogenousDetectionRace.feed_lockstep", "uses": []}
 {"name": "Becoming.EndogenousDetectionRace.feed_pairLoop", "uses": []}
+{"name": "Becoming.EndogenousDetectionRace.follows_while_consistent", "uses": ["Becoming.EndogenousDetectionRace.reproduces_world_eq"]}
+{"name": "Becoming.EndogenousDetectionRace.follows_while_consistent_acts", "uses": ["Becoming.EndogenousDetectionRace.follows_while_consistent"]}
+{"name": "Becoming.EndogenousDetectionRace.freshLabels_act", "uses": ["Becoming.EndogenousDetectionRace.extractClock_snd"]}
 {"name": "Becoming.EndogenousDetectionRace.gate_extract", "uses": []}
 {"name": "Becoming.EndogenousDetectionRace.gate_of_admitted", "uses": ["Becoming.EndogenousDetectionRace.gate_extract"]}
 {"name": "Becoming.EndogenousDetectionRace.gatedStep_eq_closed", "uses": ["Becoming.EndogenousDetectionRace.gate_of_admitted"]}
 {"name": "Becoming.EndogenousDetectionRace.gated_eq_closed", "uses": ["Becoming.EndogenousDetectionRace.gatedStep_eq_closed"]}
+{"name": "Becoming.EndogenousDetectionRace.grain_two_sided", "uses": ["Becoming.EndogenousDetectionRace.freshLabels_act", "Becoming.EndogenousDetectionRace.natBeq_lawful", "Becoming.EndogenousDetectionRace.watch_alarm_iff_exists_flag", "Becoming.EndogenousDetectionRace.watch_earliest", "Becoming.EndogenousDetectionRace.watch_flag_iff", "Becoming.EndogenousDetectionRace.watch_reproduces_on_stationary"]}
+{"name": "Becoming.EndogenousDetectionRace.healthyTwinExt_d_const", "uses": []}
+{"name": "Becoming.EndogenousDetectionRace.healthyTwin_cone_eq", "uses": []}
+{"name": "Becoming.EndogenousDetectionRace.healthy_twin_indistinguishable", "uses": ["Becoming.CausalConeDownstream.coneOrbit_proj_eq_upOrbit", "Becoming.EndogenousDetectionRace.healthyTwinExt_d_const", "Becoming.EndogenousDetectionRace.healthyTwin_cone_eq"]}
+{"name": "Becoming.EndogenousDetectionRace.healthy_twin_same_course", "uses": ["Becoming.EndogenousDetectionRace.healthy_twin_indistinguishable"]}
 {"name": "Becoming.EndogenousDetectionRace.hi_lo_hc", "uses": []}
 {"name": "Becoming.EndogenousDetectionRace.hi_lo_ho", "uses": []}
 {"name": "Becoming.EndogenousDetectionRace.hi_strict", "uses": []}
+{"name": "Becoming.EndogenousDetectionRace.lawfulEq_false", "uses": []}
 {"name": "Becoming.EndogenousDetectionRace.lockout_learner_irrelevant", "uses": ["Becoming.EndogenousDetectionRace.lockout_pure_extract"]}
 {"name": "Becoming.EndogenousDetectionRace.lockout_pure_extract", "uses": []}
+{"name": "Becoming.EndogenousDetectionRace.loopOrbit_replay", "uses": []}
+{"name": "Becoming.EndogenousDetectionRace.loopOrbit_strainWorld", "uses": ["Becoming.CausalConeDownstream.strainWorld_upOrbit_eq_closedOrbit"]}
+{"name": "Becoming.EndogenousDetectionRace.loop_lockstep", "uses": ["Becoming.EndogenousDetectionRace.feed_lockstep", "Becoming.EndogenousDetectionRace.loopOrbit_replay"]}
 {"name": "Becoming.EndogenousDetectionRace.markCourse_feedStep_eq", "uses": ["Becoming.EndogenousDetectionRace.mark_beyond_succ"]}
 {"name": "Becoming.EndogenousDetectionRace.markRead_eq_lossPool", "uses": ["Becoming.ClosedCapture.Thinned.lossPool_past", "Becoming.CoreHelpers.natBlt_true_iff"]}
 {"name": "Becoming.EndogenousDetectionRace.mark_beyond_succ", "uses": ["Becoming.EndogenousDetectionRace.turn_fst", "Becoming.Pace.paced_succ"]}
@@ -49,12 +67,16 @@
 {"name": "Becoming.EndogenousDetectionRace.middle_disjoint_locked", "uses": []}
 {"name": "Becoming.EndogenousDetectionRace.mirror_strict_disfavours_iff", "uses": ["Becoming.le_dest"]}
 {"name": "Becoming.EndogenousDetectionRace.mirror_strict_favours_iff", "uses": ["Becoming.le_dest"]}
+{"name": "Becoming.EndogenousDetectionRace.multi_site_local", "uses": ["Becoming.EndogenousDetectionRace.nat_mod_two_cases", "Becoming.EndogenousDetectionRace.two_mul_mod_two", "Becoming.EndogenousDetectionRace.two_mul_succ_mod_two", "Becoming.le_dest"]}
+{"name": "Becoming.EndogenousDetectionRace.natBeq_lawful", "uses": ["Becoming.CoreHelpers.natBeq_true_iff"]}
 {"name": "Becoming.EndogenousDetectionRace.nat_even_or_odd", "uses": []}
 {"name": "Becoming.EndogenousDetectionRace.nat_le_of_two_mul_le_two_mul", "uses": ["Becoming.EndogenousDetectionRace.nat_le_of_two_mul_le_two_mul_succ"]}
 {"name": "Becoming.EndogenousDetectionRace.nat_le_of_two_mul_le_two_mul_succ", "uses": []}
 {"name": "Becoming.EndogenousDetectionRace.nat_le_of_two_mul_succ_le_two_mul_succ_succ", "uses": []}
+{"name": "Becoming.EndogenousDetectionRace.nat_mod_two_cases", "uses": []}
 {"name": "Becoming.EndogenousDetectionRace.not_admits_of_le", "uses": ["Becoming.RuleCapture.CarrierCounts.other_pos"]}
 {"name": "Becoming.EndogenousDetectionRace.paced_post_order_mono", "uses": ["Becoming.ClosedCapture.Drawn.mirror_le", "Becoming.ClosedCapture.Drawn.pool_reads", "Becoming.EndogenousDetectionRace.select_order_mono", "Becoming.RuleCapture.order_kept"]}
+{"name": "Becoming.EndogenousDetectionRace.plateauWorld_snd_eq_stationary", "uses": []}
 {"name": "Becoming.EndogenousDetectionRace.race_exo_no_false_turn", "uses": ["Becoming.ClosedCapture.Drawn.pool_favours", "Becoming.EndogenousDetectionRace.mark_never_eq_pre", "Becoming.EndogenousDetectionRace.region_stays", "Becoming.EndogenousDetectionRace.unreg_of_race", "Becoming.EndogenousDetectionRace.w1Race._proof_1"]}
 {"name": "Becoming.EndogenousDetectionRace.race_fast_cadence", "uses": ["Becoming.EndogenousDetectionRace.emergentRace_eq_closedOrbit_before", "Becoming.EndogenousDetectionRace.hi_lo_hc", "Becoming.EndogenousDetectionRace.hi_lo_ho", "Becoming.EndogenousDetectionRace.hi_strict", "Becoming.EndogenousDetectionRace.mark_turned_admits_iff", "Becoming.EndogenousDetectionRace.reg4_of_race", "Becoming.EndogenousDetectionRace.w5SlowRace._proof_1", "Becoming.EndogenousEmergence.wEndo_orbit_above_crit"]}
 {"name": "Becoming.EndogenousDetectionRace.race_in_time", "uses": ["Becoming.EndogenousDetectionRace.emergentRace_eq_closedOrbit_before", "Becoming.EndogenousDetectionRace.hi_lo_hc", "Becoming.EndogenousDetectionRace.hi_lo_ho", "Becoming.EndogenousDetectionRace.hi_strict", "Becoming.EndogenousDetectionRace.mark_turned_admits_iff", "Becoming.EndogenousDetectionRace.reg4_of_race", "Becoming.EndogenousDetectionRace.w1Race._proof_1", "Becoming.EndogenousEmergence.endogenous_emergence_sufficiency", "Becoming.EndogenousEmergence.wEndo_orbit_above_crit"]}
@@ -73,9 +95,13 @@
 {"name": "Becoming.EndogenousDetectionRace.region_stays", "uses": ["Becoming.Pace.paced_succ"]}
 {"name": "Becoming.EndogenousDetectionRace.registers_from_of_resolved", "uses": ["Becoming.EndogenousDetectionRace.registers_stays", "Becoming.le_dest"]}
 {"name": "Becoming.EndogenousDetectionRace.registers_stays", "uses": []}
+{"name": "Becoming.EndogenousDetectionRace.remedy_not_identified", "uses": ["Becoming.EndogenousDetectionRace.sameTriAct_lawful", "Becoming.EndogenousDetectionRace.watch_flag_mono"]}
+{"name": "Becoming.EndogenousDetectionRace.reproduces_world_eq", "uses": []}
 {"name": "Becoming.EndogenousDetectionRace.resolved_unregistered_stays", "uses": []}
 {"name": "Becoming.EndogenousDetectionRace.retag_symmetry", "uses": ["Becoming.EndogenousDetectionRace.mask_assoc", "Becoming.EndogenousDetectionRace.mask_comm", "Becoming.EndogenousDetectionRace.mask_involutive"]}
 {"name": "Becoming.EndogenousDetectionRace.rule_kept_span", "uses": ["Becoming.Pace.paced_succ"]}
+{"name": "Becoming.EndogenousDetectionRace.sameEmergenceAct_lawful", "uses": []}
+{"name": "Becoming.EndogenousDetectionRace.sameTriAct_lawful", "uses": []}
 {"name": "Becoming.EndogenousDetectionRace.select_keeps_admitted", "uses": []}
 {"name": "Becoming.EndogenousDetectionRace.select_order_mono", "uses": ["Becoming.RuleCapture.CarrierCounts.select_mono"]}
 {"name": "Becoming.EndogenousDetectionRace.seq_ge_zero", "uses": []}
@@ -86,15 +112,40 @@
 {"name": "Becoming.EndogenousDetectionRace.split_silenced_trapped", "uses": ["Becoming.EndogenousDetectionRace.closed_trap_outlives_loss", "Becoming.EndogenousDetectionRace.feed_pairLoop", "Becoming.EndogenousDetectionRace.markCourse_feedStep_eq", "Becoming.EndogenousDetectionRace.mark_never_eq_pre", "Becoming.EndogenousDetectionRace.silencing_consensus"]}
 {"name": "Becoming.EndogenousDetectionRace.split_two_of_two", "uses": []}
 {"name": "Becoming.EndogenousDetectionRace.split_witness_endo", "uses": ["Becoming.EndogenousDetectionRace.split_exchange_turns", "Becoming.EndogenousDetectionRace.split_marginal_count_eq", "Becoming.EndogenousDetectionRace.split_silenced_trapped"]}
+{"name": "Becoming.EndogenousDetectionRace.strainWatch_holds_stock", "uses": ["Becoming.EndogenousDetectionRace.sameEmergenceAct_lawful", "Becoming.EndogenousDetectionRace.watch_flag_mono"]}
 {"name": "Becoming.EndogenousDetectionRace.streamPrefix_succ", "uses": []}
 {"name": "Becoming.EndogenousDetectionRace.turn_fst", "uses": []}
 {"name": "Becoming.EndogenousDetectionRace.turn_sim", "uses": []}
 {"name": "Becoming.EndogenousDetectionRace.turn_sim_plain", "uses": []}
+{"name": "Becoming.EndogenousDetectionRace.two_mul_mod_two", "uses": ["Becoming.CoreHelpers.mod_add_self"]}
+{"name": "Becoming.EndogenousDetectionRace.two_mul_succ_mod_two", "uses": ["Becoming.CoreHelpers.mod_add_self"]}
+{"name": "Becoming.EndogenousDetectionRace.unitEq_lawful", "uses": ["Becoming.CoreHelpers.unitEq_true_iff"]}
 {"name": "Becoming.EndogenousDetectionRace.unreg_of_race", "uses": ["Becoming.EndogenousDetectionRace.race_stock_is_gated", "Becoming.EndogenousDetectionRace.unregistered_forever_of_resolved"]}
 {"name": "Becoming.EndogenousDetectionRace.unregistered_forever_of_resolved", "uses": ["Becoming.EndogenousDetectionRace.resolved_unregistered_stays", "Becoming.le_dest"]}
 {"name": "Becoming.EndogenousDetectionRace.verdict_leak", "uses": ["Becoming.EndogenousDetectionRace.mask_involutive"]}
 {"name": "Becoming.EndogenousDetectionRace.viewBList_prefix", "uses": []}
 {"name": "Becoming.EndogenousDetectionRace.wEndo_stepStock_safe_ge", "uses": ["Becoming.CoreHelpers.natBlt_true_iff", "Becoming.ListTests.false_iff_not", "Becoming.Naturals.add_sub_cancel", "Becoming.le_dest"]}
+{"name": "Becoming.EndogenousDetectionRace.watchInv_all", "uses": ["Becoming.EndogenousDetectionRace.lawfulEq_false", "Becoming.EndogenousDetectionRace.watch_id_orbit", "Becoming.EndogenousDetectionRace.watch_id_ret"]}
+{"name": "Becoming.EndogenousDetectionRace.watch_alarm_iff_exists_flag", "uses": ["Becoming.CoreHelpers.bool_or_true_right", "Becoming.EndogenousDetectionRace.watch_alarm_of_flag", "Becoming.EndogenousDetectionRace.watch_flag_mono"]}
+{"name": "Becoming.EndogenousDetectionRace.watch_alarm_le", "uses": ["Becoming.EndogenousDetectionRace.watch_alarm_mono", "Becoming.le_dest"]}
+{"name": "Becoming.EndogenousDetectionRace.watch_alarm_mono", "uses": []}
+{"name": "Becoming.EndogenousDetectionRace.watch_alarm_of_flag", "uses": ["Becoming.CoreHelpers.bool_or_true_right"]}
+{"name": "Becoming.EndogenousDetectionRace.watch_earliest", "uses": ["Becoming.EndogenousDetectionRace.follows_while_consistent_acts", "Becoming.EndogenousDetectionRace.watch_quiet_iff_fits"]}
+{"name": "Becoming.EndogenousDetectionRace.watch_flag_iff", "uses": ["Becoming.EndogenousDetectionRace.watchInv_all"]}
+{"name": "Becoming.EndogenousDetectionRace.watch_flag_le", "uses": ["Becoming.EndogenousDetectionRace.watch_flag_mono", "Becoming.le_dest"]}
+{"name": "Becoming.EndogenousDetectionRace.watch_flag_mono", "uses": []}
+{"name": "Becoming.EndogenousDetectionRace.watch_id_act", "uses": ["Becoming.EndogenousDetectionRace.cond_same", "Becoming.EndogenousDetectionRace.watch_id_orbit"]}
+{"name": "Becoming.EndogenousDetectionRace.watch_id_orbit", "uses": ["Becoming.EndogenousDetectionRace.cond_same"]}
+{"name": "Becoming.EndogenousDetectionRace.watch_id_ret", "uses": ["Becoming.EndogenousDetectionRace.watch_id_act", "Becoming.EndogenousDetectionRace.watch_id_orbit"]}
+{"name": "Becoming.EndogenousDetectionRace.watch_quiet_iff_all_unflagged", "uses": ["Becoming.EndogenousDetectionRace.watch_alarm_iff_exists_flag", "Becoming.EndogenousDetectionRace.watch_alarm_of_flag"]}
+{"name": "Becoming.EndogenousDetectionRace.watch_quiet_iff_fits", "uses": ["Becoming.EndogenousDetectionRace.watchInv_all", "Becoming.EndogenousDetectionRace.watch_alarm_iff_exists_flag", "Becoming.EndogenousDetectionRace.watch_flag_iff", "Becoming.EndogenousDetectionRace.watch_quiet_iff_all_unflagged"]}
+{"name": "Becoming.EndogenousDetectionRace.watch_registration_metaethical_firewall", "uses": ["Becoming.CausalConeDownstream.causal_cone_metaethical_firewall", "Becoming.EndogenousDetectionRace.watch_thin_in_time"]}
+{"name": "Becoming.EndogenousDetectionRace.watch_reproduces_on_stationary", "uses": ["Becoming.EndogenousDetectionRace.watch_stationary_quiet"]}
+{"name": "Becoming.EndogenousDetectionRace.watch_respond_until_alarm", "uses": ["Becoming.EndogenousDetectionRace.watch_alarm_le", "Becoming.EndogenousDetectionRace.watch_quiet_iff_all_unflagged"]}
+{"name": "Becoming.EndogenousDetectionRace.watch_stationary_quiet", "uses": ["Becoming.EndogenousDetectionRace.cond_same"]}
+{"name": "Becoming.EndogenousDetectionRace.watch_thin_in_time", "uses": ["Becoming.EndogenousDetectionRace.natBeq_lawful", "Becoming.EndogenousDetectionRace.sameEmergenceAct_lawful", "Becoming.EndogenousDetectionRace.strainWatch_holds_stock", "Becoming.EndogenousDetectionRace.wEndo_stepStock_safe_ge", "Becoming.EndogenousDetectionRace.watch_earliest", "Becoming.le_dest"]}
+{"name": "Becoming.EndogenousDetectionRace.watch_thin_too_late", "uses": ["Becoming.EndogenousDetectionRace.natBeq_lawful", "Becoming.EndogenousDetectionRace.plateauWorld_snd_eq_stationary", "Becoming.EndogenousDetectionRace.sameEmergenceAct_lawful", "Becoming.EndogenousDetectionRace.watch_earliest", "Becoming.EndogenousEmergence.thin_strain_band_universal_collapse"]}
+{"name": "Becoming.EndogenousDetectionRace.watch_turns", "uses": []}
 {"name": "Becoming.EndogenousDetectionRace.weightedTags_congr", "uses": []}
 {"name": "Becoming.EndogenousDetectionRace.weightedTags_unit_eq_countTags", "uses": []}
 {"name": "Becoming.EndogenousDetectionRace.weightedTags_viewBList", "uses": []}

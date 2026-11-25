@@ -1,12 +1,12 @@
 {
  "about": "MV: the shared laws each law of a record rests on, by the Lean dependencies of its declarations, computed by tools/research/shared_laws.py from the measure (measure_grammar.py) and the checker cache. A measurement of Lean dependency only. Generated: edit nothing here; rerun the generator after a core landing or a change to a record's laws, COVERAGE.json, the measure, the dump or this generator.",
- "core_receipt": "20261125T073030.514409Z",
- "core_sources_sha256": "e9cfcdb6e04262d25d99a0daef135c35945bed229da55318a244eee3d006ee45",
+ "core_receipt": "20261125T134442.125070Z",
+ "core_sources_sha256": "254573cb39a2482812bb276e7f22909147c6e1a84c31696520f4c2320fdde084",
  "from_dump": false,
  "inputs_sha256": {
   "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ou3b-master-laws-on-the-grammar/measure_grammar.py": "438b65fe8bc281ab9796cfbff00af7db8441123a5aba8f3779f7c08586b443c7",
   "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ec-elegant-completion/measure.py": "336d5d75c0f0894fdb080c1af5bb4eb3ebaf0176924d52efdc17c85951724700",
-  "theories/becoming/results/completion/COVERAGE.json": "d7b141fe3619bf0a1f9b5291831ced57ca5238bd345aad56103f0bd96d9a47ca",
+  "theories/becoming/results/completion/COVERAGE.json": "528a1e1438a020b4dc98a50aec7159ede6445cd861ce70b0b92be424779a7967",
   "_process/research/2026-10-05-generative-foundation-review/root-foundation/THEOREM-CONNECTIVITY.py": "374575d726ed7b3abc562216870ef2f03bb4e7d46038507c0909dfcca70ef9c2",
   "_process/research/2026-10-05-generative-foundation-review/root-foundation/THEOREM-CONNECTIVITY-DUMP.lean": "840b63c5f872025363ac5affa6c0daf7e2acc96154c5de7383f72440c6b9b597",
   "tools/research/boundary.py": "a99e126b0d71a4333dcab9bf057100b88b3ca6bb033b1bd05fee8a5dae562995",
@@ -71262,7 +71262,7 @@
   ],
   "lean_check": {
    "toolchain": "leanprover/lean4:v4.29.1",
-   "modules_sha256": "0589f3dbd0570e50ea8665f02a7ee7901b7e2f781acf727f1d7276c74534545f",
+   "modules_sha256": "14348b09a221723ece5186198699f30002f1e51d84246dc3da2521b77f0deb75",
    "check_sha256": "e5ef1c274e3e3f81aa13dbe78732d1f6883a207a5685f736102ee4a2d5b1fc34",
    "ran": true
   },

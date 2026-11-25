@@ -43,7 +43,7 @@
 {"name": "Becoming.ReferencePlan.repair_trace", "uses": []}
 {"name": "Becoming.ReferencePlan.revise_registers_failure", "uses": ["Becoming.Contacts.answers_iff", "Becoming.ReferencePlan.propose_answers"]}
 {"name": "Becoming.ReferencePlan.revision_binds_plan", "uses": []}
-{"name": "Becoming.ReferencePlan.run_trace", "uses": []}
+{"name": "Becoming.ReferencePlan.run_trace", "uses": ["Becoming.Assurance.trace_ofPartial_iff"]}
 {"name": "Becoming.ReferencePlan.second_candidate_unavailable_before", "uses": []}
 {"name": "Becoming.ReferencePlan.second_installed_choice", "uses": ["Becoming.ReferencePlan.choice_at_contact", "Becoming.ReferencePlan.second_new_selection"]}
 {"name": "Becoming.ReferencePlan.second_new_selection", "uses": ["Becoming.ReferencePlan.new_contact_choice", "Becoming.ReferencePlan.second_candidate_unavailable_before"]}
