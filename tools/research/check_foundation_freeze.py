@@ -61,17 +61,28 @@ _DECL_NAME_RE = re.compile(
 )
 _DECL_MODS = r"(?:@\[[^\]]+\]\s+|(?:protected|local|scoped|noncomputable|partial|unsafe)\s+)*"
 _LEAN_TOKEN = r"(?:«[^»\n]+»|[\w\'.])+"
+_SCOPE_KW_LOOKAHEAD = (
+    r"(?!(?:namespace|section|end|theorem|lemma|def|abbrev|structure|inductive|class|"
+    r"instance|axiom|opaque|open|variable|universe|import|private|protected|local|scoped|"
+    r"noncomputable|partial|unsafe|set_option|attribute|mutual|where|deriving|example|#|@\[)\b)"
+)
+_SCOPE_SEP = r"(?:[ \t]+|(?:[ \t]*\r?\n)+[ \t]+)"
 _SCOPE_DECL_SCAN_RE = re.compile(
     r"^[ \t]*(?:"
-    r"(namespace)[ \t]+(" + _LEAN_TOKEN + r")"
-    r"|(section)(?:[ \t]+(" + _LEAN_TOKEN + r"))?(?=[ \t]*$)"
-    r"|(end)(?:[ \t]+(" + _LEAN_TOKEN + r"))?(?=[ \t]*$)"
-    r"|(?:" + _DECL_MODS + r")(theorem|lemma|def|abbrev|structure|inductive|class)\s+(" + _LEAN_TOKEN + r")(?=\s|[:(\[{⦃]|$)"
+    r"(namespace)" + _SCOPE_SEP + r"(" + _LEAN_TOKEN + r")"
+    r"|(section)(?:" + _SCOPE_SEP + _SCOPE_KW_LOOKAHEAD + r"(" + _LEAN_TOKEN + r"))?(?=[ \t]*$)"
+    r"|(end)(?:" + _SCOPE_SEP + _SCOPE_KW_LOOKAHEAD + r"(" + _LEAN_TOKEN + r"))?(?=[ \t]*$)"
+    r"|(?:" + _DECL_MODS + r")(theorem|lemma|def|abbrev|structure|inductive|class|axiom|opaque)\s+(" + _LEAN_TOKEN + r")(?=\s|[:(\[{⦃]|$)"
     r"|(?:" + _DECL_MODS + r")instance(?:\s*\(\s*priority\s*:=[^)]+\))?\s+(" + _LEAN_TOKEN + r")(?=\s|[:(\[{⦃]|$)"
     r")",
     re.M,
 )
 _LEAN_IDENT_RE = re.compile(r"(?:«[^»\n]+»|[\w']+)(?:\.(?:«[^»\n]+»|[\w']+))*")
+_BINDER_IDENT_RE = re.compile(r"(?:«[^»\n]+»|[\w']+)")
+_FUN_KW_RE = re.compile(r"(?<![\w.\'«»])(?:fun|λ)(?=\s|\()")
+_ANCHOR_FIREWALL_RE = re.compile(
+    r"(?:K6EthicsFirewallProp|masterSpine_cannot_entail_unrestricted|whole_becoming_master_theorem|seamLoop_metaethical_firewall)"
+)
 _IMPORT_RE = re.compile(
     r"^\s*(?:public\s+|private\s+)?(?:meta\s+)?import\s+(?:all\s+)?([A-Za-z0-9_.]+)",
     re.M,
@@ -720,11 +731,28 @@ def check_tier_a_core(
             stale_sources.append(f"source_paths_mismatch:{len(live_bfs_closure ^ set(source_paths.keys()))}")
         if set(source_sha256.keys()) != live_bfs_closure:
             stale_sources.append(f"source_sha256_mismatch:{len(live_bfs_closure ^ set(source_sha256.keys()))}")
+        lean_root_resolved = lean_root.resolve()
+        seen_resolved_paths: dict[Path, str] = {}
         for mod, rel_path in sorted(source_paths.items()):
             if not isinstance(rel_path, str) or not rel_path:
                 stale_sources.append(f"invalid-path:{mod}")
                 continue
+            tail = mod.replace(".", "/") + ".lean"
+            if mod == "Becoming" or mod.startswith("Becoming."):
+                canon_ok = rel_path == f"becoming/{tail}"
+            else:
+                canon_ok = rel_path == tail or rel_path.endswith("/" + tail)
             src_file = lean_root / rel_path
+            resolved_src = src_file.resolve()
+            if not canon_ok or not resolved_src.is_relative_to(lean_root_resolved):
+                stale_sources.append(f"noncanonical-path:{mod}:{rel_path}")
+                continue
+            if resolved_src in seen_resolved_paths:
+                stale_sources.append(
+                    f"aliased-path:{mod}:{rel_path}=={seen_resolved_paths[resolved_src]}"
+                )
+                continue
+            seen_resolved_paths[resolved_src] = mod
             if not src_file.is_file():
                 stale_sources.append(f"missing-file:{rel_path}")
             else:
@@ -1085,6 +1113,74 @@ def check_completion(
     }
 
 
+def _is_lean_unit_ident(token: str) -> bool:
+    return _split_lean_name(token) in (("Unit",), ("_root_", "Unit"))
+
+
+def _match_hollow_unit_lambda(
+    code_only: str,
+    fun_pos: int,
+    require_unit_type: bool = True,
+) -> int | None:
+    """Match `(fun|λ) (binder : Unit) => True` supporting arbitrary nested parens/spaces."""
+    n = len(code_only)
+    pos = fun_pos
+    while pos < n and code_only[pos].isspace():
+        pos += 1
+    open_binder_parens = 0
+    while pos < n and code_only[pos] == "(":
+        open_binder_parens += 1
+        pos += 1
+        while pos < n and code_only[pos].isspace():
+            pos += 1
+    binder_m = _BINDER_IDENT_RE.match(code_only, pos)
+    if binder_m is None:
+        return None
+    pos = binder_m.end()
+    while pos < n and code_only[pos].isspace():
+        pos += 1
+    if pos < n and code_only[pos] == ":":
+        pos += 1
+        while pos < n and code_only[pos].isspace():
+            pos += 1
+        open_type_parens = 0
+        while pos < n and code_only[pos] == "(":
+            open_type_parens += 1
+            pos += 1
+            while pos < n and code_only[pos].isspace():
+                pos += 1
+        ident_m = _LEAN_IDENT_RE.match(code_only, pos)
+        if ident_m is None or not _is_lean_unit_ident(ident_m.group(0)):
+            return None
+        after_unit = ident_m.end()
+        if after_unit < n and (code_only[after_unit] in _IDENT_CONT or code_only[after_unit] == "«"):
+            return None
+        pos = after_unit
+        for _ in range(open_type_parens):
+            while pos < n and code_only[pos].isspace():
+                pos += 1
+            if pos >= n or code_only[pos] != ")":
+                return None
+            pos += 1
+    elif require_unit_type:
+        return None
+    for _ in range(open_binder_parens):
+        while pos < n and code_only[pos].isspace():
+            pos += 1
+        if pos >= n or code_only[pos] != ")":
+            return None
+        pos += 1
+    while pos < n and code_only[pos].isspace():
+        pos += 1
+    if code_only.startswith("=>", pos):
+        arrow_end = pos + 2
+    elif code_only.startswith("↦", pos):
+        arrow_end = pos + 1
+    else:
+        return None
+    return _match_bare_true_body(code_only, arrow_end)
+
+
 def _match_bare_true_body(code_only: str, body_start: int) -> int | None:
     """Match bare or parenthesized `True`/`_root_.True` (including guillemet spellings) after `=>`/`↦`."""
     n = len(code_only)
@@ -1203,14 +1299,6 @@ def scan_flagship_lean_files(
     forbidden_re = re.compile(
         r"\b(" + "|".join(re.escape(tok) for tok in forbidden_tokens) + r")\b"
     )
-    hollow_raw = bar2.get("hollow_firewall_patterns") or [
-        r"(?:fun|λ)\s*\(*\s*(?:«[^»\n]+»|[\w']+)\s*:\s*\(*\s*(?:(?:«?_root_»?)\.)?«?Unit»?\s*\)*\s*(?:=>|↦)",
-        r"(?:K6EthicsFirewallProp|masterSpine_cannot_entail_unrestricted|whole_becoming_master_theorem|seamLoop_metaethical_firewall).{0,160}?(?:fun|λ)\s*\(*\s*(?:«[^»\n]+»|[\w']+)\s*(?::\s*\(*\s*(?:(?:«?_root_»?)\.)?«?Unit»?\s*\)*\s*)?\)*\s*(?:=>|↦)",
-    ]
-    hollow_prefix_res: list[re.Pattern[str]] = []
-    for pat in hollow_raw:
-        trimmed = re.sub(r"\\s\*True\s*$", "", pat)
-        hollow_prefix_res.append(re.compile(trimmed, re.S))
 
     file_reports: list[dict[str, Any]] = []
     total_forbidden_hits = 0
@@ -1234,19 +1322,22 @@ def scan_flagship_lean_files(
 
         h_hits: list[dict[str, Any]] = []
         seen_ends: set[int] = set()
-        for hre in hollow_prefix_res:
-            for hm in hre.finditer(code_only):
-                body_end = _match_bare_true_body(code_only, hm.end())
-                if body_end is None:
-                    continue
-                if body_end in seen_ends:
-                    continue
+        for fm in _FUN_KW_RE.finditer(code_only):
+            body_end = _match_hollow_unit_lambda(code_only, fm.end(), require_unit_type=True)
+            if body_end is not None and body_end not in seen_ends:
                 seen_ends.add(body_end)
-                fun_m = re.search(r"(?:fun|λ)", hm.group(0))
-                offset = hm.start() + (fun_m.start() if fun_m else 0)
-                line_num = code_only.count("\n", 0, offset) + 1
-                collapsed = re.sub(r"\s+", " ", code_only[hm.start() : body_end]).strip()[:160]
+                line_num = code_only.count("\n", 0, fm.start()) + 1
+                collapsed = re.sub(r"\s+", " ", code_only[fm.start() : body_end]).strip()[:160]
                 h_hits.append({"line": line_num, "snippet": collapsed})
+        for am in _ANCHOR_FIREWALL_RE.finditer(code_only):
+            win_end = min(len(code_only), am.end() + 180)
+            for fm in _FUN_KW_RE.finditer(code_only, am.end(), win_end):
+                body_end = _match_hollow_unit_lambda(code_only, fm.end(), require_unit_type=False)
+                if body_end is not None and body_end not in seen_ends:
+                    seen_ends.add(body_end)
+                    line_num = code_only.count("\n", 0, fm.start()) + 1
+                    collapsed = re.sub(r"\s+", " ", code_only[am.start() : body_end]).strip()[:160]
+                    h_hits.append({"line": line_num, "snippet": collapsed})
         h_hits.sort(key=lambda h: h["line"])
 
         if f_hits:

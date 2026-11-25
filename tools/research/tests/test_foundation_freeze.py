@@ -1250,6 +1250,112 @@ class FoundationFreezeVerifierTest(unittest.TestCase):
             self.assertIn("Becoming.SeamLoop:Becoming.SeamLoop.ncWitness", rep["tier_a_core"]["missing_source_decls"])
             self.assertIn("Becoming.SeamLoop:Becoming.SeamLoop.mlWitness", rep["tier_a_core"]["missing_source_decls"])
 
+    def test_r9_tier_a_wrong_or_aliased_source_path_rejected(self) -> None:
+        with tempfile.TemporaryDirectory(prefix="freeze-r9-srcpath-") as tmp:
+            root = Path(tmp)
+            spec = _build_synthetic_repo(root, post_surgery_clean=True)
+            verif_path = root / spec["paths"]["core_verification"]
+            verif = json.loads(verif_path.read_text(encoding="utf-8"))
+            master_path = root / spec["flagship_lean_files"][0]
+            master_sha = hashlib.sha256(master_path.read_bytes()).hexdigest()
+            verif["source_paths"]["Becoming.SeamLoop"] = "becoming/Becoming/MasterSpine.lean"
+            verif["source_sha256"]["Becoming.SeamLoop"] = master_sha
+            verif["source_paths"]["Becoming.PremiseRecognition"] = "becoming/Becoming/MasterSpine.lean"
+            verif["source_sha256"]["Becoming.PremiseRecognition"] = master_sha
+            _write_json(verif_path, verif)
+            rep = cff.evaluate_freeze(root, strict_post_surgery=False)
+            self.assertFalse(rep["base_invariants_ok"])
+            self.assertGreater(rep["tier_a_core"]["stale_source_count"], 0)
+            self.assertTrue(
+                any("noncanonical-path:Becoming.SeamLoop:" in s for s in rep["tier_a_core"]["stale_sources"])
+            )
+
+    def test_r9_tier_a_omitted_authored_axiom_caught(self) -> None:
+        with tempfile.TemporaryDirectory(prefix="freeze-r9-axiom-") as tmp:
+            root = Path(tmp)
+            spec = _build_synthetic_repo(root, post_surgery_clean=True)
+            seam_path = root / spec["flagship_lean_files"][1]
+            seam_orig = seam_path.read_text(encoding="utf-8")
+            seam_new = seam_orig.replace("\nend Becoming.SeamLoop", "\naxiom unrecorded : False\nend Becoming.SeamLoop")
+            _write_text(seam_path, seam_new)
+            verif_path = root / spec["paths"]["core_verification"]
+            verif = json.loads(verif_path.read_text(encoding="utf-8"))
+            verif["source_sha256"]["Becoming.SeamLoop"] = _sha256(seam_new)
+            _write_json(verif_path, verif)
+            rep = cff.evaluate_freeze(root, strict_post_surgery=False)
+            self.assertFalse(rep["base_invariants_ok"])
+            self.assertIn("Becoming.SeamLoop:Becoming.SeamLoop.unrecorded", rep["tier_a_core"]["missing_source_decls"])
+
+    def test_r9_multiline_compound_end_blocks_outside_theorem(self) -> None:
+        with tempfile.TemporaryDirectory(prefix="freeze-r9-mlend-") as tmp:
+            root = Path(tmp)
+            spec = _build_synthetic_repo(root, post_surgery_clean=False)
+            edr_path = root / spec["flagship_lean_files"][6]
+            verif_path = root / spec["paths"]["core_verification"]
+            src = _wrap_mod(
+                "Becoming.EndogenousDetectionRace",
+                "section PartC\nsection Inner\nend\n  PartC.Inner\ntheorem ordinary : 1 = 1 := rfl",
+            )
+            _write_text(edr_path, src)
+            verif = json.loads(verif_path.read_text(encoding="utf-8"))
+            verif["source_sha256"]["Becoming.EndogenousDetectionRace"] = _sha256(src)
+            for me in verif["modules"]:
+                if me["module"] == "Becoming.EndogenousDetectionRace":
+                    me["declarations"] = [{"kind": "theorem", "name": "Becoming.EndogenousDetectionRace.ordinary"}]
+                    me["axiom_dependencies"] = {"Becoming.EndogenousDetectionRace.ordinary": []}
+                    me["theorems"] = 1
+            _write_json(verif_path, verif)
+            rep = cff.evaluate_freeze(root, strict_post_surgery=True)
+            self.assertFalse(rep["ok"])
+            self.assertFalse(rep["flagship_scan"]["part_c_promoted"])
+            self.assertNotIn("ordinary", rep["flagship_scan"]["part_c_matched_decls"])
+
+    def test_r9_spaced_paren_unit_caught_and_quoted_root_unit_not_false_positive(self) -> None:
+        with tempfile.TemporaryDirectory(prefix="freeze-r9-unit-sp-") as tmp:
+            root = Path(tmp)
+            spec = _build_synthetic_repo(root, post_surgery_clean=True)
+            ms_path = root / spec["flagship_lean_files"][0]
+            ms_orig = ms_path.read_text(encoding="utf-8")
+            ms_bad = ms_orig.replace(
+                "\nend Becoming.MasterSpine",
+                "\ndef hwSpaced : Prop := (fun (_ : (Unit) ) => True) ()\nend Becoming.MasterSpine",
+            )
+            _write_text(ms_path, ms_bad)
+            verif_path = root / spec["paths"]["core_verification"]
+            verif = json.loads(verif_path.read_text(encoding="utf-8"))
+            verif["source_sha256"]["Becoming.MasterSpine"] = _sha256(ms_bad)
+            for me in verif["modules"]:
+                if me["module"] == "Becoming.MasterSpine":
+                    me["declarations"].append({"kind": "def", "name": "Becoming.MasterSpine.hwSpaced"})
+                    me["axiom_dependencies"]["Becoming.MasterSpine.hwSpaced"] = []
+            _write_json(verif_path, verif)
+            rep_bad = cff.evaluate_freeze(root, strict_post_surgery=True)
+            self.assertFalse(rep_bad["ok"])
+            self.assertEqual(rep_bad["flagship_scan"]["hollow_firewall_hits_total"], 1)
+
+            # Quoted single-component identifier `«_root_.Unit»` != `_root_.Unit` must NOT false-positive
+            ms_ok = ms_orig.replace(
+                "\nend Becoming.MasterSpine",
+                "\ndef «_root_.Unit» : Type := Bool\n"
+                "def okFun : «_root_.Unit» → Prop := fun (_ : «_root_.Unit») => True\nend Becoming.MasterSpine",
+            )
+            _write_text(ms_path, ms_ok)
+            verif["source_sha256"]["Becoming.MasterSpine"] = _sha256(ms_ok)
+            for me in verif["modules"]:
+                if me["module"] == "Becoming.MasterSpine":
+                    me["declarations"] = [d for d in me["declarations"] if d["name"] != "Becoming.MasterSpine.hwSpaced"]
+                    me["declarations"].extend([
+                        {"kind": "def", "name": "Becoming.MasterSpine.«_root_.Unit»"},
+                        {"kind": "def", "name": "Becoming.MasterSpine.okFun"},
+                    ])
+                    me["axiom_dependencies"].pop("Becoming.MasterSpine.hwSpaced", None)
+                    me["axiom_dependencies"]["Becoming.MasterSpine.«_root_.Unit»"] = []
+                    me["axiom_dependencies"]["Becoming.MasterSpine.okFun"] = []
+            _write_json(verif_path, verif)
+            rep_ok = cff.evaluate_freeze(root, strict_post_surgery=True)
+            self.assertTrue(rep_ok["ok"])
+            self.assertEqual(rep_ok["flagship_scan"]["hollow_firewall_hits_total"], 0)
+
 
 if __name__ == "__main__":
     unittest.main()
