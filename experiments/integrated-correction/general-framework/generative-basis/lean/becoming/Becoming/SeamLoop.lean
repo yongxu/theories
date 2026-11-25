@@ -22,16 +22,26 @@ AI-written (Wave II Core Convergence, 25 November 2026). Terminal `L2` 0-axiom c
    `causalCone_upstream_monitor_witness`.
 3. **Section 3 — Positive Same-Run Bridge (Seam 2 Detection → Seam 3 Epoch Upgrade via `RelSpan.mapTrace`):**
    `detected_upgrade_preserves_epoch_kernel_on_run` transports an actual controller `Run` into
-   `OpenEndedComposition.epochClosedProcess` via `RelSpan.mapTrace`, witnessed by
-   `detected_upgrade_execution_witness` over `EndogenousSiteDiscoveryWitness`.
+   `OpenEndedComposition.epochClosedProcess` via `RelSpan.mapTrace`; `detected_upgrade_execution_witness`
+   instantiates a parametric detector-branched controller (`detectCtrlAct` genuinely branching on
+   `detect hist`) over `EndogenousSiteDiscoveryWitness`, contrasting `obsResidual` (upgrades at `t = 2`,
+   enters `Viability.Kernel`, keeps `3 ≤ sOld ∧ 3 ≤ sNew` forever) against `obsSilent` (never fires
+   through `t = 6`, breaches `.sNew = 1 < 3` at `t = 7`).
 4. **Section 4 — Epoch Handoff ↔ Option-Value / Graded Slack Bridge (Seam 3 ↔ Seam 4b):**
    `epochSummary_slack_or_fiberSplit` joins `EpochHandoffGate`, `SlackSafeHandoff`,
-   `HandoffOptionEntry.optVal`, and `OplaxHistory.FiberViabilitySplit`, witnessed by
-   `epochSummary_fine_vs_coarse_witness` on `BlindSensorUpgradeWitness.family`.
+   `HandoffOptionEntry.optVal`, and `OplaxHistory.FiberViabilitySplit`;
+   `epochSummary_fine_vs_coarse_witness` directly instantiates `epochSummary_slack_or_fiberSplit`
+   on `OpenEndedComposition.UnboundedAscendingEpochsWitness.family` (`EpochHandoffGate ↔ q ≤ r` on
+   `0..30`, separating zero-loss fine handoff from `M = 8, σ = 1` coarsening).
 5. **Section 5 — Recognition → Detection Back-Edge & Metaethical Firewall (Seam 6 → Seam 1/2 + Tier D):**
-   `recognition_backedge_early_saves_vs_late_collapses` (witnessed by `recognition_backedge_witness`)
-   contrasts timely sound refutation against gamed facades, and `seamLoop_metaethical_firewall`
-   joins the MasterSpine, CausalConeDownstream, and PerformativeRecognition firewalls.
+   `monitorControlledOrbit` runs ONE closed-loop plant stepping via `drainStep` while the monitor
+   returns `.u`, executing `switchStep` upon refutation, and stepping via `safeStep` thereafter;
+   `recognition_backedge_early_saves_vs_late_collapses` and `recognition_backedge_witness` prove on
+   the same `PerformativeRecognition.PlantState` plant that early reserve-monitor refutation saves
+   the actual closed-loop orbit eternally whereas any sound `obs`-only monitor stays `.u` through
+   `t = 3` and lets the same closed-loop plant collapse to `sub = 0, alive = false`.
+   `seamLoop_metaethical_firewall` joins the MasterSpine, CausalConeDownstream, and
+   PerformativeRecognition firewalls on any inhabited dynamical `SeamLaw`.
 
 What is NOT shown (`AGENTS.md` Rule 2): whether any empirical system meets these causal-cone,
 transport, headroom, or sound-monitor premises. No ethical premise is derived.
@@ -248,14 +258,89 @@ theorem detected_upgrade_preserves_epoch_kernel_on_run
     epochChain_anchor_never_weakened F AllowUpgrade e_next p_next (π (r.state t_det)).1
       G_rises gate.cert gate.in_K gate.headroom _ (hNextEq ▸ hReach)⟩
 
-abbrev DiscoveryCtrlState := Nat × EndogenousSiteDiscoveryWitness.family.State
+/-- Helper: `steps 0 (t + 2) = steps 0 (t + 1) ++ [t + 1]`, giving `tracePrefix f (t + 1) = tracePrefix f t ++ [f (t + 1)]`. -/
+theorem steps_append_last : ∀ s n : Nat, steps s (n + 1) = steps s n ++ [s + n]
+  | s, 0 => by show [s] = [] ++ [s + 0]; rw [Nat.add_zero]; rfl
+  | s, n + 1 => by
+    show s :: steps (s + 1) (n + 1) = (s :: steps (s + 1) n) ++ [s + (n + 1)]
+    rw [steps_append_last (s + 1) n]
+    have hEq : s + 1 + n = s + (n + 1) := (Nat.add_right_comm s 1 n).trans (Nat.add_assoc s n 1)
+    rw [hEq]; rfl
 
-/-- Concrete controller process executing `EndogenousSiteDiscoveryWitness.family` steps with clock. -/
-def discoveryCtrl :
-    Process DiscoveryCtrlState (EpochAct EndogenousSiteDiscoveryWitness.family) where
-  step s a s' :=
-    s'.1 = s.1 + 1 ∧
-    (epochClosedProcess EndogenousSiteDiscoveryWitness.family EndogenousSiteDiscoveryWitness.allow).step s.2 a s'.2
+theorem list_map_append {α β : Type} (f : α → β) :
+    ∀ xs ys : List α, (xs ++ ys).map f = xs.map f ++ ys.map f
+  | [], _ => rfl
+  | _ :: xs, ys => congrArg (_ :: ·) (list_map_append f xs ys)
+
+theorem tracePrefix_succ {Obs : Type} (f : Nat → Obs) (t : Nat) :
+    tracePrefix f (t + 1) = tracePrefix f t ++ [f (t + 1)] := by
+  unfold tracePrefix
+  rw [steps_append_last 0 (t + 1), list_map_append, Nat.zero_add]
+  rfl
+
+/-- Detector-driven controller state: observed scalar history paired with epoch state. -/
+abbrev DetectCtrlState := List Nat × EndogenousSiteDiscoveryWitness.family.State
+
+/-- Detector-branched action law: genuinely branches on `detect cs.1` when in epoch `false`. -/
+def detectCtrlAct (detect : List Nat → Bool) (cs : DetectCtrlState) :
+    EpochAct EndogenousSiteDiscoveryWitness.family :=
+  match cs.2.2.1 with
+  | false => if detect cs.1 then .upgrade true ⟨(), (1 : Nat)⟩ else .intra () false () ()
+  | true => .intra () true () ()
+
+/-- Detector-branched transition map: upgrades iff `e = false` and `detect cs.1 = true`, otherwise
+steps via `polyClosedStep` in the current epoch, appending the new readout to history. -/
+def detectCtrlStep (readout : (EndogenousSiteDiscoveryWitness.Site2 → Nat) → Nat)
+    (detect : List Nat → Bool) (cs : DetectCtrlState) : DetectCtrlState :=
+  let F := EndogenousSiteDiscoveryWitness.family
+  match cs.2 with
+  | (x, ⟨false, p⟩) =>
+    if detect cs.1 then (cs.1 ++ [readout x], (x, ⟨true, ⟨(), (1 : Nat)⟩⟩))
+    else
+      let nxt := PolyComposition.polyClosedStep (F.C false) (F.route false) (F.obs false)
+        (F.channel false) F.G F.envDraw (x, p) ((), ())
+      (cs.1 ++ [readout nxt.1], (nxt.1, ⟨false, nxt.2⟩))
+  | (x, ⟨true, p⟩) =>
+    let nxt := PolyComposition.polyClosedStep (F.C true) (F.route true) (F.obs true)
+      (F.channel true) F.G F.envDraw (x, p) ((), ())
+    (cs.1 ++ [readout nxt.1], (nxt.1, ⟨true, nxt.2⟩))
+
+/-- Parametric closed-loop orbit of the detector-branched controller from `EndogenousSiteDiscoveryWitness.x₀`. -/
+def detectCtrlOrbit (readout : (EndogenousSiteDiscoveryWitness.Site2 → Nat) → Nat)
+    (detect : List Nat → Bool) : Nat → DetectCtrlState
+  | 0 => ([readout EndogenousSiteDiscoveryWitness.x₀],
+      (EndogenousSiteDiscoveryWitness.x₀, ⟨false, ⟨(), (1 : Nat)⟩⟩))
+  | t + 1 => detectCtrlStep readout detect (detectCtrlOrbit readout detect t)
+
+theorem detectCtrlOrbit_hist (readout : (EndogenousSiteDiscoveryWitness.Site2 → Nat) → Nat)
+    (detect : List Nat → Bool) :
+    ∀ t : Nat,
+      (detectCtrlOrbit readout detect t).1 =
+        tracePrefix (upStreamOf (fun cs : DetectCtrlState => readout cs.2.1)
+          (detectCtrlOrbit readout detect)) t
+  | 0 => rfl
+  | t + 1 => by
+    have ih := detectCtrlOrbit_hist readout detect t
+    rw [tracePrefix_succ]
+    have hStepHist : ∀ cs : DetectCtrlState,
+        (detectCtrlStep readout detect cs).1 = cs.1 ++ [readout (detectCtrlStep readout detect cs).2.1] := by
+      intro ⟨h, ⟨x, ⟨e, p⟩⟩⟩
+      cases e with
+      | true => rfl
+      | false => unfold detectCtrlStep; dsimp only; cases detect h <;> rfl
+    show (detectCtrlStep readout detect (detectCtrlOrbit readout detect t)).1 = _
+    rw [hStepHist, ih]; rfl
+
+/-- Controller `Process` whose transitions carry the detector-branched action and match
+`epochClosedProcess EndogenousSiteDiscoveryWitness.family`. -/
+def detectCtrlProc (readout : (EndogenousSiteDiscoveryWitness.Site2 → Nat) → Nat)
+    (detect : List Nat → Bool) :
+    Process DetectCtrlState (EpochAct EndogenousSiteDiscoveryWitness.family) where
+  step cs a cs' :=
+    a = detectCtrlAct detect cs ∧
+    cs' = detectCtrlStep readout detect cs ∧
+    (epochClosedProcess EndogenousSiteDiscoveryWitness.family EndogenousSiteDiscoveryWitness.allow).step
+      cs.2 a cs'.2
 
 /-- Post-upgrade epoch-`true` intra orbit starting from `xDrain 2` (zero `funext`). -/
 def xSaved : Nat → EndogenousSiteDiscoveryWitness.Site2 → Nat
@@ -290,49 +375,97 @@ theorem xSaved_step (t : Nat) :
     (anchored := true) (xSaved t) true () (1 : Nat) () () trivial (fun _ => trivial)
   rw [hNext] at hIntra; exact hIntra
 
-def discoveryState : Nat → DiscoveryCtrlState
-  | 0 => (0, (EndogenousSiteDiscoveryWitness.xDrain 0, ⟨false, ⟨(), (1 : Nat)⟩⟩))
-  | 1 => (1, (EndogenousSiteDiscoveryWitness.xDrain 1, ⟨false, ⟨(), (1 : Nat)⟩⟩))
-  | 2 => (2, (EndogenousSiteDiscoveryWitness.xDrain 2, ⟨false, ⟨(), (1 : Nat)⟩⟩))
-  | t + 3 => (t + 3, (xSaved t, ⟨true, ⟨(), (1 : Nat)⟩⟩))
+theorem residualOrbit_post :
+    ∀ k : Nat,
+      (detectCtrlOrbit EndogenousSiteDiscoveryWitness.obsResidual (hasStepDropAbove 0) (k + 3)).2 =
+        (xSaved k, ⟨true, ⟨(), (1 : Nat)⟩⟩)
+  | 0 => rfl
+  | k + 1 => by
+    have ih := residualOrbit_post k
+    have hVals := xSaved_vals k
+    have hObs : EndogenousSiteDiscoveryWitness.sensor true () (xSaved k) = false := by
+      show (Nat.blt (xSaved k .sOld) 5 || Nat.blt (xSaved k .sNew) 5) = false
+      rw [hVals.1, hVals.2]; rfl
+    show (detectCtrlStep EndogenousSiteDiscoveryWitness.obsResidual (hasStepDropAbove 0)
+        (detectCtrlOrbit EndogenousSiteDiscoveryWitness.obsResidual (hasStepDropAbove 0) (k + 3))).2 = _
+    cases hSt : detectCtrlOrbit EndogenousSiteDiscoveryWitness.obsResidual (hasStepDropAbove 0) (k + 3) with
+    | mk hist st =>
+      rw [hSt] at ih
+      dsimp only at ih
+      subst ih
+      show ((xSaved (k + 1), ⟨true, ⟨(), if EndogenousSiteDiscoveryWitness.sensor true () (xSaved k)
+          then (0 : Nat) else (1 : Nat)⟩⟩) : EndogenousSiteDiscoveryWitness.family.State) = _
+      rw [hObs]; rfl
 
-def discoveryAct : Nat → EpochAct EndogenousSiteDiscoveryWitness.family
-  | 0 => .intra () false () ()
-  | 1 => .intra () false () ()
-  | 2 => .upgrade true ⟨(), (1 : Nat)⟩
-  | _ + 3 => .intra () true () ()
+/-- Actual closed-loop `Run` of the detector-branched controller under `obsResidual` and `hasStepDropAbove 0`. -/
+def residualDetectRun :
+    Run (detectCtrlProc EndogenousSiteDiscoveryWitness.obsResidual (hasStepDropAbove 0)) where
+  state := detectCtrlOrbit EndogenousSiteDiscoveryWitness.obsResidual (hasStepDropAbove 0)
+  act t := detectCtrlAct (hasStepDropAbove 0)
+    (detectCtrlOrbit EndogenousSiteDiscoveryWitness.obsResidual (hasStepDropAbove 0) t)
+  step t := by
+    refine ⟨rfl, rfl, ?_⟩
+    cases t with
+    | zero => exact EndogenousSiteDiscoveryWitness.xDrain_step 0
+    | succ t => cases t with
+      | zero => exact EndogenousSiteDiscoveryWitness.xDrain_step 1
+      | succ t => cases t with
+        | zero => exact EndogenousSiteDiscoveryWitness.endogenous_site_discovery_protects_both.2.2.2.2.2.2.2.2.2.1
+        | succ k =>
+          have hCur := residualOrbit_post k
+          have hNxt := residualOrbit_post (k + 1)
+          have hAct : detectCtrlAct (hasStepDropAbove 0)
+              (detectCtrlOrbit EndogenousSiteDiscoveryWitness.obsResidual (hasStepDropAbove 0) (k + 3)) =
+              .intra () true () () := by
+            unfold detectCtrlAct; rw [hCur]
+          rw [hAct, hCur, hNxt]
+          exact xSaved_step k
 
-/-- Concrete `Run` of `discoveryCtrl` whose step `t = 2` executes `.upgrade true ⟨(), 1⟩`. -/
-def discoveryRun : Run discoveryCtrl where
-  state := discoveryState
-  act := discoveryAct
-  step n := by
-    cases n with
-    | zero => exact ⟨rfl, EndogenousSiteDiscoveryWitness.xDrain_step 0⟩
-    | succ n => cases n with
-      | zero => exact ⟨rfl, EndogenousSiteDiscoveryWitness.xDrain_step 1⟩
-      | succ n => cases n with
-        | zero => exact ⟨rfl, EndogenousSiteDiscoveryWitness.endogenous_site_discovery_protects_both.2.2.2.2.2.2.2.2.2.1⟩
-        | succ k => exact ⟨rfl, xSaved_step k⟩
-
-/-- **Concrete Same-Run Execution Witness (`detected_upgrade_execution_witness`):**
-On `discoveryRun`, `hasStepDropAbove 0` is silent at `t = 0, 1` and first fires at `t_det = 2`,
-executing `.upgrade true ⟨(), 1⟩`, entering `Viability.Kernel`, and keeping `3 ≤ sOld ∧ 3 ≤ sNew`
-for every `t ≥ 3`. -/
+/-- **Concrete Detector-Branched Same-Run Execution Witness (`detected_upgrade_execution_witness`):**
+Running the SAME detector-branched controller `detectCtrlOrbit` with `detect := hasStepDropAbove 0`:
+1. Under `obsResidual`, `detect` is `false` at `t = 0, 1` and first fires at `t = 2`, causing
+   `detectCtrlAct` to branch into `.upgrade true ⟨(), 1⟩` (derived genuinely from `detect`!),
+   transporting via `detected_upgrade_preserves_epoch_kernel_on_run` into `Viability.Kernel` with
+   `3 ≤ sOld ∧ 3 ≤ sNew` for all `t ≥ 3`;
+2. Under `obsSilent`, the EXACT SAME controller stays `.intra` through `t = 6`, never upgrades,
+   and reaches `.sNew = 1 < 3` at `t = 7` where `gate_rejects_infeasible_entry` blocks upgrade! -/
 theorem detected_upgrade_execution_witness :
     let F := EndogenousSiteDiscoveryWitness.family
     let allow := EndogenousSiteDiscoveryWitness.allow
-    let obs : DiscoveryCtrlState → Nat := fun s => EndogenousSiteDiscoveryWitness.obsResidual s.2.1
-    hasStepDropAbove 0 (tracePrefix (upStreamOf obs discoveryRun.state) 0) = false ∧
-    hasStepDropAbove 0 (tracePrefix (upStreamOf obs discoveryRun.state) 1) = false ∧
-    hasStepDropAbove 0 (tracePrefix (upStreamOf obs discoveryRun.state) 2) = true ∧
-    discoveryRun.act 2 = .upgrade true ⟨(), (1 : Nat)⟩ ∧
-    Viability.Kernel (epochClosedProcess F allow) (epochClosedGuard F true) (discoveryRun.state 3).2 ∧
-    (∀ t, 3 ≤ t → 3 ≤ (discoveryRun.state t).2.1 .sOld ∧ 3 ≤ (discoveryRun.state t).2.1 .sNew) := by
-  intro F allow obs
-  have hMain := detected_upgrade_preserves_epoch_kernel_on_run discoveryRun F allow
-    selfGain_rises Prod.snd id (fun _ _ _ h => h.2) obs (hasStepDropAbove 0) 2 true ⟨(), (1 : Nat)⟩ rfl (fun _ => rfl)
-  exact ⟨rfl, rfl, rfl, rfl, hMain.2.2.1, fun t ht => ⟨(hMain.2.2.2.2 t ht).1.1 .sOld, (hMain.2.2.2.2 t ht).1.1 .sNew⟩⟩
+    let obsR : DetectCtrlState → Nat := fun s => EndogenousSiteDiscoveryWitness.obsResidual s.2.1
+    let silentOrb := detectCtrlOrbit EndogenousSiteDiscoveryWitness.obsSilent (hasStepDropAbove 0)
+    hasStepDropAbove 0 (tracePrefix (upStreamOf obsR residualDetectRun.state) 0) = false ∧
+    hasStepDropAbove 0 (tracePrefix (upStreamOf obsR residualDetectRun.state) 1) = false ∧
+    hasStepDropAbove 0 (tracePrefix (upStreamOf obsR residualDetectRun.state) 2) = true ∧
+    residualDetectRun.act 2 = .upgrade true ⟨(), (1 : Nat)⟩ ∧
+    Viability.Kernel (epochClosedProcess F allow) (epochClosedGuard F true) (residualDetectRun.state 3).2 ∧
+    (∀ t, 3 ≤ t → 3 ≤ (residualDetectRun.state t).2.1 .sOld ∧ 3 ≤ (residualDetectRun.state t).2.1 .sNew) ∧
+    (∀ t, t ≤ 6 → detectCtrlAct (hasStepDropAbove 0) (silentOrb t) = .intra () false () ()) ∧
+    (silentOrb 7).2.2.1 = false ∧
+    (silentOrb 7).2.1 .sNew = 1 ∧
+    (silentOrb 7).2.1 .sNew < EndogenousSiteDiscoveryWitness.critAt true .sNew := by
+  intro F allow obsR silentOrb
+  have hTrig : hasStepDropAbove 0 (tracePrefix (upStreamOf obsR residualDetectRun.state) 2) = true →
+      residualDetectRun.act 2 = .upgrade true ⟨(), (1 : Nat)⟩ := by
+    intro hF
+    show detectCtrlAct (hasStepDropAbove 0) (residualDetectRun.state 2) = .upgrade true ⟨(), (1 : Nat)⟩
+    have hHist := detectCtrlOrbit_hist EndogenousSiteDiscoveryWitness.obsResidual (hasStepDropAbove 0) 2
+    have hEp : (residualDetectRun.state 2).2.2.1 = false := rfl
+    unfold detectCtrlAct
+    rw [hEp]
+    dsimp only [residualDetectRun] at hF ⊢
+    exact CoreHelpers.ite_pos' (hHist.symm ▸ hF)
+  have hMain := detected_upgrade_preserves_epoch_kernel_on_run residualDetectRun F allow
+    selfGain_rises Prod.snd id (fun _ _ _ h => h.2.2) obsR (hasStepDropAbove 0)
+    2 true ⟨(), (1 : Nat)⟩ rfl hTrig
+  have hSilentActs : ∀ t, t ≤ 6 → detectCtrlAct (hasStepDropAbove 0) (silentOrb t) = .intra () false () () := by
+    intro t ht
+    match t with
+    | 0 | 1 | 2 | 3 | 4 | 5 | 6 => rfl
+    | n + 7 => exact absurd ht (Nat.not_le_of_gt (Nat.lt_of_lt_of_le (by decide : 6 < 7) (Nat.le_add_left 7 n)))
+  exact ⟨rfl, rfl, rfl, hTrig rfl, hMain.2.2.1,
+    fun t ht => ⟨(hMain.2.2.2.2 t ht).1.1 .sOld, (hMain.2.2.2.2 t ht).1.1 .sNew⟩,
+    hSilentActs, rfl, rfl, by decide⟩
 
 end SameRunUpgrade
 
@@ -416,34 +549,61 @@ theorem epochSummary_slack_or_fiberSplit (B σ M : Nat) (hM : 0 < M) (hStrict : 
       ⟨hr₁B, (hMatch r₁ r₁ hr₁B).mpr (Nat.le_refl r₁)⟩,
       fun ⟨_, hGate⟩ => Nat.not_le_of_gt hr₀_lt_r₁ ((hMatch r₀ r₁ hr₀B).mp hGate)⟩
 
+/-- Exact `EpochHandoffGate ↔ q ≤ r` characterization on `UnboundedAscendingEpochsWitness.family`
+at reserve `4 + r` upgrading from epoch `0` into target epoch `q` (which requires `3 + (q + 1)`). -/
+theorem ascendingFamily_gate_iff_le (r q : Nat) :
+    OpenEndedComposition.EpochHandoffGate
+      OpenEndedComposition.UnboundedAscendingEpochsWitness.family
+      (fun _ _ => True) true (fun _ => 4 + r) 0 q ⟨(), (1 : Nat)⟩ ↔ q ≤ r := by
+  constructor
+  · intro g
+    have hH : 3 + 1 * ((q + 1) + 0) ≤ 4 + r := g.headroom () rfl
+    rw [Nat.add_zero, Nat.one_mul, Nat.add_comm q 1, ← Nat.add_assoc 3 1 q] at hH
+    exact Naturals.le_of_add_le_add_left hH
+  · intro hqr
+    exact
+      { allow := trivial
+        anchor := fun _ => ⟨fun _ h => ⟨h, Nat.le_refl 3⟩, fun _ => Nat.le_refl 0, fun _ h => h⟩
+        cert := OpenEndedComposition.UnboundedAscendingEpochsWitness.cert q
+        total := OpenEndedComposition.UnboundedAscendingEpochsWitness.total q
+        in_K := Nat.le_refl 1
+        headroom := fun () _ => by
+          show 3 + 1 * ((q + 1) + 0) ≤ 4 + r
+          rw [Nat.add_zero, Nat.one_mul, Nat.add_comm q 1, ← Nat.add_assoc 3 1 q]
+          exact Nat.add_le_add_left hqr 4 }
+
 /-- **Concrete Seam 3 ↔ Seam 4b Witness (`epochSummary_fine_vs_coarse_witness`):**
-At `B = 30`, separates zero-loss fine handoff (`id`, `M = 32`, `optVal = 1`) from `M = 8, σ = 1`
-coarsening (`encOpt 30 8`, loss `2`, `optVal = 0`) and exhibits an `EpochHandoffGate`
-`FiberViabilitySplit` on `BlindSensorUpgradeWitness.family` at colliding reserves `4` vs `7`. -/
+Directly instantiates `epochSummary_slack_or_fiberSplit` on
+`OpenEndedComposition.UnboundedAscendingEpochsWitness.family` at `B = 30, σ = 1, M = 8`
+(`encOpt 30 8`, `allowOpt 30 8 1`), deriving `handoffLoss ≥ 2`, strict `optVal` drop, and an
+`EpochHandoffGate` `FiberViabilitySplit` directly from the general theorem, contrasted against
+the zero-loss fine handoff (`id`, `M = 32`, `optVal = 1`). -/
 theorem epochSummary_fine_vs_coarse_witness :
     let encF : Nat → Nat := id
     let allowF : Nat → Nat → Bool := fun m q => Nat.ble q m
     let encC : Nat → Nat := PremiseRecognition.encOpt 30 8
     let allowC : Nat → Nat → Bool := PremiseRecognition.allowOpt 30 8 1
-    let F := OpenEndedComposition.BlindSensorUpgradeWitness.family
-    let allowU := OpenEndedComposition.SwitchoverDrawWitness.allow
+    let F := OpenEndedComposition.UnboundedAscendingEpochsWitness.family
     (PremiseRecognition.SlackSafeHandoff 30 0 encF allowF ∧
       (∀ r, r ≤ 30 → PremiseRecognition.handoffLoss encF allowF r = 0)) ∧
-    (PremiseRecognition.SlackSafeHandoff 30 1 encC allowC ∧
-      PremiseRecognition.handoffLoss encC allowC 3 = 2 ∧ encC 4 = encC 7) ∧
-    (HandoffOptionEntry.optVal [(4, 1), (7, 1)] [encC 4] Nat.beq encC (fun r => Nat.ble 7 r) 1 2 = 0 ∧
-      HandoffOptionEntry.optVal [(4, 1), (7, 1)] [4, 7] Nat.beq id (fun r => Nat.ble 7 r) 1 2 = 1) ∧
-    OplaxHistory.FiberViabilitySplit encC
-      (fun r => OpenEndedComposition.EpochHandoffGate F allowU true (fun _ => r)
-        false true ⟨(), (1 : Nat)⟩) := by
-  intro encF allowF encC allowC F allowU
-  have hGate7 := OpenEndedComposition.SwitchoverDrawWitness.zeroDraw_accepts_7_but_switchover_breaches_floor.1
-  have hNoGate4 : ¬ OpenEndedComposition.EpochHandoffGate F allowU true (fun _ => 4)
-      false true ⟨(), (1 : Nat)⟩ := fun g => Nat.not_le_of_gt (by decide : 4 < 7) (g.headroom () rfl)
+    (∃ r₁, r₁ ≤ 30 ∧ 0 < 2 ∧ 2 ≤ PremiseRecognition.handoffLoss encC allowC r₁) ∧
+    (∃ r₀ r₁ : Nat, r₀ < r₁ ∧ r₁ ≤ 30 ∧ encC r₀ = encC r₁ ∧
+      HandoffOptionEntry.optVal [(r₀, 1), (r₁, 1)] [encC r₀] Nat.beq encC (fun r => Nat.ble r₁ r) 1 2 <
+      HandoffOptionEntry.optVal [(r₀, 1), (r₁, 1)] [r₀, r₁] Nat.beq id (fun r => Nat.ble r₁ r) 1 2) ∧
+    OplaxHistory.FiberViabilitySplit (fun p : Nat × Nat => (encC p.1, p.2))
+      (fun p => p.1 ≤ 30 ∧
+        OpenEndedComposition.EpochHandoffGate F (fun _ _ => True) true
+          (fun _ => 4 + p.1) 0 p.2 ⟨(), (1 : Nat)⟩) := by
+  intro encF allowF encC allowC F
+  have hTight := PremiseRecognition.slack_handoff_tight 30 1 8 (Nat.succ_pos 7)
+  have hInst := epochSummary_slack_or_fiberSplit 30 1 8 (Nat.succ_pos 7) (by decide)
+    encC hTight.1 allowC
   exact ⟨⟨fun r q _ hq => (CoreHelpers.natBle_true_iff q r).mp hq,
           fun r _ => (PremiseRecognition.handoffLoss_natBle_eq id id r r).trans (Nat.sub_self r)⟩,
-         ⟨(PremiseRecognition.slack_handoff_tight 30 1 8 (Nat.succ_pos 7)).2.1, rfl, rfl⟩,
-         ⟨rfl, rfl⟩, ⟨7, 4, rfl, hGate7, hNoGate4⟩⟩
+         hInst.1 hTight.2.1,
+         hInst.2.2.2.1,
+         hInst.2.2.2.2 F (fun _ _ => True) true (fun r _ => 4 + r) 0 id (fun _ => ⟨(), (1 : Nat)⟩)
+           (fun r q _ => ascendingFamily_gate_iff_le r q)⟩
 
 /-! ## Section 5: Recognition → Detection Back-Edge & Metaethical Firewall -/
 
@@ -451,149 +611,229 @@ section BackEdgeAndFirewall
 
 open PremiseRecognition
 
-/-- Earliest step `k ≤ t` at which `PremiseMonitor m` refutes `tr`, or `none` if unrefuted through `t`. -/
-def firstRefute {S Obs : Type} (obs : S → Obs) (m : PremiseMonitor Obs) (tr : Nat → S) :
-    Nat → Option Nat
-  | 0 => if m.refutes (tracePrefix (upStreamOf obs tr) 0) then some 0 else none
-  | t + 1 =>
-    match firstRefute obs m tr t with
-    | some k => some k
-    | none => if m.refutes (tracePrefix (upStreamOf obs tr) (t + 1)) then some (t + 1) else none
+/-- Closed-loop plant dynamics: raw draining step, one-step switchover transition (deducting
+switchover draw), safe post-switchover step, and reserve readout. -/
+structure MonitorControlledPlant (S : Type) where
+  res : S → Nat
+  drainStep : Nat → S → S
+  switchStep : S → S
+  safeStep : S → S
 
-/-- Monitor-triggered reserve trajectory: follows `res (tr t)` until `firstRefute` triggers, then
-deducts `swDraw` and latches `res (tr k) - swDraw`. -/
-def monitorTriggeredReserve {S Obs : Type} (obs : S → Obs) (m : PremiseMonitor Obs)
-    (tr : Nat → S) (res : S → Nat) (swDraw : Nat) (t : Nat) : Nat :=
-  match firstRefute obs m tr t with
-  | none => res (tr t)
-  | some k => res (tr k) - swDraw
+/-- Unswitched raw draining orbit of `P` starting from `s₀`. -/
+def rawDrainOrbit {S : Type} (P : MonitorControlledPlant S) (s₀ : S) : Nat → S
+  | 0 => s₀
+  | t + 1 => P.drainStep t (rawDrainOrbit P s₀ t)
 
-theorem firstRefute_none_of_all_false {S Obs : Type} (obs : S → Obs)
-    (m : PremiseMonitor Obs) (tr : Nat → S) :
-    ∀ t : Nat, (∀ k, k ≤ t → m.refutes (tracePrefix (upStreamOf obs tr) k) = false) →
-      firstRefute obs m tr t = none
-  | 0, hAll => by
-    show (if m.refutes (tracePrefix (upStreamOf obs tr) 0) then some 0 else none) = none
-    rw [hAll 0 (Nat.le_refl 0)]; rfl
-  | t + 1, hAll => by
-    have ih := firstRefute_none_of_all_false obs m tr t (fun k hk => hAll k (Nat.le_trans hk (Nat.le_succ t)))
-    show (match firstRefute obs m tr t with
-      | some k => some k
-      | none => if m.refutes (tracePrefix (upStreamOf obs tr) (t + 1)) then some (t + 1) else none) = none
-    rw [ih, hAll (t + 1) (Nat.le_refl (t + 1))]; rfl
+/-- Closed-loop state `(actualPlantState, switchedFlag, observedHistory)`. -/
+abbrev LoopState (S Obs : Type) := S × Bool × List Obs
 
-theorem firstRefute_sticky {S Obs : Type} (obs : S → Obs)
-    (m : PremiseMonitor Obs) (tr : Nat → S) {t₀ k : Nat}
-    (hHit : firstRefute obs m tr t₀ = some k) :
-    ∀ t : Nat, t₀ ≤ t → firstRefute obs m tr t = some k := by
-  have aux : ∀ d : Nat, firstRefute obs m tr (t₀ + d) = some k := by
-    intro d; induction d with
-    | zero => exact hHit
-    | succ d ih =>
-      show (match firstRefute obs m tr (t₀ + d) with
-        | some j => some j
-        | none => if m.refutes (tracePrefix (upStreamOf obs tr) (t₀ + d + 1)) then some (t₀ + d + 1) else none) = some k
-      rw [ih]
-  intro t ht; obtain ⟨d, hd⟩ := le_dest ht; rw [hd]; exact aux d
+/-- Single closed-loop step driven by a `PremiseMonitor Obs` reading `obs : S → Obs`:
+while `switched = false` and `m.refutes hist = false` (verdict `.u`), steps via `P.drainStep`;
+upon `m.refutes hist = true` (verdict `.f`), executes `P.switchStep` and latches `switched = true`;
+once `switched = true`, steps forever via `P.safeStep`. -/
+def monitorLoopStep {S Obs : Type} (P : MonitorControlledPlant S) (obs : S → Obs)
+    (m : PremiseMonitor Obs) (t : Nat) (ls : LoopState S Obs) : LoopState S Obs :=
+  if ls.2.1 then
+    let s' := P.safeStep ls.1
+    (s', true, ls.2.2 ++ [obs s'])
+  else if m.refutes ls.2.2 then
+    let s' := P.switchStep ls.1
+    (s', true, ls.2.2 ++ [obs s'])
+  else
+    let s' := P.drainStep t ls.1
+    (s', false, ls.2.2 ++ [obs s'])
 
-theorem firstRefute_at_exact {S Obs : Type} (obs : S → Obs)
-    (m : PremiseMonitor Obs) (tr : Nat → S) (t_ref : Nat)
-    (hPrior : ∀ k, k < t_ref → m.refutes (tracePrefix (upStreamOf obs tr) k) = false)
-    (hFire : m.refutes (tracePrefix (upStreamOf obs tr) t_ref) = true) :
-    firstRefute obs m tr t_ref = some t_ref := by
-  cases t_ref with
-  | zero =>
-    show (if m.refutes (tracePrefix (upStreamOf obs tr) 0) then some 0 else none) = some 0
-    rw [hFire]; rfl
-  | succ n =>
-    have hNone := firstRefute_none_of_all_false obs m tr n (fun k hk => hPrior k (Nat.lt_succ_of_le hk))
-    show (match firstRefute obs m tr n with
-      | some k => some k
-      | none => if m.refutes (tracePrefix (upStreamOf obs tr) (n + 1)) then some (n + 1) else none) = some (n + 1)
-    rw [hNone, hFire]; rfl
+/-- Actual closed-loop monitor-controlled orbit of `P` under `(obs, m)` from `s₀`. -/
+def monitorControlledOrbit {S Obs : Type} (P : MonitorControlledPlant S) (obs : S → Obs)
+    (m : PremiseMonitor Obs) (s₀ : S) : Nat → LoopState S Obs
+  | 0 => (s₀, false, [obs s₀])
+  | t + 1 => monitorLoopStep P obs m t (monitorControlledOrbit P obs m s₀ t)
 
-/-- **Seam 6 → Seam 1/2 Back-Edge (`recognition_backedge_early_saves_vs_late_collapses`):**
-Early refutation (`t_ref < t_dead`) with switchover headroom saves `floor ≤ monitorTriggeredReserve`
-for all `t : Nat`, whereas a gamed facade matching a valid trace through `t_dead` keeps every sound
-monitor at `.u` and leaves drawdown unprevented (`= 0`) at `t_dead`. -/
+theorem monitorControlledOrbit_before_refute {S Obs : Type} (P : MonitorControlledPlant S)
+    (obs : S → Obs) (m : PremiseMonitor Obs) (s₀ : S) :
+    ∀ t : Nat,
+      (∀ k, k < t → m.refutes (tracePrefix (upStreamOf obs (rawDrainOrbit P s₀)) k) = false) →
+      monitorControlledOrbit P obs m s₀ t =
+        (rawDrainOrbit P s₀ t, false, tracePrefix (upStreamOf obs (rawDrainOrbit P s₀)) t)
+  | 0, _ => rfl
+  | t + 1, hPrior => by
+    have ih := monitorControlledOrbit_before_refute P obs m s₀ t
+      (fun k hk => hPrior k (Nat.lt_succ_of_lt hk))
+    have hFalse := hPrior t (Nat.lt_succ_self t)
+    show monitorLoopStep P obs m t (monitorControlledOrbit P obs m s₀ t) = _
+    rw [ih]
+    unfold monitorLoopStep
+    dsimp only
+    rw [hFalse, tracePrefix_succ]
+    rfl
+
+theorem monitorControlledOrbit_post_safe {S Obs : Type} (P : MonitorControlledPlant S)
+    (obs : S → Obs) (m : PremiseMonitor Obs) (s₀ : S) (floor t₀ : Nat)
+    (hSafePres : ∀ s, floor ≤ P.res s → floor ≤ P.res (P.safeStep s))
+    (hSw : (monitorControlledOrbit P obs m s₀ t₀).2.1 = true)
+    (hFloor : floor ≤ P.res (monitorControlledOrbit P obs m s₀ t₀).1) :
+    ∀ d : Nat,
+      (monitorControlledOrbit P obs m s₀ (t₀ + d)).2.1 = true ∧
+      floor ≤ P.res (monitorControlledOrbit P obs m s₀ (t₀ + d)).1
+  | 0 => ⟨hSw, hFloor⟩
+  | d + 1 => by
+    obtain ⟨hSwD, hFlD⟩ := monitorControlledOrbit_post_safe P obs m s₀ floor t₀ hSafePres hSw hFloor d
+    show (monitorLoopStep P obs m (t₀ + d) (monitorControlledOrbit P obs m s₀ (t₀ + d))).2.1 = true ∧
+      floor ≤ P.res (monitorLoopStep P obs m (t₀ + d) (monitorControlledOrbit P obs m s₀ (t₀ + d))).1
+    unfold monitorLoopStep
+    rw [hSwD]
+    exact ⟨rfl, hSafePres _ hFlD⟩
+
+/-- **Seam 6 → Seam 1/2 Closed-Loop Back-Edge (`recognition_backedge_early_saves_vs_late_collapses`):**
+On ONE shared `MonitorControlledPlant P` starting from `s₀` (whose unswitched `rawDrainOrbit`
+collapses at `t_dead`):
+1. **Early refutation saves the actual orbit:** a sound monitor `(obs₁, m₁)` whose first refutation
+   arrives at `t_ref < t_dead` (with switchover headroom `floor ≤ P.res (P.switchStep ...)` and
+   `safeStep` preserving `floor`) genuinely switches `monitorControlledOrbit P obs₁ m₁ s₀` to
+   `safeStep` at `t_ref + 1` and keeps `floor ≤ P.res (orbit t).1` for ALL `t : Nat`.
+2. **Gamed / blind observation collapses the same closed-loop plant:** on any observation channel
+   `obs₂` where `rawDrainOrbit P s₀` agrees through `t_dead` with a premise-satisfying run `tr_hon`,
+   EVERY sound monitor `m₂` stays `.u` through `t_dead`, never switches (`switched = false`), and
+   leaves the SAME closed-loop plant's actual orbit at `P.res (orbit t_dead).1 = 0`. -/
 theorem recognition_backedge_early_saves_vs_late_collapses
-    {S₁ Obs₁ S₂ Obs₂ : Type}
-    (Premise₁ : (Nat → S₁) → Prop) (obs₁ : S₁ → Obs₁) (res₁ : S₁ → Nat)
+    {S Obs₁ Obs₂ : Type} (P : MonitorControlledPlant S) (s₀ : S)
+    (t_ref t_dead floor : Nat) (hBefore : t_ref < t_dead)
+    (hSafePres : ∀ s, floor ≤ P.res s → floor ≤ P.res (P.safeStep s))
+    (hRawDead : P.res (rawDrainOrbit P s₀ t_dead) = 0)
+    -- Channel 1: timely sound refutation
+    (Premise₁ : (Nat → S) → Prop) (obs₁ : S → Obs₁)
     (m₁ : PremiseMonitor Obs₁) (hSound₁ : MonitorSound Premise₁ obs₁ m₁)
-    (tr_early : Nat → S₁) (t_ref t_dead floor swDraw : Nat) (hBefore : t_ref < t_dead)
-    (hPrior : ∀ k, k < t_ref → m₁.refutes (tracePrefix (upStreamOf obs₁ tr_early) k) = false)
-    (hFire : m₁.refutes (tracePrefix (upStreamOf obs₁ tr_early) t_ref) = true)
-    (hPreFloor : ∀ t, t < t_ref → floor ≤ res₁ (tr_early t))
-    (hHeadroom : floor + swDraw ≤ res₁ (tr_early t_ref))
-    (Premise₂ : (Nat → S₂) → Prop) (obs₂ : S₂ → Obs₂) (res₂ : S₂ → Nat)
-    (tr_hon tr_fac : Nat → S₂) (hHon : Premise₂ tr_hon)
-    (hAgree : ∀ t, t ≤ t_dead → obs₂ (tr_hon t) = obs₂ (tr_fac t))
-    (hDead : res₂ (tr_fac t_dead) = 0) :
-    (¬ Premise₁ tr_early ∧ firstRefute obs₁ m₁ tr_early t_dead = some t_ref ∧
-      ∀ t : Nat, floor ≤ monitorTriggeredReserve obs₁ m₁ tr_early res₁ swDraw t) ∧
+    (hPrior : ∀ k, k < t_ref → m₁.refutes (tracePrefix (upStreamOf obs₁ (rawDrainOrbit P s₀)) k) = false)
+    (hFire : m₁.refutes (tracePrefix (upStreamOf obs₁ (rawDrainOrbit P s₀)) t_ref) = true)
+    (hPreFloor : ∀ t, t ≤ t_ref → floor ≤ P.res (rawDrainOrbit P s₀ t))
+    (hSwitchHeadroom : floor ≤ P.res (P.switchStep (rawDrainOrbit P s₀ t_ref)))
+    -- Channel 2: blind / gamed facade channel
+    (Premise₂ : (Nat → S) → Prop) (obs₂ : S → Obs₂) (tr_hon : Nat → S)
+    (hHon : Premise₂ tr_hon)
+    (hAgree : ∀ t, t ≤ t_dead → obs₂ (tr_hon t) = obs₂ (rawDrainOrbit P s₀ t)) :
+    (¬ Premise₁ (rawDrainOrbit P s₀) ∧
+      (monitorControlledOrbit P obs₁ m₁ s₀ (t_ref + 1)).2.1 = true ∧
+      (monitorControlledOrbit P obs₁ m₁ s₀ t_dead).2.1 = true ∧
+      ∀ t : Nat, floor ≤ P.res (monitorControlledOrbit P obs₁ m₁ s₀ t).1) ∧
     (∀ m₂ : PremiseMonitor Obs₂, MonitorSound Premise₂ obs₂ m₂ →
-      (∀ t, t ≤ t_dead → monitorVerdict m₂ (tracePrefix (upStreamOf obs₂ tr_fac) t) = .u) ∧
-      firstRefute obs₂ m₂ tr_fac t_dead = none ∧
-      monitorTriggeredReserve obs₂ m₂ tr_fac res₂ swDraw t_dead = 0) := by
-  have hNotPrem : ¬ Premise₁ tr_early :=
+      (∀ t, t ≤ t_dead → monitorVerdict m₂ (tracePrefix (upStreamOf obs₂ (rawDrainOrbit P s₀)) t) = .u) ∧
+      (monitorControlledOrbit P obs₂ m₂ s₀ t_dead).2.1 = false ∧
+      P.res (monitorControlledOrbit P obs₂ m₂ s₀ t_dead).1 = 0) := by
+  have hNotPrem : ¬ Premise₁ (rawDrainOrbit P s₀) :=
     monitorVerdict_sound_refuted hSound₁ (by unfold monitorVerdict; rw [hFire]; rfl)
-  have hHit := firstRefute_at_exact obs₁ m₁ tr_early t_ref hPrior hFire
-  have hSaved : ∀ t : Nat, floor ≤ monitorTriggeredReserve obs₁ m₁ tr_early res₁ swDraw t := by
+  have hAtRef := monitorControlledOrbit_before_refute P obs₁ m₁ s₀ t_ref hPrior
+  have hSwitchedAt :
+      (monitorControlledOrbit P obs₁ m₁ s₀ (t_ref + 1)).2.1 = true ∧
+      floor ≤ P.res (monitorControlledOrbit P obs₁ m₁ s₀ (t_ref + 1)).1 := by
+    show (monitorLoopStep P obs₁ m₁ t_ref (monitorControlledOrbit P obs₁ m₁ s₀ t_ref)).2.1 = true ∧
+      floor ≤ P.res (monitorLoopStep P obs₁ m₁ t_ref (monitorControlledOrbit P obs₁ m₁ s₀ t_ref)).1
+    rw [hAtRef]; unfold monitorLoopStep; dsimp only; rw [hFire]
+    exact ⟨rfl, hSwitchHeadroom⟩
+  have hPostAll := monitorControlledOrbit_post_safe P obs₁ m₁ s₀ floor (t_ref + 1)
+    hSafePres hSwitchedAt.1 hSwitchedAt.2
+  have hDeadSw : (monitorControlledOrbit P obs₁ m₁ s₀ t_dead).2.1 = true := by
+    obtain ⟨d, hd⟩ := le_dest hBefore
+    rw [hd]; exact (hPostAll d).1
+  have hAllFloor : ∀ t : Nat, floor ≤ P.res (monitorControlledOrbit P obs₁ m₁ s₀ t).1 := by
     intro t
-    cases Nat.lt_or_ge t t_ref with
-    | inl hlt =>
-      have hNone := firstRefute_none_of_all_false obs₁ m₁ tr_early t (fun k hk => hPrior k (Nat.lt_of_le_of_lt hk hlt))
-      unfold monitorTriggeredReserve; rw [hNone]; exact hPreFloor t hlt
-    | inr hge =>
-      unfold monitorTriggeredReserve; rw [firstRefute_sticky obs₁ m₁ tr_early hHit t hge]
-      exact Naturals.le_sub_of_add_le (Nat.add_comm swDraw floor ▸ hHeadroom)
-  refine ⟨⟨hNotPrem, firstRefute_sticky obs₁ m₁ tr_early hHit t_dead (Nat.le_of_lt hBefore), hSaved⟩,
-    fun m₂ hSound₂ => ?_⟩
-  have hNoGreen := no_green_light_from_agreement Premise₂ obs₂ t_dead tr_hon tr_fac hHon hAgree m₂ hSound₂
-  have hNoneDead := firstRefute_none_of_all_false obs₂ m₂ tr_fac t_dead (fun k hk => (hNoGreen k hk).1)
-  refine ⟨fun t ht => (hNoGreen t ht).2.1, hNoneDead, ?_⟩
-  unfold monitorTriggeredReserve; rw [hNoneDead]; exact hDead
+    cases Nat.le_or_ge t t_ref with
+    | inl hle =>
+      have hBef := monitorControlledOrbit_before_refute P obs₁ m₁ s₀ t
+        (fun k hk => hPrior k (Nat.lt_of_lt_of_le hk hle))
+      rw [hBef]; exact hPreFloor t hle
+    | inr hgt =>
+      cases Nat.eq_or_lt_of_le hgt with
+      | inl heq => rw [← heq, hAtRef]; exact hPreFloor t_ref (Nat.le_refl t_ref)
+      | inr hstrict =>
+        obtain ⟨d, hd⟩ := le_dest hstrict
+        rw [hd]; exact (hPostAll d).2
+  refine ⟨⟨hNotPrem, hSwitchedAt.1, hDeadSw, hAllFloor⟩, fun m₂ hSound₂ => ?_⟩
+  have hNoGreen := no_green_light_from_agreement Premise₂ obs₂ t_dead tr_hon
+    (rawDrainOrbit P s₀) hHon hAgree m₂ hSound₂
+  have hBlindDead := monitorControlledOrbit_before_refute P obs₂ m₂ s₀ t_dead
+    (fun k hk => (hNoGreen k (Nat.le_of_lt hk)).1)
+  refine ⟨fun t ht => (hNoGreen t ht).2.1, ?_, ?_⟩
+  · rw [hBlindDead]
+  · rw [hBlindDead]; exact hRawDead
 
-/-- **Concrete Back-Edge Witness (`recognition_backedge_witness`):**
-At shared deadline `t_dead = 3`, `stepViolationMonitor 1` catches `linearReserve 6 (fun _ => 2)` at
-`t_ref = 1 < 3` and holds reserve `≥ 1` forever, whereas on `PerformativeRecognition.facadeSched 3 3`
-every sound `obs`-only monitor stays `.u` through `t = 3` and leaves reserve `= 0`. -/
+/-- Shared concrete `PerformativeRecognition.PlantState` closed-loop plant: drains `2` per step
+while unrefuted, deducts switchover draw `2` on refutation, and holds reserve via `.keep` after. -/
+def sharedFacadePlant : MonitorControlledPlant PerformativeRecognition.PlantState where
+  res s := s.sub
+  drainStep _ s := PerformativeRecognition.plantStep s (.drain 2)
+  switchStep s := ⟨s.obs, s.sub - 2, Nat.blt 0 (s.sub - 2)⟩
+  safeStep s := PerformativeRecognition.plantStep s .keep
+
+/-- **Concrete Same-Plant Back-Edge Witness (`recognition_backedge_witness`):**
+On ONE plant (`sharedFacadePlant`, `s₀ = initPlant 6`, `t_dead = 3`, `floor = 1`):
+1. Under reserve-reading `stepViolationMonitor 1`, refutation fires at `t_ref = 1 < 3`, switching
+   the actual closed-loop plant to `safeStep` so `1 ≤ sub` (and `plantGuard`) holds for ALL `t : Nat`;
+2. Under ANY sound `obs`-only monitor (matching `PerformativeRecognition.honestSched` through `t = 3`,
+   joined with `PerformativeRecognition.goodharted_premise_satisfaction_impossibility 3 3`), the
+   EXACT SAME closed-loop plant never switches (`switched = false`) and collapses to `sub = 0` at `t = 3`. -/
 theorem recognition_backedge_witness :
-    let trFast := linearReserve 6 (fun _ => 2)
+    let s₀ := PerformativeRecognition.initPlant 6
     let mFast := stepViolationMonitor 1
-    let trFac := PerformativeRecognition.runSchedule (PerformativeRecognition.facadeSched 3 3)
-      (PerformativeRecognition.initPlant 3)
     let PlantPremise : (Nat → PerformativeRecognition.PlantState) → Prop := fun tr => ∀ t, 1 ≤ (tr t).sub
-    (trFast 3 = 0 ∧ ¬ BoundedLinearReserve 1 trFast ∧
-      firstRefute id mFast trFast 3 = some 1 ∧
-      ∀ t, 1 ≤ monitorTriggeredReserve id mFast trFast id 2 t) ∧
+    ((rawDrainOrbit sharedFacadePlant s₀ 3).sub = 0 ∧
+      (monitorControlledOrbit sharedFacadePlant (fun s => s.sub) mFast s₀ 2).2.1 = true ∧
+      ∀ t, 1 ≤ (monitorControlledOrbit sharedFacadePlant (fun s => s.sub) mFast s₀ t).1.sub) ∧
     (∀ m₂ : PremiseMonitor Nat, MonitorSound PlantPremise (fun s => s.obs) m₂ →
-      (∀ t, t ≤ 3 → monitorVerdict m₂ (tracePrefix (upStreamOf (fun s => s.obs) trFac) t) = .u) ∧
-      monitorTriggeredReserve (fun s => s.obs) m₂ trFac (fun s => s.sub) 2 3 = 0) := by
-  intro trFast mFast trFac PlantPremise
-  let trHon := PerformativeRecognition.runSchedule PerformativeRecognition.honestSched
-    (PerformativeRecognition.initPlant 3)
-  have hGoodhart := PerformativeRecognition.goodharted_premise_satisfaction_impossibility 3 3 (by decide) (by decide)
+      (∀ t, t ≤ 3 → monitorVerdict m₂
+        (tracePrefix (upStreamOf (fun s => s.obs) (rawDrainOrbit sharedFacadePlant s₀)) t) = .u) ∧
+      (monitorControlledOrbit sharedFacadePlant (fun s => s.obs) m₂ s₀ 3).2.1 = false ∧
+      (monitorControlledOrbit sharedFacadePlant (fun s => s.obs) m₂ s₀ 3).1.sub = 0) ∧
+    OplaxHistory.FiberViabilitySplit (PerformativeRecognition.obsPrefix 3) PerformativeRecognition.historyViable := by
+  intro s₀ mFast PlantPremise
+  let trHon := PerformativeRecognition.runSchedule PerformativeRecognition.honestSched s₀
+  have hSafePres : ∀ s : PerformativeRecognition.PlantState,
+      1 ≤ s.sub → 1 ≤ (sharedFacadePlant.safeStep s).sub := by
+    intro s hs
+    show 1 ≤ (if 1 ≤ s.sub then (⟨1, s.sub, true⟩ : PerformativeRecognition.PlantState) else ⟨0, 0, false⟩).sub
+    rw [CoreHelpers.ite_pos' hs]; exact hs
   have hHonPrem : PlantPremise trHon := fun t => by
     change 1 ≤ (PerformativeRecognition.runSchedule PerformativeRecognition.honestSched
-      (PerformativeRecognition.initPlant 3) t).sub
-    rw [PerformativeRecognition.honestSched_state 3 (by decide) t]; decide
-  have hPrior : ∀ k, k < 1 → mFast.refutes (tracePrefix (upStreamOf id trFast) k) = false :=
+      (PerformativeRecognition.initPlant 6) t).sub
+    rw [PerformativeRecognition.honestSched_state 6 (by decide) t]; decide
+  have hAgreeObs : ∀ t, t ≤ 3 → (trHon t).obs = (rawDrainOrbit sharedFacadePlant s₀ t).obs := by
+    intro t ht
+    have hH : (trHon t).obs = 1 := by
+      change (PerformativeRecognition.runSchedule PerformativeRecognition.honestSched
+        (PerformativeRecognition.initPlant 6) t).obs = 1
+      rw [PerformativeRecognition.honestSched_state 6 (by decide) t]
+    rw [hH]
+    match t with
+    | 0 | 1 | 2 | 3 => rfl
+    | n + 4 => exact absurd ht (Nat.not_le_of_gt (Nat.lt_of_lt_of_le (by decide : 3 < 4) (Nat.le_add_left 4 n)))
+  have hPrior : ∀ k, k < 1 →
+      mFast.refutes (tracePrefix (upStreamOf (fun s => s.sub) (rawDrainOrbit sharedFacadePlant s₀)) k) = false :=
     fun k hk => by cases Nat.eq_zero_of_le_zero (Nat.le_of_lt_succ hk); rfl
-  have hPreFloor : ∀ t, t < 1 → 1 ≤ trFast t :=
-    fun t ht => by cases Nat.eq_zero_of_le_zero (Nat.le_of_lt_succ ht); decide
+  have hPreFloor : ∀ t, t ≤ 1 → 1 ≤ (rawDrainOrbit sharedFacadePlant s₀ t).sub := by
+    intro t ht
+    match t with
+    | 0 | 1 => decide
+    | n + 2 => exact absurd ht (Nat.not_le_of_gt (Nat.lt_of_lt_of_le (by decide : 1 < 2) (Nat.le_add_left 2 n)))
+  have hSoundFast : MonitorSound (fun tr : Nat → PerformativeRecognition.PlantState =>
+      BoundedLinearReserve 1 (fun t => (tr t).sub)) (fun s => s.sub) mFast :=
+    fun tr T hb => stepViolationMonitor_sound 1 (fun t => (tr t).sub) T hb
   have hBack := recognition_backedge_early_saves_vs_late_collapses
-    (BoundedLinearReserve 1) id id mFast (stepViolationMonitor_sound 1) trFast 1 3 1 2 (by decide)
+    sharedFacadePlant s₀ 1 3 1 (by decide) hSafePres rfl
+    (fun tr => BoundedLinearReserve 1 (fun t => (tr t).sub)) (fun s => s.sub) mFast hSoundFast
     hPrior rfl hPreFloor (by decide)
-    PlantPremise (fun s => s.obs) (fun s => s.sub) trHon trFac hHonPrem hGoodhart.1 hGoodhart.2.2.2.2.2.2.1
-  exact ⟨⟨rfl, hBack.1.1, hBack.1.2.1, hBack.1.2.2⟩,
-    fun m₂ hm₂ => ⟨(hBack.2 m₂ hm₂).1, (hBack.2 m₂ hm₂).2.2⟩⟩
+    PlantPremise (fun s => s.obs) trHon hHonPrem hAgreeObs
+  exact ⟨⟨rfl, hBack.1.2.1, hBack.1.2.2.2⟩, hBack.2,
+    (PerformativeRecognition.goodharted_premise_satisfaction_impossibility 3 3 (by decide) (by decide)).2.1⟩
 
 /-- **Unified Metaethical Firewall (`seamLoop_metaethical_firewall`):**
-Joins `MasterSpine.masterSpine_cannot_entail_unrestricted`,
+Applies to any inhabited dynamical or structural seam invariant `SeamLaw : D → Prop` (such as
+`epochClosedGuard` viability, `MonitorControlledPlant` survival, or `AntiGamingThresholdMet`),
+introducing no `fun _ => True` law placeholder in `SeamLoop` itself and passing explicit
+non-vacuity witnesses `p : Pos`, `f : F`, `sig`, `region`, and `outside`, joining
+`MasterSpine.masterSpine_cannot_entail_unrestricted`,
 `CausalConeDownstream.causal_cone_metaethical_firewall`, and
-`PerformativeRecognition.performative_recognition_metaethical_firewall` with explicit `p : Pos`,
-`f : F` non-vacuity (zero `fun _ => True` placeholders). -/
+`PerformativeRecognition.performative_recognition_metaethical_firewall`: no dynamical seam law
+entails `Unrestricted sig`, rival bounded significances excluding downstream or out-of-region sites
+always remain admissible, and `Clearing.center_not_derived` holds. -/
 theorem seamLoop_metaethical_firewall {Pos F D : Type} (p : Pos) (f : F)
     (SeamLaw : D → Prop) {d : D} (holds : SeamLaw d)
     (sig : Pos → Nat → F → Prop) {region : Pos → F → Prop}

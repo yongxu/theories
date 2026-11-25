@@ -46,9 +46,10 @@ def _parse_scratch_json(stdout: str) -> dict | None:
     except json.JSONDecodeError:
         pass
     decoder = json.JSONDecoder()
-    for idx, line in enumerate(stripped.splitlines(keepends=True)):
+    lines = stripped.splitlines(keepends=True)
+    for idx, line in enumerate(lines):
         if line.lstrip().startswith("{"):
-            offset = sum(len(l) for l in stripped.splitlines(keepends=True)[:idx])
+            offset = sum(len(l) for l in lines[:idx])
             brace_pos = stripped.find("{", offset)
             if brace_pos != -1:
                 try:
@@ -63,7 +64,7 @@ def _parse_scratch_json(stdout: str) -> dict | None:
 def run_tampered_source(
     mutated_text: str, *, optimize: bool = False
 ) -> tuple[int, str, dict | None]:
-    """Compile a mutated copy of SeamLoop.lean in an isolated temp tree."""
+    """Compile a source copy of SeamLoop.lean in an isolated temp tree."""
     with tempfile.TemporaryDirectory(prefix="seam_loop_tamper_") as tmp:
         tree = Path(tmp)
         mod_path = tree / "Becoming" / "SeamLoop.lean"
@@ -109,27 +110,41 @@ class TestSeamLoopTampers(unittest.TestCase):
             (MOD_NAME, f"{MOD_NAME}.PreludeOnly"),
             f"{label} failed unexpectedly outside {MOD_NAME}:\n{out}",
         )
-
-    def test_tamper_1_drop_causal_cone_good_orbit_premise(self) -> None:
-        """Seam 5 -> Seam 6: dropping `hGood` breaks `causalCone_blocks_upstream_monitor`."""
-        target = "    (hGood : Premise (coneOrbit E₁ M δ u₀ d₁))"
-        replacement = "    (_hGood : True)"
-        self.assertIn(target, self.base_text)
-        mutated = self.base_text.replace(target, replacement, 1)
-        rc, out, parsed = run_tampered_source(mutated)
-        self._assert_lean_compile_failed(
-            rc, out, parsed, "Dropping hGood in causalCone_blocks_upstream_monitor"
+        self.assertNotIn(
+            "unknown identifier",
+            out,
+            f"{label} failed on unknown identifier instead of a semantic/type error:\n{out}",
         )
 
-    def test_tamper_2_drop_same_run_detection_firing(self) -> None:
-        """Seam 2 -> Seam 3: dropping `hFired` breaks `detected_upgrade_preserves_epoch_kernel_on_run`."""
-        target = "    (hFired : detect (tracePrefix (upStreamOf obs r.state) t_det) = true)"
-        replacement = "    (_hFired : True)"
+    def test_0_clean_baseline_zero_axioms(self) -> None:
+        """Unmodified Becoming.SeamLoop must compile cleanly with zero axioms."""
+        rc, out, parsed = run_tampered_source(self.base_text, optimize=False)
+        self.assertEqual(rc, 0, f"Clean baseline failed to compile:\n{out}")
+        self.assertIsNotNone(parsed, f"Clean baseline did not emit JSON report:\n{out}")
+        self.assertEqual(parsed.get("unclean"), [], f"Clean baseline had unclean steps:\n{out}")
+        with_axioms = parsed.get("audits", {}).get(MOD_NAME, {}).get("with_axioms")
+        self.assertEqual(with_axioms, {}, f"Clean baseline reported axioms:\n{out}")
+
+    def test_tamper_1_flip_causal_cone_verdict_to_true(self) -> None:
+        """Seam 5 -> Seam 6: claiming sound upstream monitor certifies `.t` instead of `.u` fails."""
+        target = "      m.refutes pref = false ∧ monitorVerdict m pref = .u ∧ monitorVerdict m pref ≠ .t) ∧"
+        replacement = "      m.refutes pref = false ∧ monitorVerdict m pref = .t ∧ monitorVerdict m pref ≠ .t) ∧"
         self.assertIn(target, self.base_text)
         mutated = self.base_text.replace(target, replacement, 1)
         rc, out, parsed = run_tampered_source(mutated)
         self._assert_lean_compile_failed(
-            rc, out, parsed, "Dropping hFired in detected_upgrade_preserves_epoch_kernel_on_run"
+            rc, out, parsed, "Flipping monitorVerdict to .t in causalCone_blocks_upstream_monitor"
+        )
+
+    def test_tamper_2_strengthen_same_run_post_floor(self) -> None:
+        """Seam 2 -> Seam 3: claiming post-upgrade reserve stays `≥ 8` (above true `7`) fails."""
+        target = "    (∀ t, 3 ≤ t → 3 ≤ (residualDetectRun.state t).2.1 .sOld ∧ 3 ≤ (residualDetectRun.state t).2.1 .sNew) ∧"
+        replacement = "    (∀ t, 3 ≤ t → 8 ≤ (residualDetectRun.state t).2.1 .sOld ∧ 8 ≤ (residualDetectRun.state t).2.1 .sNew) ∧"
+        self.assertIn(target, self.base_text)
+        mutated = self.base_text.replace(target, replacement, 1)
+        rc, out, parsed = run_tampered_source(mutated)
+        self._assert_lean_compile_failed(
+            rc, out, parsed, "Strengthening post-upgrade floor to 8 in detected_upgrade_execution_witness"
         )
 
     def test_tamper_3_weaken_slack_strict_bound(self) -> None:
@@ -143,15 +158,15 @@ class TestSeamLoopTampers(unittest.TestCase):
             rc, out, parsed, "Weakening σ < B / M in epochSummary_slack_or_fiberSplit"
         )
 
-    def test_tamper_4_drop_backedge_switchover_headroom(self) -> None:
-        """Seam 6 -> Seam 1/2: dropping `hHeadroom` breaks `recognition_backedge_early_saves_vs_late_collapses`."""
-        target = "    (hHeadroom : floor + swDraw ≤ res₁ (tr_early t_ref))"
-        replacement = "    (_hHeadroom : True)"
+    def test_tamper_4_claim_blind_facade_survives_closed_loop(self) -> None:
+        """Seam 6 -> Seam 1/2: claiming blind `obs`-only closed-loop plant holds `sub = 1` at `t = 3` fails."""
+        target = "      (monitorControlledOrbit sharedFacadePlant (fun s => s.obs) m₂ s₀ 3).1.sub = 0) ∧"
+        replacement = "      (monitorControlledOrbit sharedFacadePlant (fun s => s.obs) m₂ s₀ 3).1.sub = 1) ∧"
         self.assertIn(target, self.base_text)
         mutated = self.base_text.replace(target, replacement, 1)
         rc, out, parsed = run_tampered_source(mutated)
         self._assert_lean_compile_failed(
-            rc, out, parsed, "Dropping hHeadroom in recognition_backedge_early_saves_vs_late_collapses"
+            rc, out, parsed, "Claiming blind facade retains sub = 1 at t = 3 in recognition_backedge_witness"
         )
 
     def test_tamper_5_inject_sorry_caught_by_scanner_and_audit(self) -> None:
