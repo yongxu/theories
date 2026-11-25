@@ -63,8 +63,8 @@
         "native_decide"
       ],
       "hollow_firewall_patterns": [
-        "(?:fun|λ)\\s*\\(*\\s*[\\w']+\\s*:\\s*Unit\\s*\\)*\\s*(?:=>|↦)",
-        "(?:K6EthicsFirewallProp|masterSpine_cannot_entail_unrestricted|whole_becoming_master_theorem|seamLoop_metaethical_firewall).{0,160}?(?:fun|λ)\\s*\\(*\\s*[\\w']+\\s*(?::\\s*Unit\\s*)?\\)*\\s*(?:=>|↦)"
+        "(?:fun|λ)\\s*\\(*\\s*(?:«[^»\\n]+»|[\\w']+)\\s*:\\s*(?:(?:«?_root_»?)\\.)?«?Unit»?\\s*\\)*\\s*(?:=>|↦)",
+        "(?:K6EthicsFirewallProp|masterSpine_cannot_entail_unrestricted|whole_becoming_master_theorem|seamLoop_metaethical_firewall).{0,160}?(?:fun|λ)\\s*\\(*\\s*(?:«[^»\\n]+»|[\\w']+)\\s*(?::\\s*(?:(?:«?_root_»?)\\.)?«?Unit»?\\s*)?\\)*\\s*(?:=>|↦)"
       ],
       "hollow_firewall_body_rule": "bare_or_parenthesized_True_not_compound",
       "surgery_tracked_lean_files": [

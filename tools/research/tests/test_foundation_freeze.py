@@ -1088,6 +1088,97 @@ class FoundationFreezeVerifierTest(unittest.TestCase):
             self.assertEqual(rep["tier_a_core"]["missing_source_decls_count"], 1)
             self.assertIn("Becoming.SeamLoop:Becoming.SeamLoop.Test.value", rep["tier_a_core"]["missing_source_decls"])
 
+    def test_r7_part_c_guillemet_closer_and_anonymous_end_block_outside_theorem(self) -> None:
+        with tempfile.TemporaryDirectory(prefix="freeze-r7-partc-end-") as tmp:
+            root = Path(tmp)
+            spec = _build_synthetic_repo(root, post_surgery_clean=False)
+            edr_path = root / spec["flagship_lean_files"][6]
+            verif_path = root / spec["paths"]["core_verification"]
+
+            for closer in ("end «PartC»", "end"):
+                src = _wrap_mod(
+                    "Becoming.EndogenousDetectionRace",
+                    f"section PartC\n{closer}\ntheorem ordinary : 1 = 1 := rfl",
+                )
+                _write_text(edr_path, src)
+                verif = json.loads(verif_path.read_text(encoding="utf-8"))
+                verif["source_sha256"]["Becoming.EndogenousDetectionRace"] = _sha256(src)
+                for me in verif["modules"]:
+                    if me["module"] == "Becoming.EndogenousDetectionRace":
+                        me["declarations"] = [{"kind": "theorem", "name": "Becoming.EndogenousDetectionRace.ordinary"}]
+                        me["axiom_dependencies"] = {"Becoming.EndogenousDetectionRace.ordinary": []}
+                        me["theorems"] = 1
+                _write_json(verif_path, verif)
+                rep = cff.evaluate_freeze(root, strict_post_surgery=True)
+                self.assertFalse(rep["ok"])
+                self.assertFalse(rep["flagship_scan"]["part_c_promoted"])
+                self.assertNotIn("ordinary", rep["flagship_scan"]["part_c_matched_decls"])
+
+            # Nested section inside PartC followed by an actual PartC theorem before `end «PartC»` must promote
+            nested_src = _wrap_mod(
+                "Becoming.EndogenousDetectionRace",
+                "section PartC\nsection Inner\nend Inner\ntheorem inner_watch : 1 = 1 := rfl\nend «PartC»",
+            )
+            _write_text(edr_path, nested_src)
+            verif = json.loads(verif_path.read_text(encoding="utf-8"))
+            verif["source_sha256"]["Becoming.EndogenousDetectionRace"] = _sha256(nested_src)
+            for me in verif["modules"]:
+                if me["module"] == "Becoming.EndogenousDetectionRace":
+                    me["declarations"] = [{"kind": "theorem", "name": "Becoming.EndogenousDetectionRace.inner_watch"}]
+                    me["axiom_dependencies"] = {"Becoming.EndogenousDetectionRace.inner_watch": []}
+                    me["theorems"] = 1
+            _write_json(verif_path, verif)
+            rep_ok = cff.evaluate_freeze(root, strict_post_surgery=True)
+            self.assertTrue(rep_ok["flagship_scan"]["part_c_promoted"])
+            self.assertIn("inner_watch", rep_ok["flagship_scan"]["part_c_receipt_matched"])
+
+    def test_r7_hollow_firewall_qualified_unit_and_guillemet_binder_caught(self) -> None:
+        for expr in (
+            "(fun (_ : _root_.Unit) => _root_.«True») ()",
+            "(fun («σ» : Unit) => True) ()",
+        ):
+            with tempfile.TemporaryDirectory(prefix="freeze-r7-hw-") as tmp:
+                root = Path(tmp)
+                spec = _build_synthetic_repo(root, post_surgery_clean=True)
+                ms_path = root / spec["flagship_lean_files"][0]
+                ms_orig = ms_path.read_text(encoding="utf-8")
+                ms_new = ms_orig.replace("\nend Becoming.MasterSpine", f"\ndef hw : Prop := {expr}\nend Becoming.MasterSpine")
+                _write_text(ms_path, ms_new)
+                verif_path = root / spec["paths"]["core_verification"]
+                verif = json.loads(verif_path.read_text(encoding="utf-8"))
+                verif["source_sha256"]["Becoming.MasterSpine"] = _sha256(ms_new)
+                for me in verif["modules"]:
+                    if me["module"] == "Becoming.MasterSpine":
+                        me["declarations"].append({"kind": "def", "name": "Becoming.MasterSpine.hw"})
+                        me["axiom_dependencies"]["Becoming.MasterSpine.hw"] = []
+                _write_json(verif_path, verif)
+                rep = cff.evaluate_freeze(root, strict_post_surgery=True)
+                self.assertFalse(rep["ok"])
+                self.assertFalse(rep["post_surgery_ready"])
+                self.assertEqual(rep["flagship_scan"]["hollow_firewall_hits_total"], 1)
+
+    def test_r7_indented_named_instance_omission_caught(self) -> None:
+        with tempfile.TemporaryDirectory(prefix="freeze-r7-indent-") as tmp:
+            root = Path(tmp)
+            spec = _build_synthetic_repo(root, post_surgery_clean=True)
+            seam_path = root / spec["flagship_lean_files"][1]
+            seam_orig = seam_path.read_text(encoding="utf-8")
+            seam_new = seam_orig.replace(
+                "\nend Becoming.SeamLoop",
+                "\n  instance indentedWitness : Nonempty Unit := ⟨()⟩\nend Becoming.SeamLoop",
+            )
+            _write_text(seam_path, seam_new)
+            verif_path = root / spec["paths"]["core_verification"]
+            verif = json.loads(verif_path.read_text(encoding="utf-8"))
+            verif["source_sha256"]["Becoming.SeamLoop"] = _sha256(seam_new)
+            _write_json(verif_path, verif)
+            rep = cff.evaluate_freeze(root, strict_post_surgery=False)
+            self.assertFalse(rep["base_invariants_ok"])
+            self.assertIn(
+                "Becoming.SeamLoop:Becoming.SeamLoop.indentedWitness",
+                rep["tier_a_core"]["missing_source_decls"],
+            )
+
 
 if __name__ == "__main__":
     unittest.main()
