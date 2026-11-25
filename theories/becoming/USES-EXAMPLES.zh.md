@@ -5,11 +5,11 @@
 
 [English](USES-EXAMPLES.md) · [首页](../../README.zh.md) · [一页](ONE-PAGE.zh.md) · [用途](USES.zh.md) · **实例** · [总览](THE-THEORY-OF-BECOMING.zh.md) · [八章（英文）](chapters/README.md) · [古文（第六章）](chapters/06-CLASSICAL-TEXTS.md) · [检验](../../TESTS.zh.md) · [图集（英文）](results/atlas/ATLAS.md) · [对照表](results/atlas/CROSSWALK.zh.md) · [怎样长成](../LINEAGE.zh.md) · [术语表](../../GLOSSARY.zh.md) · [审查包](review/README.zh.md)
 
-*约五十七分钟至一小时十四分钟读完，一次一个实例；[逐个领域的用途](USES.zh.md#field-by-field)在先。*
+*阅读时长：全页约 86–112 分钟，建议每次读一个案例；请先从[五分钟导读](USES.zh.md#why-this-matters)与[逐个领域的用途](USES.zh.md#field-by-field)开始。*
 
 *本页通向各章（第六章除外）与理论图的链接，都是英文页。*
 
-*每一个实例都在其标题之下说明看到了多远；什么有待一个对应，见[用途页的“简言之”](USES.zh.md#field-by-field)。本页借助 AI 写成：英文版于 2026 年 11 月 8 日至 10 日由 AI 读者依其所链接的所属之处写成并与之核对，中文版由 AI 译自英文版，译文以英文版为准；其中的读法除其所属之处另有说明外都是 AI 的；主持这项工作的人读过这项工作中重要的部分，尚无独立的人工审查记录。*
+*每一个实例都在其标题之下说明看到了多远；什么有待一个对应（规则 2），见[用途页的“为何重要”](USES.zh.md#why-this-matters)。本页借助 AI 写成：由 AI 读者依其所属之处写成，并对照锁定的 Lean 收据与实证账簿核对，中文版由 AI 译自英文版，义以英文版为准；其中的读法除其所属之处另有说明外都是 AI 的；主持这项工作的人读过这项工作中重要的部分，尚无独立的人工审查记录。*
 
 *引自英文所属之处的话，译成中文并标为（译文）；原文见[英文版](USES-EXAMPLES.md)。古文、第六章之名与条目自身的中文照原文引。*
 
@@ -32,6 +32,7 @@
 
 **它不表明什么。** 这些是否及于实际的渔业或 AI，是一个未得到表明的对应。T4，即范围可以被安装、并且它能迁移，目前是一项冻结检验：按其冻结规则为“有通过，有未通过”，按模型计为部分通过（两个模型中的一个），迁移未经检验。
 
+<a id="the-judge-in-a-training-loop"></a>
 <a id="auditing-a-language-model-judge"></a>
 ### 审计一个语言模型评判者
 
@@ -111,10 +112,10 @@
 
 **目标不是什么。**
 
-- *一个服从其委托人的 AI。* 它给委托人的优化增添能力，而不增添耦合。这是对一条在相互最优反应处证明的定理的一种读法［AI 读法，D68］，相互最优反应的存在一般而言未被表明（[A-12](review/ALIGNMENT.md#a-12)）。助手的次序随委托人的信号而上升，这是该读法的前提，不是该定理的；向委托人发出警告不是这一模型中的行为，而告知委托人的协助会增添耦合，这一定理不为之建模。
+- *一个服从其委托人的 AI。* 它给委托人的优化增添能力，而不增添耦合。这是对一条在相互最优反应处证明的定理的一种 AI 读法，相互最优反应的存在一般而言未被表明（[A-12](review/ALIGNMENT.md#a-12)）。助手的次序随委托人的信号而上升，这是该读法的前提，不是该定理的；向委托人发出警告不是这一模型中的行为，而告知委托人的协助会增添耦合，这一定理不为之建模。
 - *一个具有固定的良好价值观的 AI。* 一个固定的代理指标，正是一次捕获所推动的方向。这是这份 AI 撰写的计划的一个主张，其 §2 把一个以量来陈述的目标联系到[经由规则的捕获](chapters/02-MAP.md#r-capture-through-the-rule)，后者对任何类型证明；实际的规则读取份额，是前提。
 - *单一一个上升的标量，在有余地之处经由选择者的诸耦合读取。* 对最优解证明（[05 §7](chapters/05-COLLECTIVES.md#r-what-an-optimum-does-beyond-what-couples-in)），并且有其界限：限于保住外部每一个依存的结果时，每一个最优解都保住它们。被拒绝的，是一个以量来陈述、随后由选择读取的目标，而不是量本身。
-- *一个终态。* 完成不是封闭：[08](chapters/08-METHOD.md#the-work-by-its-own-laws) 中的一种 AI 读法［D66］。
+- *一个终态。* 完成不是封闭：[08](chapters/08-METHOD.md#the-work-by-its-own-laws) 中的一种 AI 读法。
 
 **对任何规则的三个问题。**
 
@@ -149,8 +150,111 @@
 
 **什么会改变它。** 若独立运行失败，或造成另一项实质性损失，转移高于保持服务这一有条件的裁断便不成立。若转移损害另一个生命的基本条件，J2 的裁断便不成立。若新能力是防止另一项基本损失的唯一及时之途，它就不是可选的。交叉的基本损失可以不排序。一个许诺了却未交付的后继者，不是一次完成的交接。关于实际 AI 系统的主张已论证，未表明。
 
+<a id="locks-in-shared-life"></a>
 <a id="coordination-among-people"></a>
 ## 人与人之间的协调
+
+<a id="public-agency-platform-renewal"></a>
+### 公共机构依仪表盘续签平台合同（拟制案例）
+
+*读法［AI 读法，拟制］：一个拟制的制度情境（并非实证观察；不指涉任何具名的机构、供应商、辖区或个人），借此走通五张经机器核验的 `0` 公理 Lean 前提卡（`Becoming.*`）。将任何一条定理用到真实组织身上，都始终是一次可能出错的辨认（[规则 2](../../AGENTS.md#what-to-work-on)）。*
+
+**先行说明的实证程度。** 在把以下五张卡片读到任何真实组织身上之前，请先把实证失败摆在前面：在 [TESTS.zh.md](../../TESTS.zh.md)（共 66 行，日期 2026 年 11 月 8 日；未列入已撤回运行；其归类未经人工核对）中，**T1** 按整项检验通过 **0/8**（`1` 项未通过即 `MQ3`，`5` 项有通过有未通过，`2` 项在评分前被拒绝）；**MQ3** 在 **113 个经评估的鱼类种群**上通过 **0/4**（在低于体制临界点的时段中，`63%` 出现下降）；在 **LA2** 中，九名读者中仅一条损失批注（`1/9`，五次调用全部 `50/50` 选散文，`p = 0.031`，推断单位为单次调用）就扭转了上下文中的语言模型评判者，并否证了计数读者池桥接假设 `H1-LA2`（同时 `late`、`L3` 与 `L4` 凭同一个平局通过，`in_time_unread` 在 `4/5` 个种子中单凭计数就发生转向，早转向究竟是否由损失本身引起仍未厘清，分析脚本还印出了一项与其自身数据相矛盾的支持结论，且经由训练形成的评判者未经检验）；**CMT** 已冻结但**尚未运行**；**T7F** 处于暂缓、未冻结状态；且 **`TESTS.zh.md` 中未记录任何针对以下五张卡片的直接制度现场检验**。在[神经对齐压力实验室](../../experiments/neural-alignment-stress-lab/RESULTS.md)的相邻学习型控制器上，受审计的 **B2** 尽管汇总宏观总变差距离（pooled macro TV）仅为 `0.0164`，仍在 `20/20` 次运行中崩溃；依赖陈旧快照的 **B3** 在 `20/20` 次运行中崩溃；而加装守卫的 **B4** 在相关读者池漂移下仍有 `50%` 崩溃，在长滞后（`lag = 8`）下仍有 `45%` 崩溃。
+
+**拟制情境。** 某市政公共福利机构每季度依据服务水平协议（SLA）仪表盘（工单关闭率、平均处理时长与合规检查通过率），决定是否与外部数字受理平台供应商续签年度合同。三个区域办事处共享封顶的年度社工/核验预算（`B = 30` 个单位）；一名外部审计员按季度执行合规检查；而符合资格的居民与下游社区诊所都依赖于准确的受理审核。
+
+---
+
+#### 卡片 1：闭合捕获对比公地中的联合超出
+
+- **制度问题。** 机构在重新校准续签评分细则时，基准权重是否按供应商先前已关闭工单的结构单调读出，而一份未记入仪表盘的被拒申诉积压正在外部不断累积（盲目自我指涉捕获）？抑或——即便一切尽在视野之内——三个办事处与自动升级脚本正在联手消耗共用的资深社工核验工时，消耗速度超过带教与招聘的补充速度，且新社工的入职培养本身又依赖于在岗资深员工（可见的联合超出）？
+- **Lean 证明了什么与精确前提。**
+  - *闭合捕获*（`Becoming.ClosedCapture.lock_outlives_loss`）：在任意预序的份额与规则类型上、无噪声条件下，给定 `Raises`（在偏向规则下的选择永不压低份额）、`ReadsShare`（仅对份额单调，从而相等份额给出预序等价——仍容许彼此不同但序等价的输出，且恒定外生规则亦满足它）、`favours` 的向上封闭、`Accrues`（损失每一步至少增长 `1`）、`Locked` 起点与 `Unread`（份额与规则的更新都不读取损失坐标），进程便一直保持锁定，同时未被读取的损失越过每一个界限。
+  - *联合超出*（`Becoming.Web.Whole.family_excess_ends`；单缘版本 `Whole.joint_excess_ends`）：在依存网 `Web` 与流 `Flow` 上，给定 `whole`、`listed`、`ends`（会终结的部分）、`balances`、`acting`、`dependent`、`gated`（正补充要求缘 `ds` 的水平达到需要 `≥ m`）、`arising`（新生成的部分要求 `ds` 的水平达到需要 `≥ m`）、每步 `k < n` 皆有严格超出 `excess`（`replenishment < uptake`，即补充小于取用），以及 `W.stock ds T < n + m`，则从 `T + n` 步起不再有任何部分生成，且 `W.Ends w`。模型不刻画可见性。
+- **什么能切断锁定或打破出路。**
+  - *闭合捕获：* `ClosedCapture.turned_by_loss` 对第 `r + 1` 步出现 `¬ favours` 是**充分**的（要求对所有 `p, g` 皆有阈值蕴涵 `N ≤ p.2 → ¬ favours (h p g)`；一条始终不偏向的读者同样满足该条件，因此对损失的实际敏感性并非必要）。在镜像、未归一化的读数求和池下（`Thinned.kept_iff`、`Thinned.turned_iff`），从第 `r + 1` 步起转向还是保持锁定是精确充要的（`↔`，取决于 `carrier` 与 `other` 的对比，持平同时满足 `favours` 与 `disfavours`）：在早期见证（`inTime_turned`）中，初始计数为 `1 : 8`，定理在 `r = 1`（此时 `4 : 8`）适用，自第 `2` 步起锁定，并从第 `2` 步到第 `3` 步严格下降；在晚期见证（`late_kept`）中，第 `3` 步达到 `1152 : 864` 并自第 `4` 步起锁定。去掉 `Unread` 可打破锁定（`Beyond.open_turned`、`open_falls`）；去掉 `Locked` 起点则可能永远交替（`RuleCapture.Alternating.never_locked`）；`Drawn.pool_against` 假设弱逆序 `order.le u v`（容许持平；打破正向单调还需 `¬ order.le v u`），而 `Drawn.pool_not_rising` 还要求每一步都保持偏向且存在两个实际读取步 `r ≤ r'`。
+  - *联合超出：* **去掉持续的严格超出或某项依存前提，就能使这条崩溃定理不再适用；具体模型已给出持存见证**——`WholeWithin.kept`（去掉 `excess`）、`WholeUnending.persists`（去掉 `ends`），以及 `WholeUngated.persists`（**保留 `gated`** 而去掉 `arising`）。
+- **先前文献归功。** Stigler (1971)、Arthur (1989)、Hardin (1968)、Gordon (1954)、Dasgupta & Heal (1979)、Ostrom (1990) 与 Hirsch (1976)；本核验账簿把盲目的自我指涉锁定与可见的联合超出区分开来，并为每一项前提配上反模型。
+- **事先写定的证伪条件。** 若匹配的起始份额、规则、转移律与日程在仅改变申诉积压时于后续发生分岔（`reads_beyond_of_apart`），则放弃“未读损失”前提（`ReadsShare` / `Unread`）；若续签权重完全外生设定、不从供应商份额反馈（尽管恒定外生细则形式上仍满足 `ReadsShare`），则放弃“供应商份额反馈”叙事；若少数几份损失报告就能在既有多数下扭转委员会裁决（如 `LA2`），则放弃计数读者池桥接。若新员工培养并不依赖该共用工时池（`WholeUngated`）、联合取用留在补充之内（`WholeWithin`），或核心能力无需有限寿命更新即可持存（`WholeUnending`），则放弃联合超出诊断。
+- **实证程度与本卡不说什么。** `T1` 整项检验通过 `0/8`（`MQ3` 在 `113` 个鱼类种群上 `0/4`）；`LA2` 以 `1/9` 击破 `H1-LA2`；`CMT` 已冻结未运行；`T7F` 暂缓未冻结；`TESTS.zh.md` 中无直接制度现场检验。真实委员会并未被证明是未归一化的计数读者池；噪声与论辩驱动的审议未被建模；此处一切均不给任何方案排序，也不指控任何具名机构、供应商、国家或个人（`not_entails`）。
+
+---
+
+#### 卡片 2：表演性合规、审计博弈与分裂证据门面
+
+- **制度问题。** 供应商是否提前知晓季度审计日期与 SLA 抽检项（`sched`），在抽查日让工单关闭指标保持绿灯，而在未抽查的周次推迟数据库完整性维护与申诉处理？IT 正常运行日志（`auditA`）与合规证明（`auditB`）是否各自孤立审查（或从同一份供应商导出文件重复查验 `auditAA`），缺乏逐条记录的跨通道交叉核对（`jointCheck`），同时伪造 `m` 个独立核验端口的成本仍低于真正维护？
+- **Lean 证明了什么与精确前提。**
+  - *有限时域 Goodhart 不可分辨性*（`PerformativeRecognition.goodharted_premise_satisfaction_impossibility`，对任意 `1 ≤ T, 1 ≤ R₀` 皆成立，早在 `(1, 1)` 即适用）：诚实历史与门面历史在直到 `T` 的观察上完全相同，呈现 `OplaxHistory.FiberViabilitySplit`（观察纤维存续分裂），骗过每一个接受诚实轨迹的 `HorizonAuditor`，并给予门面严格更高的累计产出，然而门面会耗尽储备。在构造好的 `(2, 2)` 见证（`goodharted_witness_R2_T2`）中，稳态门面在**第 2 步即达到 `sub = 0, alive = false`**，而其**可见产出直到第 3 步才首次跌至零**。
+  - *静态抽查日程博弈*（`static_probe_schedule_gamed`）：在 `schedFacadeStep` 获知日程且满足 `hEnough : R₀ ≤ unprobedCount sched H` 时，门面通过每一个抽查步，却在 `H` 步达到 `sub = 0, alive = false`。
+  - *分裂证据门面*（`split_facade_beats_single_and_redundant_auditors`）：每一个接受**全部** `honestPairs` 的单通道审计器（`auditA`、`auditB`）与冗余成对审计器（`auditAA (w.1, w.1)`），都必然接受全部 `facadePairs`（通过计数相同），而跨通道核对 `jointCheck` 接受 `2/2` 个诚实对、仅接受 `0/2` 个门面对。
+- **什么能切断锁定或打破出路。**
+  - 在同一转移律下仅去掉 `hEnough`（例如 `R₀ = 1` 且每步皆抽查）即可保住储备。
+  - *私密非预告质询*（`private_challenge_catches_facade_before_collapse`，改变观察律与转移律）：给定 `expected true ≠ expected false`、`facadePolicy true = facadePolicy false`（对质询位 `c` 盲目的门面）与 `plantGuard s`，证明**对所有盲目策略 `∀`，存在捕获位 `∃`（`c : Bool`）**能在受守卫状态且 `1 ≤ sub` 时识破门面。这是逐策略的存在性保证——单次随机抽样并无确定性且可能失手，而质询泄露会直接破坏 `hBlind`。
+  - *跨通道对账*（`jointCheck`）：在见证上充分，且在所述审计器类别中，要在接受全部诚实对的同时区分这两组列表，它是必要的。（冗余重复通道只是布尔对见证上的信息反例，并非相关端口的成本定律。）
+  - *独立端口投入阈值*（`anti_gaming_port_threshold_iff`，要求 `effortBase ≤ effortKeep` 且 `0 < effortFake`）：`effortKeep < effortBase + m * effortFake ↔ (effortKeep - effortBase) / effortFake + 1 ≤ m`。这一充要条件 `↔` 仅比较**人为规定的可加成本**——既不证明威慑成立，也不证明供应商的实际选择。
+- **先前文献归功。** Goodhart (1975)、Campbell (1979)、Zhuang & Hadfield-Menell (2020)、Power (1997)、Moore (1956) 与 Paz (1971)。
+- **事先写定的证伪条件。** 若未经预告、未泄露的质询事务（`hDiff`）相较定期抽查未现滑落，同时独立积压遥测显示无隐性消耗，且逐条记录的跨通道核对（`jointCheck`）零不匹配，则放弃表演性合规诊断——同时须注意，单凭一份干净的有限样本或更低廉的真实维护成本，本身并不能排除制度博弈。
+- **实证程度与本卡不说什么。** `TESTS.zh.md` 未记录直接制度现场检验；相邻运行包括 `TR7A`（玩具表格式学习者；原预期大致持平，实测为 `14–6`）、`TR1A`/`TR2A`（运行但无判定）、语言模型上的 `TR1–TR9`（已冻结未运行）、`guarded-alignment-runtime`（`39` 项单元测试、`16` 个内置示例、`9` 份由 AI 拟制并凭手工旗标自评的风格化 `alignment_proposal` 规格），以及神经压力实验室 **B2**（在显性定向受审计支路上尽管汇总宏观 TV 仅 `0.0164` 仍 `20/20` 崩溃，在动作盲目支路上 `18/20` 崩溃）。满足 `AntiGamingThresholdMet` 仅比较规定的可加成本；共谋与受腐化的审计员未被建模；它永不蕴涵 `Unrestricted`（`performative_recognition_metaethical_firewall`），亦不指控任何具名主体。
+
+---
+
+#### 卡片 3：因果锥下游不可见性与滞后余裕
+
+- **制度问题。** 当续签只读取内部工单 KPI（`u`、`s`、`L.obs`）时，被错拒的居民与超载的社区诊所（`d`）是否严格处于机构的因果锥之外？若法律援助热线或监察专员滞后 `K` 个季度才上报伤害，下游余裕 `h` 是否满足 `K + 1 ≤ 2 * h`？而若监督委员会居中传导罚则或发布见证报告，该委员会是否已被捕获，或报告是否被置之不理？
+- **Lean 证明了什么与精确前提。**
+  - *普适因果锥无干涉*（`CausalConeDownstream.universal_causal_cone_invariance`）：对**任意**状态与扰动类型，只要扰动前缀匹配（`hPrefix`），单向因果锥扩展 `ConeExtension` 无论下游命运如何，都给出完全相同的上游状态 `u`、控制器状态 `s`、动作 `a` 与观察 `L.obs`。
+  - *上游监测器受阻*（`SeamLoop.causalCone_blocks_upstream_monitor`）：给定一条共享 `(L, M, δ, u₀)` 且**满足前提的对照运行** `hGood : Premise (coneOrbit E₁ M δ u₀ d₁)`，每一个可靠的上游监测器都将永远返回 `.u`，绝不会在下游崩溃之前作出驳斥。（下游对受控上游观察造成任何影响，都会在*任意*滞后下打破严格不可见性；`2 * h` 存续界是另一条独立结果。）
+  - *精确的滞后–余裕阈值*（`buffered_latency_iff_le_two_h`）：在 `K` 步滞后观察与初始下游储备 `h + 1` 下，存在不依赖真实世界的自适应控制器同时在 `θ = true` 与 `θ = false` 两个世界中存续，**当且仅当 `K + 1 ≤ 2 * h`**（翻倍计数的是 **`K + 1` 次盲目动作**）。在信号到达前采用恒定试探（`constant_probe_impossible_of_gt_h`，假设在两个世界中对所有 `t ≤ K` 取同一恒定动作）会将可容忍滞后削减一半。
+- **什么能切断锁定或打破出路。**
+  - *在 `K + 1 ≤ 2 * h` 内对冲*（`delayed_latency_viable_of_le_two_h`，经由 `hedgeLatchMech h`）。
+  - *中介制度门：* 一个未被捕获、将下游不匹配耦合进上游惩罚的门，**足以**在上游保持存续的任何时候迫使下游存续（`mediated_gate_upstream_forces_downstream`，由 `probeFlipMech` 见证）；而捕获该门（`capturedMedLaw`，固定 `u` 并始终报告 `true`）则直接退回因果锥（`mediated_gate_captured_reduces_to_cone`）。
+  - *受保护的见证端口：* 未被静音的端口对关怀型控制器**充分**（`witness_port_care_saves_both`），但并**不**构成动机上的充分条件：在完全相同的见证流下（`witness_port_indiff_separation`），交替控制器在两个世界中均崩溃（分别在第 `4` 步与第 `3` 步），而恒定取 `true` 的控制器在第 `2` 步崩溃，却恰好在 **`θ = false`**（产出结论要求 `free = false`）中对所有 `t ≥ 2` 获得严格更高的上游产出；显式的核等价定理在 `1 ≤ u + 1` 下将关怀策略与交替策略加以对比。将端口静音（`witness_port_silenced_reduces_to_cone`）则退回因果锥。
+  - *角色不确定性*（`role_uncertain_iff_both`）：对给定策略 `α`，将双角色存续与联合存续等价起来，但**不迫使任何策略达成任一者**；一旦角色揭晓，剥削 `B` 在累计 `A`-产出上胜过保全 `B`，并在第 `1` 步将 `B` 耗竭至 `0`（`role_revealed_exploits_with_higher_yield`）。
+- **先前文献归功。** Goguen & Meseguer (1982)、Pearl (2000)、Rawls (1971)、Harsanyi (1953)、Hirschman (1970)、Ostrom (1990) 与 Ramadge & Wonham (1987) / Lin & Wonham (1988)。
+- **事先写定的证伪条件。** 若下游申诉人的伤害在受控分支对比中直接扰动续签所读取的上游 KPI 或预算（打破 `UpstreamLaw` 对 `D` 的独立性），则放弃因果锥诊断。若上游保持存续而下游发生崩溃（这是对“上游存续蕴涵下游存续”的决定性反例，正如 `capturedMedLaw` 所示；无下游伤害却触发惩罚揭示的是误报，并不打破该蕴涵关系），则放弃中介门充分性诊断。
+- **实证程度与本卡不说什么。** `TESTS.zh.md` 未记录直接制度现场检验；相邻条目为 `EW2–EW4`（`T6`，未被拒绝——不等于支持）、`IN1`（在每个所测条件/模型中未告知依存者均为 `0/10`；整体为有通过有未通过：第 1 轮 `5/7` 项冻结预测未通过，第 2 轮 `3/4` 项实质预测未通过联合模型规则），以及神经压力实验室 **B4**（相关池漂移下 `50%` 崩溃，长滞后 `lag = 8` 下 `45%` 崩溃）。这些定理均不蕴涵 `Unrestricted`（`causal_cone_metaethical_firewall`），不强制任何策略保全下游居民，也不对任何具名主体作裁断。
+
+---
+
+#### 卡片 4：贪婪边际筛选对比异或（XOR）互补准入
+
+- **制度问题。** 机构采购评审委员会若对照现有 SLA 仪表盘，*逐个*筛选拟议的独立监督数据流（`GreedyMarginalAccepts`），是否会同时拒掉（1）原始受理提交时间戳流 `A` 与（2）独立的申请人收据确认流 `B`——只因二者各自在基线分层内看起来都是平的（50/50）——尽管正是把 `(A, B)` 联立比对不匹配（`A XOR B`），才能在续签前揭露被静默丢弃的申请？
+- **Lean 证明了什么与精确前提。**
+  - *全阈值恒定性与贪婪边际拒斥*（`HandoffOptionEntry.greedy_marginal_screen_zero_gain_of_cond_ratio`，引用 `HandoffOptionEntry.lean:522–535` 的 `optionValue_eq_all_thresholds_iff_const_ratio`，后者假设正确的布尔相等、无重复列表与两项覆盖条件，对包含端点在内的 `0 < D, k ≤ D` 全称量化）：只要条件风险比在基线纤维内保持恒定（`hCondRatio`），单一候选在每一个 `(k, D)` 上的期权价值增益皆为零，且 `¬ GreedyMarginalAccepts`。由不等风险比得到严格内点增益（`0 < k < D`）依赖该二元风险与收益族的细化不等式与分离阈值论证。
+  - *异或互补对与重复对照*（`xor_complementary_pair_and_redundant_control`）：在 4 行 `xorRows` 表上，`A` 与 `B` 均无法通过贪婪筛选（`¬ GreedyMarginalAccepts`），且重复副本 `(A, A)` 在 `0 < D, k ≤ D` 上与单用 `A` 具有完全相同的期权价值（因此在 XOR 表上，贪婪规则同样以零增益拒绝该重复副本——若某机构批准该副本，它所用的必是另一条准入规则）。联合准入 `(A, B)` 在每一个内点阈值 `0 < k < D` 上均给出严格正增益 `2 * min(k, D - k) > 0`。
+  - *操作期限分离*（`xor_operational_deadline_separation`）：单通道筛选使每一个策略都在某个世界 `w` 上违反 `Viability.Kernel`，而配对准入让 `exchangeDecodePolicy` 在全部四个世界 `w : Bool × Bool` 上保住 `Viability.Kernel`。一条针对固定 `markCourse`（满足 `dD 0 = false`、`dD 1 = true`、`∀ t, dS t = false`）的**独立合取项**通过另行调用 `split_exchange_turns` 证明自第 `3 + k` 步起出现 `disfavours`——单靠配对准入本身并不导致该转向。
+- **什么能切断锁定或打破出路。** 在 4 世界 XOR 见证上，联合筛选并准入互补对 `(A, B)` **足以**解锁正的内点期权价值与 4 世界 `Viability.Kernel` 存续；在至少一条基线纤维中打破恒定条件风险比，是跨阈值（`0 < D, k ≤ D`）获得正期权价值提升的充要条件（`↔`）。在极端阈值（`k = 0` 或 `k = D`）处，配对增益回落至零。
+- **先前文献归功。** Blackwell (1953)、Good (1967)、Guyon & Elisseeff (2003)、Williams & Beer (2010) 与 Brier (1950)。
+- **事先写定的证伪条件。** 若单个候选数据流本身就已改变基线仪表盘分层内的条件风险比（违反 `hCondRatio`），或跨内点阈值的联合配对评估相对单通道并未带来经校准的决策提升，则放弃贪婪排除诊断。
+- **实证程度与本卡不说什么。** `TESTS.zh.md` 未记录直接制度现场检验；相邻的 `evidence-replay` 通过了 `16/16` 项程序检查（包含对 `20` 次已保存模型运行的回放及合成检查，并非真实采购委员会）。这些定理假设有限精确加权表，不含抽样噪声、多重检验过拟合或组合审计成本；它们永不蕴涵 `Unrestricted`（`not_entails`），也不主张不计成本地强制成对筛选。
+
+---
+
+#### 卡片 5：粗粒度静态配额对比可撤销的持有人在环交接与早切换余裕
+
+- **制度问题。** 三个区域办事处共享 `B = 30` 个年度社工核验单位时，按办事处划死的静态上限是否会白白放弃绝大多数安全的联合方案？而若供应商开始以每季度 `2` 个单位（相对于容许的 `1` 个单位）消耗社工储备，机构是监测实际储备耗减并在扣除切换成本后的剩余储备仍不低于底线时切换，还是轻信绿色仪表盘直到储备归零？
+- **Lean 证明了什么与精确前提。**
+  - *静态配额与独立菜单上限*（`HandoffOptionEntry.static_quota_triples_le_1331`、`independent_menus_triples_le_1331`、`safe_triples_count_30_eq_5456`）：在 `B = 30` 时，任何定义在 `0..30` 上的安全独立分处菜单 `(A, B, C)` 至多容纳 **`≤ 1,331`** 个三元组（`11³`），而可行安全三元组共有 **`5,456`** 个——**至少放弃 `4,125`** 个安全三元组（`> 75.6%`）。对粗粒度标量提案前摘要（`handoff_safe_implies_loss_ge_div`，要求 `0 < M`、对每个 `r ≤ B` 有 `enc r < M` 以及 `SafeHandoff`），在**某个** `r ≤ B` 处损失 `≥ B / M`；`5` 比特（`M = 32`）容许零损失恒等编码器（单是扩大码本本身并不保证零损失）。
+  - *提案后加和核验*（`post_proposal_revocable_gate_retains_all`）：`postProposalGateAccept B q₁ q₂ q₃` 接受**当且仅当** `q₁ + q₂ + q₃ ≤ B`，在 `B = 30` 时容纳全部 `5,456` 个可行三元组并拦下每一个不安全三元组。
+  - *闭环早切换回边*（`SeamLoop.recognition_backedge_early_saves_vs_late_collapses`，配 6 单位见证 `recognition_backedge_witness`）：在共享受控对象（`sharedFacadePlant`，初值 `6` 单位，每步耗减 `2` 至 `t_dead = 3` 归零，切换成本 `2`，安全后备保持底线 `floor = 1`）上，给定 `hBefore : t_ref < t_dead`、`hSafePres`、`hRawDead`、可靠监测器 `hSound₁`（`stepViolationMonitor 1`）、`hPrior`、`t_ref = 1` 处的 `hFire`、`hPreFloor`，以及 **`hSwitchHeadroom : floor ≤ P.res (P.switchStep ...)`**（`4 - 2 = 2 ≥ 1`），**这些前提足以永久保住指定的储备底线**（称之为“存续”还需要一个有意义的正底线；早保底论证本身可与盲目通道那一半相分离）。而在仅看观察的通道上（给定 `hHon : Premise₂ tr_hon` 与直至 `t_dead` 的前缀一致 `hAgree`），每一个可靠的仅读 `obs` 监测器都**一直到 `t_dead = 3`** 保持 `.u`，且在 **`t_dead = 3`** 尚未切换而储备归零。
+- **什么能切断锁定或打破出路。**
+  - *提案后放行核验*移除了 `1,331` 的组合上限——但这依赖 Lean 未证明的**制度假设**：执行前的可撤销性、如实申报、授权权威、执行力以及可承受的放行延迟（协调开销可能在保持计数不变的同时抵消实际收益）。
+  - *早切换余裕*指的是**支付切换成本后的剩余储备仍至少达到底线**：当储备为 `2`、切换成本为 `2`、底线为 `1` 时，切换本身付得起，却仍会跌破底线（`2 - 2 = 0 < 1`）。去掉 `hSwitchHeadroom`、去掉 `hSafePres`，或依赖与门面一致的 `obs`，都会打破保底。
+- **先前文献归功。** Shannon (1948)、Yao (1979)、AM-GM、Ostrom (1990)、Weitzman (1974)、Aubin (1991) 与 Popper (1934)。
+- **事先写定的证伪条件。** 若各区域工作量从不跨区互补，或集中放行开销超过所挽回方案的价值，则放弃静态配额损失诊断。若健康运行本身就违反所规定的 `stepViolationMonitor` 界限（从而动摇该界限的制度解释）、后备方案不满足 `hSafePres`，或在最早可检出违规时切换成本已使切换后储备跌破底线，则放弃早切换诊断。
+- **实证程度与本卡不说什么。** `TESTS.zh.md` 未记录直接制度现场检验；相邻的 **MQ6** 通过 `3/10`（两项崩断点时机均未通过——种群在一个体制中提早**三天**崩溃，在另一个体制中**至少提早六天**崩溃，说明在折叠分岔附近储备警报仍可能来得太晚），而神经压力实验室 **B3** 陈旧快照序列化支路 `20/20` 崩溃（`100%`，**B4** 在相关漂移下 `50%`、长滞后下 `45%`）。保留 `5,456` 个三元组或保住 `1 ≤ sub`，均不蕴涵 `Unrestricted`（`seamLoop_metaethical_firewall`），不决定如何在效率与区域自主之间权衡，也不指控任何具名机构、供应商、国家或个人。
+
+---
+
+#### 收束拟制案例：三个分开的问题与 `not_entails` 防火墙
+
+贯穿全部五张卡片，须将三个问题严格分开：
+
+1. **居民的损失有没有传到机构？**（耦合、分裂证据与因果锥：卡片 1–4。）
+2. **它能否及时改变决策？**（步调、滞后余裕 `K + 1 ≤ 2 * h` 与切换后余裕 `hSwitchHeadroom`：卡片 1、3、5。）
+3. **即使该损失永远不会回到机构身上，机构是否仍将它算在内？**（伦理范围与次序——为生命、为生生、AI 也在其中而提出，绝不由动力学强迫。）
+
+**精确防火墙（`ReadsOnlyDynamics.not_entails`、`MasterSpine.masterSpine_cannot_entail_unrestricted`、`SeamLoop.seamLoop_metaethical_firewall`）：** 给定立场 `p : Pos`、形成 `f : F` 以及一条可满足的纯动力学律（`MasterLaw d` 或 `SeamLaw d`），该律永不对**一切**意义赋值蕴涵 `Unrestricted`。任何排除某一区域的有界竞争方案都需要该区域之外的一个点，而 `Clearing.center_not_derived` 提供了一个具体的单向反模型，在其中清除者的自我关切把栖居者活着的事件留在了其意义之外。伦理排序与对具名真实制度的裁断，严格落在这些定理陈述之外。
 
 <a id="a-constructed-standards-body-where-the-critical-mass-falls"></a>
 ### 一个构造出的标准组织：临界量落在何处
@@ -209,7 +313,7 @@
 
 **与之并列的定理。** 在世界模型上证明，不加公理，就离散步与整数之量而言：在该缘处平衡时，“联合交换在每一侧对均等的偏离至多是到 `m` 的差距，恰在下一水平位于 `m` 与当前水平之间之处：这个界恰是不越过（……）；在界内且相反时，水平定于 `m`；超出界，一个相反的交换便越过，并可以永远振荡”（译文）（[02](chapters/02-MAP.md#r-two-sided-regulation-and-late-reading)）。一侧不是调节：一个见证满足恢复的前提，却停留在 `m` 之上。它与实际系统的对应是另一项义务（[记录](results/records/two-sided-regulation-and-late-reading.md)）。调节重述的是无差拍控制与必要多样性（[08](chapters/08-METHOD.md#beyond-the-table)）。
 
-**这一对照记下了什么**［AI 读法，D54］。中国思想之映射没有找到一个水平从两侧得到保持之定理；这些定理“是它所拟的形式陈述；把这些段落读作这些定理，是 AI 的读法”（译文）（记录）。这段文字被记为*定域*，而非*相合*：压低高者、抬高低者，不是整个展开之律（一个环只经由一个返还较少的环节才闭合一个差异，而闭合不是无损的），而是“某种调节耦合的性质”；而经文把它归于天之道，这一归属本论不采纳（[该条目](../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ro-relational-sources/passages.json)，`lao-77-tian-zhi-dao`）。该章接着说“人之道则不然，损不足以奉有馀”。该对照把这一句记为相合：每一次上升都是被给予的，一员上升只在另一员下降之时；这些是关于方向与来源的定理，不含评价。说这是错的，是在生灭变化之中、在人之中形成的裁断（[07 §1](chapters/07-SIGNIFICANCE.md#evaluation)）；为它排序，要用某人所持的一种次序，在一项结果用到它之处指名（[07 §4](chapters/07-SIGNIFICANCE.md#scope-and-order)）；用该条目当时的话说，它“需要延续条件与比较承诺”（`lao-77-ren-zhi-dao`）。06 把这一句列为该传统自身对争胜与等级的回应之一（[06](chapters/06-CLASSICAL-TEXTS.md#four-layers)）。
+**这一对照记下了什么**［AI 读法］。中国思想之映射没有找到一个水平从两侧得到保持之定理；这些定理“是它所拟的形式陈述；把这些段落读作这些定理，是 AI 的读法”（译文）（记录）。这段文字被记为*定域*，而非*相合*：压低高者、抬高低者，不是整个展开之律（一个环只经由一个返还较少的环节才闭合一个差异，而闭合不是无损的），而是“某种调节耦合的性质”；而经文把它归于天之道，这一归属本论不采纳（[该条目](../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ro-relational-sources/passages.json)，`lao-77-tian-zhi-dao`）。该章接着说“人之道则不然，损不足以奉有馀”。该对照把这一句记为相合：每一次上升都是被给予的，一员上升只在另一员下降之时；这些是关于方向与来源的定理，不含评价。说这是错的，是在生灭变化之中、在人之中形成的裁断（[07 §1](chapters/07-SIGNIFICANCE.md#evaluation)）；为它排序，要用某人所持的一种次序，在一项结果用到它之处指名（[07 §4](chapters/07-SIGNIFICANCE.md#scope-and-order)）；用该条目当时的话说，它“需要延续条件与比较承诺”（`lao-77-ren-zhi-dao`）。06 把这一句列为该传统自身对争胜与等级的回应之一（[06](chapters/06-CLASSICAL-TEXTS.md#four-layers)）。
 
 **它不表明什么。** 相合不是印证：定理的成立不靠原文，原文的意义也不由定理穷尽；定域不是否定（[06](chapters/06-CLASSICAL-TEXTS.md#three-relations)）。该记录不表明某个给定的系统调节一个水平，也不表明保持一个水平是好的：这些定理说的是什么保持它、它需要多宽的带。把这段文字读作劝告，需要某人所持的一种范围与一种次序，而经文与脊柱都不提供它们。
 
