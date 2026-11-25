@@ -52,8 +52,11 @@ CANONICAL_BUCKETS = (
     "empirical_crack_maintenance_channel",
 )
 
+_CHAR_LIT_PAT = (
+    r"(?<![\w.!?»])'(?:\\(?:x[0-9a-fA-F]{2}|u[0-9a-fA-F]{4}|U[0-9a-fA-F]{8}|[^\n])|[^'\\\n])'"
+)
 _STRIP_NEXT = {
-    "code": re.compile(r'«[^»]*»|--|/-|(?<![\w.\'«»])r#*"|"'),
+    "code": re.compile(_CHAR_LIT_PAT + r'|«[^»]*»|--|/-|(?<![\w.\'«»])r#*"|"'),
     "string": re.compile(r"\""),
     "comment": re.compile(r"/-|-/"),
 }
@@ -227,6 +230,9 @@ def strip_lean_comments(src: str) -> str:
             if not _is_escaped_quote(src, pos):
                 in_str = False
             i = pos + 1
+        elif mark.startswith("'"):
+            out.append(src[i:pos] + "'" + " " * (len(mark) - 2) + "'")
+            i = match.end()
         elif mark.startswith("«"):
             out.append(src[i : match.end()])
             i = match.end()
@@ -1368,10 +1374,28 @@ _NON_IDENT_UNICODE = frozenset(
 def _is_ident_char(ch: str) -> bool:
     if ch in _IDENT_CONT:
         return True
-    if ord(ch) < 128 or ch in _NON_IDENT_UNICODE:
+    cp = ord(ch)
+    if cp < 128 or ch in _NON_IDENT_UNICODE:
         return False
+    if ch == "℘" or 0x1D400 <= cp <= 0x1D7FF:
+        return True
     cat = unicodedata.category(ch)
-    return cat[0] in ("L", "N") or cat in ("Sm", "So", "Pc")
+    return cat[0] in ("L", "N") or cat == "Pc"
+
+
+def _find_next_decl_boundary(code_only: str, start: int) -> int:
+    """Find next top-level declaration boundary outside `«...»` guillemet spans."""
+    n = len(code_only)
+    pos = start
+    while pos < n:
+        ch = code_only[pos]
+        if ch == "«":
+            pos = _skip_guillemet(code_only, pos, n)
+            continue
+        if ch == "\n" and _NEXT_DECL_BOUNDARY_RE.match(code_only, pos):
+            return pos
+        pos += 1
+    return n
 
 
 def _count_anchor_wrapper_parens(code_only: str, head_start: int) -> int:
@@ -1407,8 +1431,7 @@ def _iter_anchor_call_arg_spans(
     max_close_wrappers: int = 0,
 ) -> list[tuple[int, int]]:
     """Extract direct curried argument spans `[start, end)` following a firewall anchor call."""
-    nd = _NEXT_DECL_BOUNDARY_RE.search(code_only, start)
-    end_limit = nd.start() if nd else len(code_only)
+    end_limit = _find_next_decl_boundary(code_only, start)
     args: list[tuple[int, int]] = []
     wrappers_left = max_close_wrappers
     after_pipe = False
@@ -1460,11 +1483,13 @@ def _iter_anchor_call_arg_spans(
             after_pipe = True
             pos += 1
             continue
-        allow_show = after_pipe
+        allow_pipe_kw = after_pipe
         after_pipe = False
+        pipe_show = _SHOW_KW_RE.match(code_only, pos) if allow_pipe_kw else None
+        pipe_by = _BY_EXACT_RE.match(code_only, pos) if allow_pipe_kw else None
         if pos >= end_limit or (
             _at_call_stop(code_only, pos, lambda_mode=False)
-            and not (allow_show and _SHOW_KW_RE.match(code_only, pos))
+            and not (pipe_show or pipe_by)
         ):
             break
         ch = code_only[pos]
@@ -1512,7 +1537,7 @@ def _iter_anchor_call_arg_spans(
                 pos += 1
             args.append((arg_start, pos))
             break
-        elif allow_show and _SHOW_KW_RE.match(code_only, pos):
+        elif pipe_show is not None:
             arg_start = pos
             stack = []
             saw_from = False
@@ -1544,6 +1569,34 @@ def _iter_anchor_call_arg_spans(
                     continue
                 if code_only.startswith("=>", pos):
                     pos += 2
+                    continue
+                if _at_call_stop(code_only, pos, lambda_mode=True):
+                    break
+                pos += 1
+            args.append((arg_start, pos))
+            break
+        elif pipe_by is not None:
+            arg_start = pos
+            pos = pipe_by.end()
+            stack = []
+            while pos < end_limit:
+                c = code_only[pos]
+                if c == "«":
+                    pos = _skip_guillemet(code_only, pos, end_limit)
+                    continue
+                if stack:
+                    if c in _CALL_OPEN_DELIMS:
+                        stack.append(_CALL_OPEN_DELIMS[c])
+                    elif c == stack[-1]:
+                        stack.pop()
+                    pos += 1
+                    continue
+                if code_only.startswith("=>", pos):
+                    pos += 2
+                    continue
+                if c in _CALL_OPEN_DELIMS:
+                    stack.append(_CALL_OPEN_DELIMS[c])
+                    pos += 1
                     continue
                 if _at_call_stop(code_only, pos, lambda_mode=True):
                     break
