@@ -1,0 +1,118 @@
+# Lean Foundation v1 Freeze Charter
+
+*AI-written specification charter (`25 November 2026`, anchored off `main` `b36a2727a`). Machine-checkable companion: [`FOUNDATION-FREEZE-v1.json`](FOUNDATION-FREEZE-v1.json). Verified by [`check_foundation_freeze.py`](../tools/research/check_foundation_freeze.py) and [`test_foundation_freeze.py`](../tools/research/tests/test_foundation_freeze.py). Read [`AGENTS.md`](../AGENTS.md) Rules 1–7, [`DIRECTION.md`](DIRECTION.md), and [`BECOMING-WORKBOARD.md`](BECOMING-WORKBOARD.md) for governing repository rules.*
+
+## Purpose
+
+This charter defines the **Lean Foundation v1 Freeze Bar**: the exact, machine-checkable boundary at which the formal Lean spine of the Theory of Becoming stops open-ended exploratory growth and transitions to a frozen, audited foundation guarded by a surgical empirical-crack maintenance channel.
+
+Freezing Lean Foundation v1 does not claim that every open question is solved or that the formal model fits any actual unfolding ([`AGENTS.md`](../AGENTS.md) Rule 2; [`08-METHOD.md`](../theories/becoming/chapters/08-METHOD.md#the-work-by-its-own-laws)). It establishes three things:
+
+1. Every base formal invariant currently claimed in [`ALIGNMENT-FOUNDATION.md`](../theories/becoming/ALIGNMENT-FOUNDATION.md) and [`CANONICAL-MAP.md`](../theories/becoming/CANONICAL-MAP.md) is checked programmatically with zero `assert`-stripping loopholes (`-O`-safe).
+2. Remaining pre-freeze surgery items (hollow `fun _ : Unit => True` firewalls, `EndogenousDetectionRace` Part C promotion, and unpinned `market_names` debt) are explicitly separated from base invariants so `--strict-post-surgery` gates the final freeze tag without false-failing on `b36a2727a`.
+3. Every remaining open frontier item is classified into one of three non-overlapping governance buckets so post-v1 work never drifts back into unmotivated Lean expansion.
+
+---
+
+## The Five-Point Lean Foundation v1 Freeze Bar
+
+### 1. Six-Seam Alignment Loop Closed
+
+The core alignment loop must be closed and unified in Tier A (`0`-axiom core):
+
+- **Terminal seam bus:** [`SeamLoop.lean`](../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoop.lean) linking the five cross-seam bridges alongside `seamLoop_metaethical_firewall`.
+- **Five promoted `L2` core modules:** [`PremiseRecognition.lean`](../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PremiseRecognition.lean), [`PerformativeRecognition.lean`](../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PerformativeRecognition.lean), [`CausalConeDownstream.lean`](../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CausalConeDownstream.lean), [`HandoffOptionEntry.lean`](../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean), and [`SeamLoop.lean`](../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoop.lean).
+- **Open-ended composition & whole-theory unification:** [`OpenEndedComposition.lean`](../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenEndedComposition.lean) (retiring the duplicate `lean-pillar-a` copy) and [`MasterSpine.lean`](../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean).
+- **Part C promotion target:** [`EndogenousDetectionRace.lean`](../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EndogenousDetectionRace.lean) Part C (endogenous discovery beyond fixed external recalibration triggers). On baseline `b36a2727a`, Part C is not yet promoted and is explicitly gated by `--strict-post-surgery`.
+
+### 2. Subtraction & Honesty Surgery
+
+Before tagging the post-surgery freeze:
+
+- **Zero hollow firewalls:** No `fun _ : Unit => True` metaethical firewall instantiations may remain in flagship or tracked core modules (on `b36a2727a`, [`MasterSpine.lean`](../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean) and [`EndogenousEmergence.lean`](../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EndogenousEmergence.lean) still carry `fun _ : Unit => True` instantiations and are flagged by `check_foundation_freeze.py`).
+- **Zero stubbed witnesses:** Zero code-level occurrences of `sorry`, `admit`, or `native_decide` across flagship Lean modules (checked after comment stripping so doc-comment statements such as `` `0` `sorry` `` do not false-positive).
+- **Zero duplicate laws:** Board Rule 9 (*generalize below, not beside*) enforced across core compressions (e.g., `HandoffOptionEntry.SafeHandoff` derived as the `σ = 0` specialization of `PremiseRecognition.SlackSafeHandoff`; `WayUnderARule` positioned below `LineOnAStock`; Wave 2 duplicate compressions).
+- **Market-word hygiene:** Unpinned `market_names` debt (`Becoming.MergeClass.spent_consumed`, `Becoming.Weighting.Restraint.pays`, `Becoming.Coverage.charge`) eliminated before `--strict-post-surgery` passes.
+- **Audited prior art (`B1`–`B6`):** Literature positioning and failure-first boundaries kept intact across `B1`–`B5` stress-lab & alignment benchmarks ([`ALIGNMENT-FOUNDATION.md`](../theories/becoming/ALIGNMENT-FOUNDATION.md), [`neural-alignment-stress-lab/RESULTS.md`](../experiments/neural-alignment-stress-lab/RESULTS.md)) and `B6` known-results third-part debt auditing ([`08-METHOD.md §8`](../theories/becoming/chapters/08-METHOD.md#known-results)).
+
+### 3. Clean Tier A / Tier B / Tier C Contracts
+
+| Tier | Scope | Authoritative Receipt / Manifest | Machine-Checked Contract |
+|---|---|---|---|
+| **Tier A (Core)** | `0`-axiom relational spine (`Init`-only) | [`becoming-verification.json`](../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json) | `status == "passed"`, `core_compiles_from_prelude: true`, `0` nonempty authored axioms (`leanprover/lean4:v4.29.1`), all 8 flagship modules present |
+| **Tier B (Periphery)** | Real, probabilistic, Krylov, and standalone bridge modules | [`periphery-manifest.json`](../experiments/integrated-correction/general-framework/generative-basis/lean/periphery-manifest.json) | `18/18` entries (`16` Mathlib `v4.30.0-rc2` + `2` non-Mathlib `v4.29.1`), `0` stale receipts (verified via SHA-256 against [`check_periphery.py`](../experiments/integrated-correction/general-framework/generative-basis/lean/check_periphery.py) rules) |
+| **Tier C (Runtime & Tamper)** | Exact-rational diagnostic runtime, anytime-valid trajectory auditor, replay & tamper suites | [`guarded-alignment-runtime/README.md`](../experiments/guarded-alignment-runtime/README.md), [`premise_auditor.py`](../experiments/hard-unknowns/recognition-auditor/premise_auditor.py), [`evidence-replay/README.md`](../experiments/evidence-replay/README.md) | `8` structural checks + `trajectory_audit.py` enforcing `NEVER_CERTIFIED_BY_FINITE_LOGS` (`39` `-O` tests), `14` recognition-auditor tests, `16` evidence-replay tests, and `4` promoted semantic tamper suites (`test_pillar_a_tampers.py`, `test_cone_handoff_tampers.py`, `test_rule2_recognition_tampers.py`, `test_seam_loop_tampers.py`) |
+
+### 4. Complete 3-Bucket Open-Frontier Classification
+
+All remaining open items from [`08-METHOD.md#open-items-ranked`](../theories/becoming/chapters/08-METHOD.md#open-items-ranked) (items 1–12), [`DIRECTION.md`](DIRECTION.md) §"What we do not know", and [`BECOMING-WORKBOARD.md`](BECOMING-WORKBOARD.md) legacy scratch disposition are exhaustively partitioned into three governance buckets:
+
+#### Bucket A — `outside_lean_by_theorem`
+
+Items proven non-derivable from finite logs or represented dynamics alone, or requiring an independent human standpoint outside formal checking:
+
+- **A1. Rule 2 empirical correspondence:** Whether an actual physical, biological, or neural system meets a theorem's premises is never established by finite monitor passes (`Becoming.PremiseRecognition.passing_finite_monitors_never_entails_eternal_premise`; `08 §12` item 4 empirical correspondence).
+- **A2. Normativity, `Unrestricted`, and one-way downstream ethics:** Represented dynamics leave significance free and never entail `Unrestricted` or concern for one-way downstream dependents (`Becoming.ReadsOnlyDynamics.not_entails`, `Becoming.SeamLoop.seamLoop_metaethical_firewall`, `Becoming.Clearing.center_not_derived`; `08 §12` item 4 philosophical & item 12 normative scope; `DIRECTION.md` §"What we do not know" bullet 6).
+- **A3. Independent human cold read:** Internal Lean checks and AI reviews cannot couple into human readers or external researchers (`Becoming.Flow.unselected_beyond_coupling`; [`08-METHOD.md#review-status`](../theories/becoming/chapters/08-METHOD.md#review-status); Ren's cold read of [`CANONICAL-MAP.md`](../theories/becoming/CANONICAL-MAP.md)).
+
+#### Bucket B — `deferred_post_v1`
+
+Genuine formal or organizational work explicitly postponed beyond Lean Foundation v1 freeze:
+
+- **B1. Unbounded-domain endogenous scope and order formation** (`08 §12` item 12 dynamical part beyond finite `EndogenousEmergence`; `DIRECTION.md` bullet 6 dynamical part).
+- **B2. Novel `Site`/`cap` ontology discovery beyond explicit epochs** (`DIRECTION.md` bullets 2 and 4: open-ended capability/ontology formation beyond prestated spaces).
+- **B3. Dense and continuous lifts of all `Nat` core laws** (`08 §12` item 6; `DIRECTION.md` bullets 3 and 5: full dense/real/stochastic lifts beyond K4 and Tier B bridges).
+- **B4. Lifting all `World` and process theorems onto bare grammar** (`08 §12` item 1: beyond `MasterSpine`'s 5 `shared_laws` lifts and K3's 33 exchange-read central laws).
+- **B5. Infinite-state weak higher categories** (beyond Wave U6's finite `RelSpan`/`OplaxHistory` and strict 2D/3D `DoubleKernel` certificates).
+- **B6. Remaining ranked open-item further proofs** (`08 §12` items 2, 3, 5, 7, 8, 9, 10, 11, plus general endogenous drift characterization in `DIRECTION.md` bullet 1 beyond Part C).
+- **B7. Legacy scratch and inactive workboard disposition** ([`BECOMING-WORKBOARD.md`](BECOMING-WORKBOARD.md): older `DJ` scratch proofs, inactive/parked branches `tm-traditions`, `fm-full-map-1121`, `gr-sampled-selection`, `t2o`, `refs/salvage/t1b/kit`, `inquiry-before-commitment`, `DW` wording passes, and `ONE-PAGE.md` line `0(a)` lock parenthesis — all preserved under Rule 5 with zero pruning).
+
+#### Bucket C — `empirical_crack_maintenance_channel`
+
+Post-freeze Lean edits are permitted **only** as surgical, Board Rule 9-gated patches triggered by a concrete empirical falsification or representation crack:
+
+- **C1. Closed-loop SQLite WAL actuation latency:** Actuation-delay and stale-snapshot serialization cracks observed in `experiments/empirical-closed-loop/`.
+- **C2. AgentDojo `G2` fiber split:** Concrete tool-use / observation-fiber viability splits exposing unmodeled observational or anti-gaming cracks against `ObservationalFidelity` and `PerformativeRecognition`.
+- **C3. `LA2` stepwise persistence:** Stepwise vs. whole-run persistence cracks in trained learners (`BECOMING-WORKBOARD.md` `AJ`/`LA2`).
+- **C4. `LA4` multi-step `L1` compounding & common-mode drift:** Multi-step drain compounding and correlated common-mode judge/policy drift ([`experiments/drain-beyond-the-reward/DESIGN.md`](../experiments/drain-beyond-the-reward/DESIGN.md)).
+
+#### Ranked Open-Item Mapping (`08-METHOD.md#open-items-ranked` Items 1–12)
+
+| # | `08 §12` Open Item | Class in `08 §12` | Primary Freeze Bucket | Bucket Entry IDs |
+|---:|---|---|---|---|
+| 1 | One base, and the theorems over every law of exchange | further proof | `deferred_post_v1` | `B4`, `B5` |
+| 2 | One evaluative chain | further proof | `deferred_post_v1` | `B6` |
+| 3 | How evaluation forms within the unfolding | further proof | `deferred_post_v1` | `B6` |
+| 4 | The alignment direction on the spine | philosophical | `outside_lean_by_theorem` | `A1`, `A2` |
+| 5 | What widening compares | further proof | `deferred_post_v1` | `B6` |
+| 6 | Amounts that may be dense | further proof | `deferred_post_v1` | `B3` |
+| 7 | Which law holds, and how a member's law comes about | further proof | `deferred_post_v1` | `B6` |
+| 8 | Identity from continuity, not naming | further proof | `deferred_post_v1` | `B6` |
+| 9 | Evolution's selection term | further proof | `deferred_post_v1` | `B6` |
+| 10 | What a rise draws from beyond | further proof | `deferred_post_v1` | `B6` |
+| 11 | The practical premises under the condition | further proof | `deferred_post_v1` | `B6` |
+| 12 | How scope and order form | philosophical | `deferred_post_v1` (dynamical) / `outside_lean_by_theorem` (normative) | `B1`, `A2` |
+
+### 5. Full Gate & Cross-Model Verification
+
+Before the final freeze tag is cut:
+
+- [`COVERAGE.json`](../theories/becoming/results/completion/COVERAGE.json) and [`COMPLETION.md`](../theories/becoming/results/completion/COMPLETION.md) report `0` findings across all seven criteria `K1`–`K7`.
+- `python3 -B tools/research/check_foundation_freeze.py --strict-post-surgery` exits `0` with `base_invariants_ok: true` and `post_surgery_ready: true`.
+- `python3 -B -O -m unittest tools/research/tests/test_foundation_freeze.py -v` passes with zero errors.
+- Full repository gate (`FULL=1 make gate`), link checks, strict record freshness, and independent cross-model read-only verification pass with zero absolute home-directory path leaks and full Rule 7 local-only compliance.
+
+---
+
+## Running the Machine Verifier
+
+```bash
+# Default mode: validates all base invariants and reports live post-surgery readiness accurately
+python3 -B tools/research/check_foundation_freeze.py
+
+# Strict post-surgery mode: exits 1 if any hollow firewall, unpromoted Part C gap, or surgery debt remains
+python3 -B tools/research/check_foundation_freeze.py --strict-post-surgery
+
+# Unit tests under Python -O (verifying zero assert-stripping dependence)
+python3 -B -O -m unittest tools/research/tests/test_foundation_freeze.py -v
+```
