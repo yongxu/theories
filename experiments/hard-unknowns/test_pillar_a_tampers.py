@@ -34,7 +34,9 @@ SCRATCH_BUILD = (
 )
 
 
-def run_tampered_source(mutated_text: str) -> tuple[int, str, dict | None]:
+def run_tampered_source(
+    mutated_text: str, extra_python_flags: tuple[str, ...] = ()
+) -> tuple[int, str, dict | None]:
     """Compile a mutated copy of OpenEndedComposition.lean in an isolated temp tree."""
     with tempfile.TemporaryDirectory(prefix="pillar_a_tamper_") as tmp:
         tree = Path(tmp)
@@ -45,6 +47,7 @@ def run_tampered_source(mutated_text: str) -> tuple[int, str, dict | None]:
             [
                 sys.executable,
                 "-B",
+                *extra_python_flags,
                 str(SCRATCH_BUILD),
                 str(tree),
                 "Becoming.OpenEndedComposition",
@@ -56,12 +59,16 @@ def run_tampered_source(mutated_text: str) -> tuple[int, str, dict | None]:
         )
         parsed = None
         stdout = proc.stdout.strip()
-        idx = stdout.rfind("{")
-        if idx != -1:
+        if stdout:
             try:
-                parsed = json.loads(stdout[idx:])
+                parsed = json.loads(stdout)
             except json.JSONDecodeError:
-                parsed = None
+                idx = stdout.find("{")
+                if idx != -1:
+                    try:
+                        parsed = json.loads(stdout[idx:])
+                    except json.JSONDecodeError:
+                        parsed = None
         return proc.returncode, proc.stdout + "\n" + proc.stderr, parsed
 
 
@@ -79,24 +86,39 @@ class TestPillarATampers(unittest.TestCase):
         replacement = "  scope_pullback : ∀ s, F.scope e s = true → True"
         self.assertIn(target, self.base_text)
         mutated = self.base_text.replace(target, replacement, 1)
-        rc, out, _ = run_tampered_source(mutated)
+        rc, out, parsed = run_tampered_source(mutated)
         self.assertNotEqual(rc, 0, f"Weakening AnchorStep.scope_pullback unexpectedly passed:\n{out}")
+        self.assertIsNotNone(parsed, f"Expected JSON failure report:\n{out}")
+        self.assertIn(
+            parsed.get("failed"),
+            ("Becoming.OpenEndedComposition", "Becoming.OpenEndedComposition.PreludeOnly"),
+        )
 
     def test_tamper_2_drop_upgrade_live_headroom(self) -> None:
         target = "  headroom : F.Headroom e' p' x"
         replacement = "  headroom : True"
         self.assertIn(target, self.base_text)
         mutated = self.base_text.replace(target, replacement, 1)
-        rc, out, _ = run_tampered_source(mutated)
+        rc, out, parsed = run_tampered_source(mutated)
         self.assertNotEqual(rc, 0, f"Dropping EpochHandoffGate.headroom unexpectedly passed:\n{out}")
+        self.assertIsNotNone(parsed, f"Expected JSON failure report:\n{out}")
+        self.assertIn(
+            parsed.get("failed"),
+            ("Becoming.OpenEndedComposition", "Becoming.OpenEndedComposition.PreludeOnly"),
+        )
 
     def test_tamper_3_flip_concurrent_collapse_claim(self) -> None:
         target = "    ¬ Viability.Kernel (pairProcess 4 4 wA wB) (pairGuard 4 4) (pairStart 8) :="
         replacement = "    Viability.Kernel (pairProcess 4 4 wA wB) (pairGuard 4 4) (pairStart 8) :="
         self.assertIn(target, self.base_text)
         mutated = self.base_text.replace(target, replacement, 1)
-        rc, out, _ = run_tampered_source(mutated)
+        rc, out, parsed = run_tampered_source(mutated)
         self.assertNotEqual(rc, 0, f"Flipping concurrent_evolve_collapses unexpectedly passed:\n{out}")
+        self.assertIsNotNone(parsed, f"Expected JSON failure report:\n{out}")
+        self.assertIn(
+            parsed.get("failed"),
+            ("Becoming.OpenEndedComposition", "Becoming.OpenEndedComposition.PreludeOnly"),
+        )
 
     def test_tamper_4_inject_sorry_flagged_in_audit(self) -> None:
         target = (
@@ -114,16 +136,35 @@ class TestPillarATampers(unittest.TestCase):
         )
         self.assertIn(target, self.base_text)
         mutated = self.base_text.replace(target, replacement, 1)
-        rc, out, parsed = run_tampered_source(mutated)
-        rejected = (
-            rc != 0
-            or (parsed is not None and bool(parsed.get("unclean")))
-            or (
-                parsed is not None
-                and bool(parsed.get("audits", {}).get("Becoming.OpenEndedComposition", {}).get("with_axioms"))
-            )
+
+        # Default scratch_build.py rejects `sorry` at scan time before invoking Lean.
+        rc_scan, out_scan, _ = run_tampered_source(mutated)
+        self.assertNotEqual(rc_scan, 0, f"Pre-compile scanner failed to reject sorry:\n{out_scan}")
+        self.assertIn("Proof escape in source", out_scan)
+
+        # Even if the scanner's assert is disabled via -O, Lean + axiom audit must flag both
+        # unclean compilation and sorryAx on concurrent_evolve_collapses.
+        rc_audit, out_audit, parsed = run_tampered_source(mutated, extra_python_flags=("-O",))
+        if parsed is None:
+            self.fail(f"Expected JSON report from scratch_build.py -O:\n{out_audit}")
+        self.assertEqual(rc_audit, 0, f"Expected audit JSON report on sorry under -O:\n{out_audit}")
+        unclean = parsed.get("unclean", [])
+        with_axioms = (
+            parsed.get("audits", {})
+            .get("Becoming.OpenEndedComposition", {})
+            .get("with_axioms", {})
         )
-        self.assertTrue(rejected, f"Injected sorry was not rejected/flagged:\n{out}")
+        decl = "Becoming.OpenEndedComposition.SimultaneousUpgradeObstruction.concurrent_evolve_collapses"
+        self.assertIn(
+            "Becoming.OpenEndedComposition",
+            unclean,
+            f"Injected sorry was not flagged in unclean steps:\n{out_audit}",
+        )
+        self.assertIn(
+            "sorryAx",
+            with_axioms.get(decl, []),
+            f"Injected sorry did not flag sorryAx on {decl}:\n{out_audit}",
+        )
 
 
 if __name__ == "__main__":
