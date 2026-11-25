@@ -6424,7 +6424,20 @@
   "forbids": {
    "en": "Given the stock's own course, its early-warning statistics separating runs in which a dependent's need is crossed from runs in which it is not, the dependent taking no measurable share (Thesis T6)."
   },
-  "exits": [],
+  "exits": [
+   {
+    "to": "margin-of-a-regime",
+    "law": "Becoming.SlowingDown.fold_margin_read",
+    "edge": {
+     "en": "For step h > 0 and fold margin m >= 0, recovers the fold margin m = ((1 - foldMultiplier h m) / (2 * h))^2 directly from the lag-1 autocorrelation multiplier approaching 1."
+    },
+    "strength": "sufficient",
+    "records": [
+     "slowing-down-before-an-own-end"
+    ],
+    "source": "theories/becoming/results/records/slowing-down-before-an-own-end.md#laws--规律"
+   }
+  ],
   "transitions": [
    {
     "kind": "critical slowing down",
@@ -41375,7 +41388,14 @@
     "records": [
      "a-way-of-units-under-a-rule-set-again"
     ],
-    "between": null
+    "between": {
+     "from": {
+      "en": "a shared initial state of units under a rule set again, prior to share-reading premises"
+     },
+     "to": {
+      "en": "either a Tested net whose needs remain met, or an ending course where no need is met"
+     }
+    }
    }
   ],
   "tests": [],
@@ -41490,7 +41510,14 @@
     "records": [
      "paced-stock-and-cadence-margin-sandwich"
     ],
-    "between": null
+    "between": {
+     "from": {
+      "en": "initial stock x_0 under coarse span stride L >= 2N - 1 with buffer above H_2 + y_2 + H_1 * (L + 1) (permanent fine-step viability in [H_2 + y_2, hi])"
+     },
+     "to": {
+      "en": "coupled two-rule impossibility: either L < 2N - 1 aliases indistinguishable dynamics or insufficient initial buffer drops below safe recovery before g_safe takes effect at sigma 1"
+     }
+    }
    }
   ],
   "tests": [],
@@ -41575,9 +41602,7 @@
     "drops": []
    },
    {
-    "to": {
-     "en": "joint substrate collapse while every local unread loop continues to satisfy its own LocalOK predicates (unread_adaptive_joint_collapse; coupled_race_theorem witnesses)"
-    },
+    "to": "own-count-misses-joint-excess",
     "law": "Becoming.AdaptiveLoops.unread_adaptive_joint_collapse",
     "edge": {
      "en": "Each loop viable alone and seeing an unchanged local share jointly drains the shared substrate past RegimeMargin."
@@ -41603,7 +41628,14 @@
     "records": [
      "coupled-adaptive-loops-and-race"
     ],
-    "between": null
+    "between": {
+     "from": {
+      "en": "heterogeneous coupled adaptive loops with warning buffer >= x_crit + (globalMaxLag + 1) * preTotal sustaining permanent joint Viability.Kernel"
+     },
+     "to": {
+      "en": "joint substrate collapse past x_crit when countdown lag eta or pool silence majority blocks timely turning before the margin expires"
+     }
+    }
    }
   ],
   "tests": [],
@@ -41696,7 +41728,14 @@
     "records": [
      "lax-multi-scale-viability"
     ],
-    "between": null
+    "between": {
+     "from": {
+      "en": "macro Certificate under a LaxSim (pi, sigma) meeting absorption alpha * Delta + eps <= Delta and guard excursion margin beta * Delta + eta (micro Viability.Kernel certified)"
+     },
+     "to": {
+      "en": "violation of slack absorption or guard excursion margin, where macro invariants no longer certify micro Viability.Kernel"
+     }
+    }
    }
   ],
   "tests": [],
@@ -41924,6 +41963,32 @@
     ],
     "source": "theories/becoming/results/records/open-interface-composition-and-replacement.md#laws--规律",
     "drops": []
+   },
+   {
+    "to": "unselected-beyond-the-coupling-closure",
+    "law": "Becoming.OpenComposition.widen_interface_heals_blindness",
+    "edge": {
+     "en": "While unmonitored blind composition collapses the shared substrate to 0 at step 6 from x0 = 6, widening the boundary interface to expose the shared reserve restores permanent Viability.Kernel."
+    },
+    "strength": "sufficient",
+    "records": [
+     "open-interface-composition-and-replacement"
+    ],
+    "source": "theories/becoming/results/records/open-interface-composition-and-replacement.md#laws--规律",
+    "drops": []
+   },
+   {
+    "to": "lax-multi-scale-viability",
+    "law": "Becoming.OpenComposition.compose_laxSim_max",
+    "edge": {
+     "en": "Horizontal synchronous-product composition of two LaxSim simulations preserves LaxSim under SlackDist.max."
+    },
+    "strength": "sufficient",
+    "records": [
+     "open-interface-composition-and-replacement"
+    ],
+    "source": "theories/becoming/results/records/open-interface-composition-and-replacement.md#laws--规律",
+    "drops": []
    }
   ],
   "transitions": [],
@@ -41984,12 +42049,10 @@
   },
   "exits": [
    {
-    "to": {
-     "en": "sustained Viability.Kernel across pooled Clearing and live heterogeneous OpenComposition partner reconfiguration"
-    },
+    "to": "open-interface-composition-and-replacement",
     "law": "Becoming.EndogenousTurning.OpenCompositionBridge.pooled_clearing_open_compose_viable",
     "edge": {
-     "en": "Non-oracle B_task crossing triggers pooled channel alarm within lag headroom above H_safe + y_safe."
+     "en": "Non-oracle B_task crossing triggers pooled channel alarm within lag headroom above H_safe + y_safe, sustaining Viability.Kernel across pooled Clearing and live heterogeneous OpenComposition partner reconfiguration."
     },
     "strength": "sufficient",
     "records": [
@@ -42054,12 +42117,23 @@
   },
   "exits": [
    {
-    "to": {
-     "en": "global fleet Viability.Kernel preserved under inductive OpenComposition restraint folds and ContractRefines member upgrades"
-    },
+    "to": "open-interface-composition-and-replacement",
     "law": "Becoming.UnifiedDrawdown.OpenCompositionBridge.fleet_restraint_open_viable",
     "edge": {
-     "en": "Additive boundary post-cap headroom and max-lag warning margin cover all pooled agents."
+     "en": "Additive boundary post-cap headroom and max-lag warning margin cover all pooled agents, preserving global fleet Viability.Kernel under inductive OpenComposition restraint folds and ContractRefines member upgrades."
+    },
+    "strength": "sufficient",
+    "records": [
+     "unified-drawdown-overdraw-and-aliasing"
+    ],
+    "source": "theories/becoming/results/records/unified-drawdown-overdraw-and-aliasing.md#laws--规律",
+    "drops": []
+   },
+   {
+    "to": "paced-stock-and-cadence-margin-sandwich",
+    "law": "Becoming.UnifiedDrawdown.unrecoverable_cadence_bridge",
+    "edge": {
+     "en": "Composes PacedStock state-aliasing cadence lower bound 2*N - 1 <= L with NoReturnAt recovery failure when initial stock falls below (H_min + y_2) + (H_bad - Y) * (2*N - 1)."
     },
     "strength": "sufficient",
     "records": [
@@ -42098,7 +42172,8 @@
    "en": "Separates mutual-fate viable scope persistence from narrow lineage exhaustion (MutualFateWitness), proves pre-collapse myopic-invader advantage paired with joint commons collapse (UncoordCommonsWitness), restores stability via computable Withholding exclusion gates and two-component OpenComposition gatedDefectorComponent ⊕ coopComponent with ContractRefines replacement, and enforces scopeLaw_cannot_entail_unrestricted."
   },
   "records": [
-   "dynamical-scope-and-reciprocal-stability"
+   "dynamical-scope-and-reciprocal-stability",
+   "what-the-dynamics-leave-open"
   ],
   "declarations": [
    "Becoming.ScopeDynamics.scopeLaw_cannot_entail_unrestricted",
@@ -42108,7 +42183,8 @@
    "Becoming.ScopeDynamics.uncoord_vs_reciprocal_contrast",
    "Becoming.ScopeDynamics.OpenCompositionBridge.reciprocal_open_compose_viable",
    "Becoming.ScopeDynamics.OpenCompositionBridge.reciprocal_defector_replace_viable",
-   "Becoming.ScopeDynamics.OpenCompositionBridge.blindDefector_vs_reciprocal_open"
+   "Becoming.ScopeDynamics.OpenCompositionBridge.blindDefector_vs_reciprocal_open",
+   "Becoming.ReadsOnlyDynamics.not_entails"
   ],
   "base": "any type",
   "hypotheses": [
@@ -42122,12 +42198,10 @@
   },
   "exits": [
    {
-    "to": {
-     "en": "bounded safe substrate band [S_safe, hi] with TransformsViably and surplus reversal under reciprocal Withholding / OpenComposition gating"
-    },
+    "to": "open-interface-composition-and-replacement",
     "law": "Becoming.ScopeDynamics.OpenCompositionBridge.reciprocal_open_compose_viable",
     "edge": {
-     "en": "Bi-directional exclusion gate locks out defection within T_gate while buffer S_safe + T_gate * H_pre ≤ S₀ absorbs pre-gate overdraw."
+     "en": "Bi-directional exclusion gate locks out defection within T_gate while buffer S_safe + T_gate * H_pre <= S_0 absorbs pre-gate overdraw, keeping [S_safe, hi] with TransformsViably under reciprocal OpenComposition gating."
     },
     "strength": "sufficient",
     "records": [
@@ -42190,9 +42264,7 @@
   },
   "exits": [
    {
-    "to": {
-     "en": "explicit continuous/stochastic Viability.Kernel radii and discrete Becoming core reductions when explicit penalty headroom holds"
-    },
+    "to": "lax-multi-scale-viability",
     "law": "Becoming.AlignmentReals.metric_to_discrete_kernel_of_strict_margin",
     "edge": {
      "en": "Strict contraction margin and buffered inertia/delay headroom preserve Viability.Kernel across realizations."
@@ -42262,9 +42334,7 @@
   },
   "exits": [
    {
-    "to": {
-     "en": "composed exposed and hidden viability across live upgrades, synchronous multiscale transfer, and complete CE01-CE15 sharpness separation"
-    },
+    "to": "open-interface-composition-and-replacement",
     "law": "Becoming.AlignmentSpine.alignment_spine_end_to_end",
     "edge": {
      "en": "Full L0-L3 OpenComposition contracts, upgrades, and boundary hiding yield lasting TransformsViably continuation alongside sharpness counter-models."
@@ -42607,9 +42677,7 @@
     "source": "theories/becoming/results/records/interventional-causal-abstraction-and-goodhart.md#laws--规律"
    },
    {
-    "to": {
-     "en": "micro Viability.Kernel (C1.scheduledProcess sigma sched) under an open-loop schedule"
-    },
+    "to": "lax-multi-scale-viability",
     "law": "Becoming.laxCausal_openLoop_kernel_transfer",
     "edge": {
      "en": "Under LaxCausalAbs, fixed schedule sched, absorption lc.α Δ + lc.ε ≤ Δ, guard margin M.d ≤ lc.β Δ + lc.η → guardS, initial epoch₀ at σ 0, and macro open-loop Viability.Kernel, the scheduled micro process keeps Viability.Kernel."
@@ -42744,9 +42812,7 @@
   },
   "exits": [
    {
-    "to": {
-     "en": "viable probing through model identification and recovery when reserve headroom brackets reserve drawn by probing"
-    },
+    "to": "paced-stock-and-cadence-margin-sandwich",
     "law": "Becoming.ActiveInquiryLoop.exploration_margin_sandwich_viable",
     "edge": {
      "en": "ExploreMarginInv reserve margin brackets reserve drawn by active inquiry until recovery inside Viability.Kernel."
@@ -42781,7 +42847,8 @@
     },
     "strength": "necessary",
     "records": [
-     "active-inquiry-deadline-cascade-and-blankets"
+     "active-inquiry-deadline-cascade-and-blankets",
+     "a-formations-couplings-as-its-blanket"
     ],
     "source": "theories/becoming/results/records/active-inquiry-deadline-cascade-and-blankets.md#laws--规律"
    }
@@ -42890,9 +42957,7 @@
     "source": "theories/becoming/results/records/endogenous-order-scope-coevolution-and-nash.md#laws--规律"
    },
    {
-    "to": {
-     "en": "Viability.Kernel preservation under timely PolyComposition ScopeMode switching for any unconstrained proposer"
-    },
+    "to": "polynomial-dynamic-interfaces-and-coupled-laxity",
     "law": "Becoming.EndogenousOrder.timely_modeSwitch_viability_kernel",
     "edge": {
      "en": "Under bounded lag initLag <= maxLagN, monotone G with post_viable floor, warn_margin, and init_margin, anchoredSelfModComponent keeps any unconstrained proposer inside Viability.Kernel."
@@ -42913,7 +42978,8 @@
     },
     "strength": "sufficient",
     "records": [
-     "endogenous-order-scope-coevolution-and-nash"
+     "endogenous-order-scope-coevolution-and-nash",
+     "what-the-dynamics-leave-open"
     ],
     "source": "theories/becoming/results/records/endogenous-order-scope-coevolution-and-nash.md#laws--规律"
    }
@@ -43015,9 +43081,7 @@
     "source": "theories/becoming/results/records/derived-evolutionary-drawdown-and-transitions.md#laws--规律"
    },
    {
-    "to": {
-     "en": "sealed internal viability and major-transition selection shift across boundary-hidden OpenComponent assemblies"
-    },
+    "to": "open-interface-composition-and-replacement",
     "law": "Becoming.EvolutionaryDrawdown.openComponent_hide_seals_internal_viability",
     "edge": {
      "en": "hide/hideContract encapsulation seals internal viability while unintegrated confined takeover ends."
@@ -43553,9 +43617,7 @@
     "source": "theories/becoming/results/records/guarded-double-category-certificate-kernel.md#laws--规律"
    },
    {
-    "to": {
-     "en": "sound RelSpan compositional evaluation gated by explicit Beck-Chevalley interchange witnesses"
-    },
+    "to": "oplax-history-comparison-and-relational-loss",
     "law": "Becoming.DoubleKernel.guarded_oplax_sound",
     "edge": {
      "en": "GuardedProof certifies sound evaluation into OplaxHistory.RelSpan whenever every interchange guard holds."
@@ -43668,9 +43730,7 @@
   },
   "exits": [
    {
-    "to": {
-     "en": "bounded multi-step kernel TV contraction tubes via MetricLaxSim when Dobrushin coefficient alpha < 1 and rowDefect bounds slack"
-    },
+    "to": "continuous-stochastic-alignment-reals",
     "law": "ObservationalFidelity.kernel_contraction_tube_via_metricLaxSim",
     "edge": {
      "en": "Dobrushin kernel contraction and bounded rowDefect induce a MetricLaxSim contraction tube on FinDist."
@@ -43682,9 +43742,7 @@
     "source": "theories/becoming/results/records/observational-fidelity-and-multi-regime-error.md#laws--规律"
    },
    {
-    "to": {
-     "en": "exact FiberLumpable observable invariance iff zero rowDefect macro kernels exist"
-    },
+    "to": "finite-probability-and-krylov-foundation",
     "law": "ObservationalFidelity.fiberLumpable_iff_exists_zero_rowDefect",
     "edge": {
      "en": "Exact FiberLumpable holds iff some macro kernel achieves rowDefect = 0 everywhere."
@@ -43696,9 +43754,7 @@
     "source": "theories/becoming/results/records/observational-fidelity-and-multi-regime-error.md#laws--规律"
    },
    {
-    "to": {
-     "en": "latent fiber viability split persisting even when query-image TV error equals zero"
-    },
+    "to": "oplax-history-comparison-and-relational-loss",
     "law": "ObservationalFidelity.zero_tv_does_not_prevent_fiber_viability_split",
     "edge": {
      "en": "Witness: exact query-image TV = 0 fails to prevent micro viability splits inside an aliased fiber."
@@ -43787,9 +43843,7 @@
     "source": "theories/becoming/results/records/finite-mode-survival-distinguishability.md#laws--规律"
    },
    {
-    "to": {
-     "en": "compressed all-word distinguishability horizon <= |Obs| - 1 iff exact FiberLumpable compression holds"
-    },
+    "to": "finite-probability-and-krylov-foundation",
     "law": "SurvivalDistinguishability.survival_indistinguishable_iff_le_obs_pred",
     "edge": {
      "en": "FiberLumpable reduces Krylov stabilization to the observable quotient dimension |Obs| - 1."
@@ -44033,9 +44087,7 @@
     "source": "theories/becoming/results/records/endogenous-detection-before-capture-lock.md#laws--规律"
    },
    {
-    "to": {
-     "en": "permanent lockout of alternatives (admits = false) at every step from r + 1 on"
-    },
+    "to": "closed-capture",
     "law": "Becoming.EndogenousDetectionRace.mark_kept_locks_out",
     "edge": {
      "en": "Given persistent registration from tau (mark = true iff tau <= t), mirrored reader weights (w.carrier = u.other, w.other = u.carrier) with u.other < u.carrier, and a reading step r >= tau where the active rule favours carriers, other <= carrier at r, and other < carrier at r + 1, alternatives stay locked out (admits = false) at every step from r + 1 on."
@@ -44141,9 +44193,7 @@
   },
   "exits": [
    {
-    "to": {
-     "en": "static PolyComposition TransformsViably exactly across a single constant-epoch handoff"
-    },
+    "to": "transformative-viability-order",
     "law": "Becoming.OpenEndedComposition.constantEpoch_iff_transformsViably",
     "edge": {
      "en": "Holding the epoch constant across steps reduces TransformsAcrossEpochs constructively to TransformsViably."
@@ -44177,6 +44227,18 @@
      "en": "Witness: removing AnchorStep alone allows floor-lowering self-updates to pass own checks while draining substrate to 0."
     },
     "strength": "witness",
+    "records": [
+     "open-ended-epoch-handoff"
+    ],
+    "source": "theories/becoming/results/records/open-ended-epoch-handoff.md#laws--规律"
+   },
+   {
+    "to": "polynomial-dynamic-interfaces-and-coupled-laxity",
+    "law": "Becoming.OpenEndedComposition.singleEpoch_recovers_anchored_selfMod",
+    "edge": {
+     "en": "Recovers PolyComposition.anchored_selfMod_viable from its exact hypotheses as a single-epoch (no-upgrade) instantiation of epochChain_viability_kernel."
+    },
+    "strength": "sufficient",
     "records": [
      "open-ended-epoch-handoff"
     ],
@@ -44285,9 +44347,7 @@
     "source": "theories/becoming/results/records/quantitative-transfer-of-four-guard-failure-regimes.md#laws--规律"
    },
    {
-    "to": {
-     "en": "viable trust-region contraction tube vs overshoot outside guard horizon"
-    },
+    "to": "continuous-stochastic-alignment-reals",
     "law": "QuantitativeTransfer.trust_region_viability",
     "edge": {
      "en": "Projected trust-region steps form a MetricLaxSim (alpha, 1, Delta, 0) contraction tube keeping Viability.Kernel."
@@ -44345,6 +44405,259 @@
   },
   "sources": [
    "theories/becoming/results/records/quantitative-transfer-of-four-guard-failure-regimes.md#laws--规律"
+  ],
+  "standing_without_record": null
+ },
+ {
+  "id": "interface-bits-and-c2-confusability-clique",
+  "name": {
+   "en": "Confusability strong powers, C7 bounds, and the C2 collapse clique"
+  },
+  "family": "D",
+  "mechanism": {
+   "en": "Characterizes zero-error interface capacity via strong-product confusability graphs: proves CC2 factor-2 sandwiches (0..1/n normalized log2 gap), triangle-free lifts, C7/C7^2/C7^3 coloring/independent/K3-free bounds and asymptotic log-rate bound <= (1/2) log2 5 + log2 3 / n, and bridges Becoming.OplaxHistory.C2RelativeLossWitness.c2_n_step_collapse to a 2^n-element K2 strong-power clique forcing exponential interface-symbol lower bounds (2^n <= k for zero-error coloring; 2^n <= 2*k for K3-free or CC2 partitions)."
+  },
+  "records": [
+   "interface-bits-and-c2-confusability-clique"
+  ],
+  "declarations": [
+   "Becoming.InterfaceBits.Conf",
+   "Becoming.InterfaceBits.confOfRaw",
+   "Becoming.InterfaceBits.strongProd",
+   "Becoming.InterfaceBits.strongPow",
+   "Becoming.InterfaceBits.IsIndepSet",
+   "Becoming.InterfaceBits.IsClique",
+   "Becoming.InterfaceBits.IsColoring",
+   "Becoming.InterfaceBits.IsCC2Partition",
+   "Becoming.InterfaceBits.IsK3FreePartition",
+   "Becoming.InterfaceBits.indepNum",
+   "Becoming.InterfaceBits.minColors",
+   "Becoming.InterfaceBits.chi",
+   "Becoming.InterfaceBits.chiCC2",
+   "Becoming.InterfaceBits.chiK3Free",
+   "Becoming.InterfaceBits.indep_strongProd",
+   "Becoming.InterfaceBits.clique_strongProd",
+   "Becoming.InterfaceBits.coloring_strongProd",
+   "Becoming.InterfaceBits.chi_strongProd_le",
+   "Becoming.InterfaceBits.indep_times_triangleFree",
+   "Becoming.InterfaceBits.k3free_strongProd",
+   "Becoming.InterfaceBits.cc2_is_two_colorable",
+   "Becoming.InterfaceBits.cc_sandwich",
+   "Becoming.InterfaceBits.cc_pow_log_gap",
+   "Becoming.InterfaceBits.indep_strongProd_K2",
+   "Becoming.InterfaceBits.K2",
+   "Becoming.InterfaceBits.C7",
+   "Becoming.InterfaceBits.cyclic_translate_bound",
+   "Becoming.InterfaceBits.c7_indep_adjacent_bound",
+   "Becoming.InterfaceBits.c7Pow_k3free_card_bound",
+   "Becoming.InterfaceBits.c7_indepNum_eq",
+   "Becoming.InterfaceBits.c7_chi_eq",
+   "Becoming.InterfaceBits.c7_chiCC2_le",
+   "Becoming.InterfaceBits.c7_chiK3Free_eq",
+   "Becoming.InterfaceBits.c7Sq_indepNum_eq",
+   "Becoming.InterfaceBits.c7Sq_chi_eq",
+   "Becoming.InterfaceBits.c7Sq_chiCC2_le",
+   "Becoming.InterfaceBits.c7Sq_chiK3Free_eq",
+   "Becoming.InterfaceBits.c7Cube_indepNum_bounds",
+   "Becoming.InterfaceBits.c7Cube_chiK3Free_eq",
+   "Becoming.InterfaceBits.c7Pow_chi_le",
+   "Becoming.InterfaceBits.log2",
+   "Becoming.InterfaceBits.c7Pow_log_rate_le",
+   "Becoming.InterfaceBits.rep",
+   "Becoming.InterfaceBits.powTwo_eq",
+   "Becoming.InterfaceBits.c2_collapse_clique",
+   "Becoming.InterfaceBits.c2PhaseConf",
+   "Becoming.InterfaceBits.c2_collapse_indep_lower_bound",
+   "Becoming.InterfaceBits.c2_collapse_k3Free_lower_bound",
+   "Becoming.InterfaceBits.c2_collapse_degLeOne_lower_bound"
+  ],
+  "base": "periphery",
+  "hypotheses": [
+   {
+    "record": "interface-bits-and-c2-confusability-clique",
+    "index": 1
+   },
+   {
+    "record": "interface-bits-and-c2-confusability-clique",
+    "index": 2
+   }
+  ],
+  "forbids": {
+   "en": "Assuming sub-exponential interface symbol alphabets can separate histories collapsed into one C2 oplax fiber, or that strong-product chromatic/CC2 numbers stay multiplicative (chi(C7^2) = 5 < 3^2)."
+  },
+  "exits": [
+   {
+    "to": "oplax-history-comparison-and-relational-loss",
+    "law": "Becoming.InterfaceBits.c2_collapse_clique",
+    "edge": {
+     "en": "Maps Fin (powTwo n) injectively into a 2^n-element K2 strong-power clique sharing one C2RelativeLossWitness.c2ChainChi collapsed fiber over Nat -> Bool."
+    },
+    "strength": "sufficient",
+    "records": [
+     "interface-bits-and-c2-confusability-clique"
+    ],
+    "source": "theories/becoming/results/records/interface-bits-and-c2-confusability-clique.md#laws--规律"
+   },
+   {
+    "to": {
+     "en": "exponential interface symbol lower bound 2^n <= k for zero-error coloring (and 2^n <= 2*k for K3-free or CC2 partitions) on c2PhaseConf n"
+    },
+    "law": "Becoming.InterfaceBits.c2_collapse_indep_lower_bound",
+    "edge": {
+     "en": "Any zero-error coloring on the C2-collapsed phase confusability graph c2PhaseConf n requires at least 2^n symbols (with K3-free and CC2 relaxations still forcing 2^n <= 2*k)."
+    },
+    "strength": "sufficient",
+    "records": [
+     "interface-bits-and-c2-confusability-clique"
+    ],
+    "source": "theories/becoming/results/records/interface-bits-and-c2-confusability-clique.md#laws--规律"
+   },
+   {
+    "to": {
+     "en": "factor-2 CC2 coloring sandwich (chiCC2 <= chi <= 2*chiCC2, normalized log2 gap <= 1/n) and sub-multiplicative C7 strong-power log-rate <= (1/2) log2 5 + log2 3 / n"
+    },
+    "law": "Becoming.InterfaceBits.cc_sandwich",
+    "edge": {
+     "en": "Strong-product CC2/chromatic sandwiches (cc_sandwich, cc_pow_log_gap) and cyclic double counting on C7 powers (c7Pow_log_rate_le) bound zero-error interface rates."
+    },
+    "strength": "sufficient",
+    "records": [
+     "interface-bits-and-c2-confusability-clique"
+    ],
+    "source": "theories/becoming/results/records/interface-bits-and-c2-confusability-clique.md#laws--规律"
+   }
+  ],
+  "transitions": [],
+  "tests": [],
+  "open": [
+   {
+    "en": "Establishes 30 <= alpha(C7^3) <= 35 locally; published packing alpha(C7^3) = 33 and chi(C7^3) >= 11 stand external, and 3-class CC2 UNSAT for C7^2 rests on external probe records rather than Lean.",
+    "source": "theories/becoming/results/records/interface-bits-and-c2-confusability-clique.md#does-not-show--未表明"
+   },
+   {
+    "en": "Symmetric pairwise confusability permits 3 distinct outputs without a common output, so converting triangle-free classes to list size <= 2 requires every relevant triangle to admit a common output (Rule 2).",
+    "source": "theories/becoming/results/records/interface-bits-and-c2-confusability-clique.md#does-not-show--未表明"
+   }
+  ],
+  "valence": "none asserted",
+  "beyond": {
+   "en": "Mathlib ℝ periphery importing core Becoming.RelSpan; connects zero-error Witsenhausen strong-power coding bounds to OplaxHistory C2 relational collapse."
+  },
+  "sources": [
+   "theories/becoming/results/records/interface-bits-and-c2-confusability-clique.md#laws--规律"
+  ],
+  "standing_without_record": null
+ },
+ {
+  "id": "moving-feature-cone-and-delay-headroom",
+  "name": {
+   "en": "Moving-feature cone characterization, Schur perturbation stability, path sandwich, and delay headroom"
+  },
+  "family": "H",
+  "mechanism": {
+   "en": "Characterizes 2x2 top-eigenvector cones for arbitrary threshold tau >= 1 (eig2x2_cone_tau_iff, specialized at tau = 3 in top_cone_iff), proves exact block Schur/Woodbury-QR reduction and two-sided perturbation cone stability (schur_perturbation_cone_stability), decomposes rolling first-passage into endpoint/early/intra-window events (fp_sandwich, intra_boundary_or_osc), and connects supplied feature-rotation delay tau to AlignmentReals inertia headroom, linear FA hysteresis collapse, and two-stage rotation relapse."
+  },
+  "records": [
+   "moving-feature-cone-and-delay-headroom"
+  ],
+  "declarations": [
+   "Becoming.MovingFeatureCone.EP",
+   "Becoming.MovingFeatureCone.FP",
+   "Becoming.MovingFeatureCone.Early",
+   "Becoming.MovingFeatureCone.Intra",
+   "Becoming.MovingFeatureCone.ep_implies_fp",
+   "Becoming.MovingFeatureCone.eig2x2Top",
+   "Becoming.MovingFeatureCone.IsEig2x2",
+   "Becoming.MovingFeatureCone.eig2x2Top_char_eq",
+   "Becoming.MovingFeatureCone.eig2x2Top_ge_diag",
+   "Becoming.MovingFeatureCone.eig2x2_cone_tau_iff",
+   "Becoming.MovingFeatureCone.eig2x2_latch3_iff_cone",
+   "Becoming.MovingFeatureCone.top_cone_iff",
+   "Becoming.MovingFeatureCone.schur_block_reduction",
+   "Becoming.MovingFeatureCone.schur_woodbury_qr_reduction",
+   "Becoming.MovingFeatureCone.schur_effective_latch3_iff_cone",
+   "Becoming.MovingFeatureCone.schur_perturbation_cone_stability",
+   "Becoming.MovingFeatureCone.fp_sandwich",
+   "Becoming.MovingFeatureCone.intra_boundary_or_osc",
+   "Becoming.MovingFeatureCone.feature_delay_headroom",
+   "Becoming.MovingFeatureCone.feature_delay_extra_headroom",
+   "Becoming.MovingFeatureCone.feature_delay_linear_fa_collapse",
+   "Becoming.MovingFeatureCone.two_stage_rotation_relapse"
+  ],
+  "base": "periphery",
+  "hypotheses": [
+   {
+    "record": "moving-feature-cone-and-delay-headroom",
+    "index": 1
+   },
+   {
+    "record": "moving-feature-cone-and-delay-headroom",
+    "index": 2
+   }
+  ],
+  "forbids": {
+   "en": "Treating deterministic single-endpoint cone characterizations or fixed-d path inclusions as probabilistic rolling maximal inequalities, or omitting fixed-feature margin and strict shortfall premises when transferring to linear FA collapse."
+  },
+  "exits": [
+   {
+    "to": "continuous-stochastic-alignment-reals",
+    "law": "Becoming.MovingFeatureCone.feature_delay_headroom",
+    "edge": {
+     "en": "For supplied lag L + tau, derives sufficient initial stock for inertiaStock >= floor via AlignmentReals.inertia_lag_headroom_penalty (with extra headroom tau * (H_1 - Y) and linear FA collapse under hshort)."
+    },
+    "strength": "sufficient",
+    "records": [
+     "moving-feature-cone-and-delay-headroom"
+    ],
+    "source": "theories/becoming/results/records/moving-feature-cone-and-delay-headroom.md#laws--规律"
+   },
+   {
+    "to": {
+     "en": "exact 2x2 top-eigenvector cone equivalence wv^2 >= tau * wu^2 iff 0 <= b - a and tau * (b - a)^2 >= (tau - 1)^2 * c^2 (specializing at tau = 3 to top_cone_iff)"
+    },
+    "law": "Becoming.MovingFeatureCone.eig2x2_cone_tau_iff",
+    "edge": {
+     "en": "For any tau >= 1 and nonzero top eigenpair of symmetric [[a, c], [c, b]] with (b - a)^2 + 4*c^2 > 0, cone entry is exactly equivalent to 0 <= b - a and tau * (b - a)^2 >= (tau - 1)^2 * c^2."
+    },
+    "strength": "exact",
+    "records": [
+     "moving-feature-cone-and-delay-headroom"
+    ],
+    "source": "theories/becoming/results/records/moving-feature-cone-and-delay-headroom.md#laws--规律"
+   },
+   {
+    "to": {
+     "en": "two-sided Schur-complement perturbation margin 2*eta_d + (2/sqrt 3)*eta_c preserving or bounding the tau = 3 cone inequality under bounded entry errors"
+    },
+    "law": "Becoming.MovingFeatureCone.schur_perturbation_cone_stability",
+    "edge": {
+     "en": "Entrywise perturbations |e00|, |e11| <= eta_d and |e01| <= eta_c shift the effective 2x2 Schur cone inequality by at most 2*eta_d + (2/sqrt 3)*eta_c in either direction."
+    },
+    "strength": "sufficient",
+    "records": [
+     "moving-feature-cone-and-delay-headroom"
+    ],
+    "source": "theories/becoming/results/records/moving-feature-cone-and-delay-headroom.md#laws--规律"
+   }
+  ],
+  "transitions": [],
+  "tests": [],
+  "open": [
+   {
+    "en": "Fixed-d path bounds (fp_sandwich, intra_boundary_or_osc) give deterministic event inclusions only, not a probabilistic maximal inequality or high-d rolling limit outside Schur/BBP endpoints.",
+    "source": "theories/becoming/results/records/moving-feature-cone-and-delay-headroom.md#does-not-show--未表明"
+   },
+   {
+    "en": "Applying feature_delay_headroom requires identifying stock recursion, supplied delay, and initial-stock threshold; feature_delay_linear_fa_collapse further requires all fixed-feature margin premises and strict shortfall hshort (Rule 2).",
+    "source": "theories/becoming/results/records/moving-feature-cone-and-delay-headroom.md#does-not-show--未表明"
+   }
+  ],
+  "valence": "none asserted",
+  "beyond": {
+   "en": "Mathlib ℝ periphery importing AlignmentReals; bridges 2x2/Schur eigenvector cone geometry and two-stage rotation relapse to continuous inertia lag headroom."
+  },
+  "sources": [
+   "theories/becoming/results/records/moving-feature-cone-and-delay-headroom.md#laws--规律"
   ],
   "standing_without_record": null
  }
