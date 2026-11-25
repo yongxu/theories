@@ -3,22 +3,26 @@
 
 Reads `_process/FOUNDATION-FREEZE-v1.json` and inspects live repository state:
   - Tier A core receipt (`becoming-verification.json`): status, toolchain,
-    `core_compiles_from_prelude`, explicit `core_closure`, `kernel_checked=True`
-    and complete declaration-level `0` nonempty authored axioms across all modules,
-    live SHA-256 freshness across exact `core_closure` `source_paths`, required
-    flagship core modules, and `market_names` debt.
-  - Tier B periphery manifest (`periphery-manifest.json`): exact entry count and
-    16 Mathlib / 2 non-Mathlib split, unique `(module, source, receipt)` 1-to-1
-    bindings, valid JSON-object receipts, and non-empty SHA-256 freshness (`0` stale).
+    `core_compiles_from_prelude`, explicit `core_closure` cross-checked against live
+    transitive Lean imports from `core_modules`, `kernel_checked=True`, exact
+    `theorem`-kind declaration counts, `0` nonempty authored axioms across all
+    modules, live SHA-256 freshness across exact `core_closure` `source_paths`,
+    required flagship core modules, and `market_names` debt.
+  - Tier B periphery manifest (`periphery-manifest.json`): exact 18/18 (16 Mathlib /
+    2 non-Mathlib) split, unique `(module, source, receipt)` 1-to-1 bindings,
+    strict receipt `bridge_module`/`modules` ownership, valid JSON-object
+    receipts, and exact `source_paths == source_sha256` freshness (`0` stale).
   - Tier C runtime/auditor/replay/tamper paths: all configured artifacts exist.
   - Completion criterion (`COVERAGE.json` / `COMPLETION.md`): K1-K7 met with `0` findings.
-  - Open-frontier 3-bucket classification: locks all 3 canonical buckets, parses
-    `08-METHOD.md#open-items-ranked` items, titles, and classes directly, rejects
-    missing/extra mappings, and resolves all `bucket_entry_ids`.
+  - Open-frontier 3-bucket classification: locks exact 3 canonical buckets (no missing
+    and no extra unclassified buckets), parses `08-METHOD.md#open-items-ranked` items,
+    titles, and classes directly, rejects missing/extra mappings, and resolves all
+    `bucket_entry_ids`.
   - Flagship & surgery-tracked Lean files: comment-stripped scan for forbidden
-    tokens (`sorry`, `admit`, `native_decide`), multi-line/parenthesized hollow
-    `fun _ : Unit => True` firewalls, and comment-stripped, non-trivial `: != True`,
-    receipt-backed `EndogenousDetectionRace` Part C promotion status.
+    tokens (`sorry`, `admit`, `native_decide`), paren-aware multi-line hollow
+    `fun _ : Unit => (True)` firewalls (without false-positiving on `True -> False`),
+    and comment-stripped, non-trivial (`!= :(True)`), receipt-backed
+    `EndogenousDetectionRace` Part C promotion status.
 
 Strictly `-O`-safe: uses explicit conditionals (zero `assert` statements).
 Outputs structured JSON to stdout.
@@ -53,7 +57,9 @@ _DECL_NAME_RE = re.compile(
     r"\b(?:theorem|lemma|def|structure|inductive)\s+([A-Za-z0-9_'.]+)"
 )
 _DECL_END_RE = re.compile(r":=|\bwhere\b")
-_TRIVIAL_TRUE_TYPE_RE = re.compile(r":\s*True\s*$", re.S)
+_IMPORT_RE = re.compile(r"^\s*import\s+([A-Za-z0-9_.]+)", re.M)
+_IDENT_CONT = set("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_'.")
+_COMPOUND_NEXT = ("→", "->", "∧", "∨", "↔", "/\\", "\\/", "=", "≠")
 
 
 def _blank_preserve_newlines(text: str) -> str:
@@ -204,12 +210,18 @@ def check_spec_and_open_frontier(
 
     missing_buckets: list[str] = []
     empty_buckets: list[str] = []
+    extra_buckets: list[str] = []
     bucket_counts: dict[str, int] = {}
     entry_id_to_bucket: dict[str, str] = {}
     if not isinstance(buckets_obj, dict):
         base_errors.append("open_frontier.buckets missing or not an object")
         missing_buckets = list(required_buckets)
     else:
+        extra_buckets = sorted(set(buckets_obj.keys()) - set(CANONICAL_BUCKETS))
+        if extra_buckets:
+            base_errors.append(
+                f"open_frontier.buckets has unexpected extra bucket(s): {extra_buckets}"
+            )
         for bname in required_buckets:
             if bname not in buckets_obj or not isinstance(buckets_obj[bname], dict):
                 missing_buckets.append(bname)
@@ -314,6 +326,7 @@ def check_spec_and_open_frontier(
         "bucket_entry_counts": bucket_counts,
         "missing_buckets": missing_buckets,
         "empty_buckets": empty_buckets,
+        "extra_buckets": extra_buckets,
         "method_parsed_items_count": len(parsed_method_items),
         "ranked_open_items_expected": len(required_items),
         "ranked_open_items_missing": missing_items,
@@ -321,6 +334,32 @@ def check_spec_and_open_frontier(
         "invalid_item_buckets": invalid_item_buckets,
         "unresolved_bucket_entry_ids": unresolved_bucket_entry_ids,
     }
+
+
+def _compute_live_import_closure(
+    lean_root: Path,
+    roots: set[str],
+    source_paths: dict[str, Any] | None,
+) -> set[str]:
+    seen = set(roots)
+    queue = sorted(roots)
+    while queue:
+        mod = queue.pop()
+        rel = source_paths.get(mod) if isinstance(source_paths, dict) else None
+        if not isinstance(rel, str) or not rel:
+            rel = "becoming/" + mod.replace(".", "/") + ".lean"
+        src_file = lean_root / rel
+        if not src_file.is_file():
+            continue
+        code = strip_lean_comments(src_file.read_text(encoding="utf-8"))
+        for imp in _IMPORT_RE.findall(code):
+            head = imp.split(".", 1)[0]
+            if head in ("Init", "Std", "Lean"):
+                continue
+            if imp not in seen:
+                seen.add(imp)
+                queue.append(imp)
+    return seen
 
 
 def check_tier_a_core(
@@ -400,6 +439,7 @@ def check_tier_a_core(
     reported_modules: set[str] = set()
     decls_by_module: dict[str, set[str]] = {}
     incomplete_axiom_modules: list[str] = []
+    theorem_count_mismatches: list[str] = []
 
     if not isinstance(modules_list, list) or not modules_list:
         base_errors.append("Tier A becoming-verification.json missing nonempty 'modules' list")
@@ -421,9 +461,6 @@ def check_tier_a_core(
                 base_errors.append(f"Tier A module {mod_name} does not record kernel_checked=True")
 
             thms = mod_entry.get("theorems")
-            if isinstance(thms, int):
-                total_theorems += thms
-
             decls = mod_entry.get("declarations")
             ax_deps = mod_entry.get("axiom_dependencies")
             if not isinstance(decls, list):
@@ -431,8 +468,14 @@ def check_tier_a_core(
                 continue
             if mod_name != "Becoming" and len(decls) == 0:
                 base_errors.append(f"Tier A non-barrel module {mod_name} has 0 declarations")
-            elif isinstance(thms, int) and thms > 0 and len(decls) == 0:
-                base_errors.append(f"Tier A module {mod_name} reports {thms} theorems but 0 declarations")
+
+            thm_decl_count = sum(
+                1 for d_item in decls if isinstance(d_item, dict) and d_item.get("kind") == "theorem"
+            )
+            if not isinstance(thms, int) or thm_decl_count != thms:
+                theorem_count_mismatches.append(f"{mod_name}(reported={thms},decls={thm_decl_count})")
+            else:
+                total_theorems += thms
 
             if not isinstance(ax_deps, dict):
                 base_errors.append(f"Tier A module {mod_name} missing 'axiom_dependencies' object")
@@ -461,12 +504,28 @@ def check_tier_a_core(
             if bad:
                 nonempty_authored[mod_name] = bad
 
+    if theorem_count_mismatches:
+        base_errors.append(
+            f"Tier A theorem count mismatch between 'theorems' and theorem-kind declarations: {theorem_count_mismatches[:5]}"
+        )
     if incomplete_axiom_modules:
         base_errors.append(
             f"Tier A incomplete declaration axiom_dependencies in {len(incomplete_axiom_modules)} module(s): {incomplete_axiom_modules[:5]}"
         )
 
-    missing_reported_core = sorted((core_set | closure_set) - reported_modules)
+    source_paths = data.get("source_paths")
+    source_sha256 = data.get("source_sha256")
+    live_bfs_closure = _compute_live_import_closure(
+        lean_root, core_set, source_paths if isinstance(source_paths, dict) else None
+    )
+    missing_bfs_in_closure = sorted(live_bfs_closure - closure_set)
+    if missing_bfs_in_closure:
+        base_errors.append(
+            f"Tier A core_closure omits {len(missing_bfs_in_closure)} live imported module(s): {missing_bfs_in_closure[:5]}"
+        )
+
+    expected_all_mods = core_set | closure_set | live_bfs_closure
+    missing_reported_core = sorted(expected_all_mods - reported_modules)
     if missing_reported_core:
         base_errors.append(
             f"Tier A modules[] missing audited entries for {len(missing_reported_core)} core/closure module(s): {missing_reported_core[:5]}"
@@ -486,19 +545,16 @@ def check_tier_a_core(
             f"Tier A missing required flagship core module(s): {missing_core_modules}"
         )
 
-    source_paths = data.get("source_paths")
-    source_sha256 = data.get("source_sha256")
     stale_sources: list[str] = []
     if not isinstance(source_paths, dict) or not source_paths:
         base_errors.append("Tier A becoming-verification.json missing nonempty 'source_paths' map")
     elif not isinstance(source_sha256, dict) or not source_sha256:
         base_errors.append("Tier A becoming-verification.json missing nonempty 'source_sha256' map")
     else:
-        expected_mods = core_set | closure_set
-        if set(source_paths.keys()) != expected_mods:
-            stale_sources.append(f"source_paths_mismatch:{len(expected_mods ^ set(source_paths.keys()))}")
-        if set(source_sha256.keys()) != expected_mods:
-            stale_sources.append(f"source_sha256_mismatch:{len(expected_mods ^ set(source_sha256.keys()))}")
+        if set(source_paths.keys()) != expected_all_mods:
+            stale_sources.append(f"source_paths_mismatch:{len(expected_all_mods ^ set(source_paths.keys()))}")
+        if set(source_sha256.keys()) != expected_all_mods:
+            stale_sources.append(f"source_sha256_mismatch:{len(expected_all_mods ^ set(source_sha256.keys()))}")
         for mod, rel_path in sorted(source_paths.items()):
             if not isinstance(rel_path, str) or not rel_path:
                 stale_sources.append(f"invalid-path:{mod}")
@@ -534,6 +590,7 @@ def check_tier_a_core(
         "core_compiles_from_prelude": prelude_ok,
         "core_module_count": len(core_set),
         "closure_module_count": len(closure_set),
+        "live_bfs_closure_count": len(live_bfs_closure),
         "reported_module_count": len(reported_modules),
         "total_theorems": total_theorems,
         "total_declarations": total_declarations,
@@ -660,6 +717,15 @@ def check_tier_b_periphery(
                     utc = rdata.get("utc")
                     if status != "passed":
                         problems.append(f"status={status!r}")
+                    if rdata.get("bridge_module") != mod_name:
+                        problems.append(
+                            f"receipt bridge_module={rdata.get('bridge_module')!r} != {mod_name!r}"
+                        )
+                    rmods = rdata.get("modules")
+                    if isinstance(rmods, list):
+                        rmod_names = {m.get("module") for m in rmods if isinstance(m, dict)}
+                        if mod_name not in rmod_names:
+                            problems.append(f"module {mod_name!r} absent from receipt modules[]")
                     expected_hashes = rdata.get("source_sha256")
                     source_paths = rdata.get("source_paths")
                     if (
@@ -669,6 +735,10 @@ def check_tier_b_periphery(
                     ):
                         problems.append("receipt missing nonempty source_sha256/source_paths")
                     else:
+                        if set(source_paths.keys()) != set(expected_hashes.keys()):
+                            problems.append(
+                                f"receipt source_paths keys != source_sha256 keys (diff={len(set(source_paths.keys()) ^ set(expected_hashes.keys()))})"
+                            )
                         if isinstance(own_rel, str) and own_rel and source_paths.get(mod_name) != own_rel:
                             problems.append(
                                 f"receipt source_paths[{mod_name!r}]={source_paths.get(mod_name)!r} != manifest source {own_rel!r}"
@@ -838,12 +908,78 @@ def check_completion(
     }
 
 
+def _match_bare_true_body(code_only: str, body_start: int) -> int | None:
+    """Match bare or parenthesized `True` after `=>`, rejecting compound propositions like `True -> False`."""
+    n = len(code_only)
+    pos = body_start
+    while pos < n and code_only[pos].isspace():
+        pos += 1
+    open_parens = 0
+    while pos < n and code_only[pos] == "(":
+        open_parens += 1
+        pos += 1
+        while pos < n and code_only[pos].isspace():
+            pos += 1
+    if not code_only.startswith("True", pos):
+        return None
+    after_true = pos + 4
+    if after_true < n and code_only[after_true] in _IDENT_CONT:
+        return None
+    pos = after_true
+    for _ in range(open_parens):
+        while pos < n and code_only[pos].isspace():
+            pos += 1
+        if pos >= n or code_only[pos] != ")":
+            return None
+        pos += 1
+    peek = pos
+    while peek < n and code_only[peek].isspace():
+        peek += 1
+    for tok in _COMPOUND_NEXT:
+        if code_only.startswith(tok, peek):
+            return None
+    return pos
+
+
+def _unwrap_outer_parens(expr: str) -> str:
+    s = expr.strip()
+    while s.startswith("(") and s.endswith(")"):
+        depth = 0
+        matched = True
+        for idx, ch in enumerate(s):
+            if ch == "(":
+                depth += 1
+            elif ch == ")":
+                depth -= 1
+                if depth == 0 and idx != len(s) - 1:
+                    matched = False
+                    break
+        if not matched or depth != 0:
+            break
+        s = s[1:-1].strip()
+    return s
+
+
 def _is_trivial_true_decl(code_only: str, match_end: int) -> bool:
     end_m = _DECL_END_RE.search(code_only, match_end)
     if end_m is None:
         return True
     header = code_only[match_end : end_m.start()]
-    return bool(_TRIVIAL_TRUE_TYPE_RE.search(header))
+    pairs = {"(": ")", "{": "}", "[": "]", "⦃": "⦄"}
+    stack: list[str] = []
+    colon_idx = -1
+    for idx, ch in enumerate(header):
+        if ch in pairs:
+            stack.append(pairs[ch])
+        elif stack and ch == stack[-1]:
+            stack.pop()
+        elif ch == ":" and not stack:
+            colon_idx = idx
+            break
+    if colon_idx < 0:
+        return True
+    ret_type = _unwrap_outer_parens(header[colon_idx + 1 :])
+    return ret_type == "True"
 
 
 def scan_flagship_lean_files(
@@ -867,11 +1003,14 @@ def scan_flagship_lean_files(
     forbidden_re = re.compile(
         r"\b(" + "|".join(re.escape(tok) for tok in forbidden_tokens) + r")\b"
     )
-    hollow_patterns = bar2.get("hollow_firewall_patterns") or [
-        r"(?:fun|λ)\s*\(*\s*[A-Za-z0-9_']+\s*:\s*Unit\s*\)*\s*=>\s*True",
-        r"(?:K6EthicsFirewallProp|masterSpine_cannot_entail_unrestricted|whole_becoming_master_theorem|seamLoop_metaethical_firewall).{0,160}?(?:fun|λ)\s*\(*\s*[A-Za-z0-9_']+\s*(?::\s*Unit\s*)?\)*\s*=>\s*True",
+    hollow_raw = bar2.get("hollow_firewall_patterns") or [
+        r"(?:fun|λ)\s*\(*\s*[A-Za-z0-9_']+\s*:\s*Unit\s*\)*\s*=>",
+        r"(?:K6EthicsFirewallProp|masterSpine_cannot_entail_unrestricted|whole_becoming_master_theorem|seamLoop_metaethical_firewall).{0,160}?(?:fun|λ)\s*\(*\s*[A-Za-z0-9_']+\s*(?::\s*Unit\s*)?\)*\s*=>",
     ]
-    hollow_res = [re.compile(pat, re.S) for pat in hollow_patterns]
+    hollow_prefix_res: list[re.Pattern[str]] = []
+    for pat in hollow_raw:
+        trimmed = re.sub(r"\\s\*True\s*$", "", pat)
+        hollow_prefix_res.append(re.compile(trimmed, re.S))
 
     file_reports: list[dict[str, Any]] = []
     total_forbidden_hits = 0
@@ -895,16 +1034,18 @@ def scan_flagship_lean_files(
 
         h_hits: list[dict[str, Any]] = []
         seen_ends: set[int] = set()
-        for hre in hollow_res:
+        for hre in hollow_prefix_res:
             for hm in hre.finditer(code_only):
-                end_pos = hm.end()
-                if end_pos in seen_ends:
+                body_end = _match_bare_true_body(code_only, hm.end())
+                if body_end is None:
                     continue
-                seen_ends.add(end_pos)
+                if body_end in seen_ends:
+                    continue
+                seen_ends.add(body_end)
                 fun_m = re.search(r"(?:fun|λ)", hm.group(0))
                 offset = hm.start() + (fun_m.start() if fun_m else 0)
                 line_num = code_only.count("\n", 0, offset) + 1
-                collapsed = re.sub(r"\s+", " ", hm.group(0)).strip()[:160]
+                collapsed = re.sub(r"\s+", " ", code_only[hm.start() : body_end]).strip()[:160]
                 h_hits.append({"line": line_num, "snippet": collapsed})
         h_hits.sort(key=lambda h: h["line"])
 
