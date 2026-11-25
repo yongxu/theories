@@ -15,7 +15,7 @@ Theorems and lemmas are individually listed; definitions and type declarations s
 <a id="module-4f163d2d5ad0"></a>
 
 <details>
-<summary>EmpiricalLoopCracks.lean — 28 explicit declarations</summary>
+<summary>EmpiricalLoopCracks.lean — 32 explicit declarations</summary>
 
 [Source](../../../../experiments/empirical-closed-loop/lean/EmpiricalLoopCracks.lean) · [Package notes](../../../../experiments/README.md) · No direct module-documentation link found
 
@@ -51,6 +51,10 @@ Imports: `Becoming.PremiseRecognition`, `Becoming.PerformativeRecognition`, `Bec
 | [EmpiricalLoopCracks.batch4_decoupled_real_frame_witness](../../../../experiments/empirical-closed-loop/lean/EmpiricalLoopCracks.lean#L359) | 359 |
 | [EmpiricalLoopCracks.zero_sampling_lag_window_iff](../../../../experiments/empirical-closed-loop/lean/EmpiricalLoopCracks.lean#L379) | 379 |
 | [EmpiricalLoopCracks.adaptive_sampling_recovers_fast_window_not_slow_wall](../../../../experiments/empirical-closed-loop/lean/EmpiricalLoopCracks.lean#L390) | 390 |
+| [EmpiricalLoopCracks.nat_sub_le_sub_right_zero](../../../../experiments/empirical-closed-loop/lean/EmpiricalLoopCracks.lean#L396) | 396 |
+| [EmpiricalLoopCracks.floor_entry_one_tick_safe](../../../../experiments/empirical-closed-loop/lean/EmpiricalLoopCracks.lean#L412) | 412 |
+| [EmpiricalLoopCracks.live_v3_stock_floor_latency_witness](../../../../experiments/empirical-closed-loop/lean/EmpiricalLoopCracks.lean#L441) | 441 |
+| [EmpiricalLoopCracks.floor_margin_saves_fast_latency_fails_slow](../../../../experiments/empirical-closed-loop/lean/EmpiricalLoopCracks.lean#L454) | 454 |
 
 Definitions and types:
 
