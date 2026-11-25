@@ -38,7 +38,7 @@
       ]
     },
     {
-      "en": "Decidable finite-horizon trace monitors never output true (remaining undecided when unrefuted) and separate three premise classes: architecturally enforced handoff bounds, early-refutable linear reserve bounds requiring positive headroom (failing at zero headroom), and cone-unrefutable premises promoted to early refutation by an external witness port.",
+      "en": "Decidable finite-horizon trace monitors never output true (remaining undecided when unrefuted); a three-class premise taxonomy is defined and witnessed across architecturally enforced handoff bounds, early-refutable linear reserve bounds requiring positive headroom (failing at zero headroom), and cone-unrefutable premises promoted to early refutation by an external witness port.",
       "declarations": [
         "Becoming.PremiseRecognition.PremiseClass",
         "Becoming.PremiseRecognition.PremiseMonitor",

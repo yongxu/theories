@@ -64655,7 +64655,7 @@
      "source": "theories/becoming/results/records/whole-becoming-master-spine.md#does-not-show--未表明"
     },
     {
-     "en": "Purely dynamical invariants leave unrestricted ethical significance unforced: given at least one standpoint and one formation (p : Pos, f : F), masterSpine_cannot_entail_unrestricted holds on every dynamical law of MasterSpine.",
+     "en": "Purely dynamical invariants leave unrestricted ethical significance unforced: given at least one standpoint and one formation (p : Pos, f : F), masterSpine_cannot_entail_unrestricted holds on every satisfiable dynamical law of MasterSpine (holds : MasterLaw d).",
      "source": "theories/becoming/results/records/whole-becoming-master-spine.md#does-not-show--未表明"
     }
    ],
@@ -68810,7 +68810,7 @@
    },
    "family": "D",
    "mechanism": {
-    "en": "Proves cell-clipped option value is Lipschitz in L1 table discrepancies so coarsening gaps exceeding twice the L1 envelope survive misspecification, establishes tight graded-slack M-code handoff loss B/M - sigma, and classifies premises under sound decidable finite-horizon trace monitors into architecturally enforced, early-refutable (needing positive headroom), and cone-unrefutable (promoted by an external witness port) while blocking false green lights."
+    "en": "Proves cell-clipped option value is Lipschitz in L1 table discrepancies so coarsening gaps exceeding twice the L1 envelope survive misspecification, establishes tight graded-slack M-code handoff loss B/M - sigma, and defines and witnesses a three-class premise taxonomy (architecturally enforced, early-refutable needing positive headroom, and cone-unrefutable promoted by an external witness port) alongside sound decidable finite-horizon trace monitors that block false green lights."
    },
    "records": [
     "premise-recognition-envelope-and-refutability"
@@ -69114,7 +69114,7 @@
    },
    "family": "D",
    "mechanism": {
-    "en": "Proves that any deterministic finite-horizon auditor or known static probe schedule accepting an honest viable plant also accepts a substrate-draining facade (inducing an explicit FiberViabilitySplit), while unannounced private binary challenges catch challenge-blind facades before collapse, joint split-evidence cross-checks defeat single/redundant auditors via EndogenousDetectionRace, and additive independent per-port effort sets an exact anti-gaming threshold m >= (effortKeep - effortBase) / effortFake + 1 without entailing ethics."
+    "en": "Proves that any deterministic finite-horizon auditor or known static probe schedule accepting an honest viable plant also accepts a substrate-draining facade (inducing an explicit FiberViabilitySplit), while for each challenge-blind facade (under distinct expected responses and a guarded plant) at least one unannounced private binary challenge bit catches it before collapse, joint split-evidence cross-checks defeat single/redundant auditors via EndogenousDetectionRace, and additive independent per-port effort (with effortBase <= effortKeep and 0 < effortFake) sets an exact anti-gaming threshold m >= (effortKeep - effortBase) / effortFake + 1 without entailing ethics."
    },
    "records": [
     "performative-and-goodharted-recognition"
@@ -69207,11 +69207,11 @@
     },
     {
      "to": {
-      "en": "honest continuation strictly beats additive per-port facade forging across m independent ports iff m >= (effortKeep - effortBase) / effortFake + 1, while leaving Unrestricted unentailed"
+      "en": "for effortBase <= effortKeep and 0 < effortFake, honest continuation strictly beats additive per-port facade forging across m independent ports iff m >= (effortKeep - effortBase) / effortFake + 1, while leaving Unrestricted unentailed"
      },
      "law": "Becoming.PerformativeRecognition.anti_gaming_port_threshold_iff",
      "edge": {
-      "en": "Over natural-number effort parameters, honest continuation beats facade forging across m independent ports iff m >= (effortKeep - effortBase) / effortFake + 1 (witnessed at m* = 3), while performative_recognition_metaethical_firewall preserves ethical openness."
+      "en": "Over natural-number effort parameters with effortBase <= effortKeep and 0 < effortFake, honest continuation beats facade forging across m independent ports iff m >= (effortKeep - effortBase) / effortFake + 1 (witnessed at m* = 3), while performative_recognition_metaethical_firewall preserves ethical openness."
      },
      "strength": "exact",
      "records": [
@@ -69426,7 +69426,7 @@
      "to": "causal-cone-downstream-impossibility",
      "law": "Becoming.SeamLoop.causalCone_blocks_upstream_monitor",
      "edge": {
-      "en": "Composes causal-cone noninterference with finite-monitor agreement so every sound upstream monitor stays undecided across all finite horizons on any one-way downstream extension (causalCone_upstream_monitor_witness)."
+      "en": "Composes causal-cone noninterference with finite-monitor agreement so that given a comparison run satisfying the monitored premise and sharing upstream law, mechanism, disturbance, and initial upstream state, every sound upstream monitor stays undecided across all finite horizons on any one-way downstream extension (causalCone_upstream_monitor_witness)."
      },
      "strength": "sufficient",
      "records": [
@@ -69445,7 +69445,7 @@
      "to": "premise-recognition-envelope-and-refutability",
      "law": "Becoming.SeamLoop.recognition_backedge_early_saves_vs_late_collapses",
      "edge": {
-      "en": "On one MonitorControlledPlant, early reserve-monitor refutation switches into eternal safety while any sound observation-only monitor stays undecided and lets the plant collapse (recognition_backedge_witness), alongside the common agree_refutes_factorizing_cert bus."
+      "en": "On one MonitorControlledPlant with sufficient post-switch reserve and a floor-preserving safe step, early monitor refutation switches into eternal safety, while recognition_backedge_witness contrasts a reserve-reading monitor (BoundedLinearReserve 1) rescuing the plant with a sound observation-only monitor (PlantPremise) that stays undecided through step 3 when the plant collapses, alongside the common agree_refutes_factorizing_cert bus."
      },
      "strength": "sufficient",
      "records": [
@@ -69483,7 +69483,7 @@
      "to": "whole-becoming-master-spine",
      "law": "Becoming.SeamLoop.seamLoop_metaethical_firewall",
      "edge": {
-      "en": "Unites the six-seam closed dynamical alignment loop while preserving the MasterSpine, causal-cone, and performative metaethical firewalls (dynamics alone never entail Unrestricted)."
+      "en": "Links five cross-seam dynamical bridges while preserving the MasterSpine, causal-cone, and performative metaethical firewalls (given at least one standpoint and one formation, satisfiable dynamics alone never entail Unrestricted)."
      },
      "strength": "sufficient",
      "records": [
