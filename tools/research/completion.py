@@ -279,21 +279,101 @@ def validate(cov: dict, decls: dict, record_ids: set) -> list[str]:
         for a in law.get('anchors', []):
             if a not in decls:
                 errors.append(f'coverage: shared law {law.get("id")}: anchor {a} is not a declaration of the core')
+    if 'extension_declarations' in cov:
+        ext = cov['extension_declarations']
+        if not isinstance(ext, list) or not ext or not all(isinstance(n, str) and n for n in ext):
+            errors.append('coverage: extension_declarations must be a non-empty list of declaration names')
+        else:
+            seen_ext = set()
+            for name in ext:
+                if name in seen_ext:
+                    errors.append(f'coverage: extension declaration {name} listed twice')
+                seen_ext.add(name)
+                if name not in decls:
+                    errors.append(f'coverage: extension declaration {name} is not a declaration of the core receipt')
+    if 'extension_instances' in cov:
+        ext_insts = cov['extension_instances']
+        ext_set = set(cov['extension_declarations']) if isinstance(cov.get('extension_declarations'), list) else set()
+        if not isinstance(ext_insts, dict):
+            errors.append('coverage: extension_instances must be a mapping of declaration name to list of instance names')
+        else:
+            for name, insts in ext_insts.items():
+                if not isinstance(name, str) or name not in decls:
+                    errors.append(f'coverage: extension instance target {name} is not a declaration of the core receipt')
+                elif name not in ext_set:
+                    errors.append(f'coverage: extension instance target {name} is not listed in extension_declarations')
+                if not isinstance(insts, list) or not all(isinstance(i, str) and i for i in insts):
+                    errors.append(f'coverage: extension instances for {name} must be a list of declaration names')
+                else:
+                    for inst in insts:
+                        if inst not in decls:
+                            errors.append(f'coverage: extension instance {inst} is not a declaration of the core receipt')
     return errors
 
 
-def k1(cov, decls, conn):
+def connectivity_freshness(conn: dict, receipt: dict | None) -> list[str]:
+    """Check that THEOREM-CONNECTIVITY.json matches the current core receipt (fails closed when receipt is passed)."""
+    if receipt is None:
+        return []
+    if not isinstance(receipt, dict) or not receipt.get('utc') or not receipt.get('modules'):
+        return ['connectivity freshness check failed: core receipt is missing utc or modules']
     findings = []
+    rec_utc = receipt['utc']
+    conn_utc = conn.get('core_receipt_at_commit')
+    if conn_utc != rec_utc:
+        findings.append(
+            f'connectivity measure is stale: THEOREM-CONNECTIVITY.json records core receipt '
+            f'{conn_utc!r}, current core receipt is {rec_utc!r}'
+        )
+    rec_mods = len(receipt['modules'])
+    conn_mods = conn.get('tracked_modules')
+    if conn_mods != rec_mods:
+        findings.append(
+            f'connectivity measure module count mismatch: THEOREM-CONNECTIVITY.json tracks '
+            f'{conn_mods} modules, current core receipt has {rec_mods}'
+        )
+    if conn.get('sources_match_commit') is not True:
+        findings.append(
+            f'connectivity measure recorded sources_match_commit={conn.get("sources_match_commit")!r} '
+            '(expected true; Lean sources may differ from HEAD)'
+        )
+    return findings
+
+
+def _outside_main_component(conn: dict) -> tuple[set[str], list[str]]:
+    """Read theorems_outside_the_main_component fail-closed."""
+    comps = conn.get('components')
+    if not isinstance(comps, dict) or not isinstance(comps.get('theorems_outside_the_main_component'), list):
+        return set(), ['connectivity measure is missing components.theorems_outside_the_main_component']
+    outside = set(comps['theorems_outside_the_main_component'])
+    periph = conn.get('periphery_components')
+    if isinstance(periph, dict) and isinstance(periph.get('theorems_outside_the_main_component'), list):
+        outside |= set(periph['theorems_outside_the_main_component'])
+    return outside, []
+
+
+def _connectivity_class(conn: dict, decls: dict, name: str):
     classes = conn.get('theorems', {})
+    cls = classes.get(name)
+    if cls is None and decls.get(name, {}).get('layer') == 'foundation':
+        cls = conn.get('periphery_theorems', {}).get(name)
+    return cls
+
+
+def k1(cov, decls, conn, receipt=None):
+    findings = connectivity_freshness(conn, receipt)
     for row in cov['rows']:
         for name in row['declarations']:
             d = decls.get(name)
             if d is None:
+                findings.append(f'{row["id"]}: {name} is missing from the core receipt declarations')
                 continue
             if d['layer'] not in ('core', 'foundation'):
                 findings.append(f'{row["id"]}: {name} is in the {d["layer"]} ring, not the core')
-            cls = classes.get(name)
-            if cls and cls.startswith('apart'):
+            cls = _connectivity_class(conn, decls, name)
+            if cls is None:
+                findings.append(f'{row["id"]}: {name} is missing from THEOREM-CONNECTIVITY.json (connectivity class unknown)')
+            elif cls.startswith('apart'):
                 findings.append(f'{row["id"]}: {name} stands apart from both base families ({cls})')
         if row['status'] != 'proved':
             findings.append(f'{row["id"]}: status {row["status"]}')
@@ -303,23 +383,25 @@ def k1(cov, decls, conn):
 OWN_MODULE = 'statement on the base only through a law of its own module'
 
 
-def k2(cov, decls, conn):
+def k2(cov, decls, conn, receipt=None):
     """Every central declaration in the main component and either stated on a base family (directly or through
     its own module's definitions) or a general law with a named base-family instance whose proof reaches it; the
     World family reaching the Process family by definition, and every other direction by a named construction
     (definitions are acyclic, so two families cannot each reach the other by definition)."""
-    findings = []
-    outside = set(conn.get('components', {}).get('theorems_outside_the_main_component', []))
-    classes = conn.get('theorems', {})
+    outside, comp_findings = _outside_main_component(conn)
+    findings = connectivity_freshness(conn, receipt) + comp_findings
     for row in cov['rows']:
         instances = row.get('instances', {})
         for name in row['declarations']:
             if name in outside:
                 findings.append(f'{row["id"]}: {name} lies outside the main dependency component')
-            cls = classes.get(name)
-            if cls is None or cls in STATEMENT_CLASSES or cls == OWN_MODULE:
+            cls = _connectivity_class(conn, decls, name)
+            if cls is None:
+                findings.append(f'{row["id"]}: {name} is missing from THEOREM-CONNECTIVITY.json (cannot verify base-family unity)')
                 continue
-            good = [i for i in instances.get(name, []) if classes.get(i) in STATEMENT_CLASSES and reaches(decls, i, name)]
+            if cls in STATEMENT_CLASSES or cls == OWN_MODULE:
+                continue
+            good = [i for i in instances.get(name, []) if _connectivity_class(conn, decls, i) in STATEMENT_CLASSES and reaches(decls, i, name)]
             if not good:
                 findings.append(f'{row["id"]}: {name}: its statement is not on a base family ({cls}) and no base-family '
                                 'instance reaching it is listed' + (f' (listed: {", ".join(instances[name])})' if instances.get(name) else ''))
@@ -554,6 +636,187 @@ def k7(cov, chapter):
     return findings, items
 
 
+def extension_audit(cov, decls, conn, chapter, receipt=None):
+    """Audit COVERAGE.json's extension_declarations (e.g., Nov 23-25 alignment spine modules)
+    under K1-K5 checks without mutating the 117-declaration baseline rows."""
+    ext = cov.get('extension_declarations')
+    if not ext:
+        return None
+    freshness = connectivity_freshness(conn, receipt)
+    outside, comp_findings = _outside_main_component(conn)
+    instances = cov.get('extension_instances', {})
+    pr = cov['premises']
+    tying = {p['name']: p['pattern'] for p in pr['items'] if p['name'] in pr.get('tying', [])}
+    forms_map = pr.get('exchange_forms', {})
+    section0 = _section(chapter, 'Premise card') or ''
+    params_cfg = cov['enclosure']['parameters']
+
+    f1 = list(freshness)
+    f2 = list(freshness) + list(comp_findings)
+    f3, f4, f5 = [], [], []
+    per_decl = {}
+    used = collections.defaultdict(list)
+    found_forms = {}
+    tags = {}
+    params_found = collections.defaultdict(set)
+    failing_names = set()
+
+    def record_issue(name, crit, msg, bucket):
+        bucket.append(msg)
+        failing_names.add(name)
+        per_decl[name]['findings'].append({'criterion': crit, 'message': msg})
+
+    for name in ext:
+        d = decls.get(name)
+        cls = _connectivity_class(conn, decls, name) if d is not None else None
+        per_decl[name] = {
+            'module': d.get('module') if d else None,
+            'layer': d.get('layer') if d else None,
+            'connectivity_class': cls,
+            'in_main_component': (name not in outside) if not comp_findings else None,
+            'findings': [],
+        }
+        # K1: core/foundation layer + connectivity class present and not apart
+        if d is None:
+            record_issue(name, 'K1', f'extension: {name} is missing from the core receipt declarations', f1)
+        else:
+            if d['layer'] not in ('core', 'foundation'):
+                record_issue(name, 'K1', f'extension: {name} is in the {d["layer"]} ring, not the core', f1)
+            if cls is None:
+                record_issue(name, 'K1', f'extension: {name} is missing from THEOREM-CONNECTIVITY.json (connectivity class unknown)', f1)
+            elif cls.startswith('apart'):
+                record_issue(name, 'K1', f'extension: {name} stands apart from both base families ({cls})', f1)
+        # K2: main component + stated on a base family or reached by a named base-family instance
+        if name in outside:
+            record_issue(name, 'K2', f'extension: {name} lies outside the main dependency component', f2)
+        if cls is None:
+            record_issue(name, 'K2', f'extension: {name} is missing from THEOREM-CONNECTIVITY.json (cannot verify base-family unity)', f2)
+        elif cls not in STATEMENT_CLASSES and cls != OWN_MODULE:
+            good = [i for i in instances.get(name, []) if _connectivity_class(conn, decls, i) in STATEMENT_CLASSES and reaches(decls, i, name)]
+            if not good:
+                extra = f' (listed: {", ".join(instances[name])})' if instances.get(name) else ''
+                record_issue(
+                    name, 'K2',
+                    f'extension: {name}: its statement is not on a base family ({cls}) and no base-family '
+                    f'instance reaching it is listed{extra}',
+                    f2,
+                )
+        # K3: premises used + tying premises over the exchange (fail closed if statement text was not parsed)
+        if d is not None and not (d.get('statement') or '').strip():
+            record_issue(name, 'K3', f'extension: {name} has no parsed Lean statement text (cannot scan premises or parameters)', f3)
+            tags[name] = []
+            continue
+        st = reading(d or {})
+        for p in pr['items']:
+            if re.search(p['pattern'], st):
+                used[p['name']].append(name)
+        taken = [n for n, pat in tying.items() if re.search(pat, _binders((d or {}).get('statement', '')))]
+        if taken:
+            form = forms_map.get(name)
+            if not form:
+                record_issue(name, 'K3', f'{name}: takes {", ".join(taken)} and lists no form over the exchange', f3)
+            elif form not in decls:
+                record_issue(name, 'K3', f'{name}: its form over the exchange {form} is not a declaration of the receipt', f3)
+            else:
+                hyp = _binders(decls[form].get('statement', ''))
+                left = [n for n, pat in tying.items() if re.search(pat, hyp)]
+                if left:
+                    record_issue(name, 'K3', f'{name}: its form over the exchange {form} still takes {", ".join(left)}', f3)
+                elif not reaches(decls, form, name):
+                    record_issue(name, 'K3', f'{name}: the proof of its form over the exchange {form} does not use it', f3)
+                else:
+                    found_forms[name] = form
+        # K4: representation choices
+        tags[name] = [c['name'] for c in cov['representation']['choices'] if re.search(c['pattern'], st)]
+        # K5: supplied parameters
+        for p in params_cfg:
+            if re.search(p['pattern'], st):
+                params_found[p['name']].add(name)
+
+    # K2 family-direction unity check (same logic as k2)
+    unity = cov.get('unity', {})
+    reach = conn.get('families_reach_each_other', {})
+    built = {c['direction']: c for c in unity.get('constructions', [])}
+    for direction, holds in reach.items():
+        if holds:
+            continue
+        if direction in unity.get('definitional', []):
+            f2.append(f'families_reach_each_other: {direction} is false, and it is asked by definition')
+        elif direction not in built:
+            f2.append(f'families_reach_each_other: {direction} is false and no construction is listed')
+
+    # K3 aggregate premise witness / logical premise checks on premises used by extension declarations
+    for p in pr['items']:
+        if p['name'] not in used:
+            continue
+        names = sorted(set(used[p['name']]))
+        if p.get('kind') == 'logical':
+            missing = [k for k in ('meets', 'unrefuted', 'calibration') if not p.get(k)]
+            if missing:
+                msg = f'{p["name"]}: a logical premise used by {len(names)} extension statement(s) without {", ".join(missing)} listed'
+                f3.append(msg)
+                for n in names:
+                    failing_names.add(n)
+                    per_decl[n]['findings'].append({'criterion': 'K3', 'message': msg})
+        elif not p['witnesses']:
+            msg = (f'{p["name"]}: used by {len(names)} extension statement(s) '
+                   f'({", ".join(names[:3])}{", ..." if len(names) > 3 else ""}), '
+                   'no witnesses meeting and failing it listed' + (f'; {p["note"]}' if p.get('note') else ''))
+            f3.append(msg)
+            for n in names:
+                failing_names.add(n)
+                per_decl[n]['findings'].append({'criterion': 'K3', 'message': msg})
+    # K4 natural-number laws matching extension declarations
+    ext_set = set(ext)
+    nn_checked = 0
+    for law in cov['representation']['natural_number_laws']:
+        if law.get('law') not in ext_set:
+            continue
+        nn_checked += 1
+        if not law.get('dense'):
+            record_issue(law['law'], 'K4', f'{law["law"]}: no form over dense amounts or counterexample ({law.get("note", "")})', f4)
+        elif law.get('kind') not in ('form', 'counterexample'):
+            record_issue(law['law'], 'K4', f'{law["law"]}: {law["dense"]} is listed without saying whether it is a form or a counterexample', f4)
+    # K5 premise card check across all configured parameters (same logic as k5)
+    for p in params_cfg:
+        if f'`{p["section0"]}' not in section0:
+            msg = f'{p["name"]}: the premise card does not state {p["section0"]}'
+            f5.append(msg)
+            for n in sorted(params_found.get(p['name'], ())):
+                failing_names.add(n)
+                per_decl[n]['findings'].append({'criterion': 'K5', 'message': msg})
+
+    global_connectivity_failed = bool(freshness or comp_findings)
+    if global_connectivity_failed:
+        failing_names.update(ext)
+    for name, info in per_decl.items():
+        info['passed'] = (not info['findings']) and (not global_connectivity_failed)
+
+    findings_by_k = {'K1': f1, 'K2': f2, 'K3': f3, 'K4': f4, 'K5': f5}
+    passing = [n for n in ext if n not in failing_names]
+    failing = [n for n in ext if n in failing_names]
+    modules = sorted({per_decl[n]['module'] for n in ext if per_decl[n]['module']})
+    return {
+        'declarations': list(ext),
+        'modules': modules,
+        'total': len(ext),
+        'passing': len(passing),
+        'failing': len(failing),
+        'passing_declarations': passing,
+        'failing_declarations': failing,
+        'freshness_findings': freshness,
+        'component_findings': comp_findings,
+        'natural_number_laws_checked': nn_checked,
+        'met': {k: not v for k, v in findings_by_k.items()},
+        'findings': findings_by_k,
+        'premises_used': {k: sorted(set(v)) for k, v in used.items()},
+        'exchange_forms': found_forms,
+        'modelling': tags,
+        'parameters': {k: sorted(v) for k, v in params_found.items()},
+        'per_declaration': per_decl,
+    }
+
+
 def evaluate() -> dict:
     cov = _json(COVERAGE)
     decls = sources()
@@ -570,10 +833,11 @@ def evaluate() -> dict:
     f5, params = k5(cov, decls, chapter)
     f6, links, normative = k6(cov, decls)
     f7, items = k7(cov, chapter)
-    criteria = {
-        'K1': k1(cov, decls, conn), 'K2': k2(cov, decls, conn), 'K3': f3, 'K4': f4, 'K5': f5, 'K6': f6, 'K7': f7,
-    }
     receipt = _json(RECEIPT)
+    criteria = {
+        'K1': k1(cov, decls, conn, receipt), 'K2': k2(cov, decls, conn, receipt), 'K3': f3, 'K4': f4, 'K5': f5, 'K6': f6, 'K7': f7,
+    }
+    ext_audit = extension_audit(cov, decls, conn, chapter, receipt)
     return {
         'errors': [],
         'receipt': receipt.get('utc'), 'connectivity_commit': conn.get('commit'),
@@ -582,6 +846,7 @@ def evaluate() -> dict:
         'rows': cov['rows'], 'natural_number_laws': cov['representation']['natural_number_laws'], 'premises_used': used, 'exchange_forms': forms, 'exchange_kept': kept, 'exchange_reading': cov['premises'].get('reading'), 'logical_premises': [p for p in cov['premises']['items'] if p.get('kind') == 'logical'], 'modelling': tags, 'parameters': params,
         'chain_start': cov['ethics_chain']['steps'][0], 'chain': links, 'normative_hypotheses': normative, 'open_items': items,
         'shared_laws': {'laws': cov['shared_laws'], 'measured': conn.get('shared_laws')} if cov.get('shared_laws') else None,
+        'extension_audit': ext_audit,
     }
 
 
@@ -673,6 +938,50 @@ def render_report(result: dict) -> str:
         for r, d in none:
             by_row[r].append(d)
         out += [f'- {r}: ' + ', '.join('`' + d.removeprefix('Becoming.') + '`' for d in ds) for r, ds in by_row.items()]
+    ext = result.get('extension_audit')
+    if ext:
+        nn_note = (
+            f'K4 checked {ext.get("natural_number_laws_checked", 0)} `natural_number_laws` entries '
+            'from this extension (0 means K4 tagged modelling choices only and checked no dense-form obligations).'
+        )
+        out += [
+            '', '## Alignment Spine Extension Audit (Nov 23–25 Core Modules)', '',
+            f'Audits `COVERAGE.json`\'s `extension_declarations` ({ext["total"]} central declarations across '
+            f'{len(ext["modules"])} Nov 23–25 core modules) under K1–K5 checks while keeping the '
+            '117-declaration baseline rows unchanged. '
+            f'Passing all K1–K5: **{ext["passing"]} of {ext["total"]}**; with open findings: **{ext["failing"]}**. '
+            + nn_note, '',
+            '| Criterion | Met | Findings |', '|---|---|---:|',
+        ]
+        for k in ('K1', 'K2', 'K3', 'K4', 'K5'):
+            out.append(f'| {k} ({NAMES[k]}) | {"yes" if ext["met"][k] else "no"} | {len(ext["findings"][k])} |')
+        if ext.get('premises_used'):
+            out += ['', 'Premises found in extension statements: ' + '; '.join(
+                f'{p} ({len(v)})' for p, v in sorted(ext['premises_used'].items())) + '.']
+        if ext.get('parameters'):
+            out += ['', 'Supplied parameters found in extension statements: ' + '; '.join(
+                f'{p} ({len(v)})' for p, v in sorted(ext['parameters'].items())) + '.']
+        out += ['', '### Open Extension Findings', '']
+        open_lines = []
+        for k in ('K1', 'K2', 'K3', 'K4', 'K5'):
+            for f in ext['findings'][k]:
+                open_lines.append(f'- **{k}**: {f}')
+        out += open_lines or ['No finding.']
+        out += ['', '### Audited Extension Modules', '', '| Module | Declarations | Status |', '|---|---|---|']
+        by_mod = collections.defaultdict(list)
+        for name in ext['declarations']:
+            by_mod[ext['per_declaration'][name]['module'] or '(unknown)'].append(name)
+        global_bad = bool(ext.get('freshness_findings') or ext.get('component_findings'))
+        for mod in sorted(by_mod):
+            decls_str = ', '.join('`' + d.removeprefix('Becoming.') + '`' for d in by_mod[mod])
+            mod_issues = [f'{i["criterion"]}: {d.removeprefix("Becoming.")}'
+                          for d in by_mod[mod] for i in ext['per_declaration'][d]['findings']]
+            if global_bad:
+                prefix = 'stale/incomplete connectivity'
+                status = prefix if not mod_issues else f'{prefix}; open (' + '; '.join(mod_issues) + ')'
+            else:
+                status = 'pass' if not mod_issues else 'open (' + '; '.join(mod_issues) + ')'
+            out.append(f'| `{mod}` | {decls_str} | {status} |')
     return '\n'.join(out) + '\n'
 
 
@@ -689,8 +998,17 @@ def main():
     if '--json' in sys.argv[1:]:
         print(json.dumps(result, ensure_ascii=False, indent=1))
     else:
-        print(json.dumps({'errors': result['errors'], 'met': result.get('met'),
-                          'findings': {k: len(v) for k, v in result.get('findings', {}).items()}}, indent=1))
+        summary = {'errors': result['errors'], 'met': result.get('met'),
+                   'findings': {k: len(v) for k, v in result.get('findings', {}).items()}}
+        if result.get('extension_audit'):
+            ea = result['extension_audit']
+            summary['extension_audit'] = {
+                'total': ea['total'], 'modules': len(ea['modules']),
+                'passing': ea['passing'], 'failing': ea['failing'],
+                'met': ea['met'],
+                'findings': {k: len(v) for k, v in ea['findings'].items()},
+            }
+        print(json.dumps(summary, indent=1))
     sys.exit(1 if result['errors'] else 0)
 
 
