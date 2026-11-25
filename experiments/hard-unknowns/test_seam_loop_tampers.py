@@ -110,10 +110,16 @@ class TestSeamLoopTampers(unittest.TestCase):
             (MOD_NAME, f"{MOD_NAME}.PreludeOnly"),
             f"{label} failed unexpectedly outside {MOD_NAME}:\n{out}",
         )
+        out_low = out.lower()
         self.assertNotIn(
             "unknown identifier",
-            out,
+            out_low,
             f"{label} failed on unknown identifier instead of a semantic/type error:\n{out}",
+        )
+        self.assertNotIn(
+            "unknownidentifier",
+            out_low,
+            f"{label} failed on unknownIdentifier diagnostic instead of a semantic/type error:\n{out}",
         )
 
     def test_0_clean_baseline_zero_axioms(self) -> None:

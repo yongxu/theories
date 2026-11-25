@@ -427,8 +427,9 @@ Running the SAME detector-branched controller `detectCtrlOrbit` with `detect := 
    `detectCtrlAct` to branch into `.upgrade true ⟨(), 1⟩` (derived genuinely from `detect`!),
    transporting via `detected_upgrade_preserves_epoch_kernel_on_run` into `Viability.Kernel` with
    `3 ≤ sOld ∧ 3 ≤ sNew` for all `t ≥ 3`;
-2. Under `obsSilent`, the EXACT SAME controller stays `.intra` through `t = 6`, never upgrades,
-   and reaches `.sNew = 1 < 3` at `t = 7` where `gate_rejects_infeasible_entry` blocks upgrade! -/
+2. Under `obsSilent`, the EXACT SAME controller stays `.intra` through `t = 6` in epoch `false`
+   and reaches `.sNew = 1 < 3` at `t = 7` where `gate_rejects_infeasible_entry` blocks any valid
+   gated upgrade (the raw transition function changes epoch only past that failed gate)! -/
 theorem detected_upgrade_execution_witness :
     let F := EndogenousSiteDiscoveryWitness.family
     let allow := EndogenousSiteDiscoveryWitness.allow
@@ -827,13 +828,15 @@ theorem recognition_backedge_witness :
 /-- **Unified Metaethical Firewall (`seamLoop_metaethical_firewall`):**
 Applies to any inhabited dynamical or structural seam invariant `SeamLaw : D → Prop` (such as
 `epochClosedGuard` viability, `MonitorControlledPlant` survival, or `AntiGamingThresholdMet`),
-introducing no `fun _ => True` law placeholder in `SeamLoop` itself and passing explicit
-non-vacuity witnesses `p : Pos`, `f : F`, `sig`, `region`, and `outside`, joining
+passing explicit non-vacuity witnesses `p : Pos`, `f : F`, `region`, and `outside`, joining
 `MasterSpine.masterSpine_cannot_entail_unrestricted`,
 `CausalConeDownstream.causal_cone_metaethical_firewall`, and
 `PerformativeRecognition.performative_recognition_metaethical_firewall`: no dynamical seam law
-entails `Unrestricted sig`, rival bounded significances excluding downstream or out-of-region sites
-always remain admissible, and `Clearing.center_not_derived` holds. -/
+entails `Unrestricted` across all significance assignments, rival bounded significances excluding
+downstream or out-of-region sites always remain admissible, and `Clearing.center_not_derived` holds.
+(Note: in `recognition_backedge_witness` above, the early reserve-reading monitor tests the per-step
+drop invariant `BoundedLinearReserve 1` while the blind `obs`-only monitor tests eternal viability
+`PlantPremise`, and the final conjunct cites the `initPlant 3` `FiberViabilitySplit` witness.) -/
 theorem seamLoop_metaethical_firewall {Pos F D : Type} (p : Pos) (f : F)
     (SeamLaw : D → Prop) {d : D} (holds : SeamLaw d)
     (sig : Pos → Nat → F → Prop) {region : Pos → F → Prop}

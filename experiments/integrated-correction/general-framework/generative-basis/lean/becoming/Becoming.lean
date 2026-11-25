@@ -433,6 +433,11 @@ import Becoming.DoubleKernel
 import Becoming.EndogenousEmergence
 import Becoming.EndogenousDetectionRace
 import Becoming.OpenEndedComposition
+import Becoming.PremiseRecognition
+import Becoming.PerformativeRecognition
+import Becoming.CausalConeDownstream
+import Becoming.HandoffOptionEntry
+import Becoming.SeamLoop
 
 /-!
 # The Theory of Becoming: the formal core
@@ -5441,6 +5446,11 @@ tagged instance or application.
 * `Becoming.EndogenousEmergence` (L2): AI-written; 0-axiom endogenous perceptual and order emergence (`UnguidedLoop` Moore machine reading only primary task return, constructive sufficiency `endogenous_emergence_sufficiency` vs universal `silent_cliff_universal_collapse`, `one_probe_universal_insufficiency`, `thin_strain_band_universal_collapse`, `emergent_order_firewall` leaving downstream dependents unranked, and guarded-oplax `MasterSpine` bridge `item12_endogenous_emergence_and_oplax_master_bridge`).
 * `Becoming.EndogenousDetectionRace` (L2): AI-written; 0-axiom coupling between `EndogenousEmergence`, `ClosedCapture`, and `PacedStock` (`mark_eq_thinned` deriving `Thinned`'s bound from registration step `tau`, cadence-general `mark_kept_iff`/`mark_turned_iff`/`mark_turned_admits_iff`, `cadence3_readAtSpanEnd` witnesses `W1`–`W6`), plus distributed one-time-mask split evidence (`count_view_invariant`, `split_marginal_count_eq` conservation over all `2^T` tags, `split_silenced_trapped` vs `split_exchange_turns`).
 * `Becoming.OpenEndedComposition` (L2): AI-written; 0-axiom open-ended multi-epoch composition (`TransformsAcrossEpochs` and `constantEpoch_iff_transformsViably`, Horn 1a/1b/2 lock-in/blindness/wireheading witnesses, contravariant `(scope, x_crit, envCap, jointAdm)` pullback anchor `AnchorStep` with covariant mutable contracts inside non-deadlocking `EpochHandoffGate`, exact single-epoch `PolyComposition` reductions, and oplax evolve-vs-compose separation `concurrent_evolve_collapses` vs `reciprocal_evolve_rejects_8_and_certifies_11`).
+* `Becoming.PremiseRecognition` (L2, through `Becoming.Standpoints`): AI-written; 0-axiom Rule 2 misspecification envelope, graded `SlackSafeHandoff`, 3-class premise taxonomy, and no-green-light monitor bounds.
+* `Becoming.PerformativeRecognition` (L2): AI-written; 0-axiom Goodharted premise satisfaction impossibility, static-schedule gaming vs. private challenge, split-evidence facade, anti-gaming effort threshold, and `not_entails` firewall.
+* `Becoming.CausalConeDownstream` (L2): AI-written; 0-axiom universal causal-cone projection invariance (with `OpenComponent` bridge), `K + 1 ≤ 2h` latency dichotomy, 3 return mechanisms, and `not_entails` firewall.
+* `Becoming.HandoffOptionEntry` (L2): AI-written; 0-axiom option-value coarsening loss, complementary XOR entry vs. greedy screening, and constructive `B / M` handoff bounds derived below `PremiseRecognition`.
+* `Becoming.SeamLoop` (L2): AI-written; 0-axiom terminal 6-seam alignment loop joining indistinguishability, causal-cone monitor blindness, detector-branched `RelSpan.mapTrace` epoch upgrade, epoch-summary slack/split, closed-loop recognition back-edge, and `not_entails` firewall.
 * `Becoming.LastingRuns` (L1): lasting and reaching on runs and courses.
 * `Becoming.LearningRuns` (L1): what a run's registered record fixes and what a learner reaching it
   does.
