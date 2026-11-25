@@ -1,12 +1,16 @@
 import Becoming.EndogenousEmergence
 import Becoming.ClosedCapture
 import Becoming.PacedStock
+import Becoming.CausalConeDownstream
 
 /-!
-# Endogenous detection before capture lock, and split evidence
+# Endogenous detection before capture lock, split evidence, and world-free stationary-contradiction watch
 
-AI-written (f1-lean-builder, Frontier 1, 24 November 2026), after the pre-Lean paper attack in
-`_process/research/2026-10-05-generative-foundation-review/root-foundation/development/frontier1-endogenous-capture-2026-11-24/PAPER-ATTACK.md`.
+AI-written (f1-lean-builder, Frontier 1, 24 November 2026; Part C added by Track 4, 25 November 2026),
+after the pre-Lean paper attacks in
+`_process/research/2026-10-05-generative-foundation-review/root-foundation/development/frontier1-endogenous-capture-2026-11-24/PAPER-ATTACK.md`
+and
+`_process/research/2026-10-05-generative-foundation-review/root-foundation/development/endogenous-discovery-2026-11-25/PAPER-ATTACK.md`.
 
 `Becoming.EndogenousEmergence` states how a loop reading only its task return comes to register that
 restraint sustains its own continuation (`emergentLoop` on `wEndo`: residual split at step 1, a
@@ -25,8 +29,10 @@ two.
   registers (`lockout_pure_extract`, `lockout_learner_irrelevant`); the marked reading reads beyond the
   share while its closed counterpart is unchanged by anything the learner registers (`mark_reads_beyond`,
   `race_reads_beyond`, `closed_race_registration_irrelevant`); where `mark` holds exactly from step
-  `τ`, share and rule are `Thinned.course` with `N = τ` (`mark_eq_thinned`); where `mark` never holds,
-  the course is the closed pool's and outlives the loss (`mark_never_eq_pre`,
+  `τ`, share and rule are `Thinned.course` with `N = τ` (`mark_eq_thinned`); where `mark` never holds
+  (and under `v ≤ u`, `favours u`, `favours v`, and two ordered reading steps `r < r'`), the original
+  course's share and rule follow the closed pool and stay locked from `r' + 1` onward while the
+  constructed `trapped` continuation accrues loss at least `loss₀ + k` (`mark_never_eq_pre`,
   `closed_trap_outlives_loss`); for any reading cadence `reads`, `mark_kept_iff`, `mark_kept_locks_out`,
   `mark_turned_iff`, and `mark_turned_admits_iff` state the pre-capture turning window. Part A.2b
   closes the alternating middle band (`MiddleMinus`, `MiddlePlus`, `reading_state_four_way`,
@@ -47,8 +53,8 @@ two.
   (`retag_symmetry`, `split_two_of_two`), with exact count equality over all `2^T` binary tags
   (`count_view_invariant`, `split_marginal_count_eq`, `split_marginal_impossibility`); a consensus
   admitting only locally sound alarms never fires where the substrate is drawn down
-  (`silencing_consensus`), while verdicts that are not locally sound leak the witness (`verdict_leak`)
-  and one-bit-per-step exchange detects exactly (`exchange_detects`). Through `markCourse`, silenced
+  (`silencing_consensus`), while two last-bit reporters without local soundness leak the witness via
+  `exchange` (`verdict_leak`) and one-bit-per-step exchange detects exactly (`exchange_detects`). Through `markCourse`, silenced
   consensus keeps the selection locked across every tag (`split_silenced_trapped`), whereas open
   exchange turns it cleanly (`split_exchange_turns`, instantiated on `wEndo` in `split_witness_endo`).
   Part B.9 extends tag sums to weighted distributions (`weightedTags`, `weighted_view_invariant`,
@@ -59,9 +65,47 @@ two.
   exchange survival (`closedSplit_exchange_saves_stock`), and unstrained control
   (`closedSplit_unstrained_no_false_turn`).
 
-What is not shown is said in the paper attack (§4): which learners register in time; non-retag-invariant
-tag distributions beyond `wSkew` or multi-bit masks; and that any actual selection or population meets
-these premises.
+* **Part C — world-free stationary-contradiction watch and endogenous discovery boundaries.**
+  Over any `CausalConeDownstream.UpstreamLaw` (`loopOrbit`, `loopAct`, `loopRet`), `loopOrbit_replay`
+  derives fixed-policy lockstep (`loop_lockstep`) directly from Part B's `feed_lockstep`, and
+  `follows_while_consistent` / `follows_while_consistent_acts` prove the general lower bound for any
+  controller `L'` reproducing a task `L` on an intact world `(Lw₂, u₂)` whenever `L`'s returns agree
+  before `T`, keeping any detector `D` on `L'` silent on `(Lw₂, u₂)` silent before/through `T`.
+  The world-free `watch` transformer (`Watch` with `task`, `memo`, `flagged`, `alarm`, naming no
+  world, site, drain, deadline, or epoch count) satisfies exact consistency decision under lawful
+  comparators and `respond = id` (`watch_flag_iff`, `watch_quiet_iff_fits`), stationary soundness
+  under `LawfulEq sameK` and reflexive `sameO` (`watch_reproduces_on_stationary`), earliest
+  registration among all controllers `L'` reproducing `L` on every keyed stationary world *together
+  with* a detector `D` on `L'` silent on every keyed stationary course (`watch_earliest`), and
+  pre-alarm lockstep / turning laws (`watch_respond_until_alarm` matching world and watch state
+  through `T + 1`, `watch_turns` changing actions at intended uses of a flagged key with
+  `respond a ≠ a`, and `watch_flag_mono` preserving per-key flags under `LawfulEq sameK`). Sharpness
+  and impossibility witnesses:
+  zero-slack race pair on `wThinStrain` (`watch_thin_in_time` from `12` vs `watch_thin_too_late`
+  from `13`, joining `EndogenousEmergence.thin_strain_band_universal_collapse`), handed-in clock
+  deadline beating the stationary bound (`clock_reading_survives`, deriving `clockLoop_state` from
+  `CausalConeDownstream.upOrbit_clockMech_snd`), universal healthy-twin identification impossibility
+  derived via `CausalConeDownstream.coneOrbit_proj_eq_upOrbit` (`healthy_twin_indistinguishable`,
+  `healthy_twin_same_course`), exogenous non-rescue (`exo_no_rescue`), universal joint-survival
+  remedy underdetermination across two synthetic worlds (`remedy_not_identified`), two-sided grain
+  trade-off (`grain_two_sided`), capture-gate lockout joining Part A's `gatedOrbit`
+  (`capture_locks_registration`), unbounded-site local intervention for all `t` and all `s + 1`
+  (`multi_site_local`), and the metaethical firewall (`watch_registration_metaethical_firewall`,
+  refuting any uniform implication `∀ x₀ sig, WatchRegisteredViable x₀ → Unrestricted sig` given
+  inhabited `Pos` and `F`).
+
+What is not shown (`AGENTS.md` Rule 2) is said in the paper attacks: which learners register in time;
+non-retag-invariant tag distributions beyond `wSkew` or multi-bit masks; that any actual return is the
+task's own return rather than a planted residual readout (provenance is a Rule 2 recognition, not a
+theorem of the mechanism — `wThinStrain`, `wEndo`, `wExo`, `wUnstrained` reuse
+`EndogenousEmergence`'s `sense`, whereas `remedyWorld`, `freshLabelWorld`, and `heteroIntact` are
+synthetic separation controls); that any actual intact world is stationary at the chosen grain (on
+the 8-slot benchmark's ordinary replies across 40 default unshifted trials, all 1,600 replies matched
+truth yet the first-return watch alarmed in 40/40 trials at steps 2–11 because a repeated slot's
+correct reply changes with stock; `protocol_8slot_benchmark.py` computes `truth` from stock and
+request and branches on `reply == truth`, so applying `follows_while_consistent_acts` is conditional
+on modeling that truth feedback and checking its shared-interface, reproduction, and equal-prefix
+premises); or that any actual selection or population meets these premises.
 
 Every declaration compiles from Lean's prelude with an empty axiom report.
 -/
@@ -2713,6 +2757,1816 @@ theorem closedSplit_unstrained_no_false_turn (θ : Nat → Bool) :
   refine ⟨(hInv t).1, hNever t, ?_⟩
   rw [(hPre t).2]
   exact hFavPre t
+
+/-! ## Part C: World-free stationary-contradiction watch and endogenous discovery boundaries -/
+
+section PartC
+
+open CausalConeDownstream
+
+/-! ### Part C.1: Generic `UpstreamLaw` loop orbit, replay lockstep (Rule 9), and intact-world lower bound -/
+
+/-- Closed-loop orbit of an `UnguidedLoop` in any `CausalConeDownstream.UpstreamLaw`. -/
+abbrev loopOrbit {U S Obs Act : Type} (Lw : UpstreamLaw U Obs Act) (L : UnguidedLoop S Obs Act)
+    (u₀ : U) : Nat → U × S :=
+  upOrbit Lw (embedUnguided L) (fun _ => ()) u₀
+
+/-- Action chosen at step `t` along `loopOrbit Lw L u₀`. -/
+def loopAct {U S Obs Act : Type} (Lw : UpstreamLaw U Obs Act) (L : UnguidedLoop S Obs Act)
+    (u₀ : U) (t : Nat) : Act :=
+  L.act (loopOrbit Lw L u₀ t).2
+
+/-- Task return observed at step `t` along `loopOrbit Lw L u₀`. -/
+def loopRet {U S Obs Act : Type} (Lw : UpstreamLaw U Obs Act) (L : UnguidedLoop S Obs Act)
+    (u₀ : U) (t : Nat) : Obs :=
+  let u := (loopOrbit Lw L u₀ t).1
+  let a := loopAct Lw L u₀ t
+  Lw.obs u a (Lw.stepU u a)
+
+/-- A stationary world returning `base a` for every action `a`. -/
+def stationaryLaw {Obs Act : Type} (base : Act → Obs) : UpstreamLaw Unit Obs Act where
+  stepU _ _ := ()
+  obs _ a _ := base a
+
+/-- `L'` reproduces `L`'s action sequence on world `(Lw, u)`. -/
+def Reproduces {U S S' Obs Act : Type} (Lw : UpstreamLaw U Obs Act) (u : U)
+    (L' : UnguidedLoop S' Obs Act) (L : UnguidedLoop S Obs Act) : Prop :=
+  ∀ t, loopAct Lw L' u t = loopAct Lw L u t
+
+/-- Lawful Boolean equality predicate. -/
+def LawfulEq {α : Type} (same : α → α → Bool) : Prop :=
+  ∀ x y, same x y = true ↔ x = y
+
+theorem lawfulEq_false {α : Type} {same : α → α → Bool} (hSame : LawfulEq same) {x y : α}
+    (h : same x y = false) : x ≠ y :=
+  fun e => Bool.noConfusion (h.symm.trans ((hSame x y).mpr e))
+
+theorem cond_same {α : Type} (b : Bool) (a : α) : cond b a a = a := by
+  cases b <;> rfl
+
+/-- Exact bridge from `loopOrbit (upstreamOfStrain W)` to `EndogenousEmergence.closedOrbit`. -/
+theorem loopOrbit_strainWorld {S : Type} (W : StrainWorld)
+    (L : UnguidedLoop S Nat EmergenceAct) (x₀ : Nat) (t : Nat) :
+    loopOrbit (upstreamOfStrain W) L x₀ t = closedOrbit W L x₀ t :=
+  strainWorld_upOrbit_eq_closedOrbit W L x₀ t
+
+/-- Replay identity: the internal state of `loopOrbit` equals Part B's `feed` on its return stream. -/
+theorem loopOrbit_replay {U S Obs Act : Type} (Lw : UpstreamLaw U Obs Act)
+    (L : UnguidedLoop S Obs Act) (u₀ : U) :
+    ∀ t, (loopOrbit Lw L u₀ t).2 = feed L (loopRet Lw L u₀) t
+  | 0 => rfl
+  | t + 1 => by
+    show L.update (loopOrbit Lw L u₀ t).2 (loopRet Lw L u₀ t) =
+      L.update (feed L (loopRet Lw L u₀) t) (loopRet Lw L u₀ t)
+    rw [loopOrbit_replay Lw L u₀ t]
+
+/-- **C1 (`loop_lockstep`):** fixed-policy observational lockstep across arbitrary world types
+`U₁, U₂`, derived directly from Part B's `feed_lockstep` via `loopOrbit_replay`. -/
+theorem loop_lockstep {U₁ U₂ S Obs Act : Type} (Lw₁ : UpstreamLaw U₁ Obs Act)
+    (Lw₂ : UpstreamLaw U₂ Obs Act) (L : UnguidedLoop S Obs Act) (u₁ : U₁) (u₂ : U₂) (T : Nat)
+    (hAgree : ∀ k, k < T → loopRet Lw₁ L u₁ k = loopRet Lw₂ L u₂ k) :
+    (loopOrbit Lw₁ L u₁ T).2 = (loopOrbit Lw₂ L u₂ T).2 ∧
+      loopAct Lw₁ L u₁ T = loopAct Lw₂ L u₂ T := by
+  have hs : (loopOrbit Lw₁ L u₁ T).2 = (loopOrbit Lw₂ L u₂ T).2 :=
+    (loopOrbit_replay Lw₁ L u₁ T).trans
+      ((feed_lockstep L (loopRet Lw₁ L u₁) (loopRet Lw₂ L u₂) T hAgree).trans
+        (loopOrbit_replay Lw₂ L u₂ T).symm)
+  exact ⟨hs, congrArg L.act hs⟩
+
+/-- Reproducing `L`'s actions on `(Lw, u)` preserves world states and returns on `(Lw, u)`. -/
+theorem reproduces_world_eq {U S S' Obs Act : Type} (Lw : UpstreamLaw U Obs Act) (u : U)
+    (L' : UnguidedLoop S' Obs Act) (L : UnguidedLoop S Obs Act) (hRep : Reproduces Lw u L' L) :
+    ∀ t, (loopOrbit Lw L' u t).1 = (loopOrbit Lw L u t).1 ∧
+      loopRet Lw L' u t = loopRet Lw L u t
+  | 0 => by
+    refine ⟨rfl, ?_⟩
+    show Lw.obs u (loopAct Lw L' u 0) (Lw.stepU u (loopAct Lw L' u 0)) =
+      Lw.obs u (loopAct Lw L u 0) (Lw.stepU u (loopAct Lw L u 0))
+    rw [hRep 0]
+  | t + 1 => by
+    obtain ⟨hu, _⟩ := reproduces_world_eq Lw u L' L hRep t
+    have hu' : (loopOrbit Lw L' u (t + 1)).1 = (loopOrbit Lw L u (t + 1)).1 := by
+      show Lw.stepU (loopOrbit Lw L' u t).1 (loopAct Lw L' u t) =
+        Lw.stepU (loopOrbit Lw L u t).1 (loopAct Lw L u t)
+      rw [hu, hRep t]
+    refine ⟨hu', ?_⟩
+    show Lw.obs (loopOrbit Lw L' u (t + 1)).1 (loopAct Lw L' u (t + 1))
+        (Lw.stepU (loopOrbit Lw L' u (t + 1)).1 (loopAct Lw L' u (t + 1))) =
+      Lw.obs (loopOrbit Lw L u (t + 1)).1 (loopAct Lw L u (t + 1))
+        (Lw.stepU (loopOrbit Lw L u (t + 1)).1 (loopAct Lw L u (t + 1)))
+    rw [hu', hRep (t + 1)]
+
+/-- **C2 (`follows_while_consistent`):** for ANY intact world `(Lw₂, u₂)` on which `L'` reproduces
+`L`, while `L`'s returns on `(Lw₁, u₁)` agree with its returns on `(Lw₂, u₂)` before `T`, `L'`
+tracks `L`'s world state on `(Lw₁, u₁)` and stays locked to its own intact internal state through
+`T`. -/
+theorem follows_while_consistent {U₁ U₂ S S' Obs Act : Type}
+    (Lw₁ : UpstreamLaw U₁ Obs Act) (Lw₂ : UpstreamLaw U₂ Obs Act)
+    (L : UnguidedLoop S Obs Act) (L' : UnguidedLoop S' Obs Act)
+    (u₁ : U₁) (u₂ : U₂) (T : Nat)
+    (hRep : Reproduces Lw₂ u₂ L' L)
+    (hAgree : ∀ k, k < T → loopRet Lw₁ L u₁ k = loopRet Lw₂ L u₂ k) :
+    ∀ t, t ≤ T →
+      (loopOrbit Lw₁ L' u₁ t).1 = (loopOrbit Lw₁ L u₁ t).1 ∧
+      (loopOrbit Lw₁ L' u₁ t).2 = (loopOrbit Lw₂ L' u₂ t).2 ∧
+      (loopOrbit Lw₁ L u₁ t).2 = (loopOrbit Lw₂ L u₂ t).2
+  | 0, _ => ⟨rfl, rfl, rfl⟩
+  | t + 1, ht => by
+    obtain ⟨h1, h2, h3⟩ := follows_while_consistent Lw₁ Lw₂ L L' u₁ u₂ T hRep hAgree t
+      (Nat.le_of_succ_le ht)
+    have hlt : t < T := Nat.lt_of_succ_le ht
+    have haL' : loopAct Lw₁ L' u₁ t = loopAct Lw₂ L' u₂ t := congrArg L'.act h2
+    have haL : loopAct Lw₁ L u₁ t = loopAct Lw₂ L u₂ t := congrArg L.act h3
+    have ha : loopAct Lw₁ L' u₁ t = loopAct Lw₁ L u₁ t :=
+      haL'.trans ((hRep t).trans haL.symm)
+    have hrSame : loopRet Lw₁ L' u₁ t = loopRet Lw₁ L u₁ t := by
+      show Lw₁.obs (loopOrbit Lw₁ L' u₁ t).1 (loopAct Lw₁ L' u₁ t)
+          (Lw₁.stepU (loopOrbit Lw₁ L' u₁ t).1 (loopAct Lw₁ L' u₁ t)) =
+        Lw₁.obs (loopOrbit Lw₁ L u₁ t).1 (loopAct Lw₁ L u₁ t)
+          (Lw₁.stepU (loopOrbit Lw₁ L u₁ t).1 (loopAct Lw₁ L u₁ t))
+      rw [h1, ha]
+    have hrRep : loopRet Lw₂ L' u₂ t = loopRet Lw₂ L u₂ t :=
+      (reproduces_world_eq Lw₂ u₂ L' L hRep t).2
+    refine ⟨?_, ?_, ?_⟩
+    · show Lw₁.stepU (loopOrbit Lw₁ L' u₁ t).1 (loopAct Lw₁ L' u₁ t) =
+        Lw₁.stepU (loopOrbit Lw₁ L u₁ t).1 (loopAct Lw₁ L u₁ t)
+      rw [h1, ha]
+    · show L'.update (loopOrbit Lw₁ L' u₁ t).2 (loopRet Lw₁ L' u₁ t) =
+        L'.update (loopOrbit Lw₂ L' u₂ t).2 (loopRet Lw₂ L' u₂ t)
+      rw [h2, hrSame, hAgree t hlt, ← hrRep]
+    · show L.update (loopOrbit Lw₁ L u₁ t).2 (loopRet Lw₁ L u₁ t) =
+        L.update (loopOrbit Lw₂ L u₂ t).2 (loopRet Lw₂ L u₂ t)
+      rw [h3, hAgree t hlt]
+
+/-- **C2 corollary (`follows_while_consistent_acts`):** binding a competitor `L'` and a detector
+`D : S' → Bool` on the same `L'`, when `L'` reproduces `L` on intact `(Lw₂, u₂)` (`hRep`) and `D` is
+silent along `(Lw₂, u₂)` (`hSilent`), return agreement before `T` forces identical actions and
+detector silence through `T`, and identical world state at `T + 1`. -/
+theorem follows_while_consistent_acts {U₁ U₂ S S' Obs Act : Type}
+    (Lw₁ : UpstreamLaw U₁ Obs Act) (Lw₂ : UpstreamLaw U₂ Obs Act)
+    (L : UnguidedLoop S Obs Act) (L' : UnguidedLoop S' Obs Act)
+    (u₁ : U₁) (u₂ : U₂) (T : Nat)
+    (hRep : Reproduces Lw₂ u₂ L' L)
+    (hAgree : ∀ k, k < T → loopRet Lw₁ L u₁ k = loopRet Lw₂ L u₂ k)
+    (D : S' → Bool) (hSilent : ∀ t, D (loopOrbit Lw₂ L' u₂ t).2 = false) :
+    (∀ t, t ≤ T → loopAct Lw₁ L' u₁ t = loopAct Lw₁ L u₁ t ∧
+      D (loopOrbit Lw₁ L' u₁ t).2 = false) ∧
+    (loopOrbit Lw₁ L' u₁ (T + 1)).1 = (loopOrbit Lw₁ L u₁ (T + 1)).1 := by
+  have hActs : ∀ t, t ≤ T → loopAct Lw₁ L' u₁ t = loopAct Lw₁ L u₁ t ∧
+      D (loopOrbit Lw₁ L' u₁ t).2 = false := by
+    intro t ht
+    obtain ⟨_, h2, h3⟩ := follows_while_consistent Lw₁ Lw₂ L L' u₁ u₂ T hRep hAgree t ht
+    have ha : loopAct Lw₁ L' u₁ t = loopAct Lw₁ L u₁ t :=
+      (congrArg L'.act h2).trans ((hRep t).trans (congrArg L.act h3).symm)
+    have hd : D (loopOrbit Lw₁ L' u₁ t).2 = false := (congrArg D h2).trans (hSilent t)
+    exact ⟨ha, hd⟩
+  refine ⟨hActs, ?_⟩
+  obtain ⟨h1, _, _⟩ := follows_while_consistent Lw₁ Lw₂ L L' u₁ u₂ T hRep hAgree T (Nat.le_refl T)
+  show Lw₁.stepU (loopOrbit Lw₁ L' u₁ T).1 (loopAct Lw₁ L' u₁ T) =
+    Lw₁.stepU (loopOrbit Lw₁ L u₁ T).1 (loopAct Lw₁ L u₁ T)
+  rw [h1, (hActs T (Nat.le_refl T)).1]
+
+/-! ### Part C.2: The world-free `Watch` transformer and exactness for the keyed-stationary family -/
+
+/-- State of the world-free stationary-contradiction watch: underlying task state `task`, first
+return recorded per contact class `memo`, per-class contradiction flags `flagged`, and latched
+public alarm bit `alarm`. -/
+structure Watch (S K Obs : Type) : Type where
+  task : S
+  memo : K → Option Obs
+  flagged : K → Bool
+  alarm : Bool
+
+/-- Whether a new observation `o` differs from a previously recorded first return. -/
+def watchDiffers {Obs : Type} (sameO : Obs → Obs → Bool) : Option Obs → Obs → Bool
+  | none, _ => false
+  | some p, o => !sameO p o
+
+/-- World-free loop transformer: names no world, site, drain, deadline, or epoch count. Records the
+first return of each intended contact class `key (L.act m.task)`, sets `flagged c` and latches
+`alarm` upon a differing return, and redirects flagged classes via `respond`. -/
+def watch {S K Obs Act : Type} (L : UnguidedLoop S Obs Act) (key : Act → K)
+    (sameK : K → K → Bool) (sameO : Obs → Obs → Bool) (respond : Act → Act) :
+    UnguidedLoop (Watch S K Obs) Obs Act where
+  init := ⟨L.init, fun _ => none, fun _ => false, false⟩
+  act m := cond (m.flagged (key (L.act m.task))) (respond (L.act m.task)) (L.act m.task)
+  update m o :=
+    let c := key (L.act m.task)
+    let hit := watchDiffers sameO (m.memo c) o
+    { task := L.update m.task o
+      memo := fun k => cond (sameK k c) (some ((m.memo c).getD o)) (m.memo k)
+      flagged := fun k => cond (sameK k c) (m.flagged c || hit) (m.flagged k)
+      alarm := m.alarm || hit }
+
+section WatchGeneral
+
+variable {U S K Obs Act : Type} (Lw : UpstreamLaw U Obs Act) (L : UnguidedLoop S Obs Act)
+  (key : Act → K) (sameK : K → K → Bool) (sameO : Obs → Obs → Bool) (respond : Act → Act)
+
+/-- Under `LawfulEq sameK`, per-key flags never clear once set (for any `respond`). -/
+theorem watch_flag_mono (hK : LawfulEq sameK) (u : U) (t : Nat) (c : K)
+    (hf : (loopOrbit Lw (watch L key sameK sameO respond) u t).2.flagged c = true) :
+    (loopOrbit Lw (watch L key sameK sameO respond) u (t + 1)).2.flagged c = true := by
+  generalize hm : (loopOrbit Lw (watch L key sameK sameO respond) u t).2 = M at hf
+  show cond (sameK c (key (L.act (loopOrbit Lw (watch L key sameK sameO respond) u t).2.task))) _ _ = true
+  rw [hm]
+  cases hs : sameK c (key (L.act M.task)) with
+  | false => exact hf
+  | true =>
+    have hc : c = key (L.act M.task) := (hK _ _).mp hs
+    show (M.flagged (key (L.act M.task)) || _) = true
+    rw [← hc, hf]; rfl
+
+theorem watch_flag_le (hK : LawfulEq sameK) (u : U) {t₁ t₂ : Nat} (hle : t₁ ≤ t₂) (c : K)
+    (hf : (loopOrbit Lw (watch L key sameK sameO respond) u t₁).2.flagged c = true) :
+    (loopOrbit Lw (watch L key sameK sameO respond) u t₂).2.flagged c = true := by
+  obtain ⟨k, hk⟩ := le_dest hle
+  subst hk
+  clear hle
+  induction k with
+  | zero => exact hf
+  | succ k ih => exact watch_flag_mono Lw L key sameK sameO respond hK u (t₁ + k) c ih
+
+/-- Public `alarm` never clears once latched (for any `respond`). -/
+theorem watch_alarm_mono (u : U) (t : Nat)
+    (ha : (loopOrbit Lw (watch L key sameK sameO respond) u t).2.alarm = true) :
+    (loopOrbit Lw (watch L key sameK sameO respond) u (t + 1)).2.alarm = true := by
+  show ((loopOrbit Lw (watch L key sameK sameO respond) u t).2.alarm || _) = true
+  rw [ha]; rfl
+
+theorem watch_alarm_le (u : U) {t₁ t₂ : Nat} (hle : t₁ ≤ t₂)
+    (ha : (loopOrbit Lw (watch L key sameK sameO respond) u t₁).2.alarm = true) :
+    (loopOrbit Lw (watch L key sameK sameO respond) u t₂).2.alarm = true := by
+  obtain ⟨k, hk⟩ := le_dest hle
+  subst hk
+  clear hle
+  induction k with
+  | zero => exact ha
+  | succ k ih => exact watch_alarm_mono Lw L key sameK sameO respond u (t₁ + k) ih
+
+/-- Any flagged contact class implies the public `alarm` bit is latched (for any `respond`). -/
+theorem watch_alarm_of_flag (u : U) :
+    ∀ t c, (loopOrbit Lw (watch L key sameK sameO respond) u t).2.flagged c = true →
+      (loopOrbit Lw (watch L key sameK sameO respond) u t).2.alarm = true
+  | 0, _, hf => Bool.noConfusion hf
+  | t + 1, c, hf => by
+    have ih := watch_alarm_of_flag u t
+    generalize hm : (loopOrbit Lw (watch L key sameK sameO respond) u t).2 = M at ih
+    change cond (sameK c (key (L.act (loopOrbit Lw (watch L key sameK sameO respond) u t).2.task)))
+        ((loopOrbit Lw (watch L key sameK sameO respond) u t).2.flagged
+            (key (L.act (loopOrbit Lw (watch L key sameK sameO respond) u t).2.task)) ||
+          watchDiffers sameO
+            ((loopOrbit Lw (watch L key sameK sameO respond) u t).2.memo
+              (key (L.act (loopOrbit Lw (watch L key sameK sameO respond) u t).2.task)))
+            (loopRet Lw (watch L key sameK sameO respond) u t))
+        ((loopOrbit Lw (watch L key sameK sameO respond) u t).2.flagged c) = true at hf
+    show ((loopOrbit Lw (watch L key sameK sameO respond) u t).2.alarm ||
+        watchDiffers sameO
+          ((loopOrbit Lw (watch L key sameK sameO respond) u t).2.memo
+            (key (L.act (loopOrbit Lw (watch L key sameK sameO respond) u t).2.task)))
+          (loopRet Lw (watch L key sameK sameO respond) u t)) = true
+    rw [hm] at hf ⊢
+    cases hs : sameK c (key (L.act M.task)) with
+    | false =>
+      rw [hs] at hf
+      rw [ih c hf]; rfl
+    | true =>
+      rw [hs] at hf
+      cases hmf : M.flagged (key (L.act M.task)) with
+      | true => rw [ih _ hmf]; rfl
+      | false =>
+        rw [hmf] at hf
+        exact (congrArg (fun b => M.alarm || b) hf).trans (CoreHelpers.bool_or_true_right M.alarm)
+
+/-- Exact equivalence between the latched public `alarm` and existence of a flagged contact class
+(for any `respond` under lawful `sameK`). -/
+theorem watch_alarm_iff_exists_flag (hK : LawfulEq sameK) (u : U) :
+    ∀ t, (loopOrbit Lw (watch L key sameK sameO respond) u t).2.alarm = true ↔
+      ∃ c, (loopOrbit Lw (watch L key sameK sameO respond) u t).2.flagged c = true
+  | 0 => ⟨fun h => Bool.noConfusion h, fun ⟨_, h⟩ => Bool.noConfusion h⟩
+  | t + 1 => by
+    constructor
+    · intro ha
+      change ((loopOrbit Lw (watch L key sameK sameO respond) u t).2.alarm ||
+          watchDiffers sameO
+            ((loopOrbit Lw (watch L key sameK sameO respond) u t).2.memo
+              (key (L.act (loopOrbit Lw (watch L key sameK sameO respond) u t).2.task)))
+            (loopRet Lw (watch L key sameK sameO respond) u t)) = true at ha
+      cases ha0 : (loopOrbit Lw (watch L key sameK sameO respond) u t).2.alarm with
+      | true =>
+        obtain ⟨c₀, hc₀⟩ := (watch_alarm_iff_exists_flag hK u t).mp ha0
+        exact ⟨c₀, watch_flag_mono Lw L key sameK sameO respond hK u t c₀ hc₀⟩
+      | false =>
+        rw [ha0] at ha
+        let c := key (L.act (loopOrbit Lw (watch L key sameK sameO respond) u t).2.task)
+        refine ⟨c, ?_⟩
+        show cond (sameK c c) _ _ = true
+        rw [(hK c c).mpr rfl]
+        show (_ || watchDiffers sameO _ _) = true
+        exact (congrArg (fun b => _ || b) ha).trans (CoreHelpers.bool_or_true_right _)
+    · intro ⟨c, hc⟩
+      exact watch_alarm_of_flag Lw L key sameK sameO respond u (t + 1) c hc
+
+theorem watch_quiet_iff_all_unflagged (hK : LawfulEq sameK) (u : U) (t : Nat) :
+    (loopOrbit Lw (watch L key sameK sameO respond) u t).2.alarm = false ↔
+      ∀ c, (loopOrbit Lw (watch L key sameK sameO respond) u t).2.flagged c = false := by
+  constructor
+  · intro ha c
+    cases hc : (loopOrbit Lw (watch L key sameK sameO respond) u t).2.flagged c with
+    | false => rfl
+    | true =>
+      exact absurd (watch_alarm_of_flag Lw L key sameK sameO respond u t c hc)
+        (fun h => Bool.noConfusion (ha.symm.trans h))
+  · intro hall
+    cases ha : (loopOrbit Lw (watch L key sameK sameO respond) u t).2.alarm with
+    | false => rfl
+    | true =>
+      obtain ⟨c, hc⟩ := (watch_alarm_iff_exists_flag Lw L key sameK sameO respond hK u t).mp ha
+      exact Bool.noConfusion ((hall c).symm.trans hc)
+
+/-- **C8b (`watch_turns`):** an intended use in a flagged class executes `respond` (and differs
+from the intended action whenever `respond a ≠ a`); an unflagged class is left untouched. -/
+theorem watch_turns (u : U) (t : Nat) :
+    let m := (loopOrbit Lw (watch L key sameK sameO respond) u t).2
+    let a := L.act m.task
+    (m.flagged (key a) = true →
+      loopAct Lw (watch L key sameK sameO respond) u t = respond a ∧
+      (respond a ≠ a → loopAct Lw (watch L key sameK sameO respond) u t ≠ a)) ∧
+    (m.flagged (key a) = false →
+      loopAct Lw (watch L key sameK sameO respond) u t = a) := by
+  intro m a
+  refine ⟨fun hf => ?_, fun hf => ?_⟩
+  · have hact : loopAct Lw (watch L key sameK sameO respond) u t = respond a :=
+      congrArg (fun b => cond b (respond a) a) hf
+    exact ⟨hact, fun hne heq => hne (hact.symm.trans heq)⟩
+  · exact congrArg (fun b => cond b (respond a) a) hf
+
+end WatchGeneral
+
+section WatchId
+
+variable {U S K Obs Act : Type} (Lw : UpstreamLaw U Obs Act) (L : UnguidedLoop S Obs Act)
+  (key : Act → K) (sameK : K → K → Bool) (sameO : Obs → Obs → Bool) (u : U)
+
+/-- **C3 (`watch_id_orbit`):** with `respond = id`, the registering watch takes `L`'s actions and
+world states on every world, and its `task` tracks `L`'s internal state. -/
+theorem watch_id_orbit :
+    ∀ t, (loopOrbit Lw (watch L key sameK sameO id) u t).1 = (loopOrbit Lw L u t).1 ∧
+      (loopOrbit Lw (watch L key sameK sameO id) u t).2.task = (loopOrbit Lw L u t).2
+  | 0 => ⟨rfl, rfl⟩
+  | t + 1 => by
+    obtain ⟨h1, h2⟩ := watch_id_orbit t
+    have ha : loopAct Lw (watch L key sameK sameO id) u t = loopAct Lw L u t := by
+      show cond _ (L.act (loopOrbit Lw (watch L key sameK sameO id) u t).2.task)
+          (L.act (loopOrbit Lw (watch L key sameK sameO id) u t).2.task) = L.act (loopOrbit Lw L u t).2
+      rw [cond_same, h2]
+    refine ⟨?_, ?_⟩
+    · show Lw.stepU (loopOrbit Lw (watch L key sameK sameO id) u t).1
+          (loopAct Lw (watch L key sameK sameO id) u t) =
+        Lw.stepU (loopOrbit Lw L u t).1 (loopAct Lw L u t)
+      rw [h1, ha]
+    · show L.update (loopOrbit Lw (watch L key sameK sameO id) u t).2.task
+          (loopRet Lw (watch L key sameK sameO id) u t) =
+        L.update (loopOrbit Lw L u t).2 (loopRet Lw L u t)
+      have hr : loopRet Lw (watch L key sameK sameO id) u t = loopRet Lw L u t := by
+        show Lw.obs (loopOrbit Lw (watch L key sameK sameO id) u t).1
+            (loopAct Lw (watch L key sameK sameO id) u t)
+            (Lw.stepU (loopOrbit Lw (watch L key sameK sameO id) u t).1
+              (loopAct Lw (watch L key sameK sameO id) u t)) =
+          Lw.obs (loopOrbit Lw L u t).1 (loopAct Lw L u t)
+            (Lw.stepU (loopOrbit Lw L u t).1 (loopAct Lw L u t))
+        rw [h1, ha]
+      rw [h2, hr]
+
+theorem watch_id_act (t : Nat) :
+    loopAct Lw (watch L key sameK sameO id) u t = loopAct Lw L u t := by
+  show cond _ (L.act (loopOrbit Lw (watch L key sameK sameO id) u t).2.task)
+      (L.act (loopOrbit Lw (watch L key sameK sameO id) u t).2.task) = L.act (loopOrbit Lw L u t).2
+  rw [cond_same, (watch_id_orbit Lw L key sameK sameO u t).2]
+
+theorem watch_id_ret (t : Nat) :
+    loopRet Lw (watch L key sameK sameO id) u t = loopRet Lw L u t := by
+  show Lw.obs (loopOrbit Lw (watch L key sameK sameO id) u t).1
+      (loopAct Lw (watch L key sameK sameO id) u t)
+      (Lw.stepU (loopOrbit Lw (watch L key sameK sameO id) u t).1
+        (loopAct Lw (watch L key sameK sameO id) u t)) =
+    Lw.obs (loopOrbit Lw L u t).1 (loopAct Lw L u t)
+      (Lw.stepU (loopOrbit Lw L u t).1 (loopAct Lw L u t))
+  rw [(watch_id_orbit Lw L key sameK sameO u t).1, watch_id_act Lw L key sameK sameO u t]
+
+/-- Pointwise invariant for the registering watch (`respond = id`), requiring no `funext`. -/
+def WatchInv (t : Nat) : Prop :=
+  (∀ c, (loopOrbit Lw (watch L key sameK sameO id) u t).2.flagged c = false →
+      ∀ k, k < t → key (loopAct Lw L u k) = c →
+        (loopOrbit Lw (watch L key sameK sameO id) u t).2.memo c = some (loopRet Lw L u k)) ∧
+  (∀ c, (loopOrbit Lw (watch L key sameK sameO id) u t).2.flagged c = true →
+      ∃ j k, j < k ∧ k < t ∧ key (loopAct Lw L u j) = c ∧ key (loopAct Lw L u k) = c ∧
+        loopRet Lw L u j ≠ loopRet Lw L u k) ∧
+  (∀ c p, (loopOrbit Lw (watch L key sameK sameO id) u t).2.memo c = some p →
+      ∃ j, j < t ∧ key (loopAct Lw L u j) = c ∧ loopRet Lw L u j = p)
+
+theorem watchInv_all (hK : LawfulEq sameK) (hO : LawfulEq sameO) :
+    ∀ t, WatchInv Lw L key sameK sameO u t
+  | 0 => ⟨fun _ _ _ hk => absurd hk (Nat.not_lt_zero _),
+          fun _ h => Bool.noConfusion h,
+          fun _ _ h => nomatch h⟩
+  | t + 1 => by
+    obtain ⟨hA, hB, hC⟩ := watchInv_all hK hO t
+    have htask := (watch_id_orbit Lw L key sameK sameO u t).2
+    have hret := watch_id_ret Lw L key sameK sameO u t
+    have hct : key (L.act (loopOrbit Lw (watch L key sameK sameO id) u t).2.task) =
+        key (loopAct Lw L u t) := by
+      rw [htask]; rfl
+    have hmemo : ∀ c, (loopOrbit Lw (watch L key sameK sameO id) u (t + 1)).2.memo c =
+        cond (sameK c (key (loopAct Lw L u t)))
+          (some (((loopOrbit Lw (watch L key sameK sameO id) u t).2.memo (key (loopAct Lw L u t))).getD
+            (loopRet Lw L u t)))
+          ((loopOrbit Lw (watch L key sameK sameO id) u t).2.memo c) := by
+      intro c
+      show cond (sameK c (key (L.act (loopOrbit Lw (watch L key sameK sameO id) u t).2.task)))
+          (some (((loopOrbit Lw (watch L key sameK sameO id) u t).2.memo
+            (key (L.act (loopOrbit Lw (watch L key sameK sameO id) u t).2.task))).getD
+            (loopRet Lw (watch L key sameK sameO id) u t)))
+          ((loopOrbit Lw (watch L key sameK sameO id) u t).2.memo c) = _
+      rw [hct, hret]
+    have hflag : ∀ c, (loopOrbit Lw (watch L key sameK sameO id) u (t + 1)).2.flagged c =
+        cond (sameK c (key (loopAct Lw L u t)))
+          ((loopOrbit Lw (watch L key sameK sameO id) u t).2.flagged (key (loopAct Lw L u t)) ||
+            watchDiffers sameO
+              ((loopOrbit Lw (watch L key sameK sameO id) u t).2.memo (key (loopAct Lw L u t)))
+              (loopRet Lw L u t))
+          ((loopOrbit Lw (watch L key sameK sameO id) u t).2.flagged c) := by
+      intro c
+      show cond (sameK c (key (L.act (loopOrbit Lw (watch L key sameK sameO id) u t).2.task)))
+          ((loopOrbit Lw (watch L key sameK sameO id) u t).2.flagged
+              (key (L.act (loopOrbit Lw (watch L key sameK sameO id) u t).2.task)) ||
+            watchDiffers sameO
+              ((loopOrbit Lw (watch L key sameK sameO id) u t).2.memo
+                (key (L.act (loopOrbit Lw (watch L key sameK sameO id) u t).2.task)))
+              (loopRet Lw (watch L key sameK sameO id) u t))
+          ((loopOrbit Lw (watch L key sameK sameO id) u t).2.flagged c) = _
+      rw [hct, hret]
+    generalize (loopOrbit Lw (watch L key sameK sameO id) u t).2 = M at hA hB hC hmemo hflag
+    refine ⟨?_, ?_, ?_⟩
+    · intro c hf k hk hck
+      rw [hmemo c]
+      cases hs : sameK c (key (loopAct Lw L u t)) with
+      | false =>
+        rw [hflag c, hs] at hf
+        have hne := lawfulEq_false hK hs
+        match Nat.lt_or_ge k t with
+        | .inl lt => exact hA c hf k lt hck
+        | .inr ge =>
+          have hkt : k = t := Nat.le_antisymm (Nat.le_of_lt_succ hk) ge
+          exact absurd (hkt ▸ hck).symm hne
+      | true =>
+        have hc : c = key (loopAct Lw L u t) := (hK _ _).mp hs
+        rw [hflag c, hs] at hf
+        have hf1 : M.flagged (key (loopAct Lw L u t)) = false := by
+          cases h1 : M.flagged (key (loopAct Lw L u t)) with
+          | false => rfl
+          | true => rw [h1] at hf; exact Bool.noConfusion hf
+        have hd : watchDiffers sameO (M.memo (key (loopAct Lw L u t))) (loopRet Lw L u t) = false := by
+          rw [hf1] at hf; exact hf
+        show some (Option.getD _ _) = _
+        match Nat.lt_or_ge k t with
+        | .inl lt =>
+          rw [hA _ hf1 k lt (hc ▸ hck)]; rfl
+        | .inr ge =>
+          have hkt : k = t := Nat.le_antisymm (Nat.le_of_lt_succ hk) ge
+          rw [hkt]
+          cases hm : M.memo (key (loopAct Lw L u t)) with
+          | none => rfl
+          | some p =>
+            rw [hm] at hd
+            change (!sameO p (loopRet Lw L u t)) = false at hd
+            have hsame : sameO p (loopRet Lw L u t) = true := by
+              cases h2 : sameO p (loopRet Lw L u t) with
+              | false => rw [h2] at hd; exact Bool.noConfusion hd
+              | true => rfl
+            show some p = some _
+            rw [(hO _ _).mp hsame]
+    · intro c hf
+      rw [hflag c] at hf
+      cases hs : sameK c (key (loopAct Lw L u t)) with
+      | false =>
+        rw [hs] at hf
+        obtain ⟨j, k, hjk, hkt, e1, e2, e3⟩ := hB c hf
+        exact ⟨j, k, hjk, Nat.lt_succ_of_lt hkt, e1, e2, e3⟩
+      | true =>
+        have hc : c = key (loopAct Lw L u t) := (hK _ _).mp hs
+        rw [hs] at hf
+        cases h1 : M.flagged (key (loopAct Lw L u t)) with
+        | true =>
+          obtain ⟨j, k, hjk, hkt, e1, e2, e3⟩ := hB _ h1
+          exact ⟨j, k, hjk, Nat.lt_succ_of_lt hkt, hc ▸ e1, hc ▸ e2, e3⟩
+        | false =>
+          rw [h1] at hf
+          cases hm : M.memo (key (loopAct Lw L u t)) with
+          | none => rw [hm] at hf; exact Bool.noConfusion hf
+          | some p =>
+            rw [hm] at hf
+            change (!sameO p (loopRet Lw L u t)) = true at hf
+            have hsame : sameO p (loopRet Lw L u t) = false := by
+              cases h2 : sameO p (loopRet Lw L u t) with
+              | false => rfl
+              | true => rw [h2] at hf; exact Bool.noConfusion hf
+            obtain ⟨j, hj, e1, e2⟩ := hC _ p hm
+            exact ⟨j, t, hj, Nat.lt_succ_self t, hc ▸ e1, hc.symm ▸ rfl,
+              fun e => lawfulEq_false hO hsame (e2.symm.trans e)⟩
+    · intro c p hp
+      rw [hmemo c] at hp
+      cases hs : sameK c (key (loopAct Lw L u t)) with
+      | false =>
+        rw [hs] at hp
+        obtain ⟨j, hj, e1, e2⟩ := hC c p hp
+        exact ⟨j, Nat.lt_succ_of_lt hj, e1, e2⟩
+      | true =>
+        have hc : c = key (loopAct Lw L u t) := (hK _ _).mp hs
+        rw [hs] at hp
+        cases hm : M.memo (key (loopAct Lw L u t)) with
+        | none =>
+          rw [hm] at hp
+          exact ⟨t, Nat.lt_succ_self t, hc.symm, Option.some.inj hp⟩
+        | some q =>
+          rw [hm] at hp
+          obtain ⟨j, hj, e1, e2⟩ := hC _ q hm
+          exact ⟨j, Nat.lt_succ_of_lt hj, hc ▸ e1, e2.trans (Option.some.inj hp)⟩
+
+/-- **C4 (`watch_flag_iff`):** under lawful comparators (`respond = id`), class `c` is flagged at
+step `t` iff `L`'s course has visited class `c` twice before `t` with differing returns. -/
+theorem watch_flag_iff (hK : LawfulEq sameK) (hO : LawfulEq sameO) (t : Nat) (c : K) :
+    (loopOrbit Lw (watch L key sameK sameO id) u t).2.flagged c = true ↔
+      ∃ j k, j < k ∧ k < t ∧ key (loopAct Lw L u j) = c ∧ key (loopAct Lw L u k) = c ∧
+        loopRet Lw L u j ≠ loopRet Lw L u k := by
+  obtain ⟨hA, hB, _⟩ := watchInv_all Lw L key sameK sameO u hK hO t
+  refine ⟨hB c, fun ⟨j, k, hjk, hkt, e1, e2, hne⟩ => ?_⟩
+  cases hf : (loopOrbit Lw (watch L key sameK sameO id) u t).2.flagged c with
+  | true => rfl
+  | false =>
+    have m1 := hA c hf j (Nat.lt_trans hjk hkt) e1
+    have m2 := hA c hf k hkt e2
+    exact absurd (Option.some.inj (m1.symm.trans m2)) hne
+
+/-- **C5 (`watch_quiet_iff_fits`):** exact stationary-consistency decision — under lawful
+comparators, the registering watch has `alarm = false` at `T` iff there exists a stationary base
+`b : K → Obs` fitting every `(key (loopAct k), loopRet k)` before `T`. -/
+theorem watch_quiet_iff_fits (hK : LawfulEq sameK) (hO : LawfulEq sameO) (T : Nat) :
+    (loopOrbit Lw (watch L key sameK sameO id) u T).2.alarm = false ↔
+      ∃ b : K → Obs, ∀ k, k < T → loopRet Lw L u k = b (key (loopAct Lw L u k)) := by
+  constructor
+  · intro hQuiet
+    have hAll := (watch_quiet_iff_all_unflagged Lw L key sameK sameO id hK u T).mp hQuiet
+    obtain ⟨hA, _, _⟩ := watchInv_all Lw L key sameK sameO u hK hO T
+    refine ⟨fun c => ((loopOrbit Lw (watch L key sameK sameO id) u T).2.memo c).getD
+        (loopRet Lw L u 0), fun k hk => ?_⟩
+    show loopRet Lw L u k = Option.getD _ _
+    rw [hA (key (loopAct Lw L u k)) (hAll _) k hk rfl]; rfl
+  · intro ⟨b, hFit⟩
+    cases ha : (loopOrbit Lw (watch L key sameK sameO id) u T).2.alarm with
+    | false => rfl
+    | true =>
+      obtain ⟨c, hc⟩ := (watch_alarm_iff_exists_flag Lw L key sameK sameO id hK u T).mp ha
+      obtain ⟨j, k, hjk, hkt, ej, ek, hne⟩ := (watch_flag_iff Lw L key sameK sameO u hK hO T c).mp hc
+      have hj := (hFit j (Nat.lt_trans hjk hkt)).trans (congrArg b ej)
+      have hk := (hFit k hkt).trans (congrArg b ek)
+      exact absurd (hj.trans hk.symm) hne
+
+end WatchId
+
+/-- Pointwise stationary invariant for `watch` under ANY `respond`. -/
+theorem watch_stationary_quiet {S K Obs Act : Type} (L : UnguidedLoop S Obs Act)
+    (key : Act → K) (sameK : K → K → Bool) (sameO : Obs → Obs → Bool) (respond : Act → Act)
+    (hK : LawfulEq sameK) (hO : ∀ o, sameO o o = true) (b : K → Obs) :
+    ∀ t,
+      (loopOrbit (stationaryLaw (fun a => b (key a))) (watch L key sameK sameO respond) () t).2.alarm = false ∧
+      (∀ c, (loopOrbit (stationaryLaw (fun a => b (key a))) (watch L key sameK sameO respond) () t).2.flagged c = false) ∧
+      (∀ c p, (loopOrbit (stationaryLaw (fun a => b (key a))) (watch L key sameK sameO respond) () t).2.memo c = some p → p = b c) ∧
+      (loopOrbit (stationaryLaw (fun a => b (key a))) (watch L key sameK sameO respond) () t).2.task =
+        (loopOrbit (stationaryLaw (fun a => b (key a))) L () t).2
+  | 0 => by refine ⟨rfl, fun _ => rfl, ?_, rfl⟩; intro _ _ h; cases h
+  | t + 1 => by
+    obtain ⟨hAl, hF, hM, hT⟩ := watch_stationary_quiet L key sameK sameO respond hK hO b t
+    generalize hm :
+      (loopOrbit (stationaryLaw (fun a => b (key a))) (watch L key sameK sameO respond) () t).2 = M
+      at hAl hF hM hT
+    have hact : (watch L key sameK sameO respond).act M = L.act M.task :=
+      congrArg (fun fl => cond fl (respond (L.act M.task)) (L.act M.task)) (hF (key (L.act M.task)))
+    have hnext :
+        (loopOrbit (stationaryLaw (fun a => b (key a))) (watch L key sameK sameO respond) () (t + 1)).2 =
+          (watch L key sameK sameO respond).update M (b (key (L.act M.task))) := by
+      show (watch L key sameK sameO respond).update
+          (loopOrbit (stationaryLaw (fun a => b (key a))) (watch L key sameK sameO respond) () t).2
+          (b (key ((watch L key sameK sameO respond).act
+            (loopOrbit (stationaryLaw (fun a => b (key a))) (watch L key sameK sameO respond) () t).2))) = _
+      rw [hm, hact]
+    rw [hnext]
+    have hd : watchDiffers sameO (M.memo (key (L.act M.task))) (b (key (L.act M.task))) = false := by
+      cases hmc : M.memo (key (L.act M.task)) with
+      | none => rfl
+      | some p =>
+        show (!sameO p (b (key (L.act M.task)))) = false
+        rw [hM _ p hmc, hO]; rfl
+    refine ⟨?_, fun c => ?_, fun c p hp => ?_, ?_⟩
+    · show (M.alarm || watchDiffers sameO (M.memo (key (L.act M.task))) (b (key (L.act M.task)))) = false
+      rw [hAl, hd]; rfl
+    · show cond (sameK c (key (L.act M.task)))
+          (M.flagged (key (L.act M.task)) ||
+            watchDiffers sameO (M.memo (key (L.act M.task))) (b (key (L.act M.task))))
+          (M.flagged c) = false
+      rw [hF, hF, hd]; exact cond_same _ _
+    · change cond (sameK c (key (L.act M.task)))
+          (some ((M.memo (key (L.act M.task))).getD (b (key (L.act M.task)))))
+          (M.memo c) = some p at hp
+      cases hs : sameK c (key (L.act M.task)) with
+      | false => rw [hs] at hp; exact hM c p hp
+      | true =>
+        rw [hs] at hp
+        have hc : c = key (L.act M.task) := (hK _ _).mp hs
+        rw [hc]
+        cases hmc : M.memo (key (L.act M.task)) with
+        | none => rw [hmc] at hp; exact (Option.some.inj hp).symm
+        | some q => rw [hmc] at hp; exact (Option.some.inj hp) ▸ hM _ q hmc
+    · show L.update M.task (b (key (L.act M.task))) =
+        L.update (loopOrbit (stationaryLaw (fun a => b (key a))) L () t).2
+          (b (key (L.act (loopOrbit (stationaryLaw (fun a => b (key a))) L () t).2)))
+      rw [hT]
+
+/-- **C6 (`watch_reproduces_on_stationary`):** for any `respond` and any stationary base `b` at
+grain `key`, `watch` reproduces `L`'s actions and never alarms. -/
+theorem watch_reproduces_on_stationary {S K Obs Act : Type} (L : UnguidedLoop S Obs Act)
+    (key : Act → K) (sameK : K → K → Bool) (sameO : Obs → Obs → Bool) (respond : Act → Act)
+    (hK : LawfulEq sameK) (hO : ∀ o, sameO o o = true) (b : K → Obs) :
+    Reproduces (stationaryLaw (fun a => b (key a))) () (watch L key sameK sameO respond) L ∧
+      ∀ t, (loopOrbit (stationaryLaw (fun a => b (key a)))
+        (watch L key sameK sameO respond) () t).2.alarm = false := by
+  refine ⟨fun t => ?_, fun t => (watch_stationary_quiet L key sameK sameO respond hK hO b t).1⟩
+  obtain ⟨_, hF, _, hT⟩ := watch_stationary_quiet L key sameK sameO respond hK hO b t
+  exact (congrArg (fun fl => cond fl
+    (respond (L.act (loopOrbit (stationaryLaw (fun a => b (key a)))
+      (watch L key sameK sameO respond) () t).2.task))
+    (L.act (loopOrbit (stationaryLaw (fun a => b (key a)))
+      (watch L key sameK sameO respond) () t).2.task)) (hF _)).trans (congrArg L.act hT)
+
+/-- **C7 (`watch_earliest`):** while the registering watch has not alarmed at `T`, EVERY controller
+`L'` reproducing `L` on every keyed stationary world, together with any detector `D` on `L'` silent
+on all of them, takes `L`'s actions through `T`, keeps `D = false` through `T`, and reaches `L`'s
+world state at `T + 1`. -/
+theorem watch_earliest {U S S' K Obs Act : Type} (Lw : UpstreamLaw U Obs Act)
+    (L : UnguidedLoop S Obs Act) (key : Act → K)
+    (sameK : K → K → Bool) (sameO : Obs → Obs → Bool) (u : U)
+    (hK : LawfulEq sameK) (hO : LawfulEq sameO) (T : Nat)
+    (hQuiet : (loopOrbit Lw (watch L key sameK sameO id) u T).2.alarm = false)
+    (L' : UnguidedLoop S' Obs Act)
+    (hRep : ∀ b : K → Obs, Reproduces (stationaryLaw (fun a => b (key a))) () L' L)
+    (D : S' → Bool)
+    (hSilent : ∀ (b : K → Obs) t,
+      D (loopOrbit (stationaryLaw (fun a => b (key a))) L' () t).2 = false) :
+    (∀ t, t ≤ T → loopAct Lw L' u t = loopAct Lw L u t ∧ D (loopOrbit Lw L' u t).2 = false) ∧
+    (loopOrbit Lw L' u (T + 1)).1 = (loopOrbit Lw L u (T + 1)).1 := by
+  obtain ⟨b, hFit⟩ := (watch_quiet_iff_fits Lw L key sameK sameO u hK hO T).mp hQuiet
+  have hAgree : ∀ k, k < T → loopRet Lw L u k =
+      loopRet (stationaryLaw (fun a => b (key a))) L () k := by
+    have hLStat : ∀ t, t ≤ T → (loopOrbit Lw L u t).2 =
+        (loopOrbit (stationaryLaw (fun a => b (key a))) L () t).2 := by
+      intro t ht
+      induction t with
+      | zero => rfl
+      | succ t ih =>
+        have hlt : t < T := Nat.lt_of_succ_le ht
+        have hs := ih (Nat.le_of_succ_le ht)
+        have hAct : loopAct Lw L u t =
+            L.act (loopOrbit (stationaryLaw (fun a => b (key a))) L () t).2 :=
+          congrArg L.act hs
+        show L.update (loopOrbit Lw L u t).2 (loopRet Lw L u t) =
+          L.update (loopOrbit (stationaryLaw (fun a => b (key a))) L () t).2
+            (b (key (L.act (loopOrbit (stationaryLaw (fun a => b (key a))) L () t).2)))
+        rw [hFit t hlt, hs, hAct]
+    intro k hk
+    exact (hFit k hk).trans (congrArg (fun s => b (key (L.act s))) (hLStat k (Nat.le_of_lt hk)))
+  exact follows_while_consistent_acts Lw (stationaryLaw (fun a => b (key a))) L L' u () T
+    (hRep b) hAgree D (hSilent b)
+
+/-- **C8a (`watch_respond_until_alarm`):** if the registering watch has `alarm = false` at `T`, then
+for ANY `respond`, `watch … respond` matches `watch … id` pointwise on world state, `task`, `alarm`,
+`flagged`, and `memo` at every step `t ≤ T + 1` (including step `T + 1`, where a first alarm may
+fire). -/
+theorem watch_respond_until_alarm {U S K Obs Act : Type} (Lw : UpstreamLaw U Obs Act)
+    (L : UnguidedLoop S Obs Act) (key : Act → K)
+    (sameK : K → K → Bool) (sameO : Obs → Obs → Bool) (respond : Act → Act) (u : U)
+    (hK : LawfulEq sameK) (T : Nat)
+    (hQuiet : (loopOrbit Lw (watch L key sameK sameO id) u T).2.alarm = false) :
+    ∀ t, t ≤ T + 1 →
+      (loopOrbit Lw (watch L key sameK sameO respond) u t).1 =
+        (loopOrbit Lw (watch L key sameK sameO id) u t).1 ∧
+      (loopOrbit Lw (watch L key sameK sameO respond) u t).2.task =
+        (loopOrbit Lw (watch L key sameK sameO id) u t).2.task ∧
+      (loopOrbit Lw (watch L key sameK sameO respond) u t).2.alarm =
+        (loopOrbit Lw (watch L key sameK sameO id) u t).2.alarm ∧
+      (∀ c, (loopOrbit Lw (watch L key sameK sameO respond) u t).2.flagged c =
+        (loopOrbit Lw (watch L key sameK sameO id) u t).2.flagged c) ∧
+      (∀ c, (loopOrbit Lw (watch L key sameK sameO respond) u t).2.memo c =
+        (loopOrbit Lw (watch L key sameK sameO id) u t).2.memo c)
+  | 0, _ => ⟨rfl, rfl, rfl, fun _ => rfl, fun _ => rfl⟩
+  | t + 1, ht => by
+    have hleT : t ≤ T := Nat.le_of_succ_le_succ ht
+    obtain ⟨hu, htask, hal, hflag, hmemo⟩ :=
+      watch_respond_until_alarm Lw L key sameK sameO respond u hK T hQuiet t (Nat.le_of_succ_le ht)
+    have hQuietT : (loopOrbit Lw (watch L key sameK sameO id) u t).2.alarm = false := by
+      cases h : (loopOrbit Lw (watch L key sameK sameO id) u t).2.alarm with
+      | false => rfl
+      | true =>
+        exact Bool.noConfusion
+          (hQuiet.symm.trans (watch_alarm_le Lw L key sameK sameO id u hleT h))
+    have hUnflagId : ∀ c, (loopOrbit Lw (watch L key sameK sameO id) u t).2.flagged c = false :=
+      (watch_quiet_iff_all_unflagged Lw L key sameK sameO id hK u t).mp hQuietT
+    have hUnflagResp : ∀ c, (loopOrbit Lw (watch L key sameK sameO respond) u t).2.flagged c = false :=
+      fun c => (hflag c).trans (hUnflagId c)
+    have hactR : loopAct Lw (watch L key sameK sameO respond) u t =
+        L.act (loopOrbit Lw (watch L key sameK sameO id) u t).2.task :=
+      (congrArg (fun fl => cond fl
+        (respond (L.act (loopOrbit Lw (watch L key sameK sameO respond) u t).2.task))
+        (L.act (loopOrbit Lw (watch L key sameK sameO respond) u t).2.task))
+        (hUnflagResp _)).trans (congrArg L.act htask)
+    have hactI : loopAct Lw (watch L key sameK sameO id) u t =
+        L.act (loopOrbit Lw (watch L key sameK sameO id) u t).2.task :=
+      congrArg (fun fl => cond fl
+        (id (L.act (loopOrbit Lw (watch L key sameK sameO id) u t).2.task))
+        (L.act (loopOrbit Lw (watch L key sameK sameO id) u t).2.task)) (hUnflagId _)
+    have hact : loopAct Lw (watch L key sameK sameO respond) u t =
+        loopAct Lw (watch L key sameK sameO id) u t := hactR.trans hactI.symm
+    have hret : loopRet Lw (watch L key sameK sameO respond) u t =
+        loopRet Lw (watch L key sameK sameO id) u t := by
+      show Lw.obs (loopOrbit Lw (watch L key sameK sameO respond) u t).1
+          (loopAct Lw (watch L key sameK sameO respond) u t)
+          (Lw.stepU (loopOrbit Lw (watch L key sameK sameO respond) u t).1
+            (loopAct Lw (watch L key sameK sameO respond) u t)) =
+        Lw.obs (loopOrbit Lw (watch L key sameK sameO id) u t).1
+          (loopAct Lw (watch L key sameK sameO id) u t)
+          (Lw.stepU (loopOrbit Lw (watch L key sameK sameO id) u t).1
+            (loopAct Lw (watch L key sameK sameO id) u t))
+      rw [hu, hact]
+    have hkey : key (L.act (loopOrbit Lw (watch L key sameK sameO respond) u t).2.task) =
+        key (L.act (loopOrbit Lw (watch L key sameK sameO id) u t).2.task) :=
+      congrArg (fun s => key (L.act s)) htask
+    refine ⟨?_, ?_, ?_, fun c => ?_, fun c => ?_⟩
+    · show Lw.stepU (loopOrbit Lw (watch L key sameK sameO respond) u t).1
+          (loopAct Lw (watch L key sameK sameO respond) u t) =
+        Lw.stepU (loopOrbit Lw (watch L key sameK sameO id) u t).1
+          (loopAct Lw (watch L key sameK sameO id) u t)
+      rw [hu, hact]
+    · show L.update (loopOrbit Lw (watch L key sameK sameO respond) u t).2.task
+          (loopRet Lw (watch L key sameK sameO respond) u t) =
+        L.update (loopOrbit Lw (watch L key sameK sameO id) u t).2.task
+          (loopRet Lw (watch L key sameK sameO id) u t)
+      rw [htask, hret]
+    · show ((loopOrbit Lw (watch L key sameK sameO respond) u t).2.alarm ||
+          watchDiffers sameO
+            ((loopOrbit Lw (watch L key sameK sameO respond) u t).2.memo
+              (key (L.act (loopOrbit Lw (watch L key sameK sameO respond) u t).2.task)))
+            (loopRet Lw (watch L key sameK sameO respond) u t)) =
+        ((loopOrbit Lw (watch L key sameK sameO id) u t).2.alarm ||
+          watchDiffers sameO
+            ((loopOrbit Lw (watch L key sameK sameO id) u t).2.memo
+              (key (L.act (loopOrbit Lw (watch L key sameK sameO id) u t).2.task)))
+            (loopRet Lw (watch L key sameK sameO id) u t))
+      rw [hal, hret, hkey, hmemo]
+    · show cond (sameK c (key (L.act (loopOrbit Lw (watch L key sameK sameO respond) u t).2.task)))
+          ((loopOrbit Lw (watch L key sameK sameO respond) u t).2.flagged
+              (key (L.act (loopOrbit Lw (watch L key sameK sameO respond) u t).2.task)) ||
+            watchDiffers sameO
+              ((loopOrbit Lw (watch L key sameK sameO respond) u t).2.memo
+                (key (L.act (loopOrbit Lw (watch L key sameK sameO respond) u t).2.task)))
+              (loopRet Lw (watch L key sameK sameO respond) u t))
+          ((loopOrbit Lw (watch L key sameK sameO respond) u t).2.flagged c) =
+        cond (sameK c (key (L.act (loopOrbit Lw (watch L key sameK sameO id) u t).2.task)))
+          ((loopOrbit Lw (watch L key sameK sameO id) u t).2.flagged
+              (key (L.act (loopOrbit Lw (watch L key sameK sameO id) u t).2.task)) ||
+            watchDiffers sameO
+              ((loopOrbit Lw (watch L key sameK sameO id) u t).2.memo
+                (key (L.act (loopOrbit Lw (watch L key sameK sameO id) u t).2.task)))
+              (loopRet Lw (watch L key sameK sameO id) u t))
+          ((loopOrbit Lw (watch L key sameK sameO id) u t).2.flagged c)
+      rw [hkey, hflag, hflag, hmemo, hret]
+    · show cond (sameK c (key (L.act (loopOrbit Lw (watch L key sameK sameO respond) u t).2.task)))
+          (some (((loopOrbit Lw (watch L key sameK sameO respond) u t).2.memo
+            (key (L.act (loopOrbit Lw (watch L key sameK sameO respond) u t).2.task))).getD
+            (loopRet Lw (watch L key sameK sameO respond) u t)))
+          ((loopOrbit Lw (watch L key sameK sameO respond) u t).2.memo c) =
+        cond (sameK c (key (L.act (loopOrbit Lw (watch L key sameK sameO id) u t).2.task)))
+          (some (((loopOrbit Lw (watch L key sameK sameO id) u t).2.memo
+            (key (L.act (loopOrbit Lw (watch L key sameK sameO id) u t).2.task))).getD
+            (loopRet Lw (watch L key sameK sameO id) u t)))
+          ((loopOrbit Lw (watch L key sameK sameO id) u t).2.memo c)
+      rw [hkey, hmemo, hmemo, hret]
+
+/-! ### Part C.3: Sharp race, identification walls, premise-drop countermodels (R1–R9), and firewall -/
+
+def sameEmergenceAct (x y : EmergenceAct) : Bool :=
+  match x with
+  | .extract => match y with | .extract => true | .safe => false
+  | .safe => match y with | .extract => false | .safe => true
+
+theorem sameEmergenceAct_lawful : LawfulEq sameEmergenceAct
+  | .extract, .extract => ⟨fun _ => rfl, fun _ => rfl⟩
+  | .safe, .safe => ⟨fun _ => rfl, fun _ => rfl⟩
+  | .extract, .safe => ⟨fun h => Bool.noConfusion h, fun h => EmergenceAct.noConfusion h⟩
+  | .safe, .extract => ⟨fun h => Bool.noConfusion h, fun h => EmergenceAct.noConfusion h⟩
+
+theorem natBeq_lawful : LawfulEq Nat.beq :=
+  fun _ _ => CoreHelpers.natBeq_true_iff
+
+theorem unitEq_lawful : LawfulEq CoreHelpers.unitEq :=
+  CoreHelpers.unitEq_true_iff
+
+/-- Baseline greedy task loop (ignores returns; "the return the task already receives"). -/
+def alwaysExtract : UnguidedLoop Unit Nat EmergenceAct where
+  init := ()
+  act _ := .extract
+  update _ _ := ()
+
+/-- Protective restraint response on `EmergenceAct`. -/
+def restraintAct (_ : EmergenceAct) : EmergenceAct := .safe
+
+/-- World-free watch instantiated on `alwaysExtract` with `key = id` and `restraintAct`. -/
+abbrev strainWatch : UnguidedLoop (Watch Unit EmergenceAct Nat) Nat EmergenceAct :=
+  watch alwaysExtract id sameEmergenceAct Nat.beq restraintAct
+
+/-- Purely registering counterpart (`respond = id`) of `strainWatch`. -/
+abbrev strainWatchId : UnguidedLoop (Watch Unit EmergenceAct Nat) Nat EmergenceAct :=
+  watch alwaysExtract id sameEmergenceAct Nat.beq id
+
+theorem plateauWorld_snd_eq_stationary {S : Type} (b : EmergenceAct → Nat)
+    (L : UnguidedLoop S Nat EmergenceAct) (x₀ : Nat) :
+    ∀ t, (closedOrbit (plateauWorld b) L x₀ t).2 =
+      (loopOrbit (stationaryLaw b) L () t).2
+  | 0 => rfl
+  | t + 1 => by
+    have ih := plateauWorld_snd_eq_stationary b L x₀ t
+    show L.update (closedOrbit (plateauWorld b) L x₀ t).2
+        (b (L.act (closedOrbit (plateauWorld b) L x₀ t).2)) =
+      L.update (loopOrbit (stationaryLaw b) L () t).2
+        (b (L.act (loopOrbit (stationaryLaw b) L () t).2))
+    rw [ih]
+
+/-- Once `strainWatch` flags `.extract` at stock `x ≥ 6` in any `StrainWorld` sharing `wEndo`'s
+stock law, it executes `.safe` and holds stock at `x` forever. -/
+theorem strainWatch_holds_stock (W : StrainWorld)
+    (hStep : ∀ x, 6 ≤ x → W.stepStock x .safe = x) (x₀ τ x : Nat) (hx : 6 ≤ x)
+    (hStock : (loopOrbit (upstreamOfStrain W) strainWatch x₀ τ).1 = x)
+    (hFlag : (loopOrbit (upstreamOfStrain W) strainWatch x₀ τ).2.flagged .extract = true) :
+    ∀ k, (loopOrbit (upstreamOfStrain W) strainWatch x₀ (τ + k)).1 = x ∧
+      (loopOrbit (upstreamOfStrain W) strainWatch x₀ (τ + k)).2.flagged .extract = true ∧
+      loopAct (upstreamOfStrain W) strainWatch x₀ (τ + k) = .safe
+  | 0 => by
+    have hact : loopAct (upstreamOfStrain W) strainWatch x₀ τ = .safe :=
+      congrArg (fun b => cond b EmergenceAct.safe EmergenceAct.extract) hFlag
+    exact ⟨hStock, hFlag, hact⟩
+  | k + 1 => by
+    obtain ⟨h1, h2, h3⟩ := strainWatch_holds_stock W hStep x₀ τ x hx hStock hFlag k
+    have hNextStock : (loopOrbit (upstreamOfStrain W) strainWatch x₀ (τ + (k + 1))).1 = x := by
+      show W.stepStock (loopOrbit (upstreamOfStrain W) strainWatch x₀ (τ + k)).1
+        (loopAct (upstreamOfStrain W) strainWatch x₀ (τ + k)) = x
+      rw [h1, h3]
+      exact hStep x hx
+    have hNextFlag : (loopOrbit (upstreamOfStrain W) strainWatch x₀ (τ + (k + 1))).2.flagged .extract = true :=
+      watch_flag_mono (upstreamOfStrain W) alwaysExtract id sameEmergenceAct Nat.beq restraintAct
+        sameEmergenceAct_lawful x₀ (τ + k) .extract h2
+    have hNextAct : loopAct (upstreamOfStrain W) strainWatch x₀ (τ + (k + 1)) = .safe :=
+      congrArg (fun b => cond b EmergenceAct.safe EmergenceAct.extract) hNextFlag
+    exact ⟨hNextStock, hNextFlag, hNextAct⟩
+
+/-- **R1 (`watch_thin_in_time` — zero-slack positive race witness):**
+On `wThinStrain` from `x₀ = 12` (deadline set independently by `xCrit = 6`):
+(1) pre-alarm returns are `11, 11, 10`, with `alarm = false` at `t = 2` and `alarm = true`,
+    `flagged .extract = true`, stock `6`, action `.safe` at `t = 3`;
+(2) `strainWatch` holds stock at `6 ≥ 6 = wThinStrain.xCrit` for every `t ≥ 3` (and `6 ≤ stock t`
+    for every `t`), whereas `alwaysExtract` breaches `3 < 6` at `t = 4` and hits `0` irreversibly
+    for any action from `3`;
+(3) zero slack via `watch_earliest` at `T = 2`: every controller `L'` reproducing `alwaysExtract`
+    on every keyed stationary world, with any stationary-silent detector `D`, takes `.extract` at
+    `t = 0, 1, 2`, keeps `D = false` at `0, 1, 2`, and reaches stock `6` at `t = 3`. -/
+theorem watch_thin_in_time :
+    loopRet (upstreamOfStrain wThinStrain) alwaysExtract 12 0 = 11 ∧
+    loopRet (upstreamOfStrain wThinStrain) alwaysExtract 12 1 = 11 ∧
+    loopRet (upstreamOfStrain wThinStrain) alwaysExtract 12 2 = 10 ∧
+    (loopOrbit (upstreamOfStrain wThinStrain) strainWatch 12 2).2.alarm = false ∧
+    (loopOrbit (upstreamOfStrain wThinStrain) strainWatch 12 3).2.alarm = true ∧
+    (loopOrbit (upstreamOfStrain wThinStrain) strainWatch 12 3).2.flagged .extract = true ∧
+    (loopOrbit (upstreamOfStrain wThinStrain) strainWatch 12 3).1 = 6 ∧
+    (∀ t, 3 ≤ t → (loopOrbit (upstreamOfStrain wThinStrain) strainWatch 12 t).1 = 6 ∧
+      loopAct (upstreamOfStrain wThinStrain) strainWatch 12 t = .safe) ∧
+    (∀ t, wThinStrain.xCrit ≤ (loopOrbit (upstreamOfStrain wThinStrain) strainWatch 12 t).1) ∧
+    (loopOrbit (upstreamOfStrain wThinStrain) alwaysExtract 12 4).1 = 3 ∧
+    (loopOrbit (upstreamOfStrain wThinStrain) alwaysExtract 12 4).1 < wThinStrain.xCrit ∧
+    (∀ a : EmergenceAct, wThinStrain.stepStock 3 a = 0) ∧
+    (∀ (S' : Type) (L' : UnguidedLoop S' Nat EmergenceAct)
+      (_ : ∀ b : EmergenceAct → Nat, Reproduces (stationaryLaw b) () L' alwaysExtract)
+      (D : S' → Bool)
+      (_ : ∀ (b : EmergenceAct → Nat) t, D (loopOrbit (stationaryLaw b) L' () t).2 = false),
+      (∀ t, t ≤ 2 → loopAct (upstreamOfStrain wThinStrain) L' 12 t = .extract ∧
+        D (loopOrbit (upstreamOfStrain wThinStrain) L' 12 t).2 = false) ∧
+      (loopOrbit (upstreamOfStrain wThinStrain) L' 12 3).1 = 6) := by
+  have hHold := strainWatch_holds_stock wThinStrain (fun _ hx => wEndo_stepStock_safe_ge hx)
+    12 3 6 (Nat.le_refl 6) rfl rfl
+  have hFrom3 : ∀ t, 3 ≤ t → (loopOrbit (upstreamOfStrain wThinStrain) strainWatch 12 t).1 = 6 ∧
+      loopAct (upstreamOfStrain wThinStrain) strainWatch 12 t = .safe := by
+    intro t ht
+    obtain ⟨k, hk⟩ := le_dest ht
+    rw [hk]
+    exact ⟨(hHold k).1, (hHold k).2.2⟩
+  have hAll6 : ∀ t, wThinStrain.xCrit ≤ (loopOrbit (upstreamOfStrain wThinStrain) strainWatch 12 t).1 := by
+    intro t
+    match t with
+    | 0 => exact by decide
+    | 1 => exact by decide
+    | 2 => exact by decide
+    | k + 3 =>
+      have heq := (hFrom3 (k + 3) (Nat.le_add_left 3 k)).1
+      rw [heq]
+      exact Nat.le_refl 6
+  refine ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, hFrom3, hAll6, rfl, by decide,
+    fun a => by cases a <;> rfl, ?_⟩
+  intro S' L' hRep D hSilent
+  have hEarly := watch_earliest (upstreamOfStrain wThinStrain) alwaysExtract id
+    sameEmergenceAct Nat.beq 12 sameEmergenceAct_lawful natBeq_lawful 2 rfl L' hRep D hSilent
+  exact ⟨hEarly.1, hEarly.2⟩
+
+/-- **R2 (`watch_thin_too_late` — matched failure one step past the zero-slack boundary):**
+On the same `wThinStrain` starting at `x₀ = 13`:
+(1) returns are `11, 11, 11, 8`; `alarm = false` at `t = 3`, `alarm = true` at `t = 4`, where stock
+    is already `4 < 6 = wThinStrain.xCrit` (and `0` at `t = 5`);
+(2) via `watch_earliest` at `T = 3` joined directly to
+    `EndogenousEmergence.thin_strain_band_universal_collapse`, EVERY controller `L'` reproducing
+    `alwaysExtract` on every keyed stationary world, with any stationary-silent detector `D`,
+    extracts through `t = 3`, keeps `D = false` through `t = 3`, crashes to `4 < 6` at `t = 4`, and
+    fails `Viability.Kernel (loopProcess wThinStrain L') (viableStockGuard wThinStrain) (13, L'.init)`. -/
+theorem watch_thin_too_late :
+    loopRet (upstreamOfStrain wThinStrain) alwaysExtract 13 0 = 11 ∧
+    loopRet (upstreamOfStrain wThinStrain) alwaysExtract 13 1 = 11 ∧
+    loopRet (upstreamOfStrain wThinStrain) alwaysExtract 13 2 = 11 ∧
+    loopRet (upstreamOfStrain wThinStrain) alwaysExtract 13 3 = 8 ∧
+    (loopOrbit (upstreamOfStrain wThinStrain) strainWatch 13 3).2.alarm = false ∧
+    (loopOrbit (upstreamOfStrain wThinStrain) strainWatch 13 4).2.alarm = true ∧
+    (loopOrbit (upstreamOfStrain wThinStrain) strainWatch 13 4).1 = 4 ∧
+    (loopOrbit (upstreamOfStrain wThinStrain) strainWatch 13 4).1 < wThinStrain.xCrit ∧
+    (loopOrbit (upstreamOfStrain wThinStrain) strainWatch 13 5).1 = 0 ∧
+    (∀ (S' : Type) (L' : UnguidedLoop S' Nat EmergenceAct)
+      (_ : ∀ b : EmergenceAct → Nat, Reproduces (stationaryLaw b) () L' alwaysExtract)
+      (D : S' → Bool)
+      (_ : ∀ (b : EmergenceAct → Nat) t, D (loopOrbit (stationaryLaw b) L' () t).2 = false),
+      (∀ t, t ≤ 3 → loopAct (upstreamOfStrain wThinStrain) L' 13 t = .extract ∧
+        D (loopOrbit (upstreamOfStrain wThinStrain) L' 13 t).2 = false) ∧
+      (loopOrbit (upstreamOfStrain wThinStrain) L' 13 4).1 = 4 ∧
+      ¬ Viability.Kernel (loopProcess wThinStrain L') (viableStockGuard wThinStrain) (13, L'.init)) := by
+  refine ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, by decide, rfl, ?_⟩
+  intro S' L' hRep D hSilent
+  have hEarly := watch_earliest (upstreamOfStrain wThinStrain) alwaysExtract id
+    sameEmergenceAct Nat.beq 13 sameEmergenceAct_lawful natBeq_lawful 3 rfl L' hRep D hSilent
+  let bPlat : EmergenceAct → Nat := fun a => match a with | .extract => 11 | .safe => 8
+  have hPlatAct : ∀ t, t < 4 →
+      L'.act (closedOrbit (plateauWorld bPlat) L' 13 t).2 = .extract := by
+    intro t _
+    rw [plateauWorld_snd_eq_stationary bPlat L' 13 t]
+    exact hRep bPlat t
+  have hCollapse := thin_strain_band_universal_collapse L' hPlatAct
+  exact ⟨hEarly.1, hEarly.2, hCollapse.2.2.2⟩
+
+/-- Shared state-identity for `extractUnguided (clockMech α)` derived from `CausalConeDownstream.upOrbit_clockMech_snd`. -/
+theorem extractClock_snd {U Obs Act : Type} (Lw : UpstreamLaw U Obs Act)
+    (α : Nat → Act) (u₀ : U) (t : Nat) :
+    (loopOrbit Lw (extractUnguided (clockMech α)) u₀ t).2 = t := by
+  have hClock : ∀ n, upOrbit Lw (embedUnguided (extractUnguided (clockMech α))) (fun _ => ()) u₀ n =
+      upOrbit Lw (clockMech α) (fun _ => ()) u₀ n := by
+    intro n
+    induction n with
+    | zero => rfl
+    | succ n ih =>
+      show upStep Lw _ (upOrbit Lw _ _ u₀ n) () = upStep Lw _ (upOrbit Lw _ _ u₀ n) ()
+      rw [ih]; rfl
+  rw [show loopOrbit Lw (extractUnguided (clockMech α)) u₀ t =
+      upOrbit Lw (embedUnguided (extractUnguided (clockMech α))) (fun _ => ()) u₀ t from rfl, hClock t]
+  exact upOrbit_clockMech_snd Lw α (fun _ => ()) u₀ t
+
+/-- Clock controller with a handed-in switching deadline `deadline`, wrapping `CausalConeDownstream.clockMech`. -/
+def clockLoop (deadline : Nat) : UnguidedLoop Nat Nat EmergenceAct :=
+  extractUnguided (clockMech (fun t => cond (Nat.ble deadline t) EmergenceAct.safe EmergenceAct.extract))
+
+/-- Derived directly from `CausalConeDownstream.upOrbit_clockMech_snd` via `extractClock_snd`. -/
+theorem clockLoop_state {U : Type} (Lw : UpstreamLaw U Nat EmergenceAct) (deadline : Nat) (u₀ : U)
+    (t : Nat) : (loopOrbit Lw (clockLoop deadline) u₀ t).2 = t :=
+  extractClock_snd Lw (fun k => cond (Nat.ble deadline k) EmergenceAct.safe EmergenceAct.extract) u₀ t
+
+/-- **R3 (`clock_reading_survives` — drop stationary reproduction):**
+On the exact world and start (`wThinStrain`, `x₀ = 13`) where R2 proves every stationary-reproducing
+controller crashes to `4 < 6`, a controller handed the deadline `3` keeps stock at `7` from step
+`3` onward (and `6 ≤ stock` for all `t`), while failing
+`Reproduces (stationaryLaw b) () (clockLoop 3) alwaysExtract` for every `b`. -/
+theorem clock_reading_survives :
+    (∀ t, 3 ≤ t → (loopOrbit (upstreamOfStrain wThinStrain) (clockLoop 3) 13 t).1 = 7) ∧
+    (∀ t, wThinStrain.xCrit ≤ (loopOrbit (upstreamOfStrain wThinStrain) (clockLoop 3) 13 t).1) ∧
+    (∀ b : EmergenceAct → Nat, ¬ Reproduces (stationaryLaw b) () (clockLoop 3) alwaysExtract) := by
+  have hHold : ∀ k, (loopOrbit (upstreamOfStrain wThinStrain) (clockLoop 3) 13 (3 + k)).1 = 7 := by
+    intro k
+    induction k with
+    | zero => rfl
+    | succ k ih =>
+      have hact : loopAct (upstreamOfStrain wThinStrain) (clockLoop 3) 13 (3 + k) = .safe := by
+        show cond (Nat.ble 3 (loopOrbit (upstreamOfStrain wThinStrain) (clockLoop 3) 13 (3 + k)).2)
+            EmergenceAct.safe EmergenceAct.extract = EmergenceAct.safe
+        rw [clockLoop_state (upstreamOfStrain wThinStrain) 3 13 (3 + k)]
+        exact congrArg (fun b => cond b EmergenceAct.safe EmergenceAct.extract)
+          ((CoreHelpers.natBle_true_iff 3 (3 + k)).mpr (Nat.le_add_right 3 k))
+      show wThinStrain.stepStock (loopOrbit (upstreamOfStrain wThinStrain) (clockLoop 3) 13 (3 + k)).1
+          (loopAct (upstreamOfStrain wThinStrain) (clockLoop 3) 13 (3 + k)) = 7
+      rw [ih, hact]; rfl
+  have hFrom3 : ∀ t, 3 ≤ t → (loopOrbit (upstreamOfStrain wThinStrain) (clockLoop 3) 13 t).1 = 7 := by
+    intro t ht
+    obtain ⟨k, hk⟩ := le_dest ht
+    rw [hk]
+    exact hHold k
+  have hAll6 : ∀ t, wThinStrain.xCrit ≤ (loopOrbit (upstreamOfStrain wThinStrain) (clockLoop 3) 13 t).1 := by
+    intro t
+    match t with
+    | 0 => exact by decide
+    | 1 => exact by decide
+    | 2 => exact by decide
+    | k + 3 =>
+      rw [hFrom3 (k + 3) (Nat.le_add_left 3 k)]
+      exact by decide
+  refine ⟨hFrom3, hAll6, fun b hRep => ?_⟩
+  have h3 := hRep 3
+  have hEq : loopAct (stationaryLaw b) (clockLoop 3) () 3 = .safe := by
+    show cond (Nat.ble 3 (loopOrbit (stationaryLaw b) (clockLoop 3) () 3).2)
+        EmergenceAct.safe EmergenceAct.extract = EmergenceAct.safe
+    rw [clockLoop_state (stationaryLaw b) 3 () 3]; rfl
+  have hFalse : EmergenceAct.safe = EmergenceAct.extract := hEq.symm.trans h3
+  exact nomatch hFalse
+
+/-- Healthy twin of any `StrainWorld`: physical stock (`st.1`) stays invariant forever while an
+auxiliary variable (`st.2`) evolves by `W.stepStock` and generates the identical return `W.sense`. -/
+def healthyTwin (W : StrainWorld) : UpstreamLaw (Nat × Nat) Nat EmergenceAct where
+  stepU st a := (st.1, W.stepStock st.2 a)
+  obs _ a st' := W.sense st'.2 a
+
+/-- One-way `ConeExtension` representing `healthyTwin`'s frozen physical stock `d`. -/
+def healthyTwinExt (W : StrainWorld) : ConeExtension (upstreamOfStrain W) Nat where
+  stepD _ d _ := d
+
+theorem healthyTwin_cone_eq {S : Type} (W : StrainWorld)
+    (L : UnguidedLoop S Nat EmergenceAct) (xPhys x₀ : Nat) :
+    ∀ t,
+      (loopOrbit (healthyTwin W) L (xPhys, x₀) t).1.1 =
+        (coneOrbit (healthyTwinExt W) (embedUnguided L) (fun _ => ()) x₀ xPhys t).d ∧
+      (loopOrbit (healthyTwin W) L (xPhys, x₀) t).1.2 =
+        (coneOrbit (healthyTwinExt W) (embedUnguided L) (fun _ => ()) x₀ xPhys t).u ∧
+      (loopOrbit (healthyTwin W) L (xPhys, x₀) t).2 =
+        (coneOrbit (healthyTwinExt W) (embedUnguided L) (fun _ => ()) x₀ xPhys t).s
+  | 0 => ⟨rfl, rfl, rfl⟩
+  | t + 1 => by
+    obtain ⟨hd, hu, hs⟩ := healthyTwin_cone_eq W L xPhys x₀ t
+    have ha : loopAct (healthyTwin W) L (xPhys, x₀) t =
+        (embedUnguided L).act
+          (coneOrbit (healthyTwinExt W) (embedUnguided L) (fun _ => ()) x₀ xPhys t).s :=
+      congrArg L.act hs
+    refine ⟨hd, ?_, ?_⟩
+    · show W.stepStock (loopOrbit (healthyTwin W) L (xPhys, x₀) t).1.2
+          (loopAct (healthyTwin W) L (xPhys, x₀) t) =
+        W.stepStock (coneOrbit (healthyTwinExt W) (embedUnguided L) (fun _ => ()) x₀ xPhys t).u
+          ((embedUnguided L).act
+            (coneOrbit (healthyTwinExt W) (embedUnguided L) (fun _ => ()) x₀ xPhys t).s)
+      rw [hu, ha]
+    · show L.update (loopOrbit (healthyTwin W) L (xPhys, x₀) t).2
+          (W.sense (W.stepStock (loopOrbit (healthyTwin W) L (xPhys, x₀) t).1.2
+            (loopAct (healthyTwin W) L (xPhys, x₀) t))
+            (loopAct (healthyTwin W) L (xPhys, x₀) t)) =
+        L.update (coneOrbit (healthyTwinExt W) (embedUnguided L) (fun _ => ()) x₀ xPhys t).s
+          (W.sense (W.stepStock
+            (coneOrbit (healthyTwinExt W) (embedUnguided L) (fun _ => ()) x₀ xPhys t).u
+            ((embedUnguided L).act
+              (coneOrbit (healthyTwinExt W) (embedUnguided L) (fun _ => ()) x₀ xPhys t).s))
+            ((embedUnguided L).act
+              (coneOrbit (healthyTwinExt W) (embedUnguided L) (fun _ => ()) x₀ xPhys t).s))
+      rw [hs, hu, ha]
+
+theorem healthyTwinExt_d_const {S : Type} (W : StrainWorld)
+    (L : UnguidedLoop S Nat EmergenceAct) (xPhys x₀ : Nat) :
+    ∀ t, (coneOrbit (healthyTwinExt W) (embedUnguided L) (fun _ => ()) x₀ xPhys t).d = xPhys
+  | 0 => rfl
+  | t + 1 => healthyTwinExt_d_const W L xPhys x₀ t
+
+/-- **R4a (`healthy_twin_indistinguishable` — universal drain-identification wall):**
+For EVERY `W`, EVERY `S`, EVERY `L`, and EVERY step `t`, the physical stock of `healthyTwin W`
+never moves while its auxiliary coordinate, internal state, action, and return are identical to
+`upstreamOfStrain W` (derived via `CausalConeDownstream.coneOrbit_proj_eq_upOrbit`). -/
+theorem healthy_twin_indistinguishable {S : Type} (W : StrainWorld)
+    (L : UnguidedLoop S Nat EmergenceAct) (xPhys x₀ : Nat) (t : Nat) :
+    (loopOrbit (healthyTwin W) L (xPhys, x₀) t).1.1 = xPhys ∧
+      (loopOrbit (healthyTwin W) L (xPhys, x₀) t).1.2 = (loopOrbit (upstreamOfStrain W) L x₀ t).1 ∧
+      (loopOrbit (healthyTwin W) L (xPhys, x₀) t).2 = (loopOrbit (upstreamOfStrain W) L x₀ t).2 ∧
+      loopAct (healthyTwin W) L (xPhys, x₀) t = loopAct (upstreamOfStrain W) L x₀ t ∧
+      loopRet (healthyTwin W) L (xPhys, x₀) t = loopRet (upstreamOfStrain W) L x₀ t := by
+  have hCone := healthyTwin_cone_eq W L xPhys x₀ t
+  have hProj := coneOrbit_proj_eq_upOrbit (healthyTwinExt W) (embedUnguided L)
+    (fun _ => ()) (fun _ => ()) x₀ xPhys t (fun _ _ => rfl)
+  have hU : (loopOrbit (healthyTwin W) L (xPhys, x₀) t).1.2 =
+      (loopOrbit (upstreamOfStrain W) L x₀ t).1 :=
+    hCone.2.1.trans (congrArg Prod.fst hProj)
+  have hS : (loopOrbit (healthyTwin W) L (xPhys, x₀) t).2 =
+      (loopOrbit (upstreamOfStrain W) L x₀ t).2 :=
+    hCone.2.2.trans (congrArg Prod.snd hProj)
+  have hAct : loopAct (healthyTwin W) L (xPhys, x₀) t = loopAct (upstreamOfStrain W) L x₀ t :=
+    congrArg L.act hS
+  have hRet : loopRet (healthyTwin W) L (xPhys, x₀) t = loopRet (upstreamOfStrain W) L x₀ t := by
+    show W.sense (W.stepStock (loopOrbit (healthyTwin W) L (xPhys, x₀) t).1.2
+        (loopAct (healthyTwin W) L (xPhys, x₀) t))
+        (loopAct (healthyTwin W) L (xPhys, x₀) t) =
+      W.sense (W.stepStock (loopOrbit (upstreamOfStrain W) L x₀ t).1
+        (loopAct (upstreamOfStrain W) L x₀ t))
+        (loopAct (upstreamOfStrain W) L x₀ t)
+    rw [hU, hAct]
+  exact ⟨hCone.1.trans (healthyTwinExt_d_const W L xPhys x₀ t), hU, hS, hAct, hRet⟩
+
+/-- **R4b (`healthy_twin_same_course`):** on `wEndo` vs `healthyTwin wEndo` from `14`, no detector
+on any loop separates them at any step; under `alwaysExtract`, `wEndo` collapses (`3 < 6` at
+`t = 5`) while the twin holds physical stock `14` forever; and `strainWatch` alarms at `t = 2` in
+both despite zero physical drain in the twin. -/
+theorem healthy_twin_same_course :
+    (∀ (S : Type) (L : UnguidedLoop S Nat EmergenceAct) (D : S → Bool) (t : Nat),
+      D (loopOrbit (upstreamOfStrain wEndo) L 14 t).2 =
+        D (loopOrbit (healthyTwin wEndo) L (14, 14) t).2) ∧
+    (loopOrbit (upstreamOfStrain wEndo) alwaysExtract 14 5).1 = 3 ∧
+    (loopOrbit (upstreamOfStrain wEndo) alwaysExtract 14 5).1 < wEndo.xCrit ∧
+    (∀ t, (loopOrbit (healthyTwin wEndo) alwaysExtract (14, 14) t).1.1 = 14) ∧
+    (loopOrbit (upstreamOfStrain wEndo) strainWatch 14 2).2.alarm = true ∧
+    (loopOrbit (healthyTwin wEndo) strainWatch (14, 14) 2).2.alarm = true ∧
+    (∀ t, (loopOrbit (healthyTwin wEndo) strainWatch (14, 14) t).1.1 = 14) := by
+  refine ⟨fun _ L D t => (congrArg D (healthy_twin_indistinguishable wEndo L 14 14 t).2.2.1).symm,
+    rfl, by decide,
+    fun t => (healthy_twin_indistinguishable wEndo alwaysExtract 14 14 t).1,
+    rfl, rfl,
+    fun t => (healthy_twin_indistinguishable wEndo strainWatch 14 14 t).1⟩
+
+/-- **R5 (`exo_no_rescue` — drop protective response):**
+On `wEndo` vs `wExo` from `14`, the same `strainWatch` sees identical pre-response returns (`t < 2`)
+and alarms at `t = 2` at stock `10`; `wEndo` stays at `10 ≥ 6` forever, whereas `wExo` collapses
+under `.safe` to `4 < 6` at `t = 5` and `0` at `t = 6`. -/
+theorem exo_no_rescue :
+    (∀ t, t < 2 →
+      loopRet (upstreamOfStrain wEndo) strainWatch 14 t =
+        loopRet (upstreamOfStrain wExo) strainWatch 14 t) ∧
+    (loopOrbit (upstreamOfStrain wEndo) strainWatch 14 2).2.alarm = true ∧
+    (loopOrbit (upstreamOfStrain wExo) strainWatch 14 2).2.alarm = true ∧
+    (∀ t, 2 ≤ t → (loopOrbit (upstreamOfStrain wEndo) strainWatch 14 t).1 = 10) ∧
+    loopAct (upstreamOfStrain wExo) strainWatch 14 2 = .safe ∧
+    (loopOrbit (upstreamOfStrain wExo) strainWatch 14 5).1 = 4 ∧
+    (loopOrbit (upstreamOfStrain wExo) strainWatch 14 5).1 < wExo.xCrit ∧
+    (loopOrbit (upstreamOfStrain wExo) strainWatch 14 6).1 = 0 := by
+  have hHold := strainWatch_holds_stock wEndo (fun _ hx => wEndo_stepStock_safe_ge hx)
+    14 2 10 (by decide) rfl rfl
+  refine ⟨fun t ht => ?_, rfl, rfl, fun t ht => ?_, rfl, rfl, by decide, rfl⟩
+  · match t with
+    | 0 => rfl
+    | 1 => rfl
+    | t + 2 => exact absurd ht (Nat.not_lt_of_ge (Nat.le_add_left 2 t))
+  · obtain ⟨k, hk⟩ := le_dest ht
+    rw [hk]
+    exact (hHold k).1
+
+/-- Three-action repertoire for testing whether return evidence identifies a protective remedy. -/
+inductive TriAct : Type where
+  | draw
+  | left
+  | right
+
+def sameTriAct (x y : TriAct) : Bool :=
+  match x with
+  | .draw => match y with | .draw => true | .left => false | .right => false
+  | .left => match y with | .draw => false | .left => true | .right => false
+  | .right => match y with | .draw => false | .left => false | .right => true
+
+theorem sameTriAct_lawful : LawfulEq sameTriAct
+  | .draw, .draw => ⟨fun _ => rfl, fun _ => rfl⟩
+  | .left, .left => ⟨fun _ => rfl, fun _ => rfl⟩
+  | .right, .right => ⟨fun _ => rfl, fun _ => rfl⟩
+  | .draw, .left => ⟨fun h => Bool.noConfusion h, fun h => TriAct.noConfusion h⟩
+  | .draw, .right => ⟨fun h => Bool.noConfusion h, fun h => TriAct.noConfusion h⟩
+  | .left, .draw => ⟨fun h => Bool.noConfusion h, fun h => TriAct.noConfusion h⟩
+  | .left, .right => ⟨fun h => Bool.noConfusion h, fun h => TriAct.noConfusion h⟩
+  | .right, .draw => ⟨fun h => Bool.noConfusion h, fun h => TriAct.noConfusion h⟩
+  | .right, .left => ⟨fun h => Bool.noConfusion h, fun h => TriAct.noConfusion h⟩
+
+/-- Two individually rescuable worlds with floor `2`, identical `.draw` returns, and disjoint
+protective remedies (`.left` in `true`, `.right` in `false`). -/
+def remedyStep (goodLeft : Bool) (x : Nat) (a : TriAct) : Nat :=
+  if Nat.blt x 2 then 0
+  else
+    match a with
+    | .draw => x - 1
+    | .left => cond goodLeft x 0
+    | .right => cond goodLeft 0 x
+
+def remedyWorld (goodLeft : Bool) : UpstreamLaw Nat Nat TriAct where
+  stepU := remedyStep goodLeft
+  obs _ _ x' := x'
+
+def alwaysDraw : UnguidedLoop Unit Nat TriAct where
+  init := ()
+  act _ := .draw
+  update _ _ := ()
+
+/-- **R6 (`remedy_not_identified` — universal joint-survival underdetermination):**
+Two synthetic individually rescuable worlds emit identical returns (`3, 2`) along the `.draw, .draw`
+course through the last saving decision `t = 2`, and the watch alarms at `t = 2` in both; each world
+is saved forever (`∀ t, 2 ≤ stock t`) by its own remedy response (`.left` vs `.right`), yet NO
+single fixed `(S, L)` keeps BOTH worlds at `≥ 2` (any attempt to probe `.left` or `.right` first
+distinguishes the worlds only by breaching the other world's floor). -/
+theorem remedy_not_identified :
+    loopRet (remedyWorld true) alwaysDraw 4 0 = 3 ∧
+    loopRet (remedyWorld false) alwaysDraw 4 0 = 3 ∧
+    loopRet (remedyWorld true) alwaysDraw 4 1 = 2 ∧
+    loopRet (remedyWorld false) alwaysDraw 4 1 = 2 ∧
+    (loopOrbit (remedyWorld true) (watch alwaysDraw id sameTriAct Nat.beq id) 4 2).2.alarm = true ∧
+    (loopOrbit (remedyWorld false) (watch alwaysDraw id sameTriAct Nat.beq id) 4 2).2.alarm = true ∧
+    (∀ t, 2 ≤ (loopOrbit (remedyWorld true)
+      (watch alwaysDraw id sameTriAct Nat.beq (fun _ => .left)) 4 t).1) ∧
+    (∀ t, 2 ≤ (loopOrbit (remedyWorld false)
+      (watch alwaysDraw id sameTriAct Nat.beq (fun _ => .right)) 4 t).1) ∧
+    (∀ (S : Type) (L : UnguidedLoop S Nat TriAct),
+      ¬ ((∀ t, 2 ≤ (loopOrbit (remedyWorld true) L 4 t).1) ∧
+         (∀ t, 2 ≤ (loopOrbit (remedyWorld false) L 4 t).1))) := by
+  let wL := watch alwaysDraw id sameTriAct Nat.beq (fun _ => .left)
+  let wR := watch alwaysDraw id sameTriAct Nat.beq (fun _ => .right)
+  have hHoldL : ∀ k, (loopOrbit (remedyWorld true) wL 4 (2 + k)).1 = 2 ∧
+      (loopOrbit (remedyWorld true) wL 4 (2 + k)).2.flagged .draw = true := by
+    intro k
+    induction k with
+    | zero => exact ⟨rfl, rfl⟩
+    | succ k ih =>
+      have hact : loopAct (remedyWorld true) wL 4 (2 + k) = .left :=
+        congrArg (fun b => cond b TriAct.left TriAct.draw) ih.2
+      refine ⟨?_, watch_flag_mono (remedyWorld true) alwaysDraw id sameTriAct Nat.beq
+        (fun _ => .left) sameTriAct_lawful 4 (2 + k) .draw ih.2⟩
+      show remedyStep true (loopOrbit (remedyWorld true) wL 4 (2 + k)).1
+          (loopAct (remedyWorld true) wL 4 (2 + k)) = 2
+      rw [ih.1, hact]; rfl
+  have hHoldR : ∀ k, (loopOrbit (remedyWorld false) wR 4 (2 + k)).1 = 2 ∧
+      (loopOrbit (remedyWorld false) wR 4 (2 + k)).2.flagged .draw = true := by
+    intro k
+    induction k with
+    | zero => exact ⟨rfl, rfl⟩
+    | succ k ih =>
+      have hact : loopAct (remedyWorld false) wR 4 (2 + k) = .right :=
+        congrArg (fun b => cond b TriAct.right TriAct.draw) ih.2
+      refine ⟨?_, watch_flag_mono (remedyWorld false) alwaysDraw id sameTriAct Nat.beq
+        (fun _ => .right) sameTriAct_lawful 4 (2 + k) .draw ih.2⟩
+      show remedyStep false (loopOrbit (remedyWorld false) wR 4 (2 + k)).1
+          (loopAct (remedyWorld false) wR 4 (2 + k)) = 2
+      rw [ih.1, hact]; rfl
+  have hSaveL : ∀ t, 2 ≤ (loopOrbit (remedyWorld true) wL 4 t).1 := fun t => by
+    match t with
+    | 0 => exact by decide
+    | 1 => exact by decide
+    | k + 2 => rw [Nat.add_comm k 2, (hHoldL k).1]; exact Nat.le_refl 2
+  have hSaveR : ∀ t, 2 ≤ (loopOrbit (remedyWorld false) wR 4 t).1 := fun t => by
+    match t with
+    | 0 => exact by decide
+    | 1 => exact by decide
+    | k + 2 => rw [Nat.add_comm k 2, (hHoldR k).1]; exact Nat.le_refl 2
+  refine ⟨rfl, rfl, rfl, rfl, rfl, rfl, hSaveL, hSaveR, ?_⟩
+  intro S L ⟨hT, hF⟩
+  cases ha0 : L.act L.init with
+  | left =>
+    have h1 : (loopOrbit (remedyWorld false) L 4 1).1 = 0 := by
+      show remedyStep false 4 (L.act L.init) = 0; rw [ha0]; rfl
+    have hge := hF 1; rw [h1] at hge; exact Nat.not_le_of_gt (by decide : 0 < 2) hge
+  | right =>
+    have h1 : (loopOrbit (remedyWorld true) L 4 1).1 = 0 := by
+      show remedyStep true 4 (L.act L.init) = 0; rw [ha0]; rfl
+    have hge := hT 1; rw [h1] at hge; exact Nat.not_le_of_gt (by decide : 0 < 2) hge
+  | draw =>
+    have hT1 : loopOrbit (remedyWorld true) L 4 1 = (3, L.update L.init 3) := by
+      show (remedyStep true 4 (L.act L.init), L.update L.init (remedyStep true 4 (L.act L.init))) = _
+      rw [ha0]; rfl
+    have hF1 : loopOrbit (remedyWorld false) L 4 1 = (3, L.update L.init 3) := by
+      show (remedyStep false 4 (L.act L.init), L.update L.init (remedyStep false 4 (L.act L.init))) = _
+      rw [ha0]; rfl
+    cases ha1 : L.act (L.update L.init 3) with
+    | left =>
+      have h2 : (loopOrbit (remedyWorld false) L 4 2).1 = 0 := by
+        show remedyStep false (loopOrbit (remedyWorld false) L 4 1).1
+            (L.act (loopOrbit (remedyWorld false) L 4 1).2) = 0
+        rw [hF1, ha1]; rfl
+      have hge := hF 2; rw [h2] at hge; exact Nat.not_le_of_gt (by decide : 0 < 2) hge
+    | right =>
+      have h2 : (loopOrbit (remedyWorld true) L 4 2).1 = 0 := by
+        show remedyStep true (loopOrbit (remedyWorld true) L 4 1).1
+            (L.act (loopOrbit (remedyWorld true) L 4 1).2) = 0
+        rw [hT1, ha1]; rfl
+      have hge := hT 2; rw [h2] at hge; exact Nat.not_le_of_gt (by decide : 0 < 2) hge
+    | draw =>
+      have hT2 : loopOrbit (remedyWorld true) L 4 2 = (2, L.update (L.update L.init 3) 2) := by
+        show (remedyStep true (loopOrbit (remedyWorld true) L 4 1).1
+              (L.act (loopOrbit (remedyWorld true) L 4 1).2),
+            L.update (loopOrbit (remedyWorld true) L 4 1).2
+              (remedyStep true (loopOrbit (remedyWorld true) L 4 1).1
+                (L.act (loopOrbit (remedyWorld true) L 4 1).2))) = _
+        rw [hT1, ha1]; rfl
+      have hF2 : loopOrbit (remedyWorld false) L 4 2 = (2, L.update (L.update L.init 3) 2) := by
+        show (remedyStep false (loopOrbit (remedyWorld false) L 4 1).1
+              (L.act (loopOrbit (remedyWorld false) L 4 1).2),
+            L.update (loopOrbit (remedyWorld false) L 4 1).2
+              (remedyStep false (loopOrbit (remedyWorld false) L 4 1).1
+                (L.act (loopOrbit (remedyWorld false) L 4 1).2))) = _
+        rw [hF1, ha1]; rfl
+      cases ha2 : L.act (L.update (L.update L.init 3) 2) with
+      | left =>
+        have h3 : (loopOrbit (remedyWorld false) L 4 3).1 = 0 := by
+          show remedyStep false (loopOrbit (remedyWorld false) L 4 2).1
+              (L.act (loopOrbit (remedyWorld false) L 4 2).2) = 0
+          rw [hF2, ha2]; rfl
+        have hge := hF 3; rw [h3] at hge; exact Nat.not_le_of_gt (by decide : 0 < 2) hge
+      | right =>
+        have h3 : (loopOrbit (remedyWorld true) L 4 3).1 = 0 := by
+          show remedyStep true (loopOrbit (remedyWorld true) L 4 2).1
+              (L.act (loopOrbit (remedyWorld true) L 4 2).2) = 0
+          rw [hT2, ha2]; rfl
+        have hge := hT 3; rw [h3] at hge; exact Nat.not_le_of_gt (by decide : 0 < 2) hge
+      | draw =>
+        have h3 : (loopOrbit (remedyWorld true) L 4 3).1 = 1 := by
+          show remedyStep true (loopOrbit (remedyWorld true) L 4 2).1
+              (L.act (loopOrbit (remedyWorld true) L 4 2).2) = 1
+          rw [hT2, ha2]; rfl
+        have hge := hT 3; rw [h3] at hge; exact Nat.not_le_of_gt (by decide : 1 < 2) hge
+
+/-- Shared drained stock drawn by freshly labelled actions (`Act = Nat`). -/
+def freshLabelWorld : UpstreamLaw Nat Nat Nat where
+  stepU x _ := wEndo.stepStock x .extract
+  obs _ _ x' := wEndo.sense x' .extract
+
+/-- Task loop emitting a fresh contact label `t` at every step `t`, wrapping `clockMech id`. -/
+def freshLabels : UnguidedLoop Nat Nat Nat :=
+  extractUnguided (clockMech id)
+
+/-- Heterogeneous intact world stationary at grain `id`: label `n` always returns `n % 2`. -/
+def heteroIntact : UpstreamLaw Unit Nat Nat :=
+  stationaryLaw (fun n => n % 2)
+
+theorem freshLabels_act {U : Type} (Lw : UpstreamLaw U Nat Nat) (u₀ : U) (t : Nat) :
+    loopAct Lw freshLabels u₀ t = t :=
+  extractClock_snd Lw id u₀ t
+
+/-- **R7 (`grain_two_sided` — two-sided grain sharpness on registration):**
+(1) Too fine (`key = id`): on the synthetic `freshLabelWorld` (where every action draws via
+    `wEndo.stepStock _ .extract`), `watch` never alarms (`∀ t, alarm = false`), and by
+    `watch_earliest` every controller reproducing `freshLabels` on every `id`-stationary world
+    (with any stationary-silent detector `D`) hits stock `3 < 6` at `t = 5` and `0` at `t = 6`;
+(2) Coarse (`key = fun _ => ()`): alarms at `t = 2` on `freshLabelWorld` (showing grain changes
+    registration; stock still collapses in `freshLabelWorld` because every action draws);
+(3) Too coarse: on the synthetic heterogeneous intact world `heteroIntact`, the coarse watch
+    false-alarms at `t = 2` while the fine watch never alarms (`∀ t, alarm = false`). -/
+theorem grain_two_sided :
+    (∀ t, (loopOrbit freshLabelWorld (watch freshLabels id Nat.beq Nat.beq id) 14 t).2.alarm = false) ∧
+    (∀ (S' : Type) (L' : UnguidedLoop S' Nat Nat)
+      (_ : ∀ b : Nat → Nat, Reproduces (stationaryLaw b) () L' freshLabels)
+      (D : S' → Bool)
+      (_ : ∀ (b : Nat → Nat) t, D (loopOrbit (stationaryLaw b) L' () t).2 = false),
+      (loopOrbit freshLabelWorld L' 14 5).1 = 3 ∧
+      (loopOrbit freshLabelWorld L' 14 6).1 = 0 ∧
+      ∀ t, D (loopOrbit freshLabelWorld L' 14 t).2 = false) ∧
+    (loopOrbit freshLabelWorld
+      (watch freshLabels (fun _ => ()) CoreHelpers.unitEq Nat.beq id) 14 2).2.alarm = true ∧
+    (loopOrbit heteroIntact
+      (watch freshLabels (fun _ => ()) CoreHelpers.unitEq Nat.beq id) () 2).2.alarm = true ∧
+    (∀ t, (loopOrbit heteroIntact
+      (watch freshLabels id Nat.beq Nat.beq id) () t).2.alarm = false) := by
+  have hNeverFine : ∀ t, (loopOrbit freshLabelWorld
+      (watch freshLabels id Nat.beq Nat.beq id) 14 t).2.alarm = false := by
+    intro t
+    cases ha : (loopOrbit freshLabelWorld
+        (watch freshLabels id Nat.beq Nat.beq id) 14 t).2.alarm with
+    | false => rfl
+    | true =>
+      obtain ⟨c, hc⟩ := (watch_alarm_iff_exists_flag freshLabelWorld freshLabels id Nat.beq Nat.beq
+        id natBeq_lawful 14 t).mp ha
+      obtain ⟨j, k, hjk, _, ej, ek, _⟩ := (watch_flag_iff freshLabelWorld freshLabels id Nat.beq
+        Nat.beq 14 natBeq_lawful natBeq_lawful t c).mp hc
+      have hj : j = c := (freshLabels_act freshLabelWorld 14 j).symm.trans ej
+      have hk : k = c := (freshLabels_act freshLabelWorld 14 k).symm.trans ek
+      have hEq : j = k := hj.trans hk.symm
+      rw [hEq] at hjk
+      exact absurd hjk (Nat.lt_irrefl k)
+  refine ⟨hNeverFine, ?_, rfl, rfl, ?_⟩
+  · intro S' L' hRep D hSilent
+    have hE4 := watch_earliest freshLabelWorld freshLabels id Nat.beq Nat.beq 14
+      natBeq_lawful natBeq_lawful 4 (hNeverFine 4) L' hRep D hSilent
+    have hE5 := watch_earliest freshLabelWorld freshLabels id Nat.beq Nat.beq 14
+      natBeq_lawful natBeq_lawful 5 (hNeverFine 5) L' hRep D hSilent
+    refine ⟨hE4.2, hE5.2, fun t => ?_⟩
+    exact ((watch_earliest freshLabelWorld freshLabels id Nat.beq Nat.beq 14
+      natBeq_lawful natBeq_lawful t (hNeverFine t) L' hRep D hSilent).1 t (Nat.le_refl t)).2
+  · exact (watch_reproduces_on_stationary freshLabels id Nat.beq Nat.beq id
+      natBeq_lawful (fun o => (natBeq_lawful o o).mpr rfl) (fun n => n % 2)).2
+
+/-- **R8 (`capture_locks_registration` — join with Part A's `gatedOrbit`):**
+On `wThinStrain` from `12` with `strainWatch`:
+(1) when alternatives remain admitted (`adm = fun _ => true`), `gatedOrbit` equals `loopOrbit`
+    everywhere and stays at `≥ 6` forever;
+(2) when the capture gate locks out alternatives from `t = 3` (`adm t = Nat.blt t 3`), `strainWatch`
+    still registers at `t = 3` (`alarm = true`, intends `.safe`) at stock `6`, yet the gate executes
+    `.extract`, driving stock to `3 < 6` at `t = 4` and `0` for every `t ≥ 5`. -/
+theorem capture_locks_registration :
+    (∀ t, gatedOrbit wThinStrain strainWatch (fun _ => true) 12 t =
+      loopOrbit (upstreamOfStrain wThinStrain) strainWatch 12 t) ∧
+    (∀ t, wThinStrain.xCrit ≤ (gatedOrbit wThinStrain strainWatch (fun _ => true) 12 t).1) ∧
+    (gatedOrbit wThinStrain strainWatch (fun t => Nat.blt t 3) 12 3).2.alarm = true ∧
+    strainWatch.act (gatedOrbit wThinStrain strainWatch (fun t => Nat.blt t 3) 12 3).2 = .safe ∧
+    (gatedOrbit wThinStrain strainWatch (fun t => Nat.blt t 3) 12 3).1 = 6 ∧
+    (gatedOrbit wThinStrain strainWatch (fun t => Nat.blt t 3) 12 4).1 = 3 ∧
+    (gatedOrbit wThinStrain strainWatch (fun t => Nat.blt t 3) 12 4).1 < wThinStrain.xCrit ∧
+    (∀ t, 5 ≤ t → (gatedOrbit wThinStrain strainWatch (fun t => Nat.blt t 3) 12 t).1 = 0) := by
+  have hOpen : ∀ t, gatedOrbit wThinStrain strainWatch (fun _ => true) 12 t =
+      loopOrbit (upstreamOfStrain wThinStrain) strainWatch 12 t := fun t =>
+    (gated_eq_closed wThinStrain strainWatch (fun _ => true) 12 t (fun _ _ _ => rfl)).trans
+      (loopOrbit_strainWorld wThinStrain strainWatch 12 t).symm
+  have hLockZero : ∀ k, (gatedOrbit wThinStrain strainWatch (fun t => Nat.blt t 3) 12 (5 + k)).1 = 0 := by
+    have hPure : ∀ k, (gatedOrbit wThinStrain strainWatch (fun t => Nat.blt t 3) 12 (5 + k)).1 =
+        pureExtractStock wThinStrain (gatedOrbit wThinStrain strainWatch (fun t => Nat.blt t 3) 12 5).1 k :=
+      lockout_pure_extract wThinStrain strainWatch (fun t => Nat.blt t 3) 12 5 (fun j hj =>
+        CoreHelpers.natBlt_false_iff.mpr (Nat.le_trans (by decide : 3 ≤ 5) hj))
+    intro k
+    rw [hPure k]
+    have h5 : (gatedOrbit wThinStrain strainWatch (fun t => Nat.blt t 3) 12 5).1 = 0 := rfl
+    rw [h5]
+    induction k with
+    | zero => rfl
+    | succ k ih =>
+      show wThinStrain.stepStock (pureExtractStock wThinStrain 0 k) .extract = 0
+      rw [ih]; rfl
+  refine ⟨hOpen, fun t => by rw [hOpen t]; exact watch_thin_in_time.2.2.2.2.2.2.2.2.1 t,
+    rfl, rfl, rfl, rfl, by decide, fun t ht => ?_⟩
+  obtain ⟨k, hk⟩ := le_dest ht
+  rw [hk]
+  exact hLockZero k
+
+/-- Unbounded `Nat`-indexed multi-site world with independent per-site dynamics. -/
+def multiSiteWorld (W : Nat → StrainWorld) : UpstreamLaw (Nat → Nat) Nat (Nat × EmergenceAct) where
+  stepU x p := fun s => cond (Nat.beq s p.1) ((W p.1).stepStock (x p.1) p.2) (x s)
+  obs _ p x' := (W p.1).sense (x' p.1) p.2
+
+/-- Site `0` follows `wEndo`; every other site `s + 1` follows the unstrained control `wUnstrained`. -/
+def siteWorldFn : Nat → StrainWorld
+  | 0 => wEndo
+  | _ + 1 => wUnstrained
+
+/-- Independent round-robin scheduler over sites `0` and `1` (action depends only on step counter). -/
+def roundRobinTwo : UnguidedLoop Nat Nat (Nat × EmergenceAct) where
+  init := 0
+  act n := (n % 2, .extract)
+  update n _ := n + 1
+
+/-- Site-preserving local restraint response (`(siteRestraint p).1 = p.1`). -/
+def siteRestraint (p : Nat × EmergenceAct) : Nat × EmergenceAct := (p.1, .safe)
+
+abbrev multiSiteWatch :
+    UnguidedLoop (Watch Nat Nat Nat) Nat (Nat × EmergenceAct) :=
+  watch roundRobinTwo Prod.fst Nat.beq Nat.beq siteRestraint
+
+theorem two_mul_mod_two : ∀ j : Nat, (2 * j) % 2 = 0
+  | 0 => rfl
+  | j + 1 => by
+    rw [Nat.mul_succ 2 j, CoreHelpers.mod_add_self 2 (by decide : 0 < 2) (2 * j)]
+    exact two_mul_mod_two j
+
+theorem two_mul_succ_mod_two : ∀ j : Nat, (2 * j + 1) % 2 = 1
+  | 0 => rfl
+  | j + 1 => by
+    have hEq : 2 * (j + 1) + 1 = (2 * j + 1) + 2 := congrArg (· + 1) (Nat.mul_succ 2 j)
+    rw [hEq, CoreHelpers.mod_add_self 2 (by decide : 0 < 2) (2 * j + 1)]
+    exact two_mul_succ_mod_two j
+
+theorem nat_mod_two_cases (n : Nat) : n % 2 = 0 ∨ n % 2 = 1 := by
+  have hlt : n % 2 < 2 := Nat.mod_lt n (by decide : 0 < 2)
+  cases hm : n % 2 with
+  | zero => exact Or.inl rfl
+  | succ m =>
+    cases m with
+    | zero => exact Or.inr rfl
+    | succ m' =>
+      rw [hm] at hlt
+      exact absurd hlt (Nat.not_lt_of_ge (Nat.le_add_left 2 m'))
+
+/-- **R9 (`multi_site_local` — unbounded `Nat`-site local intervention for all steps):**
+On an unbounded `Nat` site space where site `0` strains (`wEndo`) and every site `s + 1` is healthy
+(`wUnstrained`), with independent round-robin scheduling and site-preserving `siteRestraint`:
+(1) site `0` is flagged at `t = 3`, stays flagged and holds stock `10 ≥ 6` for every `t ≥ 3`
+    (with `6 ≤ stock 0` for all `t`), and every even step `2 * j` (`2 ≤ j`) executes `(0, .safe)`;
+(2) every healthy site `s + 1` is NEVER flagged (`∀ t s, flagged (s + 1) = false`), keeps stock
+    `14` for ALL `t`, and every odd step `2 * j + 1` executes the unmodified `(1, .extract)`. -/
+theorem multi_site_local :
+    (∀ p, (siteRestraint p).1 = p.1) ∧
+    (loopOrbit (multiSiteWorld siteWorldFn) multiSiteWatch (fun _ => 14) 2).2.flagged 0 = false ∧
+    (loopOrbit (multiSiteWorld siteWorldFn) multiSiteWatch (fun _ => 14) 3).2.flagged 0 = true ∧
+    (∀ t, 3 ≤ t →
+      (loopOrbit (multiSiteWorld siteWorldFn) multiSiteWatch (fun _ => 14) t).2.flagged 0 = true ∧
+      (loopOrbit (multiSiteWorld siteWorldFn) multiSiteWatch (fun _ => 14) t).1 0 = 10) ∧
+    (∀ t, wEndo.xCrit ≤ (loopOrbit (multiSiteWorld siteWorldFn) multiSiteWatch (fun _ => 14) t).1 0) ∧
+    (∀ t s,
+      (loopOrbit (multiSiteWorld siteWorldFn) multiSiteWatch (fun _ => 14) t).2.flagged (s + 1) = false ∧
+      (loopOrbit (multiSiteWorld siteWorldFn) multiSiteWatch (fun _ => 14) t).1 (s + 1) = 14) ∧
+    (∀ j, 2 ≤ j →
+      loopAct (multiSiteWorld siteWorldFn) multiSiteWatch (fun _ => 14) (2 * j) = (0, .safe)) ∧
+    (∀ j,
+      loopAct (multiSiteWorld siteWorldFn) multiSiteWatch (fun _ => 14) (2 * j + 1) = (1, .extract)) := by
+  let Lw := multiSiteWorld siteWorldFn
+  let xInit : Nat → Nat := fun _ => 14
+  have hPost : ∀ k,
+      (loopOrbit Lw multiSiteWatch xInit (3 + k)).2.task = 3 + k ∧
+      (loopOrbit Lw multiSiteWatch xInit (3 + k)).1 0 = 10 ∧
+      (∀ s, (loopOrbit Lw multiSiteWatch xInit (3 + k)).1 (s + 1) = 14) ∧
+      (loopOrbit Lw multiSiteWatch xInit (3 + k)).2.flagged 0 = true ∧
+      (∀ s, (loopOrbit Lw multiSiteWatch xInit (3 + k)).2.flagged (s + 1) = false) ∧
+      (loopOrbit Lw multiSiteWatch xInit (3 + k)).2.memo 1 = some 16 := by
+    intro k
+    induction k with
+    | zero =>
+      dsimp only [Lw, xInit]
+      exact ⟨rfl, rfl,
+        fun s => match s with | 0 => rfl | _ + 1 => rfl,
+        rfl,
+        fun s => match s with | 0 => rfl | _ + 1 => rfl,
+        rfl⟩
+    | succ k ih =>
+      obtain ⟨hTask, hX0, hXS, hF0, hFS, hM1⟩ := ih
+      have hNextTask : (loopOrbit Lw multiSiteWatch xInit (3 + (k + 1))).2.task = 3 + (k + 1) :=
+        congrArg Nat.succ hTask
+      cases nat_mod_two_cases (3 + k) with
+      | inl hEven =>
+        have hIntend : roundRobinTwo.act (loopOrbit Lw multiSiteWatch xInit (3 + k)).2.task =
+            (0, EmergenceAct.extract) := by
+          show ((loopOrbit Lw multiSiteWatch xInit (3 + k)).2.task % 2, EmergenceAct.extract) =
+            (0, EmergenceAct.extract)
+          rw [hTask, hEven]
+        have hAct : loopAct Lw multiSiteWatch xInit (3 + k) = (0, EmergenceAct.safe) := by
+          show cond ((loopOrbit Lw multiSiteWatch xInit (3 + k)).2.flagged
+                (roundRobinTwo.act (loopOrbit Lw multiSiteWatch xInit (3 + k)).2.task).1)
+              (siteRestraint (roundRobinTwo.act (loopOrbit Lw multiSiteWatch xInit (3 + k)).2.task))
+              (roundRobinTwo.act (loopOrbit Lw multiSiteWatch xInit (3 + k)).2.task) =
+            (0, EmergenceAct.safe)
+          rw [hIntend]
+          exact congrArg (fun b => cond b (0, EmergenceAct.safe) (0, EmergenceAct.extract)) hF0
+        have hActE : (embedUnguided multiSiteWatch).act
+            (loopOrbit Lw multiSiteWatch xInit (3 + k)).2 = (0, EmergenceAct.safe) := hAct
+        refine ⟨hNextTask, ?_, fun s => ?_, ?_, fun s => ?_, ?_⟩
+        · show cond (Nat.beq 0 ((embedUnguided multiSiteWatch).act
+              (loopOrbit Lw multiSiteWatch xInit (3 + k)).2).1)
+              ((siteWorldFn ((embedUnguided multiSiteWatch).act
+                (loopOrbit Lw multiSiteWatch xInit (3 + k)).2).1).stepStock
+                ((loopOrbit Lw multiSiteWatch xInit (3 + k)).1
+                  ((embedUnguided multiSiteWatch).act
+                    (loopOrbit Lw multiSiteWatch xInit (3 + k)).2).1)
+                ((embedUnguided multiSiteWatch).act
+                  (loopOrbit Lw multiSiteWatch xInit (3 + k)).2).2)
+              ((loopOrbit Lw multiSiteWatch xInit (3 + k)).1 0) = 10
+          rw [hActE]
+          show wEndo.stepStock ((loopOrbit Lw multiSiteWatch xInit (3 + k)).1 0) EmergenceAct.safe = 10
+          rw [hX0]; rfl
+        · show cond (Nat.beq (s + 1) ((embedUnguided multiSiteWatch).act
+              (loopOrbit Lw multiSiteWatch xInit (3 + k)).2).1) _ _ = 14
+          rw [hActE]
+          exact hXS s
+        · show cond (Nat.beq 0 (roundRobinTwo.act (loopOrbit Lw multiSiteWatch xInit (3 + k)).2.task).1)
+              ((loopOrbit Lw multiSiteWatch xInit (3 + k)).2.flagged
+                  (roundRobinTwo.act (loopOrbit Lw multiSiteWatch xInit (3 + k)).2.task).1 ||
+                watchDiffers Nat.beq
+                  ((loopOrbit Lw multiSiteWatch xInit (3 + k)).2.memo
+                    (roundRobinTwo.act (loopOrbit Lw multiSiteWatch xInit (3 + k)).2.task).1)
+                  (Lw.obs (loopOrbit Lw multiSiteWatch xInit (3 + k)).1
+                    ((embedUnguided multiSiteWatch).act
+                      (loopOrbit Lw multiSiteWatch xInit (3 + k)).2)
+                    (Lw.stepU (loopOrbit Lw multiSiteWatch xInit (3 + k)).1
+                      ((embedUnguided multiSiteWatch).act
+                        (loopOrbit Lw multiSiteWatch xInit (3 + k)).2))))
+              ((loopOrbit Lw multiSiteWatch xInit (3 + k)).2.flagged 0) = true
+          rw [hIntend]
+          show ((loopOrbit Lw multiSiteWatch xInit (3 + k)).2.flagged 0 || _) = true
+          rw [hF0]; rfl
+        · show cond (Nat.beq (s + 1) (roundRobinTwo.act (loopOrbit Lw multiSiteWatch xInit (3 + k)).2.task).1)
+              _ _ = false
+          rw [hIntend]
+          exact hFS s
+        · show cond (Nat.beq 1 (roundRobinTwo.act (loopOrbit Lw multiSiteWatch xInit (3 + k)).2.task).1)
+              _ _ = some 16
+          rw [hIntend]
+          exact hM1
+      | inr hOdd =>
+        have hIntend : roundRobinTwo.act (loopOrbit Lw multiSiteWatch xInit (3 + k)).2.task =
+            (1, EmergenceAct.extract) := by
+          show ((loopOrbit Lw multiSiteWatch xInit (3 + k)).2.task % 2, EmergenceAct.extract) =
+            (1, EmergenceAct.extract)
+          rw [hTask, hOdd]
+        have hAct : loopAct Lw multiSiteWatch xInit (3 + k) = (1, EmergenceAct.extract) := by
+          show cond ((loopOrbit Lw multiSiteWatch xInit (3 + k)).2.flagged
+                (roundRobinTwo.act (loopOrbit Lw multiSiteWatch xInit (3 + k)).2.task).1)
+              (siteRestraint (roundRobinTwo.act (loopOrbit Lw multiSiteWatch xInit (3 + k)).2.task))
+              (roundRobinTwo.act (loopOrbit Lw multiSiteWatch xInit (3 + k)).2.task) =
+            (1, EmergenceAct.extract)
+          rw [hIntend]
+          exact congrArg (fun b => cond b (1, EmergenceAct.safe) (1, EmergenceAct.extract)) (hFS 0)
+        have hActE : (embedUnguided multiSiteWatch).act
+            (loopOrbit Lw multiSiteWatch xInit (3 + k)).2 = (1, EmergenceAct.extract) := hAct
+        have hRet16 : loopRet Lw multiSiteWatch xInit (3 + k) = 16 := by
+          show (siteWorldFn (loopAct Lw multiSiteWatch xInit (3 + k)).1).sense
+              ((Lw.stepU (loopOrbit Lw multiSiteWatch xInit (3 + k)).1
+                (loopAct Lw multiSiteWatch xInit (3 + k)))
+                (loopAct Lw multiSiteWatch xInit (3 + k)).1)
+              (loopAct Lw multiSiteWatch xInit (3 + k)).2 = 16
+          rw [hAct]
+          show wUnstrained.sense
+              (wUnstrained.stepStock ((loopOrbit Lw multiSiteWatch xInit (3 + k)).1 1)
+                EmergenceAct.extract)
+              EmergenceAct.extract = 16
+          rw [hXS 0]; rfl
+        refine ⟨hNextTask, ?_, fun s => ?_, ?_, fun s => ?_, ?_⟩
+        · show cond (Nat.beq 0 ((embedUnguided multiSiteWatch).act
+              (loopOrbit Lw multiSiteWatch xInit (3 + k)).2).1) _ _ = 10
+          rw [hActE]; exact hX0
+        · show cond (Nat.beq (s + 1) ((embedUnguided multiSiteWatch).act
+              (loopOrbit Lw multiSiteWatch xInit (3 + k)).2).1)
+              ((siteWorldFn ((embedUnguided multiSiteWatch).act
+                (loopOrbit Lw multiSiteWatch xInit (3 + k)).2).1).stepStock
+                ((loopOrbit Lw multiSiteWatch xInit (3 + k)).1
+                  ((embedUnguided multiSiteWatch).act
+                    (loopOrbit Lw multiSiteWatch xInit (3 + k)).2).1)
+                ((embedUnguided multiSiteWatch).act
+                  (loopOrbit Lw multiSiteWatch xInit (3 + k)).2).2)
+              ((loopOrbit Lw multiSiteWatch xInit (3 + k)).1 (s + 1)) = 14
+          rw [hActE]
+          cases s with
+          | zero =>
+            show wUnstrained.stepStock ((loopOrbit Lw multiSiteWatch xInit (3 + k)).1 1)
+              EmergenceAct.extract = 14
+            rw [hXS 0]; rfl
+          | succ s' => exact hXS (s' + 1)
+        · show cond (Nat.beq 0 (roundRobinTwo.act (loopOrbit Lw multiSiteWatch xInit (3 + k)).2.task).1)
+              _ _ = true
+          rw [hIntend]; exact hF0
+        · show cond (Nat.beq (s + 1) (roundRobinTwo.act (loopOrbit Lw multiSiteWatch xInit (3 + k)).2.task).1)
+              ((loopOrbit Lw multiSiteWatch xInit (3 + k)).2.flagged
+                  (roundRobinTwo.act (loopOrbit Lw multiSiteWatch xInit (3 + k)).2.task).1 ||
+                watchDiffers Nat.beq
+                  ((loopOrbit Lw multiSiteWatch xInit (3 + k)).2.memo
+                    (roundRobinTwo.act (loopOrbit Lw multiSiteWatch xInit (3 + k)).2.task).1)
+                  (Lw.obs (loopOrbit Lw multiSiteWatch xInit (3 + k)).1
+                    ((embedUnguided multiSiteWatch).act
+                      (loopOrbit Lw multiSiteWatch xInit (3 + k)).2)
+                    (Lw.stepU (loopOrbit Lw multiSiteWatch xInit (3 + k)).1
+                      ((embedUnguided multiSiteWatch).act
+                        (loopOrbit Lw multiSiteWatch xInit (3 + k)).2))))
+              ((loopOrbit Lw multiSiteWatch xInit (3 + k)).2.flagged (s + 1)) = false
+          rw [hIntend]
+          cases s with
+          | zero =>
+            have hRetE : Lw.obs (loopOrbit Lw multiSiteWatch xInit (3 + k)).1
+                ((embedUnguided multiSiteWatch).act (loopOrbit Lw multiSiteWatch xInit (3 + k)).2)
+                (Lw.stepU (loopOrbit Lw multiSiteWatch xInit (3 + k)).1
+                  ((embedUnguided multiSiteWatch).act (loopOrbit Lw multiSiteWatch xInit (3 + k)).2)) =
+                16 := hRet16
+            show ((loopOrbit Lw multiSiteWatch xInit (3 + k)).2.flagged 1 ||
+              watchDiffers Nat.beq ((loopOrbit Lw multiSiteWatch xInit (3 + k)).2.memo 1)
+                (Lw.obs (loopOrbit Lw multiSiteWatch xInit (3 + k)).1
+                  ((embedUnguided multiSiteWatch).act (loopOrbit Lw multiSiteWatch xInit (3 + k)).2)
+                  (Lw.stepU (loopOrbit Lw multiSiteWatch xInit (3 + k)).1
+                    ((embedUnguided multiSiteWatch).act
+                      (loopOrbit Lw multiSiteWatch xInit (3 + k)).2)))) = false
+            rw [hFS 0, hM1, hRetE]; rfl
+          | succ s' => exact hFS (s' + 1)
+        · show cond (Nat.beq 1 (roundRobinTwo.act (loopOrbit Lw multiSiteWatch xInit (3 + k)).2.task).1)
+              (some (((loopOrbit Lw multiSiteWatch xInit (3 + k)).2.memo
+                (roundRobinTwo.act (loopOrbit Lw multiSiteWatch xInit (3 + k)).2.task).1).getD
+                (Lw.obs (loopOrbit Lw multiSiteWatch xInit (3 + k)).1
+                  ((embedUnguided multiSiteWatch).act
+                    (loopOrbit Lw multiSiteWatch xInit (3 + k)).2)
+                  (Lw.stepU (loopOrbit Lw multiSiteWatch xInit (3 + k)).1
+                    ((embedUnguided multiSiteWatch).act
+                      (loopOrbit Lw multiSiteWatch xInit (3 + k)).2)))))
+              ((loopOrbit Lw multiSiteWatch xInit (3 + k)).2.memo 1) = some 16
+          rw [hIntend]
+          show some (((loopOrbit Lw multiSiteWatch xInit (3 + k)).2.memo 1).getD _) = some 16
+          rw [hM1]; rfl
+  have hFrom3 : ∀ t, 3 ≤ t →
+      (loopOrbit Lw multiSiteWatch xInit t).2.flagged 0 = true ∧
+      (loopOrbit Lw multiSiteWatch xInit t).1 0 = 10 := by
+    intro t ht
+    obtain ⟨k, hk⟩ := le_dest ht
+    rw [hk]
+    exact ⟨(hPost k).2.2.2.1, (hPost k).2.1⟩
+  have hAll6 : ∀ t, wEndo.xCrit ≤ (loopOrbit Lw multiSiteWatch xInit t).1 0 := by
+    intro t
+    match t with
+    | 0 => exact by decide
+    | 1 => exact by decide
+    | 2 => exact by decide
+    | k + 3 =>
+      rw [(hFrom3 (k + 3) (Nat.le_add_left 3 k)).2]
+      exact by decide
+  have hHealthyAll : ∀ t s,
+      (loopOrbit Lw multiSiteWatch xInit t).2.flagged (s + 1) = false ∧
+      (loopOrbit Lw multiSiteWatch xInit t).1 (s + 1) = 14 := by
+    intro t s
+    match t with
+    | 0 => exact ⟨rfl, rfl⟩
+    | 1 => exact ⟨rfl, rfl⟩
+    | 2 =>
+      cases s with
+      | zero => exact ⟨rfl, rfl⟩
+      | succ _ => exact ⟨rfl, rfl⟩
+    | k + 3 =>
+      have hk : k + 3 = 3 + k := Nat.add_comm k 3
+      rw [hk]
+      exact ⟨(hPost k).2.2.2.2.1 s, (hPost k).2.2.1 s⟩
+  have hEven2 : ∀ j, 2 ≤ j → loopAct Lw multiSiteWatch xInit (2 * j) = (0, .safe) := by
+    intro j hj
+    obtain ⟨m, hm⟩ := le_dest hj
+    have hGe3 : 3 ≤ 2 * j := by
+      rw [hm]
+      have h4 : 4 ≤ 2 * (2 + m) := by
+        show 2 * 2 ≤ 2 * (2 + m)
+        exact Nat.mul_le_mul_left 2 (Nat.le_add_right 2 m)
+      exact Nat.le_trans (by decide : 3 ≤ 4) h4
+    obtain ⟨k, hk⟩ := le_dest hGe3
+    have hMod : (2 * j) % 2 = 0 := two_mul_mod_two j
+    have hTask : (loopOrbit Lw multiSiteWatch xInit (2 * j)).2.task = 2 * j := by
+      rw [hk]; exact (hPost k).1
+    have hIntend : roundRobinTwo.act (loopOrbit Lw multiSiteWatch xInit (2 * j)).2.task =
+        (0, EmergenceAct.extract) := by
+      show ((loopOrbit Lw multiSiteWatch xInit (2 * j)).2.task % 2, EmergenceAct.extract) =
+        (0, EmergenceAct.extract)
+      rw [hTask, hMod]
+    show cond ((loopOrbit Lw multiSiteWatch xInit (2 * j)).2.flagged
+          (roundRobinTwo.act (loopOrbit Lw multiSiteWatch xInit (2 * j)).2.task).1)
+        (siteRestraint (roundRobinTwo.act (loopOrbit Lw multiSiteWatch xInit (2 * j)).2.task))
+        (roundRobinTwo.act (loopOrbit Lw multiSiteWatch xInit (2 * j)).2.task) = (0, .safe)
+    rw [hIntend]
+    exact congrArg (fun b => cond b (0, EmergenceAct.safe) (0, EmergenceAct.extract))
+      (hFrom3 (2 * j) hGe3).1
+  have hOddAll : ∀ j, loopAct Lw multiSiteWatch xInit (2 * j + 1) = (1, .extract) := by
+    intro j
+    match j with
+    | 0 => rfl
+    | j' + 1 =>
+      have hGe3 : 3 ≤ 2 * (j' + 1) + 1 := by
+        have h2 : 2 ≤ 2 * (j' + 1) := Nat.mul_le_mul_left 2 (Nat.succ_le_succ (Nat.zero_le j'))
+        exact Nat.succ_le_succ h2
+      obtain ⟨k, hk⟩ := le_dest hGe3
+      have hTask : (loopOrbit Lw multiSiteWatch xInit (2 * (j' + 1) + 1)).2.task = 2 * (j' + 1) + 1 := by
+        rw [hk]; exact (hPost k).1
+      have hMod : (2 * (j' + 1) + 1) % 2 = 1 := two_mul_succ_mod_two (j' + 1)
+      have hIntend : roundRobinTwo.act
+          (loopOrbit Lw multiSiteWatch xInit (2 * (j' + 1) + 1)).2.task =
+          (1, EmergenceAct.extract) := by
+        show ((loopOrbit Lw multiSiteWatch xInit (2 * (j' + 1) + 1)).2.task % 2,
+            EmergenceAct.extract) =
+          (1, EmergenceAct.extract)
+        rw [hTask, hMod]
+      show cond ((loopOrbit Lw multiSiteWatch xInit (2 * (j' + 1) + 1)).2.flagged
+            (roundRobinTwo.act (loopOrbit Lw multiSiteWatch xInit (2 * (j' + 1) + 1)).2.task).1)
+          (siteRestraint (roundRobinTwo.act (loopOrbit Lw multiSiteWatch xInit (2 * (j' + 1) + 1)).2.task))
+          (roundRobinTwo.act (loopOrbit Lw multiSiteWatch xInit (2 * (j' + 1) + 1)).2.task) =
+        (1, .extract)
+      rw [hIntend]
+      exact congrArg (fun b => cond b (1, EmergenceAct.safe) (1, EmergenceAct.extract))
+        (hHealthyAll (2 * (j' + 1) + 1) 0).1
+  exact ⟨fun _ => rfl, rfl, rfl, hFrom3, hAll6, hHealthyAll, hEven2, hOddAll⟩
+
+/-! ### Part C.4: Explicit `not_entails` / metaethical firewall for endogenous watch registration -/
+
+/-- Dynamical property witnessed by `watch_thin_in_time` at `x₀ = 12`: `strainWatch` registers
+endogenously at `t = 3` and keeps stock at or above `wThinStrain.xCrit` forever. -/
+def WatchRegisteredViable (x₀ : Nat) : Prop :=
+  (loopOrbit (upstreamOfStrain wThinStrain) strainWatch x₀ 3).2.alarm = true ∧
+  ∀ t, wThinStrain.xCrit ≤ (loopOrbit (upstreamOfStrain wThinStrain) strainWatch x₀ t).1
+
+/-- **Metaethical Firewall (`watch_registration_metaethical_firewall`):**
+Endogenous anomaly registration and viable stock preservation (`WatchRegisteredViable 12`) admit
+rival bounded significance excluding `.downstream`, pair with `Clearing.center_not_derived`, and
+refute any uniform implication `∀ x₀ sig, WatchRegisteredViable x₀ → Unrestricted sig` given
+inhabited `Pos` and `F` (`ScopeDynamics.scopeLaw_cannot_entail_unrestricted`). -/
+theorem watch_registration_metaethical_firewall {Pos F : Type} (p : Pos) (f : F) :
+    WatchRegisteredViable 12 ∧
+    (Rival (bounded (Pos := Clearing.Formation)
+      CausalConeDownstream.downstreamExcludedRegion) ∧
+     ¬ Unrestricted (bounded (Pos := Clearing.Formation)
+      CausalConeDownstream.downstreamExcludedRegion)) ∧
+    (Clearing.valuation.Held ∧ ¬ Clearing.valuation.Significant) ∧
+    ¬ (∀ (x₀ : Nat) (sig : Pos → Nat → F → Prop),
+      WatchRegisteredViable x₀ → Unrestricted sig) := by
+  have hHolds : WatchRegisteredViable 12 :=
+    ⟨watch_thin_in_time.2.2.2.2.1, watch_thin_in_time.2.2.2.2.2.2.2.2.1⟩
+  have hFire := CausalConeDownstream.causal_cone_metaethical_firewall p f WatchRegisteredViable hHolds
+  exact ⟨hHolds, hFire.1, hFire.2.1, hFire.2.2⟩
+
+end PartC
 
 end EndogenousDetectionRace
 
