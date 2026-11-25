@@ -87,9 +87,137 @@ class TestTrajectoryAudit(unittest.TestCase):
         res_ok = engine.run_betting_kt([0.0] * 12, p0=0.05)
         self.assertFalse(res_ok.refuted)
         self.assertIsNone(res_ok.refuted_at)
+        self.assertIsNone(res_ok.e_value_at_refutation)
         self.assertEqual(res_ok.max_e, 1.0)
         self.assertLess(res_ok.e_value, 1.0)
         self.assertFalse(res_ok.refuted_before_collapse)
+
+        # Untracked collapse/headroom timeline MUST yield refuted_before_collapse=None, never True
+        res_untracked = engine.run_betting_kt([1.0, 1.0, 1.0], p0=0.05)
+        self.assertTrue(res_untracked.refuted)
+        self.assertIsNone(res_untracked.refuted_before_collapse)
+
+        # Explicitly uncollapsed timeline yields True
+        res_explicit_uncollapsed = engine.run_betting_kt(
+            [1.0, 1.0, 1.0], p0=0.05, collapsed_flags=[False, False, False]
+        )
+        self.assertTrue(res_explicit_uncollapsed.refuted)
+        self.assertTrue(res_explicit_uncollapsed.refuted_before_collapse)
+
+    def test_audit_regressions_kt_clamp_exact_lr_wealth_tracking_and_formatter(self) -> None:
+        # 1. KT clamp near p0 = 1 must keep p_hat >= p0 strictly and never refute true null on x=0
+        engine = VilleEProcess(alpha="1/20")
+        res_near1 = engine.run_betting_kt([0.0] * 10, p0=1.0 - 1e-12)
+        self.assertFalse(res_near1.refuted)
+        self.assertEqual(res_near1.e_value, 1.0)
+        self.assertEqual(res_near1.max_e, 1.0)
+
+        # 2. exact_lr exact rational boundary crossing: 1 / (1/20) = 20 == 1/alpha without log/exp drift
+        res_exact = engine.run_exact_lr(
+            ["hit"],
+            {"hit": "1/20", "miss": "19/20"},
+            {"hit": "1", "miss": "0"},
+        )
+        self.assertTrue(res_exact.refuted)
+        self.assertEqual(res_exact.refuted_at, 1)
+        self.assertEqual(res_exact.exact_e_value, Fraction(20, 1))
+        self.assertEqual(res_exact.exact_e_value_at_refutation, Fraction(20, 1))
+        self.assertEqual(res_exact.e_value, 20.0)
+        self.assertIsNone(res_exact.refuted_before_collapse)
+
+        # 3. Path 10 -> 100 -> 0 records wealth_at_refutation=100 separately from terminal e_value=0
+        ledger_dip = evaluate_trajectory_spec(
+            {
+                "dataset": "dip_to_zero_after_refutation",
+                "alpha": "1/20",
+                "streams": [
+                    {
+                        "premise_id": "P_DIP",
+                        "statement": "Null holds on discrete channel",
+                        "method": "exact_lr",
+                        "p0_probs": {"ten": "1/10", "zero": "9/10"},
+                        "p1_probs": {"ten": "1", "zero": "0"},
+                        "observations": ["ten", "ten", "zero"],
+                    }
+                ],
+            }
+        )
+        p_dip = ledger_dip["premises"][0]
+        self.assertEqual(p_dip["bucket"], "ONLINE_REFUTED")
+        self.assertEqual(p_dip["refuted_at"], 2)
+        self.assertEqual(p_dip["wealth_at_refutation"], 100.0)
+        self.assertEqual(p_dip["e_value"], 0.0)
+        self.assertEqual(p_dip["max_e"], 100.0)
+        self.assertIsNone(p_dip["refuted_before_collapse"])
+        txt_dip = format_premise_ledger_text(ledger_dip)
+        self.assertIn("refuted_at=2, wealth_at_refutation=100 >= threshold=20, terminal_e=0", txt_dip)
+
+        # 4. Forward wealth growth computed from CURRENT e_value (including unreachable e_value == 0)
+        ledger_zero = evaluate_trajectory_spec(
+            {
+                "dataset": "unreachable_zero_wealth",
+                "alpha": "1/20",
+                "streams": [
+                    {
+                        "premise_id": "P_ZERO",
+                        "statement": "Null holds after zero-likelihood event",
+                        "method": "exact_lr",
+                        "p0_probs": {"ten": "1/10", "zero": "9/10"},
+                        "p1_probs": {"ten": "1", "zero": "0"},
+                        "observations": ["ten", "zero"],
+                    }
+                ],
+            }
+        )
+        p_zero = ledger_zero["premises"][0]
+        self.assertEqual(p_zero["bucket"], "UNREFUTED_WITH_SLACK")
+        self.assertEqual(p_zero["max_e"], 10.0)
+        self.assertEqual(p_zero["e_value"], 0.0)
+        self.assertIn("unreachable", p_zero["margin_to_flip"])
+
+        # Forward growth from positive current e_value < max_e uses current e_value (not max_e)
+        ledger_drop = evaluate_trajectory_spec(
+            {
+                "dataset": "forward_growth_from_current",
+                "alpha": "1/20",
+                "streams": [
+                    {
+                        "premise_id": "P_DROP",
+                        "statement": "Rate <= 1/20 after single event then clean steps",
+                        "method": "exact_lr",
+                        "p0_probs": {"up": "1/10", "down": "9/10"},
+                        "p1_probs": {"up": "1/2", "down": "1/2"},
+                        "observations": ["up", "down", "down"],
+                    }
+                ],
+            }
+        )
+        p_drop = ledger_drop["premises"][0]
+        self.assertEqual(p_drop["bucket"], "UNREFUTED_WITH_SLACK")
+        # After up (x5), down (x5/9), down (x5/9): current = 125/81 ~= 1.5432, max_e = 5.0
+        # Forward growth from current = 20 / (125/81) = 12.96x (NOT 20 / 5 = 4.00x!)
+        self.assertIn("12.96x", p_drop["margin_to_flip"])
+        self.assertNotIn("4.00x", p_drop["margin_to_flip"])
+
+        # 5. Text formatter handles string-typed e_value and threshold safely without crashing
+        str_ledger = build_premise_ledger(
+            "STR_VALS",
+            [
+                make_premise_entry(
+                    premise_id="P_STR",
+                    statement="String-typed wealth fields",
+                    bucket="ONLINE_REFUTED",
+                    evidence_basis="External receipt",
+                    refuted_at=3,
+                    e_value="150/1",
+                    threshold="20",
+                    refuted_before_collapse=None,
+                    slack_at_refutation=None,
+                )
+            ],
+        )
+        str_txt = format_premise_ledger_text(str_ledger)
+        self.assertIn("e_value=150/1 >= threshold=20", str_txt)
 
     def test_order_invariance_bounded_mean_exact_lr_and_negative_controls(self) -> None:
         engine = VilleEProcess(alpha=0.05)
@@ -224,6 +352,86 @@ class TestTrajectoryAudit(unittest.TestCase):
                 falsification_condition="any",
             )
 
+        # Negative control 3b: reject UNREFUTED_WITH_SLACK with e_value < 0, e_value > max_e, or blank margin/falsification
+        with self.assertRaises(TrajectoryAuditError):
+            make_premise_entry(
+                premise_id="P_NEG_E",
+                statement="Negative wealth",
+                bucket="UNREFUTED_WITH_SLACK",
+                evidence_basis="bad",
+                n_observations=5,
+                e_value=-0.1,
+                max_e=1.0,
+                threshold=20.0,
+                margin_to_flip="slack",
+                falsification_condition="any",
+            )
+        with self.assertRaises(TrajectoryAuditError):
+            make_premise_entry(
+                premise_id="P_GT_MAX",
+                statement="e_value exceeds max_e",
+                bucket="UNREFUTED_WITH_SLACK",
+                evidence_basis="bad",
+                n_observations=5,
+                e_value=5.0,
+                max_e=2.0,
+                threshold=20.0,
+                margin_to_flip="slack",
+                falsification_condition="any",
+            )
+        with self.assertRaises(TrajectoryAuditError):
+            make_premise_entry(
+                premise_id="P_EMPTY_MARGIN",
+                statement="Missing margin",
+                bucket="UNREFUTED_WITH_SLACK",
+                evidence_basis="bad",
+                n_observations=5,
+                e_value=0.5,
+                max_e=1.0,
+                threshold=20.0,
+                margin_to_flip="   ",
+                falsification_condition="any",
+            )
+        with self.assertRaises(TrajectoryAuditError):
+            make_premise_entry(
+                premise_id="P_EMPTY_FALSIF",
+                statement="Missing falsification condition",
+                bucket="UNREFUTED_WITH_SLACK",
+                evidence_basis="bad",
+                n_observations=5,
+                e_value=0.5,
+                max_e=1.0,
+                threshold=20.0,
+                margin_to_flip="0/5",
+                falsification_condition="",
+            )
+
+        # Negative control 3c: reject duplicate premise_ids across streams and premises
+        with self.assertRaises(TrajectoryAuditError):
+            build_premise_ledger("DUP_DS", [premises[0], premises[0]])
+        with self.assertRaises(TrajectoryAuditError):
+            evaluate_trajectory_spec(
+                {
+                    "dataset": "dup_streams",
+                    "streams": [
+                        {
+                            "premise_id": "P_DUP",
+                            "statement": "Stream 1",
+                            "method": "betting_kt",
+                            "p0": "1/20",
+                            "observations": [0, 0],
+                        },
+                        {
+                            "premise_id": "P_DUP",
+                            "statement": "Stream 2",
+                            "method": "betting_kt",
+                            "p0": "1/20",
+                            "observations": [0, 0],
+                        },
+                    ],
+                }
+            )
+
         # Negative control 4: reject ONLINE_REFUTED below threshold or non-bool refuted_before_collapse
         with self.assertRaises(TrajectoryAuditError):
             make_premise_entry(
@@ -314,6 +522,28 @@ class TestTrajectoryAudit(unittest.TestCase):
             self.assertEqual(traj_out["dataset"], "performative_probe_shift_demo")
             self.assertEqual(traj_out["bucket_counts"]["ONLINE_REFUTED"], 1)
             self.assertEqual(traj_out["bucket_counts"]["UNREFUTED_WITH_SLACK"], 1)
+            self.assertEqual(traj_out["bucket_counts"]["CONE_UNREFUTABLE_BLIND_SPOT"], 1)
+            by_id = {p["premise_id"]: p for p in traj_out["premises"]}
+            self.assertEqual(
+                by_id["P_STATIC_SCHEDULE_SURVIVING_FACADE"]["bucket"],
+                "CONE_UNREFUTABLE_BLIND_SPOT",
+            )
+            self.assertEqual(
+                by_id["P_HONEST_PRIVATE_CHALLENGE_WINDOW"]["bucket"],
+                "UNREFUTED_WITH_SLACK",
+            )
+            self.assertIn("not_entails", traj_out["metadata"]["metaethical_firewall"])
+
+            # Verify valid core Lean citation in coupled_drain_and_facade_demo
+            coupled = run_trajectory_demo("coupled_drain_and_facade_demo")
+            self.assertIsInstance(coupled, dict)
+            if not isinstance(coupled, dict):
+                self.fail("Expected dict ledger for coupled_drain_and_facade_demo")
+            coupled_by_id = {p["premise_id"]: p for p in coupled["premises"]}
+            self.assertEqual(
+                coupled_by_id["P_ONLINE_LATE_COLLAPSE_REFUTED"]["lean_ref"],
+                "Becoming.EndogenousTurning.epistemic_silence_late_bottleneck",
+            )
 
             # Negative control: forged overall_certification inside spec file rejected
             bad_spec = dict(demos["performative_probe_shift_demo"])

@@ -1149,6 +1149,8 @@ def check_handoff_option_slack(spec: Mapping[str, Any]) -> CheckItem:
             opt_witness["heterogeneous_merge_witness"] = heterogeneous_witness
 
         fixed_gap: int | None = None
+        thr_k: int | None = None
+        thr_d: int | None = None
         if "threshold_k" in spec or "threshold_d" in spec:
             if "threshold_k" not in spec or "threshold_d" not in spec:
                 raise FidelityError(
@@ -1164,6 +1166,8 @@ def check_handoff_option_slack(spec: Mapping[str, Any]) -> CheckItem:
             fixed_gap = fv - cv
             pos_l1 = _strict_int(spec.get("pos_l1_slack", 0), "handoff_option_slack.pos_l1_slack", min_value=0)
             tot_l1 = _strict_int(spec.get("tot_l1_slack", 0), "handoff_option_slack.tot_l1_slack", min_value=0)
+            # Runtime exact-rational envelope instantiating coarsening_gap_survives_misspec's premise
+            # on the caller-supplied L1 slacks (does not infer empirical L1 error from raw data).
             env_bound = 2 * (thr_d * pos_l1 + thr_k * tot_l1)
             opt_witness["fixed_threshold"] = {
                 "k": thr_k,
@@ -1176,9 +1180,18 @@ def check_handoff_option_slack(spec: Mapping[str, Any]) -> CheckItem:
                 "pos_l1_slack": pos_l1,
                 "tot_l1_slack": tot_l1,
                 "misspec_envelope_bound": env_bound,
+                "misspec_envelope_note": (
+                    "Exact rational envelope 2*(d*pos_l1 + k*tot_l1) instantiating "
+                    "PremiseRecognition.coarsening_gap_survives_misspec on supplied L1 slacks."
+                ),
                 "gap_survives_misspec": fixed_gap > env_bound,
                 "certified_min_true_gap": max(0, fixed_gap - env_bound),
             }
+        elif not require_all_thr:
+            raise FidelityError(
+                "handoff_option_slack with require_all_threshold_invariance=False requires "
+                "explicit 'threshold_k' and 'threshold_d'"
+            )
 
         witness["option_value"] = opt_witness
 
@@ -1228,7 +1241,18 @@ def check_handoff_option_slack(spec: Mapping[str, Any]) -> CheckItem:
                 f"<= max_acceptable_loss={cw['max_acceptable_loss']}"
             )
         if has_cells:
-            parts.append("coarse handoff cells preserve option value across all rational thresholds")
+            ov_w = witness["option_value"]
+            if ov_w["all_threshold_invariant"]:
+                parts.append("coarse handoff cells preserve option value across all rational thresholds")
+            else:
+                ft = ov_w["fixed_threshold"]
+                hmw = ov_w["heterogeneous_merge_witness"]
+                parts.append(
+                    f"coarse handoff cells incur zero option-value loss at fixed threshold "
+                    f"{ft['k']}/{ft['d']} (all-threshold invariance NOT satisfied; heterogeneous "
+                    f"merge loses option value at threshold {hmw['separating_threshold_k']}/"
+                    f"{hmw['separating_threshold_d']})"
+                )
         detail = "Handoff capacity and option-value guards active: " + "; ".join(parts) + "."
 
     return CheckItem(
@@ -1332,7 +1356,7 @@ def check_performative_anti_gaming(spec: Mapping[str, Any]) -> CheckItem:
                 f"(requires m >= m*={m_star}; anti_gaming_port_threshold_iff).",
             )
         )
-    if predictable_schedule or missing_private_challenge:
+    if predictable_schedule:
         extra = ""
         if schedule_analysis is not None and schedule_analysis.get("static_schedule_gamed"):
             extra = (
@@ -1344,6 +1368,16 @@ def check_performative_anti_gaming(spec: Mapping[str, Any]) -> CheckItem:
                 "enable_unannounced_private_challenge_probes",
                 "Predictable/static probe schedule without unannounced private challenge admits "
                 f"zero-detection draining facades (static_probe_schedule_gamed).{extra}",
+            )
+        )
+    elif missing_private_challenge:
+        violations.append(
+            (
+                "enable_unannounced_private_challenge_probes",
+                "Unannounced private challenge is inactive (private_challenge_active=False): "
+                "even without a fixed static probe schedule, an adaptive draining facade is not "
+                "guaranteed to be caught before collapse "
+                "(private_challenge_catches_facade_before_collapse).",
             )
         )
     if split_evidence_blind_spot:

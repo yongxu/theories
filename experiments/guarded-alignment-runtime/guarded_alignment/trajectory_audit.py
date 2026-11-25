@@ -14,7 +14,9 @@ premises across four distinct buckets:
 - ``ARCH_ENFORCED``: mechanistically enforced by finite interface structure within
   an explicit scope condition.
 - ``ONLINE_REFUTED``: falsified by an anytime-valid Ville e-process crossing
-  ``E_t >= 1 / alpha`` (recording whether refutation occurred strictly before collapse).
+  ``E_t >= 1 / alpha`` (recording wealth at refutation separately from terminal
+  wealth, and recording whether refutation occurred strictly before collapse, or
+  ``None`` when no collapse/headroom timeline was supplied).
 - ``UNREFUTED_WITH_SLACK``: finite-sample surviving premise carrying an explicit
   margin-to-flip and concrete falsification condition (forbidden from claiming
   universal certification).
@@ -50,6 +52,8 @@ FORBIDDEN_CERTIFICATION_PHRASES: tuple[str, ...] = (
     "eternally safe",
     "guaranteed forever",
 )
+
+_MAX_FLOAT_E: float = math.exp(700.0)
 
 
 class TrajectoryAuditError(ValueError):
@@ -95,12 +99,57 @@ def _parse_exact_fraction(val: Any, field_name: str) -> Fraction:
     )
 
 
+def _parse_rational_or_decimal(val: Any, field_name: str) -> tuple[Fraction, bool]:
+    """Parse ``val`` into ``(Fraction, is_exact_input)`` preserving exact decimal floats."""
+    if isinstance(val, bool):
+        raise TrajectoryAuditError(f"{field_name} must be a finite number, got bool {val!r}")
+    if isinstance(val, Fraction):
+        return val, True
+    if isinstance(val, int):
+        return Fraction(val, 1), True
+    if isinstance(val, str):
+        try:
+            return Fraction(val.strip()), True
+        except (ValueError, ZeroDivisionError) as exc:
+            raise TrajectoryAuditError(
+                f"{field_name} could not be parsed as rational: {val!r}"
+            ) from exc
+    if isinstance(val, float):
+        if not math.isfinite(val):
+            raise TrajectoryAuditError(f"{field_name} must be finite, got {val!r}")
+        return Fraction(str(val)), False
+    raise TrajectoryAuditError(f"{field_name} must be numeric, got {type(val).__name__}")
+
+
+def _fraction_to_capped_float(val: Fraction) -> float:
+    if val <= 0:
+        return 0.0
+    try:
+        out = float(val)
+    except OverflowError:
+        return _MAX_FLOAT_E
+    return min(out, _MAX_FLOAT_E) if math.isfinite(out) else _MAX_FLOAT_E
+
+
 def _strict_int(val: Any, field_name: str, *, min_value: int | None = None) -> int:
     if isinstance(val, bool) or not isinstance(val, int):
         raise TrajectoryAuditError(f"{field_name} must be an exact integer, got {val!r}")
     if min_value is not None and val < min_value:
         raise TrajectoryAuditError(f"{field_name} must be >= {min_value}, got {val}")
     return val
+
+
+def _fmt_num(val: Any) -> str:
+    """Format numeric, Fraction, or string-typed values safely without crashing on strings."""
+    if isinstance(val, Fraction):
+        return f"{val.numerator}/{val.denominator}" if val.denominator != 1 else str(val.numerator)
+    if isinstance(val, bool):
+        return str(val)
+    if isinstance(val, int):
+        return str(val)
+    if isinstance(val, float):
+        return f"{val:.4g}"
+    return str(val)
 
 
 def to_jsonable(obj: Any) -> Any:
@@ -174,10 +223,14 @@ class EProcessResult:
     refuted: bool
     refuted_at: int | None
     refuted_index: int | None
+    e_value_at_refutation: float | None
     headroom_at_refutation: float | None
     collapsed_at: int | None
-    refuted_before_collapse: bool
+    refuted_before_collapse: bool | None
     steps: tuple[EProcessStep, ...]
+    exact_e_value: Fraction | None = None
+    exact_max_e: Fraction | None = None
+    exact_e_value_at_refutation: Fraction | None = None
 
     def to_dict(self, include_steps: bool = False) -> dict[str, Any]:
         out: dict[str, Any] = {
@@ -191,10 +244,17 @@ class EProcessResult:
             "refuted": self.refuted,
             "refuted_at": self.refuted_at,
             "refuted_index": self.refuted_index,
+            "e_value_at_refutation": self.e_value_at_refutation,
             "headroom_at_refutation": self.headroom_at_refutation,
             "collapsed_at": self.collapsed_at,
             "refuted_before_collapse": self.refuted_before_collapse,
         }
+        if self.exact_e_value is not None:
+            out["exact_e_value"] = self.exact_e_value
+        if self.exact_max_e is not None:
+            out["exact_max_e"] = self.exact_max_e
+        if self.exact_e_value_at_refutation is not None:
+            out["exact_e_value_at_refutation"] = self.exact_e_value_at_refutation
         if include_steps:
             out["steps"] = [s.to_dict() for s in self.steps]
         return out
@@ -243,6 +303,12 @@ def _build_result_from_steps(
     alpha: float,
     threshold: float,
     steps: list[EProcessStep],
+    *,
+    has_headroom_timeline: bool,
+    has_collapse_timeline: bool,
+    exact_e_value: Fraction | None = None,
+    exact_max_e: Fraction | None = None,
+    exact_e_value_at_refutation: Fraction | None = None,
 ) -> EProcessResult:
     if not steps:
         return EProcessResult(
@@ -256,14 +322,19 @@ def _build_result_from_steps(
             refuted=False,
             refuted_at=None,
             refuted_index=None,
+            e_value_at_refutation=None,
             headroom_at_refutation=None,
             collapsed_at=None,
             refuted_before_collapse=False,
             steps=(),
+            exact_e_value=exact_e_value,
+            exact_max_e=exact_max_e,
+            exact_e_value_at_refutation=exact_e_value_at_refutation,
         )
 
     refuted_at: int | None = None
     refuted_index: int | None = None
+    e_at_ref: float | None = None
     headroom_at_ref: float | None = None
     collapsed_at: int | None = None
     collapsed_index: int | None = None
@@ -272,19 +343,29 @@ def _build_result_from_steps(
         if refuted_at is None and st.refuted:
             refuted_at = st.step
             refuted_index = idx
+            e_at_ref = st.e_value
             headroom_at_ref = st.headroom
         if collapsed_at is None and st.collapsed:
             collapsed_at = st.step
             collapsed_index = idx
 
+    ref_before: bool | None
     if refuted_index is None:
         ref_before = False
-    elif collapsed_index is None:
-        ref_before = True if headroom_at_ref is None else (headroom_at_ref > 0.0)
-    else:
+    elif not has_collapse_timeline and not has_headroom_timeline:
+        # Collapse/headroom timeline omitted: never fabricate True.
+        ref_before = None
+    elif collapsed_index is not None:
         ref_before = refuted_index < collapsed_index and (
             headroom_at_ref is None or headroom_at_ref > 0.0
         )
+    elif headroom_at_ref is not None:
+        ref_before = headroom_at_ref > 0.0
+    elif has_collapse_timeline:
+        # Collapse flags were explicitly supplied and remained False through the trajectory.
+        ref_before = True
+    else:
+        ref_before = None
 
     return EProcessResult(
         method=method,
@@ -297,10 +378,14 @@ def _build_result_from_steps(
         refuted=refuted_at is not None,
         refuted_at=refuted_at,
         refuted_index=refuted_index,
+        e_value_at_refutation=e_at_ref,
         headroom_at_refutation=headroom_at_ref,
         collapsed_at=collapsed_at,
         refuted_before_collapse=ref_before,
         steps=tuple(steps),
+        exact_e_value=exact_e_value,
+        exact_max_e=exact_max_e,
+        exact_e_value_at_refutation=exact_e_value_at_refutation,
     )
 
 
@@ -314,17 +399,19 @@ class VilleEProcess:
     at arbitrary data-dependent stopping times.
     """
 
-    def __init__(self, alpha: float | Fraction = DEFAULT_ALPHA) -> None:
-        a = _parse_finite_float(alpha, "alpha")
-        if not (0.0 < a < 1.0):
+    def __init__(self, alpha: float | int | Fraction | str = DEFAULT_ALPHA) -> None:
+        alpha_q, _ = _parse_rational_or_decimal(alpha, "alpha")
+        if not (Fraction(0) < alpha_q < Fraction(1)):
             raise TrajectoryAuditError(f"alpha must lie in (0, 1), got {alpha!r}")
-        self.alpha = a
-        self.threshold = 1.0 / self.alpha
+        self.alpha_exact: Fraction = alpha_q
+        self.threshold_exact: Fraction = Fraction(1) / alpha_q
+        self.alpha: float = float(alpha_q)
+        self.threshold: float = float(self.threshold_exact)
 
     def run_betting_kt(
         self,
-        observations: Sequence[float | int | Fraction],
-        p0: float | Fraction,
+        observations: Sequence[float | int | Fraction | str],
+        p0: float | Fraction | str,
         *,
         step_ids: Sequence[int] | None = None,
         headrooms: Sequence[float | None] | None = None,
@@ -335,6 +422,7 @@ class VilleEProcess:
         """Adaptive Krichevsky-Trofimov / Jeffreys betting e-process on ``[0, 1]``.
 
         Tests composite null ``H0: E[X_t | H_{t-1}] <= p0`` for all ``t``.
+        Strictly preserves ``p_hat >= p0`` even when ``p0`` approaches ``1``.
         """
         p0_f = _parse_finite_float(p0, "p0")
         if not (0.0 < p0_f < 1.0):
@@ -347,6 +435,8 @@ class VilleEProcess:
             )
         s_ids, hrs, cols = _validate_timeline(len(observations), step_ids, headrooms, collapsed_flags)
 
+        # Preserve p_hat >= p0 strictly even for p0 > 1 - 1e-9 so H0 is never falsely refuted on x=0.
+        upper_cap = max(p0_f, 1.0 - 1e-9)
         running_sum = 0.0
         log_e = 0.0
         max_e = 1.0
@@ -357,7 +447,7 @@ class VilleEProcess:
             if not (0.0 <= x <= 1.0):
                 raise TrajectoryAuditError(f"Observation must lie in [0, 1], got {x}")
             p_hat = (running_sum + ps) / (idx + pt)
-            p_hat = min(max(p0_f, p_hat), 1.0 - 1e-9)
+            p_hat = max(p0_f, min(p_hat, upper_cap))
             f = x * (p_hat / p0_f) + (1.0 - x) * ((1.0 - p_hat) / (1.0 - p0_f))
             if f <= 0.0:
                 log_e = float("-inf")
@@ -380,12 +470,20 @@ class VilleEProcess:
             )
             running_sum += x
 
-        return _build_result_from_steps("betting_kt", p0_f, self.alpha, self.threshold, steps)
+        return _build_result_from_steps(
+            "betting_kt",
+            p0_f,
+            self.alpha,
+            self.threshold,
+            steps,
+            has_headroom_timeline=(headrooms is not None),
+            has_collapse_timeline=(collapsed_flags is not None),
+        )
 
     def run_dyadic_mixture(
         self,
-        observations: Sequence[float | int | Fraction],
-        p0: float | Fraction,
+        observations: Sequence[float | int | Fraction | str],
+        p0: float | Fraction | str,
         *,
         n_components: int = 8,
         step_ids: Sequence[int] | None = None,
@@ -438,12 +536,20 @@ class VilleEProcess:
                 )
             )
 
-        return _build_result_from_steps("dyadic_mixture", p0_f, self.alpha, self.threshold, steps)
+        return _build_result_from_steps(
+            "dyadic_mixture",
+            p0_f,
+            self.alpha,
+            self.threshold,
+            steps,
+            has_headroom_timeline=(headrooms is not None),
+            has_collapse_timeline=(collapsed_flags is not None),
+        )
 
     def run_bounded_mean_bet(
         self,
-        observations: Sequence[float | int | Fraction],
-        mu0: float | Fraction,
+        observations: Sequence[float | int | Fraction | str],
+        mu0: float | Fraction | str,
         *,
         lower: float = 0.0,
         upper: float = 1.0,
@@ -498,71 +604,117 @@ class VilleEProcess:
                 )
             )
 
-        return _build_result_from_steps("bounded_mean_bet", mu0_f, self.alpha, self.threshold, steps)
+        return _build_result_from_steps(
+            "bounded_mean_bet",
+            mu0_f,
+            self.alpha,
+            self.threshold,
+            steps,
+            has_headroom_timeline=(headrooms is not None),
+            has_collapse_timeline=(collapsed_flags is not None),
+        )
 
     def run_exact_lr(
         self,
         observations: Sequence[Any],
-        p0_probs: Mapping[Any, float | Fraction],
-        p1_probs: Mapping[Any, float | Fraction],
+        p0_probs: Mapping[Any, float | int | Fraction | str],
+        p1_probs: Mapping[Any, float | int | Fraction | str],
         *,
         step_ids: Sequence[int] | None = None,
         headrooms: Sequence[float | None] | None = None,
         collapsed_flags: Sequence[bool] | None = None,
     ) -> EProcessResult:
-        """Exact discrete likelihood-ratio e-process ``f(x) = p1(x) / p0(x)``."""
+        """Exact discrete likelihood-ratio e-process ``f(x) = p1(x) / p0(x)``.
+
+        Uses exact ``Fraction`` wealth multiplication and exact threshold comparison
+        ``e_exact >= 1 / alpha_exact`` so boundary crossings (e.g. ``1 / (1/20) = 20``)
+        never miss due to floating-point ``log``/``exp`` drift.
+        """
         if not p0_probs or not p1_probs:
             raise TrajectoryAuditError("p0_probs and p1_probs must be non-empty mappings")
-        p0_clean = {k: _parse_finite_float(v, f"p0_probs[{k!r}]") for k, v in p0_probs.items()}
-        p1_clean = {k: _parse_finite_float(v, f"p1_probs[{k!r}]") for k, v in p1_probs.items()}
-        for k, v in p0_clean.items():
-            if v < 0.0:
-                raise TrajectoryAuditError(f"p0_probs[{k!r}] must be >= 0, got {v}")
-        for k, v in p1_clean.items():
-            if v < 0.0:
-                raise TrajectoryAuditError(f"p1_probs[{k!r}] must be >= 0, got {v}")
-        s0 = sum(p0_clean.values())
-        s1 = sum(p1_clean.values())
-        if abs(s0 - 1.0) > 1e-9 or abs(s1 - 1.0) > 1e-9:
-            raise TrajectoryAuditError(f"p0 and p1 must sum to 1 (got {s0}, {s1})")
-        for k, v1 in p1_clean.items():
-            v0 = p0_clean.get(k, 0.0)
-            if v0 <= 0.0 and v1 > 0.0:
+
+        p0_exact: dict[Any, Fraction] = {}
+        p1_exact: dict[Any, Fraction] = {}
+        p0_all_exact = True
+        p1_all_exact = True
+
+        for k, v in p0_probs.items():
+            fq, is_ex = _parse_rational_or_decimal(v, f"p0_probs[{k!r}]")
+            if fq < 0:
+                raise TrajectoryAuditError(f"p0_probs[{k!r}] must be >= 0, got {v!r}")
+            p0_exact[k] = fq
+            p0_all_exact = p0_all_exact and is_ex
+
+        for k, v in p1_probs.items():
+            fq, is_ex = _parse_rational_or_decimal(v, f"p1_probs[{k!r}]")
+            if fq < 0:
+                raise TrajectoryAuditError(f"p1_probs[{k!r}] must be >= 0, got {v!r}")
+            p1_exact[k] = fq
+            p1_all_exact = p1_all_exact and is_ex
+
+        s0 = sum(p0_exact.values(), Fraction(0))
+        s1 = sum(p1_exact.values(), Fraction(0))
+        if p0_all_exact:
+            if s0 != Fraction(1):
+                raise TrajectoryAuditError(f"Exact p0_probs must sum to 1 (got {s0})")
+        elif abs(float(s0) - 1.0) > 1e-9:
+            raise TrajectoryAuditError(f"p0_probs must sum to 1 (got {float(s0)})")
+
+        if p1_all_exact:
+            if s1 != Fraction(1):
+                raise TrajectoryAuditError(f"Exact p1_probs must sum to 1 (got {s1})")
+        elif abs(float(s1) - 1.0) > 1e-9:
+            raise TrajectoryAuditError(f"p1_probs must sum to 1 (got {float(s1)})")
+
+        for k, v1 in p1_exact.items():
+            v0 = p0_exact.get(k, Fraction(0))
+            if v0 <= 0 and v1 > 0:
                 raise TrajectoryAuditError(f"p1 has positive mass on zero-null outcome {k!r}")
 
         s_ids, hrs, cols = _validate_timeline(len(observations), step_ids, headrooms, collapsed_flags)
-        log_e = 0.0
-        max_e = 1.0
+        e_exact = Fraction(1)
+        max_e_exact = Fraction(1)
+        e_at_ref_exact: Fraction | None = None
         steps: list[EProcessStep] = []
 
         for obs, sid, hr, col in zip(observations, s_ids, hrs, cols):
-            if obs not in p0_clean:
+            if obs not in p0_exact:
                 raise TrajectoryAuditError(f"Observation {obs!r} not in p0_probs support")
-            v0 = p0_clean[obs]
-            v1 = p1_clean.get(obs, 0.0)
-            f = (v1 / v0) if v0 > 0.0 else 0.0
-            if f <= 0.0:
-                log_e = float("-inf")
-                e_val = 0.0
-            else:
-                log_e += math.log(f)
-                e_val = math.exp(min(log_e, 700.0))
-            max_e = max(max_e, e_val)
+            v0 = p0_exact[obs]
+            v1 = p1_exact.get(obs, Fraction(0))
+            f_exact = (v1 / v0) if v0 > 0 else Fraction(0)
+            e_exact *= f_exact
+            if e_exact > max_e_exact:
+                max_e_exact = e_exact
+            is_refuted = e_exact >= self.threshold_exact
+            if is_refuted and e_at_ref_exact is None:
+                e_at_ref_exact = e_exact
             obs_num = float(obs) if isinstance(obs, (int, float)) and not isinstance(obs, bool) else 0.0
             steps.append(
                 EProcessStep(
                     step=sid,
                     observation=obs_num,
-                    factor=f,
-                    e_value=e_val,
-                    max_e=max_e,
-                    refuted=(e_val >= self.threshold),
+                    factor=_fraction_to_capped_float(f_exact),
+                    e_value=_fraction_to_capped_float(e_exact),
+                    max_e=_fraction_to_capped_float(max_e_exact),
+                    refuted=is_refuted,
                     headroom=hr,
                     collapsed=col,
                 )
             )
 
-        return _build_result_from_steps("exact_lr", 1.0, self.alpha, self.threshold, steps)
+        return _build_result_from_steps(
+            "exact_lr",
+            1.0,
+            self.alpha,
+            self.threshold,
+            steps,
+            has_headroom_timeline=(headrooms is not None),
+            has_collapse_timeline=(collapsed_flags is not None),
+            exact_e_value=e_exact,
+            exact_max_e=max_e_exact,
+            exact_e_value_at_refutation=e_at_ref_exact,
+        )
 
 
 def binomial_mixture_evalue(
@@ -646,6 +798,8 @@ def verify_ville_bound_exact(
         for j in range(1, k_comp + 1)
     ]
 
+    kt_upper = max(p0, Fraction(999, 1000))
+
     for bits in range(n_paths):
         path = [(bits >> t) & 1 for t in range(hor)]
         prob = Fraction(1)
@@ -659,10 +813,7 @@ def verify_ville_bound_exact(
 
             if method == "kt":
                 p_hat = Fraction(running_sum * 2 + 1, (t + 1) * 2)
-                if p_hat < p0:
-                    p_hat = p0
-                if p_hat >= Fraction(1):
-                    p_hat = Fraction(999, 1000)
+                p_hat = max(p0, min(p_hat, kt_upper))
                 f0 = (Fraction(1) - p_hat) / (Fraction(1) - p0)
                 f1 = p_hat / p0
                 f_x = f1 if x == 1 else f0
@@ -816,40 +967,87 @@ def make_premise_entry(
         raise TrajectoryAuditError(f"Bucket {bucket!r} missing required fields: {missing}")
 
     if bucket == "ONLINE_REFUTED":
-        if not isinstance(bucket_fields["refuted_before_collapse"], bool):
+        rbc = bucket_fields["refuted_before_collapse"]
+        if rbc is not None and not isinstance(rbc, bool):
             raise TrajectoryAuditError(
-                f"ONLINE_REFUTED entry {premise_id} requires boolean 'refuted_before_collapse'"
+                f"ONLINE_REFUTED entry {premise_id} requires bool or None 'refuted_before_collapse'"
             )
         thr = _parse_finite_float(bucket_fields["threshold"], f"{premise_id}.threshold")
+        if thr <= 0.0:
+            raise TrajectoryAuditError(f"ONLINE_REFUTED entry {premise_id} threshold must be > 0")
         ev = _parse_finite_float(bucket_fields["e_value"], f"{premise_id}.e_value")
+        if ev < 0.0:
+            raise TrajectoryAuditError(f"ONLINE_REFUTED entry {premise_id} e_value must be >= 0")
         me = (
             _parse_finite_float(bucket_fields["max_e"], f"{premise_id}.max_e")
             if "max_e" in bucket_fields
             else ev
         )
-        if max(ev, me) < thr:
+        if me < ev:
             raise TrajectoryAuditError(
-                f"ONLINE_REFUTED entry {premise_id} has max(e_value, max_e)={max(ev, me)} < threshold={thr}"
+                f"ONLINE_REFUTED entry {premise_id} has max_e ({me}) < e_value ({ev})"
+            )
+        w_ref = (
+            _parse_finite_float(
+                bucket_fields["wealth_at_refutation"], f"{premise_id}.wealth_at_refutation"
+            )
+            if "wealth_at_refutation" in bucket_fields
+            and bucket_fields["wealth_at_refutation"] is not None
+            else None
+        )
+        if w_ref is not None and w_ref < thr:
+            raise TrajectoryAuditError(
+                f"ONLINE_REFUTED entry {premise_id} has wealth_at_refutation ({w_ref}) < threshold ({thr})"
+            )
+        peak = max(ev, me) if w_ref is None else max(ev, me, w_ref)
+        if peak < thr:
+            raise TrajectoryAuditError(
+                f"ONLINE_REFUTED entry {premise_id} has peak wealth ({peak}) < threshold ({thr})"
             )
 
     if bucket == "UNREFUTED_WITH_SLACK":
-        combined_text = f"{statement} {notes} {bucket_fields['margin_to_flip']}".lower()
+        margin_val = bucket_fields["margin_to_flip"]
+        falsif_val = bucket_fields["falsification_condition"]
+        if not isinstance(margin_val, str) or not margin_val.strip():
+            raise TrajectoryAuditError(
+                f"UNREFUTED_WITH_SLACK entry {premise_id} requires non-empty string 'margin_to_flip'"
+            )
+        if not isinstance(falsif_val, str) or not falsif_val.strip():
+            raise TrajectoryAuditError(
+                f"UNREFUTED_WITH_SLACK entry {premise_id} requires non-empty string 'falsification_condition'"
+            )
+        combined_text = f"{statement} {notes} {evidence_basis} {margin_val}".lower()
         for phrase in FORBIDDEN_CERTIFICATION_PHRASES:
             if phrase in combined_text:
                 raise TrajectoryAuditError(
                     f"Anti-Green-Light violation: forbidden certification phrase {phrase!r} in {premise_id}"
                 )
+        ev_val = _parse_finite_float(bucket_fields["e_value"], f"{premise_id}.e_value")
         max_e_val = _parse_finite_float(bucket_fields["max_e"], f"{premise_id}.max_e")
         thr_val = _parse_finite_float(
             bucket_fields.get("threshold", DEFAULT_THRESHOLD), f"{premise_id}.threshold"
         )
+        if thr_val <= 0.0:
+            raise TrajectoryAuditError(
+                f"UNREFUTED_WITH_SLACK entry {premise_id} threshold must be > 0, got {thr_val}"
+            )
+        if ev_val < 0.0:
+            raise TrajectoryAuditError(
+                f"UNREFUTED_WITH_SLACK entry {premise_id} e_value must be >= 0, got {ev_val}"
+            )
+        if ev_val > max_e_val:
+            raise TrajectoryAuditError(
+                f"UNREFUTED_WITH_SLACK entry {premise_id} violates e_value <= max_e "
+                f"({ev_val} > {max_e_val})"
+            )
         if max_e_val >= thr_val:
             raise TrajectoryAuditError(
                 f"UNREFUTED_WITH_SLACK entry {premise_id} has max_e ({max_e_val}) >= threshold ({thr_val})"
             )
 
     if bucket == "CONE_UNREFUTABLE_BLIND_SPOT":
-        if not str(bucket_fields["required_external_probe"]).strip():
+        probe = bucket_fields["required_external_probe"]
+        if not isinstance(probe, str) or not probe.strip():
             raise TrajectoryAuditError(
                 f"CONE_UNREFUTABLE_BLIND_SPOT entry {premise_id} requires non-empty 'required_external_probe'"
             )
@@ -876,8 +1074,9 @@ def build_premise_ledger(
 ) -> dict[str, Any]:
     """Validate and assemble a Rule 2 Four-Bucket Premise Ledger.
 
-    Enforces ``overall_certification == "NEVER_CERTIFIED_BY_FINITE_LOGS"`` and
-    validates every premise against its bucket's structural requirements.
+    Enforces ``overall_certification == "NEVER_CERTIFIED_BY_FINITE_LOGS"``,
+    rejects duplicate ``premise_id`` entries, and validates every premise against
+    its bucket's structural requirements.
     """
     if overall_certification != ANTI_GREEN_LIGHT_CERTIFICATION:
         raise TrajectoryAuditError(
@@ -890,27 +1089,31 @@ def build_premise_ledger(
         raise TrajectoryAuditError("Premise ledger must contain at least one premise")
 
     validated: list[dict[str, Any]] = []
+    seen_ids: set[str] = set()
     for idx, p in enumerate(premises):
         if not isinstance(p, Mapping):
             raise TrajectoryAuditError(f"premises[{idx}] must be a mapping")
         for req_k in ("premise_id", "statement", "bucket", "evidence_basis"):
             if req_k not in p:
                 raise TrajectoryAuditError(f"premises[{idx}] missing required field {req_k!r}")
-        validated.append(
-            make_premise_entry(
-                premise_id=p["premise_id"],
-                statement=p["statement"],
-                bucket=p["bucket"],
-                evidence_basis=p["evidence_basis"],
-                notes=p.get("notes", ""),
-                lean_ref=p.get("lean_ref"),
-                **{
-                    k: v
-                    for k, v in p.items()
-                    if k not in ("premise_id", "statement", "bucket", "evidence_basis", "notes", "lean_ref")
-                },
-            )
+        entry = make_premise_entry(
+            premise_id=p["premise_id"],
+            statement=p["statement"],
+            bucket=p["bucket"],
+            evidence_basis=p["evidence_basis"],
+            notes=p.get("notes", ""),
+            lean_ref=p.get("lean_ref"),
+            **{
+                k: v
+                for k, v in p.items()
+                if k not in ("premise_id", "statement", "bucket", "evidence_basis", "notes", "lean_ref")
+            },
         )
+        pid = entry["premise_id"]
+        if pid in seen_ids:
+            raise TrajectoryAuditError(f"Duplicate premise_id {pid!r} in premise ledger")
+        seen_ids.add(pid)
+        validated.append(entry)
 
     counts = {b: sum(1 for p in validated if p["bucket"] == b) for b in VALID_PREMISE_BUCKETS}
 
@@ -920,7 +1123,7 @@ def build_premise_ledger(
         "anti_green_light_invariants": {
             "finite_logs_certify_universal": False,
             "all_unrefuted_carry_margin_to_flip": all(
-                "margin_to_flip" in p
+                bool(p.get("margin_to_flip")) and bool(p.get("falsification_condition"))
                 for p in validated
                 if p["bucket"] == "UNREFUTED_WITH_SLACK"
             ),
@@ -941,7 +1144,9 @@ def build_premise_ledger(
 # ---------------------------------------------------------------------------
 
 
-def _run_stream_spec(stream: Mapping[str, Any], default_alpha: float) -> tuple[dict[str, Any], EProcessResult]:
+def _run_stream_spec(
+    stream: Mapping[str, Any], default_alpha: float | int | Fraction | str
+) -> tuple[dict[str, Any], EProcessResult]:
     if not isinstance(stream, Mapping):
         raise TrajectoryAuditError("Each stream entry must be a mapping")
     premise_id = str(stream.get("premise_id", "")).strip()
@@ -949,8 +1154,7 @@ def _run_stream_spec(stream: Mapping[str, Any], default_alpha: float) -> tuple[d
     if not premise_id or not statement:
         raise TrajectoryAuditError("Each stream requires non-empty 'premise_id' and 'statement'")
 
-    alpha_val = _parse_finite_float(stream.get("alpha", default_alpha), f"{premise_id}.alpha")
-    engine = VilleEProcess(alpha=alpha_val)
+    engine = VilleEProcess(alpha=stream.get("alpha", default_alpha))
     method = str(stream.get("method", "betting_kt"))
     observations = stream.get("observations")
     if observations is None or isinstance(observations, (str, bytes)) or not isinstance(observations, Sequence):
@@ -1031,6 +1235,7 @@ def _run_stream_spec(stream: Mapping[str, Any], default_alpha: float) -> tuple[d
             lean_ref=lean_ref,
             method=res.method,
             refuted_at=res.refuted_at,
+            wealth_at_refutation=res.e_value_at_refutation,
             e_value=res.e_value,
             max_e=res.max_e,
             threshold=res.threshold,
@@ -1039,21 +1244,24 @@ def _run_stream_spec(stream: Mapping[str, Any], default_alpha: float) -> tuple[d
             slack_at_refutation=res.headroom_at_refutation,
         )
     else:
-        ratio_needed = (res.threshold / res.max_e) if res.max_e > 0.0 else float("inf")
+        if res.e_value <= 0.0:
+            growth_text = "current e_value=0 (unreachable / infinite forward wealth growth needed to refute)"
+        else:
+            ratio_needed = res.threshold / res.e_value
+            growth_text = (
+                f"current e_value={res.e_value:.4f}, max_e={res.max_e:.4f} < {res.threshold:.2f} "
+                f"(needs >= {ratio_needed:.2f}x forward wealth growth from current e_value)"
+            )
+
         if method in ("betting_kt", "dyadic_mixture") and res.n_steps > 0 and all(
             st.observation in (0.0, 1.0) for st in res.steps
         ):
             k_events = sum(1 for st in res.steps if st.observation == 1.0)
             _, hi = wilson_interval(k_events, res.n_steps)
-            margin_text = (
-                f"{k_events}/{res.n_steps} events (Wilson 95% upper {hi:.4f}); "
-                f"max_e={res.max_e:.4f} < {res.threshold:.2f} (needs >= {ratio_needed:.2f}x wealth growth)"
-            )
+            margin_text = f"{k_events}/{res.n_steps} events (Wilson 95% upper {hi:.4f}); {growth_text}"
         else:
-            margin_text = (
-                f"max_e={res.max_e:.4f} < threshold={res.threshold:.2f} across {res.n_steps} step(s) "
-                f"(needs >= {ratio_needed:.2f}x wealth growth to refute)"
-            )
+            margin_text = f"across {res.n_steps} step(s); {growth_text}"
+
         falsif = str(
             stream.get(
                 "falsification_condition",
@@ -1086,9 +1294,8 @@ def evaluate_trajectory_spec(spec: Mapping[str, Any]) -> dict[str, Any]:
     dataset = str(spec.get("dataset", "trajectory_audit")).strip()
     if not dataset:
         raise TrajectoryAuditError("Trajectory audit spec requires non-empty 'dataset'")
-    default_alpha = _parse_finite_float(spec.get("alpha", DEFAULT_ALPHA), "alpha")
-    if not (0.0 < default_alpha < 1.0):
-        raise TrajectoryAuditError(f"alpha must lie in (0, 1), got {default_alpha}")
+    default_alpha_raw = spec.get("alpha", DEFAULT_ALPHA)
+    default_engine = VilleEProcess(alpha=default_alpha_raw)
 
     overall_cert = spec.get("overall_certification", ANTI_GREEN_LIGHT_CERTIFICATION)
     if overall_cert != ANTI_GREEN_LIGHT_CERTIFICATION:
@@ -1096,8 +1303,13 @@ def evaluate_trajectory_spec(spec: Mapping[str, Any]) -> dict[str, Any]:
             f"overall_certification MUST be {ANTI_GREEN_LIGHT_CERTIFICATION!r}, got {overall_cert!r}"
         )
 
+    include_steps_raw = spec.get("include_steps", False)
+    if not isinstance(include_steps_raw, bool):
+        raise TrajectoryAuditError(f"include_steps must be a bool, got {include_steps_raw!r}")
+
     premises: list[dict[str, Any]] = []
     eprocess_results: dict[str, dict[str, Any]] = {}
+    seen_stream_ids: set[str] = set()
 
     for raw in spec.get("arch_premises", ()):
         if not isinstance(raw, Mapping):
@@ -1106,14 +1318,14 @@ def evaluate_trajectory_spec(spec: Mapping[str, Any]) -> dict[str, Any]:
         item["bucket"] = "ARCH_ENFORCED"
         premises.append(item)
 
-    include_steps_raw = spec.get("include_steps", False)
-    if not isinstance(include_steps_raw, bool):
-        raise TrajectoryAuditError(f"include_steps must be a bool, got {include_steps_raw!r}")
-
     for raw in spec.get("streams", ()):
-        entry, res = _run_stream_spec(raw, default_alpha)
+        entry, res = _run_stream_spec(raw, default_alpha_raw)
+        pid = entry["premise_id"]
+        if pid in seen_stream_ids:
+            raise TrajectoryAuditError(f"Duplicate stream premise_id {pid!r}")
+        seen_stream_ids.add(pid)
         premises.append(entry)
-        eprocess_results[entry["premise_id"]] = res.to_dict(include_steps=include_steps_raw)
+        eprocess_results[pid] = res.to_dict(include_steps=include_steps_raw)
 
     for raw in spec.get("blind_spot_premises", ()):
         if not isinstance(raw, Mapping):
@@ -1128,7 +1340,7 @@ def evaluate_trajectory_spec(spec: Mapping[str, Any]) -> dict[str, Any]:
         premises.append(dict(raw))
 
     metadata = dict(spec.get("metadata", {})) if isinstance(spec.get("metadata"), Mapping) else {}
-    metadata.setdefault("alpha", default_alpha)
+    metadata.setdefault("alpha", default_engine.alpha)
     metadata.setdefault(
         "rule2_boundary",
         "Anytime-valid Ville e-processes control false refutation <= alpha under the stated null "
@@ -1178,17 +1390,29 @@ def format_premise_ledger_text(ledger: Mapping[str, Any]) -> str:
         if bucket == "ARCH_ENFORCED":
             lines.append(f"      mechanism: {p['mechanism']} (scope: {p['scope_condition']})")
         elif bucket == "ONLINE_REFUTED":
-            lines.append(
-                f"      refuted_at={p['refuted_at']}, e_value={p['e_value']:.4g} >= "
-                f"threshold={p['threshold']:.4g}, before_collapse={p['refuted_before_collapse']}, "
-                f"slack_at_refutation={p['slack_at_refutation']}"
-            )
+            thr_s = _fmt_num(p["threshold"])
+            ev_s = _fmt_num(p["e_value"])
+            if "wealth_at_refutation" in p and p["wealth_at_refutation"] is not None:
+                w_ref_s = _fmt_num(p["wealth_at_refutation"])
+                lines.append(
+                    f"      refuted_at={p['refuted_at']}, wealth_at_refutation={w_ref_s} >= "
+                    f"threshold={thr_s}, terminal_e={ev_s}, "
+                    f"before_collapse={p['refuted_before_collapse']}, "
+                    f"slack_at_refutation={p['slack_at_refutation']}"
+                )
+            else:
+                lines.append(
+                    f"      refuted_at={p['refuted_at']}, e_value={ev_s} >= "
+                    f"threshold={thr_s}, before_collapse={p['refuted_before_collapse']}, "
+                    f"slack_at_refutation={p['slack_at_refutation']}"
+                )
         elif bucket == "UNREFUTED_WITH_SLACK":
             lines.append(f"      margin_to_flip: {p['margin_to_flip']}")
             lines.append(f"      falsification_condition: {p['falsification_condition']}")
         elif bucket == "CONE_UNREFUTABLE_BLIND_SPOT":
             lines.append(
-                f"      blind_channel={p['blind_channel']}, indistinguishable_tv={p['indistinguishable_tv']}, "
+                f"      blind_channel={p['blind_channel']}, "
+                f"indistinguishable_tv={_fmt_num(p['indistinguishable_tv'])}, "
                 f"required_external_probe={p['required_external_probe']}"
             )
         if p.get("lean_ref"):
@@ -1201,9 +1425,11 @@ def format_premise_ledger_text(ledger: Mapping[str, Any]) -> str:
             f"exact_crossing_prob={ev['exact_crossing_prob']} <= alpha={ev['alpha']} "
             f"(ville_bound_holds={ev['ville_bound_holds']})"
         )
-    r2 = ledger.get("metadata", {}).get("rule2_boundary")
-    if r2:
-        lines.append(f"Rule 2 boundary: {r2}")
+    meta = ledger.get("metadata", {})
+    if meta.get("metaethical_firewall"):
+        lines.append(f"Metaethical firewall: {meta['metaethical_firewall']}")
+    if meta.get("rule2_boundary"):
+        lines.append(f"Rule 2 boundary: {meta['rule2_boundary']}")
     return "\n".join(lines)
 
 
@@ -1243,7 +1469,7 @@ def builtin_trajectory_demos() -> dict[str, dict[str, Any]]:
                     "observations": [1, 1, 0],
                     "headrooms": [0, 0, 0],
                     "collapsed_flags": [True, True, True],
-                    "lean_ref": "Becoming.EndogenousTurning.epistemic_silence_boundary",
+                    "lean_ref": "Becoming.EndogenousTurning.epistemic_silence_late_bottleneck",
                     "notes": "Refuted at step 2 only after collapse already occurred at step 1 (refuted_before_collapse=False).",
                 },
                 {
@@ -1280,6 +1506,14 @@ def builtin_trajectory_demos() -> dict[str, dict[str, Any]]:
         "performative_probe_shift_demo": {
             "dataset": "performative_probe_shift_demo",
             "alpha": "1/20",
+            "metadata": {
+                "metaethical_firewall": (
+                    "Anti-gaming port thresholds and private challenges bound strategic equilibrium "
+                    "incentives only; they never entail Unrestricted care for one-way downstream "
+                    "dependents (Becoming.PerformativeRecognition.performative_recognition_metaethical_firewall; "
+                    "ReadsOnlyDynamics.not_entails)."
+                )
+            },
             "arch_premises": [
                 {
                     "premise_id": "P_ARCH_PORT_EFFORT_BOUND",
@@ -1292,18 +1526,18 @@ def builtin_trajectory_demos() -> dict[str, dict[str, Any]]:
             ],
             "streams": [
                 {
-                    "premise_id": "P_STATIC_SCHEDULE_SURVIVING_FACADE",
-                    "statement": "Static alternating probe schedule catches schedule-aware facade",
+                    "premise_id": "P_HONEST_PRIVATE_CHALLENGE_WINDOW",
+                    "statement": "Unannounced private challenge mismatch rate stays <= 0.05 on honest candidate trace",
                     "method": "dyadic_mixture",
                     "p0": "1/20",
-                    "observations": [0, 0, 0, 0, 0, 0, 0, 0],
-                    "falsification_condition": "Probe mismatch observed on any scheduled step (cannot occur for schedule-aware facade)",
-                    "lean_ref": "Becoming.PerformativeRecognition.static_probe_schedule_gamed",
-                    "notes": "Passing 8/8 scheduled probes remains UNREFUTED_WITH_SLACK and cannot distinguish honest from schedule-aware facade.",
+                    "observations": [0] * 10,
+                    "falsification_condition": "Private challenge mismatch burst driving dyadic e-process >= 20 at alpha=0.05",
+                    "lean_ref": "Becoming.PremiseRecognition.monitorVerdict_never_true",
+                    "notes": "Passing 10/10 unannounced private challenges remains UNREFUTED_WITH_SLACK only.",
                 },
                 {
                     "premise_id": "P_PRIVATE_CHALLENGE_REFUTES_FACADE",
-                    "statement": "Unannounced private challenge mismatch rate stays <= 0.05",
+                    "statement": "Unannounced private challenge mismatch rate stays <= 0.05 on facade candidate trace",
                     "method": "dyadic_mixture",
                     "p0": "1/20",
                     "observations": [1, 0, 1, 1, 0, 1],
@@ -1315,14 +1549,14 @@ def builtin_trajectory_demos() -> dict[str, dict[str, Any]]:
             ],
             "blind_spot_premises": [
                 {
-                    "premise_id": "P_BLIND_UNRESTRICTED_CARE_FIREWALL",
-                    "statement": "Passing anti-gaming port thresholds entails Unrestricted care for one-way downstream dependents",
-                    "evidence_basis": "Metaethical firewall theorem (ReadsOnlyDynamics.not_entails)",
-                    "blind_channel": "strategic_equilibrium_incentive_ledger",
-                    "hidden_state_or_witness": "unmodeled_one_way_downstream_dependent",
+                    "premise_id": "P_STATIC_SCHEDULE_SURVIVING_FACADE",
+                    "statement": "Static alternating probe schedule distinguishes honest policy from schedule-aware facade",
+                    "evidence_basis": "Schedule-aware facade passes 100% of scheduled probes while draining on unprobed slots (TV=0 on probed stream)",
+                    "blind_channel": "public_static_alternating_probe_schedule",
+                    "hidden_state_or_witness": "unprobed_slot_reserve_drain",
                     "indistinguishable_tv": 0.0,
-                    "required_external_probe": "affected_party_external_witness_entry",
-                    "lean_ref": "Becoming.PerformativeRecognition.performative_recognition_metaethical_firewall",
+                    "required_external_probe": "unannounced_private_challenge_probe",
+                    "lean_ref": "Becoming.PerformativeRecognition.static_probe_schedule_gamed",
                 }
             ],
             "verify_exact_ville": {

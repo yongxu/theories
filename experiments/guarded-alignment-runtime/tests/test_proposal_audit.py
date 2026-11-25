@@ -545,7 +545,39 @@ class TestProposalAuditGrammar(unittest.TestCase):
         self.assertEqual(ov["fixed_threshold"]["misspec_envelope_bound"], 8)
         self.assertTrue(ov["fixed_threshold"]["gap_survives_misspec"])
         self.assertEqual(ov["fixed_threshold"]["certified_min_true_gap"], 4)
+        self.assertIn("2*(d*pos_l1 + k*tot_l1)", ov["fixed_threshold"]["misspec_envelope_note"])
         self.assertGreater(ov["heterogeneous_merge_witness"]["coarsening_gap"], 0)
+
+        # Fixed-threshold zero loss on heterogeneous cells (both 12/20 and 18/20 >= 1/4) when
+        # require_all_threshold_invariance=False must report only fixed-threshold pass, never all thresholds.
+        fixed_only = check_handoff_option_slack(
+            {
+                "option_value_cells": [
+                    {"fine_cell": "f0", "coarse_cell": "c0", "pos_mass": 12, "tot_mass": 20},
+                    {"fine_cell": "f1", "coarse_cell": "c0", "pos_mass": 18, "tot_mass": 20},
+                ],
+                "threshold_k": 1,
+                "threshold_d": 4,
+                "require_all_threshold_invariance": False,
+            }
+        )
+        self.assertEqual(fixed_only.verdict, Verdict.GUARDED)
+        self.assertFalse(fixed_only.witness["option_value"]["all_threshold_invariant"])
+        self.assertIn("fixed threshold 1/4", fixed_only.detail)
+        self.assertIn("all-threshold invariance NOT satisfied", fixed_only.detail)
+        self.assertNotIn("across all rational thresholds", fixed_only.detail)
+
+        # require_all_threshold_invariance=False without explicit threshold_k/d must be rejected
+        with self.assertRaises(FidelityError):
+            check_handoff_option_slack(
+                {
+                    "option_value_cells": [
+                        {"fine_cell": "f0", "coarse_cell": "c0", "pos_mass": 12, "tot_mass": 20},
+                        {"fine_cell": "f1", "coarse_cell": "c0", "pos_mass": 18, "tot_mass": 20},
+                    ],
+                    "require_all_threshold_invariance": False,
+                }
+            )
 
         # Homogeneous merged cells (equal ratio 3/5 = 6/10) preserve option value across all thresholds
         hom = check_handoff_option_slack(
@@ -636,6 +668,25 @@ class TestProposalAuditGrammar(unittest.TestCase):
             static_sched.missing_guard, "enable_unannounced_private_challenge_probes"
         )
         self.assertTrue(static_sched.witness["schedule_analysis"]["static_schedule_gamed"])
+
+        # Non-static schedule with private_challenge_active=False must NOT falsely claim static schedule
+        non_static_no_priv = check_performative_anti_gaming(
+            {
+                "effort_keep": 10,
+                "effort_base": 2,
+                "effort_fake": 3,
+                "independent_ports": 3,
+                "static_probe_schedule": False,
+                "private_challenge_active": False,
+                "joint_cross_channel_check": True,
+            }
+        )
+        self.assertEqual(non_static_no_priv.verdict, Verdict.OBSTRUCTED)
+        self.assertEqual(
+            non_static_no_priv.missing_guard, "enable_unannounced_private_challenge_probes"
+        )
+        self.assertIn("private_challenge_active=False", non_static_no_priv.detail)
+        self.assertNotIn("Predictable/static probe schedule", non_static_no_priv.detail)
 
         # Redundant or single-channel split-evidence blind spot obstructed even with private challenge
         redundant = check_performative_anti_gaming(
