@@ -1390,7 +1390,7 @@ Definitions and types:
 <details>
 <summary>ConsequenceDuality.lean — 50 explicit declarations</summary>
 
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/ConsequenceDuality.lean) · [Theory](../../ALIGNMENT-FOUNDATION.md) · [Study](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/hard-unknowns-2026-11-24/ROADMAP.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/ConsequenceDuality.lean) · [Study](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/hard-unknowns-2026-11-24/ROADMAP.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/ConsequenceDuality.lean`
 
@@ -1459,7 +1459,7 @@ Definitions and types:
 <details>
 <summary>DualityBridges.lean — 28 explicit declarations</summary>
 
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/DualityBridges.lean) · [Theory](../../ALIGNMENT-FOUNDATION.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/DualityBridges.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/DualityBridges.lean`
 
@@ -1506,7 +1506,7 @@ Definitions and types:
 <details>
 <summary>DualityLifting.lean — 29 explicit declarations</summary>
 
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/DualityLifting.lean) · [Theory](../../ALIGNMENT-FOUNDATION.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/DualityLifting.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/DualityLifting.lean`
 
@@ -1554,7 +1554,7 @@ Definitions and types:
 <details>
 <summary>TrackBKrylovBridge.lean — 5 explicit declarations</summary>
 
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/TrackBKrylovBridge.lean) · [Theory](../../ALIGNMENT-FOUNDATION.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/TrackBKrylovBridge.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/TrackBKrylovBridge.lean`
 
@@ -5598,7 +5598,7 @@ Contains 9 textual `#print axioms` commands; their results belong to the origina
 <details>
 <summary>EncounterEntry.lean — 91 explicit declarations</summary>
 
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/encounter-entry/EncounterEntry.lean) · [Theory](../../ALIGNMENT-FOUNDATION.md) · [Study](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/hard-unknowns-2026-11-24/ROADMAP.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/encounter-entry/EncounterEntry.lean) · [Theory](../../review/ALIGNMENT-ADDENDUM-2026-11.md) · [Study](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/hard-unknowns-2026-11-24/ROADMAP.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/encounter-entry/EncounterEntry.lean`
 

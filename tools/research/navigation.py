@@ -244,14 +244,19 @@ SCREEN_TIME = '{{time:screen}}'
 
 
 def timed_paths(config=None, root=ROOT):
-    """The files the first screen's `{{time:PATH}}` fields name, which README depends on as it does on its readme_*
-    files (the render's input snapshot holds them)."""
+    """The files the first screen's `{{time:PATH}}` and live-metric fields name, which README depends on as it does on
+    its readme_* files (the render's input snapshot holds them)."""
+    from tools.research import live_metrics
     configured = (read(CONFIG) if config is None else config).get('readme_first_screen')
     p = root / configured if isinstance(configured, str) else None
     if p is None or not p.is_file():
         return []
-    return [root / arg for kind, arg in FIRST_SCREEN_FIELD.findall(p.read_text())
-            if kind == 'time' and arg not in ('screen', 'opening', 'notes')]
+    fields = FIRST_SCREEN_FIELD.findall(p.read_text())
+    paths = [root / arg for kind, arg in fields
+             if kind == 'time' and arg not in ('screen', 'opening', 'notes')]
+    if any(kind in live_metrics.PROVIDERS for kind, _ in fields):
+        paths.extend(live_metrics.input_paths(root))
+    return paths
 
 
 def first_screen(records, opening, config=None, root=ROOT, above='', below=''):
@@ -284,6 +289,12 @@ def first_screen(records, opening, config=None, root=ROOT, above='', below=''):
                 return str(tests_page.screen_count(arg, root))
             except tests_page.UnknownCount as e:
                 raise ValueError('readme_first_screen ' + str(e)) from None  # an Unreadable names the data itself
+        if kind in ('lean', 'periphery', 'runtime', 'atlas'):
+            from tools.research import live_metrics
+            try:
+                return live_metrics.metric(kind, arg, root)
+            except ValueError as e:
+                raise ValueError('readme_first_screen ' + str(e)) from None
         if kind == 'time':
             if arg == 'screen':
                 return m.group(0)

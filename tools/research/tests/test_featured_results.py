@@ -423,6 +423,20 @@ class FirstScreenTests(unittest.TestCase):
         self.assertNotIn('two premises', lead)
         self.assertNotIn('fixes scope', lead)
 
+    def test_first_screen_has_no_hardcoded_live_counts(self):
+        """README-FIRST-SCREEN.md must pull live module, theorem, periphery, runtime, and crosswalk counts from placeholders."""
+        raw = re.sub(r'<!--.*?-->', '', (registry.ROOT / FIRST_SCREEN).read_text(encoding='utf-8'), flags=re.S)
+        for token in (
+            '{{lean:closure_modules}}', '{{lean:core_modules}}', '{{lean:theorems}}', '{{lean:axioms}}',
+            '{{periphery:total}}', '{{periphery:mathlib}}', '{{periphery:non_mathlib}}',
+            '{{runtime:checks}}', '{{runtime:tests}}',
+            '{{atlas:dynamics}}', '{{atlas:crosswalk}}',
+            '{{count:registered}}', '{{count:recorded-checked}}',
+        ):
+            self.assertIn(token, raw)
+        for stale_literal in ('`444`', '`423`', '`22,334`', '`31,655`', '`1,183`'):
+            self.assertNotIn(stale_literal, raw)
+
     def test_the_tests_fields_fill_from_the_rows_naming_a_thesis(self):
         rows = [{'thesis': 'T1', 'outcome': 'mixed'}, {'thesis': 'T2, T3', 'outcome': 'failed'}, {'thesis': 'T3', 'outcome': 'held'}, {'thesis': '', 'outcome': 'passed'},
                 {'thesis': 'T4', 'outcome': 'dropped'}, {'thesis': 'T5', 'outcome': 'not-run'}, {'thesis': 'T6', 'outcome': 'refused'}, {'thesis': 'T7', 'outcome': 'not-rejected'}]

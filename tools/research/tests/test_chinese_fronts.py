@@ -327,7 +327,9 @@ class EditionsTests(unittest.TestCase):
         self.root = Path(temporary.name)
         for page, english in zh_fronts.tracked().items():
             if page != zh_fronts.TEMPLATE:
-                self.write(page, f'# 页\n\n{zh_fronts.nav_line(page)}\n\n*约 1 分钟读完。*\n\n正文。\n')
+                nav = (zh_fronts.nav_line(page) if page in zh_fronts.FRONTS
+                       else f'[English]({posixpath.relpath(english, posixpath.dirname(page) or ".")}) · [首页](README.zh.md)')
+                self.write(page, f'# 页\n\n{nav}\n\n*约 1 分钟读完。*\n\n正文。\n')
             self.write(english, f'# Page\n\n[中文](x.zh.md) · [One page](o.md)\n\nText of {english}.\n')
         self.write(zh_fronts.TEMPLATE, '<!-- note -->\n\n# 首\n\n{{nav}}\n\n正文。\n')
         held = {p: {'revised': '2026-11-08', 'english': zh_fronts.edition_digest((self.root / e).read_text(encoding='utf-8')),

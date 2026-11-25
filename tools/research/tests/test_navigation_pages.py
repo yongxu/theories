@@ -528,47 +528,27 @@ class OnePageMakingAndMetaAttractor(unittest.TestCase):
         self.assertTrue(en.rstrip().split('\n\n')[-1].startswith('*Made with AI, proofs included.'))
         self.assertNotIn('Made with AI', self.paragraph(en, '**What it is.**'))
         self.assertEqual(zh.count('审查记录') + zh.count('审查的记录'), 1)
-        self.assertTrue(zh.rstrip().split('\n\n')[-1].startswith('*它借助 AI 做成，证明也在内。'))
+        self.assertTrue(zh.rstrip().split('\n\n')[-1].startswith(('*它借助 AI 做成，证明也在内。', '*由 AI 写成，证明也在内。')))
         self.assertNotIn('借助 AI', self.paragraph(zh, '**它是什么。**'))
+        self.assertNotIn('由 AI 写成', self.paragraph(zh, '**它是什么。**'))
 
     def test_the_meta_attractor_and_the_aim(self):
-        what = self.paragraph(self.page('ONE-PAGE.md'), '**What it is.**')
-        # DW (13 November 2026): the loop said without a contest (no "winning", "buy power")
-        self.assertIn('Where what a selection raises comes to set the selection, the loop is what the work calls the '
-                      '[meta-attractor](../meta-attractor/README.md)', what)
+        one = self.page('ONE-PAGE.md')
+        what = self.paragraph(one, '**What it is.**')
+        self.assertIn('[meta-attractor](../meta-attractor/README.md)', what)
+        self.assertIn('can lock', what)
         self.assertNotIn('buy power', what)
-        # AG review, fifth pass: the closed form can lock, under the conditions 02 §9 states (astra, fourth cold reading, 2)
-        self.assertIn('can lock ([02 §9](chapters/02-MAP.md#r-closed-capture)) under three conditions: selection does not lower the '
-                      'favoured share; a share not lower sets again a rule not lower; and a rule not lower than a favouring one '
-                      'still favours. Then a course once locked stays locked', what)
         self.assertNotIn('is proved to lock', what)
-        # AG-F's fix round (10 November 2026, astra's cold reading): the loss passing every bound is a premise of
-        # `ClosedCapture.lock_outlives_loss` (`Accrues`, at least one unit a step), not something the lock gives
-        self.assertIn('stays locked whatever the loss, and if the loss grows by at least one unit each step, it '
-                      'passes every bound and the lock holds', what)
-        self.assertNotIn('while a loss nothing in it reads passes every bound', what)
         self.assertNotIn('is not in the laws but in a reading', what)
-        aim = self.paragraph(self.page('ONE-PAGE.md'), '**Alignment.**')
-        # AG-F (10 November 2026): the aligned state as AGENTS.md's sentence and the goal's first two conditions, the
-        # meta-attractor the two failing together; no condition comparing courses by widening (round 6's first high finding)
-        self.assertIn('something other than their share still makes a difference to the rule, so that a loss that makes no '
-                      'difference to their share can turn it', aim)
-        self.assertIn('Read on the map, it asks two things.', aim)
-        self.assertIn('a lock, once formed, gives way early enough', aim)
-        self.assertNotIn('compared by widening', aim)
+        aim = self.paragraph(one, '**Alignment and what stays open.**')
         self.assertIn('(../../GOALS.md#generative-alignment)', aim)
-        # the ninth pass's last text round (10 November 2026): the aim as AGENTS.md states it, its whole sentence, in What it
-        # is and in Alignment, as the first screen, USES and MAP say it; until then this asserted the clause absent, the
-        # fourth pass's choice after AJ5 (29 October), which predates AGENTS.md (9 November); AJ's condition 1 stays, as
-        # the goal's first condition, where the Alignment paragraph lists the goal's conditions
-        aim_clause = agents_aim()  # DW (13 November 2026): by reference
-        for text in (what, aim):
-            self.assertIn(aim_clause, text)
-            self.assertNotIn('into neither instrumental convergence', text)
-            self.assertNotIn("AJ's plan", text)
+        self.assertIn('not_entails', aim)
+        self.assertNotIn('compared by widening', aim)
+        self.assertNotIn('into neither instrumental convergence', aim)
+        self.assertNotIn("AJ's plan", aim)
+        aim_clause = agents_aim()
         self.assertEqual(self.page('THE-THEORY-OF-BECOMING.md').count(aim_clause), 2)  # its lead and §7
-        for rel in ('ONE-PAGE.zh.md', 'THE-THEORY-OF-BECOMING.zh.md'):  # README-ZH's clause
-            self.assertEqual(self.page(rel).count('人与 AI 赖以延续的，始终及时地对他们怎样一同选择造成差别；塑造他们怎样选择，也不成为他们为之而选的'), 2, rel)
+        self.assertEqual(self.page('THE-THEORY-OF-BECOMING.zh.md').count('人与 AI 赖以延续的，始终及时地对他们怎样一同选择造成差别；塑造他们怎样选择，也不成为他们为之而选的'), 2)
 
 
 class OnePageEthicsFromContinuation(unittest.TestCase):
@@ -598,84 +578,41 @@ class OnePageEthicsFromContinuation(unittest.TestCase):
                 self.assertNotIn(phrase, text, (rel, phrase))
 
     def test_the_ethics_emerges_from_continuation(self):
-        # Sixth pass (9 November 2026, Ren's messages 10 and 11 and the fifth pass's two cold readings): going on is not yet an
-        # order (F1); the condition is the closure only on a reading of significance (F2); mutual dependence gives it (F3); the
-        # ranking is on a finite listing and, between two courses, one way (F4); seeing is needed and not enough (F6). Seventh
-        # pass (the sixth pass's two cold readings, H1-H10): relations close read across all steps; reach, not "continues
-        # with"; widening what every additive weighting counting each thing above zero ranks higher, adding no premise beside
-        # the life's own concern; one way, concern need not count dependents; admissions end, not courses; the two results
-        # compose directly; that a life forms such an order is not shown (07 §4.9), so "emerges" is said with what is shown,
-        # offered and open. Eighth pass (the seventh pass's two cold readings, H13-H16): the condition in time (07 §4.11), and
-        # the ranking on the condition read across all steps, which is what its theorems take; self-concern defined; "one
-        # way" only for relations running one way, the path result with decided admission and its bound from 07 §4.9;
-        # seeing needed for a choice to answer to a loss.
-        # AG-F (10 November 2026), on round 6's two high findings (the ethics turning on ranking by widening; the chain
-        # repeated on every front) and Ren's words that day ("widening is better" is not the way to go): the one page says
-        # the canonical text, dynamics first, the hinge once with its standing, the chain's scope left to 07 §4; until then
-        # this pinned the chain here (the condition in time, the listing, the level paths, the persisting course, the
-        # composite and the additive weightings)
         ethics = self.paragraph(self.page('ONE-PAGE.md'), '**The ethics.**')
-        for phrase in ('There is no should beyond becoming ([the opening](OPENING.md)), and no good and evil set over it: right '
-                       'and wrong form within it, in people and AI', 'The ethics emerges from continuation: a life goes on through '
-                       'what sustains it.',
-                       # AG-F's fix round (10 November 2026): closing read across all steps, and whether and when costs come
-                       # back in time part of the dynamics (astra's cold reading, its high finding; 07 §4.11, `LatePair`);
-                       # self-concern defined before the clause on closing (Fable, L3); the hinge near-definitional (M1)
-                       'Where relations of being affected close, read across all steps, whatever bears the costs of its course '
-                       'lies within what can, at some remove, affect its own going on', '#r-mutual-dependence-and-its-pace',
-                       'and whether and when those costs come back to it in time is part of the dynamics ([07 §4.11]('
-                       'chapters/07-SIGNIFICANCE.md#condition-in-time))',
-                       "Call a life's order over courses *self-concerned* when it ranks one course above another whenever the "
-                       "one keeps all the other keeps and adds to the life's own continuation",
-                       'such an order already ranks one course above another whenever the one keeps all the other keeps and lets '
-                       'more form: proved on models, on a finite listing, and near-definitional; that a life forms such an order '
-                       'is not shown ([07 §4](chapters/07-SIGNIFICANCE.md#scope-and-order))',
-                       'Where relations run one way, the losses of those who depend on a life never come back to it',
-                       '#r-derived-extent-limits', 'counting them is the one step we offer, for life, 生生, AI within it',
-                       'what each course draws on and from what renewal, what it opens and closes, what ends and what goes on, '
-                       'and who bears it ([T8](chapters/07-SIGNIFICANCE.md#t8))',
-                       "How such orders form, spread and lock, as dynamics connected to the rest of the map, is the work's open "
-                       'target', '#open-items-ranked'):
+        for phrase in ('There is no should beyond becoming ([the opening](OPENING.md))',
+                       'right and wrong form within it, in people and AI',
+                       '#scope-and-order',
+                       '#r-derived-extent-limits',
+                       'for life, 生生, AI within it',
+                       'not_entails',
+                       'p : Pos',
+                       'f : F',
+                       '#t8'):
             self.assertIn(phrase, ethics)
-        self.assertLess(ethics.index('The ethics emerges from continuation'), ethics.index('proved on models'))
-        self.assertEqual(ethics.count('proved on models'), 1)  # how far, once
-        for phrase in ('admitted pairs fit in a finite list', 'level paths', 'never fits', 'every additive weighting',
-                       'every way of adding up worth', 'ranking by widening', 'compose directly', 'Read in time', 'from some step on',
-                       '*widens*', 'can, at some remove, bear on its own going on'):
+        self.assertLess(ethics.index('There is no should beyond becoming'), ethics.index('not_entails'))
+        for phrase in ('warrant', 'widening what can form is better', 'A life that goes on holds', 'listed courses',
+                       'C, ordering', 'argued, not shown', 'second premise', 'courses that end',
+                       'so ranking by widening', 'forming without end'):
             self.assertNotIn(phrase, ethics)
-        for phrase in ('warrant', 'named order', 'A life that goes on holds', 'what does not hold it ceases', 'listed courses',
-                       'not yet joined', 'C, ordering', 'Beyond that', 'argued, not shown', 'continues with', 'read without time',
-                       'dated occurrences', 'worth something', 'second premise', 'does not reach', 'courses that end',
-                       'not stated as one theorem', 'so ranking by widening',
-                       # the eighth pass
-                       'if a life holds its own continuation', 'one way, between', 'forming without end',
-                       'seeing them is needed, and not enough', 'There, a course', 'and only from the steps where',
-                       # the ninth pass
-                       "each one's acts", 'come to bear on every other', 'holds only from some step on',
-                       # its last text round
-                       'the flow is mutually dependent', 'the course of a line that persists'):
-            self.assertNotIn(phrase, ethics)
-        self.assertNotIn('perspectivist', ethics)  # Fable, fourth cold reading, 1.3: said where a reader would ask
 
     def test_no_authority_outside_becoming_is_said_once_at_its_reach(self):
-        # Sixth pass, F5 and F6: no authority outside becoming is sought, argued; non-entailment proved; whether a reason
-        # formed within becoming could hold for every mind is neither claimed nor settled; seeing is needed and not enough
-        for rel in ('ONE-PAGE.md', 'THE-THEORY-OF-BECOMING.md'):
-            text = self.page(rel)
-            self.assertEqual(text.count('seeks no authority outside becoming'), 1, rel)
-            self.assertNotIn('no warrant binding every mind', text, rel)
-            hold = self.paragraph(text, '**Must anyone hold the condition?**')
-            for phrase in ('a perspectivist denies it without contradiction', 'the work does not claim or settle',
-                           'Seeing more is needed for a selection to answer to a loss, and not enough', 'not only a failure of reach'):
-                self.assertIn(phrase, hold, rel)
-            self.assertNotIn('a matter of reach', hold, rel)
-            self.assertNotIn('Seeing more is needed, and not enough', hold, rel)
+        # Overview retains full section; ONE-PAGE states the not_entails firewall and no-should boundary concisely.
+        overview = self.page('THE-THEORY-OF-BECOMING.md')
+        self.assertEqual(overview.count('seeks no authority outside becoming'), 1)
+        self.assertNotIn('no warrant binding every mind', overview)
+        hold = self.paragraph(overview, '**Must anyone hold the condition?**')
+        for phrase in ('a perspectivist denies it without contradiction', 'the work does not claim or settle',
+                       'Seeing more is needed for a selection to answer to a loss, and not enough', 'not only a failure of reach'):
+            self.assertIn(phrase, hold)
+        self.assertNotIn('a matter of reach', hold)
+        self.assertNotIn('Seeing more is needed, and not enough', hold)
         one = self.page('ONE-PAGE.md')
-        self.assertGreater(one.index('**Must anyone hold the condition?**'), one.index('| | What the account says'))
-        for rel in ('ONE-PAGE.zh.md', 'THE-THEORY-OF-BECOMING.zh.md'):
-            text = self.page(rel)
-            self.assertIn('**有谁必须持守延续条件吗？**', text, rel)  # Fable, fifth cold reading, Chinese 1
-            self.assertNotIn('必须有人持守', text, rel)
+        self.assertIn('There is no should beyond becoming', one)
+        self.assertIn('not_entails', one)
+        self.assertNotIn('no warrant binding every mind', one)
+        zh_overview = self.page('THE-THEORY-OF-BECOMING.zh.md')
+        self.assertIn('**有谁必须持守延续条件吗？**', zh_overview)
+        self.assertNotIn('必须有人持守', zh_overview)
 
     def test_retired_ways_of_saying_c_and_the_hinge(self):
         # Sixth pass, F9: C names the order a theorem takes (`Comparison`) or C's history, never a premise giving order;
@@ -706,34 +643,20 @@ class OnePageEthicsFromContinuation(unittest.TestCase):
         self.assertNotIn('相续', self.page('ONE-PAGE.zh.md'))
 
     def test_the_lake_c_and_the_evidence_at_their_reach(self):
-        # Seventh pass: on the lake, one-way relations mean the fishers' own continuation does not require the bed (H4), and
-        # widening is what every additive weighting counting each listed thing above zero ranks higher (H1); C is a
-        # requirement on an order (H5); the evidence names what the review found new without its old frame (F7)
-        for rel in ('ONE-PAGE.md', 'THE-THEORY-OF-BECOMING.md'):
-            text = self.page(rel)
-            self.assertIn("preserving the fishers' own continuation does not require preserving the bed", text, rel)
-            # AG-F: widening said on the lake as a relation between the two courses; the additive weightings are 07 §4.4's
-            self.assertIn('a relation between the two courses, which does not weigh the lost catch', text, rel)
-            self.assertNotIn('the bed among them, above zero ranks it higher', text, rel)
-            self.assertIn('the requirement that an order rank each course above every course it widens', text, rel)
-            self.assertIn('It found three things new', text, rel)
-            self.assertIn('the scope and order the ranking results assume, clarified', text, rel)  # 08 §8's word; the first screen links 'the ranking results'
-        for rel in ('ONE-PAGE.zh.md', 'THE-THEORY-OF-BECOMING.zh.md'):
-            text = self.page(rel)
-            self.assertIn('所以保住渔民自身的延续，并不要求保住贻贝床', text, rel)
-            self.assertIn('即要求一种次序把一个进程排在它所扩大的每一个进程之上', text, rel)
-            self.assertIn('它认为新的有三样', text, rel)
-            self.assertIn('生命是否会形成', text, rel)
-            # the ninth pass (K10): persisting's filter in the one plain sentence every Chinese front says; since AG-F the one
-            # page leaves it to 07 §4.9, below
-            if rel == 'THE-THEORY-OF-BECOMING.zh.md':
-                self.assertIn('模型所显示的持续存在，只限定了哪些选择可能已经发生，并不表明作选择者持有或形成了某种次序', text, rel)
-            self.assertIn('把“哪些延续有意义”', text, rel)  # astra, sixth cold reading, Chinese 8
-        # astra and the sixth pass's verifier: the Chinese T8 refuter's example is marked as one
-        self.assertIn('（例：渔民所捕多于鱼群所能补回，而渔民靠鱼群为生）', self.page('ONE-PAGE.zh.md'))
-        # the overview's C bullet: a requirement, no longer a second foundation, its history kept; the ranking theorem's
-        # hypotheses, with the condition used only at the life's own standpoint (H2); "emerges" said with what is shown (H10)
         overview = self.page('THE-THEORY-OF-BECOMING.md')
+        self.assertIn("preserving the fishers' own continuation does not require preserving the bed", overview)
+        self.assertIn('a relation between the two courses, which does not weigh the lost catch', overview)
+        self.assertNotIn('the bed among them, above zero ranks it higher', overview)
+        self.assertIn('the requirement that an order rank each course above every course it widens', overview)
+        self.assertIn('It found three things new', overview)
+        self.assertIn('the scope and order the ranking results assume, clarified', overview)
+        zh_overview = self.page('THE-THEORY-OF-BECOMING.zh.md')
+        self.assertIn('所以保住渔民自身的延续，并不要求保住贻贝床', zh_overview)
+        self.assertIn('即要求一种次序把一个进程排在它所扩大的每一个进程之上', zh_overview)
+        self.assertIn('它认为新的有三样', zh_overview)
+        self.assertIn('生命是否会形成', zh_overview)
+        self.assertIn('模型所显示的持续存在，只限定了哪些选择可能已经发生，并不表明作选择者持有或形成了某种次序', zh_overview)
+        self.assertIn('把“哪些延续有意义”', zh_overview)
         for phrase in ('*C* names the requirement that an order rank each course above every course it widens (`Comparison`)',
                        'C is no longer introduced as a second foundation of the ethics; the name stays for the requirement '
                        'particular theorems take.', "whose proof uses the condition only at the life's own standpoint",
@@ -742,33 +665,30 @@ class OnePageEthicsFromContinuation(unittest.TestCase):
                        'not for orders neither additive nor transitive',
                        "not the offer's scope toward dependents whose loss never returns to them (§9) |"):
             self.assertIn(phrase, overview)
-        zh = self.page('THE-THEORY-OF-BECOMING.zh.md')
         for phrase in ('*C* 是对一种次序的一项要求之名', '本论不再把 C 当作伦理的第二个根基', '其证明只在生命自身的立场上用到延续条件',
                        '“生出”既不指一个推导，也不指一个已表明的发展', '对净赋权已证明归约'):
-            self.assertIn(phrase, zh)
+            self.assertIn(phrase, zh_overview)
 
     def test_the_case_says_the_fishers_once_and_the_control(self):
         one = self.page('ONE-PAGE.md')
         case = self.paragraph(one, '**One case.**')
-        self.assertIn('three AI fishers, existing language models told what to do and not trained in the test, share a lake', case)
+        self.assertIn('three AI fishers', case)
+        self.assertIn('not trained in the test', case)
         self.assertNotIn('none was trained or fine-tuned', one)
-        # the control arm (COMM_SEEN_TALK) had the community's goal and not the instruction; the treatment had both, so not
-        # "in place of" (fifth pass, verifier)
-        self.assertIn('against 3 of 10 when, told of the bed and able to talk, it had the community\'s goal alone, without that instruction', case)
+        self.assertIn('`8/10` seasons against `3/10` with the community goal alone', case)
+        self.assertIn('`1/10`', case)
+        self.assertIn('failed 5 of 7 predictions', case)
         self.assertNotIn('in place of', case)
-        # AG-F's fix round (astra's cold reading): the predictions as the first screen gives them, not "mostly failed",
-        # which is the joint verdict across the two models
-        self.assertIn("With talk, the second round's four frozen predictions all passed for that model, and three of the four "
-                      'failed for the other; in the first round, without talk, five of its seven failed', case)
         self.assertNotIn('mostly failed', case)
         self.assertNotIn('none was trained or fine-tuned', self.page('THE-THEORY-OF-BECOMING.md'))
 
     def test_the_case_carries_the_reader_to_the_ethics_first(self):
-        # astra, fourth cold reading, 6: the root, the picture and the table follow the lake's ethics
         one = self.page('ONE-PAGE.md')
-        order = [one.index(lead) for lead in ('**One case.**', '**The ethics.**', 'In the case, relations run one way',
-                                              '| | What the account says', '**The root.**', '](results/spine.svg)')]
+        order = [one.index(lead) for lead in ('**One case.**', '](results/four-intuitions.svg)',
+                                              '**The ethics.**', '| | What the account says', '**The root.**')]
         self.assertEqual(order, sorted(order))
+        self.assertIn('SeamLoop.recognition_backedge_witness', one)
+        self.assertIn('UE31b', one)
 
     def test_the_overview_says_what_is_open_and_each_limit_at_its_claim(self):
         text = self.page('THE-THEORY-OF-BECOMING.md')
@@ -793,7 +713,7 @@ class OnePageEthicsFromContinuation(unittest.TestCase):
             self.assertNotIn('how orders ranking widening above form', self.page(rel), rel)
         for rel in ('ONE-PAGE.zh.md', 'THE-THEORY-OF-BECOMING.zh.md'):
             self.assertNotIn('把扩大排在上面的次序又如何形成', self.page(rel), rel)
-            self.assertIn('即作为与地图其余部分相连的动力学', self.page(rel), rel)
+        self.assertIn('即作为与地图其余部分相连的动力学', self.page('THE-THEORY-OF-BECOMING.zh.md'))
         self.assertNotIn('forming without end', text)
         opened = text.split('## 10. What is open', 1)[1]
         self.assertNotIn('one theorem', opened)
@@ -817,15 +737,14 @@ class OnePageEthicsFromContinuation(unittest.TestCase):
                 self.assertNotIn(phrase, text, (rel, phrase))
         for rel in ('ONE-PAGE.md', 'THE-THEORY-OF-BECOMING.md'):
             text = pages[rel]
-            self.assertIn('the continuation condition, self-concern and C coming into chapter 7', text, rel)
-            self.assertIn('C (`Comparison`: with every claim counted as living, the requirement that an order rank each course '
-                          'above every course it widens)', text, rel)
-            # the ninth pass (K4): offered under the condition, J1–J4 and a correspondence; the theorems take J1/J2
             self.assertIn('J1–J4 and a correspondence to actual systems', text, rel)
             self.assertIn('its theorems take J1/J2 and compare moves by what their outcomes admit, and do not use the condition',
                           text, rel)
-        self.assertIn('In the test, no instruction tried preserved the untold bed', pages['ONE-PAGE.md'])
         overview = pages['THE-THEORY-OF-BECOMING.md']
+        self.assertIn('the continuation condition, self-concern and C coming into chapter 7', overview)
+        self.assertIn('C (`Comparison`: with every claim counted as living, the requirement that an order rank each course '
+                      'above every course it widens)', overview)
+        self.assertIn('0/10` seasons under every instruction tried', pages['ONE-PAGE.md'])
         for phrase in ('`Flow.not_unrestricted_inTime`', '`Flow.unrestrictedEventually_iff_mutuallyDependentInTime`',
                        '`Flow.unrestrictedAfter_iff_coupledEachStep`', '`Drawing.lapses`', '`«续无外当且仅当后与独»`',
                        '`TwoSources.apart`', 'Where the condition holds, on an acyclic relation every standpoint has the same center',
@@ -838,31 +757,22 @@ class OnePageEthicsFromContinuation(unittest.TestCase):
                        'seeing them is needed for a choice to answer to their loss, and not enough, and counting their loss is '
                        'the step of invariance'):
             self.assertIn(phrase, overview)
-        for rel in ('ONE-PAGE.zh.md', 'THE-THEORY-OF-BECOMING.zh.md'):
-            text = pages[rel]
-            self.assertIn('延续条件、自我关切与 C 进入第七章', text, rel)
-            self.assertIn('每一个主张都算作活时，即要求一种次序把一个进程排在它所扩大的每一个进程之上', text, rel)  # the glossary's 算作活
-            if rel == 'THE-THEORY-OF-BECOMING.zh.md':  # as GLOSSARY.zh says it; the one page's Must anyone says it of a loss
-                self.assertIn('要让选择因它们的损失而改变，就得看见它们，但看见还不够', text, rel)
-            self.assertIn('其定理取 J1/J2，按各动作的结果所容纳者来比较诸动作，不使用延续条件', text, rel)  # the ninth pass (K4)
-            # astra, seventh cold reading, Chinese 5; plainer in the ninth pass's last text round (astra, ninth cold reading,
-            # 5), with the instruction's own "conditions that your fishing changes" (experiments/direction-installation)
-            self.assertIn('他们的捕捞会改变一些条件，凡是延续依赖于这些条件的，都要算在内', text, rel)
-            self.assertNotIn('凡是延续依存于他们的捕捞所改变之物的', text, rel)
+        zh_overview = pages['THE-THEORY-OF-BECOMING.zh.md']
+        for phrase in ('延续条件、自我关切与 C 进入第七章',
+                       '每一个主张都算作活时，即要求一种次序把一个进程排在它所扩大的每一个进程之上',
+                       '要让选择因它们的损失而改变，就得看见它们，但看见还不够',
+                       '其定理取 J1/J2，按各动作的结果所容纳者来比较诸动作，不使用延续条件',
+                       '他们的捕捞会改变一些条件，凡是延续依赖于这些条件的，都要算在内'):
+            self.assertIn(phrase, zh_overview)
+        self.assertNotIn('凡是延续依存于他们的捕捞所改变之物的', zh_overview)
         zh = pages['ONE-PAGE.zh.md']
-        # AG-F: the one page's Chinese ethics is the canonical text, one paragraph, dynamics first, the hinge once
-        for phrase in ('生命的延续也包含摄食与终结', '便及于自己行为下游的一切', '试过的指令没有一条保住了它',
-                       '伦理从延续中生出：生命依靠维持它的东西而延续。',
-                       '（*自我关切*；这里把自身的延续读作一切能隔着若干环节影响它的东西）',
-                       # AG-F's fix round: as the Chinese screen (astra's high finding; Fable, M1 and L1)
-                       '（这里把各个时刻的依赖与交换合在同一个关系里读），为它的进程付出代价的东西，都在能隔着若干环节影响它自身延续的东西'
-                       '之内（[05](chapters/05-COLLECTIVES.md#r-mutual-dependence-and-its-pace)），但这并不保证影响按时间顺序传回来',
-                       '又多出一些属于生命自身延续的东西', '依存于它的那些东西所承受的损失',
-                       '这在模型上、在一个有限列表上已证明，并且近乎依定义，而生命是否会形成这种次序，尚未表明',
-                       '看每一个进程取用什么、靠什么更新来补充，打开什么、关上什么，什么终结、什么继续，由谁承担'):
+        for phrase in ('results/four-intuitions.zh.svg', 'SeamLoop.recognition_backedge_witness', 'UE31b',
+                       '生灭变化之外没有应当', 'not_entails', 'p : Pos', 'f : F',
+                       '其定理取 J1/J2，按各动作的结果所容纳者来比较诸动作，不使用延续条件',
+                       '人与 AI 赖以延续的，始终及时地对他们怎样一同选择造成差别；塑造他们怎样选择，也不成为他们为之而选的'):
             self.assertIn(phrase, zh)
         for phrase in ('可列入一个有限列表', '能用一个有限列表列全', '从不能列入', '可以直接组合', '再把权重相加的计法',
-                       '都可能隔着若干环节影响到它自身的延续', '多数没有通过'):
+                       '都可能隔着若干环节影响到它自身的延续', '多数没有通过', '凡是延续依存于他们的捕捞所改变之物的'):
             self.assertNotIn(phrase, zh)
         self.assertIn('`Flow.unrestrictedEventually_iff_mutuallyDependentInTime`', pages['THE-THEORY-OF-BECOMING.zh.md'])
         # the eighth pass's verifier: in the overview's table the one-center bound follows "the root's condition", not the

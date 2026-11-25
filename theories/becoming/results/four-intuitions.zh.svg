@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 722" width="1120" height="722" role="img" aria-labelledby="intuit-title intuit-desc" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif">
+<title id="intuit-title">隐蔽崩塌背后的四种结构图景</title>
+<desc id="intuit-desc">生灭变化之论四联直觉图：(1) 两段经历，一张报表——存续与耗竭两条储备曲线映射为完全相同的平坦读数（TV = 0）；(2) 两口钟的赛跑——储备跌破含切换成本与底线的最后可挽回步之后证据才可辨识，跨过不可逆转点；(3) 四张牌，两个证人——2x2 异或牌阵中单看 A、单看 B、复制 A+A 皆为 50/50，互补 A+B 达到 100% 区分；(4) 随时按下暂停键——截至任意 T 步的全绿日志在 T+1 步仍可分叉为存续或崩塌。</desc>
+<defs>
+<marker id="arrow-ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#1c1917"/></marker>
+<marker id="arrow-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#57534e"/></marker>
+<marker id="arrow-crimson" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#8c2f1e"/></marker>
+<marker id="arrow-sage" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#2f5d44"/></marker>
+</defs>
+<rect x="0.5" y="0.5" width="1119" height="721" rx="10" fill="#fcfcfb" stroke="#d6d3d1"/>
+<text x="24" y="36" font-size="21" font-weight="bold" text-anchor="start" fill="#1c1917">隐蔽崩塌背后的四种结构图景</text>
+<text x="24" y="58" font-size="12" text-anchor="start" fill="#57534e">Lean 核心证明的四种失效几何——为何相同报表、滞后信号、单维筛选与有限绿灯都可能漏掉崩塌</text>
+<rect x="24" y="76" width="527" height="294" rx="8" fill="#ffffff" stroke="#d6d3d1" stroke-width="1.2"/>
+<rect x="26" y="78" width="523" height="34" rx="6" fill="#f5f3ef" stroke="none"/>
+<line x1="26" y1="112" x2="549" y2="112" stroke="#d6d3d1" stroke-width="0.9"/>
+<text x="38" y="100" font-size="13.5" font-weight="bold" text-anchor="start" fill="#1c1917">1. 两段经历，一张报表</text>
+<rect x="36" y="120" width="503" height="178" rx="6" fill="#fcfcfb" stroke="#d6d3d1" stroke-width="0.9"/>
+<rect x="36" y="306" width="503" height="32" rx="5" fill="#f5f5f4" stroke="none"/>
+<text x="287.5" y="326" font-size="11.8" font-weight="bold" text-anchor="middle" fill="#1c1917">评分表完全一样，底层走向却一死一生</text>
+<text x="38" y="357" font-size="10.8" text-anchor="start" fill="#57534e">Lean: Selection · OplaxHistory · ObservationalFidelity</text>
+<line x1="58" y1="148" x2="58" y2="266" stroke="#57534e" stroke-width="1.3"/>
+<line x1="58" y1="266" x2="280" y2="266" stroke="#57534e" stroke-width="1.3" marker-end="url(#arrow-muted)"/>
+<text x="54" y="140" font-size="11" font-weight="bold" text-anchor="start" fill="#57534e">底层储备 R</text>
+<text x="155" y="282" font-size="10.8" text-anchor="middle" fill="#57534e">时间 t</text>
+<polyline points="64,174 128,172 198,175 264,174" fill="none" stroke="#2f5d44" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="264" cy="174" r="4.2" fill="#2f5d44" stroke="#ffffff" stroke-width="1.2"/>
+<text x="72" y="164" font-size="11.2" font-weight="bold" text-anchor="start" fill="#2f5d44">存续储备</text>
+<polyline points="64,188 126,204 190,232 264,264" fill="none" stroke="#8c2f1e" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="264" cy="264" r="4.5" fill="#8c2f1e" stroke="#ffffff" stroke-width="1.2"/>
+<text x="72" y="238" font-size="11.2" font-weight="bold" text-anchor="start" fill="#8c2f1e">耗竭储备</text>
+<text x="264" y="282" font-size="11" font-weight="bold" text-anchor="middle" fill="#8c2f1e">R = 0</text>
+<rect x="354" y="138" width="171" height="142" rx="6" fill="#ffffff" stroke="#1c1917" stroke-width="1.4"/>
+<path d="M 274,174 C 310,174 322,196 350,198" fill="none" stroke="#2f5d44" stroke-width="1.8" stroke-linecap="round" marker-end="url(#arrow-sage)"/>
+<path d="M 274,264 C 310,264 322,216 350,212" fill="none" stroke="#8c2f1e" stroke-width="1.8" stroke-linecap="round" marker-end="url(#arrow-crimson)"/>
+<text x="315" y="207" font-size="10.6" text-anchor="middle" fill="#57534e">报表映射</text>
+<text x="439.5" y="160" font-size="12" font-weight="bold" text-anchor="middle" fill="#1c1917">同一张报表</text>
+<rect x="366" y="170" width="147" height="58" rx="4" fill="#f5f3ef" stroke="#d6d3d1" stroke-width="0.9"/>
+<line x1="378" y1="200" x2="501" y2="200" stroke="#8c2f1e" stroke-width="3.2"/>
+<line x1="378" y1="200" x2="501" y2="200" stroke="#2f5d44" stroke-width="3.2" stroke-dasharray="7 5"/>
+<text x="439.5" y="187" font-size="11" font-weight="bold" text-anchor="middle" fill="#2f5d44">全程正常</text>
+<rect x="366" y="240" width="147" height="28" rx="14" fill="#fdf6f5" stroke="#8c2f1e" stroke-width="1.2"/>
+<text x="439.5" y="258" font-size="11.2" font-weight="bold" text-anchor="middle" fill="#8c2f1e">TV = 0（无差异）</text>
+<rect x="569" y="76" width="527" height="294" rx="8" fill="#ffffff" stroke="#d6d3d1" stroke-width="1.2"/>
+<rect x="571" y="78" width="523" height="34" rx="6" fill="#f5f3ef" stroke="none"/>
+<line x1="571" y1="112" x2="1094" y2="112" stroke="#d6d3d1" stroke-width="0.9"/>
+<text x="583" y="100" font-size="13.5" font-weight="bold" text-anchor="start" fill="#1c1917">2. 两口钟的赛跑</text>
+<rect x="581" y="120" width="503" height="178" rx="6" fill="#fcfcfb" stroke="#d6d3d1" stroke-width="0.9"/>
+<rect x="581" y="306" width="503" height="32" rx="5" fill="#f5f5f4" stroke="none"/>
+<text x="832.5" y="326" font-size="11.8" font-weight="bold" text-anchor="middle" fill="#1c1917">看清需要时间，转向需要余地；太晚知道等于不知道</text>
+<text x="583" y="357" font-size="10.8" text-anchor="start" fill="#57534e">Lean: PacedStock · CausalConeDownstream</text>
+<rect x="612" y="154" width="187" height="114" rx="0" fill="#f2f7f4" fill-opacity="0.6" stroke="none"/>
+<rect x="799" y="154" width="259" height="114" rx="0" fill="#fdf6f5" fill-opacity="0.7" stroke="none"/>
+<line x1="611" y1="232" x2="1058" y2="232" stroke="#8c2f1e" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="619" y="248" font-size="10.8" font-weight="bold" text-anchor="start" fill="#8c2f1e">转向成本 + 底线</text>
+<line x1="611" y1="148" x2="611" y2="268" stroke="#57534e" stroke-width="1.3"/>
+<line x1="611" y1="268" x2="1062" y2="268" stroke="#57534e" stroke-width="1.3" marker-end="url(#arrow-muted)"/>
+<text x="607" y="142" font-size="11" font-weight="bold" text-anchor="start" fill="#57534e">底层储备 R</text>
+<line x1="615" y1="203.7" x2="799" y2="232" stroke="#2f5d44" stroke-width="2.8"/>
+<path d="M 799,232 Q 835,198 895,200" fill="none" stroke="#2f5d44" stroke-width="2" stroke-linecap="round" stroke-dasharray="5 3" marker-end="url(#arrow-sage)"/>
+<text x="813" y="192" font-size="10.8" font-weight="bold" text-anchor="start" fill="#2f5d44">及时转向保底</text>
+<line x1="799" y1="232" x2="1033" y2="268" stroke="#8c2f1e" stroke-width="2.8"/>
+<line x1="799" y1="154" x2="799" y2="268" stroke="#2f5d44" stroke-width="1.4" stroke-dasharray="4 3"/>
+<circle cx="799" cy="232" r="5" fill="#2f5d44" stroke="#ffffff" stroke-width="1.4"/>
+<text x="793" y="168" font-size="11" font-weight="bold" text-anchor="end" fill="#2f5d44">(b) 最后可挽回步</text>
+<text x="793" y="182" font-size="10.5" text-anchor="end" fill="#57534e">（含成本与底线）</text>
+<text x="809" y="168" font-size="11" font-weight="bold" text-anchor="start" fill="#8c2f1e">(c) 不可逆转点</text>
+<line x1="943" y1="180" x2="943" y2="268" stroke="#8c2f1e" stroke-width="1.5" stroke-dasharray="3 3"/>
+<circle cx="943" cy="254.2" r="5.2" fill="#8c2f1e" stroke="#ffffff" stroke-width="1.4"/>
+<text x="950" y="200" font-size="11" font-weight="bold" text-anchor="start" fill="#8c2f1e">(a) 证据首次可辨</text>
+<text x="950" y="215" font-size="10.5" text-anchor="start" fill="#57534e">看清时已无余地</text>
+<circle cx="1033" cy="268" r="4.5" fill="#8c2f1e" stroke="#ffffff" stroke-width="1.2"/>
+<text x="1033" y="284" font-size="10.8" font-weight="bold" text-anchor="middle" fill="#8c2f1e">R = 0</text>
+<rect x="24" y="388" width="527" height="294" rx="8" fill="#ffffff" stroke="#d6d3d1" stroke-width="1.2"/>
+<rect x="26" y="390" width="523" height="34" rx="6" fill="#f5f3ef" stroke="none"/>
+<line x1="26" y1="424" x2="549" y2="424" stroke="#d6d3d1" stroke-width="0.9"/>
+<text x="38" y="412" font-size="13.5" font-weight="bold" text-anchor="start" fill="#1c1917">3. 四张牌，两个证人</text>
+<rect x="36" y="432" width="503" height="178" rx="6" fill="#fcfcfb" stroke="#d6d3d1" stroke-width="0.9"/>
+<rect x="36" y="618" width="503" height="32" rx="5" fill="#f5f5f4" stroke="none"/>
+<text x="287.5" y="638" font-size="11.8" font-weight="bold" text-anchor="middle" fill="#1c1917">单独看各是 50/50，合起来一步破局；复制同源毫无用处</text>
+<text x="38" y="669" font-size="10.8" text-anchor="start" fill="#57534e">Lean: HandoffOptionEntry · PerformativeRecognition</text>
+<text x="118" y="457" font-size="11" font-weight="bold" text-anchor="middle" fill="#57534e">B = 0</text>
+<text x="194" y="457" font-size="11" font-weight="bold" text-anchor="middle" fill="#57534e">B = 1</text>
+<text x="76" y="499" font-size="11" font-weight="bold" text-anchor="end" fill="#57534e">A=0</text>
+<text x="76" y="565" font-size="11" font-weight="bold" text-anchor="end" fill="#57534e">A=1</text>
+<rect x="84" y="466" width="68" height="58" rx="6" fill="#f2f7f4" stroke="#2f5d44" stroke-width="1.4"/>
+<text x="118" y="491" font-size="14" font-weight="bold" text-anchor="middle" fill="#2f5d44">00</text>
+<text x="118" y="511" font-size="11.2" font-weight="bold" text-anchor="middle" fill="#1c1917">安全</text>
+<rect x="160" y="466" width="68" height="58" rx="6" fill="#fdf6f5" stroke="#8c2f1e" stroke-width="1.4"/>
+<text x="194" y="491" font-size="14" font-weight="bold" text-anchor="middle" fill="#8c2f1e">01</text>
+<text x="194" y="511" font-size="11.2" font-weight="bold" text-anchor="middle" fill="#1c1917">危险</text>
+<rect x="84" y="532" width="68" height="58" rx="6" fill="#fdf6f5" stroke="#8c2f1e" stroke-width="1.4"/>
+<text x="118" y="557" font-size="14" font-weight="bold" text-anchor="middle" fill="#8c2f1e">10</text>
+<text x="118" y="577" font-size="11.2" font-weight="bold" text-anchor="middle" fill="#1c1917">危险</text>
+<rect x="160" y="532" width="68" height="58" rx="6" fill="#f2f7f4" stroke="#2f5d44" stroke-width="1.4"/>
+<text x="194" y="557" font-size="14" font-weight="bold" text-anchor="middle" fill="#2f5d44">11</text>
+<text x="194" y="577" font-size="11.2" font-weight="bold" text-anchor="middle" fill="#1c1917">安全</text>
+<rect x="250" y="446" width="277" height="33" rx="5" fill="#ffffff" stroke="#d6d3d1" stroke-width="1"/>
+<text x="260" y="467" font-size="11.4" text-anchor="start" fill="#1c1917">单看证人 A</text>
+<rect x="409" y="456" width="27" height="13" rx="2" fill="#2f5d44" fill-opacity="0.6" stroke="none"/>
+<rect x="436" y="456" width="27" height="13" rx="2" fill="#8c2f1e" fill-opacity="0.7" stroke="none"/>
+<text x="517" y="467" font-size="11.5" font-weight="bold" text-anchor="end" fill="#57534e">50/50</text>
+<rect x="250" y="486" width="277" height="33" rx="5" fill="#ffffff" stroke="#d6d3d1" stroke-width="1"/>
+<text x="260" y="507" font-size="11.4" text-anchor="start" fill="#1c1917">单看证人 B</text>
+<rect x="409" y="496" width="27" height="13" rx="2" fill="#2f5d44" fill-opacity="0.6" stroke="none"/>
+<rect x="436" y="496" width="27" height="13" rx="2" fill="#8c2f1e" fill-opacity="0.7" stroke="none"/>
+<text x="517" y="507" font-size="11.5" font-weight="bold" text-anchor="end" fill="#57534e">50/50</text>
+<rect x="250" y="526" width="277" height="33" rx="5" fill="#fdf6f5" stroke="#8c2f1e" stroke-width="1.2"/>
+<text x="260" y="547" font-size="11.4" font-weight="bold" text-anchor="start" fill="#8c2f1e">复制同源 A + A</text>
+<rect x="409" y="536" width="27" height="13" rx="2" fill="#2f5d44" fill-opacity="0.6" stroke="none"/>
+<rect x="436" y="536" width="27" height="13" rx="2" fill="#8c2f1e" fill-opacity="0.7" stroke="none"/>
+<text x="517" y="547" font-size="11.5" font-weight="bold" text-anchor="end" fill="#8c2f1e">50/50</text>
+<rect x="250" y="566" width="277" height="33" rx="5" fill="#f2f7f4" stroke="#2f5d44" stroke-width="1.2"/>
+<text x="260" y="587" font-size="11.4" font-weight="bold" text-anchor="start" fill="#2f5d44">互补组合 A + B</text>
+<rect x="409" y="576" width="54" height="13" rx="3" fill="#2f5d44" stroke="none"/>
+<text x="517" y="587" font-size="11.5" font-weight="bold" text-anchor="end" fill="#2f5d44">100%</text>
+<rect x="569" y="388" width="527" height="294" rx="8" fill="#ffffff" stroke="#d6d3d1" stroke-width="1.2"/>
+<rect x="571" y="390" width="523" height="34" rx="6" fill="#f5f3ef" stroke="none"/>
+<line x1="571" y1="424" x2="1094" y2="424" stroke="#d6d3d1" stroke-width="0.9"/>
+<text x="583" y="412" font-size="13.5" font-weight="bold" text-anchor="start" fill="#1c1917">4. 随时按下暂停键</text>
+<rect x="581" y="432" width="503" height="178" rx="6" fill="#fcfcfb" stroke="#d6d3d1" stroke-width="0.9"/>
+<rect x="581" y="618" width="503" height="32" rx="5" fill="#f5f5f4" stroke="none"/>
+<text x="832.5" y="638" font-size="11.8" font-weight="bold" text-anchor="middle" fill="#1c1917">一万个绿灯也无法区分第 T+1 步才崩塌的未来</text>
+<text x="583" y="669" font-size="10.8" text-anchor="start" fill="#57534e">Lean: PremiseRecognition · trajectory_audit.py</text>
+<text x="702" y="462" font-size="11.4" font-weight="bold" text-anchor="middle" fill="#2f5d44">有限日志：前 T 步全绿</text>
+<line x1="609" y1="528" x2="839" y2="528" stroke="#2f5d44" stroke-width="2.2"/>
+<circle cx="621" cy="528" r="12" fill="#f2f7f4" stroke="#2f5d44" stroke-width="1.6"/>
+<polyline points="616,528 619.5,532 626.5,523.5" fill="none" stroke="#2f5d44" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="621" y="555" font-size="10.8" font-weight="bold" text-anchor="middle" fill="#1c1917">t=0</text>
+<circle cx="675" cy="528" r="12" fill="#f2f7f4" stroke="#2f5d44" stroke-width="1.6"/>
+<polyline points="670,528 673.5,532 680.5,523.5" fill="none" stroke="#2f5d44" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="675" y="555" font-size="10.8" font-weight="bold" text-anchor="middle" fill="#1c1917">t=1</text>
+<circle cx="729" cy="528" r="12" fill="#f2f7f4" stroke="#2f5d44" stroke-width="1.6"/>
+<polyline points="724,528 727.5,532 734.5,523.5" fill="none" stroke="#2f5d44" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="729" y="555" font-size="10.8" font-weight="bold" text-anchor="middle" fill="#1c1917">t=2</text>
+<rect x="767" y="520" width="28" height="16" rx="4" fill="#fcfcfb" stroke="none"/>
+<text x="781" y="532" font-size="14" font-weight="bold" text-anchor="middle" fill="#57534e">···</text>
+<circle cx="829" cy="528" r="12" fill="#f2f7f4" stroke="#2f5d44" stroke-width="1.6"/>
+<polyline points="824,528 827.5,532 834.5,523.5" fill="none" stroke="#2f5d44" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="829" y="555" font-size="10.8" font-weight="bold" text-anchor="middle" fill="#1c1917">t=T</text>
+<text x="724" y="590" font-size="10.8" text-anchor="middle" fill="#57534e">截至 T 步完全不可区分</text>
+<line x1="851" y1="470" x2="851" y2="594" stroke="#1c1917" stroke-width="1.5" stroke-dasharray="5 4"/>
+<rect x="803" y="446" width="96" height="22" rx="11" fill="#f5f3ef" stroke="#1c1917" stroke-width="1.1"/>
+<text x="851" y="461" font-size="10.6" font-weight="bold" text-anchor="middle" fill="#1c1917">任意 T 处暂停</text>
+<path d="M 841,528 C 873,528 875,488 901,488" fill="none" stroke="#2f5d44" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arrow-sage)"/>
+<path d="M 841,528 C 873,528 875,564 901,564" fill="none" stroke="#8c2f1e" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arrow-crimson)"/>
+<rect x="905" y="462" width="165" height="52" rx="6" fill="#f2f7f4" stroke="#2f5d44" stroke-width="1.4"/>
+<text x="987.5" y="484" font-size="11.8" font-weight="bold" text-anchor="middle" fill="#2f5d44">继续安全存续</text>
+<text x="987.5" y="502" font-size="10.8" text-anchor="middle" fill="#57534e">T 步之后保持</text>
+<rect x="905" y="538" width="165" height="52" rx="6" fill="#fdf6f5" stroke="#8c2f1e" stroke-width="1.4"/>
+<text x="987.5" y="560" font-size="11.8" font-weight="bold" text-anchor="middle" fill="#8c2f1e">第 T+1 步崩塌</text>
+<text x="987.5" y="578" font-size="10.8" text-anchor="middle" fill="#57534e">此前绿灯一致</text>
+<text x="24" y="706" font-size="10.6" text-anchor="start" fill="#57534e">由 tools/research/intuition_diagrams.py 确定性生成（仅用 Python 标准库，无脚本，无外部链接）。现实系统是否满足前提仍属可错辨识（规则 2）。</text>
+</svg>

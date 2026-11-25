@@ -2266,7 +2266,8 @@
      "path": "theories/becoming/ONE-PAGE.md",
      "locator": "what is not yet connected",
      "quote": "drawn so far for two of its eight families",
-     "private": false
+     "private": false,
+     "commit": "296193a1e"
     }
    ],
    "label": "public",

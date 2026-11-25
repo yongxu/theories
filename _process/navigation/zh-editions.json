@@ -9,15 +9,34 @@
   },
   "_process/navigation/README-ZH.md": {
    "revised": "2026-11-25",
-   "english": "b457db472d75cd9949d920fafc79644d717fd3d150b4b741b3f104f46fd4720b",
-   "chinese": "15216f094acbe4c82e0d896c855d84b15e45c8c539209e6ccec8d43717fa1571",
-   "english_commit": "1060eb74b"
+   "english": "38fa63726b3ba2262ae8afcadb1f3a2671d17985e54235393022332acb02ac9c",
+   "chinese": "72fd8f408a19ecba20106fb1886e9cc506cbab078900320d2de22d889fc97200",
+   "english_commit": "f8b572eef"
+  },
+  "theories/becoming/ALIGNMENT-FOUNDATION.zh.md": {
+   "revised": "2026-11-25",
+   "english": "5fdca85aef2283b76f31bce05f656b9a43b826242e6bb7c4531383c5881531ac",
+   "chinese": "69a70e03b5225996b4e2ebcedb36f3045948d80d23a0b9e656ac5128b7165230",
+   "english_commit": "f8b572eef"
+  },
+  "theories/becoming/CANONICAL-MAP.zh.md": {
+   "revised": "2026-11-25",
+   "english": "be33cabce754eb3c6ee7bc711b17b92430bbfdeb00a3aa1248ea3b2752ac3832",
+   "chinese": "2cb5ac958976dced4af457edae38ce8cf7822f848b8d23b5e0abe5d7056ac33a",
+   "english_commit": "f8b572eef"
+  },
+  "theories/becoming/HUMAN-AUDIT-GUIDE.zh.md": {
+   "revised": "2026-11-25",
+   "english": "d22c58c9ef1805aa5fb01d2430170f95c7bbadab3960ac5d08bf729e098e1fec",
+   "chinese": "34df302d9a10108e28cb19f3629be53e125c2683584ee1880965444dcc2f697a",
+   "english_commit": "f7ac4b071",
+   "unchanged": "remove backticks in English step headings for anchor slug parity"
   },
   "theories/becoming/ONE-PAGE.zh.md": {
    "revised": "2026-11-25",
-   "english": "a8512e1ef6a10592e897183aaae9b0c8876f351447c2aa9d2067fc4168ed4c17",
-   "chinese": "634f50a9afedc649c7f3f6e24150f4563b412c42ec0552b6a5be94becaa64c23",
-   "english_commit": "d59a28e68"
+   "english": "0f1331aaa478b9ce15cc8d7b71aad5f05d0d18376fb40367bea6fec244cd369f",
+   "chinese": "1510387f0f957be178d90f582e8a33a476d5ea12d900d471083a1819428c55e6",
+   "english_commit": "f8b572eef"
   },
   "theories/becoming/OPENING.zh.md": {
    "revised": "2026-11-13",
@@ -32,16 +51,16 @@
    "english_commit": "3c6b51763"
   },
   "theories/becoming/USES-EXAMPLES.zh.md": {
-   "revised": "2026-11-13",
-   "english": "c4526489fb7a4dc4a16268431e9c88dcbe391dab0145e71363c31c40108008e8",
-   "chinese": "dcc5f713d3e28ed1572a8fc587005c9d5fe643b40bce00c8bef05dccaf2d236e",
-   "english_commit": "8dffaa507"
+   "revised": "2026-11-25",
+   "english": "b860ec4848879ed61b57b8f2c5e0678b3c0c298cfe75d1fd9e75ee8eb4939a01",
+   "chinese": "dc48b8570c8e13493e45ad895478a58da7cabdabf56af6ab5c475080e7163aff",
+   "english_commit": "f8b572eef"
   },
   "theories/becoming/USES.zh.md": {
    "revised": "2026-11-25",
-   "english": "1f24621c2f7f9388dcf8a67e8b2076f29c02457e368fa5984faeb1a24f3ad866",
-   "chinese": "8c72b86051cf29bd3ae59468d21feaacad892d815a539fec38d60e5c7bbc1b9d",
-   "english_commit": "30d3573d3"
+   "english": "c508e3546ea78460b17b8878b3bc032eb7370238144202b32b2b4fc4e86b8139",
+   "chinese": "91dbc4aa66a6356ea5ca154579d07217f647ded57237424f7b07f1f23676a042",
+   "english_commit": "f8b572eef"
   },
   "theories/becoming/review/README.zh.md": {
    "revised": "2026-11-25",
