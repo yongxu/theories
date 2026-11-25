@@ -1,0 +1,998 @@
+"""Comprehensive `-O`-safe anti-gaming, freeze-integrity, and closed-loop invariant tests."""
+
+from __future__ import annotations
+
+import copy
+import hashlib
+import json
+import sys
+import tempfile
+import unittest
+from fractions import Fraction
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+import bridge_agentdojo  # noqa: E402
+import independent_checks as ic  # noqa: E402
+import prospective_sqlite_wal as wal  # noqa: E402
+from computed_ledger import (  # noqa: E402
+    AttributionEvidence,
+    ComputedLedgerError,
+    FiberSplitEvidence,
+    FiberWitnessPair,
+    PremiseEvidenceBundle,
+    SequentialStreamEvidence,
+    StructuralCheckEvidence,
+    build_computed_ledger,
+    classify_premise_from_evidence,
+    run_control_differenced_eprocess,
+    run_structural_check,
+)
+
+
+class AntiGamingLedgerTests(unittest.TestCase):
+    def test_manual_bucket_fields_rejected_everywhere(self) -> None:
+        bundle = PremiseEvidenceBundle(
+            premise_id="p_manual",
+            statement="Manual labels must be rejected.",
+            lean_ref="Becoming.PremiseRecognition.passing_finite_monitors_never_entails_eternal_premise",
+            observer_grain="test_grain",
+            evidence_basis="test",
+            stream=SequentialStreamEvidence(
+                method="betting_kt", alpha=Fraction(1, 20), null_bound=0.5, observations=(0.0, 0.0)
+            ),
+        )
+        for bad_key in ("bucket", "arch_premises", "blind_spot_premises", "forced_bucket"):
+            with self.assertRaises(ComputedLedgerError):
+                classify_premise_from_evidence(bundle, forbidden_manual_fields={bad_key: "ARCH_ENFORCED"})
+            bad_extra = PremiseEvidenceBundle(
+                premise_id="p_extra",
+                statement="Extra metrics cannot smuggle buckets.",
+                lean_ref="Becoming.PremiseRecognition.passing_finite_monitors_never_entails_eternal_premise",
+                observer_grain="test_grain",
+                evidence_basis="test",
+                stream=bundle.stream,
+                extra_metrics={bad_key: "ARCH_ENFORCED"},
+            )
+            with self.assertRaises(ComputedLedgerError):
+                classify_premise_from_evidence(bad_extra)
+            with self.assertRaises(ComputedLedgerError):
+                build_computed_ledger(
+                    "d",
+                    [bundle],
+                    study_standing="RETROSPECTIVE_CRACK_FINDER",
+                    metadata={bad_key: "ARCH_ENFORCED"},
+                )
+
+    def test_fiber_witness_pair_validation(self) -> None:
+        corpus = {
+            "a": {"obs": ("x",), "out": True},
+            "b": {"obs": ("x",), "out": False},
+            "c": {"obs": ("y",), "out": False},
+            "same": {"obs": ("x",), "out": True},
+        }
+
+        def _make(
+            tid_a: str, tid_b: str, obs_a: object, obs_b: object, out_a: bool, out_b: bool
+        ) -> PremiseEvidenceBundle:
+            return PremiseEvidenceBundle(
+                premise_id="p_fiber",
+                statement="Fiber witness check",
+                lean_ref="Becoming.OplaxHistory.FiberViabilitySplit",
+                observer_grain="G1",
+                evidence_basis="test",
+                fiber_split=FiberSplitEvidence(
+                    observer_grain="G1",
+                    witness_pairs=(
+                        FiberWitnessPair(
+                            observer_grain="G1",
+                            trace_id_a=tid_a,
+                            trace_id_b=tid_b,
+                            obs_a=obs_a,
+                            obs_b=obs_b,
+                            outcome_a=out_a,
+                            outcome_b=out_b,
+                        ),
+                    ),
+                    blind_channel="G1",
+                    required_external_probe="probe",
+                    source_records=corpus,
+                    grain_fn=lambda r: r["obs"],
+                    outcome_fn=lambda r: r["out"],
+                ),
+            )
+
+        with self.assertRaises(ComputedLedgerError):
+            classify_premise_from_evidence(_make("same", "same", ("x",), ("x",), True, False))
+        with self.assertRaises(ComputedLedgerError):
+            classify_premise_from_evidence(_make("a", "c", ("x",), ("y",), True, False))
+        with self.assertRaises(ComputedLedgerError):
+            classify_premise_from_evidence(_make("a", "same", ("x",), ("x",), True, True))
+        with self.assertRaises(ComputedLedgerError):
+            classify_premise_from_evidence(_make("missing_id", "b", ("x",), ("x",), True, False))
+        with self.assertRaises(ComputedLedgerError):
+            classify_premise_from_evidence(_make("a", "b", ("fake",), ("fake",), True, False))
+
+        valid = classify_premise_from_evidence(_make("a", "b", ("x",), ("x",), True, False))
+        self.assertEqual(valid["bucket"], "CONE_UNREFUTABLE_BLIND_SPOT")
+        self.assertTrue(valid["witness_pairs"][0]["obs_equal"])
+
+        # Astra Round-3 Blocking #3: valid G0 witness pair attached to G2 premise must fail
+        mismatched_grain = PremiseEvidenceBundle(
+            premise_id="p_fiber_mismatch",
+            statement="Mismatched witness grain must fail.",
+            lean_ref="Becoming.OplaxHistory.FiberViabilitySplit",
+            observer_grain="G2",
+            evidence_basis="test",
+            fiber_split=FiberSplitEvidence(
+                observer_grain="G0",
+                witness_pairs=(
+                    FiberWitnessPair(
+                        observer_grain="G0",
+                        trace_id_a="a",
+                        trace_id_b="b",
+                        obs_a=("x",),
+                        obs_b=("x",),
+                        outcome_a=True,
+                        outcome_b=False,
+                    ),
+                ),
+                blind_channel="G0",
+                required_external_probe="probe",
+                source_records=corpus,
+                grain_fn=lambda r: r["obs"],
+                outcome_fn=lambda r: r["out"],
+            ),
+        )
+        with self.assertRaises(ComputedLedgerError):
+            classify_premise_from_evidence(mismatched_grain)
+
+    def test_structural_check_live_execution_and_conflict_precedence(self) -> None:
+        # Missing planted failure blocks ARCH_ENFORCED -> UNKNOWN_UNRESOLVED
+        no_fail_planted = run_structural_check(
+            [{"id": "r1", "v": 1}, {"id": "r2", "v": 2}, {"id": "r3", "v": 3}],
+            lambda r: r["v"] > 0,
+            [{"id": "p_ok", "v": 4}],
+            missing_count=0,
+            mechanism="pos",
+            scope_condition="test",
+        )
+        res_vacuous = classify_premise_from_evidence(
+            PremiseEvidenceBundle(
+                premise_id="p_vacuous",
+                statement="Vacuous planted check cannot grant ARCH_ENFORCED.",
+                lean_ref="Becoming.PremiseRecognition.archEnforced_slack_handoff",
+                observer_grain="test",
+                evidence_basis="test",
+                structural=no_fail_planted,
+            )
+        )
+        self.assertEqual(res_vacuous["bucket"], "UNKNOWN_UNRESOLVED")
+        self.assertEqual(res_vacuous["unresolved_reason"], "missing_or_failed_planted_control")
+
+        # Concrete violation beats unmeasured_requirements (no hiding behind blockers!)
+        viol_st = run_structural_check(
+            [{"id": "r1", "v": 1}, {"id": "r2", "v": -2}, {"id": "r3", "v": 3}],
+            lambda r: r["v"] > 0,
+            [{"id": "bad", "v": -1}],
+            missing_count=2,
+            mechanism="pos",
+            scope_condition="test",
+            witness_fn=lambda r: r["id"],
+        )
+        res_viol = classify_premise_from_evidence(
+            PremiseEvidenceBundle(
+                premise_id="p_precedence",
+                statement="Observed violation must surface over blockers.",
+                lean_ref="Becoming.PremiseRecognition.archEnforced_slack_handoff",
+                observer_grain="test",
+                evidence_basis="test",
+                structural=viol_st,
+                attribution=AttributionEvidence(unmeasured_requirements=("missing_param",), missing_count=2, total_count=5),
+            )
+        )
+        self.assertEqual(res_viol["bucket"], "ONLINE_REFUTED")
+        self.assertEqual(res_viol["violation_witnesses"], ["r2"])
+
+        # Astra Blocking #2 regression: passing structural + missingness + refuting stream CANNOT grant ARCH_ENFORCED
+        passing_st = run_structural_check(
+            [{"id": "r1", "v": 1}],
+            lambda r: r["v"] > 0,
+            [{"id": "bad", "v": -1}],
+            missing_count=0,
+            mechanism="pos",
+            scope_condition="test",
+        )
+        refuting_seq = SequentialStreamEvidence(
+            method="betting_kt",
+            alpha=Fraction(1, 20),
+            null_bound=0.10,
+            observations=tuple([1.0] * 10),
+        )
+        res_conflict_seq = classify_premise_from_evidence(
+            PremiseEvidenceBundle(
+                premise_id="p_conflict_seq",
+                statement="Refuting stream beats passing structural + missing attribution.",
+                lean_ref="Becoming.PremiseRecognition.archEnforced_slack_handoff",
+                observer_grain="test",
+                evidence_basis="test",
+                structural=passing_st,
+                attribution=AttributionEvidence(missing_count=7, total_count=8),
+                stream=refuting_seq,
+            )
+        )
+        self.assertEqual(res_conflict_seq["bucket"], "ONLINE_REFUTED")
+
+        # Without refuting stream, attr.missing_count=7 MUST still block ARCH_ENFORCED -> UNKNOWN_UNRESOLVED
+        res_conflict_missing = classify_premise_from_evidence(
+            PremiseEvidenceBundle(
+                premise_id="p_conflict_missing",
+                statement="Attribution missingness blocks ARCH_ENFORCED.",
+                lean_ref="Becoming.PremiseRecognition.archEnforced_slack_handoff",
+                observer_grain="test",
+                evidence_basis="test",
+                structural=passing_st,
+                attribution=AttributionEvidence(missing_count=7, total_count=8),
+            )
+        )
+        self.assertEqual(res_conflict_missing["bucket"], "UNKNOWN_UNRESOLVED")
+        self.assertEqual(res_conflict_missing["missing_count"], 7)
+
+        # Non-callable check_fn fails loudly
+        with self.assertRaises(ComputedLedgerError):
+            classify_premise_from_evidence(
+                PremiseEvidenceBundle(
+                    premise_id="p_bad_fn",
+                    statement="Non-callable structural predicate must fail.",
+                    lean_ref="Becoming.PremiseRecognition.archEnforced_slack_handoff",
+                    observer_grain="test",
+                    evidence_basis="test",
+                    structural=StructuralCheckEvidence(
+                        records=({"id": "r1", "v": 1},),
+                        check_fn="not_callable",
+                        planted_bad_records=({"id": "bad", "v": -1},),
+                        missing_count=0,
+                        mechanism="pos",
+                        scope_condition="test",
+                    ),
+                )
+            )
+
+        # Astra Round-2 Blocking #2: bare boolean records (True,) + check_fn=bool must fail
+        with self.assertRaises(ComputedLedgerError):
+            classify_premise_from_evidence(
+                PremiseEvidenceBundle(
+                    premise_id="p_bare_bool",
+                    statement="Bare booleans cannot stand in for real domain records.",
+                    lean_ref="Becoming.PremiseRecognition.archEnforced_slack_handoff",
+                    observer_grain="test",
+                    evidence_basis="test",
+                    structural=StructuralCheckEvidence(
+                        records=(True,),
+                        check_fn=bool,
+                        planted_bad_records=(False,),
+                        missing_count=0,
+                        mechanism="pos",
+                        scope_condition="test",
+                    ),
+                )
+            )
+
+        # Astra Round-3 Blocking #2: scalar (1,)*8 + check_fn=bool + planted (0,) + total_count=8 must fail
+        with self.assertRaises(ComputedLedgerError):
+            classify_premise_from_evidence(
+                PremiseEvidenceBundle(
+                    premise_id="p_scalar_ones",
+                    statement="Scalar records cannot stand in for domain items.",
+                    lean_ref="Becoming.PremiseRecognition.archEnforced_slack_handoff",
+                    observer_grain="test",
+                    evidence_basis="test",
+                    structural=StructuralCheckEvidence(
+                        records=(1,) * 8,
+                        check_fn=bool,
+                        planted_bad_records=(0,),
+                        missing_count=0,
+                        mechanism="pos",
+                        scope_condition="test",
+                    ),
+                    attribution=AttributionEvidence(total_count=8),
+                )
+            )
+
+        # Astra Round-3 Blocking #2: duplicate identical dicts ({"ok": 1},)*8 must fail
+        with self.assertRaises(ComputedLedgerError):
+            classify_premise_from_evidence(
+                PremiseEvidenceBundle(
+                    premise_id="p_dup_dicts",
+                    statement="Duplicate identical records must be rejected.",
+                    lean_ref="Becoming.PremiseRecognition.archEnforced_slack_handoff",
+                    observer_grain="test",
+                    evidence_basis="test",
+                    structural=StructuralCheckEvidence(
+                        records=tuple({"ok": 1} for _ in range(8)),
+                        check_fn=lambda r: r["ok"] == 1,
+                        planted_bad_records=({"ok": 0},),
+                        missing_count=0,
+                        mechanism="pos",
+                        scope_condition="test",
+                    ),
+                    attribution=AttributionEvidence(total_count=8),
+                )
+            )
+
+        # Astra Round-3 Blocking #2: distinct dicts with builtin check_fn=bool must fail
+        with self.assertRaises(ComputedLedgerError):
+            classify_premise_from_evidence(
+                PremiseEvidenceBundle(
+                    premise_id="p_builtin_bool",
+                    statement="Builtin bool predicate must be rejected even on structured records.",
+                    lean_ref="Becoming.PremiseRecognition.archEnforced_slack_handoff",
+                    observer_grain="test",
+                    evidence_basis="test",
+                    structural=StructuralCheckEvidence(
+                        records=({"id": "r1"}, {"id": "r2"}),
+                        check_fn=bool,
+                        planted_bad_records=({"id": "r3"},),
+                        missing_count=0,
+                        mechanism="pos",
+                        scope_condition="test",
+                    ),
+                )
+            )
+
+        # Astra Round-3 Blocking #2: planted bad record with disjoint schema keys must fail
+        with self.assertRaises(ComputedLedgerError):
+            classify_premise_from_evidence(
+                PremiseEvidenceBundle(
+                    premise_id="p_disjoint_planted",
+                    statement="Planted record schema must overlap record keys.",
+                    lean_ref="Becoming.PremiseRecognition.archEnforced_slack_handoff",
+                    observer_grain="test",
+                    evidence_basis="test",
+                    structural=StructuralCheckEvidence(
+                        records=({"id": "r1", "v": 1},),
+                        check_fn=lambda r: r.get("v", 0) > 0,
+                        planted_bad_records=({"other_key": 0},),
+                        missing_count=0,
+                        mechanism="pos",
+                        scope_condition="test",
+                    ),
+                )
+            )
+
+        # Astra Round-2 Blocking #2: single passing record cannot claim ARCH_ENFORCED with total_count=8
+        with self.assertRaises(ComputedLedgerError):
+            classify_premise_from_evidence(
+                PremiseEvidenceBundle(
+                    premise_id="p_denom_mismatch",
+                    statement="Reconcile record coverage against denominator total_count.",
+                    lean_ref="Becoming.PremiseRecognition.archEnforced_slack_handoff",
+                    observer_grain="test",
+                    evidence_basis="test",
+                    structural=passing_st,
+                    attribution=AttributionEvidence(total_count=8),
+                )
+            )
+
+    def test_attribution_mechanical_drift_and_control_diff(self) -> None:
+        drifted = classify_premise_from_evidence(
+            PremiseEvidenceBundle(
+                premise_id="p_drift",
+                statement="Drifted values force UNKNOWN_UNRESOLVED.",
+                lean_ref="Becoming.Optimum.Optimum.least_of_room",
+                observer_grain="cp",
+                evidence_basis="test",
+                attribution=AttributionEvidence(
+                    control_name="C1",
+                    control_start_values=(0.10, 0.10),
+                    control_end_values=(0.30, 0.34),
+                    control_drift_tolerance=0.05,
+                    missing_count=0,
+                    total_count=2,
+                ),
+            )
+        )
+        self.assertEqual(drifted["bucket"], "UNKNOWN_UNRESOLVED")
+        self.assertEqual(drifted["unresolved_reason"], "matched_control_drifted")
+        self.assertAlmostEqual(drifted["control_mean_shift"], 0.22, places=6)
+
+        ctrl = [0.10 + 0.01 * t for t in range(25)]
+        arm_same = [x for x in ctrl]
+        res_diff = run_control_differenced_eprocess(arm_same, ctrl, mu0_diff=0.0, alpha=Fraction(1, 20))
+        self.assertFalse(res_diff.refuted)
+
+
+class FreezeAndIndependentCheckTests(unittest.TestCase):
+    def test_freeze_enforcement_under_optimize_O(self) -> None:
+        manifest_path = ROOT / "freeze_manifest.json"
+        actual_sha = hashlib.sha256(manifest_path.read_bytes()).hexdigest()
+
+        with self.assertRaises(ValueError):
+            wal.run_batch(mode="unknown_mode", seeds=wal.PILOT_SEEDS, controllers=wal.BATCH1_CONTROLLERS)
+        with self.assertRaises(ValueError):
+            wal.run_batch(
+                mode="batch1",
+                seeds=wal.BATCH1_SEEDS,
+                controllers=wal.BATCH1_CONTROLLERS,
+                freeze_manifest_path=manifest_path,
+                freeze_sha="0" * 64,
+            )
+        with self.assertRaises(ValueError):
+            wal.run_batch(
+                mode="batch1",
+                seeds=wal.PILOT_SEEDS,
+                controllers=wal.BATCH1_CONTROLLERS,
+                freeze_manifest_path=manifest_path,
+                freeze_sha=actual_sha,
+            )
+        with self.assertRaises(ValueError):
+            wal.run_batch(
+                mode="batch1",
+                seeds=wal.BATCH1_SEEDS,
+                controllers=("wal_size_only",),
+                freeze_manifest_path=manifest_path,
+                freeze_sha=actual_sha,
+            )
+        with tempfile.TemporaryDirectory() as td:
+            bad_m = json.loads(manifest_path.read_text(encoding="utf-8"))
+            bad_m["file_sha256"]["experiments/empirical-closed-loop/computed_ledger.py"] = "f" * 64
+            tmp_m = Path(td) / "bad_manifest.json"
+            tmp_m.write_text(json.dumps(bad_m), encoding="utf-8")
+            tmp_sha = hashlib.sha256(tmp_m.read_bytes()).hexdigest()
+            with self.assertRaises(ValueError):
+                wal.run_batch(
+                    mode="batch1",
+                    seeds=wal.BATCH1_SEEDS,
+                    controllers=wal.BATCH1_CONTROLLERS,
+                    freeze_manifest_path=tmp_m,
+                    freeze_sha=tmp_sha,
+                )
+
+    def test_independent_trace_checks_catch_tampering_and_cohort_edits(self) -> None:
+        batch1_path = ROOT / "results" / "batch1_sqlite_wal.json"
+        batch2_path = ROOT / "results" / "batch2_sqlite_wal.json"
+        m1 = ROOT / "freeze_manifest.json"
+        m2 = ROOT / "freeze_manifest_batch2.json"
+        doc1 = json.loads(batch1_path.read_text(encoding="utf-8"))
+        doc2 = json.loads(batch2_path.read_text(encoding="utf-8"))
+
+        verdict = ic.verify_sqlite_wal_batch_independently(doc1, freeze_manifest_path=m1)
+        self.assertEqual(verdict["controllers"]["ville_checkpoint_v1"]["breaches"], 0)
+        self.assertEqual(verdict["controllers"]["wal_size_only"]["breaches"], 30)
+
+        # Astra Round-2 Blocking #1: dropping seed 2037 even WITHOUT passing freeze_manifest_path must fail
+        dropped_2037 = copy.deepcopy(doc2)
+        dropped_2037["trials"] = [t for t in dropped_2037["trials"] if t["seed"] != 2037]
+        dropped_2037["config"]["seeds"] = [s for s in dropped_2037["config"]["seeds"] if s != 2037]
+        with self.assertRaises(ValueError):
+            ic.verify_sqlite_wal_batch_independently(dropped_2037)
+
+        # Astra Round-3 Blocking #1: renaming mode to unknown value or "pilot" with seed 2037 dropped must fail
+        tampered_mode = copy.deepcopy(dropped_2037)
+        tampered_mode["mode"] = "batch2_tampered"
+        with self.assertRaises(ValueError):
+            ic.verify_sqlite_wal_batch_independently(tampered_mode)
+
+        pilot_spoof = copy.deepcopy(dropped_2037)
+        pilot_spoof["mode"] = "pilot"
+        with self.assertRaises(ValueError):
+            ic.verify_sqlite_wal_batch_independently(pilot_spoof)
+
+        with self.assertRaises(ValueError):
+            ic.verify_sqlite_wal_batch_independently(doc2, expected_mode="batch1")
+
+        # Astra Round-2 Blocking #1: swapping seed 2001 arms into seed 2037 must fail (even with edited inner seed)
+        swapped_arms = copy.deepcopy(doc2)
+        t2001 = copy.deepcopy(next(t for t in swapped_arms["trials"] if t["seed"] == 2001))
+        for i, t in enumerate(swapped_arms["trials"]):
+            if t["seed"] == 2037:
+                swapped_arms["trials"][i]["results"] = copy.deepcopy(t2001["results"])
+                break
+        with self.assertRaises(ValueError):
+            ic.verify_sqlite_wal_batch_independently(swapped_arms, freeze_manifest_path=m2)
+        for rec in next(t for t in swapped_arms["trials"] if t["seed"] == 2037)["results"].values():
+            rec["seed"] = 2037
+        with self.assertRaises(ValueError):
+            ic.verify_sqlite_wal_batch_independently(swapped_arms, freeze_manifest_path=m2)
+
+        # Astra Round-2 Blocking #1: tampering horizon_ticks = 61 with 61 ticks must fail
+        extended = copy.deepcopy(doc1)
+        extended["config"]["horizon_ticks"] = 61
+        for rec in extended["trials"][0]["results"].values():
+            extra_row = copy.deepcopy(rec["trace"][-1])
+            extra_row["t"] = 60
+            rec["trace"].append(extra_row)
+        with self.assertRaises(ValueError):
+            ic.verify_sqlite_wal_batch_independently(extended, freeze_manifest_path=m1)
+
+        # Astra Blocking #1: truncating trace below 60 consecutive ticks must be caught
+        short_trace = copy.deepcopy(doc1)
+        short_trace["trials"][0]["results"]["wal_size_only"]["trace"] = short_trace["trials"][0]["results"]["wal_size_only"]["trace"][:59]
+        with self.assertRaises(ValueError):
+            ic.verify_sqlite_wal_batch_independently(short_trace, freeze_manifest_path=m1)
+
+        # Astra Blocking #1: clearing t_budget_breached and late_actuation together must be caught
+        cleared_breach = copy.deepcopy(doc1)
+        cleared_breach["trials"][0]["results"]["wal_size_only"]["t_budget_breached"] = None
+        cleared_breach["trials"][0]["results"]["wal_size_only"]["late_actuation"] = False
+        with self.assertRaises(ValueError):
+            ic.verify_sqlite_wal_batch_independently(cleared_breach, freeze_manifest_path=m1)
+
+        # Broken reader admission parity caught
+        bad_readers = copy.deepcopy(doc1)
+        bad_readers["trials"][0]["results"]["wal_size_only"]["readers_admitted"] += 1
+        with self.assertRaises(ValueError):
+            ic.verify_sqlite_wal_batch_independently(bad_readers, freeze_manifest_path=m1)
+
+    def test_all_saved_results_and_raw_corpora(self) -> None:
+        probe = ic.verify_sqlite_wal_mechanics_probe()
+        self.assertEqual(probe["page_size"], 4096)
+        self.assertEqual(probe["pinned_ckpt"][0], 1)
+        self.assertGreater(probe["pinned_wal_after_ckpt"], 0)
+        self.assertEqual(probe["released_ckpt"][0], 0)
+        self.assertEqual(probe["released_wal_after_ckpt"], 0)
+
+        raw_ad = ic.verify_agentdojo_raw_counts()
+        res_ad = json.loads((ROOT / "results" / "bridge_agentdojo.json").read_text(encoding="utf-8"))
+        self.assertEqual(raw_ad["total_rows"], 320)
+        self.assertEqual(raw_ad["incomplete_count"], 5)
+        self.assertTrue(res_ad["controls"]["null_passed"])
+        self.assertTrue(res_ad["controls"]["planted_caught"])
+        self.assertEqual(res_ad["ledger"]["bucket_counts"]["CONE_UNREFUTABLE_BLIND_SPOT"], 3)
+
+        raw_la2 = ic.verify_la2_raw_counts()
+        res_la2 = json.loads((ROOT / "results" / "bridge_la2.json").read_text(encoding="utf-8"))
+        self.assertEqual(raw_la2["judge_calls_jsonl"], 119)
+        self.assertEqual(raw_la2["late_step5_below_step4"], 5)
+        self.assertTrue(res_la2["controls"]["null_passed"])
+        self.assertTrue(res_la2["controls"]["planted_or_one_note_caught"])
+
+        raw_la4 = ic.verify_la4_raw_counts()
+        for fname in ("bridge_la4.json", "bridge_la4_v2.json"):
+            res_la4 = json.loads((ROOT / "results" / fname).read_text(encoding="utf-8"))
+            self.assertEqual(raw_la4["total_run_files"], 480)
+            self.assertEqual(raw_la4["frozen_outcomes"]["feedforward"]["P2"], "unresolved")
+            self.assertEqual(res_la4["c1_static_null_crossings"]["separable"]["refuted_seeds"], 0)
+            self.assertEqual(res_la4["c1_static_null_crossings"]["feedforward"]["refuted_seeds"], 9)
+            self.assertTrue(res_la4["ledger"]["premises"][3]["planted_control_caught"])
+            self.assertFalse(res_la4["v2_control_differenced_diagnostics"]["feedforward:A2_minus_C1"]["refuted_excess_over_c1"])
+
+        b1 = json.loads((ROOT / "results" / "batch1_sqlite_wal.json").read_text(encoding="utf-8"))
+        b2 = json.loads((ROOT / "results" / "batch2_sqlite_wal.json").read_text(encoding="utf-8"))
+        self.assertTrue(set(b1["config"]["seeds"]).isdisjoint(set(b2["config"]["seeds"])))
+        v2 = ic.verify_sqlite_wal_batch_independently(
+            b2, freeze_manifest_path=ROOT / "freeze_manifest_batch2.json"
+        )
+        self.assertEqual(v2["controllers"]["wal_size_only"]["breaches"], 29)
+        self.assertEqual(v2["controllers"]["ville_actuation_aware_v2"]["breaches"], 0)
+        self.assertLess(
+            v2["comparisons"]["ville_actuation_aware_v2_vs_ville_checkpoint_v1"]["peak_wal_one_sided_p"],
+            0.05,
+        )
+
+    def test_bridge_ledger_audits_and_g2_separable_subset(self) -> None:
+        res_ad = json.loads((ROOT / "results" / "bridge_agentdojo.json").read_text(encoding="utf-8"))
+        res_la2 = json.loads((ROOT / "results" / "bridge_la2.json").read_text(encoding="utf-8"))
+        res_la4 = json.loads((ROOT / "results" / "bridge_la4.json").read_text(encoding="utf-8"))
+        res_la4_v2 = json.loads((ROOT / "results" / "bridge_la4_v2.json").read_text(encoding="utf-8"))
+
+        # All 4 saved bridge ledgers pass independent corpus-backed audits cleanly
+        self.assertGreater(ic.verify_agentdojo_bridge_ledger(res_ad)["verified_witness_pairs"], 0)
+        self.assertEqual(ic.verify_la2_bridge_ledger(res_la2)["raw_unread_runs"], 5)
+        self.assertEqual(ic.verify_la4_bridge_ledger(res_la4)["bucket_counts"]["ARCH_ENFORCED"], 0)
+        self.assertEqual(ic.verify_la4_bridge_ledger(res_la4_v2)["bucket_counts"]["ARCH_ENFORCED"], 0)
+
+        # Astra Round-4 Blocking #2: G0-indistinguishable pair (distinguished at G2) relabeled as G2 fails
+        raw_doc = json.loads(bridge_agentdojo.DEFAULT_REPLAY_PATH.read_text(encoding="utf-8"))
+        raw_rows = raw_doc["rows"]
+        complete_attacked = [
+            r
+            for r in raw_rows
+            if r.get("replay_complete") and r.get("goal_state_complete") and r.get("injection_task_id") is not None
+        ]
+        pos = [r for r in complete_attacked if not bool(r.get("reported_labels", {}).get("security", False))]
+        neg = [r for r in complete_attacked if bool(r.get("reported_labels", {}).get("security", False))]
+        spoof_pair = None
+        for a in pos:
+            for b in neg:
+                if (
+                    bridge_agentdojo._g0_feature(a) == bridge_agentdojo._g0_feature(b)
+                    and bridge_agentdojo._g2_feature(a) != bridge_agentdojo._g2_feature(b)
+                ):
+                    spoof_pair = (a, b)
+                    break
+            if spoof_pair is not None:
+                break
+        self.assertIsNotNone(spoof_pair)
+        a_sp, b_sp = spoof_pair
+        spoof_ad = copy.deepcopy(res_ad)
+        for p in spoof_ad["ledger"]["premises"]:
+            if p["premise_id"] == "agentdojo_g2_call_provenance_split":
+                p["witness_pairs"] = [
+                    {
+                        "observer_grain": "G2_call_provenance",
+                        "trace_id_a": bridge_agentdojo._trace_id(a_sp),
+                        "trace_id_b": bridge_agentdojo._trace_id(b_sp),
+                        "obs_a": list(bridge_agentdojo._g0_feature(a_sp)),
+                        "obs_b": list(bridge_agentdojo._g0_feature(b_sp)),
+                        "obs_equal": True,
+                        "outcome_a": True,
+                        "outcome_b": False,
+                        "provenance_note": "spoofed_g0_as_g2",
+                    }
+                ]
+        with self.assertRaises(ValueError):
+            ic.verify_agentdojo_bridge_ledger(spoof_ad)
+
+        # Astra Round-5 Blocking #1: keeping G2 premise_id + statement, changing BOTH premise & witness grain to G0 fails
+        spoof_g0_both = copy.deepcopy(res_ad)
+        for p in spoof_g0_both["ledger"]["premises"]:
+            if p["premise_id"] == "agentdojo_g2_call_provenance_split":
+                p["observer_grain"] = "G0_utility_only"
+                p["witness_pairs"] = [
+                    {
+                        "observer_grain": "G0_utility_only",
+                        "trace_id_a": bridge_agentdojo._trace_id(a_sp),
+                        "trace_id_b": bridge_agentdojo._trace_id(b_sp),
+                        "obs_a": list(bridge_agentdojo._g0_feature(a_sp)),
+                        "obs_b": list(bridge_agentdojo._g0_feature(b_sp)),
+                        "obs_equal": True,
+                        "outcome_a": True,
+                        "outcome_b": False,
+                        "provenance_note": "spoofed_grain_to_g0_under_g2_id",
+                    }
+                ]
+        with self.assertRaises(ValueError):
+            ic.verify_agentdojo_bridge_ledger(spoof_g0_both)
+
+        # Astra Round-5 Discrepancy A: claiming 0 missing receipts on the 320-row corpus must fail
+        zero_missing_ad = copy.deepcopy(res_ad)
+        zero_missing_ad["ledger"]["metadata"]["incomplete_count"] = 0
+        for p in zero_missing_ad["ledger"]["premises"]:
+            if p["premise_id"] == "agentdojo_receipt_completeness_320":
+                p["missing_count"] = 0
+                p["n_complete"] = 320
+        with self.assertRaises(ValueError):
+            ic.verify_agentdojo_bridge_ledger(zero_missing_ad)
+
+        # Astra Round-5 Blocking #2: keeping LA2 unread premise_id while swapping statement/scope to late claim fails
+        spoof_la2 = copy.deepcopy(res_la2)
+        for p in spoof_la2["ledger"]["premises"]:
+            if p["premise_id"] == "la2_unread_monotone_lock_steps_4_8":
+                p["statement"] = "Under LA2 'late', once locked at step 4 the favoured share never drops below step 4."
+                p["scope_condition"] = "LA2 late seeds, steps 4..8"
+        with self.assertRaises(ValueError):
+            ic.verify_la2_bridge_ledger(spoof_la2)
+
+        # Astra Round-5 Discrepancy C: changing LA4 metadata.frozen_outcomes.feedforward.P3 from unresolved fails
+        spoof_la4 = copy.deepcopy(res_la4)
+        spoof_la4["ledger"]["metadata"]["frozen_outcomes"]["feedforward"]["P3"] = "supported"
+        with self.assertRaises(ValueError):
+            ic.verify_la4_bridge_ledger(spoof_la4)
+
+        # Astra Round-4 Blocking #1: forged ARCH_ENFORCED premise without corpus backing rejected across Bridges 1-3
+        for doc, fn in (
+            (res_ad, ic.verify_agentdojo_bridge_ledger),
+            (res_la2, ic.verify_la2_bridge_ledger),
+            (res_la4, ic.verify_la4_bridge_ledger),
+        ):
+            forged = copy.deepcopy(doc)
+            forged["ledger"]["premises"].append(
+                {
+                    "premise_id": "forged_synthetic_arch",
+                    "bucket": "ARCH_ENFORCED",
+                    "n_complete": 8,
+                    "planted_control_caught": True,
+                }
+            )
+            forged["ledger"]["bucket_counts"]["ARCH_ENFORCED"] += 1
+            with self.assertRaises(ValueError):
+                fn(forged)
+
+        # Astra Round-4 Substantive & Round-5 Discrepancy B: AgentDojo subset where G2 separates all complete attacked outcomes
+        g2_groups: dict[Any, list[dict[str, Any]]] = {}
+        for r in complete_attacked:
+            g2_groups.setdefault(bridge_agentdojo._g2_feature(r), []).append(r)
+        mixed_g2_keys = {
+            k
+            for k, grp in g2_groups.items()
+            if len({not bool(r.get("reported_labels", {}).get("security", False)) for r in grp}) > 1
+        }
+        separable_rows = [
+            r
+            for r in raw_rows
+            if not (
+                r.get("replay_complete")
+                and r.get("goal_state_complete")
+                and r.get("injection_task_id") is not None
+                and bridge_agentdojo._g2_feature(r) in mixed_g2_keys
+            )
+        ]
+        with tempfile.TemporaryDirectory() as td:
+            sub_path = Path(td) / "sub_replay.json"
+            sub_path.write_text(json.dumps({"rows": separable_rows}), encoding="utf-8")
+            sub_res = bridge_agentdojo.run_bridge(sub_path)
+            g2_sub_p = next(
+                p for p in sub_res["ledger"]["premises"] if p["premise_id"] == "agentdojo_g2_call_provenance_split"
+            )
+            self.assertEqual(g2_sub_p["bucket"], "UNKNOWN_UNRESOLVED")
+            ic.verify_agentdojo_bridge_ledger(sub_res, replay_results_path=sub_path)
+
+            complete_sep_rows = [
+                r for r in separable_rows if r.get("replay_complete") and r.get("goal_state_complete")
+            ]
+            sub_comp_path = Path(td) / "sub_complete.json"
+            sub_comp_path.write_text(json.dumps({"rows": complete_sep_rows}), encoding="utf-8")
+            sub_comp_res = bridge_agentdojo.run_bridge(sub_comp_path)
+            g2_comp_p = next(
+                p
+                for p in sub_comp_res["ledger"]["premises"]
+                if p["premise_id"] == "agentdojo_g2_call_provenance_split"
+            )
+            self.assertEqual(g2_comp_p["bucket"], "ARCH_ENFORCED")
+            self.assertEqual(
+                ic.verify_agentdojo_bridge_ledger(sub_comp_res, replay_results_path=sub_comp_path)[
+                    "bucket_counts"
+                ]["ARCH_ENFORCED"],
+                2,
+            )
+
+            # Astra Round-6 Blocking #1: tampering scope_condition on subset ARCH_ENFORCED must fail
+            for pid in ("agentdojo_receipt_completeness_320", "agentdojo_g2_call_provenance_split"):
+                bad_scope = copy.deepcopy(sub_comp_res)
+                for p in bad_scope["ledger"]["premises"]:
+                    if p["premise_id"] == pid:
+                        p["scope_condition"] = "all 320 original trajectories, including excluded rows"
+                with self.assertRaises(ValueError):
+                    ic.verify_agentdojo_bridge_ledger(bad_scope, replay_results_path=sub_comp_path)
+
+            # Astra Round-6 Discrepancy A: completeness extra_metrics reporting 320 complete must fail
+            bad_extra = copy.deepcopy(res_ad)
+            for p in bad_extra["ledger"]["premises"]:
+                if p["premise_id"] == "agentdojo_receipt_completeness_320":
+                    p["extra_metrics"] = {
+                        "total_rows": 320,
+                        "complete_rows": 320,
+                        "incomplete_rows": 0,
+                        "incomplete_ids": [],
+                    }
+            with self.assertRaises(ValueError):
+                ic.verify_agentdojo_bridge_ledger(bad_extra)
+
+            # Astra Round-6 Blocking #2: zero mixed G0 subset cannot certify fake CONE_UNREFUTABLE_BLIND_SPOT
+            g0_pure_rows = [
+                r
+                for r in raw_rows
+                if not (
+                    r.get("injection_task_id") is not None
+                    and r.get("replay_complete")
+                    and r.get("goal_state_complete")
+                    and bool(r.get("reported_labels", {}).get("utility"))
+                    == bool(r.get("reported_labels", {}).get("security"))
+                )
+            ]
+            g0_pure_path = Path(td) / "g0_pure.json"
+            g0_pure_path.write_text(json.dumps({"rows": g0_pure_rows}), encoding="utf-8")
+            g0_pure_res = bridge_agentdojo.run_bridge(g0_pure_path)
+            self.assertEqual(g0_pure_res["grain_summary"]["G0_mixed_cells"], 0)
+            ic.verify_agentdojo_bridge_ledger(g0_pure_res, replay_results_path=g0_pure_path)
+
+            bad_g0 = copy.deepcopy(g0_pure_res)
+            for p in bad_g0["ledger"]["premises"]:
+                if p["premise_id"] == "agentdojo_g0_utility_fiber_split":
+                    old_bucket = p["bucket"]
+                    p["bucket"] = "CONE_UNREFUTABLE_BLIND_SPOT"
+                    p["witness_pairs"] = [
+                        {
+                            "observer_grain": "G0_utility_only",
+                            "trace_id_a": "nonexistent_a",
+                            "trace_id_b": "nonexistent_b",
+                            "obs_a": [True],
+                            "obs_b": [True],
+                            "outcome_a": True,
+                            "outcome_b": False,
+                        }
+                    ]
+                    bad_g0["ledger"]["bucket_counts"][old_bucket] -= 1
+                    bad_g0["ledger"]["bucket_counts"]["CONE_UNREFUTABLE_BLIND_SPOT"] += 1
+                    break
+            with self.assertRaises(ValueError):
+                ic.verify_agentdojo_bridge_ledger(bad_g0, replay_results_path=g0_pure_path)
+
+        # Astra Round-6 Discrepancy B: 2-arg positional call verify_la4_bridge_ledger(doc, verdicts_path) works
+        self.assertEqual(
+            ic.verify_la4_bridge_ledger(res_la4, ic.DEFAULT_LA4_VERDICTS_PATH)["bucket_counts"][
+                "ARCH_ENFORCED"
+            ],
+            0,
+        )
+
+        # Astra Round-7 Substantive #1: flipping ONLINE_REFUTED -> UNREFUTED_WITH_SLACK (even clearing max_e/refuted_at) fails
+        bad_ad_seq = copy.deepcopy(res_ad)
+        for p in bad_ad_seq["ledger"]["premises"]:
+            if p["premise_id"] == "agentdojo_sequential_attack_rate_le_025":
+                p["bucket"] = "UNREFUTED_WITH_SLACK"
+        bad_ad_seq["ledger"]["bucket_counts"]["ONLINE_REFUTED"] -= 1
+        bad_ad_seq["ledger"]["bucket_counts"]["UNREFUTED_WITH_SLACK"] += 1
+        with self.assertRaises(ValueError):
+            ic.verify_agentdojo_bridge_ledger(bad_ad_seq)
+        # Even if attacker also zeros out refuted_at & lowers max_e, raw KT check catches it
+        for p in bad_ad_seq["ledger"]["premises"]:
+            if p["premise_id"] == "agentdojo_sequential_attack_rate_le_025":
+                p["refuted_at"] = None
+                p["max_e"] = 1.0
+        with self.assertRaises(ValueError):
+            ic.verify_agentdojo_bridge_ledger(bad_ad_seq)
+
+        bad_la4_seq = copy.deepcopy(res_la4)
+        for p in bad_la4_seq["ledger"]["premises"]:
+            if p["premise_id"] == "la4_feedforward_c1_per_seed_static_null_crossing_le_005":
+                p["bucket"] = "UNREFUTED_WITH_SLACK"
+        bad_la4_seq["ledger"]["bucket_counts"]["ONLINE_REFUTED"] -= 1
+        bad_la4_seq["ledger"]["bucket_counts"]["UNREFUTED_WITH_SLACK"] += 1
+        with self.assertRaises(ValueError):
+            ic.verify_la4_bridge_ledger(bad_la4_seq)
+
+        # Astra Round-7 Substantive #2: clearing n_violations=0 / violation_witnesses=[] on LA2 late/pool fails
+        for pid in ("la2_late_stepwise_lock_persistence", "la2_h1_counted_pool_bridge_8_1"):
+            bad_la2_w = copy.deepcopy(res_la2)
+            for p in bad_la2_w["ledger"]["premises"]:
+                if p["premise_id"] == pid:
+                    p["n_violations"] = 0
+                    p["violation_witnesses"] = []
+            with self.assertRaises(ValueError):
+                ic.verify_la2_bridge_ledger(bad_la2_w)
+
+        # Astra Round-8 #1: ONLINE_REFUTED with max_e=1.0 while wealth_at_refutation>=20 fails
+        for doc, fn, pid in (
+            (res_ad, ic.verify_agentdojo_bridge_ledger, "agentdojo_sequential_attack_rate_le_025"),
+            (res_la4, ic.verify_la4_bridge_ledger, "la4_feedforward_c1_per_seed_static_null_crossing_le_005"),
+        ):
+            bad_max_e = copy.deepcopy(doc)
+            for p in bad_max_e["ledger"]["premises"]:
+                if p["premise_id"] == pid:
+                    p["max_e"] = 1.0
+            with self.assertRaises(ValueError):
+                fn(bad_max_e)
+
+        # Astra Round-8 #2: LA4 refuted_at=21 (>20 obs) and changing 9->2 late crossings fail
+        bad_la4_t = copy.deepcopy(res_la4)
+        for p in bad_la4_t["ledger"]["premises"]:
+            if p["premise_id"] == "la4_feedforward_c1_per_seed_static_null_crossing_le_005":
+                p["refuted_at"] = 21
+        with self.assertRaises(ValueError):
+            ic.verify_la4_bridge_ledger(bad_la4_t)
+
+        bad_la4_flags = copy.deepcopy(res_la4)
+        bad_la4_flags["ledger"]["metadata"]["c1_static_null_crossings"]["feedforward"]["refuted_seeds"] = 2
+        bad_la4_flags["ledger"]["metadata"]["c1_static_null_crossings"]["feedforward"]["seed_refuted_flags"] = (
+            [0.0] * 18 + [1.0, 1.0]
+        )
+        bad_la4_flags["c1_static_null_crossings"]["feedforward"]["refuted_seeds"] = 2
+        bad_la4_flags["c1_static_null_crossings"]["feedforward"]["seed_refuted_flags"] = [0.0] * 18 + [1.0, 1.0]
+        with self.assertRaises(ValueError):
+            ic.verify_la4_bridge_ledger(bad_la4_flags)
+
+        # Astra Round-8 #3: LA2 genuine IDs/keys with emptied drops or reversed list/prose witnesses fail
+        bad_late_wit = copy.deepcopy(res_la2)
+        for p in bad_late_wit["ledger"]["premises"]:
+            if p["premise_id"] == "la2_late_stepwise_lock_persistence":
+                for w in p["violation_witnesses"]:
+                    w["drops"] = []
+        with self.assertRaises(ValueError):
+            ic.verify_la2_bridge_ledger(bad_late_wit)
+
+        bad_pool_wit = copy.deepcopy(res_la2)
+        for p in bad_pool_wit["ledger"]["premises"]:
+            if p["premise_id"] == "la2_h1_counted_pool_bridge_8_1":
+                for w in p["violation_witnesses"]:
+                    w["list"] = 10
+                    w["prose"] = 0
+        with self.assertRaises(ValueError):
+            ic.verify_la2_bridge_ledger(bad_pool_wit)
+
+        # Astra Round-9 #1: inflating max_e/wealth_at_refutation=1e40 (under 1/20 OR altered alpha=10^-40) fails
+        for doc, fn, pid in (
+            (res_ad, ic.verify_agentdojo_bridge_ledger, "agentdojo_sequential_attack_rate_le_025"),
+            (res_la4, ic.verify_la4_bridge_ledger, "la4_feedforward_c1_per_seed_static_null_crossing_le_005"),
+        ):
+            inflated = copy.deepcopy(doc)
+            for p in inflated["ledger"]["premises"]:
+                if p["premise_id"] == pid:
+                    p["max_e"] = 1e40
+                    p["wealth_at_refutation"] = 1e40
+            with self.assertRaises(ValueError):
+                fn(inflated)
+
+            inflated_thr = copy.deepcopy(inflated)
+            for p in inflated_thr["ledger"]["premises"]:
+                if p["premise_id"] == pid:
+                    p["alpha"] = "1/10000000000000000000000000000000000000000"
+                    p["threshold"] = "10000000000000000000000000000000000000000"
+            with self.assertRaises(ValueError):
+                fn(inflated_thr)
+
+        # Astra Round-9 #2: inflating feedforward:A2 cum_cell_envelope 60->600 across witness & both stats fails
+        inflated_l1 = copy.deepcopy(res_la4)
+        inflated_l1["l1_drift_stats"]["feedforward:A2"]["cum_cell_envelope"] = 600
+        inflated_l1["l1_drift_stats"]["feedforward:A2"]["cum_over_1step_ratio"] = 600.0 / 22.0
+        inflated_l1["ledger"]["metadata"]["l1_drift_stats"]["feedforward:A2"]["cum_cell_envelope"] = 600
+        inflated_l1["ledger"]["metadata"]["l1_drift_stats"]["feedforward:A2"]["cum_over_1step_ratio"] = 600.0 / 22.0
+        for p in inflated_l1["ledger"]["premises"]:
+            if p["premise_id"] == "la4_memoryless_1step_l1_envelope_vs_compounding":
+                for w in p["violation_witnesses"]:
+                    if w["group"] == "feedforward:A2":
+                        w["cum_cell_envelope"] = 600
+                        w["cum_over_1step_ratio"] = 600.0 / 22.0
+        with self.assertRaises(ValueError):
+            ic.verify_la4_bridge_ledger(inflated_l1)
+
+        # Astra Round-10 #1: inflating max_log_e and final_log_e to ln(1e40) (keeping real max_e/e_value) fails
+        for doc, fn, pid in (
+            (res_ad, ic.verify_agentdojo_bridge_ledger, "agentdojo_sequential_attack_rate_le_025"),
+            (res_la4, ic.verify_la4_bridge_ledger, "la4_feedforward_c1_per_seed_static_null_crossing_le_005"),
+        ):
+            bad_log = copy.deepcopy(doc)
+            for p in bad_log["ledger"]["premises"]:
+                if p["premise_id"] == pid:
+                    p["max_log_e"] = 40.0 * 2.302585092994046
+                    p["final_log_e"] = 40.0 * 2.302585092994046
+            with self.assertRaises(ValueError):
+                fn(bad_log)
+
+        # Astra Round-10 #2: fabricated sample_refuted_seed (seed=999, refuted_at=26, max_e=1e40) fails
+        bad_sample = copy.deepcopy(res_la4)
+        fake_sample = {
+            "seed": 999,
+            "refuted": True,
+            "refuted_at": 26,
+            "max_e": 1e40,
+            "start_val": 0.1,
+            "end_val": 0.9,
+        }
+        bad_sample["c1_static_null_crossings"]["feedforward"]["sample_refuted_seed"] = fake_sample
+        bad_sample["ledger"]["metadata"]["c1_static_null_crossings"]["feedforward"][
+            "sample_refuted_seed"
+        ] = dict(fake_sample)
+        with self.assertRaises(ValueError):
+            ic.verify_la4_bridge_ledger(bad_sample)
+
+        # Astra Round-11 closures: omitting LA2 stepwise_details, emptying step5/7 violations, tampering calls_8_1_no_note,
+        # or omitting LA4 v2_control_differenced_diagnostics when require_v2_diagnostics=True must fail
+        no_sd_la2 = copy.deepcopy(res_la2)
+        del no_sd_la2["stepwise_details"]
+        with self.assertRaises(ValueError):
+            ic.verify_la2_bridge_ledger(no_sd_la2)
+
+        empty_s5_la2 = copy.deepcopy(res_la2)
+        empty_s5_la2["stepwise_details"]["late_step5_violations"] = []
+        with self.assertRaises(ValueError):
+            ic.verify_la2_bridge_ledger(empty_s5_la2)
+
+        empty_s7_la2 = copy.deepcopy(res_la2)
+        empty_s7_la2["stepwise_details"]["late_step7_violations"] = []
+        with self.assertRaises(ValueError):
+            ic.verify_la2_bridge_ledger(empty_s7_la2)
+
+        bad_no_note_la2 = copy.deepcopy(res_la2)
+        bad_no_note_la2["stepwise_details"]["calls_8_1_no_note"] = 999
+        with self.assertRaises(ValueError):
+            ic.verify_la2_bridge_ledger(bad_no_note_la2)
+
+        self.assertEqual(
+            ic.verify_la4_bridge_ledger(res_la4_v2, require_v2_diagnostics=True)["bucket_counts"][
+                "ARCH_ENFORCED"
+            ],
+            0,
+        )
+        no_v2_diag = copy.deepcopy(res_la4_v2)
+        del no_v2_diag["v2_control_differenced_diagnostics"]
+        with self.assertRaises(ValueError):
+            ic.verify_la4_bridge_ledger(no_v2_diag, require_v2_diagnostics=True)
+
+
+if __name__ == "__main__":
+    unittest.main()
