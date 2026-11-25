@@ -57,7 +57,14 @@ SCOPE = (
     "(sharp_oplax_dobrushin_attainment on Bool), and closed-loop feedback control "
     "(feedback_destroys_openloop_contraction), unified atop FiniteProbKrylov with B1-B2 exact "
     "lumpability characterization (rowDefect_eq_zero_iff_pushforward, modeRowDefect_eq_zero_iff_pushforward, "
-    "fiberLumpable_iff_exists_zero_rowDefect, and fixed_macro_nonzero_rowDefect_witness)."
+    "fiberLumpable_iff_exists_zero_rowDefect, and fixed_macro_nonzero_rowDefect_witness); and (6) cemetery "
+    "Dobrushin identity and contraction-only-by-death obstruction (cemetery_dobrushin_eq_max_survival, "
+    "cemetery_contraction_iff_death, cemetery_block_contraction_iff_death), support-restricted Dobrushin "
+    "contraction (tvDist_pushKernel_dobrushin_supp), switched and homogeneous signed defect-support "
+    "Dobrushin-sum tubes (switched_defect_support_tube, switched_aggregated_defect_bound, "
+    "aggregated_defect_support_tube, occupation_defect_support_tube, uniform_defect_support_tube), "
+    "signed-cancellation separation witness (signed_cancellation_beats_occupation_witness), and sharp "
+    "cemetery-direction attainment witness (cemetery_direction_tube_attained)."
 )
 
 

@@ -1,11 +1,10 @@
 {"name": "Becoming.RuleHandoff.Rule.ofNat_ctorIdx", "uses": []}
 {"name": "Becoming.RuleHandoff.admitted_requires_review", "uses": ["Becoming.ListTests.and_left", "Becoming.ListTests.and_right", "Becoming.RuleHandoff.cond_of_ite", "Becoming.RuleHandoff.step.eq_2"]}
 {"name": "Becoming.RuleHandoff.adoption_uses_recorded_proposal", "uses": ["Becoming.RuleHandoff.cond_of_ite", "Becoming.RuleHandoff.some_of_ite", "Becoming.RuleHandoff.step.eq_4"]}
-{"name": "Becoming.RuleHandoff.adopts_of_nonAdopting", "uses": []}
 {"name": "Becoming.RuleHandoff.authorized_revision_is_actual", "uses": []}
 {"name": "Becoming.RuleHandoff.boundary_is_not_exclusive_membership", "uses": []}
 {"name": "Becoming.RuleHandoff.branch_revises", "uses": ["Becoming.RuleHandoff.common_history_can_branch_with_different_rules", "Becoming.RuleHandoff.handoff_step_eq", "Becoming.RuleHandoff.trace_iff_run"]}
-{"name": "Becoming.RuleHandoff.changed_rule_requires_adoption", "uses": ["Becoming.RuleHandoff.adoption_uses_recorded_proposal", "Becoming.RuleHandoff.nonadopting_step_preserves"]}
+{"name": "Becoming.RuleHandoff.changed_rule_requires_adoption", "uses": ["Becoming.RuleHandoff.adoption_uses_recorded_proposal", "Becoming.RuleHandoff.rule_kept"]}
 {"name": "Becoming.RuleHandoff.common_history_can_branch_with_different_rules", "uses": []}
 {"name": "Becoming.RuleHandoff.cond_of_ite", "uses": []}
 {"name": "Becoming.RuleHandoff.copied_rule_without_participation_fails", "uses": []}
@@ -42,9 +41,7 @@
 {"name": "Becoming.RuleHandoff.no_count_only_decision", "uses": []}
 {"name": "Becoming.RuleHandoff.no_participation_no_integration", "uses": ["Becoming.RuleHandoff.voters_absent"]}
 {"name": "Becoming.RuleHandoff.no_presence_no_integration", "uses": ["Becoming.RuleHandoff.integrate_enabled_iff", "Becoming.RuleHandoff.no_participation_no_integration"]}
-{"name": "Becoming.RuleHandoff.nonadopting_history_inherits", "uses": ["Becoming.RuleHandoff.nonadopting_trace_keeps_rule", "Becoming.RuleHandoff.trace_iff_run"]}
-{"name": "Becoming.RuleHandoff.nonadopting_step_preserves", "uses": ["Becoming.RuleHandoff.adopts_of_nonAdopting", "Becoming.RuleHandoff.rule_kept"]}
-{"name": "Becoming.RuleHandoff.nonadopting_trace_keeps_rule", "uses": ["Becoming.RuleHandoff.nonadopting_step_preserves", "Generative.Trace.brecOn"]}
+{"name": "Becoming.RuleHandoff.nonadopting_history_inherits", "uses": ["Becoming.ListTests.false_of_not", "Becoming.RuleHandoff.rule_inherited", "Becoming.RuleHandoff.trace_iff_run"]}
 {"name": "Becoming.RuleHandoff.office_without_review_fails", "uses": []}
 {"name": "Becoming.RuleHandoff.proposal_alone_does_not_change_rule", "uses": []}
 {"name": "Becoming.RuleHandoff.proposal_step_keeps_rule", "uses": ["Becoming.RuleHandoff.proposal_alone_does_not_change_rule"]}

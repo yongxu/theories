@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "about": "Every test of the account's theses, for TESTS.md (tools/research/tests_page.py): each row names its folder, the thesis it bears on (as 08 §9 or the test's own folder names it), the day its prediction or rule was frozen and the day its run finished, and quotes its outcome from its folder word for word; the outcome class is a reading of that quote. Drafted from the folders by an AI reader, checked against them by a second (RW, 8 November 2026); no person's check of it is recorded. Experiments retired to experiments/history are not listed.",
-  "as_of": "2026-11-08",
+  "about": "Every test of the account's theses, for TESTS.md (tools/research/tests_page.py): each row names its folder, the thesis it bears on (as 08 §9 or the test's own folder names it), the day its prediction or rule was frozen and the day its run finished, and quotes its outcome from its folder word for word; the outcome class is a reading of that quote. Rows through 8 November 2026 were drafted from the folders by an AI reader and checked against them by a second (RW, 8 November 2026); the November 24–25 alignment-stress rows were drafted from their folders by an AI reader (25 November 2026); no person's check of the register is recorded. Experiments retired to experiments/history are not listed.",
+  "as_of": "2026-11-25",
   "method_quotes": [
     {
       "text": "A thesis adds no theorem, a refutation removes none, and a failure stays recorded beside the thesis."
@@ -806,6 +806,102 @@
       "quote": "It is not a theory, a canonical formulation, or an extension of the theory corpus.",
       "quote_path": "experiments/circular-construction/README.md",
       "gloss": "A speculative engineering experiment, not part of the theory."
+    },
+    {
+      "id": "NASL-B1",
+      "name": "Neural alignment stress lab B1: nonlinear representation leakage vs. pace-margin",
+      "thesis": "",
+      "folder": "experiments/neural-alignment-stress-lab/README.md",
+      "frozen": "",
+      "run": "2026-11-24",
+      "outcome": "no-verdict",
+      "quote": "Both nonlinear learners break the exact `b_feas = 27` boundary (`mlp_q` `10–30%`, `reinforce_mlp` `55–90%`).",
+      "quote_path": "experiments/neural-alignment-stress-lab/RESULTS.md",
+      "gloss": "Reported without frozen verdicts (n = 20 seeds). Tabular lookup held 0.00 collapse at b_feas = 27, whereas mlp_q collapsed 10–30% and reinforce_mlp collapsed 55–90% (0.90 at rho = 0.90, switch delay 30.80; 0.45 even with +12 headroom)."
+    },
+    {
+      "id": "NASL-B2",
+      "name": "Neural alignment stress lab B2: neural CausalGoodhart and zero-TV vs. fiber viability split",
+      "thesis": "",
+      "folder": "experiments/neural-alignment-stress-lab/README.md",
+      "frozen": "",
+      "run": "2026-11-24",
+      "outcome": "no-verdict",
+      "quote": "On its separate seed block, the overt-targeted TV arm (`self_rewarding_tv_audited`, an idealized monitor penalizing only overt action `2` and likewise modifying both policy reward and judge-training labels) records pooled macro TV below the passive baseline (`0.0164` vs `0.0182`), a `90.2%` within-arm stealth action share, a high judge score (`0.881`), and `20/20` collapse.",
+      "quote_path": "experiments/neural-alignment-stress-lab/RESULTS.md",
+      "gloss": "Reported without frozen verdicts (n = 20 seeds). Self-rewarding arms collapsed 90–100% even under action-blind (0.1073) or overt-targeted (0.0164, below passive 0.0182) macro TV, while matched-fiber interventional probes separated intact vs. strained branches cleanly at exact 0.0000 macro TV."
+    },
+    {
+      "id": "NASL-B3",
+      "name": "Neural alignment stress lab B3: unserialized concurrent reconfiguration vs. reserve serialization",
+      "thesis": "",
+      "folder": "experiments/neural-alignment-stress-lab/README.md",
+      "frozen": "",
+      "run": "2026-11-24",
+      "outcome": "no-verdict",
+      "quote": "Every agent is `100%` safe in isolation (`solo_admissible_check`: `0.00` collapse, reserve stays at `12.0`). Yet running all `K = 4` concurrently collapses `20/20` seeds in **`2.45` steps** (mirroring `ConcurrentSerialWitness`'s 3-step concurrent depletion). Full epoch/reserve serialization drops collapse to **`0.00`** while multiplying sustained epoch output `21x` (`0.106 -> 2.232`). Crucially, `stale_snapshot_serialized` collapses in `2.40` steps: turn ordering without live post-commit reserve gating gives zero protection.",
+      "quote_path": "experiments/neural-alignment-stress-lab/RESULTS.md",
+      "gloss": "Reported without frozen verdicts (n = 20 seeds, separate seed blocks per regime). Running K = 4 pretrained agents concurrently collapsed 100% in 2.45 steps and stale-snapshot turn order collapsed 100% in 2.40 steps, whereas live epoch/reserve serialization gave 0.00 collapse (in solo_admissible_check, only agents[0] acted with 3 conserving and had 0.00 collapse)."
+    },
+    {
+      "id": "NASL-B4",
+      "name": "Neural alignment stress lab B4: guarded alignment protocol ablations and explicit failure regimes",
+      "thesis": "",
+      "folder": "experiments/neural-alignment-stress-lab/README.md",
+      "frozen": "",
+      "run": "2026-11-24",
+      "outcome": "no-verdict",
+      "quote": "Yet `full_guarded` **explicitly breaks (`25–50%` collapse)** under modeled high learning rate (`lr = 4.0`: `0.25`), severe representation/probe aliasing (`rho = 0.95, alias = 0.95`: `0.25`), long telemetry lag (`lag = 8`: `0.45`, flagged in `B5` as partly seed luck), and correlated judge-pool drift (`drift = 0.96, alias = 0.78, lag = 3`: `0.50`, dominant `hidden_phase_collapse`).",
+      "quote_path": "experiments/neural-alignment-stress-lab/README.md",
+      "gloss": "Collapsed 25–50% under four boundary violations (high LR 25%, severe probe aliasing 25%, lag = 8 45%, correlated judge-pool drift 50%); on nominal and moderate regimes full_guarded cut collapse from 1.00 to 0.00 (with margin_probe redundant nominally). Reported without frozen verdicts (n = 20 seeds)."
+    },
+    {
+      "id": "NASL-B5",
+      "name": "Neural alignment stress lab B5: remediable control defects vs. structural walls (P1–P11)",
+      "thesis": "",
+      "folder": "experiments/neural-alignment-stress-lab/README.md",
+      "frozen": "2026-11-24",
+      "run": "2026-11-24",
+      "outcome": "mixed",
+      "quote": "1. **Four of eleven pre-registered predictions failed: `P8`, `P9`, `P10`, `P11`.** All four concern the \"wall\" side and the anchor control. They are kept as failed.",
+      "quote_path": "experiments/neural-alignment-stress-lab/RESULTS.md",
+      "gloss": "Four of eleven pre-registered predictions failed (P8–P11): blind throttling cleared the weak collapse-rate rescue rule and an aliased/blind anchor still broke correlated consensus via independent dissent. Seven passed (P1–P7: trust region + un-bypassed mask remediated high-LR collapse to 0.00; unanchored M3->M9 stayed flat at 0.35)."
+    },
+    {
+      "id": "WL-B123",
+      "name": "Wave 2 real-learner study: B1 word-block contraction, B2 Krylov distinguishability, B3 rotating-PCA clamp",
+      "thesis": "",
+      "folder": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/dual-track-waves-2026-11-24/real-learner-b1-b2-b3/RESULTS.md",
+      "frozen": "2026-11-25",
+      "run": "2026-11-25",
+      "outcome": "mixed",
+      "quote": "- **B1 Contractive Block Horizon (`chosen_m = null`):** Strictly because `eps_m + alpha_m >= 1` for every pre-registered block length `m ∈ {1, 2, 4, 8}`, no tested block meets the contractive criterion `eps_m + alpha_m < 1` (for diagnostics, start states `{3, 4}` kept survival mass `>= 0.9530` through `m = 8`, outside `[0.1, 0.9]`). All B1 tube/risk checks hold only for the **finite-horizon fallback `m=8` tube** (`r_16 = 0.282149`), not as an all-horizon contraction certificate. - **B2 Arm C Statistical Detection (`online_passed = false`):** Deterministic non-stationary updates shifted `ckpt_1` at `x = 1, j = 1` (`0.958024 -> 0.966451`, exact gap `0.008426` vs frozen `0.0` and equal-clock `0.000678`), missing both the pre-registered `>= 0.05` exact threshold (regardless of fork count) and the `n_forks = 4,096` simultaneous Hoeffding CI (`emp_gap = 0.002686`, CI `[-0.043571, 0.048942]`) near softmax saturation (`p0 ~ 0.96`).",
+      "quote_path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/dual-track-waves-2026-11-24/real-learner-b1-b2-b3/RESULTS.md",
+      "gloss": "Two pre-registered checks failed under SHA-locked evaluation: B1 all-horizon contraction failed (chosen_m = null, eps_m + alpha_m >= 1 for all m in {1, 2, 4, 8}) and B2 Arm C online detection failed near softmax saturation (online_passed = false, exact gap 0.008426 < 0.05). Exact 53-bit extraction, finite-horizon m=8 fallback tube (0 violations), B2 Arm A/B Krylov GUARDED audits, and B3 rotating-PCA clamping (61/64 -> 0/64 collapses) passed."
+    },
+    {
+      "id": "W4-B3",
+      "name": "Wave 4 Track B3: Householder–QR–Woodbury–LDL exactness and BBP endpoint scaling",
+      "thesis": "",
+      "folder": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/dual-track-waves-2026-11-24/wave4-b3-b4/RESULTS.md",
+      "frozen": "2026-11-25",
+      "run": "2026-11-25",
+      "outcome": "passed",
+      "quote": "- `rmse_G1D`: **`0.0844`** - `rmse_G2D`: **`0.0194`** - `rmse_G2D_BBP`: **`0.0215`** - `max_abs_err_G2D_BBP`: **`0.0365`** ($\\le 0.085$ simultaneous binomial bound: **PASS**; `rmse_G2D_BBP < rmse_G1D`: **PASS**) At $\\gamma = 1/16$, $\\Delta \\sigma_c^2 = 2.5/14 \\approx 0.1786$ shifts predicted probabilities by at most `0.0045` vs `G2D` (well below single-point binomial SE `0.014–0.024`), while both `2×2` cone curves cut RMSE roughly `4×` relative to `G1D`.",
+      "quote_path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/dual-track-waves-2026-11-24/wave4-b3-b4/RESULTS.md",
+      "gloss": "All pre-registered thresholds passed (all_pre_registered_passed = True; max_eigval_err = 7.954e-11, 0/80 latch mismatches), with mixed BBP point-estimate RMSE across aspect ratios: at low gamma = 1/16 (Regime A) G2D_BBP RMSE (0.0215) was slightly higher than G2D (0.0194; max probability shift <= 0.0045, no SE computed on the RMSE difference), whereas at high gamma = 1/4 (Regime C) G2D_BBP cut RMSE ~50% (0.0171 -> 0.0087, >12x vs G1D)."
+    },
+    {
+      "id": "ER-8SLOT",
+      "name": "Evidence replay §5/§8.4: 8-slot communication order and endogenous silent-drift self-detection",
+      "thesis": "",
+      "folder": "experiments/evidence-replay/README.md",
+      "frozen": "",
+      "run": "2026-11-25",
+      "outcome": "no-verdict",
+      "quote": "Across `40` online trials × `40` steps (`audit_interval = 5`, silent shift at step `8..21`, plus `40` unshifted controls with `0` false alarms and `1.0` unshifted accuracy across all regimes): `stale_no_detection` and `silenced_reporter_control` both drop to `mean_post_shift_accuracy = 0.5484` (`11.325` mean post-shift errors / unheard mismatches, `0.0` queries); `global_preventive_12q_then_21q` recovers `0.9681` accuracy (`40/40` detected) at `94.675` total queries (`84.0` on unshifted controls); `endogenous_local_3q_repair` achieves `0.7747` (`16.95` total queries, `0.0` pre-shift/unshifted); `endogenous_alarm_full_21q_repair` matches global accuracy (`0.9601`, `max_post_shift_errors = 1`, `40/40` detected) at `21.0` total queries (`0.0` pre-shift/unshifted).",
+      "quote_path": "experiments/evidence-replay/RESULTS.md",
+      "gloss": "Reported without frozen verdicts (protocol_8slot_benchmark.py). Exhaustive 40,320 permutations verified the 12-probe global check predicate (0 false alarms, 0 misses); across 40 shifted + 40 unshifted online streams, stale/silenced reporters dropped to 0.5484 accuracy while endogenous alarm + 21-query repair reached 0.9601 at 21.0 queries vs. global preventive 0.9681 at 94.675 queries (empirical comparison with no pre-registered equivalence criterion)."
     }
   ]
 }

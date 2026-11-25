@@ -19,17 +19,18 @@ The map lives in five stores built apart. `tools/research/atlas_index.py` reads 
 | Dynamics with no exit | 42 of 227 |
 | Transitions that name what they lie between | 101 of 110 |
 | Exits that say which premise they drop (none, where they leave within the premises) | 333 of 463 |
-| Dynamics read for the premises their laws take | 204 of 227 |
-| Tests bound to the dynamics they bear on, by the atlas's bindings (only dynamics read for their premises are bound) | 57 of 66 |
-| Tests joined to records exactly: a record cites a file in a folder holding that test alone | 6 of 66 |
-| Tests joined to records only through a folder other tests share | 26 of 66 |
-| Tests joined to a dynamic (the atlas links their folder), exactly or through a shared folder | 57 of 66 |
-| Tests the index joins to no record and no dynamic by any route | 8 of 66 |
+| Dynamics read for the premises their laws take | 227 of 227 |
+| Tests bound to the dynamics they bear on, by the atlas's bindings (only dynamics read for their premises are bound) | 65 of 74 |
+| Tests joined to records exactly: a record cites a file in a folder holding that test alone | 8 of 74 |
+| Tests joined to records only through a folder other tests share | 31 of 74 |
+| Tests joined to a dynamic (the atlas links their folder), exactly or through a shared folder | 57 of 74 |
+| Tests the index joins to no record and no dynamic by any route | 9 of 74 |
 | Crosswalk targets that resolve to a record (named, or by its home anchor) | 2,200 of 3,772 |
 | Crosswalk entries none of whose targets resolves to a record (or with no target) | 277 of 1,183 |
 | Crosswalk entries that reach a dynamic through a record | 732 of 1,183 |
 | Live theorem records the atlas's dynamics do not cite | 280 of 575 |
 | Nodes of the theory graph that are a dynamic, exit, transition, test, premise or correspondence | 0 of 3,372 |
+| `formal-reuse` edges in the theory graph (non-Lean-verified record links) | 1,466 of 7,685 |
 | Live hypotheses, and their distinct wordings | 1,382, 1,354 |
 
 ## Exits and transitions
@@ -519,13 +520,13 @@ The map lives in five stores built apart. `tools/research/atlas_index.py` reads 
 
 ## Tests
 
-The tests table has 66 rows, and none of them names a record or a dynamic. 57 are bound to the dynamics they bear on by the atlas's own entries ([the bindings](BINDINGS.md)). Beside those, the index joins the rows by three routes, none of them a field of the table:
+The tests table has 74 rows, and none of them names a record or a dynamic. 65 are bound to the dynamics they bear on by the atlas's own entries ([the bindings](BINDINGS.md)). Beside those, the index joins the rows by three routes, none of them a field of the table:
 
 - *by the records*: a record cites a file in the test's folder (its references);
 - *by the atlas*: a dynamic's test link names the test's folder;
 - *by mention*: a record's text names the test's id as a whole word (a candidate only; short ids can be named for something else).
 
-Where a folder holds several tests, a join through it cannot tell which: 9 folders hold 39 rows. By the records, 6 tests join exactly, 26 only through a shared folder, 5 by mention alone, and 29 not at all. By the atlas, 18 join exactly and 39 through a shared folder; 9 join no dynamic. Of the atlas's 61 test links, 26 fall in a shared folder and 1 matches no row of the table.
+Where a folder holds several tests, a join through it cannot tell which: 10 folders hold 44 rows. By the records, 8 tests join exactly, 31 only through a shared folder, 5 by mention alone, and 30 not at all. By the atlas, 18 join exactly and 39 through a shared folder; 17 join no dynamic. Of the atlas's 61 test links, 26 fall in a shared folder and 1 matches no row of the table.
 
 | Test | Outcome | Folder | Records citing the folder | Dynamics linking it | Records naming the id |
 |---|---|---|---:|---:|---:|
@@ -595,6 +596,14 @@ Where a folder holds several tests, a join through it cannot tell which: 9 folde
 | market-generativity | no-prediction | [market-generativity](../../../../experiments/market-generativity/README.md) | 12 | 1 | 2 |
 | valuation-development | no-prediction | [valuation-development](../../../../experiments/valuation-development/README.md) | 0 | 0 | 0 |
 | circular-construction | no-prediction | [circular-construction](../../../../experiments/circular-construction/README.md) | 0 | 0 | 0 |
+| NASL-B1 | no-verdict | [neural-alignment-stress-lab](../../../../experiments/neural-alignment-stress-lab/README.md) (shared) | 1 | 0 | 0 |
+| NASL-B2 | no-verdict | [neural-alignment-stress-lab](../../../../experiments/neural-alignment-stress-lab/README.md) (shared) | 1 | 0 | 0 |
+| NASL-B3 | no-verdict | [neural-alignment-stress-lab](../../../../experiments/neural-alignment-stress-lab/README.md) (shared) | 1 | 0 | 0 |
+| NASL-B4 | no-verdict | [neural-alignment-stress-lab](../../../../experiments/neural-alignment-stress-lab/README.md) (shared) | 1 | 0 | 0 |
+| NASL-B5 | mixed | [neural-alignment-stress-lab](../../../../experiments/neural-alignment-stress-lab/README.md) (shared) | 1 | 0 | 0 |
+| WL-B123 | mixed | [real-learner-b1-b2-b3](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/dual-track-waves-2026-11-24/real-learner-b1-b2-b3/RESULTS.md) | 0 | 0 | 0 |
+| W4-B3 | passed | [wave4-b3-b4](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/dual-track-waves-2026-11-24/wave4-b3-b4/RESULTS.md) | 1 | 0 | 0 |
+| ER-8SLOT | no-verdict | [evidence-replay](../../../../experiments/evidence-replay/README.md) | 1 | 0 | 0 |
 
 **Test links in the atlas that match no row:** [encounter-selection-and-revision](families/d.md#encounter-selection-and-revision) → `experiments/integrated-correction/general-framework/generative-basis/inquiry-correspondence/contingent-learning`.
 
@@ -622,13 +631,15 @@ Where a folder holds several tests, a join through it cannot tell which: 9 folde
 
 The theory graph has 3,372 nodes (1,724 text, 605 result, 559 section, 440 module, 41 concept, 3 dossier), and none of them is a dynamic, exit, transition, test, premise or correspondence: the atlas and the graph share no node. They meet only through records: 220 of 227 dynamics cite a record that is a result node of the graph, and 7 cite no record ([four-routes-of-transition](families/a.md#four-routes-of-transition), reading; [capture-reaching-the-routes-of-correction](families/c.md#capture-reaching-the-routes-of-correction), reading; [selection-for-narrowing-what-couples-in](families/c.md#selection-for-narrowing-what-couples-in), reading; [self-reproducing-selection-across-carriers](families/c.md#self-reproducing-selection-across-carriers), open; [locked-seeking](families/d.md#locked-seeking), reading; [obscuration-and-reopening](families/d.md#obscuration-and-reopening), reading; [cooperation-read-as-giving-that-waits](families/e.md#cooperation-read-as-giving-that-waits), reading).
 
+> **Honesty warning (machine-generated):** `theory-graph.json` carries 0 of 3,372 atlas nodes (atlas entities live in `atlas.json` and meet the graph through records and chapter-section anchors) and 1,466 `formal-reuse` edges (of 7,685 total edges). Those `formal-reuse` edges are non-Lean-verified record metadata links (`dependencies` fields in record JSON), not checked against Lean proof terms; for Lean-checked theorem-level connectivity and proof-use dependencies, read `THEOREM-CONNECTIVITY.json` and `theories/becoming/results/atlas/proof-uses/`.
+
 ## Declarations
 
-The core run lists 31,655 declarations. The atlas's dynamics name 3,800, of which 3,387 are in the core run's list and the rest in the periphery (the atlas render checks that each is declared in a live Lean file). Of the 3,915 times a dynamic names a declaration, 22 name one that none of the dynamic's own records lists, so the declaration joins the dynamic to no record; 388 of the declarations named are listed by more than one record. The records list 27,210 declarations, 24,681 of them by the core run's name. The Lean catalogue (`lean-index.json`) is loaded in the index the command writes and not read here: the same render writes it later, so a page reading it would lag a render.
+The core run lists 31,746 declarations. The atlas's dynamics name 3,821, of which 3,403 are in the core run's list and the rest in the periphery (the atlas render checks that each is declared in a live Lean file). Of the 3,936 times a dynamic names a declaration, 22 name one that none of the dynamic's own records lists, so the declaration joins the dynamic to no record; 388 of the declarations named are listed by more than one record. The records list 27,246 declarations, 24,706 of them by the core run's name. The Lean catalogue (`lean-index.json`) is loaded in the index the command writes and not read here: the same render writes it later, so a page reading it would lag a render.
 
 ## Ambiguous joins
 
-- **Test folders holding several tests** (9): `experiments/break-warnings` (EW2; EW3; EW4); `experiments/commons-outrun-own` (CG3 (round 1); CG3 (round 2); CG3b; CG3c); `experiments/direction-installation` (IN1 (round 1); IN1 (round 2)); `experiments/drain-beyond-the-reward` (LA4 (Stage A); LA4 (Stage B)); `experiments/formations-that-read` (TR2A; TR1A; TR7A; TR1; TR1 (informing variant); SCL; TR2 (Stage B); TR3; TR4, TR5; TR6; TR7; TR8, TR-RR; TR9); `experiments/margin-measured` (MQ3; MQ7; MQ1 (simulation); MQ1 (yeast); MQ2; MQ4; MQ5; MQ6); `experiments/state-named-in-advance` (UE31b; UE31); `experiments/valuer-agreement` (VD1; VD2); `experiments/wenli-reading-transfer` (FC1; WL (H2); ZE).
+- **Test folders holding several tests** (10): `experiments/break-warnings` (EW2; EW3; EW4); `experiments/commons-outrun-own` (CG3 (round 1); CG3 (round 2); CG3b; CG3c); `experiments/direction-installation` (IN1 (round 1); IN1 (round 2)); `experiments/drain-beyond-the-reward` (LA4 (Stage A); LA4 (Stage B)); `experiments/formations-that-read` (TR2A; TR1A; TR7A; TR1; TR1 (informing variant); SCL; TR2 (Stage B); TR3; TR4, TR5; TR6; TR7; TR8, TR-RR; TR9); `experiments/margin-measured` (MQ3; MQ7; MQ1 (simulation); MQ1 (yeast); MQ2; MQ4; MQ5; MQ6); `experiments/neural-alignment-stress-lab` (NASL-B1; NASL-B2; NASL-B3; NASL-B4; NASL-B5); `experiments/state-named-in-advance` (UE31b; UE31); `experiments/valuer-agreement` (VD1; VD2); `experiments/wenli-reading-transfer` (FC1; WL (H2); ZE).
 - **Records with more than one home section** (0).
 - **Crosswalk targets naming one record at another record's home anchor** (0).
 - **Declarations a dynamic names that more than one record lists**: 388.

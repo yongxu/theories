@@ -405,6 +405,8 @@ def measure(conn: sqlite3.Connection) -> dict:
     m['graph_nodes'] = q('SELECT count(*) FROM graph_node')
     m['graph_types'] = _all(conn, 'SELECT type, count(*) FROM graph_node GROUP BY type ORDER BY 2 DESC')
     m['graph_atlas_nodes'] = q("SELECT count(*) FROM graph_node WHERE type IN ('dynamic', 'correspondence', 'test', 'premise', 'exit', 'transition')")
+    m['graph_edges'] = q('SELECT count(*) FROM graph_edge')
+    m['graph_formal_reuse_edges'] = q("SELECT count(*) FROM graph_edge WHERE type = 'formal-reuse'")
     m['dynamics_with_record'] = q('SELECT count(DISTINCT dynamic) FROM dynamic_record')
     m['dynamics_in_graph'] = q("SELECT count(DISTINCT dr.dynamic) FROM dynamic_record dr JOIN graph_node n ON n.record = dr.record AND n.type = 'result'")
     m['dynamics_without_record'] = _all(conn, 'SELECT family, id, standing_without_record FROM dynamic WHERE id NOT IN (SELECT dynamic FROM dynamic_record) ORDER BY family, id')
@@ -514,6 +516,7 @@ def page(m: dict, atlas_data: dict, family_names: dict) -> str:
             f'| Crosswalk entries that reach a dynamic through a record | {_pct(m["cw_reach"], m["correspondences"])} |',
             f'| Live theorem records the atlas\'s dynamics do not cite | {_pct(m["uncited"], m["live_theorems"])} |',
             f'| Nodes of the theory graph that are a dynamic, exit, transition, test, premise or correspondence | {_n(m["graph_atlas_nodes"])} of {_n(m["graph_nodes"])} |',
+            f'| `formal-reuse` edges in the theory graph (non-Lean-verified record links) | {_pct(m["graph_formal_reuse_edges"], m["graph_edges"])} |',
             f'| Live hypotheses, and their distinct wordings | {_n(m["hypotheses"])}, {_n(m["hypothesis_wordings"])} |', '']
 
     out += ['## Exits and transitions', '',
@@ -586,7 +589,13 @@ def page(m: dict, atlas_data: dict, family_names: dict) -> str:
                          f'{_n(m["graph_atlas_nodes"])} of them are a dynamic, exit, transition, test, premise or correspondence. Through records, ') +
             f'{_n(m["dynamics_in_graph"])} of '
             f'{_n(m["dynamics"])} dynamics cite a record that is a result node of the graph, and {_n(len(m["dynamics_without_record"]))} '
-            'cite no record (' + '; '.join(f'{_dyn(d, homes)}, {s}' for _, d, s in m['dynamics_without_record']) + ').', '']
+            'cite no record (' + '; '.join(f'{_dyn(d, homes)}, {s}' for _, d, s in m['dynamics_without_record']) + ').', '',
+            f'> **Honesty warning (machine-generated):** `theory-graph.json` carries {_n(m["graph_atlas_nodes"])} of {_n(m["graph_nodes"])} '
+            f'atlas nodes (atlas entities live in `atlas.json` and meet the graph through records and chapter-section anchors) '
+            f'and {_n(m["graph_formal_reuse_edges"])} `formal-reuse` edges (of {_n(m["graph_edges"])} total edges). '
+            'Those `formal-reuse` edges are non-Lean-verified record metadata links (`dependencies` fields in record JSON), not checked against '
+            'Lean proof terms; for Lean-checked theorem-level connectivity and proof-use dependencies, read `THEOREM-CONNECTIVITY.json` and '
+            '`theories/becoming/results/atlas/proof-uses/`.', '']
 
     out += ['## Declarations', '',
             f'The core run lists {_n(m["core"])} declarations. The atlas\'s dynamics name {_n(m["dynamic_declarations"])}, of which '

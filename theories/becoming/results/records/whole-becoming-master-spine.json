@@ -7,7 +7,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-24T06:25:00+00:00",
+  "reviewed_at_utc": "2026-11-25T14:00:00+00:00",
   "statement": {
     "en": "On a single WholeArchitecture, Becoming.MasterSpine unites inquiry, open polynomial contracts, causal lumping, multi-site exchange, lineage persistence, endogenous order, grammar lifts, U1-U4 sharpness obstructions, K6 ethics compatibility, and the non-entailment firewall."
   },
@@ -25,7 +25,7 @@
       ]
     },
     {
-      "en": "Any WholeArchitecture simultaneously realizes inquiry and post-probe viability kernels, non-vacuous multi-site ReadOffExchange balance, small-gain lax simulation stability, non-constant CausalGoAlike abstraction, lineage persistence, adaptive OrderUpdater ranking, and reciprocal-gate Nash restoration.",
+      "en": "Any WholeArchitecture (compressed from 214 to 136 fields via EndogenousOrder.CoupledEndingOrderCase and CourseMenuGateCase, dead fields removed) simultaneously realizes inquiry and post-probe viability kernels, non-vacuous multi-site ReadOffExchange balance, small-gain lax simulation stability, non-constant CausalGoAlike abstraction, lineage persistence, adaptive OrderUpdater ranking, and reciprocal-gate Nash restoration.",
       "declarations": [
         "Becoming.MasterSpine.WholeArchitecture",
         "Becoming.MasterSpine.WholeArchitectureViableProp",
@@ -44,14 +44,19 @@
       ]
     },
     {
-      "en": "Becoming.MasterSpine proves full K6 ethics-chain compatibility alongside the unconditional firewall showing purely dynamical laws never entail unrestricted significance, instantiates both inside whole_becoming_master_theorem, and exhibits an arithmetic WholeBecomingWitness.",
+      "en": "Becoming.MasterSpine proves full K6 ethics-chain compatibility alongside both the generic masterSpine_cannot_entail_unrestricted firewall and the specialized wholeArchitecture_cannot_entail_unrestricted firewall over WholeArchitectureViableProp, instantiates them inside whole_becoming_master_theorem, and exhibits an arithmetic WholeBecomingWitness whose reproduces_when_viable field uses substrate-gated wWideKids with counterfactual loss below threshold (wWideKids_below).",
       "declarations": [
         "Becoming.MasterSpine.masterSpine_readsOnlyDynamics",
         "Becoming.MasterSpine.masterSpine_admits_rival",
         "Becoming.MasterSpine.masterSpine_cannot_entail_unrestricted",
+        "Becoming.MasterSpine.wholeArchitecture_cannot_entail_unrestricted",
         "Becoming.MasterSpine.K6EthicsFirewallProp",
         "Becoming.MasterSpine.k6_ethics_chain_and_firewall",
         "Becoming.MasterSpine.whole_becoming_master_theorem",
+        "Becoming.MasterSpine.WholeBecomingWitness.wWideKids",
+        "Becoming.MasterSpine.WholeBecomingWitness.wWideKids_live",
+        "Becoming.MasterSpine.WholeBecomingWitness.wWideKids_below",
+        "Becoming.MasterSpine.WholeBecomingWitness.wWideKids_at_run",
         "Becoming.MasterSpine.WholeBecomingWitness.witnessArchitecture",
         "Becoming.MasterSpine.WholeBecomingWitness.witness_holds_master_theorem"
       ]
@@ -72,7 +77,7 @@
     },
     {
       "kind": "non-implication",
-      "en": "Purely dynamical invariants leave unrestricted ethical significance unforced: masterSpine_cannot_entail_unrestricted holds unconditionally on every dynamical law of MasterSpine."
+      "en": "Purely dynamical invariants leave unrestricted ethical significance unforced: wholeArchitecture_cannot_entail_unrestricted holds unconditionally for WholeArchitectureViableProp on any WholeArchitecture, while generic masterSpine_cannot_entail_unrestricted holds for any MasterLaw satisfied by some witness d (holds : MasterLaw d)."
     }
   ],
   "counterexamples": [
@@ -80,6 +85,12 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean",
       "detail": {
         "en": "full_obstruction_and_sharpness_panorama and AlignmentSpine.AlignmentDichotomy.master_alignment_dichotomy exhibit exact finite witnesses failing whenever silence summation, monotonicity, causal non-leakage, cadence slack, or reciprocal gating is dropped."
+      }
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean",
+      "detail": {
+        "en": "WholeBecomingWitness.wWideKids_below shows that whenever substrate stock falls below threshold 8, the wide lineage produces [] (0 offspring), replacing the former trivial Unit witness."
       }
     }
   ],
@@ -92,7 +103,7 @@
     "omission-not-refutation"
   ],
   "validation_scope": {
-    "en": "AI-written; machine-checked by Lean 4.29.1 checker (receipt 20261124T061916.734612Z): all 189 declarations (58 theorems, 0 private) in Becoming.MasterSpine compile from prelude with non-empty axiom dependencies {}, classified L2 direct by layers.py, and audited PASS in Wave U5 Commit A (6180e3f6). No person has read it."
+    "en": "AI-written; machine-checked by Lean 4.29.1 checker (receipt 20261125T134442.125070Z): all 196 declarations (63 theorems, 0 private) in Becoming.MasterSpine compile from prelude with non-empty axiom dependencies {}, classified L2 direct by layers.py, and audited PASS after core-surgery-2026-11-25 compression (-1,147L in MasterSpine.lean; WholeArchitecture 214 -> 136 fields) plus becoming-spec-check and seam/Rule-2 tamper tests. No person has read it."
   },
   "next_delta": {
     "en": "Human read by Ren; empirical testing of where real multi-agent systems break individual WholeArchitecture assumptions."
@@ -210,9 +221,14 @@
         "Becoming.MasterSpine.k6_ethics_chain_and_firewall",
         "Becoming.MasterSpine.whole_becoming_master_theorem",
         "Becoming.MasterSpine.WholeBecomingWitness.witnessArchitecture",
-        "Becoming.MasterSpine.WholeBecomingWitness.witness_holds_master_theorem"
+        "Becoming.MasterSpine.WholeBecomingWitness.witness_holds_master_theorem",
+        "Becoming.MasterSpine.wholeArchitecture_cannot_entail_unrestricted",
+        "Becoming.MasterSpine.WholeBecomingWitness.wWideKids",
+        "Becoming.MasterSpine.WholeBecomingWitness.wWideKids_live",
+        "Becoming.MasterSpine.WholeBecomingWitness.wWideKids_below",
+        "Becoming.MasterSpine.WholeBecomingWitness.wWideKids_at_run"
       ],
-      "sha256": "3de1b89e2be57711514754cf5bfadadabca6c58cd9d4f93bde35934703d54fc4"
+      "sha256": "2bfe0c1980b1970ff6538d40793b06258f18c0490d927c07ade76f6d13c4237a"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261124T061916.734612Z/verification.json",
@@ -224,12 +240,23 @@
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/lean-unification-u5-2026-11-24/NOTE.md",
       "role": "review",
       "sha256": "bc64b515ec14accc77e1b0c450a0614410eda3a008b157739c03d225c2596d11"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261125T134442.125070Z/verification.json",
+      "role": "receipt",
+      "sha256": "be13adf45d7f84c79c8bddd7bb5f7d4f1130a149b62f0252917be99d19f27211",
+      "declarations": []
+    },
+    {
+      "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/core-surgery-2026-11-25/AUDIT-AND-BLUEPRINT.md",
+      "role": "review",
+      "sha256": "6acf52150306a197af0efffdc9a3231b2e11a0755fca53169c496927364092e7"
     }
   ],
   "proof_bindings": [
     {
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261124T061916.734612Z/verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261125T134442.125070Z/verification.json",
       "sha256_pointer": "/source_sha256/Becoming.MasterSpine",
       "success_pointer": "/status",
       "success_value": "passed"
@@ -238,6 +265,9 @@
   "history": [
     {
       "en": "24 November 2026 (Wave U5): added Becoming.MasterSpine (L2 direct, 0 axioms) integrating all U1-U4 pillars, all 5 shared_laws families, U1-U4 sharpness obstructions, K6 ethics firewall, and constructive WholeBecomingWitness. AI-written."
+    },
+    {
+      "en": "25 November 2026 (core-surgery-2026-11-25): compressed WholeArchitecture from 214 to 136 fields via EndogenousOrder sub-structures and type_of% panoramas (-1,147L), de-stubbed WholeBecomingWitness.reproduces_when_viable onto substrate-gated wWideKids + wWideKids_below, added WholeArchitectureViableProp-specialized firewall wholeArchitecture_cannot_entail_unrestricted while keeping masterSpine_cannot_entail_unrestricted generic (196 declarations, 63 theorems, receipt 20261125T134442.125070Z). AI-written."
     }
   ]
 }

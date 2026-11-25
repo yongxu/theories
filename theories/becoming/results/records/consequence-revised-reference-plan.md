@@ -123,6 +123,7 @@ Activity, return, method, apparatus, support and response are differentiated rol
 | receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261106T132906.779148Z/verification.json) | — |
 | receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261122T223138.659438Z/verification.json) | — |
 | receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261123T212116.218407Z/verification.json) | — |
+| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261125T134442.125070Z/verification.json) | — |
 
 Aliases: `Becoming.ReferencePlan.complete_history`, `Becoming.ReferencePlan.revision_binds_plan`, `Becoming.ReferencePlan.second_installed_choice`, `consequence revised reference plan`, `后果修订参考计划`, `Becoming.ReferencePlan.frozen_misses`, `Becoming.Contacts.answers_iff`
 

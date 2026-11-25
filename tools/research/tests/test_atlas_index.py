@@ -48,7 +48,8 @@ def stores():
         {'id': f'section:{CH}01-ROOT.md#r-r1', 'type': 'section', 'chapter': CH + '01-ROOT.md', 'anchor': 'r-r1'},
         {'id': f'section:{CH}07-SIGNIFICANCE.md#r-r2', 'type': 'section', 'chapter': CH + '07-SIGNIFICANCE.md', 'anchor': 'r-r2'}],
         'edges': [{'from': f'section:{CH}01-ROOT.md#r-r1', 'to': 'record:r1', 'type': 'states'},
-                  {'from': f'section:{CH}07-SIGNIFICANCE.md#r-r2', 'to': 'record:r2', 'type': 'states'}]}
+                  {'from': f'section:{CH}07-SIGNIFICANCE.md#r-r2', 'to': 'record:r2', 'type': 'states'},
+                  {'from': 'record:r2', 'to': 'record:r1', 'type': 'formal-reuse'}]}
     atlas = {'vocabulary': {'families': [{'id': 'A', 'en': 'Absorption'}, {'id': 'B', 'en': 'Drains'}]},
              'dynamics': [
                  dynamic('d1', 'A', ['r1'], declarations=['A.x', 'B.y'], hypotheses=[{'record': 'r1', 'index': 1}],
@@ -142,6 +143,8 @@ class AtlasIndexTests(unittest.TestCase):
     def test_atlas_and_graph_and_declarations(self):
         m = self.m
         self.assertEqual(m['graph_atlas_nodes'], 0)
+        self.assertEqual(m['graph_edges'], 3)
+        self.assertEqual(m['graph_formal_reuse_edges'], 1)
         self.assertEqual(m['dynamics_in_graph'], 1)
         self.assertEqual([d for _, d, _ in m['dynamics_without_record']], ['d2'])
         self.assertEqual((m['dynamic_declarations'], m['dynamic_declarations_core']), (2, 1))  # A.x as the chapters write it
@@ -167,6 +170,9 @@ class AtlasIndexTests(unittest.TestCase):
         self.assertIn('| Live theorem records the atlas\'s dynamics do not cite | 2 of 3 |', body)
         self.assertIn('F99 (not in the session map)', body)
         self.assertIn('none of them is a dynamic', body)
+        self.assertIn('| `formal-reuse` edges in the theory graph (non-Lean-verified record links) | 1 of 3 |', body)
+        self.assertIn('Honesty warning (machine-generated)', body)
+        self.assertIn('non-Lean-verified record metadata links', body)
         self.assertTrue(body.endswith('\n') and not body.endswith('\n\n'))
 
     def test_the_repository_builds_and_renders(self):
@@ -174,6 +180,11 @@ class AtlasIndexTests(unittest.TestCase):
         self.assertEqual(errors, [])
         self.assertIn(atlas_index.REPORT, pages)
         self.assertIn('## Records the atlas does not cite', pages[atlas_index.REPORT])
+        self.assertIn('Honesty warning (machine-generated)', pages[atlas_index.REPORT])
+        self.assertIn('proof-uses/', pages[atlas_index.REPORT])
+        src = atlas_index.load(None, None, None)
+        total = len(src['atlas']['dynamics'])
+        self.assertIn(f'| Dynamics read for the premises their laws take | {total:,} of {total:,} |', pages[atlas_index.REPORT])
 
 
 if __name__ == '__main__':

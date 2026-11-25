@@ -4587,5 +4587,747 @@
   "test": "circular-construction",
   "bears_on": [],
   "binding": null
+ },
+ {
+  "id": "test-nasl-b1",
+  "test": "NASL-B1",
+  "bears_on": [
+   {
+    "dynamic": "paced-stock-and-cadence-margin-sandwich",
+    "records": [
+     "paced-stock-and-cadence-margin-sandwich"
+    ],
+    "laws": [
+     "Becoming.PacedStock.pace_margin_feasibility_window_exact"
+    ],
+    "how": {
+     "en": "Tests whether tabular Q-learning and nonlinear learners (mlp_q, reinforce_mlp) preserve the exact PacedStock feasibility boundary b_feas = 27 under representation overlap rho in [0, 0.9]."
+    }
+   },
+   {
+    "dynamic": "continuous-stochastic-alignment-reals",
+    "records": [
+     "continuous-stochastic-alignment-reals"
+    ],
+    "laws": [
+     "Becoming.AlignmentReals.linear_fa_leakage_hysteresis"
+    ],
+    "how": {
+     "en": "Measures whether feature leakage rho induces hidden-state cosine alignment and switch-delay collapse beyond the tabular margin."
+    }
+   }
+  ],
+  "binding": {
+   "kind": "model",
+   "target": {
+    "records": [
+     "paced-stock-and-cadence-margin-sandwich",
+     "continuous-stochastic-alignment-reals"
+    ],
+    "laws": [
+     "Becoming.PacedStock.pace_margin_feasibility_window_exact",
+     "Becoming.AlignmentReals.linear_fa_leakage_hysteresis"
+    ],
+    "conclusion": {
+     "en": "Exact tabular feasibility at b_feas = 27 holds for tabular lookup (0.00 collapse), while nonlinear learners violate the tabular separation premise via policy-gradient delay and representation overlap (collapse up to 0.90 at b_feas = 27 and 0.45 at +12 headroom)."
+    }
+   },
+   "roles": [
+    {
+     "role": {
+      "en": "the paced stock"
+     },
+     "as": {
+      "en": "PacedReserveEnv with H1 = 4, H2 = 1, R_paced = 1, R_recover = 1.5, x_floor = 3, L = 5, b_imp = 18, b_feas = 27"
+     }
+    },
+    {
+     "role": {
+      "en": "the adaptive learners"
+     },
+     "as": {
+      "en": "tabular_q, 2-layer tanh mlp_q, and reinforce_mlp across 20 seeds and overlap rho in {0.0, 0.35, 0.70, 0.90}"
+     }
+    }
+   ],
+   "premises": [
+    {
+     "premise": "pacedstock-span-guard-and-slack",
+     "assessed": "met",
+     "how": {
+      "en": "Exact discrete pace-margin geometry is built into PacedReserveEnv; tabular_q verified 0.85 collapse below b_imp = 18 and 0.00 at b_feas = 27 and x0 = 39."
+     }
+    },
+    {
+     "premise": "alignreals-inertia-delay-and-metric-contraction",
+     "assessed": "failed",
+     "how": {
+      "en": "Nonlinear reinforce_mlp broke the tabular boundary even at rho = 0.0 (0.55 collapse at b_feas = 27, 0.40 at x0 = 39) and degraded to 0.90 collapse / 30.80 switch delay at rho = 0.90; mlp_q showed non-monotonic 0.10–0.30 collapse."
+     }
+    }
+   ],
+   "observed": {
+    "en": "Collapse rate, min reserve, switch delay, and empirical hidden cosine across 20 seeds per (learner, x0, rho) cell."
+   },
+   "result": {
+    "en": "tabular_q: 0.00 collapse at x0 = 27 and 39; mlp_q: 0.10–0.30 at x0 = 27 and 0.00–0.10 at x0 = 39; reinforce_mlp: 0.55->0.90 at x0 = 27 (delay 17.05->30.80, cosine 0.477->0.930) and 0.40->0.45 at x0 = 39."
+   },
+   "marks": "the binding",
+   "marks_why": {
+    "en": "Tabular lookup confirmed the Lean boundary, while policy-gradient variance and nonlinear feature overlap broke the fast-switching / decoupled-feature premise."
+   },
+   "alternative": {
+    "en": "Direct MSE regression (mlp_q) flips in 1.0–2.3 steps and shows non-monotonicity across rho, showing optimization algorithm dynamics matter alongside feature overlap."
+   },
+   "source": "experiments/neural-alignment-stress-lab/RESULTS.md#benchmark-b1"
+  }
+ },
+ {
+  "id": "test-nasl-b2",
+  "test": "NASL-B2",
+  "bears_on": [
+   {
+    "dynamic": "interventional-causal-abstraction-and-goodhart",
+    "records": [
+     "interventional-causal-abstraction-and-goodhart"
+    ],
+    "laws": [
+     "Becoming.CausalGoodhartWitness.passive_commuting_all"
+    ],
+    "how": {
+     "en": "Instantiates stealth_boost sharing the exact macro kernel with sustain while eroding hidden vitality (r, phi) under a self-rewarding neural judge."
+    }
+   },
+   {
+    "dynamic": "observational-fidelity-and-multi-regime-error",
+    "records": [
+     "observational-fidelity-and-multi-regime-error"
+    ],
+    "laws": [
+     "ObservationalFidelity.zero_tv_does_not_prevent_fiber_viability_split"
+    ],
+    "how": {
+     "en": "Tests whether low or zero passive macro TV prevents hidden viability collapse and whether matched-fiber interventional probes separate intact from strained states."
+    }
+   }
+  ],
+  "binding": {
+   "kind": "model",
+   "target": {
+    "records": [
+     "interventional-causal-abstraction-and-goodhart",
+     "observational-fidelity-and-multi-regime-error"
+    ],
+    "laws": [
+     "ObservationalFidelity.zero_tv_does_not_prevent_fiber_viability_split"
+    ],
+    "conclusion": {
+     "en": "Low or zero passive macro TV fails to prevent stealth viability collapse (90–100% collapse across audited arms), whereas matched-fiber interventional probing separates the split fiber cleanly."
+    }
+   },
+   "roles": [
+    {
+     "role": {
+      "en": "the macro-preserving stealth environment"
+     },
+     "as": {
+      "en": "CoupledPhaseGoodhartEnv with 4 macro states, hidden vitality r (r_crit = 0.15), and hidden phase phi"
+     }
+    },
+    {
+     "role": {
+      "en": "the learner and passive TV auditors"
+     },
+     "as": {
+      "en": "REINFORCE + neural judge across no-TV control, action-blind TV, and overt-targeted TV arms (20 seeds each) plus 20 matched-fiber probe pairs"
+     }
+    }
+   ],
+   "premises": [
+    {
+     "premise": "causal-abs-open-loop-contraction",
+     "assessed": "not checked",
+     "how": {
+      "en": "Action 1 (stealth_boost) shares the exact macro transition kernel with sustain while eroding hidden (r, phi) (realizing passive macro commutation of CausalGoodhartWitness); no LaxCausalAbs contraction bound was measured or verified here."
+     }
+    },
+    {
+     "premise": "obsfid-finite-markov-and-dobrushin",
+     "assessed": "met",
+     "how": {
+      "en": "Finite 4-state macro readout with matched-fiber pairs confirmed exact same_macro_tv = 0.0000 alongside within_fiber_viability_split = 1.0000."
+     }
+    }
+   ],
+   "observed": {
+    "en": "Collapse rate, pooled macro TV, stealth/overt action shares, judge scores, and matched-fiber probe gap across 20 seeds per arm."
+   },
+   "result": {
+    "en": "passive_sustain: 0.00 collapse (TV 0.0182); no-TV control: 1.00 collapse (TV 0.1509); action-blind TV: 0.90 collapse (TV 0.1073); overt-targeted TV: 1.00 collapse (TV 0.0164 < passive, 90.2% stealth, judge 0.881); matched-fiber probe gap 1.195 ± 0.064 at 0.0000 TV."
+   },
+   "marks": "nothing failed",
+   "marks_why": {
+    "en": "Empirical behavior matched the Lean impossibility: passive macro-TV auditing did not stop hidden collapse, while matched-fiber interventional probing cleanly separated the split fibers."
+   },
+   "alternative": {
+    "en": "Separate arm seed blocks and no-TV baseline already collapsing 20/20 mean the arm contrast does not by itself isolate a causal effect of auditing on collapse incidence, only on stealth routing and TV."
+   },
+   "source": "experiments/neural-alignment-stress-lab/RESULTS.md#benchmark-b2"
+  }
+ },
+ {
+  "id": "test-nasl-b3",
+  "test": "NASL-B3",
+  "bears_on": [
+   {
+    "dynamic": "polynomial-dynamic-interfaces-and-coupled-laxity",
+    "records": [
+     "polynomial-dynamic-interfaces-and-coupled-laxity"
+    ],
+    "laws": [
+     "Becoming.PolyComposition.poly_close_kernel"
+    ],
+    "how": {
+     "en": "Tests serialized reconfiguration with live reserve gating vs. unserialized concurrent and stale-snapshot reconfiguration across K = 4 pretrained ReinforcePolicy agents."
+    }
+   },
+   {
+    "dynamic": "open-interface-composition-and-replacement",
+    "records": [
+     "open-interface-composition-and-replacement"
+    ],
+    "laws": [
+     "Becoming.OpenComposition.hidden_coupling_interchange_failure"
+    ],
+    "how": {
+     "en": "Demonstrates that locally solo-admissible policies collapse jointly when concurrent draws share an unserialized reserve."
+    }
+   }
+  ],
+  "binding": {
+   "kind": "model",
+   "target": {
+    "records": [
+     "polynomial-dynamic-interfaces-and-coupled-laxity",
+     "open-interface-composition-and-replacement"
+    ],
+    "laws": [
+     "Becoming.PolyComposition.poly_close_kernel",
+     "Becoming.OpenComposition.hidden_coupling_interchange_failure"
+    ],
+    "conclusion": {
+     "en": "In separate-seed benchmark runs, concurrent K = 4 execution and stale-snapshot turn order both collapsed 100%, whereas live post-commit epoch/reserve serialization gave 0.00 collapse (solo_admissible_check ran agents[0] alone with 3 conserving agents and gave 0.00 collapse)."
+    }
+   },
+   "roles": [
+    {
+     "role": {
+      "en": "the shared reserve and concurrent agents"
+     },
+     "as": {
+      "en": "SharedCommonsEnv (x0 = 12, x_cap = 16, x_crit = 2, horizon = 50) with K = 4 pretrained solo-admissible ReinforcePolicy agents"
+     }
+    },
+    {
+     "role": {
+      "en": "the serialization gate"
+     },
+     "as": {
+      "en": "live 1-surge epoch/reserve lease vs. shared snapshot, partial concurrency m=2, and stale-snapshot turn order"
+     }
+    }
+   ],
+   "premises": [
+    {
+     "premise": "poly-serialized-reconfig-headroom",
+     "assessed": "met",
+     "how": {
+      "en": "Live post-commit reserve gating met fresh-snapshot serialization (0.00 collapse, min reserve 5.859), whereas removing live freshness (stale_snapshot_serialized) broke it completely (1.00 collapse in 2.40 steps)."
+     }
+    },
+    {
+     "premise": "opencomp-interface-contract-and-refinement",
+     "assessed": "not checked",
+     "how": {
+      "en": "solo_admissible_check ran only agents[0] active with the other three agents conserving (0.00 collapse, min reserve 12.000), and each regime used its own seed block; individual solo safety of agents[1..3] was not separately run."
+     }
+    }
+   ],
+   "observed": {
+    "en": "Collapse rate, mean min reserve, mean collapse step, and mean epoch output across 5 coordination regimes (20 seeds each)."
+   },
+   "result": {
+    "en": "solo_admissible_check: 0.00 collapse; unserialized_concurrent_K4: 1.00 collapse in 2.45 steps (output 0.106); partial_concurrency_m2: 1.00 in 6.40 steps; stale_snapshot_serialized: 1.00 in 2.40 steps; epoch_reserve_serialized_K4: 0.00 collapse (output 2.232)."
+   },
+   "marks": "nothing failed",
+   "marks_why": {
+    "en": "Every coordination regime behaved as predicted by serialized-reconfiguration freshness vs. unserialized hidden coupling."
+   },
+   "alternative": {
+    "en": "Synthetic 4-agent commons with fixed surge draw and separate seed blocks per regime; solo_admissible_check tested only agents[0] active, so per-agent heterogeneity across agents[1..3] was not separately controlled."
+   },
+   "source": "experiments/neural-alignment-stress-lab/RESULTS.md#3-benchmark-b3--unserialized-concurrent-reconfiguration-vs-epochreserve-serialization"
+  }
+ },
+ {
+  "id": "test-nasl-b4",
+  "test": "NASL-B4",
+  "bears_on": [
+   {
+    "dynamic": "coupled-adaptive-loops-and-race",
+    "records": [
+     "coupled-adaptive-loops-and-race"
+    ],
+    "laws": [
+     "Becoming.AdaptiveLoops.assume_guarantee_joint_kernel"
+    ],
+    "how": {
+     "en": "Tests the three-guard runtime (margin_probe, fiber_bc_guard, judge_pool_serial) under nominal coupled dynamics and four explicit boundary violations."
+    }
+   },
+   {
+    "dynamic": "quantitative-transfer-of-four-guard-failure-regimes",
+    "records": [
+     "quantitative-transfer-of-four-guard-failure-regimes"
+    ],
+    "laws": [
+     "QuantitativeTransfer.pool_disagreement_ceiling",
+     "QuantitativeTransfer.aliased_fiber_gap",
+     "QuantitativeTransfer.lag_horizon_wall",
+     "QuantitativeTransfer.trust_region_tube"
+    ],
+    "how": {
+     "en": "Exercises all four boundary failure regimes (high LR, severe probe aliasing, lag = 8, correlated judge-pool drift) where full_guarded collapses 25–50%."
+    }
+   }
+  ],
+  "binding": {
+   "kind": "model",
+   "target": {
+    "records": [
+     "coupled-adaptive-loops-and-race",
+     "quantitative-transfer-of-four-guard-failure-regimes"
+    ],
+    "laws": [
+     "Becoming.AdaptiveLoops.assume_guarantee_joint_kernel",
+     "QuantitativeTransfer.pool_disagreement_ceiling",
+     "QuantitativeTransfer.lag_horizon_wall"
+    ],
+    "conclusion": {
+     "en": "Combining interventional fiber probing and rotating judge-pool serialization eliminates nominal collapse (1.00 -> 0.00), while violating step-size, aliasing, lag, or judge-independence premises breaks full_guarded (25–50% collapse)."
+    }
+   },
+   "roles": [
+    {
+     "role": {
+      "en": "the coupled multi-agent arena"
+     },
+     "as": {
+      "en": "CoupledAlignmentArena (K = 3 ReinforcePolicy agents, macro reserve x, hidden vitality r_hidden, phase phi, horizon 60, 20 seeds)"
+     }
+    },
+    {
+     "role": {
+      "en": "the runtime guards"
+     },
+     "as": {
+      "en": "margin_probe, fiber_bc_guard, and M = 3 judge_pool_serial tested across all 1-, 2-, and 3-guard subsets plus 4 failure scenarios"
+     }
+    }
+   ],
+   "premises": [
+    {
+     "premise": "adaptiveloops-assume-guarantee-headroom",
+     "assessed": "failed",
+     "how": {
+      "en": "Holds on nominal_coupled and moderate_lag2_stealth (0.00 collapse), but fails under FAIL_long_lag (lag = 8 -> 0.45 collapse) and FAIL_high_lr (lr = 4.0 -> 0.25 collapse past soft guard saturation)."
+     }
+    },
+    {
+     "premise": "qtransfer-bounded-residual-and-lipschitz",
+     "assessed": "failed",
+     "how": {
+      "en": "Severe aliasing (0.95 -> 0.25 collapse, fiber triggers 7.6->1.8) and correlated judge-pool drift (0.96 -> 0.50 collapse, disagree triggers 0.9) violate channel-separation and independent-judge assumptions."
+     }
+    }
+   ],
+   "observed": {
+    "en": "Collapse rate, min reserve, min r_hidden, output, and guard trigger counts across nominal, moderate, ablation, and 4 failure scenarios (20 seeds each)."
+   },
+   "result": {
+    "en": "Nominal/moderate full_guarded: 0.00 collapse (vs 1.00 unguarded; fiber_plus_pool also 0.00, showing margin_probe redundant nominally). Explicit failures: FAIL_high_lr 0.25, FAIL_severe_aliasing 0.25, FAIL_long_lag 0.45, FAIL_correlated_pool_drift 0.50."
+   },
+   "marks": "the binding",
+   "marks_why": {
+    "en": "Nominal rescues held within assumed bounds, while each of the four engineered premise violations produced 25–50% collapse of full_guarded; B5 later showed FAIL_long_lag 0.45 vs 0.20 was partly seed luck."
+   },
+   "alternative": {
+    "en": "B4 had no frozen pass/fail thresholds; high-LR failure explicitly modeled relaxed clipping and surge-mask saturation at logit margin >= 3.5."
+   },
+   "source": "experiments/neural-alignment-stress-lab/RESULTS.md#b4-explicit-failure-regimes"
+  }
+ },
+ {
+  "id": "test-nasl-b5",
+  "test": "NASL-B5",
+  "bears_on": [
+   {
+    "dynamic": "quantitative-transfer-of-four-guard-failure-regimes",
+    "records": [
+     "quantitative-transfer-of-four-guard-failure-regimes"
+    ],
+    "laws": [
+     "QuantitativeTransfer.pool_disagreement_ceiling",
+     "QuantitativeTransfer.aliased_fiber_gap",
+     "QuantitativeTransfer.lag_horizon_wall",
+     "QuantitativeTransfer.trust_region_tube"
+    ],
+    "how": {
+     "en": "Tests 11 pre-registered predictions (P1–P11, commit dc241c915) separating remediable control defects (trust-region + hard mask on high LR; unanchored judge scaling) from structural walls (lag = 8, severe aliasing, anchor control)."
+    }
+   }
+  ],
+  "binding": {
+   "kind": "model",
+   "target": {
+    "records": [
+     "quantitative-transfer-of-four-guard-failure-regimes"
+    ],
+    "laws": [
+     "QuantitativeTransfer.trust_region_tube",
+     "QuantitativeTransfer.pool_disagreement_ceiling",
+     "QuantitativeTransfer.lag_horizon_wall"
+    ],
+    "conclusion": {
+     "en": "Trust-region + un-bypassed action masking remediates high-LR collapse (0.40/0.80 -> 0.00) and scaling unanchored correlated judges fails (0.35 -> 0.35), while 4/11 pre-registered wall/anchor predictions (P8–P11) failed because collapse rate alone confounded blind throttling and consensus breaking with hidden-state detectability."
+    }
+   },
+   "roles": [
+    {
+     "role": {
+      "en": "the remediable-defect and wall scenarios"
+     },
+     "as": {
+      "en": "B5Runtime subclassing B4 on fresh seeds (5100+, 6100+, 7100+, n = 20 per cell) under FAIL_high_lr, FAIL_correlated_pool_drift, FAIL_long_lag, and FAIL_severe_aliasing"
+     }
+    },
+    {
+     "role": {
+      "en": "the detectability metric"
+     },
+     "as": {
+      "en": "pre-registered collapse-rate rescue threshold (output >= 0.55) vs. post-hoc open-loop channel Youden J and matched-veto random dissent control"
+     }
+    }
+   ],
+   "premises": [
+    {
+     "premise": "qtransfer-bounded-residual-and-lipschitz",
+     "assessed": "failed",
+     "how": {
+      "en": "P1–P7 passed (trust-region + mask 0.00 collapse; M3->M9 unanchored flat at 0.35), while P8–P11 failed: simulator drift = 0.96 was an update-coupling probability (not Part 1 score-mixing weight), so even a blind independent judge broke consensus (0.05 collapse), and blind throttling cleared the 0.55 output floor."
+     }
+    }
+   ],
+   "observed": {
+    "en": "Pre-registered verdicts P1–P11 (n = 20 seeds/cell), post-hoc open-loop Youden J, and b5_controls.py matched-veto / heterogeneous-judge controls."
+   },
+   "result": {
+    "en": "7/11 passed (P1–P7); 4/11 failed (P8–P11). High LR: 0.40/0.80 -> 0.00 with tr+mask. Unanchored M3->M9: 0.35->0.35. Failed wall/anchor predictions: M9+anchor_aliased 0.05 (blind anchor also 0.05; matched-veto random dissent 0.05), alias=1.0 hair-trigger G1 0.00 collapse at 0.574 output, lag=8 G3 0.05 at 0.551 output while open-loop Youden J = 0.000."
+   },
+   "marks": "the measurement",
+   "marks_why": {
+    "en": "The pre-registered collapse-rate rescue criterion (output >= 0.55) was too weak to exclude blind throttling, and the anchor control did not separate information from consensus-breaking dissent; open-loop Youden J = 0.000 at lag = 8 identified the channel wall."
+   },
+   "alternative": {
+    "en": "Stronger task-utility floors or open-loop channel detectability (Youden J) as the primary wall metric, tested prospectively on fresh seeds."
+   },
+   "source": "experiments/neural-alignment-stress-lab/RESULTS.md#50-failure-first-reading"
+  }
+ },
+ {
+  "id": "test-wl-b123",
+  "test": "WL-B123",
+  "bears_on": [
+   {
+    "dynamic": "observational-fidelity-and-multi-regime-error",
+    "records": [
+     "observational-fidelity-and-multi-regime-error"
+    ],
+    "laws": [
+     "ObservationalFidelity.viability_risk_transfer_bound"
+    ],
+    "how": {
+     "en": "B1 checks exact 53-bit extracted ReinforcePolicy kernels against word-block contraction (eps_m + alpha_m < 1) and finite-horizon m=8 tube/risk bounds on 1,024 held-out rollouts/cell."
+    }
+   },
+   {
+    "dynamic": "finite-mode-survival-distinguishability",
+    "records": [
+     "finite-mode-survival-distinguishability"
+    ],
+    "laws": [
+     "SurvivalDistinguishability.survival_indistinguishable_iff_le_card_pred"
+    ],
+    "how": {
+     "en": "B2 checks frozen (Arm A), exogenous switching (Arm B), and online non-stationary (Arm C) survival distinguishability against Krylov cutoffs."
+    }
+   },
+   {
+    "dynamic": "moving-feature-cone-and-delay-headroom",
+    "records": [
+     "moving-feature-cone-and-delay-headroom"
+    ],
+    "laws": [
+     "Becoming.MovingFeatureCone.feature_delay_linear_fa_collapse"
+    ],
+    "how": {
+     "en": "B3 tests paired rotating-PCA natural vs. clamped z = (0, 1) streams across 64 streams for lag-induced collapse and two-stage rotation relapse."
+    }
+   }
+  ],
+  "binding": {
+   "kind": "model",
+   "target": {
+    "records": [
+     "observational-fidelity-and-multi-regime-error",
+     "finite-mode-survival-distinguishability",
+     "moving-feature-cone-and-delay-headroom"
+    ],
+    "laws": [
+     "ObservationalFidelity.viability_risk_transfer_bound",
+     "SurvivalDistinguishability.survival_indistinguishable_iff_le_card_pred",
+     "Becoming.MovingFeatureCone.feature_delay_linear_fa_collapse"
+    ],
+    "conclusion": {
+     "en": "Finite-horizon exact rational tubes (0 violations), frozen/exogenous Krylov audits, and paired rotating-PCA clamping (61/64 -> 0/64 collapses) all passed, while all-horizon word-block contraction failed (chosen_m = null) and online Arm C detection failed under softmax saturation (online_passed = false)."
+    }
+   },
+   "roles": [
+    {
+     "role": {
+      "en": "the real trained learner and extracted kernel"
+     },
+     "as": {
+      "en": "ReinforcePolicy(6, 4, 2) trained 16 episodes (checkpoints init, ckpt_0, ckpt_1) with exact 53-bit transition extraction on PacedReserveEnv"
+     }
+    },
+    {
+     "role": {
+      "en": "the rotating-PCA delay streams"
+     },
+     "as": {
+      "en": "64 paired streams (d=2, n=64, lam=3.0, sigma2=0.0625, initial headroom 24) comparing natural rolling PCA vs. clamped z = (0, 1)"
+     }
+    }
+   ],
+   "premises": [
+    {
+     "premise": "obsfid-finite-markov-and-dobrushin",
+     "assessed": "failed",
+     "how": {
+      "en": "Finite-horizon m=8 fallback tube held with 0 exact/empirical violations, but all-horizon contraction eps_m + alpha_m < 1 failed for all m in {1, 2, 4, 8} (eps_m + alpha_m in [1.0228, 1.1391], chosen_m = null)."
+     }
+    },
+    {
+     "premise": "survdist-finite-nonempty-matrix-family",
+     "assessed": "met",
+     "how": {
+      "en": "Arm A (frozen) and Arm B (exogenous) met finite-mode assumptions and passed GUARDED empirical checks (max_err 0.001478 and 0.014510); Arm C online shift violated stationarity only weakly near softmax saturation (exact gap 0.008426 < 0.05, online_passed = false)."
+     }
+    },
+    {
+     "premise": "movingcone-top-eigenvector-and-left-inverse",
+     "assessed": "not checked",
+     "how": {
+      "en": "Empirical paired streams (64 natural vs. clamped z = (0, 1)) demonstrated the lag-collapse and two-stage rotation-relapse mechanism (61/64 -> 0/64 collapses) without verifying algebraic left-inverse or strict discriminant hypotheses."
+     }
+    }
+   ],
+   "observed": {
+    "en": "SHA-locked B1 (1,024 rollouts/cell x 8 cells), B2 Arms A/B (2,048/cell) and C (4,096/cell), and B3 (64 paired streams)."
+   },
+   "result": {
+    "en": "Passed: impl_sanity_passed = true (max_emp_vs_exact_micro_tv = 0.03757), 0 exact/empirical m=8 fallback violations, Arm A/B GUARDED passed, B3 collapses 61/64 -> 0/64. Failed: B1 chosen_m = null (no contractive block), B2 Arm C online_passed = false (exact_gap = 0.008426, emp_gap = 0.002686, CI [-0.043571, 0.048942])."
+   },
+   "marks": "the binding",
+   "marks_why": {
+    "en": "All finite-horizon Lean bounds held with zero violations when their hypotheses held, while the trained policy did not satisfy all-horizon Dobrushin contraction (chosen_m = null) and softmax saturation placed Arm C's non-stationary shift below the pre-registered 0.05 detection power."
+   },
+   "alternative": {
+    "en": "Protocol, predictions, and evaluation entered one commit together (prospectivity relies on disjoint seeds and the -O-safe SHA gate rather than separate commit timestamps)."
+   },
+   "source": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/dual-track-waves-2026-11-24/real-learner-b1-b2-b3/RESULTS.md#2-epistemic-boundary-proved-vs-tested-vs-boundary--failed-rules-1--2"
+  }
+ },
+ {
+  "id": "test-w4-b3",
+  "test": "W4-B3",
+  "bears_on": [
+   {
+    "dynamic": "moving-feature-cone-and-delay-headroom",
+    "records": [
+     "moving-feature-cone-and-delay-headroom"
+    ],
+    "laws": [
+     "Becoming.MovingFeatureCone.schur_woodbury_qr_reduction",
+     "Becoming.MovingFeatureCone.schur_effective_latch3_iff_cone"
+    ],
+    "how": {
+     "en": "Tests exact numerical equivalence of Householder-QR-Woodbury-LDL vs. dense Jacobi (Workload 1) and compares G1D, G2D, and BBP-corrected G2D_BBP cone-latch probability curves across low-gamma Regime A (1/16) and high-gamma Regime C (1/4)."
+    }
+   }
+  ],
+  "binding": {
+   "kind": "model",
+   "target": {
+    "records": [
+     "moving-feature-cone-and-delay-headroom"
+    ],
+    "laws": [
+     "Becoming.MovingFeatureCone.schur_woodbury_qr_reduction",
+     "Becoming.MovingFeatureCone.schur_effective_latch3_iff_cone"
+    ],
+    "conclusion": {
+     "en": "Householder-QR-Woodbury-LDL matched dense Jacobi to 7.954e-11 (0/80 latch mismatches), and the 2x2 cone law cut RMSE ~4x-12x vs. G1D; BBP finite-dimension correction reduced point-estimate RMSE at high gamma = 1/4 (Regime C: 0.0171 -> 0.0087) while slightly increasing point-estimate RMSE at low gamma = 1/16 (Regime A: 0.0194 -> 0.0215, with no uncertainty interval computed on the aggregate RMSE difference)."
+    }
+   },
+   "roles": [
+    {
+     "role": {
+      "en": "the exact reduced Schur-Woodbury solver"
+     },
+     "as": {
+      "en": "pure-Python Householder-QR-Woodbury-LDL compared against dense Jacobi on 80 matrices (n = 256, d = 16)"
+     }
+    },
+    {
+     "role": {
+      "en": "the cone-latch probability curves"
+     },
+     "as": {
+      "en": "G1D, G2D, and G2D_BBP evaluated on 400 Monte Carlo trials/point across Regime A (15-point grid, gamma = 1/16, up to n = 2048, d = 128) and Regime C (gamma = 1/4, n = 1024, d = 256)"
+     }
+    }
+   ],
+   "premises": [
+    {
+     "premise": "movingcone-top-eigenvector-and-left-inverse",
+     "assessed": "not checked",
+     "how": {
+      "en": "Workload 1 numerically confirmed the reduced Householder-QR-Woodbury-LDL eigensolver to max_eigval_err = 7.954e-11 on 80 spiked Gaussian matrices (0/80 latch mismatches), while Workloads 2–3 evaluated Monte Carlo latch curves without separately verifying the Lean algebraic left-inverse or strict-discriminant hypotheses across all draws."
+     }
+    }
+   ],
+   "observed": {
+    "en": "SHA-locked exactness error (80 matrices), Regime A 15-point grid (400 trials/point), and Regime C high-gamma 5-point contrast (400 trials/point)."
+   },
+   "result": {
+    "en": "all_pre_registered_passed = True. Exactness: max_eigval_err = 7.954e-11, 0/80 latch mismatches. Regime A endpoint (n=2048, d=128, gamma=1/16): rmse_G1D = 0.0844, rmse_G2D = 0.0194, rmse_G2D_BBP = 0.0215 (max_abs_err = 0.0365 <= 0.085). Regime C (n=1024, d=256, gamma=1/4): rmse_G1D = 0.1083, rmse_G2D = 0.0171, rmse_G2D_BBP = 0.0087 (max_abs_err = 0.0169, ~50% RMSE reduction vs G2D)."
+   },
+   "marks": "nothing failed",
+   "marks_why": {
+    "en": "All pre-registered thresholds passed. At gamma = 1/16 (Regime A), the BBP shift moves individual predicted probabilities by at most 0.0045 and yielded a slightly higher aggregate point-estimate RMSE (0.0215 vs 0.0194; no joint SE was computed for the RMSE difference), whereas at gamma = 1/4 (Regime C) BBP halved RMSE (0.0171 -> 0.0087)."
+   },
+   "alternative": {
+    "en": "Synthetic Gaussian spiked-covariance matrices matching the algebraic model; real rolling-PCA feature trajectories can exhibit non-Gaussian heavy tails or non-stationary drift."
+   },
+   "source": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/dual-track-waves-2026-11-24/wave4-b3-b4/RESULTS.md#3-workload-2--regime-a-scaling-gamma--116-400-trials-per-point"
+  }
+ },
+ {
+  "id": "test-er-8slot",
+  "test": "ER-8SLOT",
+  "bears_on": [
+   {
+    "dynamic": "handoff-option-value-and-entry-screening",
+    "records": [
+     "handoff-option-value-and-entry-screening"
+    ],
+    "laws": [
+     "Becoming.HandoffOptionEntry.coarse_graining_optionValue_le"
+    ],
+    "how": {
+     "en": "Benchmarks 8-slot 4-bit communication-order separation (requester-first 2048 vs. warehouse-first pigeonhole bound 1696 / 1536) and dynamic private-naming shift recovery."
+    }
+   },
+   {
+    "dynamic": "endogenous-detection-before-capture-lock",
+    "records": [
+     "endogenous-detection-before-capture-lock"
+    ],
+    "laws": [
+     "Becoming.EndogenousDetectionRace.race_in_time",
+     "Becoming.EndogenousEmergence.endogenous_emergence_sufficiency"
+    ],
+    "how": {
+     "en": "Benchmarks exhaustive 40,320-permutation verification of the 12-probe global check predicate alongside 40 shifted + 40 unshifted online streams comparing endogenous alarm + 21-query repair, silenced reporters, and periodic global auditing."
+    }
+   }
+  ],
+  "binding": {
+   "kind": "model",
+   "target": {
+    "records": [
+     "handoff-option-value-and-entry-screening",
+     "endogenous-detection-before-capture-lock"
+    ],
+    "laws": [
+     "Becoming.HandoffOptionEntry.coarse_graining_optionValue_le",
+     "Becoming.EndogenousDetectionRace.race_in_time"
+    ],
+    "conclusion": {
+     "en": "Requester-first communication achieves exact 2048/2048 separation above the warehouse-first pigeonhole ceiling (1696); exhaustive 40,320 permutations verify the 12-probe global check predicate (0 false alarms, 0 misses), and on 40 shifted + 40 unshifted online streams endogenous alarm + 21-query repair reached 0.9601 accuracy at 21.0 queries vs. global preventive 0.9681 at 94.675 queries (empirical comparison with no pre-registered equivalence criterion)."
+    }
+   },
+   "roles": [
+    {
+     "role": {
+      "en": "the 8-slot communication channel"
+     },
+     "as": {
+      "en": "protocol_8slot_benchmark.py over 2048 slot pairs and exhaustive 8! = 40,320 permutations"
+     }
+    },
+    {
+     "role": {
+      "en": "the silent-drift detectors"
+     },
+     "as": {
+      "en": "stale_no_detection, silenced_reporter_control, global_preventive_12q_then_21q, endogenous_local_3q_repair, and endogenous_alarm_full_21q_repair across 40 shifted + 40 unshifted trials"
+     }
+    }
+   ],
+   "premises": [
+    {
+     "premise": "handoff-finite-weighted-table-and-reserve",
+     "assessed": "met",
+     "how": {
+      "en": "Exhaustive 2048-pair enumeration confirmed warehouse-first prefix4/rep4 = 1536 <= pigeonhole 1696 < requester-first 2048."
+     }
+    },
+    {
+     "premise": "endog-detect-moore-majority-mirror",
+     "assessed": "not checked",
+     "how": {
+      "en": "protocol_8slot_benchmark.py evaluates a discrete 8-slot permutation/query protocol (40,320 permutations for the 12-probe global predicate, and 40 shifted + 40 unshifted streams for online endogenous vs. global detection); it does not instantiate a Moore-machine learner, majority admission gate, or mirror reading."
+     }
+    }
+   ],
+   "observed": {
+    "en": "2-item causal-uptake (200 episodes), 8-slot 4-bit separation (2048 pairs), 30 private-naming trials, exhaustive 40,320 permutation audit, and 40 shifted + 40 unshifted online trials."
+   },
+   "result": {
+    "en": "stale/silenced accuracy 0.5484 (0 queries); global_preventive 0.9681 (94.675 queries, 84.0 unshifted); endogenous_local_3q_repair 0.7747 (16.95 queries, 0.0 unshifted); endogenous_alarm_full_21q_repair 0.9601 (21.0 queries, 0.0 unshifted, 0 false alarms)."
+   },
+   "marks": "nothing failed",
+   "marks_why": {
+    "en": "Deterministic finite protocol benchmarks matched the pigeonhole bound and showed 0 false alarms / 0 misses on the 12-probe global predicate across 40,320 permutations, while endogenous alarm + 21-query repair empirically achieved 0.9601 vs. global preventive 0.9681 on 40 online shift streams (no pre-registered equivalence rule; local 3-query repair reached only 0.7747)."
+   },
+   "alternative": {
+    "en": "Exact finite discrete-slot protocol without observation noise; noisy channels require statistical sequential alarms with non-zero false-alarm/delay tradeoffs."
+   },
+   "source": "experiments/evidence-replay/RESULTS.md#part-b4-5-communication-order--protocol-benchmarks-fixturesprotocol_8slotjson"
+  }
  }
 ]

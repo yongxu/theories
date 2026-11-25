@@ -1,6 +1,6 @@
 {"name": "Becoming.PremiseRecognition.archEnforced_constFalse_sound", "uses": []}
 {"name": "Becoming.PremiseRecognition.archEnforced_slack_handoff", "uses": ["Becoming.PremiseRecognition.slack_handoff_tight"]}
-{"name": "Becoming.PremiseRecognition.boolEq_true_iff", "uses": []}
+{"name": "Becoming.PremiseRecognition.boolEq_true_iff", "uses": ["Becoming.CoreHelpers.boolEq_true_iff"]}
 {"name": "Becoming.PremiseRecognition.cellOpt_misspec_lipschitz", "uses": ["Becoming.PremiseRecognition.distNat_mul_left_le", "Becoming.PremiseRecognition.distNat_sub_le_of_le"]}
 {"name": "Becoming.PremiseRecognition.clearing_resource_constant_while_habitat_collapses", "uses": ["Becoming.Clearing.unsupported_with"]}
 {"name": "Becoming.PremiseRecognition.coarsened_distNat_sum_le", "uses": ["Becoming.PremiseRecognition.distNat_cond_zero", "Becoming.PremiseRecognition.distNat_total_le_total_distNat", "Becoming.PremiseRecognition.posMass_coarse_decomp", "Becoming.PremiseRecognition.totMass_coarse_decomp", "Becoming.PremiseRecognition.total_single_eqBool", "Becoming.total_congr_on", "Becoming.total_le", "Becoming.total_swap"]}
@@ -45,8 +45,8 @@
 {"name": "Becoming.PremiseRecognition.mem_unit", "uses": []}
 {"name": "Becoming.PremiseRecognition.monitorVerdict_never_true", "uses": []}
 {"name": "Becoming.PremiseRecognition.monitorVerdict_sound_refuted", "uses": []}
-{"name": "Becoming.PremiseRecognition.natBle_false_iff", "uses": ["Becoming.Naturals.ble_false_of_lt"]}
-{"name": "Becoming.PremiseRecognition.natBle_true_iff", "uses": []}
+{"name": "Becoming.PremiseRecognition.natBle_false_iff", "uses": ["Becoming.CoreHelpers.natBle_false_iff"]}
+{"name": "Becoming.PremiseRecognition.natBle_true_iff", "uses": ["Becoming.CoreHelpers.natBle_true_iff"]}
 {"name": "Becoming.PremiseRecognition.no_green_light_from_agreement", "uses": ["Becoming.PremiseRecognition.monitorVerdict_never_true", "Becoming.PremiseRecognition.tracePrefix_eq_of_agree"]}
 {"name": "Becoming.PremiseRecognition.optVal_misspec_lipschitz", "uses": ["Becoming.PremiseRecognition.cellOpt_misspec_lipschitz", "Becoming.PremiseRecognition.distNat_total_le"]}
 {"name": "Becoming.PremiseRecognition.optVal_misspec_sum_bound", "uses": ["Becoming.PremiseRecognition.cellOpt_misspec_lipschitz", "Becoming.PremiseRecognition.distNat_total_le_total_distNat", "Becoming.total_add", "Becoming.total_le", "Becoming.total_mul"]}
@@ -67,7 +67,7 @@
 {"name": "Becoming.PremiseRecognition.total_ones_eq_length", "uses": []}
 {"name": "Becoming.PremiseRecognition.total_single_eqBool", "uses": ["Becoming.ListTests.false_iff_not", "Becoming.mem_cons_cases", "Becoming.total_eq_zero"]}
 {"name": "Becoming.PremiseRecognition.tracePrefix_eq_of_agree", "uses": ["Becoming.PremiseRecognition.list_map_congr_on", "Becoming.between_of_mem_steps"]}
-{"name": "Becoming.PremiseRecognition.unitEq_true_iff", "uses": []}
+{"name": "Becoming.PremiseRecognition.unitEq_true_iff", "uses": ["Becoming.CoreHelpers.unitEq_true_iff"]}
 {"name": "Becoming.PremiseRecognition.witnessPortMonitor_fires_of_breach", "uses": ["Becoming.CoreHelpers.natBlt_true_iff", "Becoming.ListTests.any_true_iff", "Becoming.ListTests.mem_map_of", "Becoming.Naturals.le_sub_of_add_le", "Becoming.PremiseRecognition.sub_sub_self_of_le"]}
 {"name": "Becoming.PremiseRecognition.witnessPortMonitor_sound", "uses": ["Becoming.ListTests.any_true_iff", "Becoming.ListTests.false_iff_not", "Becoming.ListTests.mem_map_iff"]}
 {"name": "Becoming.PremiseRecognition.witness_port_promotes_class3_to_class2", "uses": ["Becoming.PremiseRecognition.conePlantRun_premise_of_zero", "Becoming.PremiseRecognition.tracePrefix_eq_of_agree", "Becoming.PremiseRecognition.witnessPortMonitor_fires_of_breach", "Becoming.PremiseRecognition.witnessPortMonitor_sound", "Becoming.sub_eq_zero_of_le"]}

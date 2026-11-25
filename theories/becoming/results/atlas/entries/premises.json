@@ -35457,5 +35457,717 @@
   "seeded_from": [
    "Lean"
   ]
+ },
+ {
+  "id": "poly-mode-guard-and-anchor",
+  "name": {
+   "en": "mode guard step preservation and immutable anchored base"
+  },
+  "statement": {
+   "en": "Dynamic mode viability takes ModeGuard step preservation and c.K-guarded warning detection; anchored self-modification takes immutable AnchoredBase, AnchoredInit, and sound AnchoredModeAdmit/fallback gates."
+  },
+  "kind": "hypothesis of a law",
+  "lean": [
+   "Becoming.PolyComposition.PolyComponent",
+   "Becoming.PolyComposition.PolyContract",
+   "Becoming.PolyComposition.AnchoredBase"
+  ],
+  "holds_in": [],
+  "fails_in": [],
+  "home": "theories/becoming/results/records/polynomial-dynamic-interfaces-and-coupled-laxity.md#conditions--条件",
+  "seeded_from": [
+   "Lean"
+  ]
+ },
+ {
+  "id": "poly-serialized-reconfig-headroom",
+  "name": {
+   "en": "serialized reconfiguration freshness and coupled small-gain contraction"
+  },
+  "statement": {
+   "en": "Serialized reconfiguration requires fresh gating, reserve headroom at least slack, mode lag/silence/warning bounds, and non-expansive transitions; coupled LaxSim requires moduli satisfying coupledBlockGain Δ + ε ≤ Δ."
+  },
+  "kind": "hypothesis of a law",
+  "lean": [
+   "Becoming.PolyComposition.PolyReconfigProposal",
+   "Becoming.PolyComposition.SerialCoordState"
+  ],
+  "holds_in": [],
+  "fails_in": [],
+  "home": "theories/becoming/results/records/polynomial-dynamic-interfaces-and-coupled-laxity.md#conditions--条件",
+  "seeded_from": [
+   "Lean"
+  ]
+ },
+ {
+  "id": "causal-abs-open-loop-contraction",
+  "name": {
+   "en": "lax causal abstraction contraction and buffered safety margin"
+  },
+  "statement": {
+   "en": "Open-loop LaxCausalAbs kernel transfer requires contraction α Δ + ε ≤ Δ (or α = id over finite horizon) together with buffered safety margin; exact lifting requires ExactCausalAbs.Lifts."
+  },
+  "kind": "hypothesis of a law",
+  "lean": [
+   "Becoming.LaxCausalAbs",
+   "Becoming.ExactCausalAbs",
+   "Becoming.ExactCausalAbs.Lifts"
+  ],
+  "holds_in": [],
+  "fails_in": [],
+  "home": "theories/becoming/results/records/interventional-causal-abstraction-and-goodhart.md#conditions--条件",
+  "seeded_from": [
+   "Lean"
+  ]
+ },
+ {
+  "id": "causal-abs-closed-loop-robustness",
+  "name": {
+   "en": "delta-robust closedness of feedback policy under causal abstraction"
+  },
+  "statement": {
+   "en": "Closed-loop feedback transfer requires Δ-robust closedness or Δ-ball constancy of κ, and horizontal composition requires boundary locality with synchronous macro alarm witnesses."
+  },
+  "kind": "hypothesis of a law",
+  "lean": [
+   "Becoming.CausalSystem",
+   "Becoming.FactorsThroughMap"
+  ],
+  "holds_in": [],
+  "fails_in": [],
+  "home": "theories/becoming/results/records/interventional-causal-abstraction-and-goodhart.md#conditions--条件",
+  "seeded_from": [
+   "Lean"
+  ]
+ },
+ {
+  "id": "inquiry-explore-margin-sandwich",
+  "name": {
+   "en": "initial reserve headroom above exploration plus post-probe lag margins"
+  },
+  "statement": {
+   "en": "exploration_margin_sandwich_viable requires initial reserve headroom above exploration plus post-probe lag margins, causal prefix determination of probe transcripts, and monotone recovery growth once identified."
+  },
+  "kind": "hypothesis of a law",
+  "lean": [
+   "Becoming.ActiveInquiryLoop.ExploreMarginInv",
+   "Becoming.ActiveInquiryLoop.inquiryContract"
+  ],
+  "holds_in": [],
+  "fails_in": [],
+  "home": "theories/becoming/results/records/active-inquiry-deadline-cascade-and-blankets.md#conditions--条件",
+  "seeded_from": [
+   "Lean"
+  ]
+ },
+ {
+  "id": "inquiry-blanket-screening-isolation",
+  "name": {
+   "en": "pairwise blanket isolation with matching sensory alarm ports"
+  },
+  "statement": {
+   "en": "Cascade collapse assumes unwarned silent-step headroom below total pool drawdown; blanket screening requires pairwise blanket isolation (BlanketContractSpec) with matching sensory alarm ports."
+  },
+  "kind": "hypothesis of a law",
+  "lean": [
+   "Becoming.ActiveInquiryLoop.BlanketContractSpec",
+   "Becoming.ActiveInquiryLoop.componentOfBlanket"
+  ],
+  "holds_in": [],
+  "fails_in": [],
+  "home": "theories/becoming/results/records/active-inquiry-deadline-cascade-and-blankets.md#conditions--条件",
+  "seeded_from": [
+   "Lean"
+  ]
+ },
+ {
+  "id": "endog-order-feedback-hits",
+  "name": {
+   "en": "positive feedback hits below horizon bound for adaptive order convergence"
+  },
+  "statement": {
+   "en": "Adaptive order convergence requires positive feedback hits on every coupled pair below the horizon bound relative to base headroom."
+  },
+  "kind": "hypothesis of a law",
+  "lean": [
+   "Becoming.EndogenousOrder.OrderUpdater",
+   "Becoming.EndogenousOrder.adaptive_order_converges_increasingInOwn"
+  ],
+  "holds_in": [],
+  "fails_in": [],
+  "home": "theories/becoming/results/records/endogenous-order-scope-coevolution-and-nash.md#conditions--条件",
+  "seeded_from": [
+   "Lean"
+  ]
+ },
+ {
+  "id": "endog-order-scope-mode-and-reciprocity",
+  "name": {
+   "en": "timely scope mode switch tracking substrate and reciprocal withholding"
+  },
+  "statement": {
+   "en": "Assorted wide-scope persistence requires a PolyComposition run tracking substrate level W.level s c_sub with timely mode switching; Nash restoration requires reciprocal withholding."
+  },
+  "kind": "hypothesis of a law",
+  "lean": [
+   "Becoming.EndogenousOrder.ScopeMode",
+   "Becoming.EndogenousOrder.PureNash"
+  ],
+  "holds_in": [],
+  "fails_in": [],
+  "home": "theories/becoming/results/records/endogenous-order-scope-coevolution-and-nash.md#conditions--条件",
+  "seeded_from": [
+   "Lean"
+  ]
+ },
+ {
+  "id": "evodraw-embodied-conversion-floor",
+  "name": {
+   "en": "embodied conversion lower bound under upper-bounded replenishment"
+  },
+  "statement": {
+   "en": "EmbodiedConversion derives rising cohort uptake floors from dissipative or unit reproduction lower bounds under upper-bounded substrate replenishment."
+  },
+  "kind": "hypothesis of a law",
+  "lean": [
+   "Becoming.EvolutionaryDrawdown.EmbodiedConversion",
+   "Becoming.EvolutionaryDrawdown.conversion_of_dissipatesOn"
+  ],
+  "holds_in": [],
+  "fails_in": [],
+  "home": "theories/becoming/results/records/derived-evolutionary-drawdown-and-transitions.md#conditions--条件",
+  "seeded_from": [
+   "Lean"
+  ]
+ },
+ {
+  "id": "evodraw-multisite-admissibility",
+  "name": {
+   "en": "non-zero multi-site draw admissibility and pre-overdraw positivity"
+  },
+  "statement": {
+   "en": "Multi-site World.ReadOffExchange requires non-zero draw admissibility on all active sites and pre-overdraw positivity for Flow balance equality; nested transitions assume Founded and Sequestered."
+  },
+  "kind": "hypothesis of a law",
+  "lean": [
+   "Becoming.EvolutionaryDrawdown.MultiSiteRelatum",
+   "Becoming.EvolutionaryDrawdown.multiSiteFlow"
+  ],
+  "holds_in": [],
+  "fails_in": [],
+  "home": "theories/becoming/results/records/derived-evolutionary-drawdown-and-transitions.md#conditions--条件",
+  "seeded_from": [
+   "Lean"
+  ]
+ },
+ {
+  "id": "master-spine-whole-architecture",
+  "name": {
+   "en": "bundled WholeArchitecture warning, lag, recovery, and lumping invariants"
+  },
+  "statement": {
+   "en": "WholeArchitecture bundles warning margins, post-allowance, observation lag bounds, monotone G_rises, causal lumping, and gated yields; live upgrades additionally require a ContractRefines witness."
+  },
+  "kind": "hypothesis of a law",
+  "lean": [
+   "Becoming.MasterSpine.WholeArchitecture",
+   "Becoming.MasterSpine.WholeArchitectureViableProp"
+  ],
+  "holds_in": [],
+  "fails_in": [],
+  "home": "theories/becoming/results/records/whole-becoming-master-spine.md#conditions--条件",
+  "seeded_from": [
+   "Lean"
+  ]
+ },
+ {
+  "id": "reals-finite-space-euler-norm",
+  "name": {
+   "en": "finite state/sample spaces, discrete Euler steps, and L_infinity operator norm"
+  },
+  "statement": {
+   "en": "Real-valued slowing-down, exergy fluctuation, Gibbs free-energy, and matrix Euler results assume finite Fintype state/sample spaces, discrete-time Euler steps, and the scoped PiLp L_infinity operator norm."
+  },
+  "kind": "hypothesis of a law",
+  "lean": [
+   "Becoming.Reals.finiteLawOfMeasure",
+   "Becoming.Reals.LocalMatrixOpNorm.linftyOpNormedRing"
+  ],
+  "holds_in": [],
+  "fails_in": [],
+  "home": "theories/becoming/results/records/unified-becoming-over-reals.md#conditions--条件",
+  "seeded_from": [
+   "Lean"
+  ]
+ },
+ {
+  "id": "renewal-bridge-history-run-bijection",
+  "name": {
+   "en": "exact history-to-run translation over KeepableStep without decidability"
+  },
+  "statement": {
+   "en": "The renewal-to-keepable equivalence requires only the constructive translation between history runs and KeepableStep configurations, with no decidability assumption on Live."
+  },
+  "kind": "hypothesis of a law",
+  "lean": [
+   "Becoming.Viability.RenewalBridge.historyRun",
+   "Becoming.Viability.RenewalBridge.runHistory"
+  ],
+  "holds_in": [],
+  "fails_in": [],
+  "home": "theories/becoming/results/records/renewal-bridge-to-keepable-step.md#conditions--条件",
+  "seeded_from": [
+   "Lean"
+  ]
+ },
+ {
+  "id": "oplax-pullback-or-bc-bijectivity",
+  "name": {
+   "en": "image pullback or Beck-Chevalley bijectivity for strong inverse interchange"
+  },
+  "statement": {
+   "en": "Strong inverse interchange chiInv requires FImageIsPullback or universal bcMap bijectivity across observer families; conversely FiberViabilitySplit obstructs sound and complete macro predicates."
+  },
+  "kind": "hypothesis of a law",
+  "lean": [
+   "Becoming.OplaxHistory.RelSpan",
+   "Becoming.OplaxHistory.FImageIsPullback",
+   "Becoming.OplaxHistory.bcMap"
+  ],
+  "holds_in": [],
+  "fails_in": [],
+  "home": "theories/becoming/results/records/oplax-history-comparison-and-relational-loss.md#conditions--条件",
+  "seeded_from": [
+   "Lean"
+  ]
+ },
+ {
+  "id": "double-kernel-strict-target-and-bij-guard",
+  "name": {
+   "en": "strict double-category target equations and explicit Bij guard witness"
+  },
+  "statement": {
+   "en": "2D free initiality assumes strict double-category equations hold in target M; 3D modifications require parallel 2D boundary frames; GuardedProof.chiInv requires an explicit Bij witness."
+  },
+  "kind": "hypothesis of a law",
+  "lean": [
+   "Becoming.DoubleKernel.DoubleSig",
+   "Becoming.DoubleKernel.GuardedProof"
+  ],
+  "holds_in": [],
+  "fails_in": [],
+  "home": "theories/becoming/results/records/guarded-double-category-certificate-kernel.md#conditions--条件",
+  "seeded_from": [
+   "Lean"
+  ]
+ },
+ {
+  "id": "obsfid-finite-markov-and-dobrushin",
+  "name": {
+   "en": "finite Markov kernels, bounded readout, uniform Dobrushin contraction, and rowDefect bound"
+  },
+  "statement": {
+   "en": "Observational fidelity TV bounds assume finite Fintype state/query spaces, time-homogeneous Markov steps, and [0, 1]-bounded macro readouts; kernel contraction tubes additionally assume Dobrushin bound alpha in [0, 1), uniform rowDefect <= eps, and guard closure on the contraction tube."
+  },
+  "kind": "hypothesis of a law",
+  "lean": [
+   "ObservationalFidelity.FinDist",
+   "ObservationalFidelity.FinKernel",
+   "ObservationalFidelity.rowDefect"
+  ],
+  "holds_in": [],
+  "fails_in": [],
+  "home": "theories/becoming/results/records/observational-fidelity-and-multi-regime-error.md#conditions--条件",
+  "seeded_from": [
+   "Lean"
+  ]
+ },
+ {
+  "id": "survdist-finite-nonempty-matrix-family",
+  "name": {
+   "en": "finite nonempty state space and real survival step matrices"
+  },
+  "statement": {
+   "en": "Finite-mode survival distinguishability assumes a finite nonempty state space [Fintype S] [Nonempty S] and real mode matrices K : Mode -> S -> S -> R evaluated against the all-ones survival vector."
+  },
+  "kind": "hypothesis of a law",
+  "lean": [
+   "SurvivalDistinguishability.stepOp",
+   "SurvivalDistinguishability.survVec",
+   "SurvivalDistinguishability.krylovSub"
+  ],
+  "holds_in": [],
+  "fails_in": [],
+  "home": "theories/becoming/results/records/finite-mode-survival-distinguishability.md#conditions--条件",
+  "seeded_from": [
+   "Lean"
+  ]
+ },
+ {
+  "id": "finprob-krylov-fintype-and-lumpability",
+  "name": {
+   "en": "finite carriers and exact fiber lumpability for observable-horizon reduction"
+  },
+  "statement": {
+   "en": "FiniteProb and FiniteKrylov require Fintype carriers (with Nonempty for attainment and card - 1 bounds); observable-horizon reduction assumes exact FiberLumpable f K on real matrices."
+  },
+  "kind": "hypothesis of a law",
+  "lean": [
+   "FiniteProb.FinDist",
+   "FiniteKrylov.stepOp",
+   "FiniteKrylov.FiberLumpable"
+  ],
+  "holds_in": [],
+  "fails_in": [],
+  "home": "theories/becoming/results/records/finite-probability-and-krylov-foundation.md#conditions--条件",
+  "seeded_from": [
+   "Lean"
+  ]
+ },
+ {
+  "id": "endog-detect-moore-majority-mirror",
+  "name": {
+   "en": "Moore-machine learner, majority admission gate, and mirror reading after registration"
+  },
+  "statement": {
+   "en": "Endogenous detection race assumes discrete steps, a Moore-machine learner reading only primary task return, a majority admission gate on CarrierCounts, two-kind Drawn.pool, mirror reading after registration, and one-bit mask split streams."
+  },
+  "kind": "hypothesis of a law",
+  "lean": [
+   "Becoming.EndogenousDetectionRace.mark_kept_iff",
+   "Becoming.EndogenousDetectionRace.retag_symmetry"
+  ],
+  "holds_in": [],
+  "fails_in": [],
+  "home": "theories/becoming/results/records/endogenous-detection-before-capture-lock.md#conditions--条件",
+  "seeded_from": [
+   "Lean"
+  ]
+ },
+ {
+  "id": "open-ended-epoch-cert-and-lag-margin",
+  "name": {
+   "en": "monotone renewal Rises, starting EpochCert, and lag-buffered in-scope margin"
+  },
+  "statement": {
+   "en": "Epoch-chain viability assumes monotone RegimeMargin.Coupled.Indexed.Rises for G, a valid EpochCert and EpochHandoffGate for transitions, starting state in K, and lag margin x_crit + eta * (sitePreCap + envCap) <= x0 on in-scope sites."
+  },
+  "kind": "hypothesis of a law",
+  "lean": [
+   "Becoming.OpenEndedComposition.TransformsAcrossEpochs",
+   "Becoming.OpenEndedComposition.EpochHandoffGate",
+   "Becoming.OpenEndedComposition.SwitchoverHandoffGate"
+  ],
+  "holds_in": [],
+  "fails_in": [],
+  "home": "theories/becoming/results/records/open-ended-epoch-handoff.md#conditions--条件",
+  "seeded_from": [
+   "Lean"
+  ]
+ },
+ {
+  "id": "qtransfer-bounded-residual-and-lipschitz",
+  "name": {
+   "en": "bounded residuals in [0, 1], bounded or Gaussian noise, and alpha-Lipschitz guard"
+  },
+  "statement": {
+   "en": "Quantitative guard-failure transfer bounds assume residuals in [0, 1], bounded or Gaussian noise, continuous drawdown with unit-rate iid samples (T <= t), and an alpha-Lipschitz guard."
+  },
+  "kind": "hypothesis of a law",
+  "lean": [
+   "QuantitativeTransfer.pool_disagreement_ceiling",
+   "QuantitativeTransfer.trustRegionMetricLaxSim",
+   "QuantitativeTransfer.youdenJ"
+  ],
+  "holds_in": [],
+  "fails_in": [],
+  "home": "theories/becoming/results/records/quantitative-transfer-of-four-guard-failure-regimes.md#conditions--条件",
+  "seeded_from": [
+   "Lean"
+  ]
+ },
+ {
+  "id": "ifacebits-reflexive-symmetric-confusability",
+  "name": {
+   "en": "reflexive symmetric pairwise confusability relation"
+  },
+  "statement": {
+   "en": "Interface bit-floor and C2 confusability clique bounds assume a reflexive, symmetric pairwise confusability relation Conf rather than an arbitrary channel output hypergraph."
+  },
+  "kind": "hypothesis of a law",
+  "lean": [
+   "Becoming.InterfaceBits.Conf",
+   "Becoming.InterfaceBits.IsClique"
+  ],
+  "holds_in": [],
+  "fails_in": [],
+  "home": "theories/becoming/results/records/interface-bits-and-c2-confusability-clique.md#conditions--条件",
+  "seeded_from": [
+   "Lean"
+  ]
+ },
+ {
+  "id": "movingcone-top-eigenvector-and-left-inverse",
+  "name": {
+   "en": "nonzero top eigenvector with strict discriminant and supplied algebraic left inverses"
+  },
+  "statement": {
+   "en": "Cone spectral equivalence assumes a nonzero top eigenvector and strict positive discriminant; Schur/Woodbury reductions take supplied algebraic left inverses R or (Rperp, W); delay collapse retains fixed-feature hshort premises."
+  },
+  "kind": "hypothesis of a law",
+  "lean": [
+   "Becoming.MovingFeatureCone.EP",
+   "Becoming.MovingFeatureCone.IsEig2x2",
+   "Becoming.MovingFeatureCone.schur_block_reduction"
+  ],
+  "holds_in": [],
+  "fails_in": [],
+  "home": "theories/becoming/results/records/moving-feature-cone-and-delay-headroom.md#conditions--条件",
+  "seeded_from": [
+   "Lean"
+  ]
+ },
+ {
+  "id": "causalcone-upstream-law-and-unilateral-extension",
+  "name": {
+   "en": "upstream-only transition/observation dependence and unilateral downstream cone extension"
+  },
+  "statement": {
+   "en": "Causal-cone impossibility assumes upstream transitions and observations depend only on upstream state, action, and disturbance (UpstreamLaw), with downstream state evolving unilaterally (ConeExtension) and fixed headroom h."
+  },
+  "kind": "hypothesis of a law",
+  "lean": [
+   "Becoming.CausalConeDownstream.UpstreamLaw",
+   "Becoming.CausalConeDownstream.ConeExtension"
+  ],
+  "holds_in": [],
+  "fails_in": [],
+  "home": "theories/becoming/results/records/causal-cone-downstream-impossibility.md#conditions--条件",
+  "seeded_from": [
+   "Lean"
+  ]
+ },
+ {
+  "id": "handoff-finite-weighted-table-and-reserve",
+  "name": {
+   "en": "finite weighted table with boolean equality reflector and reserve range 0..B"
+  },
+  "statement": {
+   "en": "Handoff option-value and entry-screening laws assume finite weighted tables with exact boolean equality reflectors, integer thresholds (k, D), aligned 1/D posterior grid for Brier gaps, and reserve range 0..B."
+  },
+  "kind": "hypothesis of a law",
+  "lean": [
+   "Becoming.HandoffOptionEntry.SafeHandoff",
+   "Becoming.HandoffOptionEntry.GreedyMarginalAccepts"
+  ],
+  "holds_in": [],
+  "fails_in": [],
+  "home": "theories/becoming/results/records/handoff-option-value-and-entry-screening.md#conditions--条件",
+  "seeded_from": [
+   "Lean"
+  ]
+ },
+ {
+  "id": "premrec-sound-monitor-and-l1-envelope",
+  "name": {
+   "en": "sound finite-trace PremiseMonitor and supplied L1 discrepancy bounds"
+  },
+  "statement": {
+   "en": "Premise recognition envelope laws assume deterministic discrete-time sound monitors (MonitorSound), true empirical discrepancy within supplied L1 bounds (posL1, totL1), linear step depletion with positive headroom h >= 1 for Class-2 refutation, and an uncorrupted downstream witness bit for Class-3 promotion."
+  },
+  "kind": "hypothesis of a law",
+  "lean": [
+   "Becoming.PremiseRecognition.PremiseMonitor",
+   "Becoming.PremiseRecognition.MonitorSound",
+   "Becoming.PremiseRecognition.SlackSafeHandoff"
+  ],
+  "holds_in": [],
+  "fails_in": [],
+  "home": "theories/becoming/results/records/premise-recognition-envelope-and-refutability.md#conditions--条件",
+  "seeded_from": [
+   "Lean"
+  ]
+ },
+ {
+  "id": "perfrec-deterministic-auditor-and-private-bit",
+  "name": {
+   "en": "deterministic finite-horizon auditor, secret challenge bit, and additive forging effort"
+  },
+  "statement": {
+   "en": "Goodharted recognition impossibility assumes deterministic finite-horizon observation auditors; private-challenge detection assumes the facade cannot read challenge bit c before responding while positive substrate remains; anti-gaming thresholds assume additive independent per-port forging effort."
+  },
+  "kind": "hypothesis of a law",
+  "lean": [
+   "Becoming.PerformativeRecognition.PlantState",
+   "Becoming.PerformativeRecognition.anti_gaming_port_threshold_iff"
+  ],
+  "holds_in": [],
+  "fails_in": [],
+  "home": "theories/becoming/results/records/performative-and-goodharted-recognition.md#conditions--条件",
+  "seeded_from": [
+   "Lean"
+  ]
+ },
+ {
+  "id": "seamloop-detector-branched-handoff-and-monitor",
+  "name": {
+   "en": "detector-branched EpochHandoffGate controller and sound pre-exhaustion monitor"
+  },
+  "statement": {
+   "en": "Closed-loop six-seam transport requires an actual detector-branched controller passing EpochHandoffGate before floor breach; recognition back-edge rescue requires a sound monitor refuting strictly before substrate exhaustion plus post-switch reserve and a floor-preserving safe step."
+  },
+  "kind": "hypothesis of a law",
+  "lean": [
+   "Becoming.SeamLoop.MonitorControlledPlant",
+   "Becoming.SeamLoop.detected_upgrade_preserves_epoch_kernel_on_run"
+  ],
+  "holds_in": [],
+  "fails_in": [],
+  "home": "theories/becoming/results/records/six-seam-alignment-loop.md#conditions--条件",
+  "seeded_from": [
+   "Lean"
+  ]
+ },
+ {
+  "id": "pacedstock-span-guard-and-slack",
+  "name": {
+   "en": "strict span schedule, ReadAtSpanEnd, and intra-span drop bounded by block slack"
+  },
+  "statement": {
+   "en": "Intra-span viability transport requires CoveredByBlocks, per-step drop bound stock u <= stock w + stepDrop along reachable fine steps, block length bound L, and block-boundary buffered guard thr + stepDrop * (L - 1) <= stock v; pace-margin sandwich additionally takes 2N - 1 <= L and explicit buffer bounds."
+  },
+  "kind": "hypothesis of a law",
+  "lean": [
+   "Becoming.PacedStock.ReadAtSpanEnd",
+   "Becoming.PacedStock.CoveredByBlocks",
+   "Becoming.PacedStock.SpanGuard"
+  ],
+  "holds_in": [],
+  "fails_in": [],
+  "home": "theories/becoming/results/records/paced-stock-and-cadence-margin-sandwich.md#conditions--条件",
+  "seeded_from": [
+   "Lean"
+  ]
+ },
+ {
+  "id": "adaptiveloops-assume-guarantee-headroom",
+  "name": {
+   "en": "finite site/agent coverage, bounded silence lag, and lag-buffered warning headroom"
+  },
+  "statement": {
+   "en": "Assume-guarantee joint viability requires finite site/agent coverage, state-independent admissibility on OpenLoop.process, blind channel firing within maxSilence, monotone Rises dynamics, and warning buffer x_crit + (globalMaxLag + 1) * preTotal <= warnLevel."
+  },
+  "kind": "hypothesis of a law",
+  "lean": [
+   "Becoming.AdaptiveLoops.OpenLoop",
+   "Becoming.AdaptiveLoops.LoopCertificate"
+  ],
+  "holds_in": [],
+  "fails_in": [],
+  "home": "theories/becoming/results/records/coupled-adaptive-loops-and-race.md#conditions--条件",
+  "seeded_from": [
+   "Lean"
+  ]
+ },
+ {
+  "id": "multiscale-laxsim-absorption",
+  "name": {
+   "en": "strict schedule, SlackDist triangle inequality, and LaxSim absorption alpha*Delta + eps <= Delta"
+  },
+  "statement": {
+   "en": "Lax multi-scale viability transfer requires Becoming.Strict schedule, SlackDist triangle inequality, block simulation and excursion bounds, absorption alpha * Delta + eps <= Delta, and guard margin beta * Delta + eta."
+  },
+  "kind": "hypothesis of a law",
+  "lean": [
+   "Becoming.SlackDist",
+   "Becoming.LaxSim"
+  ],
+  "holds_in": [],
+  "fails_in": [],
+  "home": "theories/becoming/results/records/lax-multi-scale-viability.md#conditions--条件",
+  "seeded_from": [
+   "Lean"
+  ]
+ },
+ {
+  "id": "opencomp-interface-contract-and-refinement",
+  "name": {
+   "en": "conservative warning observation, bounded combined silence, and ContractRefines bounds"
+  },
+  "statement": {
+   "en": "Open interface composition requires monotone Rises, conservative warning detection before warn_margin, channel delivery within combined maxSilence, lag-buffered initial margin x_crit + eta * cap <= x0, and ContractRefines bounds for replacement."
+  },
+  "kind": "hypothesis of a law",
+  "lean": [
+   "Becoming.OpenComposition.OpenComponent",
+   "Becoming.OpenComposition.InterfaceContract",
+   "Becoming.OpenComposition.ContractRefines"
+  ],
+  "holds_in": [],
+  "fails_in": [],
+  "home": "theories/becoming/results/records/open-interface-composition-and-replacement.md#conditions--条件",
+  "seeded_from": [
+   "Lean"
+  ]
+ },
+ {
+  "id": "endogturn-service-task-clearing-margin",
+  "name": {
+   "en": "saturating substrate regime and lag-buffered service clearing threshold B_task"
+  },
+  "statement": {
+   "en": "Endogenous turning requires 0 < H_safe + y_safe, RegimeMargin saturating substrate bounds, ServiceTaskModel throughput/upkeep parameters, and (H_safe + y_safe) + drawCeiling * (lag + 1) <= B_task for timely turning."
+  },
+  "kind": "hypothesis of a law",
+  "lean": [
+   "Becoming.EndogenousTurning.ServiceTaskModel",
+   "Becoming.EndogenousTurning.ServiceTaskModel.B_task"
+  ],
+  "holds_in": [],
+  "fails_in": [],
+  "home": "theories/becoming/results/records/endogenous-turning-and-clearing-margin.md#conditions--条件",
+  "seeded_from": [
+   "Lean"
+  ]
+ },
+ {
+  "id": "unifieddrawdown-fleet-headroom-and-aliasing",
+  "name": {
+   "en": "distinct local-store deficit, additive fleet post-cap headroom, and sampled schedule cadence"
+  },
+  "statement": {
+   "en": "Parametric local depletion requires distinct private-store agents with positive net deficit; OpenComposition fleet viability requires additive post-cap and envCap headroom below H_safe; temporal aliasing assumes periodic sampled schedules or coupling depth 2*N - 1 <= L."
+  },
+  "kind": "hypothesis of a law",
+  "lean": [
+   "Becoming.UnifiedDrawdown.OpenCompositionBridge.fleetContract",
+   "Becoming.UnifiedDrawdown.sampled_break_concealment"
+  ],
+  "holds_in": [],
+  "fails_in": [],
+  "home": "theories/becoming/results/records/unified-drawdown-overdraw-and-aliasing.md#conditions--条件",
+  "seeded_from": [
+   "Lean"
+  ]
+ },
+ {
+  "id": "alignreals-inertia-delay-and-metric-contraction",
+  "name": {
+   "en": "bounded inertia rate 0 < alpha < 1, finite delay laws, PseudoMetricSpace contraction, and leakage rho"
+  },
+  "statement": {
+   "en": "Continuous stochastic alignment bounds require 0 < alpha < 1 for inertia, finite laws with 0 < delta and 2*N - 1 bounds for delay, PseudoMetricSpace with 0 <= alpha < 1 and 1 <= beta for MetricLaxSim, and explicit delay/leakage rho hypotheses."
+  },
+  "kind": "hypothesis of a law",
+  "lean": [
+   "Becoming.AlignmentReals.MetricLaxSim",
+   "Becoming.AlignmentReals.inertia_lag_headroom_penalty"
+  ],
+  "holds_in": [],
+  "fails_in": [],
+  "home": "theories/becoming/results/records/continuous-stochastic-alignment-reals.md#conditions--条件",
+  "seeded_from": [
+   "Lean"
+  ]
  }
 ]

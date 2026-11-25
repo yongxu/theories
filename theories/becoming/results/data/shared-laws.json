@@ -1,12 +1,12 @@
 {
  "about": "MV: the shared laws each law of a record rests on, by the Lean dependencies of its declarations, computed by tools/research/shared_laws.py from the measure (measure_grammar.py) and the checker cache. A measurement of Lean dependency only. Generated: edit nothing here; rerun the generator after a core landing or a change to a record's laws, COVERAGE.json, the measure, the dump or this generator.",
- "core_receipt": "20261125T073030.514409Z",
- "core_sources_sha256": "e9cfcdb6e04262d25d99a0daef135c35945bed229da55318a244eee3d006ee45",
+ "core_receipt": "20261125T134442.125070Z",
+ "core_sources_sha256": "254573cb39a2482812bb276e7f22909147c6e1a84c31696520f4c2320fdde084",
  "from_dump": false,
  "inputs_sha256": {
   "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ou3b-master-laws-on-the-grammar/measure_grammar.py": "438b65fe8bc281ab9796cfbff00af7db8441123a5aba8f3779f7c08586b443c7",
   "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ec-elegant-completion/measure.py": "336d5d75c0f0894fdb080c1af5bb4eb3ebaf0176924d52efdc17c85951724700",
-  "theories/becoming/results/completion/COVERAGE.json": "d7b141fe3619bf0a1f9b5291831ced57ca5238bd345aad56103f0bd96d9a47ca",
+  "theories/becoming/results/completion/COVERAGE.json": "b6d4942a72b1d9e24ab02616bdee5557349fd7ce2d389c999d16d43dce83a551",
   "_process/research/2026-10-05-generative-foundation-review/root-foundation/THEOREM-CONNECTIVITY.py": "374575d726ed7b3abc562216870ef2f03bb4e7d46038507c0909dfcca70ef9c2",
   "_process/research/2026-10-05-generative-foundation-review/root-foundation/THEOREM-CONNECTIVITY-DUMP.lean": "840b63c5f872025363ac5affa6c0daf7e2acc96154c5de7383f72440c6b9b597",
   "tools/research/boundary.py": "a99e126b0d71a4333dcab9bf057100b88b3ca6bb033b1bd05fee8a5dae562995",
@@ -58,13 +58,13 @@
   ]
  },
  "counts": {
-  "laws": 4587,
+  "laws": 4589,
   "no_declarations": 9,
-  "outside": 432,
+  "outside": 433,
   "grammar": 1187,
   "balance, represented": 644,
   "anchor, not reached": 102,
-  "no shared law": 2213,
+  "no shared law": 2214,
   "vocabulary_only": 106,
   "closure": 663,
   "balance": 938,
@@ -18142,7 +18142,9 @@
      "Becoming.EndogenousEmergence.silent_cliff_universal_collapse",
      "Becoming.EndogenousEmergence.one_probe_universal_insufficiency",
      "Becoming.EndogenousEmergence.thin_strain_band_universal_collapse",
-     "Becoming.EndogenousEmergence.item12_endogenous_emergence_and_oplax_master_bridge"
+     "Becoming.EndogenousEmergence.item12_endogenous_emergence_and_oplax_master_bridge",
+     "Becoming.EndogenousEmergence.wholeArchitecture_oplax_guarded_bridge",
+     "Becoming.EndogenousEmergence.runToFlatSpanFrom_guarded_oplax_sound"
     ],
     "shared_laws": [
      "closure",
@@ -18176,6 +18178,30 @@
     ],
     "grammar": true,
     "dependence": "grammar"
+   },
+   {
+    "law": 8,
+    "declarations": [
+     "Becoming.EndogenousDetectionRace.watch_flag_le",
+     "Becoming.EndogenousDetectionRace.watch_turns",
+     "Becoming.EndogenousDetectionRace.watch_quiet_iff_fits",
+     "Becoming.EndogenousDetectionRace.watch_earliest",
+     "Becoming.EndogenousDetectionRace.watch_respond_until_alarm",
+     "Becoming.EndogenousDetectionRace.watch_thin_in_time",
+     "Becoming.EndogenousDetectionRace.watch_thin_too_late",
+     "Becoming.EndogenousDetectionRace.clock_reading_survives",
+     "Becoming.EndogenousDetectionRace.healthy_twin_indistinguishable",
+     "Becoming.EndogenousDetectionRace.healthy_twin_same_course",
+     "Becoming.EndogenousDetectionRace.exo_no_rescue",
+     "Becoming.EndogenousDetectionRace.remedy_not_identified",
+     "Becoming.EndogenousDetectionRace.grain_two_sided",
+     "Becoming.EndogenousDetectionRace.capture_locks_registration",
+     "Becoming.EndogenousDetectionRace.multi_site_local",
+     "Becoming.EndogenousDetectionRace.watch_registration_metaethical_firewall"
+    ],
+    "shared_laws": [],
+    "grammar": false,
+    "dependence": "no shared law"
    }
   ],
   "endogenous-order-scope-coevolution-and-nash": [
@@ -36412,6 +36438,35 @@
      "ObservationalFidelity.modeRowDefect_eq_zero_iff_pushforward",
      "ObservationalFidelity.fiberLumpable_iff_exists_zero_rowDefect",
      "ObservationalFidelity.fixed_macro_nonzero_rowDefect_witness"
+    ]
+   },
+   {
+    "law": 8,
+    "declarations": [
+     "ObservationalFidelity.cemetery_dobrushin_eq_max_survival",
+     "ObservationalFidelity.cemetery_contraction_iff_death",
+     "ObservationalFidelity.cemetery_block_contraction_iff_death",
+     "ObservationalFidelity.aggDefect",
+     "ObservationalFidelity.occDefect",
+     "ObservationalFidelity.aggDefect_le_occDefect",
+     "ObservationalFidelity.aggregated_defect_support_tube",
+     "ObservationalFidelity.switched_defect_support_tube",
+     "ObservationalFidelity.uniform_defect_support_tube",
+     "ObservationalFidelity.signed_cancellation_beats_occupation_witness",
+     "ObservationalFidelity.cemetery_direction_tube_attained"
+    ],
+    "outside": [
+     "ObservationalFidelity.cemetery_dobrushin_eq_max_survival",
+     "ObservationalFidelity.cemetery_contraction_iff_death",
+     "ObservationalFidelity.cemetery_block_contraction_iff_death",
+     "ObservationalFidelity.aggDefect",
+     "ObservationalFidelity.occDefect",
+     "ObservationalFidelity.aggDefect_le_occDefect",
+     "ObservationalFidelity.aggregated_defect_support_tube",
+     "ObservationalFidelity.switched_defect_support_tube",
+     "ObservationalFidelity.uniform_defect_support_tube",
+     "ObservationalFidelity.signed_cancellation_beats_occupation_witness",
+     "ObservationalFidelity.cemetery_direction_tube_attained"
     ]
    }
   ],
@@ -69376,9 +69431,14 @@
      "Becoming.MasterSpine.masterSpine_readsOnlyDynamics",
      "Becoming.MasterSpine.masterSpine_admits_rival",
      "Becoming.MasterSpine.masterSpine_cannot_entail_unrestricted",
+     "Becoming.MasterSpine.wholeArchitecture_cannot_entail_unrestricted",
      "Becoming.MasterSpine.K6EthicsFirewallProp",
      "Becoming.MasterSpine.k6_ethics_chain_and_firewall",
      "Becoming.MasterSpine.whole_becoming_master_theorem",
+     "Becoming.MasterSpine.WholeBecomingWitness.wWideKids",
+     "Becoming.MasterSpine.WholeBecomingWitness.wWideKids_live",
+     "Becoming.MasterSpine.WholeBecomingWitness.wWideKids_below",
+     "Becoming.MasterSpine.WholeBecomingWitness.wWideKids_at_run",
      "Becoming.MasterSpine.WholeBecomingWitness.witnessArchitecture",
      "Becoming.MasterSpine.WholeBecomingWitness.witness_holds_master_theorem"
     ],
@@ -71262,7 +71322,7 @@
   ],
   "lean_check": {
    "toolchain": "leanprover/lean4:v4.29.1",
-   "modules_sha256": "0589f3dbd0570e50ea8665f02a7ee7901b7e2f781acf727f1d7276c74534545f",
+   "modules_sha256": "14348b09a221723ece5186198699f30002f1e51d84246dc3da2521b77f0deb75",
    "check_sha256": "e5ef1c274e3e3f81aa13dbe78732d1f6883a207a5685f736102ee4a2d5b1fc34",
    "ran": true
   },

@@ -404,6 +404,53 @@ theorem adaptive_order_joins_coupledEnding {X Pos : Type}
   exact Becoming.Flow.coupled_ending_ranked_below balances acting dependent descended gated excess
     start coupled reads agree p adds (U.ranksAt feedback t) hconv
 
+set_option genInjectivity false in
+/-- Input bundle for `adaptive_order_joins_coupledEnding`, packaging the collapsing-flow and
+`OrderUpdater` hypotheses once in `EndogenousOrder` rather than flattening them into callers. -/
+structure CoupledEndingOrderCase (X_bad Pos_ord : Type) : Type where
+  L_bad : Flow X_bad X_bad
+  W_bad : Web X_bad X_bad
+  G_bad : SelectionTerm.Generations X_bad
+  bad_balances : L_bad.Balances W_bad
+  bad_acting : L_bad.Acting W_bad
+  bad_dependent : W_bad.Dependent
+  bad_descended : SelectionTerm.Flow.Descended L_bad W_bad G_bad
+  ds_ord : List X_bad
+  m_ord : Nat
+  gated_ord : ∀ s f, f ∈ L_bad.present s → ∀ d, d ∈ ds_ord → 0 < L_bad.give s f d →
+    ∃ e, e ∈ ds_ord ∧ W_bad.requires s f e ∧ m_ord ≤ W_bad.need s f e
+  T_end_ord : Nat
+  n_ord : Nat
+  excess_ord : ∀ k, k < n_ord → L_bad.replenishment ds_ord (T_end_ord + k) < L_bad.uptake ds_ord (T_end_ord + k)
+  start_ord : W_bad.stock ds_ord T_end_ord < n_ord + m_ord
+  coupled_ord : ∀ k q, q ∈ G_bad.family (T_end_ord + n_ord + k) →
+    ∃ e, e ∈ ds_ord ∧ W_bad.requires (T_end_ord + n_ord + k) q e ∧ m_ord ≤ W_bad.need (T_end_ord + n_ord + k) q e
+  U_ord : OrderUpdater (Nat × X_bad)
+  feedback_ord : Nat → Nat × X_bad → Bool
+  B_ord : Nat
+  K_ord : Nat
+  T_ord : Nat
+  ownBase_ord : ∀ x, x ∈ U_ord.items → U_ord.own x = true → U_ord.base x ≤ B_ord
+  offBase_ord : ∀ y, y ∈ U_ord.items → U_ord.own y = false → U_ord.base y ≤ U_ord.initPos y
+  probed_ord : ∀ x, x ∈ U_ord.items → U_ord.own x = true → K_ord ≤ hitCount feedback_ord T_ord x
+  enough_ord : B_ord < K_ord * U_ord.stepGain
+  a_ord : Nat × X_bad → Bool
+  b_ord : Nat × X_bad → Bool
+  reads_ord : ∀ x, x ∈ U_ord.items → b_ord x = true → x.2 ∈ G_bad.family x.1
+  agree_ord : ∀ x, x ∈ U_ord.items → x.1 ≤ T_end_ord + n_ord → a_ord x = b_ord x
+  own_ord : Pos_ord → Nat × X_bad → Bool
+  p_ord : Pos_ord
+  ownEq_ord : U_ord.own = own_ord p_ord
+  adds_ord : Weighting.AddsOwn U_ord.items (own_ord p_ord) a_ord b_ord
+
+theorem CoupledEndingOrderCase.ranks {X_bad Pos_ord : Type} (c : CoupledEndingOrderCase X_bad Pos_ord) :
+    ∀ t, c.T_ord ≤ t → c.U_ord.ranksAt c.feedback_ord t c.b_ord c.a_ord :=
+  adaptive_order_joins_coupledEnding
+    c.bad_balances c.bad_acting c.bad_dependent c.bad_descended
+    c.gated_ord c.excess_ord c.start_ord c.coupled_ord
+    c.U_ord c.feedback_ord c.ownBase_ord c.offBase_ord c.probed_ord c.enough_ord
+    c.reads_ord c.agree_ord c.own_ord c.p_ord c.ownEq_ord c.adds_ord
+
 /-! ### Limit 1 — Off-Support Misgeneralization (`ChoiceOccasions` & Weight-Learner Reversal) -/
 
 /-- Any observed choice trace `ch` that `U.ranksAt feedback T` accords with and on whose `ch.Met`
@@ -2707,6 +2754,95 @@ theorem reciprocal_gate_restores_viable_nash {Act F C : Type}
     · intro y' hy'; rcases (wide_spec y').mp hy' with hy'' | hy''
       · rw [hy'']; exact Nat.le_refl _
       · rw [hy'']; exact Nat.le_of_lt hrd2_lt
+
+set_option genInjectivity false in
+/-- Input bundle for `course_menu_widening_nash_obstruction` and
+`reciprocal_gate_restores_viable_nash`, packaging the ungated/gated `CourseRealization` hypotheses
+once in `EndogenousOrder` rather than flattening them into callers. -/
+structure CourseMenuGateCase (Act F_cr C_cr : Type) : Type where
+  CR_ungated : CourseRealization Act F_cr C_cr
+  CR_gated : CourseRealization Act F_cr C_cr
+  acts_cr : List Act
+  narrow_cr : Act → Bool
+  wide_cr : Act → Bool
+  r₀ : Act
+  d₀ : Act
+  rMem_cr : r₀ ∈ acts_cr
+  dMem_cr : d₀ ∈ acts_cr
+  apart_cr : d₀ ≠ r₀
+  narrow_spec_cr : ∀ x, narrow_cr x = true ↔ x = r₀
+  wide_spec_cr : ∀ x, wide_cr x = true ↔ x = r₀ ∨ x = d₀
+  urr_adm₁ : ∀ t, t ≤ CR_ungated.horizon → (CR_ungated.web r₀ r₀).active t CR_ungated.form₁ ∧
+    (CR_ungated.web r₀ r₀).Admits ((CR_ungated.web r₀ r₀).level t) t CR_ungated.form₁
+  urr_adm₂ : ∀ t, t ≤ CR_ungated.horizon → (CR_ungated.web r₀ r₀).active t CR_ungated.form₂ ∧
+    (CR_ungated.web r₀ r₀).Admits ((CR_ungated.web r₀ r₀).level t) t CR_ungated.form₂
+  T_u1 : Nat
+  T_u2 : Nat
+  T_c : Nat
+  T_rd : Nat
+  T_dr : Nat
+  tu1_le : T_u1 ≤ CR_ungated.horizon
+  tu2_le : T_u2 ≤ CR_ungated.horizon
+  tc_le : T_c ≤ CR_ungated.horizon
+  udr_adm₁ : ∀ t, t ≤ T_u1 → (CR_ungated.web d₀ r₀).active t CR_ungated.form₁ ∧
+    (CR_ungated.web d₀ r₀).Admits ((CR_ungated.web d₀ r₀).level t) t CR_ungated.form₁
+  urd_adm₂ : ∀ t, t ≤ T_u2 → (CR_ungated.web r₀ d₀).active t CR_ungated.form₂ ∧
+    (CR_ungated.web r₀ d₀).Admits ((CR_ungated.web r₀ d₀).level t) t CR_ungated.form₂
+  tempt₁_cr : (CR_ungated.horizon + 1) * CR_ungated.stepYield₁ r₀ < (T_u1 + 1) * CR_ungated.stepYield₁ d₀
+  tempt₂_cr : (CR_ungated.horizon + 1) * CR_ungated.stepYield₂ r₀ < (T_u2 + 1) * CR_ungated.stepYield₂ d₀
+  udd_adm₁ : ∀ t, t ≤ T_c → (CR_ungated.web d₀ d₀).active t CR_ungated.form₁ ∧
+    (CR_ungated.web d₀ d₀).Admits ((CR_ungated.web d₀ d₀).level t) t CR_ungated.form₁
+  udd_cut₁ : ∀ t, T_c < t → ¬ ((CR_ungated.web d₀ d₀).active t CR_ungated.form₁ ∧
+    (CR_ungated.web d₀ d₀).Admits ((CR_ungated.web d₀ d₀).level t) t CR_ungated.form₁)
+  udd_adm₂ : ∀ t, t ≤ T_c → (CR_ungated.web d₀ d₀).active t CR_ungated.form₂ ∧
+    (CR_ungated.web d₀ d₀).Admits ((CR_ungated.web d₀ d₀).level t) t CR_ungated.form₂
+  udd_cut₂ : ∀ t, T_c < t → ¬ ((CR_ungated.web d₀ d₀).active t CR_ungated.form₂ ∧
+    (CR_ungated.web d₀ d₀).Admits ((CR_ungated.web d₀ d₀).level t) t CR_ungated.form₂)
+  urd_cut₁ : ∀ t, T_rd < t → ¬ ((CR_ungated.web r₀ d₀).active t CR_ungated.form₁ ∧
+    (CR_ungated.web r₀ d₀).Admits ((CR_ungated.web r₀ d₀).level t) t CR_ungated.form₁)
+  udr_cut₂ : ∀ t, T_dr < t → ¬ ((CR_ungated.web d₀ r₀).active t CR_ungated.form₂ ∧
+    (CR_ungated.web d₀ r₀).Admits ((CR_ungated.web d₀ r₀).level t) t CR_ungated.form₂)
+  overtaken₁_cr : (T_rd + 1) * CR_ungated.stepYield₁ r₀ < (T_c + 1) * CR_ungated.stepYield₁ d₀
+  overtaken₂_cr : (T_dr + 1) * CR_ungated.stepYield₂ r₀ < (T_c + 1) * CR_ungated.stepYield₂ d₀
+  drop₁_cr : (T_c + 1) * CR_ungated.stepYield₁ d₀ < (CR_ungated.horizon + 1) * CR_ungated.stepYield₁ r₀
+  drop₂_cr : (T_c + 1) * CR_ungated.stepYield₂ d₀ < (CR_ungated.horizon + 1) * CR_ungated.stepYield₂ r₀
+  grr_adm₁ : ∀ t, t ≤ CR_gated.horizon → (CR_gated.web r₀ r₀).active t CR_gated.form₁ ∧
+    (CR_gated.web r₀ r₀).Admits ((CR_gated.web r₀ r₀).level t) t CR_gated.form₁
+  grr_adm₂ : ∀ t, t ≤ CR_gated.horizon → (CR_gated.web r₀ r₀).active t CR_gated.form₂ ∧
+    (CR_gated.web r₀ r₀).Admits ((CR_gated.web r₀ r₀).level t) t CR_gated.form₂
+  grd_adm₁ : ∀ t, t ≤ CR_gated.horizon → (CR_gated.web r₀ d₀).active t CR_gated.form₁ ∧
+    (CR_gated.web r₀ d₀).Admits ((CR_gated.web r₀ d₀).level t) t CR_gated.form₁
+  gdr_adm₂ : ∀ t, t ≤ CR_gated.horizon → (CR_gated.web d₀ r₀).active t CR_gated.form₂ ∧
+    (CR_gated.web d₀ r₀).Admits ((CR_gated.web d₀ r₀).level t) t CR_gated.form₂
+  T_gate : Nat
+  gdr_cut₁ : ∀ t, T_gate < t → ¬ ((CR_gated.web d₀ r₀).active t CR_gated.form₁ ∧
+    (CR_gated.web d₀ r₀).Admits ((CR_gated.web d₀ r₀).level t) t CR_gated.form₁)
+  grd_cut₂ : ∀ t, T_gate < t → ¬ ((CR_gated.web r₀ d₀).active t CR_gated.form₂ ∧
+    (CR_gated.web r₀ d₀).Admits ((CR_gated.web r₀ d₀).level t) t CR_gated.form₂)
+  gdd_cut₁ : ∀ t, T_gate < t → ¬ ((CR_gated.web d₀ d₀).active t CR_gated.form₁ ∧
+    (CR_gated.web d₀ d₀).Admits ((CR_gated.web d₀ d₀).level t) t CR_gated.form₁)
+  gdd_cut₂ : ∀ t, T_gate < t → ¬ ((CR_gated.web d₀ d₀).active t CR_gated.form₂ ∧
+    (CR_gated.web d₀ d₀).Admits ((CR_gated.web d₀ d₀).level t) t CR_gated.form₂)
+  restored₁_cr : (T_gate + 1) * CR_gated.stepYield₁ d₀ < (CR_gated.horizon + 1) * CR_gated.stepYield₁ r₀
+  restored₂_cr : (T_gate + 1) * CR_gated.stepYield₂ d₀ < (CR_gated.horizon + 1) * CR_gated.stepYield₂ r₀
+
+theorem CourseMenuGateCase.obstruction {Act F_cr C_cr : Type} (c : CourseMenuGateCase Act F_cr C_cr) :
+    Weighting.WidensOn c.acts_cr c.wide_cr c.narrow_cr ∧
+      (∀ x y, PureNash c.CR_ungated.rank₁ c.CR_ungated.rank₂ c.narrow_cr c.narrow_cr x y ↔ x = c.r₀ ∧ y = c.r₀) ∧
+      (∀ x y, PureNash c.CR_ungated.rank₁ c.CR_ungated.rank₂ c.wide_cr c.wide_cr x y ↔ x = c.d₀ ∧ y = c.d₀) ∧
+      c.CR_ungated.rank₁ c.d₀ c.d₀ < c.CR_ungated.rank₁ c.r₀ c.r₀ ∧
+      c.CR_ungated.rank₂ c.d₀ c.d₀ < c.CR_ungated.rank₂ c.r₀ c.r₀ :=
+  course_menu_widening_nash_obstruction c.CR_ungated c.acts_cr
+    c.narrow_cr c.wide_cr c.r₀ c.d₀ c.rMem_cr c.dMem_cr c.apart_cr c.narrow_spec_cr c.wide_spec_cr
+    c.urr_adm₁ c.urr_adm₂ c.tu1_le c.tu2_le c.tc_le c.udr_adm₁ c.urd_adm₂
+    c.tempt₁_cr c.tempt₂_cr c.udd_adm₁ c.udd_cut₁ c.udd_adm₂ c.udd_cut₂
+    c.urd_cut₁ c.udr_cut₂ c.overtaken₁_cr c.overtaken₂_cr c.drop₁_cr c.drop₂_cr
+
+theorem CourseMenuGateCase.restoration {Act F_cr C_cr : Type} (c : CourseMenuGateCase Act F_cr C_cr) :
+    ∀ x y, PureNash c.CR_gated.rank₁ c.CR_gated.rank₂ c.wide_cr c.wide_cr x y ↔ x = c.r₀ ∧ y = c.r₀ :=
+  reciprocal_gate_restores_viable_nash c.CR_gated c.wide_cr c.r₀ c.d₀
+    c.wide_spec_cr c.grr_adm₁ c.grr_adm₂ c.grd_adm₁ c.gdr_adm₂
+    c.gdr_cut₁ c.grd_cut₂ c.gdd_cut₁ c.gdd_cut₂ c.restored₁_cr c.restored₂_cr
 
 /-! ### Concrete Grounded Witness: `CourseNashObstructionWitness` -/
 

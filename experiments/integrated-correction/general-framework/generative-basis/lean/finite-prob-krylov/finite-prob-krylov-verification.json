@@ -1,9 +1,9 @@
 {
   "status": "passed",
-  "utc": "20261124T172818.351051Z",
+  "utc": "20261125T142337.189999Z",
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
   "mathlib_revision": "ea11ccc0c5c7c4c562742e918fe2e0b2814a58aa",
-  "retained_run": "finite-prob-krylov-checks/20261124T172818.351051Z",
+  "retained_run": "finite-prob-krylov-checks/20261125T142337.189999Z",
   "bridge_module": "FiniteProbKrylov",
   "compile_order": [
     "FiniteProbKrylov"
@@ -16,14 +16,11 @@
   },
   "checker_sha256": {
     "check_finite_prob_krylov.py": "2c191e987a1126918b27d4978dd20c66bad3faf6279a16ca750f332f79f6f48a",
-    "check_becoming.py": "c9d2a08a441cea93e0e32688880f36bebf5a9bbbfdf01983fb6a5257b2c53680"
+    "check_becoming.py": "e3741a162f67074a790fd7c1bb6493c846775c003c0e513c542a000379c0a1d5"
   },
   "source_commit": {
-    "main": "b40b47a2e2edd120f5a3d4c8120cc762d4df36b0",
-    "copied": [
-      "FiniteProbKrylov.lean",
-      "check_finite_prob_krylov.py"
-    ]
+    "main": "9143d4048ab39210fab35c2aaccd7c3f342979fa",
+    "copied": []
   },
   "scope": "On FiniteProbKrylov over Mathlib ℝ: (1) shared finite probability carrier FinDist, diracDist, pushforward, total-variation metric tvDist (with tvDist_eq_zero_iff, triangle, and data-processing tvDist_pushforward_le), query-image massOutside, optimal_query_tv_floor, and empty_source_infeasible; (2) shared arbitrary-seed Krylov stabilization stepOp, stepLinearMap, wordVec, survVec, krylovSub_stabilizes_before_rank for arbitrary K-invariant finite-dimensional subspaces W, and Fintype.card S - 1 specialization; and (3) exact FiberLumpable observable-horizon compression survival_indistinguishable_iff_le_obs_pred plus lumpable_obs_horizon_one_witness (non-trivial for substochastic weights; normalized rows always satisfy survVec = 1).",
   "lean_steps": {
@@ -366,8 +363,6 @@
     }
   ],
   "artifact_sha256": {
-    "FiniteProbKrylov.lean": "b0052f7194c1a2699ca69189eb171bd80855e558ce6ab581fc4f8f1fd427a64f",
-    "check_finite_prob_krylov.py": "2c191e987a1126918b27d4978dd20c66bad3faf6279a16ca750f332f79f6f48a",
     "version.log": "6b38d6160c0223bc189f88caad3d56588b06ca7af2b81d19cb4dbcef5024f387"
   }
 }

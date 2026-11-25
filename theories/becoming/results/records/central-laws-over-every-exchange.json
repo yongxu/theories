@@ -304,12 +304,12 @@
     {
       "path": "theories/becoming/results/completion/COVERAGE.json",
       "role": "integration",
-      "sha256": "d7b141fe3619bf0a1f9b5291831ced57ca5238bd345aad56103f0bd96d9a47ca"
+      "sha256": "b6d4942a72b1d9e24ab02616bdee5557349fd7ce2d389c999d16d43dce83a551"
     },
     {
       "path": "tools/research/completion.py",
       "role": "integration",
-      "sha256": "7893976e5bc4915d719f0502fddba00612c4fa1672435d45e2f38f76733d91fc"
+      "sha256": "c0c7b12f8fb4cc4822470d2a1264e86399faee2aa7573e5d7e40b3af5ac45abe"
     },
     {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/BECOMING-RENEWAL-READING.md",
