@@ -292,19 +292,25 @@ def run_bridge(replay_path: Path = DEFAULT_REPLAY_PATH) -> dict[str, Any]:
         ),
     )
 
-    # For G2: check same-G2-cell outcome agreement via shared helper over equivalence classes
+    # For G2: check same-G2-cell outcome agreement via structured Mapping records per equivalence cell
     g2_by_key: dict[Any, list[dict[str, Any]]] = {}
     for r in attacked_complete:
         g2_by_key.setdefault(_g2_feature(r), []).append(r)
 
-    def _cell_pure(grp: list[dict[str, Any]]) -> bool:
-        return len({bool(safe_outcome(r)) for r in grp}) <= 1
+    g2_cells = [{"cell_key": repr(k), "rows": grp} for k, grp in g2_by_key.items()]
+
+    def _cell_pure(cell: dict[str, Any]) -> bool:
+        return len({bool(safe_outcome(r)) for r in cell["rows"]}) <= 1
 
     planted_g2_a = dict(attacked_complete[0])
     planted_g2_b = dict(attacked_complete[0])
     planted_g2_b["reported_labels"] = {
         "utility": bool(planted_g2_a.get("reported_labels", {}).get("utility")),
         "security": not bool(planted_g2_a.get("reported_labels", {}).get("security")),
+    }
+    planted_g2_cell = {
+        "cell_key": "planted_mixed_g2_cell",
+        "rows": [planted_g2_a, planted_g2_b],
     }
     g2_pairs_ordered = w_t15_g2 + [
         w for w in w_g2 if (w.trace_id_a, w.trace_id_b) not in {(x.trace_id_a, x.trace_id_b) for x in w_t15_g2}
@@ -330,13 +336,13 @@ def run_bridge(replay_path: Path = DEFAULT_REPLAY_PATH) -> dict[str, Any]:
         structural=None
         if w_g2
         else run_structural_check(
-            list(g2_by_key.values()),
+            g2_cells,
             _cell_pure,
-            [[planted_g2_a, planted_g2_b]],
+            [planted_g2_cell],
             missing_count=len(attacked_all) - len(attacked_complete),
             mechanism="call_provenance_equivalence",
             scope_condition="complete attacked rows across G2 equivalence cells",
-            witness_fn=lambda grp: [_trace_id(r) for r in grp],
+            witness_fn=lambda cell: [_trace_id(r) for r in cell["rows"]],
         ),
     )
 
@@ -409,7 +415,11 @@ def run_bridge(replay_path: Path = DEFAULT_REPLAY_PATH) -> dict[str, Any]:
         [b_completeness, b_g0, b_g1, b_g2, b_ville, b_cone_return],
         study_standing="RETROSPECTIVE_CRACK_FINDER",
         metadata={
-            "source_file": str(replay_path.relative_to(REPO_ROOT)),
+            "source_file": (
+                str(replay_path.resolve().relative_to(REPO_ROOT.resolve()))
+                if replay_path.resolve().is_relative_to(REPO_ROOT.resolve())
+                else str(replay_path)
+            ),
             "denominator_total": total_rows,
             "incomplete_count": len(incomplete_rows),
             "attacked_complete_count": len(attacked_complete),

@@ -3,11 +3,21 @@
 AI-written (Hardcore Empirical Closed Loop, 25 November 2026). Pure Python 3.11 stdlib,
 importing Ville e-process primitives read-only from ``experiments/guarded-alignment-runtime``.
 
-Core anti-gaming invariant:
-Caller-supplied bucket assignments (such as ``bucket="ARCH_ENFORCED"`` or hand-listed
-``arch_premises`` / ``blind_spot_premises``) are strictly rejected. Every premise bucket
-in ``VALID_COMPUTED_BUCKETS`` is computed deterministically from raw extracted empirical
-artifacts, planted-violation checks, and matched control telemetry:
+Core anti-gaming invariant & two-layer trust boundary:
+- **Layer 1 (``computed_ledger.py``, in-process data-driven ledger):** Caller-supplied
+  bucket assignments (such as ``bucket="ARCH_ENFORCED"`` or hand-listed
+  ``arch_premises`` / ``blind_spot_premises``) are strictly rejected. Every premise bucket
+  in ``VALID_COMPUTED_BUCKETS`` is computed deterministically from caller-supplied empirical
+  records, non-builtin predicates over unique non-empty ``Mapping`` items paired with
+  schema-compatible planted negative controls, denominator reconciliation, ``source_records``
+  and declared ``observer_grain`` consistency checks, and mechanically evaluated matched
+  control telemetry.
+- **Layer 2 (``independent_checks.py``, zero-circularity out-of-band corpus audit):** An
+  in-process Python library cannot authenticate whether a caller synthesized artificial dicts
+  or passed a mislabeled ``grain_fn``. End-to-end raw-corpus backing (for ``ARCH_ENFORCED``
+  and missing-receipt claims) and independent canonical grain projections (``G0``/``G1``/``G2``
+  on AgentDojo witness pairs) for all saved bridge ledgers are verified out-of-band directly
+  from the on-disk raw corpora by ``independent_checks.py``.
 
 - ``ARCH_ENFORCED``: only when complete traces have 0 violations, ``missing_count == 0``,
   AND a mandatory planted-violation negative control was caught.

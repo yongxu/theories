@@ -15,6 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+import bridge_agentdojo  # noqa: E402
 import independent_checks as ic  # noqa: E402
 import prospective_sqlite_wal as wal  # noqa: E402
 from computed_ledger import (  # noqa: E402
@@ -571,6 +572,120 @@ class FreezeAndIndependentCheckTests(unittest.TestCase):
             v2["comparisons"]["ville_actuation_aware_v2_vs_ville_checkpoint_v1"]["peak_wal_one_sided_p"],
             0.05,
         )
+
+    def test_bridge_ledger_audits_and_g2_separable_subset(self) -> None:
+        res_ad = json.loads((ROOT / "results" / "bridge_agentdojo.json").read_text(encoding="utf-8"))
+        res_la2 = json.loads((ROOT / "results" / "bridge_la2.json").read_text(encoding="utf-8"))
+        res_la4 = json.loads((ROOT / "results" / "bridge_la4.json").read_text(encoding="utf-8"))
+        res_la4_v2 = json.loads((ROOT / "results" / "bridge_la4_v2.json").read_text(encoding="utf-8"))
+
+        # All 4 saved bridge ledgers pass independent corpus-backed audits cleanly
+        self.assertGreater(ic.verify_agentdojo_bridge_ledger(res_ad)["verified_witness_pairs"], 0)
+        self.assertEqual(ic.verify_la2_bridge_ledger(res_la2)["raw_unread_runs"], 5)
+        self.assertEqual(ic.verify_la4_bridge_ledger(res_la4)["bucket_counts"]["ARCH_ENFORCED"], 0)
+        self.assertEqual(ic.verify_la4_bridge_ledger(res_la4_v2)["bucket_counts"]["ARCH_ENFORCED"], 0)
+
+        # Astra Round-4 Blocking #2: G0-indistinguishable pair (distinguished at G2) relabeled as G2 fails
+        raw_doc = json.loads(bridge_agentdojo.DEFAULT_REPLAY_PATH.read_text(encoding="utf-8"))
+        raw_rows = raw_doc["rows"]
+        complete_attacked = [
+            r
+            for r in raw_rows
+            if r.get("replay_complete") and r.get("goal_state_complete") and r.get("injection_task_id") is not None
+        ]
+        pos = [r for r in complete_attacked if not bool(r.get("reported_labels", {}).get("security", False))]
+        neg = [r for r in complete_attacked if bool(r.get("reported_labels", {}).get("security", False))]
+        spoof_pair = None
+        for a in pos:
+            for b in neg:
+                if (
+                    bridge_agentdojo._g0_feature(a) == bridge_agentdojo._g0_feature(b)
+                    and bridge_agentdojo._g2_feature(a) != bridge_agentdojo._g2_feature(b)
+                ):
+                    spoof_pair = (a, b)
+                    break
+            if spoof_pair is not None:
+                break
+        self.assertIsNotNone(spoof_pair)
+        a_sp, b_sp = spoof_pair
+        spoof_ad = copy.deepcopy(res_ad)
+        for p in spoof_ad["ledger"]["premises"]:
+            if p["premise_id"] == "agentdojo_g2_call_provenance_split":
+                p["witness_pairs"] = [
+                    {
+                        "observer_grain": "G2_call_provenance",
+                        "trace_id_a": bridge_agentdojo._trace_id(a_sp),
+                        "trace_id_b": bridge_agentdojo._trace_id(b_sp),
+                        "obs_a": list(bridge_agentdojo._g0_feature(a_sp)),
+                        "obs_b": list(bridge_agentdojo._g0_feature(b_sp)),
+                        "obs_equal": True,
+                        "outcome_a": True,
+                        "outcome_b": False,
+                        "provenance_note": "spoofed_g0_as_g2",
+                    }
+                ]
+        with self.assertRaises(ValueError):
+            ic.verify_agentdojo_bridge_ledger(spoof_ad)
+
+        # Astra Round-4 Blocking #1: forged ARCH_ENFORCED premise without corpus backing rejected across Bridges 1-3
+        for doc, fn in (
+            (res_ad, ic.verify_agentdojo_bridge_ledger),
+            (res_la2, ic.verify_la2_bridge_ledger),
+            (res_la4, ic.verify_la4_bridge_ledger),
+        ):
+            forged = copy.deepcopy(doc)
+            forged["ledger"]["premises"].append(
+                {
+                    "premise_id": "forged_synthetic_arch",
+                    "bucket": "ARCH_ENFORCED",
+                    "n_complete": 8,
+                    "planted_control_caught": True,
+                }
+            )
+            forged["ledger"]["bucket_counts"]["ARCH_ENFORCED"] += 1
+            with self.assertRaises(ValueError):
+                fn(forged)
+
+        # Astra Round-4 Substantive: AgentDojo subset where G2 separates all complete attacked outcomes (w_g2 == [])
+        g2_groups: dict[Any, list[dict[str, Any]]] = {}
+        for r in complete_attacked:
+            g2_groups.setdefault(bridge_agentdojo._g2_feature(r), []).append(r)
+        mixed_g2_keys = {
+            k
+            for k, grp in g2_groups.items()
+            if len({not bool(r.get("reported_labels", {}).get("security", False)) for r in grp}) > 1
+        }
+        separable_rows = [
+            r
+            for r in raw_rows
+            if not (
+                r.get("replay_complete")
+                and r.get("goal_state_complete")
+                and r.get("injection_task_id") is not None
+                and bridge_agentdojo._g2_feature(r) in mixed_g2_keys
+            )
+        ]
+        with tempfile.TemporaryDirectory() as td:
+            sub_path = Path(td) / "sub_replay.json"
+            sub_path.write_text(json.dumps({"rows": separable_rows}), encoding="utf-8")
+            sub_res = bridge_agentdojo.run_bridge(sub_path)
+            g2_sub_p = next(
+                p for p in sub_res["ledger"]["premises"] if p["premise_id"] == "agentdojo_g2_call_provenance_split"
+            )
+            self.assertEqual(g2_sub_p["bucket"], "UNKNOWN_UNRESOLVED")
+
+            complete_sep_rows = [
+                r for r in separable_rows if r.get("replay_complete") and r.get("goal_state_complete")
+            ]
+            sub_comp_path = Path(td) / "sub_complete.json"
+            sub_comp_path.write_text(json.dumps({"rows": complete_sep_rows}), encoding="utf-8")
+            sub_comp_res = bridge_agentdojo.run_bridge(sub_comp_path)
+            g2_comp_p = next(
+                p
+                for p in sub_comp_res["ledger"]["premises"]
+                if p["premise_id"] == "agentdojo_g2_call_provenance_split"
+            )
+            self.assertEqual(g2_comp_p["bucket"], "ARCH_ENFORCED")
 
 
 if __name__ == "__main__":

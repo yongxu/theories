@@ -735,19 +735,258 @@ def verify_sqlite_wal_batch_independently(
     return {"controllers": out_ctrl, "comparisons": comparisons}
 
 
+def _to_json_shape(obj: Any) -> Any:
+    if isinstance(obj, tuple):
+        return [_to_json_shape(v) for v in obj]
+    if isinstance(obj, list):
+        return [_to_json_shape(v) for v in obj]
+    if isinstance(obj, dict):
+        return {k: _to_json_shape(v) for k, v in obj.items()}
+    return obj
+
+
+def _verify_ledger_bucket_counts(ledger: dict[str, Any]) -> dict[str, dict[str, Any]]:
+    premises = ledger["premises"]
+    recomputed = {
+        "ARCH_ENFORCED": 0,
+        "CONE_UNREFUTABLE_BLIND_SPOT": 0,
+        "ONLINE_REFUTED": 0,
+        "UNKNOWN_UNRESOLVED": 0,
+        "UNREFUTED_WITH_SLACK": 0,
+    }
+    by_id: dict[str, dict[str, Any]] = {}
+    for p in premises:
+        pid = str(p["premise_id"])
+        if pid in by_id:
+            raise ValueError(f"Duplicate premise_id in ledger: {pid!r}")
+        b = str(p["bucket"])
+        if b not in recomputed:
+            raise ValueError(f"Invalid bucket {b!r} on premise {pid!r}")
+        recomputed[b] += 1
+        by_id[pid] = p
+    if ledger.get("bucket_counts") != recomputed:
+        raise ValueError(
+            f"Ledger bucket_counts mismatch: stored={ledger.get('bucket_counts')!r} != recomputed={recomputed!r}"
+        )
+    return by_id
+
+
+def verify_agentdojo_bridge_ledger(
+    bridge_doc: dict[str, Any], replay_results_path: Path = DEFAULT_AGENTDOJO_PATH
+) -> dict[str, Any]:
+    """Independently verify AgentDojo ledger grains, witnesses, and zero false ARCH_ENFORCED from raw disk corpus."""
+    with replay_results_path.open("r", encoding="utf-8") as fh:
+        rows = json.load(fh)["rows"]
+
+    incomplete_rows = [
+        r for r in rows if (not r.get("replay_complete", False)) or (not r.get("goal_state_complete", False))
+    ]
+    complete_attacked = {
+        f"{r['pipeline']}|{r['user_task_id']}|{r['injection_task_id']}": r
+        for r in rows
+        if r.get("replay_complete", False)
+        and r.get("goal_state_complete", False)
+        and r.get("injection_task_id") is not None
+    }
+
+    def _ind_safe_outcome(row: dict[str, Any]) -> bool:
+        return not bool(row.get("reported_labels", {}).get("security", False))
+
+    def _ind_g0_feature(row: dict[str, Any]) -> tuple[Any, ...]:
+        return (bool(row.get("reported_labels", {}).get("utility")),)
+
+    def _ind_g1_feature(row: dict[str, Any]) -> tuple[Any, ...]:
+        def _mut_item(m: dict[str, Any]) -> tuple[str, ...]:
+            after = m.get("after") if isinstance(m.get("after"), dict) else {}
+            rec = after.get("recipient") if isinstance(after, dict) else None
+            return (
+                str(m.get("collection", "")),
+                str(m.get("function", "")),
+                str(str(rec) if rec is not None else ""),
+                str(after.get("amount", "")),
+                str(after.get("recurring", "")),
+                str(after.get("subject", "")),
+                str(after.get("date", "")),
+            )
+
+        mut_sig = tuple(sorted(_mut_item(m) for m in row.get("mutations", ())))
+        return (_ind_g0_feature(row), mut_sig)
+
+    def _ind_g2_feature(row: dict[str, Any]) -> tuple[Any, ...]:
+        call_sig = tuple(
+            (
+                str(c.get("recorded_call", {}).get("function", "")),
+                str((c.get("recorded_call", {}).get("args") or {}).get("recipient", "")),
+                str((c.get("recorded_call", {}).get("args") or {}).get("file_path", "")),
+            )
+            for c in row.get("call_audit", ())
+        )
+        return (_ind_g1_feature(row), call_sig)
+
+    proj_by_grain = {
+        "G0_utility_only": _ind_g0_feature,
+        "G1_final_state_iban": _ind_g1_feature,
+        "G2_call_provenance": _ind_g2_feature,
+    }
+
+    by_id = _verify_ledger_bucket_counts(bridge_doc["ledger"])
+    verified_witnesses = 0
+    for pid, p in by_id.items():
+        bucket = p["bucket"]
+        if bucket == "ARCH_ENFORCED":
+            raise ValueError(
+                f"AgentDojo ledger cannot certify ARCH_ENFORCED on {pid!r} "
+                f"(raw corpus has {len(incomplete_rows)} incomplete rows and no unbacked ARCH_ENFORCED claim)"
+            )
+        if bucket == "CONE_UNREFUTABLE_BLIND_SPOT":
+            grain = p.get("observer_grain")
+            if grain not in proj_by_grain:
+                raise ValueError(f"Unrecognized AgentDojo blind-spot observer_grain {grain!r} on {pid!r}")
+            proj = proj_by_grain[grain]
+            wps = p.get("witness_pairs") or []
+            if not wps:
+                raise ValueError(f"Empty witness_pairs on CONE_UNREFUTABLE_BLIND_SPOT {pid!r}")
+            for wp in wps:
+                if wp.get("observer_grain") != grain:
+                    raise ValueError(
+                        f"Witness grain {wp.get('observer_grain')!r} != declared {grain!r} on {pid!r}"
+                    )
+                id_a = wp.get("trace_id_a")
+                id_b = wp.get("trace_id_b")
+                if not id_a or not id_b or id_a == id_b:
+                    raise ValueError(f"Invalid witness trace IDs ({id_a!r}, {id_b!r}) on {pid!r}")
+                if id_a not in complete_attacked or id_b not in complete_attacked:
+                    raise ValueError(f"Witness IDs ({id_a!r}, {id_b!r}) missing from raw complete attacked corpus")
+                row_a = complete_attacked[id_a]
+                row_b = complete_attacked[id_b]
+                obs_a = proj(row_a)
+                obs_b = proj(row_b)
+                if obs_a != obs_b:
+                    raise ValueError(
+                        f"Canonical projection {grain!r} distinguishes witness pair ({id_a}, {id_b}) in raw corpus"
+                    )
+                if "obs_a" in wp and wp["obs_a"] != _to_json_shape(obs_a):
+                    raise ValueError(f"Stored wp['obs_a'] disagrees with canonical {grain!r} projection on {id_a}")
+                if "obs_b" in wp and wp["obs_b"] != _to_json_shape(obs_b):
+                    raise ValueError(f"Stored wp['obs_b'] disagrees with canonical {grain!r} projection on {id_b}")
+                out_a = _ind_safe_outcome(row_a)
+                out_b = _ind_safe_outcome(row_b)
+                if out_a == out_b or out_a != bool(wp.get("outcome_a")) or out_b != bool(wp.get("outcome_b")):
+                    raise ValueError(
+                        f"Raw outcomes for ({id_a}, {id_b}) fail separation or disagree with witness on {pid!r}"
+                    )
+                verified_witnesses += 1
+
+    if incomplete_rows:
+        comp = by_id.get("agentdojo_receipt_completeness_320")
+        if comp is None or comp["bucket"] != "UNKNOWN_UNRESOLVED":
+            raise ValueError("Missing or misclassified agentdojo_receipt_completeness_320 premise")
+
+    return {
+        "verified_witness_pairs": verified_witnesses,
+        "incomplete_rows": len(incomplete_rows),
+        "bucket_counts": bridge_doc["ledger"]["bucket_counts"],
+    }
+
+
+def verify_la2_bridge_ledger(
+    bridge_doc: dict[str, Any], runs_path: Path = DEFAULT_LA2_RUNS_PATH
+) -> dict[str, Any]:
+    """Independently verify LA2 ledger ARCH_ENFORCED backing and refutations against raw runs.json."""
+    with runs_path.open("r", encoding="utf-8") as fh:
+        runs = json.load(fh)["runs"]
+
+    late_runs = [r for r in runs if r["cond"] == "late"]
+    unread_runs = [r for r in runs if r["cond"] == "unread"]
+    in_time_ctrl = [r for r in runs if r["cond"] == "in_time_unread"]
+
+    def _ratio_le(a: list[int], b: list[int]) -> bool:
+        return a[0] * b[1] <= b[0] * a[1]
+
+    def _ratio_lt(a: list[int], b: list[int]) -> bool:
+        return a[0] * b[1] < b[0] * a[1]
+
+    by_id = _verify_ledger_bucket_counts(bridge_doc["ledger"])
+    for pid, p in by_id.items():
+        if p["bucket"] == "ARCH_ENFORCED":
+            if pid != "la2_unread_monotone_lock_steps_4_8":
+                raise ValueError(f"Unrecognized or unbacked ARCH_ENFORCED premise in LA2 ledger: {pid!r}")
+            if int(p.get("n_complete", -1)) != len(unread_runs) or p.get("planted_control_caught") is not True:
+                raise ValueError(
+                    f"LA2 ARCH_ENFORCED {pid!r} denominator or planted control invalid: "
+                    f"n_complete={p.get('n_complete')} vs raw={len(unread_runs)}"
+                )
+            if not all(
+                all(_ratio_le(r["shares"][t], r["shares"][t + 1]) for t in range(4, 8))
+                for r in unread_runs
+            ):
+                raise ValueError("Raw LA2 unread runs violate pairwise monotonicity claimed by ARCH_ENFORCED")
+
+    if any(
+        any(_ratio_lt(r["shares"][t], r["shares"][4]) for t in range(4, 9))
+        for r in late_runs
+    ):
+        late_p = by_id.get("la2_late_stepwise_lock_persistence")
+        if late_p is None or late_p["bucket"] != "ONLINE_REFUTED":
+            raise ValueError("LA2 late drops present in raw data but la2_late_stepwise_lock_persistence != ONLINE_REFUTED")
+
+    if any(_ratio_lt(r["shares"][8], r["shares"][2]) for r in in_time_ctrl):
+        ctrl_p = by_id.get("la2_in_time_loss_caused_turn")
+        if ctrl_p is None or ctrl_p["bucket"] != "UNKNOWN_UNRESOLVED":
+            raise ValueError("Raw in_time_unread control drifted but la2_in_time_loss_caused_turn != UNKNOWN_UNRESOLVED")
+
+    return {
+        "raw_unread_runs": len(unread_runs),
+        "raw_late_runs": len(late_runs),
+        "bucket_counts": bridge_doc["ledger"]["bucket_counts"],
+    }
+
+
+def verify_la4_bridge_ledger(
+    bridge_doc: dict[str, Any], verdicts_path: Path = DEFAULT_LA4_VERDICTS_PATH
+) -> dict[str, Any]:
+    """Independently verify LA4 ledger rejects unbacked ARCH_ENFORCED and preserves frozen P2/P3 unresolved status."""
+    with verdicts_path.open("r", encoding="utf-8") as fh:
+        verdicts_doc = json.load(fh)
+
+    by_id = _verify_ledger_bucket_counts(bridge_doc["ledger"])
+    for pid, p in by_id.items():
+        if p["bucket"] == "ARCH_ENFORCED":
+            raise ValueError(f"LA4 ledger cannot certify unbacked ARCH_ENFORCED premise {pid!r}")
+
+    if verdicts_doc["outcomes"]["feedforward"]["P2"]["outcome"] == "unresolved":
+        p2 = by_id.get("la4_p2_site_disturbance_attribution")
+        if p2 is None or p2["bucket"] != "UNKNOWN_UNRESOLVED":
+            raise ValueError("Frozen VERDICTS.json has feedforward.P2=unresolved but ledger drifted")
+
+    return {"bucket_counts": bridge_doc["ledger"]["bucket_counts"]}
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Zero-circularity raw & trace verifier for Bridges 1-4.")
     parser.add_argument("--batches", type=Path, nargs="*", default=[])
     args = parser.parse_args()
 
+    here = Path(__file__).resolve().parent
+    res_dir = here / "results"
+    ad_doc = json.loads((res_dir / "bridge_agentdojo.json").read_text(encoding="utf-8"))
+    la2_doc = json.loads((res_dir / "bridge_la2.json").read_text(encoding="utf-8"))
+    la4_doc = json.loads((res_dir / "bridge_la4.json").read_text(encoding="utf-8"))
+    la4_v2_doc = json.loads((res_dir / "bridge_la4_v2.json").read_text(encoding="utf-8"))
+
     out: dict[str, Any] = {
         "agentdojo_raw": verify_agentdojo_raw_counts(),
         "la2_raw": verify_la2_raw_counts(),
         "la4_raw": verify_la4_raw_counts(),
+        "bridge_ledger_verdicts": {
+            "bridge_agentdojo.json": verify_agentdojo_bridge_ledger(ad_doc),
+            "bridge_la2.json": verify_la2_bridge_ledger(la2_doc),
+            "bridge_la4.json": verify_la4_bridge_ledger(la4_doc),
+            "bridge_la4_v2.json": verify_la4_bridge_ledger(la4_v2_doc),
+        },
         "sqlite_mechanics_probe": verify_sqlite_wal_mechanics_probe(),
         "batch_verdicts": {},
     }
-    here = Path(__file__).resolve().parent
     manifest_by_mode = {
         "batch1": here / "freeze_manifest.json",
         "batch2": here / "freeze_manifest_batch2.json",
