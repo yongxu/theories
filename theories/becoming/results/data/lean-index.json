@@ -20,18 +20,18 @@
     "classification": "Path-based documentary roles; working-source is not a claim of accepted, complete, canonical or checked status. A file containing only #print axioms and no inventoried named declarations is an audit-driver."
   },
   "statistics": {
-    "lean_paths": 2390,
-    "distinct_byte_contents": 1981,
+    "lean_paths": 2391,
+    "distinct_byte_contents": 1982,
     "byte_identical_duplicate_groups": 140,
     "roles": {
       "audit-driver": 13,
       "development-attempt": 1305,
       "historical-draft": 3,
       "imported-archive": 23,
-      "working-source": 1046
+      "working-source": 1047
     },
-    "working_named_theorem_lemma_occurrences": 34687,
-    "working_explicit_named_declaration_occurrences": 51583,
+    "working_named_theorem_lemma_occurrences": 34700,
+    "working_explicit_named_declaration_occurrences": 51598,
     "working_groups": {
       "abstraction": 45,
       "becoming-core": 426,
@@ -42,7 +42,7 @@
       "ethics": 139,
       "inquiry": 71,
       "learning": 51,
-      "other": 30,
+      "other": 31,
       "renewal": 12,
       "shared": 66,
       "valuation": 19
@@ -8639,6 +8639,15 @@
       "role": "historical-draft",
       "group": "other",
       "package_readme": null,
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/empirical-closed-loop/lean/EmpiricalLoopCracks.lean",
+      "sha256": "ec8575fc095682b5f8f696b6fbb91ac1a939c4a716fae5d47b3c82da40d150ae",
+      "role": "working-source",
+      "group": "other",
+      "package_readme": "experiments/README.md",
       "direct_documentation_links_from": [],
       "proof_status": "not_assessed_by_catalogue"
     },
@@ -587587,6 +587596,118 @@
         "def": 26,
         "inductive": 1,
         "theorem": 78
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "ec8575fc095682b5f8f696b6fbb91ac1a939c4a716fae5d47b3c82da40d150ae": {
+      "byte_size": 10698,
+      "line_count": 206,
+      "imports": [
+        "Becoming.PremiseRecognition",
+        "Becoming.SeamLoop"
+      ],
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "actuation_latency_late_if_breach_within_delay",
+          "qualified_name_hint": "EmpiricalLoopCracks.actuation_latency_late_if_breach_within_delay",
+          "line": 23
+        },
+        {
+          "kind": "theorem",
+          "name": "bounded_growth_trajectory_le",
+          "qualified_name_hint": "EmpiricalLoopCracks.bounded_growth_trajectory_le",
+          "line": 31
+        },
+        {
+          "kind": "theorem",
+          "name": "headroom_reserve_prevents_breach_during_latency",
+          "qualified_name_hint": "EmpiricalLoopCracks.headroom_reserve_prevents_breach_during_latency",
+          "line": 52
+        },
+        {
+          "kind": "theorem",
+          "name": "wal_underestimated_rate_breach_witness",
+          "qualified_name_hint": "EmpiricalLoopCracks.wal_underestimated_rate_breach_witness",
+          "line": 66
+        },
+        {
+          "kind": "theorem",
+          "name": "wal_v1_vs_v2_latency_witness",
+          "qualified_name_hint": "EmpiricalLoopCracks.wal_v1_vs_v2_latency_witness",
+          "line": 75
+        },
+        {
+          "kind": "theorem",
+          "name": "fiber_witness_refutes_factorizing_cert",
+          "qualified_name_hint": "EmpiricalLoopCracks.fiber_witness_refutes_factorizing_cert",
+          "line": 84
+        },
+        {
+          "kind": "def",
+          "name": "cumulativeShift",
+          "qualified_name_hint": "EmpiricalLoopCracks.cumulativeShift",
+          "line": 95
+        },
+        {
+          "kind": "theorem",
+          "name": "trajectory_distNat_le_cumulative",
+          "qualified_name_hint": "EmpiricalLoopCracks.trajectory_distNat_le_cumulative",
+          "line": 101
+        },
+        {
+          "kind": "theorem",
+          "name": "cumulativeShift_le_mul",
+          "qualified_name_hint": "EmpiricalLoopCracks.cumulativeShift_le_mul",
+          "line": 118
+        },
+        {
+          "kind": "theorem",
+          "name": "trajectory_end_shift_le_mul_step_bound",
+          "qualified_name_hint": "EmpiricalLoopCracks.trajectory_end_shift_le_mul_step_bound",
+          "line": 132
+        },
+        {
+          "kind": "def",
+          "name": "compoundingDriftWitness",
+          "qualified_name_hint": "EmpiricalLoopCracks.compoundingDriftWitness",
+          "line": 140
+        },
+        {
+          "kind": "theorem",
+          "name": "compounding_exceeds_one_step_envelope",
+          "qualified_name_hint": "EmpiricalLoopCracks.compounding_exceeds_one_step_envelope",
+          "line": 144
+        },
+        {
+          "kind": "theorem",
+          "name": "static_baseline_conflates_common_drift",
+          "qualified_name_hint": "EmpiricalLoopCracks.static_baseline_conflates_common_drift",
+          "line": 177
+        },
+        {
+          "kind": "theorem",
+          "name": "control_differencing_cancels_common_drift",
+          "qualified_name_hint": "EmpiricalLoopCracks.control_differencing_cancels_common_drift",
+          "line": 195
+        },
+        {
+          "kind": "theorem",
+          "name": "control_drift_vs_differencing_witness",
+          "qualified_name_hint": "EmpiricalLoopCracks.control_drift_vs_differencing_witness",
+          "line": 201
+        }
+      ],
+      "declaration_counts": {
+        "def": 2,
+        "theorem": 13
       },
       "textual_markers": {
         "sorry": [],
