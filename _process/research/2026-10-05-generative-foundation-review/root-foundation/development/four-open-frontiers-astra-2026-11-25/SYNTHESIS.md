@@ -1,0 +1,69 @@
+# 四大开放前沿（Astra Ultra）与核心/失败墙/门户深化（Astra High）综合研判
+
+*AI-written synthesis (Antigravity, 25 November 2026) over two read-only Codex Astra runs on `main` (`b1b1f2ba0`) and sibling `core-gaps-integration` (`142e60b8f`, read-only). Zero shared-main files edited; zero external pushes or paid runs (`AGENTS.md` Rules 5–7).*
+
+## 来源与核查范围
+
+- **Track 1（四大开放前沿）**：`cx -m astra -e ultra --fresh --sandboxed`，会话 `01a2134a-153b-7210-ae0f-a742dcd2c481`（741s，1883.0k tokens），原文归档于 [ASTRA-ULTRA-FOUR-FRONTIERS.md](ASTRA-ULTRA-FOUR-FRONTIERS.md)。
+- **Track 2（`SeamLoop` 与 5 核心模块、`B4/B5`、门户与看板处置）**：`cx -m astra -e high --fresh --sandboxed`，会话 `01a2134a-2c1a-70c2-b5fb-988dc3d71a1d`（551s，3026.9k tokens），原文归档于 [ASTRA-DEEP-DIVE-CORE-WALLS.md](ASTRA-DEEP-DIVE-CORE-WALLS.md)。
+- **独立核查**：Antigravity 已逐一核对两份报告引用的核心与外围 Lean 模块、定理符号（含 `core-gaps-integration` 上的 `watch_quiet_iff_fits`、`watch_earliest`、`remedy_not_identified`、`capture_locks_registration`、`WholeArchitectureViableProp`）、`HandoffOptionEntry` 第 301–323 行空闲参数 `_eqZ_iff`、`b5_controls.py` 臂名（`M9_anchor_aliased_1.0` vs 门户误写 `M9+anchor_aliased`）、`empirical-closed-loop` SQLite Batch 2 数据（`156,592 == 156,592` on seed `2037`，`45,320` vs `32,000`）及 Row DJ 全套 9 份旧 `scratch` 路径，全部存在且一致。
+- **说明**：Astra Ultra 报告中提到的三项小规模内存试算（匿名 OS pipes 480 次别名判定 / 608 次菜单决策 / 325 次调度；5 状态队列 190 路径枚举；4 模板 34,560 掩码枚举）属于 Astra Ultra 自身的探索性计算，尚未作为独立冻结实验落盘到仓库中。
+
+---
+
+## 第一部分：四大开放前沿（Astra Ultra 结论与路线图）
+
+### 1. 总体优先级与推荐第一切入点
+
+Astra Ultra 将四大问题的推进顺序排为 **`P2 → P1 → P3 → P4`**，建议**最先攻克 P2（共享物理 `Site` 与联合能力 `cap` 的内生发现并接入交接门）**：
+- P2 既有明确的 Lean 落脚点（`OpenEndedComposition.SwitchoverHandoffGate` + `lagAgent`/`lagContract`），又有不依赖先验图谱的真实系统物理证伪手段（匿名 OS 管道 / 租约破损测试），同时还能为 P1 提供“不同发现对应不同可用补救策略”的真实实例。
+
+### 2. 四大问题拆解摘要
+
+| 问题 | 已有基线（`main` + `core-gaps-integration`） | 仍开放的硬核障碍与真墙 | 候选 Lean 方案（分层与关键定理） | 反作弊门 (`F1–F4`) 与本地证伪实验 |
+|---|---|---|---|---|
+| **P1 内生发现机制** | `EndogenousEmergence` 给出存在性例与 `silent_cliff_universal_lockstep`；`SeamLoop` 串接六单位储备切换；`core-gaps-integration` Track 4 补上 `watch_quiet_iff_fits`、`watch_earliest`、`remedy_not_identified`、`capture_locks_registration`，且暴露 8 槽基准缺了真值反馈会在完好运行上 `40/40` 误报。 | 缺一条把“初见矛盾历史 `h` → 至多 `k` 次探询 → 可执行补救成本 `b_r(q)`”精确耦合的**最小初始余量充要定理**；同时静默正扣费循环（`silent positive-debit cycle`）与门控抑制属于真不可能性墙。 | **Tier A（`0` 公理）**：基于有限物理转移 `q -[a,o,c]-> q'` 追踪每个可能状态的最大已扣费 `d_h(q)`，定义动态规划 `V_0(d)` 与 `V_{k+1}(d)`，证 `V_k(d_h) ≤ H` 当且仅当存在策略在全兼容运行中守住底线（需同时对全静默前缀取上确界）。**Tier B** 留给含噪回执；**Tier D / Rule 2** 管族覆盖性与底线选定。 | **F1–F4**：状态重命名不变；必须存在两个互斥补救且排除无条件刹车；对比 `2 vs 4`（联合耦合 vs 最坏加总）而非朴素搜索；计入静默前缀与延迟执行。**本地证伪**：双队列变相位 + 隐藏通道重映射，固定完好自动机后在留出突发负载上对照，若预测成功运行跌破底线或存在更低余量策略即证伪。 |
+| **P2 边演进边组合的接口证书（`Site`/`cap` 自动发现）** | `OpenComposition`、`PolyComposition`、`OpenEndedComposition` 证明了给定纪元与站点下的接口/门控制；`no_local_gate_soloComplete_and_concurrentSafe` 排除仅看本地抽用的局部守门；`HandoffOptionEntry` 与 `DoubleKernel` 完成互补准入与受保护语法。 | **能力读数 `cap` ≠ 消耗上限**。现有定理把 `Site`、能力读数与转换见证当外部输入；缺的是**从两个池可执行的普通队列操作中内生重构共享物理站点划分 `φ`、联合能力集合与可花销票据余量**，并接进 `SwitchoverHandoffGate`。 | **Tier A（`0` 公理）**：1）稳定租约区间内单脉冲探测 `Δ_q(p)=1 ↔ φ(p)=φ(q)` 恢复被触及的物理站点等价类，并对旧站点保留代表元；2）将能力 `cap` 定义为批量上限 `H₀` 内可分配至各等价类余票的任务多重集，证“分配 ↔ 可执行调度”双射；3）以联合工时 `d_s ≤ b_s`（扣减探测与切换成本后）喂入 `lagAgent`/`lagContract` 版 `SwitchoverHandoffGate`。**破损租约**则成反例。 | **F1–F4**：从控制器接口彻底删除站点 ID、别名表与外置纪元号；双池必须同时改配方并出现新别名、新独立句柄与新组合能力；测租约失效（探测后重连线）；统计净通过/拒绝/完成批次。**本地证伪**：双进化策略池 + 匿名 OS 管道 / 锁租约对照，在留出任务多重集上同时测**误放行**与**错失可行联合能力**。 |
+| **P3 连续与随机学习器桥接** | `AlignmentReals`、`QuantitativeTransfer`、`MovingFeatureCone` 已建立外围；`core-gaps-integration` Track 3 Part 6 给出冻结核的墓地状态与符号缺陷管界（`30/30` 冻结单元全期界 `< 0.45`，但在线更新学习器在 `t=32` 实测 TV `0.62038` 突破冻结界 `0.24643`）。 | 缺失**从学习器自身历史自适应更新轨迹到可用路径 TV 界**的桥接：一旦按结果选模态会改变分布，把实测轨迹直接喂回冻结界会失效；且若粗粒化模型本身误差过大（Astra Ultra 5 状态探索试算中冻结符号界已达 `0.6435`），再紧的优化器界也过不了 `< 0.5` 实用门槛。 | **Tier B（Mathlib）**：以同一停时 `τ` 对齐在线策略 `p_t = σ(z(θ_t, h_t))` 与自带**镜像优化器副本**的参考系统，利用似然比消去物理环境与优化器噪声核，得 `KL` 精确分解与 `TV(P_0^{n,τ}, P_live^{n,τ}) ≤ (1/4) √(∑ E_0[1_{t<τ}(z(θ_t,h_t)-z(θ_0,h_t))^2])`（期望完全取在参考测度下！），再叠加 Track 3 冻结粗粒化管界。非凸收敛（`L`-平滑驻点界）与多主体折扣博弈（偏离路径界传递）作为独立目标并明确其反例（`cos x` 局部极大值、不可见公开偏离）。 | **F1–F4**：不同动作必须真引起不同参数更新，禁止离线/无因果泄漏；在实时评测前仅靠冻结轨迹与代码利普希茨常数预算出余裕；保留跨底线吸收事件；要求真实策略漂移下联合界仍非平凡（如 `< 0.5`）。**本地证伪**：独立冻结队列 + 区间外推（outward-rounded）有理/浮点计算，对照冻结/适度更新/大步长学习器。 |
+| **P4 单向依赖者关切的内生形成（08 §12 第 12 项）** | `EndogenousOrder` 与 `EndogenousEmergence` 已证明**会回流自身**的支持上的自关切形成；`CausalConeDownstream.universal_causal_cone_invariance` 严格证明上游无法仅凭自身观测区分不同单向延伸；`not_entails` 在多处确立伦理防火墙。 | 必须清晰划界：**真正的伦理“应当”（`Unrestricted` / 为何算入每个依赖者）绝不能也绝不该从动力学推导出来（Tier D）**；但“在无反馈、无声誉、无未来角色互换下，学习器如何靠共享表征/上下文结构化正则迁移出对单向依赖者的代价承担偏好”是可形式化的动力学问题。 | **Tier A（`0` 公理）**：`m ≥ 2` 链式上下文模板，仅模板 1 产生私域回报对比 `N`，邻接模板共现权 `w_i`、特征维护成本 `h_i > 0`，末端情景下游结果**永不回流**学习器。令掩码 `b ∈ {0,1}^m` 极小化结构化能量 `E(b)`，证其极小解必为前缀，并给出末端特征获取充要阈值：`N > ∑h_i` 且 `∀k<m, w_k > ∑_{i>k} h_i`；当 `0 < c < G` 时触发付费保护动作跨越。同时给出决定性反模型：**保持全部上游历史不变而反转下游依赖者的真实受损响应，学习器仍以同样代价作出“有害保护”**（证明行为偏好可内生习得，但伦理正确性依然不蕴含）。 | **F1–F4**：初始权重为 0，零接收方反馈/声誉/师长标签；介入反转预测信号检验是否盲目习惯；`N,w,h` 独立于末端选择测量；分开报告“习得排序 / 付费行动 / 真实保全”三项，并必测反转疗效孪生世界。**本地证伪**：冻结上游学得规划器后变价测末端菜单，若交叉阈值错位或真实效应与预测相反即击穿对应关系。 |
+
+---
+
+## 第二部分：`SeamLoop` 与 5 个新晋 `L2` 核心、`B4/B5` 失败墙、门户与看板处置（Astra High 结论）
+
+### 1. `SeamLoop` 与 5 个新晋 `L2` 核心模块：精确结构与下一步
+
+1. **已核查的架构事实与精确边界**：
+   - 5 个核心模块的定理数与 `MasterSpine` / `SeamLoop` 导入方向严格无环（`MasterSpine` 通过 `CausalConeDownstream → EndogenousEmergence` 引入，而 `SeamLoop.seamLoop_metaethical_firewall` 调用 `MasterSpine.masterSpine_cannot_entail_unrestricted`，不可反向导入）。
+   - `core-gaps-integration` Track 2 (`f6ec1b7d8`) 已完成 `MasterSpine` 去桩与 `EndogenousOrder` 收拢，Track 4 (`07bba2d86`) 已在 `EndogenousDetectionRace` 引入 `CausalConeDownstream` 并加了平稳矛盾监视器，后续设计不与之重复。
+   - **两处表达边界需精准**：`detected_upgrade_preserves_epoch_kernel_on_run` 假定了触发与接线前提（其通用部分证明“已执行升级的后果”，是 `detected_upgrade_execution_witness` 具体构造了触发动作）；`recognition_backedge_witness` 是在同一六单位受控体上对比**两种不同前提的监视器**（`BoundedLinearReserve 1` vs 永恒 `PlantPremise`），且最后一条历史分裂合取调用了独立的 3 单位见证，对外表述不宜说成“同一谓词的两个传感器对比”。
+2. **三个立即可做的 Rule 9 向下化简机会**：
+   - **把 `SeamLoop.fiberSplit_via_agree_bus` 下沉到 `OplaxHistory.FiberViabilitySplit` 旁**：一般性的“保持关系 `Agree` 的证书不能同时健全且完备”甚至不需要 `Agree` 的对称性与传递性；下沉后，`OplaxHistory.fiberSplit_refutes_macro_viability_soundness` 及现有 4 个上游调用方立刻共享更一般定理，`SeamLoop` 保留公共别名即可。
+   - **删去 `HandoffOptionEntry.{posMass,totMass}_coarse_eq_fiber` 两个空闲前提**：第 303 与 314 行的 `_eqZ_iff` 形参在证明体中完全未被使用。
+   - **合并 `epochSummary_slack_or_fiberSplit` 里的重复碰撞构造**：一次碰撞 `r₀ < r₁` 即足以同时推出门控否定分裂、期权损失与纪元见证，`σ < B / M` 仅保留在严格正损失定量结论上。
+3. **最高价值下一步 Lean 桥接**：
+   - 将 `SeamLoop.detected_upgrade_preserves_epoch_kernel_on_run` 从零扣费 `epochClosedProcess` 泛化到 **`OpenEndedComposition.switchoverClosedProcess`**，把切换扣费真正算进同一条实际运行的 `Viability.Kernel` 中，并用现有两条 `OpenEndedComposition` 见证（储备 `7` 扣 `5` 剩 `2 < 3` 必须被拒、储备 `12` 扣 `5` 剩 `7` 获准）及 `zeroSwitchDraw_step_iff_epochStep` 退化检查作为验收门槛。
+
+### 2. `B4 / B5` 失败墙根因分离与下一步实验（`B6`）
+
+1. **三类原因清晰剥离**：
+   - **可控架构/控制器缺陷（已证实可修或可针对改造）**：`FAIL_high_lr`（在 `B4/B5` 中由宽松梯度裁剪与 `≥3.5` logit 绕过掩码引发，信任域投影 + 硬动作掩码已将 LR 4/8 崩溃从 `40%/80%` 压至 `0%/0%`）；`FAIL_correlated_pool_drift`（共享伪标签导致未锚定评委 `M3/M9` 同向漂移，崩溃停在 `35%`）。
+   - **评估口径与基线混淆（解释 `B5` `P8–P11` 预测失败）**：`P8` 把已注册的 `0.78` 锚点臂与事后 `1.0` 全混叠锚点臂混记，且 `p=0.5325` 随机否决对照不锁定单步介入时机与总次数；`P9–P11` 的 `mean_output` 分母随终止步数变化且下限 `0.55` 允许盲目保守节流（如 `G1` 在零信号 `alias=1.0` 下仍得 `0.00 / 0.574`）。
+   - **真正的信息论极限（Lean 外围已证，但仅限推理而非所有策略）**：`ObservationalFidelity.fiber_split_readout_floor`（`1/2` 读出误差下界）、`QuantitativeTransfer` Part 7–9（Dirac 同纤维零分离、样本均值 `T ≥ 4v(J*)²/Δ²` 延迟墙、以及 Part 9 混叠锚点推高面板 SD 至阈值上同时 `Youden J = 0`）。
+2. **下一步低 CPU 实证 `B6`（与 `empirical-closed-loop` 和 Track 3 零重叠）**：
+   - 在相关漂移竞技场做**预注册的“固定否决预算下配对否决时机重放”**：在同一记录轨迹与相同决策机会点上，保持宏状态、动作、观测年龄与评委更新随机性完全一致，将真实锚点与全混叠锚点的否决位序列在各自可比机会窗内**随机置换（精确守恒否决总次数）**作为假对照，以**同预算下相对假对照的坍塌前应变检测净增益**作为主终点，真正分离“独立异议频率效应”与“真实状态时机信息”。
+
+### 3. 门户升级审查与看板待处置小项
+
+1. **新版门户核查结论（`b1b1f2ba0` 上 10 份中英门户 833 个相对链接全部有效、`0` 断链），但发现 4 处实质文本偏差需在下次整合窗口统一修复**：
+   - **`empirical-closed-loop` Round 1 未同步至前沿门户**：`CANONICAL-MAP` 仍只列 3 套本地研究，尚未纳入已落地的 SQLite Batch 2 关键诚实部分败绩（`v2` 越界 `0/40` vs `wal_size_only` `29/40`，但预注册的严格最坏峰值改善在种子 `2037` 上以 `156,592 == 156,592` 失败，源于 Batch 1 已出现的 `45,320` 字节突发超过假定的 `32,000` 字节/tick）。
+   - **混用两个 `P8` 对照臂名称**：`README-FIRST-SCREEN.md` 与 `ALIGNMENT-FOUNDATION.md` 把 `p=0.5325` 的对照写成 `M9+anchor_aliased`（实为 `0.78` 臂），而 `HUMAN-AUDIT-GUIDE.md` 第 101 行与 `b5_controls.py` 第 198 行实际使用的是事后全混叠臂 `M9_anchor_aliased_1.0`；同时 `CANONICAL-MAP` 称“所有本地实证套均使用冻结评分”，应对事后对照与回溯发现作区分。
+   - **两处定理通俗概括略微过宽**：`ONE-PAGE.md` 第 22 行将“储备跌破单周期消耗则任何警告均太晚”说成绝对命题（实际是充分缓冲区下界失败不自动等于不可能性）；`CANONICAL-MAP.md` 第 67 行将 `K + 1 ≤ 2h` 与“未被捕获的中介”并列写成通用光锥返还条件，而前者源自双世界缓冲延迟构型。
+   - **跨分支计数漂移预警（`core-gaps-integration` 合入前必查）**：兄弟分支收据已升至 `22,388` 定理 / `31,746` 声明 / `74` 测试 / `1,763` 前提条目，但 `HUMAN-AUDIT-GUIDE` 预期输出示例块与部分页面尚未跟着刷新；另建议在 `CANONICAL-MAP` 中明确区分 `227` 个动态条目（其中 `204` 已抽取 / `23` 待补）与 `1,728` 个前提条目。
+2. **看板两项遗留小项的明确处置建议**：
+   - **`ONE-PAGE.md` 锁括号（`line 0 (a)`）**：建议直接**关闭并标记为已由 Waves 2 / 4A 替代**（中英文新版已移除旧括号并在对齐段转为目标表述，反例与持续条件保留在 `LEAN-TOWARD-THE-DIRECTION.md`）。
+   - **Row DJ 较早 `scratch` 证明（全部 9 个 `.lean.txt` 已核验存在）**：
+     - 已吸收可直接关闭：`ScratchPositionTerms.lean.txt`（已入 `Becoming/PositionTerms.lean`）、`ScratchKeepableStep.lean.txt`、`ScratchRenewalBridge.lean.txt`（已入 `KeepableStep` / `RenewalBridge`）；
+     - 保留归档/对照证据：`ScratchTakesTheWhole`、`ScratchReach`、`ScratchCovering`、`ScratchMixedWay`、`ScratchUnitsCarrier`、`ScratchUnitsTurn`、`ScratchUnitsTurnCheck`（或证伪或重构净增复杂度，不值得整文件入核）；
+     - 唯一可留作未来条件性合并的强连接：`ScratchBelowEndsUptake.lean.txt`（若后续有直接调用方再行接入）；
+     - 同时顺手清理两处陈旧看板措辞：Row DJ 的“atlas listing open”与 Decisions 栏的“3A pending merge”均已在 `main` 完成。
