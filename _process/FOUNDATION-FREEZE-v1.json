@@ -4,7 +4,7 @@
   "status": "freeze-charter-active",
   "authorship": "AI-written",
   "created_utc": "2026-11-25",
-  "baseline_commit": "b1b1f2ba0",
+  "baseline_commit": "dbed85180",
   "core_receipt_utc": "20261125T131745.089463Z",
   "paths": {
     "charter_markdown": "_process/FOUNDATION-FREEZE-v1.md",
@@ -299,7 +299,7 @@
           {
             "id": "C1_sqlite_wal_actuation_latency",
             "title": "Closed-loop SQLite WAL actuation latency and stale-snapshot serialization cracks",
-            "empirical_anchor": "experiments/empirical-closed-loop/{CRACK-REPORT,RESULTS}.md (landed on main at b1b1f2ba0)",
+            "empirical_anchor": "experiments/empirical-closed-loop/{CRACK-REPORT,RESULTS}.md (Round 1-2 landed on main through dbed85180)",
             "rationale": "Defines the post-freeze maintenance trigger for the landed empirical-closed-loop track (experiments/empirical-closed-loop/): permits a surgical patch only if closed-loop SQLite WAL actuation latency or snapshot-isolation interleavings falsify current PacedStock/UnifiedDrawdown/OpenEndedComposition serialization or cadence hypotheses."
           },
           {

@@ -42,6 +42,10 @@ def _mod_to_rel_path(mod_name: str) -> str:
     return "becoming/" + mod_name.replace(".", "/") + ".lean"
 
 
+def _wrap_mod(mod_name: str, body: str) -> str:
+    return f"namespace {mod_name}\n{body}\nend {mod_name}\n"
+
+
 def _build_synthetic_repo(root: Path, *, post_surgery_clean: bool = True) -> dict:
     """Build a minimal self-contained repo mirroring the Foundation v1 Freeze contract."""
     spec = copy.deepcopy(json.loads(SPEC_PATH.read_text(encoding="utf-8")))
@@ -74,7 +78,12 @@ def _build_synthetic_repo(root: Path, *, post_surgery_clean: bool = True) -> dic
     bar2 = next(b for b in spec["freeze_bar"] if b["id"] == "bar_2_subtraction_honesty_surgery")
     req_core = list(bar1["required_core_modules"])
 
+    rel_to_mod: dict[str, str] = {}
+    for mod in req_core:
+        rel_to_mod["experiments/integrated-correction/general-framework/generative-basis/lean/" + _mod_to_rel_path(mod)] = mod
+
     for rel in set(spec["flagship_lean_files"]) | set(bar2["surgery_tracked_lean_files"]):
+        mod_name = rel_to_mod.get(rel, "Becoming." + Path(rel).stem)
         extra = ""
         if rel.endswith("EndogenousDetectionRace.lean") and post_surgery_clean:
             extra = (
@@ -83,13 +92,13 @@ def _build_synthetic_repo(root: Path, *, post_surgery_clean: bool = True) -> dic
             )
         if rel.endswith("MasterSpine.lean") and not post_surgery_clean:
             extra = "\ndef hollowCheck : Prop := (fun _ : Unit => True) ()\n"
-        body = (
+        inner = (
             "/-! Module note: `0` `sorry`, `0` `admit`, `0` `native_decide`. -/\n"
             "-- inline comment: sorry admit native_decide\n"
             "theorem clean_witness : True := trivial\n"
             + extra
         )
-        _write_text(root / rel, body)
+        _write_text(root / rel, _wrap_mod(mod_name, inner))
 
     verif_path = root / spec["paths"]["core_verification"]
     lean_base_dir = verif_path.parent.parent
@@ -100,7 +109,7 @@ def _build_synthetic_repo(root: Path, *, post_surgery_clean: bool = True) -> dic
         rel_in_lean = _mod_to_rel_path(mod)
         full_src = lean_base_dir / rel_in_lean
         if not full_src.is_file():
-            _write_text(full_src, "-- synthetic core module\ntheorem clean_witness : True := trivial\n")
+            _write_text(full_src, _wrap_mod(mod, "-- synthetic core module\ntheorem clean_witness : True := trivial\n"))
         src_bytes_text = full_src.read_text(encoding="utf-8")
         source_paths[mod] = rel_in_lean
         source_sha256[mod] = _sha256(src_bytes_text)
@@ -208,12 +217,18 @@ def _build_synthetic_repo(root: Path, *, post_surgery_clean: bool = True) -> dic
     return spec
 
 
-def _update_master_spine_with_src(root: Path, spec: dict, src: str, extra_decls: list[dict]) -> None:
+def _update_master_spine_with_src(root: Path, spec: dict, extra_code: str, extra_decls: list[dict]) -> None:
     ms_path = root / spec["flagship_lean_files"][0]
-    _write_text(ms_path, src)
+    orig = ms_path.read_text(encoding="utf-8")
+    end_marker = "\nend Becoming.MasterSpine"
+    if end_marker in orig:
+        new_src = orig.replace(end_marker, "\n" + extra_code + end_marker)
+    else:
+        new_src = orig + "\n" + extra_code
+    _write_text(ms_path, new_src)
     verif_path = root / spec["paths"]["core_verification"]
     verif = json.loads(verif_path.read_text(encoding="utf-8"))
-    verif["source_sha256"]["Becoming.MasterSpine"] = _sha256(src)
+    verif["source_sha256"]["Becoming.MasterSpine"] = _sha256(new_src)
     for mod_e in verif["modules"]:
         if mod_e["module"] == "Becoming.MasterSpine":
             for ed in extra_decls:
@@ -556,7 +571,10 @@ class FoundationFreezeVerifierTest(unittest.TestCase):
                 self.assertFalse(rep_triv["flagship_scan"]["part_c_promoted"])
                 self.assertIn("partC_endogenousDiscovery", rep_triv["flagship_scan"]["part_c_rejected_trivial"])
 
-            ns_src = "namespace PartC\ntheorem discovery_sep (n : Nat) : n = n := rfl\nend PartC\n"
+            ns_src = _wrap_mod(
+                "Becoming.EndogenousDetectionRace",
+                "namespace PartC\ntheorem discovery_sep (n : Nat) : n = n := rfl\nend PartC",
+            )
             _write_text(edr_path, ns_src)
             verif = json.loads(verif_path.read_text(encoding="utf-8"))
             verif["source_sha256"]["Becoming.EndogenousDetectionRace"] = _sha256(ns_src)
@@ -576,31 +594,30 @@ class FoundationFreezeVerifierTest(unittest.TestCase):
         with tempfile.TemporaryDirectory(prefix="freeze-r3-paren-") as tmp:
             root = Path(tmp)
             spec = _build_synthetic_repo(root, post_surgery_clean=True)
-            ms_orig = (root / spec["flagship_lean_files"][0]).read_text(encoding="utf-8")
 
             _update_master_spine_with_src(
                 root,
                 spec,
-                ms_orig + "\ndef hollow_paren := (fun (_ : Unit) => (True)) ()\n",
+                "def hollow_paren := (fun (_ : Unit) => (True)) ()",
                 [{"kind": "def", "name": "Becoming.MasterSpine.hollow_paren"}],
             )
             rep_caught = cff.evaluate_freeze(root, strict_post_surgery=True)
             self.assertFalse(rep_caught["ok"])
             self.assertEqual(rep_caught["flagship_scan"]["hollow_firewall_hits_total"], 1)
 
-            spec2 = _build_synthetic_repo(root, post_surgery_clean=True)
+            root2 = Path(tmp) / "sub2"
+            spec2 = _build_synthetic_repo(root2, post_surgery_clean=True)
             _update_master_spine_with_src(
-                root,
+                root2,
                 spec2,
-                ms_orig
-                + "\ndef non_hollow_1 : Unit → Prop := fun (_ : Unit) => True → False\n"
-                + "\ndef non_hollow_2 : Unit → Prop := fun (_ : Unit) => (True → False)\n",
+                "def non_hollow_1 : Unit → Prop := fun (_ : Unit) => True → False\n"
+                "def non_hollow_2 : Unit → Prop := fun (_ : Unit) => (True → False)",
                 [
                     {"kind": "def", "name": "Becoming.MasterSpine.non_hollow_1"},
                     {"kind": "def", "name": "Becoming.MasterSpine.non_hollow_2"},
                 ],
             )
-            rep_clean = cff.evaluate_freeze(root, strict_post_surgery=True)
+            rep_clean = cff.evaluate_freeze(root2, strict_post_surgery=True)
             self.assertTrue(rep_clean["ok"], rep_clean)
             self.assertEqual(rep_clean["flagship_scan"]["hollow_firewall_hits_total"], 0)
 
@@ -678,26 +695,26 @@ class FoundationFreezeVerifierTest(unittest.TestCase):
         with tempfile.TemporaryDirectory(prefix="freeze-r4-hollow-") as tmp:
             root = Path(tmp)
             spec = _build_synthetic_repo(root, post_surgery_clean=True)
-            ms_orig = (root / spec["flagship_lean_files"][0]).read_text(encoding="utf-8")
 
             _update_master_spine_with_src(
                 root,
                 spec,
-                ms_orig + "\ndef hollow_mapsto := fun (_ : Unit) ↦ True\n",
+                "def hollow_mapsto := fun (_ : Unit) ↦ True",
                 [{"kind": "def", "name": "Becoming.MasterSpine.hollow_mapsto"}],
             )
             rep1 = cff.evaluate_freeze(root, strict_post_surgery=True)
             self.assertFalse(rep1["ok"])
             self.assertEqual(rep1["flagship_scan"]["hollow_firewall_hits_total"], 1)
 
-            spec2 = _build_synthetic_repo(root, post_surgery_clean=True)
+            root2 = Path(tmp) / "sub2"
+            spec2 = _build_synthetic_repo(root2, post_surgery_clean=True)
             _update_master_spine_with_src(
-                root,
+                root2,
                 spec2,
-                ms_orig + "\ndef hollow_sigma := λ (σ : Unit) => True\n",
+                "def hollow_sigma := λ (σ : Unit) => True",
                 [{"kind": "def", "name": "Becoming.MasterSpine.hollow_sigma"}],
             )
-            rep2 = cff.evaluate_freeze(root, strict_post_surgery=True)
+            rep2 = cff.evaluate_freeze(root2, strict_post_surgery=True)
             self.assertFalse(rep2["ok"])
             self.assertEqual(rep2["flagship_scan"]["hollow_firewall_hits_total"], 1)
 
@@ -709,10 +726,10 @@ class FoundationFreezeVerifierTest(unittest.TestCase):
             verif_path = root / spec["paths"]["core_verification"]
             orig_verif = json.loads(verif_path.read_text(encoding="utf-8"))
 
-            # String literal spoof paired with `: True := trivial` must be rejected & not simultaneously promoted
-            spoof_src = (
+            spoof_src = _wrap_mod(
+                "Becoming.EndogenousDetectionRace",
                 'def dec_str : String := "theorem partC_endogenousDiscovery (n : Nat) : n = n := rfl"\n'
-                "theorem partC_endogenousDiscovery : True := trivial\n"
+                "theorem partC_endogenousDiscovery : True := trivial",
             )
             _write_text(edr_path, spoof_src)
             v1 = copy.deepcopy(orig_verif)
@@ -733,8 +750,10 @@ class FoundationFreezeVerifierTest(unittest.TestCase):
             self.assertIn("partC_endogenousDiscovery", rep_spoof["flagship_scan"]["part_c_rejected_trivial"])
             self.assertNotIn("partC_endogenousDiscovery", rep_spoof["flagship_scan"]["part_c_receipt_matched"])
 
-            # Default-arg declaration `(n : Nat := 0) : n = n := rfl` must be ACCEPTED
-            defarg_src = "theorem partC_endogenousDiscovery (n : Nat := 0) : n = n := rfl\n"
+            defarg_src = _wrap_mod(
+                "Becoming.EndogenousDetectionRace",
+                "theorem partC_endogenousDiscovery (n : Nat := 0) : n = n := rfl",
+            )
             _write_text(edr_path, defarg_src)
             v2 = copy.deepcopy(orig_verif)
             v2["source_sha256"]["Becoming.EndogenousDetectionRace"] = _sha256(defarg_src)
@@ -759,11 +778,10 @@ class FoundationFreezeVerifierTest(unittest.TestCase):
             verif_path = root / spec["paths"]["core_verification"]
             orig_verif = json.loads(verif_path.read_text(encoding="utf-8"))
 
-            # 1. Extra spurious module in closure/modules/source maps must fail exact equality
             v_extra = copy.deepcopy(orig_verif)
             lean_dir = verif_path.parent.parent
             extra_rel = "becoming/Becoming/SpuriousExtra.lean"
-            extra_src = "theorem spurious_ok : True := trivial\n"
+            extra_src = _wrap_mod("Becoming.SpuriousExtra", "theorem spurious_ok : True := trivial")
             _write_text(lean_dir / extra_rel, extra_src)
             v_extra["core_closure"].append("Becoming.SpuriousExtra")
             v_extra["source_paths"]["Becoming.SpuriousExtra"] = extra_rel
@@ -783,7 +801,6 @@ class FoundationFreezeVerifierTest(unittest.TestCase):
             rep_extra = cff.evaluate_freeze(root, strict_post_surgery=False)
             self.assertFalse(rep_extra["base_invariants_ok"])
 
-            # 2. Omitted `public import` must fail BFS closure check
             _write_json(verif_path, orig_verif)
             seam_path = root / spec["flagship_lean_files"][1]
             pub_src = "public import Becoming.PublicImportedMod\n" + seam_path.read_text(encoding="utf-8")
@@ -795,18 +812,19 @@ class FoundationFreezeVerifierTest(unittest.TestCase):
             self.assertFalse(rep_pub["base_invariants_ok"])
             self.assertTrue(any("Becoming.PublicImportedMod" in e for e in rep_pub["base_errors"]))
 
-            # 3. Dropping a top-level `def` from declarations[] while keeping theorems count intact must fail
-            spec2 = _build_synthetic_repo(root, post_surgery_clean=True)
-            ms_orig = (root / spec2["flagship_lean_files"][0]).read_text(encoding="utf-8")
-            ms_with_def = ms_orig + "\ndef helperDef : Nat := 1\n"
-            _write_text(root / spec2["flagship_lean_files"][0], ms_with_def)
-            v_drop = copy.deepcopy(orig_verif)
+            root2 = Path(tmp) / "sub2"
+            spec2 = _build_synthetic_repo(root2, post_surgery_clean=True)
+            ms_orig = (root2 / spec2["flagship_lean_files"][0]).read_text(encoding="utf-8")
+            ms_with_def = ms_orig.replace("\nend Becoming.MasterSpine", "\ndef helperDef : Nat := 1\nend Becoming.MasterSpine")
+            _write_text(root2 / spec2["flagship_lean_files"][0], ms_with_def)
+            verif_path2 = root2 / spec2["paths"]["core_verification"]
+            v_drop = json.loads(verif_path2.read_text(encoding="utf-8"))
             v_drop["source_sha256"]["Becoming.MasterSpine"] = _sha256(ms_with_def)
-            _write_json(verif_path, v_drop)
-            rep_drop = cff.evaluate_freeze(root, strict_post_surgery=False)
+            _write_json(verif_path2, v_drop)
+            rep_drop = cff.evaluate_freeze(root2, strict_post_surgery=False)
             self.assertFalse(rep_drop["base_invariants_ok"])
             self.assertGreater(rep_drop["tier_a_core"]["missing_source_decls_count"], 0)
-            self.assertIn("Becoming.MasterSpine.helperDef", rep_drop["tier_a_core"]["missing_source_decls"])
+            self.assertIn("Becoming.MasterSpine:Becoming.MasterSpine.helperDef", rep_drop["tier_a_core"]["missing_source_decls"])
 
     def test_r4_tier_b_missing_or_null_modules_field_rejected(self) -> None:
         with tempfile.TemporaryDirectory(prefix="freeze-r4-tierb-") as tmp:
@@ -830,6 +848,114 @@ class FoundationFreezeVerifierTest(unittest.TestCase):
             rep_del = cff.evaluate_freeze(root, strict_post_surgery=False)
             self.assertFalse(rep_del["base_invariants_ok"])
             self.assertIn("PeriphMod00", rep_del["tier_b_periphery"]["stale"])
+
+    def test_r5_root_true_and_raw_string_hollow_and_part_c_caught(self) -> None:
+        with tempfile.TemporaryDirectory(prefix="freeze-r5-raw-") as tmp:
+            root = Path(tmp)
+            spec = _build_synthetic_repo(root, post_surgery_clean=True)
+
+            # 1. `_root_.True` hollow firewall + raw string containing stray `"` MUST be caught
+            _update_master_spine_with_src(
+                root,
+                spec,
+                'def raw_s : String := r#"stray " quote inside raw string"#\n'
+                "def fw_root_true := fun (_ : Unit) => _root_.True",
+                [
+                    {"kind": "def", "name": "Becoming.MasterSpine.raw_s"},
+                    {"kind": "def", "name": "Becoming.MasterSpine.fw_root_true"},
+                ],
+            )
+            rep1 = cff.evaluate_freeze(root, strict_post_surgery=True)
+            self.assertFalse(rep1["ok"])
+            self.assertEqual(rep1["flagship_scan"]["hollow_firewall_hits_total"], 1)
+
+            # 2. Raw string followed by plain `fun (_ : Unit) => True` MUST NOT blank subsequent decl
+            root2 = Path(tmp) / "sub2"
+            spec2 = _build_synthetic_repo(root2, post_surgery_clean=True)
+            _update_master_spine_with_src(
+                root2,
+                spec2,
+                'def raw_s : String := r#"stray " quote"#\n'
+                "def fw_after_raw := (fun (_ : Unit) => True) ()",
+                [
+                    {"kind": "def", "name": "Becoming.MasterSpine.raw_s"},
+                    {"kind": "def", "name": "Becoming.MasterSpine.fw_after_raw"},
+                ],
+            )
+            rep2 = cff.evaluate_freeze(root2, strict_post_surgery=True)
+            self.assertFalse(rep2["ok"])
+            self.assertEqual(rep2["flagship_scan"]["hollow_firewall_hits_total"], 1)
+
+            # 3. `theorem partC_endogenousDiscovery : _root_.True := trivial` MUST be rejected
+            edr_path = root2 / spec2["flagship_lean_files"][6]
+            verif_path2 = root2 / spec2["paths"]["core_verification"]
+            stub_src = _wrap_mod(
+                "Becoming.EndogenousDetectionRace",
+                "theorem partC_endogenousDiscovery : _root_.True := trivial",
+            )
+            _write_text(edr_path, stub_src)
+            v2 = json.loads(verif_path2.read_text(encoding="utf-8"))
+            v2["source_sha256"]["Becoming.EndogenousDetectionRace"] = _sha256(stub_src)
+            for me in v2["modules"]:
+                if me["module"] == "Becoming.EndogenousDetectionRace":
+                    me["declarations"] = [
+                        {"kind": "theorem", "name": "Becoming.EndogenousDetectionRace.partC_endogenousDiscovery"},
+                    ]
+                    me["axiom_dependencies"] = {d["name"]: [] for d in me["declarations"]}
+                    me["theorems"] = 1
+            _write_json(verif_path2, v2)
+            rep3 = cff.evaluate_freeze(root2, strict_post_surgery=True)
+            self.assertFalse(rep3["ok"])
+            self.assertFalse(rep3["flagship_scan"]["part_c_promoted"])
+            self.assertIn("partC_endogenousDiscovery", rep3["flagship_scan"]["part_c_rejected_trivial"])
+
+    def test_r5_guillemet_names_and_exact_namespace_collision_caught(self) -> None:
+        with tempfile.TemporaryDirectory(prefix="freeze-r5-ns-") as tmp:
+            root = Path(tmp)
+            spec = _build_synthetic_repo(root, post_surgery_clean=True)
+            ms_orig = (root / spec["flagship_lean_files"][0]).read_text(encoding="utf-8")
+
+            # Add French-quoted decl + MergeClass.web + Bud.web in MasterSpine.lean
+            extra_code = (
+                "theorem «测试性质» : 1 = 1 := rfl\n"
+                "namespace MergeClass\n"
+                "def web : Nat := 1\n"
+                "end MergeClass\n"
+                "namespace Bud\n"
+                "def web : Nat := 2\n"
+                "end Bud"
+            )
+            new_src = ms_orig.replace("\nend Becoming.MasterSpine", "\n" + extra_code + "\nend Becoming.MasterSpine")
+            _write_text(root / spec["flagship_lean_files"][0], new_src)
+            verif_path = root / spec["paths"]["core_verification"]
+            verif = json.loads(verif_path.read_text(encoding="utf-8"))
+            verif["source_sha256"]["Becoming.MasterSpine"] = _sha256(new_src)
+            for me in verif["modules"]:
+                if me["module"] == "Becoming.MasterSpine":
+                    # Omit `«测试性质»` AND omit `MergeClass.web` while keeping `Bud.web`!
+                    me["declarations"].append({"kind": "def", "name": "Becoming.MasterSpine.Bud.web"})
+                    me["axiom_dependencies"]["Becoming.MasterSpine.Bud.web"] = []
+            _write_json(verif_path, verif)
+
+            rep = cff.evaluate_freeze(root, strict_post_surgery=False)
+            self.assertFalse(rep["base_invariants_ok"])
+            missing = rep["tier_a_core"]["missing_source_decls"]
+            self.assertIn("Becoming.MasterSpine:Becoming.MasterSpine.测试性质", missing)
+            self.assertIn("Becoming.MasterSpine:Becoming.MasterSpine.MergeClass.web", missing)
+
+    def test_r5_tier_a_crlf_byte_hash_mismatch_caught(self) -> None:
+        with tempfile.TemporaryDirectory(prefix="freeze-r5-crlf-") as tmp:
+            root = Path(tmp)
+            spec = _build_synthetic_repo(root, post_surgery_clean=True)
+            seam_path = root / spec["flagship_lean_files"][1]
+            lf_bytes = seam_path.read_bytes()
+            crlf_bytes = lf_bytes.replace(b"\n", b"\r\n")
+            seam_path.write_bytes(crlf_bytes)
+
+            rep = cff.evaluate_freeze(root, strict_post_surgery=False)
+            self.assertFalse(rep["base_invariants_ok"])
+            self.assertGreater(rep["tier_a_core"]["stale_source_count"], 0)
+            self.assertIn("stale:becoming/Becoming/SeamLoop.lean", rep["tier_a_core"]["stale_sources"])
 
 
 if __name__ == "__main__":

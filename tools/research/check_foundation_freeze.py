@@ -6,9 +6,10 @@ Reads `_process/FOUNDATION-FREEZE-v1.json` and inspects live repository state:
     `core_compiles_from_prelude`, strict two-way set equality across live transitive
     Lean imports (`import` / `public import` / `meta import`), `core_closure`,
     audited `modules[]`, `source_paths`, and `source_sha256`; `kernel_checked=True`;
-    exact `theorem`-kind declaration counts and full top-level non-private declaration
-    coverage against live source; `0` nonempty authored axioms; flagship modules; and
-    `market_names` debt.
+    exact `theorem`-kind declaration counts and exact namespace-qualified top-level
+    non-private declaration coverage (including `«...»` identifiers) against live
+    source; byte-exact SHA-256 hashing (`read_bytes()`); `0` nonempty authored axioms;
+    flagship modules; and `market_names` debt.
   - Tier B periphery manifest (`periphery-manifest.json`): exact 18/18 (16 Mathlib /
     2 non-Mathlib) split, unique `(module, source, receipt)` 1-to-1 bindings,
     mandatory `bridge_module` + non-empty `modules[]` receipt ownership, valid
@@ -19,11 +20,12 @@ Reads `_process/FOUNDATION-FREEZE-v1.json` and inspects live repository state:
     and no extra unclassified buckets), parses `08-METHOD.md#open-items-ranked` items,
     titles, and classes directly, rejects missing/extra mappings, and resolves all
     `bucket_entry_ids`.
-  - Flagship & surgery-tracked Lean files: comment- and string-stripped scan for
-    forbidden tokens (`sorry`, `admit`, `native_decide`), Unicode/mapsto/paren-aware
-    hollow `fun (_ : Unit) => (True)` firewalls (without false-positiving on
-    `True -> False`), and depth-0 header-checked, non-trivial (`!= :(True)`),
-    mutually exclusive, receipt-backed `EndogenousDetectionRace` Part C promotion.
+  - Flagship & surgery-tracked Lean files: comment-, raw-string- (`r#"..."#`), and
+    string-stripped scan for forbidden tokens (`sorry`, `admit`, `native_decide`),
+    Unicode/mapsto/paren-aware hollow `fun (_ : Unit) => (_root_.True)` firewalls
+    (without false-positiving on `True -> False`), and depth-0 header-checked,
+    non-trivial (`!= :(True)` and `!= :(_root_.True)`), mutually exclusive,
+    receipt-backed `EndogenousDetectionRace` Part C promotion status.
 
 Strictly `-O`-safe: uses explicit conditionals (zero `assert` statements).
 Outputs structured JSON to stdout.
@@ -49,25 +51,26 @@ CANONICAL_BUCKETS = (
 )
 
 _STRIP_NEXT = {
-    "code": re.compile(r"--|/-|\""),
+    "code": re.compile(r'--|/-|(?<![\w.\'«»])r#*"|"'),
     "string": re.compile(r"\""),
     "comment": re.compile(r"/-|-/"),
 }
 
 _DECL_NAME_RE = re.compile(
-    r"\b(?:theorem|lemma|def|structure|inductive)\s+([\w'.]+)"
+    r"\b(?:theorem|lemma|def|structure|inductive)\s+((?:«[^»\n]+»|[\w\'.])+)"
 )
 _TOP_DECL_RE = re.compile(
-    r"^(?:protected\s+)?(theorem|lemma|def|abbrev|structure|inductive|class)\s+([\w'.]+)",
-    re.M,
+    r"^(?:protected\s+)?(?:theorem|lemma|def|abbrev|structure|inductive|class)\s+((?:«[^»\n]+»|[\w\'.])+)"
+)
+_NS_LINE_RE = re.compile(
+    r"^(?:(namespace)\s+([\w\'.«»]+)|(section)(?:\s+([\w\'.«»]+))?|(end)(?:\s+([\w\'.«»]+))?)\b"
 )
 _IMPORT_RE = re.compile(
     r"^\s*(?:public\s+|private\s+)?(?:meta\s+)?import\s+(?:all\s+)?([A-Za-z0-9_.]+)",
     re.M,
 )
-_IDENT_CONT = set("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_'.")
+_IDENT_CONT = set("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_\'.")
 _COMPOUND_NEXT = ("→", "->", "∧", "∨", "↔", "/\\", "\\/", "=", "≠")
-_WHERE_RE = re.compile(r"\bwhere\b")
 
 
 def _blank_preserve_newlines(text: str) -> str:
@@ -84,7 +87,7 @@ def _is_escaped_quote(src: str, pos: int) -> bool:
 
 
 def strip_lean_comments(src: str) -> str:
-    """Blank Lean comments (`--`, nested `/- ... -/`) and string-literal interiors preserving line numbers."""
+    """Blank Lean comments (`--`, nested `/- ... -/`), raw strings `r#*\"...\"#*`, and quoted string interiors."""
     out: list[str] = []
     i = 0
     n = len(src)
@@ -107,6 +110,19 @@ def strip_lean_comments(src: str) -> str:
             if not _is_escaped_quote(src, pos):
                 in_str = False
             i = pos + 1
+        elif mark.startswith("r") and mark.endswith('"'):
+            num_hashes = len(mark) - 2
+            term = '"' + "#" * num_hashes
+            raw_end = src.find(term, pos + len(mark))
+            if raw_end < 0:
+                out.append(src[i : pos + len(mark)] + _blank_preserve_newlines(src[pos + len(mark) :]))
+                break
+            out.append(
+                src[i : pos + len(mark)]
+                + _blank_preserve_newlines(src[pos + len(mark) : raw_end])
+                + term
+            )
+            i = raw_end + len(term)
         elif mark == '"':
             if not _is_escaped_quote(src, pos) and not (pos > 0 and src[pos - 1] == "'"):
                 in_str = True
@@ -358,10 +374,24 @@ def check_spec_and_open_frontier(
     }
 
 
+def _load_and_strip_cached(
+    src_file: Path,
+    byte_sha_cache: dict[Path, str],
+    stripped_cache: dict[Path, str],
+) -> tuple[str, str]:
+    if src_file not in stripped_cache:
+        raw_bytes = src_file.read_bytes()
+        byte_sha_cache[src_file] = hashlib.sha256(raw_bytes).hexdigest()
+        stripped_cache[src_file] = strip_lean_comments(raw_bytes.decode("utf-8"))
+    return byte_sha_cache[src_file], stripped_cache[src_file]
+
+
 def _compute_live_import_closure(
     lean_root: Path,
     roots: set[str],
     source_paths: dict[str, Any] | None,
+    byte_sha_cache: dict[Path, str],
+    stripped_cache: dict[Path, str],
 ) -> set[str]:
     seen = set(roots)
     queue = sorted(roots)
@@ -373,7 +403,7 @@ def _compute_live_import_closure(
         src_file = lean_root / rel
         if not src_file.is_file():
             continue
-        code = strip_lean_comments(src_file.read_text(encoding="utf-8"))
+        _sha, code = _load_and_strip_cached(src_file, byte_sha_cache, stripped_cache)
         for imp in _IMPORT_RE.findall(code):
             head = imp.split(".", 1)[0]
             if head in ("Init", "Std", "Lean"):
@@ -382,6 +412,42 @@ def _compute_live_import_closure(
                 seen.add(imp)
                 queue.append(imp)
     return seen
+
+
+def _find_missing_source_decls(
+    mod_name: str,
+    stripped_src: str,
+    receipt_decl_names: set[str],
+) -> list[str]:
+    rnames_plain = {rn.replace("«", "").replace("»", "") for rn in receipt_decl_names}
+    stack: list[tuple[str, list[str]]] = []
+    missing: list[str] = []
+    for line in stripped_src.splitlines():
+        s = line.strip()
+        if not s:
+            continue
+        nm_m = _NS_LINE_RE.match(s)
+        if nm_m:
+            if nm_m.group(1) == "namespace":
+                stack.append(("ns", nm_m.group(2).replace("«", "").replace("»", "").split(".")))
+            elif nm_m.group(3) == "section":
+                sec_name = nm_m.group(4)
+                stack.append(("sec", sec_name.split(".") if sec_name else []))
+            elif nm_m.group(5) == "end":
+                if stack:
+                    stack.pop()
+            continue
+        dm = _TOP_DECL_RE.match(line)
+        if dm:
+            raw = dm.group(1).replace("«", "").replace("»", "")
+            if raw.startswith("_root_."):
+                full = raw[7:]
+            else:
+                ns_parts = [p for kind, parts in stack if kind == "ns" for p in parts]
+                full = ".".join(ns_parts + [raw]) if ns_parts else raw
+            if full not in rnames_plain:
+                missing.append(f"{mod_name}:{full}")
+    return missing
 
 
 def check_tier_a_core(
@@ -537,8 +603,15 @@ def check_tier_a_core(
 
     source_paths = data.get("source_paths")
     source_sha256 = data.get("source_sha256")
+    byte_sha_cache: dict[Path, str] = {}
+    stripped_cache: dict[Path, str] = {}
+
     live_bfs_closure = _compute_live_import_closure(
-        lean_root, core_set, source_paths if isinstance(source_paths, dict) else None
+        lean_root,
+        core_set,
+        source_paths if isinstance(source_paths, dict) else None,
+        byte_sha_cache,
+        stripped_cache,
     )
 
     if closure_set != live_bfs_closure:
@@ -588,17 +661,13 @@ def check_tier_a_core(
             if not src_file.is_file():
                 stale_sources.append(f"missing-file:{rel_path}")
             else:
-                src_text = src_file.read_text(encoding="utf-8")
-                live_sha = hashlib.sha256(src_text.encode("utf-8")).hexdigest()
+                live_sha, stripped_src = _load_and_strip_cached(
+                    src_file, byte_sha_cache, stripped_cache
+                )
                 if live_sha != source_sha256.get(mod):
                     stale_sources.append(f"stale:{rel_path}")
-                # Cross-check top-level non-private declarations in live source vs receipt declarations[]
                 rnames = decls_by_module.get(mod, set())
-                stripped_src = strip_lean_comments(src_text)
-                for _kind, raw_nm in _TOP_DECL_RE.findall(stripped_src):
-                    nm = raw_nm[7:] if raw_nm.startswith("_root_.") else raw_nm
-                    if not any(rn == nm or rn.endswith("." + nm) for rn in rnames):
-                        missing_source_decls.append(f"{mod}.{nm}")
+                missing_source_decls.extend(_find_missing_source_decls(mod, stripped_src, rnames))
         if stale_sources:
             base_errors.append(
                 f"Tier A core has {len(stale_sources)} missing/stale/mismatched source hash(es): {stale_sources[:5]}"
@@ -950,7 +1019,7 @@ def check_completion(
 
 
 def _match_bare_true_body(code_only: str, body_start: int) -> int | None:
-    """Match bare or parenthesized `True` after `=>`/`↦`, rejecting compound propositions."""
+    """Match bare or parenthesized `True`/`_root_.True` after `=>`/`↦`, rejecting compound propositions."""
     n = len(code_only)
     pos = body_start
     while pos < n and code_only[pos].isspace():
@@ -961,9 +1030,14 @@ def _match_bare_true_body(code_only: str, body_start: int) -> int | None:
         pos += 1
         while pos < n and code_only[pos].isspace():
             pos += 1
-    if not code_only.startswith("True", pos):
+    matched_len = None
+    if code_only.startswith("_root_.True", pos):
+        matched_len = 11
+    elif code_only.startswith("True", pos):
+        matched_len = 4
+    if matched_len is None:
         return None
-    after_true = pos + 4
+    after_true = pos + matched_len
     if after_true < n and code_only[after_true] in _IDENT_CONT:
         return None
     pos = after_true
@@ -1041,7 +1115,7 @@ def _is_trivial_true_decl(code_only: str, match_end: int) -> bool:
     if colon_idx < 0:
         return True
     ret_type = _unwrap_outer_parens(code_only[colon_idx + 1 : body_idx])
-    return ret_type == "True"
+    return ret_type in ("True", "_root_.True")
 
 
 def scan_flagship_lean_files(
@@ -1141,7 +1215,7 @@ def scan_flagship_lean_files(
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EndogenousDetectionRace.lean",
     )
     decl_patterns = part_c_cfg.get("promotion_declaration_patterns") or [
-        r"\b(?:theorem|lemma|def|structure|inductive)\s+[A-Za-z0-9_']*(?:[Pp]artC|part_c|[Ee]ndogenousDiscovery|endogenous_discovery)[A-Za-z0-9_']*"
+        r"\b(?:theorem|lemma|def|structure|inductive)\s+[\w']*(?:[Pp]artC|part_c|[Ee]ndogenousDiscovery|endogenous_discovery)[\w']*"
     ]
     allow_ns = bool(part_c_cfg.get("allow_part_c_namespace", True))
     reject_trivial = bool(part_c_cfg.get("reject_trivial_true_stub", True))
@@ -1174,7 +1248,7 @@ def scan_flagship_lean_files(
                     if end_ns
                     else part_c_code[ns_m.end() :]
                 )
-                for dm in re.finditer(r"\b(?:theorem|lemma)\s+([\w'.]+)", ns_slice):
+                for dm in re.finditer(r"\b(?:theorem|lemma)\s+((?:«[^»\n]+»|[\w\'.])+)", ns_slice):
                     q_name = f"PartC.{dm.group(1)}"
                     if reject_trivial and _is_trivial_true_decl(ns_slice, dm.end()):
                         if q_name not in part_c_rejected_trivial:

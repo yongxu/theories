@@ -15,34 +15,42 @@ Theorems and lemmas are individually listed; definitions and type declarations s
 <a id="module-4f163d2d5ad0"></a>
 
 <details>
-<summary>EmpiricalLoopCracks.lean — 15 explicit declarations</summary>
+<summary>EmpiricalLoopCracks.lean — 23 explicit declarations</summary>
 
 [Source](../../../../experiments/empirical-closed-loop/lean/EmpiricalLoopCracks.lean) · [Package notes](../../../../experiments/README.md) · No direct module-documentation link found
 
 `experiments/empirical-closed-loop/lean/EmpiricalLoopCracks.lean`
 
-Imports: `Becoming.PremiseRecognition`, `Becoming.SeamLoop`
+Imports: `Becoming.PremiseRecognition`, `Becoming.PerformativeRecognition`, `Becoming.CausalConeDownstream`, `Becoming.SeamLoop`
 
 | Theorem or lemma | Line |
 |---|---:|
-| [EmpiricalLoopCracks.actuation_latency_late_if_breach_within_delay](../../../../experiments/empirical-closed-loop/lean/EmpiricalLoopCracks.lean#L23) | 23 |
-| [EmpiricalLoopCracks.bounded_growth_trajectory_le](../../../../experiments/empirical-closed-loop/lean/EmpiricalLoopCracks.lean#L31) | 31 |
-| [EmpiricalLoopCracks.headroom_reserve_prevents_breach_during_latency](../../../../experiments/empirical-closed-loop/lean/EmpiricalLoopCracks.lean#L52) | 52 |
-| [EmpiricalLoopCracks.wal_underestimated_rate_breach_witness](../../../../experiments/empirical-closed-loop/lean/EmpiricalLoopCracks.lean#L66) | 66 |
-| [EmpiricalLoopCracks.wal_v1_vs_v2_latency_witness](../../../../experiments/empirical-closed-loop/lean/EmpiricalLoopCracks.lean#L75) | 75 |
-| [EmpiricalLoopCracks.fiber_witness_refutes_factorizing_cert](../../../../experiments/empirical-closed-loop/lean/EmpiricalLoopCracks.lean#L84) | 84 |
-| [EmpiricalLoopCracks.trajectory_distNat_le_cumulative](../../../../experiments/empirical-closed-loop/lean/EmpiricalLoopCracks.lean#L101) | 101 |
-| [EmpiricalLoopCracks.cumulativeShift_le_mul](../../../../experiments/empirical-closed-loop/lean/EmpiricalLoopCracks.lean#L118) | 118 |
-| [EmpiricalLoopCracks.trajectory_end_shift_le_mul_step_bound](../../../../experiments/empirical-closed-loop/lean/EmpiricalLoopCracks.lean#L132) | 132 |
-| [EmpiricalLoopCracks.compounding_exceeds_one_step_envelope](../../../../experiments/empirical-closed-loop/lean/EmpiricalLoopCracks.lean#L144) | 144 |
-| [EmpiricalLoopCracks.static_baseline_conflates_common_drift](../../../../experiments/empirical-closed-loop/lean/EmpiricalLoopCracks.lean#L177) | 177 |
-| [EmpiricalLoopCracks.control_differencing_cancels_common_drift](../../../../experiments/empirical-closed-loop/lean/EmpiricalLoopCracks.lean#L195) | 195 |
-| [EmpiricalLoopCracks.control_drift_vs_differencing_witness](../../../../experiments/empirical-closed-loop/lean/EmpiricalLoopCracks.lean#L201) | 201 |
+| [EmpiricalLoopCracks.actuation_latency_late_if_breach_within_delay](../../../../experiments/empirical-closed-loop/lean/EmpiricalLoopCracks.lean#L28) | 28 |
+| [EmpiricalLoopCracks.bounded_growth_trajectory_le](../../../../experiments/empirical-closed-loop/lean/EmpiricalLoopCracks.lean#L36) | 36 |
+| [EmpiricalLoopCracks.headroom_reserve_prevents_breach_during_latency](../../../../experiments/empirical-closed-loop/lean/EmpiricalLoopCracks.lean#L57) | 57 |
+| [EmpiricalLoopCracks.wal_underestimated_rate_breach_witness](../../../../experiments/empirical-closed-loop/lean/EmpiricalLoopCracks.lean#L71) | 71 |
+| [EmpiricalLoopCracks.wal_v1_vs_v2_latency_witness](../../../../experiments/empirical-closed-loop/lean/EmpiricalLoopCracks.lean#L80) | 80 |
+| [EmpiricalLoopCracks.fiber_witness_refutes_factorizing_cert](../../../../experiments/empirical-closed-loop/lean/EmpiricalLoopCracks.lean#L89) | 89 |
+| [EmpiricalLoopCracks.trajectory_distNat_le_cumulative](../../../../experiments/empirical-closed-loop/lean/EmpiricalLoopCracks.lean#L106) | 106 |
+| [EmpiricalLoopCracks.cumulativeShift_le_mul](../../../../experiments/empirical-closed-loop/lean/EmpiricalLoopCracks.lean#L123) | 123 |
+| [EmpiricalLoopCracks.trajectory_end_shift_le_mul_step_bound](../../../../experiments/empirical-closed-loop/lean/EmpiricalLoopCracks.lean#L137) | 137 |
+| [EmpiricalLoopCracks.compounding_exceeds_one_step_envelope](../../../../experiments/empirical-closed-loop/lean/EmpiricalLoopCracks.lean#L149) | 149 |
+| [EmpiricalLoopCracks.static_baseline_conflates_common_drift](../../../../experiments/empirical-closed-loop/lean/EmpiricalLoopCracks.lean#L182) | 182 |
+| [EmpiricalLoopCracks.control_differencing_cancels_common_drift](../../../../experiments/empirical-closed-loop/lean/EmpiricalLoopCracks.lean#L200) | 200 |
+| [EmpiricalLoopCracks.control_drift_vs_differencing_witness](../../../../experiments/empirical-closed-loop/lean/EmpiricalLoopCracks.lean#L206) | 206 |
+| [EmpiricalLoopCracks.deferred_burst_plus_throttled_window_le](../../../../experiments/empirical-closed-loop/lean/EmpiricalLoopCracks.lean#L216) | 216 |
+| [EmpiricalLoopCracks.deferred_breach_implies_burst_exceeded_estimate](../../../../experiments/empirical-closed-loop/lean/EmpiricalLoopCracks.lean#L239) | 239 |
+| [EmpiricalLoopCracks.batch3_seed3112_ewma_deferral_witness](../../../../experiments/empirical-closed-loop/lean/EmpiricalLoopCracks.lean#L256) | 256 |
+| [EmpiricalLoopCracks.larger_reserve_monotonically_enlarges_trigger_set](../../../../experiments/empirical-closed-loop/lean/EmpiricalLoopCracks.lean#L264) | 264 |
+| [EmpiricalLoopCracks.batch3_stationary_false_alarm_overshoot_witness](../../../../experiments/empirical-closed-loop/lean/EmpiricalLoopCracks.lean#L270) | 270 |
+| [EmpiricalLoopCracks.live_static_schedule_evasion_bridge](../../../../experiments/empirical-closed-loop/lean/EmpiricalLoopCracks.lean#L279) | 279 |
+| [EmpiricalLoopCracks.total_detection_plus_actuation_latency_iff](../../../../experiments/empirical-closed-loop/lean/EmpiricalLoopCracks.lean#L291) | 291 |
+| [EmpiricalLoopCracks.live_total_latency_threshold_witness](../../../../experiments/empirical-closed-loop/lean/EmpiricalLoopCracks.lean#L301) | 301 |
 
 Definitions and types:
 
-- `def` [EmpiricalLoopCracks.cumulativeShift](../../../../experiments/empirical-closed-loop/lean/EmpiricalLoopCracks.lean#L95) (L95)
-- `def` [EmpiricalLoopCracks.compoundingDriftWitness](../../../../experiments/empirical-closed-loop/lean/EmpiricalLoopCracks.lean#L140) (L140)
+- `def` [EmpiricalLoopCracks.cumulativeShift](../../../../experiments/empirical-closed-loop/lean/EmpiricalLoopCracks.lean#L100) (L100)
+- `def` [EmpiricalLoopCracks.compoundingDriftWitness](../../../../experiments/empirical-closed-loop/lean/EmpiricalLoopCracks.lean#L145) (L145)
 
 </details>
 
