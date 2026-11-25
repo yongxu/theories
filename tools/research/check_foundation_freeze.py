@@ -91,10 +91,33 @@ _LEAN_IDENT_RE = re.compile(r"(?:«[^»\n]+»|[\w']+)(?:\.(?:«[^»\n]+»|[\w']+
 _BINDER_IDENT_RE = re.compile(r"(?:«[^»\n]+»|[\w']+)")
 _FUN_KW_RE = re.compile(r"(?<![\w.\'«»])(?:fun|λ)(?=\s|\()")
 _ANY_AXIOM_DECL_RE = re.compile(
-    r"^[ \t]*(?:@\[[^\]]+\]\s+|(?:private|protected|local|scoped|noncomputable|partial|unsafe)\s+)*"
-    r"axiom\s+(" + _LEAN_TOKEN + r")(?=\s|[:(\[{⦃]|$)",
-    re.M,
+    r"(?<![\w.'«»])axiom\s+(" + _LEAN_TOKEN + r")(?=\s|[:(\[{⦃]|$)"
 )
+_MODIFIER_LINE_RE = re.compile(
+    r"^(?:@\[[^\]]+\]|private|protected|local|scoped|noncomputable|partial|unsafe|"
+    r"(?:set_option|open|universe|variable|attribute)\b.*\bin)"
+    r"(?:\s+(?:@\[[^\]]+\]|private|protected|local|scoped|noncomputable|partial|unsafe|"
+    r"(?:set_option|open|universe|variable|attribute)\b.*\bin))*\s*$"
+)
+_PRIVATE_KW_RE = re.compile(r"(?<![\w.'«»])private(?![\w.'«»])")
+
+
+def _has_preceding_private_modifier(stripped_src: str, match_start: int) -> bool:
+    """Walk backwards across preceding modifier/attribute lines for a `private` modifier."""
+    line_start = stripped_src.rfind("\n", 0, match_start)
+    pos = line_start
+    while pos > 0:
+        prev_nl = stripped_src.rfind("\n", 0, pos)
+        line = stripped_src[prev_nl + 1 : pos].strip()
+        pos = prev_nl
+        if not line:
+            continue
+        if not _MODIFIER_LINE_RE.match(line):
+            break
+        cleaned = re.sub(r"@\[[^\]]*\]", " ", line)
+        if _PRIVATE_KW_RE.search(cleaned):
+            return True
+    return False
 _ANCHOR_FIREWALL_RE = re.compile(
     r"(?:K6EthicsFirewallProp|masterSpine_cannot_entail_unrestricted|whole_becoming_master_theorem|seamLoop_metaethical_firewall)"
 )
@@ -557,6 +580,8 @@ def _find_missing_source_decls(
             fq_name = ".".join(full)
             if sm.group(7) == "axiom" and source_axioms_out is not None:
                 source_axioms_out[fq_name] = ["<source-axiom>"]
+            if _has_preceding_private_modifier(stripped_src, sm.start()):
+                continue
             if full not in rnames_tuples:
                 missing.append(f"{mod_name}:{fq_name}")
     if source_axioms_out is not None:
@@ -1260,7 +1285,28 @@ def _unwrap_span_parens(code_only: str, start: int, end: int) -> tuple[int, int]
     return s, e
 
 
+_ANCHOR_LAW_SPECS: dict[str, tuple[str, tuple[str, ...], tuple[str, ...]]] = {
+    "K6EthicsFirewallProp": (
+        "MasterLaw",
+        ("_p", "_f", "MasterLaw"),
+        ("Pos", "F", "_p", "_f", "D", "MasterLaw"),
+    ),
+    "masterSpine_cannot_entail_unrestricted": (
+        "MasterLaw",
+        ("MasterLaw", "p", "f", "holds"),
+        ("Pos", "F", "D", "MasterLaw", "p", "f", "d", "holds"),
+    ),
+    "seamLoop_metaethical_firewall": (
+        "SeamLaw",
+        ("p", "f", "SeamLaw", "holds", "sig", "outside"),
+        ("Pos", "F", "D", "p", "f", "SeamLaw", "d", "holds", "sig", "region", "outside"),
+    ),
+}
+
+
 def _at_call_stop(code_only: str, pos: int, lambda_mode: bool = False) -> bool:
+    if lambda_mode and code_only.startswith("=>", pos):
+        return False
     stop_2 = _CALL_LAMBDA_STOP_2 if lambda_mode else _CALL_STOP_2
     stop_1 = _CALL_LAMBDA_STOP_1 if lambda_mode else _CALL_STOP_1
     for tok in stop_2:
@@ -1283,6 +1329,12 @@ def _iter_anchor_call_arg_spans(code_only: str, start: int) -> list[tuple[int, i
     while pos < end_limit:
         while pos < end_limit and code_only[pos].isspace():
             pos += 1
+        if pos < end_limit and code_only.startswith("<|", pos):
+            pos += 2
+            continue
+        if pos < end_limit and code_only[pos] == "$":
+            pos += 1
+            continue
         if pos >= end_limit or _at_call_stop(code_only, pos, lambda_mode=False):
             break
         ch = code_only[pos]
@@ -1312,6 +1364,9 @@ def _iter_anchor_call_arg_spans(code_only: str, start: int) -> list[tuple[int, i
                         stack.pop()
                     pos += 1
                     continue
+                if code_only.startswith("=>", pos):
+                    pos += 2
+                    continue
                 if c in _CALL_OPEN_DELIMS:
                     stack.append(_CALL_OPEN_DELIMS[c])
                     pos += 1
@@ -1325,7 +1380,9 @@ def _iter_anchor_call_arg_spans(code_only: str, start: int) -> list[tuple[int, i
             arg_start = pos
             while pos < end_limit:
                 c = code_only[pos]
-                if c.isspace() or c in _CALL_OPEN_DELIMS or c in _CALL_CLOSE_DELIMS:
+                if c.isspace() or c in _CALL_OPEN_DELIMS or c in _CALL_CLOSE_DELIMS or c == "$":
+                    break
+                if code_only.startswith("<|", pos):
                     break
                 if any(code_only.startswith(tok, pos) for tok in _CALL_STOP_2) or c in _CALL_STOP_1:
                     break
@@ -1334,6 +1391,69 @@ def _iter_anchor_call_arg_spans(code_only: str, start: int) -> list[tuple[int, i
                 break
             args.append((arg_start, pos))
     return args
+
+
+def _split_named_arg(code_only: str, start: int, end: int) -> tuple[str, int, int] | None:
+    """If `code_only[start:end]` is `<ident> := <expr>`, return `(name, rhs_start, end)`."""
+    pos = start
+    while pos < end and code_only[pos].isspace():
+        pos += 1
+    bm = _BINDER_IDENT_RE.match(code_only, pos)
+    if bm is None or bm.end() >= end:
+        return None
+    name = bm.group(0)
+    pos = bm.end()
+    while pos < end and code_only[pos].isspace():
+        pos += 1
+    if not code_only.startswith(":=", pos) or pos + 2 > end:
+        return None
+    rhs_start = pos + 2
+    while rhs_start < end and code_only[rhs_start].isspace():
+        rhs_start += 1
+    return (name, rhs_start, end)
+
+
+def _extract_anchor_law_arg_span(
+    anchor_name: str,
+    code_only: str,
+    am_start: int,
+    am_end: int,
+) -> tuple[int, int] | None:
+    """Bind positional/named/implicit arguments to an anchor and return its law predicate span."""
+    spec_entry = _ANCHOR_LAW_SPECS.get(anchor_name)
+    if spec_entry is None:
+        return None
+    law_param, explicit_params, all_params = spec_entry
+    k = am_start - 1
+    while k >= 0 and (code_only[k] in _IDENT_CONT or code_only[k] in "«»"):
+        k -= 1
+    at_prefixed = k >= 0 and code_only[k] == "@"
+    remaining = list(all_params if at_prefixed else explicit_params)
+    bound: dict[str, tuple[int, int]] = {}
+    for a_start, a_end in _iter_anchor_call_arg_spans(code_only, am_end):
+        opener = code_only[a_start]
+        if opener in ("{", "⦃") and not at_prefixed:
+            inner_s, inner_e = _unwrap_span_parens(code_only, a_start + 1, a_end - 1)
+            named = _split_named_arg(code_only, inner_s, inner_e)
+            if named is not None:
+                name, rhs_s, rhs_e = named
+                bound[name] = (rhs_s, rhs_e)
+                if name in remaining:
+                    remaining.remove(name)
+            continue
+        if opener == "(":
+            in_s, in_e = _unwrap_span_parens(code_only, a_start, a_end)
+            named = _split_named_arg(code_only, in_s, in_e)
+            if named is not None:
+                name, rhs_s, rhs_e = named
+                bound[name] = (rhs_s, rhs_e)
+                if name in remaining:
+                    remaining.remove(name)
+                continue
+        if remaining:
+            pname = remaining.pop(0)
+            bound[pname] = (a_start, a_end)
+    return bound.get(law_param)
 
 
 def _is_lean_unit_ident(token: str) -> bool:
@@ -1553,22 +1673,27 @@ def scan_flagship_lean_files(
                 collapsed = re.sub(r"\s+", " ", code_only[fm.start() : body_end]).strip()[:160]
                 h_hits.append({"line": line_num, "snippet": collapsed})
         for am in _ANCHOR_FIREWALL_RE.finditer(code_only):
-            for a_start, a_end in _iter_anchor_call_arg_spans(code_only, am.end()):
-                in_start, in_end = _unwrap_span_parens(code_only, a_start, a_end)
-                fm = _FUN_KW_RE.match(code_only, in_start)
-                if fm is None:
-                    continue
-                body_end = _match_hollow_unit_lambda(code_only, fm.end(), require_unit_type=False)
-                if (
-                    body_end is not None
-                    and body_end <= in_end
-                    and code_only[body_end:in_end].strip() == ""
-                    and body_end not in seen_ends
-                ):
-                    seen_ends.add(body_end)
-                    line_num = code_only.count("\n", 0, fm.start()) + 1
-                    collapsed = re.sub(r"\s+", " ", code_only[am.start() : a_end]).strip()[:160]
-                    h_hits.append({"line": line_num, "snippet": collapsed})
+            law_span = _extract_anchor_law_arg_span(
+                am.group(0), code_only, am.start(), am.end()
+            )
+            if law_span is None:
+                continue
+            a_start, a_end = law_span
+            in_start, in_end = _unwrap_span_parens(code_only, a_start, a_end)
+            fm = _FUN_KW_RE.match(code_only, in_start)
+            if fm is None:
+                continue
+            body_end = _match_hollow_unit_lambda(code_only, fm.end(), require_unit_type=False)
+            if (
+                body_end is not None
+                and body_end <= in_end
+                and code_only[body_end:in_end].strip() == ""
+                and body_end not in seen_ends
+            ):
+                seen_ends.add(body_end)
+                line_num = code_only.count("\n", 0, fm.start()) + 1
+                collapsed = re.sub(r"\s+", " ", code_only[am.start() : a_end]).strip()[:160]
+                h_hits.append({"line": line_num, "snippet": collapsed})
         h_hits.sort(key=lambda h: h["line"])
 
         if f_hits:
