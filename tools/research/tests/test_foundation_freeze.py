@@ -10,6 +10,7 @@ import copy
 import hashlib
 import json
 from pathlib import Path
+import re
 import subprocess
 import sys
 import tempfile
@@ -1355,6 +1356,109 @@ class FoundationFreezeVerifierTest(unittest.TestCase):
             rep_ok = cff.evaluate_freeze(root, strict_post_surgery=True)
             self.assertTrue(rep_ok["ok"])
             self.assertEqual(rep_ok["flagship_scan"]["hollow_firewall_hits_total"], 0)
+
+    def test_r10_non_becoming_archive_redirect_rejected(self) -> None:
+        with tempfile.TemporaryDirectory(prefix="freeze-r10-canon-") as tmp:
+            root = Path(tmp)
+            spec = _build_synthetic_repo(root, post_surgery_clean=True)
+            verif_path = root / spec["paths"]["core_verification"]
+            verif = json.loads(verif_path.read_text(encoding="utf-8"))
+            lean_root = verif_path.parent.parent
+            arch_file = lean_root / "becoming/becoming-checks/20261125T000000Z/GenerativeCore.lean"
+            arch_src = _wrap_mod("GenerativeCore", "theorem extra_archive_only : 1 = 1 := rfl")
+            _write_text(arch_file, arch_src)
+            arch_sha = _sha256(arch_src)
+            verif["core_closure"].append("GenerativeCore")
+            verif["source_paths"]["GenerativeCore"] = "becoming/becoming-checks/20261125T000000Z/GenerativeCore.lean"
+            verif["source_sha256"]["GenerativeCore"] = arch_sha
+            verif["modules"].append({
+                "module": "GenerativeCore",
+                "theorems": 1,
+                "declarations": [{"kind": "theorem", "name": "GenerativeCore.extra_archive_only"}],
+                "axiom_dependencies": {"GenerativeCore.extra_archive_only": []},
+            })
+            _write_json(verif_path, verif)
+            rep = cff.evaluate_freeze(root, strict_post_surgery=False)
+            self.assertFalse(rep["base_invariants_ok"])
+            self.assertTrue(
+                any("noncanonical-path:GenerativeCore:" in s for s in rep["tier_a_core"]["stale_sources"])
+            )
+
+    def test_r10_recorded_axiom_kind_with_empty_deps_rejected(self) -> None:
+        with tempfile.TemporaryDirectory(prefix="freeze-r10-axkind-") as tmp:
+            root = Path(tmp)
+            spec = _build_synthetic_repo(root, post_surgery_clean=True)
+            seam_path = root / spec["flagship_lean_files"][1]
+            seam_orig = seam_path.read_text(encoding="utf-8")
+            seam_new = seam_orig.replace("\nend Becoming.SeamLoop", "\naxiom unrecorded : False\nend Becoming.SeamLoop")
+            _write_text(seam_path, seam_new)
+            verif_path = root / spec["paths"]["core_verification"]
+            verif = json.loads(verif_path.read_text(encoding="utf-8"))
+            verif["source_sha256"]["Becoming.SeamLoop"] = _sha256(seam_new)
+            for me in verif["modules"]:
+                if me["module"] == "Becoming.SeamLoop":
+                    me["declarations"].append({"kind": "axiom", "name": "Becoming.SeamLoop.unrecorded"})
+                    me["axiom_dependencies"]["Becoming.SeamLoop.unrecorded"] = []
+            _write_json(verif_path, verif)
+            rep = cff.evaluate_freeze(root, strict_post_surgery=False)
+            self.assertFalse(rep["base_invariants_ok"])
+            self.assertGreaterEqual(rep["tier_a_core"]["nonempty_authored_axioms_count"], 1)
+
+    def test_r10_long_comment_before_anchor_hollow_firewall_caught(self) -> None:
+        with tempfile.TemporaryDirectory(prefix="freeze-r10-longcmt-") as tmp:
+            root = Path(tmp)
+            spec = _build_synthetic_repo(root, post_surgery_clean=True)
+            ms_path = root / spec["flagship_lean_files"][0]
+            ms_orig = ms_path.read_text(encoding="utf-8")
+            pad = "x" * 250
+            ms_new = ms_orig.replace(
+                "\nend Becoming.MasterSpine",
+                f"\ndef fwCall : Prop := K6EthicsFirewallProp Unit /-- {pad} -/ (fun _ => True)\nend Becoming.MasterSpine",
+            )
+            _write_text(ms_path, ms_new)
+            verif_path = root / spec["paths"]["core_verification"]
+            verif = json.loads(verif_path.read_text(encoding="utf-8"))
+            verif["source_sha256"]["Becoming.MasterSpine"] = _sha256(ms_new)
+            for me in verif["modules"]:
+                if me["module"] == "Becoming.MasterSpine":
+                    me["declarations"].append({"kind": "def", "name": "Becoming.MasterSpine.fwCall"})
+                    me["axiom_dependencies"]["Becoming.MasterSpine.fwCall"] = []
+            _write_json(verif_path, verif)
+            rep = cff.evaluate_freeze(root, strict_post_surgery=True)
+            self.assertFalse(rep["ok"])
+            self.assertEqual(rep["flagship_scan"]["hollow_firewall_hits_total"], 1)
+
+    def test_r10_noncomputable_section_part_c_promoted(self) -> None:
+        with tempfile.TemporaryDirectory(prefix="freeze-r10-ncsec-") as tmp:
+            root = Path(tmp)
+            spec = _build_synthetic_repo(root, post_surgery_clean=True)
+            edr_path = root / spec["flagship_lean_files"][6]
+            verif_path = root / spec["paths"]["core_verification"]
+            src = _wrap_mod(
+                "Becoming.EndogenousDetectionRace",
+                "noncomputable section PartC\ntheorem nc_watch : 1 = 1 := rfl\nend PartC",
+            )
+            _write_text(edr_path, src)
+            verif = json.loads(verif_path.read_text(encoding="utf-8"))
+            verif["source_sha256"]["Becoming.EndogenousDetectionRace"] = _sha256(src)
+            for me in verif["modules"]:
+                if me["module"] == "Becoming.EndogenousDetectionRace":
+                    me["declarations"] = [{"kind": "theorem", "name": "Becoming.EndogenousDetectionRace.nc_watch"}]
+                    me["axiom_dependencies"] = {"Becoming.EndogenousDetectionRace.nc_watch": []}
+                    me["theorems"] = 1
+            _write_json(verif_path, verif)
+            rep = cff.evaluate_freeze(root, strict_post_surgery=True)
+            self.assertTrue(rep["ok"])
+            self.assertTrue(rep["flagship_scan"]["part_c_promoted"])
+            self.assertIn("nc_watch", rep["flagship_scan"]["part_c_receipt_matched"])
+
+    def test_r10_json_spec_hollow_patterns_reject_quoted_root_unit(self) -> None:
+        spec = json.loads(SPEC_PATH.read_text(encoding="utf-8"))
+        bar2 = next(b for b in spec["freeze_bar"] if b["id"] == "bar_2_subtraction_honesty_surgery")
+        pats = [re.compile(p, re.S) for p in bar2["hollow_firewall_patterns"]]
+        self.assertFalse(any(p.search("fun (_ : «_root_.Unit») => True") for p in pats))
+        self.assertTrue(any(p.search("fun (_ : _root_.«Unit») => True") for p in pats))
+        self.assertTrue(any(p.search("fun (_ : (Unit) ) => True") for p in pats))
 
 
 if __name__ == "__main__":

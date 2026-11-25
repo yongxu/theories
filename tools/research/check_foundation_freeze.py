@@ -70,12 +70,21 @@ _SCOPE_SEP = r"(?:[ \t]+|(?:[ \t]*\r?\n)+[ \t]+)"
 _SCOPE_DECL_SCAN_RE = re.compile(
     r"^[ \t]*(?:"
     r"(namespace)" + _SCOPE_SEP + r"(" + _LEAN_TOKEN + r")"
-    r"|(section)(?:" + _SCOPE_SEP + _SCOPE_KW_LOOKAHEAD + r"(" + _LEAN_TOKEN + r"))?(?=[ \t]*$)"
+    r"|(?:noncomputable\s+)?(section)(?:" + _SCOPE_SEP + _SCOPE_KW_LOOKAHEAD + r"(" + _LEAN_TOKEN + r"))?(?=[ \t]*$)"
     r"|(end)(?:" + _SCOPE_SEP + _SCOPE_KW_LOOKAHEAD + r"(" + _LEAN_TOKEN + r"))?(?=[ \t]*$)"
     r"|(?:" + _DECL_MODS + r")(theorem|lemma|def|abbrev|structure|inductive|class|axiom|opaque)\s+(" + _LEAN_TOKEN + r")(?=\s|[:(\[{⦃]|$)"
     r"|(?:" + _DECL_MODS + r")instance(?:\s*\(\s*priority\s*:=[^)]+\))?\s+(" + _LEAN_TOKEN + r")(?=\s|[:(\[{⦃]|$)"
     r")",
     re.M,
+)
+_EXACT_NON_BECOMING_PATHS = {
+    "GenerativeCore": "GenerativeCore.lean",
+    "RelationalRenewal": "deeper/RelationalRenewal.lean",
+    "InquirySufficiency": "inquiry-root/sufficiency/InquirySufficiency.lean",
+}
+_NEXT_DECL_BOUNDARY_RE = re.compile(
+    r"\n[ \t]*(?:@\[[^\]]+\]\s+|(?:protected|private|local|scoped|noncomputable|partial|unsafe)\s+)*"
+    r"(?:theorem|lemma|def|abbrev|structure|inductive|class|instance|axiom|opaque|namespace|section|end)\b"
 )
 _LEAN_IDENT_RE = re.compile(r"(?:«[^»\n]+»|[\w']+)(?:\.(?:«[^»\n]+»|[\w']+))*")
 _BINDER_IDENT_RE = re.compile(r"(?:«[^»\n]+»|[\w']+)")
@@ -461,6 +470,21 @@ def _load_and_strip_cached(
     return byte_sha_cache[src_file], stripped_cache[src_file]
 
 
+def _is_canonical_tier_a_path(mod_name: str, rel_path: str) -> bool:
+    """Validate canonical source path mapping and reject `*-checks` / archive paths."""
+    if not rel_path or rel_path.startswith("/"):
+        return False
+    parts = Path(rel_path).parts
+    if any(p in ("..", ".") or p == "checks" or p.endswith("-checks") for p in parts):
+        return False
+    if mod_name in _EXACT_NON_BECOMING_PATHS:
+        return rel_path == _EXACT_NON_BECOMING_PATHS[mod_name]
+    tail = mod_name.replace(".", "/") + ".lean"
+    if mod_name == "Becoming" or mod_name.startswith("Becoming."):
+        return rel_path == f"becoming/{tail}"
+    return rel_path == tail or rel_path.endswith("/" + tail)
+
+
 def _compute_live_import_closure(
     lean_root: Path,
     roots: set[str],
@@ -473,8 +497,8 @@ def _compute_live_import_closure(
     while queue:
         mod = queue.pop()
         rel = source_paths.get(mod) if isinstance(source_paths, dict) else None
-        if not isinstance(rel, str) or not rel:
-            rel = "becoming/" + mod.replace(".", "/") + ".lean"
+        if not isinstance(rel, str) or not _is_canonical_tier_a_path(mod, rel):
+            rel = _EXACT_NON_BECOMING_PATHS.get(mod, "becoming/" + mod.replace(".", "/") + ".lean")
         src_file = lean_root / rel
         if not src_file.is_file():
             continue
@@ -493,6 +517,7 @@ def _find_missing_source_decls(
     mod_name: str,
     stripped_src: str,
     receipt_decl_names: set[str],
+    source_axioms_out: dict[str, list[str]] | None = None,
 ) -> list[str]:
     rnames_tuples = {_split_lean_name(rn) for rn in receipt_decl_names}
     stack: list[tuple[int, str, str | None, bool]] = []
@@ -523,8 +548,11 @@ def _find_missing_source_decls(
             else:
                 ns_parts = [comp for _, kind, comp, _ in stack if kind == "ns" and comp is not None]
                 full = tuple(ns_parts) + comps
+            fq_name = ".".join(full)
+            if sm.group(7) == "axiom" and source_axioms_out is not None:
+                source_axioms_out[fq_name] = ["<source-axiom>"]
             if full not in rnames_tuples:
-                missing.append(f"{mod_name}:{'.'.join(full)}")
+                missing.append(f"{mod_name}:{fq_name}")
     return missing
 
 
@@ -658,6 +686,8 @@ def check_tier_a_core(
                 mod_decl_names.add(d_name)
                 if d_name not in ax_deps or not isinstance(ax_deps[d_name], list):
                     missing_ax_for_mod = True
+                if isinstance(d_item, dict) and d_item.get("kind") == "axiom":
+                    nonempty_authored.setdefault(mod_name, {})[d_name] = ["<authored-axiom>"]
             if missing_ax_for_mod:
                 incomplete_axiom_modules.append(mod_name)
 
@@ -706,13 +736,7 @@ def check_tier_a_core(
             f"Tier A modules[] != live import closure (missing={missing_rep[:5]}, extra={extra_rep[:5]})"
         )
 
-    nonempty_decl_count = sum(len(v) for v in nonempty_authored.values())
     max_allowed = int(tier_a_cfg.get("max_nonempty_authored_axioms", 0))
-    if nonempty_decl_count > max_allowed:
-        base_errors.append(
-            f"Tier A has {nonempty_decl_count} declaration(s) with nonempty authored axiom dependencies "
-            f"(modules: {sorted(nonempty_authored.keys())})"
-        )
 
     missing_core_modules = [m for m in required_core if m not in core_set]
     if missing_core_modules:
@@ -737,11 +761,7 @@ def check_tier_a_core(
             if not isinstance(rel_path, str) or not rel_path:
                 stale_sources.append(f"invalid-path:{mod}")
                 continue
-            tail = mod.replace(".", "/") + ".lean"
-            if mod == "Becoming" or mod.startswith("Becoming."):
-                canon_ok = rel_path == f"becoming/{tail}"
-            else:
-                canon_ok = rel_path == tail or rel_path.endswith("/" + tail)
+            canon_ok = _is_canonical_tier_a_path(mod, rel_path)
             src_file = lean_root / rel_path
             resolved_src = src_file.resolve()
             if not canon_ok or not resolved_src.is_relative_to(lean_root_resolved):
@@ -762,7 +782,12 @@ def check_tier_a_core(
                 if live_sha != source_sha256.get(mod):
                     stale_sources.append(f"stale:{rel_path}")
                 rnames = decls_by_module.get(mod, set())
-                missing_source_decls.extend(_find_missing_source_decls(mod, stripped_src, rnames))
+                src_ax: dict[str, list[str]] = {}
+                missing_source_decls.extend(
+                    _find_missing_source_decls(mod, stripped_src, rnames, source_axioms_out=src_ax)
+                )
+                if src_ax:
+                    nonempty_authored.setdefault(mod, {}).update(src_ax)
         if stale_sources:
             base_errors.append(
                 f"Tier A core has {len(stale_sources)} missing/stale/mismatched source hash(es): {stale_sources[:5]}"
@@ -771,6 +796,13 @@ def check_tier_a_core(
             base_errors.append(
                 f"Tier A receipt modules[] missing {len(missing_source_decls)} source declaration(s): {missing_source_decls[:5]}"
             )
+
+    nonempty_decl_count = sum(len(v) for v in nonempty_authored.values())
+    if nonempty_decl_count > max_allowed:
+        base_errors.append(
+            f"Tier A has {nonempty_decl_count} declaration(s) with nonempty authored axiom dependencies "
+            f"(modules: {sorted(nonempty_authored.keys())})"
+        )
 
     market_names = data.get("market_names")
     market_dict = market_names if isinstance(market_names, dict) else {}
@@ -1113,6 +1145,19 @@ def check_completion(
     }
 
 
+def _anchor_window_end(code_only: str, start: int, max_non_ws: int = 240) -> int:
+    """Scan up to `max_non_ws` non-whitespace chars past anchor (stopping at next top-level decl)."""
+    nd = _NEXT_DECL_BOUNDARY_RE.search(code_only, start)
+    limit = nd.start() if nd else len(code_only)
+    non_ws = 0
+    pos = start
+    while pos < limit and non_ws < max_non_ws:
+        if not code_only[pos].isspace():
+            non_ws += 1
+        pos += 1
+    return pos
+
+
 def _is_lean_unit_ident(token: str) -> bool:
     return _split_lean_name(token) in (("Unit",), ("_root_", "Unit"))
 
@@ -1330,7 +1375,7 @@ def scan_flagship_lean_files(
                 collapsed = re.sub(r"\s+", " ", code_only[fm.start() : body_end]).strip()[:160]
                 h_hits.append({"line": line_num, "snippet": collapsed})
         for am in _ANCHOR_FIREWALL_RE.finditer(code_only):
-            win_end = min(len(code_only), am.end() + 180)
+            win_end = _anchor_window_end(code_only, am.end())
             for fm in _FUN_KW_RE.finditer(code_only, am.end(), win_end):
                 body_end = _match_hollow_unit_lambda(code_only, fm.end(), require_unit_type=False)
                 if body_end is not None and body_end not in seen_ends:
