@@ -52,10 +52,10 @@ To prevent circular self-certification without falling into brittle heuristics i
 
 ## 4. Open Audit Notes & Verification Scope Limits
 
-1. **Astra Round-11 open substantive notes (Layer 2 `independent_checks.py`):**
-   - `verify_la2_bridge_ledger`: checks `stepwise_details` only when present (`if "stepwise_details" in bridge_doc:`) and reconciles `late_endpoint_ties`, `calls_8_1_one_note`, and `in_time_ctrl_turned` — it does not reject omitting `stepwise_details`, emptying `late_step5_violations`/`late_step7_violations`, or changing `calls_8_1_no_note`.
-   - `verify_la4_bridge_ledger`: checks `v2_control_differenced_diagnostics` against all 480 raw run files when present (`if "v2_control_differenced_diagnostics" in bridge_doc:`), so omitting that optional section is accepted.
-2. **Read-only sandbox `/tmp` limit:** In Astra's read-only Codex sandbox (`task-736`, `task-801`), 2 of the unit tests using `tempfile.TemporaryDirectory()` (`test_freeze_enforcement_under_optimize_O`, `test_bridge_ledger_audits_and_g2_separable_subset`) and the CLI SQLite probe (`verify_sqlite_wal_mechanics_probe`) hit read-only temp-dir denial, whereas normal local execution passes all tests (`8/8`, `39/39`) and CLI checks with exit `0`. Both saved 40-seed batches and all 4 saved bridge JSONs pass inside the read-only sandbox directly without `/tmp`.
+1. **Astra Round-11 notes (CLOSED on commit tightening Layer-2 `independent_checks.py`):**
+   - `verify_la2_bridge_ledger` now **requires** `stepwise_details` (`isinstance(..., dict)`) and independently verifies every field (`late_endpoint_ties`, `late_step5_violations`, `late_step7_violations`, `calls_8_1_no_note`, `calls_8_1_one_note`, `in_time_ctrl_turned`) directly against `runs.json`.
+   - `verify_la4_bridge_ledger(..., require_v2_diagnostics=...)` now rejects omitting `v2_control_differenced_diagnostics` when `require_v2_diagnostics=True` (enforced on `bridge_la4_v2.json` in `main()` and unit-tested under `-O`).
+2. **Read-only sandbox `/tmp` limit:** In Astra's read-only Codex sandbox (`task-736`, `task-801`), 2 of the unit tests using `tempfile.TemporaryDirectory()` (`test_freeze_enforcement_under_optimize_O`, `test_bridge_ledger_audits_and_g2_separable_subset`) and the CLI SQLite probe (`verify_sqlite_wal_mechanics_probe`) hit read-only temp-dir denial, whereas normal local execution passes all tests (`8/8` Round-1 / extended `-O` suite) and CLI checks with exit `0`. Both saved 40-seed batches and all 4 saved bridge JSONs pass inside the read-only sandbox directly without `/tmp`.
 
 ---
 

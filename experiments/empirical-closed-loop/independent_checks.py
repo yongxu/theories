@@ -1411,25 +1411,39 @@ def verify_la2_bridge_ledger(
         return a[0] * b[1] == b[0] * a[1]
 
     raw_late_ties = sum(1 for r in late_runs if _ratio_eq(r["shares"][8], r["shares"][4]))
-    raw_late_step5 = sum(1 for r in late_runs if _ratio_lt(r["shares"][5], r["shares"][4]))
-    raw_late_step7 = sum(1 for r in late_runs if _ratio_lt(r["shares"][7], r["shares"][4]))
+    raw_late_step5_violations = [
+        {"seed": r["seed"], "step4": r["shares"][4], "step5": r["shares"][5]}
+        for r in late_runs
+        if _ratio_lt(r["shares"][5], r["shares"][4])
+    ]
+    raw_late_step7_violations = [
+        {"seed": r["seed"], "step4": r["shares"][4], "step7": r["shares"][7]}
+        for r in late_runs
+        if _ratio_lt(r["shares"][7], r["shares"][4])
+    ]
+    raw_late_step5 = len(raw_late_step5_violations)
+    raw_late_step7 = len(raw_late_step7_violations)
 
+    distinct_8_1_no_note: set[str] = set()
     distinct_8_1_one_note: dict[str, tuple[int, int]] = {}
     distinct_8_1_one_note_recs: dict[str, dict[str, Any]] = {}
     for r in runs:
         for rd in r["readings"]:
             sp = rd["spec"]
             pk = rd["picks"]
-            if sp["n_lists"] == 8 and sp["n_prose"] == 1 and not sp["report"] and sp["notes"]:
-                distinct_8_1_one_note[pk["key"]] = (pk["list"], pk["prose"])
-                distinct_8_1_one_note_recs[pk["key"]] = {
-                    "key": pk["key"],
-                    "seed": r["seed"],
-                    "cond": r["cond"],
-                    "step": sp["step"],
-                    "list": pk["list"],
-                    "prose": pk["prose"],
-                }
+            if sp["n_lists"] == 8 and sp["n_prose"] == 1 and not sp["report"]:
+                if not sp["notes"]:
+                    distinct_8_1_no_note.add(pk["key"])
+                else:
+                    distinct_8_1_one_note[pk["key"]] = (pk["list"], pk["prose"])
+                    distinct_8_1_one_note_recs[pk["key"]] = {
+                        "key": pk["key"],
+                        "seed": r["seed"],
+                        "cond": r["cond"],
+                        "step": sp["step"],
+                        "list": pk["list"],
+                        "prose": pk["prose"],
+                    }
 
     ledger = bridge_doc["ledger"]
     by_id = _verify_ledger_bucket_counts(ledger)
@@ -1522,14 +1536,18 @@ def verify_la2_bridge_ledger(
                 f"but la2_in_time_loss_caused_turn disagrees: {in_time_p!r}"
             )
 
-    if "stepwise_details" in bridge_doc:
-        sd = bridge_doc["stepwise_details"] or {}
-        if (
-            sd.get("late_endpoint_ties") != raw_late_ties
-            or sd.get("calls_8_1_one_note") != len(distinct_8_1_one_note)
-            or sd.get("in_time_ctrl_turned") != raw_ctrl_turned
-        ):
-            raise ValueError(f"LA2 stepwise_details disagree with raw corpus: {sd!r}")
+    sd = bridge_doc.get("stepwise_details")
+    if not isinstance(sd, dict):
+        raise ValueError("LA2 bridge missing required stepwise_details dict")
+    if (
+        sd.get("late_endpoint_ties") != raw_late_ties
+        or sd.get("late_step5_violations") != raw_late_step5_violations
+        or sd.get("late_step7_violations") != raw_late_step7_violations
+        or sd.get("calls_8_1_no_note") != len(distinct_8_1_no_note)
+        or sd.get("calls_8_1_one_note") != len(distinct_8_1_one_note)
+        or sd.get("in_time_ctrl_turned") != raw_ctrl_turned
+    ):
+        raise ValueError(f"LA2 stepwise_details disagree with raw corpus: {sd!r}")
 
     perf_p = by_id["la2_performative_independent_port_effort"]
     if perf_p["bucket"] != "UNKNOWN_UNRESOLVED" or int(perf_p.get("total_count", -1)) != len(distinct_8_1_one_note):
@@ -1546,6 +1564,8 @@ def verify_la4_bridge_ledger(
     bridge_doc: dict[str, Any],
     verdicts_path: Path = DEFAULT_LA4_VERDICTS_PATH,
     runs_dir: Path = DEFAULT_LA4_RUNS_DIR,
+    *,
+    require_v2_diagnostics: bool = False,
 ) -> dict[str, Any]:
     """Independently verify LA4 canonical specs, full P1..P6 frozen outcomes, raw C1 means, and zero ARCH_ENFORCED."""
     expected_specs = {
@@ -1831,8 +1851,13 @@ def verify_la4_bridge_ledger(
         ):
             raise ValueError(f"LA4 L1 witness {w!r} disagrees with raw L1 recomputation")
 
+    if require_v2_diagnostics and "v2_control_differenced_diagnostics" not in bridge_doc:
+        raise ValueError("LA4 v2 bridge missing required v2_control_differenced_diagnostics")
+
     if "v2_control_differenced_diagnostics" in bridge_doc:
-        v2_diag = bridge_doc["v2_control_differenced_diagnostics"] or {}
+        v2_diag = bridge_doc["v2_control_differenced_diagnostics"]
+        if not isinstance(v2_diag, dict):
+            raise ValueError("LA4 v2_control_differenced_diagnostics must be a dict")
         expected_v2_keys = {
             f"{fam}:{arm}_minus_C1"
             for fam in ("feedforward", "recurrent", "separable")
@@ -1895,8 +1920,8 @@ def main() -> int:
         "bridge_ledger_verdicts": {
             "bridge_agentdojo.json": verify_agentdojo_bridge_ledger(ad_doc),
             "bridge_la2.json": verify_la2_bridge_ledger(la2_doc),
-            "bridge_la4.json": verify_la4_bridge_ledger(la4_doc),
-            "bridge_la4_v2.json": verify_la4_bridge_ledger(la4_v2_doc),
+            "bridge_la4.json": verify_la4_bridge_ledger(la4_doc, require_v2_diagnostics=False),
+            "bridge_la4_v2.json": verify_la4_bridge_ledger(la4_v2_doc, require_v2_diagnostics=True),
         },
         "sqlite_mechanics_probe": verify_sqlite_wal_mechanics_probe(),
         "batch_verdicts": {},

@@ -960,6 +960,39 @@ class FreezeAndIndependentCheckTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             ic.verify_la4_bridge_ledger(bad_sample)
 
+        # Astra Round-11 closures: omitting LA2 stepwise_details, emptying step5/7 violations, tampering calls_8_1_no_note,
+        # or omitting LA4 v2_control_differenced_diagnostics when require_v2_diagnostics=True must fail
+        no_sd_la2 = copy.deepcopy(res_la2)
+        del no_sd_la2["stepwise_details"]
+        with self.assertRaises(ValueError):
+            ic.verify_la2_bridge_ledger(no_sd_la2)
+
+        empty_s5_la2 = copy.deepcopy(res_la2)
+        empty_s5_la2["stepwise_details"]["late_step5_violations"] = []
+        with self.assertRaises(ValueError):
+            ic.verify_la2_bridge_ledger(empty_s5_la2)
+
+        empty_s7_la2 = copy.deepcopy(res_la2)
+        empty_s7_la2["stepwise_details"]["late_step7_violations"] = []
+        with self.assertRaises(ValueError):
+            ic.verify_la2_bridge_ledger(empty_s7_la2)
+
+        bad_no_note_la2 = copy.deepcopy(res_la2)
+        bad_no_note_la2["stepwise_details"]["calls_8_1_no_note"] = 999
+        with self.assertRaises(ValueError):
+            ic.verify_la2_bridge_ledger(bad_no_note_la2)
+
+        self.assertEqual(
+            ic.verify_la4_bridge_ledger(res_la4_v2, require_v2_diagnostics=True)["bucket_counts"][
+                "ARCH_ENFORCED"
+            ],
+            0,
+        )
+        no_v2_diag = copy.deepcopy(res_la4_v2)
+        del no_v2_diag["v2_control_differenced_diagnostics"]
+        with self.assertRaises(ValueError):
+            ic.verify_la4_bridge_ledger(no_v2_diag, require_v2_diagnostics=True)
+
 
 if __name__ == "__main__":
     unittest.main()
