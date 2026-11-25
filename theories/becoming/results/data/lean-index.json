@@ -11748,6 +11748,7 @@
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/README.md",
       "direct_documentation_links_from": [
         "RESULTS.md",
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/four-open-frontiers-astra-2026-11-25/ASTRA-DEEP-DIVE-CORE-WALLS.md",
         "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/hard-unknowns-2026-11-24/CONE-HANDOFF-NOTE.md",
         "experiments/hard-unknowns/lean-cone-handoff/README.md",
         "theories/becoming/ALIGNMENT-FOUNDATION.md",
@@ -13131,6 +13132,7 @@
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/README.md",
       "direct_documentation_links_from": [
         "RESULTS.md",
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/four-open-frontiers-astra-2026-11-25/ASTRA-DEEP-DIVE-CORE-WALLS.md",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/README.md",
         "theories/becoming/ALIGNMENT-FOUNDATION.md",
         "theories/becoming/ALIGNMENT-FOUNDATION.zh.md",
@@ -13424,6 +13426,7 @@
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/README.md",
       "direct_documentation_links_from": [
         "RESULTS.md",
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/four-open-frontiers-astra-2026-11-25/ASTRA-DEEP-DIVE-CORE-WALLS.md",
         "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/frontier2-open-ended-composition-2026-11-24/NOTE.md",
         "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/hard-unknowns-2026-11-24/PILLAR-A-PAPER-ATTACK.md",
         "experiments/hard-unknowns/lean-pillar-a/README.md",
@@ -13482,6 +13485,7 @@
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/README.md",
       "direct_documentation_links_from": [
         "RESULTS.md",
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/four-open-frontiers-astra-2026-11-25/ASTRA-DEEP-DIVE-CORE-WALLS.md",
         "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/lean-unification-u6-2026-11-24/NOTE.md",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/README.md",
         "theories/becoming/ALIGNMENT-FOUNDATION.md",
@@ -13621,6 +13625,7 @@
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/README.md",
       "direct_documentation_links_from": [
         "RESULTS.md",
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/four-open-frontiers-astra-2026-11-25/ASTRA-DEEP-DIVE-CORE-WALLS.md",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/README.md",
         "theories/becoming/ALIGNMENT-FOUNDATION.md",
         "theories/becoming/ALIGNMENT-FOUNDATION.zh.md",
@@ -13920,6 +13925,7 @@
       "receipt_bytes_match": true,
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/README.md",
       "direct_documentation_links_from": [
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/four-open-frontiers-astra-2026-11-25/ASTRA-DEEP-DIVE-CORE-WALLS.md",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/README.md"
       ],
       "proof_status": "not_assessed_by_catalogue"
@@ -15352,6 +15358,7 @@
         "README.md",
         "README.zh.md",
         "RESULTS.md",
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/four-open-frontiers-astra-2026-11-25/ASTRA-DEEP-DIVE-CORE-WALLS.md",
         "theories/becoming/ALIGNMENT-FOUNDATION.md",
         "theories/becoming/ALIGNMENT-FOUNDATION.zh.md",
         "theories/becoming/CANONICAL-MAP.md",
@@ -16745,7 +16752,8 @@
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/conditional/renewal/README.md",
       "direct_documentation_links_from": [
-        "RESULTS.md"
+        "RESULTS.md",
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/four-open-frontiers-astra-2026-11-25/ASTRA-DEEP-DIVE-CORE-WALLS.md"
       ],
       "proof_status": "not_assessed_by_catalogue"
     },
@@ -19427,6 +19435,7 @@
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
       "direct_documentation_links_from": [
         "RESULTS.md",
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/four-open-frontiers-astra-2026-11-25/ASTRA-DEEP-DIVE-CORE-WALLS.md",
         "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/lean-unification-u6-2026-11-24/NOTE.md",
         "theories/becoming/ALIGNMENT-FOUNDATION.md",
         "theories/becoming/ALIGNMENT-FOUNDATION.zh.md"
@@ -19452,6 +19461,7 @@
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
       "direct_documentation_links_from": [
         "RESULTS.md",
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/four-open-frontiers-astra-2026-11-25/ASTRA-DEEP-DIVE-CORE-WALLS.md",
         "theories/becoming/ALIGNMENT-FOUNDATION.md",
         "theories/becoming/ALIGNMENT-FOUNDATION.zh.md"
       ],

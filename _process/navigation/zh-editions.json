@@ -8,35 +8,34 @@
    "english_commit": "99bf0acc4"
   },
   "_process/navigation/README-ZH.md": {
-   "revised": "2026-11-25",
-   "english": "38fa63726b3ba2262ae8afcadb1f3a2671d17985e54235393022332acb02ac9c",
-   "chinese": "72fd8f408a19ecba20106fb1886e9cc506cbab078900320d2de22d889fc97200",
-   "english_commit": "f8b572eef"
+   "revised": "2026-11-26",
+   "english": "732c0bf44bf9ce2de4c9229862b6242796959a37409f890df3e0ff15a58b76c5",
+   "chinese": "dca145eef0706b214215cb85f1fc980a5ebaba975269821fd2b4a9bcfff356e7",
+   "english_commit": "4af691c5c"
   },
   "theories/becoming/ALIGNMENT-FOUNDATION.zh.md": {
-   "revised": "2026-11-25",
-   "english": "5fdca85aef2283b76f31bce05f656b9a43b826242e6bb7c4531383c5881531ac",
-   "chinese": "69a70e03b5225996b4e2ebcedb36f3045948d80d23a0b9e656ac5128b7165230",
-   "english_commit": "f8b572eef"
+   "revised": "2026-11-26",
+   "english": "818250d2eabb392b03b9ddc1b268621ae77d652610f003567e326d2c2f43a9bc",
+   "chinese": "c0baf6d0fe9ff08c785538f4e44a5d38a75ce2b7d67c173c7ddf60ac69d8e41a",
+   "english_commit": "4af691c5c"
   },
   "theories/becoming/CANONICAL-MAP.zh.md": {
-   "revised": "2026-11-25",
-   "english": "be33cabce754eb3c6ee7bc711b17b92430bbfdeb00a3aa1248ea3b2752ac3832",
-   "chinese": "2cb5ac958976dced4af457edae38ce8cf7822f848b8d23b5e0abe5d7056ac33a",
-   "english_commit": "f8b572eef"
+   "revised": "2026-11-26",
+   "english": "42bce85c2069d785987e52c6b63aac4802399105e8a791449e5ac5eddf008fb7",
+   "chinese": "f30b0bdf51b8deda1eb3e5db148232cd8d78006d77f7e4178b158880093a83ac",
+   "english_commit": "4af691c5c"
   },
   "theories/becoming/HUMAN-AUDIT-GUIDE.zh.md": {
-   "revised": "2026-11-25",
-   "english": "d22c58c9ef1805aa5fb01d2430170f95c7bbadab3960ac5d08bf729e098e1fec",
-   "chinese": "34df302d9a10108e28cb19f3629be53e125c2683584ee1880965444dcc2f697a",
-   "english_commit": "f7ac4b071",
-   "unchanged": "remove backticks in English step headings for anchor slug parity"
+   "revised": "2026-11-26",
+   "english": "8a385c4742fa86c0ff53690f532f2a9ea3eab11cf334bef3157a28c7e3c8f532",
+   "chinese": "ff6361209cedb26f456609c80c61346136a37f84b0167c27b585515e6e7c4873",
+   "english_commit": "4af691c5c"
   },
   "theories/becoming/ONE-PAGE.zh.md": {
-   "revised": "2026-11-25",
-   "english": "0f1331aaa478b9ce15cc8d7b71aad5f05d0d18376fb40367bea6fec244cd369f",
-   "chinese": "1510387f0f957be178d90f582e8a33a476d5ea12d900d471083a1819428c55e6",
-   "english_commit": "f8b572eef"
+   "revised": "2026-11-26",
+   "english": "70102a0dbb536c94a6f021df9d9d5a5bdb60ebcc6300375c10c159e1e99b8e45",
+   "chinese": "d6f6486062420099aa60727e51913f3c3a61ca34baf167105dbe3e982e98ede4",
+   "english_commit": "4af691c5c"
   },
   "theories/becoming/OPENING.zh.md": {
    "revised": "2026-11-13",

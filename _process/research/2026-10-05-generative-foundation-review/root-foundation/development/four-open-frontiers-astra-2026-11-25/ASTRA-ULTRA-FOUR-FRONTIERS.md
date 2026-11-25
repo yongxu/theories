@@ -6,7 +6,7 @@
 - **Cx Log:** `/Users/ren/.cache/cx/runs/20261125-221911-52804`
 - **Inspected Commits:** `main` at `b1b1f2ba0` and sibling `core-gaps-integration` at `142e60b8f` (read-only)
 - **Brief:** [BRIEF-FOUR-FRONTIERS-ULTRA.md](BRIEF-FOUR-FRONTIERS-ULTRA.md)
-- **Verification note:** Verbatim model output preserved below; core Lean symbol/path citations were independently verified by Antigravity against `b1b1f2ba0` and `142e60b8f`. Exploratory in-memory calculations reported by Astra Ultra (anonymous OS pipes, 5-state queue enumeration, 34,560 4-template mask enumeration) are Astra Ultra's own exploratory checks and remain to be packaged as prospective local tests.
+- **Verification note:** Verbatim model output preserved below (links normalized to repository-relative paths by Antigravity); core Lean symbol/path citations were independently verified by Antigravity against `b1b1f2ba0` and `142e60b8f`. Exploratory in-memory calculations reported by Astra Ultra (anonymous OS pipes, 5-state queue enumeration, 34,560 4-template mask enumeration) are Astra Ultra's own exploratory checks and remain to be packaged as prospective local tests.
 
 ---
 
@@ -216,50 +216,50 @@ For the prospective test, train a small local planner on raw upstream action-ret
 
 **Single next milestone:** prove the bounded **two-pool pulse-to-handoff result** and test that same result on two updating local pool policies. The Lean deliverable should derive the touched-site partition from queue transitions, prove feasible joint job menus equivalent to actual schedules, and consume a selected schedule’s backed ticket counts in the existing post-switchover gate. The empirical deliverable should stage simultaneous recipe changes, admit at least one newly feasible useful joint batch, reject a shared overcommitment, and retain the broken-lease defeat. **A correct partition without an executed capability-preserving handoff is incomplete.** That criterion gives the work one landing, one independent test, and a clear reason to stop if the physical assumptions do not hold.
 
-[ledger]: /Users/ren/theories/.claude/worktrees/four-open-frontiers-astra-2026-11-25/theories/becoming/CANONICAL-MAP.md:36
-[sibmethod]: /Users/ren/.gemini/antigravity/worktrees/a636e198-0a70-43ba-b672-4852eec0d24c/integration/theories/becoming/chapters/08-METHOD.md:171
-[emergence]: /Users/ren/theories/.claude/worktrees/four-open-frontiers-astra-2026-11-25/experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EndogenousEmergence.lean:157
-[seam]: /Users/ren/theories/.claude/worktrees/four-open-frontiers-astra-2026-11-25/experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoop.lean:775
-[watch]: /Users/ren/.gemini/antigravity/worktrees/a636e198-0a70-43ba-b672-4852eec0d24c/integration/experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EndogenousDetectionRace.lean:3415
-[twin]: /Users/ren/.gemini/antigravity/worktrees/a636e198-0a70-43ba-b672-4852eec0d24c/integration/experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EndogenousDetectionRace.lean:3862
-[eightcode]: /Users/ren/theories/.claude/worktrees/four-open-frontiers-astra-2026-11-25/experiments/evidence-replay/protocol_8slot_benchmark.py:462
-[eightres]: /Users/ren/theories/.claude/worktrees/four-open-frontiers-astra-2026-11-25/experiments/evidence-replay/RESULTS.md:83
-[watchpaper]: /Users/ren/.gemini/antigravity/worktrees/a636e198-0a70-43ba-b672-4852eec0d24c/integration/_process/research/2026-10-05-generative-foundation-review/root-foundation/development/endogenous-discovery-2026-11-25/PAPER-ATTACK.md:89
-[inquiry]: /Users/ren/theories/.claude/worktrees/four-open-frontiers-astra-2026-11-25/experiments/integrated-correction/general-framework/generative-basis/lean/inquiry-root/sufficiency/DerivedInquiryCertificates.lean:201
-[active]: /Users/ren/theories/.claude/worktrees/four-open-frontiers-astra-2026-11-25/experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ActiveInquiryLoop.lean:590
-[closed]: /Users/ren/theories/.claude/worktrees/four-open-frontiers-astra-2026-11-25/experiments/empirical-closed-loop/RESULTS.md:11
-[crack]: /Users/ren/theories/.claude/worktrees/four-open-frontiers-astra-2026-11-25/experiments/empirical-closed-loop/CRACK-REPORT.md:29
-[opencomp]: /Users/ren/theories/.claude/worktrees/four-open-frontiers-astra-2026-11-25/experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenComposition.lean:984
-[poly]: /Users/ren/theories/.claude/worktrees/four-open-frontiers-astra-2026-11-25/experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PolyComposition.lean:3017
-[epoch]: /Users/ren/theories/.claude/worktrees/four-open-frontiers-astra-2026-11-25/experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenEndedComposition.lean:181
-[localgate]: /Users/ren/theories/.claude/worktrees/four-open-frontiers-astra-2026-11-25/experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenEndedComposition.lean:1880
-[upgrade]: /Users/ren/theories/.claude/worktrees/four-open-frontiers-astra-2026-11-25/experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoop.lean:432
-[handoff]: /Users/ren/theories/.claude/worktrees/four-open-frontiers-astra-2026-11-25/experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean:1300
-[double]: /Users/ren/theories/.claude/worktrees/four-open-frontiers-astra-2026-11-25/experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DoubleKernel.lean:1744
-[lag]: /Users/ren/theories/.claude/worktrees/four-open-frontiers-astra-2026-11-25/experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenEndedComposition.lean:1236
-[switch]: /Users/ren/theories/.claude/worktrees/four-open-frontiers-astra-2026-11-25/experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenEndedComposition.lean:2184
-[wave2]: /Users/ren/theories/.claude/worktrees/four-open-frontiers-astra-2026-11-25/_process/research/2026-10-05-generative-foundation-review/root-foundation/development/dual-track-waves-2026-11-24/real-learner-b1-b2-b3/RESULTS.md:21
-[signed]: /Users/ren/.gemini/antigravity/worktrees/a636e198-0a70-43ba-b672-4852eec0d24c/integration/experiments/integrated-correction/general-framework/generative-basis/lean/observational-fidelity/ObservationalFidelity.lean:1219
-[learnres]: /Users/ren/.gemini/antigravity/worktrees/a636e198-0a70-43ba-b672-4852eec0d24c/integration/_process/research/2026-10-05-generative-foundation-review/root-foundation/development/learner-bridge-2026-11-25/RESULTS.md:65
-[metric]: /Users/ren/theories/.claude/worktrees/four-open-frontiers-astra-2026-11-25/experiments/integrated-correction/general-framework/generative-basis/lean/alignment-reals/AlignmentReals.lean:1102
-[trust]: /Users/ren/theories/.claude/worktrees/four-open-frontiers-astra-2026-11-25/experiments/integrated-correction/general-framework/generative-basis/lean/quantitative-transfer/QuantitativeTransfer.lean:668
-[cone]: /Users/ren/theories/.claude/worktrees/four-open-frontiers-astra-2026-11-25/experiments/integrated-correction/general-framework/generative-basis/lean/moving-feature-cone/MovingFeatureCone.lean:431
-[neural]: /Users/ren/theories/.claude/worktrees/four-open-frontiers-astra-2026-11-25/experiments/neural-alignment-stress-lab/RESULTS.md:164
-[nash]: /Users/ren/theories/.claude/worktrees/four-open-frontiers-astra-2026-11-25/experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EndogenousOrder.lean:2654
-[debts]: /Users/ren/theories/.claude/worktrees/four-open-frontiers-astra-2026-11-25/theories/becoming/ALIGNMENT-FOUNDATION.md:114
-[order]: /Users/ren/theories/.claude/worktrees/four-open-frontiers-astra-2026-11-25/experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EndogenousOrder.lean:530
-[causal]: /Users/ren/theories/.claude/worktrees/four-open-frontiers-astra-2026-11-25/experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CausalConeDownstream.lean:253
-[indiff]: /Users/ren/theories/.claude/worktrees/four-open-frontiers-astra-2026-11-25/experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CausalConeDownstream.lean:1590
-[item12]: /Users/ren/theories/.claude/worktrees/four-open-frontiers-astra-2026-11-25/_process/research/2026-10-05-generative-foundation-review/root-foundation/development/item12-endogenous-emergence-2026-11-24/NOTE.md:17
-[priorcare]: /Users/ren/theories/.claude/worktrees/four-open-frontiers-astra-2026-11-25/experiments/shared-renewal-capability/regulation/retention/formation/selectors/updaters/prediction/coupling/concern/README.md:3
-[priorlearn]: /Users/ren/theories/.claude/worktrees/four-open-frontiers-astra-2026-11-25/_process/research/2026-10-05-concern-theory/learning-formal.md:151
-[firewall]: /Users/ren/theories/.claude/worktrees/four-open-frontiers-astra-2026-11-25/experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Significance.lean:297
-[scope]: /Users/ren/theories/.claude/worktrees/four-open-frontiers-astra-2026-11-25/experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean:104
-[alignfire]: /Users/ren/theories/.claude/worktrees/four-open-frontiers-astra-2026-11-25/experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/AlignmentSpine.lean:1495
-[masterfire]: /Users/ren/.gemini/antigravity/worktrees/a636e198-0a70-43ba-b672-4852eec0d24c/integration/experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean:1722
-[seamfire]: /Users/ren/theories/.claude/worktrees/four-open-frontiers-astra-2026-11-25/experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoop.lean:840
-[ethics]: /Users/ren/theories/.claude/worktrees/four-open-frontiers-astra-2026-11-25/theories/becoming/chapters/07-SIGNIFICANCE.md:336
-[method12]: /Users/ren/theories/.claude/worktrees/four-open-frontiers-astra-2026-11-25/theories/becoming/chapters/08-METHOD.md:778
+[ledger]: ../../../../../../theories/becoming/CANONICAL-MAP.md
+[sibmethod]: ../../../../../../theories/becoming/chapters/08-METHOD.md
+[emergence]: ../../../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EndogenousEmergence.lean#L157
+[seam]: ../../../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoop.lean#L775
+[watch]: ../../../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EndogenousDetectionRace.lean#L3415
+[twin]: ../../../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EndogenousDetectionRace.lean#L3862
+[eightcode]: ../../../../../../experiments/evidence-replay/protocol_8slot_benchmark.py#L462
+[eightres]: ../../../../../../experiments/evidence-replay/RESULTS.md
+[watchpaper]: ../endogenous-discovery-2026-11-25/PAPER-ATTACK.md
+[inquiry]: ../../../../../../experiments/integrated-correction/general-framework/generative-basis/lean/inquiry-root/sufficiency/DerivedInquiryCertificates.lean#L201
+[active]: ../../../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ActiveInquiryLoop.lean#L590
+[closed]: ../../../../../../experiments/empirical-closed-loop/RESULTS.md
+[crack]: ../../../../../../experiments/empirical-closed-loop/CRACK-REPORT.md
+[opencomp]: ../../../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenComposition.lean#L984
+[poly]: ../../../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PolyComposition.lean#L3017
+[epoch]: ../../../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenEndedComposition.lean#L181
+[localgate]: ../../../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenEndedComposition.lean#L1880
+[upgrade]: ../../../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoop.lean#L432
+[handoff]: ../../../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean#L1300
+[double]: ../../../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DoubleKernel.lean#L1744
+[lag]: ../../../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenEndedComposition.lean#L1236
+[switch]: ../../../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenEndedComposition.lean#L2184
+[wave2]: ../dual-track-waves-2026-11-24/real-learner-b1-b2-b3/RESULTS.md
+[signed]: ../../../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-fidelity/ObservationalFidelity.lean#L1219
+[learnres]: ../learner-bridge-2026-11-25/RESULTS.md
+[metric]: ../../../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-reals/AlignmentReals.lean#L1102
+[trust]: ../../../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantitative-transfer/QuantitativeTransfer.lean#L668
+[cone]: ../../../../../../experiments/integrated-correction/general-framework/generative-basis/lean/moving-feature-cone/MovingFeatureCone.lean#L431
+[neural]: ../../../../../../experiments/neural-alignment-stress-lab/RESULTS.md
+[nash]: ../../../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EndogenousOrder.lean#L2654
+[debts]: ../../../../../../theories/becoming/ALIGNMENT-FOUNDATION.md
+[order]: ../../../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EndogenousOrder.lean#L530
+[causal]: ../../../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CausalConeDownstream.lean#L253
+[indiff]: ../../../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CausalConeDownstream.lean#L1590
+[item12]: ../item12-endogenous-emergence-2026-11-24/NOTE.md
+[priorcare]: ../../../../../../experiments/shared-renewal-capability/regulation/retention/formation/selectors/updaters/prediction/coupling/concern/README.md
+[priorlearn]: ../../../../2026-10-05-concern-theory/learning-formal.md
+[firewall]: ../../../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Significance.lean#L297
+[scope]: ../../../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L104
+[alignfire]: ../../../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/AlignmentSpine.lean#L1495
+[masterfire]: ../../../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L1722
+[seamfire]: ../../../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoop.lean#L840
+[ethics]: ../../../../../../theories/becoming/chapters/07-SIGNIFICANCE.md
+[method12]: ../../../../../../theories/becoming/chapters/08-METHOD.md
 
 ── cx · ok · session 01a2134a-153b-7210-ae0f-a742dcd2c481 · gpt-6.2-astra/ultra · read-only · 741s · 1883.0k tokens · 50 cmds
 continue: cx -r 01a2134a-153b-7210-ae0f-a742dcd2c481 "…"
