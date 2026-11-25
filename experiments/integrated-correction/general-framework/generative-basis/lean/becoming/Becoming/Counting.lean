@@ -324,34 +324,6 @@ theorem counting_free {Q : (Nat → Nat) → (Nat → Nat) → (Nat → Nat) →
       ⟨fun law w _ d ac tk ds e tr => law w ⟨d, ac, tk, ds, e, tr⟩,
        fun law w _ ⟨d, ac, tk, ds, e, tr⟩ => law w d ac tk ds e tr⟩⟩
 
-/-- Together, balance and embodiment bind the counts. Where the flow balances, only active
-relata give and whatever arises is embodied, what arises is given by a relatum active at
-the step (`Web.Embodied.arises_given`), so under a census nothing arises across a step at
-which nothing is active. This is no law of tallies: one relatum arising from none is
-counted by a queue meeting every premise but embodiment, and by one meeting every premise
-but balance. -/
-theorem counting_binds_jointly :
-    (∀ (w : World) [∀ t x, Decidable (w.web.active t x)], w.Balanced → w.Acting →
-      w.ArisingEmbodied → w.CensusMarksHold fun n _ a => ∀ t, 0 < a t → 0 < n t) ∧
-    ¬ (queue Queue.lone fun _ => 0).CensusMarksHold (fun n _ a => ∀ t, 0 < a t → 0 < n t) ∧
-    ¬ (embodiedQueue Queue.lone fun _ => 0).CensusMarksHold
-      (fun n _ a => ∀ t, 0 < a t → 0 < n t) :=
-  ⟨fun _ _ balanced acting embodied alive census t arising =>
-    match total_pos _ arising with
-    | ⟨x, _, comes⟩ => match Web.Embodied.arises_given balanced acting
-        (embodied t x (mark_pos.mp comes)) (mark_pos.mp comes) with
-      | ⟨f, active, _⟩ => Nat.lt_of_lt_of_le (total_pos_of_mem (((census t).2 f).mp active)
-          Nat.zero_lt_one) (Nat.le_of_eq (total_ones (alive t))),
-   fun marks => Nat.lt_irrefl 0 (Nat.lt_of_lt_of_le (marks _ Queue.listed 0
-      (Nat.lt_of_lt_of_le Nat.zero_lt_one (Nat.le_of_eq
-        (Queue.comings_eq Queue.lone_tally 0).symm)))
-      (Nat.le_of_eq (Queue.counts Queue.lone_tally 0).1)),
-   fun marks => Nat.lt_irrefl 0 (Nat.lt_of_lt_of_le (marks _ Queue.listed 0
-      (Nat.lt_of_lt_of_le Nat.zero_lt_one (Nat.le_of_eq
-        (Queue.comings_eq Queue.lone_tally 0).symm)))
-      (Nat.le_of_eq (Queue.counts Queue.lone_tally 0).1))⟩
-
-
 /-- Where the flow balances, only active relata give and whatever arises is embodied, under a
 census something coming to be across a step needs something active at it. -/
 theorem active_of_coming_jointly {w : World} (balanced : w.Balanced) (acting : w.Acting)
@@ -361,6 +333,30 @@ theorem active_of_coming_jointly {w : World} (balanced : w.Balanced) (acting : w
   match Web.Embodied.arises_given balanced acting (embodied t x comes) comes with
   | ⟨f, active, _⟩ => Nat.lt_of_lt_of_le (total_pos_of_mem (((census t).2 f).mp active)
       Nat.zero_lt_one) (Nat.le_of_eq (total_ones (alive t)))
+
+/-- Together, balance and embodiment bind the counts. Where the flow balances, only active
+relata give and whatever arises is embodied, what arises is given by a relatum active at
+the step (`active_of_coming_jointly`), so under a census nothing arises across a step at
+which nothing is active. This is no law of tallies: one relatum arising from none is
+counted by a queue meeting every premise but embodiment, and by one meeting every premise
+but balance. -/
+theorem counting_binds_jointly :
+    (∀ (w : World) [∀ t x, Decidable (w.web.active t x)], w.Balanced → w.Acting →
+      w.ArisingEmbodied → w.CensusMarksHold fun n _ a => ∀ t, 0 < a t → 0 < n t) ∧
+    ¬ (queue Queue.lone fun _ => 0).CensusMarksHold (fun n _ a => ∀ t, 0 < a t → 0 < n t) ∧
+    ¬ (embodiedQueue Queue.lone fun _ => 0).CensusMarksHold
+      (fun n _ a => ∀ t, 0 < a t → 0 < n t) :=
+  ⟨fun _ _ balanced acting embodied _ census _ arising =>
+    match total_pos _ arising with
+    | ⟨_, _, comes⟩ => active_of_coming_jointly balanced acting embodied census (mark_pos.mp comes),
+   fun marks => Nat.lt_irrefl 0 (Nat.lt_of_lt_of_le (marks _ Queue.listed 0
+      (Nat.lt_of_lt_of_le Nat.zero_lt_one (Nat.le_of_eq
+        (Queue.comings_eq Queue.lone_tally 0).symm)))
+      (Nat.le_of_eq (Queue.counts Queue.lone_tally 0).1)),
+   fun marks => Nat.lt_irrefl 0 (Nat.lt_of_lt_of_le (marks _ Queue.listed 0
+      (Nat.lt_of_lt_of_le Nat.zero_lt_one (Nat.le_of_eq
+        (Queue.comings_eq Queue.lone_tally 0).symm)))
+      (Nat.le_of_eq (Queue.counts Queue.lone_tally 0).1))⟩
 
 /-- Where the flow balances, only active relata take and only from what they draw on, the flow
 dissipates and every relatum is embodied, under a census something coming to be across a step
@@ -671,72 +667,53 @@ theorem drivenQueue_holds (n c : Nat → Nat) :
 /-- Taking and dissipation can stand in for only active relata giving. Where the flow
 balances, only active relata take and only from what they draw on, the flow dissipates and
 every relatum is embodied, then under a census nothing arises across a step at which nothing
-is active, whoever gives. At such a step nothing is taken and nothing stands; whatever is
-given comes to stand, so it is active after the step, and the relata active after it form
-a closed family, to which dissipation lets nothing be given without taking
-(`Flow.DissipatesOn.still_untaken`). -/
+is active, whoever gives (`active_of_coming_taking`). -/
 theorem taking_binds_counting (w : World) [∀ t x, Decidable (w.web.active t x)]
     (balanced : w.Balanced) (taking : w.Taking) (dissipative : w.Dissipative)
     (embodied : w.Embodied) : w.CensusMarksHold fun n _ a => ∀ t, 0 < a t → 0 < n t :=
-  fun alive census t arising => match Nat.eq_zero_or_pos (alive t).length with
-    | .inr pos => pos
-    | .inl empty =>
-      have idle : ∀ f, ¬ w.web.active t f := fun f active =>
-        Nat.lt_irrefl 0 (Nat.lt_of_lt_of_le (Nat.lt_of_lt_of_le
-          (total_pos_of_mem (((census t).2 f).mp active) Nat.zero_lt_one)
-          (Nat.le_of_eq (total_ones (alive t)))) (Nat.le_of_eq empty))
-      have untaken : ∀ f c, f ∈ w.flow.present t → w.flow.take t f c = 0 :=
-        fun f c present => eq_zero_of_not_pos fun takes => idle f (taking t f c present takes).1
-      have flows : ∀ c, w.web.level (t + 1) c = w.flow.given t c := fun c =>
-        (congrArg (w.web.level (t + 1) c + ·)
-            ((total_congr_on (g := fun _ => 0) fun f present => untaken f c present).trans
-              (total_zero _)).symm).trans
-          ((balanced t c).trans ((congrArg (· + w.flow.given t c)
-            (eq_zero_of_not_pos fun stands => idle c ((embodied c t).mpr stands))).trans
-            (Nat.zero_add _)))
-      have closed : w.flow.ClosedAt (alive (t + 1)) t := fun f present c outside =>
-        ⟨untaken f c present, eq_zero_of_not_pos fun gives => outside
-          (((census (t + 1)).2 c).mp ((embodied c (t + 1)).mpr (Nat.lt_of_lt_of_le
-            (Nat.lt_of_lt_of_le gives (le_total_of_mem (q := fun g => w.flow.give t g c)
-              present)) (Nat.le_of_eq (flows c).symm))))⟩
-      match total_pos _ arising with
-      | ⟨x, listed, comes⟩ => False.elim
-        ((dissipative _ t (census (t + 1)).1 closed).still_untaken (balanced.on _ t)
-          (fun c _ => (total_congr_on (g := fun _ => 0) fun f present =>
-            untaken f c present).trans (total_zero _))
-          ⟨x, listed, Nat.lt_of_le_of_lt (Nat.le_of_eq (eq_zero_of_not_pos fun stands =>
-            idle x ((embodied x t).mpr stands))) ((embodied x (t + 1)).mp (mark_pos.mp comes).2)⟩)
+  fun _ census _ arising => match total_pos _ arising with
+    | ⟨_, listed, comes⟩ =>
+      active_of_coming_taking balanced taking dissipative embodied census listed (mark_pos.mp comes)
 
-/-- Enclosure lets dissipation stand in for only active relata giving, too. Where the flow
-balances and dissipates and every relatum is embodied, under a census nothing arises across
-an enclosed step at which nothing is active, whoever gives and whoever takes: nothing stands
-there, so a closed family's stock is nothing, and nothing comes to stand from nothing
-(`Flow.BalancesOn.comes_from_standing`). -/
-theorem enclosed_binds_counting (w : World) [∀ t x, Decidable (w.web.active t x)]
-    (balanced : w.Balanced) (dissipative : w.Dissipative) (embodied : w.Embodied)
-    {alive : Nat → List w.Relatum} (census : w.web.Census alive) {t : Nat}
-    (enclosed : w.flow.Enclosed t)
-    (arising : 0 < comings (alive (t + 1)) (fun x s => w.web.active s x) t) :
-    0 < (alive t).length :=
-  match Nat.eq_zero_or_pos (alive t).length, enclosed, total_pos _ arising with
-  | .inr pos, _, _ => pos
-  | .inl empty, ⟨cs, distinct, closed⟩, ⟨x, _, comes⟩ =>
+/-- At an enclosed step, where the flow balances and dissipates and every relatum is embodied,
+under a census something coming to be across the step needs something active at it, whoever
+gives and whoever takes. -/
+theorem active_of_coming_enclosed {w : World} (balanced : w.Balanced) (dissipative : w.Dissipative)
+    (embodied : w.Embodied) {alive : Nat → List w.Relatum} (census : w.web.Census alive)
+    {t : Nat} (enclosed : w.flow.Enclosed t) {x : w.Relatum}
+    (comes : ComesToBe (fun s => w.web.active s x) t) : 0 < (alive t).length :=
+  match Nat.eq_zero_or_pos (alive t).length, enclosed with
+  | .inr pos, _ => pos
+  | .inl empty, ⟨cs, distinct, closed⟩ =>
     have idle : ∀ f, ¬ w.web.active t f := fun f active =>
       Nat.lt_irrefl 0 (Nat.lt_of_lt_of_le (Nat.lt_of_lt_of_le
         (total_pos_of_mem (((census t).2 f).mp active) Nat.zero_lt_one)
         (Nat.le_of_eq (total_ones (alive t)))) (Nat.le_of_eq empty))
     have nothing : w.web.stock cs t = 0 :=
       total_eq_zero fun c _ => eq_zero_of_not_pos fun stands => idle c ((embodied c t).mpr stands)
-    have comes : w.web.ComesToStand t x :=
-      ⟨fun stands => idle x ((embodied x t).mpr stands),
-       (embodied x (t + 1)).mp (mark_pos.mp comes).2⟩
-    match total_pos _ (Flow.Balances.rise_given balanced comes.rises) with
+    have stands : w.web.ComesToStand t x :=
+      ⟨fun standing => idle x ((embodied x t).mpr standing), (embodied x (t + 1)).mp comes.2⟩
+    match total_pos _ (Flow.Balances.rise_given balanced stands.rises) with
     | ⟨f, present, gives⟩ =>
       absurd (fun mem => Nat.lt_irrefl 0 (Nat.lt_of_lt_of_le
-          ((balanced.on cs t).comes_from_standing (dissipative cs t distinct closed) mem comes)
+          ((balanced.on cs t).comes_from_standing (dissipative cs t distinct closed) mem stands)
           (Nat.le_of_eq nothing)))
         fun out => Nat.lt_irrefl 0 (Nat.lt_of_lt_of_le gives
           (Nat.le_of_eq (closed f present x out).2))
+
+/-- Enclosure lets dissipation stand in for only active relata giving, too. Where the flow
+balances and dissipates and every relatum is embodied, under a census nothing arises across
+an enclosed step at which nothing is active, whoever gives and whoever takes
+(`active_of_coming_enclosed`). -/
+theorem enclosed_binds_counting (w : World) [∀ t x, Decidable (w.web.active t x)]
+    (balanced : w.Balanced) (dissipative : w.Dissipative) (embodied : w.Embodied)
+    {alive : Nat → List w.Relatum} (census : w.web.Census alive) {t : Nat}
+    (enclosed : w.flow.Enclosed t)
+    (arising : 0 < comings (alive (t + 1)) (fun x s => w.web.active s x) t) :
+    0 < (alive t).length :=
+  match total_pos _ arising with
+  | ⟨_, _, comes⟩ =>
+    active_of_coming_enclosed balanced dissipative embodied census enclosed (mark_pos.mp comes)
 
 /-- A selection binds counting when it selects balance and embodiment, and either only
 active relata giving or both only active relata taking and dissipation. -/
@@ -946,32 +923,6 @@ theorem enclosure_bounds_change_counted {w : World} {alive : Nat → List w.Rela
       | .inl still => match came.exists_of_pos (Nat.lt_of_lt_of_le changes (Nat.le_of_eq
           ((congrArg (· + a t) still).trans (Nat.zero_add _)))) with
         | ⟨x, _, comes⟩ => ⟨x, .inl (rises_of_arises embodied comes)⟩
-
-/-- At an enclosed step, where the flow balances and dissipates and every relatum is embodied,
-under a census something coming to be across the step needs something active at it, whoever
-gives and whoever takes. -/
-theorem active_of_coming_enclosed (balanced : w.Balanced) (dissipative : w.Dissipative)
-    (embodied : w.Embodied) {alive : Nat → List w.Relatum} (census : w.web.Census alive)
-    {t : Nat} (enclosed : w.flow.Enclosed t) {x : w.Relatum}
-    (comes : ComesToBe (fun s => w.web.active s x) t) : 0 < (alive t).length :=
-  match Nat.eq_zero_or_pos (alive t).length, enclosed with
-  | .inr pos, _ => pos
-  | .inl empty, ⟨cs, distinct, closed⟩ =>
-    have idle : ∀ f, ¬ w.web.active t f := fun f active =>
-      Nat.lt_irrefl 0 (Nat.lt_of_lt_of_le (Nat.lt_of_lt_of_le
-        (total_pos_of_mem (((census t).2 f).mp active) Nat.zero_lt_one)
-        (Nat.le_of_eq (total_ones (alive t)))) (Nat.le_of_eq empty))
-    have nothing : w.web.stock cs t = 0 :=
-      total_eq_zero fun c _ => eq_zero_of_not_pos fun stands => idle c ((embodied c t).mpr stands)
-    have stands : w.web.ComesToStand t x :=
-      ⟨fun standing => idle x ((embodied x t).mpr standing), (embodied x (t + 1)).mp comes.2⟩
-    match total_pos _ (Flow.Balances.rise_given balanced stands.rises) with
-    | ⟨f, present, gives⟩ =>
-      absurd (fun mem => Nat.lt_irrefl 0 (Nat.lt_of_lt_of_le
-          ((balanced.on cs t).comes_from_standing (dissipative cs t distinct closed) mem stands)
-          (Nat.le_of_eq nothing)))
-        fun out => Nat.lt_irrefl 0 (Nat.lt_of_lt_of_le gives
-          (Nat.le_of_eq (closed f present x out).2))
 
 end World
 

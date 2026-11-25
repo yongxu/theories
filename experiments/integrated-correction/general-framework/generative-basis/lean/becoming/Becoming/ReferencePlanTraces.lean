@@ -12,8 +12,9 @@ from `s` by `a` to `t` is `execute s a = some t`; most of its laws were stated o
 that process, its steps and its traces.
 
 * **The readings, exact.** A step of the process is an operation with the fuel it uses
-  (`step_iff`, `enabled_iff`); the source's executed act sequences are exactly the process's
-  traces (`run_iff`), whose end is therefore determined (`trace_unique`). The repair policy is
+  (`step_iff`, `enabled_iff`); the source's executed act sequences are `Assurance.runPartial execute`,
+  which match the process's traces by `Assurance.trace_ofPartial_iff`, so their end is determined
+  (`trace_unique`). The repair policy is
   the process of the acts `choose` picks (`chosen`), and the source's repairs of `n` steps are
   exactly its traces of length `n` (`repair_iff`).
 * **Laws of the steps.** Every revise step puts the failed address at the head of the method and
@@ -88,26 +89,17 @@ theorem enabled_iff {s : State} {a : Act} :
     | ⟨enough, u, op, _⟩ => ⟨enough, u, op⟩,
    fun ⟨enough, u, op⟩ => ⟨_, step_iff.mpr ⟨enough, u, op, rfl⟩⟩⟩
 
-/-- **The source's executed act sequences are exactly the traces of the process.** -/
-theorem run_iff {s t : State} {as : List Act} : ReferencePlan.run s as = some t ↔ Trace P s as t :=
-  ⟨run_trace, fun h => by
-    induction h with
-    | nil => rfl
-    | @cons s m t a as step _ ih =>
-      change (execute s a).bind (fun x => ReferencePlan.run x as) = some t
-      rw [step]
-      exact ih⟩
-
 /-- The end of a trace of the process is determined by where it starts and its acts. -/
 theorem trace_unique {s t u : State} {as : List Act} (h : Trace P s as t) (h' : Trace P s as u) :
     t = u :=
-  Option.some.inj ((run_iff.mpr h).symm.trans (run_iff.mpr h'))
+  Option.some.inj (((Assurance.trace_ofPartial_iff execute).mp h).symm.trans
+    ((Assurance.trace_ofPartial_iff execute).mp h'))
 
 /-- Where an act sequence executes to `t₀`, its trace ends exactly at `t₀`. -/
 theorem trace_iff_of_run {s t₀ t : State} {as : List Act} (h : ReferencePlan.run s as = some t₀) :
     Trace P s as t ↔ t = t₀ :=
-  ⟨fun tr => Option.some.inj ((run_iff.mpr tr).symm.trans h),
-   fun e => run_iff.mp (Eq.subst (motive := fun x => ReferencePlan.run s as = some x) e.symm h)⟩
+  ⟨fun tr => Option.some.inj (((Assurance.trace_ofPartial_iff execute).mp tr).symm.trans h),
+   fun e => ReferencePlan.run_trace (Eq.subst (motive := fun x => ReferencePlan.run s as = some x) e.symm h)⟩
 
 /-- Where an act executes to `t₀`, its step ends exactly at `t₀`. -/
 theorem step_iff_of_execute {s t₀ t : State} {a : Act} (h : execute s a = some t₀) :
@@ -463,21 +455,21 @@ theorem frozen_control_fails :
     ∃ t, Trace P failedFirst [.frozen, .install, .perform 0 true] t ∧
       t.response = false ∧ t.installed = [] :=
   match frozen_method_still_fails with
-  | ⟨h, response, installed⟩ => ⟨frozenEnd, run_iff.mp h, response, installed⟩
+  | ⟨h, response, installed⟩ => ⟨frozenEnd, ReferencePlan.run_trace h, response, installed⟩
 
 /-- **The second frozen control runs, keeps the first repair and still misses the new address.** -/
 theorem frozen_second_control_fails :
     ∃ t, Trace P failedSecond [.frozen, .probe, .install, .perform 1 true] t ∧
       t.response = false ∧ keyAt t.installed 0 = true ∧ keyAt t.installed 1 = false :=
   match frozen_second_method_still_fails with
-  | ⟨h, response, kept, missing⟩ => ⟨frozenSecondEnd, run_iff.mp h, response, kept, missing⟩
+  | ⟨h, response, kept, missing⟩ => ⟨frozenSecondEnd, ReferencePlan.run_trace h, response, kept, missing⟩
 
 /-- **A drift after a checked repair runs into a mismatch at the repaired contact.** -/
 theorem drift_control_fails :
     ∃ t, Trace P repairedFirst [.drift, .perform 0 true] t ∧
       (t.response, t.mismatch, t.fuel, t.used) = (false, some 0, 23, 7) :=
   match map_some drift_after_check_can_fail with
-  | ⟨t, h, read⟩ => ⟨t, run_iff.mp h, read⟩
+  | ⟨t, h, read⟩ => ⟨t, ReferencePlan.run_trace h, read⟩
 
 /-- **After the mismatch is erased, the policy has no step.** -/
 theorem erased_no_repair {t : State} (erase : P.step failedFirst .erase t) :

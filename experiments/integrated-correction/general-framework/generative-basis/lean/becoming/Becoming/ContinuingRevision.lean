@@ -337,21 +337,11 @@ covers all five operations; there is no return before the recurrent regime start
 def seed : State :=
   ⟨⟨fun _ b => !b, [], none, [], [], [], false, 15, 0, false⟩, 0, 0, false⟩
 
-def run (yield : Nat) : State → List Act → Option State
-  | s, [] => some s
-  | s, a::as => (execute yield s a).bind (fun t => run yield t as)
+def run (yield : Nat) : State → List Act → Option State := Assurance.runPartial (execute yield)
 
 theorem run_trace {yield : Nat} {s t : State} {as : List Act}
-    (h : run yield s as = some t) : Trace (P yield) s as t := by
-  induction as generalizing s with
-  | nil => cases Option.some.inj h; exact .nil _
-  | cons a as ih =>
-    cases eq : execute yield s a with
-    | none => change (execute yield s a).bind _ = some t at h; rw [eq] at h; contradiction
-    | some m =>
-      change (execute yield s a).bind _ = some t at h
-      rw [eq] at h
-      exact .cons eq (ih h)
+    (h : run yield s as = some t) : Trace (P yield) s as t :=
+  (Assurance.trace_ofPartial_iff (execute yield)).mpr h
 
 def formation : List Act :=
   [.native (.perform 0 true), .native .revise, .native .probe,

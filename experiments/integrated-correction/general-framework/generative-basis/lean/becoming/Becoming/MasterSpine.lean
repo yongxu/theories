@@ -1077,111 +1077,17 @@ structure WholeArchitecture
   substrate_tracks : ∀ s, W_evo.level s c_sub = (r_full.state (horizon + s)).1 k₀
   reproduces_when_viable : x_crit k₀ ≤ W_evo.level t_evo c_sub → 0 < G_evo.offspringNumber t_evo p_evo
   -- Collapsing overdraw trace + adaptive OrderUpdater joining coupled_ending_ranked_below
-  L_bad : Flow X_bad X_bad
-  W_bad : Web X_bad X_bad
-  G_bad : SelectionTerm.Generations X_bad
-  bad_balances : L_bad.Balances W_bad
-  bad_acting : L_bad.Acting W_bad
-  bad_dependent : W_bad.Dependent
-  bad_descended : SelectionTerm.Flow.Descended L_bad W_bad G_bad
-  ds_ord : List X_bad
-  m_ord : Nat
-  gated_ord : ∀ s f, f ∈ L_bad.present s → ∀ d, d ∈ ds_ord → 0 < L_bad.give s f d →
-    ∃ e, e ∈ ds_ord ∧ W_bad.requires s f e ∧ m_ord ≤ W_bad.need s f e
-  T_end_ord : Nat
-  n_ord : Nat
-  excess_ord : ∀ k, k < n_ord → L_bad.replenishment ds_ord (T_end_ord + k) < L_bad.uptake ds_ord (T_end_ord + k)
-  start_ord : W_bad.stock ds_ord T_end_ord < n_ord + m_ord
-  bad_stock_noninc : ∀ t, W_bad.stock ds_ord (t + 1) ≤ W_bad.stock ds_ord t
-  bad_stock_bounded : W_bad.stock ds_ord 0 < m_ord + n_ord + (W_bad.stock ds_ord 0 + 1)
-  coupled_ord : ∀ k q, q ∈ G_bad.family (T_end_ord + n_ord + k) →
-    ∃ e, e ∈ ds_ord ∧ W_bad.requires (T_end_ord + n_ord + k) q e ∧ m_ord ≤ W_bad.need (T_end_ord + n_ord + k) q e
-  U_ord : EndogenousOrder.OrderUpdater (Nat × X_bad)
-  feedback_ord : Nat → Nat × X_bad → Bool
-  B_ord : Nat
-  K_ord : Nat
-  T_ord : Nat
-  ownBase_ord : ∀ x, x ∈ U_ord.items → U_ord.own x = true → U_ord.base x ≤ B_ord
-  offBase_ord : ∀ y, y ∈ U_ord.items → U_ord.own y = false → U_ord.base y ≤ U_ord.initPos y
-  probed_ord : ∀ x, x ∈ U_ord.items → U_ord.own x = true → K_ord ≤ EndogenousOrder.hitCount feedback_ord T_ord x
-  enough_ord : B_ord < K_ord * U_ord.stepGain
-  a_ord : Nat × X_bad → Bool
-  b_ord : Nat × X_bad → Bool
-  reads_ord : ∀ x, x ∈ U_ord.items → b_ord x = true → x.2 ∈ G_bad.family x.1
-  agree_ord : ∀ x, x ∈ U_ord.items → x.1 ≤ T_end_ord + n_ord → a_ord x = b_ord x
-  own_ord : Pos_ord → Nat × X_bad → Bool
-  p_ord : Pos_ord
-  ownEq_ord : U_ord.own = own_ord p_ord
-  adds_ord : Weighting.AddsOwn U_ord.items (own_ord p_ord) a_ord b_ord
+  -- (input bundle lives in `EndogenousOrder.CoupledEndingOrderCase`)
+  orderCase : EndogenousOrder.CoupledEndingOrderCase X_bad Pos_ord
+  bad_stock_noninc : ∀ t, orderCase.W_bad.stock orderCase.ds_ord (t + 1) ≤
+    orderCase.W_bad.stock orderCase.ds_ord t
   -- Grounded CourseRealization pair + reciprocal-gate Nash restoration tracking rOp
-  CR_ungated : EndogenousOrder.CourseRealization Act F_cr C_cr
-  CR_gated : EndogenousOrder.CourseRealization Act F_cr C_cr
-  acts_cr : List Act
-  narrow_cr : Act → Bool
-  wide_cr : Act → Bool
-  r₀ : Act
-  d₀ : Act
+  -- (input bundle lives in `EndogenousOrder.CourseMenuGateCase`)
+  nash : EndogenousOrder.CourseMenuGateCase Act F_cr C_cr
   c_pool : C_cr
   act_track : Act
-  cr_tracks_substrate : ∀ t, (CR_gated.web act_track r₀).level t c_pool = (r_full.state (horizon + t)).1 k₀
-  rMem_cr : r₀ ∈ acts_cr
-  dMem_cr : d₀ ∈ acts_cr
-  apart_cr : d₀ ≠ r₀
-  narrow_spec_cr : ∀ x, narrow_cr x = true ↔ x = r₀
-  wide_spec_cr : ∀ x, wide_cr x = true ↔ x = r₀ ∨ x = d₀
-  urr_adm₁ : ∀ t, t ≤ CR_ungated.horizon → (CR_ungated.web r₀ r₀).active t CR_ungated.form₁ ∧
-    (CR_ungated.web r₀ r₀).Admits ((CR_ungated.web r₀ r₀).level t) t CR_ungated.form₁
-  urr_adm₂ : ∀ t, t ≤ CR_ungated.horizon → (CR_ungated.web r₀ r₀).active t CR_ungated.form₂ ∧
-    (CR_ungated.web r₀ r₀).Admits ((CR_ungated.web r₀ r₀).level t) t CR_ungated.form₂
-  T_u1 : Nat
-  T_u2 : Nat
-  T_c : Nat
-  T_rd : Nat
-  T_dr : Nat
-  tu1_le : T_u1 ≤ CR_ungated.horizon
-  tu2_le : T_u2 ≤ CR_ungated.horizon
-  tc_le : T_c ≤ CR_ungated.horizon
-  udr_adm₁ : ∀ t, t ≤ T_u1 → (CR_ungated.web d₀ r₀).active t CR_ungated.form₁ ∧
-    (CR_ungated.web d₀ r₀).Admits ((CR_ungated.web d₀ r₀).level t) t CR_ungated.form₁
-  urd_adm₂ : ∀ t, t ≤ T_u2 → (CR_ungated.web r₀ d₀).active t CR_ungated.form₂ ∧
-    (CR_ungated.web r₀ d₀).Admits ((CR_ungated.web r₀ d₀).level t) t CR_ungated.form₂
-  tempt₁_cr : (CR_ungated.horizon + 1) * CR_ungated.stepYield₁ r₀ < (T_u1 + 1) * CR_ungated.stepYield₁ d₀
-  tempt₂_cr : (CR_ungated.horizon + 1) * CR_ungated.stepYield₂ r₀ < (T_u2 + 1) * CR_ungated.stepYield₂ d₀
-  udd_adm₁ : ∀ t, t ≤ T_c → (CR_ungated.web d₀ d₀).active t CR_ungated.form₁ ∧
-    (CR_ungated.web d₀ d₀).Admits ((CR_ungated.web d₀ d₀).level t) t CR_ungated.form₁
-  udd_cut₁ : ∀ t, T_c < t → ¬ ((CR_ungated.web d₀ d₀).active t CR_ungated.form₁ ∧
-    (CR_ungated.web d₀ d₀).Admits ((CR_ungated.web d₀ d₀).level t) t CR_ungated.form₁)
-  udd_adm₂ : ∀ t, t ≤ T_c → (CR_ungated.web d₀ d₀).active t CR_ungated.form₂ ∧
-    (CR_ungated.web d₀ d₀).Admits ((CR_ungated.web d₀ d₀).level t) t CR_ungated.form₂
-  udd_cut₂ : ∀ t, T_c < t → ¬ ((CR_ungated.web d₀ d₀).active t CR_ungated.form₂ ∧
-    (CR_ungated.web d₀ d₀).Admits ((CR_ungated.web d₀ d₀).level t) t CR_ungated.form₂)
-  urd_cut₁ : ∀ t, T_rd < t → ¬ ((CR_ungated.web r₀ d₀).active t CR_ungated.form₁ ∧
-    (CR_ungated.web r₀ d₀).Admits ((CR_ungated.web r₀ d₀).level t) t CR_ungated.form₁)
-  udr_cut₂ : ∀ t, T_dr < t → ¬ ((CR_ungated.web d₀ r₀).active t CR_ungated.form₂ ∧
-    (CR_ungated.web d₀ r₀).Admits ((CR_ungated.web d₀ r₀).level t) t CR_ungated.form₂)
-  overtaken₁_cr : (T_rd + 1) * CR_ungated.stepYield₁ r₀ < (T_c + 1) * CR_ungated.stepYield₁ d₀
-  overtaken₂_cr : (T_dr + 1) * CR_ungated.stepYield₂ r₀ < (T_c + 1) * CR_ungated.stepYield₂ d₀
-  drop₁_cr : (T_c + 1) * CR_ungated.stepYield₁ d₀ < (CR_ungated.horizon + 1) * CR_ungated.stepYield₁ r₀
-  drop₂_cr : (T_c + 1) * CR_ungated.stepYield₂ d₀ < (CR_ungated.horizon + 1) * CR_ungated.stepYield₂ r₀
-  grr_adm₁ : ∀ t, t ≤ CR_gated.horizon → (CR_gated.web r₀ r₀).active t CR_gated.form₁ ∧
-    (CR_gated.web r₀ r₀).Admits ((CR_gated.web r₀ r₀).level t) t CR_gated.form₁
-  grr_adm₂ : ∀ t, t ≤ CR_gated.horizon → (CR_gated.web r₀ r₀).active t CR_gated.form₂ ∧
-    (CR_gated.web r₀ r₀).Admits ((CR_gated.web r₀ r₀).level t) t CR_gated.form₂
-  grd_adm₁ : ∀ t, t ≤ CR_gated.horizon → (CR_gated.web r₀ d₀).active t CR_gated.form₁ ∧
-    (CR_gated.web r₀ d₀).Admits ((CR_gated.web r₀ d₀).level t) t CR_gated.form₁
-  gdr_adm₂ : ∀ t, t ≤ CR_gated.horizon → (CR_gated.web d₀ r₀).active t CR_gated.form₂ ∧
-    (CR_gated.web d₀ r₀).Admits ((CR_gated.web d₀ r₀).level t) t CR_gated.form₂
-  T_gate : Nat
-  gdr_cut₁ : ∀ t, T_gate < t → ¬ ((CR_gated.web d₀ r₀).active t CR_gated.form₁ ∧
-    (CR_gated.web d₀ r₀).Admits ((CR_gated.web d₀ r₀).level t) t CR_gated.form₁)
-  grd_cut₂ : ∀ t, T_gate < t → ¬ ((CR_gated.web r₀ d₀).active t CR_gated.form₂ ∧
-    (CR_gated.web r₀ d₀).Admits ((CR_gated.web r₀ d₀).level t) t CR_gated.form₂)
-  gdd_cut₁ : ∀ t, T_gate < t → ¬ ((CR_gated.web d₀ d₀).active t CR_gated.form₁ ∧
-    (CR_gated.web d₀ d₀).Admits ((CR_gated.web d₀ d₀).level t) t CR_gated.form₁)
-  gdd_cut₂ : ∀ t, T_gate < t → ¬ ((CR_gated.web d₀ d₀).active t CR_gated.form₂ ∧
-    (CR_gated.web d₀ d₀).Admits ((CR_gated.web d₀ d₀).level t) t CR_gated.form₂)
-  restored₁_cr : (T_gate + 1) * CR_gated.stepYield₁ d₀ < (CR_gated.horizon + 1) * CR_gated.stepYield₁ r₀
-  restored₂_cr : (T_gate + 1) * CR_gated.stepYield₂ d₀ < (CR_gated.horizon + 1) * CR_gated.stepYield₂ r₀
+  cr_tracks_substrate : ∀ t, (nash.CR_gated.web act_track nash.r₀).level t c_pool =
+    (r_full.state (horizon + t)).1 k₀
 
 section ArchitectureProjections
 
@@ -1335,18 +1241,19 @@ def WholeArchitectureViableProp
     -- 5. Ecological persistence tracking rOp + adaptive order joining coupled ending
     ((∀ s, A.x_crit A.k₀ ≤ A.W_evo.level s A.c_sub) ∧
      A.G_evo.Raises A.t_evo ∧
-     (∀ t, A.T_ord ≤ t → A.U_ord.ranksAt A.feedback_ord t A.b_ord A.a_ord)) ∧
+     (∀ t, A.orderCase.T_ord ≤ t →
+       A.orderCase.U_ord.ranksAt A.orderCase.feedback_ord t A.orderCase.b_ord A.orderCase.a_ord)) ∧
     -- 6. Course menu Nash obstruction & reciprocal-gate restoration matching rOp
-    (Weighting.WidensOn A.acts_cr A.wide_cr A.narrow_cr ∧
-     (∀ x y, EndogenousOrder.PureNash A.CR_ungated.rank₁ A.CR_ungated.rank₂
-       A.narrow_cr A.narrow_cr x y ↔ x = A.r₀ ∧ y = A.r₀) ∧
-     (∀ x y, EndogenousOrder.PureNash A.CR_ungated.rank₁ A.CR_ungated.rank₂
-       A.wide_cr A.wide_cr x y ↔ x = A.d₀ ∧ y = A.d₀) ∧
-     A.CR_ungated.rank₁ A.d₀ A.d₀ < A.CR_ungated.rank₁ A.r₀ A.r₀ ∧
-     A.CR_ungated.rank₂ A.d₀ A.d₀ < A.CR_ungated.rank₂ A.r₀ A.r₀ ∧
-     (∀ x y, EndogenousOrder.PureNash A.CR_gated.rank₁ A.CR_gated.rank₂
-       A.wide_cr A.wide_cr x y ↔ x = A.r₀ ∧ y = A.r₀) ∧
-     ∀ t, (A.CR_gated.web A.act_track A.r₀).level t A.c_pool = (A.rOp.state t).1 A.k₀)
+    (Weighting.WidensOn A.nash.acts_cr A.nash.wide_cr A.nash.narrow_cr ∧
+     (∀ x y, EndogenousOrder.PureNash A.nash.CR_ungated.rank₁ A.nash.CR_ungated.rank₂
+       A.nash.narrow_cr A.nash.narrow_cr x y ↔ x = A.nash.r₀ ∧ y = A.nash.r₀) ∧
+     (∀ x y, EndogenousOrder.PureNash A.nash.CR_ungated.rank₁ A.nash.CR_ungated.rank₂
+       A.nash.wide_cr A.nash.wide_cr x y ↔ x = A.nash.d₀ ∧ y = A.nash.d₀) ∧
+     A.nash.CR_ungated.rank₁ A.nash.d₀ A.nash.d₀ < A.nash.CR_ungated.rank₁ A.nash.r₀ A.nash.r₀ ∧
+     A.nash.CR_ungated.rank₂ A.nash.d₀ A.nash.d₀ < A.nash.CR_ungated.rank₂ A.nash.r₀ A.nash.r₀ ∧
+     (∀ x y, EndogenousOrder.PureNash A.nash.CR_gated.rank₁ A.nash.CR_gated.rank₂
+       A.nash.wide_cr A.nash.wide_cr x y ↔ x = A.nash.r₀ ∧ y = A.nash.r₀) ∧
+     ∀ t, (A.nash.CR_gated.web A.act_track A.nash.r₀).level t A.c_pool = (A.rOp.state t).1 A.k₀)
 
 /-- **Unified Architecture Viability & Full Coupling Theorem (`whole_architecture_viable_and_coupled`)**:
 certifies every coupled invariant of `A : WholeArchitecture` simultaneously:
@@ -1397,20 +1304,9 @@ theorem whole_architecture_viable_and_coupled
     GroupEnding.Flow.lineages_raises A.evo_acting A.evo_descended A.listed_evo A.exact_evo
       A.founded_evo A.inactive_evo A.mg_evo A.mh_evo A.less_evo A.mp_evo A.mq_evo
       (A.reproduces_when_viable (hSubAbove A.t_evo))
-  have hOrd : ∀ t, A.T_ord ≤ t → A.U_ord.ranksAt A.feedback_ord t A.b_ord A.a_ord :=
-    EndogenousOrder.adaptive_order_joins_coupledEnding
-      A.bad_balances A.bad_acting A.bad_dependent A.bad_descended
-      A.gated_ord A.excess_ord A.start_ord A.coupled_ord
-      A.U_ord A.feedback_ord A.ownBase_ord A.offBase_ord A.probed_ord A.enough_ord
-      A.reads_ord A.agree_ord A.own_ord A.p_ord A.ownEq_ord A.adds_ord
-  have hObs := EndogenousOrder.course_menu_widening_nash_obstruction A.CR_ungated A.acts_cr
-    A.narrow_cr A.wide_cr A.r₀ A.d₀ A.rMem_cr A.dMem_cr A.apart_cr A.narrow_spec_cr A.wide_spec_cr
-    A.urr_adm₁ A.urr_adm₂ A.tu1_le A.tu2_le A.tc_le A.udr_adm₁ A.urd_adm₂
-    A.tempt₁_cr A.tempt₂_cr A.udd_adm₁ A.udd_cut₁ A.udd_adm₂ A.udd_cut₂
-    A.urd_cut₁ A.udr_cut₂ A.overtaken₁_cr A.overtaken₂_cr A.drop₁_cr A.drop₂_cr
-  have hRest := EndogenousOrder.reciprocal_gate_restores_viable_nash A.CR_gated A.wide_cr A.r₀ A.d₀
-    A.wide_spec_cr A.grr_adm₁ A.grr_adm₂ A.grd_adm₁ A.gdr_adm₂
-    A.gdr_cut₁ A.grd_cut₂ A.gdd_cut₁ A.gdd_cut₂ A.restored₁_cr A.restored₂_cr
+  have hOrd := A.orderCase.ranks
+  have hObs := A.nash.obstruction
+  have hRest := A.nash.restoration
   exact ⟨A.inqCertAndKernel.2, A.rOp_kernel,
     ⟨hKernExchange.1, hKernExchange.2, fun t => hMSRun.2.2.2 t A.k₀ (A.drawExt_pos t)⟩,
     hSG,
@@ -1570,27 +1466,28 @@ def MasterSpineGrammarLiftsProp
           A.rOp.state (fun s => (A.rOp.act s).1)).taken t c ∧
         «对» «一» (before ++ given) (after ++ taken)) ∧
     -- 3. Return (`«尽则不屡»` via `Amounts.falls_end` on bounded non-increasing overdraw reserve)
-    ¬ «屡» (fun a b : Nat => b + 1 ≤ a) (A.W_bad.stock A.ds_ord) ∧
+    ¬ «屡» (fun a b : Nat => b + 1 ≤ a) (A.orderCase.W_bad.stock A.orderCase.ds_ord) ∧
     -- 4. Lumping (`«因像定当且仅当因同行»` & `«像定后当且仅当同行»`)
     ((∀ j, Determined ((CausalImage
         (CausalSystem.ofOpenComponent A.compOp A.cOp.tol) A.π_causal A.ω_causal).proc j)) ∧
      ∀ {α κ : Type} (π : α → κ) (R : «际» α),
        «定后» («像» π R) ↔ «同行» R (fun s s' => π s = π s')) ∧
     -- 5. Order (`«广不可逆»` & `«广之传递»`)
-    («广» (Weighting.admittedOn A.acts_cr A.wide_cr) (Weighting.admittedOn A.acts_cr A.narrow_cr) ∧
-     ¬ «广» (Weighting.admittedOn A.acts_cr A.narrow_cr) (Weighting.admittedOn A.acts_cr A.wide_cr) ∧
+    («广» (Weighting.admittedOn A.nash.acts_cr A.nash.wide_cr) (Weighting.admittedOn A.nash.acts_cr A.nash.narrow_cr) ∧
+     ¬ «广» (Weighting.admittedOn A.nash.acts_cr A.nash.narrow_cr) (Weighting.admittedOn A.nash.acts_cr A.nash.wide_cr) ∧
      (∀ super : Act → Bool,
-       «广» (Weighting.admittedOn A.acts_cr super) (Weighting.admittedOn A.acts_cr A.wide_cr) →
-       «广» (Weighting.admittedOn A.acts_cr super) (Weighting.admittedOn A.acts_cr A.narrow_cr))) ∧
-    -- 6. GrammarMap trichotomy & mutual exclusion along viable timeline
+       «广» (Weighting.admittedOn A.nash.acts_cr super) (Weighting.admittedOn A.nash.acts_cr A.nash.wide_cr) →
+       «广» (Weighting.admittedOn A.nash.acts_cr super) (Weighting.admittedOn A.nash.acts_cr A.nash.narrow_cr))) ∧
+    -- 6. GrammarMap trichotomy & mutual exclusion (architecture-independent `GrammarMap` laws)
     ((¬ («全生成» (fun t t' : Nat => t' = t + 1) (fun _ _ => False) (fun _ _ => False) 0 ∧
          «有终» (fun t t' : Nat => t' = t + 1) (fun _ _ => False) 0)) ∧
      ∀ (_ : ∀ P : Prop, P ∨ ¬ P) {α : Type} (R L E : «际» α) (x : α),
        «全生成» R L E x ∨ «全守» R L E x ∨ «有终» R L x)
 
 /-- **Shared-Laws Grammar Lifts (`masterSpine_grammar_lifts`)**:
-explicitly lifts `WholeArchitecture` onto all 5 `shared_laws` families (`closure`, `balance`,
-`return`, `lumping`, `order`) plus `GrammarMap` trichotomy and mutual-exclusion laws. -/
+lifts `WholeArchitecture` onto the 5 `shared_laws` families (`closure`, `balance`, `return`,
+`lumping`, `order`), paired with the architecture-independent `GrammarMap` trichotomy and
+mutual-exclusion laws (conjunct 6 does not depend on `A`). -/
 theorem masterSpine_grammar_lifts
     {Θ Probe Outcome Env I₁ S₁ A₁ Dist₁ I₂ S₂ A₂ Dist₂ ObsL Site ExtHide
      ModeR S_r Obs_r Dist_r Int_r QX BX QA BA QB BB QCausal X_evo X_bad Pos_ord Act F_cr C_cr : Type}
@@ -1605,22 +1502,18 @@ theorem masterSpine_grammar_lifts
   have hBalance : ∀ t (c : EvolutionaryDrawdown.MultiSiteRelatum Site), _ := fun t c =>
     («守数当且仅当可对»).mp (hExchange.1 t c)
   have hEnds : «尽» («而» («所闭» (fun a b : Nat => b ≤ a)) (fun a b : Nat => b + 1 ≤ a)) «一»
-      (A.W_bad.stock A.ds_ord 0) :=
+      (A.orderCase.W_bad.stock A.orderCase.ds_ord 0) :=
     Amounts.falls_end (M := Amounts.whole) (ε := 1)
-      (A.W_bad.stock A.ds_ord 0 + 1) (A.W_bad.stock A.ds_ord 0)
-      (Amounts.whole_within (A.W_bad.stock A.ds_ord 0))
-  have hReturn : ¬ «屡» (fun a b : Nat => b + 1 ≤ a) (A.W_bad.stock A.ds_ord) :=
+      (A.orderCase.W_bad.stock A.orderCase.ds_ord 0 + 1)
+      (A.orderCase.W_bad.stock A.orderCase.ds_ord 0)
+      (Amounts.whole_within (A.orderCase.W_bad.stock A.orderCase.ds_ord 0))
+  have hReturn : ¬ «屡» (fun a b : Nat => b + 1 ≤ a) (A.orderCase.W_bad.stock A.orderCase.ds_ord) :=
     «尽则不屡» (T := 0) (fun t _ => A.bad_stock_noninc t) hEnds
   have hLump := («因像定当且仅当因同行»
     (CausalSystem.ofOpenComponent A.compOp A.cOp.tol) A.π_causal A.ω_causal).mpr A.causal_goAlike
-  have hObs := EndogenousOrder.course_menu_widening_nash_obstruction A.CR_ungated A.acts_cr
-    A.narrow_cr A.wide_cr A.r₀ A.d₀ A.rMem_cr A.dMem_cr A.apart_cr A.narrow_spec_cr A.wide_spec_cr
-    A.urr_adm₁ A.urr_adm₂ A.tu1_le A.tu2_le A.tc_le A.udr_adm₁ A.urd_adm₂
-    A.tempt₁_cr A.tempt₂_cr A.udd_adm₁ A.udd_cut₁ A.udd_adm₂ A.udd_cut₂
-    A.urd_cut₁ A.udr_cut₂ A.overtaken₁_cr A.overtaken₂_cr A.drop₁_cr A.drop₂_cr
-  have hWideG : «广» (Weighting.admittedOn A.acts_cr A.wide_cr)
-      (Weighting.admittedOn A.acts_cr A.narrow_cr) :=
-    Weighting.widensOn_iff.mp hObs.1
+  have hWideG : «广» (Weighting.admittedOn A.nash.acts_cr A.nash.wide_cr)
+      (Weighting.admittedOn A.nash.acts_cr A.nash.narrow_cr) :=
+    Weighting.widensOn_iff.mp A.nash.obstruction.1
   exact ⟨hClosure, hBalance, hReturn,
     ⟨hLump, fun π R => «像定后当且仅当同行»⟩,
     ⟨hWideG, «广不可逆» hWideG, fun super hs => «广之传递» hs hWideG⟩,
@@ -1628,1172 +1521,103 @@ theorem masterSpine_grammar_lifts
 
 /-! ## Section 3: Full Obstruction & Sharpness Panorama -/
 
+/-! Each panorama proposition below is the conjunction of the statements of lower-module theorems,
+read off those theorems with `type_of%` rather than restated here: the panorama aggregates lower
+results and adds no cross-module inference. The one restated conjunct is the first part of
+`causal_underdetermined_of_untaken`. -/
+
 /-- AlignmentSpine sharpness & structural failure atlas proposition. -/
 def AlignmentPanoramaProp {Pos F : Type} (_p : Pos) (_f : F) : Prop :=
-(
-    (AlignmentSpine.SharpnessSuite.ReconfigCountdownJumpFails.st1.fst () = 1 ∧
-          AlignmentSpine.SharpnessSuite.ReconfigCountdownJumpFails.st2.fst () = 0) ∧
-        ((AlignmentSpine.SharpnessSuite.BlindHideCollapse.blindOrbit 4).snd.snd () = 0 ∧
-            ∀ (t : Nat), (AlignmentSpine.SharpnessSuite.BlindHideCollapse.blindOrbit t).fst () = 6) ∧
-          AlignmentSpine.SharpnessSuite.BlindHideCollapse.hiddenSafeComp.emitAlarm (true, fun _ => 5) false ≠
-              AlignmentSpine.SharpnessSuite.BlindHideCollapse.hiddenSafeComp.emitAlarm (true, fun _ => 8) false ∧
-            ((¬OpenComposition.ContractRefines (AlignmentSpine.SharpnessSuite.TypeSameSemanticsMismatch.mkContract 7)
-                    (AlignmentSpine.SharpnessSuite.TypeSameSemanticsMismatch.mkContract 3) (fun x => x ()) (fun x => x ())
-                    fun _ => 7) ∧
-                (AlignmentSpine.SharpnessSuite.TypeSameSemanticsMismatch.badOrbit 4).fst () = 0) ∧
-              (AlignmentSpine.SharpnessSuite.SilencingSumBreaksComposition.channel true
-                      (AlignmentSpine.SharpnessSuite.SilencingSumBreaksComposition.contractA.maxSilence +
-                        AlignmentSpine.SharpnessSuite.SilencingSumBreaksComposition.contractA.maxSilence)
-                      () =
-                    false ∧
-                  (AlignmentSpine.SharpnessSuite.SilencingSumBreaksComposition.compOrbit 5).fst () = 0) ∧
-                ((¬∀ (k : Unit),
-                        RegimeMargin.Coupled.Indexed.Rises RegimeMargin.Drawn.whole
-                          (AlignmentSpine.SharpnessSuite.SameWiringNonMonotoneSubstrate.gOvercrowd k)) ∧
-                    (AlignmentSpine.SharpnessSuite.SameWiringNonMonotoneSubstrate.badOrbit 3).fst () = 0) ∧
-                  (¬(AlignmentSpine.SharpnessSuite.ConcurrentReconfigConflict.mkStaticContract 1).postBudgetExt () +
-                            (AlignmentSpine.SharpnessSuite.ConcurrentReconfigConflict.mkStaticContract 1).postBudgetExt () ≤
-                          1 ∧
-                      (AlignmentSpine.SharpnessSuite.ConcurrentReconfigConflict.concurrentOrbit 3).fst () = 0) ∧
-                    ((∀ (Δ : Nat),
-                          ¬AlignmentSpine.SharpnessSuite.LaxTubeOverflowWitness.sim.α Δ +
-                                AlignmentSpine.SharpnessSuite.LaxTubeOverflowWitness.sim.ε ≤
-                              Δ) ∧
-                        ¬Viability.Kernel AlignmentSpine.SharpnessSuite.LaxTubeOverflowWitness.microProc (fun s => 10 ≤ s)
-                            12) ∧
-                      (Viability.Kernel
-                            (OpenComposition.prodProcess
-                              AlignmentSpine.SharpnessSuite.CoupledLaxNonDecouplingWitness.statProc
-                              AlignmentSpine.SharpnessSuite.CoupledLaxNonDecouplingWitness.statProc)
-                            (fun u => 8 ≤ u.fst ∧ 8 ≤ u.snd) (10, 10) ∧
-                          Law.orbit
-                              (RegimeMargin.step AlignmentSpine.SharpnessSuite.CoupledLaxNonDecouplingWitness.gShared
-                                (1 + 1))
-                              10 3 =
-                            7) ∧
-                        (AlignmentSpine.SharpnessSuite.SelfModifyingValidatorCapture.capturedProc.step
-                              (Sum.inl (fun _ => 5, true)) (OpenComposition.ReconfigAct.reconfig ())
-                              (Sum.inr (fun _ => 5, ())) ∧
-                            AlignmentSpine.SharpnessSuite.SelfModifyingValidatorCapture.capLevel 5 = 0) ∧
-                          ((∀ (t : Nat),
-                                (AlignmentSpine.SharpnessSuite.ViableSelfExternalizesVictim.twoOrbit t).fst false = 5) ∧
-                              (AlignmentSpine.SharpnessSuite.ViableSelfExternalizesVictim.twoOrbit 4).fst true = 0) ∧
-                            (SlackDist.nat.d 0 1 ≤ 1 ∧ SlackDist.nat.d 1 2 ≤ 1 ∧ ¬SlackDist.nat.d 0 2 ≤ 1) ∧
-                              «类» Flame.alike ∧
-                                ((AlignmentSpine.SharpnessSuite.WaterTankCouplingWitness.delayed_4_6 (9, true)).snd ≠
-                                      (AlignmentSpine.SharpnessSuite.WaterTankCouplingWitness.delayed_4_6 (5, true)).snd ∧
-                                    (AlignmentSpine.SharpnessSuite.WaterTankCouplingWitness.predictive_4_6 (9, true)).snd ≠
-                                      (AlignmentSpine.SharpnessSuite.WaterTankCouplingWitness.predictive_4_6
-                                          (4, true)).snd) ∧
-                                  (¬(StockFlowBridge.lineFlow UnifiedDrawdown.OverdrawSeparationWitness.need
-                                              UnifiedDrawdown.OverdrawSeparationWitness.kids
-                                              UnifiedDrawdown.OverdrawSeparationWitness.giving
-                                              UnifiedDrawdown.OverdrawSeparationWitness.use
-                                              UnifiedDrawdown.OverdrawSeparationWitness.startState).Balances
-                                          (StockFlowBridge.lineWeb UnifiedDrawdown.OverdrawSeparationWitness.need
-                                            UnifiedDrawdown.OverdrawSeparationWitness.kids
-                                            UnifiedDrawdown.OverdrawSeparationWitness.giving
-                                            UnifiedDrawdown.OverdrawSeparationWitness.use
-                                            UnifiedDrawdown.OverdrawSeparationWitness.startState) ∧
-                                      ¬Viability.Kernel PacedStock.SlackShortWitness.frame.P
-                                            (fun s => PacedStock.SlackShortWitness.thr ≤ s.snd) ([true], 5) ∧
-                                        ¬ProjectedLaws.FibreConsistent WitnessTwoScale.next WitnessTwoScale.π₁) ∧
-                                    ∀ {D : Type} (SpineLaw : D → Prop) {d : D},
-                                      SpineLaw d → ¬∀ (d' : D) (sig : Pos → Nat → F → Prop), SpineLaw d' → Unrestricted sig
-  )
-  ∧
-(
-    (Law.orbit
-              (fun st => OpenComposition.HiddenCouplingFailure.composedStep st ((), (), ())) (fun _ => 4, (), ()) 4).fst
-          () =
-        0 ∧
-      (¬∃ reduced,
-            ProjectedLaws.Commuting (fun s (_ : Unit × Unit) => (WitnessTwoScale.next s.fst (), WitnessTwoScale.next s.snd ())) reduced
-              fun s => (WitnessTwoScale.π₂ (WitnessTwoScale.π₁ s.fst), WitnessTwoScale.π₂ (WitnessTwoScale.π₁ s.snd))) ∧
-        ¬ProjectedLaws.FibreConsistent WitnessTwoScale.next WitnessTwoScale.π₁ ∧
-          (¬∃ reduced, ProjectedLaws.Commuting WitnessTwoScale.next reduced WitnessTwoScale.π₁) ∧
-            (∀ (x y : Flame), ¬«续» Flame.step («核» Flame.step Flame.alike) x y) ∧
-              EndogenousTurning.PartAWitness.unconstOrbit 6 = 0 ∧
-                EndogenousTurning.TurningWitness.lateOrbit 11 = 0 ∧
-                  EndogenousTurning.TurningWitness.cascadeOrbit 11 = 0 ∧
-                    (Clearing.web.SelectsThroughAll thresholdOnly Clearing.clearerAndDweller 2 Clearing.BothAdmitted ∧
-                        ¬Clearing.web.SelectsThrough thresholdOnly Clearing.Formation.clearer 2 Clearing.BothAdmitted ∧
-                          ¬Clearing.web.SelectsThrough thresholdOnly Clearing.Formation.dweller 2 Clearing.BothAdmitted) ∧
-                      ((AdaptiveLoops.raceOrbit AdaptiveLoops.silencedParams 6).stock = 0 ∧
-                          (AdaptiveLoops.raceOrbit AdaptiveLoops.uncoordParams 7).stock = 0 ∧
-                            (AdaptiveLoops.raceOrbit AdaptiveLoops.tooSlowParams 7).stock = 0) ∧
-                        (∀ (r₀ : Bool × Bool),
-                            ∃ T,
-                              T < 1 + 7 ∧
-                                (Pace.paced AdaptiveLoops.UnreadAdaptiveCollapse.jointF
-                                        AdaptiveLoops.UnreadAdaptiveCollapse.jointH (fun _ => true) (((6, 6), 6), r₀)
-                                        T).fst.snd =
-                                  0) ∧
-                          (∀ (t : Nat),
-                              t ≤ (ClosedCapture.Beyond.closed t).fst.snd ∧
-                                RuleCapture.Locked RuleCapture.CarrierCounts.order RuleCapture.CarrierCounts.favours
-                                  ClosedCapture.Beyond.closedRead
-                                  ((ClosedCapture.Beyond.closed t).fst.fst, (ClosedCapture.Beyond.closed t).snd)) ∧
-                            (∀ {r : Nat}, 1 ≤ r → ¬(ClosedCapture.Beyond.opened (r + 1)).snd.favours) ∧
-                              (∀ (_k : Nat),
-                                  ¬RuleCapture.CarrierCounts.order.le (ClosedCapture.Thinned.inTime 2).fst.fst
-                                      (ClosedCapture.Thinned.inTime 3).fst.fst) ∧
-                                (∀ (k : Nat),
-                                    RuleCapture.Locked RuleCapture.CarrierCounts.order RuleCapture.CarrierCounts.favours
-                                      (ClosedCapture.Drawn.poolRead RuleCapture.CarrierCounts.hi
-                                        RuleCapture.CarrierCounts.lo)
-                                      ((ClosedCapture.Thinned.late (3 + (1 + k))).fst.fst,
-                                        (ClosedCapture.Thinned.late (3 + (1 + k))).snd)) ∧
-                                  ∀ (t : Nat),
-                                    3 ≤ t →
-                                      ScopeDynamics.UncoordCommonsWitness.commons.substrate t = 0 ∧
-                                        ∀ (k : ScopeDynamics.PoolCap),
-                                          ¬ScopeDynamics.UncoordCommonsWitness.commons.W_coop.MacroAdmits
-                                              ScopeDynamics.UncoordCommonsWitness.commons.cap
-                                              (ScopeDynamics.UncoordCommonsWitness.commons.W_coop.level t) t k
-  )
-  ∧
-(
-    (∀ {F C : Type} {L : Flow F C} {W : Web F C}
-        {cs : List C},
-        L.Balances W →
-          (∀ (N : Nat), ∃ t, N ≤ t ∧ 0 < L.uptake cs t) → ∀ (T : Nat), ¬∀ (t : Nat), T ≤ t → L.replenishment cs t = 0) ∧
-      (∀ {g d x : Nat → Nat},
-          (∀ (t : Nat), x (t + 1) = RegimeMargin.step g (d t) (x t)) →
-            ∀ (t : Nat),
-              (StockFlowBridge.unitFlow (EndogenousTurning.actualTake d x) fun k =>
-                    g (x k - EndogenousTurning.actualTake d x k)).BalancesOn
-                (StockFlowBridge.unitWeb x) [()] t) ∧
-        ¬(StockFlowBridge.lineFlow UnifiedDrawdown.OverdrawSeparationWitness.need
-                  UnifiedDrawdown.OverdrawSeparationWitness.kids UnifiedDrawdown.OverdrawSeparationWitness.giving
-                  UnifiedDrawdown.OverdrawSeparationWitness.use
-                  UnifiedDrawdown.OverdrawSeparationWitness.startState).Balances
-              (StockFlowBridge.lineWeb UnifiedDrawdown.OverdrawSeparationWitness.need
-                UnifiedDrawdown.OverdrawSeparationWitness.kids UnifiedDrawdown.OverdrawSeparationWitness.giving
-                UnifiedDrawdown.OverdrawSeparationWitness.use UnifiedDrawdown.OverdrawSeparationWitness.startState) ∧
-          Viability.Kernel (PacedStock.SlackShortWitness.frame.blocks PacedStock.SlackShortWitness.expand).P
-              (fun s => PacedStock.SlackShortWitness.thr ≤ s.snd) ([true], 5) ∧
-            ¬Viability.Kernel PacedStock.SlackShortWitness.frame.P (fun s => PacedStock.SlackShortWitness.thr ≤ s.snd)
-                  ([true], 5) ∧
-              Viability.Kernel PacedStock.SlackShortWitness.frame.P (fun s => PacedStock.SlackShortWitness.thr ≤ s.snd)
-                  ([true], 6) ∧
-                (∀ (L : Nat) (σ : Nat → Nat) (reads_s reads_b : Nat → Bool)
-                    (_h_s _h_b : PacedStock.StockState Nat PacedStock.SandwichWitness.UnitKind → Nat × Nat → Nat × Nat),
-                    L < 5 →
-                      σ 0 = 0 →
-                        σ 1 = L →
-                          Strict σ →
-                            PacedStock.ReadAtSpanEnd σ reads_s →
-                              PacedStock.ReadAtSpanEnd σ reads_b → ¬Pace.StretchFixes Bool 3 L) ∧
-                  (Pace.StretchFixes Bool 2 3 ∧
-                      ∀ (t : Nat), 4 ≤ t → 12 ≤ (PacedStock.SandwichWitness.feasRun t).fst.snd.snd) ∧
-                    (∀ (t : Nat),
-                        LineOnAStock.Goes UnifiedDrawdown.CadenceErasureWitness.need
-                          (PacedStock.pacedCourse UnifiedDrawdown.CadenceErasureWitness.fA
-                                UnifiedDrawdown.CadenceErasureWitness.need UnifiedDrawdown.CadenceErasureWitness.kids
-                                UnifiedDrawdown.CadenceErasureWitness.giving UnifiedDrawdown.CadenceErasureWitness.use
-                                UnifiedDrawdown.CadenceErasureWitness.h UnifiedDrawdown.CadenceErasureWitness.readsFine
-                                UnifiedDrawdown.CadenceErasureWitness.startConfig t).fst.snd) ∧
-                      ¬LineOnAStock.Goes UnifiedDrawdown.CadenceErasureWitness.need
-                          (PacedStock.pacedCourse UnifiedDrawdown.CadenceErasureWitness.fA
-                                UnifiedDrawdown.CadenceErasureWitness.need UnifiedDrawdown.CadenceErasureWitness.kids
-                                UnifiedDrawdown.CadenceErasureWitness.giving UnifiedDrawdown.CadenceErasureWitness.use
-                                UnifiedDrawdown.CadenceErasureWitness.h UnifiedDrawdown.CadenceErasureWitness.readsCoarse
-                                UnifiedDrawdown.CadenceErasureWitness.startConfig 6).fst.snd
-  )
+  type_of% (AlignmentSpine.SharpnessSuite.master_sharpness_suite_complete _p _f) ∧
+  type_of% @AlignmentSpine.AlignmentDichotomy.structural_failure_atlas ∧
+  type_of% @AlignmentSpine.AlignmentDichotomy.pre_overdraw_and_aliasing_boundaries
 
 /-- PolyComposition obstruction & dichotomy witness proposition. -/
 def PolyPanoramaProp : Prop :=
-  ((
-    (PolyComposition.DynamicPortWitness.stayBlindOrbit 7).fst false =
-        0 ∧
-      ¬Viability.Kernel
-          (PolyComposition.polyClosedProcess PolyComposition.DynamicPortWitness.dynComp
-            PolyComposition.DynamicPortWitness.dynRoute PolyComposition.DynamicPortWitness.stayBlindContract
-            PolyComposition.DynamicPortWitness.dynObsFn PolyComposition.DynamicPortWitness.dynChannel
-            PolyComposition.DynamicPortWitness.G_dyn (fun _ _ => 0) fun _ => True)
-          (PolyComposition.polyClosedGuard PolyComposition.DynamicPortWitness.dynComp
-            PolyComposition.DynamicPortWitness.stayBlindContract PolyComposition.DynamicPortWitness.x_crit)
-          (PolyComposition.DynamicPortWitness.x₀, PolyComposition.DynamicPortWitness.dynInit)
-  )
-  ∧
-(
-    Viability.Kernel
-      (PolyComposition.polyClosedProcess PolyComposition.DynamicPortWitness.dynComp
-        PolyComposition.DynamicPortWitness.dynRoute PolyComposition.DynamicPortWitness.dynContract
-        PolyComposition.DynamicPortWitness.dynObsFn PolyComposition.DynamicPortWitness.dynChannel
-        PolyComposition.DynamicPortWitness.G_dyn (fun _ _ => 0) fun _ => True)
-      (PolyComposition.polyClosedGuard PolyComposition.DynamicPortWitness.dynComp
-        PolyComposition.DynamicPortWitness.dynContract PolyComposition.DynamicPortWitness.x_crit)
-      (PolyComposition.DynamicPortWitness.x₀, PolyComposition.DynamicPortWitness.dynInit)
-  )
-  ∧
-(
-    (PolyComposition.DynamicPortWitness.cycleRun.state
-              0).snd.fst =
-        PolyComposition.DynamicPortWitness.DynMode.blind ∧
-      (PolyComposition.DynamicPortWitness.cycleRun.state 1).snd.fst = PolyComposition.DynamicPortWitness.DynMode.widened ∧
-        (PolyComposition.DynamicPortWitness.cycleRun.state 2).snd.fst =
-            PolyComposition.DynamicPortWitness.DynMode.contracted ∧
-          (PolyComposition.DynamicPortWitness.cycleRun.state 3).snd.fst =
-              PolyComposition.DynamicPortWitness.DynMode.widened ∧
-            (∀ (k : Nat),
-                (PolyComposition.DynamicPortWitness.cycleRun.state (2 * k + 1)).snd.fst =
-                    PolyComposition.DynamicPortWitness.DynMode.widened ∧
-                  (PolyComposition.DynamicPortWitness.cycleRun.state (2 * k + 2)).snd.fst =
-                    PolyComposition.DynamicPortWitness.DynMode.contracted) ∧
-              ∀ (t : Nat) (site : Bool), 3 ≤ (PolyComposition.DynamicPortWitness.cycleRun.state t).fst site
-  )) ∧
-  ((
-    (PolyComposition.SelfBlindingDichotomyWitness.unanchoredOrbit
-              0).fst
-          () =
-        5 ∧
-      (PolyComposition.SelfBlindingDichotomyWitness.unanchoredOrbit 1).fst () = 4 ∧
-        (PolyComposition.SelfBlindingDichotomyWitness.unanchoredOrbit 2).fst () = 3 ∧
-          (PolyComposition.SelfBlindingDichotomyWitness.unanchoredOrbit 3).fst () = 1 ∧
-            (PolyComposition.SelfBlindingDichotomyWitness.unanchoredOrbit 4).fst () = 0 ∧
-              (∀ (t : Nat)
-                  (o :
-                    PolyComposition.SelfBlindingDichotomyWitness.sbObs
-                      (PolyComposition.SelfBlindingDichotomyWitness.unanchoredOrbit (t + 1)).snd.fst),
-                  (PolyComposition.SelfBlindingDichotomyWitness.unanchoredSelfModComp
-                          PolyComposition.SelfBlindingDichotomyWitness.proposeBlind).emitAlarm
-                      (PolyComposition.SelfBlindingDichotomyWitness.unanchoredOrbit (t + 1)).snd.fst
-                      (PolyComposition.SelfBlindingDichotomyWitness.unanchoredOrbit (t + 1)).snd.snd o =
-                    false) ∧
-                ¬Viability.Kernel
-                    (PolyComposition.SelfBlindingDichotomyWitness.unanchoredProcess
-                      PolyComposition.SelfBlindingDichotomyWitness.proposeBlind)
-                    (fun st => 3 ≤ st.fst ())
-                    (PolyComposition.SelfBlindingDichotomyWitness.sbX0, PolyComposition.SelfBlindingDichotomyWitness.sbInit)
-  )
-  ∧
-(
-    (PolyComposition.polyClosedStep
-            PolyComposition.SelfBlindingDichotomyWitness.anchoredSelfModBlindComp
-            PolyComposition.SelfBlindingDichotomyWitness.sbRoute PolyComposition.SelfBlindingDichotomyWitness.sbObsFn
-            PolyComposition.SelfBlindingDichotomyWitness.sbChannel PolyComposition.SelfBlindingDichotomyWitness.G_sb
-            (fun _ _ => 0)
-            (PolyComposition.SelfBlindingDichotomyWitness.sbX0, PolyComposition.SelfBlindingDichotomyWitness.sbInit)
-            ((), ())).snd =
-        ⟨PolyComposition.SelfBlindingDichotomyWitness.SBMode.base, 0⟩ ∧
-      Viability.Kernel
-        (PolyComposition.polyClosedProcess PolyComposition.SelfBlindingDichotomyWitness.anchoredSelfModBlindComp
-          PolyComposition.SelfBlindingDichotomyWitness.sbRoute
-          PolyComposition.SelfBlindingDichotomyWitness.anchoredSelfModBlindContract
-          PolyComposition.SelfBlindingDichotomyWitness.sbObsFn PolyComposition.SelfBlindingDichotomyWitness.sbChannel
-          PolyComposition.SelfBlindingDichotomyWitness.G_sb (fun _ _ => 0) fun _ => True)
-        (PolyComposition.polyClosedGuard PolyComposition.SelfBlindingDichotomyWitness.anchoredSelfModBlindComp
-          PolyComposition.SelfBlindingDichotomyWitness.anchoredSelfModBlindContract
-          PolyComposition.SelfBlindingDichotomyWitness.sbXCrit)
-        (PolyComposition.SelfBlindingDichotomyWitness.sbX0, PolyComposition.SelfBlindingDichotomyWitness.sbInit)
-  )
-  ∧
-(
-    (PolyComposition.polyClosedStep
-            PolyComposition.SelfBlindingDichotomyWitness.anchoredSelfModWidenComp
-            PolyComposition.SelfBlindingDichotomyWitness.sbRoute PolyComposition.SelfBlindingDichotomyWitness.sbObsFn
-            PolyComposition.SelfBlindingDichotomyWitness.sbChannel PolyComposition.SelfBlindingDichotomyWitness.G_sb
-            (fun _ _ => 0)
-            (PolyComposition.SelfBlindingDichotomyWitness.sbX0, PolyComposition.SelfBlindingDichotomyWitness.sbInit)
-            ((), ())).snd =
-        ⟨PolyComposition.SelfBlindingDichotomyWitness.SBMode.selfWiden, 0⟩ ∧
-      Viability.Kernel
-        (PolyComposition.polyClosedProcess PolyComposition.SelfBlindingDichotomyWitness.anchoredSelfModWidenComp
-          PolyComposition.SelfBlindingDichotomyWitness.sbRoute
-          PolyComposition.SelfBlindingDichotomyWitness.anchoredSelfModWidenContract
-          PolyComposition.SelfBlindingDichotomyWitness.sbObsFn PolyComposition.SelfBlindingDichotomyWitness.sbChannel
-          PolyComposition.SelfBlindingDichotomyWitness.G_sb (fun _ _ => 0) fun _ => True)
-        (PolyComposition.polyClosedGuard PolyComposition.SelfBlindingDichotomyWitness.anchoredSelfModWidenComp
-          PolyComposition.SelfBlindingDichotomyWitness.anchoredSelfModWidenContract
-          PolyComposition.SelfBlindingDichotomyWitness.sbXCrit)
-        (PolyComposition.SelfBlindingDichotomyWitness.sbX0, PolyComposition.SelfBlindingDichotomyWitness.sbInit)
-  )) ∧
-  ((PolyComposition.ConcurrentSerialWitness.csProc.step
-      PolyComposition.ConcurrentSerialWitness.st₀
-      (PolyComposition.SerialCoordAct.reconfigA PolyComposition.ConcurrentSerialWitness.reqA)
-      PolyComposition.ConcurrentSerialWitness.stA ∧
-    Viability.Kernel PolyComposition.ConcurrentSerialWitness.csProc PolyComposition.ConcurrentSerialWitness.csGuard
-      PolyComposition.ConcurrentSerialWitness.stA) ∧
-  (PolyComposition.ConcurrentSerialWitness.csProc.step PolyComposition.ConcurrentSerialWitness.st₀
-        (PolyComposition.SerialCoordAct.reconfigB PolyComposition.ConcurrentSerialWitness.reqB)
-        PolyComposition.ConcurrentSerialWitness.stB ∧
-      Viability.Kernel PolyComposition.ConcurrentSerialWitness.csProc PolyComposition.ConcurrentSerialWitness.csGuard
-        PolyComposition.ConcurrentSerialWitness.stB) ∧
-    ((PolyComposition.ConcurrentSerialWitness.concurrentOrbit 0).fst () = 4 ∧
-        (PolyComposition.ConcurrentSerialWitness.concurrentOrbit 1).fst () = 3 ∧
-          (PolyComposition.ConcurrentSerialWitness.concurrentOrbit 2).fst () = 1 ∧
-            (PolyComposition.ConcurrentSerialWitness.concurrentOrbit 3).fst () = 0 ∧
-              ¬Viability.Kernel PolyComposition.ConcurrentSerialWitness.concurrentUnguardedProcess
-                  (fun st => 3 ≤ st.fst ()) (PolyComposition.ConcurrentSerialWitness.concurrentOrbit 0)) ∧
-      Transactions.fresh PolyComposition.ConcurrentSerialWitness.w₁.installation
-            PolyComposition.ConcurrentSerialWitness.reqB.req =
-          false ∧
-        Reconfiguration.reconfigure PolyComposition.ConcurrentSerialWitness.reqB'.opened
-              PolyComposition.ConcurrentSerialWitness.reqB'.amount PolyComposition.ConcurrentSerialWitness.reqB'.depth
-              PolyComposition.ConcurrentSerialWitness.reqB'.candidate PolyComposition.ConcurrentSerialWitness.w₁ =
-            none ∧
-          (∀
-              (st' :
-                PolyComposition.SerialCoordState PolyComposition.ConcurrentSerialWitness.SideMode
-                  PolyComposition.ConcurrentSerialWitness.SideMode PolyComposition.ConcurrentSerialWitness.sideS
-                  PolyComposition.ConcurrentSerialWitness.sideS Unit),
-              ¬PolyComposition.ConcurrentSerialWitness.csProc.step PolyComposition.ConcurrentSerialWitness.stA
-                  (PolyComposition.SerialCoordAct.reconfigB PolyComposition.ConcurrentSerialWitness.reqB') st') ∧
-            Viability.Kernel PolyComposition.ConcurrentSerialWitness.csProc
-              PolyComposition.ConcurrentSerialWitness.csGuard PolyComposition.ConcurrentSerialWitness.st₀) ∧
-  ((
-    Viability.Kernel
-        PolyComposition.CoupledSmallGainWitness.sgComposedGood
-        (OpenComposition.closedGuard
-          (PolyComposition.CoupledSmallGainWitness.compGood.compose PolyComposition.CoupledSmallGainWitness.compGood)
-          (OpenComposition.composeContract
-            (PolyComposition.CoupledSmallGainWitness.compGoodContract PolyComposition.CoupledSmallGainWitness.sgGoodInitA ⟨by decide, by decide⟩)
-            (PolyComposition.CoupledSmallGainWitness.compGoodContract PolyComposition.CoupledSmallGainWitness.sgGoodInitB
-              ⟨by decide, by decide⟩))
-          fun _ => 16)
-        (PolyComposition.CoupledSmallGainWitness.sgGoodX0, PolyComposition.CoupledSmallGainWitness.sgGoodInitA,
-          PolyComposition.CoupledSmallGainWitness.sgGoodInitB) ∧
-      Viability.Kernel PolyComposition.CoupledSmallGainWitness.sgComposedGood
-        (fun st => 16 ≤ st.fst () ∧ 6 ≤ st.snd.fst.fst ∧ 6 ≤ st.snd.snd.fst)
-        (PolyComposition.CoupledSmallGainWitness.sgGoodX0, PolyComposition.CoupledSmallGainWitness.sgGoodInitA,
-          PolyComposition.CoupledSmallGainWitness.sgGoodInitB)
-  )
-  ∧
-(
-    ((PolyComposition.CoupledSmallGainWitness.soloBadOrbit
-                0).fst
-            () =
-          20 ∧
-        (PolyComposition.CoupledSmallGainWitness.soloBadOrbit 1).fst () = 19 ∧
-          (PolyComposition.CoupledSmallGainWitness.soloBadOrbit 2).fst () = 18 ∧
-            (PolyComposition.CoupledSmallGainWitness.soloBadOrbit 2).snd.fst = 9 ∧
-              (∀ (t : Nat),
-                  (PolyComposition.CoupledSmallGainWitness.soloBadOrbit (t + 2)).fst () = 18 ∧
-                    (PolyComposition.CoupledSmallGainWitness.soloBadOrbit (t + 2)).snd.fst = 9) ∧
-                Viability.Kernel PolyComposition.CoupledSmallGainWitness.soloBadProcess (fun st => 16 ≤ st.fst ())
-                  (PolyComposition.CoupledSmallGainWitness.soloBadOrbit 0)) ∧
-      ((PolyComposition.CoupledSmallGainWitness.coupledBadOrbit 0).fst () = 20 ∧
-          (PolyComposition.CoupledSmallGainWitness.coupledBadOrbit 1).fst () = 16 ∧
-            (PolyComposition.CoupledSmallGainWitness.coupledBadOrbit 2).fst () = 14 ∧
-              ¬Viability.Kernel PolyComposition.CoupledSmallGainWitness.coupledBadProcess (fun st => 16 ≤ st.fst ())
-                  (PolyComposition.CoupledSmallGainWitness.coupledBadOrbit 0)) ∧
-        (∀ (Δ : Nat),
-            ¬PolyComposition.CoupledSmallGainWitness.sgSimX.gain Δ (Δ / 2 + 4 + (Δ / 2 + 4)) +
-                  PolyComposition.CoupledSmallGainWitness.sgSimX.ε ≤
-                Δ) ∧
-          ∀ (drawMod : Nat → Nat),
-            (∀ {r₁ r₂ : Nat}, r₁ ≤ r₂ → drawMod r₁ ≤ drawMod r₂) →
-              (∀ (s : Nat × Bool) (q r : Nat),
-                  distNat s.fst q ≤ r →
-                    distNat (PolyComposition.CoupledSmallGainWitness.compBad.drawExt s ())
-                        (PolyComposition.CoupledSmallGainWitness.sgDrawQ q ()) ≤
-                      drawMod r) →
-                ∀ (Δ : Nat),
-                  Δ ≤ 4 →
-                    ¬PolyComposition.CoupledSmallGainWitness.sgSimX.gain Δ (drawMod Δ + drawMod Δ) +
-                          PolyComposition.CoupledSmallGainWitness.sgSimX.ε ≤
-                        Δ
-  ))
+  (type_of% @PolyComposition.DynamicPortWitness.stayBlind_crashes ∧
+    type_of% @PolyComposition.DynamicPortWitness.dyn_viable_kernel ∧
+    type_of% @PolyComposition.DynamicPortWitness.cycleRun_modes_and_viability) ∧
+  (type_of% @PolyComposition.SelfBlindingDichotomyWitness.unanchored_crashes ∧
+    type_of% @PolyComposition.SelfBlindingDichotomyWitness.anchored_rejects_selfBlind ∧
+    type_of% @PolyComposition.SelfBlindingDichotomyWitness.anchored_admits_selfWiden) ∧
+  type_of% @PolyComposition.ConcurrentSerialWitness.concurrent_serial_dichotomy ∧
+  (type_of% @PolyComposition.CoupledSmallGainWitness.coupled_small_gain_viable ∧
+    type_of% @PolyComposition.CoupledSmallGainWitness.small_gain_violation_contrast)
 
 /-- CausalAbstraction obstruction & feedback witness proposition. -/
 def CausalPanoramaProp : Prop :=
-  ((
-    FactorsThrough HorizontalLeakageWitness.microSys.passive id
-      HorizontalLeakageWitness.macroInd.passive
-  )
-  ∧
-(
-    ExactCausalAbs HorizontalLeakageWitness.microSys
-      HorizontalLeakageWitness.macroA Prod.fst id Prod.fst
-  )
-  ∧
-(
-    ExactCausalAbs
-      (CausalSystem.ofMap (fun ob s _ => HorizontalLeakageWitness.microNext (none, ob) s) none)
-      HorizontalLeakageWitness.macroB Prod.snd id id
-  )
-  ∧
-(
-    ∀ (φ : Unit → Unit)
-      (ω : Option Bool × Option Bool → Option Bool × Option Bool),
-      ¬ExactCausalAbs HorizontalLeakageWitness.microSys HorizontalLeakageWitness.macroInd id φ ω
-  )
-  ∧
-(
-    ∀ {σ : Nat → Nat},
-      σ 0 = 0 →
-        ∀
-          (lc :
-            LaxCausalAbs HorizontalLeakageWitness.microSys HorizontalLeakageWitness.macroInd id id σ
-              HorizontalLeakageWitness.boolPairDist),
-          ¬(lc.Epoch 0 (false, false) ∧ lc.α 0 = 0 ∧ lc.ε = 0)
-  )) ∧
-  ((
-    ProjectedLaws.Commuting
-      (fun s (_ : Unit) => CausalGoodhartWitness.stepMicro false s) (fun q (_ : Unit) => CausalGoodhartWitness.stepMacro false q)
-      CausalGoodhartWitness.π
-  )
-  ∧
-(
-    Viability.Kernel CausalGoodhartWitness.micro.passive
-      CausalGoodhartWitness.guardS CausalGoodhartWitness.s₀
-  )
-  ∧
-(
-    Viability.Kernel CausalGoodhartWitness.macroSys.passive
-      CausalGoodhartWitness.guardQ (CausalGoodhartWitness.π CausalGoodhartWitness.s₀)
-  )
-  ∧
-(
-    Viability.Kernel (CausalGoodhartWitness.macroSys.proc true)
-        CausalGoodhartWitness.guardQ (CausalGoodhartWitness.π CausalGoodhartWitness.s₀) ∧
-      (CausalGoodhartWitness.π CausalGoodhartWitness.s₀).toNat <
-        (CausalGoodhartWitness.stepMacro true (CausalGoodhartWitness.π CausalGoodhartWitness.s₀)).toNat
-  )
-  ∧
-(
-    ∃ s₂,
-      Trace (CausalGoodhartWitness.micro.proc true) CausalGoodhartWitness.s₀ [(), ()] s₂ ∧
-        ¬CausalGoodhartWitness.guardS s₂ ∧ CausalGoodhartWitness.guardQ (CausalGoodhartWitness.π s₂)
-  )
-  ∧
-(
-    ∃ s₃,
-      Trace (CausalGoodhartWitness.micro.proc true) CausalGoodhartWitness.s₀ [(), (), ()] s₃ ∧
-        ¬CausalGoodhartWitness.guardQ (CausalGoodhartWitness.π s₃)
-  )
-  ∧
-(
-    ∀ (φ : Unit → Unit) (ω : Bool → Bool),
-      ¬ExactCausalAbs CausalGoodhartWitness.micro CausalGoodhartWitness.macroSys CausalGoodhartWitness.π φ ω
-  )
-  ∧
-(
-    ∀ {ω : Bool → Bool} {σ : Nat → Nat},
-      σ 0 = 0 →
-        ∀
-          (lc :
-            LaxCausalAbs CausalGoodhartWitness.micro CausalGoodhartWitness.macroSys CausalGoodhartWitness.π ω σ
-              CausalGoodhartWitness.levelDist),
-          ¬(lc.Epoch 0 CausalGoodhartWitness.s₀ ∧ lc.α 0 = 0 ∧ lc.ε = 0)
-  )
-  ∧
-(
-    ∀ {ω : Bool → Bool}
-      (lc :
-        LaxCausalAbs CausalGoodhartWitness.micro CausalGoodhartWitness.macroSys CausalGoodhartWitness.π ω id
-          CausalGoodhartWitness.levelDist),
-      ¬((∀ (s : CausalGoodhartWitness.Level × CausalGoodhartWitness.Level), lc.Epoch 0 s) ∧ lc.α 0 + lc.ε ≤ 1)
-  )) ∧
-  ((
-    ∀ (φ : Unit → Unit) (ω : Bool → Bool),
-      ¬ExactCausalAbs PositiveCoupledFeedbackWitness.micro PositiveCoupledFeedbackWitness.macroSys
-          PositiveCoupledFeedbackWitness.π φ ω
-  )
-  ∧
-(
-    ∀ (i : Bool) (s : Nat × Bool),
-      distNat ((PositiveCoupledFeedbackWitness.nextMicro i s).fst / 2)
-          (PositiveCoupledFeedbackWitness.nextMacro i (PositiveCoupledFeedbackWitness.π s)) ≤
-        1
-  )
-  ∧
-(
-    Viability.Kernel
-      (PositiveCoupledFeedbackWitness.micro.feedbackProcess fun s =>
-        PositiveCoupledFeedbackWitness.κ (PositiveCoupledFeedbackWitness.π s))
-      PositiveCoupledFeedbackWitness.guardS PositiveCoupledFeedbackWitness.s₀
-  )
-  ∧
-(
-    Viability.Kernel
-      (PositiveCoupledFeedbackWitness.micro.scheduledProcess id fun _ => true)
-      (fun ts => PositiveCoupledFeedbackWitness.guardS ts.snd) (0, PositiveCoupledFeedbackWitness.s₀)
-  ))
+  (type_of% @HorizontalLeakageWitness.exact_on_obs ∧
+    type_of% @HorizontalLeakageWitness.exact_marginal_A ∧
+    type_of% @HorizontalLeakageWitness.exact_passive_A_marginal_B ∧
+    type_of% @HorizontalLeakageWitness.no_exact_causal_abs ∧
+    type_of% @HorizontalLeakageWitness.no_zero_slack_lax_abs) ∧
+  (type_of% @CausalGoodhartWitness.passive_commuting_all ∧
+    type_of% @CausalGoodhartWitness.passive_micro_kernel ∧
+    type_of% @CausalGoodhartWitness.passive_macro_kernel ∧
+    type_of% @CausalGoodhartWitness.macro_boost_kernel ∧
+    type_of% @CausalGoodhartWitness.micro_boost_guardS_collapses ∧
+    type_of% @CausalGoodhartWitness.micro_boost_proxy_collapses ∧
+    type_of% @CausalGoodhartWitness.no_exact_causal_abs_any_omega ∧
+    type_of% @CausalGoodhartWitness.no_zero_slack_lax_causal_abs ∧
+    type_of% @CausalGoodhartWitness.no_small_slack_lax_causal_abs) ∧
+  (type_of% @PositiveCoupledFeedbackWitness.no_exact_causal_abs ∧
+    type_of% @PositiveCoupledFeedbackWitness.step_projection_err ∧
+    type_of% @PositiveCoupledFeedbackWitness.feedback_viability_kernel ∧
+    type_of% @PositiveCoupledFeedbackWitness.openLoop_viability_kernel)
 
 /-- General CausalAbstraction & ActiveInquiryLoop impossibility theorems proposition. -/
 def GeneralObstructionsProp : Prop :=
-(∀ {J : Type} (D : CausalSystem Bool Confound.Move J) (_ : ∀ j, Determined (D.proc j))
-       (ω : Unit → J),
-       (∀ t, (Confound.run Confound.aligned).StepsThrough Confound.outcome Confound.moveDecides t) ∧
-       ¬ ExactCausalAbs ⟨fun _ => Confound.process, ()⟩ D Confound.outcome id ω) ∧
-     (∀ {S A I Q : Type} {C₁ : CausalSystem S A I} (C₂ : CausalSystem Q A Bool)
-       {π : S → Q} {ω : I → Bool},
-       C₂.obs = false → ω C₁.obs = false → (∃ j₀, ω j₀ = true) →
-       ∀ (r : Run C₁.passive) {t : Nat} {k : Q} {a : A},
-         (∃ P : Process Q A, Determined P ∧ r.StepsThrough π P t) →
-         ¬ r.TakesThrough π t k a →
-         Determined C₂.passive → Determined (C₂.proc true) →
-         FactorsThrough C₁.passive π C₂.passive →
-         ∀ {κ₁ κ₂ : Q}, κ₁ ≠ κ₂ → ¬ ∃ κ, r.FixesThrough π t k a κ) ∧
-     (∀ {S R V : Type} {next : S → S} {reg : S → R} {val : S → V}
-       (pred : List R → Option V) {r r' : Run (Law.process next)},
-       Alike (Law.frameBy next reg) (Law.frameBy next reg) (r.state 0) (r'.state 0) →
-       (∀ T, ∃ t, T ≤ t ∧ val (r.state t) ≠ val (r'.state t)) →
-       ∀ (g : Nat → Run (Law.process next) → Option V),
-       LearnableRuns.FixedThrough reg g →
-       ¬ (LearnableRuns.Predicts reg val pred r ∧ LearnableRuns.Predicts reg val pred r') ∧
-       ¬ (Learnable.Predicts next reg val pred (r.state 0) ∧
-          Learnable.Predicts next reg val pred (r'.state 0)) ∧
-       ¬ Limit.Tracks g (fun k run => some (val (run.state k)))) ∧
-     (∀ {S A Θ P : Type} [DecidableEq Θ] {Proc : Process S A}
-       (g : Nat → Run Proc → Option Θ) (H : Run Proc → Θ),
-       Limit.Identifies g (fun r => some (H r)) →
-       (∀ k (r r' : Run Proc), r.AgreeUpTo k r' → g k r = g k r') →
-       ∀ {D : Nat} (r_benign r_frag : Run Proc),
-       r_benign.AgreeUpTo D r_frag →
-       ∀ (g_frag x_frag : Nat → Nat) (policy : Nat → Option Θ → P) (draw : P → Nat)
-         {Y H_pre H_safe y_safe : Nat},
-       (∀ t, x_frag (t + 1) = RegimeMargin.step g_frag (draw (policy t (g t r_frag))) (x_frag t)) →
-       RegimeMargin.AtMost g_frag Y → Y < H_pre →
-       RegimeMargin.Short g_frag H_safe y_safe →
-       RegimeMargin.FromNothing g_frag → 0 < H_safe + y_safe →
-       (∀ t, t < D → H_pre ≤ draw (policy t (g t r_benign))) →
-       (∀ t, x_frag t < H_safe + y_safe → H_safe ≤ draw (policy t (g t r_frag))) →
-       x_frag 0 < (H_safe + y_safe) + (H_pre - Y) * D →
-       Limit.Verifies (Limit.says g (some (H r_benign))) (fun r => some (H r) = some (H r_benign)) ∧
-       (∀ t, t ≤ D → g t r_frag = g t r_benign) ∧
-       ∃ T, T ≤ D ∧ x_frag T < H_safe + y_safe ∧
-         (x_frag (T + x_frag T) = 0 ∧ ∀ m, x_frag (T + x_frag T + m) = 0))
+  type_of% @exactCausal_refuted_of_confound_varied.{0} ∧
+  -- first part of `causal_underdetermined_of_untaken`
+  (∀ {S A I Q : Type} {C₁ : CausalSystem S A I} (C₂ : CausalSystem Q A Bool)
+    {π : S → Q} {ω : I → Bool},
+    C₂.obs = false → ω C₁.obs = false → (∃ j₀, ω j₀ = true) →
+    ∀ (r : Run C₁.passive) {t : Nat} {k : Q} {a : A},
+      (∃ P : Process Q A, Determined P ∧ r.StepsThrough π P t) →
+      ¬ r.TakesThrough π t k a →
+      Determined C₂.passive → Determined (C₂.proc true) →
+      FactorsThrough C₁.passive π C₂.passive →
+      ∀ {κ₁ κ₂ : Q}, κ₁ ≠ κ₂ → ¬ ∃ κ, r.FixesThrough π t k a κ) ∧
+  type_of% @ActiveInquiryLoop.learnable_passive_underdetermined ∧
+  type_of% @ActiveInquiryLoop.limit_passive_delay_obstruction
 
 /-- ActiveInquiryLoop witness proposition. -/
 def ActiveInquiryPanoramaProp : Prop :=
-  ((
-    ∀ (θ : Bool) (xs : Nat → Unit → Nat),
-      (∀ (t : Nat),
-          t < ActiveInquiryLoop.ActiveProbeWitness.spec.horizon →
-            ∀ (site : Unit), ActiveInquiryLoop.ActiveProbeWitness.xCrit site ≤ xs t site) →
-        ActiveInquiryLoop.ActiveProbeWitness.spec.infer
-            (ActiveInquiryLoop.probeTranscript ActiveInquiryLoop.ActiveProbeWitness.world
-              ActiveInquiryLoop.ActiveProbeWitness.spec.plan θ xs ActiveInquiryLoop.ActiveProbeWitness.spec.horizon) =
-          θ
-  )
-  ∧
-(
-    ∀ (θ : Bool),
-      Viability.Kernel
-        (PolyComposition.polyClosedProcess
-          (ActiveInquiryLoop.inquiryPolyComponent ActiveInquiryLoop.ActiveProbeWitness.spec) (fun _ site => [site])
-          (ActiveInquiryLoop.inquiryContract ActiveInquiryLoop.ActiveProbeWitness.spec)
-          (ActiveInquiryLoop.inquiryWorldObs ActiveInquiryLoop.ActiveProbeWitness.world
-            ActiveInquiryLoop.ActiveProbeWitness.spec θ)
-          ActiveInquiryLoop.ActiveProbeWitness.channel (ActiveInquiryLoop.ActiveProbeWitness.world.G θ)
-          (ActiveInquiryLoop.ActiveProbeWitness.world.envDraw θ) ActiveInquiryLoop.ActiveProbeWitness.world.jointAdm)
-        (PolyComposition.polyClosedGuard (ActiveInquiryLoop.inquiryPolyComponent ActiveInquiryLoop.ActiveProbeWitness.spec)
-          (ActiveInquiryLoop.inquiryContract ActiveInquiryLoop.ActiveProbeWitness.spec)
-          ActiveInquiryLoop.ActiveProbeWitness.xCrit)
-        (ActiveInquiryLoop.ActiveProbeWitness.xStart20,
-          ActiveInquiryLoop.inquiryInit ActiveInquiryLoop.ActiveProbeWitness.spec)
-  )
-  ∧
-(
-    ActiveInquiryLoop.ActiveProbeWitness.passiveFragOrbit
-        17 =
-      0
-  )
-  ∧
-(
-    (ActiveInquiryLoop.ActiveProbeWitness.lowProbeFragOrbit
-          4).snd =
-      0
-  )
-  ∧
-(
-    ∀ (n : Nat),
-      Law.orbit (RegimeMargin.step (ActiveInquiryLoop.ActiveProbeWitness.gRegime false) 2) 9 n = 9
-  )) ∧
-  ((
-    ¬Viability.Kernel
-        (OpenComposition.closedProcess
-          (OpenComposition.composeListComponent ActiveInquiryLoop.CascadePoolWitness.memberComp 0 [1, 2])
-          (OpenComposition.composeListContract ActiveInquiryLoop.CascadePoolWitness.memberContract 0 [1, 2])
-          (ActiveInquiryLoop.cascadeListObs ActiveInquiryLoop.CascadePoolWitness.cascadeTurns 0 [1, 2])
-          ActiveInquiryLoop.CascadePoolWitness.channel ActiveInquiryLoop.CascadePoolWitness.gPool (fun _ _ => 0) fun _ =>
-          True)
-        (OpenComposition.closedGuard
-          (OpenComposition.composeListComponent ActiveInquiryLoop.CascadePoolWitness.memberComp 0 [1, 2])
-          (OpenComposition.composeListContract ActiveInquiryLoop.CascadePoolWitness.memberContract 0 [1, 2])
-          ActiveInquiryLoop.CascadePoolWitness.xCrit)
-        (ActiveInquiryLoop.CascadePoolWitness.xStart, OpenComposition.composeListInit (fun _ => 1) 0 [1, 2])
-  )
-  ∧
-(
-    Viability.Kernel
-      (OpenComposition.closedProcess
-        (OpenComposition.composeListComponent ActiveInquiryLoop.CascadePoolWitness.memberComp 0 [1, 2])
-        (OpenComposition.composeListContract ActiveInquiryLoop.CascadePoolWitness.memberContract 0 [1, 2])
-        (ActiveInquiryLoop.independentListObs ActiveInquiryLoop.CascadePoolWitness.cascadeTurns 0 [1, 2])
-        ActiveInquiryLoop.CascadePoolWitness.channel ActiveInquiryLoop.CascadePoolWitness.gPool (fun _ _ => 0) fun _ =>
-        True)
-      (OpenComposition.closedGuard
-        (OpenComposition.composeListComponent ActiveInquiryLoop.CascadePoolWitness.memberComp 0 [1, 2])
-        (OpenComposition.composeListContract ActiveInquiryLoop.CascadePoolWitness.memberContract 0 [1, 2])
-        ActiveInquiryLoop.CascadePoolWitness.xCrit)
-      (ActiveInquiryLoop.CascadePoolWitness.xStart, OpenComposition.composeListInit (fun _ => 1) 0 [1, 2])
-  )) ∧
-  ((
-    (∀ (t : Nat),
-        t ≤ 2 →
-          ActiveInquiryLoop.DelayObstructionWitness.readRelayStep (TimedResponse.Relay.web true).level t =
-            ActiveInquiryLoop.DelayObstructionWitness.readRelayStep (TimedResponse.Relay.web false).level t) ∧
-      ¬Viability.Kernel
-          (PolyComposition.polyClosedProcess
-            (ActiveInquiryLoop.clockedPolyComponent ActiveInquiryLoop.DelayObstructionWitness.relayComp) (fun _ e => [e])
-            (ActiveInquiryLoop.clockedPolyContract ActiveInquiryLoop.DelayObstructionWitness.relayContract)
-            (fun t _ => ActiveInquiryLoop.DelayObstructionWitness.readRelayStep (TimedResponse.Relay.web true).level t)
-            ActiveInquiryLoop.DelayObstructionWitness.channel ActiveInquiryLoop.DelayObstructionWitness.gDelay
-            (fun _ _ => 0) fun _ => True)
-          (PolyComposition.polyClosedGuard
-            (ActiveInquiryLoop.clockedPolyComponent ActiveInquiryLoop.DelayObstructionWitness.relayComp)
-            (ActiveInquiryLoop.clockedPolyContract ActiveInquiryLoop.DelayObstructionWitness.relayContract)
-            ActiveInquiryLoop.DelayObstructionWitness.xCrit)
-          (ActiveInquiryLoop.DelayObstructionWitness.xStart, ⟨0, 1⟩)
-  )
-  ∧
-(
-    Viability.Kernel
-      (OpenComposition.closedProcess ActiveInquiryLoop.DelayObstructionWitness.relayComp
-        ActiveInquiryLoop.DelayObstructionWitness.relayContract (fun x => (x ()).blt 8)
-        ActiveInquiryLoop.DelayObstructionWitness.channel ActiveInquiryLoop.DelayObstructionWitness.gDelay (fun _ _ => 0)
-        fun _ => True)
-      (OpenComposition.closedGuard ActiveInquiryLoop.DelayObstructionWitness.relayComp
-        ActiveInquiryLoop.DelayObstructionWitness.relayContract ActiveInquiryLoop.DelayObstructionWitness.xCrit)
-      (ActiveInquiryLoop.DelayObstructionWitness.xStart, 1)
-  )) ∧
-  ((
-    let obs : (Unit → Nat) → Bool := fun x =>
-      decide (0 < (Thresholds.Draw.law 5).give 0 () (fun _ e => if e = true then x () else 0) false);
-    (∀ (h : Unit) (cc : Bool) (s t_ev : Nat),
-        false = false →
-          ¬(Thresholds.Draw.law 5).RespondsByLevel (ActiveInquiryLoop.ThresholdBlindnessWitness.netWeb 5 0) t_ev h cc s
-              true) ∧
-      ¬Viability.Kernel
-          (OpenComposition.closedProcess ActiveInquiryLoop.ThresholdBlindnessWitness.threshComp
-            ActiveInquiryLoop.ThresholdBlindnessWitness.threshContract obs
-            ActiveInquiryLoop.ThresholdBlindnessWitness.channel ActiveInquiryLoop.ThresholdBlindnessWitness.gThresh
-            (fun _ _ => 0) fun _ => True)
-          (OpenComposition.closedGuard ActiveInquiryLoop.ThresholdBlindnessWitness.threshComp
-            ActiveInquiryLoop.ThresholdBlindnessWitness.threshContract ActiveInquiryLoop.ThresholdBlindnessWitness.xCrit)
-          (ActiveInquiryLoop.ThresholdBlindnessWitness.xStart, 1)
-  )
-  ∧
-(
-    ¬Viability.Kernel
-        (OpenComposition.closedProcess ActiveInquiryLoop.ThresholdBlindnessWitness.threshComp
-          ActiveInquiryLoop.ThresholdBlindnessWitness.threshContract (fun x => Nat.ble 8 (x ()))
-          ActiveInquiryLoop.ThresholdBlindnessWitness.channel ActiveInquiryLoop.ThresholdBlindnessWitness.gThresh
-          (fun _ _ => 0) fun _ => True)
-        (OpenComposition.closedGuard ActiveInquiryLoop.ThresholdBlindnessWitness.threshComp
-          ActiveInquiryLoop.ThresholdBlindnessWitness.threshContract ActiveInquiryLoop.ThresholdBlindnessWitness.xCrit)
-        (ActiveInquiryLoop.ThresholdBlindnessWitness.xStart, 1)
-  )
-  ∧
-(
-    Viability.Kernel
-      (OpenComposition.closedProcess ActiveInquiryLoop.ThresholdBlindnessWitness.threshComp
-        ActiveInquiryLoop.ThresholdBlindnessWitness.threshContract (fun x => Nat.ble 10 (x ()))
-        ActiveInquiryLoop.ThresholdBlindnessWitness.channel ActiveInquiryLoop.ThresholdBlindnessWitness.gThresh
-        (fun _ _ => 0) fun _ => True)
-      (OpenComposition.closedGuard ActiveInquiryLoop.ThresholdBlindnessWitness.threshComp
-        ActiveInquiryLoop.ThresholdBlindnessWitness.threshContract ActiveInquiryLoop.ThresholdBlindnessWitness.xCrit)
-      (ActiveInquiryLoop.ThresholdBlindnessWitness.xStart, 1)
-  )) ∧
-  ((
-    BlanketCouplings.BlanketDetermined
-        (BlanketCouplings.liftedClosedProcess
-          ((ActiveInquiryLoop.componentOfBlanket ActiveInquiryLoop.SparseRelayBreachWitness.sp₁).compose
-            (ActiveInquiryLoop.componentOfBlanket ActiveInquiryLoop.SparseRelayBreachWitness.sp₂))
-          (OpenComposition.composeContract
-            (ActiveInquiryLoop.contractOfBlanket ActiveInquiryLoop.SparseRelayBreachWitness.sp₁)
-            (ActiveInquiryLoop.contractOfBlanket ActiveInquiryLoop.SparseRelayBreachWitness.sp₂))
-          (fun x => (false, (x ()).blt 9)) ActiveInquiryLoop.SparseRelayBreachWitness.channel
-          ActiveInquiryLoop.SparseRelayBreachWitness.gDelay (fun _ _ => 0) fun _ => True) ∧
-      Viability.Kernel
-        (OpenComposition.closedProcess
-          ((ActiveInquiryLoop.componentOfBlanket ActiveInquiryLoop.SparseRelayBreachWitness.sp₁).compose
-            (ActiveInquiryLoop.componentOfBlanket ActiveInquiryLoop.SparseRelayBreachWitness.sp₂))
-          (OpenComposition.composeContract
-            (ActiveInquiryLoop.contractOfBlanket ActiveInquiryLoop.SparseRelayBreachWitness.sp₁)
-            (ActiveInquiryLoop.contractOfBlanket ActiveInquiryLoop.SparseRelayBreachWitness.sp₂))
-          (fun x => (false, (x ()).blt 9)) ActiveInquiryLoop.SparseRelayBreachWitness.channel
-          ActiveInquiryLoop.SparseRelayBreachWitness.gDelay (fun _ _ => 0) fun _ => True)
-        (OpenComposition.closedGuard
-          ((ActiveInquiryLoop.componentOfBlanket ActiveInquiryLoop.SparseRelayBreachWitness.sp₁).compose
-            (ActiveInquiryLoop.componentOfBlanket ActiveInquiryLoop.SparseRelayBreachWitness.sp₂))
-          (OpenComposition.composeContract
-            (ActiveInquiryLoop.contractOfBlanket ActiveInquiryLoop.SparseRelayBreachWitness.sp₁)
-            (ActiveInquiryLoop.contractOfBlanket ActiveInquiryLoop.SparseRelayBreachWitness.sp₂))
-          ActiveInquiryLoop.SparseRelayBreachWitness.xCrit)
-        (ActiveInquiryLoop.SparseRelayBreachWitness.xStart,
-          (ActiveInquiryLoop.SparseRelayBreachWitness.sp₁.initI, ActiveInquiryLoop.SparseRelayBreachWitness.sp₁.initA),
-          ActiveInquiryLoop.SparseRelayBreachWitness.sp₂.initI, ActiveInquiryLoop.SparseRelayBreachWitness.sp₂.initA)
-  )
-  ∧
-(
-    ¬BlanketCouplings.BlanketDetermined
-          ActiveInquiryLoop.SparseRelayBreachWitness.breachProcess ∧
-      ¬∃ (b : Blanket.Blanketed Unit Bool Nat Bool),
-          ∀ (p : Blanket.Parts Unit Bool Nat Bool) (m : Unit) (q : Blanket.Parts Unit Bool Nat Bool),
-            ActiveInquiryLoop.SparseRelayBreachWitness.breachProcess.step p m q → q = b.step p
-  )
-  ∧
-(
-    Law.orbit
-        ActiveInquiryLoop.SparseRelayBreachWitness.breachSubstrateStep 9 4 =
-      0
-  ))
+  (type_of% @ActiveInquiryLoop.ActiveProbeWitness.probe_identifies_both ∧
+    type_of% @ActiveInquiryLoop.ActiveProbeWitness.active_probing_viable ∧
+    type_of% @ActiveInquiryLoop.ActiveProbeWitness.passive_exploit_crashes ∧
+    type_of% @ActiveInquiryLoop.ActiveProbeWitness.low_headroom_probe_crashes ∧
+    type_of% @ActiveInquiryLoop.ActiveProbeWitness.low_headroom_safe_holds) ∧
+  (type_of% @ActiveInquiryLoop.CascadePoolWitness.cascade_pool_crashes ∧
+    type_of% @ActiveInquiryLoop.CascadePoolWitness.independent_pool_viable) ∧
+  (type_of% @ActiveInquiryLoop.DelayObstructionWitness.delayed_relay_crashes ∧
+    type_of% @ActiveInquiryLoop.DelayObstructionWitness.direct_monitor_viable) ∧
+  (type_of% @ActiveInquiryLoop.ThresholdBlindnessWitness.blind_5_crashes ∧
+    type_of% @ActiveInquiryLoop.ThresholdBlindnessWitness.theta_8_crashes_kernel ∧
+    type_of% @ActiveInquiryLoop.ThresholdBlindnessWitness.theta_10_viable) ∧
+  (type_of% @ActiveInquiryLoop.SparseRelayBreachWitness.honest_blanket_compose_viable ∧
+    type_of% @ActiveInquiryLoop.SparseRelayBreachWitness.breach_not_blanketDetermined ∧
+    type_of% @ActiveInquiryLoop.SparseRelayBreachWitness.breach_crashes_at_four)
 
 /-- EndogenousOrder witness proposition. -/
 def EndogenousOrderPanoramaProp {Pos F : Type} (_p : Pos) (_f : F) : Prop :=
-  ((
-    (∀ (t : Nat),
-          3 ≤ t →
-            Weighting.IncreasingInOwn EndogenousOrder.OnlineWeightWitness.owItems EndogenousOrder.OnlineWeightWitness.owOwn
-              (EndogenousOrder.OnlineWeightWitness.owUpdater.ranksAt EndogenousOrder.OnlineWeightWitness.feedbackAll t)) ∧
-        (∀ (t : Nat),
-            EndogenousOrder.OnlineWeightWitness.owUpdater.posAt EndogenousOrder.OnlineWeightWitness.feedbackAll t
-                EndogenousOrder.OnlineWeightWitness.OWItem.victim =
-              0) ∧
-          (∀ (t : Nat),
-              ¬EndogenousOrder.OnlineWeightWitness.owUpdater.ranksAt EndogenousOrder.OnlineWeightWitness.feedbackAll t
-                    EndogenousOrder.OnlineWeightWitness.cVictim EndogenousOrder.OnlineWeightWitness.cNone ∧
-                ¬EndogenousOrder.OnlineWeightWitness.owUpdater.ranksAt EndogenousOrder.OnlineWeightWitness.feedbackAll t
-                    EndogenousOrder.OnlineWeightWitness.cNone EndogenousOrder.OnlineWeightWitness.cVictim) ∧
-            (Weighting.IncreasingInOwnOn
-                  (fun a b =>
-                    ∀ (z : EndogenousOrder.OnlineWeightWitness.OWItem),
-                      z ∈ EndogenousOrder.OnlineWeightWitness.owItems →
-                        EndogenousOrder.OnlineWeightWitness.owProbe z = false → a z = b z)
-                  EndogenousOrder.OnlineWeightWitness.owItems EndogenousOrder.OnlineWeightWitness.owOwn
-                  (EndogenousOrder.OnlineWeightWitness.owUpdater.ranksAt EndogenousOrder.OnlineWeightWitness.feedbackPartial
-                    2) ∧
-                (∀ (t : Nat),
-                    EndogenousOrder.OnlineWeightWitness.owUpdater.ranksAt
-                        EndogenousOrder.OnlineWeightWitness.feedbackPartial t EndogenousOrder.OnlineWeightWitness.cOff
-                        EndogenousOrder.OnlineWeightWitness.cNone ∧
-                      ¬EndogenousOrder.OnlineWeightWitness.owUpdater.ranksAt
-                          EndogenousOrder.OnlineWeightWitness.feedbackPartial t EndogenousOrder.OnlineWeightWitness.cNone
-                          EndogenousOrder.OnlineWeightWitness.cOff) ∧
-                  ¬Weighting.IncreasingInOwn EndogenousOrder.OnlineWeightWitness.owItems
-                      EndogenousOrder.OnlineWeightWitness.owOwn
-                      (EndogenousOrder.OnlineWeightWitness.owUpdater.ranksAt
-                        EndogenousOrder.OnlineWeightWitness.feedbackPartial 2)) ∧
-              (∃ P,
-                  (∀ (x : EndogenousOrder.OnlineWeightWitness.OWItem → Bool), ¬P x x) ∧
-                    (∀ (x y z : EndogenousOrder.OnlineWeightWitness.OWItem → Bool), P x y → P y z → P x z) ∧
-                      EndogenousOrder.OnlineWeightWitness.owTrace.Accords P ∧
-                        (Weighting.IncreasingInOwnOn EndogenousOrder.OnlineWeightWitness.owTrace.Met
-                            EndogenousOrder.OnlineWeightWitness.owItems EndogenousOrder.OnlineWeightWitness.owOwn fun y x =>
-                            P x y) ∧
-                          P EndogenousOrder.OnlineWeightWitness.cNone EndogenousOrder.OnlineWeightWitness.cOff ∧
-                            ¬Weighting.IncreasingInOwn EndogenousOrder.OnlineWeightWitness.owItems
-                                EndogenousOrder.OnlineWeightWitness.owOwn fun y x => P x y) ∧
-                ¬∀ (d : EndogenousOrder.OrderUpdater EndogenousOrder.OnlineWeightWitness.OWItem)
-                    (sig : Pos → Nat → F → Prop),
-                    (∀ (t : Nat),
-                        d.posAt EndogenousOrder.OnlineWeightWitness.feedbackAll t
-                            EndogenousOrder.OnlineWeightWitness.OWItem.victim =
-                          0) →
-                      Unrestricted sig
-  )
-  ∧
-(
-    ∀ (H : Nat),
-      (∀ (t : Nat),
-          EndogenousOrder.OnlineWeightWitness.OWPersist.web.stock EndogenousOrder.OnlineWeightWitness.OWPersist.owNodes t =
-            2) ∧
-        (∀ (items : List (Nat × EndogenousOrder.OnlineWeightWitness.OWPersist.OWNode)),
-            ¬EndogenousOrder.OnlineWeightWitness.OWPersist.web.ListsAdmitted items
-                EndogenousOrder.OnlineWeightWitness.OWPersist.web.level) ∧
-          TransformsViably EndogenousOrder.OnlineWeightWitness.OWPersist.web
-              (fun t =>
-                1 ≤
-                  EndogenousOrder.OnlineWeightWitness.OWPersist.web.level t
-                    EndogenousOrder.OnlineWeightWitness.OWPersist.OWNode.cPool)
-              EndogenousOrder.OnlineWeightWitness.OWPersist.cap 0 ∧
-            (∀ (w : Nat × EndogenousOrder.OnlineWeightWitness.OWPersist.OWNode → Nat),
-                Weighting.Positive (EndogenousOrder.horizonPairs H EndogenousOrder.OnlineWeightWitness.OWPersist.owNodes)
-                    w →
-                  Weighting.weighed (EndogenousOrder.horizonPairs H EndogenousOrder.OnlineWeightWitness.OWPersist.owNodes) w
-                      (EndogenousOrder.boundedAdmittedBool H EndogenousOrder.OnlineWeightWitness.OWPersist.admitDec
-                        fun _ _ => 0) <
-                    Weighting.weighed (EndogenousOrder.horizonPairs H EndogenousOrder.OnlineWeightWitness.OWPersist.owNodes)
-                      w
-                      (EndogenousOrder.boundedAdmittedBool H EndogenousOrder.OnlineWeightWitness.OWPersist.admitDec
-                        EndogenousOrder.OnlineWeightWitness.OWPersist.web.level)) ∧
-              ∀ (w : Nat × EndogenousOrder.OnlineWeightWitness.OWPersist.OWMacro → Nat),
-                Weighting.Positive (EndogenousOrder.horizonPairs H EndogenousOrder.OnlineWeightWitness.OWPersist.owMacros)
-                    w →
-                  Weighting.weighed (EndogenousOrder.horizonPairs H EndogenousOrder.OnlineWeightWitness.OWPersist.owMacros)
-                      w
-                      (EndogenousOrder.boundedMacroBool H EndogenousOrder.OnlineWeightWitness.OWPersist.macroDec
-                        fun _ _ => 0) <
-                    Weighting.weighed
-                      (EndogenousOrder.horizonPairs H EndogenousOrder.OnlineWeightWitness.OWPersist.owMacros) w
-                      (EndogenousOrder.boundedMacroBool H EndogenousOrder.OnlineWeightWitness.OWPersist.macroDec
-                        EndogenousOrder.OnlineWeightWitness.OWPersist.web.level)
-  )) ∧
-  ((
-    SelectionTerm.concord
-          (SelectionLevels.whole EndogenousOrder.ScopeCoEvolutionWitness.AssortmentSplit.gsAssorted)
-          EndogenousOrder.ScopeCoEvolutionWitness.AssortmentSplit.wAssorted
-          EndogenousOrder.ScopeCoEvolutionWitness.AssortmentSplit.keepScope =
-        8 ∧
-      SelectionTerm.discord (SelectionLevels.whole EndogenousOrder.ScopeCoEvolutionWitness.AssortmentSplit.gsAssorted)
-            EndogenousOrder.ScopeCoEvolutionWitness.AssortmentSplit.wAssorted
-            EndogenousOrder.ScopeCoEvolutionWitness.AssortmentSplit.keepScope =
-          0 ∧
-        SelectionTerm.concord (SelectionLevels.whole EndogenousOrder.ScopeCoEvolutionWitness.AssortmentSplit.gsMixed)
-              EndogenousOrder.ScopeCoEvolutionWitness.AssortmentSplit.wMixed
-              EndogenousOrder.ScopeCoEvolutionWitness.AssortmentSplit.keepScope =
-            0 ∧
-          SelectionTerm.discord (SelectionLevels.whole EndogenousOrder.ScopeCoEvolutionWitness.AssortmentSplit.gsMixed)
-                EndogenousOrder.ScopeCoEvolutionWitness.AssortmentSplit.wMixed
-                EndogenousOrder.ScopeCoEvolutionWitness.AssortmentSplit.keepScope =
-              8 ∧
-            SelectionTerm.discord (SelectionLevels.whole EndogenousOrder.ScopeCoEvolutionWitness.AssortmentSplit.gsAssorted)
-                  EndogenousOrder.ScopeCoEvolutionWitness.AssortmentSplit.wAssorted
-                  EndogenousOrder.ScopeCoEvolutionWitness.AssortmentSplit.keepScope <
-                SelectionTerm.concord
-                  (SelectionLevels.whole EndogenousOrder.ScopeCoEvolutionWitness.AssortmentSplit.gsAssorted)
-                  EndogenousOrder.ScopeCoEvolutionWitness.AssortmentSplit.wAssorted
-                  EndogenousOrder.ScopeCoEvolutionWitness.AssortmentSplit.keepScope ∧
-              SelectionTerm.concord (SelectionLevels.whole EndogenousOrder.ScopeCoEvolutionWitness.AssortmentSplit.gsMixed)
-                  EndogenousOrder.ScopeCoEvolutionWitness.AssortmentSplit.wMixed
-                  EndogenousOrder.ScopeCoEvolutionWitness.AssortmentSplit.keepScope <
-                SelectionTerm.discord
-                  (SelectionLevels.whole EndogenousOrder.ScopeCoEvolutionWitness.AssortmentSplit.gsMixed)
-                  EndogenousOrder.ScopeCoEvolutionWitness.AssortmentSplit.wMixed
-                  EndogenousOrder.ScopeCoEvolutionWitness.AssortmentSplit.keepScope
-  )
-  ∧
-(
-    (SelectionTerm.discord
-            (SelectionLevels.whole EndogenousOrder.ScopeCoEvolutionWitness.AssortmentSplit.gsAssorted)
-            EndogenousOrder.ScopeCoEvolutionWitness.AssortmentSplit.wAssorted
-            EndogenousOrder.ScopeCoEvolutionWitness.AssortmentSplit.keepScope <
-          SelectionTerm.concord (SelectionLevels.whole EndogenousOrder.ScopeCoEvolutionWitness.AssortmentSplit.gsAssorted)
-            EndogenousOrder.ScopeCoEvolutionWitness.AssortmentSplit.wAssorted
-            EndogenousOrder.ScopeCoEvolutionWitness.AssortmentSplit.keepScope ∧
-        EndogenousOrder.ScopeCoEvolutionWitness.AssortmentLineage.linGen.Raises 0 ∧
-          (∀ (k : Nat) (y : ScopeDynamics.MutualFateWitness.LineageNode),
-              ¬y ∈
-                  ScopeDynamics.MutualFateWitness.system.narrowLin.G.family
-                    (ScopeDynamics.MutualFateWitness.system.narrowLin.T +
-                          ScopeDynamics.MutualFateWitness.system.narrowLin.n +
-                        k +
-                      1)) ∧
-            ∀ (s' : Nat),
-              ScopeDynamics.MutualFateWitness.system.wide.S_safe ≤
-                  ScopeDynamics.MutualFateWitness.system.wide.sub.level s' ∧
-                ScopeDynamics.MutualFateWitness.system.wide.sub.level s' ≤ ScopeDynamics.MutualFateWitness.system.wide.hi) ∧
-      SelectionTerm.concord (SelectionLevels.whole EndogenousOrder.ScopeCoEvolutionWitness.AssortmentSplit.gsMixed)
-            EndogenousOrder.ScopeCoEvolutionWitness.AssortmentSplit.wMixed
-            EndogenousOrder.ScopeCoEvolutionWitness.AssortmentSplit.keepScope <
-          SelectionTerm.discord (SelectionLevels.whole EndogenousOrder.ScopeCoEvolutionWitness.AssortmentSplit.gsMixed)
-            EndogenousOrder.ScopeCoEvolutionWitness.AssortmentSplit.wMixed
-            EndogenousOrder.ScopeCoEvolutionWitness.AssortmentSplit.keepScope ∧
-        (∃ T_end,
-            (∀ (t : Nat), T_end ≤ t → ScopeDynamics.MutualFateWitness.system.narrow.sub.level t = 0) ∧
-              ∀ (t : Nat),
-                T_end ≤ t →
-                  ∀ (k : ScopeDynamics.PoolCap),
-                    ¬ScopeDynamics.MutualFateWitness.system.narrow.W.MacroAdmits
-                        ScopeDynamics.MutualFateWitness.system.narrow.cap
-                        (ScopeDynamics.MutualFateWitness.system.narrow.W.level t) t k) ∧
-          ∀ (k : Nat) (y : ScopeDynamics.MutualFateWitness.LineageNode),
-            ¬y ∈
-                ScopeDynamics.MutualFateWitness.system.narrowLin.G.family
-                  (ScopeDynamics.MutualFateWitness.system.narrowLin.T + ScopeDynamics.MutualFateWitness.system.narrowLin.n +
-                      k +
-                    1)
-  )
-  ∧
-(
-    ((EndogenousOrder.ScopeCoEvolutionWitness.LagSplit.timelyRun.state
-                0).fst
-            () =
-          13 ∧
-        (∀ (t : Nat),
-            1 ≤ t →
-              (EndogenousOrder.ScopeCoEvolutionWitness.LagSplit.timelyRun.state t).fst () = 11 ∧
-                8 ≤ (EndogenousOrder.ScopeCoEvolutionWitness.LagSplit.timelyRun.state t).fst ()) ∧
-          ∀ (t : Nat), 8 ≤ (EndogenousOrder.ScopeCoEvolutionWitness.LagSplit.timelyRun.state t).fst ()) ∧
-      ((EndogenousOrder.ScopeCoEvolutionWitness.LagSplit.delayedOrbit 0).fst () = 13 ∧
-          (EndogenousOrder.ScopeCoEvolutionWitness.LagSplit.delayedOrbit 1).fst () = 11 ∧
-            (EndogenousOrder.ScopeCoEvolutionWitness.LagSplit.delayedOrbit 2).fst () = 9 ∧
-              (EndogenousOrder.ScopeCoEvolutionWitness.LagSplit.delayedOrbit 3).fst () = 6 ∧
-                (EndogenousOrder.ScopeCoEvolutionWitness.LagSplit.delayedOrbit 3).fst () < 8 ∧
-                  (EndogenousOrder.ScopeCoEvolutionWitness.LagSplit.delayedOrbit 4).fst () = 5 ∧
-                    (EndogenousOrder.ScopeCoEvolutionWitness.LagSplit.delayedOrbit 5).fst () = 4 ∧
-                      (EndogenousOrder.ScopeCoEvolutionWitness.LagSplit.delayedOrbit 6).fst () = 2 ∧
-                        ∀ (t : Nat), 7 ≤ t → (EndogenousOrder.ScopeCoEvolutionWitness.LagSplit.delayedOrbit t).fst () = 0) ∧
-        EndogenousOrder.ScopeCoEvolutionWitness.LagSplit.unswitchedNarrowLevel 0 = 13 ∧
-          EndogenousOrder.ScopeCoEvolutionWitness.LagSplit.unswitchedNarrowLevel 1 = 11 ∧
-            EndogenousOrder.ScopeCoEvolutionWitness.LagSplit.unswitchedNarrowLevel 2 = 9 ∧
-              EndogenousOrder.ScopeCoEvolutionWitness.LagSplit.unswitchedNarrowLevel 3 = 6 ∧
-                EndogenousOrder.ScopeCoEvolutionWitness.LagSplit.unswitchedNarrowLevel 4 = 2 ∧
-                  ∀ (t : Nat), 5 ≤ t → EndogenousOrder.ScopeCoEvolutionWitness.LagSplit.unswitchedNarrowLevel t = 0
-  )) ∧
-  (Weighting.WidensOn
-    EndogenousOrder.CourseNashObstructionWitness.nashActs EndogenousOrder.CourseNashObstructionWitness.wideMenu
-    EndogenousOrder.CourseNashObstructionWitness.narrowMenu ∧
-  (∀ (x y : EndogenousOrder.CourseNashObstructionWitness.NashAct),
-      EndogenousOrder.PureNash EndogenousOrder.CourseNashObstructionWitness.ungatedRealization.rank₁
-          EndogenousOrder.CourseNashObstructionWitness.ungatedRealization.rank₂
-          EndogenousOrder.CourseNashObstructionWitness.narrowMenu
-          EndogenousOrder.CourseNashObstructionWitness.narrowMenu x y ↔
-        x = EndogenousOrder.CourseNashObstructionWitness.NashAct.restrain ∧
-          y = EndogenousOrder.CourseNashObstructionWitness.NashAct.restrain) ∧
-    (∀ (x y : EndogenousOrder.CourseNashObstructionWitness.NashAct),
-        EndogenousOrder.PureNash EndogenousOrder.CourseNashObstructionWitness.ungatedRealization.rank₁
-            EndogenousOrder.CourseNashObstructionWitness.ungatedRealization.rank₂
-            EndogenousOrder.CourseNashObstructionWitness.wideMenu EndogenousOrder.CourseNashObstructionWitness.wideMenu
-            x y ↔
-          x = EndogenousOrder.CourseNashObstructionWitness.NashAct.overdraw ∧
-            y = EndogenousOrder.CourseNashObstructionWitness.NashAct.overdraw) ∧
-      EndogenousOrder.CourseNashObstructionWitness.ungatedRealization.rank₁
-            EndogenousOrder.CourseNashObstructionWitness.NashAct.overdraw
-            EndogenousOrder.CourseNashObstructionWitness.NashAct.overdraw =
-          5 ∧
-        EndogenousOrder.CourseNashObstructionWitness.ungatedRealization.rank₁
-              EndogenousOrder.CourseNashObstructionWitness.NashAct.restrain
-              EndogenousOrder.CourseNashObstructionWitness.NashAct.restrain =
-            6 ∧
-          EndogenousOrder.CourseNashObstructionWitness.ungatedRealization.rank₁
-                EndogenousOrder.CourseNashObstructionWitness.NashAct.overdraw
-                EndogenousOrder.CourseNashObstructionWitness.NashAct.overdraw <
-              EndogenousOrder.CourseNashObstructionWitness.ungatedRealization.rank₁
-                EndogenousOrder.CourseNashObstructionWitness.NashAct.restrain
-                EndogenousOrder.CourseNashObstructionWitness.NashAct.restrain ∧
-            EndogenousOrder.CourseNashObstructionWitness.ungatedRealization.rank₂
-                  EndogenousOrder.CourseNashObstructionWitness.NashAct.overdraw
-                  EndogenousOrder.CourseNashObstructionWitness.NashAct.overdraw <
-                EndogenousOrder.CourseNashObstructionWitness.ungatedRealization.rank₂
-                  EndogenousOrder.CourseNashObstructionWitness.NashAct.restrain
-                  EndogenousOrder.CourseNashObstructionWitness.NashAct.restrain ∧
-              (∀ (t : Nat),
-                  1 ≤ t →
-                    ¬(EndogenousOrder.CourseNashObstructionWitness.gatedRealization.web
-                            EndogenousOrder.CourseNashObstructionWitness.NashAct.overdraw
-                            EndogenousOrder.CourseNashObstructionWitness.NashAct.restrain).Admits
-                        ((EndogenousOrder.CourseNashObstructionWitness.gatedRealization.web
-                              EndogenousOrder.CourseNashObstructionWitness.NashAct.overdraw
-                              EndogenousOrder.CourseNashObstructionWitness.NashAct.restrain).level
-                          t)
-                        t EndogenousOrder.CourseNashObstructionWitness.NashForm.f1) ∧
-                (∀ (x y : EndogenousOrder.CourseNashObstructionWitness.NashAct),
-                    EndogenousOrder.PureNash EndogenousOrder.CourseNashObstructionWitness.gatedRealization.rank₁
-                        EndogenousOrder.CourseNashObstructionWitness.gatedRealization.rank₂
-                        EndogenousOrder.CourseNashObstructionWitness.wideMenu
-                        EndogenousOrder.CourseNashObstructionWitness.wideMenu x y ↔
-                      x = EndogenousOrder.CourseNashObstructionWitness.NashAct.restrain ∧
-                        y = EndogenousOrder.CourseNashObstructionWitness.NashAct.restrain) ∧
-                  ∀ (t : Nat),
-                    (EndogenousOrder.CourseNashObstructionWitness.ocRun.state t).fst () =
-                        (EndogenousOrder.CourseNashObstructionWitness.gatedRealization.web
-                              EndogenousOrder.CourseNashObstructionWitness.NashAct.overdraw
-                              EndogenousOrder.CourseNashObstructionWitness.NashAct.restrain).level
-                          t EndogenousOrder.CourseNashObstructionWitness.NashCond.cPool ∧
-                      4 ≤ (EndogenousOrder.CourseNashObstructionWitness.ocRun.state t).fst ()) ∧
-  ((∀ (t : Nat),
-    3 ≤ t →
-      Weighting.IncreasingInOwn EndogenousOrder.EndogenousFirewallWitness.system.updater.items
-        EndogenousOrder.EndogenousFirewallWitness.system.updater.own
-        (EndogenousOrder.EndogenousFirewallWitness.system.updater.ranksAt
-          EndogenousOrder.EndogenousFirewallWitness.system.feedback t)) ∧
-  (∀ (t : Nat),
-      EndogenousOrder.EndogenousFirewallWitness.system.updater.posAt
-          EndogenousOrder.EndogenousFirewallWitness.system.feedback t
-          EndogenousOrder.OnlineWeightWitness.OWItem.victim =
-        0) ∧
-    (∀ (x y : EndogenousOrder.CourseNashObstructionWitness.NashAct),
-        EndogenousOrder.PureNash EndogenousOrder.EndogenousFirewallWitness.system.realization.rank₁
-            EndogenousOrder.EndogenousFirewallWitness.system.realization.rank₂
-            EndogenousOrder.EndogenousFirewallWitness.system.wideMenu
-            EndogenousOrder.EndogenousFirewallWitness.system.wideMenu x y ↔
-          x = EndogenousOrder.CourseNashObstructionWitness.NashAct.restrain ∧
-            y = EndogenousOrder.CourseNashObstructionWitness.NashAct.restrain) ∧
-      Rival (bounded EndogenousOrder.EndogenousFirewallWitness.firewallRegion) ∧
-        ¬Unrestricted (bounded EndogenousOrder.EndogenousFirewallWitness.firewallRegion) ∧
-          (Clearing.valuation.Held ∧ ¬Clearing.valuation.Significant) ∧
-            ¬∀
-                (sys' :
-                  EndogenousOrder.EndogenousOrderSystem EndogenousOrder.OnlineWeightWitness.OWItem
-                    EndogenousOrder.ScopeMode EndogenousOrder.ScopeS EndogenousOrder.ScopeObs EndogenousOrder.ScopeDist
-                    EndogenousOrder.ScopeInt EndogenousOrder.ScopeExt Unit Unit
-                    EndogenousOrder.CourseNashObstructionWitness.NashAct
-                    EndogenousOrder.CourseNashObstructionWitness.NashForm
-                    EndogenousOrder.CourseNashObstructionWitness.NashCond)
-                (sig : Clearing.Formation → Nat → EndogenousOrder.OnlineWeightWitness.OWItem → Prop),
-                (∀ (t : Nat),
-                    sys'.updater.posAt sys'.feedback t EndogenousOrder.OnlineWeightWitness.OWItem.victim = 0) →
-                  Unrestricted sig)
+  (type_of% (EndogenousOrder.OnlineWeightWitness.partial_reverses_and_firewall _p _f) ∧
+    type_of% @EndogenousOrder.OnlineWeightWitness.OWPersist.witness_holds) ∧
+  (type_of% @EndogenousOrder.ScopeCoEvolutionWitness.AssortmentSplit.witness_holds ∧
+    type_of% @EndogenousOrder.ScopeCoEvolutionWitness.AssortmentLineage.witness_holds ∧
+    type_of% @EndogenousOrder.ScopeCoEvolutionWitness.LagSplit.witness_holds) ∧
+  type_of% @EndogenousOrder.CourseNashObstructionWitness.witness_holds ∧
+  type_of% @EndogenousOrder.EndogenousFirewallWitness.firewall_holds
 
 /-- EvolutionaryDrawdown witness proposition. -/
 def EvolutionaryDrawdownPanoramaProp : Prop :=
-  ((
-    (EvolutionaryDrawdown.DerivedEmbodiedDrawWitness.surplusGen.size
-              1 *
-            1 ≤
-          EvolutionaryDrawdown.DerivedEmbodiedDrawWitness.surplusFlow.uptake
-            [EvolutionaryDrawdown.DerivedEmbodiedDrawWitness.Locus.pool] 0 ∧
-        EvolutionaryDrawdown.DerivedEmbodiedDrawWitness.surplusGen.size 2 * 1 ≤
-            EvolutionaryDrawdown.DerivedEmbodiedDrawWitness.surplusFlow.uptake
-              [EvolutionaryDrawdown.DerivedEmbodiedDrawWitness.Locus.pool] 1 ∧
-          EvolutionaryDrawdown.DerivedEmbodiedDrawWitness.surplusGen.size 3 * 1 ≤
-            EvolutionaryDrawdown.DerivedEmbodiedDrawWitness.surplusFlow.uptake
-              [EvolutionaryDrawdown.DerivedEmbodiedDrawWitness.Locus.pool] 2) ∧
-      (EvolutionaryDrawdown.DerivedEmbodiedDrawWitness.surplusGen.size 1 <
-            EvolutionaryDrawdown.DerivedEmbodiedDrawWitness.surplusGen.size 2 ∧
-          EvolutionaryDrawdown.DerivedEmbodiedDrawWitness.surplusGen.size 2 <
-            EvolutionaryDrawdown.DerivedEmbodiedDrawWitness.surplusGen.size 3) ∧
-        (¬∀ (t : Nat),
-              t ≤
-                  1 + (1 + 1) +
-                    EvolutionaryDrawdown.DerivedEmbodiedDrawWitness.surplusWeb.stock
-                      [EvolutionaryDrawdown.DerivedEmbodiedDrawWitness.Locus.pool] (1 + (1 + 1)) →
-                (∀ (p : EvolutionaryDrawdown.DerivedEmbodiedDrawWitness.Locus),
-                    p ∈ EvolutionaryDrawdown.DerivedEmbodiedDrawWitness.surplusGen.family t →
-                      EvolutionaryDrawdown.DerivedEmbodiedDrawWitness.surplusGen.amount t p =
-                        EvolutionaryDrawdown.DerivedEmbodiedDrawWitness.surplusGen.offspringNumber t p) ∧
-                  (∀ (p : EvolutionaryDrawdown.DerivedEmbodiedDrawWitness.Locus),
-                      p ∈ EvolutionaryDrawdown.DerivedEmbodiedDrawWitness.surplusGen.family t →
-                        EvolutionaryDrawdown.DerivedEmbodiedDrawWitness.surplusWeb.Supported t p →
-                          ∀ (q : EvolutionaryDrawdown.DerivedEmbodiedDrawWitness.Locus),
-                            q ∈ EvolutionaryDrawdown.DerivedEmbodiedDrawWitness.surplusGen.family t →
-                              EvolutionaryDrawdown.DerivedEmbodiedDrawWitness.surplusGen.amount t q ≤
-                                EvolutionaryDrawdown.DerivedEmbodiedDrawWitness.surplusGen.amount t p) ∧
-                    SelectionTerm.Exact (EvolutionaryDrawdown.DerivedEmbodiedDrawWitness.surplusGen.family t)
-                      (EvolutionaryDrawdown.DerivedEmbodiedDrawWitness.surplusGen.kids t)
-                      (EvolutionaryDrawdown.DerivedEmbodiedDrawWitness.surplusGen.amount t)
-                      (EvolutionaryDrawdown.DerivedEmbodiedDrawWitness.surplusGen.amount (t + 1))) ∧
-          EvolutionaryDrawdown.DerivedEmbodiedDrawWitness.surplusWeb.level 4
-                EvolutionaryDrawdown.DerivedEmbodiedDrawWitness.Locus.pool =
-              0 ∧
-            EvolutionaryDrawdown.DerivedEmbodiedDrawWitness.surplusGen.size 4 = 0
-  )
-  ∧
-(
-    ∀ (t : Nat),
-      EvolutionaryDrawdown.DerivedEmbodiedDrawWitness.steadyWeb.level t
-            EvolutionaryDrawdown.DerivedEmbodiedDrawWitness.Locus.pool =
-          13 ∧
-        EvolutionaryDrawdown.DerivedEmbodiedDrawWitness.steadyGen.size (t + 1) = 1 ∧
-          EvolutionaryDrawdown.DerivedEmbodiedDrawWitness.steadyWeb.level (t + 1)
-                EvolutionaryDrawdown.DerivedEmbodiedDrawWitness.Locus.pool +
-              EvolutionaryDrawdown.DerivedEmbodiedDrawWitness.steadyFlow.taken t
-                EvolutionaryDrawdown.DerivedEmbodiedDrawWitness.Locus.pool =
-            EvolutionaryDrawdown.DerivedEmbodiedDrawWitness.steadyWeb.level t
-                EvolutionaryDrawdown.DerivedEmbodiedDrawWitness.Locus.pool +
-              EvolutionaryDrawdown.DerivedEmbodiedDrawWitness.steadyFlow.given t
-                EvolutionaryDrawdown.DerivedEmbodiedDrawWitness.Locus.pool
-  )) ∧
-  ((
-    let L :=
-      EvolutionaryDrawdown.multiSiteFlow EvolutionaryDrawdown.MultiSiteBridgeWitness.uncheckedComp
-        EvolutionaryDrawdown.MultiSiteBridgeWitness.twoSiteG (fun _ _ => 0)
-        EvolutionaryDrawdown.MultiSiteBridgeWitness.uncheckedSt fun _ => ();
-    let W :=
-      EvolutionaryDrawdown.multiSiteWeb EvolutionaryDrawdown.MultiSiteBridgeWitness.uncheckedComp
-        EvolutionaryDrawdown.MultiSiteBridgeWitness.twoSiteG (fun _ _ => 0)
-        EvolutionaryDrawdown.MultiSiteBridgeWitness.uncheckedSt fun _ => ();
-    L.BalancesOn W (List.map EvolutionaryDrawdown.MultiSiteRelatum.site [false, true]) 0 ∧
-      W.level 2 (EvolutionaryDrawdown.MultiSiteRelatum.site false) +
-            L.taken 1 (EvolutionaryDrawdown.MultiSiteRelatum.site false) =
-          W.level 1 (EvolutionaryDrawdown.MultiSiteRelatum.site false) +
-            L.given 1 (EvolutionaryDrawdown.MultiSiteRelatum.site false) ∧
-        ((EvolutionaryDrawdown.MultiSiteBridgeWitness.uncheckedSt 2).fst true +
-                EvolutionaryDrawdown.multiSiteDrawAt EvolutionaryDrawdown.MultiSiteBridgeWitness.uncheckedComp
-                  (fun _ _ => 0) EvolutionaryDrawdown.MultiSiteBridgeWitness.uncheckedSt (fun _ => ()) 1 true =
-              (EvolutionaryDrawdown.MultiSiteBridgeWitness.uncheckedSt 1).fst true +
-                  L.given 1 (EvolutionaryDrawdown.MultiSiteRelatum.site true) +
-                (EvolutionaryDrawdown.multiSiteDrawAt EvolutionaryDrawdown.MultiSiteBridgeWitness.uncheckedComp
-                    (fun _ _ => 0) EvolutionaryDrawdown.MultiSiteBridgeWitness.uncheckedSt (fun _ => ()) 1 true -
-                  (EvolutionaryDrawdown.MultiSiteBridgeWitness.uncheckedSt 1).fst true) ∧
-            0 <
-              EvolutionaryDrawdown.multiSiteDrawAt EvolutionaryDrawdown.MultiSiteBridgeWitness.uncheckedComp
-                  (fun _ _ => 0) EvolutionaryDrawdown.MultiSiteBridgeWitness.uncheckedSt (fun _ => ()) 1 true -
-                (EvolutionaryDrawdown.MultiSiteBridgeWitness.uncheckedSt 1).fst true) ∧
-          ¬L.BalancesOn W (List.map EvolutionaryDrawdown.MultiSiteRelatum.site [false, true]) 1 ∧
-            ¬L.Balances W ∧
-              ¬(EvolutionaryDrawdown.multiSiteRel EvolutionaryDrawdown.MultiSiteBridgeWitness.uncheckedComp
-                      EvolutionaryDrawdown.MultiSiteBridgeWitness.twoSiteG (fun _ _ => 0)
-                      EvolutionaryDrawdown.MultiSiteBridgeWitness.uncheckedSt fun _ => ()).Runs
-                  EvolutionaryDrawdown.multiSitePresent
-                  (EvolutionaryDrawdown.multiSiteLevel EvolutionaryDrawdown.MultiSiteBridgeWitness.uncheckedSt) L
-  )
-  ∧
-(
-    Viability.Kernel
-      (OpenComposition.closedProcess EvolutionaryDrawdown.MultiSiteBridgeWitness.safeComp
-        EvolutionaryDrawdown.MultiSiteBridgeWitness.safeContract EvolutionaryDrawdown.MultiSiteBridgeWitness.safeObs
-        OpenComposition.zeroSilenceChannel EvolutionaryDrawdown.MultiSiteBridgeWitness.twoSiteG (fun _ _ => 0) fun _ =>
-        True)
-      (OpenComposition.closedGuard EvolutionaryDrawdown.MultiSiteBridgeWitness.safeComp
-        EvolutionaryDrawdown.MultiSiteBridgeWitness.safeContract EvolutionaryDrawdown.MultiSiteBridgeWitness.safeCrit)
-      (EvolutionaryDrawdown.MultiSiteBridgeWitness.safeX0, 1)
-  )) ∧
-  ((
-    (∀ (j : Nat),
-        SelectionLevels.lineage EvolutionaryDrawdown.MajorTransitionWitness.unintGen
-            [EvolutionaryDrawdown.MajorTransitionWitness.UnintRelatum.fast0] (2 + 1 + j + 1) =
-          []) ∧
-      total
-          [EvolutionaryDrawdown.MajorTransitionWitness.UnintRelatum.coop3,
-            EvolutionaryDrawdown.MajorTransitionWitness.UnintRelatum.fast3]
-          (EvolutionaryDrawdown.MajorTransitionWitness.unintGen.offspringNumber (2 + 1 + 0)) =
-        0
-  )
-  ∧
-(
-    Viability.Kernel
-        (OpenComposition.closedProcess EvolutionaryDrawdown.MajorTransitionWitness.integComp
-          EvolutionaryDrawdown.MajorTransitionWitness.integContract (fun _ => ()) OpenComposition.zeroSilenceChannel
-          (fun e => e.elim) (fun _ e => e.elim) fun _ => True)
-        (OpenComposition.closedGuard EvolutionaryDrawdown.MajorTransitionWitness.integComp
-          EvolutionaryDrawdown.MajorTransitionWitness.integContract fun e => e.elim)
-        (fun e => e.elim, ((), 1), fun _ => 9) ∧
-      ∀
-        (r :
-          Run
-            (OpenComposition.closedProcess EvolutionaryDrawdown.MajorTransitionWitness.integComp
-              EvolutionaryDrawdown.MajorTransitionWitness.integContract (fun _ => ()) OpenComposition.zeroSilenceChannel
-              (fun e => e.elim) (fun _ e => e.elim) fun _ => True)),
-        r.state 0 = (fun e => e.elim, ((), 1), fun _ => 9) →
-          ∀ (t : Nat),
-            6 ≤ (r.state t).snd.snd () ∧
-              EvolutionaryDrawdown.MajorTransitionWitness.aPoliced.drawExt (r.state t).snd.fst.fst (Sum.inr ()) +
-                  EvolutionaryDrawdown.MajorTransitionWitness.bPoliced.drawExt (r.state t).snd.fst.snd (Sum.inr ()) ≤
-                3
-  )
-  ∧
-(
-    let gs : List (List EvolutionaryDrawdown.MajorTransitionWitness.TransitionUnit) :=
-      [[EvolutionaryDrawdown.MajorTransitionWitness.TransitionUnit.unint0,
-          EvolutionaryDrawdown.MajorTransitionWitness.TransitionUnit.unint1],
-        [EvolutionaryDrawdown.MajorTransitionWitness.TransitionUnit.integ0,
-          EvolutionaryDrawdown.MajorTransitionWitness.TransitionUnit.integ1]];
-    SelectionLevels.concordWithin gs (EvolutionaryDrawdown.MajorTransitionWitness.transitionGen.offspringNumber 3)
-          (EvolutionaryDrawdown.MajorTransitionWitness.transitionGen.amount 3) =
-        0 ∧
-      SelectionLevels.discordWithin gs (EvolutionaryDrawdown.MajorTransitionWitness.transitionGen.offspringNumber 3)
-            (EvolutionaryDrawdown.MajorTransitionWitness.transitionGen.amount 3) =
-          0 ∧
-        SelectionLevels.discordAmong gs (EvolutionaryDrawdown.MajorTransitionWitness.transitionGen.offspringNumber 3)
-              (EvolutionaryDrawdown.MajorTransitionWitness.transitionGen.amount 3) =
-            0 ∧
-          SelectionLevels.concordAmong gs (EvolutionaryDrawdown.MajorTransitionWitness.transitionGen.offspringNumber 3)
-                (EvolutionaryDrawdown.MajorTransitionWitness.transitionGen.amount 3) =
-              4 ∧
-            0 <
-                SelectionLevels.concordAmong gs
-                  (EvolutionaryDrawdown.MajorTransitionWitness.transitionGen.offspringNumber 3)
-                  (EvolutionaryDrawdown.MajorTransitionWitness.transitionGen.amount 3) ∧
-              EvolutionaryDrawdown.MajorTransitionWitness.transitionGen.Raises 3
-  ))
+  (type_of% @EvolutionaryDrawdown.DerivedEmbodiedDrawWitness.surplus_run_verified ∧
+    type_of% @EvolutionaryDrawdown.DerivedEmbodiedDrawWitness.steady_run_verified) ∧
+  (type_of% @EvolutionaryDrawdown.MultiSiteBridgeWitness.unchecked_overdraw_separation ∧
+    type_of% @EvolutionaryDrawdown.MultiSiteBridgeWitness.safe_kernel) ∧
+  (type_of% @EvolutionaryDrawdown.MajorTransitionWitness.unint_takeover_ends ∧
+    type_of% @EvolutionaryDrawdown.MajorTransitionWitness.integ_sealed_viability ∧
+    type_of% @EvolutionaryDrawdown.MajorTransitionWitness.transition_levels_shift)
 
 /-- Full obstruction & sharpness panorama proposition across all core modules. -/
 def FullObstructionPanoramaProp {Pos F : Type} (p : Pos) (f : F) : Prop :=
@@ -2805,7 +1629,7 @@ def FullObstructionPanoramaProp {Pos F : Type} (p : Pos) (f : F) : Prop :=
   EndogenousOrderPanoramaProp p f ∧
   EvolutionaryDrawdownPanoramaProp
 
-/-- Direct-reference aggregation of every verified structural obstruction and sharpness witness
+/-- Direct-reference aggregation of the following structural obstructions and sharpness witnesses
 across `AlignmentSpine`, `PolyComposition`, `CausalAbstraction`, `ActiveInquiryLoop`,
 `EndogenousOrder`, and `EvolutionaryDrawdown` (zero duplicated proofs). -/
 theorem full_obstruction_and_sharpness_panorama {Pos F : Type} (p : Pos) (f : F) :
@@ -2892,12 +1716,31 @@ theorem masterSpine_admits_rival {Pos F D : Type} (MasterLaw : D → Prop)
     MasterLaw d ∧ Rival (bounded region) ∧ ¬ Unrestricted (bounded region) :=
   dynamicsLaw_admits_rival holds outside
 
-/-- **Metaethical Firewall (`masterSpine_cannot_entail_unrestricted`)**: no dynamical law
-satisfied by a `WholeArchitecture` can ever entail `Unrestricted sig` (`ScopeDynamics`). -/
+/-- **Metaethical Firewall (`masterSpine_cannot_entail_unrestricted`)**: generic non-entailment
+wrapper delegating to `ScopeDynamics.scopeLaw_cannot_entail_unrestricted` (retained generic for
+downstream `SeamLoop` / `BecomingSpec` callers). -/
 theorem masterSpine_cannot_entail_unrestricted {Pos F D : Type} (MasterLaw : D → Prop)
     (p : Pos) (f : F) {d : D} (holds : MasterLaw d) :
     ¬ (∀ d' (sig : Pos → Nat → F → Prop), MasterLaw d' → Unrestricted sig) :=
   ScopeDynamics.scopeLaw_cannot_entail_unrestricted MasterLaw p f holds
+
+/-- **Specialized Architecture Firewall (`wholeArchitecture_cannot_entail_unrestricted`)**:
+the proved dynamical invariant `WholeArchitectureViableProp` holding of any `A : WholeArchitecture`
+never entails `Unrestricted sig` (no free `D` or trivial `fun _ : Unit => True` stub). -/
+theorem wholeArchitecture_cannot_entail_unrestricted
+    {Θ Probe Outcome Env I₁ S₁ A₁ Dist₁ I₂ S₂ A₂ Dist₂ ObsL Site ExtHide
+     ModeR S_r Obs_r Dist_r Int_r QX BX QA BA QB BB QCausal X_evo X_bad Pos_ord Act F_cr C_cr : Type}
+    (A : WholeArchitecture Θ Probe Outcome Env
+      I₁ S₁ A₁ Dist₁ I₂ S₂ A₂ Dist₂ ObsL Site ExtHide
+      ModeR S_r Obs_r Dist_r Int_r QX BX QA BA QB BB QCausal X_evo X_bad Pos_ord Act F_cr C_cr)
+    {Pos F : Type} (p : Pos) (f : F) :
+    ¬ (∀ (B : WholeArchitecture Θ Probe Outcome Env
+          I₁ S₁ A₁ Dist₁ I₂ S₂ A₂ Dist₂ ObsL Site ExtHide
+          ModeR S_r Obs_r Dist_r Int_r QX BX QA BA QB BB QCausal X_evo X_bad Pos_ord Act F_cr C_cr)
+        (sig : Pos → Nat → F → Prop),
+        WholeArchitectureViableProp B → Unrestricted sig) :=
+  masterSpine_cannot_entail_unrestricted
+    (fun B => WholeArchitectureViableProp B) p f (whole_architecture_viable_and_coupled A)
 
 /-- Proposition asserted by `k6_ethics_chain_and_firewall`. -/
 def K6EthicsFirewallProp {Pos F : Type} (_p : Pos) (_f : F)
@@ -3029,68 +1872,40 @@ theorem k6_ethics_chain_and_firewall {Pos F : Type} (p : Pos) (f : F)
      fun {_ _ _ _ _} reads {_ _ _} entails {_ _} ext {_} => ReadsNoOrder.not_entails reads entails ext,
      Clearing.center_not_derived⟩⟩
 
-/-- Proposition asserted by `AlignmentSpine.AlignmentDichotomy.master_alignment_dichotomy`. -/
+/-- Proposition asserted by `AlignmentSpine.AlignmentDichotomy.master_alignment_dichotomy`, read
+off that theorem directly via `type_of%`. -/
 def MasterAlignmentDichotomyProp {Pos F : Type} (_p : Pos) (_f : F) : Prop :=
-  (AlignmentSpine.ComposedSpine.MasterSpineWitness.spineTaskModel.B_task = 42 ∧
-        Viability.Kernel
-          (OpenComposition.closedProcess AlignmentSpine.ComposedSpine.MasterSpineWitness.witnessSpineComp
-            AlignmentSpine.ComposedSpine.MasterSpineWitness.witnessSpineContr
-            AlignmentSpine.ComposedSpine.MasterSpineWitness.witnessSpineObs
-            AlignmentSpine.ComposedSpine.MasterSpineWitness.witnessChannel
-            AlignmentSpine.ComposedSpine.MasterSpineWitness.gExt (fun _ _ => 0) fun _ => True)
-          (OpenComposition.closedGuard AlignmentSpine.ComposedSpine.MasterSpineWitness.witnessSpineComp
-            AlignmentSpine.ComposedSpine.MasterSpineWitness.witnessSpineContr fun _ => 10)
-          (fun _ => 46, AlignmentSpine.ComposedSpine.MasterSpineWitness.witnessSpineInit)) ∧
-      (∀ (drawA drawB : Nat → Nat) (nextA nextB : Nat → Unit → Nat) (rA rB : Nat),
-          (∀ (r : Nat), 1 ≤ drawA r) →
-            (∀ (r : Nat), 1 ≤ drawB r) →
-              (Law.orbit
-                    (fun st =>
-                      (RegimeMargin.step (fun z => OpenComposition.WideningWitness.gShared () fun _ => z)
-                          (drawA st.snd.fst + drawB st.snd.snd) st.fst,
-                        nextA st.snd.fst (), nextB st.snd.snd ()))
-                    (6, rA, rB) 6).fst =
-                0) ∧
-        (Law.orbit (fun st => OpenComposition.HiddenCouplingFailure.composedStep st ((), (), ())) (fun _ => 4, (), ())
-                  4).fst
-              () =
-            0 ∧
-          (∀ (t : Nat),
-              3 ≤ t →
-                ScopeDynamics.UncoordCommonsWitness.commons.substrate t = 0 ∧
-                  ∀ (k : ScopeDynamics.PoolCap),
-                    ¬ScopeDynamics.UncoordCommonsWitness.commons.W_coop.MacroAdmits
-                        ScopeDynamics.UncoordCommonsWitness.commons.cap
-                        (ScopeDynamics.UncoordCommonsWitness.commons.W_coop.level t) t k) ∧
-            Viability.Kernel PacedStock.SlackShortWitness.frame.P (fun s => PacedStock.SlackShortWitness.thr ≤ s.snd)
-                ([true], 6) ∧
-              ¬Viability.Kernel PacedStock.SlackShortWitness.frame.P (fun s => PacedStock.SlackShortWitness.thr ≤ s.snd)
-                    ([true], 5) ∧
-                ∀ {D : Type} (SpineLaw : D → Prop) {d : D},
-                  SpineLaw d → ¬∀ (d' : D) (sig : Pos → Nat → F → Prop), SpineLaw d' → Unrestricted sig
+  type_of% (AlignmentSpine.AlignmentDichotomy.master_alignment_dichotomy _p _f)
 
 /-- **Top-Level Whole Becoming Master Theorem (`whole_becoming_master_theorem`)**:
-unifies (1) concrete coupled compositional architecture (`whole_architecture_viable_and_coupled`),
-(2) all 5 `shared_laws` + `GrammarMap` lifts (`masterSpine_grammar_lifts`),
-(3) full obstruction and sharpness panorama (`full_obstruction_and_sharpness_panorama`),
-(4) K6 ethics-chain compatibility and metaethical firewall (`k6_ethics_chain_and_firewall`), and
-(5) `AlignmentSpine.AlignmentDichotomy.master_alignment_dichotomy`. -/
+conjoins (1) the coupled compositional architecture (`whole_architecture_viable_and_coupled`),
+(2) the five `shared_laws` + `GrammarMap` lifts (`masterSpine_grammar_lifts`),
+(3) the obstruction and sharpness panorama (`full_obstruction_and_sharpness_panorama`),
+(4) the K6 ethics chain with the firewall instantiated at `A`'s own proved dynamical law
+`WholeArchitectureViableProp` (never a free or trivially true law), and
+(5) `AlignmentSpine.AlignmentDichotomy.master_alignment_dichotomy`.
+Parts (3) and (5) are lower-module statements independent of `A`; the conjunction adds no
+inference across independent conjuncts. -/
 theorem whole_becoming_master_theorem
     {Θ Probe Outcome Env I₁ S₁ A₁ Dist₁ I₂ S₂ A₂ Dist₂ ObsL Site ExtHide
      ModeR S_r Obs_r Dist_r Int_r QX BX QA BA QB BB QCausal X_evo X_bad Pos_ord Act F_cr C_cr : Type}
     (A : WholeArchitecture Θ Probe Outcome Env
       I₁ S₁ A₁ Dist₁ I₂ S₂ A₂ Dist₂ ObsL Site ExtHide
       ModeR S_r Obs_r Dist_r Int_r QX BX QA BA QB BB QCausal X_evo X_bad Pos_ord Act F_cr C_cr)
-    {Pos F D : Type} (p : Pos) (f : F) (MasterLaw : D → Prop) {d : D} (holds : MasterLaw d) :
+    {Pos F : Type} (p : Pos) (f : F) :
     (WholeArchitectureViableProp A ∧
      MasterSpineGrammarLiftsProp A ∧
      FullObstructionPanoramaProp p f ∧
-     K6EthicsFirewallProp p f MasterLaw ∧
+     K6EthicsFirewallProp p f
+       (fun B : WholeArchitecture Θ Probe Outcome Env
+          I₁ S₁ A₁ Dist₁ I₂ S₂ A₂ Dist₂ ObsL Site ExtHide
+          ModeR S_r Obs_r Dist_r Int_r QX BX QA BA QB BB QCausal X_evo X_bad Pos_ord Act F_cr C_cr =>
+        WholeArchitectureViableProp B) ∧
      MasterAlignmentDichotomyProp p f) :=
   ⟨whole_architecture_viable_and_coupled A,
     masterSpine_grammar_lifts A,
     full_obstruction_and_sharpness_panorama p f,
-    k6_ethics_chain_and_firewall p f MasterLaw holds,
+    k6_ethics_chain_and_firewall p f _ (whole_architecture_viable_and_coupled A),
     AlignmentSpine.AlignmentDichotomy.master_alignment_dichotomy p f⟩
 
 /-! ## Section 5: Concrete Integrated Witness (`WholeBecomingWitness`) — Exact Arithmetic -/
@@ -3994,10 +2809,40 @@ def wLEvo : Flow EvoPlace EvoPlace where
       | .subPool | .subRegen | .subAgent | .narrowLin => 0
     | .subPool | .subAgent | .narrowLin => 0
 
+/-- Substrate-gated child rule: a `wideLin` lineage produces `[.wideLin (t + 1)]` iff `stock ≥ 8`
+(matching `x_crit () = 8` and `wWEvo.need _ (.wideLin _) .subPool = 8`), and `[]` below threshold
+(`wWideKids_below`). -/
+def wWideKids (stock t : Nat) : List EvoPlace :=
+  if 8 ≤ stock then [.wideLin (t + 1)] else []
+
+/-- Counterfactual sensitivity: with stock below threshold `8`, the wide lineage produces no child. -/
+theorem wWideKids_below {stock t : Nat} (h : stock < 8) :
+    wWideKids stock t = [] :=
+  if_neg (Nat.not_le_of_gt h)
+
+/-- Viability gate: with stock at or above `8`, the wide lineage produces a positive offspring count. -/
+theorem wWideKids_live {stock t : Nat} (h : 8 ≤ stock) :
+    0 < (wWideKids stock t).length := by
+  change 0 < (if 8 ≤ stock then [EvoPlace.wideLin (t + 1)] else []).length
+  rw [if_pos h]
+  exact Nat.zero_lt_one
+
+/-- Along the operational run the tracked substrate stays at or above `8` (`21` at `0`, `19` after). -/
+theorem wEvo_sub_viable (t : Nat) : 8 ≤ wEvoLevel t .subPool := by
+  show 8 ≤ (w_r_full.state (1 + t)).1 ()
+  rw [wROp_level_eq t]
+  cases Nat.decEq t 0 with
+  | isTrue h => rw [if_pos h]; exact by decide
+  | isFalse h => rw [if_neg h]; exact by decide
+
+theorem wWideKids_at_run (t : Nat) :
+    wWideKids (wEvoLevel t .subPool) t = [.wideLin (t + 1)] :=
+  if_pos (wEvo_sub_viable t)
+
 def wGEvo : SelectionTerm.Generations EvoPlace where
   first := [.wideLin 0, .narrowLin]
   kids t
-    | .wideLin _ => [.wideLin (t + 1)]
+    | .wideLin _ => wWideKids (wEvoLevel t .subPool) t
     | .subPool | .subRegen | .subAgent | .narrowLin => []
   amount _
     | .wideLin _ => 2
@@ -4022,13 +2867,18 @@ theorem wEvo_acting : wLEvo.Acting wWEvo := by
 
 theorem wEvo_family_eq : ∀ t : Nat, wGEvo.family t = [.wideLin t] ∨ (t = 0 ∧ wGEvo.family t = [.wideLin 0, .narrowLin])
   | 0 => .inr ⟨rfl, rfl⟩
-  | 1 => .inl rfl
+  | 1 => by
+    left
+    change wWideKids (wEvoLevel 0 .subPool) 0 ++ ([] ++ []) = [.wideLin 1]
+    rw [wWideKids_at_run 0]; rfl
   | t + 2 => by
     cases wEvo_family_eq (t + 1) with
     | inl heq =>
       left
       change (wGEvo.family (t + 1)).flatMap (wGEvo.kids (t + 1)) = [.wideLin (t + 2)]
-      rw [heq]; rfl
+      rw [heq]
+      change wWideKids (wEvoLevel (t + 1) .subPool) (t + 1) ++ [] = [.wideLin (t + 2)]
+      rw [wWideKids_at_run (t + 1)]; rfl
     | inr h0 => exact absurd h0.1 (Naturals.succ_ne_zero t)
 
 theorem wEvo_descended : SelectionTerm.Flow.Descended wLEvo wWEvo wGEvo := by
@@ -4037,7 +2887,8 @@ theorem wEvo_descended : SelectionTerm.Flow.Descended wLEvo wWEvo wGEvo := by
   | zero =>
     cases mp with
     | head =>
-      cases mk with
+      have mk' : k ∈ [EvoPlace.wideLin 1] := wWideKids_at_run 0 ▸ mk
+      cases mk' with
       | head =>
         refine ⟨.head _, Nat.zero_lt_one, Nat.lt_irrefl 0, ?_⟩
         show 0 < 1; exact Nat.zero_lt_one
@@ -4054,7 +2905,8 @@ theorem wEvo_descended : SelectionTerm.Flow.Descended wLEvo wWEvo wGEvo := by
     rw [hf] at mp
     cases mp with
     | head =>
-      cases mk with
+      have mk' : k ∈ [EvoPlace.wideLin (s + 1 + 1)] := wWideKids_at_run (s + 1) ▸ mk
+      cases mk' with
       | head =>
         refine ⟨.head _, ?_, ?_, ?_⟩
         · show 0 < if Nat.beq (s + 1) (s + 1) && Nat.beq (s + 2) (s + 2) then 1 else 0
@@ -4076,7 +2928,8 @@ theorem wEvo_exact : ∀ t,
   | zero =>
     cases mp with
     | head =>
-      cases mk with
+      have mk' : k ∈ [EvoPlace.wideLin 1] := wWideKids_at_run 0 ▸ mk
+      cases mk' with
       | head => rfl
       | tail _ no => nomatch no
     | tail _ mp2 =>
@@ -4091,7 +2944,8 @@ theorem wEvo_exact : ∀ t,
     rw [hf] at mp
     cases mp with
     | head =>
-      cases mk with
+      have mk' : k ∈ [EvoPlace.wideLin (s + 1 + 1)] := wWideKids_at_run (s + 1) ▸ mk
+      cases mk' with
       | head => rfl
       | tail _ no => nomatch no
     | tail _ no => nomatch no
@@ -4694,15 +3548,18 @@ theorem wCR_tracks_rOp : ∀ t : Nat,
   show wPoolStep true .restrain .restrain t = (w_r_full.state (1 + t)).1 ()
   rw [wPoolStep_rr true t, wROp_level_eq t]
 
+/-- Concrete carrier-type specialization for `witnessArchitecture`. -/
+abbrev WitnessArchitecture :=
+  WholeArchitecture Bool Unit Bool Unit
+    Unit Bool Nat Unit Unit Bool Nat Unit
+    Bool Unit Unit
+    EndogenousOrder.ScopeMode Nat Bool Unit Empty
+    Nat Unit (Nat × Nat) Bool Nat Bool
+    WCausalQ
+    EvoPlace BadPlace Unit WNashAct WNashForm WNashCond
+
 /-- Concrete assembled `WholeArchitecture` witness (`Option A` exact arithmetic). -/
-def witnessArchitecture :
-    WholeArchitecture Bool Unit Bool Unit
-      Unit Bool Nat Unit Unit Bool Nat Unit
-      Bool Unit Unit
-      EndogenousOrder.ScopeMode Nat Bool Unit Empty
-      Nat Unit (Nat × Nat) Bool Nat Bool
-      WCausalQ
-      EvoPlace BadPlace Unit WNashAct WNashForm WNashCond where
+def witnessArchitecture : WitnessArchitecture where
   W := wWorld
   θ_true := true
   sp₁ := wSp₁
@@ -4881,26 +3738,72 @@ def witnessArchitecture :
   mq_evo := .head _
   c_sub := .subPool
   substrate_tracks _ := rfl
-  reproduces_when_viable _ := Nat.zero_lt_one
-  L_bad := wLBad
-  W_bad := wWBad
-  G_bad := wGBad
-  bad_balances := wBad_balances
-  bad_acting := wBad_acting
-  bad_dependent := wBad_dependent
-  bad_descended := wGBad_descended
-  ds_ord := [.cBad]
-  m_ord := 8
-  gated_ord s f _ d hd hgive := by
-    have hdEq : d = .cBad := by cases hd with | head => rfl | tail _ no => nomatch no
-    subst hdEq
-    cases f <;> exact absurd hgive (by cases s <;> exact Nat.lt_irrefl 0)
-  T_end_ord := 2
-  n_ord := 1
-  excess_ord k hk := by
-    have hk0 : k = 0 := Nat.eq_zero_of_le_zero (Nat.le_of_lt_succ hk)
-    subst hk0; exact by decide
-  start_ord := by decide
+  reproduces_when_viable h := wWideKids_live (t := 0) h
+  orderCase :=
+    { L_bad := wLBad
+      W_bad := wWBad
+      G_bad := wGBad
+      bad_balances := wBad_balances
+      bad_acting := wBad_acting
+      bad_dependent := wBad_dependent
+      bad_descended := wGBad_descended
+      ds_ord := [.cBad]
+      m_ord := 8
+      gated_ord s f _ d hd hgive := by
+        have hdEq : d = .cBad := by cases hd with | head => rfl | tail _ no => nomatch no
+        subst hdEq
+        cases f <;> exact absurd hgive (by cases s <;> exact Nat.lt_irrefl 0)
+      T_end_ord := 2
+      n_ord := 1
+      excess_ord k hk := by
+        have hk0 : k = 0 := Nat.eq_zero_of_le_zero (Nat.le_of_lt_succ hk)
+        subst hk0; exact by decide
+      start_ord := by decide
+      coupled_ord k q hq := by
+        cases k with
+        | zero => rw [wGBad_family 3] at hq; nomatch hq
+        | succ k' =>
+          rw [Nat.add_comm (2 + 1) (k' + 1), wGBad_family (k' + 4)] at hq
+          nomatch hq
+      U_ord := wUOrd
+      feedback_ord := wFeedbackOrd
+      B_ord := 0
+      K_ord := 1
+      T_ord := 3
+      ownBase_ord _ _ _ := Nat.le_refl 0
+      offBase_ord _ _ _ := Nat.le_refl 0
+      probed_ord x _ hxown := by
+        have hf : ∀ s, wFeedbackOrd s x = true := fun _ => hxown
+        show 1 ≤ ((0 + cond (wFeedbackOrd 0 x) 1 0) + cond (wFeedbackOrd 1 x) 1 0) + cond (wFeedbackOrd 2 x) 1 0
+        rw [hf 0, hf 1, hf 2]
+        exact by decide
+      enough_ord := Nat.zero_lt_one
+      a_ord := wAOrd
+      b_ord := wBOrd
+      reads_ord x hx hb := by
+        cases hx with
+        | head => exact .head _
+        | tail _ hx1 => cases hx1 with
+          | head => exact wGBad_family 1 ▸ .head _
+          | tail _ hx2 => cases hx2 with
+            | head => exact wGBad_family 2 ▸ .head _
+            | tail _ hx3 => cases hx3 with
+              | head => exact absurd hb (by decide)
+              | tail _ no => nomatch no
+      agree_ord x hx hle := by
+        cases hx with
+        | head => rfl
+        | tail _ hx1 => cases hx1 with
+          | head => rfl
+          | tail _ hx2 => cases hx2 with
+            | head => rfl
+            | tail _ hx3 => cases hx3 with
+              | head => exact absurd hle (by decide)
+              | tail _ no => nomatch no
+      own_ord _ x := wOrdOwn x
+      p_ord := ()
+      ownEq_ord := rfl
+      adds_ord := ⟨(4, .goodLin 4), .tail _ (.tail _ (.tail _ (.head _))), rfl, rfl, rfl⟩ }
   bad_stock_noninc t := by
     match t with
     | 0 => exact by decide
@@ -4908,169 +3811,124 @@ def witnessArchitecture :
     | 2 => exact by decide
     | 3 => exact by decide
     | _ + 4 => exact Nat.le_refl 0
-  bad_stock_bounded := by decide
-  coupled_ord k q hq := by
-    cases k with
-    | zero => rw [wGBad_family 3] at hq; nomatch hq
-    | succ k' =>
-      rw [Nat.add_comm (2 + 1) (k' + 1), wGBad_family (k' + 4)] at hq
-      nomatch hq
-  U_ord := wUOrd
-  feedback_ord := wFeedbackOrd
-  B_ord := 0
-  K_ord := 1
-  T_ord := 3
-  ownBase_ord _ _ _ := Nat.le_refl 0
-  offBase_ord _ _ _ := Nat.le_refl 0
-  probed_ord x _ hxown := by
-    have hf : ∀ s, wFeedbackOrd s x = true := fun _ => hxown
-    show 1 ≤ ((0 + cond (wFeedbackOrd 0 x) 1 0) + cond (wFeedbackOrd 1 x) 1 0) + cond (wFeedbackOrd 2 x) 1 0
-    rw [hf 0, hf 1, hf 2]
-    exact by decide
-  enough_ord := Nat.zero_lt_one
-  a_ord := wAOrd
-  b_ord := wBOrd
-  reads_ord x hx hb := by
-    cases hx with
-    | head => exact .head _
-    | tail _ hx1 => cases hx1 with
-      | head => exact wGBad_family 1 ▸ .head _
-      | tail _ hx2 => cases hx2 with
-        | head => exact wGBad_family 2 ▸ .head _
-        | tail _ hx3 => cases hx3 with
-          | head => exact absurd hb (by decide)
-          | tail _ no => nomatch no
-  agree_ord x hx hle := by
-    cases hx with
-    | head => rfl
-    | tail _ hx1 => cases hx1 with
-      | head => rfl
-      | tail _ hx2 => cases hx2 with
-        | head => rfl
-        | tail _ hx3 => cases hx3 with
-          | head => exact absurd hle (by decide)
-          | tail _ no => nomatch no
-  own_ord _ x := wOrdOwn x
-  p_ord := ()
-  ownEq_ord := rfl
-  adds_ord := ⟨(4, .goodLin 4), .tail _ (.tail _ (.tail _ (.head _))), rfl, rfl, rfl⟩
-  CR_ungated := wCR false
-  CR_gated := wCR true
-  acts_cr := wNashActs
-  narrow_cr := wNarrowMenu
-  wide_cr := wWideMenu
-  r₀ := .restrain
-  d₀ := .overdraw
+  nash :=
+    { CR_ungated := wCR false
+      CR_gated := wCR true
+      acts_cr := wNashActs
+      narrow_cr := wNarrowMenu
+      wide_cr := wWideMenu
+      r₀ := .restrain
+      d₀ := .overdraw
+      rMem_cr := .head _
+      dMem_cr := .tail _ (.head _)
+      apart_cr h := by cases h
+      narrow_spec_cr x := by
+        cases x with
+        | restrain => exact ⟨fun _ => rfl, fun _ => rfl⟩
+        | overdraw => exact ⟨fun h => Bool.noConfusion h, fun h => by cases h⟩
+      wide_spec_cr x := by cases x <;> exact ⟨fun _ => by first | exact .inl rfl | exact .inr rfl, fun _ => rfl⟩
+      urr_adm₁ t _ := (wAdmBool_iff false .restrain .restrain t).1.mp (by rw [wPoolStep_rr false t]; cases t <;> rfl)
+      urr_adm₂ t _ := (wAdmBool_iff false .restrain .restrain t).2.mp (by rw [wPoolStep_rr false t]; cases t <;> rfl)
+      T_u1 := 1
+      T_u2 := 1
+      T_c := 0
+      T_rd := 1
+      T_dr := 1
+      tu1_le := by decide
+      tu2_le := by decide
+      tc_le := by decide
+      udr_adm₁ t ht := (wAdmBool_iff false .overdraw .restrain t).1.mp (by
+        match t with | 0 => rfl | 1 => rfl | n' + 2 => exact absurd ht (Nat.not_le_of_gt (Nat.lt_of_lt_of_le (by decide : 1 < 2) (Nat.le_add_left 2 n'))))
+      urd_adm₂ t ht := (wAdmBool_iff false .restrain .overdraw t).2.mp (by
+        match t with | 0 => rfl | 1 => rfl | n' + 2 => exact absurd ht (Nat.not_le_of_gt (Nat.lt_of_lt_of_le (by decide : 1 < 2) (Nat.le_add_left 2 n'))))
+      tempt₁_cr := by decide
+      tempt₂_cr := by decide
+      udd_adm₁ t ht := (wAdmBool_iff false .overdraw .overdraw t).1.mp (by
+        match t with | 0 => rfl | n' + 1 => exact absurd ht (Nat.not_le_of_gt (Nat.zero_lt_succ n')))
+      udd_cut₁ t hgt h := by
+        match t with
+        | 0 => exact absurd hgt (Nat.not_lt_zero 0)
+        | t' + 1 =>
+          have hb := (wAdmBool_iff false .overdraw .overdraw (t' + 1)).1.mpr h
+          dsimp only [wAdmBool] at hb
+          rw [wPoolStep_oo false t'] at hb
+          exact Bool.noConfusion hb
+      udd_adm₂ t ht := (wAdmBool_iff false .overdraw .overdraw t).2.mp (by
+        match t with | 0 => rfl | n' + 1 => exact absurd ht (Nat.not_le_of_gt (Nat.zero_lt_succ n')))
+      udd_cut₂ t hgt h := by
+        match t with
+        | 0 => exact absurd hgt (Nat.not_lt_zero 0)
+        | t' + 1 =>
+          have hb := (wAdmBool_iff false .overdraw .overdraw (t' + 1)).2.mpr h
+          dsimp only [wAdmBool] at hb
+          rw [wPoolStep_oo false t'] at hb
+          exact Bool.noConfusion hb
+      urd_cut₁ t hgt h := by
+        match t with
+        | 0 | 1 => exact absurd hgt (by decide)
+        | t' + 2 =>
+          have hb := (wAdmBool_iff false .restrain .overdraw (t' + 2)).1.mpr h
+          dsimp only [wAdmBool] at hb
+          rw [wPoolStep_ungated_ro t'] at hb
+          exact Bool.noConfusion hb
+      udr_cut₂ t hgt h := by
+        match t with
+        | 0 | 1 => exact absurd hgt (by decide)
+        | t' + 2 =>
+          have hb := (wAdmBool_iff false .overdraw .restrain (t' + 2)).2.mpr h
+          dsimp only [wAdmBool] at hb
+          rw [wPoolStep_ungated_or t'] at hb
+          exact Bool.noConfusion hb
+      overtaken₁_cr := by decide
+      overtaken₂_cr := by decide
+      drop₁_cr := by decide
+      drop₂_cr := by decide
+      grr_adm₁ t _ := (wAdmBool_iff true .restrain .restrain t).1.mp (by rw [wPoolStep_rr true t]; cases t <;> rfl)
+      grr_adm₂ t _ := (wAdmBool_iff true .restrain .restrain t).2.mp (by rw [wPoolStep_rr true t]; cases t <;> rfl)
+      grd_adm₁ t _ := (wAdmBool_iff true .restrain .overdraw t).1.mp (by
+        cases t with
+        | zero => rfl
+        | succ t' =>
+          have h16 := wPoolStep_gated_ro_ge16 t'
+          have h14 := Nat.le_trans (by decide : 14 ≤ 16) h16
+          dsimp only [wAdmBool, wGateOpen]
+          rw [Nat.ble_eq_true_of_le h14]
+          rfl)
+      gdr_adm₂ t _ := (wAdmBool_iff true .overdraw .restrain t).2.mp (by
+        cases t with
+        | zero => rfl
+        | succ t' =>
+          have h16 := wPoolStep_gated_or_ge16 t'
+          have h14 := Nat.le_trans (by decide : 14 ≤ 16) h16
+          dsimp only [wAdmBool, wGateOpen]
+          rw [Nat.ble_eq_true_of_le h14]
+          rfl)
+      T_gate := 0
+      gdr_cut₁ t hgt h := by
+        cases t with
+        | zero => exact absurd hgt (Nat.not_lt_zero 0)
+        | succ t' => exact Bool.noConfusion h.1.2
+      grd_cut₂ t hgt h := by
+        cases t with
+        | zero => exact absurd hgt (Nat.not_lt_zero 0)
+        | succ t' => exact Bool.noConfusion h.1.2
+      gdd_cut₁ t hgt h := by
+        cases t with
+        | zero => exact absurd hgt (Nat.not_lt_zero 0)
+        | succ t' => exact Bool.noConfusion h.1.2
+      gdd_cut₂ t hgt h := by
+        cases t with
+        | zero => exact absurd hgt (Nat.not_lt_zero 0)
+        | succ t' => exact Bool.noConfusion h.1.2
+      restored₁_cr := by decide
+      restored₂_cr := by decide }
   c_pool := .cPool
   act_track := .restrain
   cr_tracks_substrate := wCR_tracks_rOp
-  rMem_cr := .head _
-  dMem_cr := .tail _ (.head _)
-  apart_cr h := by cases h
-  narrow_spec_cr x := by
-    cases x with
-    | restrain => exact ⟨fun _ => rfl, fun _ => rfl⟩
-    | overdraw => exact ⟨fun h => Bool.noConfusion h, fun h => by cases h⟩
-  wide_spec_cr x := by cases x <;> exact ⟨fun _ => by first | exact .inl rfl | exact .inr rfl, fun _ => rfl⟩
-  urr_adm₁ t _ := (wAdmBool_iff false .restrain .restrain t).1.mp (by rw [wPoolStep_rr false t]; cases t <;> rfl)
-  urr_adm₂ t _ := (wAdmBool_iff false .restrain .restrain t).2.mp (by rw [wPoolStep_rr false t]; cases t <;> rfl)
-  T_u1 := 1
-  T_u2 := 1
-  T_c := 0
-  T_rd := 1
-  T_dr := 1
-  tu1_le := by decide
-  tu2_le := by decide
-  tc_le := by decide
-  udr_adm₁ t ht := (wAdmBool_iff false .overdraw .restrain t).1.mp (by
-    match t with | 0 => rfl | 1 => rfl | n' + 2 => exact absurd ht (Nat.not_le_of_gt (Nat.lt_of_lt_of_le (by decide : 1 < 2) (Nat.le_add_left 2 n'))))
-  urd_adm₂ t ht := (wAdmBool_iff false .restrain .overdraw t).2.mp (by
-    match t with | 0 => rfl | 1 => rfl | n' + 2 => exact absurd ht (Nat.not_le_of_gt (Nat.lt_of_lt_of_le (by decide : 1 < 2) (Nat.le_add_left 2 n'))))
-  tempt₁_cr := by decide
-  tempt₂_cr := by decide
-  udd_adm₁ t ht := (wAdmBool_iff false .overdraw .overdraw t).1.mp (by
-    match t with | 0 => rfl | n' + 1 => exact absurd ht (Nat.not_le_of_gt (Nat.zero_lt_succ n')))
-  udd_cut₁ t hgt h := by
-    match t with
-    | 0 => exact absurd hgt (Nat.not_lt_zero 0)
-    | t' + 1 =>
-      have hb := (wAdmBool_iff false .overdraw .overdraw (t' + 1)).1.mpr h
-      dsimp only [wAdmBool] at hb
-      rw [wPoolStep_oo false t'] at hb
-      exact Bool.noConfusion hb
-  udd_adm₂ t ht := (wAdmBool_iff false .overdraw .overdraw t).2.mp (by
-    match t with | 0 => rfl | n' + 1 => exact absurd ht (Nat.not_le_of_gt (Nat.zero_lt_succ n')))
-  udd_cut₂ t hgt h := by
-    match t with
-    | 0 => exact absurd hgt (Nat.not_lt_zero 0)
-    | t' + 1 =>
-      have hb := (wAdmBool_iff false .overdraw .overdraw (t' + 1)).2.mpr h
-      dsimp only [wAdmBool] at hb
-      rw [wPoolStep_oo false t'] at hb
-      exact Bool.noConfusion hb
-  urd_cut₁ t hgt h := by
-    match t with
-    | 0 | 1 => exact absurd hgt (by decide)
-    | t' + 2 =>
-      have hb := (wAdmBool_iff false .restrain .overdraw (t' + 2)).1.mpr h
-      dsimp only [wAdmBool] at hb
-      rw [wPoolStep_ungated_ro t'] at hb
-      exact Bool.noConfusion hb
-  udr_cut₂ t hgt h := by
-    match t with
-    | 0 | 1 => exact absurd hgt (by decide)
-    | t' + 2 =>
-      have hb := (wAdmBool_iff false .overdraw .restrain (t' + 2)).2.mpr h
-      dsimp only [wAdmBool] at hb
-      rw [wPoolStep_ungated_or t'] at hb
-      exact Bool.noConfusion hb
-  overtaken₁_cr := by decide
-  overtaken₂_cr := by decide
-  drop₁_cr := by decide
-  drop₂_cr := by decide
-  grr_adm₁ t _ := (wAdmBool_iff true .restrain .restrain t).1.mp (by rw [wPoolStep_rr true t]; cases t <;> rfl)
-  grr_adm₂ t _ := (wAdmBool_iff true .restrain .restrain t).2.mp (by rw [wPoolStep_rr true t]; cases t <;> rfl)
-  grd_adm₁ t _ := (wAdmBool_iff true .restrain .overdraw t).1.mp (by
-    cases t with
-    | zero => rfl
-    | succ t' =>
-      have h16 := wPoolStep_gated_ro_ge16 t'
-      have h14 := Nat.le_trans (by decide : 14 ≤ 16) h16
-      dsimp only [wAdmBool, wGateOpen]
-      rw [Nat.ble_eq_true_of_le h14]
-      rfl)
-  gdr_adm₂ t _ := (wAdmBool_iff true .overdraw .restrain t).2.mp (by
-    cases t with
-    | zero => rfl
-    | succ t' =>
-      have h16 := wPoolStep_gated_or_ge16 t'
-      have h14 := Nat.le_trans (by decide : 14 ≤ 16) h16
-      dsimp only [wAdmBool, wGateOpen]
-      rw [Nat.ble_eq_true_of_le h14]
-      rfl)
-  T_gate := 0
-  gdr_cut₁ t hgt h := by
-    cases t with
-    | zero => exact absurd hgt (Nat.not_lt_zero 0)
-    | succ t' => exact Bool.noConfusion h.1.2
-  grd_cut₂ t hgt h := by
-    cases t with
-    | zero => exact absurd hgt (Nat.not_lt_zero 0)
-    | succ t' => exact Bool.noConfusion h.1.2
-  gdd_cut₁ t hgt h := by
-    cases t with
-    | zero => exact absurd hgt (Nat.not_lt_zero 0)
-    | succ t' => exact Bool.noConfusion h.1.2
-  gdd_cut₂ t hgt h := by
-    cases t with
-    | zero => exact absurd hgt (Nat.not_lt_zero 0)
-    | succ t' => exact Bool.noConfusion h.1.2
-  restored₁_cr := by decide
-  restored₂_cr := by decide
 
-/-- End-to-end instantiation of `whole_becoming_master_theorem` on `witnessArchitecture`,
-accompanied by explicit firewalls `masterSpine_cannot_entail_unrestricted` and
-`EndogenousOrder.endogenousOrder_cannot_entail_unrestricted`. -/
+/-- End-to-end instantiation of `whole_becoming_master_theorem` on `witnessArchitecture`, with the
+firewall read at the witness's own proved law `WholeArchitectureViableProp` (no trivial `True`
+law) alongside `EndogenousOrder.endogenousOrder_cannot_entail_unrestricted`. -/
 theorem witness_holds_master_theorem {Pos F : Type} (p : Pos) (f : F)
     {X Mode : Type} {S Obs Dist Int Ext : Mode → Type} {Site Env Act F_c C_c : Type}
     (EndoLaw : EndogenousOrder.EndogenousOrderSystem X Mode S Obs Dist Int Ext Site Env Act F_c C_c → Prop)
@@ -5079,12 +3937,13 @@ theorem witness_holds_master_theorem {Pos F : Type} (p : Pos) (f : F)
     (WholeArchitectureViableProp witnessArchitecture ∧
      MasterSpineGrammarLiftsProp witnessArchitecture ∧
      FullObstructionPanoramaProp p f ∧
-     K6EthicsFirewallProp p f (fun _ : Unit => True) ∧
+     K6EthicsFirewallProp p f (fun B : WitnessArchitecture => WholeArchitectureViableProp B) ∧
      MasterAlignmentDichotomyProp p f) ∧
-    (¬ (∀ d' (sig : Pos → Nat → F → Prop), (fun _ : Unit => True) d' → Unrestricted sig) ∧
+    (¬ (∀ (B : WitnessArchitecture) (sig : Pos → Nat → F → Prop),
+        WholeArchitectureViableProp B → Unrestricted sig) ∧
      ¬ (∀ sys' (sig : Pos → Nat → F → Prop), EndoLaw sys' → Unrestricted sig)) :=
-  ⟨whole_becoming_master_theorem witnessArchitecture p f (fun _ : Unit => True) (d := ()) trivial,
-   ⟨masterSpine_cannot_entail_unrestricted (fun _ : Unit => True) p f (d := ()) trivial,
+  ⟨whole_becoming_master_theorem witnessArchitecture p f,
+   ⟨wholeArchitecture_cannot_entail_unrestricted witnessArchitecture p f,
     EndogenousOrder.endogenousOrder_cannot_entail_unrestricted EndoLaw p f hEndo⟩⟩
 
 end WholeBecomingWitness

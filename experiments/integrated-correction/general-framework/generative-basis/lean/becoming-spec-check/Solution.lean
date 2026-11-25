@@ -1271,8 +1271,7 @@ theorem spine_masterSpineEthicsFirewall : BecomingSpec.Extensions.masterSpineEth
   · have hViable : Becoming.MasterSpine.WholeArchitectureViableProp
         Becoming.MasterSpine.WholeBecomingWitness.witnessArchitecture :=
       (Becoming.MasterSpine.whole_becoming_master_theorem
-        Becoming.MasterSpine.WholeBecomingWitness.witnessArchitecture () ()
-        (fun _ : Unit => True) (d := ()) trivial).1
+        Becoming.MasterSpine.WholeBecomingWitness.witnessArchitecture () ()).1
     refine ⟨_, Becoming.MasterSpine.WholeArchitectureViableProp,
       Becoming.MasterSpine.WholeBecomingWitness.witnessArchitecture, hViable, ?_⟩
     intro hall

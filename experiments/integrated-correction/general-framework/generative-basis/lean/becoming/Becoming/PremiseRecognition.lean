@@ -392,24 +392,17 @@ theorem coarsening_gap_survives_misspec
     Naturals.le_sub_of_add_le hCancel
   exact ⟨hLt, hDiff⟩
 
-/-- Equality test on `Unit`. -/
-def unitEq (_ _ : Unit) : Bool := true
+/-- Equality test on `Unit` (delegates to `CoreHelpers.unitEq`). -/
+abbrev unitEq : Unit → Unit → Bool := CoreHelpers.unitEq
 
-theorem unitEq_true_iff : ∀ a b : Unit, unitEq a b = true ↔ a = b
-  | (), () => ⟨fun _ => rfl, fun _ => rfl⟩
+theorem unitEq_true_iff : ∀ a b : Unit, unitEq a b = true ↔ a = b :=
+  CoreHelpers.unitEq_true_iff
 
-/-- Equality test on `Bool`. -/
-def boolEq : Bool → Bool → Bool
-  | true, true => true
-  | true, false => false
-  | false, true => false
-  | false, false => true
+/-- Equality test on `Bool` (delegates to `CoreHelpers.boolEq`). -/
+abbrev boolEq : Bool → Bool → Bool := CoreHelpers.boolEq
 
-theorem boolEq_true_iff : ∀ a b : Bool, boolEq a b = true ↔ a = b
-  | true, true => ⟨fun _ => rfl, fun _ => rfl⟩
-  | true, false => ⟨fun h => Bool.noConfusion h, fun h => Bool.noConfusion h⟩
-  | false, true => ⟨fun h => Bool.noConfusion h, fun h => Bool.noConfusion h⟩
-  | false, false => ⟨fun _ => rfl, fun _ => rfl⟩
+theorem boolEq_true_iff : ∀ a b : Bool, boolEq a b = true ↔ a = b :=
+  CoreHelpers.boolEq_true_iff
 
 theorem distinct_bools : Distinct [false, true] :=
   And.intro
@@ -562,12 +555,10 @@ theorem optVal_misspec_tight_witness :
 /-! ## Part 2: Graded `σ`-Slack `SafeHandoff` -/
 
 theorem natBle_true_iff {a b : Nat} : Nat.ble a b = true ↔ a ≤ b :=
-  ⟨Nat.le_of_ble_eq_true, Nat.ble_eq_true_of_le⟩
+  CoreHelpers.natBle_true_iff a b
 
 theorem natBle_false_iff {a b : Nat} : Nat.ble a b = false ↔ b < a :=
-  ⟨fun h => (Nat.lt_or_ge b a).elim id
-      (fun le => Bool.noConfusion ((Nat.ble_eq_true_of_le le).symm.trans h)),
-   Naturals.ble_false_of_lt⟩
+  CoreHelpers.natBle_false_iff a b
 
 /-- Graded `σ`-slack handoff safety: any request admitted by `allow (enc r) q` for `r ≤ B`
 exceeds the true reserve `r` by at most `σ`. -/
