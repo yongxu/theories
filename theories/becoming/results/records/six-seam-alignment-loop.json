@@ -22,7 +22,7 @@
       ]
     },
     {
-      "en": "Composing causal-cone noninterference with finite-monitor agreement shows that every sound upstream monitor stays undecided across all finite horizons on any one-way downstream extension, witnessed on a tagged buffered plant.",
+      "en": "Composing causal-cone noninterference with finite-monitor agreement shows that given a comparison run satisfying the monitored premise and sharing the upstream law, mechanism, disturbance, and initial upstream state, every sound upstream monitor stays undecided across all finite horizons on any one-way downstream extension (witnessed on a tagged buffered plant).",
       "declarations": [
         "Becoming.SeamLoop.causalCone_blocks_upstream_monitor",
         "Becoming.SeamLoop.causalCone_upstream_monitor_witness"
@@ -46,7 +46,7 @@
       ]
     },
     {
-      "en": "On a single monitor-controlled closed-loop plant, early reserve-monitor refutation switches into eternal safety whereas any sound observation-only monitor stays undecided through step 3 and lets the same plant collapse, while the combined dynamical seam law preserves the MasterSpine, causal-cone, and performative metaethical firewalls.",
+      "en": "On a single monitor-controlled closed-loop plant, early monitor refutation switches into eternal safety when post-switch reserve stays sufficient and the safe step preserves the floor; recognition_backedge_witness contrasts a reserve-reading monitor under BoundedLinearReserve 1 with a sound observation-only monitor under PlantPremise that stays undecided through step 3 and lets the same plant collapse, while the combined dynamical seam law preserves the MasterSpine, causal-cone, and performative metaethical firewalls (given at least one standpoint and one formation).",
       "declarations": [
         "Becoming.SeamLoop.MonitorControlledPlant",
         "Becoming.SeamLoop.monitorControlledOrbit_before_refute",
@@ -62,7 +62,7 @@
       "en": "Zero-axiom Lean Init core composing OpenEndedComposition, HandoffOptionEntry, CausalConeDownstream, PremiseRecognition, PerformativeRecognition, and LabelledRoles over discrete steps."
     },
     {
-      "en": "Positive closed-loop transport requires an actual detector-branched controller passing EpochHandoffGate before floor breach; recognition back-edge rescue requires a sound monitor refuting strictly before substrate exhaustion."
+      "en": "Positive closed-loop transport requires an actual detector-branched controller passing EpochHandoffGate before floor breach; recognition back-edge rescue requires a sound monitor refuting strictly before substrate exhaustion plus sufficient post-switch reserve and a floor-preserving safe step."
     }
   ],
   "does_not_show": [
@@ -72,7 +72,7 @@
     },
     {
       "kind": "non-implication",
-      "en": "That closing all six dynamical alignment seams entails unconditional ethical concern.",
+      "en": "That linking these cross-seam dynamical bridges entails unrestricted ethical concern for every significance assignment.",
       "witness": "Becoming.SeamLoop.seamLoop_metaethical_firewall"
     }
   ],
@@ -80,7 +80,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoop.lean",
       "detail": {
-        "en": "detected_upgrade_execution_witness contrasts residual-triggered eternal survival against silent-observer collapse at step 7, and recognition_backedge_witness contrasts early reserve refutation rescue against sound observation-only collapse on the same plant."
+        "en": "detected_upgrade_execution_witness contrasts residual-triggered eternal survival against silent-observer collapse at step 7, and recognition_backedge_witness contrasts a reserve-reading monitor (BoundedLinearReserve 1) rescuing the plant against a sound observation-only monitor (PlantPremise) that never refutes and lets the same plant collapse."
       }
     }
   ],
@@ -99,7 +99,7 @@
     "en": "Human read by Ren; test closed-loop recognition-to-upgrade coupling against stochastic and learned controllers in the applied periphery."
   },
   "correspondence": {
-    "en": "Reading (AI-written): closes the core convergence loop by linking indistinguishability, causal-cone blindness, endogenous detection, epoch-handoff upgrades, coarse-summary option loss, and early-refutation closed-loop rescue in one 0-axiom module."
+    "en": "Reading (AI-written): links five cross-seam bridges (common indistinguishability bus, causal-cone blindness, detector-branched epoch upgrade, coarse-summary option loss, and closed-loop recognition rescue) plus the unified metaethical firewall in one 0-axiom module, without attempting to unify unrelated core modules such as PacedStock or AdaptiveLoops."
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoop.lean",
   "aliases": [

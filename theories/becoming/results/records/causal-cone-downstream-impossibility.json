@@ -56,7 +56,7 @@
       ]
     },
     {
-      "en": "Three structural return operations separate survival from indifference: role-uncertain games force joint survival until role revelation restores exploitation; mediated third-party gates force downstream survival via observation-only learning until captured; external witness ports enable care yet admit indifferent policies, preserving the metaethical firewall.",
+      "en": "Three structural return operations separate survival from indifference: in role-uncertain games, survival in both possible roles is equivalent to joint survival (without forcing any policy to achieve either) until role revelation restores exploitation; mediated third-party gates force downstream survival via observation-only learning until captured; external witness ports enable care yet admit indifferent policies, preserving the metaethical firewall.",
       "declarations": [
         "Becoming.CausalConeDownstream.role_uncertain_iff_both",
         "Becoming.CausalConeDownstream.role_uniform_policy_exists",

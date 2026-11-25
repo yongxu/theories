@@ -24,7 +24,7 @@
       ]
     },
     {
-      "en": "Any publicly known deterministic probe schedule with at least R0 unprobed steps before horizon H admits a schedule-aware facade passing every probed step while draining substrate to zero, whereas an unannounced private binary challenge catches every challenge-blind facade while positive substrate remains and preserves the honest viability kernel.",
+      "en": "Any publicly known deterministic probe schedule with at least R0 unprobed steps before horizon H admits a schedule-aware facade passing every probed step while draining substrate to zero, whereas for each challenge-blind facade (assuming distinct expected responses and a guarded plant), at least one unannounced private binary challenge bit catches it while positive substrate remains (a single issued challenge can miss) and preserves the honest viability kernel.",
       "declarations": [
         "Becoming.PerformativeRecognition.honestSchedProc_kernel",
         "Becoming.PerformativeRecognition.static_probe_schedule_gamed",
@@ -41,7 +41,7 @@
       ]
     },
     {
-      "en": "Over natural-number effort parameters, honest continuation beats facade forging across m independent ports iff m >= (effortKeep - effortBase) / effortFake + 1 (witnessed sharply at (10, 2, 3) giving m* = 3), while strategic anti-gaming thresholds still leave unrestricted ethical significance unentailed.",
+      "en": "Over natural-number effort parameters with effortBase <= effortKeep and 0 < effortFake, honest continuation beats facade forging across m independent ports iff m >= (effortKeep - effortBase) / effortFake + 1 (witnessed sharply at (10, 2, 3) giving m* = 3), while strategic anti-gaming thresholds still leave unrestricted ethical significance unentailed.",
       "declarations": [
         "Becoming.PerformativeRecognition.anti_gaming_port_threshold_iff",
         "Becoming.PerformativeRecognition.facade_effort_le_keep_of_le_threshold",

@@ -28,7 +28,7 @@ assert v['status'] == 'passed' and v.get('core_compiles_from_prelude') and not b
 "
 ```
 
-   - Confirm `"status": "passed"`, `"toolchain": "leanprover/lean4:v4.29.1"`, `"retained_run": "becoming-checks/20261125T073030.514409Z"`, `"core_compiles_from_prelude": true`, `core_closure` size (`444`: `423` core, `3` foundation, `11` instance, `7` application), declaration count (`31,655`), theorem count (`22,334`), and `nonempty_axiom_deps= 0`.
+   - Confirm `"status": "passed"`, `"toolchain": "leanprover/lean4:v4.29.1"`, `"retained_run": "becoming-checks/20261125T073030.514409Z"`, `"core_compiles_from_prelude": true`, `core_closure` size (`444`: `423` core, `3` foundation, `11` instance, `7` application), authored declaration count (`31,655`), theorem count (`22,334`), and `nonempty_axiom_deps= 0` across all authored declarations (compiler-generated `injEq`/structural helpers are tracked separately in `generated_axiom_dependencies`).
    - Cross-check the live register summary in [`RESULTS.md`](../../RESULTS.md): **`605` registered results** (`574` `recorded-checked`, `20` `reviewed-scoped`, `3` `open`, `7` `superseded`, `1` `withdrawn`).
 
 2. **Optional (slow full rebuild, outside the 60-minute window if uncached):** re-run the core checker through the worktree lock wrapper. Note that [`check_becoming.py`](../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/check_becoming.py) compiles all `444` modules, takes **no CLI flags**, and writes a fresh timestamped retained run under `becoming-checks/`; inspect or clean only what you create if keeping a clean tree:

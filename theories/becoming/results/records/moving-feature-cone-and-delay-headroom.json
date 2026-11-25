@@ -9,7 +9,7 @@
   "family": "F01",
   "reviewed_at_utc": "2026-11-25T07:50:00+00:00",
   "statement": {
-    "en": "MovingFeatureCone proves arbitrary-threshold 2D cone equivalences, exact algebraic Schur-Woodbury block reductions, perturbation stability, path inclusions, two-stage rotation relapse, and AlignmentReals delay headroom paired with pre-registered Schur/BBP LDL checks."
+    "en": "MovingFeatureCone proves 2D cone equivalences for tau >= 1, exact algebraic Schur-Woodbury block reductions, perturbation stability, path inclusions, two-stage rotation relapse, and AlignmentReals delay headroom paired with pre-registered Schur/BBP LDL checks."
   },
   "laws": [
     {

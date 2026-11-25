@@ -9,7 +9,7 @@
   "family": "F04",
   "reviewed_at_utc": "2026-11-25T07:50:00+00:00",
   "statement": {
-    "en": "Option-value gaps survive bounded L1 table misspecification, graded-slack M-code handoffs trade safety against tight reserve loss, and finite trace monitors split premises into enforced, early-refutable, and cone-unrefutable classes while keeping finite passing runs undecided."
+    "en": "Option-value gaps survive bounded L1 table misspecification, graded-slack M-code handoffs trade safety against tight reserve loss, and a three-class premise taxonomy (architectural, online-refutable, and cone-unrefutable) is defined and witnessed while keeping finite passing runs undecided."
   },
   "laws": [
     {

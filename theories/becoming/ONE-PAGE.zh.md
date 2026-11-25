@@ -4,7 +4,7 @@
 
 [规范地图](CANONICAL-MAP.zh.md) · [Canonical map](CANONICAL-MAP.md) · [对齐基础](ALIGNMENT-FOUNDATION.zh.md) · [人工审计指南](HUMAN-AUDIT-GUIDE.zh.md) · [守卫对齐运行时](../../experiments/guarded-alignment-runtime/README.md) · [神经对齐压力实验室](../../experiments/neural-alignment-stress-lab/RESULTS.md)
 
-*约四十一至五十三分钟读完。较短的读法：**它是什么**、**一个情形**、那张表与**伦理**（约十五至二十分钟）；伦理之后的那一段，把伦理放到这个情形上来读；表前用这个湖说明四个词的那一段只在中文版里，可与那张表一并读（约两分钟）。若有一小时或更多，读[总览](THE-THEORY-OF-BECOMING.zh.md)，约八十一至一百零六分钟。*
+*约四十二至五十四分钟读完。较短的读法：**它是什么**、**一个情形**、那张表与**伦理**（约十五至二十分钟）；伦理之后的那一段，把伦理放到这个情形上来读；表前用这个湖说明四个词的那一段只在中文版里，可与那张表一并读（约两分钟）。若有一小时或更多，读[总览](THE-THEORY-OF-BECOMING.zh.md)，约八十一至一百零六分钟。*
 
 *本页通向各章（第六章除外）的链接是英文页；理论图除各章一览外为英文。*
 

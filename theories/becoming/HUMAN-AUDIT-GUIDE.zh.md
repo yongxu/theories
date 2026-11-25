@@ -28,7 +28,7 @@ assert v['status'] == 'passed' and v.get('core_compiles_from_prelude') and not b
 "
 ```
 
-   - 核实 `"status": "passed"`、`"toolchain": "leanprover/lean4:v4.29.1"`、`"retained_run": "becoming-checks/20261125T073030.514409Z"`、`"core_compiles_from_prelude": true`、`core_closure` 规模（`444` 个模块：核心 `423`、基础 `3`、实例 `11`、应用 `7`）、声明总数（`31,655`）、定理总数（`22,334`），且 `nonempty_axiom_deps= 0`。
+   - 核实 `"status": "passed"`、`"toolchain": "leanprover/lean4:v4.29.1"`、`"retained_run": "becoming-checks/20261125T073030.514409Z"`、`"core_compiles_from_prelude": true`、`core_closure` 规模（`444` 个模块：核心 `423`、基础 `3`、实例 `11`、应用 `7`）、authored 声明总数（`31,655`）、定理总数（`22,334`），且全部 authored 声明上 `nonempty_axiom_deps= 0`（编译器自动生成的 `injEq`/结构辅助声明另行记录于 `generated_axiom_dependencies`）。
    - 对照 [`RESULTS.md`](../../RESULTS.md)（英文）核对登记册计数：**`605` 项已登记结果**（`574` 项 `recorded-checked`、`20` 项 `reviewed-scoped`、`3` 项 `open`、`7` 项 `superseded`、`1` 项 `withdrawn`）。
 
 2. **可选（全量重编较慢，无缓存时超出 60 分钟时间窗）：** 通过工作树锁包装命令重新运行核心检查器。注意 [`check_becoming.py`](../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/check_becoming.py) 会重新编译全部 `444` 个模块、**不接受任何 CLI 参数**，并会在 `becoming-checks/` 下写入新的带时间戳保留目录；若需保持工作树干净，请仅检查或清理你自己新建的运行目录：

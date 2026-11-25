@@ -43181,7 +43181,7 @@
    },
    {
     "to": {
-     "en": "full five-grammar unification, U1-U4 sharpness panorama, K6 compatibility, and unconditional Unrestricted non-entailment"
+     "en": "full five-grammar unification, U1-U4 sharpness panorama, K6 compatibility, and Unrestricted non-entailment (given at least one standpoint and one formation)"
     },
     "law": "Becoming.MasterSpine.whole_becoming_master_theorem",
     "edge": {
@@ -43216,7 +43216,7 @@
     "source": "theories/becoming/results/records/whole-becoming-master-spine.md#does-not-show--未表明"
    },
    {
-    "en": "Purely dynamical invariants leave unrestricted ethical significance unforced: masterSpine_cannot_entail_unrestricted holds unconditionally on every dynamical law of MasterSpine.",
+    "en": "Purely dynamical invariants leave unrestricted ethical significance unforced: given at least one standpoint and one formation (p : Pos, f : F), masterSpine_cannot_entail_unrestricted holds on every dynamical law of MasterSpine.",
     "source": "theories/becoming/results/records/whole-becoming-master-spine.md#does-not-show--未表明"
    }
   ],
@@ -45203,7 +45203,7 @@
    }
   ],
   "forbids": {
-   "en": "Assuming an equivalence-invariant certificate can separate agreeing elements that differ on viability, that silent observation matches residual-triggered epoch upgrades, or that closing all six dynamical alignment seams entails unconditional ethical concern."
+   "en": "Assuming an equivalence-invariant certificate can separate agreeing elements that differ on viability, that silent observation matches residual-triggered epoch upgrades, or that linking these cross-seam dynamical bridges entails unrestricted ethical concern."
   },
   "exits": [
    {
@@ -45275,7 +45275,7 @@
     "source": "theories/becoming/results/records/six-seam-alignment-loop.md#does-not-show--未表明"
    },
    {
-    "en": "Does not show that closing all six dynamical alignment seams entails unconditional ethical concern (seamLoop_metaethical_firewall).",
+    "en": "Does not show that linking these cross-seam dynamical bridges entails unrestricted ethical concern for every significance assignment (seamLoop_metaethical_firewall).",
     "source": "theories/becoming/results/records/six-seam-alignment-loop.md#does-not-show--未表明"
    }
   ],
