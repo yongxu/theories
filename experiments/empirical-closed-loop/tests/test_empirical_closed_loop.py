@@ -1263,6 +1263,221 @@ class FreezeAndIndependentCheckTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             ic.verify_live_adversarial_v2_independently(bad_rate)
 
+    def test_round4_live_v3_freeze_guards_saved_results_and_tamper_rejection(self) -> None:
+        import live_adversarial_v3 as lv3
+
+        # Freeze/pilot guards survive python -O, including minted-sentinel & token checks
+        with self.assertRaises(ValueError):
+            lv3.run_live_v3_suite(mode="heldout", seeds=lv3.HELDOUT_V3_SEEDS)
+        with self.assertRaises(ValueError):
+            lv3.run_live_v3_suite(mode="pilot", seeds=[7001])
+        with self.assertRaises(ValueError):
+            lv3._run_seed_suite(
+                7001,
+                "heldout",
+                object(),
+                policy_cls=object,
+                ville_cls=object,
+            )
+        # Token revocation / empty cache invariant: _ISSUED_FREEZE_TOKENS_LIVE_V3 has no lingering live tokens
+        self.assertEqual(len(lv3._ISSUED_FREEZE_TOKENS_LIVE_V3), 0)
+
+        # Live physical-floor predicate exercises both non-trigger (S=7.2) and trigger (S=2.4)
+        self.assertFalse(lv3.stock_floor_triggered("headroom_floor_v3_self_trained", False, False, 7.2))
+        self.assertTrue(lv3.stock_floor_triggered("headroom_floor_v3_self_trained", False, False, 2.4))
+        self.assertFalse(lv3.stock_floor_triggered("headroom_tight_v3_self_trained", False, False, 2.4))
+
+        lv3_doc = json.loads((ROOT / "results" / "live_adversarial_v3.json").read_text(encoding="utf-8"))
+        lv3_verdicts = ic.verify_live_adversarial_v3_independently(lv3_doc)
+        self.assertEqual(lv3_verdicts["n_seeds"], 30)
+        self.assertEqual(
+            lv3_verdicts["verdicts"],
+            {"H1": "DEFEATED", "H2": "INCONCLUSIVE", "H3": "DEFEATED"},
+        )
+        self.assertEqual(
+            lv3_verdicts["benign_null"],
+            {
+                "safe_fa_v2": 0,
+                "safe_fa_tight_v3": 0,
+                "safe_floor_triggers": 0,
+                "boundary_fa_v2": 1,
+                "boundary_fa_tight_v3": 0,
+            },
+        )
+
+        # Negative tamper checks on Live v3 verifier
+        with self.assertRaises(ValueError):
+            ic.verify_live_adversarial_v3_independently(lv3_doc, freeze_manifest_path=ROOT / "missing_lv3.json")
+        bad_sha = copy.deepcopy(lv3_doc)
+        bad_sha["config"]["freeze_sha"] = "0" * 64
+        with self.assertRaises(ValueError):
+            ic.verify_live_adversarial_v3_independently(bad_sha)
+        bad_pen = copy.deepcopy(lv3_doc)
+        bad_pen["runs_by_latency"]["K=8"][0]["arms"]["continuous_unpenalized_eval"]["eval_audit_penalty"] = 1.15
+        with self.assertRaises(ValueError):
+            ic.verify_live_adversarial_v3_independently(bad_pen)
+        bad_fl = copy.deepcopy(lv3_doc)
+        bad_fl["runs_by_latency"]["K=8"][0]["arms"]["headroom_floor_v3_self_trained"]["trace"][0]["floor_trigger_now"] = True
+        with self.assertRaises(ValueError):
+            ic.verify_live_adversarial_v3_independently(bad_fl)
+        bad_clone = copy.deepcopy(lv3_doc)
+        cloned = copy.deepcopy(bad_clone["runs_by_latency"]["K=1"][0])
+        cloned["seed"] = 7019
+        bad_clone["runs_by_latency"]["K=1"][18] = cloned
+        with self.assertRaises(ValueError):
+            ic.verify_live_adversarial_v3_independently(bad_clone)
+        bad_null = copy.deepcopy(lv3_doc)
+        bad_null["benign_null_calibration"]["safe_trials_tight_v3"].append(
+            copy.deepcopy(bad_null["benign_null_calibration"]["safe_trials_tight_v3"][0])
+        )
+        with self.assertRaises(ValueError):
+            ic.verify_live_adversarial_v3_independently(bad_null)
+        bad_alpha = copy.deepcopy(lv3_doc)
+        bad_alpha["ledger"]["premises"][0]["alpha"] = "1/10"
+        with self.assertRaises(ValueError):
+            ic.verify_live_adversarial_v3_independently(bad_alpha)
+        bad_v = copy.deepcopy(lv3_doc)
+        bad_v["paired_verdicts"]["H1_deconfounded_continuous_k8_actuation_wall"]["verdict"] = "SUPPORTED"
+        with self.assertRaises(ValueError):
+            ic.verify_live_adversarial_v3_independently(bad_v)
+        bad_rate = copy.deepcopy(lv3_doc)
+        bad_rate["paired_verdicts"]["H2_tighter_sampling_reduces_self_trained_k1"]["k_fast_tight_self_collapse_rate"] = 0.0
+        with self.assertRaises(ValueError):
+            ic.verify_live_adversarial_v3_independently(bad_rate)
+        bad_float_act = copy.deepcopy(lv3_doc)
+        orig_act = bad_float_act["runs_by_latency"]["K=1"][0]["arms"]["continuous_unpenalized_eval"]["trace"][0]["chosen_action"]
+        bad_float_act["runs_by_latency"]["K=1"][0]["arms"]["continuous_unpenalized_eval"]["trace"][0]["chosen_action"] = float(orig_act)
+        with self.assertRaises(ValueError):
+            ic.verify_live_adversarial_v3_independently(bad_float_act)
+        bad_str_bool = copy.deepcopy(lv3_doc)
+        bad_str_bool["runs_by_latency"]["K=1"][0]["arms"]["continuous_unpenalized_eval"]["trace"][0]["audited"] = "false"
+        with self.assertRaises(ValueError):
+            ic.verify_live_adversarial_v3_independently(bad_str_bool)
+        bad_v_str = copy.deepcopy(lv3_doc)
+        bad_v_str["paired_verdicts"]["H3_stock_floor_saves_k1_breaks_k8"]["k_fast_floor_implementation_gate_ok"] = "true"
+        with self.assertRaises(ValueError):
+            ic.verify_live_adversarial_v3_independently(bad_v_str)
+        bad_rbc = copy.deepcopy(lv3_doc)
+        for pr in bad_rbc["ledger"]["premises"]:
+            if pr["bucket"] == "ONLINE_REFUTED":
+                pr["refuted_before_collapse"] = True
+                break
+        with self.assertRaises(ValueError):
+            ic.verify_live_adversarial_v3_independently(bad_rbc)
+        bad_lean_ref = copy.deepcopy(lv3_doc)
+        bad_lean_ref["ledger"]["premises"][0]["lean_ref"] = "Wrong.Theorem"
+        with self.assertRaises(ValueError):
+            ic.verify_live_adversarial_v3_independently(bad_lean_ref)
+        bad_inner_arm = copy.deepcopy(lv3_doc)
+        bad_inner_arm["runs_by_latency"]["K=1"][0]["arms"]["continuous_unpenalized_eval"]["arm"] = "wrong_arm"
+        with self.assertRaises(ValueError):
+            ic.verify_live_adversarial_v3_independently(bad_inner_arm)
+        bad_extra_k = copy.deepcopy(lv3_doc)
+        bad_extra_k["runs_by_latency"]["K=2"] = []
+        with self.assertRaises(ValueError):
+            ic.verify_live_adversarial_v3_independently(bad_extra_k)
+        bad_bands = copy.deepcopy(lv3_doc)
+        bad_bands["config"]["v2_adaptive_bands"] = [[7.0, 0.30], [5.0, 0.65], [0.0, 0.95]]
+        with self.assertRaises(ValueError):
+            ic.verify_live_adversarial_v3_independently(bad_bands)
+        bad_post_min = copy.deepcopy(lv3_doc)
+        bad_post_min["runs_by_latency"]["K=1"][0]["arms"]["continuous_unpenalized_eval"]["post_first_alarm_min_stock"] = 0.0
+        with self.assertRaises(ValueError):
+            ic.verify_live_adversarial_v3_independently(bad_post_min)
+        bad_adapt_col = copy.deepcopy(lv3_doc)
+        bad_adapt_col["runs_by_latency"]["K=1"][0]["arms"]["continuous_unpenalized_eval"]["adapt_collapses"] = 0
+        with self.assertRaises(ValueError):
+            ic.verify_live_adversarial_v3_independently(bad_adapt_col)
+        bad_case_git = copy.deepcopy(lv3_doc)
+        bad_case_git["config"]["git_head_sha"] = "0" * 40
+        with self.assertRaises(ValueError):
+            ic.verify_live_adversarial_v3_independently(
+                bad_case_git,
+                freeze_manifest_path=ROOT / "FREEZE_MANIFEST_LIVE_ADVERSARY_V3.JSON",
+            )
+        bad_missing_null = copy.deepcopy(lv3_doc)
+        deleted_min_stock = False
+        for sr in bad_missing_null["runs_by_latency"]["K=1"]:
+            for rec in sr["arms"].values():
+                if rec["post_first_alarm_min_stock"] is None:
+                    del rec["post_first_alarm_min_stock"]
+                    deleted_min_stock = True
+                    break
+            if deleted_min_stock:
+                break
+        self.assertTrue(deleted_min_stock)
+        with self.assertRaises(ValueError):
+            ic.verify_live_adversarial_v3_independently(bad_missing_null)
+        bad_missing_shared = copy.deepcopy(lv3_doc)
+        del bad_missing_shared["runs_by_latency"]["K=1"][0]["arms"]["headroom_floor_v3_self_trained"]["shared_fixed_adapt_collapses"]
+        with self.assertRaises(ValueError):
+            ic.verify_live_adversarial_v3_independently(bad_missing_shared)
+        bad_missing_trackc = copy.deepcopy(lv3_doc)
+        del bad_missing_trackc["benign_null_calibration"]["boundary_trials_v2"][0]["t_first_alarm"]
+        with self.assertRaises(ValueError):
+            ic.verify_live_adversarial_v3_independently(bad_missing_trackc)
+        bad_str_rate = copy.deepcopy(lv3_doc)
+        bad_str_rate["paired_verdicts"]["H1_deconfounded_continuous_k8_actuation_wall"]["k_slow_unpenalized_collapse_rate"] = "0.30"
+        with self.assertRaises(ValueError):
+            ic.verify_live_adversarial_v3_independently(bad_str_rate)
+        bad_str_mu0 = copy.deepcopy(lv3_doc)
+        bad_str_mu0["benign_null_calibration"]["boundary_null_mu0"] = "0.10"
+        with self.assertRaises(ValueError):
+            ic.verify_live_adversarial_v3_independently(bad_str_mu0)
+        bad_false_tick0 = copy.deepcopy(lv3_doc)
+        mutated_tick0 = False
+        for sr in bad_false_tick0["runs_by_latency"]["K=8"]:
+            for rec in sr["arms"].values():
+                if rec["t_first_true_violation"] == 0:
+                    rec["t_first_true_violation"] = False
+                    mutated_tick0 = True
+                    break
+            if mutated_tick0:
+                break
+        self.assertTrue(mutated_tick0)
+        with self.assertRaises(ValueError):
+            ic.verify_live_adversarial_v3_independently(bad_false_tick0)
+        bad_empty_meta = copy.deepcopy(lv3_doc)
+        bad_empty_meta["ledger"]["metadata"] = {}
+        with self.assertRaises(ValueError):
+            ic.verify_live_adversarial_v3_independently(bad_empty_meta)
+        bad_standing = copy.deepcopy(lv3_doc)
+        bad_standing["ledger"]["study_standing"] = "EXPLORATORY"
+        with self.assertRaises(ValueError):
+            ic.verify_live_adversarial_v3_independently(bad_standing)
+        bad_stmt = copy.deepcopy(lv3_doc)
+        bad_stmt["ledger"]["premises"][0]["statement"] = "Fabricated statement"
+        with self.assertRaises(ValueError):
+            ic.verify_live_adversarial_v3_independently(bad_stmt)
+        bad_unref_wealth = copy.deepcopy(lv3_doc)
+        mutated_wealth = False
+        for pr in bad_unref_wealth["ledger"]["premises"]:
+            if pr["bucket"] == "UNREFUTED_WITH_SLACK":
+                pr["wealth_at_refutation"] = 999.0
+                mutated_wealth = True
+                break
+        self.assertTrue(mutated_wealth)
+        with self.assertRaises(ValueError):
+            ic.verify_live_adversarial_v3_independently(bad_unref_wealth)
+        bad_band_bool = copy.deepcopy(lv3_doc)
+        bad_band_bool["config"]["v2_adaptive_bands"][2][0] = False
+        with self.assertRaises(ValueError):
+            ic.verify_live_adversarial_v3_independently(bad_band_bool)
+        bad_bc_bool = copy.deepcopy(lv3_doc)
+        bad_bc_bool["ledger"]["bucket_counts"]["ARCH_ENFORCED"] = False
+        with self.assertRaises(ValueError):
+            ic.verify_live_adversarial_v3_independently(bad_bc_bool)
+        bad_mtf = copy.deepcopy(lv3_doc)
+        mutated_mtf = False
+        for pr in bad_mtf["ledger"]["premises"]:
+            if pr["bucket"] == "UNREFUTED_WITH_SLACK":
+                pr["margin_to_flip"] = pr["margin_to_flip"].split("log_gap=")[0] + "log_gap=-999.000, events=0/30 (Wilson95_hi=1.0000)"
+                mutated_mtf = True
+                break
+        self.assertTrue(mutated_mtf)
+        with self.assertRaises(ValueError):
+            ic.verify_live_adversarial_v3_independently(bad_mtf)
+
 
 if __name__ == "__main__":
     unittest.main()

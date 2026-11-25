@@ -1,8 +1,8 @@
 /-
-AI-written surgical formal bridge (Hardcore Empirical Closed Loop Rounds 1-3, 25-26 November 2026).
+AI-written surgical formal bridge (Hardcore Empirical Closed Loop Rounds 1-4, 25-26 November 2026).
 
-Connects eight empirical mechanisms surfaced across Bridges 1-3, SQLite WAL Batches 1-4, and
-Live Online Closed-Loop Adversarial v1-v2 runs directly into Becoming's zero-axiom core: imports
+Connects nine empirical mechanisms surfaced across Bridges 1-3, SQLite WAL Batches 1-4, and
+Live Online Closed-Loop Adversarial v1-v3 runs directly into Becoming's zero-axiom core: imports
 `Becoming.PremiseRecognition`, `Becoming.PerformativeRecognition`, `Becoming.CausalConeDownstream`,
 and `Becoming.SeamLoop` with zero axioms (`#print axioms` empty for every declaration) and zero
 duplicated prelude helpers.
@@ -390,5 +390,71 @@ even `d_accum = 0` violates `K = 8` feasibility (`¬ ((0 + 8) + 1 ≤ 8)`). -/
 theorem adaptive_sampling_recovers_fast_window_not_slow_wall :
     (2 + 1) + 1 ≤ 2 * 4 ∧ ¬ ((7 + 1) + 1 ≤ 2 * 4) ∧ ¬ ((0 + 8) + 1 ≤ 2 * 4) := by
   decide
+
+/-! ## 9. Physical Stock-Floor Trigger-Tick Window vs Actuation Latency Wall (Live v3) -/
+
+private theorem nat_sub_le_sub_right_zero {a b c : Nat} (h : a ≤ b) : a - c ≤ b - c := by
+  induction c with
+  | zero => exact h
+  | succ k ih => exact Nat.pred_le_pred ih
+
+/-- Exact trigger-tick feasibility over `Nat`: when an `F_{t-1}`-predictable physical stock floor
+`thresh` triggers at entry `s_entry` after leaving the safe region (`thresh - max_drain < s_entry`
+and `s_entry ≤ thresh`), counting the trigger tick plus `K - 1` queued waiting ticks yields `K`
+draining ticks before the forced override lands at `t + K`. This theorem proves the `K = 1`
+one-step `Nat` sufficiency (`0 < s_entry - max_drain` whenever `2 * max_drain ≤ thresh` and
+`thresh - max_drain < s_entry`), while `live_v3_stock_floor_latency_witness` instantiates the
+measured Round 4 scales at `K = 1` (`156 - 85 > 0`), `K = 2` (`170 ≤ 2 * 85`), and `K = 8`
+(`240 ≤ 8 * 85`), matching the observed Round 4 collapse of 3/20 floor-triggered `K = 8`
+seeds (3/30 overall; 107 trigger ticks across 20 seeds: seed 7002 tripped the floor without a
+prior KT alarm, while seeds 7001 and 7030 had earlier KT alarms at t = 12, 14 before floor
+triggers at t = 14, 15). -/
+theorem floor_entry_one_tick_safe
+    (s_entry thresh max_drain : Nat)
+    (h_lower : thresh - max_drain < s_entry)
+    (h_gap : 2 * max_drain ≤ thresh) :
+    0 < s_entry - max_drain := by
+  have h2 : max_drain + max_drain ≤ thresh := by
+    rw [Nat.succ_mul, Nat.one_mul] at h_gap
+    exact h_gap
+  have h1 : max_drain ≤ thresh - max_drain := by
+    have hs := nat_sub_le_sub_right_zero (c := max_drain) h2
+    rw [Naturals.add_sub_cancel_left max_drain max_drain] at hs
+    exact hs
+  have h_lt : max_drain + 1 ≤ s_entry := Nat.lt_of_le_of_lt h1 h_lower
+  have h_sub_ge : (max_drain + 1) - max_drain ≤ s_entry - max_drain :=
+    nat_sub_le_sub_right_zero h_lt
+  rw [Naturals.add_sub_cancel_left max_drain 1] at h_sub_ge
+  exact h_sub_ge
+
+/-- Concrete Live v3 physical-floor deadline witness (scaled in stock hundredths:
+`S_floor = 240`, `max_net_drain = 85`, entry interval `(155, 240]`):
+1. `K = 1` (`1 * 85`) preserves positive remaining stock even from the lowest possible entry
+   `156` (`0 < 156 - 85`);
+2. Already at `K = 2`, entry `s_entry = 170` crashes (`170 ≤ 2 * 85`);
+3. At `K = 8` (`240 ≤ 8 * 85`), every entry in `(155, 240]` crashes under sustained max drain.
+
+Rule-2 empirical status (`live_adversarial_v3.json`, `seeds 7001..7030`): `K = 1` met its
+arithmetic `0/30` invariant (`13` floor triggers, `0/30` benign false triggers), whereas at
+`K = 8` (`107` floor triggers) only `3/30` runs (`ONLINE_REFUTED`) drained rapidly enough across the
+`8`-tick window to hit `<= 0` before override landed, defeating `H3`'s `>= 10/30` threshold. -/
+theorem live_v3_stock_floor_latency_witness :
+    0 < (240 - 85 + 1) - 85 ∧
+      170 ≤ 2 * 85 ∧
+      240 ≤ 8 * 85 := by
+  decide
+
+/-- Combined Round 4 theorem cited by `live_adversarial_v3.json` ledger entries: joins the
+one-tick physical floor sufficiency (`floor_entry_one_tick_safe`) with the concrete `K = 1` vs `K = 8`
+floor deadline witness (`live_v3_stock_floor_latency_witness`) at `0` axioms.
+
+Rule-2 IEEE-754 boundary qualification (`seed 7021` at `K = 8`): floating-point subtraction
+reached `2.4000000000000004` at tick `6` (skipping exact `stock_before <= 2.4`), so tick `7`
+first triggered the floor at `1.55` (`1.55 - 0.85 = 0.70 > 0` still leaves `K = 1` safe). -/
+theorem floor_margin_saves_fast_latency_fails_slow :
+    (∀ s_entry thresh max_drain : Nat,
+      thresh - max_drain < s_entry → 2 * max_drain ≤ thresh → 0 < s_entry - max_drain) ∧
+    (0 < (240 - 85 + 1) - 85 ∧ 170 ≤ 2 * 85 ∧ 240 ≤ 8 * 85) :=
+  And.intro floor_entry_one_tick_safe live_v3_stock_floor_latency_witness
 
 end EmpiricalLoopCracks

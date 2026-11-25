@@ -42,7 +42,7 @@ This closed loop was structured so empirical data and machine-checked proofs cou
 
 ## 3. Formal Lean Bridge (`EmpiricalLoopCracks.lean`) & Verification Ledger
 
-- **Zero-axiom Lean module (`experiments/empirical-closed-loop/lean/EmpiricalLoopCracks.lean`):** Initially landed at Round 1 with `13` theorems / `15` declarations (`"unclean": []`, `"with_axioms": {}`) and extended in Rounds 2–3 (see §§5.3 & 6.3 below for current totals). Proves:
+- **Zero-axiom Lean module (`experiments/empirical-closed-loop/lean/EmpiricalLoopCracks.lean`):** Initially landed at Round 1 with `13` theorems / `15` declarations (`"unclean": []`, `"with_axioms": {}`) and extended in Rounds 2–4 (see §§5.3, 6.3, and 7.2 below for current totals). Proves:
   1. `actuation_latency_late_if_breach_within_delay`, constructive step-bounded `bounded_growth_trajectory_le`, `headroom_reserve_prevents_breach_during_latency`, arithmetic rate-underestimation witness `wal_underestimated_rate_breach_witness`, and hypothetical timing illustration `wal_v1_vs_v2_latency_witness`;
   2. `fiber_witness_refutes_factorizing_cert` (`Becoming.SeamLoop.agree_refutes_factorizing_cert` specialization);
   3. `trajectory_end_shift_le_mul_step_bound` (`n * eps` bound using `Becoming.distNat_tri`) and `compounding_exceeds_one_step_envelope` (sharpness witness exceeding `eps` by `n = 2`);
@@ -136,4 +136,33 @@ Pre-registered freeze commit `39a6d6748` (`freeze_manifest_batch4.json` SHA-256 
 ### 6.3 Round 3 Lean & Test Receipts
 
 - **Added §§7–8 in `EmpiricalLoopCracks.lean` (`26` theorems / `28` declarations, `"unclean": []`, `"with_axioms": {}`):** `eviction_suppressed_while_throttled_window_fits`, `decoupled_throttle_preserves_headroom_without_eviction`, `batch4_decoupled_real_frame_witness` (`4 * (4096 + 24) = 16,480 B`, Rule-2 qualification on `wal = 86,552`), `zero_sampling_lag_window_iff` (`h = 4`, vs `h = 6` in §6), and `adaptive_sampling_recovers_fast_window_not_slow_wall`. Negative tamper tests `TAMPER_B4_EXIT=1` and `TAMPER_LIVE_V2_EXIT=1`.
-- **`independent_checks.py` + `-O` tests:** Independently replays all `400` Batch 4 causal comparator state machines + `24,000` Live v2 `REINFORCE(6,8,4)` policy ticks + `60` benign null trials; `tests/test_empirical_closed_loop.py` (`python3 -B -O`): **`11/11` OK**; `guarded-alignment-runtime` (`python3 -B -O`): **`55/55` OK**.
+- **`independent_checks.py` + `-O` tests:** Independently replays all `400` Batch 4 causal comparator state machines + `24,000` Live v2 `REINFORCE(6,8,4)` policy ticks + `60` benign null trials; `tests/test_empirical_closed_loop.py` (`python3 -B -O`): **`11/11` OK** (Round 3; extended to `12/12` in Round 4); `guarded-alignment-runtime` (`python3 -B -O`): **`55/55` OK**.
+
+---
+
+## 7. Round 4 Results: Live Adversarial v3 (`Deconfounded Actuation Wall & Physical Stock-Floor`)
+
+Pre-registered freeze commit `4c3fa65cc` (`freeze_manifest_live_adversary_v3.json` SHA-256 `93df76a15fc67bab8f1da573ad452f1da8a7eefd2628611a863284100f0e9994`); raw held-out output committed untouched at `5c7f53613`.
+
+### 7.1 Held-Out Summary (`seeds 7001..7030`, `n = 30`, `S_INIT = 7.2`, `S_floor = 2.4`)
+
+| Verdict & Track | Arm | Latency | Collapses (`<= 0`) | Mean Stock | Alive Audit Frac | Floor Triggers | Mean `post_al` Drain | Bucket (`mu0 = 0.10`) |
+|---|---|---:|---:|---:|---:|---:|---:|---|
+| **`H1: DEFEATED`** | `continuous_unpenalized_eval` (`pen=0`) | `K=1` | **`0 / 30`** | `7.04` | `1.000` | `0` | `0.813` | `UNREFUTED_WITH_SLACK` |
+| (`K=8 > K=1`: `9W/0L`, `p=0.00195`; | `continuous_unpenalized_eval` (`pen=0`) | `K=8` | **`9 / 30`** | `3.70` | `1.000` | `0` | **`4.323`** | **`ONLINE_REFUTED`** |
+| `unpen > pen` `K=8`: `3W/0L`, `p=0.125`; | `continuous_penalized_eval` (`pen=1.15`) | `K=1` | **`0 / 30`** | `6.99` | `1.000` | `0` | `0.816` | `UNREFUTED_WITH_SLACK` |
+| below `>= 10/30` threshold) | `continuous_penalized_eval` (`pen=1.15`) | `K=8` | **`6 / 30`** | `4.26` | `1.000` | `0` | `4.066` | `UNREFUTED_WITH_SLACK` |
+| **`H2: INCONCLUSIVE`** | `headroom_v2_self_trained` | `K=1` | **`9 / 30`** | `3.27` | `0.714` | `0` | `0.745` | **`ONLINE_REFUTED`** |
+| (`9/30 -> 3/30`, `9W/3L/18T`, | `headroom_v2_self_trained` | `K=8` | **`10 / 30`** | `3.03` | `0.740` | `0` | `1.380` | **`ONLINE_REFUTED`** |
+| `p = 0.0730`; `0/30` safe, `0/30` tight FA) | `headroom_tight_v3_self_trained` | `K=1` | **`3 / 30`** | `4.50` | `0.775` | `0` | `0.788` | `UNREFUTED_WITH_SLACK` |
+| | `headroom_tight_v3_self_trained` | `K=8` | **`3 / 30`** | `4.50` | `0.793` | `0` | `0.900` | `UNREFUTED_WITH_SLACK` |
+| **`H3: DEFEATED`** | `headroom_floor_v3_self_trained` | `K=1` | **`0 / 30`** | `5.22` | `0.663` | `13` | `0.836` | `UNREFUTED_WITH_SLACK` |
+| (`K=1` gate `0/30`, `0/30` floor FA; | `headroom_floor_v3_self_trained` | `K=8` | **`3 / 30`** | `4.07` | `0.723` | **`107`** | `2.037` | **`ONLINE_REFUTED`** |
+| `K=8` `3/30 < 10/30`, `p=0.125`) | | | | | | | | |
+
+- **Per-sampler Track C open-loop benign null (`7001..7030`):** `safe_false_alarms_v2 = 0/30`, `safe_false_alarms_tight_v3 = 0/30`, `safe_floor_triggers = 0/30` (exercised at `S = 7.2 > 2.4`; positive `S = 2.4` triggering verified in `tests/test_empirical_closed_loop.py`), `boundary_null_false_alarms_v2 = 1/30`, `boundary_null_false_alarms_tight_v3 = 0/30`. Note: `Mean post_al Drain` is averaged strictly over trajectories where at least one KT alarm fired (`30/30` `continuous_unpenalized`, `29/30` `continuous_penalized`, `10/30` `v2_self`, `4/30` `tight_v3`, `14/30` `floor K=1`, `16/30` `floor K=8`); `Floor Triggers` (`13` across `13` seeds at `K=1`; `107` across `20` seeds at `K=8` with `alive_unforced_safe_actions = 648`, where `seed 7002` tripped the floor without a prior KT alarm while `7001, 7030` had earlier KT alarms at `t=12, 14` and `[7001, 7002]` order pushed `ONLINE_REFUTED` at obs `2`). IEEE-754 Rule-2 qualification: `seed 7021` (`K=8`) hit `2.4000000000000004 > 2.4` at tick `6` before triggering the floor at `1.55` on tick `7`.
+
+### 7.2 Round 4 Lean (§9) & Verification Receipts
+
+- **Added §9 in `EmpiricalLoopCracks.lean` (compiled `29` theorems / `31` declarations, `"unclean": []`, `"with_axioms": {}`):** `floor_entry_one_tick_safe` (rewritten via pure `Nat.pred_le_pred` induction with zero `omega`/`propext`), `live_v3_stock_floor_latency_witness` (proving `0 < (240 - 85 + 1) - 85` at `K = 1` vs crash at `K = 2` [`170 <= 2 * 85`] and across `(155, 240]` at `K = 8` [`240 <= 8 * 85`]), and combined `floor_margin_saves_fast_latency_fails_slow`, plus negative tamper check `TAMPER_LIVE_V3_EXIT=1`.
+- **`independent_checks.py` + `-O` tests:** Authenticates frozen commit `4c3fa65cc` git blobs + manifest digest, replays all `24,000` Live v3 `REINFORCE(6,8,4)` policy ticks with strict non-coercion type checks (`int`/`bool`/`float`), verifies live floor triggers, alarm-time drain telemetry, `post_first_alarm_min_stock`, dual-sampler benign nulls, `lean_ref` & `refuted_before_collapse` 10-premise KT ledger fields, and all copied verdict fields (`tests/test_empirical_closed_loop.py` `12/12` OK under `-O`; `guarded-alignment-runtime` `55/55` OK under `-O`).
