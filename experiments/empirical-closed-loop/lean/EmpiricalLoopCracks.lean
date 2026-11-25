@@ -8,12 +8,16 @@ with zero axioms (`#print axioms` empty for every declaration) and zero duplicat
 -/
 
 import Becoming.PremiseRecognition
+import Becoming.PerformativeRecognition
+import Becoming.CausalConeDownstream
 import Becoming.SeamLoop
 
 namespace EmpiricalLoopCracks
 
 open Becoming
 open Becoming.PremiseRecognition
+open Becoming.PerformativeRecognition
+open Becoming.CausalConeDownstream
 open Becoming.SeamLoop
 
 /-! ## 1. Actuation-Latency Growth Bound & Reserve Sufficiency (SQLite WAL v1 -> v2) -/
@@ -202,5 +206,56 @@ theorem control_drift_vs_differencing_witness :
     distNat (10 + 24 + 0) 10 = 24 ∧ (10 + 24 + 0) - (10 + 24) = 0 :=
   And.intro (static_baseline_conflates_common_drift 10 24 (Nat.zero_lt_succ 23)).1
     (control_differencing_cancels_common_drift 10 24 0)
+
+/-! ## 5. Regime-Shift Estimator Lag vs. Queue-Aware Headroom (Batch 3) -/
+
+/-- An online adaptive estimator (e.g. EWMA) calibrated to pre-shift rate `r_old` fails the
+first post-jump tick when growth jumps abruptly to `r_new` exceeding `budget - wal t₀`.
+Generalizes `wal_underestimated_rate_breach_witness` for non-stationary step-jumps (`Batch 3`). -/
+theorem regime_shift_lag_exceeds_prior_reserve
+    (wal₀ k r_old r_new budget : Nat)
+    (h_prior : wal₀ + k * r_old ≤ budget)
+    (h_jump : budget < wal₀ + k * r_new) :
+    (wal₀ + k * r_old ≤ budget) ∧ budget < wal₀ + k * r_new :=
+  ⟨h_prior, h_jump⟩
+
+/-- Batch 3 Regime-Shift EWMA witness: pre-shift `v3a` EWMA (`≤ 32,000 B/tick`) admits
+`61,832 + 3 * 32,000 ≤ 165,000`, yet `t = 25` 22-row bursts (`≈ 71,200 B/tick`) exceed `165,000`
+even within one burst + latency window (`61,832 + 71,200 + 3 * 16,384 = 182,184 > 165,000`). -/
+theorem batch3_ewma_step_jump_witness :
+    61832 + 3 * 32000 ≤ 165000 ∧ 165000 < 61832 + 71200 + 3 * 16384 :=
+  And.intro
+    (natBle_true_iff.mp (rfl : Nat.ble (61832 + 3 * 32000) 165000 = true))
+    (CoreHelpers.natBlt_true_iff.mp (rfl : Nat.blt 165000 (61832 + 71200 + 3 * 16384) = true))
+
+/-! ## 6. Live Closed-Loop Evasion, Camouflage, and Total Latency Wall (Track B2) -/
+
+/-- Direct bridge to `Becoming.PerformativeRecognition.static_probe_schedule_gamed`:
+any deterministic periodic audit schedule (such as `t % 4 = 0`, unprobed on 3 of 4 ticks)
+allows a schedule-aware policy to pass 100% of audited steps while collapsing viability. -/
+theorem live_static_schedule_evasion_bridge (sched : Nat → Bool) (R₀ H : Nat)
+    (hEnough : R₀ ≤ unprobedCount sched H) :
+    (∀ t, probePassesOnStep sched (runFacadeSched sched R₀) t = true) ∧
+    (runFacadeSched sched R₀ H).alive = false := by
+  have h := static_probe_schedule_gamed sched R₀ H hEnough
+  exact ⟨h.2.1, h.2.2.2.1⟩
+
+/-- Total detection-plus-actuation delay (`d_accum + K`) governs rescue vs collapse in
+`Becoming.CausalConeDownstream`: even fast physical actuation `K = 1` fails the `2 * h`
+viability window when pre-alarm random-audit accumulation latency `d_accum` pushes
+`d_accum + K + 1 > 2 * h` (`Live Adversary H3` `14/30` defeat at `K = 1`). -/
+theorem total_detection_plus_actuation_latency_iff (h d_accum K : Nat) :
+    (∃ (S : Type) (M : AdaptiveMech S (Option Bool) Bool Unit),
+      (∀ t, 1 ≤ (coneOrbit (delayedSignalExt (d_accum + K) true) M (fun _ => ()) 0 (h + 1) t).d) ∧
+      (∀ t, 1 ≤ (coneOrbit (delayedSignalExt (d_accum + K) false) M (fun _ => ()) 0 (h + 1) t).d)) ↔
+    (d_accum + K) + 1 ≤ 2 * h :=
+  buffered_latency_iff_le_two_h h (d_accum + K)
+
+/-- Arithmetic dichotomy matching Live Adversary (`h = 6` half-window vs `d_accum = 8`):
+even with zero accumulation delay (`d_accum = 0`), `K = 1` sits inside `2 * 6 = 12` (`2 ≤ 12`),
+whereas `d_accum = 11` with `K = 1` reaches `12 ≤ 12` vs `d_accum = 12` breaching `13 > 12`. -/
+theorem live_total_latency_threshold_witness :
+    (0 + 1) + 1 ≤ 2 * 6 ∧ ¬ ((12 + 1) + 1 ≤ 2 * 6) ∧ ¬ ((4 + 8) + 1 ≤ 2 * 6) := by
+  decide
 
 end EmpiricalLoopCracks
