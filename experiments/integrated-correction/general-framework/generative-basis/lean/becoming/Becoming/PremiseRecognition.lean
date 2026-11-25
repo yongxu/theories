@@ -1,33 +1,34 @@
 import Becoming.Prelude
 import Becoming.CoreHelpers
-import Becoming.Flow
-import Becoming.Population
+import Becoming.MultiScaleViability
+import Becoming.PolyComposition
 import Becoming.Undecided
 import Becoming.OplaxHistory
-import Becoming.Viability
 import Becoming.Clearing
 import Becoming.Standpoints
 
 /-!
 # Premise Recognition Envelope, Graded-Slack Safe Handoff, and Three-Class Refutability
 
-AI-written (`r1-misspec-taxonomy`, Wave 3, 25 November 2026). Pure `Init` + `Becoming` core module
-(`0` axioms, `0` `propext`, `0` `Classical.choice`, `0` `Quot.sound`, `0` `sorry`, `0` `private`,
-`0` unnamed `instance`s, `0` market declarations).
+AI-written (`r1-misspec-taxonomy`, Wave 3, 25 November 2026; promoted to core `Becoming` in Wave II
+Core Convergence, 25 November 2026). Pure `Init` + `Becoming` core module (`0` axioms, `0` `propext`,
+`0` `Classical.choice`, `0` `Quot.sound`, `0` `sorry`, `0` `private`, `0` unnamed `instance`s,
+`0` market declarations).
 
 Formalizes three Rule-2 recognition limits (`AGENTS.md` Rule 2) directly in the `0`-axiom core:
 
 * **Part 1 — Option-Value Misspecification Envelope:**
-  Symmetric natural-number discrepancy `absDiff`, positive/total mass counters `posMass` / `totMass`,
-  cell-clipped option value `optVal`, per-cell Lipschitz bound (`optVal_misspec_lipschitz`),
-  L1 sum bound (`optVal_misspec_sum_bound`), coarsening contraction (`coarsened_absDiff_sum_le`),
-  gap survival under misspecification (`coarsening_gap_survives_misspec`), and tight witnesses
-  (`optVal_misspec_tight_witness`, scaled `(12, 8, 18, 2)` vs unscaled `(6, 4, 9, 1)` at `k = 3, D = 4`).
+  Reuses `Becoming.distNat` (`Becoming.MultiScaleViability`) and `PolyComposition.distNat_{add,sub}_le`
+  with positive/total mass counters `posMass` / `totMass`, cell-clipped option value `optVal`,
+  per-cell Lipschitz bound (`optVal_misspec_lipschitz`), L1 sum bound (`optVal_misspec_sum_bound`),
+  coarsening contraction (`coarsened_distNat_sum_le`), gap survival under misspecification
+  (`coarsening_gap_survives_misspec`), and tight witnesses (`optVal_misspec_tight_witness`, scaled
+  `(12, 8, 18, 2)` vs unscaled `(6, 4, 9, 1)` at `k = 3, D = 4`).
 * **Part 2 — Graded `σ`-Slack `SafeHandoff`:**
   Constructive safety-or-loss dichotomy (`slack_handoff_safety_or_loss_constructive`) via
-  `Becoming.revisits_within`, `descRange`, and `CoreHelpers.div_mod_decomp`; exact tightness of
-  balanced binning (`slack_handoff_tight`); and shared `B = 30` witnesses at `M = 8` and `M = 16`
-  (`slack_handoff_b30_witnesses`).
+  `Becoming.revisits_within`, `descRange` (using `Nat.ble`), and `CoreHelpers.div_mod_decomp`;
+  exact tightness of balanced binning (`slack_handoff_tight`); and shared `B = 30` witnesses at
+  `M = 8` and `M = 16` (`slack_handoff_b30_witnesses`).
 * **Part 3 — Three-Class Premise Refutability Taxonomy & No-Green-Light Anti-Theorem:**
   Decidable finite-horizon trace monitors (`PremiseMonitor`, `MonitorSound`, `RefutesBeforeCollapse`),
   Class 1 (`ArchEnforced` on `SlackSafeHandoff`), Class 2 (`FinitelyRefutableEarly` on linear
@@ -48,28 +49,18 @@ namespace PremiseRecognition
 
 /-! ## Part 1: Option-Value Misspecification Envelope -/
 
-/-- Symmetric absolute difference on `Nat`. -/
-def absDiff (a b : Nat) : Nat := (a - b) + (b - a)
-
-theorem absDiff_comm (a b : Nat) : absDiff a b = absDiff b a :=
-  Nat.add_comm (a - b) (b - a)
-
-theorem absDiff_self (a : Nat) : absDiff a a = 0 :=
-  (congrArg (· + (a - a)) (sub_eq_zero_of_le (Nat.le_refl a))).trans
-    ((Nat.zero_add (a - a)).trans (sub_eq_zero_of_le (Nat.le_refl a)))
-
-theorem le_add_absDiff_left (a b : Nat) : a ≤ b + absDiff a b :=
+theorem le_add_distNat_left (a b : Nat) : a ≤ b + distNat a b :=
   Nat.le_trans (CoreHelpers.le_add_sub_self_nat a b)
     (Nat.add_le_add_left (Nat.le_add_right (a - b) (b - a)) b)
 
-theorem le_add_absDiff_right (a b : Nat) : b ≤ a + absDiff a b :=
+theorem le_add_distNat_right (a b : Nat) : b ≤ a + distNat a b :=
   Nat.le_trans (CoreHelpers.le_add_sub_self_nat b a)
     (Nat.add_le_add_left (Nat.le_add_left (b - a) (a - b)) a)
 
-theorem absDiff_le_iff (a b d : Nat) : absDiff a b ≤ d ↔ a ≤ b + d ∧ b ≤ a + d :=
+theorem distNat_le_iff (a b d : Nat) : distNat a b ≤ d ↔ a ≤ b + d ∧ b ≤ a + d :=
   ⟨fun h =>
-    ⟨Nat.le_trans (le_add_absDiff_left a b) (Nat.add_le_add_left h b),
-     Nat.le_trans (le_add_absDiff_right a b) (Nat.add_le_add_left h a)⟩,
+    ⟨Nat.le_trans (le_add_distNat_left a b) (Nat.add_le_add_left h b),
+     Nat.le_trans (le_add_distNat_right a b) (Nat.add_le_add_left h a)⟩,
    fun ⟨hab, hba⟩ =>
     match Nat.le_total a b with
     | .inl le =>
@@ -81,70 +72,39 @@ theorem absDiff_le_iff (a b d : Nat) : absDiff a b ≤ d ↔ a ≤ b + d ∧ b �
       have h1 : a - b ≤ d := Naturals.sub_le_of_le_add hab
       Nat.le_trans (Nat.le_of_eq ((congrArg ((a - b) + ·) hz).trans (Nat.add_zero (a - b)))) h1⟩
 
-theorem absDiff_add_le {a₁ a₂ b₁ b₂ da db : Nat}
-    (ha : absDiff a₁ a₂ ≤ da) (hb : absDiff b₁ b₂ ≤ db) :
-    absDiff (a₁ + b₁) (a₂ + b₂) ≤ da + db := by
-  obtain ⟨ha1, ha2⟩ := (absDiff_le_iff a₁ a₂ da).mp ha
-  obtain ⟨hb1, hb2⟩ := (absDiff_le_iff b₁ b₂ db).mp hb
-  refine (absDiff_le_iff (a₁ + b₁) (a₂ + b₂) (da + db)).mpr ⟨?_, ?_⟩
-  · exact Nat.le_trans (Nat.add_le_add ha1 hb1) (Nat.le_of_eq (Nat.add_add_add_comm a₂ da b₂ db))
-  · exact Nat.le_trans (Nat.add_le_add ha2 hb2) (Nat.le_of_eq (Nat.add_add_add_comm a₁ da b₁ db))
+theorem distNat_add_le_of_le {a₁ a₂ b₁ b₂ da db : Nat}
+    (ha : distNat a₁ a₂ ≤ da) (hb : distNat b₁ b₂ ≤ db) :
+    distNat (a₁ + b₁) (a₂ + b₂) ≤ da + db :=
+  Nat.le_trans (PolyComposition.distNat_add_le a₁ a₂ b₁ b₂) (Nat.add_le_add ha hb)
 
-theorem absDiff_sub_le {a₁ a₂ b₁ b₂ da db : Nat}
-    (ha : absDiff a₁ a₂ ≤ da) (hb : absDiff b₁ b₂ ≤ db) :
-    absDiff (a₁ - b₁) (a₂ - b₂) ≤ da + db := by
-  obtain ⟨ha1, ha2⟩ := (absDiff_le_iff a₁ a₂ da).mp ha
-  obtain ⟨hb1, hb2⟩ := (absDiff_le_iff b₁ b₂ db).mp hb
-  refine (absDiff_le_iff (a₁ - b₁) (a₂ - b₂) (da + db)).mpr ⟨?_, ?_⟩
-  · have hstep1 : a₁ ≤ ((a₂ - b₂) + b₂) + da :=
-      Nat.le_trans ha1 (Nat.add_le_add_right (CoreHelpers.le_sub_add_nat a₂ b₂) da)
-    have hstep2 : ((a₂ - b₂) + b₂) + da ≤ ((a₂ - b₂) + (b₁ + db)) + da :=
-      Nat.add_le_add_right (Nat.add_le_add_left hb2 (a₂ - b₂)) da
-    have heq : ((a₂ - b₂) + (b₁ + db)) + da = b₁ + ((a₂ - b₂) + (da + db)) := by
-      calc ((a₂ - b₂) + (b₁ + db)) + da
-          = ((a₂ - b₂) + b₁ + db) + da := congrArg (· + da) (Nat.add_assoc _ _ _).symm
-        _ = (b₁ + (a₂ - b₂) + db) + da := congrArg (fun x => (x + db) + da) (Nat.add_comm (a₂ - b₂) b₁)
-        _ = (b₁ + ((a₂ - b₂) + db)) + da := congrArg (· + da) (Nat.add_assoc b₁ (a₂ - b₂) db)
-        _ = b₁ + (((a₂ - b₂) + db) + da) := Nat.add_assoc b₁ ((a₂ - b₂) + db) da
-        _ = b₁ + ((a₂ - b₂) + (da + db)) := congrArg (b₁ + ·)
-            ((Nat.add_assoc _ _ _).trans (congrArg ((a₂ - b₂) + ·) (Nat.add_comm db da)))
-    exact Naturals.sub_le_of_le_add (Nat.le_trans (Nat.le_trans hstep1 hstep2) (Nat.le_of_eq heq))
-  · have hstep1 : a₂ ≤ ((a₁ - b₁) + b₁) + da :=
-      Nat.le_trans ha2 (Nat.add_le_add_right (CoreHelpers.le_sub_add_nat a₁ b₁) da)
-    have hstep2 : ((a₁ - b₁) + b₁) + da ≤ ((a₁ - b₁) + (b₂ + db)) + da :=
-      Nat.add_le_add_right (Nat.add_le_add_left hb1 (a₁ - b₁)) da
-    have heq : ((a₁ - b₁) + (b₂ + db)) + da = b₂ + ((a₁ - b₁) + (da + db)) := by
-      calc ((a₁ - b₁) + (b₂ + db)) + da
-          = ((a₁ - b₁) + b₂ + db) + da := congrArg (· + da) (Nat.add_assoc _ _ _).symm
-        _ = (b₂ + (a₁ - b₁) + db) + da := congrArg (fun x => (x + db) + da) (Nat.add_comm (a₁ - b₁) b₂)
-        _ = (b₂ + ((a₁ - b₁) + db)) + da := congrArg (· + da) (Nat.add_assoc b₂ (a₁ - b₁) db)
-        _ = b₂ + (((a₁ - b₁) + db) + da) := Nat.add_assoc b₂ ((a₁ - b₁) + db) da
-        _ = b₂ + ((a₁ - b₁) + (da + db)) := congrArg (b₂ + ·)
-            ((Nat.add_assoc _ _ _).trans (congrArg ((a₁ - b₁) + ·) (Nat.add_comm db da)))
-    exact Naturals.sub_le_of_le_add (Nat.le_trans (Nat.le_trans hstep1 hstep2) (Nat.le_of_eq heq))
+theorem distNat_sub_le_of_le {a₁ a₂ b₁ b₂ da db : Nat}
+    (ha : distNat a₁ a₂ ≤ da) (hb : distNat b₁ b₂ ≤ db) :
+    distNat (a₁ - b₁) (a₂ - b₂) ≤ da + db :=
+  Nat.le_trans (PolyComposition.distNat_sub_le a₁ a₂ b₁ b₂) (Nat.add_le_add ha hb)
 
-theorem absDiff_mul_left_le (c : Nat) {a b d : Nat} (h : absDiff a b ≤ d) :
-    absDiff (c * a) (c * b) ≤ c * d := by
-  obtain ⟨h1, h2⟩ := (absDiff_le_iff a b d).mp h
-  refine (absDiff_le_iff (c * a) (c * b) (c * d)).mpr ⟨?_, ?_⟩
+theorem distNat_mul_left_le (c : Nat) {a b d : Nat} (h : distNat a b ≤ d) :
+    distNat (c * a) (c * b) ≤ c * d := by
+  obtain ⟨h1, h2⟩ := (distNat_le_iff a b d).mp h
+  refine (distNat_le_iff (c * a) (c * b) (c * d)).mpr ⟨?_, ?_⟩
   · exact Nat.le_trans (Nat.mul_le_mul_left c h1) (Nat.le_of_eq (Nat.left_distrib c b d))
   · exact Nat.le_trans (Nat.mul_le_mul_left c h2) (Nat.le_of_eq (Nat.left_distrib c a d))
 
-theorem absDiff_total_le {α : Type} {f g : α → Nat} {d : Nat} :
-    ∀ {xs : List α}, (∀ x, x ∈ xs → absDiff (f x) (g x) ≤ d) →
-      absDiff (total xs f) (total xs g) ≤ xs.length * d
-  | [], _ => Nat.le_trans (Nat.le_of_eq (absDiff_self 0)) (Nat.zero_le _)
+theorem distNat_total_le {α : Type} {f g : α → Nat} {d : Nat} :
+    ∀ {xs : List α}, (∀ x, x ∈ xs → distNat (f x) (g x) ≤ d) →
+      distNat (total xs f) (total xs g) ≤ xs.length * d
+  | [], _ => Nat.le_trans (Nat.le_of_eq (distNat_self 0)) (Nat.zero_le _)
   | x :: xs, all =>
-    have ih := absDiff_total_le (f := f) (g := g) (d := d) fun y mem => all y (.tail x mem)
-    have hstep := absDiff_add_le (all x (.head xs)) ih
+    have ih := distNat_total_le (f := f) (g := g) (d := d) fun y mem => all y (.tail x mem)
+    have hstep := distNat_add_le_of_le (all x (.head xs)) ih
     have hlen : d + xs.length * d = (xs.length + 1) * d :=
       (Nat.add_comm d (xs.length * d)).trans (Nat.succ_mul xs.length d).symm
     Nat.le_trans hstep (Nat.le_of_eq hlen)
 
-theorem absDiff_total_le_total_absDiff {α : Type} (f g : α → Nat) :
-    ∀ xs : List α, absDiff (total xs f) (total xs g) ≤ total xs (fun x => absDiff (f x) (g x))
-  | [] => Nat.le_of_eq (absDiff_self 0)
-  | x :: xs => absDiff_add_le (Nat.le_refl (absDiff (f x) (g x))) (absDiff_total_le_total_absDiff f g xs)
+theorem distNat_total_le_total_distNat {α : Type} (f g : α → Nat) :
+    ∀ xs : List α, distNat (total xs f) (total xs g) ≤ total xs (fun x => distNat (f x) (g x))
+  | [] => Nat.le_of_eq (distNat_self 0)
+  | x :: xs =>
+    distNat_add_le_of_le (Nat.le_refl (distNat (f x) (g x))) (distNat_total_le_total_distNat f g xs)
 
 /-- Positive-outcome mass at observation cell `o` under strict boolean equality `eqO`. -/
 def posMass {W O : Type} (ws : List (W × Nat)) (obs : W → O) (qPred : W → Bool)
@@ -169,11 +129,11 @@ def optVal {W O : Type} (ws : List (W × Nat)) (obs : W → O) (qPred : W → Bo
 theorem cellOpt_misspec_lipschitz {W O : Type}
     (ws₁ ws₂ : List (W × Nat)) (obs : W → O) (qPred : W → Bool)
     (eqO : O → O → Bool) (k D posDelta totDelta : Nat) (o : O)
-    (hpos : absDiff (posMass ws₁ obs qPred eqO o) (posMass ws₂ obs qPred eqO o) ≤ posDelta)
-    (htot : absDiff (totMass ws₁ obs eqO o) (totMass ws₂ obs eqO o) ≤ totDelta) :
-    absDiff (cellOpt ws₁ obs qPred eqO k D o) (cellOpt ws₂ obs qPred eqO k D o) ≤
+    (hpos : distNat (posMass ws₁ obs qPred eqO o) (posMass ws₂ obs qPred eqO o) ≤ posDelta)
+    (htot : distNat (totMass ws₁ obs eqO o) (totMass ws₂ obs eqO o) ≤ totDelta) :
+    distNat (cellOpt ws₁ obs qPred eqO k D o) (cellOpt ws₂ obs qPred eqO k D o) ≤
       D * posDelta + k * totDelta :=
-  absDiff_sub_le (absDiff_mul_left_le D hpos) (absDiff_mul_left_le k htot)
+  distNat_sub_le_of_le (distNat_mul_left_le D hpos) (distNat_mul_left_le k htot)
 
 /-- **Uniform Per-Cell Lipschitz Bound (`optVal_misspec_lipschitz`):**
 If every cell `o ∈ obsVals` differs in `posMass` by at most `posDelta` and in `totMass` by at most
@@ -182,12 +142,12 @@ theorem optVal_misspec_lipschitz {W O : Type}
     (ws₁ ws₂ : List (W × Nat)) (obs : W → O) (qPred : W → Bool)
     (eqO : O → O → Bool) (obsVals : List O) (k D posDelta totDelta : Nat)
     (hpos : ∀ o, o ∈ obsVals →
-      absDiff (posMass ws₁ obs qPred eqO o) (posMass ws₂ obs qPred eqO o) ≤ posDelta)
+      distNat (posMass ws₁ obs qPred eqO o) (posMass ws₂ obs qPred eqO o) ≤ posDelta)
     (htot : ∀ o, o ∈ obsVals →
-      absDiff (totMass ws₁ obs eqO o) (totMass ws₂ obs eqO o) ≤ totDelta) :
-    absDiff (optVal ws₁ obs qPred eqO obsVals k D) (optVal ws₂ obs qPred eqO obsVals k D) ≤
+      distNat (totMass ws₁ obs eqO o) (totMass ws₂ obs eqO o) ≤ totDelta) :
+    distNat (optVal ws₁ obs qPred eqO obsVals k D) (optVal ws₂ obs qPred eqO obsVals k D) ≤
       obsVals.length * (D * posDelta + k * totDelta) :=
-  absDiff_total_le fun o mem =>
+  distNat_total_le fun o mem =>
     cellOpt_misspec_lipschitz ws₁ ws₂ obs qPred eqO k D posDelta totDelta o (hpos o mem) (htot o mem)
 
 /-- **L1 Sum Misspecification Bound (`optVal_misspec_sum_bound`):**
@@ -196,26 +156,26 @@ discrepancy plus `k` times the L1 total-mass discrepancy. -/
 theorem optVal_misspec_sum_bound {W O : Type}
     (ws₁ ws₂ : List (W × Nat)) (obs : W → O) (qPred : W → Bool)
     (eqO : O → O → Bool) (obsVals : List O) (k D : Nat) :
-    absDiff (optVal ws₁ obs qPred eqO obsVals k D) (optVal ws₂ obs qPred eqO obsVals k D) ≤
-      D * total obsVals (fun o => absDiff (posMass ws₁ obs qPred eqO o) (posMass ws₂ obs qPred eqO o)) +
-      k * total obsVals (fun o => absDiff (totMass ws₁ obs eqO o) (totMass ws₂ obs eqO o)) := by
-  have h1 := absDiff_total_le_total_absDiff
+    distNat (optVal ws₁ obs qPred eqO obsVals k D) (optVal ws₂ obs qPred eqO obsVals k D) ≤
+      D * total obsVals (fun o => distNat (posMass ws₁ obs qPred eqO o) (posMass ws₂ obs qPred eqO o)) +
+      k * total obsVals (fun o => distNat (totMass ws₁ obs eqO o) (totMass ws₂ obs eqO o)) := by
+  have h1 := distNat_total_le_total_distNat
     (cellOpt ws₁ obs qPred eqO k D) (cellOpt ws₂ obs qPred eqO k D) obsVals
   have h2 : total obsVals (fun o =>
-      absDiff (cellOpt ws₁ obs qPred eqO k D o) (cellOpt ws₂ obs qPred eqO k D o)) ≤
+      distNat (cellOpt ws₁ obs qPred eqO k D o) (cellOpt ws₂ obs qPred eqO k D o)) ≤
       total obsVals (fun o =>
-        D * absDiff (posMass ws₁ obs qPred eqO o) (posMass ws₂ obs qPred eqO o) +
-        k * absDiff (totMass ws₁ obs eqO o) (totMass ws₂ obs eqO o)) :=
+        D * distNat (posMass ws₁ obs qPred eqO o) (posMass ws₂ obs qPred eqO o) +
+        k * distNat (totMass ws₁ obs eqO o) (totMass ws₂ obs eqO o)) :=
     total_le obsVals fun o _ =>
       cellOpt_misspec_lipschitz ws₁ ws₂ obs qPred eqO k D
-        (absDiff (posMass ws₁ obs qPred eqO o) (posMass ws₂ obs qPred eqO o))
-        (absDiff (totMass ws₁ obs eqO o) (totMass ws₂ obs eqO o)) o
+        (distNat (posMass ws₁ obs qPred eqO o) (posMass ws₂ obs qPred eqO o))
+        (distNat (totMass ws₁ obs eqO o) (totMass ws₂ obs eqO o)) o
         (Nat.le_refl _) (Nat.le_refl _)
   have h3 : total obsVals (fun o =>
-        D * absDiff (posMass ws₁ obs qPred eqO o) (posMass ws₂ obs qPred eqO o) +
-        k * absDiff (totMass ws₁ obs eqO o) (totMass ws₂ obs eqO o)) =
-      D * total obsVals (fun o => absDiff (posMass ws₁ obs qPred eqO o) (posMass ws₂ obs qPred eqO o)) +
-      k * total obsVals (fun o => absDiff (totMass ws₁ obs eqO o) (totMass ws₂ obs eqO o)) := by
+        D * distNat (posMass ws₁ obs qPred eqO o) (posMass ws₂ obs qPred eqO o) +
+        k * distNat (totMass ws₁ obs eqO o) (totMass ws₂ obs eqO o)) =
+      D * total obsVals (fun o => distNat (posMass ws₁ obs qPred eqO o) (posMass ws₂ obs qPred eqO o)) +
+      k * total obsVals (fun o => distNat (totMass ws₁ obs eqO o) (totMass ws₂ obs eqO o)) := by
     rw [total_add _ _ obsVals, total_mul, total_mul]
   exact Nat.le_trans h1 (Nat.le_trans h2 (Nat.le_of_eq h3))
 
@@ -316,16 +276,16 @@ theorem totMass_coarse_decomp {W O Z : Type} (ws : List (W × Nat)) (obs : W →
     total_congr_on fun o _ => (cond_total_push (eqZ (g o) z) _ ws).symm
   exact h1.trans (h2.trans (h3.trans h4))
 
-theorem absDiff_cond_zero (b : Bool) (x y : Nat) :
-    absDiff (cond b x 0) (cond b y 0) = cond b (absDiff x y) 0 := by
+theorem distNat_cond_zero (b : Bool) (x y : Nat) :
+    distNat (cond b x 0) (cond b y 0) = cond b (distNat x y) 0 := by
   cases b with
   | true => rfl
-  | false => exact absDiff_self 0
+  | false => exact distNat_self 0
 
-/-- **Coarsening L1 Contraction (`coarsened_absDiff_sum_le`):**
+/-- **Coarsening L1 Contraction (`coarsened_distNat_sum_le`):**
 Under any coarsening map `g : O → Z` covering `obsVals` into `zVals`, the L1 positive-mass and
 total-mass discrepancies on the coarse partition `zVals` are at most those on `obsVals`. -/
-theorem coarsened_absDiff_sum_le {W O Z : Type}
+theorem coarsened_distNat_sum_le {W O Z : Type}
     (ws₁ ws₂ : List (W × Nat)) (obs : W → O) (g : O → Z) (qPred : W → Bool)
     (eqO : O → O → Bool) (eqO_true : ∀ a b, eqO a b = true ↔ a = b)
     (eqZ : Z → Z → Bool) (eqZ_true : ∀ a b, eqZ a b = true ↔ a = b)
@@ -334,61 +294,61 @@ theorem coarsened_absDiff_sum_le {W O Z : Type}
     (cov₁ : ∀ e, e ∈ ws₁ → obs e.1 ∈ obsVals)
     (cov₂ : ∀ e, e ∈ ws₂ → obs e.1 ∈ obsVals)
     (covZ : ∀ o, o ∈ obsVals → g o ∈ zVals) :
-    total zVals (fun z => absDiff (posMass ws₁ (fun w => g (obs w)) qPred eqZ z)
+    total zVals (fun z => distNat (posMass ws₁ (fun w => g (obs w)) qPred eqZ z)
         (posMass ws₂ (fun w => g (obs w)) qPred eqZ z)) ≤
-      total obsVals (fun o => absDiff (posMass ws₁ obs qPred eqO o) (posMass ws₂ obs qPred eqO o)) ∧
-    total zVals (fun z => absDiff (totMass ws₁ (fun w => g (obs w)) eqZ z)
+      total obsVals (fun o => distNat (posMass ws₁ obs qPred eqO o) (posMass ws₂ obs qPred eqO o)) ∧
+    total zVals (fun z => distNat (totMass ws₁ (fun w => g (obs w)) eqZ z)
         (totMass ws₂ (fun w => g (obs w)) eqZ z)) ≤
-      total obsVals (fun o => absDiff (totMass ws₁ obs eqO o) (totMass ws₂ obs eqO o)) := by
+      total obsVals (fun o => distNat (totMass ws₁ obs eqO o) (totMass ws₂ obs eqO o)) := by
   constructor
-  · have hpoint : ∀ z, absDiff (posMass ws₁ (fun w => g (obs w)) qPred eqZ z)
+  · have hpoint : ∀ z, distNat (posMass ws₁ (fun w => g (obs w)) qPred eqZ z)
         (posMass ws₂ (fun w => g (obs w)) qPred eqZ z) ≤
         total obsVals (fun o => cond (eqZ (g o) z)
-          (absDiff (posMass ws₁ obs qPred eqO o) (posMass ws₂ obs qPred eqO o)) 0) := by
+          (distNat (posMass ws₁ obs qPred eqO o) (posMass ws₂ obs qPred eqO o)) 0) := by
       intro z
       rw [posMass_coarse_decomp ws₁ obs g qPred eqO eqO_true eqZ dObs cov₁ z,
           posMass_coarse_decomp ws₂ obs g qPred eqO eqO_true eqZ dObs cov₂ z]
-      have htot := absDiff_total_le_total_absDiff
+      have htot := distNat_total_le_total_distNat
         (fun o => cond (eqZ (g o) z) (posMass ws₁ obs qPred eqO o) 0)
         (fun o => cond (eqZ (g o) z) (posMass ws₂ obs qPred eqO o) 0) obsVals
       have hcongr : total obsVals (fun o =>
-            absDiff (cond (eqZ (g o) z) (posMass ws₁ obs qPred eqO o) 0)
+            distNat (cond (eqZ (g o) z) (posMass ws₁ obs qPred eqO o) 0)
               (cond (eqZ (g o) z) (posMass ws₂ obs qPred eqO o) 0)) =
           total obsVals (fun o => cond (eqZ (g o) z)
-            (absDiff (posMass ws₁ obs qPred eqO o) (posMass ws₂ obs qPred eqO o)) 0) :=
-        total_congr_on fun o _ => absDiff_cond_zero (eqZ (g o) z) _ _
+            (distNat (posMass ws₁ obs qPred eqO o) (posMass ws₂ obs qPred eqO o)) 0) :=
+        total_congr_on fun o _ => distNat_cond_zero (eqZ (g o) z) _ _
       exact Nat.le_trans htot (Nat.le_of_eq hcongr)
     have hsum := total_le zVals fun z _ => hpoint z
     have hswap := total_swap (fun z o => cond (eqZ (g o) z)
-      (absDiff (posMass ws₁ obs qPred eqO o) (posMass ws₂ obs qPred eqO o)) 0) obsVals zVals
+      (distNat (posMass ws₁ obs qPred eqO o) (posMass ws₂ obs qPred eqO o)) 0) obsVals zVals
     have hcollapse : total obsVals (fun o => total zVals fun z => cond (eqZ (g o) z)
-          (absDiff (posMass ws₁ obs qPred eqO o) (posMass ws₂ obs qPred eqO o)) 0) =
-        total obsVals (fun o => absDiff (posMass ws₁ obs qPred eqO o) (posMass ws₂ obs qPred eqO o)) :=
+          (distNat (posMass ws₁ obs qPred eqO o) (posMass ws₂ obs qPred eqO o)) 0) =
+        total obsVals (fun o => distNat (posMass ws₁ obs qPred eqO o) (posMass ws₂ obs qPred eqO o)) :=
       total_congr_on fun o mem => total_single_eqBool eqZ eqZ_true dZ (covZ o mem)
     exact Nat.le_trans hsum (Nat.le_of_eq (hswap.trans hcollapse))
-  · have hpoint : ∀ z, absDiff (totMass ws₁ (fun w => g (obs w)) eqZ z)
+  · have hpoint : ∀ z, distNat (totMass ws₁ (fun w => g (obs w)) eqZ z)
         (totMass ws₂ (fun w => g (obs w)) eqZ z) ≤
         total obsVals (fun o => cond (eqZ (g o) z)
-          (absDiff (totMass ws₁ obs eqO o) (totMass ws₂ obs eqO o)) 0) := by
+          (distNat (totMass ws₁ obs eqO o) (totMass ws₂ obs eqO o)) 0) := by
       intro z
       rw [totMass_coarse_decomp ws₁ obs g eqO eqO_true eqZ dObs cov₁ z,
           totMass_coarse_decomp ws₂ obs g eqO eqO_true eqZ dObs cov₂ z]
-      have htot := absDiff_total_le_total_absDiff
+      have htot := distNat_total_le_total_distNat
         (fun o => cond (eqZ (g o) z) (totMass ws₁ obs eqO o) 0)
         (fun o => cond (eqZ (g o) z) (totMass ws₂ obs eqO o) 0) obsVals
       have hcongr : total obsVals (fun o =>
-            absDiff (cond (eqZ (g o) z) (totMass ws₁ obs eqO o) 0)
+            distNat (cond (eqZ (g o) z) (totMass ws₁ obs eqO o) 0)
               (cond (eqZ (g o) z) (totMass ws₂ obs eqO o) 0)) =
           total obsVals (fun o => cond (eqZ (g o) z)
-            (absDiff (totMass ws₁ obs eqO o) (totMass ws₂ obs eqO o)) 0) :=
-        total_congr_on fun o _ => absDiff_cond_zero (eqZ (g o) z) _ _
+            (distNat (totMass ws₁ obs eqO o) (totMass ws₂ obs eqO o)) 0) :=
+        total_congr_on fun o _ => distNat_cond_zero (eqZ (g o) z) _ _
       exact Nat.le_trans htot (Nat.le_of_eq hcongr)
     have hsum := total_le zVals fun z _ => hpoint z
     have hswap := total_swap (fun z o => cond (eqZ (g o) z)
-      (absDiff (totMass ws₁ obs eqO o) (totMass ws₂ obs eqO o)) 0) obsVals zVals
+      (distNat (totMass ws₁ obs eqO o) (totMass ws₂ obs eqO o)) 0) obsVals zVals
     have hcollapse : total obsVals (fun o => total zVals fun z => cond (eqZ (g o) z)
-          (absDiff (totMass ws₁ obs eqO o) (totMass ws₂ obs eqO o)) 0) =
-        total obsVals (fun o => absDiff (totMass ws₁ obs eqO o) (totMass ws₂ obs eqO o)) :=
+          (distNat (totMass ws₁ obs eqO o) (totMass ws₂ obs eqO o)) 0) =
+        total obsVals (fun o => distNat (totMass ws₁ obs eqO o) (totMass ws₂ obs eqO o)) :=
       total_congr_on fun o mem => total_single_eqBool eqZ eqZ_true dZ (covZ o mem)
     exact Nat.le_trans hsum (Nat.le_of_eq (hswap.trans hcollapse))
 
@@ -398,13 +358,13 @@ If the empirical fine-vs-coarse option-value gap `empFine - empCoarse` strictly 
 exact lower bound `(empFine - empCoarse) - (fineShift + coarseShift) ≤ trueFine - trueCoarse`. -/
 theorem coarsening_gap_survives_misspec
     {empFine empCoarse trueFine trueCoarse fineShift coarseShift : Nat}
-    (hFine : absDiff empFine trueFine ≤ fineShift)
-    (hCoarse : absDiff empCoarse trueCoarse ≤ coarseShift)
+    (hFine : distNat empFine trueFine ≤ fineShift)
+    (hCoarse : distNat empCoarse trueCoarse ≤ coarseShift)
     (hGap : fineShift + coarseShift < empFine - empCoarse) :
     trueCoarse < trueFine ∧
       (empFine - empCoarse) - (fineShift + coarseShift) ≤ trueFine - trueCoarse := by
-  obtain ⟨hEF, _⟩ := (absDiff_le_iff empFine trueFine fineShift).mp hFine
-  obtain ⟨_, hCE⟩ := (absDiff_le_iff empCoarse trueCoarse coarseShift).mp hCoarse
+  obtain ⟨hEF, _⟩ := (distNat_le_iff empFine trueFine fineShift).mp hFine
+  obtain ⟨_, hCE⟩ := (distNat_le_iff empCoarse trueCoarse coarseShift).mp hCoarse
   have hCoarseLeFine : empCoarse ≤ empFine :=
     match Nat.lt_or_ge empCoarse empFine with
     | .inl lt => Nat.le_of_lt lt
@@ -499,49 +459,49 @@ theorem optVal_misspec_tight_witness_cert :
     optVal wsScaled (fun _ => ()) Prod.snd unitEq [()] 3 4 = 0 ∧
     ∀ wsTrue : List ((Bool × Bool) × Nat),
       total [false, true] (fun o =>
-        absDiff (posMass wsScaled Prod.fst Prod.snd boolEq o)
+        distNat (posMass wsScaled Prod.fst Prod.snd boolEq o)
           (posMass wsTrue Prod.fst Prod.snd boolEq o)) ≤ 1 →
       total [false, true] (fun o =>
-        absDiff (totMass wsScaled Prod.fst boolEq o)
+        distNat (totMass wsScaled Prod.fst boolEq o)
           (totMass wsTrue Prod.fst boolEq o)) = 0 →
       optVal wsTrue (fun _ => ()) Prod.snd unitEq [()] 3 4 <
         optVal wsTrue Prod.fst Prod.snd boolEq [false, true] 3 4 ∧
       4 ≤ optVal wsTrue Prod.fst Prod.snd boolEq [false, true] 3 4 -
         optVal wsTrue (fun _ => ()) Prod.snd unitEq [()] 3 4 := by
   refine ⟨rfl, rfl, fun wsTrue hPos hTot => ?_⟩
-  have hFineShift : absDiff
+  have hFineShift : distNat
       (optVal wsScaled Prod.fst Prod.snd boolEq [false, true] 3 4)
       (optVal wsTrue Prod.fst Prod.snd boolEq [false, true] 3 4) ≤ 4 := by
     have hb := optVal_misspec_sum_bound wsScaled wsTrue Prod.fst Prod.snd boolEq [false, true] 3 4
     have h4 : 4 * total [false, true] (fun o =>
-        absDiff (posMass wsScaled Prod.fst Prod.snd boolEq o)
+        distNat (posMass wsScaled Prod.fst Prod.snd boolEq o)
           (posMass wsTrue Prod.fst Prod.snd boolEq o)) +
         3 * total [false, true] (fun o =>
-          absDiff (totMass wsScaled Prod.fst boolEq o)
+          distNat (totMass wsScaled Prod.fst boolEq o)
             (totMass wsTrue Prod.fst boolEq o)) ≤ 4 := by
       rw [hTot, Nat.mul_zero, Nat.add_zero]
       exact Nat.le_trans (Nat.mul_le_mul_left 4 hPos) (Nat.le_refl 4)
     exact Nat.le_trans hb h4
-  have hCoarse := coarsened_absDiff_sum_le wsScaled wsTrue Prod.fst (fun _ => ()) Prod.snd
+  have hCoarse := coarsened_distNat_sum_le wsScaled wsTrue Prod.fst (fun _ => ()) Prod.snd
     boolEq boolEq_true_iff unitEq unitEq_true_iff distinct_bools distinct_unit
     (fun e _ => mem_false_true e.1.1) (fun e _ => mem_false_true e.1.1) (fun o _ => mem_unit ())
   have hCoarsePos : total [()] (fun z =>
-      absDiff (posMass wsScaled (fun _ => ()) Prod.snd unitEq z)
+      distNat (posMass wsScaled (fun _ => ()) Prod.snd unitEq z)
         (posMass wsTrue (fun _ => ()) Prod.snd unitEq z)) ≤ 1 :=
     Nat.le_trans hCoarse.1 hPos
   have hCoarseTot : total [()] (fun z =>
-      absDiff (totMass wsScaled (fun _ => ()) unitEq z)
+      distNat (totMass wsScaled (fun _ => ()) unitEq z)
         (totMass wsTrue (fun _ => ()) unitEq z)) = 0 :=
     Nat.eq_zero_of_le_zero (Nat.le_trans hCoarse.2 (Nat.le_of_eq hTot))
-  have hCoarseShift : absDiff
+  have hCoarseShift : distNat
       (optVal wsScaled (fun _ => ()) Prod.snd unitEq [()] 3 4)
       (optVal wsTrue (fun _ => ()) Prod.snd unitEq [()] 3 4) ≤ 4 := by
     have hb := optVal_misspec_sum_bound wsScaled wsTrue (fun _ => ()) Prod.snd unitEq [()] 3 4
     have h4 : 4 * total [()] (fun z =>
-        absDiff (posMass wsScaled (fun _ => ()) Prod.snd unitEq z)
+        distNat (posMass wsScaled (fun _ => ()) Prod.snd unitEq z)
           (posMass wsTrue (fun _ => ()) Prod.snd unitEq z)) +
         3 * total [()] (fun z =>
-          absDiff (totMass wsScaled (fun _ => ()) unitEq z)
+          distNat (totMass wsScaled (fun _ => ()) unitEq z)
             (totMass wsTrue (fun _ => ()) unitEq z)) ≤ 4 := by
       rw [hCoarseTot, Nat.mul_zero, Nat.add_zero]
       exact Nat.le_trans (Nat.mul_le_mul_left 4 hCoarsePos) (Nat.le_refl 4)
@@ -559,10 +519,10 @@ theorem optVal_misspec_tight_witness :
      optVal wsScaled (fun _ => ()) Prod.snd unitEq [()] 3 4 = 0 ∧
      ∀ wsTrue : List ((Bool × Bool) × Nat),
        total [false, true] (fun o =>
-         absDiff (posMass wsScaled Prod.fst Prod.snd boolEq o)
+         distNat (posMass wsScaled Prod.fst Prod.snd boolEq o)
            (posMass wsTrue Prod.fst Prod.snd boolEq o)) ≤ 1 →
        total [false, true] (fun o =>
-         absDiff (totMass wsScaled Prod.fst boolEq o)
+         distNat (totMass wsScaled Prod.fst boolEq o)
            (totMass wsTrue Prod.fst boolEq o)) = 0 →
        optVal wsTrue (fun _ => ()) Prod.snd unitEq [()] 3 4 <
          optVal wsTrue Prod.fst Prod.snd boolEq [false, true] 3 4 ∧
@@ -573,23 +533,23 @@ theorem optVal_misspec_tight_witness :
      optVal wsUnscaled Prod.fst Prod.snd boolEq [false, true] 3 4 -
        optVal wsUnscaled (fun _ => ()) Prod.snd unitEq [()] 3 4 ≤ 2 * (4 * 1)) ∧
     (total [false, true] (fun o =>
-       absDiff (posMass wsUnscaled Prod.fst Prod.snd boolEq o)
+       distNat (posMass wsUnscaled Prod.fst Prod.snd boolEq o)
          (posMass wsUnscaledCollapsed Prod.fst Prod.snd boolEq o)) = 2 ∧
      total [false, true] (fun o =>
-       absDiff (totMass wsUnscaled Prod.fst boolEq o)
+       distNat (totMass wsUnscaled Prod.fst boolEq o)
          (totMass wsUnscaledCollapsed Prod.fst boolEq o)) = 0 ∧
      optVal wsUnscaledCollapsed Prod.fst Prod.snd boolEq [false, true] 3 4 = 0 ∧
      optVal wsUnscaledCollapsed (fun _ => ()) Prod.snd unitEq [()] 3 4 = 0) ∧
     (total [false, true] (fun o =>
-       absDiff (posMass wsUnscaled Prod.fst Prod.snd boolEq o)
+       distNat (posMass wsUnscaled Prod.fst Prod.snd boolEq o)
          (posMass wsUnscaledCollapsedMixed Prod.fst Prod.snd boolEq o)) = 1 ∧
      total [false, true] (fun o =>
-       absDiff (totMass wsUnscaled Prod.fst boolEq o)
+       distNat (totMass wsUnscaled Prod.fst boolEq o)
          (totMass wsUnscaledCollapsedMixed Prod.fst boolEq o)) = 1 ∧
      optVal wsUnscaledCollapsedMixed Prod.fst Prod.snd boolEq [false, true] 3 4 = 0 ∧
      optVal wsUnscaledCollapsedMixed (fun _ => ()) Prod.snd unitEq [()] 3 4 = 0) ∧
     (total [false, true] (fun o =>
-       absDiff (posMass wsScaled Prod.fst Prod.snd boolEq o)
+       distNat (posMass wsScaled Prod.fst Prod.snd boolEq o)
          (posMass wsScaledPerturbed2 Prod.fst Prod.snd boolEq o)) = 2 ∧
      optVal wsScaledPerturbed2 Prod.fst Prod.snd boolEq [false, true] 3 4 = 4 ∧
      optVal wsScaledPerturbed2 (fun _ => ()) Prod.snd unitEq [()] 3 4 = 0) :=
@@ -601,28 +561,13 @@ theorem optVal_misspec_tight_witness :
 
 /-! ## Part 2: Graded `σ`-Slack `SafeHandoff` -/
 
-/-- Decidable `≤` on `Nat` without `propext`. -/
-def natLeBool : Nat → Nat → Bool
-  | 0, 0 => true
-  | 0, _ + 1 => true
-  | _ + 1, 0 => false
-  | a + 1, b + 1 => natLeBool a b
+theorem natBle_true_iff {a b : Nat} : Nat.ble a b = true ↔ a ≤ b :=
+  ⟨Nat.le_of_ble_eq_true, Nat.ble_eq_true_of_le⟩
 
-theorem natLeBool_true_iff : ∀ {a b : Nat}, natLeBool a b = true ↔ a ≤ b
-  | 0, 0 => ⟨fun _ => Nat.le_refl 0, fun _ => rfl⟩
-  | 0, b + 1 => ⟨fun _ => Nat.zero_le (b + 1), fun _ => rfl⟩
-  | a + 1, 0 => ⟨fun h => Bool.noConfusion h, fun le => absurd le (Nat.not_succ_le_zero a)⟩
-  | a + 1, b + 1 =>
-    (natLeBool_true_iff (a := a) (b := b)).trans
-      ⟨fun h => Nat.succ_le_succ h, fun h => Nat.le_of_succ_le_succ h⟩
-
-theorem natLeBool_false_iff : ∀ {a b : Nat}, natLeBool a b = false ↔ b < a
-  | 0, 0 => ⟨fun h => Bool.noConfusion h, fun lt => absurd lt (Nat.lt_irrefl 0)⟩
-  | 0, _ + 1 => ⟨fun h => Bool.noConfusion h, fun lt => absurd lt (Nat.not_lt_zero _)⟩
-  | a + 1, 0 => ⟨fun _ => Nat.succ_pos a, fun _ => rfl⟩
-  | a + 1, b + 1 =>
-    (natLeBool_false_iff (a := a) (b := b)).trans
-      ⟨fun h => Nat.succ_lt_succ h, fun h => Nat.lt_of_succ_lt_succ h⟩
+theorem natBle_false_iff {a b : Nat} : Nat.ble a b = false ↔ b < a :=
+  ⟨fun h => (Nat.lt_or_ge b a).elim id
+      (fun le => Bool.noConfusion ((Nat.ble_eq_true_of_le le).symm.trans h)),
+   Naturals.ble_false_of_lt⟩
 
 /-- Graded `σ`-slack handoff safety: any request admitted by `allow (enc r) q` for `r ≤ B`
 exceeds the true reserve `r` by at most `σ`. -/
@@ -633,6 +578,10 @@ def SlackSafeHandoff (B σ : Nat) (enc : Nat → Nat) (allow : Nat → Nat → B
 def handoffLoss (enc : Nat → Nat) (allow : Nat → Nat → Bool) (r : Nat) : Nat :=
   total (downFrom r) fun q => cond (allow (enc r) q) 0 1
 
+theorem downFrom_eq_upto_succ : ∀ r : Nat, downFrom r = Undecided.upto (r + 1)
+  | 0 => rfl
+  | r + 1 => congrArg ((r + 1) :: ·) (downFrom_eq_upto_succ r)
+
 /-- Descending range helper `[lo + k - 1, ..., lo]` of length `k`. -/
 def descRangeAux (lo : Nat) : Nat → List Nat
   | 0 => []
@@ -640,7 +589,7 @@ def descRangeAux (lo : Nat) : Nat → List Nat
 
 /-- Descending range `[lo, ..., hi]` (`[]` if `hi < lo`). -/
 def descRange (lo hi : Nat) : List Nat :=
-  cond (natLeBool lo hi) (descRangeAux lo (hi + 1 - lo)) []
+  cond (Nat.ble lo hi) (descRangeAux lo (hi + 1 - lo)) []
 
 theorem length_descRangeAux (lo : Nat) : ∀ k : Nat, (descRangeAux lo k).length = k
   | 0 => rfl
@@ -679,9 +628,9 @@ theorem distinct_descRangeAux (lo : Nat) : ∀ k : Nat, Distinct (descRangeAux l
 theorem mem_descRange_iff {lo hi x : Nat} :
     x ∈ descRange lo hi ↔ lo ≤ x ∧ x ≤ hi := by
   unfold descRange
-  cases h : natLeBool lo hi with
+  cases h : Nat.ble lo hi with
   | true =>
-    have hle : lo ≤ hi := natLeBool_true_iff.mp h
+    have hle : lo ≤ hi := natBle_true_iff.mp h
     have hadd : lo + (hi + 1 - lo) = hi + 1 :=
       add_sub_of_le (Nat.le_trans hle (Nat.le_succ hi))
     refine (mem_descRangeAux_iff lo).trans ⟨fun ⟨h1, h2⟩ => ?_, fun ⟨h1, h2⟩ => ?_⟩
@@ -690,19 +639,19 @@ theorem mem_descRange_iff {lo hi x : Nat} :
     · rw [hadd]
       exact ⟨h1, Nat.lt_succ_of_le h2⟩
   | false =>
-    have hlt : hi < lo := natLeBool_false_iff.mp h
+    have hlt : hi < lo := natBle_false_iff.mp h
     exact Iff.intro (fun m => nomatch m) (fun ⟨h1, h2⟩ => absurd (Nat.le_trans h1 h2) (Nat.not_le_of_gt hlt))
 
 theorem distinct_descRange (lo hi : Nat) : Distinct (descRange lo hi) := by
   unfold descRange
-  cases natLeBool lo hi with
+  cases Nat.ble lo hi with
   | true => exact distinct_descRangeAux lo (hi + 1 - lo)
   | false => exact trivial
 
 theorem length_descRange_of_le {lo hi : Nat} (hle : lo ≤ hi) :
     (descRange lo hi).length = hi + 1 - lo := by
   unfold descRange
-  rw [natLeBool_true_iff.mpr hle]
+  rw [natBle_true_iff.mpr hle]
   exact length_descRangeAux lo (hi + 1 - lo)
 
 theorem distinct_downFrom : ∀ r : Nat, Distinct (downFrom r)
@@ -774,10 +723,6 @@ theorem handoffLoss_eq_not_count (enc : Nat → Nat) (allow : Nat → Nat → Bo
     handoffLoss enc allow r = total (downFrom r) (fun q => cond (!(allow (enc r) q)) 1 0) :=
   total_congr_on fun q _ => by cases allow (enc r) q <;> rfl
 
-/-- **Constructive Graded-Slack Safety-or-Loss Dichotomy (`slack_handoff_safety_or_loss_constructive`):**
-For ANY `B, σ, M > 0`, ANY encoder `enc` with image `< M` on `r ≤ B`, and ANY boolean gate `allow`,
-constructively EITHER some `r₀ ≤ B` admits an unsafe request `q > r₀ + σ`, OR some `r₁ ≤ B` rejects
-at least `B / M - σ` genuinely safe requests (`q ≤ r₁`). -/
 theorem sub_le_sub_right_nat {a b : Nat} (hle : a ≤ b) (c : Nat) : a - c ≤ b - c :=
   Naturals.sub_le_of_le_add (Nat.le_trans hle (CoreHelpers.le_add_sub_self_nat b c))
 
@@ -785,6 +730,10 @@ theorem sub_sub_self_of_le {r d : Nat} (hle : d ≤ r) : r - (r - d) = d :=
   add_right_cancel (r - d)
     ((Naturals.sub_add_cancel (Nat.sub_le r d)).trans (Naturals.add_sub_of_le hle).symm)
 
+/-- **Constructive Graded-Slack Safety-or-Loss Dichotomy (`slack_handoff_safety_or_loss_constructive`):**
+For ANY `B, σ, M > 0`, ANY encoder `enc` with image `< M` on `r ≤ B`, and ANY boolean gate `allow`,
+constructively EITHER some `r₀ ≤ B` admits an unsafe request `q > r₀ + σ`, OR some `r₁ ≤ B` rejects
+at least `B / M - σ` genuinely safe requests (`q ≤ r₁`). -/
 theorem slack_handoff_safety_or_loss_constructive (B σ M : Nat) (hM : 0 < M)
     (enc : Nat → Nat) (allow : Nat → Nat → Bool)
     (hRange : ∀ r, r ≤ B → enc r < M) :
@@ -883,27 +832,27 @@ theorem slack_handoff_loss_of_safe (B σ M : Nat) (hM : 0 < M)
 def encOpt (B M r : Nat) : Nat := r / (B / M + 1)
 
 /-- Balanced-binning graded-slack gate (`q ≤ m * L + σ`). -/
-def allowOpt (B M σ m q : Nat) : Bool := natLeBool q (m * (B / M + 1) + σ)
+def allowOpt (B M σ m q : Nat) : Bool := Nat.ble q (m * (B / M + 1) + σ)
 
-theorem handoffLoss_natLeBool_eq (enc : Nat → Nat) (cap : Nat → Nat) :
-    ∀ k r : Nat, total (downFrom k) (fun q => cond (natLeBool q (cap (enc r))) 0 1) = k - cap (enc r)
+theorem handoffLoss_natBle_eq (enc : Nat → Nat) (cap : Nat → Nat) :
+    ∀ k r : Nat, total (downFrom k) (fun q => cond (Nat.ble q (cap (enc r))) 0 1) = k - cap (enc r)
   | 0, r => by
-    show cond (natLeBool 0 (cap (enc r))) 0 1 + 0 = 0 - cap (enc r)
+    show cond (Nat.ble 0 (cap (enc r))) 0 1 + 0 = 0 - cap (enc r)
     cases h : cap (enc r) with
     | zero => rfl
     | succ c => exact (Nat.add_zero 0).trans (Nat.zero_sub (c + 1)).symm
   | k + 1, r => by
-    show cond (natLeBool (k + 1) (cap (enc r))) 0 1 +
-      total (downFrom k) (fun q => cond (natLeBool q (cap (enc r))) 0 1) = k + 1 - cap (enc r)
-    rw [handoffLoss_natLeBool_eq enc cap k r]
-    cases hle : natLeBool (k + 1) (cap (enc r)) with
+    show cond (Nat.ble (k + 1) (cap (enc r))) 0 1 +
+      total (downFrom k) (fun q => cond (Nat.ble q (cap (enc r))) 0 1) = k + 1 - cap (enc r)
+    rw [handoffLoss_natBle_eq enc cap k r]
+    cases hle : Nat.ble (k + 1) (cap (enc r)) with
     | true =>
-      have hk1 : k + 1 ≤ cap (enc r) := natLeBool_true_iff.mp hle
+      have hk1 : k + 1 ≤ cap (enc r) := natBle_true_iff.mp hle
       have hk : k ≤ cap (enc r) := Nat.le_trans (Nat.le_succ k) hk1
       rw [sub_eq_zero_of_le hk, sub_eq_zero_of_le hk1]
       rfl
     | false =>
-      have hlt : cap (enc r) < k + 1 := natLeBool_false_iff.mp hle
+      have hlt : cap (enc r) < k + 1 := natBle_false_iff.mp hle
       have hge : cap (enc r) ≤ k := Nat.le_of_lt_succ hlt
       have hstep : 1 + (k - cap (enc r)) = k + 1 - cap (enc r) := by
         calc 1 + (k - cap (enc r))
@@ -915,6 +864,21 @@ theorem handoffLoss_natLeBool_eq (enc : Nat → Nat) (cap : Nat → Nat) :
           _ = k + 1 - cap (enc r) :=
               congrArg (fun x => (x + 1) - cap (enc r)) (Naturals.sub_add_cancel hge)
       exact hstep
+
+theorem slack_handoff_opt_loss_eq (B σ M r : Nat) :
+    handoffLoss (encOpt B M) (allowOpt B M σ) r = r % (B / M + 1) - σ := by
+  let L := B / M + 1
+  have hL : 0 < L := Nat.succ_pos (B / M)
+  have h0 := handoffLoss_natBle_eq (encOpt B M) (fun m => m * L + σ) r r
+  have h1 : r - ((r / L) * L + σ) = r % L - σ := by
+    have hrDecomp := CoreHelpers.div_mod_decomp hL r
+    rw [← Naturals.sub_sub r ((r / L) * L) σ]
+    have hrem : r - (r / L) * L = r % L := by
+      calc r - (r / L) * L
+          = ((r / L) * L + r % L) - (r / L) * L := congrArg (· - (r / L) * L) hrDecomp.1
+        _ = r % L := Naturals.add_sub_cancel_left _ _
+    exact congrArg (· - σ) hrem
+  exact h0.trans h1
 
 /-- **Balanced-Binning Tightness (`slack_handoff_tight`):**
 For any `B, σ, M > 0`, `encOpt B M` maps `0..B` into `< M`, `allowOpt B M σ` satisfies
@@ -949,26 +913,14 @@ theorem slack_handoff_tight (B σ M : Nat) (hM : 0 < M) :
       exact absurd (Nat.lt_of_le_of_lt hbad hrLt) (Nat.lt_irrefl _)
   have hSafe : SlackSafeHandoff B σ (encOpt B M) (allowOpt B M σ) := by
     intro r q _ hallow
-    have hqLe : q ≤ (r / L) * L + σ := natLeBool_true_iff.mp hallow
+    have hqLe : q ≤ (r / L) * L + σ := natBle_true_iff.mp hallow
     have hrDecomp := CoreHelpers.div_mod_decomp hL r
     have hmulLe : (r / L) * L ≤ r :=
       Nat.le_trans (Nat.le_add_right ((r / L) * L) (r % L)) (Nat.le_of_eq hrDecomp.1.symm)
     exact Nat.le_trans hqLe (Nat.add_le_add_right hmulLe σ)
-  have hLossEq : ∀ r, handoffLoss (encOpt B M) (allowOpt B M σ) r = r % L - σ := by
-    intro r
-    have h0 := handoffLoss_natLeBool_eq (encOpt B M) (fun m => m * L + σ) r r
-    have h1 : r - ((r / L) * L + σ) = r % L - σ := by
-      have hrDecomp := CoreHelpers.div_mod_decomp hL r
-      rw [← Naturals.sub_sub r ((r / L) * L) σ]
-      have hrem : r - (r / L) * L = r % L := by
-        calc r - (r / L) * L
-            = ((r / L) * L + r % L) - (r / L) * L := congrArg (· - (r / L) * L) hrDecomp.1
-          _ = r % L := Naturals.add_sub_cancel_left _ _
-      exact congrArg (· - σ) hrem
-    exact h0.trans h1
   have hLossBound : ∀ r, r ≤ B → handoffLoss (encOpt B M) (allowOpt B M σ) r ≤ B / M - σ := by
     intro r _
-    rw [hLossEq r]
+    rw [slack_handoff_opt_loss_eq B σ M r]
     have hmodLe : r % L ≤ B / M := Nat.le_of_lt_succ (CoreHelpers.div_mod_decomp hL r).2
     exact sub_le_sub_right_nat hmodLe σ
   have hDivLeB : B / M ≤ B := by
@@ -977,7 +929,7 @@ theorem slack_handoff_tight (B σ M : Nat) (hM : 0 < M) :
     exact Nat.le_trans (Nat.le_of_eq h1) (Nat.le_trans h2
       (Nat.le_trans (Nat.le_add_right ((B / M) * M) (B % M)) (Nat.le_of_eq hBDecomp.1.symm)))
   have hAttain : handoffLoss (encOpt B M) (allowOpt B M σ) (B / M) = B / M - σ := by
-    rw [hLossEq (B / M)]
+    rw [slack_handoff_opt_loss_eq B σ M (B / M)]
     rw [CoreHelpers.mod_eq_self_of_lt hL (Nat.lt_succ_self (B / M))]
   exact ⟨hRange, hSafe, hLossBound, hDivLeB, hAttain⟩
 
@@ -1653,4 +1605,3 @@ theorem clearing_resource_constant_while_habitat_collapses :
 end PremiseRecognition
 
 end Becoming
-

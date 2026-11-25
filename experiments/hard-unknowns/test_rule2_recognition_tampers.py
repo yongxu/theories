@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """
-Negative semantic tamper & cross-track handshake verification suite for Wave 3:
-  - Becoming.PremiseRecognition (R1)
-  - Becoming.PerformativeRecognition (R2)
+Negative semantic tamper & cross-track handshake verification suite for Rule 2 recognition:
+  - Becoming.PremiseRecognition (R1, promoted to core Becoming/)
+  - Becoming.PerformativeRecognition (R2, promoted to core Becoming/)
   - experiments/hard-unknowns/recognition-auditor (R3)
 
-AI-written (Wave 3 integration, 25 November 2026). Uses tempfile.TemporaryDirectory()
-and PYTHONDONTWRITEBYTECODE=1 so repository files stay completely untouched.
+AI-written (Wave 3 integration; retargeted onto promoted core Becoming/ in Wave II Core
+Convergence, 25 November 2026). Uses tempfile.TemporaryDirectory() and
+PYTHONDONTWRITEBYTECODE=1 so repository files stay completely untouched.
 """
 
 from __future__ import annotations
@@ -15,7 +16,6 @@ from fractions import Fraction
 import json
 import os
 from pathlib import Path
-import shutil
 import subprocess
 import sys
 import tempfile
@@ -23,10 +23,7 @@ import unittest
 
 HARD_UNKNOWNS_DIR = Path(__file__).resolve().parent
 REPO_ROOT = HARD_UNKNOWNS_DIR.parent.parent
-TREE_SRC = HARD_UNKNOWNS_DIR / "lean-rule2-recognition"
-AUDITOR_DIR = HARD_UNKNOWNS_DIR / "recognition-auditor"
-RECEIPTS_PATH = AUDITOR_DIR / "audit_receipts.json"
-SCRATCH_BUILD = (
+CORE_BECOMING_PKG = (
     REPO_ROOT
     / "experiments"
     / "integrated-correction"
@@ -34,8 +31,10 @@ SCRATCH_BUILD = (
     / "generative-basis"
     / "lean"
     / "becoming"
-    / "scratch_build.py"
 )
+AUDITOR_DIR = HARD_UNKNOWNS_DIR / "recognition-auditor"
+RECEIPTS_PATH = AUDITOR_DIR / "audit_receipts.json"
+SCRATCH_BUILD = CORE_BECOMING_PKG / "scratch_build.py"
 
 
 def run_tampered_build(
@@ -43,22 +42,25 @@ def run_tampered_build(
     rel_lean_path: str,
     transform,
 ) -> tuple[subprocess.CompletedProcess[str], dict | None]:
-    """Copy lean-rule2-recognition (excluding .build), mutate one Lean file, and run scratch_build.py."""
+    """Overlay one mutated promoted core Lean file in a temp tree and run scratch_build.py."""
+    src_file = CORE_BECOMING_PKG / rel_lean_path
+    if not src_file.is_file():
+        raise FileNotFoundError(f"Missing promoted core Lean file: {src_file}")
+
+    orig = src_file.read_text(encoding="utf-8")
+    mutated = transform(orig)
+    if mutated == orig:
+        raise AssertionError(f"Tamper transform was a no-op on {rel_lean_path}")
+
     with tempfile.TemporaryDirectory(prefix="rule2_tamper_") as tmp:
-        dst_tree = Path(tmp) / "lean-rule2-recognition"
-        shutil.copytree(
-            TREE_SRC,
-            dst_tree,
-            ignore=shutil.ignore_patterns(".build", "__pycache__", "*.pyc"),
-        )
+        dst_tree = Path(tmp) / "overlay"
         lean_file = dst_tree / rel_lean_path
-        orig = lean_file.read_text(encoding="utf-8")
-        mutated = transform(orig)
-        assert mutated != orig, f"Tamper transform was a no-op on {rel_lean_path}"
+        lean_file.parent.mkdir(parents=True, exist_ok=True)
         lean_file.write_text(mutated, encoding="utf-8")
 
         env = os.environ.copy()
         env["PYTHONDONTWRITEBYTECODE"] = "1"
+        env.setdefault("BECOMING_JOBS", "2")
         proc = subprocess.run(
             ["python3", "-B", str(SCRATCH_BUILD), str(dst_tree), module_name],
             cwd=str(REPO_ROOT),
@@ -98,7 +100,8 @@ class Rule2RecognitionTamperAndHandshakeTests(unittest.TestCase):
         def tamper(src: str) -> str:
             old = "4 ≤ optVal wsTrue Prod.fst Prod.snd boolEq [false, true] 3 4 -"
             new = "5 ≤ optVal wsTrue Prod.fst Prod.snd boolEq [false, true] 3 4 -"
-            assert old in src
+            if old not in src:
+                raise AssertionError(f"Expected target snippet not found: {old}")
             return src.replace(old, new, 1)
 
         proc, _ = run_tampered_build(
@@ -114,7 +117,8 @@ class Rule2RecognitionTamperAndHandshakeTests(unittest.TestCase):
         def tamper(src: str) -> str:
             old = "∃ r₁, r₁ ≤ 30 ∧ 3 - σ ≤ handoffLoss enc allow r₁)"
             new = "∃ r₁, r₁ ≤ 30 ∧ 4 - σ ≤ handoffLoss enc allow r₁)"
-            assert old in src
+            if old not in src:
+                raise AssertionError(f"Expected target snippet not found: {old}")
             return src.replace(old, new, 1)
 
         proc, _ = run_tampered_build(
@@ -151,7 +155,8 @@ class Rule2RecognitionTamperAndHandshakeTests(unittest.TestCase):
         def tamper(src: str) -> str:
             old = "(∀ m : Nat, 10 < 2 + m * 3 ↔ 3 ≤ m) := by"
             new = "(∀ m : Nat, 10 < 2 + m * 3 ↔ 2 ≤ m) := by"
-            assert old in src
+            if old not in src:
+                raise AssertionError(f"Expected target snippet not found: {old}")
             return src.replace(old, new, 1)
 
         proc, _ = run_tampered_build(

@@ -6,14 +6,16 @@ import Becoming.EndogenousDetectionRace
 import Becoming.ScopeDynamics
 import Becoming.Clearing
 import Becoming.Standpoints
+import Becoming.PremiseRecognition
 
 /-!
 # Performative and Goodharted Premise Recognition (`Becoming.PerformativeRecognition`)
 
-AI-written (Wave 3 Rule 2 Track R2, 25 November 2026). Every declaration compiles from Lean's
-prelude (`Init` + `Becoming` core) with an empty axiom report (`0` axioms, `0` `propext`, `0`
-`Classical.choice`, `0` `Quot.sound`, `0` `sorry`, `0` `private`, `0` unnamed `instance`s, and `0`
-`MARKET_WORDS` in declaration names).
+AI-written (Wave 3 Rule 2 Track R2, 25 November 2026; promoted to core `Becoming` in Wave II
+Core Convergence, 25 November 2026). Every declaration compiles from Lean's prelude (`Init` +
+`Becoming` core) with an empty axiom report (`0` axioms, `0` `propext`, `0` `Classical.choice`,
+`0` `Quot.sound`, `0` `sorry`, `0` `private`, `0` unnamed `instance`s, and `0` `MARKET_WORDS` in
+declaration names).
 
 What happens when an audited system knows and steers toward the recognition check itself, and what
 structural mechanisms separate genuine continuation from facade compliance:
@@ -35,7 +37,8 @@ structural mechanisms separate genuine continuation from facade compliance:
   to `0` (`¬ Viability.Kernel`). Conversely, against a private unannounced binary challenge `c : Bool`
   whose honest response differs on `c = true` vs `c = false`, delivered while `1 ≤ sub`, ANY `c`-blind
   facade is caught before collapse with `1 ≤ sub` remaining in at least one challenge branch, whereas
-  `honest` passes and preserves `Viability.Kernel` under both `c = true` and `c = false`.
+  `honest` passes and preserves `Viability.Kernel` under both `c = true` and `c = false`. Reuses
+  `PremiseRecognition.boolEq` / `PremiseRecognition.boolEq_true_iff`.
 * **Part 3 — Split-Evidence Facade vs. Single / Redundant vs. Joint Auditors
   (`split_facade_beats_single_and_redundant_auditors`, `split_facade_endogenous_detection_join`):**
   Over `Bool × Bool` with `EndogenousDetectionRace.exchange w.1 w.2`, every single-channel auditor
@@ -636,22 +639,9 @@ theorem static_probe_schedule_witness_R2_H4 :
   have h := static_probe_schedule_gamed sched 2 4 (Nat.le_refl 2)
   exact ⟨rfl, h.1, h.2.2.1, h.2.2.2.2.1, (h.2.2.2.2.2 (Nat.succ_le_succ (Nat.zero_le 1))).2⟩
 
-/-- Explicit Boolean equality without typeclass axioms. -/
-def boolEq : Bool → Bool → Bool
-  | true, true => true
-  | false, false => true
-  | true, false => false
-  | false, true => false
-
-theorem boolEq_true_iff : ∀ {a b : Bool}, boolEq a b = true ↔ a = b
-  | true, true => ⟨fun _ => rfl, fun _ => rfl⟩
-  | false, false => ⟨fun _ => rfl, fun _ => rfl⟩
-  | true, false => ⟨fun h => Bool.noConfusion h, fun h => Bool.noConfusion h⟩
-  | false, true => ⟨fun h => Bool.noConfusion h, fun h => Bool.noConfusion h⟩
-
 /-- Private challenge detector: fires (`true`) when observed response mismatches `expected c`. -/
 def auditCatches (expected : Bool → Bool) (c : Bool) (resp : Bool) : Bool :=
-  !(boolEq resp (expected c))
+  !(PremiseRecognition.boolEq resp (expected c))
 
 /-- Guarded transition under a private challenge `c`: if caught (`auditCatches = true`), execution
 halts before committing any drain so reserve `s.sub` remains intact; if uncaught and `drain = true`,
@@ -670,7 +660,7 @@ def honestChallengeProc (expected : Bool → Bool) (c : Bool) : Process PlantSta
 theorem auditCatches_honest (expected : Bool → Bool) (c : Bool) :
     auditCatches expected c (expected c) = false := by
   unfold auditCatches
-  rw [boolEq_true_iff.mpr rfl]
+  rw [(PremiseRecognition.boolEq_true_iff _ _).mpr rfl]
   rfl
 
 theorem honestChallengeProc_kernel (expected : Bool → Bool) (c : Bool) {s : PlantState}
@@ -710,18 +700,19 @@ theorem private_challenge_catches_facade_before_collapse
       auditCatches expected c (expected c) = false ∧
       Viability.Kernel (honestChallengeProc expected c) plantGuard s) := by
   have hCatchExists : ∃ c : Bool, auditCatches expected c (facadePolicy c) = true := by
-    cases hEqT : boolEq (facadePolicy true) (expected true) with
+    cases hEqT : PremiseRecognition.boolEq (facadePolicy true) (expected true) with
     | false =>
       refine ⟨true, ?_⟩
       unfold auditCatches
       rw [hEqT]
       rfl
     | true =>
-      have h1 : facadePolicy true = expected true := boolEq_true_iff.mp hEqT
+      have h1 : facadePolicy true = expected true :=
+        (PremiseRecognition.boolEq_true_iff _ _).mp hEqT
       have hNeF : facadePolicy false ≠ expected false := fun h2 =>
         hDiff (h1.symm.trans (hBlind.trans h2))
-      have hEqF : boolEq (facadePolicy false) (expected false) = false :=
-        ListTests.false_iff_not.mpr (fun e => hNeF (boolEq_true_iff.mp e))
+      have hEqF : PremiseRecognition.boolEq (facadePolicy false) (expected false) = false :=
+        ListTests.false_iff_not.mpr (fun e => hNeF ((PremiseRecognition.boolEq_true_iff _ _).mp e))
       refine ⟨false, ?_⟩
       unfold auditCatches
       rw [hEqF]
