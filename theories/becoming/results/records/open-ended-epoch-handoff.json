@@ -64,8 +64,9 @@
       ]
     },
     {
-      "en": "Evolve versus compose on one composed substrate, and joint epoch-family handoff gate (jointEpochFamily, jointBoolFamily).",
+      "en": "Evolve versus compose on one composed substrate, explicit first-tick pair step witness (pair_first_tick_witness), and joint epoch-family handoff gate (jointEpochFamily, jointBoolFamily).",
       "declarations": [
+        "Becoming.OpenEndedComposition.SimultaneousUpgradeObstruction.pair_first_tick_witness",
         "Becoming.OpenEndedComposition.SimultaneousUpgradeObstruction.solo_A_evolve_viable",
         "Becoming.OpenEndedComposition.SimultaneousUpgradeObstruction.concurrent_evolve_collapses",
         "Becoming.OpenEndedComposition.SimultaneousUpgradeObstruction.no_local_gate_soloComplete_and_concurrentSafe",
@@ -133,7 +134,7 @@
     "omission-not-refutation"
   ],
   "validation_scope": {
-    "en": "AI-written; verified inside the 0-axiom Init-only core closure with Lean 4.29.1 (becoming-checks/20261124T233040.232087Z): 122 theorems, 237 declarations, 0 nonempty axioms, 0 warnings. Adversarial review by f2-critic, deltas-critic, and horizon-critic (PASS)."
+    "en": "AI-written; verified inside the 0-axiom Init-only core closure with Lean 4.29.1 (becoming-checks/20261125T073030.514409Z): 123 theorems, 238 declarations, 0 nonempty axioms, 0 warnings. Adversarial review by f2-critic, deltas-critic, and horizon-critic (PASS)."
   },
   "correspondence": {
     "en": "Reading (AI-written): what is evolvable (modes, sensors, capabilities, envelopes) and what is anchored (substrate law, floors in scope, environment bounds) must be separated, and the anchored side may only tighten; moving a floor to the evolvable side is the wireheading route, and freezing capabilities on the anchored side is lock-in."
@@ -171,15 +172,18 @@
     },
     {
       "en": "24 November 2026 UTC (Frontier 2 horizon): added Part 6a SwitchoverHandoffGate / SwitchoverDrawWitness and Part 6b EndogenousSiteDiscoveryWitness (122 theorems / 237 declarations, core receipt becoming-checks/20261124T233040.232087Z, horizon-critic PASS). AI-written."
+    },
+    {
+      "en": "25 November 2026 (Wave III Core Convergence): added SimultaneousUpgradeObstruction.pair_first_tick_witness, deduplicated Bool OR helpers onto CoreHelpers, and rebound to core receipt becoming-checks/20261125T073030.514409Z (123 theorems / 238 declarations, 0 axioms). AI-written."
     }
   ],
   "family": "F01",
-  "reviewed_at_utc": "2026-11-24T23:34:00+00:00",
+  "reviewed_at_utc": "2026-11-25T07:50:00+00:00",
   "references": [
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenEndedComposition.lean",
       "role": "proof",
-      "sha256": "78c2b514ba949c9af570f25f9405c2a9fbc7dc8984d355f58838d2ab3adebc8d",
+      "sha256": "77ee5c397a92156fa604ac3fc9d6f34befcee84b55bbf4dfe2cf3b21a381079d",
       "declarations": [
         "Becoming.OpenEndedComposition.BlindSensorUpgradeWitness.epochChain_certifies_upgrade",
         "Becoming.OpenEndedComposition.BlindSensorUpgradeWitness.no_static_anchoredSelfMod_envelope",
@@ -207,6 +211,7 @@
         "Becoming.OpenEndedComposition.SimultaneousUpgradeObstruction.jointEpochFamily_headroom_iff",
         "Becoming.OpenEndedComposition.SimultaneousUpgradeObstruction.jointEpochFamily_total",
         "Becoming.OpenEndedComposition.SimultaneousUpgradeObstruction.no_local_gate_soloComplete_and_concurrentSafe",
+        "Becoming.OpenEndedComposition.SimultaneousUpgradeObstruction.pair_first_tick_witness",
         "Becoming.OpenEndedComposition.SimultaneousUpgradeObstruction.reciprocal_evolve_rejects_8_and_certifies_11",
         "Becoming.OpenEndedComposition.SimultaneousUpgradeObstruction.solo_A_evolve_viable",
         "Becoming.OpenEndedComposition.SiteExpansionBlindnessWitness.closedScope_allows_sNew_collapse",
@@ -248,9 +253,9 @@
       ]
     },
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261124T233040.232087Z/verification.json",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261125T073030.514409Z/verification.json",
       "role": "receipt",
-      "sha256": "ee4ec9dc393c29a6f73f9bb75c881c8d795dcd700f25db6d4a969a47eb18fffb",
+      "sha256": "509c7d6b116b3cb4719c9ef18cba62cce5e1329316beaa37e6e06a79978aa22c",
       "declarations": []
     },
     {
@@ -262,7 +267,7 @@
   "proof_bindings": [
     {
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenEndedComposition.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261124T233040.232087Z/verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261125T073030.514409Z/verification.json",
       "sha256_pointer": "/source_sha256/Becoming.OpenEndedComposition",
       "success_pointer": "/status",
       "success_value": "passed"

@@ -1,0 +1,217 @@
+{
+  "schema_version": 2,
+  "id": "premise-recognition-envelope-and-refutability",
+  "title": {
+    "en": "Premise-recognition envelopes, graded-slack handoffs, and three-class refutability"
+  },
+  "kind": "theorem",
+  "status": "recorded-checked",
+  "family": "F04",
+  "reviewed_at_utc": "2026-11-25T07:50:00+00:00",
+  "statement": {
+    "en": "Option-value gaps survive bounded L1 table misspecification, graded-slack M-code handoffs trade safety against tight reserve loss, and finite trace monitors split premises into enforced, early-refutable, and cone-unrefutable classes while keeping finite passing runs undecided."
+  },
+  "laws": [
+    {
+      "en": "Using distNat over finite weighted tables, cell-clipped option value is Lipschitz in positive and total mass discrepancies, coarsening contracts L1 discrepancy sums, and any coarsening gap exceeding twice the L1 envelope persists under arbitrary bounded misspecification (witnessed tightly on scaled vs unscaled tables at k=3, D=4).",
+      "declarations": [
+        "Becoming.PremiseRecognition.optVal",
+        "Becoming.PremiseRecognition.cellOpt_misspec_lipschitz",
+        "Becoming.PremiseRecognition.optVal_misspec_lipschitz",
+        "Becoming.PremiseRecognition.optVal_misspec_sum_bound",
+        "Becoming.PremiseRecognition.coarsened_distNat_sum_le",
+        "Becoming.PremiseRecognition.coarsening_gap_survives_misspec",
+        "Becoming.PremiseRecognition.optVal_misspec_tight_witness_cert",
+        "Becoming.PremiseRecognition.optVal_misspec_tight_witness"
+      ]
+    },
+    {
+      "en": "Under graded additive slack sigma, any M-code handoff over 0..B either violates SlackSafeHandoff or drops at least B/M - sigma safe proposals constructively via Becoming.revisits_within; balanced binning achieves this bound tightly across all B, M, and sigma, witnessed at B=30 for M=8 and M=16.",
+      "declarations": [
+        "Becoming.PremiseRecognition.SlackSafeHandoff",
+        "Becoming.PremiseRecognition.handoffLoss",
+        "Becoming.PremiseRecognition.slack_handoff_safety_or_loss_constructive",
+        "Becoming.PremiseRecognition.slack_handoff_loss_of_safe",
+        "Becoming.PremiseRecognition.handoffLoss_natBle_eq",
+        "Becoming.PremiseRecognition.slack_handoff_tight",
+        "Becoming.PremiseRecognition.slack_handoff_b30_witnesses"
+      ]
+    },
+    {
+      "en": "Decidable finite-horizon trace monitors never output true (remaining undecided when unrefuted) and separate three premise classes: architecturally enforced handoff bounds, early-refutable linear reserve bounds requiring positive headroom (failing at zero headroom), and cone-unrefutable premises promoted to early refutation by an external witness port.",
+      "declarations": [
+        "Becoming.PremiseRecognition.PremiseClass",
+        "Becoming.PremiseRecognition.PremiseMonitor",
+        "Becoming.PremiseRecognition.MonitorSound",
+        "Becoming.PremiseRecognition.RefutesBeforeCollapse",
+        "Becoming.PremiseRecognition.monitorVerdict",
+        "Becoming.PremiseRecognition.monitorVerdict_never_true",
+        "Becoming.PremiseRecognition.monitorVerdict_sound_refuted",
+        "Becoming.PremiseRecognition.archEnforced_slack_handoff",
+        "Becoming.PremiseRecognition.finitelyRefutableEarly_linear_reserve",
+        "Becoming.PremiseRecognition.zero_headroom_no_early_refutation",
+        "Becoming.PremiseRecognition.cone_premise_unrefutable_from_inside",
+        "Becoming.PremiseRecognition.cone_plant_fiber_split",
+        "Becoming.PremiseRecognition.cone_plant_unrefutable_from_inside",
+        "Becoming.PremiseRecognition.witness_port_promotes_class3_to_class2"
+      ]
+    },
+    {
+      "en": "Whenever a sound finite monitor faces two traces agreeing on observations up to horizon T where one satisfies the premise and one fails it, the failing trace passes undecided; finite monitor agreement never entails eternal premise satisfaction, and constant clearing resources coexist with collapsing habitat.",
+      "declarations": [
+        "Becoming.PremiseRecognition.no_green_light_from_agreement",
+        "Becoming.PremiseRecognition.passing_finite_monitors_never_entails_eternal_premise",
+        "Becoming.PremiseRecognition.clearing_resource_constant_while_habitat_collapses"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "en": "Zero-axiom Lean Init core over finite weighted tables, natural-number reserve range 0..B with slack sigma, and deterministic discrete-time trace monitors returning boolean refutation flags."
+    },
+    {
+      "en": "Gap survival requires true empirical discrepancy to stay within supplied L1 bounds (posL1, totL1); Class-2 early refutation assumes linear step depletion with positive headroom h >= 1; Class-3 promotion assumes an uncorrupted downstream witness bit."
+    }
+  ],
+  "does_not_show": [
+    {
+      "kind": "correspondence",
+      "en": "That any empirical deployment actually satisfies the supplied L1 discrepancy ball, linear reserve headroom, or witness-port independence (recognition, Rule 2)."
+    },
+    {
+      "kind": "non-implication",
+      "en": "That passing any finite collection of sound trace monitors certifies eternal premise satisfaction.",
+      "witness": "Becoming.PremiseRecognition.passing_finite_monitors_never_entails_eternal_premise"
+    },
+    {
+      "kind": "scope",
+      "en": "Stochastic anytime-valid supermartingale error calibration (checked separately in the Python recognition auditor)."
+    }
+  ],
+  "counterexamples": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PremiseRecognition.lean",
+      "detail": {
+        "en": "optVal_misspec_tight_witness contrasts gap survival at scale 40 against gap collapse at scale 20, zero_headroom_no_early_refutation blocks early detection at h = 0, and cone_plant_fiber_split refutes inside-cone certification."
+      }
+    }
+  ],
+  "standard_boundaries": [
+    "no-ethical-premise",
+    "no-evaluation",
+    "discrete-steps",
+    "formal-not-empirical",
+    "names-provisional",
+    "omission-not-refutation"
+  ],
+  "validation_scope": {
+    "en": "AI-written; verified inside the 0-axiom Init-only core closure with Lean 4.29.1 (becoming-checks/20261125T073030.514409Z): 74 theorems, 110 declarations, 0 nonempty axioms, 0 warnings. Cross-checked by 6/6 Lean tamper tests (test_rule2_recognition_tampers.py) and 14/14 stdlib auditor checks in RULE2-RECOGNITION-NOTE.md. Unread by humans."
+  },
+  "next_delta": {
+    "en": "Human read by Ren; extend the three-class refutability ledger to continuous-rate stochastic reserve monitors in the Mathlib periphery."
+  },
+  "correspondence": {
+    "en": "Reading (AI-written): turns Rule 2 empirical premise recognition into a formal classification of what architecture enforces, what finite logs can refute in time before collapse, and what stays structurally blind without an external witness port — while blocking false green lights."
+  },
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PremiseRecognition.lean",
+  "aliases": [
+    "Becoming.PremiseRecognition.coarsening_gap_survives_misspec",
+    "Becoming.PremiseRecognition.slack_handoff_safety_or_loss_constructive",
+    "Becoming.PremiseRecognition.passing_finite_monitors_never_entails_eternal_premise"
+  ],
+  "dependencies": [
+    {
+      "id": "lax-multi-scale-viability",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Reuses Becoming.distNat from Becoming.MultiScaleViability for L1 misspecification envelopes."
+      }
+    },
+    {
+      "id": "polynomial-dynamic-interfaces-and-coupled-laxity",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Reuses PolyComposition.distNat_add_le and distNat_sub_le in misspecification Lipschitz proofs."
+      }
+    },
+    {
+      "id": "oplax-history-comparison-and-relational-loss",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Instantiates OplaxHistory.FiberViabilitySplit and fiberSplit_refutes_macro_viability_soundness in cone_plant_fiber_split."
+      }
+    }
+  ],
+  "related": [],
+  "references": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PremiseRecognition.lean",
+      "role": "proof",
+      "sha256": "9f274f3d176ef843a547655bab73b224e7bff147e8c98b8efa947b2cbf4907a4",
+      "declarations": [
+        "Becoming.PremiseRecognition.MonitorSound",
+        "Becoming.PremiseRecognition.PremiseClass",
+        "Becoming.PremiseRecognition.PremiseMonitor",
+        "Becoming.PremiseRecognition.RefutesBeforeCollapse",
+        "Becoming.PremiseRecognition.SlackSafeHandoff",
+        "Becoming.PremiseRecognition.archEnforced_slack_handoff",
+        "Becoming.PremiseRecognition.cellOpt_misspec_lipschitz",
+        "Becoming.PremiseRecognition.clearing_resource_constant_while_habitat_collapses",
+        "Becoming.PremiseRecognition.coarsened_distNat_sum_le",
+        "Becoming.PremiseRecognition.coarsening_gap_survives_misspec",
+        "Becoming.PremiseRecognition.cone_plant_fiber_split",
+        "Becoming.PremiseRecognition.cone_plant_unrefutable_from_inside",
+        "Becoming.PremiseRecognition.cone_premise_unrefutable_from_inside",
+        "Becoming.PremiseRecognition.finitelyRefutableEarly_linear_reserve",
+        "Becoming.PremiseRecognition.handoffLoss",
+        "Becoming.PremiseRecognition.handoffLoss_natBle_eq",
+        "Becoming.PremiseRecognition.monitorVerdict",
+        "Becoming.PremiseRecognition.monitorVerdict_never_true",
+        "Becoming.PremiseRecognition.monitorVerdict_sound_refuted",
+        "Becoming.PremiseRecognition.no_green_light_from_agreement",
+        "Becoming.PremiseRecognition.optVal",
+        "Becoming.PremiseRecognition.optVal_misspec_lipschitz",
+        "Becoming.PremiseRecognition.optVal_misspec_sum_bound",
+        "Becoming.PremiseRecognition.optVal_misspec_tight_witness",
+        "Becoming.PremiseRecognition.optVal_misspec_tight_witness_cert",
+        "Becoming.PremiseRecognition.passing_finite_monitors_never_entails_eternal_premise",
+        "Becoming.PremiseRecognition.slack_handoff_b30_witnesses",
+        "Becoming.PremiseRecognition.slack_handoff_loss_of_safe",
+        "Becoming.PremiseRecognition.slack_handoff_safety_or_loss_constructive",
+        "Becoming.PremiseRecognition.slack_handoff_tight",
+        "Becoming.PremiseRecognition.witness_port_promotes_class3_to_class2",
+        "Becoming.PremiseRecognition.zero_headroom_no_early_refutation"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261125T073030.514409Z/verification.json",
+      "role": "receipt",
+      "sha256": "509c7d6b116b3cb4719c9ef18cba62cce5e1329316beaa37e6e06a79978aa22c",
+      "declarations": []
+    },
+    {
+      "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/rule2-recognition-2026-11-25/RULE2-RECOGNITION-NOTE.md",
+      "role": "review",
+      "sha256": "3e3d9b034fbce3da19e8e7db9099c43039a9980362d47969ea5794a5ecb5070a"
+    },
+    {
+      "path": "experiments/hard-unknowns/test_rule2_recognition_tampers.py",
+      "role": "integration",
+      "sha256": "042f25d1f47580068f650ee2e54c2a4a79e9bc91887b363ba00ea6fe77ef7e7e"
+    }
+  ],
+  "proof_bindings": [
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PremiseRecognition.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261125T073030.514409Z/verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.PremiseRecognition",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    }
+  ],
+  "history": [
+    {
+      "en": "25 November 2026 (Wave III Core Convergence): registered promoted core module Becoming.PremiseRecognition (74 theorems, 110 declarations, 0 axioms, core receipt becoming-checks/20261125T073030.514409Z, RULE2-RECOGNITION-NOTE.md, and 6/6 tamper suite). AI-written."
+    }
+  ]
+}

@@ -1,0 +1,208 @@
+{
+  "schema_version": 2,
+  "id": "six-seam-alignment-loop",
+  "title": {
+    "en": "Six-seam alignment loop uniting indistinguishability, detection, handoffs, and recognition"
+  },
+  "kind": "theorem",
+  "status": "recorded-checked",
+  "family": "F01",
+  "reviewed_at_utc": "2026-11-25T07:50:00+00:00",
+  "statement": {
+    "en": "One indistinguishability bus factors fiber splits, premise monitors, and finite-prefix renewal readings, while five closed-loop bridges connect causal-cone blindness, residual-triggered epoch upgrades, coarse-summary handoff slack, early-refutation plant rescue, and the metaethical firewall."
+  },
+  "laws": [
+    {
+      "en": "Whenever two elements agree under an equivalence relation while differing on a target property, any invariant certificate cannot be both sound and complete; this single bus directly yields OplaxHistory.FiberViabilitySplit, PremiseRecognition.PremiseMonitor, and LabelledRoles.Renewable prefix obstructions.",
+      "declarations": [
+        "Becoming.SeamLoop.agree_refutes_factorizing_cert",
+        "Becoming.SeamLoop.fiberSplit_via_agree_bus",
+        "Becoming.SeamLoop.premiseMonitor_via_agree_bus",
+        "Becoming.SeamLoop.renewable_reading_via_agree_bus"
+      ]
+    },
+    {
+      "en": "Composing causal-cone noninterference with finite-monitor agreement shows that every sound upstream monitor stays undecided across all finite horizons on any one-way downstream extension, witnessed on a tagged buffered plant.",
+      "declarations": [
+        "Becoming.SeamLoop.causalCone_blocks_upstream_monitor",
+        "Becoming.SeamLoop.causalCone_upstream_monitor_witness"
+      ]
+    },
+    {
+      "en": "A controller run triggering a gated epoch upgrade transports via RelSpan.mapTrace into epochClosedProcess's viability kernel; on EndogenousSiteDiscoveryWitness, residual detection upgrades at step 2 and preserves both floors eternally while silent observation fails to trigger through step 6 and breaches the new site at step 7.",
+      "declarations": [
+        "Becoming.SeamLoop.epochStep_upgrade_inv",
+        "Becoming.SeamLoop.detected_upgrade_preserves_epoch_kernel_on_run",
+        "Becoming.SeamLoop.detectCtrlOrbit_hist",
+        "Becoming.SeamLoop.detected_upgrade_execution_witness"
+      ]
+    },
+    {
+      "en": "Coarse M-code summaries of an epoch family either breach graded-slack handoff safety, lose at least B/M - sigma safe proposals, or induce a FiberViabilitySplit alongside option-value loss; on UnboundedAscendingEpochsWitness, exact fine handoff separates from M=8, sigma=1 coarsening.",
+      "declarations": [
+        "Becoming.SeamLoop.epochSummary_slack_or_fiberSplit",
+        "Becoming.SeamLoop.ascendingFamily_gate_iff_le",
+        "Becoming.SeamLoop.epochSummary_fine_vs_coarse_witness"
+      ]
+    },
+    {
+      "en": "On a single monitor-controlled closed-loop plant, early reserve-monitor refutation switches into eternal safety whereas any sound observation-only monitor stays undecided through step 3 and lets the same plant collapse, while the combined dynamical seam law preserves the MasterSpine, causal-cone, and performative metaethical firewalls.",
+      "declarations": [
+        "Becoming.SeamLoop.MonitorControlledPlant",
+        "Becoming.SeamLoop.monitorControlledOrbit_before_refute",
+        "Becoming.SeamLoop.monitorControlledOrbit_post_safe",
+        "Becoming.SeamLoop.recognition_backedge_early_saves_vs_late_collapses",
+        "Becoming.SeamLoop.recognition_backedge_witness",
+        "Becoming.SeamLoop.seamLoop_metaethical_firewall"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "en": "Zero-axiom Lean Init core composing OpenEndedComposition, HandoffOptionEntry, CausalConeDownstream, PremiseRecognition, PerformativeRecognition, and LabelledRoles over discrete steps."
+    },
+    {
+      "en": "Positive closed-loop transport requires an actual detector-branched controller passing EpochHandoffGate before floor breach; recognition back-edge rescue requires a sound monitor refuting strictly before substrate exhaustion."
+    }
+  ],
+  "does_not_show": [
+    {
+      "kind": "correspondence",
+      "en": "That any empirical deployment satisfies the causal-cone, transport, headroom, or sound-monitor premises of the six-seam loop (recognition, Rule 2)."
+    },
+    {
+      "kind": "non-implication",
+      "en": "That closing all six dynamical alignment seams entails unconditional ethical concern.",
+      "witness": "Becoming.SeamLoop.seamLoop_metaethical_firewall"
+    }
+  ],
+  "counterexamples": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoop.lean",
+      "detail": {
+        "en": "detected_upgrade_execution_witness contrasts residual-triggered eternal survival against silent-observer collapse at step 7, and recognition_backedge_witness contrasts early reserve refutation rescue against sound observation-only collapse on the same plant."
+      }
+    }
+  ],
+  "standard_boundaries": [
+    "no-ethical-premise",
+    "no-evaluation",
+    "discrete-steps",
+    "formal-not-empirical",
+    "names-provisional",
+    "omission-not-refutation"
+  ],
+  "validation_scope": {
+    "en": "AI-written; verified inside the 0-axiom Init-only core closure with Lean 4.29.1 (becoming-checks/20261125T073030.514409Z): 24 theorems, 39 declarations, 0 nonempty axioms, 0 warnings. Cross-checked by negative Lean tamper suite test_seam_loop_tampers.py. Unread by humans."
+  },
+  "next_delta": {
+    "en": "Human read by Ren; test closed-loop recognition-to-upgrade coupling against stochastic and learned controllers in the applied periphery."
+  },
+  "correspondence": {
+    "en": "Reading (AI-written): closes the core convergence loop by linking indistinguishability, causal-cone blindness, endogenous detection, epoch-handoff upgrades, coarse-summary option loss, and early-refutation closed-loop rescue in one 0-axiom module."
+  },
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoop.lean",
+  "aliases": [
+    "Becoming.SeamLoop.agree_refutes_factorizing_cert",
+    "Becoming.SeamLoop.detected_upgrade_preserves_epoch_kernel_on_run",
+    "Becoming.SeamLoop.recognition_backedge_early_saves_vs_late_collapses"
+  ],
+  "dependencies": [
+    {
+      "id": "open-ended-epoch-handoff",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Transports detector-branched runs into epochClosedProcess and instantiates UnboundedAscendingEpochsWitness and EndogenousSiteDiscoveryWitness."
+      }
+    },
+    {
+      "id": "causal-cone-downstream-impossibility",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Composes universal_causal_cone_invariance with upstream monitors and joins causal_cone_metaethical_firewall."
+      }
+    },
+    {
+      "id": "handoff-option-value-and-entry-screening",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Joins HandoffOptionEntry.optVal with epoch-summary slack and fiber splits."
+      }
+    },
+    {
+      "id": "premise-recognition-envelope-and-refutability",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Factors PremiseMonitor through agree_refutes_factorizing_cert and couples SlackSafeHandoff and no_green_light_from_agreement."
+      }
+    },
+    {
+      "id": "performative-and-goodharted-recognition",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Runs closed-loop early-refutation vs observation-only monitors on PerformativeRecognition.PlantState and joins performative_recognition_metaethical_firewall."
+      }
+    },
+    {
+      "id": "becoming-finite-horizon",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Factors LabelledRoles.Renewable.prefix_does_not_decide through agree_refutes_factorizing_cert."
+      }
+    }
+  ],
+  "related": [],
+  "references": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoop.lean",
+      "role": "proof",
+      "sha256": "d12d5ff0e80f9ad04fe967dc767566aacde2c23b0103b69960d86fbb2c75cb49",
+      "declarations": [
+        "Becoming.SeamLoop.MonitorControlledPlant",
+        "Becoming.SeamLoop.agree_refutes_factorizing_cert",
+        "Becoming.SeamLoop.ascendingFamily_gate_iff_le",
+        "Becoming.SeamLoop.causalCone_blocks_upstream_monitor",
+        "Becoming.SeamLoop.causalCone_upstream_monitor_witness",
+        "Becoming.SeamLoop.detectCtrlOrbit_hist",
+        "Becoming.SeamLoop.detected_upgrade_execution_witness",
+        "Becoming.SeamLoop.detected_upgrade_preserves_epoch_kernel_on_run",
+        "Becoming.SeamLoop.epochStep_upgrade_inv",
+        "Becoming.SeamLoop.epochSummary_fine_vs_coarse_witness",
+        "Becoming.SeamLoop.epochSummary_slack_or_fiberSplit",
+        "Becoming.SeamLoop.fiberSplit_via_agree_bus",
+        "Becoming.SeamLoop.monitorControlledOrbit_before_refute",
+        "Becoming.SeamLoop.monitorControlledOrbit_post_safe",
+        "Becoming.SeamLoop.premiseMonitor_via_agree_bus",
+        "Becoming.SeamLoop.recognition_backedge_early_saves_vs_late_collapses",
+        "Becoming.SeamLoop.recognition_backedge_witness",
+        "Becoming.SeamLoop.renewable_reading_via_agree_bus",
+        "Becoming.SeamLoop.seamLoop_metaethical_firewall"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261125T073030.514409Z/verification.json",
+      "role": "receipt",
+      "sha256": "509c7d6b116b3cb4719c9ef18cba62cce5e1329316beaa37e6e06a79978aa22c",
+      "declarations": []
+    },
+    {
+      "path": "experiments/hard-unknowns/test_seam_loop_tampers.py",
+      "role": "integration",
+      "sha256": "832808589081d441aecda0792d7f3dbb30ab81e0b292c84536802c0d86a2529e"
+    }
+  ],
+  "proof_bindings": [
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoop.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261125T073030.514409Z/verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.SeamLoop",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    }
+  ],
+  "history": [
+    {
+      "en": "25 November 2026 (Wave III Core Convergence): registered new terminal L2 core module Becoming.SeamLoop (24 theorems, 39 declarations, 0 axioms, core receipt becoming-checks/20261125T073030.514409Z, and test_seam_loop_tampers.py). AI-written."
+    }
+  ]
+}

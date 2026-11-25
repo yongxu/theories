@@ -2,23 +2,38 @@
   "schema_version": 2,
   "id": "moving-feature-cone-and-delay-headroom",
   "title": {
-    "en": "Moving-feature cone characterization, path sandwich, and delay headroom"
+    "en": "Moving-feature cone characterization, Schur reduction, and delay headroom"
   },
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-24T22:46:49+00:00",
+  "reviewed_at_utc": "2026-11-25T07:50:00+00:00",
   "statement": {
-    "en": "MovingFeatureCone characterizes 2D top-eigenvector cones via top_cone_iff, proves deterministic path-wise event inclusions fp_sandwich and intra_boundary_or_osc, and connects AlignmentReals delay headroom and hysteresis to a Schur/BBP endpoint derivation and 0.414607s LDL check."
+    "en": "MovingFeatureCone proves arbitrary-threshold 2D cone equivalences, exact algebraic Schur-Woodbury block reductions, perturbation stability, path inclusions, two-stage rotation relapse, and AlignmentReals delay headroom paired with pre-registered Schur/BBP LDL checks."
   },
   "laws": [
     {
-      "en": "Any unit top eigenpair (x, y) with a + d < 2*mu satisfies 3*x^2 <= y^2 iff (2 / sqrt 3) * |c| <= d - a (top_cone_iff) without dividing by c, x, or y, and for 1 <= B endpoint EP g B implies FP g B (ep_implies_fp).",
+      "en": "For any symmetric 2x2 matrix with positive discriminant 0 < (b - a)^2 + 4*c^2 and nonzero top eigenvector (wu != 0 or wv != 0), eig2x2_cone_tau_iff proves wv^2 >= tau*wu^2 iff 0 <= b - a and tau*(b - a)^2 >= (tau - 1)^2*c^2 for all tau >= 1, specializing to eig2x2_latch3_iff_cone and top_cone_iff without division by c, x, or y, alongside ep_implies_fp.",
       "declarations": [
         "Becoming.MovingFeatureCone.EP",
         "Becoming.MovingFeatureCone.FP",
         "Becoming.MovingFeatureCone.ep_implies_fp",
+        "Becoming.MovingFeatureCone.eig2x2Top",
+        "Becoming.MovingFeatureCone.IsEig2x2",
+        "Becoming.MovingFeatureCone.eig2x2Top_char_eq",
+        "Becoming.MovingFeatureCone.eig2x2Top_ge_diag",
+        "Becoming.MovingFeatureCone.eig2x2_cone_tau_iff",
+        "Becoming.MovingFeatureCone.eig2x2_latch3_iff_cone",
         "Becoming.MovingFeatureCone.top_cone_iff"
+      ]
+    },
+    {
+      "en": "Given supplied left inverses R (or Rperp and W), schur_block_reduction and schur_woodbury_qr_reduction prove exact algebraic eigenpair reductions onto Fin 2, schur_effective_latch3_iff_cone transfers the latch-3 cone equivalence under symmetry, nonzero top block x, and positive discriminant, and schur_perturbation_cone_stability bounds cone entry under entrywise errors.",
+      "declarations": [
+        "Becoming.MovingFeatureCone.schur_block_reduction",
+        "Becoming.MovingFeatureCone.schur_woodbury_qr_reduction",
+        "Becoming.MovingFeatureCone.schur_effective_latch3_iff_cone",
+        "Becoming.MovingFeatureCone.schur_perturbation_cone_stability"
       ]
     },
     {
@@ -31,34 +46,35 @@
       ]
     },
     {
-      "en": "For supplied lag L + tau (not identified as a first hit), feature_delay_headroom gives sufficient initial stock via inertia_lag_headroom_penalty, feature_delay_extra_headroom equates the diff to tau * (H_1 - Y), and feature_delay_linear_fa_collapse yields warnStock < x_crit at M_delay := tau under linear_fa_leakage_hysteresis margin premises and strict hshort.",
+      "en": "For supplied lag L + tau, feature_delay_headroom and feature_delay_extra_headroom join inertia_lag_headroom_penalty, feature_delay_linear_fa_collapse yields warnStock < x_crit under linear_fa_leakage_hysteresis premises and strict hshort, and two_stage_rotation_relapse flips score sign strictly negative when a feature rotates into v^2 >= 3*u^2.",
       "declarations": [
         "Becoming.MovingFeatureCone.feature_delay_headroom",
         "Becoming.MovingFeatureCone.feature_delay_extra_headroom",
-        "Becoming.MovingFeatureCone.feature_delay_linear_fa_collapse"
+        "Becoming.MovingFeatureCone.feature_delay_linear_fa_collapse",
+        "Becoming.MovingFeatureCone.two_stage_rotation_relapse"
       ]
     }
   ],
   "hypotheses": [
     {
-      "en": "Lean v4.30.0-rc2 Mathlib periphery module MovingFeatureCone importing AlignmentReals under [Classical.choice, Quot.sound, propext] with an environment-wide audit across all 12 module constants."
+      "en": "Lean v4.30.0-rc2 Mathlib periphery module MovingFeatureCone importing AlignmentReals under [Classical.choice, Quot.sound, propext] with an environment-wide audit across all 27 module constants."
     },
     {
-      "en": "feature_delay_linear_fa_collapse retains all fixed-feature phi_safe, phi_warn, score-margin, bounded-update, and strict stock-shortfall (hshort) premises of AlignmentReals.linear_fa_leakage_hysteresis; the moving-feature Schur/BBP experiment tests single-endpoint covariance angles at b = 0 rather than supplying those fixed-feature premises."
+      "en": "eig2x2_cone_tau_iff and schur_effective_latch3_iff_cone require a nonzero top eigenvector and strict positive discriminant; schur_block_reduction and schur_woodbury_qr_reduction take supplied matrix left inverses R or (Rperp, W) algebraically; feature_delay_linear_fa_collapse retains all fixed-feature and strict hshort premises of linear_fa_leakage_hysteresis."
     }
   ],
   "does_not_show": [
     {
       "kind": "scope",
-      "en": "Fixed-d bounds (fp_sandwich, intra_boundary_or_osc) give deterministic event inclusions only, not a probabilistic maximal inequality or high-d rolling limit outside Schur/BBP endpoints."
+      "en": "schur_woodbury_qr_reduction proves exact algebraic eigenpair reduction for arbitrary finite matrices; O(d) per-trial-eigenvalue runtime belongs to the tridiagonal LDL evaluator in b3_de_ldl_check.py rather than Lean."
     },
     {
       "kind": "scope",
-      "en": "At 32 trials/cell, mean mass falls across gamma while Wilson 95% CIs cover cone-hit rates (widths 0.2885-0.3268; n=64, gamma=1 [0.3645, 0.6913] misses 0.3598), unable to resolve 0.0038 (1/16 vs 1/4)."
+      "en": "Fixed-d path bounds (fp_sandwich, intra_boundary_or_osc) give deterministic event inclusions only, not a probabilistic maximal inequality or high-d rolling limit outside Schur/BBP endpoints."
     },
     {
       "kind": "correspondence",
-      "en": "Applying feature_delay_headroom requires identifying stock recursion, supplied delay, and initial-stock threshold; feature_delay_linear_fa_collapse further requires strict shortfall hshort (Rule 2)."
+      "en": "Applying feature_delay_headroom, feature_delay_linear_fa_collapse, or two_stage_rotation_relapse requires identifying empirical stock recursions, supplied delays, strict shortfall hshort, and rotated feature geometry (Rule 2)."
     }
   ],
   "counterexamples": [],
@@ -71,13 +87,13 @@
     "omission-not-refutation"
   ],
   "validation_scope": {
-    "en": "AI-written (Wave 4 B3, 25 Nov 2026); MovingFeatureCone (124 lines, 7 thms/11 decls, 12 env consts) passed -O Lean 4.30.0-rc2 check (receipt 20261124T224118.483231Z; prior 20261124T211155.851672Z kept) under standard axioms. run_ldl_check.py took 0.414607s CPU (sampled <=12s cutoff checked per-endpoint/finish; 320 endpoints, 0 fails, max res 2.82e-11, brk 1.17e-13; n=32 Jacobi dims [2,2,8,8,32,32,72,72,128,128], diff ~8.88e-15). Unread by humans."
+    "en": "AI-written (Wave 4 B3 + Wave II harvest, 25 Nov 2026); MovingFeatureCone (468 lines, 16 thms/22 decls, 27 env consts) passed -O Lean 4.30.0-rc2 check (receipt 20261125T073734.445535Z; prior 20261124T224118.483231Z kept) under standard axioms. Pre-registered b3_de_ldl_check.py passed in 11.191s CPU (0/80 Jacobi mismatches, max err 7.954e-11; gamma=1/4 RMSE 0.0087 vs G2D 0.0171 / G1D 0.1083). Unread."
   },
   "next_delta": {
     "en": "Human read by Ren; develop high-dimensional rolling first-passage or critical-edge scaling analysis if required."
   },
   "correspondence": {
-    "en": "Connects 2x2 top-eigenvector cone geometry and supercritical Schur/BBP endpoint mass degradation to AlignmentReals headroom and linear FA leakage delay bounds."
+    "en": "Connects 2x2 top-eigenvector cone geometry, algebraic Schur-Woodbury reduction, rotation relapse, and supercritical Schur/BBP endpoint calibration to AlignmentReals delay headroom and linear FA leakage bounds."
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/moving-feature-cone/MovingFeatureCone.lean",
   "aliases": [
@@ -106,24 +122,35 @@
         "Becoming.MovingFeatureCone.Early",
         "Becoming.MovingFeatureCone.Intra",
         "Becoming.MovingFeatureCone.ep_implies_fp",
+        "Becoming.MovingFeatureCone.eig2x2Top",
+        "Becoming.MovingFeatureCone.IsEig2x2",
+        "Becoming.MovingFeatureCone.eig2x2Top_char_eq",
+        "Becoming.MovingFeatureCone.eig2x2Top_ge_diag",
+        "Becoming.MovingFeatureCone.eig2x2_cone_tau_iff",
+        "Becoming.MovingFeatureCone.eig2x2_latch3_iff_cone",
         "Becoming.MovingFeatureCone.top_cone_iff",
+        "Becoming.MovingFeatureCone.schur_block_reduction",
+        "Becoming.MovingFeatureCone.schur_woodbury_qr_reduction",
+        "Becoming.MovingFeatureCone.schur_effective_latch3_iff_cone",
+        "Becoming.MovingFeatureCone.schur_perturbation_cone_stability",
         "Becoming.MovingFeatureCone.fp_sandwich",
         "Becoming.MovingFeatureCone.intra_boundary_or_osc",
         "Becoming.MovingFeatureCone.feature_delay_headroom",
         "Becoming.MovingFeatureCone.feature_delay_extra_headroom",
-        "Becoming.MovingFeatureCone.feature_delay_linear_fa_collapse"
+        "Becoming.MovingFeatureCone.feature_delay_linear_fa_collapse",
+        "Becoming.MovingFeatureCone.two_stage_rotation_relapse"
       ],
-      "sha256": "e30f0e55e85218fd786a0462a45b37478cbb7563ea42cb04b9300ba50043f923"
+      "sha256": "ef012f1989aea780ab5a1cc9a29dd641ec8f2519ac7692158774925b07025ae5"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/moving-feature-cone/check_moving_feature_cone.py",
       "role": "integration",
-      "sha256": "12c979d55e937e7aa3d5fbec92de66d266bb1a6acbd42fe4627204b762579bbc"
+      "sha256": "6d730e6d052c28e4eebc97cebd95f41b0c1e5cd9c658a1808b6cf2840a142830"
     },
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/moving-feature-cone/moving-feature-cone-checks/20261124T224118.483231Z/verification.json",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/moving-feature-cone/moving-feature-cone-checks/20261125T073734.445535Z/verification.json",
       "role": "receipt",
-      "sha256": "c70f7014113c654e0e2fcc8be0cb8fddcaada1ba2b689f4aa63bfe35aa43b9b7",
+      "sha256": "b2d9bd3f71b3f4563725b3094b6c29b4037daa0ca73fa486025d5c4dcd76b2b5",
       "declarations": []
     },
     {
@@ -145,12 +172,32 @@
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/dual-track-waves-2026-11-24/b3-schur-ldl/results.json",
       "role": "provenance",
       "sha256": "a27e7996cba278f2d2482f48a5633a2758518c6f5487fc50786ca9dcf30d9a8c"
+    },
+    {
+      "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/dual-track-waves-2026-11-24/wave4-b3-b4/SCHUR-BBP-DERIVATION.md",
+      "role": "review",
+      "sha256": "cd8badc6a3b51f6a41c3b1f86cdc61466749af47d52b5165d7ebf174a4da879a"
+    },
+    {
+      "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/dual-track-waves-2026-11-24/wave4-b3-b4/RESULTS.md",
+      "role": "review",
+      "sha256": "47f4d29387ad4f4d793f0b2e663b2052e13ea05f65e7a2d8442e782c8d95ca8a"
+    },
+    {
+      "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/dual-track-waves-2026-11-24/wave4-b3-b4/b3_de_ldl_check.py",
+      "role": "provenance",
+      "sha256": "7c9b4a5b36527fcecee2fcf653da2d26d079b3fd649f02080a12210b9dcb30d2"
+    },
+    {
+      "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/dual-track-waves-2026-11-24/wave4-b3-b4/results.json",
+      "role": "provenance",
+      "sha256": "2f3bebf11bcfa15ef56e4b2a84631629b5976c407e48421ec98e2564e13f6ee0"
     }
   ],
   "proof_bindings": [
     {
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/moving-feature-cone/MovingFeatureCone.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/moving-feature-cone/moving-feature-cone-checks/20261124T224118.483231Z/verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/moving-feature-cone/moving-feature-cone-checks/20261125T073734.445535Z/verification.json",
       "sha256_pointer": "/source_sha256/MovingFeatureCone",
       "success_pointer": "/status",
       "success_value": "passed"
@@ -159,6 +206,9 @@
   "history": [
     {
       "en": "25 November 2026 (Wave 4 Track B3): added MovingFeatureCone (Mathlib v4.30.0-rc2, historical receipt 20261124T211155.851672Z, hardened env-audit receipt 20261124T224118.483231Z, 7 theorems / 11 decls / 12 env constants joining AlignmentReals) paired with Schur/BBP DERIVATION.md and 0.414607s Dumitriu-Edelman LDL check. AI-written."
+    },
+    {
+      "en": "25 November 2026 (Wave III Core Convergence): added eig2x2_cone_tau_iff, eig2x2_latch3_iff_cone, schur_block_reduction, schur_woodbury_qr_reduction, schur_effective_latch3_iff_cone, schur_perturbation_cone_stability, and two_stage_rotation_relapse (exact algebraic eigenpair vs Python O(d) boundary), bound pre-registered wave4-b3-b4 RESULTS.md (11.191s CPU, 0/80 mismatches), and rebound to receipt 20261125T073734.445535Z (16 theorems / 22 decls / 27 env constants). AI-written."
     }
   ]
 }

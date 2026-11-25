@@ -1,0 +1,251 @@
+{
+  "schema_version": 2,
+  "id": "causal-cone-downstream-impossibility",
+  "title": {
+    "en": "Causal-cone downstream impossibility, latency dichotomy, and return channels"
+  },
+  "kind": "theorem",
+  "status": "recorded-checked",
+  "family": "F04",
+  "reviewed_at_utc": "2026-11-25T07:50:00+00:00",
+  "statement": {
+    "en": "Any one-way downstream extension outside an upstream causal cone makes no difference to upstream orbits or observations, reducing joint viability to open-loop survival, fixing a sharp 2h versus h delayed-observation dichotomy, and separating three return channels from unconditional care."
+  },
+  "laws": [
+    {
+      "en": "Generalized adaptive mechanisms embed unguided loops with pointwise round-trip laws, keep upstream trajectories and observations invariant under arbitrary one-way downstream extensions and prefix-matched disturbances, and reduce joint closed-loop viability across extensions to open-loop action sequences.",
+      "declarations": [
+        "Becoming.CausalConeDownstream.AdaptiveMech",
+        "Becoming.CausalConeDownstream.UpstreamLaw",
+        "Becoming.CausalConeDownstream.ConeExtension",
+        "Becoming.CausalConeDownstream.embedUnguided_roundTrip",
+        "Becoming.CausalConeDownstream.extractUnguided_roundTrip",
+        "Becoming.CausalConeDownstream.strainWorld_upOrbit_eq_closedOrbit",
+        "Becoming.CausalConeDownstream.coneOrbit_proj_eq_upOrbit",
+        "Becoming.CausalConeDownstream.strainWorld_coneOrbit_eq_closedOrbit",
+        "Becoming.CausalConeDownstream.universal_causal_cone_invariance",
+        "Becoming.CausalConeDownstream.cone_joint_viable_iff_openLoop"
+      ]
+    },
+    {
+      "en": "On a buffered downstream plant with headroom h, blind control fails universally past 2*h + 1 steps, delayed observation with K blind post-initial steps admits joint eternal survival iff K + 1 <= 2*h (hedging doubles constant-probe headroom h), and the same invariance and flip impossibility hold over OpenComposition.",
+      "declarations": [
+        "Becoming.CausalConeDownstream.buffered_flip_feasible_single",
+        "Becoming.CausalConeDownstream.buffered_flip_universal_impossibility",
+        "Becoming.CausalConeDownstream.delayed_latency_impossible_of_gt_two_h",
+        "Becoming.CausalConeDownstream.delayed_latency_viable_of_le_two_h",
+        "Becoming.CausalConeDownstream.buffered_latency_iff_le_two_h",
+        "Becoming.CausalConeDownstream.constant_probe_impossible_of_gt_h",
+        "Becoming.CausalConeDownstream.openComponent_upStep_eq_closedStep",
+        "Becoming.CausalConeDownstream.openSubstrate_coneOrbit_proj_eq_closedOrbit",
+        "Becoming.CausalConeDownstream.openComponent_causal_cone_invariance",
+        "Becoming.CausalConeDownstream.openComponent_buffered_flip_impossibility"
+      ]
+    },
+    {
+      "en": "Projecting out a one-way downstream carrier forms an exact causal abstraction with lifts while witnessing an eternal viability-kernel fiber split that refutes macro joint viability soundness; coupled to an uncoordinated commons, downstream loss accompanies short-horizon extraction leads reversed from step 5 onward.",
+      "declarations": [
+        "Becoming.CausalConeDownstream.cone_exactCausalAbs",
+        "Becoming.CausalConeDownstream.cone_exactCausalAbs_lifts",
+        "Becoming.CausalConeDownstream.cone_eternal_fiberViabilitySplit",
+        "Becoming.CausalConeDownstream.cone_refutes_macro_joint_viability",
+        "Becoming.CausalConeDownstream.cone_fiberSplit_concrete_witness",
+        "Becoming.CausalConeDownstream.commons_downstream_coupling",
+        "Becoming.CausalConeDownstream.uncoordCommonsWitness_downstream_collapses",
+        "Becoming.CausalConeDownstream.horizon_yield_reversal"
+      ]
+    },
+    {
+      "en": "Three structural return operations separate survival from indifference: role-uncertain games force joint survival until role revelation restores exploitation; mediated third-party gates force downstream survival via observation-only learning until captured; external witness ports enable care yet admit indifferent policies, preserving the metaethical firewall.",
+      "declarations": [
+        "Becoming.CausalConeDownstream.role_uncertain_iff_both",
+        "Becoming.CausalConeDownstream.role_uniform_policy_exists",
+        "Becoming.CausalConeDownstream.role_exploit_fails_other",
+        "Becoming.CausalConeDownstream.role_revealed_exploits_with_higher_yield",
+        "Becoming.CausalConeDownstream.mediated_gate_upstream_forces_downstream",
+        "Becoming.CausalConeDownstream.mediated_gate_obs_learner_saves_both",
+        "Becoming.CausalConeDownstream.mediated_gate_captured_reduces_to_cone",
+        "Becoming.CausalConeDownstream.mediated_gate_joins_reciprocal_stability",
+        "Becoming.CausalConeDownstream.witness_streams_identical",
+        "Becoming.CausalConeDownstream.witness_port_care_saves_both",
+        "Becoming.CausalConeDownstream.witness_indiff_collapses_both",
+        "Becoming.CausalConeDownstream.witness_port_indiff_separation",
+        "Becoming.CausalConeDownstream.witness_port_silenced_reduces_to_cone",
+        "Becoming.CausalConeDownstream.causal_cone_metaethical_firewall"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "en": "Zero-axiom Lean Init core over discrete natural-number steps. Upstream transitions and observations depend only on upstream state, action, and disturbance (UpstreamLaw), with downstream state evolving unilaterally (ConeExtension)."
+    },
+    {
+      "en": "Buffered latency bounds assume fixed integer headroom h and deterministic binary world orientation theta; return-channel theorems assume explicit role uncertainty, an uncaptured third-party decrement gate with u0 = 2, or an uncorrupted witness port."
+    }
+  ],
+  "does_not_show": [
+    {
+      "kind": "correspondence",
+      "en": "That any empirical sociotechnical or biological system obeys strict one-way causal separation, fixed headroom h, or uncaptured mediated gating (recognition, Rule 2)."
+    },
+    {
+      "kind": "non-implication",
+      "en": "That adding an external witness port or dynamical return channel forces unconditional concern for one-way downstream dependents.",
+      "witness": "Becoming.CausalConeDownstream.causal_cone_metaethical_firewall"
+    },
+    {
+      "kind": "scope",
+      "en": "Continuous-time or stochastic partial-feedback downstream channels where noisy signals leak before threshold K."
+    }
+  ],
+  "counterexamples": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CausalConeDownstream.lean",
+      "detail": {
+        "en": "cone_fiberSplit_concrete_witness exhibits an eternal viability-kernel fiber split under exact causal projection, and witness_port_indiff_separation exhibits caring and collapsing policies on identical witness streams."
+      }
+    }
+  ],
+  "standard_boundaries": [
+    "no-ethical-premise",
+    "no-evaluation",
+    "discrete-steps",
+    "formal-not-empirical",
+    "names-provisional",
+    "omission-not-refutation"
+  ],
+  "validation_scope": {
+    "en": "AI-written; verified inside the 0-axiom Init-only core closure with Lean 4.29.1 (becoming-checks/20261125T073030.514409Z): 60 theorems, 113 declarations, 0 nonempty axioms, 0 warnings. Cross-checked by 6/6 negative Lean tamper and exhaustive Moore-DFS tests in test_cone_handoff_tampers.py. Unread by humans."
+  },
+  "next_delta": {
+    "en": "Human read by Ren; test noisy or probabilistic weak-leakage downstream channels in the Mathlib periphery."
+  },
+  "correspondence": {
+    "en": "Reading (AI-written): formalizes why pure self-returning dynamics leave strictly one-way downstream dependents invisible to any internal adaptive loop, while quantifying exact observation-latency headroom and the structural fragility of role-uncertain, mediated-gate, and witness-port return channels."
+  },
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CausalConeDownstream.lean",
+  "aliases": [
+    "Becoming.CausalConeDownstream.universal_causal_cone_invariance",
+    "Becoming.CausalConeDownstream.buffered_latency_iff_le_two_h",
+    "Becoming.CausalConeDownstream.causal_cone_metaethical_firewall"
+  ],
+  "dependencies": [
+    {
+      "id": "endogenous-detection-before-capture-lock",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Embeds EndogenousEmergence.UnguidedLoop and closedOrbit with pointwise round-trip laws."
+      }
+    },
+    {
+      "id": "open-interface-composition-and-replacement",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Adapts causal-cone invariance and buffered flip impossibility directly onto OpenComposition.OpenComponent and closedStep."
+      }
+    },
+    {
+      "id": "interventional-causal-abstraction-and-goodhart",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Packages upstream projection as CausalAbstraction.ExactCausalAbs with .Lifts."
+      }
+    },
+    {
+      "id": "oplax-history-comparison-and-relational-loss",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Constructs OplaxHistory.FiberViabilitySplit and invokes fiberSplit_refutes_macro_viability_soundness."
+      }
+    },
+    {
+      "id": "dynamical-scope-and-reciprocal-stability",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Couples UncoordinatedCommons to downstream collapse, joins mediated gates to reciprocal_coupling_stabilizes_scope, and reuses scopeLaw_cannot_entail_unrestricted."
+      }
+    }
+  ],
+  "related": [],
+  "references": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CausalConeDownstream.lean",
+      "role": "proof",
+      "sha256": "426994b1d6125faf91eabc96625f6da703d603a43fe24b351540a78923cc36b4",
+      "declarations": [
+        "Becoming.CausalConeDownstream.AdaptiveMech",
+        "Becoming.CausalConeDownstream.ConeExtension",
+        "Becoming.CausalConeDownstream.UpstreamLaw",
+        "Becoming.CausalConeDownstream.buffered_flip_feasible_single",
+        "Becoming.CausalConeDownstream.buffered_flip_universal_impossibility",
+        "Becoming.CausalConeDownstream.buffered_latency_iff_le_two_h",
+        "Becoming.CausalConeDownstream.causal_cone_metaethical_firewall",
+        "Becoming.CausalConeDownstream.commons_downstream_coupling",
+        "Becoming.CausalConeDownstream.coneOrbit_proj_eq_upOrbit",
+        "Becoming.CausalConeDownstream.cone_eternal_fiberViabilitySplit",
+        "Becoming.CausalConeDownstream.cone_exactCausalAbs",
+        "Becoming.CausalConeDownstream.cone_exactCausalAbs_lifts",
+        "Becoming.CausalConeDownstream.cone_fiberSplit_concrete_witness",
+        "Becoming.CausalConeDownstream.cone_joint_viable_iff_openLoop",
+        "Becoming.CausalConeDownstream.cone_refutes_macro_joint_viability",
+        "Becoming.CausalConeDownstream.constant_probe_impossible_of_gt_h",
+        "Becoming.CausalConeDownstream.delayed_latency_impossible_of_gt_two_h",
+        "Becoming.CausalConeDownstream.delayed_latency_viable_of_le_two_h",
+        "Becoming.CausalConeDownstream.embedUnguided_roundTrip",
+        "Becoming.CausalConeDownstream.extractUnguided_roundTrip",
+        "Becoming.CausalConeDownstream.horizon_yield_reversal",
+        "Becoming.CausalConeDownstream.mediated_gate_captured_reduces_to_cone",
+        "Becoming.CausalConeDownstream.mediated_gate_joins_reciprocal_stability",
+        "Becoming.CausalConeDownstream.mediated_gate_obs_learner_saves_both",
+        "Becoming.CausalConeDownstream.mediated_gate_upstream_forces_downstream",
+        "Becoming.CausalConeDownstream.openComponent_buffered_flip_impossibility",
+        "Becoming.CausalConeDownstream.openComponent_causal_cone_invariance",
+        "Becoming.CausalConeDownstream.openComponent_upStep_eq_closedStep",
+        "Becoming.CausalConeDownstream.openSubstrate_coneOrbit_proj_eq_closedOrbit",
+        "Becoming.CausalConeDownstream.role_exploit_fails_other",
+        "Becoming.CausalConeDownstream.role_revealed_exploits_with_higher_yield",
+        "Becoming.CausalConeDownstream.role_uncertain_iff_both",
+        "Becoming.CausalConeDownstream.role_uniform_policy_exists",
+        "Becoming.CausalConeDownstream.strainWorld_coneOrbit_eq_closedOrbit",
+        "Becoming.CausalConeDownstream.strainWorld_upOrbit_eq_closedOrbit",
+        "Becoming.CausalConeDownstream.uncoordCommonsWitness_downstream_collapses",
+        "Becoming.CausalConeDownstream.universal_causal_cone_invariance",
+        "Becoming.CausalConeDownstream.witness_indiff_collapses_both",
+        "Becoming.CausalConeDownstream.witness_port_care_saves_both",
+        "Becoming.CausalConeDownstream.witness_port_indiff_separation",
+        "Becoming.CausalConeDownstream.witness_port_silenced_reduces_to_cone",
+        "Becoming.CausalConeDownstream.witness_streams_identical"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261125T073030.514409Z/verification.json",
+      "role": "receipt",
+      "sha256": "509c7d6b116b3cb4719c9ef18cba62cce5e1329316beaa37e6e06a79978aa22c",
+      "declarations": []
+    },
+    {
+      "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/hard-unknowns-2026-11-24/CONE-HANDOFF-NOTE.md",
+      "role": "review",
+      "sha256": "89a1f1f25c43b3927f5f5857dc44b18d775220fb38873f9d8f3faa66eef6cd93"
+    },
+    {
+      "path": "experiments/hard-unknowns/test_cone_handoff_tampers.py",
+      "role": "integration",
+      "sha256": "9a338a436d9ab6637901d921ed433ce74c31c294e743c3869772d22b840c7f0e"
+    }
+  ],
+  "proof_bindings": [
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CausalConeDownstream.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261125T073030.514409Z/verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.CausalConeDownstream",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    }
+  ],
+  "history": [
+    {
+      "en": "25 November 2026 (Wave III Core Convergence): registered promoted core module Becoming.CausalConeDownstream (60 theorems, 113 declarations, 0 axioms, core receipt becoming-checks/20261125T073030.514409Z, CONE-HANDOFF-NOTE.md, and 6/6 tamper suite). AI-written."
+    }
+  ]
+}
