@@ -1892,6 +1892,102 @@ class FoundationFreezeVerifierTest(unittest.TestCase):
             self.assertFalse(rep_bad["ok"], rep_bad)
             self.assertEqual(rep_bad["flagship_scan"]["hollow_firewall_hits_total"], 1)
 
+    def test_r15_multiline_guillemet_with_quote_does_not_hide_axiom(self) -> None:
+        with tempfile.TemporaryDirectory(prefix="freeze-r15-mlgquote-") as tmp:
+            root = Path(tmp)
+            spec = _build_synthetic_repo(root, post_surgery_clean=True)
+            seam_path = root / spec["flagship_lean_files"][1]
+            seam_orig = seam_path.read_text(encoding="utf-8")
+            seam_bad = seam_orig.replace(
+                "\nend Becoming.SeamLoop",
+                '\nprivate def «odd "\n name» : Nat := 0\nset_option autoImplicit false in private axiom hidden! : False\ntheorem published : False := hidden!\nend Becoming.SeamLoop',
+            )
+            _write_text(seam_path, seam_bad)
+            verif_path = root / spec["paths"]["core_verification"]
+            verif = json.loads(verif_path.read_text(encoding="utf-8"))
+            verif["source_sha256"]["Becoming.SeamLoop"] = _sha256(seam_bad)
+            for me in verif["modules"]:
+                if me["module"] == "Becoming.SeamLoop":
+                    me["declarations"].append({"kind": "theorem", "name": "Becoming.SeamLoop.published"})
+                    me["axiom_dependencies"]["Becoming.SeamLoop.published"] = []
+                    me["theorems"] += 1
+            _write_json(verif_path, verif)
+            rep = cff.evaluate_freeze(root, strict_post_surgery=False)
+            self.assertFalse(rep["base_invariants_ok"])
+            self.assertGreaterEqual(rep["tier_a_core"]["nonempty_authored_axioms_count"], 1)
+
+    def test_r15_type_annotated_and_show_from_law_arg_caught(self) -> None:
+        with tempfile.TemporaryDirectory(prefix="freeze-r15-showty-") as tmp:
+            root = Path(tmp)
+            spec = _build_synthetic_repo(root, post_surgery_clean=True)
+            ms_path = root / spec["flagship_lean_files"][0]
+            ms_orig = ms_path.read_text(encoding="utf-8")
+            verif_path = root / spec["paths"]["core_verification"]
+            for name, expr in (
+                ("fwAnnLaw", "K6EthicsFirewallProp () () (D := Unit) ((fun _ => True) : Unit → Prop)"),
+                ("fwShowLaw", "K6EthicsFirewallProp () () (D := Unit) (show Unit → Prop from fun _ => True)"),
+                ("fwPipeShowLaw", "K6EthicsFirewallProp () () (D := Unit) <| show Unit → Prop from fun _ => True"),
+            ):
+                ms_bad = ms_orig.replace("\nend Becoming.MasterSpine", f"\ndef {name} : Prop := {expr}\nend Becoming.MasterSpine")
+                _write_text(ms_path, ms_bad)
+                verif = json.loads(verif_path.read_text(encoding="utf-8"))
+                verif["source_sha256"]["Becoming.MasterSpine"] = _sha256(ms_bad)
+                for me in verif["modules"]:
+                    if me["module"] == "Becoming.MasterSpine":
+                        me["declarations"] = [d for d in me["declarations"] if not d["name"].startswith("Becoming.MasterSpine.fw")]
+                        me["declarations"].append({"kind": "def", "name": f"Becoming.MasterSpine.{name}"})
+                        me["axiom_dependencies"][f"Becoming.MasterSpine.{name}"] = []
+                _write_json(verif_path, verif)
+                rep = cff.evaluate_freeze(root, strict_post_surgery=True)
+                self.assertFalse(rep["ok"], name)
+                self.assertEqual(rep["flagship_scan"]["hollow_firewall_hits_total"], 1, name)
+
+    def test_r15_paren_inside_guillemet_arg_does_not_break_scan(self) -> None:
+        with tempfile.TemporaryDirectory(prefix="freeze-r15-gparen-") as tmp:
+            root = Path(tmp)
+            spec = _build_synthetic_repo(root, post_surgery_clean=True)
+            ms_path = root / spec["flagship_lean_files"][0]
+            ms_orig = ms_path.read_text(encoding="utf-8")
+            ms_bad = ms_orig.replace(
+                "\nend Becoming.MasterSpine",
+                "\nprivate def «value)» : Nat := 0\ndef fwGParen : Prop := K6EthicsFirewallProp («value)») () (D := Unit) (fun _ => True)\nend Becoming.MasterSpine",
+            )
+            _write_text(ms_path, ms_bad)
+            verif_path = root / spec["paths"]["core_verification"]
+            verif = json.loads(verif_path.read_text(encoding="utf-8"))
+            verif["source_sha256"]["Becoming.MasterSpine"] = _sha256(ms_bad)
+            for me in verif["modules"]:
+                if me["module"] == "Becoming.MasterSpine":
+                    me["declarations"].append({"kind": "def", "name": "Becoming.MasterSpine.fwGParen"})
+                    me["axiom_dependencies"]["Becoming.MasterSpine.fwGParen"] = []
+            _write_json(verif_path, verif)
+            rep = cff.evaluate_freeze(root, strict_post_surgery=True)
+            self.assertFalse(rep["ok"], rep)
+            self.assertEqual(rep["flagship_scan"]["hollow_firewall_hits_total"], 1)
+
+    def test_r15_unicode_script_caller_not_false_positive(self) -> None:
+        with tempfile.TemporaryDirectory(prefix="freeze-r15-wp-") as tmp:
+            root = Path(tmp)
+            spec = _build_synthetic_repo(root, post_surgery_clean=True)
+            ms_path = root / spec["flagship_lean_files"][0]
+            ms_orig = ms_path.read_text(encoding="utf-8")
+            ms_ok = ms_orig.replace(
+                "\nend Becoming.MasterSpine",
+                "\ndef fwWeierstrassCtrl : Prop := ℘ (K6EthicsFirewallProp () () (D := Unit)) (fun _ => True)\nend Becoming.MasterSpine",
+            )
+            _write_text(ms_path, ms_ok)
+            verif_path = root / spec["paths"]["core_verification"]
+            verif = json.loads(verif_path.read_text(encoding="utf-8"))
+            verif["source_sha256"]["Becoming.MasterSpine"] = _sha256(ms_ok)
+            for me in verif["modules"]:
+                if me["module"] == "Becoming.MasterSpine":
+                    me["declarations"].append({"kind": "def", "name": "Becoming.MasterSpine.fwWeierstrassCtrl"})
+                    me["axiom_dependencies"]["Becoming.MasterSpine.fwWeierstrassCtrl"] = []
+            _write_json(verif_path, verif)
+            rep = cff.evaluate_freeze(root, strict_post_surgery=True)
+            self.assertTrue(rep["ok"], rep)
+            self.assertEqual(rep["flagship_scan"]["hollow_firewall_hits_total"], 0)
+
 
 if __name__ == "__main__":
     unittest.main()

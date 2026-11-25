@@ -40,6 +40,7 @@ from pathlib import Path
 import re
 import sys
 from typing import Any
+import unicodedata
 
 sys.dont_write_bytecode = True
 
@@ -52,16 +53,16 @@ CANONICAL_BUCKETS = (
 )
 
 _STRIP_NEXT = {
-    "code": re.compile(r'«[^»\n]*»|--|/-|(?<![\w.\'«»])r#*"|"'),
+    "code": re.compile(r'«[^»]*»|--|/-|(?<![\w.\'«»])r#*"|"'),
     "string": re.compile(r"\""),
     "comment": re.compile(r"/-|-/"),
 }
 
 _DECL_NAME_RE = re.compile(
-    r"\b(?:theorem|lemma|def|structure|inductive)\s+((?:«[^»\n]+»|[\w\'.])+)"
+    r"\b(?:theorem|lemma|def|structure|inductive)\s+((?:«[^»]+»|[\w\'.])+)"
 )
 _DECL_MODS = r"(?:@\[[^\]]+\]\s+|(?:protected|local|scoped|noncomputable|partial|unsafe)\s+)*"
-_LEAN_TOKEN = r"(?:«[^»\n]+»|[\w\'.!?])+"
+_LEAN_TOKEN = r"(?:«[^»]+»|[\w\'.!?])+"
 _SCOPE_KW_LOOKAHEAD = (
     r"(?!(?:namespace|section|end|theorem|lemma|def|abbrev|structure|inductive|class|"
     r"instance|axiom|opaque|open|variable|universe|import|private|protected|local|scoped|"
@@ -87,11 +88,14 @@ _NEXT_DECL_BOUNDARY_RE = re.compile(
     r"\n[ \t]*(?:@\[[^\]]+\]\s+|(?:protected|private|local|scoped|noncomputable|partial|unsafe)\s+)*"
     r"(?:theorem|lemma|def|abbrev|structure|inductive|class|instance|axiom|opaque|namespace|section|end)\b"
 )
-_LEAN_IDENT_RE = re.compile(r"(?:«[^»\n]+»|[\w\'!?]+)(?:\.(?:«[^»\n]+»|[\w\'!?]+))*")
-_BINDER_IDENT_RE = re.compile(r"(?:«[^»\n]+»|[\w\'!?]+)")
+_LEAN_IDENT_RE = re.compile(r"(?:«[^»]+»|[\w\'!?]+)(?:\.(?:«[^»]+»|[\w\'!?]+))*")
+_BINDER_IDENT_RE = re.compile(r"(?:«[^»]+»|[\w\'!?]+)")
 _FUN_KW_RE = re.compile(r"(?<![\w.\'«»])(?:fun|λ)(?=\s|\()")
+_SHOW_KW_RE = re.compile(r"(?<![\w.\'!?«»])show(?![\w.\'!?«»])")
+_FROM_KW_RE = re.compile(r"(?<![\w.\'!?«»])from(?![\w.\'!?«»])")
+_BY_EXACT_RE = re.compile(r"(?<![\w.\'!?«»])by\s+(?:exact|refine)\s+")
 _ANY_AXIOM_DECL_RE = re.compile(
-    r"«[^»\n]*»|(?<![\w.'!?«»])axiom\s+((?:«[^»\n]+»|[^\s:()\[\]{}⟨⟩⦃⦄,;«»])+)(?=\s|[:(\[{⦃]|$)"
+    r"«[^»]*»|(?<![\w.'!?«»])axiom\s+((?:«[^»]+»|[^\s:()\[\]{}⟨⟩⦃⦄,;«»])+)(?=\s|[:(\[{⦃]|$)"
 )
 _MODIFIER_LINE_RE = re.compile(
     r"^(?:@\[[^\]]+\]|private|protected|local|scoped|noncomputable|partial|unsafe|"
@@ -1260,6 +1264,12 @@ _CALL_STOP_WORD_RE = re.compile(
 )
 
 
+def _skip_guillemet(code_only: str, pos: int, limit: int) -> int:
+    """Advance past an atomic `«...»` identifier within `code_only[pos:limit]`."""
+    end = code_only.find("»", pos + 1, limit)
+    return end + 1 if end >= 0 else limit
+
+
 def _unwrap_span_parens(code_only: str, start: int, end: int) -> tuple[int, int]:
     """Trim whitespace and matching outer `( ... )` wrappers within `code_only[start:end]`."""
     s, e = start, end
@@ -1270,8 +1280,12 @@ def _unwrap_span_parens(code_only: str, start: int, end: int) -> tuple[int, int]
     while e - s >= 2 and code_only[s] == "(" and code_only[e - 1] == ")":
         depth = 0
         matched = True
-        for idx in range(s, e):
+        idx = s
+        while idx < e:
             ch = code_only[idx]
+            if ch == "«":
+                idx = _skip_guillemet(code_only, idx, e)
+                continue
             if ch == "(":
                 depth += 1
             elif ch == ")":
@@ -1279,6 +1293,7 @@ def _unwrap_span_parens(code_only: str, start: int, end: int) -> tuple[int, int]
                 if depth == 0 and idx != e - 1:
                     matched = False
                     break
+            idx += 1
         if not matched or depth != 0:
             break
         s += 1
@@ -1345,8 +1360,18 @@ _ANCHOR_WRAPPER_EXPR_INTRODUCERS = frozenset(
 )
 
 
+_NON_IDENT_UNICODE = frozenset(
+    "λΠΣ∀∃→←↔∧∨¬↦≠≤≥⟨⟩⦃⦄«»×∘∙∈∉⊆⊇∩∪⊢⊨≃≈≡⊕⊗▸◂·•…"
+)
+
+
 def _is_ident_char(ch: str) -> bool:
-    return ch in _IDENT_CONT or (ch.isalnum() and ch != "λ")
+    if ch in _IDENT_CONT:
+        return True
+    if ord(ch) < 128 or ch in _NON_IDENT_UNICODE:
+        return False
+    cat = unicodedata.category(ch)
+    return cat[0] in ("L", "N") or cat in ("Sm", "So", "Pc")
 
 
 def _count_anchor_wrapper_parens(code_only: str, head_start: int) -> int:
@@ -1386,12 +1411,14 @@ def _iter_anchor_call_arg_spans(
     end_limit = nd.start() if nd else len(code_only)
     args: list[tuple[int, int]] = []
     wrappers_left = max_close_wrappers
+    after_pipe = False
     pos = start
     while pos < end_limit:
         while pos < end_limit and code_only[pos].isspace():
             pos += 1
         if pos < end_limit and code_only[pos] == ")" and wrappers_left > 0:
             wrappers_left -= 1
+            after_pipe = False
             pos += 1
             continue
         if (
@@ -1404,7 +1431,9 @@ def _iter_anchor_call_arg_spans(
             tstack: list[str] = []
             while pos < end_limit:
                 c = code_only[pos]
-                if tstack:
+                if c == "«":
+                    pos = _skip_guillemet(code_only, pos, end_limit)
+                elif tstack:
                     if c in _CALL_OPEN_DELIMS:
                         tstack.append(_CALL_OPEN_DELIMS[c])
                     elif c == tstack[-1]:
@@ -1421,14 +1450,22 @@ def _iter_anchor_call_arg_spans(
                     break
                 else:
                     pos += 1
+            after_pipe = False
             continue
         if pos < end_limit and code_only.startswith("<|", pos):
+            after_pipe = True
             pos += 2
             continue
         if pos < end_limit and code_only[pos] == "$":
+            after_pipe = True
             pos += 1
             continue
-        if pos >= end_limit or _at_call_stop(code_only, pos, lambda_mode=False):
+        allow_show = after_pipe
+        after_pipe = False
+        if pos >= end_limit or (
+            _at_call_stop(code_only, pos, lambda_mode=False)
+            and not (allow_show and _SHOW_KW_RE.match(code_only, pos))
+        ):
             break
         ch = code_only[pos]
         if ch in _CALL_OPEN_DELIMS:
@@ -1437,6 +1474,9 @@ def _iter_anchor_call_arg_spans(
             pos += 1
             while pos < end_limit and stack:
                 c = code_only[pos]
+                if c == "«":
+                    pos = _skip_guillemet(code_only, pos, end_limit)
+                    continue
                 if c in _CALL_OPEN_DELIMS:
                     stack.append(_CALL_OPEN_DELIMS[c])
                 elif c == stack[-1]:
@@ -1447,9 +1487,12 @@ def _iter_anchor_call_arg_spans(
             args.append((arg_start, pos))
         elif _FUN_KW_RE.match(code_only, pos):
             arg_start = pos
-            stack: list[str] = []
+            stack = []
             while pos < end_limit:
                 c = code_only[pos]
+                if c == "«":
+                    pos = _skip_guillemet(code_only, pos, end_limit)
+                    continue
                 if stack:
                     if c in _CALL_OPEN_DELIMS:
                         stack.append(_CALL_OPEN_DELIMS[c])
@@ -1469,10 +1512,51 @@ def _iter_anchor_call_arg_spans(
                 pos += 1
             args.append((arg_start, pos))
             break
+        elif allow_show and _SHOW_KW_RE.match(code_only, pos):
+            arg_start = pos
+            stack = []
+            saw_from = False
+            while pos < end_limit:
+                c = code_only[pos]
+                if c == "«":
+                    pos = _skip_guillemet(code_only, pos, end_limit)
+                    continue
+                if stack:
+                    if c in _CALL_OPEN_DELIMS:
+                        stack.append(_CALL_OPEN_DELIMS[c])
+                    elif c == stack[-1]:
+                        stack.pop()
+                    pos += 1
+                    continue
+                if c in _CALL_OPEN_DELIMS:
+                    stack.append(_CALL_OPEN_DELIMS[c])
+                    pos += 1
+                    continue
+                if not saw_from:
+                    fm_kw = _FROM_KW_RE.match(code_only, pos)
+                    if fm_kw and (pos == arg_start or not _is_ident_char(code_only[pos - 1])):
+                        saw_from = True
+                        pos = fm_kw.end()
+                        continue
+                    if c in _CALL_CLOSE_DELIMS or c in ",;":
+                        break
+                    pos += 1
+                    continue
+                if code_only.startswith("=>", pos):
+                    pos += 2
+                    continue
+                if _at_call_stop(code_only, pos, lambda_mode=True):
+                    break
+                pos += 1
+            args.append((arg_start, pos))
+            break
         else:
             arg_start = pos
             while pos < end_limit:
                 c = code_only[pos]
+                if c == "«":
+                    pos = _skip_guillemet(code_only, pos, end_limit)
+                    continue
                 if c.isspace() or c in _CALL_OPEN_DELIMS or c in _CALL_CLOSE_DELIMS or c == "$":
                     break
                 if code_only.startswith("<|", pos):
@@ -1484,6 +1568,79 @@ def _iter_anchor_call_arg_spans(
                 break
             args.append((arg_start, pos))
     return args
+
+
+def _unwrap_law_expr_span(code_only: str, start: int, end: int) -> tuple[int, int]:
+    """Unwrap outer parens, trailing depth-0 `: Type` annotations, and `show ... from` / `by exact`."""
+    s, e = start, end
+    while True:
+        s2, e2 = _unwrap_span_parens(code_only, s, e)
+        changed = (s2, e2) != (s, e)
+        s, e = s2, e2
+        if s >= e or _FUN_KW_RE.match(code_only, s):
+            break
+        sm = _SHOW_KW_RE.match(code_only, s)
+        if sm is not None:
+            stack: list[str] = []
+            idx = sm.end()
+            from_end: int | None = None
+            while idx < e:
+                c = code_only[idx]
+                if c == "«":
+                    idx = _skip_guillemet(code_only, idx, e)
+                elif stack:
+                    if c in _CALL_OPEN_DELIMS:
+                        stack.append(_CALL_OPEN_DELIMS[c])
+                    elif c == stack[-1]:
+                        stack.pop()
+                    idx += 1
+                elif c in _CALL_OPEN_DELIMS:
+                    stack.append(_CALL_OPEN_DELIMS[c])
+                    idx += 1
+                else:
+                    fm_kw = _FROM_KW_RE.match(code_only, idx)
+                    if fm_kw is not None and not _is_ident_char(code_only[idx - 1]):
+                        from_end = fm_kw.end()
+                        break
+                    idx += 1
+            if from_end is not None and from_end <= e:
+                s = from_end
+                continue
+        bm = _BY_EXACT_RE.match(code_only, s)
+        if bm is not None and bm.end() <= e:
+            s = bm.end()
+            continue
+        stack = []
+        idx = s
+        colon_pos: int | None = None
+        while idx < e:
+            c = code_only[idx]
+            if c == "«":
+                idx = _skip_guillemet(code_only, idx, e)
+            elif stack:
+                if c in _CALL_OPEN_DELIMS:
+                    stack.append(_CALL_OPEN_DELIMS[c])
+                elif c == stack[-1]:
+                    stack.pop()
+                idx += 1
+            elif c in _CALL_OPEN_DELIMS:
+                stack.append(_CALL_OPEN_DELIMS[c])
+                idx += 1
+            elif c == ":" and not code_only.startswith(":=", idx):
+                colon_pos = idx
+                break
+            else:
+                idx += 1
+        if colon_pos is not None and colon_pos > s:
+            e = colon_pos
+            continue
+        if not changed:
+            break
+    while s < e and code_only[s].isspace():
+        s += 1
+    while e > s and code_only[e - 1].isspace():
+        e -= 1
+    return s, e
 
 
 def _split_named_arg(code_only: str, start: int, end: int) -> tuple[str, int, int] | None:
@@ -1686,6 +1843,9 @@ def _find_top_level_decl_split(code_only: str, start: int) -> tuple[int, int] | 
     n = len(code_only)
     while idx < n:
         ch = code_only[idx]
+        if ch == "«":
+            idx = _skip_guillemet(code_only, idx, n)
+            continue
         if ch in pairs:
             stack.append(pairs[ch])
             idx += 1
@@ -1779,7 +1939,7 @@ def scan_flagship_lean_files(
             if law_span is None:
                 continue
             a_start, a_end = law_span
-            in_start, in_end = _unwrap_span_parens(code_only, a_start, a_end)
+            in_start, in_end = _unwrap_law_expr_span(code_only, a_start, a_end)
             fm = _FUN_KW_RE.match(code_only, in_start)
             if fm is None:
                 continue
