@@ -54,6 +54,7 @@ FORBIDDEN_CERTIFICATION_PHRASES: tuple[str, ...] = (
 )
 
 _MAX_FLOAT_E: float = math.exp(700.0)
+_MAX_DECIMAL_BITS: int = 14000
 
 
 class TrajectoryAuditError(ValueError):
@@ -139,23 +140,49 @@ def _strict_int(val: Any, field_name: str, *, min_value: int | None = None) -> i
     return val
 
 
-def _fmt_num(val: Any) -> str:
-    """Format numeric, Fraction, or string-typed values safely without crashing on strings."""
-    if isinstance(val, Fraction):
+def _fraction_to_safe_str(val: Fraction) -> str:
+    """Serialize any ``Fraction`` safely even when numerator/denominator exceed 4,300 decimal digits."""
+    if (
+        val.numerator.bit_length() <= _MAX_DECIMAL_BITS
+        and val.denominator.bit_length() <= _MAX_DECIMAL_BITS
+    ):
         return f"{val.numerator}/{val.denominator}" if val.denominator != 1 else str(val.numerator)
+    num_h = hex(val.numerator)
+    den_h = hex(val.denominator)
+    return f"hex:{num_h}/{den_h}" if val.denominator != 1 else f"hex:{num_h}"
+
+
+def _fmt_num(val: Any) -> str:
+    """Format numeric, Fraction, or string-typed values safely without crashing on strings or huge ints."""
+    if isinstance(val, Fraction):
+        return _fraction_to_safe_str(val)
     if isinstance(val, bool):
         return str(val)
     if isinstance(val, int):
-        return str(val)
+        return str(val) if val.bit_length() <= _MAX_DECIMAL_BITS else f"hex:{hex(val)}"
     if isinstance(val, float):
         return f"{val:.4g}"
     return str(val)
 
 
+def _fmt_growth_ratio(ratio: Fraction) -> str:
+    """Format forward wealth growth ratio safely, including astronomically large exact Fractions."""
+    if ratio <= 0:
+        return "0.00x"
+    try:
+        r_f = float(ratio)
+        if math.isfinite(r_f) and r_f < 1e12:
+            return f"{r_f:.2f}x"
+    except OverflowError:
+        pass
+    log10_approx = (ratio.numerator.bit_length() - ratio.denominator.bit_length()) * math.log10(2.0)
+    return f"~10^{log10_approx:.1f}x"
+
+
 def to_jsonable(obj: Any) -> Any:
     """Recursively convert ``Fraction`` and tuple values into JSON-safe types."""
     if isinstance(obj, Fraction):
-        return f"{obj.numerator}/{obj.denominator}" if obj.denominator != 1 else str(obj.numerator)
+        return _fraction_to_safe_str(obj)
     if isinstance(obj, dict):
         return {str(k): to_jsonable(v) for k, v in obj.items()}
     if isinstance(obj, (list, tuple)):
@@ -408,6 +435,12 @@ class VilleEProcess:
         self.alpha: float = float(alpha_q)
         self.threshold: float = float(self.threshold_exact)
 
+    def _float_crosses_threshold(self, e_val: float) -> bool:
+        """Compare a float wealth against ``threshold_exact`` without ``alpha -> 1`` collapse."""
+        if not math.isfinite(e_val):
+            return e_val > 0.0
+        return Fraction(str(e_val)) >= self.threshold_exact
+
     def run_betting_kt(
         self,
         observations: Sequence[float | int | Fraction | str],
@@ -463,7 +496,7 @@ class VilleEProcess:
                     factor=f,
                     e_value=e_val,
                     max_e=max_e,
-                    refuted=(e_val >= self.threshold),
+                    refuted=self._float_crosses_threshold(e_val),
                     headroom=hr,
                     collapsed=col,
                 )
@@ -530,7 +563,7 @@ class VilleEProcess:
                     factor=factor,
                     e_value=e_val,
                     max_e=max_e,
-                    refuted=(e_val >= self.threshold),
+                    refuted=self._float_crosses_threshold(e_val),
                     headroom=hr,
                     collapsed=col,
                 )
@@ -598,7 +631,7 @@ class VilleEProcess:
                     factor=f,
                     e_value=e_val,
                     max_e=max_e,
-                    refuted=(e_val >= self.threshold),
+                    refuted=self._float_crosses_threshold(e_val),
                     headroom=hr,
                     collapsed=col,
                 )
@@ -635,36 +668,29 @@ class VilleEProcess:
 
         p0_exact: dict[Any, Fraction] = {}
         p1_exact: dict[Any, Fraction] = {}
-        p0_all_exact = True
-        p1_all_exact = True
 
         for k, v in p0_probs.items():
-            fq, is_ex = _parse_rational_or_decimal(v, f"p0_probs[{k!r}]")
+            fq, _ = _parse_rational_or_decimal(v, f"p0_probs[{k!r}]")
             if fq < 0:
                 raise TrajectoryAuditError(f"p0_probs[{k!r}] must be >= 0, got {v!r}")
             p0_exact[k] = fq
-            p0_all_exact = p0_all_exact and is_ex
 
         for k, v in p1_probs.items():
-            fq, is_ex = _parse_rational_or_decimal(v, f"p1_probs[{k!r}]")
+            fq, _ = _parse_rational_or_decimal(v, f"p1_probs[{k!r}]")
             if fq < 0:
                 raise TrajectoryAuditError(f"p1_probs[{k!r}] must be >= 0, got {v!r}")
             p1_exact[k] = fq
-            p1_all_exact = p1_all_exact and is_ex
 
         s0 = sum(p0_exact.values(), Fraction(0))
         s1 = sum(p1_exact.values(), Fraction(0))
-        if p0_all_exact:
-            if s0 != Fraction(1):
-                raise TrajectoryAuditError(f"Exact p0_probs must sum to 1 (got {s0})")
-        elif abs(float(s0) - 1.0) > 1e-9:
-            raise TrajectoryAuditError(f"p0_probs must sum to 1 (got {float(s0)})")
-
-        if p1_all_exact:
-            if s1 != Fraction(1):
-                raise TrajectoryAuditError(f"Exact p1_probs must sum to 1 (got {s1})")
-        elif abs(float(s1) - 1.0) > 1e-9:
-            raise TrajectoryAuditError(f"p1_probs must sum to 1 (got {float(s1)})")
+        if s0 != Fraction(1):
+            raise TrajectoryAuditError(
+                f"p0_probs must sum to exactly 1 for Ville supermartingale soundness (got {s0})"
+            )
+        if s1 != Fraction(1):
+            raise TrajectoryAuditError(
+                f"p1_probs must sum to exactly 1 for Ville supermartingale soundness (got {s1})"
+            )
 
         for k, v1 in p1_exact.items():
             v0 = p0_exact.get(k, Fraction(0))
@@ -972,37 +998,46 @@ def make_premise_entry(
             raise TrajectoryAuditError(
                 f"ONLINE_REFUTED entry {premise_id} requires bool or None 'refuted_before_collapse'"
             )
-        thr = _parse_finite_float(bucket_fields["threshold"], f"{premise_id}.threshold")
-        if thr <= 0.0:
+        thr_q, _ = _parse_rational_or_decimal(bucket_fields["threshold"], f"{premise_id}.threshold")
+        if thr_q <= 0:
             raise TrajectoryAuditError(f"ONLINE_REFUTED entry {premise_id} threshold must be > 0")
-        ev = _parse_finite_float(bucket_fields["e_value"], f"{premise_id}.e_value")
-        if ev < 0.0:
+        ev_q, _ = _parse_rational_or_decimal(bucket_fields["e_value"], f"{premise_id}.e_value")
+        if ev_q < 0:
             raise TrajectoryAuditError(f"ONLINE_REFUTED entry {premise_id} e_value must be >= 0")
-        me = (
-            _parse_finite_float(bucket_fields["max_e"], f"{premise_id}.max_e")
-            if "max_e" in bucket_fields
-            else ev
+        has_max_e = "max_e" in bucket_fields and bucket_fields["max_e"] is not None
+        me_q = (
+            _parse_rational_or_decimal(bucket_fields["max_e"], f"{premise_id}.max_e")[0]
+            if has_max_e
+            else ev_q
         )
-        if me < ev:
+        if me_q < ev_q:
             raise TrajectoryAuditError(
-                f"ONLINE_REFUTED entry {premise_id} has max_e ({me}) < e_value ({ev})"
+                f"ONLINE_REFUTED entry {premise_id} has max_e ({_fmt_num(me_q)}) < e_value ({_fmt_num(ev_q)})"
             )
-        w_ref = (
-            _parse_finite_float(
+        w_ref_q = (
+            _parse_rational_or_decimal(
                 bucket_fields["wealth_at_refutation"], f"{premise_id}.wealth_at_refutation"
-            )
+            )[0]
             if "wealth_at_refutation" in bucket_fields
             and bucket_fields["wealth_at_refutation"] is not None
             else None
         )
-        if w_ref is not None and w_ref < thr:
+        if w_ref_q is not None:
+            if w_ref_q < thr_q:
+                raise TrajectoryAuditError(
+                    f"ONLINE_REFUTED entry {premise_id} has wealth_at_refutation "
+                    f"({_fmt_num(w_ref_q)}) < threshold ({_fmt_num(thr_q)})"
+                )
+            if has_max_e and w_ref_q > me_q:
+                raise TrajectoryAuditError(
+                    f"ONLINE_REFUTED entry {premise_id} has wealth_at_refutation "
+                    f"({_fmt_num(w_ref_q)}) > max_e ({_fmt_num(me_q)})"
+                )
+        peak_q = max(ev_q, me_q) if w_ref_q is None else max(ev_q, me_q, w_ref_q)
+        if peak_q < thr_q:
             raise TrajectoryAuditError(
-                f"ONLINE_REFUTED entry {premise_id} has wealth_at_refutation ({w_ref}) < threshold ({thr})"
-            )
-        peak = max(ev, me) if w_ref is None else max(ev, me, w_ref)
-        if peak < thr:
-            raise TrajectoryAuditError(
-                f"ONLINE_REFUTED entry {premise_id} has peak wealth ({peak}) < threshold ({thr})"
+                f"ONLINE_REFUTED entry {premise_id} has peak wealth ({_fmt_num(peak_q)}) < "
+                f"threshold ({_fmt_num(thr_q)})"
             )
 
     if bucket == "UNREFUTED_WITH_SLACK":
@@ -1022,27 +1057,28 @@ def make_premise_entry(
                 raise TrajectoryAuditError(
                     f"Anti-Green-Light violation: forbidden certification phrase {phrase!r} in {premise_id}"
                 )
-        ev_val = _parse_finite_float(bucket_fields["e_value"], f"{premise_id}.e_value")
-        max_e_val = _parse_finite_float(bucket_fields["max_e"], f"{premise_id}.max_e")
-        thr_val = _parse_finite_float(
+        ev_q, _ = _parse_rational_or_decimal(bucket_fields["e_value"], f"{premise_id}.e_value")
+        max_e_q, _ = _parse_rational_or_decimal(bucket_fields["max_e"], f"{premise_id}.max_e")
+        thr_q, _ = _parse_rational_or_decimal(
             bucket_fields.get("threshold", DEFAULT_THRESHOLD), f"{premise_id}.threshold"
         )
-        if thr_val <= 0.0:
+        if thr_q <= 0:
             raise TrajectoryAuditError(
-                f"UNREFUTED_WITH_SLACK entry {premise_id} threshold must be > 0, got {thr_val}"
+                f"UNREFUTED_WITH_SLACK entry {premise_id} threshold must be > 0, got {_fmt_num(thr_q)}"
             )
-        if ev_val < 0.0:
+        if ev_q < 0:
             raise TrajectoryAuditError(
-                f"UNREFUTED_WITH_SLACK entry {premise_id} e_value must be >= 0, got {ev_val}"
+                f"UNREFUTED_WITH_SLACK entry {premise_id} e_value must be >= 0, got {_fmt_num(ev_q)}"
             )
-        if ev_val > max_e_val:
+        if ev_q > max_e_q:
             raise TrajectoryAuditError(
                 f"UNREFUTED_WITH_SLACK entry {premise_id} violates e_value <= max_e "
-                f"({ev_val} > {max_e_val})"
+                f"({_fmt_num(ev_q)} > {_fmt_num(max_e_q)})"
             )
-        if max_e_val >= thr_val:
+        if max_e_q >= thr_q:
             raise TrajectoryAuditError(
-                f"UNREFUTED_WITH_SLACK entry {premise_id} has max_e ({max_e_val}) >= threshold ({thr_val})"
+                f"UNREFUTED_WITH_SLACK entry {premise_id} has max_e ({_fmt_num(max_e_q)}) >= "
+                f"threshold ({_fmt_num(thr_q)})"
             )
 
     if bucket == "CONE_UNREFUTABLE_BLIND_SPOT":
@@ -1218,12 +1254,22 @@ def _run_stream_spec(
 
     notes = str(stream.get("notes", ""))
     lean_ref = stream.get("lean_ref")
-    evidence_basis = str(
-        stream.get(
-            "evidence_basis",
-            f"Ville {res.method} e-process over {res.n_steps} step(s) at alpha={res.alpha} (threshold={res.threshold:.2f})",
+    if "evidence_basis" in stream:
+        evidence_basis = stream["evidence_basis"]
+    else:
+        evidence_basis = (
+            f"Ville {res.method} e-process over {res.n_steps} step(s) at "
+            f"alpha={res.alpha} (threshold={res.threshold:.2f})"
         )
+
+    ledger_e: Fraction | float = res.exact_e_value if res.exact_e_value is not None else res.e_value
+    ledger_max_e: Fraction | float = res.exact_max_e if res.exact_max_e is not None else res.max_e
+    ledger_w_ref: Fraction | float | None = (
+        res.exact_e_value_at_refutation
+        if res.exact_e_value_at_refutation is not None
+        else res.e_value_at_refutation
     )
+    ledger_thr: Fraction = engine.threshold_exact
 
     if res.refuted:
         entry = make_premise_entry(
@@ -1235,22 +1281,34 @@ def _run_stream_spec(
             lean_ref=lean_ref,
             method=res.method,
             refuted_at=res.refuted_at,
-            wealth_at_refutation=res.e_value_at_refutation,
-            e_value=res.e_value,
-            max_e=res.max_e,
-            threshold=res.threshold,
+            wealth_at_refutation=ledger_w_ref,
+            e_value=ledger_e,
+            max_e=ledger_max_e,
+            threshold=ledger_thr,
             collapsed_at=res.collapsed_at,
             refuted_before_collapse=res.refuted_before_collapse,
             slack_at_refutation=res.headroom_at_refutation,
         )
     else:
-        if res.e_value <= 0.0:
+        if res.exact_e_value is not None:
+            if res.exact_e_value <= 0:
+                growth_text = (
+                    "current e_value=0 (unreachable / infinite forward wealth growth needed to refute)"
+                )
+            else:
+                ratio_q = engine.threshold_exact / res.exact_e_value
+                growth_text = (
+                    f"current e_value={_fmt_num(res.exact_e_value)}, "
+                    f"max_e={_fmt_num(res.exact_max_e)} < {_fmt_num(engine.threshold_exact)} "
+                    f"(needs >= {_fmt_growth_ratio(ratio_q)} forward wealth growth from current e_value)"
+                )
+        elif res.e_value <= 0.0:
             growth_text = "current e_value=0 (unreachable / infinite forward wealth growth needed to refute)"
         else:
-            ratio_needed = res.threshold / res.e_value
+            ratio_q = engine.threshold_exact / Fraction(res.e_value)
             growth_text = (
                 f"current e_value={res.e_value:.4f}, max_e={res.max_e:.4f} < {res.threshold:.2f} "
-                f"(needs >= {ratio_needed:.2f}x forward wealth growth from current e_value)"
+                f"(needs >= {_fmt_growth_ratio(ratio_q)} forward wealth growth from current e_value)"
             )
 
         if method in ("betting_kt", "dyadic_mixture") and res.n_steps > 0 and all(
@@ -1262,12 +1320,13 @@ def _run_stream_spec(
         else:
             margin_text = f"across {res.n_steps} step(s); {growth_text}"
 
-        falsif = str(
-            stream.get(
-                "falsification_condition",
-                f"Refuted on any future step where {res.method} e-value reaches >= {res.threshold:.2f} (alpha={res.alpha}).",
+        if "falsification_condition" in stream:
+            falsif = stream["falsification_condition"]
+        else:
+            falsif = (
+                f"Refuted on any future step where {res.method} e-value reaches >= "
+                f"{_fmt_num(engine.threshold_exact)} (alpha={_fmt_num(engine.alpha_exact)})."
             )
-        )
         entry = make_premise_entry(
             premise_id=premise_id,
             statement=statement,
@@ -1277,9 +1336,9 @@ def _run_stream_spec(
             lean_ref=lean_ref,
             method=res.method,
             n_observations=res.n_steps,
-            e_value=res.e_value,
-            max_e=res.max_e,
-            threshold=res.threshold,
+            e_value=ledger_e,
+            max_e=ledger_max_e,
+            threshold=ledger_thr,
             margin_to_flip=margin_text,
             falsification_condition=falsif,
         )
@@ -1396,6 +1455,14 @@ def format_premise_ledger_text(ledger: Mapping[str, Any]) -> str:
                 w_ref_s = _fmt_num(p["wealth_at_refutation"])
                 lines.append(
                     f"      refuted_at={p['refuted_at']}, wealth_at_refutation={w_ref_s} >= "
+                    f"threshold={thr_s}, terminal_e={ev_s}, "
+                    f"before_collapse={p['refuted_before_collapse']}, "
+                    f"slack_at_refutation={p['slack_at_refutation']}"
+                )
+            elif "max_e" in p and p["max_e"] is not None:
+                max_e_s = _fmt_num(p["max_e"])
+                lines.append(
+                    f"      refuted_at={p['refuted_at']}, max_e={max_e_s} >= "
                     f"threshold={thr_s}, terminal_e={ev_s}, "
                     f"before_collapse={p['refuted_before_collapse']}, "
                     f"slack_at_refutation={p['slack_at_refutation']}"

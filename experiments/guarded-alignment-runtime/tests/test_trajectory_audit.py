@@ -219,6 +219,156 @@ class TestTrajectoryAudit(unittest.TestCase):
         str_txt = format_premise_ledger_text(str_ledger)
         self.assertIn("e_value=150/1 >= threshold=20", str_txt)
 
+    def test_exact_fraction_edge_cases_and_huge_serialization(self) -> None:
+        from guarded_alignment.trajectory_audit import to_jsonable
+
+        # 1. Exact-LR path strictly < 20 (float rounds to 20.0) stays UNREFUTED_WITH_SLACK without rejection
+        p0_just_over = Fraction(1, 20) + Fraction(1, 10**20)
+        ledger_near = evaluate_trajectory_spec(
+            {
+                "dataset": "exact_lr_just_below_threshold",
+                "alpha": "1/20",
+                "streams": [
+                    {
+                        "premise_id": "P_JUST_BELOW",
+                        "statement": "Null holds just below exact threshold",
+                        "method": "exact_lr",
+                        "p0_probs": {"hit": p0_just_over, "miss": Fraction(1) - p0_just_over},
+                        "p1_probs": {"hit": Fraction(1), "miss": Fraction(0)},
+                        "observations": ["hit"],
+                    }
+                ],
+            }
+        )
+        p_near = ledger_near["premises"][0]
+        self.assertEqual(p_near["bucket"], "UNREFUTED_WITH_SLACK")
+        self.assertLess(p_near["max_e"], Fraction(20))
+
+        # 2. alpha -> 1 ("0.99999999999999999999") cannot falsely trigger crossing at wealth 1.0
+        eng_near1 = VilleEProcess(alpha="0.99999999999999999999")
+        r_kt = eng_near1.run_betting_kt([0.0], p0=0.5)
+        r_dy = eng_near1.run_dyadic_mixture([0.0], p0=0.5)
+        r_bm = eng_near1.run_bounded_mean_bet([0.5], mu0=0.5, lower=0.0, upper=1.0)
+        self.assertFalse(r_kt.refuted)
+        self.assertFalse(r_dy.refuted)
+        self.assertFalse(r_bm.refuted)
+        lg_near1 = evaluate_trajectory_spec(
+            {
+                "dataset": "alpha_near_one",
+                "alpha": "0.99999999999999999999",
+                "streams": [
+                    {
+                        "premise_id": "P_ALPHA_NEAR_1",
+                        "statement": "No false crossing at wealth 1.0",
+                        "method": "bounded_mean_bet",
+                        "mu0": 0.5,
+                        "lower": 0.0,
+                        "upper": 1.0,
+                        "observations": [0.5],
+                    }
+                ],
+            }
+        )
+        self.assertEqual(lg_near1["premises"][0]["bucket"], "UNREFUTED_WITH_SLACK")
+
+        # 3. Near-unit float tables summing > 1 rejected in exact_lr to preserve Ville soundness
+        eng = VilleEProcess(alpha="1/20")
+        with self.assertRaises(TrajectoryAuditError):
+            eng.run_exact_lr(
+                ["a"],
+                {"a": 0.5, "b": 0.5},
+                {"a": 0.50000000025, "b": 0.50000000025},
+            )
+        with self.assertRaises(TrajectoryAuditError):
+            eng.run_exact_lr(
+                ["a"],
+                {"a": 0.50000000025, "b": 0.50000000025},
+                {"a": 0.5, "b": 0.5},
+            )
+
+        # 4. Positive exact_lr wealth that underflows float (10^-400) is NOT marked unreachable
+        lg_underflow = evaluate_trajectory_spec(
+            {
+                "dataset": "positive_float_underflow",
+                "alpha": "1/20",
+                "streams": [
+                    {
+                        "premise_id": "P_TINY",
+                        "statement": "Tiny positive exact wealth remains reachable",
+                        "method": "exact_lr",
+                        "p0_probs": {"down": "1/2", "up": "1/2"},
+                        "p1_probs": {"down": "1/200", "up": "199/200"},
+                        "observations": ["down"] * 200,
+                    }
+                ],
+            }
+        )
+        p_tiny = lg_underflow["premises"][0]
+        self.assertEqual(p_tiny["bucket"], "UNREFUTED_WITH_SLACK")
+        self.assertGreater(p_tiny["e_value"], Fraction(0))
+        self.assertNotIn("unreachable", p_tiny["margin_to_flip"])
+        self.assertIn("~10^", p_tiny["margin_to_flip"])
+
+        # 5. Huge Fraction (> 4,300 decimal digits) serializes safely via hex in to_jsonable
+        huge = Fraction(3**10000, 2**10000)
+        encoded = json.dumps(to_jsonable({"huge": huge}))
+        decoded = json.loads(encoded)
+        self.assertTrue(decoded["huge"].startswith("hex:0x"))
+
+        # 6. External receipt: wealth_at_refutation > max_e rejected; absent wealth_at_refutation cites max_e
+        with self.assertRaises(TrajectoryAuditError):
+            make_premise_entry(
+                premise_id="P_BAD_WREF",
+                statement="Inconsistent receipt",
+                bucket="ONLINE_REFUTED",
+                evidence_basis="External receipt",
+                refuted_at=2,
+                wealth_at_refutation=200.0,
+                max_e=100.0,
+                e_value=50.0,
+                threshold=20.0,
+                refuted_before_collapse=None,
+                slack_at_refutation=None,
+            )
+        ext_dip = build_premise_ledger(
+            "EXT_DIP",
+            [
+                make_premise_entry(
+                    premise_id="P_EXT_DIP",
+                    statement="External dip receipt without wealth_at_refutation",
+                    bucket="ONLINE_REFUTED",
+                    evidence_basis="External receipt",
+                    refuted_at=2,
+                    max_e=100.0,
+                    e_value=0.0,
+                    threshold=20.0,
+                    refuted_before_collapse=None,
+                    slack_at_refutation=None,
+                )
+            ],
+        )
+        ext_txt = format_premise_ledger_text(ext_dip)
+        self.assertIn("refuted_at=2, max_e=100 >= threshold=20, terminal_e=0", ext_txt)
+        self.assertNotIn("e_value=0 >= threshold=20", ext_txt)
+
+        # 7. Explicit falsification_condition: None in stream spec rejected (never coerced to "None")
+        with self.assertRaises(TrajectoryAuditError):
+            evaluate_trajectory_spec(
+                {
+                    "dataset": "null_falsif",
+                    "streams": [
+                        {
+                            "premise_id": "P_NULL_FALSIF",
+                            "statement": "Null falsification condition must fail",
+                            "method": "betting_kt",
+                            "p0": "1/20",
+                            "observations": [0, 0],
+                            "falsification_condition": None,
+                        }
+                    ],
+                }
+            )
+
     def test_order_invariance_bounded_mean_exact_lr_and_negative_controls(self) -> None:
         engine = VilleEProcess(alpha=0.05)
         xs_a = [1.0, 0.0, 1.0, 0.0, 1.0, 1.0, 0.0]
