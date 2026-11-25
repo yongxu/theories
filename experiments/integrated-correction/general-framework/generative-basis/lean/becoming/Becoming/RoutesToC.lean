@@ -553,7 +553,7 @@ take, and each gets 1. The menu both choose from widens, by the `WidensOn` that 
 the pure Nash equilibrium of one play what each gets falls. This is the prisoner's dilemma read as a menu. -/
 namespace Restraint
 
-def pays : Bool → Bool → Nat
+def ownScore : Bool → Bool → Nat
   | false, false => 2
   | true, false => 3
   | false, true => 0
@@ -566,7 +566,7 @@ def wide : Bool → Bool := fun _ => true
 theorem widens : WidensOn items wide narrow :=
   ⟨fun _ _ _ => rfl, true, .tail _ (.head _), rfl, rfl⟩
 
-theorem narrow_best : MutualBest pays narrow false false :=
+theorem narrow_best : MutualBest ownScore narrow false false :=
   ⟨rfl, rfl,
    fun x' admits => match x', admits with
     | false, _ => Nat.le_refl _
@@ -575,7 +575,7 @@ theorem narrow_best : MutualBest pays narrow false false :=
     | false, _ => Nat.le_refl _
     | true, held => Bool.noConfusion held⟩
 
-theorem wide_best_iff (x y : Bool) : MutualBest pays wide x y ↔ x = true ∧ y = true :=
+theorem wide_best_iff (x y : Bool) : MutualBest ownScore wide x y ↔ x = true ∧ y = true :=
   ⟨fun ⟨_, _, first, other⟩ => match x, y, first, other with
     | true, true, _, _ => ⟨rfl, rfl⟩
     | false, false, first, _ => absurd (first true rfl) (by decide)
@@ -592,7 +592,7 @@ theorem wide_best_iff (x y : Bool) : MutualBest pays wide x y ↔ x = true ∧ y
         | false => by decide
         | true => by decide⟩⟩
 
-theorem each_falls : pays true true < pays false false := by decide
+theorem each_falls : ownScore true true < ownScore false false := by decide
 
 /-- **Read on the frame of what a course admits, every order meeting C ranks the wider menu above the
 narrower.** With `each_falls`, that is the witness as it stands. `listingFrame` reads anything listed as a

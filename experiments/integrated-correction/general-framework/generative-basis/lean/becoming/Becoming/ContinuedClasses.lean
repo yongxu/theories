@@ -292,7 +292,7 @@ theorem kept_renewed : web.Renewed .kept
   | 0, .merged, no => nomatch no
   | _ + 1, _, no => nomatch no
 
-theorem spent_consumed : web.Consumed .spent :=
+theorem second_condition_consumed : web.Consumed .spent :=
   ⟨.second, 0, trivial, fun
     | 0, no => absurd no (Nat.lt_irrefl 0)
     | _ + 1, _ => Nat.lt_succ_self 0⟩
@@ -310,7 +310,7 @@ theorem first_renews : web.RenewingIn .first
 condition. -/
 theorem first_consumes_along : web.ConsumingAlong merge 0 .first :=
   Web.ConsumingAlong.merged (f := Formation.merged)
-    ⟨1, Formation.merged, Place.spent, .here 1 Formation.merged, trivial, spent_consumed⟩
+    ⟨1, Formation.merged, Place.spent, .here 1 Formation.merged, trivial, second_condition_consumed⟩
     trivial rfl trivial
 
 /-- So the class of the first is read off the merge, not its name: it renews as named and
@@ -938,7 +938,7 @@ theorem MergeClass.both_consume_along :
   Web.ConsumingAlong.merged_candles (W := MergeClass.web) (R := MergeClass.merge) (t := 0)
     (f := MergeClass.Formation.merged) trivial trivial rfl rfl trivial
     ⟨1, MergeClass.Formation.merged, MergeClass.Place.spent, .here 1 MergeClass.Formation.merged,
-     trivial, MergeClass.spent_consumed⟩
+     trivial, MergeClass.second_condition_consumed⟩
 
 /-- **The bud is a fission (分叉).** In `Bud` the old formation continues as itself and as the
 fresh one across the first step: both lie in lines from it, neither in a line from the other. -/

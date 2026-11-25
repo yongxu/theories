@@ -52,12 +52,8 @@ namespace CodeAcquisition
 
 /-! ## Arithmetic used below -/
 
-theorem sub_add_of_le : ∀ {n m : Nat}, n ≤ m → m - n + n = m
-  | 0, _, _ => rfl
-  | n + 1, 0, le => absurd le (Nat.not_succ_le_zero n)
-  | n + 1, m + 1, le =>
-    (congrArg (· + (n + 1)) (Nat.succ_sub_succ m n)).trans
-      (congrArg Nat.succ (sub_add_of_le (Nat.le_of_succ_le_succ le)))
+theorem sub_add_of_le {n m : Nat} (le : n ≤ m) : m - n + n = m :=
+  Naturals.sub_add_cancel le
 
 /-! ## Expressions and codes -/
 

@@ -215,15 +215,6 @@ theorem all_append {α : Type} (p : α → Bool) :
   | [], _ => rfl
   | a :: l, m => (congrArg (p a && ·) (all_append p l m)).trans (Bool.and_assoc (p a) _ _).symm
 
-theorem and_self' (b : Bool) : (b && b) = b := match b with | true => rfl | false => rfl
-
-theorem any_congr {α : Type} {p q : α → Bool} (same : ∀ x, p x = q x) :
-    ∀ l : List α, l.any p = l.any q
-  | [] => rfl
-  | a :: l => by
-    show (p a || l.any p) = (q a || l.any q)
-    rw [same a, any_congr same l]
-
 theorem filter_congr {α : Type} {p q : α → Bool} (same : ∀ x, p x = q x) :
     ∀ l : List α, l.filter p = l.filter q
   | [] => rfl

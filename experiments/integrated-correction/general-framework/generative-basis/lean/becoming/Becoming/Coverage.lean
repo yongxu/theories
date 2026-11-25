@@ -128,27 +128,27 @@ theorem two_tile_orders (tile : C → C → Prop) (a b c d : C) (hab : tile a b)
 /-! ## The balance of colours -/
 
 /-- `+1` for one colour, `-1` for the other. -/
-def charge (color : C → Bool) (c : C) : Int := if color c then 1 else -1
+def colorSign (color : C → Bool) (c : C) : Int := if color c then 1 else -1
 
 /-- The balance of colours of a list of cells. -/
 def balance (color : C → Bool) : List C → Int
   | [] => 0
-  | c :: rest => charge color c + balance color rest
+  | c :: rest => colorSign color c + balance color rest
 
 /-- **The balance is kept under reordering.** -/
 theorem balance_perm (color : C → Bool) {xs ys : List C} (h : xs.Perm ys) :
     balance color xs = balance color ys := by
   induction h with
   | nil => rfl
-  | cons a _ ih => exact congrArg (fun z => charge color a + z) ih
-  | swap a b xs => exact Integers.add_left_comm (charge color b) (charge color a) (balance color xs)
+  | cons a _ ih => exact congrArg (fun z => colorSign color a + z) ih
+  | swap a b xs => exact Integers.add_left_comm (colorSign color b) (colorSign color a) (balance color xs)
   | trans _ _ ih ih' => exact ih.trans ih'
 
 /-- **A tile of two opposite colours keeps the balance.** -/
 theorem opposite_pair_balance (color : C → Bool) (a b : C) (rest : List C)
     (h : color b = !color a) : balance color (a :: b :: rest) = balance color rest := by
-  show charge color a + (charge color b + balance color rest) = balance color rest
-  unfold charge
+  show colorSign color a + (colorSign color b + balance color rest) = balance color rest
+  unfold colorSign
   rw [h]
   cases color a with
   | false =>

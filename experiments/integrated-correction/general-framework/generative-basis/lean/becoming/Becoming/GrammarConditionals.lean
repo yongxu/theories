@@ -59,14 +59,9 @@ theorem «两向有常而无前不通之例» :
   ⟨fun _ _ => False, «一», fun _ _ ⟨_, _, r⟩ => r.elim, fun _ _ ⟨_, _, r⟩ => r.elim,
    fun ⟨_, r, _⟩ => r, fun ⟨go, _⟩ => match go () (.inl rfl) with | ⟨_, r, _⟩ => r⟩
 
-/-- **Not constant, and still ending, altering and passing through (不有常而通之例).** Day and night
-beside a lone occurrence, under the one: the one is not constant (the lone occurrence has no
-successor while the others do), yet `some false` ends under identity, alters into `some true`
-(`«异» R «一» «静»`), and `some true` passes through. So two-way constancy is sufficient for passing
-through (`«两向有常有前则通»`), not necessary. -/
-theorem «不有常而通之例» :
+private theorem toggling_option_witness (c₀ : Bool) :
     ∃ (R : «际» (Option Bool)), ¬ «有常» R «一» ∧ «亡» R «静» (some false) ∧
-      «异» R «一» «静» (some false) (some true) ∧ «通» R «一» (some true) := by
+      «异» R «一» «静» (some false) (some true) ∧ «通» R «一» (some c₀) := by
   let R : «际» (Option Bool) := fun a b => ∃ x, a = some x ∧ b = some (!x)
   have fwd : ∀ c : Bool, R (some c) (some (!c)) := fun c => ⟨c, rfl, rfl⟩
   have bwd : ∀ c : Bool, «逆» R (some c) (some (!c)) := fun c =>
@@ -88,17 +83,27 @@ theorem «不有常而通之例» :
   · exact Bool.noConfusion (Option.some.inj e)
   · intro y reach
     match reach with
-    | .inl e => exact ⟨some false, Eq.subst (motive := fun w => R w (some false)) e (fwd true), trivial⟩
+    | .inl e => exact ⟨some (!c₀), Eq.subst (motive := fun w => R w (some (!c₀))) e (fwd c₀), trivial⟩
     | .inr l => match onPair rTo l with
       | ⟨c, e⟩ =>
         exact ⟨some (!c), Eq.subst (motive := fun w => R w (some (!c))) e.symm (fwd c), trivial⟩
   · intro y reach
     match reach with
     | .inl e =>
-      exact ⟨some false, Eq.subst (motive := fun w => «逆» R w (some false)) e (bwd true), trivial⟩
+      exact ⟨some (!c₀), Eq.subst (motive := fun w => «逆» R w (some (!c₀))) e (bwd c₀), trivial⟩
     | .inr l => match onPair rFrom l with
       | ⟨c, e⟩ =>
         exact ⟨some (!c), Eq.subst (motive := fun w => «逆» R w (some (!c))) e.symm (bwd c), trivial⟩
+
+/-- **Not constant, and still ending, altering and passing through (不有常而通之例).** Day and night
+beside a lone occurrence, under the one: the one is not constant (the lone occurrence has no
+successor while the others do), yet `some false` ends under identity, alters into `some true`
+(`«异» R «一» «静»`), and `some true` passes through. So two-way constancy is sufficient for passing
+through (`«两向有常有前则通»`), not necessary. -/
+theorem «不有常而通之例» :
+    ∃ (R : «际» (Option Bool)), ¬ «有常» R «一» ∧ «亡» R «静» (some false) ∧
+      «异» R «一» «静» (some false) (some true) ∧ «通» R «一» (some true) :=
+  toggling_option_witness true
 
 /-- **What ends passes through only by altering (亡而通则异).** What ends under `E` and passes through
 under `F` alters: passing through gives a successor under `F`, and for what ends under `E` that successor
@@ -180,39 +185,8 @@ passes through, under a class that is not constant. So `«异而两向有常则�
 necessary. -/
 theorem «不有常而异且通之例» :
     ∃ (R : «际» (Option Bool)), ¬ «有常» R «一» ∧ «亡» R «静» (some false) ∧
-      «异» R «一» «静» (some false) (some true) ∧ «通» R «一» (some false) := by
-  let R : «际» (Option Bool) := fun a b => ∃ x, a = some x ∧ b = some (!x)
-  have fwd : ∀ c : Bool, R (some c) (some (!c)) := fun c => ⟨c, rfl, rfl⟩
-  have bwd : ∀ c : Bool, «逆» R (some c) (some (!c)) := fun c =>
-    ⟨!c, rfl, Eq.subst (motive := fun b => some c = some b) (Bool.not_not c).symm rfl⟩
-  have onPair : ∀ {S : «际» (Option Bool)}, (∀ a b, S a b → ∃ c, b = some c) →
-      ∀ {a b : Option Bool}, «相续» S «一» a b → ∃ c, b = some c := by
-    intro S hS a b l
-    induction l with
-    | one c' => exact hS _ _ c'.1
-    | more _ _ ih => exact ih
-  have rTo : ∀ a b, R a b → ∃ c, b = some c := fun _ _ ⟨x, _, hb⟩ => ⟨!x, hb⟩
-  have rFrom : ∀ a b, «逆» R a b → ∃ c, b = some c := fun _ _ ⟨x, ha, _⟩ => ⟨x, ha⟩
-  refine ⟨R, fun hc => ?_, fun ⟨y, ⟨x, hx, hy⟩, e⟩ => ?_, ⟨⟨fwd false, trivial⟩, fun e => ?_⟩, ?_, ?_⟩
-  · match («有常之逐点» R «一»).mp hc (some false) none trivial (some true) (fwd false) with
-    | ⟨_, ⟨_, h, _⟩, _⟩ => exact nomatch h
-  · have hx' : x = false := (Option.some.inj hx).symm
-    have e' : some false = some (!x) := e.trans hy
-    exact Bool.noConfusion ((Option.some.inj e').trans (congrArg (fun b => !b) hx'))
-  · exact Bool.noConfusion (Option.some.inj e)
-  · intro y reach
-    match reach with
-    | .inl e => exact ⟨some true, Eq.subst (motive := fun w => R w (some true)) e (fwd false), trivial⟩
-    | .inr l => match onPair rTo l with
-      | ⟨c, e⟩ =>
-        exact ⟨some (!c), Eq.subst (motive := fun w => R w (some (!c))) e.symm (fwd c), trivial⟩
-  · intro y reach
-    match reach with
-    | .inl e =>
-      exact ⟨some true, Eq.subst (motive := fun w => «逆» R w (some true)) e (bwd false), trivial⟩
-    | .inr l => match onPair rFrom l with
-      | ⟨c, e⟩ =>
-        exact ⟨some (!c), Eq.subst (motive := fun w => «逆» R w (some (!c))) e.symm (bwd c), trivial⟩
+      «异» R «一» «静» (some false) (some true) ∧ «通» R «一» (some false) :=
+  toggling_option_witness false
 
 /-! ## Generation where every step is parted (design G02) -/
 

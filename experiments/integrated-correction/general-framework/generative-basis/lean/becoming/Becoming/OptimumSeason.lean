@@ -641,34 +641,25 @@ theorem plateau_optima :
 /-! ## Weighted seasons -/
 
 /-- The weighted sum of a quantity over seasons with natural weights. -/
-def mass : List (Nat × (Cond → Nat)) → ((Cond → Nat) → Nat) → Nat
-  | [], _ => 0
-  | p :: ps, f => p.1 * f p.2 + mass ps f
+def mass (ps : List (Nat × (Cond → Nat))) (f : (Cond → Nat) → Nat) : Nat :=
+  total ps fun p => p.1 * f p.2
 
 theorem mass_add (ps : List (Nat × (Cond → Nat))) (f g : (Cond → Nat) → Nat) :
-    mass ps f + mass ps g = mass ps fun o => f o + g o := by
-  induction ps with
-  | nil => rfl
-  | cons p ps ih =>
-    show p.1 * f p.2 + mass ps f + (p.1 * g p.2 + mass ps g) = p.1 * (f p.2 + g p.2) + mass ps _
-    rw [Nat.left_distrib, ← ih, Nat.add_assoc, Nat.add_assoc,
-      Nat.add_left_comm (mass ps f) (p.1 * g p.2)]
+    mass ps f + mass ps g = mass ps fun o => f o + g o :=
+  (total_add _ _ ps).symm.trans <| Nat.le_antisymm
+    (total_le ps fun p _ => Nat.le_of_eq (Nat.left_distrib p.1 (f p.2) (g p.2)).symm)
+    (total_le ps fun p _ => Nat.le_of_eq (Nat.left_distrib p.1 (f p.2) (g p.2)))
 
 theorem mass_le {ps : List (Nat × (Cond → Nat))} {f g : (Cond → Nat) → Nat}
-    (le : ∀ p, p ∈ ps → f p.2 ≤ g p.2) : mass ps f ≤ mass ps g := by
-  induction ps with
-  | nil => exact Nat.le_refl 0
-  | cons p ps ih =>
-    exact Nat.add_le_add (Nat.mul_le_mul_left p.1 (le p (List.Mem.head ps)))
-      (ih fun q m => le q (List.Mem.tail p m))
+    (le : ∀ p, p ∈ ps → f p.2 ≤ g p.2) : mass ps f ≤ mass ps g :=
+  total_le ps fun p m => Nat.mul_le_mul_left p.1 (le p m)
 
 theorem mass_const (ps : List (Nat × (Cond → Nat))) (n : Nat) :
-    mass ps (fun _ => n) = n * mass ps fun _ => 1 := by
-  induction ps with
-  | nil => rfl
-  | cons p ps ih =>
-    show p.1 * n + mass ps _ = n * (p.1 * 1 + mass ps _)
-    rw [ih, Nat.mul_one, Nat.left_distrib, Nat.mul_comm p.1 n]
+    mass ps (fun _ => n) = n * mass ps fun _ => 1 :=
+  (Nat.le_antisymm
+    (total_le ps fun p _ => Nat.le_of_eq ((Nat.mul_comm p.1 n).trans (congrArg (n * ·) (Nat.mul_one p.1).symm)))
+    (total_le ps fun p _ => Nat.le_of_eq ((congrArg (n * ·) (Nat.mul_one p.1)).trans (Nat.mul_comm n p.1)))).trans
+    (total_mul n _ ps)
 
 /-- **The weighted bay left plus the weighted catch is at most 40 times the total weight**: the
 expected bay left is at most `40 (1 − ν)`. -/
