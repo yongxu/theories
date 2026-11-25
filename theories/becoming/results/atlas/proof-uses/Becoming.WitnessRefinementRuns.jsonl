@@ -1,7 +1,5 @@
 {"name": "Becoming.WitnessRefinementRuns.all_append", "uses": []}
 {"name": "Becoming.WitnessRefinementRuns.and_absorbed", "uses": []}
-{"name": "Becoming.WitnessRefinementRuns.and_self'", "uses": []}
-{"name": "Becoming.WitnessRefinementRuns.any_congr", "uses": []}
 {"name": "Becoming.WitnessRefinementRuns.any_congr_on", "uses": []}
 {"name": "Becoming.WitnessRefinementRuns.complete_run_agrees", "uses": ["Becoming.Run.step", "Becoming.WitnessRefinementRuns.complete_step_agrees", "Becoming.WitnessRefinementRuns.run_narrows"]}
 {"name": "Becoming.WitnessRefinementRuns.complete_step_agrees", "uses": ["Becoming.ListTests.false_iff_not", "Becoming.WitnessRefinement.cross_separation_excludes", "Becoming.WitnessRefinementRuns.mem_step"]}

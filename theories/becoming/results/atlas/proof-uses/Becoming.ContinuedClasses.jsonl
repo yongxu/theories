@@ -5,13 +5,13 @@
 {"name": "Becoming.Bud.old_admitted", "uses": []}
 {"name": "Becoming.Bud.readings", "uses": ["Becoming.Bud.bud_adds_nothing", "Becoming.Bud.widens_by_name"]}
 {"name": "Becoming.Bud.widens_by_name", "uses": ["Becoming.Bud.fresh_later", "Becoming.Bud.fresh_not_first", "Becoming.Bud.old_admitted", "Becoming.Web.exceedsAcross_itself_iff", "Becoming.Web.includesAcross_itself_iff"]}
-{"name": "Becoming.MergeClass.both_consume_along", "uses": ["Becoming.MergeClass.spent_consumed", "Becoming.Web.ConsumingAlong.merged_candles"]}
+{"name": "Becoming.MergeClass.both_consume_along", "uses": ["Becoming.MergeClass.second_condition_consumed", "Becoming.Web.ConsumingAlong.merged_candles"]}
 {"name": "Becoming.MergeClass.candles", "uses": ["Becoming.Web.merge_candles"]}
-{"name": "Becoming.MergeClass.first_consumes_along", "uses": ["Becoming.MergeClass.spent_consumed", "Becoming.Web.ConsumingAlong.merged"]}
+{"name": "Becoming.MergeClass.first_consumes_along", "uses": ["Becoming.MergeClass.second_condition_consumed", "Becoming.Web.ConsumingAlong.merged"]}
 {"name": "Becoming.MergeClass.first_renews", "uses": ["Becoming.MergeClass.kept_renewed"]}
 {"name": "Becoming.MergeClass.kept_renewed", "uses": []}
 {"name": "Becoming.MergeClass.readings", "uses": ["Becoming.MergeClass.first_consumes_along", "Becoming.MergeClass.first_renews", "Becoming.Web.renewingAlong_not_consumingAlong"]}
-{"name": "Becoming.MergeClass.spent_consumed", "uses": []}
+{"name": "Becoming.MergeClass.second_condition_consumed", "uses": []}
 {"name": "Becoming.Web.ConsumingAlong.merged", "uses": ["Becoming.Web.consumingAlong_iff"]}
 {"name": "Becoming.Web.ConsumingAlong.merged_candles", "uses": ["Becoming.Web.consumingAlong_iff_line", "Becoming.Web.merge_candles"]}
 {"name": "Becoming.Web.Continuing.brecOn", "uses": []}

@@ -1,8 +1,8 @@
 {"name": "Becoming.counting_reach_lt", "uses": []}
 {"name": "Becoming.«不依之例»", "uses": []}
 {"name": "Becoming.«不有常而不穷之例»", "uses": ["Becoming.«有常之逐点»"]}
-{"name": "Becoming.«不有常而异且通之例»", "uses": ["Becoming.«有常之逐点»"]}
-{"name": "Becoming.«不有常而通之例»", "uses": ["Becoming.«有常之逐点»"]}
+{"name": "Becoming.«不有常而异且通之例»", "uses": ["_private.Becoming.GrammarConditionals.0.Becoming.toggling_option_witness"]}
+{"name": "Becoming.«不有常而通之例»", "uses": ["_private.Becoming.GrammarConditionals.0.Becoming.toggling_option_witness"]}
 {"name": "Becoming.«不穷与亡不同核之例»", "uses": ["Becoming.«亡于核下不变»"]}
 {"name": "Becoming.«不返而有限则非不穷»", "uses": ["Becoming.«相续之续»", "Becoming.«线不返则短于所列»", "Becoming.«遍后则有线»"]}
 {"name": "Becoming.«两向有常而无前不通之例»", "uses": []}
@@ -47,3 +47,4 @@
 {"name": "Becoming.«遍后定前而无环之例»", "uses": ["Becoming.counting_reach_lt", "Becoming.«定前之逐点»"]}
 {"name": "Becoming.«静分续而有异之例»", "uses": []}
 {"name": "Becoming.«非有常之类不含于核之例»", "uses": ["Becoming.«有常之逐点»"]}
+{"name": "_private.Becoming.GrammarConditionals.0.Becoming.toggling_option_witness", "uses": ["Becoming.«有常之逐点»"]}

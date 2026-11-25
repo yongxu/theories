@@ -30,9 +30,9 @@
 {"name": "Becoming.Optimum.Season.least_of_le", "uses": []}
 {"name": "Becoming.Optimum.Season.least_zero_right", "uses": []}
 {"name": "Becoming.Optimum.Season.lex_rising", "uses": ["Becoming.Optimum.Rising.mono", "Becoming.Optimum.Season.catch_rising"]}
-{"name": "Becoming.Optimum.Season.mass_add", "uses": []}
-{"name": "Becoming.Optimum.Season.mass_const", "uses": []}
-{"name": "Becoming.Optimum.Season.mass_le", "uses": []}
+{"name": "Becoming.Optimum.Season.mass_add", "uses": ["Becoming.total_add", "Becoming.total_le"]}
+{"name": "Becoming.Optimum.Season.mass_const", "uses": ["Becoming.total_le", "Becoming.total_mul"]}
+{"name": "Becoming.Optimum.Season.mass_le", "uses": ["Becoming.total_le"]}
 {"name": "Becoming.Optimum.Season.mix_bay_catch", "uses": ["Becoming.Optimum.Season.bay_catch_le", "Becoming.Optimum.Season.mass_add", "Becoming.Optimum.Season.mass_const", "Becoming.Optimum.Season.mass_le"]}
 {"name": "Becoming.Optimum.Season.mix_kept", "uses": ["Becoming.Optimum.Season.catch_kept_le", "Becoming.Optimum.Season.mass_add", "Becoming.Optimum.Season.mass_const", "Becoming.Optimum.Season.mass_le"]}
 {"name": "Becoming.Optimum.Season.outcome_bay", "uses": ["Becoming.Optimum.Season.run_bay", "Becoming.Optimum.Season.takes_eq"]}

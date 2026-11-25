@@ -27,7 +27,7 @@
 {"name": "Becoming.CodeAcquisition.step_rests_when_short", "uses": ["Becoming.CodeAcquisition.training_short"]}
 {"name": "Becoming.CodeAcquisition.step_stock", "uses": ["Becoming.CodeAcquisition.training_stock"]}
 {"name": "Becoming.CodeAcquisition.step_then_execute", "uses": ["Becoming.CodeAcquisition.trained_execution", "Becoming.CodeAcquisition.trained_execution_stock"]}
-{"name": "Becoming.CodeAcquisition.sub_add_of_le", "uses": []}
+{"name": "Becoming.CodeAcquisition.sub_add_of_le", "uses": ["Becoming.Naturals.sub_add_cancel"]}
 {"name": "Becoming.CodeAcquisition.train_of_le", "uses": ["Becoming.CodeAcquisition.acquisition_draw"]}
 {"name": "Becoming.CodeAcquisition.trained_execution", "uses": ["Becoming.CodeAcquisition.acquired_exact", "Becoming.CodeAcquisition.train_of_le", "Becoming.Naturals.le_of_add_le_right", "Becoming.Naturals.le_sub_of_add_le"]}
 {"name": "Becoming.CodeAcquisition.trained_execution_stock", "uses": ["Becoming.CodeAcquisition.sub_add_of_le", "Becoming.Naturals.le_of_add_le_right", "Becoming.Naturals.le_sub_of_add_le"]}
