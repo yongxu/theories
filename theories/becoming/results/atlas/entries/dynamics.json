@@ -44660,5 +44660,632 @@
    "theories/becoming/results/records/moving-feature-cone-and-delay-headroom.md#laws--规律"
   ],
   "standing_without_record": null
+ },
+ {
+  "id": "causal-cone-downstream-impossibility",
+  "name": {
+   "en": "Causal-cone downstream impossibility, latency dichotomy, and return channels"
+  },
+  "family": "D",
+  "mechanism": {
+   "en": "Proves that any one-way downstream extension outside an upstream causal cone leaves upstream orbits and observations invariant (reducing joint closed-loop viability to open-loop survival), fixes the sharp 2h versus h delayed-observation latency dichotomy on buffered plants, lifts invariance and flip impossibility to OpenComposition, exhibits an exact causal abstraction with an eternal FiberViabilitySplit, and separates role-uncertain, mediated-gate, and external witness-port return channels from unconditional care."
+  },
+  "records": [
+   "causal-cone-downstream-impossibility"
+  ],
+  "declarations": [
+   "Becoming.CausalConeDownstream.AdaptiveMech",
+   "Becoming.CausalConeDownstream.ConeExtension",
+   "Becoming.CausalConeDownstream.UpstreamLaw",
+   "Becoming.CausalConeDownstream.buffered_flip_feasible_single",
+   "Becoming.CausalConeDownstream.buffered_flip_universal_impossibility",
+   "Becoming.CausalConeDownstream.buffered_latency_iff_le_two_h",
+   "Becoming.CausalConeDownstream.causal_cone_metaethical_firewall",
+   "Becoming.CausalConeDownstream.commons_downstream_coupling",
+   "Becoming.CausalConeDownstream.coneOrbit_proj_eq_upOrbit",
+   "Becoming.CausalConeDownstream.cone_eternal_fiberViabilitySplit",
+   "Becoming.CausalConeDownstream.cone_exactCausalAbs",
+   "Becoming.CausalConeDownstream.cone_exactCausalAbs_lifts",
+   "Becoming.CausalConeDownstream.cone_fiberSplit_concrete_witness",
+   "Becoming.CausalConeDownstream.cone_joint_viable_iff_openLoop",
+   "Becoming.CausalConeDownstream.cone_refutes_macro_joint_viability",
+   "Becoming.CausalConeDownstream.constant_probe_impossible_of_gt_h",
+   "Becoming.CausalConeDownstream.delayed_latency_impossible_of_gt_two_h",
+   "Becoming.CausalConeDownstream.delayed_latency_viable_of_le_two_h",
+   "Becoming.CausalConeDownstream.embedUnguided_roundTrip",
+   "Becoming.CausalConeDownstream.extractUnguided_roundTrip",
+   "Becoming.CausalConeDownstream.horizon_yield_reversal",
+   "Becoming.CausalConeDownstream.mediated_gate_captured_reduces_to_cone",
+   "Becoming.CausalConeDownstream.mediated_gate_joins_reciprocal_stability",
+   "Becoming.CausalConeDownstream.mediated_gate_obs_learner_saves_both",
+   "Becoming.CausalConeDownstream.mediated_gate_upstream_forces_downstream",
+   "Becoming.CausalConeDownstream.openComponent_buffered_flip_impossibility",
+   "Becoming.CausalConeDownstream.openComponent_causal_cone_invariance",
+   "Becoming.CausalConeDownstream.openComponent_upStep_eq_closedStep",
+   "Becoming.CausalConeDownstream.openSubstrate_coneOrbit_proj_eq_closedOrbit",
+   "Becoming.CausalConeDownstream.role_exploit_fails_other",
+   "Becoming.CausalConeDownstream.role_revealed_exploits_with_higher_yield",
+   "Becoming.CausalConeDownstream.role_uncertain_iff_both",
+   "Becoming.CausalConeDownstream.role_uniform_policy_exists",
+   "Becoming.CausalConeDownstream.strainWorld_coneOrbit_eq_closedOrbit",
+   "Becoming.CausalConeDownstream.strainWorld_upOrbit_eq_closedOrbit",
+   "Becoming.CausalConeDownstream.uncoordCommonsWitness_downstream_collapses",
+   "Becoming.CausalConeDownstream.universal_causal_cone_invariance",
+   "Becoming.CausalConeDownstream.witness_indiff_collapses_both",
+   "Becoming.CausalConeDownstream.witness_port_care_saves_both",
+   "Becoming.CausalConeDownstream.witness_port_indiff_separation",
+   "Becoming.CausalConeDownstream.witness_port_silenced_reduces_to_cone",
+   "Becoming.CausalConeDownstream.witness_streams_identical"
+  ],
+  "base": "any type",
+  "hypotheses": [
+   {
+    "record": "causal-cone-downstream-impossibility",
+    "index": 1
+   },
+   {
+    "record": "causal-cone-downstream-impossibility",
+    "index": 2
+   }
+  ],
+  "forbids": {
+   "en": "Assuming an internal adaptive loop can detect or protect a strictly one-way downstream dependent past 2h blind steps without a return channel, or that an external witness port alone forces unconditional concern."
+  },
+  "exits": [
+   {
+    "to": "interventional-causal-abstraction-and-goodhart",
+    "law": "Becoming.CausalConeDownstream.cone_exactCausalAbs",
+    "edge": {
+     "en": "Upstream projection of any one-way ConeExtension forms an ExactCausalAbs with .Lifts (cone_exactCausalAbs_lifts) while keeping upstream orbits invariant (universal_causal_cone_invariance)."
+    },
+    "strength": "sufficient",
+    "records": [
+     "causal-cone-downstream-impossibility"
+    ],
+    "source": "theories/becoming/results/records/causal-cone-downstream-impossibility.md#laws--规律"
+   },
+   {
+    "to": "oplax-history-comparison-and-relational-loss",
+    "law": "Becoming.CausalConeDownstream.cone_eternal_fiberViabilitySplit",
+    "edge": {
+     "en": "Projecting out a one-way downstream carrier witnesses an eternal OplaxHistory.FiberViabilitySplit that refutes macro joint viability soundness (cone_refutes_macro_joint_viability, cone_fiberSplit_concrete_witness)."
+    },
+    "strength": "sufficient",
+    "records": [
+     "causal-cone-downstream-impossibility"
+    ],
+    "source": "theories/becoming/results/records/causal-cone-downstream-impossibility.md#laws--规律"
+   },
+   {
+    "to": "open-interface-composition-and-replacement",
+    "law": "Becoming.CausalConeDownstream.openComponent_causal_cone_invariance",
+    "edge": {
+     "en": "Causal-cone invariance and buffered flip impossibility lift directly onto OpenComposition.OpenComponent and closedStep (openComponent_buffered_flip_impossibility)."
+    },
+    "strength": "sufficient",
+    "records": [
+     "causal-cone-downstream-impossibility"
+    ],
+    "source": "theories/becoming/results/records/causal-cone-downstream-impossibility.md#laws--规律"
+   },
+   {
+    "to": "dynamical-scope-and-reciprocal-stability",
+    "law": "Becoming.CausalConeDownstream.mediated_gate_joins_reciprocal_stability",
+    "edge": {
+     "en": "Uncaptured mediated third-party decrement gates join reciprocal_coupling_stabilizes_scope until captured (mediated_gate_captured_reduces_to_cone), while witness ports still admit indifferent policies (causal_cone_metaethical_firewall)."
+    },
+    "strength": "sufficient",
+    "records": [
+     "causal-cone-downstream-impossibility"
+    ],
+    "source": "theories/becoming/results/records/causal-cone-downstream-impossibility.md#laws--规律"
+   },
+   {
+    "to": {
+     "en": "joint eternal survival on a buffered downstream plant with headroom h and K blind post-initial steps iff K + 1 <= 2*h (hedging doubles constant-probe headroom h)"
+    },
+    "law": "Becoming.CausalConeDownstream.buffered_latency_iff_le_two_h",
+    "edge": {
+     "en": "On a buffered downstream plant with headroom h, delayed observation with K blind post-initial steps admits joint eternal survival iff K + 1 <= 2*h, strictly doubling the constant-probe bound h."
+    },
+    "strength": "exact",
+    "records": [
+     "causal-cone-downstream-impossibility"
+    ],
+    "source": "theories/becoming/results/records/causal-cone-downstream-impossibility.md#laws--规律"
+   }
+  ],
+  "transitions": [],
+  "tests": [],
+  "open": [
+   {
+    "en": "Does not show that any empirical sociotechnical or biological system obeys strict one-way causal separation, fixed headroom h, or uncaptured mediated gating (Rule 2).",
+    "source": "theories/becoming/results/records/causal-cone-downstream-impossibility.md#does-not-show--未表明"
+   },
+   {
+    "en": "Does not show that adding an external witness port or dynamical return channel forces unconditional concern for one-way downstream dependents, nor does it model continuous-time or stochastic weak-leakage channels.",
+    "source": "theories/becoming/results/records/causal-cone-downstream-impossibility.md#does-not-show--未表明"
+   }
+  ],
+  "valence": "none asserted",
+  "beyond": {
+   "en": "0-axiom Init core; proves causal_cone_metaethical_firewall separating dynamical return channels from unconditional care."
+  },
+  "sources": [
+   "theories/becoming/results/records/causal-cone-downstream-impossibility.md#laws--规律"
+  ],
+  "standing_without_record": null
+ },
+ {
+  "id": "handoff-option-value-and-entry-screening",
+  "name": {
+   "en": "Option-value coarsening loss, complementary entry screening, and handoff bounds"
+  },
+  "family": "D",
+  "mechanism": {
+   "en": "Characterizes threshold option-value loss under coarsening of finite weighted tables (exact natMin(A, C) loss per merged cell, invariant across all thresholds iff conditional ratios stay constant across merged fibers, plus aligned-grid Brier variance gap), proves greedy single-entrant screening misses XOR complementary pairs needed for operational deadline survival, and establishes tight B/M safe-margin loss and encoder FiberViabilitySplit for M-code pre-proposal handoffs versus post-proposal revocable gating."
+  },
+  "records": [
+   "handoff-option-value-and-entry-screening"
+  ],
+  "declarations": [
+   "Becoming.HandoffOptionEntry.GreedyMarginalAccepts",
+   "Becoming.HandoffOptionEntry.SafeHandoff",
+   "Becoming.HandoffOptionEntry.aligned_grid_brier_gap_identity",
+   "Becoming.HandoffOptionEntry.coarse_cell_loss_eq_natMin",
+   "Becoming.HandoffOptionEntry.coarse_graining_optionValue_le",
+   "Becoming.HandoffOptionEntry.fixed_threshold_zero_loss_iff",
+   "Becoming.HandoffOptionEntry.greedy_marginal_screen_zero_gain_of_cond_ratio",
+   "Becoming.HandoffOptionEntry.handoffLoss",
+   "Becoming.HandoffOptionEntry.handoff_encoder_fiberViabilitySplit",
+   "Becoming.HandoffOptionEntry.handoff_joins_heldForReading",
+   "Becoming.HandoffOptionEntry.handoff_loss_tight",
+   "Becoming.HandoffOptionEntry.handoff_safe_implies_loss_ge_div",
+   "Becoming.HandoffOptionEntry.handoff_safety_or_loss_constructive",
+   "Becoming.HandoffOptionEntry.handoff_spaced_collision",
+   "Becoming.HandoffOptionEntry.independent_menus_triples_le_1331",
+   "Becoming.HandoffOptionEntry.optVal",
+   "Becoming.HandoffOptionEntry.optionValue_eq_all_thresholds_iff_const_ratio",
+   "Becoming.HandoffOptionEntry.post_proposal_revocable_gate_retains_all",
+   "Becoming.HandoffOptionEntry.safe_triples_count_30_eq_5456",
+   "Becoming.HandoffOptionEntry.scalar_30_4bit_vs_5bit",
+   "Becoming.HandoffOptionEntry.static_quota_triples_le_1331",
+   "Becoming.HandoffOptionEntry.xor_complementary_pair_and_redundant_control",
+   "Becoming.HandoffOptionEntry.xor_operational_deadline_separation",
+   "Becoming.HandoffOptionEntry.xor_viable_kernel",
+   "Becoming.HandoffOptionEntry.zeta_8_3_witness"
+  ],
+  "base": "any type",
+  "hypotheses": [
+   {
+    "record": "handoff-option-value-and-entry-screening",
+    "index": 1
+   },
+   {
+    "record": "handoff-option-value-and-entry-screening",
+    "index": 2
+   }
+  ],
+  "forbids": {
+   "en": "Assuming a summary adequate for one fixed threshold preserves option value across shifted downstream tradeoffs, that marginal single-entrant screening admits complementary pairs, or that M-code static pre-proposal quotas avoid B/M reserve loss."
+  },
+  "exits": [
+   {
+    "to": "endogenous-detection-before-capture-lock",
+    "law": "Becoming.HandoffOptionEntry.xor_operational_deadline_separation",
+    "edge": {
+     "en": "Joined to EndogenousDetectionRace.exchange on the XOR split-evidence table, greedy single-entrant screening rejects singletons and redundant pairs while the complementary pair (A, B) separates uniform deadline failure from uniform Viability.Kernel survival."
+    },
+    "strength": "sufficient",
+    "records": [
+     "handoff-option-value-and-entry-screening"
+    ],
+    "source": "theories/becoming/results/records/handoff-option-value-and-entry-screening.md#laws--规律"
+   },
+   {
+    "to": "oplax-history-comparison-and-relational-loss",
+    "law": "Becoming.HandoffOptionEntry.handoff_encoder_fiberViabilitySplit",
+    "edge": {
+     "en": "Any M-code pre-proposal encoder-decoder handoff over reserve 0..B with 0 < M <= B induces an encoder OplaxHistory.FiberViabilitySplit and either breaches safety or drops at least B/M safe proposals tightly (handoff_safe_implies_loss_ge_div)."
+    },
+    "strength": "sufficient",
+    "records": [
+     "handoff-option-value-and-entry-screening"
+    ],
+    "source": "theories/becoming/results/records/handoff-option-value-and-entry-screening.md#laws--规律"
+   },
+   {
+    "to": {
+     "en": "threshold option value preserved across all ratios (k, D) iff merged fibers share equal positive-to-total conditional ratios (joining Becoming.HeldForReading)"
+    },
+    "law": "Becoming.HandoffOptionEntry.optionValue_eq_all_thresholds_iff_const_ratio",
+    "edge": {
+     "en": "Cell-clipped option value loses exactly natMin(A, C) per merged fiber and stays invariant across every threshold (k, D) iff conditional positive-to-total ratios are constant across merged fibers."
+    },
+    "strength": "exact",
+    "records": [
+     "handoff-option-value-and-entry-screening"
+    ],
+    "source": "theories/becoming/results/records/handoff-option-value-and-entry-screening.md#laws--规律"
+   }
+  ],
+  "transitions": [],
+  "tests": [],
+  "open": [
+   {
+    "en": "Does not show that an empirical classifier, screening committee, or distributed reserve protocol has well-calibrated table weights or exact integer safety limits (Rule 2).",
+    "source": "theories/becoming/results/records/handoff-option-value-and-entry-screening.md#does-not-show--未表明"
+   },
+   {
+    "en": "Does not cover continuous probability distributions, multi-round interactive negotiation protocols, or nonzero-slack handoffs (treated in PremiseRecognition).",
+    "source": "theories/becoming/results/records/handoff-option-value-and-entry-screening.md#does-not-show--未表明"
+   }
+  ],
+  "valence": "none asserted",
+  "beyond": {
+   "en": "0-axiom Init core; joins Becoming.HeldForReading, EndogenousDetectionRace, OplaxHistory, and PremiseRecognition zero-slack bounds."
+  },
+  "sources": [
+   "theories/becoming/results/records/handoff-option-value-and-entry-screening.md#laws--规律"
+  ],
+  "standing_without_record": null
+ },
+ {
+  "id": "premise-recognition-envelope-and-refutability",
+  "name": {
+   "en": "Premise-recognition envelopes, graded-slack handoffs, and three-class refutability"
+  },
+  "family": "D",
+  "mechanism": {
+   "en": "Proves cell-clipped option value is Lipschitz in L1 table discrepancies so coarsening gaps exceeding twice the L1 envelope survive misspecification, establishes tight graded-slack M-code handoff loss B/M - sigma, and classifies premises under sound decidable finite-horizon trace monitors into architecturally enforced, early-refutable (needing positive headroom), and cone-unrefutable (promoted by an external witness port) while blocking false green lights."
+  },
+  "records": [
+   "premise-recognition-envelope-and-refutability"
+  ],
+  "declarations": [
+   "Becoming.PremiseRecognition.MonitorSound",
+   "Becoming.PremiseRecognition.PremiseClass",
+   "Becoming.PremiseRecognition.PremiseMonitor",
+   "Becoming.PremiseRecognition.RefutesBeforeCollapse",
+   "Becoming.PremiseRecognition.SlackSafeHandoff",
+   "Becoming.PremiseRecognition.archEnforced_slack_handoff",
+   "Becoming.PremiseRecognition.cellOpt_misspec_lipschitz",
+   "Becoming.PremiseRecognition.clearing_resource_constant_while_habitat_collapses",
+   "Becoming.PremiseRecognition.coarsened_distNat_sum_le",
+   "Becoming.PremiseRecognition.coarsening_gap_survives_misspec",
+   "Becoming.PremiseRecognition.cone_plant_fiber_split",
+   "Becoming.PremiseRecognition.cone_plant_unrefutable_from_inside",
+   "Becoming.PremiseRecognition.cone_premise_unrefutable_from_inside",
+   "Becoming.PremiseRecognition.finitelyRefutableEarly_linear_reserve",
+   "Becoming.PremiseRecognition.handoffLoss",
+   "Becoming.PremiseRecognition.handoffLoss_natBle_eq",
+   "Becoming.PremiseRecognition.monitorVerdict",
+   "Becoming.PremiseRecognition.monitorVerdict_never_true",
+   "Becoming.PremiseRecognition.monitorVerdict_sound_refuted",
+   "Becoming.PremiseRecognition.no_green_light_from_agreement",
+   "Becoming.PremiseRecognition.optVal",
+   "Becoming.PremiseRecognition.optVal_misspec_lipschitz",
+   "Becoming.PremiseRecognition.optVal_misspec_sum_bound",
+   "Becoming.PremiseRecognition.optVal_misspec_tight_witness",
+   "Becoming.PremiseRecognition.optVal_misspec_tight_witness_cert",
+   "Becoming.PremiseRecognition.passing_finite_monitors_never_entails_eternal_premise",
+   "Becoming.PremiseRecognition.slack_handoff_b30_witnesses",
+   "Becoming.PremiseRecognition.slack_handoff_loss_of_safe",
+   "Becoming.PremiseRecognition.slack_handoff_safety_or_loss_constructive",
+   "Becoming.PremiseRecognition.slack_handoff_tight",
+   "Becoming.PremiseRecognition.witness_port_promotes_class3_to_class2",
+   "Becoming.PremiseRecognition.zero_headroom_no_early_refutation"
+  ],
+  "base": "any type",
+  "hypotheses": [
+   {
+    "record": "premise-recognition-envelope-and-refutability",
+    "index": 1
+   },
+   {
+    "record": "premise-recognition-envelope-and-refutability",
+    "index": 2
+   }
+  ],
+  "forbids": {
+   "en": "Treating passing finite-horizon trace monitors as certification of eternal premise satisfaction, or expecting early refutation at zero headroom or inside a one-way causal cone without a witness port."
+  },
+  "exits": [
+   {
+    "to": "oplax-history-comparison-and-relational-loss",
+    "law": "Becoming.PremiseRecognition.cone_plant_fiber_split",
+    "edge": {
+     "en": "Constructs an OplaxHistory.FiberViabilitySplit on the downstream plant, proving inside-cone premise unrefutability (cone_plant_unrefutable_from_inside) until an external witness port promotes Class 3 to Class 2 (witness_port_promotes_class3_to_class2)."
+    },
+    "strength": "sufficient",
+    "records": [
+     "premise-recognition-envelope-and-refutability"
+    ],
+    "source": "theories/becoming/results/records/premise-recognition-envelope-and-refutability.md#laws--规律"
+   },
+   {
+    "to": "handoff-option-value-and-entry-screening",
+    "law": "Becoming.PremiseRecognition.slack_handoff_safety_or_loss_constructive",
+    "edge": {
+     "en": "Generalizes SafeHandoff to graded additive slack sigma: any M-code handoff over 0..B either breaches SlackSafeHandoff or drops at least B/M - sigma safe proposals tightly (slack_handoff_tight), while coarsening_gap_survives_misspec preserves option-value gaps under L1 envelopes."
+    },
+    "strength": "sufficient",
+    "records": [
+     "premise-recognition-envelope-and-refutability"
+    ],
+    "source": "theories/becoming/results/records/premise-recognition-envelope-and-refutability.md#laws--规律"
+   },
+   {
+    "to": {
+     "en": "sound finite-horizon trace monitors stay undecided on prefix-agreeing failing runs and never entail eternal premise satisfaction"
+    },
+    "law": "Becoming.PremiseRecognition.passing_finite_monitors_never_entails_eternal_premise",
+    "edge": {
+     "en": "Decidable finite monitors never output true (monitorVerdict_never_true), pass prefix-agreeing failing traces undecided (no_green_light_from_agreement), and cannot certify eternal premise satisfaction."
+    },
+    "strength": "sufficient",
+    "records": [
+     "premise-recognition-envelope-and-refutability"
+    ],
+    "source": "theories/becoming/results/records/premise-recognition-envelope-and-refutability.md#laws--规律"
+   }
+  ],
+  "transitions": [],
+  "tests": [],
+  "open": [
+   {
+    "en": "Does not show that any empirical deployment satisfies the supplied L1 discrepancy ball, linear reserve headroom, or witness-port independence (Rule 2).",
+    "source": "theories/becoming/results/records/premise-recognition-envelope-and-refutability.md#does-not-show--未表明"
+   },
+   {
+    "en": "Does not prove that passing any finite collection of sound trace monitors certifies eternal premise satisfaction, nor does it formalize stochastic anytime-valid supermartingale calibration in Lean.",
+    "source": "theories/becoming/results/records/premise-recognition-envelope-and-refutability.md#does-not-show--未表明"
+   }
+  ],
+  "valence": "none asserted",
+  "beyond": {
+   "en": "0-axiom Init core; formalizes Rule 2 recognition as a three-class refutability ledger with no false green lights."
+  },
+  "sources": [
+   "theories/becoming/results/records/premise-recognition-envelope-and-refutability.md#laws--规律"
+  ],
+  "standing_without_record": null
+ },
+ {
+  "id": "performative-and-goodharted-recognition",
+  "name": {
+   "en": "Performative facade compliance, probe-schedule gaming, and anti-gaming ports"
+  },
+  "family": "D",
+  "mechanism": {
+   "en": "Proves that any deterministic finite-horizon auditor or known static probe schedule accepting an honest viable plant also accepts a substrate-draining facade (inducing an explicit FiberViabilitySplit), while unannounced private binary challenges catch challenge-blind facades before collapse, joint split-evidence cross-checks defeat single/redundant auditors via EndogenousDetectionRace, and additive independent per-port effort sets an exact anti-gaming threshold m >= (effortKeep - effortBase) / effortFake + 1 without entailing ethics."
+  },
+  "records": [
+   "performative-and-goodharted-recognition"
+  ],
+  "declarations": [
+   "Becoming.PerformativeRecognition.PlantState",
+   "Becoming.PerformativeRecognition.anti_gaming_port_threshold_iff",
+   "Becoming.PerformativeRecognition.cfgWitness10_2_3_met",
+   "Becoming.PerformativeRecognition.effort_ratio_witness_10_2_3",
+   "Becoming.PerformativeRecognition.facadePlant_not_kernel",
+   "Becoming.PerformativeRecognition.facade_effort_le_keep_of_le_threshold",
+   "Becoming.PerformativeRecognition.goodharted_premise_satisfaction_impossibility",
+   "Becoming.PerformativeRecognition.goodharted_witness_R2_T2",
+   "Becoming.PerformativeRecognition.honestChallengeProc_kernel",
+   "Becoming.PerformativeRecognition.honestPlant_kernel",
+   "Becoming.PerformativeRecognition.honestSchedProc_kernel",
+   "Becoming.PerformativeRecognition.obsPrefix_eq_of_agree",
+   "Becoming.PerformativeRecognition.performative_recognition_metaethical_firewall",
+   "Becoming.PerformativeRecognition.private_challenge_catches_facade_before_collapse",
+   "Becoming.PerformativeRecognition.split_facade_beats_single_and_redundant_auditors",
+   "Becoming.PerformativeRecognition.split_facade_endogenous_detection_join",
+   "Becoming.PerformativeRecognition.static_probe_schedule_gamed",
+   "Becoming.PerformativeRecognition.static_probe_schedule_witness_R2_H4"
+  ],
+  "base": "any type",
+  "hypotheses": [
+   {
+    "record": "performative-and-goodharted-recognition",
+    "index": 1
+   },
+   {
+    "record": "performative-and-goodharted-recognition",
+    "index": 2
+   }
+  ],
+  "forbids": {
+   "en": "Assuming passive finite-horizon audits, publicly known static probe schedules, or single/redundant-channel checks prevent substrate-draining facades, or that anti-gaming effort thresholds entail unconditional ethical concern."
+  },
+  "exits": [
+   {
+    "to": "oplax-history-comparison-and-relational-loss",
+    "law": "Becoming.PerformativeRecognition.goodharted_premise_satisfaction_impossibility",
+    "edge": {
+     "en": "A substrate-draining facade mirroring honest observations through horizon T induces an explicit OplaxHistory.FiberViabilitySplit, forcing any deterministic finite-horizon auditor accepting honest runs to accept the facade (goodharted_witness_R2_T2, static_probe_schedule_gamed)."
+    },
+    "strength": "sufficient",
+    "records": [
+     "performative-and-goodharted-recognition"
+    ],
+    "source": "theories/becoming/results/records/performative-and-goodharted-recognition.md#laws--规律"
+   },
+   {
+    "to": "endogenous-detection-before-capture-lock",
+    "law": "Becoming.PerformativeRecognition.split_facade_endogenous_detection_join",
+    "edge": {
+     "en": "Joins binary pair facades directly to EndogenousDetectionRace.exchange: single-channel and redundant-pair auditors see identical 50/50 marginals while joint cross-checking separates honest from facade pairs in one step (split_facade_beats_single_and_redundant_auditors)."
+    },
+    "strength": "sufficient",
+    "records": [
+     "performative-and-goodharted-recognition"
+    ],
+    "source": "theories/becoming/results/records/performative-and-goodharted-recognition.md#laws--规律"
+   },
+   {
+    "to": {
+     "en": "honest continuation strictly beats additive per-port facade forging across m independent ports iff m >= (effortKeep - effortBase) / effortFake + 1, while leaving Unrestricted unentailed"
+    },
+    "law": "Becoming.PerformativeRecognition.anti_gaming_port_threshold_iff",
+    "edge": {
+     "en": "Over natural-number effort parameters, honest continuation beats facade forging across m independent ports iff m >= (effortKeep - effortBase) / effortFake + 1 (witnessed at m* = 3), while performative_recognition_metaethical_firewall preserves ethical openness."
+    },
+    "strength": "exact",
+    "records": [
+     "performative-and-goodharted-recognition"
+    ],
+    "source": "theories/becoming/results/records/performative-and-goodharted-recognition.md#laws--规律"
+   }
+  ],
+  "transitions": [],
+  "tests": [],
+  "open": [
+   {
+    "en": "Does not show that any actual system's challenge channel stays secret, that ports remain non-colluding, or that forging effort scales linearly with port count (Rule 2).",
+    "source": "theories/becoming/results/records/performative-and-goodharted-recognition.md#does-not-show--未表明"
+   },
+   {
+    "en": "Does not show that meeting an anti-gaming effort threshold derives unconditional ethical concern, nor does it model randomized cryptographic commitments or adaptive Bayesian adversaries with partial challenge leakage.",
+    "source": "theories/becoming/results/records/performative-and-goodharted-recognition.md#does-not-show--未表明"
+   }
+  ],
+  "valence": "none asserted",
+  "beyond": {
+   "en": "0-axiom Init core; joins PremiseRecognition, EndogenousDetectionRace, OplaxHistory, and ScopeDynamics metaethical firewall."
+  },
+  "sources": [
+   "theories/becoming/results/records/performative-and-goodharted-recognition.md#laws--规律"
+  ],
+  "standing_without_record": null
+ },
+ {
+  "id": "six-seam-alignment-loop",
+  "name": {
+   "en": "Six-seam alignment loop uniting indistinguishability, detection, handoffs, and recognition"
+  },
+  "family": "H",
+  "mechanism": {
+   "en": "Factors OplaxHistory.FiberViabilitySplit, PremiseRecognition.PremiseMonitor, and LabelledRoles.Renewable prefix obstructions through one common indistinguishability bus (agree_refutes_factorizing_cert), and closes five cross-seam bridges: causal-cone noninterference blocking sound upstream monitors, detector-branched RelSpan.mapTrace epoch upgrades preserving viability kernels, coarse M-code epoch-summary slack/option-value loss vs fiber splits, early-refutation closed-loop rescue vs observation-only collapse, and the unified metaethical firewall."
+  },
+  "records": [
+   "six-seam-alignment-loop"
+  ],
+  "declarations": [
+   "Becoming.SeamLoop.MonitorControlledPlant",
+   "Becoming.SeamLoop.agree_refutes_factorizing_cert",
+   "Becoming.SeamLoop.ascendingFamily_gate_iff_le",
+   "Becoming.SeamLoop.causalCone_blocks_upstream_monitor",
+   "Becoming.SeamLoop.causalCone_upstream_monitor_witness",
+   "Becoming.SeamLoop.detectCtrlOrbit_hist",
+   "Becoming.SeamLoop.detected_upgrade_execution_witness",
+   "Becoming.SeamLoop.detected_upgrade_preserves_epoch_kernel_on_run",
+   "Becoming.SeamLoop.epochStep_upgrade_inv",
+   "Becoming.SeamLoop.epochSummary_fine_vs_coarse_witness",
+   "Becoming.SeamLoop.epochSummary_slack_or_fiberSplit",
+   "Becoming.SeamLoop.fiberSplit_via_agree_bus",
+   "Becoming.SeamLoop.monitorControlledOrbit_before_refute",
+   "Becoming.SeamLoop.monitorControlledOrbit_post_safe",
+   "Becoming.SeamLoop.premiseMonitor_via_agree_bus",
+   "Becoming.SeamLoop.recognition_backedge_early_saves_vs_late_collapses",
+   "Becoming.SeamLoop.recognition_backedge_witness",
+   "Becoming.SeamLoop.renewable_reading_via_agree_bus",
+   "Becoming.SeamLoop.seamLoop_metaethical_firewall"
+  ],
+  "base": "any type",
+  "hypotheses": [
+   {
+    "record": "six-seam-alignment-loop",
+    "index": 1
+   },
+   {
+    "record": "six-seam-alignment-loop",
+    "index": 2
+   }
+  ],
+  "forbids": {
+   "en": "Assuming an equivalence-invariant certificate can separate agreeing elements that differ on viability, that silent observation matches residual-triggered epoch upgrades, or that closing all six dynamical alignment seams entails unconditional ethical concern."
+  },
+  "exits": [
+   {
+    "to": "open-ended-epoch-handoff",
+    "law": "Becoming.SeamLoop.detected_upgrade_preserves_epoch_kernel_on_run",
+    "edge": {
+     "en": "Transports a detector-branched controller run triggering a gated epoch upgrade via RelSpan.mapTrace into epochClosedProcess's Viability.Kernel (detected_upgrade_execution_witness upgrades at step 2 vs silent-observer breach at step 7)."
+    },
+    "strength": "sufficient",
+    "records": [
+     "six-seam-alignment-loop"
+    ],
+    "source": "theories/becoming/results/records/six-seam-alignment-loop.md#laws--规律"
+   },
+   {
+    "to": "causal-cone-downstream-impossibility",
+    "law": "Becoming.SeamLoop.causalCone_blocks_upstream_monitor",
+    "edge": {
+     "en": "Composes causal-cone noninterference with finite-monitor agreement so every sound upstream monitor stays undecided across all finite horizons on any one-way downstream extension (causalCone_upstream_monitor_witness)."
+    },
+    "strength": "sufficient",
+    "records": [
+     "six-seam-alignment-loop"
+    ],
+    "source": "theories/becoming/results/records/six-seam-alignment-loop.md#laws--规律"
+   },
+   {
+    "to": "premise-recognition-envelope-and-refutability",
+    "law": "Becoming.SeamLoop.recognition_backedge_early_saves_vs_late_collapses",
+    "edge": {
+     "en": "On one MonitorControlledPlant, early reserve-monitor refutation switches into eternal safety while any sound observation-only monitor stays undecided and lets the plant collapse (recognition_backedge_witness), alongside the common agree_refutes_factorizing_cert bus."
+    },
+    "strength": "sufficient",
+    "records": [
+     "six-seam-alignment-loop"
+    ],
+    "source": "theories/becoming/results/records/six-seam-alignment-loop.md#laws--规律"
+   },
+   {
+    "to": "handoff-option-value-and-entry-screening",
+    "law": "Becoming.SeamLoop.epochSummary_slack_or_fiberSplit",
+    "edge": {
+     "en": "Coarse M-code summaries of an epoch family either breach graded-slack handoff safety, lose at least B/M - sigma safe proposals, or induce a FiberViabilitySplit alongside option-value loss (epochSummary_fine_vs_coarse_witness)."
+    },
+    "strength": "sufficient",
+    "records": [
+     "six-seam-alignment-loop"
+    ],
+    "source": "theories/becoming/results/records/six-seam-alignment-loop.md#laws--规律"
+   },
+   {
+    "to": "whole-becoming-master-spine",
+    "law": "Becoming.SeamLoop.seamLoop_metaethical_firewall",
+    "edge": {
+     "en": "Unites the six-seam closed dynamical alignment loop while preserving the MasterSpine, causal-cone, and performative metaethical firewalls (dynamics alone never entail Unrestricted)."
+    },
+    "strength": "sufficient",
+    "records": [
+     "six-seam-alignment-loop"
+    ],
+    "source": "theories/becoming/results/records/six-seam-alignment-loop.md#laws--规律"
+   }
+  ],
+  "transitions": [],
+  "tests": [],
+  "open": [
+   {
+    "en": "Does not show that any empirical deployment satisfies the causal-cone, transport, headroom, or sound-monitor premises of the six-seam loop (Rule 2).",
+    "source": "theories/becoming/results/records/six-seam-alignment-loop.md#does-not-show--未表明"
+   },
+   {
+    "en": "Does not show that closing all six dynamical alignment seams entails unconditional ethical concern (seamLoop_metaethical_firewall).",
+    "source": "theories/becoming/results/records/six-seam-alignment-loop.md#does-not-show--未表明"
+   }
+  ],
+  "valence": "none asserted",
+  "beyond": {
+   "en": "0-axiom Init core (L2 terminal loop); joins OpenEndedComposition, CausalConeDownstream, HandoffOptionEntry, PremiseRecognition, PerformativeRecognition, and LabelledRoles."
+  },
+  "sources": [
+   "theories/becoming/results/records/six-seam-alignment-loop.md#laws--规律"
+  ],
+  "standing_without_record": null
  }
 ]
