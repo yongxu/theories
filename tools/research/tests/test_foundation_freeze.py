@@ -51,19 +51,17 @@ def _build_synthetic_repo(root: Path, *, post_surgery_clean: bool = True) -> dic
         "# Lean Foundation v1 Freeze Charter\n\n*AI-written synthetic test charter.*\n",
     )
 
-    # Minimal 08-METHOD.md with ranked open items 1..12
     ranked_lines = [
         '<a id="open-items-ranked"></a>',
         "### Open items, ranked",
         "",
     ]
     for idx in range(1, 13):
-        title = spec["open_frontier"]["ranked_open_items_mapping"][str(idx)]["title"]
-        ranked_lines.append(f"{idx}. **{title}** (further proof).")
+        item = spec["open_frontier"]["ranked_open_items_mapping"][str(idx)]
+        ranked_lines.append(f"{idx}. **{item['title']}** ({item['class_in_08_method']}).")
     ranked_lines.extend(["", '<a id="further-proofs"></a>', ""])
     _write_text(root / spec["paths"]["method_chapter"], "\n".join(ranked_lines))
 
-    # Tier C runtime/replay/tamper files
     bar3 = next(b for b in spec["freeze_bar"] if b["id"] == "bar_3_three_tier_contracts")
     tier_c_cfg = bar3["tier_c"]
     (root / tier_c_cfg["runtime_dir"]).mkdir(parents=True, exist_ok=True)
@@ -72,16 +70,17 @@ def _build_synthetic_repo(root: Path, *, post_surgery_clean: bool = True) -> dic
     for suite_rel in tier_c_cfg["tamper_suites"]:
         _write_text(root / suite_rel, "# synthetic tamper suite\n")
 
-    # Flagship & surgery-tracked Lean files (plus any required_core_modules)
     bar1 = next(b for b in spec["freeze_bar"] if b["id"] == "bar_1_six_seam_loop")
     bar2 = next(b for b in spec["freeze_bar"] if b["id"] == "bar_2_subtraction_honesty_surgery")
     req_core = list(bar1["required_core_modules"])
 
-    lean_texts: dict[str, str] = {}
     for rel in set(spec["flagship_lean_files"]) | set(bar2["surgery_tracked_lean_files"]):
         extra = ""
         if rel.endswith("EndogenousDetectionRace.lean") and post_surgery_clean:
-            extra = "\n-- Part C: endogenous discovery\ntheorem partC_endogenousDiscovery : True := trivial\n"
+            extra = (
+                "\n-- Part C: endogenous discovery\n"
+                "theorem partC_endogenousDiscovery (n : Nat) : n = n := rfl\n"
+            )
         if rel.endswith("MasterSpine.lean") and not post_surgery_clean:
             extra = "\ndef hollowCheck : Prop := (fun _ : Unit => True) ()\n"
         body = (
@@ -91,9 +90,7 @@ def _build_synthetic_repo(root: Path, *, post_surgery_clean: bool = True) -> dic
             + extra
         )
         _write_text(root / rel, body)
-        lean_texts[rel] = body
 
-    # Tier A: core becoming-verification.json + matching source_paths / source_sha256
     verif_path = root / spec["paths"]["core_verification"]
     lean_base_dir = verif_path.parent.parent
     source_paths: dict[str, str] = {}
@@ -139,7 +136,6 @@ def _build_synthetic_repo(root: Path, *, post_surgery_clean: bool = True) -> dic
     }
     _write_json(verif_path, verif)
 
-    # Tier B: 18 fresh periphery modules (16 Mathlib + 2 non-Mathlib)
     lean_root = (root / spec["paths"]["periphery_manifest"]).parent
     periph_entries = []
     for i in range(18):
@@ -171,7 +167,6 @@ def _build_synthetic_repo(root: Path, *, post_surgery_clean: bool = True) -> dic
         )
     _write_json(root / spec["paths"]["periphery_manifest"], {"version": 1, "modules": periph_entries})
 
-    # Completion COVERAGE.json & COMPLETION.md
     _write_json(
         root / spec["paths"]["coverage_json"],
         {
@@ -230,9 +225,11 @@ class FoundationFreezeVerifierTest(unittest.TestCase):
         self.assertTrue(report["tier_a_core"]["core_compiles_from_prelude"])
         self.assertEqual(report["tier_a_core"]["remaining_unpinned_market_names"], [])
         self.assertEqual(report["tier_b_periphery"]["total"], 18)
+        self.assertEqual(report["tier_b_periphery"]["unique_modules"], 18)
         self.assertEqual(report["tier_b_periphery"]["stale_count"], 0)
         self.assertEqual(report["tier_c"]["missing_paths"], [])
         self.assertEqual(report["open_frontier"]["ranked_open_items_missing"], [])
+        self.assertEqual(report["open_frontier"]["extra_mapping_keys"], [])
         self.assertEqual(report["open_frontier"]["missing_buckets"], [])
         self.assertEqual(report["open_frontier"]["unresolved_bucket_entry_ids"], [])
         self.assertEqual(report["flagship_scan"]["forbidden_hits_total"], 0)
@@ -276,14 +273,33 @@ class FoundationFreezeVerifierTest(unittest.TestCase):
             self.assertFalse(report2["ok"])
             self.assertTrue(any("core_compiles_from_prelude" in e for e in report2["base_errors"]))
 
-    def test_tamper_tier_a_incomplete_modules_toolchain_or_stale_hash_rejected(self) -> None:
+    def test_tamper_tier_a_incomplete_modules_toolchain_closure_or_stale_hash_rejected(self) -> None:
         with tempfile.TemporaryDirectory(prefix="freeze-tier-a-audit-") as tmp:
             root = Path(tmp)
             spec = _build_synthetic_repo(root, post_surgery_clean=True)
             verif_path = root / spec["paths"]["core_verification"]
             orig_verif = json.loads(verif_path.read_text(encoding="utf-8"))
 
-            # Empty module dict [{}] + wrong toolchain
+            # Missing core_closure must fail (no silent fallback)
+            bad_closure = copy.deepcopy(orig_verif)
+            del bad_closure["core_closure"]
+            _write_json(verif_path, bad_closure)
+            rep_c = cff.evaluate_freeze(root, strict_post_surgery=False)
+            self.assertFalse(rep_c["base_invariants_ok"])
+            self.assertTrue(any("core_closure" in e for e in rep_c["base_errors"]))
+
+            # Removed kernel_checked and emptied non-barrel declarations must fail
+            bad_kc = copy.deepcopy(orig_verif)
+            del bad_kc["modules"][0]["kernel_checked"]
+            bad_kc["modules"][0]["declarations"] = []
+            bad_kc["modules"][0]["axiom_dependencies"] = {}
+            _write_json(verif_path, bad_kc)
+            rep_kc = cff.evaluate_freeze(root, strict_post_surgery=False)
+            self.assertFalse(rep_kc["base_invariants_ok"])
+            self.assertTrue(any("kernel_checked=True" in e for e in rep_kc["base_errors"]))
+            self.assertTrue(any("0 declarations" in e for e in rep_kc["base_errors"]))
+
+            # Wrong toolchain + empty module dict [{}]
             bad1 = copy.deepcopy(orig_verif)
             bad1["toolchain"] = "leanprover/lean4:v4.0.0"
             bad1["modules"] = [{}]
@@ -291,15 +307,6 @@ class FoundationFreezeVerifierTest(unittest.TestCase):
             rep1 = cff.evaluate_freeze(root, strict_post_surgery=False)
             self.assertFalse(rep1["base_invariants_ok"])
             self.assertTrue(any("toolchain" in e for e in rep1["base_errors"]))
-            self.assertTrue(any("missing audited entries" in e for e in rep1["base_errors"]))
-
-            # Missing axiom_dependencies entry for declaration
-            bad2 = copy.deepcopy(orig_verif)
-            bad2["modules"][0]["axiom_dependencies"] = {}
-            _write_json(verif_path, bad2)
-            rep2 = cff.evaluate_freeze(root, strict_post_surgery=False)
-            self.assertFalse(rep2["base_invariants_ok"])
-            self.assertTrue(any("incomplete declaration axiom_dependencies" in e for e in rep2["base_errors"]))
 
             # Stale Tier A .lean source hash
             _write_json(verif_path, orig_verif)
@@ -309,7 +316,7 @@ class FoundationFreezeVerifierTest(unittest.TestCase):
             self.assertFalse(rep3["base_invariants_ok"])
             self.assertGreater(rep3["tier_a_core"]["stale_source_count"], 0)
 
-    def test_tamper_stale_duplicate_or_malformed_periphery_rejected(self) -> None:
+    def test_tamper_stale_duplicate_null_or_shared_periphery_rejected(self) -> None:
         with tempfile.TemporaryDirectory(prefix="freeze-periph-tamper-") as tmp:
             root = Path(tmp)
             spec = _build_synthetic_repo(root, post_surgery_clean=True)
@@ -326,22 +333,64 @@ class FoundationFreezeVerifierTest(unittest.TestCase):
             self.assertEqual(rep1["tier_b_periphery"]["stale_count"], 1)
             target_lean.write_text(orig_text, encoding="utf-8")
 
-            # Receipt root replaced by empty JSON list []
+            # JSON null receipt must be rejected
             rec0_path = lean_root / orig_manifest["modules"][0]["receipt"]
             orig_rec0 = rec0_path.read_text(encoding="utf-8")
+            rec0_path.write_text("null\n", encoding="utf-8")
+            rep_null = cff.evaluate_freeze(root, strict_post_surgery=False)
+            self.assertFalse(rep_null["base_invariants_ok"])
+            self.assertIn("PeriphMod00", rep_null["tier_b_periphery"]["stale"])
+
+            # JSON [] receipt must be rejected
             _write_json(rec0_path, [])
-            rep2 = cff.evaluate_freeze(root, strict_post_surgery=False)
-            self.assertFalse(rep2["base_invariants_ok"])
-            self.assertIn("PeriphMod00", rep2["tier_b_periphery"]["stale"])
+            rep_list = cff.evaluate_freeze(root, strict_post_surgery=False)
+            self.assertFalse(rep_list["base_invariants_ok"])
+            self.assertIn("PeriphMod00", rep_list["tier_b_periphery"]["stale"])
             rec0_path.write_text(orig_rec0, encoding="utf-8")
 
-            # 18 duplicate copies of one valid manifest entry
+            # Pointing PeriphMod01 at PeriphMod00's source & receipt must be rejected
+            aliased = copy.deepcopy(orig_manifest)
+            aliased["modules"][1]["source"] = orig_manifest["modules"][0]["source"]
+            aliased["modules"][1]["receipt"] = orig_manifest["modules"][0]["receipt"]
+            _write_json(manifest_path, aliased)
+            rep_alias = cff.evaluate_freeze(root, strict_post_surgery=False)
+            self.assertFalse(rep_alias["base_invariants_ok"])
+            self.assertIn("PeriphMod01", rep_alias["tier_b_periphery"]["stale"])
+
+            # 18 duplicate copies of one module name
             dup_manifest = copy.deepcopy(orig_manifest)
             dup_manifest["modules"] = [copy.deepcopy(orig_manifest["modules"][0]) for _ in range(18)]
             _write_json(manifest_path, dup_manifest)
-            rep3 = cff.evaluate_freeze(root, strict_post_surgery=False)
-            self.assertFalse(rep3["base_invariants_ok"])
-            self.assertTrue(any("duplicate module entry" in e for e in rep3["base_errors"]))
+            rep_dup = cff.evaluate_freeze(root, strict_post_surgery=False)
+            self.assertFalse(rep_dup["base_invariants_ok"])
+            self.assertTrue(any("duplicate module entry" in e for e in rep_dup["base_errors"]))
+
+    def test_tamper_tier_b_wrong_exact_counts_rejected(self) -> None:
+        with tempfile.TemporaryDirectory(prefix="freeze-periph-counts-") as tmp:
+            root = Path(tmp)
+            spec = _build_synthetic_repo(root, post_surgery_clean=True)
+            manifest_path = root / spec["paths"]["periphery_manifest"]
+            manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+            lean_root = manifest_path.parent
+
+            # Add a 19th Mathlib entry (17 + 2): exact 18/18 contract must reject
+            src18 = "periph_18/PeriphMod18.lean"
+            rec18 = "periph_18/periphmod18-verification.json"
+            body18 = "-- PeriphMod18\ntheorem ok_18 : True := trivial\n"
+            _write_text(lean_root / src18, body18)
+            _write_json(
+                lean_root / rec18,
+                {"status": "passed", "utc": "20261125T132101.151017Z", "source_paths": {"PeriphMod18": src18}, "source_sha256": {"PeriphMod18": _sha256(body18)}},
+            )
+            manifest["modules"].append(
+                {"module": "PeriphMod18", "region": "knowing", "toolchain": "leanprover/lean4:v4.30.0-rc2", "mathlib": True, "source": src18, "receipt": rec18, "checker": "periph_18/check.py", "record": "rec-18"}
+            )
+            _write_json(manifest_path, manifest)
+
+            rep = cff.evaluate_freeze(root, strict_post_surgery=False)
+            self.assertFalse(rep["base_invariants_ok"])
+            self.assertTrue(any("expected exactly 18" in e for e in rep["base_errors"]))
+            self.assertTrue(any("expected exactly 16" in e for e in rep["base_errors"]))
 
     def test_tamper_tier_c_missing_suite_rejected(self) -> None:
         with tempfile.TemporaryDirectory(prefix="freeze-tier-c-") as tmp:
@@ -355,16 +404,40 @@ class FoundationFreezeVerifierTest(unittest.TestCase):
             self.assertFalse(rep["base_invariants_ok"])
             self.assertIn(bar3["tier_c"]["tamper_suites"][0], rep["tier_c"]["missing_paths"])
 
-    def test_tamper_open_items_and_bucket_entry_resolution_rejected(self) -> None:
+    def test_tamper_open_items_canonical_buckets_and_titles_rejected(self) -> None:
         with tempfile.TemporaryDirectory(prefix="freeze-bucket-tamper-") as tmp:
             root = Path(tmp)
             spec = _build_synthetic_repo(root, post_surgery_clean=True)
             spec_path = root / "_process/FOUNDATION-FREEZE-v1.json"
 
+            # Dropping Bucket C from BOTH required_buckets and buckets must fail canonical check
+            bad_drop_c = copy.deepcopy(spec)
+            bar4 = next(b for b in bad_drop_c["freeze_bar"] if b["id"] == "bar_4_open_frontier_classification")
+            bar4["required_buckets"] = ["outside_lean_by_theorem", "deferred_post_v1"]
+            del bad_drop_c["open_frontier"]["buckets"]["empirical_crack_maintenance_channel"]
+            _write_json(spec_path, bad_drop_c)
+            rep_c = cff.evaluate_freeze(root, strict_post_surgery=False)
+            self.assertFalse(rep_c["base_invariants_ok"])
+            self.assertIn("empirical_crack_maintenance_channel", rep_c["open_frontier"]["missing_buckets"])
+
+            # Wrong title/class on item 4 + extra item "13" must fail
+            bad_meta = copy.deepcopy(spec)
+            bad_meta["open_frontier"]["ranked_open_items_mapping"]["4"]["title"] = "Wrong title"
+            bad_meta["open_frontier"]["ranked_open_items_mapping"]["4"]["class_in_08_method"] = "further proof"
+            bad_meta["open_frontier"]["ranked_open_items_mapping"]["13"] = copy.deepcopy(
+                bad_meta["open_frontier"]["ranked_open_items_mapping"]["1"]
+            )
+            _write_json(spec_path, bad_meta)
+            rep_meta = cff.evaluate_freeze(root, strict_post_surgery=False)
+            self.assertFalse(rep_meta["base_invariants_ok"])
+            self.assertIn("13", rep_meta["open_frontier"]["extra_mapping_keys"])
+            self.assertTrue(any("item 4 title" in e for e in rep_meta["base_errors"]))
+            self.assertTrue(any("item 4 class" in e for e in rep_meta["base_errors"]))
+
             # Remove ranked item 12 from BOTH JSON required_ranked_open_items AND mapping: 08-METHOD still enforces it
             bad1 = copy.deepcopy(spec)
-            bar4 = next(b for b in bad1["freeze_bar"] if b["id"] == "bar_4_open_frontier_classification")
-            bar4["required_ranked_open_items"] = list(range(1, 12))
+            bar4_b1 = next(b for b in bad1["freeze_bar"] if b["id"] == "bar_4_open_frontier_classification")
+            bar4_b1["required_ranked_open_items"] = list(range(1, 12))
             del bad1["open_frontier"]["ranked_open_items_mapping"]["12"]
             _write_json(spec_path, bad1)
             rep1 = cff.evaluate_freeze(root, strict_post_surgery=False)
@@ -378,14 +451,6 @@ class FoundationFreezeVerifierTest(unittest.TestCase):
             rep2 = cff.evaluate_freeze(root, strict_post_surgery=False)
             self.assertFalse(rep2["ok"])
             self.assertTrue(any("unknown bucket_entry_id" in e for e in rep2["base_errors"]))
-
-            # Remove required bucket empirical_crack_maintenance_channel
-            bad3 = copy.deepcopy(spec)
-            del bad3["open_frontier"]["buckets"]["empirical_crack_maintenance_channel"]
-            _write_json(spec_path, bad3)
-            rep3 = cff.evaluate_freeze(root, strict_post_surgery=False)
-            self.assertFalse(rep3["ok"])
-            self.assertIn("empirical_crack_maintenance_channel", rep3["open_frontier"]["missing_buckets"])
 
     def test_tamper_sorry_admit_native_decide_injection_rejected(self) -> None:
         with tempfile.TemporaryDirectory(prefix="freeze-sorry-tamper-") as tmp:
@@ -401,12 +466,11 @@ class FoundationFreezeVerifierTest(unittest.TestCase):
                 self.assertGreaterEqual(report["flagship_scan"]["forbidden_hits_total"], 1)
                 self.assertTrue(any(token in err for err in report["base_errors"]))
 
-    def test_strict_post_surgery_multiline_hollow_and_comment_only_part_c_caught(self) -> None:
-        with tempfile.TemporaryDirectory(prefix="freeze-strict-test-") as tmp:
+    def test_strict_post_surgery_multiline_and_parenthesized_hollow_caught(self) -> None:
+        with tempfile.TemporaryDirectory(prefix="freeze-hollow-test-") as tmp:
             root = Path(tmp)
             spec = _build_synthetic_repo(root, post_surgery_clean=True)
 
-            # Clean synthetic repo passes BOTH default and --strict-post-surgery under -O
             proc_ok = subprocess.run(
                 [sys.executable, "-B", "-O", str(CHECKER_PATH), "--repo-root", str(root), "--strict-post-surgery"],
                 text=True,
@@ -417,28 +481,63 @@ class FoundationFreezeVerifierTest(unittest.TestCase):
             rep_ok = json.loads(proc_ok.stdout)
             self.assertTrue(rep_ok["ok"])
             self.assertTrue(rep_ok["post_surgery_ready"])
-            self.assertEqual(rep_ok["post_surgery_gaps"], [])
 
-            # Inject MULTI-LINE hollow firewall into MasterSpine.lean
             ms_path = root / spec["flagship_lean_files"][0]
             ms_orig = ms_path.read_text(encoding="utf-8")
-            ms_path.write_text(
-                ms_orig + "\ntheorem hollow_fw : (fun _ : Unit =>\n  True) () := trivial\n",
-                encoding="utf-8",
-            )
+
+            # Parenthesized `fun (_ : Unit) => True`
+            ms_path.write_text(ms_orig + "\ntheorem hollow_p : (fun (_ : Unit) => True) () := trivial\n", encoding="utf-8")
+            rep_p = cff.evaluate_freeze(root, strict_post_surgery=True)
+            self.assertFalse(rep_p["ok"])
+            self.assertEqual(rep_p["flagship_scan"]["hollow_firewall_hits_total"], 1)
+
+            # Multiline `fun _ : Unit =>\n True`
+            ms_path.write_text(ms_orig + "\ntheorem hollow_ml : (fun _ : Unit =>\n  True) () := trivial\n", encoding="utf-8")
             rep_ml = cff.evaluate_freeze(root, strict_post_surgery=True)
             self.assertFalse(rep_ml["ok"])
             self.assertEqual(rep_ml["flagship_scan"]["hollow_firewall_hits_total"], 1)
-            self.assertTrue(any("hollow firewall" in g for g in rep_ml["post_surgery_gaps"]))
-            ms_path.write_text(ms_orig, encoding="utf-8")
 
-            # Replace Part C declaration with comment-only "-- Part C still pending"
+            # Untyped `fun _ => True` supplied directly to K6EthicsFirewallProp
+            ms_path.write_text(ms_orig + "\ndef fw_bad := K6EthicsFirewallProp p f (fun _ => True)\n", encoding="utf-8")
+            rep_u = cff.evaluate_freeze(root, strict_post_surgery=True)
+            self.assertFalse(rep_u["ok"])
+            self.assertEqual(rep_u["flagship_scan"]["hollow_firewall_hits_total"], 1)
+
+    def test_strict_post_surgery_part_c_rejects_comment_or_trivial_stub_and_accepts_namespace_partc(self) -> None:
+        with tempfile.TemporaryDirectory(prefix="freeze-partc-test-") as tmp:
+            root = Path(tmp)
+            spec = _build_synthetic_repo(root, post_surgery_clean=True)
             edr_path = root / spec["flagship_lean_files"][6]
+            verif_path = root / spec["paths"]["core_verification"]
+
+            # 1. Comment-only Part C rejected
             _write_text(edr_path, "-- Part C still pending: endogenousDiscovery\ntheorem other : True := trivial\n")
-            rep_part_c = cff.evaluate_freeze(root, strict_post_surgery=True)
-            self.assertFalse(rep_part_c["ok"])
-            self.assertFalse(rep_part_c["flagship_scan"]["part_c_promoted"])
-            self.assertTrue(any("Part C" in g for g in rep_part_c["post_surgery_gaps"]))
+            rep_cmt = cff.evaluate_freeze(root, strict_post_surgery=True)
+            self.assertFalse(rep_cmt["ok"])
+            self.assertFalse(rep_cmt["flagship_scan"]["part_c_promoted"])
+
+            # 2. Trivial `: True := trivial` stub rejected even with matching name in receipt
+            _write_text(edr_path, "theorem partC_endogenousDiscovery : True := trivial\n")
+            rep_triv = cff.evaluate_freeze(root, strict_post_surgery=True)
+            self.assertFalse(rep_triv["ok"])
+            self.assertFalse(rep_triv["flagship_scan"]["part_c_promoted"])
+            self.assertIn("partC_endogenousDiscovery", rep_triv["flagship_scan"]["part_c_rejected_trivial"])
+
+            # 3. `namespace PartC` + non-trivial theorem backed by receipt passes
+            ns_src = "namespace PartC\ntheorem discovery_sep (n : Nat) : n = n := rfl\nend PartC\n"
+            _write_text(edr_path, ns_src)
+            verif = json.loads(verif_path.read_text(encoding="utf-8"))
+            verif["source_sha256"]["Becoming.EndogenousDetectionRace"] = _sha256(ns_src)
+            for mod_e in verif["modules"]:
+                if mod_e["module"] == "Becoming.EndogenousDetectionRace":
+                    mod_e["declarations"] = [{"kind": "theorem", "name": "Becoming.EndogenousDetectionRace.PartC.discovery_sep"}]
+                    mod_e["axiom_dependencies"] = {"Becoming.EndogenousDetectionRace.PartC.discovery_sep": []}
+            _write_json(verif_path, verif)
+
+            rep_ns = cff.evaluate_freeze(root, strict_post_surgery=True)
+            self.assertTrue(rep_ns["ok"], rep_ns)
+            self.assertTrue(rep_ns["flagship_scan"]["part_c_promoted"])
+            self.assertIn("PartC.discovery_sep", rep_ns["flagship_scan"]["part_c_receipt_matched"])
 
 
 if __name__ == "__main__":

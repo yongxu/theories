@@ -3,29 +3,25 @@
 
 Reads `_process/FOUNDATION-FREEZE-v1.json` and inspects live repository state:
   - Tier A core receipt (`becoming-verification.json`): status, toolchain,
-    `core_compiles_from_prelude`, complete declaration-level `0` nonempty
-    authored axioms across all reported modules, live SHA-256 freshness across
-    every `source_paths` entry, required flagship core modules, and `market_names` debt.
-  - Tier B periphery manifest (`periphery-manifest.json`): expected entry count,
-    unique modules, Mathlib vs non-Mathlib split, and SHA-256 freshness across
-    every receipt's non-empty `source_paths` (`0` stale, non-dict roots rejected).
+    `core_compiles_from_prelude`, explicit `core_closure`, `kernel_checked=True`
+    and complete declaration-level `0` nonempty authored axioms across all modules,
+    live SHA-256 freshness across exact `core_closure` `source_paths`, required
+    flagship core modules, and `market_names` debt.
+  - Tier B periphery manifest (`periphery-manifest.json`): exact entry count and
+    16 Mathlib / 2 non-Mathlib split, unique `(module, source, receipt)` 1-to-1
+    bindings, valid JSON-object receipts, and non-empty SHA-256 freshness (`0` stale).
   - Tier C runtime/auditor/replay/tamper paths: all configured artifacts exist.
   - Completion criterion (`COVERAGE.json` / `COMPLETION.md`): K1-K7 met with `0` findings.
-  - Open-frontier 3-bucket classification: parses `08-METHOD.md#open-items-ranked`
-    directly and verifies all ranked open items map to valid bucket entry IDs.
+  - Open-frontier 3-bucket classification: locks all 3 canonical buckets, parses
+    `08-METHOD.md#open-items-ranked` items, titles, and classes directly, rejects
+    missing/extra mappings, and resolves all `bucket_entry_ids`.
   - Flagship & surgery-tracked Lean files: comment-stripped scan for forbidden
-    tokens (`sorry`, `admit`, `native_decide`), multi-line hollow
-    `fun _ : Unit => True` firewalls, and comment-stripped + receipt-backed
-    `EndogenousDetectionRace` Part C promotion status.
+    tokens (`sorry`, `admit`, `native_decide`), multi-line/parenthesized hollow
+    `fun _ : Unit => True` firewalls, and comment-stripped, non-trivial `: != True`,
+    receipt-backed `EndogenousDetectionRace` Part C promotion status.
 
 Strictly `-O`-safe: uses explicit conditionals (zero `assert` statements).
 Outputs structured JSON to stdout.
-
-Modes:
-  default               Exits 0 iff all base invariants hold; reports `post_surgery_ready`
-                        accurately (e.g. `false` while pre-surgery debt exists).
-  --strict-post-surgery Exits 0 iff all base invariants AND all post-surgery criteria hold
-                        (0 hollow firewalls, Part C promoted, 0 unpinned market-name debt).
 """
 from __future__ import annotations
 
@@ -41,6 +37,12 @@ sys.dont_write_bytecode = True
 
 DEFAULT_SPEC_REL = "_process/FOUNDATION-FREEZE-v1.json"
 
+CANONICAL_BUCKETS = (
+    "outside_lean_by_theorem",
+    "deferred_post_v1",
+    "empirical_crack_maintenance_channel",
+)
+
 _STRIP_NEXT = {
     "code": re.compile(r"--|/-|\""),
     "string": re.compile(r"\""),
@@ -50,6 +52,8 @@ _STRIP_NEXT = {
 _DECL_NAME_RE = re.compile(
     r"\b(?:theorem|lemma|def|structure|inductive)\s+([A-Za-z0-9_'.]+)"
 )
+_DECL_END_RE = re.compile(r":=|\bwhere\b")
+_TRIVIAL_TRUE_TYPE_RE = re.compile(r":\s*True\s*$", re.S)
 
 
 def _blank_preserve_newlines(text: str) -> str:
@@ -122,7 +126,7 @@ def _find_bar(spec: dict[str, Any], bar_id: str) -> dict[str, Any]:
 def _parse_ranked_open_items_from_method(
     method_path: Path,
     base_errors: list[str],
-) -> dict[int, str]:
+) -> dict[int, tuple[str, str]]:
     if not method_path.is_file():
         base_errors.append(f"missing method chapter for ranked open items: {method_path.as_posix()}")
         return {}
@@ -135,9 +139,9 @@ def _parse_ranked_open_items_from_method(
         return {}
     end_idx = text.find(end_anchor, start_idx)
     section = text[start_idx:end_idx] if end_idx > start_idx else text[start_idx:]
-    parsed: dict[int, str] = {}
-    for m in re.finditer(r"^\s*(\d+)\.\s+\*\*(.+?)\*\*", section, re.M):
-        parsed[int(m.group(1))] = m.group(2).strip()
+    parsed: dict[int, tuple[str, str]] = {}
+    for m in re.finditer(r"^\s*(\d+)\.\s+\*\*(.+?)\*\*\s*\(([^);]+)", section, re.M):
+        parsed[int(m.group(1))] = (m.group(2).strip(), m.group(3).strip())
     if not parsed:
         base_errors.append("08-METHOD.md#open-items-ranked yielded 0 ranked numbered items")
     return parsed
@@ -171,13 +175,12 @@ def check_spec_and_open_frontier(
         bar_ids = [b.get("id", "") for b in freeze_bar if isinstance(b, dict)]
 
     bar4 = _find_bar(spec, "bar_4_open_frontier_classification")
-    required_buckets = bar4.get("required_buckets")
-    if not isinstance(required_buckets, list) or not required_buckets:
-        required_buckets = [
-            "outside_lean_by_theorem",
-            "deferred_post_v1",
-            "empirical_crack_maintenance_channel",
-        ]
+    cfg_buckets = bar4.get("required_buckets")
+    if not isinstance(cfg_buckets, list) or set(cfg_buckets) != set(CANONICAL_BUCKETS):
+        base_errors.append(
+            f"bar_4 required_buckets must match canonical 3 buckets {list(CANONICAL_BUCKETS)}, got {cfg_buckets!r}"
+        )
+    required_buckets = list(CANONICAL_BUCKETS)
 
     method_rel = paths_cfg.get("method_chapter", "theories/becoming/chapters/08-METHOD.md")
     parsed_method_items = _parse_ranked_open_items_from_method(repo_root / method_rel, base_errors)
@@ -189,12 +192,10 @@ def check_spec_and_open_frontier(
             if isinstance(x, int):
                 cfg_items.add(x)
 
-    if parsed_method_items:
-        missing_in_cfg = sorted(set(parsed_method_items.keys()) - cfg_items)
-        if missing_in_cfg:
-            base_errors.append(
-                f"bar_4 required_ranked_open_items missing 08-METHOD.md item(s): {missing_in_cfg}"
-            )
+    if parsed_method_items and cfg_items != set(parsed_method_items.keys()):
+        base_errors.append(
+            f"bar_4 required_ranked_open_items {sorted(cfg_items)} disagrees with 08-METHOD.md items {sorted(parsed_method_items.keys())}"
+        )
     required_items = sorted(set(parsed_method_items.keys()) | cfg_items)
 
     open_frontier = spec.get("open_frontier")
@@ -231,6 +232,7 @@ def check_spec_and_open_frontier(
                         entry_id_to_bucket[eid] = bname
 
     missing_items: list[int] = []
+    extra_mapping_keys: list[str] = []
     invalid_item_buckets: list[str] = []
     unresolved_bucket_entry_ids: list[str] = []
     valid_bucket_set = set(required_buckets)
@@ -238,6 +240,12 @@ def check_spec_and_open_frontier(
         base_errors.append("open_frontier.ranked_open_items_mapping missing or not an object")
         missing_items = list(required_items)
     else:
+        expected_key_strs = {str(n) for n in required_items}
+        extra_mapping_keys = sorted(set(mapping_obj.keys()) - expected_key_strs)
+        if extra_mapping_keys:
+            base_errors.append(
+                f"open_frontier.ranked_open_items_mapping has unexpected extra key(s): {extra_mapping_keys}"
+            )
         for item_num in required_items:
             key = str(item_num)
             info = mapping_obj.get(key)
@@ -245,6 +253,17 @@ def check_spec_and_open_frontier(
                 missing_items.append(int(item_num))
                 base_errors.append(f"open_frontier missing classification for 08-METHOD ranked item {item_num}")
                 continue
+            if item_num in parsed_method_items:
+                exp_title, exp_cls = parsed_method_items[item_num]
+                if info.get("title") != exp_title:
+                    base_errors.append(
+                        f"open_frontier item {item_num} title {info.get('title')!r} != 08-METHOD {exp_title!r}"
+                    )
+                if info.get("class_in_08_method") != exp_cls:
+                    base_errors.append(
+                        f"open_frontier item {item_num} class {info.get('class_in_08_method')!r} != 08-METHOD {exp_cls!r}"
+                    )
+
             primary = info.get("primary_bucket")
             if primary not in valid_bucket_set:
                 invalid_item_buckets.append(f"{item_num}:{primary!r}")
@@ -298,6 +317,7 @@ def check_spec_and_open_frontier(
         "method_parsed_items_count": len(parsed_method_items),
         "ranked_open_items_expected": len(required_items),
         "ranked_open_items_missing": missing_items,
+        "extra_mapping_keys": extra_mapping_keys,
         "invalid_item_buckets": invalid_item_buckets,
         "unresolved_bucket_entry_ids": unresolved_bucket_entry_ids,
     }
@@ -335,7 +355,6 @@ def check_tier_a_core(
     bar3 = _find_bar(spec, "bar_3_three_tier_contracts")
     tier_a_cfg = bar3.get("tier_a") if isinstance(bar3.get("tier_a"), dict) else {}
     required_core = list(bar1.get("required_core_modules") or [])
-    required_core_set = set(required_core)
 
     status = data.get("status")
     if tier_a_cfg.get("require_status_passed", True) and status != "passed":
@@ -358,11 +377,13 @@ def check_tier_a_core(
         core_set = {str(m) for m in core_modules if isinstance(m, str) and m}
 
     closure_modules = data.get("core_closure")
-    closure_set = (
-        {str(m) for m in closure_modules if isinstance(m, str) and m}
-        if isinstance(closure_modules, list)
-        else set(core_set)
-    )
+    if not isinstance(closure_modules, list) or not closure_modules:
+        base_errors.append("Tier A becoming-verification.json missing nonempty 'core_closure' list")
+        closure_set: set[str] = set()
+    else:
+        closure_set = {str(m) for m in closure_modules if isinstance(m, str) and m}
+        if not core_set.issubset(closure_set):
+            base_errors.append("Tier A core_modules is not a subset of core_closure")
 
     nonempty_authored: dict[str, dict[str, list[str]]] = {}
     top_nonempty = data.get("non_empty_axiom_dependencies")
@@ -396,8 +417,8 @@ def check_tier_a_core(
                 continue
             reported_modules.add(mod_name)
 
-            if mod_entry.get("kernel_checked") is False:
-                base_errors.append(f"Tier A module {mod_name} has kernel_checked=False")
+            if mod_entry.get("kernel_checked") is not True:
+                base_errors.append(f"Tier A module {mod_name} does not record kernel_checked=True")
 
             thms = mod_entry.get("theorems")
             if isinstance(thms, int):
@@ -408,8 +429,10 @@ def check_tier_a_core(
             if not isinstance(decls, list):
                 base_errors.append(f"Tier A module {mod_name} missing 'declarations' list")
                 continue
-            if mod_name in required_core_set and len(decls) == 0:
-                base_errors.append(f"Tier A required flagship module {mod_name} has 0 declarations")
+            if mod_name != "Becoming" and len(decls) == 0:
+                base_errors.append(f"Tier A non-barrel module {mod_name} has 0 declarations")
+            elif isinstance(thms, int) and thms > 0 and len(decls) == 0:
+                base_errors.append(f"Tier A module {mod_name} reports {thms} theorems but 0 declarations")
 
             if not isinstance(ax_deps, dict):
                 base_errors.append(f"Tier A module {mod_name} missing 'axiom_dependencies' object")
@@ -463,7 +486,6 @@ def check_tier_a_core(
             f"Tier A missing required flagship core module(s): {missing_core_modules}"
         )
 
-    # Verify Tier A live source SHA-256 freshness
     source_paths = data.get("source_paths")
     source_sha256 = data.get("source_sha256")
     stale_sources: list[str] = []
@@ -472,9 +494,11 @@ def check_tier_a_core(
     elif not isinstance(source_sha256, dict) or not source_sha256:
         base_errors.append("Tier A becoming-verification.json missing nonempty 'source_sha256' map")
     else:
-        for mod in sorted(core_set | closure_set):
-            if mod not in source_paths or mod not in source_sha256:
-                stale_sources.append(f"missing-hash:{mod}")
+        expected_mods = core_set | closure_set
+        if set(source_paths.keys()) != expected_mods:
+            stale_sources.append(f"source_paths_mismatch:{len(expected_mods ^ set(source_paths.keys()))}")
+        if set(source_sha256.keys()) != expected_mods:
+            stale_sources.append(f"source_sha256_mismatch:{len(expected_mods ^ set(source_sha256.keys()))}")
         for mod, rel_path in sorted(source_paths.items()):
             if not isinstance(rel_path, str) or not rel_path:
                 stale_sources.append(f"invalid-path:{mod}")
@@ -488,7 +512,7 @@ def check_tier_a_core(
                     stale_sources.append(f"stale:{rel_path}")
         if stale_sources:
             base_errors.append(
-                f"Tier A core has {len(stale_sources)} missing/stale source hash(es): {stale_sources[:5]}"
+                f"Tier A core has {len(stale_sources)} missing/stale/mismatched source hash(es): {stale_sources[:5]}"
             )
 
     market_names = data.get("market_names")
@@ -548,10 +572,10 @@ def check_tier_b_periphery(
 
     bar3 = _find_bar(spec, "bar_3_three_tier_contracts")
     tier_b_cfg = bar3.get("tier_b") if isinstance(bar3.get("tier_b"), dict) else {}
-    expected_min = int(tier_b_cfg.get("expected_min_entries", 18))
+    expected_exact = int(tier_b_cfg.get("expected_entries", tier_b_cfg.get("expected_min_entries", 18)))
     max_stale = int(tier_b_cfg.get("max_stale_entries", 0))
-    expected_mathlib = tier_b_cfg.get("expected_mathlib_entries")
-    expected_non_mathlib = tier_b_cfg.get("expected_non_mathlib_entries")
+    expected_mathlib = tier_b_cfg.get("expected_mathlib_entries", 16)
+    expected_non_mathlib = tier_b_cfg.get("expected_non_mathlib_entries", 2)
 
     entries = data.get("modules")
     if not isinstance(entries, list):
@@ -564,15 +588,17 @@ def check_tier_b_periphery(
             "stale": [],
         }
 
-    if len(entries) < expected_min:
+    if len(entries) != expected_exact:
         base_errors.append(
-            f"Tier B periphery-manifest.json has {len(entries)} entries, expected at least {expected_min}"
+            f"Tier B periphery-manifest.json has {len(entries)} entries, expected exactly {expected_exact}"
         )
 
     audits: list[dict[str, Any]] = []
     stale_modules: list[str] = []
     duplicate_modules: list[str] = []
     seen_modules: set[str] = set()
+    seen_sources: set[str] = set()
+    seen_receipts: set[str] = set()
     mathlib_count = 0
     non_mathlib_count = 0
 
@@ -603,19 +629,31 @@ def check_tier_b_periphery(
         status = None
         utc = None
 
+        if not isinstance(own_rel, str) or not own_rel:
+            problems.append("missing source path in manifest")
+        elif own_rel in seen_sources:
+            problems.append(f"duplicate manifest source path: {own_rel}")
+        else:
+            seen_sources.add(own_rel)
+
         if not isinstance(receipt_rel, str) or not receipt_rel:
             problems.append("missing receipt path in manifest")
+        elif receipt_rel in seen_receipts:
+            problems.append(f"duplicate manifest receipt path: {receipt_rel}")
         else:
+            seen_receipts.add(receipt_rel)
             receipt_path = lean_root / receipt_rel
             if not receipt_path.is_file():
                 problems.append(f"missing receipt: {receipt_rel}")
             else:
+                parse_ok = True
                 try:
                     rdata = json.loads(receipt_path.read_text(encoding="utf-8"))
                 except (OSError, json.JSONDecodeError) as exc:
                     problems.append(f"malformed receipt: {exc}")
                     rdata = None
-                if rdata is not None and not isinstance(rdata, dict):
+                    parse_ok = False
+                if parse_ok and not isinstance(rdata, dict):
                     problems.append("receipt root must be a JSON object")
                 elif isinstance(rdata, dict):
                     status = rdata.get("status")
@@ -631,8 +669,10 @@ def check_tier_b_periphery(
                     ):
                         problems.append("receipt missing nonempty source_sha256/source_paths")
                     else:
-                        if own_rel not in source_paths.values():
-                            problems.append(f"own source {own_rel} missing from receipt")
+                        if isinstance(own_rel, str) and own_rel and source_paths.get(mod_name) != own_rel:
+                            problems.append(
+                                f"receipt source_paths[{mod_name!r}]={source_paths.get(mod_name)!r} != manifest source {own_rel!r}"
+                            )
                         for dep_mod, dep_rel in source_paths.items():
                             if not isinstance(dep_rel, str) or not dep_rel:
                                 problems.append(f"invalid source_paths entry for {dep_mod}")
@@ -659,13 +699,13 @@ def check_tier_b_periphery(
             }
         )
 
-    if expected_mathlib is not None and mathlib_count < int(expected_mathlib):
+    if mathlib_count != int(expected_mathlib):
         base_errors.append(
-            f"Tier B periphery has {mathlib_count} Mathlib modules, expected at least {int(expected_mathlib)}"
+            f"Tier B periphery has {mathlib_count} Mathlib modules, expected exactly {int(expected_mathlib)}"
         )
-    if expected_non_mathlib is not None and non_mathlib_count < int(expected_non_mathlib):
+    if non_mathlib_count != int(expected_non_mathlib):
         base_errors.append(
-            f"Tier B periphery has {non_mathlib_count} non-Mathlib modules, expected at least {int(expected_non_mathlib)}"
+            f"Tier B periphery has {non_mathlib_count} non-Mathlib modules, expected exactly {int(expected_non_mathlib)}"
         )
 
     if len(stale_modules) > max_stale:
@@ -798,6 +838,14 @@ def check_completion(
     }
 
 
+def _is_trivial_true_decl(code_only: str, match_end: int) -> bool:
+    end_m = _DECL_END_RE.search(code_only, match_end)
+    if end_m is None:
+        return True
+    header = code_only[match_end : end_m.start()]
+    return bool(_TRIVIAL_TRUE_TYPE_RE.search(header))
+
+
 def scan_flagship_lean_files(
     repo_root: Path,
     spec: dict[str, Any],
@@ -819,7 +867,10 @@ def scan_flagship_lean_files(
     forbidden_re = re.compile(
         r"\b(" + "|".join(re.escape(tok) for tok in forbidden_tokens) + r")\b"
     )
-    hollow_patterns = bar2.get("hollow_firewall_patterns") or [r"fun\s+_\s*:\s*Unit\s*=>\s*True"]
+    hollow_patterns = bar2.get("hollow_firewall_patterns") or [
+        r"(?:fun|λ)\s*\(*\s*[A-Za-z0-9_']+\s*:\s*Unit\s*\)*\s*=>\s*True",
+        r"(?:K6EthicsFirewallProp|masterSpine_cannot_entail_unrestricted|whole_becoming_master_theorem|seamLoop_metaethical_firewall).{0,160}?(?:fun|λ)\s*\(*\s*[A-Za-z0-9_']+\s*(?::\s*Unit\s*)?\)*\s*=>\s*True",
+    ]
     hollow_res = [re.compile(pat, re.S) for pat in hollow_patterns]
 
     file_reports: list[dict[str, Any]] = []
@@ -843,14 +894,16 @@ def scan_flagship_lean_files(
                 f_hits.append({"line": idx, "token": fm.group(1), "snippet": line.strip()[:160]})
 
         h_hits: list[dict[str, Any]] = []
-        seen_spans: set[tuple[int, int]] = set()
+        seen_ends: set[int] = set()
         for hre in hollow_res:
             for hm in hre.finditer(code_only):
-                span = hm.span()
-                if span in seen_spans:
+                end_pos = hm.end()
+                if end_pos in seen_ends:
                     continue
-                seen_spans.add(span)
-                line_num = code_only.count("\n", 0, hm.start()) + 1
+                seen_ends.add(end_pos)
+                fun_m = re.search(r"(?:fun|λ)", hm.group(0))
+                offset = hm.start() + (fun_m.start() if fun_m else 0)
+                line_num = code_only.count("\n", 0, offset) + 1
                 collapsed = re.sub(r"\s+", " ", hm.group(0)).strip()[:160]
                 h_hits.append({"line": line_num, "snippet": collapsed})
         h_hits.sort(key=lambda h: h["line"])
@@ -887,9 +940,12 @@ def scan_flagship_lean_files(
     decl_patterns = part_c_cfg.get("promotion_declaration_patterns") or [
         r"\b(?:theorem|lemma|def|structure|inductive)\s+[A-Za-z0-9_']*(?:[Pp]artC|part_c|[Ee]ndogenousDiscovery|endogenous_discovery)[A-Za-z0-9_']*"
     ]
+    allow_ns = bool(part_c_cfg.get("allow_part_c_namespace", True))
+    reject_trivial = bool(part_c_cfg.get("reject_trivial_true_stub", True))
     require_receipt_decl = bool(part_c_cfg.get("require_in_core_receipt", True))
 
     part_c_matched_decls: list[str] = []
+    part_c_rejected_trivial: list[str] = []
     part_c_receipt_matched: list[str] = []
     part_c_path = repo_root / part_c_rel
     if part_c_path.is_file():
@@ -897,10 +953,32 @@ def scan_flagship_lean_files(
         for pat in decl_patterns:
             for dm in re.finditer(pat, part_c_code):
                 name_match = _DECL_NAME_RE.search(dm.group(0))
-                if name_match:
-                    decl_name = name_match.group(1)
-                    if decl_name not in part_c_matched_decls:
-                        part_c_matched_decls.append(decl_name)
+                if not name_match:
+                    continue
+                decl_name = name_match.group(1)
+                if reject_trivial and _is_trivial_true_decl(part_c_code, dm.end()):
+                    if decl_name not in part_c_rejected_trivial:
+                        part_c_rejected_trivial.append(decl_name)
+                    continue
+                if decl_name not in part_c_matched_decls:
+                    part_c_matched_decls.append(decl_name)
+
+        if allow_ns:
+            for ns_m in re.finditer(r"\bnamespace\s+PartC\b", part_c_code):
+                end_ns = re.search(r"\bend\s+PartC\b", part_c_code[ns_m.end():])
+                ns_slice = (
+                    part_c_code[ns_m.end() : ns_m.end() + end_ns.start()]
+                    if end_ns
+                    else part_c_code[ns_m.end() :]
+                )
+                for dm in re.finditer(r"\b(?:theorem|lemma)\s+([A-Za-z0-9_'.]+)", ns_slice):
+                    q_name = f"PartC.{dm.group(1)}"
+                    if reject_trivial and _is_trivial_true_decl(ns_slice, dm.end()):
+                        if q_name not in part_c_rejected_trivial:
+                            part_c_rejected_trivial.append(q_name)
+                        continue
+                    if q_name not in part_c_matched_decls:
+                        part_c_matched_decls.append(q_name)
 
         receipt_decls = tier_a_decls_by_module.get(part_c_mod, set())
         for decl_name in part_c_matched_decls:
@@ -928,6 +1006,7 @@ def scan_flagship_lean_files(
         "part_c_target_file": part_c_rel,
         "part_c_promoted": part_c_promoted,
         "part_c_matched_decls": part_c_matched_decls,
+        "part_c_rejected_trivial": part_c_rejected_trivial,
         "part_c_receipt_matched": part_c_receipt_matched,
         "files": file_reports,
     }
