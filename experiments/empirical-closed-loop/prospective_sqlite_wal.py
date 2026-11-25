@@ -50,14 +50,23 @@ WAL_LOW_WATERMARK_BYTES = 55_000     # lower byte threshold sensitivity comparat
 FULL_BURST_CAP = 14
 THROTTLED_QUOTA = 1
 ACTUATION_LATENCY_TICKS = 3          # cooperative reader drain latency once yield is signalled
+ACTUATION_RESERVE_BYTES = ACTUATION_LATENCY_TICKS * 32_000  # 96,000B reserve (trigger at 69,000B while stalled)
 
 PILOT_SEEDS = list(range(1, 7))
 BATCH1_SEEDS = list(range(1001, 1041))
+BATCH2_SEEDS = list(range(2001, 2041))
 BATCH1_CONTROLLERS: tuple[str, ...] = (
     "wal_size_only",
     "wal_size_low_wm",
     "checkpoint_immediate",
     "ville_checkpoint_v1",
+)
+BATCH2_CONTROLLERS: tuple[str, ...] = (
+    "wal_size_only",
+    "wal_size_low_wm",
+    "checkpoint_immediate",
+    "ville_checkpoint_v1",
+    "ville_actuation_aware_v2",
 )
 VALID_MODES: tuple[str, ...] = ("pilot", "batch1", "batch2")
 MIN_SQLITE_VERSION = (3, 35, 0)
@@ -134,6 +143,20 @@ def _decide_controller(
         if res.refuted:
             return True, True, f"ville_kt_refuted_at_{len(ville_observations)}"
         return False, False, "ville_under_threshold"
+
+    if ctrl_name == "ville_actuation_aware_v2":
+        # v2 loop-back controller: preserves Ville stall filtering against short transient readers
+        # while reserving ACTUATION_RESERVE_BYTES (delta_act * 32KB) when checkpoint-stalled.
+        if (not is_stalled) and wal_bytes == 0:
+            ville_observations.clear()
+            return False, False, "wal_clear"
+        ville_observations.append(1.0 if is_stalled else 0.0)
+        res = ville_engine.run_betting_kt(ville_observations, 0.18)
+        if is_stalled and wal_bytes >= (WAL_BUDGET_BYTES - ACTUATION_RESERVE_BYTES):
+            return True, True, "stalled_latency_headroom_reserved"
+        if res.refuted:
+            return True, True, f"ville_kt_refuted_at_{len(ville_observations)}"
+        return False, False, "ville_and_headroom_ok"
 
     raise ValueError(f"Unknown controller {ctrl_name!r}")
 
@@ -630,17 +653,26 @@ def run_batch(
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Prospective SQLite WAL contention test.")
-    parser.add_argument("--mode", choices=("pilot", "batch1"), required=True)
+    parser.add_argument("--mode", choices=("pilot", "batch1", "batch2"), required=True)
     parser.add_argument("--freeze-manifest", type=Path, default=None)
     parser.add_argument("--freeze-sha", type=str, default=None)
     parser.add_argument("--out", type=Path, default=None)
     args = parser.parse_args()
 
-    seeds = PILOT_SEEDS if args.mode == "pilot" else BATCH1_SEEDS
+    if args.mode == "pilot":
+        seeds = PILOT_SEEDS
+        controllers = BATCH2_CONTROLLERS
+    elif args.mode == "batch1":
+        seeds = BATCH1_SEEDS
+        controllers = BATCH1_CONTROLLERS
+    else:
+        seeds = BATCH2_SEEDS
+        controllers = BATCH2_CONTROLLERS
+
     res = run_batch(
         mode=args.mode,
         seeds=seeds,
-        controllers=BATCH1_CONTROLLERS,
+        controllers=controllers,
         freeze_manifest_path=args.freeze_manifest,
         freeze_sha=args.freeze_sha,
     )

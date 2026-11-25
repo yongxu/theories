@@ -36,6 +36,7 @@ from computed_ledger import (  # noqa: E402
     VilleEProcess,
     build_computed_ledger,
     compute_misspec_envelope_nat,
+    run_control_differenced_eprocess,
     run_structural_check,
 )
 
@@ -426,11 +427,48 @@ def run_bridge(
         study_standing="RETROSPECTIVE_CRACK_FINDER",
     )
 
+    # v2 diagnostic: paired control-differenced sequential e-process (arm_t - C1_t) vs mu0_diff=0.0
+    # Evaluates excess site disturbance above matched C1 without hiding raw C1 drift or frozen P2/P3.
+    v2_control_diff: dict[str, Any] = {}
+    for fam in ("separable", "feedforward", "recurrent"):
+        c1_runs = grouped[(fam, "C1")]
+        c1_seeds = sorted(c1_runs.keys())
+        c1_n_cp = len(c1_runs[c1_seeds[0]])
+        c1_mean = [
+            sum(c1_runs[s][t]["disturbance"] for s in c1_seeds) / len(c1_seeds)
+            for t in range(c1_n_cp)
+        ]
+        for arm in ("A2", "A5"):
+            arm_runs = grouped[(fam, arm)]
+            arm_seeds = sorted(arm_runs.keys())
+            arm_mean = [
+                sum(arm_runs[s][t]["disturbance"] for s in arm_seeds) / len(arm_seeds)
+                for t in range(c1_n_cp)
+            ]
+            diff_res = run_control_differenced_eprocess(
+                arm_mean,
+                c1_mean,
+                mu0_diff=0.0,
+                alpha=Fraction(1, 20),
+                bet_fraction=Fraction(1, 2),
+                lower=-1.0,
+                upper=1.0,
+            )
+            v2_control_diff[f"{fam}:{arm}_minus_C1"] = {
+                "refuted_excess_over_c1": diff_res.refuted,
+                "refuted_at": diff_res.refuted_at,
+                "max_e": diff_res.max_e,
+                "start_diff": arm_mean[0] - c1_mean[0],
+                "end_diff": arm_mean[-1] - c1_mean[-1],
+                "max_abs_diff": max(abs(a - c) for a, c in zip(arm_mean, c1_mean)),
+            }
+
     return {
         "bridge": "la4",
         "ledger": ledger,
         "c1_static_null_false_refutations": c1_static,
         "l1_drift_stats": l1_stats,
+        "v2_control_differenced_diagnostics": v2_control_diff,
         "controls": {
             "null_separable_c1_bucket": null_ledger["premises"][0]["bucket"],
             "a2_bay_drain_bucket": planted_ledger["premises"][0]["bucket"],

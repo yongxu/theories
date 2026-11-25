@@ -401,15 +401,32 @@ def _compare_pair(
     wins = 0
     losses = 0
     ties = 0
+    peak_wal_wins = 0
+    peak_wal_losses = 0
+    peak_wal_ties = 0
+    cand_peaks: list[int] = []
+    comp_peaks: list[int] = []
     for tr in trials:
-        c_br = bool(tr["results"][cand]["budget_breached"])
-        o_br = bool(tr["results"][comp]["budget_breached"])
+        c_rec = tr["results"][cand]
+        o_rec = tr["results"][comp]
+        c_br = bool(c_rec["budget_breached"])
+        o_br = bool(o_rec["budget_breached"])
         if o_br and not c_br:
             wins += 1
         elif c_br and not o_br:
             losses += 1
         else:
             ties += 1
+        c_pk = int(c_rec["peak_wal_bytes"])
+        o_pk = int(o_rec["peak_wal_bytes"])
+        cand_peaks.append(c_pk)
+        comp_peaks.append(o_pk)
+        if c_pk < o_pk:
+            peak_wal_wins += 1
+        elif c_pk > o_pk:
+            peak_wal_losses += 1
+        else:
+            peak_wal_ties += 1
     return {
         "candidate": cand,
         "comparator": comp,
@@ -418,6 +435,12 @@ def _compare_pair(
         "paired_ties": ties,
         "one_sided_p": exact_one_sided_sign_test_p(wins, losses),
         "two_sided_p": exact_two_sided_sign_test_p(wins, losses),
+        "peak_wal_wins": peak_wal_wins,
+        "peak_wal_losses": peak_wal_losses,
+        "peak_wal_ties": peak_wal_ties,
+        "peak_wal_one_sided_p": exact_one_sided_sign_test_p(peak_wal_wins, peak_wal_losses),
+        "cand_max_peak_wal_bytes": max(cand_peaks) if cand_peaks else 0,
+        "comp_max_peak_wal_bytes": max(comp_peaks) if comp_peaks else 0,
         "write_throughput_ratio": (cand_writes / comp_writes) if comp_writes > 0 else 0.0,
     }
 
