@@ -2,15 +2,20 @@
 """Machine-checkable verifier for the Lean Foundation v1 Freeze specification.
 
 Reads `_process/FOUNDATION-FREEZE-v1.json` and inspects live repository state:
-  - Tier A core receipt (`becoming-verification.json`): status, `core_compiles_from_prelude`,
-    `0` nonempty authored axioms, required flagship core modules, and `market_names` debt.
-  - Tier B periphery manifest (`periphery-manifest.json`): expected entry count and
-    SHA-256 freshness across every receipt's `source_paths` (`0` stale).
+  - Tier A core receipt (`becoming-verification.json`): status, toolchain,
+    `core_compiles_from_prelude`, complete declaration-level `0` nonempty
+    authored axioms across all reported modules, live SHA-256 freshness across
+    every `source_paths` entry, required flagship core modules, and `market_names` debt.
+  - Tier B periphery manifest (`periphery-manifest.json`): expected entry count,
+    unique modules, Mathlib vs non-Mathlib split, and SHA-256 freshness across
+    every receipt's non-empty `source_paths` (`0` stale, non-dict roots rejected).
+  - Tier C runtime/auditor/replay/tamper paths: all configured artifacts exist.
   - Completion criterion (`COVERAGE.json` / `COMPLETION.md`): K1-K7 met with `0` findings.
-  - Open-frontier 3-bucket classification: all 3 required buckets present and non-empty,
-    all 12 ranked open items (`08-METHOD.md#open-items-ranked` items 1-12) mapped cleanly.
-  - Flagship & surgery-tracked Lean files: comment-stripped scan for forbidden tokens
-    (`sorry`, `admit`, `native_decide`), hollow `fun _ : Unit => True` firewalls, and
+  - Open-frontier 3-bucket classification: parses `08-METHOD.md#open-items-ranked`
+    directly and verifies all ranked open items map to valid bucket entry IDs.
+  - Flagship & surgery-tracked Lean files: comment-stripped scan for forbidden
+    tokens (`sorry`, `admit`, `native_decide`), multi-line hollow
+    `fun _ : Unit => True` firewalls, and comment-stripped + receipt-backed
     `EndogenousDetectionRace` Part C promotion status.
 
 Strictly `-O`-safe: uses explicit conditionals (zero `assert` statements).
@@ -41,6 +46,10 @@ _STRIP_NEXT = {
     "string": re.compile(r"\""),
     "comment": re.compile(r"/-|-/"),
 }
+
+_DECL_NAME_RE = re.compile(
+    r"\b(?:theorem|lemma|def|structure|inductive)\s+([A-Za-z0-9_'.]+)"
+)
 
 
 def _blank_preserve_newlines(text: str) -> str:
@@ -110,6 +119,30 @@ def _find_bar(spec: dict[str, Any], bar_id: str) -> dict[str, Any]:
     return {}
 
 
+def _parse_ranked_open_items_from_method(
+    method_path: Path,
+    base_errors: list[str],
+) -> dict[int, str]:
+    if not method_path.is_file():
+        base_errors.append(f"missing method chapter for ranked open items: {method_path.as_posix()}")
+        return {}
+    text = method_path.read_text(encoding="utf-8")
+    start_anchor = '<a id="open-items-ranked"></a>'
+    end_anchor = '<a id="further-proofs"></a>'
+    start_idx = text.find(start_anchor)
+    if start_idx < 0:
+        base_errors.append(f"08-METHOD.md missing anchor {start_anchor}")
+        return {}
+    end_idx = text.find(end_anchor, start_idx)
+    section = text[start_idx:end_idx] if end_idx > start_idx else text[start_idx:]
+    parsed: dict[int, str] = {}
+    for m in re.finditer(r"^\s*(\d+)\.\s+\*\*(.+?)\*\*", section, re.M):
+        parsed[int(m.group(1))] = m.group(2).strip()
+    if not parsed:
+        base_errors.append("08-METHOD.md#open-items-ranked yielded 0 ranked numbered items")
+    return parsed
+
+
 def check_spec_and_open_frontier(
     repo_root: Path,
     spec: dict[str, Any],
@@ -145,9 +178,24 @@ def check_spec_and_open_frontier(
             "deferred_post_v1",
             "empirical_crack_maintenance_channel",
         ]
-    required_items = bar4.get("required_ranked_open_items")
-    if not isinstance(required_items, list) or not required_items:
-        required_items = list(range(1, 13))
+
+    method_rel = paths_cfg.get("method_chapter", "theories/becoming/chapters/08-METHOD.md")
+    parsed_method_items = _parse_ranked_open_items_from_method(repo_root / method_rel, base_errors)
+
+    cfg_items_raw = bar4.get("required_ranked_open_items")
+    cfg_items: set[int] = set()
+    if isinstance(cfg_items_raw, list):
+        for x in cfg_items_raw:
+            if isinstance(x, int):
+                cfg_items.add(x)
+
+    if parsed_method_items:
+        missing_in_cfg = sorted(set(parsed_method_items.keys()) - cfg_items)
+        if missing_in_cfg:
+            base_errors.append(
+                f"bar_4 required_ranked_open_items missing 08-METHOD.md item(s): {missing_in_cfg}"
+            )
+    required_items = sorted(set(parsed_method_items.keys()) | cfg_items)
 
     open_frontier = spec.get("open_frontier")
     buckets_obj = open_frontier.get("buckets") if isinstance(open_frontier, dict) else None
@@ -156,6 +204,7 @@ def check_spec_and_open_frontier(
     missing_buckets: list[str] = []
     empty_buckets: list[str] = []
     bucket_counts: dict[str, int] = {}
+    entry_id_to_bucket: dict[str, str] = {}
     if not isinstance(buckets_obj, dict):
         base_errors.append("open_frontier.buckets missing or not an object")
         missing_buckets = list(required_buckets)
@@ -172,13 +221,22 @@ def check_spec_and_open_frontier(
                 bucket_counts[bname] = 0
             else:
                 bucket_counts[bname] = len(entries)
+                for entry in entries:
+                    eid = entry.get("id") if isinstance(entry, dict) else None
+                    if not isinstance(eid, str) or not eid:
+                        base_errors.append(f"open_frontier bucket {bname} contains entry without string 'id'")
+                    elif eid in entry_id_to_bucket:
+                        base_errors.append(f"open_frontier duplicate bucket entry id {eid!r}")
+                    else:
+                        entry_id_to_bucket[eid] = bname
 
     missing_items: list[int] = []
     invalid_item_buckets: list[str] = []
+    unresolved_bucket_entry_ids: list[str] = []
     valid_bucket_set = set(required_buckets)
     if not isinstance(mapping_obj, dict):
         base_errors.append("open_frontier.ranked_open_items_mapping missing or not an object")
-        missing_items = [int(i) for i in required_items]
+        missing_items = list(required_items)
     else:
         for item_num in required_items:
             key = str(item_num)
@@ -193,12 +251,40 @@ def check_spec_and_open_frontier(
                 base_errors.append(
                     f"open_frontier item {item_num} has invalid primary_bucket {primary!r}"
                 )
-            for sec in info.get("secondary_buckets") or []:
+            sec_buckets = info.get("secondary_buckets") or []
+            if not isinstance(sec_buckets, list):
+                base_errors.append(f"open_frontier item {item_num} secondary_buckets must be a list")
+                sec_buckets = []
+            for sec in sec_buckets:
                 if sec not in valid_bucket_set:
                     invalid_item_buckets.append(f"{item_num}:{sec!r}")
                     base_errors.append(
                         f"open_frontier item {item_num} has invalid secondary_bucket {sec!r}"
                     )
+
+            entry_ids = info.get("bucket_entry_ids")
+            if not isinstance(entry_ids, list) or not entry_ids:
+                base_errors.append(f"open_frontier item {item_num} has empty/missing bucket_entry_ids")
+                unresolved_bucket_entry_ids.append(f"{item_num}:<empty>")
+            else:
+                mapped_buckets_for_item: set[str] = set()
+                for eid in entry_ids:
+                    if not isinstance(eid, str) or eid not in entry_id_to_bucket:
+                        unresolved_bucket_entry_ids.append(f"{item_num}:{eid!r}")
+                        base_errors.append(
+                            f"open_frontier item {item_num} references unknown bucket_entry_id {eid!r}"
+                        )
+                    else:
+                        mapped_buckets_for_item.add(entry_id_to_bucket[eid])
+                if primary in valid_bucket_set and primary not in mapped_buckets_for_item:
+                    base_errors.append(
+                        f"open_frontier item {item_num} primary_bucket {primary!r} has no matching id in bucket_entry_ids"
+                    )
+                for sec in sec_buckets:
+                    if sec in valid_bucket_set and sec not in mapped_buckets_for_item:
+                        base_errors.append(
+                            f"open_frontier item {item_num} secondary_bucket {sec!r} has no matching id in bucket_entry_ids"
+                        )
 
     return {
         "charter_exists": charter_exists,
@@ -209,9 +295,11 @@ def check_spec_and_open_frontier(
         "bucket_entry_counts": bucket_counts,
         "missing_buckets": missing_buckets,
         "empty_buckets": empty_buckets,
+        "method_parsed_items_count": len(parsed_method_items),
         "ranked_open_items_expected": len(required_items),
         "ranked_open_items_missing": missing_items,
         "invalid_item_buckets": invalid_item_buckets,
+        "unresolved_bucket_entry_ids": unresolved_bucket_entry_ids,
     }
 
 
@@ -220,27 +308,34 @@ def check_tier_a_core(
     spec: dict[str, Any],
     base_errors: list[str],
     post_surgery_gaps: list[str],
-) -> dict[str, Any]:
+) -> tuple[dict[str, Any], dict[str, set[str]]]:
     paths_cfg = spec.get("paths") if isinstance(spec.get("paths"), dict) else {}
     verif_rel = paths_cfg.get(
         "core_verification",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
     )
     verif_path = repo_root / verif_rel
+    lean_root = verif_path.parent.parent
     data = _load_json(verif_path, "Tier A becoming-verification.json", base_errors)
     if data is None:
-        return {
-            "path": verif_rel,
-            "present": False,
-            "status": None,
-            "core_compiles_from_prelude": None,
-            "nonempty_authored_axioms_count": None,
-        }
+        return (
+            {
+                "path": verif_rel,
+                "present": False,
+                "status": None,
+                "core_compiles_from_prelude": None,
+                "nonempty_authored_axioms_count": None,
+                "stale_source_count": None,
+            },
+            {},
+        )
 
     bar1 = _find_bar(spec, "bar_1_six_seam_loop")
     bar2 = _find_bar(spec, "bar_2_subtraction_honesty_surgery")
     bar3 = _find_bar(spec, "bar_3_three_tier_contracts")
     tier_a_cfg = bar3.get("tier_a") if isinstance(bar3.get("tier_a"), dict) else {}
+    required_core = list(bar1.get("required_core_modules") or [])
+    required_core_set = set(required_core)
 
     status = data.get("status")
     if tier_a_cfg.get("require_status_passed", True) and status != "passed":
@@ -249,6 +344,25 @@ def check_tier_a_core(
     prelude_ok = data.get("core_compiles_from_prelude")
     if tier_a_cfg.get("require_core_compiles_from_prelude", True) and prelude_ok is not True:
         base_errors.append(f"Tier A core_compiles_from_prelude is {prelude_ok!r}, expected True")
+
+    expected_toolchain = tier_a_cfg.get("expected_toolchain", "leanprover/lean4:v4.29.1")
+    toolchain = data.get("toolchain")
+    if expected_toolchain and toolchain != expected_toolchain:
+        base_errors.append(f"Tier A toolchain is {toolchain!r}, expected {expected_toolchain!r}")
+
+    core_modules = data.get("core_modules")
+    if not isinstance(core_modules, list) or not core_modules:
+        base_errors.append("Tier A becoming-verification.json missing nonempty 'core_modules' list")
+        core_set: set[str] = set()
+    else:
+        core_set = {str(m) for m in core_modules if isinstance(m, str) and m}
+
+    closure_modules = data.get("core_closure")
+    closure_set = (
+        {str(m) for m in closure_modules if isinstance(m, str) and m}
+        if isinstance(closure_modules, list)
+        else set(core_set)
+    )
 
     nonempty_authored: dict[str, dict[str, list[str]]] = {}
     top_nonempty = data.get("non_empty_axiom_dependencies")
@@ -262,28 +376,78 @@ def check_tier_a_core(
     modules_list = data.get("modules")
     total_theorems = 0
     total_declarations = 0
+    reported_modules: set[str] = set()
+    decls_by_module: dict[str, set[str]] = {}
+    incomplete_axiom_modules: list[str] = []
+
     if not isinstance(modules_list, list) or not modules_list:
         base_errors.append("Tier A becoming-verification.json missing nonempty 'modules' list")
     else:
-        for mod_entry in modules_list:
+        for idx, mod_entry in enumerate(modules_list):
             if not isinstance(mod_entry, dict):
+                base_errors.append(f"Tier A modules[{idx}] is not a JSON object")
                 continue
-            mod_name = str(mod_entry.get("module", "<unknown>"))
+            mod_name = mod_entry.get("module")
+            if not isinstance(mod_name, str) or not mod_name:
+                base_errors.append(f"Tier A modules[{idx}] missing valid 'module' string")
+                continue
+            if mod_name in reported_modules:
+                base_errors.append(f"Tier A duplicate module entry: {mod_name}")
+                continue
+            reported_modules.add(mod_name)
+
+            if mod_entry.get("kernel_checked") is False:
+                base_errors.append(f"Tier A module {mod_name} has kernel_checked=False")
+
             thms = mod_entry.get("theorems")
             if isinstance(thms, int):
                 total_theorems += thms
+
             decls = mod_entry.get("declarations")
-            if isinstance(decls, list):
-                total_declarations += len(decls)
             ax_deps = mod_entry.get("axiom_dependencies")
-            if isinstance(ax_deps, dict):
-                bad = {
-                    str(decl): list(axs)
-                    for decl, axs in ax_deps.items()
-                    if isinstance(axs, list) and len(axs) > 0
-                }
-                if bad:
-                    nonempty_authored[mod_name] = bad
+            if not isinstance(decls, list):
+                base_errors.append(f"Tier A module {mod_name} missing 'declarations' list")
+                continue
+            if mod_name in required_core_set and len(decls) == 0:
+                base_errors.append(f"Tier A required flagship module {mod_name} has 0 declarations")
+
+            if not isinstance(ax_deps, dict):
+                base_errors.append(f"Tier A module {mod_name} missing 'axiom_dependencies' object")
+                continue
+
+            total_declarations += len(decls)
+            mod_decl_names: set[str] = set()
+            missing_ax_for_mod = False
+            for d_item in decls:
+                d_name = d_item.get("name") if isinstance(d_item, dict) else (d_item if isinstance(d_item, str) else None)
+                if not isinstance(d_name, str) or not d_name:
+                    missing_ax_for_mod = True
+                    continue
+                mod_decl_names.add(d_name)
+                if d_name not in ax_deps or not isinstance(ax_deps[d_name], list):
+                    missing_ax_for_mod = True
+            if missing_ax_for_mod:
+                incomplete_axiom_modules.append(mod_name)
+
+            decls_by_module[mod_name] = mod_decl_names
+            bad = {
+                str(decl): list(axs)
+                for decl, axs in ax_deps.items()
+                if isinstance(axs, list) and len(axs) > 0
+            }
+            if bad:
+                nonempty_authored[mod_name] = bad
+
+    if incomplete_axiom_modules:
+        base_errors.append(
+            f"Tier A incomplete declaration axiom_dependencies in {len(incomplete_axiom_modules)} module(s): {incomplete_axiom_modules[:5]}"
+        )
+
+    missing_reported_core = sorted((core_set | closure_set) - reported_modules)
+    if missing_reported_core:
+        base_errors.append(
+            f"Tier A modules[] missing audited entries for {len(missing_reported_core)} core/closure module(s): {missing_reported_core[:5]}"
+        )
 
     nonempty_decl_count = sum(len(v) for v in nonempty_authored.values())
     max_allowed = int(tier_a_cfg.get("max_nonempty_authored_axioms", 0))
@@ -293,14 +457,39 @@ def check_tier_a_core(
             f"(modules: {sorted(nonempty_authored.keys())})"
         )
 
-    core_modules = data.get("core_modules")
-    core_set = set(core_modules) if isinstance(core_modules, list) else set()
-    required_core = bar1.get("required_core_modules") or []
     missing_core_modules = [m for m in required_core if m not in core_set]
     if missing_core_modules:
         base_errors.append(
             f"Tier A missing required flagship core module(s): {missing_core_modules}"
         )
+
+    # Verify Tier A live source SHA-256 freshness
+    source_paths = data.get("source_paths")
+    source_sha256 = data.get("source_sha256")
+    stale_sources: list[str] = []
+    if not isinstance(source_paths, dict) or not source_paths:
+        base_errors.append("Tier A becoming-verification.json missing nonempty 'source_paths' map")
+    elif not isinstance(source_sha256, dict) or not source_sha256:
+        base_errors.append("Tier A becoming-verification.json missing nonempty 'source_sha256' map")
+    else:
+        for mod in sorted(core_set | closure_set):
+            if mod not in source_paths or mod not in source_sha256:
+                stale_sources.append(f"missing-hash:{mod}")
+        for mod, rel_path in sorted(source_paths.items()):
+            if not isinstance(rel_path, str) or not rel_path:
+                stale_sources.append(f"invalid-path:{mod}")
+                continue
+            src_file = lean_root / rel_path
+            if not src_file.is_file():
+                stale_sources.append(f"missing-file:{rel_path}")
+            else:
+                live_sha = sha256_file(src_file)
+                if live_sha != source_sha256.get(mod):
+                    stale_sources.append(f"stale:{rel_path}")
+        if stale_sources:
+            base_errors.append(
+                f"Tier A core has {len(stale_sources)} missing/stale source hash(es): {stale_sources[:5]}"
+            )
 
     market_names = data.get("market_names")
     market_dict = market_names if isinstance(market_names, dict) else {}
@@ -311,24 +500,28 @@ def check_tier_a_core(
             f"unpinned market_names debt still present in core receipt: {remaining_unpinned_market}"
         )
 
-    return {
+    report = {
         "path": verif_rel,
         "present": True,
         "status": status,
         "utc": data.get("utc"),
-        "toolchain": data.get("toolchain"),
+        "toolchain": toolchain,
         "retained_run": data.get("retained_run"),
         "core_compiles_from_prelude": prelude_ok,
         "core_module_count": len(core_set),
-        "closure_module_count": len(data.get("core_closure") or []),
+        "closure_module_count": len(closure_set),
+        "reported_module_count": len(reported_modules),
         "total_theorems": total_theorems,
         "total_declarations": total_declarations,
         "nonempty_authored_axioms_count": nonempty_decl_count,
         "nonempty_authored_axioms": nonempty_authored,
         "missing_required_core_modules": missing_core_modules,
+        "stale_source_count": len(stale_sources),
+        "stale_sources": stale_sources,
         "market_names_total": len(market_dict),
         "remaining_unpinned_market_names": remaining_unpinned_market,
     }
+    return report, decls_by_module
 
 
 def check_tier_b_periphery(
@@ -357,6 +550,8 @@ def check_tier_b_periphery(
     tier_b_cfg = bar3.get("tier_b") if isinstance(bar3.get("tier_b"), dict) else {}
     expected_min = int(tier_b_cfg.get("expected_min_entries", 18))
     max_stale = int(tier_b_cfg.get("max_stale_entries", 0))
+    expected_mathlib = tier_b_cfg.get("expected_mathlib_entries")
+    expected_non_mathlib = tier_b_cfg.get("expected_non_mathlib_entries")
 
     entries = data.get("modules")
     if not isinstance(entries, list):
@@ -376,6 +571,8 @@ def check_tier_b_periphery(
 
     audits: list[dict[str, Any]] = []
     stale_modules: list[str] = []
+    duplicate_modules: list[str] = []
+    seen_modules: set[str] = set()
     mathlib_count = 0
     non_mathlib_count = 0
 
@@ -383,11 +580,22 @@ def check_tier_b_periphery(
         if not isinstance(entry, dict):
             base_errors.append("Tier B periphery manifest contains non-object entry")
             continue
-        mod_name = str(entry.get("module", "<unknown>"))
+        mod_name = entry.get("module")
+        if not isinstance(mod_name, str) or not mod_name:
+            base_errors.append("Tier B periphery manifest contains entry without string 'module'")
+            continue
+        if mod_name in seen_modules:
+            duplicate_modules.append(mod_name)
+            base_errors.append(f"Tier B periphery manifest has duplicate module entry: {mod_name}")
+            continue
+        seen_modules.add(mod_name)
+
         if entry.get("mathlib") is True:
             mathlib_count += 1
-        else:
+        elif entry.get("mathlib") is False:
             non_mathlib_count += 1
+        else:
+            base_errors.append(f"Tier B periphery manifest module {mod_name} missing boolean 'mathlib' flag")
 
         receipt_rel = entry.get("receipt")
         own_rel = entry.get("source")
@@ -407,19 +615,28 @@ def check_tier_b_periphery(
                 except (OSError, json.JSONDecodeError) as exc:
                     problems.append(f"malformed receipt: {exc}")
                     rdata = None
-                if isinstance(rdata, dict):
+                if rdata is not None and not isinstance(rdata, dict):
+                    problems.append("receipt root must be a JSON object")
+                elif isinstance(rdata, dict):
                     status = rdata.get("status")
                     utc = rdata.get("utc")
                     if status != "passed":
                         problems.append(f"status={status!r}")
                     expected_hashes = rdata.get("source_sha256")
                     source_paths = rdata.get("source_paths")
-                    if not isinstance(expected_hashes, dict) or not isinstance(source_paths, dict):
-                        problems.append("receipt missing source_sha256/source_paths")
+                    if (
+                        not isinstance(expected_hashes, dict)
+                        or not isinstance(source_paths, dict)
+                        or len(source_paths) == 0
+                    ):
+                        problems.append("receipt missing nonempty source_sha256/source_paths")
                     else:
                         if own_rel not in source_paths.values():
                             problems.append(f"own source {own_rel} missing from receipt")
                         for dep_mod, dep_rel in source_paths.items():
+                            if not isinstance(dep_rel, str) or not dep_rel:
+                                problems.append(f"invalid source_paths entry for {dep_mod}")
+                                continue
                             dep_file = lean_root / dep_rel
                             if not dep_file.is_file():
                                 problems.append(f"missing {dep_rel}")
@@ -442,6 +659,15 @@ def check_tier_b_periphery(
             }
         )
 
+    if expected_mathlib is not None and mathlib_count < int(expected_mathlib):
+        base_errors.append(
+            f"Tier B periphery has {mathlib_count} Mathlib modules, expected at least {int(expected_mathlib)}"
+        )
+    if expected_non_mathlib is not None and non_mathlib_count < int(expected_non_mathlib):
+        base_errors.append(
+            f"Tier B periphery has {non_mathlib_count} non-Mathlib modules, expected at least {int(expected_non_mathlib)}"
+        )
+
     if len(stale_modules) > max_stale:
         base_errors.append(
             f"Tier B periphery has {len(stale_modules)} stale/failing module(s): {stale_modules}"
@@ -451,11 +677,64 @@ def check_tier_b_periphery(
         "path": manifest_rel,
         "present": True,
         "total": len(entries),
+        "unique_modules": len(seen_modules),
+        "duplicate_modules": duplicate_modules,
         "mathlib_count": mathlib_count,
         "non_mathlib_count": non_mathlib_count,
         "stale_count": len(stale_modules),
         "stale": stale_modules,
         "modules": audits,
+    }
+
+
+def check_tier_c_paths(
+    repo_root: Path,
+    spec: dict[str, Any],
+    base_errors: list[str],
+) -> dict[str, Any]:
+    bar3 = _find_bar(spec, "bar_3_three_tier_contracts")
+    tier_c_cfg = bar3.get("tier_c") if isinstance(bar3.get("tier_c"), dict) else {}
+
+    missing_paths: list[str] = []
+    checked_paths: list[str] = []
+
+    for key, expect_dir in (
+        ("runtime_dir", True),
+        ("evidence_replay_dir", True),
+        ("recognition_auditor", False),
+    ):
+        rel = tier_c_cfg.get(key)
+        if not isinstance(rel, str) or not rel:
+            missing_paths.append(f"{key}:<missing>")
+            base_errors.append(f"Tier C config missing {key}")
+            continue
+        checked_paths.append(rel)
+        target = repo_root / rel
+        ok = target.is_dir() if expect_dir else target.is_file()
+        if not ok:
+            missing_paths.append(rel)
+            base_errors.append(f"Tier C missing path ({key}): {rel}")
+
+    tamper_suites = tier_c_cfg.get("tamper_suites")
+    if not isinstance(tamper_suites, list) or not tamper_suites:
+        missing_paths.append("tamper_suites:<empty>")
+        base_errors.append("Tier C config missing nonempty tamper_suites list")
+        tamper_suites = []
+    else:
+        for rel in tamper_suites:
+            if not isinstance(rel, str) or not rel:
+                missing_paths.append(f"tamper_suite:{rel!r}")
+                base_errors.append(f"Tier C invalid tamper_suite path: {rel!r}")
+                continue
+            checked_paths.append(rel)
+            if not (repo_root / rel).is_file():
+                missing_paths.append(rel)
+                base_errors.append(f"Tier C missing tamper_suite file: {rel}")
+
+    return {
+        "checked_count": len(checked_paths),
+        "tamper_suites_count": len(tamper_suites),
+        "missing_paths": missing_paths,
     }
 
 
@@ -524,6 +803,7 @@ def scan_flagship_lean_files(
     spec: dict[str, Any],
     base_errors: list[str],
     post_surgery_gaps: list[str],
+    tier_a_decls_by_module: dict[str, set[str]],
 ) -> dict[str, Any]:
     bar1 = _find_bar(spec, "bar_1_six_seam_loop")
     bar2 = _find_bar(spec, "bar_2_subtraction_honesty_surgery")
@@ -540,7 +820,7 @@ def scan_flagship_lean_files(
         r"\b(" + "|".join(re.escape(tok) for tok in forbidden_tokens) + r")\b"
     )
     hollow_patterns = bar2.get("hollow_firewall_patterns") or [r"fun\s+_\s*:\s*Unit\s*=>\s*True"]
-    hollow_res = [re.compile(pat) for pat in hollow_patterns]
+    hollow_res = [re.compile(pat, re.S) for pat in hollow_patterns]
 
     file_reports: list[dict[str, Any]] = []
     total_forbidden_hits = 0
@@ -558,14 +838,22 @@ def scan_flagship_lean_files(
         code_lines = code_only.splitlines()
 
         f_hits: list[dict[str, Any]] = []
-        h_hits: list[dict[str, Any]] = []
         for idx, line in enumerate(code_lines, start=1):
             for fm in forbidden_re.finditer(line):
                 f_hits.append({"line": idx, "token": fm.group(1), "snippet": line.strip()[:160]})
-            for hre in hollow_res:
-                if hre.search(line):
-                    h_hits.append({"line": idx, "snippet": line.strip()[:160]})
-                    break
+
+        h_hits: list[dict[str, Any]] = []
+        seen_spans: set[tuple[int, int]] = set()
+        for hre in hollow_res:
+            for hm in hre.finditer(code_only):
+                span = hm.span()
+                if span in seen_spans:
+                    continue
+                seen_spans.add(span)
+                line_num = code_only.count("\n", 0, hm.start()) + 1
+                collapsed = re.sub(r"\s+", " ", hm.group(0)).strip()[:160]
+                h_hits.append({"line": line_num, "snippet": collapsed})
+        h_hits.sort(key=lambda h: h["line"])
 
         if f_hits:
             total_forbidden_hits += len(f_hits)
@@ -591,20 +879,42 @@ def scan_flagship_lean_files(
         )
 
     part_c_cfg = bar1.get("part_c_target") if isinstance(bar1.get("part_c_target"), dict) else {}
+    part_c_mod = str(part_c_cfg.get("module", "Becoming.EndogenousDetectionRace"))
     part_c_rel = part_c_cfg.get(
         "file",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EndogenousDetectionRace.lean",
     )
-    part_c_markers = part_c_cfg.get("promotion_markers") or ["Part C", "partC_", "endogenousDiscovery", "EndogenousDiscovery"]
-    part_c_promoted = False
-    part_c_matched_markers: list[str] = []
+    decl_patterns = part_c_cfg.get("promotion_declaration_patterns") or [
+        r"\b(?:theorem|lemma|def|structure|inductive)\s+[A-Za-z0-9_']*(?:[Pp]artC|part_c|[Ee]ndogenousDiscovery|endogenous_discovery)[A-Za-z0-9_']*"
+    ]
+    require_receipt_decl = bool(part_c_cfg.get("require_in_core_receipt", True))
+
+    part_c_matched_decls: list[str] = []
+    part_c_receipt_matched: list[str] = []
     part_c_path = repo_root / part_c_rel
     if part_c_path.is_file():
-        part_c_text = part_c_path.read_text(encoding="utf-8")
-        for marker in part_c_markers:
-            if marker in part_c_text:
-                part_c_matched_markers.append(marker)
-        part_c_promoted = len(part_c_matched_markers) > 0
+        part_c_code = strip_lean_comments(part_c_path.read_text(encoding="utf-8"))
+        for pat in decl_patterns:
+            for dm in re.finditer(pat, part_c_code):
+                name_match = _DECL_NAME_RE.search(dm.group(0))
+                if name_match:
+                    decl_name = name_match.group(1)
+                    if decl_name not in part_c_matched_decls:
+                        part_c_matched_decls.append(decl_name)
+
+        receipt_decls = tier_a_decls_by_module.get(part_c_mod, set())
+        for decl_name in part_c_matched_decls:
+            if any(
+                rname == decl_name or rname.endswith("." + decl_name)
+                for rname in receipt_decls
+            ):
+                part_c_receipt_matched.append(decl_name)
+
+    if require_receipt_decl:
+        part_c_promoted = len(part_c_receipt_matched) > 0
+    else:
+        part_c_promoted = len(part_c_matched_decls) > 0
+
     if not part_c_promoted:
         post_surgery_gaps.append(
             f"EndogenousDetectionRace Part C target not yet promoted in {part_c_rel}"
@@ -617,7 +927,8 @@ def scan_flagship_lean_files(
         "hollow_firewall_files": hollow_files,
         "part_c_target_file": part_c_rel,
         "part_c_promoted": part_c_promoted,
-        "part_c_matched_markers": part_c_matched_markers,
+        "part_c_matched_decls": part_c_matched_decls,
+        "part_c_receipt_matched": part_c_receipt_matched,
         "files": file_reports,
     }
 
@@ -646,10 +957,13 @@ def evaluate_freeze(
         }
 
     open_frontier_report = check_spec_and_open_frontier(repo_root, spec, base_errors)
-    tier_a_report = check_tier_a_core(repo_root, spec, base_errors, post_surgery_gaps)
+    tier_a_report, decls_by_module = check_tier_a_core(repo_root, spec, base_errors, post_surgery_gaps)
     tier_b_report = check_tier_b_periphery(repo_root, spec, base_errors)
+    tier_c_report = check_tier_c_paths(repo_root, spec, base_errors)
     completion_report = check_completion(repo_root, spec, base_errors)
-    flagship_report = scan_flagship_lean_files(repo_root, spec, base_errors, post_surgery_gaps)
+    flagship_report = scan_flagship_lean_files(
+        repo_root, spec, base_errors, post_surgery_gaps, decls_by_module
+    )
 
     base_invariants_ok = len(base_errors) == 0
     post_surgery_ready = base_invariants_ok and (len(post_surgery_gaps) == 0)
@@ -665,6 +979,7 @@ def evaluate_freeze(
         "post_surgery_gaps": post_surgery_gaps,
         "tier_a_core": tier_a_report,
         "tier_b_periphery": tier_b_report,
+        "tier_c": tier_c_report,
         "completion": completion_report,
         "open_frontier": open_frontier_report,
         "flagship_scan": flagship_report,

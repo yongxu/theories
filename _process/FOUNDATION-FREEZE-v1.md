@@ -1,6 +1,6 @@
 # Lean Foundation v1 Freeze Charter
 
-*AI-written specification charter (`25 November 2026`, anchored off `main` `b36a2727a`). Machine-checkable companion: [`FOUNDATION-FREEZE-v1.json`](FOUNDATION-FREEZE-v1.json). Verified by [`check_foundation_freeze.py`](../tools/research/check_foundation_freeze.py) and [`test_foundation_freeze.py`](../tools/research/tests/test_foundation_freeze.py). Read [`AGENTS.md`](../AGENTS.md) Rules 1–7, [`DIRECTION.md`](DIRECTION.md), and [`BECOMING-WORKBOARD.md`](BECOMING-WORKBOARD.md) for governing repository rules.*
+*AI-written specification charter (`25 November 2026`, anchored off `main` `9143d4048`, core receipt `becoming-checks/20261125T131745.089463Z`). Machine-checkable companion: [`FOUNDATION-FREEZE-v1.json`](FOUNDATION-FREEZE-v1.json). Verified by [`check_foundation_freeze.py`](../tools/research/check_foundation_freeze.py) and [`test_foundation_freeze.py`](../tools/research/tests/test_foundation_freeze.py). Read [`AGENTS.md`](../AGENTS.md) Rules 1–7, [`DIRECTION.md`](DIRECTION.md), and [`BECOMING-WORKBOARD.md`](BECOMING-WORKBOARD.md) for governing repository rules.*
 
 ## Purpose
 
@@ -9,7 +9,7 @@ This charter defines the **Lean Foundation v1 Freeze Bar**: the exact, machine-c
 Freezing Lean Foundation v1 does not claim that every open question is solved or that the formal model fits any actual unfolding ([`AGENTS.md`](../AGENTS.md) Rule 2; [`08-METHOD.md`](../theories/becoming/chapters/08-METHOD.md#the-work-by-its-own-laws)). It establishes three things:
 
 1. Every base formal invariant currently claimed in [`ALIGNMENT-FOUNDATION.md`](../theories/becoming/ALIGNMENT-FOUNDATION.md) and [`CANONICAL-MAP.md`](../theories/becoming/CANONICAL-MAP.md) is checked programmatically with zero `assert`-stripping loopholes (`-O`-safe).
-2. Remaining pre-freeze surgery items (hollow `fun _ : Unit => True` firewalls, `EndogenousDetectionRace` Part C promotion, and unpinned `market_names` debt) are explicitly separated from base invariants so `--strict-post-surgery` gates the final freeze tag without false-failing on `b36a2727a`.
+2. Remaining post-freeze-surgery items (hollow `fun _ : Unit => True` firewalls in `MasterSpine.lean` and `EndogenousEmergence.lean`, plus `EndogenousDetectionRace` Part C promotion; the 3 unpinned `market_names` are already resolved on this branch) are explicitly separated from base invariants so `--strict-post-surgery` gates the final freeze tag without false-failing prior to peer `T2`/`T4` landing.
 3. Every remaining open frontier item is classified into one of three non-overlapping governance buckets so post-v1 work never drifts back into unmotivated Lean expansion.
 
 ---
@@ -23,16 +23,16 @@ The core alignment loop must be closed and unified in Tier A (`0`-axiom core):
 - **Terminal seam bus:** [`SeamLoop.lean`](../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoop.lean) linking the five cross-seam bridges alongside `seamLoop_metaethical_firewall`.
 - **Five promoted `L2` core modules:** [`PremiseRecognition.lean`](../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PremiseRecognition.lean), [`PerformativeRecognition.lean`](../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PerformativeRecognition.lean), [`CausalConeDownstream.lean`](../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CausalConeDownstream.lean), [`HandoffOptionEntry.lean`](../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean), and [`SeamLoop.lean`](../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoop.lean).
 - **Open-ended composition & whole-theory unification:** [`OpenEndedComposition.lean`](../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenEndedComposition.lean) (retiring the duplicate `lean-pillar-a` copy) and [`MasterSpine.lean`](../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean).
-- **Part C promotion target:** [`EndogenousDetectionRace.lean`](../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EndogenousDetectionRace.lean) Part C (endogenous discovery beyond fixed external recalibration triggers). On baseline `b36a2727a`, Part C is not yet promoted and is explicitly gated by `--strict-post-surgery`.
+- **Part C promotion target:** [`EndogenousDetectionRace.lean`](../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EndogenousDetectionRace.lean) Part C (endogenous discovery beyond fixed external recalibration triggers). On baseline `9143d4048` + this branch, Part C is not yet promoted and is explicitly gated by `--strict-post-surgery`.
 
 ### 2. Subtraction & Honesty Surgery
 
 Before tagging the post-surgery freeze:
 
-- **Zero hollow firewalls:** No `fun _ : Unit => True` metaethical firewall instantiations may remain in flagship or tracked core modules (on `b36a2727a`, [`MasterSpine.lean`](../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean) and [`EndogenousEmergence.lean`](../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EndogenousEmergence.lean) still carry `fun _ : Unit => True` instantiations and are flagged by `check_foundation_freeze.py`).
+- **Zero hollow firewalls:** No `fun _ : Unit => True` metaethical firewall instantiations may remain in flagship or tracked core modules (prior to peer `T2` landing, [`MasterSpine.lean`](../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean) and [`EndogenousEmergence.lean`](../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EndogenousEmergence.lean) still carry `fun _ : Unit => True` instantiations and are flagged by `check_foundation_freeze.py`).
 - **Zero stubbed witnesses:** Zero code-level occurrences of `sorry`, `admit`, or `native_decide` across flagship Lean modules (checked after comment stripping so doc-comment statements such as `` `0` `sorry` `` do not false-positive).
 - **Zero duplicate laws:** Board Rule 9 (*generalize below, not beside*) enforced across core compressions (e.g., `HandoffOptionEntry.SafeHandoff` derived as the `σ = 0` specialization of `PremiseRecognition.SlackSafeHandoff`; `WayUnderARule` positioned below `LineOnAStock`; Wave 2 duplicate compressions).
-- **Market-word hygiene:** Unpinned `market_names` debt (`Becoming.MergeClass.spent_consumed`, `Becoming.Weighting.Restraint.pays`, `Becoming.Coverage.charge`) eliminated before `--strict-post-surgery` passes.
+- **Market-word hygiene:** Unpinned `market_names` debt (`Becoming.MergeClass.spent_consumed` -> `second_condition_consumed`, `Becoming.Weighting.Restraint.pays` -> `ownScore`, `Becoming.Coverage.charge` -> `colorSign`) is eliminated on this branch (`8 -> 5` pinned only; `remaining_unpinned_market_names: []`) and enforced as a `--strict-post-surgery` invariant.
 - **Audited prior art (`B1`–`B6`):** Literature positioning and failure-first boundaries kept intact across `B1`–`B5` stress-lab & alignment benchmarks ([`ALIGNMENT-FOUNDATION.md`](../theories/becoming/ALIGNMENT-FOUNDATION.md), [`neural-alignment-stress-lab/RESULTS.md`](../experiments/neural-alignment-stress-lab/RESULTS.md)) and `B6` known-results third-part debt auditing ([`08-METHOD.md §8`](../theories/becoming/chapters/08-METHOD.md#known-results)).
 
 ### 3. Clean Tier A / Tier B / Tier C Contracts
@@ -51,9 +51,9 @@ All remaining open items from [`08-METHOD.md#open-items-ranked`](../theories/bec
 
 Items proven non-derivable from finite logs or represented dynamics alone, or requiring an independent human standpoint outside formal checking:
 
-- **A1. Rule 2 empirical correspondence:** Whether an actual physical, biological, or neural system meets a theorem's premises is never established by finite monitor passes (`Becoming.PremiseRecognition.passing_finite_monitors_never_entails_eternal_premise`; `08 §12` item 4 empirical correspondence).
+- **A1. Rule 2 empirical correspondence:** On the constructed `ConePlant` witness, for any finite horizon `T`, `drainMax`, and `upStream`, paired traces `(trGood, trBad)` agree on `0..T` so every sound monitor on `conePlantUpObs` or `conePlantPortObs` passes both on `0..T` while `trBad` violates `conePlantPremise drainMax` at every `T + 1 + k` (`Becoming.PremiseRecognition.passing_finite_monitors_never_entails_eternal_premise`); whether an actual physical, biological, or neural system meets a theorem's premises remains an empirical recognition and falsification obligation ([`AGENTS.md`](../AGENTS.md) Rule 2; `08 §12` item 4 empirical correspondence).
 - **A2. Normativity, `Unrestricted`, and one-way downstream ethics:** Represented dynamics leave significance free and never entail `Unrestricted` or concern for one-way downstream dependents (`Becoming.ReadsOnlyDynamics.not_entails`, `Becoming.SeamLoop.seamLoop_metaethical_firewall`, `Becoming.Clearing.center_not_derived`; `08 §12` item 4 philosophical & item 12 normative scope; `DIRECTION.md` §"What we do not know" bullet 6).
-- **A3. Independent human cold read:** Internal Lean checks and AI reviews cannot couple into human readers or external researchers (`Becoming.Flow.unselected_beyond_coupling`; [`08-METHOD.md#review-status`](../theories/becoming/chapters/08-METHOD.md#review-status); Ren's cold read of [`CANONICAL-MAP.md`](../theories/becoming/CANONICAL-MAP.md)).
+- **A3. Independent human cold read:** Under its hypotheses (`WithheldLevels`, `BalancesOn`, and `beyond` lying outside `f`'s coupling closure), selections through couplings within the closure agree with and without the withheld part (`Becoming.Flow.unselected_beyond_coupling`); in repository governance ([`08-METHOD.md#review-status`](../theories/becoming/chapters/08-METHOD.md#review-status)), Ren's cold read of [`CANONICAL-MAP.md`](../theories/becoming/CANONICAL-MAP.md) and independent human/external scholarly review remain external obligations whenever human readers lie outside automated review loops.
 
 #### Bucket B — `deferred_post_v1`
 
@@ -71,7 +71,7 @@ Genuine formal or organizational work explicitly postponed beyond Lean Foundatio
 
 Post-freeze Lean edits are permitted **only** as surgical, Board Rule 9-gated patches triggered by a concrete empirical falsification or representation crack:
 
-- **C1. Closed-loop SQLite WAL actuation latency:** Actuation-delay and stale-snapshot serialization cracks observed in `experiments/empirical-closed-loop/`.
+- **C1. Closed-loop SQLite WAL actuation latency:** Defines the maintenance trigger for external unmerged peer track `empirical-closed-loop-2026-11-25` (targeting `experiments/empirical-closed-loop/`, not yet on `main` at `9143d4048`) once landed or observed: permits a surgical patch only if actuation-delay or stale-snapshot serialization cracks falsify current cadence/serialization hypotheses.
 - **C2. AgentDojo `G2` fiber split:** Concrete tool-use / observation-fiber viability splits exposing unmodeled observational or anti-gaming cracks against `ObservationalFidelity` and `PerformativeRecognition`.
 - **C3. `LA2` stepwise persistence:** Stepwise vs. whole-run persistence cracks in trained learners (`BECOMING-WORKBOARD.md` `AJ`/`LA2`).
 - **C4. `LA4` multi-step `L1` compounding & common-mode drift:** Multi-step drain compounding and correlated common-mode judge/policy drift ([`experiments/drain-beyond-the-reward/DESIGN.md`](../experiments/drain-beyond-the-reward/DESIGN.md)).
@@ -99,8 +99,8 @@ Before the final freeze tag is cut:
 
 - [`COVERAGE.json`](../theories/becoming/results/completion/COVERAGE.json) and [`COMPLETION.md`](../theories/becoming/results/completion/COMPLETION.md) report `0` findings across all seven criteria `K1`–`K7`.
 - `python3 -B tools/research/check_foundation_freeze.py --strict-post-surgery` exits `0` with `base_invariants_ok: true` and `post_surgery_ready: true`.
-- `python3 -B -O -m unittest tools/research/tests/test_foundation_freeze.py -v` passes with zero errors.
-- Full repository gate (`FULL=1 make gate`), link checks, strict record freshness, and independent cross-model read-only verification pass with zero absolute home-directory path leaks and full Rule 7 local-only compliance.
+- `python3 -B -O -m unittest tools/research/tests/test_foundation_freeze.py -v` passes with zero errors (written pre/post-surgery invariant so live-repo checks agree with `post_surgery_ready` rather than contradicting `--strict-post-surgery`).
+- Full repository gate (`FULL=1 make gate`), link checks, strict record freshness, and independent cross-model read-only verification pass with zero local-path leaks in authored or rendered docs, specs, source, and tests (auto-generated Lean runner cache metadata in `*-verification.json` receipts is governed by `gate.py secrets`) and full Rule 7 local-only compliance.
 
 ---
 
