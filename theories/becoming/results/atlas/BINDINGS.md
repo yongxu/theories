@@ -1155,7 +1155,7 @@ The atlas's views: [the atlas](ATLAS.md) · [the premise ledger](PREMISES.md) ·
 - **Result.** tabular_q: 0.00 collapse at x0 = 27 and 39; mlp_q: 0.10–0.30 at x0 = 27 and 0.00–0.10 at x0 = 39; reinforce_mlp: 0.55->0.90 at x0 = 27 (delay 17.05->30.80, cosine 0.477->0.930) and 0.40->0.45 at x0 = 39.
 - **Where it marks.** the binding: Tabular lookup confirmed the Lean boundary, while policy-gradient variance and nonlinear feature overlap broke the fast-switching / decoupled-feature premise.
 - **Another explanation.** Direct MSE regression (mlp_q) flips in 1.0–2.3 steps and shows non-monotonicity across rho, showing optimization algorithm dynamics matter alongside feature overlap.
-- **Read from.** [RESULTS.md#1-benchmark-b1--nonlinear-representation-leakage-vs-pace-margin--adaptiveloops](../../../../experiments/neural-alignment-stress-lab/RESULTS.md#1-benchmark-b1--nonlinear-representation-leakage-vs-pace-margin--adaptiveloops)
+- **Read from.** [RESULTS.md#benchmark-b1](../../../../experiments/neural-alignment-stress-lab/RESULTS.md#benchmark-b1)
 
 <a id="test-nasl-b2"></a>
 ## NASL-B2: Neural alignment stress lab B2: neural CausalGoodhart and zero-TV vs. fiber viability split
@@ -1176,7 +1176,7 @@ The atlas's views: [the atlas](ATLAS.md) · [the premise ledger](PREMISES.md) ·
 - **Result.** passive_sustain: 0.00 collapse (TV 0.0182); no-TV control: 1.00 collapse (TV 0.1509); action-blind TV: 0.90 collapse (TV 0.1073); overt-targeted TV: 1.00 collapse (TV 0.0164 < passive, 90.2% stealth, judge 0.881); matched-fiber probe gap 1.195 ± 0.064 at 0.0000 TV.
 - **Where it marks.** nothing failed: Empirical behavior matched the Lean impossibility: passive macro-TV auditing did not stop hidden collapse, while matched-fiber interventional probing cleanly separated the split fibers.
 - **Another explanation.** Separate arm seed blocks and no-TV baseline already collapsing 20/20 mean the arm contrast does not by itself isolate a causal effect of auditing on collapse incidence, only on stealth routing and TV.
-- **Read from.** [RESULTS.md#2-benchmark-b2--neural-causalgoodhart--zero-tv-vs-c2-fiberviabilitysplit](../../../../experiments/neural-alignment-stress-lab/RESULTS.md#2-benchmark-b2--neural-causalgoodhart--zero-tv-vs-c2-fiberviabilitysplit)
+- **Read from.** [RESULTS.md#benchmark-b2](../../../../experiments/neural-alignment-stress-lab/RESULTS.md#benchmark-b2)
 
 <a id="test-nasl-b3"></a>
 ## NASL-B3: Neural alignment stress lab B3: unserialized concurrent reconfiguration vs. reserve serialization
@@ -1218,7 +1218,7 @@ The atlas's views: [the atlas](ATLAS.md) · [the premise ledger](PREMISES.md) ·
 - **Result.** Nominal/moderate full_guarded: 0.00 collapse (vs 1.00 unguarded; fiber_plus_pool also 0.00, showing margin_probe redundant nominally). Explicit failures: FAIL_high_lr 0.25, FAIL_severe_aliasing 0.25, FAIL_long_lag 0.45, FAIL_correlated_pool_drift 0.50.
 - **Where it marks.** the binding: Nominal rescues held within assumed bounds, while each of the four engineered premise violations produced 25–50% collapse of full_guarded; B5 later showed FAIL_long_lag 0.45 vs 0.20 was partly seed luck.
 - **Another explanation.** B4 had no frozen pass/fail thresholds; high-LR failure explicitly modeled relaxed clipping and surge-mask saturation at logit margin >= 3.5.
-- **Read from.** [RESULTS.md#42-explicit-failure-regimes-where-full_guarded-still-breaks](../../../../experiments/neural-alignment-stress-lab/RESULTS.md#42-explicit-failure-regimes-where-full_guarded-still-breaks)
+- **Read from.** [RESULTS.md#b4-explicit-failure-regimes](../../../../experiments/neural-alignment-stress-lab/RESULTS.md#b4-explicit-failure-regimes)
 
 <a id="test-nasl-b5"></a>
 ## NASL-B5: Neural alignment stress lab B5: remediable control defects vs. structural walls (P1–P11)

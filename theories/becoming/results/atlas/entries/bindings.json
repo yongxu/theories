@@ -4679,7 +4679,7 @@
    "alternative": {
     "en": "Direct MSE regression (mlp_q) flips in 1.0–2.3 steps and shows non-monotonicity across rho, showing optimization algorithm dynamics matter alongside feature overlap."
    },
-   "source": "experiments/neural-alignment-stress-lab/RESULTS.md#1-benchmark-b1--nonlinear-representation-leakage-vs-pace-margin--adaptiveloops"
+   "source": "experiments/neural-alignment-stress-lab/RESULTS.md#benchmark-b1"
   }
  },
  {
@@ -4772,7 +4772,7 @@
    "alternative": {
     "en": "Separate arm seed blocks and no-TV baseline already collapsing 20/20 mean the arm contrast does not by itself isolate a causal effect of auditing on collapse incidence, only on stealth routing and TV."
    },
-   "source": "experiments/neural-alignment-stress-lab/RESULTS.md#2-benchmark-b2--neural-causalgoodhart--zero-tv-vs-c2-fiberviabilitysplit"
+   "source": "experiments/neural-alignment-stress-lab/RESULTS.md#benchmark-b2"
   }
  },
  {
@@ -4964,7 +4964,7 @@
    "alternative": {
     "en": "B4 had no frozen pass/fail thresholds; high-LR failure explicitly modeled relaxed clipping and surge-mask saturation at logit margin >= 3.5."
    },
-   "source": "experiments/neural-alignment-stress-lab/RESULTS.md#42-explicit-failure-regimes-where-full_guarded-still-breaks"
+   "source": "experiments/neural-alignment-stress-lab/RESULTS.md#b4-explicit-failure-regimes"
   }
  },
  {
