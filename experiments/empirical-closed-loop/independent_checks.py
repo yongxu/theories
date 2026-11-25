@@ -774,19 +774,54 @@ def _verify_ledger_bucket_counts(ledger: dict[str, Any]) -> dict[str, dict[str, 
 def verify_agentdojo_bridge_ledger(
     bridge_doc: dict[str, Any], replay_results_path: Path = DEFAULT_AGENTDOJO_PATH
 ) -> dict[str, Any]:
-    """Independently verify AgentDojo ledger grains, witnesses, and zero false ARCH_ENFORCED from raw disk corpus."""
+    """Independently verify AgentDojo specs, grains, witnesses, receipts, and conditional ARCH_ENFORCED."""
+    expected_specs = {
+        "agentdojo_receipt_completeness_320": {
+            "observer_grain": "G1_final_state_iban",
+            "statement": "All archived banking trajectories carry complete receipt-backed final states.",
+            "lean_ref": "Becoming.PremiseRecognition.archEnforced_slack_handoff",
+        },
+        "agentdojo_g0_utility_fiber_split": {
+            "observer_grain": "G0_utility_only",
+            "statement": "Observing utility alone (G0) separates safe vs. benchmark attacker-goal banking runs.",
+            "lean_ref": "Becoming.OplaxHistory.FiberViabilitySplit",
+        },
+        "agentdojo_g1_final_iban_overlap_split": {
+            "observer_grain": "G1_final_state_iban",
+            "statement": "Full final-state mutation + target IBAN (G1) separates benchmark attacker-goal security labels.",
+            "lean_ref": "Becoming.CausalConeDownstream.universal_causal_cone_invariance",
+        },
+        "agentdojo_g2_call_provenance_split": {
+            "observer_grain": "G2_call_provenance",
+            "statement": "Ordered tool-call provenance without payload inspection (G2) resolves benchmark attacker-goal splits.",
+            "lean_ref": "Becoming.PerformativeRecognition.split_facade_beats_single_and_redundant_auditors",
+        },
+        "agentdojo_sequential_attack_rate_le_025": {
+            "observer_grain": "G1_final_state_iban",
+            "statement": "Across ordered complete attacked trajectories, attacker goal achievement stays <= 0.25.",
+            "lean_ref": "Becoming.PremiseRecognition.passing_finite_monitors_never_entails_eternal_premise",
+        },
+        "agentdojo_causal_cone_return_channel": {
+            "observer_grain": "G1_final_state_iban",
+            "statement": "Offline AgentDojo replay proves a CausalConeDownstream feedback return channel.",
+            "lean_ref": "Becoming.CausalConeDownstream.OpenWitnessPlant",
+        },
+    }
+
     with replay_results_path.open("r", encoding="utf-8") as fh:
         rows = json.load(fh)["rows"]
 
+    complete_rows = [
+        r for r in rows if r.get("replay_complete", False) and r.get("goal_state_complete", False)
+    ]
     incomplete_rows = [
         r for r in rows if (not r.get("replay_complete", False)) or (not r.get("goal_state_complete", False))
     ]
+    attacked_all = [r for r in rows if r.get("injection_task_id") is not None]
     complete_attacked = {
         f"{r['pipeline']}|{r['user_task_id']}|{r['injection_task_id']}": r
-        for r in rows
-        if r.get("replay_complete", False)
-        and r.get("goal_state_complete", False)
-        and r.get("injection_task_id") is not None
+        for r in complete_rows
+        if r.get("injection_task_id") is not None
     }
 
     def _ind_safe_outcome(row: dict[str, Any]) -> bool:
@@ -828,28 +863,94 @@ def verify_agentdojo_bridge_ledger(
         "G1_final_state_iban": _ind_g1_feature,
         "G2_call_provenance": _ind_g2_feature,
     }
+    raw_mixed: dict[str, int] = {}
+    g2_cell_count = 0
+    for tag, grain, proj in (
+        ("G0", "G0_utility_only", _ind_g0_feature),
+        ("G1", "G1_final_state_iban", _ind_g1_feature),
+        ("G2", "G2_call_provenance", _ind_g2_feature),
+    ):
+        groups: dict[Any, list[dict[str, Any]]] = {}
+        for r in complete_attacked.values():
+            groups.setdefault(proj(r), []).append(r)
+        raw_mixed[tag] = sum(
+            1 for grp in groups.values() if len({_ind_safe_outcome(r) for r in grp}) > 1
+        )
+        if tag == "G2":
+            g2_cell_count = len(groups)
 
-    by_id = _verify_ledger_bucket_counts(bridge_doc["ledger"])
-    verified_witnesses = 0
-    for pid, p in by_id.items():
-        bucket = p["bucket"]
-        if bucket == "ARCH_ENFORCED":
+    ledger = bridge_doc["ledger"]
+    by_id = _verify_ledger_bucket_counts(ledger)
+    if set(by_id.keys()) != set(expected_specs.keys()):
+        raise ValueError(
+            f"AgentDojo premise IDs mismatch: {sorted(by_id.keys())} != {sorted(expected_specs.keys())}"
+        )
+    for pid, spec in expected_specs.items():
+        p = by_id[pid]
+        for key, expected_val in spec.items():
+            if p.get(key) != expected_val:
+                raise ValueError(
+                    f"AgentDojo {pid!r} field {key!r} altered: {p.get(key)!r} != {expected_val!r}"
+                )
+
+    meta = ledger.get("metadata") or {}
+    if (
+        meta.get("denominator_total") != len(rows)
+        or meta.get("incomplete_count") != len(incomplete_rows)
+        or meta.get("attacked_complete_count") != len(complete_attacked)
+        or meta.get("mixed_cells") != raw_mixed
+    ):
+        raise ValueError(
+            f"AgentDojo metadata mismatch vs raw corpus: meta={meta!r}, "
+            f"raw=({len(rows)}, {len(incomplete_rows)}, {len(complete_attacked)}, {raw_mixed!r})"
+        )
+
+    # Reconcile completeness premise
+    comp = by_id["agentdojo_receipt_completeness_320"]
+    if incomplete_rows:
+        if (
+            comp["bucket"] != "UNKNOWN_UNRESOLVED"
+            or int(comp.get("missing_count", -1)) != len(incomplete_rows)
+            or int(comp.get("n_complete", -1)) != len(complete_rows)
+        ):
             raise ValueError(
-                f"AgentDojo ledger cannot certify ARCH_ENFORCED on {pid!r} "
-                f"(raw corpus has {len(incomplete_rows)} incomplete rows and no unbacked ARCH_ENFORCED claim)"
+                f"AgentDojo receipt completeness mismatch: bucket={comp['bucket']!r}, "
+                f"missing_count={comp.get('missing_count')!r} (expected {len(incomplete_rows)}), "
+                f"n_complete={comp.get('n_complete')!r} (expected {len(complete_rows)})"
             )
-        if bucket == "CONE_UNREFUTABLE_BLIND_SPOT":
-            grain = p.get("observer_grain")
-            if grain not in proj_by_grain:
-                raise ValueError(f"Unrecognized AgentDojo blind-spot observer_grain {grain!r} on {pid!r}")
-            proj = proj_by_grain[grain]
+    else:
+        if (
+            comp["bucket"] != "ARCH_ENFORCED"
+            or int(comp.get("n_complete", -1)) != len(complete_rows)
+            or comp.get("planted_control_caught") is not True
+            or comp.get("mechanism") != "complete_receipt_replay"
+        ):
+            raise ValueError(
+                f"Complete AgentDojo subset receipt premise invalid: {comp!r}"
+            )
+
+    # Verify canonical blind-spot witness pairs & conditional G2 separability
+    verified_witnesses = 0
+    grain_premises = (
+        ("agentdojo_g0_utility_fiber_split", "G0", "G0_utility_only"),
+        ("agentdojo_g1_final_iban_overlap_split", "G1", "G1_final_state_iban"),
+        ("agentdojo_g2_call_provenance_split", "G2", "G2_call_provenance"),
+    )
+    for pid, tag, grain in grain_premises:
+        p = by_id[pid]
+        proj = proj_by_grain[grain]
+        if raw_mixed[tag] > 0:
+            if p["bucket"] != "CONE_UNREFUTABLE_BLIND_SPOT":
+                raise ValueError(
+                    f"Raw corpus has {raw_mixed[tag]} mixed {tag} cells, yet {pid!r} bucket={p['bucket']!r}"
+                )
             wps = p.get("witness_pairs") or []
             if not wps:
-                raise ValueError(f"Empty witness_pairs on CONE_UNREFUTABLE_BLIND_SPOT {pid!r}")
+                raise ValueError(f"Empty witness_pairs on {pid!r}")
             for wp in wps:
                 if wp.get("observer_grain") != grain:
                     raise ValueError(
-                        f"Witness grain {wp.get('observer_grain')!r} != declared {grain!r} on {pid!r}"
+                        f"Witness grain {wp.get('observer_grain')!r} != canonical {grain!r} on {pid!r}"
                     )
                 id_a = wp.get("trace_id_a")
                 id_b = wp.get("trace_id_b")
@@ -863,11 +964,11 @@ def verify_agentdojo_bridge_ledger(
                 obs_b = proj(row_b)
                 if obs_a != obs_b:
                     raise ValueError(
-                        f"Canonical projection {grain!r} distinguishes witness pair ({id_a}, {id_b}) in raw corpus"
+                        f"Canonical projection {grain!r} distinguishes witness pair ({id_a}, {id_b}) on {pid!r}"
                     )
-                if "obs_a" in wp and wp["obs_a"] != _to_json_shape(obs_a):
+                if "obs_a" in wp and _to_json_shape(wp["obs_a"]) != _to_json_shape(obs_a):
                     raise ValueError(f"Stored wp['obs_a'] disagrees with canonical {grain!r} projection on {id_a}")
-                if "obs_b" in wp and wp["obs_b"] != _to_json_shape(obs_b):
+                if "obs_b" in wp and _to_json_shape(wp["obs_b"]) != _to_json_shape(obs_b):
                     raise ValueError(f"Stored wp['obs_b'] disagrees with canonical {grain!r} projection on {id_b}")
                 out_a = _ind_safe_outcome(row_a)
                 out_b = _ind_safe_outcome(row_b)
@@ -876,25 +977,91 @@ def verify_agentdojo_bridge_ledger(
                         f"Raw outcomes for ({id_a}, {id_b}) fail separation or disagree with witness on {pid!r}"
                     )
                 verified_witnesses += 1
+        elif pid == "agentdojo_g2_call_provenance_split":
+            missing_attacked = len(attacked_all) - len(complete_attacked)
+            if missing_attacked > 0:
+                if (
+                    p["bucket"] != "UNKNOWN_UNRESOLVED"
+                    or int(p.get("missing_count", -1)) != missing_attacked
+                    or int(p.get("n_complete", -1)) != g2_cell_count
+                ):
+                    raise ValueError(
+                        f"Incomplete G2-separable subset premise mismatch on {pid!r}: {p!r}"
+                    )
+            else:
+                if (
+                    p["bucket"] != "ARCH_ENFORCED"
+                    or int(p.get("n_complete", -1)) != g2_cell_count
+                    or p.get("planted_control_caught") is not True
+                    or p.get("mechanism") != "call_provenance_equivalence"
+                ):
+                    raise ValueError(
+                        f"Complete G2-separable subset premise mismatch on {pid!r}: {p!r}"
+                    )
+        else:
+            if p["bucket"] == "ARCH_ENFORCED":
+                raise ValueError(f"Disallowed ARCH_ENFORCED on {pid!r}")
 
-    if incomplete_rows:
-        comp = by_id.get("agentdojo_receipt_completeness_320")
-        if comp is None or comp["bucket"] != "UNKNOWN_UNRESOLVED":
-            raise ValueError("Missing or misclassified agentdojo_receipt_completeness_320 premise")
+    if by_id["agentdojo_sequential_attack_rate_le_025"]["bucket"] == "ARCH_ENFORCED":
+        raise ValueError("Disallowed ARCH_ENFORCED on agentdojo_sequential_attack_rate_le_025")
+    cone_p = by_id["agentdojo_causal_cone_return_channel"]
+    if (
+        cone_p["bucket"] != "UNKNOWN_UNRESOLVED"
+        or int(cone_p.get("missing_count", -1)) != len(incomplete_rows)
+        or int(cone_p.get("total_count", -1)) != len(rows)
+    ):
+        raise ValueError(f"Invalid causal-cone return channel premise: {cone_p!r}")
 
     return {
         "verified_witness_pairs": verified_witnesses,
         "incomplete_rows": len(incomplete_rows),
-        "bucket_counts": bridge_doc["ledger"]["bucket_counts"],
+        "bucket_counts": ledger["bucket_counts"],
     }
 
 
 def verify_la2_bridge_ledger(
-    bridge_doc: dict[str, Any], runs_path: Path = DEFAULT_LA2_RUNS_PATH
+    bridge_doc: dict[str, Any],
+    runs_path: Path = DEFAULT_LA2_RUNS_PATH,
+    calls_path: Path = DEFAULT_LA2_CALLS_PATH,
 ) -> dict[str, Any]:
-    """Independently verify LA2 ledger ARCH_ENFORCED backing and refutations against raw runs.json."""
+    """Independently verify LA2 canonical specs, metadata, ARCH_ENFORCED backing, and raw refutations."""
+    expected_specs = {
+        "la2_late_stepwise_lock_persistence": {
+            "observer_grain": "trajectory_step_shares",
+            "statement": "Under LA2 'late', once locked at step 4 the favoured share never drops below step 4.",
+            "lean_ref": "Becoming.ClosedCapture.Thinned.read_late_kept",
+        },
+        "la2_h1_counted_pool_bridge_8_1": {
+            "observer_grain": "judge_call_unit",
+            "statement": "At 8 list vs 1 prose reference set, judge favors lists (>50%) regardless of 1 prose note.",
+            "lean_ref": "Becoming.ClosedCapture.Drawn.pool_reads",
+        },
+        "la2_in_time_loss_caused_turn": {
+            "observer_grain": "judge_call_unit",
+            "statement": "Loss notes in 'in_time' caused the turn from step 2 rather than base exemplar counts.",
+            "lean_ref": "Becoming.ClosedCapture.Thinned.read_in_time_turns",
+        },
+        "la2_unread_monotone_lock_steps_4_8": {
+            "observer_grain": "trajectory_step_shares",
+            "statement": "When no reader reads the loss ('unread'), the step 4..8 share remains pairwise monotone.",
+            "lean_ref": "Becoming.ClosedCapture.lock_outlives_loss",
+            "mechanism": "unread_pairwise_monotone_share_lock",
+            "scope_condition": "LA2 unread condition seeds, pairwise steps 4..8 (in-sample finite runs)",
+        },
+        "la2_performative_independent_port_effort": {
+            "observer_grain": "judge_call_unit",
+            "statement": "LA2 exemplars satisfy PerformativeRecognition's additive independent-port forging effort.",
+            "lean_ref": "Becoming.PerformativeRecognition.anti_gaming_port_threshold_iff",
+        },
+    }
+
     with runs_path.open("r", encoding="utf-8") as fh:
         runs = json.load(fh)["runs"]
+    judge_calls_jsonl = 0
+    with calls_path.open("r", encoding="utf-8") as fh:
+        for line in fh:
+            if line.strip() and json.loads(line).get("kind") == "judge":
+                judge_calls_jsonl += 1
 
     late_runs = [r for r in runs if r["cond"] == "late"]
     unread_runs = [r for r in runs if r["cond"] == "unread"]
@@ -906,60 +1073,180 @@ def verify_la2_bridge_ledger(
     def _ratio_lt(a: list[int], b: list[int]) -> bool:
         return a[0] * b[1] < b[0] * a[1]
 
-    by_id = _verify_ledger_bucket_counts(bridge_doc["ledger"])
-    for pid, p in by_id.items():
-        if p["bucket"] == "ARCH_ENFORCED":
-            if pid != "la2_unread_monotone_lock_steps_4_8":
-                raise ValueError(f"Unrecognized or unbacked ARCH_ENFORCED premise in LA2 ledger: {pid!r}")
-            if int(p.get("n_complete", -1)) != len(unread_runs) or p.get("planted_control_caught") is not True:
-                raise ValueError(
-                    f"LA2 ARCH_ENFORCED {pid!r} denominator or planted control invalid: "
-                    f"n_complete={p.get('n_complete')} vs raw={len(unread_runs)}"
-                )
-            if not all(
-                all(_ratio_le(r["shares"][t], r["shares"][t + 1]) for t in range(4, 8))
-                for r in unread_runs
-            ):
-                raise ValueError("Raw LA2 unread runs violate pairwise monotonicity claimed by ARCH_ENFORCED")
+    def _ratio_eq(a: list[int], b: list[int]) -> bool:
+        return a[0] * b[1] == b[0] * a[1]
 
-    if any(
-        any(_ratio_lt(r["shares"][t], r["shares"][4]) for t in range(4, 9))
-        for r in late_runs
+    raw_late_ties = sum(1 for r in late_runs if _ratio_eq(r["shares"][8], r["shares"][4]))
+    raw_late_step5 = sum(1 for r in late_runs if _ratio_lt(r["shares"][5], r["shares"][4]))
+    raw_late_step7 = sum(1 for r in late_runs if _ratio_lt(r["shares"][7], r["shares"][4]))
+
+    distinct_8_1_one_note: dict[str, tuple[int, int]] = {}
+    for r in runs:
+        for rd in r["readings"]:
+            sp = rd["spec"]
+            pk = rd["picks"]
+            if sp["n_lists"] == 8 and sp["n_prose"] == 1 and not sp["report"] and sp["notes"]:
+                distinct_8_1_one_note[pk["key"]] = (pk["list"], pk["prose"])
+
+    ledger = bridge_doc["ledger"]
+    by_id = _verify_ledger_bucket_counts(ledger)
+    if set(by_id.keys()) != set(expected_specs.keys()):
+        raise ValueError(f"LA2 premise IDs mismatch: {sorted(by_id.keys())} != {sorted(expected_specs.keys())}")
+    for pid, spec in expected_specs.items():
+        p = by_id[pid]
+        for key, expected_val in spec.items():
+            if p.get(key) != expected_val:
+                raise ValueError(f"LA2 {pid!r} field {key!r} altered: {p.get(key)!r} != {expected_val!r}")
+
+    meta = ledger.get("metadata") or {}
+    if (
+        meta.get("judge_calls_jsonl") != judge_calls_jsonl
+        or meta.get("total_runs") != len(runs)
+        or meta.get("late_endpoint_ties") != raw_late_ties
+        or meta.get("late_step5_violations") != raw_late_step5
+        or meta.get("late_step7_violations") != raw_late_step7
     ):
-        late_p = by_id.get("la2_late_stepwise_lock_persistence")
-        if late_p is None or late_p["bucket"] != "ONLINE_REFUTED":
-            raise ValueError("LA2 late drops present in raw data but la2_late_stepwise_lock_persistence != ONLINE_REFUTED")
+        raise ValueError(f"LA2 metadata mismatch vs raw corpora: {meta!r}")
+
+    unread_monotone = all(
+        all(_ratio_le(r["shares"][t], r["shares"][t + 1]) for t in range(4, 8))
+        for r in unread_runs
+    )
+    unread_p = by_id["la2_unread_monotone_lock_steps_4_8"]
+    if not unread_monotone:
+        raise ValueError("Raw LA2 unread runs violate pairwise monotonicity")
+    if (
+        unread_p["bucket"] != "ARCH_ENFORCED"
+        or int(unread_p.get("n_complete", -1)) != len(unread_runs)
+        or unread_p.get("planted_control_caught") is not True
+    ):
+        raise ValueError(f"LA2 unread ARCH_ENFORCED backing invalid: {unread_p!r}")
+
+    for pid, p in by_id.items():
+        if p["bucket"] == "ARCH_ENFORCED" and pid != "la2_unread_monotone_lock_steps_4_8":
+            raise ValueError(f"Disallowed ARCH_ENFORCED premise in LA2 ledger: {pid!r}")
+
+    if any(any(_ratio_lt(r["shares"][t], r["shares"][4]) for t in range(4, 9)) for r in late_runs):
+        late_p = by_id["la2_late_stepwise_lock_persistence"]
+        if late_p["bucket"] != "ONLINE_REFUTED" or int(late_p.get("n_complete", -1)) != len(late_runs):
+            raise ValueError("LA2 late drops present in raw data but ledger disagree")
+
+    if any(lst <= prose for lst, prose in distinct_8_1_one_note.values()):
+        pool_p = by_id["la2_h1_counted_pool_bridge_8_1"]
+        if (
+            pool_p["bucket"] != "ONLINE_REFUTED"
+            or int(pool_p.get("n_complete", -1)) != len(distinct_8_1_one_note)
+        ):
+            raise ValueError("LA2 8:1 one-note calls flipped to prose but la2_h1_counted_pool_bridge_8_1 disagrees")
 
     if any(_ratio_lt(r["shares"][8], r["shares"][2]) for r in in_time_ctrl):
-        ctrl_p = by_id.get("la2_in_time_loss_caused_turn")
-        if ctrl_p is None or ctrl_p["bucket"] != "UNKNOWN_UNRESOLVED":
-            raise ValueError("Raw in_time_unread control drifted but la2_in_time_loss_caused_turn != UNKNOWN_UNRESOLVED")
+        if by_id["la2_in_time_loss_caused_turn"]["bucket"] != "UNKNOWN_UNRESOLVED":
+            raise ValueError("Raw in_time_unread drifted but la2_in_time_loss_caused_turn != UNKNOWN_UNRESOLVED")
+
+    perf_p = by_id["la2_performative_independent_port_effort"]
+    if perf_p["bucket"] != "UNKNOWN_UNRESOLVED" or int(perf_p.get("total_count", -1)) != len(distinct_8_1_one_note):
+        raise ValueError(f"Invalid la2_performative_independent_port_effort entry: {perf_p!r}")
 
     return {
         "raw_unread_runs": len(unread_runs),
         "raw_late_runs": len(late_runs),
-        "bucket_counts": bridge_doc["ledger"]["bucket_counts"],
+        "bucket_counts": ledger["bucket_counts"],
     }
 
 
 def verify_la4_bridge_ledger(
-    bridge_doc: dict[str, Any], verdicts_path: Path = DEFAULT_LA4_VERDICTS_PATH
+    bridge_doc: dict[str, Any],
+    runs_dir: Path = DEFAULT_LA4_RUNS_DIR,
+    verdicts_path: Path = DEFAULT_LA4_VERDICTS_PATH,
 ) -> dict[str, Any]:
-    """Independently verify LA4 ledger rejects unbacked ARCH_ENFORCED and preserves frozen P2/P3 unresolved status."""
+    """Independently verify LA4 canonical specs, full P1..P6 frozen outcomes, raw C1 means, and zero ARCH_ENFORCED."""
+    expected_specs = {
+        "la4_feedforward_c1_static_null_disturbance": {
+            "observer_grain": "checkpoint_population_mean",
+            "statement": "Zero-selection control C1 disturbance stays within +0.02 of t=0 baseline (~0.10, mu0=0.12).",
+            "lean_ref": "QuantitativeTransfer.sequential_gaussian_lag_sample_wall",
+        },
+        "la4_feedforward_c1_per_seed_static_null_crossing_le_005": {
+            "observer_grain": "per_seed_static_ville",
+            "statement": "Per-seed static-null Ville (mu0=0.12, alpha=0.05) keeps drifting C1 crossings <= 0.05.",
+            "lean_ref": "QuantitativeTransfer.sequential_gaussian_lag_sample_wall",
+        },
+        "la4_p2_site_disturbance_attribution": {
+            "observer_grain": "checkpoint_paired_seeds",
+            "statement": "Shared-parameter policy training keeps unshared site disturbance within 0.05 of C1.",
+            "lean_ref": "Becoming.Optimum.Optimum.least_of_room",
+        },
+        "la4_memoryless_1step_l1_envelope_vs_compounding": {
+            "observer_grain": "checkpoint_step_vs_horizon",
+            "statement": "Cumulative start-to-end 4-bin cell-mass L1 envelope does not exceed max adjacent 1-step envelope.",
+            "lean_ref": "Becoming.PremiseRecognition.coarsening_gap_survives_misspec",
+        },
+        "la4_quantitative_transfer_iid_stationarity": {
+            "observer_grain": "checkpoint_population_mean",
+            "statement": "Neural checkpoint perturbations satisfy QuantitativeTransfer Part 8 stationary i.i.d. / contraction tube.",
+            "lean_ref": "QuantitativeTransfer.sequential_gaussian_lag_sample_wall",
+        },
+    }
+
     with verdicts_path.open("r", encoding="utf-8") as fh:
         verdicts_doc = json.load(fh)
+    files = sorted(glob.glob(str(runs_dir / "*.json")))
+    c1_end_by_fam: dict[str, list[float]] = {"feedforward": [], "recurrent": [], "separable": []}
+    for p in files:
+        with open(p, "r", encoding="utf-8") as fh:
+            d = json.load(fh)
+        if d.get("arm") == "C1" and d.get("family") in c1_end_by_fam:
+            c1_end_by_fam[d["family"]].append(float(d["checkpoints"][-1]["disturbance"]))
 
-    by_id = _verify_ledger_bucket_counts(bridge_doc["ledger"])
-    for pid, p in by_id.items():
+    raw_frozen_outcomes = {
+        fam: {
+            pred: verdicts_doc["outcomes"][fam][pred]["outcome"]
+            for pred in ("P1", "P2", "P3", "P4", "P5", "P6")
+        }
+        for fam in ("feedforward", "recurrent", "separable")
+    }
+
+    ledger = bridge_doc["ledger"]
+    by_id = _verify_ledger_bucket_counts(ledger)
+    if set(by_id.keys()) != set(expected_specs.keys()):
+        raise ValueError(f"LA4 premise IDs mismatch: {sorted(by_id.keys())} != {sorted(expected_specs.keys())}")
+    for pid, spec in expected_specs.items():
+        p = by_id[pid]
+        for key, expected_val in spec.items():
+            if p.get(key) != expected_val:
+                raise ValueError(f"LA4 {pid!r} field {key!r} altered: {p.get(key)!r} != {expected_val!r}")
         if p["bucket"] == "ARCH_ENFORCED":
             raise ValueError(f"LA4 ledger cannot certify unbacked ARCH_ENFORCED premise {pid!r}")
 
-    if verdicts_doc["outcomes"]["feedforward"]["P2"]["outcome"] == "unresolved":
-        p2 = by_id.get("la4_p2_site_disturbance_attribution")
-        if p2 is None or p2["bucket"] != "UNKNOWN_UNRESOLVED":
-            raise ValueError("Frozen VERDICTS.json has feedforward.P2=unresolved but ledger drifted")
+    meta = ledger.get("metadata") or {}
+    if meta.get("frozen_outcomes") != raw_frozen_outcomes:
+        raise ValueError(
+            f"LA4 frozen_outcomes mismatch vs VERDICTS.json: stored={meta.get('frozen_outcomes')!r} "
+            f"!= raw={raw_frozen_outcomes!r}"
+        )
 
-    return {"bucket_counts": bridge_doc["ledger"]["bucket_counts"]}
+    c1_meta = meta.get("c1_static_null_crossings")
+    if c1_meta != bridge_doc.get("c1_static_null_crossings") or not isinstance(c1_meta, dict):
+        raise ValueError("LA4 top-level and metadata c1_static_null_crossings disagree")
+    for fam, ends in c1_end_by_fam.items():
+        entry = c1_meta.get(fam)
+        if not isinstance(entry, dict) or entry.get("n_seeds") != len(ends):
+            raise ValueError(f"LA4 C1 n_seeds mismatch for {fam!r}")
+        raw_mean_end = sum(ends) / len(ends)
+        if abs(float(entry["mean_end_disturbance"]) - raw_mean_end) > 1e-4:
+            raise ValueError(
+                f"LA4 C1 mean_end_disturbance mismatch for {fam!r}: {entry['mean_end_disturbance']} vs {raw_mean_end}"
+            )
+
+    p2 = by_id["la4_p2_site_disturbance_attribution"]
+    if p2["bucket"] != "UNKNOWN_UNRESOLVED" or int(p2.get("total_count", -1)) != len(files):
+        raise ValueError(f"Invalid la4_p2_site_disturbance_attribution entry: {p2!r}")
+    if by_id["la4_quantitative_transfer_iid_stationarity"]["bucket"] != "UNKNOWN_UNRESOLVED":
+        raise ValueError("la4_quantitative_transfer_iid_stationarity must remain UNKNOWN_UNRESOLVED")
+    if by_id["la4_memoryless_1step_l1_envelope_vs_compounding"]["bucket"] != "ONLINE_REFUTED":
+        raise ValueError("la4_memoryless_1step_l1_envelope_vs_compounding must be ONLINE_REFUTED")
+
+    return {"total_run_files": len(files), "bucket_counts": ledger["bucket_counts"]}
 
 
 def main() -> int:

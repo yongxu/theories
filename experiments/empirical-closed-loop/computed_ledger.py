@@ -14,10 +14,12 @@ Core anti-gaming invariant & two-layer trust boundary:
   control telemetry.
 - **Layer 2 (``independent_checks.py``, zero-circularity out-of-band corpus audit):** An
   in-process Python library cannot authenticate whether a caller synthesized artificial dicts
-  or passed a mislabeled ``grain_fn``. End-to-end raw-corpus backing (for ``ARCH_ENFORCED``
-  and missing-receipt claims) and independent canonical grain projections (``G0``/``G1``/``G2``
-  on AgentDojo witness pairs) for all saved bridge ledgers are verified out-of-band directly
-  from the on-disk raw corpora by ``independent_checks.py``.
+  or passed a mislabeled ``grain_fn``. For saved bridge ledgers and prospective batches,
+  ``independent_checks.py`` independently verifies canonical premise specs (mapping
+  ``premise_id`` -> expected ``observer_grain``, ``statement``, ``lean_ref``, and
+  ``ARCH_ENFORCED`` mechanism/scope), raw corpus receipt/denominator counts, canonical
+  AgentDojo ``G0``/``G1``/``G2`` projections on witness pairs, LA2 ``ARCH_ENFORCED`` backing,
+  full LA4 ``P1..P6`` frozen outcomes & raw C1 run means, and prospective 60-tick replays.
 
 - ``ARCH_ENFORCED``: only when complete traces have 0 violations, ``missing_count == 0``,
   AND a mandatory planted-violation negative control was caught.

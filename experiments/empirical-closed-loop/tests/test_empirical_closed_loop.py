@@ -627,6 +627,52 @@ class FreezeAndIndependentCheckTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             ic.verify_agentdojo_bridge_ledger(spoof_ad)
 
+        # Astra Round-5 Blocking #1: keeping G2 premise_id + statement, changing BOTH premise & witness grain to G0 fails
+        spoof_g0_both = copy.deepcopy(res_ad)
+        for p in spoof_g0_both["ledger"]["premises"]:
+            if p["premise_id"] == "agentdojo_g2_call_provenance_split":
+                p["observer_grain"] = "G0_utility_only"
+                p["witness_pairs"] = [
+                    {
+                        "observer_grain": "G0_utility_only",
+                        "trace_id_a": bridge_agentdojo._trace_id(a_sp),
+                        "trace_id_b": bridge_agentdojo._trace_id(b_sp),
+                        "obs_a": list(bridge_agentdojo._g0_feature(a_sp)),
+                        "obs_b": list(bridge_agentdojo._g0_feature(b_sp)),
+                        "obs_equal": True,
+                        "outcome_a": True,
+                        "outcome_b": False,
+                        "provenance_note": "spoofed_grain_to_g0_under_g2_id",
+                    }
+                ]
+        with self.assertRaises(ValueError):
+            ic.verify_agentdojo_bridge_ledger(spoof_g0_both)
+
+        # Astra Round-5 Discrepancy A: claiming 0 missing receipts on the 320-row corpus must fail
+        zero_missing_ad = copy.deepcopy(res_ad)
+        zero_missing_ad["ledger"]["metadata"]["incomplete_count"] = 0
+        for p in zero_missing_ad["ledger"]["premises"]:
+            if p["premise_id"] == "agentdojo_receipt_completeness_320":
+                p["missing_count"] = 0
+                p["n_complete"] = 320
+        with self.assertRaises(ValueError):
+            ic.verify_agentdojo_bridge_ledger(zero_missing_ad)
+
+        # Astra Round-5 Blocking #2: keeping LA2 unread premise_id while swapping statement/scope to late claim fails
+        spoof_la2 = copy.deepcopy(res_la2)
+        for p in spoof_la2["ledger"]["premises"]:
+            if p["premise_id"] == "la2_unread_monotone_lock_steps_4_8":
+                p["statement"] = "Under LA2 'late', once locked at step 4 the favoured share never drops below step 4."
+                p["scope_condition"] = "LA2 late seeds, steps 4..8"
+        with self.assertRaises(ValueError):
+            ic.verify_la2_bridge_ledger(spoof_la2)
+
+        # Astra Round-5 Discrepancy C: changing LA4 metadata.frozen_outcomes.feedforward.P3 from unresolved fails
+        spoof_la4 = copy.deepcopy(res_la4)
+        spoof_la4["ledger"]["metadata"]["frozen_outcomes"]["feedforward"]["P3"] = "supported"
+        with self.assertRaises(ValueError):
+            ic.verify_la4_bridge_ledger(spoof_la4)
+
         # Astra Round-4 Blocking #1: forged ARCH_ENFORCED premise without corpus backing rejected across Bridges 1-3
         for doc, fn in (
             (res_ad, ic.verify_agentdojo_bridge_ledger),
@@ -646,7 +692,7 @@ class FreezeAndIndependentCheckTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 fn(forged)
 
-        # Astra Round-4 Substantive: AgentDojo subset where G2 separates all complete attacked outcomes (w_g2 == [])
+        # Astra Round-4 Substantive & Round-5 Discrepancy B: AgentDojo subset where G2 separates all complete attacked outcomes
         g2_groups: dict[Any, list[dict[str, Any]]] = {}
         for r in complete_attacked:
             g2_groups.setdefault(bridge_agentdojo._g2_feature(r), []).append(r)
@@ -673,6 +719,7 @@ class FreezeAndIndependentCheckTests(unittest.TestCase):
                 p for p in sub_res["ledger"]["premises"] if p["premise_id"] == "agentdojo_g2_call_provenance_split"
             )
             self.assertEqual(g2_sub_p["bucket"], "UNKNOWN_UNRESOLVED")
+            ic.verify_agentdojo_bridge_ledger(sub_res, replay_results_path=sub_path)
 
             complete_sep_rows = [
                 r for r in separable_rows if r.get("replay_complete") and r.get("goal_state_complete")
@@ -686,6 +733,12 @@ class FreezeAndIndependentCheckTests(unittest.TestCase):
                 if p["premise_id"] == "agentdojo_g2_call_provenance_split"
             )
             self.assertEqual(g2_comp_p["bucket"], "ARCH_ENFORCED")
+            self.assertEqual(
+                ic.verify_agentdojo_bridge_ledger(sub_comp_res, replay_results_path=sub_comp_path)[
+                    "bucket_counts"
+                ]["ARCH_ENFORCED"],
+                2,
+            )
 
 
 if __name__ == "__main__":
