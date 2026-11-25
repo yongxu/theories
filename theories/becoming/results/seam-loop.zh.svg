@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 682" width="1160" height="682" role="img" aria-labelledby="seamloop-title seamloop-desc" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif">
 <title id="seamloop-title">跨缝统一闭环 —— Becoming.SeamLoop（0 公理）</title>
-<desc id="seamloop-desc">Becoming.SeamLoop（0 公理，Lean v4.29.1）双层结构图：上半部分展示公共不可区分总线 agree_refutes_factorizing_cert 连接的五座核验桥梁：(1) 给定合规对照轨，单向因果锥阻塞任意可靠上游监视器；(2) 残差检测经 RelSpan.mapTrace 触发门控跨代升级（t=2 触发对静默 t=7 破底）；(3) 粗粒度 M 码摘要强制产生 B/M - sigma 损失或纤维分裂；(4) 同厂闭环辨识回边（需切换后储备余量与保底安全步）；(5) 统一 not_entails 防火墙（给定 p:Pos, f:F，单靠动力学永不蕴涵 Unrestricted）。下半部分并列展示同一装置 sharedFacadePlant（R0=6、耗损 2/步、切换成本 2）上的 4 步见证 recognition_backedge_witness：读储备监视器于 t=1 反驳并切换后恒保 R=2 ≥ 底线 1；任意可靠仅观表象监视器直至 t=3 崩塌（R=0）仍停在未决 .u。</desc>
+<desc id="seamloop-desc">Becoming.SeamLoop（0 公理，Lean v4.29.1）双层结构图：上半部分展示公共不可区分总线 agree_refutes_factorizing_cert 连接的五座核验桥梁：(1) 给定合规对照轨，单向因果锥阻塞任意可靠上游监视器；(2) 残差检测经 RelSpan.mapTrace 触发门控跨代升级（t=2 触发对静默 t=7 破底）；(3) 粗粒度 M 码摘要强制产生 B/M - sigma 损失或纤维分裂；(4) 同厂闭环辨识回边（需切换后储备余量与保底安全步）；(5) 统一 not_entails 防火墙（给定 p:Pos, f:F 与可满足的纯动力学律，永不蕴涵 Unrestricted）。下半部分并列展示同一装置 sharedFacadePlant（R0=6、耗损 2/步、切换成本 2）上的 4 步见证 recognition_backedge_witness：读储备监视器于 t=1 反驳并切换后恒保 R=2 ≥ 底线 1；任意可靠仅观表象监视器直至 t=3 崩塌（R=0）仍停在未决 .u。</desc>
 <defs>
 <marker id="arrow-ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#1c1917"/></marker>
 <marker id="arrow-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#57534e"/></marker>
@@ -74,9 +74,9 @@
 <text x="1017.6" y="212" font-size="11.8" font-weight="bold" text-anchor="middle" fill="#8c2f1e">统一 not_entails</text>
 <text x="1017.6" y="228" font-size="11.8" font-weight="bold" text-anchor="middle" fill="#8c2f1e">元伦理防火墙</text>
 <line x1="925.2" y1="236" x2="1110" y2="236" stroke="#d6d3d1" stroke-width="0.8"/>
-<text x="1017.6" y="254" font-size="10.6" text-anchor="middle" fill="#1c1917">给定 p : Pos, f : F，</text>
-<text x="1017.6" y="272" font-size="10.6" text-anchor="middle" fill="#1c1917">单靠动力学律永不</text>
-<text x="1017.6" y="290" font-size="10.6" text-anchor="middle" fill="#57534e">蕴涵 Unrestricted</text>
+<text x="1017.6" y="254" font-size="10.6" text-anchor="middle" fill="#1c1917">给定 p:Pos, f:F 与可满足</text>
+<text x="1017.6" y="272" font-size="10.6" text-anchor="middle" fill="#1c1917">纯动力学律，永不蕴涵</text>
+<text x="1017.6" y="290" font-size="10.6" text-anchor="middle" fill="#57534e">Unrestricted（无限制）</text>
 <text x="1017.6" y="308" font-size="10.6" text-anchor="middle" fill="#57534e">有界竞合意义仍可存</text>
 <rect x="919.2" y="326" width="196.8" height="18" rx="4" fill="#ffffff" stroke="none"/>
 <text x="1017.6" y="339" font-size="10.5" text-anchor="middle" fill="#57534e">Clearing.center_not_derived</text>

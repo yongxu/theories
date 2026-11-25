@@ -466,7 +466,8 @@ def build_svg(lang: str) -> str:
         )
         s['metrics_2'] = (
             f"{pm['total']} periphery ({pm['mathlib']} Mathlib + {pm['non_mathlib']} non-Mathlib, 0 stale) · "
-            f"{at['dynamics']} dynamics ({at['families']} families) · 66 bound tests · 4 situations · 1,183 crosswalk"
+            f"{at['dynamics']} dynamics ({at['families']} families) · {at['bindings']} bound tests · "
+            f"{at['situations']} situations · {at['crosswalk']} crosswalk"
         )
         s['rt_sub'] = f"Stylised AI specs + Ville e-process (never log-certified; {rt['tests']} tests)"
         s['footer'] = (
@@ -481,7 +482,8 @@ def build_svg(lang: str) -> str:
         )
         s['metrics_2'] = (
             f"{pm['total']} 外围（{pm['mathlib']} Mathlib + {pm['non_mathlib']} 非 Mathlib，0 过期）· "
-            f"{at['dynamics']} 条动态（{at['families']} 族）· 66 项绑定检验 · 4 情境 · 1,183 条智慧对照"
+            f"{at['dynamics']} 条动态（{at['families']} 族）· {at['bindings']} 项绑定检验 · "
+            f"{at['situations']} 情境 · {at['crosswalk']} 条智慧对照"
         )
         s['rt_sub'] = f"AI 拟制规格 + 任意时刻 Ville e-过程（永不凭有限日志认证；{rt['tests']} 单测）"
         s['footer'] = (

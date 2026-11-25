@@ -325,7 +325,7 @@ SPEC = {
         'desc': (
             'Four-panel human-intuition diagram for the Theory of Becoming: '
             '(1) Two histories, one display — surviving and draining reserves map to an identical flat readout (TV = 0); '
-            '(2) Two clocks — reserve drains past the last recoverable step (with switch cost) before evidence becomes distinguishable, crossing the point of no return; '
+            '(2) Two clocks — reserve drains past the last recoverable step (switch cost + floor) before evidence becomes distinguishable, crossing the point of no return; '
             '(3) Four cards, two witnesses — 2x2 XOR table where A alone, B alone, and A+A each score 50/50 while complementary A+B separates 100%; '
             '(4) Stop the tape at any step — finite green logs t=0..T branch into safe continuation or T+1 collapse.'
         ),
@@ -346,9 +346,9 @@ SPEC = {
         'p2': {
             'title': '2. Two clocks',
             'reserve_axis': 'Reserve R',
-            'switch_cost': 'Switch cost',
+            'switch_cost': 'Switch cost + floor',
             'b_tag': '(b) Last recoverable',
-            'b_sub': '(incl. switch cost)',
+            'b_sub': '(cost + floor)',
             'c_tag': '(c) Point of no return',
             'a_tag': '(a) First signal',
             'a_sub': 'too late to switch',
@@ -392,7 +392,7 @@ SPEC = {
         'desc': (
             '生灭变化之论四联直觉图：'
             '(1) 两段经历，一张报表——存续与耗竭两条储备曲线映射为完全相同的平坦读数（TV = 0）；'
-            '(2) 两口钟的赛跑——储备跌破含切换成本的最后可挽回步之后证据才可辨识，跨过不可逆转点；'
+            '(2) 两口钟的赛跑——储备跌破含切换成本与底线的最后可挽回步之后证据才可辨识，跨过不可逆转点；'
             '(3) 四张牌，两个证人——2x2 异或牌阵中单看 A、单看 B、复制 A+A 皆为 50/50，互补 A+B 达到 100% 区分；'
             '(4) 随时按下暂停键——截至任意 T 步的全绿日志在 T+1 步仍可分叉为存续或崩塌。'
         ),
@@ -413,9 +413,9 @@ SPEC = {
         'p2': {
             'title': '2. 两口钟的赛跑',
             'reserve_axis': '底层储备 R',
-            'switch_cost': '转向成本',
+            'switch_cost': '转向成本 + 底线',
             'b_tag': '(b) 最后可挽回步',
-            'b_sub': '（含切换成本）',
+            'b_sub': '（含成本与底线）',
             'c_tag': '(c) 不可逆转点',
             'a_tag': '(a) 证据首次可辨',
             'a_sub': '看清时已无余地',

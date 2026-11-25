@@ -305,7 +305,7 @@ SPEC = {
             '(2) residual detection triggering gated epoch upgrade via RelSpan.mapTrace at step 2 vs silent breach at step 7; '
             '(3) coarse M-code epoch summary forcing B/M - sigma loss or fiber split; '
             '(4) shared-plant closed-loop recognition back-edge needing switch headroom and floor-preserving safe step; '
-            '(5) unified not_entails firewall (given p:Pos, f:F, dynamics alone never entail Unrestricted). '
+            '(5) unified not_entails firewall (given p:Pos, f:F, and a satisfiable dynamics-only law, never entails Unrestricted). '
             'Bottom half compares the 4-step 6-unit witness recognition_backedge_witness on sharedFacadePlant '
             '(R0=6, drain=2/step, switch cost=2): reserve-reading monitor refutes at t=1 and holds R=2 >= floor 1 eternally, '
             'while every sound obs-only monitor stays undecided (.u) through t=3 collapse (R=0).'
@@ -372,9 +372,9 @@ SPEC = {
                 'title2': 'Firewall',
                 'tone': 'firewall',
                 'lines': [
-                    'Given p : Pos, f : F,',
-                    'dynamics alone never',
-                    'entail Unrestricted',
+                    'Given p:Pos, f:F, and a',
+                    'satisfiable dynamics law,',
+                    'never entails Unrestricted',
                     'Rival bounds stay valid',
                 ],
                 'thm': 'Clearing.center_not_derived',
@@ -413,7 +413,7 @@ SPEC = {
             '(2) 残差检测经 RelSpan.mapTrace 触发门控跨代升级（t=2 触发对静默 t=7 破底）；'
             '(3) 粗粒度 M 码摘要强制产生 B/M - sigma 损失或纤维分裂；'
             '(4) 同厂闭环辨识回边（需切换后储备余量与保底安全步）；'
-            '(5) 统一 not_entails 防火墙（给定 p:Pos, f:F，单靠动力学永不蕴涵 Unrestricted）。'
+            '(5) 统一 not_entails 防火墙（给定 p:Pos, f:F 与可满足的纯动力学律，永不蕴涵 Unrestricted）。'
             '下半部分并列展示同一装置 sharedFacadePlant（R0=6、耗损 2/步、切换成本 2）上的 4 步见证 recognition_backedge_witness：'
             '读储备监视器于 t=1 反驳并切换后恒保 R=2 ≥ 底线 1；任意可靠仅观表象监视器直至 t=3 崩塌（R=0）仍停在未决 .u。'
         ),
@@ -479,9 +479,9 @@ SPEC = {
                 'title2': '元伦理防火墙',
                 'tone': 'firewall',
                 'lines': [
-                    '给定 p : Pos, f : F，',
-                    '单靠动力学律永不',
-                    '蕴涵 Unrestricted',
+                    '给定 p:Pos, f:F 与可满足',
+                    '纯动力学律，永不蕴涵',
+                    'Unrestricted（无限制）',
                     '有界竞合意义仍可存',
                 ],
                 'thm': 'Clearing.center_not_derived',

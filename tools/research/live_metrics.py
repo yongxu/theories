@@ -18,6 +18,9 @@ ROOT = Path(__file__).resolve().parents[2]
 BECOMING_RECEIPT = 'experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json'
 PERIPHERY_MANIFEST = 'experiments/integrated-correction/general-framework/generative-basis/lean/periphery-manifest.json'
 ATLAS_DYNAMICS = 'theories/becoming/results/atlas/entries/dynamics.json'
+ATLAS_CORRESPONDENCES = 'theories/becoming/results/atlas/entries/correspondences.json'
+ATLAS_BINDINGS = 'theories/becoming/results/atlas/entries/bindings.json'
+ATLAS_SITUATIONS = 'theories/becoming/results/atlas/entries/situations.json'
 RUNTIME_DIR = 'experiments/guarded-alignment-runtime'
 RUNTIME_PROPOSAL = f'{RUNTIME_DIR}/guarded_alignment/proposal_audit.py'
 RUNTIME_EXAMPLES = f'{RUNTIME_DIR}/guarded_alignment/examples.py'
@@ -132,6 +135,18 @@ def runtime_metrics(root: Path = ROOT) -> dict[str, str]:
     }
 
 
+def _json_entry_count(root: Path, rel: str) -> int:
+    p = root / rel
+    if not p.is_file():
+        raise ValueError(f'missing atlas entries file: {rel}')
+    data = json.loads(p.read_text(encoding='utf-8'))
+    if isinstance(data, dict) and isinstance(data.get('entries'), list):
+        return len(data['entries'])
+    if isinstance(data, list):
+        return len(data)
+    raise ValueError(f'unexpected JSON structure in {rel}')
+
+
 def atlas_metrics(root: Path = ROOT) -> dict[str, str]:
     p = root / ATLAS_DYNAMICS
     if not p.is_file():
@@ -140,9 +155,16 @@ def atlas_metrics(root: Path = ROOT) -> dict[str, str]:
     dyns = data.get('dynamics') if isinstance(data, dict) else data
     dyns = dyns or []
     families = {d.get('family') for d in dyns if isinstance(d, dict) and d.get('family')}
+    crosswalk = _json_entry_count(root, ATLAS_CORRESPONDENCES)
+    bindings = _json_entry_count(root, ATLAS_BINDINGS)
+    situations = _json_entry_count(root, ATLAS_SITUATIONS)
     return {
         'dynamics': str(len(dyns)),
         'families': str(len(families)),
+        'crosswalk': _fmt(crosswalk),
+        'crosswalk_raw': str(crosswalk),
+        'bindings': str(bindings),
+        'situations': str(situations),
     }
 
 
@@ -168,6 +190,9 @@ def input_paths(root: Path = ROOT) -> list[Path]:
         root / BECOMING_RECEIPT,
         root / PERIPHERY_MANIFEST,
         root / ATLAS_DYNAMICS,
+        root / ATLAS_CORRESPONDENCES,
+        root / ATLAS_BINDINGS,
+        root / ATLAS_SITUATIONS,
         root / RUNTIME_PROPOSAL,
         root / RUNTIME_EXAMPLES,
     ]
