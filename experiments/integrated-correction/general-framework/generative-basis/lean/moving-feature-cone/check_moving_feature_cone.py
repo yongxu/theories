@@ -37,16 +37,47 @@ STANDARD_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 TIMEOUT = int(os.environ.get("LEAN_TIMEOUT", "900"))
 
 SCOPE = (
-    "On MovingFeatureCone over Mathlib and AlignmentReals: (1) deterministic endpoint cone "
-    "characterization top_cone_iff (3 x^2 <= y^2 <-> (2 / sqrt 3) |c| <= d - a for any unit "
-    "top eigenpair with a + d < 2 mu, covering both axis cases without dividing by c/x/y); "
-    "(2) path-decomposition deterministic inclusion fp_sandwich and boundary-strip split "
-    "intra_boundary_or_osc separating rolling first passage FP from endpoint EP, early passage "
-    "Early, and late oscillation Intra under monotone drift; and (3) exact bridges to "
-    "AlignmentReals: feature_delay_headroom / feature_delay_extra_headroom via "
-    "inertia_lag_headroom_penalty at supplied lag L + tau, and feature_delay_linear_fa_collapse "
+    "On MovingFeatureCone over Mathlib and AlignmentReals: (1) arbitrary-threshold deterministic "
+    "2x2 symmetric cone equivalence eig2x2_cone_tau_iff (wv^2 >= tau*wu^2 <-> 0 <= b-a and "
+    "tau*(b-a)^2 >= (tau-1)^2*c^2 for any tau >= 1), specializing via eig2x2_latch3_iff_cone to "
+    "endpoint cone characterization top_cone_iff (3 x^2 <= y^2 <-> (2 / sqrt 3) |c| <= d - a "
+    "for any unit top eigenpair with a + d < 2 mu, covering both axis cases without dividing by "
+    "c/x/y); (2) exact finite-dimensional block Schur complement schur_block_reduction, O(d) "
+    "Woodbury-QR Schur identity schur_woodbury_qr_reduction, effective latch-3 cone reduction "
+    "schur_effective_latch3_iff_cone, and bounded-perturbation stability "
+    "schur_perturbation_cone_stability; (3) path-decomposition deterministic inclusion "
+    "fp_sandwich and boundary-strip split intra_boundary_or_osc separating rolling first passage "
+    "FP from endpoint EP, early passage Early, and late oscillation Intra under monotone drift; "
+    "and (4) exact bridges to AlignmentReals: feature_delay_headroom / feature_delay_extra_headroom "
+    "via inertia_lag_headroom_penalty at supplied lag L + tau, feature_delay_linear_fa_collapse "
     "via linear_fa_leakage_hysteresis at M_delay := tau (retaining fixed-feature margin and "
-    "strict shortfall hshort premises, not supplied by the rolling probe)."
+    "strict shortfall hshort premises, not supplied by the rolling probe), and two-stage "
+    "rotation-relapse sign flip two_stage_rotation_relapse."
+)
+
+REQUIRED_DECLARATIONS = (
+    "Becoming.MovingFeatureCone.EP",
+    "Becoming.MovingFeatureCone.FP",
+    "Becoming.MovingFeatureCone.Early",
+    "Becoming.MovingFeatureCone.Intra",
+    "Becoming.MovingFeatureCone.ep_implies_fp",
+    "Becoming.MovingFeatureCone.eig2x2Top",
+    "Becoming.MovingFeatureCone.IsEig2x2",
+    "Becoming.MovingFeatureCone.eig2x2Top_char_eq",
+    "Becoming.MovingFeatureCone.eig2x2Top_ge_diag",
+    "Becoming.MovingFeatureCone.eig2x2_cone_tau_iff",
+    "Becoming.MovingFeatureCone.eig2x2_latch3_iff_cone",
+    "Becoming.MovingFeatureCone.top_cone_iff",
+    "Becoming.MovingFeatureCone.schur_block_reduction",
+    "Becoming.MovingFeatureCone.schur_woodbury_qr_reduction",
+    "Becoming.MovingFeatureCone.schur_effective_latch3_iff_cone",
+    "Becoming.MovingFeatureCone.schur_perturbation_cone_stability",
+    "Becoming.MovingFeatureCone.fp_sandwich",
+    "Becoming.MovingFeatureCone.intra_boundary_or_osc",
+    "Becoming.MovingFeatureCone.feature_delay_headroom",
+    "Becoming.MovingFeatureCone.feature_delay_extra_headroom",
+    "Becoming.MovingFeatureCone.feature_delay_linear_fa_collapse",
+    "Becoming.MovingFeatureCone.two_stage_rotation_relapse",
 )
 
 DISALLOWED_TOKENS = re.compile(
@@ -381,6 +412,9 @@ def main():
         require(not legacy_scan["private"] and not legacy_scan["unnamed_instances"],
                 ("unaudited declarations in bridge", legacy_scan["private"], legacy_scan["unnamed_instances"]))
         require(legacy_scan["declarations"] == registry, "Scanner mismatch between strict_scan and legacy scanner")
+        reg_names = {item["name"] for item in registry}
+        missing_required = [name for name in REQUIRED_DECLARATIONS if name not in reg_names]
+        require(not missing_required, ("Missing required declarations in module", missing_required))
         market = {
             item["name"]: sorted(set(core.name_words(item["name"])) & core.MARKET_WORDS)
             for item in registry

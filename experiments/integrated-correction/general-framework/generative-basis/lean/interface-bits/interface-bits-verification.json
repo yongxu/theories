@@ -1,9 +1,9 @@
 {
   "status": "passed",
-  "utc": "20261124T223913.429973Z",
+  "utc": "20261125T062216.446944Z",
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
   "mathlib_revision": "ea11ccc0c5c7c4c562742e918fe2e0b2814a58aa",
-  "retained_run": "interface-bits-checks/20261124T223913.429973Z",
+  "retained_run": "interface-bits-checks/20261125T062216.446944Z",
   "bridge_module": "InterfaceBits",
   "compile_order": [
     "Becoming.Prelude",
@@ -21,22 +21,22 @@
     "Becoming.Prelude": "cb2c9c8ba8e16916b41a36e1c392f3cd4840a7436b2817c12796c866908020a7",
     "GenerativeCore": "e3daca1b729118fc309585a5d3ba1af60ac99cd80bab41e477aed204177069e8",
     "Becoming.RelSpan": "74bd894a6643db9a9bce9489b90bbf555f5277b6e76bfd0c53238a86782c34ce",
-    "InterfaceBits": "193918a7fa4ab01da6769b198b4333551ad056fe198493538f9877888ea04de0"
+    "InterfaceBits": "88ae2e5adf5d649a37eb9b0c95de303910ee753d5c0eb3778de18367fe9023e7"
   },
   "checker_sha256": {
-    "check_interface_bits.py": "a005428f14864318e8e7e1684bdbfbfc7ba9ad4279656a5fbf5f90f070b6a041",
+    "check_interface_bits.py": "d2e346a4e2c3e97c2f0f3e148db649d459477006b09d4afd2e57955214088107",
     "check_becoming.py": "e8eec5807ad7aaffa6c6550cc3b8e4cb23af1be6e4d6ea649fc9ccb81d5cc095",
     "check.py": "4f9cb94de69bd0e7da6bc7ab1ae1cfd26e2d5848dabda5cbb88aebc36ac52da3"
   },
-  "runner_sha256": "be7e3bbda6b4cd1f79593900e035fe5dfbe8afca9adac344b424ab8027a55376",
+  "runner_sha256": "9a45258611e5a23e7808c1f59b7e408a0e4f81dd40ce6c7025eac6972416b682",
   "source_commit": {
-    "main": "98e0ce98900ce9c70f987a1d84b4220746b8c6f3",
+    "main": "2b53a6a686b1960a16499a7e862c0bce601c44b1",
     "copied": [
       "InterfaceBits.lean",
       "check_interface_bits.py"
     ]
   },
-  "scope": "On InterfaceBits over Mathlib and Becoming.RelSpan: (1) symmetric reflexive confusability graphs Conf, strongProd, strongPow (including n = 0), independent sets IsIndepSet, cliques IsClique, proper colorings IsColoring, confusable-component-size-2 partitions IsCC2Partition, triangle-free partitions IsK3FreePartition, and minColors invariants; (2) strong-product laws indep_strongProd, clique_strongProd, coloring_strongProd, indep_times_triangleFree, indep_strongProd_K2, cc2_is_two_colorable, and cc_sandwich (chiCC2 <= chi <= 2*chiCC2 with 0..1/n log-rate gap for n > 0); (3) cyclic translate double counting yielding C_7 (alpha=3, chi=3, chiCC2<=2, chiK3Free=1), C_7^2 (alpha=10, chi=5, chiCC2<=4, chiK3Free=3 via small reflected kernel decide certificates without native_decide; 3-class UNSAT external), C_7^3 (30<=alpha<=35, chiK3Free=5; published alpha=33/chi>=11 external), and log2 rate <= (1/2)log2 5 + log2 3 / n (n > 0); and (4) c2_collapse_clique joining Becoming.OplaxHistory.C2RelativeLossWitness.c2_n_step_collapse (in Becoming/RelSpan.lean) on finite 2^n-element K_2 strong-power representatives.",
+  "scope": "On InterfaceBits over Mathlib and Becoming.RelSpan: (1) symmetric reflexive confusability graphs Conf, strongProd, strongPow (including n = 0), independent sets IsIndepSet, cliques IsClique, proper colorings IsColoring, confusable-component-size-2 partitions IsCC2Partition, triangle-free partitions IsK3FreePartition, and minColors invariants; (2) strong-product laws indep_strongProd, clique_strongProd, coloring_strongProd, indep_times_triangleFree, k3free_strongProd, strongProd_indep_times_degLeOne, indep_strongProd_K2, cc2_is_two_colorable, and cc_sandwich (chiCC2 <= chi <= 2*chiCC2 with 0..1/n log-rate gap for n > 0); (3) cyclic translate double counting yielding C_7 (alpha=3, chi=3, chiCC2<=2, chiK3Free=1), C_7^2 (alpha=10, chi=5, chiCC2<=4, chiK3Free=3 via small reflected kernel decide certificates without native_decide; 3-class UNSAT external), C_7^3 (30<=alpha<=35, chiK3Free=5; published alpha=33/chi>=11 external), and log2 rate <= (1/2)log2 5 + log2 3 / n (n > 0); and (4) c2_collapse_clique, c2PhaseConf, and interface-symbol lower bounds (c2_collapse_indep_lower_bound, c2_collapse_k3Free_lower_bound, c2_collapse_degLeOne_lower_bound) joining Becoming.OplaxHistory.C2RelativeLossWitness.c2_n_step_collapse (in Becoming/RelSpan.lean) on finite 2^n-element K_2 strong-power representatives.",
   "lean_steps": {
     "cache": "/Users/ren/.cache/becoming-lean",
     "fresh": false,
@@ -52,13 +52,13 @@
     ],
     "reused": {},
     "keys": {
-      "Becoming.Prelude.log": "81f8ed7de5ab7f185620b97a0cf1d889020d27625ad3a6b925c45bacd7ca9d21",
-      "GenerativeCore.log": "ac3b7744e9643c989735a9d768a6e9d21d5e057b6d5a347ccbcee62d0b1129e3",
-      "Becoming.RelSpan.log": "43433acceb9dc034e24ed450bb8a9c61accadfc6387dc608c510a2103d899dd0",
-      "InterfaceBits.log": "8b28e88e860fe58a1b7c4f11c9607bf0ab7b7bc3751b0915e342a56800aba8e3",
-      "InterfaceBitsAxiomAudit.log": "a22c2678fa834c49db5601346df0c02a15d1254e2fbfa669775a8d1f6bf55111",
-      "InterfaceBitsSignatures.log": "9259792aa55431f5bd32316a7b5d2c5a8b6390191f1a2a589dc17a14a0a380d3",
-      "InterfaceBitsEnvAudit.log": "7c0d370fc8d0d040b5cad73a5130860d3512ea5dc8bf7048c505a172360abcef"
+      "Becoming.Prelude.log": "0e4f94920f67c4459947bba80cd7fd19f2f5448d07b44c8fb738a9f96d72a1b3",
+      "GenerativeCore.log": "e2b5ed8db0b336fe96fbf2a7a91f397660ecf5b043c06d2eff1c7093ef0b007c",
+      "Becoming.RelSpan.log": "40f0dea84088afa6cea49bf7afcc183902a0553281e335811b1bddfcfe45107b",
+      "InterfaceBits.log": "c18d7ce95d87370ddabf0a58bca4d4c1cc7eb4cdfb298973a8464f3070331912",
+      "InterfaceBitsAxiomAudit.log": "2015efc7557f9f822ad08cef25a849d0715593fadd8472756238e9b688da99ad",
+      "InterfaceBitsSignatures.log": "44b56a1e8b4bf464c66ecd26787bdfbf214abb99c72c76c96d72f314a5c70471",
+      "InterfaceBitsEnvAudit.log": "b4f5d5673f8c14220b11e1d230fd1e648427fe80990721273294c6733c8f7a84"
     }
   },
   "inherited_receipts": {
@@ -141,6 +141,7 @@
       "becoming/becoming-checks/20261124T162330.082121Z/verification.json",
       "becoming/becoming-checks/20261124T184422.177368Z/verification.json",
       "becoming/becoming-checks/20261124T195858.526167Z/verification.json",
+      "becoming/becoming-checks/20261124T233040.232087Z/verification.json",
       "becoming/becoming-verification.json",
       "becoming/fallible-inquiry-checks/20261123T213115.489029Z/verification.json",
       "becoming/fallible-inquiry-checks/20261123T235037.872769Z/verification.json",
@@ -163,6 +164,7 @@
       "moving-feature-cone/moving-feature-cone-checks/20261124T211155.851672Z/verification.json",
       "moving-feature-cone/moving-feature-cone-checks/20261124T215018.845165Z/verification.json",
       "moving-feature-cone/moving-feature-cone-checks/20261124T221549.744427Z/verification.json",
+      "moving-feature-cone/moving-feature-cone-checks/20261124T224118.483231Z/verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-checks/20261124T085020.963689Z/verification.json",
       "observational-fidelity/observational-fidelity-checks/20261124T113037.708875Z/verification.json",
@@ -178,6 +180,8 @@
       "quantitative-transfer/quantitative-transfer-checks/20261124T170732.006215Z/verification.json",
       "quantitative-transfer/quantitative-transfer-checks/20261124T184556.666960Z/verification.json",
       "quantitative-transfer/quantitative-transfer-checks/20261124T200246.034525Z/verification.json",
+      "quantitative-transfer/quantitative-transfer-checks/20261124T233143.454949Z/verification.json",
+      "quantitative-transfer/quantitative-transfer-checks/20261125T000202.244531Z/verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
       "regime/regime-reals-checks/20261123T213015.518810Z/verification.json",
       "regime/regime-reals-checks/20261123T234936.772284Z/verification.json",
@@ -773,6 +777,7 @@
       "becoming/becoming-checks/20261124T162330.082121Z/verification.json",
       "becoming/becoming-checks/20261124T184422.177368Z/verification.json",
       "becoming/becoming-checks/20261124T195858.526167Z/verification.json",
+      "becoming/becoming-checks/20261124T233040.232087Z/verification.json",
       "becoming/becoming-verification.json",
       "becoming/fallible-inquiry-checks/20261013T110231.056199Z/verification.json",
       "becoming/fallible-inquiry-checks/20261013T113924.930862Z/verification.json",
@@ -1095,6 +1100,7 @@
       "moving-feature-cone/moving-feature-cone-checks/20261124T211155.851672Z/verification.json",
       "moving-feature-cone/moving-feature-cone-checks/20261124T215018.845165Z/verification.json",
       "moving-feature-cone/moving-feature-cone-checks/20261124T221549.744427Z/verification.json",
+      "moving-feature-cone/moving-feature-cone-checks/20261124T224118.483231Z/verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "naturalism/actual-recovery-verification.json",
       "naturalism/verification-history/2026-10-06-before-axiom-removal/sources/verification.json",
@@ -1121,6 +1127,8 @@
       "quantitative-transfer/quantitative-transfer-checks/20261124T170732.006215Z/verification.json",
       "quantitative-transfer/quantitative-transfer-checks/20261124T184556.666960Z/verification.json",
       "quantitative-transfer/quantitative-transfer-checks/20261124T200246.034525Z/verification.json",
+      "quantitative-transfer/quantitative-transfer-checks/20261124T233143.454949Z/verification.json",
+      "quantitative-transfer/quantitative-transfer-checks/20261125T000202.244531Z/verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
       "regime/regime-reals-checks/20261021T102713.696033Z/verification.json",
       "regime/regime-reals-checks/20261031T134231.224593Z/verification.json",
@@ -1287,11 +1295,14 @@
     ],
     "Becoming.RelSpan": [
       "becoming/becoming-checks/20261124T195858.526167Z/verification.json",
+      "becoming/becoming-checks/20261124T233040.232087Z/verification.json",
       "becoming/becoming-verification.json",
       "encounter-entry/relspan-encounter-verification.json",
       "observational-fidelity/observational-fidelity-checks/20261124T200121.786557Z/verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
       "quantitative-transfer/quantitative-transfer-checks/20261124T200246.034525Z/verification.json",
+      "quantitative-transfer/quantitative-transfer-checks/20261124T233143.454949Z/verification.json",
+      "quantitative-transfer/quantitative-transfer-checks/20261125T000202.244531Z/verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
       "survival-distinguishability/survival-distinguishability-checks/20261124T200202.241076Z/verification.json",
       "survival-distinguishability/survival-distinguishability-verification.json"
@@ -1300,7 +1311,7 @@
   "lean_binary_sha256": "b48bc5ab229bd8b320a224b87e20fc428dba6fa8a1c054bd4fa6def846e19997",
   "lean_version": "Lean (version 4.30.0-rc2, arm64-apple-darwin24.6.0, commit 3dc1a088b6d2d8eafe25a7cd7ec7b58d731bd7cc, Release)",
   "environment_audit": {
-    "module_constants": 156,
+    "module_constants": 163,
     "source_private_declarations": 0,
     "compiler_private_constants": 3,
     "axioms": [
@@ -1314,7 +1325,7 @@
     {
       "module": "InterfaceBits",
       "layer": "periphery",
-      "theorems": 51,
+      "theorems": 55,
       "declarations": [
         {
           "kind": "structure",
@@ -1538,6 +1549,10 @@
         },
         {
           "kind": "theorem",
+          "name": "Becoming.InterfaceBits.strongProd_indep_times_degLeOne"
+        },
+        {
+          "kind": "theorem",
           "name": "Becoming.InterfaceBits.cc2_is_two_colorable"
         },
         {
@@ -1647,6 +1662,22 @@
         {
           "kind": "theorem",
           "name": "Becoming.InterfaceBits.c2_collapse_clique"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.InterfaceBits.c2PhaseConf"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.InterfaceBits.c2_collapse_indep_lower_bound"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.InterfaceBits.c2_collapse_k3Free_lower_bound"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.InterfaceBits.c2_collapse_degLeOne_lower_bound"
         }
       ],
       "axiom_dependencies": {
@@ -1855,6 +1886,11 @@
           "Quot.sound",
           "propext"
         ],
+        "Becoming.InterfaceBits.strongProd_indep_times_degLeOne": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
         "Becoming.InterfaceBits.cc2_is_two_colorable": [
           "Classical.choice",
           "Quot.sound",
@@ -1987,9 +2023,25 @@
           "Classical.choice",
           "Quot.sound",
           "propext"
+        ],
+        "Becoming.InterfaceBits.c2PhaseConf": [],
+        "Becoming.InterfaceBits.c2_collapse_indep_lower_bound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Becoming.InterfaceBits.c2_collapse_k3Free_lower_bound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Becoming.InterfaceBits.c2_collapse_degLeOne_lower_bound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
         ]
       },
-      "environment_constants": 156,
+      "environment_constants": 163,
       "kernel_checked": true
     }
   ],
@@ -1997,15 +2049,15 @@
     "Becoming.Prelude.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.RelSpan.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "GenerativeCore.log": "eae342f61e22744208cddbc5144ff1f5b58b3849a5a827563fb58e65833a3257",
-    "InterfaceBits.lean": "193918a7fa4ab01da6769b198b4333551ad056fe198493538f9877888ea04de0",
+    "InterfaceBits.lean": "88ae2e5adf5d649a37eb9b0c95de303910ee753d5c0eb3778de18367fe9023e7",
     "InterfaceBits.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "InterfaceBitsAxiomAudit.lean": "463d66380c10a393645f7ec47d31aed91ddee148edddca6ade35c915ca250cf1",
-    "InterfaceBitsAxiomAudit.log": "7fabf11c340391041735d725ffbcf0d9738a79bbf4396a445f0929b48fbcbf4b",
+    "InterfaceBitsAxiomAudit.lean": "80fbf561e5e84763940e0a15004f64e504275e45c9af7a4cbb9bd4cbd7612203",
+    "InterfaceBitsAxiomAudit.log": "1c3ecbf40f2eb6da744a64c5b246db8cd7ad2a6742825eff6f07d828b35e8aad",
     "InterfaceBitsEnvAudit.lean": "3749948a4f8b19c2782f3699b05c262f94b578f3992a7f0598cdc8f16801c73b",
-    "InterfaceBitsEnvAudit.log": "84e09987a2a482f92a90ebb91fdff1bf2d0b9ae2d0418a05b83b6316a8a2ccea",
-    "InterfaceBitsSignatures.lean": "69703db5e787a00c3e7ae672c1825e23f364f3a8a9399b979a276fc6c0b34099",
-    "InterfaceBitsSignatures.log": "fbd061e1b48eac8cb7e1287723b33da0807518f1401fe13b9a9766ad2d3b4692",
-    "check_interface_bits.py": "a005428f14864318e8e7e1684bdbfbfc7ba9ad4279656a5fbf5f90f070b6a041",
+    "InterfaceBitsEnvAudit.log": "b0adcda63ab265973aebb79f4a699c3d412498e2d848e78aac0f36732824f3ef",
+    "InterfaceBitsSignatures.lean": "de27c3f2d383f53ab195310a5c1fec828d0007ee30cc152515baced46dbdcefe",
+    "InterfaceBitsSignatures.log": "f39419af5b1ba40aa0a6d1dd1d006c16b722167db3aaabaea7cb9ce5223febf1",
+    "check_interface_bits.py": "d2e346a4e2c3e97c2f0f3e148db649d459477006b09d4afd2e57955214088107",
     "version.log": "6b38d6160c0223bc189f88caad3d56588b06ca7af2b81d19cb4dbcef5024f387"
   }
 }
