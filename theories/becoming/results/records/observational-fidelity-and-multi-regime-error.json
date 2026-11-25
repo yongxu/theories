@@ -233,7 +233,7 @@
         "ObservationalFidelity.signed_cancellation_beats_occupation_witness",
         "ObservationalFidelity.cemetery_direction_tube_attained"
       ],
-      "sha256": "e1c4f18aca1aa7cf97784b8756fa45d739bf2e610f00b98366175e37824f1bd1"
+      "sha256": "10ddecb50d8f16252a82c5f299e9c48fb8476cd2753e64927b2678f027109854"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-fidelity/check_observational_fidelity.py",
@@ -267,12 +267,18 @@
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/learner-bridge-2026-11-25/PAPER-ATTACK.md",
       "role": "review",
       "sha256": "6d256e92aab323f31be8fee2a287a97573d14666952d738a800895bb505138b4"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-fidelity/observational-fidelity-checks/20261125T172931.969604Z/verification.json",
+      "role": "receipt",
+      "sha256": "1dee7f3a84b7860e4975e96045a8dd237e0f14871f598597253ef2858d0e332b",
+      "declarations": []
     }
   ],
   "proof_bindings": [
     {
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-fidelity/ObservationalFidelity.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-fidelity/observational-fidelity-checks/20261125T124818.181422Z/verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-fidelity/observational-fidelity-checks/20261125T172931.969604Z/verification.json",
       "sha256_pointer": "/source_sha256/ObservationalFidelity",
       "success_pointer": "/status",
       "success_value": "passed"

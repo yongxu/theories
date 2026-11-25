@@ -201,40 +201,87 @@ theorem macro_refinement_tv_mono {Uc Uf V O : Type*}
     · exact (pushforward q μ).nonneg o
     · exact le_rfl
 
+/-- Finite state slice `(Bool × Bool) × Bool` of `Becoming.OplaxHistory.C2CoupledAlignmentWitness`
+(`s.2 = true` corresponds to `sub = 1`, `s.2 = false` to `sub = 0`). -/
+abbrev C2FinState : Type := (Bool × Bool) × Bool
+
+/-- Embedding of `C2FinState` into `Becoming.OplaxHistory.C2CoupledAlignmentWitness.CoupledState`. -/
+def c2FinEmbed (s : C2FinState) :
+    Becoming.OplaxHistory.C2CoupledAlignmentWitness.CoupledState :=
+  (s.1, if s.2 then 1 else 0)
+
+/-- Nontrivial macro projection distinguishing live (`true`) from collapsed (`false`) states
+while erasing the relative phase of the two boolean agents. -/
+def c2FinProj (s : C2FinState) : Bool :=
+  s.2
+
+/-- In-phase live state `((true, true), true)`. -/
+def c2FinInPhase : C2FinState := ((true, true), true)
+
+/-- Anti-phase live state `((true, false), true)`. -/
+def c2FinAntiPhase : C2FinState := ((true, false), true)
+
+/-- Collapsed state `((true, true), false)` separating `c2FinProj` from constant maps. -/
+def c2FinCollapsed : C2FinState := ((true, true), false)
+
+/-- Viability kernel lifted to `C2FinState` along `c2FinEmbed`. -/
+def c2FinViable (s : C2FinState) : Prop :=
+  Becoming.Viability.Kernel Becoming.OplaxHistory.C2CoupledAlignmentWitness.proc
+    Becoming.OplaxHistory.C2CoupledAlignmentWitness.guardS (c2FinEmbed s)
+
 /-- **`Zero-TV` Coexists with Total `FiberViabilitySplit`:**
-Connecting `Becoming.OplaxHistory.C2CoupledAlignmentWitness` to finite probability distributions:
-Dirac distributions concentrated on `uInPhase = ((true, true), 1)` and `uAntiPhase = ((true, false), 1)`
-agree identically (`tvDist = 0`) under the componentwise `C₂` projection `c2Proj`, while the
-viability kernel separates completely (`FiberViabilitySplit`), refuting macro kernel soundness. -/
+Connecting `Becoming.OplaxHistory.C2CoupledAlignmentWitness` to finite probability distributions on
+one shared carrier `C2FinState` and non-constant macro projection `c2FinProj : C2FinState → Bool`:
+Dirac distributions concentrated on `c2FinInPhase` and `c2FinAntiPhase` agree identically
+(`tvDist = 0`) under `c2FinProj`, which commutes with `c2ProjMicro` and separates `c2FinCollapsed`
+from `c2FinInPhase`, while `FiberViabilitySplit c2FinProj c2FinViable` refutes any sound and
+complete macro viability predicate on `Bool` (as well as on `Nat` via `c2ProjMicro`). -/
 theorem zero_tv_does_not_prevent_fiber_viability_split :
-    let qProj : Bool × Bool → Unit := fun _ => ()
-    let pIn : FinDist (Bool × Bool) := diracDist (true, true)
-    let pAnti : FinDist (Bool × Bool) := diracDist (true, false)
-    tvDist (pushforward qProj pIn) (pushforward qProj pAnti) = 0 ∧
-    Becoming.OplaxHistory.C2CoupledAlignmentWitness.c2ProjMicro
-      Becoming.OplaxHistory.C2CoupledAlignmentWitness.uInPhase =
-    Becoming.OplaxHistory.C2CoupledAlignmentWitness.c2ProjMicro
-      Becoming.OplaxHistory.C2CoupledAlignmentWitness.uAntiPhase ∧
-    Becoming.OplaxHistory.FiberViabilitySplit
-      Becoming.OplaxHistory.C2CoupledAlignmentWitness.c2ProjMicro
-      (Becoming.Viability.Kernel Becoming.OplaxHistory.C2CoupledAlignmentWitness.proc
-        Becoming.OplaxHistory.C2CoupledAlignmentWitness.guardS) ∧
-    ∀ Kq : Nat → Prop,
+    c2FinProj c2FinCollapsed ≠ c2FinProj c2FinInPhase ∧
+    tvDist (pushforward c2FinProj (diracDist c2FinInPhase))
+      (pushforward c2FinProj (diracDist c2FinAntiPhase)) = 0 ∧
+    (∀ s : C2FinState,
+      Becoming.OplaxHistory.C2CoupledAlignmentWitness.c2ProjMicro (c2FinEmbed s) =
+        if c2FinProj s then 1 else 0) ∧
+    Becoming.OplaxHistory.FiberViabilitySplit c2FinProj c2FinViable ∧
+    (∀ Kq : Bool → Prop,
+      ¬ ((∀ s : C2FinState, c2FinViable s → Kq (c2FinProj s)) ∧
+         (∀ s : C2FinState, Kq (c2FinProj s) → c2FinViable s))) ∧
+    (∀ Kq : Nat → Prop,
       ¬ ((∀ s, Becoming.Viability.Kernel Becoming.OplaxHistory.C2CoupledAlignmentWitness.proc
             Becoming.OplaxHistory.C2CoupledAlignmentWitness.guardS s →
             Kq (Becoming.OplaxHistory.C2CoupledAlignmentWitness.c2ProjMicro s)) ∧
          (∀ s, Kq (Becoming.OplaxHistory.C2CoupledAlignmentWitness.c2ProjMicro s) →
             Becoming.Viability.Kernel Becoming.OplaxHistory.C2CoupledAlignmentWitness.proc
-              Becoming.OplaxHistory.C2CoupledAlignmentWitness.guardS s)) := by
-  dsimp only
-  have htv : tvDist (pushforward (fun _ : Bool × Bool => ()) (diracDist (true, true)))
-      (pushforward (fun _ : Bool × Bool => ()) (diracDist (true, false))) = 0 := by
-    have heq : pushforward (fun _ : Bool × Bool => ()) (diracDist (true, true)) =
-        pushforward (fun _ : Bool × Bool => ()) (diracDist (true, false)) := by
-      refine FinDist.ext fun () => ?_
-      simp [FiniteProb.pushforward, FiniteProb.diracDist]
-    rw [heq, tvDist_self]
-  exact ⟨htv, rfl, Becoming.OplaxHistory.C2CoupledAlignmentWitness.c2_coupled_fiber_split,
+              Becoming.OplaxHistory.C2CoupledAlignmentWitness.guardS s))) := by
+  have hNonConst : c2FinProj c2FinCollapsed ≠ c2FinProj c2FinInPhase := by decide
+  have htv : tvDist (pushforward c2FinProj (diracDist c2FinInPhase))
+      (pushforward c2FinProj (diracDist c2FinAntiPhase)) = 0 := by
+    have hpf : ∀ u₀ : C2FinState,
+        pushforward c2FinProj (diracDist u₀) = diracDist (c2FinProj u₀) := fun u₀ =>
+      FinDist.ext fun b => by
+        dsimp only [pushforward, FiniteProb.pushforward, diracDist, FiniteProb.diracDist]
+        rw [Finset.sum_eq_single u₀]
+        · simp
+          by_cases h : c2FinProj u₀ = b
+          · rw [if_pos h, if_pos h.symm]
+          · rw [if_neg h, if_neg (Ne.symm h)]
+        · intro u _ hne
+          simp [hne]
+        · intro hmem
+          exact absurd (Finset.mem_univ u₀) hmem
+    rw [hpf c2FinInPhase, hpf c2FinAntiPhase]
+    have hEqProj : c2FinProj c2FinInPhase = c2FinProj c2FinAntiPhase := rfl
+    rw [hEqProj, tvDist_self]
+  have hComm : ∀ s : C2FinState,
+      Becoming.OplaxHistory.C2CoupledAlignmentWitness.c2ProjMicro (c2FinEmbed s) =
+        if c2FinProj s then 1 else 0 := fun _ => rfl
+  have hSplit : Becoming.OplaxHistory.FiberViabilitySplit c2FinProj c2FinViable :=
+    ⟨c2FinInPhase, c2FinAntiPhase, rfl,
+      Becoming.OplaxHistory.C2CoupledAlignmentWitness.uInPhase_kernel,
+      Becoming.OplaxHistory.C2CoupledAlignmentWitness.uAntiPhase_not_kernel⟩
+  exact ⟨hNonConst, htv, hComm, hSplit,
+    fun Kq => Becoming.OplaxHistory.fiberSplit_refutes_macro_viability_soundness hSplit Kq,
     Becoming.OplaxHistory.C2CoupledAlignmentWitness.c2_coupled_no_macro_soundness⟩
 
 /-! ## Part 3: 3-Way Multi-Query Convex Feasibility Separation (`v7 G.3a` / `G.3b`) -/
@@ -544,13 +591,10 @@ theorem three_regime_error_contrast :
       Becoming.AlignmentReals.metricSlack α ε m r ≤ max r (ε / (1 - α)) ∧
       Becoming.Reals.iterVar a s m r = Becoming.AlignmentReals.metricSlack (a ^ 2) s m r) ∧
     -- (3) Coupled-phase zero-TV split + unserialized concurrent reserve breakdown
-    ((let qProj : Bool × Bool → Unit := fun _ => ()
-      tvDist (pushforward qProj (diracDist (true, true)))
-        (pushforward qProj (diracDist (true, false))) = 0 ∧
-      Becoming.OplaxHistory.FiberViabilitySplit
-        Becoming.OplaxHistory.C2CoupledAlignmentWitness.c2ProjMicro
-        (Becoming.Viability.Kernel Becoming.OplaxHistory.C2CoupledAlignmentWitness.proc
-          Becoming.OplaxHistory.C2CoupledAlignmentWitness.guardS)) ∧
+    ((c2FinProj c2FinCollapsed ≠ c2FinProj c2FinInPhase ∧
+      tvDist (pushforward c2FinProj (diracDist c2FinInPhase))
+        (pushforward c2FinProj (diracDist c2FinAntiPhase)) = 0 ∧
+      Becoming.OplaxHistory.FiberViabilitySplit c2FinProj c2FinViable) ∧
      ((Becoming.PolyComposition.ConcurrentSerialWitness.concurrentOrbit 3).1 () = 0 ∧
       ¬ Becoming.Viability.Kernel
           Becoming.PolyComposition.ConcurrentSerialWitness.concurrentUnguardedProcess
@@ -570,7 +614,8 @@ theorem three_regime_error_contrast :
            Becoming.AlignmentReals.metricSlack_le_max hα0 hα1 hε m r,
            Becoming.Reals.iterVar_eq_metricSlack a s m r⟩
   · refine ⟨⟨zero_tv_does_not_prevent_fiber_viability_split.1,
-             Becoming.OplaxHistory.C2CoupledAlignmentWitness.c2_coupled_fiber_split⟩, ?_⟩
+             zero_tv_does_not_prevent_fiber_viability_split.2.1,
+             zero_tv_does_not_prevent_fiber_viability_split.2.2.2.1⟩, ?_⟩
     have hconc := Becoming.OplaxHistory.reserve_disjoint_vs_serial_reconfig
     exact ⟨hconc.2.2.2.1.2.2.2.1, hconc.2.2.2.1.2.2.2.2, hconc.2.2.2.2.2.2.2⟩
 

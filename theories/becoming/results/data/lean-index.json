@@ -31,7 +31,7 @@
       "working-source": 1047
     },
     "working_named_theorem_lemma_occurrences": 34793,
-    "working_explicit_named_declaration_occurrences": 51736,
+    "working_explicit_named_declaration_occurrences": 51743,
     "working_groups": {
       "abstraction": 45,
       "becoming-core": 426,
@@ -19421,7 +19421,7 @@
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-fidelity/ObservationalFidelity.lean",
-      "sha256": "e1c4f18aca1aa7cf97784b8756fa45d739bf2e610f00b98366175e37824f1bd1",
+      "sha256": "10ddecb50d8f16252a82c5f299e9c48fb8476cd2753e64927b2678f027109854",
       "role": "working-source",
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
@@ -65181,6 +65181,663 @@
       "declaration_counts": {
         "def": 4,
         "theorem": 27
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "10ddecb50d8f16252a82c5f299e9c48fb8476cd2753e64927b2678f027109854": {
+      "byte_size": 100256,
+      "line_count": 1513,
+      "imports": [
+        "Mathlib.Algebra.BigOperators.Field",
+        "Mathlib.Tactic",
+        "FiniteProbKrylov",
+        "AlignmentReals",
+        "BecomingReals",
+        "Becoming.OplaxHistory"
+      ],
+      "declarations": [
+        {
+          "kind": "abbrev",
+          "name": "FinDist",
+          "qualified_name_hint": "ObservationalFidelity.FinDist",
+          "line": 67
+        },
+        {
+          "kind": "theorem",
+          "name": "FinDist.ext",
+          "qualified_name_hint": "ObservationalFidelity.FinDist.ext",
+          "line": 69
+        },
+        {
+          "kind": "abbrev",
+          "name": "diracDist",
+          "qualified_name_hint": "ObservationalFidelity.diracDist",
+          "line": 73
+        },
+        {
+          "kind": "abbrev",
+          "name": "pushforward",
+          "qualified_name_hint": "ObservationalFidelity.pushforward",
+          "line": 77
+        },
+        {
+          "kind": "theorem",
+          "name": "pushforward_comp",
+          "qualified_name_hint": "ObservationalFidelity.pushforward_comp",
+          "line": 81
+        },
+        {
+          "kind": "abbrev",
+          "name": "tvDist",
+          "qualified_name_hint": "ObservationalFidelity.tvDist",
+          "line": 87
+        },
+        {
+          "kind": "theorem",
+          "name": "tvDist_nonneg",
+          "qualified_name_hint": "ObservationalFidelity.tvDist_nonneg",
+          "line": 90
+        },
+        {
+          "kind": "theorem",
+          "name": "tvDist_self",
+          "qualified_name_hint": "ObservationalFidelity.tvDist_self",
+          "line": 93
+        },
+        {
+          "kind": "theorem",
+          "name": "tvDist_symm",
+          "qualified_name_hint": "ObservationalFidelity.tvDist_symm",
+          "line": 96
+        },
+        {
+          "kind": "theorem",
+          "name": "tvDist_triangle",
+          "qualified_name_hint": "ObservationalFidelity.tvDist_triangle",
+          "line": 99
+        },
+        {
+          "kind": "theorem",
+          "name": "tvDist_pushforward_le",
+          "qualified_name_hint": "ObservationalFidelity.tvDist_pushforward_le",
+          "line": 104
+        },
+        {
+          "kind": "abbrev",
+          "name": "massOutside",
+          "qualified_name_hint": "ObservationalFidelity.massOutside",
+          "line": 110
+        },
+        {
+          "kind": "theorem",
+          "name": "massOutside_nonneg",
+          "qualified_name_hint": "ObservationalFidelity.massOutside_nonneg",
+          "line": 114
+        },
+        {
+          "kind": "theorem",
+          "name": "optimal_query_tv_floor",
+          "qualified_name_hint": "ObservationalFidelity.optimal_query_tv_floor",
+          "line": 122
+        },
+        {
+          "kind": "theorem",
+          "name": "empty_source_infeasible",
+          "qualified_name_hint": "ObservationalFidelity.empty_source_infeasible",
+          "line": 133
+        },
+        {
+          "kind": "theorem",
+          "name": "coarsening_tv_mono",
+          "qualified_name_hint": "ObservationalFidelity.coarsening_tv_mono",
+          "line": 140
+        },
+        {
+          "kind": "theorem",
+          "name": "macro_refinement_tv_mono",
+          "qualified_name_hint": "ObservationalFidelity.macro_refinement_tv_mono",
+          "line": 187
+        },
+        {
+          "kind": "abbrev",
+          "name": "C2FinState",
+          "qualified_name_hint": "ObservationalFidelity.C2FinState",
+          "line": 206
+        },
+        {
+          "kind": "def",
+          "name": "c2FinEmbed",
+          "qualified_name_hint": "ObservationalFidelity.c2FinEmbed",
+          "line": 209
+        },
+        {
+          "kind": "def",
+          "name": "c2FinProj",
+          "qualified_name_hint": "ObservationalFidelity.c2FinProj",
+          "line": 215
+        },
+        {
+          "kind": "def",
+          "name": "c2FinInPhase",
+          "qualified_name_hint": "ObservationalFidelity.c2FinInPhase",
+          "line": 219
+        },
+        {
+          "kind": "def",
+          "name": "c2FinAntiPhase",
+          "qualified_name_hint": "ObservationalFidelity.c2FinAntiPhase",
+          "line": 222
+        },
+        {
+          "kind": "def",
+          "name": "c2FinCollapsed",
+          "qualified_name_hint": "ObservationalFidelity.c2FinCollapsed",
+          "line": 225
+        },
+        {
+          "kind": "def",
+          "name": "c2FinViable",
+          "qualified_name_hint": "ObservationalFidelity.c2FinViable",
+          "line": 228
+        },
+        {
+          "kind": "theorem",
+          "name": "zero_tv_does_not_prevent_fiber_viability_split",
+          "qualified_name_hint": "ObservationalFidelity.zero_tv_does_not_prevent_fiber_viability_split",
+          "line": 239
+        },
+        {
+          "kind": "def",
+          "name": "diagSupport",
+          "qualified_name_hint": "ObservationalFidelity.diagSupport",
+          "line": 290
+        },
+        {
+          "kind": "theorem",
+          "name": "diagSupport_fst_eq_snd",
+          "qualified_name_hint": "ObservationalFidelity.diagSupport_fst_eq_snd",
+          "line": 294
+        },
+        {
+          "kind": "def",
+          "name": "fourFifthsBool",
+          "qualified_name_hint": "ObservationalFidelity.fourFifthsBool",
+          "line": 303
+        },
+        {
+          "kind": "def",
+          "name": "oneFifthBool",
+          "qualified_name_hint": "ObservationalFidelity.oneFifthBool",
+          "line": 309
+        },
+        {
+          "kind": "def",
+          "name": "diagLift",
+          "qualified_name_hint": "ObservationalFidelity.diagLift",
+          "line": 315
+        },
+        {
+          "kind": "theorem",
+          "name": "per_query_not_implies_joint_marginal",
+          "qualified_name_hint": "ObservationalFidelity.per_query_not_implies_joint_marginal",
+          "line": 330
+        },
+        {
+          "kind": "def",
+          "name": "uniformPairBool",
+          "qualified_name_hint": "ObservationalFidelity.uniformPairBool",
+          "line": 362
+        },
+        {
+          "kind": "def",
+          "name": "fairBool",
+          "qualified_name_hint": "ObservationalFidelity.fairBool",
+          "line": 368
+        },
+        {
+          "kind": "theorem",
+          "name": "joint_marginal_not_implies_joint_dist",
+          "qualified_name_hint": "ObservationalFidelity.joint_marginal_not_implies_joint_dist",
+          "line": 378
+        },
+        {
+          "kind": "def",
+          "name": "FinKernel",
+          "qualified_name_hint": "ObservationalFidelity.FinKernel",
+          "line": 422
+        },
+        {
+          "kind": "def",
+          "name": "pushKernel",
+          "qualified_name_hint": "ObservationalFidelity.pushKernel",
+          "line": 426
+        },
+        {
+          "kind": "def",
+          "name": "compKernel",
+          "qualified_name_hint": "ObservationalFidelity.compKernel",
+          "line": 439
+        },
+        {
+          "kind": "def",
+          "name": "prodDist",
+          "qualified_name_hint": "ObservationalFidelity.prodDist",
+          "line": 444
+        },
+        {
+          "kind": "def",
+          "name": "tensorKernel",
+          "qualified_name_hint": "ObservationalFidelity.tensorKernel",
+          "line": 456
+        },
+        {
+          "kind": "theorem",
+          "name": "pushKernel_tv_step",
+          "qualified_name_hint": "ObservationalFidelity.pushKernel_tv_step",
+          "line": 461
+        },
+        {
+          "kind": "def",
+          "name": "iterKernel",
+          "qualified_name_hint": "ObservationalFidelity.iterKernel",
+          "line": 511
+        },
+        {
+          "kind": "theorem",
+          "name": "sequential_kernel_tv_bound",
+          "qualified_name_hint": "ObservationalFidelity.sequential_kernel_tv_bound",
+          "line": 518
+        },
+        {
+          "kind": "theorem",
+          "name": "tvDist_prodDist_le",
+          "qualified_name_hint": "ObservationalFidelity.tvDist_prodDist_le",
+          "line": 531
+        },
+        {
+          "kind": "theorem",
+          "name": "independent_tensor_tv_bound",
+          "qualified_name_hint": "ObservationalFidelity.independent_tensor_tv_bound",
+          "line": 563
+        },
+        {
+          "kind": "theorem",
+          "name": "three_regime_error_contrast",
+          "qualified_name_hint": "ObservationalFidelity.three_regime_error_contrast",
+          "line": 583
+        },
+        {
+          "kind": "def",
+          "name": "rowDefect",
+          "qualified_name_hint": "ObservationalFidelity.rowDefect",
+          "line": 625
+        },
+        {
+          "kind": "theorem",
+          "name": "optimal_floor_le_rowDefect",
+          "qualified_name_hint": "ObservationalFidelity.optimal_floor_le_rowDefect",
+          "line": 629
+        },
+        {
+          "kind": "theorem",
+          "name": "sum_pushforward_mul",
+          "qualified_name_hint": "ObservationalFidelity.sum_pushforward_mul",
+          "line": 639
+        },
+        {
+          "kind": "theorem",
+          "name": "tvDist_pushKernel_dobrushin",
+          "qualified_name_hint": "ObservationalFidelity.tvDist_pushKernel_dobrushin",
+          "line": 647
+        },
+        {
+          "kind": "theorem",
+          "name": "tvDist_pushKernel_dobrushin_step",
+          "qualified_name_hint": "ObservationalFidelity.tvDist_pushKernel_dobrushin_step",
+          "line": 703
+        },
+        {
+          "kind": "theorem",
+          "name": "iterKernel_succ_comm",
+          "qualified_name_hint": "ObservationalFidelity.iterKernel_succ_comm",
+          "line": 732
+        },
+        {
+          "kind": "theorem",
+          "name": "iterKernel_trace",
+          "qualified_name_hint": "ObservationalFidelity.iterKernel_trace",
+          "line": 736
+        },
+        {
+          "kind": "theorem",
+          "name": "trace_ofMap_eq_iterKernel",
+          "qualified_name_hint": "ObservationalFidelity.trace_ofMap_eq_iterKernel",
+          "line": 741
+        },
+        {
+          "kind": "def",
+          "name": "kernelMetricLaxSim",
+          "qualified_name_hint": "ObservationalFidelity.kernelMetricLaxSim",
+          "line": 751
+        },
+        {
+          "kind": "theorem",
+          "name": "tvDist_pushKernel_iter_bound",
+          "qualified_name_hint": "ObservationalFidelity.tvDist_pushKernel_iter_bound",
+          "line": 777
+        },
+        {
+          "kind": "theorem",
+          "name": "kernel_contraction_tube_via_metricLaxSim",
+          "qualified_name_hint": "ObservationalFidelity.kernel_contraction_tube_via_metricLaxSim",
+          "line": 793
+        },
+        {
+          "kind": "theorem",
+          "name": "viability_risk_transfer_bound",
+          "qualified_name_hint": "ObservationalFidelity.viability_risk_transfer_bound",
+          "line": 806
+        },
+        {
+          "kind": "theorem",
+          "name": "fiber_split_readout_floor",
+          "qualified_name_hint": "ObservationalFidelity.fiber_split_readout_floor",
+          "line": 832
+        },
+        {
+          "kind": "def",
+          "name": "sharpBoolKernel",
+          "qualified_name_hint": "ObservationalFidelity.sharpBoolKernel",
+          "line": 842
+        },
+        {
+          "kind": "theorem",
+          "name": "sharp_oplax_dobrushin_attainment",
+          "qualified_name_hint": "ObservationalFidelity.sharp_oplax_dobrushin_attainment",
+          "line": 848
+        },
+        {
+          "kind": "theorem",
+          "name": "feedback_destroys_openloop_contraction",
+          "qualified_name_hint": "ObservationalFidelity.feedback_destroys_openloop_contraction",
+          "line": 890
+        },
+        {
+          "kind": "theorem",
+          "name": "three_regime_kernel_contrast",
+          "qualified_name_hint": "ObservationalFidelity.three_regime_kernel_contrast",
+          "line": 903
+        },
+        {
+          "kind": "theorem",
+          "name": "rowDefect_eq_zero_iff_pushforward",
+          "qualified_name_hint": "ObservationalFidelity.rowDefect_eq_zero_iff_pushforward",
+          "line": 919
+        },
+        {
+          "kind": "theorem",
+          "name": "modeRowDefect_eq_zero_iff_pushforward",
+          "qualified_name_hint": "ObservationalFidelity.modeRowDefect_eq_zero_iff_pushforward",
+          "line": 925
+        },
+        {
+          "kind": "theorem",
+          "name": "fiberLumpable_iff_exists_zero_rowDefect",
+          "qualified_name_hint": "ObservationalFidelity.fiberLumpable_iff_exists_zero_rowDefect",
+          "line": 932
+        },
+        {
+          "kind": "theorem",
+          "name": "fixed_macro_nonzero_rowDefect_witness",
+          "qualified_name_hint": "ObservationalFidelity.fixed_macro_nonzero_rowDefect_witness",
+          "line": 956
+        },
+        {
+          "kind": "theorem",
+          "name": "tvDist_le_one",
+          "qualified_name_hint": "ObservationalFidelity.tvDist_le_one",
+          "line": 982
+        },
+        {
+          "kind": "theorem",
+          "name": "tvDist_diracDist_eq",
+          "qualified_name_hint": "ObservationalFidelity.tvDist_diracDist_eq",
+          "line": 991
+        },
+        {
+          "kind": "theorem",
+          "name": "tvDist_le_one_sub_min",
+          "qualified_name_hint": "ObservationalFidelity.tvDist_le_one_sub_min",
+          "line": 1009
+        },
+        {
+          "kind": "theorem",
+          "name": "cemetery_dobrushin_eq_max_survival",
+          "qualified_name_hint": "ObservationalFidelity.cemetery_dobrushin_eq_max_survival",
+          "line": 1026
+        },
+        {
+          "kind": "theorem",
+          "name": "cemetery_contraction_iff_death",
+          "qualified_name_hint": "ObservationalFidelity.cemetery_contraction_iff_death",
+          "line": 1040
+        },
+        {
+          "kind": "theorem",
+          "name": "tvDist_pushKernel_dobrushin_supp",
+          "qualified_name_hint": "ObservationalFidelity.tvDist_pushKernel_dobrushin_supp",
+          "line": 1053
+        },
+        {
+          "kind": "def",
+          "name": "powKernel",
+          "qualified_name_hint": "ObservationalFidelity.powKernel",
+          "line": 1117
+        },
+        {
+          "kind": "theorem",
+          "name": "pushKernel_diracDist",
+          "qualified_name_hint": "ObservationalFidelity.pushKernel_diracDist",
+          "line": 1120
+        },
+        {
+          "kind": "theorem",
+          "name": "pushKernel_diracDist_eq",
+          "qualified_name_hint": "ObservationalFidelity.pushKernel_diracDist_eq",
+          "line": 1124
+        },
+        {
+          "kind": "theorem",
+          "name": "pushKernel_pushKernel",
+          "qualified_name_hint": "ObservationalFidelity.pushKernel_pushKernel",
+          "line": 1128
+        },
+        {
+          "kind": "theorem",
+          "name": "iterKernel_eq_pushKernel_powKernel",
+          "qualified_name_hint": "ObservationalFidelity.iterKernel_eq_pushKernel_powKernel",
+          "line": 1137
+        },
+        {
+          "kind": "theorem",
+          "name": "powKernel_absorbing",
+          "qualified_name_hint": "ObservationalFidelity.powKernel_absorbing",
+          "line": 1146
+        },
+        {
+          "kind": "theorem",
+          "name": "cemetery_block_contraction_iff_death",
+          "qualified_name_hint": "ObservationalFidelity.cemetery_block_contraction_iff_death",
+          "line": 1156
+        },
+        {
+          "kind": "def",
+          "name": "DefectPos",
+          "qualified_name_hint": "ObservationalFidelity.DefectPos",
+          "line": 1165
+        },
+        {
+          "kind": "def",
+          "name": "DefectNeg",
+          "qualified_name_hint": "ObservationalFidelity.DefectNeg",
+          "line": 1170
+        },
+        {
+          "kind": "theorem",
+          "name": "pushforward_pushKernel_w",
+          "qualified_name_hint": "ObservationalFidelity.pushforward_pushKernel_w",
+          "line": 1174
+        },
+        {
+          "kind": "theorem",
+          "name": "pushKernel_pushforward_w",
+          "qualified_name_hint": "ObservationalFidelity.pushKernel_pushforward_w",
+          "line": 1183
+        },
+        {
+          "kind": "theorem",
+          "name": "defect_support_of_aggregate",
+          "qualified_name_hint": "ObservationalFidelity.defect_support_of_aggregate",
+          "line": 1189
+        },
+        {
+          "kind": "theorem",
+          "name": "tvDist_one_step_defect",
+          "qualified_name_hint": "ObservationalFidelity.tvDist_one_step_defect",
+          "line": 1204
+        },
+        {
+          "kind": "def",
+          "name": "seqFrom",
+          "qualified_name_hint": "ObservationalFidelity.seqFrom",
+          "line": 1213
+        },
+        {
+          "kind": "def",
+          "name": "seqIter",
+          "qualified_name_hint": "ObservationalFidelity.seqIter",
+          "line": 1219
+        },
+        {
+          "kind": "def",
+          "name": "seqFromKernel",
+          "qualified_name_hint": "ObservationalFidelity.seqFromKernel",
+          "line": 1224
+        },
+        {
+          "kind": "theorem",
+          "name": "seqFrom_succ_shift",
+          "qualified_name_hint": "ObservationalFidelity.seqFrom_succ_shift",
+          "line": 1228
+        },
+        {
+          "kind": "theorem",
+          "name": "seqFrom_eq_pushKernel_seqFromKernel",
+          "qualified_name_hint": "ObservationalFidelity.seqFrom_eq_pushKernel_seqFromKernel",
+          "line": 1236
+        },
+        {
+          "kind": "theorem",
+          "name": "seqFrom_const_eq_iterKernel",
+          "qualified_name_hint": "ObservationalFidelity.seqFrom_const_eq_iterKernel",
+          "line": 1245
+        },
+        {
+          "kind": "theorem",
+          "name": "seqFrom_absorbing",
+          "qualified_name_hint": "ObservationalFidelity.seqFrom_absorbing",
+          "line": 1253
+        },
+        {
+          "kind": "theorem",
+          "name": "switched_defect_support_tube_matched",
+          "qualified_name_hint": "ObservationalFidelity.switched_defect_support_tube_matched",
+          "line": 1264
+        },
+        {
+          "kind": "theorem",
+          "name": "switched_defect_support_tube",
+          "qualified_name_hint": "ObservationalFidelity.switched_defect_support_tube",
+          "line": 1305
+        },
+        {
+          "kind": "theorem",
+          "name": "switched_aggregated_defect_bound",
+          "qualified_name_hint": "ObservationalFidelity.switched_aggregated_defect_bound",
+          "line": 1325
+        },
+        {
+          "kind": "def",
+          "name": "aggDefect",
+          "qualified_name_hint": "ObservationalFidelity.aggDefect",
+          "line": 1343
+        },
+        {
+          "kind": "def",
+          "name": "occDefect",
+          "qualified_name_hint": "ObservationalFidelity.occDefect",
+          "line": 1348
+        },
+        {
+          "kind": "theorem",
+          "name": "aggDefect_succ",
+          "qualified_name_hint": "ObservationalFidelity.aggDefect_succ",
+          "line": 1352
+        },
+        {
+          "kind": "theorem",
+          "name": "aggDefect_le_occDefect",
+          "qualified_name_hint": "ObservationalFidelity.aggDefect_le_occDefect",
+          "line": 1357
+        },
+        {
+          "kind": "theorem",
+          "name": "aggregated_defect_support_tube",
+          "qualified_name_hint": "ObservationalFidelity.aggregated_defect_support_tube",
+          "line": 1364
+        },
+        {
+          "kind": "theorem",
+          "name": "aggregated_defect_support_tube_general",
+          "qualified_name_hint": "ObservationalFidelity.aggregated_defect_support_tube_general",
+          "line": 1379
+        },
+        {
+          "kind": "theorem",
+          "name": "occupation_defect_support_tube",
+          "qualified_name_hint": "ObservationalFidelity.occupation_defect_support_tube",
+          "line": 1390
+        },
+        {
+          "kind": "theorem",
+          "name": "uniform_defect_support_tube",
+          "qualified_name_hint": "ObservationalFidelity.uniform_defect_support_tube",
+          "line": 1400
+        },
+        {
+          "kind": "theorem",
+          "name": "signed_cancellation_beats_occupation_witness",
+          "qualified_name_hint": "ObservationalFidelity.signed_cancellation_beats_occupation_witness",
+          "line": 1422
+        },
+        {
+          "kind": "theorem",
+          "name": "cemetery_direction_tube_attained",
+          "qualified_name_hint": "ObservationalFidelity.cemetery_direction_tube_attained",
+          "line": 1456
+        }
+      ],
+      "declaration_counts": {
+        "abbrev": 6,
+        "def": 29,
+        "theorem": 70
       },
       "textual_markers": {
         "sorry": [],
@@ -558517,621 +559174,6 @@
       "declaration_counts": {
         "def": 6,
         "theorem": 30
-      },
-      "textual_markers": {
-        "sorry": [],
-        "admit": [],
-        "axiom": [],
-        "native_decide": [],
-        "unsafe": []
-      },
-      "print_axioms_commands": 0
-    },
-    "e1c4f18aca1aa7cf97784b8756fa45d739bf2e610f00b98366175e37824f1bd1": {
-      "byte_size": 98177,
-      "line_count": 1468,
-      "imports": [
-        "Mathlib.Algebra.BigOperators.Field",
-        "Mathlib.Tactic",
-        "FiniteProbKrylov",
-        "AlignmentReals",
-        "BecomingReals",
-        "Becoming.OplaxHistory"
-      ],
-      "declarations": [
-        {
-          "kind": "abbrev",
-          "name": "FinDist",
-          "qualified_name_hint": "ObservationalFidelity.FinDist",
-          "line": 67
-        },
-        {
-          "kind": "theorem",
-          "name": "FinDist.ext",
-          "qualified_name_hint": "ObservationalFidelity.FinDist.ext",
-          "line": 69
-        },
-        {
-          "kind": "abbrev",
-          "name": "diracDist",
-          "qualified_name_hint": "ObservationalFidelity.diracDist",
-          "line": 73
-        },
-        {
-          "kind": "abbrev",
-          "name": "pushforward",
-          "qualified_name_hint": "ObservationalFidelity.pushforward",
-          "line": 77
-        },
-        {
-          "kind": "theorem",
-          "name": "pushforward_comp",
-          "qualified_name_hint": "ObservationalFidelity.pushforward_comp",
-          "line": 81
-        },
-        {
-          "kind": "abbrev",
-          "name": "tvDist",
-          "qualified_name_hint": "ObservationalFidelity.tvDist",
-          "line": 87
-        },
-        {
-          "kind": "theorem",
-          "name": "tvDist_nonneg",
-          "qualified_name_hint": "ObservationalFidelity.tvDist_nonneg",
-          "line": 90
-        },
-        {
-          "kind": "theorem",
-          "name": "tvDist_self",
-          "qualified_name_hint": "ObservationalFidelity.tvDist_self",
-          "line": 93
-        },
-        {
-          "kind": "theorem",
-          "name": "tvDist_symm",
-          "qualified_name_hint": "ObservationalFidelity.tvDist_symm",
-          "line": 96
-        },
-        {
-          "kind": "theorem",
-          "name": "tvDist_triangle",
-          "qualified_name_hint": "ObservationalFidelity.tvDist_triangle",
-          "line": 99
-        },
-        {
-          "kind": "theorem",
-          "name": "tvDist_pushforward_le",
-          "qualified_name_hint": "ObservationalFidelity.tvDist_pushforward_le",
-          "line": 104
-        },
-        {
-          "kind": "abbrev",
-          "name": "massOutside",
-          "qualified_name_hint": "ObservationalFidelity.massOutside",
-          "line": 110
-        },
-        {
-          "kind": "theorem",
-          "name": "massOutside_nonneg",
-          "qualified_name_hint": "ObservationalFidelity.massOutside_nonneg",
-          "line": 114
-        },
-        {
-          "kind": "theorem",
-          "name": "optimal_query_tv_floor",
-          "qualified_name_hint": "ObservationalFidelity.optimal_query_tv_floor",
-          "line": 122
-        },
-        {
-          "kind": "theorem",
-          "name": "empty_source_infeasible",
-          "qualified_name_hint": "ObservationalFidelity.empty_source_infeasible",
-          "line": 133
-        },
-        {
-          "kind": "theorem",
-          "name": "coarsening_tv_mono",
-          "qualified_name_hint": "ObservationalFidelity.coarsening_tv_mono",
-          "line": 140
-        },
-        {
-          "kind": "theorem",
-          "name": "macro_refinement_tv_mono",
-          "qualified_name_hint": "ObservationalFidelity.macro_refinement_tv_mono",
-          "line": 187
-        },
-        {
-          "kind": "theorem",
-          "name": "zero_tv_does_not_prevent_fiber_viability_split",
-          "qualified_name_hint": "ObservationalFidelity.zero_tv_does_not_prevent_fiber_viability_split",
-          "line": 209
-        },
-        {
-          "kind": "def",
-          "name": "diagSupport",
-          "qualified_name_hint": "ObservationalFidelity.diagSupport",
-          "line": 243
-        },
-        {
-          "kind": "theorem",
-          "name": "diagSupport_fst_eq_snd",
-          "qualified_name_hint": "ObservationalFidelity.diagSupport_fst_eq_snd",
-          "line": 247
-        },
-        {
-          "kind": "def",
-          "name": "fourFifthsBool",
-          "qualified_name_hint": "ObservationalFidelity.fourFifthsBool",
-          "line": 256
-        },
-        {
-          "kind": "def",
-          "name": "oneFifthBool",
-          "qualified_name_hint": "ObservationalFidelity.oneFifthBool",
-          "line": 262
-        },
-        {
-          "kind": "def",
-          "name": "diagLift",
-          "qualified_name_hint": "ObservationalFidelity.diagLift",
-          "line": 268
-        },
-        {
-          "kind": "theorem",
-          "name": "per_query_not_implies_joint_marginal",
-          "qualified_name_hint": "ObservationalFidelity.per_query_not_implies_joint_marginal",
-          "line": 283
-        },
-        {
-          "kind": "def",
-          "name": "uniformPairBool",
-          "qualified_name_hint": "ObservationalFidelity.uniformPairBool",
-          "line": 315
-        },
-        {
-          "kind": "def",
-          "name": "fairBool",
-          "qualified_name_hint": "ObservationalFidelity.fairBool",
-          "line": 321
-        },
-        {
-          "kind": "theorem",
-          "name": "joint_marginal_not_implies_joint_dist",
-          "qualified_name_hint": "ObservationalFidelity.joint_marginal_not_implies_joint_dist",
-          "line": 331
-        },
-        {
-          "kind": "def",
-          "name": "FinKernel",
-          "qualified_name_hint": "ObservationalFidelity.FinKernel",
-          "line": 375
-        },
-        {
-          "kind": "def",
-          "name": "pushKernel",
-          "qualified_name_hint": "ObservationalFidelity.pushKernel",
-          "line": 379
-        },
-        {
-          "kind": "def",
-          "name": "compKernel",
-          "qualified_name_hint": "ObservationalFidelity.compKernel",
-          "line": 392
-        },
-        {
-          "kind": "def",
-          "name": "prodDist",
-          "qualified_name_hint": "ObservationalFidelity.prodDist",
-          "line": 397
-        },
-        {
-          "kind": "def",
-          "name": "tensorKernel",
-          "qualified_name_hint": "ObservationalFidelity.tensorKernel",
-          "line": 409
-        },
-        {
-          "kind": "theorem",
-          "name": "pushKernel_tv_step",
-          "qualified_name_hint": "ObservationalFidelity.pushKernel_tv_step",
-          "line": 414
-        },
-        {
-          "kind": "def",
-          "name": "iterKernel",
-          "qualified_name_hint": "ObservationalFidelity.iterKernel",
-          "line": 464
-        },
-        {
-          "kind": "theorem",
-          "name": "sequential_kernel_tv_bound",
-          "qualified_name_hint": "ObservationalFidelity.sequential_kernel_tv_bound",
-          "line": 471
-        },
-        {
-          "kind": "theorem",
-          "name": "tvDist_prodDist_le",
-          "qualified_name_hint": "ObservationalFidelity.tvDist_prodDist_le",
-          "line": 484
-        },
-        {
-          "kind": "theorem",
-          "name": "independent_tensor_tv_bound",
-          "qualified_name_hint": "ObservationalFidelity.independent_tensor_tv_bound",
-          "line": 516
-        },
-        {
-          "kind": "theorem",
-          "name": "three_regime_error_contrast",
-          "qualified_name_hint": "ObservationalFidelity.three_regime_error_contrast",
-          "line": 536
-        },
-        {
-          "kind": "def",
-          "name": "rowDefect",
-          "qualified_name_hint": "ObservationalFidelity.rowDefect",
-          "line": 580
-        },
-        {
-          "kind": "theorem",
-          "name": "optimal_floor_le_rowDefect",
-          "qualified_name_hint": "ObservationalFidelity.optimal_floor_le_rowDefect",
-          "line": 584
-        },
-        {
-          "kind": "theorem",
-          "name": "sum_pushforward_mul",
-          "qualified_name_hint": "ObservationalFidelity.sum_pushforward_mul",
-          "line": 594
-        },
-        {
-          "kind": "theorem",
-          "name": "tvDist_pushKernel_dobrushin",
-          "qualified_name_hint": "ObservationalFidelity.tvDist_pushKernel_dobrushin",
-          "line": 602
-        },
-        {
-          "kind": "theorem",
-          "name": "tvDist_pushKernel_dobrushin_step",
-          "qualified_name_hint": "ObservationalFidelity.tvDist_pushKernel_dobrushin_step",
-          "line": 658
-        },
-        {
-          "kind": "theorem",
-          "name": "iterKernel_succ_comm",
-          "qualified_name_hint": "ObservationalFidelity.iterKernel_succ_comm",
-          "line": 687
-        },
-        {
-          "kind": "theorem",
-          "name": "iterKernel_trace",
-          "qualified_name_hint": "ObservationalFidelity.iterKernel_trace",
-          "line": 691
-        },
-        {
-          "kind": "theorem",
-          "name": "trace_ofMap_eq_iterKernel",
-          "qualified_name_hint": "ObservationalFidelity.trace_ofMap_eq_iterKernel",
-          "line": 696
-        },
-        {
-          "kind": "def",
-          "name": "kernelMetricLaxSim",
-          "qualified_name_hint": "ObservationalFidelity.kernelMetricLaxSim",
-          "line": 706
-        },
-        {
-          "kind": "theorem",
-          "name": "tvDist_pushKernel_iter_bound",
-          "qualified_name_hint": "ObservationalFidelity.tvDist_pushKernel_iter_bound",
-          "line": 732
-        },
-        {
-          "kind": "theorem",
-          "name": "kernel_contraction_tube_via_metricLaxSim",
-          "qualified_name_hint": "ObservationalFidelity.kernel_contraction_tube_via_metricLaxSim",
-          "line": 748
-        },
-        {
-          "kind": "theorem",
-          "name": "viability_risk_transfer_bound",
-          "qualified_name_hint": "ObservationalFidelity.viability_risk_transfer_bound",
-          "line": 761
-        },
-        {
-          "kind": "theorem",
-          "name": "fiber_split_readout_floor",
-          "qualified_name_hint": "ObservationalFidelity.fiber_split_readout_floor",
-          "line": 787
-        },
-        {
-          "kind": "def",
-          "name": "sharpBoolKernel",
-          "qualified_name_hint": "ObservationalFidelity.sharpBoolKernel",
-          "line": 797
-        },
-        {
-          "kind": "theorem",
-          "name": "sharp_oplax_dobrushin_attainment",
-          "qualified_name_hint": "ObservationalFidelity.sharp_oplax_dobrushin_attainment",
-          "line": 803
-        },
-        {
-          "kind": "theorem",
-          "name": "feedback_destroys_openloop_contraction",
-          "qualified_name_hint": "ObservationalFidelity.feedback_destroys_openloop_contraction",
-          "line": 845
-        },
-        {
-          "kind": "theorem",
-          "name": "three_regime_kernel_contrast",
-          "qualified_name_hint": "ObservationalFidelity.three_regime_kernel_contrast",
-          "line": 858
-        },
-        {
-          "kind": "theorem",
-          "name": "rowDefect_eq_zero_iff_pushforward",
-          "qualified_name_hint": "ObservationalFidelity.rowDefect_eq_zero_iff_pushforward",
-          "line": 874
-        },
-        {
-          "kind": "theorem",
-          "name": "modeRowDefect_eq_zero_iff_pushforward",
-          "qualified_name_hint": "ObservationalFidelity.modeRowDefect_eq_zero_iff_pushforward",
-          "line": 880
-        },
-        {
-          "kind": "theorem",
-          "name": "fiberLumpable_iff_exists_zero_rowDefect",
-          "qualified_name_hint": "ObservationalFidelity.fiberLumpable_iff_exists_zero_rowDefect",
-          "line": 887
-        },
-        {
-          "kind": "theorem",
-          "name": "fixed_macro_nonzero_rowDefect_witness",
-          "qualified_name_hint": "ObservationalFidelity.fixed_macro_nonzero_rowDefect_witness",
-          "line": 911
-        },
-        {
-          "kind": "theorem",
-          "name": "tvDist_le_one",
-          "qualified_name_hint": "ObservationalFidelity.tvDist_le_one",
-          "line": 937
-        },
-        {
-          "kind": "theorem",
-          "name": "tvDist_diracDist_eq",
-          "qualified_name_hint": "ObservationalFidelity.tvDist_diracDist_eq",
-          "line": 946
-        },
-        {
-          "kind": "theorem",
-          "name": "tvDist_le_one_sub_min",
-          "qualified_name_hint": "ObservationalFidelity.tvDist_le_one_sub_min",
-          "line": 964
-        },
-        {
-          "kind": "theorem",
-          "name": "cemetery_dobrushin_eq_max_survival",
-          "qualified_name_hint": "ObservationalFidelity.cemetery_dobrushin_eq_max_survival",
-          "line": 981
-        },
-        {
-          "kind": "theorem",
-          "name": "cemetery_contraction_iff_death",
-          "qualified_name_hint": "ObservationalFidelity.cemetery_contraction_iff_death",
-          "line": 995
-        },
-        {
-          "kind": "theorem",
-          "name": "tvDist_pushKernel_dobrushin_supp",
-          "qualified_name_hint": "ObservationalFidelity.tvDist_pushKernel_dobrushin_supp",
-          "line": 1008
-        },
-        {
-          "kind": "def",
-          "name": "powKernel",
-          "qualified_name_hint": "ObservationalFidelity.powKernel",
-          "line": 1072
-        },
-        {
-          "kind": "theorem",
-          "name": "pushKernel_diracDist",
-          "qualified_name_hint": "ObservationalFidelity.pushKernel_diracDist",
-          "line": 1075
-        },
-        {
-          "kind": "theorem",
-          "name": "pushKernel_diracDist_eq",
-          "qualified_name_hint": "ObservationalFidelity.pushKernel_diracDist_eq",
-          "line": 1079
-        },
-        {
-          "kind": "theorem",
-          "name": "pushKernel_pushKernel",
-          "qualified_name_hint": "ObservationalFidelity.pushKernel_pushKernel",
-          "line": 1083
-        },
-        {
-          "kind": "theorem",
-          "name": "iterKernel_eq_pushKernel_powKernel",
-          "qualified_name_hint": "ObservationalFidelity.iterKernel_eq_pushKernel_powKernel",
-          "line": 1092
-        },
-        {
-          "kind": "theorem",
-          "name": "powKernel_absorbing",
-          "qualified_name_hint": "ObservationalFidelity.powKernel_absorbing",
-          "line": 1101
-        },
-        {
-          "kind": "theorem",
-          "name": "cemetery_block_contraction_iff_death",
-          "qualified_name_hint": "ObservationalFidelity.cemetery_block_contraction_iff_death",
-          "line": 1111
-        },
-        {
-          "kind": "def",
-          "name": "DefectPos",
-          "qualified_name_hint": "ObservationalFidelity.DefectPos",
-          "line": 1120
-        },
-        {
-          "kind": "def",
-          "name": "DefectNeg",
-          "qualified_name_hint": "ObservationalFidelity.DefectNeg",
-          "line": 1125
-        },
-        {
-          "kind": "theorem",
-          "name": "pushforward_pushKernel_w",
-          "qualified_name_hint": "ObservationalFidelity.pushforward_pushKernel_w",
-          "line": 1129
-        },
-        {
-          "kind": "theorem",
-          "name": "pushKernel_pushforward_w",
-          "qualified_name_hint": "ObservationalFidelity.pushKernel_pushforward_w",
-          "line": 1138
-        },
-        {
-          "kind": "theorem",
-          "name": "defect_support_of_aggregate",
-          "qualified_name_hint": "ObservationalFidelity.defect_support_of_aggregate",
-          "line": 1144
-        },
-        {
-          "kind": "theorem",
-          "name": "tvDist_one_step_defect",
-          "qualified_name_hint": "ObservationalFidelity.tvDist_one_step_defect",
-          "line": 1159
-        },
-        {
-          "kind": "def",
-          "name": "seqFrom",
-          "qualified_name_hint": "ObservationalFidelity.seqFrom",
-          "line": 1168
-        },
-        {
-          "kind": "def",
-          "name": "seqIter",
-          "qualified_name_hint": "ObservationalFidelity.seqIter",
-          "line": 1174
-        },
-        {
-          "kind": "def",
-          "name": "seqFromKernel",
-          "qualified_name_hint": "ObservationalFidelity.seqFromKernel",
-          "line": 1179
-        },
-        {
-          "kind": "theorem",
-          "name": "seqFrom_succ_shift",
-          "qualified_name_hint": "ObservationalFidelity.seqFrom_succ_shift",
-          "line": 1183
-        },
-        {
-          "kind": "theorem",
-          "name": "seqFrom_eq_pushKernel_seqFromKernel",
-          "qualified_name_hint": "ObservationalFidelity.seqFrom_eq_pushKernel_seqFromKernel",
-          "line": 1191
-        },
-        {
-          "kind": "theorem",
-          "name": "seqFrom_const_eq_iterKernel",
-          "qualified_name_hint": "ObservationalFidelity.seqFrom_const_eq_iterKernel",
-          "line": 1200
-        },
-        {
-          "kind": "theorem",
-          "name": "seqFrom_absorbing",
-          "qualified_name_hint": "ObservationalFidelity.seqFrom_absorbing",
-          "line": 1208
-        },
-        {
-          "kind": "theorem",
-          "name": "switched_defect_support_tube_matched",
-          "qualified_name_hint": "ObservationalFidelity.switched_defect_support_tube_matched",
-          "line": 1219
-        },
-        {
-          "kind": "theorem",
-          "name": "switched_defect_support_tube",
-          "qualified_name_hint": "ObservationalFidelity.switched_defect_support_tube",
-          "line": 1260
-        },
-        {
-          "kind": "theorem",
-          "name": "switched_aggregated_defect_bound",
-          "qualified_name_hint": "ObservationalFidelity.switched_aggregated_defect_bound",
-          "line": 1280
-        },
-        {
-          "kind": "def",
-          "name": "aggDefect",
-          "qualified_name_hint": "ObservationalFidelity.aggDefect",
-          "line": 1298
-        },
-        {
-          "kind": "def",
-          "name": "occDefect",
-          "qualified_name_hint": "ObservationalFidelity.occDefect",
-          "line": 1303
-        },
-        {
-          "kind": "theorem",
-          "name": "aggDefect_succ",
-          "qualified_name_hint": "ObservationalFidelity.aggDefect_succ",
-          "line": 1307
-        },
-        {
-          "kind": "theorem",
-          "name": "aggDefect_le_occDefect",
-          "qualified_name_hint": "ObservationalFidelity.aggDefect_le_occDefect",
-          "line": 1312
-        },
-        {
-          "kind": "theorem",
-          "name": "aggregated_defect_support_tube",
-          "qualified_name_hint": "ObservationalFidelity.aggregated_defect_support_tube",
-          "line": 1319
-        },
-        {
-          "kind": "theorem",
-          "name": "aggregated_defect_support_tube_general",
-          "qualified_name_hint": "ObservationalFidelity.aggregated_defect_support_tube_general",
-          "line": 1334
-        },
-        {
-          "kind": "theorem",
-          "name": "occupation_defect_support_tube",
-          "qualified_name_hint": "ObservationalFidelity.occupation_defect_support_tube",
-          "line": 1345
-        },
-        {
-          "kind": "theorem",
-          "name": "uniform_defect_support_tube",
-          "qualified_name_hint": "ObservationalFidelity.uniform_defect_support_tube",
-          "line": 1355
-        },
-        {
-          "kind": "theorem",
-          "name": "signed_cancellation_beats_occupation_witness",
-          "qualified_name_hint": "ObservationalFidelity.signed_cancellation_beats_occupation_witness",
-          "line": 1377
-        },
-        {
-          "kind": "theorem",
-          "name": "cemetery_direction_tube_attained",
-          "qualified_name_hint": "ObservationalFidelity.cemetery_direction_tube_attained",
-          "line": 1411
-        }
-      ],
-      "declaration_counts": {
-        "abbrev": 5,
-        "def": 23,
-        "theorem": 70
       },
       "textual_markers": {
         "sorry": [],
