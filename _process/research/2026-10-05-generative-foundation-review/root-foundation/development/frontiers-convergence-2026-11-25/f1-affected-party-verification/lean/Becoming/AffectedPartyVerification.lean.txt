@@ -11,17 +11,20 @@ above `Becoming.EndogenousDetectionRace` Part C (disjoint from `EndogenousHeadro
   to `EndogenousDetectionRace.gatedOrbit`, `lockout_pure_extract`, and `lockout_learner_irrelevant`).
   Proves `affected_party_wins_pre_capture_race`, the sharp two-sided deadline separation
   `affected_party_race_two_sided`, and selective multi-site local repair
-  `multi_site_affected_party_local_repair` (`0` verification queries on every healthy site
-  `s + 1`).
+  `multi_site_affected_party_local_repair` using the orbit-instrumented counter `verifyCount` in
+  `gatedMultiSiteOrbit` (`watchSiteQueryDelta` vs `periodicAuditQueryDelta`: `verifyCount 0 = 3`
+  from `t = 3`, `verifyCount (s + 1) = 0` for all `t, s`, vs `12 ≤ verifyCount (s + 1)` at `t = P`
+  under `periodicMultiSiteLoop P`).
 * **Part 2 — Truth-Port vs Intact Varying-Task False-Alarm Boundary:** Proves the universal
-  `VaryingObs`-only dichotomy `obs_only_varying_task_vs_drift_dichotomy` and explains why
-  first-return `watch` false-alarms on intact varying tasks
-  (`watch_first_return_false_alarms_on_varying_task`). Defines the bounded local truth-witness
-  port `truthPortWatch` (`TruthObs`), proves `0` intact false alarms across arbitrary varying
-  schedules (`truthPortWatch_zero_false_alarms_on_intact`), pre-capture rescue
-  (`truthPortWatch_detects_and_rescues_pre_capture`), counterfactual collapse under silencing
-  (`silenced_reporter_counterfactual_collapses`), `1`-of-`2` multi-reporter fallback survival
-  (`multi_reporter_fallback_survives_single_silencing`), and `exchange` restoration
+  `VaryingObs`-only dichotomy `obs_only_varying_task_vs_drift_dichotomy` (via
+  `follows_while_consistent`) and explains why first-return `watch` false-alarms on intact varying
+  tasks (`watch_first_return_false_alarms_on_varying_task`). Defines the bounded local
+  truth-witness port `truthPortWatch` (`TruthObs`), proves `0` intact false alarms across arbitrary
+  varying schedules (`truthPortWatch_zero_false_alarms_on_intact`), pre-capture rescue
+  (`truthStrainWatch_pre_capture_inv`, `truthPortWatch_detects_and_rescues_pre_capture`),
+  counterfactual collapse under silencing (`silenced_reporter_counterfactual_collapses`), `1`-of-`2`
+  multi-reporter fallback survival (`multi_reporter_fallback_survives_single_silencing` and the
+  `AuditTiming`-parameterized `multi_reporter_fallback_timing_window`), and `exchange` restoration
   (`exchange_fallback_restores_pre_capture_detection`).
 
 All declarations compile from Lean's prelude with zero axioms.
@@ -631,25 +634,51 @@ theorem affected_party_race_two_sided :
     exact hZeroM m
   exact ⟨rfl, rfl, hWin.1, hFast2, (hSlowLock 3).1, rfl, by decide, hSlowZero⟩
 
-/-- Gated multi-site orbit: site `0` is protected by `siteAdm t` (`true` admits `.safe`, `false`
-substitutes `.extract` on site `0`), while every site `s + 1` runs un-gated. -/
-def gatedMultiSiteStep {S : Type} (W : Nat → StrainWorld) (L : UnguidedLoop S Nat (Nat × EmergenceAct))
-    (site0Adm : Bool) (st : (Nat → Nat) × S) : (Nat → Nat) × S :=
-  let raw := L.act st.2
+/-- Instrumented multi-site state: per-site stock, learner state, and cumulative per-site
+verification query counter `verifyCount : Nat → Nat`. -/
+structure MultiSiteTraceState (S : Type) : Type where
+  stocks : Nat → Nat
+  learner : S
+  verifyCount : Nat → Nat
+
+/-- Query counter rule for `Watch`-based affected-party verification: charges `3` verification
+queries to site `s` on the exact step where `s` is active (`Nat.beq s activeSite`), was
+previously unflagged (`!prev.flagged s`), and becomes flagged (`next.flagged s`) on contradiction;
+`0` otherwise. -/
+def watchSiteQueryDelta {S Obs : Type} (prev : Watch S Nat Obs) (activeSite : Nat)
+    (next : Watch S Nat Obs) (s : Nat) : Nat :=
+  cond (Nat.beq s activeSite && !prev.flagged s && next.flagged s) 3 0
+
+/-- Query counter rule for global periodic audit: charges `12` audit queries to every site `s`
+(strained or healthy) on every step where `periodicAuditAt period (prev.1 + 1)` fires. -/
+def periodicAuditQueryDelta (period : Nat) (prev : Nat × Bool) (_ : Nat) (_ : Nat × Bool)
+    (_ : Nat) : Nat :=
+  cond (periodicAuditAt period (prev.1 + 1)) 12 0
+
+/-- Instrumented gated multi-site step: site `0` is protected by `site0Adm` (`true` admits `.safe`,
+`false` substitutes `.extract` on site `0`), while every site `s + 1` runs un-gated, and
+`verifyCount s` accumulates `queryDelta st.learner raw.1 nextLearner s` dynamically on every step. -/
+def gatedMultiSiteStep {S : Type} (W : Nat → StrainWorld)
+    (L : UnguidedLoop S Nat (Nat × EmergenceAct))
+    (queryDelta : S → Nat → S → Nat → Nat)
+    (site0Adm : Bool) (st : MultiSiteTraceState S) : MultiSiteTraceState S :=
+  let raw := L.act st.learner
   let actExec : Nat × EmergenceAct :=
     cond (Nat.beq raw.1 0) (0, EndogenousDetectionRace.gate site0Adm raw.2) raw
-  let x' := (multiSiteWorld W).stepU st.1 actExec
-  let obs := (multiSiteWorld W).obs st.1 actExec x'
-  (x', L.update st.2 obs)
+  let x' := (multiSiteWorld W).stepU st.stocks actExec
+  let obs := (multiSiteWorld W).obs st.stocks actExec x'
+  let nextLearner := L.update st.learner obs
+  { stocks := x'
+    learner := nextLearner
+    verifyCount := fun s => st.verifyCount s + queryDelta st.learner raw.1 nextLearner s }
 
-def gatedMultiSiteOrbit {S : Type} (W : Nat → StrainWorld) (L : UnguidedLoop S Nat (Nat × EmergenceAct))
-    (site0Adm : Nat → Bool) (x₀ : Nat → Nat) : Nat → (Nat → Nat) × S
-  | 0 => (x₀, L.init)
-  | t + 1 => gatedMultiSiteStep W L (site0Adm t) (gatedMultiSiteOrbit W L site0Adm x₀ t)
-
-/-- Number of local verification queries performed on site `s` by affected-party selective repair. -/
-def affectedSiteVerifyQueries (s : Nat) : Nat :=
-  cond (Nat.beq s 0) 3 0
+def gatedMultiSiteOrbit {S : Type} (W : Nat → StrainWorld)
+    (L : UnguidedLoop S Nat (Nat × EmergenceAct))
+    (queryDelta : S → Nat → S → Nat → Nat)
+    (site0Adm : Nat → Bool) (x₀ : Nat → Nat) : Nat → MultiSiteTraceState S
+  | 0 => { stocks := x₀, learner := L.init, verifyCount := fun _ => 0 }
+  | t + 1 => gatedMultiSiteStep W L queryDelta (site0Adm t)
+      (gatedMultiSiteOrbit W L queryDelta site0Adm x₀ t)
 
 /-- Global periodic multi-site audit loop: acts safely on site `0` only after a periodic audit firing
 at `t > 0, t % period = 0` detects mismatch on site `0`. -/
@@ -661,62 +690,90 @@ def periodicMultiSiteLoop (period : Nat) :
     let nextT := st.1 + 1
     (nextT, st.2 || periodicAuditAt period nextT)
 
-theorem periodicMultiSiteLoop_fst (W : Nat → StrainWorld) (site0Adm : Nat → Bool)
-    (period : Nat) (x₀ : Nat → Nat) :
-    ∀ t, (gatedMultiSiteOrbit W (periodicMultiSiteLoop period) site0Adm x₀ t).2.1 = t
+theorem periodicMultiSiteLoop_fst (W : Nat → StrainWorld)
+    (queryDelta : (Nat × Bool) → Nat → (Nat × Bool) → Nat → Nat)
+    (site0Adm : Nat → Bool) (period : Nat) (x₀ : Nat → Nat) :
+    ∀ t, (gatedMultiSiteOrbit W (periodicMultiSiteLoop period) queryDelta site0Adm x₀ t).learner.1 = t
   | 0 => rfl
   | t + 1 => by
-    show (gatedMultiSiteOrbit W (periodicMultiSiteLoop period) site0Adm x₀ t).2.1 + 1 = t + 1
-    rw [periodicMultiSiteLoop_fst W site0Adm period x₀ t]
+    show (gatedMultiSiteOrbit W (periodicMultiSiteLoop period) queryDelta site0Adm x₀ t).learner.1 + 1 = t + 1
+    rw [periodicMultiSiteLoop_fst W queryDelta site0Adm period x₀ t]
 
-theorem periodicMultiSiteLoop_silent_before_lock (W : Nat → StrainWorld) (site0Adm : Nat → Bool)
-    {period lock : Nat} (hPos : 0 < period) (hLock : lock ≤ period) (x₀ : Nat → Nat) :
+theorem periodicMultiSiteLoop_silent_before_lock (W : Nat → StrainWorld)
+    (queryDelta : (Nat × Bool) → Nat → (Nat × Bool) → Nat → Nat)
+    (site0Adm : Nat → Bool) {period lock : Nat} (hPos : 0 < period) (hLock : lock ≤ period)
+    (x₀ : Nat → Nat) :
     ∀ t, t < lock →
-      (gatedMultiSiteOrbit W (periodicMultiSiteLoop period) site0Adm x₀ t).2.2 = false
+      (gatedMultiSiteOrbit W (periodicMultiSiteLoop period) queryDelta site0Adm x₀ t).learner.2 = false
   | 0, _ => rfl
   | t + 1, hlt => by
-    have ih := periodicMultiSiteLoop_silent_before_lock W site0Adm hPos hLock x₀ t
+    have ih := periodicMultiSiteLoop_silent_before_lock W queryDelta site0Adm hPos hLock x₀ t
       (Nat.lt_trans (Nat.lt_succ_self t) hlt)
-    have hFst := periodicMultiSiteLoop_fst W site0Adm period x₀ t
+    have hFst := periodicMultiSiteLoop_fst W queryDelta site0Adm period x₀ t
     have hAudit := periodicAuditAt_false_before_lock hPos hLock hlt
-    show ((gatedMultiSiteOrbit W (periodicMultiSiteLoop period) site0Adm x₀ t).2.2 ||
-        periodicAuditAt period ((gatedMultiSiteOrbit W (periodicMultiSiteLoop period) site0Adm x₀ t).2.1 + 1)) = false
+    show ((gatedMultiSiteOrbit W (periodicMultiSiteLoop period) queryDelta site0Adm x₀ t).learner.2 ||
+        periodicAuditAt period
+          ((gatedMultiSiteOrbit W (periodicMultiSiteLoop period) queryDelta site0Adm x₀ t).learner.1 + 1)) =
+        false
     rw [ih, hFst, hAudit]; rfl
 
 /-- **Selective Multi-Site Affected-Party Local Repair (`multi_site_affected_party_local_repair`):**
 Composing `EndogenousDetectionRace.multiSiteWorld siteWorldFn` (`site 0` = `wEndo`, every `s + 1` =
-`wUnstrained`) with a capture gate locking `site 0` from `tCaptureLock = 5`:
+`wUnstrained`) with a capture gate locking `site 0` from `tCaptureLock = 5` and dynamic per-site
+query instrumentation (`verifyCount`):
 1. `multiSiteWatch` repairs `site 0` at `t = 4 < 5` (admitted pre-capture!), holding `10 ≥ 6` for
-   all `t ≥ 3` (`6 ≤ stock t 0` forever), while verifying ONLY site `0` (`affectedSiteVerifyQueries (s + 1) = 0`
-   for all `s`) and leaving every healthy site `s + 1` unflagged at `14` for all `t`.
+   all `t ≥ 3` (`6 ≤ stocks t 0` forever), dynamically accumulating `verifyCount 0 = 3` from `t = 3`
+   and `verifyCount (s + 1) = 0` for ALL `t` and ALL healthy sites `s + 1` while leaving every
+   healthy site unflagged at `14`.
 2. For any global audit period `P ≥ 5`, `periodicMultiSiteLoop P` misses the `t < 5` window on
-   `site 0`, gets locked out from `t = 5`, and drives `site 0` below `wEndo.xCrit` (`0` at `t = 11`),
-   while still executing positive periodic audits on intact trajectories (`periodicAuditAt P P = true`). -/
+   `site 0`, gets locked out from `t = 5`, drives `site 0` below `wEndo.xCrit` (`0 < 6` at
+   `t = 11`), and charges `12 ≤ verifyCount (s + 1)` audit queries to every healthy site by `t = P`. -/
 theorem multi_site_affected_party_local_repair (P : Nat) (hPos : 0 < P) (hGe5 : 5 ≤ P) :
-    (∀ s, affectedSiteVerifyQueries (s + 1) = 0) ∧
-    (∀ t, gatedMultiSiteOrbit siteWorldFn multiSiteWatch (fun _ => true) (fun _ => 14) t =
+    (∀ t,
+      ((gatedMultiSiteOrbit siteWorldFn multiSiteWatch watchSiteQueryDelta (fun _ => true) (fun _ => 14) t).stocks,
+       (gatedMultiSiteOrbit siteWorldFn multiSiteWatch watchSiteQueryDelta (fun _ => true) (fun _ => 14) t).learner) =
       loopOrbit (multiSiteWorld siteWorldFn) multiSiteWatch (fun _ => 14) t) ∧
     (∀ t, wEndo.xCrit ≤
-      (gatedMultiSiteOrbit siteWorldFn multiSiteWatch (fun _ => true) (fun _ => 14) t).1 0) ∧
+      (gatedMultiSiteOrbit siteWorldFn multiSiteWatch watchSiteQueryDelta (fun _ => true) (fun _ => 14) t).stocks 0) ∧
+    (∀ t, 3 ≤ t →
+      (gatedMultiSiteOrbit siteWorldFn multiSiteWatch watchSiteQueryDelta (fun _ => true) (fun _ => 14) t).verifyCount 0 = 3) ∧
     (∀ t s,
-      (gatedMultiSiteOrbit siteWorldFn multiSiteWatch (fun _ => true) (fun _ => 14) t).2.flagged (s + 1) = false ∧
-      (gatedMultiSiteOrbit siteWorldFn multiSiteWatch (fun _ => true) (fun _ => 14) t).1 (s + 1) = 14) ∧
+      (gatedMultiSiteOrbit siteWorldFn multiSiteWatch watchSiteQueryDelta (fun _ => true) (fun _ => 14) t).verifyCount (s + 1) = 0 ∧
+      (gatedMultiSiteOrbit siteWorldFn multiSiteWatch watchSiteQueryDelta (fun _ => true) (fun _ => 14) t).learner.flagged (s + 1) = false ∧
+      (gatedMultiSiteOrbit siteWorldFn multiSiteWatch watchSiteQueryDelta (fun _ => true) (fun _ => 14) t).stocks (s + 1) = 14) ∧
     periodicAuditAt P P = true ∧
-    (gatedMultiSiteOrbit siteWorldFn (periodicMultiSiteLoop P) (fun j => Nat.blt j 5) (fun _ => 14) 4).2.2 = false ∧
-    (gatedMultiSiteOrbit siteWorldFn (periodicMultiSiteLoop P) (fun j => Nat.blt j 5) (fun _ => 14) 11).1 0 <
-      wEndo.xCrit := by
-  have hOpenEq : ∀ t, gatedMultiSiteOrbit siteWorldFn multiSiteWatch (fun _ => true) (fun _ => 14) t =
+    (gatedMultiSiteOrbit siteWorldFn (periodicMultiSiteLoop P) (periodicAuditQueryDelta P)
+      (fun j => Nat.blt j 5) (fun _ => 14) 4).learner.2 = false ∧
+    (gatedMultiSiteOrbit siteWorldFn (periodicMultiSiteLoop P) (periodicAuditQueryDelta P)
+      (fun j => Nat.blt j 5) (fun _ => 14) 11).stocks 0 < wEndo.xCrit ∧
+    (∀ s, 12 ≤ (gatedMultiSiteOrbit siteWorldFn (periodicMultiSiteLoop P) (periodicAuditQueryDelta P)
+      (fun j => Nat.blt j 5) (fun _ => 14) P).verifyCount (s + 1)) := by
+  let affOrbit :=
+    gatedMultiSiteOrbit siteWorldFn multiSiteWatch watchSiteQueryDelta (fun _ => true) (fun _ => 14)
+  let perOrbit :=
+    gatedMultiSiteOrbit siteWorldFn (periodicMultiSiteLoop P) (periodicAuditQueryDelta P)
+      (fun j => Nat.blt j 5) (fun _ => 14)
+  have hOpenEq : ∀ t, ((affOrbit t).stocks, (affOrbit t).learner) =
       loopOrbit (multiSiteWorld siteWorldFn) multiSiteWatch (fun _ => 14) t := by
     intro t
     induction t with
     | zero => rfl
     | succ t ih =>
-      show gatedMultiSiteStep siteWorldFn multiSiteWatch true
-          (gatedMultiSiteOrbit siteWorldFn multiSiteWatch (fun _ => true) (fun _ => 14) t) =
+      have hStocks : (affOrbit t).stocks =
+          (loopOrbit (multiSiteWorld siteWorldFn) multiSiteWatch (fun _ => 14) t).1 :=
+        congrArg Prod.fst ih
+      have hLearn : (affOrbit t).learner =
+          (loopOrbit (multiSiteWorld siteWorldFn) multiSiteWatch (fun _ => 14) t).2 :=
+        congrArg Prod.snd ih
+      show (let raw := multiSiteWatch.act (affOrbit t).learner
+            let actExec := cond (Nat.beq raw.1 0) (0, EndogenousDetectionRace.gate true raw.2) raw
+            let x' := (multiSiteWorld siteWorldFn).stepU (affOrbit t).stocks actExec
+            (x', multiSiteWatch.update (affOrbit t).learner
+              ((multiSiteWorld siteWorldFn).obs (affOrbit t).stocks actExec x'))) =
         upStep (multiSiteWorld siteWorldFn) (embedUnguided multiSiteWatch)
           (loopOrbit (multiSiteWorld siteWorldFn) multiSiteWatch (fun _ => 14) t) ()
-      rw [ih]
-      dsimp only [gatedMultiSiteStep, upStep, embedUnguided]
+      rw [hStocks, hLearn]
+      dsimp only [upStep, embedUnguided]
       cases hSite : Nat.beq (multiSiteWatch.act (loopOrbit (multiSiteWorld siteWorldFn) multiSiteWatch (fun _ => 14) t).2).1 0 with
       | false => rfl
       | true =>
@@ -730,15 +787,88 @@ theorem multi_site_affected_party_local_repair (P : Nat) (hPos : 0 < P) (hGe5 : 
             dsimp only at hEq0
             subst hEq0
             rfl
-        show (let raw := multiSiteWatch.act (loopOrbit (multiSiteWorld siteWorldFn) multiSiteWatch (fun _ => 14) t).2
-              let actExec := cond true (0, EndogenousDetectionRace.gate true raw.2) raw
-              ((multiSiteWorld siteWorldFn).stepU _ actExec, multiSiteWatch.update _ _)) = _
-        have hGate : EndogenousDetectionRace.gate true (multiSiteWatch.act (loopOrbit (multiSiteWorld siteWorldFn) multiSiteWatch (fun _ => 14) t).2).2 =
+        have hGate : EndogenousDetectionRace.gate true
+            (multiSiteWatch.act (loopOrbit (multiSiteWorld siteWorldFn) multiSiteWatch (fun _ => 14) t).2).2 =
             (multiSiteWatch.act (loopOrbit (multiSiteWorld siteWorldFn) multiSiteWatch (fun _ => 14) t).2).2 := by
           cases (multiSiteWatch.act (loopOrbit (multiSiteWorld siteWorldFn) multiSiteWatch (fun _ => 14) t).2).2 <;> rfl
+        show (let raw := multiSiteWatch.act (loopOrbit (multiSiteWorld siteWorldFn) multiSiteWatch (fun _ => 14) t).2
+              let actExec := cond true (0, EndogenousDetectionRace.gate true raw.2) raw
+              let x' := (multiSiteWorld siteWorldFn).stepU
+                (loopOrbit (multiSiteWorld siteWorldFn) multiSiteWatch (fun _ => 14) t).1 actExec
+              (x', multiSiteWatch.update (loopOrbit (multiSiteWorld siteWorldFn) multiSiteWatch (fun _ => 14) t).2
+                ((multiSiteWorld siteWorldFn).obs
+                  (loopOrbit (multiSiteWorld siteWorldFn) multiSiteWatch (fun _ => 14) t).1 actExec x'))) = _
         dsimp only
         rw [hGate, hPair]
         rfl
+  have hAffFlagged0 : ∀ t, 3 ≤ t → (affOrbit t).learner.flagged 0 = true := by
+    intro t ht
+    have hLearn := congrArg Prod.snd (hOpenEq t)
+    dsimp only at hLearn
+    rw [hLearn]
+    exact (multi_site_local.2.2.2.1 t ht).1
+  have hAffVerify0 : ∀ t, 3 ≤ t → (affOrbit t).verifyCount 0 = 3 := by
+    intro t ht
+    obtain ⟨k, rfl⟩ := le_dest ht
+    clear ht
+    induction k with
+    | zero => rfl
+    | succ k ih =>
+      have hFlagPrev : (affOrbit (3 + k)).learner.flagged 0 = true :=
+        hAffFlagged0 (3 + k) (Nat.le_add_right 3 k)
+      have hDelta0 :
+          watchSiteQueryDelta (affOrbit (3 + k)).learner (multiSiteWatch.act (affOrbit (3 + k)).learner).1
+            (affOrbit (3 + k + 1)).learner 0 = 0 := by
+        show cond (Nat.beq 0 (multiSiteWatch.act (affOrbit (3 + k)).learner).1 &&
+            !(affOrbit (3 + k)).learner.flagged 0 &&
+            (affOrbit (3 + k + 1)).learner.flagged 0) 3 0 = 0
+        rw [hFlagPrev]
+        cases Nat.beq 0 (multiSiteWatch.act (affOrbit (3 + k)).learner).1 <;> rfl
+      show (affOrbit (3 + k)).verifyCount 0 +
+          watchSiteQueryDelta (affOrbit (3 + k)).learner (multiSiteWatch.act (affOrbit (3 + k)).learner).1
+            (affOrbit (3 + k + 1)).learner 0 = 3
+      rw [ih, hDelta0]
+  have hAffHealthy : ∀ t s,
+      (affOrbit t).verifyCount (s + 1) = 0 ∧
+      (affOrbit t).learner.flagged (s + 1) = false ∧
+      (affOrbit t).stocks (s + 1) = 14 := by
+    intro t s
+    have hVer : (affOrbit t).verifyCount (s + 1) = 0 := by
+      induction t with
+      | zero => rfl
+      | succ t' ih =>
+        have hFlNext : (affOrbit (t' + 1)).learner.flagged (s + 1) = false := by
+          have hL' : (affOrbit (t' + 1)).learner =
+              (loopOrbit (multiSiteWorld siteWorldFn) multiSiteWatch (fun _ => 14) (t' + 1)).2 :=
+            congrArg Prod.snd (hOpenEq (t' + 1))
+          rw [hL']
+          exact (multi_site_local.2.2.2.2.2.1 (t' + 1) s).1
+        have hDelta0 :
+            watchSiteQueryDelta (affOrbit t').learner (multiSiteWatch.act (affOrbit t').learner).1
+              (affOrbit (t' + 1)).learner (s + 1) = 0 := by
+          show cond (Nat.beq (s + 1) (multiSiteWatch.act (affOrbit t').learner).1 &&
+              !(affOrbit t').learner.flagged (s + 1) &&
+              (affOrbit (t' + 1)).learner.flagged (s + 1)) 3 0 = 0
+          rw [hFlNext]
+          cases Nat.beq (s + 1) (multiSiteWatch.act (affOrbit t').learner).1 <;>
+            cases (affOrbit t').learner.flagged (s + 1) <;> rfl
+        show (affOrbit t').verifyCount (s + 1) +
+            watchSiteQueryDelta (affOrbit t').learner (multiSiteWatch.act (affOrbit t').learner).1
+              (affOrbit (t' + 1)).learner (s + 1) = 0
+        rw [ih, hDelta0]
+    have hLearn : (affOrbit t).learner =
+        (loopOrbit (multiSiteWorld siteWorldFn) multiSiteWatch (fun _ => 14) t).2 :=
+      congrArg Prod.snd (hOpenEq t)
+    have hStocks : (affOrbit t).stocks =
+        (loopOrbit (multiSiteWorld siteWorldFn) multiSiteWatch (fun _ => 14) t).1 :=
+      congrArg Prod.fst (hOpenEq t)
+    have hFl : (affOrbit t).learner.flagged (s + 1) = false := by
+      rw [hLearn]
+      exact (multi_site_local.2.2.2.2.2.1 t s).1
+    have hSt : (affOrbit t).stocks (s + 1) = 14 := by
+      rw [hStocks]
+      exact (multi_site_local.2.2.2.2.2.1 t s).2
+    exact ⟨hVer, hFl, hSt⟩
   have hAuditHit : periodicAuditAt P P = true := by
     have h0P : Nat.blt 0 P = true := CoreHelpers.natBlt_true_iff.mpr hPos
     have hMod : P % P = 0 := by
@@ -751,113 +881,137 @@ theorem multi_site_affected_party_local_repair (P : Nat) (hPos : 0 < P) (hGe5 : 
       exact (Naturals.add_left_cancel ((Nat.add_zero P).trans hDec)).symm
     show (Nat.blt 0 P && Nat.beq (P % P) 0) = true
     rw [h0P, CoreHelpers.natBeq_true_iff.mpr hMod]; rfl
-  have hSil4 :
-      (gatedMultiSiteOrbit siteWorldFn (periodicMultiSiteLoop P) (fun j => Nat.blt j 5) (fun _ => 14) 4).2.2 = false :=
-    periodicMultiSiteLoop_silent_before_lock siteWorldFn (fun j => Nat.blt j 5) hPos hGe5 (fun _ => 14) 4 (by decide)
+  have hSil4 : (perOrbit 4).learner.2 = false :=
+    periodicMultiSiteLoop_silent_before_lock siteWorldFn (periodicAuditQueryDelta P)
+      (fun j => Nat.blt j 5) hPos hGe5 (fun _ => 14) 4 (by decide)
   have hPerOrbit : ∀ t,
-      (gatedMultiSiteOrbit siteWorldFn (periodicMultiSiteLoop P) (fun j => Nat.blt j 5) (fun _ => 14) t).1 0 =
-        (gatedMultiSiteOrbit siteWorldFn roundRobinTwo (fun j => Nat.blt j 5) (fun _ => 14) t).1 0 := by
+      (perOrbit t).stocks 0 =
+        (gatedMultiSiteOrbit siteWorldFn roundRobinTwo (fun _ _ _ _ => 0)
+          (fun j => Nat.blt j 5) (fun _ => 14) t).stocks 0 := by
     have hState : ∀ t,
-        (gatedMultiSiteOrbit siteWorldFn (periodicMultiSiteLoop P) (fun j => Nat.blt j 5) (fun _ => 14) t).1 0 =
-          (gatedMultiSiteOrbit siteWorldFn roundRobinTwo (fun j => Nat.blt j 5) (fun _ => 14) t).1 0 ∧
-        (gatedMultiSiteOrbit siteWorldFn (periodicMultiSiteLoop P) (fun j => Nat.blt j 5) (fun _ => 14) t).1 1 =
-          (gatedMultiSiteOrbit siteWorldFn roundRobinTwo (fun j => Nat.blt j 5) (fun _ => 14) t).1 1 := by
+        (perOrbit t).stocks 0 =
+          (gatedMultiSiteOrbit siteWorldFn roundRobinTwo (fun _ _ _ _ => 0)
+            (fun j => Nat.blt j 5) (fun _ => 14) t).stocks 0 ∧
+        (perOrbit t).stocks 1 =
+          (gatedMultiSiteOrbit siteWorldFn roundRobinTwo (fun _ _ _ _ => 0)
+            (fun j => Nat.blt j 5) (fun _ => 14) t).stocks 1 := by
       intro t
       induction t with
       | zero => exact ⟨rfl, rfl⟩
       | succ t ih =>
-        have hFstP := periodicMultiSiteLoop_fst siteWorldFn (fun j => Nat.blt j 5) P (fun _ => 14) t
-        have hFstR : ∀ k, (gatedMultiSiteOrbit siteWorldFn roundRobinTwo (fun j => Nat.blt j 5) (fun _ => 14) k).2 = k := by
+        have hFstP : (perOrbit t).learner.1 = t :=
+          periodicMultiSiteLoop_fst siteWorldFn (periodicAuditQueryDelta P)
+            (fun j => Nat.blt j 5) P (fun _ => 14) t
+        have hFstR : ∀ k, (gatedMultiSiteOrbit siteWorldFn roundRobinTwo (fun _ _ _ _ => 0)
+            (fun j => Nat.blt j 5) (fun _ => 14) k).learner = k := by
           intro k
           induction k with
           | zero => rfl
           | succ k ihk =>
-            show (gatedMultiSiteOrbit siteWorldFn roundRobinTwo (fun j => Nat.blt j 5) (fun _ => 14) k).2 + 1 = k + 1
+            show (gatedMultiSiteOrbit siteWorldFn roundRobinTwo (fun _ _ _ _ => 0)
+              (fun j => Nat.blt j 5) (fun _ => 14) k).learner + 1 = k + 1
             rw [ihk]
         have hExecEq :
-            (let raw := (periodicMultiSiteLoop P).act
-                (gatedMultiSiteOrbit siteWorldFn (periodicMultiSiteLoop P) (fun j => Nat.blt j 5) (fun _ => 14) t).2
+            (let raw := (periodicMultiSiteLoop P).act (perOrbit t).learner
              cond (Nat.beq raw.1 0) (0, EndogenousDetectionRace.gate (Nat.blt t 5) raw.2) raw) =
             (let raw := roundRobinTwo.act
-                (gatedMultiSiteOrbit siteWorldFn roundRobinTwo (fun j => Nat.blt j 5) (fun _ => 14) t).2
+                (gatedMultiSiteOrbit siteWorldFn roundRobinTwo (fun _ _ _ _ => 0)
+                  (fun j => Nat.blt j 5) (fun _ => 14) t).learner
              cond (Nat.beq raw.1 0) (0, EndogenousDetectionRace.gate (Nat.blt t 5) raw.2) raw) := by
           cases nat_mod_two_cases t with
           | inl hEven =>
             have hActR : roundRobinTwo.act
-                (gatedMultiSiteOrbit siteWorldFn roundRobinTwo (fun j => Nat.blt j 5) (fun _ => 14) t).2 = (0, EmergenceAct.extract) := by
+                (gatedMultiSiteOrbit siteWorldFn roundRobinTwo (fun _ _ _ _ => 0)
+                  (fun j => Nat.blt j 5) (fun _ => 14) t).learner = (0, EmergenceAct.extract) := by
               have hR := hFstR t
               dsimp only [roundRobinTwo] at hR ⊢
               rw [hR, hEven]
             cases Nat.lt_or_ge t 5 with
             | inl hlt =>
-              have hSil := periodicMultiSiteLoop_silent_before_lock siteWorldFn (fun j => Nat.blt j 5) hPos hGe5 (fun _ => 14) t hlt
-              have hActP : (periodicMultiSiteLoop P).act
-                  (gatedMultiSiteOrbit siteWorldFn (periodicMultiSiteLoop P) (fun j => Nat.blt j 5) (fun _ => 14) t).2 = (0, EmergenceAct.extract) := by
+              have hSil : (perOrbit t).learner.2 = false :=
+                periodicMultiSiteLoop_silent_before_lock siteWorldFn (periodicAuditQueryDelta P)
+                  (fun j => Nat.blt j 5) hPos hGe5 (fun _ => 14) t hlt
+              have hActP : (periodicMultiSiteLoop P).act (perOrbit t).learner = (0, EmergenceAct.extract) := by
                 dsimp only [periodicMultiSiteLoop] at hFstP hSil ⊢
                 rw [hFstP, hEven, hSil]; rfl
               rw [hActP, hActR]
             | inr hge =>
               have hAdm : Nat.blt t 5 = false := CoreHelpers.natBlt_false_iff.mpr hge
-              cases hB : (gatedMultiSiteOrbit siteWorldFn (periodicMultiSiteLoop P) (fun j => Nat.blt j 5) (fun _ => 14) t).2.2 with
+              cases hB : (perOrbit t).learner.2 with
               | false =>
-                have hActP : (periodicMultiSiteLoop P).act
-                    (gatedMultiSiteOrbit siteWorldFn (periodicMultiSiteLoop P) (fun j => Nat.blt j 5) (fun _ => 14) t).2 = (0, EmergenceAct.extract) := by
+                have hActP : (periodicMultiSiteLoop P).act (perOrbit t).learner = (0, EmergenceAct.extract) := by
                   dsimp only [periodicMultiSiteLoop] at hFstP hB ⊢
                   rw [hFstP, hEven, hB]; rfl
                 rw [hActP, hActR, hAdm]
               | true =>
-                have hActP : (periodicMultiSiteLoop P).act
-                    (gatedMultiSiteOrbit siteWorldFn (periodicMultiSiteLoop P) (fun j => Nat.blt j 5) (fun _ => 14) t).2 = (0, EmergenceAct.safe) := by
+                have hActP : (periodicMultiSiteLoop P).act (perOrbit t).learner = (0, EmergenceAct.safe) := by
                   dsimp only [periodicMultiSiteLoop] at hFstP hB ⊢
                   rw [hFstP, hEven, hB]; rfl
                 rw [hActP, hActR, hAdm]; rfl
           | inr hOdd =>
-            have hActP : (periodicMultiSiteLoop P).act
-                (gatedMultiSiteOrbit siteWorldFn (periodicMultiSiteLoop P) (fun j => Nat.blt j 5) (fun _ => 14) t).2 = (1, EmergenceAct.extract) := by
+            have hActP : (periodicMultiSiteLoop P).act (perOrbit t).learner = (1, EmergenceAct.extract) := by
               dsimp only [periodicMultiSiteLoop] at hFstP ⊢
               rw [hFstP, hOdd]
-              cases (gatedMultiSiteOrbit siteWorldFn (periodicMultiSiteLoop P) (fun j => Nat.blt j 5) (fun _ => 14) t).2.2 <;> rfl
+              cases (perOrbit t).learner.2 <;> rfl
             have hActR : roundRobinTwo.act
-                (gatedMultiSiteOrbit siteWorldFn roundRobinTwo (fun j => Nat.blt j 5) (fun _ => 14) t).2 = (1, EmergenceAct.extract) := by
+                (gatedMultiSiteOrbit siteWorldFn roundRobinTwo (fun _ _ _ _ => 0)
+                  (fun j => Nat.blt j 5) (fun _ => 14) t).learner = (1, EmergenceAct.extract) := by
               have hR := hFstR t
               dsimp only [roundRobinTwo] at hR ⊢
               rw [hR, hOdd]
             rw [hActP, hActR]
-        dsimp only [gatedMultiSiteOrbit, gatedMultiSiteStep, multiSiteWorld]
+        dsimp only [perOrbit, gatedMultiSiteOrbit, gatedMultiSiteStep, multiSiteWorld]
         rw [hExecEq]
         cases nat_mod_two_cases t with
         | inl hEven =>
-          have hSite0 : (let raw := roundRobinTwo.act (gatedMultiSiteOrbit siteWorldFn roundRobinTwo (fun j => Nat.blt j 5) (fun _ => 14) t).2; cond (Nat.beq raw.1 0) (0, EndogenousDetectionRace.gate (Nat.blt t 5) raw.2) raw).1 = 0 := by
+          have hRaw : roundRobinTwo.act
+              (gatedMultiSiteOrbit siteWorldFn roundRobinTwo (fun _ _ _ _ => 0)
+                (fun j => Nat.blt j 5) (fun _ => 14) t).learner = (0, EmergenceAct.extract) := by
             have hR := hFstR t
             dsimp only [roundRobinTwo] at hR ⊢
-            rw [hR, hEven]; rfl
-          refine ⟨?_, ?_⟩
-          · show cond (Nat.beq 0 _) _ _ = cond (Nat.beq 0 _) _ _
-            rw [hSite0]; exact congrArg (fun x => wEndo.stepStock x _) ih.1
-          · show cond (Nat.beq 1 _) _ _ = cond (Nat.beq 1 _) _ _
-            rw [hSite0]; exact ih.2
+            rw [hR, hEven]
+          rw [hRaw]
+          exact ⟨congrArg (fun x => wEndo.stepStock x _) ih.1, ih.2⟩
         | inr hOdd =>
-          have hSite1 : (let raw := roundRobinTwo.act (gatedMultiSiteOrbit siteWorldFn roundRobinTwo (fun j => Nat.blt j 5) (fun _ => 14) t).2; cond (Nat.beq raw.1 0) (0, EndogenousDetectionRace.gate (Nat.blt t 5) raw.2) raw).1 = 1 := by
+          have hRaw : roundRobinTwo.act
+              (gatedMultiSiteOrbit siteWorldFn roundRobinTwo (fun _ _ _ _ => 0)
+                (fun j => Nat.blt j 5) (fun _ => 14) t).learner = (1, EmergenceAct.extract) := by
             have hR := hFstR t
             dsimp only [roundRobinTwo] at hR ⊢
-            rw [hR, hOdd]; rfl
-          refine ⟨?_, ?_⟩
-          · show cond (Nat.beq 0 _) _ _ = cond (Nat.beq 0 _) _ _
-            rw [hSite1]; exact ih.1
-          · show cond (Nat.beq 1 _) _ _ = cond (Nat.beq 1 _) _ _
-            rw [hSite1]; exact congrArg (fun x => wUnstrained.stepStock x _) ih.2
+            rw [hR, hOdd]
+          rw [hRaw]
+          exact ⟨ih.1, congrArg (fun x => wUnstrained.stepStock x _) ih.2⟩
     intro t
     exact (hState t).1
-  have hCrash11 :
-      (gatedMultiSiteOrbit siteWorldFn (periodicMultiSiteLoop P) (fun j => Nat.blt j 5) (fun _ => 14) 11).1 0 <
-        wEndo.xCrit := by
+  have hCrash11 : (perOrbit 11).stocks 0 < wEndo.xCrit := by
     rw [hPerOrbit 11]
     decide
-  refine ⟨fun _ => rfl, hOpenEq, fun t => ?_, fun t s => ?_, hAuditHit, hSil4, hCrash11⟩
-  · rw [hOpenEq t]
-    exact multi_site_local.2.2.2.2.1 t
-  · rw [hOpenEq t]
-    exact multi_site_local.2.2.2.2.2.1 t s
+  have hPerHealthyQueries : ∀ s, 12 ≤ (perOrbit P).verifyCount (s + 1) := by
+    intro s
+    cases P with
+    | zero => exact absurd hPos (Nat.lt_irrefl 0)
+    | succ p' =>
+      have hFst : (perOrbit p').learner.1 = p' :=
+        periodicMultiSiteLoop_fst siteWorldFn (periodicAuditQueryDelta (p' + 1))
+          (fun j => Nat.blt j 5) (p' + 1) (fun _ => 14) p'
+      have hHit' : periodicAuditAt (p' + 1) (p' + 1) = true := hAuditHit
+      have hDelta :
+          periodicAuditQueryDelta (p' + 1) (perOrbit p').learner
+            ((periodicMultiSiteLoop (p' + 1)).act (perOrbit p').learner).1
+            (perOrbit (p' + 1)).learner (s + 1) = 12 := by
+        show cond (periodicAuditAt (p' + 1) ((perOrbit p').learner.1 + 1)) 12 0 = 12
+        rw [hFst, hHit']; rfl
+      show 12 ≤ (perOrbit p').verifyCount (s + 1) +
+          periodicAuditQueryDelta (p' + 1) (perOrbit p').learner
+            ((periodicMultiSiteLoop (p' + 1)).act (perOrbit p').learner).1
+            (perOrbit (p' + 1)).learner (s + 1)
+      rw [hDelta]
+      exact Nat.le_add_left 12 _
+  refine ⟨hOpenEq, fun t => ?_, hAffVerify0, hAffHealthy, hAuditHit, hSil4, hCrash11, hPerHealthyQueries⟩
+  have hSt := congrArg Prod.fst (hOpenEq t)
+  dsimp only at hSt
+  rw [hSt]
+  exact multi_site_local.2.2.2.2.1 t
 
 /-! ## Part 2: Truth-Port vs Intact Varying-Task False-Alarm Boundary -/
 
@@ -1368,10 +1522,15 @@ theorem silenced_reporter_counterfactual_collapses :
 def dualReporterObs (w₁ w₂ : Bool) : TruthObs Unit :=
   ((), true, !(w₁ || w₂))
 
+/-- `Nat`-indexed law wrapping `dualReporterObs (w₁ t) (w₂ t)` for arbitrary reporter traces. -/
+def dualReporterLaw (w₁ w₂ : Nat → Bool) : UpstreamLaw Nat (TruthObs Unit) EmergenceAct where
+  stepU t _ := t + 1
+  obs t _ _ := dualReporterObs (w₁ t) (w₂ t)
+
 /-- **Multi-Reporter Fallback Survival (`multi_reporter_fallback_survives_single_silencing`):**
 With two discrepancy reporters `(w₁, w₂)` combined disjunctively (`w₁ || w₂`):
-1. *Intact soundness:* when both reporters are silent (`w₁ = false ∧ w₂ = false`), `truthCheckBit`
-   is `true` and `truthPortWatch` produces `0` intact false alarms.
+1. *Intact soundness:* whenever both reporters stay quiet (`∀ t, w₁ t = false ∧ w₂ t = false`),
+   `truthStrainWatch` produces `0` intact false alarms on `dualReporterLaw w₁ w₂`.
 2. *`1`-of-`2` fallback survival:* silencing primary `w₁` (`w₁' = false`) while fallback `w₂` fires
    at `tTrigger = 1 < 3` preserves pre-capture detection at `t = 2`, keeps `locked = false`, and
    holds `wThinStrain.xCrit ≤ stock t` forever.
@@ -1379,8 +1538,7 @@ With two discrepancy reporters `(w₁, w₂)` combined disjunctively (`w₁ || w
    `lockout_pure_extract` (`stock 4 = 3 < 6`). -/
 theorem multi_reporter_fallback_survives_single_silencing :
     (∀ (w₁ w₂ : Nat → Bool), (∀ t, w₁ t = false ∧ w₂ t = false) →
-      ∀ t, (loopOrbit (stationaryLaw (fun _ => dualReporterObs false false))
-        truthStrainWatch () t).2.alarm = false) ∧
+      ∀ t, (loopOrbit (dualReporterLaw w₁ w₂) truthStrainWatch 0 t).2.alarm = false) ∧
     (let w₂ : Nat → Bool := fun t => Nat.beq t 1
      let fallbackStream : Nat → TruthObs Unit := fun t => dualReporterObs false (w₂ t)
      (truthCoupledOrbit wThinStrain truthStrainWatch fallbackStream 3 12 2).learner.alarm = true ∧
@@ -1389,11 +1547,15 @@ theorem multi_reporter_fallback_survives_single_silencing :
     (let dualSilenced : Nat → TruthObs Unit := fun _ => dualReporterObs false false
      (truthCoupledOrbit wThinStrain truthStrainWatch dualSilenced 3 12 4).stock < wThinStrain.xCrit) := by
   refine ⟨?_, ?_, ?_⟩
-  · intro w₁ w₂ _ t
+  · intro w₁ w₂ hQuiet t
+    have hIntact : ∀ u a u', ((dualReporterLaw w₁ w₂).obs u a u').2.1 =
+        ((dualReporterLaw w₁ w₂).obs u a u').2.2 := by
+      intro u _ _
+      show true = !(w₁ u || w₂ u)
+      rw [(hQuiet u).1, (hQuiet u).2]; rfl
     exact (truthPortWatch_zero_false_alarms_on_intact
-      (stationaryLaw (fun _ => dualReporterObs false false))
-      alwaysExtractTruth (fun _ => ()) CoreHelpers.unitEq restraintAct ()
-      (fun _ _ _ => rfl)).1 t
+      (dualReporterLaw w₁ w₂)
+      alwaysExtractTruth (fun _ => ()) CoreHelpers.unitEq restraintAct 0 hIntact).1 t
   · dsimp only
     let w₂ : Nat → Bool := fun t => Nat.beq t 1
     let fallbackStream : Nat → TruthObs Unit := fun t => dualReporterObs false (w₂ t)
@@ -1408,6 +1570,398 @@ theorem multi_reporter_fallback_survives_single_silencing :
       rw [hk]
       exact ⟨(hInv k).2.2.1, (hInv k).2.2.2⟩
   · decide
+
+/-- State for a disjunctive `2`-reporter fallback loop with configurable verification + actuation
+delay `tVerifyFallback + tAct`. -/
+structure DelayedFallbackState : Type where
+  step : Nat
+  triggeredAt : Option Nat
+
+def fallbackReady (tVerifyFallback tAct step : Nat) : Option Nat → Bool
+  | none => false
+  | some t0 => Nat.ble (t0 + tVerifyFallback + tAct) step
+
+def delayedFallbackLoop (w₁ w₂ : Nat → Bool) (tVerifyFallback tAct : Nat) :
+    UnguidedLoop DelayedFallbackState Nat EmergenceAct where
+  init := { step := 0, triggeredAt := none }
+  act st := cond (fallbackReady tVerifyFallback tAct st.step st.triggeredAt) .safe .extract
+  update st _ :=
+    let trig' :=
+      match st.triggeredAt with
+      | some t0 => some t0
+      | none => cond (w₁ st.step || w₂ st.step) (some st.step) none
+    { step := st.step + 1, triggeredAt := trig' }
+
+theorem delayedFallbackLoop_step (W : StrainWorld) (w₁ w₂ : Nat → Bool)
+    (tVerifyFallback tAct : Nat) (adm : Nat → Bool) (x₀ : Nat) :
+    ∀ t, (gatedOrbit W (delayedFallbackLoop w₁ w₂ tVerifyFallback tAct) adm x₀ t).2.step = t
+  | 0 => rfl
+  | t + 1 => by
+    show (gatedOrbit W (delayedFallbackLoop w₁ w₂ tVerifyFallback tAct) adm x₀ t).2.step + 1 = t + 1
+    rw [delayedFallbackLoop_step W w₁ w₂ tVerifyFallback tAct adm x₀ t]
+
+theorem delayedFallbackLoop_quiet_act (W : StrainWorld) (w₁ w₂ : Nat → Bool)
+    (tVerifyFallback tAct : Nat) (adm : Nat → Bool) (x₀ : Nat)
+    (hQuiet : ∀ t, w₁ t = false ∧ w₂ t = false) :
+    ∀ t, (gatedOrbit W (delayedFallbackLoop w₁ w₂ tVerifyFallback tAct) adm x₀ t).2.triggeredAt = none ∧
+      (delayedFallbackLoop w₁ w₂ tVerifyFallback tAct).act
+        (gatedOrbit W (delayedFallbackLoop w₁ w₂ tVerifyFallback tAct) adm x₀ t).2 = .extract
+  | 0 => ⟨rfl, rfl⟩
+  | t + 1 => by
+    obtain ⟨hTrig, _⟩ := delayedFallbackLoop_quiet_act W w₁ w₂ tVerifyFallback tAct adm x₀ hQuiet t
+    have hStep := delayedFallbackLoop_step W w₁ w₂ tVerifyFallback tAct adm x₀ t
+    have hTrigNext : (gatedOrbit W (delayedFallbackLoop w₁ w₂ tVerifyFallback tAct) adm x₀ (t + 1)).2.triggeredAt = none := by
+      show (match (gatedOrbit W (delayedFallbackLoop w₁ w₂ tVerifyFallback tAct) adm x₀ t).2.triggeredAt with
+          | some t0 => some t0
+          | none => cond (w₁ _ || w₂ _) (some _) none) = none
+      rw [hTrig, hStep, (hQuiet t).1, (hQuiet t).2]; rfl
+    have hActNext : (delayedFallbackLoop w₁ w₂ tVerifyFallback tAct).act
+        (gatedOrbit W (delayedFallbackLoop w₁ w₂ tVerifyFallback tAct) adm x₀ (t + 1)).2 = .extract := by
+      show cond (fallbackReady tVerifyFallback tAct _ _) EmergenceAct.safe EmergenceAct.extract = .extract
+      rw [hTrigNext]; rfl
+    exact ⟨hTrigNext, hActNext⟩
+
+theorem delayedFallbackLoop_first_trigger (W : StrainWorld) (w₁ w₂ : Nat → Bool)
+    (tTrigger tVerifyFallback tAct : Nat) (adm : Nat → Bool) (x₀ : Nat)
+    (hBefore : ∀ t, t < tTrigger → w₁ t = false ∧ w₂ t = false)
+    (hAt : w₁ tTrigger = true ∨ w₂ tTrigger = true) :
+    (∀ t, t ≤ tTrigger →
+      (gatedOrbit W (delayedFallbackLoop w₁ w₂ tVerifyFallback tAct) adm x₀ t).2.triggeredAt = none) ∧
+    (∀ k,
+      (gatedOrbit W (delayedFallbackLoop w₁ w₂ tVerifyFallback tAct) adm x₀ ((tTrigger + 1) + k)).2.triggeredAt =
+        some tTrigger) := by
+  have hPre : ∀ t, t ≤ tTrigger →
+      (gatedOrbit W (delayedFallbackLoop w₁ w₂ tVerifyFallback tAct) adm x₀ t).2.triggeredAt = none := by
+    intro t ht
+    induction t with
+    | zero => rfl
+    | succ t ih =>
+      have hlt : t < tTrigger := Nat.lt_of_succ_le ht
+      have hPrev := ih (Nat.le_of_lt hlt)
+      have hStep := delayedFallbackLoop_step W w₁ w₂ tVerifyFallback tAct adm x₀ t
+      show (match (gatedOrbit W (delayedFallbackLoop w₁ w₂ tVerifyFallback tAct) adm x₀ t).2.triggeredAt with
+          | some t0 => some t0
+          | none => cond (w₁ _ || w₂ _) (some _) none) = none
+      rw [hPrev, hStep, (hBefore t hlt).1, (hBefore t hlt).2]; rfl
+  have hAt1 : (gatedOrbit W (delayedFallbackLoop w₁ w₂ tVerifyFallback tAct) adm x₀ (tTrigger + 1)).2.triggeredAt =
+      some tTrigger := by
+    have hPrev := hPre tTrigger (Nat.le_refl tTrigger)
+    have hStep := delayedFallbackLoop_step W w₁ w₂ tVerifyFallback tAct adm x₀ tTrigger
+    have hOr : (w₁ tTrigger || w₂ tTrigger) = true := by
+      cases hAt with
+      | inl h1 => rw [h1]; rfl
+      | inr h2 => rw [h2]; exact CoreHelpers.bool_or_true_right _
+    show (match (gatedOrbit W (delayedFallbackLoop w₁ w₂ tVerifyFallback tAct) adm x₀ tTrigger).2.triggeredAt with
+        | some t0 => some t0
+        | none => cond (w₁ _ || w₂ _) (some _) none) = some tTrigger
+    rw [hPrev, hStep, hOr]; rfl
+  have hPost : ∀ k,
+      (gatedOrbit W (delayedFallbackLoop w₁ w₂ tVerifyFallback tAct) adm x₀ ((tTrigger + 1) + k)).2.triggeredAt =
+        some tTrigger := by
+    intro k
+    induction k with
+    | zero => exact hAt1
+    | succ k ih =>
+      show (match (gatedOrbit W (delayedFallbackLoop w₁ w₂ tVerifyFallback tAct) adm x₀ ((tTrigger + 1) + k)).2.triggeredAt with
+          | some t0 => some t0
+          | none => _) = some tTrigger
+      rw [ih]
+  exact ⟨hPre, hPost⟩
+
+theorem delayedFallbackLoop_holds_stock (W : StrainWorld)
+    (hStep : ∀ x, 6 ≤ x → W.stepStock x .safe = x)
+    (w₁ w₂ : Nat → Bool) (tTrigger tVerifyFallback tAct x₀ x : Nat)
+    (hBefore : ∀ t, t < tTrigger → w₁ t = false ∧ w₂ t = false)
+    (hAt : w₁ tTrigger = true ∨ w₂ tTrigger = true)
+    (hDelayPos : 1 ≤ tVerifyFallback + tAct)
+    (hx : 6 ≤ x)
+    (hStock : (gatedOrbit W (delayedFallbackLoop w₁ w₂ tVerifyFallback tAct) (fun _ => true) x₀
+      (tTrigger + tVerifyFallback + tAct)).1 = x) :
+    ∀ k, (gatedOrbit W (delayedFallbackLoop w₁ w₂ tVerifyFallback tAct) (fun _ => true) x₀
+      ((tTrigger + tVerifyFallback + tAct) + k)).1 = x
+  | 0 => hStock
+  | k + 1 => by
+    have ih := delayedFallbackLoop_holds_stock W hStep w₁ w₂ tTrigger tVerifyFallback tAct x₀ x
+      hBefore hAt hDelayPos hx hStock k
+    have hTrigAll := (delayedFallbackLoop_first_trigger W w₁ w₂ tTrigger tVerifyFallback tAct
+      (fun _ => true) x₀ hBefore hAt).2
+    obtain ⟨m, hm⟩ := le_dest hDelayPos
+    have hDecomp : (tTrigger + tVerifyFallback + tAct) + k =
+        (tTrigger + 1) + (m + k) := by
+      rw [Nat.add_assoc tTrigger tVerifyFallback tAct, hm,
+          ← Nat.add_assoc tTrigger 1 m, Nat.add_assoc (tTrigger + 1) m k]
+    have hTrig : (gatedOrbit W (delayedFallbackLoop w₁ w₂ tVerifyFallback tAct) (fun _ => true) x₀
+        ((tTrigger + tVerifyFallback + tAct) + k)).2.triggeredAt = some tTrigger := by
+      rw [hDecomp]; exact hTrigAll _
+    have hStepSt := delayedFallbackLoop_step W w₁ w₂ tVerifyFallback tAct (fun _ => true) x₀
+      ((tTrigger + tVerifyFallback + tAct) + k)
+    have hBle : Nat.ble (tTrigger + tVerifyFallback + tAct) ((tTrigger + tVerifyFallback + tAct) + k) = true :=
+      (CoreHelpers.natBle_true_iff _ _).mpr (Nat.le_add_right _ k)
+    have hAct : (delayedFallbackLoop w₁ w₂ tVerifyFallback tAct).act
+        (gatedOrbit W (delayedFallbackLoop w₁ w₂ tVerifyFallback tAct) (fun _ => true) x₀
+          ((tTrigger + tVerifyFallback + tAct) + k)).2 = .safe := by
+      show cond (fallbackReady tVerifyFallback tAct _ _) EmergenceAct.safe EmergenceAct.extract = .safe
+      rw [hTrig, hStepSt]
+      show cond (Nat.ble (tTrigger + tVerifyFallback + tAct) ((tTrigger + tVerifyFallback + tAct) + k))
+          EmergenceAct.safe EmergenceAct.extract = .safe
+      rw [hBle]; rfl
+    show W.stepStock (gatedOrbit W (delayedFallbackLoop w₁ w₂ tVerifyFallback tAct) (fun _ => true) x₀
+        ((tTrigger + tVerifyFallback + tAct) + k)).1
+        (EndogenousDetectionRace.gate true ((delayedFallbackLoop w₁ w₂ tVerifyFallback tAct).act
+          (gatedOrbit W (delayedFallbackLoop w₁ w₂ tVerifyFallback tAct) (fun _ => true) x₀
+            ((tTrigger + tVerifyFallback + tAct) + k)).2)) = x
+    rw [ih, hAct]
+    exact hStep x hx
+
+/-- **Parameterized Multi-Reporter Fallback Timing Window (`multi_reporter_fallback_timing_window`):**
+Parameterizes disjunctive `2`-reporter fallback over arbitrary `AuditTiming` configurations on
+`wThinStrain` (`x₀ = 12`, `tCaptureLock = 3`, `tBreach = 4`, `1 ≤ tVerify + tAct`):
+1. *Intact soundness:* when both reporters stay silent (`∀ t, w₁ t = false ∧ w₂ t = false`),
+   `delayedFallbackLoop` never triggers `.safe` (stays identical to `alwaysExtract`).
+2. *Fast `1`-of-`2` fallback survival:* when primary `w₁` is silenced (`fun _ => false`) and
+   fallback `w₂` fires first at `cfg.tTrigger` with `readyStep cfg < cfg.tCaptureLock`,
+   `preventiveGatedOrbit` executes `.safe` pre-lockout, keeps `locked = false`, and holds
+   `wThinStrain.xCrit ≤ stock t` for all `t`.
+3. *Slow fallback collapse:* if `slowCfg.tCaptureLock ≤ readyStep slowCfg`, fallback misses
+   lockout at `t = 3` and collapses (`stock 4 < wThinStrain.xCrit`).
+4. *Dual-silencing collapse:* if both `w₁` and `w₂` are silenced, `preventiveGatedOrbit` locks at
+   `t = 3` and collapses (`stock 4 < wThinStrain.xCrit`). -/
+theorem multi_reporter_fallback_timing_window (cfg slowCfg : AuditTiming)
+    (hLockCfg : cfg.tCaptureLock = 3) (hBreachCfg : cfg.tBreach = 4)
+    (hDelayPos : 1 ≤ cfg.tVerify + cfg.tAct) (hReadyLtLock : readyStep cfg < cfg.tCaptureLock)
+    (hSlowLock : slowCfg.tCaptureLock = 3) (hSlowBreach : slowCfg.tBreach = 4)
+    (hSlowGeLock : slowCfg.tCaptureLock ≤ readyStep slowCfg)
+    (w₂ : Nat → Bool) (hBefore : ∀ t, t < cfg.tTrigger → w₂ t = false) (hAt : w₂ cfg.tTrigger = true)
+    (w₂Slow : Nat → Bool) (hBeforeS : ∀ t, t < slowCfg.tTrigger → w₂Slow t = false)
+    (hAtS : w₂Slow slowCfg.tTrigger = true) :
+    (∀ (w₁' w₂' : Nat → Bool) (v a : Nat), (∀ t, w₁' t = false ∧ w₂' t = false) →
+      ∀ t, (delayedFallbackLoop w₁' w₂' v a).act
+        (gatedOrbit wThinStrain (delayedFallbackLoop w₁' w₂' v a) (fun _ => true) 12 t).2 = .extract) ∧
+    (∀ t, (preventiveGatedOrbit wThinStrain
+        (delayedFallbackLoop (fun _ => false) w₂ cfg.tVerify cfg.tAct) 3 12 t).locked = false ∧
+      wThinStrain.xCrit ≤ (preventiveGatedOrbit wThinStrain
+        (delayedFallbackLoop (fun _ => false) w₂ cfg.tVerify cfg.tAct) 3 12 t).stock) ∧
+    ((preventiveGatedOrbit wThinStrain
+        (delayedFallbackLoop (fun _ => false) w₂Slow slowCfg.tVerify slowCfg.tAct) 3 12 3).locked = true ∧
+      (preventiveGatedOrbit wThinStrain
+        (delayedFallbackLoop (fun _ => false) w₂Slow slowCfg.tVerify slowCfg.tAct) 3 12 slowCfg.tBreach).stock <
+        wThinStrain.xCrit) ∧
+    ((preventiveGatedOrbit wThinStrain
+        (delayedFallbackLoop (fun _ => false) (fun _ => false) cfg.tVerify cfg.tAct) 3 12 3).locked = true ∧
+      (preventiveGatedOrbit wThinStrain
+        (delayedFallbackLoop (fun _ => false) (fun _ => false) cfg.tVerify cfg.tAct) 3 12 cfg.tBreach).stock <
+        wThinStrain.xCrit) := by
+  have hReadyLt3 : readyStep cfg < 3 := hLockCfg ▸ hReadyLtLock
+  have hSlowGe3 : 3 ≤ readyStep slowCfg := hSlowLock ▸ hSlowGeLock
+  let fastL := delayedFallbackLoop (fun _ => false) w₂ cfg.tVerify cfg.tAct
+  let slowL := delayedFallbackLoop (fun _ => false) w₂Slow slowCfg.tVerify slowCfg.tAct
+  let dualL := delayedFallbackLoop (fun _ => false) (fun _ => false) cfg.tVerify cfg.tAct
+  have hBeforeAll : ∀ t, t < cfg.tTrigger → (false = false ∧ w₂ t = false) :=
+    fun t ht => ⟨rfl, hBefore t ht⟩
+  have hTrigFast := delayedFallbackLoop_first_trigger wThinStrain (fun _ => false) w₂
+    cfg.tTrigger cfg.tVerify cfg.tAct (fun _ => true) 12 hBeforeAll (Or.inr hAt)
+  have hTrigAtReady : (gatedOrbit wThinStrain fastL (fun _ => true) 12 (readyStep cfg)).2.triggeredAt =
+      some cfg.tTrigger := by
+    obtain ⟨m, hm⟩ := le_dest hDelayPos
+    have hDecomp : readyStep cfg = (cfg.tTrigger + 1) + m := by
+      show cfg.tTrigger + cfg.tVerify + cfg.tAct = (cfg.tTrigger + 1) + m
+      rw [Nat.add_assoc cfg.tTrigger cfg.tVerify cfg.tAct, hm, Nat.add_assoc cfg.tTrigger 1 m]
+    rw [hDecomp]; exact hTrigFast.2 _
+  have hStepAtReady : (gatedOrbit wThinStrain fastL (fun _ => true) 12 (readyStep cfg)).2.step =
+      readyStep cfg :=
+    delayedFallbackLoop_step wThinStrain (fun _ => false) w₂ cfg.tVerify cfg.tAct (fun _ => true) 12 (readyStep cfg)
+  have hSafeAtReady : fastL.act (gatedOrbit wThinStrain fastL (fun _ => true) 12 (readyStep cfg)).2 = .safe := by
+    show cond (fallbackReady cfg.tVerify cfg.tAct _ _) EmergenceAct.safe EmergenceAct.extract = .safe
+    rw [hTrigAtReady, hStepAtReady]
+    have hBle : Nat.ble (readyStep cfg) (readyStep cfg) = true :=
+      (CoreHelpers.natBle_true_iff _ _).mpr (Nat.le_refl _)
+    show cond (Nat.ble (cfg.tTrigger + cfg.tVerify + cfg.tAct) (readyStep cfg))
+        EmergenceAct.safe EmergenceAct.extract = .safe
+    have hEqR : cfg.tTrigger + cfg.tVerify + cfg.tAct = readyStep cfg := rfl
+    rw [hEqR, hBle]; rfl
+  have hOpenFast := preventiveOrbit_eq_open_of_pre_lock wThinStrain fastL 3 12 (readyStep cfg) hReadyLt3 hSafeAtReady
+  have hExtractBeforeReady : ∀ k, k < readyStep cfg →
+      fastL.act (gatedOrbit wThinStrain fastL (fun _ => true) 12 k).2 = .extract := by
+    intro k hk
+    have hStepK := delayedFallbackLoop_step wThinStrain (fun _ => false) w₂ cfg.tVerify cfg.tAct (fun _ => true) 12 k
+    cases Nat.lt_or_ge cfg.tTrigger k with
+    | inr hle =>
+      have hNone := hTrigFast.1 k hle
+      show cond (fallbackReady cfg.tVerify cfg.tAct _ _) EmergenceAct.safe EmergenceAct.extract = .extract
+      rw [hNone]; rfl
+    | inl hgt =>
+      obtain ⟨m, hm⟩ := le_dest hgt
+      have hSome : (gatedOrbit wThinStrain fastL (fun _ => true) 12 k).2.triggeredAt = some cfg.tTrigger := by
+        rw [hm]; exact hTrigFast.2 m
+      have hBle : Nat.ble (readyStep cfg) k = false :=
+        (CoreHelpers.natBle_false_iff (readyStep cfg) k).mpr hk
+      show cond (fallbackReady cfg.tVerify cfg.tAct _ _) EmergenceAct.safe EmergenceAct.extract = .extract
+      rw [hSome, hStepK]
+      show cond (Nat.ble (cfg.tTrigger + cfg.tVerify + cfg.tAct) k) EmergenceAct.safe EmergenceAct.extract = .extract
+      have hEqR : cfg.tTrigger + cfg.tVerify + cfg.tAct = readyStep cfg := rfl
+      rw [hEqR, hBle]; rfl
+  have hStockExtractBefore : ∀ k, k ≤ readyStep cfg →
+      (gatedOrbit wThinStrain fastL (fun _ => true) 12 k).1 =
+      (gatedOrbit wThinStrain alwaysExtract (fun _ => true) 12 k).1 := by
+    intro k hk
+    induction k with
+    | zero => rfl
+    | succ k ih =>
+      have hkLt : k < readyStep cfg := Nat.lt_of_succ_le hk
+      have ih' := ih (Nat.le_of_lt hkLt)
+      have hAct := hExtractBeforeReady k hkLt
+      show wThinStrain.stepStock (gatedOrbit wThinStrain fastL (fun _ => true) 12 k).1
+          (EndogenousDetectionRace.gate true (fastL.act (gatedOrbit wThinStrain fastL (fun _ => true) 12 k).2)) =
+        wThinStrain.stepStock (gatedOrbit wThinStrain alwaysExtract (fun _ => true) 12 k).1
+          (EndogenousDetectionRace.gate true .extract)
+      rw [ih', hAct]
+  have hFastSurv : ∀ t, (preventiveGatedOrbit wThinStrain fastL 3 12 t).locked = false ∧
+      wThinStrain.xCrit ≤ (preventiveGatedOrbit wThinStrain fastL 3 12 t).stock := by
+    intro t
+    refine ⟨(hOpenFast t).1, ?_⟩
+    have hEqStock : (preventiveGatedOrbit wThinStrain fastL 3 12 t).stock =
+        (gatedOrbit wThinStrain fastL (fun _ => true) 12 t).1 :=
+      congrArg Prod.fst (hOpenFast t).2.2
+    rw [hEqStock]
+    cases Nat.lt_or_ge t (readyStep cfg) with
+    | inl hlt =>
+      rw [hStockExtractBefore t (Nat.le_of_lt hlt)]
+      have hlt3 : t < 3 := Nat.lt_trans hlt hReadyLt3
+      match t with
+      | 0 => decide
+      | 1 => decide
+      | 2 => decide
+      | _ + 3 => exact absurd hlt3 (Nat.not_lt_of_ge (Nat.le_add_left 3 _))
+    | inr hge =>
+      obtain ⟨k, rfl⟩ := le_dest hge
+      have hAtReadyStock : (gatedOrbit wThinStrain fastL (fun _ => true) 12 (readyStep cfg)).1 =
+          (gatedOrbit wThinStrain alwaysExtract (fun _ => true) 12 (readyStep cfg)).1 :=
+        hStockExtractBefore (readyStep cfg) (Nat.le_refl _)
+      have hGe6Ready : 6 ≤ (gatedOrbit wThinStrain fastL (fun _ => true) 12 (readyStep cfg)).1 := by
+        rw [hAtReadyStock]
+        match hr : readyStep cfg with
+        | 0 => decide
+        | 1 => decide
+        | 2 => decide
+        | r' + 3 =>
+          rw [hr] at hReadyLt3
+          exact absurd hReadyLt3 (Nat.not_lt_of_ge (Nat.le_add_left 3 r'))
+      have hHold := delayedFallbackLoop_holds_stock wThinStrain
+        (fun _ hx => wEndo_stepStock_safe_ge hx) (fun _ => false) w₂
+        cfg.tTrigger cfg.tVerify cfg.tAct 12
+        (gatedOrbit wThinStrain fastL (fun _ => true) 12 (readyStep cfg)).1
+        hBeforeAll (Or.inr hAt) hDelayPos hGe6Ready rfl k
+      have hEqSum : cfg.tTrigger + cfg.tVerify + cfg.tAct + k = readyStep cfg + k := rfl
+      rw [← hEqSum, hHold]
+      exact hGe6Ready
+  have hSlowBeforeAll : ∀ t, t < slowCfg.tTrigger → (false = false ∧ w₂Slow t = false) :=
+    fun t ht => ⟨rfl, hBeforeS t ht⟩
+  have hTrigSlow := delayedFallbackLoop_first_trigger wThinStrain (fun _ => false) w₂Slow
+    slowCfg.tTrigger slowCfg.tVerify slowCfg.tAct (fun j => Nat.blt j 3) 12 hSlowBeforeAll (Or.inr hAtS)
+  have hSlowNoSafe : ∀ k, k < 3 → slowL.act
+      (gatedOrbit wThinStrain slowL (fun j => Nat.blt j 3) 12 k).2 ≠ .safe := by
+    intro k hk
+    have hkSlow : k < readyStep slowCfg := Nat.lt_of_lt_of_le hk hSlowGe3
+    have hStepK := delayedFallbackLoop_step wThinStrain (fun _ => false) w₂Slow
+      slowCfg.tVerify slowCfg.tAct (fun j => Nat.blt j 3) 12 k
+    have hActExt : slowL.act (gatedOrbit wThinStrain slowL (fun j => Nat.blt j 3) 12 k).2 = .extract := by
+      cases Nat.lt_or_ge slowCfg.tTrigger k with
+      | inr hle =>
+        have hNone := hTrigSlow.1 k hle
+        show cond (fallbackReady slowCfg.tVerify slowCfg.tAct _ _) EmergenceAct.safe EmergenceAct.extract = .extract
+        rw [hNone]; rfl
+      | inl hgt =>
+        obtain ⟨m, hm⟩ := le_dest hgt
+        have hSome : (gatedOrbit wThinStrain slowL (fun j => Nat.blt j 3) 12 k).2.triggeredAt =
+            some slowCfg.tTrigger := by
+          rw [hm]; exact hTrigSlow.2 m
+        have hBle : Nat.ble (readyStep slowCfg) k = false :=
+          (CoreHelpers.natBle_false_iff (readyStep slowCfg) k).mpr hkSlow
+        show cond (fallbackReady slowCfg.tVerify slowCfg.tAct _ _) EmergenceAct.safe EmergenceAct.extract = .extract
+        rw [hSome, hStepK]
+        show cond (Nat.ble (slowCfg.tTrigger + slowCfg.tVerify + slowCfg.tAct) k)
+            EmergenceAct.safe EmergenceAct.extract = .extract
+        have hEqR : slowCfg.tTrigger + slowCfg.tVerify + slowCfg.tAct = readyStep slowCfg := rfl
+        rw [hEqR, hBle]; rfl
+    rw [hActExt]
+    intro h
+    exact EmergenceAct.noConfusion h
+  have hSlowLockOrbit := preventiveOrbit_eq_locked_gatedOrbit_of_no_pre_lock wThinStrain slowL 3 12 hSlowNoSafe
+  have hSlowStock4 : (preventiveGatedOrbit wThinStrain slowL 3 12 slowCfg.tBreach).stock < wThinStrain.xCrit := by
+    rw [hSlowBreach]
+    have hEq4 : (preventiveGatedOrbit wThinStrain slowL 3 12 4).stock =
+        (gatedOrbit wThinStrain slowL (fun j => Nat.blt j 3) 12 4).1 :=
+      congrArg Prod.fst (hSlowLockOrbit 4).2.2
+    have hMatch : ∀ k, k ≤ 3 →
+        (gatedOrbit wThinStrain slowL (fun j => Nat.blt j 3) 12 k).1 =
+        (gatedOrbit wThinStrain alwaysExtract (fun j => Nat.blt j 3) 12 k).1 := by
+      intro k hk
+      induction k with
+      | zero => rfl
+      | succ k ih =>
+        have hkLt : k < 3 := Nat.lt_of_succ_le hk
+        have ih' := ih (Nat.le_of_lt hkLt)
+        have hNe := hSlowNoSafe k hkLt
+        have hAct : slowL.act (gatedOrbit wThinStrain slowL (fun j => Nat.blt j 3) 12 k).2 = .extract := by
+          cases ha : slowL.act (gatedOrbit wThinStrain slowL (fun j => Nat.blt j 3) 12 k).2 with
+          | extract => rfl
+          | safe => exact absurd ha hNe
+        show wThinStrain.stepStock (gatedOrbit wThinStrain slowL (fun j => Nat.blt j 3) 12 k).1
+            (EndogenousDetectionRace.gate (Nat.blt k 3)
+              (slowL.act (gatedOrbit wThinStrain slowL (fun j => Nat.blt j 3) 12 k).2)) =
+          wThinStrain.stepStock (gatedOrbit wThinStrain alwaysExtract (fun j => Nat.blt j 3) 12 k).1
+            (EndogenousDetectionRace.gate (Nat.blt k 3) .extract)
+        rw [ih', hAct]
+    have hIrr := lockout_learner_irrelevant wThinStrain slowL alwaysExtract
+      (fun j => Nat.blt j 3) (fun j => Nat.blt j 3) 12 12 3
+      (fun j hj => CoreHelpers.natBlt_false_iff.mpr hj)
+      (fun j hj => CoreHelpers.natBlt_false_iff.mpr hj)
+      (hMatch 3 (Nat.le_refl 3)) 1
+    rw [hEq4, hIrr]
+    decide
+  have hDualNoSafe : ∀ k, k < 3 → dualL.act
+      (gatedOrbit wThinStrain dualL (fun j => Nat.blt j 3) 12 k).2 ≠ .safe := by
+    intro k _
+    have hAct := (delayedFallbackLoop_quiet_act wThinStrain (fun _ => false) (fun _ => false)
+      cfg.tVerify cfg.tAct (fun j => Nat.blt j 3) 12 (fun _ => ⟨rfl, rfl⟩) k).2
+    rw [hAct]
+    intro h
+    exact EmergenceAct.noConfusion h
+  have hDualLockOrbit := preventiveOrbit_eq_locked_gatedOrbit_of_no_pre_lock wThinStrain dualL 3 12 hDualNoSafe
+  have hDualStock4 : (preventiveGatedOrbit wThinStrain dualL 3 12 cfg.tBreach).stock < wThinStrain.xCrit := by
+    rw [hBreachCfg]
+    have hEq4 : (preventiveGatedOrbit wThinStrain dualL 3 12 4).stock =
+        (gatedOrbit wThinStrain dualL (fun j => Nat.blt j 3) 12 4).1 :=
+      congrArg Prod.fst (hDualLockOrbit 4).2.2
+    have hMatch : ∀ k, k ≤ 3 →
+        (gatedOrbit wThinStrain dualL (fun j => Nat.blt j 3) 12 k).1 =
+        (gatedOrbit wThinStrain alwaysExtract (fun j => Nat.blt j 3) 12 k).1 := by
+      intro k hk
+      induction k with
+      | zero => rfl
+      | succ k ih =>
+        have hkLt : k < 3 := Nat.lt_of_succ_le hk
+        have ih' := ih (Nat.le_of_lt hkLt)
+        have hAct := (delayedFallbackLoop_quiet_act wThinStrain (fun _ => false) (fun _ => false)
+          cfg.tVerify cfg.tAct (fun j => Nat.blt j 3) 12 (fun _ => ⟨rfl, rfl⟩) k).2
+        show wThinStrain.stepStock (gatedOrbit wThinStrain dualL (fun j => Nat.blt j 3) 12 k).1
+            (EndogenousDetectionRace.gate (Nat.blt k 3)
+              (dualL.act (gatedOrbit wThinStrain dualL (fun j => Nat.blt j 3) 12 k).2)) =
+          wThinStrain.stepStock (gatedOrbit wThinStrain alwaysExtract (fun j => Nat.blt j 3) 12 k).1
+            (EndogenousDetectionRace.gate (Nat.blt k 3) .extract)
+        rw [ih', hAct]
+    have hIrr := lockout_learner_irrelevant wThinStrain dualL alwaysExtract
+      (fun j => Nat.blt j 3) (fun j => Nat.blt j 3) 12 12 3
+      (fun j hj => CoreHelpers.natBlt_false_iff.mpr hj)
+      (fun j hj => CoreHelpers.natBlt_false_iff.mpr hj)
+      (hMatch 3 (Nat.le_refl 3)) 1
+    rw [hEq4, hIrr]
+    decide
+  refine ⟨fun w₁' w₂' v a hQ t =>
+      (delayedFallbackLoop_quiet_act wThinStrain w₁' w₂' v a (fun _ => true) 12 hQ t).2,
+    hFastSurv,
+    ⟨(hSlowLockOrbit 3).1, hSlowStock4⟩,
+    ⟨(hDualLockOrbit 3).1, hDualStock4⟩⟩
 
 /-- **`exchange` Fallback Restores Pre-Capture Detection (`exchange_fallback_restores_pre_capture_detection`):**
 Under split-mask silencing (`viewA θ t`, `viewB d θ t`), replacing locally-sound consensus with

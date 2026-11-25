@@ -348,5 +348,44 @@ class TestAffectedPartyVerification(unittest.TestCase):
         self.assertIn("propext", axioms_px)
 
 
+    def test_tamper_6_healthy_site_nonzero_verify_count_fails(self) -> None:
+        """Claiming healthy site `s + 1` has `verifyCount (s + 1) = 3` (or `periodicMultiSiteLoop` has `0`) fails."""
+        target = (
+            "      (gatedMultiSiteOrbit siteWorldFn multiSiteWatch watchSiteQueryDelta (fun _ => true) (fun _ => 14) t).verifyCount (s + 1) = 0 ∧"
+        )
+        replacement = (
+            "      (gatedMultiSiteOrbit siteWorldFn multiSiteWatch watchSiteQueryDelta (fun _ => true) (fun _ => 14) t).verifyCount (s + 1) = 3 ∧"
+        )
+        self.assertIn(target, self.base_text)
+        mutated = self.base_text.replace(target, replacement, 1)
+        rc, out, parsed = run_module_source(mutated)
+        self._assert_lean_compile_failed(
+            rc,
+            out,
+            parsed,
+            "Claiming healthy site has verifyCount = 3",
+            ("verifyCount", "Type mismatch"),
+        )
+
+    def test_tamper_7_slow_fallback_lt_to_le_breaks_timing_window(self) -> None:
+        """Relaxing `readyStep cfg < cfg.tCaptureLock` to `≤` breaks `multi_reporter_fallback_timing_window`."""
+        target = (
+            "    (hDelayPos : 1 ≤ cfg.tVerify + cfg.tAct) (hReadyLtLock : readyStep cfg < cfg.tCaptureLock)"
+        )
+        replacement = (
+            "    (hDelayPos : 1 ≤ cfg.tVerify + cfg.tAct) (hReadyLtLock : readyStep cfg ≤ cfg.tCaptureLock)"
+        )
+        self.assertIn(target, self.base_text)
+        mutated = self.base_text.replace(target, replacement, 1)
+        rc, out, parsed = run_module_source(mutated)
+        self._assert_lean_compile_failed(
+            rc,
+            out,
+            parsed,
+            "Relaxing fallback readyStep < tCaptureLock to ≤",
+            ("readyStep cfg", "hReadyLtLock", "Type mismatch"),
+        )
+
+
 if __name__ == "__main__":
     unittest.main()
