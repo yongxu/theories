@@ -9095,9 +9095,7 @@
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
       "direct_documentation_links_from": [
-        "RESULTS.md",
-        "theories/becoming/ALIGNMENT-FOUNDATION.md",
-        "theories/becoming/ALIGNMENT-FOUNDATION.zh.md"
+        "RESULTS.md"
       ],
       "proof_status": "not_assessed_by_catalogue"
     },
@@ -9290,8 +9288,6 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/README.md",
         "theories/becoming/ALIGNMENT-FOUNDATION.md",
         "theories/becoming/ALIGNMENT-FOUNDATION.zh.md",
-        "theories/becoming/HUMAN-AUDIT-GUIDE.md",
-        "theories/becoming/HUMAN-AUDIT-GUIDE.zh.md",
         "theories/becoming/review/ALIGNMENT-ADDENDUM-2026-11.md"
       ],
       "proof_status": "not_assessed_by_catalogue"
@@ -9331,8 +9327,6 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/README.md",
         "theories/becoming/ALIGNMENT-FOUNDATION.md",
         "theories/becoming/ALIGNMENT-FOUNDATION.zh.md",
-        "theories/becoming/HUMAN-AUDIT-GUIDE.md",
-        "theories/becoming/HUMAN-AUDIT-GUIDE.zh.md",
         "theories/becoming/review/ALIGNMENT-ADDENDUM-2026-11.md"
       ],
       "proof_status": "not_assessed_by_catalogue"
@@ -9695,8 +9689,6 @@
       "direct_documentation_links_from": [
         "RESULTS.md",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/README.md",
-        "theories/becoming/ALIGNMENT-FOUNDATION.md",
-        "theories/becoming/ALIGNMENT-FOUNDATION.zh.md",
         "theories/becoming/review/ALIGNMENT-ADDENDUM-2026-11.md"
       ],
       "proof_status": "not_assessed_by_catalogue"
@@ -9714,11 +9706,7 @@
         "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/hard-unknowns-2026-11-24/CONE-HANDOFF-NOTE.md",
         "experiments/hard-unknowns/lean-cone-handoff/README.md",
         "theories/becoming/ALIGNMENT-FOUNDATION.md",
-        "theories/becoming/ALIGNMENT-FOUNDATION.zh.md",
-        "theories/becoming/CANONICAL-MAP.md",
-        "theories/becoming/CANONICAL-MAP.zh.md",
-        "theories/becoming/HUMAN-AUDIT-GUIDE.md",
-        "theories/becoming/HUMAN-AUDIT-GUIDE.zh.md"
+        "theories/becoming/ALIGNMENT-FOUNDATION.zh.md"
       ],
       "proof_status": "not_assessed_by_catalogue"
     },
@@ -9898,8 +9886,6 @@
         "experiments/reform-events/DESIGN.md",
         "theories/becoming/ALIGNMENT-FOUNDATION.md",
         "theories/becoming/ALIGNMENT-FOUNDATION.zh.md",
-        "theories/becoming/HUMAN-AUDIT-GUIDE.md",
-        "theories/becoming/HUMAN-AUDIT-GUIDE.zh.md",
         "theories/becoming/review/ALIGNMENT-ADDENDUM-2026-11.md"
       ],
       "proof_status": "not_assessed_by_catalogue"
@@ -10836,8 +10822,6 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/README.md",
         "theories/becoming/ALIGNMENT-FOUNDATION.md",
         "theories/becoming/ALIGNMENT-FOUNDATION.zh.md",
-        "theories/becoming/HUMAN-AUDIT-GUIDE.md",
-        "theories/becoming/HUMAN-AUDIT-GUIDE.zh.md",
         "theories/becoming/review/ALIGNMENT-ADDENDUM-2026-11.md"
       ],
       "proof_status": "not_assessed_by_catalogue"
@@ -10852,10 +10836,6 @@
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/README.md",
       "direct_documentation_links_from": [
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/README.md",
-        "theories/becoming/ALIGNMENT-FOUNDATION.md",
-        "theories/becoming/ALIGNMENT-FOUNDATION.zh.md",
-        "theories/becoming/HUMAN-AUDIT-GUIDE.md",
-        "theories/becoming/HUMAN-AUDIT-GUIDE.zh.md",
         "theories/becoming/review/ALIGNMENT-ADDENDUM-2026-11.md"
       ],
       "proof_status": "not_assessed_by_catalogue"
@@ -11762,11 +11742,7 @@
         "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/hard-unknowns-2026-11-24/CONE-HANDOFF-NOTE.md",
         "experiments/hard-unknowns/lean-cone-handoff/README.md",
         "theories/becoming/ALIGNMENT-FOUNDATION.md",
-        "theories/becoming/ALIGNMENT-FOUNDATION.zh.md",
-        "theories/becoming/CANONICAL-MAP.md",
-        "theories/becoming/CANONICAL-MAP.zh.md",
-        "theories/becoming/HUMAN-AUDIT-GUIDE.md",
-        "theories/becoming/HUMAN-AUDIT-GUIDE.zh.md"
+        "theories/becoming/ALIGNMENT-FOUNDATION.zh.md"
       ],
       "proof_status": "not_assessed_by_catalogue"
     },
@@ -13149,8 +13125,6 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/README.md",
         "theories/becoming/ALIGNMENT-FOUNDATION.md",
         "theories/becoming/ALIGNMENT-FOUNDATION.zh.md",
-        "theories/becoming/HUMAN-AUDIT-GUIDE.md",
-        "theories/becoming/HUMAN-AUDIT-GUIDE.zh.md",
         "theories/becoming/review/ALIGNMENT-ADDENDUM-2026-11.md"
       ],
       "proof_status": "not_assessed_by_catalogue"
@@ -13447,8 +13421,6 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/README.md",
         "theories/becoming/ALIGNMENT-FOUNDATION.md",
         "theories/becoming/ALIGNMENT-FOUNDATION.zh.md",
-        "theories/becoming/HUMAN-AUDIT-GUIDE.md",
-        "theories/becoming/HUMAN-AUDIT-GUIDE.zh.md",
         "theories/becoming/review/ALIGNMENT-ADDENDUM-2026-11.md"
       ],
       "proof_status": "not_assessed_by_catalogue"
@@ -13505,8 +13477,6 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/README.md",
         "theories/becoming/ALIGNMENT-FOUNDATION.md",
         "theories/becoming/ALIGNMENT-FOUNDATION.zh.md",
-        "theories/becoming/HUMAN-AUDIT-GUIDE.md",
-        "theories/becoming/HUMAN-AUDIT-GUIDE.zh.md",
         "theories/becoming/review/ALIGNMENT-ADDENDUM-2026-11.md"
       ],
       "proof_status": "not_assessed_by_catalogue"
@@ -13526,8 +13496,6 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/README.zh.md",
         "theories/becoming/ALIGNMENT-FOUNDATION.md",
         "theories/becoming/ALIGNMENT-FOUNDATION.zh.md",
-        "theories/becoming/HUMAN-AUDIT-GUIDE.md",
-        "theories/becoming/HUMAN-AUDIT-GUIDE.zh.md",
         "theories/becoming/chapters/05-COLLECTIVES.md",
         "theories/becoming/review/ALIGNMENT-ADDENDUM-2026-11.md"
       ],
@@ -13647,8 +13615,6 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/README.md",
         "theories/becoming/ALIGNMENT-FOUNDATION.md",
         "theories/becoming/ALIGNMENT-FOUNDATION.zh.md",
-        "theories/becoming/HUMAN-AUDIT-GUIDE.md",
-        "theories/becoming/HUMAN-AUDIT-GUIDE.zh.md",
         "theories/becoming/review/ALIGNMENT-ADDENDUM-2026-11.md"
       ],
       "proof_status": "not_assessed_by_catalogue"
@@ -13779,11 +13745,7 @@
         "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/rule2-recognition-2026-11-25/RULE2-RECOGNITION-NOTE.md",
         "experiments/hard-unknowns/lean-rule2-recognition/README.md",
         "theories/becoming/ALIGNMENT-FOUNDATION.md",
-        "theories/becoming/ALIGNMENT-FOUNDATION.zh.md",
-        "theories/becoming/CANONICAL-MAP.md",
-        "theories/becoming/CANONICAL-MAP.zh.md",
-        "theories/becoming/HUMAN-AUDIT-GUIDE.md",
-        "theories/becoming/HUMAN-AUDIT-GUIDE.zh.md"
+        "theories/becoming/ALIGNMENT-FOUNDATION.zh.md"
       ],
       "proof_status": "not_assessed_by_catalogue"
     },
@@ -13855,8 +13817,6 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/README.md",
         "theories/becoming/ALIGNMENT-FOUNDATION.md",
         "theories/becoming/ALIGNMENT-FOUNDATION.zh.md",
-        "theories/becoming/HUMAN-AUDIT-GUIDE.md",
-        "theories/becoming/HUMAN-AUDIT-GUIDE.zh.md",
         "theories/becoming/review/ALIGNMENT-ADDENDUM-2026-11.md"
       ],
       "proof_status": "not_assessed_by_catalogue"
@@ -14015,11 +13975,7 @@
         "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/rule2-recognition-2026-11-25/RULE2-RECOGNITION-NOTE.md",
         "experiments/hard-unknowns/lean-rule2-recognition/README.md",
         "theories/becoming/ALIGNMENT-FOUNDATION.md",
-        "theories/becoming/ALIGNMENT-FOUNDATION.zh.md",
-        "theories/becoming/CANONICAL-MAP.md",
-        "theories/becoming/CANONICAL-MAP.zh.md",
-        "theories/becoming/HUMAN-AUDIT-GUIDE.md",
-        "theories/becoming/HUMAN-AUDIT-GUIDE.zh.md"
+        "theories/becoming/ALIGNMENT-FOUNDATION.zh.md"
       ],
       "proof_status": "not_assessed_by_catalogue"
     },
@@ -14679,8 +14635,6 @@
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/README.md",
       "direct_documentation_links_from": [
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/README.md",
-        "theories/becoming/ALIGNMENT-FOUNDATION.md",
-        "theories/becoming/ALIGNMENT-FOUNDATION.zh.md",
         "theories/becoming/review/ALIGNMENT-ADDENDUM-2026-11.md"
       ],
       "proof_status": "not_assessed_by_catalogue"
@@ -15340,8 +15294,6 @@
       "direct_documentation_links_from": [
         "RESULTS.md",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/README.md",
-        "theories/becoming/ALIGNMENT-FOUNDATION.md",
-        "theories/becoming/ALIGNMENT-FOUNDATION.zh.md",
         "theories/becoming/HUMAN-AUDIT-GUIDE.md",
         "theories/becoming/HUMAN-AUDIT-GUIDE.zh.md",
         "theories/becoming/review/ALIGNMENT-ADDENDUM-2026-11.md"
@@ -15388,13 +15340,17 @@
       "receipt_bytes_match": true,
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/README.md",
       "direct_documentation_links_from": [
+        "README.md",
+        "README.zh.md",
         "RESULTS.md",
         "theories/becoming/ALIGNMENT-FOUNDATION.md",
         "theories/becoming/ALIGNMENT-FOUNDATION.zh.md",
         "theories/becoming/CANONICAL-MAP.md",
         "theories/becoming/CANONICAL-MAP.zh.md",
         "theories/becoming/HUMAN-AUDIT-GUIDE.md",
-        "theories/becoming/HUMAN-AUDIT-GUIDE.zh.md"
+        "theories/becoming/HUMAN-AUDIT-GUIDE.zh.md",
+        "theories/becoming/ONE-PAGE.md",
+        "theories/becoming/ONE-PAGE.zh.md"
       ],
       "proof_status": "not_assessed_by_catalogue"
     },
@@ -15494,8 +15450,6 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/README.zh.md",
         "theories/becoming/ALIGNMENT-FOUNDATION.md",
         "theories/becoming/ALIGNMENT-FOUNDATION.zh.md",
-        "theories/becoming/HUMAN-AUDIT-GUIDE.md",
-        "theories/becoming/HUMAN-AUDIT-GUIDE.zh.md",
         "theories/becoming/history/ARGUMENTS-M-Z-2026-10-08.md",
         "theories/becoming/history/THE-THEORY-OF-BECOMING-2026-10-20.md",
         "theories/becoming/history/THE-THEORY-OF-BECOMING-2026-10-20.zh.md",
@@ -16847,9 +16801,7 @@
       "group": "core",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
       "direct_documentation_links_from": [
-        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/hard-unknowns-2026-11-24/ROADMAP.md",
-        "theories/becoming/ALIGNMENT-FOUNDATION.md",
-        "theories/becoming/ALIGNMENT-FOUNDATION.zh.md"
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/hard-unknowns-2026-11-24/ROADMAP.md"
       ],
       "proof_status": "not_assessed_by_catalogue"
     },
@@ -16859,10 +16811,7 @@
       "role": "working-source",
       "group": "core",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
-      "direct_documentation_links_from": [
-        "theories/becoming/ALIGNMENT-FOUNDATION.md",
-        "theories/becoming/ALIGNMENT-FOUNDATION.zh.md"
-      ],
+      "direct_documentation_links_from": [],
       "proof_status": "not_assessed_by_catalogue"
     },
     {
@@ -16871,10 +16820,7 @@
       "role": "working-source",
       "group": "core",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
-      "direct_documentation_links_from": [
-        "theories/becoming/ALIGNMENT-FOUNDATION.md",
-        "theories/becoming/ALIGNMENT-FOUNDATION.zh.md"
-      ],
+      "direct_documentation_links_from": [],
       "proof_status": "not_assessed_by_catalogue"
     },
     {
@@ -16883,10 +16829,7 @@
       "role": "working-source",
       "group": "core",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
-      "direct_documentation_links_from": [
-        "theories/becoming/ALIGNMENT-FOUNDATION.md",
-        "theories/becoming/ALIGNMENT-FOUNDATION.zh.md"
-      ],
+      "direct_documentation_links_from": [],
       "proof_status": "not_assessed_by_catalogue"
     },
     {
@@ -18078,8 +18021,6 @@
         "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/hard-unknowns-2026-11-24/ROADMAP.md",
         "experiments/evidence-replay/README.md",
         "experiments/evidence-replay/RESULTS.md",
-        "theories/becoming/ALIGNMENT-FOUNDATION.md",
-        "theories/becoming/ALIGNMENT-FOUNDATION.zh.md",
         "theories/becoming/review/ALIGNMENT-ADDENDUM-2026-11.md"
       ],
       "proof_status": "not_assessed_by_catalogue"
@@ -18104,9 +18045,7 @@
       "direct_documentation_links_from": [
         "RESULTS.md",
         "theories/becoming/ALIGNMENT-FOUNDATION.md",
-        "theories/becoming/ALIGNMENT-FOUNDATION.zh.md",
-        "theories/becoming/HUMAN-AUDIT-GUIDE.md",
-        "theories/becoming/HUMAN-AUDIT-GUIDE.zh.md"
+        "theories/becoming/ALIGNMENT-FOUNDATION.zh.md"
       ],
       "proof_status": "not_assessed_by_catalogue"
     },
@@ -19093,9 +19032,7 @@
       "direct_documentation_links_from": [
         "RESULTS.md",
         "theories/becoming/ALIGNMENT-FOUNDATION.md",
-        "theories/becoming/ALIGNMENT-FOUNDATION.zh.md",
-        "theories/becoming/CANONICAL-MAP.md",
-        "theories/becoming/CANONICAL-MAP.zh.md"
+        "theories/becoming/ALIGNMENT-FOUNDATION.zh.md"
       ],
       "proof_status": "not_assessed_by_catalogue"
     },
@@ -19379,9 +19316,7 @@
       "direct_documentation_links_from": [
         "RESULTS.md",
         "theories/becoming/ALIGNMENT-FOUNDATION.md",
-        "theories/becoming/ALIGNMENT-FOUNDATION.zh.md",
-        "theories/becoming/CANONICAL-MAP.md",
-        "theories/becoming/CANONICAL-MAP.zh.md"
+        "theories/becoming/ALIGNMENT-FOUNDATION.zh.md"
       ],
       "proof_status": "not_assessed_by_catalogue"
     },
@@ -19485,9 +19420,7 @@
         "RESULTS.md",
         "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/lean-unification-u6-2026-11-24/NOTE.md",
         "theories/becoming/ALIGNMENT-FOUNDATION.md",
-        "theories/becoming/ALIGNMENT-FOUNDATION.zh.md",
-        "theories/becoming/HUMAN-AUDIT-GUIDE.md",
-        "theories/becoming/HUMAN-AUDIT-GUIDE.zh.md"
+        "theories/becoming/ALIGNMENT-FOUNDATION.zh.md"
       ],
       "proof_status": "not_assessed_by_catalogue"
     },
@@ -19550,9 +19483,7 @@
       "direct_documentation_links_from": [
         "RESULTS.md",
         "theories/becoming/ALIGNMENT-FOUNDATION.md",
-        "theories/becoming/ALIGNMENT-FOUNDATION.zh.md",
-        "theories/becoming/HUMAN-AUDIT-GUIDE.md",
-        "theories/becoming/HUMAN-AUDIT-GUIDE.zh.md"
+        "theories/becoming/ALIGNMENT-FOUNDATION.zh.md"
       ],
       "proof_status": "not_assessed_by_catalogue"
     },
