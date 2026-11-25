@@ -5,7 +5,7 @@ Reads ``experiments/drain-beyond-the-reward/results/runs/*.json`` and ``VERDICTS
 read-only. Preserves frozen P2/P3 = ``unresolved`` verdicts verbatim.
 
 Tests:
-1. Static-null ``VilleEProcess`` false refutations on zero-selection control ``C1`` across
+1. Static-null ``VilleEProcess`` crossings (``mu0 = 0.12``) on zero-selection control ``C1`` across
    ``separable`` (0/20) vs. ``feedforward`` & ``recurrent`` (shared-parameter gradient drift).
 2. Preserves ``P2`` / ``P3`` causal attribution as ``UNKNOWN_UNRESOLVED`` due to ``C1`` drift.
 3. Computes per-step vs. cumulative L1 checkpoint shifts across 25 checkpoints, contrasting

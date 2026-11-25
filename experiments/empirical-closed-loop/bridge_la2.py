@@ -12,7 +12,7 @@ Reproduces and extracts:
 3. ``in_time`` vs. ``in_time_unread`` control drift: 4/5 control seeds turned on counts alone,
    blocking causal attribution of ``in_time`` turning to loss notes (``UNKNOWN_UNRESOLVED``).
 4. ``PerformativeRecognition`` independent-port effort premise marked ``UNKNOWN_UNRESOLVED``
-   (exemplars are non-independent prompt items; forging efforts were not measured).
+   (port independence across exemplars and forging effort costs were not measured).
 """
 
 from __future__ import annotations

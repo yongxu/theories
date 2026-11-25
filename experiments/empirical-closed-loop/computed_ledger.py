@@ -24,6 +24,7 @@ artifacts, planted-violation checks, and matched control telemetry:
 
 from __future__ import annotations
 
+import json
 import math
 import sys
 from dataclasses import dataclass, field
@@ -51,6 +52,8 @@ VALID_COMPUTED_BUCKETS: tuple[str, ...] = (
     "CONE_UNREFUTABLE_BLIND_SPOT",
     "UNKNOWN_UNRESOLVED",
 )
+
+_FORBIDDEN_BUILTIN_PREDICATES = (bool, int, float, str, bytes, dict, list, tuple, set, object, len)
 
 
 class ComputedLedgerError(ValueError):
@@ -258,8 +261,8 @@ def classify_premise_from_evidence(
     if forbidden_manual_fields is not None:
         reject_manual_bucket_fields(forbidden_manual_fields)
     reject_manual_bucket_fields(bundle.extra_metrics)
-    if not bundle.premise_id.strip() or not bundle.statement.strip():
-        raise ComputedLedgerError("premise_id and statement must be non-empty")
+    if not bundle.premise_id.strip() or not bundle.statement.strip() or not bundle.observer_grain.strip():
+        raise ComputedLedgerError("premise_id, statement, and observer_grain must be non-empty")
 
     _check_no_forbidden_phrases(
         f"{bundle.statement} {bundle.evidence_basis}", bundle.premise_id
@@ -270,28 +273,48 @@ def classify_premise_from_evidence(
     fs = bundle.fiber_split
     seq = bundle.stream
 
-    # Evaluate structural predicate live over raw records and planted violating records.
+    # Evaluate structural predicate live over structured domain records and planted failing records.
     st_n_complete = 0
     st_n_violations = 0
     st_planted_tested = False
     st_planted_caught = False
     st_violation_witnesses: list[Any] = []
     if st is not None:
-        if not callable(st.check_fn):
-            raise ComputedLedgerError(f"{bundle.premise_id}: check_fn must be callable")
+        if not callable(st.check_fn) or st.check_fn in _FORBIDDEN_BUILTIN_PREDICATES:
+            raise ComputedLedgerError(
+                f"{bundle.premise_id}: check_fn must be a non-trivial callable domain predicate"
+            )
         if st.missing_count < 0:
             raise ComputedLedgerError(f"{bundle.premise_id}: missing_count must be >= 0")
-        if any(isinstance(rec, bool) for rec in st.records) or any(
-            isinstance(rec, bool) for rec in st.planted_bad_records
-        ):
-            raise ComputedLedgerError(
-                f"{bundle.premise_id}: StructuralCheckEvidence records must be domain items, not bare booleans"
-            )
+        seen_signatures: set[str] = set()
         for rec in st.records:
+            if not isinstance(rec, Mapping) or len(rec) == 0:
+                raise ComputedLedgerError(
+                    f"{bundle.premise_id}: StructuralCheckEvidence records must be non-empty structured Mappings"
+                )
+            sig = json.dumps(dict(rec), sort_keys=True, default=repr)
+            if sig in seen_signatures:
+                raise ComputedLedgerError(
+                    f"{bundle.premise_id}: duplicate StructuralCheckEvidence record detected"
+                )
+            seen_signatures.add(sig)
             st_n_complete += 1
             if not bool(st.check_fn(rec)):
                 st_n_violations += 1
                 st_violation_witnesses.append(st.witness_fn(rec) if st.witness_fn is not None else rec)
+        for bad_rec in st.planted_bad_records:
+            if not isinstance(bad_rec, Mapping) or len(bad_rec) == 0:
+                raise ComputedLedgerError(
+                    f"{bundle.premise_id}: StructuralCheckEvidence planted_bad_records must be non-empty structured Mappings"
+                )
+        if st.records and st.planted_bad_records:
+            record_keys = set().union(*(rec.keys() for rec in st.records))
+            for bad_rec in st.planted_bad_records:
+                if not set(bad_rec.keys()).issubset(record_keys):
+                    raise ComputedLedgerError(
+                        f"{bundle.premise_id}: planted_bad_records schema keys {sorted(bad_rec.keys())} "
+                        f"not subset of record keys {sorted(record_keys)}"
+                    )
         planted_outcomes = [bool(st.check_fn(rec)) for rec in st.planted_bad_records]
         st_planted_tested = len(planted_outcomes) > 0
         st_planted_caught = any(not ok for ok in planted_outcomes)
@@ -301,9 +324,14 @@ def classify_premise_from_evidence(
                 f"({st_n_complete} + {st.missing_count} != expected_total={st.expected_total})"
             )
 
-    # Validate witness pairs against live corpus source_records, grain_fn, and outcome_fn.
+    # Validate witness pairs against premise grain, live corpus source_records, grain_fn, and outcome_fn.
     valid_witnesses: list[FiberWitnessPair] = []
     if fs is not None:
+        if fs.observer_grain != bundle.observer_grain:
+            raise ComputedLedgerError(
+                f"{bundle.premise_id}: FiberSplitEvidence grain {fs.observer_grain!r} "
+                f"!= premise observer_grain {bundle.observer_grain!r}"
+            )
         if not callable(fs.grain_fn) or not callable(fs.outcome_fn):
             raise ComputedLedgerError(
                 f"{bundle.premise_id}: FiberSplitEvidence requires callable grain_fn and outcome_fn"

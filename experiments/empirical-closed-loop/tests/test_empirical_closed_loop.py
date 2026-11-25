@@ -119,10 +119,45 @@ class AntiGamingLedgerTests(unittest.TestCase):
         self.assertEqual(valid["bucket"], "CONE_UNREFUTABLE_BLIND_SPOT")
         self.assertTrue(valid["witness_pairs"][0]["obs_equal"])
 
+        # Astra Round-3 Blocking #3: valid G0 witness pair attached to G2 premise must fail
+        mismatched_grain = PremiseEvidenceBundle(
+            premise_id="p_fiber_mismatch",
+            statement="Mismatched witness grain must fail.",
+            lean_ref="Becoming.OplaxHistory.FiberViabilitySplit",
+            observer_grain="G2",
+            evidence_basis="test",
+            fiber_split=FiberSplitEvidence(
+                observer_grain="G0",
+                witness_pairs=(
+                    FiberWitnessPair(
+                        observer_grain="G0",
+                        trace_id_a="a",
+                        trace_id_b="b",
+                        obs_a=("x",),
+                        obs_b=("x",),
+                        outcome_a=True,
+                        outcome_b=False,
+                    ),
+                ),
+                blind_channel="G0",
+                required_external_probe="probe",
+                source_records=corpus,
+                grain_fn=lambda r: r["obs"],
+                outcome_fn=lambda r: r["out"],
+            ),
+        )
+        with self.assertRaises(ComputedLedgerError):
+            classify_premise_from_evidence(mismatched_grain)
+
     def test_structural_check_live_execution_and_conflict_precedence(self) -> None:
         # Missing planted failure blocks ARCH_ENFORCED -> UNKNOWN_UNRESOLVED
         no_fail_planted = run_structural_check(
-            [1, 2, 3], lambda x: x > 0, [4], missing_count=0, mechanism="pos", scope_condition="test"
+            [{"id": "r1", "v": 1}, {"id": "r2", "v": 2}, {"id": "r3", "v": 3}],
+            lambda r: r["v"] > 0,
+            [{"id": "p_ok", "v": 4}],
+            missing_count=0,
+            mechanism="pos",
+            scope_condition="test",
         )
         res_vacuous = classify_premise_from_evidence(
             PremiseEvidenceBundle(
@@ -139,7 +174,13 @@ class AntiGamingLedgerTests(unittest.TestCase):
 
         # Concrete violation beats unmeasured_requirements (no hiding behind blockers!)
         viol_st = run_structural_check(
-            [1, -2, 3], lambda x: x > 0, [-1], missing_count=2, mechanism="pos", scope_condition="test"
+            [{"id": "r1", "v": 1}, {"id": "r2", "v": -2}, {"id": "r3", "v": 3}],
+            lambda r: r["v"] > 0,
+            [{"id": "bad", "v": -1}],
+            missing_count=2,
+            mechanism="pos",
+            scope_condition="test",
+            witness_fn=lambda r: r["id"],
         )
         res_viol = classify_premise_from_evidence(
             PremiseEvidenceBundle(
@@ -153,11 +194,16 @@ class AntiGamingLedgerTests(unittest.TestCase):
             )
         )
         self.assertEqual(res_viol["bucket"], "ONLINE_REFUTED")
-        self.assertEqual(res_viol["violation_witnesses"], [-2])
+        self.assertEqual(res_viol["violation_witnesses"], ["r2"])
 
         # Astra Blocking #2 regression: passing structural + missingness + refuting stream CANNOT grant ARCH_ENFORCED
         passing_st = run_structural_check(
-            [1], lambda x: x > 0, [-1], missing_count=0, mechanism="pos", scope_condition="test"
+            [{"id": "r1", "v": 1}],
+            lambda r: r["v"] > 0,
+            [{"id": "bad", "v": -1}],
+            missing_count=0,
+            mechanism="pos",
+            scope_condition="test",
         )
         refuting_seq = SequentialStreamEvidence(
             method="betting_kt",
@@ -204,9 +250,9 @@ class AntiGamingLedgerTests(unittest.TestCase):
                     observer_grain="test",
                     evidence_basis="test",
                     structural=StructuralCheckEvidence(
-                        records=(1,),
+                        records=({"id": "r1", "v": 1},),
                         check_fn="not_callable",
-                        planted_bad_records=(-1,),
+                        planted_bad_records=({"id": "bad", "v": -1},),
                         missing_count=0,
                         mechanism="pos",
                         scope_condition="test",
@@ -227,6 +273,88 @@ class AntiGamingLedgerTests(unittest.TestCase):
                         records=(True,),
                         check_fn=bool,
                         planted_bad_records=(False,),
+                        missing_count=0,
+                        mechanism="pos",
+                        scope_condition="test",
+                    ),
+                )
+            )
+
+        # Astra Round-3 Blocking #2: scalar (1,)*8 + check_fn=bool + planted (0,) + total_count=8 must fail
+        with self.assertRaises(ComputedLedgerError):
+            classify_premise_from_evidence(
+                PremiseEvidenceBundle(
+                    premise_id="p_scalar_ones",
+                    statement="Scalar records cannot stand in for domain items.",
+                    lean_ref="Becoming.PremiseRecognition.archEnforced_slack_handoff",
+                    observer_grain="test",
+                    evidence_basis="test",
+                    structural=StructuralCheckEvidence(
+                        records=(1,) * 8,
+                        check_fn=bool,
+                        planted_bad_records=(0,),
+                        missing_count=0,
+                        mechanism="pos",
+                        scope_condition="test",
+                    ),
+                    attribution=AttributionEvidence(total_count=8),
+                )
+            )
+
+        # Astra Round-3 Blocking #2: duplicate identical dicts ({"ok": 1},)*8 must fail
+        with self.assertRaises(ComputedLedgerError):
+            classify_premise_from_evidence(
+                PremiseEvidenceBundle(
+                    premise_id="p_dup_dicts",
+                    statement="Duplicate identical records must be rejected.",
+                    lean_ref="Becoming.PremiseRecognition.archEnforced_slack_handoff",
+                    observer_grain="test",
+                    evidence_basis="test",
+                    structural=StructuralCheckEvidence(
+                        records=tuple({"ok": 1} for _ in range(8)),
+                        check_fn=lambda r: r["ok"] == 1,
+                        planted_bad_records=({"ok": 0},),
+                        missing_count=0,
+                        mechanism="pos",
+                        scope_condition="test",
+                    ),
+                    attribution=AttributionEvidence(total_count=8),
+                )
+            )
+
+        # Astra Round-3 Blocking #2: distinct dicts with builtin check_fn=bool must fail
+        with self.assertRaises(ComputedLedgerError):
+            classify_premise_from_evidence(
+                PremiseEvidenceBundle(
+                    premise_id="p_builtin_bool",
+                    statement="Builtin bool predicate must be rejected even on structured records.",
+                    lean_ref="Becoming.PremiseRecognition.archEnforced_slack_handoff",
+                    observer_grain="test",
+                    evidence_basis="test",
+                    structural=StructuralCheckEvidence(
+                        records=({"id": "r1"}, {"id": "r2"}),
+                        check_fn=bool,
+                        planted_bad_records=({"id": "r3"},),
+                        missing_count=0,
+                        mechanism="pos",
+                        scope_condition="test",
+                    ),
+                )
+            )
+
+        # Astra Round-3 Blocking #2: planted bad record with disjoint schema keys must fail
+        with self.assertRaises(ComputedLedgerError):
+            classify_premise_from_evidence(
+                PremiseEvidenceBundle(
+                    premise_id="p_disjoint_planted",
+                    statement="Planted record schema must overlap record keys.",
+                    lean_ref="Becoming.PremiseRecognition.archEnforced_slack_handoff",
+                    observer_grain="test",
+                    evidence_basis="test",
+                    structural=StructuralCheckEvidence(
+                        records=({"id": "r1", "v": 1},),
+                        check_fn=lambda r: r.get("v", 0) > 0,
+                        planted_bad_records=({"other_key": 0},),
                         missing_count=0,
                         mechanism="pos",
                         scope_condition="test",
@@ -340,6 +468,20 @@ class FreezeAndIndependentCheckTests(unittest.TestCase):
         dropped_2037["config"]["seeds"] = [s for s in dropped_2037["config"]["seeds"] if s != 2037]
         with self.assertRaises(ValueError):
             ic.verify_sqlite_wal_batch_independently(dropped_2037)
+
+        # Astra Round-3 Blocking #1: renaming mode to unknown value or "pilot" with seed 2037 dropped must fail
+        tampered_mode = copy.deepcopy(dropped_2037)
+        tampered_mode["mode"] = "batch2_tampered"
+        with self.assertRaises(ValueError):
+            ic.verify_sqlite_wal_batch_independently(tampered_mode)
+
+        pilot_spoof = copy.deepcopy(dropped_2037)
+        pilot_spoof["mode"] = "pilot"
+        with self.assertRaises(ValueError):
+            ic.verify_sqlite_wal_batch_independently(pilot_spoof)
+
+        with self.assertRaises(ValueError):
+            ic.verify_sqlite_wal_batch_independently(doc2, expected_mode="batch1")
 
         # Astra Round-2 Blocking #1: swapping seed 2001 arms into seed 2037 must fail (even with edited inner seed)
         swapped_arms = copy.deepcopy(doc2)

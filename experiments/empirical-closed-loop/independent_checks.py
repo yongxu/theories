@@ -577,33 +577,63 @@ def _expected_wal_schedule(seed: int, horizon: int = 60) -> list[tuple[int, int,
 
 
 def verify_sqlite_wal_batch_independently(
-    batch_doc: dict[str, Any], *, freeze_manifest_path: Path | None = None
+    batch_doc: dict[str, Any],
+    *,
+    freeze_manifest_path: Path | None = None,
+    expected_mode: str | None = None,
 ) -> dict[str, Any]:
     """Trace-replay audit and binding paired verdict for a prospective SQLite WAL batch JSON."""
     trials = batch_doc["trials"]
     config = batch_doc["config"]
     mode = str(batch_doc.get("mode", ""))
+    valid_modes = ("pilot", "batch1", "batch2")
+    expected_seeds_by_mode = {
+        "pilot": list(range(1, 7)),
+        "batch1": list(range(1001, 1041)),
+        "batch2": list(range(2001, 2041)),
+    }
+    allowed_controllers = {
+        "wal_size_only",
+        "wal_size_low_wm",
+        "checkpoint_immediate",
+        "ville_checkpoint_v1",
+        "ville_actuation_aware_v2",
+    }
+    if mode not in valid_modes:
+        raise ValueError(f"Unrecognized batch mode {mode!r}; expected one of {valid_modes}")
+    if expected_mode is not None and mode != expected_mode:
+        raise ValueError(f"Batch mode {mode!r} != expected_mode {expected_mode!r}")
+
     budget = int(config["wal_budget_bytes"])
     latency = int(config["actuation_latency_ticks"])
     horizon_ticks = int(config["horizon_ticks"])
     page_size = int(config["page_size_bytes"])
     controllers: list[str] = list(config["controllers"])
+    if not controllers or len(set(controllers)) != len(controllers) or not set(controllers).issubset(allowed_controllers):
+        raise ValueError(f"Invalid controllers list {controllers!r}")
+
     expected_seeds = [int(s) for s in config["seeds"]]
     actual_seeds = [int(tr["seed"]) for tr in trials]
-    if not actual_seeds or actual_seeds != expected_seeds or len(set(actual_seeds)) != len(actual_seeds):
-        raise ValueError("Trial seeds do not match unique config['seeds'] sequence verbatim")
+    if (
+        not actual_seeds
+        or actual_seeds != expected_seeds
+        or actual_seeds != expected_seeds_by_mode[mode]
+        or len(set(actual_seeds)) != len(actual_seeds)
+    ):
+        raise ValueError(
+            f"Trial seeds do not match canonical cohort for mode={mode!r}"
+        )
+
+    if horizon_ticks != 60 or budget != 165_000 or latency != 3 or page_size != 4096:
+        raise ValueError(
+            f"Protocol parameters tampered for {mode!r}: "
+            f"horizon={horizon_ticks}, budget={budget}, latency={latency}, page_size={page_size}"
+        )
 
     if freeze_manifest_path is None and mode in ("batch1", "batch2"):
         freeze_manifest_path = Path(__file__).resolve().parent / (
             "freeze_manifest.json" if mode == "batch1" else "freeze_manifest_batch2.json"
         )
-
-    if mode in ("batch1", "batch2"):
-        if horizon_ticks != 60 or budget != 165_000 or latency != 3 or page_size != 4096:
-            raise ValueError(
-                f"Frozen {mode} protocol parameters tampered: "
-                f"horizon={horizon_ticks}, budget={budget}, latency={latency}, page_size={page_size}"
-            )
 
     if freeze_manifest_path is not None:
         if not freeze_manifest_path.exists():
