@@ -143,5 +143,5 @@
 <text x="978.7" y="1166" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#1c1917">Human Cold Read &amp; Rule 7 Boundary</text>
 <text x="978.7" y="1189" font-size="10.5" text-anchor="middle" fill="#57534e">No independent human review recorded yet</text>
 <text x="978.7" y="1210" font-size="10.5" text-anchor="middle" fill="#57534e">1-hr Audit Guide · 6 Dossiers · Mac-local hold</text>
-<text x="24" y="1262" font-size="10.5" text-anchor="start" fill="#57534e">Generated deterministically by tools/research/architecture_map.py (stdlib only, zero scripts, zero external URLs). Synced to main receipt 20261125T073030.514409Z.</text>
+<text x="24" y="1262" font-size="10.5" text-anchor="start" fill="#57534e">Generated deterministically by tools/research/architecture_map.py (stdlib only, zero scripts, zero external URLs). Live receipt 20261125T073030.514409Z.</text>
 </svg>

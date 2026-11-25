@@ -26,6 +26,8 @@ import sys
 from xml.sax.saxutils import escape
 
 ROOT = Path(__file__).resolve().parents[2]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 OUT_PATHS = {
     'en': ROOT / 'theories' / 'becoming' / 'results' / 'architecture.svg',
     'zh': ROOT / 'theories' / 'becoming' / 'results' / 'architecture.zh.svg',
@@ -452,7 +454,40 @@ SPEC = {
 
 
 def build_svg(lang: str) -> str:
-    s = SPEC[lang]
+    from tools.research import live_metrics
+    m = live_metrics.snapshot(ROOT)
+    ln, pm, rt, at, rc = m['lean'], m['periphery'], m['runtime'], m['atlas'], m['records']
+    s = dict(SPEC[lang])
+    if lang == 'en':
+        s['metrics_1'] = (
+            f"{ln['closure_modules']} closure ({ln['core_modules']} core) · "
+            f"{ln['declarations']} decls · {ln['theorems']} thms · {ln['axioms']} axioms "
+            f"({ln['toolchain']}, run {ln['receipt']}) · {rc['registered']} results ({rc['checked']} checked)"
+        )
+        s['metrics_2'] = (
+            f"{pm['total']} periphery ({pm['mathlib']} Mathlib + {pm['non_mathlib']} non-Mathlib, 0 stale) · "
+            f"{at['dynamics']} dynamics ({at['families']} families) · 66 bound tests · 4 situations · 1,183 crosswalk"
+        )
+        s['rt_sub'] = f"Stylised AI specs + Ville e-process (never log-certified; {rt['tests']} tests)"
+        s['footer'] = (
+            "Generated deterministically by tools/research/architecture_map.py "
+            f"(stdlib only, zero scripts, zero external URLs). Live receipt {ln['receipt']}."
+        )
+    else:
+        s['metrics_1'] = (
+            f"核心：{ln['closure_modules']} 闭包（{ln['core_modules']} 核心）· "
+            f"{ln['declarations']} 声明 · {ln['theorems']} 定理 · {ln['axioms']} 公理"
+            f"（{ln['toolchain']}，回执 {ln['receipt']}）· {rc['registered']} 登记（{rc['checked']} 已核）"
+        )
+        s['metrics_2'] = (
+            f"{pm['total']} 外围（{pm['mathlib']} Mathlib + {pm['non_mathlib']} 非 Mathlib，0 过期）· "
+            f"{at['dynamics']} 条动态（{at['families']} 族）· 66 项绑定检验 · 4 情境 · 1,183 条智慧对照"
+        )
+        s['rt_sub'] = f"AI 拟制规格 + 任意时刻 Ville e-过程（永不凭有限日志认证；{rt['tests']} 单测）"
+        s['footer'] = (
+            "由 tools/research/architecture_map.py 确定性生成（仅用 Python 标准库，不含脚本，无外部链接）。"
+            f"图内中文为 AI 所写，英文与核心回执以 {ln['receipt']} 为准。"
+        )
     svg = SvgBuilder(W, lang, s['title'], s['desc'])
     mx = 24
     inner_w = W - 2 * mx
