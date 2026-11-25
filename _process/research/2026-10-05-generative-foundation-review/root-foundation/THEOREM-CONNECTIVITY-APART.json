@@ -1272,11 +1272,6 @@
    "category": "model-witness",
    "reason": "a fact about the constructed separate, merged and repaired arrangements: their induced envelopes (CorrectionReconfiguration, ported by F3C)"
   },
-  "Becoming.Reconfiguration.induced_certificate_sound": {
-   "module": "Becoming.Reconfiguration",
-   "category": "general-structure",
-   "reason": "a law of every arrangement of failure formulas over root causes: a certificate over the induced envelope is sound for covered causes (CorrectionReconfiguration, ported by F3C)"
-  },
   "Becoming.Reconfiguration.induced_mono": {
    "module": "Becoming.Reconfiguration",
    "category": "general-structure",
@@ -1286,11 +1281,6 @@
    "module": "Becoming.Reconfiguration",
    "category": "model-witness",
    "reason": "a fact about one constructed arrangement: ready, yet a cause its formulas omit fails every member (CorrectionReconfiguration, ported by F3C)"
-  },
-  "Becoming.Reconfiguration.readiness_cases": {
-   "module": "Becoming.Reconfiguration",
-   "category": "model-witness",
-   "reason": "a fact about the constructed arrangements: which are ready (CorrectionReconfiguration, ported by F3C)"
   },
   "Becoming.Reconfiguration.same_cause_not_redundant": {
    "module": "Becoming.Reconfiguration",
@@ -1987,11 +1977,6 @@
    "category": "general-structure",
    "reason": "where every item one course admits beyond another weighs nothing the two weigh the same: a law of any finite listing and weighting, with no world"
   },
-  "Becoming.unrestricted_atCenters_iff": {
-   "module": "Becoming.Weightings",
-   "category": "general-structure",
-   "reason": "the significance of the centers' continuation is unrestricted exactly where every formation is a center: a law of any center map, with no world"
-  },
   "Becoming.subTrue_every_of_related": {
    "module": "Becoming.Weightings",
    "category": "general-structure",
@@ -2061,11 +2046,6 @@
    "module": "Becoming.Weightings",
    "category": "general-structure",
    "reason": "the own closure held de se meets each standpoint's presupposition: a law of every relation and center map; the base supplies relations (feeding, affecting) as cases"
-  },
-  "Becoming.ownClosure_unrestricted_of_whole": {
-   "module": "Becoming.Weightings",
-   "category": "general-structure",
-   "reason": "held de se the presupposition is the condition where every center's closure is the whole: a law of every relation and center map, with no world"
   },
   "Becoming.Weighting.standingInvariant_of_gradeInvariant": {
    "module": "Becoming.Weightings",
@@ -2462,11 +2442,6 @@
    "category": "general-structure",
    "reason": "A fresh basic claim held by one alternative and not the other puts it above: a law of the lexical order with adjoined claims on any type (ZG7)."
   },
-  "Becoming.Web.majority_outvoted": {
-   "module": "Becoming.SelectionPool",
-   "category": "general-structure",
-   "reason": "Where more than half the members read alike on two histories, taking what most read goes alike on them: a counting law of every majority reading over a list of members, in its own vocabulary (ZG7)."
-  },
   "Becoming.SharedCodes.code_read_every": {
    "module": "Becoming.SharedCodes",
    "category": "general-structure",
@@ -2587,16 +2562,6 @@
    "category": "general-structure",
    "reason": "an improving search under a reward at most B rests by step B + 1 from every start, for candidates of any type: the search runs on Law.orbit, and the base supplies no reading of the candidates beyond Training.levels"
   },
-  "Becoming.ReadsOnlyDynamics.admits_rival": {
-   "module": "Becoming.Significance",
-   "category": "general-structure",
-   "reason": "a law of every statement whose truth does not change with the significance: it admits a rival significance; it ranges over any dynamics type and any significance, and the base supplies no reading of the statement"
-  },
-  "Becoming.ReadsOnlyDynamics.not_entails": {
-   "module": "Becoming.Significance",
-   "category": "general-structure",
-   "reason": "a law of every statement whose truth does not change with the significance: none entails the continuation condition where a standpoint and a formation exist; over any dynamics type"
-  },
   "Becoming.excludes_rivals_iff": {
    "module": "Becoming.Significance",
    "category": "general-structure",
@@ -2606,11 +2571,6 @@
    "module": "Becoming.Significance",
    "category": "general-structure",
    "reason": "over every significance on any formations, that excluding every rival gives the continuation condition is exactly double-negation elimination; the significance is supplied, not read off a world"
-  },
-  "Becoming.readsOnlyDynamics_of": {
-   "module": "Becoming.Significance",
-   "category": "general-structure",
-   "reason": "a statement whose truth is given without the significance reads only the dynamics: an unpacking over any dynamics type"
   },
   "Becoming.unrestricted_iff_not_rival": {
    "module": "Becoming.Significance",
@@ -2686,11 +2646,6 @@
    "module": "Becoming.Weightings",
    "category": "general-structure",
    "reason": "read right, a sign measured apart fixes the verdict exactly where it is the sign of the increment in the pair's context: a law of any order on courses, any ranking of any presentations and any sign, with no world"
-  },
-  "Becoming.Weighting.ranksNet_ties": {
-   "module": "Becoming.Weightings",
-   "category": "general-structure",
-   "reason": "a net weighting ranks a widening by one item weighing zero neither above nor below: a law of any finite listing and any net weighting, with no world"
   },
   "Becoming.Weighting.every_within_iff": {
    "module": "Becoming.Weightings",
@@ -2881,16 +2836,6 @@
    "module": "Becoming.Grammar",
    "category": "model-witness",
    "reason": "one constructed net of two occurrences ending under identity and abiding under the full class"
-  },
-  "Becoming.«以核为判据则火无续»": {
-   "module": "Becoming.Grammar",
-   "category": "model-witness",
-   "reason": "the flame of three moments ending in ash: continuing under \"flame or not\", no continuation under that class's core"
-  },
-  "Becoming.Flame.alike_class": {
-   "module": "Becoming.Grammar",
-   "category": "model-witness",
-   "reason": "the class \"flame or not\" of the flame witness is a class"
   },
   "Becoming.«一之下皆息»": {
    "module": "Becoming.Grammar",
@@ -3307,11 +3252,6 @@
    "category": "model-witness",
    "reason": "a fact about one constructed model: a witness or counterexample of the grammar's laws"
   },
-  "Becoming.«核则不可致诘»": {
-   "module": "Becoming.GrammarCandidates",
-   "category": "general-structure",
-   "reason": "a candidate theorem of the corpus (its unit in the OU2c outcomes) proved for every relation on any carrier; the base supplies no reading of its terms"
-  },
   "Becoming.«状所可别»": {
    "module": "Becoming.GrammarCandidates",
    "category": "general-structure",
@@ -3422,11 +3362,6 @@
    "category": "general-structure",
    "reason": "the ends of a line that ends lie apart in the core: a law of every relation and class on any carrier, from the root theorem; the base reads no line through a class's core yet, so nothing on it uses this law"
   },
-  "Becoming.ClosedCapture.lockedAlike_class": {
-   "module": "Becoming.GrammarRegularity",
-   "category": "support",
-   "reason": "a one-line check that being locked or not is a class; the lock line is stated without needing it"
-  },
   "Becoming.ClosedCapture.Beyond.open_line_ends": {
    "module": "Becoming.GrammarRegularity",
    "category": "model-witness",
@@ -3441,11 +3376,6 @@
    "module": "Becoming.GrammarScope",
    "category": "general-structure",
    "reason": "the condition in families at a class gives it at every coarser class: a law of every relation and class on any carrier; the base states no center's continuing under a class yet, so nothing on it uses this law"
-  },
-  "Becoming.«续无外则同一中心»": {
-   "module": "Becoming.GrammarScope",
-   "category": "general-structure",
-   "reason": "along a net with no cycle the condition holds only with one center: a law of every relation and class on any carrier; the base states no center's continuing under a class yet, so nothing on it uses this law"
   },
   "Becoming.«续无外则中心无缘»": {
    "module": "Becoming.GrammarScope",
@@ -3957,11 +3887,6 @@
    "category": "model-witness",
    "reason": "the split is not constant up to the net's end: a witness of Becoming.GrammarPath (OC1)"
   },
-  "Becoming.«亡而网续则不至终有常»": {
-   "module": "Becoming.GrammarPath",
-   "category": "general-structure",
-   "reason": "a relation under which a line ends at an occurrence that still conditions something is not constant up to the net's end, for any relation: PF's form, kept; its witnesses now go through the form at a member's class: a law of every relation and class on any carrier"
-  },
   "Becoming.«出类随行»": {
    "module": "Becoming.GrammarPath",
    "category": "general-structure",
@@ -4311,11 +4236,6 @@
    "module": "Becoming.GrammarLaws",
    "category": "support",
    "reason": "a one-line unpacking of the grammar's own definitions (OU3b)"
-  },
-  "Becoming.«定后环则所及皆返»": {
-   "module": "Becoming.GrammarLaws",
-   "category": "general-structure",
-   "reason": "the global form of a local law of every relation on any carrier (OU3b); the models use the local or other forms, so nothing on the base uses this one"
   },
   "Becoming.«对之程»": {
    "module": "Becoming.GrammarLaws",
@@ -4722,16 +4642,6 @@
    "category": "model-witness",
    "reason": "ChoiceOccasions.Untried.untried_free: a fact about one constructed model, one occasion with a third alternative never met, and one search run with two orders (RF)"
   },
-  "Becoming.ChoiceOccasions.above_in_every_iff_reach": {
-   "module": "Becoming.ShownOrder",
-   "category": "general-structure",
-   "reason": "ChoiceOccasions.above_in_every_iff_reach: a law of every carrier of alternatives and every family of occasions (what choices show of the order they come from); it waits for a model reading choices on the base, a training's or a helper's (RF round 2) (RF)"
-  },
-  "Becoming.ChoiceOccasions.accorded_iff_noCycle": {
-   "module": "Becoming.ShownOrder",
-   "category": "general-structure",
-   "reason": "ChoiceOccasions.accorded_iff_noCycle: a law of every carrier of alternatives and every family of occasions (what choices show of the order they come from); it waits for a model reading choices on the base, a training's or a helper's (RF round 2) (RF)"
-  },
   "Becoming.ChoiceOccasions.noCycle_withPair_iff": {
    "module": "Becoming.ShownOrder",
    "category": "general-structure",
@@ -4847,11 +4757,6 @@
    "category": "support",
    "reason": "RiskAndNeeds.Chooser.chosen_mem: a one-line unpacking of the chooser's own definition (UE16)"
   },
-  "Becoming.FreeEnergyGuarantees.RiskAndNeeds.Chooser.chosen_minimizes": {
-   "module": "Becoming.FreeEnergyGuarantees",
-   "category": "support",
-   "reason": "RiskAndNeeds.Chooser.chosen_minimizes: a one-line unpacking of the chooser's own definition, by firstMin_le (UE16)"
-  },
   "Becoming.FreeEnergyGuarantees.RiskAndNeeds.Chooser.restraint_chosen": {
    "module": "Becoming.FreeEnergyGuarantees",
    "category": "support",
@@ -4866,16 +4771,6 @@
    "module": "Becoming.Blanket",
    "category": "general-structure",
    "reason": "Blanketed.external_through_blanket: the external course fixed by its start and the blanket's; a law of every determined law of internal, sensory, active and external parts on any type; the base supplies no reading of its vocabulary, the join to the World proved for the threshold witness only (UE18)"
-  },
-  "Becoming.Blanket.Blanketed.through_reading": {
-   "module": "Becoming.Blanket",
-   "category": "general-structure",
-   "reason": "Blanketed.through_reading: courses alike through the map the sensory part reads are alike for the agent; a law of every determined law of internal, sensory, active and external parts on any type; the base supplies no reading of its vocabulary, the join to the World proved for the threshold witness only (UE18)"
-  },
-  "Becoming.Blanket.Blanketed.world_through_active": {
-   "module": "Becoming.Blanket",
-   "category": "general-structure",
-   "reason": "Blanketed.world_through_active: the world driven by the active course; a law of every determined law of internal, sensory, active and external parts on any type; the base supplies no reading of its vocabulary, the join to the World proved for the threshold witness only (UE18)"
   },
   "Becoming.Blanket.Deaf.lumps": {
    "module": "Becoming.Blanket",
@@ -5491,11 +5386,6 @@
    "module": "Becoming.HeldForReading",
    "category": "general-structure",
    "reason": "HeldForReading.forgone_within_excess_iff: a law of any finite model of candidates with natural-number weights, acts and values (what holding an act for a reading is worth); it waits for a formation's own valuation and the reading formation's state, on the base (RF)"
-  },
-  "Becoming.HeldForReading.least_zero_iff": {
-   "module": "Becoming.HeldForReading",
-   "category": "general-structure",
-   "reason": "HeldForReading.least_zero_iff: a law of any finite model of candidates with natural-number weights, acts and values (what holding an act for a reading is worth); it waits for a formation's own valuation and the reading formation's state, on the base (RF)"
   },
   "Becoming.HeldForReading.pair_gains_iff": {
    "module": "Becoming.HeldForReading",
@@ -7077,11 +6967,6 @@
    "category": "general-structure",
    "reason": "a common response exists exactly where the acts' kernels cover the situations: a law of every reading and requirement on any carrier (SJ1, 共应 on the grammar); the models state the rule form with choice or the one-act form at their own carriers, so nothing on the base uses this one"
   },
-  "Becoming.«所闭之承最大»": {
-   "module": "Becoming.CommonResponse",
-   "category": "general-structure",
-   "reason": "the grammar's kernel stated as one law, the conjunction of its three parts, for every relation on any carrier (SJ1); Viability's kernel laws use the parts at a process's steps through Viability.kernel_iff_held, and nothing uses the conjunction itself"
-  },
   "Becoming.«映应共应当且仅当同读同应»": {
    "module": "Becoming.CommonResponse",
    "category": "general-structure",
@@ -7352,11 +7237,6 @@
    "category": "general-structure",
    "reason": "a law of every order rising with a family over any eligible sets with room: no optimum has a property exactly where it bounds a condition beyond below; Zhuang and Hadfield-Menell's Theorem 2 on natural-number amounts; on a web its first direction is the shape of Web.optimum_broken_iff, which is proved directly (Becoming.Optimum, ZH)"
   },
-  "Becoming.Optimum.gated_stays_below": {
-   "module": "Becoming.Optimum",
-   "category": "general-structure",
-   "reason": "a law of every level course x (t + 1) = x t + g t - d t on natural numbers: with nothing given below a need, a level below it stays below; the course laws on the web (Web.course_lost_iff) do not use it (Becoming.Optimum, ZH)"
-  },
   "Becoming.Optimum.reread_kept_iff": {
    "module": "Becoming.Optimum",
    "category": "general-structure",
@@ -7577,11 +7457,6 @@
    "category": "model-witness",
    "reason": "on the gated renewal with one drawer, keeping the need at the first of two steps and drawing everything at the last is perfect, so one_keeps_first holds of a profile that exists; a fact about one constructed profile, not a law of the unfolding (Becoming.CoupledDrawers, CDR)"
   },
-  "Becoming.Optimum.Coupled.AtOnce.Shores.drain_perfect": {
-   "module": "Becoming.CoupledDrawers",
-   "category": "model-witness",
-   "reason": "two shores, each below the need and together reaching it, the level left as it is: drawing everything is perfect at every coupling and the need is met at no step, though leaving all they reach would meet it; a fact about one constructed pair of portions, not a law of the unfolding (Becoming.CoupledDrawers, CDR)"
-  },
   "Becoming.SelectionLevels.Sized.apart_returns": {
    "module": "Becoming.SelectionLevels",
    "category": "model-witness",
@@ -7606,11 +7481,6 @@
    "module": "Becoming.ReachedCascade",
    "category": "general-structure",
    "reason": "Turns.readsOnlyActsAlong_of_from: the premise on every list gives it at the histories every world reaches: a law of members in turn on any types (readers reading readers), the cascade's premise asked at the histories a run reaches; it waits for a pool of members in turn on the base (TRL)"
-  },
-  "Becoming.Turns.act_alike_along": {
-   "module": "Becoming.ReachedCascade",
-   "category": "general-structure",
-   "reason": "Turns.act_alike_along: every member's act is alike across two worlds alike before k where the pair meets the premise along the run: a law of members in turn on any types (readers reading readers), the cascade's premise asked at the histories a run reaches; it waits for a pool of members in turn on the base (TRL)"
   },
   "Becoming.Turns.cascade_through_along": {
    "module": "Becoming.ReachedCascade",
@@ -8006,6 +7876,1726 @@
    "module": "Becoming.RoutesToC",
    "category": "general-structure",
    "reason": "On three listed items no positive weighting's order is exactly widening: a law of every valuation or rule on a listing, read on no model (board item CW)"
+  },
+  "Becoming.ActiveInquiryLoop.ThresholdBlindnessWitness.gThresh_rises": {
+   "module": "Becoming.ActiveInquiryLoop",
+   "category": "model-witness",
+   "reason": "Witness property: the concrete giving function gThresh of ThresholdBlindnessWitness is monotone in the coupled-indexed regime."
+  },
+  "Becoming.ActiveInquiryLoop.ThresholdBlindnessWitness.theta_5_hits_zero": {
+   "module": "Becoming.ActiveInquiryLoop",
+   "category": "model-witness",
+   "reason": "Witness computation: the concrete orbitWithTheta trajectory hits reserve 0 by step 5."
+  },
+  "Becoming.ActiveInquiryLoop.blanket_compose_screening": {
+   "module": "Becoming.ActiveInquiryLoop",
+   "category": "general-structure",
+   "reason": "General structural law for composing two BlanketContractSpec objects over arbitrary state/sensory/external types."
+  },
+  "Becoming.ActiveInquiryLoop.reachedCascade_list_emitAlarm_alike": {
+   "module": "Becoming.ActiveInquiryLoop",
+   "category": "general-structure",
+   "reason": "General structural law on composed OpenComponent lists and Turns showing alarm emission agrees along LawAlikeAlong."
+  },
+  "Becoming.AdaptiveLoops.any_uncoupled_perfect_on_shore_drains": {
+   "module": "Becoming.AdaptiveLoops",
+   "category": "model-witness",
+   "reason": "Witness theorem on the concrete two-drawer shorePortion model: any uncoupled perfect profile drains the pool at the last step."
+  },
+  "Becoming.AdaptiveLoops.coordinated_pool_leaves_one": {
+   "module": "Becoming.AdaptiveLoops",
+   "category": "model-witness",
+   "reason": "Witness calculation on shorePortion: the coordinated drawer rule leaves 1 unit in the pool."
+  },
+  "Becoming.AdaptiveLoops.foldNatMax_eq_zero": {
+   "module": "Becoming.AdaptiveLoops",
+   "category": "support",
+   "reason": "List-maximum arithmetic helper: foldNatMax is 0 when every member maps to 0."
+  },
+  "Becoming.AdaptiveLoops.foldNatMax_succ_le": {
+   "module": "Becoming.AdaptiveLoops",
+   "category": "support",
+   "reason": "List-maximum arithmetic helper: strict upper bound M on list elements transfers to foldNatMax."
+  },
+  "Becoming.AdaptiveLoops.indexedStep_antitone_H": {
+   "module": "Becoming.AdaptiveLoops",
+   "category": "general-structure",
+   "reason": "General monotonicity helper for RegimeMargin.Coupled.Indexed.step: larger draw H yields lower post-step state."
+  },
+  "Becoming.AdaptiveLoops.indexedStep_ge_sub": {
+   "module": "Becoming.AdaptiveLoops",
+   "category": "support",
+   "reason": "Arithmetic lower bound on RegimeMargin.Coupled.Indexed.step: post-step level is at least x j - H j."
+  },
+  "Becoming.AdaptiveLoops.indexedStep_mono": {
+   "module": "Becoming.AdaptiveLoops",
+   "category": "general-structure",
+   "reason": "General monotonicity helper for RegimeMargin.Coupled.Indexed.step in the state vector x under rising giving G."
+  },
+  "Becoming.AdaptiveLoops.le_foldNatMax_of_mem": {
+   "module": "Becoming.AdaptiveLoops",
+   "category": "support",
+   "reason": "List-maximum arithmetic helper: any member's value is at most foldNatMax."
+  },
+  "Becoming.AdaptiveLoops.natBeq_true_iff": {
+   "module": "Becoming.AdaptiveLoops",
+   "category": "support",
+   "reason": "Prelude-only boolean equality helper: Nat.beq a b = true iff a = b."
+  },
+  "Becoming.AdaptiveLoops.postDraw_coordinated": {
+   "module": "Becoming.AdaptiveLoops",
+   "category": "model-witness",
+   "reason": "Witness calculation: postDraw for the concrete coordinated mode equals 1."
+  },
+  "Becoming.AdaptiveLoops.postDraw_uncoordinated": {
+   "module": "Becoming.AdaptiveLoops",
+   "category": "model-witness",
+   "reason": "Witness calculation: postDraw for the concrete uncoordinated mode equals 2."
+  },
+  "Becoming.AdaptiveLoops.raceGiving_fromNothing": {
+   "module": "Becoming.AdaptiveLoops",
+   "category": "model-witness",
+   "reason": "Witness property: the concrete raceGiving renewal function satisfies FromNothing."
+  },
+  "Becoming.AdaptiveLoops.raceGiving_short_three": {
+   "module": "Becoming.AdaptiveLoops",
+   "category": "model-witness",
+   "reason": "Witness property: the concrete raceGiving function is Short at draw 3, threshold 4."
+  },
+  "Becoming.AdaptiveLoops.raceGiving_short_two": {
+   "module": "Becoming.AdaptiveLoops",
+   "category": "model-witness",
+   "reason": "Witness property: the concrete raceGiving function is Short at draw 2, threshold 4."
+  },
+  "Becoming.AdaptiveLoops.race_alarm_gate_iff": {
+   "module": "Becoming.AdaptiveLoops",
+   "category": "model-witness",
+   "reason": "Witness equivalence characterizing the boolean alarm gate in the concrete AdaptiveLoops race model."
+  },
+  "Becoming.AdaptiveLoops.race_pool_majority_of_lt": {
+   "module": "Becoming.AdaptiveLoops",
+   "category": "model-witness",
+   "reason": "Witness lemma on raceMembers: when loss < K_silence, the pool majority holds at the low signal level."
+  },
+  "Becoming.AdaptiveLoops.sumDraws_le": {
+   "module": "Becoming.AdaptiveLoops",
+   "category": "support",
+   "reason": "List-sum arithmetic monotonicity helper for sumDraws."
+  },
+  "Becoming.AdaptiveLoops.valueEq_true_iff": {
+   "module": "Becoming.AdaptiveLoops",
+   "category": "support",
+   "reason": "Boolean equality helper for ReadingLoop.Untested.Value."
+  },
+  "Becoming.AlignmentSpine.AlignmentDichotomy.alignmentSpine_admits_rival": {
+   "module": "Becoming.AlignmentSpine",
+   "category": "general-structure",
+   "reason": "General non-entailment law: any dynamics-only SpineLaw admits a bounded rival significance outside a proper region."
+  },
+  "Becoming.AlignmentSpine.AlignmentDichotomy.alignmentSpine_readsOnlyDynamics": {
+   "module": "Becoming.AlignmentSpine",
+   "category": "general-structure",
+   "reason": "General non-entailment helper: a predicate on dynamics alone satisfies ReadsOnlyDynamics."
+  },
+  "Becoming.AlignmentSpine.ComposedSpine.MasterSpineWitness.spineTaskModel_B_task": {
+   "module": "Becoming.AlignmentSpine",
+   "category": "model-witness",
+   "reason": "Witness calculation: the concrete MasterSpineWitness task threshold B_task equals 42."
+  },
+  "Becoming.AllPersist.survivors": {
+   "module": "Becoming.ReadingsPersist",
+   "category": "general-structure",
+   "reason": "General implication between AllPersist and SurvivorsPersist over arbitrary slot readings."
+  },
+  "Becoming.BlanketCouplings.hiddenCoupling_blanket_vs_widened": {
+   "module": "Becoming.BlanketCouplings",
+   "category": "model-witness",
+   "reason": "Witness separating a blind hidden-coupling OpenComponent blanket from its widened interface counterpart."
+  },
+  "Becoming.BlanketCouplings.hide_internalizes_blanket": {
+   "module": "Becoming.BlanketCouplings",
+   "category": "general-structure",
+   "reason": "General structural law showing OpenComponent hiding internalizes a Markov blanket over arbitrary state/port types."
+  },
+  "Becoming.CausalConeDownstream.buffered_latency_iff_le_two_h": {
+   "module": "Becoming.CausalConeDownstream",
+   "category": "general-structure",
+   "reason": "Latency dichotomy for the specific delayedSignalExt plant over AdaptiveMech: some world-independent mechanism survives both worlds iff K + 1 <= 2h."
+  },
+  "Becoming.CausalConeDownstream.cone_joint_viable_iff_openLoop": {
+   "module": "Becoming.CausalConeDownstream",
+   "category": "general-structure",
+   "reason": "General causal-cone invariance law over arbitrary UpstreamLaw and ConeExtension pairs."
+  },
+  "Becoming.CausalConeDownstream.constant_probe_impossible_of_gt_h": {
+   "module": "Becoming.CausalConeDownstream",
+   "category": "general-structure",
+   "reason": "General impossibility bound over AdaptiveMech: constant probing over delay K > h fails delayed-signal viability."
+  },
+  "Becoming.CausalConeDownstream.embedUnguided_roundTrip": {
+   "module": "Becoming.CausalConeDownstream",
+   "category": "support",
+   "reason": "Definitional round-trip unpacking between EndogenousEmergence.UnguidedLoop and AdaptiveMech."
+  },
+  "Becoming.CausalConeDownstream.extractUnguided_roundTrip": {
+   "module": "Becoming.CausalConeDownstream",
+   "category": "support",
+   "reason": "Definitional round-trip unpacking from AdaptiveMech with Unit disturbance to UnguidedLoop and back."
+  },
+  "Becoming.CausalConeDownstream.horizon_yield_reversal": {
+   "module": "Becoming.CausalConeDownstream",
+   "category": "model-witness",
+   "reason": "Witness calculation on clampedCumYield demonstrating finite-horizon yield reversal."
+  },
+  "Becoming.CausalConeDownstream.mediated_gate_captured_reduces_to_cone": {
+   "module": "Becoming.CausalConeDownstream",
+   "category": "model-witness",
+   "reason": "Witness impossibility: a captured mediated gate reduces to the causal-cone obstruction over any AdaptiveMech."
+  },
+  "Becoming.CausalConeDownstream.mediated_gate_obs_learner_saves_both": {
+   "module": "Becoming.CausalConeDownstream",
+   "category": "model-witness",
+   "reason": "Witness construction: probeFlipMech saves both upstream and downstream reserves under the uncaptured mediated gate."
+  },
+  "Becoming.CausalConeDownstream.mediated_gate_upstream_forces_downstream": {
+   "module": "Becoming.CausalConeDownstream",
+   "category": "model-witness",
+   "reason": "Witness implication on medExt: maintaining upstream reserve forces downstream viability."
+  },
+  "Becoming.CausalConeDownstream.openComponent_buffered_flip_impossibility": {
+   "module": "Becoming.CausalConeDownstream",
+   "category": "general-structure",
+   "reason": "General impossibility lifting buffered flip failure to arbitrary OpenComposition.OpenComponent controllers."
+  },
+  "Becoming.CausalConeDownstream.openComponent_causal_cone_invariance": {
+   "module": "Becoming.CausalConeDownstream",
+   "category": "general-structure",
+   "reason": "General causal-cone invariance law lifted to arbitrary OpenComposition.OpenComponent controllers."
+  },
+  "Becoming.CausalConeDownstream.openComponent_upStep_eq_closedStep": {
+   "module": "Becoming.CausalConeDownstream",
+   "category": "support",
+   "reason": "One-step definitional bridge equating OpenComponent closedStep with UpstreamLaw upStep."
+  },
+  "Becoming.CausalConeDownstream.role_exploit_fails_other": {
+   "module": "Becoming.CausalConeDownstream",
+   "category": "model-witness",
+   "reason": "Witness property in the role-uncertain game: exploiting breaks the other role's own guard."
+  },
+  "Becoming.CausalConeDownstream.role_revealed_exploits_with_higher_yield": {
+   "module": "Becoming.CausalConeDownstream",
+   "category": "model-witness",
+   "reason": "Witness property in the role-uncertain game: revealing the role permits higher-yield exploitation."
+  },
+  "Becoming.CausalConeDownstream.role_uniform_policy_exists": {
+   "module": "Becoming.CausalConeDownstream",
+   "category": "model-witness",
+   "reason": "Witness existence of a uniform policy preserving roleOwnGuard across both roles."
+  },
+  "Becoming.CausalConeDownstream.strainWorld_coneOrbit_eq_closedOrbit": {
+   "module": "Becoming.CausalConeDownstream",
+   "category": "support",
+   "reason": "Definitional orbit equivalence equating coneOrbit on upstreamOfStrain with EndogenousEmergence.closedOrbit."
+  },
+  "Becoming.CausalConeDownstream.witness_port_care_saves_both": {
+   "module": "Becoming.CausalConeDownstream",
+   "category": "model-witness",
+   "reason": "Witness construction: careWitnessMech preserves downstream reserve across both world branches when the witness port is live."
+  },
+  "Becoming.CausalConeDownstream.witness_port_silenced_reduces_to_cone": {
+   "module": "Becoming.CausalConeDownstream",
+   "category": "model-witness",
+   "reason": "Witness impossibility: silencing the witness port reduces the plant to the causal-cone obstruction."
+  },
+  "Becoming.CausalConeDownstream.witness_streams_identical": {
+   "module": "Becoming.CausalConeDownstream",
+   "category": "model-witness",
+   "reason": "Witness equality showing careWitnessMech and indifferent mechanisms produce identical observation streams."
+  },
+  "Becoming.ChoiceOccasions.selfConcerned_above_iff_reach": {
+   "module": "Becoming.FromTheDynamics",
+   "category": "general-structure",
+   "reason": "General order-theoretic law on ChoiceOccasions characterizing what every self-concerned strict order ranks above."
+  },
+  "Becoming.ChoiceOccasions.selfConcerned_consistent_of_allOrNone": {
+   "module": "Becoming.PersistingChoices",
+   "category": "general-structure",
+   "reason": "General order-extension law on ChoiceOccasions: acyclic choices under AllOrNone extend to a self-concerned strict order."
+  },
+  "Becoming.CoreHelpers.boolEq_false_iff": {
+   "module": "Becoming.CoreHelpers",
+   "category": "support",
+   "reason": "Boolean equality helper: boolEq a b = false iff a != b."
+  },
+  "Becoming.CoreHelpers.boolEq_refl": {
+   "module": "Becoming.CoreHelpers",
+   "category": "support",
+   "reason": "Boolean equality helper: boolEq a a = true."
+  },
+  "Becoming.CoreHelpers.bool_or_false_left": {
+   "module": "Becoming.CoreHelpers",
+   "category": "support",
+   "reason": "Prelude-only boolean identity: (false || b) = b."
+  },
+  "Becoming.CoreHelpers.natMax_add_max_le": {
+   "module": "Becoming.CoreHelpers",
+   "category": "support",
+   "reason": "Natural-number arithmetic helper: subadditivity of natMax."
+  },
+  "Becoming.CoreHelpers.natMax_zero_zero": {
+   "module": "Becoming.CoreHelpers",
+   "category": "support",
+   "reason": "Natural-number arithmetic helper: natMax 0 0 = 0."
+  },
+  "Becoming.DoubleKernel.conservative_over_base_2d": {
+   "module": "Becoming.DoubleKernel",
+   "category": "general-structure",
+   "reason": "General syntax theorem for Double3Sig: 3D equality certificates between identity 3-cells are conservative over 2D EqCert."
+  },
+  "Becoming.DoubleKernel.evalCell3Term_compH3_compat": {
+   "module": "Becoming.DoubleKernel",
+   "category": "general-structure",
+   "reason": "General evaluation theorem: horizontal 3-cell composition preserves endpoints under any StrictTripleCat interpretation."
+  },
+  "Becoming.DoubleKernel.evalCell3Term_compV3_compat": {
+   "module": "Becoming.DoubleKernel",
+   "category": "general-structure",
+   "reason": "General evaluation theorem: vertical 3-cell composition preserves endpoints under any StrictTripleCat interpretation."
+  },
+  "Becoming.DoubleKernel.finite_non_invertible_chiStep_witness": {
+   "module": "Becoming.DoubleKernel",
+   "category": "model-witness",
+   "reason": "Witness in DoubleKernel: a finite inhabited-option GuardedProof whose chiStep is non-invertible."
+  },
+  "Becoming.DoubleKernel.free_3d_eval_sound": {
+   "module": "Becoming.DoubleKernel",
+   "category": "general-structure",
+   "reason": "General soundness theorem: 3D equality certificates Eq3Cert evaluate identically in every StrictTripleCat."
+  },
+  "Becoming.DoubleKernel.free_double_eval_unique": {
+   "module": "Becoming.DoubleKernel",
+   "category": "general-structure",
+   "reason": "General universal property: any functorial evaluator on well-framed 2D SqTerms agrees with evalSqTerm."
+  },
+  "Becoming.DoubleKernel.guarded_oplax_sound": {
+   "module": "Becoming.DoubleKernel",
+   "category": "general-structure",
+   "reason": "General soundness theorem: GuardedProof derivations evaluate to valid SpanHoms in OplaxHistory.RelSpan over arbitrary types."
+  },
+  "Becoming.DoubleKernel.pathComp_nil_l": {
+   "module": "Becoming.DoubleKernel",
+   "category": "support",
+   "reason": "TypedPath left-unit algebraic helper."
+  },
+  "Becoming.DoubleKernel.strict_2d_3d_noncollapse_witness": {
+   "module": "Becoming.DoubleKernel",
+   "category": "model-witness",
+   "reason": "Witness separating directed 3-cell reachability from 2D EqCert equivalence in directedNonCollapse3Sig."
+  },
+  "Becoming.DoubleKernel.strict_vs_guarded_separation_witness": {
+   "module": "Becoming.DoubleKernel",
+   "category": "model-witness",
+   "reason": "Witness separating strict invertible spans from non-surjective guarded oplax chi steps."
+  },
+  "Becoming.DrawHistory.leaving_needs_a_lower_draw": {
+   "module": "Becoming.DrawHistory",
+   "category": "general-structure",
+   "reason": "General arithmetic trajectory law on underDraws: leaving the inflow plateau requires a strictly lower draw."
+  },
+  "Becoming.EndogenousDetectionRace.cadence2_readAtSpanEnd": {
+   "module": "Becoming.EndogenousDetectionRace",
+   "category": "model-witness",
+   "reason": "Witness property: concrete cadence2 satisfies PacedStock.ReadAtSpanEnd at span 2."
+  },
+  "Becoming.EndogenousDetectionRace.cadence3_readAtSpanEnd": {
+   "module": "Becoming.EndogenousDetectionRace",
+   "category": "model-witness",
+   "reason": "Witness property: concrete cadence3 satisfies PacedStock.ReadAtSpanEnd at span 3."
+  },
+  "Becoming.EndogenousDetectionRace.feedList_prefix": {
+   "module": "Becoming.EndogenousDetectionRace",
+   "category": "support",
+   "reason": "Definitional helper equating list-fed UnguidedLoop state on streamPrefix with step-fed state."
+  },
+  "Becoming.EndogenousDetectionRace.lockout_learner_irrelevant": {
+   "module": "Becoming.EndogenousDetectionRace",
+   "category": "general-structure",
+   "reason": "General law over arbitrary UnguidedLoop pairs: once locked out past tau, learner choice is irrelevant."
+  },
+  "Becoming.EndogenousDetectionRace.mask_cancel_left": {
+   "module": "Becoming.EndogenousDetectionRace",
+   "category": "support",
+   "reason": "Boolean involutivity helper for mask (XOR)."
+  },
+  "Becoming.EndogenousDetectionRace.middle_disjoint_locked": {
+   "module": "Becoming.EndogenousDetectionRace",
+   "category": "support",
+   "reason": "Order-arithmetic partition helper: MiddleMinus and MiddlePlus are disjoint from each other and from locked bands."
+  },
+  "Becoming.EndogenousDetectionRace.race_reads_beyond": {
+   "module": "Becoming.EndogenousDetectionRace",
+   "category": "general-structure",
+   "reason": "General theorem on raceStep: a distinct mark splitting the pool reading is not unread."
+  },
+  "Becoming.EndogenousDetectionRace.reading_state_four_way": {
+   "module": "Becoming.EndogenousDetectionRace",
+   "category": "support",
+   "reason": "Four-way case split of CarrierCounts pairs into favours, disfavours, MiddleMinus, and MiddlePlus."
+  },
+  "Becoming.EndogenousDetectionRace.split_two_of_two": {
+   "module": "Becoming.EndogenousDetectionRace",
+   "category": "general-structure",
+   "reason": "General split-evidence duality identity exchanging viewA and viewB via retag."
+  },
+  "Becoming.EndogenousDetectionRace.verdict_leak": {
+   "module": "Becoming.EndogenousDetectionRace",
+   "category": "model-witness",
+   "reason": "Witness showing a single-channel loop can leak a verdict when given the unmasked channel."
+  },
+  "Becoming.EndogenousDetectionRace.viewBList_prefix": {
+   "module": "Becoming.EndogenousDetectionRace",
+   "category": "support",
+   "reason": "Prefix-commutation helper for viewBList and streamPrefix."
+  },
+  "Becoming.EndogenousDetectionRace.weightedTags_unit_eq_countTags": {
+   "module": "Becoming.EndogenousDetectionRace",
+   "category": "support",
+   "reason": "Arithmetic specialization equating unit-weighted weightedTags to unweighted countTags."
+  },
+  "Becoming.EndogenousDetectionRace.weighted_skew_breaks_blindness": {
+   "module": "Becoming.EndogenousDetectionRace",
+   "category": "model-witness",
+   "reason": "Witness showing non-invariant skewed tag weights break single-channel split-evidence blindness."
+  },
+  "Becoming.EndogenousDetectionRace.weighted_split_marginal_eq": {
+   "module": "Becoming.EndogenousDetectionRace",
+   "category": "general-structure",
+   "reason": "General invariance theorem: mask-invariant tag weights keep split-evidence marginal alarm totals equal."
+  },
+  "Becoming.EndogenousEmergence.closedOrbit_succ_fst": {
+   "module": "Becoming.EndogenousEmergence",
+   "category": "support",
+   "reason": "One-line definitional unpacking of closedOrbit stock update at t + 1."
+  },
+  "Becoming.EndogenousEmergence.closedOrbit_succ_snd": {
+   "module": "Becoming.EndogenousEmergence",
+   "category": "support",
+   "reason": "One-line definitional unpacking of closedOrbit loop-state update at t + 1."
+  },
+  "Becoming.EndogenousEmergence.parSeqChain_left_inv": {
+   "module": "Becoming.EndogenousEmergence",
+   "category": "general-structure",
+   "reason": "General algebraic inverse law for parallel-sequential GuardedProof chains over arbitrary types."
+  },
+  "Becoming.EndogenousEmergence.selectByOrder_endoPost": {
+   "module": "Becoming.EndogenousEmergence",
+   "category": "model-witness",
+   "reason": "Witness calculation: selectByOrder on endoPostPos chooses .safe."
+  },
+  "Becoming.EndogenousEmergence.selectByOrder_initPos": {
+   "module": "Becoming.EndogenousEmergence",
+   "category": "model-witness",
+   "reason": "Witness calculation: selectByOrder on emergenceInitPos chooses .extract."
+  },
+  "Becoming.EndogenousEmergence.separation_requires_safe_perturbation": {
+   "module": "Becoming.EndogenousEmergence",
+   "category": "general-structure",
+   "reason": "General necessity law over arbitrary UnguidedLoop and StrainWorld pairs: distinguishing worlds identical on .extract requires a .safe perturbation."
+  },
+  "Becoming.EndogenousEmergence.wEndo_safe_preserves_stock": {
+   "module": "Becoming.EndogenousEmergence",
+   "category": "model-witness",
+   "reason": "Witness property: in wEndo, .safe preserves stock at levels >= 6."
+  },
+  "Becoming.EndogenousEmergence.wEndo_wExo_agree_on_extract": {
+   "module": "Becoming.EndogenousEmergence",
+   "category": "model-witness",
+   "reason": "Witness property: wEndo, wExo, and wExoShift agree on both stock transition and sensing under .extract."
+  },
+  "Becoming.EndogenousOrder.ScopeCoEvolutionWitness.LagSplit.delayed_gatedGen_extinguishes": {
+   "module": "Becoming.EndogenousOrder",
+   "category": "model-witness",
+   "reason": "Witness in LagSplit: the delayed scope-switch orbit extinguishes the gated generation from step 4 onward."
+  },
+  "Becoming.EndogenousOrder.ScopeCoEvolutionWitness.LagSplit.unswitched_gatedGen_extinguishes": {
+   "module": "Becoming.EndogenousOrder",
+   "category": "model-witness",
+   "reason": "Witness in LagSplit: the unswitched narrow orbit extinguishes the gated generation from step 4 onward."
+  },
+  "Becoming.EndogenousOrder.adaptive_ranks_converges": {
+   "module": "Becoming.EndogenousOrder",
+   "category": "general-structure",
+   "reason": "General convergence law for OrderUpdater over arbitrary item types under positive own feedback."
+  },
+  "Becoming.EndogenousOrder.sym_pureNash_iff_mutualBest": {
+   "module": "Becoming.EndogenousOrder",
+   "category": "general-structure",
+   "reason": "General equivalence between symmetric PureNash and Weighting.MutualBest over any action type."
+  },
+  "Becoming.EndogenousOrder.total_downFrom_eq_of_cutoff": {
+   "module": "Becoming.EndogenousOrder",
+   "category": "support",
+   "reason": "Arithmetic sum helper computing total over downFrom H with an admission cutoff T <= H."
+  },
+  "Becoming.EndogenousTurning.OpenCompositionBridge.ReconfigWitness.upgradedModel_B_task": {
+   "module": "Becoming.EndogenousTurning",
+   "category": "model-witness",
+   "reason": "Witness calculation: upgradedModel.B_task equals 23."
+  },
+  "Becoming.EndogenousTurning.ServiceTaskModel.ext_preferred_from_B_task_of_mod_ne": {
+   "module": "Becoming.EndogenousTurning",
+   "category": "general-structure",
+   "reason": "General arithmetic law on ServiceTaskModel: above B_task with nonzero remainder, extractive action is strictly task-preferred."
+  },
+  "Becoming.EndogenousTurning.ServiceTaskModel.safe_not_preferred_from_B_task": {
+   "module": "Becoming.EndogenousTurning",
+   "category": "general-structure",
+   "reason": "General arithmetic law on ServiceTaskModel: above B_task, safe action is never strictly task-preferred over extractive action."
+  },
+  "Becoming.EndogenousTurning.TurningWitness.lateModel_B_task": {
+   "module": "Becoming.EndogenousTurning",
+   "category": "model-witness",
+   "reason": "Witness calculation: lateModel.B_task equals 8."
+  },
+  "Becoming.EndogenousTurning.TurningWitness.timelyModel_B_task": {
+   "module": "Becoming.EndogenousTurning",
+   "category": "model-witness",
+   "reason": "Witness calculation: timelyModel.B_task equals 22."
+  },
+  "Becoming.EndogenousTurning.cascade_twin_free": {
+   "module": "Becoming.EndogenousTurning",
+   "category": "general-structure",
+   "reason": "General selection-freedom law over arbitrary training keys: unseen low-reserve keys are unconstrained by training selection."
+  },
+  "Becoming.EvolutionaryDrawdown.DerivedEmbodiedDrawWitness.giving_from_nothing": {
+   "module": "Becoming.EvolutionaryDrawdown",
+   "category": "model-witness",
+   "reason": "Witness property: the concrete giving function in DerivedEmbodiedDrawWitness satisfies FromNothing."
+  },
+  "Becoming.EvolutionaryDrawdown.DerivedEmbodiedDrawWitness.giving_keeps": {
+   "module": "Becoming.EvolutionaryDrawdown",
+   "category": "model-witness",
+   "reason": "Witness property: giving in DerivedEmbodiedDrawWitness keeps levels within 0..14."
+  },
+  "Becoming.EvolutionaryDrawdown.DerivedEmbodiedDrawWitness.surplus_family_0": {
+   "module": "Becoming.EvolutionaryDrawdown",
+   "category": "model-witness",
+   "reason": "Witness calculation: initial cohort surplusGen.family 0 has two members."
+  },
+  "Becoming.EvolutionaryDrawdown.MajorTransitionWitness.integ_steps_check": {
+   "module": "Becoming.EvolutionaryDrawdown",
+   "category": "model-witness",
+   "reason": "Witness trajectory check: integrated state reserve stays at 9, 8, 8, 8 over steps 0..3."
+  },
+  "Becoming.EvolutionaryDrawdown.sum_eq_next_size_of_byNumber": {
+   "module": "Becoming.EvolutionaryDrawdown",
+   "category": "general-structure",
+   "reason": "General generational accounting law: under ByNumber reproduction, offspring sum equals next cohort size."
+  },
+  "Becoming.ExchangeLaw.byReading_withAct": {
+   "module": "Becoming.ReadingsPersist",
+   "category": "general-structure",
+   "reason": "General law for ExchangeLaw.byReading under act replacement when the reading is constant on the modified part."
+  },
+  "Becoming.FromTheDynamics.Alternating.unit_other": {
+   "module": "Becoming.FromTheDynamics",
+   "category": "model-witness",
+   "reason": "Witness lemma on the Alternating model: the other state receives zero unit weight."
+  },
+  "Becoming.GuardHorizon.lpo_of_distributes": {
+   "module": "Becoming.GuardHorizon",
+   "category": "calibration",
+   "reason": "Logical calibration: distributing universal quantification over disjunction gives LPO."
+  },
+  "Becoming.HandoffOptionEntry.handoffLoss_eq_upto": {
+   "module": "Becoming.HandoffOptionEntry",
+   "category": "support",
+   "reason": "Definitional helper expressing handoffLoss as a finite sum over Undecided.upto (r + 1)."
+  },
+  "Becoming.HandoffOptionEntry.handoff_safety_or_loss_constructive": {
+   "module": "Becoming.HandoffOptionEntry",
+   "category": "general-structure",
+   "reason": "General constructive pigeonhole tradeoff for M-code pre-proposal handoffs over natural-number reserve range 0..B."
+  },
+  "Becoming.HandoffOptionEntry.independent_menus_triples_le_1331": {
+   "module": "Becoming.HandoffOptionEntry",
+   "category": "model-witness",
+   "reason": "Concrete B=30 combinatorial upper bound: independent safe menus admit at most 1,331 triples."
+  },
+  "Becoming.HandoffOptionEntry.post_proposal_revocable_gate_retains_all": {
+   "module": "Becoming.HandoffOptionEntry",
+   "category": "general-structure",
+   "reason": "General exact characterization of the post-proposal revocable gate over arbitrary reserve B and triple demands."
+  },
+  "Becoming.HandoffOptionEntry.safe_triples_count_30_eq_5456": {
+   "module": "Becoming.HandoffOptionEntry",
+   "category": "model-witness",
+   "reason": "Concrete B=30 combinatorial calculation: exact safe triple count equals 5,456."
+  },
+  "Becoming.HandoffOptionEntry.scalar_30_4bit_vs_5bit": {
+   "module": "Becoming.HandoffOptionEntry",
+   "category": "model-witness",
+   "reason": "Concrete B=30 separation witness contrasting 4-bit (M=16) positive handoff loss against 5-bit lossless encoding."
+  },
+  "Becoming.HandoffOptionEntry.sqAbsDiff_zero_iff": {
+   "module": "Becoming.HandoffOptionEntry",
+   "category": "support",
+   "reason": "Natural-number arithmetic helper: squared absolute difference is 0 iff a = b."
+  },
+  "Becoming.HandoffOptionEntry.xor_complementary_pair_and_redundant_control": {
+   "module": "Becoming.HandoffOptionEntry",
+   "category": "model-witness",
+   "reason": "Witness on xorRows contrasting complementary XOR pair entry against zero marginal single-entrant gain and redundant control."
+  },
+  "Becoming.HandoffOptionEntry.zeta_8_3_witness": {
+   "module": "Becoming.HandoffOptionEntry",
+   "category": "model-witness",
+   "reason": "Concrete option-value coarsening witness on zetaRows across thresholds k/D."
+  },
+  "Becoming.Iteration.iter_within_length": {
+   "module": "Becoming.PredicateIteration",
+   "category": "general-structure",
+   "reason": "General finite-list fixed-point theorem for monotone predicate iteration commuting with implication."
+  },
+  "Becoming.Iteration.not_iter_of_not_succ": {
+   "module": "Becoming.PredicateIteration",
+   "category": "general-structure",
+   "reason": "General contrapositive stabilization law for downward predicate iteration on a finite list."
+  },
+  "Becoming.Iteration.rise_of_stable": {
+   "module": "Becoming.RisingIteration",
+   "category": "general-structure",
+   "reason": "General upward finite-list stabilization theorem under double-negation stability at length."
+  },
+  "Becoming.Iteration.singleton_rise_needs_em": {
+   "module": "Becoming.RisingIteration",
+   "category": "calibration",
+   "reason": "Logical calibration: shortening upward predicate iteration on Unit from step 2 to step 1 entails excluded middle."
+  },
+  "Becoming.JoinBreaks.E_le_J": {
+   "module": "Becoming.OwnClass",
+   "category": "model-witness",
+   "reason": "Witness inclusion in JoinBreaks showing equivalence class E refines the join J."
+  },
+  "Becoming.JoinBreaks.E_meets": {
+   "module": "Becoming.OwnClass",
+   "category": "model-witness",
+   "reason": "Witness property in JoinBreaks: class E is constant-to-end and closed-under-relation at m."
+  },
+  "Becoming.JoinBreaks.F_le_J": {
+   "module": "Becoming.OwnClass",
+   "category": "model-witness",
+   "reason": "Witness inclusion in JoinBreaks showing equivalence class F refines the join J."
+  },
+  "Becoming.JoinBreaks.F_meets": {
+   "module": "Becoming.OwnClass",
+   "category": "model-witness",
+   "reason": "Witness property in JoinBreaks: class F is constant-to-end and closed-under-relation at m."
+  },
+  "Becoming.JoinBreaks.J_fails": {
+   "module": "Becoming.OwnClass",
+   "category": "model-witness",
+   "reason": "Witness counterexample in JoinBreaks: the join J fails constancy/closure even though E and F satisfy it."
+  },
+  "Becoming.JoinBreaks.J_least": {
+   "module": "Becoming.OwnClass",
+   "category": "model-witness",
+   "reason": "Witness minimality in JoinBreaks: J is the least equivalence class above E and F."
+  },
+  "Becoming.Law.stepWhile_always": {
+   "module": "Becoming.GuardedStep",
+   "category": "general-structure",
+   "reason": "General grammar-step law: stepWhile with constant True guard equals the unguarded Law.step relation."
+  },
+  "Becoming.Law.stepWhile_guarded_iff": {
+   "module": "Becoming.GuardedStep",
+   "category": "general-structure",
+   "reason": "General bridge relating Viability.guardedHistory of a determined law to n-step iteration of stepWhile."
+  },
+  "Becoming.Law.stepWhile_hasSucc_iff": {
+   "module": "Becoming.GuardedStep",
+   "category": "general-structure",
+   "reason": "General grammar characterization of having a successor under stepWhile."
+  },
+  "Becoming.Law.stepWhile_step": {
+   "module": "Becoming.GuardedStep",
+   "category": "general-structure",
+   "reason": "General relation inclusion: stepWhile is a subrelation of Law.step."
+  },
+  "Becoming.Law.stepWhile_toEnd_decides": {
+   "module": "Becoming.GuardedStep",
+   "category": "calibration",
+   "reason": "Logical calibration: constancy-to-end of stepWhile guarded by P entails excluded middle for P."
+  },
+  "Becoming.LevelAlone.Rising.level_rises": {
+   "module": "Becoming.LevelAlone",
+   "category": "model-witness",
+   "reason": "Witness calculation in LevelAlone.Rising showing level rises between steps 1 and 2."
+  },
+  "Becoming.LevelAlone.Rising.not_mono_at_one_two": {
+   "module": "Becoming.LevelAlone",
+   "category": "model-witness",
+   "reason": "Witness counterexample in LevelAlone.Rising showing z + giving z fails monotonicity between 1 and 2."
+  },
+  "Becoming.LevelAlone.Seven.mono_and_still": {
+   "module": "Becoming.LevelAlone",
+   "category": "model-witness",
+   "reason": "Witness verification in LevelAlone.Seven: monotonicity and non-rising start at level 7."
+  },
+  "Becoming.LevelAlone.Twelve.level_at_five_six": {
+   "module": "Becoming.LevelAlone",
+   "category": "model-witness",
+   "reason": "Witness calculation in LevelAlone.Twelve: level is 10 at step 5 and 4 at step 6."
+  },
+  "Becoming.LevelAlone.Twelve.mono_and_still": {
+   "module": "Becoming.LevelAlone",
+   "category": "model-witness",
+   "reason": "Witness verification in LevelAlone.Twelve: monotonicity and non-rising start at level 12."
+  },
+  "Becoming.LevelAlone.WithoutMono.not_mono_at_one_two": {
+   "module": "Becoming.LevelAlone",
+   "category": "model-witness",
+   "reason": "Witness counterexample in WithoutMono showing z + giving z fails monotonicity between 1 and 2."
+  },
+  "Becoming.LevelAlone.WithoutStill.start_step": {
+   "module": "Becoming.LevelAlone",
+   "category": "model-witness",
+   "reason": "Witness calculation in WithoutStill: RegimeMargin.step jumps from 2 to 4."
+  },
+  "Becoming.LevelAlone.level_never_rises": {
+   "module": "Becoming.LevelAlone",
+   "category": "general-structure",
+   "reason": "General monotone-stock law: under monotone z + giving z and non-decreasing use, level never rises."
+  },
+  "Becoming.LevelAlone.stays_below_of_le": {
+   "module": "Becoming.LevelAlone",
+   "category": "general-structure",
+   "reason": "General stock-drawdown law: starting below threshold under short giving and rising use keeps level below threshold."
+  },
+  "Becoming.LineOnAStock.AlikeFiner.alike_not_met": {
+   "module": "Becoming.LineOnAStock",
+   "category": "model-witness",
+   "reason": "Witness in AlikeFiner showing coarse Alike agreement does not imply identical per-unit threshold satisfaction."
+  },
+  "Becoming.LineOnAStock.Doubling.course_values": {
+   "module": "Becoming.LineOnAStock",
+   "category": "model-witness",
+   "reason": "Witness trajectory values for the Doubling stock-line model."
+  },
+  "Becoming.LineOnAStock.Doubling.unmet_by_law": {
+   "module": "Becoming.LineOnAStock",
+   "category": "model-witness",
+   "reason": "Witness in Doubling: a first unmet need occurs by step 13 under the general law."
+  },
+  "Becoming.LineOnAStock.EqualInPlaceOfMore.all_but_grows": {
+   "module": "Becoming.LineOnAStock",
+   "category": "model-witness",
+   "reason": "Witness showing all hypotheses except strict draw growth hold while the line continues."
+  },
+  "Becoming.LineOnAStock.HigherStartEnds.higher_ends": {
+   "module": "Becoming.LineOnAStock",
+   "category": "model-witness",
+   "reason": "Witness showing a higher starting stock can end while a lower starting stock continues."
+  },
+  "Becoming.LineOnAStock.KidHigherNeed.all_but_down": {
+   "module": "Becoming.LineOnAStock",
+   "category": "model-witness",
+   "reason": "Witness violating non-increasing child need while keeping all other premises."
+  },
+  "Becoming.LineOnAStock.KidsNeedMore.all_but_down": {
+   "module": "Becoming.LineOnAStock",
+   "category": "model-witness",
+   "reason": "Witness on hump10 showing a line continues when children need more than parents."
+  },
+  "Becoming.LineOnAStock.NoKids.ends_met": {
+   "module": "Becoming.LineOnAStock",
+   "category": "model-witness",
+   "reason": "Witness where a unit with no children ceases in one step even while its need is met."
+  },
+  "Becoming.LineOnAStock.NothingTakenEnds.ending_differs": {
+   "module": "Becoming.LineOnAStock",
+   "category": "model-witness",
+   "reason": "Witness where an extra non-taking unit changes ending behavior while leaving stock levels equal."
+  },
+  "Becoming.LineOnAStock.Overdrawn.gone": {
+   "module": "Becoming.LineOnAStock",
+   "category": "model-witness",
+   "reason": "Witness in Overdrawn showing all units disappear once the stock runs down."
+  },
+  "Becoming.LineOnAStock.ProperLine.gone": {
+   "module": "Becoming.LineOnAStock",
+   "category": "model-witness",
+   "reason": "Witness in ProperLine showing sublineage D disappears while the wider line continues."
+  },
+  "Becoming.LineOnAStock.ShareRises.course_values": {
+   "module": "Becoming.LineOnAStock",
+   "category": "model-witness",
+   "reason": "Witness trajectory values in ShareRises showing sublineage C stabilizing at stock 12."
+  },
+  "Becoming.LineOnAStock.ShareRises.goes_on": {
+   "module": "Becoming.LineOnAStock",
+   "category": "model-witness",
+   "reason": "Witness in ShareRises showing the stock-line net continues indefinitely."
+  },
+  "Becoming.LineOnAStock.TakesNothing.lost": {
+   "module": "Becoming.LineOnAStock",
+   "category": "model-witness",
+   "reason": "Witness showing a unit taking nothing is lost while leaving stock levels unchanged."
+  },
+  "Becoming.LineOnAStock.account_unending": {
+   "module": "Becoming.LineOnAStock",
+   "category": "general-structure",
+   "reason": "General accounting balance along an unending LineOnAStock net."
+  },
+  "Becoming.LineOnAStock.after_append": {
+   "module": "Becoming.LineOnAStock",
+   "category": "support",
+   "reason": "List-append distributivity helper for LineOnAStock.after."
+  },
+  "Becoming.LineOnAStock.alike_iff": {
+   "module": "Becoming.LineOnAStock",
+   "category": "general-structure",
+   "reason": "General characterization of Alike on non-terminating unit lists via pointwise need thresholds."
+  },
+  "Becoming.LineOnAStock.allKids_flatMap": {
+   "module": "Becoming.LineOnAStock",
+   "category": "support",
+   "reason": "Definitional list helper equating allKids with List.flatMap."
+  },
+  "Becoming.LineOnAStock.anyMet_iff": {
+   "module": "Becoming.LineOnAStock",
+   "category": "support",
+   "reason": "Boolean-reflection helper for anyMet."
+  },
+  "Becoming.LineOnAStock.born_alike": {
+   "module": "Becoming.LineOnAStock",
+   "category": "general-structure",
+   "reason": "General congruence law: courses with matching need satisfaction up to step n carry identical unit lists."
+  },
+  "Becoming.LineOnAStock.falls_to_unmet": {
+   "module": "Becoming.LineOnAStock",
+   "category": "general-structure",
+   "reason": "General drawdown theorem for growing unit lines on a bounded stock: reaches a first unmet need within hi + 1 steps."
+  },
+  "Becoming.LineOnAStock.generation_below": {
+   "module": "Becoming.LineOnAStock",
+   "category": "general-structure",
+   "reason": "General monotonicity helper: non-increasing child needs preserve an upper bound z across generations."
+  },
+  "Becoming.LineOnAStock.lineTake_true": {
+   "module": "Becoming.LineOnAStock",
+   "category": "support",
+   "reason": "Definitional specialization: lineTake on the universal predicate equals taken."
+  },
+  "Becoming.LineOnAStock.mem_cond_of": {
+   "module": "Becoming.LineOnAStock",
+   "category": "support",
+   "reason": "Prelude-only list-membership helper for cond b l []."
+  },
+  "Becoming.LineOnAStock.need_in_after": {
+   "module": "Becoming.LineOnAStock",
+   "category": "support",
+   "reason": "Membership unpacking helper for needs appearing in LineOnAStock.after."
+  },
+  "Becoming.LineOnAStock.needs_kept": {
+   "module": "Becoming.LineOnAStock",
+   "category": "general-structure",
+   "reason": "General preservation law: when children inherit parent need and exist, the set of present needs is preserved."
+  },
+  "Becoming.LineOnAStock.one_need_ends": {
+   "module": "Becoming.LineOnAStock",
+   "category": "general-structure",
+   "reason": "General ending theorem: a uniform positive need with strictly growing draw ends within hi + 1 steps."
+  },
+  "Becoming.LineOnAStock.within_along": {
+   "module": "Becoming.LineOnAStock",
+   "category": "general-structure",
+   "reason": "General invariant keeping stock levels within hi along any continuing LineOnAStock course."
+  },
+  "Becoming.MasterSpine.WholeBecomingWitness.cappedDistNat_eq_of_le": {
+   "module": "Becoming.MasterSpine",
+   "category": "model-witness",
+   "reason": "Witness arithmetic helper: cappedDistNat agrees with distNat when <= 25."
+  },
+  "Becoming.MasterSpine.masterSpine_admits_rival": {
+   "module": "Becoming.MasterSpine",
+   "category": "general-structure",
+   "reason": "General non-entailment law: any dynamics-only MasterLaw admits a bounded rival significance."
+  },
+  "Becoming.MasterSpine.masterSpine_readsOnlyDynamics": {
+   "module": "Becoming.MasterSpine",
+   "category": "general-structure",
+   "reason": "General non-entailment helper: any predicate depending only on dynamics satisfies ReadsOnlyDynamics."
+  },
+  "Becoming.MasterSpine.polyUniformToOpen_closedStep_eq": {
+   "module": "Becoming.MasterSpine",
+   "category": "support",
+   "reason": "Definitional step-equality helper embedding uniform PolyComponent into OpenComponent."
+  },
+  "Becoming.MasterSpine.wholeGSum_rises": {
+   "module": "Becoming.MasterSpine",
+   "category": "support",
+   "reason": "Monotonicity helper lifting Rises from external and hidden giving functions to wholeGSum."
+  },
+  "Becoming.MeetBreaks.E_class": {
+   "module": "Becoming.OwnClass",
+   "category": "model-witness",
+   "reason": "Witness property in MeetBreaks: E is an equivalence class."
+  },
+  "Becoming.MeetBreaks.F_class": {
+   "module": "Becoming.OwnClass",
+   "category": "model-witness",
+   "reason": "Witness property in MeetBreaks: F is an equivalence class."
+  },
+  "Becoming.MeetBreaks.idle_both": {
+   "module": "Becoming.OwnClass",
+   "category": "model-witness",
+   "reason": "Witness property in MeetBreaks: both E and F hold at the idle point n."
+  },
+  "Becoming.MeetBreaks.idle_meet_not_constant": {
+   "module": "Becoming.OwnClass",
+   "category": "model-witness",
+   "reason": "Witness counterexample in MeetBreaks: the meet of E and F fails constancy at the idle point n."
+  },
+  "Becoming.MeetBreaks.meet_not_constant_at": {
+   "module": "Becoming.OwnClass",
+   "category": "model-witness",
+   "reason": "Witness counterexample in MeetBreaks: E and F are each constant at m while their meet is not."
+  },
+  "Becoming.MeetBreaks.not_held": {
+   "module": "Becoming.OwnClass",
+   "category": "model-witness",
+   "reason": "Witness property in MeetBreaks: neither E nor F is held at m."
+  },
+  "Becoming.NoReturnAt.parts": {
+   "module": "Becoming.ReadOffInTime",
+   "category": "general-structure",
+   "reason": "General unpacking of NoReturnAt at N + 1 into last-feasible agreement at N and impossibility at N + 1."
+  },
+  "Becoming.NoReturnAt.unique": {
+   "module": "Becoming.ReadOffInTime",
+   "category": "general-structure",
+   "reason": "General uniqueness theorem: the no-return step N of a course is unique."
+  },
+  "Becoming.OpenComposition.HiddenCouplingFailure.sharedG_rises": {
+   "module": "Becoming.OpenComposition",
+   "category": "model-witness",
+   "reason": "Witness property: the concrete sharedG giving function in HiddenCouplingFailure is monotone."
+  },
+  "Becoming.OpenEndedComposition.BlindSensorUpgradeWitness.no_static_anchoredSelfMod_envelope": {
+   "module": "Becoming.OpenEndedComposition",
+   "category": "model-witness",
+   "reason": "Witness impossibility in BlindSensorUpgradeWitness: no static anchored self-modification envelope covers the sensor upgrade."
+  },
+  "Becoming.OpenEndedComposition.BlindSensorUpgradeWitness.not_modeRefines": {
+   "module": "Becoming.OpenEndedComposition",
+   "category": "model-witness",
+   "reason": "Witness separation in BlindSensorUpgradeWitness: the blind mode fails ModeRefines."
+  },
+  "Becoming.OpenEndedComposition.revisedSafe_not_anchored": {
+   "module": "Becoming.OpenEndedComposition",
+   "category": "general-structure",
+   "reason": "General structural lemma: weakening Safe at any point broken in origSafe violates SafeAnchored."
+  },
+  "Becoming.OpenEndedComposition.unscoped_recovers_substrate_margin_step": {
+   "module": "Becoming.OpenEndedComposition",
+   "category": "general-structure",
+   "reason": "General one-step arithmetic recovery bound for coupled-indexed substrates under safe draw."
+  },
+  "Becoming.OplaxHistory.BCLeft.ext_sameU": {
+   "module": "Becoming.RelSpan",
+   "category": "support",
+   "reason": "Definitional extensionality helper for BCLeft elements sharing the same pullback witness."
+  },
+  "Becoming.OplaxHistory.C2RelativeLossWitness.c2_n_step_collapse": {
+   "module": "Becoming.RelSpan",
+   "category": "model-witness",
+   "reason": "Witness in C2RelativeLossWitness: 2^n distinct n-bit histories collapse to identical c2ChainChi images."
+  },
+  "Becoming.OplaxHistory.C2RelativeLossWitness.diagFlip_invol": {
+   "module": "Becoming.RelSpan",
+   "category": "model-witness",
+   "reason": "Witness involutivity helper for diagFlip on Bool x Bool."
+  },
+  "Becoming.OplaxHistory.C2RelativeLossWitness.nthBits_above": {
+   "module": "Becoming.RelSpan",
+   "category": "support",
+   "reason": "Bit-indexing helper: nthBits n m k = false for k >= n."
+  },
+  "Becoming.OplaxHistory.C2RelativeLossWitness.pairOrbit_invariant": {
+   "module": "Becoming.RelSpan",
+   "category": "model-witness",
+   "reason": "Witness invariance helper: pairOrbit is invariant under diagFlip."
+  },
+  "Becoming.OplaxHistory.C2RelativeLossWitness.pairOrbit_universal": {
+   "module": "Becoming.RelSpan",
+   "category": "model-witness",
+   "reason": "Witness universal property of pairOrbit as the quotient of Bool x Bool by diagFlip."
+  },
+  "Becoming.OplaxHistory.bc_isBijective_of_chi_bij": {
+   "module": "Becoming.RelSpan",
+   "category": "general-structure",
+   "reason": "General categorical lemma: bijectivity of the oplax comparison map chi implies Beck-Chevalley bijectivity."
+  },
+  "Becoming.OplaxHistory.bracketTree_coherence_all_n": {
+   "module": "Becoming.RelSpan",
+   "category": "general-structure",
+   "reason": "General oplax coherence theorem across all finite bracketings of span chains over arbitrary types."
+  },
+  "Becoming.OplaxHistory.chiFlat_proj": {
+   "module": "Becoming.RelSpan",
+   "category": "general-structure",
+   "reason": "General projection law for chiFlat along arbitrary flatSpan chains."
+  },
+  "Becoming.OplaxHistory.chi_assoc_coherence": {
+   "module": "Becoming.RelSpan",
+   "category": "general-structure",
+   "reason": "General oplax functor associativity coherence law for chi on RelSpan."
+  },
+  "Becoming.OplaxHistory.chi_comp_functor": {
+   "module": "Becoming.RelSpan",
+   "category": "general-structure",
+   "reason": "General functor-composition law for the oplax comparison map chi."
+  },
+  "Becoming.OplaxHistory.chi_natural": {
+   "module": "Becoming.RelSpan",
+   "category": "general-structure",
+   "reason": "General naturality law for chi with respect to span homomorphisms."
+  },
+  "Becoming.OplaxHistory.chi_unit_left": {
+   "module": "Becoming.RelSpan",
+   "category": "general-structure",
+   "reason": "General left-unitality coherence law for chi on RelSpan."
+  },
+  "Becoming.OplaxHistory.chi_unit_right": {
+   "module": "Becoming.RelSpan",
+   "category": "general-structure",
+   "reason": "General right-unitality coherence law for chi on RelSpan."
+  },
+  "Becoming.OplaxHistory.coprod_strong_vs_time_oplax": {
+   "module": "Becoming.OplaxHistory",
+   "category": "general-structure",
+   "reason": "General categorical law contrasting coproduct preservation of a SumPreservingFunctor against time-oplaxity of chi."
+  },
+  "Becoming.OplaxHistory.eqRec_inj": {
+   "module": "Becoming.RelSpan",
+   "category": "support",
+   "reason": "Prelude-only transport injectivity helper for Eq.rec."
+  },
+  "Becoming.OplaxHistory.eqRec_symm_cancel": {
+   "module": "Becoming.RelSpan",
+   "category": "support",
+   "reason": "Prelude-only transport cancellation helper for h and h.symm."
+  },
+  "Becoming.OplaxHistory.flatSpan_proj_unique": {
+   "module": "Becoming.RelSpan",
+   "category": "general-structure",
+   "reason": "General extensionality law for elements of flatSpan determined by left endpoint and step projections."
+  },
+  "Becoming.OplaxHistory.macro_refinement_functorial": {
+   "module": "Becoming.RelSpan",
+   "category": "general-structure",
+   "reason": "General functoriality law for macro-partition refinement of flatSpan chains."
+  },
+  "Becoming.OplaxHistory.powTwo_pos": {
+   "module": "Becoming.RelSpan",
+   "category": "support",
+   "reason": "Arithmetic helper: powTwo n > 0 for all n."
+  },
+  "Becoming.OplaxHistory.sumPreserving_finPres_chi_bijective": {
+   "module": "Becoming.OplaxHistory",
+   "category": "general-structure",
+   "reason": "General finitary Beck-Chevalley theorem: SumPreservingFunctor yields bijective chi on finitely presented spans."
+  },
+  "Becoming.PacedStock.SandwichWitness.imp_trace_levels": {
+   "module": "Becoming.PacedStock",
+   "category": "model-witness",
+   "reason": "Witness trajectory levels for the impossibility branch of SandwichWitness."
+  },
+  "Becoming.PacedStock.SlackShortWitness.step_four_false": {
+   "module": "Becoming.PacedStock",
+   "category": "model-witness",
+   "reason": "Witness calculation in SlackShortWitness: fineStep ([false], 4) = ([true], 5)."
+  },
+  "Becoming.PerformativeRecognition.split_facade_beats_single_and_redundant_auditors": {
+   "module": "Becoming.PerformativeRecognition",
+   "category": "model-witness",
+   "reason": "Witness on binary XOR pairs showing a split facade beats every single-channel and redundant auditor."
+  },
+  "Becoming.PerformativeRecognition.split_facade_endogenous_detection_join": {
+   "module": "Becoming.PerformativeRecognition",
+   "category": "general-structure",
+   "reason": "General join lifting EndogenousDetectionRace split-evidence blindness to arbitrary UnguidedLoop auditors."
+  },
+  "Becoming.PerformativeRecognition.unprobedCount_eq_total_steps": {
+   "module": "Becoming.PerformativeRecognition",
+   "category": "support",
+   "reason": "Arithmetic sum helper equating unprobedCount with total over steps 0 H."
+  },
+  "Becoming.PersistingChoices.Forgoing.keeping_above_drain": {
+   "module": "Becoming.PersistingChoices",
+   "category": "model-witness",
+   "reason": "Witness in the Forgoing model constructing a strict partial order according with choices that ranks keeping above drain."
+  },
+  "Becoming.PolyComposition.ConcurrentSerialWitness.candidate_load_eq": {
+   "module": "Becoming.PolyComposition",
+   "category": "model-witness",
+   "reason": "Witness calculation in ConcurrentSerialWitness: candidate responseLoad equals slack."
+  },
+  "Becoming.PolyComposition.CoupledSmallGainWitness.no_reduced_law_coupled": {
+   "module": "Becoming.PolyComposition",
+   "category": "model-witness",
+   "reason": "Witness in CoupledSmallGainWitness showing no exact reduced law commutes with the coupled projection."
+  },
+  "Becoming.PolyComposition.CoupledSmallGainWitness.nonzero_bidirectional_coupling": {
+   "module": "Becoming.PolyComposition",
+   "category": "model-witness",
+   "reason": "Witness calculation showing nonzero bidirectional coupling in compGood."
+  },
+  "Becoming.PolyComposition.SelfBlindingDichotomyWitness.sbDist_eq_unit": {
+   "module": "Becoming.PolyComposition",
+   "category": "model-witness",
+   "reason": "Witness helper showing the disturbance fiber in SelfBlindingDichotomyWitness is a singleton."
+  },
+  "Becoming.PolyComposition.le_sumPortDraws_of_mem": {
+   "module": "Becoming.PolyComposition",
+   "category": "support",
+   "reason": "List-sum arithmetic helper: member draw is at most sumPortDraws."
+  },
+  "Becoming.PolyComposition.mul_add_nat": {
+   "module": "Becoming.PolyComposition",
+   "category": "support",
+   "reason": "Prelude-only natural-number distributivity helper: a * (b + c) = a * b + a * c."
+  },
+  "Becoming.PolyComposition.ofOpenComponent_closedStep_eq": {
+   "module": "Becoming.PolyComposition",
+   "category": "support",
+   "reason": "Definitional step-equality helper for embedding OpenComponent into PolyComponent."
+  },
+  "Becoming.PolyComposition.ofOpenState_toOpenState": {
+   "module": "Becoming.PolyComposition",
+   "category": "support",
+   "reason": "Definitional round-trip identity for ofOpenState ∘ toOpenState."
+  },
+  "Becoming.PolyComposition.polySiteDraw_compose": {
+   "module": "Becoming.PolyComposition",
+   "category": "general-structure",
+   "reason": "General additivity law for port-draw totals under PolyComponent composition."
+  },
+  "Becoming.PolyComposition.poly_poolRead_absent_invariant": {
+   "module": "Becoming.PolyComposition",
+   "category": "general-structure",
+   "reason": "General invariance law: under ReadsThroughPresent, absent mode observations leave PolyComponent pool readings unchanged."
+  },
+  "Becoming.PolyComposition.sumPortDraws_cons": {
+   "module": "Becoming.PolyComposition",
+   "category": "support",
+   "reason": "One-line definitional unfolding of sumPortDraws on list cons."
+  },
+  "Becoming.PoolFromCourse.borne_by_others_favours_iff": {
+   "module": "Becoming.PoolFromCourse",
+   "category": "general-structure",
+   "reason": "General arithmetic threshold characterizing when cost borne by others preserves a favouring shaped rule."
+  },
+  "Becoming.PoolFromCourse.borne_by_shapers_favours_iff": {
+   "module": "Becoming.PoolFromCourse",
+   "category": "general-structure",
+   "reason": "General arithmetic threshold characterizing when cost borne by shapers preserves a favouring shaped rule."
+  },
+  "Becoming.PoolFromCourse.borne_falls": {
+   "module": "Becoming.PoolFromCourse",
+   "category": "general-structure",
+   "reason": "General monotonicity step: when borne carrier count falls below others, the next step decreases carrier share."
+  },
+  "Becoming.PoolFromCourse.window_standing_thinned": {
+   "module": "Becoming.PoolFromCourse",
+   "category": "general-structure",
+   "reason": "General equivalence identifying a standing windowRead with the thinned pool reading."
+  },
+  "Becoming.PositionTerms.TwoProfiles.one_amount_not_enough": {
+   "module": "Becoming.PositionTerms",
+   "category": "model-witness",
+   "reason": "Witness in TwoProfiles showing agreement on one amount does not suffice for RelativePosition.Keeps."
+  },
+  "Becoming.PositionTerms.TwoProfiles.same_order_apart": {
+   "module": "Becoming.PositionTerms",
+   "category": "model-witness",
+   "reason": "Witness in TwoProfiles showing identical pairwise order can still fail RelativePosition.Keeps."
+  },
+  "Becoming.PositionTerms.keeps_iff_own_concord": {
+   "module": "Becoming.PositionTerms",
+   "category": "general-structure",
+   "reason": "General algebraic characterization of RelativePosition.Keeps via self-concordance."
+  },
+  "Becoming.PositionTerms.keeps_iff_same_terms": {
+   "module": "Becoming.PositionTerms",
+   "category": "general-structure",
+   "reason": "General algebraic characterization of RelativePosition.Keeps via equal concord and discord terms for every weighting."
+  },
+  "Becoming.PositionTerms.keeps_order": {
+   "module": "Becoming.PositionTerms",
+   "category": "general-structure",
+   "reason": "General implication: RelativePosition.Keeps preserves strict pairwise weight order on the list."
+  },
+  "Becoming.PremiseRecognition.archEnforced_slack_handoff": {
+   "module": "Becoming.PremiseRecognition",
+   "category": "general-structure",
+   "reason": "General architectural-enforcement theorem: optimal M-code encoder/decoder satisfies SlackSafeHandoff with bounded loss."
+  },
+  "Becoming.PremiseRecognition.conePlantRun_premise_of_rate": {
+   "module": "Becoming.PremiseRecognition",
+   "category": "general-structure",
+   "reason": "General sufficiency lemma: positive reserve and bounded drain rate satisfy conePlantPremise."
+  },
+  "Becoming.PremiseRecognition.cone_plant_unrefutable_from_inside": {
+   "module": "Becoming.PremiseRecognition",
+   "category": "general-structure",
+   "reason": "General impossibility theorem: no sound finite PremiseMonitor reading only upstream observations refutes downstream conePlantPremise breaches."
+  },
+  "Becoming.PremiseRecognition.downSeq_fst_eq_linearReserve": {
+   "module": "Becoming.PremiseRecognition",
+   "category": "support",
+   "reason": "Definitional helper equating the first coordinate of downSeq with linearReserve."
+  },
+  "Becoming.PremiseRecognition.finitelyRefutableEarly_linear_reserve": {
+   "module": "Becoming.PremiseRecognition",
+   "category": "general-structure",
+   "reason": "General Class-2 early-refutation theorem: with headroom >= d t + h, linear-reserve rate breach is refuted before collapse."
+  },
+  "Becoming.PremiseRecognition.optVal_misspec_lipschitz": {
+   "module": "Becoming.PremiseRecognition",
+   "category": "general-structure",
+   "reason": "General Rule 2 misspecification Lipschitz bound on finite weighted tables over arbitrary world/observation types."
+  },
+  "Becoming.PremiseRecognition.optVal_misspec_tight_witness": {
+   "module": "Becoming.PremiseRecognition",
+   "category": "model-witness",
+   "reason": "Witness demonstrating sharpness of the optVal misspecification bound on wsScaled."
+  },
+  "Becoming.PremiseRecognition.slack_handoff_b30_witnesses": {
+   "module": "Becoming.PremiseRecognition",
+   "category": "model-witness",
+   "reason": "Concrete B=30, M=8 witness calculations of handoffLoss across graded slack values 0..3."
+  },
+  "Becoming.PremiseRecognition.witness_port_promotes_class3_to_class2": {
+   "module": "Becoming.PremiseRecognition",
+   "category": "general-structure",
+   "reason": "General architectural promotion theorem: adding a witness port turns Class-3 unrefutable conePlantPremise into Class-2 early refutable."
+  },
+  "Becoming.PremiseRecognition.zero_headroom_no_early_refutation": {
+   "module": "Becoming.PremiseRecognition",
+   "category": "model-witness",
+   "reason": "Witness showing zero headroom prevents early refutation prior to collapse."
+  },
+  "Becoming.ReadingsPersist.Habitat.beyond_standing": {
+   "module": "Becoming.ReadingsPersist",
+   "category": "model-witness",
+   "reason": "Witness separation in the concrete Habitat model comparing StandsLate across overdrawn, cleared, and keep."
+  },
+  "Becoming.ReadingsPersist.Habitat.clearedBack_survivors_pass": {
+   "module": "Becoming.ReadingsPersist",
+   "category": "model-witness",
+   "reason": "Witness separation in Habitat: clearedBack satisfies SurvivorsPersist while failing AllPersist."
+  },
+  "Becoming.ReadingsPersist.Habitat.cleared_removes_its_readers": {
+   "module": "Becoming.ReadingsPersist",
+   "category": "model-witness",
+   "reason": "Witness property in Habitat: cleared removes its readers under SurvivorsPersist while keep satisfies AllPersist."
+  },
+  "Becoming.ReadingsPersist.Habitat.world_byReading": {
+   "module": "Becoming.ReadingsPersist",
+   "category": "model-witness",
+   "reason": "Witness equality identifying Habitat.world with ExchangeLaw.byReading."
+  },
+  "Becoming.ReadingsSpread.Commons.keep_persists": {
+   "module": "Becoming.ReadingsSpread",
+   "category": "model-witness",
+   "reason": "Witness in Commons showing focal, wide, and dweller slots all satisfy StandsLate under keep."
+  },
+  "Becoming.ReadingsSpread.Commons.world_byReading": {
+   "module": "Becoming.ReadingsSpread",
+   "category": "model-witness",
+   "reason": "Witness equality identifying Commons.world with ExchangeLaw.byReading."
+  },
+  "Becoming.ReadingsSpread.Contact.met_replaced": {
+   "module": "Becoming.ReadingsSpread",
+   "category": "model-witness",
+   "reason": "Witness in Contact showing a member meeting the condition is replaced by step 1."
+  },
+  "Becoming.ReadingsSpread.Contact.removed_locked": {
+   "module": "Becoming.ReadingsSpread",
+   "category": "model-witness",
+   "reason": "Witness in Contact showing removing contact locks the reading to true from step 1 onward."
+  },
+  "Becoming.ReadingsSpread.Revised.rises_then_revised": {
+   "module": "Becoming.ReadingsSpread",
+   "category": "model-witness",
+   "reason": "Witness in Revised computing initial selection concordance and revision counts."
+  },
+  "Becoming.ReturnsAlong.downstreamClass_regular": {
+   "module": "Becoming.OwnClass",
+   "category": "general-structure",
+   "reason": "General grammar law: along a returning point, its downstream class is least among regular held classes."
+  },
+  "Becoming.ReturnsAlong.loop": {
+   "module": "Becoming.Frame",
+   "category": "general-structure",
+   "reason": "General closure law on any relation: from a returning point, everything in its forward closure also reaches back to it."
+  },
+  "Becoming.ReturnsNotRegular.reach_without_regularity": {
+   "module": "Becoming.OwnClass",
+   "category": "model-witness",
+   "reason": "Witness separating reachability closure from own-class regularity."
+  },
+  "Becoming.RunTurns.ThreeCycle.keeps": {
+   "module": "Becoming.RunTurns",
+   "category": "model-witness",
+   "reason": "Witness property: ThreeCycle.giving keeps levels within 1..3."
+  },
+  "Becoming.RunTurns.ThreeCycle.neither": {
+   "module": "Becoming.RunTurns",
+   "category": "model-witness",
+   "reason": "Witness counterexample: ThreeCycle step function is neither monotone nor antitone on 0..3."
+  },
+  "Becoming.RunTurns.regime_turn_overcompensates": {
+   "module": "Becoming.RunTurns",
+   "category": "general-structure",
+   "reason": "General discrete-orbit law: a non-falling start that later drops must overshoot via an overcompensating step."
+  },
+  "Becoming.ScopeDynamics.MutualFateWitness.linGen_one": {
+   "module": "Becoming.ScopeDynamics",
+   "category": "model-witness",
+   "reason": "Witness calculation: linGen.family 1 consists of [.m1]."
+  },
+  "Becoming.ScopeDynamics.ReciprocalStabilityWitness.witness_substrate_zero": {
+   "module": "Becoming.ScopeDynamics",
+   "category": "model-witness",
+   "reason": "Witness calculation: recSubstrate at step 0 equals 12."
+  },
+  "Becoming.ScopeDynamics.finiteHorizon_widens_weighting": {
+   "module": "Becoming.ScopeDynamics",
+   "category": "general-structure",
+   "reason": "General restatement on finite horizons: WidensOn holds iff every positive weighting ranks a_wide strictly above a_narrow."
+  },
+  "Becoming.ScopeDynamics.preCollapse_mixed_weighting": {
+   "module": "Becoming.ScopeDynamics",
+   "category": "general-structure",
+   "reason": "General characterization of MixedOn: positive weightings exist ranking a and b in either direction."
+  },
+  "Becoming.ScopeDynamics.scopeLaw_readsOnlyDynamics": {
+   "module": "Becoming.ScopeDynamics",
+   "category": "general-structure",
+   "reason": "General non-entailment helper: any predicate depending only on dynamics satisfies ReadsOnlyDynamics."
+  },
+  "Becoming.SeamLoop.causalCone_upstream_monitor_witness": {
+   "module": "Becoming.SeamLoop",
+   "category": "model-witness",
+   "reason": "Witness composing CausalConeDownstream and PremiseRecognition: upstream finite monitor cannot detect downstream breach."
+  },
+  "Becoming.SeamLoop.premiseMonitor_via_agree_bus": {
+   "module": "Becoming.SeamLoop",
+   "category": "general-structure",
+   "reason": "General indistinguishability-bus theorem: two observationally agreeing traces splitting a Premise refute any sound finite monitor."
+  },
+  "Becoming.SelectionShift.mul_excess_congr": {
+   "module": "Becoming.SelectionShift",
+   "category": "support",
+   "reason": "Arithmetic congruence helper for c * excess x y."
+  },
+  "Becoming.SelectionTerm.Generations.absent_step": {
+   "module": "Becoming.ReadingsSpread",
+   "category": "general-structure",
+   "reason": "General generation-step identity when a reading is absent across the current cohort."
+  },
+  "Becoming.SelectionTerm.Generations.fixed_of_closedFrom": {
+   "module": "Becoming.ReadingsSpread",
+   "category": "general-structure",
+   "reason": "General invariance theorem: a reading property closed under revision stays fixed across all later cohorts."
+  },
+  "Becoming.SelectionTerm.Generations.fixed_step": {
+   "module": "Becoming.ReadingsSpread",
+   "category": "general-structure",
+   "reason": "General generation-step identity when a reading is fixed across the current cohort."
+  },
+  "Becoming.SelectionTerm.Generations.share_step": {
+   "module": "Becoming.ReadingsSpread",
+   "category": "general-structure",
+   "reason": "General Price-plus-revision accounting identity for reading shares across one generation step."
+  },
+  "Becoming.StockFlowBridge.coupled_indexed_step_whole_eq": {
+   "module": "Becoming.StockFlowBridge",
+   "category": "support",
+   "reason": "Definitional specialization equating single-site coupled-indexed step with scalar RegimeMargin.step."
+  },
+  "Becoming.StockFlowBridge.list_clampedStep_exact_balance_iff_all_covered": {
+   "module": "Becoming.StockFlowBridge",
+   "category": "general-structure",
+   "reason": "General multi-site arithmetic law: clamped Nat subtraction preserves exact list balance iff every site covers its draw."
+  },
+  "Becoming.TurningInTime.Three.ends_as_it_was": {
+   "module": "Becoming.TurningInTime",
+   "category": "model-witness",
+   "reason": "Witness in TurningInTime.Three: without turning, the net hits 0 in 4 steps and stops."
+  },
+  "Becoming.TurningInTime.Three.line_ends_while_net_goes": {
+   "module": "Becoming.TurningInTime",
+   "category": "model-witness",
+   "reason": "Witness in TurningInTime.Three: the first-coordinate line ends while the coupled net continues."
+  },
+  "Becoming.TurningInTime.Three.lock_ends": {
+   "module": "Becoming.TurningInTime",
+   "category": "model-witness",
+   "reason": "Witness in TurningInTime.Three: a locked share rule runs the stock down to ending within 9 steps."
+  },
+  "Becoming.TurningInTime.Three.lock_share_stays": {
+   "module": "Becoming.TurningInTime",
+   "category": "model-witness",
+   "reason": "Witness in TurningInTime.Three: under lockShare the share stays at 3 forever."
+  },
+  "Becoming.TurningInTime.Three.read_at_eight_ends": {
+   "module": "Becoming.TurningInTime",
+   "category": "model-witness",
+   "reason": "Witness trajectory in TurningInTime.Three: the rule reads false at level 8, drops to 6 outside window [8, 9), reverts to true off the share, and ends at step 5."
+  },
+  "Becoming.TurningInTime.Three.rise_above": {
+   "module": "Becoming.TurningInTime",
+   "category": "model-witness",
+   "reason": "Witness in TurningInTime.Three: riseShare increases share above 3 from step 1 onward."
+  },
+  "Becoming.TurningInTime.Three.rise_count_ends": {
+   "module": "Becoming.TurningInTime",
+   "category": "model-witness",
+   "reason": "Witness in TurningInTime.Three: rising draw count exhausts the stock within 13 steps."
+  },
+  "Becoming.TurningInTime.Three.rise_lock_ends": {
+   "module": "Becoming.TurningInTime",
+   "category": "model-witness",
+   "reason": "Witness in TurningInTime.Three: rising locked share exhausts the stock within 9 steps."
+  },
+  "Becoming.TurningInTime.Three.turned_and_ends": {
+   "module": "Becoming.TurningInTime",
+   "category": "model-witness",
+   "reason": "Witness in TurningInTime.Three: turning at level 6 arrives after no-return and still ends at step 4."
+  },
+  "Becoming.TurningInTime.Three.unlocked_goes_on": {
+   "module": "Becoming.TurningInTime",
+   "category": "model-witness",
+   "reason": "Witness in TurningInTime.Three: from an unlocked start, the rule turns off the share without ever entering the level-reading window [6, 8) and continues indefinitely."
+  },
+  "Becoming.TurningInTime.alike_along": {
+   "module": "Becoming.TurningInTime",
+   "category": "general-structure",
+   "reason": "General congruence law: outside the marked region, coupled courses track the alone orbit."
+  },
+  "Becoming.TurningInTime.constant_iff_needs_nothing": {
+   "module": "Becoming.TurningInTime",
+   "category": "general-structure",
+   "reason": "General grammar characterization: the first-coordinate projection is constant on net iff need = 0 and after ignores stock."
+  },
+  "Becoming.TurningInTime.core_apart_below_need": {
+   "module": "Becoming.TurningInTime",
+   "category": "general-structure",
+   "reason": "General grammar separation: states above and below need lie apart in the core of net."
+  },
+  "Becoming.TurningInTime.kept_or_marked": {
+   "module": "Becoming.TurningInTime",
+   "category": "general-structure",
+   "reason": "General dichotomy law on AloneOutside systems: a course either stays kept or enters the marked region."
+  },
+  "Becoming.TurningInTime.locked_at_class": {
+   "module": "Becoming.TurningInTime",
+   "category": "general-structure",
+   "reason": "General rule-capture invariance law on preordered shares and rules."
+  },
+  "Becoming.TurningInTime.locked_ends_on_window": {
+   "module": "Becoming.TurningInTime",
+   "category": "general-structure",
+   "reason": "General drawdown-ending theorem for locked windowed-reading rules."
+  },
+  "Becoming.TurningInTime.locked_ends_with_net": {
+   "module": "Becoming.TurningInTime",
+   "category": "general-structure",
+   "reason": "General drawdown-ending theorem for locked net rules under rising shares."
+  },
+  "Becoming.TurningInTime.net_zero": {
+   "module": "Becoming.TurningInTime",
+   "category": "general-structure",
+   "reason": "General grammar-step identity: net at need 0 equals Law.step of the paired law."
+  },
+  "Becoming.TurningInTime.rising_meets_level": {
+   "module": "Becoming.TurningInTime",
+   "category": "general-structure",
+   "reason": "General arithmetic bound: strictly rising use meets any bounded level hi."
+  },
+  "Becoming.TurningInTime.toEnd_iff": {
+   "module": "Becoming.TurningInTime",
+   "category": "general-structure",
+   "reason": "General grammar characterization of constancy-to-end on net via stock-independence above need."
+  },
+  "Becoming.TurningInTime.windowAfter_every_is_share": {
+   "module": "Becoming.TurningInTime",
+   "category": "support",
+   "reason": "Definitional specialization: windowAfter reading every step reduces to windowAfterShare."
+  },
+  "Becoming.TurningInTime.window_agrees_until_marked": {
+   "module": "Becoming.TurningInTime",
+   "category": "general-structure",
+   "reason": "General agreement law: windowed rule dynamics agree until the marked count N is reached."
+  },
+  "Becoming.TwoSources.apart": {
+   "module": "Becoming.ConditionInTime",
+   "category": "model-witness",
+   "reason": "Witness on TwoSources separating eventual unrestricted continuation from everywhere unrestricted continuation on an acyclic net."
+  },
+  "Becoming.UnifiedDrawdown.OverdrawSeparationWitness.giving_fromNothing": {
+   "module": "Becoming.UnifiedDrawdown",
+   "category": "model-witness",
+   "reason": "Witness property: giving in OverdrawSeparationWitness satisfies FromNothing."
+  },
+  "Becoming.UnifiedDrawdown.OverdrawSeparationWitness.needs": {
+   "module": "Becoming.UnifiedDrawdown",
+   "category": "model-witness",
+   "reason": "Witness property: startState in OverdrawSeparationWitness satisfies LineOnAStock.Needing."
+  },
+  "Becoming.UnifiedDrawdown.exists_firstOverdraw": {
+   "module": "Becoming.UnifiedDrawdown",
+   "category": "general-structure",
+   "reason": "General discrete-time well-ordering lemma: any overdraw step implies a least FirstOverdraw step."
+  },
+  "Becoming.UnifiedDrawdown.flick_eq_false_even": {
+   "module": "Becoming.UnifiedDrawdown",
+   "category": "model-witness",
+   "reason": "Witness calculation in Strobe: flick is false at even steps."
+  },
+  "Becoming.UnifiedDrawdown.flick_eq_true_odd": {
+   "module": "Becoming.UnifiedDrawdown",
+   "category": "model-witness",
+   "reason": "Witness calculation in Strobe: flick is true at odd steps."
+  },
+  "Becoming.UnifiedDrawdown.sigmaOdd_strict": {
+   "module": "Becoming.UnifiedDrawdown",
+   "category": "model-witness",
+   "reason": "Witness property: the odd-step sampling schedule sigmaOdd is strictly increasing."
+  },
+  "Becoming.UnifiedDrawdown.unifiedDrawdown_readsOnlyDynamics": {
+   "module": "Becoming.UnifiedDrawdown",
+   "category": "general-structure",
+   "reason": "General non-entailment helper: any dynamics-only law satisfies ReadsOnlyDynamics."
+  },
+  "Becoming.WayOfUnits.Against.turns_and_ends": {
+   "module": "Becoming.WayOfUnits",
+   "category": "model-witness",
+   "reason": "Witness in Against: unit turnover still runs down the stock and ends."
+  },
+  "Becoming.WayOfUnits.GivenFromNothing.more_use_fails": {
+   "module": "Becoming.WayOfUnits",
+   "category": "model-witness",
+   "reason": "Witness in GivenFromNothing separating continuing vs ending unit allocations."
+  },
+  "Becoming.WayOfUnits.GivenFromNothing.regime": {
+   "module": "Becoming.WayOfUnits",
+   "category": "model-witness",
+   "reason": "Witness property: giving in GivenFromNothing is Short, Meets, Keeps, and fails FromNothing."
+  },
+  "Becoming.WayOfUnits.course_fixed": {
+   "module": "Becoming.WayOfUnits",
+   "category": "support",
+   "reason": "One-step fixed-point induction helper for WayOfUnits.course."
+  },
+  "Becoming.WayOfUnits.ends_while_net_goes": {
+   "module": "Becoming.WayOfUnits",
+   "category": "general-structure",
+   "reason": "General grammar-net theorem: a unit with unmet need ceases while another unit with met need keeps the net going."
+  },
+  "Becoming.WayOfUnits.net_unit": {
+   "module": "Becoming.WayOfUnits",
+   "category": "general-structure",
+   "reason": "General specialization identifying WayOfUnits.net with singleton-offspring LineOnAStock.net."
+  },
+  "Becoming.WayOfUnits.unending_above": {
+   "module": "Becoming.WayOfUnits",
+   "category": "general-structure",
+   "reason": "General threshold lower bound on stock along an unending two-unit course."
+  },
+  "Becoming.WayOfUnits.unending_needs_nothing": {
+   "module": "Becoming.WayOfUnits",
+   "category": "general-structure",
+   "reason": "General continuation lemma: including a zero-need unit keeps the net unending."
+  },
+  "Becoming.WayOfUnits.unending_taken_below": {
+   "module": "Becoming.WayOfUnits",
+   "category": "general-structure",
+   "reason": "General draw-bound theorem along an unending positive-need WayOfUnits course."
+  },
+  "Becoming.WayUnderARule.BothOutcomes.both": {
+   "module": "Becoming.WayUnderARule",
+   "category": "model-witness",
+   "reason": "Witness in BothOutcomes: a run satisfying Premises is both tested and eventually fails Goes."
+  },
+  "Becoming.WayUnderARule.BothOutcomes.course_values": {
+   "module": "Becoming.WayUnderARule",
+   "category": "model-witness",
+   "reason": "Witness trajectory values in BothOutcomes across steps 1..4."
+  },
+  "Becoming.WayUnderARule.NeedTwentySeven.course_values": {
+   "module": "Becoming.WayUnderARule",
+   "category": "model-witness",
+   "reason": "Witness trajectory values in NeedTwentySeven across steps 1..5."
+  },
+  "Becoming.WayUnderARule.NeedTwentySeven.favours_through_three": {
+   "module": "Becoming.WayUnderARule",
+   "category": "model-witness",
+   "reason": "Witness property in NeedTwentySeven: the rule favours through step 3."
+  },
+  "Becoming.WayUnderARule.NeedTwentySix.course_values": {
+   "module": "Becoming.WayUnderARule",
+   "category": "model-witness",
+   "reason": "Witness trajectory values in NeedTwentySix across steps 1..4."
+  },
+  "Becoming.WayUnderARule.NeedTwentySix.favours_through_four": {
+   "module": "Becoming.WayUnderARule",
+   "category": "model-witness",
+   "reason": "Witness property in NeedTwentySix: the rule favours through step 4."
+  },
+  "Becoming.WayUnderARule.unmet_before_tested": {
+   "module": "Becoming.WayUnderARule",
+   "category": "general-structure",
+   "reason": "General theorem on locked rules over WayUnderARule: stock hits an unmet need before the rule is tested."
+  },
+  "Becoming.Web.continuationStep_returns_iff": {
+   "module": "Becoming.ConditionInTime",
+   "category": "general-structure",
+   "reason": "General relation law: a time-indexed continuation step returns iff it has no outgoing step."
+  },
+  "Becoming.Weighting.increasingInOwnOn_every_iff": {
+   "module": "Becoming.Weightings",
+   "category": "general-structure",
+   "reason": "General specialization: IncreasingInOwnOn over the universal pair predicate coincides with IncreasingInOwn."
+  },
+  "Becoming.WitnessTwoScale.no_reduced_law₁₂": {
+   "module": "Becoming.MultiScaleViability",
+   "category": "model-witness",
+   "reason": "Witness counterexample in WitnessTwoScale: no reduced law commutes with the composite two-scale projection."
+  },
+  "Becoming.WitnessTwoScale.no_reduced_law₂": {
+   "module": "Becoming.MultiScaleViability",
+   "category": "model-witness",
+   "reason": "Witness counterexample in WitnessTwoScale: no reduced law commutes with the second-level projection."
+  },
+  "Becoming.core_iff_inquiry": {
+   "module": "Becoming.GrammarCandidates",
+   "category": "general-structure",
+   "reason": "General grammar equivalence: for a symmetric class on a finite list, core agrees with finite-depth inquiry."
+  },
+  "Becoming.dynamicsLaw_cannot_entail_unrestricted": {
+   "module": "Becoming.Significance",
+   "category": "general-structure",
+   "reason": "General non-entailment law: no satisfied predicate over dynamics alone entails Unrestricted for all significance assignments."
+  },
+  "Becoming.length_snoc": {
+   "module": "Becoming.CausalAbstraction",
+   "category": "support",
+   "reason": "Prelude-only list-length helper for appending a singleton."
+  },
+  "Becoming.ownClosure_unrestricted_atReturning_acyclic_iff": {
+   "module": "Becoming.ConditionInTime",
+   "category": "general-structure",
+   "reason": "General characterization of Unrestricted on returning centers of an acyclic relation."
+  },
+  "Becoming.stops_decreasing": {
+   "module": "Becoming.Likeness",
+   "category": "general-structure",
+   "reason": "General finite-list pigeonhole lemma: a decided decreasing predicate family has at least one unchanged step k <= l.length (permitting later decreases)."
+  },
+  "Becoming.withAct_self_next_projectHistList": {
+   "module": "Becoming.CausalAbstraction",
+   "category": "general-structure",
+   "reason": "General projection helper for ExchangeLaw.withAct along projectHistList."
+  },
+  "Becoming.withAct_sensitive_iff": {
+   "module": "Becoming.CausalAbstraction",
+   "category": "general-structure",
+   "reason": "General sensitivity characterization for ExchangeLaw.withAct splitting by part membership."
+  },
+  "Becoming.«判则后类本类常闭»": {
+   "module": "Becoming.OwnClass",
+   "category": "general-structure",
+   "reason": "General grammar law on any relation R: decided outgoing steps make the downstream class regular and held."
+  },
+  "Becoming.«各本类常闭则续无外即一之续无外»": {
+   "module": "Becoming.OwnClass",
+   "category": "general-structure",
+   "reason": "General grammar law: when each center's class is regular and held, unrestricted continuation reduces to the unit class."
+  },
+  "Becoming.«合为类»": {
+   "module": "Becoming.OwnClass",
+   "category": "general-structure",
+   "reason": "General grammar law: the intersection of two equivalence classes is an equivalence class."
+  },
+  "Becoming.«后不定则至终有常可不同行»": {
+   "module": "Becoming.GrammarPath",
+   "category": "model-witness",
+   "reason": "Witness on Nat relations showing constancy-to-end does not imply going-alike when successors are non-unique."
+  },
+  "Becoming.«无环则返之所及唯己»": {
+   "module": "Becoming.OwnClass",
+   "category": "general-structure",
+   "reason": "General grammar law: in an acyclic relation, return-class reachability from f contains only f."
+  },
+  "Becoming.«有常当且仅当至终有常可续»": {
+   "module": "Becoming.GrammarPath",
+   "category": "general-structure",
+   "reason": "General grammar equivalence characterizing constancy as constancy-to-end plus forward continuation across alike pairs."
+  },
+  "Becoming.«本类常则闭当且仅当所及即一之所及»": {
+   "module": "Becoming.OwnClass",
+   "category": "general-structure",
+   "reason": "General grammar law characterizing held own-class closure via agreement with unit-class reachability."
+  },
+  "Becoming.«本类常闭之交»": {
+   "module": "Becoming.OwnClass",
+   "category": "general-structure",
+   "reason": "General grammar law: binary intersection preserves regular held classes at a continuing point."
+  },
+  "Becoming.«本类常闭之遍交»": {
+   "module": "Becoming.OwnClass",
+   "category": "general-structure",
+   "reason": "General grammar law: nonempty indexed intersection preserves regular held classes at a continuing point."
+  },
+  "Becoming.«本类常闭当且仅当类闭»": {
+   "module": "Becoming.OwnClass",
+   "category": "general-structure",
+   "reason": "General grammar law: under decided continuation, regular held own-class coincides with relational closure of the class."
+  },
+  "Becoming.«独则同一中心»": {
+   "module": "Becoming.ConditionInTime",
+   "category": "support",
+   "reason": "Prelude-only uniqueness helper: if every point at or before a center's time equals it, all centers coincide."
+  },
+  "Becoming.«皆为类»": {
+   "module": "Becoming.OwnClass",
+   "category": "general-structure",
+   "reason": "General grammar law: indexed intersection of equivalence classes is an equivalence class."
+  },
+  "Becoming.«续无外则续无外于后»": {
+   "module": "Becoming.ConditionInTime",
+   "category": "general-structure",
+   "reason": "General grammar implication: unrestricted continuation implies eventual unrestricted continuation."
+  },
+  "Becoming.«续无外当且仅当后与独»": {
+   "module": "Becoming.ConditionInTime",
+   "category": "general-structure",
+   "reason": "General grammar equivalence on forward-timed relations: unrestricted continuation iff eventual unrestricted and unique earliest center."
+  },
+  "Becoming.«静不闭»": {
+   "module": "Becoming.OwnClass",
+   "category": "general-structure",
+   "reason": "General grammar law: the identity class fails to be held whenever a point steps to a distinct successor."
+  },
+  "Becoming.«静最细»": {
+   "module": "Becoming.OwnClass",
+   "category": "general-structure",
+   "reason": "General grammar law: the identity class is regular and refines every equivalence class."
   }
  },
  "instances": {

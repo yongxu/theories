@@ -47778,5 +47778,2467 @@
    }
   ],
   "takes_unbound": {}
+ },
+ "Becoming.PacedStock.slack_certifies_fine_kernel": {
+  "family": "H",
+  "source": "source text",
+  "binders": [
+   {
+    "position": 6,
+    "name": "covered",
+    "type": "CoveredByBlocks F expand s",
+    "premises": [
+     "pacedstock-span-guard-and-slack"
+    ]
+   },
+   {
+    "position": 7,
+    "name": "drop",
+    "type": "∀ {u a w}, Reach F.P s u → F.P.step u a w → stock u ≤ stock w + stepDrop",
+    "premises": [
+     "pacedstock-span-guard-and-slack"
+    ]
+   },
+   {
+    "position": 8,
+    "name": "lenBound",
+    "type": "∀ blk, (expand blk).length ≤ L",
+    "premises": [
+     "pacedstock-span-guard-and-slack"
+    ]
+   },
+   {
+    "position": 9,
+    "name": "blockKernel",
+    "type": "Viability.Kernel (F.blocks expand).P (fun v => thr + stepDrop * (L - 1) ≤ stock v) s",
+    "premises": [
+     "pacedstock-span-guard-and-slack"
+    ]
+   }
+  ],
+  "takes_unbound": {
+   "card-discrete-steps": "commitment",
+   "card-natural-number-amounts": "commitment"
+  }
+ },
+ "Becoming.PacedStock.pace_margin_feasibility_window_exact": {
+  "family": "H",
+  "source": "source text",
+  "binders": [
+   {
+    "position": 13,
+    "name": "σ0",
+    "type": "σ 0 = 0",
+    "premises": [
+     "pacedstock-span-guard-and-slack"
+    ]
+   },
+   {
+    "position": 14,
+    "name": "σ1",
+    "type": "σ 1 = L",
+    "premises": [
+     "pacedstock-span-guard-and-slack"
+    ]
+   },
+   {
+    "position": 16,
+    "name": "cadence",
+    "type": "ReadAtSpanEnd σ reads",
+    "premises": [
+     "pacedstock-span-guard-and-slack"
+    ]
+   },
+   {
+    "position": 17,
+    "name": "paceOK",
+    "type": "2 * N - 1 ≤ L",
+    "premises": [
+     "pacedstock-span-guard-and-slack"
+    ]
+   },
+   {
+    "position": 22,
+    "name": "high0",
+    "type": "x₀ ≤ hi",
+    "premises": [
+     "pacedstock-span-guard-and-slack"
+    ]
+   },
+   {
+    "position": 23,
+    "name": "keeps0",
+    "type": "RegimeMargin.Keeps giving 0 hi",
+    "premises": [
+     "pacedstock-span-guard-and-slack"
+    ]
+   },
+   {
+    "position": 24,
+    "name": "_short2",
+    "type": "RegimeMargin.Short giving H₂ y₂",
+    "premises": [
+     "pacedstock-span-guard-and-slack"
+    ]
+   },
+   {
+    "position": 25,
+    "name": "meets2",
+    "type": "RegimeMargin.Meets giving H₂ y₂ hi",
+    "premises": [
+     "pacedstock-span-guard-and-slack"
+    ]
+   },
+   {
+    "position": 26,
+    "name": "keeps2",
+    "type": "RegimeMargin.Keeps giving H₂ hi",
+    "premises": [
+     "pacedstock-span-guard-and-slack"
+    ]
+   },
+   {
+    "position": 27,
+    "name": "needsPos",
+    "type": "∀ u, 0 < need u ∧ need u ≤ H₂ + y₂",
+    "premises": [
+     "pacedstock-span-guard-and-slack"
+    ]
+   },
+   {
+    "position": 29,
+    "name": "hasKids",
+    "type": "∀ g u, kids g u ≠ []",
+    "premises": [
+     "pacedstock-span-guard-and-slack"
+    ]
+   },
+   {
+    "position": 30,
+    "name": "safeEntry",
+    "type": "LineOnAStock.taken use (LineOnAStock.allKids (kids g_safe) (LineOnAStock.generation (kids g_bad) L w₀)) = H₂",
+    "premises": [
+     "pacedstock-span-guard-and-slack"
+    ]
+   },
+   {
+    "position": 31,
+    "name": "safeClose",
+    "type": "∀ w, LineOnAStock.taken use w = H₂ → LineOnAStock.taken use (LineOnAStock.allKids (kids g_safe) w) = H₂",
+    "premises": [
+     "pacedstock-span-guard-and-slack"
+    ]
+   },
+   {
+    "position": 33,
+    "name": "budget",
+    "type": "H₂ + y₂ + H₁ * (L + 1) ≤ x₀",
+    "premises": [
+     "pacedstock-span-guard-and-slack"
+    ]
+   },
+   {
+    "position": 34,
+    "name": "switches",
+    "type": "(pacedCourse fA need kids giving use h reads ((a₀, (w₀, x₀)), g_bad) (σ 1)).2 = g_safe",
+    "premises": [
+     "pacedstock-span-guard-and-slack"
+    ]
+   },
+   {
+    "position": 35,
+    "name": "persists",
+    "type": "∀ s, h s g_safe = g_safe",
+    "premises": [
+     "pacedstock-span-guard-and-slack"
+    ]
+   }
+  ],
+  "takes_unbound": {
+   "card-discrete-steps": "commitment",
+   "card-natural-number-amounts": "commitment"
+  }
+ },
+ "Becoming.PacedStock.coupled_two_rule_impossibility": {
+  "family": "H",
+  "source": "source text",
+  "binders": [
+   {
+    "position": 8,
+    "name": "nothing",
+    "type": "RegimeMargin.FromNothing giving",
+    "premises": [
+     "pacedstock-span-guard-and-slack"
+    ]
+   },
+   {
+    "position": 9,
+    "name": "most",
+    "type": "RegimeMargin.AtMost giving Y",
+    "premises": [
+     "pacedstock-span-guard-and-slack"
+    ]
+   },
+   {
+    "position": 10,
+    "name": "yLtH1",
+    "type": "Y < H₁",
+    "premises": [
+     "pacedstock-span-guard-and-slack"
+    ]
+   },
+   {
+    "position": 11,
+    "name": "h1Le",
+    "type": "H₁ ≤ H₂ + y₂",
+    "premises": [
+     "pacedstock-span-guard-and-slack"
+    ]
+   },
+   {
+    "position": 12,
+    "name": "short2",
+    "type": "RegimeMargin.Short giving H₂ y₂",
+    "premises": [
+     "pacedstock-span-guard-and-slack"
+    ]
+   },
+   {
+    "position": 13,
+    "name": "needsPos",
+    "type": "∀ u, 0 < need u ∧ need u ≤ H₂ + y₂",
+    "premises": [
+     "pacedstock-span-guard-and-slack"
+    ]
+   },
+   {
+    "position": 17,
+    "name": "floorDraw",
+    "type": "∀ w, w ≠ [] → H₂ ≤ LineOnAStock.taken use w",
+    "premises": [
+     "pacedstock-span-guard-and-slack"
+    ]
+   },
+   {
+    "position": 18,
+    "name": "underBudget",
+    "type": "x₀ < (H₂ + y₂) + (H₁ - Y) * (2 * (M + 2) - 1)",
+    "premises": [
+     "pacedstock-span-guard-and-slack"
+    ]
+   }
+  ],
+  "takes_unbound": {
+   "card-discrete-steps": "commitment"
+  }
+ },
+ "Becoming.lax_kernel_of_certificate": {
+  "family": "H",
+  "source": "source text",
+  "binders": [
+   {
+    "position": 10,
+    "name": "sim",
+    "type": "LaxSim P R π σ M",
+    "premises": [
+     "multiscale-laxsim-absorption"
+    ]
+   },
+   {
+    "position": 16,
+    "name": "absorb",
+    "type": "sim.α Δ + sim.ε ≤ Δ",
+    "premises": [
+     "multiscale-laxsim-absorption"
+    ]
+   },
+   {
+    "position": 17,
+    "name": "margin",
+    "type": "∀ q u, guardQ q → M.d (π u) q ≤ sim.β Δ + sim.η → guardS u",
+    "premises": [
+     "multiscale-laxsim-absorption"
+    ]
+   },
+   {
+    "position": 19,
+    "name": "epoch₀",
+    "type": "sim.Epoch (σ 0) s₀",
+    "premises": [
+     "multiscale-laxsim-absorption"
+    ]
+   }
+  ],
+  "takes_unbound": {
+   "card-discrete-steps": "commitment"
+  }
+ },
+ "Becoming.lax_kernel_of_kernel": {
+  "family": "H",
+  "source": "source text",
+  "binders": [
+   {
+    "position": 10,
+    "name": "sim",
+    "type": "LaxSim P R π σ M",
+    "premises": [
+     "multiscale-laxsim-absorption"
+    ]
+   },
+   {
+    "position": 14,
+    "name": "absorb",
+    "type": "sim.α Δ + sim.ε ≤ Δ",
+    "premises": [
+     "multiscale-laxsim-absorption"
+    ]
+   },
+   {
+    "position": 15,
+    "name": "margin",
+    "type": "∀ q u, guardQ q → M.d (π u) q ≤ sim.β Δ + sim.η → guardS u",
+    "premises": [
+     "multiscale-laxsim-absorption"
+    ]
+   },
+   {
+    "position": 17,
+    "name": "epoch₀",
+    "type": "sim.Epoch (σ 0) s₀",
+    "premises": [
+     "multiscale-laxsim-absorption"
+    ]
+   },
+   {
+    "position": 18,
+    "name": "kernelQ",
+    "type": "Viability.Kernel R guardQ (π s₀)",
+    "premises": [
+     "multiscale-laxsim-absorption"
+    ]
+   }
+  ],
+  "takes_unbound": {
+   "card-discrete-steps": "commitment"
+  }
+ },
+ "Becoming.OpenComposition.close_contract_kernel": {
+  "family": "H",
+  "source": "source text",
+  "binders": [
+   {
+    "position": 4,
+    "name": "c",
+    "type": "InterfaceContract C init",
+    "premises": [
+     "opencomp-interface-contract-and-refinement"
+    ]
+   },
+   {
+    "position": 11,
+    "name": "env_within",
+    "type": "∀ env, jointAdm env → ∀ k, envDraw env k ≤ envCap k",
+    "premises": [
+     "opencomp-interface-contract-and-refinement"
+    ]
+   },
+   {
+    "position": 13,
+    "name": "obs_detects",
+    "type": "∀ x k, x k < warnLevel k → c.warnObs (obs x)",
+    "premises": [
+     "opencomp-interface-contract-and-refinement"
+    ]
+   },
+   {
+    "position": 14,
+    "name": "channel_fires",
+    "type": "∀ load env, jointAdm env → load ≤ c.maxSilence → channel true load env = true",
+    "premises": [
+     "opencomp-interface-contract-and-refinement"
+    ]
+   },
+   {
+    "position": 15,
+    "name": "G_rises",
+    "type": "∀ k, RegimeMargin.Coupled.Indexed.Rises RegimeMargin.Drawn.whole (G k)",
+    "premises": [
+     "opencomp-interface-contract-and-refinement"
+    ]
+   },
+   {
+    "position": 16,
+    "name": "post_viable",
+    "type": "∀ k, x_crit k ≤ RegimeMargin.Coupled.Indexed.step RegimeMargin.Drawn.whole G H_safe x_crit k",
+    "premises": [
+     "opencomp-interface-contract-and-refinement"
+    ]
+   },
+   {
+    "position": 17,
+    "name": "post_budget",
+    "type": "∀ k, c.postBudgetExt k + envCap k ≤ H_safe k",
+    "premises": [
+     "opencomp-interface-contract-and-refinement"
+    ]
+   },
+   {
+    "position": 18,
+    "name": "warn_margin",
+    "type": "∀ k, x_crit k + (c.maxLag + 1) * (c.preCapExt k + envCap k) ≤ warnLevel k",
+    "premises": [
+     "opencomp-interface-contract-and-refinement"
+    ]
+   },
+   {
+    "position": 19,
+    "name": "init_margin",
+    "type": "∀ k, x_crit k + c.eta init * (c.preCapExt k + envCap k) ≤ x₀ k",
+    "premises": [
+     "opencomp-interface-contract-and-refinement"
+    ]
+   }
+  ],
+  "takes_unbound": {
+   "card-discrete-steps": "commitment"
+  }
+ },
+ "Becoming.OpenComposition.compose_close_interchange": {
+  "family": "H",
+  "source": "source text",
+  "binders": [
+   {
+    "position": 6,
+    "name": "cA",
+    "type": "InterfaceContract A init₁",
+    "premises": [
+     "opencomp-interface-contract-and-refinement"
+    ]
+   },
+   {
+    "position": 7,
+    "name": "cB",
+    "type": "InterfaceContract B init₂",
+    "premises": [
+     "opencomp-interface-contract-and-refinement"
+    ]
+   },
+   {
+    "position": 15,
+    "name": "env_within",
+    "type": "∀ env, jointAdm env → ∀ k, envDraw env k ≤ envCap k",
+    "premises": [
+     "opencomp-interface-contract-and-refinement"
+    ]
+   },
+   {
+    "position": 17,
+    "name": "obs_detects",
+    "type": "∀ x k, x k < warnLevel k → cA.warnObs (obs₁ x) ∨ cB.warnObs (obs₂ x)",
+    "premises": [
+     "opencomp-interface-contract-and-refinement"
+    ]
+   },
+   {
+    "position": 18,
+    "name": "channel_fires",
+    "type": "∀ load env, jointAdm env → load ≤ cA.maxSilence + cB.maxSilence → channel true load env = true",
+    "premises": [
+     "opencomp-interface-contract-and-refinement"
+    ]
+   },
+   {
+    "position": 19,
+    "name": "G_rises",
+    "type": "∀ k, RegimeMargin.Coupled.Indexed.Rises RegimeMargin.Drawn.whole (G k)",
+    "premises": [
+     "opencomp-interface-contract-and-refinement"
+    ]
+   },
+   {
+    "position": 20,
+    "name": "post_viable",
+    "type": "∀ k, x_crit k ≤ RegimeMargin.Coupled.Indexed.step RegimeMargin.Drawn.whole G H_safe x_crit k",
+    "premises": [
+     "opencomp-interface-contract-and-refinement"
+    ]
+   },
+   {
+    "position": 21,
+    "name": "post_budget",
+    "type": "∀ k, (cA.postBudgetExt k + cB.postBudgetExt k) + envCap k ≤ H_safe k",
+    "premises": [
+     "opencomp-interface-contract-and-refinement"
+    ]
+   },
+   {
+    "position": 22,
+    "name": "warn_margin",
+    "type": "∀ k, x_crit k + (CoreHelpers.natMax cA.maxLag cB.maxLag + 1) * ((cA.preCapExt k + cB.preCapExt k) + envCap k) ≤ warnLevel k",
+    "premises": [
+     "opencomp-interface-contract-and-refinement"
+    ]
+   },
+   {
+    "position": 23,
+    "name": "init_margin",
+    "type": "∀ k, x_crit k + CoreHelpers.natMax (cA.eta init₁) (cB.eta init₂) * ((cA.preCapExt k + cB.preCapExt k) + envCap k) ≤ x₀ k",
+    "premises": [
+     "opencomp-interface-contract-and-refinement"
+    ]
+   }
+  ],
+  "takes_unbound": {
+   "card-discrete-steps": "commitment"
+  }
+ },
+ "Becoming.OpenComposition.hidden_coupling_interchange_failure": {
+  "family": "H",
+  "source": "source text",
+  "binders": [],
+  "takes_unbound": {
+   "card-discrete-steps": "commitment",
+   "opencomp-interface-contract-and-refinement": "definition"
+  }
+ },
+ "Becoming.EndogenousTurning.proxy_optimum_overdraw_collapse": {
+  "family": "H",
+  "source": "source text",
+  "binders": [
+   {
+    "position": 10,
+    "name": "roomBelow",
+    "type": "∀ p, eligible p → draw p < H_min → ∃ p', eligible p' ∧ Optimum.Exceeds ds (out p') (out p)",
+    "premises": [
+     "endogturn-service-task-clearing-margin"
+    ]
+   },
+   {
+    "position": 11,
+    "name": "most",
+    "type": "RegimeMargin.AtMost g Y",
+    "premises": [
+     "endogturn-service-task-clearing-margin"
+    ]
+   },
+   {
+    "position": 12,
+    "name": "over",
+    "type": "Y < H_min",
+    "premises": [
+     "endogturn-service-task-clearing-margin"
+    ]
+   },
+   {
+    "position": 13,
+    "name": "short",
+    "type": "RegimeMargin.Short g H_safe y_safe",
+    "premises": [
+     "endogturn-service-task-clearing-margin"
+    ]
+   },
+   {
+    "position": 14,
+    "name": "hSafeLe",
+    "type": "H_safe ≤ H_min",
+    "premises": [
+     "endogturn-service-task-clearing-margin"
+    ]
+   },
+   {
+    "position": 15,
+    "name": "nothing",
+    "type": "RegimeMargin.FromNothing g",
+    "premises": [
+     "endogturn-service-task-clearing-margin"
+    ]
+   },
+   {
+    "position": 16,
+    "name": "hPos",
+    "type": "0 < H_safe + y_safe",
+    "premises": [
+     "endogturn-service-task-clearing-margin"
+    ]
+   },
+   {
+    "position": 18,
+    "name": "opts",
+    "type": "∀ t, Requirement.Frontier eligible (fun a b => better (out a) (out b)) (pol t)",
+    "premises": [
+     "endogturn-service-task-clearing-margin"
+    ]
+   },
+   {
+    "position": 20,
+    "name": "step_eq",
+    "type": "∀ t, x (t + 1) = RegimeMargin.step g (draw (pol t)) (x t)",
+    "premises": [
+     "endogturn-service-task-clearing-margin"
+    ]
+   },
+   {
+    "position": 22,
+    "name": "within",
+    "type": "x 0 < (H_safe + y_safe) + (H_min - Y) * n",
+    "premises": [
+     "endogturn-service-task-clearing-margin"
+    ]
+   }
+  ],
+  "takes_unbound": {
+   "card-discrete-steps": "commitment"
+  }
+ },
+ "Becoming.EndogenousTurning.endogenous_turning_kernel": {
+  "family": "H",
+  "source": "source text",
+  "binders": [
+   {
+    "position": 10,
+    "name": "k_closed",
+    "type": "∀ s o, K s → K (sys.next s o)",
+    "premises": [
+     "endogturn-service-task-clearing-margin"
+    ]
+   },
+   {
+    "position": 11,
+    "name": "eta_le",
+    "type": "∀ s, K s → eta s ≤ lag",
+    "premises": [
+     "endogturn-service-task-clearing-margin"
+    ]
+   },
+   {
+    "position": 12,
+    "name": "draw_le",
+    "type": "∀ s, K s → sys.draw s ≤ drawCeiling",
+    "premises": [
+     "endogturn-service-task-clearing-margin"
+    ]
+   },
+   {
+    "position": 13,
+    "name": "draw_safe",
+    "type": "∀ s, K s → eta s = 0 → sys.draw s ≤ H_safe",
+    "premises": [
+     "endogturn-service-task-clearing-margin"
+    ]
+   },
+   {
+    "position": 14,
+    "name": "registers",
+    "type": "∀ s x, K s → x < B_task → taskDegrades (sys.obs s x)",
+    "premises": [
+     "endogturn-service-task-clearing-margin"
+    ]
+   },
+   {
+    "position": 15,
+    "name": "degrade_dec",
+    "type": "∀ s o, K s → taskDegrades o → 0 < eta s → eta (sys.next s o) < eta s",
+    "premises": [
+     "endogturn-service-task-clearing-margin"
+    ]
+   },
+   {
+    "position": 16,
+    "name": "degrade_zero",
+    "type": "∀ s o, K s → taskDegrades o → eta s = 0 → eta (sys.next s o) = 0",
+    "premises": [
+     "endogturn-service-task-clearing-margin"
+    ]
+   },
+   {
+    "position": 17,
+    "name": "meets",
+    "type": "RegimeMargin.Meets sys.g H_safe y_safe hi",
+    "premises": [
+     "endogturn-service-task-clearing-margin"
+    ]
+   },
+   {
+    "position": 18,
+    "name": "keeps",
+    "type": "RegimeMargin.Keeps sys.g 0 hi",
+    "premises": [
+     "endogturn-service-task-clearing-margin"
+    ]
+   },
+   {
+    "position": 19,
+    "name": "band_room",
+    "type": "(H_safe + y_safe) + H_safe ≤ hi",
+    "premises": [
+     "endogturn-service-task-clearing-margin"
+    ]
+   },
+   {
+    "position": 20,
+    "name": "clearing",
+    "type": "(H_safe + y_safe) + drawCeiling * (lag + 1) ≤ B_task",
+    "premises": [
+     "endogturn-service-task-clearing-margin"
+    ]
+   },
+   {
+    "position": 21,
+    "name": "init_margin",
+    "type": "(H_safe + y_safe) + eta init * drawCeiling ≤ x₀",
+    "premises": [
+     "endogturn-service-task-clearing-margin"
+    ]
+   },
+   {
+    "position": 22,
+    "name": "init_top",
+    "type": "x₀ ≤ hi",
+    "premises": [
+     "endogturn-service-task-clearing-margin"
+    ]
+   }
+  ],
+  "takes_unbound": {
+   "card-discrete-steps": "commitment"
+  }
+ },
+ "Becoming.UnifiedDrawdown.parametric_local_accounts_depletion": {
+  "family": "H",
+  "source": "source text",
+  "binders": [
+   {
+    "position": 9,
+    "name": "injOn",
+    "type": "∀ i j, i ∈ agents → j ∈ agents → toF i = toF j → i = j",
+    "premises": [
+     "unifieddrawdown-fleet-headroom-and-aliasing"
+    ]
+   },
+   {
+    "position": 16,
+    "name": "dPos",
+    "type": "0 < d",
+    "premises": [
+     "unifieddrawdown-fleet-headroom-and-aliasing"
+    ]
+   },
+   {
+    "position": 17,
+    "name": "present",
+    "type": "∀ t, t < n → ∀ i, i ∈ agents → toF i ∈ L.present t",
+    "premises": [
+     "unifieddrawdown-fleet-headroom-and-aliasing"
+    ]
+   },
+   {
+    "position": 18,
+    "name": "distinctP",
+    "type": "∀ t, t < n → Distinct (L.present t)",
+    "premises": [
+     "unifieddrawdown-fleet-headroom-and-aliasing"
+    ]
+   },
+   {
+    "position": 19,
+    "name": "balancesC",
+    "type": "∀ j, j < n + k → L.BalancesOn W [cSub] j",
+    "premises": [
+     "k3-balance"
+    ]
+   },
+   {
+    "position": 20,
+    "name": "balancesFam",
+    "type": "∀ t, t < n → ∀ i, i ∈ agents → L.BalancesOn W (fam i) t",
+    "premises": [
+     "k3-balance"
+    ]
+   },
+   {
+    "position": 21,
+    "name": "gated",
+    "type": "∀ j f, j < n + k → f ∈ L.present j → 0 < L.give j f cSub → W.requires j f cSub ∧ m ≤ W.need j f cSub",
+    "premises": [
+     "unifieddrawdown-fleet-headroom-and-aliasing"
+    ]
+   },
+   {
+    "position": 22,
+    "name": "givers",
+    "type": "∀ j, j < n + k → L.GiversSupported W j cSub",
+    "premises": [
+     "unifieddrawdown-fleet-headroom-and-aliasing"
+    ]
+   },
+   {
+    "position": 23,
+    "name": "alone",
+    "type": "∀ t, t < n → ∀ i, i ∈ agents → ∀ q, q ∈ L.present t → ¬ q = toF i → ∀ x, x ∈ fam i → L.take t q x = 0 ∧ L.give t q x = 0",
+    "premises": [
+     "unifieddrawdown-fleet-headroom-and-aliasing"
+    ]
+   },
+   {
+    "position": 24,
+    "name": "held",
+    "type": "∀ t, t < n → ∀ i, i ∈ agents → W.stock (fam i) (t + 1) = W.stock (fam i) t",
+    "premises": [
+     "unifieddrawdown-fleet-headroom-and-aliasing"
+    ]
+   },
+   {
+    "position": 25,
+    "name": "giveZero",
+    "type": "∀ t, t < n → ∀ i, i ∈ agents → L.give t (toF i) cSub = 0",
+    "premises": [
+     "unifieddrawdown-fleet-headroom-and-aliasing"
+    ]
+   },
+   {
+    "position": 26,
+    "name": "exchangeEq",
+    "type": "∀ t, t < n → ∀ i, i ∈ agents → lose i + total (fam i) (L.give t (toF i)) + L.give t (toF i) cSub = total (fam i) (L.take t (toF i)) + L.take t (toF i) cSub",
+    "premises": [
+     "unifieddrawdown-fleet-headroom-and-aliasing"
+    ]
+   },
+   {
+    "position": 27,
+    "name": "predictEq",
+    "type": "∀ i s a, (model i).predict s a = s + a - lose i",
+    "premises": [
+     "unifieddrawdown-fleet-headroom-and-aliasing"
+    ]
+   },
+   {
+    "position": 28,
+    "name": "choiceEq",
+    "type": "∀ t, t < n → ∀ i, i ∈ agents → L.take t (toF i) cSub = (model i).chosen (W.stock (fam i) t)",
+    "premises": [
+     "unifieddrawdown-fleet-headroom-and-aliasing"
+    ]
+   },
+   {
+    "position": 29,
+    "name": "prefEq",
+    "type": "∀ t, t < n → ∀ i, i ∈ agents → (model i).preferred = W.stock (fam i) t",
+    "premises": [
+     "unifieddrawdown-fleet-headroom-and-aliasing"
+    ]
+   },
+   {
+    "position": 30,
+    "name": "menuMem",
+    "type": "∀ i, i ∈ agents → lose i = (model i).first ∨ lose i ∈ (model i).others",
+    "premises": [
+     "unifieddrawdown-fleet-headroom-and-aliasing"
+    ]
+   },
+   {
+    "position": 31,
+    "name": "ownHeadroom",
+    "type": "∀ t, t < n → ∀ i, i ∈ agents → L.take t (toF i) cSub ≤ L.given t cSub",
+    "premises": [
+     "unifieddrawdown-fleet-headroom-and-aliasing"
+    ]
+   },
+   {
+    "position": 32,
+    "name": "otherHeadroom",
+    "type": "∀ t, t < n → ∀ q, q ∈ L.present t → (∀ i, i ∈ agents → q ≠ toF i) → L.take t q cSub ≤ L.given t cSub",
+    "premises": [
+     "unifieddrawdown-fleet-headroom-and-aliasing"
+    ]
+   },
+   {
+    "position": 33,
+    "name": "exceeds",
+    "type": "∀ t, t < n → L.restGiven (holdersOf agents toF) t cSub + d ≤ AdaptiveLoops.sumDraws agents (fun i _ => lose i) ()",
+    "premises": [
+     "unifieddrawdown-fleet-headroom-and-aliasing"
+    ]
+   },
+   {
+    "position": 34,
+    "name": "start",
+    "type": "W.level 0 cSub < n * d + m",
+    "premises": [
+     "unifieddrawdown-fleet-headroom-and-aliasing"
+    ]
+   },
+   {
+    "position": 37,
+    "name": "needGe",
+    "type": "m ≤ W.need (n + k) g cSub",
+    "premises": [
+     "unifieddrawdown-fleet-headroom-and-aliasing"
+    ]
+   },
+   {
+    "position": 38,
+    "name": "listed",
+    "type": "∀ i x, i ∈ agents → W.CoupledInto obs (toF i) x → x ∈ fam i",
+    "premises": [
+     "unifieddrawdown-fleet-headroom-and-aliasing"
+    ]
+   },
+   {
+    "position": 39,
+    "name": "apart",
+    "type": "∀ i, i ∈ agents → ¬ cSub ∈ fam i",
+    "premises": [
+     "unifieddrawdown-fleet-headroom-and-aliasing"
+    ]
+   }
+  ],
+  "takes_unbound": {}
+ },
+ "Becoming.UnifiedDrawdown.restraint_adapter_restores_viability": {
+  "family": "H",
+  "source": "source text",
+  "binders": [
+   {
+    "position": 9,
+    "name": "env_within",
+    "type": "∀ env, jointAdm env → ∀ j, envDraw env j ≤ envCap j",
+    "premises": [
+     "unifieddrawdown-fleet-headroom-and-aliasing"
+    ]
+   },
+   {
+    "position": 12,
+    "name": "pooled_coverage",
+    "type": "∃ i, i ∈ agents ∧ monitored i",
+    "premises": [
+     "unifieddrawdown-fleet-headroom-and-aliasing"
+    ]
+   },
+   {
+    "position": 13,
+    "name": "channel_fires",
+    "type": "∀ emit load env, jointAdm env → (∃ i, i ∈ agents ∧ emit i = true ∧ load i ≤ (specs i).maxSilence) → (∀ i, i ∈ agents → load i ≤ (specs i).maxSilence) → channel emit load env = true",
+    "premises": [
+     "unifieddrawdown-fleet-headroom-and-aliasing"
+    ]
+   },
+   {
+    "position": 14,
+    "name": "G_rises",
+    "type": "RegimeMargin.Coupled.Indexed.Rises RegimeMargin.Drawn.whole (G ())",
+    "premises": [
+     "unifieddrawdown-fleet-headroom-and-aliasing"
+    ]
+   },
+   {
+    "position": 15,
+    "name": "post_viable",
+    "type": "x_crit ≤ RegimeMargin.Coupled.Indexed.step RegimeMargin.Drawn.whole G (fun _ => H_safe) (fun _ => x_crit) ()",
+    "premises": [
+     "unifieddrawdown-fleet-headroom-and-aliasing"
+    ]
+   },
+   {
+    "position": 16,
+    "name": "post_cap",
+    "type": "AdaptiveLoops.sumDraws agents (fun i _ => (specs i).postCap) () + envCap () ≤ H_safe",
+    "premises": [
+     "unifieddrawdown-fleet-headroom-and-aliasing"
+    ]
+   },
+   {
+    "position": 17,
+    "name": "warn_margin",
+    "type": "x_crit + (AdaptiveLoops.foldNatMax agents (fun i => (specs i).lag) + 1) * (AdaptiveLoops.sumDraws agents (fun i _ => (specs i).preCap) () + envCap ()) ≤ warnLevel",
+    "premises": [
+     "unifieddrawdown-fleet-headroom-and-aliasing"
+    ]
+   },
+   {
+    "position": 18,
+    "name": "init_margin",
+    "type": "x_crit + AdaptiveLoops.foldNatMax agents (fun i => (specs i).lag) * (AdaptiveLoops.sumDraws agents (fun i _ => (specs i).preCap) () + envCap ()) ≤ x₀",
+    "premises": [
+     "unifieddrawdown-fleet-headroom-and-aliasing"
+    ]
+   }
+  ],
+  "takes_unbound": {
+   "card-discrete-steps": "commitment"
+  }
+ },
+ "Becoming.UnifiedDrawdown.sampled_break_concealment": {
+  "family": "H",
+  "source": "source text",
+  "binders": [
+   {
+    "position": 10,
+    "name": "constNeed",
+    "type": "∀ t, W.need t f_dep c = m",
+    "premises": [
+     "unifieddrawdown-fleet-headroom-and-aliasing"
+    ]
+   },
+   {
+    "position": 11,
+    "name": "safe_keeps",
+    "type": "∀ t, m ≤ l_safe t c",
+    "premises": [
+     "unifieddrawdown-fleet-headroom-and-aliasing"
+    ]
+   },
+   {
+    "position": 12,
+    "name": "span2",
+    "type": "σ j + 2 ≤ σ (j + 1)",
+    "premises": [
+     "unifieddrawdown-fleet-headroom-and-aliasing"
+    ]
+   },
+   {
+    "position": 13,
+    "name": "break_inside",
+    "type": "W.requires (σ j) f_dep c ∧ m ≤ l_break (σ j) c ∧ l_break (σ j + 1) c < m",
+    "premises": [
+     "unifieddrawdown-fleet-headroom-and-aliasing"
+    ]
+   },
+   {
+    "position": 14,
+    "name": "regrowth_met",
+    "type": "m ≤ l_break (σ (j + 1)) c",
+    "premises": [
+     "unifieddrawdown-fleet-headroom-and-aliasing"
+    ]
+   },
+   {
+    "position": 15,
+    "name": "regrows_at_samples",
+    "type": "∀ s, s ≤ J → W.AlikeThrough obs g l_break l_safe (σ s)",
+    "premises": [
+     "unifieddrawdown-fleet-headroom-and-aliasing"
+    ]
+   }
+  ],
+  "takes_unbound": {
+   "card-discrete-steps": "commitment"
+  }
+ },
+ "Becoming.AlignmentReals.inertia_lag_headroom_penalty": {
+  "family": "H",
+  "source": "source text",
+  "binders": [
+   {
+    "position": 3,
+    "name": "hα0",
+    "type": "0 < α",
+    "premises": [
+     "alignreals-inertia-delay-and-metric-contraction"
+    ]
+   },
+   {
+    "position": 4,
+    "name": "hα1",
+    "type": "α < 1",
+    "premises": [
+     "alignreals-inertia-delay-and-metric-contraction"
+    ]
+   },
+   {
+    "position": 5,
+    "name": "hHY",
+    "type": "Y ≤ H₁",
+    "premises": [
+     "alignreals-inertia-delay-and-metric-contraction"
+    ]
+   },
+   {
+    "position": 6,
+    "name": "hH",
+    "type": "H₂ < H₁",
+    "premises": [
+     "alignreals-inertia-delay-and-metric-contraction"
+    ]
+   }
+  ],
+  "takes_unbound": {}
+ },
+ "Becoming.AlignmentReals.stochastic_delay_survival_bound": {
+  "family": "H",
+  "source": "source text",
+  "binders": [
+   {
+    "position": 13,
+    "name": "nGe2",
+    "type": "2 ≤ N",
+    "premises": [
+     "alignreals-inertia-delay-and-metric-contraction"
+    ]
+   },
+   {
+    "position": 15,
+    "name": "nothing",
+    "type": "Becoming.RegimeMargin.FromNothing giving",
+    "premises": [
+     "alignreals-inertia-delay-and-metric-contraction"
+    ]
+   },
+   {
+    "position": 16,
+    "name": "most",
+    "type": "Becoming.RegimeMargin.AtMost giving Y",
+    "premises": [
+     "alignreals-inertia-delay-and-metric-contraction"
+    ]
+   },
+   {
+    "position": 17,
+    "name": "yLtH1",
+    "type": "Y < H₁",
+    "premises": [
+     "alignreals-inertia-delay-and-metric-contraction"
+    ]
+   },
+   {
+    "position": 18,
+    "name": "h1Le",
+    "type": "H₁ ≤ H₂ + y₂",
+    "premises": [
+     "alignreals-inertia-delay-and-metric-contraction"
+    ]
+   },
+   {
+    "position": 19,
+    "name": "short2",
+    "type": "Becoming.RegimeMargin.Short giving H₂ y₂",
+    "premises": [
+     "alignreals-inertia-delay-and-metric-contraction"
+    ]
+   },
+   {
+    "position": 20,
+    "name": "needsPos",
+    "type": "∀ u, 0 < need u ∧ need u ≤ H₂ + y₂",
+    "premises": [
+     "alignreals-inertia-delay-and-metric-contraction"
+    ]
+   },
+   {
+    "position": 24,
+    "name": "floorDraw",
+    "type": "∀ w, w ≠ [] → H₂ ≤ Becoming.LineOnAStock.taken use w",
+    "premises": [
+     "alignreals-inertia-delay-and-metric-contraction"
+    ]
+   },
+   {
+    "position": 25,
+    "name": "hH2x0",
+    "type": "H₂ + y₂ < x₀",
+    "premises": [
+     "alignreals-inertia-delay-and-metric-contraction"
+    ]
+   }
+  ],
+  "takes_unbound": {}
+ },
+ "Becoming.AlignmentReals.metric_laxSim_contraction_tube": {
+  "family": "H",
+  "source": "source text",
+  "binders": [
+   {
+    "position": 10,
+    "name": "sim",
+    "type": "MetricLaxSim P R π σ",
+    "premises": [
+     "alignreals-inertia-delay-and-metric-contraction"
+    ]
+   },
+   {
+    "position": 16,
+    "name": "hd₀",
+    "type": "0 ≤ d₀",
+    "premises": [
+     "alignreals-inertia-delay-and-metric-contraction"
+    ]
+   },
+   {
+    "position": 17,
+    "name": "margin",
+    "type": "∀ q u, guardQ q → dist (π u) q ≤ sim.β * max d₀ (sim.ε / (1 - sim.α)) + sim.η → guardS u",
+    "premises": [
+     "alignreals-inertia-delay-and-metric-contraction"
+    ]
+   },
+   {
+    "position": 20,
+    "name": "epoch₀",
+    "type": "sim.Epoch (σ 0) s₀",
+    "premises": [
+     "alignreals-inertia-delay-and-metric-contraction"
+    ]
+   },
+   {
+    "position": 21,
+    "name": "epochQ₀",
+    "type": "sim.EpochQ 0 q₀",
+    "premises": [
+     "alignreals-inertia-delay-and-metric-contraction"
+    ]
+   },
+   {
+    "position": 22,
+    "name": "dist₀",
+    "type": "dist (π s₀) q₀ ≤ d₀",
+    "premises": [
+     "alignreals-inertia-delay-and-metric-contraction"
+    ]
+   }
+  ],
+  "takes_unbound": {}
+ },
+ "Becoming.AlignmentReals.linear_fa_leakage_hysteresis": {
+  "family": "H",
+  "source": "source text",
+  "binders": [
+   {
+    "position": 4,
+    "name": "hη",
+    "type": "0 ≤ η",
+    "premises": [
+     "alignreals-inertia-delay-and-metric-contraction"
+    ]
+   },
+   {
+    "position": 5,
+    "name": "hp_nonneg",
+    "type": "0 ≤ p_max",
+    "premises": [
+     "alignreals-inertia-delay-and-metric-contraction"
+    ]
+   },
+   {
+    "position": 7,
+    "name": "hp",
+    "type": "∀ k, p k ≤ p_max",
+    "premises": [
+     "alignreals-inertia-delay-and-metric-contraction"
+    ]
+   },
+   {
+    "position": 10,
+    "name": "_hM",
+    "type": "0 < M_delay",
+    "premises": [
+     "alignreals-inertia-delay-and-metric-contraction"
+    ]
+   }
+  ],
+  "takes_unbound": {}
+ },
+ "Becoming.PolyComposition.poly_close_kernel": {
+  "family": "H",
+  "source": "source text",
+  "binders": [
+   {
+    "position": 7,
+    "name": "c",
+    "type": "PolyContract C init",
+    "premises": [
+     "poly-mode-guard-and-anchor"
+    ]
+   },
+   {
+    "position": 14,
+    "name": "env_within",
+    "type": "∀ env, jointAdm env → ∀ site, envDraw env site ≤ envCap site",
+    "premises": [
+     "poly-mode-guard-and-anchor"
+    ]
+   },
+   {
+    "position": 17,
+    "name": "pre_cap_bound",
+    "type": "∀ m site, sumPortDraws (route m site) (c.preCapExt m) ≤ sitePreCap site",
+    "premises": [
+     "poly-mode-guard-and-anchor"
+    ]
+   },
+   {
+    "position": 18,
+    "name": "post_cap_bound",
+    "type": "∀ m site, sumPortDraws (route m site) (c.postAllowanceExt m) ≤ sitePostCap site",
+    "premises": [
+     "poly-mode-guard-and-anchor"
+    ]
+   },
+   {
+    "position": 19,
+    "name": "lag_bound",
+    "type": "∀ m, c.maxLag m ≤ maxLagEnv",
+    "premises": [
+     "poly-mode-guard-and-anchor"
+    ]
+   },
+   {
+    "position": 20,
+    "name": "silence_bound",
+    "type": "∀ m, c.maxSilence m ≤ maxSilenceEnv",
+    "premises": [
+     "poly-mode-guard-and-anchor"
+    ]
+   },
+   {
+    "position": 24,
+    "name": "mode_guard_step",
+    "type": "∀ x p env d, polyClosedInv c sitePreCap envCap x_crit (x, p) → ModeGuard x p.1 → jointAdm env → (∀ ob, c.tol p.1 ob d) → let st' := polyClosedStep C route obs channel G envDraw (x, p) (env, d) ModeGuard st'.1 st'.2.1",
+    "premises": [
+     "poly-mode-guard-and-anchor"
+    ]
+   },
+   {
+    "position": 25,
+    "name": "obs_detects",
+    "type": "∀ m s x site, c.K ⟨m, s⟩ → ModeGuard x m → x site < warnLevel site → c.warnObs m (obs m x)",
+    "premises": [
+     "poly-mode-guard-and-anchor"
+    ]
+   },
+   {
+    "position": 26,
+    "name": "channel_fires",
+    "type": "∀ load env, jointAdm env → load ≤ maxSilenceEnv → channel true load env = true",
+    "premises": [
+     "poly-mode-guard-and-anchor"
+    ]
+   },
+   {
+    "position": 27,
+    "name": "G_rises",
+    "type": "∀ site, RegimeMargin.Coupled.Indexed.Rises RegimeMargin.Drawn.whole (G site)",
+    "premises": [
+     "poly-mode-guard-and-anchor"
+    ]
+   },
+   {
+    "position": 28,
+    "name": "post_viable",
+    "type": "∀ site, x_crit site ≤ RegimeMargin.Coupled.Indexed.step RegimeMargin.Drawn.whole G H_safe x_crit site",
+    "premises": [
+     "poly-mode-guard-and-anchor"
+    ]
+   },
+   {
+    "position": 29,
+    "name": "post_allowance",
+    "type": "∀ site, sitePostCap site + envCap site ≤ H_safe site",
+    "premises": [
+     "poly-mode-guard-and-anchor"
+    ]
+   },
+   {
+    "position": 30,
+    "name": "warn_margin",
+    "type": "∀ site, x_crit site + (maxLagEnv + 1) * (sitePreCap site + envCap site) ≤ warnLevel site",
+    "premises": [
+     "poly-mode-guard-and-anchor"
+    ]
+   },
+   {
+    "position": 31,
+    "name": "init_margin",
+    "type": "∀ site, x_crit site + c.eta init * (sitePreCap site + envCap site) ≤ x₀ site",
+    "premises": [
+     "poly-mode-guard-and-anchor"
+    ]
+   }
+  ],
+  "takes_unbound": {
+   "card-discrete-steps": "commitment",
+   "card-natural-number-amounts": "commitment"
+  }
+ },
+ "Becoming.PolyComposition.CoupledSmallGainWitness.coupled_small_gain_viable": {
+  "family": "H",
+  "source": "source text",
+  "binders": [],
+  "takes_unbound": {
+   "card-discrete-steps": "commitment",
+   "poly-serialized-reconfig-headroom": "definition"
+  }
+ },
+ "Becoming.EndogenousOrder.adaptive_order_converges_increasingInOwn": {
+  "family": "H",
+  "source": "source text",
+  "binders": [
+   {
+    "position": 2,
+    "name": "U",
+    "type": "OrderUpdater X",
+    "premises": [
+     "endog-order-feedback-hits"
+    ]
+   },
+   {
+    "position": 5,
+    "name": "ownBase",
+    "type": "∀ x, x ∈ U.items → U.own x = true → U.base x ≤ B",
+    "premises": [
+     "endog-order-feedback-hits"
+    ]
+   },
+   {
+    "position": 6,
+    "name": "offBase",
+    "type": "∀ y, y ∈ U.items → U.own y = false → U.base y ≤ U.initPos y",
+    "premises": [
+     "endog-order-feedback-hits"
+    ]
+   },
+   {
+    "position": 7,
+    "name": "probed",
+    "type": "∀ x, x ∈ U.items → U.own x = true → K ≤ hitCount feedback T x",
+    "premises": [
+     "endog-order-feedback-hits"
+    ]
+   },
+   {
+    "position": 8,
+    "name": "enough",
+    "type": "B < K * U.stepGain",
+    "premises": [
+     "endog-order-feedback-hits"
+    ]
+   }
+  ],
+  "takes_unbound": {
+   "card-discrete-steps": "commitment"
+  }
+ },
+ "Becoming.EndogenousOrder.timely_modeSwitch_viability_kernel": {
+  "family": "H",
+  "source": "source text",
+  "binders": [
+   {
+    "position": 2,
+    "name": "coop_le_pre",
+    "type": "coopDraw ≤ preDraw",
+    "premises": [
+     "endog-order-scope-mode-and-reciprocity"
+    ]
+   },
+   {
+    "position": 3,
+    "name": "init_in",
+    "type": "0 < initLag ∧ initLag ≤ maxLagN",
+    "premises": [
+     "endog-order-scope-mode-and-reciprocity"
+    ]
+   },
+   {
+    "position": 6,
+    "name": "G_rises",
+    "type": "∀ a b, a ≤ b → G a ≤ G b",
+    "premises": [
+     "endog-order-scope-mode-and-reciprocity"
+    ]
+   },
+   {
+    "position": 7,
+    "name": "post_viable",
+    "type": "x_crit ≤ RegimeMargin.Coupled.Indexed.step RegimeMargin.Drawn.whole (fun _ e => G (e ())) (fun _ => coopDraw + envCap) (fun _ => x_crit) ()",
+    "premises": [
+     "endog-order-scope-mode-and-reciprocity"
+    ]
+   },
+   {
+    "position": 8,
+    "name": "warn_margin",
+    "type": "x_crit + (maxLagN + 1) * (preDraw + envCap) ≤ warnLevel",
+    "premises": [
+     "endog-order-scope-mode-and-reciprocity"
+    ]
+   },
+   {
+    "position": 9,
+    "name": "init_margin",
+    "type": "x_crit + initLag * (preDraw + envCap) ≤ x₀",
+    "premises": [
+     "endog-order-scope-mode-and-reciprocity"
+    ]
+   }
+  ],
+  "takes_unbound": {
+   "card-discrete-steps": "commitment"
+  }
+ },
+ "Becoming.EndogenousOrder.assorted_wide_scope_emerges": {
+  "family": "H",
+  "source": "source text",
+  "binders": [
+   {
+    "position": 5,
+    "name": "equal",
+    "type": "∀ g, g ∈ gs → g.length = m",
+    "premises": [
+     "endog-order-scope-mode-and-reciprocity"
+    ]
+   },
+   {
+    "position": 6,
+    "name": "returns",
+    "type": "∀ g, g ∈ gs → ∀ p, p ∈ g → w p + K * a p = B + s * a p + q * total g a",
+    "premises": [
+     "endog-order-scope-mode-and-reciprocity"
+    ]
+   },
+   {
+    "position": 7,
+    "name": "above",
+    "type": "K * SelectionTerm.concord (SelectionLevels.whole gs) a a < s * SelectionTerm.concord (SelectionLevels.whole gs) a a + m * q * SelectionLevels.concordAmong gs a a",
+    "premises": [
+     "endog-order-scope-mode-and-reciprocity"
+    ]
+   },
+   {
+    "position": 14,
+    "name": "listed",
+    "type": "SelectionLevels.whole lgs = G.family 0",
+    "premises": [
+     "endog-order-scope-mode-and-reciprocity"
+    ]
+   },
+   {
+    "position": 15,
+    "name": "exact",
+    "type": "∀ t, SelectionTerm.Exact (G.family t) (G.kids t) (G.amount t) (G.amount (t + 1))",
+    "premises": [
+     "endog-order-scope-mode-and-reciprocity"
+    ]
+   },
+   {
+    "position": 17,
+    "name": "founded",
+    "type": "∀ g, g ∈ lgs → ∀ p, p ∈ g → G.amount 0 p = v g",
+    "premises": [
+     "endog-order-scope-mode-and-reciprocity"
+    ]
+   },
+   {
+    "position": 19,
+    "name": "inactive",
+    "type": "∀ g h, g ∈ lgs → h ∈ lgs → v h < v g → ∀ p, p ∈ SelectionLevels.lineage G h t → ¬ W.active t p",
+    "premises": [
+     "endog-order-scope-mode-and-reciprocity"
+    ]
+   },
+   {
+    "position": 23,
+    "name": "less",
+    "type": "v h < v g",
+    "premises": [
+     "endog-order-scope-mode-and-reciprocity"
+    ]
+   },
+   {
+    "position": 27,
+    "name": "leaves",
+    "type": "0 < G.offspringNumber t p",
+    "premises": [
+     "endog-order-scope-mode-and-reciprocity"
+    ]
+   }
+  ],
+  "takes_unbound": {
+   "k3-only-active-relata-give": "definition"
+  }
+ },
+ "Becoming.EvolutionaryDrawdown.derived_regime_exhausts_within": {
+  "family": "A",
+  "source": "source text",
+  "binders": [
+   {
+    "position": 7,
+    "name": "conv",
+    "type": "EmbodiedConversion L W G ds m",
+    "premises": [
+     "evodraw-embodied-conversion-floor"
+    ]
+   },
+   {
+    "position": 10,
+    "name": "step_eq",
+    "type": "∀ t, x (t + 1) = RegimeMargin.step giving (L.uptake ds t) (x t)",
+    "premises": [
+     "evodraw-embodied-conversion-floor"
+    ]
+   },
+   {
+    "position": 11,
+    "name": "nothing",
+    "type": "RegimeMargin.FromNothing giving",
+    "premises": [
+     "evodraw-embodied-conversion-floor"
+    ]
+   },
+   {
+    "position": 12,
+    "name": "keeps",
+    "type": "RegimeMargin.Keeps giving 0 hi",
+    "premises": [
+     "evodraw-embodied-conversion-floor"
+    ]
+   },
+   {
+    "position": 13,
+    "name": "high",
+    "type": "x T ≤ hi",
+    "premises": [
+     "evodraw-embodied-conversion-floor"
+    ]
+   },
+   {
+    "position": 14,
+    "name": "grows",
+    "type": "∀ j, j ≤ hi → G.size (T + j) < G.size (T + j + 1)",
+    "premises": [
+     "evodraw-embodied-conversion-floor"
+    ]
+   }
+  ],
+  "takes_unbound": {
+   "card-discrete-steps": "commitment",
+   "card-natural-number-amounts": "commitment"
+  }
+ },
+ "Becoming.EvolutionaryDrawdown.derived_surplus_drawdown_collapse": {
+  "family": "A",
+  "source": "source text",
+  "binders": [
+   {
+    "position": 4,
+    "name": "balances",
+    "type": "L.Balances W",
+    "premises": [
+     "k3-balance"
+    ]
+   },
+   {
+    "position": 6,
+    "name": "dependent",
+    "type": "W.Dependent",
+    "premises": [
+     "k3-activity-needing-support"
+    ]
+   },
+   {
+    "position": 10,
+    "name": "rep_cap",
+    "type": "∀ t, L.replenishment ds t ≤ R",
+    "premises": [
+     "evodraw-embodied-conversion-floor",
+     "evodraw-multisite-admissibility"
+    ]
+   },
+   {
+    "position": 11,
+    "name": "depends_ds",
+    "type": "∀ p, p ∈ G.family (T + (R + 1) + n) → W.active (T + (R + 1) + n) p → ∃ e, e ∈ ds ∧ W.requires (T + (R + 1) + n) p e ∧ m_need ≤ W.need (T + (R + 1) + n) p e",
+    "premises": [
+     "evodraw-embodied-conversion-floor",
+     "evodraw-multisite-admissibility"
+    ]
+   },
+   {
+    "position": 12,
+    "name": "conv",
+    "type": "EmbodiedConversion L W G ds m",
+    "premises": [
+     "evodraw-embodied-conversion-floor",
+     "evodraw-multisite-admissibility"
+    ]
+   },
+   {
+    "position": 13,
+    "name": "byNum",
+    "type": "∀ t, t < T + (R + 1) → ∀ p, p ∈ G.family t → G.amount t p = G.offspringNumber t p",
+    "premises": [
+     "evodraw-embodied-conversion-floor",
+     "evodraw-multisite-admissibility"
+    ]
+   },
+   {
+    "position": 14,
+    "name": "top",
+    "type": "∀ t, t < T + (R + 1) → ∀ p, p ∈ G.family t → W.Supported t p → ∀ q, q ∈ G.family t → G.amount t q ≤ G.amount t p",
+    "premises": [
+     "evodraw-embodied-conversion-floor",
+     "evodraw-multisite-admissibility"
+    ]
+   },
+   {
+    "position": 15,
+    "name": "exact",
+    "type": "∀ t, t < T + (R + 1) → SelectionTerm.Exact (G.family t) (G.kids t) (G.amount t) (G.amount (t + 1))",
+    "premises": [
+     "evodraw-embodied-conversion-floor",
+     "evodraw-multisite-admissibility"
+    ]
+   },
+   {
+    "position": 16,
+    "name": "init_replace",
+    "type": "G.size 0 ≤ G.size 1",
+    "premises": [
+     "evodraw-embodied-conversion-floor",
+     "evodraw-multisite-admissibility"
+    ]
+   },
+   {
+    "position": 18,
+    "name": "plateau",
+    "type": "∀ k, k < n → R + 1 ≤ G.size (T + (R + 1) + k + 1)",
+    "premises": [
+     "evodraw-embodied-conversion-floor",
+     "evodraw-multisite-admissibility"
+    ]
+   },
+   {
+    "position": 19,
+    "name": "start",
+    "type": "W.stock ds (T + (R + 1)) < n + m_need",
+    "premises": [
+     "evodraw-embodied-conversion-floor",
+     "evodraw-multisite-admissibility"
+    ]
+   }
+  ],
+  "takes_unbound": {
+   "k3-only-active-relata-give": "definition"
+  }
+ },
+ "Becoming.EvolutionaryDrawdown.openComponent_hide_seals_internal_viability": {
+  "family": "A",
+  "source": "source text",
+  "binders": [
+   {
+    "position": 6,
+    "name": "cA",
+    "type": "OpenComposition.InterfaceContract A init₁",
+    "premises": [
+     "evodraw-multisite-admissibility"
+    ]
+   },
+   {
+    "position": 7,
+    "name": "cB",
+    "type": "OpenComposition.InterfaceContract B init₂",
+    "premises": [
+     "evodraw-multisite-admissibility"
+    ]
+   },
+   {
+    "position": 13,
+    "name": "tol_lifts",
+    "type": "∀ o xh al b d, tolOuter (o, al) d → (OpenComposition.composeContract cA cB).tol (wireObs o xh, b) d",
+    "premises": [
+     "evodraw-multisite-admissibility"
+    ]
+   },
+   {
+    "position": 14,
+    "name": "G_hide_rises",
+    "type": "∀ k, RegimeMargin.Coupled.Indexed.Rises RegimeMargin.Drawn.whole (G_hide k)",
+    "premises": [
+     "evodraw-multisite-admissibility"
+    ]
+   },
+   {
+    "position": 15,
+    "name": "wire_outer_warn",
+    "type": "∀ o xh, warnOuter o → (OpenComposition.composeContract cA cB).warnObs (wireObs o xh)",
+    "premises": [
+     "evodraw-multisite-admissibility"
+    ]
+   },
+   {
+    "position": 16,
+    "name": "wire_hide_warn",
+    "type": "∀ o xh, (∃ k, xh k < warnHide k) → (OpenComposition.composeContract cA cB).warnObs (wireObs o xh)",
+    "premises": [
+     "evodraw-multisite-admissibility"
+    ]
+   },
+   {
+    "position": 17,
+    "name": "hide_post_viable",
+    "type": "∀ k, x_crit_hide k ≤ RegimeMargin.Coupled.Indexed.step RegimeMargin.Drawn.whole G_hide H_safe_hide x_crit_hide k",
+    "premises": [
+     "evodraw-multisite-admissibility"
+    ]
+   },
+   {
+    "position": 18,
+    "name": "hide_post_allowance",
+    "type": "∀ k, (OpenComposition.composeContract cA cB).postBudgetExt (Sum.inr k) ≤ H_safe_hide k",
+    "premises": [
+     "evodraw-multisite-admissibility"
+    ]
+   },
+   {
+    "position": 19,
+    "name": "hide_warn_margin",
+    "type": "∀ k, x_crit_hide k + ((OpenComposition.composeContract cA cB).maxLag + 1) * (OpenComposition.composeContract cA cB).preCapExt (Sum.inr k) ≤ warnHide k",
+    "premises": [
+     "evodraw-multisite-admissibility"
+    ]
+   },
+   {
+    "position": 20,
+    "name": "hide_init_margin",
+    "type": "∀ k, x_crit_hide k + (OpenComposition.composeContract cA cB).eta (init₁, init₂) * (OpenComposition.composeContract cA cB).preCapExt (Sum.inr k) ≤ x₀_hide k",
+    "premises": [
+     "evodraw-multisite-admissibility"
+    ]
+   },
+   {
+    "position": 27,
+    "name": "env_within",
+    "type": "∀ env, jointAdm env → ∀ k, envDraw env k ≤ envCap k",
+    "premises": [
+     "evodraw-multisite-admissibility"
+    ]
+   },
+   {
+    "position": 29,
+    "name": "obs_detects",
+    "type": "∀ x k, x k < warnKeep k → warnOuter (obsOuter x)",
+    "premises": [
+     "evodraw-multisite-admissibility"
+    ]
+   },
+   {
+    "position": 30,
+    "name": "channel_fires",
+    "type": "∀ load env, jointAdm env → load ≤ (OpenComposition.composeContract cA cB).maxSilence → channel true load env = true",
+    "premises": [
+     "evodraw-multisite-admissibility"
+    ]
+   },
+   {
+    "position": 31,
+    "name": "G_keep_rises",
+    "type": "∀ k, RegimeMargin.Coupled.Indexed.Rises RegimeMargin.Drawn.whole (G_keep k)",
+    "premises": [
+     "evodraw-multisite-admissibility"
+    ]
+   },
+   {
+    "position": 32,
+    "name": "keep_post_viable",
+    "type": "∀ k, x_crit_keep k ≤ RegimeMargin.Coupled.Indexed.step RegimeMargin.Drawn.whole G_keep H_safe_keep x_crit_keep k",
+    "premises": [
+     "evodraw-multisite-admissibility"
+    ]
+   },
+   {
+    "position": 33,
+    "name": "keep_post_allowance",
+    "type": "∀ k, (cA.postBudgetExt (Sum.inl k) + cB.postBudgetExt (Sum.inl k)) + envCap k ≤ H_safe_keep k",
+    "premises": [
+     "evodraw-multisite-admissibility"
+    ]
+   },
+   {
+    "position": 34,
+    "name": "keep_warn_margin",
+    "type": "∀ k, x_crit_keep k + (CoreHelpers.natMax cA.maxLag cB.maxLag + 1) * ((cA.preCapExt (Sum.inl k) + cB.preCapExt (Sum.inl k)) + envCap k) ≤ warnKeep k",
+    "premises": [
+     "evodraw-multisite-admissibility"
+    ]
+   },
+   {
+    "position": 35,
+    "name": "keep_init_margin",
+    "type": "∀ k, x_crit_keep k + CoreHelpers.natMax (cA.eta init₁) (cB.eta init₂) * ((cA.preCapExt (Sum.inl k) + cB.preCapExt (Sum.inl k)) + envCap k) ≤ x₀_keep k",
+    "premises": [
+     "evodraw-multisite-admissibility"
+    ]
+   }
+  ],
+  "takes_unbound": {
+   "card-discrete-steps": "commitment"
+  }
+ },
+ "Becoming.MasterSpine.whole_architecture_viable_and_coupled": {
+  "family": "H",
+  "source": "source text",
+  "binders": [
+   {
+    "position": 2,
+    "name": "A",
+    "type": "WholeArchitecture Θ Probe Outcome Env I₁ S₁ A₁ Dist₁ I₂ S₂ A₂ Dist₂ ObsL Site ExtHide ModeR S_r Obs_r Dist_r Int_r QX BX QA BA QB BB QCausal X_evo X_bad Pos_ord Act F_cr C_cr",
+    "premises": [
+     "master-spine-whole-architecture"
+    ]
+   }
+  ],
+  "takes_unbound": {
+   "card-discrete-steps": "commitment",
+   "card-natural-number-amounts": "commitment"
+  }
+ },
+ "Becoming.MasterSpine.whole_architecture_upgrade_mode_viable": {
+  "family": "H",
+  "source": "source text",
+  "binders": [
+   {
+    "position": 2,
+    "name": "A",
+    "type": "WholeArchitecture Θ Probe Outcome Env I₁ S₁ A₁ Dist₁ I₂ S₂ A₂ Dist₂ ObsL Site ExtHide ModeR S_r Obs_r Dist_r Int_r QX BX QA BA QB BB QCausal X_evo X_bad Pos_ord Act F_cr C_cr",
+    "premises": [
+     "master-spine-whole-architecture"
+    ]
+   },
+   {
+    "position": 6,
+    "name": "cB'",
+    "type": "OpenComposition.InterfaceContract B' initR'",
+    "premises": [
+     "master-spine-whole-architecture"
+    ]
+   },
+   {
+    "position": 8,
+    "name": "refines",
+    "type": "OpenComposition.ContractRefines A.cRight cB' A.obsR obsR' A.warnLevel",
+    "premises": [
+     "master-spine-whole-architecture"
+    ]
+   }
+  ],
+  "takes_unbound": {
+   "card-discrete-steps": "commitment"
+  }
+ },
+ "Becoming.Reals.slowingDown_inertia_regime_collapse": {
+  "family": "H",
+  "source": "source text",
+  "binders": [
+   {
+    "position": 2,
+    "name": "hHY",
+    "type": "Y ≤ H₁",
+    "premises": [
+     "reals-finite-space-euler-norm"
+    ]
+   },
+   {
+    "position": 3,
+    "name": "hH",
+    "type": "H₂ < H₁",
+    "premises": [
+     "reals-finite-space-euler-norm"
+    ]
+   },
+   {
+    "position": 5,
+    "name": "hh",
+    "type": "0 < h",
+    "premises": [
+     "reals-finite-space-euler-norm"
+    ]
+   },
+   {
+    "position": 6,
+    "name": "hr",
+    "type": "0 < r",
+    "premises": [
+     "reals-finite-space-euler-norm"
+    ]
+   },
+   {
+    "position": 8,
+    "name": "hq",
+    "type": "q < r",
+    "premises": [
+     "reals-finite-space-euler-norm"
+    ]
+   },
+   {
+    "position": 9,
+    "name": "hstep",
+    "type": "h * (r - q) < 1",
+    "premises": [
+     "reals-finite-space-euler-norm"
+    ]
+   },
+   {
+    "position": 12,
+    "name": "rises",
+    "type": "Becoming.RegimeMargin.Drawn.reals.Rises A",
+    "premises": [
+     "reals-finite-space-euler-norm"
+    ]
+   },
+   {
+    "position": 15,
+    "name": "hcrit_low",
+    "type": "((H₂ + y₂ : ℕ) : NNReal) ≤ q_crit.1",
+    "premises": [
+     "reals-finite-space-euler-norm"
+    ]
+   },
+   {
+    "position": 16,
+    "name": "hcrit_hi1",
+    "type": "q_crit.1 ≤ hi",
+    "premises": [
+     "reals-finite-space-euler-norm"
+    ]
+   },
+   {
+    "position": 17,
+    "name": "hcrit_hi2",
+    "type": "q_crit.2 ≤ hi",
+    "premises": [
+     "reals-finite-space-euler-norm"
+    ]
+   },
+   {
+    "position": 19,
+    "name": "hthresh",
+    "type": "(H₁ : ℝ) + (L : ℝ) * (Y : ℝ) < (SlowingDown.drawnMultiplier h r q / (1 - SlowingDown.drawnMultiplier h r q)) * ((H₁ : ℝ) - (H₂ : ℝ))",
+    "premises": [
+     "reals-finite-space-euler-norm"
+    ]
+   },
+   {
+    "position": 21,
+    "name": "hr_init",
+    "type": "r_init ≤ q_crit.2",
+    "premises": [
+     "reals-finite-space-euler-norm"
+    ]
+   }
+  ],
+  "takes_unbound": {
+   "card-discrete-steps": "commitment"
+  }
+ },
+ "Becoming.Reals.gibbs_minimizes_freeEnergy_exchangeable": {
+  "family": "H",
+  "source": "source text",
+  "binders": [
+   {
+    "position": 9,
+    "name": "symmetric",
+    "type": "∀ σ : Perm ι, ∀ c, F (c ∘ σ) = F c",
+    "premises": [
+     "reals-finite-space-euler-norm"
+    ]
+   },
+   {
+    "position": 18,
+    "name": "alike",
+    "type": "∀ k, Becoming.ExpectedFreeEnergy.coarse S_st Q π k = Becoming.ExpectedFreeEnergy.coarse S_st Q' π k",
+    "premises": [
+     "reals-finite-space-euler-norm"
+    ]
+   }
+  ],
+  "takes_unbound": {}
+ },
+ "Becoming.Viability.RenewalBridge.renewable_iff_keepable": {
+  "family": "H",
+  "source": "source text",
+  "binders": [],
+  "takes_unbound": {
+   "card-discrete-steps": "commitment",
+   "renewal-bridge-history-run-bijection": "definition"
+  }
+ },
+ "Becoming.Viability.RenewalBridge.renewable_iff_step": {
+  "family": "H",
+  "source": "source text",
+  "binders": [],
+  "takes_unbound": {
+   "card-discrete-steps": "commitment",
+   "renewal-bridge-history-run-bijection": "definition"
+  }
+ },
+ "Becoming.DoubleKernel.eqCert_sound": {
+  "family": "H",
+  "source": "source text",
+  "binders": [],
+  "takes_unbound": {
+   "double-kernel-strict-target-and-bij-guard": "definition"
+  }
+ },
+ "Becoming.DoubleKernel.guarded_oplax_sound": {
+  "family": "H",
+  "source": "source text",
+  "binders": [],
+  "takes_unbound": {
+   "double-kernel-strict-target-and-bij-guard": "definition"
+  }
+ },
+ "Becoming.OpenEndedComposition.constantEpoch_iff_transformsViably": {
+  "family": "H",
+  "source": "source text",
+  "binders": [],
+  "takes_unbound": {
+   "card-discrete-steps": "commitment",
+   "open-ended-epoch-cert-and-lag-margin": "definition"
+  }
+ },
+ "Becoming.OpenEndedComposition.anchored_rejects_unsafe": {
+  "family": "H",
+  "source": "source text",
+  "binders": [
+   {
+    "position": 10,
+    "name": "ht",
+    "type": "T ≤ t",
+    "premises": [
+     "open-ended-epoch-cert-and-lag-margin"
+    ]
+   },
+   {
+    "position": 11,
+    "name": "broken",
+    "type": "¬ origSafe t",
+    "premises": [
+     "open-ended-epoch-cert-and-lag-margin"
+    ]
+   }
+  ],
+  "takes_unbound": {
+   "card-discrete-steps": "commitment"
+  }
+ },
+ "Becoming.OpenEndedComposition.unanchored_selfRevision_certifies_any_collapse": {
+  "family": "H",
+  "source": "source text",
+  "binders": [],
+  "takes_unbound": {
+   "card-discrete-steps": "commitment",
+   "open-ended-epoch-cert-and-lag-margin": "definition"
+  }
+ },
+ "QuantitativeTransfer.pool_disagreement_ceiling": {
+  "family": "H",
+  "source": "source text",
+  "binders": [
+   {
+    "position": 4,
+    "name": "hγ1",
+    "type": "γ ≤ 1",
+    "premises": [
+     "qtransfer-bounded-residual-and-lipschitz"
+    ]
+   },
+   {
+    "position": 7,
+    "name": "hu",
+    "type": "∀ i x, 0 ≤ u i x ∧ u i x ≤ 1",
+    "premises": [
+     "qtransfer-bounded-residual-and-lipschitz"
+    ]
+   }
+  ],
+  "takes_unbound": {}
+ },
+ "QuantitativeTransfer.aliased_fiber_gap": {
+  "family": "H",
+  "source": "source text",
+  "binders": [
+   {
+    "position": 3,
+    "name": "hα1",
+    "type": "α ≤ 1",
+    "premises": [
+     "qtransfer-bounded-residual-and-lipschitz"
+    ]
+   },
+   {
+    "position": 8,
+    "name": "hf",
+    "type": "f u₁ = f u₂",
+    "premises": [
+     "qtransfer-bounded-residual-and-lipschitz"
+    ]
+   }
+  ],
+  "takes_unbound": {}
+ },
+ "QuantitativeTransfer.lag_horizon_wall": {
+  "family": "H",
+  "source": "source text",
+  "binders": [
+   {
+    "position": 3,
+    "name": "hH",
+    "type": "0 < H₁",
+    "premises": [
+     "qtransfer-bounded-residual-and-lipschitz"
+    ]
+   },
+   {
+    "position": 4,
+    "name": "hx0",
+    "type": "x_crit ≤ x 0",
+    "premises": [
+     "qtransfer-bounded-residual-and-lipschitz"
+    ]
+   },
+   {
+    "position": 5,
+    "name": "hL",
+    "type": "(x 0 - x_crit) / H₁ < L",
+    "premises": [
+     "qtransfer-bounded-residual-and-lipschitz"
+    ]
+   },
+   {
+    "position": 8,
+    "name": "hder",
+    "type": "∀ t ∈ Ioo 0 L, deriv x t ≤ -H₁",
+    "premises": [
+     "qtransfer-bounded-residual-and-lipschitz"
+    ]
+   }
+  ],
+  "takes_unbound": {}
+ },
+ "QuantitativeTransfer.trust_region_tube": {
+  "family": "H",
+  "source": "source text",
+  "binders": [
+   {
+    "position": 4,
+    "name": "hα0",
+    "type": "0 ≤ α",
+    "premises": [
+     "qtransfer-bounded-residual-and-lipschitz"
+    ]
+   },
+   {
+    "position": 5,
+    "name": "hα1",
+    "type": "α < 1",
+    "premises": [
+     "qtransfer-bounded-residual-and-lipschitz"
+    ]
+   },
+   {
+    "position": 6,
+    "name": "hΔ",
+    "type": "0 ≤ Δ",
+    "premises": [
+     "qtransfer-bounded-residual-and-lipschitz"
+    ]
+   },
+   {
+    "position": 7,
+    "name": "hT",
+    "type": "∀ x y, dist (T x) (T y) ≤ α * dist x y",
+    "premises": [
+     "qtransfer-bounded-residual-and-lipschitz"
+    ]
+   }
+  ],
+  "takes_unbound": {}
+ },
+ "Becoming.MovingFeatureCone.schur_effective_latch3_iff_cone": {
+  "family": "H",
+  "source": "source text",
+  "binders": [
+   {
+    "position": 7,
+    "name": "hsym",
+    "type": "(A + B * R * Bᵀ) 1 0 = (A + B * R * Bᵀ) 0 1",
+    "premises": [
+     "movingcone-top-eigenvector-and-left-inverse"
+    ]
+   },
+   {
+    "position": 8,
+    "name": "h1",
+    "type": "A.mulVec x + B.mulVec y = eig2x2Top ((A + B * R * Bᵀ) 0 0) ((A + B * R * Bᵀ) 1 1) ((A + B * R * Bᵀ) 0 1) • x",
+    "premises": [
+     "movingcone-top-eigenvector-and-left-inverse"
+    ]
+   },
+   {
+    "position": 9,
+    "name": "h2",
+    "type": "Bᵀ.mulVec x + D.mulVec y = eig2x2Top ((A + B * R * Bᵀ) 0 0) ((A + B * R * Bᵀ) 1 1) ((A + B * R * Bᵀ) 0 1) • y",
+    "premises": [
+     "movingcone-top-eigenvector-and-left-inverse"
+    ]
+   },
+   {
+    "position": 10,
+    "name": "hR",
+    "type": "R * (eig2x2Top ((A + B * R * Bᵀ) 0 0) ((A + B * R * Bᵀ) 1 1) ((A + B * R * Bᵀ) 0 1) • (1 : Matrix (Fin m) (Fin m) ℝ) - D) = 1",
+    "premises": [
+     "movingcone-top-eigenvector-and-left-inverse"
+    ]
+   },
+   {
+    "position": 11,
+    "name": "hsim",
+    "type": "0 < ((A + B * R * Bᵀ) 1 1 - (A + B * R * Bᵀ) 0 0) ^ 2 + 4 * ((A + B * R * Bᵀ) 0 1) ^ 2",
+    "premises": [
+     "movingcone-top-eigenvector-and-left-inverse"
+    ]
+   },
+   {
+    "position": 12,
+    "name": "hnz",
+    "type": "x 0 ≠ 0 ∨ x 1 ≠ 0",
+    "premises": [
+     "movingcone-top-eigenvector-and-left-inverse"
+    ]
+   }
+  ],
+  "takes_unbound": {}
+ },
+ "Becoming.MovingFeatureCone.feature_delay_linear_fa_collapse": {
+  "family": "H",
+  "source": "source text",
+  "binders": [
+   {
+    "position": 4,
+    "name": "hη",
+    "type": "0 ≤ η",
+    "premises": [
+     "movingcone-top-eigenvector-and-left-inverse"
+    ]
+   },
+   {
+    "position": 5,
+    "name": "hp_nonneg",
+    "type": "0 ≤ p_max",
+    "premises": [
+     "movingcone-top-eigenvector-and-left-inverse"
+    ]
+   },
+   {
+    "position": 7,
+    "name": "hp",
+    "type": "∀ k, p k ≤ p_max",
+    "premises": [
+     "movingcone-top-eigenvector-and-left-inverse"
+    ]
+   },
+   {
+    "position": 10,
+    "name": "hτ",
+    "type": "0 < τ",
+    "premises": [
+     "movingcone-top-eigenvector-and-left-inverse"
+    ]
+   },
+   {
+    "position": 11,
+    "name": "hmargin",
+    "type": "v_rest < θ₀ ⬝ᵥ φ_warn + η * (φ_safe ⬝ᵥ φ_warn) * (∑ k ∈ Finset.range T_safe, δ k) - ((τ - 1 : ℕ) : ℝ) * (η * p_max * (φ_warn ⬝ᵥ φ_warn))",
+    "premises": [
+     "movingcone-top-eigenvector-and-left-inverse"
+    ]
+   },
+   {
+    "position": 12,
+    "name": "hshort",
+    "type": "x_warn - x_crit < (d_agg - R) * (τ : ℝ)",
+    "premises": [
+     "movingcone-top-eigenvector-and-left-inverse"
+    ]
+   }
+  ],
+  "takes_unbound": {}
+ },
+ "Becoming.SeamLoop.detected_upgrade_preserves_epoch_kernel_on_run": {
+  "family": "H",
+  "source": "source text",
+  "binders": [
+   {
+    "position": 4,
+    "name": "F",
+    "type": "EpochFamily Epoch Site Env",
+    "premises": [
+     "seamloop-detector-branched-handoff-and-monitor"
+    ]
+   },
+   {
+    "position": 6,
+    "name": "G_rises",
+    "type": "∀ site, RegimeMargin.Coupled.Indexed.Rises RegimeMargin.Drawn.whole (F.G site)",
+    "premises": [
+     "seamloop-detector-branched-handoff-and-monitor"
+    ]
+   },
+   {
+    "position": 8,
+    "name": "φ",
+    "type": "A → EpochAct F",
+    "premises": [
+     "seamloop-detector-branched-handoff-and-monitor"
+    ]
+   },
+   {
+    "position": 9,
+    "name": "hStep",
+    "type": "∀ x a y, Ctrl.step x a y → (epochClosedProcess F AllowUpgrade).step (π x) (φ a) (π y)",
+    "premises": [
+     "seamloop-detector-branched-handoff-and-monitor"
+    ]
+   },
+   {
+    "position": 15,
+    "name": "hFired",
+    "type": "detect (tracePrefix (upStreamOf obs r.state) t_det) = true",
+    "premises": [
+     "seamloop-detector-branched-handoff-and-monitor"
+    ]
+   },
+   {
+    "position": 16,
+    "name": "hTrigger",
+    "type": "detect (tracePrefix (upStreamOf obs r.state) t_det) = true → φ (r.act t_det) = .upgrade e_next p_next",
+    "premises": [
+     "seamloop-detector-branched-handoff-and-monitor"
+    ]
+   }
+  ],
+  "takes_unbound": {
+   "card-discrete-steps": "commitment"
+  }
+ },
+ "Becoming.SeamLoop.renewable_reading_via_agree_bus": {
+  "family": "H",
+  "source": "source text",
+  "binders": [
+   {
+    "position": 3,
+    "name": "decided",
+    "type": "∀ r r', r.AgreeUpTo h r' → reading r → reading r'",
+    "premises": [
+     "seamloop-detector-branched-handoff-and-monitor"
+    ]
+   }
+  ],
+  "takes_unbound": {
+   "card-discrete-steps": "commitment"
+  }
+ },
+ "Becoming.SeamLoop.seamLoop_metaethical_firewall": {
+  "family": "H",
+  "source": "source text",
+  "binders": [],
+  "takes_unbound": {}
  }
 }

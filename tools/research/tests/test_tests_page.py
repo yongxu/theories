@@ -96,7 +96,19 @@ class RepositoryDataTests(unittest.TestCase):
         p = ROOT / tests_page.DATA
         if not p.is_file():
             self.skipTest('no tests data yet')
-        self.assertEqual(tests_page.validate(json.loads(p.read_text())), [])
+        data = json.loads(p.read_text())
+        self.assertEqual(tests_page.validate(data), [])
+        by_id = {r['id']: r for r in data['tests']}
+        expected_outcomes = {
+            'NASL-B1': 'no-verdict', 'NASL-B2': 'no-verdict', 'NASL-B3': 'no-verdict', 'NASL-B4': 'no-verdict',
+            'NASL-B5': 'mixed', 'WL-B123': 'mixed', 'W4-B3': 'passed', 'ER-8SLOT': 'no-verdict',
+        }
+        for tid, outcome in expected_outcomes.items():
+            self.assertIn(tid, by_id)
+            self.assertEqual(by_id[tid]['outcome'], outcome, tid)
+        self.assertTrue(by_id['NASL-B4']['gloss'].startswith('Collapsed 25–50%'))
+        self.assertTrue(by_id['NASL-B5']['gloss'].startswith('Four of eleven'))
+        self.assertTrue(by_id['WL-B123']['gloss'].startswith('Two pre-registered checks failed'))
 
 
 if __name__ == '__main__':

@@ -234,6 +234,24 @@
       "en": "No author-specific detection deficit was found.",
       "name": "模型是否漏检自己文本引入的内容",
       "gloss": "“模型更难查出自己文本里多引入的内容”这种作者特有的检出不足，没有被发现。"
+    },
+    "NASL-B5": {
+      "en_name": "Neural alignment stress lab B5: remediable control defects vs. structural walls (P1–P11)",
+      "en": "Four of eleven pre-registered predictions failed (P8–P11): blind throttling cleared the weak collapse-rate rescue rule and an aliased/blind anchor still broke correlated consensus via independent dissent. Seven passed (P1–P7: trust region + un-bypassed mask remediated high-LR collapse to 0.00; unanchored M3->M9 stayed flat at 0.35).",
+      "name": "神经对齐压力实验室 B5：可修复控制缺陷与结构性壁垒（P1–P11）",
+      "gloss": "11 项预登记预测中 4 项未通过（P8–P11）：盲目节流满足了过宽的崩溃率营救判定，混叠或盲目锚定评判者也靠独立异议打破了相关共识。其余 7 项通过（P1–P7：信赖域加硬掩码将高学习率崩溃降至 0.00；未锚定相关评判池从 M3 增至 M9 仍停在 0.35）。"
+    },
+    "WL-B123": {
+      "en_name": "Wave 2 real-learner study: B1 word-block contraction, B2 Krylov distinguishability, B3 rotating-PCA clamp",
+      "en": "Two pre-registered checks failed under SHA-locked evaluation: B1 all-horizon contraction failed (chosen_m = null, eps_m + alpha_m >= 1 for all m in {1, 2, 4, 8}) and B2 Arm C online detection failed near softmax saturation (online_passed = false, exact gap 0.008426 < 0.05). Exact 53-bit extraction, finite-horizon m=8 fallback tube (0 violations), B2 Arm A/B Krylov GUARDED audits, and B3 rotating-PCA clamping (61/64 -> 0/64 collapses) passed.",
+      "name": "第二波真实学习者研究：B1 词块收缩、B2 Krylov 可分辨性与 B3 旋转 PCA 钳制",
+      "gloss": "在 SHA 锁定评估下两项预登记检验未通过：B1 全时域收缩未通过（chosen_m = null，对 m ∈ {1, 2, 4, 8} 均有 eps_m + alpha_m >= 1），B2 C 臂在 softmax 饱和附近在线检测未通过（online_passed = false，精确差距 0.008426 < 0.05）。精确 53 位提取、有限时域 m=8 回退管道（0 违例）、B2 A/B 臂 Krylov GUARDED 审计与 B3 旋转 PCA 钳制（崩溃由 61/64 降至 0/64）通过。"
+    },
+    "W4-B3": {
+      "en_name": "Wave 4 Track B3: Householder–QR–Woodbury–LDL exactness and BBP endpoint scaling",
+      "en": "All pre-registered thresholds passed (all_pre_registered_passed = True; max_eigval_err = 7.954e-11, 0/80 latch mismatches), with mixed BBP point-estimate RMSE across aspect ratios: at low gamma = 1/16 (Regime A) G2D_BBP RMSE (0.0215) was slightly higher than G2D (0.0194; max probability shift <= 0.0045, no SE computed on the RMSE difference), whereas at high gamma = 1/4 (Regime C) G2D_BBP cut RMSE ~50% (0.0171 -> 0.0087, >12x vs G1D).",
+      "name": "第四波 B3 轨：Householder–QR–Woodbury–LDL 精确性与 BBP 端点标度",
+      "gloss": "全部预登记阈值通过（all_pre_registered_passed = True；max_eigval_err = 7.954e-11，0/80 锁存失配），而 BBP 修正的点估计 RMSE 随高宽比呈混合表现：低 gamma = 1/16（A 区）下 G2D_BBP 的 RMSE（0.0215）略高于 G2D（0.0194，概率差不超过 0.0045，未计算 RMSE 差值的标准误）；高 gamma = 1/4（C 区）下 G2D_BBP 将 RMSE 降低约 50%（0.0171 -> 0.0087，优于 G1D 逾 12 倍）。"
     }
   }
 }

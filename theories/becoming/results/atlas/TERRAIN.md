@@ -14,7 +14,7 @@ The atlas's views: [the atlas](ATLAS.md) · [the premise ledger](PREMISES.md) ·
 
 ## A. Absorption and ending
 
-32 dynamics (31 read for premises, 1 pending premise extraction), 54 exits.
+32 dynamics, 54 exits.
 
 ```mermaid
 flowchart LR
@@ -488,7 +488,7 @@ flowchart LR
 
 ## C. Capture of the selection
 
-22 dynamics (21 read for premises, 1 pending premise extraction), 34 exits.
+22 dynamics, 34 exits.
 
 ```mermaid
 flowchart LR
@@ -631,7 +631,7 @@ flowchart LR
 
 ## D. Locks of knowing
 
-36 dynamics (25 read for premises, 11 pending premise extraction), 82 exits.
+36 dynamics, 82 exits.
 
 ```mermaid
 flowchart LR
@@ -1263,7 +1263,7 @@ flowchart LR
 
 ## H. Kept regions, renewal, generation
 
-57 dynamics (47 read for premises, 10 pending premise extraction), 128 exits.
+57 dynamics, 128 exits.
 
 ```mermaid
 flowchart LR

@@ -41535,7 +41535,31 @@
    "theories/becoming/results/records/paced-stock-and-cadence-margin-sandwich.md#laws--规律"
   ],
   "standing_without_record": null,
-  "premises": []
+  "premises": [
+   {
+    "law": "Becoming.PacedStock.slack_certifies_fine_kernel",
+    "takes": [
+     "card-discrete-steps",
+     "card-natural-number-amounts",
+     "pacedstock-span-guard-and-slack"
+    ]
+   },
+   {
+    "law": "Becoming.PacedStock.pace_margin_feasibility_window_exact",
+    "takes": [
+     "card-discrete-steps",
+     "card-natural-number-amounts",
+     "pacedstock-span-guard-and-slack"
+    ]
+   },
+   {
+    "law": "Becoming.PacedStock.coupled_two_rule_impossibility",
+    "takes": [
+     "card-discrete-steps",
+     "pacedstock-span-guard-and-slack"
+    ]
+   }
+  ]
  },
  {
   "id": "coupled-adaptive-loops-and-race",
@@ -41653,7 +41677,23 @@
    "theories/becoming/results/records/coupled-adaptive-loops-and-race.md#laws--规律"
   ],
   "standing_without_record": null,
-  "premises": []
+  "premises": [
+   {
+    "law": "Becoming.AdaptiveLoops.assume_guarantee_joint_kernel",
+    "takes": [
+     "card-discrete-steps",
+     "card-natural-number-amounts",
+     "adaptiveloops-assume-guarantee-headroom"
+    ]
+   },
+   {
+    "law": "Becoming.AdaptiveLoops.unread_adaptive_joint_collapse",
+    "takes": [
+     "card-discrete-steps",
+     "adaptiveloops-assume-guarantee-headroom"
+    ]
+   }
+  ]
  },
  {
   "id": "lax-multi-scale-viability",
@@ -41753,7 +41793,22 @@
    "theories/becoming/results/records/lax-multi-scale-viability.md#laws--规律"
   ],
   "standing_without_record": null,
-  "premises": []
+  "premises": [
+   {
+    "law": "Becoming.lax_kernel_of_certificate",
+    "takes": [
+     "card-discrete-steps",
+     "multiscale-laxsim-absorption"
+    ]
+   },
+   {
+    "law": "Becoming.lax_kernel_of_kernel",
+    "takes": [
+     "card-discrete-steps",
+     "multiscale-laxsim-absorption"
+    ]
+   }
+  ]
  },
  {
   "id": "transformative-viability-order",
@@ -42007,7 +42062,29 @@
    "theories/becoming/results/records/open-interface-composition-and-replacement.md#laws--规律"
   ],
   "standing_without_record": null,
-  "premises": []
+  "premises": [
+   {
+    "law": "Becoming.OpenComposition.close_contract_kernel",
+    "takes": [
+     "card-discrete-steps",
+     "opencomp-interface-contract-and-refinement"
+    ]
+   },
+   {
+    "law": "Becoming.OpenComposition.compose_close_interchange",
+    "takes": [
+     "card-discrete-steps",
+     "opencomp-interface-contract-and-refinement"
+    ]
+   },
+   {
+    "law": "Becoming.OpenComposition.hidden_coupling_interchange_failure",
+    "takes": [
+     "card-discrete-steps",
+     "opencomp-interface-contract-and-refinement"
+    ]
+   }
+  ]
  },
  {
   "id": "endogenous-turning-and-clearing-margin",
@@ -42078,7 +42155,22 @@
    "theories/becoming/results/records/endogenous-turning-and-clearing-margin.md#laws--规律"
   ],
   "standing_without_record": null,
-  "premises": []
+  "premises": [
+   {
+    "law": "Becoming.EndogenousTurning.proxy_optimum_overdraw_collapse",
+    "takes": [
+     "card-discrete-steps",
+     "endogturn-service-task-clearing-margin"
+    ]
+   },
+   {
+    "law": "Becoming.EndogenousTurning.endogenous_turning_kernel",
+    "takes": [
+     "card-discrete-steps",
+     "endogturn-service-task-clearing-margin"
+    ]
+   }
+  ]
  },
  {
   "id": "unified-drawdown-overdraw-and-aliasing",
@@ -42159,7 +42251,29 @@
    "theories/becoming/results/records/unified-drawdown-overdraw-and-aliasing.md#laws--规律"
   ],
   "standing_without_record": null,
-  "premises": []
+  "premises": [
+   {
+    "law": "Becoming.UnifiedDrawdown.parametric_local_accounts_depletion",
+    "takes": [
+     "k3-balance",
+     "unifieddrawdown-fleet-headroom-and-aliasing"
+    ]
+   },
+   {
+    "law": "Becoming.UnifiedDrawdown.restraint_adapter_restores_viability",
+    "takes": [
+     "card-discrete-steps",
+     "unifieddrawdown-fleet-headroom-and-aliasing"
+    ]
+   },
+   {
+    "law": "Becoming.UnifiedDrawdown.sampled_break_concealment",
+    "takes": [
+     "card-discrete-steps",
+     "unifieddrawdown-fleet-headroom-and-aliasing"
+    ]
+   }
+  ]
  },
  {
   "id": "dynamical-scope-and-reciprocal-stability",
@@ -42293,7 +42407,32 @@
    "theories/becoming/results/records/continuous-stochastic-alignment-reals.md#laws--规律"
   ],
   "standing_without_record": null,
-  "premises": []
+  "premises": [
+   {
+    "law": "Becoming.AlignmentReals.inertia_lag_headroom_penalty",
+    "takes": [
+     "alignreals-inertia-delay-and-metric-contraction"
+    ]
+   },
+   {
+    "law": "Becoming.AlignmentReals.stochastic_delay_survival_bound",
+    "takes": [
+     "alignreals-inertia-delay-and-metric-contraction"
+    ]
+   },
+   {
+    "law": "Becoming.AlignmentReals.metric_laxSim_contraction_tube",
+    "takes": [
+     "alignreals-inertia-delay-and-metric-contraction"
+    ]
+   },
+   {
+    "law": "Becoming.AlignmentReals.linear_fa_leakage_hysteresis",
+    "takes": [
+     "alignreals-inertia-delay-and-metric-contraction"
+    ]
+   }
+  ]
  },
  {
   "id": "master-alignment-spine-and-sharpness",
@@ -42542,7 +42681,24 @@
   "sources": [
    "theories/becoming/results/records/polynomial-dynamic-interfaces-and-coupled-laxity.md#laws--规律"
   ],
-  "standing_without_record": null
+  "standing_without_record": null,
+  "premises": [
+   {
+    "law": "Becoming.PolyComposition.poly_close_kernel",
+    "takes": [
+     "card-discrete-steps",
+     "card-natural-number-amounts",
+     "poly-mode-guard-and-anchor"
+    ]
+   },
+   {
+    "law": "Becoming.PolyComposition.CoupledSmallGainWitness.coupled_small_gain_viable",
+    "takes": [
+     "card-discrete-steps",
+     "poly-serialized-reconfig-headroom"
+    ]
+   }
+  ]
  },
  {
   "id": "interventional-causal-abstraction-and-goodhart",
@@ -42736,7 +42892,31 @@
   "sources": [
    "theories/becoming/results/records/interventional-causal-abstraction-and-goodhart.md#laws--规律"
   ],
-  "standing_without_record": null
+  "standing_without_record": null,
+  "premises": [
+   {
+    "law": "Becoming.exactCausal_trace_exact_iff",
+    "takes": [
+     "card-discrete-steps",
+     "causal-abs-open-loop-contraction"
+    ]
+   },
+   {
+    "law": "Becoming.laxCausal_openLoop_kernel_transfer",
+    "takes": [
+     "card-discrete-steps",
+     "causal-abs-open-loop-contraction"
+    ]
+   },
+   {
+    "law": "Becoming.laxCausal_feedback_kernel_transfer",
+    "takes": [
+     "card-discrete-steps",
+     "causal-abs-open-loop-contraction",
+     "causal-abs-closed-loop-robustness"
+    ]
+   }
+  ]
  },
  {
   "id": "active-inquiry-deadline-cascade-and-blankets",
@@ -42872,7 +43052,31 @@
   "sources": [
    "theories/becoming/results/records/active-inquiry-deadline-cascade-and-blankets.md#laws--规律"
   ],
-  "standing_without_record": null
+  "standing_without_record": null,
+  "premises": [
+   {
+    "law": "Becoming.ActiveInquiryLoop.exploration_margin_sandwich_viable",
+    "takes": [
+     "card-discrete-steps",
+     "card-natural-number-amounts",
+     "inquiry-explore-margin-sandwich"
+    ]
+   },
+   {
+    "law": "Becoming.ActiveInquiryLoop.exploration_deadline_impossibility",
+    "takes": [
+     "card-discrete-steps",
+     "inquiry-explore-margin-sandwich"
+    ]
+   },
+   {
+    "law": "Becoming.ActiveInquiryLoop.blanket_compose_screening",
+    "takes": [
+     "card-discrete-steps",
+     "inquiry-blanket-screening-isolation"
+    ]
+   }
+  ]
  },
  {
   "id": "endogenous-order-scope-coevolution-and-nash",
@@ -43003,7 +43207,30 @@
   "sources": [
    "theories/becoming/results/records/endogenous-order-scope-coevolution-and-nash.md#laws--规律"
   ],
-  "standing_without_record": null
+  "standing_without_record": null,
+  "premises": [
+   {
+    "law": "Becoming.EndogenousOrder.adaptive_order_converges_increasingInOwn",
+    "takes": [
+     "card-discrete-steps",
+     "endog-order-feedback-hits"
+    ]
+   },
+   {
+    "law": "Becoming.EndogenousOrder.timely_modeSwitch_viability_kernel",
+    "takes": [
+     "card-discrete-steps",
+     "endog-order-scope-mode-and-reciprocity"
+    ]
+   },
+   {
+    "law": "Becoming.EndogenousOrder.assorted_wide_scope_emerges",
+    "takes": [
+     "k3-only-active-relata-give",
+     "endog-order-scope-mode-and-reciprocity"
+    ]
+   }
+  ]
  },
  {
   "id": "derived-evolutionary-drawdown-and-transitions",
@@ -43112,7 +43339,34 @@
   "sources": [
    "theories/becoming/results/records/derived-evolutionary-drawdown-and-transitions.md#laws--规律"
   ],
-  "standing_without_record": null
+  "standing_without_record": null,
+  "premises": [
+   {
+    "law": "Becoming.EvolutionaryDrawdown.derived_regime_exhausts_within",
+    "takes": [
+     "card-discrete-steps",
+     "card-natural-number-amounts",
+     "evodraw-embodied-conversion-floor"
+    ]
+   },
+   {
+    "law": "Becoming.EvolutionaryDrawdown.derived_surplus_drawdown_collapse",
+    "takes": [
+     "k3-balance",
+     "k3-activity-needing-support",
+     "k3-only-active-relata-give",
+     "evodraw-embodied-conversion-floor",
+     "evodraw-multisite-admissibility"
+    ]
+   },
+   {
+    "law": "Becoming.EvolutionaryDrawdown.openComponent_hide_seals_internal_viability",
+    "takes": [
+     "card-discrete-steps",
+     "evodraw-multisite-admissibility"
+    ]
+   }
+  ]
  },
  {
   "id": "whole-becoming-master-spine",
@@ -43227,7 +43481,24 @@
   "sources": [
    "theories/becoming/results/records/whole-becoming-master-spine.md#laws--规律"
   ],
-  "standing_without_record": null
+  "standing_without_record": null,
+  "premises": [
+   {
+    "law": "Becoming.MasterSpine.whole_architecture_viable_and_coupled",
+    "takes": [
+     "card-discrete-steps",
+     "card-natural-number-amounts",
+     "master-spine-whole-architecture"
+    ]
+   },
+   {
+    "law": "Becoming.MasterSpine.whole_architecture_upgrade_mode_viable",
+    "takes": [
+     "card-discrete-steps",
+     "master-spine-whole-architecture"
+    ]
+   }
+  ]
  },
  {
   "id": "unified-becoming-over-reals",
@@ -43325,7 +43596,22 @@
   "sources": [
    "theories/becoming/results/records/unified-becoming-over-reals.md#laws--规律"
   ],
-  "standing_without_record": null
+  "standing_without_record": null,
+  "premises": [
+   {
+    "law": "Becoming.Reals.slowingDown_inertia_regime_collapse",
+    "takes": [
+     "card-discrete-steps",
+     "reals-finite-space-euler-norm"
+    ]
+   },
+   {
+    "law": "Becoming.Reals.gibbs_minimizes_freeEnergy_exchangeable",
+    "takes": [
+     "reals-finite-space-euler-norm"
+    ]
+   }
+  ]
  },
  {
   "id": "renewal-bridge-to-keepable-step",
@@ -43405,7 +43691,23 @@
   "sources": [
    "theories/becoming/results/records/renewal-bridge-to-keepable-step.md#laws--规律"
   ],
-  "standing_without_record": null
+  "standing_without_record": null,
+  "premises": [
+   {
+    "law": "Becoming.Viability.RenewalBridge.renewable_iff_keepable",
+    "takes": [
+     "card-discrete-steps",
+     "renewal-bridge-history-run-bijection"
+    ]
+   },
+   {
+    "law": "Becoming.Viability.RenewalBridge.renewable_iff_step",
+    "takes": [
+     "card-discrete-steps",
+     "renewal-bridge-history-run-bijection"
+    ]
+   }
+  ]
  },
  {
   "id": "oplax-history-comparison-and-relational-loss",
@@ -43545,7 +43847,29 @@
   "sources": [
    "theories/becoming/results/records/oplax-history-comparison-and-relational-loss.md#laws--规律"
   ],
-  "standing_without_record": null
+  "standing_without_record": null,
+  "premises": [
+   {
+    "law": "Becoming.OplaxHistory.chi_bijective_iff_pullback",
+    "takes": [
+     "oplax-pullback-or-bc-bijectivity"
+    ]
+   },
+   {
+    "law": "Becoming.OplaxHistory.exactCausal_lifts_implies_chi_surjective",
+    "takes": [
+     "card-discrete-steps",
+     "oplax-pullback-or-bc-bijectivity"
+    ]
+   },
+   {
+    "law": "Becoming.OplaxHistory.causalGoodhart_chi_non_surjective",
+    "takes": [
+     "card-discrete-steps",
+     "oplax-pullback-or-bc-bijectivity"
+    ]
+   }
+  ]
  },
  {
   "id": "guarded-double-category-certificate-kernel",
@@ -43662,7 +43986,21 @@
   "sources": [
    "theories/becoming/results/records/guarded-double-category-certificate-kernel.md#laws--规律"
   ],
-  "standing_without_record": null
+  "standing_without_record": null,
+  "premises": [
+   {
+    "law": "Becoming.DoubleKernel.eqCert_sound",
+    "takes": [
+     "double-kernel-strict-target-and-bij-guard"
+    ]
+   },
+   {
+    "law": "Becoming.DoubleKernel.guarded_oplax_sound",
+    "takes": [
+     "double-kernel-strict-target-and-bij-guard"
+    ]
+   }
+  ]
  },
  {
   "id": "observational-fidelity-and-multi-regime-error",
@@ -43785,7 +44123,27 @@
   "sources": [
    "theories/becoming/results/records/observational-fidelity-and-multi-regime-error.md#laws--规律"
   ],
-  "standing_without_record": null
+  "standing_without_record": null,
+  "premises": [
+   {
+    "law": "ObservationalFidelity.optimal_query_tv_floor",
+    "takes": [
+     "obsfid-finite-markov-and-dobrushin"
+    ]
+   },
+   {
+    "law": "ObservationalFidelity.viability_risk_transfer_bound",
+    "takes": [
+     "obsfid-finite-markov-and-dobrushin"
+    ]
+   },
+   {
+    "law": "ObservationalFidelity.zero_tv_does_not_prevent_fiber_viability_split",
+    "takes": [
+     "obsfid-finite-markov-and-dobrushin"
+    ]
+   }
+  ]
  },
  {
   "id": "finite-mode-survival-distinguishability",
@@ -43888,7 +44246,21 @@
   "sources": [
    "theories/becoming/results/records/finite-mode-survival-distinguishability.md#laws--规律"
   ],
-  "standing_without_record": null
+  "standing_without_record": null,
+  "premises": [
+   {
+    "law": "SurvivalDistinguishability.survival_indistinguishable_iff_le_card_pred",
+    "takes": [
+     "survdist-finite-nonempty-matrix-family"
+    ]
+   },
+   {
+    "law": "SurvivalDistinguishability.three_state_mode_switch_counterexample",
+    "takes": [
+     "survdist-finite-nonempty-matrix-family"
+    ]
+   }
+  ]
  },
  {
   "id": "finite-probability-and-krylov-foundation",
@@ -44014,7 +44386,21 @@
   "sources": [
    "theories/becoming/results/records/finite-probability-and-krylov-foundation.md#laws--规律"
   ],
-  "standing_without_record": null
+  "standing_without_record": null,
+  "premises": [
+   {
+    "law": "FiniteProb.tvDist_pushforward_le",
+    "takes": [
+     "finprob-krylov-fintype-and-lumpability"
+    ]
+   },
+   {
+    "law": "FiniteKrylov.survival_indistinguishable_iff_le_obs_pred",
+    "takes": [
+     "finprob-krylov-fintype-and-lumpability"
+    ]
+   }
+  ]
  },
  {
   "id": "endogenous-detection-before-capture-lock",
@@ -44132,7 +44518,30 @@
   "sources": [
    "theories/becoming/results/records/endogenous-detection-before-capture-lock.md#laws--规律"
   ],
-  "standing_without_record": null
+  "standing_without_record": null,
+  "premises": [
+   {
+    "law": "Becoming.EndogenousDetectionRace.mark_kept_locks_out",
+    "takes": [
+     "card-discrete-steps",
+     "endog-detect-moore-majority-mirror"
+    ]
+   },
+   {
+    "law": "Becoming.EndogenousDetectionRace.race_in_time",
+    "takes": [
+     "card-discrete-steps",
+     "endog-detect-moore-majority-mirror"
+    ]
+   },
+   {
+    "law": "Becoming.EndogenousEmergence.endogenous_emergence_sufficiency",
+    "takes": [
+     "card-discrete-steps",
+     "endog-detect-moore-majority-mirror"
+    ]
+   }
+  ]
  },
  {
   "id": "open-ended-epoch-handoff",
@@ -44264,7 +44673,30 @@
   "sources": [
    "theories/becoming/results/records/open-ended-epoch-handoff.md#laws--规律"
   ],
-  "standing_without_record": null
+  "standing_without_record": null,
+  "premises": [
+   {
+    "law": "Becoming.OpenEndedComposition.constantEpoch_iff_transformsViably",
+    "takes": [
+     "card-discrete-steps",
+     "open-ended-epoch-cert-and-lag-margin"
+    ]
+   },
+   {
+    "law": "Becoming.OpenEndedComposition.anchored_rejects_unsafe",
+    "takes": [
+     "card-discrete-steps",
+     "open-ended-epoch-cert-and-lag-margin"
+    ]
+   },
+   {
+    "law": "Becoming.OpenEndedComposition.unanchored_selfRevision_certifies_any_collapse",
+    "takes": [
+     "card-discrete-steps",
+     "open-ended-epoch-cert-and-lag-margin"
+    ]
+   }
+  ]
  },
  {
   "id": "quantitative-transfer-of-four-guard-failure-regimes",
@@ -44406,7 +44838,33 @@
   "sources": [
    "theories/becoming/results/records/quantitative-transfer-of-four-guard-failure-regimes.md#laws--规律"
   ],
-  "standing_without_record": null
+  "standing_without_record": null,
+  "premises": [
+   {
+    "law": "QuantitativeTransfer.pool_disagreement_ceiling",
+    "takes": [
+     "qtransfer-bounded-residual-and-lipschitz"
+    ]
+   },
+   {
+    "law": "QuantitativeTransfer.aliased_fiber_gap",
+    "takes": [
+     "qtransfer-bounded-residual-and-lipschitz"
+    ]
+   },
+   {
+    "law": "QuantitativeTransfer.lag_horizon_wall",
+    "takes": [
+     "qtransfer-bounded-residual-and-lipschitz"
+    ]
+   },
+   {
+    "law": "QuantitativeTransfer.trust_region_tube",
+    "takes": [
+     "qtransfer-bounded-residual-and-lipschitz"
+    ]
+   }
+  ]
  },
  {
   "id": "interface-bits-and-c2-confusability-clique",
@@ -44546,7 +45004,15 @@
   "sources": [
    "theories/becoming/results/records/interface-bits-and-c2-confusability-clique.md#laws--规律"
   ],
-  "standing_without_record": null
+  "standing_without_record": null,
+  "premises": [
+   {
+    "law": "Becoming.InterfaceBits.c2_collapse_clique",
+    "takes": [
+     "ifacebits-reflexive-symmetric-confusability"
+    ]
+   }
+  ]
  },
  {
   "id": "moving-feature-cone-and-delay-headroom",
@@ -44659,7 +45125,21 @@
   "sources": [
    "theories/becoming/results/records/moving-feature-cone-and-delay-headroom.md#laws--规律"
   ],
-  "standing_without_record": null
+  "standing_without_record": null,
+  "premises": [
+   {
+    "law": "Becoming.MovingFeatureCone.schur_effective_latch3_iff_cone",
+    "takes": [
+     "movingcone-top-eigenvector-and-left-inverse"
+    ]
+   },
+   {
+    "law": "Becoming.MovingFeatureCone.feature_delay_linear_fa_collapse",
+    "takes": [
+     "movingcone-top-eigenvector-and-left-inverse"
+    ]
+   }
+  ]
  },
  {
   "id": "causal-cone-downstream-impossibility",
@@ -44814,7 +45294,23 @@
   "sources": [
    "theories/becoming/results/records/causal-cone-downstream-impossibility.md#laws--规律"
   ],
-  "standing_without_record": null
+  "standing_without_record": null,
+  "premises": [
+   {
+    "law": "Becoming.CausalConeDownstream.buffered_latency_iff_le_two_h",
+    "takes": [
+     "card-discrete-steps",
+     "causalcone-upstream-law-and-unilateral-extension"
+    ]
+   },
+   {
+    "law": "Becoming.CausalConeDownstream.cone_refutes_macro_joint_viability",
+    "takes": [
+     "card-discrete-steps",
+     "causalcone-upstream-law-and-unilateral-extension"
+    ]
+   }
+  ]
  },
  {
   "id": "handoff-option-value-and-entry-screening",
@@ -44928,7 +45424,23 @@
   "sources": [
    "theories/becoming/results/records/handoff-option-value-and-entry-screening.md#laws--规律"
   ],
-  "standing_without_record": null
+  "standing_without_record": null,
+  "premises": [
+   {
+    "law": "Becoming.HandoffOptionEntry.coarse_graining_optionValue_le",
+    "takes": [
+     "card-natural-number-amounts",
+     "handoff-finite-weighted-table-and-reserve"
+    ]
+   },
+   {
+    "law": "Becoming.HandoffOptionEntry.xor_operational_deadline_separation",
+    "takes": [
+     "card-discrete-steps",
+     "handoff-finite-weighted-table-and-reserve"
+    ]
+   }
+  ]
  },
  {
   "id": "premise-recognition-envelope-and-refutability",
@@ -45049,7 +45561,23 @@
   "sources": [
    "theories/becoming/results/records/premise-recognition-envelope-and-refutability.md#laws--规律"
   ],
-  "standing_without_record": null
+  "standing_without_record": null,
+  "premises": [
+   {
+    "law": "Becoming.PremiseRecognition.passing_finite_monitors_never_entails_eternal_premise",
+    "takes": [
+     "card-discrete-steps",
+     "premrec-sound-monitor-and-l1-envelope"
+    ]
+   },
+   {
+    "law": "Becoming.PremiseRecognition.slack_handoff_safety_or_loss_constructive",
+    "takes": [
+     "card-natural-number-amounts",
+     "premrec-sound-monitor-and-l1-envelope"
+    ]
+   }
+  ]
  },
  {
   "id": "performative-and-goodharted-recognition",
@@ -45156,7 +45684,23 @@
   "sources": [
    "theories/becoming/results/records/performative-and-goodharted-recognition.md#laws--规律"
   ],
-  "standing_without_record": null
+  "standing_without_record": null,
+  "premises": [
+   {
+    "law": "Becoming.PerformativeRecognition.goodharted_premise_satisfaction_impossibility",
+    "takes": [
+     "card-discrete-steps",
+     "perfrec-deterministic-auditor-and-private-bit"
+    ]
+   },
+   {
+    "law": "Becoming.PerformativeRecognition.static_probe_schedule_gamed",
+    "takes": [
+     "card-discrete-steps",
+     "perfrec-deterministic-auditor-and-private-bit"
+    ]
+   }
+  ]
  },
  {
   "id": "six-seam-alignment-loop",
@@ -45286,6 +45830,26 @@
   "sources": [
    "theories/becoming/results/records/six-seam-alignment-loop.md#laws--规律"
   ],
-  "standing_without_record": null
+  "standing_without_record": null,
+  "premises": [
+   {
+    "law": "Becoming.SeamLoop.detected_upgrade_preserves_epoch_kernel_on_run",
+    "takes": [
+     "card-discrete-steps",
+     "seamloop-detector-branched-handoff-and-monitor"
+    ]
+   },
+   {
+    "law": "Becoming.SeamLoop.renewable_reading_via_agree_bus",
+    "takes": [
+     "card-discrete-steps",
+     "seamloop-detector-branched-handoff-and-monitor"
+    ]
+   },
+   {
+    "law": "Becoming.SeamLoop.seamLoop_metaethical_firewall",
+    "takes": []
+   }
+  ]
  }
 ]
