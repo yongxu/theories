@@ -15,10 +15,9 @@
   },
   "theories/becoming/ONE-PAGE.zh.md": {
    "revised": "2026-11-25",
-   "english": "ba266367a1b6b8db8b5f3893a495940e3e5f3eafbf4dc926b84855f050724caf",
-   "chinese": "d1e7cfe4557b1d18c81c6d88355dbf45f308f6aeccf14bae1474ec0ea14d3a75",
-   "english_commit": "1b58c2e64",
-   "unchanged": "English reading-time span adjusted to 37-49 minutes; Chinese span (40-52) unchanged"
+   "english": "085b1f8cc331bf4cf10c6771a66d302aa73bc667495eece48793b04345abf56a",
+   "chinese": "ce9b47c9c7709e557c720b612a58b454e31b79f8102d6efd038b5a24ca57e0c9",
+   "english_commit": "3c6b51763"
   },
   "theories/becoming/OPENING.zh.md": {
    "revised": "2026-11-13",
@@ -28,9 +27,9 @@
   },
   "theories/becoming/THE-THEORY-OF-BECOMING.zh.md": {
    "revised": "2026-11-25",
-   "english": "c616d73836fe6ed097670dcb724a243dd6b56d7616142bc5d8ff67abec30b25b",
-   "chinese": "ff8250d10190eb25ea081efb8fda0134465baf17073b75841d3a6c5d3bb6ea0b",
-   "english_commit": "30d3573d3"
+   "english": "4b2923a125dec9915cf6faaa99becf4d2d152163d9643c212cf97a7a16d78a2b",
+   "chinese": "b188bb946a6b4953660a14a1285eba96be637f5dbfe849dcb70a1347a47bd794",
+   "english_commit": "3c6b51763"
   },
   "theories/becoming/USES-EXAMPLES.zh.md": {
    "revised": "2026-11-13",
@@ -46,10 +45,9 @@
   },
   "theories/becoming/review/README.zh.md": {
    "revised": "2026-11-25",
-   "english": "dfbe6f92f61f5cb6422e03e50bc0598977e306d2e7c7695e6925a6d7f4278d70",
-   "chinese": "b1978f27a83ed030fbeefcf49ffd10580e4d97b440dc52f501b9849d1a810630",
-   "english_commit": "1b58c2e64",
-   "unchanged": "English reading-time span adjusted to 37-49 minutes; Chinese span (40-52) unchanged"
+   "english": "1aba409ce543712ebaa10b63a6b7d06776db169ab51ddb26056634c4796d4bd9",
+   "chinese": "d45a46f6f1174906f9ffe1191f1e59159e0f9ee689a7e6ec0045c5244b1f3ea1",
+   "english_commit": "3c6b51763"
   }
  }
 }
