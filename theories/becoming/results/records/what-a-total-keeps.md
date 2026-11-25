@@ -21,7 +21,6 @@
 ## Conditions
 
 - Two real coordinates (Mathlib); the routing coefficient, the transfer, the threshold and the error bound are supplied illustrations.
-- Axioms: every RelationsAcrossScales theorem cited uses propext, Quot.sound and Classical.choice, as its receipt reports.
 
 <a id="does-not-show--未表明"></a>
 ## Does not show
@@ -75,7 +74,8 @@ Aliases: `what a total keeps`, `总量保留什么`, `RelationsAcrossScales.no_t
 ### History
 
 - 27 October 2026: added (DF2), the error a total makes for a routing law, the loss an exact total can hide, and threshold verdicts from calibrated readouts; from DEFECTS-FOUND (triage row 138); study section 426.
+- Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence).
 
 </details>
 
-Documentary review UTC: `2026-10-26T23:00:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-25T17:52:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

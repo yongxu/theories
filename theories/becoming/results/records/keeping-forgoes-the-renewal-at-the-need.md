@@ -33,8 +33,10 @@
 <a id="conditions--条件"></a>
 ## Conditions
 
-- No axiom. Discrete steps, natural amounts. Courses open from s (each step leaving at most the level with what is given, drawing at most k); a renewal law R ≤ r, and ≤ q at or above a need m, r and q taken within s + R s; n + 1 steps, 0 < n; capacity for the first step down to the level held and for it with its renewal down to the end; an order by the draw, or by a worth bounded by it and a coupling w of keeping m.
-- For the web laws, a dependence at need m at every step, met at the start. Which formation optimizes, by which order, capacity and horizon, the renewal law and the coupling are supplied; the core asserts no course of any actual optimizer.
+- Discrete steps, natural-number amounts.
+- Courses open from s (each step leaving at most the level with what is given, drawing at most k); a renewal law R ≤ r, and ≤ q at or above a need m, r and q taken within s + R s; n + 1 steps, 0 < n; capacity for the first step down to the level held and for it with its renewal down to the end; an order by the draw, or by a worth bounded by it and a coupling w of keeping m.
+- For the web laws, a dependence at need m at every step, met at the start.
+- Which formation optimizes, by which order, capacity and horizon, the renewal law and the coupling are supplied; the core asserts no course of any actual optimizer.
 
 <a id="does-not-show--未表明"></a>
 ## Does not show
@@ -143,7 +145,8 @@ Aliases: `keeping forgoes the renewal at the need`, `what keeping a dependence f
 - 25 October 2026, board item DF (study section 418): the scope item no longer says both kinds of optimum stand at the tie: both threshold laws are strict, so the tie and the gap the reached ends leave between the thresholds are stated as not shown; no law changes.
 - 6 November 2026, board item LM: the helper lemmas this record lists are stated once now, in Prelude, Flow, Change or Laws, or are Lean's own and dropped from the lists; the names changed and no law did.
 - 7 November 2026, board item AA: the atlas's readers found lines gone stale against records a-step-coupling-keeps-at-every-horizon, a-weighting-faster-than-renewal-ends-the-base and optima-rebuild-a-depleted-base, the coupling under a discount kept open; corrected against the Lean and the later records.
+- Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence).
 
 </details>
 
-Documentary review UTC: `2026-10-25T14:49:05+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-25T17:52:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-10-22T05:43:13+00:00",
+  "reviewed_at_utc": "2026-11-25T17:52:00+00:00",
   "statement": {
     "en": "Bounded dormancy needs its premises only over the stretch; an ending that is final stays whatever support returns, so a return later than the reserve finds none, while a reserve spanning the gap bridges it.",
     "zh": "有界休眠只需其前提在一段上成立；终局之终结无论支持是否回来皆持续，所以迟于储备之复足无所得，而跨过此段之储备可以架之。"
@@ -43,8 +43,12 @@
   ],
   "hypotheses": [
     {
-      "en": "No axiom; reserve, decay and finality as stated; discrete steps.",
-      "zh": "不加公理；储备、衰减与终局如所述；离散步。"
+      "en": "Reserve, decay and finality as stated.",
+      "zh": "储备、衰减与终局如所述。"
+    },
+    {
+      "en": "Discrete steps.",
+      "zh": "离散步。"
     }
   ],
   "does_not_show": [
@@ -182,6 +186,9 @@
     {
       "en": "7 November 2026, CX: the correspondence corrected where a reader of the crosswalk found it wider than its source or its home (the crosswalk's live flags, checked at home); no law, premise or scope of this record changed.",
       "zh": "2026年11月7日，CX：交叉对照之读者发现对应说得比其来源或本处更宽，于本处查实后更正；本记录之律、前提与范围均未变。"
+    },
+    {
+      "en": "Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence)."
     }
   ]
 }

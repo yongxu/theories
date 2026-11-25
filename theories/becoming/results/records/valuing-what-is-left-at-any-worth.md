@@ -26,7 +26,8 @@
 <a id="conditions--条件"></a>
 ## Conditions
 
-- No axiom. A renewal law R of the level, at most r at every level and r at some y with y ≤ s + R s; a capacity k with s + R s ≤ y + k and r ≤ k; a horizon of at least two steps; no open course leaving more than y + r after it; a worth v of at least one (above one for the optima's characterization); for the coupling law, at most q given at or above the need; natural amounts, discrete steps.
+- A renewal law R of the level, at most r at every level and r at some y with y ≤ s + R s; a capacity k with s + R s ≤ y + k and r ≤ k; a horizon of at least two steps; no open course leaving more than y + r after it; a worth v of at least one (above one for the optima's characterization); for the coupling law, at most q given at or above the need.
+- Discrete steps, natural-number amounts.
 
 <a id="does-not-show--未表明"></a>
 ## Does not show
@@ -103,7 +104,8 @@ Aliases: `valuing what is left at any worth`, `a terminal value above the worth 
 
 - 22 October 2026: added (SG12), valuing what is left at any worth: above one, every optimum holds a level of greatest renewal and regrows only at the last step; a coupling of keeping is outweighed as without the value; study section 322.
 - 22 October 2026, SG13: steps met again after a fall are answered (record steps-met-again-after-a-fall, study section 323); its open item says so. Its laws are unchanged.
+- Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence).
 
 </details>
 
-Documentary review UTC: `2026-10-21T18:00:28+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-25T17:52:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

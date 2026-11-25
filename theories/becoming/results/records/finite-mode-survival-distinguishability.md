@@ -24,7 +24,8 @@
 <a id="conditions--条件"></a>
 ## Conditions
 
-- Lean v4.30.0-rc2 + Mathlib standard axioms (propext, Classical.choice, Quot.sound) in Mathlib periphery; assumes finite nonempty state space [Fintype S] [Nonempty S] and arbitrary real matrices K : Mode -> S -> S -> ℝ against the all-ones vector (interpreted as survival probabilities when rows are nonnegative substochastic).
+- Periphery: Mathlib reals.
+- Finite nonempty state space [Fintype S] [Nonempty S] and arbitrary real matrices K : Mode -> S -> S -> ℝ against the all-ones vector (interpreted as survival probabilities when rows are nonnegative substochastic).
 
 <a id="does-not-show--未表明"></a>
 ## Does not show
@@ -83,7 +84,8 @@ Aliases: `SurvivalDistinguishability.survival_indistinguishable_iff_le_card_pred
 - 24 November 2026: added finite-mode-survival-distinguishability (Mathlib periphery, SurvivalDistinguishability.lean, initial receipt 20261124T120827.390573Z; refreshed on 0397c5edd to 20261124T140857.994394Z) with Krylov card - 1 theorem, countdown sharpness witness, 3-state mode-switch counterexample, C2CoupledAlignmentWitness client, and initial frozen-Q local CPU empirical test. AI-written.
 - 24 November 2026 (Astra audit fix): clarified arbitrary real-matrix statement vs nonnegative substochastic probability interpretation, corrected frozen-Q alive-state operator cutoff to 62 (63 x 63 alive states), formalized idle_hi < pending_lo separation for deterministic replay after the initial 11:12:36Z evaluation, enforced -O-safe --pred-sha + calibration/separation checks in frozen_q_survival_test.py, aligned correspondence and headings to analytical-prediction / deterministic-replay wording, and refreshed references and reviewed_at_utc. AI-written.
 - 24 November 2026 (Wave 1): abbreviated stepOp to FiniteKrylov.stepLinearMap, bridged local survVec and krylovSub to FiniteProbKrylov via equality theorems (survVec_eq_finiteKrylov, krylovSub_eq_finiteKrylov), and added FiberLumpable observable-horizon bridge survival_indistinguishable_iff_le_obs_pred (non-trivial for substochastic survival matrices; receipt 20261124T172918.063622Z). AI-written.
+- Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence).
 
 </details>
 
-Documentary review UTC: `2026-11-24T17:30:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-25T17:52:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

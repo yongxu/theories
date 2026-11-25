@@ -28,7 +28,7 @@
 <a id="conditions--条件"></a>
 ## Conditions
 
-- Balance: every change of a condition's level is what those taking part take and give.
+- Balance (Flow.Balances).
 - The gate: every formation giving to the condition depends on it at a need of at least m; only active formations give (Acting); activity needs support (Dependent). This is renewal depending on what it renews, not renewal in general.
 - Excess is counted on totals at each step, not on shares; within what is given compares each taker with the whole of the step's giving.
 
@@ -143,6 +143,7 @@ Aliases: `Becoming.Flow.WithinOwn`, `Becoming.Flow.WithinJoint`, `Becoming.Flow.
 - 25 October 2026, board item DF (study section 418): in the correspondence "the author's reading (an AI argument)" now reads "a reading (the AI's argument)", keeping its AI label; the laws are unchanged.
 - 29 October 2026, board item UE16 (study section 449): related to risk-minimization-on-a-shared-renewal; no statement, next step or declaration changed.
 - 6 November 2026, board item EL7, correction: the scope limit on renewal from outside now says it applies after the step the excess reaches, and that at that step the end holds for any renewal. The laws are unchanged.
+- Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence).
 - 2 rebinding entries (2026-10-13 to 2026-10-20): receipts re-pointed or sources rehashed after reading their changes, with the claim unchanged. Each is kept in the [record](own-count-misses-joint-excess.json).
 
 <a id="earlier-text--早期文本"></a>
@@ -154,4 +155,4 @@ Aliases: `Becoming.Flow.WithinOwn`, `Becoming.Flow.WithinJoint`, `Becoming.Flow.
 
 </details>
 
-Documentary review UTC: `2026-11-05T20:42:24+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-25T17:52:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

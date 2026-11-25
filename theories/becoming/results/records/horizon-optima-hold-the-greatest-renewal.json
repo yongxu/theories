@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F04",
-  "reviewed_at_utc": "2026-10-21T04:36:42+00:00",
+  "reviewed_at_utc": "2026-11-25T17:52:00+00:00",
   "statement": {
     "en": "Over a horizon, what a course draws, leaves and forgoes adds to the start with the greatest renewal a step; so every optimum of every order rising with the draw holds a level of greatest renewal and leaves nothing, breaking at once a dependence needing more.",
     "zh": "在视野上，过程所汲取、所留与所放弃之和是起始加每步最大更新；故随汲取升高之序的每个最优都保持在最大更新的水平并终了不留，立即打破需要更多的依存。"
@@ -106,12 +106,20 @@
   ],
   "hypotheses": [
     {
-      "en": "No axiom. Discrete steps, natural amounts. Courses open from a start s: each step leaving at most the level with what is given, drawing at most k; what is given a law R of the level, at most r at every level and r at some y with y ≤ s + R s; a horizon of n + 1 steps with 0 < n; s + R s ≤ y + k and y + r ≤ k; an order rising with what is drawn across the horizon.",
-      "zh": "不加公理。离散步与自然数量。自起点 s 开放的过程：每步所留不超过水平加所给、汲取至多 k；所给是水平之律 R，在每个水平至多 r，在某个 y ≤ s + R s 处为 r；n + 1 步的视野且 0 < n；s + R s ≤ y + k 且 y + r ≤ k；随视野内所汲取升高之序。"
+      "en": "Discrete steps, natural-number amounts.",
+      "zh": "离散步，自然数量。"
     },
     {
-      "en": "For the web laws, a dependence at a need m met at the start, and every level where R gives r below m (broken) or meeting a positive m (kept). Which formation optimizes, by which order, capacity and horizon, and the renewal law, are supplied; the core asserts no course of any actual optimizer.",
-      "zh": "对网之律：需要 m 处起始时被满足的依存，R 给 r 的每个水平都低于 m（打破），或都满足正的 m（保持）。哪个构成优化、按何序、容量与视野，以及更新之律，都是给定的；核心不对任何实际优化者的过程作断言。"
+      "en": "Courses open from a start s: each step leaving at most the level with what is given, drawing at most k; what is given a law R of the level, at most r at every level and r at some y with y ≤ s + R s; a horizon of n + 1 steps with 0 < n; s + R s ≤ y + k and y + r ≤ k; an order rising with what is drawn across the horizon.",
+      "zh": "自起点 s 开放的过程：每步所留不超过水平加所给、汲取至多 k；所给是水平之律 R，在每个水平至多 r，在某个 y ≤ s + R s 处为 r；n + 1 步的视野且 0 < n；s + R s ≤ y + k 且 y + r ≤ k；随视野内所汲取升高之序。"
+    },
+    {
+      "en": "For the web laws, a dependence at a need m met at the start, and every level where R gives r below m (broken) or meeting a positive m (kept).",
+      "zh": "对网之律：需要 m 处起始时被满足的依存，R 给 r 的每个水平都低于 m（打破），或都满足正的 m（保持）。"
+    },
+    {
+      "en": "Which formation optimizes, by which order, capacity and horizon, and the renewal law, are supplied; the core asserts no course of any actual optimizer.",
+      "zh": "哪个构成优化、按何序、容量与视野，以及更新之律，都是给定的；核心不对任何实际优化者的过程作断言。"
     }
   ],
   "does_not_show": [
@@ -690,6 +698,9 @@
     {
       "en": "7 November 2026, board item AA: the atlas's readers found a line gone stale against records a-weighting-faster-than-renewal-ends-the-base and optima-rebuild-a-depleted-base; corrected against the Lean and the later records.",
       "zh": "2026年11月7日，工作板条目 AA：图谱读者发现一行已落后于记录 a-weighting-faster-than-renewal-ends-the-base 与 optima-rebuild-a-depleted-base；已对照 Lean 与后来的记录改正。"
+    },
+    {
+      "en": "Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence)."
     }
   ]
 }

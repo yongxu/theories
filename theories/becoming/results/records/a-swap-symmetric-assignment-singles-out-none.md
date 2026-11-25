@@ -16,7 +16,6 @@
 <a id="conditions--条件"></a>
 ## Conditions
 
-- Empty axiom reports for the cited declarations; the module imports Lean's Std and stands off the spine.
 - Two roles, read as the two Boolean values; that the assignment is kept by the exchange, and that the task needs exactly one role, are supplied.
 
 <a id="does-not-show--未表明"></a>
@@ -70,7 +69,8 @@ Aliases: `A swap-symmetric assignment singles out no role`, `互换对称之指�
 ### History
 
 - 27 October 2026: added (DF2), a predicate on two roles kept by their exchange holds of exactly one of them in no case, while each single assignment does; from DEFECTS-FOUND (triage row 196); study section 426.
+- Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence).
 
 </details>
 
-Documentary review UTC: `2026-10-26T16:10:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-25T17:52:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

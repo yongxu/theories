@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-10-21T21:56:06+00:00",
+  "reviewed_at_utc": "2026-11-25T17:52:00+00:00",
   "statement": {
     "en": "Beyond a band, a bound on the run decides by a finite check whether a condition of a finite web ends, and under mutual support each point of no return is exact and at most what it was as any other level rises.",
     "zh": "在带之外，运行之界以有限检查判定有限之网的条件是否终结；相互支持下，每个不可回返点是精确的，且在任何其他水平上升时至多为原值。"
@@ -81,8 +81,12 @@
   ],
   "hypotheses": [
     {
-      "en": "No axiom. Whole numbers; finitely many conditions listed by a list covering them; draws taken first, as much as there is; each giving a law of what is left of all, read condition by condition (for the decision) and rising with each (mutual support, for the threshold); the run from the top level considered within a bound B; discrete steps.",
-      "zh": "不加公理。整数；由覆盖列表列出的有限多个条件；汲取先取，有多少取多少；各所给是所有所余之律，逐条件读取（用于判定），且随每个上升（相互支持，用于阈值）；自所考虑顶水平的运行在界 B 之内；离散步。"
+      "en": "Whole-number amounts.",
+      "zh": "整数之量。"
+    },
+    {
+      "en": "Finitely many conditions listed by a list covering them; draws taken first, as much as there is; each giving a law of what is left of all, read condition by condition (for the decision) and rising with each (mutual support, for the threshold); the run from the top level considered within a bound B; discrete steps.",
+      "zh": "由覆盖列表列出的有限多个条件；汲取先取，有多少取多少；各所给是所有所余之律，逐条件读取（用于判定），且随每个上升（相互支持，用于阈值）；自所考虑顶水平的运行在界 B 之内；离散步。"
     }
   ],
   "does_not_show": [
@@ -368,6 +372,9 @@
     {
       "en": "6 November 2026, board item LM: the helper lemmas this record lists are stated once now, in Prelude, Flow, Change or Laws, or are Lean's own and dropped from the lists; the names changed and no law did.",
       "zh": "2026年11月6日，工作板条目 LM：此记录所列辅助引理现只陈述一次，在 Prelude、Flow、Change 或 Laws，或即 Lean 自有者而从列表除去；改其名，诸律不变。"
+    },
+    {
+      "en": "Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence)."
     }
   ]
 }

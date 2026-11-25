@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F02",
-  "reviewed_at_utc": "2026-10-26T23:00:00+00:00",
+  "reviewed_at_utc": "2026-11-25T17:52:00+00:00",
   "statement": {
     "en": "Given a choice over the readings, good moves chosen from readings exist exactly where each reading has one move good at every configuration giving it. Inquiry can resolve a conflict within a reading but changes the history the response occurs in, as the checked dosing case shows.",
     "zh": "在读数上有选择时，由读数选出的好动作存在，恰当每个读数都有一个在给出它的每个构形上都好的动作。探究能化解一个读数之内的冲突，却改变回应所在的历史，如所检查的给药例所示。"
@@ -93,10 +93,6 @@
     {
       "en": "The dosing model is supplied: a constant loss per step, recorded exactly by the reading step, an additive dose bounded by what is left to give, a two-step horizon, the target and the work each step draws; the selectors are supplied rules, and selecting draws no work.",
       "zh": "给药模型为给定：每步损失恒定且由读取一步精确记录，剂量相加且以剩余可给者为界，时域两步，目标与每步所用之功；选择器为给定规则，选择本身不用功。"
-    },
-    {
-      "en": "Axioms: the GuardHorizon and Keeping declarations have empty axiom reports; in InquiryChoice indistinguishable_conflict has none, observed_class_policy_iff uses Classical.choice, and the real-number witnesses use propext, Quot.sound and Classical.choice, as its receipt reports.",
-      "zh": "公理：GuardHorizon 与 Keeping 的声明公理报告皆空；InquiryChoice 中 indistinguishable_conflict 无公理，observed_class_policy_iff 用 Classical.choice，实数见证用 propext、Quot.sound 与 Classical.choice，如其回执所报。"
     }
   ],
   "does_not_show": [
@@ -317,6 +313,9 @@
     {
       "en": "2 November 2026: statewise_not_uniform (law 2) re-proved from the core's witness «共应之例».EachNotCommon, its statement unchanged; GuardHorizon gains uniform_policy_iff_common: with every reading given by some configuration, law 1's equivalence with the condition read as a response common over the reading's sameness, recorded as the seventh law of a-response-common-over-a-reading.",
       "zh": "2026年11月2日：statewise_not_uniform（第 2 律）由核心见证 «共应之例».EachNotCommon 重证，陈述不变；GuardHorizon 新增 uniform_policy_iff_common：每一读数皆由某一配置给出时，即第 1 律之等价，其条件读作对读之同的共应，记为 a-response-common-over-a-reading 之第七律。"
+    },
+    {
+      "en": "Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence)."
     }
   ]
 }

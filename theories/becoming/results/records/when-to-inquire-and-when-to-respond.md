@@ -30,7 +30,6 @@
 
 - The process, the readings, the guard, the horizon and which moves are good are supplied; the core equivalence takes a choice over the readings as a named hypothesis (ChoiceOver).
 - The dosing model is supplied: a constant loss per step, recorded exactly by the reading step, an additive dose bounded by what is left to give, a two-step horizon, the target and the work each step draws; the selectors are supplied rules, and selecting draws no work.
-- Axioms: the GuardHorizon and Keeping declarations have empty axiom reports; in InquiryChoice indistinguishable_conflict has none, observed_class_policy_iff uses Classical.choice, and the real-number witnesses use propext, Quot.sound and Classical.choice, as its receipt reports.
 
 <a id="does-not-show--未表明"></a>
 ## Does not show
@@ -97,7 +96,8 @@ Aliases: `when to inquire and when to respond`, `何时探究，何时回应`, `
 
 - 27 October 2026: added (DF2), choice of moves from readings in the core and the periphery, and the dosing witnesses on inquiry and immediate response; from DEFECTS-FOUND (triage row 94); study section 426.
 - 2 November 2026: statewise_not_uniform (law 2) re-proved from the core's witness «共应之例».EachNotCommon, its statement unchanged; GuardHorizon gains uniform_policy_iff_common: with every reading given by some configuration, law 1's equivalence with the condition read as a response common over the reading's sameness, recorded as the seventh law of a-response-common-over-a-reading.
+- Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence).
 
 </details>
 
-Documentary review UTC: `2026-10-26T23:00:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-25T17:52:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

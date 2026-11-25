@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-10T13:25:43+00:00",
+  "reviewed_at_utc": "2026-11-25T17:52:00+00:00",
   "statement": {
     "en": "Where the rule is read through a pool whose readers of what lies beyond the share are present only where the course leaves them, a lock read off the share is kept along every stretch whose reading steps read as the share-readers do and whose share does not fall; closed, it stays closed.",
     "zh": "规则经一池而读、池中读份额之外者唯于进程留之处而在时，由份额而读之锁沿凡读步皆如份额读者所读、份额不降之段而保；已闭则常闭。"
@@ -45,8 +45,12 @@
   ],
   "hypotheses": [
     {
-      "en": "No axiom. Discrete steps; the two-level course with a fixed schedule of reading steps; the fast configuration the share and what lies beyond it.",
-      "zh": "不加公理。离散步；带固定读步之两层进程；快构形为份额与其外者。"
+      "en": "Discrete steps.",
+      "zh": "离散步。"
+    },
+    {
+      "en": "The two-level course with a fixed schedule of reading steps; the fast configuration the share and what lies beyond it.",
+      "zh": "带固定读步之两层进程；快构形为份额与其外者。"
     },
     {
       "en": "Where a reader of what lies beyond is present is a supplied predicate on the configuration; that the rule read is the share-readers' where none is, and that none is brought back, are supplied.",
@@ -230,6 +234,9 @@
     {
       "en": "10 November 2026, route (b)'s round K, on Ren's words of 9 November kept in sources (2026-11-09-route-b-ethics-forms.md) and of 10 November (the dynamics connected, mapped and unified): added. A design read cold by another model before the Lean replaced readers removed by a loss growing one a step whatever the selection did with a loss drawn off the course; that design is kept in the study's DESIGN.md.",
       "zh": "2026年11月10日，路线 (b) 第 K 轮，依 Ren 11月9日之言（存于 sources 的 2026-11-09-route-b-ethics-forms.md）及11月10日之言（诸动态相连、成图、统一）：新增。Lean 之前另一模型冷读设计，以由进程所取之损失，代替不论选择如何、每步增一之损失所除之读者；该设计存于研究之 DESIGN.md。"
+    },
+    {
+      "en": "Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence)."
     }
   ]
 }

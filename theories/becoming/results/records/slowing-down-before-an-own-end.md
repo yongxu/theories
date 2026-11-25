@@ -28,7 +28,8 @@
 <a id="conditions--条件"></a>
 ## Conditions
 
-- Periphery: the declarations use Lean's standard axioms through Mathlib. Discrete steps; one variable; the deviation read in the linearization about a rest (the step's derivative there); noise independent of the deviation with finite variance; stationarity supplied as the variance being the same across the step; for the limits, the step length and noise variance positive.
+- Periphery: Mathlib reals.
+- Discrete steps; one variable; the deviation read in the linearization about a rest (the step's derivative there); noise independent of the deviation with finite variance; stationarity supplied as the variance being the same across the step; for the limits, the step length and noise variance positive.
 
 <a id="does-not-show--未表明"></a>
 ## Does not show
@@ -84,7 +85,8 @@ Aliases: `slowing down before an own end`, `T6's seen half`, `critical slowing d
 
 - 22 October 2026: added (CS1), T6's seen half proved in its model in the periphery: stationary variance and lag-1 autocorrelation of a linear step with independent noise, their rise at a fold and at a transcritical end, the margin read back, and the need not read; study section 349.
 - 24 November 2026: bridged SlowingDown onto Becoming.RegimeMargin (drawn_safe_with_regime_holds, regime_below_threshold_vs_need_not_read) in Lean Unification Wave U1 (receipt 20261123T213101.896904Z). AI-written.
+- Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence).
 
 </details>
 
-Documentary review UTC: `2026-11-23T21:31:01+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-25T17:52:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

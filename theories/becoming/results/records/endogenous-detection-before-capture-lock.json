@@ -14,8 +14,12 @@
   },
   "hypotheses": [
     {
-      "en": "No Lean axiom. Discrete steps; Moore-machine learner reading only primary task return; majority admission gate on CarrierCounts; two-kind unnormalized Drawn.pool; mirror reading for others after registration; one-bit mask split streams over binary tag prefixes.",
-      "zh": "无 Lean 公理。离散步；仅读原任务回报之摩尔机学习者；基于载体计数之多数准入闸门；两类未归一化之阅读池；登记后他者取镜像阅读；基于二进制标签前缀之单位掩码分裂流。"
+      "en": "Discrete steps.",
+      "zh": "离散步。"
+    },
+    {
+      "en": "Moore-machine learner reading only primary task return; majority admission gate on CarrierCounts; two-kind unnormalized Drawn.pool; mirror reading for others after registration; one-bit mask split streams over binary tag prefixes.",
+      "zh": "仅读原任务回报之摩尔机学习者；基于载体计数之多数准入闸门；两类未归一化之阅读池；登记后他者取镜像阅读；基于二进制标签前缀之单位掩码分裂流。"
     }
   ],
   "laws": [
@@ -203,7 +207,7 @@
       }
     }
   ],
-  "reviewed_at_utc": "2026-11-25T14:00:00+00:00",
+  "reviewed_at_utc": "2026-11-25T17:52:00+00:00",
   "references": [
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EndogenousDetectionRace.lean",
@@ -389,6 +393,9 @@
     {
       "en": "25 November 2026: added Part C world-free stationary-contradiction Watch, twin/remedy/exogenous impossibility walls, grain/capture/multi-site witnesses, firewall watch_registration_metaethical_firewall (154 theorems / 234 declarations in EndogenousDetectionRace), and EndogenousEmergence.runToFlatSpanFrom_guarded_oplax_sound endpoint bridge into DoubleKernel (43 theorems / 102 declarations; receipt 20261125T134442.125070Z), audited APPROVE across 3 Astra Ultra rounds plus 14/14 tamper tests (keeping 40/40 false alarms on protocol_8slot_benchmark.py honest). AI-written.",
       "zh": "2026年11月25日：新增丙部不预设世界模型之稳态矛盾监视器 Watch、健康孪生/对策不唯一/外生流失壁垒与防火墙（EndogenousDetectionRace 计 154 定理/234 声明）及 EndogenousEmergence.runToFlatSpanFrom_guarded_oplax_sound 桥接 DoubleKernel（43 定理/102 声明；回执 20261125T134442.125070Z），经三轮 Astra Ultra 审查并获 14/14 篡改测试通过（同时如实保留 8-slot 误报基准 40/40 失败）。AI-written。"
+    },
+    {
+      "en": "Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence)."
     }
   ],
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EndogenousDetectionRace.lean",

@@ -21,7 +21,6 @@
 ## Conditions
 
 - The supports, the permitted set, the route and the operations are supplied, with identity of supports decided; the witness has two supports.
-- Axioms: fixed_route_behavior_iff uses propext, old_observation_same Quot.sound and old_workload_exact both; the other theorems cited have empty axiom reports, as the module's receipt reports.
 
 <a id="does-not-show--未表明"></a>
 ## Does not show
@@ -73,7 +72,8 @@ Aliases: `access yet to form`, `尚待形成的存取`, `Generative.Reconfigurab
 ### History
 
 - 27 October 2026: added (DF2), that with the route fixed feasibility is occupancy on the permitted supports, and that a newly permitted probe tells apart a configuration formed alike under old observations; from DEFECTS-FOUND (triage row 139); study section 426.
+- Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence).
 
 </details>
 
-Documentary review UTC: `2026-10-26T23:00:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-25T17:52:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

@@ -24,7 +24,6 @@
 
 - Supplied: the two configurations and their output (a weak arrangement of eight carriers yields 28 A and 30 H, a strong one 68 A and 66 H), the change operation, source association and the reconstruction recipe (four A and four H of one source per daughter, the whole batch or none); whole-number amounts and events in order.
 - Finite support and precursor never replenished: the bound on a history's length follows from that, and finite supplied support is not recurring renewal.
-- Periphery, a module before the spine on Lean's core library: every cited law uses propext, Quot.sound and Classical.choice, except reconstruction_counts (propext only) and the witnesses (none), as the receipt reports.
 
 <a id="does-not-show--未表明"></a>
 ## Does not show
@@ -77,7 +76,8 @@ Aliases: `A stronger arrangement formed by reconfiguration`, `经重组形成的
 ### History
 
 - 27 October 2026: added (DF2), a stronger arrangement formed by reconfiguration: reconstruction counts fixed by the actual output, material and support kept by every admitted history and its length bounded by its support, the two-type recurrence recovered on the slice with no loose carriers, and the witnesses; from DEFECTS-FOUND (triage row 144); study section 426.
+- Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence).
 
 </details>
 
-Documentary review UTC: `2026-10-26T21:10:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-25T17:52:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

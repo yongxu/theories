@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-10-21T17:38:09+00:00",
+  "reviewed_at_utc": "2026-11-25T17:52:00+00:00",
   "statement": {
     "en": "With what is left after the horizon valued as much as what is drawn, every optimum holds a level of greatest renewal to the horizon and the drain at the end is no longer forced; a dependence above every such level is still broken at the first step.",
     "zh": "视野之后所留与所抽取同等计值时，每个最优都在视野内保持在最大更新的水平，终了的抽干不再被迫；高于每个这样水平的依存仍在第一步被打破。"
@@ -63,8 +63,12 @@
   ],
   "hypotheses": [
     {
-      "en": "No axiom. A renewal law R of the level, at most r at every level and r at some y with y ≤ s + R s; a capacity k with s + R s ≤ y + k and r ≤ k, any horizon (the course draining at the end also y + r ≤ k and at least two steps; the broken law at least two steps); what is left valued one for one with what is drawn; natural amounts, discrete steps.",
-      "zh": "不加公理。水平的更新之律 R，各水平至多 r，在某个 y ≤ s + R s 处为 r；容量 k 满足 s + R s ≤ y + k 与 r ≤ k，任何视野（终了抽干的进程另需 y + r ≤ k 且视野至少两步；打破之律视野至少两步）；所留与所抽取一比一计值；自然数量，离散步。"
+      "en": "A renewal law R of the level, at most r at every level and r at some y with y ≤ s + R s; a capacity k with s + R s ≤ y + k and r ≤ k, any horizon (the course draining at the end also y + r ≤ k and at least two steps; the broken law at least two steps); what is left valued one for one with what is drawn.",
+      "zh": "水平的更新之律 R，各水平至多 r，在某个 y ≤ s + R s 处为 r；容量 k 满足 s + R s ≤ y + k 与 r ≤ k，任何视野（终了抽干的进程另需 y + r ≤ k 且视野至少两步；打破之律视野至少两步）；所留与所抽取一比一计值。"
+    },
+    {
+      "en": "Discrete steps, natural-number amounts.",
+      "zh": "离散步，自然数量。"
     }
   ],
   "does_not_show": [
@@ -387,6 +391,9 @@
     {
       "en": "22 October 2026, SG13: steps met again after a fall are answered (record steps-met-again-after-a-fall, study section 323); its open item says so. Its laws are unchanged.",
       "zh": "2026年10月22日，SG13：跌落后再被满足的步已回答（记录 steps-met-again-after-a-fall，研究第 323 节）；其开放项如此说明。其规律不变。"
+    },
+    {
+      "en": "Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence)."
     }
   ]
 }

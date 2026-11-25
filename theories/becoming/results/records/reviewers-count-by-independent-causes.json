@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-10-26T17:00:00+00:00",
+  "reviewed_at_utc": "2026-11-25T17:52:00+00:00",
   "statement": {
     "en": "With failures computed from causes, a certificate over the induced fault sets is sound for each covered set of causes; readiness follows causes, not names: two of three reviewers under one cause keep their names, not readiness, and a shared cause the bounds omit can fail a whole ready roster.",
     "zh": "各审查者之失效由原因算出时，所致故障集上之证书对每一被覆盖之原因集皆可靠；就绪随因而不随名：三位中两位归于一因，名皆保留而不就绪；诸界所遗漏之共有原因，可使整个就绪名册失效。"
@@ -82,10 +82,6 @@
     }
   ],
   "hypotheses": [
-    {
-      "en": "No axiom: every cited declaration has an empty axiom report (core module Becoming.Reconfiguration).",
-      "zh": "不加公理：所引每一声明之公理报告皆空（核心模块 Becoming.Reconfiguration）。"
-    },
     {
       "en": "The fault formulas are supplied upper bounds, not discovered causal laws; the bounds on co-occurring causes, the protected monitor, the opening of the step and the correspondence remain premises; rosters are finite lists, failures Boolean, and the cases are computed on rosters of three and four.",
       "zh": "故障之式是所给之上界，非所发现之因果律；共现原因之界、受保护之监视、步之开启与对应仍为前提；名册为有限列表，失效为布尔值，诸例于三员与四员之名册上计算。"
@@ -270,6 +266,9 @@
     {
       "en": "24 November 2026 (Wave U2): added Option 2 B1-B3 bridges onto Becoming.OpenComposition (envelopeChannel, guardedEnvelopeContract, reconfig_step_induces_live_swap, stronger_envelope_contract_refines, stronger_envelope_replace_left_viable). AI-written.",
       "zh": "2026年11月24日（Wave U2）：新增连往 Becoming.OpenComposition 之方案 2 B1-B3 桥（envelopeChannel、guardedEnvelopeContract、reconfig_step_induces_live_swap、stronger_envelope_contract_refines、stronger_envelope_replace_left_viable）。AI 撰写。"
+    },
+    {
+      "en": "Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence)."
     }
   ]
 }

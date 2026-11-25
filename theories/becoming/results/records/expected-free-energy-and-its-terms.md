@@ -38,7 +38,8 @@
 <a id="conditions--条件"></a>
 ## Conditions
 
-- In the periphery, on Mathlib's reals: each declaration depends on Lean's three standard axioms at most, reported by the module's checker; FreeEnergyReals' divergence and posterior are read unchanged.
+- Periphery: Mathlib reals.
+- FreeEnergyReals' divergence and posterior are read unchanged.
 - The decompositions need no hypothesis; the divergence and gain forms need nonnegative weights, nonnegativity distributions; the forms through the lumping need the likelihood to read a state only through its class.
 - Modelling choices: finite states and outcomes; real distributions; one step and one policy, its predicted distribution over states given; risk over outcomes; Mathlib's conventions log 0 = 0 and x / 0 = 0.
 - For seeking: a policy is one experiment, the hidden state fixed over a course, the preferences one for every experiment, a rule reading the expected free energies and the experiment (so a fixed habit), with natural weights for the core's law; the join takes natural weights, hypotheses listed once, and a listed course its policy chooses with some weight; profiles compared classically.
@@ -120,7 +121,8 @@ Aliases: `Expected free energy and its terms`, `期望自由能及其诸项`, `e
 
 - 29 October 2026: added (UE19), expected free energy and its terms in the periphery: risk plus ambiguity as the negative of epistemic less pragmatic value, the epistemic value a divergence and an expected information gain, and expected free energy read only through the lumping its likelihood makes; after a review and a re-check; study section 453.
 - 30 October 2026, board item UE23 (study section 464): seeking by expected free energy, joined to the core's seeking; the statement extended to the course form; five laws citing the 47 new declarations of ExpectedFreeEnergyReals (the posterior after a course and its least free energy, the core's share given the course as that posterior and the two orders as one, choice by expected free energy with natural weights among the core's policies, the tie over the reals under every policy weighing the course something, the course through the lumping and for any likelihoods, three witnesses), a hypothesis, three counterexamples, a formal-reuse dependency and a binding to the core receipt for Becoming.LumpedSeeking; the first and third does-not-show items and the next step brought to the join; receipt 20261030T101649.229011Z; after an independent review and its recheck, every point taken. No earlier declaration changed.
+- Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence).
 
 </details>
 
-Documentary review UTC: `2026-10-30T10:17:28+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-25T17:52:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

@@ -7,7 +7,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-24T17:30:00+00:00",
+  "reviewed_at_utc": "2026-11-25T17:52:00+00:00",
   "statement": {
     "en": "On nonempty finite state spaces and real matrix families Mode -> S -> S -> ℝ (survival probabilities when nonnegative substochastic), two states agree on all mode words iff they agree through length card - 1; sharp at card - 1, switch-sensitive, and separates C2 states."
   },
@@ -56,7 +56,10 @@
   ],
   "hypotheses": [
     {
-      "en": "Lean v4.30.0-rc2 + Mathlib standard axioms (propext, Classical.choice, Quot.sound) in Mathlib periphery; assumes finite nonempty state space [Fintype S] [Nonempty S] and arbitrary real matrices K : Mode -> S -> S -> ℝ against the all-ones vector (interpreted as survival probabilities when rows are nonnegative substochastic)."
+      "en": "Periphery: Mathlib reals."
+    },
+    {
+      "en": "Finite nonempty state space [Fintype S] [Nonempty S] and arbitrary real matrices K : Mode -> S -> S -> ℝ against the all-ones vector (interpreted as survival probabilities when rows are nonnegative substochastic)."
     }
   ],
   "does_not_show": [
@@ -203,6 +206,9 @@
     },
     {
       "en": "24 November 2026 (Wave 1): abbreviated stepOp to FiniteKrylov.stepLinearMap, bridged local survVec and krylovSub to FiniteProbKrylov via equality theorems (survVec_eq_finiteKrylov, krylovSub_eq_finiteKrylov), and added FiberLumpable observable-horizon bridge survival_indistinguishable_iff_le_obs_pred (non-trivial for substochastic survival matrices; receipt 20261124T172918.063622Z). AI-written."
+    },
+    {
+      "en": "Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence)."
     }
   ]
 }

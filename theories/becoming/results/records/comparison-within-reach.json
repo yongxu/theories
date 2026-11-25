@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F07",
-  "reviewed_at_utc": "2026-10-25T15:09:23+00:00",
+  "reviewed_at_utc": "2026-11-25T17:52:00+00:00",
   "statement": {
     "zh": "比较在部分所及之内决定：覆盖部分在每步之前已到达者的任何意义，对有与无部分的水平作延续条件的比较；任意两个流的比较在其差别所及之内决定。",
     "en": "The comparison is decided within what the part reaches: any significance covering what the part has reached before each step compares the levels with and without it as the continuation condition does, and the comparison of any two flows is decided within what their difference reaches."
@@ -123,24 +123,28 @@
   ],
   "hypotheses": [
     {
-      "zh": "一般定理的前提只有平衡（Flow.Balances）；部分是判定的形成家族。",
-      "en": "The general theorems assume only balance (Flow.Balances); a part is a decided family of formations."
+      "en": "Balance (Flow.Balances).",
+      "zh": "平衡（Flow.Balances）。"
     },
     {
-      "zh": "有与无一个部分的比较用扣留水平（Flow.WithheldLevels）：扣留这一部分、其余交换不变时的水平，这是表示上的选择；两个流的比较另给第二个流。",
-      "en": "Comparisons with and without a part use withheld levels (Flow.WithheldLevels): the levels with the part withheld and the rest of the exchange unchanged, a choice of the representation; a comparison of two flows is given the second flow."
+      "en": "A part is a decided family (part : F → Bool).",
+      "zh": "部分是可判定的家族（part : F → Bool）。"
     },
     {
-      "zh": "一般定理不用延续条件；Unrestricted 只作为三个见证的假设出现（Trophic.mediated_uncoupled、responsive_mixed、mixed_part）；其读法是 AI 的读法（D16）。",
-      "en": "The general theorems do not use the continuation condition; Unrestricted appears only as a hypothesis of three witnesses (Trophic.mediated_uncoupled, responsive_mixed, mixed_part); its reading is an AI reading (D16)."
+      "en": "Comparisons with and without a part use withheld levels (Flow.WithheldLevels): the levels with the part withheld and the rest of the exchange unchanged, a choice of the representation; a comparison of two flows is given the second flow.",
+      "zh": "有与无一个部分的比较用扣留水平（Flow.WithheldLevels）：扣留这一部分、其余交换不变时的水平，这是表示上的选择；两个流的比较另给第二个流。"
     },
     {
-      "zh": "Trophic、Clearing 与 Margin 的结论：见证的流、网与部分（Trophic.wolvesPart、Trophic.withoutWolves、Trophic.farWolvesPart、Clearing.sourcePart、Margin.flow、Margin.web、Margin.takerPart）。",
-      "en": "For the Trophic, Clearing and Margin results: the witnesses' flows, webs and parts (Trophic.wolvesPart, Trophic.withoutWolves, Trophic.farWolvesPart, Clearing.sourcePart, Margin.flow, Margin.web, Margin.takerPart)."
+      "en": "The general theorems do not use the continuation condition; Unrestricted appears only as a hypothesis of three witnesses (Trophic.mediated_uncoupled, responsive_mixed, mixed_part); its reading is an AI reading (D16).",
+      "zh": "一般定理不用延续条件；Unrestricted 只作为三个见证的假设出现（Trophic.mediated_uncoupled、responsive_mixed、mixed_part）；其读法是 AI 的读法（D16）。"
     },
     {
-      "zh": "离散的步（从第 0 步计）；自然数的水平、所需与数量。",
-      "en": "Discrete steps, counted from step 0; natural-number levels, needs and amounts."
+      "en": "For the Trophic, Clearing and Margin results: the witnesses' flows, webs and parts (Trophic.wolvesPart, Trophic.withoutWolves, Trophic.farWolvesPart, Clearing.sourcePart, Margin.flow, Margin.web, Margin.takerPart).",
+      "zh": "Trophic、Clearing 与 Margin 的结论：见证的流、网与部分（Trophic.wolvesPart、Trophic.withoutWolves、Trophic.farWolvesPart、Clearing.sourcePart、Margin.flow、Margin.web、Margin.takerPart）。"
+    },
+    {
+      "en": "Discrete steps, counted from step 0; natural-number levels, needs and amounts.",
+      "zh": "离散的步（从第 0 步计）；自然数的水平、所需与数量。"
     }
   ],
   "does_not_show": [
@@ -835,6 +839,9 @@
     {
       "en": "25 October 2026, board item DF (study section 418): the retired label replaced by the current term: the hypothesis on the witnesses says the general theorems do not use the continuation condition, Unrestricted entering only three witnesses, its reading an AI reading (D16), with no person as its standing; the fourth law says 'without the continuation condition' for 'with no axiom'; 'the axiom' in the dependency interfaces, related details and validation scope reads 'the continuation condition'; readings in the related details and correspondence labelled as AI readings instead of 'adopted on Ren's delegation', Ren's quoted words kept. No law changed in content.",
       "zh": "2026年10月25日，工作板条目 DF（研究第 418 节）：退役标签改为现行术语：关于见证的假设改为一般定理不用延续条件，Unrestricted 只进入三个见证，其读法是 AI 的读法（D16），不以任何人为其地位；第四条规律的“不用公理”改为“不用延续条件”；依赖接口、相关说明与验证范围中的“公理”改为“延续条件”；相关说明与对应中的读法标为 AI 的读法，不再写“依 Ren 的交托采用”，Ren 的原话保留。规律内容未变。"
+    },
+    {
+      "en": "Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence)."
     }
   ],
   "text_versions": [

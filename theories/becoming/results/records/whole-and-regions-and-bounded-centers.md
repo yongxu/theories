@@ -28,7 +28,8 @@
 
 - The continuation condition: Unrestricted sig, that from every standpoint the continuation of anything has significance at every step (boundary neutrality over the index (p, t, f)). It is a hypothesis of the theorems and is not proved here; reading “for anything, its continuation into the future has significance” as Unrestricted is an AI reading (D16).
 - Regions are parameters of the statement; the region along dependence (dependenceRegion) is a choice.
-- Discrete steps, counted from step zero; natural-number levels, needs and amounts; a part is a decided family (part : F → Bool).
+- Discrete steps, counted from step 0; natural-number levels, needs and amounts.
+- A part is a decided family (part : F → Bool).
 
 <a id="does-not-show--未表明"></a>
 ## Does not show
@@ -151,6 +152,7 @@ Aliases: `Becoming.Web.Retains.of_fewer`, `Becoming.Web.retains_bounded_iff`, `B
 - 20 October 2026, R30 (one notion, one name: names that stated a meaning the statement does not have, or collided, renamed by one table, development/r30-names/RENAME-TABLE.json): Renamed: Clearing.free_rider_loses (now Clearing.clearer_loses_dweller). Proof bindings (Continuation.lean, Significance.lean) rebound to core receipt 20261019T194851.524223Z. Re-pointed after reading the change: Continuation.lean, declarations, namespaces and uses renamed by the R30 table (one notion, one name); statements and proofs unchanged; Significance.lean, declarations, namespaces and uses renamed by the R30 table (one notion, one name); statements and proofs unchanged; THE-THEORY-OF-BECOMING.md, names follow the R30 rename table; the retired Lean names of 20 October are in the glossary; §9 (receipt) follows R30. Also re-pointed after reading the change: BECOMING-RENEWAL-READING.md, section 221 added; the links of earlier sections to the renamed modules' files follow the table, their text unchanged. The claim is unchanged.
 - 25 October 2026, board item DF (study section 418): the first hypothesis names the continuation condition, stated and not asserted, its reading an AI reading (D16), with no person's words or delegation as its standing; the correspondence keeps Ren's quoted words, drops 'which Ren then called an axiom', and labels its readings as AI readings (D16, D43) instead of 'adopted on Ren's delegation'; the related details likewise; a boundary's link updated from the former id closure-verdict-meets-axiom to closure-verdict-meets-continuation-condition. No law changed.
 - 3 November 2026, CD (board item CD): retitled "The whole and its regions, and centers bounded by dependence", and the id renamed to whole-and-regions-and-bounded-centers, the old id kept. "The whole first" (优先) stated a priority; the record shows that under the continuation condition what retains in the whole retains in every region, not conversely, and no priority. The input of its dependency on significance-retained-within-margin, which still said "the whole first", follows the title. Law 3 and the input of its dependency on continuation-condition-yields-living-significance said that the whole's judgment decides every narrower one, which holds of retaining only (a losing verdict of the whole decides nothing narrower, laws 4 to 6); they now say that what retains in the whole retains in every region. The claim is unchanged.
+- Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence).
 - 8 rebinding entries (2026-10-13 to 2026-10-20): receipts re-pointed or sources rehashed after reading their changes, with the claim unchanged. Each is kept in the [record](whole-and-regions-and-bounded-centers.json).
 
 <a id="earlier-text--早期文本"></a>
@@ -161,4 +163,4 @@ Aliases: `Becoming.Web.Retains.of_fewer`, `Becoming.Web.retains_bounded_iff`, `B
 
 </details>
 
-Documentary review UTC: `2026-10-25T15:09:23+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-25T17:52:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

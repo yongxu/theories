@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-10-28T11:54:51+00:00",
+  "reviewed_at_utc": "2026-11-25T17:52:00+00:00",
   "statement": {
     "zh": "算入不平衡，每个流都平衡；平衡恰是新增关系项闲置，两种表示逐步等价。",
     "en": "With the imbalance counted, every flow balances; balance is exactly the added relatum idle, and the two representations are equivalent step by step."
@@ -74,12 +74,16 @@
   ],
   "hypotheses": [
     {
-      "zh": "任意流与依存网；新增的关系项从不活跃、不要求任何东西。",
-      "en": "Any flow and web; the added relatum is never active and requires nothing."
+      "en": "Any flow and web; the added relatum is never active and requires nothing.",
+      "zh": "任意流与依存网；新增的关系项从不活跃、不要求任何东西。"
     },
     {
-      "en": "Discrete steps; natural-number levels and amounts, with truncated subtraction.",
-      "zh": "离散的步；自然数的水平与量，用截断减法。"
+      "en": "Discrete steps.",
+      "zh": "离散的步。"
+    },
+    {
+      "en": "Natural-number levels and amounts, with truncated subtraction.",
+      "zh": "自然数的水平与量，用截断减法。"
     }
   ],
   "does_not_show": [
@@ -512,6 +516,9 @@
     {
       "en": "6 November 2026, board item LM: declarations this record lists moved with the helpers stated once; its references follow them, and no law changed.",
       "zh": "2026年11月6日，工作板条目 LM：此记录所列之声明随只陈述一次之辅助引理而移；其引用从之，诸律不变。"
+    },
+    {
+      "en": "Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence)."
     }
   ],
   "text_versions": [

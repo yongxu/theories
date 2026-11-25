@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-10-26T16:10:00+00:00",
+  "reviewed_at_utc": "2026-11-25T17:52:00+00:00",
   "statement": {
     "en": "Exchanging two roles keeps no predicate that holds of exactly one of them, while each of the two single assignments holds of exactly one: an assignment singling out one of two roles is not kept by their exchange.",
     "zh": "两角色之互换不保持任何恰对其一成立之谓词，而两种单一指派各恰对一者成立：单挑两角色之一的指派，不为其互换所保持。"
@@ -26,10 +26,6 @@
     }
   ],
   "hypotheses": [
-    {
-      "en": "Empty axiom reports for the cited declarations; the module imports Lean's Std and stands off the spine.",
-      "zh": "所引声明之公理报告皆空；模块引入 Lean 之 Std，不在脊柱上。"
-    },
     {
       "en": "Two roles, read as the two Boolean values; that the assignment is kept by the exchange, and that the task needs exactly one role, are supplied.",
       "zh": "两角色读作两个布尔值；指派为互换所保持、任务恰需一角，皆为所给。"
@@ -139,6 +135,9 @@
     {
       "en": "27 October 2026: added (DF2), a predicate on two roles kept by their exchange holds of exactly one of them in no case, while each single assignment does; from DEFECTS-FOUND (triage row 196); study section 426.",
       "zh": "2026年10月27日：新增（DF2），为两角色之互换所保持之谓词不恰对其一成立，而每一单一指派恰对一者成立；出自 DEFECTS-FOUND（分诊第 196 行）；研究第 426 节。"
+    },
+    {
+      "en": "Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence)."
     }
   ]
 }

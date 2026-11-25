@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F10",
-  "reviewed_at_utc": "2026-10-26T21:10:00+00:00",
+  "reviewed_at_utc": "2026-11-25T17:52:00+00:00",
   "statement": {
     "en": "In a declared history a stronger arrangement absent at the start can form by reconfiguring an existing one; reconstruction, where it runs, rebuilds as many daughters as the actual output allows; every admitted history keeps material and total support and is no longer than its starting support.",
     "zh": "在所声明的历史中，起初不存在的更强排列可经重组既有排列而形成；重构进行时按实际产出所容许的数目重建子代；每段被允许的历史保持物质与支持总量，其长度不超过起始的可用支持。"
@@ -63,10 +63,6 @@
     {
       "en": "Finite support and precursor never replenished: the bound on a history's length follows from that, and finite supplied support is not recurring renewal.",
       "zh": "有限的支持与前体从不补充：历史长度之界由此而来；所给的有限支持不是反复的更新。"
-    },
-    {
-      "en": "Periphery, a module before the spine on Lean's core library: every cited law uses propext, Quot.sound and Classical.choice, except reconstruction_counts (propext only) and the witnesses (none), as the receipt reports.",
-      "zh": "外围，脊柱之前的模块，基于 Lean 核心库：所引诸律皆用 propext、Quot.sound 与 Classical.choice，唯 reconstruction_counts 只用 propext，见证不用公理，如回执所报。"
     }
   ],
   "does_not_show": [
@@ -184,6 +180,9 @@
     {
       "en": "27 October 2026: added (DF2), a stronger arrangement formed by reconfiguration: reconstruction counts fixed by the actual output, material and support kept by every admitted history and its length bounded by its support, the two-type recurrence recovered on the slice with no loose carriers, and the witnesses; from DEFECTS-FOUND (triage row 144); study section 426.",
       "zh": "2026年10月27日：新增（DF2），经重组形成的更强排列：重构计数由实际产出所定，每段被允许的历史保持物质与支持且其长度以支持为界，在无散置承载者的切片上恢复两类递推，以及诸见证；出自 DEFECTS-FOUND（分诊第 144 行）；研究第 426 节。"
+    },
+    {
+      "en": "Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence)."
     }
   ]
 }

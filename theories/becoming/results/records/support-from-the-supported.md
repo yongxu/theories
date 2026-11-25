@@ -36,10 +36,10 @@
 <a id="conditions--条件"></a>
 ## Conditions
 
-- Balance: every change of a condition's level is what those taking part take and give (Flow.Balances).
+- Balance (Flow.Balances).
 - Only active formations give (Flow.Acting); activity needs support (Web.Dependent).
 - The threshold results compare one step and fix the formation's requirements in one direction: not loosening for gaining, not tightening for losing. The absorbing end needs requirements not loosening from T on and, for a family, only members giving to what members require.
-- Discrete steps, counted from step zero; natural-number levels, needs and amounts.
+- Discrete steps, counted from step 0; natural-number levels, needs and amounts.
 
 <a id="does-not-show--未表明"></a>
 ## Does not show
@@ -160,6 +160,7 @@ Aliases: `Becoming.Web.GainsSupport`, `Becoming.Web.LosesSupport`, `Becoming.Web
 - 26 October 2026, board item UE7 (study section 419): a law added, the local gaining law's one first step (Flow.gain_given_by_supported_at), from which gains_from_supported_at is re-proved, its statement unchanged (board rule 9).
 - 1 November 2026, U4c (study section 492): declarations moved with their full names: total_pos to Becoming.Prelude, with the list and stretch lemmas the root's census laws use. The cited Lean source and its proof binding follow them; the claim is unchanged.
 - 7 November 2026, CX: the correspondence corrected where a reader of the crosswalk found it wider than its source or its home (the crosswalk's live flags, checked at home); no law, premise or scope of this record changed.
+- Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence).
 - 8 rebinding entries (2026-10-13 to 2026-10-20): receipts re-pointed or sources rehashed after reading their changes, with the claim unchanged. Each is kept in the [record](support-from-the-supported.json).
 
 <a id="earlier-text--早期文本"></a>
@@ -171,4 +172,4 @@ Aliases: `Becoming.Web.GainsSupport`, `Becoming.Web.LosesSupport`, `Becoming.Web
 
 </details>
 
-Documentary review UTC: `2026-11-01T09:47:31+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-25T17:52:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

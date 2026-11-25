@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-10-22T04:28:57+00:00",
+  "reviewed_at_utc": "2026-11-25T17:52:00+00:00",
   "statement": {
     "en": "A whole active while every part is ends as soon as one part ends; between it and a whole of some part, the grade of listed parts gains what arises and loses what ceases, so a whole of at least j of them arises and ceases only through one, and the whole is diminished where some are active, not all.",
     "zh": "每个部分都活跃时才活跃的整体，一个部分终结即终结；它与某部分之整体之间，所列部分之等级增其生起者、减其止息者，故至少 j 个之整体只经由其一生起与止息，某些活跃而非全部时整体减损。"
@@ -94,8 +94,12 @@
   ],
   "hypotheses": [
     {
-      "en": "No axiom. Activity a proposition at each step; for the grade, finitely many listed parts whose activity is decided where the grade is taken (the whole of at least j parts asks a grade at every step, and the converses from the two wholes ask decided activity); some part where the two wholes are compared; discrete steps.",
-      "zh": "不加公理。每步之活动是一个命题；等级须有限个所列部分，其活动在取等级之处可判定（至少 j 个部分之整体每步要求一个等级，由两种整体之反向要求活动可判定）；比较两种整体时须有某部分；离散步。"
+      "en": "Activity a proposition at each step; for the grade, finitely many listed parts whose activity is decided where the grade is taken (the whole of at least j parts asks a grade at every step, and the converses from the two wholes ask decided activity); some part where the two wholes are compared.",
+      "zh": "每步之活动是一个命题；等级须有限个所列部分，其活动在取等级之处可判定（至少 j 个部分之整体每步要求一个等级，由两种整体之反向要求活动可判定）；比较两种整体时须有某部分。"
+    },
+    {
+      "en": "Discrete steps.",
+      "zh": "离散步。"
     }
   ],
   "does_not_show": [
@@ -316,6 +320,9 @@
     {
       "en": "22 October 2026: added (WH1), the whole of every part, the grade and the diminished whole, for the gap the ZH reading raised; study section 333.",
       "zh": "2026年10月22日：新增（WH1），每个部分之整体、等级与减损之整体，补中华思想脉络之读所提出的缺口；研究第 333 节。"
+    },
+    {
+      "en": "Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence)."
     }
   ]
 }

@@ -29,8 +29,9 @@
 <a id="conditions--条件"></a>
 ## Conditions
 
-- No axiom. Discrete steps, natural amounts, natural weights. Courses open from s; a renewal law R; n + 1 steps, 0 < n; a reference course open from s, leaving nothing at the last step, whose level gains at each step at least what any level does; capacities covering the first step's draw down and, for leaving, a level held with its renewal; R 0 = 0 for leaving.
-- For the web laws, a dependence met at the start, with a positive need or a need above every level of greatest weighted gain. Which formation optimizes, by which order, weighting, capacity and horizon, and the renewal law are supplied; the core asserts no course of any actual optimizer.
+- Discrete steps, natural amounts, natural weights. Courses open from s; a renewal law R; n + 1 steps, 0 < n; a reference course open from s, leaving nothing at the last step, whose level gains at each step at least what any level does; capacities covering the first step's draw down and, for leaving, a level held with its renewal; R 0 = 0 for leaving.
+- For the web laws, a dependence met at the start, with a positive need or a need above every level of greatest weighted gain.
+- Which formation optimizes, by which order, weighting, capacity and horizon, and the renewal law are supplied; the core asserts no course of any actual optimizer.
 
 <a id="does-not-show--未表明"></a>
 ## Does not show
@@ -142,7 +143,8 @@ Aliases: `a weighting falling faster than renewal ends the base`, `an order weig
 - 23 October 2026, EC6 (study section 375): Optimum.Next.drawable_le_of_gains is now proved as a case of rest by balance (record rest-by-balance) instead of by its own induction; its statement and this record's laws are unchanged.
 - 6 November 2026, board item LM: the helper lemmas this record lists are stated once now, in Prelude, Flow, Change or Laws, or are Lean's own and dropped from the lists; the names changed and no law did.
 - 7 November 2026, board item AA: the atlas's readers found a line gone stale against record optima-rebuild-a-depleted-base; corrected against the Lean and the later records.
+- Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence).
 
 </details>
 
-Documentary review UTC: `2026-10-21T06:44:43+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-25T17:52:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

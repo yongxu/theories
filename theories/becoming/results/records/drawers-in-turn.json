@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-10-22T04:54:10+00:00",
+  "reviewed_at_utc": "2026-11-25T17:52:00+00:00",
   "statement": {
     "en": "Drawers in turn are one model, each with a floor, on one law of best response: what a drawer keeps above its floor returns to it at least one for one; so where two drawers have no floor, revision and perfection both come to the floors, whatever the others' floors.",
     "zh": "轮流的抽取者是一个模型，各有下限，依一条最优回应之律：抽取者在下限之上所留至少一对一地回到自身；故两个抽取者无下限时，不论其他下限，修订与完美都达到下限组合。"
@@ -157,8 +157,12 @@
   ],
   "hypotheses": [
     {
-      "en": "No axiom. Any law G of what stands; k drawers in turn at each step, each leaving between its floor and what it is given; plain sums over the steps that remain; rules reading the drawer, the step and the level; for the drain and the revision two drawers with no floor, the start leaving at most what it is given; natural amounts, discrete steps.",
-      "zh": "不加公理。任一所立之律 G；每步 k 个轮流的抽取者，各自留于其下限与所给之间；其后各步之和；规则读取抽取者、步与水平；抽干与修订两个抽取者无下限，起始组合至多留所给；自然数量，离散步。"
+      "en": "Any law G of what stands; k drawers in turn at each step, each leaving between its floor and what it is given; plain sums over the steps that remain; rules reading the drawer, the step and the level; for the drain and the revision two drawers with no floor, the start leaving at most what it is given.",
+      "zh": "任一所立之律 G；每步 k 个轮流的抽取者，各自留于其下限与所给之间；其后各步之和；规则读取抽取者、步与水平；抽干与修订两个抽取者无下限，起始组合至多留所给。"
+    },
+    {
+      "en": "Discrete steps, natural-number amounts.",
+      "zh": "离散步，自然数量。"
     }
   ],
   "does_not_show": [
@@ -439,6 +443,9 @@
     {
       "en": "22 October 2026, AL1: the open item on drawing at once where a portion returns at least one for one answered by the exact converse of the drain (drain_perfect_iff); UM3's reading of ReturnsLess as a share of renewal below one corrected: in whole amounts it means a unit left returns nothing, so the drain costs no drawer anything (drain_most); whom holding pays and the standpoint of the whole added, with the halves as witness (study section 362).",
       "zh": "2026年10月22日，AL1：份额所回至少一对一时同时抽取的未决项，由抽干的确切逆命题（drain_perfect_iff）回答；UM3 把 ReturnsLess 读作更新份额低于一，此读法更正：以整数量计，它意味着留下一单位毫无所回，故抽干不使任何抽取者有所失（drain_most）；加入保持使谁得益与全体的立场，以对分为见证（研究第 362 节）。"
+    },
+    {
+      "en": "Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence)."
     }
   ]
 }

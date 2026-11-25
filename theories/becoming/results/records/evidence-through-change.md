@@ -24,7 +24,6 @@
 
 - The worlds, the admitted changes and their successors, the reporting law and the faithfulness of diagnostics are supplied; recording, local atomic steps and command execution are protected.
 - For the bound, the error model σ + ρt and an additive intervention bounded by what is left are supplied, over the real numbers (Mathlib).
-- Axioms: in TemporalInspection received_actual_retained and the understated-change witness use propext, the prediction and history laws propext and Quot.sound, the reset and control witnesses none; the ChangingDependency declarations use propext, Quot.sound and Classical.choice, as their receipts report.
 
 <a id="does-not-show--未表明"></a>
 ## Does not show
@@ -81,7 +80,8 @@ Aliases: `evidence through change`, `经变化的证据`, `TemporalInspection.la
 ### History
 
 - 27 October 2026: added (DF2), that candidates propagated through admitted change keep the actual world and a pooled certificate sound, the witnesses of unpredicted and understated change, and the tolerance a growing error needs; from DEFECTS-FOUND (triage row 133); study section 426.
+- Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence).
 
 </details>
 
-Documentary review UTC: `2026-10-26T23:00:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-25T17:52:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F06",
-  "reviewed_at_utc": "2026-11-01T08:49:20+00:00",
+  "reviewed_at_utc": "2026-11-25T17:52:00+00:00",
   "statement": {
     "en": "For a law driven by admissible disturbances, given one, no history from a start leaves the guard exactly when some set containing the start lies within the guard and is closed under every admissible disturbance; in the market the safe rectangle is such a set under a valid protection certificate.",
     "zh": "对由可容许扰动驱动的律（给定一个可容许扰动），从某起点出发的历史都不离开守卫，恰当有包含该起点、在守卫之内、对每个可容许扰动封闭的集合；在市场模型中，有效保护证书之下的安全矩形就是这样的集合。"
@@ -78,15 +78,15 @@
   ],
   "hypotheses": [
     {
-      "zh": "Certificate、Safe、Admissible 的全部公开条件，包括选择、责任、影响、资金及各支持底线；不是只检查维护份额。",
-      "en": "All public Certificate, Safe and Admissible conditions, including selection, accountability, influence, funding and every support floor; renewal share alone is insufficient."
+      "en": "All public Certificate, Safe and Admissible conditions, including selection, accountability, influence, funding and every support floor; renewal share alone is insufficient.",
+      "zh": "Certificate、Safe、Admissible 的全部公开条件，包括选择、责任、影响、资金及各支持底线；不是只检查维护份额。"
     },
     {
       "en": "The core laws: any process and guard; for laws driven by disturbances, one admissible disturbance given, and for guarded histories a decided guard, each written into the laws that use it.",
       "zh": "核心规律：任意过程与守卫；对扰动驱动之律给定一个可容许扰动，对受守卫历史要求守卫可判定，各自只写在用到它的规律中。"
     },
     {
-      "en": "The market model's quantities and parameters are rational numbers, and its histories are indexed by natural times from 0.",
+      "en": "The market model's quantities and parameters are rational numbers, with histories indexed by natural times from 0.",
       "zh": "市场模型的量与参数是有理数，其历史以从 0 起的自然时刻为索引。"
     }
   ],
@@ -352,6 +352,9 @@
     {
       "en": "7 November 2026, board item AA: the atlas's readers found a line reading false beside the supported transitions; corrected against the Lean and the later records.",
       "zh": "2026年11月7日，工作板条目 AA：图谱读者发现一行在受支持的转变旁读来为假；已对照 Lean 与后来的记录改正。"
+    },
+    {
+      "en": "Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence)."
     }
   ],
   "text_versions": [

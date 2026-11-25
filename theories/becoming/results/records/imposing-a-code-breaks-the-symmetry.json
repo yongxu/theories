@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-10-22T06:14:34+00:00",
+  "reviewed_at_utc": "2026-11-25T17:52:00+00:00",
   "statement": {
     "en": "For any family and any forms, imposing one code makes all agree in a step, keeps every exchange of formations and keeps no renaming that moves a form it gives: agreement from symmetry without a formation above the others.",
     "zh": "对任意族与任意形式，施加一码一步使众一致，保持形成之一切交换，而不保持移动其所给之形之改名：无一形成居上而自对称得一致。"
@@ -25,8 +25,8 @@
   ],
   "hypotheses": [
     {
-      "en": "No axiom; any type of formations, senses and forms.",
-      "zh": "不加公理；任意之形成、义与形之类型。"
+      "en": "Any type of formations, senses and forms.",
+      "zh": "任意之形成、义与形之类型。"
     }
   ],
   "does_not_show": [
@@ -148,6 +148,9 @@
     {
       "en": "22 October 2026: added (ZG), for the gap the ZH reading raised; study section 341.",
       "zh": "2026年10月22日：新增（ZG），补中华思想脉络之读所提出的缺口；研究第 341 节。"
+    },
+    {
+      "en": "Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence)."
     }
   ]
 }

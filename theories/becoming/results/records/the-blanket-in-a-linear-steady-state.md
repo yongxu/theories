@@ -42,7 +42,8 @@
 <a id="conditions--条件"></a>
 ## Conditions
 
-- In the periphery, on Mathlib's reals: each declaration depends on Lean's three standard axioms at most, reported by the module's checker; the core module it reads, Becoming.Blanket, has empty axiom reports.
+- Periphery: Mathlib reals.
+- The core module it reads, Becoming.Blanket, has empty axiom reports.
 - Stated algebraically for finitely many coordinates; the correspondences stated, not proved: the Lyapunov equation as stationarity for B stable, a zero precision entry as conditional independence for a Gaussian, the steady current QΠx times the density, the discrete Lyapunov equation as the synchronous recursion's stationarity where its step has spectral radius below 1.
 - For footnote 13's law: diagonal positive noise, Q antisymmetric and vanishing between the set and the rest, no coordinate of the set reading the coordinate. For the term-by-term laws: eq. 9 with constant Q, noise and Hessian, with positive diagonals.
 - For the stochastic time-unrolled blanket, a correspondence: the agent's noise independent of the rest's and of the start, and the agent's start held fixed or independent of the world's.
@@ -115,7 +116,8 @@ Aliases: `The blanket in a linear steady state`, `线性稳态之毯`, `Helmholt
 ### History
 
 - 1 November 2026: added (UE26), the blanket in a linear steady state in the periphery: the Helmholtz form as the Lyapunov equation; footnote 13 as a law for any set of coordinates; the term-by-term corollaries in the linear case; the Euler step joined to the blanketed law, with noise; the synchronous scheme keeping the four-part zero without circulation and, in a circulating witness, losing it; after a review, a literature check, a recheck and a review of the landing texts, every finding taken; study section 484.
+- Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence).
 
 </details>
 
-Documentary review UTC: `2026-10-31T18:39:50+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-25T17:52:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

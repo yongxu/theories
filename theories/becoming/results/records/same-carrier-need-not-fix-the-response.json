@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F09",
-  "reviewed_at_utc": "2026-10-26T22:10:00+00:00",
+  "reviewed_at_utc": "2026-11-25T17:52:00+00:00",
   "statement": {
     "en": "In a finite model, two histories differing only in whether developmental sampling came before or after an earlier repair reach carriers in the same native state and develop alike into children with different gates: one assay leaves one intact and able to capture, the other unable to capture or copy.",
     "zh": "在一个有限模型中，只在发育采样先于或后于一次较早的修复上不同的两段历史，到达原生状态相同的承载者，同样地发育为门不同的子代：同一检测使一个完好且能捕获，另一个不能捕获也不能复制。"
@@ -52,10 +52,6 @@
     {
       "en": "One finite model wrapping the native formation reactions: the scaffold and rig recipes, the cue-binding rule, the founder's protocol and the intervention channel are supplied; natural-number amounts, events in order; both children are chemically A, and assay classes are not the inherited kinds.",
       "zh": "一个包裹原生形成反应的有限模型：支架与装置配方、线索绑定规则、始祖的程序与干预通道为所给；自然数之量，事件依次发生；两个子代在化学上皆为 A，检测类别不是所继承的类。"
-    },
-    {
-      "en": "Periphery, a module before the spine on Lean's core library and Std: propext in every cited declaration, Quot.sound also in the two energy laws, as the receipt reports.",
-      "zh": "外围，脊柱之前的模块，基于 Lean 核心库与 Std：所引每项声明用 propext，两条能量律另用 Quot.sound，如回执所报。"
     }
   ],
   "does_not_show": [
@@ -175,6 +171,9 @@
     {
       "en": "31 October 2026, RV21c (study section 480): axiom reports from the renewed receipt; fewer, the same declarations, none gained, from FormedSelection's set_option line of 8 October.",
       "zh": "2026年10月31日，RV21c（研究第 480 节）：公理报告取自更新的回执；更少，声明相同，无一增加，出自 FormedSelection 10月8日的 set_option 一行。"
+    },
+    {
+      "en": "Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence)."
     }
   ]
 }

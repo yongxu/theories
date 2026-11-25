@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-10-21T18:00:28+00:00",
+  "reviewed_at_utc": "2026-11-25T17:52:00+00:00",
   "statement": {
     "en": "At any worth above one for what is left, every optimum holds a level of greatest renewal through the horizon and regrows only at the last step, so a dependence above it is broken at once and restored at the end; a coupling of keeping is outweighed as without the value.",
     "zh": "对所留以大于一的任一价值计值时，每个最优都在视野内保持在最大更新的水平，只在最后一步再生，故高于它的依存立即被打破、在终了恢复；对保持的耦合如无此值时一样被胜过。"
@@ -72,8 +72,12 @@
   ],
   "hypotheses": [
     {
-      "en": "No axiom. A renewal law R of the level, at most r at every level and r at some y with y ≤ s + R s; a capacity k with s + R s ≤ y + k and r ≤ k; a horizon of at least two steps; no open course leaving more than y + r after it; a worth v of at least one (above one for the optima's characterization); for the coupling law, at most q given at or above the need; natural amounts, discrete steps.",
-      "zh": "不加公理。水平的更新之律 R，各水平至多 r，在某个 y ≤ s + R s 处为 r；容量 k 满足 s + R s ≤ y + k 与 r ≤ k；视野至少两步；没有开放进程在视野之后留下多于 y + r；价值 v 至少为一（刻画最优时大于一）；对耦合之律，所需及以上至多给出 q；自然数量，离散步。"
+      "en": "A renewal law R of the level, at most r at every level and r at some y with y ≤ s + R s; a capacity k with s + R s ≤ y + k and r ≤ k; a horizon of at least two steps; no open course leaving more than y + r after it; a worth v of at least one (above one for the optima's characterization); for the coupling law, at most q given at or above the need.",
+      "zh": "水平的更新之律 R，各水平至多 r，在某个 y ≤ s + R s 处为 r；容量 k 满足 s + R s ≤ y + k 与 r ≤ k；视野至少两步；没有开放进程在视野之后留下多于 y + r；价值 v 至少为一（刻画最优时大于一）；对耦合之律，所需及以上至多给出 q。"
+    },
+    {
+      "en": "Discrete steps, natural-number amounts.",
+      "zh": "离散步，自然数量。"
     }
   ],
   "does_not_show": [
@@ -357,6 +361,9 @@
     {
       "en": "22 October 2026, SG13: steps met again after a fall are answered (record steps-met-again-after-a-fall, study section 323); its open item says so. Its laws are unchanged.",
       "zh": "2026年10月22日，SG13：跌落后再被满足的步已回答（记录 steps-met-again-after-a-fall，研究第 323 节）；其开放项如此说明。其规律不变。"
+    },
+    {
+      "en": "Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence)."
     }
   ]
 }

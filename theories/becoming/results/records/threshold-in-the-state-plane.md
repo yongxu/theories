@@ -29,7 +29,8 @@
 <a id="conditions--条件"></a>
 ## Conditions
 
-- No axiom. Whole-number amounts and discrete steps; one condition; the draw taken first, as much as there is; the state the level and one recent giving; each law's own premises as hypotheses: the adjustment rising with what is left and with the recent giving, a band the step keeps, and for the regime's case giving short of the draw below y, meeting it at every z from y with z + H at most the band's top, nothing from nothing, and the band reaching the point.
+- Discrete steps, whole-number amounts.
+- One condition; the draw taken first, as much as there is; the state the level and one recent giving; each law's own premises as hypotheses: the adjustment rising with what is left and with the recent giving, a band the step keeps, and for the regime's case giving short of the draw below y, meeting it at every z from y with z + H at most the band's top, nothing from nothing, and the band reaching the point.
 
 <a id="does-not-show--未表明"></a>
 ## Does not show
@@ -134,7 +135,8 @@ Aliases: `the threshold in the plane of level and recent giving`, `the point of 
 - 22 October 2026, UM: one law of exact thresholds added, from which this record's exactness and falling are now derived; Adjusted.threshold_le removed, no law reading it (study section 335).
 - 3 November 2026, T1P (a correction from TS2's reader, recorded in the review packet's T1-STANDING.md, "After TS2's reader"): law 5's premise, and the hypotheses with it, say exactly what Meets requires, giving meeting the draw at every z from y with z + H at most the band's top, where it had read as every level from y up to the top, more than the Lean asks; the law now states what the Lean proves, under the weaker premise, and the Lean is unchanged.
 - 7 November 2026, board item AA: the atlas's readers found lines gone stale against record webs-with-a-recent-giving; corrected against the Lean and the later records.
+- Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence).
 
 </details>
 
-Documentary review UTC: `2026-11-03T15:58:27+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-25T17:52:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

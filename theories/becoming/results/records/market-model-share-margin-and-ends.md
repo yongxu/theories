@@ -26,7 +26,6 @@
 
 - Rational states and parameters, one step at a time; the policy, the fine, the levy, the causal rates, the support laws and the floors are supplied, and correction is an authorized policy installed wherever the beginning reserve covers its fee.
 - The floor law takes correction executed and no error in q; the fixed states are classified in one family of parameters, attraction is shown at β = 1/2, and the coupling uses the original example with no shocks.
-- Periphery (Lean's rationals, imports Std): every cited theorem reports propext, Quot.sound and Classical.choice.
 
 <a id="does-not-show--未表明"></a>
 ## Does not show
@@ -85,7 +84,8 @@ Aliases: `The market model: the renewing share, the margin and the two ends`, `�
 ### History
 
 - 27 October 2026: added (DF2), the market model's share law, its margin for the floor on the level q and low certificates, and its two attracting ends and unstable interior state at erosion one half, coupled to support; from DEFECTS-FOUND (triage row 194); study section 426.
+- Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence).
 
 </details>
 
-Documentary review UTC: `2026-10-26T16:30:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-25T17:52:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

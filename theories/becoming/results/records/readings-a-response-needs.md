@@ -23,7 +23,6 @@
 ## Conditions
 
 - The band and the three routes are named determined processes of the core, with completion of a course in the core's sense; they are supplied witnesses, not models of disposition or judgment.
-- No premise: every AssurancePlans declaration cited has an empty axiom report; the pre-spine WisdomResponseStructure and ContextualWisdom use propext and, in some declarations, Quot.sound.
 
 <a id="does-not-show--未表明"></a>
 ## Does not show
@@ -79,7 +78,8 @@ Aliases: `readings a response needs`, `回应所需的读法`, `Becoming.Assuran
 ### History
 
 - 27 October 2026: added (DF2), the regulation band, whose success changes the next move, and the three-route process, which has no coarsest adequate reading, in the core; from DEFECTS-FOUND (triage rows 136 and 96); study section 426.
+- Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence).
 
 </details>
 
-Documentary review UTC: `2026-10-26T23:00:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-25T17:52:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-10-30T16:10:59+00:00",
+  "reviewed_at_utc": "2026-11-25T17:52:00+00:00",
   "statement": {
     "en": "Under the core's descent with an exchangeable field and noise of one law at every cell, over finite states, an exchangeable start stays exchangeable at every step: every cell has the law of every other, and where noise and start are laws each assignment of distinct states has weight at most 1/m!.",
     "zh": "于场可交换、每一细胞噪声同律之核心下降，状态有限，可交换之起点于每一步给出可交换之律：每一细胞之律即其余每一细胞之律，噪声与起点皆为律时，每一相异状态之指派权重至多 1/m!。"
@@ -159,8 +159,12 @@
   ],
   "hypotheses": [
     {
-      "en": "In the periphery, on Mathlib's reals: each declaration depends on Lean's three standard axioms at most, reported by the module's checker; the core laws it reads have empty axiom reports, and cellwise, ofFn_cellwise, ofFn_iterate_cellwise and cellwise_alike use no Classical.choice.",
-      "zh": "于外围，基于 Mathlib 之实数：每一声明至多依赖 Lean 之三条标准公理，由本模块之检查器报告；其所读之核心之律公理报告皆空，cellwise、ofFn_cellwise、ofFn_iterate_cellwise 与 cellwise_alike 不用 Classical.choice。"
+      "en": "Periphery: Mathlib reals.",
+      "zh": "外围：Mathlib 实数。"
+    },
+    {
+      "en": "The core laws it reads have empty axiom reports, and cellwise, ofFn_cellwise, ofFn_iterate_cellwise and cellwise_alike use no Classical.choice.",
+      "zh": "其所读之核心之律公理报告皆空，cellwise、ofFn_cellwise、ofFn_iterate_cellwise 与 cellwise_alike 不用 Classical.choice。"
     },
     {
       "en": "Modelling choices: finitely many cells and states; real weights on configurations; a kernel a function of two configurations, with no measurability; discrete synchronous steps, the kernel allowed to change from step to step; the noise independent across cells and of one law, reading a cell's own state and the field it senses; the rearrangements all permutations of the cells.",
@@ -423,6 +427,9 @@
     {
       "en": "30 October 2026: added (UE24), identical cells under noise in the periphery: kernels commuting with every rearrangement keep an exchangeable law exchangeable, deciding nothing of which cell takes which place; the join to the core's descent, its every rearrangement and its run; witnesses on two cells, independent noise parting them with positive weight, a kernel parting them with certainty that reads the cells' numbers, and a field reading the first cell; after a review and its recheck; study section 468.",
       "zh": "2026年10月30日：新增（UE24），外围之噪声下之同一细胞：与每一重排可交换之核保可交换之律可交换，于何细胞得何位一无所定；与核心之下降、其每一重排及其运行相接；二细胞之见证：独立之噪声以正权重分开之，依细胞编号之核必然分开之，及读第一细胞之场；经审查及复查；研究第 468 节。"
+    },
+    {
+      "en": "Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence)."
     }
   ]
 }

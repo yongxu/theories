@@ -49,7 +49,8 @@
 - The continuation condition: Unrestricted sig, that from every standpoint the continuation of anything has significance at every step (boundary neutrality over the index (p, t, f)). It is a hypothesis of the theorems and is not proved here; reading “for anything, its continuation into the future has significance” as Unrestricted is an AI reading (D16).
 - Balance (Flow.Balances); the levels with the part withheld exist (WithheldLevels, given by each witness).
 - What is compared is the formations admitted, step by step; renewal capacity and richness of relations are not compared.
-- Discrete steps, counted from step zero; natural-number levels, needs and amounts; a part is a decided family (part : F → Bool).
+- Discrete steps, counted from step 0; natural-number levels, needs and amounts.
+- A part is a decided family (part : F → Bool).
 
 <a id="does-not-show--未表明"></a>
 ## Does not show
@@ -180,6 +181,7 @@ Aliases: `Becoming.Web.Retains`, `Becoming.Web.Adds`, `Becoming.Web.Retains.not_
 - 3 November 2026, CD (board item CD): a related line on the-run-classes-and-widening says how a part changes what can form, as that record and its home section in 07 §2 now say, not the order on what can form. Under the glossary's one sense, ranking and order (the ethics' role word) say which course is better, and widening says which admits more, with no premise. The claim is unchanged.
 - 7 November 2026, CX: the correspondence corrected where a reader of the crosswalk found it wider than its source or its home (the crosswalk's live flags, checked at home); no law, premise or scope of this record changed.
 - 10 November 2026, AG ninth pass: the one-center law gains a related link to what-the-one-center-bound-counts, which says why on a net going forward in time the condition admits one center (nothing other than the center at or before its step) and that over what comes after two centers can meet it; the law's words are unchanged, its cap leaving no room. No law changed (on the eighth pass's two cold readings and its critic, sources/15-codex-theory-conversations/2026-11-09-agents-the-map.md).
+- Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence).
 - 8 rebinding entries (2026-10-13 to 2026-10-20): receipts re-pointed or sources rehashed after reading their changes, with the claim unchanged. Each is kept in the [record](significance-retained-within-margin.json).
 
 <a id="earlier-text--早期文本"></a>
@@ -190,4 +192,4 @@ Aliases: `Becoming.Web.Retains`, `Becoming.Web.Adds`, `Becoming.Web.Retains.not_
 
 </details>
 
-Documentary review UTC: `2026-10-28T05:21:42+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-25T17:52:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

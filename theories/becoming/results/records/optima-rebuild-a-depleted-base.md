@@ -25,8 +25,9 @@
 <a id="conditions--条件"></a>
 ## Conditions
 
-- No axiom. Discrete steps, natural amounts, natural weights. Courses open from s at most y; a renewal law R with z + R z rising with z below y; n + 1 steps; the weighted gain rising with the level up to y (strictly, for every optimum) and greatest at y (more than every other level, for standing at y); a capacity covering y + R y and R 0.
-- For the web law, a dependence on the condition as it stands at the start. Which formation optimizes, by which order, weighting, capacity and horizon, and the renewal law are supplied; the core asserts no course of any actual optimizer.
+- Discrete steps, natural amounts, natural weights. Courses open from s at most y; a renewal law R with z + R z rising with z below y; n + 1 steps; the weighted gain rising with the level up to y (strictly, for every optimum) and greatest at y (more than every other level, for standing at y); a capacity covering y + R y and R 0.
+- For the web law, a dependence on the condition as it stands at the start.
+- Which formation optimizes, by which order, weighting, capacity and horizon, and the renewal law are supplied; the core asserts no course of any actual optimizer.
 
 <a id="does-not-show--未表明"></a>
 ## Does not show
@@ -129,7 +130,8 @@ Aliases: `every optimum rebuilds a depleted base`, `rebuilding from below`, `the
 - 22 October 2026, SG11: an order valuing what is left at the horizon is answered for a one-for-one value (record valuing-what-is-left-at-the-horizon, study section 321); the open item now names another worth. Its laws are unchanged.
 - 22 October 2026, SG12: a worth on what is left other than one for one is answered where the most a course can leave is regrown in one step (record valuing-what-is-left-at-any-worth, study section 322); the open item now names the rest. Its laws are unchanged.
 - 22 October 2026, SG13: steps met again after a fall are answered (record steps-met-again-after-a-fall, study section 323); its open item says so. Its laws are unchanged.
+- Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence).
 
 </details>
 
-Documentary review UTC: `2026-10-21T07:10:48+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-25T17:52:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

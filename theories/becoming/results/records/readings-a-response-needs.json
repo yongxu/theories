@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F08",
-  "reviewed_at_utc": "2026-10-26T23:00:00+00:00",
+  "reviewed_at_utc": "2026-11-25T17:52:00+00:00",
   "statement": {
     "en": "In the three-route process each of two binary readings is adequate for arrival, while every reading coarser than both is constant and inadequate, so a response task can lack a coarsest adequate reading; in a regulation band, success changes what the next success needs.",
     "zh": "在三路线过程中，两个二值读法各自对到达充分，而比二者都粗的读法是常值且不充分，故回应任务可以没有最粗的充分读法；在调节带中，成功改变下一次成功所需。"
@@ -63,10 +63,6 @@
     {
       "en": "The band and the three routes are named determined processes of the core, with completion of a course in the core's sense; they are supplied witnesses, not models of disposition or judgment.",
       "zh": "调节带与三路线是核心中具名的确定过程，程之完成取核心之义；它们是给定的见证，不是倾向或判断的模型。"
-    },
-    {
-      "en": "No premise: every AssurancePlans declaration cited has an empty axiom report; the pre-spine WisdomResponseStructure and ContextualWisdom use propext and, in some declarations, Quot.sound.",
-      "zh": "无前提：所引 AssurancePlans 的每个声明公理报告皆空；前主干的 WisdomResponseStructure 与 ContextualWisdom 用 propext，部分声明用 Quot.sound。"
     }
   ],
   "does_not_show": [
@@ -223,6 +219,9 @@
     {
       "en": "27 October 2026: added (DF2), the regulation band, whose success changes the next move, and the three-route process, which has no coarsest adequate reading, in the core; from DEFECTS-FOUND (triage rows 136 and 96); study section 426.",
       "zh": "2026年10月27日：新增（DF2），其成功改变下一步的调节带，与没有最粗充分读法的三路线过程，皆在核心；出自 DEFECTS-FOUND（分诊第 136 与 96 行）；研究第 426 节。"
+    },
+    {
+      "en": "Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence)."
     }
   ]
 }

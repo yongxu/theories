@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-24T12:08:00+00:00",
+  "reviewed_at_utc": "2026-11-25T17:52:00+00:00",
   "statement": {
     "en": "A way reads the level only by needs met. Capped at hi, nothing from nothing, positive needs met at first, each unit with kids, none needing more: if they together take more, the level is below a start need by step hi + 1; if the same, under the regime, the net never ends just where its course holds.",
     "zh": "方式只凭哪些所需被满足来读取水位。水位以 hi 为上限、无中不生有、所需皆为正、起点皆满足、每个单元都有后代且后代所需不多于它时：其后代合起来所取更多，则 hi + 1 步内水位低于起点满足过的某个所需，此前只是传承的世代；合起来所取相等，则在沿途体制前提下，网永不终止当且仅当进程走到守得住处。"
@@ -414,7 +414,10 @@
   ],
   "hypotheses": [
     {
-      "en": "No axiom. Discrete steps; any type of units, each with a need, a use and the list of units it leaves; a way is a list of units, repeats kept and counted; whole-number levels; one giving, a function of what is left after the take, the same for every way."
+      "en": "Discrete steps."
+    },
+    {
+      "en": "Any type of units, each with a need, a use and the list of units it leaves; a way is a list of units, repeats kept and counted; whole-number levels; one giving, a function of what is left after the take, the same for every way."
     },
     {
       "en": "The level's step is RegimeMargin.step giving (taken use w): what every unit present at the step takes, summed, is taken first and as much as there is, and giving is added from what is left. A unit whose need the level meets leaves its kids; one whose need it does not meet leaves nothing."
@@ -1101,6 +1104,9 @@
     },
     {
       "en": "24 November 2026 (Decision 3A, Stage 2 join): Becoming.LineOnAStock now imports Becoming.WayUnderARule, delegating the shared single-step primitives by rfl, deleting reaches_from and reaches_holds, and proving unending_iff_holds as a direct call of WayUnderARule.unending_iff_tested and way_ends as a direct call of WayUnderARule.tested_or_ends (retaining ends_all for line_ends over a closed sub-line S). AI-written."
+    },
+    {
+      "en": "Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence)."
     }
   ]
 }

@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-10-26T21:30:00+00:00",
+  "reviewed_at_utc": "2026-11-25T17:52:00+00:00",
   "statement": {
     "en": "Where division copies the parent's retention state and founder, adding a bond while retention is active, every history of division, retention change and detachment from a lineage-consistent start keeps positions joined by bonds on one founder: group ancestry derived from bonds rather than a listing.",
     "zh": "分裂复制亲代的保留状态与始祖，保留活跃时加一条键；则从世系一致的起点出发、由分裂、保留改变与脱离构成的每段历史中，由键相连的位置有同一始祖：组的世系出自键，而非出自列表。"
@@ -62,10 +62,6 @@
     {
       "en": "No aggregation event in the history, and a lineage-consistent start. A founder is genealogical origin, not constant genotype, shared interest or genetic identity under change.",
       "zh": "历史中无聚合事件，且起点世系一致。始祖是谱系的来源，不是不变的基因型、共同利益或变化下的遗传同一。"
-    },
-    {
-      "en": "Periphery, a module before the spine on the earlier generative core, which imports Std: the cited theorems use propext and Quot.sound, or less (connected_same_founder none), as the receipt reports.",
-      "zh": "外围，脊柱之前的模块，基于较早的生成核心（其导入 Std）：所引定理用 propext 与 Quot.sound 或更少（connected_same_founder 不用公理），如回执所报。"
     }
   ],
   "does_not_show": [
@@ -188,6 +184,9 @@
     {
       "en": "27 October 2026: added (DF2), groups formed by bonds share a founder: division's inheritance, lineage consistency kept by every history without aggregation and so a common founder for positions connected by bonds, the aggregation counterexample, no bond-free exact predictor, and the developmental witnesses; from DEFECTS-FOUND (triage row 146); study section 426.",
       "zh": "2026年10月27日：新增（DF2），由键形成的组有共同的始祖：分裂之继承、不含聚合的每段历史保持世系一致从而经键相连的位置有共同始祖、聚合之反例、无不含键的精确预测，以及发育之见证；出自 DEFECTS-FOUND（分诊第 146 行）；研究第 426 节。"
+    },
+    {
+      "en": "Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence)."
     }
   ]
 }

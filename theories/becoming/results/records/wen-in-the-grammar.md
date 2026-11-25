@@ -26,7 +26,8 @@
 <a id="conditions--条件"></a>
 ## Conditions
 
-- No axiom and no premise beyond each law's own: a determined law (a function) and a map; for the bounded laws at most N (and N') states or a list holding every configuration closed under the law; for learnability a list holding every configuration and decided equality of the map's values. Equality of values is the model's commitment; discrete steps.
+- No axiom and no premise beyond each law's own: a determined law (a function) and a map; for the bounded laws at most N (and N') states or a list holding every configuration closed under the law; for learnability a list holding every configuration and decided equality of the map's values. Equality of values is the model's commitment.
+- Discrete steps.
 
 <a id="does-not-show--未表明"></a>
 ## Does not show
@@ -88,7 +89,8 @@ Aliases: `文 in the grammar of continuation`, `文入续之文法`, `Becoming.L
 
 - 23 October 2026: added (WL3), the 文 line joined to the one-unfolding root; study section 374.
 - 31 October 2026: does_not_show item 3 corrected after HE2 (study section 474): it said the grammar has no counting or lists; «对» pairs lists and HE2 put «计» and its laws in GrammarLaws, so it now says the grammar's lists and counting are not joined to these. The claim and its declarations are unchanged.
+- Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence).
 
 </details>
 
-Documentary review UTC: `2026-10-31T07:31:19+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-25T17:52:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F04",
-  "reviewed_at_utc": "2026-10-21T06:09:04+00:00",
+  "reviewed_at_utc": "2026-11-25T17:52:00+00:00",
   "statement": {
     "en": "A coupling added for each step a dependence stays met keeps it at every horizon where it covers the renewal forgone a step and exceeds the end; below the need the horizon's end breaks it, at the last step alone above that rate; below the rate a long horizon outweighs it.",
     "zh": "每当依存被满足一步就加入的耦合，覆盖每步放弃的更新且超过终点时在每个视野都保持它；低于所需时视野之末打破它，高于该率时只在最后一步；低于该率时长视野压过它。"
@@ -98,12 +98,20 @@
   ],
   "hypotheses": [
     {
-      "en": "No axiom. Discrete steps, natural amounts. Courses open from s; a renewal law R ≤ r, and ≤ q at or above a need m, q at some y ≥ m (r at some y for the holding optimum) within s + R s; n + 1 steps, 0 < n; capacity for the first step down to y and for y with its renewal down to the end; an order by a worth bounded by the draw and c for each step m stays met from the start.",
-      "zh": "不加公理。离散步与自然数量。自 s 开放的过程；水平之律 R 的更新，处处至多 r、在不低于需要 m 处至多 q，q 在 s 加 R s 之内某个 y ≥ m 处取得（保持最大更新的最优则 r 在某个 y 处）；n + 1 步的视野且 0 < n；容量足以在第一步降到 y 并承担 y 加其更新降到终点；按以汲取与 m 自起点起每被满足一步的 c 为界的值之序。"
+      "en": "Discrete steps, natural-number amounts.",
+      "zh": "离散步，自然数量。"
     },
     {
-      "en": "For the web laws, a dependence at need m at every step, met at the start. Which formation optimizes, by which order, capacity and horizon, the renewal law and the coupling are supplied; the core asserts no course of any actual optimizer.",
-      "zh": "对网之律：每步需要 m 处的依存，起始时被满足。哪个构成优化、按何序、容量与视野，更新之律与耦合，都是给定的；核心不对任何实际优化者的过程作断言。"
+      "en": "Courses open from s; a renewal law R ≤ r, and ≤ q at or above a need m, q at some y ≥ m (r at some y for the holding optimum) within s + R s; n + 1 steps, 0 < n; capacity for the first step down to y and for y with its renewal down to the end; an order by a worth bounded by the draw and c for each step m stays met from the start.",
+      "zh": "自 s 开放的过程；水平之律 R 的更新，处处至多 r、在不低于需要 m 处至多 q，q 在 s 加 R s 之内某个 y ≥ m 处取得（保持最大更新的最优则 r 在某个 y 处）；n + 1 步的视野且 0 < n；容量足以在第一步降到 y 并承担 y 加其更新降到终点；按以汲取与 m 自起点起每被满足一步的 c 为界的值之序。"
+    },
+    {
+      "en": "For the web laws, a dependence at need m at every step, met at the start.",
+      "zh": "对网之律：每步需要 m 处的依存，起始时被满足。"
+    },
+    {
+      "en": "Which formation optimizes, by which order, capacity and horizon, the renewal law and the coupling are supplied; the core asserts no course of any actual optimizer.",
+      "zh": "哪个构成优化、按何序、容量与视野，更新之律与耦合，都是给定的；核心不对任何实际优化者的过程作断言。"
     }
   ],
   "does_not_show": [
@@ -682,6 +690,9 @@
     {
       "en": "7 November 2026, board item AA: the atlas's readers found a line gone stale against records a-weighting-faster-than-renewal-ends-the-base and optima-rebuild-a-depleted-base, the coupling under a discount kept open; corrected against the Lean and the later records.",
       "zh": "2026年11月7日，工作板条目 AA：图谱读者发现一行已落后于记录 a-weighting-faster-than-renewal-ends-the-base 与 optima-rebuild-a-depleted-base，折现之下的此耦合仍开放；已对照 Lean 与后来的记录改正。"
+    },
+    {
+      "en": "Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence)."
     }
   ]
 }

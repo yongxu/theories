@@ -30,7 +30,6 @@
 
 - The roster, the envelopes and the faithfulness of domains outside the actual fault set are supplied, as is, for pooling, coverage of the actual causes by a remaining model.
 - The search inspects a supplied tree that does not change during the search; one inspection reads one node.
-- No premise: every FaultEnvelopes, PooledEnvelopes and TreeSearch declaration has an empty axiom report; they restate the periphery correction modules, which use propext and Quot.sound in some declarations and Classical.choice in six execution, dispatch and completion laws not restated here, as their receipts report.
 
 <a id="does-not-show--未表明"></a>
 ## Does not show
@@ -93,7 +92,8 @@ Aliases: `certificates sound and available`, `可靠且可用的证书`, `Becomi
 ### History
 
 - 27 October 2026: added (DF2), certificate soundness and availability over fault envelopes, pooled models, and the pending verdict of an interrupted search, all in the core; from DEFECTS-FOUND (triage row 131); study section 426.
+- Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence).
 
 </details>
 
-Documentary review UTC: `2026-10-26T23:00:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-25T17:52:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

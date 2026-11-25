@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-01T09:47:31+00:00",
+  "reviewed_at_utc": "2026-11-25T17:52:00+00:00",
   "statement": {
     "zh": "一个部分只经由在所需条件上的净汲取关闭能形成者，只经由净给予打开它。扣留它而其余交换不变，每个水平加上它累计取走的，等于扣留后的水平（存在时唯一）加上它累计给予的；形成恰在部分的净汲取不超出余量时被支持。",
     "en": "A part closes what can form only by a net draw on a required condition, and opens it only by a net give. With it withheld, the rest unchanged, each level with what it took equals the unique level without it with what it gave; a formation is supported exactly while its net draw is within the margin."
@@ -86,20 +86,20 @@
   ],
   "hypotheses": [
     {
-      "zh": "有部分的流平衡（Flow.Balances）；扣留后的水平从同一起点按扣留后的流平衡（Flow.WithheldLevels）。",
-      "en": "The flow with the part balances (Flow.Balances); the levels without the part balance the withheld flow from the same start (Flow.WithheldLevels)."
+      "en": "The flow with the part balances (Flow.Balances); the levels without the part balance the withheld flow from the same start (Flow.WithheldLevels).",
+      "zh": "有部分的流平衡（Flow.Balances）；扣留后的水平从同一起点按扣留后的流平衡（Flow.WithheldLevels）。"
     },
     {
-      "zh": "部分是可判定的家族（part : F → Bool）；扣留它时其余交换不变：其余者照旧取用与给予，即使它们因此会过度取用；那时没有平衡的水平路径，无可比较。",
-      "en": "A part is a decided family (part : F → Bool); withholding it leaves the rest of the exchange unchanged: the others take and give as they did, even where they would then overdraw, in which case no balanced level path exists and there is nothing to compare."
+      "en": "A part is a decided family (part : F → Bool); withholding it leaves the rest of the exchange unchanged: the others take and give as they did, even where they would then overdraw, in which case no balanced level path exists and there is nothing to compare.",
+      "zh": "部分是可判定的家族（part : F → Bool）；扣留它时其余交换不变：其余者照旧取用与给予，即使它们因此会过度取用；那时没有平衡的水平路径，无可比较。"
     },
     {
-      "zh": "净交换的条件是到 t 为止累计的，并且针对 f 在 t 所需的每个条件。",
-      "en": "The net-exchange conditions are cumulative up to t and hold for each condition f requires at t."
+      "en": "The net-exchange conditions are cumulative up to t and hold for each condition f requires at t.",
+      "zh": "净交换的条件是到 t 为止累计的，并且针对 f 在 t 所需的每个条件。"
     },
     {
-      "zh": "离散的步（从第零步计）；自然数的水平、所需与数量。",
-      "en": "Discrete steps, counted from step zero; natural-number levels, needs and amounts."
+      "en": "Discrete steps, counted from step 0; natural-number levels, needs and amounts.",
+      "zh": "离散的步（从第 0 步计）；自然数的水平、所需与数量。"
     }
   ],
   "does_not_show": [
@@ -585,6 +585,9 @@
     {
       "en": "6 November 2026, board item LM: declarations this record lists moved with the helpers stated once; its references follow them, and no law changed.",
       "zh": "2026年11月6日，工作板条目 LM：此记录所列之声明随只陈述一次之辅助引理而移；其引用从之，诸律不变。"
+    },
+    {
+      "en": "Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence)."
     }
   ],
   "text_versions": [

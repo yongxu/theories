@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-10-25T17:03:04+00:00",
+  "reviewed_at_utc": "2026-11-25T17:52:00+00:00",
   "statement": {
     "zh": "在嵌套的形成区域上比较，区域越小其外越多，整体之外什么都没有。清除者每步活跃且被支持，在它与供给其资源的来源之内不关闭任何东西，从第二步起在其外关闭栖居者。",
     "en": "Compared over nested regions of formations, the smaller the region the more lies beyond it, and nothing lies beyond the whole. The clearer, active and supported at every step, closes nothing within itself and the source feeding its resource, and from step two on closes the dweller beyond them."
@@ -76,20 +76,20 @@
   ],
   "hypotheses": [
     {
-      "zh": "形成的区域是陈述的参数（形成上的谓词）；整体是网中全部形成的区域，即所表示的整体。",
-      "en": "Regions of formations are parameters of the statement (predicates on formations); the whole is the region of all formations of the web, the represented whole."
+      "en": "Regions of formations are parameters of the statement (predicates on formations); the whole is the region of all formations of the web, the represented whole.",
+      "zh": "形成的区域是陈述的参数（形成上的谓词）；整体是网中全部形成的区域，即所表示的整体。"
     },
     {
-      "zh": "Clearing 的结论：平衡；清除者只依存于其资源；扣留清除者的部分后的水平从同一起点（Clearing.withheld）。",
-      "en": "For the Clearing results: balance; the clearer depends only on its resource; the levels without the clearer's part from the same start (Clearing.withheld)."
+      "en": "For the Clearing results: balance; the clearer depends only on its resource; the levels without the clearer's part from the same start (Clearing.withheld).",
+      "zh": "Clearing 的结论：平衡；清除者只依存于其资源；扣留清除者的部分后的水平从同一起点（Clearing.withheld）。"
     },
     {
-      "zh": "比较在每一步上，并保持其余交换不变。",
-      "en": "The comparison is at each step and holds the rest of the exchange fixed."
+      "en": "The comparison is at each step and holds the rest of the exchange fixed.",
+      "zh": "比较在每一步上，并保持其余交换不变。"
     },
     {
-      "zh": "离散的步（从第零步计）；自然数的水平、所需与数量。",
-      "en": "Discrete steps, counted from step zero; natural-number levels, needs and amounts."
+      "en": "Discrete steps, counted from step 0; natural-number levels, needs and amounts.",
+      "zh": "离散的步（从第 0 步计）；自然数的水平、所需与数量。"
     }
   ],
   "does_not_show": [
@@ -524,6 +524,9 @@
     {
       "en": "25 October 2026, board item DF (study section 418): in the correspondence \"the author's reading (an AI argument …)\" now reads \"a reading (the AI's argument …)\", and \"the author had said\" (the AI) now \"the AI had said\", keeping the AI label; Ren's quoted words and the laws are unchanged.",
       "zh": "2026年10月25日，工作板条目 DF（研究第 418 节）：对应中的“作者的读法（AI 论证……）”改为“读法（AI 的论证……）”，“作者先前说”（指 AI）改为“AI 先前说”，保留 AI 标签；Ren 的原话与规律不变。"
+    },
+    {
+      "en": "Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence)."
     }
   ],
   "text_versions": [

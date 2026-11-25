@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-01T09:47:31+00:00",
+  "reviewed_at_utc": "2026-11-25T17:52:00+00:00",
   "statement": {
     "zh": "支持只从被支持者获得：在平衡、只有活跃者给予、活动需要支持之下，每次上升由被支持者给予。越过阈值需要所需条件的升降或要求的改变；没有来自外部的给予时，终结是吸收态。",
     "en": "Support is gained only from the supported: under balance, with only active formations giving and activity needing support, every rise is given by a supported formation. Crossing a threshold needs a change in a required condition or in a requirement; with nothing given from beyond, the end absorbs."
@@ -124,20 +124,20 @@
   ],
   "hypotheses": [
     {
-      "zh": "平衡：条件水平的每次变化都是参与者的取用与给予（Flow.Balances）。",
-      "en": "Balance: every change of a condition's level is what those taking part take and give (Flow.Balances)."
+      "en": "Balance (Flow.Balances).",
+      "zh": "平衡（Flow.Balances）。"
     },
     {
-      "zh": "只有活跃者给予（Flow.Acting）；活动需要支持（Web.Dependent）。",
-      "en": "Only active formations give (Flow.Acting); activity needs support (Web.Dependent)."
+      "en": "Only active formations give (Flow.Acting); activity needs support (Web.Dependent).",
+      "zh": "只有活跃者给予（Flow.Acting）；活动需要支持（Web.Dependent）。"
     },
     {
-      "zh": "阈值的结论只比较一步，并在一个方向上固定形成的要求：获得时不放松，失去时不收紧。吸收态需要从 T 起要求不放松；对家族还需要只有成员向成员所需的条件给予。",
-      "en": "The threshold results compare one step and fix the formation's requirements in one direction: not loosening for gaining, not tightening for losing. The absorbing end needs requirements not loosening from T on and, for a family, only members giving to what members require."
+      "en": "The threshold results compare one step and fix the formation's requirements in one direction: not loosening for gaining, not tightening for losing. The absorbing end needs requirements not loosening from T on and, for a family, only members giving to what members require.",
+      "zh": "阈值的结论只比较一步，并在一个方向上固定形成的要求：获得时不放松，失去时不收紧。吸收态需要从 T 起要求不放松；对家族还需要只有成员向成员所需的条件给予。"
     },
     {
-      "zh": "离散的步（从第零步计）；自然数的水平、所需与数量。",
-      "en": "Discrete steps, counted from step zero; natural-number levels, needs and amounts."
+      "en": "Discrete steps, counted from step 0; natural-number levels, needs and amounts.",
+      "zh": "离散的步（从第 0 步计）；自然数的水平、所需与数量。"
     }
   ],
   "does_not_show": [
@@ -745,6 +745,9 @@
     {
       "en": "7 November 2026, CX: the correspondence corrected where a reader of the crosswalk found it wider than its source or its home (the crosswalk's live flags, checked at home); no law, premise or scope of this record changed.",
       "zh": "2026年11月7日，CX：交叉对照之读者发现对应说得比其来源或本处更宽，于本处查实后更正；本记录之律、前提与范围均未变。"
+    },
+    {
+      "en": "Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence)."
     }
   ],
   "text_versions": [

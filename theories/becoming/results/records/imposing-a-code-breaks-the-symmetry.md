@@ -16,7 +16,7 @@
 <a id="conditions--条件"></a>
 ## Conditions
 
-- No axiom; any type of formations, senses and forms.
+- Any type of formations, senses and forms.
 
 <a id="does-not-show--未表明"></a>
 ## Does not show
@@ -71,7 +71,8 @@ Aliases: `Imposing a code breaks the symmetry of forms`, `施加之码打破形�
 ### History
 
 - 22 October 2026: added (ZG), for the gap the ZH reading raised; study section 341.
+- Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence).
 
 </details>
 
-Documentary review UTC: `2026-10-22T06:14:34+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-25T17:52:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-05T20:42:24+00:00",
+  "reviewed_at_utc": "2026-11-25T17:52:00+00:00",
   "statement": {
     "zh": "各自在所给之内取用的形成，合起来可以超出；在自然数的量中，联合超出持续不过原有的。更新者依存于所更新者时，它终结更新与以其所需依存者，取用者以这样的需要依存时也在内。",
     "en": "Formations each taking within what is given can together exceed it; with natural-number amounts, joint excess cannot outlast what was held. Where renewers depend on what they renew, it ends the renewal and those depending at such a need, a taker among them where it so depends."
@@ -93,16 +93,16 @@
   ],
   "hypotheses": [
     {
-      "zh": "平衡：条件水平的每次变化都是参与者的取用与给予。",
-      "en": "Balance: every change of a condition's level is what those taking part take and give."
+      "en": "Balance (Flow.Balances).",
+      "zh": "平衡（Flow.Balances）。"
     },
     {
-      "zh": "门控：每个向条件给予的形成都以至少 m 的需要依存于它；只有活跃者给予（Acting）；活动需要支持（Dependent）。这是更新依存于所更新者的形式，不是一般的更新。",
-      "en": "The gate: every formation giving to the condition depends on it at a need of at least m; only active formations give (Acting); activity needs support (Dependent). This is renewal depending on what it renews, not renewal in general."
+      "en": "The gate: every formation giving to the condition depends on it at a need of at least m; only active formations give (Acting); activity needs support (Dependent). This is renewal depending on what it renews, not renewal in general.",
+      "zh": "门控：每个向条件给予的形成都以至少 m 的需要依存于它；只有活跃者给予（Acting）；活动需要支持（Dependent）。这是更新依存于所更新者的形式，不是一般的更新。"
     },
     {
-      "zh": "超出的计数是每步的总量，不问每个取用者的份额；各自在所给之内比较的是每个取用者与该步的全部给予。",
-      "en": "Excess is counted on totals at each step, not on shares; within what is given compares each taker with the whole of the step's giving."
+      "en": "Excess is counted on totals at each step, not on shares; within what is given compares each taker with the whole of the step's giving.",
+      "zh": "超出的计数是每步的总量，不问每个取用者的份额；各自在所给之内比较的是每个取用者与该步的全部给予。"
     }
   ],
   "does_not_show": [
@@ -582,6 +582,9 @@
     {
       "en": "6 November 2026, board item EL7, correction: the scope limit on renewal from outside now says it applies after the step the excess reaches, and that at that step the end holds for any renewal. The laws are unchanged.",
       "zh": "2026年11月6日，工作板条目 EL7，更正：关于来自外部之更新的范围之限，现说明它适用于超出所及之步以后，而在该步终结对任何更新都成立。诸律不变。"
+    },
+    {
+      "en": "Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence)."
     }
   ],
   "text_versions": [

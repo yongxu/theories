@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-23T21:31:01+00:00",
+  "reviewed_at_utc": "2026-11-25T17:52:00+00:00",
   "statement": {
     "en": "Where a condition is observed, the margin to its own end couples into its fluctuations: the stationary variance Var E/(1 − a²) and lag-1 autocorrelation a rise as the return multiplier a rises to one before a fold or transcritical end, and give back the margin; a dependent's need enters neither.",
     "zh": "条件本身被观察之处，到其自身终止的余量耦合入其涨落：在折叠或跨临界终止之前，回复乘数 a 升向一，平稳方差 Var E/(1 − a²) 与一阶自相关 a 随之上升，并读回余量；依存者的需要不进入任一者。"
@@ -91,8 +91,12 @@
   ],
   "hypotheses": [
     {
-      "en": "Periphery: the declarations use Lean's standard axioms through Mathlib. Discrete steps; one variable; the deviation read in the linearization about a rest (the step's derivative there); noise independent of the deviation with finite variance; stationarity supplied as the variance being the same across the step; for the limits, the step length and noise variance positive.",
-      "zh": "外围：各声明经 Mathlib 用 Lean 的标准公理。离散步；一个变量；偏离在静止附近的线性化中读出（步在该处的导数）；噪声与偏离独立且方差有限；平稳性以方差跨步不变给出；求极限时步长与噪声方差为正。"
+      "en": "Periphery: Mathlib reals.",
+      "zh": "外围：Mathlib 实数。"
+    },
+    {
+      "en": "Discrete steps; one variable; the deviation read in the linearization about a rest (the step's derivative there); noise independent of the deviation with finite variance; stationarity supplied as the variance being the same across the step; for the limits, the step length and noise variance positive.",
+      "zh": "离散步；一个变量；偏离在静止附近的线性化中读出（步在该处的导数）；噪声与偏离独立且方差有限；平稳性以方差跨步不变给出；求极限时步长与噪声方差为正。"
     }
   ],
   "does_not_show": [
@@ -239,6 +243,9 @@
     {
       "en": "24 November 2026: bridged SlowingDown onto Becoming.RegimeMargin (drawn_safe_with_regime_holds, regime_below_threshold_vs_need_not_read) in Lean Unification Wave U1 (receipt 20261123T213101.896904Z). AI-written.",
       "zh": "2026年11月24日：在 Lean 统一波次 U1 中将 SlowingDown 桥接至 Becoming.RegimeMargin（回执 20261123T213101.896904Z）。AI 所写。"
+    },
+    {
+      "en": "Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence)."
     }
   ]
 }

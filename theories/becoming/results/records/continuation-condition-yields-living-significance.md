@@ -52,7 +52,8 @@
 - The continuation condition: Unrestricted sig, that from every standpoint the continuation of anything has significance at every step (boundary neutrality over the index (p, t, f)). It is a hypothesis of the theorems and is not proved here; reading “for anything, its continuation into the future has significance” as Unrestricted is an AI reading (D16).
 - Correspondence: a claim's significance is read as that of some formation's continuation at some step (formation, step and reads); on readings that do not meet it the theorem says nothing.
 - On the frame of level paths, under the condition, the order that retains and adds what has significance meets C, and that order is widening (`Web.widens_iff_retains_adds`): that courses are ranked by it is taken, not a consequence of the condition alone; on a general frame C (`Comparison`) is a hypothesis where a theorem takes it.
-- Discrete steps, counted from step zero; natural-number levels, needs and amounts; a part is a decided family (part : F → Bool).
+- Discrete steps, counted from step 0; natural-number levels, needs and amounts.
+- A part is a decided family (part : F → Bool).
 - Positive relevance read from significance (Frame.relevance) and A read on living content (articulatesLiving) are definitions; A remains a premise, only its reading changes. The audit's completeness comes from reading every occurrence of living significance, not from a Lean theorem; Lean gives the discharging lemmas and the transfer of the three periphery theorems the bridge imports.
 - Living significance is stated as a condition and follows as a theorem under the continuation condition; positive relevance is read from significance (Frame.relevance), and reading A on living content is an AI reading (D16).
 
@@ -258,6 +259,7 @@ Aliases: `Becoming.Unrestricted`, `Becoming.bounded`, `Becoming.bounded_rival`, 
 - 10 November 2026, AG ninth pass: the one-center law gains a related link to what-the-one-center-bound-counts, which says why on a net going forward in time the condition admits one center (nothing other than the center at or before its step) and that over what comes after two centers can meet it; the law's words are unchanged, its cap leaving no room. No law changed (on the eighth pass's two cold readings and its critic, sources/15-codex-theory-conversations/2026-11-09-agents-the-map.md).
 - 10 November 2026, AG review, closing round (pass 9d): C is no longer glossed as “better”. The statement, the fifth law, the third hypothesis and the interface of the reuse of admission now say what Web.paths_livingSignificance_comparison gives (opened): under the condition, on level paths, the order that retains and adds what has significance from a standpoint meets C, and that courses are ranked by it is taken, not a consequence of the condition alone. The home, 07 §3.2, says the same. No law's mathematics changed (on the pass-9b verifier's problem 1 and Ren's words of 10 November 2026 that “widening is better” is not the way to go).
 - 10 November 2026, AG review, closing round (pass 9d, its verifier): the statement and the first dependency's interface said the condition yields "an order meeting C" and "on level paths, C"; they now say what Web.paths_livingSignificance_comparison gives (opened), that under the condition retaining and adding what has significance meets C on level paths, so that the condition, which ranks nothing by itself, is not said to give an order. The third hypothesis now puts "under the condition" before that order meeting C, since without it adding can fail on an extension whose new content has no significance. No law changed.
+- Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence).
 - 9 rebinding entries (2026-10-11 to 2026-10-20): receipts re-pointed or sources rehashed after reading their changes, with the claim unchanged. Each is kept in the [record](continuation-condition-yields-living-significance.json).
 
 <a id="earlier-text--早期文本"></a>
@@ -269,4 +271,4 @@ Aliases: `Becoming.Unrestricted`, `Becoming.bounded`, `Becoming.bounded_rival`, 
 
 </details>
 
-Documentary review UTC: `2026-10-25T15:09:23+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-25T17:52:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-10-21T16:22:45+00:00",
+  "reviewed_at_utc": "2026-11-25T17:52:00+00:00",
   "statement": {
     "en": "Where giving adjusts, reading what is left and the recent giving, every rest of the state at or above the draw is the regime's if the adjustment rests at the draw where the regime gives it; the point decides the fate where recent giving lies on the level's side.",
     "zh": "所给调整、读所剩与近来所给时，若调整在体制给出汲取处静于汲取，汲取及其上的每个静止状态都是体制的；近来所给在水平一侧时，此点决定命运。"
@@ -92,8 +92,12 @@
   ],
   "hypotheses": [
     {
-      "en": "No axiom. Whole-number amounts and discrete steps; one condition; the draw taken first, as much as there is; the state the level and one recent giving, with no further hidden state; RM1's premises on the regime's giving (Short, Meets, Keeps) and each law's own premises on the adjustment (RestsAtDraw, StaysShort, StaysMet, FromNothing, Keeps, Between, Settles) as hypotheses.",
-      "zh": "不加公理。整数量与离散步；一个条件；汲取先取，有多少取多少；状态是水平与一个近来所给，无其他隐藏状态；RM1 关于体制所给的前提（Short、Meets、Keeps）与各律关于调整的前提（RestsAtDraw、StaysShort、StaysMet、FromNothing、Keeps、Between、Settles）为假设。"
+      "en": "Discrete steps, whole-number amounts.",
+      "zh": "离散步，整数量。"
+    },
+    {
+      "en": "One condition; the draw taken first, as much as there is; the state the level and one recent giving, with no further hidden state; RM1's premises on the regime's giving (Short, Meets, Keeps) and each law's own premises on the adjustment (RestsAtDraw, StaysShort, StaysMet, FromNothing, Keeps, Between, Settles) as hypotheses.",
+      "zh": "一个条件；汲取先取，有多少取多少；状态是水平与一个近来所给，无其他隐藏状态；RM1 关于体制所给的前提（Short、Meets、Keeps）与各律关于调整的前提（RestsAtDraw、StaysShort、StaysMet、FromNothing、Keeps、Between、Settles）为假设。"
     }
   ],
   "does_not_show": [
@@ -466,6 +470,9 @@
     {
       "en": "23 October 2026, EC6 (study section 375): RegimeMargin.Adjusted.orbit_bound is now proved as a case of rest by balance (record rest-by-balance) instead of by its own induction; its statement and this record's laws are unchanged.",
       "zh": "2026年10月23日，EC6（研究第 375 节）：RegimeMargin.Adjusted.orbit_bound 现作为由平衡而停息的情形证明（记录 rest-by-balance），不再以其自身的归纳证明；其陈述与本记录的定律不变。"
+    },
+    {
+      "en": "Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence)."
     }
   ]
 }
