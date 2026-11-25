@@ -15,7 +15,7 @@ Theorems and lemmas are individually listed; definitions and type declarations s
 <a id="module-4f163d2d5ad0"></a>
 
 <details>
-<summary>EmpiricalLoopCracks.lean — 23 explicit declarations</summary>
+<summary>EmpiricalLoopCracks.lean — 28 explicit declarations</summary>
 
 [Source](../../../../experiments/empirical-closed-loop/lean/EmpiricalLoopCracks.lean) · [Package notes](../../../../experiments/README.md) · No direct module-documentation link found
 
@@ -46,6 +46,11 @@ Imports: `Becoming.PremiseRecognition`, `Becoming.PerformativeRecognition`, `Bec
 | [EmpiricalLoopCracks.live_static_schedule_evasion_bridge](../../../../experiments/empirical-closed-loop/lean/EmpiricalLoopCracks.lean#L279) | 279 |
 | [EmpiricalLoopCracks.total_detection_plus_actuation_latency_iff](../../../../experiments/empirical-closed-loop/lean/EmpiricalLoopCracks.lean#L291) | 291 |
 | [EmpiricalLoopCracks.live_total_latency_threshold_witness](../../../../experiments/empirical-closed-loop/lean/EmpiricalLoopCracks.lean#L301) | 301 |
+| [EmpiricalLoopCracks.eviction_suppressed_while_throttled_window_fits](../../../../experiments/empirical-closed-loop/lean/EmpiricalLoopCracks.lean#L311) | 311 |
+| [EmpiricalLoopCracks.decoupled_throttle_preserves_headroom_without_eviction](../../../../experiments/empirical-closed-loop/lean/EmpiricalLoopCracks.lean#L325) | 325 |
+| [EmpiricalLoopCracks.batch4_decoupled_real_frame_witness](../../../../experiments/empirical-closed-loop/lean/EmpiricalLoopCracks.lean#L359) | 359 |
+| [EmpiricalLoopCracks.zero_sampling_lag_window_iff](../../../../experiments/empirical-closed-loop/lean/EmpiricalLoopCracks.lean#L379) | 379 |
+| [EmpiricalLoopCracks.adaptive_sampling_recovers_fast_window_not_slow_wall](../../../../experiments/empirical-closed-loop/lean/EmpiricalLoopCracks.lean#L390) | 390 |
 
 Definitions and types:
 
