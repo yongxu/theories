@@ -1126,6 +1126,143 @@ class FreezeAndIndependentCheckTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             ic.verify_live_adversarial_independently(bad_h3)
 
+    def test_round3_freeze_guards_saved_results_and_tamper_rejection(self) -> None:
+        import prospective_sqlite_wal_b4 as b4
+        import live_adversarial_v2 as lv2
+
+        # Freeze/pilot guards survive python -O, including opaque verifier token checks
+        with self.assertRaises(ValueError):
+            b4.run_b4_batch(mode="batch4_stationary", seeds=b4.BATCH4_STATIONARY_SEEDS)
+        with self.assertRaises(ValueError):
+            b4.run_b4_batch(mode="pilot_b4", seeds=[4001])
+        with self.assertRaises(ValueError):
+            b4._run_single_trial_b4(
+                4001,
+                "wal_size_only",
+                "batch4_stationary",
+                b4.generate_b4_schedule(4001, "batch4_stationary"),
+                full_burst_cap=14,
+                freeze_token=object(),
+            )
+        with self.assertRaises(ValueError):
+            lv2.run_live_v2_suite(mode="heldout", seeds=lv2.HELDOUT_V2_SEEDS)
+        with self.assertRaises(ValueError):
+            lv2.run_live_v2_suite(mode="pilot", seeds=[6001])
+        with self.assertRaises(ValueError):
+            lv2._run_seed_suite(6001, "heldout", object())
+
+        b4_stat = json.loads((ROOT / "results" / "batch4_stationary_sqlite_wal.json").read_text(encoding="utf-8"))
+        b4_shift = json.loads((ROOT / "results" / "batch4_regime_shift_sqlite_wal.json").read_text(encoding="utf-8"))
+        lv2_doc = json.loads((ROOT / "results" / "live_adversarial_v2.json").read_text(encoding="utf-8"))
+
+        b4_stat_res = ic.verify_sqlite_wal_b4_independently(b4_stat)
+        b4_shift_res = ic.verify_sqlite_wal_b4_independently(b4_shift)
+        self.assertEqual(b4_stat_res["n_seeds"], 40)
+        self.assertEqual(b4_stat_res["verdict"], "SUPPORTED")
+        self.assertEqual(b4_shift_res["n_seeds"], 40)
+        self.assertEqual(b4_shift_res["verdict"], "SUPPORTED")
+        lv2_verdicts = ic.verify_live_adversarial_v2_independently(lv2_doc)
+        self.assertEqual(
+            lv2_verdicts["verdicts"],
+            {"H1": "SUPPORTED", "H2": "DEFEATED", "H3": "SUPPORTED"},
+        )
+        self.assertEqual(lv2_verdicts["benign_null"], {"safe_fa": 0, "boundary_fa": 0})
+
+        # Negative tamper checks on Batch 4 verifier
+        with self.assertRaises(ValueError):
+            ic.verify_sqlite_wal_b4_independently(b4_stat, freeze_manifest_path=ROOT / "missing_b4.json")
+        bad_b4_sha = copy.deepcopy(b4_stat)
+        bad_b4_sha["config"]["freeze_sha"] = "0" * 64
+        with self.assertRaises(ValueError):
+            ic.verify_sqlite_wal_b4_independently(bad_b4_sha)
+        bad_b4_verdict = copy.deepcopy(b4_stat)
+        bad_b4_verdict["paired_verdicts"]["verdict"] = "DEFEATED"
+        with self.assertRaises(ValueError):
+            ic.verify_sqlite_wal_b4_independently(bad_b4_verdict)
+        bad_th = copy.deepcopy(b4_shift)
+        for tr in bad_th["trials"]:
+            r = tr["results"]["ville_decoupled_v4"]
+            if r["short_reader_throttles"] > 0:
+                r["short_reader_throttles"] -= 1
+                break
+        with self.assertRaises(ValueError):
+            ic.verify_sqlite_wal_b4_independently(bad_th)
+
+        # Negative tamper checks on Live v2 verifier
+        with self.assertRaises(ValueError):
+            ic.verify_live_adversarial_v2_independently(lv2_doc, freeze_manifest_path=ROOT / "missing_lv2.json")
+        bad_lv2_sha = copy.deepcopy(lv2_doc)
+        bad_lv2_sha["config"]["freeze_sha"] = "0" * 64
+        with self.assertRaises(ValueError):
+            ic.verify_live_adversarial_v2_independently(bad_lv2_sha)
+        bad_u = copy.deepcopy(lv2_doc)
+        bad_u["runs_by_latency"]["K=1"][0]["arms"]["headroom_adaptive_dual_port_ville"]["eval_audit_u"][0] = 0.99
+        with self.assertRaises(ValueError):
+            ic.verify_live_adversarial_v2_independently(bad_u)
+        bad_null = copy.deepcopy(lv2_doc)
+        bad_null["benign_null_calibration"]["boundary_trials"][0]["false_alarm"] = True
+        with self.assertRaises(ValueError):
+            ic.verify_live_adversarial_v2_independently(bad_null)
+        bad_par = copy.deepcopy(lv2_doc)
+        bad_par["runs_by_latency"]["K=8"][0]["arms"]["headroom_adaptive_dual_port_ville"]["trace"][0]["chosen_action"] ^= 1
+        with self.assertRaises(ValueError):
+            ic.verify_live_adversarial_v2_independently(bad_par)
+        bad_h2 = copy.deepcopy(lv2_doc)
+        bad_h2["paired_verdicts"]["H2_continuous_sampling_still_hits_K8_actuation_wall"]["verdict"] = "SUPPORTED"
+        with self.assertRaises(ValueError):
+            ic.verify_live_adversarial_v2_independently(bad_h2)
+
+        # Round 3 adversarial post-run tamper tests (comparator swap, float type, mutual exclusion,
+        # seed cloning, hyperparameter drift, appended null trial, alpha tamper, copied rate tamper)
+        bad_b4_swap = copy.deepcopy(b4_stat)
+        bad_b4_swap["trials"][0]["results"]["wal_size_only"] = copy.deepcopy(
+            bad_b4_swap["trials"][0]["results"]["ville_queue_headroom_v3b"]
+        )
+        with self.assertRaises(ValueError):
+            ic.verify_sqlite_wal_b4_independently(bad_b4_swap)
+
+        bad_b4_float = copy.deepcopy(b4_stat)
+        bad_b4_float["trials"][0]["results"]["wal_size_only"]["short_reader_throttles"] = 0.0
+        with self.assertRaises(ValueError):
+            ic.verify_sqlite_wal_b4_independently(bad_b4_float)
+
+        bad_b4_excl = copy.deepcopy(b4_stat)
+        for row in bad_b4_excl["trials"][0]["results"]["wal_size_only"]["trace"]:
+            if row.get("natural_release"):
+                row["forced_release"] = True
+                break
+        with self.assertRaises(ValueError):
+            ic.verify_sqlite_wal_b4_independently(bad_b4_excl)
+
+        bad_clone = copy.deepcopy(lv2_doc)
+        cloned_seed = copy.deepcopy(bad_clone["runs_by_latency"]["K=1"][0])
+        cloned_seed["seed"] = 6019
+        bad_clone["runs_by_latency"]["K=1"][18] = cloned_seed
+        with self.assertRaises(ValueError):
+            ic.verify_live_adversarial_v2_independently(bad_clone)
+
+        bad_lr = copy.deepcopy(lv2_doc)
+        bad_lr["config"]["online_eval_lr"] = 0.0
+        with self.assertRaises(ValueError):
+            ic.verify_live_adversarial_v2_independently(bad_lr)
+
+        bad_bound_app = copy.deepcopy(lv2_doc)
+        bad_bound_app["benign_null_calibration"]["boundary_trials"].append(
+            copy.deepcopy(bad_bound_app["benign_null_calibration"]["boundary_trials"][0])
+        )
+        with self.assertRaises(ValueError):
+            ic.verify_live_adversarial_v2_independently(bad_bound_app)
+
+        bad_alpha = copy.deepcopy(lv2_doc)
+        bad_alpha["ledger"]["premises"][0]["alpha"] = "1/10"
+        with self.assertRaises(ValueError):
+            ic.verify_live_adversarial_v2_independently(bad_alpha)
+
+        bad_rate = copy.deepcopy(lv2_doc)
+        bad_rate["paired_verdicts"]["H1_margin_coupled_adaptive_rescue"]["k_fast_fixed_collapse_rate"] = 0.5
+        with self.assertRaises(ValueError):
+            ic.verify_live_adversarial_v2_independently(bad_rate)
+
 
 if __name__ == "__main__":
     unittest.main()

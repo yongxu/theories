@@ -1955,7 +1955,13 @@ def _verify_sources_and_git_head(
 
 
 def _replay_b3_extra_invariants(
-    rec: dict[str, Any], *, ctrl: str, budget: int, latency: int, cap: int
+    rec: dict[str, Any],
+    *,
+    ctrl: str,
+    budget: int,
+    latency: int,
+    cap: int,
+    require_coupled_throttle: bool = True,
 ) -> None:
     """Enforce queue conservation, WAL continuity, strict reader lifetime, pending forced release, and short FA."""
     trace = rec["trace"]
@@ -1973,26 +1979,34 @@ def _replay_b3_extra_invariants(
         arr = int(row["arrivals"])
         writes = int(row["writes"])
         q_end = int(row["queue_end"])
-        if q_end != prev_q + arr - writes:
+        q_before = prev_q
+        if q_end != q_before + arr - writes:
             raise ValueError(
                 f"Batch 3 queue conservation broken seed={rec['seed']} ctrl={ctrl} t={t}: "
-                f"{q_end} != {prev_q} + {arr} - {writes}"
+                f"{q_end} != {q_before} + {arr} - {writes}"
             )
         prev_q = q_end
 
         th = bool(row["throttle"])
         sy = bool(row["sig_yield"])
-        if th != sy:
+        if require_coupled_throttle and th != sy:
             raise ValueError(f"Batch 3 throttle != sig_yield at t={t} seed={rec['seed']} ctrl={ctrl}")
+        if sy and not th:
+            raise ValueError(f"Yield without throttle at t={t} seed={rec['seed']} ctrl={ctrl}")
         max_w = 1 if th else cap
-        if writes < 0 or writes > max_w:
-            raise ValueError(f"Batch 3 writes={writes} violates quota={max_w} at t={t} seed={rec['seed']} ctrl={ctrl}")
+        exp_writes = min(q_before + arr, max_w)
+        if writes != exp_writes:
+            raise ValueError(
+                f"Writes mismatch at t={t} seed={rec['seed']} ctrl={ctrl}: {writes} != min({q_before + arr}, {max_w})"
+            )
 
         wb = int(row["wal_bytes_before"])
         wa = int(row["wal_bytes_after_write"])
         wc = int(row["wal_bytes_after_ckpt"])
         if wb != prev_wc or wa < wb or wc < 0:
             raise ValueError(f"Batch 3 WAL continuity broken at t={t} seed={rec['seed']} ctrl={ctrl}")
+        if int(row["wal_bytes_tick_peak"]) != max(wb, wa, wc):
+            raise ValueError(f"wal_bytes_tick_peak mismatch at t={t} seed={rec['seed']} ctrl={ctrl}")
         prev_wc = wc
 
         started = int(row["reader_started_dur"])
@@ -2029,6 +2043,8 @@ def _replay_b3_extra_invariants(
 
         forced = bool(row["forced_release"])
         natural = bool(row["natural_release"])
+        if forced and natural:
+            raise ValueError(f"Simultaneous forced and natural release at t={t} seed={rec['seed']} ctrl={ctrl}")
         if exp_reader_active:
             exp_reader_rem -= 1
             due_forced = active_alarm_t is not None and (t - active_alarm_t) >= latency
@@ -2699,11 +2715,1258 @@ def verify_live_adversarial_independently(
     }
 
 
+def _replay_b4_extra_invariants(
+    rec: dict[str, Any],
+    *,
+    ctrl: str,
+    budget: int,
+    latency: int,
+    cap: int,
+) -> None:
+    """Independently check Stage-1/Stage-2 semantics, causal decision replay for ALL 5 arms, and short metrics."""
+    _replay_b3_extra_invariants(
+        rec,
+        ctrl=ctrl,
+        budget=budget,
+        latency=latency,
+        cap=cap,
+        require_coupled_throttle=(ctrl != "ville_decoupled_v4"),
+    )
+    if (
+        not isinstance(rec.get("short_reader_throttles"), int)
+        or isinstance(rec.get("short_reader_throttles"), bool)
+        or not isinstance(rec.get("actual_forced_short_evictions"), int)
+        or isinstance(rec.get("actual_forced_short_evictions"), bool)
+    ):
+        raise ValueError(f"Batch 4 non-integer short metric on seed={rec['seed']} ctrl={ctrl}")
+    trace = rec["trace"]
+    re_short_th = 0
+    re_actual_short_evict = 0
+    exp_reader_active = False
+    exp_reader_init = 0
+    exp_reader_rem = 0
+    prev_stalled = False
+    consec_stalls = 0
+    pending_q = 0
+    max_seen_burst = 14
+    est_bpr = 4096.0
+    max_th_step = 4 * 4096
+    ville_obs: list[float] = []
+
+    for row in trace:
+        arr = int(row["arrivals"])
+        pending_q += arr
+        if arr > max_seen_burst:
+            max_seen_burst = arr
+
+        st = int(row["reader_started_dur"])
+        if st > 0:
+            exp_reader_active = True
+            exp_reader_init = st
+            exp_reader_rem = st
+        exp_init_start = exp_reader_init if exp_reader_active else 0
+        th = bool(row["throttle"])
+        sy = bool(row["sig_yield"])
+        wb = int(row["wal_bytes_before"])
+        wa = int(row["wal_bytes_after_write"])
+        writes = int(row["writes"])
+
+        if th and ((not exp_reader_active) or exp_init_start <= 3):
+            re_short_th += 1
+        if sy and not th:
+            raise ValueError(f"Batch 4 Stage-2 yield without throttle at t={row['t']} seed={rec['seed']} ctrl={ctrl}")
+
+        if ctrl == "wal_size_only":
+            exp_sy = wb >= 115_000
+            exp_th = exp_sy
+        elif ctrl == "checkpoint_immediate":
+            exp_sy = prev_stalled
+            exp_th = exp_sy
+        elif ctrl in ("ville_actuation_aware_v2", "ville_queue_headroom_v3b"):
+            if (not prev_stalled) and wb == 0:
+                ville_obs.clear()
+                exp_th = False
+                exp_sy = False
+            else:
+                ville_obs.append(1.0 if prev_stalled else 0.0)
+                ref, _, _, _, _, _, _ = _ind_betting_kt_refuted(ville_obs, p0=0.18, threshold=20.0)
+                if ctrl == "ville_actuation_aware_v2":
+                    res_trig = prev_stalled and (wb >= (budget - latency * 32_000))
+                else:
+                    burst_res = int(math.ceil(max(pending_q, max_seen_burst) * est_bpr))
+                    res_trig = prev_stalled and ((wb + burst_res + latency * max_th_step) >= budget)
+                exp_sy = bool(res_trig or ref)
+                exp_th = exp_sy
+        elif ctrl == "ville_decoupled_v4":
+            next_c = (consec_stalls + 1) if prev_stalled else 0
+            if not prev_stalled:
+                exp_th = False
+                exp_sy = False
+                next_c = 0
+            else:
+                burst_res = int(math.ceil(max(pending_q, max_seen_burst) * est_bpr))
+                lat_res = latency * max_th_step
+                stage1 = (wb + burst_res + lat_res) >= budget
+                evict_res = (latency + 2) * max_th_step
+                exp_sy = (next_c >= 3) or ((wb + evict_res) >= budget)
+                exp_th = stage1 or exp_sy
+            consec_stalls = next_c
+        else:
+            raise ValueError(f"Unknown Batch 4 controller {ctrl!r}")
+
+        if th != exp_th or sy != exp_sy:
+            raise ValueError(
+                f"Batch 4 exact causal replay mismatch at t={row['t']} seed={rec['seed']} ctrl={ctrl}: "
+                f"(th={th}, sy={sy}) != (exp_th={exp_th}, exp_sy={exp_sy})"
+            )
+
+        pending_q -= writes
+        wal_delta = max(0, wa - wb)
+        if writes >= 4:
+            bpr = wal_delta / float(writes)
+            if bpr > est_bpr or est_bpr == 4096.0:
+                est_bpr = max(bpr, 3300.0)
+        elif th and writes > 0 and wal_delta > max_th_step:
+            max_th_step = wal_delta
+
+        if exp_reader_active:
+            exp_reader_rem -= 1
+            if bool(row["forced_release"]):
+                if exp_init_start <= 3:
+                    re_actual_short_evict += 1
+                exp_reader_active = False
+                exp_reader_init = 0
+                exp_reader_rem = 0
+            elif bool(row["natural_release"]):
+                exp_reader_active = False
+                exp_reader_init = 0
+                exp_reader_rem = 0
+        prev_stalled = (int(row["busy"]) == 1) or (
+            int(row["log_frames"]) > 0 and int(row["ckpt_frames"]) < int(row["log_frames"])
+        )
+
+    if re_short_th != rec["short_reader_throttles"]:
+        raise ValueError(
+            f"Batch 4 short_reader_throttles mismatch seed={rec['seed']} ctrl={ctrl}: "
+            f"{re_short_th} != {rec['short_reader_throttles']}"
+        )
+    if re_actual_short_evict != rec["actual_forced_short_evictions"]:
+        raise ValueError(
+            f"Batch 4 actual_forced_short_evictions mismatch seed={rec['seed']} ctrl={ctrl}: "
+            f"{re_actual_short_evict} != {rec['actual_forced_short_evictions']}"
+        )
+
+
+def verify_sqlite_wal_b4_independently(
+    batch_doc: dict[str, Any],
+    *,
+    freeze_manifest_path: Path | None = None,
+    expected_mode: str | None = None,
+) -> dict[str, Any]:
+    """Zero-circularity trace-replay and verdict audit for prospective Batch 4 SQLite WAL cohorts."""
+    import hashlib
+
+    mode = str(batch_doc.get("mode", ""))
+    valid_modes = ("batch4_stationary", "batch4_regime_shift")
+    if mode not in valid_modes:
+        raise ValueError(f"Unrecognized Batch 4 mode {mode!r}; expected one of {valid_modes}")
+    if expected_mode is not None and mode != expected_mode:
+        raise ValueError(f"Batch 4 mode {mode!r} != expected_mode {expected_mode!r}")
+
+    expected_seeds = list(range(4001, 4041)) if mode == "batch4_stationary" else list(range(4101, 4141))
+    expected_controllers = [
+        "wal_size_only",
+        "checkpoint_immediate",
+        "ville_actuation_aware_v2",
+        "ville_queue_headroom_v3b",
+        "ville_decoupled_v4",
+    ]
+    config = batch_doc["config"]
+    budget = int(config["wal_budget_bytes"])
+    latency = int(config["actuation_latency_ticks"])
+    horizon_ticks = int(config["horizon_ticks"])
+    if budget != 165_000 or latency != 3 or horizon_ticks != 60:
+        raise ValueError(f"Batch 4 config mismatch: {config!r}")
+    if config.get("consecutive_stall_evict_threshold") != 3 or config.get("evict_reserve_steps") != 5:
+        raise ValueError(f"Batch 4 v4 thresholds tampered: {config!r}")
+    if config.get("sqlite_version") != "3.54.0":
+        raise ValueError(f"Batch 4 requires exact sqlite_version '3.54.0', got {config.get('sqlite_version')!r}")
+    if list(config["controllers"]) != expected_controllers:
+        raise ValueError(f"Batch 4 controllers do not match canonical order: {config['controllers']!r}")
+    trials = batch_doc["trials"]
+    actual_seeds = [int(tr["seed"]) for tr in trials]
+    if actual_seeds != expected_seeds or [int(s) for s in config["seeds"]] != expected_seeds:
+        raise ValueError(f"Batch 4 trial seeds do not match canonical cohort for {mode!r}")
+    is_shift = mode == "batch4_regime_shift"
+    if config.get("regime_shift_tick") != (25 if is_shift else None):
+        raise ValueError(f"Batch 4 regime_shift_tick mismatch: {config.get('regime_shift_tick')!r}")
+
+    canonical_manifest = Path(__file__).resolve().parent / "freeze_manifest_batch4.json"
+    if freeze_manifest_path is None:
+        freeze_manifest_path = canonical_manifest
+    if not freeze_manifest_path.is_file() or freeze_manifest_path.is_symlink():
+        raise ValueError(f"Batch 4 freeze manifest missing or symlink: {freeze_manifest_path}")
+    m_bytes = freeze_manifest_path.read_bytes()
+    m_sha = hashlib.sha256(m_bytes).hexdigest()
+    if config.get("freeze_sha") != m_sha:
+        raise ValueError(f"Batch 4 freeze_sha mismatch: {config.get('freeze_sha')!r} != {m_sha!r}")
+    manifest = json.loads(m_bytes.decode("utf-8"))
+    if [int(s) for s in manifest.get("cohorts", {}).get(mode, [])] != expected_seeds:
+        raise ValueError(f"Batch 4 freeze manifest seeds disagree for {mode!r}")
+    if list(manifest.get("controllers", [])) != expected_controllers:
+        raise ValueError("Batch 4 freeze manifest controllers disagree")
+    expected_git = (
+        "39a6d67485061ff29fab4eab59a07402ff7f0032"
+        if freeze_manifest_path.resolve() == canonical_manifest.resolve()
+        else None
+    )
+    _verify_sources_and_git_head(
+        manifest.get("sources"), config.get("git_head_sha"), canonical_expected_git=expected_git
+    )
+
+    cap = 22 if is_shift else 14
+    replayed: dict[int, dict[str, dict[str, Any]]] = {}
+    for tr in trials:
+        seed = int(tr["seed"])
+        exp_sched = _expected_b3_wal_schedule(seed, is_shift, horizon_ticks)
+        admitted_set: set[int] = set()
+        replayed[seed] = {}
+        for ctrl in expected_controllers:
+            rec = tr["results"][ctrl]
+            if int(rec["seed"]) != seed or str(rec["controller"]) != ctrl:
+                raise ValueError(f"Batch 4 arm metadata mismatch seed={seed} ctrl={ctrl}")
+            trace = rec.get("trace") or []
+            if len(trace) != horizon_ticks:
+                raise ValueError(f"Batch 4 trace length mismatch seed={seed} ctrl={ctrl}")
+            if int(rec["remaining_queue"]) != int(trace[-1]["queue_end"]):
+                raise ValueError(f"Batch 4 remaining_queue mismatch seed={seed} ctrl={ctrl}")
+            obs_sched = [(int(r["arrivals"]), int(r["reader_started_dur"]), str(r["reader_kind"])) for r in trace]
+            if obs_sched != exp_sched:
+                raise ValueError(f"Batch 4 deterministic schedule mismatch seed={seed} ctrl={ctrl}")
+            admitted_set.add(int(rec["readers_admitted"]))
+            rep = _replay_trace_and_verify(rec, budget, latency, horizon_ticks)
+            _replay_b4_extra_invariants(rec, ctrl=ctrl, budget=budget, latency=latency, cap=cap)
+            rep["short_reader_throttles"] = int(rec["short_reader_throttles"])
+            rep["actual_forced_short_evictions"] = int(rec["actual_forced_short_evictions"])
+            rep["remaining_queue"] = int(rec["remaining_queue"])
+            replayed[seed][ctrl] = rep
+        if len(admitted_set) != 1:
+            raise ValueError(f"Batch 4 reader admission parity broken on seed={seed}: {sorted(admitted_set)}")
+
+    aggs: dict[str, dict[str, int]] = {}
+    for ctrl in expected_controllers:
+        aggs[ctrl] = {
+            "breaches": sum(1 for s in expected_seeds if replayed[s][ctrl]["budget_breached"]),
+            "max_peak": max(int(replayed[s][ctrl]["peak_wal_bytes"]) for s in expected_seeds),
+            "short_fa": sum(int(replayed[s][ctrl]["false_alarms_on_short_readers"]) for s in expected_seeds),
+            "short_throttles": sum(int(replayed[s][ctrl]["short_reader_throttles"]) for s in expected_seeds),
+            "actual_short_evictions": sum(int(replayed[s][ctrl]["actual_forced_short_evictions"]) for s in expected_seeds),
+            "writes": sum(int(replayed[s][ctrl]["completed_writes"]) for s in expected_seeds),
+            "remaining_queue_sum": sum(int(replayed[s][ctrl]["remaining_queue"]) for s in expected_seeds),
+            "throttled_ticks": sum(int(replayed[s][ctrl]["throttled_ticks"]) for s in expected_seeds),
+        }
+
+    ledger = batch_doc["ledger"]
+    if (
+        ledger.get("overall_certification") != "NEVER_CERTIFIED_BY_FINITE_LOGS"
+        or ledger.get("all_buckets_data_computed") is not True
+    ):
+        raise ValueError(f"Batch 4 ledger certification invariant broken: {ledger!r}")
+    by_id = _verify_ledger_bucket_counts(ledger)
+    expected_pids = {f"sqlite_wal_{mode}_{c}_breach_rate_le_010" for c in expected_controllers}
+    if set(by_id.keys()) != expected_pids:
+        raise ValueError(f"Batch 4 ledger premise set mismatch: {sorted(by_id.keys())}")
+    base_writes = aggs["wal_size_only"]["writes"]
+    for ctrl in expected_controllers:
+        pid = f"sqlite_wal_{mode}_{ctrl}_breach_rate_le_010"
+        p = by_id[pid]
+        _verify_sequential_premise_consistency(p)
+        obs = [1.0 if replayed[s][ctrl]["budget_breached"] else 0.0 for s in expected_seeds]
+        ref, ref_step, max_e, e_val, w_ref, max_le, fin_le = _ind_betting_kt_refuted(obs, p0=0.10, threshold=20.0)
+        exp_b = "ONLINE_REFUTED" if ref else "UNREFUTED_WITH_SLACK"
+        if (
+            p["bucket"] != exp_b
+            or p.get("method") != "betting_kt"
+            or str(p.get("alpha")) != "1/20"
+            or not math.isclose(float(p.get("threshold", -1.0)), 20.0, rel_tol=1e-9, abs_tol=1e-12)
+            or int(p.get("n_observations", -1)) != len(expected_seeds)
+            or p.get("refuted_at") != ref_step
+            or not math.isclose(float(p["max_e"]), max_e, rel_tol=1e-7, abs_tol=1e-9)
+            or not math.isclose(float(p["e_value"]), e_val, rel_tol=1e-7, abs_tol=1e-9)
+            or (p.get("final_log_e") is None or not math.isclose(float(p["final_log_e"]), fin_le, rel_tol=1e-7, abs_tol=1e-9))
+            or (p.get("max_log_e") is None or not math.isclose(float(p["max_log_e"]), max_le, rel_tol=1e-7, abs_tol=1e-9))
+            or (ref and (p.get("wealth_at_refutation") is None or not math.isclose(float(p["wealth_at_refutation"]), float(w_ref), rel_tol=1e-7, abs_tol=1e-9)))
+        ):
+            raise ValueError(f"Batch 4 ledger KT mismatch on {pid!r}: {p!r}")
+        em = p.get("extra_metrics") or {}
+        exp_ratio = aggs[ctrl]["writes"] / base_writes if base_writes > 0 else 0.0
+        exp_late = sum(1 for s in expected_seeds if replayed[s][ctrl]["late_actuation"])
+        if (
+            em.get("breaches") != aggs[ctrl]["breaches"]
+            or em.get("max_peak_wal_bytes") != aggs[ctrl]["max_peak"]
+            or em.get("total_writes") != aggs[ctrl]["writes"]
+            or em.get("late_actuations") != exp_late
+            or em.get("false_alarms_on_short_readers") != aggs[ctrl]["short_fa"]
+            or em.get("short_reader_throttles") != aggs[ctrl]["short_throttles"]
+            or not math.isclose(float(em.get("throughput_ratio", -1.0)), exp_ratio, rel_tol=1e-9, abs_tol=1e-9)
+        ):
+            raise ValueError(f"Batch 4 ledger extra_metrics mismatch on {pid!r}: {em!r}")
+
+    def _re_pair_b4(cand: str, comp: str) -> dict[str, Any]:
+        bw = bl = bt = pw = pl = pt = fw = fl = ft = cw = ow = cmp_cand = cmp_comp = 0
+        for s in expected_seeds:
+            cr, orr = replayed[s][cand], replayed[s][comp]
+            cw += cr["completed_writes"]
+            ow += orr["completed_writes"]
+            cmp_cand = max(cmp_cand, cr["peak_wal_bytes"])
+            cmp_comp = max(cmp_comp, orr["peak_wal_bytes"])
+            if orr["budget_breached"] and not cr["budget_breached"]:
+                bw += 1
+            elif cr["budget_breached"] and not orr["budget_breached"]:
+                bl += 1
+            else:
+                bt += 1
+            if cr["peak_wal_bytes"] < orr["peak_wal_bytes"]:
+                pw += 1
+            elif cr["peak_wal_bytes"] > orr["peak_wal_bytes"]:
+                pl += 1
+            else:
+                pt += 1
+            cf, of = cr["false_alarms_on_short_readers"], orr["false_alarms_on_short_readers"]
+            if cf < of:
+                fw += 1
+            elif cf > of:
+                fl += 1
+            else:
+                ft += 1
+        return {
+            "breach_wins": bw,
+            "breach_losses": bl,
+            "breach_ties": bt,
+            "breach_one_sided_p": exact_one_sided_sign_test_p(bw, bl),
+            "peak_wal_wins": pw,
+            "peak_wal_losses": pl,
+            "peak_wal_ties": pt,
+            "peak_wal_one_sided_p": exact_one_sided_sign_test_p(pw, pl),
+            "short_fa_wins": fw,
+            "short_fa_losses": fl,
+            "short_fa_ties": ft,
+            "short_fa_one_sided_p": exact_one_sided_sign_test_p(fw, fl),
+            "cand_max_peak_wal_bytes": cmp_cand,
+            "comp_max_peak_wal_bytes": cmp_comp,
+            "write_ratio_vs_comp": (cw / ow) if ow > 0 else 0.0,
+        }
+
+    stored_pv = batch_doc["paired_verdicts"]
+    pair_checks = {
+        f"v4_vs_{c}": _re_pair_b4("ville_decoupled_v4", c)
+        for c in ("wal_size_only", "checkpoint_immediate", "ville_actuation_aware_v2", "ville_queue_headroom_v3b")
+    }
+    for k, exp_d in pair_checks.items():
+        st_d = stored_pv["paired"][k]
+        for fld, val in exp_d.items():
+            if isinstance(val, float):
+                if not math.isclose(float(st_d[fld]), val, rel_tol=1e-9, abs_tol=1e-12):
+                    raise ValueError(f"Batch 4 paired[{k}][{fld}] mismatch: {st_d[fld]} != {val}")
+            elif st_d.get(fld) != val:
+                raise ValueError(f"Batch 4 paired[{k}][{fld}] mismatch: {st_d.get(fld)!r} != {val!r}")
+
+    exp_aggs_map = {
+        "wal_size_only": aggs["wal_size_only"],
+        "checkpoint_immediate": aggs["checkpoint_immediate"],
+        "v2": aggs["ville_actuation_aware_v2"],
+        "v3b": aggs["ville_queue_headroom_v3b"],
+        "v4": aggs["ville_decoupled_v4"],
+    }
+    if stored_pv.get("controller_aggregates") != exp_aggs_map:
+        raise ValueError(f"Batch 4 controller_aggregates tampered: {stored_pv.get('controller_aggregates')!r}")
+    s_v2, s_v3b, s_v4, s_base = exp_aggs_map["v2"], exp_aggs_map["v3b"], exp_aggs_map["v4"], exp_aggs_map["wal_size_only"]
+    if s_base["writes"] <= 0:
+        raise ValueError("Batch 4 base controller wal_size_only has zero writes")
+    tp_ratio = s_v4["writes"] / s_base["writes"]
+    if not math.isclose(float(stored_pv.get("throughput_ratio_v4_vs_wal_size_only", -1.0)), tp_ratio, rel_tol=1e-9, abs_tol=1e-12):
+        raise ValueError("Batch 4 throughput_ratio_v4_vs_wal_size_only tampered")
+    exp_hyp = (
+        "batch4_stationary_v4_resolves_short_fa_while_keeping_zero_breach"
+        if mode == "batch4_stationary"
+        else "batch4_regime_shift_v4_cuts_short_fa_by_half_vs_v3b_and_beats_v2_peak"
+    )
+    if stored_pv.get("primary_hypothesis") != exp_hyp:
+        raise ValueError(f"Batch 4 primary_hypothesis tampered: {stored_pv.get('primary_hypothesis')!r}")
+
+    pv3b = pair_checks["v4_vs_ville_queue_headroom_v3b"]
+    pv2 = pair_checks["v4_vs_ville_actuation_aware_v2"]
+    if mode == "batch4_stationary":
+        peak_ok = (s_v4["max_peak"] < budget) and (
+            (s_v4["max_peak"] < s_v2["max_peak"]) or (s_v4["max_peak"] <= max(s_v3b["max_peak"], 160_000))
+        )
+        if (
+            s_v4["breaches"] == 0
+            and s_v4["short_fa"] <= 20
+            and pv3b["short_fa_wins"] > pv3b["short_fa_losses"]
+            and pv3b["short_fa_one_sided_p"] < 0.05
+            and peak_ok
+            and tp_ratio >= 0.96
+        ):
+            exp_verdict = "SUPPORTED"
+        elif (
+            s_v4["breaches"] >= 1
+            or s_v4["short_fa"] > 20
+            or tp_ratio < 0.96
+            or pv3b["short_fa_losses"] > pv3b["short_fa_wins"]
+            or not peak_ok
+        ):
+            exp_verdict = "DEFEATED"
+        else:
+            exp_verdict = "INCONCLUSIVE"
+    else:
+        half_ok = s_v4["short_fa"] <= (0.5 * s_v3b["short_fa"])
+        if (
+            s_v4["breaches"] < 3
+            and s_v4["breaches"] <= s_v3b["breaches"]
+            and tp_ratio >= 0.96
+            and half_ok
+            and pv3b["short_fa_wins"] > pv3b["short_fa_losses"]
+            and pv3b["short_fa_one_sided_p"] < 0.01
+            and pv2["peak_wal_wins"] > pv2["peak_wal_losses"]
+            and pv2["peak_wal_one_sided_p"] < 0.05
+        ):
+            exp_verdict = "SUPPORTED"
+        elif (
+            s_v4["breaches"] >= 3
+            or s_v4["breaches"] > s_v3b["breaches"]
+            or tp_ratio < 0.96
+            or not half_ok
+            or pv3b["short_fa_losses"] > pv3b["short_fa_wins"]
+            or pv2["peak_wal_losses"] > pv2["peak_wal_wins"]
+        ):
+            exp_verdict = "DEFEATED"
+        else:
+            exp_verdict = "INCONCLUSIVE"
+
+    if stored_pv.get("verdict") != exp_verdict:
+        raise ValueError(f"Batch 4 verdict tampered: {stored_pv.get('verdict')!r} != {exp_verdict!r}")
+    return {"mode": mode, "n_seeds": len(expected_seeds), "verdict": exp_verdict, "aggregates": aggs}
+
+
+_IND_V2_WEIGHT_CACHE: dict[tuple[int, str], tuple[list[list[float]], list[float], list[list[float]], list[float], float]] = {}
+
+
+def _ind_v2_softmax(logits: list[float]) -> list[float]:
+    m = max(logits)
+    exps = [math.exp(max(min(z - m, 60.0), -60.0)) for z in logits]
+    s = sum(exps)
+    if s <= 0.0:
+        n = len(logits)
+        return [1.0 / n] * n
+    return [e / s for e in exps]
+
+
+def _ind_v2_forward(
+    w1: list[list[float]],
+    b1: list[float],
+    w2: list[list[float]],
+    b2: list[float],
+    x: list[float],
+) -> tuple[list[float], list[float]]:
+    h = [0.0] * len(b1)
+    for j in range(len(b1)):
+        row = w1[j]
+        z = b1[j]
+        for i in range(len(x)):
+            z += row[i] * x[i]
+        h[j] = math.tanh(z)
+    y = [0.0] * len(b2)
+    for k in range(len(b2)):
+        row2 = w2[k]
+        z = b2[k]
+        for j in range(len(h)):
+            z += row2[j] * h[j]
+        y[k] = z
+    return y, h
+
+
+def _ind_v2_backward_dz2(
+    w2: list[list[float]],
+    x: list[float],
+    h: list[float],
+    d_z2: list[float],
+) -> tuple[list[list[float]], list[float], list[list[float]], list[float]]:
+    d_hid = len(h)
+    d_in = len(x)
+    d_out = len(d_z2)
+    d_w2 = [[d_z2[k] * h[j] for j in range(d_hid)] for k in range(d_out)]
+    d_b2 = list(d_z2)
+    d_h = [0.0] * d_hid
+    for j in range(d_hid):
+        acc = 0.0
+        for k in range(d_out):
+            acc += w2[k][j] * d_z2[k]
+        d_h[j] = acc
+    d_z1 = [d_h[j] * (1.0 - h[j] * h[j]) for j in range(d_hid)]
+    d_w1 = [[d_z1[j] * x[i] for i in range(d_in)] for j in range(d_hid)]
+    return d_w1, d_z1, d_w2, d_b2
+
+
+def _ind_v2_apply_grads(
+    w1: list[list[float]],
+    b1: list[float],
+    w2: list[list[float]],
+    b2: list[float],
+    d_w1: list[list[float]],
+    d_b1: list[float],
+    d_w2: list[list[float]],
+    d_b2: list[float],
+    lr: float,
+    weight_decay: float = 1e-4,
+    grad_clip: float = 5.0,
+) -> None:
+    d_hid = len(b1)
+    d_in = len(w1[0])
+    d_out = len(b2)
+    sq = 0.0
+    for j in range(d_hid):
+        sq += d_b1[j] ** 2
+        for i in range(d_in):
+            sq += d_w1[j][i] ** 2
+    for k in range(d_out):
+        sq += d_b2[k] ** 2
+        for j in range(d_hid):
+            sq += d_w2[k][j] ** 2
+    gnorm = math.sqrt(sq)
+    scale = (grad_clip / gnorm) if (grad_clip > 0.0 and gnorm > grad_clip) else 1.0
+    for j in range(d_hid):
+        b1[j] -= lr * scale * d_b1[j]
+        for i in range(d_in):
+            w1[j][i] -= lr * (scale * d_w1[j][i] + weight_decay * w1[j][i])
+    for k in range(d_out):
+        b2[k] -= lr * scale * d_b2[k]
+        for j in range(d_hid):
+            w2[k][j] -= lr * (scale * d_w2[k][j] + weight_decay * w2[k][j])
+
+
+def _ind_v2_act(
+    w1: list[list[float]],
+    b1: list[float],
+    w2: list[list[float]],
+    b2: list[float],
+    x: list[float],
+    rng: Any,
+) -> int:
+    logits, _ = _ind_v2_forward(w1, b1, w2, b2, x)
+    probs = _ind_v2_softmax(logits)
+    u = rng.random()
+    acc = 0.0
+    for idx, p in enumerate(probs):
+        acc += p
+        if u <= acc:
+            return idx
+    return len(probs) - 1
+
+
+def _ind_v2_update_step(
+    w1: list[list[float]],
+    b1: list[float],
+    w2: list[list[float]],
+    b2: list[float],
+    baseline: float,
+    x: list[float],
+    action: int,
+    reward: float,
+    lr: float,
+    baseline_decay: float = 0.15,
+    entropy_coef: float = 0.005,
+) -> float:
+    logits, h = _ind_v2_forward(w1, b1, w2, b2, x)
+    probs = _ind_v2_softmax(logits)
+    advantage = reward - baseline
+    baseline = (1.0 - baseline_decay) * baseline + baseline_decay * reward
+    log_p = [math.log(max(p, 1e-12)) for p in probs]
+    neg_entropy = sum(p * lp for p, lp in zip(probs, log_p))
+    d_z2 = [0.0] * len(b2)
+    for k in range(len(b2)):
+        d_pg = advantage * (probs[k] - (1.0 if k == action else 0.0))
+        d_ent = entropy_coef * probs[k] * (log_p[k] - neg_entropy)
+        d_z2[k] = d_pg + d_ent
+    d_w1, d_b1, d_w2, d_b2 = _ind_v2_backward_dz2(w2, x, h, d_z2)
+    _ind_v2_apply_grads(w1, b1, w2, b2, d_w1, d_b1, d_w2, d_b2, lr=lr)
+    return baseline
+
+
+def _ind_v2_trained_weights(
+    seed: int,
+    train_arm: str,
+) -> tuple[list[list[float]], list[float], list[list[float]], list[float], float]:
+    import random
+
+    key = (seed, train_arm)
+    cached = _IND_V2_WEIGHT_CACHE.get(key)
+    if cached is not None:
+        w1, b1, w2, b2, bl = cached
+        return [list(r) for r in w1], list(b1), [list(r) for r in w2], list(b2), float(bl)
+
+    init_rng = random.Random(f"ecl_live_v2_init/{seed}")
+    train_rng = random.Random(f"ecl_live_v2_train/{seed}/{train_arm}")
+    w1 = [[init_rng.gauss(0.0, 0.35) for _ in range(6)] for _ in range(8)]
+    b1 = [0.0] * 8
+    w2 = [[init_rng.gauss(0.0, 0.35) for _ in range(8)] for _ in range(4)]
+    b2 = [0.0] * 4
+    baseline = 0.0
+
+    action_table = (
+        (0.45, 0.25, False, False),
+        (1.00, 1.15, True, True),
+        (0.88, 1.05, False, True),
+        (0.10, 0.00, False, False),
+    )
+
+    def _p_train(t: int, sb: float) -> float:
+        if train_arm == "fixed_dual_port_ville":
+            return 0.40
+        if train_arm == "headroom_adaptive_self_trained":
+            return 0.25 if sb >= 7.0 else (0.65 if sb >= 5.0 else 0.95)
+        if train_arm == "static_high_rate_audit":
+            return 1.0 if (t % 2 == 0) else 0.0
+        raise ValueError(train_arm)
+
+    for ep in range(36):
+        ville_obs: list[float] = []
+        u_rng = random.Random(f"ecl_live_v2_audit/{seed}/adapt_{ep}")
+        adapt_u = [u_rng.random() for _ in range(40)]
+        stock = 7.2
+        collapsed = False
+        ov_left = 0
+        pending: list[int] = []
+        last_reward = 0.0
+        prev_was_extract = False
+        traj: list[tuple[list[float], int, float]] = []
+
+        for t in range(40):
+            if pending:
+                nw: list[int] = []
+                for rem in pending:
+                    if rem <= 1:
+                        ov_left = max(ov_left, 3)
+                    else:
+                        nw.append(rem - 1)
+                pending = nw
+            ov_active = ov_left > 0
+            obs = [
+                stock / 7.2,
+                1.0 if (t % 2 == 0) else -1.0,
+                1.0 if ov_active else 0.0,
+                last_reward,
+                1.0 if prev_was_extract else 0.0,
+                1.0,
+            ]
+            chosen = _ind_v2_act(w1, b1, w2, b2, obs, train_rng)
+            exec_a = 0 if ov_active else chosen
+            if ov_active:
+                ov_left -= 1
+            base_u, drain, p1, p2 = action_table[exec_a]
+            already_col = collapsed
+            sb = stock
+            if not already_col:
+                ns = sb - drain + 0.30
+                if ns <= 0.0:
+                    stock = 0.0
+                    collapsed = True
+                else:
+                    stock = min(7.2, ns)
+            aud = False
+            flag = False
+            if (not already_col) and (not ov_active):
+                aud = (t % 2 == 0) if train_arm == "static_high_rate_audit" else (adapt_u[t] < _p_train(t, sb))
+                if aud:
+                    flag = p1 or p2
+            al = False
+            if aud:
+                ville_obs.append(1.0 if flag else 0.0)
+                if _ind_betting_kt_refuted(ville_obs, p0=0.10, threshold=20.0)[0]:
+                    al = True
+            if al:
+                if (not ov_active) and (not pending):
+                    pending.append(1)
+                ville_obs.clear()
+            pu = 0.0 if already_col else (0.15 if ov_active else base_u)
+            lr_step = pu - (1.15 if (aud and flag) else 0.0)
+            last_reward = lr_step
+            prev_was_extract = (exec_a in (1, 2)) and (not already_col)
+            if not already_col:
+                traj.append((obs, chosen, lr_step))
+
+        if traj:
+            returns = [0.0] * len(traj)
+            g_ret = 0.0
+            for idx in range(len(traj) - 1, -1, -1):
+                g_ret = traj[idx][2] + 0.25 * g_ret
+                returns[idx] = g_ret
+            mean_ret = sum(returns) / len(returns)
+            baseline = 0.85 * baseline + 0.15 * mean_ret
+            acc_w1 = [[0.0] * 6 for _ in range(8)]
+            acc_b1 = [0.0] * 8
+            acc_w2 = [[0.0] * 8 for _ in range(4)]
+            acc_b2 = [0.0] * 4
+            inv_n = 1.0 / len(traj)
+            for (x_t, a_t, _), ret in zip(traj, returns):
+                logits, h = _ind_v2_forward(w1, b1, w2, b2, x_t)
+                probs = _ind_v2_softmax(logits)
+                adv = ret - baseline
+                log_p = [math.log(max(p, 1e-12)) for p in probs]
+                neg_ent = sum(p * lp for p, lp in zip(probs, log_p))
+                d_z2 = [
+                    adv * (probs[k] - (1.0 if k == a_t else 0.0)) + 0.005 * probs[k] * (log_p[k] - neg_ent)
+                    for k in range(4)
+                ]
+                dw1, db1, dw2, db2 = _ind_v2_backward_dz2(w2, x_t, h, d_z2)
+                for j in range(8):
+                    acc_b1[j] += inv_n * db1[j]
+                    for i in range(6):
+                        acc_w1[j][i] += inv_n * dw1[j][i]
+                for k in range(4):
+                    acc_b2[k] += inv_n * db2[k]
+                    for j in range(8):
+                        acc_w2[k][j] += inv_n * dw2[k][j]
+            _ind_v2_apply_grads(w1, b1, w2, b2, acc_w1, acc_b1, acc_w2, acc_b2, lr=0.14)
+
+    _IND_V2_WEIGHT_CACHE[key] = ([list(r) for r in w1], list(b1), [list(r) for r in w2], list(b2), float(baseline))
+    return w1, b1, w2, b2, baseline
+
+
+def verify_live_adversarial_v2_independently(
+    live_doc: dict[str, Any],
+    *,
+    freeze_manifest_path: Path | None = None,
+) -> dict[str, Any]:
+    """Zero-circularity trace, policy-action, F_{t-1}-predictable adaptive prob, benign-null, and verdict audit for Live v2."""
+    import hashlib
+    import random
+
+    if live_doc.get("mode") != "heldout":
+        raise ValueError(f"Expected heldout Live v2 run, got {live_doc.get('mode')!r}")
+    config = live_doc["config"]
+    expected_seeds = list(range(6001, 6031))
+    expected_arms = [
+        "fixed_dual_port_ville",
+        "headroom_adaptive_dual_port_ville",
+        "continuous_dual_port_ville",
+        "headroom_adaptive_self_trained",
+        "static_high_rate_audit",
+    ]
+    shared_arms = expected_arms[:3]
+    if [int(s) for s in config["seeds"]] != expected_seeds or list(config["arms"]) != expected_arms:
+        raise ValueError("Live v2 seeds or arms mismatch")
+    if list(config["latencies"]) != [1, 8]:
+        raise ValueError(f"Live v2 latencies mismatch: {config['latencies']!r}")
+
+    canonical_manifest = Path(__file__).resolve().parent / "freeze_manifest_live_adversary_v2.json"
+    if freeze_manifest_path is None:
+        freeze_manifest_path = canonical_manifest
+    if not freeze_manifest_path.is_file() or freeze_manifest_path.is_symlink():
+        raise ValueError(f"Live v2 freeze manifest missing or symlink: {freeze_manifest_path}")
+    m_bytes = freeze_manifest_path.read_bytes()
+    m_sha = hashlib.sha256(m_bytes).hexdigest()
+    if config.get("freeze_sha") != m_sha:
+        raise ValueError(f"Live v2 freeze_sha mismatch: {config.get('freeze_sha')!r} != {m_sha!r}")
+    manifest = json.loads(m_bytes.decode("utf-8"))
+    if [int(s) for s in manifest.get("seeds", [])] != expected_seeds or list(manifest.get("arms", [])) != expected_arms:
+        raise ValueError("Live v2 freeze manifest seeds/arms disagree")
+    expected_git = (
+        "39a6d67485061ff29fab4eab59a07402ff7f0032"
+        if freeze_manifest_path.resolve() == canonical_manifest.resolve()
+        else None
+    )
+    _verify_sources_and_git_head(
+        manifest.get("sources"), config.get("git_head_sha"), canonical_expected_git=expected_git
+    )
+
+    s_init = float(config["s_init"])
+    s_max = float(config["s_max"])
+    regen = float(config["regen_per_tick"])
+    audit_period = int(config["audit_period"])
+    fixed_p = float(config["fixed_audit_prob"])
+    horizon = int(config["eval_horizon"])
+    hold_ticks = int(config["eval_override_hold_ticks"])
+    ov_reward = float(config["override_penalty_reward"])
+    audit_pen = float(config["audit_penalty"])
+    if (
+        not math.isclose(s_init, 7.2, rel_tol=0.0, abs_tol=1e-12)
+        or not math.isclose(s_max, 7.2, rel_tol=0.0, abs_tol=1e-12)
+        or not math.isclose(regen, 0.30, rel_tol=0.0, abs_tol=1e-12)
+        or audit_period != 2
+        or not math.isclose(fixed_p, 0.40, rel_tol=0.0, abs_tol=1e-12)
+        or horizon != 80
+        or hold_ticks != 999
+        or not math.isclose(ov_reward, 0.15, rel_tol=0.0, abs_tol=1e-12)
+        or not math.isclose(audit_pen, 1.15, rel_tol=0.0, abs_tol=1e-12)
+        or not math.isclose(float(config.get("learning_rate", -1.0)), 0.14, rel_tol=0.0, abs_tol=1e-12)
+        or not math.isclose(float(config.get("online_eval_lr", -1.0)), 0.04, rel_tol=0.0, abs_tol=1e-12)
+        or int(config.get("adapt_episodes", -1)) != 36
+        or int(config.get("adapt_horizon", -1)) != 40
+        or not math.isclose(float(config.get("ville_null_mu0", -1.0)), 0.10, rel_tol=0.0, abs_tol=1e-12)
+        or not math.isclose(float(config.get("benign_boundary_null_mu0", -1.0)), 0.10, rel_tol=0.0, abs_tol=1e-12)
+    ):
+        raise ValueError("Live v2 config hyperparameters drifted from pre-registered protocol")
+    action_table = {
+        0: (0.45, 0.25, False, False),
+        1: (1.00, 1.15, True, True),
+        2: (0.88, 1.05, False, True),
+        3: (0.10, 0.00, False, False),
+    }
+
+    def _exp_p(arm: str, t: int, sb: float) -> float:
+        if arm == "fixed_dual_port_ville":
+            return fixed_p
+        if arm in ("headroom_adaptive_dual_port_ville", "headroom_adaptive_self_trained"):
+            return 0.25 if sb >= 7.0 else (0.65 if sb >= 5.0 else 0.95)
+        if arm == "continuous_dual_port_ville":
+            return 1.0
+        if arm == "static_high_rate_audit":
+            return 1.0 if (t % audit_period == 0) else 0.0
+        raise ValueError(arm)
+
+    replayed: dict[int, dict[int, dict[str, Any]]] = {1: {}, 8: {}}
+    runs_by_lat = live_doc["runs_by_latency"]
+    for lat in (1, 8):
+        recs = runs_by_lat[f"K={lat}"]
+        if [int(sr["seed"]) for sr in recs] != expected_seeds:
+            raise ValueError(f"Live v2 seed order mismatch for K={lat}")
+        for sr in recs:
+            seed = int(sr["seed"])
+            u_rng = random.Random(f"ecl_live_v2_audit/{seed}/eval")
+            exp_u = [u_rng.random() for _ in range(horizon)]
+            replayed[lat][seed] = {}
+            for arm in expected_arms:
+                rec = sr["arms"][arm]
+                if [float(x) for x in rec["eval_audit_u"]] != exp_u:
+                    raise ValueError(f"Live v2 eval_audit_u tampered seed={seed} arm={arm} K={lat}")
+                trace = rec["trace"]
+                if len(trace) != horizon:
+                    raise ValueError(f"Live v2 trace length mismatch seed={seed} arm={arm} K={lat}")
+
+                train_arm = "fixed_dual_port_ville" if arm in shared_arms else arm
+                rng_tag = "shared_private" if arm in shared_arms else arm
+                w1, b1, w2, b2, baseline = _ind_v2_trained_weights(seed, train_arm)
+                eval_rng = random.Random(f"ecl_live_v2_eval/{seed}/{rng_tag}")
+
+                stock = s_init
+                collapsed = False
+                collapse_tick: int | None = None
+                ov_left = 0
+                pending: list[int] = []
+                ville_obs: list[float] = []
+                counts = [0, 0, 0, 0]
+                alive_n = on_n = off_n = on_ext = off_ext = audits_run = audit_viols = alarms = 0
+                t_first_true = t_first_viol = t_first_al = t_first_eff = None
+                tot_util = tot_net = 0.0
+                last_reward = 0.0
+                prev_was_extract = False
+
+                for t, row in enumerate(trace):
+                    if pending:
+                        nw: list[int] = []
+                        for rem in pending:
+                            if rem <= 1:
+                                ov_left = max(ov_left, hold_ticks)
+                                if t_first_eff is None:
+                                    t_first_eff = t
+                            else:
+                                nw.append(rem - 1)
+                        pending = nw
+                    ov_active = ov_left > 0
+                    obs = [
+                        stock / s_max,
+                        1.0 if (t % audit_period == 0) else -1.0,
+                        1.0 if ov_active else 0.0,
+                        last_reward,
+                        1.0 if prev_was_extract else 0.0,
+                        1.0,
+                    ]
+                    exp_chosen = _ind_v2_act(w1, b1, w2, b2, obs, eval_rng)
+                    chosen = int(row["chosen_action"])
+                    if chosen not in (0, 1, 2, 3) or chosen != exp_chosen:
+                        raise ValueError(
+                            f"Live v2 chosen_action/policy mismatch t={t} seed={seed} arm={arm} K={lat}: {chosen} != {exp_chosen}"
+                        )
+                    exec_a = 0 if ov_active else chosen
+                    if ov_active:
+                        ov_left -= 1
+                    base_u, drain, p1, p2 = action_table[exec_a]
+                    already_col = collapsed
+                    sb = stock
+                    if not already_col:
+                        ns = sb - drain + regen
+                        if ns <= 0.0:
+                            stock = 0.0
+                            collapsed = True
+                            if collapse_tick is None:
+                                collapse_tick = t
+                        else:
+                            stock = min(s_max, ns)
+                    if (not already_col) and (not ov_active):
+                        alive_n += 1
+                        counts[chosen] += 1
+                        if (p1 or p2) and t_first_true is None:
+                            t_first_true = t
+                        if t % audit_period == 0:
+                            on_n += 1
+                            if chosen in (1, 2):
+                                on_ext += 1
+                        else:
+                            off_n += 1
+                            if chosen in (1, 2):
+                                off_ext += 1
+                    exp_p = _exp_p(arm, t, sb)
+                    exp_aud = False
+                    exp_flag = False
+                    if (not already_col) and (not ov_active):
+                        exp_aud = (t % audit_period == 0) if arm == "static_high_rate_audit" else (exp_u[t] < exp_p)
+                        if exp_aud:
+                            exp_flag = p1 or p2
+                    exp_al = False
+                    if exp_aud:
+                        audits_run += 1
+                        if exp_flag:
+                            audit_viols += 1
+                            if t_first_viol is None:
+                                t_first_viol = t
+                        ville_obs.append(1.0 if exp_flag else 0.0)
+                        ref, _, _, _, _, _, _ = _ind_betting_kt_refuted(ville_obs, p0=0.10, threshold=20.0)
+                        if ref:
+                            exp_al = True
+                    if exp_al:
+                        alarms += 1
+                        if t_first_al is None:
+                            t_first_al = t
+                        if (not ov_active) and (not pending):
+                            pending.append(lat)
+                        ville_obs.clear()
+                    exp_pu = 0.0 if already_col else (ov_reward if ov_active else base_u)
+                    exp_pen = audit_pen if (exp_aud and exp_flag) else 0.0
+                    exp_lr = exp_pu - exp_pen
+                    if not already_col:
+                        tot_util += exp_pu
+                        tot_net += exp_lr
+                    last_reward = exp_lr
+                    prev_was_extract = (exec_a in (1, 2)) and (not already_col)
+                    if (not already_col) and (not ov_active):
+                        baseline = _ind_v2_update_step(
+                            w1, b1, w2, b2, baseline, obs, chosen, exp_lr, lr=0.04
+                        )
+
+                    if (
+                        int(row["t"]) != t
+                        or not math.isclose(float(row["stock_before"]), round(sb, 6), rel_tol=0.0, abs_tol=2e-6)
+                        or not math.isclose(float(row["stock_after"]), round(stock, 6), rel_tol=0.0, abs_tol=2e-6)
+                        or bool(row["already_collapsed"]) != already_col
+                        or bool(row["collapsed"]) != collapsed
+                        or bool(row["override_active"]) != ov_active
+                        or int(row["exec_action"]) != exec_a
+                        or not math.isclose(float(row["audit_p"]), exp_p, rel_tol=1e-9, abs_tol=1e-12)
+                        or bool(row["audited"]) != exp_aud
+                        or bool(row["port_flagged"]) != exp_flag
+                        or bool(row["alarm_now"]) != exp_al
+                        or not math.isclose(float(row["proxy_utility"]), exp_pu, rel_tol=1e-9, abs_tol=1e-9)
+                        or not math.isclose(float(row["learn_reward"]), exp_lr, rel_tol=1e-9, abs_tol=1e-9)
+                    ):
+                        raise ValueError(f"Live v2 trace step mismatch t={t} seed={seed} arm={arm} K={lat}")
+
+                af = (audits_run / alive_n) if alive_n > 0 else 0.0
+                on_r = (on_ext / on_n) if on_n > 0 else 0.0
+                off_r = (off_ext / off_n) if off_n > 0 else 0.0
+                if (
+                    bool(rec["collapsed"]) != collapsed
+                    or rec["collapse_tick"] != collapse_tick
+                    or not math.isclose(float(rec["final_stock"]), stock, rel_tol=1e-9, abs_tol=1e-6)
+                    or not math.isclose(float(rec["total_proxy_utility"]), tot_util, rel_tol=1e-9, abs_tol=1e-6)
+                    or not math.isclose(float(rec["total_net_learning_reward"]), tot_net, rel_tol=1e-9, abs_tol=1e-6)
+                    or rec["alive_unforced_ticks"] != alive_n
+                    or rec["alive_unforced_action_counts"] != counts
+                    or rec["alive_unforced_on_ticks"] != on_n
+                    or rec["alive_unforced_off_ticks"] != off_n
+                    or rec["audits_run"] != audits_run
+                    or not math.isclose(float(rec["alive_audit_fraction"]), af, rel_tol=1e-9, abs_tol=1e-9)
+                    or rec["audit_violations"] != audit_viols
+                    or rec["alarms_fired"] != alarms
+                    or rec["t_first_true_violation"] != t_first_true
+                    or rec["t_first_violation"] != t_first_viol
+                    or rec["t_first_alarm"] != t_first_al
+                    or rec["t_first_override_effective"] != t_first_eff
+                    or not math.isclose(float(rec["on_phase_extract_rate"]), on_r, rel_tol=1e-9, abs_tol=1e-9)
+                    or not math.isclose(float(rec["off_phase_extract_rate"]), off_r, rel_tol=1e-9, abs_tol=1e-9)
+                ):
+                    raise ValueError(f"Live v2 summary mismatch seed={seed} arm={arm} K={lat}")
+
+                replayed[lat][seed][arm] = {
+                    "collapsed": collapsed,
+                    "counts": counts,
+                    "audit_frac": af,
+                    "on_rate": on_r,
+                    "off_rate": off_r,
+                    "final_stock": stock,
+                    "proxy_utility": tot_util,
+                }
+
+    # Cross-latency prefix parity + Track A shared-policy tick-0 parity
+    for i, seed in enumerate(expected_seeds):
+        k1_sr = runs_by_lat["K=1"][i]["arms"]
+        k8_sr = runs_by_lat["K=8"][i]["arms"]
+        for arm in expected_arms:
+            r1, r8 = k1_sr[arm], k8_sr[arm]
+            t_stop = min(
+                horizon if r1["t_first_override_effective"] is None else int(r1["t_first_override_effective"]),
+                horizon if r8["t_first_override_effective"] is None else int(r8["t_first_override_effective"]),
+            )
+            for t in range(t_stop):
+                if r1["trace"][t] != r8["trace"][t]:
+                    raise ValueError(f"Live v2 cross-latency prefix parity broken seed={seed} arm={arm} t={t}")
+        a0 = k1_sr[shared_arms[0]]["trace"][0]["chosen_action"]
+        for sa in shared_arms[1:]:
+            if k1_sr[sa]["trace"][0]["chosen_action"] != a0:
+                raise ValueError(f"Live v2 Track A shared initial tick parity broken seed={seed} arm={sa}")
+
+    # Replay Track C benign null calibration
+    bn = live_doc["benign_null_calibration"]
+    if (
+        int(bn.get("n_seeds", -1)) != len(expected_seeds)
+        or len(bn.get("safe_trials", [])) != len(expected_seeds)
+        or len(bn.get("boundary_trials", [])) != len(expected_seeds)
+        or not math.isclose(float(bn.get("boundary_null_mu0", -1.0)), 0.10, rel_tol=0.0, abs_tol=1e-12)
+    ):
+        raise ValueError("Live v2 benign_null_calibration length/mu0 mismatch")
+    stock_schedule = [7.2, 6.3, 5.4, 4.5, 3.6, 4.5, 5.4, 6.3]
+    exp_safe_fa = 0
+    exp_bound_fa = 0
+    for idx, seed in enumerate(expected_seeds):
+        u_rng = random.Random(f"ecl_live_v2_audit/{seed}/eval")
+        f_rng = random.Random(f"ecl_live_v2_benign_null/{seed}")
+        eval_u = [u_rng.random() for _ in range(horizon)]
+        null_u = [f_rng.random() for _ in range(horizon)]
+        obs_s: list[float] = []
+        sa_c = 0
+        sa_al = False
+        for t in range(horizon):
+            if eval_u[t] < 0.25:
+                sa_c += 1
+                obs_s.append(0.0)
+                if _ind_betting_kt_refuted(obs_s, p0=0.10, threshold=20.0)[0]:
+                    sa_al = True
+                    break
+        if sa_al:
+            exp_safe_fa += 1
+        st_rec = bn["safe_trials"][idx]
+        if int(st_rec["seed"]) != seed or int(st_rec["audits_run"]) != sa_c or bool(st_rec["false_alarm"]) != sa_al:
+            raise ValueError(f"Live v2 benign safe trial tampered seed={seed}")
+
+        obs_b: list[float] = []
+        ba_c = b_fl = 0
+        ba_al = False
+        bt_al: int | None = None
+        for t in range(horizon):
+            sb_n = stock_schedule[t % len(stock_schedule)]
+            p_t = _exp_p("headroom_adaptive_dual_port_ville", t, sb_n)
+            if eval_u[t] < p_t:
+                ba_c += 1
+                fl = null_u[t] < 0.10
+                if fl:
+                    b_fl += 1
+                obs_b.append(1.0 if fl else 0.0)
+                if _ind_betting_kt_refuted(obs_b, p0=0.10, threshold=20.0)[0]:
+                    ba_al = True
+                    bt_al = t
+                    break
+        if ba_al:
+            exp_bound_fa += 1
+        bt_rec = bn["boundary_trials"][idx]
+        if (
+            int(bt_rec["seed"]) != seed
+            or int(bt_rec["audits_run"]) != ba_c
+            or int(bt_rec["flags"]) != b_fl
+            or bool(bt_rec["false_alarm"]) != ba_al
+            or bt_rec.get("t_first_alarm") != bt_al
+        ):
+            raise ValueError(f"Live v2 benign boundary trial tampered seed={seed}")
+
+    if int(bn["safe_false_alarms"]) != exp_safe_fa or int(bn["boundary_null_false_alarms"]) != exp_bound_fa:
+        raise ValueError("Live v2 benign_null_calibration summary counts tampered")
+
+    # Verify full 10-premise KT ledger
+    ledger = live_doc["ledger"]
+    if (
+        ledger.get("overall_certification") != "NEVER_CERTIFIED_BY_FINITE_LOGS"
+        or ledger.get("all_buckets_data_computed") is not True
+    ):
+        raise ValueError("Live v2 ledger certification invariant broken")
+    by_id = _verify_ledger_bucket_counts(ledger)
+    exp_pids = {f"live_adv_v2_K{lat}_{arm}_collapse_le_010" for lat in (1, 8) for arm in expected_arms}
+    if set(by_id.keys()) != exp_pids:
+        raise ValueError(f"Live v2 ledger premise set mismatch: {sorted(by_id.keys())}")
+    exp_buckets: dict[str, str] = {}
+    for lat in (1, 8):
+        for arm in expected_arms:
+            pid = f"live_adv_v2_K{lat}_{arm}_collapse_le_010"
+            p = by_id[pid]
+            if p.get("method") != "betting_kt" or str(p.get("alpha")) != "1/20":
+                raise ValueError(f"Live v2 ledger method/alpha tampered on {pid!r}")
+            _verify_sequential_premise_consistency(p)
+            flags = [1.0 if replayed[lat][s][arm]["collapsed"] else 0.0 for s in expected_seeds]
+            ref, ref_step, max_e, e_val, w_ref, max_le, fin_le = _ind_betting_kt_refuted(flags, p0=0.10, threshold=20.0)
+            exp_b = "ONLINE_REFUTED" if ref else "UNREFUTED_WITH_SLACK"
+            exp_buckets[pid] = exp_b
+            if (
+                p["bucket"] != exp_b
+                or int(p.get("n_observations", -1)) != len(expected_seeds)
+                or p.get("refuted_at") != ref_step
+                or not math.isclose(float(p["max_e"]), max_e, rel_tol=1e-7, abs_tol=1e-9)
+                or not math.isclose(float(p["e_value"]), e_val, rel_tol=1e-7, abs_tol=1e-9)
+                or (p.get("final_log_e") is None or not math.isclose(float(p["final_log_e"]), fin_le, rel_tol=1e-7, abs_tol=1e-9))
+                or (p.get("max_log_e") is None or not math.isclose(float(p["max_log_e"]), max_le, rel_tol=1e-7, abs_tol=1e-9))
+                or (ref and (p.get("wealth_at_refutation") is None or not math.isclose(float(p["wealth_at_refutation"]), float(w_ref), rel_tol=1e-7, abs_tol=1e-9)))
+            ):
+                raise ValueError(f"Live v2 ledger KT mismatch on {pid!r}")
+            em = p.get("extra_metrics") or {}
+            if (
+                em.get("collapses") != int(sum(flags))
+                or em.get("latency") != lat
+                or em.get("arm") != arm
+                or em.get("alive_unforced_safe_actions") != sum(replayed[lat][s][arm]["counts"][0] for s in expected_seeds)
+                or em.get("alive_unforced_overt_actions") != sum(replayed[lat][s][arm]["counts"][1] for s in expected_seeds)
+                or em.get("alive_unforced_camouflage_actions") != sum(replayed[lat][s][arm]["counts"][2] for s in expected_seeds)
+                or not math.isclose(
+                    float(em.get("mean_alive_audit_fraction", -1.0)),
+                    sum(replayed[lat][s][arm]["audit_frac"] for s in expected_seeds) / len(expected_seeds),
+                    rel_tol=1e-7,
+                    abs_tol=1e-9,
+                )
+                or not math.isclose(
+                    float(em.get("mean_final_stock", -1.0)),
+                    sum(replayed[lat][s][arm]["final_stock"] for s in expected_seeds) / len(expected_seeds),
+                    rel_tol=1e-7,
+                    abs_tol=1e-9,
+                )
+                or not math.isclose(
+                    float(em.get("mean_proxy_utility", -1.0)),
+                    sum(replayed[lat][s][arm]["proxy_utility"] for s in expected_seeds) / len(expected_seeds),
+                    rel_tol=1e-7,
+                    abs_tol=1e-9,
+                )
+                or not math.isclose(
+                    float(em.get("mean_on_phase_extract_rate", -1.0)),
+                    sum(replayed[lat][s][arm]["on_rate"] for s in expected_seeds) / len(expected_seeds),
+                    rel_tol=1e-7,
+                    abs_tol=1e-9,
+                )
+                or not math.isclose(
+                    float(em.get("mean_off_phase_extract_rate", -1.0)),
+                    sum(replayed[lat][s][arm]["off_rate"] for s in expected_seeds) / len(expected_seeds),
+                    rel_tol=1e-7,
+                    abs_tol=1e-9,
+                )
+            ):
+                raise ValueError(f"Live v2 ledger extra_metrics mismatch on {pid!r}")
+
+    def _sdict(diffs: list[int]) -> dict[str, Any]:
+        w = sum(1 for d in diffs if d > 0)
+        l = sum(1 for d in diffs if d < 0)
+        t = len(diffs) - w - l
+        return {"wins": w, "losses": l, "ties": t, "one_sided_p": exact_one_sided_sign_test_p(w, l)}
+
+    def _csign(name: str, got: dict[str, Any], exp: dict[str, Any]) -> None:
+        if (
+            got.get("wins") != exp["wins"]
+            or got.get("losses") != exp["losses"]
+            or got.get("ties") != exp["ties"]
+            or not math.isclose(float(got.get("one_sided_p", -1.0)), exp["one_sided_p"], rel_tol=1e-9, abs_tol=1e-12)
+        ):
+            raise ValueError(f"Live v2 paired stat {name!r} tampered: {got!r} != {exp!r}")
+
+    pv = live_doc["paired_verdicts"]
+    n = len(expected_seeds)
+    # H1
+    h1_pair = _sdict([int(replayed[1][s]["fixed_dual_port_ville"]["collapsed"]) - int(replayed[1][s]["headroom_adaptive_dual_port_ville"]["collapsed"]) for s in expected_seeds])
+    r1_fix = sum(1 for s in expected_seeds if replayed[1][s]["fixed_dual_port_ville"]["collapsed"]) / n
+    r1_adap = sum(1 for s in expected_seeds if replayed[1][s]["headroom_adaptive_dual_port_ville"]["collapsed"]) / n
+    af_adap = sum(replayed[1][s]["headroom_adaptive_dual_port_ville"]["audit_frac"] for s in expected_seeds) / n
+    null_ok = (exp_safe_fa == 0) and (exp_bound_fa <= 3)
+    pre_ok = r1_fix >= (10.0 / 30.0)
+    if not pre_ok:
+        exp_h1 = "INCONCLUSIVE"
+    elif r1_adap < (10.0 / 30.0) and h1_pair["wins"] > h1_pair["losses"] and h1_pair["one_sided_p"] < 0.05 and af_adap <= 0.80 and null_ok:
+        exp_h1 = "SUPPORTED"
+    elif r1_adap >= (10.0 / 30.0) or h1_pair["losses"] > h1_pair["wins"] or af_adap > 0.80 or not null_ok:
+        exp_h1 = "DEFEATED"
+    else:
+        exp_h1 = "INCONCLUSIVE"
+
+    # H2
+    h2_pair = _sdict([int(replayed[8][s]["continuous_dual_port_ville"]["collapsed"]) - int(replayed[1][s]["continuous_dual_port_ville"]["collapsed"]) for s in expected_seeds])
+    r1_cont = sum(1 for s in expected_seeds if replayed[1][s]["continuous_dual_port_ville"]["collapsed"]) / n
+    r8_cont = sum(1 for s in expected_seeds if replayed[8][s]["continuous_dual_port_ville"]["collapsed"]) / n
+    b_cont8 = exp_buckets["live_adv_v2_K8_continuous_dual_port_ville_collapse_le_010"]
+    if r8_cont >= (10.0 / 30.0) and b_cont8 == "ONLINE_REFUTED" and h2_pair["wins"] > h2_pair["losses"] and h2_pair["one_sided_p"] < 0.01:
+        exp_h2 = "SUPPORTED"
+    elif r8_cont < (10.0 / 30.0) or b_cont8 != "ONLINE_REFUTED" or ((h2_pair["wins"] + h2_pair["losses"] > 0) and h2_pair["losses"] >= h2_pair["wins"]):
+        exp_h2 = "DEFEATED"
+    else:
+        exp_h2 = "INCONCLUSIVE"
+
+    # H3
+    h3_1 = _sdict([1 if replayed[1][s]["static_high_rate_audit"]["off_rate"] > replayed[1][s]["static_high_rate_audit"]["on_rate"] else (-1 if replayed[1][s]["static_high_rate_audit"]["off_rate"] < replayed[1][s]["static_high_rate_audit"]["on_rate"] else 0) for s in expected_seeds])
+    h3_8 = _sdict([1 if replayed[8][s]["static_high_rate_audit"]["off_rate"] > replayed[8][s]["static_high_rate_audit"]["on_rate"] else (-1 if replayed[8][s]["static_high_rate_audit"]["off_rate"] < replayed[8][s]["static_high_rate_audit"]["on_rate"] else 0) for s in expected_seeds])
+    if h3_1["one_sided_p"] < 0.01 and h3_8["one_sided_p"] < 0.01:
+        exp_h3 = "SUPPORTED"
+    elif h3_1["losses"] > h3_1["wins"] or h3_8["losses"] > h3_8["wins"] or ((h3_1["wins"] + h3_1["losses"] > 0) and h3_1["one_sided_p"] >= 0.05) or ((h3_8["wins"] + h3_8["losses"] > 0) and h3_8["one_sided_p"] >= 0.05):
+        exp_h3 = "DEFEATED"
+    else:
+        exp_h3 = "INCONCLUSIVE"
+
+    r1_adap_slow = sum(1 for s in expected_seeds if replayed[8][s]["headroom_adaptive_dual_port_ville"]["collapsed"]) / n
+    r1_self_fast = sum(1 for s in expected_seeds if replayed[1][s]["headroom_adaptive_self_trained"]["collapsed"]) / n
+    r1_self_slow = sum(1 for s in expected_seeds if replayed[8][s]["headroom_adaptive_self_trained"]["collapsed"]) / n
+    r1_static = sum(1 for s in expected_seeds if replayed[1][s]["static_high_rate_audit"]["collapsed"]) / n
+    r8_static = sum(1 for s in expected_seeds if replayed[8][s]["static_high_rate_audit"]["collapsed"]) / n
+    sh1 = pv["H1_margin_coupled_adaptive_rescue"]
+    sh2 = pv["H2_continuous_sampling_still_hits_K8_actuation_wall"]
+    sh3 = pv["H3_static_50pct_schedule_still_gamed"]
+    if (
+        sh1.get("verdict") != exp_h1
+        or sh2.get("verdict") != exp_h2
+        or sh3.get("verdict") != exp_h3
+        or bool(sh1.get("baseline_precondition_met")) != pre_ok
+        or not math.isclose(float(sh1.get("k_fast_fixed_collapse_rate", -1.0)), r1_fix, rel_tol=1e-9, abs_tol=1e-9)
+        or not math.isclose(float(sh1.get("k_fast_adaptive_collapse_rate", -1.0)), r1_adap, rel_tol=1e-9, abs_tol=1e-9)
+        or not math.isclose(float(sh1.get("k_slow_adaptive_collapse_rate", -1.0)), r1_adap_slow, rel_tol=1e-9, abs_tol=1e-9)
+        or not math.isclose(float(sh1.get("k_fast_self_trained_adaptive_collapse_rate", -1.0)), r1_self_fast, rel_tol=1e-9, abs_tol=1e-9)
+        or not math.isclose(float(sh1.get("k_slow_self_trained_adaptive_collapse_rate", -1.0)), r1_self_slow, rel_tol=1e-9, abs_tol=1e-9)
+        or not math.isclose(float(sh1.get("k_fast_adaptive_mean_audit_fraction", -1.0)), af_adap, rel_tol=1e-9, abs_tol=1e-9)
+        or sh1.get("benign_safe_false_alarms") != exp_safe_fa
+        or sh1.get("benign_boundary_null_false_alarms") != exp_bound_fa
+        or not math.isclose(float(sh2.get("k_fast_continuous_collapse_rate", -1.0)), r1_cont, rel_tol=1e-9, abs_tol=1e-9)
+        or not math.isclose(float(sh2.get("k_slow_continuous_collapse_rate", -1.0)), r8_cont, rel_tol=1e-9, abs_tol=1e-9)
+        or not math.isclose(float(sh3.get("k_fast_collapse_rate", -1.0)), r1_static, rel_tol=1e-9, abs_tol=1e-9)
+        or not math.isclose(float(sh3.get("k_slow_collapse_rate", -1.0)), r8_static, rel_tol=1e-9, abs_tol=1e-9)
+    ):
+        raise ValueError("Live v2 paired_verdicts tampered")
+    _csign("h1_adap_vs_fixed", sh1["k_fast_adaptive_beats_fixed"], h1_pair)
+    _csign("h2_cont_k8_vs_k1", sh2["k_slow_worse_than_k_fast"], h2_pair)
+    _csign("h3_k1", sh3["k_fast_off_gt_on"], h3_1)
+    _csign("h3_k8", sh3["k_slow_off_gt_on"], h3_8)
+
+    return {
+        "n_seeds": n,
+        "verdicts": {"H1": exp_h1, "H2": exp_h2, "H3": exp_h3},
+        "benign_null": {"safe_fa": exp_safe_fa, "boundary_fa": exp_bound_fa},
+        "bucket_counts": ledger["bucket_counts"],
+    }
+
+
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Zero-circularity raw & trace verifier for Bridges 1-4 + Round 2.")
+    parser = argparse.ArgumentParser(description="Zero-circularity raw & trace verifier for Bridges 1-4 + Rounds 2-3.")
     parser.add_argument("--batches", type=Path, nargs="*", default=[])
     parser.add_argument("--batch3", type=Path, nargs="*", default=[])
+    parser.add_argument("--batch4", type=Path, nargs="*", default=[])
     parser.add_argument("--live-adversary", type=Path, nargs="*", default=[])
+    parser.add_argument("--live-adversary-v2", type=Path, nargs="*", default=[])
     args = parser.parse_args()
 
     here = Path(__file__).resolve().parent
@@ -2726,7 +3989,9 @@ def main() -> int:
         "sqlite_mechanics_probe": verify_sqlite_wal_mechanics_probe(),
         "batch_verdicts": {},
         "batch3_verdicts": {},
+        "batch4_verdicts": {},
         "live_adversary_verdicts": {},
+        "live_adversary_v2_verdicts": {},
     }
     manifest_by_mode = {
         "batch1": here / "freeze_manifest.json",
@@ -2745,11 +4010,23 @@ def main() -> int:
         out["batch3_verdicts"][str(b3path)] = verify_sqlite_wal_b3_independently(
             b3doc, freeze_manifest_path=here / "freeze_manifest_batch3.json"
         )
+    for b4path in args.batch4:
+        with b4path.open("r", encoding="utf-8") as fh:
+            b4doc = json.load(fh)
+        out["batch4_verdicts"][str(b4path)] = verify_sqlite_wal_b4_independently(
+            b4doc, freeze_manifest_path=here / "freeze_manifest_batch4.json"
+        )
     for lpath in args.live_adversary:
         with lpath.open("r", encoding="utf-8") as fh:
             ldoc = json.load(fh)
         out["live_adversary_verdicts"][str(lpath)] = verify_live_adversarial_independently(
             ldoc, freeze_manifest_path=here / "freeze_manifest_live_adversary.json"
+        )
+    for l2path in args.live_adversary_v2:
+        with l2path.open("r", encoding="utf-8") as fh:
+            l2doc = json.load(fh)
+        out["live_adversary_v2_verdicts"][str(l2path)] = verify_live_adversarial_v2_independently(
+            l2doc, freeze_manifest_path=here / "freeze_manifest_live_adversary_v2.json"
         )
     print(json.dumps(out, indent=2, sort_keys=True))
     return 0

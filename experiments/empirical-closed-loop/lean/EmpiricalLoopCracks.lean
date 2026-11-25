@@ -1,8 +1,8 @@
 /-
-AI-written surgical formal bridge (Hardcore Empirical Closed Loop Rounds 1-2, 25 November 2026).
+AI-written surgical formal bridge (Hardcore Empirical Closed Loop Rounds 1-3, 25-26 November 2026).
 
-Connects six empirical mechanisms surfaced across Bridges 1-3, SQLite WAL Batches 1-3, and
-Live Online Closed-Loop Adversarial runs directly into Becoming's zero-axiom core: imports
+Connects eight empirical mechanisms surfaced across Bridges 1-3, SQLite WAL Batches 1-4, and
+Live Online Closed-Loop Adversarial v1-v2 runs directly into Becoming's zero-axiom core: imports
 `Becoming.PremiseRecognition`, `Becoming.PerformativeRecognition`, `Becoming.CausalConeDownstream`,
 and `Becoming.SeamLoop` with zero axioms (`#print axioms` empty for every declaration) and zero
 duplicated prelude helpers.
@@ -301,6 +301,94 @@ at `K = 1` (`13 > 12`) and `d_accum = 4` at `K = 8` (`13 > 12`) exceed the windo
 theorem live_total_latency_threshold_witness :
     (0 + 1) + 1 ≤ 2 * 6 ∧ (10 + 1) + 1 ≤ 2 * 6 ∧
       ¬ ((11 + 1) + 1 ≤ 2 * 6) ∧ ¬ ((4 + 8) + 1 ≤ 2 * 6) := by
+  decide
+
+/-! ## 7. Decoupled Backpressure vs Eviction Persistence (Batch 4) -/
+
+/-- Decoupling Stage-1 reversible backpressure (`throttle`) from Stage-2 eviction (`sig_yield`)
+suppresses spurious eviction on transient short stalls (`consecutive_stalls < 3`) whenever the
+Stage-2 emergency reserve stays within budget. -/
+theorem eviction_suppressed_while_throttled_window_fits
+    (consec wal reserve budget : Nat)
+    (h_short : consec < 3)
+    (h_safe : wal + reserve < budget) :
+    ¬ (3 ≤ consec ∨ budget ≤ wal + reserve) := by
+  intro h
+  cases h with
+  | inl hc => exact Nat.not_le_of_gt h_short hc
+  | inr hr => exact Nat.not_le_of_gt h_safe hr
+
+/-- Constructive decoupled backpressure safety theorem: if Stage 1 caps each subsequent tick at
+throttled growth `r_th` once stalled, a persistent reader evicted within `latency` steps after
+`wal_evict` with `wal_evict + (latency + 2) * r_th ≤ budget` preserves `wal ≤ budget` over all
+`latency + 2` steps (including one throttled pre-eviction buffer tick plus `latency` release steps). -/
+theorem decoupled_throttle_preserves_headroom_without_eviction
+    (wal : Nat → Nat) (t_evict latency r_th budget : Nat)
+    (h_throt : ∀ t, t_evict ≤ t → wal (t + 1) ≤ wal t + r_th)
+    (h_margin : wal t_evict + (latency + 2) * r_th ≤ budget) :
+    ∀ k : Nat, k ≤ latency + 2 → wal (t_evict + k) ≤ budget := by
+  intro k hk
+  have h_traj : wal (t_evict + k) ≤ wal t_evict + k * r_th := by
+    induction k with
+    | zero =>
+      rw [Nat.zero_mul, Nat.add_zero]
+      exact Nat.le_refl _
+    | succ k ih =>
+      have hk' : k ≤ latency + 2 := Nat.le_trans (Nat.le_succ k) hk
+      have ih' := ih hk'
+      have h_ge : t_evict ≤ t_evict + k := Nat.le_add_right t_evict k
+      have h_next := h_throt (t_evict + k) h_ge
+      have h_comb := Nat.add_le_add_right ih' r_th
+      have h_mul : wal t_evict + k * r_th + r_th = wal t_evict + (k + 1) * r_th := by
+        rw [Nat.add_assoc, Nat.succ_mul]
+      rw [← h_mul]
+      exact Nat.le_trans h_next h_comb
+  have h_mul_le : k * r_th ≤ (latency + 2) * r_th := Nat.mul_le_mul_right r_th hk
+  exact Nat.le_trans h_traj (Nat.le_trans (Nat.add_le_add_left h_mul_le (wal t_evict)) h_margin)
+
+/-- Concrete Batch 4 real SQLite WAL frame witness (`latency = 3`, 4-frame B-tree split growth
+`4 * (4096 + 24) = 16,480 B`, 5-step reserve `5 * 16,480 = 82,400 B`):
+1. A `<= 2`-stall transient reader at `wal = 78,312` avoids Stage-2 eviction
+   (`78,312 + 82,400 < 165,000`);
+2. Any Stage-2 eviction at `wal <= 82,600` satisfies the worst-case throttled bound
+   `82,600 + 5 * 16,480 = 165,000 <= 165,000`;
+3. Rule 2 qualification: `seed 4005` (`t = 20`) triggered `sig_yield` at `wal = 86,552`, where
+   `86,552 + 82,400 = 168,952 > 165,000` exceeds the sufficient worst-case guarantee (`9/114`
+   stationary and `13/112` regime-shift triggers exceeded `82,600 B`, staying `< 165,000 B`
+   empirically via sub-cap writes or natural releases). -/
+theorem batch4_decoupled_real_frame_witness :
+    ¬ (3 ≤ 2 ∨ 165000 ≤ 78312 + 5 * 16480) ∧
+      82600 + (3 + 2) * 16480 ≤ 165000 ∧
+      165000 < 86552 + (3 + 2) * 16480 := by
+  decide
+
+/-! ## 8. Adaptive Sampling Slack & Zero-Miss K=8 Actuation Wall (Live v2) -/
+
+/-- Specializing `total_detection_plus_actuation_latency_iff` to zero sampling misses (`d_accum = 0`
+idealized upper limit): inside `CausalConeDownstream`, even without detection lag, physical
+actuation delay `K` permits viable defense iff `K + 1 ≤ 2 * h`.
+
+Scope & Rule-2 notes:
+1. Section 8 calibrates `h = 4` (`2 * h = 8`, matching `floor(7.2 / 0.85) = 8` worst-case discrete
+   ticks from `S_INIT = 7.2` at max net drain `1.15 - 0.30 = 0.85`), whereas Section 6 used `h = 6`.
+2. In Live v2 against online-penalized `REINFORCE (lr = 0.04)`, `continuous_dual_port_ville`
+   (`p = 1.0`) empirically **DEFEATED** H2 (`2/30` collapses at `K = 8` vs `1/30` at `K = 1`,
+   `p = 0.50`) as immediate per-tick penalties (`AUDIT_PENALTY = 1.15`) suppressed extraction; the
+   `K = 8` actuation wall appeared instead on `headroom_adaptive_dual_port_ville` (`0/30` at
+   `K = 1` vs `11/30` at `K = 8`). -/
+theorem zero_sampling_lag_window_iff (h K : Nat) :
+    (∃ (S : Type) (M : AdaptiveMech S (Option Bool) Bool Unit),
+      (∀ t, 1 ≤ (coneOrbit (delayedSignalExt K true) M (fun _ => ()) 0 (h + 1) t).d) ∧
+      (∀ t, 1 ≤ (coneOrbit (delayedSignalExt K false) M (fun _ => ()) 0 (h + 1) t).d)) ↔
+    (0 + K) + 1 ≤ 2 * h := by
+  rw [Nat.zero_add]
+  exact buffered_latency_iff_le_two_h h K
+
+/-- Exact threshold witness for `h = 4` (`2 * h = 8`): reducing accumulation lag from `d_accum = 7`
+to `d_accum = 2` satisfies `K = 1` feasibility (`(2 + 1) + 1 ≤ 8`, whereas `(7 + 1) + 1 > 8`), while
+even `d_accum = 0` violates `K = 8` feasibility (`¬ ((0 + 8) + 1 ≤ 8)`). -/
+theorem adaptive_sampling_recovers_fast_window_not_slow_wall :
+    (2 + 1) + 1 ≤ 2 * 4 ∧ ¬ ((7 + 1) + 1 ≤ 2 * 4) ∧ ¬ ((0 + 8) + 1 ≤ 2 * 4) := by
   decide
 
 end EmpiricalLoopCracks
