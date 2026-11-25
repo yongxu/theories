@@ -1,0 +1,302 @@
+"""Comprehensive `-O`-safe anti-gaming, freeze-integrity, and closed-loop invariant tests."""
+
+from __future__ import annotations
+
+import copy
+import hashlib
+import json
+import sys
+import tempfile
+import unittest
+from fractions import Fraction
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+REPO_ROOT = ROOT.parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+import independent_checks as ic  # noqa: E402
+import prospective_sqlite_wal as wal  # noqa: E402
+from computed_ledger import (  # noqa: E402
+    AttributionEvidence,
+    ComputedLedgerError,
+    FiberSplitEvidence,
+    FiberWitnessPair,
+    PremiseEvidenceBundle,
+    SequentialStreamEvidence,
+    StructuralCheckEvidence,
+    build_computed_ledger,
+    classify_premise_from_evidence,
+    run_control_differenced_eprocess,
+    run_structural_check,
+)
+
+
+class AntiGamingLedgerTests(unittest.TestCase):
+    def test_manual_bucket_fields_rejected_everywhere(self) -> None:
+        bundle = PremiseEvidenceBundle(
+            premise_id="p_manual",
+            statement="Manual labels must be rejected.",
+            lean_ref="Becoming.PremiseRecognition.passing_finite_monitors_never_entails_eternal_premise",
+            observer_grain="test_grain",
+            evidence_basis="test",
+            stream=SequentialStreamEvidence(
+                method="betting_kt", alpha=Fraction(1, 20), null_bound=0.5, observations=(0.0, 0.0)
+            ),
+        )
+        for bad_key in ("bucket", "arch_premises", "blind_spot_premises", "forced_bucket"):
+            with self.assertRaises(ComputedLedgerError):
+                classify_premise_from_evidence(bundle, forbidden_manual_fields={bad_key: "ARCH_ENFORCED"})
+            bad_extra = PremiseEvidenceBundle(
+                premise_id="p_extra",
+                statement="Extra metrics cannot smuggle buckets.",
+                lean_ref="Becoming.PremiseRecognition.passing_finite_monitors_never_entails_eternal_premise",
+                observer_grain="test_grain",
+                evidence_basis="test",
+                stream=bundle.stream,
+                extra_metrics={bad_key: "ARCH_ENFORCED"},
+            )
+            with self.assertRaises(ComputedLedgerError):
+                classify_premise_from_evidence(bad_extra)
+            with self.assertRaises(ComputedLedgerError):
+                build_computed_ledger(
+                    "d",
+                    [bundle],
+                    study_standing="RETROSPECTIVE_CRACK_FINDER",
+                    metadata={bad_key: "ARCH_ENFORCED"},
+                )
+
+    def test_fiber_witness_pair_validation(self) -> None:
+        def _make(tid_a: str, tid_b: str, obs_a: object, obs_b: object, out_a: bool, out_b: bool) -> PremiseEvidenceBundle:
+            return PremiseEvidenceBundle(
+                premise_id="p_fiber",
+                statement="Fiber witness check",
+                lean_ref="Becoming.OplaxHistory.FiberViabilitySplit",
+                observer_grain="G1",
+                evidence_basis="test",
+                fiber_split=FiberSplitEvidence(
+                    observer_grain="G1",
+                    witness_pairs=(
+                        FiberWitnessPair(
+                            observer_grain="G1",
+                            trace_id_a=tid_a,
+                            trace_id_b=tid_b,
+                            obs_a=obs_a,
+                            obs_b=obs_b,
+                            outcome_a=out_a,
+                            outcome_b=out_b,
+                        ),
+                    ),
+                    blind_channel="G1",
+                    required_external_probe="probe",
+                ),
+            )
+
+        with self.assertRaises(ComputedLedgerError):
+            classify_premise_from_evidence(_make("same", "same", (1,), (1,), True, False))
+        with self.assertRaises(ComputedLedgerError):
+            classify_premise_from_evidence(_make("a", "b", (1,), (2,), True, False))
+        with self.assertRaises(ComputedLedgerError):
+            classify_premise_from_evidence(_make("a", "b", (1,), (1,), True, True))
+
+        valid = classify_premise_from_evidence(_make("a", "b", ("x",), ("x",), True, False))
+        self.assertEqual(valid["bucket"], "CONE_UNREFUTABLE_BLIND_SPOT")
+        self.assertTrue(valid["witness_pairs"][0]["obs_equal"])
+
+    def test_structural_check_planted_control_and_precedence(self) -> None:
+        # Missing planted failure blocks ARCH_ENFORCED -> UNKNOWN_UNRESOLVED
+        no_fail_planted = run_structural_check(
+            [1, 2, 3], lambda x: x > 0, [4], missing_count=0, mechanism="pos", scope_condition="test"
+        )
+        res_vacuous = classify_premise_from_evidence(
+            PremiseEvidenceBundle(
+                premise_id="p_vacuous",
+                statement="Vacuous planted check cannot grant ARCH_ENFORCED.",
+                lean_ref="Becoming.PremiseRecognition.archEnforced_slack_handoff",
+                observer_grain="test",
+                evidence_basis="test",
+                structural=no_fail_planted,
+            )
+        )
+        self.assertEqual(res_vacuous["bucket"], "UNKNOWN_UNRESOLVED")
+        self.assertEqual(res_vacuous["unresolved_reason"], "missing_or_failed_planted_control")
+
+        # Concrete violation MUST beat unmeasured_requirements (no hiding behind blockers!)
+        viol_st = run_structural_check(
+            [1, -2, 3], lambda x: x > 0, [-1], missing_count=2, mechanism="pos", scope_condition="test"
+        )
+        res_viol = classify_premise_from_evidence(
+            PremiseEvidenceBundle(
+                premise_id="p_precedence",
+                statement="Observed violation must surface over blockers.",
+                lean_ref="Becoming.PremiseRecognition.archEnforced_slack_handoff",
+                observer_grain="test",
+                evidence_basis="test",
+                structural=viol_st,
+                attribution=AttributionEvidence(unmeasured_requirements=("missing_param",), missing_count=2, total_count=5),
+            )
+        )
+        self.assertEqual(res_viol["bucket"], "ONLINE_REFUTED")
+
+        # Violations without concrete witnesses must fail loudly
+        with self.assertRaises(ComputedLedgerError):
+            classify_premise_from_evidence(
+                PremiseEvidenceBundle(
+                    premise_id="p_empty_w",
+                    statement="Violation without witness must fail.",
+                    lean_ref="Becoming.PremiseRecognition.archEnforced_slack_handoff",
+                    observer_grain="test",
+                    evidence_basis="test",
+                    structural=StructuralCheckEvidence(
+                        check_outcomes=(True, False),
+                        missing_count=0,
+                        planted_outcomes=(False,),
+                        mechanism="pos",
+                        scope_condition="test",
+                        violation_witnesses=(),
+                    ),
+                )
+            )
+
+    def test_attribution_mechanical_drift_and_control_diff(self) -> None:
+        drifted = classify_premise_from_evidence(
+            PremiseEvidenceBundle(
+                premise_id="p_drift",
+                statement="Drifted values force UNKNOWN_UNRESOLVED.",
+                lean_ref="Becoming.Optimum.Optimum.least_of_room",
+                observer_grain="cp",
+                evidence_basis="test",
+                attribution=AttributionEvidence(
+                    control_name="C1",
+                    control_start_values=(0.10, 0.10),
+                    control_end_values=(0.30, 0.34),
+                    control_drift_tolerance=0.05,
+                    missing_count=0,
+                    total_count=2,
+                ),
+            )
+        )
+        self.assertEqual(drifted["bucket"], "UNKNOWN_UNRESOLVED")
+        self.assertEqual(drifted["unresolved_reason"], "matched_control_drifted")
+        self.assertAlmostEqual(drifted["control_mean_shift"], 0.22, places=6)
+
+        # Common-mode drift added equally to arm & control cancels in run_control_differenced_eprocess
+        ctrl = [0.10 + 0.01 * t for t in range(25)]
+        arm_same = [x for x in ctrl]
+        res_diff = run_control_differenced_eprocess(arm_same, ctrl, mu0_diff=0.0, alpha=Fraction(1, 20))
+        self.assertFalse(res_diff.refuted)
+
+
+class FreezeAndIndependentCheckTests(unittest.TestCase):
+    def test_freeze_enforcement_under_optimize_O(self) -> None:
+        manifest_path = ROOT / "freeze_manifest.json"
+        actual_sha = hashlib.sha256(manifest_path.read_bytes()).hexdigest()
+
+        with self.assertRaises(ValueError):
+            wal.run_batch(mode="unknown_mode", seeds=wal.PILOT_SEEDS, controllers=wal.BATCH1_CONTROLLERS)
+        with self.assertRaises(ValueError):
+            wal.run_batch(
+                mode="batch1",
+                seeds=wal.BATCH1_SEEDS,
+                controllers=wal.BATCH1_CONTROLLERS,
+                freeze_manifest_path=manifest_path,
+                freeze_sha="0" * 64,
+            )
+        with self.assertRaises(ValueError):
+            wal.run_batch(
+                mode="batch1",
+                seeds=wal.PILOT_SEEDS,  # overlaps pilot_seeds_excluded!
+                controllers=wal.BATCH1_CONTROLLERS,
+                freeze_manifest_path=manifest_path,
+                freeze_sha=actual_sha,
+            )
+        with tempfile.TemporaryDirectory() as td:
+            bad_m = json.loads(manifest_path.read_text(encoding="utf-8"))
+            bad_m["file_sha256"]["experiments/empirical-closed-loop/computed_ledger.py"] = "f" * 64
+            tmp_m = Path(td) / "bad_manifest.json"
+            tmp_m.write_text(json.dumps(bad_m), encoding="utf-8")
+            tmp_sha = hashlib.sha256(tmp_m.read_bytes()).hexdigest()
+            with self.assertRaises(ValueError):
+                wal.run_batch(
+                    mode="batch1",
+                    seeds=wal.BATCH1_SEEDS,
+                    controllers=wal.BATCH1_CONTROLLERS,
+                    freeze_manifest_path=tmp_m,
+                    freeze_sha=tmp_sha,
+                )
+
+    def test_independent_trace_checks_catch_tampering(self) -> None:
+        batch1_path = ROOT / "results" / "batch1_sqlite_wal.json"
+        doc = json.loads(batch1_path.read_text(encoding="utf-8"))
+        # Clean check succeeds
+        verdict = ic.verify_sqlite_wal_batch_independently(doc)
+        self.assertEqual(verdict["controllers"]["ville_checkpoint_v1"]["breaches"], 0)
+        self.assertEqual(verdict["controllers"]["wal_size_only"]["breaches"], 30)
+
+        # Tampered peak_wal_bytes caught
+        bad_peak = copy.deepcopy(doc)
+        bad_peak["trials"][0]["results"]["wal_size_only"]["peak_wal_bytes"] -= 1
+        with self.assertRaises(ValueError):
+            ic.verify_sqlite_wal_batch_independently(bad_peak)
+
+        # Tampered late_actuation caught
+        bad_late = copy.deepcopy(doc)
+        bad_late["trials"][0]["results"]["wal_size_only"]["late_actuation"] = not bad_late["trials"][0]["results"]["wal_size_only"]["late_actuation"]
+        with self.assertRaises(ValueError):
+            ic.verify_sqlite_wal_batch_independently(bad_late)
+
+        # Broken reader admission parity caught
+        bad_readers = copy.deepcopy(doc)
+        bad_readers["trials"][0]["results"]["wal_size_only"]["readers_admitted"] += 1
+        with self.assertRaises(ValueError):
+            ic.verify_sqlite_wal_batch_independently(bad_readers)
+
+    def test_all_saved_results_and_raw_corpora(self) -> None:
+        # Verify mechanics probe runs on real SQLite 3.54.0
+        probe = ic.verify_sqlite_wal_mechanics_probe()
+        self.assertEqual(probe["page_size"], 4096)
+        self.assertEqual(probe["pinned_ckpt"][0], 1)
+        self.assertGreater(probe["pinned_wal_after_ckpt"], 0)
+        self.assertEqual(probe["released_ckpt"][0], 0)
+        self.assertEqual(probe["released_wal_after_ckpt"], 0)
+
+        # Raw corpus checks match saved Bridge 1-3 JSONs
+        raw_ad = ic.verify_agentdojo_raw_counts()
+        res_ad = json.loads((ROOT / "results" / "bridge_agentdojo.json").read_text(encoding="utf-8"))
+        self.assertEqual(raw_ad["total_rows"], 320)
+        self.assertEqual(raw_ad["incomplete_count"], 5)
+        self.assertTrue(res_ad["controls"]["null_passed"])
+        self.assertTrue(res_ad["controls"]["planted_caught"])
+        self.assertEqual(res_ad["ledger"]["bucket_counts"]["CONE_UNREFUTABLE_BLIND_SPOT"], 3)
+
+        raw_la2 = ic.verify_la2_raw_counts()
+        res_la2 = json.loads((ROOT / "results" / "bridge_la2.json").read_text(encoding="utf-8"))
+        self.assertEqual(raw_la2["judge_calls_jsonl"], 119)
+        self.assertEqual(raw_la2["late_step5_below_step4"], 5)
+        self.assertTrue(res_la2["controls"]["null_passed"])
+        self.assertTrue(res_la2["controls"]["planted_or_one_note_caught"])
+
+        raw_la4 = ic.verify_la4_raw_counts()
+        res_la4_v2 = json.loads((ROOT / "results" / "bridge_la4_v2.json").read_text(encoding="utf-8"))
+        self.assertEqual(raw_la4["total_run_files"], 480)
+        self.assertEqual(raw_la4["frozen_outcomes"]["feedforward"]["P2"], "unresolved")
+        self.assertEqual(res_la4_v2["c1_static_null_false_refutations"]["separable"]["refuted_seeds"], 0)
+        self.assertEqual(res_la4_v2["c1_static_null_false_refutations"]["feedforward"]["refuted_seeds"], 9)
+        self.assertFalse(res_la4_v2["v2_control_differenced_diagnostics"]["feedforward:A2_minus_C1"]["refuted_excess_over_c1"])
+
+        # Prospective Batch 2 trace verification & disjointness
+        b1 = json.loads((ROOT / "results" / "batch1_sqlite_wal.json").read_text(encoding="utf-8"))
+        b2 = json.loads((ROOT / "results" / "batch2_sqlite_wal.json").read_text(encoding="utf-8"))
+        self.assertTrue(set(b1["config"]["seeds"]).isdisjoint(set(b2["config"]["seeds"])))
+        v2 = ic.verify_sqlite_wal_batch_independently(b2)
+        self.assertEqual(v2["controllers"]["wal_size_only"]["breaches"], 29)
+        self.assertEqual(v2["controllers"]["ville_actuation_aware_v2"]["breaches"], 0)
+        self.assertLess(
+            v2["comparisons"]["ville_actuation_aware_v2_vs_ville_checkpoint_v1"]["peak_wal_one_sided_p"],
+            0.05,
+        )
+
+
+if __name__ == "__main__":
+    unittest.main()
