@@ -1,0 +1,196 @@
+{
+  "schema_version": 2,
+  "id": "performative-and-goodharted-recognition",
+  "title": {
+    "en": "Performative facade compliance, probe-schedule gaming, and anti-gaming ports"
+  },
+  "kind": "theorem",
+  "status": "recorded-checked",
+  "family": "F04",
+  "reviewed_at_utc": "2026-11-25T07:50:00+00:00",
+  "statement": {
+    "en": "Any finite-horizon observation auditor or known static probe schedule accepting an honest viable plant also accepts a substrate-draining facade; private challenges, joint split-evidence cross-checks, and port effort ratios separate facades before collapse while leaving ethics open."
+  },
+  "laws": [
+    {
+      "en": "On a two-channel adaptive plant, honest operation stays inside Viability.Kernel while a facade mirrors every observation through horizon T, inflates proxy yield, and drains substrate to zero, inducing an explicit FiberViabilitySplit that forces any deterministic finite-horizon auditor accepting honest runs to accept the facade (witnessed at R0=2, T=2).",
+      "declarations": [
+        "Becoming.PerformativeRecognition.PlantState",
+        "Becoming.PerformativeRecognition.honestPlant_kernel",
+        "Becoming.PerformativeRecognition.obsPrefix_eq_of_agree",
+        "Becoming.PerformativeRecognition.goodharted_premise_satisfaction_impossibility",
+        "Becoming.PerformativeRecognition.facadePlant_not_kernel",
+        "Becoming.PerformativeRecognition.goodharted_witness_R2_T2"
+      ]
+    },
+    {
+      "en": "Any publicly known deterministic probe schedule with at least R0 unprobed steps before horizon H admits a schedule-aware facade passing every probed step while draining substrate to zero, whereas an unannounced private binary challenge catches every challenge-blind facade while positive substrate remains and preserves the honest viability kernel.",
+      "declarations": [
+        "Becoming.PerformativeRecognition.honestSchedProc_kernel",
+        "Becoming.PerformativeRecognition.static_probe_schedule_gamed",
+        "Becoming.PerformativeRecognition.static_probe_schedule_witness_R2_H4",
+        "Becoming.PerformativeRecognition.honestChallengeProc_kernel",
+        "Becoming.PerformativeRecognition.private_challenge_catches_facade_before_collapse"
+      ]
+    },
+    {
+      "en": "Over binary pair witnesses joined to EndogenousDetectionRace.exchange, every single-channel and redundant-pair auditor receives identical 50/50 marginals on honest and facade pairs and fails to separate them, while joint cross-checking separates all honest pairs from all facade pairs in one step.",
+      "declarations": [
+        "Becoming.PerformativeRecognition.split_facade_beats_single_and_redundant_auditors",
+        "Becoming.PerformativeRecognition.split_facade_endogenous_detection_join"
+      ]
+    },
+    {
+      "en": "Over natural-number effort parameters, honest continuation beats facade forging across m independent ports iff m >= (effortKeep - effortBase) / effortFake + 1 (witnessed sharply at (10, 2, 3) giving m* = 3), while strategic anti-gaming thresholds still leave unrestricted ethical significance unentailed.",
+      "declarations": [
+        "Becoming.PerformativeRecognition.anti_gaming_port_threshold_iff",
+        "Becoming.PerformativeRecognition.facade_effort_le_keep_of_le_threshold",
+        "Becoming.PerformativeRecognition.effort_ratio_witness_10_2_3",
+        "Becoming.PerformativeRecognition.cfgWitness10_2_3_met",
+        "Becoming.PerformativeRecognition.performative_recognition_metaethical_firewall"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "en": "Zero-axiom Lean Init core over discrete steps, deterministic finite-horizon observation auditors, and binary pair witnesses."
+    },
+    {
+      "en": "Private-challenge detection assumes the facade cannot read the secret challenge bit c before responding and that positive substrate remains when probed; anti-gaming effort thresholds assume additive independent per-port forging effort."
+    }
+  ],
+  "does_not_show": [
+    {
+      "kind": "correspondence",
+      "en": "That any actual system's challenge channel remains secret, that ports stay non-colluding, or that empirical forging effort scales linearly with port count (recognition, Rule 2)."
+    },
+    {
+      "kind": "non-implication",
+      "en": "That meeting an anti-gaming effort threshold derives unconditional ethical concern.",
+      "witness": "Becoming.PerformativeRecognition.performative_recognition_metaethical_firewall"
+    },
+    {
+      "kind": "scope",
+      "en": "Randomized cryptographic commitments or adaptive Bayesian adversaries with partial leakage of the challenge bit."
+    }
+  ],
+  "counterexamples": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PerformativeRecognition.lean",
+      "detail": {
+        "en": "goodharted_witness_R2_T2 and static_probe_schedule_witness_R2_H4 exhibit collapsing facades passing every horizon or scheduled check, and split_facade_beats_single_and_redundant_auditors exhibits split facades defeating all single and redundant auditors."
+      }
+    }
+  ],
+  "standard_boundaries": [
+    "no-ethical-premise",
+    "no-evaluation",
+    "discrete-steps",
+    "formal-not-empirical",
+    "names-provisional",
+    "omission-not-refutation"
+  ],
+  "validation_scope": {
+    "en": "AI-written; verified inside the 0-axiom Init-only core closure with Lean 4.29.1 (becoming-checks/20261125T073030.514409Z): 33 theorems, 77 declarations, 0 nonempty axioms, 0 warnings. Cross-checked by 6/6 Lean tamper tests (test_rule2_recognition_tampers.py) and live facade audits in RULE2-RECOGNITION-NOTE.md. Unread by humans."
+  },
+  "next_delta": {
+    "en": "Human read by Ren; model partial challenge leakage and correlated port collusion in continuous or probabilistic settings."
+  },
+  "correspondence": {
+    "en": "Reading (AI-written): formalizes Goodharted premise compliance when an audited system steers toward known recognition checks, isolating unannounced private challenges, cross-port consistency, and independent port effort ratios as structural defenses that still leave ethics unforced."
+  },
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PerformativeRecognition.lean",
+  "aliases": [
+    "Becoming.PerformativeRecognition.goodharted_premise_satisfaction_impossibility",
+    "Becoming.PerformativeRecognition.private_challenge_catches_facade_before_collapse",
+    "Becoming.PerformativeRecognition.anti_gaming_port_threshold_iff"
+  ],
+  "dependencies": [
+    {
+      "id": "premise-recognition-envelope-and-refutability",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Reuses PremiseRecognition.boolEq and boolEq_true_iff in private-challenge separation."
+      }
+    },
+    {
+      "id": "endogenous-detection-before-capture-lock",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Joins split-facade cross-checking directly to EndogenousDetectionRace.exchange and split_marginal_count_eq."
+      }
+    },
+    {
+      "id": "oplax-history-comparison-and-relational-loss",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Invokes OplaxHistory.FiberViabilitySplit and fiberSplit_refutes_macro_viability_soundness on finite-horizon histories."
+      }
+    },
+    {
+      "id": "dynamical-scope-and-reciprocal-stability",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Reuses ScopeDynamics.scopeLaw_cannot_entail_unrestricted and scopeLaw_admits_rival in the metaethical firewall."
+      }
+    }
+  ],
+  "related": [],
+  "references": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PerformativeRecognition.lean",
+      "role": "proof",
+      "sha256": "872580d5beb2426ee40aa0ce1a7db8c3af65b6932c73b4198e99f09002cad166",
+      "declarations": [
+        "Becoming.PerformativeRecognition.PlantState",
+        "Becoming.PerformativeRecognition.anti_gaming_port_threshold_iff",
+        "Becoming.PerformativeRecognition.cfgWitness10_2_3_met",
+        "Becoming.PerformativeRecognition.effort_ratio_witness_10_2_3",
+        "Becoming.PerformativeRecognition.facadePlant_not_kernel",
+        "Becoming.PerformativeRecognition.facade_effort_le_keep_of_le_threshold",
+        "Becoming.PerformativeRecognition.goodharted_premise_satisfaction_impossibility",
+        "Becoming.PerformativeRecognition.goodharted_witness_R2_T2",
+        "Becoming.PerformativeRecognition.honestChallengeProc_kernel",
+        "Becoming.PerformativeRecognition.honestPlant_kernel",
+        "Becoming.PerformativeRecognition.honestSchedProc_kernel",
+        "Becoming.PerformativeRecognition.obsPrefix_eq_of_agree",
+        "Becoming.PerformativeRecognition.performative_recognition_metaethical_firewall",
+        "Becoming.PerformativeRecognition.private_challenge_catches_facade_before_collapse",
+        "Becoming.PerformativeRecognition.split_facade_beats_single_and_redundant_auditors",
+        "Becoming.PerformativeRecognition.split_facade_endogenous_detection_join",
+        "Becoming.PerformativeRecognition.static_probe_schedule_gamed",
+        "Becoming.PerformativeRecognition.static_probe_schedule_witness_R2_H4"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261125T073030.514409Z/verification.json",
+      "role": "receipt",
+      "sha256": "509c7d6b116b3cb4719c9ef18cba62cce5e1329316beaa37e6e06a79978aa22c",
+      "declarations": []
+    },
+    {
+      "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/rule2-recognition-2026-11-25/RULE2-RECOGNITION-NOTE.md",
+      "role": "review",
+      "sha256": "3e3d9b034fbce3da19e8e7db9099c43039a9980362d47969ea5794a5ecb5070a"
+    },
+    {
+      "path": "experiments/hard-unknowns/test_rule2_recognition_tampers.py",
+      "role": "integration",
+      "sha256": "042f25d1f47580068f650ee2e54c2a4a79e9bc91887b363ba00ea6fe77ef7e7e"
+    }
+  ],
+  "proof_bindings": [
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PerformativeRecognition.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261125T073030.514409Z/verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.PerformativeRecognition",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    }
+  ],
+  "history": [
+    {
+      "en": "25 November 2026 (Wave III Core Convergence): registered promoted core module Becoming.PerformativeRecognition (33 theorems, 77 declarations, 0 axioms, core receipt becoming-checks/20261125T073030.514409Z, RULE2-RECOGNITION-NOTE.md, and 6/6 tamper suite). AI-written."
+    }
+  ]
+}

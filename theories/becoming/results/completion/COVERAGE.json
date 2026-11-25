@@ -281,7 +281,11 @@
         "oplax-history-comparison-and-relational-loss",
         "observational-fidelity-and-multi-regime-error",
         "finite-mode-survival-distinguishability",
-        "endogenous-detection-before-capture-lock"
+        "endogenous-detection-before-capture-lock",
+        "causal-cone-downstream-impossibility",
+        "handoff-option-value-and-entry-screening",
+        "premise-recognition-envelope-and-refutability",
+        "performative-and-goodharted-recognition"
       ],
       "declarations": [
         "Becoming.Flow.unexcluded_beyond_coupling",
@@ -652,7 +656,12 @@
         "finite-mode-survival-distinguishability",
         "endogenous-detection-before-capture-lock",
         "open-ended-epoch-handoff",
-        "quantitative-transfer-of-four-guard-failure-regimes"
+        "quantitative-transfer-of-four-guard-failure-regimes",
+        "causal-cone-downstream-impossibility",
+        "handoff-option-value-and-entry-screening",
+        "premise-recognition-envelope-and-refutability",
+        "performative-and-goodharted-recognition",
+        "six-seam-alignment-loop"
       ],
       "declarations": [
         "Becoming.Flow.unselected_beyond_coupling",

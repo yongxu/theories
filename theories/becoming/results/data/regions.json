@@ -3000,6 +3000,31 @@
       "region": "knowing",
       "base": "periphery",
       "note": "MovingFeatureCone (Track B3, Mathlib v4.30.0-rc2 periphery): top_cone_iff, fp_sandwich, and AlignmentReals delay headroom/hysteresis paired with Schur/BBP LDL check"
+    },
+    "causal-cone-downstream-impossibility": {
+      "region": "knowing",
+      "base": "general",
+      "note": "Becoming.CausalConeDownstream: 0-axiom causal-cone noninterference, 2h vs h delayed-observation dichotomy, three return channels, and metaethical firewall"
+    },
+    "handoff-option-value-and-entry-screening": {
+      "region": "knowing",
+      "base": "general",
+      "note": "Becoming.HandoffOptionEntry: 0-axiom option-value coarsening loss, HeldForReading/Brier gap, XOR complementary entry screening, and B/M vs 5456 handoff bounds"
+    },
+    "premise-recognition-envelope-and-refutability": {
+      "region": "knowing",
+      "base": "general",
+      "note": "Becoming.PremiseRecognition: 0-axiom L1 option-value misspecification envelopes, graded-slack handoffs, three-class refutability, and no-green-light anti-theorem"
+    },
+    "performative-and-goodharted-recognition": {
+      "region": "knowing",
+      "base": "general",
+      "note": "Becoming.PerformativeRecognition: 0-axiom Goodharted facade impossibility, probe-schedule gaming vs private challenge, split-evidence joint auditing, and anti-gaming port threshold"
+    },
+    "six-seam-alignment-loop": {
+      "region": "map",
+      "base": "general",
+      "note": "Becoming.SeamLoop: 0-axiom terminal six-seam loop uniting indistinguishability bus, causal-cone monitor block, RelSpan epoch upgrade, coarse handoff slack, and early-refutation rescue"
     }
   },
   "modules": {
@@ -5267,6 +5292,31 @@
       "region": "knowing",
       "base": "periphery",
       "note": "Mathlib v4.30.0-rc2 periphery #18 (Track B3): axis-safe 2D cone equivalence, rolling first-passage decomposition, and AlignmentReals delay headroom bridges"
+    },
+    "Becoming.CausalConeDownstream": {
+      "region": "knowing",
+      "base": "general",
+      "note": "L2 (Wave II): 0-axiom causal-cone noninterference, 2h vs h delayed-observation dichotomy, ExactCausalAbs/FiberViabilitySplit, three return channels, and firewall"
+    },
+    "Becoming.HandoffOptionEntry": {
+      "region": "knowing",
+      "base": "general",
+      "note": "L2 (Wave II): 0-axiom option-value coarsening loss, HeldForReading/Brier gap join, XOR complementary entry screening, and B/M vs 5456 handoff bounds"
+    },
+    "Becoming.PremiseRecognition": {
+      "region": "knowing",
+      "base": "general",
+      "note": "L2 (Wave II): 0-axiom L1 option-value misspecification envelopes, graded-slack SafeHandoff, three-class trace refutability taxonomy, and no-green-light anti-theorem"
+    },
+    "Becoming.PerformativeRecognition": {
+      "region": "knowing",
+      "base": "general",
+      "note": "L2 (Wave II): 0-axiom Goodharted facade impossibility, probe-schedule gaming vs private challenge, split-evidence joint auditing, anti-gaming effort threshold, and firewall"
+    },
+    "Becoming.SeamLoop": {
+      "region": "map",
+      "base": "general",
+      "note": "L2 (Wave II): 0-axiom terminal six-seam loop uniting indistinguishability bus, causal-cone monitor block, RelSpan epoch upgrade, coarse handoff slack, and early-refutation rescue"
     }
   }
 }
