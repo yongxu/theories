@@ -25,11 +25,11 @@ All four pillars target genuine **scientific and mathematical walls** where the 
 
 ## Live Ground-Truth Anchors Inspected
 
-- [DIRECTION.md](file:///Users/ren/theories/.claude/worktrees/integrator-main/_process/DIRECTION.md)
-- [ZETA-AND-THE-FULL-MAP.zh.md](file:///Users/ren/theories/_process/research/2026-10-05-generative-foundation-review/root-foundation/development/full-picture-decisions-2026-11-24/ZETA-AND-THE-FULL-MAP.zh.md) (`§5`, `§7.1–7.4`)
-- [TransformativeViability.lean](file:///Users/ren/theories/.claude/worktrees/integrator-main/experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/TransformativeViability.lean)
-- [PolyComposition.lean](file:///Users/ren/theories/.claude/worktrees/integrator-main/experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PolyComposition.lean)
-- [OpenComposition.lean](file:///Users/ren/theories/.claude/worktrees/integrator-main/experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenComposition.lean)
-- [ConsequenceDuality.lean](file:///Users/ren/theories/.claude/worktrees/integrator-main/experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/ConsequenceDuality.lean)
-- [EncounterEntry.lean](file:///Users/ren/theories/.claude/worktrees/integrator-main/experiments/integrated-correction/general-framework/generative-basis/lean/encounter-entry/EncounterEntry.lean)
-- [RESULTS.md](file:///Users/ren/theories/.claude/worktrees/integrator-main/experiments/neural-alignment-stress-lab/RESULTS.md)
+- [DIRECTION.md](../../../../../DIRECTION.md)
+- [ZETA-AND-THE-FULL-MAP.zh.md](../full-picture-decisions-2026-11-24/ZETA-AND-THE-FULL-MAP.zh.md) (`§5`, `§7.1–7.4`)
+- [TransformativeViability.lean](../../../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/TransformativeViability.lean)
+- [PolyComposition.lean](../../../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PolyComposition.lean)
+- [OpenComposition.lean](../../../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenComposition.lean)
+- [ConsequenceDuality.lean](../../../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/ConsequenceDuality.lean)
+- [EncounterEntry.lean](../../../../../../experiments/integrated-correction/general-framework/generative-basis/lean/encounter-entry/EncounterEntry.lean)
+- [RESULTS.md](../../../../../../experiments/neural-alignment-stress-lab/RESULTS.md)

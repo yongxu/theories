@@ -4,7 +4,7 @@
 
 ## What this advances (`AGENTS.md` Rules 1, 2, 5, 6)
 
-Rule 2 states that **applying a theorem is a recognition**: a Lean proof checks what follows from stated premises, never that an actual dataset or trained system satisfies them. This track builds an anytime-valid empirical premise-recognition auditor ([`premise_auditor.py`](../../../../../experiments/hard-unknowns/recognition-auditor/premise_auditor.py)) with explicit **anti-Green-Light discipline**, executes it across three existing repository datasets (`IN1`, `Phase 2`, live `B5`) plus a synthetic performative facade benchmark ([`run_repo_audits.py`](../../../../../experiments/hard-unknowns/recognition-auditor/run_repo_audits.py)), cross-checks all R1/R2 rational handshakes, and verifies every claim under a 14-test `unittest` suite ([`test_recognition_auditor.py`](../../../../../experiments/hard-unknowns/recognition-auditor/test_recognition_auditor.py)).
+Rule 2 states that **applying a theorem is a recognition**: a Lean proof checks what follows from stated premises, never that an actual dataset or trained system satisfies them. This track builds an anytime-valid empirical premise-recognition auditor ([`premise_auditor.py`](../../../../../../experiments/hard-unknowns/recognition-auditor/premise_auditor.py)) with explicit **anti-Green-Light discipline**, executes it across three existing repository datasets (`IN1`, `Phase 2`, live `B5`) plus a synthetic performative facade benchmark ([`run_repo_audits.py`](../../../../../../experiments/hard-unknowns/recognition-auditor/run_repo_audits.py)), cross-checks all R1/R2 rational handshakes, and verifies every claim under a 14-test `unittest` suite ([`test_recognition_auditor.py`](../../../../../../experiments/hard-unknowns/recognition-auditor/test_recognition_auditor.py)).
 
 **Honesty boundary (Anti-Green-Light):**
 Every premise ledger emitted by this auditor enforces `"overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS"`. A finite log can mechanistically check an interface invariant (`ARCH_ENFORCED`), refute a false premise online (`ONLINE_REFUTED`), show an internal cone cannot detect a hidden split (`CONE_UNREFUTABLE_BLIND_SPOT`), or leave a premise unrefuted over observed trials with explicit remaining uncertainty (`UNREFUTED_WITH_SLACK`, carrying `margin_to_flip` and `falsification_condition`). It **never** upgrades finite passes into an eternal universal certificate.
@@ -20,7 +20,7 @@ PYTHONDONTWRITEBYTECODE=1 python3 experiments/hard-unknowns/recognition-auditor/
 PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s experiments/hard-unknowns/recognition-auditor -p 'test_recognition_auditor.py' -v
 ```
 
-- **`run_repo_audits.py` wall runtime:** **`10.036s`** (`< 15s` CPU target), writing [`audit_receipts.json`](../../../../../experiments/hard-unknowns/recognition-auditor/audit_receipts.json).
+- **`run_repo_audits.py` wall runtime:** **`10.036s`** (`< 15s` CPU target), writing [`audit_receipts.json`](../../../../../../experiments/hard-unknowns/recognition-auditor/audit_receipts.json).
 - **`test_recognition_auditor.py` result:** **`14` tests run in `5.434s` — `OK` (exit `0`)**.
 
 ---
