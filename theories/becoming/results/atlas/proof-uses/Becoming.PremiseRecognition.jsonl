@@ -1,0 +1,74 @@
+{"name": "Becoming.PremiseRecognition.archEnforced_constFalse_sound", "uses": []}
+{"name": "Becoming.PremiseRecognition.archEnforced_slack_handoff", "uses": ["Becoming.PremiseRecognition.slack_handoff_tight"]}
+{"name": "Becoming.PremiseRecognition.boolEq_true_iff", "uses": []}
+{"name": "Becoming.PremiseRecognition.cellOpt_misspec_lipschitz", "uses": ["Becoming.PremiseRecognition.distNat_mul_left_le", "Becoming.PremiseRecognition.distNat_sub_le_of_le"]}
+{"name": "Becoming.PremiseRecognition.clearing_resource_constant_while_habitat_collapses", "uses": ["Becoming.Clearing.unsupported_with"]}
+{"name": "Becoming.PremiseRecognition.coarsened_distNat_sum_le", "uses": ["Becoming.PremiseRecognition.distNat_cond_zero", "Becoming.PremiseRecognition.distNat_total_le_total_distNat", "Becoming.PremiseRecognition.posMass_coarse_decomp", "Becoming.PremiseRecognition.totMass_coarse_decomp", "Becoming.PremiseRecognition.total_single_eqBool", "Becoming.total_congr_on", "Becoming.total_le", "Becoming.total_swap"]}
+{"name": "Becoming.PremiseRecognition.coarsening_gap_survives_misspec", "uses": ["Becoming.Naturals.le_sub_of_add_le", "Becoming.Naturals.sub_add_cancel", "Becoming.PremiseRecognition.distNat_le_iff", "Becoming.SupportGated.sub_pos_of_lt", "Becoming.add_sub_of_le", "Becoming.le_of_add_le_add_right", "Becoming.sub_eq_zero_of_le"]}
+{"name": "Becoming.PremiseRecognition.cond_and_swap", "uses": []}
+{"name": "Becoming.PremiseRecognition.cond_swap_tot", "uses": []}
+{"name": "Becoming.PremiseRecognition.cond_total_push", "uses": ["Becoming.total_zero"]}
+{"name": "Becoming.PremiseRecognition.conePlantRun_premise_of_rate", "uses": ["Becoming.CoreHelpers.natBlt_false_iff", "Becoming.PremiseRecognition.sub_sub_self_of_le", "Becoming.sub_eq_zero_of_le"]}
+{"name": "Becoming.PremiseRecognition.conePlantRun_premise_of_zero", "uses": ["Becoming.CoreHelpers.natBlt_false_iff", "Becoming.sub_eq_zero_of_le"]}
+{"name": "Becoming.PremiseRecognition.cone_plant_fiber_split", "uses": ["Becoming.PremiseRecognition.conePlantRun_premise_of_zero", "Becoming.PremiseRecognition.sub_sub_self_of_le"]}
+{"name": "Becoming.PremiseRecognition.cone_plant_unrefutable_from_inside", "uses": ["Becoming.PremiseRecognition.cone_plant_fiber_split", "Becoming.PremiseRecognition.cone_premise_unrefutable_from_inside"]}
+{"name": "Becoming.PremiseRecognition.cone_premise_unrefutable_from_inside", "uses": ["Becoming.OplaxHistory.fiberSplit_refutes_macro_viability_soundness"]}
+{"name": "Becoming.PremiseRecognition.count_bool_le_of_sub", "uses": ["Becoming.PremiseRecognition.total_cond_one_append", "Becoming.distinct_remove", "Becoming.mem_remove"]}
+{"name": "Becoming.PremiseRecognition.distNat_add_le_of_le", "uses": ["Becoming.PolyComposition.distNat_add_le"]}
+{"name": "Becoming.PremiseRecognition.distNat_cond_zero", "uses": ["Becoming.distNat_self"]}
+{"name": "Becoming.PremiseRecognition.distNat_le_iff", "uses": ["Becoming.Naturals.sub_le_of_le_add", "Becoming.PremiseRecognition.le_add_distNat_left", "Becoming.PremiseRecognition.le_add_distNat_right", "Becoming.sub_eq_zero_of_le"]}
+{"name": "Becoming.PremiseRecognition.distNat_mul_left_le", "uses": ["Becoming.PremiseRecognition.distNat_le_iff"]}
+{"name": "Becoming.PremiseRecognition.distNat_sub_le_of_le", "uses": ["Becoming.PolyComposition.distNat_sub_le"]}
+{"name": "Becoming.PremiseRecognition.distNat_total_le", "uses": ["Becoming.PremiseRecognition.distNat_add_le_of_le", "Becoming.distNat_self"]}
+{"name": "Becoming.PremiseRecognition.distNat_total_le_total_distNat", "uses": ["Becoming.PremiseRecognition.distNat_add_le_of_le", "Becoming.distNat_self"]}
+{"name": "Becoming.PremiseRecognition.distinct_bools", "uses": ["Becoming.mem_cons_cases"]}
+{"name": "Becoming.PremiseRecognition.distinct_descRange", "uses": ["Becoming.PremiseRecognition.distinct_descRangeAux"]}
+{"name": "Becoming.PremiseRecognition.distinct_descRangeAux", "uses": ["Becoming.PremiseRecognition.mem_descRangeAux_iff"]}
+{"name": "Becoming.PremiseRecognition.distinct_downFrom", "uses": ["Becoming.le_of_mem_downFrom"]}
+{"name": "Becoming.PremiseRecognition.distinct_unit", "uses": []}
+{"name": "Becoming.PremiseRecognition.downFrom_eq_upto_succ", "uses": []}
+{"name": "Becoming.PremiseRecognition.downSeq_fst_eq_linearReserve", "uses": []}
+{"name": "Becoming.PremiseRecognition.finitelyRefutableEarly_linear_reserve", "uses": ["Becoming.Naturals.le_sub_of_add_le", "Becoming.PremiseRecognition.hasStepDropAbove_true_of_drop", "Becoming.PremiseRecognition.sub_sub_self_of_le"]}
+{"name": "Becoming.PremiseRecognition.handoffLoss_eq_not_count", "uses": ["Becoming.total_congr_on"]}
+{"name": "Becoming.PremiseRecognition.handoffLoss_natBle_eq", "uses": ["Becoming.Naturals.add_sub_cancel", "Becoming.Naturals.sub_add_cancel", "Becoming.PremiseRecognition.natBle_false_iff", "Becoming.PremiseRecognition.natBle_true_iff", "Becoming.sub_eq_zero_of_le"]}
+{"name": "Becoming.PremiseRecognition.hasStepDropAbove_false_of_bounded", "uses": ["Becoming.CoreHelpers.natBlt_false_iff"]}
+{"name": "Becoming.PremiseRecognition.hasStepDropAbove_true_of_drop", "uses": ["Becoming.CoreHelpers.bool_or_true_right", "Becoming.CoreHelpers.natBlt_true_iff"]}
+{"name": "Becoming.PremiseRecognition.le_add_distNat_left", "uses": ["Becoming.CoreHelpers.le_add_sub_self_nat"]}
+{"name": "Becoming.PremiseRecognition.le_add_distNat_right", "uses": ["Becoming.CoreHelpers.le_add_sub_self_nat"]}
+{"name": "Becoming.PremiseRecognition.length_descRangeAux", "uses": []}
+{"name": "Becoming.PremiseRecognition.length_descRange_of_le", "uses": ["Becoming.PremiseRecognition.length_descRangeAux", "Becoming.PremiseRecognition.natBle_true_iff"]}
+{"name": "Becoming.PremiseRecognition.linearReserve_bounded_of_rate", "uses": ["Becoming.PremiseRecognition.sub_sub_self_of_le", "Becoming.sub_eq_zero_of_le"]}
+{"name": "Becoming.PremiseRecognition.list_map_congr_on", "uses": []}
+{"name": "Becoming.PremiseRecognition.mem_descRangeAux_iff", "uses": ["Becoming.mem_cons_cases"]}
+{"name": "Becoming.PremiseRecognition.mem_descRange_iff", "uses": ["Becoming.PremiseRecognition.mem_descRangeAux_iff", "Becoming.PremiseRecognition.natBle_false_iff", "Becoming.PremiseRecognition.natBle_true_iff", "Becoming.add_sub_of_le"]}
+{"name": "Becoming.PremiseRecognition.mem_false_true", "uses": []}
+{"name": "Becoming.PremiseRecognition.mem_unit", "uses": []}
+{"name": "Becoming.PremiseRecognition.monitorVerdict_never_true", "uses": []}
+{"name": "Becoming.PremiseRecognition.monitorVerdict_sound_refuted", "uses": []}
+{"name": "Becoming.PremiseRecognition.natBle_false_iff", "uses": ["Becoming.Naturals.ble_false_of_lt"]}
+{"name": "Becoming.PremiseRecognition.natBle_true_iff", "uses": []}
+{"name": "Becoming.PremiseRecognition.no_green_light_from_agreement", "uses": ["Becoming.PremiseRecognition.monitorVerdict_never_true", "Becoming.PremiseRecognition.tracePrefix_eq_of_agree"]}
+{"name": "Becoming.PremiseRecognition.optVal_misspec_lipschitz", "uses": ["Becoming.PremiseRecognition.cellOpt_misspec_lipschitz", "Becoming.PremiseRecognition.distNat_total_le"]}
+{"name": "Becoming.PremiseRecognition.optVal_misspec_sum_bound", "uses": ["Becoming.PremiseRecognition.cellOpt_misspec_lipschitz", "Becoming.PremiseRecognition.distNat_total_le_total_distNat", "Becoming.total_add", "Becoming.total_le", "Becoming.total_mul"]}
+{"name": "Becoming.PremiseRecognition.optVal_misspec_tight_witness", "uses": ["Becoming.PremiseRecognition.optVal_misspec_tight_witness_cert"]}
+{"name": "Becoming.PremiseRecognition.optVal_misspec_tight_witness_cert", "uses": ["Becoming.PremiseRecognition.boolEq_true_iff", "Becoming.PremiseRecognition.coarsened_distNat_sum_le", "Becoming.PremiseRecognition.coarsening_gap_survives_misspec", "Becoming.PremiseRecognition.distinct_bools", "Becoming.PremiseRecognition.distinct_unit", "Becoming.PremiseRecognition.mem_false_true", "Becoming.PremiseRecognition.mem_unit", "Becoming.PremiseRecognition.optVal_misspec_sum_bound", "Becoming.PremiseRecognition.unitEq_true_iff"]}
+{"name": "Becoming.PremiseRecognition.passing_finite_monitors_never_entails_eternal_premise", "uses": ["Becoming.Clearing.center_not_derived", "Becoming.Clearing.undermines_within_renewal", "Becoming.CoreHelpers.natBlt_false_iff", "Becoming.CoreHelpers.natBlt_true_iff", "Becoming.PremiseRecognition.conePlantRun_premise_of_zero", "Becoming.PremiseRecognition.no_green_light_from_agreement", "Becoming.sub_eq_zero_of_le"]}
+{"name": "Becoming.PremiseRecognition.posMass_coarse_decomp", "uses": ["Becoming.PremiseRecognition.cond_and_swap", "Becoming.PremiseRecognition.cond_total_push", "Becoming.PremiseRecognition.total_single_eqBool", "Becoming.total_congr_on", "Becoming.total_swap"]}
+{"name": "Becoming.PremiseRecognition.slack_handoff_b30_witnesses", "uses": ["Becoming.PremiseRecognition.slack_handoff_loss_of_safe", "Becoming.PremiseRecognition.slack_handoff_tight"]}
+{"name": "Becoming.PremiseRecognition.slack_handoff_loss_of_safe", "uses": ["Becoming.PremiseRecognition.slack_handoff_safety_or_loss_constructive"]}
+{"name": "Becoming.PremiseRecognition.slack_handoff_opt_loss_eq", "uses": ["Becoming.CoreHelpers.div_mod_decomp", "Becoming.Naturals.add_sub_cancel_left", "Becoming.Naturals.sub_sub", "Becoming.PremiseRecognition.handoffLoss_natBle_eq"]}
+{"name": "Becoming.PremiseRecognition.slack_handoff_safety_or_loss_constructive", "uses": ["Becoming.CoreHelpers.div_mod_decomp", "Becoming.ListTests.any_true_iff", "Becoming.ListTests.not_true_iff", "Becoming.Naturals.add_sub_cancel_left", "Becoming.Naturals.le_of_add_le_add_left", "Becoming.Naturals.sub_sub", "Becoming.PremiseRecognition.count_bool_le_of_sub", "Becoming.PremiseRecognition.distinct_descRange", "Becoming.PremiseRecognition.distinct_downFrom", "Becoming.PremiseRecognition.handoffLoss_eq_not_count", "Becoming.PremiseRecognition.length_descRange_of_le", "Becoming.PremiseRecognition.mem_descRange_iff", "Becoming.PremiseRecognition.sub_le_sub_right_nat", "Becoming.PremiseRecognition.total_ones_eq_length", "Becoming.Undecided.mem_upto", "Becoming.Undecided.upto_length", "Becoming.mem_downFrom", "Becoming.revisits_within", "Becoming.sub_eq_zero_of_le"]}
+{"name": "Becoming.PremiseRecognition.slack_handoff_tight", "uses": ["Becoming.CoreHelpers.div_mod_decomp", "Becoming.CoreHelpers.mod_eq_self_of_lt", "Becoming.PremiseRecognition.natBle_true_iff", "Becoming.PremiseRecognition.slack_handoff_opt_loss_eq", "Becoming.PremiseRecognition.sub_le_sub_right_nat"]}
+{"name": "Becoming.PremiseRecognition.stepViolationMonitor_sound", "uses": ["Becoming.PremiseRecognition.hasStepDropAbove_false_of_bounded"]}
+{"name": "Becoming.PremiseRecognition.sub_le_sub_right_nat", "uses": ["Becoming.CoreHelpers.le_add_sub_self_nat", "Becoming.Naturals.sub_le_of_le_add"]}
+{"name": "Becoming.PremiseRecognition.sub_sub_self_of_le", "uses": ["Becoming.Naturals.add_sub_of_le", "Becoming.Naturals.sub_add_cancel", "Becoming.add_right_cancel"]}
+{"name": "Becoming.PremiseRecognition.totMass_coarse_decomp", "uses": ["Becoming.PremiseRecognition.cond_swap_tot", "Becoming.PremiseRecognition.cond_total_push", "Becoming.PremiseRecognition.total_single_eqBool", "Becoming.total_congr_on", "Becoming.total_swap"]}
+{"name": "Becoming.PremiseRecognition.total_cond_one_append", "uses": []}
+{"name": "Becoming.PremiseRecognition.total_ones_eq_length", "uses": []}
+{"name": "Becoming.PremiseRecognition.total_single_eqBool", "uses": ["Becoming.ListTests.false_iff_not", "Becoming.mem_cons_cases", "Becoming.total_eq_zero"]}
+{"name": "Becoming.PremiseRecognition.tracePrefix_eq_of_agree", "uses": ["Becoming.PremiseRecognition.list_map_congr_on", "Becoming.between_of_mem_steps"]}
+{"name": "Becoming.PremiseRecognition.unitEq_true_iff", "uses": []}
+{"name": "Becoming.PremiseRecognition.witnessPortMonitor_fires_of_breach", "uses": ["Becoming.CoreHelpers.natBlt_true_iff", "Becoming.ListTests.any_true_iff", "Becoming.ListTests.mem_map_of", "Becoming.Naturals.le_sub_of_add_le", "Becoming.PremiseRecognition.sub_sub_self_of_le"]}
+{"name": "Becoming.PremiseRecognition.witnessPortMonitor_sound", "uses": ["Becoming.ListTests.any_true_iff", "Becoming.ListTests.false_iff_not", "Becoming.ListTests.mem_map_iff"]}
+{"name": "Becoming.PremiseRecognition.witness_port_promotes_class3_to_class2", "uses": ["Becoming.PremiseRecognition.conePlantRun_premise_of_zero", "Becoming.PremiseRecognition.tracePrefix_eq_of_agree", "Becoming.PremiseRecognition.witnessPortMonitor_fires_of_breach", "Becoming.PremiseRecognition.witnessPortMonitor_sound", "Becoming.sub_eq_zero_of_le"]}
+{"name": "Becoming.PremiseRecognition.zero_headroom_no_early_refutation", "uses": ["Becoming.PremiseRecognition.linearReserve_bounded_of_rate", "Becoming.PremiseRecognition.tracePrefix_eq_of_agree", "Becoming.sub_eq_zero_of_le"]}

@@ -79,6 +79,7 @@
 {"name": "Becoming.OpenEndedComposition.SimultaneousUpgradeObstruction.jointEpochFamily_headroom_iff", "uses": []}
 {"name": "Becoming.OpenEndedComposition.SimultaneousUpgradeObstruction.jointEpochFamily_total", "uses": []}
 {"name": "Becoming.OpenEndedComposition.SimultaneousUpgradeObstruction.no_local_gate_soloComplete_and_concurrentSafe", "uses": ["Becoming.OpenEndedComposition.SimultaneousUpgradeObstruction.concurrent_evolve_collapses", "Becoming.OpenEndedComposition.SimultaneousUpgradeObstruction.solo_A_evolve_viable"]}
+{"name": "Becoming.OpenEndedComposition.SimultaneousUpgradeObstruction.pair_first_tick_witness", "uses": ["Becoming.CoreHelpers.natBlt_true_iff", "Becoming.OpenEndedComposition.bool_or_of_left", "Becoming.OpenEndedComposition.bool_or_of_right"]}
 {"name": "Becoming.OpenEndedComposition.SimultaneousUpgradeObstruction.pair_viable_of_headroom", "uses": ["Becoming.CoreHelpers.natBlt_true_iff", "Becoming.OpenEndedComposition.selfGain_rises", "Becoming.PolyComposition.poly_close_kernel_allModes"]}
 {"name": "Becoming.OpenEndedComposition.SimultaneousUpgradeObstruction.reciprocalGate_sound", "uses": ["Becoming.OpenEndedComposition.SimultaneousUpgradeObstruction.pair_viable_of_headroom"]}
 {"name": "Becoming.OpenEndedComposition.SimultaneousUpgradeObstruction.reciprocal_evolve_rejects_8_and_certifies_11", "uses": ["Becoming.OpenEndedComposition.SimultaneousUpgradeObstruction.reciprocalGate_sound", "Becoming.Reach.of_step"]}
@@ -114,8 +115,8 @@
 {"name": "Becoming.OpenEndedComposition.altBool_succ_of_true", "uses": []}
 {"name": "Becoming.OpenEndedComposition.anchored_rejects_unsafe", "uses": ["Becoming.OpenEndedComposition.anchored_reserveSafe"]}
 {"name": "Becoming.OpenEndedComposition.anchored_reserveSafe", "uses": []}
-{"name": "Becoming.OpenEndedComposition.bool_or_of_left", "uses": []}
-{"name": "Becoming.OpenEndedComposition.bool_or_of_right", "uses": ["Becoming.CoreHelpers.bool_or_true_right"]}
+{"name": "Becoming.OpenEndedComposition.bool_or_of_left", "uses": ["Becoming.ListTests.or_true_iff"]}
+{"name": "Becoming.OpenEndedComposition.bool_or_of_right", "uses": ["Becoming.ListTests.or_true_iff"]}
 {"name": "Becoming.OpenEndedComposition.constantEpoch_iff_transformsViably", "uses": []}
 {"name": "Becoming.OpenEndedComposition.effCrit_le_of_margin", "uses": ["Becoming.OpenEndedComposition.effCrit_of_false", "Becoming.OpenEndedComposition.effCrit_of_true"]}
 {"name": "Becoming.OpenEndedComposition.effCrit_le_of_pullback", "uses": ["Becoming.OpenEndedComposition.effCrit_of_false", "Becoming.OpenEndedComposition.effCrit_of_true"]}

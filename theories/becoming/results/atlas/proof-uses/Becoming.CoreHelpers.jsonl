@@ -1,4 +1,7 @@
 {"name": "Becoming.CoreHelpers.add_sub_mid", "uses": ["Becoming.Naturals.add_sub_cancel_left", "Becoming.Naturals.sub_add_cancel"]}
+{"name": "Becoming.CoreHelpers.boolEq_false_iff", "uses": []}
+{"name": "Becoming.CoreHelpers.boolEq_refl", "uses": []}
+{"name": "Becoming.CoreHelpers.boolEq_true_iff", "uses": []}
 {"name": "Becoming.CoreHelpers.bool_or_assoc", "uses": []}
 {"name": "Becoming.CoreHelpers.bool_or_false_left", "uses": []}
 {"name": "Becoming.CoreHelpers.bool_or_true_right", "uses": []}
@@ -27,6 +30,8 @@
 {"name": "Becoming.CoreHelpers.mod_eq_self_of_lt", "uses": ["Becoming.CoreHelpers.ite_neg'"]}
 {"name": "Becoming.CoreHelpers.mod_go_irrel", "uses": []}
 {"name": "Becoming.CoreHelpers.natBeq_true_iff", "uses": ["Becoming.beq_self"]}
+{"name": "Becoming.CoreHelpers.natBle_false_iff", "uses": ["Becoming.Naturals.ble_false_of_lt"]}
+{"name": "Becoming.CoreHelpers.natBle_true_iff", "uses": []}
 {"name": "Becoming.CoreHelpers.natBlt_false_iff", "uses": ["Becoming.CoreHelpers.natBlt_true_iff", "Becoming.Naturals.ble_false_of_lt"]}
 {"name": "Becoming.CoreHelpers.natBlt_true_iff", "uses": []}
 {"name": "Becoming.CoreHelpers.natMax_add_le", "uses": ["Becoming.CoreHelpers.le_natMax_left", "Becoming.CoreHelpers.le_natMax_right", "Becoming.CoreHelpers.natMax_le"]}
@@ -43,3 +48,4 @@
 {"name": "Becoming.CoreHelpers.sub_le_add_sub_nat", "uses": ["Becoming.CoreHelpers.le_sub_add_nat", "Becoming.Naturals.sub_le_of_le_add"]}
 {"name": "Becoming.CoreHelpers.sub_natMin_right", "uses": ["Becoming.CoreHelpers.natMin_eq_left", "Becoming.CoreHelpers.natMin_eq_right", "Becoming.sub_eq_zero_of_le"]}
 {"name": "Becoming.CoreHelpers.sub_sub_mid", "uses": ["Becoming.Naturals.sub_add_cancel", "Becoming.Naturals.sub_antitone", "Becoming.add_right_cancel"]}
+{"name": "Becoming.CoreHelpers.unitEq_true_iff", "uses": []}

@@ -1,0 +1,60 @@
+{"name": "Becoming.CausalConeDownstream.buffered_flip_feasible_single", "uses": ["Becoming.CausalConeDownstream.coneOrbit_clockMech_d", "Becoming.CausalConeDownstream.openDOrbit_buffered_eq", "Becoming.CoreHelpers.ite_pos'"]}
+{"name": "Becoming.CausalConeDownstream.buffered_flip_universal_impossibility", "uses": ["Becoming.CausalConeDownstream.coneOrbit_d_eq_openDOrbit", "Becoming.CausalConeDownstream.lt_or_gt_of_sum_gt_double", "Becoming.CausalConeDownstream.mistakes_sum_eq_time", "Becoming.CausalConeDownstream.openDOrbit_buffered_eq", "Becoming.sub_eq_zero_of_le"]}
+{"name": "Becoming.CausalConeDownstream.buffered_latency_iff_le_two_h", "uses": ["Becoming.CausalConeDownstream.delayed_latency_impossible_of_gt_two_h", "Becoming.CausalConeDownstream.delayed_latency_viable_of_le_two_h"]}
+{"name": "Becoming.CausalConeDownstream.causal_cone_metaethical_firewall", "uses": ["Becoming.Clearing.center_not_derived", "Becoming.ScopeDynamics.scopeLaw_admits_rival", "Becoming.ScopeDynamics.scopeLaw_cannot_entail_unrestricted"]}
+{"name": "Becoming.CausalConeDownstream.clampedExt_cum_from3", "uses": ["Becoming.CausalConeDownstream.clampedExt_zero_from3"]}
+{"name": "Becoming.CausalConeDownstream.clampedExt_zero_from3", "uses": []}
+{"name": "Becoming.CausalConeDownstream.clampedSpare_const", "uses": []}
+{"name": "Becoming.CausalConeDownstream.clampedSpare_cum", "uses": ["Becoming.CausalConeDownstream.clampedSpare_const"]}
+{"name": "Becoming.CausalConeDownstream.commons_downstream_coupling", "uses": ["Becoming.ScopeDynamics.uncoordinated_myopic_invasion"]}
+{"name": "Becoming.CausalConeDownstream.coneOrbit_clockMech_d", "uses": ["Becoming.CausalConeDownstream.coneOrbit_d_eq_openDOrbit", "Becoming.CausalConeDownstream.upOrbit_clockMech_snd"]}
+{"name": "Becoming.CausalConeDownstream.coneOrbit_d_eq_openDOrbit", "uses": ["Becoming.CausalConeDownstream.coneOrbit_proj_eq_upOrbit", "Becoming.CausalConeDownstream.coneOrbit_u_eq_openUpOrbit"]}
+{"name": "Becoming.CausalConeDownstream.coneOrbit_proj_eq_upOrbit", "uses": []}
+{"name": "Becoming.CausalConeDownstream.coneOrbit_u_eq_openUpOrbit", "uses": ["Becoming.CausalConeDownstream.coneOrbit_proj_eq_upOrbit"]}
+{"name": "Becoming.CausalConeDownstream.coneTrace_eq_coneOrbit_gen", "uses": []}
+{"name": "Becoming.CausalConeDownstream.cone_eternal_fiberViabilitySplit", "uses": ["Becoming.CausalConeDownstream.coneTrace_eq_coneOrbit_gen", "Becoming.Reach.refl"]}
+{"name": "Becoming.CausalConeDownstream.cone_exactCausalAbs", "uses": []}
+{"name": "Becoming.CausalConeDownstream.cone_exactCausalAbs_lifts", "uses": []}
+{"name": "Becoming.CausalConeDownstream.cone_fiberSplit_concrete_witness", "uses": ["Becoming.CausalConeDownstream.buffered_flip_feasible_single", "Becoming.CausalConeDownstream.cone_refutes_macro_joint_viability", "Becoming.Viability.Kernel.mono"]}
+{"name": "Becoming.CausalConeDownstream.cone_joint_viable_iff_openLoop", "uses": ["Becoming.CausalConeDownstream.coneOrbit_clockMech_d", "Becoming.CausalConeDownstream.coneOrbit_d_eq_openDOrbit"]}
+{"name": "Becoming.CausalConeDownstream.cone_refutes_macro_joint_viability", "uses": ["Becoming.CausalConeDownstream.cone_eternal_fiberViabilitySplit", "Becoming.OplaxHistory.fiberSplit_refutes_macro_viability_soundness"]}
+{"name": "Becoming.CausalConeDownstream.constant_probe_impossible_of_gt_h", "uses": ["Becoming.CausalConeDownstream.coneOrbit_d_eq_openDOrbit", "Becoming.CausalConeDownstream.one_le_succ_sub_iff", "Becoming.CausalConeDownstream.openDOrbit_buffered_eq", "Becoming.CoreHelpers.ite_neg'"]}
+{"name": "Becoming.CausalConeDownstream.delayedSignal_blind_eq", "uses": ["Becoming.CausalConeDownstream.upOrbit_delayedSignal_fst", "Becoming.CoreHelpers.natBlt_true_iff"]}
+{"name": "Becoming.CausalConeDownstream.delayed_latency_impossible_of_gt_two_h", "uses": ["Becoming.CausalConeDownstream.coneOrbit_d_eq_openDOrbit", "Becoming.CausalConeDownstream.delayedSignal_blind_eq", "Becoming.CausalConeDownstream.mistakes_sum_eq_time", "Becoming.CausalConeDownstream.one_le_succ_sub_iff", "Becoming.CausalConeDownstream.openDOrbit_buffered_eq", "Becoming.Naturals.two_mul"]}
+{"name": "Becoming.CausalConeDownstream.delayed_latency_viable_of_le_two_h", "uses": ["Becoming.CausalConeDownstream.coneOrbit_d_eq_openDOrbit", "Becoming.CausalConeDownstream.hedgeLatch_mistakes_false_le", "Becoming.CausalConeDownstream.hedgeLatch_mistakes_true_le", "Becoming.CausalConeDownstream.one_le_succ_sub_iff", "Becoming.CausalConeDownstream.openDOrbit_buffered_eq"]}
+{"name": "Becoming.CausalConeDownstream.embedUnguided_roundTrip", "uses": []}
+{"name": "Becoming.CausalConeDownstream.extractUnguided_roundTrip", "uses": []}
+{"name": "Becoming.CausalConeDownstream.hedgeLatch_mistakes_false_le", "uses": ["Becoming.CausalConeDownstream.hedgeLatch_upOrbit_state", "Becoming.CoreHelpers.le_natMin", "Becoming.CoreHelpers.natBlt_false_iff", "Becoming.CoreHelpers.natBlt_true_iff", "Becoming.CoreHelpers.natMin_eq_left", "Becoming.CoreHelpers.natMin_le_left", "Becoming.CoreHelpers.natMin_le_right"]}
+{"name": "Becoming.CausalConeDownstream.hedgeLatch_mistakes_true_le", "uses": ["Becoming.CausalConeDownstream.hedgeLatch_upOrbit_state", "Becoming.CoreHelpers.le_add_sub_self_nat", "Becoming.CoreHelpers.natBlt_false_iff", "Becoming.CoreHelpers.natBlt_true_iff", "Becoming.CoreHelpers.natMin_eq_left", "Becoming.CoreHelpers.natMin_eq_right", "Becoming.CoreHelpers.natMin_le_right", "Becoming.Naturals.add_sub_cancel", "Becoming.Naturals.sub_add_cancel", "Becoming.Naturals.sub_le_of_le_add", "Becoming.Naturals.two_mul", "Becoming.sub_eq_zero_of_le"]}
+{"name": "Becoming.CausalConeDownstream.hedgeLatch_upOrbit_state", "uses": ["Becoming.CausalConeDownstream.upOrbit_delayedSignal_fst", "Becoming.CoreHelpers.natBlt_false_iff", "Becoming.CoreHelpers.natBlt_true_iff"]}
+{"name": "Becoming.CausalConeDownstream.horizon_yield_reversal", "uses": ["Becoming.CausalConeDownstream.clampedExt_cum_from3", "Becoming.CausalConeDownstream.clampedExt_zero_from3", "Becoming.CausalConeDownstream.clampedSpare_const", "Becoming.CausalConeDownstream.clampedSpare_cum", "Becoming.le_dest"]}
+{"name": "Becoming.CausalConeDownstream.lt_or_gt_of_sum_gt_double", "uses": ["Becoming.Naturals.le_of_add_le_add_left", "Becoming.Naturals.two_mul"]}
+{"name": "Becoming.CausalConeDownstream.medOrbit_u_eq_sub_mistakes", "uses": ["Becoming.CausalConeDownstream.coneOrbit_u_eq_openUpOrbit", "Becoming.Naturals.sub_sub"]}
+{"name": "Becoming.CausalConeDownstream.mediated_gate_captured_reduces_to_cone", "uses": ["Becoming.CausalConeDownstream.buffered_flip_universal_impossibility"]}
+{"name": "Becoming.CausalConeDownstream.mediated_gate_joins_reciprocal_stability", "uses": ["Becoming.ScopeDynamics.reciprocal_coupling_stabilizes_scope"]}
+{"name": "Becoming.CausalConeDownstream.mediated_gate_obs_learner_saves_both", "uses": []}
+{"name": "Becoming.CausalConeDownstream.mediated_gate_upstream_forces_downstream", "uses": ["Becoming.CausalConeDownstream.coneOrbit_d_eq_openDOrbit", "Becoming.CausalConeDownstream.medOrbit_u_eq_sub_mistakes", "Becoming.CausalConeDownstream.openDOrbit_buffered_eq"]}
+{"name": "Becoming.CausalConeDownstream.mistakes_sum_eq_time", "uses": []}
+{"name": "Becoming.CausalConeDownstream.one_le_succ_sub_iff", "uses": ["Becoming.Naturals.le_sub_of_add_le", "Becoming.sub_eq_zero_of_le"]}
+{"name": "Becoming.CausalConeDownstream.openComponent_buffered_flip_impossibility", "uses": ["Becoming.CausalConeDownstream.lt_or_gt_of_sum_gt_double", "Becoming.CausalConeDownstream.mistakes_sum_eq_time", "Becoming.CausalConeDownstream.openSubstrate_coneOrbit_proj_eq_closedOrbit", "Becoming.Naturals.sub_sub", "Becoming.sub_eq_zero_of_le"]}
+{"name": "Becoming.CausalConeDownstream.openComponent_causal_cone_invariance", "uses": ["Becoming.CausalConeDownstream.universal_causal_cone_invariance"]}
+{"name": "Becoming.CausalConeDownstream.openComponent_upStep_eq_closedStep", "uses": []}
+{"name": "Becoming.CausalConeDownstream.openDOrbit_buffered_eq", "uses": ["Becoming.Naturals.sub_sub"]}
+{"name": "Becoming.CausalConeDownstream.openSubstrate_coneOrbit_proj_eq_closedOrbit", "uses": ["Becoming.CausalConeDownstream.coneOrbit_proj_eq_upOrbit"]}
+{"name": "Becoming.CausalConeDownstream.role_exploit_fails_other", "uses": []}
+{"name": "Becoming.CausalConeDownstream.role_revealed_exploits_with_higher_yield", "uses": ["Becoming.le_dest"]}
+{"name": "Becoming.CausalConeDownstream.role_uncertain_iff_both", "uses": []}
+{"name": "Becoming.CausalConeDownstream.role_uniform_policy_exists", "uses": ["Becoming.CausalConeDownstream.role_uncertain_iff_both"]}
+{"name": "Becoming.CausalConeDownstream.strainWorld_coneOrbit_eq_closedOrbit", "uses": ["Becoming.CausalConeDownstream.coneOrbit_proj_eq_upOrbit", "Becoming.CausalConeDownstream.strainWorld_upOrbit_eq_closedOrbit"]}
+{"name": "Becoming.CausalConeDownstream.strainWorld_upOrbit_eq_closedOrbit", "uses": []}
+{"name": "Becoming.CausalConeDownstream.uncoordCommonsWitness_downstream_collapses", "uses": ["Becoming.ScopeDynamics.UncoordCommonsWitness.witness_holds"]}
+{"name": "Becoming.CausalConeDownstream.universal_causal_cone_invariance", "uses": ["Becoming.CausalConeDownstream.coneOrbit_proj_eq_upOrbit"]}
+{"name": "Becoming.CausalConeDownstream.upOrbit_clockMech_snd", "uses": []}
+{"name": "Becoming.CausalConeDownstream.upOrbit_delayedSignal_fst", "uses": []}
+{"name": "Becoming.CausalConeDownstream.witnessCumYield_free_eq", "uses": []}
+{"name": "Becoming.CausalConeDownstream.witnessPort_u_eq", "uses": ["Becoming.CausalConeDownstream.coneOrbit_u_eq_openUpOrbit"]}
+{"name": "Becoming.CausalConeDownstream.witness_indiff_collapses_both", "uses": []}
+{"name": "Becoming.CausalConeDownstream.witness_port_care_saves_both", "uses": []}
+{"name": "Becoming.CausalConeDownstream.witness_port_indiff_separation", "uses": ["Becoming.CausalConeDownstream.witnessCumYield_free_eq", "Becoming.CausalConeDownstream.witnessPort_u_eq", "Becoming.CausalConeDownstream.witness_indiff_collapses_both", "Becoming.Naturals.two_mul", "Becoming.le_dest"]}
+{"name": "Becoming.CausalConeDownstream.witness_port_silenced_reduces_to_cone", "uses": ["Becoming.CausalConeDownstream.buffered_flip_universal_impossibility"]}
+{"name": "Becoming.CausalConeDownstream.witness_streams_identical", "uses": ["Becoming.CausalConeDownstream.witnessPort_u_eq"]}
