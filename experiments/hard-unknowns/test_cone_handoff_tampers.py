@@ -33,11 +33,36 @@ CORE_BECOMING_PKG = (
 SCRATCH_BUILD = CORE_BECOMING_PKG / "scratch_build.py"
 
 
+def _parse_scratch_json(stdout: str) -> dict | None:
+    """Parse scratch_build.py JSON output, tolerating brace-bearing log prefixes."""
+    stripped = stdout.strip()
+    if not stripped:
+        return None
+    try:
+        obj = json.loads(stripped)
+        return obj if isinstance(obj, dict) else None
+    except json.JSONDecodeError:
+        pass
+    decoder = json.JSONDecoder()
+    pos = 0
+    for line in stdout.splitlines(keepends=True):
+        if line.lstrip().startswith("{"):
+            start = pos + line.index("{")
+            try:
+                obj, end = decoder.raw_decode(stdout, start)
+                if isinstance(obj, dict) and stdout[end:].strip() == "":
+                    return obj
+            except json.JSONDecodeError:
+                pass
+        pos += len(line)
+    return None
+
+
 def run_tampered_source(
     module_name: str,
     rel_lean_path: str,
     transform,
-    extra_python_flags: tuple[str, ...] = (),
+    optimize: bool = False,
 ) -> tuple[subprocess.CompletedProcess[str], dict | None]:
     """Overlay one mutated promoted core Lean file in a temp tree and run scratch_build.py."""
     src_file = CORE_BECOMING_PKG / rel_lean_path
@@ -58,6 +83,9 @@ def run_tampered_source(
         env = os.environ.copy()
         env["PYTHONDONTWRITEBYTECODE"] = "1"
         env.setdefault("BECOMING_JOBS", "2")
+        if not optimize:
+            env.pop("PYTHONOPTIMIZE", None)
+        extra_python_flags = ("-O",) if optimize else ()
         proc = subprocess.run(
             [
                 sys.executable,
@@ -73,22 +101,29 @@ def run_tampered_source(
             text=True,
             timeout=120,
         )
-        parsed = None
-        stdout = proc.stdout.strip()
-        if stdout:
-            try:
-                parsed = json.loads(stdout)
-            except json.JSONDecodeError:
-                idx = stdout.find("{")
-                if idx != -1:
-                    try:
-                        parsed = json.loads(stdout[idx:])
-                    except json.JSONDecodeError:
-                        parsed = None
-        return proc, parsed
+        return proc, _parse_scratch_json(proc.stdout)
 
 
 class ConeHandoffTamperAndOracleTests(unittest.TestCase):
+    def _assert_lean_compile_failed(
+        self,
+        proc: subprocess.CompletedProcess[str],
+        parsed: dict | None,
+        module_name: str,
+        msg: str,
+    ) -> None:
+        self.assertNotEqual(proc.returncode, 0, msg)
+        if parsed is None:
+            self.fail(
+                f"Expected JSON failure report for {module_name}; rc={proc.returncode}\n"
+                f"stdout={proc.stdout}\nstderr={proc.stderr}"
+            )
+        self.assertIn(
+            parsed.get("failed"),
+            (module_name, f"{module_name}.PreludeOnly"),
+            f"Expected failed module {module_name}; parsed={parsed}",
+        )
+
     def test_tamper_1_cone_exceed_latency_bound(self) -> None:
         """Weakening K + 1 <= 2 * h to K <= 2 * h in delayed_latency_viable_of_le_two_h must fail."""
 
@@ -99,12 +134,17 @@ class ConeHandoffTamperAndOracleTests(unittest.TestCase):
                 raise AssertionError(f"Expected target snippet not found: {old}")
             return src.replace(old, new, 1)
 
-        proc, _ = run_tampered_source(
+        proc, parsed = run_tampered_source(
             "Becoming.CausalConeDownstream",
             "Becoming/CausalConeDownstream.lean",
             tamper,
         )
-        self.assertNotEqual(proc.returncode, 0, "Expected Lean compile failure on false K <= 2*h bound")
+        self._assert_lean_compile_failed(
+            proc,
+            parsed,
+            "Becoming.CausalConeDownstream",
+            "Expected Lean compile failure on false K <= 2*h bound",
+        )
 
     def test_tamper_2_cone_drop_buffered_headroom(self) -> None:
         """Dropping downstream initial reserve from d0 = 2 to d0 = 1 in mediated_gate_obs_learner_saves_both must fail."""
@@ -120,12 +160,17 @@ class ConeHandoffTamperAndOracleTests(unittest.TestCase):
             mutated_block = block.replace("probeFlipMech (fun _ => ()) 2 2", "probeFlipMech (fun _ => ()) 2 1")
             return src[:i0] + mutated_block + src[i1:]
 
-        proc, _ = run_tampered_source(
+        proc, parsed = run_tampered_source(
             "Becoming.CausalConeDownstream",
             "Becoming/CausalConeDownstream.lean",
             tamper,
         )
-        self.assertNotEqual(proc.returncode, 0, "Expected Lean failure without d0 = 2 headroom")
+        self._assert_lean_compile_failed(
+            proc,
+            parsed,
+            "Becoming.CausalConeDownstream",
+            "Expected Lean failure without d0 = 2 headroom",
+        )
 
     def test_tamper_3_cone_inject_sorry_caught_by_audit(self) -> None:
         """Injecting `sorry` into CausalConeDownstream must be rejected at scan time and flag sorryAx under -O."""
@@ -138,11 +183,12 @@ class ConeHandoffTamperAndOracleTests(unittest.TestCase):
             sig_end = src.index(":= by", i0, i1) + len(":= by")
             return src[:sig_end] + "\n  sorry\n\n" + src[i1:]
 
-        # Default scratch_build.py rejects `sorry` at pre-compile scan time.
+        # Default scratch_build.py rejects `sorry` at pre-compile scan time (even if parent sets PYTHONOPTIMIZE).
         proc_scan, _ = run_tampered_source(
             "Becoming.CausalConeDownstream",
             "Becoming/CausalConeDownstream.lean",
             tamper,
+            optimize=False,
         )
         self.assertNotEqual(
             proc_scan.returncode,
@@ -156,7 +202,7 @@ class ConeHandoffTamperAndOracleTests(unittest.TestCase):
             "Becoming.CausalConeDownstream",
             "Becoming/CausalConeDownstream.lean",
             tamper,
-            extra_python_flags=("-O",),
+            optimize=True,
         )
         if data is None:
             self.fail(
@@ -168,9 +214,11 @@ class ConeHandoffTamperAndOracleTests(unittest.TestCase):
             0,
             f"Expected JSON audit report on sorry under -O; rc={proc_audit.returncode}, data={data}",
         )
+        unclean = data.get("unclean")
+        self.assertIsInstance(unclean, list, f"Expected list for unclean: {data}")
         self.assertIn(
             "Becoming.CausalConeDownstream",
-            data.get("unclean", []),
+            unclean,
             f"Injected sorry was not flagged in unclean steps: {data}",
         )
         decl = "Becoming.CausalConeDownstream.delayed_latency_viable_of_le_two_h"
@@ -179,9 +227,15 @@ class ConeHandoffTamperAndOracleTests(unittest.TestCase):
             .get("Becoming.CausalConeDownstream", {})
             .get("with_axioms", {})
         )
+        decl_axioms = with_axioms.get(decl)
+        self.assertIsInstance(
+            decl_axioms,
+            list,
+            f"Expected axiom list for {decl}: {with_axioms}",
+        )
         self.assertIn(
             "sorryAx",
-            with_axioms.get(decl, []),
+            decl_axioms,
             f"Injected sorry did not flag sorryAx on {decl}: {with_axioms}",
         )
 
@@ -195,12 +249,17 @@ class ConeHandoffTamperAndOracleTests(unittest.TestCase):
                 raise AssertionError(f"Expected target snippet not found: {old}")
             return src.replace(old, new, 1)
 
-        proc, _ = run_tampered_source(
+        proc, parsed = run_tampered_source(
             "Becoming.HandoffOptionEntry",
             "Becoming/HandoffOptionEntry.lean",
             tamper,
         )
-        self.assertNotEqual(proc.returncode, 0, "Expected Lean failure claiming 0 value at 3/4 threshold")
+        self._assert_lean_compile_failed(
+            proc,
+            parsed,
+            "Becoming.HandoffOptionEntry",
+            "Expected Lean failure claiming 0 value at 3/4 threshold",
+        )
 
     def test_tamper_5_handoff_false_static_quota_bound(self) -> None:
         """Tightening the AM-GM static quota triple upper bound from 1331 to 1330 must fail."""
@@ -212,12 +271,17 @@ class ConeHandoffTamperAndOracleTests(unittest.TestCase):
                 raise AssertionError(f"Expected target snippet not found: {old}")
             return src.replace(old, new, 1)
 
-        proc, _ = run_tampered_source(
+        proc, parsed = run_tampered_source(
             "Becoming.HandoffOptionEntry",
             "Becoming/HandoffOptionEntry.lean",
             tamper,
         )
-        self.assertNotEqual(proc.returncode, 0, "Expected Lean failure tightening 1331 to 1330")
+        self._assert_lean_compile_failed(
+            proc,
+            parsed,
+            "Becoming.HandoffOptionEntry",
+            "Expected Lean failure tightening 1331 to 1330",
+        )
 
     def test_independent_combinatorial_and_rational_checks(self) -> None:
         """Exact Fraction + exhaustive finite-state verification of all Lean witnesses & bounds."""

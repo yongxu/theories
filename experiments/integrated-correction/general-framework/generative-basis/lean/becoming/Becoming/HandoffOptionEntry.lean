@@ -1472,8 +1472,9 @@ theorem handoff_encoder_fiberViabilitySplit (B M : Nat) (hM : 0 < M) (hSmall : M
     (fun m => allow m.1 m.2 = true)
 
 theorem lt_of_mem_upto : ∀ {n i : Nat}, i ∈ Undecided.upto n → i < n
-  | _ + 1, _, .head _ => Nat.lt_succ_self _
-  | _ + 1, _, .tail _ mem => Nat.lt_succ_of_lt (lt_of_mem_upto mem)
+  | 0, _, h => nomatch h
+  | n + 1, _, h =>
+    Nat.lt_succ_of_le (le_of_mem_downFrom (PremiseRecognition.downFrom_eq_upto_succ n ▸ h))
 
 /-- **T2.7 — Tightness of `B / M` Bound (`handoff_loss_tight`):**
 Derived directly as the `σ = 0` corollary of `PremiseRecognition.slack_handoff_tight` and
