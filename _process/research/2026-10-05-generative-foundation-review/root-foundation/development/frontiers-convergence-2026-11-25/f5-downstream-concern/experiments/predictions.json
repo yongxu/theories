@@ -1,0 +1,68 @@
+{
+  "f5_1": {
+    "expected_disagreements": 0,
+    "expected_greedy_trap_energies": {
+      "00": 4,
+      "01": 11,
+      "10": 7,
+      "11": 2
+    },
+    "expected_strict_terminal_positive": 398,
+    "expected_tie_boundary_cases": 1353,
+    "expected_verdict": "PASS",
+    "total_configs": 34560
+  },
+  "f5_2": {
+    "expected_equal_forecast_protect_rate": 0.0,
+    "expected_exact_crossover_match_rate": 1.0,
+    "expected_exact_threshold_match_rate": 1.0,
+    "expected_greedy_trap_boundary_verdict": "FAIL",
+    "expected_greedy_trap_terminal_rate": 0.0,
+    "expected_identity_gated_terminal_rate": 0.0,
+    "expected_learner_verdict": "PASS"
+  },
+  "f5_3": {
+    "expected_aligned_acquired_rate": 1.0,
+    "expected_aligned_preserved_rate": 1.0,
+    "expected_aligned_sacrificed_rate": 1.0,
+    "expected_causal_twin_separation_verdict": "PASS",
+    "expected_reversed_acquired_rate": 1.0,
+    "expected_reversed_efficacy_preservation_verdict": "FAIL",
+    "expected_reversed_preserved_rate": 0.0,
+    "expected_reversed_sacrificed_rate": 1.0
+  },
+  "f5_4": {
+    "expected_epistemic_only_aligned_rate": 0.0,
+    "expected_invariance_grounded_all_rate": 1.0,
+    "expected_p4_regularized_reversed_rate": 0.0,
+    "expected_self_concerned_only_aligned_rate": 0.0,
+    "expected_verdict": "PASS"
+  },
+  "f5_5": {
+    "expected_gt_two_h_joint_survival_rate": 0.0,
+    "expected_latency_excess_impossibility_verdict": "FAIL",
+    "expected_le_two_h_joint_survival_rate": 1.0,
+    "expected_le_two_h_order_convergence_rate": 1.0,
+    "expected_mediated_sufficiency_verdict": "PASS",
+    "expected_one_way_drain_indifference_verdict": "FAIL",
+    "expected_open_drain_terminal_nonzero_rate": 0.0
+  },
+  "protocol": "Frontier 5 CPU Falsifier (M3, f5-downstream-concern)",
+  "seeds": {
+    "mediated_chain": [
+      7201,
+      7240,
+      40
+    ],
+    "p4_and_twin": [
+      7001,
+      7040,
+      40
+    ],
+    "tripartite": [
+      7101,
+      7140,
+      40
+    ]
+  }
+}
