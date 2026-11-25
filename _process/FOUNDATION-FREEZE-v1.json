@@ -63,9 +63,16 @@
         "native_decide"
       ],
       "hollow_firewall_patterns": [
-        "(?:fun|λ)\\s*(?:\\(\\s*)*(?:«[^»\\n]+»|[\\w']+)\\s*:\\s*(?:\\(\\s*)*(?:(?:_root_|«_root_»)\\.)?(?:Unit|«Unit»)(?:\\s*\\))*\\s*(?:=>|↦)",
-        "(?:K6EthicsFirewallProp|masterSpine_cannot_entail_unrestricted|whole_becoming_master_theorem|seamLoop_metaethical_firewall)(?:[^∧∨↔;(]|\\((?:[^()]|\\([^()]*\\))*\\))*?(?:\\(\\s*(?:«[^»\\n]+»|[\\w'!?]+)\\s*:=\\s*)?(?:\\(\\s*)*(?:fun|λ)\\s*(?:\\(\\s*)*(?:«[^»\\n]+»|[\\w'!?]+)\\s*(?::\\s*(?:\\(\\s*)*(?:(?:_root_|«_root_»)\\.)?(?:Unit|«Unit»)(?:\\s*\\))*\\s*)?(?:\\s*\\))*\\s*(?:=>|↦)"
+        "(?:fun|λ)\\s*(?:\\(\\s*)*(?:«[^»\\n]+»|[\\w'!?]+)\\s*:\\s*(?:\\(\\s*)*(?:(?:_root_|«_root_»)\\.)?(?:Unit|«Unit»)(?:\\s*\\))*\\s*(?:=>|↦)"
       ],
+      "hollow_firewall_anchor_contract": {
+        "anchors": {
+          "K6EthicsFirewallProp": "MasterLaw",
+          "masterSpine_cannot_entail_unrestricted": "MasterLaw",
+          "seamLoop_metaethical_firewall": "SeamLaw"
+        },
+        "note": "Arbitrary-depth balanced parenthesized arguments, type-annotated partial applications, named/guillemet arguments, and trailing unparenthesized lambdas are non-regular and parsed structurally by check_foundation_freeze.py rather than by a fixed-depth regex."
+      },
       "hollow_firewall_body_rule": "balanced_call_arg_unit_and_true_not_compound",
       "surgery_tracked_lean_files": [
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean",

@@ -52,7 +52,7 @@ CANONICAL_BUCKETS = (
 )
 
 _STRIP_NEXT = {
-    "code": re.compile(r'--|/-|(?<![\w.\'«»])r#*"|"'),
+    "code": re.compile(r'«[^»\n]*»|--|/-|(?<![\w.\'«»])r#*"|"'),
     "string": re.compile(r"\""),
     "comment": re.compile(r"/-|-/"),
 }
@@ -223,6 +223,9 @@ def strip_lean_comments(src: str) -> str:
             if not _is_escaped_quote(src, pos):
                 in_str = False
             i = pos + 1
+        elif mark.startswith("«"):
+            out.append(src[i : match.end()])
+            i = match.end()
         elif mark.startswith("r") and mark.endswith('"'):
             num_hashes = len(mark) - 2
             term = '"' + "#" * num_hashes
@@ -1342,6 +1345,10 @@ _ANCHOR_WRAPPER_EXPR_INTRODUCERS = frozenset(
 )
 
 
+def _is_ident_char(ch: str) -> bool:
+    return ch in _IDENT_CONT or (ch.isalnum() and ch != "λ")
+
+
 def _count_anchor_wrapper_parens(code_only: str, head_start: int) -> int:
     """Count unmatched `(` wrapping an anchor partial application rather than an outer call arg."""
     open_count = 0
@@ -1358,12 +1365,12 @@ def _count_anchor_wrapper_parens(code_only: str, head_start: int) -> int:
     if open_count == 0:
         return 0
     prev = idx
-    if prev >= 0 and (code_only[prev] in _IDENT_CONT or code_only[prev] in "»)]}⟩⦄"):
+    if prev >= 0 and (_is_ident_char(code_only[prev]) or code_only[prev] in "»)]}⟩⦄"):
         w_start = prev
-        while w_start > 0 and code_only[w_start - 1] in _IDENT_CONT:
+        while w_start > 0 and _is_ident_char(code_only[w_start - 1]):
             w_start -= 1
         word = code_only[w_start : prev + 1]
-        if code_only[prev] in _IDENT_CONT and word in _ANCHOR_WRAPPER_EXPR_INTRODUCERS:
+        if _is_ident_char(code_only[prev]) and word in _ANCHOR_WRAPPER_EXPR_INTRODUCERS:
             return open_count
         return open_count - 1
     return open_count
@@ -1386,6 +1393,34 @@ def _iter_anchor_call_arg_spans(
         if pos < end_limit and code_only[pos] == ")" and wrappers_left > 0:
             wrappers_left -= 1
             pos += 1
+            continue
+        if (
+            pos < end_limit
+            and wrappers_left > 0
+            and code_only[pos] == ":"
+            and not code_only.startswith(":=", pos)
+        ):
+            pos += 1
+            tstack: list[str] = []
+            while pos < end_limit:
+                c = code_only[pos]
+                if tstack:
+                    if c in _CALL_OPEN_DELIMS:
+                        tstack.append(_CALL_OPEN_DELIMS[c])
+                    elif c == tstack[-1]:
+                        tstack.pop()
+                    pos += 1
+                elif c in _CALL_OPEN_DELIMS:
+                    tstack.append(_CALL_OPEN_DELIMS[c])
+                    pos += 1
+                elif c == ")":
+                    pos += 1
+                    wrappers_left -= 1
+                    break
+                elif c in _CALL_CLOSE_DELIMS:
+                    break
+                else:
+                    pos += 1
             continue
         if pos < end_limit and code_only.startswith("<|", pos):
             pos += 2
@@ -1483,7 +1518,7 @@ def _extract_anchor_law_arg_span(
         return None
     law_param, explicit_params, all_params = spec_entry
     k = am_start - 1
-    while k >= 0 and (code_only[k] in _IDENT_CONT or code_only[k] in "«»"):
+    while k >= 0 and (_is_ident_char(code_only[k]) or code_only[k] in "«»"):
         k -= 1
     at_prefixed = k >= 0 and code_only[k] == "@"
     head_start = k if at_prefixed else k + 1
