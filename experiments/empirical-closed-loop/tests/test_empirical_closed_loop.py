@@ -67,6 +67,13 @@ class AntiGamingLedgerTests(unittest.TestCase):
                 )
 
     def test_fiber_witness_pair_validation(self) -> None:
+        corpus = {
+            "a": {"obs": ("x",), "out": True},
+            "b": {"obs": ("x",), "out": False},
+            "c": {"obs": ("y",), "out": False},
+            "same": {"obs": ("x",), "out": True},
+        }
+
         def _make(
             tid_a: str, tid_b: str, obs_a: object, obs_b: object, out_a: bool, out_b: bool
         ) -> PremiseEvidenceBundle:
@@ -91,15 +98,22 @@ class AntiGamingLedgerTests(unittest.TestCase):
                     ),
                     blind_channel="G1",
                     required_external_probe="probe",
+                    source_records=corpus,
+                    grain_fn=lambda r: r["obs"],
+                    outcome_fn=lambda r: r["out"],
                 ),
             )
 
         with self.assertRaises(ComputedLedgerError):
-            classify_premise_from_evidence(_make("same", "same", (1,), (1,), True, False))
+            classify_premise_from_evidence(_make("same", "same", ("x",), ("x",), True, False))
         with self.assertRaises(ComputedLedgerError):
-            classify_premise_from_evidence(_make("a", "b", (1,), (2,), True, False))
+            classify_premise_from_evidence(_make("a", "c", ("x",), ("y",), True, False))
         with self.assertRaises(ComputedLedgerError):
-            classify_premise_from_evidence(_make("a", "b", (1,), (1,), True, True))
+            classify_premise_from_evidence(_make("a", "same", ("x",), ("x",), True, True))
+        with self.assertRaises(ComputedLedgerError):
+            classify_premise_from_evidence(_make("missing_id", "b", ("x",), ("x",), True, False))
+        with self.assertRaises(ComputedLedgerError):
+            classify_premise_from_evidence(_make("a", "b", ("fake",), ("fake",), True, False))
 
         valid = classify_premise_from_evidence(_make("a", "b", ("x",), ("x",), True, False))
         self.assertEqual(valid["bucket"], "CONE_UNREFUTABLE_BLIND_SPOT")
@@ -200,6 +214,40 @@ class AntiGamingLedgerTests(unittest.TestCase):
                 )
             )
 
+        # Astra Round-2 Blocking #2: bare boolean records (True,) + check_fn=bool must fail
+        with self.assertRaises(ComputedLedgerError):
+            classify_premise_from_evidence(
+                PremiseEvidenceBundle(
+                    premise_id="p_bare_bool",
+                    statement="Bare booleans cannot stand in for real domain records.",
+                    lean_ref="Becoming.PremiseRecognition.archEnforced_slack_handoff",
+                    observer_grain="test",
+                    evidence_basis="test",
+                    structural=StructuralCheckEvidence(
+                        records=(True,),
+                        check_fn=bool,
+                        planted_bad_records=(False,),
+                        missing_count=0,
+                        mechanism="pos",
+                        scope_condition="test",
+                    ),
+                )
+            )
+
+        # Astra Round-2 Blocking #2: single passing record cannot claim ARCH_ENFORCED with total_count=8
+        with self.assertRaises(ComputedLedgerError):
+            classify_premise_from_evidence(
+                PremiseEvidenceBundle(
+                    premise_id="p_denom_mismatch",
+                    statement="Reconcile record coverage against denominator total_count.",
+                    lean_ref="Becoming.PremiseRecognition.archEnforced_slack_handoff",
+                    observer_grain="test",
+                    evidence_basis="test",
+                    structural=passing_st,
+                    attribution=AttributionEvidence(total_count=8),
+                )
+            )
+
     def test_attribution_mechanical_drift_and_control_diff(self) -> None:
         drifted = classify_premise_from_evidence(
             PremiseEvidenceBundle(
@@ -286,14 +334,36 @@ class FreezeAndIndependentCheckTests(unittest.TestCase):
         self.assertEqual(verdict["controllers"]["ville_checkpoint_v1"]["breaches"], 0)
         self.assertEqual(verdict["controllers"]["wal_size_only"]["breaches"], 30)
 
-        # Astra Blocking #1: dropping seed 2037 must be caught against freeze manifest & config
+        # Astra Round-2 Blocking #1: dropping seed 2037 even WITHOUT passing freeze_manifest_path must fail
         dropped_2037 = copy.deepcopy(doc2)
         dropped_2037["trials"] = [t for t in dropped_2037["trials"] if t["seed"] != 2037]
-        with self.assertRaises(ValueError):
-            ic.verify_sqlite_wal_batch_independently(dropped_2037, freeze_manifest_path=m2)
         dropped_2037["config"]["seeds"] = [s for s in dropped_2037["config"]["seeds"] if s != 2037]
         with self.assertRaises(ValueError):
-            ic.verify_sqlite_wal_batch_independently(dropped_2037, freeze_manifest_path=m2)
+            ic.verify_sqlite_wal_batch_independently(dropped_2037)
+
+        # Astra Round-2 Blocking #1: swapping seed 2001 arms into seed 2037 must fail (even with edited inner seed)
+        swapped_arms = copy.deepcopy(doc2)
+        t2001 = copy.deepcopy(next(t for t in swapped_arms["trials"] if t["seed"] == 2001))
+        for i, t in enumerate(swapped_arms["trials"]):
+            if t["seed"] == 2037:
+                swapped_arms["trials"][i]["results"] = copy.deepcopy(t2001["results"])
+                break
+        with self.assertRaises(ValueError):
+            ic.verify_sqlite_wal_batch_independently(swapped_arms, freeze_manifest_path=m2)
+        for rec in next(t for t in swapped_arms["trials"] if t["seed"] == 2037)["results"].values():
+            rec["seed"] = 2037
+        with self.assertRaises(ValueError):
+            ic.verify_sqlite_wal_batch_independently(swapped_arms, freeze_manifest_path=m2)
+
+        # Astra Round-2 Blocking #1: tampering horizon_ticks = 61 with 61 ticks must fail
+        extended = copy.deepcopy(doc1)
+        extended["config"]["horizon_ticks"] = 61
+        for rec in extended["trials"][0]["results"].values():
+            extra_row = copy.deepcopy(rec["trace"][-1])
+            extra_row["t"] = 60
+            rec["trace"].append(extra_row)
+        with self.assertRaises(ValueError):
+            ic.verify_sqlite_wal_batch_independently(extended, freeze_manifest_path=m1)
 
         # Astra Blocking #1: truncating trace below 60 consecutive ticks must be caught
         short_trace = copy.deepcopy(doc1)
@@ -342,8 +412,8 @@ class FreezeAndIndependentCheckTests(unittest.TestCase):
             res_la4 = json.loads((ROOT / "results" / fname).read_text(encoding="utf-8"))
             self.assertEqual(raw_la4["total_run_files"], 480)
             self.assertEqual(raw_la4["frozen_outcomes"]["feedforward"]["P2"], "unresolved")
-            self.assertEqual(res_la4["c1_static_null_false_refutations"]["separable"]["refuted_seeds"], 0)
-            self.assertEqual(res_la4["c1_static_null_false_refutations"]["feedforward"]["refuted_seeds"], 9)
+            self.assertEqual(res_la4["c1_static_null_crossings"]["separable"]["refuted_seeds"], 0)
+            self.assertEqual(res_la4["c1_static_null_crossings"]["feedforward"]["refuted_seeds"], 9)
             self.assertTrue(res_la4["ledger"]["premises"][3]["planted_control_caught"])
             self.assertFalse(res_la4["v2_control_differenced_diagnostics"]["feedforward:A2_minus_C1"]["refuted_excess_over_c1"])
 

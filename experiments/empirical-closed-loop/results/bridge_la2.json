@@ -256,7 +256,7 @@
       {
         "bucket": "UNKNOWN_UNRESOLVED",
         "computed_from_raw_data": true,
-        "evidence_basis": "Across 5 one-note 8:1 calls, one note flipped all 50/50 picks; exemplars are non-independent and forging effort costs were not measured",
+        "evidence_basis": "Across 5 one-note 8:1 calls, adding one note flipped 50/50 picks; port independence across exemplars and forging effort costs were not measured",
         "extra_metrics": {},
         "lean_ref": "Becoming.PerformativeRecognition.anti_gaming_port_threshold_iff",
         "missing_count": 0,

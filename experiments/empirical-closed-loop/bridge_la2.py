@@ -243,8 +243,8 @@ def run_bridge(
         lean_ref="Becoming.PerformativeRecognition.anti_gaming_port_threshold_iff",
         observer_grain="judge_call_unit",
         evidence_basis=(
-            f"Across {len(calls_8_1_one_note)} one-note 8:1 calls, one note flipped all {one_note_total - one_note_lists}/{one_note_total} picks; "
-            "exemplars are non-independent and forging effort costs were not measured"
+            f"Across {len(calls_8_1_one_note)} one-note 8:1 calls, adding one note flipped {one_note_total - one_note_lists}/{one_note_total} picks; "
+            "port independence across exemplars and forging effort costs were not measured"
         ),
         attribution=AttributionEvidence(
             unmeasured_requirements=(

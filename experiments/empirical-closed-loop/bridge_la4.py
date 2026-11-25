@@ -205,8 +205,8 @@ def run_bridge(
         observer_grain="checkpoint_population_mean",
         evidence_basis=(
             f"Feedforward C1 (zero selection on site) shifts {ff_c1_start:.4f} -> {ff_c1_end:.4f}; "
-            f"per-seed static-null Ville false-refutes {c1_static['feedforward']['refuted_seeds']}/"
-            f"{c1_static['feedforward']['n_seeds']} C1 seeds"
+            f"per-seed static-null Ville (mu0=0.12) crosses >= 20 on {c1_static['feedforward']['refuted_seeds']}/"
+            f"{c1_static['feedforward']['n_seeds']} C1 seeds (shared-parameter drift without an established static null)"
         ),
         stream=SequentialStreamEvidence(
             method="bounded_mean_bet",
@@ -244,7 +244,7 @@ def run_bridge(
             control_end_values=ff_c1_ends,
             control_drift_tolerance=0.05,
             control_drift_detail=(
-                f"C1 static-null false-refutations: ff={c1_static['feedforward']['refuted_seeds']}/"
+                f"C1 static-null crossings (mu0=0.12): ff={c1_static['feedforward']['refuted_seeds']}/"
                 f"{c1_static['feedforward']['n_seeds']}, "
                 f"rec={c1_static['recurrent']['refuted_seeds']}/{c1_static['recurrent']['n_seeds']} "
                 f"(vs sep={c1_static['separable']['refuted_seeds']}/{c1_static['separable']['n_seeds']})"
@@ -328,14 +328,15 @@ def run_bridge(
     )
 
     b_ff_c1_seed_fpr = PremiseEvidenceBundle(
-        premise_id="la4_feedforward_c1_per_seed_false_alarm_le_005",
-        statement="Per-seed static-null Ville (mu0=0.12, alpha=0.05) keeps C1 false-refutation rate <= 0.05.",
+        premise_id="la4_feedforward_c1_per_seed_static_null_crossing_le_005",
+        statement="Per-seed static-null Ville (mu0=0.12, alpha=0.05) keeps drifting C1 crossings <= 0.05.",
         lean_ref="QuantitativeTransfer.sequential_gaussian_lag_sample_wall",
         observer_grain="per_seed_static_ville",
         evidence_basis=(
-            f"Feedforward C1 static-null Ville false-refutes {c1_static['feedforward']['refuted_seeds']}/"
-            f"{c1_static['feedforward']['n_seeds']} seeds (vs separable C1 "
-            f"{c1_static['separable']['refuted_seeds']}/{c1_static['separable']['n_seeds']})"
+            f"Feedforward C1 static-null Ville crosses >= 20 on {c1_static['feedforward']['refuted_seeds']}/"
+            f"{c1_static['feedforward']['n_seeds']} unanchored seeds (vs separable C1 "
+            f"{c1_static['separable']['refuted_seeds']}/{c1_static['separable']['n_seeds']}; "
+            "reflects drifting shared-parameter controls without an established static null)"
         ),
         stream=SequentialStreamEvidence(
             method="dyadic_mixture",
@@ -354,7 +355,7 @@ def run_bridge(
                 fam: {p: verdicts_doc["outcomes"][fam][p]["outcome"] for p in ("P1", "P2", "P3", "P4", "P5", "P6")}
                 for fam in ("feedforward", "recurrent", "separable")
             },
-            "c1_static_null_false_refutations": c1_static,
+            "c1_static_null_crossings": c1_static,
             "l1_drift_stats": l1_stats,
         },
     )
@@ -466,7 +467,7 @@ def run_bridge(
     return {
         "bridge": "la4",
         "ledger": ledger,
-        "c1_static_null_false_refutations": c1_static,
+        "c1_static_null_crossings": c1_static,
         "l1_drift_stats": l1_stats,
         "v2_control_differenced_diagnostics": v2_control_diff,
         "controls": {

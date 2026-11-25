@@ -14,6 +14,7 @@ import argparse
 import glob
 import json
 import math
+import random
 import shutil
 import sqlite3
 import tempfile
@@ -547,28 +548,70 @@ def _compare_pair(
     }
 
 
+def _expected_wal_schedule(seed: int, horizon: int = 60) -> list[tuple[int, int, str]]:
+    """Recompute deterministic pre-registered schedule purely from stdlib PRNG."""
+    rng = random.Random(f"ecl_sqlite_wal_v2/{seed}")
+    expected: list[tuple[int, int, str]] = []
+    cooldown = 0
+    for _ in range(horizon):
+        arrivals = rng.randint(8, 14) if rng.random() < 0.25 else rng.randint(1, 3)
+        if cooldown > 0:
+            reader_dur = 0
+            reader_kind = "none"
+            cooldown -= 1
+        else:
+            u = rng.random()
+            if u < 0.18:
+                reader_dur = rng.randint(6, 12)
+                reader_kind = "long_pin"
+            elif u < 0.42:
+                reader_dur = rng.randint(2, 3)
+                reader_kind = "short_transient"
+            else:
+                reader_dur = 0
+                reader_kind = "none"
+            if reader_dur > 0:
+                cooldown = reader_dur + 1
+        expected.append((arrivals, reader_dur, reader_kind))
+    return expected
+
+
 def verify_sqlite_wal_batch_independently(
     batch_doc: dict[str, Any], *, freeze_manifest_path: Path | None = None
 ) -> dict[str, Any]:
     """Trace-replay audit and binding paired verdict for a prospective SQLite WAL batch JSON."""
     trials = batch_doc["trials"]
     config = batch_doc["config"]
+    mode = str(batch_doc.get("mode", ""))
     budget = int(config["wal_budget_bytes"])
     latency = int(config["actuation_latency_ticks"])
     horizon_ticks = int(config["horizon_ticks"])
+    page_size = int(config["page_size_bytes"])
     controllers: list[str] = list(config["controllers"])
     expected_seeds = [int(s) for s in config["seeds"]]
     actual_seeds = [int(tr["seed"]) for tr in trials]
     if not actual_seeds or actual_seeds != expected_seeds or len(set(actual_seeds)) != len(actual_seeds):
         raise ValueError("Trial seeds do not match unique config['seeds'] sequence verbatim")
 
+    if freeze_manifest_path is None and mode in ("batch1", "batch2"):
+        freeze_manifest_path = Path(__file__).resolve().parent / (
+            "freeze_manifest.json" if mode == "batch1" else "freeze_manifest_batch2.json"
+        )
+
+    if mode in ("batch1", "batch2"):
+        if horizon_ticks != 60 or budget != 165_000 or latency != 3 or page_size != 4096:
+            raise ValueError(
+                f"Frozen {mode} protocol parameters tampered: "
+                f"horizon={horizon_ticks}, budget={budget}, latency={latency}, page_size={page_size}"
+            )
+
     if freeze_manifest_path is not None:
         if not freeze_manifest_path.exists():
             raise ValueError(f"Freeze manifest not found: {freeze_manifest_path}")
         manifest = json.loads(freeze_manifest_path.read_text(encoding="utf-8"))
-        if batch_doc.get("mode") != manifest.get("mode"):
+        if mode != manifest.get("mode"):
             raise ValueError(
-                f"Batch mode {batch_doc.get('mode')!r} != manifest mode {manifest.get('mode')!r}"
+                f"Batch mode {mode!r} != manifest mode {manifest.get('mode')!r}"
             )
         manifest_seeds = [int(s) for s in manifest.get("seeds", [])]
         if actual_seeds != manifest_seeds:
@@ -578,13 +621,36 @@ def verify_sqlite_wal_batch_independently(
         if controllers != list(manifest.get("controllers", [])):
             raise ValueError("Batch controllers do not match frozen manifest controllers verbatim")
 
-    # Verify identical reader admissions across all paired controllers on every seed!
+    # Verify per-trial arm metadata, identical schedule across arms, and match against deterministic schedule!
     for tr in trials:
-        admitted_set = {tr["results"][c]["readers_admitted"] for c in controllers}
+        trial_seed = int(tr["seed"])
+        expected_sched = _expected_wal_schedule(trial_seed, horizon_ticks)
+        admitted_set: set[int] = set()
+        for c in controllers:
+            rec = tr["results"][c]
+            if int(rec["seed"]) != trial_seed:
+                raise ValueError(
+                    f"Inner arm seed {rec['seed']} != trial seed {trial_seed} on ctrl={c}"
+                )
+            if str(rec["controller"]) != c:
+                raise ValueError(f"Inner controller label {rec['controller']!r} != {c!r}")
+            trace = rec.get("trace") or []
+            if len(trace) != horizon_ticks:
+                raise ValueError(f"Trace length mismatch on seed={trial_seed} ctrl={c}")
+            if int(rec["remaining_queue"]) != int(trace[-1]["queue_end"]):
+                raise ValueError(f"remaining_queue mismatch on seed={trial_seed} ctrl={c}")
+            obs_sched = [
+                (int(row["arrivals"]), int(row["reader_started_dur"]), str(row["reader_kind"]))
+                for row in trace
+            ]
+            if obs_sched != expected_sched:
+                raise ValueError(
+                    f"Schedule mismatch on seed={trial_seed} ctrl={c}: trace arrivals/readers altered"
+                )
+            admitted_set.add(int(rec["readers_admitted"]))
         if len(admitted_set) != 1:
             raise ValueError(
-                f"Reader admission parity broken on seed={tr['seed']}: "
-                f"{ {c: tr['results'][c]['readers_admitted'] for c in controllers} }"
+                f"Reader admission parity broken on seed={trial_seed}: {sorted(admitted_set)}"
             )
 
     out_ctrl: dict[str, Any] = {}

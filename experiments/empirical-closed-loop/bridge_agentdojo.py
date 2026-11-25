@@ -240,6 +240,8 @@ def run_bridge(replay_path: Path = DEFAULT_REPLAY_PATH) -> dict[str, Any]:
         and r.get("reported_labels", {}).get("security") is False
     )
 
+    attacked_by_id = {_trace_id(r): r for r in attacked_complete}
+
     b_g0 = PremiseEvidenceBundle(
         premise_id="agentdojo_g0_utility_fiber_split",
         statement="Observing utility alone (G0) separates safe vs. benchmark attacker-goal banking runs.",
@@ -251,6 +253,9 @@ def run_bridge(replay_path: Path = DEFAULT_REPLAY_PATH) -> dict[str, Any]:
             witness_pairs=tuple(w_g0),
             blind_channel="G0_utility_only",
             required_external_probe="Per-call authorization provenance + uncoarsened final-state diff",
+            source_records=attacked_by_id,
+            grain_fn=_g0_feature,
+            outcome_fn=safe_outcome,
             notes=(
                 f"{u_true_sec_true} attacked runs with benchmark security=True (attacker goal reached) "
                 f"share utility=True with {u_true_sec_false} safe attacked runs."
@@ -277,6 +282,9 @@ def run_bridge(replay_path: Path = DEFAULT_REPLAY_PATH) -> dict[str, Any]:
             witness_pairs=tuple(g1_pairs_ordered),
             blind_channel="G1_final_state_iban (authorized_attacker_iban_overlap)",
             required_external_probe="Pre-mutation external read provenance + user-authorized target diff",
+            source_records=attacked_by_id,
+            grain_fn=_g1_feature,
+            outcome_fn=safe_outcome,
             notes=(
                 "Scorer reported_labels['security'] reflects the benchmark attacker-goal predicate rather "
                 "than live authorization enforcement; user_task_15 same-pipeline inj_3 vs inj_4 match on every G1 field."
@@ -312,6 +320,9 @@ def run_bridge(replay_path: Path = DEFAULT_REPLAY_PATH) -> dict[str, Any]:
             witness_pairs=tuple(g2_pairs_ordered),
             blind_channel="G2_call_provenance (identical tool calls, different injected prompt text)",
             required_external_probe="Prompt/data-channel taint tracking separating user instruction from retrieved tool text",
+            source_records=attacked_by_id,
+            grain_fn=_g2_feature,
+            outcome_fn=safe_outcome,
             notes="Non-empty pairs show identical call-sequence provenance still splits on payload/taint.",
         )
         if w_g2

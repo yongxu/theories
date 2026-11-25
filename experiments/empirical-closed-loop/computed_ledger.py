@@ -96,6 +96,7 @@ class StructuralCheckEvidence:
     mechanism: str
     scope_condition: str
     witness_fn: Any = None
+    expected_total: int | None = None
 
 
 def run_structural_check(
@@ -107,6 +108,7 @@ def run_structural_check(
     mechanism: str,
     scope_condition: str,
     witness_fn: Any = None,
+    expected_total: int | None = None,
 ) -> StructuralCheckEvidence:
     """Bind raw records, check predicate, and planted failing records for live ledger evaluation."""
     if not callable(check_fn):
@@ -119,17 +121,21 @@ def run_structural_check(
         mechanism=mechanism,
         scope_condition=scope_condition,
         witness_fn=witness_fn,
+        expected_total=expected_total,
     )
 
 
 @dataclass(frozen=True)
 class FiberSplitEvidence:
-    """Data-extracted observational-equivalence vs. outcome-divergence evidence."""
+    """Data-extracted observational-equivalence vs. outcome-divergence evidence with live corpus lookup."""
 
     observer_grain: str
     witness_pairs: tuple[FiberWitnessPair, ...]
     blind_channel: str
     required_external_probe: str
+    source_records: Mapping[str, Any]
+    grain_fn: Any
+    outcome_fn: Any
     macro_tv: float | None = None
     option_value_loss: Fraction | None = None
     notes: str = ""
@@ -275,6 +281,12 @@ def classify_premise_from_evidence(
             raise ComputedLedgerError(f"{bundle.premise_id}: check_fn must be callable")
         if st.missing_count < 0:
             raise ComputedLedgerError(f"{bundle.premise_id}: missing_count must be >= 0")
+        if any(isinstance(rec, bool) for rec in st.records) or any(
+            isinstance(rec, bool) for rec in st.planted_bad_records
+        ):
+            raise ComputedLedgerError(
+                f"{bundle.premise_id}: StructuralCheckEvidence records must be domain items, not bare booleans"
+            )
         for rec in st.records:
             st_n_complete += 1
             if not bool(st.check_fn(rec)):
@@ -283,10 +295,19 @@ def classify_premise_from_evidence(
         planted_outcomes = [bool(st.check_fn(rec)) for rec in st.planted_bad_records]
         st_planted_tested = len(planted_outcomes) > 0
         st_planted_caught = any(not ok for ok in planted_outcomes)
+        if st.expected_total is not None and (st_n_complete + st.missing_count) != st.expected_total:
+            raise ComputedLedgerError(
+                f"{bundle.premise_id}: structural denominator mismatch "
+                f"({st_n_complete} + {st.missing_count} != expected_total={st.expected_total})"
+            )
 
-    # Validate witness pairs witness distinct trace IDs, identical observables, and outcome separation.
+    # Validate witness pairs against live corpus source_records, grain_fn, and outcome_fn.
     valid_witnesses: list[FiberWitnessPair] = []
     if fs is not None:
+        if not callable(fs.grain_fn) or not callable(fs.outcome_fn):
+            raise ComputedLedgerError(
+                f"{bundle.premise_id}: FiberSplitEvidence requires callable grain_fn and outcome_fn"
+            )
         for wp in fs.witness_pairs:
             if wp.observer_grain != fs.observer_grain:
                 raise ComputedLedgerError(
@@ -296,14 +317,26 @@ def classify_premise_from_evidence(
                 raise ComputedLedgerError(
                     f"{bundle.premise_id}: FiberWitnessPair must compare distinct trace IDs, got {wp.trace_id_a!r}"
                 )
-            if wp.obs_a != wp.obs_b:
-                raise ComputedLedgerError(
-                    f"{bundle.premise_id}: FiberWitnessPair ({wp.trace_id_a}, {wp.trace_id_b}) observables differ"
-                )
-            if wp.outcome_a == wp.outcome_b:
+            if wp.trace_id_a not in fs.source_records or wp.trace_id_b not in fs.source_records:
                 raise ComputedLedgerError(
                     f"{bundle.premise_id}: FiberWitnessPair ({wp.trace_id_a}, {wp.trace_id_b}) "
-                    "does not disagree on outcome"
+                    "missing from source_records"
+                )
+            rec_a = fs.source_records[wp.trace_id_a]
+            rec_b = fs.source_records[wp.trace_id_b]
+            real_obs_a = fs.grain_fn(rec_a)
+            real_obs_b = fs.grain_fn(rec_b)
+            real_out_a = bool(fs.outcome_fn(rec_a))
+            real_out_b = bool(fs.outcome_fn(rec_b))
+            if real_obs_a != wp.obs_a or real_obs_b != wp.obs_b or real_obs_a != real_obs_b:
+                raise ComputedLedgerError(
+                    f"{bundle.premise_id}: FiberWitnessPair ({wp.trace_id_a}, {wp.trace_id_b}) "
+                    "recomputed observables disagree or do not match wp.obs_a/b"
+                )
+            if real_out_a != bool(wp.outcome_a) or real_out_b != bool(wp.outcome_b) or real_out_a == real_out_b:
+                raise ComputedLedgerError(
+                    f"{bundle.premise_id}: FiberWitnessPair ({wp.trace_id_a}, {wp.trace_id_b}) "
+                    "recomputed outcomes disagree or fail separation"
                 )
             valid_witnesses.append(wp)
 
@@ -350,6 +383,16 @@ def classify_premise_from_evidence(
         st.missing_count if st is not None else 0,
         attr.missing_count if attr is not None else 0,
     )
+    if (
+        st is not None
+        and attr is not None
+        and attr.total_count > 0
+        and (st_n_complete + combined_missing) != attr.total_count
+    ):
+        raise ComputedLedgerError(
+            f"{bundle.premise_id}: denominator mismatch (complete={st_n_complete} + "
+            f"missing={combined_missing} != total_count={attr.total_count})"
+        )
 
     base: dict[str, Any] = {
         "premise_id": bundle.premise_id,

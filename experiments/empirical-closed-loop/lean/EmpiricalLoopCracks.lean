@@ -2,9 +2,9 @@
 AI-written surgical formal bridge (Hardcore Empirical Closed Loop, 25 November 2026).
 
 Connects four mechanisms surfaced by Retrospective Bridges 1-3 and Prospective SQLite WAL
-Batches 1-2 directly into Becoming's zero-axiom core (`Becoming.Prelude`, `Becoming.MultiScaleViability`,
-`Becoming.PremiseRecognition`, `Becoming.SeamLoop`) with zero axioms (`#print axioms` empty for
-every declaration) and zero duplicated prelude helpers.
+Batches 1-2 directly into Becoming's zero-axiom core: imports `Becoming.PremiseRecognition` and
+`Becoming.SeamLoop` (transitively reusing `Becoming.Prelude` and `Becoming.MultiScaleViability`)
+with zero axioms (`#print axioms` empty for every declaration) and zero duplicated prelude helpers.
 -/
 
 import Becoming.PremiseRecognition
