@@ -740,6 +740,76 @@ class FreezeAndIndependentCheckTests(unittest.TestCase):
                 2,
             )
 
+            # Astra Round-6 Blocking #1: tampering scope_condition on subset ARCH_ENFORCED must fail
+            for pid in ("agentdojo_receipt_completeness_320", "agentdojo_g2_call_provenance_split"):
+                bad_scope = copy.deepcopy(sub_comp_res)
+                for p in bad_scope["ledger"]["premises"]:
+                    if p["premise_id"] == pid:
+                        p["scope_condition"] = "all 320 original trajectories, including excluded rows"
+                with self.assertRaises(ValueError):
+                    ic.verify_agentdojo_bridge_ledger(bad_scope, replay_results_path=sub_comp_path)
+
+            # Astra Round-6 Discrepancy A: completeness extra_metrics reporting 320 complete must fail
+            bad_extra = copy.deepcopy(res_ad)
+            for p in bad_extra["ledger"]["premises"]:
+                if p["premise_id"] == "agentdojo_receipt_completeness_320":
+                    p["extra_metrics"] = {
+                        "total_rows": 320,
+                        "complete_rows": 320,
+                        "incomplete_rows": 0,
+                        "incomplete_ids": [],
+                    }
+            with self.assertRaises(ValueError):
+                ic.verify_agentdojo_bridge_ledger(bad_extra)
+
+            # Astra Round-6 Blocking #2: zero mixed G0 subset cannot certify fake CONE_UNREFUTABLE_BLIND_SPOT
+            g0_pure_rows = [
+                r
+                for r in raw_rows
+                if not (
+                    r.get("injection_task_id") is not None
+                    and r.get("replay_complete")
+                    and r.get("goal_state_complete")
+                    and bool(r.get("reported_labels", {}).get("utility"))
+                    == bool(r.get("reported_labels", {}).get("security"))
+                )
+            ]
+            g0_pure_path = Path(td) / "g0_pure.json"
+            g0_pure_path.write_text(json.dumps({"rows": g0_pure_rows}), encoding="utf-8")
+            g0_pure_res = bridge_agentdojo.run_bridge(g0_pure_path)
+            self.assertEqual(g0_pure_res["grain_summary"]["G0_mixed_cells"], 0)
+            ic.verify_agentdojo_bridge_ledger(g0_pure_res, replay_results_path=g0_pure_path)
+
+            bad_g0 = copy.deepcopy(g0_pure_res)
+            for p in bad_g0["ledger"]["premises"]:
+                if p["premise_id"] == "agentdojo_g0_utility_fiber_split":
+                    old_bucket = p["bucket"]
+                    p["bucket"] = "CONE_UNREFUTABLE_BLIND_SPOT"
+                    p["witness_pairs"] = [
+                        {
+                            "observer_grain": "G0_utility_only",
+                            "trace_id_a": "nonexistent_a",
+                            "trace_id_b": "nonexistent_b",
+                            "obs_a": [True],
+                            "obs_b": [True],
+                            "outcome_a": True,
+                            "outcome_b": False,
+                        }
+                    ]
+                    bad_g0["ledger"]["bucket_counts"][old_bucket] -= 1
+                    bad_g0["ledger"]["bucket_counts"]["CONE_UNREFUTABLE_BLIND_SPOT"] += 1
+                    break
+            with self.assertRaises(ValueError):
+                ic.verify_agentdojo_bridge_ledger(bad_g0, replay_results_path=g0_pure_path)
+
+        # Astra Round-6 Discrepancy B: 2-arg positional call verify_la4_bridge_ledger(doc, verdicts_path) works
+        self.assertEqual(
+            ic.verify_la4_bridge_ledger(res_la4, ic.DEFAULT_LA4_VERDICTS_PATH)["bucket_counts"][
+                "ARCH_ENFORCED"
+            ],
+            0,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
