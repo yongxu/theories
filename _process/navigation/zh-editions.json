@@ -27,9 +27,10 @@
   },
   "theories/becoming/HUMAN-AUDIT-GUIDE.zh.md": {
    "revised": "2026-11-25",
-   "english": "cdcead8dee1c7828a9984b5ff10bdae5665e44721184c94e4c0714d1648f3c34",
+   "english": "d22c58c9ef1805aa5fb01d2430170f95c7bbadab3960ac5d08bf729e098e1fec",
    "chinese": "34df302d9a10108e28cb19f3629be53e125c2683584ee1880965444dcc2f697a",
-   "english_commit": "f8b572eef"
+   "english_commit": "f7ac4b071",
+   "unchanged": "remove backticks in English step headings for anchor slug parity"
   },
   "theories/becoming/ONE-PAGE.zh.md": {
    "revised": "2026-11-25",
