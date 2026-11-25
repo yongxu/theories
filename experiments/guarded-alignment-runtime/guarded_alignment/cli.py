@@ -8,6 +8,7 @@ Usage:
   python3 -m guarded_alignment dump-example <example>
   python3 -m guarded_alignment audit-trajectory <spec.json> [--json]
   python3 -m guarded_alignment audit-demo [demo|all|list] [--json]
+  python3 -m guarded_alignment audit-real [--seeds N] [--json] [--write]
 """
 
 from __future__ import annotations
@@ -70,6 +71,18 @@ def build_parser() -> argparse.ArgumentParser:
         help="Demo name, 'all', or 'list' (default: coupled_drain_and_facade_demo).",
     )
     p_demo.add_argument("--json", action="store_true", help="Emit JSON premise ledger(s).")
+
+    p_real = sub.add_parser(
+        "audit-real",
+        help="Audit recorded B5 stress-lab trajectories (fresh seeds) with Ville e-processes.",
+    )
+    p_real.add_argument("--seeds", type=int, default=20, help="Runs per cell (1..50, default 20).")
+    p_real.add_argument("--json", action="store_true", help="Emit JSON premise ledger.")
+    p_real.add_argument(
+        "--write",
+        action="store_true",
+        help="Also write the JSON ledger to experiments/guarded-alignment-runtime/real_trajectory_ledger.json.",
+    )
 
     return parser
 
@@ -146,6 +159,21 @@ def main(argv: Sequence[str] | None = None) -> int:
             print(f"Unknown trajectory demo {args.demo!r}", file=sys.stderr)
             return 2
         print(_emit_ledgers(ledgers, args.json))
+        return 0
+
+    if args.command == "audit-real":
+        from .real_trajectories import (
+            DEFAULT_LEDGER_PATH,
+            build_real_audit,
+            format_real_audit_text,
+            real_audit_json,
+        )
+
+        ledger = build_real_audit(n_seeds=args.seeds)
+        payload = json.dumps(real_audit_json(ledger), indent=2, sort_keys=True)
+        if args.write:
+            DEFAULT_LEDGER_PATH.write_text(payload + "\n", encoding="utf-8")
+        print(payload if args.json else format_real_audit_text(ledger))
         return 0
 
     return 2

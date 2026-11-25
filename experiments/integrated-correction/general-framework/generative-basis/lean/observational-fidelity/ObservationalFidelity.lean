@@ -35,9 +35,26 @@ viability obstructions:
    add marginally (`ε₁ + ε₂`); contrasting open-loop linear growth, contractive closed-loop bounds
    (`AlignmentReals.metricSlack`, `BecomingReals.iterVar_eq_metricSlack`), and coupled-feedback/concurrent
    breach (`Becoming.OplaxHistory.C2CoupledAlignmentWitness` & `reserve_disjoint_vs_serial_reconfig`).
+5. **Oplax Row Defect, Dobrushin Contraction, & Lumpability:**
+   One-step `rowDefect`, global Dobrushin contraction (`tvDist_pushKernel_dobrushin`,
+   `tvDist_pushKernel_dobrushin_step`), `kernelMetricLaxSim`, `tvDist_pushKernel_iter_bound`,
+   `viability_risk_transfer_bound`, `sharp_oplax_dobrushin_attainment`, and exact zero-defect
+   `FiberLumpable` characterization.
+6. **Cemetery Obstruction, Signed Defect-Support Dobrushin-Sum Tubes, & Sharpness (Track 3, 25 Nov 2026):**
+   For any kernel fixing an absorbing cemetery `c`, global Dobrushin equals maximal survival
+   (`cemetery_dobrushin_eq_max_survival`), so `ε + α < 1` at any block grain `m` holds only if every
+   start hits `c` within `m` steps with probability `> ε` (`cemetery_contraction_iff_death`,
+   `cemetery_block_contraction_iff_death`). Replacing global contraction by support-restricted
+   Dobrushin (`tvDist_pushKernel_dobrushin_supp`) yields time-inhomogeneous and homogeneous signed
+   defect-support Dobrushin-sum tubes (`switched_defect_support_tube`,
+   `switched_aggregated_defect_bound`, `aggregated_defect_support_tube`,
+   `occupation_defect_support_tube`, `uniform_defect_support_tube`) requiring no `α < 1`, a 2-state
+   fiber witness where signed cancellation beats unsigned occupation (`signed_cancellation_beats_occupation_witness`),
+   and a sharp immortal-micro/mortal-macro cemetery-direction witness attaining equality for every `n`
+   with `ε_m + α_m = 1` at every grain and error exceeding every `η < 1` (`cemetery_direction_tube_attained`).
 
-What is not shown: empirical transition distributions or finite-sample convergence (`Rule 2`).
--/
+What is not shown: empirical transition distributions, online-updating non-stationary kernels, or
+finite-sample convergence (`Rule 2`). -/
 
 namespace ObservationalFidelity
 
@@ -913,5 +930,539 @@ theorem fixed_macro_nonzero_rowDefect_witness :
     simp [FiniteProb.diracDist]
     norm_num
   exact ⟨hLump, hdef, by rw [hdef]; norm_num⟩
+
+/-! ## Part 6: Cemetery Dobrushin Identity, Signed Defect-Support Tubes, & Sharpness -/
+
+/-- Total variation distance between two finite probability distributions is at most `1`. -/
+theorem tvDist_le_one {Y : Type*} [Fintype Y] (μ ν : FinDist Y) : tvDist μ ν ≤ 1 := by
+  unfold tvDist FiniteProb.tvDist
+  have h : ∑ y, |μ.w y - ν.w y| ≤ ∑ y, (μ.w y + ν.w y) :=
+    Finset.sum_le_sum fun y _ => (abs_sub _ _).trans (by
+      rw [abs_of_nonneg (μ.nonneg y), abs_of_nonneg (ν.nonneg y)])
+  rw [Finset.sum_add_distrib, μ.sum_eq_one, ν.sum_eq_one] at h
+  linarith
+
+/-- Total variation distance to a point mass `diracDist c` equals the complement mass `1 - μ.w c`. -/
+theorem tvDist_diracDist_eq {Y : Type*} [Fintype Y] [DecidableEq Y] (μ : FinDist Y) (c : Y) :
+    tvDist μ (diracDist c) = 1 - μ.w c := by
+  unfold tvDist FiniteProb.tvDist
+  have hle : μ.w c ≤ 1 := μ.sum_eq_one ▸
+    Finset.single_le_sum (fun y _ => μ.nonneg y) (Finset.mem_univ c)
+  have hrest : ∑ y ∈ Finset.univ.erase c, μ.w y = 1 - μ.w c := by
+    rw [← μ.sum_eq_one, ← Finset.add_sum_erase _ _ (Finset.mem_univ c)]; ring
+  rw [← Finset.add_sum_erase _ _ (Finset.mem_univ c)]
+  have hc : |μ.w c - (diracDist c).w c| = 1 - μ.w c := by
+    have h1 : (diracDist c).w c = 1 := by simp [diracDist, FiniteProb.diracDist]
+    rw [h1, abs_sub_comm, abs_of_nonneg (by linarith)]
+  have hy : ∑ y ∈ Finset.univ.erase c, |μ.w y - (diracDist c).w y| =
+      ∑ y ∈ Finset.univ.erase c, μ.w y := Finset.sum_congr rfl fun y hy => by
+    simp only [diracDist, FiniteProb.diracDist, if_neg (Finset.ne_of_mem_erase hy), sub_zero,
+      abs_of_nonneg (μ.nonneg y)]
+  rw [hc, hy, hrest]; ring
+
+/-- Common-point overlap bound: `tvDist μ ν ≤ 1 - min (μ.w c) (ν.w c)`. -/
+theorem tvDist_le_one_sub_min {Y : Type*} [Fintype Y] (μ ν : FinDist Y) (c : Y) :
+    tvDist μ ν ≤ 1 - min (μ.w c) (ν.w c) := by
+  unfold tvDist FiniteProb.tvDist
+  have habs : ∀ y, |μ.w y - ν.w y| = μ.w y + ν.w y - 2 * min (μ.w y) (ν.w y) := fun y => by
+    rcases le_total (μ.w y) (ν.w y) with h | h
+    · rw [min_eq_left h, abs_of_nonpos (by linarith)]; ring
+    · rw [min_eq_right h, abs_of_nonneg (by linarith)]; ring
+  have hmin : min (μ.w c) (ν.w c) ≤ ∑ y, min (μ.w y) (ν.w y) :=
+    Finset.single_le_sum (f := fun y => min (μ.w y) (ν.w y))
+      (fun y _ => le_min (μ.nonneg y) (ν.nonneg y)) (Finset.mem_univ c)
+  rw [Finset.sum_congr rfl fun y _ => habs y, Finset.sum_sub_distrib, Finset.sum_add_distrib,
+    μ.sum_eq_one, ν.sum_eq_one, ← Finset.mul_sum]
+  linarith
+
+/-- **Cemetery Dobrushin Identity (`cemetery_dobrushin_eq_max_survival`):**
+if `c` is an absorbing state (`L c = diracDist c`), then `tvDist (L o) (L c)` equals the survival
+mass `1 - (L o).w c`, and every pair `(L o, L o')` sits within `max (1 - (L o).w c) (1 - (L o').w c)`. -/
+theorem cemetery_dobrushin_eq_max_survival {O : Type*} [Fintype O] [DecidableEq O]
+    (L : FinKernel O O) (c : O) (hc : L c = diracDist c) :
+    (∀ o, tvDist (L o) (L c) = 1 - (L o).w c) ∧
+    (∀ o o', tvDist (L o) (L o') ≤ max (1 - (L o).w c) (1 - (L o').w c)) := by
+  refine ⟨fun o => by rw [hc]; exact tvDist_diracDist_eq (L o) c, fun o o' => ?_⟩
+  have h := tvDist_le_one_sub_min (L o) (L o') c
+  rcases le_total ((L o).w c) ((L o').w c) with h' | h'
+  · rw [min_eq_left h'] at h; exact h.trans (le_max_left _ _)
+  · rw [min_eq_right h'] at h; exact h.trans (le_max_right _ _)
+
+/-- **Global Contraction Is Certified Only by Death (`cemetery_contraction_iff_death`):**
+for any kernel fixing an absorbing cemetery `c`, a uniform Dobrushin bound `α` with `ε + α < 1`
+forces every row's cemetery mass `(L o).w c` to strictly exceed `ε`; conversely, a uniform
+cemetery-mass floor `s ≤ (L o).w c` yields Dobrushin coefficient `≤ 1 - s`. -/
+theorem cemetery_contraction_iff_death {O : Type*} [Fintype O] [DecidableEq O]
+    (L : FinKernel O O) (c : O) (hc : L c = diracDist c) :
+    (∀ {α ε : ℝ}, (∀ o o', tvDist (L o) (L o') ≤ α) → ε + α < 1 → ∀ o, ε < (L o).w c) ∧
+    (∀ {s : ℝ}, (∀ o, s ≤ (L o).w c) → ∀ o o', tvDist (L o) (L o') ≤ 1 - s) := by
+  obtain ⟨heq, hle⟩ := cemetery_dobrushin_eq_max_survival L c hc
+  refine ⟨fun {α ε} hα hεα o => ?_, fun {s} hs o o' => (hle o o').trans (max_le ?_ ?_)⟩
+  · have := hα o c; rw [heq o] at this; linarith
+  · linarith [hs o]
+  · linarith [hs o']
+
+/-- **Support-Restricted Dobrushin Contraction (`tvDist_pushKernel_dobrushin_supp`):**
+contraction of `pushKernel L` on `(μ, ν)` needs `tvDist (L o) (L o') ≤ α` only on pairs where
+`μ` strictly exceeds `ν` at `o` and `ν` strictly exceeds `μ` at `o'`. -/
+theorem tvDist_pushKernel_dobrushin_supp {O O' : Type*} [Fintype O] [Fintype O']
+    (L : FinKernel O O') {α : ℝ} (μ ν : FinDist O)
+    (hα : ∀ o o', ν.w o < μ.w o → μ.w o' < ν.w o' → tvDist (L o) (L o') ≤ α) :
+    tvDist (pushKernel L μ) (pushKernel L ν) ≤ α * tvDist μ ν := by
+  by_cases hT0 : tvDist μ ν = 0
+  · have heq : μ = ν := (FiniteProb.tvDist_eq_zero_iff μ ν).mp hT0
+    rw [hT0, mul_zero, heq, tvDist_self]
+  · have hT : 0 < tvDist μ ν := lt_of_le_of_ne (tvDist_nonneg μ ν) (Ne.symm hT0)
+    let pos : O → ℝ := fun o => max (μ.w o - ν.w o) 0; let neg : O → ℝ := fun o => max (ν.w o - μ.w o) 0
+    have hp0 : ∀ o, 0 ≤ pos o := fun _ => le_max_right _ _; have hn0 : ∀ o, 0 ≤ neg o := fun _ => le_max_right _ _
+    have hdec : ∀ o, pos o - neg o = μ.w o - ν.w o ∧ pos o + neg o = |μ.w o - ν.w o| := fun o => by
+      rcases le_total (μ.w o) (ν.w o) with h | h
+      · rw [show pos o = 0 from max_eq_right (sub_nonpos.mpr h), show neg o = ν.w o - μ.w o from max_eq_left (sub_nonneg.mpr h),
+            abs_of_nonpos (sub_nonpos.mpr h)]; constructor <;> ring
+      · rw [show pos o = μ.w o - ν.w o from max_eq_left (sub_nonneg.mpr h), show neg o = 0 from max_eq_right (sub_nonpos.mpr h),
+            abs_of_nonneg (sub_nonneg.mpr h)]; constructor <;> ring
+    have hs_sub : ∑ o, pos o - ∑ o, neg o = 0 := by
+      rw [← Finset.sum_sub_distrib, Finset.sum_congr rfl fun o _ => (hdec o).1, Finset.sum_sub_distrib, μ.sum_eq_one, ν.sum_eq_one, sub_self]
+    have hs_add : ∑ o, pos o + ∑ o, neg o = 2 * tvDist μ ν := by
+      rw [← Finset.sum_add_distrib, Finset.sum_congr rfl fun o _ => (hdec o).2]; unfold tvDist FiniteProb.tvDist; ring
+    have hsp : ∑ o, pos o = tvDist μ ν := by linarith
+    have hsn : ∑ o, neg o = tvDist μ ν := by linarith
+    have hstep_y : ∀ y : O', tvDist μ ν * ((pushKernel L μ).w y - (pushKernel L ν).w y) =
+        ∑ o : O, ∑ o' : O, pos o * neg o' * ((L o).w y - (L o').w y) := fun y => by
+      have h1 : ∑ o : O, ∑ o' : O, pos o * neg o' * ((L o).w y - (L o').w y) =
+          (∑ o : O, pos o * (L o).w y) * (∑ o' : O, neg o') - (∑ o : O, pos o) * (∑ o' : O, neg o' * (L o').w y) := by
+        simp_rw [mul_sub, Finset.sum_sub_distrib, Finset.sum_mul, Finset.mul_sum]
+        congr 1 <;> exact Finset.sum_congr rfl fun _ _ => Finset.sum_congr rfl fun _ _ => by ring
+      have h2 : (pushKernel L μ).w y - (pushKernel L ν).w y = (∑ o : O, pos o * (L o).w y) - (∑ o' : O, neg o' * (L o').w y) := by
+        dsimp only [pushKernel]; rw [← Finset.sum_sub_distrib, ← Finset.sum_sub_distrib]
+        exact Finset.sum_congr rfl fun o _ => by
+          have := (hdec o).1; calc μ.w o * (L o).w y - ν.w o * (L o).w y = (pos o - neg o) * (L o).w y := by rw [this]; ring
+            _ = pos o * (L o).w y - neg o * (L o).w y := by ring
+      rw [h1, hsp, hsn, h2]; ring
+    have hpair : ∀ o o', pos o * neg o' * tvDist (L o) (L o') ≤ pos o * neg o' * α := fun o o' => by
+      by_cases h1 : ν.w o < μ.w o
+      · by_cases h2 : μ.w o' < ν.w o'
+        · exact mul_le_mul_of_nonneg_left (hα o o' h1 h2) (mul_nonneg (hp0 o) (hn0 o'))
+        · have hz : neg o' = 0 := max_eq_right (by linarith [not_lt.mp h2])
+          simp [hz]
+      · have hz : pos o = 0 := max_eq_right (by linarith [not_lt.mp h1])
+        simp [hz]
+    have hbound : tvDist μ ν * tvDist (pushKernel L μ) (pushKernel L ν) ≤ tvDist μ ν * (α * tvDist μ ν) :=
+      calc tvDist μ ν * tvDist (pushKernel L μ) (pushKernel L ν)
+          = (1 / 2 : ℝ) * ∑ y : O', |tvDist μ ν * ((pushKernel L μ).w y - (pushKernel L ν).w y)| := by
+            conv_lhs => rhs; unfold tvDist FiniteProb.tvDist
+            rw [← mul_assoc, mul_comm (tvDist μ ν) (1 / 2 : ℝ), mul_assoc, Finset.mul_sum]
+            congr 1; exact Finset.sum_congr rfl fun y _ => by rw [abs_mul, abs_of_pos hT]
+        _ ≤ (1 / 2 : ℝ) * ∑ y : O', ∑ o : O, ∑ o' : O, pos o * neg o' * |(L o).w y - (L o').w y| := by
+            refine mul_le_mul_of_nonneg_left (Finset.sum_le_sum fun y _ => ?_) (by norm_num); rw [hstep_y y]
+            exact (Finset.abs_sum_le_sum_abs _ _).trans (Finset.sum_le_sum fun o _ =>
+              (Finset.abs_sum_le_sum_abs _ _).trans (Finset.sum_le_sum fun o' _ => by rw [abs_mul, abs_of_nonneg (mul_nonneg (hp0 o) (hn0 o'))]))
+        _ = ∑ o : O, ∑ o' : O, pos o * neg o' * tvDist (L o) (L o') := by
+            rw [Finset.sum_comm, Finset.mul_sum]; refine Finset.sum_congr rfl fun o _ => ?_
+            rw [Finset.sum_comm, Finset.mul_sum]; refine Finset.sum_congr rfl fun o' _ => ?_; unfold tvDist FiniteProb.tvDist; rw [← Finset.mul_sum]; ring
+        _ ≤ ∑ o : O, ∑ o' : O, pos o * neg o' * α :=
+            Finset.sum_le_sum fun o _ => Finset.sum_le_sum fun o' _ => hpair o o'
+        _ = tvDist μ ν * (α * tvDist μ ν) := by
+            rw [show (∑ o : O, ∑ o' : O, pos o * neg o' * α) = (∑ o : O, pos o) * ((∑ o' : O, neg o') * α) by
+              rw [Finset.sum_mul]; refine Finset.sum_congr rfl fun o _ => ?_
+              rw [Finset.sum_mul, Finset.mul_sum]; exact Finset.sum_congr rfl fun o' _ => by ring, hsp, hsn]; ring
+    exact le_of_mul_le_mul_left hbound hT
+
+/-- The `n`-step homogeneous kernel `o ↦ iterKernel L n (diracDist o)`. -/
+noncomputable def powKernel {O : Type*} [Fintype O] [DecidableEq O] (L : FinKernel O O) (n : ℕ) : FinKernel O O :=
+  fun o => iterKernel L n (diracDist o)
+
+theorem pushKernel_diracDist {O : Type*} [Fintype O] [DecidableEq O] (μ : FinDist O) :
+    pushKernel (fun o => diracDist o) μ = μ :=
+  FinDist.ext fun y => by simp [pushKernel, diracDist, FiniteProb.diracDist, Finset.sum_ite_eq]
+
+theorem pushKernel_diracDist_eq {O O' : Type*} [Fintype O] [Fintype O'] [DecidableEq O]
+    (L : FinKernel O O') (o : O) : pushKernel L (diracDist o) = L o :=
+  FinDist.ext fun y => by simp [pushKernel, diracDist, FiniteProb.diracDist, Finset.sum_ite_eq']
+
+theorem pushKernel_pushKernel {X Y Z : Type*} [Fintype X] [Fintype Y] [Fintype Z]
+    (M : FinKernel X Y) (L : FinKernel Y Z) (μ : FinDist X) :
+    pushKernel L (pushKernel M μ) = pushKernel (fun x => pushKernel L (M x)) μ :=
+  FinDist.ext fun z => by
+    simp only [pushKernel, Finset.sum_mul, Finset.mul_sum]
+    rw [Finset.sum_comm]
+    exact Finset.sum_congr rfl fun x _ => Finset.sum_congr rfl fun y _ => by ring
+
+/-- Linearity of homogeneous iteration: `iterKernel L n μ = pushKernel (powKernel L n) μ`. -/
+theorem iterKernel_eq_pushKernel_powKernel {O : Type*} [Fintype O] [DecidableEq O] (L : FinKernel O O) :
+    ∀ (n : ℕ) (μ : FinDist O), iterKernel L n μ = pushKernel (powKernel L n) μ
+  | 0, μ => (pushKernel_diracDist μ).symm
+  | n + 1, μ => by
+    change pushKernel L (iterKernel L n μ) = _
+    rw [iterKernel_eq_pushKernel_powKernel L n μ, pushKernel_pushKernel]
+    rfl
+
+/-- An absorbing state `c` stays absorbing for every block power `powKernel L m`. -/
+theorem powKernel_absorbing {O : Type*} [Fintype O] [DecidableEq O] (L : FinKernel O O) (c : O)
+    (hc : L c = diracDist c) : ∀ m : ℕ, powKernel L m c = diracDist c
+  | 0 => rfl
+  | m + 1 => by
+    change pushKernel L (powKernel L m c) = diracDist c
+    rw [powKernel_absorbing L c hc m, pushKernel_diracDist_eq, hc]
+
+/-- **Block-Horizon Cemetery Criterion (`cemetery_block_contraction_iff_death`):**
+for any block length `m`, a uniform `m`-block Dobrushin bound `α` with `ε + α < 1` holds only if
+every start hits `c` within `m` steps with probability strictly exceeding `ε`. -/
+theorem cemetery_block_contraction_iff_death {O : Type*} [Fintype O] [DecidableEq O]
+    (L : FinKernel O O) (c : O) (hc : L c = diracDist c) (m : ℕ) :
+    (∀ {α ε : ℝ}, (∀ o o', tvDist (powKernel L m o) (powKernel L m o') ≤ α) → ε + α < 1 →
+        ∀ o, ε < (powKernel L m o).w c) ∧
+    (∀ {s : ℝ}, (∀ o, s ≤ (powKernel L m o).w c) →
+        ∀ o o', tvDist (powKernel L m o) (powKernel L m o') ≤ 1 - s) :=
+  cemetery_contraction_iff_death (powKernel L m) c (powKernel_absorbing L c hc m)
+
+/-- Macro states where some one-step row defect `f_* K u - L (f u)` is strictly positive. -/
+def DefectPos {U O : Type*} [Fintype U] [Fintype O]
+    (f : U → O) (K : FinKernel U U) (L : FinKernel O O) (o : O) : Prop :=
+  ∃ u, (L (f u)).w o < (pushforward f (K u)).w o
+
+/-- Macro states where some one-step row defect `f_* K u - L (f u)` is strictly negative. -/
+def DefectNeg {U O : Type*} [Fintype U] [Fintype O]
+    (f : U → O) (K : FinKernel U U) (L : FinKernel O O) (o : O) : Prop :=
+  ∃ u, (pushforward f (K u)).w o < (L (f u)).w o
+
+theorem pushforward_pushKernel_w {U O : Type*} [Fintype U] [Fintype O]
+    (f : U → O) (K : FinKernel U U) (p : FinDist U) (o : O) :
+    (pushforward f (pushKernel K p)).w o = ∑ u : U, p.w u * (pushforward f (K u)).w o := by
+  dsimp only [pushforward, FiniteProb.pushforward, pushKernel]
+  calc ∑ v : U, (if f v = o then ∑ u : U, p.w u * (K u).w v else 0)
+      = ∑ v : U, ∑ u : U, p.w u * (if f v = o then (K u).w v else 0) := Finset.sum_congr rfl fun v _ => by split_ifs <;> simp
+    _ = ∑ u : U, p.w u * ∑ v : U, (if f v = o then (K u).w v else 0) := by
+        rw [Finset.sum_comm]; exact Finset.sum_congr rfl fun u _ => (Finset.mul_sum _ _ _).symm
+
+theorem pushKernel_pushforward_w {U O : Type*} [Fintype U] [Fintype O]
+    (f : U → O) (L : FinKernel O O) (p : FinDist U) (o : O) :
+    (pushKernel L (pushforward f p)).w o = ∑ u : U, p.w u * (L (f u)).w o :=
+  sum_pushforward_mul f p (fun o' => (L o').w o)
+
+/-- Aggregated one-step discrepancies live exclusively inside the one-step defect supports. -/
+theorem defect_support_of_aggregate {U O : Type*} [Fintype U] [Fintype O]
+    (f : U → O) (K : FinKernel U U) (L : FinKernel O O) (p : FinDist U) :
+    (∀ o, (pushKernel L (pushforward f p)).w o < (pushforward f (pushKernel K p)).w o → DefectPos f K L o) ∧
+    (∀ o, (pushforward f (pushKernel K p)).w o < (pushKernel L (pushforward f p)).w o → DefectNeg f K L o) := by
+  refine ⟨fun o h => ?_, fun o h => ?_⟩
+  · by_contra hn
+    simp only [DefectPos, not_exists, not_lt] at hn
+    rw [pushforward_pushKernel_w, pushKernel_pushforward_w] at h
+    exact absurd h (not_lt.mpr (Finset.sum_le_sum fun u _ => mul_le_mul_of_nonneg_left (hn u) (p.nonneg u)))
+  · by_contra hn
+    simp only [DefectNeg, not_exists, not_lt] at hn
+    rw [pushforward_pushKernel_w, pushKernel_pushforward_w] at h
+    exact absurd h (not_lt.mpr (Finset.sum_le_sum fun u _ => mul_le_mul_of_nonneg_left (hn u) (p.nonneg u)))
+
+/-- One-step aggregated signed defect is bounded by the occupation-weighted row defect. -/
+theorem tvDist_one_step_defect {U O : Type*} [Fintype U] [Fintype O]
+    (f : U → O) (K : FinKernel U U) (L : FinKernel O O) (p : FinDist U) :
+    tvDist (pushforward f (pushKernel K p)) (pushKernel L (pushforward f p)) ≤
+      ∑ u : U, p.w u * rowDefect f K L u := by
+  have h := tvDist_pushKernel_dobrushin_step f K L zero_le_one (fun o o' => tvDist_le_one (L o) (L o')) p
+    (pushforward f p)
+  rwa [tvDist_self, mul_zero, add_zero] at h
+
+/-- Time-indexed (switched / mode-word) suffix iteration starting at index `a` for `k` steps. -/
+noncomputable def seqFrom {X : Type*} [Fintype X] (K : ℕ → FinKernel X X) (a : ℕ) :
+    ℕ → FinDist X → FinDist X
+  | 0, p => p
+  | k + 1, p => pushKernel (K (a + k)) (seqFrom K a k p)
+
+/-- Time-indexed (switched / mode-word) `n`-step iteration from index `0`. -/
+noncomputable def seqIter {X : Type*} [Fintype X] (K : ℕ → FinKernel X X) (n : ℕ) (p : FinDist X) :
+    FinDist X :=
+  seqFrom K 0 n p
+
+/-- Suffix transition kernel `o ↦ seqFrom L a k (diracDist o)`. -/
+noncomputable def seqFromKernel {O : Type*} [Fintype O] [DecidableEq O] (L : ℕ → FinKernel O O)
+    (a k : ℕ) : FinKernel O O :=
+  fun o => seqFrom L a k (diracDist o)
+
+theorem seqFrom_succ_shift {X : Type*} [Fintype X] (K : ℕ → FinKernel X X) :
+    ∀ (k a : ℕ) (p : FinDist X), seqFrom K a (k + 1) p = seqFrom K (a + 1) k (pushKernel (K a) p)
+  | 0, _, _ => rfl
+  | k + 1, a, p => by
+    change pushKernel (K (a + (k + 1))) (seqFrom K a (k + 1) p) =
+      pushKernel (K (a + 1 + k)) (seqFrom K (a + 1) k (pushKernel (K a) p))
+    rw [seqFrom_succ_shift K k a p, show a + (k + 1) = a + 1 + k by omega]
+
+theorem seqFrom_eq_pushKernel_seqFromKernel {O : Type*} [Fintype O] [DecidableEq O]
+    (L : ℕ → FinKernel O O) (a : ℕ) :
+    ∀ (k : ℕ) (μ : FinDist O), seqFrom L a k μ = pushKernel (seqFromKernel L a k) μ
+  | 0, μ => (pushKernel_diracDist μ).symm
+  | k + 1, μ => by
+    change pushKernel (L (a + k)) (seqFrom L a k μ) = _
+    rw [seqFrom_eq_pushKernel_seqFromKernel L a k μ, pushKernel_pushKernel]
+    rfl
+
+theorem seqFrom_const_eq_iterKernel {X : Type*} [Fintype X] (K : FinKernel X X) (a : ℕ) :
+    ∀ (k : ℕ) (p : FinDist X), seqFrom (fun _ => K) a k p = iterKernel K k p
+  | 0, _ => rfl
+  | k + 1, p => by
+    change pushKernel K (seqFrom (fun _ => K) a k p) = pushKernel K (iterKernel K k p)
+    rw [seqFrom_const_eq_iterKernel K a k p]
+
+/-- Common absorbing state `c` stays absorbing along every switched mode word. -/
+theorem seqFrom_absorbing {O : Type*} [Fintype O] [DecidableEq O] (L : ℕ → FinKernel O O) (c : O)
+    (hc : ∀ t, L t c = diracDist c) (a : ℕ) : ∀ k : ℕ, seqFromKernel L a k c = diracDist c
+  | 0 => rfl
+  | k + 1 => by
+    change pushKernel (L (a + k)) (seqFromKernel L a k c) = diracDist c
+    rw [seqFrom_absorbing L c hc a k, pushKernel_diracDist_eq, hc]
+
+/-- **Switched Signed Defect-Support Tube (Matched Starts, `switched_defect_support_tube_matched`):**
+for any common exogenous mode word `(K t, L t)` and defect-support contraction envelope `β t k` of
+the post-step suffix `seqFromKernel L (t + 1) k`, macro discrepancy is bounded by the suffix-weighted
+sum of aggregated signed one-step defects. No `α < 1` is required. -/
+theorem switched_defect_support_tube_matched {U O : Type*} [Fintype U] [Fintype O] [DecidableEq O]
+    (f : U → O) (K : ℕ → FinKernel U U) (L : ℕ → FinKernel O O) (β : ℕ → ℕ → ℝ)
+    (hβ0 : ∀ t k, 0 ≤ β t k)
+    (hβ : ∀ t k o o', DefectPos f (K t) (L t) o → DefectNeg f (K t) (L t) o' →
+      tvDist (seqFromKernel L (t + 1) k o) (seqFromKernel L (t + 1) k o') ≤ β t k) :
+    ∀ (n a : ℕ) (p0 : FinDist U),
+      tvDist (pushforward f (seqFrom K a n p0)) (seqFrom L a n (pushforward f p0)) ≤
+        ∑ s ∈ Finset.range n,
+          tvDist (pushforward f (pushKernel (K (a + s)) (seqFrom K a s p0)))
+            (pushKernel (L (a + s)) (pushforward f (seqFrom K a s p0))) * β (a + s) (n - 1 - s)
+  | 0, _, _ => by simp [seqFrom, tvDist_self]
+  | n + 1, a, p0 => by
+    have ih := switched_defect_support_tube_matched f K L β hβ0 hβ n (a + 1) (pushKernel (K a) p0)
+    rw [seqFrom_succ_shift K n a p0, seqFrom_succ_shift L n a (pushforward f p0)]
+    have hsupp := defect_support_of_aggregate f (K a) (L a) p0
+    have h2 : tvDist (seqFrom L (a + 1) n (pushforward f (pushKernel (K a) p0)))
+        (seqFrom L (a + 1) n (pushKernel (L a) (pushforward f p0))) ≤
+        tvDist (pushforward f (pushKernel (K a) p0)) (pushKernel (L a) (pushforward f p0)) * β a n := by
+      rw [seqFrom_eq_pushKernel_seqFromKernel L (a + 1) n,
+          seqFrom_eq_pushKernel_seqFromKernel L (a + 1) n (pushKernel (L a) _)]
+      refine (tvDist_pushKernel_dobrushin_supp (seqFromKernel L (a + 1) n) _ _
+        (fun o o' h1 h2 => hβ a n o o' (hsupp.1 o h1) (hsupp.2 o' h2))).trans ?_
+      rw [mul_comm]
+    refine (tvDist_triangle _ (seqFrom L (a + 1) n (pushforward f (pushKernel (K a) p0))) _).trans ?_
+    rw [Finset.sum_range_succ']
+    have hre : ∀ s ∈ Finset.range n,
+        tvDist (pushforward f (pushKernel (K (a + (s + 1))) (seqFrom K a (s + 1) p0)))
+          (pushKernel (L (a + (s + 1))) (pushforward f (seqFrom K a (s + 1) p0))) *
+            β (a + (s + 1)) (n + 1 - 1 - (s + 1)) =
+        tvDist (pushforward f (pushKernel (K (a + 1 + s)) (seqFrom K (a + 1) s (pushKernel (K a) p0))))
+          (pushKernel (L (a + 1 + s)) (pushforward f (seqFrom K (a + 1) s (pushKernel (K a) p0)))) *
+            β (a + 1 + s) (n - 1 - s) := fun s _ => by
+      rw [seqFrom_succ_shift K s a p0, show a + (s + 1) = a + 1 + s by omega,
+          show n + 1 - 1 - (s + 1) = n - 1 - s by omega]
+    rw [Finset.sum_congr rfl hre, show n + 1 - 1 - 0 = n by omega, add_zero]
+    change _ ≤ _ + tvDist (pushforward f (pushKernel (K a) p0)) (pushKernel (L a) (pushforward f p0)) * β a n
+    linarith
+
+/-- **Switched Signed Defect-Support Tube (General Initial Laws, `switched_defect_support_tube`):**
+separates the macro-propagated initial discrepancy `tvDist (L_w (f_* p0)) (L_w lam0)` from the
+suffix-propagated signed one-step defects along any common exogenous mode word. -/
+theorem switched_defect_support_tube {U O : Type*} [Fintype U] [Fintype O] [DecidableEq O]
+    (f : U → O) (K : ℕ → FinKernel U U) (L : ℕ → FinKernel O O) (β : ℕ → ℕ → ℝ)
+    (hβ0 : ∀ t k, 0 ≤ β t k)
+    (hβ : ∀ t k o o', DefectPos f (K t) (L t) o → DefectNeg f (K t) (L t) o' →
+      tvDist (seqFromKernel L (t + 1) k o) (seqFromKernel L (t + 1) k o') ≤ β t k)
+    (n : ℕ) (p0 : FinDist U) (lam0 : FinDist O) :
+    tvDist (pushforward f (seqIter K n p0)) (seqIter L n lam0) ≤
+      tvDist (seqIter L n (pushforward f p0)) (seqIter L n lam0) +
+        ∑ s ∈ Finset.range n,
+          tvDist (pushforward f (pushKernel (K s) (seqIter K s p0)))
+            (pushKernel (L s) (pushforward f (seqIter K s p0))) * β s (n - 1 - s) := by
+  have hm := switched_defect_support_tube_matched f K L β hβ0 hβ n 0 p0
+  simp only [zero_add] at hm
+  refine (tvDist_triangle _ (seqIter L n (pushforward f p0)) _).trans ?_
+  simp only [seqIter]
+  linarith
+
+/-- **Switched Signed-Defect Accumulation (`switched_aggregated_defect_bound`):**
+TV nonexpansion specialization (`β ≡ 1`) of `switched_defect_support_tube`, valid for every common
+mode word with zero contraction assumptions. -/
+theorem switched_aggregated_defect_bound {U O : Type*} [Fintype U] [Fintype O] [DecidableEq O]
+    (f : U → O) (K : ℕ → FinKernel U U) (L : ℕ → FinKernel O O) (n : ℕ) (p0 : FinDist U) (lam0 : FinDist O) :
+    tvDist (pushforward f (seqIter K n p0)) (seqIter L n lam0) ≤
+      tvDist (pushforward f p0) lam0 + ∑ s ∈ Finset.range n,
+        tvDist (pushforward f (pushKernel (K s) (seqIter K s p0)))
+          (pushKernel (L s) (pushforward f (seqIter K s p0))) := by
+  have h := switched_defect_support_tube f K L (fun _ _ => 1) (fun _ _ => zero_le_one)
+    (fun _ _ o o' _ _ => tvDist_le_one _ _) n p0 lam0
+  have hinit : tvDist (seqIter L n (pushforward f p0)) (seqIter L n lam0) ≤ tvDist (pushforward f p0) lam0 := by
+    simp only [seqIter]
+    rw [seqFrom_eq_pushKernel_seqFromKernel L 0 n, seqFrom_eq_pushKernel_seqFromKernel L 0 n lam0]
+    simpa [one_mul] using tvDist_pushKernel_dobrushin (seqFromKernel L 0 n)
+      (fun o o' => tvDist_le_one _ _) (pushforward f p0) lam0
+  simp only [mul_one] at h
+  linarith
+
+/-- Aggregated (signed) one-step defect at time `s`:
+`tvDist (f_* (K (K^s p0))) (L (f_* (K^s p0)))`; opposite-signed row defects inside a fiber cancel here. -/
+noncomputable def aggDefect {U O : Type*} [Fintype U] [Fintype O]
+    (f : U → O) (K : FinKernel U U) (L : FinKernel O O) (p0 : FinDist U) (s : ℕ) : ℝ :=
+  tvDist (pushforward f (pushKernel K (iterKernel K s p0))) (pushKernel L (pushforward f (iterKernel K s p0)))
+
+/-- Occupation-weighted one-step defect at time `s`: `∑ u, (K^s p0).w u * rowDefect u`. -/
+noncomputable def occDefect {U O : Type*} [Fintype U] [Fintype O]
+    (f : U → O) (K : FinKernel U U) (L : FinKernel O O) (p0 : FinDist U) (s : ℕ) : ℝ :=
+  ∑ u : U, (iterKernel K s p0).w u * rowDefect f K L u
+
+theorem aggDefect_succ {U O : Type*} [Fintype U] [Fintype O]
+    (f : U → O) (K : FinKernel U U) (L : FinKernel O O) (p0 : FinDist U) (s : ℕ) :
+    aggDefect f K L (pushKernel K p0) s = aggDefect f K L p0 (s + 1) := by
+  unfold aggDefect; rw [iterKernel_succ_comm]
+
+theorem aggDefect_le_occDefect {U O : Type*} [Fintype U] [Fintype O]
+    (f : U → O) (K : FinKernel U U) (L : FinKernel O O) (p0 : FinDist U) (s : ℕ) :
+    aggDefect f K L p0 s ≤ occDefect f K L p0 s :=
+  tvDist_one_step_defect f K L (iterKernel K s p0)
+
+/-- **Homogeneous Signed Defect-Support Dobrushin-Sum Tube (`aggregated_defect_support_tube`):**
+homogeneous specialization of `switched_defect_support_tube_matched`; requires no `α < 1`. -/
+theorem aggregated_defect_support_tube {U O : Type*} [Fintype U] [Fintype O] [DecidableEq O]
+    (f : U → O) (K : FinKernel U U) (L : FinKernel O O) (β : ℕ → ℝ) (hβ0 : ∀ k, 0 ≤ β k)
+    (hβ : ∀ k o o', DefectPos f K L o → DefectNeg f K L o' →
+      tvDist (powKernel L k o) (powKernel L k o') ≤ β k) (n : ℕ) (p0 : FinDist U) :
+    tvDist (pushforward f (iterKernel K n p0)) (iterKernel L n (pushforward f p0)) ≤
+      ∑ s ∈ Finset.range n, aggDefect f K L p0 s * β (n - 1 - s) := by
+  have hm := switched_defect_support_tube_matched f (fun _ => K) (fun _ => L) (fun _ k => β k)
+    (fun _ k => hβ0 k) (fun t k o o' hp hn => by
+      have hk : seqFromKernel (fun _ => L) (t + 1) k = powKernel L k :=
+        funext fun x => seqFrom_const_eq_iterKernel L (t + 1) k (diracDist x)
+      rw [hk]; exact hβ k o o' hp hn) n 0 p0
+  simp only [seqFrom_const_eq_iterKernel] at hm
+  exact hm
+
+/-- General-initial-law homogeneous tube: adds `tvDist (L^n (f_* p0)) (L^n lam0)`. -/
+theorem aggregated_defect_support_tube_general {U O : Type*} [Fintype U] [Fintype O] [DecidableEq O]
+    (f : U → O) (K : FinKernel U U) (L : FinKernel O O) (β : ℕ → ℝ) (hβ0 : ∀ k, 0 ≤ β k)
+    (hβ : ∀ k o o', DefectPos f K L o → DefectNeg f K L o' →
+      tvDist (powKernel L k o) (powKernel L k o') ≤ β k) (n : ℕ) (p0 : FinDist U) (lam0 : FinDist O) :
+    tvDist (pushforward f (iterKernel K n p0)) (iterKernel L n lam0) ≤
+      tvDist (iterKernel L n (pushforward f p0)) (iterKernel L n lam0) +
+        ∑ s ∈ Finset.range n, aggDefect f K L p0 s * β (n - 1 - s) :=
+  (tvDist_triangle _ (iterKernel L n (pushforward f p0)) _).trans
+    (by linarith [aggregated_defect_support_tube f K L β hβ0 hβ n p0])
+
+/-- Occupation-weighted corollary: `tvDist ≤ ∑_{s < n} occDefect s * β (n - 1 - s)`. -/
+theorem occupation_defect_support_tube {U O : Type*} [Fintype U] [Fintype O] [DecidableEq O]
+    (f : U → O) (K : FinKernel U U) (L : FinKernel O O) (β : ℕ → ℝ) (hβ0 : ∀ k, 0 ≤ β k)
+    (hβ : ∀ k o o', DefectPos f K L o → DefectNeg f K L o' →
+      tvDist (powKernel L k o) (powKernel L k o') ≤ β k) (n : ℕ) (p0 : FinDist U) :
+    tvDist (pushforward f (iterKernel K n p0)) (iterKernel L n (pushforward f p0)) ≤
+      ∑ s ∈ Finset.range n, occDefect f K L p0 s * β (n - 1 - s) :=
+  (aggregated_defect_support_tube f K L β hβ0 hβ n p0).trans (Finset.sum_le_sum fun s _ =>
+    mul_le_mul_of_nonneg_right (aggDefect_le_occDefect f K L p0 s) (hβ0 _))
+
+/-- Micro-free uniform-defect corollary: `tvDist ≤ ε * ∑_{k < n} β k`. -/
+theorem uniform_defect_support_tube {U O : Type*} [Fintype U] [Fintype O] [DecidableEq O]
+    (f : U → O) (K : FinKernel U U) (L : FinKernel O O) (β : ℕ → ℝ) (hβ0 : ∀ k, 0 ≤ β k)
+    (hβ : ∀ k o o', DefectPos f K L o → DefectNeg f K L o' →
+      tvDist (powKernel L k o) (powKernel L k o') ≤ β k)
+    {ε : ℝ} (hrow : ∀ u, rowDefect f K L u ≤ ε) (n : ℕ) (p0 : FinDist U) :
+    tvDist (pushforward f (iterKernel K n p0)) (iterKernel L n (pushforward f p0)) ≤
+      ε * ∑ k ∈ Finset.range n, β k := by
+  refine (occupation_defect_support_tube f K L β hβ0 hβ n p0).trans ?_
+  have hocc : ∀ s, occDefect f K L p0 s ≤ ε := fun s =>
+    (Finset.sum_le_sum fun u _ => mul_le_mul_of_nonneg_left (hrow u) ((iterKernel K s p0).nonneg u)).trans_eq
+      (by rw [← Finset.sum_mul, (iterKernel K s p0).sum_eq_one, one_mul])
+  calc ∑ s ∈ Finset.range n, occDefect f K L p0 s * β (n - 1 - s)
+      ≤ ∑ s ∈ Finset.range n, ε * β (n - 1 - s) :=
+        Finset.sum_le_sum fun s _ => mul_le_mul_of_nonneg_right (hocc s) (hβ0 _)
+    _ = ε * ∑ k ∈ Finset.range n, β k := by
+        rw [← Finset.mul_sum]; congr 1
+        exact Finset.sum_range_reflect (fun k => β k) n
+
+/-- **Signed Cancellation Strictly Beats Unsigned Occupation Defect (`signed_cancellation_beats_occupation_witness`):**
+on a 2-state macro fiber (`0, 1 ↦ false`, `2 ↦ true`) whose macro row is the fiber midpoint `fairBool`,
+a balanced law over `{0, 1}` cancels opposite-signed defects completely (`aggDefect = 0`), while the
+unsigned occupation bound remains `occDefect = 1 / 2`. -/
+theorem signed_cancellation_beats_occupation_witness :
+    let f : Fin 3 → Bool := fun u => u.val == 2
+    let K : FinKernel (Fin 3) (Fin 3) := fun u => if u = 0 then diracDist 0 else diracDist 2
+    let L : FinKernel Bool Bool := fun b => if b then diracDist true else fairBool
+    let p0 : FinDist (Fin 3) :=
+      ⟨fun u => if u = 2 then 0 else 1 / 2, fun u => by dsimp only; split_ifs <;> norm_num,
+        by simp [Fin.sum_univ_three]; norm_num⟩
+    aggDefect f K L p0 0 = 0 ∧ occDefect f K L p0 0 = 1 / 2 ∧
+      aggDefect f K L p0 0 < occDefect f K L p0 0 := by
+  intro f K L p0
+  have hpf : pushforward f (pushKernel K p0) = fairBool := FinDist.ext fun b => by
+    cases b <;> simp [pushforward, FiniteProb.pushforward, pushKernel, f, K, p0, fairBool,
+      diracDist, FiniteProb.diracDist, Fin.sum_univ_three]
+  have hlf : pushKernel L (pushforward f p0) = fairBool := FinDist.ext fun b => by
+    cases b <;> simp [pushforward, FiniteProb.pushforward, pushKernel, f, L, p0, fairBool,
+      diracDist, FiniteProb.diracDist, Fin.sum_univ_three] <;> norm_num
+  have hagg : aggDefect f K L p0 0 = 0 := by
+    unfold aggDefect; simp only [iterKernel, hpf, hlf, tvDist_self]
+  have hr0 : rowDefect f K L 0 = 1 / 2 := by
+    unfold rowDefect tvDist FiniteProb.tvDist
+    simp [pushforward, FiniteProb.pushforward, f, K, L, fairBool, diracDist, FiniteProb.diracDist,
+      Fin.sum_univ_three]; norm_num
+  have hr1 : rowDefect f K L 1 = 1 / 2 := by
+    unfold rowDefect tvDist FiniteProb.tvDist
+    simp [pushforward, FiniteProb.pushforward, f, K, L, fairBool, diracDist, FiniteProb.diracDist,
+      Fin.sum_univ_three]; norm_num
+  have hocc : occDefect f K L p0 0 = 1 / 2 := by
+    unfold occDefect; simp [iterKernel, Fin.sum_univ_three, p0, hr0, hr1]; norm_num
+  exact ⟨hagg, hocc, by linarith⟩
+
+/-- **Cemetery-Direction Attainment (`cemetery_direction_tube_attained`):**
+an immortal micro (`K = id` on `Unit`) read by a mortal macro (`sharpBoolKernel ε (1 - ε)`, absorbing
+`true`) attains `aggregated_defect_support_tube` with equality for every `n` (`β k = (1 - ε) ^ k`,
+`aggDefect = ε`), has block criterion `ε_m + α_m = 1` at every grain `m`, and exceeds every `η < 1`. -/
+theorem cemetery_direction_tube_attained (ε : ℝ) (hε0 : 0 < ε) (hε1 : ε ≤ 1) :
+    let f : Unit → Bool := fun _ => false; let K : FinKernel Unit Unit := fun _ => diracDist ()
+    let L := sharpBoolKernel ε (1 - ε) hε0 (by linarith) (by linarith)
+    L true = diracDist true ∧ DefectPos f K L false ∧ DefectNeg f K L true ∧
+    (∀ k, tvDist (powKernel L k false) (powKernel L k true) = (1 - ε) ^ k) ∧
+    (∀ s, aggDefect f K L (diracDist ()) s = ε) ∧
+    (∀ n, tvDist (pushforward f (iterKernel K n (diracDist ()))) (iterKernel L n (pushforward f (diracDist ()))) =
+        ∑ s ∈ Finset.range n, aggDefect f K L (diracDist ()) s * (1 - ε) ^ (n - 1 - s)) ∧
+    (∀ m, tvDist (pushforward f (powKernel K m ())) (powKernel L m false) +
+        tvDist (powKernel L m false) (powKernel L m true) = 1) ∧
+    (∀ η < 1, ∃ n, η < tvDist (pushforward f (iterKernel K n (diracDist ())))
+        (iterKernel L n (pushforward f (diracDist ())))) := by
+  intro f K L
+  have hα1 : 1 - ε < 1 := by linarith
+  obtain ⟨_, _, hrow, _, hd⟩ := sharp_oplax_dobrushin_attainment ε (1 - ε) hε0 (by linarith) hα1 (by linarith)
+  have hdn : ∀ n, tvDist (pushforward f (iterKernel K n (diracDist ()))) (iterKernel L n (diracDist false)) =
+      1 - (1 - ε) ^ n := fun n => by
+    rw [hd n, show (1 : ℝ) - (1 - ε) = ε by ring, mul_div_cancel_left₀ _ (ne_of_gt hε0)]
+  have hLt : L true = diracDist true := FinDist.ext fun b => by
+    cases b <;> simp [L, sharpBoolKernel, diracDist, FiniteProb.diracDist]
+  have hLf0 : (L false).w true = ε := by simp [L, sharpBoolKernel]
+  have hLf1 : (L false).w false = 1 - ε := by simp [L, sharpBoolKernel]
+  have hpf : pushforward f (diracDist ()) = diracDist false := FinDist.ext fun b => by
+    cases b <;> simp [FiniteProb.pushforward, f, FiniteProb.diracDist]
+  have hKc : ∀ n, iterKernel K n (diracDist ()) = diracDist () := fun n => by
+    induction n with
+    | zero => rfl
+    | succ n ih => rw [iterKernel, ih]; exact pushKernel_diracDist_eq K ()
+  have hpow_true : ∀ k, powKernel L k true = diracDist true := powKernel_absorbing L true hLt
+  have hwf : ∀ k, (powKernel L k false).w false = (1 - ε) ^ k := fun k => by
+    have h := hdn k
+    rw [hKc, hpf, tvDist_symm, tvDist_diracDist_eq] at h
+    change 1 - (powKernel L k false).w false = _ at h
+    linarith
+  have hwt : ∀ k, (powKernel L k false).w true = 1 - (1 - ε) ^ k := fun k => by
+    have hs := (powKernel L k false).sum_eq_one
+    rw [Fintype.sum_bool, hwf k] at hs; linarith
+  have hβ : ∀ k, tvDist (powKernel L k false) (powKernel L k true) = (1 - ε) ^ k := fun k => by
+    rw [hpow_true, tvDist_diracDist_eq, hwt]; ring
+  have hagg : ∀ s, aggDefect f K L (diracDist ()) s = ε := fun s => by
+    unfold aggDefect; rw [hKc, pushKernel_diracDist_eq, hpf, pushKernel_diracDist_eq]
+    have h := hrow; unfold rowDefect at h
+    rw [show pushforward f (K ()) = diracDist false from hpf] at h; exact h
+  refine ⟨hLt, ⟨(), ?_⟩, ⟨(), ?_⟩, hβ, hagg, fun n => ?_, fun m => ?_, fun η hη => ?_⟩
+  · change (L false).w false < (pushforward f (diracDist ())).w false
+    rw [hpf, hLf1]; simp [diracDist, FiniteProb.diracDist]; linarith
+  · change (pushforward f (diracDist ())).w true < (L false).w true
+    rw [hpf, hLf0]; simp [diracDist, FiniteProb.diracDist]; linarith
+  · rw [hpf, hdn n, Finset.sum_congr rfl fun s _ => by rw [hagg s], ← Finset.mul_sum,
+      Finset.sum_range_reflect (fun k => (1 - ε) ^ k) n]
+    have hg := geom_sum_mul (1 - ε) n
+    linarith [show ((∑ i ∈ Finset.range n, (1 - ε) ^ i) * (1 - ε - 1)) = -(ε * ∑ i ∈ Finset.range n, (1 - ε) ^ i) by ring]
+  · have hK : powKernel K m () = diracDist () := hKc m
+    rw [hK, hpf, hβ, tvDist_symm, tvDist_diracDist_eq, hwf]; ring
+  · obtain ⟨n, hn⟩ := exists_pow_lt_of_lt_one (show 0 < 1 - η by linarith) hα1
+    exact ⟨n, by rw [hpf, hdn n]; linarith⟩
 
 end ObservationalFidelity
