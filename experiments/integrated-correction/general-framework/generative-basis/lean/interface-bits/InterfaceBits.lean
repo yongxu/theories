@@ -144,6 +144,19 @@ theorem k3free_strongProd {U V : Type*} {G : Conf U} {H : Conf V} {k m : ℕ} {c
   · exact Or.inr (Or.inl (Prod.ext hpr1 h2'))
   · exact Or.inr (Or.inr (Prod.ext (hpq1.symm.trans hpr1) h2'))
 
+theorem strongProd_indep_times_degLeOne {U V : Type*} {G : Conf U} {H : Conf V} {k m : ℕ}
+    {c : U → Fin k} {h : V → Fin m}
+    (hc : IsColoring G c) (hh : IsCC2Partition H h) :
+    IsCC2Partition (strongProd G H) (fun p => finProdFinEquiv (c p.1, h p.2)) := by
+  intro p q r hqp hrp hqn hrn hpq hpr
+  have h1 := Prod.ext_iff.mp (finProdFinEquiv.injective hqp)
+  have h2 := Prod.ext_iff.mp (finProdFinEquiv.injective hrp)
+  have hpq1 : p.1 = q.1 := hc _ _ h1.1.symm hpq.1
+  have hpr1 : p.1 = r.1 := hc _ _ h2.1.symm hpr.1
+  have hq2ne : q.2 ≠ p.2 := fun hq2 => hqn (Prod.ext hpq1.symm hq2)
+  have hr2ne : r.2 ≠ p.2 := fun hr2 => hrn (Prod.ext hpr1.symm hr2)
+  exact Prod.ext (hpq1.symm.trans hpr1) (hh p.2 q.2 r.2 h1.2 h2.2 hq2ne hr2ne hpq.2 hpr.2)
+
 theorem cc2_is_two_colorable {V : Type*} [Fintype V] {G : Conf V} {k : ℕ} {c : V → Fin k}
     (hc : IsCC2Partition G c) : ∃ b : V → Fin 2, IsColoring G (fun v => finProdFinEquiv (c v, b v)) := by
   let e := Fintype.equivFin V; let b : V → Fin 2 := fun v => if ∃ u, c u = c v ∧ G.R u v ∧ e u < e v then 1 else 0
@@ -400,5 +413,47 @@ theorem c2_collapse_clique (n : ℕ) :
   have hinj : Function.Injective (rep n) := fun i j h => Fin.ext ((c2_n_step_collapse n i.val j.val i.isLt j.isLt).2 fun k hk => congrFun h ⟨k, hk⟩)
   refine ⟨hinj, fun _ _ _ _ _ => trivial, ?_, fun i j => (c2_n_step_collapse n i.val j.val i.isLt j.isLt).1⟩
   rw [Finset.card_image_of_injective _ hinj, Finset.card_fin, powTwo_eq]
+
+/-- Reflexive confusability graph on the `powTwo n` local phase histories collapsed by `c2ChainChi n`. -/
+def c2PhaseConf (n : ℕ) : Conf (Fin (powTwo n)) :=
+  ⟨fun u v => c2ChainChi n (nthBits n u.val) = c2ChainChi n (nthBits n v.val),
+   fun _ => rfl, fun h => h.symm⟩
+
+/-- Zero-error coding on `c2PhaseConf n` requires at least `2 ^ n` interface symbols. -/
+theorem c2_collapse_indep_lower_bound (n k : ℕ) (c : Fin (powTwo n) → Fin k)
+    (hc : IsColoring (c2PhaseConf n) c) : 2 ^ n ≤ k := by
+  classical
+  have hall := (c2_collapse_clique n).2.2.2
+  have h := card_le_mul_of_fiber 1 c fun i =>
+    Finset.card_le_one.mpr fun u hu v hv =>
+      hc u v ((Finset.mem_filter.mp hu).2.trans (Finset.mem_filter.mp hv).2.symm) (hall u v)
+  simpa [Fintype.card_fin, powTwo_eq] using h
+
+/-- `K₃`-free partition coding on `c2PhaseConf n` still forces exponential `2 ^ n ≤ 2 * k` symbols. -/
+theorem c2_collapse_k3Free_lower_bound (n k : ℕ) (c : Fin (powTwo n) → Fin k)
+    (hc : IsK3FreePartition (c2PhaseConf n) c) : 2 ^ n ≤ 2 * k := by
+  classical
+  have hall := (c2_collapse_clique n).2.2.2
+  have h := card_le_mul_of_fiber 2 c fun i => by
+    by_contra hlt
+    obtain ⟨x, hx, y, hy, z, hz, hxy, hxz, hyz⟩ := Finset.two_lt_card.mp (Nat.lt_of_not_le hlt)
+    have hcy : c y = c x := (Finset.mem_filter.mp hy).2.trans (Finset.mem_filter.mp hx).2.symm
+    have hcz : c z = c x := (Finset.mem_filter.mp hz).2.trans (Finset.mem_filter.mp hx).2.symm
+    rcases hc x y z hcy hcz (hall x y) (hall x z) (hall y z) with rfl | rfl | rfl
+    · exact hxy rfl
+    · exact hxz rfl
+    · exact hyz rfl
+  rw [Fintype.card_fin, powTwo_eq, Nat.mul_comm] at h
+  exact h
+
+/-- Cluster-size-at-most-2 (`cc ≤ 2`) coding on `c2PhaseConf n` forces `2 ^ n ≤ 2 * k`. -/
+theorem c2_collapse_degLeOne_lower_bound (n k : ℕ) (c : Fin (powTwo n) → Fin k)
+    (hc : IsCC2Partition (c2PhaseConf n) c) : 2 ^ n ≤ 2 * k :=
+  c2_collapse_k3Free_lower_bound n k c fun x y z hy hz hxy hxz _ => by
+    by_cases hyx : y = x
+    · exact Or.inl hyx.symm
+    · by_cases hzx : z = x
+      · exact Or.inr (Or.inl hzx.symm)
+      · exact Or.inr (Or.inr (hc x y z hy hz hyx hzx hxy hxz))
 
 end Becoming.InterfaceBits

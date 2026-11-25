@@ -42,14 +42,55 @@ SCOPE = (
     "IsClique, proper colorings IsColoring, confusable-component-size-2 partitions IsCC2Partition, "
     "triangle-free partitions IsK3FreePartition, and minColors invariants; (2) strong-product laws "
     "indep_strongProd, clique_strongProd, coloring_strongProd, indep_times_triangleFree, "
-    "indep_strongProd_K2, cc2_is_two_colorable, and cc_sandwich (chiCC2 <= chi <= 2*chiCC2 with "
-    "0..1/n log-rate gap for n > 0); (3) cyclic translate double counting yielding C_7 (alpha=3, "
-    "chi=3, chiCC2<=2, chiK3Free=1), C_7^2 (alpha=10, chi=5, chiCC2<=4, chiK3Free=3 via small "
-    "reflected kernel decide certificates without native_decide; 3-class UNSAT external), C_7^3 "
-    "(30<=alpha<=35, chiK3Free=5; published alpha=33/chi>=11 external), and log2 rate <= "
-    "(1/2)log2 5 + log2 3 / n (n > 0); and (4) c2_collapse_clique joining "
+    "k3free_strongProd, strongProd_indep_times_degLeOne, indep_strongProd_K2, "
+    "cc2_is_two_colorable, and cc_sandwich (chiCC2 <= chi <= 2*chiCC2 with 0..1/n log-rate gap "
+    "for n > 0); (3) cyclic translate double counting yielding C_7 (alpha=3, chi=3, chiCC2<=2, "
+    "chiK3Free=1), C_7^2 (alpha=10, chi=5, chiCC2<=4, chiK3Free=3 via small reflected kernel "
+    "decide certificates without native_decide; 3-class UNSAT external), C_7^3 (30<=alpha<=35, "
+    "chiK3Free=5; published alpha=33/chi>=11 external), and log2 rate <= (1/2)log2 5 + log2 3 / n "
+    "(n > 0); and (4) c2_collapse_clique, c2PhaseConf, and interface-symbol lower bounds "
+    "(c2_collapse_indep_lower_bound, c2_collapse_k3Free_lower_bound, "
+    "c2_collapse_degLeOne_lower_bound) joining "
     "Becoming.OplaxHistory.C2RelativeLossWitness.c2_n_step_collapse (in Becoming/RelSpan.lean) "
     "on finite 2^n-element K_2 strong-power representatives."
+)
+
+REQUIRED_DECLARATIONS = (
+    "Becoming.InterfaceBits.Conf",
+    "Becoming.InterfaceBits.strongProd",
+    "Becoming.InterfaceBits.strongPow",
+    "Becoming.InterfaceBits.IsIndepSet",
+    "Becoming.InterfaceBits.IsClique",
+    "Becoming.InterfaceBits.IsColoring",
+    "Becoming.InterfaceBits.IsCC2Partition",
+    "Becoming.InterfaceBits.IsK3FreePartition",
+    "Becoming.InterfaceBits.indep_strongProd",
+    "Becoming.InterfaceBits.clique_strongProd",
+    "Becoming.InterfaceBits.coloring_strongProd",
+    "Becoming.InterfaceBits.indep_times_triangleFree",
+    "Becoming.InterfaceBits.k3free_strongProd",
+    "Becoming.InterfaceBits.strongProd_indep_times_degLeOne",
+    "Becoming.InterfaceBits.cc2_is_two_colorable",
+    "Becoming.InterfaceBits.cc_sandwich",
+    "Becoming.InterfaceBits.cc_pow_log_gap",
+    "Becoming.InterfaceBits.indep_strongProd_K2",
+    "Becoming.InterfaceBits.c7_indepNum_eq",
+    "Becoming.InterfaceBits.c7_chi_eq",
+    "Becoming.InterfaceBits.c7_chiCC2_le",
+    "Becoming.InterfaceBits.c7_chiK3Free_eq",
+    "Becoming.InterfaceBits.c7Sq_indepNum_eq",
+    "Becoming.InterfaceBits.c7Sq_chi_eq",
+    "Becoming.InterfaceBits.c7Sq_chiCC2_le",
+    "Becoming.InterfaceBits.c7Sq_chiK3Free_eq",
+    "Becoming.InterfaceBits.c7Cube_indepNum_bounds",
+    "Becoming.InterfaceBits.c7Cube_chiK3Free_eq",
+    "Becoming.InterfaceBits.c7Pow_chi_le",
+    "Becoming.InterfaceBits.c7Pow_log_rate_le",
+    "Becoming.InterfaceBits.c2_collapse_clique",
+    "Becoming.InterfaceBits.c2PhaseConf",
+    "Becoming.InterfaceBits.c2_collapse_indep_lower_bound",
+    "Becoming.InterfaceBits.c2_collapse_k3Free_lower_bound",
+    "Becoming.InterfaceBits.c2_collapse_degLeOne_lower_bound",
 )
 
 DISALLOWED_TOKENS = re.compile(
@@ -388,6 +429,9 @@ def main():
         require(not legacy_scan["private"] and not legacy_scan["unnamed_instances"],
                 ("unaudited declarations in bridge", legacy_scan["private"], legacy_scan["unnamed_instances"]))
         require(legacy_scan["declarations"] == registry, "Scanner mismatch between strict_scan and legacy scanner")
+        reg_names = {item["name"] for item in registry}
+        missing_required = [name for name in REQUIRED_DECLARATIONS if name not in reg_names]
+        require(not missing_required, ("Missing required declarations in module", missing_required))
         market = {
             item["name"]: sorted(set(core.name_words(item["name"])) & core.MARKET_WORDS)
             for item in registry
