@@ -43970,7 +43970,7 @@
   },
   "family": "C",
   "mechanism": {
-   "en": "Characterizes the exact ClosedCapture race window for an observation-only Moore learner reading pool state at registration step tau: at a reading step r >= tau where the active rule favours target carriers, other <= carrier at r and other < carrier at r + 1 locks alternatives out (`admits = false`) at every step from r + 1 (`mark_kept_locks_out`); conversely, where carrier <= other at r, permanent disfavouring of target carriers and admission of alternatives (`admits = true`) from r + 1 on hold iff carrier <= other at r + 1 (`mark_turned_admits_iff`). Under one-time-mask split evidence, locally sound isolated filters stay trapped favouring carriers while pooled one-bit-per-step exchange turns (`split_silenced_trapped`, `split_exchange_turns`), and `EndogenousEmergence` derives universal silent-cliff collapse."
+   "en": "Characterizes the exact ClosedCapture race window for an observation-only Moore learner reading pool state under persistent registration from step tau (`mark = true iff tau <= t`) and mirrored reader weights (`w.carrier = u.other`, `w.other = u.carrier`) with `u.other < u.carrier` (see the `mark_kept_locks_out` and `mark_turned_admits_iff` exits): at any reading step `r >= tau` where the active rule favours target carriers, `other <= carrier` at `r` and `other < carrier` at `r + 1` locks alternatives out (`admits = false`) at every step from `r + 1` (`mark_kept_locks_out`); conversely, at `r >= tau` under those same registration and weight premises, when `carrier <= other` at `r`, permanent disfavouring of target carriers and admission of alternatives (`admits = true`) from `r + 1` on hold iff `carrier <= other` at `r + 1` (`mark_turned_admits_iff`). Under one-time-mask split evidence, locally sound isolated filters stay trapped favouring carriers while pooled one-bit-per-step exchange turns (`split_silenced_trapped`, `split_exchange_turns`), and `EndogenousEmergence` derives universal silent-cliff collapse."
   },
   "records": [
    "endogenous-detection-before-capture-lock"
@@ -44069,13 +44069,13 @@
     "source": "theories/becoming/results/records/endogenous-detection-before-capture-lock.md#does-not-show--未表明"
    },
    {
-    "en": "Part B fixes the depletion stream before agents act and counts uniformly over all 2^T binary tags; closed-loop mask-substrate coupling and non-uniform tag distributions are open.",
+    "en": "Part B proves silenced collapse and exchange survival under closed-loop mask-substrate coupling (closedSplitStep) as well as weighted marginal conservation under retag-invariant tag weights and the wSkew skewness countermodel; arbitrary non-invariant multi-step tag priors remain open, and CarrierCounts turning does not guarantee stock survival on coarser cadences if lockouts drain stock first.",
     "source": "theories/becoming/results/records/endogenous-detection-before-capture-lock.md#does-not-show--未表明"
    }
   ],
   "valence": "none asserted",
   "beyond": {
-   "en": "0-axiom discrete step core; assumes self-returning Moore continuation, uniform 2^T mask counts in Part B, and leaves one-way downstream dependence outside."
+   "en": "0-axiom discrete step core; assumes self-returning Moore continuation, covers prior-fixed and closed-loop mask-split streams under retag-invariant weights (plus wSkew countermodel), and leaves arbitrary non-invariant multi-step tag priors and one-way downstream dependence outside."
   },
   "sources": [
    "theories/becoming/results/records/endogenous-detection-before-capture-lock.md#laws--规律"
@@ -44211,7 +44211,7 @@
   },
   "family": "H",
   "mechanism": {
-   "en": "Proves exact quantitative walls and remedies in the Mathlib ℝ periphery for four guarded-runtime failure modes: (1) rank-1 pool drift caps disagreement at 1 - gamma while an uncoupled anchor detects drift; (2) aliased probes separate fibers iff 2 * eps < (1 - alpha) * gap with irreducible finite-mixture and nonzero-variance Gaussian Youden J aliasing floors (gaussian_aliased_youdenJ_wall, v != 0) inside; (3) continuous drawdown >= H1 hits x_crit past lag (x0 - x_crit)/H1 at J = 0 and leakage raises switching lag monotonically; (4) trust-region projection sustains a MetricLaxSim contraction tube while unprojected steps overshoot."
+   "en": "Proves exact quantitative walls and remedies in the Mathlib ℝ periphery for four guarded-runtime failure modes and panel-SD consensus splits: (1) rank-1 pool drift caps disagreement at 1 - gamma while an uncoupled anchor detects drift; (2) for same-fiber states (f u1 = f u2), under bounded noise a separating rule exists iff 2 * eps < (1 - alpha) * |gap| (`aliased_separable_iff`) while (1 - alpha) * |gap| <= 2 * eps blocks every separating rule and forces a uniform >= 1/2 prediction-error floor on any real predictor of a 0/1 target split (`h u1 = 0`, `h u2 = 1`, `aliased_readout_floor`); finite-mixture aliasing imposes an upper bound |youdenJ| <= (1 - alpha) * tvDist <= 1 - alpha (`youdenJ_mixture_aliasing_ceiling`) and a lower bound alpha <= errorSum (`mixture_aliasing_test_floor`); zero-variance Gaussian aliasing (v = 0) satisfies an exact Dirac dichotomy (`gaussian_zero_var_dichotomy`, exact singleton separation when alpha != 1 and p u1 != p u2); for nonzero variance (v != 0), both single-sample (`gaussian_aliased_youdenJ_wall`) and T-fold iid sum (0 < T, `gaussianSeqLaw`, `gaussian_seq_youdenJ_wall`) Gaussian aliasing impose upper bounds on |measYoudenJ| and strictly positive lower bounds on measErrorSum; in Part 9, an aliased anchor can drive (M + 1)-panel standard deviation strictly above tau (`SD > tau`, equivalently `variance > tau^2` for `tau >= 0`) while separately supplied fully-aliased (alpha = 1) observation channels have `Youden J = 0` (`augmentedPanelVar_ge_anchor_gap_sq`, `aliased_anchor_breaks_panel_sd_with_zero_youdenJ`), and nonzero `Youden J` between same-fiber states (`f u1 = f u2`) refutes `f`-factorization (`positive_youdenJ_refutes_macro_factorization`); (3) continuous drawdown at rate >= H1 with (x0 - x_crit)/H1 < L crosses x_crit at some t* <= (x0 - x_crit)/H1 < L (`lag_horizon_wall`), giving exact `J = 0` up to t* whenever observation laws are equal before L (`lag_wall_youdenJ_zero`, `lag_wall_measYoudenJ_zero`) and `|measYoudenJ| < J_target` for every 0 < T <= t* when (x0 - x_crit)/H1 lies below the Gaussian sample-complexity bound (`sequential_gaussian_lag_sample_wall`), while leakage raises switching lag monotonically; (4) trust-region projection sustains a MetricLaxSim contraction tube while unprojected steps overshoot."
   },
   "records": [
    "quantitative-transfer-of-four-guard-failure-regimes"
@@ -44249,7 +44249,15 @@
    "QuantitativeTransfer.gaussian_bhattacharyya_integral",
    "QuantitativeTransfer.gaussian_aliased_youdenJ_wall",
    "QuantitativeTransfer.gaussian_aliased_midpoint_sharp",
-   "QuantitativeTransfer.gaussian_aliased_lab_witness"
+   "QuantitativeTransfer.gaussian_aliased_lab_witness",
+   "QuantitativeTransfer.gaussian_zero_var_eq_dirac",
+   "QuantitativeTransfer.gaussian_zero_var_dichotomy",
+   "QuantitativeTransfer.gaussian_seq_youdenJ_wall",
+   "QuantitativeTransfer.gaussian_seq_sample_complexity_lower_bound",
+   "QuantitativeTransfer.sequential_gaussian_lag_sample_wall",
+   "QuantitativeTransfer.augmentedPanelVar_ge_anchor_gap_sq",
+   "QuantitativeTransfer.aliased_anchor_breaks_panel_sd_with_zero_youdenJ",
+   "QuantitativeTransfer.positive_youdenJ_refutes_macro_factorization"
   ],
   "base": "periphery",
   "hypotheses": [
@@ -44323,7 +44331,7 @@
   "tests": [],
   "open": [
    {
-    "en": "Gaussian aliasing bounds cover single-sample measurable events with nonzero variance (v != 0), not multi-step closed-loop threshold adaptation or zero-variance Dirac laws.",
+    "en": "Sequential Gaussian walls cover measurable events on the T-sample sum gaussianSeqLaw under unit-rate iid sampling (T <= t), and zero-variance Dirac dichotomy (v = 0) and Part 9 augmented-panel variance splits are proved; no general sufficiency proof over R^T statistics is shown, leaving closed-loop adaptive sequential thresholding and non-iid or non-Gaussian channels open.",
     "source": "theories/becoming/results/records/quantitative-transfer-of-four-guard-failure-regimes.md#does-not-show--未表明"
    },
    {
@@ -44333,7 +44341,7 @@
   ],
   "valence": "none asserted",
   "beyond": {
-   "en": "Mathlib v4.30.0-rc2 periphery; bounded-noise, finite-mixture, and single-sample nonzero-variance Gaussian aliasing floors are proved, while zero-variance laws, adaptive multi-step thresholds, and stress-lab assumption fit (Rule 2) remain open."
+   "en": "Mathlib v4.30.0-rc2 periphery; bounded-noise readout floors, finite-mixture and single-step or T-step iid sum Gaussian |Youden J| upper bounds / error-sum lower bounds, zero-variance Dirac dichotomy, and Part 9 augmented-panel SD separation are proved, while general R^T sufficiency, closed-loop adaptive sequential thresholding, non-iid/non-Gaussian channels, and stress-lab assumption fit (Rule 2) remain open."
   },
   "sources": [
    "theories/becoming/results/records/quantitative-transfer-of-four-guard-failure-regimes.md#laws--规律"

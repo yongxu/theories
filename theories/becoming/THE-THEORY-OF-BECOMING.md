@@ -4,7 +4,7 @@ A map of how anything comes to be, lasts, changes and ends within one relational
 
 [Home](../../README.md) · [中文](THE-THEORY-OF-BECOMING.zh.md) · **Read** · [One page](ONE-PAGE.md) · [The theory](THE-THEORY-OF-BECOMING.md) · [Chapters](chapters/README.md) · [Uses](USES.md) · **Check** · [Tests](../../TESTS.md) · [Results](../../RESULTS.md) · [Proofs](../../MAP.md#check-the-proofs-yourself) · [Open questions](../../OPEN-QUESTIONS.md) · [Reviewers](review/README.md) · **See** · [Atlas](results/atlas/ATLAS.md) · [Graph](results/THEORY-GRAPH.md) · [Connections](results/atlas/CROSSWALK.md) · [How it grew](../LINEAGE.md) · [Glossary](../../GLOSSARY.md) · [Where everything is](../../MAP.md)
 
-*Eighty-six to a hundred and twelve minutes to read.*
+*Eighty-nine to a hundred and fifteen minutes to read.*
 
 > **This is the November 13 long-form account.** Start here: [One page](ONE-PAGE.md) /
 > [Canonical Map](CANONICAL-MAP.md) -> [Alignment Foundation](ALIGNMENT-FOUNDATION.md) + [Human Audit Guide](HUMAN-AUDIT-GUIDE.md) -> [Review](review/README.md).
