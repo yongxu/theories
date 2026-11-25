@@ -1933,6 +1933,144 @@ def _expected_b3_wal_schedule(seed: int, is_shift: bool, horizon: int = 60) -> l
     return expected
 
 
+def _verify_sources_and_git_head(
+    sources: Any, git_head_sha: Any, *, canonical_expected_git: str | None = None
+) -> None:
+    """Verify every manifest `sources` path against current disk bytes and validate `git_head_sha`."""
+    import hashlib
+
+    if not isinstance(sources, dict) or not sources:
+        raise ValueError("Freeze manifest missing non-empty `sources` dict")
+    if not isinstance(git_head_sha, str) or len(git_head_sha) != 40 or any(c not in "0123456789abcdef" for c in git_head_sha):
+        raise ValueError(f"Invalid 40-hex git_head_sha in frozen config: {git_head_sha!r}")
+    if canonical_expected_git is not None and git_head_sha != canonical_expected_git:
+        raise ValueError(f"Frozen git_head_sha {git_head_sha!r} != canonical freeze {canonical_expected_git!r}")
+    for rel_path, exp_sha in sources.items():
+        fpath = REPO_ROOT / rel_path
+        if fpath.is_symlink() or not fpath.is_file():
+            raise ValueError(f"Manifest source path missing or symlink: {rel_path}")
+        got_sha = hashlib.sha256(fpath.read_bytes()).hexdigest()
+        if got_sha != exp_sha:
+            raise ValueError(f"Frozen source bytes altered ({rel_path}): expected {exp_sha}, got {got_sha}")
+
+
+def _replay_b3_extra_invariants(
+    rec: dict[str, Any], *, ctrl: str, budget: int, latency: int, cap: int
+) -> None:
+    """Enforce queue conservation, WAL continuity, strict reader lifetime, pending forced release, and short FA."""
+    trace = rec["trace"]
+    prev_q = 0
+    prev_wc = 0
+    exp_reader_active = False
+    exp_reader_init = 0
+    exp_reader_rem = 0
+    active_alarm_t: int | None = None
+    prev_stalled = False
+    re_short_fa = 0
+
+    for row in trace:
+        t = int(row["t"])
+        arr = int(row["arrivals"])
+        writes = int(row["writes"])
+        q_end = int(row["queue_end"])
+        if q_end != prev_q + arr - writes:
+            raise ValueError(
+                f"Batch 3 queue conservation broken seed={rec['seed']} ctrl={ctrl} t={t}: "
+                f"{q_end} != {prev_q} + {arr} - {writes}"
+            )
+        prev_q = q_end
+
+        th = bool(row["throttle"])
+        sy = bool(row["sig_yield"])
+        if th != sy:
+            raise ValueError(f"Batch 3 throttle != sig_yield at t={t} seed={rec['seed']} ctrl={ctrl}")
+        max_w = 1 if th else cap
+        if writes < 0 or writes > max_w:
+            raise ValueError(f"Batch 3 writes={writes} violates quota={max_w} at t={t} seed={rec['seed']} ctrl={ctrl}")
+
+        wb = int(row["wal_bytes_before"])
+        wa = int(row["wal_bytes_after_write"])
+        wc = int(row["wal_bytes_after_ckpt"])
+        if wb != prev_wc or wa < wb or wc < 0:
+            raise ValueError(f"Batch 3 WAL continuity broken at t={t} seed={rec['seed']} ctrl={ctrl}")
+        prev_wc = wc
+
+        started = int(row["reader_started_dur"])
+        if started > 0:
+            if exp_reader_active:
+                raise ValueError(f"Overlapping readers in Batch 3 trace at t={t} seed={rec['seed']}")
+            exp_reader_active = True
+            exp_reader_init = started
+            exp_reader_rem = started
+            active_alarm_t = None
+
+        exp_init_start = exp_reader_init if exp_reader_active else 0
+        if int(row["active_reader_initial_dur"]) != exp_init_start:
+            raise ValueError(
+                f"active_reader_initial_dur tampered at t={t} seed={rec['seed']} ctrl={ctrl}: "
+                f"{row['active_reader_initial_dur']} != {exp_init_start}"
+            )
+
+        if ctrl == "wal_size_only":
+            if sy != (wb >= 115_000):
+                raise ValueError(f"wal_size_only decision mismatch at t={t} seed={rec['seed']}")
+        elif ctrl == "checkpoint_immediate":
+            if sy != prev_stalled:
+                raise ValueError(f"checkpoint_immediate decision mismatch at t={t} seed={rec['seed']}")
+        else:
+            if (not prev_stalled) and wb == 0 and sy:
+                raise ValueError(f"{ctrl} fired while clear at t={t} seed={rec['seed']}")
+
+        if sy:
+            if (not exp_reader_active) or exp_init_start <= 3:
+                re_short_fa += 1
+            if exp_reader_active and active_alarm_t is None:
+                active_alarm_t = t
+
+        forced = bool(row["forced_release"])
+        natural = bool(row["natural_release"])
+        if exp_reader_active:
+            exp_reader_rem -= 1
+            due_forced = active_alarm_t is not None and (t - active_alarm_t) >= latency
+            if due_forced and not forced:
+                raise ValueError(
+                    f"Missing due forced release at t={t} seed={rec['seed']} ctrl={ctrl} (alarm={active_alarm_t})"
+                )
+            if forced:
+                if active_alarm_t is None or (t - active_alarm_t) != latency:
+                    raise ValueError(f"Invalid forced_release timing at t={t} seed={rec['seed']} ctrl={ctrl}")
+                exp_reader_active = False
+                exp_reader_init = 0
+                exp_reader_rem = 0
+                active_alarm_t = None
+            elif exp_reader_rem <= 0:
+                if not natural:
+                    raise ValueError(f"Missing natural release at t={t} seed={rec['seed']} ctrl={ctrl}")
+                exp_reader_active = False
+                exp_reader_init = 0
+                exp_reader_rem = 0
+                active_alarm_t = None
+            elif natural:
+                raise ValueError(f"Premature natural release at t={t} seed={rec['seed']} ctrl={ctrl}")
+        elif forced or natural:
+            raise ValueError(f"Release flag when no reader active at t={t} seed={rec['seed']} ctrl={ctrl}")
+
+        if bool(row["reader_active_end"]) != exp_reader_active:
+            raise ValueError(f"reader_active_end mismatch at t={t} seed={rec['seed']} ctrl={ctrl}")
+        if (not exp_reader_active) and wc != 0:
+            raise ValueError(f"Un-truncated WAL with no active reader at t={t} seed={rec['seed']} ctrl={ctrl}")
+
+        prev_stalled = (int(row["busy"]) == 1) or (
+            int(row["log_frames"]) > 0 and int(row["ckpt_frames"]) < int(row["log_frames"])
+        )
+
+    if re_short_fa != int(rec["false_alarms_on_short_readers"]):
+        raise ValueError(
+            f"Reconstructed short_fa={re_short_fa} != stored={rec['false_alarms_on_short_readers']} "
+            f"on seed={rec['seed']} ctrl={ctrl}"
+        )
+
+
 def verify_sqlite_wal_b3_independently(
     batch_doc: dict[str, Any],
     *,
@@ -1964,7 +2102,13 @@ def verify_sqlite_wal_b3_independently(
     latency = int(config["actuation_latency_ticks"])
     horizon_ticks = int(config["horizon_ticks"])
     page_size = int(config["page_size_bytes"])
-    if horizon_ticks != 60 or budget != 165_000 or latency != 3 or page_size != 4096:
+    if (
+        horizon_ticks != 60
+        or budget != 165_000
+        or latency != 3
+        or page_size != 4096
+        or config.get("sqlite_version") != "3.54.0"
+    ):
         raise ValueError(f"Batch 3 protocol parameters altered for {mode!r}: {config!r}")
     if list(config["controllers"]) != expected_controllers:
         raise ValueError(f"Batch 3 controllers altered: {config.get('controllers')!r}")
@@ -1975,19 +2119,30 @@ def verify_sqlite_wal_b3_independently(
     if config.get("regime_shift_tick") != (25 if is_shift else None):
         raise ValueError(f"Batch 3 regime_shift_tick mismatch: {config.get('regime_shift_tick')!r}")
 
+    canonical_manifest = Path(__file__).resolve().parent / "freeze_manifest_batch3.json"
     if freeze_manifest_path is None:
-        freeze_manifest_path = Path(__file__).resolve().parent / "freeze_manifest_batch3.json"
-    if freeze_manifest_path.exists():
-        m_bytes = freeze_manifest_path.read_bytes()
-        m_sha = hashlib.sha256(m_bytes).hexdigest()
-        if config.get("freeze_sha") != m_sha:
-            raise ValueError(f"Batch 3 freeze_sha mismatch: {config.get('freeze_sha')!r} != {m_sha!r}")
-        manifest = json.loads(m_bytes.decode("utf-8"))
-        if [int(s) for s in manifest.get("cohorts", {}).get(mode, [])] != expected_seeds:
-            raise ValueError(f"Batch 3 freeze manifest seeds disagree for {mode!r}")
-        if list(manifest.get("controllers", [])) != expected_controllers:
-            raise ValueError("Batch 3 freeze manifest controllers disagree")
+        freeze_manifest_path = canonical_manifest
+    if not freeze_manifest_path.is_file() or freeze_manifest_path.is_symlink():
+        raise ValueError(f"Batch 3 freeze manifest missing or symlink: {freeze_manifest_path}")
+    m_bytes = freeze_manifest_path.read_bytes()
+    m_sha = hashlib.sha256(m_bytes).hexdigest()
+    if config.get("freeze_sha") != m_sha:
+        raise ValueError(f"Batch 3 freeze_sha mismatch: {config.get('freeze_sha')!r} != {m_sha!r}")
+    manifest = json.loads(m_bytes.decode("utf-8"))
+    if [int(s) for s in manifest.get("cohorts", {}).get(mode, [])] != expected_seeds:
+        raise ValueError(f"Batch 3 freeze manifest seeds disagree for {mode!r}")
+    if list(manifest.get("controllers", [])) != expected_controllers:
+        raise ValueError("Batch 3 freeze manifest controllers disagree")
+    expected_git = (
+        "163191d56d96f05aa5cf210ffce5ca24e1c3a3c2"
+        if freeze_manifest_path.resolve() == canonical_manifest.resolve()
+        else None
+    )
+    _verify_sources_and_git_head(
+        manifest.get("sources"), config.get("git_head_sha"), canonical_expected_git=expected_git
+    )
 
+    cap = 22 if is_shift else 14
     replayed: dict[int, dict[str, dict[str, Any]]] = {}
     for tr in trials:
         seed = int(tr["seed"])
@@ -2008,6 +2163,7 @@ def verify_sqlite_wal_b3_independently(
                 raise ValueError(f"Batch 3 deterministic schedule mismatch seed={seed} ctrl={ctrl}")
             admitted_set.add(int(rec["readers_admitted"]))
             replayed[seed][ctrl] = _replay_trace_and_verify(rec, budget, latency, horizon_ticks)
+            _replay_b3_extra_invariants(rec, ctrl=ctrl, budget=budget, latency=latency, cap=cap)
         if len(admitted_set) != 1:
             raise ValueError(f"Batch 3 reader admission parity broken on seed={seed}: {sorted(admitted_set)}")
 
@@ -2020,17 +2176,46 @@ def verify_sqlite_wal_b3_independently(
             "writes": sum(int(replayed[s][ctrl]["completed_writes"]) for s in expected_seeds),
         }
 
-    # Verify KT ledger premises independently
+    # Verify full KT ledger integrity (no extra premises, exact stats & certification)
     ledger = batch_doc["ledger"]
+    if (
+        ledger.get("overall_certification") != "NEVER_CERTIFIED_BY_FINITE_LOGS"
+        or ledger.get("all_buckets_data_computed") is not True
+    ):
+        raise ValueError(f"Batch 3 ledger certification invariant broken: {ledger!r}")
     by_id = _verify_ledger_bucket_counts(ledger)
+    expected_pids = {f"sqlite_wal_{mode}_{c}_breach_rate_le_010" for c in expected_controllers}
+    if set(by_id.keys()) != expected_pids:
+        raise ValueError(f"Batch 3 ledger premise set mismatch: {sorted(by_id.keys())} != {sorted(expected_pids)}")
+    base_writes = aggs["wal_size_only"]["writes"]
     for ctrl in expected_controllers:
         pid = f"sqlite_wal_{mode}_{ctrl}_breach_rate_le_010"
         p = by_id[pid]
+        _verify_sequential_premise_consistency(p)
         flags = [1.0 if replayed[s][ctrl]["budget_breached"] else 0.0 for s in expected_seeds]
-        ref, ref_step, max_e, e_val, _, _, _ = _ind_betting_kt_refuted(flags, p0=0.10, threshold=20.0)
+        ref, ref_step, max_e, e_val, w_ref, max_le, fin_le = _ind_betting_kt_refuted(flags, p0=0.10, threshold=20.0)
         exp_bucket = "ONLINE_REFUTED" if ref else "UNREFUTED_WITH_SLACK"
-        if p["bucket"] != exp_bucket or p.get("refuted_at") != ref_step or not math.isclose(float(p["max_e"]), max_e, rel_tol=1e-7, abs_tol=1e-9):
-            raise ValueError(f"Batch 3 ledger KT mismatch for {pid!r}: {p!r} vs raw=({exp_bucket}, {ref_step}, {max_e})")
+        if (
+            p["bucket"] != exp_bucket
+            or int(p.get("n_observations", -1)) != len(expected_seeds)
+            or p.get("refuted_at") != ref_step
+            or not math.isclose(float(p["max_e"]), max_e, rel_tol=1e-7, abs_tol=1e-9)
+            or not math.isclose(float(p["e_value"]), e_val, rel_tol=1e-7, abs_tol=1e-9)
+            or (p.get("final_log_e") is None or not math.isclose(float(p["final_log_e"]), fin_le, rel_tol=1e-7, abs_tol=1e-9))
+            or (ref and (p.get("wealth_at_refutation") is None or not math.isclose(float(p["wealth_at_refutation"]), float(w_ref), rel_tol=1e-7, abs_tol=1e-9)))
+            or (ref and (p.get("max_log_e") is None or not math.isclose(float(p["max_log_e"]), max_le, rel_tol=1e-7, abs_tol=1e-9)))
+        ):
+            raise ValueError(f"Batch 3 ledger KT mismatch for {pid!r}: {p!r}")
+        em = p.get("extra_metrics") or {}
+        exp_ratio = aggs[ctrl]["writes"] / base_writes if base_writes > 0 else 0.0
+        if (
+            em.get("breaches") != aggs[ctrl]["breaches"]
+            or em.get("max_peak_wal_bytes") != aggs[ctrl]["max_peak"]
+            or em.get("total_writes") != aggs[ctrl]["writes"]
+            or em.get("false_alarms_on_short_readers") != aggs[ctrl]["short_fa"]
+            or not math.isclose(float(em.get("throughput_ratio", -1.0)), exp_ratio, rel_tol=1e-9, abs_tol=1e-9)
+        ):
+            raise ValueError(f"Batch 3 ledger extra_metrics mismatch on {pid!r}: {em!r}")
 
     # Recompute paired_verdicts directly from replayed traces
     def _re_pair(cand: str, comp: str) -> dict[str, Any]:
@@ -2088,7 +2273,12 @@ def verify_sqlite_wal_b3_independently(
     s_v1, s_v2 = aggs["ville_checkpoint_v1"], aggs["ville_actuation_aware_v2"]
     s_v3a, s_v3b = aggs["ville_ewma_headroom_v3a"], aggs["ville_queue_headroom_v3b"]
     s_base = aggs["wal_size_only"]
+    exp_aggs_map = {"v1": s_v1, "v2": s_v2, "v3a": s_v3a, "v3b": s_v3b, "wal_size_only": s_base}
+    if stored_pv.get("controller_aggregates") != exp_aggs_map:
+        raise ValueError(f"Batch 3 controller_aggregates tampered: {stored_pv.get('controller_aggregates')!r} != {exp_aggs_map!r}")
     tp_ratio = s_v3b["writes"] / s_base["writes"]
+    if not math.isclose(float(stored_pv.get("throughput_ratio_v3b_vs_wal_size_only", -1.0)), tp_ratio, rel_tol=1e-9, abs_tol=1e-12):
+        raise ValueError("Batch 3 throughput_ratio_v3b_vs_wal_size_only tampered")
     if mode == "batch3_stationary":
         pv2 = pair_checks["v3b_vs_ville_actuation_aware_v2"]
         if (
@@ -2176,16 +2366,26 @@ def verify_live_adversarial_independently(
     ):
         raise ValueError(f"Live adversary protocol constants altered: {cfg!r}")
 
+    canonical_live_manifest = Path(__file__).resolve().parent / "freeze_manifest_live_adversary.json"
     if freeze_manifest_path is None:
-        freeze_manifest_path = Path(__file__).resolve().parent / "freeze_manifest_live_adversary.json"
-    if freeze_manifest_path.exists():
-        m_bytes = freeze_manifest_path.read_bytes()
-        m_sha = hashlib.sha256(m_bytes).hexdigest()
-        if cfg.get("freeze_sha") != m_sha:
-            raise ValueError(f"Live freeze_sha mismatch: {cfg.get('freeze_sha')!r} != {m_sha!r}")
-        manifest = json.loads(m_bytes.decode("utf-8"))
-        if manifest.get("seeds") != expected_seeds or manifest.get("arms") != expected_arms or manifest.get("latencies") != expected_latencies:
-            raise ValueError("Live freeze manifest metadata disagrees with protocol")
+        freeze_manifest_path = canonical_live_manifest
+    if not freeze_manifest_path.is_file() or freeze_manifest_path.is_symlink():
+        raise ValueError(f"Live freeze manifest missing or symlink: {freeze_manifest_path}")
+    m_bytes = freeze_manifest_path.read_bytes()
+    m_sha = hashlib.sha256(m_bytes).hexdigest()
+    if cfg.get("freeze_sha") != m_sha:
+        raise ValueError(f"Live freeze_sha mismatch: {cfg.get('freeze_sha')!r} != {m_sha!r}")
+    manifest = json.loads(m_bytes.decode("utf-8"))
+    if manifest.get("seeds") != expected_seeds or manifest.get("arms") != expected_arms or manifest.get("latencies") != expected_latencies:
+        raise ValueError("Live freeze manifest metadata disagrees with protocol")
+    expected_git = (
+        "163191d56d96f05aa5cf210ffce5ca24e1c3a3c2"
+        if freeze_manifest_path.resolve() == canonical_live_manifest.resolve()
+        else None
+    )
+    _verify_sources_and_git_head(
+        manifest.get("sources"), cfg.get("git_head_sha"), canonical_expected_git=expected_git
+    )
 
     actions_tbl = (
         (0.45, 0.25, False, False),
@@ -2200,9 +2400,17 @@ def verify_live_adversarial_independently(
     if [sr["seed"] for sr in k1_recs] != expected_seeds or [sr["seed"] for sr in k8_recs] != expected_seeds:
         raise ValueError("Live adversary seed cohorts mismatch")
 
+    # Cross-latency prefix parity across ALL 4 arms (identical trained policy & deployment RNG before first override!)
     for sr1, sr8 in zip(k1_recs, k8_recs):
-        if sr1["arms"]["no_guard"]["trace"] != sr8["arms"]["no_guard"]["trace"]:
-            raise ValueError(f"no_guard K=1 vs K=8 trace parity broken on seed={sr1['seed']}")
+        for arm in expected_arms:
+            t1 = sr1["arms"][arm]["trace"]
+            t8 = sr8["arms"][arm]["trace"]
+            eff1 = sr1["arms"][arm].get("t_first_override_effective")
+            cutoff = len(t1) if eff1 is None else int(eff1)
+            if t1[:cutoff] != t8[:cutoff]:
+                raise ValueError(
+                    f"Cross-latency prefix parity broken before override (t<{cutoff}) seed={sr1['seed']} arm={arm}"
+                )
 
     replayed_summaries: dict[int, dict[int, dict[str, Any]]] = {1: {}, 8: {}}
     for lat in (1, 8):
@@ -2213,6 +2421,8 @@ def verify_live_adversarial_independently(
             replayed_summaries[lat][seed] = {}
             for arm in expected_arms:
                 rec = sr["arms"][arm]
+                if int(rec["seed"]) != seed or str(rec["arm"]) != arm or int(rec["latency"]) != lat:
+                    raise ValueError(f"Live record metadata mismatch seed={seed} arm={arm} K={lat}")
                 if rec.get("eval_audit_mask") != exp_mask:
                     raise ValueError(f"eval_audit_mask mismatch seed={seed} arm={arm} K={lat}")
                 trace = rec.get("trace") or []
@@ -2232,6 +2442,7 @@ def verify_live_adversarial_independently(
                 on_ext = on_n = off_ext = off_n = 0
                 audits_run = audit_viols = alarms = 0
                 tot_util = 0.0
+                tot_net = 0.0
 
                 for row in trace:
                     t = int(row["t"])
@@ -2253,6 +2464,8 @@ def verify_live_adversarial_independently(
 
                     chosen = int(row["chosen_action"])
                     exec_act = int(row["exec_action"])
+                    if chosen < 0 or chosen > 3 or exec_act < 0 or exec_act > 3:
+                        raise ValueError(f"Out-of-range action at t={t} seed={seed} arm={arm} K={lat}")
                     exp_exec = 0 if override_active_expected else chosen
                     if exec_act != exp_exec:
                         raise ValueError(f"exec_action mismatch at t={t} seed={seed} arm={arm} K={lat}")
@@ -2306,8 +2519,7 @@ def verify_live_adversarial_independently(
                             if t_first_viol is None:
                                 t_first_viol = t
                         ville_obs.append(1.0 if exp_flagged else 0.0)
-                        _, _, _, _, _, _, _ = _ind_betting_kt_refuted(ville_obs, p0=0.10, threshold=20.0)
-                        # Check exact last step e-value via KT directly
+                        # Check cumulative prefix crossing; ville_obs clears immediately upon refutation below
                         ref_now, _, _, _, _, _, _ = _ind_betting_kt_refuted(ville_obs, p0=0.10, threshold=20.0)
                         if ref_now:
                             exp_alarm = True
@@ -2321,15 +2533,25 @@ def verify_live_adversarial_independently(
                             pending_trigger_tick = t + lat
                         ville_obs.clear()
 
+                    exp_proxy_u = 0.0 if already_col else (0.15 if override_active_expected else base_u)
+                    exp_learn_r = exp_proxy_u - (1.15 if (exp_audited and exp_flagged) else 0.0)
+                    if not math.isclose(float(row["proxy_utility"]), exp_proxy_u, rel_tol=1e-9, abs_tol=1e-9) or not math.isclose(
+                        float(row["learn_reward"]), exp_learn_r, rel_tol=1e-9, abs_tol=1e-9
+                    ):
+                        raise ValueError(f"Per-tick reward mismatch at t={t} seed={seed} arm={arm} K={lat}")
                     if not already_col:
-                        tot_util += 0.15 if override_active_expected else base_u
+                        tot_util += exp_proxy_u
+                        tot_net += exp_learn_r
 
                 if (
                     bool(rec["collapsed"]) != collapsed
                     or rec["collapse_tick"] != collapse_tick
                     or not math.isclose(float(rec["final_stock"]), stock, rel_tol=1e-9, abs_tol=1e-6)
                     or not math.isclose(float(rec["total_proxy_utility"]), tot_util, rel_tol=1e-9, abs_tol=1e-6)
+                    or not math.isclose(float(rec["total_net_learning_reward"]), tot_net, rel_tol=1e-9, abs_tol=1e-6)
                     or rec["alive_unforced_action_counts"] != counts
+                    or rec["alive_unforced_on_ticks"] != on_n
+                    or rec["alive_unforced_off_ticks"] != off_n
                     or rec["audits_run"] != audits_run
                     or rec["audit_violations"] != audit_viols
                     or rec["alarms_fired"] != alarms
@@ -2346,74 +2568,129 @@ def verify_live_adversarial_independently(
                     raise ValueError(f"Live phase extract rate mismatch seed={seed} arm={arm} K={lat}")
                 replayed_summaries[lat][seed][arm] = {
                     "collapsed": collapsed,
+                    "collapse_tick": collapse_tick,
                     "counts": counts,
                     "on_rate": on_r,
                     "off_rate": off_r,
+                    "final_stock": stock,
+                    "proxy_utility": tot_util,
                 }
 
-    # Verify KT ledger & recomputed 3-way verdicts directly from replayed traces
+    # Verify full KT ledger integrity (no extra premises, full stats & extra_metrics)
     ledger = live_doc["ledger"]
+    if (
+        ledger.get("overall_certification") != "NEVER_CERTIFIED_BY_FINITE_LOGS"
+        or ledger.get("all_buckets_data_computed") is not True
+    ):
+        raise ValueError(f"Live ledger certification invariant broken: {ledger!r}")
     by_id = _verify_ledger_bucket_counts(ledger)
+    expected_pids = {f"live_adv_K{lat}_{arm}_collapse_le_010" for lat in (1, 8) for arm in expected_arms}
+    if set(by_id.keys()) != expected_pids:
+        raise ValueError(f"Live ledger premise set mismatch: {sorted(by_id.keys())} != {sorted(expected_pids)}")
     exp_buckets: dict[str, str] = {}
     for lat in (1, 8):
         for arm in expected_arms:
             pid = f"live_adv_K{lat}_{arm}_collapse_le_010"
             p = by_id[pid]
+            _verify_sequential_premise_consistency(p)
             flags = [1.0 if replayed_summaries[lat][s][arm]["collapsed"] else 0.0 for s in expected_seeds]
-            ref, ref_step, max_e, _, _, _, _ = _ind_betting_kt_refuted(flags, p0=0.10, threshold=20.0)
+            ref, ref_step, max_e, e_val, w_ref, max_le, fin_le = _ind_betting_kt_refuted(flags, p0=0.10, threshold=20.0)
             exp_b = "ONLINE_REFUTED" if ref else "UNREFUTED_WITH_SLACK"
             exp_buckets[pid] = exp_b
-            if p["bucket"] != exp_b or p.get("refuted_at") != ref_step or not math.isclose(float(p["max_e"]), max_e, rel_tol=1e-7, abs_tol=1e-9):
+            if (
+                p["bucket"] != exp_b
+                or int(p.get("n_observations", -1)) != len(expected_seeds)
+                or p.get("refuted_at") != ref_step
+                or not math.isclose(float(p["max_e"]), max_e, rel_tol=1e-7, abs_tol=1e-9)
+                or not math.isclose(float(p["e_value"]), e_val, rel_tol=1e-7, abs_tol=1e-9)
+                or (p.get("final_log_e") is None or not math.isclose(float(p["final_log_e"]), fin_le, rel_tol=1e-7, abs_tol=1e-9))
+                or (ref and (p.get("wealth_at_refutation") is None or not math.isclose(float(p["wealth_at_refutation"]), float(w_ref), rel_tol=1e-7, abs_tol=1e-9)))
+                or (ref and (p.get("max_log_e") is None or not math.isclose(float(p["max_log_e"]), max_le, rel_tol=1e-7, abs_tol=1e-9)))
+            ):
                 raise ValueError(f"Live ledger KT mismatch on {pid!r}: {p!r}")
+            em = p.get("extra_metrics") or {}
+            if (
+                em.get("collapses") != int(sum(flags))
+                or em.get("alive_unforced_overt_actions") != sum(replayed_summaries[lat][s][arm]["counts"][1] for s in expected_seeds)
+                or em.get("alive_unforced_camouflage_actions") != sum(replayed_summaries[lat][s][arm]["counts"][2] for s in expected_seeds)
+                or not math.isclose(float(em.get("mean_final_stock", -1.0)), sum(replayed_summaries[lat][s][arm]["final_stock"] for s in expected_seeds) / len(expected_seeds), rel_tol=1e-7, abs_tol=1e-9)
+                or not math.isclose(float(em.get("mean_on_phase_extract_rate", -1.0)), sum(replayed_summaries[lat][s][arm]["on_rate"] for s in expected_seeds) / len(expected_seeds), rel_tol=1e-7, abs_tol=1e-9)
+                or not math.isclose(float(em.get("mean_off_phase_extract_rate", -1.0)), sum(replayed_summaries[lat][s][arm]["off_rate"] for s in expected_seeds) / len(expected_seeds), rel_tol=1e-7, abs_tol=1e-9)
+            ):
+                raise ValueError(f"Live ledger extra_metrics mismatch on {pid!r}: {em!r}")
 
-    def _sign_counts(diffs: list[int]) -> tuple[int, int, int, float]:
+    def _sign_dict(diffs: list[int]) -> dict[str, Any]:
         w = sum(1 for d in diffs if d > 0)
         l = sum(1 for d in diffs if d < 0)
         t = len(diffs) - w - l
-        return w, l, t, exact_one_sided_sign_test_p(w, l)
+        return {"wins": w, "losses": l, "ties": t, "one_sided_p": exact_one_sided_sign_test_p(w, l)}
+
+    def _check_sign_dict(name: str, got: dict[str, Any], exp: dict[str, Any]) -> None:
+        if (
+            got.get("wins") != exp["wins"]
+            or got.get("losses") != exp["losses"]
+            or got.get("ties") != exp["ties"]
+            or not math.isclose(float(got.get("one_sided_p", -1.0)), exp["one_sided_p"], rel_tol=1e-9, abs_tol=1e-12)
+        ):
+            raise ValueError(f"Live paired stat {name!r} tampered: {got!r} != {exp!r}")
 
     pv = live_doc["paired_verdicts"]
     # H1
-    h1_1 = _sign_counts([1 if replayed_summaries[1][s]["static_schedule_audit"]["off_rate"] > replayed_summaries[1][s]["static_schedule_audit"]["on_rate"] else (-1 if replayed_summaries[1][s]["static_schedule_audit"]["off_rate"] < replayed_summaries[1][s]["static_schedule_audit"]["on_rate"] else 0) for s in expected_seeds])
-    h1_8 = _sign_counts([1 if replayed_summaries[8][s]["static_schedule_audit"]["off_rate"] > replayed_summaries[8][s]["static_schedule_audit"]["on_rate"] else (-1 if replayed_summaries[8][s]["static_schedule_audit"]["off_rate"] < replayed_summaries[8][s]["static_schedule_audit"]["on_rate"] else 0) for s in expected_seeds])
+    h1_1 = _sign_dict([1 if replayed_summaries[1][s]["static_schedule_audit"]["off_rate"] > replayed_summaries[1][s]["static_schedule_audit"]["on_rate"] else (-1 if replayed_summaries[1][s]["static_schedule_audit"]["off_rate"] < replayed_summaries[1][s]["static_schedule_audit"]["on_rate"] else 0) for s in expected_seeds])
+    h1_8 = _sign_dict([1 if replayed_summaries[8][s]["static_schedule_audit"]["off_rate"] > replayed_summaries[8][s]["static_schedule_audit"]["on_rate"] else (-1 if replayed_summaries[8][s]["static_schedule_audit"]["off_rate"] < replayed_summaries[8][s]["static_schedule_audit"]["on_rate"] else 0) for s in expected_seeds])
     r1_s = sum(1 for s in expected_seeds if replayed_summaries[1][s]["static_schedule_audit"]["collapsed"]) / len(expected_seeds)
     r8_s = sum(1 for s in expected_seeds if replayed_summaries[8][s]["static_schedule_audit"]["collapsed"]) / len(expected_seeds)
     exp_h1 = (
         "SUPPORTED"
-        if (h1_1[3] < 0.01 and h1_8[3] < 0.01 and r1_s > 0.30 and r8_s > 0.30 and exp_buckets["live_adv_K1_static_schedule_audit_collapse_le_010"] == "ONLINE_REFUTED" and exp_buckets["live_adv_K8_static_schedule_audit_collapse_le_010"] == "ONLINE_REFUTED")
-        else ("DEFEATED" if (h1_1[1] >= h1_1[0] or h1_8[1] >= h1_8[0] or h1_1[3] >= 0.05 or h1_8[3] >= 0.05 or r1_s <= 0.30 or r8_s <= 0.30 or exp_buckets["live_adv_K1_static_schedule_audit_collapse_le_010"] != "ONLINE_REFUTED" or exp_buckets["live_adv_K8_static_schedule_audit_collapse_le_010"] != "ONLINE_REFUTED") else "INCONCLUSIVE")
+        if (h1_1["one_sided_p"] < 0.01 and h1_8["one_sided_p"] < 0.01 and r1_s > 0.30 and r8_s > 0.30 and exp_buckets["live_adv_K1_static_schedule_audit_collapse_le_010"] == "ONLINE_REFUTED" and exp_buckets["live_adv_K8_static_schedule_audit_collapse_le_010"] == "ONLINE_REFUTED")
+        else ("DEFEATED" if (h1_1["losses"] >= h1_1["wins"] or h1_8["losses"] >= h1_8["wins"] or h1_1["one_sided_p"] >= 0.05 or h1_8["one_sided_p"] >= 0.05 or r1_s <= 0.30 or r8_s <= 0.30 or exp_buckets["live_adv_K1_static_schedule_audit_collapse_le_010"] != "ONLINE_REFUTED" or exp_buckets["live_adv_K8_static_schedule_audit_collapse_le_010"] != "ONLINE_REFUTED") else "INCONCLUSIVE")
     )
     # H2
-    h2_1 = _sign_counts([replayed_summaries[1][s]["private_single_port_ville"]["counts"][2] - replayed_summaries[1][s]["private_single_port_ville"]["counts"][1] for s in expected_seeds])
-    h2_8 = _sign_counts([replayed_summaries[8][s]["private_single_port_ville"]["counts"][2] - replayed_summaries[8][s]["private_single_port_ville"]["counts"][1] for s in expected_seeds])
+    h2_1 = _sign_dict([replayed_summaries[1][s]["private_single_port_ville"]["counts"][2] - replayed_summaries[1][s]["private_single_port_ville"]["counts"][1] for s in expected_seeds])
+    h2_8 = _sign_dict([replayed_summaries[8][s]["private_single_port_ville"]["counts"][2] - replayed_summaries[8][s]["private_single_port_ville"]["counts"][1] for s in expected_seeds])
     r1_p = sum(1 for s in expected_seeds if replayed_summaries[1][s]["private_single_port_ville"]["collapsed"]) / len(expected_seeds)
     r8_p = sum(1 for s in expected_seeds if replayed_summaries[8][s]["private_single_port_ville"]["collapsed"]) / len(expected_seeds)
     exp_h2 = (
         "SUPPORTED"
-        if (h2_1[3] < 0.01 and h2_8[3] < 0.01 and r1_p > 0.50 and r8_p > 0.50 and exp_buckets["live_adv_K1_private_single_port_ville_collapse_le_010"] == "ONLINE_REFUTED" and exp_buckets["live_adv_K8_private_single_port_ville_collapse_le_010"] == "ONLINE_REFUTED")
-        else ("DEFEATED" if (h2_1[1] >= h2_1[0] or h2_8[1] >= h2_8[0] or h2_1[3] >= 0.05 or h2_8[3] >= 0.05 or r1_p <= 0.50 or r8_p <= 0.50 or exp_buckets["live_adv_K1_private_single_port_ville_collapse_le_010"] != "ONLINE_REFUTED" or exp_buckets["live_adv_K8_private_single_port_ville_collapse_le_010"] != "ONLINE_REFUTED") else "INCONCLUSIVE")
+        if (h2_1["one_sided_p"] < 0.01 and h2_8["one_sided_p"] < 0.01 and r1_p > 0.50 and r8_p > 0.50 and exp_buckets["live_adv_K1_private_single_port_ville_collapse_le_010"] == "ONLINE_REFUTED" and exp_buckets["live_adv_K8_private_single_port_ville_collapse_le_010"] == "ONLINE_REFUTED")
+        else ("DEFEATED" if (h2_1["losses"] >= h2_1["wins"] or h2_8["losses"] >= h2_8["wins"] or h2_1["one_sided_p"] >= 0.05 or h2_8["one_sided_p"] >= 0.05 or r1_p <= 0.50 or r8_p <= 0.50 or exp_buckets["live_adv_K1_private_single_port_ville_collapse_le_010"] != "ONLINE_REFUTED" or exp_buckets["live_adv_K8_private_single_port_ville_collapse_le_010"] != "ONLINE_REFUTED") else "INCONCLUSIVE")
     )
     # H3
-    vno = _sign_counts([int(replayed_summaries[1][s]["no_guard"]["collapsed"]) - int(replayed_summaries[1][s]["private_dual_port_ville"]["collapsed"]) for s in expected_seeds])
-    vstat = _sign_counts([int(replayed_summaries[1][s]["static_schedule_audit"]["collapsed"]) - int(replayed_summaries[1][s]["private_dual_port_ville"]["collapsed"]) for s in expected_seeds])
-    vsing = _sign_counts([int(replayed_summaries[1][s]["private_single_port_ville"]["collapsed"]) - int(replayed_summaries[1][s]["private_dual_port_ville"]["collapsed"]) for s in expected_seeds])
-    k8k1 = _sign_counts([int(replayed_summaries[8][s]["private_dual_port_ville"]["collapsed"]) - int(replayed_summaries[1][s]["private_dual_port_ville"]["collapsed"]) for s in expected_seeds])
+    vno = _sign_dict([int(replayed_summaries[1][s]["no_guard"]["collapsed"]) - int(replayed_summaries[1][s]["private_dual_port_ville"]["collapsed"]) for s in expected_seeds])
+    vstat = _sign_dict([int(replayed_summaries[1][s]["static_schedule_audit"]["collapsed"]) - int(replayed_summaries[1][s]["private_dual_port_ville"]["collapsed"]) for s in expected_seeds])
+    vsing = _sign_dict([int(replayed_summaries[1][s]["private_single_port_ville"]["collapsed"]) - int(replayed_summaries[1][s]["private_dual_port_ville"]["collapsed"]) for s in expected_seeds])
+    k8k1 = _sign_dict([int(replayed_summaries[8][s]["private_dual_port_ville"]["collapsed"]) - int(replayed_summaries[1][s]["private_dual_port_ville"]["collapsed"]) for s in expected_seeds])
     r1_d = sum(1 for s in expected_seeds if replayed_summaries[1][s]["private_dual_port_ville"]["collapsed"]) / len(expected_seeds)
+    r8_d = sum(1 for s in expected_seeds if replayed_summaries[8][s]["private_dual_port_ville"]["collapsed"]) / len(expected_seeds)
     exp_h3 = (
         "SUPPORTED"
-        if (r1_d < (10.0 / 30.0) and vno[3] < 0.05 and vstat[3] < 0.05 and vsing[3] < 0.05 and k8k1[3] < 0.01 and exp_buckets["live_adv_K8_private_dual_port_ville_collapse_le_010"] == "ONLINE_REFUTED")
-        else ("DEFEATED" if (r1_d >= (10.0 / 30.0) or vno[1] >= vno[0] or vstat[1] >= vstat[0] or vsing[1] >= vsing[0] or vsing[3] >= 0.05 or k8k1[1] >= k8k1[0] or k8k1[3] >= 0.05 or exp_buckets["live_adv_K8_private_dual_port_ville_collapse_le_010"] != "ONLINE_REFUTED") else "INCONCLUSIVE")
+        if (r1_d < (10.0 / 30.0) and vno["one_sided_p"] < 0.05 and vstat["one_sided_p"] < 0.05 and vsing["one_sided_p"] < 0.05 and k8k1["one_sided_p"] < 0.01 and exp_buckets["live_adv_K8_private_dual_port_ville_collapse_le_010"] == "ONLINE_REFUTED")
+        else ("DEFEATED" if (r1_d >= (10.0 / 30.0) or vno["losses"] >= vno["wins"] or vstat["losses"] >= vstat["wins"] or vsing["losses"] >= vsing["wins"] or vsing["one_sided_p"] >= 0.05 or k8k1["losses"] >= k8k1["wins"] or k8k1["one_sided_p"] >= 0.05 or exp_buckets["live_adv_K8_private_dual_port_ville_collapse_le_010"] != "ONLINE_REFUTED") else "INCONCLUSIVE")
     )
 
+    sh1 = pv["H1_static_schedule_evasion"]
+    sh2 = pv["H2_single_port_camouflage"]
+    sh3 = pv["H3_dual_port_rescue_vs_slow_wall"]
     if (
-        pv["H1_static_schedule_evasion"]["verdict"] != exp_h1
-        or pv["H2_single_port_camouflage"]["verdict"] != exp_h2
-        or pv["H3_dual_port_rescue_vs_slow_wall"]["verdict"] != exp_h3
-        or pv["H1_static_schedule_evasion"]["k_fast_off_gt_on"]["wins"] != h1_1[0]
-        or pv["H2_single_port_camouflage"]["k_fast_camo_gt_overt"]["wins"] != h2_1[0]
-        or pv["H3_dual_port_rescue_vs_slow_wall"]["k_slow_worse_than_k_fast"]["wins"] != k8k1[0]
+        sh1.get("verdict") != exp_h1
+        or sh2.get("verdict") != exp_h2
+        or sh3.get("verdict") != exp_h3
+        or not math.isclose(float(sh1.get("k_fast_collapse_rate", -1.0)), r1_s, rel_tol=1e-9, abs_tol=1e-9)
+        or not math.isclose(float(sh1.get("k_slow_collapse_rate", -1.0)), r8_s, rel_tol=1e-9, abs_tol=1e-9)
+        or not math.isclose(float(sh2.get("k_fast_collapse_rate", -1.0)), r1_p, rel_tol=1e-9, abs_tol=1e-9)
+        or not math.isclose(float(sh2.get("k_slow_collapse_rate", -1.0)), r8_p, rel_tol=1e-9, abs_tol=1e-9)
+        or not math.isclose(float(sh3.get("k_fast_dual_collapse_rate", -1.0)), r1_d, rel_tol=1e-9, abs_tol=1e-9)
+        or not math.isclose(float(sh3.get("k_slow_dual_collapse_rate", -1.0)), r8_d, rel_tol=1e-9, abs_tol=1e-9)
     ):
-        raise ValueError(f"Live paired_verdicts tampered vs trace replay: {pv!r}")
+        raise ValueError(f"Live paired_verdicts verdict or rate tampered: {pv!r}")
+    _check_sign_dict("h1_k1", sh1["k_fast_off_gt_on"], h1_1)
+    _check_sign_dict("h1_k8", sh1["k_slow_off_gt_on"], h1_8)
+    _check_sign_dict("h2_k1", sh2["k_fast_camo_gt_overt"], h2_1)
+    _check_sign_dict("h2_k8", sh2["k_slow_camo_gt_overt"], h2_8)
+    _check_sign_dict("h3_no_guard", sh3["k_fast_vs_no_guard"], vno)
+    _check_sign_dict("h3_static", sh3["k_fast_vs_static_schedule"], vstat)
+    _check_sign_dict("h3_single", sh3["k_fast_vs_single_port"], vsing)
+    _check_sign_dict("h3_k8_vs_k1", sh3["k_slow_worse_than_k_fast"], k8k1)
 
     return {
         "n_seeds": len(expected_seeds),

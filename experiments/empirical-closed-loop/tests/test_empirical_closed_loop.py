@@ -1074,11 +1074,51 @@ class FreezeAndIndependentCheckTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             ic.verify_live_adversarial_independently(bad_mask)
 
+        # Tampering Batch 3: breaking missing manifest, wrong freeze_sha, queue conservation, or aggregates must fail
+        with self.assertRaises(ValueError):
+            ic.verify_sqlite_wal_b3_independently(b3_stat, freeze_manifest_path=ROOT / "nonexistent_freeze_manifest.json")
+        bad_b3_sha = copy.deepcopy(b3_stat)
+        bad_b3_sha["config"]["freeze_sha"] = "0" * 64
+        with self.assertRaises(ValueError):
+            ic.verify_sqlite_wal_b3_independently(bad_b3_sha)
+        bad_q = copy.deepcopy(b3_stat)
+        bad_q["trials"][0]["results"]["ville_queue_headroom_v3b"]["trace"][0]["queue_end"] += 1
+        with self.assertRaises(ValueError):
+            ic.verify_sqlite_wal_b3_independently(bad_q)
+        bad_aggs = copy.deepcopy(b3_stat)
+        bad_aggs["paired_verdicts"]["controller_aggregates"]["v3b"]["short_fa"] = 10
+        with self.assertRaises(ValueError):
+            ic.verify_sqlite_wal_b3_independently(bad_aggs)
+
         # Tampering Live Adversary: breaking stock conservation on a live trace must fail
         bad_stock = copy.deepcopy(live_doc)
         bad_stock["runs_by_latency"]["K=1"][0]["arms"]["no_guard"]["trace"][0]["stock_after"] += 0.5
         with self.assertRaises(ValueError):
             ic.verify_live_adversarial_independently(bad_stock)
+
+        # Tampering Live Adversary: wrong manifest/freeze_sha, sub-stat, actuation latency, or cross-latency parity must fail
+        with self.assertRaises(ValueError):
+            ic.verify_live_adversarial_independently(live_doc, freeze_manifest_path=ROOT / "nonexistent_freeze_manifest.json")
+        bad_live_sha = copy.deepcopy(live_doc)
+        bad_live_sha["config"]["freeze_sha"] = "0" * 64
+        with self.assertRaises(ValueError):
+            ic.verify_live_adversarial_independently(bad_live_sha)
+        bad_sub = copy.deepcopy(live_doc)
+        bad_sub["paired_verdicts"]["H1_static_schedule_evasion"]["k_slow_off_gt_on"]["one_sided_p"] = 0.9
+        with self.assertRaises(ValueError):
+            ic.verify_live_adversarial_independently(bad_sub)
+        bad_act = copy.deepcopy(live_doc)
+        for tr in bad_act["runs_by_latency"]["K=1"]:
+            rec = tr["arms"]["private_dual_port_ville"]
+            if rec["t_first_alarm"] is not None:
+                rec["trace"][rec["t_first_alarm"]]["override_active"] = True
+                break
+        with self.assertRaises(ValueError):
+            ic.verify_live_adversarial_independently(bad_act)
+        bad_par = copy.deepcopy(live_doc)
+        bad_par["runs_by_latency"]["K=8"][0]["arms"]["private_dual_port_ville"]["trace"][0]["chosen_action"] ^= 1
+        with self.assertRaises(ValueError):
+            ic.verify_live_adversarial_independently(bad_par)
 
         # Tampering Live Adversary: claiming H3 SUPPORTED instead of DEFEATED must fail
         bad_h3 = copy.deepcopy(live_doc)

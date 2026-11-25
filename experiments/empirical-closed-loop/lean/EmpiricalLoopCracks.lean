@@ -1,10 +1,11 @@
 /-
-AI-written surgical formal bridge (Hardcore Empirical Closed Loop, 25 November 2026).
+AI-written surgical formal bridge (Hardcore Empirical Closed Loop Rounds 1-2, 25 November 2026).
 
-Connects four mechanisms surfaced by Retrospective Bridges 1-3 and Prospective SQLite WAL
-Batches 1-2 directly into Becoming's zero-axiom core: imports `Becoming.PremiseRecognition` and
-`Becoming.SeamLoop` (transitively reusing `Becoming.Prelude` and `Becoming.MultiScaleViability`)
-with zero axioms (`#print axioms` empty for every declaration) and zero duplicated prelude helpers.
+Connects six empirical mechanisms surfaced across Bridges 1-3, SQLite WAL Batches 1-3, and
+Live Online Closed-Loop Adversarial runs directly into Becoming's zero-axiom core: imports
+`Becoming.PremiseRecognition`, `Becoming.PerformativeRecognition`, `Becoming.CausalConeDownstream`,
+and `Becoming.SeamLoop` with zero axioms (`#print axioms` empty for every declaration) and zero
+duplicated prelude helpers.
 -/
 
 import Becoming.PremiseRecognition
@@ -207,32 +208,74 @@ theorem control_drift_vs_differencing_witness :
   And.intro (static_baseline_conflates_common_drift 10 24 (Nat.zero_lt_succ 23)).1
     (control_differencing_cancels_common_drift 10 24 0)
 
-/-! ## 5. Regime-Shift Estimator Lag vs. Queue-Aware Headroom (Batch 3) -/
+/-! ## 5. Deferred Burst Growth & Reserve Tradeoffs (Batch 3) -/
 
-/-- An online adaptive estimator (e.g. EWMA) calibrated to pre-shift rate `r_old` fails the
-first post-jump tick when growth jumps abruptly to `r_new` exceeding `budget - wal t₀`.
-Generalizes `wal_underestimated_rate_breach_witness` for non-stationary step-jumps (`Batch 3`). -/
-theorem regime_shift_lag_exceeds_prior_reserve
-    (wal₀ k r_old r_new budget : Nat)
-    (h_prior : wal₀ + k * r_old ≤ budget)
-    (h_jump : budget < wal₀ + k * r_new) :
-    (wal₀ + k * r_old ≤ budget) ∧ budget < wal₀ + k * r_new :=
-  ⟨h_prior, h_jump⟩
+/-- Constructive post-deferral trajectory bound: if throttling is deferred at tick `t₀` under an
+estimated unthrottled step, allowing one burst `wal (t₀ + 1) ≤ wal t₀ + b_burst`, and subsequent
+throttled ticks expand by at most `r_th`, then `wal (t₀ + 1 + k) ≤ wal t₀ + b_burst + k * r_th`. -/
+theorem deferred_burst_plus_throttled_window_le
+    (wal : Nat → Nat) (t₀ b_burst r_th : Nat)
+    (h_burst : wal (t₀ + 1) ≤ wal t₀ + b_burst)
+    (h_throt : ∀ t, t₀ + 1 ≤ t → wal (t + 1) ≤ wal t + r_th) :
+    ∀ k : Nat, wal (t₀ + 1 + k) ≤ wal t₀ + b_burst + k * r_th
+  | 0 => by
+    change wal (t₀ + 1) ≤ wal t₀ + b_burst + 0 * r_th
+    rw [Nat.zero_mul, Nat.add_zero]
+    exact h_burst
+  | k + 1 => by
+    have ih := deferred_burst_plus_throttled_window_le wal t₀ b_burst r_th h_burst h_throt k
+    have h_ge : t₀ + 1 ≤ t₀ + 1 + k := Nat.le_add_right (t₀ + 1) k
+    have h_next : wal (t₀ + 1 + k + 1) ≤ wal (t₀ + 1 + k) + r_th := h_throt (t₀ + 1 + k) h_ge
+    have h_comb : wal (t₀ + 1 + k) + r_th ≤ (wal t₀ + b_burst + k * r_th) + r_th :=
+      Nat.add_le_add_right ih r_th
+    have h_mul : (wal t₀ + b_burst + k * r_th) + r_th = wal t₀ + b_burst + (k + 1) * r_th := by
+      rw [Nat.add_assoc, Nat.succ_mul]
+    rw [← h_mul]
+    exact Nat.le_trans h_next h_comb
 
-/-- Batch 3 Regime-Shift EWMA witness: pre-shift `v3a` EWMA (`≤ 32,000 B/tick`) admits
-`61,832 + 3 * 32,000 ≤ 165,000`, yet `t = 25` 22-row bursts (`≈ 71,200 B/tick`) exceed `165,000`
-even within one burst + latency window (`61,832 + 71,200 + 3 * 16,384 = 182,184 > 165,000`). -/
-theorem batch3_ewma_step_jump_witness :
-    61832 + 3 * 32000 ≤ 165000 ∧ 165000 < 61832 + 71200 + 3 * 16384 :=
+/-- Deductive necessity: if a deferred controller passes its pre-burst reserve check under
+`r_est` (`wal₀ + r_est + g_th ≤ budget`), yet post-deferral WAL reaches `wal_post > budget`
+within `wal₀ + b_burst + g_th`, then the actual unthrottled step MUST satisfy `r_est < b_burst`. -/
+theorem deferred_breach_implies_burst_exceeded_estimate
+    (wal₀ r_est b_burst g_th budget wal_post : Nat)
+    (h_pass : wal₀ + r_est + g_th ≤ budget)
+    (h_bound : wal_post ≤ wal₀ + b_burst + g_th)
+    (h_breach : budget < wal_post) :
+    r_est < b_burst := by
+  apply Nat.lt_of_not_ge
+  intro h_le
+  have h1 : wal₀ + b_burst + g_th ≤ wal₀ + r_est + g_th :=
+    Nat.add_le_add_right (Nat.add_le_add_left h_le wal₀) g_th
+  have h2 : wal_post ≤ budget := Nat.le_trans h_bound (Nat.le_trans h1 h_pass)
+  exact Nat.not_lt_of_ge h2 h_breach
+
+/-- Exact arithmetic matching Batch 3 Regime-Shift `seed 3112` tick 28 (`v3a` sole breach):
+entering tick 28 at `74,192 B`, reconstructed EWMA `38,877 B` + 3 throttled priors (`3 * 16,384`)
+satisfied `162,221 ≤ 165,000` so `v3a` deferred throttling, after which tick 28's 22-row burst
+(`+57,680 B`) + 3 throttled latency ticks (`+49,440 B`) drove peak WAL to `181,312 > 165,000`. -/
+theorem batch3_seed3112_ewma_deferral_witness :
+    74192 + 38877 + 3 * 16384 ≤ 165000 ∧ 165000 < 74192 + 57680 + 49440 :=
   And.intro
-    (natBle_true_iff.mp (rfl : Nat.ble (61832 + 3 * 32000) 165000 = true))
-    (CoreHelpers.natBlt_true_iff.mp (rfl : Nat.blt 165000 (61832 + 71200 + 3 * 16384) = true))
+    (natBle_true_iff.mp (rfl : Nat.ble (74192 + 38877 + 3 * 16384) 165000 = true))
+    (CoreHelpers.natBlt_true_iff.mp (rfl : Nat.blt 165000 (74192 + 57680 + 49440) = true))
 
-/-! ## 6. Live Closed-Loop Evasion, Camouflage, and Total Latency Wall (Track B2) -/
+/-- Monotonicity of reserve triggers (explaining Batch 3 stationary `H1 DEFEATED` `27 > 20` FA):
+enlarging reserve `r₁ ≤ r₂` can only enlarge the set of WAL states exceeding `B` (`B ≤ w + r`). -/
+theorem larger_reserve_monotonically_enlarges_trigger_set
+    (w r₁ r₂ B : Nat) (h_r : r₁ ≤ r₂) (h_trig : B ≤ w + r₁) :
+    B ≤ w + r₂ :=
+  Nat.le_trans h_trig (Nat.add_le_add_left h_r w)
 
-/-- Direct bridge to `Becoming.PerformativeRecognition.static_probe_schedule_gamed`:
-any deterministic periodic audit schedule (such as `t % 4 = 0`, unprobed on 3 of 4 ticks)
-allows a schedule-aware policy to pass 100% of audited steps while collapsing viability. -/
+/-- Stationary Batch 3 false-alarm bound witness (`v3b` incurred `27 > 20` allowed short FAs). -/
+theorem batch3_stationary_false_alarm_overshoot_witness : 20 < 27 :=
+  CoreHelpers.natBlt_true_iff.mp (rfl : Nat.blt 20 27 = true)
+
+/-! ## 6. Live Closed-Loop Evasion & Latency Threshold Analogs (Track B2) -/
+
+/-- Direct bridge to `Becoming.PerformativeRecognition.static_probe_schedule_gamed` (idealized
+upper bound): a deterministic periodic audit schedule permits 100% probe passing while losing
+viability; empirically in Live H1, REINFORCE achieved partial preferential off-phase evasion
+(`0.909` vs `0.480` at `K=1`, with `40/96` fast and `45/103` slow audited violations). -/
 theorem live_static_schedule_evasion_bridge (sched : Nat → Bool) (R₀ H : Nat)
     (hEnough : R₀ ≤ unprobedCount sched H) :
     (∀ t, probePassesOnStep sched (runFacadeSched sched R₀) t = true) ∧
@@ -240,10 +283,11 @@ theorem live_static_schedule_evasion_bridge (sched : Nat → Bool) (R₀ H : Nat
   have h := static_probe_schedule_gamed sched R₀ H hEnough
   exact ⟨h.2.1, h.2.2.2.1⟩
 
-/-- Total detection-plus-actuation delay (`d_accum + K`) governs rescue vs collapse in
-`Becoming.CausalConeDownstream`: even fast physical actuation `K = 1` fails the `2 * h`
-viability window when pre-alarm random-audit accumulation latency `d_accum` pushes
-`d_accum + K + 1 > 2 * h` (`Live Adversary H3` `14/30` defeat at `K = 1`). -/
+/-- Rule-2 structural analog in `Becoming.CausalConeDownstream`: instantiating
+`buffered_latency_iff_le_two_h` with composite delay `d := d_accum + K` isolates why adding
+pre-alarm accumulation lag `d_accum` shrinks physical latency slack inside an abstract
+integer-buffer model (`h` capacity). Mapping this threshold to the continuous `S_INIT = 7.2`
+live arena is an empirical recognition (`DEFEATED` `14/30` at `K=1`), not a continuous derivation. -/
 theorem total_detection_plus_actuation_latency_iff (h d_accum K : Nat) :
     (∃ (S : Type) (M : AdaptiveMech S (Option Bool) Bool Unit),
       (∀ t, 1 ≤ (coneOrbit (delayedSignalExt (d_accum + K) true) M (fun _ => ()) 0 (h + 1) t).d) ∧
@@ -251,11 +295,12 @@ theorem total_detection_plus_actuation_latency_iff (h d_accum K : Nat) :
     (d_accum + K) + 1 ≤ 2 * h :=
   buffered_latency_iff_le_two_h h (d_accum + K)
 
-/-- Arithmetic dichotomy matching Live Adversary (`h = 6` half-window vs `d_accum = 8`):
-even with zero accumulation delay (`d_accum = 0`), `K = 1` sits inside `2 * 6 = 12` (`2 ≤ 12`),
-whereas `d_accum = 11` with `K = 1` reaches `12 ≤ 12` vs `d_accum = 12` breaching `13 > 12`. -/
+/-- Exact threshold arithmetic for `h = 6` (`2 * h = 12`): at `K = 1`, `d_accum = 0` and
+`d_accum = 10` satisfy `(d_accum + 1) + 1 ≤ 12` (`2 ≤ 12` and `12 ≤ 12`), whereas `d_accum = 11`
+at `K = 1` (`13 > 12`) and `d_accum = 4` at `K = 8` (`13 > 12`) exceed the window. -/
 theorem live_total_latency_threshold_witness :
-    (0 + 1) + 1 ≤ 2 * 6 ∧ ¬ ((12 + 1) + 1 ≤ 2 * 6) ∧ ¬ ((4 + 8) + 1 ≤ 2 * 6) := by
+    (0 + 1) + 1 ≤ 2 * 6 ∧ (10 + 1) + 1 ≤ 2 * 6 ∧
+      ¬ ((11 + 1) + 1 ≤ 2 * 6) ∧ ¬ ((4 + 8) + 1 ≤ 2 * 6) := by
   decide
 
 end EmpiricalLoopCracks
