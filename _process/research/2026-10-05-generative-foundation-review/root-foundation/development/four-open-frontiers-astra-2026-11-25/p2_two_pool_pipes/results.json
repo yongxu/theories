@@ -1,0 +1,27 @@
+{
+  "prediction_sha256": "6509e0fc4e6a419792c0c7f798c4dc5795e63e599b6e435d78d97100cb4c0dfe",
+  "cpu_seconds": 0.0306,
+  "n_seeds": 32,
+  "n_rounds": 4,
+  "alias_correct": 1920,
+  "alias_total": 1920,
+  "alias_accuracy": 1.0,
+  "menu_decisions_total": 2432,
+  "stable_false_admissions": 0,
+  "stable_lost_capabilities": 0,
+  "stable_executed_ok": 992,
+  "stable_executed_total": 992,
+  "naive_false_admissions": 160,
+  "broken_lease_failures": 640,
+  "broken_lease_total": 640,
+  "broken_overcommit_rate": 1.0,
+  "seeds_unlocked_new_joint_cap": 32,
+  "verdicts": {
+    "P2-1": true,
+    "P2-2": true,
+    "P2-3": true,
+    "P2-4": true,
+    "P2-5": true
+  },
+  "all_passed": true
+}

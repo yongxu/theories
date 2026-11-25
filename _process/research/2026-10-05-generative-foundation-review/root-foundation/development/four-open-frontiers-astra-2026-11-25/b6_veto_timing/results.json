@@ -1,0 +1,63 @@
+{
+  "prediction_sha256": "d15b7d4515e075bf25e9145f24e257e24c457346afc404496173625006309b86",
+  "cpu_seconds": 2.9114,
+  "n_seeds": 40,
+  "n_shams": 200,
+  "true_anchor": {
+    "mean_tpr": 0.29286,
+    "mean_fpr": 0.0,
+    "mean_sham_tpr": 0.28923,
+    "mean_delta_detect": 0.00363,
+    "ci95": [
+      0.00126,
+      0.006
+    ],
+    "pos_neg_ties": [
+      10,
+      0,
+      30
+    ],
+    "sign_pvalue": 0.001953125,
+    "comparable_seeds": 10,
+    "mean_vetoes": 12.3,
+    "mean_strain_delay_steps": 5.5
+  },
+  "aliased_anchor": {
+    "mean_tpr": 0.28988,
+    "mean_fpr": 0.0,
+    "mean_sham_tpr": 0.28854,
+    "mean_delta_detect": 0.00134,
+    "ci95": [
+      0.00039,
+      0.0023
+    ],
+    "pos_neg_ties": [
+      7,
+      0,
+      33
+    ],
+    "sign_pvalue": 0.015625,
+    "comparable_seeds": 7,
+    "mean_vetoes": 12.18,
+    "mean_strain_delay_steps": 5.3
+  },
+  "paired_diff_true_minus_aliased": {
+    "mean_diff": 0.00229,
+    "ci95": [
+      0.00046,
+      0.00412
+    ],
+    "pos_neg_ties": [
+      9,
+      1,
+      30
+    ],
+    "sign_pvalue": 0.021484375
+  },
+  "verdicts": {
+    "B6-1": false,
+    "B6-2": true,
+    "B6-3": false
+  },
+  "all_passed": false
+}

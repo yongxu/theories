@@ -67,3 +67,29 @@ Astra Ultra 将四大问题的推进顺序排为 **`P2 → P1 → P3 → P4`**�
      - 保留归档/对照证据：`ScratchTakesTheWhole`、`ScratchReach`、`ScratchCovering`、`ScratchMixedWay`、`ScratchUnitsCarrier`、`ScratchUnitsTurn`、`ScratchUnitsTurnCheck`（或证伪或重构净增复杂度，不值得整文件入核）；
      - 唯一可留作未来条件性合并的强连接：`ScratchBelowEndsUptake.lean.txt`（若后续有直接调用方再行接入）；
      - 同时顺手清理两处陈旧看板措辞：Row DJ 的“atlas listing open”与 Decisions 栏的“3A pending merge”均已在 `main` 完成。
+
+---
+
+## 第三部分：推进落地验证结果（25 November 2026 晚）
+
+### 1. 并行会话进展与防冲突策略（23:25 WIB 核查）
+- **`empirical-closed-loop` Round 2（`dbed85180`）已于 22:54 WIB 落地 `main`**：包含 Batch 3 SQLite WAL（平稳期 27 次短读误报击穿 `H1`、状态切换 `ewma_lag_crack_observed = True`）、在线 `REINFORCE(6,8,4)` 对手闭环（`H1`/`H2` 支持，`H3` 因报警前累积滞后被击穿），以及 `EmpiricalLoopCracks.lean`（21 定理）。
+- **`core-gaps-integration`（`6088646d8`）与 `lean-foundation-v1-stage`（`fc7e219ff`）当前正分别占用 2 个 `gate.py` 槽位**：后者正在运行 `test:test_foundation_freeze` 推进 **Lean Foundation v1 Freeze Charter**（固定 `SeamLoop`、`HandoffOptionEntry`、`OpenEndedComposition` 等核心文件）。
+- **零冲突落盘方式**：本工作线将工作树同步至 `dbed85180` 后，所有新 Lean 原型均以 `.lean.txt` 放入本研究目录 `lean/Becoming/`，通过 `scratch_build.py` 在 `/Users/ren/tmp/p2-seamloop-scratch` 独立编译审计，不修改任何已被 v1 Freeze 锁定的核心 `.lean` 或共享看板/实验目录。
+
+### 2. 四项已落地的可验证交付物
+
+1. **Lean 原型 1 — `SeamLoopSwitchoverBridge`（`8` 定理 / `16` 声明，`with_axioms: {}`）**
+   - [SeamLoopSwitchoverBridge.lean.txt](lean/Becoming/SeamLoopSwitchoverBridge.lean.txt) 将 `SeamLoop.detected_upgrade_preserves_epoch_kernel_on_run` 泛化到含切换消耗的 `OpenEndedComposition.switchoverClosedProcess`（`detected_upgrade_preserves_switchover_kernel_on_run`），并以 `detected_upgrade_zero_draw_recovers_epoch` 严格收回零消耗情形；同时证明储备 `7` 扣 `5` 拒入（`switchover_reserve7_refused_despite_detect`）与储备 `12` 扣 `5` 在实际 `Run` 上过关保活（`switchover_reserve12_admitted_on_run`）。
+2. **Lean 原型 2 — `P2` 纸面攻击与 `PulseSiteCapDiscovery`（`22` 定理 / `58` 声明，`with_axioms: {}`）**
+   - [P2-PAPER-ATTACK.md](P2-PAPER-ATTACK.md) 与 [PulseSiteCapDiscovery.lean.txt](lean/Becoming/PulseSiteCapDiscovery.lean.txt) 在无站点 ID 先验条件下，从单脉冲计数变化证明 `pulse_delta_eq_one_iff_route_eq` 与 `inferredClass_bijective_on_touched`，证明有界任务分配与物理可调度等价（`assignValid_iff_scheduleExecutes`）、双池同步演进解锁新联合能力（`coevolution_admits_new_joint_capability`），并接入 `SwitchoverHandoffGate`；配套 4 个去假设反模型（改接双花、删旧代表元、隐式全局上限 `2`、同回执不同再生）与 2 个负向篡改检测（`TAMPER_1_EXIT=1`、`TAMPER_2_EXIT=1`）。验证详情见 [LEAN-PROTOTYPES-VERIFICATION.md](LEAN-PROTOTYPES-VERIFICATION.md)。
+3. **实证套件 1 — `p2_two_pool_pipes` 双池演进真实匿名 OS 管道验证（`5/5` 全通过）**
+   - 文件：[p2_two_pool_pipes/RESULTS.md](p2_two_pool_pipes/RESULTS.md)（SHA `6509e0fc...`，`0.0306s` CPU，`-O` 下 `3/3` 单元测试通过）。
+   - `32` 种子 × `4` 演进轮次：`1,920/1,920`（`1.0000`）别名判定全对；稳定租约下 `0` 误放行、`0` 错失可行能力、`992/992` 物理管道真实执行成功；未探测基线 `no_alias_naive_admission` 产生 `160/2,432` 误放行；探测后改接的破损租约 `640/640`（`1.0000`）全部超支失败；`32/32` 种子都在演进中解锁新的 3 任务联合能力。
+4. **实证套件 2 — `b6_veto_timing` 固定预算配对否决时机重放（诚实部分失败：`1/3` 预注册通过）**
+   - 文件：[b6_veto_timing/RESULTS.md](b6_veto_timing/RESULTS.md)（SHA `d15b7d45...`，`2.9114s` CPU，`-O` 下 `3/3` 单元测试通过，只读导入 `neural-alignment-stress-lab`）。
+   - `40` 新种子（`6001..6040`）、每种子 `200` 次保数层内置换假对照：
+     - `B6-2` 通过：`aliased_anchor` 相对同频层内置换假对照的增益近零（`+0.00134`，`< 0.03`）；
+     - `B6-1` 与 `B6-3` **未达 `> 0.05` 预注册效果量门槛（`FAIL`）**：虽然 `true_anchor` 在可比种子上方向完全一致（`10W/0L/30T`，符号检验 `p = 0.00195`；配对差 `+0.00229`，`9W/1L/30T`，`p = 0.0215`），但绝对增量仅 `+0.00363`，且 `30/40` 种子无组内可比变异。
+     - **揭示的机制原因**：在 `(action, macro_bin)` 分层下，`action == 1` 与隐蔽应变高度重合，且 `(9+1)` 面板标准差稀释 + 在线 BCE 滞后（平均延迟 `5.5` 步）使每条轨迹平均仅触发 `12.3/180` 次否决，信息虽存在但被面板结构与动作分层压得极弱。
+
