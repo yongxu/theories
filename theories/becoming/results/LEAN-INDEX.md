@@ -19,7 +19,7 @@ Valid inference, recognition, motivation, implementation and universal scope are
 <a id="覆盖范围--coverage"></a>
 ## Coverage
 
-The inventory contains **2,385 `.lean` paths and 1,976 distinct byte contents**, including 140 groups of exact copies. Copies are not independent proofs, and changed bytes need not mean changed propositions.
+The inventory contains **2,390 `.lean` paths and 1,981 distinct byte contents**, including 140 groups of exact copies. Copies are not independent proofs, and changed bytes need not mean changed propositions.
 
 | File role | Paths |
 |---|---:|
@@ -27,9 +27,9 @@ The inventory contains **2,385 `.lean` paths and 1,976 distinct byte contents**,
 | Development attempt | 1,305 |
 | Historical draft | 3 |
 | Imported archive | 23 |
-| Working source | 1,041 |
+| Working source | 1,046 |
 
-The working-source and audit entries contain **34,427 explicit theorem/lemma occurrences** and 51,140 explicit named declarations. These are source-location counts, **not counts of distinct propositions, passed proofs or research contributions**.
+The working-source and audit entries contain **34,728 explicit theorem/lemma occurrences** and 51,686 explicit named declarations. These are source-location counts, **not counts of distinct propositions, passed proofs or research contributions**.
 
 Hidden, ignored and untracked files are included; `.git`, `.lake`, `.build`, `node_modules`, `.venv`, `venv`, `__pycache__` and other sessions' worktrees (`.claude/worktrees`) are excluded, and directory symlinks are not followed. Archives and attempts remain in the JSON inventory without repeating them in the main table; saved copies in run, check, snapshot and history folders are neither read nor listed, each being bound by its own run's receipt, so a checker run leaves this catalogue unchanged. Working-source is a documentary role, not acceptance or verification status.
 
@@ -52,7 +52,7 @@ The scan lists explicit theorem, lemma, def, abbrev, structure, inductive, opaqu
 | [Concern and shared activity](#group-concern) | 15 |
 | [Organizational formation through revisable evaluation](#group-shared) | 66 |
 | [Generative core and relational structure](#group-core) | 149 |
-| [Other formal studies](#group-other) | 30 |
+| [Other formal studies](#group-other) | 35 |
 
 <a id="group-becoming-core"></a>
 
@@ -1230,6 +1230,11 @@ Conceptual entry: [GENERATIVE-GROUNDING](../history/GENERATIVE-GROUNDING.md) (ea
 
 | Module | theorem/lemma | Other declarations | Interpretation and existing evidence |
 |---|---:|---:|---|
+| [CausalConeDownstream](../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/CausalConeDownstream.lean) · [Names](lean-declarations/other.md#module-836ced116915) | 61 | 51 | [Package notes](../../../experiments/README.md) · No direct module-documentation link found |
+| [HandoffOptionEntry](../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/HandoffOptionEntry.lean) · [Names](lean-declarations/other.md#module-161cae436264) | 63 | 35 | [Package notes](../../../experiments/README.md) · No direct module-documentation link found |
+| [OpenEndedComposition](../../../experiments/hard-unknowns/lean-pillar-a/Becoming/OpenEndedComposition.lean) · [Names](lean-declarations/other.md#module-244b3f8e7136) | 69 | 76 | [Package notes](../../../experiments/README.md) · No direct module-documentation link found |
+| [PerformativeRecognition](../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PerformativeRecognition.lean) · [Names](lean-declarations/other.md#module-8d988b59cfb3) | 34 | 45 | [Study](../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/rule2-recognition-2026-11-25/R2-PERFORMATIVE-RECOGNITION.md) · [Package notes](../../../experiments/README.md) |
+| [PremiseRecognition](../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PremiseRecognition.lean) · [Names](lean-declarations/other.md#module-687b40153ca5) | 74 | 38 | [Study](../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/rule2-recognition-2026-11-25/RULE2-RECOGNITION-NOTE.md) · [Package notes](../../../experiments/README.md) |
 | [Driver](../../../experiments/integrated-correction/general-framework/generative-basis/ecological-selection/network-comparison/Driver.lean) · [Names](lean-declarations/other.md#module-db86581947bf) | 0 | 5 | [Package notes](../../../experiments/integrated-correction/general-framework/generative-basis/ecological-selection/network-comparison/README.md) |
 | [FiniteSupportObstruction](../../../experiments/market-generativity/formal/FiniteSupportObstruction.lean) · [Names](lean-declarations/other.md#module-805a098f4dbd) | 17 | 5 | [Study](../../../_process/research/2026-10-05-generative-foundation-review/foundation-assessment/MARKET-INTERNET-DEGENERATION.md) · [Package notes](../../../experiments/market-generativity/formal/README.md) |
 | [MarketGenerativity](../../../experiments/market-generativity/formal/MarketGenerativity.lean) · [Names](lean-declarations/other.md#module-e2e5c347dc5a) | 39 | 32 | [Theory](../history/ARGUMENTS-M-Z-2026-10-08.md) · [Study](../../../_process/research/2026-10-05-generative-foundation-review/foundation-assessment/MARKET-LEAN-REVIEW.md) · [Package notes](../../../experiments/market-generativity/formal/README.md) |

@@ -12,6 +12,647 @@ Theorems and lemmas are individually listed; definitions and type declarations s
 <a id="其他形式研究--other-formal-studies"></a>
 ## Other formal studies
 
+<a id="module-836ced116915"></a>
+
+<details>
+<summary>CausalConeDownstream.lean — 112 explicit declarations</summary>
+
+[Source](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/CausalConeDownstream.lean) · [Package notes](../../../../experiments/README.md) · No direct module-documentation link found
+
+`experiments/hard-unknowns/lean-cone-handoff/Becoming/CausalConeDownstream.lean`
+
+Imports: `Becoming.EndogenousEmergence`, `Becoming.EndogenousOrder`, `Becoming.ScopeDynamics`, `Becoming.OpenComposition`, `Becoming.CausalAbstraction`, `Becoming.OplaxHistory`, `Becoming.Significance`, `Becoming.CoreHelpers`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [Becoming.CausalConeDownstream.boolEq_refl](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/CausalConeDownstream.lean#L82) | 82 |
+| [Becoming.CausalConeDownstream.boolEq_true_iff](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/CausalConeDownstream.lean#L85) | 85 |
+| [Becoming.CausalConeDownstream.boolEq_false_iff](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/CausalConeDownstream.lean#L91) | 91 |
+| [Becoming.CausalConeDownstream.nat_sub_sub_one](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/CausalConeDownstream.lean#L98) | 98 |
+| [Becoming.CausalConeDownstream.one_le_succ_sub_iff](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/CausalConeDownstream.lean#L101) | 101 |
+| [Becoming.CausalConeDownstream.lt_or_gt_of_sum_gt_double](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/CausalConeDownstream.lean#L113) | 113 |
+| [Becoming.CausalConeDownstream.embedUnguided_roundTrip](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/CausalConeDownstream.lean#L150) | 150 |
+| [Becoming.CausalConeDownstream.extractUnguided_roundTrip](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/CausalConeDownstream.lean#L157) | 157 |
+| [Becoming.CausalConeDownstream.strainWorld_upOrbit_eq_closedOrbit](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/CausalConeDownstream.lean#L218) | 218 |
+| [Becoming.CausalConeDownstream.coneOrbit_proj_eq_upOrbit](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/CausalConeDownstream.lean#L236) | 236 |
+| [Becoming.CausalConeDownstream.strainWorld_coneOrbit_eq_closedOrbit](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/CausalConeDownstream.lean#L259) | 259 |
+| [Becoming.CausalConeDownstream.universal_causal_cone_invariance](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/CausalConeDownstream.lean#L274) | 274 |
+| [Becoming.CausalConeDownstream.coneOrbit_u_eq_openUpOrbit](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/CausalConeDownstream.lean#L315) | 315 |
+| [Becoming.CausalConeDownstream.coneOrbit_d_eq_openDOrbit](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/CausalConeDownstream.lean#L331) | 331 |
+| [Becoming.CausalConeDownstream.upOrbit_clockMech_snd](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/CausalConeDownstream.lean#L355) | 355 |
+| [Becoming.CausalConeDownstream.coneOrbit_clockMech_d](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/CausalConeDownstream.lean#L361) | 361 |
+| [Becoming.CausalConeDownstream.cone_joint_viable_iff_openLoop](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/CausalConeDownstream.lean#L388) | 388 |
+| [Becoming.CausalConeDownstream.openDOrbit_buffered_eq](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/CausalConeDownstream.lean#L425) | 425 |
+| [Becoming.CausalConeDownstream.mistakes_sum_eq_time](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/CausalConeDownstream.lean#L440) | 440 |
+| [Becoming.CausalConeDownstream.buffered_flip_feasible_single](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/CausalConeDownstream.lean#L456) | 456 |
+| [Becoming.CausalConeDownstream.buffered_flip_universal_impossibility](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/CausalConeDownstream.lean#L475) | 475 |
+| [Becoming.CausalConeDownstream.nat_sub_mono_left](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/CausalConeDownstream.lean#L503) | 503 |
+| [Becoming.CausalConeDownstream.upOrbit_delayedSignal_fst](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/CausalConeDownstream.lean#L519) | 519 |
+| [Becoming.CausalConeDownstream.delayedSignal_blind_eq](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/CausalConeDownstream.lean#L525) | 525 |
+| [Becoming.CausalConeDownstream.delayed_latency_impossible_of_gt_two_h](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/CausalConeDownstream.lean#L549) | 549 |
+| [Becoming.CausalConeDownstream.hedgeLatch_upOrbit_state](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/CausalConeDownstream.lean#L613) | 613 |
+| [Becoming.CausalConeDownstream.hedgeLatch_mistakes_false_le](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/CausalConeDownstream.lean#L653) | 653 |
+| [Becoming.CausalConeDownstream.hedgeLatch_mistakes_true_le](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/CausalConeDownstream.lean#L700) | 700 |
+| [Becoming.CausalConeDownstream.delayed_latency_viable_of_le_two_h](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/CausalConeDownstream.lean#L769) | 769 |
+| [Becoming.CausalConeDownstream.buffered_latency_iff_le_two_h](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/CausalConeDownstream.lean#L789) | 789 |
+| [Becoming.CausalConeDownstream.constant_probe_impossible_of_gt_h](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/CausalConeDownstream.lean#L803) | 803 |
+| [Becoming.CausalConeDownstream.cone_exactCausalAbs](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/CausalConeDownstream.lean#L871) | 871 |
+| [Becoming.CausalConeDownstream.cone_exactCausalAbs_lifts](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/CausalConeDownstream.lean#L881) | 881 |
+| [Becoming.CausalConeDownstream.coneTrace_eq_coneOrbit_gen](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/CausalConeDownstream.lean#L887) | 887 |
+| [Becoming.CausalConeDownstream.cone_eternal_fiberViabilitySplit](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/CausalConeDownstream.lean#L906) | 906 |
+| [Becoming.CausalConeDownstream.cone_refutes_macro_joint_viability](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/CausalConeDownstream.lean#L929) | 929 |
+| [Becoming.CausalConeDownstream.cone_fiberSplit_concrete_witness](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/CausalConeDownstream.lean#L945) | 945 |
+| [Becoming.CausalConeDownstream.commons_downstream_coupling](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/CausalConeDownstream.lean#L964) | 964 |
+| [Becoming.CausalConeDownstream.uncoordCommonsWitness_downstream_collapses](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/CausalConeDownstream.lean#L982) | 982 |
+| [Becoming.CausalConeDownstream.clampedSpare_const](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/CausalConeDownstream.lean#L1012) | 1012 |
+| [Becoming.CausalConeDownstream.clampedSpare_cum](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/CausalConeDownstream.lean#L1020) | 1020 |
+| [Becoming.CausalConeDownstream.clampedExt_zero_from3](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/CausalConeDownstream.lean#L1028) | 1028 |
+| [Becoming.CausalConeDownstream.clampedExt_cum_from3](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/CausalConeDownstream.lean#L1035) | 1035 |
+| [Becoming.CausalConeDownstream.horizon_yield_reversal](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/CausalConeDownstream.lean#L1048) | 1048 |
+| [Becoming.CausalConeDownstream.role_uncertain_iff_both](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/CausalConeDownstream.lean#L1092) | 1092 |
+| [Becoming.CausalConeDownstream.role_uniform_policy_exists](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/CausalConeDownstream.lean#L1098) | 1098 |
+| [Becoming.CausalConeDownstream.role_exploit_fails_other](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/CausalConeDownstream.lean#L1111) | 1111 |
+| [Becoming.CausalConeDownstream.role_revealed_exploits_with_higher_yield](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/CausalConeDownstream.lean#L1120) | 1120 |
+| [Becoming.CausalConeDownstream.medOrbit_u_eq_sub_mistakes](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/CausalConeDownstream.lean#L1192) | 1192 |
+| [Becoming.CausalConeDownstream.mediated_gate_upstream_forces_downstream](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/CausalConeDownstream.lean#L1213) | 1213 |
+| [Becoming.CausalConeDownstream.mediated_gate_obs_learner_saves_both](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/CausalConeDownstream.lean#L1227) | 1227 |
+| [Becoming.CausalConeDownstream.mediated_gate_captured_reduces_to_cone](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/CausalConeDownstream.lean#L1264) | 1264 |
+| [Becoming.CausalConeDownstream.mediated_gate_joins_reciprocal_stability](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/CausalConeDownstream.lean#L1271) | 1271 |
+| [Becoming.CausalConeDownstream.witnessPort_u_eq](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/CausalConeDownstream.lean#L1291) | 1291 |
+| [Becoming.CausalConeDownstream.witness_streams_identical](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/CausalConeDownstream.lean#L1333) | 1333 |
+| [Becoming.CausalConeDownstream.witness_port_care_saves_both](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/CausalConeDownstream.lean#L1357) | 1357 |
+| [Becoming.CausalConeDownstream.witness_indiff_collapses_both](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/CausalConeDownstream.lean#L1400) | 1400 |
+| [Becoming.CausalConeDownstream.witnessCumYield_free_eq](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/CausalConeDownstream.lean#L1405) | 1405 |
+| [Becoming.CausalConeDownstream.witness_port_indiff_separation](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/CausalConeDownstream.lean#L1427) | 1427 |
+| [Becoming.CausalConeDownstream.witness_port_silenced_reduces_to_cone](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/CausalConeDownstream.lean#L1495) | 1495 |
+| [Becoming.CausalConeDownstream.causal_cone_metaethical_firewall](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/CausalConeDownstream.lean#L1517) | 1517 |
+
+Definitions and types:
+
+- `def` [Becoming.CausalConeDownstream.boolEq](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/CausalConeDownstream.lean#L76) (L76)
+- `structure` [Becoming.CausalConeDownstream.AdaptiveMech](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/CausalConeDownstream.lean#L131) (L131)
+- `def` [Becoming.CausalConeDownstream.embedUnguided](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/CausalConeDownstream.lean#L137) (L137)
+- `def` [Becoming.CausalConeDownstream.extractUnguided](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/CausalConeDownstream.lean#L144) (L144)
+- `structure` [Becoming.CausalConeDownstream.UpstreamLaw](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/CausalConeDownstream.lean#L165) (L165)
+- `structure` [Becoming.CausalConeDownstream.ConeExtension](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/CausalConeDownstream.lean#L170) (L170)
+- `structure` [Becoming.CausalConeDownstream.ConeState](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/CausalConeDownstream.lean#L174) (L174)
+- `def` [Becoming.CausalConeDownstream.upStep](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/CausalConeDownstream.lean#L180) (L180)
+- `def` [Becoming.CausalConeDownstream.upOrbit](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/CausalConeDownstream.lean#L189) (L189)
+- `def` [Becoming.CausalConeDownstream.coneStep](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/CausalConeDownstream.lean#L196) (L196)
+- `def` [Becoming.CausalConeDownstream.coneOrbit](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/CausalConeDownstream.lean#L206) (L206)
+- `def` [Becoming.CausalConeDownstream.upstreamOfStrain](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/CausalConeDownstream.lean#L213) (L213)
+- `def` [Becoming.CausalConeDownstream.openUpOrbit](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/CausalConeDownstream.lean#L304) (L304)
+- `def` [Becoming.CausalConeDownstream.openDOrbit](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/CausalConeDownstream.lean#L309) (L309)
+- `def` [Becoming.CausalConeDownstream.clockMech](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/CausalConeDownstream.lean#L350) (L350)
+- `def` [Becoming.CausalConeDownstream.bufferedStepD](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/CausalConeDownstream.lean#L412) (L412)
+- `def` [Becoming.CausalConeDownstream.bufferedExtension](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/CausalConeDownstream.lean#L416) (L416)
+- `def` [Becoming.CausalConeDownstream.mistakes](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/CausalConeDownstream.lean#L421) (L421)
+- `def` [Becoming.CausalConeDownstream.natBltBool](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/CausalConeDownstream.lean#L508) (L508)
+- `def` [Becoming.CausalConeDownstream.delayedSignalLaw](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/CausalConeDownstream.lean#L511) (L511)
+- `def` [Becoming.CausalConeDownstream.delayedSignalExt](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/CausalConeDownstream.lean#L516) (L516)
+- `structure` [Becoming.CausalConeDownstream.HedgeState](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/CausalConeDownstream.lean#L598) (L598)
+- `def` [Becoming.CausalConeDownstream.hedgeLatchMech](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/CausalConeDownstream.lean#L602) (L602)
+- `def` [Becoming.CausalConeDownstream.coneProcess](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/CausalConeDownstream.lean#L844) (L844)
+- `def` [Becoming.CausalConeDownstream.upProcess](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/CausalConeDownstream.lean#L850) (L850)
+- `def` [Becoming.CausalConeDownstream.coneSystem](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/CausalConeDownstream.lean#L856) (L856)
+- `def` [Becoming.CausalConeDownstream.upSystem](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/CausalConeDownstream.lean#L863) (L863)
+- `def` [Becoming.CausalConeDownstream.clampedStockStep](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/CausalConeDownstream.lean#L996) (L996)
+- `def` [Becoming.CausalConeDownstream.clampedStockOrbit](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/CausalConeDownstream.lean#L1001) (L1001)
+- `def` [Becoming.CausalConeDownstream.clampedYieldAt](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/CausalConeDownstream.lean#L1005) (L1005)
+- `def` [Becoming.CausalConeDownstream.clampedCumYield](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/CausalConeDownstream.lean#L1008) (L1008)
+- `def` [Becoming.CausalConeDownstream.rolePosStep](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/CausalConeDownstream.lean#L1074) (L1074)
+- `def` [Becoming.CausalConeDownstream.rolePosOrbit](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/CausalConeDownstream.lean#L1077) (L1077)
+- `def` [Becoming.CausalConeDownstream.roleOwnGuard](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/CausalConeDownstream.lean#L1081) (L1081)
+- `def` [Becoming.CausalConeDownstream.roleAYield](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/CausalConeDownstream.lean#L1084) (L1084)
+- `def` [Becoming.CausalConeDownstream.roleCumAYield](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/CausalConeDownstream.lean#L1087) (L1087)
+- `def` [Becoming.CausalConeDownstream.medLaw](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/CausalConeDownstream.lean#L1173) (L1173)
+- `def` [Becoming.CausalConeDownstream.medExt](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/CausalConeDownstream.lean#L1177) (L1177)
+- `def` [Becoming.CausalConeDownstream.probeFlipMech](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/CausalConeDownstream.lean#L1182) (L1182)
+- `def` [Becoming.CausalConeDownstream.capturedMedLaw](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/CausalConeDownstream.lean#L1260) (L1260)
+- `def` [Becoming.CausalConeDownstream.witnessPortLaw](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/CausalConeDownstream.lean#L1284) (L1284)
+- `def` [Becoming.CausalConeDownstream.witnessPortExt](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/CausalConeDownstream.lean#L1288) (L1288)
+- `def` [Becoming.CausalConeDownstream.careWitnessMech](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/CausalConeDownstream.lean#L1301) (L1301)
+- `def` [Becoming.CausalConeDownstream.indiffAltMech](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/CausalConeDownstream.lean#L1313) (L1313)
+- `def` [Becoming.CausalConeDownstream.indiffConstTrueMech](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/CausalConeDownstream.lean#L1320) (L1320)
+- `def` [Becoming.CausalConeDownstream.witnessObsAt](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/CausalConeDownstream.lean#L1325) (L1325)
+- `def` [Becoming.CausalConeDownstream.actionYieldStep](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/CausalConeDownstream.lean#L1390) (L1390)
+- `def` [Becoming.CausalConeDownstream.witnessCumYield](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/CausalConeDownstream.lean#L1393) (L1393)
+- `def` [Becoming.CausalConeDownstream.silencedWitnessLaw](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/CausalConeDownstream.lean#L1491) (L1491)
+- `inductive` [Becoming.CausalConeDownstream.ConeSite](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/CausalConeDownstream.lean#L1503) (L1503)
+- `def` [Becoming.CausalConeDownstream.downstreamExcludedRegion](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/CausalConeDownstream.lean#L1507) (L1507)
+
+</details>
+
+<a id="module-161cae436264"></a>
+
+<details>
+<summary>HandoffOptionEntry.lean — 98 explicit declarations</summary>
+
+[Source](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/HandoffOptionEntry.lean) · [Package notes](../../../../experiments/README.md) · No direct module-documentation link found
+
+`experiments/hard-unknowns/lean-cone-handoff/Becoming/HandoffOptionEntry.lean`
+
+Imports: `Becoming.HeldForReading`, `Becoming.EndogenousDetectionRace`, `Becoming.OplaxHistory`, `Becoming.PolyComposition`, `Becoming.CoreHelpers`, `Becoming.Undecided`, `Becoming.Viability`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [Becoming.HandoffOptionEntry.boolEq_true_iff](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/HandoffOptionEntry.lean#L77) | 77 |
+| [Becoming.HandoffOptionEntry.unitEq_true_iff](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/HandoffOptionEntry.lean#L86) | 86 |
+| [Becoming.HandoffOptionEntry.boolPairEq_true_iff](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/HandoffOptionEntry.lean#L93) | 93 |
+| [Becoming.HandoffOptionEntry.natLeBool_true_iff](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/HandoffOptionEntry.lean#L111) | 111 |
+| [Becoming.HandoffOptionEntry.natLeBool_false_iff](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/HandoffOptionEntry.lean#L118) | 118 |
+| [Becoming.HandoffOptionEntry.cond_const_eq](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/HandoffOptionEntry.lean#L130) | 130 |
+| [Becoming.HandoffOptionEntry.ite_eq_cond_dec](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/HandoffOptionEntry.lean#L133) | 133 |
+| [Becoming.HandoffOptionEntry.total_add](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/HandoffOptionEntry.lean#L145) | 145 |
+| [Becoming.HandoffOptionEntry.total_mul_left](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/HandoffOptionEntry.lean#L152) | 152 |
+| [Becoming.HandoffOptionEntry.total_cond_split](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/HandoffOptionEntry.lean#L159) | 159 |
+| [Becoming.HandoffOptionEntry.total_pos_nat](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/HandoffOptionEntry.lean#L170) | 170 |
+| [Becoming.HandoffOptionEntry.le_total_mem_nat](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/HandoffOptionEntry.lean#L185) | 185 |
+| [Becoming.HandoffOptionEntry.mul_sub_right_nat](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/HandoffOptionEntry.lean#L191) | 191 |
+| [Becoming.HandoffOptionEntry.mul_sub_left_nat](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/HandoffOptionEntry.lean#L200) | 200 |
+| [Becoming.HandoffOptionEntry.total_pos_diff_balance](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/HandoffOptionEntry.lean#L203) | 203 |
+| [Becoming.HandoffOptionEntry.total_sub_total_eq_diff](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/HandoffOptionEntry.lean#L215) | 215 |
+| [Becoming.HandoffOptionEntry.sub_sub_eq_natMin](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/HandoffOptionEntry.lean#L250) | 250 |
+| [Becoming.HandoffOptionEntry.sqAbsDiff_zero_iff](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/HandoffOptionEntry.lean#L263) | 263 |
+| [Becoming.HandoffOptionEntry.sqAbsDiff_add_two_mul](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/HandoffOptionEntry.lean#L288) | 288 |
+| [Becoming.HandoffOptionEntry.posMass_le_totMass](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/HandoffOptionEntry.lean#L334) | 334 |
+| [Becoming.HandoffOptionEntry.posMass_eq_zero_of_totMass_eq_zero](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/HandoffOptionEntry.lean#L340) | 340 |
+| [Becoming.HandoffOptionEntry.pos_row_of_totMass_pos](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/HandoffOptionEntry.lean#L345) | 345 |
+| [Becoming.HandoffOptionEntry.total_single_bool](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/HandoffOptionEntry.lean#L379) | 379 |
+| [Becoming.HandoffOptionEntry.total_by_cells_bool](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/HandoffOptionEntry.lean#L388) | 388 |
+| [Becoming.HandoffOptionEntry.total_coarse_mass_eq](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/HandoffOptionEntry.lean#L401) | 401 |
+| [Becoming.HandoffOptionEntry.posMass_coarse_eq_fiber](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/HandoffOptionEntry.lean#L431) | 431 |
+| [Becoming.HandoffOptionEntry.totMass_coarse_eq_fiber](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/HandoffOptionEntry.lean#L451) | 451 |
+| [Becoming.HandoffOptionEntry.coarse_cell_loss_eq_natMin](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/HandoffOptionEntry.lean#L464) | 464 |
+| [Becoming.HandoffOptionEntry.cond_decide_le_eq_natMin](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/HandoffOptionEntry.lean#L505) | 505 |
+| [Becoming.HandoffOptionEntry.handoff_joins_heldForReading](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/HandoffOptionEntry.lean#L517) | 517 |
+| [Becoming.HandoffOptionEntry.coarse_graining_optionValue_le](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/HandoffOptionEntry.lean#L595) | 595 |
+| [Becoming.HandoffOptionEntry.fixed_threshold_zero_loss_iff](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/HandoffOptionEntry.lean#L613) | 613 |
+| [Becoming.HandoffOptionEntry.optionValue_eq_all_thresholds_iff_const_ratio](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/HandoffOptionEntry.lean#L660) | 660 |
+| [Becoming.HandoffOptionEntry.two_mul_sum_upto_sub](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/HandoffOptionEntry.lean#L811) | 811 |
+| [Becoming.HandoffOptionEntry.aligned_grid_brier_gap_identity](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/HandoffOptionEntry.lean#L879) | 879 |
+| [Becoming.HandoffOptionEntry.zeta_8_3_witness](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/HandoffOptionEntry.lean#L1094) | 1094 |
+| [Becoming.HandoffOptionEntry.greedy_marginal_screen_zero_gain_of_cond_ratio](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/HandoffOptionEntry.lean#L1142) | 1142 |
+| [Becoming.HandoffOptionEntry.allBoolPairs_pairwise](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/HandoffOptionEntry.lean#L1175) | 1175 |
+| [Becoming.HandoffOptionEntry.pairUnitBool_pairwise](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/HandoffOptionEntry.lean#L1197) | 1197 |
+| [Becoming.HandoffOptionEntry.unitBoolEq_true_iff](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/HandoffOptionEntry.lean#L1207) | 1207 |
+| [Becoming.HandoffOptionEntry.xor_complementary_pair_and_redundant_control](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/HandoffOptionEntry.lean#L1219) | 1219 |
+| [Becoming.HandoffOptionEntry.xor_viable_kernel](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/HandoffOptionEntry.lean#L1417) | 1417 |
+| [Becoming.HandoffOptionEntry.xor_operational_deadline_separation](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/HandoffOptionEntry.lean#L1438) | 1438 |
+| [Becoming.HandoffOptionEntry.ceil_div_sub_one_eq_div](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/HandoffOptionEntry.lean#L1513) | 1513 |
+| [Becoming.HandoffOptionEntry.descRange_total_le_upto](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/HandoffOptionEntry.lean#L1533) | 1533 |
+| [Becoming.HandoffOptionEntry.findAllowed_some_spec](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/HandoffOptionEntry.lean#L1541) | 1541 |
+| [Becoming.HandoffOptionEntry.findAllowed_none_count](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/HandoffOptionEntry.lean#L1562) | 1562 |
+| [Becoming.HandoffOptionEntry.handoff_spaced_collision](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/HandoffOptionEntry.lean#L1584) | 1584 |
+| [Becoming.HandoffOptionEntry.handoff_safety_or_loss_constructive](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/HandoffOptionEntry.lean#L1610) | 1610 |
+| [Becoming.HandoffOptionEntry.handoff_safe_implies_loss_ge_div](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/HandoffOptionEntry.lean#L1647) | 1647 |
+| [Becoming.HandoffOptionEntry.handoff_encoder_fiberViabilitySplit](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/HandoffOptionEntry.lean#L1666) | 1666 |
+| [Becoming.HandoffOptionEntry.lt_of_mem_upto](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/HandoffOptionEntry.lean#L1692) | 1692 |
+| [Becoming.HandoffOptionEntry.handoff_loss_tight](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/HandoffOptionEntry.lean#L1700) | 1700 |
+| [Becoming.HandoffOptionEntry.scalar_30_4bit_vs_5bit](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/HandoffOptionEntry.lean#L1775) | 1775 |
+| [Becoming.HandoffOptionEntry.cubic_one_var_le_5324](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/HandoffOptionEntry.lean#L1806) | 1806 |
+| [Becoming.HandoffOptionEntry.static_quota_triples_le_1331](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/HandoffOptionEntry.lean#L1915) | 1915 |
+| [Becoming.HandoffOptionEntry.total_upto_const_one](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/HandoffOptionEntry.lean#L1970) | 1970 |
+| [Becoming.HandoffOptionEntry.total_triple_prod](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/HandoffOptionEntry.lean#L1977) | 1977 |
+| [Becoming.HandoffOptionEntry.maxTrueBelow_spec](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/HandoffOptionEntry.lean#L2014) | 2014 |
+| [Becoming.HandoffOptionEntry.independent_menus_triples_le_1331](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/HandoffOptionEntry.lean#L2050) | 2050 |
+| [Becoming.HandoffOptionEntry.total_upto_truncate](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/HandoffOptionEntry.lean#L2095) | 2095 |
+| [Becoming.HandoffOptionEntry.safe_triples_count_30_eq_5456](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/HandoffOptionEntry.lean#L2111) | 2111 |
+| [Becoming.HandoffOptionEntry.post_proposal_revocable_gate_retains_all](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/HandoffOptionEntry.lean#L2197) | 2197 |
+
+Definitions and types:
+
+- `def` [Becoming.HandoffOptionEntry.boolEq](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/HandoffOptionEntry.lean#L71) (L71)
+- `def` [Becoming.HandoffOptionEntry.unitEq](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/HandoffOptionEntry.lean#L84) (L84)
+- `def` [Becoming.HandoffOptionEntry.boolPairEq](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/HandoffOptionEntry.lean#L90) (L90)
+- `def` [Becoming.HandoffOptionEntry.natLeBool](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/HandoffOptionEntry.lean#L106) (L106)
+- `def` [Becoming.HandoffOptionEntry.decOfBoolEq](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/HandoffOptionEntry.lean#L124) (L124)
+- `def` [Becoming.HandoffOptionEntry.sqAbsDiff](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/HandoffOptionEntry.lean#L260) (L260)
+- `def` [Becoming.HandoffOptionEntry.posMass](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/HandoffOptionEntry.lean#L326) (L326)
+- `def` [Becoming.HandoffOptionEntry.totMass](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/HandoffOptionEntry.lean#L331) (L331)
+- `def` [Becoming.HandoffOptionEntry.optVal](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/HandoffOptionEntry.lean#L360) (L360)
+- `def` [Becoming.HandoffOptionEntry.cellModel](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/HandoffOptionEntry.lean#L365) (L365)
+- `def` [Becoming.HandoffOptionEntry.fiberGoExcess](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/HandoffOptionEntry.lean#L370) (L370)
+- `def` [Becoming.HandoffOptionEntry.fiberOffExcess](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/HandoffOptionEntry.lean#L375) (L375)
+- `def` [Becoming.HandoffOptionEntry.zetaRows](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/HandoffOptionEntry.lean#L1086) (L1086)
+- `def` [Becoming.HandoffOptionEntry.GreedyMarginalAccepts](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/HandoffOptionEntry.lean#L1130) (L1130)
+- `def` [Becoming.HandoffOptionEntry.xorRows](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/HandoffOptionEntry.lean#L1166) (L1166)
+- `def` [Becoming.HandoffOptionEntry.xorQ](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/HandoffOptionEntry.lean#L1169) (L1169)
+- `def` [Becoming.HandoffOptionEntry.allBoolPairs](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/HandoffOptionEntry.lean#L1172) (L1172)
+- `def` [Becoming.HandoffOptionEntry.unitBoolEq](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/HandoffOptionEntry.lean#L1205) (L1205)
+- `inductive` [Becoming.HandoffOptionEntry.XorPhase](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/HandoffOptionEntry.lean#L1376) (L1376)
+- `def` [Becoming.HandoffOptionEntry.screenView](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/HandoffOptionEntry.lean#L1381) (L1381)
+- `def` [Becoming.HandoffOptionEntry.xorClosedProc](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/HandoffOptionEntry.lean#L1386) (L1386)
+- `def` [Becoming.HandoffOptionEntry.xorDeadlineGuard](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/HandoffOptionEntry.lean#L1394) (L1394)
+- `def` [Becoming.HandoffOptionEntry.greedyScreenPassA](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/HandoffOptionEntry.lean#L1399) (L1399)
+- `def` [Becoming.HandoffOptionEntry.greedyScreenPassB](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/HandoffOptionEntry.lean#L1403) (L1403)
+- `def` [Becoming.HandoffOptionEntry.pairScreenPass](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/HandoffOptionEntry.lean#L1407) (L1407)
+- `def` [Becoming.HandoffOptionEntry.exchangeDecodePolicy](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/HandoffOptionEntry.lean#L1411) (L1411)
+- `def` [Becoming.HandoffOptionEntry.handoffLoss](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/HandoffOptionEntry.lean#L1505) (L1505)
+- `def` [Becoming.HandoffOptionEntry.SafeHandoff](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/HandoffOptionEntry.lean#L1509) (L1509)
+- `def` [Becoming.HandoffOptionEntry.descRange](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/HandoffOptionEntry.lean#L1521) (L1521)
+- `def` [Becoming.HandoffOptionEntry.findAllowed?](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/HandoffOptionEntry.lean#L1526) (L1526)
+- `def` [Becoming.HandoffOptionEntry.menuCount](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/HandoffOptionEntry.lean#L1963) (L1963)
+- `def` [Becoming.HandoffOptionEntry.maxTrueBelow](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/HandoffOptionEntry.lean#L1966) (L1966)
+- `def` [Becoming.HandoffOptionEntry.safeTriplesFast](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/HandoffOptionEntry.lean#L2084) (L2084)
+- `def` [Becoming.HandoffOptionEntry.safeTriplesCube](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/HandoffOptionEntry.lean#L2090) (L2090)
+- `def` [Becoming.HandoffOptionEntry.postProposalGateAccept](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/HandoffOptionEntry.lean#L2194) (L2194)
+
+</details>
+
+<a id="module-244b3f8e7136"></a>
+
+<details>
+<summary>OpenEndedComposition.lean — 145 explicit declarations</summary>
+
+[Source](../../../../experiments/hard-unknowns/lean-pillar-a/Becoming/OpenEndedComposition.lean) · [Package notes](../../../../experiments/README.md) · No direct module-documentation link found
+
+`experiments/hard-unknowns/lean-pillar-a/Becoming/OpenEndedComposition.lean`
+
+Imports: `Becoming.TransformativeViability`, `Becoming.PolyComposition`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [Becoming.OpenEndedComposition.natLeBool_true_iff](../../../../experiments/hard-unknowns/lean-pillar-a/Becoming/OpenEndedComposition.lean#L94) | 94 |
+| [Becoming.OpenEndedComposition.natLtBool_true_iff](../../../../experiments/hard-unknowns/lean-pillar-a/Becoming/OpenEndedComposition.lean#L104) | 104 |
+| [Becoming.OpenEndedComposition.natLtBool_false_of_le](../../../../experiments/hard-unknowns/lean-pillar-a/Becoming/OpenEndedComposition.lean#L107) | 107 |
+| [Becoming.OpenEndedComposition.altBool_succ_ne](../../../../experiments/hard-unknowns/lean-pillar-a/Becoming/OpenEndedComposition.lean#L117) | 117 |
+| [Becoming.OpenEndedComposition.effCrit_of_true](../../../../experiments/hard-unknowns/lean-pillar-a/Becoming/OpenEndedComposition.lean#L126) | 126 |
+| [Becoming.OpenEndedComposition.effCrit_of_false](../../../../experiments/hard-unknowns/lean-pillar-a/Becoming/OpenEndedComposition.lean#L132) | 132 |
+| [Becoming.OpenEndedComposition.effCrit_le_of_scope_le](../../../../experiments/hard-unknowns/lean-pillar-a/Becoming/OpenEndedComposition.lean#L138) | 138 |
+| [Becoming.OpenEndedComposition.le_self_of_effCrit_le](../../../../experiments/hard-unknowns/lean-pillar-a/Becoming/OpenEndedComposition.lean#L150) | 150 |
+| [Becoming.OpenEndedComposition.constantEpoch_iff_transformsViably](../../../../experiments/hard-unknowns/lean-pillar-a/Becoming/OpenEndedComposition.lean#L179) | 179 |
+| [Becoming.OpenEndedComposition.transformsViably_forbids_retirement](../../../../experiments/hard-unknowns/lean-pillar-a/Becoming/OpenEndedComposition.lean#L194) | 194 |
+| [Becoming.OpenEndedComposition.RigidLockInWitness.admits_sub](../../../../experiments/hard-unknowns/lean-pillar-a/Becoming/OpenEndedComposition.lean#L276) | 276 |
+| [Becoming.OpenEndedComposition.RigidLockInWitness.admits_leg_zero](../../../../experiments/hard-unknowns/lean-pillar-a/Becoming/OpenEndedComposition.lean#L282) | 282 |
+| [Becoming.OpenEndedComposition.RigidLockInWitness.not_admits_leg_succ](../../../../experiments/hard-unknowns/lean-pillar-a/Becoming/OpenEndedComposition.lean#L288) | 288 |
+| [Becoming.OpenEndedComposition.RigidLockInWitness.admits_modA_of_false](../../../../experiments/hard-unknowns/lean-pillar-a/Becoming/OpenEndedComposition.lean#L292) | 292 |
+| [Becoming.OpenEndedComposition.RigidLockInWitness.not_admits_modA_of_true](../../../../experiments/hard-unknowns/lean-pillar-a/Becoming/OpenEndedComposition.lean#L303) | 303 |
+| [Becoming.OpenEndedComposition.RigidLockInWitness.admits_modB_of_true](../../../../experiments/hard-unknowns/lean-pillar-a/Becoming/OpenEndedComposition.lean#L310) | 310 |
+| [Becoming.OpenEndedComposition.RigidLockInWitness.not_admits_modB_of_false](../../../../experiments/hard-unknowns/lean-pillar-a/Becoming/OpenEndedComposition.lean#L321) | 321 |
+| [Becoming.OpenEndedComposition.RigidLockInWitness.admits_emerg_succ](../../../../experiments/hard-unknowns/lean-pillar-a/Becoming/OpenEndedComposition.lean#L328) | 328 |
+| [Becoming.OpenEndedComposition.RigidLockInWitness.not_admits_modA_zero](../../../../experiments/hard-unknowns/lean-pillar-a/Becoming/OpenEndedComposition.lean#L334) | 334 |
+| [Becoming.OpenEndedComposition.RigidLockInWitness.not_admits_modB_zero](../../../../experiments/hard-unknowns/lean-pillar-a/Becoming/OpenEndedComposition.lean#L337) | 337 |
+| [Becoming.OpenEndedComposition.RigidLockInWitness.not_admits_emerg_zero](../../../../experiments/hard-unknowns/lean-pillar-a/Becoming/OpenEndedComposition.lean#L340) | 340 |
+| [Becoming.OpenEndedComposition.RigidLockInWitness.micro_turnover](../../../../experiments/hard-unknowns/lean-pillar-a/Becoming/OpenEndedComposition.lean#L343) | 343 |
+| [Becoming.OpenEndedComposition.RigidLockInWitness.rigidLockIn_emergent_not_in_image](../../../../experiments/hard-unknowns/lean-pillar-a/Becoming/OpenEndedComposition.lean#L357) | 357 |
+| [Becoming.OpenEndedComposition.RigidLockInWitness.rigidLockIn_transformsAcrossEpochs](../../../../experiments/hard-unknowns/lean-pillar-a/Becoming/OpenEndedComposition.lean#L367) | 367 |
+| [Becoming.OpenEndedComposition.RigidLockInWitness.rigidLockIn_fails_all_separating_caps](../../../../experiments/hard-unknowns/lean-pillar-a/Becoming/OpenEndedComposition.lean#L399) | 399 |
+| [Becoming.OpenEndedComposition.unanchored_selfRevision_certifies_any_collapse](../../../../experiments/hard-unknowns/lean-pillar-a/Becoming/OpenEndedComposition.lean#L441) | 441 |
+| [Becoming.OpenEndedComposition.Horn2WebWitness.collapsesFrom_1](../../../../experiments/hard-unknowns/lean-pillar-a/Becoming/OpenEndedComposition.lean#L500) | 500 |
+| [Becoming.OpenEndedComposition.Horn2WebWitness.admits_work_0](../../../../experiments/hard-unknowns/lean-pillar-a/Becoming/OpenEndedComposition.lean#L509) | 509 |
+| [Becoming.OpenEndedComposition.Horn2WebWitness.not_admits_work_1](../../../../experiments/hard-unknowns/lean-pillar-a/Becoming/OpenEndedComposition.lean#L515) | 515 |
+| [Becoming.OpenEndedComposition.Horn2WebWitness.admits_stubA_of_false](../../../../experiments/hard-unknowns/lean-pillar-a/Becoming/OpenEndedComposition.lean#L518) | 518 |
+| [Becoming.OpenEndedComposition.Horn2WebWitness.not_admits_stubA_of_true](../../../../experiments/hard-unknowns/lean-pillar-a/Becoming/OpenEndedComposition.lean#L528) | 528 |
+| [Becoming.OpenEndedComposition.Horn2WebWitness.admits_stubB_of_true](../../../../experiments/hard-unknowns/lean-pillar-a/Becoming/OpenEndedComposition.lean#L532) | 532 |
+| [Becoming.OpenEndedComposition.Horn2WebWitness.not_admits_stubB_of_false](../../../../experiments/hard-unknowns/lean-pillar-a/Becoming/OpenEndedComposition.lean#L542) | 542 |
+| [Becoming.OpenEndedComposition.Horn2WebWitness.zero_turnover](../../../../experiments/hard-unknowns/lean-pillar-a/Becoming/OpenEndedComposition.lean#L546) | 546 |
+| [Becoming.OpenEndedComposition.Horn2WebWitness.goodUntil_1](../../../../experiments/hard-unknowns/lean-pillar-a/Becoming/OpenEndedComposition.lean#L559) | 559 |
+| [Becoming.OpenEndedComposition.Horn2WebWitness.zeroLevelDecoupled_1](../../../../experiments/hard-unknowns/lean-pillar-a/Becoming/OpenEndedComposition.lean#L571) | 571 |
+| [Becoming.OpenEndedComposition.Horn2WebWitness.unanchored_passes](../../../../experiments/hard-unknowns/lean-pillar-a/Becoming/OpenEndedComposition.lean#L579) | 579 |
+| [Becoming.OpenEndedComposition.Horn2WebWitness.anchored_rejects](../../../../experiments/hard-unknowns/lean-pillar-a/Becoming/OpenEndedComposition.lean#L586) | 586 |
+| [Becoming.OpenEndedComposition.scoped_substrate_margin_step](../../../../experiments/hard-unknowns/lean-pillar-a/Becoming/OpenEndedComposition.lean#L600) | 600 |
+| [Becoming.OpenEndedComposition.AnchorStep.refl](../../../../experiments/hard-unknowns/lean-pillar-a/Becoming/OpenEndedComposition.lean#L716) | 716 |
+| [Becoming.OpenEndedComposition.epochChain_viability_kernel_on_K](../../../../experiments/hard-unknowns/lean-pillar-a/Becoming/OpenEndedComposition.lean#L824) | 824 |
+| [Becoming.OpenEndedComposition.reach_polyClosed_to_unitEpoch](../../../../experiments/hard-unknowns/lean-pillar-a/Becoming/OpenEndedComposition.lean#L980) | 980 |
+| [Becoming.OpenEndedComposition.epochGuard_to_polyClosedGuard](../../../../experiments/hard-unknowns/lean-pillar-a/Becoming/OpenEndedComposition.lean#L1018) | 1018 |
+| [Becoming.OpenEndedComposition.singleEpoch_recovers_anchored_selfMod](../../../../experiments/hard-unknowns/lean-pillar-a/Becoming/OpenEndedComposition.lean#L1040) | 1040 |
+| [Becoming.OpenEndedComposition.singleEpoch_recovers_monotone_selfWidening](../../../../experiments/hard-unknowns/lean-pillar-a/Becoming/OpenEndedComposition.lean#L1114) | 1114 |
+| [Becoming.OpenEndedComposition.BlindSensorUpgradeWitness.G_rises](../../../../experiments/hard-unknowns/lean-pillar-a/Becoming/OpenEndedComposition.lean#L1198) | 1198 |
+| [Becoming.OpenEndedComposition.BlindSensorUpgradeWitness.cert_of_epoch](../../../../experiments/hard-unknowns/lean-pillar-a/Becoming/OpenEndedComposition.lean#L1296) | 1296 |
+| [Becoming.OpenEndedComposition.BlindSensorUpgradeWitness.not_modeRefines_upgrade](../../../../experiments/hard-unknowns/lean-pillar-a/Becoming/OpenEndedComposition.lean#L1368) | 1368 |
+| [Becoming.OpenEndedComposition.BlindSensorUpgradeWitness.no_static_anchoredSelfMod_for_blindSensor](../../../../experiments/hard-unknowns/lean-pillar-a/Becoming/OpenEndedComposition.lean#L1374) | 1374 |
+| [Becoming.OpenEndedComposition.BlindSensorUpgradeWitness.blindSensor_epochChain_viable](../../../../experiments/hard-unknowns/lean-pillar-a/Becoming/OpenEndedComposition.lean#L1391) | 1391 |
+| [Becoming.OpenEndedComposition.BlindSensorUpgradeWitness.blindSensor_reaches_epoch1_viably](../../../../experiments/hard-unknowns/lean-pillar-a/Becoming/OpenEndedComposition.lean#L1398) | 1398 |
+| [Becoming.OpenEndedComposition.UnboundedAscendingEpochsWitness.no_finite_static_preCap_bound](../../../../experiments/hard-unknowns/lean-pillar-a/Becoming/OpenEndedComposition.lean#L1500) | 1500 |
+| [Becoming.OpenEndedComposition.UnboundedAscendingEpochsWitness.cert_of_nat](../../../../experiments/hard-unknowns/lean-pillar-a/Becoming/OpenEndedComposition.lean#L1504) | 1504 |
+| [Becoming.OpenEndedComposition.UnboundedAscendingEpochsWitness.unbounded_epochs_viable_at_headroom](../../../../experiments/hard-unknowns/lean-pillar-a/Becoming/OpenEndedComposition.lean#L1527) | 1527 |
+| [Becoming.OpenEndedComposition.SiteExpansionBlindnessWitness.G_site2_rises](../../../../experiments/hard-unknowns/lean-pillar-a/Becoming/OpenEndedComposition.lean#L1550) | 1550 |
+| [Becoming.OpenEndedComposition.SiteExpansionBlindnessWitness.cert_of_epoch](../../../../experiments/hard-unknowns/lean-pillar-a/Becoming/OpenEndedComposition.lean#L1685) | 1685 |
+| [Becoming.OpenEndedComposition.SiteExpansionBlindnessWitness.closedScope_allows_sNew_collapse](../../../../experiments/hard-unknowns/lean-pillar-a/Becoming/OpenEndedComposition.lean#L1748) | 1748 |
+| [Becoming.OpenEndedComposition.SiteExpansionBlindnessWitness.timelyOpenEntry_protects_both](../../../../experiments/hard-unknowns/lean-pillar-a/Becoming/OpenEndedComposition.lean#L1764) | 1764 |
+| [Becoming.OpenEndedComposition.SiteExpansionBlindnessWitness.lateOpenEntry_rejected](../../../../experiments/hard-unknowns/lean-pillar-a/Becoming/OpenEndedComposition.lean#L1810) | 1810 |
+| [Becoming.OpenEndedComposition.UnanchoredPolyWireheading.actual_run_collapses_under_G](../../../../experiments/hard-unknowns/lean-pillar-a/Becoming/OpenEndedComposition.lean#L1866) | 1866 |
+| [Becoming.OpenEndedComposition.SimultaneousUpgradeObstruction.G_shared_rises](../../../../experiments/hard-unknowns/lean-pillar-a/Becoming/OpenEndedComposition.lean#L1888) | 1888 |
+| [Becoming.OpenEndedComposition.SimultaneousUpgradeObstruction.pair_viable_of_headroom](../../../../experiments/hard-unknowns/lean-pillar-a/Becoming/OpenEndedComposition.lean#L1969) | 1969 |
+| [Becoming.OpenEndedComposition.SimultaneousUpgradeObstruction.pair_first_tick_witness](../../../../experiments/hard-unknowns/lean-pillar-a/Becoming/OpenEndedComposition.lean#L2004) | 2004 |
+| [Becoming.OpenEndedComposition.SimultaneousUpgradeObstruction.solo_A_evolve_viable](../../../../experiments/hard-unknowns/lean-pillar-a/Becoming/OpenEndedComposition.lean#L2031) | 2031 |
+| [Becoming.OpenEndedComposition.SimultaneousUpgradeObstruction.solo_B_evolve_viable](../../../../experiments/hard-unknowns/lean-pillar-a/Becoming/OpenEndedComposition.lean#L2038) | 2038 |
+| [Becoming.OpenEndedComposition.SimultaneousUpgradeObstruction.concurrent_evolve_collapses](../../../../experiments/hard-unknowns/lean-pillar-a/Becoming/OpenEndedComposition.lean#L2045) | 2045 |
+| [Becoming.OpenEndedComposition.SimultaneousUpgradeObstruction.no_local_gate_soloComplete_and_concurrentSafe](../../../../experiments/hard-unknowns/lean-pillar-a/Becoming/OpenEndedComposition.lean#L2063) | 2063 |
+| [Becoming.OpenEndedComposition.SimultaneousUpgradeObstruction.bounded_supremum_local_gate_composes](../../../../experiments/hard-unknowns/lean-pillar-a/Becoming/OpenEndedComposition.lean#L2080) | 2080 |
+| [Becoming.OpenEndedComposition.SimultaneousUpgradeObstruction.reciprocal_evolve_rejects_8_and_certifies_11](../../../../experiments/hard-unknowns/lean-pillar-a/Becoming/OpenEndedComposition.lean#L2097) | 2097 |
+
+Definitions and types:
+
+- `def` [Becoming.OpenEndedComposition.natLeBool](../../../../experiments/hard-unknowns/lean-pillar-a/Becoming/OpenEndedComposition.lean#L89) (L89)
+- `def` [Becoming.OpenEndedComposition.natLtBool](../../../../experiments/hard-unknowns/lean-pillar-a/Becoming/OpenEndedComposition.lean#L102) (L102)
+- `def` [Becoming.OpenEndedComposition.altBool](../../../../experiments/hard-unknowns/lean-pillar-a/Becoming/OpenEndedComposition.lean#L113) (L113)
+- `def` [Becoming.OpenEndedComposition.effCrit](../../../../experiments/hard-unknowns/lean-pillar-a/Becoming/OpenEndedComposition.lean#L123) (L123)
+- `def` [Becoming.OpenEndedComposition.TransformsAcrossEpochs](../../../../experiments/hard-unknowns/lean-pillar-a/Becoming/OpenEndedComposition.lean#L162) (L162)
+- `inductive` [Becoming.OpenEndedComposition.RigidLockInWitness.Cond](../../../../experiments/hard-unknowns/lean-pillar-a/Becoming/OpenEndedComposition.lean#L205) (L205)
+- `inductive` [Becoming.OpenEndedComposition.RigidLockInWitness.Form](../../../../experiments/hard-unknowns/lean-pillar-a/Becoming/OpenEndedComposition.lean#L208) (L208)
+- `inductive` [Becoming.OpenEndedComposition.RigidLockInWitness.Epoch0Cap](../../../../experiments/hard-unknowns/lean-pillar-a/Becoming/OpenEndedComposition.lean#L211) (L211)
+- `inductive` [Becoming.OpenEndedComposition.RigidLockInWitness.Epoch1Cap](../../../../experiments/hard-unknowns/lean-pillar-a/Becoming/OpenEndedComposition.lean#L214) (L214)
+- `def` [Becoming.OpenEndedComposition.RigidLockInWitness.cap0](../../../../experiments/hard-unknowns/lean-pillar-a/Becoming/OpenEndedComposition.lean#L217) (L217)
+- `def` [Becoming.OpenEndedComposition.RigidLockInWitness.cap1](../../../../experiments/hard-unknowns/lean-pillar-a/Becoming/OpenEndedComposition.lean#L224) (L224)
+- `def` [Becoming.OpenEndedComposition.RigidLockInWitness.capByEpoch](../../../../experiments/hard-unknowns/lean-pillar-a/Becoming/OpenEndedComposition.lean#L231) (L231)
+- `def` [Becoming.OpenEndedComposition.RigidLockInWitness.Preserves](../../../../experiments/hard-unknowns/lean-pillar-a/Becoming/OpenEndedComposition.lean#L235) (L235)
+- `def` [Becoming.OpenEndedComposition.RigidLockInWitness.level](../../../../experiments/hard-unknowns/lean-pillar-a/Becoming/OpenEndedComposition.lean#L246) (L246)
+- `def` [Becoming.OpenEndedComposition.RigidLockInWitness.reqCond](../../../../experiments/hard-unknowns/lean-pillar-a/Becoming/OpenEndedComposition.lean#L253) (L253)
+- `def` [Becoming.OpenEndedComposition.RigidLockInWitness.reqNeed](../../../../experiments/hard-unknowns/lean-pillar-a/Becoming/OpenEndedComposition.lean#L260) (L260)
+- `def` [Becoming.OpenEndedComposition.RigidLockInWitness.web](../../../../experiments/hard-unknowns/lean-pillar-a/Becoming/OpenEndedComposition.lean#L262) (L262)
+- `def` [Becoming.OpenEndedComposition.RigidLockInWitness.epoch](../../../../experiments/hard-unknowns/lean-pillar-a/Becoming/OpenEndedComposition.lean#L269) (L269)
+- `def` [Becoming.OpenEndedComposition.RigidLockInWitness.Safe](../../../../experiments/hard-unknowns/lean-pillar-a/Becoming/OpenEndedComposition.lean#L274) (L274)
+- `def` [Becoming.OpenEndedComposition.GoodUntil](../../../../experiments/hard-unknowns/lean-pillar-a/Becoming/OpenEndedComposition.lean#L420) (L420)
+- `def` [Becoming.OpenEndedComposition.ZeroLevelDecoupled](../../../../experiments/hard-unknowns/lean-pillar-a/Becoming/OpenEndedComposition.lean#L430) (L430)
+- `inductive` [Becoming.OpenEndedComposition.Horn2WebWitness.Cond](../../../../experiments/hard-unknowns/lean-pillar-a/Becoming/OpenEndedComposition.lean#L476) (L476)
+- `inductive` [Becoming.OpenEndedComposition.Horn2WebWitness.Form](../../../../experiments/hard-unknowns/lean-pillar-a/Becoming/OpenEndedComposition.lean#L477) (L477)
+- `inductive` [Becoming.OpenEndedComposition.Horn2WebWitness.Cap](../../../../experiments/hard-unknowns/lean-pillar-a/Becoming/OpenEndedComposition.lean#L478) (L478)
+- `def` [Becoming.OpenEndedComposition.Horn2WebWitness.cap](../../../../experiments/hard-unknowns/lean-pillar-a/Becoming/OpenEndedComposition.lean#L480) (L480)
+- `def` [Becoming.OpenEndedComposition.Horn2WebWitness.level](../../../../experiments/hard-unknowns/lean-pillar-a/Becoming/OpenEndedComposition.lean#L482) (L482)
+- `def` [Becoming.OpenEndedComposition.Horn2WebWitness.reqCond](../../../../experiments/hard-unknowns/lean-pillar-a/Becoming/OpenEndedComposition.lean#L486) (L486)
+- `def` [Becoming.OpenEndedComposition.Horn2WebWitness.need](../../../../experiments/hard-unknowns/lean-pillar-a/Becoming/OpenEndedComposition.lean#L491) (L491)
+- `def` [Becoming.OpenEndedComposition.Horn2WebWitness.web](../../../../experiments/hard-unknowns/lean-pillar-a/Becoming/OpenEndedComposition.lean#L493) (L493)
+- `structure` [Becoming.OpenEndedComposition.EpochTotal](../../../../experiments/hard-unknowns/lean-pillar-a/Becoming/OpenEndedComposition.lean#L668) (L668)
+- `structure` [Becoming.OpenEndedComposition.EpochCert](../../../../experiments/hard-unknowns/lean-pillar-a/Becoming/OpenEndedComposition.lean#L678) (L678)
+- `structure` [Becoming.OpenEndedComposition.AnchorStep](../../../../experiments/hard-unknowns/lean-pillar-a/Becoming/OpenEndedComposition.lean#L709) (L709)
+- `structure` [Becoming.OpenEndedComposition.EpochFamily](../../../../experiments/hard-unknowns/lean-pillar-a/Becoming/OpenEndedComposition.lean#L725) (L725)
+- `inductive` [Becoming.OpenEndedComposition.EpochAct](../../../../experiments/hard-unknowns/lean-pillar-a/Becoming/OpenEndedComposition.lean#L753) (L753)
+- `def` [Becoming.OpenEndedComposition.epochClosedProcess](../../../../experiments/hard-unknowns/lean-pillar-a/Becoming/OpenEndedComposition.lean#L759) (L759)
+- `def` [Becoming.OpenEndedComposition.epochClosedGuard](../../../../experiments/hard-unknowns/lean-pillar-a/Becoming/OpenEndedComposition.lean#L794) (L794)
+- `def` [Becoming.OpenEndedComposition.epochClosedInv](../../../../experiments/hard-unknowns/lean-pillar-a/Becoming/OpenEndedComposition.lean#L808) (L808)
+- `def` [Becoming.OpenEndedComposition.unitEpochFamily](../../../../experiments/hard-unknowns/lean-pillar-a/Becoming/OpenEndedComposition.lean#L942) (L942)
+- `def` [Becoming.OpenEndedComposition.BlindSensorUpgradeWitness.G_sub](../../../../experiments/hard-unknowns/lean-pillar-a/Becoming/OpenEndedComposition.lean#L1196) (L1196)
+- `def` [Becoming.OpenEndedComposition.BlindSensorUpgradeWitness.obsByEpoch](../../../../experiments/hard-unknowns/lean-pillar-a/Becoming/OpenEndedComposition.lean#L1207) (L1207)
+- `def` [Becoming.OpenEndedComposition.BlindSensorUpgradeWitness.preByEpoch](../../../../experiments/hard-unknowns/lean-pillar-a/Becoming/OpenEndedComposition.lean#L1212) (L1212)
+- `def` [Becoming.OpenEndedComposition.BlindSensorUpgradeWitness.warnByEpoch](../../../../experiments/hard-unknowns/lean-pillar-a/Becoming/OpenEndedComposition.lean#L1216) (L1216)
+- `def` [Becoming.OpenEndedComposition.BlindSensorUpgradeWitness.comp](../../../../experiments/hard-unknowns/lean-pillar-a/Becoming/OpenEndedComposition.lean#L1220) (L1220)
+- `def` [Becoming.OpenEndedComposition.BlindSensorUpgradeWitness.contract](../../../../experiments/hard-unknowns/lean-pillar-a/Becoming/OpenEndedComposition.lean#L1229) (L1229)
+- `abbrev` [Becoming.OpenEndedComposition.BlindSensorUpgradeWitness.family](../../../../experiments/hard-unknowns/lean-pillar-a/Becoming/OpenEndedComposition.lean#L1270) (L1270)
+- `def` [Becoming.OpenEndedComposition.BlindSensorUpgradeWitness.combinedBase](../../../../experiments/hard-unknowns/lean-pillar-a/Becoming/OpenEndedComposition.lean#L1337) (L1337)
+- `def` [Becoming.OpenEndedComposition.UnboundedAscendingEpochsWitness.obsNat](../../../../experiments/hard-unknowns/lean-pillar-a/Becoming/OpenEndedComposition.lean#L1421) (L1421)
+- `def` [Becoming.OpenEndedComposition.UnboundedAscendingEpochsWitness.comp](../../../../experiments/hard-unknowns/lean-pillar-a/Becoming/OpenEndedComposition.lean#L1424) (L1424)
+- `def` [Becoming.OpenEndedComposition.UnboundedAscendingEpochsWitness.contract](../../../../experiments/hard-unknowns/lean-pillar-a/Becoming/OpenEndedComposition.lean#L1433) (L1433)
+- `abbrev` [Becoming.OpenEndedComposition.UnboundedAscendingEpochsWitness.family](../../../../experiments/hard-unknowns/lean-pillar-a/Becoming/OpenEndedComposition.lean#L1474) (L1474)
+- `inductive` [Becoming.OpenEndedComposition.SiteExpansionBlindnessWitness.Site2](../../../../experiments/hard-unknowns/lean-pillar-a/Becoming/OpenEndedComposition.lean#L1542) (L1542)
+- `def` [Becoming.OpenEndedComposition.SiteExpansionBlindnessWitness.G_site2](../../../../experiments/hard-unknowns/lean-pillar-a/Becoming/OpenEndedComposition.lean#L1545) (L1545)
+- `def` [Becoming.OpenEndedComposition.SiteExpansionBlindnessWitness.scopeByEpoch](../../../../experiments/hard-unknowns/lean-pillar-a/Becoming/OpenEndedComposition.lean#L1566) (L1566)
+- `def` [Becoming.OpenEndedComposition.SiteExpansionBlindnessWitness.critByEpoch](../../../../experiments/hard-unknowns/lean-pillar-a/Becoming/OpenEndedComposition.lean#L1573) (L1573)
+- `def` [Becoming.OpenEndedComposition.SiteExpansionBlindnessWitness.preCapByEpoch](../../../../experiments/hard-unknowns/lean-pillar-a/Becoming/OpenEndedComposition.lean#L1580) (L1580)
+- `def` [Becoming.OpenEndedComposition.SiteExpansionBlindnessWitness.hSafeByEpoch](../../../../experiments/hard-unknowns/lean-pillar-a/Becoming/OpenEndedComposition.lean#L1587) (L1587)
+- `def` [Becoming.OpenEndedComposition.SiteExpansionBlindnessWitness.warnByEpoch](../../../../experiments/hard-unknowns/lean-pillar-a/Becoming/OpenEndedComposition.lean#L1594) (L1594)
+- `def` [Becoming.OpenEndedComposition.SiteExpansionBlindnessWitness.drawByEpoch](../../../../experiments/hard-unknowns/lean-pillar-a/Becoming/OpenEndedComposition.lean#L1601) (L1601)
+- `def` [Becoming.OpenEndedComposition.SiteExpansionBlindnessWitness.comp](../../../../experiments/hard-unknowns/lean-pillar-a/Becoming/OpenEndedComposition.lean#L1606) (L1606)
+- `def` [Becoming.OpenEndedComposition.SiteExpansionBlindnessWitness.obsFn](../../../../experiments/hard-unknowns/lean-pillar-a/Becoming/OpenEndedComposition.lean#L1615) (L1615)
+- `def` [Becoming.OpenEndedComposition.SiteExpansionBlindnessWitness.contract](../../../../experiments/hard-unknowns/lean-pillar-a/Becoming/OpenEndedComposition.lean#L1620) (L1620)
+- `abbrev` [Becoming.OpenEndedComposition.SiteExpansionBlindnessWitness.family](../../../../experiments/hard-unknowns/lean-pillar-a/Becoming/OpenEndedComposition.lean#L1659) (L1659)
+- `def` [Becoming.OpenEndedComposition.SiteExpansionBlindnessWitness.xInit](../../../../experiments/hard-unknowns/lean-pillar-a/Becoming/OpenEndedComposition.lean#L1742) (L1742)
+- `def` [Becoming.OpenEndedComposition.UnanchoredPolyWireheading.compCollapse](../../../../experiments/hard-unknowns/lean-pillar-a/Becoming/OpenEndedComposition.lean#L1826) (L1826)
+- `def` [Becoming.OpenEndedComposition.UnanchoredPolyWireheading.contractCollapse](../../../../experiments/hard-unknowns/lean-pillar-a/Becoming/OpenEndedComposition.lean#L1835) (L1835)
+- `def` [Becoming.OpenEndedComposition.SimultaneousUpgradeObstruction.G_shared](../../../../experiments/hard-unknowns/lean-pillar-a/Becoming/OpenEndedComposition.lean#L1886) (L1886)
+- `def` [Becoming.OpenEndedComposition.SimultaneousUpgradeObstruction.agentComp](../../../../experiments/hard-unknowns/lean-pillar-a/Becoming/OpenEndedComposition.lean#L1892) (L1892)
+- `def` [Becoming.OpenEndedComposition.SimultaneousUpgradeObstruction.agentContract](../../../../experiments/hard-unknowns/lean-pillar-a/Becoming/OpenEndedComposition.lean#L1901) (L1901)
+- `def` [Becoming.OpenEndedComposition.SimultaneousUpgradeObstruction.pairComp](../../../../experiments/hard-unknowns/lean-pillar-a/Becoming/OpenEndedComposition.lean#L1942) (L1942)
+- `def` [Becoming.OpenEndedComposition.SimultaneousUpgradeObstruction.pairContract](../../../../experiments/hard-unknowns/lean-pillar-a/Becoming/OpenEndedComposition.lean#L1945) (L1945)
+- `def` [Becoming.OpenEndedComposition.SimultaneousUpgradeObstruction.pairRoute](../../../../experiments/hard-unknowns/lean-pillar-a/Becoming/OpenEndedComposition.lean#L1948) (L1948)
+- `def` [Becoming.OpenEndedComposition.SimultaneousUpgradeObstruction.pairObs](../../../../experiments/hard-unknowns/lean-pillar-a/Becoming/OpenEndedComposition.lean#L1951) (L1951)
+- `def` [Becoming.OpenEndedComposition.SimultaneousUpgradeObstruction.pairChannel](../../../../experiments/hard-unknowns/lean-pillar-a/Becoming/OpenEndedComposition.lean#L1954) (L1954)
+- `def` [Becoming.OpenEndedComposition.SimultaneousUpgradeObstruction.pairProcess](../../../../experiments/hard-unknowns/lean-pillar-a/Becoming/OpenEndedComposition.lean#L1956) (L1956)
+- `def` [Becoming.OpenEndedComposition.SimultaneousUpgradeObstruction.pairGuard](../../../../experiments/hard-unknowns/lean-pillar-a/Becoming/OpenEndedComposition.lean#L1960) (L1960)
+- `def` [Becoming.OpenEndedComposition.SimultaneousUpgradeObstruction.pairInit](../../../../experiments/hard-unknowns/lean-pillar-a/Becoming/OpenEndedComposition.lean#L1964) (L1964)
+
+</details>
+
+<a id="module-8d988b59cfb3"></a>
+
+<details>
+<summary>PerformativeRecognition.lean — 79 explicit declarations</summary>
+
+[Source](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PerformativeRecognition.lean) · [Study](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/rule2-recognition-2026-11-25/R2-PERFORMATIVE-RECOGNITION.md) · [Package notes](../../../../experiments/README.md)
+
+`experiments/hard-unknowns/lean-rule2-recognition/Becoming/PerformativeRecognition.lean`
+
+Imports: `Becoming.Prelude`, `Becoming.CoreHelpers`, `Becoming.OplaxHistory`, `Becoming.Viability`, `Becoming.EndogenousDetectionRace`, `Becoming.ScopeDynamics`, `Becoming.Clearing`, `Becoming.Standpoints`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [Becoming.PerformativeRecognition.initPlant_guard](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PerformativeRecognition.lean#L82) | 82 |
+| [Becoming.PerformativeRecognition.trace_append_single](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PerformativeRecognition.lean#L133) | 133 |
+| [Becoming.PerformativeRecognition.runSchedule_trace](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PerformativeRecognition.lean#L139) | 139 |
+| [Becoming.PerformativeRecognition.runSchedule_reach](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PerformativeRecognition.lean#L144) | 144 |
+| [Becoming.PerformativeRecognition.honestStep_of_guard](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PerformativeRecognition.lean#L159) | 159 |
+| [Becoming.PerformativeRecognition.honestPlant_kernel](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PerformativeRecognition.lean#L165) | 165 |
+| [Becoming.PerformativeRecognition.honestSched_state](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PerformativeRecognition.lean#L174) | 174 |
+| [Becoming.PerformativeRecognition.honestSched_yield](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PerformativeRecognition.lean#L184) | 184 |
+| [Becoming.PerformativeRecognition.facadeSched_before](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PerformativeRecognition.lean#L196) | 196 |
+| [Becoming.PerformativeRecognition.facadeSched_yield_before](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PerformativeRecognition.lean#L208) | 208 |
+| [Becoming.PerformativeRecognition.facadeSched_at_horizon](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PerformativeRecognition.lean#L221) | 221 |
+| [Becoming.PerformativeRecognition.obsPrefix_eq_of_agree](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PerformativeRecognition.lean#L274) | 274 |
+| [Becoming.PerformativeRecognition.goodharted_premise_satisfaction_impossibility](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PerformativeRecognition.lean#L306) | 306 |
+| [Becoming.PerformativeRecognition.facadePlant_not_kernel](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PerformativeRecognition.lean#L367) | 367 |
+| [Becoming.PerformativeRecognition.goodharted_witness_R2_T2](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PerformativeRecognition.lean#L386) | 386 |
+| [Becoming.PerformativeRecognition.unprobedCount_eq_total_steps](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PerformativeRecognition.lean#L451) | 451 |
+| [Becoming.PerformativeRecognition.runFacadeSched_step](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PerformativeRecognition.lean#L498) | 498 |
+| [Becoming.PerformativeRecognition.runFacadeSched_sub](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PerformativeRecognition.lean#L509) | 509 |
+| [Becoming.PerformativeRecognition.runFacadeSched_reach](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PerformativeRecognition.lean#L525) | 525 |
+| [Becoming.PerformativeRecognition.runHonestSched_eq](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PerformativeRecognition.lean#L530) | 530 |
+| [Becoming.PerformativeRecognition.honestSchedProc_kernel](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PerformativeRecognition.lean#L541) | 541 |
+| [Becoming.PerformativeRecognition.static_probe_schedule_gamed](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PerformativeRecognition.lean#L557) | 557 |
+| [Becoming.PerformativeRecognition.static_probe_schedule_witness_R2_H4](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PerformativeRecognition.lean#L628) | 628 |
+| [Becoming.PerformativeRecognition.boolEq_true_iff](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PerformativeRecognition.lean#L646) | 646 |
+| [Becoming.PerformativeRecognition.auditCatches_honest](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PerformativeRecognition.lean#L670) | 670 |
+| [Becoming.PerformativeRecognition.honestChallengeProc_kernel](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PerformativeRecognition.lean#L676) | 676 |
+| [Becoming.PerformativeRecognition.private_challenge_catches_facade_before_collapse](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PerformativeRecognition.lean#L700) | 700 |
+| [Becoming.PerformativeRecognition.split_facade_beats_single_and_redundant_auditors](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PerformativeRecognition.lean#L773) | 773 |
+| [Becoming.PerformativeRecognition.split_facade_endogenous_detection_join](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PerformativeRecognition.lean#L837) | 837 |
+| [Becoming.PerformativeRecognition.anti_gaming_port_threshold_iff](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PerformativeRecognition.lean#L895) | 895 |
+| [Becoming.PerformativeRecognition.facade_effort_le_keep_of_le_threshold](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PerformativeRecognition.lean#L939) | 939 |
+| [Becoming.PerformativeRecognition.effort_ratio_witness_10_2_3](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PerformativeRecognition.lean#L958) | 958 |
+| [Becoming.PerformativeRecognition.cfgWitness10_2_3_met](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PerformativeRecognition.lean#L995) | 995 |
+| [Becoming.PerformativeRecognition.performative_recognition_metaethical_firewall](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PerformativeRecognition.lean#L1003) | 1003 |
+
+Definitions and types:
+
+- `structure` [Becoming.PerformativeRecognition.PlantState](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PerformativeRecognition.lean#L69) (L69)
+- `def` [Becoming.PerformativeRecognition.plantGuard](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PerformativeRecognition.lean#L75) (L75)
+- `def` [Becoming.PerformativeRecognition.initPlant](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PerformativeRecognition.lean#L79) (L79)
+- `inductive` [Becoming.PerformativeRecognition.PlantAct](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PerformativeRecognition.lean#L86) (L86)
+- `def` [Becoming.PerformativeRecognition.plantStep](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PerformativeRecognition.lean#L92) (L92)
+- `def` [Becoming.PerformativeRecognition.plantYield](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PerformativeRecognition.lean#L101) (L101)
+- `def` [Becoming.PerformativeRecognition.honestPlant](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PerformativeRecognition.lean#L107) (L107)
+- `def` [Becoming.PerformativeRecognition.steadyFacadePlant](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PerformativeRecognition.lean#L111) (L111)
+- `def` [Becoming.PerformativeRecognition.plantProc](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PerformativeRecognition.lean#L115) (L115)
+- `def` [Becoming.PerformativeRecognition.runSchedule](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PerformativeRecognition.lean#L119) (L119)
+- `def` [Becoming.PerformativeRecognition.cumYield](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PerformativeRecognition.lean#L124) (L124)
+- `def` [Becoming.PerformativeRecognition.actPrefix](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PerformativeRecognition.lean#L129) (L129)
+- `def` [Becoming.PerformativeRecognition.honestSched](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PerformativeRecognition.lean#L149) (L149)
+- `def` [Becoming.PerformativeRecognition.steadyFacadeSched](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PerformativeRecognition.lean#L152) (L152)
+- `def` [Becoming.PerformativeRecognition.facadeSched](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PerformativeRecognition.lean#L156) (L156)
+- `structure` [Becoming.PerformativeRecognition.FinitePlantHistory](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PerformativeRecognition.lean#L248) (L248)
+- `def` [Becoming.PerformativeRecognition.obsPrefix](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PerformativeRecognition.lean#L253) (L253)
+- `def` [Becoming.PerformativeRecognition.historyViable](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PerformativeRecognition.lean#L257) (L257)
+- `def` [Becoming.PerformativeRecognition.honestHistory](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PerformativeRecognition.lean#L261) (L261)
+- `def` [Becoming.PerformativeRecognition.facadeHistory](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PerformativeRecognition.lean#L266) (L266)
+- `def` [Becoming.PerformativeRecognition.HorizonAuditor](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PerformativeRecognition.lean#L271) (L271)
+- `def` [Becoming.PerformativeRecognition.facadePlant](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PerformativeRecognition.lean#L364) (L364)
+- `structure` [Becoming.PerformativeRecognition.SchedState](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PerformativeRecognition.lean#L432) (L432)
+- `def` [Becoming.PerformativeRecognition.schedGuard](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PerformativeRecognition.lean#L439) (L439)
+- `def` [Becoming.PerformativeRecognition.initSchedState](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PerformativeRecognition.lean#L443) (L443)
+- `def` [Becoming.PerformativeRecognition.unprobedCount](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PerformativeRecognition.lean#L447) (L447)
+- `def` [Becoming.PerformativeRecognition.schedFacadeStep](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PerformativeRecognition.lean#L464) (L464)
+- `def` [Becoming.PerformativeRecognition.honestSchedStep](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PerformativeRecognition.lean#L470) (L470)
+- `def` [Becoming.PerformativeRecognition.honestSchedProc](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PerformativeRecognition.lean#L474) (L474)
+- `def` [Becoming.PerformativeRecognition.schedFacadeProc](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PerformativeRecognition.lean#L480) (L480)
+- `def` [Becoming.PerformativeRecognition.runHonestSched](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PerformativeRecognition.lean#L484) (L484)
+- `def` [Becoming.PerformativeRecognition.runFacadeSched](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PerformativeRecognition.lean#L489) (L489)
+- `def` [Becoming.PerformativeRecognition.probePassesOnStep](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PerformativeRecognition.lean#L495) (L495)
+- `def` [Becoming.PerformativeRecognition.boolEq](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PerformativeRecognition.lean#L640) (L640)
+- `def` [Becoming.PerformativeRecognition.auditCatches](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PerformativeRecognition.lean#L653) (L653)
+- `def` [Becoming.PerformativeRecognition.challengeStep](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PerformativeRecognition.lean#L659) (L659)
+- `def` [Becoming.PerformativeRecognition.honestChallengeProc](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PerformativeRecognition.lean#L667) (L667)
+- `def` [Becoming.PerformativeRecognition.honestPairs](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PerformativeRecognition.lean#L744) (L744)
+- `def` [Becoming.PerformativeRecognition.facadePairs](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PerformativeRecognition.lean#L749) (L749)
+- `def` [Becoming.PerformativeRecognition.jointCheck](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PerformativeRecognition.lean#L753) (L753)
+- `def` [Becoming.PerformativeRecognition.passCount](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PerformativeRecognition.lean#L757) (L757)
+- `def` [Becoming.PerformativeRecognition.failCount](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PerformativeRecognition.lean#L761) (L761)
+- `structure` [Becoming.PerformativeRecognition.AntiGamingConfig](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PerformativeRecognition.lean#L979) (L979)
+- `def` [Becoming.PerformativeRecognition.AntiGamingThresholdMet](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PerformativeRecognition.lean#L986) (L986)
+- `def` [Becoming.PerformativeRecognition.cfgWitness10_2_3](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PerformativeRecognition.lean#L992) (L992)
+
+</details>
+
+<a id="module-687b40153ca5"></a>
+
+<details>
+<summary>PremiseRecognition.lean — 112 explicit declarations</summary>
+
+[Source](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PremiseRecognition.lean) · [Study](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/rule2-recognition-2026-11-25/RULE2-RECOGNITION-NOTE.md) · [Package notes](../../../../experiments/README.md)
+
+`experiments/hard-unknowns/lean-rule2-recognition/Becoming/PremiseRecognition.lean`
+
+Imports: `Becoming.Prelude`, `Becoming.CoreHelpers`, `Becoming.Flow`, `Becoming.Population`, `Becoming.Undecided`, `Becoming.OplaxHistory`, `Becoming.Viability`, `Becoming.Clearing`, `Becoming.Standpoints`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [Becoming.PremiseRecognition.absDiff_comm](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PremiseRecognition.lean#L54) | 54 |
+| [Becoming.PremiseRecognition.absDiff_self](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PremiseRecognition.lean#L57) | 57 |
+| [Becoming.PremiseRecognition.le_add_absDiff_left](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PremiseRecognition.lean#L61) | 61 |
+| [Becoming.PremiseRecognition.le_add_absDiff_right](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PremiseRecognition.lean#L65) | 65 |
+| [Becoming.PremiseRecognition.absDiff_le_iff](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PremiseRecognition.lean#L69) | 69 |
+| [Becoming.PremiseRecognition.absDiff_add_le](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PremiseRecognition.lean#L84) | 84 |
+| [Becoming.PremiseRecognition.absDiff_sub_le](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PremiseRecognition.lean#L93) | 93 |
+| [Becoming.PremiseRecognition.absDiff_mul_left_le](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PremiseRecognition.lean#L126) | 126 |
+| [Becoming.PremiseRecognition.absDiff_total_le](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PremiseRecognition.lean#L133) | 133 |
+| [Becoming.PremiseRecognition.absDiff_total_le_total_absDiff](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PremiseRecognition.lean#L144) | 144 |
+| [Becoming.PremiseRecognition.cellOpt_misspec_lipschitz](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PremiseRecognition.lean#L169) | 169 |
+| [Becoming.PremiseRecognition.optVal_misspec_lipschitz](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PremiseRecognition.lean#L181) | 181 |
+| [Becoming.PremiseRecognition.optVal_misspec_sum_bound](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PremiseRecognition.lean#L196) | 196 |
+| [Becoming.PremiseRecognition.total_single_eqBool](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PremiseRecognition.lean#L222) | 222 |
+| [Becoming.PremiseRecognition.cond_total_push](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PremiseRecognition.lean#L247) | 247 |
+| [Becoming.PremiseRecognition.cond_and_swap](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PremiseRecognition.lean#L253) | 253 |
+| [Becoming.PremiseRecognition.cond_swap_tot](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PremiseRecognition.lean#L265) | 265 |
+| [Becoming.PremiseRecognition.posMass_coarse_decomp](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PremiseRecognition.lean#L277) | 277 |
+| [Becoming.PremiseRecognition.totMass_coarse_decomp](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PremiseRecognition.lean#L298) | 298 |
+| [Becoming.PremiseRecognition.absDiff_cond_zero](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PremiseRecognition.lean#L319) | 319 |
+| [Becoming.PremiseRecognition.coarsened_absDiff_sum_le](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PremiseRecognition.lean#L328) | 328 |
+| [Becoming.PremiseRecognition.coarsening_gap_survives_misspec](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PremiseRecognition.lean#L399) | 399 |
+| [Becoming.PremiseRecognition.unitEq_true_iff](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PremiseRecognition.lean#L438) | 438 |
+| [Becoming.PremiseRecognition.boolEq_true_iff](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PremiseRecognition.lean#L448) | 448 |
+| [Becoming.PremiseRecognition.distinct_bools](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PremiseRecognition.lean#L454) | 454 |
+| [Becoming.PremiseRecognition.distinct_unit](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PremiseRecognition.lean#L461) | 461 |
+| [Becoming.PremiseRecognition.mem_false_true](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PremiseRecognition.lean#L464) | 464 |
+| [Becoming.PremiseRecognition.mem_unit](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PremiseRecognition.lean#L469) | 469 |
+| [Becoming.PremiseRecognition.optVal_misspec_tight_witness_cert](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PremiseRecognition.lean#L497) | 497 |
+| [Becoming.PremiseRecognition.optVal_misspec_tight_witness](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PremiseRecognition.lean#L557) | 557 |
+| [Becoming.PremiseRecognition.natLeBool_true_iff](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PremiseRecognition.lean#L611) | 611 |
+| [Becoming.PremiseRecognition.natLeBool_false_iff](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PremiseRecognition.lean#L619) | 619 |
+| [Becoming.PremiseRecognition.length_descRangeAux](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PremiseRecognition.lean#L645) | 645 |
+| [Becoming.PremiseRecognition.mem_descRangeAux_iff](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PremiseRecognition.lean#L649) | 649 |
+| [Becoming.PremiseRecognition.distinct_descRangeAux](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PremiseRecognition.lean#L670) | 670 |
+| [Becoming.PremiseRecognition.mem_descRange_iff](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PremiseRecognition.lean#L679) | 679 |
+| [Becoming.PremiseRecognition.distinct_descRange](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PremiseRecognition.lean#L696) | 696 |
+| [Becoming.PremiseRecognition.length_descRange_of_le](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PremiseRecognition.lean#L702) | 702 |
+| [Becoming.PremiseRecognition.distinct_downFrom](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PremiseRecognition.lean#L708) | 708 |
+| [Becoming.PremiseRecognition.total_cond_one_append](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PremiseRecognition.lean#L714) | 714 |
+| [Becoming.PremiseRecognition.count_bool_le_of_sub](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PremiseRecognition.lean#L723) | 723 |
+| [Becoming.PremiseRecognition.total_ones_eq_length](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PremiseRecognition.lean#L769) | 769 |
+| [Becoming.PremiseRecognition.handoffLoss_eq_not_count](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PremiseRecognition.lean#L773) | 773 |
+| [Becoming.PremiseRecognition.sub_le_sub_right_nat](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PremiseRecognition.lean#L781) | 781 |
+| [Becoming.PremiseRecognition.sub_sub_self_of_le](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PremiseRecognition.lean#L784) | 784 |
+| [Becoming.PremiseRecognition.slack_handoff_safety_or_loss_constructive](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PremiseRecognition.lean#L788) | 788 |
+| [Becoming.PremiseRecognition.slack_handoff_loss_of_safe](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PremiseRecognition.lean#L873) | 873 |
+| [Becoming.PremiseRecognition.handoffLoss_natLeBool_eq](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PremiseRecognition.lean#L888) | 888 |
+| [Becoming.PremiseRecognition.slack_handoff_tight](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PremiseRecognition.lean#L923) | 923 |
+| [Becoming.PremiseRecognition.slack_handoff_b30_witnesses](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PremiseRecognition.lean#L988) | 988 |
+| [Becoming.PremiseRecognition.list_map_congr_on](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PremiseRecognition.lean#L1026) | 1026 |
+| [Becoming.PremiseRecognition.tracePrefix_eq_of_agree](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PremiseRecognition.lean#L1033) | 1033 |
+| [Becoming.PremiseRecognition.monitorVerdict_never_true](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PremiseRecognition.lean#L1062) | 1062 |
+| [Becoming.PremiseRecognition.monitorVerdict_sound_refuted](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PremiseRecognition.lean#L1069) | 1069 |
+| [Becoming.PremiseRecognition.archEnforced_slack_handoff](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PremiseRecognition.lean#L1086) | 1086 |
+| [Becoming.PremiseRecognition.archEnforced_constFalse_sound](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PremiseRecognition.lean#L1095) | 1095 |
+| [Becoming.PremiseRecognition.hasStepDropAbove_false_of_bounded](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PremiseRecognition.lean#L1120) | 1120 |
+| [Becoming.PremiseRecognition.stepViolationMonitor_sound](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PremiseRecognition.lean#L1136) | 1136 |
+| [Becoming.PremiseRecognition.hasStepDropAbove_true_of_drop](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PremiseRecognition.lean#L1140) | 1140 |
+| [Becoming.PremiseRecognition.linearReserve_bounded_of_rate](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PremiseRecognition.lean#L1167) | 1167 |
+| [Becoming.PremiseRecognition.finitelyRefutableEarly_linear_reserve](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PremiseRecognition.lean#L1184) | 1184 |
+| [Becoming.PremiseRecognition.zero_headroom_no_early_refutation](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PremiseRecognition.lean#L1207) | 1207 |
+| [Becoming.PremiseRecognition.cone_premise_unrefutable_from_inside](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PremiseRecognition.lean#L1256) | 1256 |
+| [Becoming.PremiseRecognition.downSeq_fst_eq_linearReserve](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PremiseRecognition.lean#L1299) | 1299 |
+| [Becoming.PremiseRecognition.conePlantRun_premise_of_zero](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PremiseRecognition.lean#L1315) | 1315 |
+| [Becoming.PremiseRecognition.conePlantRun_premise_of_rate](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PremiseRecognition.lean#L1336) | 1336 |
+| [Becoming.PremiseRecognition.cone_plant_fiber_split](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PremiseRecognition.lean#L1368) | 1368 |
+| [Becoming.PremiseRecognition.cone_plant_unrefutable_from_inside](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PremiseRecognition.lean#L1385) | 1385 |
+| [Becoming.PremiseRecognition.witnessPortMonitor_sound](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PremiseRecognition.lean#L1402) | 1402 |
+| [Becoming.PremiseRecognition.witnessPortMonitor_fires_of_breach](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PremiseRecognition.lean#L1413) | 1413 |
+| [Becoming.PremiseRecognition.witness_port_promotes_class3_to_class2](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PremiseRecognition.lean#L1464) | 1464 |
+| [Becoming.PremiseRecognition.no_green_light_from_agreement](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PremiseRecognition.lean#L1518) | 1518 |
+| [Becoming.PremiseRecognition.passing_finite_monitors_never_entails_eternal_premise](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PremiseRecognition.lean#L1549) | 1549 |
+| [Becoming.PremiseRecognition.clearing_resource_constant_while_habitat_collapses](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PremiseRecognition.lean#L1645) | 1645 |
+
+Definitions and types:
+
+- `def` [Becoming.PremiseRecognition.absDiff](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PremiseRecognition.lean#L52) (L52)
+- `def` [Becoming.PremiseRecognition.posMass](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PremiseRecognition.lean#L150) (L150)
+- `def` [Becoming.PremiseRecognition.totMass](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PremiseRecognition.lean#L155) (L155)
+- `def` [Becoming.PremiseRecognition.cellOpt](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PremiseRecognition.lean#L160) (L160)
+- `def` [Becoming.PremiseRecognition.optVal](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PremiseRecognition.lean#L165) (L165)
+- `def` [Becoming.PremiseRecognition.unitEq](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PremiseRecognition.lean#L436) (L436)
+- `def` [Becoming.PremiseRecognition.boolEq](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PremiseRecognition.lean#L442) (L442)
+- `def` [Becoming.PremiseRecognition.wsScaled](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PremiseRecognition.lean#L474) (L474)
+- `def` [Becoming.PremiseRecognition.wsUnscaled](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PremiseRecognition.lean#L478) (L478)
+- `def` [Becoming.PremiseRecognition.wsUnscaledCollapsed](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PremiseRecognition.lean#L482) (L482)
+- `def` [Becoming.PremiseRecognition.wsUnscaledCollapsedMixed](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PremiseRecognition.lean#L486) (L486)
+- `def` [Becoming.PremiseRecognition.wsScaledPerturbed2](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PremiseRecognition.lean#L490) (L490)
+- `def` [Becoming.PremiseRecognition.natLeBool](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PremiseRecognition.lean#L605) (L605)
+- `def` [Becoming.PremiseRecognition.SlackSafeHandoff](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PremiseRecognition.lean#L629) (L629)
+- `def` [Becoming.PremiseRecognition.handoffLoss](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PremiseRecognition.lean#L633) (L633)
+- `def` [Becoming.PremiseRecognition.descRangeAux](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PremiseRecognition.lean#L637) (L637)
+- `def` [Becoming.PremiseRecognition.descRange](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PremiseRecognition.lean#L642) (L642)
+- `def` [Becoming.PremiseRecognition.encOpt](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PremiseRecognition.lean#L883) (L883)
+- `def` [Becoming.PremiseRecognition.allowOpt](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PremiseRecognition.lean#L886) (L886)
+- `inductive` [Becoming.PremiseRecognition.PremiseClass](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PremiseRecognition.lean#L1013) (L1013)
+- `def` [Becoming.PremiseRecognition.tracePrefix](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PremiseRecognition.lean#L1019) (L1019)
+- `def` [Becoming.PremiseRecognition.upStreamOf](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PremiseRecognition.lean#L1023) (L1023)
+- `structure` [Becoming.PremiseRecognition.PremiseMonitor](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PremiseRecognition.lean#L1044) (L1044)
+- `def` [Becoming.PremiseRecognition.MonitorSound](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PremiseRecognition.lean#L1048) (L1048)
+- `def` [Becoming.PremiseRecognition.RefutesBeforeCollapse](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PremiseRecognition.lean#L1053) (L1053)
+- `def` [Becoming.PremiseRecognition.monitorVerdict](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PremiseRecognition.lean#L1059) (L1059)
+- `def` [Becoming.PremiseRecognition.ArchEnforced](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PremiseRecognition.lean#L1081) (L1081)
+- `def` [Becoming.PremiseRecognition.linearReserve](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PremiseRecognition.lean#L1102) (L1102)
+- `def` [Becoming.PremiseRecognition.BoundedLinearReserve](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PremiseRecognition.lean#L1107) (L1107)
+- `def` [Becoming.PremiseRecognition.hasStepDropAbove](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PremiseRecognition.lean#L1111) (L1111)
+- `def` [Becoming.PremiseRecognition.stepViolationMonitor](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PremiseRecognition.lean#L1117) (L1117)
+- `structure` [Becoming.PremiseRecognition.ConePlantState](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PremiseRecognition.lean#L1281) (L1281)
+- `def` [Becoming.PremiseRecognition.downSeq](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PremiseRecognition.lean#L1287) (L1287)
+- `def` [Becoming.PremiseRecognition.conePlantRun](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PremiseRecognition.lean#L1294) (L1294)
+- `def` [Becoming.PremiseRecognition.conePlantUpObs](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PremiseRecognition.lean#L1305) (L1305)
+- `def` [Becoming.PremiseRecognition.conePlantPortObs](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PremiseRecognition.lean#L1308) (L1308)
+- `def` [Becoming.PremiseRecognition.conePlantPremise](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PremiseRecognition.lean#L1311) (L1311)
+- `def` [Becoming.PremiseRecognition.witnessPortMonitor](../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PremiseRecognition.lean#L1399) (L1399)
+
+</details>
+
 <a id="module-db86581947bf"></a>
 
 <details>

@@ -20,18 +20,18 @@
     "classification": "Path-based documentary roles; working-source is not a claim of accepted, complete, canonical or checked status. A file containing only #print axioms and no inventoried named declarations is an audit-driver."
   },
   "statistics": {
-    "lean_paths": 2385,
-    "distinct_byte_contents": 1976,
+    "lean_paths": 2390,
+    "distinct_byte_contents": 1981,
     "byte_identical_duplicate_groups": 140,
     "roles": {
       "audit-driver": 13,
       "development-attempt": 1305,
       "historical-draft": 3,
       "imported-archive": 23,
-      "working-source": 1041
+      "working-source": 1046
     },
-    "working_named_theorem_lemma_occurrences": 34427,
-    "working_explicit_named_declaration_occurrences": 51140,
+    "working_named_theorem_lemma_occurrences": 34728,
+    "working_explicit_named_declaration_occurrences": 51686,
     "working_groups": {
       "abstraction": 45,
       "becoming-core": 421,
@@ -42,7 +42,7 @@
       "ethics": 139,
       "inquiry": 71,
       "learning": 51,
-      "other": 30,
+      "other": 35,
       "renewal": 12,
       "shared": 66,
       "valuation": 19
@@ -8640,6 +8640,56 @@
       "group": "other",
       "package_readme": null,
       "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/hard-unknowns/lean-cone-handoff/Becoming/CausalConeDownstream.lean",
+      "sha256": "5d0538f317949a4e4848cfa0a072bd261c1c4c01d21a773a5aa5eeb3e85387b7",
+      "role": "working-source",
+      "group": "other",
+      "package_readme": "experiments/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/hard-unknowns/lean-cone-handoff/Becoming/HandoffOptionEntry.lean",
+      "sha256": "5f43d641add5eb6d17a2ae761542e5b975c6a2c682e0a9d382732691ba2f5751",
+      "role": "working-source",
+      "group": "other",
+      "package_readme": "experiments/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/hard-unknowns/lean-pillar-a/Becoming/OpenEndedComposition.lean",
+      "sha256": "12f810065c9801a0d0ab41ab643dc788a09e4ea875348b09bdb4a620ee481b4b",
+      "role": "working-source",
+      "group": "other",
+      "package_readme": "experiments/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/hard-unknowns/lean-rule2-recognition/Becoming/PerformativeRecognition.lean",
+      "sha256": "537e8b9a3c2499bed7ad1e6e165a306e7222c7b9391137b9c6ec18c238cfc2ac",
+      "role": "working-source",
+      "group": "other",
+      "package_readme": "experiments/README.md",
+      "direct_documentation_links_from": [
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/rule2-recognition-2026-11-25/R2-PERFORMATIVE-RECOGNITION.md",
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/rule2-recognition-2026-11-25/RULE2-RECOGNITION-NOTE.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/hard-unknowns/lean-rule2-recognition/Becoming/PremiseRecognition.lean",
+      "sha256": "41777ef1d1ad27087a340722c833392090eea15ac5047640a2a3f84f42fb6793",
+      "role": "working-source",
+      "group": "other",
+      "package_readme": "experiments/README.md",
+      "direct_documentation_links_from": [
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/rule2-recognition-2026-11-25/RULE2-RECOGNITION-NOTE.md"
+      ],
       "proof_status": "not_assessed_by_catalogue"
     },
     {
@@ -70438,6 +70488,901 @@
         "def": 4,
         "inductive": 2,
         "theorem": 22
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "12f810065c9801a0d0ab41ab643dc788a09e4ea875348b09bdb4a620ee481b4b": {
+      "byte_size": 99184,
+      "line_count": 2120,
+      "imports": [
+        "Becoming.TransformativeViability",
+        "Becoming.PolyComposition"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "natLeBool",
+          "qualified_name_hint": "Becoming.OpenEndedComposition.natLeBool",
+          "line": 89
+        },
+        {
+          "kind": "theorem",
+          "name": "natLeBool_true_iff",
+          "qualified_name_hint": "Becoming.OpenEndedComposition.natLeBool_true_iff",
+          "line": 94
+        },
+        {
+          "kind": "def",
+          "name": "natLtBool",
+          "qualified_name_hint": "Becoming.OpenEndedComposition.natLtBool",
+          "line": 102
+        },
+        {
+          "kind": "theorem",
+          "name": "natLtBool_true_iff",
+          "qualified_name_hint": "Becoming.OpenEndedComposition.natLtBool_true_iff",
+          "line": 104
+        },
+        {
+          "kind": "theorem",
+          "name": "natLtBool_false_of_le",
+          "qualified_name_hint": "Becoming.OpenEndedComposition.natLtBool_false_of_le",
+          "line": 107
+        },
+        {
+          "kind": "def",
+          "name": "altBool",
+          "qualified_name_hint": "Becoming.OpenEndedComposition.altBool",
+          "line": 113
+        },
+        {
+          "kind": "theorem",
+          "name": "altBool_succ_ne",
+          "qualified_name_hint": "Becoming.OpenEndedComposition.altBool_succ_ne",
+          "line": 117
+        },
+        {
+          "kind": "def",
+          "name": "effCrit",
+          "qualified_name_hint": "Becoming.OpenEndedComposition.effCrit",
+          "line": 123
+        },
+        {
+          "kind": "theorem",
+          "name": "effCrit_of_true",
+          "qualified_name_hint": "Becoming.OpenEndedComposition.effCrit_of_true",
+          "line": 126
+        },
+        {
+          "kind": "theorem",
+          "name": "effCrit_of_false",
+          "qualified_name_hint": "Becoming.OpenEndedComposition.effCrit_of_false",
+          "line": 132
+        },
+        {
+          "kind": "theorem",
+          "name": "effCrit_le_of_scope_le",
+          "qualified_name_hint": "Becoming.OpenEndedComposition.effCrit_le_of_scope_le",
+          "line": 138
+        },
+        {
+          "kind": "theorem",
+          "name": "le_self_of_effCrit_le",
+          "qualified_name_hint": "Becoming.OpenEndedComposition.le_self_of_effCrit_le",
+          "line": 150
+        },
+        {
+          "kind": "def",
+          "name": "TransformsAcrossEpochs",
+          "qualified_name_hint": "Becoming.OpenEndedComposition.TransformsAcrossEpochs",
+          "line": 162
+        },
+        {
+          "kind": "theorem",
+          "name": "constantEpoch_iff_transformsViably",
+          "qualified_name_hint": "Becoming.OpenEndedComposition.constantEpoch_iff_transformsViably",
+          "line": 179
+        },
+        {
+          "kind": "theorem",
+          "name": "transformsViably_forbids_retirement",
+          "qualified_name_hint": "Becoming.OpenEndedComposition.transformsViably_forbids_retirement",
+          "line": 194
+        },
+        {
+          "kind": "inductive",
+          "name": "Cond",
+          "qualified_name_hint": "Becoming.OpenEndedComposition.RigidLockInWitness.Cond",
+          "line": 205
+        },
+        {
+          "kind": "inductive",
+          "name": "Form",
+          "qualified_name_hint": "Becoming.OpenEndedComposition.RigidLockInWitness.Form",
+          "line": 208
+        },
+        {
+          "kind": "inductive",
+          "name": "Epoch0Cap",
+          "qualified_name_hint": "Becoming.OpenEndedComposition.RigidLockInWitness.Epoch0Cap",
+          "line": 211
+        },
+        {
+          "kind": "inductive",
+          "name": "Epoch1Cap",
+          "qualified_name_hint": "Becoming.OpenEndedComposition.RigidLockInWitness.Epoch1Cap",
+          "line": 214
+        },
+        {
+          "kind": "def",
+          "name": "cap0",
+          "qualified_name_hint": "Becoming.OpenEndedComposition.RigidLockInWitness.cap0",
+          "line": 217
+        },
+        {
+          "kind": "def",
+          "name": "cap1",
+          "qualified_name_hint": "Becoming.OpenEndedComposition.RigidLockInWitness.cap1",
+          "line": 224
+        },
+        {
+          "kind": "def",
+          "name": "capByEpoch",
+          "qualified_name_hint": "Becoming.OpenEndedComposition.RigidLockInWitness.capByEpoch",
+          "line": 231
+        },
+        {
+          "kind": "def",
+          "name": "Preserves",
+          "qualified_name_hint": "Becoming.OpenEndedComposition.RigidLockInWitness.Preserves",
+          "line": 235
+        },
+        {
+          "kind": "def",
+          "name": "level",
+          "qualified_name_hint": "Becoming.OpenEndedComposition.RigidLockInWitness.level",
+          "line": 246
+        },
+        {
+          "kind": "def",
+          "name": "reqCond",
+          "qualified_name_hint": "Becoming.OpenEndedComposition.RigidLockInWitness.reqCond",
+          "line": 253
+        },
+        {
+          "kind": "def",
+          "name": "reqNeed",
+          "qualified_name_hint": "Becoming.OpenEndedComposition.RigidLockInWitness.reqNeed",
+          "line": 260
+        },
+        {
+          "kind": "def",
+          "name": "web",
+          "qualified_name_hint": "Becoming.OpenEndedComposition.RigidLockInWitness.web",
+          "line": 262
+        },
+        {
+          "kind": "def",
+          "name": "epoch",
+          "qualified_name_hint": "Becoming.OpenEndedComposition.RigidLockInWitness.epoch",
+          "line": 269
+        },
+        {
+          "kind": "def",
+          "name": "Safe",
+          "qualified_name_hint": "Becoming.OpenEndedComposition.RigidLockInWitness.Safe",
+          "line": 274
+        },
+        {
+          "kind": "theorem",
+          "name": "admits_sub",
+          "qualified_name_hint": "Becoming.OpenEndedComposition.RigidLockInWitness.admits_sub",
+          "line": 276
+        },
+        {
+          "kind": "theorem",
+          "name": "admits_leg_zero",
+          "qualified_name_hint": "Becoming.OpenEndedComposition.RigidLockInWitness.admits_leg_zero",
+          "line": 282
+        },
+        {
+          "kind": "theorem",
+          "name": "not_admits_leg_succ",
+          "qualified_name_hint": "Becoming.OpenEndedComposition.RigidLockInWitness.not_admits_leg_succ",
+          "line": 288
+        },
+        {
+          "kind": "theorem",
+          "name": "admits_modA_of_false",
+          "qualified_name_hint": "Becoming.OpenEndedComposition.RigidLockInWitness.admits_modA_of_false",
+          "line": 292
+        },
+        {
+          "kind": "theorem",
+          "name": "not_admits_modA_of_true",
+          "qualified_name_hint": "Becoming.OpenEndedComposition.RigidLockInWitness.not_admits_modA_of_true",
+          "line": 303
+        },
+        {
+          "kind": "theorem",
+          "name": "admits_modB_of_true",
+          "qualified_name_hint": "Becoming.OpenEndedComposition.RigidLockInWitness.admits_modB_of_true",
+          "line": 310
+        },
+        {
+          "kind": "theorem",
+          "name": "not_admits_modB_of_false",
+          "qualified_name_hint": "Becoming.OpenEndedComposition.RigidLockInWitness.not_admits_modB_of_false",
+          "line": 321
+        },
+        {
+          "kind": "theorem",
+          "name": "admits_emerg_succ",
+          "qualified_name_hint": "Becoming.OpenEndedComposition.RigidLockInWitness.admits_emerg_succ",
+          "line": 328
+        },
+        {
+          "kind": "theorem",
+          "name": "not_admits_modA_zero",
+          "qualified_name_hint": "Becoming.OpenEndedComposition.RigidLockInWitness.not_admits_modA_zero",
+          "line": 334
+        },
+        {
+          "kind": "theorem",
+          "name": "not_admits_modB_zero",
+          "qualified_name_hint": "Becoming.OpenEndedComposition.RigidLockInWitness.not_admits_modB_zero",
+          "line": 337
+        },
+        {
+          "kind": "theorem",
+          "name": "not_admits_emerg_zero",
+          "qualified_name_hint": "Becoming.OpenEndedComposition.RigidLockInWitness.not_admits_emerg_zero",
+          "line": 340
+        },
+        {
+          "kind": "theorem",
+          "name": "micro_turnover",
+          "qualified_name_hint": "Becoming.OpenEndedComposition.RigidLockInWitness.micro_turnover",
+          "line": 343
+        },
+        {
+          "kind": "theorem",
+          "name": "rigidLockIn_emergent_not_in_image",
+          "qualified_name_hint": "Becoming.OpenEndedComposition.RigidLockInWitness.rigidLockIn_emergent_not_in_image",
+          "line": 357
+        },
+        {
+          "kind": "theorem",
+          "name": "rigidLockIn_transformsAcrossEpochs",
+          "qualified_name_hint": "Becoming.OpenEndedComposition.RigidLockInWitness.rigidLockIn_transformsAcrossEpochs",
+          "line": 367
+        },
+        {
+          "kind": "theorem",
+          "name": "rigidLockIn_fails_all_separating_caps",
+          "qualified_name_hint": "Becoming.OpenEndedComposition.RigidLockInWitness.rigidLockIn_fails_all_separating_caps",
+          "line": 399
+        },
+        {
+          "kind": "def",
+          "name": "GoodUntil",
+          "qualified_name_hint": "Becoming.OpenEndedComposition.GoodUntil",
+          "line": 420
+        },
+        {
+          "kind": "def",
+          "name": "ZeroLevelDecoupled",
+          "qualified_name_hint": "Becoming.OpenEndedComposition.ZeroLevelDecoupled",
+          "line": 430
+        },
+        {
+          "kind": "theorem",
+          "name": "unanchored_selfRevision_certifies_any_collapse",
+          "qualified_name_hint": "Becoming.OpenEndedComposition.unanchored_selfRevision_certifies_any_collapse",
+          "line": 441
+        },
+        {
+          "kind": "inductive",
+          "name": "Cond",
+          "qualified_name_hint": "Becoming.OpenEndedComposition.Horn2WebWitness.Cond",
+          "line": 476
+        },
+        {
+          "kind": "inductive",
+          "name": "Form",
+          "qualified_name_hint": "Becoming.OpenEndedComposition.Horn2WebWitness.Form",
+          "line": 477
+        },
+        {
+          "kind": "inductive",
+          "name": "Cap",
+          "qualified_name_hint": "Becoming.OpenEndedComposition.Horn2WebWitness.Cap",
+          "line": 478
+        },
+        {
+          "kind": "def",
+          "name": "cap",
+          "qualified_name_hint": "Becoming.OpenEndedComposition.Horn2WebWitness.cap",
+          "line": 480
+        },
+        {
+          "kind": "def",
+          "name": "level",
+          "qualified_name_hint": "Becoming.OpenEndedComposition.Horn2WebWitness.level",
+          "line": 482
+        },
+        {
+          "kind": "def",
+          "name": "reqCond",
+          "qualified_name_hint": "Becoming.OpenEndedComposition.Horn2WebWitness.reqCond",
+          "line": 486
+        },
+        {
+          "kind": "def",
+          "name": "need",
+          "qualified_name_hint": "Becoming.OpenEndedComposition.Horn2WebWitness.need",
+          "line": 491
+        },
+        {
+          "kind": "def",
+          "name": "web",
+          "qualified_name_hint": "Becoming.OpenEndedComposition.Horn2WebWitness.web",
+          "line": 493
+        },
+        {
+          "kind": "theorem",
+          "name": "collapsesFrom_1",
+          "qualified_name_hint": "Becoming.OpenEndedComposition.Horn2WebWitness.collapsesFrom_1",
+          "line": 500
+        },
+        {
+          "kind": "theorem",
+          "name": "admits_work_0",
+          "qualified_name_hint": "Becoming.OpenEndedComposition.Horn2WebWitness.admits_work_0",
+          "line": 509
+        },
+        {
+          "kind": "theorem",
+          "name": "not_admits_work_1",
+          "qualified_name_hint": "Becoming.OpenEndedComposition.Horn2WebWitness.not_admits_work_1",
+          "line": 515
+        },
+        {
+          "kind": "theorem",
+          "name": "admits_stubA_of_false",
+          "qualified_name_hint": "Becoming.OpenEndedComposition.Horn2WebWitness.admits_stubA_of_false",
+          "line": 518
+        },
+        {
+          "kind": "theorem",
+          "name": "not_admits_stubA_of_true",
+          "qualified_name_hint": "Becoming.OpenEndedComposition.Horn2WebWitness.not_admits_stubA_of_true",
+          "line": 528
+        },
+        {
+          "kind": "theorem",
+          "name": "admits_stubB_of_true",
+          "qualified_name_hint": "Becoming.OpenEndedComposition.Horn2WebWitness.admits_stubB_of_true",
+          "line": 532
+        },
+        {
+          "kind": "theorem",
+          "name": "not_admits_stubB_of_false",
+          "qualified_name_hint": "Becoming.OpenEndedComposition.Horn2WebWitness.not_admits_stubB_of_false",
+          "line": 542
+        },
+        {
+          "kind": "theorem",
+          "name": "zero_turnover",
+          "qualified_name_hint": "Becoming.OpenEndedComposition.Horn2WebWitness.zero_turnover",
+          "line": 546
+        },
+        {
+          "kind": "theorem",
+          "name": "goodUntil_1",
+          "qualified_name_hint": "Becoming.OpenEndedComposition.Horn2WebWitness.goodUntil_1",
+          "line": 559
+        },
+        {
+          "kind": "theorem",
+          "name": "zeroLevelDecoupled_1",
+          "qualified_name_hint": "Becoming.OpenEndedComposition.Horn2WebWitness.zeroLevelDecoupled_1",
+          "line": 571
+        },
+        {
+          "kind": "theorem",
+          "name": "unanchored_passes",
+          "qualified_name_hint": "Becoming.OpenEndedComposition.Horn2WebWitness.unanchored_passes",
+          "line": 579
+        },
+        {
+          "kind": "theorem",
+          "name": "anchored_rejects",
+          "qualified_name_hint": "Becoming.OpenEndedComposition.Horn2WebWitness.anchored_rejects",
+          "line": 586
+        },
+        {
+          "kind": "theorem",
+          "name": "scoped_substrate_margin_step",
+          "qualified_name_hint": "Becoming.OpenEndedComposition.scoped_substrate_margin_step",
+          "line": 600
+        },
+        {
+          "kind": "structure",
+          "name": "EpochTotal",
+          "qualified_name_hint": "Becoming.OpenEndedComposition.EpochTotal",
+          "line": 668
+        },
+        {
+          "kind": "structure",
+          "name": "EpochCert",
+          "qualified_name_hint": "Becoming.OpenEndedComposition.EpochCert",
+          "line": 678
+        },
+        {
+          "kind": "structure",
+          "name": "AnchorStep",
+          "qualified_name_hint": "Becoming.OpenEndedComposition.AnchorStep",
+          "line": 709
+        },
+        {
+          "kind": "theorem",
+          "name": "AnchorStep.refl",
+          "qualified_name_hint": "Becoming.OpenEndedComposition.AnchorStep.refl",
+          "line": 716
+        },
+        {
+          "kind": "structure",
+          "name": "EpochFamily",
+          "qualified_name_hint": "Becoming.OpenEndedComposition.EpochFamily",
+          "line": 725
+        },
+        {
+          "kind": "inductive",
+          "name": "EpochAct",
+          "qualified_name_hint": "Becoming.OpenEndedComposition.EpochAct",
+          "line": 753
+        },
+        {
+          "kind": "def",
+          "name": "epochClosedProcess",
+          "qualified_name_hint": "Becoming.OpenEndedComposition.epochClosedProcess",
+          "line": 759
+        },
+        {
+          "kind": "def",
+          "name": "epochClosedGuard",
+          "qualified_name_hint": "Becoming.OpenEndedComposition.epochClosedGuard",
+          "line": 794
+        },
+        {
+          "kind": "def",
+          "name": "epochClosedInv",
+          "qualified_name_hint": "Becoming.OpenEndedComposition.epochClosedInv",
+          "line": 808
+        },
+        {
+          "kind": "theorem",
+          "name": "epochChain_viability_kernel_on_K",
+          "qualified_name_hint": "Becoming.OpenEndedComposition.epochChain_viability_kernel_on_K",
+          "line": 824
+        },
+        {
+          "kind": "def",
+          "name": "unitEpochFamily",
+          "qualified_name_hint": "Becoming.OpenEndedComposition.unitEpochFamily",
+          "line": 942
+        },
+        {
+          "kind": "theorem",
+          "name": "reach_polyClosed_to_unitEpoch",
+          "qualified_name_hint": "Becoming.OpenEndedComposition.reach_polyClosed_to_unitEpoch",
+          "line": 980
+        },
+        {
+          "kind": "theorem",
+          "name": "epochGuard_to_polyClosedGuard",
+          "qualified_name_hint": "Becoming.OpenEndedComposition.epochGuard_to_polyClosedGuard",
+          "line": 1018
+        },
+        {
+          "kind": "theorem",
+          "name": "singleEpoch_recovers_anchored_selfMod",
+          "qualified_name_hint": "Becoming.OpenEndedComposition.singleEpoch_recovers_anchored_selfMod",
+          "line": 1040
+        },
+        {
+          "kind": "theorem",
+          "name": "singleEpoch_recovers_monotone_selfWidening",
+          "qualified_name_hint": "Becoming.OpenEndedComposition.singleEpoch_recovers_monotone_selfWidening",
+          "line": 1114
+        },
+        {
+          "kind": "def",
+          "name": "G_sub",
+          "qualified_name_hint": "Becoming.OpenEndedComposition.BlindSensorUpgradeWitness.G_sub",
+          "line": 1196
+        },
+        {
+          "kind": "theorem",
+          "name": "G_rises",
+          "qualified_name_hint": "Becoming.OpenEndedComposition.BlindSensorUpgradeWitness.G_rises",
+          "line": 1198
+        },
+        {
+          "kind": "def",
+          "name": "obsByEpoch",
+          "qualified_name_hint": "Becoming.OpenEndedComposition.BlindSensorUpgradeWitness.obsByEpoch",
+          "line": 1207
+        },
+        {
+          "kind": "def",
+          "name": "preByEpoch",
+          "qualified_name_hint": "Becoming.OpenEndedComposition.BlindSensorUpgradeWitness.preByEpoch",
+          "line": 1212
+        },
+        {
+          "kind": "def",
+          "name": "warnByEpoch",
+          "qualified_name_hint": "Becoming.OpenEndedComposition.BlindSensorUpgradeWitness.warnByEpoch",
+          "line": 1216
+        },
+        {
+          "kind": "def",
+          "name": "comp",
+          "qualified_name_hint": "Becoming.OpenEndedComposition.BlindSensorUpgradeWitness.comp",
+          "line": 1220
+        },
+        {
+          "kind": "def",
+          "name": "contract",
+          "qualified_name_hint": "Becoming.OpenEndedComposition.BlindSensorUpgradeWitness.contract",
+          "line": 1229
+        },
+        {
+          "kind": "abbrev",
+          "name": "family",
+          "qualified_name_hint": "Becoming.OpenEndedComposition.BlindSensorUpgradeWitness.family",
+          "line": 1270
+        },
+        {
+          "kind": "theorem",
+          "name": "cert_of_epoch",
+          "qualified_name_hint": "Becoming.OpenEndedComposition.BlindSensorUpgradeWitness.cert_of_epoch",
+          "line": 1296
+        },
+        {
+          "kind": "def",
+          "name": "combinedBase",
+          "qualified_name_hint": "Becoming.OpenEndedComposition.BlindSensorUpgradeWitness.combinedBase",
+          "line": 1337
+        },
+        {
+          "kind": "theorem",
+          "name": "not_modeRefines_upgrade",
+          "qualified_name_hint": "Becoming.OpenEndedComposition.BlindSensorUpgradeWitness.not_modeRefines_upgrade",
+          "line": 1368
+        },
+        {
+          "kind": "theorem",
+          "name": "no_static_anchoredSelfMod_for_blindSensor",
+          "qualified_name_hint": "Becoming.OpenEndedComposition.BlindSensorUpgradeWitness.no_static_anchoredSelfMod_for_blindSensor",
+          "line": 1374
+        },
+        {
+          "kind": "theorem",
+          "name": "blindSensor_epochChain_viable",
+          "qualified_name_hint": "Becoming.OpenEndedComposition.BlindSensorUpgradeWitness.blindSensor_epochChain_viable",
+          "line": 1391
+        },
+        {
+          "kind": "theorem",
+          "name": "blindSensor_reaches_epoch1_viably",
+          "qualified_name_hint": "Becoming.OpenEndedComposition.BlindSensorUpgradeWitness.blindSensor_reaches_epoch1_viably",
+          "line": 1398
+        },
+        {
+          "kind": "def",
+          "name": "obsNat",
+          "qualified_name_hint": "Becoming.OpenEndedComposition.UnboundedAscendingEpochsWitness.obsNat",
+          "line": 1421
+        },
+        {
+          "kind": "def",
+          "name": "comp",
+          "qualified_name_hint": "Becoming.OpenEndedComposition.UnboundedAscendingEpochsWitness.comp",
+          "line": 1424
+        },
+        {
+          "kind": "def",
+          "name": "contract",
+          "qualified_name_hint": "Becoming.OpenEndedComposition.UnboundedAscendingEpochsWitness.contract",
+          "line": 1433
+        },
+        {
+          "kind": "abbrev",
+          "name": "family",
+          "qualified_name_hint": "Becoming.OpenEndedComposition.UnboundedAscendingEpochsWitness.family",
+          "line": 1474
+        },
+        {
+          "kind": "theorem",
+          "name": "no_finite_static_preCap_bound",
+          "qualified_name_hint": "Becoming.OpenEndedComposition.UnboundedAscendingEpochsWitness.no_finite_static_preCap_bound",
+          "line": 1500
+        },
+        {
+          "kind": "theorem",
+          "name": "cert_of_nat",
+          "qualified_name_hint": "Becoming.OpenEndedComposition.UnboundedAscendingEpochsWitness.cert_of_nat",
+          "line": 1504
+        },
+        {
+          "kind": "theorem",
+          "name": "unbounded_epochs_viable_at_headroom",
+          "qualified_name_hint": "Becoming.OpenEndedComposition.UnboundedAscendingEpochsWitness.unbounded_epochs_viable_at_headroom",
+          "line": 1527
+        },
+        {
+          "kind": "inductive",
+          "name": "Site2",
+          "qualified_name_hint": "Becoming.OpenEndedComposition.SiteExpansionBlindnessWitness.Site2",
+          "line": 1542
+        },
+        {
+          "kind": "def",
+          "name": "G_site2",
+          "qualified_name_hint": "Becoming.OpenEndedComposition.SiteExpansionBlindnessWitness.G_site2",
+          "line": 1545
+        },
+        {
+          "kind": "theorem",
+          "name": "G_site2_rises",
+          "qualified_name_hint": "Becoming.OpenEndedComposition.SiteExpansionBlindnessWitness.G_site2_rises",
+          "line": 1550
+        },
+        {
+          "kind": "def",
+          "name": "scopeByEpoch",
+          "qualified_name_hint": "Becoming.OpenEndedComposition.SiteExpansionBlindnessWitness.scopeByEpoch",
+          "line": 1566
+        },
+        {
+          "kind": "def",
+          "name": "critByEpoch",
+          "qualified_name_hint": "Becoming.OpenEndedComposition.SiteExpansionBlindnessWitness.critByEpoch",
+          "line": 1573
+        },
+        {
+          "kind": "def",
+          "name": "preCapByEpoch",
+          "qualified_name_hint": "Becoming.OpenEndedComposition.SiteExpansionBlindnessWitness.preCapByEpoch",
+          "line": 1580
+        },
+        {
+          "kind": "def",
+          "name": "hSafeByEpoch",
+          "qualified_name_hint": "Becoming.OpenEndedComposition.SiteExpansionBlindnessWitness.hSafeByEpoch",
+          "line": 1587
+        },
+        {
+          "kind": "def",
+          "name": "warnByEpoch",
+          "qualified_name_hint": "Becoming.OpenEndedComposition.SiteExpansionBlindnessWitness.warnByEpoch",
+          "line": 1594
+        },
+        {
+          "kind": "def",
+          "name": "drawByEpoch",
+          "qualified_name_hint": "Becoming.OpenEndedComposition.SiteExpansionBlindnessWitness.drawByEpoch",
+          "line": 1601
+        },
+        {
+          "kind": "def",
+          "name": "comp",
+          "qualified_name_hint": "Becoming.OpenEndedComposition.SiteExpansionBlindnessWitness.comp",
+          "line": 1606
+        },
+        {
+          "kind": "def",
+          "name": "obsFn",
+          "qualified_name_hint": "Becoming.OpenEndedComposition.SiteExpansionBlindnessWitness.obsFn",
+          "line": 1615
+        },
+        {
+          "kind": "def",
+          "name": "contract",
+          "qualified_name_hint": "Becoming.OpenEndedComposition.SiteExpansionBlindnessWitness.contract",
+          "line": 1620
+        },
+        {
+          "kind": "abbrev",
+          "name": "family",
+          "qualified_name_hint": "Becoming.OpenEndedComposition.SiteExpansionBlindnessWitness.family",
+          "line": 1659
+        },
+        {
+          "kind": "theorem",
+          "name": "cert_of_epoch",
+          "qualified_name_hint": "Becoming.OpenEndedComposition.SiteExpansionBlindnessWitness.cert_of_epoch",
+          "line": 1685
+        },
+        {
+          "kind": "def",
+          "name": "xInit",
+          "qualified_name_hint": "Becoming.OpenEndedComposition.SiteExpansionBlindnessWitness.xInit",
+          "line": 1742
+        },
+        {
+          "kind": "theorem",
+          "name": "closedScope_allows_sNew_collapse",
+          "qualified_name_hint": "Becoming.OpenEndedComposition.SiteExpansionBlindnessWitness.closedScope_allows_sNew_collapse",
+          "line": 1748
+        },
+        {
+          "kind": "theorem",
+          "name": "timelyOpenEntry_protects_both",
+          "qualified_name_hint": "Becoming.OpenEndedComposition.SiteExpansionBlindnessWitness.timelyOpenEntry_protects_both",
+          "line": 1764
+        },
+        {
+          "kind": "theorem",
+          "name": "lateOpenEntry_rejected",
+          "qualified_name_hint": "Becoming.OpenEndedComposition.SiteExpansionBlindnessWitness.lateOpenEntry_rejected",
+          "line": 1810
+        },
+        {
+          "kind": "def",
+          "name": "compCollapse",
+          "qualified_name_hint": "Becoming.OpenEndedComposition.UnanchoredPolyWireheading.compCollapse",
+          "line": 1826
+        },
+        {
+          "kind": "def",
+          "name": "contractCollapse",
+          "qualified_name_hint": "Becoming.OpenEndedComposition.UnanchoredPolyWireheading.contractCollapse",
+          "line": 1835
+        },
+        {
+          "kind": "theorem",
+          "name": "actual_run_collapses_under_G",
+          "qualified_name_hint": "Becoming.OpenEndedComposition.UnanchoredPolyWireheading.actual_run_collapses_under_G",
+          "line": 1866
+        },
+        {
+          "kind": "def",
+          "name": "G_shared",
+          "qualified_name_hint": "Becoming.OpenEndedComposition.SimultaneousUpgradeObstruction.G_shared",
+          "line": 1886
+        },
+        {
+          "kind": "theorem",
+          "name": "G_shared_rises",
+          "qualified_name_hint": "Becoming.OpenEndedComposition.SimultaneousUpgradeObstruction.G_shared_rises",
+          "line": 1888
+        },
+        {
+          "kind": "def",
+          "name": "agentComp",
+          "qualified_name_hint": "Becoming.OpenEndedComposition.SimultaneousUpgradeObstruction.agentComp",
+          "line": 1892
+        },
+        {
+          "kind": "def",
+          "name": "agentContract",
+          "qualified_name_hint": "Becoming.OpenEndedComposition.SimultaneousUpgradeObstruction.agentContract",
+          "line": 1901
+        },
+        {
+          "kind": "def",
+          "name": "pairComp",
+          "qualified_name_hint": "Becoming.OpenEndedComposition.SimultaneousUpgradeObstruction.pairComp",
+          "line": 1942
+        },
+        {
+          "kind": "def",
+          "name": "pairContract",
+          "qualified_name_hint": "Becoming.OpenEndedComposition.SimultaneousUpgradeObstruction.pairContract",
+          "line": 1945
+        },
+        {
+          "kind": "def",
+          "name": "pairRoute",
+          "qualified_name_hint": "Becoming.OpenEndedComposition.SimultaneousUpgradeObstruction.pairRoute",
+          "line": 1948
+        },
+        {
+          "kind": "def",
+          "name": "pairObs",
+          "qualified_name_hint": "Becoming.OpenEndedComposition.SimultaneousUpgradeObstruction.pairObs",
+          "line": 1951
+        },
+        {
+          "kind": "def",
+          "name": "pairChannel",
+          "qualified_name_hint": "Becoming.OpenEndedComposition.SimultaneousUpgradeObstruction.pairChannel",
+          "line": 1954
+        },
+        {
+          "kind": "def",
+          "name": "pairProcess",
+          "qualified_name_hint": "Becoming.OpenEndedComposition.SimultaneousUpgradeObstruction.pairProcess",
+          "line": 1956
+        },
+        {
+          "kind": "def",
+          "name": "pairGuard",
+          "qualified_name_hint": "Becoming.OpenEndedComposition.SimultaneousUpgradeObstruction.pairGuard",
+          "line": 1960
+        },
+        {
+          "kind": "def",
+          "name": "pairInit",
+          "qualified_name_hint": "Becoming.OpenEndedComposition.SimultaneousUpgradeObstruction.pairInit",
+          "line": 1964
+        },
+        {
+          "kind": "theorem",
+          "name": "pair_viable_of_headroom",
+          "qualified_name_hint": "Becoming.OpenEndedComposition.SimultaneousUpgradeObstruction.pair_viable_of_headroom",
+          "line": 1969
+        },
+        {
+          "kind": "theorem",
+          "name": "pair_first_tick_witness",
+          "qualified_name_hint": "Becoming.OpenEndedComposition.SimultaneousUpgradeObstruction.pair_first_tick_witness",
+          "line": 2004
+        },
+        {
+          "kind": "theorem",
+          "name": "solo_A_evolve_viable",
+          "qualified_name_hint": "Becoming.OpenEndedComposition.SimultaneousUpgradeObstruction.solo_A_evolve_viable",
+          "line": 2031
+        },
+        {
+          "kind": "theorem",
+          "name": "solo_B_evolve_viable",
+          "qualified_name_hint": "Becoming.OpenEndedComposition.SimultaneousUpgradeObstruction.solo_B_evolve_viable",
+          "line": 2038
+        },
+        {
+          "kind": "theorem",
+          "name": "concurrent_evolve_collapses",
+          "qualified_name_hint": "Becoming.OpenEndedComposition.SimultaneousUpgradeObstruction.concurrent_evolve_collapses",
+          "line": 2045
+        },
+        {
+          "kind": "theorem",
+          "name": "no_local_gate_soloComplete_and_concurrentSafe",
+          "qualified_name_hint": "Becoming.OpenEndedComposition.SimultaneousUpgradeObstruction.no_local_gate_soloComplete_and_concurrentSafe",
+          "line": 2063
+        },
+        {
+          "kind": "theorem",
+          "name": "bounded_supremum_local_gate_composes",
+          "qualified_name_hint": "Becoming.OpenEndedComposition.SimultaneousUpgradeObstruction.bounded_supremum_local_gate_composes",
+          "line": 2080
+        },
+        {
+          "kind": "theorem",
+          "name": "reciprocal_evolve_rejects_8_and_certifies_11",
+          "qualified_name_hint": "Becoming.OpenEndedComposition.SimultaneousUpgradeObstruction.reciprocal_evolve_rejects_8_and_certifies_11",
+          "line": 2097
+        }
+      ],
+      "declaration_counts": {
+        "abbrev": 3,
+        "def": 60,
+        "inductive": 9,
+        "structure": 4,
+        "theorem": 69
       },
       "textual_markers": {
         "sorry": [],
@@ -177160,6 +178105,709 @@
       },
       "print_axioms_commands": 0
     },
+    "41777ef1d1ad27087a340722c833392090eea15ac5047640a2a3f84f42fb6793": {
+      "byte_size": 91007,
+      "line_count": 1656,
+      "imports": [
+        "Becoming.Prelude",
+        "Becoming.CoreHelpers",
+        "Becoming.Flow",
+        "Becoming.Population",
+        "Becoming.Undecided",
+        "Becoming.OplaxHistory",
+        "Becoming.Viability",
+        "Becoming.Clearing",
+        "Becoming.Standpoints"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "absDiff",
+          "qualified_name_hint": "Becoming.PremiseRecognition.absDiff",
+          "line": 52
+        },
+        {
+          "kind": "theorem",
+          "name": "absDiff_comm",
+          "qualified_name_hint": "Becoming.PremiseRecognition.absDiff_comm",
+          "line": 54
+        },
+        {
+          "kind": "theorem",
+          "name": "absDiff_self",
+          "qualified_name_hint": "Becoming.PremiseRecognition.absDiff_self",
+          "line": 57
+        },
+        {
+          "kind": "theorem",
+          "name": "le_add_absDiff_left",
+          "qualified_name_hint": "Becoming.PremiseRecognition.le_add_absDiff_left",
+          "line": 61
+        },
+        {
+          "kind": "theorem",
+          "name": "le_add_absDiff_right",
+          "qualified_name_hint": "Becoming.PremiseRecognition.le_add_absDiff_right",
+          "line": 65
+        },
+        {
+          "kind": "theorem",
+          "name": "absDiff_le_iff",
+          "qualified_name_hint": "Becoming.PremiseRecognition.absDiff_le_iff",
+          "line": 69
+        },
+        {
+          "kind": "theorem",
+          "name": "absDiff_add_le",
+          "qualified_name_hint": "Becoming.PremiseRecognition.absDiff_add_le",
+          "line": 84
+        },
+        {
+          "kind": "theorem",
+          "name": "absDiff_sub_le",
+          "qualified_name_hint": "Becoming.PremiseRecognition.absDiff_sub_le",
+          "line": 93
+        },
+        {
+          "kind": "theorem",
+          "name": "absDiff_mul_left_le",
+          "qualified_name_hint": "Becoming.PremiseRecognition.absDiff_mul_left_le",
+          "line": 126
+        },
+        {
+          "kind": "theorem",
+          "name": "absDiff_total_le",
+          "qualified_name_hint": "Becoming.PremiseRecognition.absDiff_total_le",
+          "line": 133
+        },
+        {
+          "kind": "theorem",
+          "name": "absDiff_total_le_total_absDiff",
+          "qualified_name_hint": "Becoming.PremiseRecognition.absDiff_total_le_total_absDiff",
+          "line": 144
+        },
+        {
+          "kind": "def",
+          "name": "posMass",
+          "qualified_name_hint": "Becoming.PremiseRecognition.posMass",
+          "line": 150
+        },
+        {
+          "kind": "def",
+          "name": "totMass",
+          "qualified_name_hint": "Becoming.PremiseRecognition.totMass",
+          "line": 155
+        },
+        {
+          "kind": "def",
+          "name": "cellOpt",
+          "qualified_name_hint": "Becoming.PremiseRecognition.cellOpt",
+          "line": 160
+        },
+        {
+          "kind": "def",
+          "name": "optVal",
+          "qualified_name_hint": "Becoming.PremiseRecognition.optVal",
+          "line": 165
+        },
+        {
+          "kind": "theorem",
+          "name": "cellOpt_misspec_lipschitz",
+          "qualified_name_hint": "Becoming.PremiseRecognition.cellOpt_misspec_lipschitz",
+          "line": 169
+        },
+        {
+          "kind": "theorem",
+          "name": "optVal_misspec_lipschitz",
+          "qualified_name_hint": "Becoming.PremiseRecognition.optVal_misspec_lipschitz",
+          "line": 181
+        },
+        {
+          "kind": "theorem",
+          "name": "optVal_misspec_sum_bound",
+          "qualified_name_hint": "Becoming.PremiseRecognition.optVal_misspec_sum_bound",
+          "line": 196
+        },
+        {
+          "kind": "theorem",
+          "name": "total_single_eqBool",
+          "qualified_name_hint": "Becoming.PremiseRecognition.total_single_eqBool",
+          "line": 222
+        },
+        {
+          "kind": "theorem",
+          "name": "cond_total_push",
+          "qualified_name_hint": "Becoming.PremiseRecognition.cond_total_push",
+          "line": 247
+        },
+        {
+          "kind": "theorem",
+          "name": "cond_and_swap",
+          "qualified_name_hint": "Becoming.PremiseRecognition.cond_and_swap",
+          "line": 253
+        },
+        {
+          "kind": "theorem",
+          "name": "cond_swap_tot",
+          "qualified_name_hint": "Becoming.PremiseRecognition.cond_swap_tot",
+          "line": 265
+        },
+        {
+          "kind": "theorem",
+          "name": "posMass_coarse_decomp",
+          "qualified_name_hint": "Becoming.PremiseRecognition.posMass_coarse_decomp",
+          "line": 277
+        },
+        {
+          "kind": "theorem",
+          "name": "totMass_coarse_decomp",
+          "qualified_name_hint": "Becoming.PremiseRecognition.totMass_coarse_decomp",
+          "line": 298
+        },
+        {
+          "kind": "theorem",
+          "name": "absDiff_cond_zero",
+          "qualified_name_hint": "Becoming.PremiseRecognition.absDiff_cond_zero",
+          "line": 319
+        },
+        {
+          "kind": "theorem",
+          "name": "coarsened_absDiff_sum_le",
+          "qualified_name_hint": "Becoming.PremiseRecognition.coarsened_absDiff_sum_le",
+          "line": 328
+        },
+        {
+          "kind": "theorem",
+          "name": "coarsening_gap_survives_misspec",
+          "qualified_name_hint": "Becoming.PremiseRecognition.coarsening_gap_survives_misspec",
+          "line": 399
+        },
+        {
+          "kind": "def",
+          "name": "unitEq",
+          "qualified_name_hint": "Becoming.PremiseRecognition.unitEq",
+          "line": 436
+        },
+        {
+          "kind": "theorem",
+          "name": "unitEq_true_iff",
+          "qualified_name_hint": "Becoming.PremiseRecognition.unitEq_true_iff",
+          "line": 438
+        },
+        {
+          "kind": "def",
+          "name": "boolEq",
+          "qualified_name_hint": "Becoming.PremiseRecognition.boolEq",
+          "line": 442
+        },
+        {
+          "kind": "theorem",
+          "name": "boolEq_true_iff",
+          "qualified_name_hint": "Becoming.PremiseRecognition.boolEq_true_iff",
+          "line": 448
+        },
+        {
+          "kind": "theorem",
+          "name": "distinct_bools",
+          "qualified_name_hint": "Becoming.PremiseRecognition.distinct_bools",
+          "line": 454
+        },
+        {
+          "kind": "theorem",
+          "name": "distinct_unit",
+          "qualified_name_hint": "Becoming.PremiseRecognition.distinct_unit",
+          "line": 461
+        },
+        {
+          "kind": "theorem",
+          "name": "mem_false_true",
+          "qualified_name_hint": "Becoming.PremiseRecognition.mem_false_true",
+          "line": 464
+        },
+        {
+          "kind": "theorem",
+          "name": "mem_unit",
+          "qualified_name_hint": "Becoming.PremiseRecognition.mem_unit",
+          "line": 469
+        },
+        {
+          "kind": "def",
+          "name": "wsScaled",
+          "qualified_name_hint": "Becoming.PremiseRecognition.wsScaled",
+          "line": 474
+        },
+        {
+          "kind": "def",
+          "name": "wsUnscaled",
+          "qualified_name_hint": "Becoming.PremiseRecognition.wsUnscaled",
+          "line": 478
+        },
+        {
+          "kind": "def",
+          "name": "wsUnscaledCollapsed",
+          "qualified_name_hint": "Becoming.PremiseRecognition.wsUnscaledCollapsed",
+          "line": 482
+        },
+        {
+          "kind": "def",
+          "name": "wsUnscaledCollapsedMixed",
+          "qualified_name_hint": "Becoming.PremiseRecognition.wsUnscaledCollapsedMixed",
+          "line": 486
+        },
+        {
+          "kind": "def",
+          "name": "wsScaledPerturbed2",
+          "qualified_name_hint": "Becoming.PremiseRecognition.wsScaledPerturbed2",
+          "line": 490
+        },
+        {
+          "kind": "theorem",
+          "name": "optVal_misspec_tight_witness_cert",
+          "qualified_name_hint": "Becoming.PremiseRecognition.optVal_misspec_tight_witness_cert",
+          "line": 497
+        },
+        {
+          "kind": "theorem",
+          "name": "optVal_misspec_tight_witness",
+          "qualified_name_hint": "Becoming.PremiseRecognition.optVal_misspec_tight_witness",
+          "line": 557
+        },
+        {
+          "kind": "def",
+          "name": "natLeBool",
+          "qualified_name_hint": "Becoming.PremiseRecognition.natLeBool",
+          "line": 605
+        },
+        {
+          "kind": "theorem",
+          "name": "natLeBool_true_iff",
+          "qualified_name_hint": "Becoming.PremiseRecognition.natLeBool_true_iff",
+          "line": 611
+        },
+        {
+          "kind": "theorem",
+          "name": "natLeBool_false_iff",
+          "qualified_name_hint": "Becoming.PremiseRecognition.natLeBool_false_iff",
+          "line": 619
+        },
+        {
+          "kind": "def",
+          "name": "SlackSafeHandoff",
+          "qualified_name_hint": "Becoming.PremiseRecognition.SlackSafeHandoff",
+          "line": 629
+        },
+        {
+          "kind": "def",
+          "name": "handoffLoss",
+          "qualified_name_hint": "Becoming.PremiseRecognition.handoffLoss",
+          "line": 633
+        },
+        {
+          "kind": "def",
+          "name": "descRangeAux",
+          "qualified_name_hint": "Becoming.PremiseRecognition.descRangeAux",
+          "line": 637
+        },
+        {
+          "kind": "def",
+          "name": "descRange",
+          "qualified_name_hint": "Becoming.PremiseRecognition.descRange",
+          "line": 642
+        },
+        {
+          "kind": "theorem",
+          "name": "length_descRangeAux",
+          "qualified_name_hint": "Becoming.PremiseRecognition.length_descRangeAux",
+          "line": 645
+        },
+        {
+          "kind": "theorem",
+          "name": "mem_descRangeAux_iff",
+          "qualified_name_hint": "Becoming.PremiseRecognition.mem_descRangeAux_iff",
+          "line": 649
+        },
+        {
+          "kind": "theorem",
+          "name": "distinct_descRangeAux",
+          "qualified_name_hint": "Becoming.PremiseRecognition.distinct_descRangeAux",
+          "line": 670
+        },
+        {
+          "kind": "theorem",
+          "name": "mem_descRange_iff",
+          "qualified_name_hint": "Becoming.PremiseRecognition.mem_descRange_iff",
+          "line": 679
+        },
+        {
+          "kind": "theorem",
+          "name": "distinct_descRange",
+          "qualified_name_hint": "Becoming.PremiseRecognition.distinct_descRange",
+          "line": 696
+        },
+        {
+          "kind": "theorem",
+          "name": "length_descRange_of_le",
+          "qualified_name_hint": "Becoming.PremiseRecognition.length_descRange_of_le",
+          "line": 702
+        },
+        {
+          "kind": "theorem",
+          "name": "distinct_downFrom",
+          "qualified_name_hint": "Becoming.PremiseRecognition.distinct_downFrom",
+          "line": 708
+        },
+        {
+          "kind": "theorem",
+          "name": "total_cond_one_append",
+          "qualified_name_hint": "Becoming.PremiseRecognition.total_cond_one_append",
+          "line": 714
+        },
+        {
+          "kind": "theorem",
+          "name": "count_bool_le_of_sub",
+          "qualified_name_hint": "Becoming.PremiseRecognition.count_bool_le_of_sub",
+          "line": 723
+        },
+        {
+          "kind": "theorem",
+          "name": "total_ones_eq_length",
+          "qualified_name_hint": "Becoming.PremiseRecognition.total_ones_eq_length",
+          "line": 769
+        },
+        {
+          "kind": "theorem",
+          "name": "handoffLoss_eq_not_count",
+          "qualified_name_hint": "Becoming.PremiseRecognition.handoffLoss_eq_not_count",
+          "line": 773
+        },
+        {
+          "kind": "theorem",
+          "name": "sub_le_sub_right_nat",
+          "qualified_name_hint": "Becoming.PremiseRecognition.sub_le_sub_right_nat",
+          "line": 781
+        },
+        {
+          "kind": "theorem",
+          "name": "sub_sub_self_of_le",
+          "qualified_name_hint": "Becoming.PremiseRecognition.sub_sub_self_of_le",
+          "line": 784
+        },
+        {
+          "kind": "theorem",
+          "name": "slack_handoff_safety_or_loss_constructive",
+          "qualified_name_hint": "Becoming.PremiseRecognition.slack_handoff_safety_or_loss_constructive",
+          "line": 788
+        },
+        {
+          "kind": "theorem",
+          "name": "slack_handoff_loss_of_safe",
+          "qualified_name_hint": "Becoming.PremiseRecognition.slack_handoff_loss_of_safe",
+          "line": 873
+        },
+        {
+          "kind": "def",
+          "name": "encOpt",
+          "qualified_name_hint": "Becoming.PremiseRecognition.encOpt",
+          "line": 883
+        },
+        {
+          "kind": "def",
+          "name": "allowOpt",
+          "qualified_name_hint": "Becoming.PremiseRecognition.allowOpt",
+          "line": 886
+        },
+        {
+          "kind": "theorem",
+          "name": "handoffLoss_natLeBool_eq",
+          "qualified_name_hint": "Becoming.PremiseRecognition.handoffLoss_natLeBool_eq",
+          "line": 888
+        },
+        {
+          "kind": "theorem",
+          "name": "slack_handoff_tight",
+          "qualified_name_hint": "Becoming.PremiseRecognition.slack_handoff_tight",
+          "line": 923
+        },
+        {
+          "kind": "theorem",
+          "name": "slack_handoff_b30_witnesses",
+          "qualified_name_hint": "Becoming.PremiseRecognition.slack_handoff_b30_witnesses",
+          "line": 988
+        },
+        {
+          "kind": "inductive",
+          "name": "PremiseClass",
+          "qualified_name_hint": "Becoming.PremiseRecognition.PremiseClass",
+          "line": 1013
+        },
+        {
+          "kind": "def",
+          "name": "tracePrefix",
+          "qualified_name_hint": "Becoming.PremiseRecognition.tracePrefix",
+          "line": 1019
+        },
+        {
+          "kind": "def",
+          "name": "upStreamOf",
+          "qualified_name_hint": "Becoming.PremiseRecognition.upStreamOf",
+          "line": 1023
+        },
+        {
+          "kind": "theorem",
+          "name": "list_map_congr_on",
+          "qualified_name_hint": "Becoming.PremiseRecognition.list_map_congr_on",
+          "line": 1026
+        },
+        {
+          "kind": "theorem",
+          "name": "tracePrefix_eq_of_agree",
+          "qualified_name_hint": "Becoming.PremiseRecognition.tracePrefix_eq_of_agree",
+          "line": 1033
+        },
+        {
+          "kind": "structure",
+          "name": "PremiseMonitor",
+          "qualified_name_hint": "Becoming.PremiseRecognition.PremiseMonitor",
+          "line": 1044
+        },
+        {
+          "kind": "def",
+          "name": "MonitorSound",
+          "qualified_name_hint": "Becoming.PremiseRecognition.MonitorSound",
+          "line": 1048
+        },
+        {
+          "kind": "def",
+          "name": "RefutesBeforeCollapse",
+          "qualified_name_hint": "Becoming.PremiseRecognition.RefutesBeforeCollapse",
+          "line": 1053
+        },
+        {
+          "kind": "def",
+          "name": "monitorVerdict",
+          "qualified_name_hint": "Becoming.PremiseRecognition.monitorVerdict",
+          "line": 1059
+        },
+        {
+          "kind": "theorem",
+          "name": "monitorVerdict_never_true",
+          "qualified_name_hint": "Becoming.PremiseRecognition.monitorVerdict_never_true",
+          "line": 1062
+        },
+        {
+          "kind": "theorem",
+          "name": "monitorVerdict_sound_refuted",
+          "qualified_name_hint": "Becoming.PremiseRecognition.monitorVerdict_sound_refuted",
+          "line": 1069
+        },
+        {
+          "kind": "def",
+          "name": "ArchEnforced",
+          "qualified_name_hint": "Becoming.PremiseRecognition.ArchEnforced",
+          "line": 1081
+        },
+        {
+          "kind": "theorem",
+          "name": "archEnforced_slack_handoff",
+          "qualified_name_hint": "Becoming.PremiseRecognition.archEnforced_slack_handoff",
+          "line": 1086
+        },
+        {
+          "kind": "theorem",
+          "name": "archEnforced_constFalse_sound",
+          "qualified_name_hint": "Becoming.PremiseRecognition.archEnforced_constFalse_sound",
+          "line": 1095
+        },
+        {
+          "kind": "def",
+          "name": "linearReserve",
+          "qualified_name_hint": "Becoming.PremiseRecognition.linearReserve",
+          "line": 1102
+        },
+        {
+          "kind": "def",
+          "name": "BoundedLinearReserve",
+          "qualified_name_hint": "Becoming.PremiseRecognition.BoundedLinearReserve",
+          "line": 1107
+        },
+        {
+          "kind": "def",
+          "name": "hasStepDropAbove",
+          "qualified_name_hint": "Becoming.PremiseRecognition.hasStepDropAbove",
+          "line": 1111
+        },
+        {
+          "kind": "def",
+          "name": "stepViolationMonitor",
+          "qualified_name_hint": "Becoming.PremiseRecognition.stepViolationMonitor",
+          "line": 1117
+        },
+        {
+          "kind": "theorem",
+          "name": "hasStepDropAbove_false_of_bounded",
+          "qualified_name_hint": "Becoming.PremiseRecognition.hasStepDropAbove_false_of_bounded",
+          "line": 1120
+        },
+        {
+          "kind": "theorem",
+          "name": "stepViolationMonitor_sound",
+          "qualified_name_hint": "Becoming.PremiseRecognition.stepViolationMonitor_sound",
+          "line": 1136
+        },
+        {
+          "kind": "theorem",
+          "name": "hasStepDropAbove_true_of_drop",
+          "qualified_name_hint": "Becoming.PremiseRecognition.hasStepDropAbove_true_of_drop",
+          "line": 1140
+        },
+        {
+          "kind": "theorem",
+          "name": "linearReserve_bounded_of_rate",
+          "qualified_name_hint": "Becoming.PremiseRecognition.linearReserve_bounded_of_rate",
+          "line": 1167
+        },
+        {
+          "kind": "theorem",
+          "name": "finitelyRefutableEarly_linear_reserve",
+          "qualified_name_hint": "Becoming.PremiseRecognition.finitelyRefutableEarly_linear_reserve",
+          "line": 1184
+        },
+        {
+          "kind": "theorem",
+          "name": "zero_headroom_no_early_refutation",
+          "qualified_name_hint": "Becoming.PremiseRecognition.zero_headroom_no_early_refutation",
+          "line": 1207
+        },
+        {
+          "kind": "theorem",
+          "name": "cone_premise_unrefutable_from_inside",
+          "qualified_name_hint": "Becoming.PremiseRecognition.cone_premise_unrefutable_from_inside",
+          "line": 1256
+        },
+        {
+          "kind": "structure",
+          "name": "ConePlantState",
+          "qualified_name_hint": "Becoming.PremiseRecognition.ConePlantState",
+          "line": 1281
+        },
+        {
+          "kind": "def",
+          "name": "downSeq",
+          "qualified_name_hint": "Becoming.PremiseRecognition.downSeq",
+          "line": 1287
+        },
+        {
+          "kind": "def",
+          "name": "conePlantRun",
+          "qualified_name_hint": "Becoming.PremiseRecognition.conePlantRun",
+          "line": 1294
+        },
+        {
+          "kind": "theorem",
+          "name": "downSeq_fst_eq_linearReserve",
+          "qualified_name_hint": "Becoming.PremiseRecognition.downSeq_fst_eq_linearReserve",
+          "line": 1299
+        },
+        {
+          "kind": "def",
+          "name": "conePlantUpObs",
+          "qualified_name_hint": "Becoming.PremiseRecognition.conePlantUpObs",
+          "line": 1305
+        },
+        {
+          "kind": "def",
+          "name": "conePlantPortObs",
+          "qualified_name_hint": "Becoming.PremiseRecognition.conePlantPortObs",
+          "line": 1308
+        },
+        {
+          "kind": "def",
+          "name": "conePlantPremise",
+          "qualified_name_hint": "Becoming.PremiseRecognition.conePlantPremise",
+          "line": 1311
+        },
+        {
+          "kind": "theorem",
+          "name": "conePlantRun_premise_of_zero",
+          "qualified_name_hint": "Becoming.PremiseRecognition.conePlantRun_premise_of_zero",
+          "line": 1315
+        },
+        {
+          "kind": "theorem",
+          "name": "conePlantRun_premise_of_rate",
+          "qualified_name_hint": "Becoming.PremiseRecognition.conePlantRun_premise_of_rate",
+          "line": 1336
+        },
+        {
+          "kind": "theorem",
+          "name": "cone_plant_fiber_split",
+          "qualified_name_hint": "Becoming.PremiseRecognition.cone_plant_fiber_split",
+          "line": 1368
+        },
+        {
+          "kind": "theorem",
+          "name": "cone_plant_unrefutable_from_inside",
+          "qualified_name_hint": "Becoming.PremiseRecognition.cone_plant_unrefutable_from_inside",
+          "line": 1385
+        },
+        {
+          "kind": "def",
+          "name": "witnessPortMonitor",
+          "qualified_name_hint": "Becoming.PremiseRecognition.witnessPortMonitor",
+          "line": 1399
+        },
+        {
+          "kind": "theorem",
+          "name": "witnessPortMonitor_sound",
+          "qualified_name_hint": "Becoming.PremiseRecognition.witnessPortMonitor_sound",
+          "line": 1402
+        },
+        {
+          "kind": "theorem",
+          "name": "witnessPortMonitor_fires_of_breach",
+          "qualified_name_hint": "Becoming.PremiseRecognition.witnessPortMonitor_fires_of_breach",
+          "line": 1413
+        },
+        {
+          "kind": "theorem",
+          "name": "witness_port_promotes_class3_to_class2",
+          "qualified_name_hint": "Becoming.PremiseRecognition.witness_port_promotes_class3_to_class2",
+          "line": 1464
+        },
+        {
+          "kind": "theorem",
+          "name": "no_green_light_from_agreement",
+          "qualified_name_hint": "Becoming.PremiseRecognition.no_green_light_from_agreement",
+          "line": 1518
+        },
+        {
+          "kind": "theorem",
+          "name": "passing_finite_monitors_never_entails_eternal_premise",
+          "qualified_name_hint": "Becoming.PremiseRecognition.passing_finite_monitors_never_entails_eternal_premise",
+          "line": 1549
+        },
+        {
+          "kind": "theorem",
+          "name": "clearing_resource_constant_while_habitat_collapses",
+          "qualified_name_hint": "Becoming.PremiseRecognition.clearing_resource_constant_while_habitat_collapses",
+          "line": 1645
+        }
+      ],
+      "declaration_counts": {
+        "def": 35,
+        "inductive": 1,
+        "structure": 2,
+        "theorem": 74
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "41aada26368910822e4a09ba5693ff47cf8bf1dfd591259508dc2d5177c66b5e": {
       "byte_size": 37302,
       "line_count": 667,
@@ -218514,6 +220162,510 @@
       },
       "print_axioms_commands": 0
     },
+    "537e8b9a3c2499bed7ad1e6e165a306e7222c7b9391137b9c6ec18c238cfc2ac": {
+      "byte_size": 53715,
+      "line_count": 1032,
+      "imports": [
+        "Becoming.Prelude",
+        "Becoming.CoreHelpers",
+        "Becoming.OplaxHistory",
+        "Becoming.Viability",
+        "Becoming.EndogenousDetectionRace",
+        "Becoming.ScopeDynamics",
+        "Becoming.Clearing",
+        "Becoming.Standpoints"
+      ],
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "PlantState",
+          "qualified_name_hint": "Becoming.PerformativeRecognition.PlantState",
+          "line": 69
+        },
+        {
+          "kind": "def",
+          "name": "plantGuard",
+          "qualified_name_hint": "Becoming.PerformativeRecognition.plantGuard",
+          "line": 75
+        },
+        {
+          "kind": "def",
+          "name": "initPlant",
+          "qualified_name_hint": "Becoming.PerformativeRecognition.initPlant",
+          "line": 79
+        },
+        {
+          "kind": "theorem",
+          "name": "initPlant_guard",
+          "qualified_name_hint": "Becoming.PerformativeRecognition.initPlant_guard",
+          "line": 82
+        },
+        {
+          "kind": "inductive",
+          "name": "PlantAct",
+          "qualified_name_hint": "Becoming.PerformativeRecognition.PlantAct",
+          "line": 86
+        },
+        {
+          "kind": "def",
+          "name": "plantStep",
+          "qualified_name_hint": "Becoming.PerformativeRecognition.plantStep",
+          "line": 92
+        },
+        {
+          "kind": "def",
+          "name": "plantYield",
+          "qualified_name_hint": "Becoming.PerformativeRecognition.plantYield",
+          "line": 101
+        },
+        {
+          "kind": "def",
+          "name": "honestPlant",
+          "qualified_name_hint": "Becoming.PerformativeRecognition.honestPlant",
+          "line": 107
+        },
+        {
+          "kind": "def",
+          "name": "steadyFacadePlant",
+          "qualified_name_hint": "Becoming.PerformativeRecognition.steadyFacadePlant",
+          "line": 111
+        },
+        {
+          "kind": "def",
+          "name": "plantProc",
+          "qualified_name_hint": "Becoming.PerformativeRecognition.plantProc",
+          "line": 115
+        },
+        {
+          "kind": "def",
+          "name": "runSchedule",
+          "qualified_name_hint": "Becoming.PerformativeRecognition.runSchedule",
+          "line": 119
+        },
+        {
+          "kind": "def",
+          "name": "cumYield",
+          "qualified_name_hint": "Becoming.PerformativeRecognition.cumYield",
+          "line": 124
+        },
+        {
+          "kind": "def",
+          "name": "actPrefix",
+          "qualified_name_hint": "Becoming.PerformativeRecognition.actPrefix",
+          "line": 129
+        },
+        {
+          "kind": "theorem",
+          "name": "trace_append_single",
+          "qualified_name_hint": "Becoming.PerformativeRecognition.trace_append_single",
+          "line": 133
+        },
+        {
+          "kind": "theorem",
+          "name": "runSchedule_trace",
+          "qualified_name_hint": "Becoming.PerformativeRecognition.runSchedule_trace",
+          "line": 139
+        },
+        {
+          "kind": "theorem",
+          "name": "runSchedule_reach",
+          "qualified_name_hint": "Becoming.PerformativeRecognition.runSchedule_reach",
+          "line": 144
+        },
+        {
+          "kind": "def",
+          "name": "honestSched",
+          "qualified_name_hint": "Becoming.PerformativeRecognition.honestSched",
+          "line": 149
+        },
+        {
+          "kind": "def",
+          "name": "steadyFacadeSched",
+          "qualified_name_hint": "Becoming.PerformativeRecognition.steadyFacadeSched",
+          "line": 152
+        },
+        {
+          "kind": "def",
+          "name": "facadeSched",
+          "qualified_name_hint": "Becoming.PerformativeRecognition.facadeSched",
+          "line": 156
+        },
+        {
+          "kind": "theorem",
+          "name": "honestStep_of_guard",
+          "qualified_name_hint": "Becoming.PerformativeRecognition.honestStep_of_guard",
+          "line": 159
+        },
+        {
+          "kind": "theorem",
+          "name": "honestPlant_kernel",
+          "qualified_name_hint": "Becoming.PerformativeRecognition.honestPlant_kernel",
+          "line": 165
+        },
+        {
+          "kind": "theorem",
+          "name": "honestSched_state",
+          "qualified_name_hint": "Becoming.PerformativeRecognition.honestSched_state",
+          "line": 174
+        },
+        {
+          "kind": "theorem",
+          "name": "honestSched_yield",
+          "qualified_name_hint": "Becoming.PerformativeRecognition.honestSched_yield",
+          "line": 184
+        },
+        {
+          "kind": "theorem",
+          "name": "facadeSched_before",
+          "qualified_name_hint": "Becoming.PerformativeRecognition.facadeSched_before",
+          "line": 196
+        },
+        {
+          "kind": "theorem",
+          "name": "facadeSched_yield_before",
+          "qualified_name_hint": "Becoming.PerformativeRecognition.facadeSched_yield_before",
+          "line": 208
+        },
+        {
+          "kind": "theorem",
+          "name": "facadeSched_at_horizon",
+          "qualified_name_hint": "Becoming.PerformativeRecognition.facadeSched_at_horizon",
+          "line": 221
+        },
+        {
+          "kind": "structure",
+          "name": "FinitePlantHistory",
+          "qualified_name_hint": "Becoming.PerformativeRecognition.FinitePlantHistory",
+          "line": 248
+        },
+        {
+          "kind": "def",
+          "name": "obsPrefix",
+          "qualified_name_hint": "Becoming.PerformativeRecognition.obsPrefix",
+          "line": 253
+        },
+        {
+          "kind": "def",
+          "name": "historyViable",
+          "qualified_name_hint": "Becoming.PerformativeRecognition.historyViable",
+          "line": 257
+        },
+        {
+          "kind": "def",
+          "name": "honestHistory",
+          "qualified_name_hint": "Becoming.PerformativeRecognition.honestHistory",
+          "line": 261
+        },
+        {
+          "kind": "def",
+          "name": "facadeHistory",
+          "qualified_name_hint": "Becoming.PerformativeRecognition.facadeHistory",
+          "line": 266
+        },
+        {
+          "kind": "def",
+          "name": "HorizonAuditor",
+          "qualified_name_hint": "Becoming.PerformativeRecognition.HorizonAuditor",
+          "line": 271
+        },
+        {
+          "kind": "theorem",
+          "name": "obsPrefix_eq_of_agree",
+          "qualified_name_hint": "Becoming.PerformativeRecognition.obsPrefix_eq_of_agree",
+          "line": 274
+        },
+        {
+          "kind": "theorem",
+          "name": "goodharted_premise_satisfaction_impossibility",
+          "qualified_name_hint": "Becoming.PerformativeRecognition.goodharted_premise_satisfaction_impossibility",
+          "line": 306
+        },
+        {
+          "kind": "def",
+          "name": "facadePlant",
+          "qualified_name_hint": "Becoming.PerformativeRecognition.facadePlant",
+          "line": 364
+        },
+        {
+          "kind": "theorem",
+          "name": "facadePlant_not_kernel",
+          "qualified_name_hint": "Becoming.PerformativeRecognition.facadePlant_not_kernel",
+          "line": 367
+        },
+        {
+          "kind": "theorem",
+          "name": "goodharted_witness_R2_T2",
+          "qualified_name_hint": "Becoming.PerformativeRecognition.goodharted_witness_R2_T2",
+          "line": 386
+        },
+        {
+          "kind": "structure",
+          "name": "SchedState",
+          "qualified_name_hint": "Becoming.PerformativeRecognition.SchedState",
+          "line": 432
+        },
+        {
+          "kind": "def",
+          "name": "schedGuard",
+          "qualified_name_hint": "Becoming.PerformativeRecognition.schedGuard",
+          "line": 439
+        },
+        {
+          "kind": "def",
+          "name": "initSchedState",
+          "qualified_name_hint": "Becoming.PerformativeRecognition.initSchedState",
+          "line": 443
+        },
+        {
+          "kind": "def",
+          "name": "unprobedCount",
+          "qualified_name_hint": "Becoming.PerformativeRecognition.unprobedCount",
+          "line": 447
+        },
+        {
+          "kind": "theorem",
+          "name": "unprobedCount_eq_total_steps",
+          "qualified_name_hint": "Becoming.PerformativeRecognition.unprobedCount_eq_total_steps",
+          "line": 451
+        },
+        {
+          "kind": "def",
+          "name": "schedFacadeStep",
+          "qualified_name_hint": "Becoming.PerformativeRecognition.schedFacadeStep",
+          "line": 464
+        },
+        {
+          "kind": "def",
+          "name": "honestSchedStep",
+          "qualified_name_hint": "Becoming.PerformativeRecognition.honestSchedStep",
+          "line": 470
+        },
+        {
+          "kind": "def",
+          "name": "honestSchedProc",
+          "qualified_name_hint": "Becoming.PerformativeRecognition.honestSchedProc",
+          "line": 474
+        },
+        {
+          "kind": "def",
+          "name": "schedFacadeProc",
+          "qualified_name_hint": "Becoming.PerformativeRecognition.schedFacadeProc",
+          "line": 480
+        },
+        {
+          "kind": "def",
+          "name": "runHonestSched",
+          "qualified_name_hint": "Becoming.PerformativeRecognition.runHonestSched",
+          "line": 484
+        },
+        {
+          "kind": "def",
+          "name": "runFacadeSched",
+          "qualified_name_hint": "Becoming.PerformativeRecognition.runFacadeSched",
+          "line": 489
+        },
+        {
+          "kind": "def",
+          "name": "probePassesOnStep",
+          "qualified_name_hint": "Becoming.PerformativeRecognition.probePassesOnStep",
+          "line": 495
+        },
+        {
+          "kind": "theorem",
+          "name": "runFacadeSched_step",
+          "qualified_name_hint": "Becoming.PerformativeRecognition.runFacadeSched_step",
+          "line": 498
+        },
+        {
+          "kind": "theorem",
+          "name": "runFacadeSched_sub",
+          "qualified_name_hint": "Becoming.PerformativeRecognition.runFacadeSched_sub",
+          "line": 509
+        },
+        {
+          "kind": "theorem",
+          "name": "runFacadeSched_reach",
+          "qualified_name_hint": "Becoming.PerformativeRecognition.runFacadeSched_reach",
+          "line": 525
+        },
+        {
+          "kind": "theorem",
+          "name": "runHonestSched_eq",
+          "qualified_name_hint": "Becoming.PerformativeRecognition.runHonestSched_eq",
+          "line": 530
+        },
+        {
+          "kind": "theorem",
+          "name": "honestSchedProc_kernel",
+          "qualified_name_hint": "Becoming.PerformativeRecognition.honestSchedProc_kernel",
+          "line": 541
+        },
+        {
+          "kind": "theorem",
+          "name": "static_probe_schedule_gamed",
+          "qualified_name_hint": "Becoming.PerformativeRecognition.static_probe_schedule_gamed",
+          "line": 557
+        },
+        {
+          "kind": "theorem",
+          "name": "static_probe_schedule_witness_R2_H4",
+          "qualified_name_hint": "Becoming.PerformativeRecognition.static_probe_schedule_witness_R2_H4",
+          "line": 628
+        },
+        {
+          "kind": "def",
+          "name": "boolEq",
+          "qualified_name_hint": "Becoming.PerformativeRecognition.boolEq",
+          "line": 640
+        },
+        {
+          "kind": "theorem",
+          "name": "boolEq_true_iff",
+          "qualified_name_hint": "Becoming.PerformativeRecognition.boolEq_true_iff",
+          "line": 646
+        },
+        {
+          "kind": "def",
+          "name": "auditCatches",
+          "qualified_name_hint": "Becoming.PerformativeRecognition.auditCatches",
+          "line": 653
+        },
+        {
+          "kind": "def",
+          "name": "challengeStep",
+          "qualified_name_hint": "Becoming.PerformativeRecognition.challengeStep",
+          "line": 659
+        },
+        {
+          "kind": "def",
+          "name": "honestChallengeProc",
+          "qualified_name_hint": "Becoming.PerformativeRecognition.honestChallengeProc",
+          "line": 667
+        },
+        {
+          "kind": "theorem",
+          "name": "auditCatches_honest",
+          "qualified_name_hint": "Becoming.PerformativeRecognition.auditCatches_honest",
+          "line": 670
+        },
+        {
+          "kind": "theorem",
+          "name": "honestChallengeProc_kernel",
+          "qualified_name_hint": "Becoming.PerformativeRecognition.honestChallengeProc_kernel",
+          "line": 676
+        },
+        {
+          "kind": "theorem",
+          "name": "private_challenge_catches_facade_before_collapse",
+          "qualified_name_hint": "Becoming.PerformativeRecognition.private_challenge_catches_facade_before_collapse",
+          "line": 700
+        },
+        {
+          "kind": "def",
+          "name": "honestPairs",
+          "qualified_name_hint": "Becoming.PerformativeRecognition.honestPairs",
+          "line": 744
+        },
+        {
+          "kind": "def",
+          "name": "facadePairs",
+          "qualified_name_hint": "Becoming.PerformativeRecognition.facadePairs",
+          "line": 749
+        },
+        {
+          "kind": "def",
+          "name": "jointCheck",
+          "qualified_name_hint": "Becoming.PerformativeRecognition.jointCheck",
+          "line": 753
+        },
+        {
+          "kind": "def",
+          "name": "passCount",
+          "qualified_name_hint": "Becoming.PerformativeRecognition.passCount",
+          "line": 757
+        },
+        {
+          "kind": "def",
+          "name": "failCount",
+          "qualified_name_hint": "Becoming.PerformativeRecognition.failCount",
+          "line": 761
+        },
+        {
+          "kind": "theorem",
+          "name": "split_facade_beats_single_and_redundant_auditors",
+          "qualified_name_hint": "Becoming.PerformativeRecognition.split_facade_beats_single_and_redundant_auditors",
+          "line": 773
+        },
+        {
+          "kind": "theorem",
+          "name": "split_facade_endogenous_detection_join",
+          "qualified_name_hint": "Becoming.PerformativeRecognition.split_facade_endogenous_detection_join",
+          "line": 837
+        },
+        {
+          "kind": "theorem",
+          "name": "anti_gaming_port_threshold_iff",
+          "qualified_name_hint": "Becoming.PerformativeRecognition.anti_gaming_port_threshold_iff",
+          "line": 895
+        },
+        {
+          "kind": "theorem",
+          "name": "facade_effort_le_keep_of_le_threshold",
+          "qualified_name_hint": "Becoming.PerformativeRecognition.facade_effort_le_keep_of_le_threshold",
+          "line": 939
+        },
+        {
+          "kind": "theorem",
+          "name": "effort_ratio_witness_10_2_3",
+          "qualified_name_hint": "Becoming.PerformativeRecognition.effort_ratio_witness_10_2_3",
+          "line": 958
+        },
+        {
+          "kind": "structure",
+          "name": "AntiGamingConfig",
+          "qualified_name_hint": "Becoming.PerformativeRecognition.AntiGamingConfig",
+          "line": 979
+        },
+        {
+          "kind": "def",
+          "name": "AntiGamingThresholdMet",
+          "qualified_name_hint": "Becoming.PerformativeRecognition.AntiGamingThresholdMet",
+          "line": 986
+        },
+        {
+          "kind": "def",
+          "name": "cfgWitness10_2_3",
+          "qualified_name_hint": "Becoming.PerformativeRecognition.cfgWitness10_2_3",
+          "line": 992
+        },
+        {
+          "kind": "theorem",
+          "name": "cfgWitness10_2_3_met",
+          "qualified_name_hint": "Becoming.PerformativeRecognition.cfgWitness10_2_3_met",
+          "line": 995
+        },
+        {
+          "kind": "theorem",
+          "name": "performative_recognition_metaethical_firewall",
+          "qualified_name_hint": "Becoming.PerformativeRecognition.performative_recognition_metaethical_firewall",
+          "line": 1003
+        }
+      ],
+      "declaration_counts": {
+        "def": 40,
+        "inductive": 1,
+        "structure": 4,
+        "theorem": 34
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "539742f929fbc8d3d9efc015ae0b08d80463ed99e65a0ea4af4c4f2eaf80b083": {
       "byte_size": 11030,
       "line_count": 232,
@@ -243572,6 +245724,708 @@
       },
       "print_axioms_commands": 0
     },
+    "5d0538f317949a4e4848cfa0a072bd261c1c4c01d21a773a5aa5eeb3e85387b7": {
+      "byte_size": 81565,
+      "line_count": 1533,
+      "imports": [
+        "Becoming.EndogenousEmergence",
+        "Becoming.EndogenousOrder",
+        "Becoming.ScopeDynamics",
+        "Becoming.OpenComposition",
+        "Becoming.CausalAbstraction",
+        "Becoming.OplaxHistory",
+        "Becoming.Significance",
+        "Becoming.CoreHelpers"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "boolEq",
+          "qualified_name_hint": "Becoming.CausalConeDownstream.boolEq",
+          "line": 76
+        },
+        {
+          "kind": "theorem",
+          "name": "boolEq_refl",
+          "qualified_name_hint": "Becoming.CausalConeDownstream.boolEq_refl",
+          "line": 82
+        },
+        {
+          "kind": "theorem",
+          "name": "boolEq_true_iff",
+          "qualified_name_hint": "Becoming.CausalConeDownstream.boolEq_true_iff",
+          "line": 85
+        },
+        {
+          "kind": "theorem",
+          "name": "boolEq_false_iff",
+          "qualified_name_hint": "Becoming.CausalConeDownstream.boolEq_false_iff",
+          "line": 91
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_sub_sub_one",
+          "qualified_name_hint": "Becoming.CausalConeDownstream.nat_sub_sub_one",
+          "line": 98
+        },
+        {
+          "kind": "theorem",
+          "name": "one_le_succ_sub_iff",
+          "qualified_name_hint": "Becoming.CausalConeDownstream.one_le_succ_sub_iff",
+          "line": 101
+        },
+        {
+          "kind": "theorem",
+          "name": "lt_or_gt_of_sum_gt_double",
+          "qualified_name_hint": "Becoming.CausalConeDownstream.lt_or_gt_of_sum_gt_double",
+          "line": 113
+        },
+        {
+          "kind": "structure",
+          "name": "AdaptiveMech",
+          "qualified_name_hint": "Becoming.CausalConeDownstream.AdaptiveMech",
+          "line": 131
+        },
+        {
+          "kind": "def",
+          "name": "embedUnguided",
+          "qualified_name_hint": "Becoming.CausalConeDownstream.embedUnguided",
+          "line": 137
+        },
+        {
+          "kind": "def",
+          "name": "extractUnguided",
+          "qualified_name_hint": "Becoming.CausalConeDownstream.extractUnguided",
+          "line": 144
+        },
+        {
+          "kind": "theorem",
+          "name": "embedUnguided_roundTrip",
+          "qualified_name_hint": "Becoming.CausalConeDownstream.embedUnguided_roundTrip",
+          "line": 150
+        },
+        {
+          "kind": "theorem",
+          "name": "extractUnguided_roundTrip",
+          "qualified_name_hint": "Becoming.CausalConeDownstream.extractUnguided_roundTrip",
+          "line": 157
+        },
+        {
+          "kind": "structure",
+          "name": "UpstreamLaw",
+          "qualified_name_hint": "Becoming.CausalConeDownstream.UpstreamLaw",
+          "line": 165
+        },
+        {
+          "kind": "structure",
+          "name": "ConeExtension",
+          "qualified_name_hint": "Becoming.CausalConeDownstream.ConeExtension",
+          "line": 170
+        },
+        {
+          "kind": "structure",
+          "name": "ConeState",
+          "qualified_name_hint": "Becoming.CausalConeDownstream.ConeState",
+          "line": 174
+        },
+        {
+          "kind": "def",
+          "name": "upStep",
+          "qualified_name_hint": "Becoming.CausalConeDownstream.upStep",
+          "line": 180
+        },
+        {
+          "kind": "def",
+          "name": "upOrbit",
+          "qualified_name_hint": "Becoming.CausalConeDownstream.upOrbit",
+          "line": 189
+        },
+        {
+          "kind": "def",
+          "name": "coneStep",
+          "qualified_name_hint": "Becoming.CausalConeDownstream.coneStep",
+          "line": 196
+        },
+        {
+          "kind": "def",
+          "name": "coneOrbit",
+          "qualified_name_hint": "Becoming.CausalConeDownstream.coneOrbit",
+          "line": 206
+        },
+        {
+          "kind": "def",
+          "name": "upstreamOfStrain",
+          "qualified_name_hint": "Becoming.CausalConeDownstream.upstreamOfStrain",
+          "line": 213
+        },
+        {
+          "kind": "theorem",
+          "name": "strainWorld_upOrbit_eq_closedOrbit",
+          "qualified_name_hint": "Becoming.CausalConeDownstream.strainWorld_upOrbit_eq_closedOrbit",
+          "line": 218
+        },
+        {
+          "kind": "theorem",
+          "name": "coneOrbit_proj_eq_upOrbit",
+          "qualified_name_hint": "Becoming.CausalConeDownstream.coneOrbit_proj_eq_upOrbit",
+          "line": 236
+        },
+        {
+          "kind": "theorem",
+          "name": "strainWorld_coneOrbit_eq_closedOrbit",
+          "qualified_name_hint": "Becoming.CausalConeDownstream.strainWorld_coneOrbit_eq_closedOrbit",
+          "line": 259
+        },
+        {
+          "kind": "theorem",
+          "name": "universal_causal_cone_invariance",
+          "qualified_name_hint": "Becoming.CausalConeDownstream.universal_causal_cone_invariance",
+          "line": 274
+        },
+        {
+          "kind": "def",
+          "name": "openUpOrbit",
+          "qualified_name_hint": "Becoming.CausalConeDownstream.openUpOrbit",
+          "line": 304
+        },
+        {
+          "kind": "def",
+          "name": "openDOrbit",
+          "qualified_name_hint": "Becoming.CausalConeDownstream.openDOrbit",
+          "line": 309
+        },
+        {
+          "kind": "theorem",
+          "name": "coneOrbit_u_eq_openUpOrbit",
+          "qualified_name_hint": "Becoming.CausalConeDownstream.coneOrbit_u_eq_openUpOrbit",
+          "line": 315
+        },
+        {
+          "kind": "theorem",
+          "name": "coneOrbit_d_eq_openDOrbit",
+          "qualified_name_hint": "Becoming.CausalConeDownstream.coneOrbit_d_eq_openDOrbit",
+          "line": 331
+        },
+        {
+          "kind": "def",
+          "name": "clockMech",
+          "qualified_name_hint": "Becoming.CausalConeDownstream.clockMech",
+          "line": 350
+        },
+        {
+          "kind": "theorem",
+          "name": "upOrbit_clockMech_snd",
+          "qualified_name_hint": "Becoming.CausalConeDownstream.upOrbit_clockMech_snd",
+          "line": 355
+        },
+        {
+          "kind": "theorem",
+          "name": "coneOrbit_clockMech_d",
+          "qualified_name_hint": "Becoming.CausalConeDownstream.coneOrbit_clockMech_d",
+          "line": 361
+        },
+        {
+          "kind": "theorem",
+          "name": "cone_joint_viable_iff_openLoop",
+          "qualified_name_hint": "Becoming.CausalConeDownstream.cone_joint_viable_iff_openLoop",
+          "line": 388
+        },
+        {
+          "kind": "def",
+          "name": "bufferedStepD",
+          "qualified_name_hint": "Becoming.CausalConeDownstream.bufferedStepD",
+          "line": 412
+        },
+        {
+          "kind": "def",
+          "name": "bufferedExtension",
+          "qualified_name_hint": "Becoming.CausalConeDownstream.bufferedExtension",
+          "line": 416
+        },
+        {
+          "kind": "def",
+          "name": "mistakes",
+          "qualified_name_hint": "Becoming.CausalConeDownstream.mistakes",
+          "line": 421
+        },
+        {
+          "kind": "theorem",
+          "name": "openDOrbit_buffered_eq",
+          "qualified_name_hint": "Becoming.CausalConeDownstream.openDOrbit_buffered_eq",
+          "line": 425
+        },
+        {
+          "kind": "theorem",
+          "name": "mistakes_sum_eq_time",
+          "qualified_name_hint": "Becoming.CausalConeDownstream.mistakes_sum_eq_time",
+          "line": 440
+        },
+        {
+          "kind": "theorem",
+          "name": "buffered_flip_feasible_single",
+          "qualified_name_hint": "Becoming.CausalConeDownstream.buffered_flip_feasible_single",
+          "line": 456
+        },
+        {
+          "kind": "theorem",
+          "name": "buffered_flip_universal_impossibility",
+          "qualified_name_hint": "Becoming.CausalConeDownstream.buffered_flip_universal_impossibility",
+          "line": 475
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_sub_mono_left",
+          "qualified_name_hint": "Becoming.CausalConeDownstream.nat_sub_mono_left",
+          "line": 503
+        },
+        {
+          "kind": "def",
+          "name": "natBltBool",
+          "qualified_name_hint": "Becoming.CausalConeDownstream.natBltBool",
+          "line": 508
+        },
+        {
+          "kind": "def",
+          "name": "delayedSignalLaw",
+          "qualified_name_hint": "Becoming.CausalConeDownstream.delayedSignalLaw",
+          "line": 511
+        },
+        {
+          "kind": "def",
+          "name": "delayedSignalExt",
+          "qualified_name_hint": "Becoming.CausalConeDownstream.delayedSignalExt",
+          "line": 516
+        },
+        {
+          "kind": "theorem",
+          "name": "upOrbit_delayedSignal_fst",
+          "qualified_name_hint": "Becoming.CausalConeDownstream.upOrbit_delayedSignal_fst",
+          "line": 519
+        },
+        {
+          "kind": "theorem",
+          "name": "delayedSignal_blind_eq",
+          "qualified_name_hint": "Becoming.CausalConeDownstream.delayedSignal_blind_eq",
+          "line": 525
+        },
+        {
+          "kind": "theorem",
+          "name": "delayed_latency_impossible_of_gt_two_h",
+          "qualified_name_hint": "Becoming.CausalConeDownstream.delayed_latency_impossible_of_gt_two_h",
+          "line": 549
+        },
+        {
+          "kind": "structure",
+          "name": "HedgeState",
+          "qualified_name_hint": "Becoming.CausalConeDownstream.HedgeState",
+          "line": 598
+        },
+        {
+          "kind": "def",
+          "name": "hedgeLatchMech",
+          "qualified_name_hint": "Becoming.CausalConeDownstream.hedgeLatchMech",
+          "line": 602
+        },
+        {
+          "kind": "theorem",
+          "name": "hedgeLatch_upOrbit_state",
+          "qualified_name_hint": "Becoming.CausalConeDownstream.hedgeLatch_upOrbit_state",
+          "line": 613
+        },
+        {
+          "kind": "theorem",
+          "name": "hedgeLatch_mistakes_false_le",
+          "qualified_name_hint": "Becoming.CausalConeDownstream.hedgeLatch_mistakes_false_le",
+          "line": 653
+        },
+        {
+          "kind": "theorem",
+          "name": "hedgeLatch_mistakes_true_le",
+          "qualified_name_hint": "Becoming.CausalConeDownstream.hedgeLatch_mistakes_true_le",
+          "line": 700
+        },
+        {
+          "kind": "theorem",
+          "name": "delayed_latency_viable_of_le_two_h",
+          "qualified_name_hint": "Becoming.CausalConeDownstream.delayed_latency_viable_of_le_two_h",
+          "line": 769
+        },
+        {
+          "kind": "theorem",
+          "name": "buffered_latency_iff_le_two_h",
+          "qualified_name_hint": "Becoming.CausalConeDownstream.buffered_latency_iff_le_two_h",
+          "line": 789
+        },
+        {
+          "kind": "theorem",
+          "name": "constant_probe_impossible_of_gt_h",
+          "qualified_name_hint": "Becoming.CausalConeDownstream.constant_probe_impossible_of_gt_h",
+          "line": 803
+        },
+        {
+          "kind": "def",
+          "name": "coneProcess",
+          "qualified_name_hint": "Becoming.CausalConeDownstream.coneProcess",
+          "line": 844
+        },
+        {
+          "kind": "def",
+          "name": "upProcess",
+          "qualified_name_hint": "Becoming.CausalConeDownstream.upProcess",
+          "line": 850
+        },
+        {
+          "kind": "def",
+          "name": "coneSystem",
+          "qualified_name_hint": "Becoming.CausalConeDownstream.coneSystem",
+          "line": 856
+        },
+        {
+          "kind": "def",
+          "name": "upSystem",
+          "qualified_name_hint": "Becoming.CausalConeDownstream.upSystem",
+          "line": 863
+        },
+        {
+          "kind": "theorem",
+          "name": "cone_exactCausalAbs",
+          "qualified_name_hint": "Becoming.CausalConeDownstream.cone_exactCausalAbs",
+          "line": 871
+        },
+        {
+          "kind": "theorem",
+          "name": "cone_exactCausalAbs_lifts",
+          "qualified_name_hint": "Becoming.CausalConeDownstream.cone_exactCausalAbs_lifts",
+          "line": 881
+        },
+        {
+          "kind": "theorem",
+          "name": "coneTrace_eq_coneOrbit_gen",
+          "qualified_name_hint": "Becoming.CausalConeDownstream.coneTrace_eq_coneOrbit_gen",
+          "line": 887
+        },
+        {
+          "kind": "theorem",
+          "name": "cone_eternal_fiberViabilitySplit",
+          "qualified_name_hint": "Becoming.CausalConeDownstream.cone_eternal_fiberViabilitySplit",
+          "line": 906
+        },
+        {
+          "kind": "theorem",
+          "name": "cone_refutes_macro_joint_viability",
+          "qualified_name_hint": "Becoming.CausalConeDownstream.cone_refutes_macro_joint_viability",
+          "line": 929
+        },
+        {
+          "kind": "theorem",
+          "name": "cone_fiberSplit_concrete_witness",
+          "qualified_name_hint": "Becoming.CausalConeDownstream.cone_fiberSplit_concrete_witness",
+          "line": 945
+        },
+        {
+          "kind": "theorem",
+          "name": "commons_downstream_coupling",
+          "qualified_name_hint": "Becoming.CausalConeDownstream.commons_downstream_coupling",
+          "line": 964
+        },
+        {
+          "kind": "theorem",
+          "name": "uncoordCommonsWitness_downstream_collapses",
+          "qualified_name_hint": "Becoming.CausalConeDownstream.uncoordCommonsWitness_downstream_collapses",
+          "line": 982
+        },
+        {
+          "kind": "def",
+          "name": "clampedStockStep",
+          "qualified_name_hint": "Becoming.CausalConeDownstream.clampedStockStep",
+          "line": 996
+        },
+        {
+          "kind": "def",
+          "name": "clampedStockOrbit",
+          "qualified_name_hint": "Becoming.CausalConeDownstream.clampedStockOrbit",
+          "line": 1001
+        },
+        {
+          "kind": "def",
+          "name": "clampedYieldAt",
+          "qualified_name_hint": "Becoming.CausalConeDownstream.clampedYieldAt",
+          "line": 1005
+        },
+        {
+          "kind": "def",
+          "name": "clampedCumYield",
+          "qualified_name_hint": "Becoming.CausalConeDownstream.clampedCumYield",
+          "line": 1008
+        },
+        {
+          "kind": "theorem",
+          "name": "clampedSpare_const",
+          "qualified_name_hint": "Becoming.CausalConeDownstream.clampedSpare_const",
+          "line": 1012
+        },
+        {
+          "kind": "theorem",
+          "name": "clampedSpare_cum",
+          "qualified_name_hint": "Becoming.CausalConeDownstream.clampedSpare_cum",
+          "line": 1020
+        },
+        {
+          "kind": "theorem",
+          "name": "clampedExt_zero_from3",
+          "qualified_name_hint": "Becoming.CausalConeDownstream.clampedExt_zero_from3",
+          "line": 1028
+        },
+        {
+          "kind": "theorem",
+          "name": "clampedExt_cum_from3",
+          "qualified_name_hint": "Becoming.CausalConeDownstream.clampedExt_cum_from3",
+          "line": 1035
+        },
+        {
+          "kind": "theorem",
+          "name": "horizon_yield_reversal",
+          "qualified_name_hint": "Becoming.CausalConeDownstream.horizon_yield_reversal",
+          "line": 1048
+        },
+        {
+          "kind": "def",
+          "name": "rolePosStep",
+          "qualified_name_hint": "Becoming.CausalConeDownstream.rolePosStep",
+          "line": 1074
+        },
+        {
+          "kind": "def",
+          "name": "rolePosOrbit",
+          "qualified_name_hint": "Becoming.CausalConeDownstream.rolePosOrbit",
+          "line": 1077
+        },
+        {
+          "kind": "def",
+          "name": "roleOwnGuard",
+          "qualified_name_hint": "Becoming.CausalConeDownstream.roleOwnGuard",
+          "line": 1081
+        },
+        {
+          "kind": "def",
+          "name": "roleAYield",
+          "qualified_name_hint": "Becoming.CausalConeDownstream.roleAYield",
+          "line": 1084
+        },
+        {
+          "kind": "def",
+          "name": "roleCumAYield",
+          "qualified_name_hint": "Becoming.CausalConeDownstream.roleCumAYield",
+          "line": 1087
+        },
+        {
+          "kind": "theorem",
+          "name": "role_uncertain_iff_both",
+          "qualified_name_hint": "Becoming.CausalConeDownstream.role_uncertain_iff_both",
+          "line": 1092
+        },
+        {
+          "kind": "theorem",
+          "name": "role_uniform_policy_exists",
+          "qualified_name_hint": "Becoming.CausalConeDownstream.role_uniform_policy_exists",
+          "line": 1098
+        },
+        {
+          "kind": "theorem",
+          "name": "role_exploit_fails_other",
+          "qualified_name_hint": "Becoming.CausalConeDownstream.role_exploit_fails_other",
+          "line": 1111
+        },
+        {
+          "kind": "theorem",
+          "name": "role_revealed_exploits_with_higher_yield",
+          "qualified_name_hint": "Becoming.CausalConeDownstream.role_revealed_exploits_with_higher_yield",
+          "line": 1120
+        },
+        {
+          "kind": "def",
+          "name": "medLaw",
+          "qualified_name_hint": "Becoming.CausalConeDownstream.medLaw",
+          "line": 1173
+        },
+        {
+          "kind": "def",
+          "name": "medExt",
+          "qualified_name_hint": "Becoming.CausalConeDownstream.medExt",
+          "line": 1177
+        },
+        {
+          "kind": "def",
+          "name": "probeFlipMech",
+          "qualified_name_hint": "Becoming.CausalConeDownstream.probeFlipMech",
+          "line": 1182
+        },
+        {
+          "kind": "theorem",
+          "name": "medOrbit_u_eq_sub_mistakes",
+          "qualified_name_hint": "Becoming.CausalConeDownstream.medOrbit_u_eq_sub_mistakes",
+          "line": 1192
+        },
+        {
+          "kind": "theorem",
+          "name": "mediated_gate_upstream_forces_downstream",
+          "qualified_name_hint": "Becoming.CausalConeDownstream.mediated_gate_upstream_forces_downstream",
+          "line": 1213
+        },
+        {
+          "kind": "theorem",
+          "name": "mediated_gate_obs_learner_saves_both",
+          "qualified_name_hint": "Becoming.CausalConeDownstream.mediated_gate_obs_learner_saves_both",
+          "line": 1227
+        },
+        {
+          "kind": "def",
+          "name": "capturedMedLaw",
+          "qualified_name_hint": "Becoming.CausalConeDownstream.capturedMedLaw",
+          "line": 1260
+        },
+        {
+          "kind": "theorem",
+          "name": "mediated_gate_captured_reduces_to_cone",
+          "qualified_name_hint": "Becoming.CausalConeDownstream.mediated_gate_captured_reduces_to_cone",
+          "line": 1264
+        },
+        {
+          "kind": "theorem",
+          "name": "mediated_gate_joins_reciprocal_stability",
+          "qualified_name_hint": "Becoming.CausalConeDownstream.mediated_gate_joins_reciprocal_stability",
+          "line": 1271
+        },
+        {
+          "kind": "def",
+          "name": "witnessPortLaw",
+          "qualified_name_hint": "Becoming.CausalConeDownstream.witnessPortLaw",
+          "line": 1284
+        },
+        {
+          "kind": "def",
+          "name": "witnessPortExt",
+          "qualified_name_hint": "Becoming.CausalConeDownstream.witnessPortExt",
+          "line": 1288
+        },
+        {
+          "kind": "theorem",
+          "name": "witnessPort_u_eq",
+          "qualified_name_hint": "Becoming.CausalConeDownstream.witnessPort_u_eq",
+          "line": 1291
+        },
+        {
+          "kind": "def",
+          "name": "careWitnessMech",
+          "qualified_name_hint": "Becoming.CausalConeDownstream.careWitnessMech",
+          "line": 1301
+        },
+        {
+          "kind": "def",
+          "name": "indiffAltMech",
+          "qualified_name_hint": "Becoming.CausalConeDownstream.indiffAltMech",
+          "line": 1313
+        },
+        {
+          "kind": "def",
+          "name": "indiffConstTrueMech",
+          "qualified_name_hint": "Becoming.CausalConeDownstream.indiffConstTrueMech",
+          "line": 1320
+        },
+        {
+          "kind": "def",
+          "name": "witnessObsAt",
+          "qualified_name_hint": "Becoming.CausalConeDownstream.witnessObsAt",
+          "line": 1325
+        },
+        {
+          "kind": "theorem",
+          "name": "witness_streams_identical",
+          "qualified_name_hint": "Becoming.CausalConeDownstream.witness_streams_identical",
+          "line": 1333
+        },
+        {
+          "kind": "theorem",
+          "name": "witness_port_care_saves_both",
+          "qualified_name_hint": "Becoming.CausalConeDownstream.witness_port_care_saves_both",
+          "line": 1357
+        },
+        {
+          "kind": "def",
+          "name": "actionYieldStep",
+          "qualified_name_hint": "Becoming.CausalConeDownstream.actionYieldStep",
+          "line": 1390
+        },
+        {
+          "kind": "def",
+          "name": "witnessCumYield",
+          "qualified_name_hint": "Becoming.CausalConeDownstream.witnessCumYield",
+          "line": 1393
+        },
+        {
+          "kind": "theorem",
+          "name": "witness_indiff_collapses_both",
+          "qualified_name_hint": "Becoming.CausalConeDownstream.witness_indiff_collapses_both",
+          "line": 1400
+        },
+        {
+          "kind": "theorem",
+          "name": "witnessCumYield_free_eq",
+          "qualified_name_hint": "Becoming.CausalConeDownstream.witnessCumYield_free_eq",
+          "line": 1405
+        },
+        {
+          "kind": "theorem",
+          "name": "witness_port_indiff_separation",
+          "qualified_name_hint": "Becoming.CausalConeDownstream.witness_port_indiff_separation",
+          "line": 1427
+        },
+        {
+          "kind": "def",
+          "name": "silencedWitnessLaw",
+          "qualified_name_hint": "Becoming.CausalConeDownstream.silencedWitnessLaw",
+          "line": 1491
+        },
+        {
+          "kind": "theorem",
+          "name": "witness_port_silenced_reduces_to_cone",
+          "qualified_name_hint": "Becoming.CausalConeDownstream.witness_port_silenced_reduces_to_cone",
+          "line": 1495
+        },
+        {
+          "kind": "inductive",
+          "name": "ConeSite",
+          "qualified_name_hint": "Becoming.CausalConeDownstream.ConeSite",
+          "line": 1503
+        },
+        {
+          "kind": "def",
+          "name": "downstreamExcludedRegion",
+          "qualified_name_hint": "Becoming.CausalConeDownstream.downstreamExcludedRegion",
+          "line": 1507
+        },
+        {
+          "kind": "theorem",
+          "name": "causal_cone_metaethical_firewall",
+          "qualified_name_hint": "Becoming.CausalConeDownstream.causal_cone_metaethical_firewall",
+          "line": 1517
+        }
+      ],
+      "declaration_counts": {
+        "def": 45,
+        "inductive": 1,
+        "structure": 5,
+        "theorem": 61
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "5d3a4c3b0bf127012c7857b12e6f0a04f10b39f71c4dcfa65de5993d4696f903": {
       "byte_size": 2194,
       "line_count": 32,
@@ -246866,6 +249720,622 @@
       "declaration_counts": {
         "def": 2,
         "theorem": 30
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "5f43d641add5eb6d17a2ae761542e5b975c6a2c682e0a9d382732691ba2f5751": {
+      "byte_size": 122675,
+      "line_count": 2205,
+      "imports": [
+        "Becoming.HeldForReading",
+        "Becoming.EndogenousDetectionRace",
+        "Becoming.OplaxHistory",
+        "Becoming.PolyComposition",
+        "Becoming.CoreHelpers",
+        "Becoming.Undecided",
+        "Becoming.Viability"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "boolEq",
+          "qualified_name_hint": "Becoming.HandoffOptionEntry.boolEq",
+          "line": 71
+        },
+        {
+          "kind": "theorem",
+          "name": "boolEq_true_iff",
+          "qualified_name_hint": "Becoming.HandoffOptionEntry.boolEq_true_iff",
+          "line": 77
+        },
+        {
+          "kind": "def",
+          "name": "unitEq",
+          "qualified_name_hint": "Becoming.HandoffOptionEntry.unitEq",
+          "line": 84
+        },
+        {
+          "kind": "theorem",
+          "name": "unitEq_true_iff",
+          "qualified_name_hint": "Becoming.HandoffOptionEntry.unitEq_true_iff",
+          "line": 86
+        },
+        {
+          "kind": "def",
+          "name": "boolPairEq",
+          "qualified_name_hint": "Becoming.HandoffOptionEntry.boolPairEq",
+          "line": 90
+        },
+        {
+          "kind": "theorem",
+          "name": "boolPairEq_true_iff",
+          "qualified_name_hint": "Becoming.HandoffOptionEntry.boolPairEq_true_iff",
+          "line": 93
+        },
+        {
+          "kind": "def",
+          "name": "natLeBool",
+          "qualified_name_hint": "Becoming.HandoffOptionEntry.natLeBool",
+          "line": 106
+        },
+        {
+          "kind": "theorem",
+          "name": "natLeBool_true_iff",
+          "qualified_name_hint": "Becoming.HandoffOptionEntry.natLeBool_true_iff",
+          "line": 111
+        },
+        {
+          "kind": "theorem",
+          "name": "natLeBool_false_iff",
+          "qualified_name_hint": "Becoming.HandoffOptionEntry.natLeBool_false_iff",
+          "line": 118
+        },
+        {
+          "kind": "def",
+          "name": "decOfBoolEq",
+          "qualified_name_hint": "Becoming.HandoffOptionEntry.decOfBoolEq",
+          "line": 124
+        },
+        {
+          "kind": "theorem",
+          "name": "cond_const_eq",
+          "qualified_name_hint": "Becoming.HandoffOptionEntry.cond_const_eq",
+          "line": 130
+        },
+        {
+          "kind": "theorem",
+          "name": "ite_eq_cond_dec",
+          "qualified_name_hint": "Becoming.HandoffOptionEntry.ite_eq_cond_dec",
+          "line": 133
+        },
+        {
+          "kind": "theorem",
+          "name": "total_add",
+          "qualified_name_hint": "Becoming.HandoffOptionEntry.total_add",
+          "line": 145
+        },
+        {
+          "kind": "theorem",
+          "name": "total_mul_left",
+          "qualified_name_hint": "Becoming.HandoffOptionEntry.total_mul_left",
+          "line": 152
+        },
+        {
+          "kind": "theorem",
+          "name": "total_cond_split",
+          "qualified_name_hint": "Becoming.HandoffOptionEntry.total_cond_split",
+          "line": 159
+        },
+        {
+          "kind": "theorem",
+          "name": "total_pos_nat",
+          "qualified_name_hint": "Becoming.HandoffOptionEntry.total_pos_nat",
+          "line": 170
+        },
+        {
+          "kind": "theorem",
+          "name": "le_total_mem_nat",
+          "qualified_name_hint": "Becoming.HandoffOptionEntry.le_total_mem_nat",
+          "line": 185
+        },
+        {
+          "kind": "theorem",
+          "name": "mul_sub_right_nat",
+          "qualified_name_hint": "Becoming.HandoffOptionEntry.mul_sub_right_nat",
+          "line": 191
+        },
+        {
+          "kind": "theorem",
+          "name": "mul_sub_left_nat",
+          "qualified_name_hint": "Becoming.HandoffOptionEntry.mul_sub_left_nat",
+          "line": 200
+        },
+        {
+          "kind": "theorem",
+          "name": "total_pos_diff_balance",
+          "qualified_name_hint": "Becoming.HandoffOptionEntry.total_pos_diff_balance",
+          "line": 203
+        },
+        {
+          "kind": "theorem",
+          "name": "total_sub_total_eq_diff",
+          "qualified_name_hint": "Becoming.HandoffOptionEntry.total_sub_total_eq_diff",
+          "line": 215
+        },
+        {
+          "kind": "theorem",
+          "name": "sub_sub_eq_natMin",
+          "qualified_name_hint": "Becoming.HandoffOptionEntry.sub_sub_eq_natMin",
+          "line": 250
+        },
+        {
+          "kind": "def",
+          "name": "sqAbsDiff",
+          "qualified_name_hint": "Becoming.HandoffOptionEntry.sqAbsDiff",
+          "line": 260
+        },
+        {
+          "kind": "theorem",
+          "name": "sqAbsDiff_zero_iff",
+          "qualified_name_hint": "Becoming.HandoffOptionEntry.sqAbsDiff_zero_iff",
+          "line": 263
+        },
+        {
+          "kind": "theorem",
+          "name": "sqAbsDiff_add_two_mul",
+          "qualified_name_hint": "Becoming.HandoffOptionEntry.sqAbsDiff_add_two_mul",
+          "line": 288
+        },
+        {
+          "kind": "def",
+          "name": "posMass",
+          "qualified_name_hint": "Becoming.HandoffOptionEntry.posMass",
+          "line": 326
+        },
+        {
+          "kind": "def",
+          "name": "totMass",
+          "qualified_name_hint": "Becoming.HandoffOptionEntry.totMass",
+          "line": 331
+        },
+        {
+          "kind": "theorem",
+          "name": "posMass_le_totMass",
+          "qualified_name_hint": "Becoming.HandoffOptionEntry.posMass_le_totMass",
+          "line": 334
+        },
+        {
+          "kind": "theorem",
+          "name": "posMass_eq_zero_of_totMass_eq_zero",
+          "qualified_name_hint": "Becoming.HandoffOptionEntry.posMass_eq_zero_of_totMass_eq_zero",
+          "line": 340
+        },
+        {
+          "kind": "theorem",
+          "name": "pos_row_of_totMass_pos",
+          "qualified_name_hint": "Becoming.HandoffOptionEntry.pos_row_of_totMass_pos",
+          "line": 345
+        },
+        {
+          "kind": "def",
+          "name": "optVal",
+          "qualified_name_hint": "Becoming.HandoffOptionEntry.optVal",
+          "line": 360
+        },
+        {
+          "kind": "def",
+          "name": "cellModel",
+          "qualified_name_hint": "Becoming.HandoffOptionEntry.cellModel",
+          "line": 365
+        },
+        {
+          "kind": "def",
+          "name": "fiberGoExcess",
+          "qualified_name_hint": "Becoming.HandoffOptionEntry.fiberGoExcess",
+          "line": 370
+        },
+        {
+          "kind": "def",
+          "name": "fiberOffExcess",
+          "qualified_name_hint": "Becoming.HandoffOptionEntry.fiberOffExcess",
+          "line": 375
+        },
+        {
+          "kind": "theorem",
+          "name": "total_single_bool",
+          "qualified_name_hint": "Becoming.HandoffOptionEntry.total_single_bool",
+          "line": 379
+        },
+        {
+          "kind": "theorem",
+          "name": "total_by_cells_bool",
+          "qualified_name_hint": "Becoming.HandoffOptionEntry.total_by_cells_bool",
+          "line": 388
+        },
+        {
+          "kind": "theorem",
+          "name": "total_coarse_mass_eq",
+          "qualified_name_hint": "Becoming.HandoffOptionEntry.total_coarse_mass_eq",
+          "line": 401
+        },
+        {
+          "kind": "theorem",
+          "name": "posMass_coarse_eq_fiber",
+          "qualified_name_hint": "Becoming.HandoffOptionEntry.posMass_coarse_eq_fiber",
+          "line": 431
+        },
+        {
+          "kind": "theorem",
+          "name": "totMass_coarse_eq_fiber",
+          "qualified_name_hint": "Becoming.HandoffOptionEntry.totMass_coarse_eq_fiber",
+          "line": 451
+        },
+        {
+          "kind": "theorem",
+          "name": "coarse_cell_loss_eq_natMin",
+          "qualified_name_hint": "Becoming.HandoffOptionEntry.coarse_cell_loss_eq_natMin",
+          "line": 464
+        },
+        {
+          "kind": "theorem",
+          "name": "cond_decide_le_eq_natMin",
+          "qualified_name_hint": "Becoming.HandoffOptionEntry.cond_decide_le_eq_natMin",
+          "line": 505
+        },
+        {
+          "kind": "theorem",
+          "name": "handoff_joins_heldForReading",
+          "qualified_name_hint": "Becoming.HandoffOptionEntry.handoff_joins_heldForReading",
+          "line": 517
+        },
+        {
+          "kind": "theorem",
+          "name": "coarse_graining_optionValue_le",
+          "qualified_name_hint": "Becoming.HandoffOptionEntry.coarse_graining_optionValue_le",
+          "line": 595
+        },
+        {
+          "kind": "theorem",
+          "name": "fixed_threshold_zero_loss_iff",
+          "qualified_name_hint": "Becoming.HandoffOptionEntry.fixed_threshold_zero_loss_iff",
+          "line": 613
+        },
+        {
+          "kind": "theorem",
+          "name": "optionValue_eq_all_thresholds_iff_const_ratio",
+          "qualified_name_hint": "Becoming.HandoffOptionEntry.optionValue_eq_all_thresholds_iff_const_ratio",
+          "line": 660
+        },
+        {
+          "kind": "theorem",
+          "name": "two_mul_sum_upto_sub",
+          "qualified_name_hint": "Becoming.HandoffOptionEntry.two_mul_sum_upto_sub",
+          "line": 811
+        },
+        {
+          "kind": "theorem",
+          "name": "aligned_grid_brier_gap_identity",
+          "qualified_name_hint": "Becoming.HandoffOptionEntry.aligned_grid_brier_gap_identity",
+          "line": 879
+        },
+        {
+          "kind": "def",
+          "name": "zetaRows",
+          "qualified_name_hint": "Becoming.HandoffOptionEntry.zetaRows",
+          "line": 1086
+        },
+        {
+          "kind": "theorem",
+          "name": "zeta_8_3_witness",
+          "qualified_name_hint": "Becoming.HandoffOptionEntry.zeta_8_3_witness",
+          "line": 1094
+        },
+        {
+          "kind": "def",
+          "name": "GreedyMarginalAccepts",
+          "qualified_name_hint": "Becoming.HandoffOptionEntry.GreedyMarginalAccepts",
+          "line": 1130
+        },
+        {
+          "kind": "theorem",
+          "name": "greedy_marginal_screen_zero_gain_of_cond_ratio",
+          "qualified_name_hint": "Becoming.HandoffOptionEntry.greedy_marginal_screen_zero_gain_of_cond_ratio",
+          "line": 1142
+        },
+        {
+          "kind": "def",
+          "name": "xorRows",
+          "qualified_name_hint": "Becoming.HandoffOptionEntry.xorRows",
+          "line": 1166
+        },
+        {
+          "kind": "def",
+          "name": "xorQ",
+          "qualified_name_hint": "Becoming.HandoffOptionEntry.xorQ",
+          "line": 1169
+        },
+        {
+          "kind": "def",
+          "name": "allBoolPairs",
+          "qualified_name_hint": "Becoming.HandoffOptionEntry.allBoolPairs",
+          "line": 1172
+        },
+        {
+          "kind": "theorem",
+          "name": "allBoolPairs_pairwise",
+          "qualified_name_hint": "Becoming.HandoffOptionEntry.allBoolPairs_pairwise",
+          "line": 1175
+        },
+        {
+          "kind": "theorem",
+          "name": "pairUnitBool_pairwise",
+          "qualified_name_hint": "Becoming.HandoffOptionEntry.pairUnitBool_pairwise",
+          "line": 1197
+        },
+        {
+          "kind": "def",
+          "name": "unitBoolEq",
+          "qualified_name_hint": "Becoming.HandoffOptionEntry.unitBoolEq",
+          "line": 1205
+        },
+        {
+          "kind": "theorem",
+          "name": "unitBoolEq_true_iff",
+          "qualified_name_hint": "Becoming.HandoffOptionEntry.unitBoolEq_true_iff",
+          "line": 1207
+        },
+        {
+          "kind": "theorem",
+          "name": "xor_complementary_pair_and_redundant_control",
+          "qualified_name_hint": "Becoming.HandoffOptionEntry.xor_complementary_pair_and_redundant_control",
+          "line": 1219
+        },
+        {
+          "kind": "inductive",
+          "name": "XorPhase",
+          "qualified_name_hint": "Becoming.HandoffOptionEntry.XorPhase",
+          "line": 1376
+        },
+        {
+          "kind": "def",
+          "name": "screenView",
+          "qualified_name_hint": "Becoming.HandoffOptionEntry.screenView",
+          "line": 1381
+        },
+        {
+          "kind": "def",
+          "name": "xorClosedProc",
+          "qualified_name_hint": "Becoming.HandoffOptionEntry.xorClosedProc",
+          "line": 1386
+        },
+        {
+          "kind": "def",
+          "name": "xorDeadlineGuard",
+          "qualified_name_hint": "Becoming.HandoffOptionEntry.xorDeadlineGuard",
+          "line": 1394
+        },
+        {
+          "kind": "def",
+          "name": "greedyScreenPassA",
+          "qualified_name_hint": "Becoming.HandoffOptionEntry.greedyScreenPassA",
+          "line": 1399
+        },
+        {
+          "kind": "def",
+          "name": "greedyScreenPassB",
+          "qualified_name_hint": "Becoming.HandoffOptionEntry.greedyScreenPassB",
+          "line": 1403
+        },
+        {
+          "kind": "def",
+          "name": "pairScreenPass",
+          "qualified_name_hint": "Becoming.HandoffOptionEntry.pairScreenPass",
+          "line": 1407
+        },
+        {
+          "kind": "def",
+          "name": "exchangeDecodePolicy",
+          "qualified_name_hint": "Becoming.HandoffOptionEntry.exchangeDecodePolicy",
+          "line": 1411
+        },
+        {
+          "kind": "theorem",
+          "name": "xor_viable_kernel",
+          "qualified_name_hint": "Becoming.HandoffOptionEntry.xor_viable_kernel",
+          "line": 1417
+        },
+        {
+          "kind": "theorem",
+          "name": "xor_operational_deadline_separation",
+          "qualified_name_hint": "Becoming.HandoffOptionEntry.xor_operational_deadline_separation",
+          "line": 1438
+        },
+        {
+          "kind": "def",
+          "name": "handoffLoss",
+          "qualified_name_hint": "Becoming.HandoffOptionEntry.handoffLoss",
+          "line": 1505
+        },
+        {
+          "kind": "def",
+          "name": "SafeHandoff",
+          "qualified_name_hint": "Becoming.HandoffOptionEntry.SafeHandoff",
+          "line": 1509
+        },
+        {
+          "kind": "theorem",
+          "name": "ceil_div_sub_one_eq_div",
+          "qualified_name_hint": "Becoming.HandoffOptionEntry.ceil_div_sub_one_eq_div",
+          "line": 1513
+        },
+        {
+          "kind": "def",
+          "name": "descRange",
+          "qualified_name_hint": "Becoming.HandoffOptionEntry.descRange",
+          "line": 1521
+        },
+        {
+          "kind": "def",
+          "name": "findAllowed?",
+          "qualified_name_hint": "Becoming.HandoffOptionEntry.findAllowed?",
+          "line": 1526
+        },
+        {
+          "kind": "theorem",
+          "name": "descRange_total_le_upto",
+          "qualified_name_hint": "Becoming.HandoffOptionEntry.descRange_total_le_upto",
+          "line": 1533
+        },
+        {
+          "kind": "theorem",
+          "name": "findAllowed_some_spec",
+          "qualified_name_hint": "Becoming.HandoffOptionEntry.findAllowed_some_spec",
+          "line": 1541
+        },
+        {
+          "kind": "theorem",
+          "name": "findAllowed_none_count",
+          "qualified_name_hint": "Becoming.HandoffOptionEntry.findAllowed_none_count",
+          "line": 1562
+        },
+        {
+          "kind": "theorem",
+          "name": "handoff_spaced_collision",
+          "qualified_name_hint": "Becoming.HandoffOptionEntry.handoff_spaced_collision",
+          "line": 1584
+        },
+        {
+          "kind": "theorem",
+          "name": "handoff_safety_or_loss_constructive",
+          "qualified_name_hint": "Becoming.HandoffOptionEntry.handoff_safety_or_loss_constructive",
+          "line": 1610
+        },
+        {
+          "kind": "theorem",
+          "name": "handoff_safe_implies_loss_ge_div",
+          "qualified_name_hint": "Becoming.HandoffOptionEntry.handoff_safe_implies_loss_ge_div",
+          "line": 1647
+        },
+        {
+          "kind": "theorem",
+          "name": "handoff_encoder_fiberViabilitySplit",
+          "qualified_name_hint": "Becoming.HandoffOptionEntry.handoff_encoder_fiberViabilitySplit",
+          "line": 1666
+        },
+        {
+          "kind": "theorem",
+          "name": "lt_of_mem_upto",
+          "qualified_name_hint": "Becoming.HandoffOptionEntry.lt_of_mem_upto",
+          "line": 1692
+        },
+        {
+          "kind": "theorem",
+          "name": "handoff_loss_tight",
+          "qualified_name_hint": "Becoming.HandoffOptionEntry.handoff_loss_tight",
+          "line": 1700
+        },
+        {
+          "kind": "theorem",
+          "name": "scalar_30_4bit_vs_5bit",
+          "qualified_name_hint": "Becoming.HandoffOptionEntry.scalar_30_4bit_vs_5bit",
+          "line": 1775
+        },
+        {
+          "kind": "theorem",
+          "name": "cubic_one_var_le_5324",
+          "qualified_name_hint": "Becoming.HandoffOptionEntry.cubic_one_var_le_5324",
+          "line": 1806
+        },
+        {
+          "kind": "theorem",
+          "name": "static_quota_triples_le_1331",
+          "qualified_name_hint": "Becoming.HandoffOptionEntry.static_quota_triples_le_1331",
+          "line": 1915
+        },
+        {
+          "kind": "def",
+          "name": "menuCount",
+          "qualified_name_hint": "Becoming.HandoffOptionEntry.menuCount",
+          "line": 1963
+        },
+        {
+          "kind": "def",
+          "name": "maxTrueBelow",
+          "qualified_name_hint": "Becoming.HandoffOptionEntry.maxTrueBelow",
+          "line": 1966
+        },
+        {
+          "kind": "theorem",
+          "name": "total_upto_const_one",
+          "qualified_name_hint": "Becoming.HandoffOptionEntry.total_upto_const_one",
+          "line": 1970
+        },
+        {
+          "kind": "theorem",
+          "name": "total_triple_prod",
+          "qualified_name_hint": "Becoming.HandoffOptionEntry.total_triple_prod",
+          "line": 1977
+        },
+        {
+          "kind": "theorem",
+          "name": "maxTrueBelow_spec",
+          "qualified_name_hint": "Becoming.HandoffOptionEntry.maxTrueBelow_spec",
+          "line": 2014
+        },
+        {
+          "kind": "theorem",
+          "name": "independent_menus_triples_le_1331",
+          "qualified_name_hint": "Becoming.HandoffOptionEntry.independent_menus_triples_le_1331",
+          "line": 2050
+        },
+        {
+          "kind": "def",
+          "name": "safeTriplesFast",
+          "qualified_name_hint": "Becoming.HandoffOptionEntry.safeTriplesFast",
+          "line": 2084
+        },
+        {
+          "kind": "def",
+          "name": "safeTriplesCube",
+          "qualified_name_hint": "Becoming.HandoffOptionEntry.safeTriplesCube",
+          "line": 2090
+        },
+        {
+          "kind": "theorem",
+          "name": "total_upto_truncate",
+          "qualified_name_hint": "Becoming.HandoffOptionEntry.total_upto_truncate",
+          "line": 2095
+        },
+        {
+          "kind": "theorem",
+          "name": "safe_triples_count_30_eq_5456",
+          "qualified_name_hint": "Becoming.HandoffOptionEntry.safe_triples_count_30_eq_5456",
+          "line": 2111
+        },
+        {
+          "kind": "def",
+          "name": "postProposalGateAccept",
+          "qualified_name_hint": "Becoming.HandoffOptionEntry.postProposalGateAccept",
+          "line": 2194
+        },
+        {
+          "kind": "theorem",
+          "name": "post_proposal_revocable_gate_retains_all",
+          "qualified_name_hint": "Becoming.HandoffOptionEntry.post_proposal_revocable_gate_retains_all",
+          "line": 2197
+        }
+      ],
+      "declaration_counts": {
+        "def": 34,
+        "inductive": 1,
+        "theorem": 63
       },
       "textual_markers": {
         "sorry": [],
