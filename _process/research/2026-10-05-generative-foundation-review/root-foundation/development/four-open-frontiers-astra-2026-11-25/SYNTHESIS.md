@@ -93,3 +93,33 @@ Astra Ultra 将四大问题的推进顺序排为 **`P2 → P1 → P3 → P4`**�
      - `B6-1` 与 `B6-3` **未达 `> 0.05` 预注册效果量门槛（`FAIL`）**：虽然 `true_anchor` 在可比种子上方向完全一致（`10W/0L/30T`，符号检验 `p = 0.00195`；配对差 `+0.00229`，`9W/1L/30T`，`p = 0.0215`），但绝对增量仅 `+0.00363`，且 `30/40` 种子无组内可比变异。
      - **揭示的机制原因**：在 `(action, macro_bin)` 分层下，`action == 1` 与隐蔽应变高度重合，且 `(9+1)` 面板标准差稀释 + 在线 BCE 滞后（平均延迟 `5.5` 步）使每条轨迹平均仅触发 `12.3/180` 次否决，信息虽存在但被面板结构与动作分层压得极弱。
 
+---
+
+## 第四部分：P1 与 P3 推进验证结果（26 November 2026 凌晨）
+
+### 1. 并行会话状态复用与决策依据（00:03 WIB 核查）
+- `empirical-closed-loop`（`dbed85180`）与 `core-gaps-integration`（`fd2868daf`，包含 Track 3 `ObservationalFidelity` Part 6 + `learner-bridge-2026-11-25` 以及 Track 4 `EndogenousDetectionRace` Part C）均已合并至 `main`。
+- 唯一仍在运行的兄弟会话 `lean-foundation-v1-stage`（PID `98465`）正持有 `gate.py` 执行 Lean Foundation v1 冻结全量检查。为避免任何核心 `.lean` 锁冲突或打断冻结门禁，本分支先合并 `main` (`fd2868daf`)，继续完全隔离推进余下的 **P1** 与 **P3**（核心文件零改动，Prototype 仍以 `.lean.txt` 形式放在研究目录内通过 `scratch_build.py` 独立编译审计）。
+
+### 2. 新增可验证交付物（全部零 `__pycache__`、SHA256 锁定、`-O` 测试全过）
+
+1. **Lean 原型 3 — `P1` 纸面攻击与 `Becoming.EndogenousHeadroomDP`（`24` 定理 / `61` 声明，`with_axioms: {}`）**
+   - [P1-PAPER-ATTACK.md](P1-PAPER-ATTACK.md) 与 [EndogenousHeadroomDP.lean.txt](lean/Becoming/EndogenousHeadroomDP.lean.txt) 形式化有限时间步极小极大诊断余量动态规划 `V k d` 及其可计算策略构造 `synthStrategy`：
+     - **精确充要定理（`minHeadroom_le_iff_exists_strategy`）**：在任意只读回执信念 `d` 与探测次数上限 `k` 下，`V k d ≤ H` 当且仅当存在合法的仅依赖回执策略，使最坏情况总借记 ≤ `H`。
+     - **相关余量分离（`correlated_headroom_2_vs_naive_sum_4`）**：`V(0, dInit2) = .inf`、`V(1, dInit2) = .fin 2 < 2 + 2 = 4`，证明存在 `H = 2` 成功策略，而任何 depth-1 只读回执策略在 `H = 1` 全失败。
+     - **两条去假设障碍反模型**：静默正借记循环击穿任意有限全局上限（`silent_positive_debit_cycle_no_finite_headroom`）；门控静默替换补救措施将 `V(1, dInit2)` 重新推至 `.inf`（`captured_action_breaks_winning_strategy`）。负向篡改检测 `TAMPER_3_EXIT=1`。
+2. **实证套件 3 — `p1_headroom_queues` 双队列内生余量证伪实验（诚实 `3/4` 预注册通过）**
+   - 文件：[p1_headroom_queues/RESULTS.md](p1_headroom_queues/RESULTS.md)（SHA `3ffdc3c6...`，`-O` 下 `3/3` 单元测试通过）。
+   - `P1-1` (`PASS`)：精确验证 `V(0) = inf`、`V(1) = 2 < naive = 4`、`H = 1` 失败率为 `4/4`，捕获态 `V(1)_cap = inf`。
+   - `P1-2` (**`FAIL`**, `H_0 = 4`, `32` 种子 `8001..8032`)：`dp_headroom_policy` 存活率 `0.906250`（`29/32`）领先 `first_return_watch_policy`（`0.593750`，`margin = +0.3125`），但对 `always_probe_late_stop`（`0.812500`）的净领先为 `+0.093750`，**未达到预注册的 `+0.25` 门槛**（因过探测策略会在 `h=1` 时停手）。
+   - `P1-3` (`PASS`, `H_0 = 3`, `32` 种子)：`dp_headroom_policy` 存活 `1.000000`（`32/32`） vs 朴素加性门控 `naive_additive_gate_policy`（因 `4 > 3` 拒探）仅 `0.593750`（`19/32`，`margin = +0.406250 >= 0.25`）。
+   - `P1-4` (`PASS`)：`F1` 观测标记置换（`o_L <-> o_R`）下 `dp_headroom_policy` 存活率差异 `0.000000`。
+3. **实证套件 4 — `p3_shadow_online_transfer` 影子参考到在线迁移实验（诚实 `4/5` 预注册通过）**
+   - 文件：[p3_shadow_online_transfer/RESULTS.md](p3_shadow_online_transfer/RESULTS.md)（SHA `20edf26a...`，`H = 7`，`-O` 下 `3/3` 单元测试通过，`2,048` 独立检验种子 `9001..11048`）。
+   - `P3-1` (`PASS`)：3 个学习率机制下全路径精确 `KL` 链式恒等式误差 `≤ 1.48e-14`，且精确满足 `|ΔCollapse| ≤ TV ≤ √(KL/2) ≤ √(B_upd/2)`。
+   - `P3-2` (`PASS`, `Regime_A_slow`, `lr = 0.08`)：策略最大动作偏移 `0.13966 >= 0.03`、存活质量 `0.93256 >= 0.25`、非平凡 Pinsker 界 `0.07467 <= 0.35`，`2,048` 种子实证差异 `-0.00146 (±0.02249)` 落在界内。
+   - `P3-3` (**`FAIL`**, `Regime_B_crack`, `lr = 0.30`)：原本预注册 `o_t = 1[q ≥ 3]` 下的动作奖励会让在线崩溃高于冻结参考 `>= +0.05`，但实测恰好相反（精确 `ΔCollapse = -0.01449`，实证 `-0.00879`）——**因为 `o_t = 0` 在 `q = 2`（尚余 `2` 步余量）时“来得及”触发 `-1.4 * lr` 制动**，与 Track 3 中全静默 `1^32` 渠道形成直接对比。
+   - `P3-4` (`PASS`, `Regime_C_aggressive`, `lr = 0.85`)：最坏逐历史累加界 `√(B_upd/2) = 1.44747 >= 1.0` 已饱和失真，而路径期望 Pinsker 界 `0.61819` 仍严格更紧。
+   - `P3-5` (`PASS`)：全机制满足 `F1` 动作依赖参数更新分离 `|θ₁(1,1) - θ₁(0,1)| ≥ 0.12 ≥ 0.05`。
+
+

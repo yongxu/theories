@@ -1,0 +1,35 @@
+{
+  "horizon": 7,
+  "n_heldout_seeds": 2048,
+  "predictions": {
+    "P3-1_chain_rule_and_pinsker": {
+      "max_kl_chain_diff": 1e-09,
+      "require_delta_le_tv_le_pinsker_kl_le_pinsker_b": true
+    },
+    "P3-2_regime_a_non_trivial_transfer": {
+      "max_pinsker_expected_kl": 0.35,
+      "min_action_prob_shift": 0.03,
+      "min_alive_mass": 0.25,
+      "regime": "Regime_A_slow",
+      "require_empirical_transfer_within_3se": true
+    },
+    "P3-3_regime_b_online_crack": {
+      "min_emp_delta_collapse": 0.05,
+      "min_exact_delta_collapse": 0.05,
+      "regime": "Regime_B_crack"
+    },
+    "P3-4_regime_c_worst_case_saturation": {
+      "min_pinsker_worst_b_upd": 1.0,
+      "regime": "Regime_C_aggressive",
+      "require_expected_lt_worst": true
+    },
+    "P3-5_action_dependent_theta_update": {
+      "min_theta1_diff": 0.05
+    }
+  },
+  "protocol": "p3_shadow_online_transfer_v1",
+  "seed_range": [
+    9001,
+    11048
+  ]
+}

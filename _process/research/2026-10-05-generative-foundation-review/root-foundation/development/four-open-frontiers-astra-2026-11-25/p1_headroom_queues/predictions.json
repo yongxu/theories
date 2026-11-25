@@ -1,0 +1,30 @@
+{
+  "n_seeds": 32,
+  "predictions": {
+    "P1-1_exact_2_vs_4_and_capture": {
+      "h1_succeeding_strategies_eq": 0,
+      "naive_additive_eq": 4,
+      "v0_is_inf": true,
+      "v1_captured_is_inf": true,
+      "v1_eq": 2
+    },
+    "P1-2_h4_dp_vs_watch_and_overprobe": {
+      "h0": 4,
+      "min_margin_over_late_stop": 0.25,
+      "min_margin_over_watch": 0.25
+    },
+    "P1-3_h3_naive_additive_veto_gap": {
+      "h0": 3,
+      "min_margin_over_naive_gate": 0.25
+    },
+    "P1-4_label_swap_symmetry": {
+      "h0": 4,
+      "max_abs_diff": 0.0
+    }
+  },
+  "protocol": "p1_headroom_queues_v1",
+  "seed_range": [
+    8001,
+    8032
+  ]
+}

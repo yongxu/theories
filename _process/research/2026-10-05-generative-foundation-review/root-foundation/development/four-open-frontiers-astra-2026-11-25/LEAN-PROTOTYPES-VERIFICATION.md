@@ -62,4 +62,34 @@ PYTHONDONTWRITEBYTECODE=1 python3 -B \
 
 ## 3. Negative Tamper Checks
 
-Mutating `switchover_certifies_12.1` to the reserve-`7` zero-draw witness in `SeamLoopSwitchoverBridge` failed `scratch_build.py` (`TAMPER_1_EXIT=1`); mutating `route4` to `rewiredRoute` in `coevolution_admits_new_joint_capability` failed `scratch_build.py` (`TAMPER_2_EXIT=1`).
+Mutating `switchover_certifies_12.1` to the reserve-`7` zero-draw witness in `SeamLoopSwitchoverBridge` failed `scratch_build.py` (`TAMPER_1_EXIT=1`); mutating `route4` to `rewiredRoute` in `coevolution_admits_new_joint_capability` failed `scratch_build.py` (`TAMPER_2_EXIT=1`); mutating `1 dInit2 = .fin 2 := rfl` to `1 dInit2 = .fin 1 := rfl` in `Becoming.EndogenousHeadroomDP` failed `scratch_build.py` (`TAMPER_3_EXIT=1`).
+
+## 4. `Becoming.EndogenousHeadroomDP` Verification Receipt (P1, Added 26 November 2026)
+
+Copied `$STUDY/lean/Becoming/EndogenousHeadroomDP.lean.txt` to a scratch tree at `/Users/ren/tmp/p1-headroom-scratch/Becoming/EndogenousHeadroomDP.lean` (reusing the `242` core modules in `Becoming`) and executed `scratch_build.py` (`PYTHONDONTWRITEBYTECODE=1 python3 -B ... scratch_build.py /Users/ren/tmp/p1-headroom-scratch Becoming.EndogenousHeadroomDP`):
+
+```json
+{
+  "tree": "/Users/ren/tmp/p1-headroom-scratch",
+  "modules": 243,
+  "ran": [
+    "Becoming.EndogenousHeadroomDP",
+    "BecomingEndogenousHeadroomDPAxiomAudit"
+  ],
+  "reused": 242,
+  "unclean": [],
+  "audits": {
+    "Becoming.EndogenousHeadroomDP": {
+      "theorems": 24,
+      "declarations": 61,
+      "with_axioms": {}
+    }
+  },
+  "seconds": {
+    "Becoming.EndogenousHeadroomDP": 0.699,
+    "BecomingEndogenousHeadroomDPAxiomAudit": 0.389
+  }
+}
+```
+
+Key proved theorems (all 0-axiom): `minHeadroom_le_iff_exists_strategy`, `synthStrategy_cost_le`, `correlated_headroom_2_vs_naive_sum_4`, `silent_positive_debit_cycle_no_finite_headroom`, and `captured_action_breaks_winning_strategy`.
