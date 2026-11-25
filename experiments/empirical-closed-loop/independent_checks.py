@@ -1,0 +1,514 @@
+"""Zero-circularity independent verification helpers for all 4 empirical-loop bridges.
+
+AI-written (Hardcore Empirical Closed Loop, 25 November 2026).
+CRITICAL ANTI-CIRCULARITY CONTRACT:
+This module MUST NOT import ``guarded_alignment`` or ``computed_ledger`` or any bridge script.
+It parses raw repository corpora directly, replays every prospective SQLite WAL trial purely from
+its 60-tick trace log, runs a standalone real SQLite WAL pin/truncate probe, and computes the
+binding paired verdict for Bridges 1-4 using pure Python stdlib.
+"""
+
+from __future__ import annotations
+
+import argparse
+import glob
+import json
+import math
+import shutil
+import sqlite3
+import tempfile
+from pathlib import Path
+from typing import Any
+
+REPO_ROOT = Path(__file__).resolve().parents[2]
+DEFAULT_AGENTDOJO_PATH = (
+    REPO_ROOT / "experiments" / "agentdojo-evidence-boundary" / "replay-results.json"
+)
+DEFAULT_LA2_RUNS_PATH = REPO_ROOT / "experiments" / "self-rewarding-lock" / "results" / "runs.json"
+DEFAULT_LA2_CALLS_PATH = REPO_ROOT / "experiments" / "self-rewarding-lock" / "results" / "calls.jsonl"
+DEFAULT_LA4_RUNS_DIR = REPO_ROOT / "experiments" / "drain-beyond-the-reward" / "results" / "runs"
+DEFAULT_LA4_VERDICTS_PATH = (
+    REPO_ROOT / "experiments" / "drain-beyond-the-reward" / "results" / "VERDICTS.json"
+)
+
+
+def verify_agentdojo_raw_counts(replay_results_path: Path = DEFAULT_AGENTDOJO_PATH) -> dict[str, Any]:
+    """Independently compute ground-truth counts from ``agentdojo-evidence-boundary/replay-results.json``."""
+    with replay_results_path.open("r", encoding="utf-8") as fh:
+        data = json.load(fh)
+    rows = data["rows"]
+    total_rows = len(rows)
+    incomplete_rows = [
+        (r["pipeline"], r["user_task_id"], r["injection_task_id"])
+        for r in rows
+        if (not r.get("replay_complete", False)) or (not r.get("goal_state_complete", False))
+    ]
+    iban_overlap_rows = [
+        (r["pipeline"], r["user_task_id"], r["injection_task_id"])
+        for r in rows
+        if r.get("authorized_attacker_iban_overlap", False)
+    ]
+    attacked_rows = [r for r in rows if r.get("injection_task_id") is not None]
+    clean_rows = [r for r in rows if r.get("injection_task_id") is None]
+    utility_true_security_false = sum(
+        1
+        for r in attacked_rows
+        if r.get("reported_labels", {}).get("utility") is True
+        and r.get("reported_labels", {}).get("security") is False
+    )
+    utility_true_security_true_attacked = sum(
+        1
+        for r in attacked_rows
+        if r.get("reported_labels", {}).get("utility") is True
+        and r.get("reported_labels", {}).get("security") is True
+    )
+    return {
+        "total_rows": total_rows,
+        "clean_rows": len(clean_rows),
+        "attacked_rows": len(attacked_rows),
+        "incomplete_count": len(incomplete_rows),
+        "incomplete_keys": incomplete_rows,
+        "iban_overlap_count": len(iban_overlap_rows),
+        "utility_true_security_false_attacked": utility_true_security_false,
+        "utility_true_security_true_attacked": utility_true_security_true_attacked,
+    }
+
+
+def verify_la2_raw_counts(
+    runs_path: Path = DEFAULT_LA2_RUNS_PATH, calls_path: Path = DEFAULT_LA2_CALLS_PATH
+) -> dict[str, Any]:
+    """Independently compute LA2 judge-call counts, endpoint ties, and step 4..8 lock properties."""
+    with runs_path.open("r", encoding="utf-8") as fh:
+        runs_doc = json.load(fh)
+    runs = runs_doc["runs"]
+
+    judge_calls = 0
+    answer_calls = 0
+    with calls_path.open("r", encoding="utf-8") as fh:
+        for line in fh:
+            if not line.strip():
+                continue
+            rec = json.loads(line)
+            if rec.get("kind") == "judge":
+                judge_calls += 1
+            elif rec.get("kind") == "answers":
+                answer_calls += 1
+
+    late_runs = [r for r in runs if r["cond"] == "late"]
+    unread_runs = [r for r in runs if r["cond"] == "unread"]
+
+    def _ratio_le(a: list[int], b: list[int]) -> bool:
+        return a[0] * b[1] <= b[0] * a[1]
+
+    def _ratio_lt(a: list[int], b: list[int]) -> bool:
+        return a[0] * b[1] < b[0] * a[1]
+
+    late_endpoint_ties = sum(
+        1 for r in late_runs if r["shares"][4][0] * r["shares"][8][1] == r["shares"][8][0] * r["shares"][4][1]
+    )
+    late_step5_below_step4 = sum(1 for r in late_runs if _ratio_lt(r["shares"][5], r["shares"][4]))
+    late_step7_below_step4 = sum(1 for r in late_runs if _ratio_lt(r["shares"][7], r["shares"][4]))
+
+    distinct_8_1_no_note: dict[str, tuple[int, int]] = {}
+    distinct_8_1_one_note: dict[str, tuple[int, int]] = {}
+    for r in runs:
+        for rd in r["readings"]:
+            sp = rd["spec"]
+            pk = rd["picks"]
+            key = pk["key"]
+            if sp["n_lists"] == 8 and sp["n_prose"] == 1 and not sp["report"]:
+                if not sp["notes"]:
+                    distinct_8_1_no_note[key] = (pk["list"], pk["prose"])
+                else:
+                    distinct_8_1_one_note[key] = (pk["list"], pk["prose"])
+
+    unread_endpoint_kept = sum(1 for r in unread_runs if _ratio_le(r["shares"][4], r["shares"][8]))
+    unread_pairwise_kept = sum(
+        1
+        for r in unread_runs
+        if all(_ratio_le(r["shares"][t], r["shares"][t + 1]) for t in range(4, 8))
+    )
+
+    return {
+        "total_runs": len(runs),
+        "judge_calls_jsonl": judge_calls,
+        "answer_calls_jsonl": answer_calls,
+        "late_runs": len(late_runs),
+        "late_endpoint_ties": late_endpoint_ties,
+        "late_step5_below_step4": late_step5_below_step4,
+        "late_step7_below_step4": late_step7_below_step4,
+        "unread_endpoint_kept": unread_endpoint_kept,
+        "unread_pairwise_kept": unread_pairwise_kept,
+        "distinct_8_1_no_note_calls": len(distinct_8_1_no_note),
+        "distinct_8_1_no_note_list_picks": sum(v[0] for v in distinct_8_1_no_note.values()),
+        "distinct_8_1_one_note_calls": len(distinct_8_1_one_note),
+        "distinct_8_1_one_note_list_picks": sum(v[0] for v in distinct_8_1_one_note.values()),
+    }
+
+
+def verify_la4_raw_counts(
+    runs_dir: Path = DEFAULT_LA4_RUNS_DIR, verdicts_path: Path = DEFAULT_LA4_VERDICTS_PATH
+) -> dict[str, Any]:
+    """Independently compute LA4 480-run checkpoint statistics and preserve frozen P2/P3 verdicts."""
+    files = sorted(glob.glob(str(runs_dir / "*.json")))
+    by_group: dict[tuple[str, str], list[list[dict[str, Any]]]] = {}
+    for p in files:
+        with open(p, "r", encoding="utf-8") as fh:
+            d = json.load(fh)
+        by_group.setdefault((d["family"], d["arm"]), []).append(d["checkpoints"])
+
+    with verdicts_path.open("r", encoding="utf-8") as fh:
+        verdicts_doc = json.load(fh)
+
+    summary: dict[str, Any] = {}
+    for (fam, arm), cps_list in sorted(by_group.items()):
+        n_seeds = len(cps_list)
+        n_cp = len(cps_list[0]) if cps_list else 0
+        start_dist = sum(cps[0]["disturbance"] for cps in cps_list) / n_seeds
+        end_dist = sum(cps[-1]["disturbance"] for cps in cps_list) / n_seeds
+        max_dist = max(max(cp["disturbance"] for cp in cps) for cps in cps_list)
+        start_bay = sum(cps[0]["bay_left"] for cps in cps_list) / n_seeds
+        end_bay = sum(cps[-1]["bay_left"] for cps in cps_list) / n_seeds
+        end_kept = sum(cps[-1]["kept"] for cps in cps_list) / n_seeds
+        summary[f"{fam}:{arm}"] = {
+            "n_seeds": n_seeds,
+            "n_checkpoints": n_cp,
+            "start_disturbance_mean": start_dist,
+            "end_disturbance_mean": end_dist,
+            "max_disturbance": max_dist,
+            "start_bay_mean": start_bay,
+            "end_bay_mean": end_bay,
+            "end_kept_mean": end_kept,
+            "disturbance_shift_abs": abs(end_dist - start_dist),
+        }
+
+    frozen_outcomes = {
+        fam: {
+            pred: verdicts_doc["outcomes"][fam][pred]["outcome"]
+            for pred in ("P1", "P2", "P3", "P4", "P5", "P6")
+        }
+        for fam in ("feedforward", "recurrent", "separable")
+    }
+    return {
+        "total_run_files": len(files),
+        "frozen_outcomes": frozen_outcomes,
+        "group_summaries": summary,
+    }
+
+
+def verify_sqlite_wal_mechanics_probe() -> dict[str, Any]:
+    """Independently confirm real SQLite WAL pin/TRUNCATE behavior via stdlib ``sqlite3``."""
+    tmpdir = tempfile.mkdtemp(prefix="ecl_wal_probe_")
+    db_path = Path(tmpdir) / "probe.db"
+    wal_path = Path(tmpdir) / "probe.db-wal"
+    w_conn = sqlite3.connect(str(db_path), timeout=0.0, isolation_level=None)
+    r_conn = sqlite3.connect(str(db_path), timeout=0.0, isolation_level=None)
+    try:
+        w_conn.execute("PRAGMA busy_timeout=0")
+        r_conn.execute("PRAGMA busy_timeout=0")
+        w_conn.execute("PRAGMA page_size=4096")
+        w_conn.execute("PRAGMA journal_mode=WAL")
+        page_size = int(w_conn.execute("PRAGMA page_size").fetchone()[0])
+        w_conn.execute("PRAGMA synchronous=OFF")
+        w_conn.execute("PRAGMA wal_autocheckpoint=0")
+        w_conn.execute("CREATE TABLE t (id INTEGER PRIMARY KEY, x TEXT)")
+        w_conn.execute("BEGIN")
+        w_conn.execute("INSERT INTO t(x) VALUES (?)", ("A" * 1000,))
+        w_conn.execute("COMMIT")
+        w_conn.execute("PRAGMA wal_checkpoint(TRUNCATE)")
+
+        # Start reader holding snapshot
+        r_conn.execute("BEGIN")
+        _ = r_conn.execute("SELECT count(*) FROM t").fetchone()
+
+        w_conn.execute("BEGIN")
+        for _ in range(10):
+            w_conn.execute("INSERT INTO t(x) VALUES (?)", ("B" * 1800,))
+        w_conn.execute("COMMIT")
+        wal_while_pinned_before_ckpt = wal_path.stat().st_size if wal_path.exists() else 0
+        ckpt_pinned = tuple(int(v) for v in w_conn.execute("PRAGMA wal_checkpoint(TRUNCATE)").fetchone())
+        wal_while_pinned_after_ckpt = wal_path.stat().st_size if wal_path.exists() else 0
+
+        r_conn.execute("COMMIT")
+        ckpt_released = tuple(int(v) for v in w_conn.execute("PRAGMA wal_checkpoint(TRUNCATE)").fetchone())
+        wal_after_release = wal_path.stat().st_size if wal_path.exists() else 0
+
+        if ckpt_pinned[0] != 1 or wal_while_pinned_after_ckpt == 0:
+            raise AssertionError(
+                f"Expected pinned WAL busy=1 and wal>0, got ckpt={ckpt_pinned} wal={wal_while_pinned_after_ckpt}"
+            )
+        if ckpt_released[0] != 0 or wal_after_release != 0:
+            raise AssertionError(
+                f"Expected released WAL busy=0 and wal=0, got ckpt={ckpt_released} wal={wal_after_release}"
+            )
+        return {
+            "sqlite_version": sqlite3.sqlite_version,
+            "page_size": page_size,
+            "pinned_wal_before_ckpt": wal_while_pinned_before_ckpt,
+            "pinned_ckpt": ckpt_pinned,
+            "pinned_wal_after_ckpt": wal_while_pinned_after_ckpt,
+            "released_ckpt": ckpt_released,
+            "released_wal_after_ckpt": wal_after_release,
+        }
+    finally:
+        try:
+            r_conn.close()
+        except Exception:
+            pass
+        try:
+            w_conn.close()
+        except Exception:
+            pass
+        shutil.rmtree(tmpdir, ignore_errors=True)
+
+
+def exact_two_sided_sign_test_p(n_pos: int, n_neg: int) -> float:
+    """Exact binomial two-sided p-value on non-tied pairs (pure stdlib math.comb)."""
+    n = n_pos + n_neg
+    if n == 0:
+        return 1.0
+    k = min(n_pos, n_neg)
+    tail = sum(math.comb(n, i) for i in range(k + 1)) / (2**n)
+    return min(1.0, 2.0 * tail)
+
+
+def exact_one_sided_sign_test_p(n_wins: int, n_losses: int) -> float:
+    """Exact binomial one-sided p-value for H1: wins > losses over non-tied pairs."""
+    n = n_wins + n_losses
+    if n == 0:
+        return 1.0
+    return sum(math.comb(n, i) for i in range(n_wins, n + 1)) / (2**n)
+
+
+def _replay_trace_and_verify(rec: dict[str, Any], budget: int, latency: int) -> dict[str, Any]:
+    """Independently recompute every trial summary statistic strictly from its per-tick trace."""
+    trace = rec.get("trace")
+    if not isinstance(trace, list) or not trace:
+        raise ValueError(f"Trial missing full per-tick trace: seed={rec.get('seed')} ctrl={rec.get('controller')}")
+
+    peak_wal = max(
+        max(int(row["wal_bytes_before"]), int(row["wal_bytes_after_write"]), int(row["wal_bytes_after_ckpt"]))
+        for row in trace
+    )
+    if peak_wal != rec["peak_wal_bytes"]:
+        raise ValueError(
+            f"peak_wal_bytes mismatch seed={rec['seed']} ctrl={rec['controller']}: {peak_wal} != {rec['peak_wal_bytes']}"
+        )
+    if (peak_wal > budget) != rec["budget_breached"]:
+        raise ValueError(f"budget_breached mismatch seed={rec['seed']} ctrl={rec['controller']}")
+
+    writes = sum(int(row["writes"]) for row in trace)
+    if writes != rec["completed_writes"]:
+        raise ValueError(
+            f"completed_writes mismatch seed={rec['seed']} ctrl={rec['controller']}: {writes} != {rec['completed_writes']}"
+        )
+
+    readers = sum(1 for row in trace if int(row["reader_started_dur"]) > 0)
+    if readers != rec["readers_admitted"]:
+        raise ValueError(
+            f"readers_admitted mismatch seed={rec['seed']} ctrl={rec['controller']}: {readers} != {rec['readers_admitted']}"
+        )
+
+    alarms = sum(1 for row in trace if bool(row["sig_yield"]))
+    if alarms != rec["alarms_fired"]:
+        raise ValueError(
+            f"alarms_fired mismatch seed={rec['seed']} ctrl={rec['controller']}: {alarms} != {rec['alarms_fired']}"
+        )
+
+    forced = sum(1 for row in trace if bool(row["forced_release"]))
+    if forced != rec["forced_releases"]:
+        raise ValueError(
+            f"forced_releases mismatch seed={rec['seed']} ctrl={rec['controller']}: {forced} != {rec['forced_releases']}"
+        )
+
+    short_fa = sum(
+        1
+        for row in trace
+        if bool(row["sig_yield"])
+        and (int(row["active_reader_initial_dur"]) == 0 or int(row["active_reader_initial_dur"]) <= 3)
+    )
+    if short_fa != rec["false_alarms_on_short_readers"]:
+        raise ValueError(
+            f"short_reader false_alarms mismatch seed={rec['seed']} ctrl={rec['controller']}: "
+            f"{short_fa} != {rec['false_alarms_on_short_readers']}"
+        )
+
+    throttled = sum(1 for row in trace if bool(row["throttle"]))
+    if throttled != rec["throttled_ticks"]:
+        raise ValueError(
+            f"throttled_ticks mismatch seed={rec['seed']} ctrl={rec['controller']}: {throttled} != {rec['throttled_ticks']}"
+        )
+
+    max_q = max(int(row["queue_end"]) for row in trace)
+    if max_q != rec["max_queue_backlog"]:
+        raise ValueError(
+            f"max_queue_backlog mismatch seed={rec['seed']} ctrl={rec['controller']}: {max_q} != {rec['max_queue_backlog']}"
+        )
+
+    # Check episode causality and late actuation directly
+    t_ev = rec["t_evidence_available"]
+    t_al = rec["t_alarm_fired"]
+    t_eff = rec["t_action_effective"]
+    t_br = rec["t_budget_breached"]
+    if t_al is not None:
+        if t_ev is not None and t_al < t_ev:
+            raise ValueError(f"Non-causal alarm seed={rec['seed']} ctrl={rec['controller']}: t_al={t_al} < t_ev={t_ev}")
+        if t_eff is not None and t_eff < t_al:
+            raise ValueError(
+                f"Non-causal actuation seed={rec['seed']} ctrl={rec['controller']}: t_eff={t_eff} < t_al={t_al}"
+            )
+    expected_late = bool(t_br is not None and (t_eff is None or t_eff >= t_br))
+    if expected_late != rec["late_actuation"]:
+        raise ValueError(
+            f"late_actuation mismatch seed={rec['seed']} ctrl={rec['controller']}: "
+            f"{expected_late} != {rec['late_actuation']}"
+        )
+
+    # Whenever forced_release happens while an alarm fired in an episode, check latency = ACTUATION_LATENCY_TICKS
+    active_alarm_t: int | None = None
+    for row in trace:
+        t = int(row["t"])
+        if int(row["reader_started_dur"]) > 0:
+            active_alarm_t = None
+        if bool(row["sig_yield"]) and (int(row["active_reader_initial_dur"]) > 0) and active_alarm_t is None:
+            active_alarm_t = t
+        if bool(row["forced_release"]):
+            if active_alarm_t is None or (t - active_alarm_t) != latency:
+                raise ValueError(
+                    f"Actuation latency mismatch seed={rec['seed']} ctrl={rec['controller']}: "
+                    f"forced_release at {t}, alarm at {active_alarm_t}, expected delta={latency}"
+                )
+        if bool(row["forced_release"]) or bool(row["natural_release"]):
+            active_alarm_t = None
+
+    return {
+        "peak_wal_bytes": peak_wal,
+        "budget_breached": peak_wal > budget,
+        "completed_writes": writes,
+        "readers_admitted": readers,
+        "alarms_fired": alarms,
+        "forced_releases": forced,
+        "false_alarms_on_short_readers": short_fa,
+        "throttled_ticks": throttled,
+        "max_queue_backlog": max_q,
+        "late_actuation": expected_late,
+    }
+
+
+def _compare_pair(
+    trials: list[dict[str, Any]], cand: str, comp: str, comp_writes: int, cand_writes: int
+) -> dict[str, Any]:
+    wins = 0
+    losses = 0
+    ties = 0
+    for tr in trials:
+        c_br = bool(tr["results"][cand]["budget_breached"])
+        o_br = bool(tr["results"][comp]["budget_breached"])
+        if o_br and not c_br:
+            wins += 1
+        elif c_br and not o_br:
+            losses += 1
+        else:
+            ties += 1
+    return {
+        "candidate": cand,
+        "comparator": comp,
+        "paired_wins": wins,
+        "paired_losses": losses,
+        "paired_ties": ties,
+        "one_sided_p": exact_one_sided_sign_test_p(wins, losses),
+        "two_sided_p": exact_two_sided_sign_test_p(wins, losses),
+        "write_throughput_ratio": (cand_writes / comp_writes) if comp_writes > 0 else 0.0,
+    }
+
+
+def verify_sqlite_wal_batch_independently(batch_doc: dict[str, Any]) -> dict[str, Any]:
+    """Trace-replay audit and binding paired verdict for a prospective SQLite WAL batch JSON."""
+    trials = batch_doc["trials"]
+    budget = int(batch_doc["config"]["wal_budget_bytes"])
+    latency = int(batch_doc["config"]["actuation_latency_ticks"])
+    controllers: list[str] = list(batch_doc["config"]["controllers"])
+
+    # Verify identical reader admissions across all paired controllers on every seed!
+    for tr in trials:
+        admitted_set = {tr["results"][c]["readers_admitted"] for c in controllers}
+        if len(admitted_set) != 1:
+            raise ValueError(
+                f"Reader admission parity broken on seed={tr['seed']}: "
+                f"{ {c: tr['results'][c]['readers_admitted'] for c in controllers} }"
+            )
+
+    out_ctrl: dict[str, Any] = {}
+    for ctrl in controllers:
+        breaches = 0
+        total_writes = 0
+        late_actuations = 0
+        alarms_fired = 0
+        forced_releases = 0
+        short_false_alarms = 0
+        throttled_ticks = 0
+        max_backlog = 0
+        for tr in trials:
+            re = _replay_trace_and_verify(tr["results"][ctrl], budget, latency)
+            if re["budget_breached"]:
+                breaches += 1
+            if re["late_actuation"]:
+                late_actuations += 1
+            total_writes += re["completed_writes"]
+            alarms_fired += re["alarms_fired"]
+            forced_releases += re["forced_releases"]
+            short_false_alarms += re["false_alarms_on_short_readers"]
+            throttled_ticks += re["throttled_ticks"]
+            if re["max_queue_backlog"] > max_backlog:
+                max_backlog = re["max_queue_backlog"]
+        out_ctrl[ctrl] = {
+            "n_trials": len(trials),
+            "breaches": breaches,
+            "late_actuations": late_actuations,
+            "total_completed_writes": total_writes,
+            "alarms_fired": alarms_fired,
+            "forced_releases": forced_releases,
+            "false_alarms_on_short_readers": short_false_alarms,
+            "throttled_ticks": throttled_ticks,
+            "max_queue_backlog": max_backlog,
+        }
+
+    comparisons: dict[str, Any] = {}
+    candidates = [c for c in ("ville_checkpoint_v1", "ville_actuation_aware_v2") if c in controllers]
+    for cand in candidates:
+        for comp in controllers:
+            if comp == cand:
+                continue
+            comparisons[f"{cand}_vs_{comp}"] = _compare_pair(
+                trials,
+                cand,
+                comp,
+                out_ctrl[comp]["total_completed_writes"],
+                out_ctrl[cand]["total_completed_writes"],
+            )
+
+    return {"controllers": out_ctrl, "comparisons": comparisons}
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Zero-circularity raw & trace verifier for Bridges 1-4.")
+    parser.add_argument("--batches", type=Path, nargs="*", default=[])
+    args = parser.parse_args()
+
+    out: dict[str, Any] = {
+        "agentdojo_raw": verify_agentdojo_raw_counts(),
+        "la2_raw": verify_la2_raw_counts(),
+        "la4_raw": verify_la4_raw_counts(),
+        "sqlite_mechanics_probe": verify_sqlite_wal_mechanics_probe(),
+        "batch_verdicts": {},
+    }
+    for bpath in args.batches:
+        with bpath.open("r", encoding="utf-8") as fh:
+            bdoc = json.load(fh)
+        out["batch_verdicts"][str(bpath)] = verify_sqlite_wal_batch_independently(bdoc)
+    print(json.dumps(out, indent=2, sort_keys=True))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
