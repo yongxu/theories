@@ -11,7 +11,17 @@ import unittest
 
 HERE = Path(__file__).resolve().parent
 REPO_ROOT = HERE.parent.parent
-CLEAN_SRC = HERE / "lean-pillar-a" / "Becoming" / "OpenEndedComposition.lean"
+CLEAN_SRC = (
+    REPO_ROOT
+    / "experiments"
+    / "integrated-correction"
+    / "general-framework"
+    / "generative-basis"
+    / "lean"
+    / "becoming"
+    / "Becoming"
+    / "OpenEndedComposition.lean"
+)
 SCRATCH_BUILD = (
     REPO_ROOT
     / "experiments"
@@ -58,32 +68,31 @@ def run_tampered_source(mutated_text: str) -> tuple[int, str, dict | None]:
 class TestPillarATampers(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
-        assert CLEAN_SRC.is_file(), f"Missing Lean source: {CLEAN_SRC}"
-        assert SCRATCH_BUILD.is_file(), f"Missing scratch_build.py: {SCRATCH_BUILD}"
+        if not CLEAN_SRC.is_file():
+            raise AssertionError(f"Missing Lean source: {CLEAN_SRC}")
+        if not SCRATCH_BUILD.is_file():
+            raise AssertionError(f"Missing scratch_build.py: {SCRATCH_BUILD}")
         cls.base_text = CLEAN_SRC.read_text(encoding="utf-8")
 
     def test_tamper_1_weaken_pullback_anchor(self) -> None:
-        target = "  scope_pullback : ∀ s, scope₁ s = true → scope₂ s = true ∧ xc₁ s ≤ xc₂ s"
-        replacement = "  scope_pullback : ∀ s, scope₁ s = true → True"
+        target = "  scope_pullback : ∀ s, F.scope e s = true → F.scope e' s = true ∧ F.x_crit e s ≤ F.x_crit e' s"
+        replacement = "  scope_pullback : ∀ s, F.scope e s = true → True"
         self.assertIn(target, self.base_text)
         mutated = self.base_text.replace(target, replacement, 1)
         rc, out, _ = run_tampered_source(mutated)
-        self.assertNotEqual(rc, 0, f"Weakening PullbackMono unexpectedly passed:\n{out}")
+        self.assertNotEqual(rc, 0, f"Weakening AnchorStep.scope_pullback unexpectedly passed:\n{out}")
 
     def test_tamper_2_drop_upgrade_live_headroom(self) -> None:
-        target = (
-            "      (∀ site, F.scope e' site = true →\n"
-            "        F.x_crit e' site + (F.c e').eta p' * (F.sitePreCap e' site + F.envCap e' site) ≤ st.1 site) ∧"
-        )
-        replacement = "      True ∧"
+        target = "  headroom : F.Headroom e' p' x"
+        replacement = "  headroom : True"
         self.assertIn(target, self.base_text)
         mutated = self.base_text.replace(target, replacement, 1)
         rc, out, _ = run_tampered_source(mutated)
-        self.assertNotEqual(rc, 0, f"Dropping upgrade live headroom unexpectedly passed:\n{out}")
+        self.assertNotEqual(rc, 0, f"Dropping EpochHandoffGate.headroom unexpectedly passed:\n{out}")
 
     def test_tamper_3_flip_concurrent_collapse_claim(self) -> None:
-        target = "    ¬ Viability.Kernel (pairProcess 4 4 wA wB) (pairGuard 4 4) (fun _ => 8, pairInit) := by"
-        replacement = "    Viability.Kernel (pairProcess 4 4 wA wB) (pairGuard 4 4) (fun _ => 8, pairInit) := by"
+        target = "    ¬ Viability.Kernel (pairProcess 4 4 wA wB) (pairGuard 4 4) (pairStart 8) :="
+        replacement = "    Viability.Kernel (pairProcess 4 4 wA wB) (pairGuard 4 4) (pairStart 8) :="
         self.assertIn(target, self.base_text)
         mutated = self.base_text.replace(target, replacement, 1)
         rc, out, _ = run_tampered_source(mutated)
@@ -92,22 +101,15 @@ class TestPillarATampers(unittest.TestCase):
     def test_tamper_4_inject_sorry_flagged_in_audit(self) -> None:
         target = (
             "theorem concurrent_evolve_collapses (wA wB : Nat) :\n"
-            "    ¬ Viability.Kernel (pairProcess 4 4 wA wB) (pairGuard 4 4) (fun _ => 8, pairInit) := by\n"
-            "  intro hKern\n"
-            "  let st₁ := PolyComposition.polyClosedStep (pairComp 4 4) pairRoute (pairObs wA wB) pairChannel\n"
-            "    G_shared (fun _ _ => 0) (fun _ => 8, pairInit) ((), ((), ()))\n"
-            "  have hStep : (pairProcess 4 4 wA wB).step (fun _ => 8, pairInit)\n"
-            "      ((), ⟨((), ()), ((), ())⟩) st₁ :=\n"
-            "    ⟨rfl, trivial, fun _ => ⟨trivial, trivial⟩, rfl⟩\n"
-            "  have hBad := hKern st₁ (Reach.of_step hStep)\n"
-            "  have hZero : st₁.1 () = 0 := rfl\n"
-            "  have hGe3 : 3 ≤ st₁.1 () := hBad.1 ()\n"
-            "  rw [hZero] at hGe3\n"
-            "  exact Nat.not_le_of_gt (by decide : 0 < 3) hGe3"
+            "    ¬ Viability.Kernel (pairProcess 4 4 wA wB) (pairGuard 4 4) (pairStart 8) :=\n"
+            "  fun kern =>\n"
+            "    have step : (pairProcess 4 4 wA wB).step (pairStart 8) ((), ⟨((), ()), ((), ())⟩) _ :=\n"
+            "      ⟨rfl, trivial, fun _ => ⟨trivial, trivial⟩, rfl⟩\n"
+            "    Nat.not_succ_le_zero 2 ((kern _ (Reach.of_step step)).1 ())"
         )
         replacement = (
             "theorem concurrent_evolve_collapses (wA wB : Nat) :\n"
-            "    ¬ Viability.Kernel (pairProcess 4 4 wA wB) (pairGuard 4 4) (fun _ => 8, pairInit) := by\n"
+            "    ¬ Viability.Kernel (pairProcess 4 4 wA wB) (pairGuard 4 4) (pairStart 8) := by\n"
             "  sorry"
         )
         self.assertIn(target, self.base_text)

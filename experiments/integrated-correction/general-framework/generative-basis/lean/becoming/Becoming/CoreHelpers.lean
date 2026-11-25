@@ -145,8 +145,43 @@ theorem natBlt_false_iff {a b : Nat} : Nat.blt a b = false ↔ b ≤ a :=
   ⟨fun h => (Nat.lt_or_ge a b).elim (fun lt => Bool.noConfusion ((natBlt_true_iff.mpr lt).symm.trans h)) id,
    fun le => Naturals.ble_false_of_lt (Nat.lt_succ_of_le le)⟩
 
+theorem natBle_true_iff (a b : Nat) : Nat.ble a b = true ↔ a ≤ b :=
+  ⟨Nat.le_of_ble_eq_true, Nat.ble_eq_true_of_le⟩
+
+theorem natBle_false_iff (a b : Nat) : Nat.ble a b = false ↔ b < a :=
+  ⟨fun h => (Nat.lt_or_ge b a).elim id
+      (fun le => Bool.noConfusion ((Nat.ble_eq_true_of_le le).symm.trans h)),
+   fun lt => Naturals.ble_false_of_lt lt⟩
+
 theorem natBeq_true_iff {a b : Nat} : Nat.beq a b = true ↔ a = b :=
   ⟨Nat.eq_of_beq_eq_true, fun same => same ▸ beq_self a⟩
+
+def boolEq : Bool → Bool → Bool
+  | true, true => true
+  | false, false => true
+  | true, false => false
+  | false, true => false
+
+theorem boolEq_refl : ∀ (a : Bool), boolEq a a = true
+  | true => rfl
+  | false => rfl
+
+theorem boolEq_true_iff : ∀ (a b : Bool), boolEq a b = true ↔ a = b
+  | true, true => ⟨fun _ => rfl, fun _ => rfl⟩
+  | false, false => ⟨fun _ => rfl, fun _ => rfl⟩
+  | true, false => ⟨fun h => Bool.noConfusion h, fun h => Bool.noConfusion h⟩
+  | false, true => ⟨fun h => Bool.noConfusion h, fun h => Bool.noConfusion h⟩
+
+theorem boolEq_false_iff : ∀ (a b : Bool), boolEq a b = false ↔ a ≠ b
+  | true, true => ⟨fun h => Bool.noConfusion h, fun ne => absurd rfl ne⟩
+  | false, false => ⟨fun h => Bool.noConfusion h, fun ne => absurd rfl ne⟩
+  | true, false => ⟨fun _ h => Bool.noConfusion h, fun _ => rfl⟩
+  | false, true => ⟨fun _ h => Bool.noConfusion h, fun _ => rfl⟩
+
+def unitEq (_ _ : Unit) : Bool := true
+
+theorem unitEq_true_iff : ∀ (a b : Unit), unitEq a b = true ↔ a = b
+  | (), () => ⟨fun _ => rfl, fun _ => rfl⟩
 
 theorem bool_or_false_left (b : Bool) : (false || b) = b := rfl
 

@@ -9,8 +9,8 @@ did not compile: about a hundred errors, its build only looking stalled once its
 closed). Working
 names (`TransformsAcrossEpochs`, `EpochFamily`, `EpochCert`, `EpochTotal`, `EpochHandoffGate`,
 `epochProcess`, `SwitchoverHandoffGate`, `switchoverEpochProcess`) are this module's. Every
-declaration has an empty axiom report (scratch build, 24–25 November 2026: 122 theorems,
-237 declarations, no axioms, no warnings).
+declaration has an empty axiom report (scratch build, 24–25 November 2026: 123 theorems,
+238 declarations, no axioms, no warnings).
 
 `Becoming.TransformsViably` fixes one capability reading `cap` and one safety predicate `Safe` for
 all time, and `Becoming.PolyComposition.anchored_selfMod_viable` fixes one envelope
@@ -116,13 +116,11 @@ theorem altBool_succ_of_false {t : Nat} (h : altBool t = false) : altBool (t + 1
 theorem altBool_succ_of_true {t : Nat} (h : altBool t = true) : altBool (t + 1) = false :=
   congrArg (fun b => !b) h
 
-theorem bool_or_of_left : ∀ {a : Bool} (b : Bool), a = true → (a || b) = true
-  | true, _, _ => rfl
-  | false, _, h => nomatch h
+theorem bool_or_of_left {a : Bool} (b : Bool) (h : a = true) : (a || b) = true :=
+  ListTests.or_true_iff.mpr (.inl h)
 
-theorem bool_or_of_right : ∀ (a : Bool) {b : Bool}, b = true → (a || b) = true
-  | a, true, _ => CoreHelpers.bool_or_true_right a
-  | _, false, h => nomatch h
+theorem bool_or_of_right (a : Bool) {b : Bool} (h : b = true) : (a || b) = true :=
+  ListTests.or_true_iff.mpr (.inr h)
 
 /-- Effective floor: `x_crit s` on in-scope sites, `0` elsewhere. -/
 def effCrit {Site : Type} (scope : Site → Bool) (x_crit : Site → Nat) (s : Site) : Nat :=
@@ -1825,6 +1823,35 @@ theorem pair_viable_of_headroom (preA preB wA wB x₀ : Nat)
       show 3 + 1 * (preA + preB) ≤ x₀
       rw [Nat.one_mul]
       exact hInit)
+
+/-- Explicit first-tick step witness confirming both `preA` and `preB` execute on tick 0 while
+either sensor firing (`x₀ < wA ∨ x₀ < wB`) clears both lag bits to `(0, 0)`. -/
+theorem pair_first_tick_witness (preA preB wA wB x₀ : Nat) (hWarn : x₀ < wA ∨ x₀ < wB) :
+    (agent preA).drawExt ⟨(), 1⟩ () = preA ∧
+    (agent preB).drawExt ⟨(), 1⟩ () = preB ∧
+    ∃ x₁,
+      (pairProcess preA preB wA wB).step (pairStart x₀) ((), ⟨((), ()), ((), ())⟩)
+        (x₁, ⟨((), ()), (0, 0)⟩) ∧
+      x₁ () = RegimeMargin.Coupled.Indexed.step RegimeMargin.Drawn.whole selfGain
+        (fun _ => preA + preB) (fun _ => x₀) () := by
+  have hOr : (Nat.blt x₀ wA || Nat.blt x₀ wB) = true :=
+    match hWarn with
+    | .inl hA => bool_or_of_left _ (CoreHelpers.natBlt_true_iff.mpr hA)
+    | .inr hB => bool_or_of_right _ (CoreHelpers.natBlt_true_iff.mpr hB)
+  refine ⟨rfl, rfl, _, ⟨rfl, trivial, fun _ => ⟨trivial, trivial⟩, ?_⟩, rfl⟩
+  show
+    (RegimeMargin.Coupled.Indexed.step RegimeMargin.Drawn.whole selfGain
+      (fun site => polySiteDraw (pairComp preA preB) pairRoute ⟨((), ()), (1, 1)⟩ site + 0)
+      (fun _ => x₀),
+     (⟨((), ()), (0, 0)⟩ : Σ _ : Unit × Unit, Nat × Nat)) =
+    (RegimeMargin.Coupled.Indexed.step RegimeMargin.Drawn.whole selfGain
+      (fun site => polySiteDraw (pairComp preA preB) pairRoute ⟨((), ()), (1, 1)⟩ site + 0)
+      (fun _ => x₀),
+     (⟨((), ()),
+       (if (Nat.blt x₀ wA || Nat.blt x₀ wB) then 0 else 1,
+        if (Nat.blt x₀ wA || Nat.blt x₀ wB) then 0 else 1)⟩ : Σ _ : Unit × Unit, Nat × Nat))
+  rw [hOr]
+  rfl
 
 /-- **Solo `A`.** At `x₀ = 8`, `A` drawing `4` beside `B` at `1` stays viable forever, and `A`'s
 draw on the first tick is `4`. -/
