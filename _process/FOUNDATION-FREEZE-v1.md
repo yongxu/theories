@@ -1,6 +1,6 @@
 # Lean Foundation v1 Freeze Charter
 
-*AI-written specification charter (`25 November 2026`, anchored off `main` `fd2868daf`, combined core receipt `becoming-checks/20261125T164925.655117Z`). Machine-checkable companion: [`FOUNDATION-FREEZE-v1.json`](FOUNDATION-FREEZE-v1.json). Verified by [`check_foundation_freeze.py`](../tools/research/check_foundation_freeze.py) and [`test_foundation_freeze.py`](../tools/research/tests/test_foundation_freeze.py). Read [`AGENTS.md`](../AGENTS.md) Rules 1–7, [`DIRECTION.md`](DIRECTION.md), and [`BECOMING-WORKBOARD.md`](BECOMING-WORKBOARD.md) for governing repository rules.*
+*AI-written specification charter (`25 November 2026`, anchored off `main` `9a8adf4ec`, combined core receipt `becoming-checks/20261125T164925.655117Z`). Machine-checkable companion: [`FOUNDATION-FREEZE-v1.json`](FOUNDATION-FREEZE-v1.json). Verified by [`check_foundation_freeze.py`](../tools/research/check_foundation_freeze.py) and [`test_foundation_freeze.py`](../tools/research/tests/test_foundation_freeze.py). Read [`AGENTS.md`](../AGENTS.md) Rules 1–7, [`DIRECTION.md`](DIRECTION.md), and [`BECOMING-WORKBOARD.md`](BECOMING-WORKBOARD.md) for governing repository rules.*
 
 ## Purpose
 

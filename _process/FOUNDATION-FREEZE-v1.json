@@ -4,7 +4,7 @@
   "status": "freeze-charter-active",
   "authorship": "AI-written",
   "created_utc": "2026-11-25",
-  "baseline_commit": "fd2868daf",
+  "baseline_commit": "9a8adf4ec",
   "core_receipt_utc": "20261125T164925.655117Z",
   "paths": {
     "charter_markdown": "_process/FOUNDATION-FREEZE-v1.md",
