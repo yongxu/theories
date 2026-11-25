@@ -1,7 +1,7 @@
 import Becoming.HeldForReading
 import Becoming.EndogenousDetectionRace
+import Becoming.PremiseRecognition
 import Becoming.OplaxHistory
-import Becoming.PolyComposition
 import Becoming.CoreHelpers
 import Becoming.Undecided
 import Becoming.Viability
@@ -9,25 +9,27 @@ import Becoming.Viability
 /-!
 # Option-Value Coarsening Loss, Complementary Newcomer Screening, & Constructive Handoff Bounds
 
-AI-written (Hard Unknowns Wave 2, 25 November 2026) following pre-Lean adversarial referee
-critiques (`CONE-HANDOFF-PAPER-ATTACK.md` / `CONE-HANDOFF-CRITIQUE-LOG.md`). Pure `Init` +
-Becoming core closure: zero axioms (0 `propext`, 0 `Classical.choice`, 0 `Quot.sound`, 0 `funext`),
-zero `sorry`, zero `private`/`lemma`/`class`/unnamed `instance`, zero `MARKET_WORDS`.
+AI-written (Hard Unknowns Wave 2, 25 November 2026; promoted to core `Becoming` `L2` under Wave II
+Rule 9 deduplication below `Becoming.PremiseRecognition` and `Becoming.CoreHelpers`) following
+pre-Lean adversarial referee critiques (`CONE-HANDOFF-PAPER-ATTACK.md` / `CONE-HANDOFF-CRITIQUE-LOG.md`).
+Pure `Init` + Becoming core closure: zero axioms (0 `propext`, 0 `Classical.choice`, 0 `Quot.sound`,
+0 `funext`), zero `sorry`, zero `private`/`lemma`/`class`/unnamed `instance`, zero `MARKET_WORDS`.
 
 ## What this module formalizes (`DIRECTION.md` §8.2–§8.3 & `ZETA-AND-THE-FULL-MAP.zh.md`)
 1. **Part 1 — Exact `Nat`-Scaled Threshold-Decision Value, `HeldForReading` Bridge, & Aligned-Grid Brier Gap:**
-   - Cell-clipped optimal threshold-decision value `optVal` under strict equality reflectors
-     (`eqO a b = true ↔ a = b`, avoiding unaligned setoid double-counting) joined directly onto
-     `Becoming.HeldForReading` (`total_by_cells`, `leastThrough`, `least_through`, `least_zero_iff`,
-     `finer_least_le`).
+   - Cell-clipped optimal threshold-decision value `optVal` (directly reusing `PremiseRecognition.optVal`
+     / `posMass` / `totMass`) under strict equality reflectors (`eqO a b = true ↔ a = b`, avoiding
+     unaligned setoid double-counting) joined directly onto `Becoming.HeldForReading` (`total_by_cells`,
+     `leastThrough`, `least_through`, `least_zero_iff`, `finer_least_le`).
    - Exact per-cell coarsening loss `CoreHelpers.natMin (A z) (C z)` (`coarse_cell_loss_eq_natMin`),
      global monotonicity `coarse_graining_optionValue_le` for all `(k, D)`, fixed-threshold
      zero-loss characterization, and all-threshold Blackwell ratio invariance
      `optionValue_eq_all_thresholds_iff_const_ratio` (constructive separating threshold
      `k = P₁ + P₂, D = T₁ + T₂`, zero-mass safe).
-   - 4-row `ZETA` §8.3 witness (`0.6` and `0.9` merged to `0.75`: zero loss at `1/2` with uniform act
-     optimal, strict `6/80 = 3/40` loss at `3/4`) and exact aligned-grid Brier variance gap identity
-     `2 * ∑_{k<D} L_k = ∑_o T_o * sqAbsDiff n_o n_{g(o)}` instantiated at `D = 20` (`2 * 90 = 180`).
+   - 4-row `ZETA` §8.3 witness (`PremiseRecognition.wsUnscaled`, `0.6` and `0.9` merged to `0.75`:
+     zero loss at `1/2` with uniform act optimal, strict `6/80 = 3/40` loss at `3/4`) and exact
+     aligned-grid Brier variance gap identity `2 * ∑_{k<D} L_k = ∑_o T_o * sqAbsDiff n_o n_{g(o)}`
+     instantiated at `D = 20` (`2 * 90 = 180`).
 2. **Part 2 — Greedy Single-Entrant Screening Exclusion, Redundant-Copy Control, & Operational Race:**
    - Conditional-ratio zero-gain corollary of Part 1 (`greedy_marginal_screen_zero_gain_of_cond_ratio`)
      for `GreedyMarginalAccepts` against retained baseline `obs₀`.
@@ -39,14 +41,14 @@ zero `sorry`, zero `private`/`lemma`/`class`/unnamed `instance`, zero `MARKET_WO
      under greedy marginal screening vs. uniform survival (`Kernel`) under pair admission across all
      4 XOR worlds, joined explicitly to `EndogenousDetectionRace.split_marginal_impossibility` and
      `split_exchange_turns`.
-3. **Part 3 — Sharp `B / M` Handoff Bound, Encoder `FiberViabilitySplit`, Tightness, & `B = 30` Protocols:**
-   - Arbitrary nonmonotone decoder constructive spaced-collision disjunction
-     `handoff_safety_or_loss_constructive` via `Becoming.Prelude.revisits_within` + `CoreHelpers.div_mod_decomp`,
-     implying `SafeHandoff → ∃ r ≤ B, B / M ≤ handoffLoss enc allow r` and `((B + 1 + M - 1) / M - 1) = B / M`.
+3. **Part 3 — Sharp `B / M` Handoff Bound (`σ = 0` Corollary of `PremiseRecognition`), Tightness, & `B = 30` Protocols:**
+   - `SafeHandoff B enc allow := PremiseRecognition.SlackSafeHandoff B 0 enc allow` and
+     `handoffLoss := PremiseRecognition.handoffLoss` (bridged to `Undecided.upto (r + 1)` via
+     `PremiseRecognition.downFrom_eq_upto_succ`), deriving `handoff_safety_or_loss_constructive`,
+     `handoff_safe_implies_loss_ge_div`, and `handoff_loss_tight` directly as `σ = 0` corollaries of
+     `PremiseRecognition.slack_handoff_*` (with `((B + 1 + M - 1) / M - 1) = B / M`).
    - Encoder `OplaxHistory.FiberViabilitySplit` for `0 < M ≤ B`, invoking
      `OplaxHistory.fiberSplit_refutes_macro_viability_soundness` independently of decoder behavior.
-   - Tight construction (`encOpt r := r / (B / M + 1)`, `allowOpt m q := natLeBool q (m * (B / M + 1))`)
-     attaining `handoffLoss = B / M`.
    - Separated `B = 30` protocols: scalar pre-proposal (`4` bits `M = 16` loses `1` tight; `5` bits
      `M = 32` loses `0`) vs. three-way split (`static_quota_triples_le_1331` and
      `independent_menus_triples_le_1331` proved via exact cubic AM-GM smoothing in pure `Nat`;
@@ -67,58 +69,22 @@ open Generative Assurance
 
 /-! ## Part 0: Pure-Prelude Arithmetic, Decidable Equality Reflectors, & Cell Regrouping -/
 
-/-- Pure `Bool` equality on `Bool`. -/
-def boolEq : Bool → Bool → Bool
-  | true, true => true
-  | false, false => true
-  | true, false => false
-  | false, true => false
-
-theorem boolEq_true_iff : ∀ a b : Bool, boolEq a b = true ↔ a = b
-  | true, true => ⟨fun _ => rfl, fun _ => rfl⟩
-  | false, false => ⟨fun _ => rfl, fun _ => rfl⟩
-  | true, false => ⟨fun h => Bool.noConfusion h, fun h => Bool.noConfusion h⟩
-  | false, true => ⟨fun h => Bool.noConfusion h, fun h => Bool.noConfusion h⟩
-
-/-- Pure `Unit` equality returning `true`. -/
-def unitEq (_ _ : Unit) : Bool := true
-
-theorem unitEq_true_iff (a b : Unit) : unitEq a b = true ↔ a = b :=
-  ⟨fun _ => by cases a; cases b; rfl, fun _ => rfl⟩
-
-/-- Pure `Bool × Bool` equality. -/
+/-- Pure `Bool × Bool` equality reusing `CoreHelpers.boolEq`. -/
 def boolPairEq (p q : Bool × Bool) : Bool :=
-  boolEq p.1 q.1 && boolEq p.2 q.2
+  CoreHelpers.boolEq p.1 q.1 && CoreHelpers.boolEq p.2 q.2
 
 theorem boolPairEq_true_iff (p q : Bool × Bool) : boolPairEq p q = true ↔ p = q := by
   constructor
   · intro h
     obtain ⟨h1, h2⟩ := ListTests.and_true_iff.mp h
     cases p; cases q
-    have e1 := (boolEq_true_iff _ _).mp h1
-    have e2 := (boolEq_true_iff _ _).mp h2
+    have e1 := (CoreHelpers.boolEq_true_iff _ _).mp h1
+    have e2 := (CoreHelpers.boolEq_true_iff _ _).mp h2
     subst e1; subst e2; rfl
   · intro h
     subst h
-    exact ListTests.and_true_iff.mpr ⟨(boolEq_true_iff p.1 p.1).mpr rfl, (boolEq_true_iff p.2 p.2).mpr rfl⟩
-
-/-- Pure `Nat` `≤` test into `Bool`. -/
-def natLeBool : Nat → Nat → Bool
-  | 0, _ => true
-  | _ + 1, 0 => false
-  | a + 1, b + 1 => natLeBool a b
-
-theorem natLeBool_true_iff : ∀ a b : Nat, natLeBool a b = true ↔ a ≤ b
-  | 0, _ => ⟨fun _ => Nat.zero_le _, fun _ => rfl⟩
-  | _ + 1, 0 => ⟨fun h => Bool.noConfusion h, fun h => absurd h (Nat.not_succ_le_zero _)⟩
-  | a + 1, b + 1 =>
-    let ih := natLeBool_true_iff a b
-    ⟨fun h => Nat.succ_le_succ (ih.mp h), fun h => ih.mpr (Nat.le_of_succ_le_succ h)⟩
-
-theorem natLeBool_false_iff (a b : Nat) : natLeBool a b = false ↔ b < a :=
-  ListTests.false_iff_not.trans
-    ⟨fun h => Nat.gt_of_not_le (fun le => h ((natLeBool_true_iff a b).mpr le)),
-     fun lt h => Nat.not_le_of_gt lt ((natLeBool_true_iff a b).mp h)⟩
+    exact ListTests.and_true_iff.mpr
+      ⟨(CoreHelpers.boolEq_true_iff p.1 p.1).mpr rfl, (CoreHelpers.boolEq_true_iff p.2 p.2).mpr rfl⟩
 
 /-- Construct `DecidableEq X` explicitly from a strict boolean equality reflector `eqX`. -/
 def decOfBoolEq {X : Type} (eqX : X → X → Bool) (h : ∀ a b, eqX a b = true ↔ a = b) :
@@ -126,9 +92,6 @@ def decOfBoolEq {X : Type} (eqX : X → X → Bool) (h : ∀ a b, eqX a b = true
   fun a b => match e : eqX a b with
   | true => isTrue ((h a b).mp e)
   | false => isFalse (fun hab => Bool.noConfusion (e.symm.trans ((h a b).mpr hab)))
-
-theorem cond_const_eq {α : Type} (b : Bool) (x : α) : cond b x x = x := by
-  cases b <;> rfl
 
 theorem ite_eq_cond_dec {X α : Type} (eqX : X → X → Bool) (h : ∀ a b, eqX a b = true ↔ a = b)
     (a b : X) (t e : α) :
@@ -142,51 +105,10 @@ theorem ite_eq_cond_dec {X α : Type} (eqX : X → X → Bool) (h : ∀ a b, eqX
     have hnab : a ≠ b := fun hab => Bool.noConfusion (hE.symm.trans ((h a b).mpr hab))
     exact @CoreHelpers.ite_neg' (a = b) (inst a b) hnab α t e
 
-theorem total_add {α : Type} (f g : α → Nat) :
-    ∀ xs : List α, total xs (fun x => f x + g x) = total xs f + total xs g
-  | [] => rfl
-  | x :: xs => by
-    show (f x + g x) + total xs (fun x => f x + g x) = (f x + total xs f) + (g x + total xs g)
-    rw [total_add f g xs, Nat.add_add_add_comm]
-
-theorem total_mul_left {α : Type} (c : Nat) (f : α → Nat) :
-    ∀ xs : List α, total xs (fun x => c * f x) = c * total xs f
-  | [] => (Nat.mul_zero c).symm
-  | x :: xs => by
-    show c * f x + total xs (fun x => c * f x) = c * (f x + total xs f)
-    rw [total_mul_left c f xs, Nat.mul_add]
-
-theorem total_cond_split {α : Type} (p : α → Bool) (f : α → Nat) :
-    ∀ xs : List α,
-      total xs (fun x => cond (p x) (f x) 0) + total xs (fun x => cond (p x) 0 (f x)) =
-        total xs f := by
-  intro xs
-  rw [← total_add]
-  exact total_congr (fun x => by
-    cases p x with
-    | false => exact Nat.zero_add (f x)
-    | true => exact Nat.add_zero (f x)) xs
-
-theorem total_pos_nat {α : Type} {f : α → Nat} :
-    ∀ {xs : List α}, 0 < total xs f → ∃ x, x ∈ xs ∧ 0 < f x
-  | [], h => absurd h (Nat.lt_irrefl 0)
-  | x :: xs, h =>
-    match Nat.lt_or_ge 0 (f x) with
-    | .inl hpos => ⟨x, .head xs, hpos⟩
-    | .inr hz =>
-      have hfx : f x = 0 := Nat.eq_zero_of_le_zero hz
-      have hrest : 0 < total xs f := by
-        change 0 < f x + total xs f at h
-        rw [hfx, Nat.zero_add] at h
-        exact h
-      let ⟨y, hy, hpy⟩ := total_pos_nat hrest
-      ⟨y, .tail x hy, hpy⟩
-
-theorem le_total_mem_nat {α : Type} {f : α → Nat} :
-    ∀ {xs : List α} {x : α}, x ∈ xs → f x ≤ total xs f
-  | [], _, mem => absurd mem ListTests.not_mem_nil
-  | _ :: _, _, .head _ => Nat.le_add_right _ _
-  | _ :: _, _, .tail _ mem => Nat.le_trans (le_total_mem_nat mem) (Nat.le_add_left _ _)
+theorem distinct_of_pairwise {α : Type} :
+    ∀ {xs : List α}, List.Pairwise (fun a b => a ≠ b) xs → Distinct xs
+  | [], _ => trivial
+  | _ :: _, .cons hne hrest => ⟨fun hmem => hne _ hmem rfl, distinct_of_pairwise hrest⟩
 
 theorem mul_sub_right_nat (a b c : Nat) : (a - b) * c = a * c - b * c :=
   match Nat.le_or_ge a b with
@@ -322,14 +244,14 @@ theorem sqAbsDiff_add_two_mul (a b : Nat) :
 
 /-! ## Part 1: Exact `Nat`-Scaled Threshold Value, `HeldForReading` Bridge, & Aligned-Grid Brier Gap -/
 
-/-- Total weighted positive mass in fine cell `o`. -/
+/-- Total weighted positive mass in fine cell `o` (reusing `PremiseRecognition.posMass`). -/
 def posMass {W O : Type} (ws : List (W × Nat)) (eqO : O → O → Bool) (f : W → O) (Q : W → Bool)
     (o : O) : Nat :=
-  total ws (fun row => cond (eqO (f row.1) o && Q row.1) row.2 0)
+  PremiseRecognition.posMass ws f Q eqO o
 
-/-- Total weighted mass in fine cell `o`. -/
+/-- Total weighted mass in fine cell `o` (reusing `PremiseRecognition.totMass`). -/
 def totMass {W O : Type} (ws : List (W × Nat)) (eqO : O → O → Bool) (f : W → O) (o : O) : Nat :=
-  total ws (fun row => cond (eqO (f row.1) o) row.2 0)
+  PremiseRecognition.totMass ws f eqO o
 
 theorem posMass_le_totMass {W O : Type} (ws : List (W × Nat)) (eqO : O → O → Bool)
     (f : W → O) (Q : W → Bool) (o : O) :
@@ -342,24 +264,11 @@ theorem posMass_eq_zero_of_totMass_eq_zero {W O : Type} (ws : List (W × Nat))
     (hz : totMass ws eqO f o = 0) : posMass ws eqO f Q o = 0 :=
   Nat.eq_zero_of_le_zero (hz ▸ posMass_le_totMass ws eqO f Q o)
 
-theorem pos_row_of_totMass_pos {W O : Type} {ws : List (W × Nat)} {eqO : O → O → Bool}
-    {f : W → O} {o : O} (hPos : 0 < totMass ws eqO f o) :
-    ∃ row, row ∈ ws ∧ eqO (f row.1) o = true ∧ 0 < row.2 := by
-  obtain ⟨row, hMem, hTerm⟩ := total_pos_nat hPos
-  cases hEq : eqO (f row.1) o with
-  | true =>
-    change 0 < cond (eqO (f row.1) o) row.2 0 at hTerm
-    rw [hEq] at hTerm
-    exact ⟨row, hMem, hEq, hTerm⟩
-  | false =>
-    change 0 < cond (eqO (f row.1) o) row.2 0 at hTerm
-    rw [hEq] at hTerm
-    exact absurd hTerm (Nat.lt_irrefl 0)
-
-/-- Cell-clipped scaled expected net threshold-decision surplus at cost ratio `k / D`. -/
+/-- Cell-clipped scaled expected net threshold-decision surplus at cost ratio `k / D`
+(reusing `PremiseRecognition.optVal` / `PremiseRecognition.cellOpt`). -/
 def optVal {W O : Type} (ws : List (W × Nat)) (obsVals : List O) (eqO : O → O → Bool)
     (f : W → O) (Q : W → Bool) (k D : Nat) : Nat :=
-  total obsVals (fun o => D * posMass ws eqO f Q o - k * totMass ws eqO f o)
+  PremiseRecognition.optVal ws f Q eqO obsVals k D
 
 /-- Cell-level `HeldForReading.Model O` connecting `optVal` directly to `Becoming.HeldForReading`. -/
 def cellModel {O : Type} (obsVals : List O) : HeldForReading.Model O where
@@ -376,15 +285,6 @@ def fiberOffExcess {W O Z : Type} (ws : List (W × Nat)) (obsVals : List O) (eqO
     (eqZ : Z → Z → Bool) (f : W → O) (g : O → Z) (Q : W → Bool) (k D : Nat) (z : Z) : Nat :=
   total obsVals (fun o => cond (eqZ (g o) z) (k * totMass ws eqO f o - D * posMass ws eqO f Q o) 0)
 
-theorem total_single_bool {X : Type} (eqX : X → X → Bool) (eq_iff : ∀ a b, eqX a b = true ↔ a = b)
-    {x₀ : X} {v : Nat} : ∀ {xs : List X}, List.Pairwise (fun a b => a ≠ b) xs → x₀ ∈ xs →
-    total xs (fun x => cond (eqX x₀ x) v 0) = v := by
-  intro xs once mem
-  have h1 : total xs (fun x => cond (eqX x₀ x) v 0) =
-      total xs (fun x => @ite Nat (x₀ = x) (decOfBoolEq eqX eq_iff x₀ x) v 0) :=
-    total_congr (fun x => (ite_eq_cond_dec eqX eq_iff x₀ x v 0).symm) xs
-  exact h1.trans (@HeldForReading.total_single X (decOfBoolEq eqX eq_iff) x₀ v xs once mem)
-
 theorem total_by_cells_bool {α X : Type} (eqX : X → X → Bool) (eq_iff : ∀ a b, eqX a b = true ↔ a = b)
     (xs : List α) (π : α → X) {zs : List X}
     (once : List.Pairwise (fun a b => a ≠ b) zs) (covers : ∀ a, a ∈ xs → π a ∈ zs)
@@ -398,65 +298,27 @@ theorem total_by_cells_bool {α X : Type} (eqX : X → X → Bool) (eq_iff : ∀
   exact hL.trans (total_congr (fun z =>
     total_congr (fun a => ite_eq_cond_dec eqX eq_iff (π a) z (f a) 0) xs) zs)
 
-theorem total_coarse_mass_eq {W O Z : Type}
-    (ws : List (W × Nat)) (obsVals : List O) (eqO : O → O → Bool) (eqZ : Z → Z → Bool)
-    (eqO_iff : ∀ a b, eqO a b = true ↔ a = b) (eqZ_iff : ∀ a b, eqZ a b = true ↔ a = b)
-    (onceO : List.Pairwise (fun a b => a ≠ b) obsVals)
-    (f : W → O)
-    (coversO : ∀ row, row ∈ ws → f row.1 ∈ obsVals)
-    (v : W × Nat → Nat) (g : O → Z) (z : Z) :
-    total ws (fun row => cond (eqZ (g (f row.1)) z) (v row) 0) =
-      total obsVals (fun o => cond (eqZ (g o) z)
-        (total ws (fun row => cond (eqO (f row.1) o) (v row) 0)) 0) := by
-  let _ := eqZ_iff
-  have h1 := total_by_cells_bool eqO eqO_iff ws (fun row => f row.1) onceO coversO
-    (fun row => cond (eqZ (g (f row.1)) z) (v row) 0)
-  refine h1.trans (total_congr (fun o => ?_) obsVals)
-  cases hGz : eqZ (g o) z with
-  | false =>
-    exact total_eq_zero (fun row _ => by
-      cases hEo : eqO (f row.1) o with
-      | false => rfl
-      | true =>
-        have heq : f row.1 = o := (eqO_iff _ _).mp hEo
-        rw [heq, hGz]; rfl)
-  | true =>
-    exact total_congr (fun row => by
-      cases hEo : eqO (f row.1) o with
-      | false => rfl
-      | true =>
-        have heq : f row.1 = o := (eqO_iff _ _).mp hEo
-        rw [heq, hGz]; rfl) ws
-
 theorem posMass_coarse_eq_fiber {W O Z : Type}
     (ws : List (W × Nat)) (obsVals : List O) (eqO : O → O → Bool) (eqZ : Z → Z → Bool)
-    (eqO_iff : ∀ a b, eqO a b = true ↔ a = b) (eqZ_iff : ∀ a b, eqZ a b = true ↔ a = b)
+    (eqO_iff : ∀ a b, eqO a b = true ↔ a = b) (_eqZ_iff : ∀ a b, eqZ a b = true ↔ a = b)
     (onceO : List.Pairwise (fun a b => a ≠ b) obsVals)
     (f : W → O) (g : O → Z) (Q : W → Bool)
     (coversO : ∀ row, row ∈ ws → f row.1 ∈ obsVals) (z : Z) :
     posMass ws eqZ (fun w => g (f w)) Q z =
-      total obsVals (fun o => cond (eqZ (g o) z) (posMass ws eqO f Q o) 0) := by
-  have hRaw := total_coarse_mass_eq ws obsVals eqO eqZ eqO_iff eqZ_iff onceO f coversO
-    (fun row => cond (Q row.1) row.2 0) g z
-  have hL : posMass ws eqZ (fun w => g (f w)) Q z =
-      total ws (fun row => cond (eqZ (g (f row.1)) z) (cond (Q row.1) row.2 0) 0) :=
-    total_congr (fun row => by cases eqZ (g (f row.1)) z <;> cases Q row.1 <;> rfl) ws
-  have hR : total obsVals (fun o => cond (eqZ (g o) z) (posMass ws eqO f Q o) 0) =
-      total obsVals (fun o => cond (eqZ (g o) z)
-        (total ws (fun row => cond (eqO (f row.1) o) (cond (Q row.1) row.2 0) 0)) 0) :=
-    total_congr (fun o => congrArg (fun x => cond (eqZ (g o) z) x 0)
-      (total_congr (fun row => by cases eqO (f row.1) o <;> cases Q row.1 <;> rfl) ws)) obsVals
-  exact hL.trans (hRaw.trans hR.symm)
+      total obsVals (fun o => cond (eqZ (g o) z) (posMass ws eqO f Q o) 0) :=
+  PremiseRecognition.posMass_coarse_decomp ws f g Q eqO eqO_iff eqZ
+    (distinct_of_pairwise onceO) coversO z
 
 theorem totMass_coarse_eq_fiber {W O Z : Type}
     (ws : List (W × Nat)) (obsVals : List O) (eqO : O → O → Bool) (eqZ : Z → Z → Bool)
-    (eqO_iff : ∀ a b, eqO a b = true ↔ a = b) (eqZ_iff : ∀ a b, eqZ a b = true ↔ a = b)
+    (eqO_iff : ∀ a b, eqO a b = true ↔ a = b) (_eqZ_iff : ∀ a b, eqZ a b = true ↔ a = b)
     (onceO : List.Pairwise (fun a b => a ≠ b) obsVals)
     (f : W → O) (g : O → Z)
     (coversO : ∀ row, row ∈ ws → f row.1 ∈ obsVals) (z : Z) :
     totMass ws eqZ (fun w => g (f w)) z =
       total obsVals (fun o => cond (eqZ (g o) z) (totMass ws eqO f o) 0) :=
-  total_coarse_mass_eq ws obsVals eqO eqZ eqO_iff eqZ_iff onceO f coversO Prod.snd g z
+  PremiseRecognition.totMass_coarse_decomp ws f g eqO eqO_iff eqZ
+    (distinct_of_pairwise onceO) coversO z
 
 /-- **Exact Per-Cell Coarsening Loss (`coarse_cell_loss_eq_natMin`):**
 On any coarse fiber `z`, coarse optimal value equals `A(z) - C(z)` and its exact shortfall from
@@ -479,7 +341,7 @@ theorem coarse_cell_loss_eq_natMin {W O Z : Type}
   let loss : O → Nat := fun o => cond (eqZ (g o) z) (k * totMass ws eqO f o) 0
   have hP : D * posMass ws eqZ (fun w => g (f w)) Q z = total obsVals gain := by
     rw [posMass_coarse_eq_fiber ws obsVals eqO eqZ eqO_iff eqZ_iff onceO f g Q coversO z,
-      ← total_mul_left D _ obsVals]
+      ← total_mul D _ obsVals]
     exact total_congr (fun o => by
       dsimp only [gain]
       cases eqZ (g o) z with
@@ -487,7 +349,7 @@ theorem coarse_cell_loss_eq_natMin {W O Z : Type}
       | true => rfl) obsVals
   have hT : k * totMass ws eqZ (fun w => g (f w)) z = total obsVals loss := by
     rw [totMass_coarse_eq_fiber ws obsVals eqO eqZ eqO_iff eqZ_iff onceO f g coversO z,
-      ← total_mul_left k _ obsVals]
+      ← total_mul k _ obsVals]
     exact total_congr (fun o => by
       dsimp only [loss]
       cases eqZ (g o) z with
@@ -575,7 +437,7 @@ theorem handoff_joins_heldForReading {W O Z : Type}
         (fiberGoExcess ws obsVals eqO eqZ f g Q k D z)
         (fiberOffExcess ws obsVals eqO eqZ f g Q k D z)) =
       total zVals (fun z => fiberGoExcess ws obsVals eqO eqZ f g Q k D z) := by
-    dsimp only [optVal]
+    dsimp only [optVal, PremiseRecognition.optVal, PremiseRecognition.cellOpt]
     rw [← total_add]
     refine total_congr (fun z => ?_) zVals
     have hCell := coarse_cell_loss_eq_natMin ws obsVals eqO eqZ eqO_iff eqZ_iff onceO f g Q coversO k D z
@@ -733,7 +595,7 @@ theorem optionValue_eq_all_thresholds_iff_const_ratio {W O Z : Type}
         rw [eq3]
         exact Naturals.le_sub_of_add_le hLt
       have hFiberGoPos : 0 < fiberGoExcess ws obsVals eqO eqZ f g Q (Pu + Pv) (Tu + Tv) (g u) := by
-        have hMem := le_total_mem_nat (f := fun o => cond (eqZ (g o) (g u))
+        have hMem := le_total_of_mem (q := fun o => cond (eqZ (g o) (g u))
             ((Tu + Tv) * posMass ws eqO f Q o - (Pu + Pv) * totMass ws eqO f o) 0) hv
         have hEz : eqZ (g v) (g u) = true := (eqZ_iff _ _).mpr hguv.symm
         change _ ≤ fiberGoExcess ws obsVals eqO eqZ f g Q (Pu + Pv) (Tu + Tv) (g u) at hMem
@@ -741,7 +603,7 @@ theorem optionValue_eq_all_thresholds_iff_const_ratio {W O Z : Type}
         rw [hEz] at hMem
         exact Nat.lt_of_lt_of_le hGoPos hMem
       have hFiberOffPos : 0 < fiberOffExcess ws obsVals eqO eqZ f g Q (Pu + Pv) (Tu + Tv) (g u) := by
-        have hMem := le_total_mem_nat (f := fun o => cond (eqZ (g o) (g u))
+        have hMem := le_total_of_mem (q := fun o => cond (eqZ (g o) (g u))
             ((Pu + Pv) * totMass ws eqO f o - (Tu + Tv) * posMass ws eqO f Q o) 0) hu
         have hEz : eqZ (g u) (g u) = true := (eqZ_iff _ _).mpr rfl
         change _ ≤ fiberOffExcess ws obsVals eqO eqZ f g Q (Pu + Pv) (Tu + Tv) (g u) at hMem
@@ -768,8 +630,8 @@ theorem optionValue_eq_all_thresholds_iff_const_ratio {W O Z : Type}
       | c + 1 =>
         have hAPos : 0 < fiberGoExcess ws obsVals eqO eqZ f g Q k D z := by rw [hA]; exact Nat.succ_pos a
         have hCPos : 0 < fiberOffExcess ws obsVals eqO eqZ f g Q k D z := by rw [hC]; exact Nat.succ_pos c
-        obtain ⟨o₂, ho₂, hTerm₂⟩ := total_pos_nat hAPos
-        obtain ⟨o₁, ho₁, hTerm₁⟩ := total_pos_nat hCPos
+        obtain ⟨o₂, ho₂, hTerm₂⟩ := total_pos obsVals hAPos
+        obtain ⟨o₁, ho₁, hTerm₁⟩ := total_pos obsVals hCPos
         cases hZ₂ : eqZ (g o₂) z with
         | false => change 0 < cond (eqZ (g o₂) z) _ 0 at hTerm₂; rw [hZ₂] at hTerm₂; exact absurd hTerm₂ (Nat.lt_irrefl 0)
         | true =>
@@ -904,7 +766,7 @@ theorem aligned_grid_brier_gap_identity {W O Z : Type}
     have hOpt : total (Undecided.upto D) (fun k => optVal ws uVals eqO f Q k D) =
         total uVals (fun o => total (Undecided.upto D) (fun k => D * posMass ws eqO f Q o - k * totMass ws eqO f o)) :=
       hSwap
-    rw [hOpt, ← total_mul_left 2 _ uVals]
+    rw [hOpt, ← total_mul 2 _ uVals]
     refine total_congr_on (fun o ho => ?_)
     obtain ⟨hnLe, hAl⟩ := hu o ho
     have hSub : total (Undecided.upto D) (fun k => D * posMass ws eqO f Q o - k * totMass ws eqO f o) =
@@ -912,7 +774,7 @@ theorem aligned_grid_brier_gap_identity {W O Z : Type}
       total_congr (fun k => by rw [hAl]; exact (mul_sub_right_nat (nO o) k _).symm) (Undecided.upto D)
     have hMul : total (Undecided.upto D) (fun k => (nO o - k) * totMass ws eqO f o) =
         totMass ws eqO f o * total (Undecided.upto D) (fun k => nO o - k) := by
-      rw [← total_mul_left (totMass ws eqO f o) (fun k => nO o - k) (Undecided.upto D)]
+      rw [← total_mul (totMass ws eqO f o) (fun k => nO o - k) (Undecided.upto D)]
       exact total_congr (fun k => Nat.mul_comm _ _) (Undecided.upto D)
     rw [hSub, hMul, mul_turn 2 (totMass ws eqO f o) _, two_mul_sum_upto_sub D (nO o) hnLe]
   have coarseSum :
@@ -925,7 +787,7 @@ theorem aligned_grid_brier_gap_identity {W O Z : Type}
         total zVals (fun z => total (Undecided.upto D) (fun k =>
           D * posMass ws eqZ (fun w => g (f w)) Q z - k * totMass ws eqZ (fun w => g (f w)) z)) :=
       hSwap
-    rw [hOpt, ← total_mul_left 2 _ zVals]
+    rw [hOpt, ← total_mul 2 _ zVals]
     refine total_congr_on (fun z hz => ?_)
     have hAl := hAlignZ z hz
     have hnLe := hnZ_le z hz
@@ -935,7 +797,7 @@ theorem aligned_grid_brier_gap_identity {W O Z : Type}
       total_congr (fun k => by rw [hAl]; exact (mul_sub_right_nat (nZ z) k _).symm) (Undecided.upto D)
     have hMul : total (Undecided.upto D) (fun k => (nZ z - k) * totMass ws eqZ (fun w => g (f w)) z) =
         totMass ws eqZ (fun w => g (f w)) z * total (Undecided.upto D) (fun k => nZ z - k) := by
-      rw [← total_mul_left (totMass ws eqZ (fun w => g (f w)) z) (fun k => nZ z - k) (Undecided.upto D)]
+      rw [← total_mul (totMass ws eqZ (fun w => g (f w)) z) (fun k => nZ z - k) (Undecided.upto D)]
       exact total_congr (fun k => Nat.mul_comm _ _) (Undecided.upto D)
     rw [hSub, hMul, mul_turn 2 (totMass ws eqZ (fun w => g (f w)) z) _, two_mul_sum_upto_sub D (nZ z) hnLe]
   have hDiffOpt :
@@ -971,7 +833,7 @@ theorem aligned_grid_brier_gap_identity {W O Z : Type}
       have h2 : total obsVals (fun o => cond (eqZ (g o) z) (D * posMass ws eqO f Q o) 0) =
           D * posMass ws eqZ (fun w => g (f w)) Q z := by
         rw [posMass_coarse_eq_fiber ws obsVals eqO eqZ eqO_iff eqZ_iff onceO f g Q coversO z,
-          ← total_mul_left D _ obsVals]
+          ← total_mul D _ obsVals]
         exact total_congr (fun o => by
           cases eqZ (g o) z with
           | false => exact (Nat.mul_zero D).symm
@@ -994,7 +856,7 @@ theorem aligned_grid_brier_gap_identity {W O Z : Type}
                 = (2 * nZ z) * total obsVals (fun o => cond (eqZ (g o) z) (totMass ws eqO f o * nO o) 0) := by
                     rw [mul_turn 2 _ (nZ z), Nat.mul_comm (total obsVals _) (2 * nZ z)]
               _ = total obsVals (fun o => (2 * nZ z) * cond (eqZ (g o) z) (totMass ws eqO f o * nO o) 0) :=
-                    (total_mul_left (2 * nZ z) _ obsVals).symm
+                    (total_mul (2 * nZ z) _ obsVals).symm
               _ = total obsVals (fun o => cond (eqZ (g o) z) (totMass ws eqO f o * (2 * (nO o * nZ z))) 0) :=
                     total_congr (fun o => by
                       cases eqZ (g o) z with
@@ -1031,7 +893,7 @@ theorem aligned_grid_brier_gap_identity {W O Z : Type}
             totMass ws eqZ (fun w => g (f w)) z * (nZ z * nZ z) := by
           rw [totMass_coarse_eq_fiber ws obsVals eqO eqZ eqO_iff eqZ_iff onceO f g coversO z,
             Nat.mul_comm (total obsVals (fun o => cond (eqZ (g o) z) (totMass ws eqO f o) 0)) (nZ z * nZ z),
-            ← total_mul_left (nZ z * nZ z) _ obsVals]
+            ← total_mul (nZ z * nZ z) _ obsVals]
           exact total_congr (fun o => by
             cases eqZ (g o) z with
             | false => exact (Nat.mul_zero _).symm
@@ -1084,30 +946,30 @@ theorem aligned_grid_brier_gap_identity {W O Z : Type}
 /-! ### Exact `ZETA` §8.3 `(0.6, 0.9) ↦ 0.75` Witness (`D = 2` vs `D = 4` vs `D = 20`) -/
 
 def zetaRows : List ((Bool × Bool) × Nat) :=
-  [((false, true), 6), ((false, false), 4), ((true, true), 9), ((true, false), 1)]
+  PremiseRecognition.wsUnscaled
 
 /-- **T2.3 (`zeta_8_3_fixed_act_vs_shifted_threshold`):**
 With equiprobable fine records `r₁ = false` (`p = 6/10`) and `r₂ = true` (`p = 9/10`) coarsened to
-`0.75` (`unitEq`), at threshold `1/2` (`(1, 2)`) acting is strictly optimal in both fine cells and
-coarsening loses nothing (`10 = 10`), whereas at shifted threshold `3/4` (`(3, 4)`) fine value is
-`6` vs. coarse value `0` (loss `6/80 = 3/40`) and over `D = 20`, `2 * ∑ L_k = 180` (`9/800`). -/
+`0.75` (`CoreHelpers.unitEq`), at threshold `1/2` (`(1, 2)`) acting is strictly optimal in both fine
+cells and coarsening loses nothing (`10 = 10`), whereas at shifted threshold `3/4` (`(3, 4)`) fine
+value is `6` vs. coarse value `0` (loss `6/80 = 3/40`) and over `D = 20`, `2 * ∑ L_k = 180` (`9/800`). -/
 theorem zeta_8_3_witness :
-    optVal zetaRows [()] unitEq (fun _ => ()) Prod.snd 1 2 = 10 ∧
-    optVal zetaRows [false, true] boolEq Prod.fst Prod.snd 1 2 = 10 ∧
-    optVal zetaRows [()] unitEq (fun _ => ()) Prod.snd 3 4 = 0 ∧
-    optVal zetaRows [false, true] boolEq Prod.fst Prod.snd 3 4 = 6 ∧
+    optVal zetaRows [()] CoreHelpers.unitEq (fun _ => ()) Prod.snd 1 2 = 10 ∧
+    optVal zetaRows [false, true] CoreHelpers.boolEq Prod.fst Prod.snd 1 2 = 10 ∧
+    optVal zetaRows [()] CoreHelpers.unitEq (fun _ => ()) Prod.snd 3 4 = 0 ∧
+    optVal zetaRows [false, true] CoreHelpers.boolEq Prod.fst Prod.snd 3 4 = 6 ∧
     2 * total (Undecided.upto 20) (fun k =>
-      optVal zetaRows [false, true] boolEq Prod.fst Prod.snd k 20 -
-        optVal zetaRows [()] unitEq (fun _ => ()) Prod.snd k 20) = 180 := by
-  have h1 : optVal zetaRows [()] unitEq (fun _ => ()) Prod.snd 1 2 = 10 := rfl
-  have h2 : optVal zetaRows [false, true] boolEq Prod.fst Prod.snd 1 2 = 10 := rfl
-  have h3 : optVal zetaRows [()] unitEq (fun _ => ()) Prod.snd 3 4 = 0 := rfl
-  have h4 : optVal zetaRows [false, true] boolEq Prod.fst Prod.snd 3 4 = 6 := rfl
+      optVal zetaRows [false, true] CoreHelpers.boolEq Prod.fst Prod.snd k 20 -
+        optVal zetaRows [()] CoreHelpers.unitEq (fun _ => ()) Prod.snd k 20) = 180 := by
+  have h1 : optVal zetaRows [()] CoreHelpers.unitEq (fun _ => ()) Prod.snd 1 2 = 10 := rfl
+  have h2 : optVal zetaRows [false, true] CoreHelpers.boolEq Prod.fst Prod.snd 1 2 = 10 := rfl
+  have h3 : optVal zetaRows [()] CoreHelpers.unitEq (fun _ => ()) Prod.snd 3 4 = 0 := rfl
+  have h4 : optVal zetaRows [false, true] CoreHelpers.boolEq Prod.fst Prod.snd 3 4 = 6 := rfl
   have h5 : 2 * total (Undecided.upto 20) (fun k =>
-      optVal zetaRows [false, true] boolEq Prod.fst Prod.snd k 20 -
-        optVal zetaRows [()] unitEq (fun _ => ()) Prod.snd k 20) = 180 := by
+      optVal zetaRows [false, true] CoreHelpers.boolEq Prod.fst Prod.snd k 20 -
+        optVal zetaRows [()] CoreHelpers.unitEq (fun _ => ()) Prod.snd k 20) = 180 := by
     have hId := aligned_grid_brier_gap_identity zetaRows [false, true] [()]
-      boolEq unitEq boolEq_true_iff unitEq_true_iff
+      CoreHelpers.boolEq CoreHelpers.unitEq CoreHelpers.boolEq_true_iff CoreHelpers.unitEq_true_iff
       (.cons (fun _ mem => by cases mem with | head _ => exact fun h => Bool.noConfusion h | tail _ h => exact absurd h ListTests.not_mem_nil) (.cons (fun _ h => absurd h ListTests.not_mem_nil) .nil))
       (.cons (fun _ h => absurd h ListTests.not_mem_nil) .nil)
       Prod.fst (fun _ => ()) Prod.snd
@@ -1202,11 +1064,11 @@ theorem pairUnitBool_pairwise :
     | tail _ m => exact absurd m ListTests.not_mem_nil
   · exact absurd m ListTests.not_mem_nil
 
-def unitBoolEq (a b : Unit × Bool) : Bool := boolEq a.2 b.2
+def unitBoolEq (a b : Unit × Bool) : Bool := CoreHelpers.boolEq a.2 b.2
 
 theorem unitBoolEq_true_iff (a b : Unit × Bool) : unitBoolEq a b = true ↔ a = b := by
   cases a; cases b
-  exact (boolEq_true_iff _ _).trans ⟨fun h => by subst h; rfl, fun h => congrArg Prod.snd h⟩
+  exact (CoreHelpers.boolEq_true_iff _ _).trans ⟨fun h => by subst h; rfl, fun h => congrArg Prod.snd h⟩
 
 /-- **T2.5 — XOR Complementary Pair Beats Greedy Marginal Screen + Redundant Control (`xor_complementary_pair_and_redundant_control`):**
 On uniform 4-world XOR (`Q := EndogenousDetectionRace.exchange`):
@@ -1219,29 +1081,29 @@ On uniform 4-world XOR (`Q := EndogenousDetectionRace.exchange`):
 theorem xor_complementary_pair_and_redundant_control :
     (∀ k D, 0 < D → k ≤ D →
       optVal xorRows [((), false), ((), true)] unitBoolEq (fun w => ((), w.1)) xorQ k D =
-        optVal xorRows [()] unitEq (fun _ => ()) xorQ k D) ∧
+        optVal xorRows [()] CoreHelpers.unitEq (fun _ => ()) xorQ k D) ∧
     (∀ k D, 0 < D → k ≤ D →
       optVal xorRows [((), false), ((), true)] unitBoolEq (fun w => ((), w.2)) xorQ k D =
-        optVal xorRows [()] unitEq (fun _ => ()) xorQ k D) ∧
-    ¬ GreedyMarginalAccepts xorRows [()] [((), false), ((), true)] unitEq unitBoolEq
+        optVal xorRows [()] CoreHelpers.unitEq (fun _ => ()) xorQ k D) ∧
+    ¬ GreedyMarginalAccepts xorRows [()] [((), false), ((), true)] CoreHelpers.unitEq unitBoolEq
         (fun _ => ()) Prod.fst xorQ ∧
-    ¬ GreedyMarginalAccepts xorRows [()] [((), false), ((), true)] unitEq unitBoolEq
+    ¬ GreedyMarginalAccepts xorRows [()] [((), false), ((), true)] CoreHelpers.unitEq unitBoolEq
         (fun _ => ()) Prod.snd xorQ ∧
     (∀ k D, k ≤ D →
       optVal xorRows allBoolPairs boolPairEq id xorQ k D -
-        optVal xorRows [()] unitEq (fun _ => ()) xorQ k D =
+        optVal xorRows [()] CoreHelpers.unitEq (fun _ => ()) xorQ k D =
         2 * CoreHelpers.natMin k (D - k)) ∧
     (∀ k D, 0 < k → k < D →
-      optVal xorRows [()] unitEq (fun _ => ()) xorQ k D <
+      optVal xorRows [()] CoreHelpers.unitEq (fun _ => ()) xorQ k D <
         optVal xorRows allBoolPairs boolPairEq id xorQ k D) ∧
     (total (Undecided.upto 2) (fun k =>
       optVal xorRows allBoolPairs boolPairEq id xorQ k 2 -
-        optVal xorRows [()] unitEq (fun _ => ()) xorQ k 2) = 2) ∧
+        optVal xorRows [()] CoreHelpers.unitEq (fun _ => ()) xorQ k 2) = 2) ∧
     (∀ k D, 0 < D → k ≤ D →
       optVal xorRows allBoolPairs boolPairEq (fun w => (w.1, w.1)) xorQ k D =
         optVal xorRows [((), false), ((), true)] unitBoolEq (fun w => ((), w.1)) xorQ k D) := by
   have hBaseA := greedy_marginal_screen_zero_gain_of_cond_ratio xorRows [((), false), ((), true)] [()]
-    unitBoolEq unitEq unitBoolEq_true_iff unitEq_true_iff pairUnitBool_pairwise
+    unitBoolEq CoreHelpers.unitEq unitBoolEq_true_iff CoreHelpers.unitEq_true_iff pairUnitBool_pairwise
     (.cons (fun _ h => absurd h ListTests.not_mem_nil) .nil)
     (fun _ => ()) Prod.fst xorQ
     (fun row _ => by cases row.1.1 <;> first | exact .head _ | exact .tail _ (.head _))
@@ -1266,7 +1128,7 @@ theorem xor_complementary_pair_and_redundant_control :
             | tail _ h3 => exact absurd h3 ListTests.not_mem_nil
         | tail _ h3 => exact absurd h3 ListTests.not_mem_nil)
   have hBaseB := greedy_marginal_screen_zero_gain_of_cond_ratio xorRows [((), false), ((), true)] [()]
-    unitBoolEq unitEq unitBoolEq_true_iff unitEq_true_iff pairUnitBool_pairwise
+    unitBoolEq CoreHelpers.unitEq unitBoolEq_true_iff CoreHelpers.unitEq_true_iff pairUnitBool_pairwise
     (.cons (fun _ h => absurd h ListTests.not_mem_nil) .nil)
     (fun _ => ()) Prod.snd xorQ
     (fun row _ => by cases row.1.2 <;> first | exact .head _ | exact .tail _ (.head _))
@@ -1292,7 +1154,7 @@ theorem xor_complementary_pair_and_redundant_control :
         | tail _ h3 => exact absurd h3 ListTests.not_mem_nil)
   have hJointFormula : ∀ k D, k ≤ D →
       optVal xorRows allBoolPairs boolPairEq id xorQ k D -
-        optVal xorRows [()] unitEq (fun _ => ()) xorQ k D =
+        optVal xorRows [()] CoreHelpers.unitEq (fun _ => ()) xorQ k D =
         2 * CoreHelpers.natMin k (D - k) := by
     intro k D hkD
     have hFine : optVal xorRows allBoolPairs boolPairEq id xorQ k D = 2 * (D - k) := by
@@ -1300,7 +1162,7 @@ theorem xor_complementary_pair_and_redundant_control :
       rw [Nat.mul_zero, Nat.mul_one, Nat.zero_sub, Nat.zero_add, Nat.add_zero]
       have hSub : D * 1 - k = D - k := by rw [Nat.mul_one]
       rw [hSub, Naturals.two_mul (D - k)]
-    have hCoarse : optVal xorRows [()] unitEq (fun _ => ()) xorQ k D = 2 * D - 4 * k := by
+    have hCoarse : optVal xorRows [()] CoreHelpers.unitEq (fun _ => ()) xorQ k D = 2 * D - 4 * k := by
       show (D * 2 - k * 4) + 0 = 2 * D - 4 * k
       rw [Nat.add_zero, Nat.mul_comm D 2, Nat.mul_comm k 4]
     rw [hFine, hCoarse]
@@ -1329,11 +1191,11 @@ theorem xor_complementary_pair_and_redundant_control :
         exact h1
       rw [sub_eq_zero_of_le h2D4k, Nat.sub_zero]
   have hJointPos : ∀ k D, 0 < k → k < D →
-      optVal xorRows [()] unitEq (fun _ => ()) xorQ k D <
+      optVal xorRows [()] CoreHelpers.unitEq (fun _ => ()) xorQ k D <
         optVal xorRows allBoolPairs boolPairEq id xorQ k D := by
     intro k D hkPos hkD
-    have hLe := coarse_graining_optionValue_le xorRows allBoolPairs [()] boolPairEq unitEq
-      boolPairEq_true_iff unitEq_true_iff allBoolPairs_pairwise
+    have hLe := coarse_graining_optionValue_le xorRows allBoolPairs [()] boolPairEq CoreHelpers.unitEq
+      boolPairEq_true_iff CoreHelpers.unitEq_true_iff allBoolPairs_pairwise
       (.cons (fun _ h => absurd h ListTests.not_mem_nil) .nil)
       id (fun _ => ()) xorQ
       (fun ⟨⟨a, b⟩, _⟩ _ => by cases a <;> cases b <;> first | exact .head _ | exact .tail _ (.head _) | exact .tail _ (.tail _ (.head _)) | exact .tail _ (.tail _ (.tail _ (.head _))))
@@ -1343,7 +1205,7 @@ theorem xor_complementary_pair_and_redundant_control :
       have hDk : 0 < D - k := Naturals.le_sub_of_add_le hkD
       exact Nat.mul_pos (by decide : 0 < 2) (CoreHelpers.le_natMin hkPos hDk)
     rw [← hGap] at hMinPos
-    have hSum : optVal xorRows [()] unitEq (fun _ => ()) xorQ k D <
+    have hSum : optVal xorRows [()] CoreHelpers.unitEq (fun _ => ()) xorQ k D <
         optVal xorRows allBoolPairs boolPairEq id xorQ k D := by
       apply Nat.lt_of_lt_of_le _ (Nat.le_of_eq (Naturals.sub_add_cancel hLe))
       exact Nat.lt_add_of_pos_left hMinPos
@@ -1387,7 +1249,7 @@ def xorClosedProc (admA admB : Bool) (policy : Option Bool × Option Bool → Bo
     Process XorPhase Unit where
   step st _ st' :=
     match st with
-    | .obs => st' = cond (boolEq (policy (screenView w admA admB)) (xorQ w)) .viable .failed
+    | .obs => st' = cond (CoreHelpers.boolEq (policy (screenView w admA admB)) (xorQ w)) .viable .failed
     | .viable => st' = .viable
     | .failed => st' = .failed
 
@@ -1397,15 +1259,15 @@ def xorDeadlineGuard : XorPhase → Prop
   | .failed => False
 
 def greedyScreenPassA : Bool :=
-  Nat.blt (optVal xorRows [()] unitEq (fun _ => ()) xorQ 1 2)
+  Nat.blt (optVal xorRows [()] CoreHelpers.unitEq (fun _ => ()) xorQ 1 2)
     (optVal xorRows [((), false), ((), true)] unitBoolEq (fun w => ((), w.1)) xorQ 1 2)
 
 def greedyScreenPassB : Bool :=
-  Nat.blt (optVal xorRows [()] unitEq (fun _ => ()) xorQ 1 2)
+  Nat.blt (optVal xorRows [()] CoreHelpers.unitEq (fun _ => ()) xorQ 1 2)
     (optVal xorRows [((), false), ((), true)] unitBoolEq (fun w => ((), w.2)) xorQ 1 2)
 
 def pairScreenPass : Bool :=
-  Nat.blt (optVal xorRows [()] unitEq (fun _ => ()) xorQ 1 2)
+  Nat.blt (optVal xorRows [()] CoreHelpers.unitEq (fun _ => ()) xorQ 1 2)
     (optVal xorRows allBoolPairs boolPairEq id xorQ 1 2)
 
 def exchangeDecodePolicy : Option Bool × Option Bool → Bool
@@ -1466,14 +1328,14 @@ theorem xor_operational_deadline_separation :
     | false =>
       refine ⟨(false, true), fun hKern => ?_⟩
       have hStep : (xorClosedProc false false policy (false, true)).step .obs () .failed := by
-        show XorPhase.failed = cond (boolEq (policy (none, none)) true) .viable .failed
+        show XorPhase.failed = cond (CoreHelpers.boolEq (policy (none, none)) true) .viable .failed
         rw [hg]
         rfl
       exact hKern .failed (Reach.of_step hStep)
     | true =>
       refine ⟨(false, false), fun hKern => ?_⟩
       have hStep : (xorClosedProc false false policy (false, false)).step .obs () .failed := by
-        show XorPhase.failed = cond (boolEq (policy (none, none)) false) .viable .failed
+        show XorPhase.failed = cond (CoreHelpers.boolEq (policy (none, none)) false) .viable .failed
         rw [hg]
         rfl
       exact hKern .failed (Reach.of_step hStep)
@@ -1487,9 +1349,9 @@ theorem xor_operational_deadline_separation :
       | cons hstep htail =>
         have hMatch : exchangeDecodePolicy (screenView w true true) = xorQ w := by
           cases w with | mk b₁ b₂ => cases b₁ <;> cases b₂ <;> rfl
-        have hb : boolEq (exchangeDecodePolicy (screenView w true true)) (xorQ w) = true :=
-          (boolEq_true_iff _ _).mpr hMatch
-        have hs : _ = cond (boolEq (exchangeDecodePolicy (screenView w true true)) (xorQ w))
+        have hb : CoreHelpers.boolEq (exchangeDecodePolicy (screenView w true true)) (xorQ w) = true :=
+          (CoreHelpers.boolEq_true_iff _ _).mpr hMatch
+        have hs : _ = cond (CoreHelpers.boolEq (exchangeDecodePolicy (screenView w true true)) (xorQ w))
             XorPhase.viable XorPhase.failed := hstep
         rw [hb] at hs
         have hSt1 : _ = XorPhase.viable := hs
@@ -1501,13 +1363,22 @@ theorem xor_operational_deadline_separation :
 
 /-! ## Part 3: Sharp `B / M` Handoff Bound, Encoder `FiberViabilitySplit`, Tightness, & `B = 30` Protocols -/
 
-/-- Exact number of safe requests `q ≤ r` rejected by `allow (enc r) q`. -/
+/-- Exact number of safe requests `q ≤ r` rejected by `allow (enc r) q`
+(directly reusing `PremiseRecognition.handoffLoss`). -/
 def handoffLoss (enc : Nat → Nat) (allow : Nat → Nat → Bool) (r : Nat) : Nat :=
-  total (Undecided.upto (r + 1)) (fun q => cond (allow (enc r) q) 0 1)
+  PremiseRecognition.handoffLoss enc allow r
 
-/-- Handoff safety specification: for every valid remainder `r ≤ B`, every allowed request `q` obeys `q ≤ r`. -/
+/-- Explicit bridge from `handoffLoss` to `Undecided.upto (r + 1)` via
+`PremiseRecognition.downFrom_eq_upto_succ`. -/
+theorem handoffLoss_eq_upto (enc : Nat → Nat) (allow : Nat → Nat → Bool) (r : Nat) :
+    handoffLoss enc allow r =
+      total (Undecided.upto (r + 1)) (fun q => cond (allow (enc r) q) 0 1) :=
+  congrArg (fun xs => total xs (fun q => cond (allow (enc r) q) 0 1))
+    (PremiseRecognition.downFrom_eq_upto_succ r)
+
+/-- Handoff safety specification: `σ = 0` specialization of `PremiseRecognition.SlackSafeHandoff`. -/
 def SafeHandoff (B : Nat) (enc : Nat → Nat) (allow : Nat → Nat → Bool) : Prop :=
-  ∀ r q, r ≤ B → allow (enc r) q = true → q ≤ r
+  PremiseRecognition.SlackSafeHandoff B 0 enc allow
 
 /-- Identity linking ceiling minus one to floor division (`⌈(B+1)/M⌉ - 1 = B / M`). -/
 theorem ceil_div_sub_one_eq_div (B M : Nat) (hM : 0 < M) :
@@ -1516,69 +1387,6 @@ theorem ceil_div_sub_one_eq_div (B M : Nat) (hM : 0 < M) :
     have eq1 : B + 1 + M = (B + M) + 1 := Nat.add_right_comm B 1 M
     rw [eq1, Naturals.add_sub_cancel (B + M) 1]
   rw [hNum, CoreHelpers.div_add_self M hM B, Naturals.add_sub_cancel (B / M) 1]
-
-/-- Descending integer list `(base + len), ..., (base + 1)` over `(base, base + len]`. -/
-def descRange (base : Nat) : Nat → List Nat
-  | 0 => []
-  | len + 1 => (base + len + 1) :: descRange base len
-
-/-- Constructive linear search over `(base, base + len]` for any request allowed by `allow m`. -/
-def findAllowed? (allow : Nat → Nat → Bool) (m base : Nat) : Nat → Option Nat
-  | 0 => none
-  | len + 1 =>
-    match allow m (base + len + 1) with
-    | true => some (base + len + 1)
-    | false => findAllowed? allow m base len
-
-theorem descRange_total_le_upto (f : Nat → Nat) (base : Nat) :
-    ∀ len : Nat, total (descRange base len) f ≤ total (Undecided.upto (base + len + 1)) f
-  | 0 => Nat.zero_le _
-  | len + 1 => by
-    show f (base + len + 1) + total (descRange base len) f ≤
-      f (base + len + 1) + total (Undecided.upto (base + len + 1)) f
-    exact Nat.add_le_add_left (descRange_total_le_upto f base len) _
-
-theorem findAllowed_some_spec {allow : Nat → Nat → Bool} {m base : Nat} :
-    ∀ {len q : Nat}, findAllowed? allow m base len = some q →
-      base < q ∧ q ≤ base + len ∧ allow m q = true
-  | 0, _, h => by cases h
-  | len + 1, q, h => by
-    cases hA : allow m (base + len + 1) with
-    | true =>
-      have h' : (match allow m (base + len + 1) with
-          | true => some (base + len + 1)
-          | false => findAllowed? allow m base len) = some q := h
-      rw [hA] at h'
-      cases h'
-      exact ⟨Nat.lt_succ_of_le (Nat.le_add_right base len), Nat.le_refl _, hA⟩
-    | false =>
-      have h' : (match allow m (base + len + 1) with
-          | true => some (base + len + 1)
-          | false => findAllowed? allow m base len) = some q := h
-      rw [hA] at h'
-      have hRec := findAllowed_some_spec h'
-      exact ⟨hRec.1, Nat.le_succ_of_le hRec.2.1, hRec.2.2⟩
-
-theorem findAllowed_none_count {allow : Nat → Nat → Bool} {m base : Nat} :
-    ∀ {len : Nat}, findAllowed? allow m base len = none →
-      total (descRange base len) (fun q => cond (allow m q) 0 1) = len
-  | 0, _ => rfl
-  | len + 1, h => by
-    cases hA : allow m (base + len + 1) with
-    | true =>
-      have h' : (match allow m (base + len + 1) with
-          | true => some (base + len + 1)
-          | false => findAllowed? allow m base len) = none := h
-      rw [hA] at h'
-      cases h'
-    | false =>
-      have h' : (match allow m (base + len + 1) with
-          | true => some (base + len + 1)
-          | false => findAllowed? allow m base len) = none := h
-      rw [hA] at h'
-      show (cond (allow m (base + len + 1)) 0 1) + total (descRange base len) _ = len + 1
-      rw [hA, findAllowed_none_count h']
-      exact Nat.add_comm 1 len
 
 /-- Shared constructive pigeonhole collision along multiples `0, H, 2H, ..., M*H` (`H = B / M > 0`). -/
 theorem handoff_spaced_collision {B M : Nat} (hM : 0 < M) (hPos : 0 < B / M)
@@ -1604,56 +1412,30 @@ theorem handoff_spaced_collision {B M : Nat} (hM : 0 < M) (hPos : 0 < B / M)
   exact ⟨i * H, j * H, hr₀_lt_r₁, hr₁B, hH_le_sub, hSame⟩
 
 /-- **T2.6a — Constructive Spaced-Collision Handoff Safety-or-Loss Disjunction (`handoff_safety_or_loss_constructive`):**
-For ANY `B`, ANY `M > 0`, ANY encoder into `< M`, and ANY arbitrary (not necessarily monotone)
+Derived directly as the `σ = 0` corollary of `PremiseRecognition.slack_handoff_safety_or_loss_constructive`:
+for ANY `B`, ANY `M > 0`, ANY encoder into `< M`, and ANY arbitrary (not necessarily monotone)
 decoder `allow : Nat → Nat → Bool`, either `allow` constructively admits an unsafe request `q > r₀`
 at some colliding `r₀ ≤ B`, or some `r₁ ≤ B` loses at least `B / M` genuinely safe requests `q ≤ r₁`. -/
 theorem handoff_safety_or_loss_constructive (B M : Nat) (hM : 0 < M)
     (enc : Nat → Nat) (hEnc : ∀ r, r ≤ B → enc r < M)
     (allow : Nat → Nat → Bool) :
     (∃ r, r ≤ B ∧ ∃ q, r < q ∧ allow (enc r) q = true) ∨
-    (∃ r, r ≤ B ∧ B / M ≤ handoffLoss enc allow r) := by
-  let H := B / M
-  cases Nat.lt_or_ge 0 H with
-  | inr hz =>
-    have hZ : B / M = 0 := Nat.eq_zero_of_le_zero hz
-    exact Or.inr ⟨0, Nat.zero_le B, by rw [hZ]; exact Nat.zero_le _⟩
-  | inl hPos =>
-    obtain ⟨r₀, r₁, hr₀_lt_r₁, hr₁B, hH_le_diff, hSame⟩ :=
-      handoff_spaced_collision hM hPos enc hEnc
-    have hr₀B : r₀ ≤ B := Nat.le_trans (Nat.le_of_lt hr₀_lt_r₁) hr₁B
-    let d := r₁ - r₀
-    have hd_sum : r₀ + d = r₁ := Naturals.add_sub_of_le (Nat.le_of_lt hr₀_lt_r₁)
-    cases hScan : findAllowed? allow (enc r₀) r₀ d with
-    | some q =>
-      have hSpec := findAllowed_some_spec hScan
-      exact Or.inl ⟨r₀, hr₀B, q, hSpec.1, hSpec.2.2⟩
-    | none =>
-      have hCount := findAllowed_none_count hScan
-      have hLeLoss : d ≤ handoffLoss enc allow r₁ := by
-        rw [← hCount]
-        have hRange0 := descRange_total_le_upto (fun q => cond (allow (enc r₁) q) 0 1) r₀ d
-        have hUptoEq : total (Undecided.upto (r₀ + d + 1)) (fun q => cond (allow (enc r₁) q) 0 1) =
-            handoffLoss enc allow r₁ :=
-          congrArg (fun n => total (Undecided.upto (n + 1)) (fun q => cond (allow (enc r₁) q) 0 1)) hd_sum
-        have hRewrite : total (descRange r₀ d) (fun q => cond (allow (enc r₀) q) 0 1) =
-            total (descRange r₀ d) (fun q => cond (allow (enc r₁) q) 0 1) :=
-          total_congr (fun q => congrArg (fun m => cond (allow m q) 0 1) hSame) (descRange r₀ d)
-        exact Nat.le_trans (Nat.le_of_eq hRewrite) (Nat.le_trans hRange0 (Nat.le_of_eq hUptoEq))
-      exact Or.inr ⟨r₁, hr₁B, Nat.le_trans hH_le_diff hLeLoss⟩
+    (∃ r, r ≤ B ∧ B / M ≤ handoffLoss enc allow r) :=
+  match PremiseRecognition.slack_handoff_safety_or_loss_constructive B 0 M hM enc allow hEnc with
+  | .inl ⟨r, q, hr, hallow, hlt⟩ => .inl ⟨r, hr, q, hlt, hallow⟩
+  | .inr ⟨r, hr, hloss⟩ => .inr ⟨r, hr, hloss⟩
 
 /-- **T2.6b — Handoff Lower Bound (`handoff_safe_implies_loss_ge_div`):**
-Any `SafeHandoff` decoder over an `M`-codeword encoder necessarily drops at least `B / M =
-(B + 1 + M - 1) / M - 1` genuinely safe requests at some valid remainder `r ≤ B`. -/
+Derived directly as the `σ = 0` corollary of `PremiseRecognition.slack_handoff_loss_of_safe`:
+any `SafeHandoff` decoder over an `M`-codeword encoder necessarily drops at least
+`B / M = (B + 1 + M - 1) / M - 1` genuinely safe requests at some valid remainder `r ≤ B`. -/
 theorem handoff_safe_implies_loss_ge_div (B M : Nat) (hM : 0 < M)
     (enc : Nat → Nat) (hEnc : ∀ r, r ≤ B → enc r < M)
     (allow : Nat → Nat → Bool) (hSafe : SafeHandoff B enc allow) :
     (∃ r, r ≤ B ∧ B / M ≤ handoffLoss enc allow r) ∧
     (∃ r, r ≤ B ∧ (B + 1 + M - 1) / M - 1 ≤ handoffLoss enc allow r) := by
-  have hDisj := handoff_safety_or_loss_constructive B M hM enc hEnc allow
   have hRes : ∃ r, r ≤ B ∧ B / M ≤ handoffLoss enc allow r :=
-    hDisj.elim
-      (fun ⟨r, hr, q, hgt, hallow⟩ => absurd (hSafe r q hr hallow) (Nat.not_le_of_gt hgt))
-      id
+    PremiseRecognition.slack_handoff_loss_of_safe B 0 M hM enc allow hEnc hSafe
   refine ⟨hRes, ?_⟩
   rw [ceil_div_sub_one_eq_div B M hM]
   exact hRes
@@ -1694,78 +1476,21 @@ theorem lt_of_mem_upto : ∀ {n i : Nat}, i ∈ Undecided.upto n → i < n
   | _ + 1, _, .tail _ mem => Nat.lt_succ_of_lt (lt_of_mem_upto mem)
 
 /-- **T2.7 — Tightness of `B / M` Bound (`handoff_loss_tight`):**
-Balanced contiguous binning (`L := B / M + 1`, `encOpt r := r / L`, `allowOpt m q := natLeBool q (m * L)`)
-stays within `< M`, obeys `SafeHandoff`, loses `r % L ≤ B / M` at every `r ≤ B`, and attains `B / M`
-at `r = B / M`. -/
+Derived directly as the `σ = 0` corollary of `PremiseRecognition.slack_handoff_tight` and
+`PremiseRecognition.slack_handoff_opt_loss_eq`: balanced contiguous binning
+(`L := B / M + 1`, `encOpt r := r / L`, `allowOpt m q := Nat.ble q (m * L)`) stays within `< M`,
+obeys `SafeHandoff`, loses `r % L ≤ B / M` at every `r ≤ B`, and attains `B / M` at `r = B / M`. -/
 theorem handoff_loss_tight (B M : Nat) (hM : 0 < M) :
     let L := B / M + 1
-    let encOpt : Nat → Nat := fun r => r / L
-    let allowOpt : Nat → Nat → Bool := fun m q => natLeBool q (m * L)
+    let encOpt : Nat → Nat := PremiseRecognition.encOpt B M
+    let allowOpt : Nat → Nat → Bool := PremiseRecognition.allowOpt B M 0
     (∀ r, r ≤ B → encOpt r < M) ∧
     SafeHandoff B encOpt allowOpt ∧
     (∀ r, r ≤ B → handoffLoss encOpt allowOpt r = r % L ∧ handoffLoss encOpt allowOpt r ≤ B / M) ∧
     (B / M ≤ B ∧ handoffLoss encOpt allowOpt (B / M) = B / M) := by
-  intro L encOpt allowOpt
-  have hLPos : 0 < L := Nat.succ_pos (B / M)
-  have hB_lt_ML : B < M * L := by
-    have hDecomp := (CoreHelpers.div_mod_decomp hM B).1
-    have hRem := (CoreHelpers.div_mod_decomp hM B).2
-    have hL : (B / M) * M + M = M * L := by
-      rw [Nat.mul_comm (B / M) M, ← Nat.mul_succ M (B / M)]
-    calc B = (B / M) * M + B % M := hDecomp
-      _ < (B / M) * M + M := Nat.add_lt_add_left hRem ((B / M) * M)
-      _ = M * L := hL
-  have hEncBound : ∀ r, r ≤ B → encOpt r < M := by
-    intro r hr
-    cases Nat.lt_or_ge (r / L) M with
-    | inl lt => exact lt
-    | inr ge =>
-      have hMul : M * L ≤ (r / L) * L := Nat.mul_le_mul_right L ge
-      have hDecompR := (CoreHelpers.div_mod_decomp hLPos r).1
-      have hrLe : (r / L) * L ≤ r := Nat.le_trans (Nat.le_add_right _ _) (Nat.le_of_eq hDecompR.symm)
-      have hContra : M * L ≤ B := Nat.le_trans hMul (Nat.le_trans hrLe hr)
-      exact absurd hContra (Nat.not_le_of_gt hB_lt_ML)
-  have hSafe : SafeHandoff B encOpt allowOpt := by
-    intro r q _ hAllow
-    have hq : q ≤ (r / L) * L := (natLeBool_true_iff q ((r / L) * L)).mp hAllow
-    have hDecompR := (CoreHelpers.div_mod_decomp hLPos r).1
-    exact Nat.le_trans hq (Nat.le_trans (Nat.le_add_right _ _) (Nat.le_of_eq hDecompR.symm))
-  have hLossExact : ∀ r, handoffLoss encOpt allowOpt r = r % L := by
-    intro r
-    have hCountPrefix : ∀ b k : Nat,
-        total (Undecided.upto (b + k + 1)) (fun q => cond (natLeBool q b) 0 1) = k := by
-      intro b k
-      induction k with
-      | zero =>
-        have hZero : total (Undecided.upto (b + 1)) (fun q => cond (natLeBool q b) 0 1) = 0 :=
-          total_eq_zero (fun q hq => by
-            have hqLe : q ≤ b := Nat.le_of_lt_succ (lt_of_mem_upto hq)
-            rw [(natLeBool_true_iff q b).mpr hqLe]
-            rfl)
-        exact hZero
-      | succ k ih =>
-        have hLt : b < b + k + 1 := Nat.lt_succ_of_le (Nat.le_add_right b k)
-        have hF : natLeBool (b + k + 1) b = false := (natLeBool_false_iff _ _).mpr hLt
-        show (cond (natLeBool (b + k + 1) b) 0 1) +
-            total (Undecided.upto (b + k + 1)) (fun q => cond (natLeBool q b) 0 1) = k + 1
-        rw [hF, ih]
-        exact Nat.add_comm 1 k
-    have hDecompR := (CoreHelpers.div_mod_decomp hLPos r).1
-    calc handoffLoss encOpt allowOpt r
-        = total (Undecided.upto ((r / L) * L + r % L + 1)) (fun q => cond (natLeBool q ((r / L) * L)) 0 1) := by
-            rw [← hDecompR]; rfl
-      _ = r % L := hCountPrefix ((r / L) * L) (r % L)
-  have hDivLe : B / M ≤ B := by
-    have hDecomp := (CoreHelpers.div_mod_decomp hM B).1
-    have h1 : B / M * 1 ≤ B / M * M := Nat.mul_le_mul_left (B / M) hM
-    rw [Nat.mul_one] at h1
-    exact Nat.le_trans h1 (Nat.le_trans (Nat.le_add_right _ _) (Nat.le_of_eq hDecomp.symm))
-  have hModLe : ∀ r, r % L ≤ B / M := fun r =>
-    Nat.le_of_lt_succ ((CoreHelpers.div_mod_decomp hLPos r).2)
-  have hAttain : handoffLoss encOpt allowOpt (B / M) = B / M := by
-    rw [hLossExact (B / M)]
-    exact CoreHelpers.mod_eq_self_of_lt hLPos (Nat.lt_succ_self (B / M))
-  exact ⟨hEncBound, hSafe, fun r _ => ⟨hLossExact r, (hLossExact r).symm ▸ hModLe r⟩, hDivLe, hAttain⟩
+  have hT := PremiseRecognition.slack_handoff_tight B 0 M hM
+  exact ⟨hT.1, hT.2.1, fun r hr => ⟨PremiseRecognition.slack_handoff_opt_loss_eq B 0 M r, hT.2.2.1 r hr⟩,
+    hT.2.2.2⟩
 
 /-! ### `B = 30` Scalar Remainder vs Three-Way Split Protocols (`ZETA` §8.2) -/
 
@@ -1777,30 +1502,18 @@ theorem scalar_30_4bit_vs_5bit :
       (∀ r, r ≤ 30 → enc r < 16) → SafeHandoff 30 enc allow →
         ∃ r, r ≤ 30 ∧ 1 ≤ handoffLoss enc allow r) ∧
     ((∀ r, r ≤ 30 → (r / 2) < 16) ∧
-      SafeHandoff 30 (fun r => r / 2) (fun m q => natLeBool q (m * 2)) ∧
-      (∀ r, r ≤ 30 → handoffLoss (fun r => r / 2) (fun m q => natLeBool q (m * 2)) r ≤ 1) ∧
-      handoffLoss (fun r => r / 2) (fun m q => natLeBool q (m * 2)) 1 = 1) ∧
+      SafeHandoff 30 (fun r => r / 2) (fun m q => Nat.ble q (m * 2)) ∧
+      (∀ r, r ≤ 30 → handoffLoss (fun r => r / 2) (fun m q => Nat.ble q (m * 2)) r ≤ 1) ∧
+      handoffLoss (fun r => r / 2) (fun m q => Nat.ble q (m * 2)) 1 = 1) ∧
     ((∀ r, r ≤ 30 → r < 32) ∧
-      SafeHandoff 30 id (fun m q => natLeBool q m) ∧
-      (∀ r, r ≤ 30 → handoffLoss id (fun m q => natLeBool q m) r = 0)) := by
+      SafeHandoff 30 id (fun m q => Nat.ble q m) ∧
+      (∀ r, r ≤ 30 → handoffLoss id (fun m q => Nat.ble q m) r = 0)) := by
   have h4 := fun enc allow hE hS => (handoff_safe_implies_loss_ge_div 30 16 (by decide) enc hE allow hS).1
   have h4T := handoff_loss_tight 30 16 (by decide)
-  have h5T := handoff_loss_tight 30 32 (by decide)
   refine ⟨h4, ⟨h4T.1, h4T.2.1, fun r hr => (h4T.2.2.1 r hr).2, h4T.2.2.2.2⟩,
     fun r hr => Nat.lt_succ_of_le (Nat.le_trans hr (by decide : 30 ≤ 31)),
-    fun r q _ hq => (natLeBool_true_iff q r).mp hq,
-    fun r hr => ?_⟩
-  have h5Eq : handoffLoss (fun r => r / 1) (fun m q => natLeBool q (m * 1)) r = 0 :=
-    Nat.eq_zero_of_le_zero (h5T.2.2.1 r hr).2
-  have hd := CoreHelpers.div_mod_decomp (by decide : 0 < 1) r
-  have hrem0 : r % 1 = 0 := Nat.eq_zero_of_le_zero (Nat.le_of_lt_succ hd.2)
-  have hDiv1 : r = (r / 1) * 1 := hd.1.trans (by rw [hrem0, Nat.add_zero])
-  have hCon : handoffLoss id (fun m q => natLeBool q m) r =
-      handoffLoss (fun r => r / 1) (fun m q => natLeBool q (m * 1)) r :=
-    total_congr (fun q => by
-      change cond (natLeBool q r) 0 1 = cond (natLeBool q ((r / 1) * 1)) 0 1
-      rw [← hDiv1]) (Undecided.upto (r + 1))
-  exact hCon.trans h5Eq
+    fun r q _ hq => (CoreHelpers.natBle_true_iff q r).mp hq,
+    fun r _ => (PremiseRecognition.handoffLoss_natBle_eq id id r r).trans (Nat.sub_self r)⟩
 
 /-- Pure-`Nat` univariate cubic upper bound over `0..33` (algebraic difference-of-cubes, zero kernel recursion). -/
 theorem cubic_one_var_le_5324 (x : Nat) (hx : x ≤ 33) :
@@ -1967,12 +1680,8 @@ def maxTrueBelow (P : Nat → Bool) : Nat → Option Nat
   | 0 => none
   | n + 1 => match P n with | true => some n | false => maxTrueBelow P n
 
-theorem total_upto_const_one : ∀ k : Nat, total (Undecided.upto k) (fun _ => 1) = k
-  | 0 => rfl
-  | k + 1 => by
-    show 1 + total (Undecided.upto k) (fun _ => 1) = k + 1
-    rw [total_upto_const_one k]
-    exact Nat.add_comm 1 k
+theorem total_upto_const_one (k : Nat) : total (Undecided.upto k) (fun _ => 1) = k :=
+  (total_ones (Undecided.upto k)).trans (Undecided.upto_length k)
 
 theorem total_triple_prod (xs ys zs : List Nat) (A B C : Nat → Bool) :
     total xs (fun a => total ys (fun b => total zs (fun c => cond (A a && B b && C c) 1 0))) =
@@ -2001,13 +1710,13 @@ theorem total_triple_prod (xs ys zs : List Nat) (A B C : Nat → Bool) :
       calc total ys (fun b => total zs (fun c => cond (true && B b && C c) 1 0))
           = total ys (fun b => cond (B b) 1 0 * mc) := total_congr hInner ys
         _ = total ys (fun b => mc * cond (B b) 1 0) := total_congr (fun b => Nat.mul_comm _ _) ys
-        _ = mc * mb := total_mul_left mc _ ys
+        _ = mc * mb := total_mul mc _ ys
         _ = mb * mc := Nat.mul_comm mc mb
         _ = 1 * (mb * mc) := (Nat.one_mul _).symm
   calc total xs (fun a => total ys (fun b => total zs (fun c => cond (A a && B b && C c) 1 0)))
       = total xs (fun a => cond (A a) 1 0 * (mb * mc)) := total_congr hBC xs
     _ = total xs (fun a => (mb * mc) * cond (A a) 1 0) := total_congr (fun a => Nat.mul_comm _ _) xs
-    _ = (mb * mc) * total xs (fun a => cond (A a) 1 0) := total_mul_left (mb * mc) _ xs
+    _ = (mb * mc) * total xs (fun a => cond (A a) 1 0) := total_mul (mb * mc) _ xs
     _ = total xs (fun a => cond (A a) 1 0) * (mb * mc) := Nat.mul_comm _ _
     _ = total xs (fun a => cond (A a) 1 0) * mb * mc := (mul_assoc_nat _ mb mc).symm
 
@@ -2086,11 +1795,11 @@ def safeTriplesFast (B : Nat) : Nat :=
     total (Undecided.upto (B + 1 - a)) (fun b =>
       total (Undecided.upto (B + 1 - (a + b))) (fun _ => 1)))
 
-/-- Literal full-cube counter over all `0..B × 0..B × 0..B` triples checking `natLeBool (a + b + c) B`. -/
+/-- Literal full-cube counter over all `0..B × 0..B × 0..B` triples checking `Nat.ble (a + b + c) B`. -/
 def safeTriplesCube (B : Nat) : Nat :=
   total (Undecided.upto (B + 1)) (fun a =>
     total (Undecided.upto (B + 1)) (fun b =>
-      total (Undecided.upto (B + 1)) (fun c => cond (natLeBool (a + b + c) B) 1 0)))
+      total (Undecided.upto (B + 1)) (fun c => cond (Nat.ble (a + b + c) B) 1 0)))
 
 theorem total_upto_truncate (f : Nat → Nat) (M N : Nat) (hMN : M ≤ N)
     (hz : ∀ i, M ≤ i → f i = 0) :
@@ -2114,7 +1823,7 @@ theorem safe_triples_count_30_eq_5456 :
   have hEq : ∀ B, safeTriplesCube B = safeTriplesFast B := by
     intro B
     have hInner : ∀ a b : Nat,
-        total (Undecided.upto (B + 1)) (fun c => cond (natLeBool (a + b + c) B) 1 0) =
+        total (Undecided.upto (B + 1)) (fun c => cond (Nat.ble (a + b + c) B) 1 0) =
           total (Undecided.upto (B + 1 - (a + b))) (fun _ => 1) := by
       intro a b
       rw [total_upto_const_one]
@@ -2123,38 +1832,38 @@ theorem safe_triples_count_30_eq_5456 :
         cases Nat.eq_or_lt_of_le hGt with
         | inl hEqB =>
           -- `a + b = B` (`hEqB : B = a + b`), only `c = 0` passes:
-          have hTrunc : total (Undecided.upto 1) (fun c => cond (natLeBool (a + b + c) B) 1 0) =
-              total (Undecided.upto (B + 1)) (fun c => cond (natLeBool (a + b + c) B) 1 0) :=
+          have hTrunc : total (Undecided.upto 1) (fun c => cond (Nat.ble (a + b + c) B) 1 0) =
+              total (Undecided.upto (B + 1)) (fun c => cond (Nat.ble (a + b + c) B) 1 0) :=
             total_upto_truncate _ 1 (B + 1) (Nat.succ_pos B) fun c hc => by
               have hGtC : B < a + b + c := by
                 rw [← hEqB]
                 exact Nat.lt_of_lt_of_le (Nat.lt_succ_self B) (Nat.add_le_add_left hc B)
-              rw [(natLeBool_false_iff _ _).mpr hGtC]; rfl
+              rw [(CoreHelpers.natBle_false_iff _ _).mpr hGtC]; rfl
           rw [← hTrunc]
-          have h0 : natLeBool (a + b + 0) B = true := (natLeBool_true_iff _ _).mpr (Nat.le_of_eq hEqB.symm)
+          have h0 : Nat.ble (a + b + 0) B = true := (CoreHelpers.natBle_true_iff _ _).mpr (Nat.le_of_eq hEqB.symm)
           have hSub : B + 1 - (a + b) = 1 := by rw [← hEqB]; exact succ_sub_self B
-          show cond (natLeBool (a + b + 0) B) 1 0 + 0 = B + 1 - (a + b)
+          show cond (Nat.ble (a + b + 0) B) 1 0 + 0 = B + 1 - (a + b)
           rw [h0, hSub]; rfl
         | inr hStrictGt =>
           have hSub0 : B + 1 - (a + b) = 0 := sub_eq_zero_of_le hStrictGt
           rw [hSub0]
           exact total_eq_zero (fun c _ => by
-            have hF : natLeBool (a + b + c) B = false :=
-              (natLeBool_false_iff _ _).mpr (Nat.lt_of_lt_of_le hStrictGt (Nat.le_add_right _ c))
+            have hF : Nat.ble (a + b + c) B = false :=
+              (CoreHelpers.natBle_false_iff _ _).mpr (Nat.lt_of_lt_of_le hStrictGt (Nat.le_add_right _ c))
             rw [hF]; rfl)
       | inl hLe =>
         have hM : B + 1 - (a + b) ≤ B + 1 := Nat.sub_le (B + 1) (a + b)
-        have hTrunc : total (Undecided.upto (B + 1 - (a + b))) (fun c => cond (natLeBool (a + b + c) B) 1 0) =
-            total (Undecided.upto (B + 1)) (fun c => cond (natLeBool (a + b + c) B) 1 0) :=
+        have hTrunc : total (Undecided.upto (B + 1 - (a + b))) (fun c => cond (Nat.ble (a + b + c) B) 1 0) =
+            total (Undecided.upto (B + 1)) (fun c => cond (Nat.ble (a + b + c) B) 1 0) :=
           total_upto_truncate _ (B + 1 - (a + b)) (B + 1) hM fun c hc => by
             have hGt : B < a + b + c := by
               have h1 : B + 1 ≤ (a + b) + c := by
                 have h2 := Nat.add_le_add_left hc (a + b)
                 exact Nat.le_trans (Nat.le_of_eq (Naturals.add_sub_of_le (Nat.le_succ_of_le hLe)).symm) h2
               exact h1
-            rw [(natLeBool_false_iff _ _).mpr hGt]; rfl
+            rw [(CoreHelpers.natBle_false_iff _ _).mpr hGt]; rfl
         rw [← hTrunc]
-        have hAll1 : total (Undecided.upto (B + 1 - (a + b))) (fun c => cond (natLeBool (a + b + c) B) 1 0) =
+        have hAll1 : total (Undecided.upto (B + 1 - (a + b))) (fun c => cond (Nat.ble (a + b + c) B) 1 0) =
             total (Undecided.upto (B + 1 - (a + b))) (fun _ => 1) :=
           total_congr_on (fun c hc => by
             have hLt : c < B + 1 - (a + b) := lt_of_mem_upto hc
@@ -2162,11 +1871,11 @@ theorem safe_triples_count_30_eq_5456 :
               have h1 : a + b + c < a + b + (B + 1 - (a + b)) := Nat.add_lt_add_left hLt (a + b)
               rw [Naturals.add_sub_of_le (Nat.le_succ_of_le hLe)] at h1
               exact Nat.le_of_lt_succ h1
-            rw [(natLeBool_true_iff _ _).mpr hSum]; rfl)
+            rw [(CoreHelpers.natBle_true_iff _ _).mpr hSum]; rfl)
         exact hAll1.trans (total_upto_const_one _)
     have hOuter : ∀ a : Nat,
         total (Undecided.upto (B + 1)) (fun b => total (Undecided.upto (B + 1))
-          (fun c => cond (natLeBool (a + b + c) B) 1 0)) =
+          (fun c => cond (Nat.ble (a + b + c) B) 1 0)) =
         total (Undecided.upto (B + 1 - a)) (fun b =>
           total (Undecided.upto (B + 1 - (a + b))) (fun _ => 1)) := by
       intro a
@@ -2192,11 +1901,11 @@ Contrasts pre-proposal fixed handoff with a post-proposal gate receiving the rev
 `(q₁, q₂, q₃)` and returning a single-bit decision before execution: retains ALL safe triples
 (`5456` at `B = 30`) while blocking every unsafe triple `q₁ + q₂ + q₃ > B`. -/
 def postProposalGateAccept (B q₁ q₂ q₃ : Nat) : Bool :=
-  natLeBool (q₁ + q₂ + q₃) B
+  Nat.ble (q₁ + q₂ + q₃) B
 
 theorem post_proposal_revocable_gate_retains_all (B q₁ q₂ q₃ : Nat) :
     postProposalGateAccept B q₁ q₂ q₃ = true ↔ q₁ + q₂ + q₃ ≤ B :=
-  natLeBool_true_iff _ B
+  CoreHelpers.natBle_true_iff _ B
 
 end HandoffOptionEntry
 

@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """
 Negative semantic tamper suite & independent exact rational/combinatorial checks
-for Becoming.CausalConeDownstream and Becoming.HandoffOptionEntry.
+for promoted core Becoming.CausalConeDownstream and Becoming.HandoffOptionEntry.
 
-AI-written (Hard Unknowns Wave 2, 25 November 2026). Uses tempfile.TemporaryDirectory()
-and PYTHONDONTWRITEBYTECODE=1 so repository files stay completely untouched.
+AI-written (Hard Unknowns Wave 2; retargeted onto promoted core Becoming/ in Wave II Core
+Convergence, 25 November 2026). Uses tempfile.TemporaryDirectory() and
+PYTHONDONTWRITEBYTECODE=1 so repository files stay completely untouched.
 """
 
 from __future__ import annotations
@@ -13,15 +14,14 @@ from fractions import Fraction
 import json
 import os
 from pathlib import Path
-import shutil
 import subprocess
+import sys
 import tempfile
 import unittest
 
 HARD_UNKNOWNS_DIR = Path(__file__).resolve().parent
 REPO_ROOT = HARD_UNKNOWNS_DIR.parent.parent
-TREE_SRC = HARD_UNKNOWNS_DIR / "lean-cone-handoff"
-SCRATCH_BUILD = (
+CORE_BECOMING_PKG = (
     REPO_ROOT
     / "experiments"
     / "integrated-correction"
@@ -29,29 +29,44 @@ SCRATCH_BUILD = (
     / "generative-basis"
     / "lean"
     / "becoming"
-    / "scratch_build.py"
 )
+SCRATCH_BUILD = CORE_BECOMING_PKG / "scratch_build.py"
 
 
-def run_tampered_build(module_name: str, rel_lean_path: str, transform) -> tuple[subprocess.CompletedProcess[str], dict | None]:
-    """Copy lean-cone-handoff (excluding .build), mutate one Lean file, and run scratch_build.py."""
+def run_tampered_source(
+    module_name: str,
+    rel_lean_path: str,
+    transform,
+    extra_python_flags: tuple[str, ...] = (),
+) -> tuple[subprocess.CompletedProcess[str], dict | None]:
+    """Overlay one mutated promoted core Lean file in a temp tree and run scratch_build.py."""
+    src_file = CORE_BECOMING_PKG / rel_lean_path
+    if not src_file.is_file():
+        raise FileNotFoundError(f"Missing promoted core Lean file: {src_file}")
+
+    orig = src_file.read_text(encoding="utf-8")
+    mutated = transform(orig)
+    if mutated == orig:
+        raise AssertionError(f"Tamper transform was a no-op on {rel_lean_path}")
+
     with tempfile.TemporaryDirectory(prefix="cone_handoff_tamper_") as tmp:
-        dst_tree = Path(tmp) / "lean-cone-handoff"
-        shutil.copytree(
-            TREE_SRC,
-            dst_tree,
-            ignore=shutil.ignore_patterns(".build", "__pycache__", "*.pyc"),
-        )
+        dst_tree = Path(tmp) / "overlay"
         lean_file = dst_tree / rel_lean_path
-        orig = lean_file.read_text(encoding="utf-8")
-        mutated = transform(orig)
-        assert mutated != orig, f"Tamper transform was a no-op on {rel_lean_path}"
+        lean_file.parent.mkdir(parents=True, exist_ok=True)
         lean_file.write_text(mutated, encoding="utf-8")
 
         env = os.environ.copy()
         env["PYTHONDONTWRITEBYTECODE"] = "1"
+        env.setdefault("BECOMING_JOBS", "2")
         proc = subprocess.run(
-            ["python3", "-B", str(SCRATCH_BUILD), str(dst_tree), module_name],
+            [
+                sys.executable,
+                "-B",
+                *extra_python_flags,
+                str(SCRATCH_BUILD),
+                str(dst_tree),
+                module_name,
+            ],
             cwd=str(REPO_ROOT),
             env=env,
             capture_output=True,
@@ -59,11 +74,17 @@ def run_tampered_build(module_name: str, rel_lean_path: str, transform) -> tuple
             timeout=120,
         )
         parsed = None
-        if proc.stdout.strip().startswith("{"):
+        stdout = proc.stdout.strip()
+        if stdout:
             try:
-                parsed = json.loads(proc.stdout)
+                parsed = json.loads(stdout)
             except json.JSONDecodeError:
-                parsed = None
+                idx = stdout.find("{")
+                if idx != -1:
+                    try:
+                        parsed = json.loads(stdout[idx:])
+                    except json.JSONDecodeError:
+                        parsed = None
         return proc, parsed
 
 
@@ -74,10 +95,11 @@ class ConeHandoffTamperAndOracleTests(unittest.TestCase):
         def tamper(src: str) -> str:
             old = "theorem delayed_latency_viable_of_le_two_h (h K : Nat) (hLat : K + 1 ≤ 2 * h) :"
             new = "theorem delayed_latency_viable_of_le_two_h (h K : Nat) (hLat : K ≤ 2 * h) :"
-            assert old in src
+            if old not in src:
+                raise AssertionError(f"Expected target snippet not found: {old}")
             return src.replace(old, new, 1)
 
-        proc, _ = run_tampered_build(
+        proc, _ = run_tampered_source(
             "Becoming.CausalConeDownstream",
             "Becoming/CausalConeDownstream.lean",
             tamper,
@@ -93,11 +115,12 @@ class ConeHandoffTamperAndOracleTests(unittest.TestCase):
             i0 = src.index(target_header)
             i1 = src.index(next_marker, i0)
             block = src[i0:i1]
-            assert "probeFlipMech (fun _ => ()) 2 2" in block
+            if "probeFlipMech (fun _ => ()) 2 2" not in block:
+                raise AssertionError("Expected probeFlipMech (fun _ => ()) 2 2 in mediated_gate_obs_learner_saves_both")
             mutated_block = block.replace("probeFlipMech (fun _ => ()) 2 2", "probeFlipMech (fun _ => ()) 2 1")
             return src[:i0] + mutated_block + src[i1:]
 
-        proc, _ = run_tampered_build(
+        proc, _ = run_tampered_source(
             "Becoming.CausalConeDownstream",
             "Becoming/CausalConeDownstream.lean",
             tamper,
@@ -105,7 +128,7 @@ class ConeHandoffTamperAndOracleTests(unittest.TestCase):
         self.assertNotEqual(proc.returncode, 0, "Expected Lean failure without d0 = 2 headroom")
 
     def test_tamper_3_cone_inject_sorry_caught_by_audit(self) -> None:
-        """Injecting `sorry` into CausalConeDownstream must be rejected by build/axiom audit."""
+        """Injecting `sorry` into CausalConeDownstream must be rejected at scan time and flag sorryAx under -O."""
 
         def tamper(src: str) -> str:
             start_marker = "theorem delayed_latency_viable_of_le_two_h (h K : Nat) (hLat : K + 1 ≤ 2 * h) :"
@@ -115,34 +138,64 @@ class ConeHandoffTamperAndOracleTests(unittest.TestCase):
             sig_end = src.index(":= by", i0, i1) + len(":= by")
             return src[:sig_end] + "\n  sorry\n\n" + src[i1:]
 
-        proc, data = run_tampered_build(
+        # Default scratch_build.py rejects `sorry` at pre-compile scan time.
+        proc_scan, _ = run_tampered_source(
             "Becoming.CausalConeDownstream",
             "Becoming/CausalConeDownstream.lean",
             tamper,
         )
-        caught_sorry = False
-        if data is not None:
-            if data.get("unclean"):
-                caught_sorry = True
-            for mod_info in data.get("audits", {}).values():
-                for axs in mod_info.get("with_axioms", {}).values():
-                    if "sorryAx" in axs or len(axs) > 0:
-                        caught_sorry = True
-        self.assertTrue(
-            proc.returncode != 0 or caught_sorry,
-            f"Expected sorryAx or unclean build rejection; rc={proc.returncode}, data={data}",
+        self.assertNotEqual(
+            proc_scan.returncode,
+            0,
+            f"Pre-compile scanner failed to reject sorry:\n{proc_scan.stdout}\n{proc_scan.stderr}",
+        )
+        self.assertIn("Proof escape in source", proc_scan.stdout + "\n" + proc_scan.stderr)
+
+        # Under -O (scanner assert bypassed), Lean + axiom audit must report unclean + sorryAx.
+        proc_audit, data = run_tampered_source(
+            "Becoming.CausalConeDownstream",
+            "Becoming/CausalConeDownstream.lean",
+            tamper,
+            extra_python_flags=("-O",),
+        )
+        if data is None:
+            self.fail(
+                f"Expected JSON audit report under -O; rc={proc_audit.returncode}\n"
+                f"stdout={proc_audit.stdout}\nstderr={proc_audit.stderr}"
+            )
+        self.assertEqual(
+            proc_audit.returncode,
+            0,
+            f"Expected JSON audit report on sorry under -O; rc={proc_audit.returncode}, data={data}",
+        )
+        self.assertIn(
+            "Becoming.CausalConeDownstream",
+            data.get("unclean", []),
+            f"Injected sorry was not flagged in unclean steps: {data}",
+        )
+        decl = "Becoming.CausalConeDownstream.delayed_latency_viable_of_le_two_h"
+        with_axioms = (
+            data.get("audits", {})
+            .get("Becoming.CausalConeDownstream", {})
+            .get("with_axioms", {})
+        )
+        self.assertIn(
+            "sorryAx",
+            with_axioms.get(decl, []),
+            f"Injected sorry did not flag sorryAx on {decl}: {with_axioms}",
         )
 
     def test_tamper_4_handoff_false_zero_loss_at_shifted_cost(self) -> None:
         """Claiming optVal_fine = 0 (instead of 6) at threshold 3/4 on (0.6, 0.9) -> 0.75 must fail."""
 
         def tamper(src: str) -> str:
-            old = "optVal zetaRows [false, true] boolEq Prod.fst Prod.snd 3 4 = 6 ∧"
-            new = "optVal zetaRows [false, true] boolEq Prod.fst Prod.snd 3 4 = 0 ∧"
-            assert old in src
+            old = "optVal zetaRows [false, true] CoreHelpers.boolEq Prod.fst Prod.snd 3 4 = 6 ∧"
+            new = "optVal zetaRows [false, true] CoreHelpers.boolEq Prod.fst Prod.snd 3 4 = 0 ∧"
+            if old not in src:
+                raise AssertionError(f"Expected target snippet not found: {old}")
             return src.replace(old, new, 1)
 
-        proc, _ = run_tampered_build(
+        proc, _ = run_tampered_source(
             "Becoming.HandoffOptionEntry",
             "Becoming/HandoffOptionEntry.lean",
             tamper,
@@ -155,10 +208,11 @@ class ConeHandoffTamperAndOracleTests(unittest.TestCase):
         def tamper(src: str) -> str:
             old = "theorem static_quota_triples_le_1331 (a b c : Nat) (hSum : a + b + c ≤ 30) :\n    (a + 1) * (b + 1) * (c + 1) ≤ 1331 := by"
             new = "theorem static_quota_triples_le_1331 (a b c : Nat) (hSum : a + b + c ≤ 30) :\n    (a + 1) * (b + 1) * (c + 1) ≤ 1330 := by"
-            assert old in src
+            if old not in src:
+                raise AssertionError(f"Expected target snippet not found: {old}")
             return src.replace(old, new, 1)
 
-        proc, _ = run_tampered_build(
+        proc, _ = run_tampered_source(
             "Becoming.HandoffOptionEntry",
             "Becoming/HandoffOptionEntry.lean",
             tamper,
