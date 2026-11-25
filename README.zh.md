@@ -30,7 +30,7 @@
 | **已检（先报失效）** | 指明论题 36 项冻结检验已跑 33 项（未过 4、混合 18、通过 4、其他 7；未跑 3）+ 神经压力实验室 | [检验](TESTS.zh.md) · [压力实验室](experiments/neural-alignment-stress-lab/RESULTS.md) |
 | **提议与未决** | 生生伦理（`not_entails`）、`1,183` 智慧对照、部署 LLM 检验、独立人工审读 | [一页](theories/becoming/ONE-PAGE.zh.md) · [未决问题](OPEN-QUESTIONS.md) |
 
-**选路阅读：** **好奇（5–15 分钟）：** [为何重要](theories/becoming/USES.zh.md#why-this-matters) · [一页](theories/becoming/ONE-PAGE.zh.md) · [开篇](theories/becoming/OPENING.zh.md)，由 AI 译自英文版（正文约 20–26 分钟） | **AI 对齐（10–30 分钟）：** [对齐基础](theories/becoming/ALIGNMENT-FOUNDATION.zh.md) · [评判者工作单](theories/becoming/USES-EXAMPLES.zh.md#the-judge-in-a-training-loop) · [守卫运行时](experiments/guarded-alignment-runtime/README.md) | **制度社会（5–20 分钟）：** [共同生活中的锁定](theories/becoming/USES.zh.md#locks-in-shared-life) · [公共机构拟制案例](theories/becoming/USES-EXAMPLES.zh.md#public-agency-platform-renewal) | **形式核验（15–60 分钟）：** [规范地图](theories/becoming/CANONICAL-MAP.zh.md#quick-tour)（英文约 25–32 分钟） · [1 小时审计指南](theories/becoming/HUMAN-AUDIT-GUIDE.zh.md) · [复核证明](MAP.md#check-the-proofs-yourself) · [可搜索的读者网站](https://yongxu.github.io/theories/)
+**选路阅读：** **好奇（5–15 分钟）：** [为何重要](theories/becoming/USES.zh.md#why-this-matters) · [一页](theories/becoming/ONE-PAGE.zh.md) · [开篇](theories/becoming/OPENING.zh.md)，由 AI 译自英文版（正文约 20–26 分钟） | **AI 对齐（10–30 分钟）：** [对齐基础](theories/becoming/ALIGNMENT-FOUNDATION.zh.md) · [评判者工作单](theories/becoming/USES-EXAMPLES.zh.md#the-judge-in-a-training-loop) · [守卫运行时](experiments/guarded-alignment-runtime/README.md) | **制度社会（5–20 分钟）：** [共同生活中的锁定](theories/becoming/USES.zh.md#locks-in-shared-life) · [公共机构拟制案例](theories/becoming/USES-EXAMPLES.zh.md#public-agency-platform-renewal) | **形式核验（15–60 分钟）：** [规范地图](theories/becoming/CANONICAL-MAP.zh.md#quick-tour)（英文约 22–29 分钟） · [1 小时审计指南](theories/becoming/HUMAN-AUDIT-GUIDE.zh.md) · [复核证明](MAP.md#check-the-proofs-yourself) · [可搜索的读者网站](https://yongxu.github.io/theories/)
 
 ![隐蔽崩塌四种模式：纤维分裂、节律余裕赛跑、异或互补证人，及有限日志不证成永恒前提](theories/becoming/results/four-intuitions.zh.svg)
 
@@ -40,7 +40,7 @@
 
 | 入口 | 是什么 | 读多久 |
 |---|---|---|
-| [规范地图](theories/becoming/CANONICAL-MAP.zh.md) | 全图单页综合（[英文版](theories/becoming/CANONICAL-MAP.md)）：零公理核心、`18` 个隔离外围模块、实时仓库总账、压力边界与 `not_entails` 防火墙 | 英文约 25–32 分钟 |
+| [规范地图](theories/becoming/CANONICAL-MAP.zh.md) | 全图单页综合（[英文版](theories/becoming/CANONICAL-MAP.md)）：零公理核心、`18` 个隔离外围模块、实时仓库总账、压力边界与 `not_entails` 防火墙 | 英文约 22–29 分钟 |
 | [对齐基础](theories/becoming/ALIGNMENT-FOUNDATION.zh.md) | 面向 AI 对齐的三项诚实主张（[英文版](theories/becoming/ALIGNMENT-FOUNDATION.md)）：先报失效之壁、八个真实流水线问题与 `8` 项[守卫对齐运行时](experiments/guarded-alignment-runtime/README.md)诊断 | 专题入口 |
 | [人工审计指南](theories/becoming/HUMAN-AUDIT-GUIDE.zh.md) | 给独立研究者的 1 小时可运行核验路径（[英文版](theories/becoming/HUMAN-AUDIT-GUIDE.md)）：回执审计、单主张追踪、运行时与 `B1`–`B5` 失效 | 约 1 小时审计 |
 | [一页](theories/becoming/ONE-PAGE.zh.md) | 全论最短一层：三问切入、三项具体展示、四种模式、确立程度与生生伦理 | 约 15–20 分钟 |

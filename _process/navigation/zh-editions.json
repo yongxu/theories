@@ -21,9 +21,10 @@
   },
   "theories/becoming/CANONICAL-MAP.zh.md": {
    "revised": "2026-11-26",
-   "english": "42bce85c2069d785987e52c6b63aac4802399105e8a791449e5ac5eddf008fb7",
+   "english": "3fad7add4fa09937a4d0bebbe019ed75d938f839039e37a9e3541ab8f9b4bd87",
    "chinese": "f30b0bdf51b8deda1eb3e5db148232cd8d78006d77f7e4178b158880093a83ac",
-   "english_commit": "4af691c5c"
+   "english_commit": "570541ec5",
+   "unchanged": "tighten English wording and reading-time span to 22-29 min without changing claims"
   },
   "theories/becoming/HUMAN-AUDIT-GUIDE.zh.md": {
    "revised": "2026-11-26",
