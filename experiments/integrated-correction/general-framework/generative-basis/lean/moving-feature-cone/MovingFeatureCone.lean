@@ -268,7 +268,9 @@ theorem schur_block_reduction {m : ℕ}
   rw [add_mulVec, Matrix.mul_assoc, ← mulVec_mulVec, ← mulVec_mulVec, ← hy]
   exact h1
 
-/-- Exact `O(d)` Woodbury–QR Schur reduction used by `b3_de_ldl_check.py`. -/
+/-- Exact algebraic Woodbury–QR Schur eigenpair reduction for arbitrary finite matrices with
+supplied left inverses `Rperp` and `W` (the `O(d)` per-trial-eigenvalue runtime belongs to the
+tridiagonal LDL evaluator in `b3_de_ldl_check.py`). -/
 theorem schur_woodbury_qr_reduction {k m : ℕ} (s lam : ℝ)
     (Rq : Matrix (Fin k) (Fin 2) ℝ) (G : Matrix (Fin k) (Fin m) ℝ)
     (Tperp Rperp : Matrix (Fin m) (Fin m) ℝ)
