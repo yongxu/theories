@@ -773,25 +773,43 @@ def _verify_ledger_bucket_counts(ledger: dict[str, Any]) -> dict[str, dict[str, 
 
 
 def _verify_sequential_premise_consistency(p: dict[str, Any]) -> None:
-    """Enforce internal consistency between bucket, alpha, threshold, max_e, and refuted_at."""
+    """Enforce internal consistency between bucket, n_observations, alpha, threshold, max_e, e_value, and refuted_at."""
     alpha = Fraction(str(p["alpha"]))
     threshold = Fraction(str(p["threshold"]))
     if alpha <= 0 or threshold != Fraction(1) / alpha:
         raise ValueError(
             f"Sequential threshold mismatch on {p.get('premise_id')!r}: alpha={alpha}, threshold={threshold}"
         )
+    n_obs = int(p.get("n_observations", -1))
+    if n_obs < 0:
+        raise ValueError(f"Invalid n_observations on {p.get('premise_id')!r}: {p.get('n_observations')!r}")
     max_e = float(p["max_e"])
+    if "e_value" in p and p["e_value"] is not None:
+        e_val = float(p["e_value"])
+        if max_e + 1e-12 < e_val:
+            raise ValueError(
+                f"Sequential max_e={max_e} < final e_value={e_val} on {p.get('premise_id')!r}"
+            )
     thr_f = float(threshold)
     ref_at = p.get("refuted_at")
     bucket = p["bucket"]
     if bucket == "ONLINE_REFUTED":
-        if ref_at is None or int(ref_at) < 1:
-            raise ValueError(f"ONLINE_REFUTED sequential premise {p.get('premise_id')!r} missing valid refuted_at")
-        wealth_ref = float(p["wealth_at_refutation"]) if p.get("wealth_at_refutation") is not None else 0.0
-        if max_e < thr_f and wealth_ref < thr_f:
+        if ref_at is None or not (1 <= int(ref_at) <= n_obs):
+            raise ValueError(
+                f"ONLINE_REFUTED sequential premise {p.get('premise_id')!r} refuted_at={ref_at!r} "
+                f"outside 1..{n_obs}"
+            )
+        if max_e < thr_f:
             raise ValueError(
                 f"ONLINE_REFUTED sequential premise {p.get('premise_id')!r} max_e={max_e} < threshold={thr_f}"
             )
+        if p.get("wealth_at_refutation") is not None:
+            wealth_ref = float(p["wealth_at_refutation"])
+            if wealth_ref < thr_f or max_e + 1e-12 < wealth_ref:
+                raise ValueError(
+                    f"ONLINE_REFUTED premise {p.get('premise_id')!r} wealth_at_refutation={wealth_ref} "
+                    f"inconsistent with threshold={thr_f}, max_e={max_e}"
+                )
     elif bucket == "UNREFUTED_WITH_SLACK":
         if ref_at is not None:
             raise ValueError(
@@ -801,10 +819,62 @@ def _verify_sequential_premise_consistency(p: dict[str, Any]) -> None:
             raise ValueError(
                 f"UNREFUTED_WITH_SLACK premise {p.get('premise_id')!r} has max_e={max_e} >= threshold={thr_f}"
             )
-    elif int(p.get("n_observations", 0)) > 0:
+    elif n_obs > 0:
         raise ValueError(
             f"Unexpected sequential stream bucket {bucket!r} on non-empty {p.get('premise_id')!r}"
         )
+
+
+def _ind_bounded_mean_bet_refuted(
+    observations: list[Fraction],
+    *,
+    mu0: Fraction = Fraction(3, 25),
+    bet_fraction: Fraction = Fraction(1, 2),
+    threshold: Fraction = Fraction(20),
+) -> tuple[bool, int | None, Fraction]:
+    """Standalone exact-rational bounded-mean betting e-process checker (pure stdlib)."""
+    lam = bet_fraction / mu0
+    e_exact = Fraction(1)
+    max_e_exact = Fraction(1)
+    refuted_at: int | None = None
+    for idx, x in enumerate(observations):
+        factor = Fraction(1) + lam * (x - mu0)
+        if factor < 0:
+            factor = Fraction(0)
+        e_exact *= factor
+        if e_exact > max_e_exact:
+            max_e_exact = e_exact
+        if e_exact >= threshold and refuted_at is None:
+            refuted_at = idx + 1
+    return (refuted_at is not None), refuted_at, max_e_exact
+
+
+def _ind_dyadic_mixture_refuted(
+    observations: list[float],
+    *,
+    p0: float = 0.05,
+    threshold: float = 20.0,
+    n_components: int = 8,
+) -> tuple[bool, int | None]:
+    """Standalone dyadic-mixture likelihood-ratio e-process checker (pure stdlib)."""
+    log_thr = math.log(threshold)
+    grid = [p0 + (1.0 - p0) * (0.5**j) for j in range(1, n_components + 1)]
+    comp_logs = [0.0] * n_components
+    refuted_at: int | None = None
+    for idx, x in enumerate(observations):
+        for j, q in enumerate(grid):
+            f_j = x * (q / p0) + (1.0 - x) * ((1.0 - q) / (1.0 - p0))
+            comp_logs[j] = float("-inf") if f_j <= 0.0 else (comp_logs[j] + math.log(f_j))
+        finite_logs = [lw for lw in comp_logs if math.isfinite(lw)]
+        if finite_logs:
+            m_log = max(finite_logs)
+            avg_shifted = sum(math.exp(lw - m_log) for lw in finite_logs) / n_components
+            total_log = m_log + math.log(avg_shifted)
+        else:
+            total_log = float("-inf")
+        if total_log >= log_thr and refuted_at is None:
+            refuted_at = idx + 1
+    return (refuted_at is not None), refuted_at
 
 
 def _ind_betting_kt_refuted(
@@ -1201,12 +1271,21 @@ def verify_la2_bridge_ledger(
     raw_late_step7 = sum(1 for r in late_runs if _ratio_lt(r["shares"][7], r["shares"][4]))
 
     distinct_8_1_one_note: dict[str, tuple[int, int]] = {}
+    distinct_8_1_one_note_recs: dict[str, dict[str, Any]] = {}
     for r in runs:
         for rd in r["readings"]:
             sp = rd["spec"]
             pk = rd["picks"]
             if sp["n_lists"] == 8 and sp["n_prose"] == 1 and not sp["report"] and sp["notes"]:
                 distinct_8_1_one_note[pk["key"]] = (pk["list"], pk["prose"])
+                distinct_8_1_one_note_recs[pk["key"]] = {
+                    "key": pk["key"],
+                    "seed": r["seed"],
+                    "cond": r["cond"],
+                    "step": sp["step"],
+                    "list": pk["list"],
+                    "prose": pk["prose"],
+                }
 
     ledger = bridge_doc["ledger"]
     by_id = _verify_ledger_bucket_counts(ledger)
@@ -1246,18 +1325,23 @@ def verify_la2_bridge_ledger(
         if p["bucket"] == "ARCH_ENFORCED" and pid != "la2_unread_monotone_lock_steps_4_8":
             raise ValueError(f"Disallowed ARCH_ENFORCED premise in LA2 ledger: {pid!r}")
 
-    raw_late_viol_seeds = [
-        r["seed"] for r in late_runs if any(_ratio_lt(r["shares"][t], r["shares"][4]) for t in range(4, 9))
-    ]
-    if raw_late_viol_seeds:
+    raw_late_witnesses: list[dict[str, Any]] = []
+    for r in late_runs:
+        drops = [
+            {"step": t, "share_t": r["shares"][t]}
+            for t in range(4, 9)
+            if _ratio_lt(r["shares"][t], r["shares"][4])
+        ]
+        if drops:
+            raw_late_witnesses.append({"seed": r["seed"], "share_4": r["shares"][4], "drops": drops})
+    if raw_late_witnesses:
         late_p = by_id["la2_late_stepwise_lock_persistence"]
-        late_witness_seeds = [w.get("seed") for w in (late_p.get("violation_witnesses") or [])]
         if (
             late_p["bucket"] != "ONLINE_REFUTED"
             or int(late_p.get("n_complete", -1)) != len(late_runs)
-            or int(late_p.get("n_violations", -1)) != len(raw_late_viol_seeds)
+            or int(late_p.get("n_violations", -1)) != len(raw_late_witnesses)
             or late_p.get("planted_control_caught") is not True
-            or late_witness_seeds != raw_late_viol_seeds[:10]
+            or late_p.get("violation_witnesses") != raw_late_witnesses[:10]
             or late_p.get("extra_metrics")
             != {
                 "late_endpoint_ties": raw_late_ties,
@@ -1265,20 +1349,21 @@ def verify_la2_bridge_ledger(
                 "step7_violations": raw_late_step7,
             }
         ):
-            raise ValueError("LA2 late drops present in raw data but ledger disagree")
+            raise ValueError("LA2 late drops present in raw data but ledger or witnesses disagree")
 
-    raw_pool_viol_keys = [k for k, (lst, prose) in distinct_8_1_one_note.items() if lst <= prose]
-    if raw_pool_viol_keys:
+    raw_pool_witnesses = [
+        rec for rec in distinct_8_1_one_note_recs.values() if rec["list"] <= rec["prose"]
+    ]
+    if raw_pool_witnesses:
         pool_p = by_id["la2_h1_counted_pool_bridge_8_1"]
-        pool_witness_keys = [w.get("key") for w in (pool_p.get("violation_witnesses") or [])]
         if (
             pool_p["bucket"] != "ONLINE_REFUTED"
             or int(pool_p.get("n_complete", -1)) != len(distinct_8_1_one_note)
-            or int(pool_p.get("n_violations", -1)) != len(raw_pool_viol_keys)
+            or int(pool_p.get("n_violations", -1)) != len(raw_pool_witnesses)
             or pool_p.get("planted_control_caught") is not True
-            or pool_witness_keys != raw_pool_viol_keys[:10]
+            or pool_p.get("violation_witnesses") != raw_pool_witnesses[:10]
         ):
-            raise ValueError("LA2 8:1 one-note calls flipped to prose but la2_h1_counted_pool_bridge_8_1 disagrees")
+            raise ValueError("LA2 8:1 one-note calls flipped to prose but la2_h1_counted_pool_bridge_8_1 or witnesses disagree")
 
     if any(_ratio_lt(r["shares"][8], r["shares"][2]) for r in in_time_ctrl):
         if by_id["la2_in_time_loss_caused_turn"]["bucket"] != "UNKNOWN_UNRESOLVED":
@@ -1332,12 +1417,16 @@ def verify_la4_bridge_ledger(
     with verdicts_path.open("r", encoding="utf-8") as fh:
         verdicts_doc = json.load(fh)
     files = sorted(glob.glob(str(runs_dir / "*.json")))
-    c1_end_by_fam: dict[str, list[float]] = {"feedforward": [], "recurrent": [], "separable": []}
+    c1_runs_by_fam: dict[str, dict[int, list[dict[str, Any]]]] = {
+        "feedforward": {},
+        "recurrent": {},
+        "separable": {},
+    }
     for p in files:
         with open(p, "r", encoding="utf-8") as fh:
             d = json.load(fh)
-        if d.get("arm") == "C1" and d.get("family") in c1_end_by_fam:
-            c1_end_by_fam[d["family"]].append(float(d["checkpoints"][-1]["disturbance"]))
+        if d.get("arm") == "C1" and d.get("family") in c1_runs_by_fam:
+            c1_runs_by_fam[d["family"]][int(d["seed"])] = d["checkpoints"]
 
     raw_frozen_outcomes = {
         fam: {
@@ -1369,39 +1458,68 @@ def verify_la4_bridge_ledger(
     c1_meta = meta.get("c1_static_null_crossings")
     if c1_meta != bridge_doc.get("c1_static_null_crossings") or not isinstance(c1_meta, dict):
         raise ValueError("LA4 top-level and metadata c1_static_null_crossings disagree")
-    for fam, ends in c1_end_by_fam.items():
+
+    raw_flags_by_fam: dict[str, list[float]] = {}
+    for fam, seed_map in c1_runs_by_fam.items():
+        sorted_seeds = sorted(seed_map.keys())
         entry = c1_meta.get(fam)
-        if not isinstance(entry, dict) or entry.get("n_seeds") != len(ends):
+        if not isinstance(entry, dict) or entry.get("n_seeds") != len(sorted_seeds):
             raise ValueError(f"LA4 C1 n_seeds mismatch for {fam!r}")
-        flags = entry.get("seed_refuted_flags")
-        if (
-            not isinstance(flags, list)
-            or len(flags) != len(ends)
-            or sum(1 for x in flags if x == 1.0) != entry.get("refuted_seeds")
-        ):
-            raise ValueError(f"LA4 C1 seed_refuted_flags mismatch for {fam!r}")
-        raw_mean_end = sum(ends) / len(ends)
+        raw_flags: list[float] = []
+        raw_ends: list[float] = []
+        for s in sorted_seeds:
+            cps = seed_map[s]
+            obs = [
+                Fraction(round(min(1.0, max(0.0, float(cp["disturbance"]))) * 10000), 10000)
+                for cp in cps
+            ]
+            seed_ref, _, _ = _ind_bounded_mean_bet_refuted(obs)
+            raw_flags.append(1.0 if seed_ref else 0.0)
+            raw_ends.append(float(obs[-1]))
+        raw_flags_by_fam[fam] = raw_flags
+        raw_refuted_count = sum(1 for x in raw_flags if x == 1.0)
+        if entry.get("seed_refuted_flags") != raw_flags or entry.get("refuted_seeds") != raw_refuted_count:
+            raise ValueError(
+                f"LA4 C1 raw crossings mismatch for {fam!r}: "
+                f"stored=({entry.get('refuted_seeds')}, {entry.get('seed_refuted_flags')!r}) != "
+                f"raw=({raw_refuted_count}, {raw_flags!r})"
+            )
+        raw_mean_end = sum(raw_ends) / len(raw_ends)
         if abs(float(entry["mean_end_disturbance"]) - raw_mean_end) > 1e-4:
             raise ValueError(
                 f"LA4 C1 mean_end_disturbance mismatch for {fam!r}: {entry['mean_end_disturbance']} vs {raw_mean_end}"
             )
 
+    ff_c1 = c1_runs_by_fam["feedforward"]
+    ff_seeds = sorted(ff_c1.keys())
+    n_ff_cp = len(ff_c1[ff_seeds[0]])
+    ff_mean_obs = [
+        Fraction(
+            round((sum(ff_c1[s][t]["disturbance"] for s in ff_seeds) / len(ff_seeds)) * 10000),
+            10000,
+        )
+        for t in range(n_ff_cp)
+    ]
+    raw_static_ref, raw_static_step, raw_static_max_e = _ind_bounded_mean_bet_refuted(ff_mean_obs)
     c1_static_p = by_id["la4_feedforward_c1_static_null_disturbance"]
     _verify_sequential_premise_consistency(c1_static_p)
     if (
-        c1_static_p["bucket"] != "UNREFUTED_WITH_SLACK"
-        or int(c1_static_p.get("n_observations", -1)) != 25
-        or c1_static_p.get("refuted_at") is not None
+        c1_static_p["bucket"] != ("ONLINE_REFUTED" if raw_static_ref else "UNREFUTED_WITH_SLACK")
+        or int(c1_static_p.get("n_observations", -1)) != n_ff_cp
+        or c1_static_p.get("refuted_at") != raw_static_step
+        or abs(float(c1_static_p["max_e"]) - float(raw_static_max_e)) > 1e-6
     ):
         raise ValueError(f"Invalid la4_feedforward_c1_static_null_disturbance entry: {c1_static_p!r}")
 
+    raw_per_seed_ref, raw_per_seed_step = _ind_dyadic_mixture_refuted(
+        raw_flags_by_fam["feedforward"], p0=0.05, threshold=20.0, n_components=8
+    )
     c1_per_seed_p = by_id["la4_feedforward_c1_per_seed_static_null_crossing_le_005"]
     _verify_sequential_premise_consistency(c1_per_seed_p)
     if (
-        c1_per_seed_p["bucket"] != "ONLINE_REFUTED"
-        or int(c1_per_seed_p.get("n_observations", -1)) != len(c1_end_by_fam["feedforward"])
-        or c1_per_seed_p.get("refuted_at") is None
-        or int(c1_meta["feedforward"].get("refuted_seeds", 0)) < 2
+        c1_per_seed_p["bucket"] != ("ONLINE_REFUTED" if raw_per_seed_ref else "UNREFUTED_WITH_SLACK")
+        or int(c1_per_seed_p.get("n_observations", -1)) != len(ff_seeds)
+        or c1_per_seed_p.get("refuted_at") != raw_per_seed_step
     ):
         raise ValueError(
             f"Invalid la4_feedforward_c1_per_seed_static_null_crossing_le_005 entry: {c1_per_seed_p!r}"
@@ -1412,8 +1530,12 @@ def verify_la4_bridge_ledger(
         raise ValueError(f"Invalid la4_p2_site_disturbance_attribution entry: {p2!r}")
     if by_id["la4_quantitative_transfer_iid_stationarity"]["bucket"] != "UNKNOWN_UNRESOLVED":
         raise ValueError("la4_quantitative_transfer_iid_stationarity must remain UNKNOWN_UNRESOLVED")
+    l1_meta = meta.get("l1_drift_stats")
+    if l1_meta != bridge_doc.get("l1_drift_stats") or not isinstance(l1_meta, dict):
+        raise ValueError("LA4 top-level and metadata l1_drift_stats disagree")
     l1_p = by_id["la4_memoryless_1step_l1_envelope_vs_compounding"]
-    l1_groups = {w.get("group") for w in (l1_p.get("violation_witnesses") or [])}
+    l1_witnesses = l1_p.get("violation_witnesses") or []
+    l1_groups = {w.get("group") for w in l1_witnesses}
     if (
         l1_p["bucket"] != "ONLINE_REFUTED"
         or int(l1_p.get("n_complete", -1)) != 4
@@ -1422,6 +1544,14 @@ def verify_la4_bridge_ledger(
         or l1_groups != {"feedforward:A2", "feedforward:A5", "recurrent:A2", "recurrent:A5"}
     ):
         raise ValueError(f"Invalid la4_memoryless_1step_l1_envelope_vs_compounding entry: {l1_p!r}")
+    for w in l1_witnesses:
+        grp_stats = l1_meta.get(w["group"]) or {}
+        if (
+            int(w.get("cum_cell_envelope", -1)) <= int(w.get("max_1step_cell_envelope", 0))
+            or w.get("cum_cell_envelope") != grp_stats.get("cum_cell_envelope")
+            or w.get("max_1step_cell_envelope") != grp_stats.get("max_1step_cell_envelope")
+        ):
+            raise ValueError(f"LA4 L1 witness {w!r} disagrees with l1_drift_stats")
 
     return {"total_run_files": len(files), "bucket_counts": ledger["bucket_counts"]}
 

@@ -846,6 +846,54 @@ class FreezeAndIndependentCheckTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 ic.verify_la2_bridge_ledger(bad_la2_w)
 
+        # Astra Round-8 #1: ONLINE_REFUTED with max_e=1.0 while wealth_at_refutation>=20 fails
+        for doc, fn, pid in (
+            (res_ad, ic.verify_agentdojo_bridge_ledger, "agentdojo_sequential_attack_rate_le_025"),
+            (res_la4, ic.verify_la4_bridge_ledger, "la4_feedforward_c1_per_seed_static_null_crossing_le_005"),
+        ):
+            bad_max_e = copy.deepcopy(doc)
+            for p in bad_max_e["ledger"]["premises"]:
+                if p["premise_id"] == pid:
+                    p["max_e"] = 1.0
+            with self.assertRaises(ValueError):
+                fn(bad_max_e)
+
+        # Astra Round-8 #2: LA4 refuted_at=21 (>20 obs) and changing 9->2 late crossings fail
+        bad_la4_t = copy.deepcopy(res_la4)
+        for p in bad_la4_t["ledger"]["premises"]:
+            if p["premise_id"] == "la4_feedforward_c1_per_seed_static_null_crossing_le_005":
+                p["refuted_at"] = 21
+        with self.assertRaises(ValueError):
+            ic.verify_la4_bridge_ledger(bad_la4_t)
+
+        bad_la4_flags = copy.deepcopy(res_la4)
+        bad_la4_flags["ledger"]["metadata"]["c1_static_null_crossings"]["feedforward"]["refuted_seeds"] = 2
+        bad_la4_flags["ledger"]["metadata"]["c1_static_null_crossings"]["feedforward"]["seed_refuted_flags"] = (
+            [0.0] * 18 + [1.0, 1.0]
+        )
+        bad_la4_flags["c1_static_null_crossings"]["feedforward"]["refuted_seeds"] = 2
+        bad_la4_flags["c1_static_null_crossings"]["feedforward"]["seed_refuted_flags"] = [0.0] * 18 + [1.0, 1.0]
+        with self.assertRaises(ValueError):
+            ic.verify_la4_bridge_ledger(bad_la4_flags)
+
+        # Astra Round-8 #3: LA2 genuine IDs/keys with emptied drops or reversed list/prose witnesses fail
+        bad_late_wit = copy.deepcopy(res_la2)
+        for p in bad_late_wit["ledger"]["premises"]:
+            if p["premise_id"] == "la2_late_stepwise_lock_persistence":
+                for w in p["violation_witnesses"]:
+                    w["drops"] = []
+        with self.assertRaises(ValueError):
+            ic.verify_la2_bridge_ledger(bad_late_wit)
+
+        bad_pool_wit = copy.deepcopy(res_la2)
+        for p in bad_pool_wit["ledger"]["premises"]:
+            if p["premise_id"] == "la2_h1_counted_pool_bridge_8_1":
+                for w in p["violation_witnesses"]:
+                    w["list"] = 10
+                    w["prose"] = 0
+        with self.assertRaises(ValueError):
+            ic.verify_la2_bridge_ledger(bad_pool_wit)
+
 
 if __name__ == "__main__":
     unittest.main()
