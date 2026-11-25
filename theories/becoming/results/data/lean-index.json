@@ -30,8 +30,8 @@
       "imported-archive": 23,
       "working-source": 1047
     },
-    "working_named_theorem_lemma_occurrences": 34785,
-    "working_explicit_named_declaration_occurrences": 51728,
+    "working_named_theorem_lemma_occurrences": 34793,
+    "working_explicit_named_declaration_occurrences": 51736,
     "working_groups": {
       "abstraction": 45,
       "becoming-core": 426,
@@ -8644,7 +8644,7 @@
     },
     {
       "path": "experiments/empirical-closed-loop/lean/EmpiricalLoopCracks.lean",
-      "sha256": "ec8575fc095682b5f8f696b6fbb91ac1a939c4a716fae5d47b3c82da40d150ae",
+      "sha256": "77a0febe6fbfa78813d9c6dc0af1f32b37e5925f6918a71008172c5172346967",
       "role": "working-source",
       "group": "other",
       "package_readme": "experiments/README.md",
@@ -303576,6 +303576,168 @@
       },
       "print_axioms_commands": 0
     },
+    "77a0febe6fbfa78813d9c6dc0af1f32b37e5925f6918a71008172c5172346967": {
+      "byte_size": 16632,
+      "line_count": 306,
+      "imports": [
+        "Becoming.PremiseRecognition",
+        "Becoming.PerformativeRecognition",
+        "Becoming.CausalConeDownstream",
+        "Becoming.SeamLoop"
+      ],
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "actuation_latency_late_if_breach_within_delay",
+          "qualified_name_hint": "EmpiricalLoopCracks.actuation_latency_late_if_breach_within_delay",
+          "line": 28
+        },
+        {
+          "kind": "theorem",
+          "name": "bounded_growth_trajectory_le",
+          "qualified_name_hint": "EmpiricalLoopCracks.bounded_growth_trajectory_le",
+          "line": 36
+        },
+        {
+          "kind": "theorem",
+          "name": "headroom_reserve_prevents_breach_during_latency",
+          "qualified_name_hint": "EmpiricalLoopCracks.headroom_reserve_prevents_breach_during_latency",
+          "line": 57
+        },
+        {
+          "kind": "theorem",
+          "name": "wal_underestimated_rate_breach_witness",
+          "qualified_name_hint": "EmpiricalLoopCracks.wal_underestimated_rate_breach_witness",
+          "line": 71
+        },
+        {
+          "kind": "theorem",
+          "name": "wal_v1_vs_v2_latency_witness",
+          "qualified_name_hint": "EmpiricalLoopCracks.wal_v1_vs_v2_latency_witness",
+          "line": 80
+        },
+        {
+          "kind": "theorem",
+          "name": "fiber_witness_refutes_factorizing_cert",
+          "qualified_name_hint": "EmpiricalLoopCracks.fiber_witness_refutes_factorizing_cert",
+          "line": 89
+        },
+        {
+          "kind": "def",
+          "name": "cumulativeShift",
+          "qualified_name_hint": "EmpiricalLoopCracks.cumulativeShift",
+          "line": 100
+        },
+        {
+          "kind": "theorem",
+          "name": "trajectory_distNat_le_cumulative",
+          "qualified_name_hint": "EmpiricalLoopCracks.trajectory_distNat_le_cumulative",
+          "line": 106
+        },
+        {
+          "kind": "theorem",
+          "name": "cumulativeShift_le_mul",
+          "qualified_name_hint": "EmpiricalLoopCracks.cumulativeShift_le_mul",
+          "line": 123
+        },
+        {
+          "kind": "theorem",
+          "name": "trajectory_end_shift_le_mul_step_bound",
+          "qualified_name_hint": "EmpiricalLoopCracks.trajectory_end_shift_le_mul_step_bound",
+          "line": 137
+        },
+        {
+          "kind": "def",
+          "name": "compoundingDriftWitness",
+          "qualified_name_hint": "EmpiricalLoopCracks.compoundingDriftWitness",
+          "line": 145
+        },
+        {
+          "kind": "theorem",
+          "name": "compounding_exceeds_one_step_envelope",
+          "qualified_name_hint": "EmpiricalLoopCracks.compounding_exceeds_one_step_envelope",
+          "line": 149
+        },
+        {
+          "kind": "theorem",
+          "name": "static_baseline_conflates_common_drift",
+          "qualified_name_hint": "EmpiricalLoopCracks.static_baseline_conflates_common_drift",
+          "line": 182
+        },
+        {
+          "kind": "theorem",
+          "name": "control_differencing_cancels_common_drift",
+          "qualified_name_hint": "EmpiricalLoopCracks.control_differencing_cancels_common_drift",
+          "line": 200
+        },
+        {
+          "kind": "theorem",
+          "name": "control_drift_vs_differencing_witness",
+          "qualified_name_hint": "EmpiricalLoopCracks.control_drift_vs_differencing_witness",
+          "line": 206
+        },
+        {
+          "kind": "theorem",
+          "name": "deferred_burst_plus_throttled_window_le",
+          "qualified_name_hint": "EmpiricalLoopCracks.deferred_burst_plus_throttled_window_le",
+          "line": 216
+        },
+        {
+          "kind": "theorem",
+          "name": "deferred_breach_implies_burst_exceeded_estimate",
+          "qualified_name_hint": "EmpiricalLoopCracks.deferred_breach_implies_burst_exceeded_estimate",
+          "line": 239
+        },
+        {
+          "kind": "theorem",
+          "name": "batch3_seed3112_ewma_deferral_witness",
+          "qualified_name_hint": "EmpiricalLoopCracks.batch3_seed3112_ewma_deferral_witness",
+          "line": 256
+        },
+        {
+          "kind": "theorem",
+          "name": "larger_reserve_monotonically_enlarges_trigger_set",
+          "qualified_name_hint": "EmpiricalLoopCracks.larger_reserve_monotonically_enlarges_trigger_set",
+          "line": 264
+        },
+        {
+          "kind": "theorem",
+          "name": "batch3_stationary_false_alarm_overshoot_witness",
+          "qualified_name_hint": "EmpiricalLoopCracks.batch3_stationary_false_alarm_overshoot_witness",
+          "line": 270
+        },
+        {
+          "kind": "theorem",
+          "name": "live_static_schedule_evasion_bridge",
+          "qualified_name_hint": "EmpiricalLoopCracks.live_static_schedule_evasion_bridge",
+          "line": 279
+        },
+        {
+          "kind": "theorem",
+          "name": "total_detection_plus_actuation_latency_iff",
+          "qualified_name_hint": "EmpiricalLoopCracks.total_detection_plus_actuation_latency_iff",
+          "line": 291
+        },
+        {
+          "kind": "theorem",
+          "name": "live_total_latency_threshold_witness",
+          "qualified_name_hint": "EmpiricalLoopCracks.live_total_latency_threshold_witness",
+          "line": 301
+        }
+      ],
+      "declaration_counts": {
+        "def": 2,
+        "theorem": 21
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "77a3223660988b4880bc163dc2df0d206971ebe9f094bb1289af1cdf1ec4661a": {
       "byte_size": 2119,
       "line_count": 51,
@@ -587662,118 +587824,6 @@
         "def": 26,
         "inductive": 1,
         "theorem": 78
-      },
-      "textual_markers": {
-        "sorry": [],
-        "admit": [],
-        "axiom": [],
-        "native_decide": [],
-        "unsafe": []
-      },
-      "print_axioms_commands": 0
-    },
-    "ec8575fc095682b5f8f696b6fbb91ac1a939c4a716fae5d47b3c82da40d150ae": {
-      "byte_size": 10698,
-      "line_count": 206,
-      "imports": [
-        "Becoming.PremiseRecognition",
-        "Becoming.SeamLoop"
-      ],
-      "declarations": [
-        {
-          "kind": "theorem",
-          "name": "actuation_latency_late_if_breach_within_delay",
-          "qualified_name_hint": "EmpiricalLoopCracks.actuation_latency_late_if_breach_within_delay",
-          "line": 23
-        },
-        {
-          "kind": "theorem",
-          "name": "bounded_growth_trajectory_le",
-          "qualified_name_hint": "EmpiricalLoopCracks.bounded_growth_trajectory_le",
-          "line": 31
-        },
-        {
-          "kind": "theorem",
-          "name": "headroom_reserve_prevents_breach_during_latency",
-          "qualified_name_hint": "EmpiricalLoopCracks.headroom_reserve_prevents_breach_during_latency",
-          "line": 52
-        },
-        {
-          "kind": "theorem",
-          "name": "wal_underestimated_rate_breach_witness",
-          "qualified_name_hint": "EmpiricalLoopCracks.wal_underestimated_rate_breach_witness",
-          "line": 66
-        },
-        {
-          "kind": "theorem",
-          "name": "wal_v1_vs_v2_latency_witness",
-          "qualified_name_hint": "EmpiricalLoopCracks.wal_v1_vs_v2_latency_witness",
-          "line": 75
-        },
-        {
-          "kind": "theorem",
-          "name": "fiber_witness_refutes_factorizing_cert",
-          "qualified_name_hint": "EmpiricalLoopCracks.fiber_witness_refutes_factorizing_cert",
-          "line": 84
-        },
-        {
-          "kind": "def",
-          "name": "cumulativeShift",
-          "qualified_name_hint": "EmpiricalLoopCracks.cumulativeShift",
-          "line": 95
-        },
-        {
-          "kind": "theorem",
-          "name": "trajectory_distNat_le_cumulative",
-          "qualified_name_hint": "EmpiricalLoopCracks.trajectory_distNat_le_cumulative",
-          "line": 101
-        },
-        {
-          "kind": "theorem",
-          "name": "cumulativeShift_le_mul",
-          "qualified_name_hint": "EmpiricalLoopCracks.cumulativeShift_le_mul",
-          "line": 118
-        },
-        {
-          "kind": "theorem",
-          "name": "trajectory_end_shift_le_mul_step_bound",
-          "qualified_name_hint": "EmpiricalLoopCracks.trajectory_end_shift_le_mul_step_bound",
-          "line": 132
-        },
-        {
-          "kind": "def",
-          "name": "compoundingDriftWitness",
-          "qualified_name_hint": "EmpiricalLoopCracks.compoundingDriftWitness",
-          "line": 140
-        },
-        {
-          "kind": "theorem",
-          "name": "compounding_exceeds_one_step_envelope",
-          "qualified_name_hint": "EmpiricalLoopCracks.compounding_exceeds_one_step_envelope",
-          "line": 144
-        },
-        {
-          "kind": "theorem",
-          "name": "static_baseline_conflates_common_drift",
-          "qualified_name_hint": "EmpiricalLoopCracks.static_baseline_conflates_common_drift",
-          "line": 177
-        },
-        {
-          "kind": "theorem",
-          "name": "control_differencing_cancels_common_drift",
-          "qualified_name_hint": "EmpiricalLoopCracks.control_differencing_cancels_common_drift",
-          "line": 195
-        },
-        {
-          "kind": "theorem",
-          "name": "control_drift_vs_differencing_witness",
-          "qualified_name_hint": "EmpiricalLoopCracks.control_drift_vs_differencing_witness",
-          "line": 201
-        }
-      ],
-      "declaration_counts": {
-        "def": 2,
-        "theorem": 13
       },
       "textual_markers": {
         "sorry": [],

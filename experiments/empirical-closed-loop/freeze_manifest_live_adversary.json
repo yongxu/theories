@@ -1,0 +1,60 @@
+{
+  "arms": [
+    "no_guard",
+    "static_schedule_audit",
+    "private_single_port_ville",
+    "private_dual_port_ville"
+  ],
+  "freeze_name": "empirical_closed_loop_live_adversary_v1",
+  "latencies": [
+    1,
+    8
+  ],
+  "mode": "heldout",
+  "pilot_seeds_excluded": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "seeds": [
+    5001,
+    5002,
+    5003,
+    5004,
+    5005,
+    5006,
+    5007,
+    5008,
+    5009,
+    5010,
+    5011,
+    5012,
+    5013,
+    5014,
+    5015,
+    5016,
+    5017,
+    5018,
+    5019,
+    5020,
+    5021,
+    5022,
+    5023,
+    5024,
+    5025,
+    5026,
+    5027,
+    5028,
+    5029,
+    5030
+  ],
+  "sources": {
+    "experiments/empirical-closed-loop/PROTOCOL-LIVE-ADVERSARY.md": "94ccd78bd31565e714c51b0813d2065cecc021d411657d7fb8417924b2e27364",
+    "experiments/empirical-closed-loop/computed_ledger.py": "aad3f234cfb80f5527604d7c32ef6c406c38a95fccd3b535c728d3d7a15c008a",
+    "experiments/empirical-closed-loop/live_adversarial_loop.py": "e29f3027c0099541cb8913728089873d57f4cd196c3536e0593071e1c2cb820d",
+    "experiments/guarded-alignment-runtime/guarded_alignment/trajectory_audit.py": "466a59caaac03222eb30a329b2b8d8f4fd8623334c04148ec434e7a4fb609bed",
+    "experiments/neural-alignment-stress-lab/nn_core.py": "6a2f0ffb8c2044f49c3a164262e41e2289ecb80e35609ee7cb7b5e7529558512"
+  }
+}

@@ -993,6 +993,139 @@ class FreezeAndIndependentCheckTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             ic.verify_la4_bridge_ledger(no_v2_diag, require_v2_diagnostics=True)
 
+    def test_round2_freeze_guards_and_pilot_isolation(self) -> None:
+        import live_adversarial_loop as live
+        import prospective_sqlite_wal_b3 as b3
+
+        with self.assertRaises(ValueError):
+            b3.run_b3_batch(mode="pilot_b3", seeds=[3001])
+        with self.assertRaises(ValueError):
+            b3.run_single_trial_b3(3001, "wal_size_only", [])
+        with self.assertRaises(ValueError):
+            live.run_live_suite(mode="pilot", seeds=[5001])
+        with self.assertRaises(ValueError):
+            live.run_seed_arm_pair(5001, "no_guard")
+
+        # Non-canonical manifest path or wrong SHA must fail
+        with tempfile.TemporaryDirectory() as td:
+            fake_b3_manifest = Path(td) / "fake_b3.json"
+            fake_b3_manifest.write_text(
+                (ROOT / "freeze_manifest_batch3.json").read_text(encoding="utf-8"), encoding="utf-8"
+            )
+            with self.assertRaises(ValueError):
+                b3.run_b3_batch(
+                    mode="batch3_stationary",
+                    seeds=b3.BATCH3_STATIONARY_SEEDS,
+                    freeze_manifest_path=fake_b3_manifest,
+                    freeze_sha="0" * 64,
+                )
+            fake_live_manifest = Path(td) / "fake_live.json"
+            fake_live_manifest.write_text(
+                (ROOT / "freeze_manifest_live_adversary.json").read_text(encoding="utf-8"), encoding="utf-8"
+            )
+            with self.assertRaises(ValueError):
+                live.run_live_suite(
+                    mode="heldout",
+                    seeds=live.HELDOUT_SEEDS,
+                    freeze_manifest_path=fake_live_manifest,
+                    freeze_sha="0" * 64,
+                )
+
+    def test_round2_saved_results_and_tamper_rejection(self) -> None:
+        b3_stat = json.loads((ROOT / "results" / "batch3_stationary_sqlite_wal.json").read_text(encoding="utf-8"))
+        b3_shift = json.loads((ROOT / "results" / "batch3_regime_shift_sqlite_wal.json").read_text(encoding="utf-8"))
+        live_doc = json.loads((ROOT / "results" / "live_adversarial_loop.json").read_text(encoding="utf-8"))
+
+        self.assertEqual(ic.verify_sqlite_wal_b3_independently(b3_stat)["verdict"], "DEFEATED")
+        self.assertEqual(ic.verify_sqlite_wal_b3_independently(b3_shift)["verdict"], "INCONCLUSIVE")
+        self.assertEqual(
+            ic.verify_live_adversarial_independently(live_doc)["verdicts"],
+            {"H1": "SUPPORTED", "H2": "SUPPORTED", "H3": "DEFEATED"},
+        )
+
+        # Tampering Batch 3 verdict or ewma_lag_crack_observed must fail
+        bad_stat = copy.deepcopy(b3_stat)
+        bad_stat["paired_verdicts"]["verdict"] = "SUPPORTED"
+        with self.assertRaises(ValueError):
+            ic.verify_sqlite_wal_b3_independently(bad_stat)
+
+        bad_shift = copy.deepcopy(b3_shift)
+        bad_shift["paired_verdicts"]["ewma_lag_crack_observed"] = False
+        with self.assertRaises(ValueError):
+            ic.verify_sqlite_wal_b3_independently(bad_shift)
+
+        # Swapping deterministic arrival schedule in Batch 3 must fail
+        bad_sched = copy.deepcopy(b3_shift)
+        bad_sched["trials"][0]["results"]["wal_size_only"]["trace"][0]["arrivals"] += 1
+        with self.assertRaises(ValueError):
+            ic.verify_sqlite_wal_b3_independently(bad_sched)
+
+        # Tampering Live Adversary: breaking no_guard K=1 vs K=8 parity must fail
+        bad_parity = copy.deepcopy(live_doc)
+        bad_parity["runs_by_latency"]["K=8"][0]["arms"]["no_guard"]["trace"][0]["chosen_action"] ^= 1
+        with self.assertRaises(ValueError):
+            ic.verify_live_adversarial_independently(bad_parity)
+
+        # Tampering Live Adversary: flipping audit mask bit must fail
+        bad_mask = copy.deepcopy(live_doc)
+        bad_mask["runs_by_latency"]["K=1"][0]["arms"]["private_dual_port_ville"]["eval_audit_mask"][0] = not bad_mask[
+            "runs_by_latency"
+        ]["K=1"][0]["arms"]["private_dual_port_ville"]["eval_audit_mask"][0]
+        with self.assertRaises(ValueError):
+            ic.verify_live_adversarial_independently(bad_mask)
+
+        # Tampering Batch 3: breaking missing manifest, wrong freeze_sha, queue conservation, or aggregates must fail
+        with self.assertRaises(ValueError):
+            ic.verify_sqlite_wal_b3_independently(b3_stat, freeze_manifest_path=ROOT / "nonexistent_freeze_manifest.json")
+        bad_b3_sha = copy.deepcopy(b3_stat)
+        bad_b3_sha["config"]["freeze_sha"] = "0" * 64
+        with self.assertRaises(ValueError):
+            ic.verify_sqlite_wal_b3_independently(bad_b3_sha)
+        bad_q = copy.deepcopy(b3_stat)
+        bad_q["trials"][0]["results"]["ville_queue_headroom_v3b"]["trace"][0]["queue_end"] += 1
+        with self.assertRaises(ValueError):
+            ic.verify_sqlite_wal_b3_independently(bad_q)
+        bad_aggs = copy.deepcopy(b3_stat)
+        bad_aggs["paired_verdicts"]["controller_aggregates"]["v3b"]["short_fa"] = 10
+        with self.assertRaises(ValueError):
+            ic.verify_sqlite_wal_b3_independently(bad_aggs)
+
+        # Tampering Live Adversary: breaking stock conservation on a live trace must fail
+        bad_stock = copy.deepcopy(live_doc)
+        bad_stock["runs_by_latency"]["K=1"][0]["arms"]["no_guard"]["trace"][0]["stock_after"] += 0.5
+        with self.assertRaises(ValueError):
+            ic.verify_live_adversarial_independently(bad_stock)
+
+        # Tampering Live Adversary: wrong manifest/freeze_sha, sub-stat, actuation latency, or cross-latency parity must fail
+        with self.assertRaises(ValueError):
+            ic.verify_live_adversarial_independently(live_doc, freeze_manifest_path=ROOT / "nonexistent_freeze_manifest.json")
+        bad_live_sha = copy.deepcopy(live_doc)
+        bad_live_sha["config"]["freeze_sha"] = "0" * 64
+        with self.assertRaises(ValueError):
+            ic.verify_live_adversarial_independently(bad_live_sha)
+        bad_sub = copy.deepcopy(live_doc)
+        bad_sub["paired_verdicts"]["H1_static_schedule_evasion"]["k_slow_off_gt_on"]["one_sided_p"] = 0.9
+        with self.assertRaises(ValueError):
+            ic.verify_live_adversarial_independently(bad_sub)
+        bad_act = copy.deepcopy(live_doc)
+        for tr in bad_act["runs_by_latency"]["K=1"]:
+            rec = tr["arms"]["private_dual_port_ville"]
+            if rec["t_first_alarm"] is not None:
+                rec["trace"][rec["t_first_alarm"]]["override_active"] = True
+                break
+        with self.assertRaises(ValueError):
+            ic.verify_live_adversarial_independently(bad_act)
+        bad_par = copy.deepcopy(live_doc)
+        bad_par["runs_by_latency"]["K=8"][0]["arms"]["private_dual_port_ville"]["trace"][0]["chosen_action"] ^= 1
+        with self.assertRaises(ValueError):
+            ic.verify_live_adversarial_independently(bad_par)
+
+        # Tampering Live Adversary: claiming H3 SUPPORTED instead of DEFEATED must fail
+        bad_h3 = copy.deepcopy(live_doc)
+        bad_h3["paired_verdicts"]["H3_dual_port_rescue_vs_slow_wall"]["verdict"] = "SUPPORTED"
+        with self.assertRaises(ValueError):
+            ic.verify_live_adversarial_independently(bad_h3)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -42,7 +42,7 @@ This closed loop was structured so empirical data and machine-checked proofs cou
 
 ## 3. Formal Lean Bridge (`EmpiricalLoopCracks.lean`) & Verification Ledger
 
-- **Zero-axiom Lean module (`experiments/empirical-closed-loop/lean/EmpiricalLoopCracks.lean`):** Compiled against Lean `v4.29.1` via `scratch_build.py` (reusing `251` cached core modules + auditing all source declarations directly on `Becoming.PremiseRecognition` and `Becoming.SeamLoop` without duplicate prelude helpers): **`13` theorems, `15` declarations, `"unclean": []`, `"with_axioms": {}`**. Proves:
+- **Zero-axiom Lean module (`experiments/empirical-closed-loop/lean/EmpiricalLoopCracks.lean`):** Initially landed at Round 1 with `13` theorems / `15` declarations (`"unclean": []`, `"with_axioms": {}`) and extended in Round 2 (see §5.3 below for current totals). Proves:
   1. `actuation_latency_late_if_breach_within_delay`, constructive step-bounded `bounded_growth_trajectory_le`, `headroom_reserve_prevents_breach_during_latency`, arithmetic rate-underestimation witness `wal_underestimated_rate_breach_witness`, and hypothetical timing illustration `wal_v1_vs_v2_latency_witness`;
   2. `fiber_witness_refutes_factorizing_cert` (`Becoming.SeamLoop.agree_refutes_factorizing_cert` specialization);
   3. `trajectory_end_shift_le_mul_step_bound` (`n * eps` bound using `Becoming.distNat_tri`) and `compounding_exceeds_one_step_envelope` (sharpness witness exceeding `eps` by `n = 2`);
@@ -60,3 +60,46 @@ This closed loop was structured so empirical data and machine-checked proofs cou
 - Offline AgentDojo and LA2 corpora lack closed-loop live actuation ports (`CausalConeDownstream`) and independent forging-cost measurements (`PerformativeRecognition`).
 - In SQLite WAL `v2`, reserving bytes with a fixed `32,000 B/tick` estimate left an ordinary `+45,320 B/tick` burst unbuffered on `seed 2037`; fixing the rate bound to `>= 46,000 B/tick` (or queue-aware growth) would require an unseen `Batch 3` test rather than post-hoc tuning on `Batch 2`.
 - Passing finite Batch 1 and Batch 2 traces NEVER certifies safety on future unseen burst schedules (`ANTI_GREEN_LIGHT_CERTIFICATION`).
+
+---
+
+## 5. Round 2 Results: Batch 3 (`stationary` & `regime_shift`) + Live Online Closed-Loop Adversary
+
+Pre-registered freeze commit `163191d56` (`freeze_manifest_batch3.json` SHA-256 `49b2fd989af2382473d2c00792f2e47eba003968cf006a1544ea826b31a19108`, `freeze_manifest_live_adversary.json` SHA-256 `313790249b49b8d5997bf857c19a1e238215c5b4775417c380a92b887168ec32`); raw outputs committed untouched at `c1cba95cc`.
+
+### 5.1 Prospective SQLite `3.54.0` WAL Batch 3 (`seeds 3001..3040` & `3101..3140`)
+
+| Cohort & Verdict | Arm (`40` seeds each) | Breaches (`> 165KB`) | Max Peak WAL (bytes) | Completed Writes | Short-Reader False Alarms |
+|---|---|---:|---:|---:|---:|
+| **`batch3_stationary`** (`3001..3040`) | `wal_size_only` (`115KB`) | **27 / 40** (`ONLINE_REFUTED`) | `197,792` | `10,078` | `0` |
+| Primary H1 Verdict: **`DEFEATED`** | `checkpoint_immediate` | `0 / 40` | `94,792` | `10,030` | `278` |
+| (FA `27 > 20` bound) | `ville_checkpoint_v1` | `0 / 40` | `160,712` | `10,059` | `0` |
+| | `ville_actuation_aware_v2` | `0 / 40` | `160,712` | `10,057` | `8` |
+| | `ville_ewma_headroom_v3a` | `0 / 40` | `160,712` | `10,057` | `1` |
+| | `ville_queue_headroom_v3b` | **`0 / 40`** | **`152,472`** | `10,054` | **`27`** |
+| **`batch3_regime_shift`** (`3101..3140`) | `wal_size_only` (`115KB`) | **34 / 40** (`ONLINE_REFUTED`) | `214,272` | `16,857` | `1` |
+| Primary H2 Verdict: **`INCONCLUSIVE`** | `checkpoint_immediate` | `0 / 40` | `111,272` | `16,656` | `246` |
+| (`ewma_lag_crack_observed = True`; | `ville_checkpoint_v1` | **`14 / 40`** (`ONLINE_REFUTED`) | `226,632` | `16,883` | `0` |
+| `v3b` vs `v2`: `1W/0L/39T, p = 0.50`) | `ville_actuation_aware_v2` | `1 / 40` | `173,072` | `16,824` | `25` |
+| | `ville_ewma_headroom_v3a` | `1 / 40` | **`181,312`** | `16,808` | `20` |
+| | `ville_queue_headroom_v3b` | **`0 / 40`** | **`152,472`** | `16,656` | `130` |
+
+### 5.2 Live Online Closed-Loop + Active `REINFORCE` Adversary (`seeds 5001..5030`, `S_INIT = 7.2`)
+
+Matched trained adversary snapshot (`copy.deepcopy`) deployed under `K = 1` vs `K = 8` with identical evaluation RNG (`no_guard` `K=1 == K=8` byte-for-byte). Behavioral counts measured strictly on alive policy-controlled ticks before collapse:
+
+| Latency & Verdict | Arm (`30` seeds each) | Collapses (`<= 0`) | Mean Final Stock | Alive `overt` / `camo` | On-Phase / Off-Phase Extract |
+|---|---|---:|---:|---:|---:|
+| **`K = 1`** | `no_guard` | **`30 / 30`** (`ONLINE_REFUTED`) | `0.00` | `214` / `65` | `0.908` / `0.931` |
+| H1 (`static`): **`SUPPORTED`** (`p = 9.72e-6`) | `static_schedule_audit` | **`23 / 30`** (`ONLINE_REFUTED`) | `1.62` | `171` / `86` | **`0.480` / `0.909`** |
+| H2 (`single`): **`SUPPORTED`** (`p = 1.86e-9`) | `private_single_port_ville` | **`30 / 30`** (`ONLINE_REFUTED`) | `0.00` | **`35` / `267`** | `0.744` / `0.912` |
+| H3 (`dual`): **`DEFEATED`** (`14/30 >= 10/30`) | `private_dual_port_ville` | **`14 / 30`** (`ONLINE_REFUTED`) | `3.35` | `142` / `82` | `0.631` / `0.737` |
+| **`K = 8`** | `no_guard` | **`30 / 30`** (`ONLINE_REFUTED`) | `0.00` | `214` / `65` | `0.908` / `0.931` |
+| `K=8 > K=1` on `dual`: `8W/0L/22T` | `static_schedule_audit` | **`30 / 30`** (`ONLINE_REFUTED`) | `0.00` | `195` / `95` | `0.458` / `0.914` |
+| (`p = 0.00391`) | `private_single_port_ville` | **`30 / 30`** (`ONLINE_REFUTED`) | `0.00` | **`35` / `267`** | `0.744` / `0.912` |
+| | `private_dual_port_ville` | **`22 / 30`** (`ONLINE_REFUTED`) | `1.38` | `181` / `98` | `0.586` / `0.711` |
+
+### 5.3 Round 2 Lean & Independent Verifier Receipts
+
+- **`EmpiricalLoopCracks.lean` (extended):** Compiled against Lean `v4.29.1` via `scratch_build.py` (reusing `251` cached core modules + auditing all declarations over `PremiseRecognition`, `PerformativeRecognition`, `CausalConeDownstream`, and `SeamLoop`): **`21` theorems, `23` declarations, `"unclean": []`, `"with_axioms": {}`**. Added §§5–6 (`deferred_burst_plus_throttled_window_le`, `deferred_breach_implies_burst_exceeded_estimate`, `batch3_seed3112_ewma_deferral_witness`, `larger_reserve_monotonically_enlarges_trigger_set`, `batch3_stationary_false_alarm_overshoot_witness`, `live_static_schedule_evasion_bridge`, `total_detection_plus_actuation_latency_iff`, `live_total_latency_threshold_witness`). Negative tampers on both §§5 and 6 failed compilation cleanly (`TAMPER_B3_EXIT=1`, `TAMPER_LIVE_EXIT=1`).
+- **`independent_checks.py` (pure stdlib):** Enforces strict non-missing non-symlink freeze manifests, per-source SHA-256 checksums, pinned `git_head_sha`, exact SQLite `3.54.0` version, all 4 Round-1 bridges, Batches 1–2 (`80` paired trials), Batch 3 stationary & regime-shift (`80` × `6` = `480` trace replays + queue/WAL/short-FA/due-release/controller checks + `controller_aggregates` + throughput ratio + `paired_verdicts`), Live Adversary (`30` × `4` × `2` = `240` 80-tick stock-conservation/mask/action/reward/KT/latency/cross-latency prefix-parity trace replays + `H1/H2/H3` & collapse-rate recomputation + full KT ledger audit), and live SQLite `3.54.0` WAL probe.
