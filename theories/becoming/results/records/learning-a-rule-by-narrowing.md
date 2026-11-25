@@ -25,7 +25,6 @@
 ## Conditions
 
 - Rules are functions from questions to Booleans, listed as candidates; an observation is a question with a value, and acquisition reads the actual rule at supplied questions.
-- No premise: every Narrowing declaration has an empty axiom report; the pre-spine StandardsBridge it ports uses propext, Quot.sound and Classical.choice in some declarations.
 
 <a id="does-not-show--未表明"></a>
 ## Does not show
@@ -83,7 +82,8 @@ Aliases: `learning a rule by narrowing`, `经收窄学习规则`, `Becoming.Narr
 ### History
 
 - 27 October 2026: added (DF2), that narrowing keeps exactly the fitting candidates, that the answer of what they agree on is the greatest safe answer, its transport and the witnesses on Boolean rules, in the core; from DEFECTS-FOUND (triage row 135); study section 426.
+- Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence).
 
 </details>
 
-Documentary review UTC: `2026-10-26T23:00:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-25T17:52:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

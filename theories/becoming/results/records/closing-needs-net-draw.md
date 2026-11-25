@@ -31,7 +31,7 @@
 - The flow with the part balances (Flow.Balances); the levels without the part balance the withheld flow from the same start (Flow.WithheldLevels).
 - A part is a decided family (part : F → Bool); withholding it leaves the rest of the exchange unchanged: the others take and give as they did, even where they would then overdraw, in which case no balanced level path exists and there is nothing to compare.
 - The net-exchange conditions are cumulative up to t and hold for each condition f requires at t.
-- Discrete steps, counted from step zero; natural-number levels, needs and amounts.
+- Discrete steps, counted from step 0; natural-number levels, needs and amounts.
 
 <a id="does-not-show--未表明"></a>
 ## Does not show
@@ -138,6 +138,7 @@ Aliases: `Becoming.Web.Admits`, `Becoming.Web.supported_iff_admits`, `Becoming.W
 - 25 October 2026, board item DF (study section 418): 'the author's reading', the author being the AI, reads 'a reading (an AI argument)'; the claim is unchanged.
 - 1 November 2026, U4c (study section 492): declarations moved with their full names: steps_last to Becoming.Prelude, with the list and stretch lemmas the root's census laws use; the Change.lean reference, which cited only steps_last, goes with its proof binding, nothing the record says resting on that file. The cited Lean source and its proof binding follow them; the claim is unchanged.
 - 6 November 2026, board item LM: declarations this record lists moved with the helpers stated once; its references follow them, and no law changed.
+- Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence).
 - 8 rebinding entries (2026-10-13 to 2026-10-20): receipts re-pointed or sources rehashed after reading their changes, with the claim unchanged. Each is kept in the [record](closing-needs-net-draw.json).
 
 <a id="earlier-text--早期文本"></a>
@@ -148,4 +149,4 @@ Aliases: `Becoming.Web.Admits`, `Becoming.Web.supported_iff_admits`, `Becoming.W
 
 </details>
 
-Documentary review UTC: `2026-11-01T09:47:31+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-25T17:52:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

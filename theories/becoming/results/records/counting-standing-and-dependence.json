@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-01T09:47:31+00:00",
+  "reviewed_at_utc": "2026-11-25T17:52:00+00:00",
   "statement": {
     "zh": "在前提的每种取舍之下，所立者满足活动的计数规律；被围住时，平衡与耗散单独为所立者的变化定界，不需要体现；前提不给依存的计数加任何规律。",
     "en": "Under each choice of the premises, what stands satisfies the laws of counting what is active; under enclosure, balance and dissipation alone bound the change of what stands, with no embodiment; and the premises add no law to counting dependences."
@@ -145,16 +145,16 @@
   ],
   "hypotheses": [
     {
-      "zh": "列出与可判定：同 whole-law-of-counting；读于水平时水平为正可判定（自然数的比较），读于依存时要求可判定。这是此律自身的条件，不是表示的承诺。普查每步列出有限多立着者与有限多依存。",
-      "en": "Listing and decidability: as in whole-law-of-counting; read of standing, a positive level is decided (a comparison of natural numbers), read of dependence, requiring is decided. It is the law's own condition, not a commitment of the representation. A census lists finitely many standing and finitely many dependences at each step."
+      "en": "Listing and decidability: as in whole-law-of-counting; read of standing, a positive level is decided (a comparison of natural numbers), read of dependence, requiring is decided. It is the law's own condition, not a commitment of the representation. A census lists finitely many standing and finitely many dependences at each step.",
+      "zh": "列出与可判定：同 whole-law-of-counting；读于水平时水平为正可判定（自然数的比较），读于依存时要求可判定。这是此律自身的条件，不是表示的承诺。普查每步列出有限多立着者与有限多依存。"
     },
     {
-      "zh": "逐点（Pointwise）：同 whole-law-of-counting，代替函数外延性，是定理的假设。",
-      "en": "Pointwise: as in whole-law-of-counting, in place of function extensionality, a hypothesis of the theorems."
+      "en": "Pointwise, with no function extensionality.",
+      "zh": "逐点，不用函数外延性。"
     },
     {
-      "zh": "被围住与有限：同 counting-under-enclosure，是世界的条件，作为定理的假设陈述，不是公理。",
-      "en": "Enclosure and finiteness: as in counting-under-enclosure, conditions on worlds stated as hypotheses of the theorems, not axioms."
+      "en": "Enclosure and finiteness: as in counting-under-enclosure, conditions on worlds stated as hypotheses of the theorems, not axioms.",
+      "zh": "被围住与有限：同 counting-under-enclosure，是世界的条件，作为定理的假设陈述，不是公理。"
     }
   ],
   "does_not_show": [
@@ -858,6 +858,9 @@
     {
       "en": "7 November 2026, board item AA: the atlas's readers found a hypothesis calling decidedness a commitment of the representation, where since Becoming.Decidedness each law states it as its own condition (08, the logical commitment); corrected against the Lean and the later records.",
       "zh": "2026年11月7日，工作板条目 AA：图谱读者发现一条假设称可判定为表示的承诺，而自 Becoming.Decidedness 起每条律把它作为自身的条件陈述（08，逻辑承诺一节）；已对照 Lean 与后来的记录改正。"
+    },
+    {
+      "en": "Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence)."
     }
   ],
   "text_versions": [

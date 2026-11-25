@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F07",
-  "reviewed_at_utc": "2026-10-25T17:02:48+00:00",
+  "reviewed_at_utc": "2026-11-25T17:52:00+00:00",
   "statement": {
     "zh": "沿一个关系，预设次真是闭包上的意义，超真就是延续条件；路线 (b) 与延续条件是同一预设，“不论边界怎样划”分别取窄辖域与宽辖域。",
     "en": "Along a relation the presupposition sub-true is significance over the closure, and super-true is the continuation condition; route (b) and the continuation condition are one presupposition with “however the boundary is drawn” at narrow and at wide scope."
@@ -128,20 +128,24 @@
   ],
   "hypotheses": [
     {
-      "zh": "覆盖（每个形成都在每个自身的某个可容许边界之内）、预设在每个立场次真、对边界不变，都是假设，不是 Lean 公理；沿一个关系，可容许的边界是含中心、对此关系封闭的每个区域，整体在内，这一可容许性是实质的选择。",
-      "en": "Covering (every formation within some admissible boundary of every self), the presupposition sub-true at every standpoint, and boundary-invariance are hypotheses, not Lean axioms; along a relation the admissible boundaries are every region holding the center that is closed under the relation, the whole included, and that admissibility is a substantive choice."
+      "en": "Covering (every formation within some admissible boundary of every self), the presupposition sub-true at every standpoint, and boundary-invariance are hypotheses, not Lean axioms; along a relation the admissible boundaries are every region holding the center that is closed under the relation, the whole included, and that admissibility is a substantive choice.",
+      "zh": "覆盖（每个形成都在每个自身的某个可容许边界之内）、预设在每个立场次真、对边界不变，都是假设，不是 Lean 公理；沿一个关系，可容许的边界是含中心、对此关系封闭的每个区域，整体在内，这一可容许性是实质的选择。"
     },
     {
-      "zh": "一般定理的前提只有平衡（Flow.Balances）；部分是判定的形成家族。",
-      "en": "The general theorems assume only balance (Flow.Balances); a part is a decided family of formations."
+      "en": "Balance (Flow.Balances).",
+      "zh": "平衡（Flow.Balances）。"
     },
     {
-      "zh": "有与无一个部分的比较用扣留水平（Flow.WithheldLevels）：扣留这一部分、其余交换不变时的水平，这是表示上的选择；两个流的比较另给第二个流。",
-      "en": "Comparisons with and without a part use withheld levels (Flow.WithheldLevels): the levels with the part withheld and the rest of the exchange unchanged, a choice of the representation; a comparison of two flows is given the second flow."
+      "en": "A part is a decided family (part : F → Bool).",
+      "zh": "部分是可判定的家族（part : F → Bool）。"
     },
     {
-      "zh": "离散的步（从第 0 步计）；自然数的水平、所需与数量。",
-      "en": "Discrete steps, counted from step 0; natural-number levels, needs and amounts."
+      "en": "Comparisons with and without a part use withheld levels (Flow.WithheldLevels): the levels with the part withheld and the rest of the exchange unchanged, a choice of the representation; a comparison of two flows is given the second flow.",
+      "zh": "有与无一个部分的比较用扣留水平（Flow.WithheldLevels）：扣留这一部分、其余交换不变时的水平，这是表示上的选择；两个流的比较另给第二个流。"
+    },
+    {
+      "en": "Discrete steps, counted from step 0; natural-number levels, needs and amounts.",
+      "zh": "离散的步（从第 0 步计）；自然数的水平、所需与数量。"
     }
   ],
   "does_not_show": [
@@ -865,6 +869,9 @@
     {
       "en": "25 October 2026, board item DF (study section 418): the retired label replaced by the current term: 'the axiom' in the dependency interfaces, related details and correspondence reads 'the continuation condition', and readings are labelled as AI readings instead of 'adopted on Ren's delegation', quoted words kept verbatim. The hypothesis recording the fold of G0, a premise of none of the laws, is removed; the retired label is explained once in the method chapter; N_std in the correspondence reads standpoint neutrality. No law changed.",
       "zh": "2026年10月25日，工作板条目 DF（研究第 418 节）：退役标签改为现行术语：依赖接口、相关说明与对应中的“公理”改为“延续条件”，读法标为 AI 的读法，不再写“依 Ren 的交托采用”，引语原样保留。记录 G0 折叠的那条假设不是任何规律的前提，予以删去；退役标签只在方法一章说明一次；对应中的 N_std 改为立场中立。规律未变。"
+    },
+    {
+      "en": "Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence)."
     }
   ],
   "text_versions": [

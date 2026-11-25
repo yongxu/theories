@@ -50240,5 +50240,522 @@
   "source": "source text",
   "binders": [],
   "takes_unbound": {}
+ },
+ "CorrectionDependence.every_selection_within_iff_total_within": {
+  "family": "B",
+  "source": "source text",
+  "binders": [],
+  "takes_unbound": {
+   "card-natural-number-amounts": "commitment",
+   "sharedstock-listed-domain-and-additive-draws": "definition"
+  }
+ },
+ "Becoming.every_event_within_iff": {
+  "family": "B",
+  "source": "lister",
+  "binders": [],
+  "takes_unbound": {
+   "card-natural-number-amounts": "commitment",
+   "sharedstock-listed-domain-and-additive-draws": "definition"
+  }
+ },
+ "Becoming.Courses.supported_not_together": {
+  "family": "B",
+  "source": "lister",
+  "binders": [],
+  "takes_unbound": {}
+ },
+ "JointContinuation.joint_plan_composition": {
+  "family": "H",
+  "source": "source text",
+  "binders": [
+   {
+    "position": 20,
+    "name": "project",
+    "type": "∀ x uv y, joint x uv y → left (pa x) uv.1 (pa y) ∧ right (pb x) uv.2 (pb y)",
+    "premises": [
+     "jointplan-projected-compatible-guards"
+    ]
+   },
+   {
+    "position": 27,
+    "name": "hC",
+    "type": "∀ x, C x → Ca (pa x) ∧ Cb (pb x)",
+    "premises": [
+     "jointplan-projected-compatible-guards"
+    ]
+   },
+   {
+    "position": 28,
+    "name": "hp",
+    "type": "works left oa ga la p Ca",
+    "premises": [
+     "jointplan-projected-compatible-guards"
+    ]
+   },
+   {
+    "position": 29,
+    "name": "hq",
+    "type": "works right ob gb lb q Cb",
+    "premises": [
+     "jointplan-projected-compatible-guards"
+    ]
+   },
+   {
+    "position": 30,
+    "name": "hcomp",
+    "type": "compatible joint (fun x => (oa (pa x), ob (pb x))) lj p q C",
+    "premises": [
+     "jointplan-projected-compatible-guards"
+    ]
+   }
+  ],
+  "takes_unbound": {}
+ },
+ "Becoming.ContinuationCorrespondence.compatible_iff": {
+  "family": "H",
+  "source": "source text",
+  "binders": [],
+  "takes_unbound": {
+   "jointplan-projected-compatible-guards": "definition"
+  }
+ },
+ "Becoming.Viability.Plan.zip_keeps": {
+  "family": "H",
+  "source": "lister",
+  "binders": [
+   {
+    "position": 20,
+    "name": "project",
+    "type": "∀ (s : S) (m : M × N) (t : S), P.step s m t → PX.step (πX s) m.fst (πX t) ∧ PY.step (πY s) m.snd (πY t)",
+    "premises": [
+     "jointplan-projected-compatible-guards"
+    ]
+   },
+   {
+    "position": 27,
+    "name": "a._@._internal._hyg.0",
+    "type": "∀ (s : S), C s → CX (πX s) ∧ CY (πY s)",
+    "premises": [
+     "jointplan-projected-compatible-guards"
+    ]
+   },
+   {
+    "position": 28,
+    "name": "a._@._internal._hyg.0",
+    "type": "Becoming.Viability.Plan.Keeps PX left guardX allowedX p CX",
+    "premises": [
+     "jointplan-projected-compatible-guards"
+    ]
+   },
+   {
+    "position": 29,
+    "name": "a._@._internal._hyg.0",
+    "type": "Becoming.Viability.Plan.Keeps PY right guardY allowedY q CY",
+    "premises": [
+     "jointplan-projected-compatible-guards"
+    ]
+   },
+   {
+    "position": 30,
+    "name": "a._@._internal._hyg.0",
+    "type": "Becoming.Viability.Plan.Compatible P (Becoming.Viability.jointSense left right πX πY) allowed p q C",
+    "premises": [
+     "jointplan-projected-compatible-guards"
+    ]
+   }
+  ],
+  "takes_unbound": {
+   "card-process": "commitment"
+  }
+ },
+ "Becoming.Viability.Plan.compatible_of_zip_keeps": {
+  "family": "H",
+  "source": "lister",
+  "binders": [
+   {
+    "position": 14,
+    "name": "a._@._internal._hyg.0",
+    "type": "Becoming.Viability.Plan.Keeps P sense guard allowed (p.zip q) C",
+    "premises": [
+     "jointplan-projected-compatible-guards"
+    ]
+   }
+  ],
+  "takes_unbound": {
+   "card-process": "commitment"
+  }
+ },
+ "ConsequenceTransmission.denominator_positive": {
+  "family": "A",
+  "source": "source text",
+  "binders": [
+   {
+    "position": 4,
+    "name": "population",
+    "type": "0 < a + h",
+    "premises": [
+     "consequencetransmission-event-weights-and-faithful"
+    ]
+   },
+   {
+    "position": 5,
+    "name": "events",
+    "type": "0 < total w",
+    "premises": [
+     "consequencetransmission-event-weights-and-faithful"
+    ]
+   }
+  ],
+  "takes_unbound": {
+   "card-natural-number-amounts": "commitment"
+  }
+ },
+ "ConsequenceTransmission.Native.native_copy_transmits_its_response_structure": {
+  "family": "A",
+  "source": "source text",
+  "binders": [
+   {
+    "position": 5,
+    "name": "actual",
+    "type": "Step m s e t",
+    "premises": [
+     "consequencetransmission-event-weights-and-faithful"
+    ]
+   }
+  ],
+  "takes_unbound": {
+   "card-natural-number-amounts": "commitment"
+  }
+ },
+ "ConsequenceTransmission.faithful_transmission_matches_template": {
+  "family": "A",
+  "source": "source text",
+  "binders": [
+   {
+    "position": 2,
+    "name": "faithful",
+    "type": "Faithful t",
+    "premises": [
+     "consequencetransmission-event-weights-and-faithful"
+    ]
+   }
+  ],
+  "takes_unbound": {}
+ },
+ "ConsequenceTransmission.balanced_transfer_matches_template": {
+  "family": "A",
+  "source": "source text",
+  "binders": [
+   {
+    "position": 2,
+    "name": "balanced",
+    "type": "t.ah = t.ha",
+    "premises": [
+     "consequencetransmission-event-weights-and-faithful"
+    ]
+   }
+  ],
+  "takes_unbound": {}
+ },
+ "OrganizedScaleLoop.acquisition_amount": {
+  "family": "B",
+  "source": "source text",
+  "binders": [
+   {
+    "position": 2,
+    "name": "h",
+    "type": "0 < s.fuel",
+    "premises": [
+     "organizedscale-fuel-and-withdrawal-thresholds"
+    ]
+   }
+  ],
+  "takes_unbound": {
+   "card-natural-number-amounts": "commitment"
+  }
+ },
+ "OrganizedScaleLoop.acquisition_withdrawal": {
+  "family": "B",
+  "source": "source text",
+  "binders": [
+   {
+    "position": 3,
+    "name": "funded",
+    "type": "2 ≤ s.fuel",
+    "premises": [
+     "organizedscale-fuel-and-withdrawal-thresholds"
+    ]
+   },
+   {
+    "position": 4,
+    "name": "elicited",
+    "type": "θ + s.opposition ≤ s.retained + s.route.prod * s.anterior",
+    "premises": [
+     "organizedscale-fuel-and-withdrawal-thresholds"
+    ]
+   }
+  ],
+  "takes_unbound": {
+   "card-natural-number-amounts": "commitment"
+  }
+ },
+ "OrganizedScaleLoop.withdrawal_changes_next_exposure": {
+  "family": "B",
+  "source": "source text",
+  "binders": [
+   {
+    "position": 3,
+    "name": "funded",
+    "type": "2 ≤ s.fuel",
+    "premises": [
+     "organizedscale-fuel-and-withdrawal-thresholds"
+    ]
+   },
+   {
+    "position": 4,
+    "name": "elicited",
+    "type": "θ + s.opposition ≤ s.retained + s.route.prod * s.anterior",
+    "premises": [
+     "organizedscale-fuel-and-withdrawal-thresholds"
+    ]
+   }
+  ],
+  "takes_unbound": {
+   "card-natural-number-amounts": "commitment"
+  }
+ },
+ "OrganizedScaleLoop.disrupted_acquisition": {
+  "family": "B",
+  "source": "source text",
+  "binders": [
+   {
+    "position": 4,
+    "name": "broken",
+    "type": "s.route = a ++ 0 :: b",
+    "premises": [
+     "organizedscale-fuel-and-withdrawal-thresholds"
+    ]
+   }
+  ],
+  "takes_unbound": {}
+ },
+ "DevelopmentalAssociation.step_preserves_lineage": {
+  "family": "H",
+  "source": "source text",
+  "binders": [
+   {
+    "position": 4,
+    "name": "noMix",
+    "type": "NoAggregation e",
+    "premises": [
+     "devassoc-lineage-consistent-and-no-aggregation"
+    ]
+   },
+   {
+    "position": 5,
+    "name": "consistent",
+    "type": "LineageConsistent s",
+    "premises": [
+     "devassoc-lineage-consistent-and-no-aggregation"
+    ]
+   },
+   {
+    "position": 6,
+    "name": "actual",
+    "type": "step e s = some t",
+    "premises": [
+     "devassoc-lineage-consistent-and-no-aggregation"
+    ]
+   }
+  ],
+  "takes_unbound": {}
+ },
+ "DevelopmentalAssociation.connected_same_founder": {
+  "family": "H",
+  "source": "source text",
+  "binders": [
+   {
+    "position": 4,
+    "name": "consistent",
+    "type": "LineageConsistent s",
+    "premises": [
+     "devassoc-lineage-consistent-and-no-aggregation"
+    ]
+   },
+   {
+    "position": 5,
+    "name": "connected",
+    "type": "Connected s.bonds a b",
+    "premises": [
+     "devassoc-lineage-consistent-and-no-aggregation"
+    ]
+   }
+  ],
+  "takes_unbound": {}
+ },
+ "DevelopmentalAssociation.developed_groups_have_common_origin": {
+  "family": "H",
+  "source": "source text",
+  "binders": [
+   {
+    "position": 6,
+    "name": "initial",
+    "type": "LineageConsistent s",
+    "premises": [
+     "devassoc-lineage-consistent-and-no-aggregation"
+    ]
+   },
+   {
+    "position": 7,
+    "name": "actual",
+    "type": "run word s = some t",
+    "premises": [
+     "devassoc-lineage-consistent-and-no-aggregation"
+    ]
+   },
+   {
+    "position": 8,
+    "name": "noMix",
+    "type": "∀ e ∈ word, NoAggregation e",
+    "premises": [
+     "devassoc-lineage-consistent-and-no-aggregation"
+    ]
+   },
+   {
+    "position": 9,
+    "name": "associated",
+    "type": "Connected t.bonds a b",
+    "premises": [
+     "devassoc-lineage-consistent-and-no-aggregation"
+    ]
+   }
+  ],
+  "takes_unbound": {}
+ },
+ "DevelopmentalAssociation.trace_preserves_lineage": {
+  "family": "H",
+  "source": "source text",
+  "binders": [
+   {
+    "position": 4,
+    "name": "actual",
+    "type": "Generative.Trace process s word t",
+    "premises": [
+     "devassoc-lineage-consistent-and-no-aggregation"
+    ]
+   },
+   {
+    "position": 5,
+    "name": "noMix",
+    "type": "∀ e ∈ word, NoAggregation e",
+    "premises": [
+     "devassoc-lineage-consistent-and-no-aggregation"
+    ]
+   },
+   {
+    "position": 6,
+    "name": "consistent",
+    "type": "LineageConsistent s",
+    "premises": [
+     "devassoc-lineage-consistent-and-no-aggregation"
+    ]
+   }
+  ],
+  "takes_unbound": {
+   "card-process": "commitment"
+  }
+ },
+ "GeneratedSelectionRecurrence.generated_table_maximal": {
+  "family": "H",
+  "source": "source text",
+  "binders": [
+   {
+    "position": 4,
+    "name": "wa",
+    "type": "4 * w ≤ s.weakA",
+    "premises": [
+     "genrec-actual-step-and-finite-support"
+    ]
+   },
+   {
+    "position": 5,
+    "name": "wh",
+    "type": "4 * w ≤ s.weakH",
+    "premises": [
+     "genrec-actual-step-and-finite-support"
+    ]
+   },
+   {
+    "position": 6,
+    "name": "ga",
+    "type": "4 * g ≤ s.strongA",
+    "premises": [
+     "genrec-actual-step-and-finite-support"
+    ]
+   },
+   {
+    "position": 7,
+    "name": "gh",
+    "type": "4 * g ≤ s.strongH",
+    "premises": [
+     "genrec-actual-step-and-finite-support"
+    ]
+   }
+  ],
+  "takes_unbound": {
+   "card-natural-number-amounts": "commitment"
+  }
+ },
+ "GeneratedSelectionRecurrence.reconfiguration_accounts": {
+  "family": "H",
+  "source": "source text",
+  "binders": [
+   {
+    "position": 5,
+    "name": "actual",
+    "type": "reconfigure s toStrong toWeak = some next",
+    "premises": [
+     "genrec-actual-step-and-finite-support"
+    ]
+   }
+  ],
+  "takes_unbound": {
+   "card-natural-number-amounts": "commitment"
+  }
+ },
+ "GeneratedSelectionRecurrence.step_consumes_support": {
+  "family": "H",
+  "source": "source text",
+  "binders": [
+   {
+    "position": 4,
+    "name": "actual",
+    "type": "step event s = some next",
+    "premises": [
+     "genrec-actual-step-and-finite-support"
+    ]
+   }
+  ],
+  "takes_unbound": {
+   "card-natural-number-amounts": "commitment"
+  }
+ },
+ "GeneratedSelectionRecurrence.run_length_bound": {
+  "family": "H",
+  "source": "source text",
+  "binders": [
+   {
+    "position": 4,
+    "name": "actual",
+    "type": "run events s = some next",
+    "premises": [
+     "genrec-actual-step-and-finite-support"
+    ]
+   }
+  ],
+  "takes_unbound": {
+   "card-natural-number-amounts": "commitment"
+  }
  }
 }

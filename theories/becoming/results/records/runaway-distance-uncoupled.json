@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F04",
-  "reviewed_at_utc": "2026-10-25T14:49:05+00:00",
+  "reviewed_at_utc": "2026-11-25T17:52:00+00:00",
   "statement": {
     "zh": "每个经耦合、其余交换固定的策略保持支持就永不动用只经阈耦合入它的较多储量；对这样的储量，断裂之前，断裂还有多远不耦合入。",
     "en": "Every policy through the couplings, with the rest of the exchange fixed, that keeps its support leaves unused any larger stock coupled into it by threshold only; for such a stock, how far off the break is does not couple in before the break."
@@ -82,16 +82,20 @@
   ],
   "hypotheses": [
     {
-      "zh": "平衡只在耦合入的条件上逐步假设（Flow.BalancesOn）；策略经耦合与其余固定是给出的假设，由它们推出交换随耦合入者；他者回应什么是给出的。",
-      "en": "Balance is assumed only on the conditions coupled in, at each step (Flow.BalancesOn); the policy going through the couplings and the rest being fixed are supplied hypotheses, from which exchange following what couples in is derived; what others respond to is supplied."
+      "en": "Balance is assumed only on the conditions coupled in, at each step (Flow.BalancesOn); the policy going through the couplings and the rest being fixed are supplied hypotheses, from which exchange following what couples in is derived; what others respond to is supplied.",
+      "zh": "平衡只在耦合入的条件上逐步假设（Flow.BalancesOn）；策略经耦合与其余固定是给出的假设，由它们推出交换随耦合入者；他者回应什么是给出的。"
     },
     {
-      "zh": "break_not_bounded 另设：g 不观察 c，到视界为止只有 c 的所需可能不满足；这是局部条件。",
-      "en": "break_not_bounded further assumes that g does not observe c and that c is the only requirement that may be unmet up to the horizon, a local condition."
+      "en": "break_not_bounded further assumes that g does not observe c and that c is the only requirement that may be unmet up to the horizon, a local condition.",
+      "zh": "break_not_bounded 另设：g 不观察 c，到视界为止只有 c 的所需可能不满足；这是局部条件。"
     },
     {
-      "zh": "离散的步（从第 0 步计）；自然数的水平、所需与数量；条件与形成上的判定相等只用于分情形。",
-      "en": "Discrete steps, counted from step 0; natural-number levels, needs and amounts; decidable equality of conditions and formations is used only to split cases."
+      "en": "Discrete steps, counted from step 0; natural-number levels, needs and amounts.",
+      "zh": "离散的步（从第 0 步计）；自然数的水平、所需与数量。"
+    },
+    {
+      "en": "Decidable equality of conditions and formations is used only to split cases.",
+      "zh": "条件与形成上的判定相等只用于分情形。"
     }
   ],
   "does_not_show": [
@@ -637,6 +641,9 @@
     {
       "en": "29 October 2026, board item UE18 (study section 452): related to the-markov-blanket-as-a-coupling-structure; no statement, next step or declaration changed.",
       "zh": "2026年10月29日，工作板条目 UE18（研究第 452 节）：与 the-markov-blanket-as-a-coupling-structure 相关联；无一陈述、下一步或声明改变。"
+    },
+    {
+      "en": "Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence)."
     }
   ],
   "text_versions": [

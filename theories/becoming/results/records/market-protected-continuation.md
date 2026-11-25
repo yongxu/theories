@@ -30,7 +30,7 @@
 
 - All public Certificate, Safe and Admissible conditions, including selection, accountability, influence, funding and every support floor; renewal share alone is insufficient.
 - The core laws: any process and guard; for laws driven by disturbances, one admissible disturbance given, and for guarded histories a decided guard, each written into the laws that use it.
-- The market model's quantities and parameters are rational numbers, and its histories are indexed by natural times from 0.
+- The market model's quantities and parameters are rational numbers, with histories indexed by natural times from 0.
 
 <a id="does-not-show--未表明"></a>
 ## Does not show
@@ -108,6 +108,7 @@ Aliases: `MarketGenerativity.safe_history_never_fails`, `Becoming.Viability.kern
 - 28 October 2026: migrated to schema 2 (DF3, study section 436): title and statement kept; the claim split into 7 laws, each read against its declarations in Becoming.Viability, MarketInstances and MarketGenerativity, with every condition the Lean takes written in (one admissible disturbance given, a decided guard for guarded histories, the protection certificate); the example certificate, already referenced, has its own law; the limitations became four does-not-show items, with the standard boundaries no-ethical-premise-core-axiom-free, discrete-steps and decidability and two hypotheses stating the core laws' conditions and the rational quantities; the evidence paragraph names the checkers and receipt folders, the next step is stated positively; no condition of a law, status, reference, proof binding or source hash changed, the added hypotheses stating conditions the Lean already takes. Every earlier sentence is mapped in [market-protected-continuation.md](../../../../_process/research/2026-10-05-repository-reconciliation/architecture/df/df3-mapping/market-protected-continuation.md); the exact earlier record is the first text_versions entry. The migration's skeptical review was taken in does-not-show items, the next step, each read against the Lean it cites.
 - 1 November 2026: "viability kernel" corrected to "invariance kernel" in laws 1 and 6, the scope and the next step: Viability.Kernel holds where every course stays in the guard, Aubin's invariance kernel; the viability kernel asks only that some course stays (the two coincide for a determined law). A name stating a wrong meaning; no law, declaration or scope changed (with SJ's landing, which re-proves the kernel laws).
 - 7 November 2026, board item AA: the atlas's readers found a line reading false beside the supported transitions; corrected against the Lean and the later records.
+- Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence).
 - 1 rebinding entry (2026-10-20): receipts re-pointed or sources rehashed after reading their changes, with the claim unchanged. Each is kept in the [record](market-protected-continuation.json).
 
 <a id="earlier-text--早期文本"></a>
@@ -119,4 +120,4 @@ Aliases: `MarketGenerativity.safe_history_never_fails`, `Becoming.Viability.kern
 
 </details>
 
-Documentary review UTC: `2026-11-01T08:49:20+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-25T17:52:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

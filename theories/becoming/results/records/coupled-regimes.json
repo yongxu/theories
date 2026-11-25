@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-10-21T11:05:28+00:00",
+  "reviewed_at_utc": "2026-11-25T17:52:00+00:00",
   "statement": {
     "en": "Two conditions under draws, each giving from what is left of both: under mutual support the order of states is kept and ending is down-closed; within a band in whole numbers runs rest and a condition's point of no return falls as its partner rises; a dependent ends after its partner.",
     "zh": "两个条件各在汲取之下，各从两者所余中给出：相互支持下状态之序得保持，终结向下封闭；在整数的带内运行静止，一个条件的不归点随伙伴上升而降；依赖者在其伙伴之后终结。"
@@ -126,8 +126,12 @@
   ],
   "hypotheses": [
     {
-      "en": "No axiom. Discrete steps; two conditions; each draw taken first, as much as there is; each giving a law of what is left of both; amounts linearly ordered with a truncated difference, whole numbers for rest, the threshold and the drain's count; each law's own premises as hypotheses: mutual support, a band the coupled step keeps, the dependent giving nothing where nothing is left of its partner, a positive draw.",
-      "zh": "不加公理。离散步；两个条件；各汲取先取，有多少取多少；各所给是两者所余之律；量线性有序且有截断差，静止、阈值与流尽之计数需整数；各律自身的前提为假设：相互支持、耦合之步所保持的带、依赖者在伙伴一无所余处给无、汲取为正。"
+      "en": "Discrete steps.",
+      "zh": "离散步。"
+    },
+    {
+      "en": "Two conditions; each draw taken first, as much as there is; each giving a law of what is left of both; amounts linearly ordered with a truncated difference, whole numbers for rest, the threshold and the drain's count; each law's own premises as hypotheses: mutual support, a band the coupled step keeps, the dependent giving nothing where nothing is left of its partner, a positive draw.",
+      "zh": "两个条件；各汲取先取，有多少取多少；各所给是两者所余之律；量线性有序且有截断差，静止、阈值与流尽之计数需整数；各律自身的前提为假设：相互支持、耦合之步所保持的带、依赖者在伙伴一无所余处给无、汲取为正。"
     }
   ],
   "does_not_show": [
@@ -670,6 +674,9 @@
     {
       "en": "7 November 2026, board item AA: the atlas's readers found lines gone stale against later records, and a witness read as never; corrected against the Lean and the later records.",
       "zh": "2026年11月7日，工作板条目 AA：图谱读者发现数行已落后于后来的记录，且一个见证被读作从不；已对照 Lean 与后来的记录改正。"
+    },
+    {
+      "en": "Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence)."
     }
   ]
 }

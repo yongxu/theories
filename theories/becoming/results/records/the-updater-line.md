@@ -28,7 +28,6 @@
 
 - Supplied: the networks, profiles, recurrence constants, selection law and tasks; the two update rules, the cycle and the unit draws of the carrier history (four source units a cycle, four stock units to maintain, two to install); exact reference readings at 0 and 1, the drift and noise bounds and a nonzero first gain.
 - Ages count local changes, not seconds; recall margins are how far a response lies beyond zero in its pattern's sign.
-- Periphery: real numbers and calculus from Mathlib; every cited theorem uses propext, Quot.sound and Classical.choice, as the receipt reports.
 
 <a id="does-not-show--未表明"></a>
 ## Does not show
@@ -87,7 +86,8 @@ Aliases: `The updater line: development, memory, replacement and margins of a le
 ### History
 
 - 27 October 2026: added (DF2), the updater line: the developmental response as a derivative and the Hebbian sign in one step, memory overwritten and restored, an updating rule replaced within finite accounts, and the drift radius, its exact window and the two margin witnesses; from DEFECTS-FOUND (triage rows 150 and 113); study section 426.
+- Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence).
 
 </details>
 
-Documentary review UTC: `2026-10-26T22:00:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-25T17:52:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

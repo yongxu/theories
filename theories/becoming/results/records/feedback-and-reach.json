@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-10-16T18:25:05+00:00",
+  "reviewed_at_utc": "2026-11-25T17:52:00+00:00",
   "statement": {
     "zh": "反馈至多承载影响闭包，部分在所到达之处显出：平衡的流中水平随其交换；在某步之前没有到达的，在该步有与无部分时同样被接纳。",
     "en": "Feedback carries at most the influence closure, and a part shows where it reaches: in a balanced flow levels follow their exchanges, and whatever a part has not reached before a step is admitted alike with and without it there."
@@ -121,24 +121,28 @@
   ],
   "hypotheses": [
     {
-      "zh": "一般定理的前提只有平衡（Flow.Balances）；部分是判定的形成家族。",
-      "en": "The general theorems assume only balance (Flow.Balances); a part is a decided family of formations."
+      "en": "Balance (Flow.Balances).",
+      "zh": "平衡（Flow.Balances）。"
     },
     {
-      "zh": "有与无一个部分的比较用扣留水平（Flow.WithheldLevels）：扣留这一部分、其余交换不变时的水平，这是表示上的选择；两个流的比较另给第二个流。",
-      "en": "Comparisons with and without a part use withheld levels (Flow.WithheldLevels): the levels with the part withheld and the rest of the exchange unchanged, a choice of the representation; a comparison of two flows is given the second flow."
+      "en": "A part is a decided family (part : F → Bool).",
+      "zh": "部分是可判定的家族（part : F → Bool）。"
     },
     {
-      "zh": "闭包、影响、共享与所及都是形成层面的：交换与依存各在某一步，不要求同一步，也不按时间先后；比较定理用按时间先后的 Flow.ReachesBefore。",
-      "en": "Closures, influence, sharing and reach are at the level of formations: the exchange and the dependence each hold at some step, not necessarily the same one, in any temporal order; the comparison theorems use Flow.ReachesBefore, which is ordered in time."
+      "en": "Comparisons with and without a part use withheld levels (Flow.WithheldLevels): the levels with the part withheld and the rest of the exchange unchanged, a choice of the representation; a comparison of two flows is given the second flow.",
+      "zh": "有与无一个部分的比较用扣留水平（Flow.WithheldLevels）：扣留这一部分、其余交换不变时的水平，这是表示上的选择；两个流的比较另给第二个流。"
     },
     {
-      "zh": "Clearing 与 Late 的结论：见证的流与网（Clearing.flow、Clearing.web、Clearing.sparedFlow、Clearing.sparedWeb、Late.flow、Late.web）。",
-      "en": "For the Clearing and Late results: the witnesses' flows and webs (Clearing.flow, Clearing.web, Clearing.sparedFlow, Clearing.sparedWeb, Late.flow, Late.web)."
+      "en": "Closures, influence, sharing and reach are at the level of formations: the exchange and the dependence each hold at some step, not necessarily the same one, in any temporal order; the comparison theorems use Flow.ReachesBefore, which is ordered in time.",
+      "zh": "闭包、影响、共享与所及都是形成层面的：交换与依存各在某一步，不要求同一步，也不按时间先后；比较定理用按时间先后的 Flow.ReachesBefore。"
     },
     {
-      "zh": "离散的步（从第 0 步计）；自然数的水平、所需与数量。",
-      "en": "Discrete steps, counted from step 0; natural-number levels, needs and amounts."
+      "en": "For the Clearing and Late results: the witnesses' flows and webs (Clearing.flow, Clearing.web, Clearing.sparedFlow, Clearing.sparedWeb, Late.flow, Late.web).",
+      "zh": "Clearing 与 Late 的结论：见证的流与网（Clearing.flow、Clearing.web、Clearing.sparedFlow、Clearing.sparedWeb、Late.flow、Late.web）。"
+    },
+    {
+      "en": "Discrete steps, counted from step 0; natural-number levels, needs and amounts.",
+      "zh": "离散的步（从第 0 步计）；自然数的水平、所需与数量。"
     }
   ],
   "does_not_show": [
@@ -719,6 +723,9 @@
     {
       "en": "25 October 2026, board item DF (study section 418): 'the author's reading' in the correspondence reads 'a reading (the AI's argument)', the reading keeping its AI label, and the label no longer says 'adopted on Ren's delegation'. No law changed.",
       "zh": "2026年10月25日，工作板条目 DF（研究第 418 节）：对应中的“作者的读法”改为“读法（AI 的论证）”，读法保留其 AI 标签，标签不再写“依 Ren 的交托采用”。规律未变。"
+    },
+    {
+      "en": "Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence)."
     }
   ],
   "text_versions": [

@@ -18,7 +18,6 @@
 <a id="conditions--条件"></a>
 ## Conditions
 
-- No axiom: every cited theorem has an empty axiom report; ProductTower imports only Lean's prelude and GeneratedPaths only GenerativeCore. Both are pre-spine modules, not on the Becoming spine.
 - Any type as the seed; any process for reachability, by finite courses of steps; uniqueness is pointwise, with no extensionality.
 
 <a id="does-not-show--未表明"></a>
@@ -76,7 +75,8 @@ Aliases: `type formation keeps the seed's boundary and gives no dynamics`, `类�
 
 - 27 October 2026: added (DF2), the binary-product tower keeping the seed's emptiness, inhabitation and having at most one element, and reachability as the least reflexive-transitive relation containing the steps; from DEFECTS-FOUND (triage row 285); study section 426.
 - 31 October 2026: the title worded (BD): "the seed's boundary" meant the seed's size bounds, its being empty, inhabited or of at most one element, and the glossary gives "boundary" one sense, the delimitation of a region; it now reads "the seed's size bounds". The claim, its laws and its declarations are unchanged.
+- Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence).
 
 </details>
 
-Documentary review UTC: `2026-10-26T22:00:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-25T17:52:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

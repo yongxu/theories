@@ -22,7 +22,6 @@
 
 - The conversion of reserve to command work (four units a step), incoming parts and the certificate are supplied local laws; authority is a credential equal to the recorded authority, and the command protocol is that of EffectiveCommand.
 - Rational market states with natural counts of parts and work, one step at a time; the copied payload's physical fidelity is a premise.
-- Periphery (imports MarketGenerativity and EffectiveCommand): every cited declaration reports propext, Quot.sound and Classical.choice except the structures Payload and Carrier, whose reports are empty.
 
 <a id="does-not-show--未表明"></a>
 ## Does not show
@@ -74,7 +73,8 @@ Aliases: `Succession on a carrier provided for migration`, `为迁移所备之�
 ### History
 
 - 27 October 2026: added (DF2), a carrier refining the market step with migration added to correction takes its step in every generation under a certificate for the larger draw, a safe aggregate can lack a carrier, and a state safe for correction alone need not cover migration; from DEFECTS-FOUND (triage row 198); study section 426.
+- Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence).
 
 </details>
 
-Documentary review UTC: `2026-10-26T16:40:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-25T17:52:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

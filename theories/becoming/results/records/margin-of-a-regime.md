@@ -29,7 +29,8 @@
 <a id="conditions--条件"></a>
 ## Conditions
 
-- No axiom. Whole-number amounts and discrete steps; one condition; the draw taken first, as much as there is; giving a function of what is left, with no hidden state; each law's own premises (Short, FromNothing, Meets, Keeps, Root, Gated, Lowered, SubadditiveAbove, AtMost; StaysShort and StaysMet for the adjusted forms laws 1 and 2 cite; and the positivity and order premises a law states) as hypotheses.
+- Discrete steps, whole-number amounts.
+- One condition; the draw taken first, as much as there is; giving a function of what is left, with no hidden state; each law's own premises (Short, FromNothing, Meets, Keeps, Root, Gated, Lowered, SubadditiveAbove, AtMost; StaysShort and StaysMet for the adjusted forms laws 1 and 2 cite; and the positivity and order premises a law states) as hypotheses.
 
 <a id="does-not-show--未表明"></a>
 ## Does not show
@@ -131,7 +132,8 @@ Aliases: `margin of a regime`, `一个体制的余量`, `point of no return unde
 - 4 November 2026, RGP (a correction from TS3's reader, recorded in the review packet's T1-STANDING.md, "The regime's home"): the statement said the condition holds exactly from a least level up, with no top, though law 2's exactness reaches only the levels up to a top the step keeps, and above the top a level can end (giving 5 at 5, 6 and 7 and nothing elsewhere, a draw of 5, y = 5, a top of 12: 14 ends and 10 holds). It now names the point of no return, the draw above the least level meeting it, as exact up to a top the step keeps, and reads each clause under its law's premises. It also said harms of joint draws are super-additive, the evaluative word law 5 dropped on 1 November; it now says the point rises. The laws are unchanged.
 - 7 November 2026, board item ED5 (the batched pass, after RGP): the law on the need defines the point of no return and names giving met at some level; law 5 compares giving at each amount left; law 6 names the band's floor apart from law 5's rises; the hypotheses name FromNothing, Root, Lowered, StaysShort and StaysMet, and the positivity and order premises; the correspondence drops "harm". No law, premise or proof changed.
 - 10 November 2026, board item ED6 (the batched pass): the correspondence said each law was measured in the simulated yeast and the gridworld; MQ1 measured the point under one draw, the time to break within its band and the joint draws' harm by removal, not the joint rise of the point, and it now says so. No law, premise or proof changed.
+- Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence).
 
 </details>
 
-Documentary review UTC: `2026-11-10T14:30:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-25T17:52:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

@@ -45,7 +45,7 @@
 ## Conditions
 
 - The core part adds no axiom; the class C, the data D, the lumping π and the selection are supplied from outside the learning; determines_lumped_iff further assumes two different values, data in a list and decided equality on K, and every_free decided equality on I.
-- The periphery is checked with Lean 4.30.0-rc2 and Mathlib: the acquisition declarations have empty axiom reports; the network declarations, which use real numbers, report Mathlib's standard axioms (propext, Classical.choice, Quot.sound), listed one by one in the bridge receipt. Grammar, probes, tasks, profiles, constants and routes are taken from the earlier modules with their earlier scope.
+- Grammar, probes, tasks, profiles, constants and routes are taken from the earlier modules with their earlier scope.
 
 <a id="does-not-show--未表明"></a>
 ## Does not show
@@ -172,6 +172,7 @@ Aliases: `理`, `generalization`, `推广`, `uniformity of nature`
 - 25 October 2026, board item DF (study section 418): the statement no longer claims more than the Lean: the data fix the value where an input is lumped with an observed one, and only there given two values, listed data and lumps compared decidedly; a fit is right there exactly where the world takes the observed value (pointwise, not only where the world goes alike across the lumping); a former record id updated; the laws are unchanged.
 - 29 October 2026, board item UE19 (study section 453): related to expected-free-energy-and-its-terms; no statement, next step or declaration changed.
 - 30 October 2026 (U2, study section 461): a law on its own carrier added, stating `Becoming.Learning.Training.unselected_beyond_data` where its terms are the grammar's, through the row (F5's statements_at_model, reviewed in RECHECK-U2); the row's statement, proof and every other law unchanged.
+- Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence).
 - 7 rebinding entries (2026-10-13 to 2026-10-20): receipts re-pointed or sources rehashed after reading their changes, with the claim unchanged. Each is kept in the [record](generalization-through-lumping.json).
 
 <a id="earlier-text--早期文本"></a>
@@ -182,4 +183,4 @@ Aliases: `理`, `generalization`, `推广`, `uniformity of nature`
 
 </details>
 
-Documentary review UTC: `2026-10-25T14:49:05+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-25T17:52:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

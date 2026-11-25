@@ -24,7 +24,8 @@
 <a id="conditions--条件"></a>
 ## Conditions
 
-- No axiom. Whole numbers; finitely many conditions listed by a list covering them; draws taken first, as much as there is; each giving a law of what is left of all and what each gave last, read condition by condition (for the decision) and rising with each (mutual support, for the threshold); the run from the top level considered within a bound B; discrete steps.
+- Whole-number amounts.
+- Finitely many conditions listed by a list covering them; draws taken first, as much as there is; each giving a law of what is left of all and what each gave last, read condition by condition (for the decision) and rising with each (mutual support, for the threshold); the run from the top level considered within a bound B; discrete steps.
 
 <a id="does-not-show--未表明"></a>
 ## Does not show
@@ -93,7 +94,8 @@ Aliases: `webs with a recent giving`, `coupled webs with memory`, `带近来所�
 
 - 22 October 2026: added (RM10), webs with a recent giving; RM9's bounded laws stated for any law read condition by condition; study section 331.
 - 7 November 2026, CX: the correspondence corrected where a reader of the crosswalk found it wider than its source or its home (the crosswalk's live flags, checked at home); no law, premise or scope of this record changed.
+- Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence).
 
 </details>
 
-Documentary review UTC: `2026-10-21T22:35:14+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-25T17:52:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

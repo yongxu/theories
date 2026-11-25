@@ -24,7 +24,6 @@
 <a id="conditions--条件"></a>
 ## Conditions
 
-- No axiom: every cited declaration has an empty axiom report (core module Becoming.Reconfiguration).
 - The fault formulas are supplied upper bounds, not discovered causal laws; the bounds on co-occurring causes, the protected monitor, the opening of the step and the correspondence remain premises; rosters are finite lists, failures Boolean, and the cases are computed on rosters of three and four.
 
 <a id="does-not-show--未表明"></a>
@@ -83,7 +82,8 @@ Aliases: `Reviewers count by independent causes, not names`, `审查者以独立
 
 - 27 October 2026: added (DF2), with reviewer failures computed from causes the induced certificate is sound for covered causes and readiness follows causes, not names, on the core module that states CorrectionReconfiguration; from DEFECTS-FOUND (triage row 197); study section 426.
 - 24 November 2026 (Wave U2): added Option 2 B1-B3 bridges onto Becoming.OpenComposition (envelopeChannel, guardedEnvelopeContract, reconfig_step_induces_live_swap, stronger_envelope_contract_refines, stronger_envelope_replace_left_viable). AI-written.
+- Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence).
 
 </details>
 
-Documentary review UTC: `2026-10-26T17:00:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-25T17:52:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

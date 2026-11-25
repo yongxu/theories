@@ -20,7 +20,8 @@
 <a id="conditions--条件"></a>
 ## Conditions
 
-- Lean v4.30.0-rc2 + Mathlib standard axioms [Classical.choice, Quot.sound, propext] in Mathlib periphery module FiniteProbKrylov; requires [Fintype] carriers, [Nonempty U] only for optimal_query_tv_floor attainment, and [Nonempty S] for card - 1 theorems, whereas krylovSub_stabilizes_before_rank holds for any v₀ in K-invariant W including v₀ = 0 and W = ⊥.
+- Periphery: Mathlib reals.
+- [Fintype] carriers, [Nonempty U] only for optimal_query_tv_floor attainment, and [Nonempty S] for card - 1 theorems, whereas krylovSub_stabilizes_before_rank holds for any v₀ in K-invariant W including v₀ = 0 and W = ⊥.
 - survival_indistinguishable_iff_le_obs_pred assumes exact FiberLumpable f K on real matrices; when interpreted probabilistically, the observable-horizon reduction is non-trivial only for substochastic survival matrices (normalized Markov kernels yield survVec = 1 unconditionally).
 
 <a id="does-not-show--未表明"></a>
@@ -76,7 +77,8 @@ Aliases: `FiniteProb.optimal_query_tv_floor`, `FiniteKrylov.krylovSub_stabilizes
 ### History
 
 - 24 November 2026 (Wave 1): added FiniteProbKrylov (Mathlib v4.30.0-rc2 periphery module, -O-verified receipt 20261124T172818.351051Z) factoring shared FiniteProb laws and FiniteKrylov rank-form stabilization + FiberLumpable observable-horizon bridge. AI-written.
+- Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence).
 
 </details>
 
-Documentary review UTC: `2026-11-24T17:30:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-25T17:52:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

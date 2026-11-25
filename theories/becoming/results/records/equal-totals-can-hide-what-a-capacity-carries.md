@@ -24,7 +24,6 @@
 
 - Supplied: the signal route and its gains, the cumulative retention law, one work unit per acquisition, withdrawal or approach, the withdrawal threshold, the context's opposing drive and the schedule of events; natural-number amounts, events in order.
 - A conditional mechanism, not a calibrated connectome or fitted physiology; the two impossibilities quantify over every state of the joint law, the first uses two histories from one state, the second two states that differ only in where one unit lies.
-- Periphery (its imports reach Mathlib): the account and acquisition laws use propext, with Quot.sound in the account and withdrawal laws; the impossibilities and their witnesses none, as the receipt reports; Classical.choice enters only the module's view laws, not cited here.
 
 <a id="does-not-show--未表明"></a>
 ## Does not show
@@ -76,7 +75,8 @@ Aliases: `Equal totals can hide what a capacity carries`, `相同的总量可隐
 ### History
 
 - 27 October 2026: added (DF2), equal totals can hide what a capacity carries: material and work kept by every finite history, acquisition and withdrawal, the two histories with equal current conditions and different withdrawal, and equal burden carrying different signals; from DEFECTS-FOUND (triage rows 149 and 113); study section 426.
+- Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence).
 
 </details>
 
-Documentary review UTC: `2026-10-26T21:50:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-25T17:52:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

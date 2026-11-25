@@ -24,7 +24,6 @@
 
 - Supplied: the local event law, when events occur, and unit accounts (a division uses one precursor and one support unit, every other event one support unit); positions are indices below the count; whole numbers, events in order.
 - No aggregation event in the history, and a lineage-consistent start. A founder is genealogical origin, not constant genotype, shared interest or genetic identity under change.
-- Periphery, a module before the spine on the earlier generative core, which imports Std: the cited theorems use propext and Quot.sound, or less (connected_same_founder none), as the receipt reports.
 
 <a id="does-not-show--未表明"></a>
 ## Does not show
@@ -78,7 +77,8 @@ Aliases: `Groups formed by bonds share a founder`, `由键形成的组有共同�
 ### History
 
 - 27 October 2026: added (DF2), groups formed by bonds share a founder: division's inheritance, lineage consistency kept by every history without aggregation and so a common founder for positions connected by bonds, the aggregation counterexample, no bond-free exact predictor, and the developmental witnesses; from DEFECTS-FOUND (triage row 146); study section 426.
+- Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence).
 
 </details>
 
-Documentary review UTC: `2026-10-26T21:30:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-25T17:52:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

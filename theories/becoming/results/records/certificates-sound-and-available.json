@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F05",
-  "reviewed_at_utc": "2026-10-26T23:00:00+00:00",
+  "reviewed_at_utc": "2026-11-25T17:52:00+00:00",
   "statement": {
     "en": "A certificate over an envelope of admitted fault sets is sound wherever the actual fault set is admitted, and available for every admitted fault set exactly where every two leave a domain outside both; pooling models keeps soundness and can lose availability; an interrupted search is pending.",
     "zh": "被允许故障集之包络上的证书，在实际故障集被允许处皆可靠；对每个被允许故障集都可用，恰当每两个之外都留有一域；汇集模型保持可靠而可能失去可用；被中断的搜索为未决。"
@@ -102,10 +102,6 @@
     {
       "en": "The search inspects a supplied tree that does not change during the search; one inspection reads one node.",
       "zh": "搜索检查一棵给定的树，搜索期间树不变；一次检查读一个节点。"
-    },
-    {
-      "en": "No premise: every FaultEnvelopes, PooledEnvelopes and TreeSearch declaration has an empty axiom report; they restate the periphery correction modules, which use propext and Quot.sound in some declarations and Classical.choice in six execution, dispatch and completion laws not restated here, as their receipts report.",
-      "zh": "无前提：FaultEnvelopes、PooledEnvelopes 与 TreeSearch 的每个声明公理报告皆空；它们重述外围修正模块，后者部分声明用 propext 与 Quot.sound，六条此处未重述的执行、分派与完成之律用 Classical.choice，如其回执所报。"
     }
   ],
   "does_not_show": [
@@ -310,6 +306,9 @@
     {
       "en": "27 October 2026: added (DF2), certificate soundness and availability over fault envelopes, pooled models, and the pending verdict of an interrupted search, all in the core; from DEFECTS-FOUND (triage row 131); study section 426.",
       "zh": "2026年10月27日：新增（DF2），故障包络上证书的可靠与可用、模型的汇集，以及被中断搜索的未决判决，皆在核心；出自 DEFECTS-FOUND（分诊第 131 行）；研究第 426 节。"
+    },
+    {
+      "en": "Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence)."
     }
   ]
 }

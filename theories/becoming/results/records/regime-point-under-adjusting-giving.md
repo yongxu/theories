@@ -25,7 +25,8 @@
 <a id="conditions--条件"></a>
 ## Conditions
 
-- No axiom. Whole-number amounts and discrete steps; one condition; the draw taken first, as much as there is; the state the level and one recent giving, with no further hidden state; RM1's premises on the regime's giving (Short, Meets, Keeps) and each law's own premises on the adjustment (RestsAtDraw, StaysShort, StaysMet, FromNothing, Keeps, Between, Settles) as hypotheses.
+- Discrete steps, whole-number amounts.
+- One condition; the draw taken first, as much as there is; the state the level and one recent giving, with no further hidden state; RM1's premises on the regime's giving (Short, Meets, Keeps) and each law's own premises on the adjustment (RestsAtDraw, StaysShort, StaysMet, FromNothing, Keeps, Between, Settles) as hypotheses.
 
 <a id="does-not-show--未表明"></a>
 ## Does not show
@@ -114,7 +115,8 @@ Aliases: `the regime's point under giving that adjusts`, `giving that adjusts`, 
 - 21 October 2026, RM6: coupled conditions, left open here, are stated for two conditions under the regime's step (record coupled-regimes, study section 306); what this record does not show now says what stays open. Its laws are unchanged.
 - 21 October 2026, MQ7: the reading that the point separates fates on the state failed its frozen field test on the 21 primary stocks no analysis had read (study section 316; C1 failed, C2 not testable); what this record does not show and its next delta now say so. Its laws are unchanged.
 - 23 October 2026, EC6 (study section 375): RegimeMargin.Adjusted.orbit_bound is now proved as a case of rest by balance (record rest-by-balance) instead of by its own induction; its statement and this record's laws are unchanged.
+- Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence).
 
 </details>
 
-Documentary review UTC: `2026-10-21T16:22:45+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-25T17:52:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

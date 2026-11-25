@@ -66,7 +66,8 @@
 <a id="conditions--条件"></a>
 ## Conditions
 
-- No axiom: discrete steps; natural-number amounts and standings; generations each listed as the offspring of the last (SelectionTerm.Generations); balance only on the family the lineage occupies across the step (Flow.BalancesOn); each offspring coming to stand at a supplied least standing m or more. Dissipation is not used.
+- Discrete steps.
+- Natural-number amounts and standings; generations each listed as the offspring of the last (SelectionTerm.Generations); balance only on the family the lineage occupies across the step (Flow.BalancesOn); each offspring coming to stand at a supplied least standing m or more. Dissipation is not used.
 - Where a law states them: each parent standing at most m, exact transmission, a population not shrinking, an amount of zero or one (the carriers' laws), what flows into each parent's lineage with m at most k · m (the factor laws), and offspring number itself transmitted exactly (the response-squared law).
 
 <a id="does-not-show--未表明"></a>
@@ -148,7 +149,8 @@ Aliases: `The pace of selection, within what flows into the lineages carrying an
 - 26 October 2026, board item DF1b (study section 422): Nei (1971) and Felsenstein (1971) cited as the two works they are, as the correspondence does.
 - 7 November 2026, board item LM1: this said ranking needs C, where a ranking of courses needs C or a premise in its place (07 §4); corrected. No law, premise or proof changed.
 - 9 November 2026, board item WB: the ethics' framing re-said on Ren's words of 8–9 November 2026 (sources/15-codex-theory-conversations/2026-11-08-within-becoming-no-should.md): the two premises named as the readings the ranking results use, a ranking held by whoever ranks, no warrant from outside sought; no change to the claim, its hypotheses or its Lean.
+- Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence).
 
 </details>
 
-Documentary review UTC: `2026-10-25T17:48:13+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-25T17:52:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

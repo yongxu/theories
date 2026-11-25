@@ -30,7 +30,8 @@
 - The family is without repetition (Distinct) and enclosed around from some step on (Around); recurring taking, recurring rising and recurring embodied arising are each the hypothesis of one theorem.
 - Decided equality: inward_of_not_fed and the theorems drawn from it need it, the law's own condition, not a commitment of the representation, as in Flow.Enclosed.around.
 - The constructive form: the conclusion is that the family cannot from any step on be fed from nothing beyond it; it exhibits no step at which it is fed, and reading it as ‘fed at arbitrarily late steps’ needs omniscience.
-- Discrete steps, natural-number amounts and finite families.
+- Discrete steps, natural-number amounts.
+- Finite families.
 
 <a id="does-not-show--未表明"></a>
 ## Does not show
@@ -146,6 +147,7 @@ Aliases: `Becoming.Flow.Conveys`, `Becoming.Flow.FedFromBeyond`, `Becoming.Flow.
 - 25 October 2026, board item DF (study section 418): the dissipation hypothesis no longer says the conclusion fails with real-valued amounts, which no theorem shows (the laws are stated over whole-number flows): it says the argument does not apply where losses can shrink geometrically, with the halving stock that never rests as the witness of shrinking losses, now in the references (Becoming.Halving.never_rests, an alias of least-loss-rest, bound to a receipt in which its axiom report is empty); the rest that still holds over any amounts, for an amount read off configurations a list holds, is linked in related; the correspondence labels its reading as the AI's instead of the author's. No law changed.
 - 3 November 2026, board item IGF2 (IGF's leftovers, the coordinator's word): DF's wording stands, the argument not applying where losses can shrink geometrically, and the hypothesis now reads balance at a fixed unit and names a case in which the conclusion itself fails, at a unit that splits without end (its clause that the premises are met by some worlds and not by others is left to no-finite-part-bears-taking, which it cites): Asymptote of Becoming.Resolution, where a closed pool, dissipated on and balanced at that resolution, is taken from at arbitrarily late steps (Becoming.rest_needs_quantum, bound to receipt 20261019T231053.882924Z, its axiom report empty), added as a counterexample with the refinement that feeds it. No theorem states this law over real amounts; the home in 02 no longer says the law fails with them, and says this, naming the premise that the witness lacks as balance at a fixed unit, not natural-number amounts, which its counts also are. Three independent readers checked the change against the Lean, two the revision and one its last wordings. No law changed.
 - 7 November 2026, board item AA: the atlas's readers found a hypothesis calling decidedness a commitment of the representation, where since Becoming.Decidedness each law states it as its own condition (08, the logical commitment); corrected against the Lean and the later records.
+- Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence).
 - 2 rebinding entries (2026-10-13 to 2026-10-20): receipts re-pointed or sources rehashed after reading their changes, with the claim unchanged. Each is kept in the [record](continuing-self-fed-from-beyond.json).
 
 <a id="earlier-text--早期文本"></a>
@@ -158,4 +160,4 @@ Aliases: `Becoming.Flow.Conveys`, `Becoming.Flow.FedFromBeyond`, `Becoming.Flow.
 
 </details>
 
-Documentary review UTC: `2026-11-03T12:57:04+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-25T17:52:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

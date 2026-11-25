@@ -30,7 +30,8 @@
 <a id="conditions--条件"></a>
 ## Conditions
 
-- Lean v4.30.0-rc2 + Mathlib standard axioms (propext, Classical.choice, Quot.sound) through the Mathlib periphery workspace; requires finite Fintype state/query spaces, Nonempty U for optimal TV attainment, time-homogeneous Markov steps, and [0, 1]-bounded macro readout b for risk transfer.
+- Periphery: Mathlib reals.
+- Finite Fintype state/query spaces, Nonempty U for optimal TV attainment, time-homogeneous Markov steps, and [0, 1]-bounded macro readout b for risk transfer.
 - kernel_contraction_tube_via_metricLaxSim additionally assumes alpha in [0, 1), uniform Dobrushin bound <= alpha, uniform rowDefect <= eps (eps >= 0), a macro Viability.Certificate (guardQ, invQ), initial invQ lam0 with tvDist (pushforward f p0) lam0 <= d0 (d0 >= 0), and guard closure (guardQ lam and tvDist (pushforward f p) lam <= max d0 (eps / (1 - alpha)) -> guardS p).
 
 <a id="does-not-show--未表明"></a>
@@ -95,7 +96,8 @@ Aliases: —
 - 24 November 2026 (Astra audit fix): refreshed reviewed_at_utc, added full kernel_contraction_tube_via_metricLaxSim transfer hypotheses and identity-query massOutside f precision, and fixed C2CoupledAlignmentWitness counterexample wording (in-phase viable vs anti-phase non-viable, refuting a sound and complete macro predicate). AI-written.
 - 24 November 2026 (Wave 1): deduplicated shared FinDist/TV declarations onto FiniteProbKrylov and added B1-B2 FiberLumpable-rowDefect characterizations (rowDefect_eq_zero_iff_pushforward, modeRowDefect_eq_zero_iff_pushforward, fiberLumpable_iff_exists_zero_rowDefect, fixed_macro_nonzero_rowDefect_witness; receipt 20261124T172839.408876Z). AI-written.
 - 25 November 2026 (learner-bridge-2026-11-25): added Part 6 cemetery Dobrushin max-survival collapse (cemetery_dobrushin_eq_max_survival, cemetery_contraction_iff_death), signed aggDefect defect-support and switched tubes, and sharp immortal-micro/mortal-macro witness (99 declarations, 70 theorems, receipt 20261125T124818.181422Z) paired with prospective CPU validation (30/30 exact, signed tubes < 1, micro-free uniform vacuity & online lr=0.25 break retained) and audit-real B5 CLI bridge. AI-written.
+- Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence).
 
 </details>
 
-Documentary review UTC: `2026-11-25T14:00:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-25T17:52:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

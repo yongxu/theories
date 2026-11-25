@@ -30,7 +30,8 @@
 
 - Balance is assumed only on the conditions coupled in, at each step (Flow.BalancesOn); the policy going through the couplings and the rest being fixed are supplied hypotheses, from which exchange following what couples in is derived; what others respond to is supplied.
 - break_not_bounded further assumes that g does not observe c and that c is the only requirement that may be unmet up to the horizon, a local condition.
-- Discrete steps, counted from step 0; natural-number levels, needs and amounts; decidable equality of conditions and formations is used only to split cases.
+- Discrete steps, counted from step 0; natural-number levels, needs and amounts.
+- Decidable equality of conditions and formations is used only to split cases.
 
 <a id="does-not-show--未表明"></a>
 ## Does not show
@@ -150,6 +151,7 @@ Aliases: `Becoming.Flow.PolicyThrough`, `Becoming.Flow.exchangeFollows_of_policy
 - 25 October 2026, board item DF (study section 418): the correspondence names the record by its current id, testing-within-couplings, for its former id; nothing else changed.
 - 26 October 2026, board item DF1b (study section 422): The related note on how-loops-form reads its witness (Closing.Onset.unforeseen) as one: the formation need not show in the amounts.
 - 29 October 2026, board item UE18 (study section 452): related to the-markov-blanket-as-a-coupling-structure; no statement, next step or declaration changed.
+- Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence).
 - 7 rebinding entries (2026-10-13 to 2026-10-20): receipts re-pointed or sources rehashed after reading their changes, with the claim unchanged. Each is kept in the [record](runaway-distance-uncoupled.json).
 
 <a id="earlier-text--早期文本"></a>
@@ -160,4 +162,4 @@ Aliases: `Becoming.Flow.PolicyThrough`, `Becoming.Flow.exchangeFollows_of_policy
 
 </details>
 
-Documentary review UTC: `2026-10-25T14:49:05+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-25T17:52:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

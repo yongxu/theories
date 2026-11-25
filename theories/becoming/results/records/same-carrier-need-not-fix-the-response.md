@@ -23,7 +23,6 @@
 ## Conditions
 
 - One finite model wrapping the native formation reactions: the scaffold and rig recipes, the cue-binding rule, the founder's protocol and the intervention channel are supplied; natural-number amounts, events in order; both children are chemically A, and assay classes are not the inherited kinds.
-- Periphery, a module before the spine on Lean's core library and Std: propext in every cited declaration, Quot.sound also in the two energy laws, as the receipt reports.
 
 <a id="does-not-show--未表明"></a>
 ## Does not show
@@ -78,7 +77,8 @@ Aliases: `The same carrier need not fix the same response`, `同样的承载者�
 
 - 27 October 2026: added (DF2), the same carrier need not fix the same response: two histories differing only in the timing of sampling give carriers alike, children with different gates and opposite outcomes of one assay, the continuation to a grandchild and its assisted rescue, and the energy balance; from DEFECTS-FOUND (triage rows 151 and 113); study section 426.
 - 31 October 2026, RV21c (study section 480): axiom reports from the renewed receipt; fewer, the same declarations, none gained, from FormedSelection's set_option line of 8 October.
+- Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence).
 
 </details>
 
-Documentary review UTC: `2026-10-26T22:10:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-25T17:52:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

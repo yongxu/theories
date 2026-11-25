@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "reviewed-scoped",
   "family": "F09",
-  "reviewed_at_utc": "2026-10-26T21:40:00+00:00",
+  "reviewed_at_utc": "2026-11-25T17:52:00+00:00",
   "statement": {
     "en": "A declared process has a state that returns after two steps and changes at every step while its operative selector stays the same at every time: recurrence can go on with the selector unrevised, so learning or revision of the selector is a further claim.",
     "zh": "一个所声明的过程有一个状态，两步后返回、每一步都改变，而其运作的选择者在每个时刻都相同：复现可在选择者未经修订时持续，所以学习或选择者的修订是另一主张。"
@@ -39,10 +39,6 @@
     {
       "en": "One declared two-phase process with a Boolean selector and a supplied transition: one value selects alternation, the other holding the phase; steps in order.",
       "zh": "一个所声明的两相过程，带布尔选择者与所给的转移：一个值选择交替，另一个值保持相位；步骤依次进行。"
-    },
-    {
-      "en": "No axiom: the checked bytes gave every FixedSelector theorem an empty axiom report (Lean 4.29.1 with Std); a module before the spine, not on the pure core.",
-      "zh": "不加公理：所检查的字节使 FixedSelector 的每条定理公理报告为空（Lean 4.29.1 与 Std）；脊柱之前的模块，不在纯核心上。"
     }
   ],
   "does_not_show": [
@@ -135,6 +131,9 @@
     {
       "en": "27 October 2026: added (DF2), recurrence without revision of the selector: a process returning after two steps and changing at every step with its operative selector the same at every time; reviewed-scoped, since no passing receipt binds the file's current bytes; from DEFECTS-FOUND (triage rows 148 and 113); study section 426.",
       "zh": "2026年10月27日：新增（DF2），选择者不修订的复现：一个两步后返回、每步改变而运作的选择者每刻相同的过程；因无通过的回执绑定该文件当前字节，状态为已审定范围；出自 DEFECTS-FOUND（分诊第 148 行与第 113 行）；研究第 426 节。"
+    },
+    {
+      "en": "Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence)."
     }
   ]
 }

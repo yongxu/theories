@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F04",
-  "reviewed_at_utc": "2026-11-09T04:32:28+00:00",
+  "reviewed_at_utc": "2026-11-25T17:52:00+00:00",
   "statement": {
     "en": "Where every target carrier leaves more offspring than every other parent, both present, and offspring carry the target, its share rises; where what stands is listed and keeps running down, descent does not recur; where the next step depends on the rule alone, a perturbed state is re-absorbed.",
     "zh": "每个带着目标的亲代留下的后代多于每个其他亲代、两类都在且后代带着目标时，目标的份额上升；所立者被列出且从某步起每步衰减时，世系不在任意晚的步复现；下一配置只取决于规则时，扰动过的状态被重新吸收。"
@@ -89,16 +89,16 @@
   ],
   "hypotheses": [
     {
-      "zh": "份额定理只设后代计数的界；后代带着亲代的目标（传递）是读作份额所需的前提，如 Becoming.Evolution 中的 TransmitsWithin。",
-      "en": "The share theorems assume only bounds on offspring numbers; that offspring carry their parents' target (transmission) is the premise needed to read them as shares, as with TransmitsWithin in Becoming.Evolution."
+      "en": "The share theorems assume only bounds on offspring numbers; that offspring carry their parents' target (transmission) is the premise needed to read them as shares, as with TransmitsWithin in Becoming.Evolution.",
+      "zh": "份额定理只设后代计数的界；后代带着亲代的目标（传递）是读作份额所需的前提，如 Becoming.Evolution 中的 TransmitsWithin。"
     },
     {
-      "zh": "世系的定理设所立者每步被列出，这是写在定理中的局部条件；perturbation_reabsorbed 设下一配置不取决于状态。",
-      "en": "The descent theorems assume what stands is listed at each step, a local condition written into them; perturbation_reabsorbed assumes the next configuration does not depend on the state."
+      "en": "The descent theorems assume what stands is listed at each step, a local condition written into them; perturbation_reabsorbed assumes the next configuration does not depend on the state.",
+      "zh": "世系的定理设所立者每步被列出，这是写在定理中的局部条件；perturbation_reabsorbed 设下一配置不取决于状态。"
     },
     {
-      "zh": "离散的步；自然数的量。",
-      "en": "Discrete steps; natural-number amounts."
+      "en": "Discrete steps, natural-number amounts.",
+      "zh": "离散步，自然数量。"
     }
   ],
   "does_not_show": [
@@ -704,6 +704,9 @@
     {
       "en": "9 November 2026, board item AG (the review after the map, on Ren's words of that day, sources/15-codex-theory-conversations/2026-11-09-agents-the-map.md): the not-shown item measuring the share laws by novelty removed; that they are the selection term of Price's equation moved to the correspondence, which did not name Price; the claim and its Lean unchanged.",
       "zh": "2026年11月9日，工作板条目 AG（地图之后的审读，据 Ren 当日之言，sources/15-codex-theory-conversations/2026-11-09-agents-the-map.md）：以新颖与否衡量份额之律的未表明之项删去；它们是 Price 方程选择项一事移入原未提 Price 的对应；主张与 Lean 皆不变。"
+    },
+    {
+      "en": "Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence)."
     }
   ],
   "text_versions": [

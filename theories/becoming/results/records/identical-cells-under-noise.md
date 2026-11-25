@@ -36,7 +36,8 @@
 <a id="conditions--条件"></a>
 ## Conditions
 
-- In the periphery, on Mathlib's reals: each declaration depends on Lean's three standard axioms at most, reported by the module's checker; the core laws it reads have empty axiom reports, and cellwise, ofFn_cellwise, ofFn_iterate_cellwise and cellwise_alike use no Classical.choice.
+- Periphery: Mathlib reals.
+- The core laws it reads have empty axiom reports, and cellwise, ofFn_cellwise, ofFn_iterate_cellwise and cellwise_alike use no Classical.choice.
 - Modelling choices: finitely many cells and states; real weights on configurations; a kernel a function of two configurations, with no measurability; discrete synchronous steps, the kernel allowed to change from step to step; the noise independent across cells and of one law, reading a cell's own state and the field it senses; the rearrangements all permutations of the cells.
 - Exchangeability at every step needs a field exchangeable in the core's sense and an exchangeable start; the bound 1/m! needs in addition noise that is nonnegative with weights from each state and field totalling one, and a start that is a law.
 
@@ -104,7 +105,8 @@ Aliases: `Identical cells under noise`, `噪声下之同一细胞`, `exchangeabl
 ### History
 
 - 30 October 2026: added (UE24), identical cells under noise in the periphery: kernels commuting with every rearrangement keep an exchangeable law exchangeable, deciding nothing of which cell takes which place; the join to the core's descent, its every rearrangement and its run; witnesses on two cells, independent noise parting them with positive weight, a kernel parting them with certainty that reads the cells' numbers, and a field reading the first cell; after a review and its recheck; study section 468.
+- Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence).
 
 </details>
 
-Documentary review UTC: `2026-10-30T16:10:59+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-25T17:52:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

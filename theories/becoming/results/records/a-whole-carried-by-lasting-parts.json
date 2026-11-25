@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-10-22T05:43:13+00:00",
+  "reviewed_at_utc": "2026-11-25T17:52:00+00:00",
   "statement": {
     "en": "Where from T on a part arises within every d steps and each arising part lasts d steps, the whole is active at every step from T + d on: the converse of a whole's needing its parts' arising, which needs the parts to last.",
     "zh": "自 T 起每 d 步内有部分生起、且每一生起之部分持续 d 步，则整体自 T + d 起每步活跃：整体需部分生起之逆，须部分持续。"
@@ -25,8 +25,12 @@
   ],
   "hypotheses": [
     {
-      "en": "No axiom; the parts' arising and lasting as stated; discrete steps.",
-      "zh": "不加公理；部分之生起与持续如所述；离散步。"
+      "en": "The parts' arising and lasting as stated.",
+      "zh": "部分之生起与持续如所述。"
+    },
+    {
+      "en": "Discrete steps.",
+      "zh": "离散步。"
     }
   ],
   "does_not_show": [
@@ -160,6 +164,9 @@
     {
       "en": "22 October 2026: added (ZG), for the gap the ZH reading raised; study section 340.",
       "zh": "2026年10月22日：新增（ZG），补中华思想脉络之读所提出的缺口；研究第 340 节。"
+    },
+    {
+      "en": "Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence)."
     }
   ]
 }

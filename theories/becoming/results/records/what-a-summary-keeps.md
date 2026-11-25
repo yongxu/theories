@@ -26,7 +26,6 @@
 
 - Finite words of moves only: no probabilities, observed labels, policies or infinite paths; the summary process and the map are supplied, and the languages realized admit the empty word.
 - The access model's permitted set, routes and supports are supplied, with identity of supports decided.
-- Axioms: the GenerativeCore and HistoryLanguages declarations have empty axiom reports; in the access model exact_reader_separates uses propext and unrestricted_reader_injective propext and Quot.sound, as its receipt reports.
 
 <a id="does-not-show--未表明"></a>
 ## Does not show
@@ -85,7 +84,8 @@ Aliases: `what a summary keeps`, `摘要保留什么`, `Generative.local_exact_i
 ### History
 
 - 27 October 2026: added (DF2), exact summaries by one-step agreement, the distinctions a feasibility-keeping summary must keep, in general and in the access model, and the realization of every prefix-closed language by its histories; from DEFECTS-FOUND (triage row 283); study section 426.
+- Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence).
 
 </details>
 
-Documentary review UTC: `2026-10-26T22:00:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-25T17:52:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

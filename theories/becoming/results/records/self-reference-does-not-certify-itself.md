@@ -24,7 +24,6 @@
 <a id="conditions--条件"></a>
 ## Conditions
 
-- No axiom: every cited theorem has an empty axiom report in its receipt; the cited definitions are not audited. Both modules are pre-spine: ReflectiveIdentity imports Std, RecognitionalBinding the term language of InferentialGrounds and GroundRelationTransport.
 - Relative to Lean's type theory, the explicit criteria and the supplied finite typed-term language; the fixed-point equivalence is a hypothesis, and no self-referential sentence or truth predicate is postulated.
 - The identity result takes a closed term and one carrier at every atomic index, with no ground sources, ambient grounds, inspection of grounds or recursive term constructors.
 
@@ -81,7 +80,8 @@ Aliases: `self-reference does not certify itself`, `自指不自证`, `Generativ
 ### History
 
 - 27 October 2026: added (DF2), carry-over exactly where the premise criterion implies the conclusion criterion, the Curry consequence of a fixed point, and the identity forced on closed source-free terms; from DEFECTS-FOUND (triage row 287); study section 426.
+- Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence).
 
 </details>
 
-Documentary review UTC: `2026-10-26T22:00:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-25T17:52:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

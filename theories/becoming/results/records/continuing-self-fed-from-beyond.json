@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-03T12:57:04+00:00",
+  "reviewed_at_utc": "2026-11-25T17:52:00+00:00",
   "statement": {
     "zh": "延续者不能从某步起都不从其外得到供给，这是汲入律的输送形式。在可判定相等之下，从其外得到供给恰是该步不内向；必要的是得到供给，不必有哪个来源条件复现。",
     "en": "A continuing family cannot from any step on be fed from nothing beyond it, the conveyance form of the draw-in laws. With equality decided, being fed from beyond is exactly a step that is not inward; being fed is needed, and no source condition need recur."
@@ -76,24 +76,28 @@
   ],
   "hypotheses": [
     {
-      "zh": "固定单位上的平衡（Flow.Balances）与耗散（Flow.Dissipative）：同 no-finite-part-bears-taking，是表示中的物理前提。耗散在每个取用的步至少失去一个整单位；损失可以几何地缩小时论证不适用（Halving.never_rests），单位无尽地细分时结论可能不成立（Asymptote）；第二定律不给每步的最小损失。",
-      "en": "Balance at a fixed unit (Flow.Balances) and dissipation (Flow.Dissipative): physical premises of the representation, as in no-finite-part-bears-taking. Dissipation loses at least one whole unit per taking step; where losses can shrink geometrically the argument does not apply (Halving.never_rests), and at a unit that splits without end the conclusion can fail (Asymptote); the second law gives no least loss per step."
+      "en": "Balance at a fixed unit (Flow.Balances) and dissipation (Flow.Dissipative): physical premises of the representation, as in no-finite-part-bears-taking. Dissipation loses at least one whole unit per taking step; where losses can shrink geometrically the argument does not apply (Halving.never_rests), and at a unit that splits without end the conclusion can fail (Asymptote); the second law gives no least loss per step.",
+      "zh": "固定单位上的平衡（Flow.Balances）与耗散（Flow.Dissipative）：同 no-finite-part-bears-taking，是表示中的物理前提。耗散在每个取用的步至少失去一个整单位；损失可以几何地缩小时论证不适用（Halving.never_rests），单位无尽地细分时结论可能不成立（Asymptote）；第二定律不给每步的最小损失。"
     },
     {
-      "zh": "家族不重复（Distinct），从某步起被围住（Around）；取用复现、成员上升复现或体现成员生起复现，三者各为一条定理的假设。",
-      "en": "The family is without repetition (Distinct) and enclosed around from some step on (Around); recurring taking, recurring rising and recurring embodied arising are each the hypothesis of one theorem."
+      "en": "The family is without repetition (Distinct) and enclosed around from some step on (Around); recurring taking, recurring rising and recurring embodied arising are each the hypothesis of one theorem.",
+      "zh": "家族不重复（Distinct），从某步起被围住（Around）；取用复现、成员上升复现或体现成员生起复现，三者各为一条定理的假设。"
     },
     {
-      "zh": "相等可判定：inward_of_not_fed 及由它推出的定理需要它，是此律自身的条件，不是表示的承诺，同 Flow.Enclosed.around。",
-      "en": "Decided equality: inward_of_not_fed and the theorems drawn from it need it, the law's own condition, not a commitment of the representation, as in Flow.Enclosed.around."
+      "en": "Decided equality: inward_of_not_fed and the theorems drawn from it need it, the law's own condition, not a commitment of the representation, as in Flow.Enclosed.around.",
+      "zh": "相等可判定：inward_of_not_fed 及由它推出的定理需要它，是此律自身的条件，不是表示的承诺，同 Flow.Enclosed.around。"
     },
     {
-      "zh": "构造性的形式：结论是“不能从某步起都没有东西从其外输送入”，不给出输送入发生的某一步；由它得出“在任意晚的步得到供给”需要全知。",
-      "en": "The constructive form: the conclusion is that the family cannot from any step on be fed from nothing beyond it; it exhibits no step at which it is fed, and reading it as ‘fed at arbitrarily late steps’ needs omniscience."
+      "en": "The constructive form: the conclusion is that the family cannot from any step on be fed from nothing beyond it; it exhibits no step at which it is fed, and reading it as ‘fed at arbitrarily late steps’ needs omniscience.",
+      "zh": "构造性的形式：结论是“不能从某步起都没有东西从其外输送入”，不给出输送入发生的某一步；由它得出“在任意晚的步得到供给”需要全知。"
     },
     {
-      "zh": "离散步、自然数的量与有限家族。",
-      "en": "Discrete steps, natural-number amounts and finite families."
+      "en": "Discrete steps, natural-number amounts.",
+      "zh": "离散步、自然数的量。"
+    },
+    {
+      "en": "Finite families.",
+      "zh": "有限家族。"
     }
   ],
   "does_not_show": [
@@ -644,6 +648,9 @@
     {
       "en": "7 November 2026, board item AA: the atlas's readers found a hypothesis calling decidedness a commitment of the representation, where since Becoming.Decidedness each law states it as its own condition (08, the logical commitment); corrected against the Lean and the later records.",
       "zh": "2026年11月7日，工作板条目 AA：图谱读者发现一条假设称可判定为表示的承诺，而自 Becoming.Decidedness 起每条律把它作为自身的条件陈述（08，逻辑承诺一节）；已对照 Lean 与后来的记录改正。"
+    },
+    {
+      "en": "Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence)."
     }
   ],
   "text_versions": [

@@ -32,7 +32,7 @@
 - A region of conditions is a parameter of the statement; nothing here models how a center comes to represent it.
 - keeps_own needs the region to cover every condition the formation requires at t and its requirements not to tighten across the step.
 - The comparison is at one step; dependence over several steps (the sources feeding what is required) is not compared.
-- Discrete steps, counted from step zero; natural-number levels, needs and amounts.
+- Discrete steps, counted from step 0; natural-number levels, needs and amounts.
 
 <a id="does-not-show--未表明"></a>
 ## Does not show
@@ -150,6 +150,7 @@ Aliases: `Becoming.Web.RenewingOver`, `Becoming.Web.RenewingAt.over`, `Becoming.
 - 25 October 2026, board item DF (study section 418): in the correspondence 'the author's reading (an AI argument, adopted on Ren's delegation)' reads 'a reading (the AI's)', Ren's quoted words kept verbatim; the claim is unchanged.
 - 28 October 2026: migrated to schema 2 (DF3 batch B, study section 441): title and statement kept; the claim split into five laws, each read against its declarations in Regions.lean, Clearing.lean, Admission.lean, Dependence.lean and Flow.lean (renewal over a region and its order, the covering region, keeping its own support, the Clearing and Omitted witnesses); the limitations to three does-not-show items, the hypotheses and the standard boundaries no-ethical-premise, no-evaluation, discrete-steps and names-provisional; the first counterexample's path corrected to Clearing.lean, which defines its witness since R31, and the second's text narrowed to the witness it is (“need not keep”); a round number and a stale clause on route (b), whose feeding closure the related records feeding-closure and consumption-ends-with-feeders state, cut from the correspondence, Ren's words kept verbatim with their date and the AI label kept; no premise, status, reference, source hash or proof binding changed. Every earlier sentence is mapped in [represented-boundary-against-dependence.md](../../../../_process/research/2026-10-05-repository-reconciliation/architecture/df/df3-mapping/represented-boundary-against-dependence.md); the exact earlier record is the first text_versions entry.
 - 30 October 2026 (U2, study section 461): a law at the model added, stating `Becoming.Web.renewingAt_iff_over_all` where its terms are the grammar's, through the row (F5's statements_at_model, reviewed in RECHECK-U2); the row's statement, proof and every other law unchanged.
+- Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence).
 - 8 rebinding entries (2026-10-13 to 2026-10-20): receipts re-pointed or sources rehashed after reading their changes, with the claim unchanged. Each is kept in the [record](represented-boundary-against-dependence.json).
 
 <a id="earlier-text--早期文本"></a>
@@ -160,4 +161,4 @@ Aliases: `Becoming.Web.RenewingOver`, `Becoming.Web.RenewingAt.over`, `Becoming.
 
 </details>
 
-Documentary review UTC: `2026-10-28T17:04:11+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-25T17:52:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

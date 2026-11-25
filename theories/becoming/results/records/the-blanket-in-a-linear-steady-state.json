@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-10-31T18:39:50+00:00",
+  "reviewed_at_utc": "2026-11-25T17:52:00+00:00",
   "statement": {
     "en": "In the linear steady state the Helmholtz form is the Lyapunov equation and footnote 13's law gives the zero precision block; sparsely coupled Euler–Maruyama runs keep the coupling form pathwise, while their steady law can lose the four-part zero with circulation (a witness at h = 1/10).",
     "zh": "于线性稳态，Helmholtz 之形即 Lyapunov 方程，脚注 13 之律予零精度之块；稀疏耦合之 Euler–Maruyama 运行逐路径保耦合之形，而其稳态之律于有环流时可失四部分之零（h = 1/10 之见证）。"
@@ -193,8 +193,12 @@
   ],
   "hypotheses": [
     {
-      "en": "In the periphery, on Mathlib's reals: each declaration depends on Lean's three standard axioms at most, reported by the module's checker; the core module it reads, Becoming.Blanket, has empty axiom reports.",
-      "zh": "于外围，基于 Mathlib 之实数：每一声明至多依赖 Lean 之三条标准公理，由本模块之检查器报告；其所读之核心模块 Becoming.Blanket 公理报告皆空。"
+      "en": "Periphery: Mathlib reals.",
+      "zh": "外围：Mathlib 实数。"
+    },
+    {
+      "en": "The core module it reads, Becoming.Blanket, has empty axiom reports.",
+      "zh": "其所读之核心模块 Becoming.Blanket 公理报告皆空。"
     },
     {
       "en": "Stated algebraically for finitely many coordinates; the correspondences stated, not proved: the Lyapunov equation as stationarity for B stable, a zero precision entry as conditional independence for a Gaussian, the steady current QΠx times the density, the discrete Lyapunov equation as the synchronous recursion's stationarity where its step has spectral radius below 1.",
@@ -500,6 +504,9 @@
     {
       "en": "1 November 2026: added (UE26), the blanket in a linear steady state in the periphery: the Helmholtz form as the Lyapunov equation; footnote 13 as a law for any set of coordinates; the term-by-term corollaries in the linear case; the Euler step joined to the blanketed law, with noise; the synchronous scheme keeping the four-part zero without circulation and, in a circulating witness, losing it; after a review, a literature check, a recheck and a review of the landing texts, every finding taken; study section 484.",
       "zh": "2026年11月1日：新增（UE26），外围之线性稳态之毯：Helmholtz 之形即 Lyapunov 方程；脚注 13 为任一组坐标之律；线性情形之逐项推论；Euler 之步接于毯化之律（含噪声）；同步之法无环流时保四部分之零，于一环流之见证中失之；经审查、文献核对、复核与落地文本之审查，凡所见皆取；研究第 484 节。"
+    },
+    {
+      "en": "Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence)."
     }
   ]
 }

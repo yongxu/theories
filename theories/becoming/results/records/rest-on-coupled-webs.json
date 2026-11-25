@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-10-21T19:24:24+00:00",
+  "reviewed_at_utc": "2026-11-25T17:52:00+00:00",
   "statement": {
     "en": "For finitely many coupled conditions within a band under mutual support, a run comes to rest, and each condition's point of no return, given the others, is exact and does not rise as any other level rises.",
     "zh": "对带内相互支持下有限多个耦合条件，运行静止，每个条件在其他给定时的不可回返点是精确的，且不随任何其他水平上升而上升。"
@@ -87,8 +87,12 @@
   ],
   "hypotheses": [
     {
-      "en": "No axiom. Whole numbers; finitely many conditions listed by a list covering them; draws taken first, as much as there is; each giving a law of what is left of all, rising with each (mutual support); a band up to hi the step keeps; states compared condition by condition; discrete steps.",
-      "zh": "不加公理。整数；由覆盖列表列出的有限多个条件；汲取先取，有多少取多少；各所给是所有所余之律，且随每个上升（相互支持）；步保持至多 hi 的带；状态逐条件比较；离散步。"
+      "en": "Whole-number amounts.",
+      "zh": "整数之量。"
+    },
+    {
+      "en": "Finitely many conditions listed by a list covering them; draws taken first, as much as there is; each giving a law of what is left of all, rising with each (mutual support); a band up to hi the step keeps; states compared condition by condition; discrete steps.",
+      "zh": "由覆盖列表列出的有限多个条件；汲取先取，有多少取多少；各所给是所有所余之律，且随每个上升（相互支持）；步保持至多 hi 的带；状态逐条件比较；离散步。"
     }
   ],
   "does_not_show": [
@@ -413,6 +417,9 @@
     {
       "en": "6 November 2026, board item LM: the helper lemmas this record lists are stated once now, in Prelude, Flow, Change or Laws, or are Lean's own and dropped from the lists; the names changed and no law did.",
       "zh": "2026年11月6日，工作板条目 LM：此记录所列辅助引理现只陈述一次，在 Prelude、Flow、Change 或 Laws，或即 Lean 自有者而从列表除去；改其名，诸律不变。"
+    },
+    {
+      "en": "Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence)."
     }
   ]
 }

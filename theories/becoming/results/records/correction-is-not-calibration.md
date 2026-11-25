@@ -23,7 +23,6 @@
 ## Conditions
 
 - Channels are affine maps over the real numbers (Mathlib); the apparatus of three channels, the reference inputs 0 and 1, the update law, the network and the tasks are supplied.
-- Axioms: every CalibratedUpdater and CalibrationRenewal declaration cited uses propext, Quot.sound and Classical.choice, as their receipt reports.
 
 <a id="does-not-show--未表明"></a>
 ## Does not show
@@ -79,7 +78,8 @@ Aliases: `correction is not calibration`, `修正不是校准`, `CalibrationRene
 ### History
 
 - 27 October 2026: added (DF2), that two references recover the report of an affine channel, the exact criterion for signs to transfer, renewal of references, and the failures of one reference, mixed epochs and later change; from DEFECTS-FOUND (triage row 134); study section 426.
+- Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence).
 
 </details>
 
-Documentary review UTC: `2026-10-26T23:00:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-25T17:52:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

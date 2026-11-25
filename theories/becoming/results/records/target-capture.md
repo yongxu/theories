@@ -33,7 +33,7 @@
 
 - The share theorems assume only bounds on offspring numbers; that offspring carry their parents' target (transmission) is the premise needed to read them as shares, as with TransmitsWithin in Becoming.Evolution.
 - The descent theorems assume what stands is listed at each step, a local condition written into them; perturbation_reabsorbed assumes the next configuration does not depend on the state.
-- Discrete steps; natural-number amounts.
+- Discrete steps, natural-number amounts.
 
 <a id="does-not-show--未表明"></a>
 ## Does not show
@@ -156,6 +156,7 @@ Aliases: `Becoming.share_not_lower`, `Becoming.share_rises`, `Becoming.Flow.desc
 - 22 October 2026, PL1 landing (with CK1, CR1, EM1): THE-THEORY-OF-BECOMING.md re-pointed. Since this record's reviewed hash, the cited text changed only by additions in sections 5, 7.4, 7.5, 7.7, 8.1 item 3 and 8.7 (pools along a run, what a center can know by a step, the deployed pipelines, learners that generalize). Read before re-pointing. The claim is unchanged.
 - 28 October 2026: migrated to schema 2 (DF3 batch B, study section 441): title kept; the statement kept with two narrowings to what the Lean proves, the transmission premise written in and descent “does not recur” (the negated universal of Flow.descent_exhausted) for “stops”; the claim split into eight laws, each read against its declarations in Capture.lean, SeekingRuns.lean, Mechanism.lean, Recurrence.lean, Locality.lean and Evolution.lean (counts, the two share laws, the share in a world through support, descent needing and lacking a step that does not run down, re-absorption, the Captured witness), the referenced world forms entering a law; the limitations to four does-not-show items, the hypotheses and the standard boundaries no-ethical-premise, no-evaluation, discrete-steps and names-provisional; a section reference and a delegation phrase cut from the correspondence, Ren's words kept verbatim with their dates and the AI label kept; the next step's completed part, a rule depending on the state that holds the outcome, went to history and a related entry for capture-through-the-rule; no premise, status, reference, source hash or proof binding changed. Every earlier sentence is mapped in [target-capture.md](../../../../_process/research/2026-10-05-repository-reconciliation/architecture/df/df3-mapping/target-capture.md); the exact earlier record is the first text_versions entry.
 - 9 November 2026, board item AG (the review after the map, on Ren's words of that day, sources/15-codex-theory-conversations/2026-11-09-agents-the-map.md): the not-shown item measuring the share laws by novelty removed; that they are the selection term of Price's equation moved to the correspondence, which did not name Price; the claim and its Lean unchanged.
+- Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence).
 - 7 rebinding entries (2026-10-13 to 2026-10-20): receipts re-pointed or sources rehashed after reading their changes, with the claim unchanged. Each is kept in the [record](target-capture.json).
 
 <a id="earlier-text--早期文本"></a>
@@ -166,4 +167,4 @@ Aliases: `Becoming.share_not_lower`, `Becoming.share_rises`, `Becoming.Flow.desc
 
 </details>
 
-Documentary review UTC: `2026-11-09T04:32:28+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-25T17:52:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

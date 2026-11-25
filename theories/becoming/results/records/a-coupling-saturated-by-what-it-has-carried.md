@@ -22,7 +22,8 @@
 <a id="conditions--条件"></a>
 ## Conditions
 
-- No axiom. Whole-number amounts and strengths; strengths read off what has passed, per coupling, the response given (sat, or f times k); for stopping by the threshold as a step, a coupling acting at each step until saturated and a level that stands; for the exact line, f not rising; discrete steps.
+- Whole-number amounts and strengths; strengths read off what has passed, per coupling, the response given (sat, or f times k); for stopping by the threshold as a step, a coupling acting at each step until saturated and a level that stands; for the exact line, f not rising.
+- Discrete steps.
 
 <a id="does-not-show--未表明"></a>
 ## Does not show
@@ -90,7 +91,8 @@ Aliases: `a coupling saturated by what it has carried`, `saturation of a couplin
 ### History
 
 - 22 October 2026: added (SAT1), strengths read off what has passed through each coupling, and when the coupling stops, for the gap the ZH reading raised; study section 334.
+- Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence).
 
 </details>
 
-Documentary review UTC: `2026-10-22T04:28:57+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-25T17:52:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

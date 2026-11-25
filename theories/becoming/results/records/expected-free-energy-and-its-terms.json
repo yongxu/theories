@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-10-30T10:17:28+00:00",
+  "reviewed_at_utc": "2026-11-25T17:52:00+00:00",
   "statement": {
     "en": "Expected free energy, risk plus ambiguity, is the negative of epistemic less pragmatic value, epistemic value an information gain; it reads beliefs only through the likelihood's classes, and seeking by it, its posterior the core's share given the course, reads the prior only through those classes.",
     "zh": "期望自由能（风险加模糊）即认知价值减实用价值之负，认知价值为信息增益；其唯经似然所成之类读信念，依之探求（其后验即核心于历程下之份额）亦唯经此诸类读先验。"
@@ -157,8 +157,12 @@
   ],
   "hypotheses": [
     {
-      "en": "In the periphery, on Mathlib's reals: each declaration depends on Lean's three standard axioms at most, reported by the module's checker; FreeEnergyReals' divergence and posterior are read unchanged.",
-      "zh": "于外围，基于 Mathlib 之实数：每一声明至多依赖 Lean 之三条标准公理，由本模块之检查器报告；FreeEnergyReals 之散度与后验不加改动而读之。"
+      "en": "Periphery: Mathlib reals.",
+      "zh": "外围：Mathlib 实数。"
+    },
+    {
+      "en": "FreeEnergyReals' divergence and posterior are read unchanged.",
+      "zh": "FreeEnergyReals 之散度与后验不加改动而读之。"
     },
     {
       "en": "The decompositions need no hypothesis; the divergence and gain forms need nonnegative weights, nonnegativity distributions; the forms through the lumping need the likelihood to read a state only through its class.",
@@ -501,6 +505,9 @@
     {
       "en": "30 October 2026, board item UE23 (study section 464): seeking by expected free energy, joined to the core's seeking; the statement extended to the course form; five laws citing the 47 new declarations of ExpectedFreeEnergyReals (the posterior after a course and its least free energy, the core's share given the course as that posterior and the two orders as one, choice by expected free energy with natural weights among the core's policies, the tie over the reals under every policy weighing the course something, the course through the lumping and for any likelihoods, three witnesses), a hypothesis, three counterexamples, a formal-reuse dependency and a binding to the core receipt for Becoming.LumpedSeeking; the first and third does-not-show items and the next step brought to the join; receipt 20261030T101649.229011Z; after an independent review and its recheck, every point taken. No earlier declaration changed.",
       "zh": "2026年10月30日，工作板条目 UE23（研究第 464 节）：依期望自由能之探求与核心之探求相接；陈述扩至历程形式；五律引 ExpectedFreeEnergyReals 之 47 项新声明（历程后之后验及其自由能最小、核心于历程下之份额即此后验且二序为一、依期望自由能之自然数权重择取为核心之一策略、实数上予历程以权重之每一策略下之并、经归并及于任意似然之历程、三见证），一前提、三反例、一形式复用之依赖，并绑定 Becoming.LumpedSeeking 之核心回执；所不示之第一与第三项及下一步依相接修订；回执 20261030T101649.229011Z；经独立审查及复查，诸点皆采。先前之声明皆未改变。"
+    },
+    {
+      "en": "Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence)."
     }
   ]
 }

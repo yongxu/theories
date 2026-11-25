@@ -26,7 +26,8 @@
 <a id="conditions--条件"></a>
 ## Conditions
 
-- No axiom. Whole numbers; finitely many conditions listed by a list covering them; draws taken first, as much as there is; each giving a law of what is left of all, read condition by condition (for the decision) and rising with each (mutual support, for the threshold); the run from the top level considered within a bound B; discrete steps.
+- Whole-number amounts.
+- Finitely many conditions listed by a list covering them; draws taken first, as much as there is; each giving a law of what is left of all, read condition by condition (for the decision) and rising with each (mutual support, for the threshold); the run from the top level considered within a bound B; discrete steps.
 
 <a id="does-not-show--未表明"></a>
 ## Does not show
@@ -101,7 +102,8 @@ Aliases: `thresholds beyond a band`, `a bound on the run in place of the band`, 
 - 22 October 2026: added (RM9), thresholds on coupled webs beyond a band, a bound on the run in its place; the web's alike laws stated for pointwise reading; study section 327.
 - 22 October 2026, RM10: its bounded laws are now stated for any law of states read condition by condition, the web's step an instance, and applied to webs with a recent giving (record webs-with-a-recent-giving, study section 331). Their content for the web is unchanged.
 - 6 November 2026, board item LM: the helper lemmas this record lists are stated once now, in Prelude, Flow, Change or Laws, or are Lean's own and dropped from the lists; the names changed and no law did.
+- Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence).
 
 </details>
 
-Documentary review UTC: `2026-10-21T21:56:06+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-25T17:52:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

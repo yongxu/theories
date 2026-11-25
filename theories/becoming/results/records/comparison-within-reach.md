@@ -36,7 +36,8 @@
 <a id="conditions--条件"></a>
 ## Conditions
 
-- The general theorems assume only balance (Flow.Balances); a part is a decided family of formations.
+- Balance (Flow.Balances).
+- A part is a decided family (part : F → Bool).
 - Comparisons with and without a part use withheld levels (Flow.WithheldLevels): the levels with the part withheld and the rest of the exchange unchanged, a choice of the representation; a comparison of two flows is given the second flow.
 - The general theorems do not use the continuation condition; Unrestricted appears only as a hypothesis of three witnesses (Trophic.mediated_uncoupled, responsive_mixed, mixed_part); its reading is an AI reading (D16).
 - For the Trophic, Clearing and Margin results: the witnesses' flows, webs and parts (Trophic.wolvesPart, Trophic.withoutWolves, Trophic.farWolvesPart, Clearing.sourcePart, Margin.flow, Margin.web, Margin.takerPart).
@@ -175,6 +176,7 @@ Aliases: `Becoming.Flow.Balances.retains_transfer`, `Becoming.Flow.Balances.not_
 - 20 October 2026, R30 (one notion, one name: names that stated a meaning the statement does not have, or collided, renamed by one table, development/r30-names/RENAME-TABLE.json): Proof bindings (Significance.lean) rebound to core receipt 20261019T194851.524223Z. Re-pointed after reading the change: Significance.lean, declarations, namespaces and uses renamed by the R30 table (one notion, one name); statements and proofs unchanged; THE-THEORY-OF-BECOMING.md, names follow the R30 rename table; the retired Lean names of 20 October are in the glossary; §9 (receipt) follows R30. Also re-pointed after reading the change: BECOMING-RENEWAL-READING.md, section 221 added; the links of earlier sections to the renamed modules' files follow the table, their text unchanged. The claim is unchanged.
 - 21 October 2026, EC1 (study section 307): declarations moved with their full names: closedUnder_withinClosure to Becoming.Frame. The cited Lean source and its proof binding follow them; the claim is unchanged.
 - 25 October 2026, board item DF (study section 418): the retired label replaced by the current term: the hypothesis on the witnesses says the general theorems do not use the continuation condition, Unrestricted entering only three witnesses, its reading an AI reading (D16), with no person as its standing; the fourth law says 'without the continuation condition' for 'with no axiom'; 'the axiom' in the dependency interfaces, related details and validation scope reads 'the continuation condition'; readings in the related details and correspondence labelled as AI readings instead of 'adopted on Ren's delegation', Ren's quoted words kept. No law changed in content.
+- Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence).
 - 8 rebinding entries (2026-10-13 to 2026-10-20): receipts re-pointed or sources rehashed after reading their changes, with the claim unchanged. Each is kept in the [record](comparison-within-reach.json).
 
 <a id="earlier-text--早期文本"></a>
@@ -186,4 +188,4 @@ Aliases: `Becoming.Flow.Balances.retains_transfer`, `Becoming.Flow.Balances.not_
 
 </details>
 
-Documentary review UTC: `2026-10-25T15:09:23+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-25T17:52:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

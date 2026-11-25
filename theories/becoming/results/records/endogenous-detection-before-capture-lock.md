@@ -30,7 +30,8 @@
 <a id="conditions--条件"></a>
 ## Conditions
 
-- No Lean axiom. Discrete steps; Moore-machine learner reading only primary task return; majority admission gate on CarrierCounts; two-kind unnormalized Drawn.pool; mirror reading for others after registration; one-bit mask split streams over binary tag prefixes.
+- Discrete steps.
+- Moore-machine learner reading only primary task return; majority admission gate on CarrierCounts; two-kind unnormalized Drawn.pool; mirror reading for others after registration; one-bit mask split streams over binary tag prefixes.
 
 **Not required by this target:**
 
@@ -98,7 +99,8 @@ Aliases: —
 - 24 November 2026 UTC: characterized the alternating middle band (Parts A.2b & A.4b, 94 theorems / 137 declarations, core receipt becoming-checks/20261124T184422.177368Z) and extended R5 replay (15/15 evidence-replay OK). AI-written.
 - 24 November 2026 UTC (Frontier 1 horizon): added Part B.9 weighted/skewed tag distributions and Part B.10 closed-loop mask-substrate coupling (103 theorems / 151 declarations, core receipt becoming-checks/20261124T233040.232087Z, R6 16/16 evidence-replay OK, horizon-critic PASS). AI-written.
 - 25 November 2026: added Part C world-free stationary-contradiction Watch, twin/remedy/exogenous impossibility walls, grain/capture/multi-site witnesses, firewall watch_registration_metaethical_firewall (154 theorems / 234 declarations in EndogenousDetectionRace), and EndogenousEmergence.runToFlatSpanFrom_guarded_oplax_sound endpoint bridge into DoubleKernel (43 theorems / 102 declarations; receipt 20261125T134442.125070Z), audited APPROVE across 3 Astra Ultra rounds plus 14/14 tamper tests (keeping 40/40 false alarms on protocol_8slot_benchmark.py honest). AI-written.
+- Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence).
 
 </details>
 
-Documentary review UTC: `2026-11-25T14:00:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-25T17:52:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

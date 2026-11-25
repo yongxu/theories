@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-10-28T17:04:11+00:00",
+  "reviewed_at_utc": "2026-11-25T17:52:00+00:00",
   "statement": {
     "zh": "在条件区域上的更新，只在区域覆盖其参与时是该步的更新。覆盖其所需且要求不收紧时保住自身支持，仍可侵蚀他者；遗漏其所需时，可以经自身的汲取失去自身支持。",
     "en": "Renewal over a region of conditions is renewal at the step where the region covers what the formation takes part in. Covering what it requires, with requirements not tightening, it keeps its own support yet can undermine another; omitting what it requires, its own draw can lose its own support."
@@ -92,20 +92,20 @@
   ],
   "hypotheses": [
     {
-      "zh": "条件区域是陈述的参数；这里不模型一个中心怎样表示它。",
-      "en": "A region of conditions is a parameter of the statement; nothing here models how a center comes to represent it."
+      "en": "A region of conditions is a parameter of the statement; nothing here models how a center comes to represent it.",
+      "zh": "条件区域是陈述的参数；这里不模型一个中心怎样表示它。"
     },
     {
-      "zh": "keeps_own 需要区域覆盖形成在 t 所需的每个条件，并且其要求在该步不收紧。",
-      "en": "keeps_own needs the region to cover every condition the formation requires at t and its requirements not to tighten across the step."
+      "en": "keeps_own needs the region to cover every condition the formation requires at t and its requirements not to tighten across the step.",
+      "zh": "keeps_own 需要区域覆盖形成在 t 所需的每个条件，并且其要求在该步不收紧。"
     },
     {
-      "zh": "比较只在一步上；多步的依存范围（供给其所需者的来源）不在比较之内。",
-      "en": "The comparison is at one step; dependence over several steps (the sources feeding what is required) is not compared."
+      "en": "The comparison is at one step; dependence over several steps (the sources feeding what is required) is not compared.",
+      "zh": "比较只在一步上；多步的依存范围（供给其所需者的来源）不在比较之内。"
     },
     {
-      "zh": "离散的步（从第零步计）；自然数的水平、所需与数量。",
-      "en": "Discrete steps, counted from step zero; natural-number levels, needs and amounts."
+      "en": "Discrete steps, counted from step 0; natural-number levels, needs and amounts.",
+      "zh": "离散的步（从第 0 步计）；自然数的水平、所需与数量。"
     }
   ],
   "does_not_show": [
@@ -672,6 +672,9 @@
     {
       "en": "30 October 2026 (U2, study section 461): a law at the model added, stating `Becoming.Web.renewingAt_iff_over_all` where its terms are the grammar's, through the row (F5's statements_at_model, reviewed in RECHECK-U2); the row's statement, proof and every other law unchanged.",
       "zh": "2026年10月30日（U2，研究第 461 节）：增模型上之律，于其项为文法之处陈述 `Becoming.Web.renewingAt_iff_over_all`，经其本行（F5 之 statements_at_model，经 RECHECK-U2 复核）；本行之陈述、证明与他律皆不改。"
+    },
+    {
+      "en": "Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence)."
     }
   ],
   "text_versions": [

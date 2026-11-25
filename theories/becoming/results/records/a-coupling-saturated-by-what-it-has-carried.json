@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-10-22T04:28:57+00:00",
+  "reviewed_at_utc": "2026-11-25T17:52:00+00:00",
   "statement": {
     "en": "Strengths read off what has passed through a coupling read the levels before; where they are zero once A has passed, the coupling stops by the step A has passed and a finite order is exact; it stops exactly where its response reaches zero, and floored at one it recurs.",
     "zh": "读自经耦合已传之量的强度读先前之水平；强度在已传 A 后为零时，耦合至已传 A 之步停止，有限阶精确；耦合恰在其响应归零处停止，以一为下限则复现。"
@@ -74,8 +74,12 @@
   ],
   "hypotheses": [
     {
-      "en": "No axiom. Whole-number amounts and strengths; strengths read off what has passed, per coupling, the response given (sat, or f times k); for stopping by the threshold as a step, a coupling acting at each step until saturated and a level that stands; for the exact line, f not rising; discrete steps.",
-      "zh": "不加公理。整数之量与强度；强度按耦合读自已传之量，响应给定（sat，或 f 乘以 k）；至阈值之步停止，须未饱和时每步作用、源之水平常在；恰在归零处停止，须 f 不升；离散步。"
+      "en": "Whole-number amounts and strengths; strengths read off what has passed, per coupling, the response given (sat, or f times k); for stopping by the threshold as a step, a coupling acting at each step until saturated and a level that stands; for the exact line, f not rising.",
+      "zh": "整数之量与强度；强度按耦合读自已传之量，响应给定（sat，或 f 乘以 k）；至阈值之步停止，须未饱和时每步作用、源之水平常在；恰在归零处停止，须 f 不升。"
+    },
+    {
+      "en": "Discrete steps.",
+      "zh": "离散步。"
     }
   ],
   "does_not_show": [
@@ -305,6 +309,9 @@
     {
       "en": "22 October 2026: added (SAT1), strengths read off what has passed through each coupling, and when the coupling stops, for the gap the ZH reading raised; study section 334.",
       "zh": "2026年10月22日：新增（SAT1），读自经每一耦合已传之量的强度，及耦合何时停止，补中华思想脉络之读所提出的缺口；研究第 334 节。"
+    },
+    {
+      "en": "Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence)."
     }
   ]
 }

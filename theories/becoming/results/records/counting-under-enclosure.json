@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-01T09:47:31+00:00",
+  "reviewed_at_utc": "2026-11-25T17:52:00+00:00",
   "statement": {
     "zh": "被围住为变化定下界：从被围住的那一步起，活跃者连同有变化的步不多于那时所立者的总水平。有限世界与被围住的世界在一种取舍之下计数规律相同，恰当这种取舍约束变化且约束计数；起约束至多再加三条。",
     "en": "Enclosure bounds change: from the step it holds, the relata active together with the steps of change stay within the total standing then. Finite and enclosed worlds have the same laws of counting under a choice exactly when it bounds change and binds counting; binding adds at most three more."
@@ -333,16 +333,16 @@
   ],
   "hypotheses": [
     {
-      "zh": "列出与可判定：同 whole-law-of-counting；读于世界时是活动可判定。这是此律自身的条件，不是表示的承诺。",
-      "en": "Listing and decidability: as in whole-law-of-counting; read of worlds, decided activity. It is the law's own condition, not a commitment of the representation."
+      "en": "Listing and decidability: as in whole-law-of-counting; read of worlds, decided activity. It is the law's own condition, not a commitment of the representation.",
+      "zh": "列出与可判定：同 whole-law-of-counting；读于世界时是活动可判定。这是此律自身的条件，不是表示的承诺。"
     },
     {
-      "zh": "逐点（Pointwise）：同 whole-law-of-counting，代替函数外延性，是定理的假设。",
-      "en": "Pointwise: as in whole-law-of-counting, in place of function extensionality, a hypothesis of the theorems."
+      "en": "Pointwise, with no function extensionality.",
+      "zh": "逐点，不用函数外延性。"
     },
     {
-      "zh": "被围住与有限：从某步起每步被围住、世界有限，是世界的条件，作为定理的假设陈述，不是公理。",
-      "en": "Enclosure and finiteness: every step from some step on enclosed, or the world finite, are conditions on worlds, stated as hypotheses of the theorems, not axioms."
+      "en": "Enclosure and finiteness: every step from some step on enclosed, or the world finite, are conditions on worlds, stated as hypotheses of the theorems, not axioms.",
+      "zh": "被围住与有限：从某步起每步被围住、世界有限，是世界的条件，作为定理的假设陈述，不是公理。"
     }
   ],
   "does_not_show": [
@@ -1482,6 +1482,9 @@
     {
       "en": "7 November 2026, board item AA: the atlas's readers found a hypothesis calling decidedness a commitment of the representation, where since Becoming.Decidedness each law states it as its own condition (08, the logical commitment); corrected against the Lean and the later records.",
       "zh": "2026年11月7日，工作板条目 AA：图谱读者发现一条假设称可判定为表示的承诺，而自 Becoming.Decidedness 起每条律把它作为自身的条件陈述（08，逻辑承诺一节）；已对照 Lean 与后来的记录改正。"
+    },
+    {
+      "en": "Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence)."
     }
   ],
   "text_versions": [

@@ -33,7 +33,8 @@
 <a id="conditions--条件"></a>
 ## Conditions
 
-- No axiom. Discrete steps; two conditions; each draw taken first, as much as there is; each giving a law of what is left of both; amounts linearly ordered with a truncated difference, whole numbers for rest, the threshold and the drain's count; each law's own premises as hypotheses: mutual support, a band the coupled step keeps, the dependent giving nothing where nothing is left of its partner, a positive draw.
+- Discrete steps.
+- Two conditions; each draw taken first, as much as there is; each giving a law of what is left of both; amounts linearly ordered with a truncated difference, whole numbers for rest, the threshold and the drain's count; each law's own premises as hypotheses: mutual support, a band the coupled step keeps, the dependent giving nothing where nothing is left of its partner, a positive draw.
 
 <a id="does-not-show--未表明"></a>
 ## Does not show
@@ -140,7 +141,8 @@ Aliases: `coupled regimes`, `a margin that is not its own`, `the point of no ret
 - 21 October 2026, RM7: more than two coupled conditions are stated as a web (record coupled-webs, study section 311); this record's laws of order, ending, draining, ending after and ending together keep their statements and are now proved from the web's; what it does not show and its next delta say so.
 - 22 October 2026, RM8: the pair's rest and thresholds derived from the web's (record rest-on-coupled-webs, study section 325); within_draw, run_within, left_falls and still_of_left now cited in their web form, step_of_left as Coupled.Indexed.step_alike under mutual support; the statements of its laws are unchanged.
 - 7 November 2026, board item AA: the atlas's readers found lines gone stale against later records, and a witness read as never; corrected against the Lean and the later records.
+- Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence).
 
 </details>
 
-Documentary review UTC: `2026-10-21T11:05:28+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-25T17:52:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

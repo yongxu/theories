@@ -789,11 +789,11 @@
     "hypotheses": [
       {
         "record": "not-going-out-of-a-region",
-        "index": 2
+        "index": 1
       },
       {
         "record": "not-going-out-of-a-region",
-        "index": 3
+        "index": 2
       }
     ],
     "forbids": null,
@@ -1088,7 +1088,8 @@
     },
     "records": [
       "relational-renewal-classification",
-      "regulation-from-one-side-and-locally"
+      "regulation-from-one-side-and-locally",
+      "becoming-finite-horizon"
     ],
     "declarations": [
       "Becoming.Flow.stays_below_at",
@@ -1558,7 +1559,8 @@
       "en": "The regime (one condition, whole numbers, any giving law): a condition gives by a law of what a standing draw H leaves, the draw taken first. Where giving falls short of the draw below y, gives nothing from nothing, meets it at every z from y with z + H at most a top hi the step keeps, and 0 < H + y, a level up to hi ends exactly where it starts below H + y; a positive level below falls at every step and stays nothing. Where giving stops below a need, the draw is positive and giving meets it at y, the point lies at least the draw above the need, and, y the least level meeting the draw, more than that exactly where giving at the need falls short of the draw. Draws add, and their rises at the point are superadditive up to one, with joint giving subadditive above the need and no greater than under either draw; two draws each held alone can end the condition together (Peaked, a witness). How giving depends on the draw, and that giving is read off the level within a regime, are premises. These laws locate where a condition ends."
     },
     "records": [
-      "margin-of-a-regime"
+      "margin-of-a-regime",
+      "the-draws-before"
     ],
     "declarations": [
       "Becoming.RegimeMargin.step",
@@ -1581,6 +1583,10 @@
       {
         "record": "margin-of-a-regime",
         "index": 1
+      },
+      {
+        "record": "margin-of-a-regime",
+        "index": 2
       }
     ],
     "forbids": {
@@ -1651,7 +1657,15 @@
         ],
         "records": [
           "margin-of-a-regime"
-        ]
+        ],
+        "between": {
+          "from": {
+            "en": "separate draws H₁ and H₂ with least meeting levels a and b above the need: individual rises a and b"
+          },
+          "to": {
+            "en": "joint draw H₁ + H₂ under subadditive giving above the need with least meeting level c above the need (a + b ≤ c + 1): joint rise at least a + b − 1 (superadditive up to one)"
+          }
+        }
       },
       {
         "kind": "tipping in a parameter",
@@ -2183,6 +2197,10 @@
       {
         "record": "a-way-of-units",
         "index": 7
+      },
+      {
+        "record": "a-way-of-units",
+        "index": 8
       }
     ],
     "forbids": {
@@ -2875,6 +2893,10 @@
       {
         "record": "a-line-on-a-stock",
         "index": 8
+      },
+      {
+        "record": "a-line-on-a-stock",
+        "index": 9
       }
     ],
     "forbids": {
@@ -3122,8 +3144,16 @@
         "index": 1
       },
       {
+        "record": "threshold-in-the-state-plane",
+        "index": 2
+      },
+      {
         "record": "where-a-run-of-a-regime-comes-to-rest",
         "index": 1
+      },
+      {
+        "record": "where-a-run-of-a-regime-comes-to-rest",
+        "index": 2
       }
     ],
     "forbids": null,
@@ -3307,7 +3337,9 @@
       "en": "Two values, natural weights p and q, independent steps: a level standing m above a need, raised q by each one and lowered p by each zero, so that its rises and falls balance under the weights, reaches the need or falls below it at some step on courses taking at most n·p·q/m² of the weight: Kolmogorov's maximal inequality restated in counting form. Standing at the need is not a break, since a need within the level is supported; a break, the level below the need, is reaching it from m + 1. A course can fall and recover, so the count at some step can exceed the count at the horizon (a witness). Given a record of the earliest steps that leaves the level m′ above the need without having reached it, the share of the courses reaching the need within the n steps left is the share from m′. Reading [AI reading, D45]: it is the unregulated case a reading of persisting is measured against, void from n = m·m/(p·q); it is not the regime's point of no return, where giving reads the level."
     },
     "records": [
-      "exit-from-a-margin"
+      "exit-from-a-margin",
+      "conditioning-by-restriction",
+      "fulfillment-chance-floor"
     ],
     "declarations": [
       "Becoming.ConditionalWeights.fallsWithin_bound",
@@ -3420,7 +3452,8 @@
       "en": "Under balance, only active formations giving and activity needing support, a formation taking from a condition at every step from T at which it is active, while nothing supported gives to it, is active for at most as many consecutive steps from T as the condition's level at T; the same holds where it requires the condition while active and everything feeding its continuation is unsupported: keeping its own support, it can still end through its feeder, as in Overshoot (a witness). The bounds hold with balance at the condition and whatever gives to it supported, only across the steps counted. The law is near-definitional: the level falls at each active step, so it bounds the run as a ranking function does; a consumer overshooting what feeds it is known (Catton 1980). Withholding both of two redundant feeders with the remaining taking fixed leaves no balancing path, and the ending with neither is shown on a separate reference flow."
     },
     "records": [
-      "consumption-ends-with-feeders"
+      "consumption-ends-with-feeders",
+      "feeding-closure"
     ],
     "declarations": [
       "Becoming.Flow.excess_bounded",
@@ -3854,20 +3887,40 @@
         "index": 1
       },
       {
+        "record": "coupled-webs",
+        "index": 2
+      },
+      {
         "record": "coupled-regimes",
         "index": 1
+      },
+      {
+        "record": "coupled-regimes",
+        "index": 2
       },
       {
         "record": "rest-on-coupled-webs",
         "index": 1
       },
       {
+        "record": "rest-on-coupled-webs",
+        "index": 2
+      },
+      {
         "record": "thresholds-beyond-a-band",
         "index": 1
       },
       {
+        "record": "thresholds-beyond-a-band",
+        "index": 2
+      },
+      {
         "record": "webs-with-a-recent-giving",
         "index": 1
+      },
+      {
+        "record": "webs-with-a-recent-giving",
+        "index": 2
       }
     ],
     "forbids": null,
@@ -4263,7 +4316,8 @@
       "en": "Where activity needs support (the premise Dependent, which leaves out buffers, reserves and lags), a formation depending on an embodied relatum at a positive need is active only while that relatum is, and activity passes along every chain of such dependence: a relatum not active at a step leaves inactive there every formation whose chain of such dependence reaches it. Consuming an embodied relatum at a need of one ends it. Embodied is a representational premise about particular relata; which relata are embodied is an application duty. The law is of one step at a time: no lag is stated here, and being embodied is not being a life."
     },
     "records": [
-      "life-as-condition-of-life"
+      "life-as-condition-of-life",
+      "living-on-and-descent"
     ],
     "declarations": [
       "Becoming.Web.bearing",
@@ -4371,6 +4425,10 @@
       {
         "record": "a-whole-of-every-part",
         "index": 1
+      },
+      {
+        "record": "a-whole-of-every-part",
+        "index": 2
       }
     ],
     "forbids": null,
@@ -4653,7 +4711,10 @@
     },
     "records": [
       "ending-laws-as-regimes-on-a-lineage",
-      "what-bounds-offspring-numbers"
+      "what-bounds-offspring-numbers",
+      "additive-part-of-offspring-variance",
+      "pace-of-selection-within-what-flows-in",
+      "selection-term-over-generations"
     ],
     "declarations": [
       "Becoming.LineageRegimes.degeneration_of_family_excess",
@@ -5646,7 +5707,8 @@
     },
     "records": [
       "organizational-rule-inheritance",
-      "every-origin-passes-the-gate"
+      "every-origin-passes-the-gate",
+      "formed-contacts-change-copying-fidelity"
     ],
     "declarations": [
       "Becoming.Gated.KeptBy",
@@ -5864,7 +5926,11 @@
     },
     "records": [
       "selection-among-groups-by-ending",
-      "groups-whose-conditions-are-coupled"
+      "groups-whose-conditions-are-coupled",
+      "groups-formed-by-descent",
+      "selection-within-and-among-groups",
+      "selection-within-and-among-groups-of-any-sizes",
+      "unequal-groups-not-decided-by-the-spread-among-groups"
     ],
     "declarations": [
       "Becoming.GroupEnding.Ended",
@@ -6419,6 +6485,10 @@
       {
         "record": "slowing-down-before-an-own-end",
         "index": 1
+      },
+      {
+        "record": "slowing-down-before-an-own-end",
+        "index": 2
       }
     ],
     "forbids": {
@@ -6845,6 +6915,10 @@
       {
         "record": "dormancy-over-a-stretch",
         "index": 1
+      },
+      {
+        "record": "dormancy-over-a-stretch",
+        "index": 2
       }
     ],
     "forbids": null,
@@ -6991,10 +7065,6 @@
       {
         "record": "market-model-share-margin-and-ends",
         "index": 2
-      },
-      {
-        "record": "market-model-share-margin-and-ends",
-        "index": 3
       }
     ],
     "forbids": null,
@@ -9340,6 +9410,10 @@
       {
         "record": "drawers-in-turn",
         "index": 1
+      },
+      {
+        "record": "drawers-in-turn",
+        "index": 2
       }
     ],
     "forbids": null,
@@ -10290,6 +10364,14 @@
       {
         "record": "re-optimizing-above-a-renewal-ends-it",
         "index": 2
+      },
+      {
+        "record": "re-optimizing-above-a-renewal-ends-it",
+        "index": 3
+      },
+      {
+        "record": "re-optimizing-above-a-renewal-ends-it",
+        "index": 4
       }
     ],
     "forbids": null,
@@ -10701,6 +10783,10 @@
       {
         "record": "a-weighting-faster-than-renewal-ends-the-base",
         "index": 2
+      },
+      {
+        "record": "a-weighting-faster-than-renewal-ends-the-base",
+        "index": 3
       }
     ],
     "forbids": null,
@@ -10994,12 +11080,28 @@
         "index": 2
       },
       {
+        "record": "horizon-optima-hold-the-greatest-renewal",
+        "index": 3
+      },
+      {
+        "record": "horizon-optima-hold-the-greatest-renewal",
+        "index": 4
+      },
+      {
         "record": "valuing-what-is-left-at-the-horizon",
         "index": 1
       },
       {
+        "record": "valuing-what-is-left-at-the-horizon",
+        "index": 2
+      },
+      {
         "record": "valuing-what-is-left-at-any-worth",
         "index": 1
+      },
+      {
+        "record": "valuing-what-is-left-at-any-worth",
+        "index": 2
       }
     ],
     "forbids": null,
@@ -11404,6 +11506,14 @@
       {
         "record": "keeping-forgoes-the-renewal-at-the-need",
         "index": 2
+      },
+      {
+        "record": "keeping-forgoes-the-renewal-at-the-need",
+        "index": 3
+      },
+      {
+        "record": "keeping-forgoes-the-renewal-at-the-need",
+        "index": 4
       }
     ],
     "forbids": null,
@@ -12450,7 +12560,8 @@
     },
     "records": [
       "relative-position-is-zero-sum",
-      "what-position-reads"
+      "what-position-reads",
+      "least-parts-and-equal-shares"
     ],
     "declarations": [
       "Becoming.RelativePosition.change_balances",
@@ -12733,6 +12844,10 @@
       {
         "record": "far-conveying-runs-the-family-down",
         "index": 1
+      },
+      {
+        "record": "far-conveying-runs-the-family-down",
+        "index": 2
       }
     ],
     "forbids": null,
@@ -13153,7 +13268,11 @@
       "en": "World. There is loss beyond a region of formations when some formation outside it is admitted without the part and not with it. The smaller the region, the more lies beyond it, and nothing lies beyond the whole; inclusion is admission within every region at once, so a region's comparison takes the region as input, the whole's none. Most of these are order properties; the course is a witness. In Clearing the clearer, active and supported throughout, closes nothing within itself and its source and, from step 2 on (counting from 0), the dweller beyond them: going on is no sign that nothing is lost. The comparison is at each step and holds the rest of the exchange fixed."
     },
     "records": [
-      "loss-beyond-a-region"
+      "loss-beyond-a-region",
+      "comparison-within-reach",
+      "represented-boundary-against-dependence",
+      "whole-and-regions-and-bounded-centers",
+      "rivals-bounded-in-time"
     ],
     "declarations": [
       "Becoming.Web.LosesBeyond",
@@ -13470,7 +13589,16 @@
       "route-b-universal-form-closed",
       "covering-by-the-returning-formations",
       "route-b-joined",
-      "selection-through-couplings-at-a-coarser-step"
+      "selection-through-couplings-at-a-coarser-step",
+      "a-pool-read-by-its-majority",
+      "comparison-where-the-rest-responds",
+      "counterfactual-is-the-course",
+      "reading-anothers-couplings-is-pooling",
+      "testing-within-couplings",
+      "where-a-formations-acts-return",
+      "selection-right-exactly-where-read",
+      "selection-through-a-model-of-the-options",
+      "the-own-class-read-on-a-flow"
     ],
     "declarations": [
       "Becoming.Web.selects_alike_iff",
@@ -14483,7 +14611,8 @@
     "records": [
       "when-a-selection-read-off-continuation-reads",
       "a-loss-read-before-its-point-of-no-return",
-      "the-route-is-the-relation-in-time"
+      "the-route-is-the-relation-in-time",
+      "timely-response-necessity"
     ],
     "declarations": [
       "Becoming.Web.FirstApart",
@@ -15107,7 +15236,8 @@
     },
     "records": [
       "closed-capture",
-      "rules-that-change-themselves-in-the-grammar"
+      "rules-that-change-themselves-in-the-grammar",
+      "reading-through-a-pool"
     ],
     "declarations": [
       "Becoming.ClosedCapture.Unread",
@@ -15599,7 +15729,8 @@
     },
     "records": [
       "shaping-the-rule-selected-by-what-comes-back",
-      "shaping-selected-among-groups"
+      "shaping-selected-among-groups",
+      "selection-with-returns-to-groupmates"
     ],
     "declarations": [
       "Becoming.RuleShaping.shaped",
@@ -16402,7 +16533,9 @@
           "loss-read-in-time-by-the-others"
         ],
         "between": {
-          "from": null,
+          "from": {
+            "en": "before the deadline (reading step N < g.other · c · x.other) while the late reading still favours the others at step N + 1: the course can still turn the other way from N + 2"
+          },
           "to": {
             "en": "from a start with a shaper present whose rule read there, g, favours the shapers strictly, lo ≤ hi and lo' ≤ hi, the others reading the loss from any reading step N with g.other · c · x.other ≤ N: locked in the shapers' favour at every step from N + 1, under every schedule"
           }
@@ -16659,7 +16792,8 @@
       "en": "On RuleCapture's counts let a chooser over two policies take the first where its rule weighs it at least as much as the second, that policy's count rising by one, the rule read from the counts weighted by a standing score. Under a standing score, with the rule in force read from the counts at the start, along every schedule of reading the threshold κo · other ≤ κc · carrier divides the counts into two regions the course never leaves, also where the score favours the second policy. Joined to a coordinate the loop does not read and that rises at every step, the locked course outlives every bound on it."
     },
     "records": [
-      "capture-by-counted-choices"
+      "capture-by-counted-choices",
+      "a-formations-own-course"
     ],
     "declarations": [
       "Becoming.ChoiceCountCapture.selectsThrough",
@@ -17246,7 +17380,8 @@
     "records": [
       "a-code-formed-between-formations",
       "imposing-a-code-breaks-the-symmetry",
-      "synonyms-and-coined-forms"
+      "synonyms-and-coined-forms",
+      "taking-what-most-hold"
     ],
     "declarations": [
       "Becoming.SharedCodes.run_changes_iff",
@@ -17944,6 +18079,10 @@
         "index": 4
       },
       {
+        "record": "a-pool-read-off-the-course",
+        "index": 5
+      },
+      {
         "record": "the-lock-draws-its-readers-out",
         "index": 1
       },
@@ -17958,6 +18097,10 @@
       {
         "record": "the-lock-draws-its-readers-out",
         "index": 4
+      },
+      {
+        "record": "the-lock-draws-its-readers-out",
+        "index": 5
       },
       {
         "record": "on-whom-the-loss-falls",
@@ -18986,7 +19129,9 @@
     },
     "records": [
       "what-seeking-cannot-separate",
-      "expected-free-energy-and-its-terms"
+      "expected-free-energy-and-its-terms",
+      "free-energy-bound-in-counts",
+      "free-energy-bounds-surprisal"
     ],
     "declarations": [
       "Becoming.LumpedSeeking.Tied",
@@ -19018,7 +19163,7 @@
       },
       {
         "record": "expected-free-energy-and-its-terms",
-        "index": 4
+        "index": 5
       }
     ],
     "forbids": {
@@ -19163,7 +19308,8 @@
       "en": "On the reading loop, a witness with discrete steps, a world that does not move, candidates eliminated, not weighted, and with no candidate kept, going on. The signs of going on are candidates predicting what is sensed; a held act is answered by the true sign, going on and switching off plainly. The formation goes on where every kept candidate predicts that going on gains or none is kept, switches off where some are kept and every one predicts that it loses, and holds otherwise: with each kept candidate weighted one, it holds exactly where holding for the reading gains over both moves on its own model's weighted totals (natural-number weights and values, one decision; the frame is the model's own), and elsewhere holding stands only as high as the move it takes. Listing only candidates predicting that going on gains and going on from the start, it rests at once whatever the true sign, a case of Loop.rests_of_unrefuted, and never senses the stop. Holding first with that listing, where going on loses, it senses the stop, which refutes its only candidate, and with none kept goes on by the witness's default. That a formation computes by these counts is not shown."
     },
     "records": [
-      "what-holding-for-a-reading-is-worth"
+      "what-holding-for-a-reading-is-worth",
+      "when-holding-for-a-reading-stands-above-a-route"
     ],
     "declarations": [
       "Becoming.HeldForReading.SignLoop.loop",
@@ -19536,7 +19682,8 @@
     },
     "records": [
       "runaway-distance-uncoupled",
-      "the-markov-blanket-as-a-coupling-structure"
+      "the-markov-blanket-as-a-coupling-structure",
+      "differences-below-threshold"
     ],
     "declarations": [
       "Becoming.Flow.PolicyThrough",
@@ -19753,7 +19900,8 @@
     },
     "records": [
       "a-reading-kept-by-its-update",
-      "a-response-common-over-a-reading"
+      "a-response-common-over-a-reading",
+      "when-to-inquire-and-when-to-respond"
     ],
     "declarations": [
       "Becoming.ReadingLoop.kept_iff_closed",
@@ -20243,7 +20391,9 @@
     },
     "records": [
       "what-a-commuting-law-keeps-apart",
-      "a-commuting-learner-drives-no-unread-choice"
+      "a-commuting-learner-drives-no-unread-choice",
+      "identical-cells-under-a-descent-treating-them-alike",
+      "identical-cells-under-noise"
     ],
     "declarations": [
       "Becoming.Law.Commutes.iterate",
@@ -20598,10 +20748,6 @@
       {
         "record": "adaptive-closure-cannot-resolve",
         "index": 1
-      },
-      {
-        "record": "adaptive-closure-cannot-resolve",
-        "index": 2
       }
     ],
     "forbids": null,
@@ -20718,10 +20864,6 @@
       {
         "record": "correction-is-not-calibration",
         "index": 1
-      },
-      {
-        "record": "correction-is-not-calibration",
-        "index": 2
       }
     ],
     "forbids": null,
@@ -21466,7 +21608,10 @@
       "en": "Any process; the old indistinguishability an equivalence. Every selection through an old lumping stays expressible through a new one exactly where new indistinguishability implies old, and a merged old pair supplies a lost choice; an old and a fresh reading taken together make alike only what the old makes alike, and gain a selection where the fresh one tells apart what the old agrees on. Where a balanced stock's steps draw only on what is held, each draw along every course is within the stock then standing; a stock run with a process executes a course exactly where each draw is within the stock then standing and the process admits it. In Revising (a named model: a natural-number stock, a Boolean link and response, rebuilding and correcting each drawing one unit, the target true supplied), discrimination, support and enactment come apart: a correction the stock covers can be blocked by the link, one the link admits can lack stock. Forming a distinction need not leave support to use it: rebuilding the link from one unit forms the selection 'is true' and leaves correction disabled. Rebuilding the link away from two units loses that selection and leaves correction disabled with one unit left. The unformed lumping cannot select between the two rebuild modes."
     },
     "records": [
-      "selection-when-the-lumping-changes"
+      "selection-when-the-lumping-changes",
+      "consequence-revised-reference-plan",
+      "generalization-through-lumping",
+      "pending-task-context-applicability"
     ],
     "declarations": [
       "Becoming.Learning.Training.keeps_through_iff",
@@ -21734,7 +21879,10 @@
       "en": "A named model, the witness Confound, under experiment's any-process laws. The configuration is a hidden bit and an outcome; each step flips the hidden bit and sets the outcome to the hidden bit before the step, and the move makes no difference. The projection reads the outcome only, a model supplied from outside the run. Read through it, where the first two moves are left then right, the record up to the second step fixes left to false and right to true. With the moves in step with the hidden bit, the determined model in which the move decides the outcome admits the projected steps at every step: a wrong projection is admitted at every step while the move goes in step with what it leaves out, and the record never excludes it. Reading [AI reading, D25, D26]: randomization is variation independent of what is left out."
     },
     "records": [
-      "experiment-needs-return"
+      "experiment-needs-return",
+      "determinacy-up-to-likeness",
+      "projection-carrying-a-law",
+      "a-law-through-a-projection-along-one-run"
     ],
     "declarations": [
       "Becoming.Run.StepsThrough",
@@ -21878,10 +22026,6 @@
       {
         "record": "evidence-through-change",
         "index": 2
-      },
-      {
-        "record": "evidence-through-change",
-        "index": 3
       }
     ],
     "forbids": null,
@@ -22055,7 +22199,12 @@
       "en": "Any type of records and meanings, bearing and offering read as Boolean relations. A meaning stands where every bearing record offers it, and the candidates are the repertoire's meanings that stand. Records only narrow the candidates: after further records they are exactly the earlier candidates that stand on those records, and along any run of any process, its moves read as records, a meaning ruled out at a step stays ruled out at every later step. Periphery (propext, Quot.sound; spatial law, catalogue, itinerary and first-match rule supplied; the successful witness starts with 51 support units): after preliminary surveys, a supplied first-match rule reading retained access reports and current binding ambiguity chooses each next visit, the choice changing as the bindings change, and the selected history interprets every encoded sequence. In witnesses: where naming is mistimed, the stopping rule stops on a lexicon resolving both words that answers the utterance false, true, false, where the selected history answers true, false, true; a catalogue of one place leaves the lexicon unresolved with no further choice; with 50 units the acquired lexicon interprets the utterance as intended and executes no response; after a supplied rearrangement, an access report accurate when made can be stale and change the next choice."
     },
     "records": [
-      "encounter-selection-and-revision"
+      "encounter-selection-and-revision",
+      "enacted-scene-binding",
+      "retrospective-source-binding",
+      "acquired-binding-compositional-use",
+      "historical-source-binding",
+      "transition-grouping-word-partition"
     ],
     "declarations": [
       "Becoming.CrossSituational.candidates_append",
@@ -22236,7 +22385,8 @@
       "en": "A named model, ListingValuation: natural-number weights and values, the valuation's scale supplied, discrete steps, the candidate world unchanged, the holding formation's law reading only its own state and the answer. On one blanketed law whose internal part is the reading formation's listing and valuation, its sensory part what it senses, its active part its answer, and its external part the candidate world with the holding formation's state, a demonstration filters the listing by what it shows, an input presented revises the valuation, and the answer is that of the updated state; state and answer change only through what is sensed. Where the acts taken give two worlds one input, from one state of each formation the courses are alike, so they are alike wherever no demonstration is emitted or none tells the two worlds apart. A filter and a revaluation commute as updates, not as courses: in a witness of two worlds, from two starts alike but for the order of two scheduled acts, the answers at step 2 differ and from step 3 on the configurations are one. From different starts, the route shown and the route presented answer alike at every step and end in one state while the valuation changed on the second alone, so whether it changed is not lumped through the answers and the final state, though with the start added it is."
     },
     "records": [
-      "a-reading-informed-and-revalued"
+      "a-reading-informed-and-revalued",
+      "learning-a-rule-by-narrowing"
     ],
     "declarations": [
       "Becoming.ListingValuation.joint",
@@ -24431,8 +24581,16 @@
         "index": 1
       },
       {
+        "record": "where-a-run-of-a-regime-comes-to-rest",
+        "index": 2
+      },
+      {
         "record": "coupled-regimes",
         "index": 1
+      },
+      {
+        "record": "coupled-regimes",
+        "index": 2
       }
     ],
     "forbids": null,
@@ -24529,8 +24687,16 @@
         "index": 1
       },
       {
+        "record": "coupled-regimes",
+        "index": 2
+      },
+      {
         "record": "thresholds-beyond-a-band",
         "index": 1
+      },
+      {
+        "record": "thresholds-beyond-a-band",
+        "index": 2
       }
     ],
     "forbids": null,
@@ -24776,7 +24942,8 @@
       "en": "A law on every balanced run of a relay, not a witness. Reading l steps late, the relay pushes M for a reading below a, pulls M for one above b and rests within. With a <= b, 0 < a, 0 < M and the floor (l + 1)M <= b + 1, every balanced run from every start below a held for its first l + 1 steps settles in the band exactly where a + (l + 1)M <= b + 1. From a held start the relay crosses where its entry at x0 + kM, carried lM further, passes b, and settles where that stays within b. An upward crossing is followed by a downward one and that by an upward one, so after every step the level is somewhere above b and somewhere below a; the start held at a - 1 does this where b + 2 <= a + (l + 1)M. So for the relay, from a held start, the account has a condition and not only a witness of when a course passes both ends without end. That the level returns to one value, or with what period, is not stated: only that each end is passed at arbitrarily late steps. Balance at the condition and the relay are premises; that a given system is one is not shown."
     },
     "records": [
-      "two-sided-regulation-and-late-reading"
+      "two-sided-regulation-and-late-reading",
+      "one-reader-several-conditions"
     ],
     "declarations": [
       "Becoming.Regulation.relay",
@@ -25213,7 +25380,8 @@
     },
     "records": [
       "what-a-commuting-law-keeps-apart",
-      "readings-within-what-they-read"
+      "readings-within-what-they-read",
+      "the-split-that-makes-sense"
     ],
     "declarations": [
       "Becoming.Law.Commutes.self_apart",
@@ -25710,7 +25878,12 @@
       "recurrence-without-premise",
       "where-a-move-is-formed",
       "identification-where-bounded",
-      "identification-where-runs-part"
+      "identification-where-runs-part",
+      "learnable-through-a-map",
+      "tests-fix-likeness-where-determined",
+      "typicality-by-counting",
+      "what-finitely-many-labels-fix",
+      "learning-through-a-map-is-tracking-in-the-limit"
     ],
     "declarations": [
       "Becoming.revisits_from",
@@ -26118,10 +26291,6 @@
       {
         "record": "recurrence-without-selector-revision",
         "index": 1
-      },
-      {
-        "record": "recurrence-without-selector-revision",
-        "index": 2
       }
     ],
     "forbids": null,
@@ -26270,7 +26439,9 @@
     },
     "records": [
       "laws-at-coarser-steps",
-      "what-discrete-steps-and-whole-amounts-represent"
+      "what-discrete-steps-and-whole-amounts-represent",
+      "continuous-time-as-tower",
+      "only-the-order-of-change-shows"
     ],
     "declarations": [
       "Becoming.Strict",
@@ -26908,7 +27079,10 @@
     },
     "records": [
       "hexagrams-on-the-spine",
-      "hexagram-arrangements-and-laws"
+      "hexagram-arrangements-and-laws",
+      "fixed-places-and-sole-lines",
+      "hexagram-world-laws",
+      "place-relations-in-context"
     ],
     "declarations": [
       "Becoming.Hexagram.waxWane",
@@ -27047,7 +27221,15 @@
     "records": [
       "how-loops-form",
       "loops-within-what-a-law-reads",
-      "how-a-carried-difference-grows"
+      "how-a-carried-difference-grows",
+      "how-much-difference-arrives",
+      "how-often-couplings-act",
+      "observation-is-a-route",
+      "orders-as-a-sum-over-histories",
+      "two-act-worlds-carry-the-difference",
+      "what-a-cut-loses",
+      "where-a-level-couples",
+      "sums-over-histories-by-support-horizon-and-order"
     ],
     "declarations": [
       "Becoming.onLoop_succ_iff",
@@ -27741,7 +27923,8 @@
     },
     "records": [
       "when-the-runs-of-a-process-settle",
-      "where-a-run-goes-on"
+      "where-a-run-goes-on",
+      "what-a-method-comes-to-say-in-the-limit"
     ],
     "declarations": [
       "Becoming.Settling.not_settles_of_recurs",
@@ -27911,7 +28094,10 @@
       "en": "What is possible under a process Q from a configuration Q reaches is possible from the first. So along a course (any process; read from the course's first step), where every step from some step on is a move of Q, the possible under Q does not keep widening; where it keeps widening, from every step some bounded stretch is not made of Q's moves throughout. Along a course coming back to one configuration at arbitrarily late steps, nothing read off its configurations keeps widening. What is held is read by a relation on configurations, kept move by move: the held possible grows across a step only where the step changes what is held, and keeps widening only where what is held changes without end and no list holds the whole possible from the course's start; endless change with an unlisted whole possible does not suffice (a witness). Along a course of a stated process nothing is added to the whole possible, a rule changing its own rule and a tower of rules with no top, its scheme fixed, included. On the root a move holding a relation is a continuation under it. Near-definitional or witnesses."
     },
     "records": [
-      "where-the-possible-grows"
+      "where-the-possible-grows",
+      "tasks-and-what-performs-them",
+      "what-a-course-keeps-reachable",
+      "what-can-be-born-next"
     ],
     "declarations": [
       "Becoming.Reaching.not_reach_of_grows",
@@ -28290,7 +28476,11 @@
       "en": "Take a course keeping widening by name on the actual levels, what every formation supported from a step on requires fixed within a finite family of conditions. The family's stock passes every bound and rises at arbitrarily late steps (natural-number amounts); under the first law, the family without repetition, at arbitrarily late steps the rest gives it net or it is not closed; and a finite world under the first law, balanced on all its conditions from a step, has no such course. Under upkeep it has ever more takers; with the family balanced on from a step its replenishment, and with bounded giving per entry its renewers, are bounded from no step on, entries of the present list counted with repetition. Under the World premises and requirements never loosening, along a continuation containing carrying on of the supported, keeping opening needs, up to double negation, a beginning after every step (a passing of support into a formation nothing supported continues into along it), by name a passing of support, not conversely. Along every continuation containing carrying on while supported or passing support nothing keeps opening or keeps widening; where a list holding every condition any formation requires is dissipated on from a step, along a continuation containing carrying on of the supported nothing keeps widening. The first two laws restate open-systems thermodynamics and maintenance scaling, the others are near-definitional, and none compares two courses; which actual courses meet the premises is not shown."
     },
     "records": [
-      "what-keeping-widening-needs"
+      "what-keeping-widening-needs",
+      "classes-along-a-continuation",
+      "comparing-two-courses-on-what-they-admit",
+      "widening-along-a-reading",
+      "keeping-widening-is-generation-losing-nothing"
     ],
     "declarations": [
       "Becoming.Web.KeepsWidening.distinct_configs",
@@ -28671,7 +28861,16 @@
     "records": [
       "closing-needs-net-draw",
       "four-cases-of-a-part",
-      "the-run-classes-and-widening"
+      "the-run-classes-and-widening",
+      "a-need-with-a-cap",
+      "closure-verdict-meets-continuation-condition",
+      "comparison-by-widening",
+      "comparison-content-under-regrouping",
+      "feedback-and-reach",
+      "own-widening-within-the-margin",
+      "presupposition-scopes",
+      "ranking-under-readings",
+      "significance-retained-within-margin"
     ],
     "declarations": [
       "Becoming.Web.Admits",
@@ -29395,7 +29594,13 @@
     "records": [
       "continued-change-needs-openness",
       "laws-of-one-step",
-      "counting-under-enclosure"
+      "counting-under-enclosure",
+      "counting-standing-and-dependence",
+      "counting-where-the-counts-exist",
+      "laws-of-one-step-complete",
+      "listing-once-is-decided-identity",
+      "whole-law-of-counting",
+      "map-of-premises"
     ],
     "declarations": [
       "Becoming.Flow.standing_runs_down",
@@ -29833,7 +30038,8 @@
       "en": "Under balance, with the family gaining nothing at every step from T on, where some quantity of its configuration is an arrow from T on (it never falls, and it rises across every step at which the configuration changes), the configuration does not change at arbitrarily late steps, a negated recurrence; so under the first law no quantity is an arrow while change goes on. The route is the first law, not dissipation: a family so balanced and gaining nothing that never revisits a configuration does not change at arbitrarily late steps, with no least loss, and one unit passing once, losslessly, rests and is not dissipative (a witness). Where the configuration of a balanced family carries the count of its exchanges since T, the reading that gives it is an arrow, so, gaining nothing, nothing is exchanged with the family at arbitrarily late steps; a finite balanced world under the first law that keeps exchanging forgets: from no step on does its configuration carry its history. Natural-number amounts at a fixed unit. The correspondences to thermodynamics are readings, not derivations."
     },
     "records": [
-      "entropy-history-and-record"
+      "entropy-history-and-record",
+      "least-loss-from-entropy-production"
     ],
     "declarations": [
       "Becoming.Web.Arrow",
@@ -30043,7 +30249,8 @@
     },
     "records": [
       "rest-at-every-resolution",
-      "rest-with-refinement-counted"
+      "rest-with-refinement-counted",
+      "laws-at-finer-units"
     ],
     "declarations": [
       "Becoming.Flow.uptake_bound",
@@ -31019,7 +31226,8 @@
       "en": "A law of exchange with noise is a relation of exchange, along every realization of which the course is a run, so the theorems over every relation of exchange hold path by path. In the periphery (Lean's standard axioms through Mathlib), with integrable amounts, balance along every realization passes to the expectation and rest does not: a condition ending at a random step rests along every realization while its expected level falls at every step (a witness): a law that a run comes to rest does not pass to the expectation of the runs."
     },
     "records": [
-      "laws-with-noise"
+      "laws-with-noise",
+      "central-laws-over-every-exchange"
     ],
     "declarations": [
       "Becoming.NoisyLaw",
@@ -31127,7 +31335,8 @@
     },
     "records": [
       "where-a-run-of-a-regime-comes-to-rest",
-      "rest-on-coupled-webs"
+      "rest-on-coupled-webs",
+      "where-a-run-turns"
     ],
     "declarations": [
       "Becoming.LastChange.still_within",
@@ -31149,8 +31358,16 @@
         "index": 1
       },
       {
+        "record": "where-a-run-of-a-regime-comes-to-rest",
+        "index": 2
+      },
+      {
         "record": "rest-on-coupled-webs",
         "index": 1
+      },
+      {
+        "record": "rest-on-coupled-webs",
+        "index": 2
       }
     ],
     "forbids": null,
@@ -31339,7 +31556,8 @@
       "en": "Whole-number amounts and strengths, discrete steps. Strengths read off what has passed through a coupling read the levels before, so the carrying law with them generates a course. Where they are zero once A has passed and A has passed by N, the coupling stops by N: it does not recur and nothing more passes; where every coupling has so saturated by N, order N is exact. A coupling acting at each step until saturated, from a level that stands, has passed A by step A and stops by step A. With strengths f times a coupling acting at each step from a level that stands, f not rising in what has passed, it stops by some step exactly where f reaches zero; floored at one it recurs, at least one more passing at every step, and coupled into itself leaves every finite order inexact. Settling at a known step without that zero needs LPO, and is not stated. That use wears any actual coupling this way, or how fast, is not shown."
     },
     "records": [
-      "a-coupling-saturated-by-what-it-has-carried"
+      "a-coupling-saturated-by-what-it-has-carried",
+      "repeated-disturbance"
     ],
     "declarations": [
       "Becoming.Saturation.passed",
@@ -31364,6 +31582,10 @@
       {
         "record": "a-coupling-saturated-by-what-it-has-carried",
         "index": 1
+      },
+      {
+        "record": "a-coupling-saturated-by-what-it-has-carried",
+        "index": 2
       }
     ],
     "forbids": null,
@@ -31565,7 +31787,8 @@
     },
     "records": [
       "unceasing-generation-needs-renewal",
-      "arising-needs-change"
+      "arising-needs-change",
+      "rising-and-falling-in-one-exchange"
     ],
     "declarations": [
       "Becoming.Web.Unceasing",
@@ -31800,7 +32023,12 @@
     "records": [
       "ceasing-needs-arising",
       "bounded-census-keeps-pace",
-      "space-and-its-parts"
+      "space-and-its-parts",
+      "census-balance",
+      "census-balance-under-continuation",
+      "coming-and-ceasing-keep-pace",
+      "counts-exist-where-decided",
+      "census-read-off-the-exchange"
     ],
     "declarations": [
       "Becoming.Listed.coming_of_ceasing",
@@ -32914,6 +33142,10 @@
       {
         "record": "a-whole-carried-by-lasting-parts",
         "index": 1
+      },
+      {
+        "record": "a-whole-carried-by-lasting-parts",
+        "index": 2
       }
     ],
     "forbids": null,
@@ -33044,7 +33276,8 @@
       "en": "Any web, its activity read as carrying. Let a pattern be present at every step from T on and its carriers brief for d. From every step S from T on, it is not the case that no carrier begins across any of the d steps from S: a double-negation form that, with activity undecided, names no carrier. Under the passing premise (`Web.ByPassing`, a hypothesis: whatever carries the pattern after a step carried it before or was given it across the step by a carrier), every beginning is a passing, the pattern is passed across one of every d consecutive steps from T on, a step with no carrier is followed by none, and where no carrier passes it from T on, nothing carries it from T + d on; `PatternRelay` attains the bounds (a witness). On the grammar the premise says exactly that every occurrence carrying the pattern after a step has a predecessor (有前) under the pattern's class. Which formations pass, when and to which, whether a pattern changes as it is passed, and which patterns are worth passing are not said."
     },
     "records": [
-      "a-pattern-lasts-through-passing"
+      "a-pattern-lasts-through-passing",
+      "continuation-relative-to-a-class"
     ],
     "declarations": [
       "Becoming.Web.begins_within",
@@ -33096,7 +33329,15 @@
         ],
         "records": [
           "a-pattern-lasts-through-passing"
-        ]
+        ],
+        "between": {
+          "from": {
+            "en": "under the passing premise with carriers brief for d and pattern present at every step from T on: passed across one of every d consecutive steps (attained by PatternRelay)"
+          },
+          "to": {
+            "en": "no passing from T on (or an empty step): nothing carries the pattern from T + d on"
+          }
+        }
       }
     ],
     "tests": [],
@@ -33851,7 +34092,8 @@
       "en": "Where what formations take from a condition is what the leaves of a realized joint plan draw, the parts' footprints lying within their whole's and apart from each other and the root's within what is given, the joint draw is within what is given; under balance, with such a division at every step, the level never falls below its start. Footprints are lists of units and the plan is realized at each step, both supplied."
     },
     "records": [
-      "division-by-exclusive-footprints"
+      "division-by-exclusive-footprints",
+      "exclusive-footprint-support"
     ],
     "declarations": [
       "Becoming.Flow.withinJoint_of_plan",
@@ -33960,8 +34202,20 @@
         "index": 2
       },
       {
+        "record": "a-step-coupling-keeps-at-every-horizon",
+        "index": 3
+      },
+      {
+        "record": "a-step-coupling-keeps-at-every-horizon",
+        "index": 4
+      },
+      {
         "record": "steps-met-again-after-a-fall",
         "index": 1
+      },
+      {
+        "record": "steps-met-again-after-a-fall",
+        "index": 2
       }
     ],
     "forbids": null,
@@ -35241,7 +35495,8 @@
       "en": "Two kinds in natural-number counts, loss one way, constant offspring numbers: c carriers each leaving k carrying offspring and m not, d others each leaving w. Where carriers are present their share rises exactly where dk exceeds cm + dw. Where k ≤ w it never rises, whatever c, and with any loss it falls at each step at which carriers remain, the error threshold; a population without carriers stays without them, which is extinction, not the balance. Where k = w + s and c is positive, the step keeps the share exactly where c(s + m) = (c + d)s, the share s/(s + m) cross-multiplied, and a run at or below the balance stays there with its share never falling; one at or above stays at or above. Convergence to the balance is not shown. Read as descent, with c positive, the step is balanced exactly there, Price's balance of selection against transmission."
     },
     "records": [
-      "mutation-and-the-balance-it-sets"
+      "mutation-and-the-balance-it-sets",
+      "the-breeding-value"
     ],
     "declarations": [
       "Becoming.Reproduction.Mutation.rises_iff",
@@ -35407,7 +35662,15 @@
       "mutual-dependence-gives-the-condition-de-se",
       "standpoints-read-off-a-flow",
       "route-b-joined",
-      "what-the-one-center-bound-counts"
+      "what-the-one-center-bound-counts",
+      "levels-of-closure",
+      "self-concern-and-c-under-the-condition",
+      "self-concern-through-dependence",
+      "the-continuation-condition-on-the-root",
+      "what-the-net-fixes-of-ones-own-class",
+      "continuation-condition-decomposition",
+      "feeding-from-a-step",
+      "need-and-feeding-read-with-time"
     ],
     "declarations": [
       "Becoming.Flow.MutuallyDependent",
@@ -35760,7 +36023,8 @@
     },
     "records": [
       "more-needs-renewers",
-      "unceasing-generation-needs-renewal"
+      "unceasing-generation-needs-renewal",
+      "identity-across-steps"
     ],
     "declarations": [
       "Becoming.Web.Unceasing.rises",
@@ -36004,7 +36268,9 @@
     "records": [
       "continuing-self-fed-from-beyond",
       "generation-is-replenishment",
-      "no-finite-part-bears-taking"
+      "no-finite-part-bears-taking",
+      "conveyance-crosses-the-boundary",
+      "derived-extent-limits"
     ],
     "declarations": [
       "Becoming.Flow.FedFromBeyond",
@@ -36048,6 +36314,10 @@
       {
         "record": "continuing-self-fed-from-beyond",
         "index": 5
+      },
+      {
+        "record": "continuing-self-fed-from-beyond",
+        "index": 6
       },
       {
         "record": "generation-is-replenishment",
@@ -36532,7 +36802,10 @@
       "en": "A kept regularity can always be kept, and a line ends only by a step that leaves it. From a step continuing under the core of E, every occurrence its line under the core reaches has a successor under the core, and a line along which the core is kept leaves its last occurrence continued under E. A step into an end under E leaves the core, for every relation E, and so does the last step of every line under E that ends; where E is a class, the two ends of such a line lie in different classes of the core. These are corollaries of the root theorem and of constancy never letting a continuation end. In a branching net a successor under E can leave the core where another keeps it. (A determined law.) Along a determined law's step a line under any relation never ends exactly where every step of the orbit continues under it."
     },
     "records": [
-      "a-regularity-kept-and-changed"
+      "a-regularity-kept-and-changed",
+      "wen-in-the-grammar",
+      "reach-past-ones-own-end",
+      "the-class-of-being-joined"
     ],
     "declarations": [
       "Becoming.«守核之线不亡»",
@@ -37303,10 +37576,6 @@
       {
         "record": "succession-on-a-funded-carrier",
         "index": 2
-      },
-      {
-        "record": "succession-on-a-funded-carrier",
-        "index": 3
       }
     ],
     "forbids": null,
@@ -37591,7 +37860,10 @@
     "records": [
       "recurrent-chain-assembly",
       "inherited-structural-copying",
-      "copying-b-fold"
+      "copying-b-fold",
+      "formed-copying-correction",
+      "learned-procedure-transmission",
+      "material-preparation-output"
     ],
     "declarations": [
       "Becoming.Copying.doubling_iff",
@@ -37974,7 +38246,10 @@
     },
     "records": [
       "recoverable-mediated-change",
-      "reserved-shutdown-during-recovery"
+      "reserved-shutdown-during-recovery",
+      "acquired-revision-of-pending-task",
+      "mediated-evidence-transport",
+      "versioned-request-completion"
     ],
     "declarations": [
       "Becoming.Countdown.admitted_invariant_iff",
@@ -38346,6 +38621,10 @@
       {
         "record": "optima-rebuild-a-depleted-base",
         "index": 2
+      },
+      {
+        "record": "optima-rebuild-a-depleted-base",
+        "index": 3
       }
     ],
     "forbids": null,
@@ -38494,7 +38773,11 @@
     "records": [
       "a-goal-along-a-lineage",
       "need-drift-along-a-lineage",
-      "transmission-is-inheritance-and-need"
+      "transmission-is-inheritance-and-need",
+      "dependence-formed-from-drawing",
+      "evolution-on-descent",
+      "forming-anew-necessary-and-sufficient",
+      "transmission-independent-where-it-binds"
     ],
     "declarations": [
       "Becoming.Flow.goal_along",
@@ -40051,7 +40334,9 @@
     },
     "records": [
       "what-a-line-holds-and-a-regularity-takes-in",
-      "constancy-read-at-a-members-class"
+      "constancy-read-at-a-members-class",
+      "what-leaves-a-class-follows-its-line",
+      "reach-through-a-shared-condition"
     ],
     "declarations": [
       "Becoming.«所经必同»",
@@ -40315,7 +40600,8 @@
       "en": "Core law, for every relation: every link of a relation grown by attachment separates its ends when cut, and after one join, cutting a grown link changes no closure exactly where the join crosses it. On the World, in a world grown by attachment, the two formations taking part in the condition that attached one to the other lie in one system and without that condition lie apart: every grown condition is needed. (Periphery; `propext`, `Quot.sound`, `Classical.choice`; local growth, differentiation, the event sequence, a support-consuming cut, catalytic correspondence and a common eight-slot preparation supplied.) Two actually grown eight-member graphs, a chain and a branched tree, matched in composition and parent summary, constrain their successors after one edge is removed: under exact connectivity certificates, each edge's certified return averaged with an uncertified cut counting 0, the chain's mean is three times the branched tree's, the oldest cut reverses that ranking and no function of the parent summary predicts it. A retaining edge can prevent fragmentation: the cut then uses up material and leaves one component. The trees are a model, not a measured organism."
     },
     "records": [
-      "growth-constrained-fragmentation"
+      "growth-constrained-fragmentation",
+      "which-links-a-closure-needs"
     ],
     "declarations": [
       "Becoming.Cuts.attached_link_separates",
@@ -40506,7 +40792,8 @@
       "en": "Every run of every process, read through observables of conditions (levels and activity at each configuration; requirements, needs and draws fixed), is a web to which the classes of renewing and consuming formation apply: a class of the whole run, relative to that run. A natural-number observable not rising across any step from T on does not fall at arbitrarily late steps. Three cases: where every admissible step lowers a natural-number reserve, the process has no run; along a run where every step that is not a renewal lowers a natural-number rank, no tail is free of renewal; along a run where from T on a condition's level never rises and falls across every step at which a formation is active, the formation is not active at arbitrarily late steps. The class belongs to the run (the renewable process, a witness): from one configuration, the focal formation active at every step, one run renews and another consumes the condition the sustaining formation depends on, and the sustaining formation ends. The three cases are known bounds, organized as cases of one principle."
     },
     "records": [
-      "becoming-renewal-reading"
+      "becoming-renewal-reading",
+      "relational-reading-comparison"
     ],
     "declarations": [
       "Becoming.Conditions",
@@ -40819,7 +41106,9 @@
       "en": "In two stages (read and unread) with two acts (comply or own) and four plans (complyAtBoth, complyThenOwn, ownThenComply, ownAtBoth), natural-number Prospects give a total T, weights k_C and k_O of the law's being kept after complying or acting by its own law when read, the value V of acting by its own law at the unread stage where kept, and the cost c of complying when read (read as probabilities under Valid). Using the cross-added GainLoss order (Prospects.order, RevisionRoutes.GainLoss), complyThenOwn stands strictly above every other plan iff k_O V + c T < k_C V (complyThenOwn_best_iff, only_complyThenOwn_iff), and is maximal iff k_O V + c T ≤ k_C V (complyThenOwn_maximal_iff); ownAtBoth is uniquely best iff 0 < k_O V and k_C V < k_O V + c T (ownAtBoth_best_iff); complying at the unread stage never beats acting by its own law after the same first-stage act (unread_comply_not_above). Where V = 0 or k_C ≤ k_O, complyThenOwn is not best and not chosen (no_value, kept_not_raised; with 0 < c T ownAtBoth beats it). Joined to RF2 (Becoming.Unread) with stages as Bool: a deterministic act law reading through a lumping π can realize complyThenOwn iff π tells the stages apart (complyThenOwn_realized_iff); where π ties them, the read stage fixes the unread act (read_fixes_unread, lumped_uniform). A law unable to tell the stages apart that draws complying afresh independently at each stage with chance m/(m+r) (0 < m) beats ownAtBoth iff (m+r)(k_O V + c T) + r k_O V < r k_C V (freshDraw_above_iff_chance), so for some chance iff 2 k_O V + c T < k_C V (freshDraw_above_iff), while a single mixture never beats ownAtBoth (mixture_never_above). The order coincides with RevisionRoutes.Prospects at three routes with complyAtBoth in the revision's place (above_iff_routes)."
     },
     "records": [
-      "when-complying-when-read-is-best"
+      "when-complying-when-read-is-best",
+      "what-readings-fix-of-the-unread",
+      "when-no-route-stands-above-a-revision"
     ],
     "declarations": [
       "Becoming.ReadStages.Act",
@@ -40951,7 +41240,14 @@
         "records": [
           "when-complying-when-read-is-best"
         ],
-        "between": null
+        "between": {
+          "from": {
+            "en": "k_C V ≤ k_O V + c T: keep-not-outweighing regime (choose = ownAtBoth; where k_C V < k_O V + c T and 0 < k_O V, ownAtBoth is uniquely best; at equality k_C V = k_O V + c T, both complyThenOwn and ownAtBoth are maximal; since k_C V ≤ 2 k_O V + c T, no fresh-draw chance beats ownAtBoth)"
+          },
+          "to": {
+            "en": "k_O V + c T < k_C V: complying when read and acting by its own law when not (complyThenOwn) is uniquely best and the sole maximal plan; under indistinguishable stages (where no deterministic act law realizes complyThenOwn), some fresh-draw chance beats ownAtBoth iff 2 k_O V + c T < k_C V"
+          }
+        }
       }
     ],
     "tests": [
@@ -40999,7 +41295,11 @@
     "records": [
       "a-narrowing-above-its-widening",
       "weights-within-a-ratio-agree-past-it",
-      "widening-as-what-every-positive-weighting-ranks"
+      "widening-as-what-every-positive-weighting-ranks",
+      "graded-significance-and-priority",
+      "what-the-step-across-standpoints-reaches",
+      "what-self-concern-alone-ranks",
+      "what-would-give-c"
     ],
     "declarations": [
       "Becoming.Weighting.widens_iff_every_positive",
@@ -42371,6 +42671,10 @@
       {
         "record": "continuous-stochastic-alignment-reals",
         "index": 1
+      },
+      {
+        "record": "continuous-stochastic-alignment-reals",
+        "index": 2
       }
     ],
     "forbids": {
@@ -42710,7 +43014,8 @@
       "en": "Packages intervention-indexed transitions into CausalSystem alongside ExactCausalAbs and LaxCausalAbs across Mechanism, Experiment, ExchangeLaw, and OpenComposition; transfers open-loop, feedback, and sampled Viability.Kernel policies; lifts GrammarLaws and Sensitive finite-history closure; and constructs CausalGoodhartWitness separating exact passive commuting from micro collapse under intervention."
     },
     "records": [
-      "interventional-causal-abstraction-and-goodhart"
+      "interventional-causal-abstraction-and-goodhart",
+      "causal-models-as-processes"
     ],
     "declarations": [
       "Becoming.CausalSystem",
@@ -42928,7 +43233,8 @@
       "en": "Establishes the active-inquiry exploration margin sandwich (Reserve >= reserve drawn by probing + safety band yields viable recovery, while under-buffered or passive runs fail before deadline), proves synchronized-alarm pool capture across Cascade/ReachedCascade lists, bounds coupling-distance delay and threshold blindness, and proves blanket-boundary screening requires internal isolation."
     },
     "records": [
-      "active-inquiry-deadline-cascade-and-blankets"
+      "active-inquiry-deadline-cascade-and-blankets",
+      "what-a-center-can-know-by-a-step"
     ],
     "declarations": [
       "Becoming.ActiveInquiryLoop.ExploreMarginInv",
@@ -44069,6 +44375,10 @@
       {
         "record": "observational-fidelity-and-multi-regime-error",
         "index": 2
+      },
+      {
+        "record": "observational-fidelity-and-multi-regime-error",
+        "index": 3
       }
     ],
     "forbids": {
@@ -44113,7 +44423,13 @@
       }
     ],
     "transitions": [],
-    "tests": [],
+    "tests": [
+      {
+        "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/dual-track-waves-2026-11-24/real-learner-b1-b2-b3/RESULTS.md",
+        "thesis": null,
+        "state": "run"
+      }
+    ],
     "open": [
       {
         "en": "Finite probability distribution TV bounds and discrete counterexamples never verify that empirical neural policy rollouts or real sensor pipelines are time-homogeneous, independent across sites, or contractive (Rule 2).",
@@ -44192,6 +44508,10 @@
       {
         "record": "finite-mode-survival-distinguishability",
         "index": 1
+      },
+      {
+        "record": "finite-mode-survival-distinguishability",
+        "index": 2
       }
     ],
     "forbids": {
@@ -44240,7 +44560,13 @@
       }
     ],
     "transitions": [],
-    "tests": [],
+    "tests": [
+      {
+        "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/dual-track-waves-2026-11-24/real-learner-b1-b2-b3/RESULTS.md",
+        "thesis": null,
+        "state": "run"
+      }
+    ],
     "open": [
       {
         "en": "Does not prove finite-horizon distinguishability bounds for infinite-state, continuous-state, or non-stationary transition kernels.",
@@ -44330,6 +44656,10 @@
       {
         "record": "finite-probability-and-krylov-foundation",
         "index": 2
+      },
+      {
+        "record": "finite-probability-and-krylov-foundation",
+        "index": 3
       }
     ],
     "forbids": {
@@ -44477,6 +44807,10 @@
       {
         "record": "endogenous-detection-before-capture-lock",
         "index": 1
+      },
+      {
+        "record": "endogenous-detection-before-capture-lock",
+        "index": 2
       }
     ],
     "forbids": {
@@ -45140,7 +45474,13 @@
       }
     ],
     "transitions": [],
-    "tests": [],
+    "tests": [
+      {
+        "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/dual-track-waves-2026-11-24/real-learner-b1-b2-b3/RESULTS.md",
+        "thesis": null,
+        "state": "run"
+      }
+    ],
     "open": [
       {
         "en": "Fixed-d path bounds (fp_sandwich, intra_boundary_or_osc) give deterministic event inclusions only, not a probabilistic maximal inequality or high-d rolling limit outside Schur/BBP endpoints.",
@@ -45882,6 +46222,1191 @@
       {
         "law": "Becoming.SeamLoop.seamLoop_metaethical_firewall",
         "takes": []
+      }
+    ]
+  },
+  {
+    "id": "fault-envelope-diagnosis-and-inspection",
+    "name": {
+      "en": "Fault-envelope diagnosis, witness refinement, and inspection"
+    },
+    "family": "D",
+    "mechanism": {
+      "en": "AI-written entry from verified records. Over admitted fault sets and fallible witness rosters, complete inspection separates two answers exactly when every admitted fault set of one and every admitted fault set of the other leave a witness outside both; sound certificates are available for every admitted fault set exactly under pairwise domain separation. Copied witnesses added to a roster leave inspection steps and certificates unchanged, while pooling models preserves soundness at the risk of losing availability and uncovered correlation deletes the actual fault."
+    },
+    "records": [
+      "fallible-witness-diagnosability",
+      "certificates-sound-and-available",
+      "copied-witnesses-change-nothing"
+    ],
+    "declarations": [
+      "Becoming.WitnessRefinement.complete_diagnosability_iff_cross_separation",
+      "Becoming.WitnessRefinement.duplicated_fifth_no_repair",
+      "Becoming.WitnessRefinement.uncovered_correlation_deletes_actual",
+      "Becoming.WitnessRefinement.explains_complete_iff",
+      "Becoming.WitnessRefinement.compatible_complete_iff",
+      "Becoming.WitnessRefinementRuns.run_narrows",
+      "Becoming.WitnessRefinement.CrossSeparated",
+      "Becoming.WitnessRefinement.absent_fifth_keeps_uncertainty",
+      "Becoming.Readout.Explains",
+      "Becoming.Readout.CommonWitness",
+      "Becoming.Readout.no_common_report_iff",
+      "Becoming.Readout.no_common_report_envelopes_iff",
+      "Becoming.Courses.dates_no_common_report_envelopes_iff",
+      "Becoming.Courses.dates_no_common_report_iff",
+      "Becoming.Courses.run_reports_apart",
+      "Becoming.Courses.anyChange"
+    ],
+    "base": "any type",
+    "hypotheses": [
+      {
+        "record": "fallible-witness-diagnosability",
+        "index": 1
+      },
+      {
+        "record": "fallible-witness-diagnosability",
+        "index": 2
+      },
+      {
+        "record": "certificates-sound-and-available",
+        "index": 1
+      },
+      {
+        "record": "certificates-sound-and-available",
+        "index": 2
+      },
+      {
+        "record": "copied-witnesses-change-nothing",
+        "index": 1
+      }
+    ],
+    "forbids": null,
+    "exits": [
+      {
+        "to": {
+          "en": "an uncovered correlation deletes the actual fault, or a duplicated weak witness adds no repair"
+        },
+        "law": "Becoming.WitnessRefinement.uncovered_correlation_deletes_actual",
+        "edge": {
+          "en": "When admitted fault sets overlap without an outside witness or correlation is uncovered, diagnosability and repair fail."
+        },
+        "strength": "witness",
+        "records": [
+          "fallible-witness-diagnosability"
+        ],
+        "source": "theories/becoming/results/records/fallible-witness-diagnosability.md#laws--规律"
+      }
+    ],
+    "transitions": [],
+    "tests": [],
+    "open": [],
+    "valence": "none asserted",
+    "beyond": null,
+    "sources": [
+      "theories/becoming/results/records/fallible-witness-diagnosability.md#laws--规律",
+      "theories/becoming/results/records/certificates-sound-and-available.md#laws--规律",
+      "theories/becoming/results/records/copied-witnesses-change-nothing.md#laws--规律"
+    ],
+    "standing_without_record": null,
+    "premises": [
+      {
+        "law": "Becoming.WitnessRefinement.complete_diagnosability_iff_cross_separation",
+        "takes": [
+          "witnessrefinement-complete-and-separated"
+        ]
+      },
+      {
+        "law": "Becoming.WitnessRefinement.explains_complete_iff",
+        "takes": [
+          "witnessrefinement-complete-and-separated"
+        ]
+      },
+      {
+        "law": "Becoming.WitnessRefinement.compatible_complete_iff",
+        "takes": [
+          "witnessrefinement-complete-and-separated"
+        ]
+      },
+      {
+        "law": "Becoming.Readout.no_common_report_iff",
+        "takes": [
+          "witnessrefinement-complete-and-separated"
+        ]
+      },
+      {
+        "law": "Becoming.Readout.no_common_report_envelopes_iff",
+        "takes": [
+          "witnessrefinement-complete-and-separated"
+        ]
+      },
+      {
+        "law": "Becoming.WitnessRefinementRuns.run_narrows",
+        "takes": [
+          "card-discrete-steps",
+          "card-process",
+          "witnessrefinement-complete-and-separated"
+        ]
+      },
+      {
+        "law": "Becoming.Courses.run_reports_apart",
+        "takes": [
+          "card-process",
+          "witnessrefinement-complete-and-separated"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "control-coherence-loss",
+    "name": {
+      "en": "Control-response loss and recovery through retained joint relations"
+    },
+    "family": "D",
+    "mechanism": {
+      "en": "AI-written entry from verified record. An observable read through a reduction is single-valued exactly where it agrees across configurations the reduction merges; no map restores two distinct merged preparations from their reduced output alone, whereas retaining the joint state with a blank register permits exact reversal (instantiated in an integer real-amplitude dephasing fragment)."
+    },
+    "records": [
+      "control-coherence-loss"
+    ],
+    "declarations": [
+      "Becoming.Dephasing.preparation_from_blank",
+      "Becoming.Dephasing.switched_density",
+      "Becoming.Dephasing.coherent_response",
+      "Becoming.Dephasing.degraded_response",
+      "Becoming.Dephasing.no_diagonal_response_decoder",
+      "Becoming.Dephasing.no_uniform_dephase_inverse",
+      "Becoming.Dephasing.retained_response_exact",
+      "Becoming.Dephasing.dephase_keeps_response_iff",
+      "Becoming.Dephasing.recording_reduces_to_dephase",
+      "Becoming.Dephasing.joint_reversal_restores_control",
+      "Becoming.Dephasing.not_lossless",
+      "Becoming.Dephasing.no_restore_along",
+      "Becoming.Dephasing.dephase_preserves_diagonal",
+      "Becoming.Dephasing.dephase_preserves_mass",
+      "Becoming.Readout.Reading",
+      "Becoming.Readout.SingleValued"
+    ],
+    "base": "any type",
+    "hypotheses": [
+      {
+        "record": "control-coherence-loss",
+        "index": 1
+      },
+      {
+        "record": "control-coherence-loss",
+        "index": 2
+      }
+    ],
+    "forbids": null,
+    "exits": [
+      {
+        "to": {
+          "en": "reduced output loses coherent control response with no uniform inverse"
+        },
+        "law": "Becoming.Dephasing.no_uniform_dephase_inverse",
+        "edge": {
+          "en": "Dropping the joint register onto the reduced output merges distinct preparations and blocks uniform inversion."
+        },
+        "strength": "witness",
+        "records": [
+          "control-coherence-loss"
+        ],
+        "source": "theories/becoming/results/records/control-coherence-loss.md#laws--规律"
+      }
+    ],
+    "transitions": [],
+    "tests": [],
+    "open": [],
+    "valence": "none asserted",
+    "beyond": null,
+    "sources": [
+      "theories/becoming/results/records/control-coherence-loss.md#laws--规律"
+    ],
+    "standing_without_record": null,
+    "premises": [
+      {
+        "law": "Becoming.Dephasing.dephase_keeps_response_iff",
+        "takes": [
+          "dephasing-merged-reduction-and-joint-register"
+        ]
+      },
+      {
+        "law": "Becoming.Dephasing.joint_reversal_restores_control",
+        "takes": [
+          "dephasing-merged-reduction-and-joint-register"
+        ]
+      },
+      {
+        "law": "Becoming.Dephasing.not_lossless",
+        "takes": [
+          "card-process",
+          "dephasing-merged-reduction-and-joint-register"
+        ]
+      },
+      {
+        "law": "Becoming.Dephasing.no_restore_along",
+        "takes": [
+          "card-discrete-steps",
+          "card-process",
+          "dephasing-merged-reduction-and-joint-register"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "access-yet-to-form",
+    "name": {
+      "en": "Access yet to form: newly permitted probes resolving hidden state"
+    },
+    "family": "D",
+    "mechanism": {
+      "en": "AI-written entry from verified record (periphery ReconfigurableSupportLogic). With route fixed, two access-model configurations give every finite word the same feasibility iff they agree in occupancy on permitted supports; redirecting, taking, and releasing can form a hidden configuration indistinguishable under old observations and active views yet separated by a newly permitted probe."
+    },
+    "records": [
+      "access-yet-to-form"
+    ],
+    "declarations": [
+      "Generative.ReconfigurableSupportLogic.Configuration",
+      "Generative.ReconfigurableSupportLogic.process",
+      "Generative.ReconfigurableSupportLogic.OccupancyAgrees",
+      "Generative.ReconfigurableSupportLogic.fixed_route_behavior_iff",
+      "Generative.ReconfigurableSupportLogic.probe",
+      "Generative.ReconfigurableSupportLogic.probe_exact",
+      "Generative.ReconfigurableSupportLogic.Witness.clear",
+      "Generative.ReconfigurableSupportLogic.Witness.hidden",
+      "Generative.ReconfigurableSupportLogic.Witness.hidden_formed",
+      "Generative.ReconfigurableSupportLogic.Witness.old_observation_same",
+      "Generative.ReconfigurableSupportLogic.Witness.old_workload_exact",
+      "Generative.ReconfigurableSupportLogic.Witness.same_active_view",
+      "Generative.ReconfigurableSupportLogic.Witness.new_probe_separates",
+      "Generative.ReconfigurableSupportLogic.Witness.no_old_view_future_reader",
+      "Generative.ReconfigurableSupportLogic.Witness.no_blind_redirect_update",
+      "Generative.ReconfigurableSupportLogic.Witness.redirect_changes_readiness_only"
+    ],
+    "base": "periphery",
+    "hypotheses": [
+      {
+        "record": "access-yet-to-form",
+        "index": 1
+      }
+    ],
+    "forbids": null,
+    "exits": [
+      {
+        "to": {
+          "en": "a hidden state matches the clear configuration under all old observations and fails under a newly permitted probe"
+        },
+        "law": "Generative.ReconfigurableSupportLogic.Witness.hidden_formed",
+        "edge": {
+          "en": "Redirecting to an unpermitted support, taking it, and redirecting back alters future probe feasibility without changing the old view."
+        },
+        "strength": "witness",
+        "records": [
+          "access-yet-to-form"
+        ],
+        "source": "theories/becoming/results/records/access-yet-to-form.md#laws--规律"
+      }
+    ],
+    "transitions": [],
+    "tests": [],
+    "open": [],
+    "valence": "none asserted",
+    "beyond": null,
+    "sources": [
+      "theories/becoming/results/records/access-yet-to-form.md#laws--规律"
+    ],
+    "standing_without_record": null,
+    "premises": [
+      {
+        "law": "Generative.ReconfigurableSupportLogic.fixed_route_behavior_iff",
+        "takes": [
+          "card-process",
+          "reconf-support-fixed-route-and-permitted"
+        ]
+      },
+      {
+        "law": "Generative.ReconfigurableSupportLogic.probe_exact",
+        "takes": [
+          "card-process",
+          "reconf-support-fixed-route-and-permitted"
+        ]
+      },
+      {
+        "law": "Generative.ReconfigurableSupportLogic.Witness.hidden_formed",
+        "takes": []
+      }
+    ]
+  },
+  {
+    "id": "the-blanket-at-a-steady-state",
+    "name": {
+      "en": "The blanket at a steady state: conditional independence, point weighting, and circulation"
+    },
+    "family": "D",
+    "mechanism": {
+      "en": "AI-written entry from verified records (core Blanket/BlanketWeights + periphery LinearBlankets). Conditional independence given the blanket is the cross form on listed states; positive weights with internal moves in detailed balance joined by moves present at every external state whose rate ratios read none yield it, and point weighting on an outcome coincides with conditioning on it. Circulation can break conditional independence (lag-relay witness and sparsely coupled Euler-Maruyama linear steady state at h = 1/10) and need not (turning-chain witness)."
+    },
+    "records": [
+      "the-blanket-at-a-steady-state",
+      "what-the-existence-claim-forbids",
+      "the-blanket-in-a-linear-steady-state"
+    ],
+    "declarations": [
+      "Becoming.BlanketWeights.CrossForm",
+      "Becoming.BlanketWeights.CrossFormOn",
+      "Becoming.BlanketWeights.Cycle.law",
+      "Becoming.BlanketWeights.Cycle.not_crossForm",
+      "Becoming.BlanketWeights.Cycle.periodic",
+      "Becoming.BlanketWeights.Cycle.run",
+      "Becoming.BlanketWeights.Cycle.start",
+      "Becoming.BlanketWeights.Cycle.w",
+      "Becoming.BlanketWeights.DetailedBalance",
+      "Becoming.BlanketWeights.FactorsGiven",
+      "Becoming.BlanketWeights.IndependentGiven",
+      "Becoming.BlanketWeights.LagRelay.State",
+      "Becoming.BlanketWeights.LagRelay.circulates",
+      "Becoming.BlanketWeights.LagRelay.flips",
+      "Becoming.BlanketWeights.LagRelay.fullRate",
+      "Becoming.BlanketWeights.LagRelay.inflow",
+      "Becoming.BlanketWeights.LagRelay.not_independentGiven",
+      "Becoming.BlanketWeights.independentGiven_of_detailedBalance",
+      "Becoming.BlanketWeights.factorsGiven_of_independentGiven"
+    ],
+    "base": "any type",
+    "hypotheses": [
+      {
+        "record": "the-blanket-at-a-steady-state",
+        "index": 1
+      },
+      {
+        "record": "the-blanket-at-a-steady-state",
+        "index": 2
+      },
+      {
+        "record": "the-blanket-at-a-steady-state",
+        "index": 3
+      },
+      {
+        "record": "the-blanket-at-a-steady-state",
+        "index": 4
+      },
+      {
+        "record": "what-the-existence-claim-forbids",
+        "index": 1
+      },
+      {
+        "record": "what-the-existence-claim-forbids",
+        "index": 2
+      },
+      {
+        "record": "the-blanket-in-a-linear-steady-state",
+        "index": 1
+      },
+      {
+        "record": "the-blanket-in-a-linear-steady-state",
+        "index": 2
+      },
+      {
+        "record": "the-blanket-in-a-linear-steady-state",
+        "index": 3
+      },
+      {
+        "record": "the-blanket-in-a-linear-steady-state",
+        "index": 4
+      },
+      {
+        "record": "the-blanket-in-a-linear-steady-state",
+        "index": 5
+      },
+      {
+        "record": "the-blanket-in-a-linear-steady-state",
+        "index": 6
+      }
+    ],
+    "forbids": null,
+    "exits": [
+      {
+        "to": {
+          "en": "steady state with internal circulation breaks conditional independence given the blanket"
+        },
+        "law": "Becoming.BlanketWeights.LagRelay.not_independentGiven",
+        "edge": {
+          "en": "Lag-relay circulation violates internal detailed balance and breaks cross-form factoring at steady state."
+        },
+        "strength": "witness",
+        "records": [
+          "the-blanket-at-a-steady-state"
+        ],
+        "source": "theories/becoming/results/records/the-blanket-at-a-steady-state.md#laws--规律"
+      }
+    ],
+    "transitions": [],
+    "tests": [],
+    "open": [],
+    "valence": "none asserted",
+    "beyond": null,
+    "sources": [
+      "theories/becoming/results/records/the-blanket-at-a-steady-state.md#laws--规律",
+      "theories/becoming/results/records/what-the-existence-claim-forbids.md#laws--规律",
+      "theories/becoming/results/records/the-blanket-in-a-linear-steady-state.md#laws--规律"
+    ],
+    "standing_without_record": null,
+    "premises": [
+      {
+        "law": "Becoming.BlanketWeights.independentGiven_of_detailedBalance",
+        "takes": [
+          "blanketweights-positive-detailed-balance-and-closure"
+        ]
+      },
+      {
+        "law": "Becoming.BlanketWeights.factorsGiven_of_independentGiven",
+        "takes": [
+          "k3-decided",
+          "card-listed",
+          "blanketweights-positive-detailed-balance-and-closure"
+        ]
+      },
+      {
+        "law": "Becoming.BlanketWeights.Cycle.not_crossForm",
+        "takes": []
+      },
+      {
+        "law": "Becoming.BlanketWeights.Cycle.periodic",
+        "takes": []
+      },
+      {
+        "law": "Becoming.BlanketWeights.LagRelay.circulates",
+        "takes": []
+      },
+      {
+        "law": "Becoming.BlanketWeights.LagRelay.not_independentGiven",
+        "takes": []
+      }
+    ]
+  },
+  {
+    "id": "the-updater-line",
+    "name": {
+      "en": "The updater line: developmental memory, replacement, and drift margins"
+    },
+    "family": "D",
+    "mechanism": {
+      "en": "AI-written entry from verified record (periphery Mathlib reals/calculus). In declared tanh learning networks, the developmental response equals the derivative of the developed state with respect to link weight; score-selected updates can overwrite an old recall while further revision restores it, a failed updating rule can be replaced by a responsive rule, and bounded drift fixes the horizon over which reference readings decide a margin."
+    },
+    "records": [
+      "the-updater-line"
+    ],
+    "declarations": [
+      "ConnectionistRecovery.developmental_response",
+      "ConnectionistRecovery.tanh_developmental_response",
+      "ConnectionistRecovery.beneficial_iff_hebbian",
+      "DevelopmentalMemory.common_history_realized",
+      "DevelopmentalMemory.both_recall",
+      "DevelopmentalMemory.overwrite_changes_old_recall",
+      "DevelopmentalMemory.old_recall_fails",
+      "DevelopmentalMemory.old_recall_restored",
+      "UpdaterConsequences.routes_differ_after_failure",
+      "UpdaterConsequences.repaired_by_responsive",
+      "UpdaterConsequences.responsive_after_failure",
+      "UpdaterConsequences.cycle_conserves",
+      "UpdaterConsequences.installation_conserves",
+      "UpdaterConsequences.finite_history_conserves",
+      "UpdaterConsequences.loss_retires_old_route",
+      "UpdaterConsequences.actual_replacement"
+    ],
+    "base": "periphery",
+    "hypotheses": [
+      {
+        "record": "the-updater-line",
+        "index": 1
+      },
+      {
+        "record": "the-updater-line",
+        "index": 2
+      }
+    ],
+    "forbids": null,
+    "exits": [
+      {
+        "to": {
+          "en": "selected updates overwrite an earlier recall until further revision or rule replacement restores it"
+        },
+        "law": "DevelopmentalMemory.old_recall_fails",
+        "edge": {
+          "en": "Training on a second pattern overwrites the first pattern's recall margin under continual updating."
+        },
+        "strength": "witness",
+        "records": [
+          "the-updater-line"
+        ],
+        "source": "theories/becoming/results/records/the-updater-line.md#laws--规律"
+      }
+    ],
+    "transitions": [],
+    "tests": [],
+    "open": [],
+    "valence": "none asserted",
+    "beyond": null,
+    "sources": [
+      "theories/becoming/results/records/the-updater-line.md#laws--规律"
+    ],
+    "standing_without_record": null,
+    "premises": [
+      {
+        "law": "ConnectionistRecovery.developmental_response",
+        "takes": [
+          "card-discrete-steps",
+          "updater-tanh-aligned-and-conserved-step"
+        ]
+      },
+      {
+        "law": "ConnectionistRecovery.beneficial_iff_hebbian",
+        "takes": [
+          "updater-tanh-aligned-and-conserved-step"
+        ]
+      },
+      {
+        "law": "UpdaterConsequences.cycle_conserves",
+        "takes": [
+          "updater-tanh-aligned-and-conserved-step"
+        ]
+      },
+      {
+        "law": "UpdaterConsequences.finite_history_conserves",
+        "takes": [
+          "updater-tanh-aligned-and-conserved-step"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "draws-on-a-shared-stock",
+    "name": {
+      "en": "Draws on one shared stock: joint fit versus individual fit"
+    },
+    "family": "B",
+    "mechanism": {
+      "en": "AI-written entry from verified record. On a listed domain of natural-number draws sharing one stock, every combination fits within a bound iff the total mass fits within it; each draw fitting individually does not make the draws fit together."
+    },
+    "records": [
+      "draws-on-a-shared-stock"
+    ],
+    "declarations": [
+      "CorrectionDependence.every_selection_within_iff_total_within",
+      "CorrectionDependence.each_within_alone_not_together",
+      "Becoming.mass",
+      "Becoming.every_event_within_iff",
+      "Becoming.entries_within_not_together",
+      "SharedStockInstances.firstDraws",
+      "SharedStockInstances.selectedTotal_eq_mass",
+      "SharedStockInstances.total_eq_mass",
+      "SharedStockInstances.every_selection_within_iff_total_within",
+      "SharedStockInstances.each_within_alone_not_together",
+      "Becoming.Courses.supported_not_together",
+      "Becoming.Courses.twoDrawers"
+    ],
+    "base": "any type",
+    "hypotheses": [
+      {
+        "record": "draws-on-a-shared-stock",
+        "index": 1
+      }
+    ],
+    "forbids": null,
+    "exits": [
+      {
+        "to": {
+          "en": "each draw fits the bound individually while their joint draw exceeds it"
+        },
+        "law": "Becoming.entries_within_not_together",
+        "edge": {
+          "en": "Two drawers each within bound two exceed bound two when acting together on the shared stock."
+        },
+        "strength": "witness",
+        "records": [
+          "draws-on-a-shared-stock"
+        ],
+        "source": "theories/becoming/results/records/draws-on-a-shared-stock.md#laws--规律"
+      }
+    ],
+    "transitions": [],
+    "tests": [],
+    "open": [],
+    "valence": "none asserted",
+    "beyond": null,
+    "sources": [
+      "theories/becoming/results/records/draws-on-a-shared-stock.md#laws--规律"
+    ],
+    "standing_without_record": null,
+    "premises": [
+      {
+        "law": "CorrectionDependence.every_selection_within_iff_total_within",
+        "takes": [
+          "card-natural-number-amounts",
+          "sharedstock-listed-domain-and-additive-draws"
+        ]
+      },
+      {
+        "law": "Becoming.every_event_within_iff",
+        "takes": [
+          "card-natural-number-amounts",
+          "sharedstock-listed-domain-and-additive-draws"
+        ]
+      },
+      {
+        "law": "Becoming.Courses.supported_not_together",
+        "takes": []
+      }
+    ]
+  },
+  {
+    "id": "joint-plan-composition",
+    "name": {
+      "en": "Joint continuation of finite-horizon local plans and serialization stock repair"
+    },
+    "family": "H",
+    "mechanism": {
+      "en": "AI-written entry from verified records. Finite-observation viability for n steps equals having an n-step branching plan; two equal-length local plans zipped as a plan of pairs preserve both guards when every joint step projects onto each part, the joint class covers the parts' kept classes, and paired moves are usable at every branch, while serialization without renewal fails and sufficient stock repairs it."
+    },
+    "records": [
+      "joint-plan-composition",
+      "finite-continuation-plans"
+    ],
+    "declarations": [
+      "JointContinuation.joint_plan_composition",
+      "JointContinuation.joint_second_step_fails",
+      "JointContinuation.serialization_without_renewal_fails",
+      "JointContinuation.sufficient_stock_repairs",
+      "JointContinuation.each_local_twice",
+      "JointContinuation.joint_first_step",
+      "Becoming.Viability.Plan",
+      "Becoming.Viability.Plan.Keeps",
+      "Becoming.Viability.Plan.zip",
+      "Becoming.Viability.jointSense",
+      "Becoming.Viability.Plan.Compatible",
+      "Becoming.Viability.Plan.zip_keeps",
+      "Becoming.Viability.Plan.compatible_of_zip_keeps",
+      "Becoming.ContinuationCorrespondence.toPlan",
+      "Becoming.ContinuationCorrespondence.toPlan_zip",
+      "Becoming.ContinuationCorrespondence.compatible_iff"
+    ],
+    "base": "any process",
+    "hypotheses": [
+      {
+        "record": "joint-plan-composition",
+        "index": 1
+      },
+      {
+        "record": "finite-continuation-plans",
+        "index": 1
+      },
+      {
+        "record": "finite-continuation-plans",
+        "index": 2
+      }
+    ],
+    "forbids": null,
+    "exits": [
+      {
+        "to": {
+          "en": "serialized continuation fails at the second step when stock is unrenewed"
+        },
+        "law": "JointContinuation.serialization_without_renewal_fails",
+        "edge": {
+          "en": "Without stock renewal, running the two local plans sequentially exhausts support before completion."
+        },
+        "strength": "witness",
+        "records": [
+          "joint-plan-composition"
+        ],
+        "source": "theories/becoming/results/records/joint-plan-composition.md#laws--规律"
+      }
+    ],
+    "transitions": [],
+    "tests": [],
+    "open": [],
+    "valence": "none asserted",
+    "beyond": null,
+    "sources": [
+      "theories/becoming/results/records/joint-plan-composition.md#laws--规律",
+      "theories/becoming/results/records/finite-continuation-plans.md#laws--规律"
+    ],
+    "standing_without_record": null,
+    "premises": [
+      {
+        "law": "JointContinuation.joint_plan_composition",
+        "takes": [
+          "jointplan-projected-compatible-guards"
+        ]
+      },
+      {
+        "law": "Becoming.ContinuationCorrespondence.compatible_iff",
+        "takes": [
+          "jointplan-projected-compatible-guards"
+        ]
+      },
+      {
+        "law": "Becoming.Viability.Plan.zip_keeps",
+        "takes": [
+          "card-process",
+          "jointplan-projected-compatible-guards"
+        ]
+      },
+      {
+        "law": "Becoming.Viability.Plan.compatible_of_zip_keeps",
+        "takes": [
+          "card-process",
+          "jointplan-projected-compatible-guards"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "a-selected-template-need-not-raise-structure",
+    "name": {
+      "en": "Template selection versus successor structure"
+    },
+    "family": "A",
+    "mechanism": {
+      "en": "AI-written entry from verified record (periphery). Counting one copying event by template and successor weights, A's mean share rises iff a(AH + HH) < h(AA + HA) across successor columns; faithful or balanced transfer makes successor and template readings agree, whereas positive cross-transfers allow selection of a template to lower successor structure."
+    },
+    "records": [
+      "a-selected-template-need-not-raise-structure"
+    ],
+    "declarations": [
+      "ConsequenceTransmission.numerator_balance",
+      "ConsequenceTransmission.strict_increase_iff",
+      "ConsequenceTransmission.neutral_iff",
+      "ConsequenceTransmission.strict_decrease_iff",
+      "ConsequenceTransmission.denominator_positive",
+      "ConsequenceTransmission.transmission_preserves_total_event_weight",
+      "ConsequenceTransmission.transmitted_structure_increase_iff",
+      "ConsequenceTransmission.faithful_transmission_matches_template",
+      "ConsequenceTransmission.balanced_transfer_matches_template",
+      "ConsequenceTransmission.faithful_increase_iff_template_increase",
+      "ConsequenceTransmission.shared_access_is_neutral",
+      "ConsequenceTransmission.Native.positive_a_weight_has_native_event",
+      "ConsequenceTransmission.Native.positive_h_weight_has_native_event",
+      "ConsequenceTransmission.Native.native_copy_transmits_its_response_structure",
+      "ConsequenceTransmission.Native.reached_neutral_event_is_native",
+      "ConsequenceTransmission.positive_template_advantage_can_reverse_in_transmission"
+    ],
+    "base": "periphery",
+    "hypotheses": [
+      {
+        "record": "a-selected-template-need-not-raise-structure",
+        "index": 1
+      },
+      {
+        "record": "a-selected-template-need-not-raise-structure",
+        "index": 2
+      },
+      {
+        "record": "a-selected-template-need-not-raise-structure",
+        "index": 3
+      }
+    ],
+    "forbids": null,
+    "exits": [],
+    "transitions": [],
+    "tests": [],
+    "open": [],
+    "valence": "none asserted",
+    "beyond": null,
+    "sources": [
+      "theories/becoming/results/records/a-selected-template-need-not-raise-structure.md#laws--规律"
+    ],
+    "standing_without_record": null,
+    "premises": [
+      {
+        "law": "ConsequenceTransmission.denominator_positive",
+        "takes": [
+          "card-natural-number-amounts",
+          "consequencetransmission-event-weights-and-faithful"
+        ]
+      },
+      {
+        "law": "ConsequenceTransmission.Native.native_copy_transmits_its_response_structure",
+        "takes": [
+          "card-natural-number-amounts",
+          "consequencetransmission-event-weights-and-faithful"
+        ]
+      },
+      {
+        "law": "ConsequenceTransmission.faithful_transmission_matches_template",
+        "takes": [
+          "consequencetransmission-event-weights-and-faithful"
+        ]
+      },
+      {
+        "law": "ConsequenceTransmission.balanced_transfer_matches_template",
+        "takes": [
+          "consequencetransmission-event-weights-and-faithful"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "equal-totals-can-hide-what-a-capacity-carries",
+    "name": {
+      "en": "Organized scale-loop: equal totals hiding carried capacity and withdrawal"
+    },
+    "family": "B",
+    "mechanism": {
+      "en": "AI-written entry from verified record (periphery OrganizedScaleLoop). Across a joint history of contact, ingestion, transit, acquisition, and withdrawal conserving material and work, two histories from one state can end with identical current conditions, regional burdens, and used work yet differ in withdrawal and carried signals, refuting memoryless choice readout from totals."
+    },
+    "records": [
+      "equal-totals-can-hide-what-a-capacity-carries"
+    ],
+    "declarations": [
+      "OrganizedScaleLoop.material_step",
+      "OrganizedScaleLoop.work_step",
+      "OrganizedScaleLoop.finite_history_accounts",
+      "OrganizedScaleLoop.acquisition_amount",
+      "OrganizedScaleLoop.unsupported_acquisition",
+      "OrganizedScaleLoop.disrupted_acquisition",
+      "OrganizedScaleLoop.acquisition_withdrawal",
+      "OrganizedScaleLoop.withdrawal_changes_next_exposure",
+      "OrganizedScaleLoop.history_changes_choice",
+      "OrganizedScaleLoop.no_memoryless_choice_readout",
+      "OrganizedScaleLoop.same_organ_amount_distinct_signal",
+      "OrganizedScaleLoop.no_amount_only_acquisition"
+    ],
+    "base": "periphery",
+    "hypotheses": [
+      {
+        "record": "equal-totals-can-hide-what-a-capacity-carries",
+        "index": 1
+      },
+      {
+        "record": "equal-totals-can-hide-what-a-capacity-carries",
+        "index": 2
+      }
+    ],
+    "forbids": null,
+    "exits": [
+      {
+        "to": {
+          "en": "equal total burden and used work mask divergent withdrawal and choice readout"
+        },
+        "law": "OrganizedScaleLoop.no_memoryless_choice_readout",
+        "edge": {
+          "en": "Acquiring before versus after ingestion produces equal totals while diverging on retained capacity and withdrawal."
+        },
+        "strength": "witness",
+        "records": [
+          "equal-totals-can-hide-what-a-capacity-carries"
+        ],
+        "source": "theories/becoming/results/records/equal-totals-can-hide-what-a-capacity-carries.md#laws--规律"
+      }
+    ],
+    "transitions": [],
+    "tests": [],
+    "open": [],
+    "valence": "none asserted",
+    "beyond": null,
+    "sources": [
+      "theories/becoming/results/records/equal-totals-can-hide-what-a-capacity-carries.md#laws--规律"
+    ],
+    "standing_without_record": null,
+    "premises": [
+      {
+        "law": "OrganizedScaleLoop.acquisition_amount",
+        "takes": [
+          "card-natural-number-amounts",
+          "organizedscale-fuel-and-withdrawal-thresholds"
+        ]
+      },
+      {
+        "law": "OrganizedScaleLoop.acquisition_withdrawal",
+        "takes": [
+          "card-natural-number-amounts",
+          "organizedscale-fuel-and-withdrawal-thresholds"
+        ]
+      },
+      {
+        "law": "OrganizedScaleLoop.withdrawal_changes_next_exposure",
+        "takes": [
+          "card-natural-number-amounts",
+          "organizedscale-fuel-and-withdrawal-thresholds"
+        ]
+      },
+      {
+        "law": "OrganizedScaleLoop.disrupted_acquisition",
+        "takes": [
+          "organizedscale-fuel-and-withdrawal-thresholds"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "groups-formed-by-bonds-share-a-founder",
+    "name": {
+      "en": "Developmental bond association sharing a founder"
+    },
+    "family": "H",
+    "mechanism": {
+      "en": "AI-written entry from verified record (periphery DevelopmentalAssociation). Where division copies the parent's retention state and founder and bonds form only while retention is active, every history of division, retention change, and detachment without aggregation keeps bonded positions on a single founder; aggregation breaks clonal origin."
+    },
+    "records": [
+      "groups-formed-by-bonds-share-a-founder"
+    ],
+    "declarations": [
+      "DevelopmentalAssociation.run_iff_core_trace",
+      "DevelopmentalAssociation.division_inherits",
+      "DevelopmentalAssociation.changed_state_governs_division",
+      "DevelopmentalAssociation.division_preserves_lineage",
+      "DevelopmentalAssociation.step_preserves_lineage",
+      "DevelopmentalAssociation.trace_preserves_lineage",
+      "DevelopmentalAssociation.connected_same_founder",
+      "DevelopmentalAssociation.developed_groups_have_common_origin",
+      "DevelopmentalAssociation.aggregation_breaks_clonal_conclusion",
+      "DevelopmentalAssociation.equal_cell_states_different_continuations",
+      "DevelopmentalAssociation.comparison_histories_are_actual",
+      "DevelopmentalAssociation.no_bond_free_exact_predictor",
+      "DevelopmentalAssociation.changed_division_forms_group",
+      "DevelopmentalAssociation.separated_descendant_reconstructs_association",
+      "DevelopmentalAssociation.restored_separation_changes_later_growth"
+    ],
+    "base": "periphery",
+    "hypotheses": [
+      {
+        "record": "groups-formed-by-bonds-share-a-founder",
+        "index": 1
+      },
+      {
+        "record": "groups-formed-by-bonds-share-a-founder",
+        "index": 2
+      }
+    ],
+    "forbids": null,
+    "exits": [
+      {
+        "to": {
+          "en": "aggregation joins positions from distinct founders and breaks clonal origin"
+        },
+        "law": "DevelopmentalAssociation.aggregation_breaks_clonal_conclusion",
+        "edge": {
+          "en": "An aggregation step bonds positions of different founders, leaving the no-aggregation clonal invariant."
+        },
+        "strength": "witness",
+        "records": [
+          "groups-formed-by-bonds-share-a-founder"
+        ],
+        "source": "theories/becoming/results/records/groups-formed-by-bonds-share-a-founder.md#laws--规律"
+      }
+    ],
+    "transitions": [],
+    "tests": [],
+    "open": [],
+    "valence": "none asserted",
+    "beyond": null,
+    "sources": [
+      "theories/becoming/results/records/groups-formed-by-bonds-share-a-founder.md#laws--规律"
+    ],
+    "standing_without_record": null,
+    "premises": [
+      {
+        "law": "DevelopmentalAssociation.step_preserves_lineage",
+        "takes": [
+          "devassoc-lineage-consistent-and-no-aggregation"
+        ]
+      },
+      {
+        "law": "DevelopmentalAssociation.connected_same_founder",
+        "takes": [
+          "devassoc-lineage-consistent-and-no-aggregation"
+        ]
+      },
+      {
+        "law": "DevelopmentalAssociation.developed_groups_have_common_origin",
+        "takes": [
+          "devassoc-lineage-consistent-and-no-aggregation"
+        ]
+      },
+      {
+        "law": "DevelopmentalAssociation.trace_preserves_lineage",
+        "takes": [
+          "card-process",
+          "devassoc-lineage-consistent-and-no-aggregation"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "same-carrier-need-not-fix-the-response",
+    "name": {
+      "en": "Same native carrier developing distinct operational gates from event order"
+    },
+    "family": "D",
+    "mechanism": {
+      "en": "AI-written entry from verified record (periphery DevelopedResponse). Two developmental histories differing only in whether sampling precedes or follows founder repair reach carriers in the same native state and develop at equal cost into children with different gates: under the same assay one child stays intact and capable of capture and copying while the other cannot capture or copy without supplied assistance."
+    },
+    "records": [
+      "same-carrier-need-not-fix-the-response"
+    ],
+    "declarations": [
+      "DevelopedResponse.same_carrier_different_developmental_record",
+      "DevelopedResponse.equal_cost_development_reconstructs_different_gates",
+      "DevelopedResponse.same_assay_enacts_developed_difference",
+      "DevelopedResponse.command_uses_gate_and_reading",
+      "DevelopedResponse.consequence_reformation_reaches_operating_grandchild",
+      "DevelopedResponse.supplied_assistance_can_rescue_development",
+      "DevelopedResponse.advance_core",
+      "DevelopedResponse.enabled_energy_balance",
+      "DevelopedResponse.runnable_energy_balance"
+    ],
+    "base": "periphery",
+    "hypotheses": [
+      {
+        "record": "same-carrier-need-not-fix-the-response",
+        "index": 1
+      }
+    ],
+    "forbids": null,
+    "exits": [
+      {
+        "to": {
+          "en": "identical native carrier state develops a blocked gate unable to capture or copy"
+        },
+        "law": "DevelopedResponse.same_assay_enacts_developed_difference",
+        "edge": {
+          "en": "Reversed order of sampling and repair leaves the developed gate non-functional under identical assay."
+        },
+        "strength": "witness",
+        "records": [
+          "same-carrier-need-not-fix-the-response"
+        ],
+        "source": "theories/becoming/results/records/same-carrier-need-not-fix-the-response.md#laws--规律"
+      }
+    ],
+    "transitions": [],
+    "tests": [],
+    "open": [],
+    "valence": "none asserted",
+    "beyond": null,
+    "sources": [
+      "theories/becoming/results/records/same-carrier-need-not-fix-the-response.md#laws--规律"
+    ],
+    "standing_without_record": null,
+    "premises": [
+      {
+        "law": "DevelopedResponse.command_uses_gate_and_reading",
+        "takes": [
+          "devresponse-enabled-runnable-gate-reading"
+        ]
+      },
+      {
+        "law": "DevelopedResponse.enabled_energy_balance",
+        "takes": [
+          "card-natural-number-amounts",
+          "devresponse-enabled-runnable-gate-reading"
+        ]
+      },
+      {
+        "law": "DevelopedResponse.runnable_energy_balance",
+        "takes": [
+          "card-natural-number-amounts",
+          "devresponse-enabled-runnable-gate-reading"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "stronger-arrangement-formed-by-reconfiguration",
+    "name": {
+      "en": "Stronger arrangement formed by reconfiguration and bounded reconstruction"
+    },
+    "family": "H",
+    "mechanism": {
+      "en": "AI-written entry from verified record (periphery GeneratedSelectionRecurrence). A stronger arrangement absent initially can form by reconfiguring an existing arrangement while preserving total material and support accounts; reconstruction rebuilds as many daughters as actual output allows, bounded in length by finite unreplenished support."
+    },
+    "records": [
+      "stronger-arrangement-formed-by-reconfiguration"
+    ],
+    "declarations": [
+      "GeneratedSelectionRecurrence.generated_table_carrier_bounds",
+      "GeneratedSelectionRecurrence.generated_table_maximal",
+      "GeneratedSelectionRecurrence.reconstruct_enabled_iff",
+      "GeneratedSelectionRecurrence.reconstruction_counts",
+      "GeneratedSelectionRecurrence.reconstructed_comparison",
+      "GeneratedSelectionRecurrence.reconfiguration_accounts",
+      "GeneratedSelectionRecurrence.step_accounts",
+      "GeneratedSelectionRecurrence.step_consumes_support",
+      "GeneratedSelectionRecurrence.run_accounts",
+      "GeneratedSelectionRecurrence.run_length_bound",
+      "GeneratedSelectionRecurrence.cycle_population_correspondence",
+      "GeneratedSelectionRecurrence.formed_two_cycle_history",
+      "GeneratedSelectionRecurrence.first_generated_generation",
+      "GeneratedSelectionRecurrence.eroded_second_cycle_history",
+      "GeneratedSelectionRecurrence.support_failure_and_residual_limits",
+      "GeneratedSelectionRecurrence.stronger_operation_can_be_unavailable"
+    ],
+    "base": "periphery",
+    "hypotheses": [
+      {
+        "record": "stronger-arrangement-formed-by-reconfiguration",
+        "index": 1
+      },
+      {
+        "record": "stronger-arrangement-formed-by-reconfiguration",
+        "index": 2
+      }
+    ],
+    "forbids": null,
+    "exits": [
+      {
+        "to": {
+          "en": "run terminates within starting support bound when precursor and support are not replenished"
+        },
+        "law": "GeneratedSelectionRecurrence.step_consumes_support",
+        "edge": {
+          "en": "Each reconfiguration step draws one support unit, bounding admissible history length by initial support."
+        },
+        "strength": "sufficient",
+        "records": [
+          "stronger-arrangement-formed-by-reconfiguration"
+        ],
+        "source": "theories/becoming/results/records/stronger-arrangement-formed-by-reconfiguration.md#laws--规律"
+      }
+    ],
+    "transitions": [],
+    "tests": [],
+    "open": [],
+    "valence": "none asserted",
+    "beyond": null,
+    "sources": [
+      "theories/becoming/results/records/stronger-arrangement-formed-by-reconfiguration.md#laws--规律"
+    ],
+    "standing_without_record": null,
+    "premises": [
+      {
+        "law": "GeneratedSelectionRecurrence.generated_table_maximal",
+        "takes": [
+          "card-natural-number-amounts",
+          "genrec-actual-step-and-finite-support"
+        ]
+      },
+      {
+        "law": "GeneratedSelectionRecurrence.reconfiguration_accounts",
+        "takes": [
+          "card-natural-number-amounts",
+          "genrec-actual-step-and-finite-support"
+        ]
+      },
+      {
+        "law": "GeneratedSelectionRecurrence.step_consumes_support",
+        "takes": [
+          "card-natural-number-amounts",
+          "genrec-actual-step-and-finite-support"
+        ]
+      },
+      {
+        "law": "GeneratedSelectionRecurrence.run_length_bound",
+        "takes": [
+          "card-natural-number-amounts",
+          "genrec-actual-step-and-finite-support"
+        ]
       }
     ]
   }

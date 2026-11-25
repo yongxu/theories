@@ -36169,5 +36169,261 @@
   "seeded_from": [
    "Lean"
   ]
+ },
+ {
+  "id": "witnessrefinement-complete-and-separated",
+  "name": {
+   "en": "complete roster reports, distinct answers, and cross-separated fault envelopes"
+  },
+  "statement": {
+   "en": "Complete witness-refinement laws assume every domain in the roster reports a non-none value, two distinct Boolean answers (x ≠ y), and CrossSeparated or CommonWitness fault envelopes across rosters."
+  },
+  "kind": "hypothesis of a law",
+  "lean": [
+   "Becoming.WitnessRefinement.CrossSeparated",
+   "Becoming.WitnessRefinement.complete_diagnosability_iff_cross_separation",
+   "Becoming.Readout.CommonWitness"
+  ],
+  "holds_in": [],
+  "fails_in": [],
+  "home": "theories/becoming/results/records/fallible-witness-diagnosability.md#conditions--条件",
+  "seeded_from": [
+   "Lean"
+  ]
+ },
+ {
+  "id": "dephasing-merged-reduction-and-joint-register",
+  "name": {
+   "en": "specified reduction/dephasing operations and blank joint register for reversal"
+  },
+  "statement": {
+   "en": "Dephasing coherence-loss laws quantify over specified integer-amplitude matrices and reduction/dephasing maps; exact joint reversal requires retaining the initially blank register and control of the joint operation."
+  },
+  "kind": "hypothesis of a law",
+  "lean": [
+   "Becoming.Dephasing.dephase_keeps_response_iff",
+   "Becoming.Dephasing.joint_reversal_restores_control",
+   "Becoming.Readout.SingleValued"
+  ],
+  "holds_in": [],
+  "fails_in": [],
+  "home": "theories/becoming/results/records/control-coherence-loss.md#conditions--条件",
+  "seeded_from": [
+   "Lean"
+  ]
+ },
+ {
+  "id": "reconf-support-fixed-route-and-permitted",
+  "name": {
+   "en": "fixed route, permitted support predicate K, and configuration occupancy"
+  },
+  "statement": {
+   "en": "Reconfigurable support laws assume a supplied permitted-support predicate K : R → Prop, fixed configuration route (s.route = t.route) for behavioral equivalence, and Configuration/Event operations."
+  },
+  "kind": "hypothesis of a law",
+  "lean": [
+   "Generative.ReconfigurableSupportLogic.Configuration",
+   "Generative.ReconfigurableSupportLogic.OccupancyAgrees",
+   "Generative.ReconfigurableSupportLogic.fixed_route_behavior_iff"
+  ],
+  "holds_in": [],
+  "fails_in": [],
+  "home": "theories/becoming/results/records/access-yet-to-form.md#conditions--条件",
+  "seeded_from": [
+   "Lean"
+  ]
+ },
+ {
+  "id": "blanketweights-positive-detailed-balance-and-closure",
+  "name": {
+   "en": "listed internal/external states, positive weights, detailed balance, and external-blind rate ratios"
+  },
+  "statement": {
+   "en": "Steady-state blanket conditional-independence laws assume listed internal and external states, positive weights (0 < w i b e), internal detailed balance, and closure with external-independent rate ratios."
+  },
+  "kind": "hypothesis of a law",
+  "lean": [
+   "Becoming.BlanketWeights.CrossForm",
+   "Becoming.BlanketWeights.DetailedBalance",
+   "Becoming.BlanketWeights.IndependentGiven"
+  ],
+  "holds_in": [],
+  "fails_in": [],
+  "home": "theories/becoming/results/records/the-blanket-at-a-steady-state.md#conditions--条件",
+  "seeded_from": [
+   "Lean"
+  ]
+ },
+ {
+  "id": "updater-tanh-aligned-and-conserved-step",
+  "name": {
+   "en": "differentiable activation, positive step/margin scales, aligned feature, and conserving carrier step"
+  },
+  "statement": {
+   "en": "Updater-line theorems assume differentiable activation HasDerivAt σ (σ' x) x (or Real.tanh), positive step/scale parameters (0 < τ, 0 < m) with aligned profile g b = m * s b for Hebbian benefit, and total-conserving carrier updates."
+  },
+  "kind": "hypothesis of a law",
+  "lean": [
+   "ConnectionistRecovery.developmental_response",
+   "ConnectionistRecovery.beneficial_iff_hebbian",
+   "UpdaterConsequences.cycle_conserves"
+  ],
+  "holds_in": [],
+  "fails_in": [],
+  "home": "theories/becoming/results/records/the-updater-line.md#conditions--条件",
+  "seeded_from": [
+   "Lean"
+  ]
+ },
+ {
+  "id": "sharedstock-listed-domain-and-additive-draws",
+  "name": {
+   "en": "listed finite domain and natural-number draws sharing one stock bound"
+  },
+  "statement": {
+   "en": "Shared-stock theorems assume a finite prefix or listed domain of drawers whose natural-number draws add against one common stock bound."
+  },
+  "kind": "hypothesis of a law",
+  "lean": [
+   "CorrectionDependence.every_selection_within_iff_total_within",
+   "Becoming.every_event_within_iff"
+  ],
+  "holds_in": [],
+  "fails_in": [],
+  "home": "theories/becoming/results/records/draws-on-a-shared-stock.md#conditions--条件",
+  "seeded_from": [
+   "Lean"
+  ]
+ },
+ {
+  "id": "jointplan-projected-compatible-guards",
+  "name": {
+   "en": "stepwise projection, covering joint class, local Keeps plans, and Plan.Compatible"
+  },
+  "statement": {
+   "en": "Joint plan composition laws assume every joint step projects onto both part processes, the joint invariant covers both part invariants, both parts have equal-length guard-keeping plans, and the paired moves satisfy Plan.Compatible at every branch."
+  },
+  "kind": "hypothesis of a law",
+  "lean": [
+   "Becoming.Viability.Plan.Keeps",
+   "Becoming.Viability.Plan.Compatible",
+   "Becoming.Viability.Plan.zip_keeps",
+   "JointContinuation.joint_plan_composition"
+  ],
+  "holds_in": [],
+  "fails_in": [],
+  "home": "theories/becoming/results/records/joint-plan-composition.md#conditions--条件",
+  "seeded_from": [
+   "Lean"
+  ]
+ },
+ {
+  "id": "consequencetransmission-event-weights-and-faithful",
+  "name": {
+   "en": "positive population/weight denominators, faithful or balanced transfer, and enabled native step"
+  },
+  "statement": {
+   "en": "Consequence-transmission share laws assume positive population (0 < a + h) and total event weight (0 < total w) for share denominators; agreement with template selection takes Faithful t or balanced cross-transfer (t.ah = t.ha); native step laws take Step m s e t or positive copy weight."
+  },
+  "kind": "hypothesis of a law",
+  "lean": [
+   "ConsequenceTransmission.denominator_positive",
+   "ConsequenceTransmission.faithful_transmission_matches_template",
+   "ConsequenceTransmission.balanced_transfer_matches_template",
+   "ConsequenceTransmission.Native.native_copy_transmits_its_response_structure"
+  ],
+  "holds_in": [],
+  "fails_in": [],
+  "home": "theories/becoming/results/records/a-selected-template-need-not-raise-structure.md#conditions--条件",
+  "seeded_from": [
+   "Lean"
+  ]
+ },
+ {
+  "id": "organizedscale-fuel-and-withdrawal-thresholds",
+  "name": {
+   "en": "fuel availability, uninterrupted route, and withdrawal opposition threshold"
+  },
+  "statement": {
+   "en": "Organized-scale acquisition and withdrawal laws require positive fuel (0 < s.fuel, or 2 ≤ s.fuel for withdrawal) and withdrawal threshold θ + s.opposition ≤ s.retained + s.route.prod * s.anterior; disrupted acquisition takes a zero entry in s.route."
+  },
+  "kind": "hypothesis of a law",
+  "lean": [
+   "OrganizedScaleLoop.acquisition_amount",
+   "OrganizedScaleLoop.disrupted_acquisition",
+   "OrganizedScaleLoop.acquisition_withdrawal",
+   "OrganizedScaleLoop.withdrawal_changes_next_exposure"
+  ],
+  "holds_in": [],
+  "fails_in": [],
+  "home": "theories/becoming/results/records/equal-totals-can-hide-what-a-capacity-carries.md#conditions--条件",
+  "seeded_from": [
+   "Lean"
+  ]
+ },
+ {
+  "id": "devassoc-lineage-consistent-and-no-aggregation",
+  "name": {
+   "en": "LineageConsistent start, NoAggregation history, and actual step or run"
+  },
+  "statement": {
+   "en": "Developmental-association clonal-origin laws assume a LineageConsistent initial state, an actual step or trace (divide/step/run = some t or Trace process s word t), and NoAggregation throughout the history."
+  },
+  "kind": "hypothesis of a law",
+  "lean": [
+   "DevelopmentalAssociation.step_preserves_lineage",
+   "DevelopmentalAssociation.trace_preserves_lineage",
+   "DevelopmentalAssociation.connected_same_founder",
+   "DevelopmentalAssociation.developed_groups_have_common_origin"
+  ],
+  "holds_in": [],
+  "fails_in": [],
+  "home": "theories/becoming/results/records/groups-formed-by-bonds-share-a-founder.md#conditions--条件",
+  "seeded_from": [
+   "Lean"
+  ]
+ },
+ {
+  "id": "devresponse-enabled-runnable-gate-reading",
+  "name": {
+   "en": "matching gate and reading, Enabled step, or Runnable history"
+  },
+  "statement": {
+   "en": "Developed-response energy and command laws assume Enabled m s e or Runnable m s es for energy conservation, and equal gate and reading (s.gate = t.gate, s.reading = t.reading) for command equivalence."
+  },
+  "kind": "hypothesis of a law",
+  "lean": [
+   "DevelopedResponse.command_uses_gate_and_reading",
+   "DevelopedResponse.enabled_energy_balance",
+   "DevelopedResponse.runnable_energy_balance"
+  ],
+  "holds_in": [],
+  "fails_in": [],
+  "home": "theories/becoming/results/records/same-carrier-need-not-fix-the-response.md#conditions--条件",
+  "seeded_from": [
+   "Lean"
+  ]
+ },
+ {
+  "id": "genrec-actual-step-and-finite-support",
+  "name": {
+   "en": "actual reconfiguration/step/run transition, finite unreplenished support, and zero-count start for comparisons"
+  },
+  "statement": {
+   "en": "Generated-selection-recurrence laws assume actual successful transitions (reconstruct/reconfigure/step/run/cycle = some next), bounded native carrier supplies (4 * w ≤ weakA, weakH, etc.) for maximality, and zero initial daughter counts for direct capacity comparison."
+  },
+  "kind": "hypothesis of a law",
+  "lean": [
+   "GeneratedSelectionRecurrence.generated_table_maximal",
+   "GeneratedSelectionRecurrence.reconfiguration_accounts",
+   "GeneratedSelectionRecurrence.step_consumes_support",
+   "GeneratedSelectionRecurrence.run_length_bound"
+  ],
+  "holds_in": [],
+  "fails_in": [],
+  "home": "theories/becoming/results/records/stronger-arrangement-formed-by-reconfiguration.md#conditions--条件",
+  "seeded_from": [
+   "Lean"
+  ]
  }
 ]

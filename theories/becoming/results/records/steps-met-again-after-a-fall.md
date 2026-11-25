@@ -26,7 +26,8 @@
 <a id="conditions--条件"></a>
 ## Conditions
 
-- No axiom. A renewal law R of the level, at most r at every level, at most q at or above a need m and q at some y with y ≤ s + R s; a start meeting m; a capacity covering what the first step draws down to y and y with q down to some e between m and y; a horizon of at least two steps; a worth adding at least c a step to a keeping course and at most c for each step met, wherever; natural amounts, discrete steps.
+- A renewal law R of the level, at most r at every level, at most q at or above a need m and q at some y with y ≤ s + R s; a start meeting m; a capacity covering what the first step draws down to y and y with q down to some e between m and y; a horizon of at least two steps; a worth adding at least c a step to a keeping course and at most c for each step met, wherever.
+- Discrete steps, natural-number amounts.
 
 <a id="does-not-show--未表明"></a>
 ## Does not show
@@ -100,7 +101,8 @@ Aliases: `steps met again after a fall`, `a coupling for every step met`, `跌�
 
 - 22 October 2026: added (SG13), steps met again after a fall: counted at every step met, a coupling a step keeps the need under every optimum where r + e < q + c + m and e < c, strictly above the count from the start; study section 323.
 - 7 November 2026, board item AA: the atlas's readers found a statement saying exactly where its law gives one direction; corrected against the Lean and the later records.
+- Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence).
 
 </details>
 
-Documentary review UTC: `2026-10-21T18:32:45+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-25T17:52:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

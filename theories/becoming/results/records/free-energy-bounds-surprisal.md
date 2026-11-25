@@ -38,7 +38,8 @@
 <a id="conditions--条件"></a>
 ## Conditions
 
-- In the periphery, on Mathlib's reals: each declaration depends on Lean's three standard axioms at most, reported by the module's checker, Share.toReal and its three lemmas among them, periphery definitions in the core's namespace; the core laws it reads have empty axiom reports.
+- Periphery: Mathlib reals.
+- Share.toReal and its three lemmas among them, periphery definitions in the core's namespace; the core laws it reads have empty axiom reports.
 - The belief is nonnegative with total one and zero wherever the joint weight is, where its free energy is finite as usually defined; equality and the posterior's value need the joint weights' total not zero; such a belief over the core's hypotheses exists only where the record weighs something (record_pos_of_belief).
 - Modelling choices: a finite set of causes; real beliefs and joint weights; in the core, natural weights and Boolean records, hypotheses listed without repetition; Mathlib's conventions log 0 = 0 and x / 0 = 0.
 - For the counting form: natural counts over hypotheses listed once, with a positive total and no count where the natural joint weight is nothing, the belief read as n / N; in the generative model, no count where a hypothesis's prior weight times the record's weight under it is nothing.
@@ -126,7 +127,8 @@ Aliases: `Variational free energy bounds surprisal`, `变分自由能为惊异�
 - 29 October 2026, board item UE19 (study section 453): related to expected-free-energy-and-its-terms; the next step drops expected free energy, now stated, and the second item of what it does not show names the record that states it; no statement or declaration changed.
 - 30 October 2026, board item UE21 (study section 460): related to free-energy-bound-in-counts; the next step drops the core form of the bound, now stated, and the fourth item of what it does not show names the record that states it; no statement or declaration changed.
 - 30 October 2026, board item UE22 (study section 462): the counting form joined to the real form, four laws citing the 29 new declarations of FreeEnergyReals (gap_counts, the two bounds as one, the bound, equality and strictness from the core's counting laws, the divergence and exponential forms, the generative model with the whole weight dropping out, three witnesses), a hypothesis, a does-not-show item, two counterexamples, a formal-reuse dependency and a binding to the core receipt for Becoming.FreeEnergyCounting; the fourth does-not-show item no longer names the counting form's record; the third law, the first hypothesis and the first counterexample brought to the witnesses (the bound can fail off the support) and to Share.toReal's three lemmas; receipt 20261030T043328.214810Z; after a review and a re-check. No earlier statement or declaration changed.
+- Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence).
 
 </details>
 
-Documentary review UTC: `2026-10-30T05:54:02+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-25T17:52:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

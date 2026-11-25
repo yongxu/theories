@@ -23,7 +23,6 @@
 ## Conditions
 
 - The named model is supplied: the states, the events and their law, the view and the target; local closure is a stated property of each event, and the policy is a function of the view.
-- Axioms: ClosedLocal, adaptive_closed_invariant, adaptive_closed_cannot_resolve, closed_continuations_remain_unresolved and historical_truth_present_error use propext; the other declarations cited have empty axiom reports, as the module's receipt reports.
 
 <a id="does-not-show--未表明"></a>
 ## Does not show
@@ -76,7 +75,8 @@ Aliases: `adaptive closure`, `适应性封闭`, `Generative.NormativeActivity.ad
 ### History
 
 - 27 October 2026: added (DF2), that a policy choosing closed moves from a view keeps a changed reference unresolved, that a sound answer abstains, and what repairs it; from DEFECTS-FOUND (triage row 132); study section 426.
+- Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence).
 
 </details>
 
-Documentary review UTC: `2026-10-26T23:00:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-25T17:52:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
