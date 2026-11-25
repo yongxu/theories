@@ -35,10 +35,10 @@ Pure `Init` + Becoming core closure: zero axioms (0 `propext`, 0 `Classical.choi
      `K + 1 ≤ 2 * h`** (`delayed_latency_impossible_of_gt_two_h` + `delayed_latency_viable_of_le_two_h`),
      whereas any constant-probe controller succeeds iff `K + 1 ≤ h` (`constant_probe_impossible_of_gt_h`).
    - Direct `OpenComposition.OpenComponent` adapter (`openComponentMech`, `openSubstrateLaw`,
-     `openComponent_upStep_eq_closedStep`, `openSubstrate_coneOrbit_proj_eq_closedOrbit`,
-     `openComponent_causal_cone_invariance`, `openComponent_buffered_flip_impossibility`) states
-     causal-cone projection invariance and flip impossibility directly over open components and
-     `OpenComposition.closedStep`.
+     `openClosedOrbit`, `openBufferedExt`, `openComponent_upStep_eq_closedStep`,
+     `openSubstrate_coneOrbit_proj_eq_closedOrbit`, `openComponent_causal_cone_invariance`,
+     `openComponent_buffered_flip_impossibility`) states causal-cone projection invariance and
+     buffered flip impossibility directly over `OpenComposition.closedStep` and `openSubstrateLaw`.
 3. **Part 3 — `ExactCausalAbs`, Eternal `FiberViabilitySplit`, & Commons Horizon Reversal:**
    - `cone_exactCausalAbs` and `cone_exactCausalAbs_lifts` package `(u, d, s) ↦ (u, s)` into
      `CausalAbstraction.ExactCausalAbs` with `.Lifts`.
@@ -930,19 +930,76 @@ theorem openComponent_causal_cone_invariance {U D₁ D₂ Obs Act S Dist Int Ext
   exact ⟨hInv.1, hInv.2.1, congrArg C.drawInt hInv.2.1, congrArg C.drawExt hInv.2.1,
     congrArg C.silenceLoad hInv.2.1, hInv.2.2.1, hInv.2.2.2⟩
 
+/-- Downstream buffered extension over an `OpenComposition` boundary substrate driven by a
+Boolean readout `actBool` of the component's exposed draw `C.drawExt`. -/
+def openBufferedExt {Obs Ext : Type}
+    (obs : (Ext → Nat) → Obs)
+    (G : Ext → (Ext → Nat) → Nat)
+    (envDraw₀ : Ext → Nat)
+    (actBool : (Ext → Nat) → Bool)
+    (θ : Bool) :
+    ConeExtension (openSubstrateLaw obs G envDraw₀) Nat where
+  stepD u d draw := bufferedStepD θ u d (actBool draw)
+
 /-- **Open-Component Buffered Flip Impossibility (`openComponent_buffered_flip_impossibility`):**
-No `OpenComposition.OpenComponent` with boolean boundary readout survives both buffered downstream
-worlds `θ = true` and `θ = false` past `t = 2 * h + 1`. -/
-theorem openComponent_buffered_flip_impossibility {U Obs Dist S Int Ext : Type}
+For any `OpenComposition.OpenComponent` closed over a coupled substrate `(obs, channel, G, envDraw)`
+at fixed `env₀` (evolving literally via `OpenComposition.closedStep`), and any Boolean readout
+`actBool : (Ext → Nat) → Bool` of its exposed draw `C.drawExt` driving `openBufferedExt`, one of
+`θ = true` or `θ = false` exhausts `d = 0` at `t = 2 * h + 1`, so no single open component survives
+both buffered downstream worlds eternally. -/
+theorem openComponent_buffered_flip_impossibility {S Obs Dist Int Ext Env : Type}
     (C : OpenComposition.OpenComponent S Obs Dist Int Ext)
-    (s₀ : S) (actOf : S → Bool) (alarmOf : S → Obs → Bool)
-    (L : UpstreamLaw U Obs Bool) (δ : Nat → Dist) (u₀ : U) (h : Nat) :
-    let M := openComponentMech C s₀ actOf alarmOf
-    ((coneOrbit (bufferedExtension L true) M δ u₀ (h + 1) (2 * h + 1)).d = 0 ∨
-     (coneOrbit (bufferedExtension L false) M δ u₀ (h + 1) (2 * h + 1)).d = 0) ∧
-    ¬ ((∀ t, 1 ≤ (coneOrbit (bufferedExtension L true) M δ u₀ (h + 1) t).d) ∧
-       (∀ t, 1 ≤ (coneOrbit (bufferedExtension L false) M δ u₀ (h + 1) t).d)) :=
-  buffered_flip_universal_impossibility L (openComponentMech C s₀ actOf alarmOf) δ u₀ h
+    (obs : (Ext → Nat) → Obs)
+    (channel : Bool → Nat → Env → Bool)
+    (G : Ext → (Ext → Nat) → Nat)
+    (envDraw : Env → Ext → Nat)
+    (env₀ : Env) (actBool : (Ext → Nat) → Bool)
+    (δ : Nat → Dist) (x₀ : Ext → Nat) (s₀ : S) (h : Nat) :
+    let M := openComponentMech C s₀ C.drawExt
+      (fun s o => channel (C.emitAlarm s o) (C.silenceLoad s) env₀)
+    let E_T := openBufferedExt obs G (envDraw env₀) actBool true
+    let E_F := openBufferedExt obs G (envDraw env₀) actBool false
+    ((coneOrbit E_T M δ x₀ (h + 1) (2 * h + 1)).d = 0 ∨
+     (coneOrbit E_F M δ x₀ (h + 1) (2 * h + 1)).d = 0) ∧
+    ¬ ((∀ t, 1 ≤ (coneOrbit E_T M δ x₀ (h + 1) t).d) ∧
+       (∀ t, 1 ≤ (coneOrbit E_F M δ x₀ (h + 1) t).d)) := by
+  let M := openComponentMech C s₀ C.drawExt
+    (fun s o => channel (C.emitAlarm s o) (C.silenceLoad s) env₀)
+  let α : Nat → Bool := fun k =>
+    actBool (C.drawExt (openClosedOrbit C obs channel G envDraw env₀ δ x₀ s₀ k).2)
+  have hOrbEq : ∀ θ t,
+      (coneOrbit (openBufferedExt obs G (envDraw env₀) actBool θ) M δ x₀ (h + 1) t).d =
+        (h + 1) - mistakes θ α t := by
+    intro θ t
+    induction t with
+    | zero => rfl
+    | succ t ih =>
+      have hProj := openSubstrate_coneOrbit_proj_eq_closedOrbit C obs channel G envDraw env₀
+        (openBufferedExt obs G (envDraw env₀) actBool θ) δ δ x₀ (h + 1) s₀ t (fun _ _ => rfl)
+      have hs : (coneOrbit (openBufferedExt obs G (envDraw env₀) actBool θ) M δ x₀ (h + 1) t).s =
+          (openClosedOrbit C obs channel G envDraw env₀ δ x₀ s₀ t).2 := congrArg Prod.snd hProj
+      show (if actBool (C.drawExt (coneOrbit (openBufferedExt obs G (envDraw env₀) actBool θ) M δ x₀ (h + 1) t).s) == θ
+          then (coneOrbit (openBufferedExt obs G (envDraw env₀) actBool θ) M δ x₀ (h + 1) t).d
+          else (coneOrbit (openBufferedExt obs G (envDraw env₀) actBool θ) M δ x₀ (h + 1) t).d - 1) =
+        (h + 1) - (mistakes θ α t + if α t == θ then 0 else 1)
+      rw [ih, hs]
+      cases α t == θ with
+      | true => rfl
+      | false => exact Naturals.sub_sub (h + 1) (mistakes θ α t) 1
+  have hSum : mistakes true α (2 * h + 1) + mistakes false α (2 * h + 1) = 2 * h + 1 :=
+    mistakes_sum_eq_time α (2 * h + 1)
+  have hGe : h + 1 ≤ mistakes true α (2 * h + 1) ∨ h + 1 ≤ mistakes false α (2 * h + 1) :=
+    lt_or_gt_of_sum_gt_double (Nat.le_of_eq hSum.symm)
+  have hZeroOr :
+      (coneOrbit (openBufferedExt obs G (envDraw env₀) actBool true) M δ x₀ (h + 1) (2 * h + 1)).d = 0 ∨
+      (coneOrbit (openBufferedExt obs G (envDraw env₀) actBool false) M δ x₀ (h + 1) (2 * h + 1)).d = 0 :=
+    hGe.elim
+      (fun hT => Or.inl ((hOrbEq true (2 * h + 1)).trans (sub_eq_zero_of_le hT)))
+      (fun hF => Or.inr ((hOrbEq false (2 * h + 1)).trans (sub_eq_zero_of_le hF)))
+  refine ⟨hZeroOr, fun ⟨hSafeT, hSafeF⟩ => ?_⟩
+  exact hZeroOr.elim
+    (fun z => by have hh := hSafeT (2 * h + 1); rw [z] at hh; exact Nat.not_succ_le_zero 0 hh)
+    (fun z => by have hh := hSafeF (2 * h + 1); rw [z] at hh; exact Nat.not_succ_le_zero 0 hh)
 
 /-! ## Part 3: `ExactCausalAbs`, Eternal `FiberViabilitySplit`, & Commons Horizon Reversal -/
 
