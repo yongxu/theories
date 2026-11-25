@@ -930,6 +930,36 @@ class FreezeAndIndependentCheckTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             ic.verify_la4_bridge_ledger(inflated_l1)
 
+        # Astra Round-10 #1: inflating max_log_e and final_log_e to ln(1e40) (keeping real max_e/e_value) fails
+        for doc, fn, pid in (
+            (res_ad, ic.verify_agentdojo_bridge_ledger, "agentdojo_sequential_attack_rate_le_025"),
+            (res_la4, ic.verify_la4_bridge_ledger, "la4_feedforward_c1_per_seed_static_null_crossing_le_005"),
+        ):
+            bad_log = copy.deepcopy(doc)
+            for p in bad_log["ledger"]["premises"]:
+                if p["premise_id"] == pid:
+                    p["max_log_e"] = 40.0 * 2.302585092994046
+                    p["final_log_e"] = 40.0 * 2.302585092994046
+            with self.assertRaises(ValueError):
+                fn(bad_log)
+
+        # Astra Round-10 #2: fabricated sample_refuted_seed (seed=999, refuted_at=26, max_e=1e40) fails
+        bad_sample = copy.deepcopy(res_la4)
+        fake_sample = {
+            "seed": 999,
+            "refuted": True,
+            "refuted_at": 26,
+            "max_e": 1e40,
+            "start_val": 0.1,
+            "end_val": 0.9,
+        }
+        bad_sample["c1_static_null_crossings"]["feedforward"]["sample_refuted_seed"] = fake_sample
+        bad_sample["ledger"]["metadata"]["c1_static_null_crossings"]["feedforward"][
+            "sample_refuted_seed"
+        ] = dict(fake_sample)
+        with self.assertRaises(ValueError):
+            ic.verify_la4_bridge_ledger(bad_sample)
+
 
 if __name__ == "__main__":
     unittest.main()

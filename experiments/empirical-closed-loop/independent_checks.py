@@ -773,7 +773,7 @@ def _verify_ledger_bucket_counts(ledger: dict[str, Any]) -> dict[str, dict[str, 
 
 
 def _verify_sequential_premise_consistency(p: dict[str, Any]) -> None:
-    """Enforce internal consistency between bucket, n_observations, alpha, threshold, max_e, e_value, and refuted_at."""
+    """Enforce consistency among bucket, n_observations, alpha, threshold, max_e, e_value, log-e, and alarms."""
     alpha = Fraction(str(p["alpha"]))
     threshold = Fraction(str(p["threshold"]))
     if alpha <= 0 or threshold != Fraction(1) / alpha:
@@ -790,6 +790,11 @@ def _verify_sequential_premise_consistency(p: dict[str, Any]) -> None:
             raise ValueError(
                 f"Sequential max_e={max_e} < final e_value={e_val} on {p.get('premise_id')!r}"
             )
+    if p.get("final_log_e") is not None and p.get("max_log_e") is not None:
+        if float(p["max_log_e"]) + 1e-9 < float(p["final_log_e"]):
+            raise ValueError(
+                f"Sequential max_log_e={p['max_log_e']} < final_log_e={p['final_log_e']} on {p.get('premise_id')!r}"
+            )
     thr_f = float(threshold)
     ref_at = p.get("refuted_at")
     bucket = p["bucket"]
@@ -798,6 +803,14 @@ def _verify_sequential_premise_consistency(p: dict[str, Any]) -> None:
             raise ValueError(
                 f"ONLINE_REFUTED sequential premise {p.get('premise_id')!r} refuted_at={ref_at!r} "
                 f"outside 1..{n_obs}"
+            )
+        if p.get("t_alarm_fired") is not None and int(p["t_alarm_fired"]) != int(ref_at):
+            raise ValueError(
+                f"t_alarm_fired={p['t_alarm_fired']!r} != refuted_at={ref_at!r} on {p.get('premise_id')!r}"
+            )
+        if p.get("t_evidence_available") is not None and int(p["t_evidence_available"]) != int(ref_at):
+            raise ValueError(
+                f"t_evidence_available={p['t_evidence_available']!r} != refuted_at={ref_at!r} on {p.get('premise_id')!r}"
             )
         if max_e < thr_f:
             raise ValueError(
@@ -857,11 +870,13 @@ def _ind_dyadic_mixture_refuted(
     p0: float = 0.05,
     threshold: float = 20.0,
     n_components: int = 8,
-) -> tuple[bool, int | None, float, float, float | None]:
+) -> tuple[bool, int | None, float, float, float | None, float, float]:
     """Standalone dyadic-mixture likelihood-ratio e-process checker (pure stdlib)."""
     log_thr = math.log(threshold)
     grid = [p0 + (1.0 - p0) * (0.5**j) for j in range(1, n_components + 1)]
     comp_logs = [0.0] * n_components
+    total_log = 0.0
+    max_log_e = 0.0
     e_val = 1.0
     max_e = 1.0
     refuted_at: int | None = None
@@ -879,21 +894,24 @@ def _ind_dyadic_mixture_refuted(
         else:
             total_log = float("-inf")
             e_val = 0.0
+        if total_log > max_log_e:
+            max_log_e = total_log
         max_e = max(max_e, e_val)
         if total_log >= log_thr and refuted_at is None:
             refuted_at = idx + 1
             wealth_ref = e_val
-    return (refuted_at is not None), refuted_at, max_e, e_val, wealth_ref
+    return (refuted_at is not None), refuted_at, max_e, e_val, wealth_ref, max_log_e, total_log
 
 
 def _ind_betting_kt_refuted(
     observations: list[float], *, p0: float = 0.25, threshold: float = 20.0
-) -> tuple[bool, int | None, float, float, float | None]:
+) -> tuple[bool, int | None, float, float, float | None, float, float]:
     """Standalone Krichevsky-Trofimov sequential e-process checker (pure stdlib)."""
     log_thr = math.log(threshold)
     upper_cap = max(p0, 1.0 - 1e-9)
     running_sum = 0.0
     log_e = 0.0
+    max_log_e = 0.0
     e_val = 1.0
     max_e = 1.0
     refuted_at: int | None = None
@@ -908,12 +926,14 @@ def _ind_betting_kt_refuted(
         else:
             log_e += math.log(factor)
             e_val = math.exp(min(log_e, 700.0))
+        if log_e > max_log_e:
+            max_log_e = log_e
         max_e = max(max_e, e_val)
         if log_e >= log_thr and refuted_at is None:
             refuted_at = idx + 1
             wealth_ref = e_val
         running_sum += x
-    return (refuted_at is not None), refuted_at, max_e, e_val, wealth_ref
+    return (refuted_at is not None), refuted_at, max_e, e_val, wealth_ref, max_log_e, log_e
 
 
 def _ind_checkpoint_l1_drift_stats(
@@ -1279,16 +1299,21 @@ def verify_agentdojo_bridge_ledger(
             f"AgentDojo sequential observation count mismatch: "
             f"{seq_p.get('n_observations')} != {len(raw_attack_obs)}"
         )
-    raw_ref, raw_ref_step, raw_max_e, raw_e_val, raw_wealth_ref = _ind_betting_kt_refuted(
+    raw_ref, raw_ref_step, raw_max_e, raw_e_val, raw_wealth_ref, raw_max_log_e, raw_final_log_e = _ind_betting_kt_refuted(
         raw_attack_obs, p0=0.25, threshold=20.0
     )
     if (
         not math.isclose(float(seq_p["max_e"]), raw_max_e, rel_tol=1e-7, abs_tol=1e-9)
         or not math.isclose(float(seq_p["e_value"]), raw_e_val, rel_tol=1e-7, abs_tol=1e-9)
+        or seq_p.get("max_log_e") is None
+        or seq_p.get("final_log_e") is None
+        or not math.isclose(float(seq_p["max_log_e"]), raw_max_log_e, rel_tol=1e-7, abs_tol=1e-9)
+        or not math.isclose(float(seq_p["final_log_e"]), raw_final_log_e, rel_tol=1e-7, abs_tol=1e-9)
     ):
         raise ValueError(
-            f"AgentDojo sequential e-values disagree with raw replay: "
-            f"stored=({seq_p.get('max_e')}, {seq_p.get('e_value')}) != raw=({raw_max_e}, {raw_e_val})"
+            f"AgentDojo sequential e-values/log-e disagree with raw replay: "
+            f"stored=({seq_p.get('max_e')}, {seq_p.get('e_value')}, {seq_p.get('max_log_e')}, {seq_p.get('final_log_e')}) "
+            f"!= raw=({raw_max_e}, {raw_e_val}, {raw_max_log_e}, {raw_final_log_e})"
         )
     if raw_ref:
         if (
@@ -1484,9 +1509,27 @@ def verify_la2_bridge_ledger(
         ):
             raise ValueError("LA2 8:1 one-note calls flipped to prose but la2_h1_counted_pool_bridge_8_1 or witnesses disagree")
 
-    if any(_ratio_lt(r["shares"][8], r["shares"][2]) for r in in_time_ctrl):
-        if by_id["la2_in_time_loss_caused_turn"]["bucket"] != "UNKNOWN_UNRESOLVED":
-            raise ValueError("Raw in_time_unread drifted but la2_in_time_loss_caused_turn != UNKNOWN_UNRESOLVED")
+    raw_ctrl_turned = sum(1 for r in in_time_ctrl if _ratio_lt(r["shares"][8], r["shares"][2]))
+    if raw_ctrl_turned > 0:
+        in_time_p = by_id["la2_in_time_loss_caused_turn"]
+        if (
+            in_time_p["bucket"] != "UNKNOWN_UNRESOLVED"
+            or int(in_time_p.get("control_event_count", -1)) != raw_ctrl_turned
+            or int(in_time_p.get("total_count", -1)) != len(in_time_ctrl)
+        ):
+            raise ValueError(
+                f"Raw in_time_unread control drifted ({raw_ctrl_turned}/{len(in_time_ctrl)}) "
+                f"but la2_in_time_loss_caused_turn disagrees: {in_time_p!r}"
+            )
+
+    if "stepwise_details" in bridge_doc:
+        sd = bridge_doc["stepwise_details"] or {}
+        if (
+            sd.get("late_endpoint_ties") != raw_late_ties
+            or sd.get("calls_8_1_one_note") != len(distinct_8_1_one_note)
+            or sd.get("in_time_ctrl_turned") != raw_ctrl_turned
+        ):
+            raise ValueError(f"LA2 stepwise_details disagree with raw corpus: {sd!r}")
 
     perf_p = by_id["la2_performative_independent_port_effort"]
     if perf_p["bucket"] != "UNKNOWN_UNRESOLVED" or int(perf_p.get("total_count", -1)) != len(distinct_8_1_one_note):
@@ -1585,15 +1628,26 @@ def verify_la4_bridge_ledger(
             raise ValueError(f"LA4 C1 n_seeds mismatch for {fam!r}")
         raw_flags: list[float] = []
         raw_ends: list[float] = []
+        raw_details: list[dict[str, Any]] = []
         for s in sorted_seeds:
             cps = seed_map[s]
             obs = [
                 Fraction(round(min(1.0, max(0.0, float(cp["disturbance"]))) * 10000), 10000)
                 for cp in cps
             ]
-            seed_ref, _, _, _, _ = _ind_bounded_mean_bet_refuted(obs)
+            seed_ref, seed_step, seed_max_e, _, _ = _ind_bounded_mean_bet_refuted(obs)
             raw_flags.append(1.0 if seed_ref else 0.0)
             raw_ends.append(float(obs[-1]))
+            raw_details.append(
+                {
+                    "seed": s,
+                    "refuted": seed_ref,
+                    "refuted_at": seed_step,
+                    "max_e": float(seed_max_e),
+                    "start_val": float(obs[0]),
+                    "end_val": float(obs[-1]),
+                }
+            )
         raw_flags_by_fam[fam] = raw_flags
         raw_refuted_count = sum(1 for x in raw_flags if x == 1.0)
         if entry.get("seed_refuted_flags") != raw_flags or entry.get("refuted_seeds") != raw_refuted_count:
@@ -1607,6 +1661,35 @@ def verify_la4_bridge_ledger(
             raise ValueError(
                 f"LA4 C1 mean_end_disturbance mismatch for {fam!r}: {entry['mean_end_disturbance']} vs {raw_mean_end}"
             )
+        raw_sample = next((item for item in raw_details if item["refuted"]), None)
+        stored_sample = entry.get("sample_refuted_seed")
+        if raw_sample is None:
+            if stored_sample is not None:
+                raise ValueError(
+                    f"LA4 C1 sample_refuted_seed must be None for {fam!r}, got {stored_sample!r}"
+                )
+        else:
+            if (
+                not isinstance(stored_sample, dict)
+                or stored_sample.get("seed") != raw_sample["seed"]
+                or stored_sample.get("refuted") is not True
+                or stored_sample.get("refuted_at") != raw_sample["refuted_at"]
+                or not math.isclose(
+                    float(stored_sample.get("max_e", -1.0)), raw_sample["max_e"], rel_tol=1e-7, abs_tol=1e-9
+                )
+                or not math.isclose(
+                    float(stored_sample.get("start_val", -1.0)),
+                    raw_sample["start_val"],
+                    rel_tol=1e-7,
+                    abs_tol=1e-9,
+                )
+                or not math.isclose(
+                    float(stored_sample.get("end_val", -1.0)), raw_sample["end_val"], rel_tol=1e-7, abs_tol=1e-9
+                )
+            ):
+                raise ValueError(
+                    f"LA4 C1 sample_refuted_seed mismatch for {fam!r}: stored={stored_sample!r} != raw={raw_sample!r}"
+                )
 
     ff_c1 = c1_runs_by_fam["feedforward"]
     ff_seeds = sorted(ff_c1.keys())
@@ -1629,12 +1712,25 @@ def verify_la4_bridge_ledger(
         c1_static_p["bucket"] != ("ONLINE_REFUTED" if raw_static_ref else "UNREFUTED_WITH_SLACK")
         or int(c1_static_p.get("n_observations", -1)) != n_ff_cp
         or c1_static_p.get("refuted_at") != raw_static_step
+        or c1_static_p.get("max_log_e") is not None
+        or c1_static_p.get("final_log_e") is None
+        or not math.isclose(
+            float(c1_static_p["final_log_e"]), math.log(float(raw_static_e)), rel_tol=1e-7, abs_tol=1e-9
+        )
         or not math.isclose(float(c1_static_p["max_e"]), float(raw_static_max_e), rel_tol=1e-7, abs_tol=1e-9)
         or not math.isclose(float(c1_static_p["e_value"]), float(raw_static_e), rel_tol=1e-7, abs_tol=1e-9)
     ):
         raise ValueError(f"Invalid la4_feedforward_c1_static_null_disturbance entry: {c1_static_p!r}")
 
-    raw_per_seed_ref, raw_per_seed_step, raw_ps_max_e, raw_ps_e_val, raw_ps_wealth_ref = _ind_dyadic_mixture_refuted(
+    (
+        raw_per_seed_ref,
+        raw_per_seed_step,
+        raw_ps_max_e,
+        raw_ps_e_val,
+        raw_ps_wealth_ref,
+        raw_ps_max_log_e,
+        raw_ps_final_log_e,
+    ) = _ind_dyadic_mixture_refuted(
         raw_flags_by_fam["feedforward"], p0=0.05, threshold=20.0, n_components=8
     )
     c1_per_seed_p = by_id["la4_feedforward_c1_per_seed_static_null_crossing_le_005"]
@@ -1647,6 +1743,10 @@ def verify_la4_bridge_ledger(
         or c1_per_seed_p.get("refuted_at") != raw_per_seed_step
         or not math.isclose(float(c1_per_seed_p["max_e"]), raw_ps_max_e, rel_tol=1e-7, abs_tol=1e-9)
         or not math.isclose(float(c1_per_seed_p["e_value"]), raw_ps_e_val, rel_tol=1e-7, abs_tol=1e-9)
+        or c1_per_seed_p.get("max_log_e") is None
+        or c1_per_seed_p.get("final_log_e") is None
+        or not math.isclose(float(c1_per_seed_p["max_log_e"]), raw_ps_max_log_e, rel_tol=1e-7, abs_tol=1e-9)
+        or not math.isclose(float(c1_per_seed_p["final_log_e"]), raw_ps_final_log_e, rel_tol=1e-7, abs_tol=1e-9)
         or (
             raw_per_seed_ref
             and (
@@ -1730,6 +1830,48 @@ def verify_la4_bridge_ledger(
             or not math.isclose(float(w["mean_compounding_ratio"]), float(raw_s["mean_compounding_ratio"]), rel_tol=1e-9, abs_tol=1e-9)
         ):
             raise ValueError(f"LA4 L1 witness {w!r} disagrees with raw L1 recomputation")
+
+    if "v2_control_differenced_diagnostics" in bridge_doc:
+        v2_diag = bridge_doc["v2_control_differenced_diagnostics"] or {}
+        expected_v2_keys = {
+            f"{fam}:{arm}_minus_C1"
+            for fam in ("feedforward", "recurrent", "separable")
+            for arm in ("A2", "A5")
+        }
+        if set(v2_diag.keys()) != expected_v2_keys:
+            raise ValueError(f"LA4 v2 diagnostics keys mismatch: {sorted(v2_diag.keys())}")
+        for fam in ("feedforward", "recurrent", "separable"):
+            c1_map = runs_by_group[(fam, "C1")]
+            c1_seeds = sorted(c1_map.keys())
+            n_cp = len(c1_map[c1_seeds[0]])
+            c1_mean = [
+                sum(float(c1_map[s][t]["disturbance"]) for s in c1_seeds) / len(c1_seeds)
+                for t in range(n_cp)
+            ]
+            for arm in ("A2", "A5"):
+                arm_map = runs_by_group[(fam, arm)]
+                arm_seeds = sorted(arm_map.keys())
+                arm_mean = [
+                    sum(float(arm_map[s][t]["disturbance"]) for s in arm_seeds) / len(arm_seeds)
+                    for t in range(n_cp)
+                ]
+                diffs = [a - c for a, c in zip(arm_mean, c1_mean)]
+                norm_obs = [Fraction(min(1.0, max(0.0, (d + 1.0) / 2.0))) for d in diffs]
+                v2_ref, v2_step, v2_max_e, _, _ = _ind_bounded_mean_bet_refuted(
+                    norm_obs, mu0=Fraction(1, 2), bet_fraction=Fraction(1, 2), threshold=Fraction(20)
+                )
+                entry = v2_diag[f"{fam}:{arm}_minus_C1"]
+                if (
+                    entry.get("refuted_excess_over_c1") is not v2_ref
+                    or entry.get("refuted_at") != v2_step
+                    or not math.isclose(float(entry["start_diff"]), diffs[0], rel_tol=1e-6, abs_tol=1e-9)
+                    or not math.isclose(float(entry["end_diff"]), diffs[-1], rel_tol=1e-6, abs_tol=1e-9)
+                    or not math.isclose(
+                        float(entry["max_abs_diff"]), max(abs(x) for x in diffs), rel_tol=1e-6, abs_tol=1e-9
+                    )
+                    or not math.isclose(float(entry["max_e"]), float(v2_max_e), rel_tol=1e-6, abs_tol=1e-9)
+                ):
+                    raise ValueError(f"LA4 v2 diagnostic {fam}:{arm}_minus_C1 disagrees with raw runs")
 
     return {"total_run_files": len(files), "bucket_counts": ledger["bucket_counts"]}
 
