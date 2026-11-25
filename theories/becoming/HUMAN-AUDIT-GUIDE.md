@@ -16,7 +16,7 @@
 
 ---
 
-## Step 1 (~10 min) — Core `0`-Axiom Receipt & Authored-vs-Generated Axiom Audit
+## Step 1 (~10 min) — Core 0-Axiom Receipt & Authored-vs-Generated Axiom Audit
 
 Inspect the retained core receipt [`becoming-verification.json`](../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json) directly in Python — auditing both authored declarations (`axiom_dependencies`) and compiler-generated Lean helpers (`generated_axiom_dependencies`) separately:
 
@@ -47,7 +47,7 @@ assert v['status'] == 'passed' and v.get('core_compiles_from_prelude') and not b
 
 ---
 
-## Step 2 (~10 min) — Follow ONE Connected Claim End-to-End (`SeamLoop.recognition_backedge_witness`)
+## Step 2 (~10 min) — Follow ONE Connected Claim End-to-End (SeamLoop.recognition_backedge_witness)
 
 Rather than skimming hundreds of module summaries, trace **one** concrete cross-seam theorem from its public record down to the exact Lean proof, its negative tamper tests, and the periphery isolation check. (Note: `SeamLoop` links five cross-seam bridges on a shared indistinguishability bus without unifying unrelated core modules such as `PacedStock` or `AdaptiveLoops`.)
 
