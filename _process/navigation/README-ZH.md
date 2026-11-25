@@ -14,7 +14,7 @@
 
 这项工作借助 AI 做成，除另有说明外读法皆出自 AI；主持者读过其中重要部分，尚无独立的人工审查记录（[审查包](../../theories/becoming/review/README.zh.md)）。
 
-**先报一处失效，并列一例证明。** 在本地神经压力实验室（[`B1`–`B5`](../../experiments/neural-alignment-stress-lab/RESULTS.md)，`20` 种子），即便**全守卫控制器**在相关评判漂移下仍崩塌 **`10/20`（`50%`）**，长滞后下崩塌 `9/20`（`B5` 新种子 `0.20`）；`B5` 预登记 `11` 项预测有 `4` 项未通过（`b5_controls.py` 匹配否决率随机否决在 `1/20` 处追平 `M9+anchor_aliased`）；粉甲虫 `UE31b` 迫使我们收窄旧论题，`MQ3` 在 `113` 组鱼群仅 `0/4`（[`TESTS.zh.md`](../../TESTS.zh.md)）。并列一例证明：在六单位储备对象上（[`SeamLoop.recognition_backedge_witness`](../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoop.lean#L775-L826)），读储备监视器第 `1` 步证伪并付切换成本 `2` 永保底线，可靠仅观监视器至第 `3` 步所见全同，仍在未决中塌至 `0`。
+**先报一处失效，并列一例证明。** 在本地神经压力实验室（[`B1`–`B5`](../../experiments/neural-alignment-stress-lab/RESULTS.md)，`20` 种子），即便**全守卫控制器**在相关评判漂移下仍崩塌 **`10/20`（`50%`）**，长滞后下崩塌 `9/20`（`B5` 新种子 `0.20`）；`B5` 预登记 `11` 项预测有 `4` 项未通过（`b5_controls.py` 事后匹配否决率随机否决在 `1/20` 处追平 `M9_anchor_aliased_1.0`）；粉甲虫 `UE31b` 迫使我们收窄旧论题，`MQ3` 在 `113` 组鱼群仅 `0/4`（[`TESTS.zh.md`](../../TESTS.zh.md)）。并列一例证明：在六单位储备对象上（[`SeamLoop.recognition_backedge_witness`](../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoop.lean#L775-L826)），读储备监视器第 `1` 步证伪并付切换成本 `2` 永保底线，可靠仅观监视器至第 `3` 步所见全同，仍在未决中塌至 `0`。
 
 **四项贡献，各锚定一处：**
 

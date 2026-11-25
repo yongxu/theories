@@ -123,3 +123,32 @@ Astra Ultra 将四大问题的推进顺序排为 **`P2 → P1 → P3 → P4`**�
    - `P3-5` (`PASS`)：全机制满足 `F1` 动作依赖参数更新分离 `|θ₁(1,1) - θ₁(0,1)| ≥ 0.12 ≥ 0.05`。
 
 
+---
+
+## 第五部分：P4 完成与四前沿收口汇总（26 November 2026）
+
+### 1. P4 新增可验证交付物（单向依赖者关切的内生形成，`08 §12` 第 12 项）
+
+1. **Lean 原型 4 — `P4` 纸面攻击与 `Becoming.TransferredConcernChain`（`33` 定理 / `50` 声明，`with_axioms: {}`）**
+   - [P4-PAPER-ATTACK.md](P4-PAPER-ATTACK.md) 与 [TransferredConcernChain.lean.txt](lean/Becoming/TransferredConcernChain.lean.txt) 将 `m = edges + 1` 模板链能量最小化形式化（按活跃数较少打破平局）：
+     - 证明孤立活跃片段必被主导前沿前缀（`prefix_dominates_le`、`prefix_strictly_better_of_island`）；
+     - 证明末端特征获得充要条件（`full_chain_strictly_best_iff`）：`C(edges + 1) < N` 且 `∀ r < edges, C(edges + 1) < C(r + 1) + w r`；
+     - 证明同历史付费动作反转（`paid_choice_crossover`：`0 < c < G` 时由自私选择切换为付费保护）；
+     - 给出四组去假设边界/反模型：`tie_prefers_shorter_prefix`（等值平局退回短前缀）、`single_site_greedy_trap_witness`（`m=2, h=(1,1), w=6, N=4` 上单点贪心卡死在 `00:4` 而全局最优在 `11:2`）、`reversed_efficacy_twin_harms_same_upstream`（相同上游计数在疗效反转孪生体上照样学得关注并反致损害），以及经 `Becoming.dynamicsLaw_cannot_entail_unrestricted` 接入的层级 D `Unrestricted` 防火墙（`transferred_concern_cannot_entail_unrestricted`）。负向篡改检测 `TAMPER_4_EXIT=1`。
+2. **实证套件 5 — `p4_transferred_concern` 转移关切阈值与孪生体证伪实验（`5/5` 全通过）**
+   - 文件：[p4_transferred_concern/RESULTS.md](p4_transferred_concern/RESULTS.md)（SHA `fba251e2...`，`-O` 下 `3/3` 单元测试通过）。
+   - `P4-1` (`PASS`)：`34,560` 组四模板参数穷举与定理阈值的分歧数为 `0`（`strict_pos = 498`，`energy_ties = 1631`）。
+   - `P4-2` (`PASS`)：`21` 个贪心陷阱例上，精确前缀 DP 末端获取率 `1.0000` vs 单点 1-flip 贪心 `0.0000`。
+   - `P4-3` (`PASS`, `32` 种子 `12001..12032`)：`dp(c=0.5) = 1.0000`、`dp(c=1.5) = 0.0000`、`dp(swap) = 1.0000`、`dp(eq_z) = 0.0000`、`greedy(c=0.5) = 0.0312`、`identity_gated(c=0.5) = 0.0000`。
+   - `P4-4` (`PASS`)：反转下游因果孪生体下，同一上游历史上的付费动作率差异 `0.0000`，而下游保全率从 `1.0000` 翻转为 `0.0000`。
+   - `P4-5` (`PASS`)：弱边 `w_2 = C_4 - C_2` 与等值平局 `N == C_3` 处精确获取率均为 `0.0000`。
+
+### 2. 四前沿综合收口清单
+
+| 前沿 | Lean 0-公理原型（`.lean.txt`） | 本地实证套件 | 预注册通过情况 |
+|---|---|---|---|
+| **P1 内生发现** | `EndogenousHeadroomDP`（24 定理 / 61 声明） | `p1_headroom_queues` | `3/4`（`P1-2` 因过探测 `0.8125` 而差 `+0.25` 门槛） |
+| **P2 边演进边组合** | `SeamLoopSwitchoverBridge`（8/16）+ `PulseSiteCapDiscovery`（22/58） | `p2_two_pool_pipes` | `5/5` 全通过 |
+| **P3 连续/随机桥接** | 复用核心与 Track 3 `ObservationalFidelity` | `p3_shadow_online_transfer` | `4/5`（`P3-3` 因 `q=2` 来得及制动而反向） |
+| **P4 单向依赖关切** | `TransferredConcernChain`（33 定理 / 50 声明） | `p4_transferred_concern` | `5/5` 全通过 |
+| **B4/B5 壁垒** | `ASTRA-DEEP-DIVE-CORE-WALLS.md` | `b6_veto_timing` | `1/3`（揭示面板稀释与动作分层压弱效果量） |

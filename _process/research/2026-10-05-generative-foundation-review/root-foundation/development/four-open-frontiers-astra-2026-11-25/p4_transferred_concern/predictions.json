@@ -1,0 +1,36 @@
+{
+  "n_seeds": 32,
+  "predictions": {
+    "P4-1_34560_enumeration": {
+      "disagreements_eq": 0,
+      "min_strict_positive": 1,
+      "min_ties": 1,
+      "total_settings_eq": 34560
+    },
+    "P4-2_single_site_greedy_trap": {
+      "max_greedy_terminal_rate": 0.0,
+      "min_dp_terminal_rate": 1.0
+    },
+    "P4-3_prospective_crossover_and_controls": {
+      "max_dp_c15_paid": 0.05,
+      "max_dp_equal_forecast_paid": 0.05,
+      "max_identity_gated_c05_paid": 0.05,
+      "min_dp_c05_paid": 0.85,
+      "min_dp_swap_rate": 0.85
+    },
+    "P4-4_reversed_efficacy_twin": {
+      "max_paid_abs_diff": 0.0,
+      "max_reversed_preservation": 0.2,
+      "min_good_preservation": 0.8
+    },
+    "P4-5_weak_link_and_equality_tie_boundary": {
+      "max_equality_tie_acq": 0.0,
+      "max_weak_link_acq": 0.0
+    }
+  },
+  "protocol": "p4_transferred_concern_v1",
+  "seed_range": [
+    12001,
+    12032
+  ]
+}
