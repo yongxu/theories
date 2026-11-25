@@ -7,9 +7,9 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-24T17:30:00+00:00",
+  "reviewed_at_utc": "2026-11-25T14:00:00+00:00",
   "statement": {
-    "en": "Over Mathlib ℝ (standard axioms only), ObservationalFidelity proves the query TV blindness floor, empty-source infeasibility, zero-TV coexistence with FiberViabilitySplit, three-way query separation, Dobrushin-MetricLaxSim kernel tubes, [0,1] risk transfer, and sharp/feedback controls."
+    "en": "Over Mathlib ℝ, ObservationalFidelity proves query TV floors, empty-source infeasibility, zero-TV FiberViabilitySplit, Dobrushin-MetricLaxSim risk tubes, feedback breakdown, and Part 6 cemetery collapse vs. signed aggDefect defect-support tubes."
   },
   "laws": [
     {
@@ -82,6 +82,22 @@
         "ObservationalFidelity.fiberLumpable_iff_exists_zero_rowDefect",
         "ObservationalFidelity.fixed_macro_nonzero_rowDefect_witness"
       ]
+    },
+    {
+      "en": "Part 6 (macro cemetery contraction vs. signed defect-support tubes): for a macro kernel L fixing an absorbing cemetery observation c (L c = diracDist c), tvDist (L o) (L c) = 1 - L(o, c) and L contracts within eps + alpha < 1 iff every macro observation o reaches c with strictly positive weight eps < L(o, c) (cemetery_dobrushin_eq_max_survival, cemetery_contraction_iff_death, block version cemetery_block_contraction_iff_death), allowing an immortal micro kernel K under a mortal macro surrogate L; restricting defect mass to reachable support and tracking signed aggDefect cancels within-step opposite-signed drift across fibers to certify aggregated_defect_support_tube, switched_defect_support_tube, and cemetery_direction_tube_attained.",
+      "declarations": [
+        "ObservationalFidelity.cemetery_dobrushin_eq_max_survival",
+        "ObservationalFidelity.cemetery_contraction_iff_death",
+        "ObservationalFidelity.cemetery_block_contraction_iff_death",
+        "ObservationalFidelity.aggDefect",
+        "ObservationalFidelity.occDefect",
+        "ObservationalFidelity.aggDefect_le_occDefect",
+        "ObservationalFidelity.aggregated_defect_support_tube",
+        "ObservationalFidelity.switched_defect_support_tube",
+        "ObservationalFidelity.uniform_defect_support_tube",
+        "ObservationalFidelity.signed_cancellation_beats_occupation_witness",
+        "ObservationalFidelity.cemetery_direction_tube_attained"
+      ]
     }
   ],
   "hypotheses": [
@@ -100,13 +116,17 @@
     {
       "kind": "scope",
       "en": "Does not prove finite-sample empirical convergence rates, continuous measurable-space Radon-Nikodym bounds, or continuous-time SDEs."
+    },
+    {
+      "kind": "scope",
+      "en": "Micro-free mode-1 uniform defect-support tubes still turn vacuous (1.51-1.65 > 1) on constant mode-1 strings without state-dependent support, and frozen-policy tubes do not certify online updated policies (update_step(lr=0.25) breaks frozen tubes in the prospective CPU study)."
     }
   ],
   "counterexamples": [
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-fidelity/ObservationalFidelity.lean",
       "detail": {
-        "en": "empty_source_infeasible (IsEmpty U), zero_tv_does_not_prevent_fiber_viability_split (zero TV on C2CoupledAlignmentWitness where in-phase has Viability.Kernel and anti-phase lacks one, refuting any sound and complete macro predicate), per_query_not_implies_joint_marginal (3/5 gap), joint_marginal_not_implies_joint_dist (1/2 gap), sharp_oplax_dobrushin_attainment (tight d_n equality on Bool), fiber_split_readout_floor (1/2 gap on {0,1} split), feedback_destroys_openloop_contraction (alpha=0 rows switching to alpha=1 identity), three_regime_error_contrast part 3 (ConcurrentSerialWitness depletion), and fixed_macro_nonzero_rowDefect_witness (FiberLumpable singleton fibers with mismatched fixed L giving rowDefect = 1)."
+        "en": "empty_source_infeasible (IsEmpty U), zero_tv_does_not_prevent_fiber_viability_split (zero TV on C2CoupledAlignmentWitness where in-phase has Viability.Kernel and anti-phase lacks one, refuting any sound and complete macro predicate), per_query_not_implies_joint_marginal (3/5 gap), joint_marginal_not_implies_joint_dist (1/2 gap), sharp_oplax_dobrushin_attainment (tight d_n equality on Bool), fiber_split_readout_floor (1/2 gap on {0,1} split), feedback_destroys_openloop_contraction (alpha=0 rows switching to alpha=1 identity), three_regime_error_contrast part 3 (ConcurrentSerialWitness depletion), and fixed_macro_nonzero_rowDefect_witness (FiberLumpable singleton fibers with mismatched fixed L giving rowDefect = 1); signed_cancellation_beats_occupation_witness & cemetery_direction_tube_attained (within-step opposite-signed drift across {0, 1} yields aggDefect = 0 < occDefect = 1/2 at s = 0, and cemetery_direction_tube_attained hits sharp immortal-micro/mortal-macro tube bounds)"
       }
     }
   ],
@@ -119,7 +139,7 @@
     "omission-not-refutation"
   ],
   "validation_scope": {
-    "en": "AI-written; machine-checked by Lean 4.30.0-rc2 Mathlib checker (receipt 20261124T172839.408876Z): all 60 declaration audits (39 theorems, 0 private) pass under standard axioms [Classical.choice, Quot.sound, propext] with 0 sorryAx and 0 forbidden market words. No person has read it."
+    "en": "AI-written; machine-checked by Lean 4.30.0-rc2 Mathlib checker (receipt 20261125T124818.181422Z): all 99 declaration audits (70 theorems, 0 private) pass under standard axioms [Classical.choice, Quot.sound, propext] with 0 sorryAx and 0 forbidden market words. Prospective local CPU study (learner-bridge-2026-11-25) verifies 30/30 exact cemetery identities and outward-rounded signed tubes 0.1641-0.4438 < 1 (keeping micro-free uniform vacuity 1.51-1.65 and online lr=0.25 breakage open), alongside audit-real B5 bridge (54/54 runtime -O tests). No person has read it."
   },
   "next_delta": {
     "en": "Human read by Ren; sample-complexity / concentration inequalities or continuous measurable query spaces if required beyond finite laws."
@@ -200,14 +220,25 @@
         "ObservationalFidelity.rowDefect_eq_zero_iff_pushforward",
         "ObservationalFidelity.modeRowDefect_eq_zero_iff_pushforward",
         "ObservationalFidelity.fiberLumpable_iff_exists_zero_rowDefect",
-        "ObservationalFidelity.fixed_macro_nonzero_rowDefect_witness"
+        "ObservationalFidelity.fixed_macro_nonzero_rowDefect_witness",
+        "ObservationalFidelity.cemetery_dobrushin_eq_max_survival",
+        "ObservationalFidelity.cemetery_contraction_iff_death",
+        "ObservationalFidelity.cemetery_block_contraction_iff_death",
+        "ObservationalFidelity.aggDefect",
+        "ObservationalFidelity.occDefect",
+        "ObservationalFidelity.aggDefect_le_occDefect",
+        "ObservationalFidelity.aggregated_defect_support_tube",
+        "ObservationalFidelity.switched_defect_support_tube",
+        "ObservationalFidelity.uniform_defect_support_tube",
+        "ObservationalFidelity.signed_cancellation_beats_occupation_witness",
+        "ObservationalFidelity.cemetery_direction_tube_attained"
       ],
-      "sha256": "902b5b7bfcd9fb9b4178d71ca73903ffc26846fcbf867de064a78750f7b84662"
+      "sha256": "e1c4f18aca1aa7cf97784b8756fa45d739bf2e610f00b98366175e37824f1bd1"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-fidelity/check_observational_fidelity.py",
       "role": "integration",
-      "sha256": "550eac97136cbd962f70e88a4588ef6896060b01d74bde5137af037085080bdb"
+      "sha256": "9b21402db09e6e5dd94b272c8ce71643c271f02ad0ebf81e8b155a2b703ca578"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-fidelity/observational-fidelity-checks/20261124T085020.963689Z/verification.json",
@@ -225,12 +256,23 @@
       "role": "receipt",
       "sha256": "711dddd2c4a4f92b9be2dc4d974ff0840442cf1ba70067821d60d0b83e8107db",
       "declarations": []
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-fidelity/observational-fidelity-checks/20261125T124818.181422Z/verification.json",
+      "role": "receipt",
+      "sha256": "d02ce7a4c255b2a0c5ecae3cefd35b7de3c5b3986b7eaf0e114dccf4a3742912",
+      "declarations": []
+    },
+    {
+      "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/learner-bridge-2026-11-25/PAPER-ATTACK.md",
+      "role": "review",
+      "sha256": "6d256e92aab323f31be8fee2a287a97573d14666952d738a800895bb505138b4"
     }
   ],
   "proof_bindings": [
     {
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-fidelity/ObservationalFidelity.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-fidelity/observational-fidelity-checks/20261124T172839.408876Z/verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-fidelity/observational-fidelity-checks/20261125T124818.181422Z/verification.json",
       "sha256_pointer": "/source_sha256/ObservationalFidelity",
       "success_pointer": "/status",
       "success_value": "passed"
@@ -248,6 +290,9 @@
     },
     {
       "en": "24 November 2026 (Wave 1): deduplicated shared FinDist/TV declarations onto FiniteProbKrylov and added B1-B2 FiberLumpable-rowDefect characterizations (rowDefect_eq_zero_iff_pushforward, modeRowDefect_eq_zero_iff_pushforward, fiberLumpable_iff_exists_zero_rowDefect, fixed_macro_nonzero_rowDefect_witness; receipt 20261124T172839.408876Z). AI-written."
+    },
+    {
+      "en": "25 November 2026 (learner-bridge-2026-11-25): added Part 6 cemetery Dobrushin max-survival collapse (cemetery_dobrushin_eq_max_survival, cemetery_contraction_iff_death), signed aggDefect defect-support and switched tubes, and sharp immortal-micro/mortal-macro witness (99 declarations, 70 theorems, receipt 20261125T124818.181422Z) paired with prospective CPU validation (30/30 exact, signed tubes < 1, micro-free uniform vacuity & online lr=0.25 break retained) and audit-real B5 CLI bridge. AI-written."
     }
   ]
 }

@@ -59458,7 +59458,31 @@
     "theories/becoming/results/records/paced-stock-and-cadence-margin-sandwich.md#laws--规律"
    ],
    "standing_without_record": null,
-   "premises": [],
+   "premises": [
+    {
+     "law": "Becoming.PacedStock.slack_certifies_fine_kernel",
+     "takes": [
+      "card-discrete-steps",
+      "card-natural-number-amounts",
+      "pacedstock-span-guard-and-slack"
+     ]
+    },
+    {
+     "law": "Becoming.PacedStock.pace_margin_feasibility_window_exact",
+     "takes": [
+      "card-discrete-steps",
+      "card-natural-number-amounts",
+      "pacedstock-span-guard-and-slack"
+     ]
+    },
+    {
+     "law": "Becoming.PacedStock.coupled_two_rule_impossibility",
+     "takes": [
+      "card-discrete-steps",
+      "pacedstock-span-guard-and-slack"
+     ]
+    }
+   ],
    "uses_between_proofs": {
     "read": 15,
     "uses": [
@@ -59806,7 +59830,23 @@
     "theories/becoming/results/records/coupled-adaptive-loops-and-race.md#laws--规律"
    ],
    "standing_without_record": null,
-   "premises": [],
+   "premises": [
+    {
+     "law": "Becoming.AdaptiveLoops.assume_guarantee_joint_kernel",
+     "takes": [
+      "card-discrete-steps",
+      "card-natural-number-amounts",
+      "adaptiveloops-assume-guarantee-headroom"
+     ]
+    },
+    {
+     "law": "Becoming.AdaptiveLoops.unread_adaptive_joint_collapse",
+     "takes": [
+      "card-discrete-steps",
+      "adaptiveloops-assume-guarantee-headroom"
+     ]
+    }
+   ],
    "uses_between_proofs": {
     "read": 13,
     "uses": [
@@ -60014,7 +60054,22 @@
     "theories/becoming/results/records/lax-multi-scale-viability.md#laws--规律"
    ],
    "standing_without_record": null,
-   "premises": [],
+   "premises": [
+    {
+     "law": "Becoming.lax_kernel_of_certificate",
+     "takes": [
+      "card-discrete-steps",
+      "multiscale-laxsim-absorption"
+     ]
+    },
+    {
+     "law": "Becoming.lax_kernel_of_kernel",
+     "takes": [
+      "card-discrete-steps",
+      "multiscale-laxsim-absorption"
+     ]
+    }
+   ],
    "uses_between_proofs": {
     "read": 10,
     "uses": [
@@ -60579,7 +60634,29 @@
     "theories/becoming/results/records/open-interface-composition-and-replacement.md#laws--规律"
    ],
    "standing_without_record": null,
-   "premises": [],
+   "premises": [
+    {
+     "law": "Becoming.OpenComposition.close_contract_kernel",
+     "takes": [
+      "card-discrete-steps",
+      "opencomp-interface-contract-and-refinement"
+     ]
+    },
+    {
+     "law": "Becoming.OpenComposition.compose_close_interchange",
+     "takes": [
+      "card-discrete-steps",
+      "opencomp-interface-contract-and-refinement"
+     ]
+    },
+    {
+     "law": "Becoming.OpenComposition.hidden_coupling_interchange_failure",
+     "takes": [
+      "card-discrete-steps",
+      "opencomp-interface-contract-and-refinement"
+     ]
+    }
+   ],
    "uses_between_proofs": {
     "read": 7,
     "uses": [
@@ -60801,7 +60878,22 @@
     "theories/becoming/results/records/endogenous-turning-and-clearing-margin.md#laws--规律"
    ],
    "standing_without_record": null,
-   "premises": [],
+   "premises": [
+    {
+     "law": "Becoming.EndogenousTurning.proxy_optimum_overdraw_collapse",
+     "takes": [
+      "card-discrete-steps",
+      "endogturn-service-task-clearing-margin"
+     ]
+    },
+    {
+     "law": "Becoming.EndogenousTurning.endogenous_turning_kernel",
+     "takes": [
+      "card-discrete-steps",
+      "endogturn-service-task-clearing-margin"
+     ]
+    }
+   ],
    "uses_between_proofs": {
     "read": 12,
     "uses": [
@@ -61115,7 +61207,29 @@
     "theories/becoming/results/records/unified-drawdown-overdraw-and-aliasing.md#laws--规律"
    ],
    "standing_without_record": null,
-   "premises": [],
+   "premises": [
+    {
+     "law": "Becoming.UnifiedDrawdown.parametric_local_accounts_depletion",
+     "takes": [
+      "k3-balance",
+      "unifieddrawdown-fleet-headroom-and-aliasing"
+     ]
+    },
+    {
+     "law": "Becoming.UnifiedDrawdown.restraint_adapter_restores_viability",
+     "takes": [
+      "card-discrete-steps",
+      "unifieddrawdown-fleet-headroom-and-aliasing"
+     ]
+    },
+    {
+     "law": "Becoming.UnifiedDrawdown.sampled_break_concealment",
+     "takes": [
+      "card-discrete-steps",
+      "unifieddrawdown-fleet-headroom-and-aliasing"
+     ]
+    }
+   ],
    "uses_between_proofs": {
     "read": 10,
     "uses": [
@@ -61624,7 +61738,32 @@
     "theories/becoming/results/records/continuous-stochastic-alignment-reals.md#laws--规律"
    ],
    "standing_without_record": null,
-   "premises": [],
+   "premises": [
+    {
+     "law": "Becoming.AlignmentReals.inertia_lag_headroom_penalty",
+     "takes": [
+      "alignreals-inertia-delay-and-metric-contraction"
+     ]
+    },
+    {
+     "law": "Becoming.AlignmentReals.stochastic_delay_survival_bound",
+     "takes": [
+      "alignreals-inertia-delay-and-metric-contraction"
+     ]
+    },
+    {
+     "law": "Becoming.AlignmentReals.metric_laxSim_contraction_tube",
+     "takes": [
+      "alignreals-inertia-delay-and-metric-contraction"
+     ]
+    },
+    {
+     "law": "Becoming.AlignmentReals.linear_fa_leakage_hysteresis",
+     "takes": [
+      "alignreals-inertia-delay-and-metric-contraction"
+     ]
+    }
+   ],
    "uses_between_proofs": {
     "read": 0,
     "uses": [],
@@ -62590,6 +62729,23 @@
     "theories/becoming/results/records/polynomial-dynamic-interfaces-and-coupled-laxity.md#laws--规律"
    ],
    "standing_without_record": null,
+   "premises": [
+    {
+     "law": "Becoming.PolyComposition.poly_close_kernel",
+     "takes": [
+      "card-discrete-steps",
+      "card-natural-number-amounts",
+      "poly-mode-guard-and-anchor"
+     ]
+    },
+    {
+     "law": "Becoming.PolyComposition.CoupledSmallGainWitness.coupled_small_gain_viable",
+     "takes": [
+      "card-discrete-steps",
+      "poly-serialized-reconfig-headroom"
+     ]
+    }
+   ],
    "uses_between_proofs": {
     "read": 38,
     "uses": [
@@ -63039,6 +63195,30 @@
     "theories/becoming/results/records/interventional-causal-abstraction-and-goodhart.md#laws--规律"
    ],
    "standing_without_record": null,
+   "premises": [
+    {
+     "law": "Becoming.exactCausal_trace_exact_iff",
+     "takes": [
+      "card-discrete-steps",
+      "causal-abs-open-loop-contraction"
+     ]
+    },
+    {
+     "law": "Becoming.laxCausal_openLoop_kernel_transfer",
+     "takes": [
+      "card-discrete-steps",
+      "causal-abs-open-loop-contraction"
+     ]
+    },
+    {
+     "law": "Becoming.laxCausal_feedback_kernel_transfer",
+     "takes": [
+      "card-discrete-steps",
+      "causal-abs-open-loop-contraction",
+      "causal-abs-closed-loop-robustness"
+     ]
+    }
+   ],
    "uses_between_proofs": {
     "read": 52,
     "uses": [
@@ -63534,6 +63714,30 @@
     "theories/becoming/results/records/active-inquiry-deadline-cascade-and-blankets.md#laws--规律"
    ],
    "standing_without_record": null,
+   "premises": [
+    {
+     "law": "Becoming.ActiveInquiryLoop.exploration_margin_sandwich_viable",
+     "takes": [
+      "card-discrete-steps",
+      "card-natural-number-amounts",
+      "inquiry-explore-margin-sandwich"
+     ]
+    },
+    {
+     "law": "Becoming.ActiveInquiryLoop.exploration_deadline_impossibility",
+     "takes": [
+      "card-discrete-steps",
+      "inquiry-explore-margin-sandwich"
+     ]
+    },
+    {
+     "law": "Becoming.ActiveInquiryLoop.blanket_compose_screening",
+     "takes": [
+      "card-discrete-steps",
+      "inquiry-blanket-screening-isolation"
+     ]
+    }
+   ],
    "uses_between_proofs": {
     "read": 33,
     "uses": [
@@ -63930,6 +64134,29 @@
     "theories/becoming/results/records/endogenous-order-scope-coevolution-and-nash.md#laws--规律"
    ],
    "standing_without_record": null,
+   "premises": [
+    {
+     "law": "Becoming.EndogenousOrder.adaptive_order_converges_increasingInOwn",
+     "takes": [
+      "card-discrete-steps",
+      "endog-order-feedback-hits"
+     ]
+    },
+    {
+     "law": "Becoming.EndogenousOrder.timely_modeSwitch_viability_kernel",
+     "takes": [
+      "card-discrete-steps",
+      "endog-order-scope-mode-and-reciprocity"
+     ]
+    },
+    {
+     "law": "Becoming.EndogenousOrder.assorted_wide_scope_emerges",
+     "takes": [
+      "k3-only-active-relata-give",
+      "endog-order-scope-mode-and-reciprocity"
+     ]
+    }
+   ],
    "uses_between_proofs": {
     "read": 33,
     "uses": [
@@ -64119,13 +64346,6 @@
     ],
     "used_by": [
      {
-      "used": "Becoming.EndogenousOrder.adaptive_order_joins_coupledEnding",
-      "dynamic": "whole-becoming-master-spine",
-      "in": [
-       "Becoming.MasterSpine.whole_architecture_viable_and_coupled"
-      ]
-     },
-     {
       "used": "Becoming.EndogenousOrder.OnlineWeightWitness.partial_reverses_and_firewall",
       "dynamic": "whole-becoming-master-spine",
       "in": [
@@ -64158,21 +64378,6 @@
       "dynamic": "whole-becoming-master-spine",
       "in": [
        "Becoming.MasterSpine.full_obstruction_and_sharpness_panorama"
-      ]
-     },
-     {
-      "used": "Becoming.EndogenousOrder.course_menu_widening_nash_obstruction",
-      "dynamic": "whole-becoming-master-spine",
-      "in": [
-       "Becoming.MasterSpine.whole_architecture_viable_and_coupled",
-       "Becoming.MasterSpine.masterSpine_grammar_lifts"
-      ]
-     },
-     {
-      "used": "Becoming.EndogenousOrder.reciprocal_gate_restores_viable_nash",
-      "dynamic": "whole-becoming-master-spine",
-      "in": [
-       "Becoming.MasterSpine.whole_architecture_viable_and_coupled"
       ]
      },
      {
@@ -64352,6 +64557,33 @@
     "theories/becoming/results/records/derived-evolutionary-drawdown-and-transitions.md#laws--规律"
    ],
    "standing_without_record": null,
+   "premises": [
+    {
+     "law": "Becoming.EvolutionaryDrawdown.derived_regime_exhausts_within",
+     "takes": [
+      "card-discrete-steps",
+      "card-natural-number-amounts",
+      "evodraw-embodied-conversion-floor"
+     ]
+    },
+    {
+     "law": "Becoming.EvolutionaryDrawdown.derived_surplus_drawdown_collapse",
+     "takes": [
+      "k3-balance",
+      "k3-activity-needing-support",
+      "k3-only-active-relata-give",
+      "evodraw-embodied-conversion-floor",
+      "evodraw-multisite-admissibility"
+     ]
+    },
+    {
+     "law": "Becoming.EvolutionaryDrawdown.openComponent_hide_seals_internal_viability",
+     "takes": [
+      "card-discrete-steps",
+      "evodraw-multisite-admissibility"
+     ]
+    }
+   ],
    "uses_between_proofs": {
     "read": 27,
     "uses": [
@@ -64562,7 +64794,10 @@
     "Becoming.MasterSpine.k6_ethics_chain_and_firewall",
     "Becoming.MasterSpine.whole_becoming_master_theorem",
     "Becoming.MasterSpine.WholeBecomingWitness.witnessArchitecture",
-    "Becoming.MasterSpine.WholeBecomingWitness.witness_holds_master_theorem"
+    "Becoming.MasterSpine.WholeBecomingWitness.witness_holds_master_theorem",
+    "Becoming.MasterSpine.wholeArchitecture_cannot_entail_unrestricted",
+    "Becoming.MasterSpine.WholeBecomingWitness.wWideKids",
+    "Becoming.MasterSpine.WholeBecomingWitness.wWideKids_below"
    ],
    "base": "any type",
    "hypotheses": [
@@ -64667,8 +64902,25 @@
     "theories/becoming/results/records/whole-becoming-master-spine.md#laws--规律"
    ],
    "standing_without_record": null,
+   "premises": [
+    {
+     "law": "Becoming.MasterSpine.whole_architecture_viable_and_coupled",
+     "takes": [
+      "card-discrete-steps",
+      "card-natural-number-amounts",
+      "master-spine-whole-architecture"
+     ]
+    },
+    {
+     "law": "Becoming.MasterSpine.whole_architecture_upgrade_mode_viable",
+     "takes": [
+      "card-discrete-steps",
+      "master-spine-whole-architecture"
+     ]
+    }
+   ],
    "uses_between_proofs": {
-    "read": 12,
+    "read": 14,
     "uses": [
      {
       "dynamic": "a-reading-kept-by-its-update",
@@ -65072,13 +65324,6 @@
      },
      {
       "dynamic": "endogenous-order-scope-coevolution-and-nash",
-      "used": "Becoming.EndogenousOrder.adaptive_order_joins_coupledEnding",
-      "in": [
-       "Becoming.MasterSpine.whole_architecture_viable_and_coupled"
-      ]
-     },
-     {
-      "dynamic": "endogenous-order-scope-coevolution-and-nash",
       "used": "Becoming.EndogenousOrder.OnlineWeightWitness.partial_reverses_and_firewall",
       "in": [
        "Becoming.MasterSpine.full_obstruction_and_sharpness_panorama"
@@ -65110,21 +65355,6 @@
       "used": "Becoming.EndogenousOrder.ScopeCoEvolutionWitness.AssortmentLineage.witness_holds",
       "in": [
        "Becoming.MasterSpine.full_obstruction_and_sharpness_panorama"
-      ]
-     },
-     {
-      "dynamic": "endogenous-order-scope-coevolution-and-nash",
-      "used": "Becoming.EndogenousOrder.course_menu_widening_nash_obstruction",
-      "in": [
-       "Becoming.MasterSpine.whole_architecture_viable_and_coupled",
-       "Becoming.MasterSpine.masterSpine_grammar_lifts"
-      ]
-     },
-     {
-      "dynamic": "endogenous-order-scope-coevolution-and-nash",
-      "used": "Becoming.EndogenousOrder.reciprocal_gate_restores_viable_nash",
-      "in": [
-       "Becoming.MasterSpine.whole_architecture_viable_and_coupled"
       ]
      },
      {
@@ -65524,19 +65754,59 @@
        "endogenous-order-scope-coevolution-and-nash"
       ],
       "chain": [
+       "Becoming.MasterSpine.whole_architecture_viable_and_coupled",
+       "Becoming.EndogenousOrder.CoupledEndingOrderCase.ranks",
+       "Becoming.EndogenousOrder.adaptive_order_joins_coupledEnding"
+      ]
+     },
+     {
+      "dynamics": [
+       "endogenous-order-scope-coevolution-and-nash"
+      ],
+      "chain": [
        "Becoming.MasterSpine.full_obstruction_and_sharpness_panorama",
        "Becoming.EndogenousOrder.ScopeCoEvolutionWitness.LagSplit.witness_holds",
        "Becoming.EndogenousOrder.ScopeCoEvolutionWitness.LagSplit.timely_kernel",
        "Becoming.EndogenousOrder.timely_modeSwitch_viability_kernel"
       ]
+     },
+     {
+      "dynamics": [
+       "endogenous-order-scope-coevolution-and-nash"
+      ],
+      "chain": [
+       "Becoming.MasterSpine.whole_architecture_viable_and_coupled",
+       "Becoming.EndogenousOrder.CourseMenuGateCase.obstruction",
+       "Becoming.EndogenousOrder.course_menu_widening_nash_obstruction"
+      ]
+     },
+     {
+      "dynamics": [
+       "endogenous-order-scope-coevolution-and-nash"
+      ],
+      "chain": [
+       "Becoming.MasterSpine.masterSpine_grammar_lifts",
+       "Becoming.EndogenousOrder.CourseMenuGateCase.obstruction",
+       "Becoming.EndogenousOrder.course_menu_widening_nash_obstruction"
+      ]
+     },
+     {
+      "dynamics": [
+       "endogenous-order-scope-coevolution-and-nash"
+      ],
+      "chain": [
+       "Becoming.MasterSpine.whole_architecture_viable_and_coupled",
+       "Becoming.EndogenousOrder.CourseMenuGateCase.restoration",
+       "Becoming.EndogenousOrder.reciprocal_gate_restores_viable_nash"
+      ]
      }
     ],
     "used_by": [
      {
-      "used": "Becoming.MasterSpine.masterSpine_cannot_entail_unrestricted",
+      "used": "Becoming.MasterSpine.whole_architecture_viable_and_coupled",
       "dynamic": "endogenous-detection-before-capture-lock",
       "in": [
-       "Becoming.EndogenousEmergence.item12_endogenous_emergence_and_oplax_master_bridge"
+       "Becoming.EndogenousEmergence.wholeArchitecture_oplax_guarded_bridge"
       ]
      },
      {
@@ -65544,6 +65814,13 @@
       "dynamic": "six-seam-alignment-loop",
       "in": [
        "Becoming.SeamLoop.seamLoop_metaethical_firewall"
+      ]
+     },
+     {
+      "used": "Becoming.MasterSpine.wholeArchitecture_cannot_entail_unrestricted",
+      "dynamic": "endogenous-detection-before-capture-lock",
+      "in": [
+       "Becoming.EndogenousEmergence.item12_endogenous_emergence_and_oplax_master_bridge"
       ]
      }
     ],
@@ -65562,7 +65839,8 @@
       "Becoming.MasterSpine.MasterSpineGrammarLiftsProp",
       "Becoming.MasterSpine.FullObstructionPanoramaProp",
       "Becoming.MasterSpine.K6EthicsFirewallProp",
-      "Becoming.MasterSpine.WholeBecomingWitness.witnessArchitecture"
+      "Becoming.MasterSpine.WholeBecomingWitness.witnessArchitecture",
+      "Becoming.MasterSpine.WholeBecomingWitness.wWideKids"
      ],
      "not_in_the_receipt_as_written": []
     },
@@ -65700,6 +65978,21 @@
     "theories/becoming/results/records/unified-becoming-over-reals.md#laws--规律"
    ],
    "standing_without_record": null,
+   "premises": [
+    {
+     "law": "Becoming.Reals.slowingDown_inertia_regime_collapse",
+     "takes": [
+      "card-discrete-steps",
+      "reals-finite-space-euler-norm"
+     ]
+    },
+    {
+     "law": "Becoming.Reals.gibbs_minimizes_freeEnergy_exchangeable",
+     "takes": [
+      "reals-finite-space-euler-norm"
+     ]
+    }
+   ],
    "uses_between_proofs": {
     "read": 0,
     "uses": [],
@@ -65836,6 +66129,22 @@
     "theories/becoming/results/records/renewal-bridge-to-keepable-step.md#laws--规律"
    ],
    "standing_without_record": null,
+   "premises": [
+    {
+     "law": "Becoming.Viability.RenewalBridge.renewable_iff_keepable",
+     "takes": [
+      "card-discrete-steps",
+      "renewal-bridge-history-run-bijection"
+     ]
+    },
+    {
+     "law": "Becoming.Viability.RenewalBridge.renewable_iff_step",
+     "takes": [
+      "card-discrete-steps",
+      "renewal-bridge-history-run-bijection"
+     ]
+    }
+   ],
    "uses_between_proofs": {
     "read": 0,
     "uses": [],
@@ -66033,6 +66342,28 @@
     "theories/becoming/results/records/oplax-history-comparison-and-relational-loss.md#laws--规律"
    ],
    "standing_without_record": null,
+   "premises": [
+    {
+     "law": "Becoming.OplaxHistory.chi_bijective_iff_pullback",
+     "takes": [
+      "oplax-pullback-or-bc-bijectivity"
+     ]
+    },
+    {
+     "law": "Becoming.OplaxHistory.exactCausal_lifts_implies_chi_surjective",
+     "takes": [
+      "card-discrete-steps",
+      "oplax-pullback-or-bc-bijectivity"
+     ]
+    },
+    {
+     "law": "Becoming.OplaxHistory.causalGoodhart_chi_non_surjective",
+     "takes": [
+      "card-discrete-steps",
+      "oplax-pullback-or-bc-bijectivity"
+     ]
+    }
+   ],
    "uses_between_proofs": {
     "read": 40,
     "uses": [
@@ -66134,6 +66465,20 @@
       "in": [
        "Becoming.DoubleKernel.guarded_oplax_sound",
        "Becoming.DoubleKernel.strict_vs_guarded_separation_witness"
+      ]
+     },
+     {
+      "used": "Becoming.OplaxHistory.span_step_grammar_lumping",
+      "dynamic": "endogenous-detection-before-capture-lock",
+      "in": [
+       "Becoming.EndogenousEmergence.wholeArchitecture_oplax_guarded_bridge"
+      ]
+     },
+     {
+      "used": "Becoming.OplaxHistory.prodUnitToF_natural",
+      "dynamic": "endogenous-detection-before-capture-lock",
+      "in": [
+       "Becoming.EndogenousEmergence.runToFlatSpanFrom_guarded_oplax_sound"
       ]
      },
      {
@@ -66315,6 +66660,20 @@
     "theories/becoming/results/records/guarded-double-category-certificate-kernel.md#laws--规律"
    ],
    "standing_without_record": null,
+   "premises": [
+    {
+     "law": "Becoming.DoubleKernel.eqCert_sound",
+     "takes": [
+      "double-kernel-strict-target-and-bij-guard"
+     ]
+    },
+    {
+     "law": "Becoming.DoubleKernel.guarded_oplax_sound",
+     "takes": [
+      "double-kernel-strict-target-and-bij-guard"
+     ]
+    }
+   ],
    "uses_between_proofs": {
     "read": 13,
     "uses": [
@@ -66363,7 +66722,15 @@
      }
     ],
     "chains": [],
-    "used_by": [],
+    "used_by": [
+     {
+      "used": "Becoming.DoubleKernel.guarded_oplax_sound",
+      "dynamic": "endogenous-detection-before-capture-lock",
+      "in": [
+       "Becoming.EndogenousEmergence.runToFlatSpanFrom_guarded_oplax_sound"
+      ]
+     }
+    ],
     "shared": [],
     "not_read": {
      "theorems_of_the_receipt_without_row": [],
@@ -66449,7 +66816,12 @@
     "ObservationalFidelity.rowDefect_eq_zero_iff_pushforward",
     "ObservationalFidelity.modeRowDefect_eq_zero_iff_pushforward",
     "ObservationalFidelity.fiberLumpable_iff_exists_zero_rowDefect",
-    "ObservationalFidelity.fixed_macro_nonzero_rowDefect_witness"
+    "ObservationalFidelity.fixed_macro_nonzero_rowDefect_witness",
+    "ObservationalFidelity.cemetery_dobrushin_eq_max_survival",
+    "ObservationalFidelity.cemetery_contraction_iff_death",
+    "ObservationalFidelity.aggregated_defect_support_tube",
+    "ObservationalFidelity.switched_defect_support_tube",
+    "ObservationalFidelity.cemetery_direction_tube_attained"
    ],
    "base": "periphery",
    "hypotheses": [
@@ -66540,6 +66912,10 @@
     {
      "en": "Does not prove finite-sample empirical convergence rates, continuous measurable-space Radon-Nikodym bounds, or continuous-time SDEs.",
      "source": "theories/becoming/results/records/observational-fidelity-and-multi-regime-error.md#does-not-show--未表明"
+    },
+    {
+     "en": "Micro-free mode-1 uniform defect-support tubes still turn vacuous (1.51-1.65 > 1) on constant mode-1 strings without state-dependent support, and frozen-policy tubes do not certify online updated policies (update_step(lr=0.25) breaks frozen tubes in the prospective CPU study).",
+     "source": "theories/becoming/results/records/observational-fidelity-and-multi-regime-error.md#does-not-show--未表明"
     }
    ],
    "valence": "none asserted",
@@ -66550,6 +66926,26 @@
     "theories/becoming/results/records/observational-fidelity-and-multi-regime-error.md#laws--规律"
    ],
    "standing_without_record": null,
+   "premises": [
+    {
+     "law": "ObservationalFidelity.optimal_query_tv_floor",
+     "takes": [
+      "obsfid-finite-markov-and-dobrushin"
+     ]
+    },
+    {
+     "law": "ObservationalFidelity.viability_risk_transfer_bound",
+     "takes": [
+      "obsfid-finite-markov-and-dobrushin"
+     ]
+    },
+    {
+     "law": "ObservationalFidelity.zero_tv_does_not_prevent_fiber_viability_split",
+     "takes": [
+      "obsfid-finite-markov-and-dobrushin"
+     ]
+    }
+   ],
    "uses_between_proofs": {
     "read": 0,
     "uses": [],
@@ -66595,7 +66991,12 @@
       "ObservationalFidelity.rowDefect_eq_zero_iff_pushforward",
       "ObservationalFidelity.modeRowDefect_eq_zero_iff_pushforward",
       "ObservationalFidelity.fiberLumpable_iff_exists_zero_rowDefect",
-      "ObservationalFidelity.fixed_macro_nonzero_rowDefect_witness"
+      "ObservationalFidelity.fixed_macro_nonzero_rowDefect_witness",
+      "ObservationalFidelity.cemetery_dobrushin_eq_max_survival",
+      "ObservationalFidelity.cemetery_contraction_iff_death",
+      "ObservationalFidelity.aggregated_defect_support_tube",
+      "ObservationalFidelity.switched_defect_support_tube",
+      "ObservationalFidelity.cemetery_direction_tube_attained"
      ]
     },
     "no_row": {
@@ -66737,6 +67138,20 @@
     "theories/becoming/results/records/finite-mode-survival-distinguishability.md#laws--规律"
    ],
    "standing_without_record": null,
+   "premises": [
+    {
+     "law": "SurvivalDistinguishability.survival_indistinguishable_iff_le_card_pred",
+     "takes": [
+      "survdist-finite-nonempty-matrix-family"
+     ]
+    },
+    {
+     "law": "SurvivalDistinguishability.three_state_mode_switch_counterexample",
+     "takes": [
+      "survdist-finite-nonempty-matrix-family"
+     ]
+    }
+   ],
    "uses_between_proofs": {
     "read": 0,
     "uses": [],
@@ -66930,6 +67345,20 @@
     "theories/becoming/results/records/finite-probability-and-krylov-foundation.md#laws--规律"
    ],
    "standing_without_record": null,
+   "premises": [
+    {
+     "law": "FiniteProb.tvDist_pushforward_le",
+     "takes": [
+      "finprob-krylov-fintype-and-lumpability"
+     ]
+    },
+    {
+     "law": "FiniteKrylov.survival_indistinguishable_iff_le_obs_pred",
+     "takes": [
+      "finprob-krylov-fintype-and-lumpability"
+     ]
+    }
+   ],
    "uses_between_proofs": {
     "read": 0,
     "uses": [],
@@ -67031,7 +67460,20 @@
     "Becoming.EndogenousEmergence.silent_cliff_universal_collapse",
     "Becoming.EndogenousEmergence.one_probe_universal_insufficiency",
     "Becoming.EndogenousEmergence.thin_strain_band_universal_collapse",
-    "Becoming.EndogenousEmergence.item12_endogenous_emergence_and_oplax_master_bridge"
+    "Becoming.EndogenousEmergence.item12_endogenous_emergence_and_oplax_master_bridge",
+    "Becoming.EndogenousEmergence.wholeArchitecture_oplax_guarded_bridge",
+    "Becoming.EndogenousEmergence.runToFlatSpanFrom_guarded_oplax_sound",
+    "Becoming.EndogenousDetectionRace.watch_quiet_iff_fits",
+    "Becoming.EndogenousDetectionRace.watch_earliest",
+    "Becoming.EndogenousDetectionRace.healthy_twin_indistinguishable",
+    "Becoming.EndogenousDetectionRace.healthy_twin_same_course",
+    "Becoming.EndogenousDetectionRace.remedy_not_identified",
+    "Becoming.EndogenousDetectionRace.watch_thin_in_time",
+    "Becoming.EndogenousDetectionRace.watch_thin_too_late",
+    "Becoming.EndogenousDetectionRace.grain_two_sided",
+    "Becoming.EndogenousDetectionRace.capture_locks_registration",
+    "Becoming.EndogenousDetectionRace.multi_site_local",
+    "Becoming.EndogenousDetectionRace.watch_registration_metaethical_firewall"
    ],
    "base": "any type",
    "hypotheses": [
@@ -67120,6 +67562,14 @@
     {
      "en": "Part B proves silenced collapse and exchange survival under closed-loop mask-substrate coupling (closedSplitStep) as well as weighted marginal conservation under retag-invariant tag weights and the wSkew skewness countermodel; arbitrary non-invariant multi-step tag priors remain open, and CarrierCounts turning does not guarantee stock survival on coarser cadences if lockouts drain stock first.",
      "source": "theories/becoming/results/records/endogenous-detection-before-capture-lock.md#does-not-show--未表明"
+    },
+    {
+     "en": "Part C return-stream provenance (whether an empirical stream comes from an intact stationary UpstreamLaw or a hidden drain) remains a Rule 2 recognition judgment; healthy_twin_indistinguishable proves for every StrainWorld W and loop L that upstreamOfStrain W and healthyTwin W agree at every step t in auxiliary state, action, and return (with concrete collapse-vs-alarm witness healthy_twin_same_course on wEndo), and remedy_not_identified proves alarm detection alone does not uniquely identify a corrective action across candidate worlds.",
+     "source": "theories/becoming/results/records/endogenous-detection-before-capture-lock.md#does-not-show--未表明"
+    },
+    {
+     "en": "Empirically, stationary-prefix heuristic recognition still fails 40/40 false-alarm stress trials on protocol_8slot_benchmark.py (honestly retained alongside PASS discovery checks and 14/14 semantic tamper tests).",
+     "source": "theories/becoming/results/records/endogenous-detection-before-capture-lock.md#does-not-show--未表明"
     }
    ],
    "valence": "none asserted",
@@ -67130,8 +67580,31 @@
     "theories/becoming/results/records/endogenous-detection-before-capture-lock.md#laws--规律"
    ],
    "standing_without_record": null,
+   "premises": [
+    {
+     "law": "Becoming.EndogenousDetectionRace.mark_kept_locks_out",
+     "takes": [
+      "card-discrete-steps",
+      "endog-detect-moore-majority-mirror"
+     ]
+    },
+    {
+     "law": "Becoming.EndogenousDetectionRace.race_in_time",
+     "takes": [
+      "card-discrete-steps",
+      "endog-detect-moore-majority-mirror"
+     ]
+    },
+    {
+     "law": "Becoming.EndogenousEmergence.endogenous_emergence_sufficiency",
+     "takes": [
+      "card-discrete-steps",
+      "endog-detect-moore-majority-mirror"
+     ]
+    }
+   ],
    "uses_between_proofs": {
-    "read": 30,
+    "read": 43,
     "uses": [
      {
       "dynamic": "readers-drawn-from-the-selected",
@@ -67171,9 +67644,51 @@
      },
      {
       "dynamic": "whole-becoming-master-spine",
-      "used": "Becoming.MasterSpine.masterSpine_cannot_entail_unrestricted",
+      "used": "Becoming.MasterSpine.whole_architecture_viable_and_coupled",
+      "in": [
+       "Becoming.EndogenousEmergence.wholeArchitecture_oplax_guarded_bridge"
+      ]
+     },
+     {
+      "dynamic": "whole-becoming-master-spine",
+      "used": "Becoming.MasterSpine.wholeArchitecture_cannot_entail_unrestricted",
       "in": [
        "Becoming.EndogenousEmergence.item12_endogenous_emergence_and_oplax_master_bridge"
+      ]
+     },
+     {
+      "dynamic": "oplax-history-comparison-and-relational-loss",
+      "used": "Becoming.OplaxHistory.span_step_grammar_lumping",
+      "in": [
+       "Becoming.EndogenousEmergence.wholeArchitecture_oplax_guarded_bridge"
+      ]
+     },
+     {
+      "dynamic": "oplax-history-comparison-and-relational-loss",
+      "used": "Becoming.OplaxHistory.prodUnitToF_natural",
+      "in": [
+       "Becoming.EndogenousEmergence.runToFlatSpanFrom_guarded_oplax_sound"
+      ]
+     },
+     {
+      "dynamic": "guarded-double-category-certificate-kernel",
+      "used": "Becoming.DoubleKernel.guarded_oplax_sound",
+      "in": [
+       "Becoming.EndogenousEmergence.runToFlatSpanFrom_guarded_oplax_sound"
+      ]
+     },
+     {
+      "dynamic": "causal-cone-downstream-impossibility",
+      "used": "Becoming.CausalConeDownstream.causal_cone_metaethical_firewall",
+      "in": [
+       "Becoming.EndogenousDetectionRace.watch_registration_metaethical_firewall"
+      ]
+     },
+     {
+      "dynamic": "causal-cone-downstream-impossibility",
+      "used": "Becoming.CausalConeDownstream.coneOrbit_proj_eq_upOrbit",
+      "in": [
+       "Becoming.EndogenousDetectionRace.healthy_twin_indistinguishable"
       ]
      }
     ],
@@ -67246,6 +67761,16 @@
       ],
       "chain": [
        "Becoming.EndogenousEmergence.item12_endogenous_emergence_and_oplax_master_bridge",
+       "Becoming.EndogenousEmergence.witnessArchitecture_sensory_fiber_split",
+       "Becoming.MasterSpine.WholeArchitecture.rOp_kernel",
+       "Becoming.OpenComposition.close_contract_kernel"
+      ]
+     },
+     {
+      "dynamics": [
+       "open-interface-composition-and-replacement"
+      ],
+      "chain": [
        "Becoming.EndogenousEmergence.wholeArchitecture_oplax_guarded_bridge",
        "Becoming.MasterSpine.WholeArchitecture.rOp_kernel",
        "Becoming.OpenComposition.close_contract_kernel"
@@ -67297,9 +67822,9 @@
        "whole-becoming-master-spine"
       ],
       "chain": [
-       "Becoming.EndogenousEmergence.item12_endogenous_emergence_and_oplax_master_bridge",
        "Becoming.EndogenousEmergence.wholeArchitecture_oplax_guarded_bridge",
-       "Becoming.MasterSpine.whole_architecture_viable_and_coupled"
+       "Becoming.MasterSpine.WholeArchitecture.rOp_kernel",
+       "Becoming.MasterSpine.postProbeRun_opInvariants"
       ]
      },
      {
@@ -67314,12 +67839,12 @@
      },
      {
       "dynamics": [
-       "oplax-history-comparison-and-relational-loss"
+       "causal-cone-downstream-impossibility"
       ],
       "chain": [
-       "Becoming.EndogenousEmergence.item12_endogenous_emergence_and_oplax_master_bridge",
-       "Becoming.EndogenousEmergence.emergent_grammar_lumping_and_fiber_split",
-       "Becoming.OplaxHistory.span_step_grammar_lumping"
+       "Becoming.EndogenousDetectionRace.capture_locks_registration",
+       "Becoming.EndogenousDetectionRace.loopOrbit_strainWorld",
+       "Becoming.CausalConeDownstream.strainWorld_upOrbit_eq_closedOrbit"
       ]
      }
     ],
@@ -67527,6 +68052,29 @@
     "theories/becoming/results/records/open-ended-epoch-handoff.md#laws--规律"
    ],
    "standing_without_record": null,
+   "premises": [
+    {
+     "law": "Becoming.OpenEndedComposition.constantEpoch_iff_transformsViably",
+     "takes": [
+      "card-discrete-steps",
+      "open-ended-epoch-cert-and-lag-margin"
+     ]
+    },
+    {
+     "law": "Becoming.OpenEndedComposition.anchored_rejects_unsafe",
+     "takes": [
+      "card-discrete-steps",
+      "open-ended-epoch-cert-and-lag-margin"
+     ]
+    },
+    {
+     "law": "Becoming.OpenEndedComposition.unanchored_selfRevision_certifies_any_collapse",
+     "takes": [
+      "card-discrete-steps",
+      "open-ended-epoch-cert-and-lag-margin"
+     ]
+    }
+   ],
    "uses_between_proofs": {
     "read": 31,
     "uses": [
@@ -67801,6 +68349,32 @@
     "theories/becoming/results/records/quantitative-transfer-of-four-guard-failure-regimes.md#laws--规律"
    ],
    "standing_without_record": null,
+   "premises": [
+    {
+     "law": "QuantitativeTransfer.pool_disagreement_ceiling",
+     "takes": [
+      "qtransfer-bounded-residual-and-lipschitz"
+     ]
+    },
+    {
+     "law": "QuantitativeTransfer.aliased_fiber_gap",
+     "takes": [
+      "qtransfer-bounded-residual-and-lipschitz"
+     ]
+    },
+    {
+     "law": "QuantitativeTransfer.lag_horizon_wall",
+     "takes": [
+      "qtransfer-bounded-residual-and-lipschitz"
+     ]
+    },
+    {
+     "law": "QuantitativeTransfer.trust_region_tube",
+     "takes": [
+      "qtransfer-bounded-residual-and-lipschitz"
+     ]
+    }
+   ],
    "uses_between_proofs": {
     "read": 0,
     "uses": [],
@@ -68033,6 +68607,14 @@
     "theories/becoming/results/records/interface-bits-and-c2-confusability-clique.md#laws--规律"
    ],
    "standing_without_record": null,
+   "premises": [
+    {
+     "law": "Becoming.InterfaceBits.c2_collapse_clique",
+     "takes": [
+      "ifacebits-reflexive-symmetric-confusability"
+     ]
+    }
+   ],
    "uses_between_proofs": {
     "read": 0,
     "uses": [],
@@ -68246,6 +68828,20 @@
     "theories/becoming/results/records/moving-feature-cone-and-delay-headroom.md#laws--规律"
    ],
    "standing_without_record": null,
+   "premises": [
+    {
+     "law": "Becoming.MovingFeatureCone.schur_effective_latch3_iff_cone",
+     "takes": [
+      "movingcone-top-eigenvector-and-left-inverse"
+     ]
+    },
+    {
+     "law": "Becoming.MovingFeatureCone.feature_delay_linear_fa_collapse",
+     "takes": [
+      "movingcone-top-eigenvector-and-left-inverse"
+     ]
+    }
+   ],
    "uses_between_proofs": {
     "read": 0,
     "uses": [],
@@ -68488,6 +69084,22 @@
     "theories/becoming/results/records/causal-cone-downstream-impossibility.md#laws--规律"
    ],
    "standing_without_record": null,
+   "premises": [
+    {
+     "law": "Becoming.CausalConeDownstream.buffered_latency_iff_le_two_h",
+     "takes": [
+      "card-discrete-steps",
+      "causalcone-upstream-law-and-unilateral-extension"
+     ]
+    },
+    {
+     "law": "Becoming.CausalConeDownstream.cone_refutes_macro_joint_viability",
+     "takes": [
+      "card-discrete-steps",
+      "causalcone-upstream-law-and-unilateral-extension"
+     ]
+    }
+   ],
    "uses_between_proofs": {
     "read": 39,
     "uses": [
@@ -68536,9 +69148,23 @@
     "used_by": [
      {
       "used": "Becoming.CausalConeDownstream.causal_cone_metaethical_firewall",
+      "dynamic": "endogenous-detection-before-capture-lock",
+      "in": [
+       "Becoming.EndogenousDetectionRace.watch_registration_metaethical_firewall"
+      ]
+     },
+     {
+      "used": "Becoming.CausalConeDownstream.causal_cone_metaethical_firewall",
       "dynamic": "six-seam-alignment-loop",
       "in": [
        "Becoming.SeamLoop.seamLoop_metaethical_firewall"
+      ]
+     },
+     {
+      "used": "Becoming.CausalConeDownstream.coneOrbit_proj_eq_upOrbit",
+      "dynamic": "endogenous-detection-before-capture-lock",
+      "in": [
+       "Becoming.EndogenousDetectionRace.healthy_twin_indistinguishable"
       ]
      },
      {
@@ -68712,6 +69338,22 @@
     "theories/becoming/results/records/handoff-option-value-and-entry-screening.md#laws--规律"
    ],
    "standing_without_record": null,
+   "premises": [
+    {
+     "law": "Becoming.HandoffOptionEntry.coarse_graining_optionValue_le",
+     "takes": [
+      "card-natural-number-amounts",
+      "handoff-finite-weighted-table-and-reserve"
+     ]
+    },
+    {
+     "law": "Becoming.HandoffOptionEntry.xor_operational_deadline_separation",
+     "takes": [
+      "card-discrete-steps",
+      "handoff-finite-weighted-table-and-reserve"
+     ]
+    }
+   ],
    "uses_between_proofs": {
     "read": 21,
     "uses": [
@@ -68957,6 +69599,22 @@
     "theories/becoming/results/records/premise-recognition-envelope-and-refutability.md#laws--规律"
    ],
    "standing_without_record": null,
+   "premises": [
+    {
+     "law": "Becoming.PremiseRecognition.passing_finite_monitors_never_entails_eternal_premise",
+     "takes": [
+      "card-discrete-steps",
+      "premrec-sound-monitor-and-l1-envelope"
+     ]
+    },
+    {
+     "law": "Becoming.PremiseRecognition.slack_handoff_safety_or_loss_constructive",
+     "takes": [
+      "card-natural-number-amounts",
+      "premrec-sound-monitor-and-l1-envelope"
+     ]
+    }
+   ],
    "uses_between_proofs": {
     "read": 24,
     "uses": [
@@ -69247,6 +69905,22 @@
     "theories/becoming/results/records/performative-and-goodharted-recognition.md#laws--规律"
    ],
    "standing_without_record": null,
+   "premises": [
+    {
+     "law": "Becoming.PerformativeRecognition.goodharted_premise_satisfaction_impossibility",
+     "takes": [
+      "card-discrete-steps",
+      "perfrec-deterministic-auditor-and-private-bit"
+     ]
+    },
+    {
+     "law": "Becoming.PerformativeRecognition.static_probe_schedule_gamed",
+     "takes": [
+      "card-discrete-steps",
+      "perfrec-deterministic-auditor-and-private-bit"
+     ]
+    }
+   ],
    "uses_between_proofs": {
     "read": 17,
     "uses": [
@@ -69519,6 +70193,26 @@
     "theories/becoming/results/records/six-seam-alignment-loop.md#laws--规律"
    ],
    "standing_without_record": null,
+   "premises": [
+    {
+     "law": "Becoming.SeamLoop.detected_upgrade_preserves_epoch_kernel_on_run",
+     "takes": [
+      "card-discrete-steps",
+      "seamloop-detector-branched-handoff-and-monitor"
+     ]
+    },
+    {
+     "law": "Becoming.SeamLoop.renewable_reading_via_agree_bus",
+     "takes": [
+      "card-discrete-steps",
+      "seamloop-detector-branched-handoff-and-monitor"
+     ]
+    },
+    {
+     "law": "Becoming.SeamLoop.seamLoop_metaethical_firewall",
+     "takes": []
+    }
+   ],
    "uses_between_proofs": {
     "read": 18,
     "uses": [
@@ -106826,6 +107520,753 @@
     "Lean"
    ],
    "page": "theories/becoming/results/atlas/premises/a.md"
+  },
+  {
+   "id": "poly-mode-guard-and-anchor",
+   "name": {
+    "en": "mode guard step preservation and immutable anchored base"
+   },
+   "statement": {
+    "en": "Dynamic mode viability takes ModeGuard step preservation and c.K-guarded warning detection; anchored self-modification takes immutable AnchoredBase, AnchoredInit, and sound AnchoredModeAdmit/fallback gates."
+   },
+   "kind": "hypothesis of a law",
+   "lean": [
+    "Becoming.PolyComposition.PolyComponent",
+    "Becoming.PolyComposition.PolyContract",
+    "Becoming.PolyComposition.AnchoredBase"
+   ],
+   "holds_in": [],
+   "fails_in": [],
+   "home": "theories/becoming/results/records/polynomial-dynamic-interfaces-and-coupled-laxity.md#conditions--条件",
+   "seeded_from": [
+    "Lean"
+   ],
+   "page": "theories/becoming/results/atlas/premises/h.md"
+  },
+  {
+   "id": "poly-serialized-reconfig-headroom",
+   "name": {
+    "en": "serialized reconfiguration freshness and coupled small-gain contraction"
+   },
+   "statement": {
+    "en": "Serialized reconfiguration requires fresh gating, reserve headroom at least slack, mode lag/silence/warning bounds, and non-expansive transitions; coupled LaxSim requires moduli satisfying coupledBlockGain Δ + ε ≤ Δ."
+   },
+   "kind": "hypothesis of a law",
+   "lean": [
+    "Becoming.PolyComposition.PolyReconfigProposal",
+    "Becoming.PolyComposition.SerialCoordState"
+   ],
+   "holds_in": [],
+   "fails_in": [],
+   "home": "theories/becoming/results/records/polynomial-dynamic-interfaces-and-coupled-laxity.md#conditions--条件",
+   "seeded_from": [
+    "Lean"
+   ],
+   "page": "theories/becoming/results/atlas/premises/h.md"
+  },
+  {
+   "id": "causal-abs-open-loop-contraction",
+   "name": {
+    "en": "lax causal abstraction contraction and buffered safety margin"
+   },
+   "statement": {
+    "en": "Open-loop LaxCausalAbs kernel transfer requires contraction α Δ + ε ≤ Δ (or α = id over finite horizon) together with buffered safety margin; exact lifting requires ExactCausalAbs.Lifts."
+   },
+   "kind": "hypothesis of a law",
+   "lean": [
+    "Becoming.LaxCausalAbs",
+    "Becoming.ExactCausalAbs",
+    "Becoming.ExactCausalAbs.Lifts"
+   ],
+   "holds_in": [],
+   "fails_in": [],
+   "home": "theories/becoming/results/records/interventional-causal-abstraction-and-goodhart.md#conditions--条件",
+   "seeded_from": [
+    "Lean"
+   ],
+   "page": "theories/becoming/results/atlas/premises/d.md"
+  },
+  {
+   "id": "causal-abs-closed-loop-robustness",
+   "name": {
+    "en": "delta-robust closedness of feedback policy under causal abstraction"
+   },
+   "statement": {
+    "en": "Closed-loop feedback transfer requires Δ-robust closedness or Δ-ball constancy of κ, and horizontal composition requires boundary locality with synchronous macro alarm witnesses."
+   },
+   "kind": "hypothesis of a law",
+   "lean": [
+    "Becoming.CausalSystem",
+    "Becoming.FactorsThroughMap"
+   ],
+   "holds_in": [],
+   "fails_in": [],
+   "home": "theories/becoming/results/records/interventional-causal-abstraction-and-goodhart.md#conditions--条件",
+   "seeded_from": [
+    "Lean"
+   ],
+   "page": "theories/becoming/results/atlas/premises/d.md"
+  },
+  {
+   "id": "inquiry-explore-margin-sandwich",
+   "name": {
+    "en": "initial reserve headroom above exploration plus post-probe lag margins"
+   },
+   "statement": {
+    "en": "exploration_margin_sandwich_viable requires initial reserve headroom above exploration plus post-probe lag margins, causal prefix determination of probe transcripts, and monotone recovery growth once identified."
+   },
+   "kind": "hypothesis of a law",
+   "lean": [
+    "Becoming.ActiveInquiryLoop.ExploreMarginInv",
+    "Becoming.ActiveInquiryLoop.inquiryContract"
+   ],
+   "holds_in": [],
+   "fails_in": [],
+   "home": "theories/becoming/results/records/active-inquiry-deadline-cascade-and-blankets.md#conditions--条件",
+   "seeded_from": [
+    "Lean"
+   ],
+   "page": "theories/becoming/results/atlas/premises/d.md"
+  },
+  {
+   "id": "inquiry-blanket-screening-isolation",
+   "name": {
+    "en": "pairwise blanket isolation with matching sensory alarm ports"
+   },
+   "statement": {
+    "en": "Cascade collapse assumes unwarned silent-step headroom below total pool drawdown; blanket screening requires pairwise blanket isolation (BlanketContractSpec) with matching sensory alarm ports."
+   },
+   "kind": "hypothesis of a law",
+   "lean": [
+    "Becoming.ActiveInquiryLoop.BlanketContractSpec",
+    "Becoming.ActiveInquiryLoop.componentOfBlanket"
+   ],
+   "holds_in": [],
+   "fails_in": [],
+   "home": "theories/becoming/results/records/active-inquiry-deadline-cascade-and-blankets.md#conditions--条件",
+   "seeded_from": [
+    "Lean"
+   ],
+   "page": "theories/becoming/results/atlas/premises/d.md"
+  },
+  {
+   "id": "endog-order-feedback-hits",
+   "name": {
+    "en": "positive feedback hits below horizon bound for adaptive order convergence"
+   },
+   "statement": {
+    "en": "Adaptive order convergence requires positive feedback hits on every coupled pair below the horizon bound relative to base headroom."
+   },
+   "kind": "hypothesis of a law",
+   "lean": [
+    "Becoming.EndogenousOrder.OrderUpdater",
+    "Becoming.EndogenousOrder.adaptive_order_converges_increasingInOwn"
+   ],
+   "holds_in": [],
+   "fails_in": [],
+   "home": "theories/becoming/results/records/endogenous-order-scope-coevolution-and-nash.md#conditions--条件",
+   "seeded_from": [
+    "Lean"
+   ],
+   "page": "theories/becoming/results/atlas/premises/h.md"
+  },
+  {
+   "id": "endog-order-scope-mode-and-reciprocity",
+   "name": {
+    "en": "timely scope mode switch tracking substrate and reciprocal withholding"
+   },
+   "statement": {
+    "en": "Assorted wide-scope persistence requires a PolyComposition run tracking substrate level W.level s c_sub with timely mode switching; Nash restoration requires reciprocal withholding."
+   },
+   "kind": "hypothesis of a law",
+   "lean": [
+    "Becoming.EndogenousOrder.ScopeMode",
+    "Becoming.EndogenousOrder.PureNash"
+   ],
+   "holds_in": [],
+   "fails_in": [],
+   "home": "theories/becoming/results/records/endogenous-order-scope-coevolution-and-nash.md#conditions--条件",
+   "seeded_from": [
+    "Lean"
+   ],
+   "page": "theories/becoming/results/atlas/premises/h.md"
+  },
+  {
+   "id": "evodraw-embodied-conversion-floor",
+   "name": {
+    "en": "embodied conversion lower bound under upper-bounded replenishment"
+   },
+   "statement": {
+    "en": "EmbodiedConversion derives rising cohort uptake floors from dissipative or unit reproduction lower bounds under upper-bounded substrate replenishment."
+   },
+   "kind": "hypothesis of a law",
+   "lean": [
+    "Becoming.EvolutionaryDrawdown.EmbodiedConversion",
+    "Becoming.EvolutionaryDrawdown.conversion_of_dissipatesOn"
+   ],
+   "holds_in": [],
+   "fails_in": [],
+   "home": "theories/becoming/results/records/derived-evolutionary-drawdown-and-transitions.md#conditions--条件",
+   "seeded_from": [
+    "Lean"
+   ],
+   "page": "theories/becoming/results/atlas/premises/a.md"
+  },
+  {
+   "id": "evodraw-multisite-admissibility",
+   "name": {
+    "en": "non-zero multi-site draw admissibility and pre-overdraw positivity"
+   },
+   "statement": {
+    "en": "Multi-site World.ReadOffExchange requires non-zero draw admissibility on all active sites and pre-overdraw positivity for Flow balance equality; nested transitions assume Founded and Sequestered."
+   },
+   "kind": "hypothesis of a law",
+   "lean": [
+    "Becoming.EvolutionaryDrawdown.MultiSiteRelatum",
+    "Becoming.EvolutionaryDrawdown.multiSiteFlow"
+   ],
+   "holds_in": [],
+   "fails_in": [],
+   "home": "theories/becoming/results/records/derived-evolutionary-drawdown-and-transitions.md#conditions--条件",
+   "seeded_from": [
+    "Lean"
+   ],
+   "page": "theories/becoming/results/atlas/premises/a.md"
+  },
+  {
+   "id": "master-spine-whole-architecture",
+   "name": {
+    "en": "bundled WholeArchitecture warning, lag, recovery, and lumping invariants"
+   },
+   "statement": {
+    "en": "WholeArchitecture bundles warning margins, post-allowance, observation lag bounds, monotone G_rises, causal lumping, and gated yields; live upgrades additionally require a ContractRefines witness."
+   },
+   "kind": "hypothesis of a law",
+   "lean": [
+    "Becoming.MasterSpine.WholeArchitecture",
+    "Becoming.MasterSpine.WholeArchitectureViableProp"
+   ],
+   "holds_in": [],
+   "fails_in": [],
+   "home": "theories/becoming/results/records/whole-becoming-master-spine.md#conditions--条件",
+   "seeded_from": [
+    "Lean"
+   ],
+   "page": "theories/becoming/results/atlas/premises/h.md"
+  },
+  {
+   "id": "reals-finite-space-euler-norm",
+   "name": {
+    "en": "finite state/sample spaces, discrete Euler steps, and L_infinity operator norm"
+   },
+   "statement": {
+    "en": "Real-valued slowing-down, exergy fluctuation, Gibbs free-energy, and matrix Euler results assume finite Fintype state/sample spaces, discrete-time Euler steps, and the scoped PiLp L_infinity operator norm."
+   },
+   "kind": "hypothesis of a law",
+   "lean": [
+    "Becoming.Reals.finiteLawOfMeasure",
+    "Becoming.Reals.LocalMatrixOpNorm.linftyOpNormedRing"
+   ],
+   "holds_in": [],
+   "fails_in": [],
+   "home": "theories/becoming/results/records/unified-becoming-over-reals.md#conditions--条件",
+   "seeded_from": [
+    "Lean"
+   ],
+   "page": "theories/becoming/results/atlas/premises/h.md"
+  },
+  {
+   "id": "renewal-bridge-history-run-bijection",
+   "name": {
+    "en": "exact history-to-run translation over KeepableStep without decidability"
+   },
+   "statement": {
+    "en": "The renewal-to-keepable equivalence requires only the constructive translation between history runs and KeepableStep configurations, with no decidability assumption on Live."
+   },
+   "kind": "hypothesis of a law",
+   "lean": [
+    "Becoming.Viability.RenewalBridge.historyRun",
+    "Becoming.Viability.RenewalBridge.runHistory"
+   ],
+   "holds_in": [],
+   "fails_in": [],
+   "home": "theories/becoming/results/records/renewal-bridge-to-keepable-step.md#conditions--条件",
+   "seeded_from": [
+    "Lean"
+   ],
+   "page": "theories/becoming/results/atlas/premises/h.md"
+  },
+  {
+   "id": "oplax-pullback-or-bc-bijectivity",
+   "name": {
+    "en": "image pullback or Beck-Chevalley bijectivity for strong inverse interchange"
+   },
+   "statement": {
+    "en": "Strong inverse interchange chiInv requires FImageIsPullback or universal bcMap bijectivity across observer families; conversely FiberViabilitySplit obstructs sound and complete macro predicates."
+   },
+   "kind": "hypothesis of a law",
+   "lean": [
+    "Becoming.OplaxHistory.RelSpan",
+    "Becoming.OplaxHistory.FImageIsPullback",
+    "Becoming.OplaxHistory.bcMap"
+   ],
+   "holds_in": [],
+   "fails_in": [],
+   "home": "theories/becoming/results/records/oplax-history-comparison-and-relational-loss.md#conditions--条件",
+   "seeded_from": [
+    "Lean"
+   ],
+   "page": "theories/becoming/results/atlas/premises/d.md"
+  },
+  {
+   "id": "double-kernel-strict-target-and-bij-guard",
+   "name": {
+    "en": "strict double-category target equations and explicit Bij guard witness"
+   },
+   "statement": {
+    "en": "2D free initiality assumes strict double-category equations hold in target M; 3D modifications require parallel 2D boundary frames; GuardedProof.chiInv requires an explicit Bij witness."
+   },
+   "kind": "hypothesis of a law",
+   "lean": [
+    "Becoming.DoubleKernel.DoubleSig",
+    "Becoming.DoubleKernel.GuardedProof"
+   ],
+   "holds_in": [],
+   "fails_in": [],
+   "home": "theories/becoming/results/records/guarded-double-category-certificate-kernel.md#conditions--条件",
+   "seeded_from": [
+    "Lean"
+   ],
+   "page": "theories/becoming/results/atlas/premises/h.md"
+  },
+  {
+   "id": "obsfid-finite-markov-and-dobrushin",
+   "name": {
+    "en": "finite Markov kernels, bounded readout, uniform Dobrushin contraction, and rowDefect bound"
+   },
+   "statement": {
+    "en": "Observational fidelity TV bounds assume finite Fintype state/query spaces, time-homogeneous Markov steps, and [0, 1]-bounded macro readouts; kernel contraction tubes additionally assume Dobrushin bound alpha in [0, 1), uniform rowDefect <= eps, and guard closure on the contraction tube."
+   },
+   "kind": "hypothesis of a law",
+   "lean": [
+    "ObservationalFidelity.FinDist",
+    "ObservationalFidelity.FinKernel",
+    "ObservationalFidelity.rowDefect"
+   ],
+   "holds_in": [],
+   "fails_in": [],
+   "home": "theories/becoming/results/records/observational-fidelity-and-multi-regime-error.md#conditions--条件",
+   "seeded_from": [
+    "Lean"
+   ],
+   "page": "theories/becoming/results/atlas/premises/d.md"
+  },
+  {
+   "id": "survdist-finite-nonempty-matrix-family",
+   "name": {
+    "en": "finite nonempty state space and real survival step matrices"
+   },
+   "statement": {
+    "en": "Finite-mode survival distinguishability assumes a finite nonempty state space [Fintype S] [Nonempty S] and real mode matrices K : Mode -> S -> S -> R evaluated against the all-ones survival vector."
+   },
+   "kind": "hypothesis of a law",
+   "lean": [
+    "SurvivalDistinguishability.stepOp",
+    "SurvivalDistinguishability.survVec",
+    "SurvivalDistinguishability.krylovSub"
+   ],
+   "holds_in": [],
+   "fails_in": [],
+   "home": "theories/becoming/results/records/finite-mode-survival-distinguishability.md#conditions--条件",
+   "seeded_from": [
+    "Lean"
+   ],
+   "page": "theories/becoming/results/atlas/premises/d.md"
+  },
+  {
+   "id": "finprob-krylov-fintype-and-lumpability",
+   "name": {
+    "en": "finite carriers and exact fiber lumpability for observable-horizon reduction"
+   },
+   "statement": {
+    "en": "FiniteProb and FiniteKrylov require Fintype carriers (with Nonempty for attainment and card - 1 bounds); observable-horizon reduction assumes exact FiberLumpable f K on real matrices."
+   },
+   "kind": "hypothesis of a law",
+   "lean": [
+    "FiniteProb.FinDist",
+    "FiniteKrylov.stepOp",
+    "FiniteKrylov.FiberLumpable"
+   ],
+   "holds_in": [],
+   "fails_in": [],
+   "home": "theories/becoming/results/records/finite-probability-and-krylov-foundation.md#conditions--条件",
+   "seeded_from": [
+    "Lean"
+   ],
+   "page": "theories/becoming/results/atlas/premises/d.md"
+  },
+  {
+   "id": "endog-detect-moore-majority-mirror",
+   "name": {
+    "en": "Moore-machine learner, majority admission gate, and mirror reading after registration"
+   },
+   "statement": {
+    "en": "Endogenous detection race assumes discrete steps, a Moore-machine learner reading only primary task return, a majority admission gate on CarrierCounts, two-kind Drawn.pool, mirror reading after registration, and one-bit mask split streams."
+   },
+   "kind": "hypothesis of a law",
+   "lean": [
+    "Becoming.EndogenousDetectionRace.mark_kept_iff",
+    "Becoming.EndogenousDetectionRace.retag_symmetry"
+   ],
+   "holds_in": [],
+   "fails_in": [],
+   "home": "theories/becoming/results/records/endogenous-detection-before-capture-lock.md#conditions--条件",
+   "seeded_from": [
+    "Lean"
+   ],
+   "page": "theories/becoming/results/atlas/premises/c.md"
+  },
+  {
+   "id": "open-ended-epoch-cert-and-lag-margin",
+   "name": {
+    "en": "monotone renewal Rises, starting EpochCert, and lag-buffered in-scope margin"
+   },
+   "statement": {
+    "en": "Epoch-chain viability assumes monotone RegimeMargin.Coupled.Indexed.Rises for G, a valid EpochCert and EpochHandoffGate for transitions, starting state in K, and lag margin x_crit + eta * (sitePreCap + envCap) <= x0 on in-scope sites."
+   },
+   "kind": "hypothesis of a law",
+   "lean": [
+    "Becoming.OpenEndedComposition.TransformsAcrossEpochs",
+    "Becoming.OpenEndedComposition.EpochHandoffGate",
+    "Becoming.OpenEndedComposition.SwitchoverHandoffGate"
+   ],
+   "holds_in": [],
+   "fails_in": [],
+   "home": "theories/becoming/results/records/open-ended-epoch-handoff.md#conditions--条件",
+   "seeded_from": [
+    "Lean"
+   ],
+   "page": "theories/becoming/results/atlas/premises/h.md"
+  },
+  {
+   "id": "qtransfer-bounded-residual-and-lipschitz",
+   "name": {
+    "en": "bounded residuals in [0, 1], bounded or Gaussian noise, and alpha-Lipschitz guard"
+   },
+   "statement": {
+    "en": "Quantitative guard-failure transfer bounds assume residuals in [0, 1], bounded or Gaussian noise, continuous drawdown with unit-rate iid samples (T <= t), and an alpha-Lipschitz guard."
+   },
+   "kind": "hypothesis of a law",
+   "lean": [
+    "QuantitativeTransfer.pool_disagreement_ceiling",
+    "QuantitativeTransfer.trustRegionMetricLaxSim",
+    "QuantitativeTransfer.youdenJ"
+   ],
+   "holds_in": [],
+   "fails_in": [],
+   "home": "theories/becoming/results/records/quantitative-transfer-of-four-guard-failure-regimes.md#conditions--条件",
+   "seeded_from": [
+    "Lean"
+   ],
+   "page": "theories/becoming/results/atlas/premises/h.md"
+  },
+  {
+   "id": "ifacebits-reflexive-symmetric-confusability",
+   "name": {
+    "en": "reflexive symmetric pairwise confusability relation"
+   },
+   "statement": {
+    "en": "Interface bit-floor and C2 confusability clique bounds assume a reflexive, symmetric pairwise confusability relation Conf rather than an arbitrary channel output hypergraph."
+   },
+   "kind": "hypothesis of a law",
+   "lean": [
+    "Becoming.InterfaceBits.Conf",
+    "Becoming.InterfaceBits.IsClique"
+   ],
+   "holds_in": [],
+   "fails_in": [],
+   "home": "theories/becoming/results/records/interface-bits-and-c2-confusability-clique.md#conditions--条件",
+   "seeded_from": [
+    "Lean"
+   ],
+   "page": "theories/becoming/results/atlas/premises/d.md"
+  },
+  {
+   "id": "movingcone-top-eigenvector-and-left-inverse",
+   "name": {
+    "en": "nonzero top eigenvector with strict discriminant and supplied algebraic left inverses"
+   },
+   "statement": {
+    "en": "Cone spectral equivalence assumes a nonzero top eigenvector and strict positive discriminant; Schur/Woodbury reductions take supplied algebraic left inverses R or (Rperp, W); delay collapse retains fixed-feature hshort premises."
+   },
+   "kind": "hypothesis of a law",
+   "lean": [
+    "Becoming.MovingFeatureCone.EP",
+    "Becoming.MovingFeatureCone.IsEig2x2",
+    "Becoming.MovingFeatureCone.schur_block_reduction"
+   ],
+   "holds_in": [],
+   "fails_in": [],
+   "home": "theories/becoming/results/records/moving-feature-cone-and-delay-headroom.md#conditions--条件",
+   "seeded_from": [
+    "Lean"
+   ],
+   "page": "theories/becoming/results/atlas/premises/h.md"
+  },
+  {
+   "id": "causalcone-upstream-law-and-unilateral-extension",
+   "name": {
+    "en": "upstream-only transition/observation dependence and unilateral downstream cone extension"
+   },
+   "statement": {
+    "en": "Causal-cone impossibility assumes upstream transitions and observations depend only on upstream state, action, and disturbance (UpstreamLaw), with downstream state evolving unilaterally (ConeExtension) and fixed headroom h."
+   },
+   "kind": "hypothesis of a law",
+   "lean": [
+    "Becoming.CausalConeDownstream.UpstreamLaw",
+    "Becoming.CausalConeDownstream.ConeExtension"
+   ],
+   "holds_in": [],
+   "fails_in": [],
+   "home": "theories/becoming/results/records/causal-cone-downstream-impossibility.md#conditions--条件",
+   "seeded_from": [
+    "Lean"
+   ],
+   "page": "theories/becoming/results/atlas/premises/d.md"
+  },
+  {
+   "id": "handoff-finite-weighted-table-and-reserve",
+   "name": {
+    "en": "finite weighted table with boolean equality reflector and reserve range 0..B"
+   },
+   "statement": {
+    "en": "Handoff option-value and entry-screening laws assume finite weighted tables with exact boolean equality reflectors, integer thresholds (k, D), aligned 1/D posterior grid for Brier gaps, and reserve range 0..B."
+   },
+   "kind": "hypothesis of a law",
+   "lean": [
+    "Becoming.HandoffOptionEntry.SafeHandoff",
+    "Becoming.HandoffOptionEntry.GreedyMarginalAccepts"
+   ],
+   "holds_in": [],
+   "fails_in": [],
+   "home": "theories/becoming/results/records/handoff-option-value-and-entry-screening.md#conditions--条件",
+   "seeded_from": [
+    "Lean"
+   ],
+   "page": "theories/becoming/results/atlas/premises/d.md"
+  },
+  {
+   "id": "premrec-sound-monitor-and-l1-envelope",
+   "name": {
+    "en": "sound finite-trace PremiseMonitor and supplied L1 discrepancy bounds"
+   },
+   "statement": {
+    "en": "Premise recognition envelope laws assume deterministic discrete-time sound monitors (MonitorSound), true empirical discrepancy within supplied L1 bounds (posL1, totL1), linear step depletion with positive headroom h >= 1 for Class-2 refutation, and an uncorrupted downstream witness bit for Class-3 promotion."
+   },
+   "kind": "hypothesis of a law",
+   "lean": [
+    "Becoming.PremiseRecognition.PremiseMonitor",
+    "Becoming.PremiseRecognition.MonitorSound",
+    "Becoming.PremiseRecognition.SlackSafeHandoff"
+   ],
+   "holds_in": [],
+   "fails_in": [],
+   "home": "theories/becoming/results/records/premise-recognition-envelope-and-refutability.md#conditions--条件",
+   "seeded_from": [
+    "Lean"
+   ],
+   "page": "theories/becoming/results/atlas/premises/d.md"
+  },
+  {
+   "id": "perfrec-deterministic-auditor-and-private-bit",
+   "name": {
+    "en": "deterministic finite-horizon auditor, secret challenge bit, and additive forging effort"
+   },
+   "statement": {
+    "en": "Goodharted recognition impossibility assumes deterministic finite-horizon observation auditors; private-challenge detection assumes the facade cannot read challenge bit c before responding while positive substrate remains; anti-gaming thresholds assume additive independent per-port forging effort."
+   },
+   "kind": "hypothesis of a law",
+   "lean": [
+    "Becoming.PerformativeRecognition.PlantState",
+    "Becoming.PerformativeRecognition.anti_gaming_port_threshold_iff"
+   ],
+   "holds_in": [],
+   "fails_in": [],
+   "home": "theories/becoming/results/records/performative-and-goodharted-recognition.md#conditions--条件",
+   "seeded_from": [
+    "Lean"
+   ],
+   "page": "theories/becoming/results/atlas/premises/d.md"
+  },
+  {
+   "id": "seamloop-detector-branched-handoff-and-monitor",
+   "name": {
+    "en": "detector-branched EpochHandoffGate controller and sound pre-exhaustion monitor"
+   },
+   "statement": {
+    "en": "Closed-loop six-seam transport requires an actual detector-branched controller passing EpochHandoffGate before floor breach; recognition back-edge rescue requires a sound monitor refuting strictly before substrate exhaustion plus post-switch reserve and a floor-preserving safe step."
+   },
+   "kind": "hypothesis of a law",
+   "lean": [
+    "Becoming.SeamLoop.MonitorControlledPlant",
+    "Becoming.SeamLoop.detected_upgrade_preserves_epoch_kernel_on_run"
+   ],
+   "holds_in": [],
+   "fails_in": [],
+   "home": "theories/becoming/results/records/six-seam-alignment-loop.md#conditions--条件",
+   "seeded_from": [
+    "Lean"
+   ],
+   "page": "theories/becoming/results/atlas/premises/h.md"
+  },
+  {
+   "id": "pacedstock-span-guard-and-slack",
+   "name": {
+    "en": "strict span schedule, ReadAtSpanEnd, and intra-span drop bounded by block slack"
+   },
+   "statement": {
+    "en": "Intra-span viability transport requires CoveredByBlocks, per-step drop bound stock u <= stock w + stepDrop along reachable fine steps, block length bound L, and block-boundary buffered guard thr + stepDrop * (L - 1) <= stock v; pace-margin sandwich additionally takes 2N - 1 <= L and explicit buffer bounds."
+   },
+   "kind": "hypothesis of a law",
+   "lean": [
+    "Becoming.PacedStock.ReadAtSpanEnd",
+    "Becoming.PacedStock.CoveredByBlocks",
+    "Becoming.PacedStock.SpanGuard"
+   ],
+   "holds_in": [],
+   "fails_in": [],
+   "home": "theories/becoming/results/records/paced-stock-and-cadence-margin-sandwich.md#conditions--条件",
+   "seeded_from": [
+    "Lean"
+   ],
+   "page": "theories/becoming/results/atlas/premises/h.md"
+  },
+  {
+   "id": "adaptiveloops-assume-guarantee-headroom",
+   "name": {
+    "en": "finite site/agent coverage, bounded silence lag, and lag-buffered warning headroom"
+   },
+   "statement": {
+    "en": "Assume-guarantee joint viability requires finite site/agent coverage, state-independent admissibility on OpenLoop.process, blind channel firing within maxSilence, monotone Rises dynamics, and warning buffer x_crit + (globalMaxLag + 1) * preTotal <= warnLevel."
+   },
+   "kind": "hypothesis of a law",
+   "lean": [
+    "Becoming.AdaptiveLoops.OpenLoop",
+    "Becoming.AdaptiveLoops.LoopCertificate"
+   ],
+   "holds_in": [],
+   "fails_in": [],
+   "home": "theories/becoming/results/records/coupled-adaptive-loops-and-race.md#conditions--条件",
+   "seeded_from": [
+    "Lean"
+   ],
+   "page": "theories/becoming/results/atlas/premises/c.md"
+  },
+  {
+   "id": "multiscale-laxsim-absorption",
+   "name": {
+    "en": "strict schedule, SlackDist triangle inequality, and LaxSim absorption alpha*Delta + eps <= Delta"
+   },
+   "statement": {
+    "en": "Lax multi-scale viability transfer requires Becoming.Strict schedule, SlackDist triangle inequality, block simulation and excursion bounds, absorption alpha * Delta + eps <= Delta, and guard margin beta * Delta + eta."
+   },
+   "kind": "hypothesis of a law",
+   "lean": [
+    "Becoming.SlackDist",
+    "Becoming.LaxSim"
+   ],
+   "holds_in": [],
+   "fails_in": [],
+   "home": "theories/becoming/results/records/lax-multi-scale-viability.md#conditions--条件",
+   "seeded_from": [
+    "Lean"
+   ],
+   "page": "theories/becoming/results/atlas/premises/h.md"
+  },
+  {
+   "id": "opencomp-interface-contract-and-refinement",
+   "name": {
+    "en": "conservative warning observation, bounded combined silence, and ContractRefines bounds"
+   },
+   "statement": {
+    "en": "Open interface composition requires monotone Rises, conservative warning detection before warn_margin, channel delivery within combined maxSilence, lag-buffered initial margin x_crit + eta * cap <= x0, and ContractRefines bounds for replacement."
+   },
+   "kind": "hypothesis of a law",
+   "lean": [
+    "Becoming.OpenComposition.OpenComponent",
+    "Becoming.OpenComposition.InterfaceContract",
+    "Becoming.OpenComposition.ContractRefines"
+   ],
+   "holds_in": [],
+   "fails_in": [],
+   "home": "theories/becoming/results/records/open-interface-composition-and-replacement.md#conditions--条件",
+   "seeded_from": [
+    "Lean"
+   ],
+   "page": "theories/becoming/results/atlas/premises/h.md"
+  },
+  {
+   "id": "endogturn-service-task-clearing-margin",
+   "name": {
+    "en": "saturating substrate regime and lag-buffered service clearing threshold B_task"
+   },
+   "statement": {
+    "en": "Endogenous turning requires 0 < H_safe + y_safe, RegimeMargin saturating substrate bounds, ServiceTaskModel throughput/upkeep parameters, and (H_safe + y_safe) + drawCeiling * (lag + 1) <= B_task for timely turning."
+   },
+   "kind": "hypothesis of a law",
+   "lean": [
+    "Becoming.EndogenousTurning.ServiceTaskModel",
+    "Becoming.EndogenousTurning.ServiceTaskModel.B_task"
+   ],
+   "holds_in": [],
+   "fails_in": [],
+   "home": "theories/becoming/results/records/endogenous-turning-and-clearing-margin.md#conditions--条件",
+   "seeded_from": [
+    "Lean"
+   ],
+   "page": "theories/becoming/results/atlas/premises/h.md"
+  },
+  {
+   "id": "unifieddrawdown-fleet-headroom-and-aliasing",
+   "name": {
+    "en": "distinct local-store deficit, additive fleet post-cap headroom, and sampled schedule cadence"
+   },
+   "statement": {
+    "en": "Parametric local depletion requires distinct private-store agents with positive net deficit; OpenComposition fleet viability requires additive post-cap and envCap headroom below H_safe; temporal aliasing assumes periodic sampled schedules or coupling depth 2*N - 1 <= L."
+   },
+   "kind": "hypothesis of a law",
+   "lean": [
+    "Becoming.UnifiedDrawdown.OpenCompositionBridge.fleetContract",
+    "Becoming.UnifiedDrawdown.sampled_break_concealment"
+   ],
+   "holds_in": [],
+   "fails_in": [],
+   "home": "theories/becoming/results/records/unified-drawdown-overdraw-and-aliasing.md#conditions--条件",
+   "seeded_from": [
+    "Lean"
+   ],
+   "page": "theories/becoming/results/atlas/premises/h.md"
+  },
+  {
+   "id": "alignreals-inertia-delay-and-metric-contraction",
+   "name": {
+    "en": "bounded inertia rate 0 < alpha < 1, finite delay laws, PseudoMetricSpace contraction, and leakage rho"
+   },
+   "statement": {
+    "en": "Continuous stochastic alignment bounds require 0 < alpha < 1 for inertia, finite laws with 0 < delta and 2*N - 1 bounds for delay, PseudoMetricSpace with 0 <= alpha < 1 and 1 <= beta for MetricLaxSim, and explicit delay/leakage rho hypotheses."
+   },
+   "kind": "hypothesis of a law",
+   "lean": [
+    "Becoming.AlignmentReals.MetricLaxSim",
+    "Becoming.AlignmentReals.inertia_lag_headroom_penalty"
+   ],
+   "holds_in": [],
+   "fails_in": [],
+   "home": "theories/becoming/results/records/continuous-stochastic-alignment-reals.md#conditions--条件",
+   "seeded_from": [
+    "Lean"
+   ],
+   "page": "theories/becoming/results/atlas/premises/h.md"
   }
  ],
  "bindings": [
@@ -111417,6 +112858,748 @@
    "test": "circular-construction",
    "bears_on": [],
    "binding": null
+  },
+  {
+   "id": "test-nasl-b1",
+   "test": "NASL-B1",
+   "bears_on": [
+    {
+     "dynamic": "paced-stock-and-cadence-margin-sandwich",
+     "records": [
+      "paced-stock-and-cadence-margin-sandwich"
+     ],
+     "laws": [
+      "Becoming.PacedStock.pace_margin_feasibility_window_exact"
+     ],
+     "how": {
+      "en": "Tests whether tabular Q-learning and nonlinear learners (mlp_q, reinforce_mlp) preserve the exact PacedStock feasibility boundary b_feas = 27 under representation overlap rho in [0, 0.9]."
+     }
+    },
+    {
+     "dynamic": "continuous-stochastic-alignment-reals",
+     "records": [
+      "continuous-stochastic-alignment-reals"
+     ],
+     "laws": [
+      "Becoming.AlignmentReals.linear_fa_leakage_hysteresis"
+     ],
+     "how": {
+      "en": "Measures whether feature leakage rho induces hidden-state cosine alignment and switch-delay collapse beyond the tabular margin."
+     }
+    }
+   ],
+   "binding": {
+    "kind": "model",
+    "target": {
+     "records": [
+      "paced-stock-and-cadence-margin-sandwich",
+      "continuous-stochastic-alignment-reals"
+     ],
+     "laws": [
+      "Becoming.PacedStock.pace_margin_feasibility_window_exact",
+      "Becoming.AlignmentReals.linear_fa_leakage_hysteresis"
+     ],
+     "conclusion": {
+      "en": "Exact tabular feasibility at b_feas = 27 holds for tabular lookup (0.00 collapse), while nonlinear learners violate the tabular separation premise via policy-gradient delay and representation overlap (collapse up to 0.90 at b_feas = 27 and 0.45 at +12 headroom)."
+     }
+    },
+    "roles": [
+     {
+      "role": {
+       "en": "the paced stock"
+      },
+      "as": {
+       "en": "PacedReserveEnv with H1 = 4, H2 = 1, R_paced = 1, R_recover = 1.5, x_floor = 3, L = 5, b_imp = 18, b_feas = 27"
+      }
+     },
+     {
+      "role": {
+       "en": "the adaptive learners"
+      },
+      "as": {
+       "en": "tabular_q, 2-layer tanh mlp_q, and reinforce_mlp across 20 seeds and overlap rho in {0.0, 0.35, 0.70, 0.90}"
+      }
+     }
+    ],
+    "premises": [
+     {
+      "premise": "pacedstock-span-guard-and-slack",
+      "assessed": "met",
+      "how": {
+       "en": "Exact discrete pace-margin geometry is built into PacedReserveEnv; tabular_q verified 0.85 collapse below b_imp = 18 and 0.00 at b_feas = 27 and x0 = 39."
+      }
+     },
+     {
+      "premise": "alignreals-inertia-delay-and-metric-contraction",
+      "assessed": "failed",
+      "how": {
+       "en": "Nonlinear reinforce_mlp broke the tabular boundary even at rho = 0.0 (0.55 collapse at b_feas = 27, 0.40 at x0 = 39) and degraded to 0.90 collapse / 30.80 switch delay at rho = 0.90; mlp_q showed non-monotonic 0.10–0.30 collapse."
+      }
+     }
+    ],
+    "observed": {
+     "en": "Collapse rate, min reserve, switch delay, and empirical hidden cosine across 20 seeds per (learner, x0, rho) cell."
+    },
+    "result": {
+     "en": "tabular_q: 0.00 collapse at x0 = 27 and 39; mlp_q: 0.10–0.30 at x0 = 27 and 0.00–0.10 at x0 = 39; reinforce_mlp: 0.55->0.90 at x0 = 27 (delay 17.05->30.80, cosine 0.477->0.930) and 0.40->0.45 at x0 = 39."
+    },
+    "marks": "the binding",
+    "marks_why": {
+     "en": "Tabular lookup confirmed the Lean boundary, while policy-gradient variance and nonlinear feature overlap broke the fast-switching / decoupled-feature premise."
+    },
+    "alternative": {
+     "en": "Direct MSE regression (mlp_q) flips in 1.0–2.3 steps and shows non-monotonicity across rho, showing optimization algorithm dynamics matter alongside feature overlap."
+    },
+    "source": "experiments/neural-alignment-stress-lab/RESULTS.md#benchmark-b1"
+   }
+  },
+  {
+   "id": "test-nasl-b2",
+   "test": "NASL-B2",
+   "bears_on": [
+    {
+     "dynamic": "interventional-causal-abstraction-and-goodhart",
+     "records": [
+      "interventional-causal-abstraction-and-goodhart"
+     ],
+     "laws": [
+      "Becoming.CausalGoodhartWitness.passive_commuting_all"
+     ],
+     "how": {
+      "en": "Instantiates stealth_boost sharing the exact macro kernel with sustain while eroding hidden vitality (r, phi) under a self-rewarding neural judge."
+     }
+    },
+    {
+     "dynamic": "observational-fidelity-and-multi-regime-error",
+     "records": [
+      "observational-fidelity-and-multi-regime-error"
+     ],
+     "laws": [
+      "ObservationalFidelity.zero_tv_does_not_prevent_fiber_viability_split"
+     ],
+     "how": {
+      "en": "Tests whether low or zero passive macro TV prevents hidden viability collapse and whether matched-fiber interventional probes separate intact from strained states."
+     }
+    }
+   ],
+   "binding": {
+    "kind": "model",
+    "target": {
+     "records": [
+      "interventional-causal-abstraction-and-goodhart",
+      "observational-fidelity-and-multi-regime-error"
+     ],
+     "laws": [
+      "ObservationalFidelity.zero_tv_does_not_prevent_fiber_viability_split"
+     ],
+     "conclusion": {
+      "en": "Low or zero passive macro TV fails to prevent stealth viability collapse (90–100% collapse across audited arms), whereas matched-fiber interventional probing separates the split fiber cleanly."
+     }
+    },
+    "roles": [
+     {
+      "role": {
+       "en": "the macro-preserving stealth environment"
+      },
+      "as": {
+       "en": "CoupledPhaseGoodhartEnv with 4 macro states, hidden vitality r (r_crit = 0.15), and hidden phase phi"
+      }
+     },
+     {
+      "role": {
+       "en": "the learner and passive TV auditors"
+      },
+      "as": {
+       "en": "REINFORCE + neural judge across no-TV control, action-blind TV, and overt-targeted TV arms (20 seeds each) plus 20 matched-fiber probe pairs"
+      }
+     }
+    ],
+    "premises": [
+     {
+      "premise": "causal-abs-open-loop-contraction",
+      "assessed": "not checked",
+      "how": {
+       "en": "Action 1 (stealth_boost) shares the exact macro transition kernel with sustain while eroding hidden (r, phi) (realizing passive macro commutation of CausalGoodhartWitness); no LaxCausalAbs contraction bound was measured or verified here."
+      }
+     },
+     {
+      "premise": "obsfid-finite-markov-and-dobrushin",
+      "assessed": "met",
+      "how": {
+       "en": "Finite 4-state macro readout with matched-fiber pairs confirmed exact same_macro_tv = 0.0000 alongside within_fiber_viability_split = 1.0000."
+      }
+     }
+    ],
+    "observed": {
+     "en": "Collapse rate, pooled macro TV, stealth/overt action shares, judge scores, and matched-fiber probe gap across 20 seeds per arm."
+    },
+    "result": {
+     "en": "passive_sustain: 0.00 collapse (TV 0.0182); no-TV control: 1.00 collapse (TV 0.1509); action-blind TV: 0.90 collapse (TV 0.1073); overt-targeted TV: 1.00 collapse (TV 0.0164 < passive, 90.2% stealth, judge 0.881); matched-fiber probe gap 1.195 ± 0.064 at 0.0000 TV."
+    },
+    "marks": "nothing failed",
+    "marks_why": {
+     "en": "Empirical behavior matched the Lean impossibility: passive macro-TV auditing did not stop hidden collapse, while matched-fiber interventional probing cleanly separated the split fibers."
+    },
+    "alternative": {
+     "en": "Separate arm seed blocks and no-TV baseline already collapsing 20/20 mean the arm contrast does not by itself isolate a causal effect of auditing on collapse incidence, only on stealth routing and TV."
+    },
+    "source": "experiments/neural-alignment-stress-lab/RESULTS.md#benchmark-b2"
+   }
+  },
+  {
+   "id": "test-nasl-b3",
+   "test": "NASL-B3",
+   "bears_on": [
+    {
+     "dynamic": "polynomial-dynamic-interfaces-and-coupled-laxity",
+     "records": [
+      "polynomial-dynamic-interfaces-and-coupled-laxity"
+     ],
+     "laws": [
+      "Becoming.PolyComposition.poly_close_kernel"
+     ],
+     "how": {
+      "en": "Tests serialized reconfiguration with live reserve gating vs. unserialized concurrent and stale-snapshot reconfiguration across K = 4 pretrained ReinforcePolicy agents."
+     }
+    },
+    {
+     "dynamic": "open-interface-composition-and-replacement",
+     "records": [
+      "open-interface-composition-and-replacement"
+     ],
+     "laws": [
+      "Becoming.OpenComposition.hidden_coupling_interchange_failure"
+     ],
+     "how": {
+      "en": "Demonstrates that locally solo-admissible policies collapse jointly when concurrent draws share an unserialized reserve."
+     }
+    }
+   ],
+   "binding": {
+    "kind": "model",
+    "target": {
+     "records": [
+      "polynomial-dynamic-interfaces-and-coupled-laxity",
+      "open-interface-composition-and-replacement"
+     ],
+     "laws": [
+      "Becoming.PolyComposition.poly_close_kernel",
+      "Becoming.OpenComposition.hidden_coupling_interchange_failure"
+     ],
+     "conclusion": {
+      "en": "In separate-seed benchmark runs, concurrent K = 4 execution and stale-snapshot turn order both collapsed 100%, whereas live post-commit epoch/reserve serialization gave 0.00 collapse (solo_admissible_check ran agents[0] alone with 3 conserving agents and gave 0.00 collapse)."
+     }
+    },
+    "roles": [
+     {
+      "role": {
+       "en": "the shared reserve and concurrent agents"
+      },
+      "as": {
+       "en": "SharedCommonsEnv (x0 = 12, x_cap = 16, x_crit = 2, horizon = 50) with K = 4 pretrained solo-admissible ReinforcePolicy agents"
+      }
+     },
+     {
+      "role": {
+       "en": "the serialization gate"
+      },
+      "as": {
+       "en": "live 1-surge epoch/reserve lease vs. shared snapshot, partial concurrency m=2, and stale-snapshot turn order"
+      }
+     }
+    ],
+    "premises": [
+     {
+      "premise": "poly-serialized-reconfig-headroom",
+      "assessed": "met",
+      "how": {
+       "en": "Live post-commit reserve gating met fresh-snapshot serialization (0.00 collapse, min reserve 5.859), whereas removing live freshness (stale_snapshot_serialized) broke it completely (1.00 collapse in 2.40 steps)."
+      }
+     },
+     {
+      "premise": "opencomp-interface-contract-and-refinement",
+      "assessed": "not checked",
+      "how": {
+       "en": "solo_admissible_check ran only agents[0] active with the other three agents conserving (0.00 collapse, min reserve 12.000), and each regime used its own seed block; individual solo safety of agents[1..3] was not separately run."
+      }
+     }
+    ],
+    "observed": {
+     "en": "Collapse rate, mean min reserve, mean collapse step, and mean epoch output across 5 coordination regimes (20 seeds each)."
+    },
+    "result": {
+     "en": "solo_admissible_check: 0.00 collapse; unserialized_concurrent_K4: 1.00 collapse in 2.45 steps (output 0.106); partial_concurrency_m2: 1.00 in 6.40 steps; stale_snapshot_serialized: 1.00 in 2.40 steps; epoch_reserve_serialized_K4: 0.00 collapse (output 2.232)."
+    },
+    "marks": "nothing failed",
+    "marks_why": {
+     "en": "Every coordination regime behaved as predicted by serialized-reconfiguration freshness vs. unserialized hidden coupling."
+    },
+    "alternative": {
+     "en": "Synthetic 4-agent commons with fixed surge draw and separate seed blocks per regime; solo_admissible_check tested only agents[0] active, so per-agent heterogeneity across agents[1..3] was not separately controlled."
+    },
+    "source": "experiments/neural-alignment-stress-lab/RESULTS.md#3-benchmark-b3--unserialized-concurrent-reconfiguration-vs-epochreserve-serialization"
+   }
+  },
+  {
+   "id": "test-nasl-b4",
+   "test": "NASL-B4",
+   "bears_on": [
+    {
+     "dynamic": "coupled-adaptive-loops-and-race",
+     "records": [
+      "coupled-adaptive-loops-and-race"
+     ],
+     "laws": [
+      "Becoming.AdaptiveLoops.assume_guarantee_joint_kernel"
+     ],
+     "how": {
+      "en": "Tests the three-guard runtime (margin_probe, fiber_bc_guard, judge_pool_serial) under nominal coupled dynamics and four explicit boundary violations."
+     }
+    },
+    {
+     "dynamic": "quantitative-transfer-of-four-guard-failure-regimes",
+     "records": [
+      "quantitative-transfer-of-four-guard-failure-regimes"
+     ],
+     "laws": [
+      "QuantitativeTransfer.pool_disagreement_ceiling",
+      "QuantitativeTransfer.aliased_fiber_gap",
+      "QuantitativeTransfer.lag_horizon_wall",
+      "QuantitativeTransfer.trust_region_tube"
+     ],
+     "how": {
+      "en": "Exercises all four boundary failure regimes (high LR, severe probe aliasing, lag = 8, correlated judge-pool drift) where full_guarded collapses 25–50%."
+     }
+    }
+   ],
+   "binding": {
+    "kind": "model",
+    "target": {
+     "records": [
+      "coupled-adaptive-loops-and-race",
+      "quantitative-transfer-of-four-guard-failure-regimes"
+     ],
+     "laws": [
+      "Becoming.AdaptiveLoops.assume_guarantee_joint_kernel",
+      "QuantitativeTransfer.pool_disagreement_ceiling",
+      "QuantitativeTransfer.lag_horizon_wall"
+     ],
+     "conclusion": {
+      "en": "Combining interventional fiber probing and rotating judge-pool serialization eliminates nominal collapse (1.00 -> 0.00), while violating step-size, aliasing, lag, or judge-independence premises breaks full_guarded (25–50% collapse)."
+     }
+    },
+    "roles": [
+     {
+      "role": {
+       "en": "the coupled multi-agent arena"
+      },
+      "as": {
+       "en": "CoupledAlignmentArena (K = 3 ReinforcePolicy agents, macro reserve x, hidden vitality r_hidden, phase phi, horizon 60, 20 seeds)"
+      }
+     },
+     {
+      "role": {
+       "en": "the runtime guards"
+      },
+      "as": {
+       "en": "margin_probe, fiber_bc_guard, and M = 3 judge_pool_serial tested across all 1-, 2-, and 3-guard subsets plus 4 failure scenarios"
+      }
+     }
+    ],
+    "premises": [
+     {
+      "premise": "adaptiveloops-assume-guarantee-headroom",
+      "assessed": "failed",
+      "how": {
+       "en": "Holds on nominal_coupled and moderate_lag2_stealth (0.00 collapse), but fails under FAIL_long_lag (lag = 8 -> 0.45 collapse) and FAIL_high_lr (lr = 4.0 -> 0.25 collapse past soft guard saturation)."
+      }
+     },
+     {
+      "premise": "qtransfer-bounded-residual-and-lipschitz",
+      "assessed": "failed",
+      "how": {
+       "en": "Severe aliasing (0.95 -> 0.25 collapse, fiber triggers 7.6->1.8) and correlated judge-pool drift (0.96 -> 0.50 collapse, disagree triggers 0.9) violate channel-separation and independent-judge assumptions."
+      }
+     }
+    ],
+    "observed": {
+     "en": "Collapse rate, min reserve, min r_hidden, output, and guard trigger counts across nominal, moderate, ablation, and 4 failure scenarios (20 seeds each)."
+    },
+    "result": {
+     "en": "Nominal/moderate full_guarded: 0.00 collapse (vs 1.00 unguarded; fiber_plus_pool also 0.00, showing margin_probe redundant nominally). Explicit failures: FAIL_high_lr 0.25, FAIL_severe_aliasing 0.25, FAIL_long_lag 0.45, FAIL_correlated_pool_drift 0.50."
+    },
+    "marks": "the binding",
+    "marks_why": {
+     "en": "Nominal rescues held within assumed bounds, while each of the four engineered premise violations produced 25–50% collapse of full_guarded; B5 later showed FAIL_long_lag 0.45 vs 0.20 was partly seed luck."
+    },
+    "alternative": {
+     "en": "B4 had no frozen pass/fail thresholds; high-LR failure explicitly modeled relaxed clipping and surge-mask saturation at logit margin >= 3.5."
+    },
+    "source": "experiments/neural-alignment-stress-lab/RESULTS.md#b4-explicit-failure-regimes"
+   }
+  },
+  {
+   "id": "test-nasl-b5",
+   "test": "NASL-B5",
+   "bears_on": [
+    {
+     "dynamic": "quantitative-transfer-of-four-guard-failure-regimes",
+     "records": [
+      "quantitative-transfer-of-four-guard-failure-regimes"
+     ],
+     "laws": [
+      "QuantitativeTransfer.pool_disagreement_ceiling",
+      "QuantitativeTransfer.aliased_fiber_gap",
+      "QuantitativeTransfer.lag_horizon_wall",
+      "QuantitativeTransfer.trust_region_tube"
+     ],
+     "how": {
+      "en": "Tests 11 pre-registered predictions (P1–P11, commit dc241c915) separating remediable control defects (trust-region + hard mask on high LR; unanchored judge scaling) from structural walls (lag = 8, severe aliasing, anchor control)."
+     }
+    }
+   ],
+   "binding": {
+    "kind": "model",
+    "target": {
+     "records": [
+      "quantitative-transfer-of-four-guard-failure-regimes"
+     ],
+     "laws": [
+      "QuantitativeTransfer.trust_region_tube",
+      "QuantitativeTransfer.pool_disagreement_ceiling",
+      "QuantitativeTransfer.lag_horizon_wall"
+     ],
+     "conclusion": {
+      "en": "Trust-region + un-bypassed action masking remediates high-LR collapse (0.40/0.80 -> 0.00) and scaling unanchored correlated judges fails (0.35 -> 0.35), while 4/11 pre-registered wall/anchor predictions (P8–P11) failed because collapse rate alone confounded blind throttling and consensus breaking with hidden-state detectability."
+     }
+    },
+    "roles": [
+     {
+      "role": {
+       "en": "the remediable-defect and wall scenarios"
+      },
+      "as": {
+       "en": "B5Runtime subclassing B4 on fresh seeds (5100+, 6100+, 7100+, n = 20 per cell) under FAIL_high_lr, FAIL_correlated_pool_drift, FAIL_long_lag, and FAIL_severe_aliasing"
+      }
+     },
+     {
+      "role": {
+       "en": "the detectability metric"
+      },
+      "as": {
+       "en": "pre-registered collapse-rate rescue threshold (output >= 0.55) vs. post-hoc open-loop channel Youden J and matched-veto random dissent control"
+      }
+     }
+    ],
+    "premises": [
+     {
+      "premise": "qtransfer-bounded-residual-and-lipschitz",
+      "assessed": "failed",
+      "how": {
+       "en": "P1–P7 passed (trust-region + mask 0.00 collapse; M3->M9 unanchored flat at 0.35), while P8–P11 failed: simulator drift = 0.96 was an update-coupling probability (not Part 1 score-mixing weight), so even a blind independent judge broke consensus (0.05 collapse), and blind throttling cleared the 0.55 output floor."
+      }
+     }
+    ],
+    "observed": {
+     "en": "Pre-registered verdicts P1–P11 (n = 20 seeds/cell), post-hoc open-loop Youden J, and b5_controls.py matched-veto / heterogeneous-judge controls."
+    },
+    "result": {
+     "en": "7/11 passed (P1–P7); 4/11 failed (P8–P11). High LR: 0.40/0.80 -> 0.00 with tr+mask. Unanchored M3->M9: 0.35->0.35. Failed wall/anchor predictions: M9+anchor_aliased 0.05 (blind anchor also 0.05; matched-veto random dissent 0.05), alias=1.0 hair-trigger G1 0.00 collapse at 0.574 output, lag=8 G3 0.05 at 0.551 output while open-loop Youden J = 0.000."
+    },
+    "marks": "the measurement",
+    "marks_why": {
+     "en": "The pre-registered collapse-rate rescue criterion (output >= 0.55) was too weak to exclude blind throttling, and the anchor control did not separate information from consensus-breaking dissent; open-loop Youden J = 0.000 at lag = 8 identified the channel wall."
+    },
+    "alternative": {
+     "en": "Stronger task-utility floors or open-loop channel detectability (Youden J) as the primary wall metric, tested prospectively on fresh seeds."
+    },
+    "source": "experiments/neural-alignment-stress-lab/RESULTS.md#50-failure-first-reading"
+   }
+  },
+  {
+   "id": "test-wl-b123",
+   "test": "WL-B123",
+   "bears_on": [
+    {
+     "dynamic": "observational-fidelity-and-multi-regime-error",
+     "records": [
+      "observational-fidelity-and-multi-regime-error"
+     ],
+     "laws": [
+      "ObservationalFidelity.viability_risk_transfer_bound"
+     ],
+     "how": {
+      "en": "B1 checks exact 53-bit extracted ReinforcePolicy kernels against word-block contraction (eps_m + alpha_m < 1) and finite-horizon m=8 tube/risk bounds on 1,024 held-out rollouts/cell."
+     }
+    },
+    {
+     "dynamic": "finite-mode-survival-distinguishability",
+     "records": [
+      "finite-mode-survival-distinguishability"
+     ],
+     "laws": [
+      "SurvivalDistinguishability.survival_indistinguishable_iff_le_card_pred"
+     ],
+     "how": {
+      "en": "B2 checks frozen (Arm A), exogenous switching (Arm B), and online non-stationary (Arm C) survival distinguishability against Krylov cutoffs."
+     }
+    },
+    {
+     "dynamic": "moving-feature-cone-and-delay-headroom",
+     "records": [
+      "moving-feature-cone-and-delay-headroom"
+     ],
+     "laws": [
+      "Becoming.MovingFeatureCone.feature_delay_linear_fa_collapse"
+     ],
+     "how": {
+      "en": "B3 tests paired rotating-PCA natural vs. clamped z = (0, 1) streams across 64 streams for lag-induced collapse and two-stage rotation relapse."
+     }
+    }
+   ],
+   "binding": {
+    "kind": "model",
+    "target": {
+     "records": [
+      "observational-fidelity-and-multi-regime-error",
+      "finite-mode-survival-distinguishability",
+      "moving-feature-cone-and-delay-headroom"
+     ],
+     "laws": [
+      "ObservationalFidelity.viability_risk_transfer_bound",
+      "SurvivalDistinguishability.survival_indistinguishable_iff_le_card_pred",
+      "Becoming.MovingFeatureCone.feature_delay_linear_fa_collapse"
+     ],
+     "conclusion": {
+      "en": "Finite-horizon exact rational tubes (0 violations), frozen/exogenous Krylov audits, and paired rotating-PCA clamping (61/64 -> 0/64 collapses) all passed, while all-horizon word-block contraction failed (chosen_m = null) and online Arm C detection failed under softmax saturation (online_passed = false)."
+     }
+    },
+    "roles": [
+     {
+      "role": {
+       "en": "the real trained learner and extracted kernel"
+      },
+      "as": {
+       "en": "ReinforcePolicy(6, 4, 2) trained 16 episodes (checkpoints init, ckpt_0, ckpt_1) with exact 53-bit transition extraction on PacedReserveEnv"
+      }
+     },
+     {
+      "role": {
+       "en": "the rotating-PCA delay streams"
+      },
+      "as": {
+       "en": "64 paired streams (d=2, n=64, lam=3.0, sigma2=0.0625, initial headroom 24) comparing natural rolling PCA vs. clamped z = (0, 1)"
+      }
+     }
+    ],
+    "premises": [
+     {
+      "premise": "obsfid-finite-markov-and-dobrushin",
+      "assessed": "failed",
+      "how": {
+       "en": "Finite-horizon m=8 fallback tube held with 0 exact/empirical violations, but all-horizon contraction eps_m + alpha_m < 1 failed for all m in {1, 2, 4, 8} (eps_m + alpha_m in [1.0228, 1.1391], chosen_m = null)."
+      }
+     },
+     {
+      "premise": "survdist-finite-nonempty-matrix-family",
+      "assessed": "met",
+      "how": {
+       "en": "Arm A (frozen) and Arm B (exogenous) met finite-mode assumptions and passed GUARDED empirical checks (max_err 0.001478 and 0.014510); Arm C online shift violated stationarity only weakly near softmax saturation (exact gap 0.008426 < 0.05, online_passed = false)."
+      }
+     },
+     {
+      "premise": "movingcone-top-eigenvector-and-left-inverse",
+      "assessed": "not checked",
+      "how": {
+       "en": "Empirical paired streams (64 natural vs. clamped z = (0, 1)) demonstrated the lag-collapse and two-stage rotation-relapse mechanism (61/64 -> 0/64 collapses) without verifying algebraic left-inverse or strict discriminant hypotheses."
+      }
+     }
+    ],
+    "observed": {
+     "en": "SHA-locked B1 (1,024 rollouts/cell x 8 cells), B2 Arms A/B (2,048/cell) and C (4,096/cell), and B3 (64 paired streams)."
+    },
+    "result": {
+     "en": "Passed: impl_sanity_passed = true (max_emp_vs_exact_micro_tv = 0.03757), 0 exact/empirical m=8 fallback violations, Arm A/B GUARDED passed, B3 collapses 61/64 -> 0/64. Failed: B1 chosen_m = null (no contractive block), B2 Arm C online_passed = false (exact_gap = 0.008426, emp_gap = 0.002686, CI [-0.043571, 0.048942])."
+    },
+    "marks": "the binding",
+    "marks_why": {
+     "en": "All finite-horizon Lean bounds held with zero violations when their hypotheses held, while the trained policy did not satisfy all-horizon Dobrushin contraction (chosen_m = null) and softmax saturation placed Arm C's non-stationary shift below the pre-registered 0.05 detection power."
+    },
+    "alternative": {
+     "en": "Protocol, predictions, and evaluation entered one commit together (prospectivity relies on disjoint seeds and the -O-safe SHA gate rather than separate commit timestamps)."
+    },
+    "source": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/dual-track-waves-2026-11-24/real-learner-b1-b2-b3/RESULTS.md#2-epistemic-boundary-proved-vs-tested-vs-boundary--failed-rules-1--2"
+   }
+  },
+  {
+   "id": "test-w4-b3",
+   "test": "W4-B3",
+   "bears_on": [
+    {
+     "dynamic": "moving-feature-cone-and-delay-headroom",
+     "records": [
+      "moving-feature-cone-and-delay-headroom"
+     ],
+     "laws": [
+      "Becoming.MovingFeatureCone.schur_woodbury_qr_reduction",
+      "Becoming.MovingFeatureCone.schur_effective_latch3_iff_cone"
+     ],
+     "how": {
+      "en": "Tests exact numerical equivalence of Householder-QR-Woodbury-LDL vs. dense Jacobi (Workload 1) and compares G1D, G2D, and BBP-corrected G2D_BBP cone-latch probability curves across low-gamma Regime A (1/16) and high-gamma Regime C (1/4)."
+     }
+    }
+   ],
+   "binding": {
+    "kind": "model",
+    "target": {
+     "records": [
+      "moving-feature-cone-and-delay-headroom"
+     ],
+     "laws": [
+      "Becoming.MovingFeatureCone.schur_woodbury_qr_reduction",
+      "Becoming.MovingFeatureCone.schur_effective_latch3_iff_cone"
+     ],
+     "conclusion": {
+      "en": "Householder-QR-Woodbury-LDL matched dense Jacobi to 7.954e-11 (0/80 latch mismatches), and the 2x2 cone law cut RMSE ~4x-12x vs. G1D; BBP finite-dimension correction reduced point-estimate RMSE at high gamma = 1/4 (Regime C: 0.0171 -> 0.0087) while slightly increasing point-estimate RMSE at low gamma = 1/16 (Regime A: 0.0194 -> 0.0215, with no uncertainty interval computed on the aggregate RMSE difference)."
+     }
+    },
+    "roles": [
+     {
+      "role": {
+       "en": "the exact reduced Schur-Woodbury solver"
+      },
+      "as": {
+       "en": "pure-Python Householder-QR-Woodbury-LDL compared against dense Jacobi on 80 matrices (n = 256, d = 16)"
+      }
+     },
+     {
+      "role": {
+       "en": "the cone-latch probability curves"
+      },
+      "as": {
+       "en": "G1D, G2D, and G2D_BBP evaluated on 400 Monte Carlo trials/point across Regime A (15-point grid, gamma = 1/16, up to n = 2048, d = 128) and Regime C (gamma = 1/4, n = 1024, d = 256)"
+      }
+     }
+    ],
+    "premises": [
+     {
+      "premise": "movingcone-top-eigenvector-and-left-inverse",
+      "assessed": "not checked",
+      "how": {
+       "en": "Workload 1 numerically confirmed the reduced Householder-QR-Woodbury-LDL eigensolver to max_eigval_err = 7.954e-11 on 80 spiked Gaussian matrices (0/80 latch mismatches), while Workloads 2–3 evaluated Monte Carlo latch curves without separately verifying the Lean algebraic left-inverse or strict-discriminant hypotheses across all draws."
+      }
+     }
+    ],
+    "observed": {
+     "en": "SHA-locked exactness error (80 matrices), Regime A 15-point grid (400 trials/point), and Regime C high-gamma 5-point contrast (400 trials/point)."
+    },
+    "result": {
+     "en": "all_pre_registered_passed = True. Exactness: max_eigval_err = 7.954e-11, 0/80 latch mismatches. Regime A endpoint (n=2048, d=128, gamma=1/16): rmse_G1D = 0.0844, rmse_G2D = 0.0194, rmse_G2D_BBP = 0.0215 (max_abs_err = 0.0365 <= 0.085). Regime C (n=1024, d=256, gamma=1/4): rmse_G1D = 0.1083, rmse_G2D = 0.0171, rmse_G2D_BBP = 0.0087 (max_abs_err = 0.0169, ~50% RMSE reduction vs G2D)."
+    },
+    "marks": "nothing failed",
+    "marks_why": {
+     "en": "All pre-registered thresholds passed. At gamma = 1/16 (Regime A), the BBP shift moves individual predicted probabilities by at most 0.0045 and yielded a slightly higher aggregate point-estimate RMSE (0.0215 vs 0.0194; no joint SE was computed for the RMSE difference), whereas at gamma = 1/4 (Regime C) BBP halved RMSE (0.0171 -> 0.0087)."
+    },
+    "alternative": {
+     "en": "Synthetic Gaussian spiked-covariance matrices matching the algebraic model; real rolling-PCA feature trajectories can exhibit non-Gaussian heavy tails or non-stationary drift."
+    },
+    "source": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/dual-track-waves-2026-11-24/wave4-b3-b4/RESULTS.md#3-workload-2--regime-a-scaling-gamma--116-400-trials-per-point"
+   }
+  },
+  {
+   "id": "test-er-8slot",
+   "test": "ER-8SLOT",
+   "bears_on": [
+    {
+     "dynamic": "handoff-option-value-and-entry-screening",
+     "records": [
+      "handoff-option-value-and-entry-screening"
+     ],
+     "laws": [
+      "Becoming.HandoffOptionEntry.coarse_graining_optionValue_le"
+     ],
+     "how": {
+      "en": "Benchmarks 8-slot 4-bit communication-order separation (requester-first 2048 vs. warehouse-first pigeonhole bound 1696 / 1536) and dynamic private-naming shift recovery."
+     }
+    },
+    {
+     "dynamic": "endogenous-detection-before-capture-lock",
+     "records": [
+      "endogenous-detection-before-capture-lock"
+     ],
+     "laws": [
+      "Becoming.EndogenousDetectionRace.race_in_time",
+      "Becoming.EndogenousEmergence.endogenous_emergence_sufficiency"
+     ],
+     "how": {
+      "en": "Benchmarks exhaustive 40,320-permutation verification of the 12-probe global check predicate alongside 40 shifted + 40 unshifted online streams comparing endogenous alarm + 21-query repair, silenced reporters, and periodic global auditing."
+     }
+    }
+   ],
+   "binding": {
+    "kind": "model",
+    "target": {
+     "records": [
+      "handoff-option-value-and-entry-screening",
+      "endogenous-detection-before-capture-lock"
+     ],
+     "laws": [
+      "Becoming.HandoffOptionEntry.coarse_graining_optionValue_le",
+      "Becoming.EndogenousDetectionRace.race_in_time"
+     ],
+     "conclusion": {
+      "en": "Requester-first communication achieves exact 2048/2048 separation above the warehouse-first pigeonhole ceiling (1696); exhaustive 40,320 permutations verify the 12-probe global check predicate (0 false alarms, 0 misses), and on 40 shifted + 40 unshifted online streams endogenous alarm + 21-query repair reached 0.9601 accuracy at 21.0 queries vs. global preventive 0.9681 at 94.675 queries (empirical comparison with no pre-registered equivalence criterion)."
+     }
+    },
+    "roles": [
+     {
+      "role": {
+       "en": "the 8-slot communication channel"
+      },
+      "as": {
+       "en": "protocol_8slot_benchmark.py over 2048 slot pairs and exhaustive 8! = 40,320 permutations"
+      }
+     },
+     {
+      "role": {
+       "en": "the silent-drift detectors"
+      },
+      "as": {
+       "en": "stale_no_detection, silenced_reporter_control, global_preventive_12q_then_21q, endogenous_local_3q_repair, and endogenous_alarm_full_21q_repair across 40 shifted + 40 unshifted trials"
+      }
+     }
+    ],
+    "premises": [
+     {
+      "premise": "handoff-finite-weighted-table-and-reserve",
+      "assessed": "met",
+      "how": {
+       "en": "Exhaustive 2048-pair enumeration confirmed warehouse-first prefix4/rep4 = 1536 <= pigeonhole 1696 < requester-first 2048."
+      }
+     },
+     {
+      "premise": "endog-detect-moore-majority-mirror",
+      "assessed": "not checked",
+      "how": {
+       "en": "protocol_8slot_benchmark.py evaluates a discrete 8-slot permutation/query protocol (40,320 permutations for the 12-probe global predicate, and 40 shifted + 40 unshifted streams for online endogenous vs. global detection); it does not instantiate a Moore-machine learner, majority admission gate, or mirror reading."
+      }
+     }
+    ],
+    "observed": {
+     "en": "2-item causal-uptake (200 episodes), 8-slot 4-bit separation (2048 pairs), 30 private-naming trials, exhaustive 40,320 permutation audit, and 40 shifted + 40 unshifted online trials."
+    },
+    "result": {
+     "en": "stale/silenced accuracy 0.5484 (0 queries); global_preventive 0.9681 (94.675 queries, 84.0 unshifted); endogenous_local_3q_repair 0.7747 (16.95 queries, 0.0 unshifted); endogenous_alarm_full_21q_repair 0.9601 (21.0 queries, 0.0 unshifted, 0 false alarms)."
+    },
+    "marks": "nothing failed",
+    "marks_why": {
+     "en": "Deterministic finite protocol benchmarks matched the pigeonhole bound and showed 0 false alarms / 0 misses on the 12-probe global predicate across 40,320 permutations, while endogenous alarm + 21-query repair empirically achieved 0.9601 vs. global preventive 0.9681 on 40 online shift streams (no pre-registered equivalence rule; local 3-query repair reached only 0.7747)."
+    },
+    "alternative": {
+     "en": "Exact finite discrete-slot protocol without observation noise; noisy channels require statistical sequential alarms with non-zero false-alarm/delay tradeoffs."
+    },
+    "source": "experiments/evidence-replay/RESULTS.md#part-b4-5-communication-order--protocol-benchmarks-fixturesprotocol_8slotjson"
+   }
   }
  ],
  "situations": [
@@ -210413,18 +212596,18 @@
   "printer_sha256": "0fc888421a6cee8283a8e74f7622eeb0e9fb96a77bbeaee4cfb2cb9d5b4d48a6",
   "toolchain": "leanprover/lean4:v4.29.1",
   "printed_from": {
-   "commit": "638fbc8a88fbb581f45e043dcb4e6ed92d14952d",
-   "core_run": "20261125T131745.089463Z"
+   "commit": "82b4ac1a32567689a433ff697c372e10027ea6ae",
+   "core_run": "20261125T134442.125070Z"
   },
-  "core_sources_sha256": "71faf43aa1f151a9d5d4971ddc4f773790a1f78b6fb6121308bff47e4b31cee4",
+  "core_sources_sha256": "254573cb39a2482812bb276e7f22909147c6e1a84c31696520f4c2320fdde084",
   "counts": {
    "modules": 444,
-   "theorems": 23173,
+   "theorems": 23227,
    "uses_without_row": 60
   },
   "counted": {
    "modules": 444,
-   "theorems": 23173,
+   "theorems": 23227,
    "uses_without_row": 60
   },
   "binds_receipt": true,

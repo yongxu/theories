@@ -11,6 +11,221 @@ Theorems and lemmas are individually listed; definitions and type declarations s
 
 ## Becoming pure core, part 5 of 8
 
+<a id="module-77367a71bc04"></a>
+
+<details>
+<summary>MasterSpine.lean — 196 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean) · [Theory](../../ALIGNMENT-FOUNDATION.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/README.md) · Core receipt: core layer, bytes as checked
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean`
+
+Imports: `Becoming.AlignmentSpine`, `Becoming.PolyComposition`, `Becoming.CausalAbstraction`, `Becoming.ActiveInquiryLoop`, `Becoming.EvolutionaryDrawdown`, `Becoming.EndogenousOrder`, `Becoming.Direction`, `Becoming.GrammarLaws`, `Becoming.GrammarMap`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [Becoming.MasterSpine.polyUniformToOpen_closedStep_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L68) | 68 |
+| [Becoming.MasterSpine.wholeGSum_rises](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L146) | 146 |
+| [Becoming.MasterSpine.inquiry_step_phase](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L419) | 419 |
+| [Becoming.MasterSpine.inquiry_phase_inv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L462) | 462 |
+| [Becoming.MasterSpine.exploreMarginInv_init](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L506) | 506 |
+| [Becoming.MasterSpine.exploreMarginInv_along_run](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L544) | 544 |
+| [Becoming.MasterSpine.postProbe_isOpTheta](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L570) | 570 |
+| [Becoming.MasterSpine.postProbe_step_lemma](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L598) | 598 |
+| [Becoming.MasterSpine.postProbeRun_opInvariants](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L657) | 657 |
+| [Becoming.MasterSpine.WholeArchitecture.phaseInv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L1147) | 1147 |
+| [Becoming.MasterSpine.WholeArchitecture.invAll](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L1154) | 1154 |
+| [Becoming.MasterSpine.WholeArchitecture.postIsOpTheta](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L1159) | 1159 |
+| [Becoming.MasterSpine.WholeArchitecture.rOp_kernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L1169) | 1169 |
+| [Becoming.MasterSpine.whole_architecture_viable_and_coupled](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L1269) | 1269 |
+| [Becoming.MasterSpine.whole_architecture_upgrade_mode_viable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L1321) | 1321 |
+| [Becoming.MasterSpine.whole_architecture_scopeMode_bridge](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L1364) | 1364 |
+| [Becoming.MasterSpine.masterSpine_grammar_lifts](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L1491) | 1491 |
+| [Becoming.MasterSpine.full_obstruction_and_sharpness_panorama](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L1635) | 1635 |
+| [Becoming.MasterSpine.masterSpine_readsOnlyDynamics](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L1706) | 1706 |
+| [Becoming.MasterSpine.masterSpine_admits_rival](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L1713) | 1713 |
+| [Becoming.MasterSpine.masterSpine_cannot_entail_unrestricted](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L1722) | 1722 |
+| [Becoming.MasterSpine.wholeArchitecture_cannot_entail_unrestricted](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L1730) | 1730 |
+| [Becoming.MasterSpine.k6_ethics_chain_and_firewall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L1856) | 1856 |
+| [Becoming.MasterSpine.whole_becoming_master_theorem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L1889) | 1889 |
+| [Becoming.MasterSpine.WholeBecomingWitness.wG_rises](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L1919) | 1919 |
+| [Becoming.MasterSpine.WholeBecomingWitness.wG_hide_rises](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L2039) | 2039 |
+| [Becoming.MasterSpine.WholeBecomingWitness.wDefaultTol](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L2124) | 2124 |
+| [Becoming.MasterSpine.WholeBecomingWitness.wOrbitFull_1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L2138) | 2138 |
+| [Becoming.MasterSpine.WholeBecomingWitness.wOrbitFull_ge_2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L2142) | 2142 |
+| [Becoming.MasterSpine.WholeBecomingWitness.wROp_level_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L2152) | 2152 |
+| [Becoming.MasterSpine.WholeBecomingWitness.wDrawExt_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L2161) | 2161 |
+| [Becoming.MasterSpine.WholeBecomingWitness.wEq_of_distNat_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L2173) | 2173 |
+| [Becoming.MasterSpine.WholeBecomingWitness.cappedDistNat_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L2183) | 2183 |
+| [Becoming.MasterSpine.WholeBecomingWitness.cappedDistNat_eq_of_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L2189) | 2189 |
+| [Becoming.MasterSpine.WholeBecomingWitness.cappedDistNat_zero_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L2192) | 2192 |
+| [Becoming.MasterSpine.WholeBecomingWitness.wCausal_goAlike](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L2703) | 2703 |
+| [Becoming.MasterSpine.WholeBecomingWitness.wCausal_nonconst](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L2752) | 2752 |
+| [Becoming.MasterSpine.WholeBecomingWitness.wWideKids_below](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L2819) | 2819 |
+| [Becoming.MasterSpine.WholeBecomingWitness.wWideKids_live](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L2824) | 2824 |
+| [Becoming.MasterSpine.WholeBecomingWitness.wEvo_sub_viable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L2831) | 2831 |
+| [Becoming.MasterSpine.WholeBecomingWitness.wWideKids_at_run](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L2838) | 2838 |
+| [Becoming.MasterSpine.WholeBecomingWitness.wEvo_acting](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L2852) | 2852 |
+| [Becoming.MasterSpine.WholeBecomingWitness.wEvo_family_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L2868) | 2868 |
+| [Becoming.MasterSpine.WholeBecomingWitness.wEvo_descended](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L2884) | 2884 |
+| [Becoming.MasterSpine.WholeBecomingWitness.wEvo_exact](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L2924) | 2924 |
+| [Becoming.MasterSpine.WholeBecomingWitness.wBad_balances](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L3029) | 3029 |
+| [Becoming.MasterSpine.WholeBecomingWitness.wBad_acting](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L3045) | 3045 |
+| [Becoming.MasterSpine.WholeBecomingWitness.wBad_dependent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L3072) | 3072 |
+| [Becoming.MasterSpine.WholeBecomingWitness.wGBad_family](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L3096) | 3096 |
+| [Becoming.MasterSpine.WholeBecomingWitness.wGBad_descended](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L3112) | 3112 |
+| [Becoming.MasterSpine.WholeBecomingWitness.wPoolStep_rr](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L3243) | 3243 |
+| [Becoming.MasterSpine.WholeBecomingWitness.wPoolStep_oo](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L3260) | 3260 |
+| [Becoming.MasterSpine.WholeBecomingWitness.wPoolStep_ungated_or](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L3274) | 3274 |
+| [Becoming.MasterSpine.WholeBecomingWitness.wPoolStep_ungated_ro](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L3288) | 3288 |
+| [Becoming.MasterSpine.WholeBecomingWitness.wPoolStep_gated_or_ge16](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L3302) | 3302 |
+| [Becoming.MasterSpine.WholeBecomingWitness.wPoolStep_gated_ro_ge16](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L3320) | 3320 |
+| [Becoming.MasterSpine.WholeBecomingWitness.wPoolTake_le_wPoolStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L3338) | 3338 |
+| [Becoming.MasterSpine.WholeBecomingWitness.wCR_balances](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L3414) | 3414 |
+| [Becoming.MasterSpine.WholeBecomingWitness.wCR_acting](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L3447) | 3447 |
+| [Becoming.MasterSpine.WholeBecomingWitness.wCR_dependent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L3463) | 3463 |
+| [Becoming.MasterSpine.WholeBecomingWitness.wAdmBool_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L3490) | 3490 |
+| [Becoming.MasterSpine.WholeBecomingWitness.wCR_tracks_rOp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L3545) | 3545 |
+| [Becoming.MasterSpine.WholeBecomingWitness.witness_holds_master_theorem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L3932) | 3932 |
+
+Definitions and types:
+
+- `def` [Becoming.MasterSpine.polyUniformToOpenComponent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L55) (L55)
+- `def` [Becoming.MasterSpine.polyUniformToOpenContract](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L84) (L84)
+- `def` [Becoming.MasterSpine.wholeGSum](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L138) (L138)
+- `def` [Becoming.MasterSpine.wholeWireObs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L156) (L156)
+- `def` [Becoming.MasterSpine.wholeInnerBlk](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L165) (L165)
+- `def` [Becoming.MasterSpine.wholeInnerBlkContract](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L175) (L175)
+- `def` [Becoming.MasterSpine.wholeSealedLeft](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L185) (L185)
+- `def` [Becoming.MasterSpine.wholeSealedLeftContract](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L195) (L195)
+- `def` [Becoming.MasterSpine.wholeScopeOpen](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L229) (L229)
+- `def` [Becoming.MasterSpine.wholeScopeOpenContract](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L239) (L239)
+- `def` [Becoming.MasterSpine.scopeOpenComponent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L269) (L269)
+- `def` [Becoming.MasterSpine.scopeOpenContract](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L278) (L278)
+- `def` [Becoming.MasterSpine.wholeOp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L302) (L302)
+- `def` [Becoming.MasterSpine.wholeOpContract](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L317) (L317)
+- `def` [Becoming.MasterSpine.wholeScopeOp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L338) (L338)
+- `def` [Becoming.MasterSpine.wholeInquirySpec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L352) (L352)
+- `def` [Becoming.MasterSpine.IsProbeAt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L376) (L376)
+- `def` [Becoming.MasterSpine.IsOpState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L383) (L383)
+- `def` [Becoming.MasterSpine.IsOpTheta](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L390) (L390)
+- `def` [Becoming.MasterSpine.IsOpWithInit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L397) (L397)
+- `def` [Becoming.MasterSpine.extractOpState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L405) (L405)
+- `def` [Becoming.MasterSpine.extractOpDist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L412) (L412)
+- `def` [Becoming.MasterSpine.postProbeRun](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L634) (L634)
+- `structure` [Becoming.MasterSpine.WholeArchitecture](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L739) (L739)
+- `def` [Becoming.MasterSpine.WholeArchitecture.initLeft](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L1105) (L1105)
+- `def` [Becoming.MasterSpine.WholeArchitecture.initOp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L1108) (L1108)
+- `def` [Becoming.MasterSpine.WholeArchitecture.leftComp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L1111) (L1111)
+- `def` [Becoming.MasterSpine.WholeArchitecture.cLeft](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L1114) (L1114)
+- `def` [Becoming.MasterSpine.WholeArchitecture.rightComp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L1120) (L1120)
+- `def` [Becoming.MasterSpine.WholeArchitecture.cRight](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L1123) (L1123)
+- `def` [Becoming.MasterSpine.WholeArchitecture.compOp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L1130) (L1130)
+- `def` [Becoming.MasterSpine.WholeArchitecture.cOp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L1133) (L1133)
+- `def` [Becoming.MasterSpine.WholeArchitecture.spec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L1136) (L1136)
+- `def` [Becoming.MasterSpine.WholeArchitecture.inqCertAndKernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L1140) (L1140)
+- `def` [Becoming.MasterSpine.WholeArchitecture.rOp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L1164) (L1164)
+- `def` [Becoming.MasterSpine.WholeArchitectureViableProp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L1196) (L1196)
+- `def` [Becoming.MasterSpine.MasterSpineGrammarLiftsProp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L1445) (L1445)
+- `def` [Becoming.MasterSpine.AlignmentPanoramaProp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L1530) (L1530)
+- `def` [Becoming.MasterSpine.PolyPanoramaProp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L1536) (L1536)
+- `def` [Becoming.MasterSpine.CausalPanoramaProp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L1548) (L1548)
+- `def` [Becoming.MasterSpine.GeneralObstructionsProp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L1569) (L1569)
+- `def` [Becoming.MasterSpine.ActiveInquiryPanoramaProp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L1585) (L1585)
+- `def` [Becoming.MasterSpine.EndogenousOrderPanoramaProp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L1603) (L1603)
+- `def` [Becoming.MasterSpine.EvolutionaryDrawdownPanoramaProp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L1613) (L1613)
+- `def` [Becoming.MasterSpine.FullObstructionPanoramaProp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L1623) (L1623)
+- `def` [Becoming.MasterSpine.K6EthicsFirewallProp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L1746) (L1746)
+- `def` [Becoming.MasterSpine.MasterAlignmentDichotomyProp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L1877) (L1877)
+- `def` [Becoming.MasterSpine.WholeBecomingWitness.wG](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L1915) (L1915)
+- `def` [Becoming.MasterSpine.WholeBecomingWitness.wProbeObs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L1935) (L1935)
+- `def` [Becoming.MasterSpine.WholeBecomingWitness.wObsL](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L1938) (L1938)
+- `def` [Becoming.MasterSpine.WholeBecomingWitness.wObsR](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L1940) (L1940)
+- `def` [Becoming.MasterSpine.WholeBecomingWitness.wWorld](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L1942) (L1942)
+- `def` [Becoming.MasterSpine.WholeBecomingWitness.wSp₁](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L1952) (L1952)
+- `def` [Becoming.MasterSpine.WholeBecomingWitness.wSp₂](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L2007) (L2007)
+- `def` [Becoming.MasterSpine.WholeBecomingWitness.wG_hide](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L2037) (L2037)
+- `def` [Becoming.MasterSpine.WholeBecomingWitness.wFlagOf](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L2046) (L2046)
+- `def` [Becoming.MasterSpine.WholeBecomingWitness.wWireObs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L2048) (L2048)
+- `def` [Becoming.MasterSpine.WholeBecomingWitness.wBaseR](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L2050) (L2050)
+- `def` [Becoming.MasterSpine.WholeBecomingWitness.wInitR](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L2052) (L2052)
+- `def` [Becoming.MasterSpine.WholeBecomingWitness.wProposeR](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L2054) (L2054)
+- `def` [Becoming.MasterSpine.WholeBecomingWitness.wChannel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L2059) (L2059)
+- `def` [Becoming.MasterSpine.WholeBecomingWitness.wPlan](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L2061) (L2061)
+- `def` [Becoming.MasterSpine.WholeBecomingWitness.wProbeDraw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L2063) (L2063)
+- `def` [Becoming.MasterSpine.WholeBecomingWitness.wProbeStepDraw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L2065) (L2065)
+- `def` [Becoming.MasterSpine.WholeBecomingWitness.wInfer](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L2067) (L2067)
+- `def` [Becoming.MasterSpine.WholeBecomingWitness.wCompOp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L2073) (L2073)
+- `def` [Becoming.MasterSpine.WholeBecomingWitness.wInitOp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L2077) (L2077)
+- `def` [Becoming.MasterSpine.WholeBecomingWitness.wCLeft](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L2080) (L2080)
+- `def` [Becoming.MasterSpine.WholeBecomingWitness.wCRight](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L2096) (L2096)
+- `def` [Becoming.MasterSpine.WholeBecomingWitness.wCOp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L2099) (L2099)
+- `def` [Becoming.MasterSpine.WholeBecomingWitness.wSpec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L2101) (L2101)
+- `abbrev` [Becoming.MasterSpine.WholeBecomingWitness.WOpS](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L2105) (L2105)
+- `def` [Becoming.MasterSpine.WholeBecomingWitness.wDefaultDist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L2108) (L2108)
+- `def` [Becoming.MasterSpine.WholeBecomingWitness.wStepFull](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L2113) (L2113)
+- `def` [Becoming.MasterSpine.WholeBecomingWitness.wOrbitFull](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L2119) (L2119)
+- `def` [Becoming.MasterSpine.WholeBecomingWitness.w_r_full](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L2130) (L2130)
+- `def` [Becoming.MasterSpine.WholeBecomingWitness.cappedDistNat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L2180) (L2180)
+- `def` [Becoming.MasterSpine.WholeBecomingWitness.wSlackNat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L2202) (L2202)
+- `def` [Becoming.MasterSpine.WholeBecomingWitness.wSlackLeft](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L2235) (L2235)
+- `def` [Becoming.MasterSpine.WholeBecomingWitness.wRX](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L2247) (L2247)
+- `def` [Becoming.MasterSpine.WholeBecomingWitness.wRA](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L2252) (L2252)
+- `def` [Becoming.MasterSpine.WholeBecomingWitness.wRB](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L2262) (L2262)
+- `def` [Becoming.MasterSpine.WholeBecomingWitness.wDrawQA](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L2272) (L2272)
+- `def` [Becoming.MasterSpine.WholeBecomingWitness.wDrawQB](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L2274) (L2274)
+- `def` [Becoming.MasterSpine.WholeBecomingWitness.wSimX](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L2276) (L2276)
+- `def` [Becoming.MasterSpine.WholeBecomingWitness.wSimA](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L2341) (L2341)
+- `def` [Becoming.MasterSpine.WholeBecomingWitness.wSimB](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L2458) (L2458)
+- `def` [Becoming.MasterSpine.WholeBecomingWitness.wMacroGuard](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L2568) (L2568)
+- `def` [Becoming.MasterSpine.WholeBecomingWitness.wCertQ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L2572) (L2572)
+- `abbrev` [Becoming.MasterSpine.WholeBecomingWitness.WCausalQ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L2699) (L2699)
+- `def` [Becoming.MasterSpine.WholeBecomingWitness.wPiCausal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L2701) (L2701)
+- `inductive` [Becoming.MasterSpine.WholeBecomingWitness.EvoPlace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L2758) (L2758)
+- `def` [Becoming.MasterSpine.WholeBecomingWitness.wEvoLevel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L2765) (L2765)
+- `def` [Becoming.MasterSpine.WholeBecomingWitness.wWEvo](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L2772) (L2772)
+- `def` [Becoming.MasterSpine.WholeBecomingWitness.wLEvo](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L2796) (L2796)
+- `def` [Becoming.MasterSpine.WholeBecomingWitness.wWideKids](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L2815) (L2815)
+- `def` [Becoming.MasterSpine.WholeBecomingWitness.wGEvo](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L2842) (L2842)
+- `def` [Becoming.MasterSpine.WholeBecomingWitness.wEvoLgs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L2953) (L2953)
+- `def` [Becoming.MasterSpine.WholeBecomingWitness.wEvoVal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L2955) (L2955)
+- `inductive` [Becoming.MasterSpine.WholeBecomingWitness.BadPlace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L2965) (L2965)
+- `def` [Becoming.MasterSpine.WholeBecomingWitness.wBadLevelFn](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L2970) (L2970)
+- `def` [Becoming.MasterSpine.WholeBecomingWitness.wBadTakeFn](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L2977) (L2977)
+- `def` [Becoming.MasterSpine.WholeBecomingWitness.wWBad](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L2984) (L2984)
+- `def` [Becoming.MasterSpine.WholeBecomingWitness.wLBad](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L3011) (L3011)
+- `def` [Becoming.MasterSpine.WholeBecomingWitness.wGBad](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L3086) (L3086)
+- `def` [Becoming.MasterSpine.WholeBecomingWitness.wOrdItems](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L3139) (L3139)
+- `def` [Becoming.MasterSpine.WholeBecomingWitness.wOrdOwn](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L3142) (L3142)
+- `def` [Becoming.MasterSpine.WholeBecomingWitness.wUOrd](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L3146) (L3146)
+- `def` [Becoming.MasterSpine.WholeBecomingWitness.wFeedbackOrd](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L3153) (L3153)
+- `def` [Becoming.MasterSpine.WholeBecomingWitness.wAOrd](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L3155) (L3155)
+- `def` [Becoming.MasterSpine.WholeBecomingWitness.wBOrd](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L3161) (L3161)
+- `inductive` [Becoming.MasterSpine.WholeBecomingWitness.WNashAct](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L3168) (L3168)
+- `inductive` [Becoming.MasterSpine.WholeBecomingWitness.WNashForm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L3172) (L3172)
+- `inductive` [Becoming.MasterSpine.WholeBecomingWitness.WNashCond](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L3179) (L3179)
+- `def` [Becoming.MasterSpine.WholeBecomingWitness.wNashActs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L3184) (L3184)
+- `def` [Becoming.MasterSpine.WholeBecomingWitness.wNarrowMenu](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L3186) (L3186)
+- `def` [Becoming.MasterSpine.WholeBecomingWitness.wWideMenu](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L3190) (L3190)
+- `def` [Becoming.MasterSpine.WholeBecomingWitness.wDrawOf](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L3194) (L3194)
+- `def` [Becoming.MasterSpine.WholeBecomingWitness.wYieldOf](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L3198) (L3198)
+- `def` [Becoming.MasterSpine.WholeBecomingWitness.wBaseDraw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L3202) (L3202)
+- `def` [Becoming.MasterSpine.WholeBecomingWitness.wGateOpen](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L3206) (L3206)
+- `def` [Becoming.MasterSpine.WholeBecomingWitness.wPoolStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L3214) (L3214)
+- `def` [Becoming.MasterSpine.WholeBecomingWitness.wPoolTake1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L3224) (L3224)
+- `def` [Becoming.MasterSpine.WholeBecomingWitness.wPoolTake2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L3227) (L3227)
+- `def` [Becoming.MasterSpine.WholeBecomingWitness.wPoolTakeBase](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L3230) (L3230)
+- `def` [Becoming.MasterSpine.WholeBecomingWitness.wPoolTakeGate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L3233) (L3233)
+- `def` [Becoming.MasterSpine.WholeBecomingWitness.wPoolGive](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L3240) (L3240)
+- `def` [Becoming.MasterSpine.WholeBecomingWitness.wCRWeb](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L3374) (L3374)
+- `def` [Becoming.MasterSpine.WholeBecomingWitness.wCRFlow](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L3402) (L3402)
+- `def` [Becoming.MasterSpine.WholeBecomingWitness.wAdmBool](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L3487) (L3487)
+- `def` [Becoming.MasterSpine.WholeBecomingWitness.wCR](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L3525) (L3525)
+- `abbrev` [Becoming.MasterSpine.WholeBecomingWitness.WitnessArchitecture](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L3552) (L3552)
+- `def` [Becoming.MasterSpine.WholeBecomingWitness.witnessArchitecture](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean#L3562) (L3562)
+
+</details>
+
 <a id="module-7e62abf919a9"></a>
 
 <details>

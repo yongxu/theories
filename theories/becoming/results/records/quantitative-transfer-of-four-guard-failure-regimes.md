@@ -75,6 +75,7 @@ Reads RESULTS.md §4.2 FAIL_correlated_pool_drift, FAIL_severe_aliasing, FAIL_lo
 | receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantitative-transfer/quantitative-transfer-checks/20261125T000202.244531Z/verification.json) | — |
 | integration | [b5_walls.py](../../../../experiments/neural-alignment-stress-lab/b5_walls.py) | — |
 | review | [NOTE.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/frontier3-quantitative-transfer-2026-11-24/NOTE.md) | — |
+| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantitative-transfer/quantitative-transfer-checks/20261125T124952.970388Z/verification.json) | — |
 
 Aliases: —
 

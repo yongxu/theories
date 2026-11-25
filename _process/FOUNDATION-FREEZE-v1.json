@@ -4,8 +4,8 @@
   "status": "freeze-charter-active",
   "authorship": "AI-written",
   "created_utc": "2026-11-25",
-  "baseline_commit": "dbed85180",
-  "core_receipt_utc": "20261125T131745.089463Z",
+  "baseline_commit": "fd2868daf",
+  "core_receipt_utc": "20261125T164925.655117Z",
   "paths": {
     "charter_markdown": "_process/FOUNDATION-FREEZE-v1.md",
     "core_verification": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
@@ -47,9 +47,10 @@
           "\\b(?:theorem|lemma|def|structure|inductive)\\s+[A-Za-z0-9_']*(?:[Pp]artC|part_c|[Ee]ndogenousDiscovery|endogenous_discovery)[A-Za-z0-9_']*"
         ],
         "allow_part_c_namespace": true,
+        "allow_part_c_section": true,
         "reject_trivial_true_stub": true,
         "require_in_core_receipt": true,
-        "verification_boundary": "Static and receipt checks verify at least one non-trivial (`!= : True`) Part C or PartC-namespaced declaration compiled into Becoming.EndogenousDetectionRace's audited receipt; semantic adequacy is verified by Bar 5 cross-model review and semantic tamper tests."
+        "verification_boundary": "Static and receipt checks verify at least one non-trivial (`!= : True`) Part C, PartC-namespaced, or PartC-sectioned declaration compiled into Becoming.EndogenousDetectionRace's audited receipt (51 theorems / 83 decls landed via fd2868daf Track 4); semantic adequacy is verified by Bar 5 cross-model review and semantic tamper tests."
       }
     },
     {
@@ -140,7 +141,8 @@
           "experiments/hard-unknowns/test_pillar_a_tampers.py",
           "experiments/hard-unknowns/test_cone_handoff_tampers.py",
           "experiments/hard-unknowns/test_rule2_recognition_tampers.py",
-          "experiments/hard-unknowns/test_seam_loop_tampers.py"
+          "experiments/hard-unknowns/test_seam_loop_tampers.py",
+          "experiments/hard-unknowns/test_endogenous_discovery_tampers.py"
         ]
       }
     },

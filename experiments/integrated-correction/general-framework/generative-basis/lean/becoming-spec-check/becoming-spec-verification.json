@@ -1,7 +1,7 @@
 {
   "ai_written": "Track S1 (2026-11-24)",
   "status": "PASS",
-  "generated_utc": "2026-11-24T20:01:02Z",
+  "generated_utc": "2026-11-25T16:51:37Z",
   "hygiene": {
     "toolchains_ok": true,
     "spec_imports": {
@@ -40,7 +40,7 @@
       "BecomingSpec.Extensions.EntryTargets": 143,
       "BecomingSpec.Extensions.SpineTargets": 58,
       "Challenge": 50,
-      "Solution": 1284
+      "Solution": 1283
     },
     "v1_v2_in1_total_lines": 277
   },

@@ -60,17 +60,43 @@ _DECL_NAME_RE = re.compile(
     r"\b(?:theorem|lemma|def|structure|inductive)\s+((?:«[^»\n]+»|[\w\'.])+)"
 )
 _TOP_DECL_RE = re.compile(
-    r"^(?:protected\s+)?(?:theorem|lemma|def|abbrev|structure|inductive|class)\s+((?:«[^»\n]+»|[\w\'.])+)"
+    r"^(?:@\[[^\]]+\]\s*)*(?:(?:protected|local|scoped)\s+)*(?:theorem|lemma|def|abbrev|structure|inductive|class)\s+((?:«[^»\n]+»|[\w\'.])+)(?=\s|[:(\[{⦃]|$)"
+    r"|^(?:@\[[^\]]+\]\s*)*(?:(?:protected|local|scoped)\s+)*instance(?:\s*\(\s*priority\s*:=[^)]+\))?\s+((?:«[^»\n]+»|[\w\'.])+)(?=\s|[:(\[{⦃]|$)"
 )
 _NS_LINE_RE = re.compile(
     r"^(?:(namespace)\s+([\w\'.«»]+)|(section)(?:\s+([\w\'.«»]+))?|(end)(?:\s+([\w\'.«»]+))?)\b"
 )
+_LEAN_IDENT_RE = re.compile(r"(?:«[^»\n]+»|[\w']+)(?:\.(?:«[^»\n]+»|[\w']+))*")
 _IMPORT_RE = re.compile(
     r"^\s*(?:public\s+|private\s+)?(?:meta\s+)?import\s+(?:all\s+)?([A-Za-z0-9_.]+)",
     re.M,
 )
 _IDENT_CONT = set("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_\'.")
 _COMPOUND_NEXT = ("→", "->", "∧", "∨", "↔", "/\\", "\\/", "=", "≠")
+
+
+def _split_lean_name(name: str) -> tuple[str, ...]:
+    """Split a Lean hierarchical name on dots outside `«...»`, preserving component boundaries."""
+    comps: list[str] = []
+    cur: list[str] = []
+    in_guil = False
+    for ch in name:
+        if ch == "«":
+            in_guil = True
+        elif ch == "»":
+            in_guil = False
+        elif ch == "." and not in_guil:
+            comps.append("".join(cur))
+            cur = []
+        else:
+            cur.append(ch)
+    if cur or not comps:
+        comps.append("".join(cur))
+    return tuple(comps)
+
+
+def _is_lean_true_ident(token: str) -> bool:
+    return _split_lean_name(token) in (("True",), ("_root_", "True"))
 
 
 def _blank_preserve_newlines(text: str) -> str:
@@ -419,7 +445,7 @@ def _find_missing_source_decls(
     stripped_src: str,
     receipt_decl_names: set[str],
 ) -> list[str]:
-    rnames_plain = {rn.replace("«", "").replace("»", "") for rn in receipt_decl_names}
+    rnames_tuples = {_split_lean_name(rn) for rn in receipt_decl_names}
     stack: list[tuple[str, list[str]]] = []
     missing: list[str] = []
     for line in stripped_src.splitlines():
@@ -429,24 +455,27 @@ def _find_missing_source_decls(
         nm_m = _NS_LINE_RE.match(s)
         if nm_m:
             if nm_m.group(1) == "namespace":
-                stack.append(("ns", nm_m.group(2).replace("«", "").replace("»", "").split(".")))
+                stack.append(("ns", list(_split_lean_name(nm_m.group(2)))))
             elif nm_m.group(3) == "section":
                 sec_name = nm_m.group(4)
-                stack.append(("sec", sec_name.split(".") if sec_name else []))
+                stack.append(("sec", list(_split_lean_name(sec_name)) if sec_name else []))
             elif nm_m.group(5) == "end":
                 if stack:
                     stack.pop()
             continue
         dm = _TOP_DECL_RE.match(line)
         if dm:
-            raw = dm.group(1).replace("«", "").replace("»", "")
-            if raw.startswith("_root_."):
-                full = raw[7:]
+            raw_tok = dm.group(1) or dm.group(2)
+            if dm.group(2) and raw_tok == "where":
+                continue
+            comps = _split_lean_name(raw_tok)
+            if comps and comps[0] == "_root_":
+                full = comps[1:]
             else:
                 ns_parts = [p for kind, parts in stack if kind == "ns" for p in parts]
-                full = ".".join(ns_parts + [raw]) if ns_parts else raw
-            if full not in rnames_plain:
-                missing.append(f"{mod_name}:{full}")
+                full = tuple(ns_parts) + comps
+            if full not in rnames_tuples:
+                missing.append(f"{mod_name}:{'.'.join(full)}")
     return missing
 
 
@@ -1019,7 +1048,7 @@ def check_completion(
 
 
 def _match_bare_true_body(code_only: str, body_start: int) -> int | None:
-    """Match bare or parenthesized `True`/`_root_.True` after `=>`/`↦`, rejecting compound propositions."""
+    """Match bare or parenthesized `True`/`_root_.True` (including guillemet spellings) after `=>`/`↦`."""
     n = len(code_only)
     pos = body_start
     while pos < n and code_only[pos].isspace():
@@ -1030,15 +1059,11 @@ def _match_bare_true_body(code_only: str, body_start: int) -> int | None:
         pos += 1
         while pos < n and code_only[pos].isspace():
             pos += 1
-    matched_len = None
-    if code_only.startswith("_root_.True", pos):
-        matched_len = 11
-    elif code_only.startswith("True", pos):
-        matched_len = 4
-    if matched_len is None:
+    ident_m = _LEAN_IDENT_RE.match(code_only, pos)
+    if ident_m is None or not _is_lean_true_ident(ident_m.group(0)):
         return None
-    after_true = pos + matched_len
-    if after_true < n and code_only[after_true] in _IDENT_CONT:
+    after_true = ident_m.end()
+    if after_true < n and (code_only[after_true] in _IDENT_CONT or code_only[after_true] == "«"):
         return None
     pos = after_true
     for _ in range(open_parens):
@@ -1115,7 +1140,8 @@ def _is_trivial_true_decl(code_only: str, match_end: int) -> bool:
     if colon_idx < 0:
         return True
     ret_type = _unwrap_outer_parens(code_only[colon_idx + 1 : body_idx])
-    return ret_type in ("True", "_root_.True")
+    ident_m = _LEAN_IDENT_RE.fullmatch(ret_type)
+    return bool(ident_m and _is_lean_true_ident(ident_m.group(0)))
 
 
 def scan_flagship_lean_files(
@@ -1218,6 +1244,7 @@ def scan_flagship_lean_files(
         r"\b(?:theorem|lemma|def|structure|inductive)\s+[\w']*(?:[Pp]artC|part_c|[Ee]ndogenousDiscovery|endogenous_discovery)[\w']*"
     ]
     allow_ns = bool(part_c_cfg.get("allow_part_c_namespace", True))
+    allow_sec = bool(part_c_cfg.get("allow_part_c_section", True))
     reject_trivial = bool(part_c_cfg.get("reject_trivial_true_stub", True))
     require_receipt_decl = bool(part_c_cfg.get("require_in_core_receipt", True))
 
@@ -1240,17 +1267,23 @@ def scan_flagship_lean_files(
                 if decl_name not in raw_matched_decls:
                     raw_matched_decls.append(decl_name)
 
-        if allow_ns:
-            for ns_m in re.finditer(r"\bnamespace\s+PartC\b", part_c_code):
-                end_ns = re.search(r"\bend\s+PartC\b", part_c_code[ns_m.end():])
-                ns_slice = (
-                    part_c_code[ns_m.end() : ns_m.end() + end_ns.start()]
-                    if end_ns
-                    else part_c_code[ns_m.end() :]
+        block_specs = [
+            (allow_ns, r"\bnamespace\s+PartC\b", "PartC."),
+            (allow_sec, r"\bsection\s+PartC\b", ""),
+        ]
+        for enabled, start_pat, prefix in block_specs:
+            if not enabled:
+                continue
+            for blk_m in re.finditer(start_pat, part_c_code):
+                end_blk = re.search(r"\bend\s+PartC\b", part_c_code[blk_m.end():])
+                blk_slice = (
+                    part_c_code[blk_m.end() : blk_m.end() + end_blk.start()]
+                    if end_blk
+                    else part_c_code[blk_m.end() :]
                 )
-                for dm in re.finditer(r"\b(?:theorem|lemma)\s+((?:«[^»\n]+»|[\w\'.])+)", ns_slice):
-                    q_name = f"PartC.{dm.group(1)}"
-                    if reject_trivial and _is_trivial_true_decl(ns_slice, dm.end()):
+                for dm in re.finditer(r"\b(?:theorem|lemma)\s+((?:«[^»\n]+»|[\w\'.])+)", blk_slice):
+                    q_name = f"{prefix}{dm.group(1)}"
+                    if reject_trivial and _is_trivial_true_decl(blk_slice, dm.end()):
                         if q_name not in part_c_rejected_trivial:
                             part_c_rejected_trivial.append(q_name)
                         continue
@@ -1261,10 +1294,12 @@ def scan_flagship_lean_files(
         part_c_matched_decls = [d for d in raw_matched_decls if d not in rejected_set]
 
         receipt_decls = tier_a_decls_by_module.get(part_c_mod, set())
+        receipt_tuples = [_split_lean_name(rn) for rn in receipt_decls]
         for decl_name in part_c_matched_decls:
+            d_tup = _split_lean_name(decl_name)
             if any(
-                rname == decl_name or rname.endswith("." + decl_name)
-                for rname in receipt_decls
+                r_tup == d_tup or (len(r_tup) > len(d_tup) and r_tup[-len(d_tup):] == d_tup)
+                for r_tup in receipt_tuples
             ):
                 part_c_receipt_matched.append(decl_name)
     else:

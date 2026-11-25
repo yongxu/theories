@@ -250,7 +250,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ContinuingRevision.lean",
       "role": "proof",
-      "sha256": "76859d099381090ca6d3767d948cca91ac6d053667c94af995363eaeaacecf5a",
+      "sha256": "82a2ca078ac6cc90cbca075b8f4b385d1a7cc854f25f97b63c7ddb636aa17287",
       "declarations": [
         "Becoming.ContinuingRevision.State",
         "Becoming.ContinuingRevision.Act",
@@ -470,12 +470,18 @@
       "role": "receipt",
       "sha256": "9dffe9a99119a9921018fb7a8b71e392c7ec2e1301a80130344c10b4f1db9ee3",
       "declarations": []
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261125T134442.125070Z/verification.json",
+      "role": "receipt",
+      "sha256": "be13adf45d7f84c79c8bddd7bb5f7d4f1130a149b62f0252917be99d19f27211",
+      "declarations": []
     }
   ],
   "proof_bindings": [
     {
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ContinuingRevision.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261019T213206.644158Z/verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261125T134442.125070Z/verification.json",
       "sha256_pointer": "/source_sha256/Becoming.ContinuingRevision",
       "success_pointer": "/status",
       "success_value": "passed"

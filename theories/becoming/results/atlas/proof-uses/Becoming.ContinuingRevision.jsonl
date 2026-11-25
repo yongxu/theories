@@ -43,7 +43,7 @@
 {"name": "Becoming.ContinuingRevision.retired_choice", "uses": ["Becoming.ContinuingRevision.singleton_member", "Becoming.Naturals.succ_ne_self", "Becoming.ReferencePlan.choice_at_contact", "Becoming.ReferencePlan.new_contact_choice"]}
 {"name": "Becoming.ContinuingRevision.run_at_cycle", "uses": ["Becoming.ContinuingRevision.clock_cycles"]}
 {"name": "Becoming.ContinuingRevision.run_installs", "uses": ["Becoming.ContinuingRevision.clock_cycles", "Becoming.Law.orbit_add"]}
-{"name": "Becoming.ContinuingRevision.run_trace", "uses": []}
+{"name": "Becoming.ContinuingRevision.run_trace", "uses": ["Becoming.Assurance.trace_ofPartial_iff"]}
 {"name": "Becoming.ContinuingRevision.second_contact", "uses": []}
 {"name": "Becoming.ContinuingRevision.second_contact_at", "uses": []}
 {"name": "Becoming.ContinuingRevision.singleton_member", "uses": []}

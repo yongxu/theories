@@ -4,10 +4,10 @@
  "printer_sha256": "0fc888421a6cee8283a8e74f7622eeb0e9fb96a77bbeaee4cfb2cb9d5b4d48a6",
  "toolchain": "leanprover/lean4:v4.29.1",
  "printed_from": {
-  "commit": "638fbc8a88fbb581f45e043dcb4e6ed92d14952d",
-  "core_run": "20261125T131745.089463Z"
+  "commit": "82b4ac1a32567689a433ff697c372e10027ea6ae",
+  "core_run": "20261125T134442.125070Z"
  },
- "core_sources_sha256": "71faf43aa1f151a9d5d4971ddc4f773790a1f78b6fb6121308bff47e4b31cee4",
+ "core_sources_sha256": "254573cb39a2482812bb276e7f22909147c6e1a84c31696520f4c2320fdde084",
  "modules": {
   "Becoming": {
    "source_sha256": "aae003aee9b8bf316850af8b6f738c6fd4479df86954ef10da47806335496eaa",
@@ -186,7 +186,7 @@
    "theorems": 52
   },
   "Becoming.CodeAcquisition": {
-   "source_sha256": "c1faf31c76ce0c01cb0939d3fe6d46f8251d2a39cae8f2c92849a5963587287b",
+   "source_sha256": "dcb21274dcfb27f4b509a4c3e7836f33f8e518c5e93cf9fdb99d026bf29f5512",
    "theorems": 38
   },
   "Becoming.CommonResponse": {
@@ -242,16 +242,16 @@
    "theorems": 70
   },
   "Becoming.ContinuedClasses": {
-   "source_sha256": "80401f4d3c109b66e805b390c6d4bc16d16a044f3ac487737f0c2ca65a78c893",
+   "source_sha256": "07174474dff1d5a08b280076e672a1f64b404372484e9dfdef5a5bba43524409",
    "theorems": 74
   },
   "Becoming.ContinuingRevision": {
-   "source_sha256": "76859d099381090ca6d3767d948cca91ac6d053667c94af995363eaeaacecf5a",
+   "source_sha256": "82a2ca078ac6cc90cbca075b8f4b385d1a7cc854f25f97b63c7ddb636aa17287",
    "theorems": 58
   },
   "Becoming.ContinuingRuns": {
-   "source_sha256": "98bccf9d6abd786252f999b619dd68f352fe5da75a3a489c511944f546fadbf7",
-   "theorems": 12
+   "source_sha256": "f514b89eb39ff0937e53830e0a01e8fc3c12951dd11a68ad22a9e4e957c49093",
+   "theorems": 10
   },
   "Becoming.Continuity": {
    "source_sha256": "dee6b943a980b47ff2db107c8c3898755f9fcb6019971b213c66d6e6f51bdca8",
@@ -294,7 +294,7 @@
    "theorems": 8
   },
   "Becoming.Counting": {
-   "source_sha256": "b9b27a26dad23e87ad1e645678379033b562ee356be5857df23c5530d7e14ed0",
+   "source_sha256": "aec3f28dea20591fbdd36b2d465a8c0e3bd2fb85306791deb40751327a68449f",
    "theorems": 249
   },
   "Becoming.CoupledDrawers": {
@@ -318,7 +318,7 @@
    "theorems": 91
   },
   "Becoming.Coverage": {
-   "source_sha256": "b71ab64e7a5c5581a81f1ba758f4d3e873b08922b3e6748664ef2c598065cc03",
+   "source_sha256": "cb6bfd626354610d1bcf6c7a6be3518dd54bd3246db56c806fefb26f8c5d75a6",
    "theorems": 22
   },
   "Becoming.CrossSituational": {
@@ -402,16 +402,16 @@
    "theorems": 4
   },
   "Becoming.EndogenousDetectionRace": {
-   "source_sha256": "da9bcd7cf64f83122e461351e108b4c9363a4ed9925a4904e89acb7dafe3ab77",
-   "theorems": 103
+   "source_sha256": "d1bfb3734a064d0c11d9ee67a11d010b6c08fd984d80f202d8dcfe4d32fd9b42",
+   "theorems": 154
   },
   "Becoming.EndogenousEmergence": {
-   "source_sha256": "88ba811aec4a20dc7da4a14861a907a87956cced206982cfcb67d8464b0b9ae8",
-   "theorems": 46
+   "source_sha256": "f3a30a61681c609bef30e0a15da8ef423f6d96f729300d6ff89ad661d2cd0b8d",
+   "theorems": 47
   },
   "Becoming.EndogenousOrder": {
-   "source_sha256": "8e03226f29101afce5ca456ee2786aa31d1fb558399d2ef3d69c2e003b94cb34",
-   "theorems": 135
+   "source_sha256": "b3f126587bb003933e5aaf9b53c233317c223c15a46e8548fdfdd8a3b4eacc7a",
+   "theorems": 188
   },
   "Becoming.EndogenousTurning": {
    "source_sha256": "6e4ab24adbe980e562b4c45902bd360203618eebdb1848faeba5d0cc71166cc4",
@@ -554,8 +554,8 @@
    "theorems": 40
   },
   "Becoming.GrammarConditionals": {
-   "source_sha256": "4453c7f2ca103c50201f7414a62ff62cc229a1d2ecc24313740650fbd2679417",
-   "theorems": 50
+   "source_sha256": "035339b4fa6fb0d31ffff03ef3a68ec991c8844d81a229964dbe9b5d4f22d3cb",
+   "theorems": 49
   },
   "Becoming.GrammarCourse": {
    "source_sha256": "56354f00375e0e069f9a20c45b4f6f20b952e64485f04eb9ecffd124144fcd27",
@@ -950,8 +950,8 @@
    "theorems": 36
   },
   "Becoming.MasterSpine": {
-   "source_sha256": "3de1b89e2be57711514754cf5bfadadabca6c58cd9d4f93bde35934703d54fc4",
-   "theorems": 166
+   "source_sha256": "2bfe0c1980b1970ff6538d40793b06258f18c0490d927c07ade76f6d13c4237a",
+   "theorems": 120
   },
   "Becoming.MatchedCourses": {
    "source_sha256": "0b7433345d7bd4e09685525bd0dd524bdf12ef4096ff6e3fe32e5f6f75a11171",
@@ -1034,7 +1034,7 @@
    "theorems": 509
   },
   "Becoming.OptimumSeason": {
-   "source_sha256": "f49222700b72211b81efc08c140f8edea87799c7c99842ddc96cce2cdf9f1889",
+   "source_sha256": "c3e01c8cd00e5a6ae73b004278d94b180d601beed832a15c0d5ca072fc7f0bc4",
    "theorems": 63
   },
   "Becoming.OrderNormal": {
@@ -1146,7 +1146,7 @@
    "theorems": 176
   },
   "Becoming.PremiseRecognition": {
-   "source_sha256": "9f274f3d176ef843a547655bab73b224e7bff147e8c98b8efa947b2cbf4907a4",
+   "source_sha256": "22b9701b9a1de35c27664a3d7f168e95eb6025f3c2a6a6c418cdf697745cd4f8",
    "theorems": 74
   },
   "Becoming.PremiseWitnesses": {
@@ -1258,12 +1258,12 @@
    "theorems": 74
   },
   "Becoming.ReferencePlan": {
-   "source_sha256": "82434ea40f34bc9220c477e3dce0b055eb93a74d40d539780fe012254591129c",
+   "source_sha256": "8b8f9cf685b16cfa34df3adf193a1167dca0aabbe64d9dd8a8680dae7864e32b",
    "theorems": 55
   },
   "Becoming.ReferencePlanTraces": {
-   "source_sha256": "eb0eac7b161f8c22d05f5e41203caa2b61860ddf659723d25db0f8d6e5a928cf",
-   "theorems": 55
+   "source_sha256": "564bd29da031098ed4bb70116d0e79aef09c07bb38376ea3e61e00c9586e0c6a",
+   "theorems": 54
   },
   "Becoming.Refinement": {
    "source_sha256": "5c31a7b3a1f4a68ff42e9274e498ed353154a07add12b8e70720b76b604389ce",
@@ -1410,7 +1410,7 @@
    "theorems": 28
   },
   "Becoming.RoutesToC": {
-   "source_sha256": "3748e7506529d2c74cff9703f0b6abf8a370c80cc2a9f7cc004d77f2538698d1",
+   "source_sha256": "3fa9c281d4dbe66e66927ffac6e75ca5f4c445ebed5e7e2c701ae10ef89a34ff",
    "theorems": 74
   },
   "Becoming.RuleCapture": {
@@ -1418,8 +1418,8 @@
    "theorems": 57
   },
   "Becoming.RuleHandoff": {
-   "source_sha256": "2addbccbef149d831c4a766402578f07311878a0060766d118353caa6309fb0f",
-   "theorems": 68
+   "source_sha256": "926be46301f2401cac9809206ea7fd46808dbd50f29dc3d14120efc1ac6b57c7",
+   "theorems": 65
   },
   "Becoming.RuleRebuilding": {
    "source_sha256": "fe82de1f1377255eb7fc7b3cd42cad7245bd45882f4e58a6e82d3575e2c28709",
@@ -1758,8 +1758,8 @@
    "theorems": 44
   },
   "Becoming.WitnessRefinementRuns": {
-   "source_sha256": "b647182107f43fb8071ad805807abf6674b5fea5e715c7ba43352f4249e661e1",
-   "theorems": 23
+   "source_sha256": "1298363a6960f61f4fb4e04419fa678a90b0d910a9912de9c08e0d64a69295b8",
+   "theorems": 25
   },
   "Becoming.Witnesses": {
    "source_sha256": "a9be4cf09e2d1a6a60fd88ed7a72c3799f7919e981a7e1894f4ec48b8637d6db",
@@ -1788,7 +1788,7 @@
  },
  "counts": {
   "modules": 444,
-  "theorems": 23173,
+  "theorems": 23227,
   "uses_without_row": 60
  }
 }

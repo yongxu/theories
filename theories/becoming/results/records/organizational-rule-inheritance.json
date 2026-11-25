@@ -299,7 +299,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleHandoff.lean",
       "role": "proof",
-      "sha256": "2addbccbef149d831c4a766402578f07311878a0060766d118353caa6309fb0f",
+      "sha256": "926be46301f2401cac9809206ea7fd46808dbd50f29dc3d14120efc1ac6b57c7",
       "declarations": [
         "Becoming.RuleHandoff.changed_rule_requires_adoption",
         "Becoming.RuleHandoff.nonadopting_history_inherits",
@@ -349,6 +349,12 @@
       "role": "receipt",
       "sha256": "6ea918ef99c29d6911a506173194b82dde4acefe42dbb544952394e2730c517c",
       "declarations": []
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261125T134442.125070Z/verification.json",
+      "role": "receipt",
+      "sha256": "be13adf45d7f84c79c8bddd7bb5f7d4f1130a149b62f0252917be99d19f27211",
+      "declarations": []
     }
   ],
   "proof_bindings": [
@@ -361,7 +367,7 @@
     },
     {
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleHandoff.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261019T231053.882924Z/verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261125T134442.125070Z/verification.json",
       "sha256_pointer": "/source_sha256/Becoming.RuleHandoff",
       "success_pointer": "/status",
       "success_value": "passed"

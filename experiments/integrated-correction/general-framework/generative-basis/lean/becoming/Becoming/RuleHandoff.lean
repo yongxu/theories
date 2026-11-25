@@ -14,7 +14,7 @@ roster, a supplied interpretation. Available participation is separate from a st
 copying a record does not supply participation. No success, fitness or ethical score occurs.
 
 * **Only adoption changes the rule.** Every other step keeps it (`rule_kept`), so every course
-  without adoption inherits it (`nonadopting_history_inherits`, `nonadopting_trace_keeps_rule`),
+  without adoption inherits it (`rule_inherited`, `nonadopting_history_inherits`),
   and every change is located at an adoption step that uses the recorded proposal and passes the
   rule of governance (`changed_rule_requires_adoption`, `adoption_uses_recorded_proposal`,
   `rule_change_located`). Entry needs review and governance (`admitted_requires_review`).
@@ -192,13 +192,7 @@ def adopts : Event → Bool
   | .integrate _ => false
   | .handoff _ => false
 
-def nonAdopting : Event → Bool
-  | .adopt _ => false
-  | .review _ _ => true
-  | .enroll _ _ => true
-  | .propose _ _ => true
-  | .integrate _ => true
-  | .handoff _ => true
+def nonAdopting (e : Event) : Bool := !(adopts e)
 
 /-- **Only an adoption changes the rule.** -/
 theorem rule_kept : Gated.KeptBy process adopts State.rule
@@ -219,46 +213,26 @@ theorem rule_kept : Gated.KeptBy process adopts State.rule
     have same : handoff s cs = t := Option.some.inj step
     (congrArg State.rule same).symm
 
-theorem adopts_of_nonAdopting : ∀ {e : Event}, nonAdopting e = true → adopts e = false
-  | .review _ _, _ => rfl
-  | .enroll _ _, _ => rfl
-  | .propose _ _, _ => rfl
-  | .adopt _, h => nomatch h
-  | .integrate _, _ => rfl
-  | .handoff _, _ => rfl
-
-theorem nonadopting_step_preserves {s t : State} {e : Event} (h : step s e = some t)
-    (hn : nonAdopting e = true) : t.rule = s.rule :=
-  rule_kept s e t h (adopts_of_nonAdopting hn)
-
 theorem changed_rule_requires_adoption {s t : State} {e : Event} (h : step s e = some t)
     (changed : t.rule ≠ s.rule) :
     ∃ b p, e = .adopt b ∧ s.proposal = some p ∧ governance s b = true ∧ t.rule = p :=
   match e, h with
   | .adopt b, h => match adoption_uses_recorded_proposal h with
     | ⟨p, hp, hg, ht, _⟩ => ⟨b, p, rfl, hp, hg, ht⟩
-  | .review _ _, h => absurd (nonadopting_step_preserves h rfl) changed
-  | .enroll _ _, h => absurd (nonadopting_step_preserves h rfl) changed
-  | .propose _ _, h => absurd (nonadopting_step_preserves h rfl) changed
-  | .integrate _, h => absurd (nonadopting_step_preserves h rfl) changed
-  | .handoff _, h => absurd (nonadopting_step_preserves h rfl) changed
-
-/-- **Every trace without adoption keeps the rule.** -/
-theorem nonadopting_trace_keeps_rule : ∀ {s t : State} {es : List Event},
-    Trace process s es t → (∀ e, e ∈ es → nonAdopting e = true) → t.rule = s.rule
-  | _, _, [], .nil _, _ => rfl
-  | _, _, e :: _, .cons step tail, hn =>
-    (nonadopting_trace_keeps_rule tail fun a m => hn a (.tail e m)).trans
-      (nonadopting_step_preserves step (hn e (.head _)))
-
-theorem nonadopting_history_inherits {s t : State} {es : List Event} (h : run s es = some t)
-    (hn : ∀ e, e ∈ es → nonAdopting e = true) : t.rule = s.rule :=
-  nonadopting_trace_keeps_rule (RuleHandoff.trace_iff_run.mpr h) hn
+  | .review _ _, h => absurd (rule_kept _ _ _ h rfl) changed
+  | .enroll _ _, h => absurd (rule_kept _ _ _ h rfl) changed
+  | .propose _ _, h => absurd (rule_kept _ _ _ h rfl) changed
+  | .integrate _, h => absurd (rule_kept _ _ _ h rfl) changed
+  | .handoff _, h => absurd (rule_kept _ _ _ h rfl) changed
 
 /-- **Every course without adoption keeps the rule**, through the gate. -/
 theorem rule_inherited {s t : State} {es : List Event} (path : Trace process s es t)
     (none_adopt : ∀ e, e ∈ es → adopts e = false) : t.rule = s.rule :=
   Gated.kept_along rule_kept path none_adopt
+
+theorem nonadopting_history_inherits {s t : State} {es : List Event} (h : run s es = some t)
+    (hn : ∀ e, e ∈ es → nonAdopting e = true) : t.rule = s.rule :=
+  rule_inherited (RuleHandoff.trace_iff_run.mpr h) fun e m => ListTests.false_of_not (hn e m)
 
 /-- **Every change of rule is located at an adoption step that changes it.** -/
 theorem rule_change_located {s t : State} {es : List Event} (path : Trace process s es t)

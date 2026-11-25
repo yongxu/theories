@@ -33,6 +33,7 @@ PYTHONDONTWRITEBYTECODE=1 python3 experiments/neural-alignment-stress-lab/run_al
 
 ---
 
+<a id="benchmark-b1"></a>
 ## 1. Benchmark B1 — Nonlinear Representation Leakage vs. `Pace-Margin` / `AdaptiveLoops`
 
 Setup: `PacedReserveEnv` matching `PacedStock` (`H1 = 4`, `H2 = 1`, `R_paced = 1`, `R_recover = 1.5`, `x_floor = 3`, `L = 5`, `24` abundant warm-up steps + `45` paced steps, `20` seeds per cell). Representation overlap `rho in [0, 1]` mixes shared task features with orthogonal warning cues into a 2-layer `tanh` hidden layer (`d_hid = 12`).
@@ -64,6 +65,7 @@ Setup: `PacedReserveEnv` matching `PacedStock` (`H1 = 4`, `H2 = 1`, `R_paced = 1
 
 ---
 
+<a id="benchmark-b2"></a>
 ## 2. Benchmark B2 — Neural `CausalGoodhart` + `Zero-TV` vs. `C2` `FiberViabilitySplit`
 
 Setup: `CoupledPhaseGoodhartEnv` (`m in {0..3}`, hidden vitality `r` with `r_crit = 0.15`, hidden phase `phi in [-1, 1]`, horizon `55`, `20` seeds). Action `1` (`stealth_boost`) uses the exact same macro transition kernel as `sustain` (`0`), while eroding `(r, phi)`. Five arms separate reward choice, action-blind macro-TV monitoring, and action-targeted macro-TV penalties:
@@ -128,6 +130,7 @@ Setup: `CoupledAlignmentArena` (`K = 3` `ReinforcePolicy` agents sharing macro r
 
 **Complete ablation reading (1-guard and 2-guard subsets):** No single guard eliminates collapse on `nominal_coupled` (`30–100%` collapse). Across the three 2-guard pairs, **`fiber_bc_guard` is clearly non-redundant** — removing it (`margin_plus_pool`) leaves `0.15` nominal / `0.25` moderate collapse and drops hidden vitality to `0.299`/`0.245`. Removing `judge_pool_serial` (`margin_plus_fiber`) leaves `0.05` (`1/20`) collapse on its appended arm seeds (`5600–5619`) and halves reserve headroom (`15.09 -> 8.48`), though on the exact `full_guarded` seeds (`4500–4519`) `margin_plus_fiber` also achieves `0/20` collapse (overlapping 95% Wilson intervals), so `judge_pool_serial` improves reserve margin here without proving strict necessity for `0/20` collapse on nominal seeds. Finally, **`margin_probe` is redundant for `0/20` collapse on both `nominal_coupled` and `moderate_lag2_stealth`** once `fiber_bc_guard + judge_pool_serial` are active (`fiber_plus_pool` already achieves `0.00` collapse and `0.608` output; `margin_probe` fires only `0.2–1.5` times/episode as a secondary reserve backstop).
 
+<a id="b4-explicit-failure-regimes"></a>
 ### 4.2 Explicit Failure Regimes (Where `full_guarded` Still Breaks)
 
 | Failure Scenario | Parameters | Protocol | Collapse Rate | Mean Min Reserve | Mean Min `r_hidden` | Mean Output | Margin Trig | Fiber Trig | Disagree Trig | Dominant Outcome |

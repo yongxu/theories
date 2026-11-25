@@ -183,20 +183,11 @@ def repair : Nat → State → Option State
     | none => none
     | some a => (execute s a).bind (repair n)
 
-def run : State → List Act → Option State
-  | s, [] => some s
-  | s, a :: as => (execute s a).bind (fun t => run t as)
+def run : State → List Act → Option State := Assurance.runPartial execute
 
 theorem run_trace {s t : State} {as : List Act} (h : run s as = some t) :
-    Trace P s as t := by
-  induction as generalizing s with
-  | nil => exact (Option.some.inj h) ▸ Trace.nil s
-  | cons a as ih =>
-    cases eq : execute s a with
-    | none => simp only [run, eq, Option.bind_none] at h; contradiction
-    | some m =>
-      simp only [run, eq, Option.bind_some] at h
-      exact Trace.cons eq (ih h)
+    Trace P s as t :=
+  (Assurance.trace_ofPartial_iff execute).mpr h
 
 theorem repair_trace {n : Nat} {s t : State} (h : repair n s = some t) :
     ∃ as, Trace P s as t := by

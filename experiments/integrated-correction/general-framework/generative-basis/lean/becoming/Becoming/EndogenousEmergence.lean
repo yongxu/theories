@@ -1130,6 +1130,11 @@ def emergentFirewallRegion (_ : Clearing.Formation) : EmergenceItem → Prop
   | .immYield => True
   | .sustainedContinuation => True
 
+/-- Concrete proved dynamical law on `EmergentOrderSystem`: by step 4, the endogenous updater
+ranks the safe course `cSafe` strictly above the extractive course `cExt`. -/
+def learnedByFour (s : EmergentOrderSystem) : Prop :=
+  (emergenceUpdater s.worldOwn).ranksAt (endogFeedback s.world s.x₀) 4 cExt cSafe
+
 /-- **Gate F5 — Metaethical Firewall Across Endogenous Order Emergence (`emergent_order_firewall`):**
 Even as `emergentLoop` endogenously refines perception, discovers `ownHat = worldOwnEndo`, flips its
 order to `Weighting.IncreasingInOwn`, and secures eternal `Viability.Kernel`:
@@ -1439,8 +1444,8 @@ For EVERY `A : MasterSpine.WholeArchitecture` and EVERY horizon `n : Nat`:
    and multi-site `ReadOffExchange`;
 2. `posChainFlatSpanBij` identifies `(n + 1)`-step `DoubleKernel.GuardedExpr` chains on `A` with
    `OplaxHistory.constFlatSpan`, and for every `SpanFunctor` `S`, `chiChainProof` yields a
-   sound `GuardedProof` commuting with `OplaxHistory.chiConstFlat`, while any `chiInv` seam guard
-   certifies `FImageIsPullback` and universal Beck–Chevalley (`guarded_oplax_sound`);
+   forward `GuardedProof` commuting with `OplaxHistory.chiConstFlat` (inverse Beck–Chevalley
+   upgrades require explicit seam guards as in `chiChainInvProof`, not supplied here);
 3. `wholeArchitectureExactAbs A` projects `n`-step open-component pullback chains cleanly via
    `OplaxHistory.exactAbsChainMap` while satisfying `«像定后当且仅当同行»` (`span_step_grammar_lumping`)
    on every input `i`! -/
@@ -1461,7 +1466,7 @@ theorem wholeArchitecture_oplax_guarded_bridge
      OpenComposition.closedGuard A.compOp A.cOp A.x_crit (A.rOp.state n) ∧
      (EvolutionaryDrawdown.multiSiteWorld A.compOp (A.W.G A.θ_true) (A.W.envDraw A.θ_true)
         A.rOp.state (fun t => (A.rOp.act t).1)).ReadOffExchange) ∧
-    -- (2) GuardedProof `chiChainProof` + `chiConstFlat` agreement + `guarded_oplax_sound` BC certification
+    -- (2) Forward `GuardedProof` `chiChainProof` & `chiConstFlat` commutation + witness bijection
     (OplaxHistory.IsBijective (posChainFlatSpanBij (.atom H) n).toFun ∧
      ∀ (S : OplaxHistory.SpanFunctor)
        (u : S.obj (DoubleKernel.evalGuardedExpr (seqChainPos (.atom H) n)).W),
@@ -1498,6 +1503,31 @@ theorem wholeArchitecture_oplax_guarded_bridge
     fun i x => (OplaxHistory.exactAbsChainMap_endpoints (wholeArchitectureExactAbs A) i n x).2,
     fun i => OplaxHistory.span_step_grammar_lumping
       ((CausalSystem.ofOpenComponent A.compOp A.cOp.tol).proc i) A.π_causal⟩
+
+/-- **Endpoint-Preservation Bridge via `DoubleKernel.guarded_oplax_sound` (`runToFlatSpanFrom_guarded_oplax_sound`):**
+for any run `r` starting in `Viability.Kernel P guard`, transporting segment `[k, k + (n + 1)]`
+through `flatSpanToPosChain` and the forward derivation `chiChainProof S (.atom (processStepSpan P)) n`
+preserves the tagged right endpoint `prodUnitToF S X (r.state (k + (n + 1)), tag)` while certifying
+`guard (r.state (k + (n + 1)))`. -/
+theorem runToFlatSpanFrom_guarded_oplax_sound {X A : Type} {P : Process X A} {guard : X → Prop}
+    (r : Run P) (hKern : Viability.Kernel P guard (r.state 0))
+    (S : OplaxHistory.SpanFunctor) (tag : S.obj Unit) (k n : Nat) :
+    let e : DoubleKernel.GuardedExpr X X := .atom (OplaxHistory.processStepSpan P)
+    let tr := runToFlatSpanFrom r k (n + 1)
+    let u : S.obj (DoubleKernel.evalGuardedExpr (seqChainPos e n)).W :=
+      OplaxHistory.prodUnitToF S _ ((flatSpanToPosChain e n).map tr.1, tag)
+    (DoubleKernel.evalGuardedExpr (seqChainPos (.assemble S e) n)).right
+        ((DoubleKernel.evalGuardedProof (chiChainProof S e n)).map u) =
+      OplaxHistory.prodUnitToF S X (r.state (k + (n + 1)), tag) ∧
+    guard (r.state (k + (n + 1))) := by
+  intro e tr u
+  have hEnd := ((DoubleKernel.guarded_oplax_sound (chiChainProof S e n)).1 u).2
+  have hNat := OplaxHistory.prodUnitToF_natural S
+    (DoubleKernel.evalGuardedExpr (seqChainPos e n)).right
+    ((flatSpanToPosChain e n).map tr.1) tag
+  have hFlat := (flatSpanToPosChain e n).right_eq tr.1
+  refine ⟨hEnd.trans (hNat.trans (congrArg (fun x => OplaxHistory.prodUnitToF S X (x, tag))
+    (hFlat.trans tr.2.2))), Viability.Kernel.run r hKern (k + (n + 1))⟩
 
 /-- Coarse projection on `wholeOpClosedProcess witnessArchitecture` keeping BOTH the full sensory
 observation `(obsL, obsR)` AND the entire composite internal/hidden/scope state `st.2`! -/
@@ -1569,8 +1599,11 @@ Combines:
    `separation_requires_safe_perturbation`, `one_probe_universal_insufficiency`, `thin_strain_band_universal_collapse`),
 3. Grammar Lumping & Dynamic `FiberViabilitySplit` on BOTH pre-split perception and
    `MasterSpine.WholeBecomingWitness.witnessArchitecture`,
-4. Full `WholeArchitecture` ↔ `OplaxHistory` / `DoubleKernel.GuardedProof` Bridge (`n`-horizon),
-5. Dual Metaethical Firewalls (`emergent_order_firewall` & `MasterSpine.masterSpine_cannot_entail_unrestricted`). -/
+4. Positive-chain witness bijection `posChainFlatSpanBij` on `witnessArchitecture` (`n`-horizon;
+   the full run/commutation/causal bridge lives in `wholeArchitecture_oplax_guarded_bridge` and
+   `runToFlatSpanFrom_guarded_oplax_sound`),
+5. Dual Metaethical Firewalls (`emergent_order_firewall` at `learnedByFour` &
+   `MasterSpine.wholeArchitecture_cannot_entail_unrestricted` at `WholeArchitectureViableProp`). -/
 theorem item12_endogenous_emergence_and_oplax_master_bridge {Pos F : Type} (p : Pos) (f : F)
     ( n : Nat ) :
     -- (1) Sufficiency & exogenous separation
@@ -1599,12 +1632,14 @@ theorem item12_endogenous_emergence_and_oplax_master_bridge {Pos F : Type} (p : 
       (posChainFlatSpanBij
         (.atom (OplaxHistory.processStepSpan
           (wholeOpClosedProcess MasterSpine.WholeBecomingWitness.witnessArchitecture))) n).toFun ∧
-    -- (5) Unconditional `not_entails` firewalls on BOTH EmergentOrderSystem and MasterSpine
+    -- (5) Unconditional `not_entails` firewalls on the actual proved laws:
+    -- `learnedByFour` (holding of `witnessEmergentSystem`) and `WholeArchitectureViableProp`
+    -- (holding of `MasterSpine.WholeBecomingWitness.witnessArchitecture`)
     ((∀ t, (emergenceUpdater worldOwnEndo).posAt (endogFeedback wEndo 14) t .downstreamDependent = 0) ∧
      ¬ (∀ (sys' : EmergentOrderSystem) (sig : Pos → Nat → F → Prop),
-         (fun _ => True) sys' → Unrestricted sig) ∧
-     ¬ (∀ (d' : Unit) (sig : Pos → Nat → F → Prop),
-         (fun _ => True) d' → Unrestricted sig)) := by
+         learnedByFour sys' → Unrestricted sig) ∧
+     ¬ (∀ (B : MasterSpine.WholeBecomingWitness.WitnessArchitecture) (sig : Pos → Nat → F → Prop),
+         MasterSpine.WholeArchitectureViableProp B → Unrestricted sig)) := by
   have hSuff := endogenous_emergence_sufficiency
   have hExo := emergentLoop_separates_exo
   have hCliff := silent_cliff_universal_collapse emergentLoop wCliff
@@ -1633,13 +1668,15 @@ theorem item12_endogenous_emergence_and_oplax_master_bridge {Pos F : Type} (p : 
   have hWitSplit := witnessArchitecture_sensory_fiber_split
   have hBridge := wholeArchitecture_oplax_guarded_bridge
     MasterSpine.WholeBecomingWitness.witnessArchitecture n
-  have hFire := emergent_order_firewall p f (fun _ => True) trivial
+  have hFire := emergent_order_firewall p f learnedByFour
+    (witnessEmergentSystem.convergedOwn 4 (Nat.le_refl 4)).2.2
   exact ⟨⟨hSuff.2.2.2, fun t ht => ⟨(hSuff.2.2.1 t ht).2.1, (hSuff.2.2.1 t ht).2.2.2.1⟩, hExo.2.2.2.2.2.2.2⟩,
     ⟨hCliff.2.2, hThin.2.2.2, hOneProbe.2.2.2.2.2.2.1⟩,
     ⟨hGram.2.2.2.1, hWitSplit.2.2.2.1⟩,
     hBridge.2.1.1,
     ⟨hFire.1, hFire.2.2.2.2.2,
-     MasterSpine.masterSpine_cannot_entail_unrestricted (fun _ : Unit => True) p f (d := ()) trivial⟩⟩
+     MasterSpine.wholeArchitecture_cannot_entail_unrestricted
+       MasterSpine.WholeBecomingWitness.witnessArchitecture p f⟩⟩
 
 end EndogenousEmergence
 

@@ -1,0 +1,480 @@
+Becoming.CausalConeDownstream.one_le_succ_sub_iff : ∀ (h m : Nat), 1 ≤ h + 1 - m ↔ m ≤ h
+@Becoming.CausalConeDownstream.lt_or_gt_of_sum_gt_double : ∀ {a b h : Nat}, 2 * h + 1 ≤ a + b → h + 1 ≤ a ∨ h + 1 ≤ b
+@Becoming.CausalConeDownstream.embedUnguided_roundTrip : ∀ {S Obs Act : Type}
+  (L : Becoming.EndogenousEmergence.UnguidedLoop S Obs Act),
+  (Becoming.CausalConeDownstream.extractUnguided (Becoming.CausalConeDownstream.embedUnguided L)).init = L.init ∧
+    (∀ (s : S),
+        (Becoming.CausalConeDownstream.extractUnguided (Becoming.CausalConeDownstream.embedUnguided L)).act s =
+          L.act s) ∧
+      ∀ (s : S) (y : Obs),
+        (Becoming.CausalConeDownstream.extractUnguided (Becoming.CausalConeDownstream.embedUnguided L)).update s y =
+          L.update s y
+@Becoming.CausalConeDownstream.extractUnguided_roundTrip : ∀ {S Obs Act : Type}
+  (M : Becoming.CausalConeDownstream.AdaptiveMech S Obs Act Unit),
+  (Becoming.CausalConeDownstream.embedUnguided (Becoming.CausalConeDownstream.extractUnguided M)).init = M.init ∧
+    (∀ (s : S),
+        (Becoming.CausalConeDownstream.embedUnguided (Becoming.CausalConeDownstream.extractUnguided M)).act s =
+          M.act s) ∧
+      ∀ (s : S) (y : Obs) (d : Unit),
+        (Becoming.CausalConeDownstream.embedUnguided (Becoming.CausalConeDownstream.extractUnguided M)).update s y d =
+          M.update s y d
+@Becoming.CausalConeDownstream.strainWorld_upOrbit_eq_closedOrbit : ∀ {S : Type}
+  (W : Becoming.EndogenousEmergence.StrainWorld)
+  (L : Becoming.EndogenousEmergence.UnguidedLoop S Nat Becoming.EndogenousEmergence.EmergenceAct) (x₀ t : Nat),
+  Becoming.CausalConeDownstream.upOrbit (Becoming.CausalConeDownstream.upstreamOfStrain W)
+      (Becoming.CausalConeDownstream.embedUnguided L) (fun x => ()) x₀ t =
+    Becoming.EndogenousEmergence.closedOrbit W L x₀ t
+@Becoming.CausalConeDownstream.coneOrbit_proj_eq_upOrbit : ∀ {U D Obs Act S Dist : Type}
+  {L : Becoming.CausalConeDownstream.UpstreamLaw U Obs Act} (E : Becoming.CausalConeDownstream.ConeExtension L D)
+  (M : Becoming.CausalConeDownstream.AdaptiveMech S Obs Act Dist) (δ₁ δ₂ : Nat → Dist) (u₀ : U) (d₀ : D) (t : Nat),
+  (∀ (k : Nat), k < t → δ₁ k = δ₂ k) →
+    ((Becoming.CausalConeDownstream.coneOrbit E M δ₁ u₀ d₀ t).u,
+        (Becoming.CausalConeDownstream.coneOrbit E M δ₁ u₀ d₀ t).s) =
+      Becoming.CausalConeDownstream.upOrbit L M δ₂ u₀ t
+@Becoming.CausalConeDownstream.strainWorld_coneOrbit_eq_closedOrbit : ∀ {D S : Type}
+  (W : Becoming.EndogenousEmergence.StrainWorld)
+  (E : Becoming.CausalConeDownstream.ConeExtension (Becoming.CausalConeDownstream.upstreamOfStrain W) D)
+  (L : Becoming.EndogenousEmergence.UnguidedLoop S Nat Becoming.EndogenousEmergence.EmergenceAct) (x₀ : Nat) (d₀ : D)
+  (t : Nat),
+  ((Becoming.CausalConeDownstream.coneOrbit E (Becoming.CausalConeDownstream.embedUnguided L) (fun x => ()) x₀ d₀ t).u,
+      (Becoming.CausalConeDownstream.coneOrbit E (Becoming.CausalConeDownstream.embedUnguided L) (fun x => ()) x₀ d₀
+          t).s) =
+    Becoming.EndogenousEmergence.closedOrbit W L x₀ t
+@Becoming.CausalConeDownstream.universal_causal_cone_invariance : ∀ {U D₁ D₂ Obs Act S Dist : Type}
+  {L : Becoming.CausalConeDownstream.UpstreamLaw U Obs Act} (E₁ : Becoming.CausalConeDownstream.ConeExtension L D₁)
+  (E₂ : Becoming.CausalConeDownstream.ConeExtension L D₂)
+  (M : Becoming.CausalConeDownstream.AdaptiveMech S Obs Act Dist) (δ₁ δ₂ : Nat → Dist) (u₀ : U) (d₁ : D₁) (d₂ : D₂)
+  (t : Nat),
+  (∀ (k : Nat), k < t → δ₁ k = δ₂ k) →
+    have st₁ := Becoming.CausalConeDownstream.coneOrbit E₁ M δ₁ u₀ d₁ t;
+    have st₂ := Becoming.CausalConeDownstream.coneOrbit E₂ M δ₂ u₀ d₂ t;
+    have a₁ := M.act st₁.s;
+    have a₂ := M.act st₂.s;
+    st₁.u = st₂.u ∧ st₁.s = st₂.s ∧ a₁ = a₂ ∧ L.obs st₁.u a₁ (L.stepU st₁.u a₁) = L.obs st₂.u a₂ (L.stepU st₂.u a₂)
+@Becoming.CausalConeDownstream.coneOrbit_u_eq_openUpOrbit : ∀ {U D Obs Act S Dist : Type}
+  {L : Becoming.CausalConeDownstream.UpstreamLaw U Obs Act} (E : Becoming.CausalConeDownstream.ConeExtension L D)
+  (M : Becoming.CausalConeDownstream.AdaptiveMech S Obs Act Dist) (δ : Nat → Dist) (u₀ : U) (d₀ : D) (t : Nat),
+  (Becoming.CausalConeDownstream.coneOrbit E M δ u₀ d₀ t).u =
+    Becoming.CausalConeDownstream.openUpOrbit L (fun k => M.act (Becoming.CausalConeDownstream.upOrbit L M δ u₀ k).snd)
+      u₀ t
+@Becoming.CausalConeDownstream.coneOrbit_d_eq_openDOrbit : ∀ {U D Obs Act S Dist : Type}
+  {L : Becoming.CausalConeDownstream.UpstreamLaw U Obs Act} (E : Becoming.CausalConeDownstream.ConeExtension L D)
+  (M : Becoming.CausalConeDownstream.AdaptiveMech S Obs Act Dist) (δ : Nat → Dist) (u₀ : U) (d₀ : D) (t : Nat),
+  (Becoming.CausalConeDownstream.coneOrbit E M δ u₀ d₀ t).d =
+    Becoming.CausalConeDownstream.openDOrbit E (fun k => M.act (Becoming.CausalConeDownstream.upOrbit L M δ u₀ k).snd)
+      u₀ d₀ t
+@Becoming.CausalConeDownstream.upOrbit_clockMech_snd : ∀ {U Obs Act Dist : Type}
+  (L : Becoming.CausalConeDownstream.UpstreamLaw U Obs Act) (α : Nat → Act) (δ : Nat → Dist) (u₀ : U) (t : Nat),
+  (Becoming.CausalConeDownstream.upOrbit L (Becoming.CausalConeDownstream.clockMech α) δ u₀ t).snd = t
+@Becoming.CausalConeDownstream.coneOrbit_clockMech_d : ∀ {U D Obs Act Dist : Type}
+  {L : Becoming.CausalConeDownstream.UpstreamLaw U Obs Act} (E : Becoming.CausalConeDownstream.ConeExtension L D)
+  (α : Nat → Act) (δ : Nat → Dist) (u₀ : U) (d₀ : D) (t : Nat),
+  (Becoming.CausalConeDownstream.coneOrbit E (Becoming.CausalConeDownstream.clockMech α) δ u₀ d₀ t).d =
+    Becoming.CausalConeDownstream.openDOrbit E α u₀ d₀ t
+@Becoming.CausalConeDownstream.cone_joint_viable_iff_openLoop : ∀ {U D₁ D₂ Obs Act Dist : Type}
+  {L : Becoming.CausalConeDownstream.UpstreamLaw U Obs Act} (E₁ : Becoming.CausalConeDownstream.ConeExtension L D₁)
+  (E₂ : Becoming.CausalConeDownstream.ConeExtension L D₂) (δ : Nat → Dist) (u₀ : U) (d₁ : D₁) (d₂ : D₂) (G₁ : D₁ → Prop)
+  (G₂ : D₂ → Prop),
+  (∃ S M,
+      (∀ (t : Nat), G₁ (Becoming.CausalConeDownstream.coneOrbit E₁ M δ u₀ d₁ t).d) ∧
+        ∀ (t : Nat), G₂ (Becoming.CausalConeDownstream.coneOrbit E₂ M δ u₀ d₂ t).d) ↔
+    ∃ α,
+      (∀ (t : Nat), G₁ (Becoming.CausalConeDownstream.openDOrbit E₁ α u₀ d₁ t)) ∧
+        ∀ (t : Nat), G₂ (Becoming.CausalConeDownstream.openDOrbit E₂ α u₀ d₂ t)
+@Becoming.CausalConeDownstream.openDOrbit_buffered_eq : ∀ {U Obs : Type}
+  (L : Becoming.CausalConeDownstream.UpstreamLaw U Obs Bool) (θ : Bool) (α : Nat → Bool) (u₀ : U) (d₀ t : Nat),
+  Becoming.CausalConeDownstream.openDOrbit (Becoming.CausalConeDownstream.bufferedExtension L θ) α u₀ d₀ t =
+    d₀ - Becoming.CausalConeDownstream.mistakes θ α t
+Becoming.CausalConeDownstream.mistakes_sum_eq_time : ∀ (α : Nat → Bool) (t : Nat),
+  Becoming.CausalConeDownstream.mistakes true α t + Becoming.CausalConeDownstream.mistakes false α t = t
+@Becoming.CausalConeDownstream.buffered_flip_feasible_single : ∀ {U Obs Dist : Type}
+  (L : Becoming.CausalConeDownstream.UpstreamLaw U Obs Bool) (θ : Bool) (δ : Nat → Dist) (u₀ : U) (h t : Nat),
+  1 ≤
+    (Becoming.CausalConeDownstream.coneOrbit (Becoming.CausalConeDownstream.bufferedExtension L θ)
+        (Becoming.CausalConeDownstream.clockMech fun x => θ) δ u₀ (h + 1) t).d
+@Becoming.CausalConeDownstream.buffered_flip_universal_impossibility : ∀ {U Obs Dist S : Type}
+  (L : Becoming.CausalConeDownstream.UpstreamLaw U Obs Bool)
+  (M : Becoming.CausalConeDownstream.AdaptiveMech S Obs Bool Dist) (δ : Nat → Dist) (u₀ : U) (h : Nat),
+  ((Becoming.CausalConeDownstream.coneOrbit (Becoming.CausalConeDownstream.bufferedExtension L true) M δ u₀ (h + 1)
+            (2 * h + 1)).d =
+        0 ∨
+      (Becoming.CausalConeDownstream.coneOrbit (Becoming.CausalConeDownstream.bufferedExtension L false) M δ u₀ (h + 1)
+            (2 * h + 1)).d =
+        0) ∧
+    ¬((∀ (t : Nat),
+          1 ≤
+            (Becoming.CausalConeDownstream.coneOrbit (Becoming.CausalConeDownstream.bufferedExtension L true) M δ u₀
+                (h + 1) t).d) ∧
+        ∀ (t : Nat),
+          1 ≤
+            (Becoming.CausalConeDownstream.coneOrbit (Becoming.CausalConeDownstream.bufferedExtension L false) M δ u₀
+                (h + 1) t).d)
+@Becoming.CausalConeDownstream.upOrbit_delayedSignal_fst : ∀ {S Dist : Type} (K : Nat) (θ : Bool)
+  (M : Becoming.CausalConeDownstream.AdaptiveMech S (Option Bool) Bool Dist) (δ : Nat → Dist) (t : Nat),
+  (Becoming.CausalConeDownstream.upOrbit (Becoming.CausalConeDownstream.delayedSignalLaw K θ) M δ 0 t).fst = t
+@Becoming.CausalConeDownstream.delayedSignal_blind_eq : ∀ {S Dist : Type} (K : Nat)
+  (M : Becoming.CausalConeDownstream.AdaptiveMech S (Option Bool) Bool Dist) (δ : Nat → Dist) (t : Nat),
+  t ≤ K →
+    (Becoming.CausalConeDownstream.upOrbit (Becoming.CausalConeDownstream.delayedSignalLaw K true) M δ 0 t).snd =
+      (Becoming.CausalConeDownstream.upOrbit (Becoming.CausalConeDownstream.delayedSignalLaw K false) M δ 0 t).snd
+@Becoming.CausalConeDownstream.delayed_latency_impossible_of_gt_two_h : ∀ {S Dist : Type}
+  (M : Becoming.CausalConeDownstream.AdaptiveMech S (Option Bool) Bool Dist) (δ : Nat → Dist) (h K : Nat),
+  2 * h + 1 ≤ K + 1 →
+    ¬((∀ (t : Nat),
+          1 ≤
+            (Becoming.CausalConeDownstream.coneOrbit (Becoming.CausalConeDownstream.delayedSignalExt K true) M δ 0
+                (h + 1) t).d) ∧
+        ∀ (t : Nat),
+          1 ≤
+            (Becoming.CausalConeDownstream.coneOrbit (Becoming.CausalConeDownstream.delayedSignalExt K false) M δ 0
+                (h + 1) t).d)
+Becoming.CausalConeDownstream.hedgeLatch_upOrbit_state : ∀ (K h : Nat) (θ : Bool) (t : Nat),
+  (Becoming.CausalConeDownstream.upOrbit (Becoming.CausalConeDownstream.delayedSignalLaw K θ)
+        (Becoming.CausalConeDownstream.hedgeLatchMech h) (fun x => ()) 0 t).snd =
+    { step := t, known := bif K.blt t then some θ else none }
+Becoming.CausalConeDownstream.hedgeLatch_mistakes_false_le : ∀ (K h t : Nat),
+  Becoming.CausalConeDownstream.mistakes false
+      (fun k =>
+        (Becoming.CausalConeDownstream.hedgeLatchMech h).act
+          (Becoming.CausalConeDownstream.upOrbit (Becoming.CausalConeDownstream.delayedSignalLaw K false)
+              (Becoming.CausalConeDownstream.hedgeLatchMech h) (fun x => ()) 0 k).snd)
+      t ≤
+    h
+Becoming.CausalConeDownstream.hedgeLatch_mistakes_true_le : ∀ (K h : Nat),
+  K + 1 ≤ 2 * h →
+    ∀ (t : Nat),
+      Becoming.CausalConeDownstream.mistakes true
+          (fun k =>
+            (Becoming.CausalConeDownstream.hedgeLatchMech h).act
+              (Becoming.CausalConeDownstream.upOrbit (Becoming.CausalConeDownstream.delayedSignalLaw K true)
+                  (Becoming.CausalConeDownstream.hedgeLatchMech h) (fun x => ()) 0 k).snd)
+          t ≤
+        h
+Becoming.CausalConeDownstream.delayed_latency_viable_of_le_two_h : ∀ (h K : Nat),
+  K + 1 ≤ 2 * h →
+    (∀ (t : Nat),
+        1 ≤
+          (Becoming.CausalConeDownstream.coneOrbit (Becoming.CausalConeDownstream.delayedSignalExt K true)
+              (Becoming.CausalConeDownstream.hedgeLatchMech h) (fun x => ()) 0 (h + 1) t).d) ∧
+      ∀ (t : Nat),
+        1 ≤
+          (Becoming.CausalConeDownstream.coneOrbit (Becoming.CausalConeDownstream.delayedSignalExt K false)
+              (Becoming.CausalConeDownstream.hedgeLatchMech h) (fun x => ()) 0 (h + 1) t).d
+Becoming.CausalConeDownstream.buffered_latency_iff_le_two_h : ∀ (h K : Nat),
+  (∃ S M,
+      (∀ (t : Nat),
+          1 ≤
+            (Becoming.CausalConeDownstream.coneOrbit (Becoming.CausalConeDownstream.delayedSignalExt K true) M
+                (fun x => ()) 0 (h + 1) t).d) ∧
+        ∀ (t : Nat),
+          1 ≤
+            (Becoming.CausalConeDownstream.coneOrbit (Becoming.CausalConeDownstream.delayedSignalExt K false) M
+                (fun x => ()) 0 (h + 1) t).d) ↔
+    K + 1 ≤ 2 * h
+@Becoming.CausalConeDownstream.constant_probe_impossible_of_gt_h : ∀ {S Dist : Type}
+  (M : Becoming.CausalConeDownstream.AdaptiveMech S (Option Bool) Bool Dist) (δ : Nat → Dist) (h K : Nat) (a₀ : Bool),
+  (∀ (t : Nat),
+      t ≤ K →
+        M.act
+            (Becoming.CausalConeDownstream.upOrbit (Becoming.CausalConeDownstream.delayedSignalLaw K true) M δ 0
+                t).snd =
+          a₀) →
+    (∀ (t : Nat),
+        t ≤ K →
+          M.act
+              (Becoming.CausalConeDownstream.upOrbit (Becoming.CausalConeDownstream.delayedSignalLaw K false) M δ 0
+                  t).snd =
+            a₀) →
+      h + 1 ≤ K + 1 →
+        ¬((∀ (t : Nat),
+              1 ≤
+                (Becoming.CausalConeDownstream.coneOrbit (Becoming.CausalConeDownstream.delayedSignalExt K true) M δ 0
+                    (h + 1) t).d) ∧
+            ∀ (t : Nat),
+              1 ≤
+                (Becoming.CausalConeDownstream.coneOrbit (Becoming.CausalConeDownstream.delayedSignalExt K false) M δ 0
+                    (h + 1) t).d)
+@Becoming.CausalConeDownstream.openComponent_upStep_eq_closedStep : ∀ {S Obs Dist Int Ext Env : Type}
+  (C : Becoming.OpenComposition.OpenComponent S Obs Dist Int Ext) (obs : (Ext → Nat) → Obs)
+  (channel : Bool → Nat → Env → Bool) (G : Ext → (Ext → Nat) → Nat) (envDraw : Env → Ext → Nat) (env₀ : Env) (s₀ : S)
+  (st : (Ext → Nat) × S) (δ : Dist),
+  Becoming.CausalConeDownstream.upStep (Becoming.CausalConeDownstream.openSubstrateLaw obs G (envDraw env₀))
+      (Becoming.CausalConeDownstream.openComponentMech C s₀ C.drawExt fun s o =>
+        channel (C.emitAlarm s o) (C.silenceLoad s) env₀)
+      st δ =
+    Becoming.OpenComposition.closedStep C obs channel G envDraw st (env₀, δ)
+@Becoming.CausalConeDownstream.openSubstrate_coneOrbit_proj_eq_closedOrbit : ∀ {S Obs Dist Int Ext Env D : Type}
+  (C : Becoming.OpenComposition.OpenComponent S Obs Dist Int Ext) (obs : (Ext → Nat) → Obs)
+  (channel : Bool → Nat → Env → Bool) (G : Ext → (Ext → Nat) → Nat) (envDraw : Env → Ext → Nat) (env₀ : Env)
+  (E :
+    Becoming.CausalConeDownstream.ConeExtension (Becoming.CausalConeDownstream.openSubstrateLaw obs G (envDraw env₀)) D)
+  (δ₁ δ₂ : Nat → Dist) (x₀ : Ext → Nat) (d₀ : D) (s₀ : S) (t : Nat),
+  (∀ (k : Nat), k < t → δ₁ k = δ₂ k) →
+    have M :=
+      Becoming.CausalConeDownstream.openComponentMech C s₀ C.drawExt fun s o =>
+        channel (C.emitAlarm s o) (C.silenceLoad s) env₀;
+    ((Becoming.CausalConeDownstream.coneOrbit E M δ₁ x₀ d₀ t).u,
+        (Becoming.CausalConeDownstream.coneOrbit E M δ₁ x₀ d₀ t).s) =
+      Becoming.CausalConeDownstream.openClosedOrbit C obs channel G envDraw env₀ δ₂ x₀ s₀ t
+@Becoming.CausalConeDownstream.openComponent_causal_cone_invariance : ∀ {U D₁ D₂ Obs Act S Dist Int Ext : Type}
+  (C : Becoming.OpenComposition.OpenComponent S Obs Dist Int Ext) (s₀ : S) (actOf : S → Act) (alarmOf : S → Obs → Bool)
+  {L : Becoming.CausalConeDownstream.UpstreamLaw U Obs Act} (E₁ : Becoming.CausalConeDownstream.ConeExtension L D₁)
+  (E₂ : Becoming.CausalConeDownstream.ConeExtension L D₂) (δ₁ δ₂ : Nat → Dist) (u₀ : U) (d₁ : D₁) (d₂ : D₂) (t : Nat),
+  (∀ (k : Nat), k < t → δ₁ k = δ₂ k) →
+    have M := Becoming.CausalConeDownstream.openComponentMech C s₀ actOf alarmOf;
+    have st₁ := Becoming.CausalConeDownstream.coneOrbit E₁ M δ₁ u₀ d₁ t;
+    have st₂ := Becoming.CausalConeDownstream.coneOrbit E₂ M δ₂ u₀ d₂ t;
+    have a₁ := actOf st₁.s;
+    have a₂ := actOf st₂.s;
+    st₁.u = st₂.u ∧
+      st₁.s = st₂.s ∧
+        C.drawInt st₁.s = C.drawInt st₂.s ∧
+          C.drawExt st₁.s = C.drawExt st₂.s ∧
+            C.silenceLoad st₁.s = C.silenceLoad st₂.s ∧
+              a₁ = a₂ ∧ L.obs st₁.u a₁ (L.stepU st₁.u a₁) = L.obs st₂.u a₂ (L.stepU st₂.u a₂)
+@Becoming.CausalConeDownstream.openComponent_buffered_flip_impossibility : ∀ {S Obs Dist Int Ext Env : Type}
+  (C : Becoming.OpenComposition.OpenComponent S Obs Dist Int Ext) (obs : (Ext → Nat) → Obs)
+  (channel : Bool → Nat → Env → Bool) (G : Ext → (Ext → Nat) → Nat) (envDraw : Env → Ext → Nat) (env₀ : Env)
+  (actBool : (Ext → Nat) → Bool) (δ : Nat → Dist) (x₀ : Ext → Nat) (s₀ : S) (h : Nat),
+  have M :=
+    Becoming.CausalConeDownstream.openComponentMech C s₀ C.drawExt fun s o =>
+      channel (C.emitAlarm s o) (C.silenceLoad s) env₀;
+  have E_T := Becoming.CausalConeDownstream.openBufferedExt obs G (envDraw env₀) actBool true;
+  have E_F := Becoming.CausalConeDownstream.openBufferedExt obs G (envDraw env₀) actBool false;
+  ((Becoming.CausalConeDownstream.coneOrbit E_T M δ x₀ (h + 1) (2 * h + 1)).d = 0 ∨
+      (Becoming.CausalConeDownstream.coneOrbit E_F M δ x₀ (h + 1) (2 * h + 1)).d = 0) ∧
+    ¬((∀ (t : Nat), 1 ≤ (Becoming.CausalConeDownstream.coneOrbit E_T M δ x₀ (h + 1) t).d) ∧
+        ∀ (t : Nat), 1 ≤ (Becoming.CausalConeDownstream.coneOrbit E_F M δ x₀ (h + 1) t).d)
+@Becoming.CausalConeDownstream.cone_exactCausalAbs : ∀ {U D Obs Act S Dist : Type}
+  {L : Becoming.CausalConeDownstream.UpstreamLaw U Obs Act} (E : Becoming.CausalConeDownstream.ConeExtension L D)
+  (M : Becoming.CausalConeDownstream.AdaptiveMech S Obs Act Dist),
+  Becoming.ExactCausalAbs (Becoming.CausalConeDownstream.coneSystem E M) (Becoming.CausalConeDownstream.upSystem L M)
+    (fun st => (st.u, st.s)) id id
+@Becoming.CausalConeDownstream.cone_exactCausalAbs_lifts : ∀ {U D Obs Act S Dist : Type}
+  {L : Becoming.CausalConeDownstream.UpstreamLaw U Obs Act} (E : Becoming.CausalConeDownstream.ConeExtension L D)
+  (M : Becoming.CausalConeDownstream.AdaptiveMech S Obs Act Dist), ⋯.Lifts
+@Becoming.CausalConeDownstream.coneTrace_eq_coneOrbit_gen : ∀ {U D Obs Act S : Type}
+  {L : Becoming.CausalConeDownstream.UpstreamLaw U Obs Act} (E : Becoming.CausalConeDownstream.ConeExtension L D)
+  (M : Becoming.CausalConeDownstream.AdaptiveMech S Obs Act Unit) (u₀ : U) (d₀ : D) (k : Nat) (w : List Unit)
+  (st' : Becoming.CausalConeDownstream.ConeState U D S),
+  Generative.Trace (Becoming.CausalConeDownstream.coneProcess E M)
+      (Becoming.CausalConeDownstream.coneOrbit E M (fun x => ()) u₀ d₀ k) w st' →
+    st' = Becoming.CausalConeDownstream.coneOrbit E M (fun x => ()) u₀ d₀ (k + w.length)
+@Becoming.CausalConeDownstream.cone_eternal_fiberViabilitySplit : ∀ {U D Obs Act S : Type}
+  {L : Becoming.CausalConeDownstream.UpstreamLaw U Obs Act} (E : Becoming.CausalConeDownstream.ConeExtension L D)
+  (M : Becoming.CausalConeDownstream.AdaptiveMech S Obs Act Unit) (GuardU : U → Prop) (GuardD : D → Prop) (u₀ : U)
+  (dGood dBad : D),
+  (∀ (t : Nat),
+      GuardU (Becoming.CausalConeDownstream.coneOrbit E M (fun x => ()) u₀ dGood t).u ∧
+        GuardD (Becoming.CausalConeDownstream.coneOrbit E M (fun x => ()) u₀ dGood t).d) →
+    ¬GuardD dBad →
+      Becoming.OplaxHistory.FiberViabilitySplit (fun st => (st.u, st.s))
+        (Becoming.Viability.Kernel (Becoming.CausalConeDownstream.coneProcess E M) fun st => GuardU st.u ∧ GuardD st.d)
+@Becoming.CausalConeDownstream.cone_refutes_macro_joint_viability : ∀ {U D Obs Act S : Type}
+  {L : Becoming.CausalConeDownstream.UpstreamLaw U Obs Act} (E : Becoming.CausalConeDownstream.ConeExtension L D)
+  (M : Becoming.CausalConeDownstream.AdaptiveMech S Obs Act Unit) (GuardU : U → Prop) (GuardD : D → Prop) (u₀ : U)
+  (dGood dBad : D),
+  (∀ (t : Nat),
+      GuardU (Becoming.CausalConeDownstream.coneOrbit E M (fun x => ()) u₀ dGood t).u ∧
+        GuardD (Becoming.CausalConeDownstream.coneOrbit E M (fun x => ()) u₀ dGood t).d) →
+    ¬GuardD dBad →
+      ∀ (Kq : U × S → Prop),
+        ¬((∀ (st : Becoming.CausalConeDownstream.ConeState U D S),
+              Becoming.Viability.Kernel (Becoming.CausalConeDownstream.coneProcess E M)
+                  (fun x => GuardU x.u ∧ GuardD x.d) st →
+                Kq (st.u, st.s)) ∧
+            ∀ (st : Becoming.CausalConeDownstream.ConeState U D S),
+              Kq (st.u, st.s) →
+                Becoming.Viability.Kernel (Becoming.CausalConeDownstream.coneProcess E M)
+                  (fun x => GuardU x.u ∧ GuardD x.d) st)
+Becoming.CausalConeDownstream.cone_fiberSplit_concrete_witness : ∀ (Kq : Nat × Nat → Prop),
+  have L := { stepU := fun u x => u, obs := fun x x_1 x_2 => () };
+  have M := Becoming.CausalConeDownstream.clockMech fun x => true;
+  have E := Becoming.CausalConeDownstream.bufferedExtension L true;
+  ¬((∀ (st : Becoming.CausalConeDownstream.ConeState Nat Nat Nat),
+        Becoming.Viability.Kernel (Becoming.CausalConeDownstream.coneProcess E M) (fun x => 1 ≤ x.d) st →
+          Kq (st.u, st.s)) ∧
+      ∀ (st : Becoming.CausalConeDownstream.ConeState Nat Nat Nat),
+        Kq (st.u, st.s) →
+          Becoming.Viability.Kernel (Becoming.CausalConeDownstream.coneProcess E M) (fun x => 1 ≤ x.d) st)
+@Becoming.CausalConeDownstream.commons_downstream_coupling : ∀ {F C K D : Type}
+  (U : Becoming.ScopeDynamics.UncoordinatedCommons F C K) (dDep : Nat → D) (guardD : D → Prop),
+  guardD (dDep 0) →
+    (∀ (t : Nat), U.substrate t = 0 → ¬guardD (dDep t)) →
+      guardD (dDep 0) ∧
+        (∀ (t : Nat), U.PreCollapse t → U.coopYield t < U.invYield t) ∧
+          (∀ (t : Nat), (∀ (s : Nat), s ≤ t → U.PreCollapse s) → U.cumCoop (t + 1) < U.cumInv (t + 1)) ∧
+            ∃ T_end,
+              ∀ (t : Nat),
+                T_end ≤ t →
+                  U.substrate t = 0 ∧ ¬guardD (dDep t) ∧ ∀ (k : K), ¬U.W_coop.MacroAdmits U.cap (U.W_coop.level t) t k
+Becoming.CausalConeDownstream.uncoordCommonsWitness_downstream_collapses : 1 ≤
+    Becoming.ScopeDynamics.UncoordCommonsWitness.commons.substrate 0 ∧
+  Becoming.ScopeDynamics.UncoordCommonsWitness.commons.coopYield 0 <
+      Becoming.ScopeDynamics.UncoordCommonsWitness.commons.invYield 0 ∧
+    Becoming.ScopeDynamics.UncoordCommonsWitness.commons.cumCoop 3 <
+        Becoming.ScopeDynamics.UncoordCommonsWitness.commons.cumInv 3 ∧
+      ∀ (t : Nat),
+        3 ≤ t →
+          Becoming.ScopeDynamics.UncoordCommonsWitness.commons.substrate t = 0 ∧
+            ¬1 ≤ Becoming.ScopeDynamics.UncoordCommonsWitness.commons.substrate t
+Becoming.CausalConeDownstream.clampedSpare_const : ∀ (t : Nat),
+  Becoming.CausalConeDownstream.clampedStockOrbit 4 10 t = 10
+Becoming.CausalConeDownstream.clampedSpare_cum : ∀ (t : Nat),
+  Becoming.CausalConeDownstream.clampedCumYield 4 10 t = 4 * t
+Becoming.CausalConeDownstream.clampedExt_zero_from3 : ∀ (k : Nat),
+  Becoming.CausalConeDownstream.clampedStockOrbit 6 10 (3 + k) = 0
+Becoming.CausalConeDownstream.clampedExt_cum_from3 : ∀ (k : Nat),
+  Becoming.CausalConeDownstream.clampedCumYield 6 10 (3 + k) = 18
+Becoming.CausalConeDownstream.horizon_yield_reversal : (Becoming.CausalConeDownstream.clampedCumYield 4 10 1 <
+      Becoming.CausalConeDownstream.clampedCumYield 6 10 1 ∧
+    Becoming.CausalConeDownstream.clampedCumYield 4 10 2 < Becoming.CausalConeDownstream.clampedCumYield 6 10 2 ∧
+      Becoming.CausalConeDownstream.clampedCumYield 4 10 3 < Becoming.CausalConeDownstream.clampedCumYield 6 10 3 ∧
+        Becoming.CausalConeDownstream.clampedCumYield 4 10 4 < Becoming.CausalConeDownstream.clampedCumYield 6 10 4) ∧
+  (∀ (t : Nat),
+      5 ≤ t →
+        Becoming.CausalConeDownstream.clampedCumYield 6 10 t < Becoming.CausalConeDownstream.clampedCumYield 4 10 t) ∧
+    (∀ (t : Nat), 3 ≤ t → Becoming.CausalConeDownstream.clampedStockOrbit 6 10 t = 0) ∧
+      ∀ (t : Nat), Becoming.CausalConeDownstream.clampedStockOrbit 4 10 t = 10
+Becoming.CausalConeDownstream.role_uncertain_iff_both : ∀ (α : Nat → Bool) (st₀ : Nat × Nat),
+  (∀ (r : Bool) (t : Nat),
+      Becoming.CausalConeDownstream.roleOwnGuard r (Becoming.CausalConeDownstream.rolePosOrbit α st₀ t)) ↔
+    ∀ (t : Nat),
+      1 ≤ (Becoming.CausalConeDownstream.rolePosOrbit α st₀ t).fst ∧
+        1 ≤ (Becoming.CausalConeDownstream.rolePosOrbit α st₀ t).snd
+Becoming.CausalConeDownstream.role_uniform_policy_exists : ∃ α,
+  ∀ (r : Bool) (t : Nat),
+    Becoming.CausalConeDownstream.roleOwnGuard r (Becoming.CausalConeDownstream.rolePosOrbit α (1, 1) t)
+Becoming.CausalConeDownstream.role_exploit_fails_other : ∀ (α : Nat → Bool) {t : Nat},
+  α t = true →
+    ¬Becoming.CausalConeDownstream.roleOwnGuard true (Becoming.CausalConeDownstream.rolePosOrbit α (1, 1) (t + 1))
+Becoming.CausalConeDownstream.role_revealed_exploits_with_higher_yield : have α_spare := fun x => false;
+have α_exp := fun t => bif t.beq 0 then true else false;
+(∀ (t : Nat),
+    Becoming.CausalConeDownstream.roleOwnGuard false (Becoming.CausalConeDownstream.rolePosOrbit α_exp (1, 1) t)) ∧
+  (Becoming.CausalConeDownstream.rolePosOrbit α_exp (1, 1) 1).snd = 0 ∧
+    ∀ (t : Nat),
+      1 ≤ t →
+        Becoming.CausalConeDownstream.roleCumAYield α_spare (1, 1) t <
+          Becoming.CausalConeDownstream.roleCumAYield α_exp (1, 1) t
+@Becoming.CausalConeDownstream.medOrbit_u_eq_sub_mistakes : ∀ {S Dist : Type} (θ : Bool)
+  (M : Becoming.CausalConeDownstream.AdaptiveMech S Bool Bool Dist) (δ : Nat → Dist) (t : Nat),
+  (Becoming.CausalConeDownstream.coneOrbit (Becoming.CausalConeDownstream.medExt θ) M δ 2 2 t).u =
+    2 -
+      Becoming.CausalConeDownstream.mistakes θ
+        (fun k => M.act (Becoming.CausalConeDownstream.upOrbit (Becoming.CausalConeDownstream.medLaw θ) M δ 2 k).snd) t
+@Becoming.CausalConeDownstream.mediated_gate_upstream_forces_downstream : ∀ {S Dist : Type} (θ : Bool)
+  (M : Becoming.CausalConeDownstream.AdaptiveMech S Bool Bool Dist) (δ : Nat → Dist),
+  (∀ (t : Nat), 1 ≤ (Becoming.CausalConeDownstream.coneOrbit (Becoming.CausalConeDownstream.medExt θ) M δ 2 2 t).u) →
+    ∀ (t : Nat), 1 ≤ (Becoming.CausalConeDownstream.coneOrbit (Becoming.CausalConeDownstream.medExt θ) M δ 2 2 t).d
+Becoming.CausalConeDownstream.mediated_gate_obs_learner_saves_both : (∀ (t : Nat),
+    1 ≤
+        (Becoming.CausalConeDownstream.coneOrbit (Becoming.CausalConeDownstream.medExt true)
+            Becoming.CausalConeDownstream.probeFlipMech (fun x => ()) 2 2 t).u ∧
+      1 ≤
+        (Becoming.CausalConeDownstream.coneOrbit (Becoming.CausalConeDownstream.medExt true)
+            Becoming.CausalConeDownstream.probeFlipMech (fun x => ()) 2 2 t).d) ∧
+  ∀ (t : Nat),
+    1 ≤
+        (Becoming.CausalConeDownstream.coneOrbit (Becoming.CausalConeDownstream.medExt false)
+            Becoming.CausalConeDownstream.probeFlipMech (fun x => ()) 2 2 t).u ∧
+      1 ≤
+        (Becoming.CausalConeDownstream.coneOrbit (Becoming.CausalConeDownstream.medExt false)
+            Becoming.CausalConeDownstream.probeFlipMech (fun x => ()) 2 2 t).d
+@Becoming.CausalConeDownstream.mediated_gate_captured_reduces_to_cone : ∀ {S Dist : Type}
+  (M : Becoming.CausalConeDownstream.AdaptiveMech S Bool Bool Dist) (δ : Nat → Dist),
+  ¬((∀ (t : Nat),
+        1 ≤
+          (Becoming.CausalConeDownstream.coneOrbit
+              (Becoming.CausalConeDownstream.bufferedExtension Becoming.CausalConeDownstream.capturedMedLaw true) M δ 2
+              2 t).d) ∧
+      ∀ (t : Nat),
+        1 ≤
+          (Becoming.CausalConeDownstream.coneOrbit
+              (Becoming.CausalConeDownstream.bufferedExtension Becoming.CausalConeDownstream.capturedMedLaw false) M δ 2
+              2 t).d)
+Becoming.CausalConeDownstream.mediated_gate_joins_reciprocal_stability : (∀ (t : Nat),
+    1 ≤ t →
+      ¬(Becoming.Law.run (Becoming.Withholding.waitsAll Becoming.ScopeDynamics.ReciprocalStabilityWitness.GateWaits)
+              Becoming.ScopeDynamics.ReciprocalStabilityWitness.gateInit).state
+          t Becoming.ScopeDynamics.ReciprocalStabilityWitness.PoolGateNode.defPool) ∧
+  ∀ (t : Nat),
+    Becoming.ScopeDynamics.ReciprocalStabilityWitness.pool.S_safe ≤
+      Becoming.ScopeDynamics.ReciprocalStabilityWitness.pool.substrate t
+@Becoming.CausalConeDownstream.witnessPort_u_eq : ∀ {S Dist : Type} (θ : Bool)
+  (M : Becoming.CausalConeDownstream.AdaptiveMech S (Option Bool) Bool Dist) (δ : Nat → Dist) (t : Nat),
+  (Becoming.CausalConeDownstream.coneOrbit (Becoming.CausalConeDownstream.witnessPortExt θ) M δ 0 2 t).u = t
+Becoming.CausalConeDownstream.witness_streams_identical : ∀ (θ : Bool) (t : Nat),
+  Becoming.CausalConeDownstream.witnessObsAt θ Becoming.CausalConeDownstream.careWitnessMech t =
+      Becoming.CausalConeDownstream.witnessObsAt θ Becoming.CausalConeDownstream.indiffAltMech t ∧
+    Becoming.CausalConeDownstream.witnessObsAt θ Becoming.CausalConeDownstream.careWitnessMech t =
+      Becoming.CausalConeDownstream.witnessObsAt θ Becoming.CausalConeDownstream.indiffConstTrueMech t
+Becoming.CausalConeDownstream.witness_port_care_saves_both : (∀ (t : Nat),
+    1 ≤
+      (Becoming.CausalConeDownstream.coneOrbit (Becoming.CausalConeDownstream.witnessPortExt true)
+          Becoming.CausalConeDownstream.careWitnessMech (fun x => ()) 0 2 t).d) ∧
+  ∀ (t : Nat),
+    1 ≤
+      (Becoming.CausalConeDownstream.coneOrbit (Becoming.CausalConeDownstream.witnessPortExt false)
+          Becoming.CausalConeDownstream.careWitnessMech (fun x => ()) 0 2 t).d
+Becoming.CausalConeDownstream.witness_indiff_collapses_both : (Becoming.CausalConeDownstream.coneOrbit
+        (Becoming.CausalConeDownstream.witnessPortExt true) Becoming.CausalConeDownstream.indiffAltMech (fun x => ()) 0
+        2 4).d =
+    0 ∧
+  (Becoming.CausalConeDownstream.coneOrbit (Becoming.CausalConeDownstream.witnessPortExt false)
+        Becoming.CausalConeDownstream.indiffAltMech (fun x => ()) 0 2 3).d =
+    0
+@Becoming.CausalConeDownstream.witnessCumYield_free_eq : ∀ {S : Type} (θ : Bool)
+  (M : Becoming.CausalConeDownstream.AdaptiveMech S (Option Bool) Bool Unit) (t : Nat),
+  Becoming.CausalConeDownstream.witnessCumYield true θ M t = t
+Becoming.CausalConeDownstream.witness_port_indiff_separation : (∀ (θ : Bool) (t : Nat),
+    (Becoming.CausalConeDownstream.coneOrbit (Becoming.CausalConeDownstream.witnessPortExt θ)
+          Becoming.CausalConeDownstream.indiffAltMech (fun x => ()) 0 2 t).u =
+      (Becoming.CausalConeDownstream.coneOrbit (Becoming.CausalConeDownstream.witnessPortExt θ)
+          Becoming.CausalConeDownstream.careWitnessMech (fun x => ()) 0 2 t).u) ∧
+  (∀ (θ : Bool),
+      Becoming.Viability.Kernel
+          (Becoming.CausalConeDownstream.coneProcess (Becoming.CausalConeDownstream.witnessPortExt θ)
+            Becoming.CausalConeDownstream.careWitnessMech)
+          (fun st => 1 ≤ st.u + 1) { u := 0, d := 2, s := Becoming.CausalConeDownstream.careWitnessMech.init } ↔
+        Becoming.Viability.Kernel
+          (Becoming.CausalConeDownstream.coneProcess (Becoming.CausalConeDownstream.witnessPortExt θ)
+            Becoming.CausalConeDownstream.indiffAltMech)
+          (fun st => 1 ≤ st.u + 1) { u := 0, d := 2, s := Becoming.CausalConeDownstream.indiffAltMech.init }) ∧
+    (∀ (θ : Bool) (t : Nat),
+        Becoming.CausalConeDownstream.witnessCumYield true θ Becoming.CausalConeDownstream.indiffAltMech t =
+          Becoming.CausalConeDownstream.witnessCumYield true θ Becoming.CausalConeDownstream.careWitnessMech t) ∧
+      ((Becoming.CausalConeDownstream.coneOrbit (Becoming.CausalConeDownstream.witnessPortExt true)
+                Becoming.CausalConeDownstream.indiffAltMech (fun x => ()) 0 2 4).d =
+            0 ∧
+          (Becoming.CausalConeDownstream.coneOrbit (Becoming.CausalConeDownstream.witnessPortExt false)
+                Becoming.CausalConeDownstream.indiffAltMech (fun x => ()) 0 2 3).d =
+            0) ∧
+        (Becoming.CausalConeDownstream.coneOrbit (Becoming.CausalConeDownstream.witnessPortExt false)
+                Becoming.CausalConeDownstream.indiffConstTrueMech (fun x => ()) 0 2 2).d =
+            0 ∧
+          ∀ (t : Nat),
+            2 ≤ t →
+              Becoming.CausalConeDownstream.witnessCumYield false false Becoming.CausalConeDownstream.careWitnessMech
+                  t <
+                Becoming.CausalConeDownstream.witnessCumYield false false
+                  Becoming.CausalConeDownstream.indiffConstTrueMech t
+@Becoming.CausalConeDownstream.witness_port_silenced_reduces_to_cone : ∀ {S Dist : Type}
+  (M : Becoming.CausalConeDownstream.AdaptiveMech S (Option Bool) Bool Dist) (δ : Nat → Dist),
+  ¬((∀ (t : Nat),
+        1 ≤
+          (Becoming.CausalConeDownstream.coneOrbit
+              (Becoming.CausalConeDownstream.bufferedExtension Becoming.CausalConeDownstream.silencedWitnessLaw true) M
+              δ 0 2 t).d) ∧
+      ∀ (t : Nat),
+        1 ≤
+          (Becoming.CausalConeDownstream.coneOrbit
+              (Becoming.CausalConeDownstream.bufferedExtension Becoming.CausalConeDownstream.silencedWitnessLaw false) M
+              δ 0 2 t).d)
+@Becoming.CausalConeDownstream.causal_cone_metaethical_firewall : ∀ {Pos F D : Type} (p : Pos) (f : F) (Law : D → Prop)
+  {d : D},
+  Law d →
+    (Becoming.Rival (Becoming.bounded Becoming.CausalConeDownstream.downstreamExcludedRegion) ∧
+        ¬Becoming.Unrestricted (Becoming.bounded Becoming.CausalConeDownstream.downstreamExcludedRegion)) ∧
+      (Becoming.Clearing.valuation.Held ∧ ¬Becoming.Clearing.valuation.Significant) ∧
+        ¬∀ (d' : D) (sig : Pos → Nat → F → Prop), Law d' → Becoming.Unrestricted sig

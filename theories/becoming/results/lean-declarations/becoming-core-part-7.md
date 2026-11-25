@@ -2331,7 +2331,7 @@ Definitions and types:
 <a id="module-d63f7d496a4a"></a>
 
 <details>
-<summary>RuleHandoff.lean — 92 explicit declarations</summary>
+<summary>RuleHandoff.lean — 89 explicit declarations</summary>
 
 [Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleHandoff.lean) · [Theory](../../history/THE-THEORY-OF-BECOMING-REFERENCE.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/README.md) · Core receipt: core layer, bytes as checked
 
@@ -2347,67 +2347,64 @@ Imports: `Becoming.Assurance`, `Becoming.Gated`, `Becoming.Narrowing`
 | [Becoming.RuleHandoff.trace_iff_run](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleHandoff.lean#L165) | 165 |
 | [Becoming.RuleHandoff.admitted_requires_review](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleHandoff.lean#L168) | 168 |
 | [Becoming.RuleHandoff.adoption_uses_recorded_proposal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleHandoff.lean#L175) | 175 |
-| [Becoming.RuleHandoff.rule_kept](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleHandoff.lean#L204) | 204 |
-| [Becoming.RuleHandoff.adopts_of_nonAdopting](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleHandoff.lean#L222) | 222 |
-| [Becoming.RuleHandoff.nonadopting_step_preserves](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleHandoff.lean#L230) | 230 |
-| [Becoming.RuleHandoff.changed_rule_requires_adoption](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleHandoff.lean#L234) | 234 |
-| [Becoming.RuleHandoff.nonadopting_trace_keeps_rule](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleHandoff.lean#L247) | 247 |
-| [Becoming.RuleHandoff.nonadopting_history_inherits](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleHandoff.lean#L254) | 254 |
-| [Becoming.RuleHandoff.rule_inherited](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleHandoff.lean#L259) | 259 |
-| [Becoming.RuleHandoff.rule_change_located](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleHandoff.lean#L264) | 264 |
-| [Becoming.RuleHandoff.handoff_preserves_record](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleHandoff.lean#L272) | 272 |
-| [Becoming.RuleHandoff.handoff_does_not_invent_participation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleHandoff.lean#L277) | 277 |
-| [Becoming.RuleHandoff.fork_retains_source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleHandoff.lean#L282) | 282 |
-| [Becoming.RuleHandoff.repeated_handoff_inherits](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleHandoff.lean#L290) | 290 |
-| [Becoming.RuleHandoff.same_enacted_relations_same_decision](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleHandoff.lean#L298) | 298 |
-| [Becoming.RuleHandoff.filter_absent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleHandoff.lean#L304) | 304 |
-| [Becoming.RuleHandoff.voters_absent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleHandoff.lean#L309) | 309 |
-| [Becoming.RuleHandoff.no_participation_no_integration](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleHandoff.lean#L314) | 314 |
-| [Becoming.RuleHandoff.extend_case](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleHandoff.lean#L320) | 320 |
-| [Becoming.RuleHandoff.majority_acceptance_survives_extension](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleHandoff.lean#L326) | 326 |
-| [Becoming.RuleHandoff.relations_form_through_work](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleHandoff.lean#L337) | 337 |
-| [Becoming.RuleHandoff.review_alone_does_not_confer_office](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleHandoff.lean#L338) | 338 |
-| [Becoming.RuleHandoff.office_without_review_fails](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleHandoff.lean#L340) | 340 |
-| [Becoming.RuleHandoff.proposal_alone_does_not_change_rule](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleHandoff.lean#L341) | 341 |
-| [Becoming.RuleHandoff.authorized_revision_is_actual](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleHandoff.lean#L343) | 343 |
-| [Becoming.RuleHandoff.low_support_cannot_revise](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleHandoff.lean#L344) | 344 |
-| [Becoming.RuleHandoff.duplicate_votes_do_not_create_mandates](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleHandoff.lean#L346) | 346 |
-| [Becoming.RuleHandoff.inherited_rules_change_access](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleHandoff.lean#L349) | 349 |
-| [Becoming.RuleHandoff.wait_and_objection_matter](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleHandoff.lean#L353) | 353 |
-| [Becoming.RuleHandoff.inherited_revision_continues](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleHandoff.lean#L358) | 358 |
-| [Becoming.RuleHandoff.copied_rule_without_participation_fails](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleHandoff.lean#L363) | 363 |
-| [Becoming.RuleHandoff.enabling_one_operation_need_not_enable_revision](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleHandoff.lean#L367) | 367 |
-| [Becoming.RuleHandoff.successor_can_revise_inherited_rule](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleHandoff.lean#L372) | 372 |
-| [Becoming.RuleHandoff.boundary_is_not_exclusive_membership](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleHandoff.lean#L376) | 376 |
-| [Becoming.RuleHandoff.no_count_only_decision](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleHandoff.lean#L385) | 385 |
-| [Becoming.RuleHandoff.common_history_can_branch_with_different_rules](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleHandoff.lean#L393) | 393 |
-| [Becoming.RuleHandoff.formation_trace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleHandoff.lean#L399) | 399 |
-| [Becoming.RuleHandoff.revision_trace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleHandoff.lean#L402) | 402 |
-| [Becoming.RuleHandoff.inherited_course_trace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleHandoff.lean#L405) | 405 |
-| [Becoming.RuleHandoff.successor_revision_trace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleHandoff.lean#L412) | 412 |
-| [Becoming.RuleHandoff.low_support_infeasible](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleHandoff.lean#L417) | 417 |
-| [Becoming.RuleHandoff.review_step_keeps_roster](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleHandoff.lean#L420) | 420 |
-| [Becoming.RuleHandoff.entry_without_review_disabled](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleHandoff.lean#L425) | 425 |
-| [Becoming.RuleHandoff.proposal_step_keeps_rule](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleHandoff.lean#L428) | 428 |
-| [Becoming.RuleHandoff.handoff_step_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleHandoff.lean#L433) | 433 |
-| [Becoming.RuleHandoff.handoff_step_keeps](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleHandoff.lean#L437) | 437 |
-| [Becoming.RuleHandoff.handoffs_trace_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleHandoff.lean#L442) | 442 |
-| [Becoming.RuleHandoff.handoffs_trace_keeps](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleHandoff.lean#L449) | 449 |
-| [Becoming.RuleHandoff.fork_step](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleHandoff.lean#L455) | 455 |
-| [Becoming.RuleHandoff.branch_revises](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleHandoff.lean#L459) | 459 |
-| [Becoming.RuleHandoff.integrate_enabled_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleHandoff.lean#L466) | 466 |
-| [Becoming.RuleHandoff.repeated_votes_disabled](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleHandoff.lean#L474) | 474 |
-| [Becoming.RuleHandoff.wait_and_objection](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleHandoff.lean#L478) | 478 |
-| [Becoming.RuleHandoff.handoff_access](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleHandoff.lean#L488) | 488 |
-| [Becoming.RuleHandoff.handoff_without_participation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleHandoff.lean#L497) | 497 |
-| [Becoming.RuleHandoff.integration_without_revision](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleHandoff.lean#L504) | 504 |
-| [Becoming.RuleHandoff.entry_step_requires](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleHandoff.lean#L517) | 517 |
-| [Becoming.RuleHandoff.handoff_step_present](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleHandoff.lean#L522) | 522 |
-| [Becoming.RuleHandoff.fork_shares_position](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleHandoff.lean#L527) | 527 |
-| [Becoming.RuleHandoff.same_relations_same_integration](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleHandoff.lean#L533) | 533 |
-| [Becoming.RuleHandoff.no_presence_no_integration](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleHandoff.lean#L540) | 540 |
-| [Becoming.RuleHandoff.majority_integration_extends](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleHandoff.lean#L545) | 545 |
-| [Becoming.RuleHandoff.counts_no_integration_reading](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleHandoff.lean#L551) | 551 |
+| [Becoming.RuleHandoff.rule_kept](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleHandoff.lean#L198) | 198 |
+| [Becoming.RuleHandoff.changed_rule_requires_adoption](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleHandoff.lean#L216) | 216 |
+| [Becoming.RuleHandoff.rule_inherited](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleHandoff.lean#L229) | 229 |
+| [Becoming.RuleHandoff.nonadopting_history_inherits](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleHandoff.lean#L233) | 233 |
+| [Becoming.RuleHandoff.rule_change_located](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleHandoff.lean#L238) | 238 |
+| [Becoming.RuleHandoff.handoff_preserves_record](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleHandoff.lean#L246) | 246 |
+| [Becoming.RuleHandoff.handoff_does_not_invent_participation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleHandoff.lean#L251) | 251 |
+| [Becoming.RuleHandoff.fork_retains_source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleHandoff.lean#L256) | 256 |
+| [Becoming.RuleHandoff.repeated_handoff_inherits](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleHandoff.lean#L264) | 264 |
+| [Becoming.RuleHandoff.same_enacted_relations_same_decision](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleHandoff.lean#L272) | 272 |
+| [Becoming.RuleHandoff.filter_absent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleHandoff.lean#L278) | 278 |
+| [Becoming.RuleHandoff.voters_absent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleHandoff.lean#L283) | 283 |
+| [Becoming.RuleHandoff.no_participation_no_integration](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleHandoff.lean#L288) | 288 |
+| [Becoming.RuleHandoff.extend_case](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleHandoff.lean#L294) | 294 |
+| [Becoming.RuleHandoff.majority_acceptance_survives_extension](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleHandoff.lean#L300) | 300 |
+| [Becoming.RuleHandoff.relations_form_through_work](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleHandoff.lean#L311) | 311 |
+| [Becoming.RuleHandoff.review_alone_does_not_confer_office](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleHandoff.lean#L312) | 312 |
+| [Becoming.RuleHandoff.office_without_review_fails](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleHandoff.lean#L314) | 314 |
+| [Becoming.RuleHandoff.proposal_alone_does_not_change_rule](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleHandoff.lean#L315) | 315 |
+| [Becoming.RuleHandoff.authorized_revision_is_actual](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleHandoff.lean#L317) | 317 |
+| [Becoming.RuleHandoff.low_support_cannot_revise](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleHandoff.lean#L318) | 318 |
+| [Becoming.RuleHandoff.duplicate_votes_do_not_create_mandates](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleHandoff.lean#L320) | 320 |
+| [Becoming.RuleHandoff.inherited_rules_change_access](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleHandoff.lean#L323) | 323 |
+| [Becoming.RuleHandoff.wait_and_objection_matter](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleHandoff.lean#L327) | 327 |
+| [Becoming.RuleHandoff.inherited_revision_continues](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleHandoff.lean#L332) | 332 |
+| [Becoming.RuleHandoff.copied_rule_without_participation_fails](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleHandoff.lean#L337) | 337 |
+| [Becoming.RuleHandoff.enabling_one_operation_need_not_enable_revision](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleHandoff.lean#L341) | 341 |
+| [Becoming.RuleHandoff.successor_can_revise_inherited_rule](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleHandoff.lean#L346) | 346 |
+| [Becoming.RuleHandoff.boundary_is_not_exclusive_membership](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleHandoff.lean#L350) | 350 |
+| [Becoming.RuleHandoff.no_count_only_decision](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleHandoff.lean#L359) | 359 |
+| [Becoming.RuleHandoff.common_history_can_branch_with_different_rules](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleHandoff.lean#L367) | 367 |
+| [Becoming.RuleHandoff.formation_trace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleHandoff.lean#L373) | 373 |
+| [Becoming.RuleHandoff.revision_trace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleHandoff.lean#L376) | 376 |
+| [Becoming.RuleHandoff.inherited_course_trace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleHandoff.lean#L379) | 379 |
+| [Becoming.RuleHandoff.successor_revision_trace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleHandoff.lean#L386) | 386 |
+| [Becoming.RuleHandoff.low_support_infeasible](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleHandoff.lean#L391) | 391 |
+| [Becoming.RuleHandoff.review_step_keeps_roster](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleHandoff.lean#L394) | 394 |
+| [Becoming.RuleHandoff.entry_without_review_disabled](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleHandoff.lean#L399) | 399 |
+| [Becoming.RuleHandoff.proposal_step_keeps_rule](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleHandoff.lean#L402) | 402 |
+| [Becoming.RuleHandoff.handoff_step_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleHandoff.lean#L407) | 407 |
+| [Becoming.RuleHandoff.handoff_step_keeps](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleHandoff.lean#L411) | 411 |
+| [Becoming.RuleHandoff.handoffs_trace_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleHandoff.lean#L416) | 416 |
+| [Becoming.RuleHandoff.handoffs_trace_keeps](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleHandoff.lean#L423) | 423 |
+| [Becoming.RuleHandoff.fork_step](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleHandoff.lean#L429) | 429 |
+| [Becoming.RuleHandoff.branch_revises](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleHandoff.lean#L433) | 433 |
+| [Becoming.RuleHandoff.integrate_enabled_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleHandoff.lean#L440) | 440 |
+| [Becoming.RuleHandoff.repeated_votes_disabled](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleHandoff.lean#L448) | 448 |
+| [Becoming.RuleHandoff.wait_and_objection](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleHandoff.lean#L452) | 452 |
+| [Becoming.RuleHandoff.handoff_access](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleHandoff.lean#L462) | 462 |
+| [Becoming.RuleHandoff.handoff_without_participation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleHandoff.lean#L471) | 471 |
+| [Becoming.RuleHandoff.integration_without_revision](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleHandoff.lean#L478) | 478 |
+| [Becoming.RuleHandoff.entry_step_requires](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleHandoff.lean#L491) | 491 |
+| [Becoming.RuleHandoff.handoff_step_present](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleHandoff.lean#L496) | 496 |
+| [Becoming.RuleHandoff.fork_shares_position](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleHandoff.lean#L501) | 501 |
+| [Becoming.RuleHandoff.same_relations_same_integration](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleHandoff.lean#L507) | 507 |
+| [Becoming.RuleHandoff.no_presence_no_integration](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleHandoff.lean#L514) | 514 |
+| [Becoming.RuleHandoff.majority_integration_extends](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleHandoff.lean#L519) | 519 |
+| [Becoming.RuleHandoff.counts_no_integration_reading](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleHandoff.lean#L525) | 525 |
 
 Definitions and types:
 
@@ -2434,8 +2431,8 @@ Definitions and types:
 - `def` [Becoming.RuleHandoff.revision](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleHandoff.lean#L138) (L138)
 - `def` [Becoming.RuleHandoff.adopts](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleHandoff.lean#L187) (L187)
 - `def` [Becoming.RuleHandoff.nonAdopting](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleHandoff.lean#L195) (L195)
-- `def` [Becoming.RuleHandoff.handoffs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleHandoff.lean#L286) (L286)
-- `def` [Becoming.RuleHandoff.summary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleHandoff.lean#L382) (L382)
+- `def` [Becoming.RuleHandoff.handoffs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleHandoff.lean#L260) (L260)
+- `def` [Becoming.RuleHandoff.summary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleHandoff.lean#L356) (L356)
 
 </details>
 

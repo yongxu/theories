@@ -9,8 +9,8 @@
   "status": "recorded-checked",
   "family": "F04",
   "statement": {
-    "en": "An observation-only learner switching a pool hits ClosedCapture's window and alternates across the middle band. Under prior-fixed or closed-loop mask-split evidence, sound local filters lock under capture for retag-invariant weights, skewed weights break blindness, and 1-bit exchange saves stock.",
-    "zh": "仅读回报之学习者切换他者池读，落封闭捕获窗口并依序在中段交替或出离。无论先定或底物闭环分裂证据，重标不变标签权重下局部可靠共识皆锁于封闭池，偏斜先验可打破盲区，交换一位则于闭环救回底物。"
+    "en": "A Moore learner switching a pool hits ClosedCapture's window; mask-split filters lock while 1-bit exchange turns. Part C adds world-free Watch (watch_earliest), twin/remedy/exogenous walls, grain/lockout splits, and DoubleKernel lifting.",
+    "zh": "仅读回报之学习者落封闭捕获窗口，分裂证据下交换一位可转向；丙部加无世界稳态监视器（watch_earliest）、孪生/对策/粒度壁垒与DoubleKernel桥接。"
   },
   "hypotheses": [
     {
@@ -93,14 +93,16 @@
       ]
     },
     {
-      "en": "Observation-only emergence prerequisite: emergentLoop shifts endogenous weights over returning support under non-myopic return (endogenous_emergence_sufficiency), lifts onto MasterSpine via (n+1)-step GuardedProof (item12_endogenous_emergence_and_oplax_master_bridge), and breaks universally when sensory strain, two-step probing, or width fails.",
-      "zh": "仅读回报之内生涌现前提：emergentLoop 于非近视回报下调整自返权重（endogenous_emergence_sufficiency）并经 (n+1) 步 GuardedProof 接至主干（item12_endogenous_emergence_and_oplax_master_bridge），缺感官应变、两步探针或宽度则普适失效。",
+      "en": "Observation-only emergence prerequisite: emergentLoop shifts endogenous weights over returning support under non-myopic return (endogenous_emergence_sufficiency), breaks universally when sensory strain, two-step probing, or width fails, and lifts onto MasterSpine via n-horizon chain bijection posChainFlatSpanBij (item12_endogenous_emergence_and_oplax_master_bridge). The (n+1)-step GuardedProof commutation and DoubleKernel.guarded_oplax_sound run-endpoint preservation bridge live in wholeArchitecture_oplax_guarded_bridge and runToFlatSpanFrom_guarded_oplax_sound.",
+      "zh": "仅读回报之内生涌现前提：emergentLoop 于非近视回报下调整自返权重（endogenous_emergence_sufficiency），缺感官应变、两步探针或宽度则普适失效，并经 n 步链双射 posChainFlatSpanBij 接至主干（item12_endogenous_emergence_and_oplax_master_bridge）；(n+1) 步 GuardedProof 交换律及 DoubleKernel.guarded_oplax_sound 运行级端点保真桥由 wholeArchitecture_oplax_guarded_bridge 与 runToFlatSpanFrom_guarded_oplax_sound 给出。",
       "declarations": [
         "Becoming.EndogenousEmergence.endogenous_emergence_sufficiency",
         "Becoming.EndogenousEmergence.silent_cliff_universal_collapse",
         "Becoming.EndogenousEmergence.one_probe_universal_insufficiency",
         "Becoming.EndogenousEmergence.thin_strain_band_universal_collapse",
-        "Becoming.EndogenousEmergence.item12_endogenous_emergence_and_oplax_master_bridge"
+        "Becoming.EndogenousEmergence.item12_endogenous_emergence_and_oplax_master_bridge",
+        "Becoming.EndogenousEmergence.wholeArchitecture_oplax_guarded_bridge",
+        "Becoming.EndogenousEmergence.runToFlatSpanFrom_guarded_oplax_sound"
       ]
     },
     {
@@ -122,6 +124,28 @@
         "Becoming.EndogenousDetectionRace.closedSplit_exchange_saves_stock",
         "Becoming.EndogenousDetectionRace.closedSplit_unstrained_no_false_turn"
       ]
+    },
+    {
+      "en": "Part C (world-free stationary-contradiction Watch): over arbitrary UpstreamLaw carriers and lawful key/observation predicates, Watch preserves loop behavior up to first alarm (watch_respond_until_alarm), stays quiet iff the observed prefix fits stationary laws (watch_quiet_iff_fits), fires at the earliest contradicting step (watch_earliest), and separates timely turning (watch_thin_in_time) from late collapse (watch_thin_too_late), exogenous schedules (clock_reading_survives), healthy twins (healthy_twin_indistinguishable, healthy_twin_same_course), exogenous drain (exo_no_rescue), two-world remedy ambiguity (remedy_not_identified), two-sided grain (grain_two_sided), capture lockout (capture_locks_registration), multi-site locality (multi_site_local), and Unrestricted non-entailment (watch_registration_metaethical_firewall).",
+      "zh": "丙部（不读世界之稳态矛盾监视器 Watch）：在任意上游律与合法键/观谓词上，警报前保持原回路行为不变（watch_respond_until_alarm），前缀吻合稳态律当且仅当未报警（watch_quiet_iff_fits），并在最早矛盾步登记（watch_earliest）；由此分离及时转向与过迟崩溃、钟控存活、健康孪生体不可分辨（healthy_twin_indistinguishable、healthy_twin_same_course）与外生流失不可救壁垒、对策不唯一壁垒、双侧粒度壁垒、捕获锁定覆盖、多位点局部性及元伦理防火墙。",
+      "declarations": [
+        "Becoming.EndogenousDetectionRace.watch_flag_le",
+        "Becoming.EndogenousDetectionRace.watch_turns",
+        "Becoming.EndogenousDetectionRace.watch_quiet_iff_fits",
+        "Becoming.EndogenousDetectionRace.watch_earliest",
+        "Becoming.EndogenousDetectionRace.watch_respond_until_alarm",
+        "Becoming.EndogenousDetectionRace.watch_thin_in_time",
+        "Becoming.EndogenousDetectionRace.watch_thin_too_late",
+        "Becoming.EndogenousDetectionRace.clock_reading_survives",
+        "Becoming.EndogenousDetectionRace.healthy_twin_indistinguishable",
+        "Becoming.EndogenousDetectionRace.healthy_twin_same_course",
+        "Becoming.EndogenousDetectionRace.exo_no_rescue",
+        "Becoming.EndogenousDetectionRace.remedy_not_identified",
+        "Becoming.EndogenousDetectionRace.grain_two_sided",
+        "Becoming.EndogenousDetectionRace.capture_locks_registration",
+        "Becoming.EndogenousDetectionRace.multi_site_local",
+        "Becoming.EndogenousDetectionRace.watch_registration_metaethical_firewall"
+      ]
     }
   ],
   "does_not_show": [
@@ -135,6 +159,17 @@
       "en": "Endogenous registration remains confined to self-returning continuation and leaves one-way downstream dependents unranked (emergent_order_firewall).",
       "zh": "内生登记仅及于自返之相续，不赋予单向受累者任何位序（emergent_order_firewall）。",
       "witness": "Becoming.EndogenousEmergence.emergent_order_firewall"
+    },
+    {
+      "kind": "correspondence",
+      "en": "Part C return-stream provenance (whether an empirical stream comes from an intact stationary UpstreamLaw or a hidden drain) remains a Rule 2 recognition judgment; healthy_twin_indistinguishable proves for every StrainWorld W and loop L that upstreamOfStrain W and healthyTwin W agree at every step t in auxiliary state, action, and return (with concrete collapse-vs-alarm witness healthy_twin_same_course on wEndo), and remedy_not_identified proves alarm detection alone does not uniquely identify a corrective action across candidate worlds.",
+      "zh": "丙部回传流之来历（观测流究竟来自稳态系统抑或隐蔽消耗）仍受规则二辨识限制；healthy_twin_indistinguishable 对任意 StrainWorld 与回路证明 upstreamOfStrain W 与 healthyTwin W 于每步之辅态、动作与回报均不可分（并由 healthy_twin_same_course 在 wEndo 给出崩溃与同报警实例），remedy_not_identified 证明仅报警不唯一确定跨世界补救动作。",
+      "witness": "Becoming.EndogenousDetectionRace.healthy_twin_indistinguishable"
+    },
+    {
+      "kind": "scope",
+      "en": "Empirically, stationary-prefix heuristic recognition still fails 40/40 false-alarm stress trials on protocol_8slot_benchmark.py (honestly retained alongside PASS discovery checks and 14/14 semantic tamper tests).",
+      "zh": "经验测试中，稳态前缀启发式辨识在 protocol_8slot_benchmark.py 误报压力基准仍录得 40/40 失败（与 14/14 语义篡改测试通过一并如实保留）。"
     }
   ],
   "not_required": [
@@ -152,8 +187,8 @@
     "omission-not-refutation"
   ],
   "validation_scope": {
-    "en": "AI-written; lean-check verified Becoming.EndogenousEmergence (42 theorems, 100 declarations) and Becoming.EndogenousDetectionRace (103 theorems, 151 declarations) with 0 core axioms (becoming-checks/20261124T233040.232087Z); horizon-critic PASS; stdlib evidence-replay (R1-R6) passes 16/16.",
-    "zh": "AI-written；lean-check 验明 Becoming.EndogenousEmergence（42 定理、100 声明）与 Becoming.EndogenousDetectionRace（103 定理、151 声明）空公理（becoming-checks/20261124T233040.232087Z）；跨模型复核通过；evidence-replay 16/16 通过。"
+    "en": "AI-written; lean-check verified Becoming.EndogenousEmergence (43 theorems, 102 declarations) and Becoming.EndogenousDetectionRace (154 theorems, 234 declarations) with 0 core axioms (becoming-checks/20261125T134442.125070Z); 3 rounds of Astra Ultra review culminating in APPROVE; stdlib evidence-replay passes 16/16; discovery semantic tamper suite passes 14/14 (-B -O); 40/40 false-alarm benchmark failure on protocol_8slot_benchmark.py kept honestly.",
+    "zh": "AI-written；lean-check 验明 Becoming.EndogenousEmergence（43 定理、102 声明）与 Becoming.EndogenousDetectionRace（154 定理、234 声明）空公理（becoming-checks/20261125T134442.125070Z）；三轮 Astra Ultra 审查最终 APPROVE；evidence-replay 16/16 与语义篡改套件 14/14 通过；8-slot 误报基准 40/40 失败诚实保留。"
   },
   "next_delta": {
     "en": "Human read by Ren; test closed-loop split-evidence mechanisms on learned stochastic policies beyond deterministic Moore loops.",
@@ -168,26 +203,33 @@
       }
     }
   ],
-  "reviewed_at_utc": "2026-11-24T23:34:00+00:00",
+  "reviewed_at_utc": "2026-11-25T14:00:00+00:00",
   "references": [
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EndogenousDetectionRace.lean",
       "role": "proof",
-      "sha256": "da9bcd7cf64f83122e461351e108b4c9363a4ed9925a4904e89acb7dafe3ab77",
+      "sha256": "d1bfb3734a064d0c11d9ee67a11d010b6c08fd984d80f202d8dcfe4d32fd9b42",
       "declarations": [
         "Becoming.EndogenousDetectionRace.MiddleMinus",
         "Becoming.EndogenousDetectionRace.MiddlePlus",
         "Becoming.EndogenousDetectionRace.cadence2_readAtSpanEnd",
         "Becoming.EndogenousDetectionRace.cadence3_readAtSpanEnd",
+        "Becoming.EndogenousDetectionRace.capture_locks_registration",
+        "Becoming.EndogenousDetectionRace.clock_reading_survives",
         "Becoming.EndogenousDetectionRace.closedSplitStep",
         "Becoming.EndogenousDetectionRace.closedSplit_exchange_saves_stock",
         "Becoming.EndogenousDetectionRace.closedSplit_silenced_collapses",
         "Becoming.EndogenousDetectionRace.closedSplit_unstrained_no_false_turn",
         "Becoming.EndogenousDetectionRace.count_view_invariant",
         "Becoming.EndogenousDetectionRace.exchange_detects",
+        "Becoming.EndogenousDetectionRace.exo_no_rescue",
         "Becoming.EndogenousDetectionRace.gated_eq_closed",
+        "Becoming.EndogenousDetectionRace.grain_two_sided",
+        "Becoming.EndogenousDetectionRace.healthy_twin_indistinguishable",
+        "Becoming.EndogenousDetectionRace.healthy_twin_same_course",
         "Becoming.EndogenousDetectionRace.lockout_learner_irrelevant",
         "Becoming.EndogenousDetectionRace.lockout_pure_extract",
+        "Becoming.EndogenousDetectionRace.loop_lockstep",
         "Becoming.EndogenousDetectionRace.mark_eq_thinned",
         "Becoming.EndogenousDetectionRace.mark_kept_iff",
         "Becoming.EndogenousDetectionRace.mark_kept_locks_out",
@@ -201,6 +243,7 @@
         "Becoming.EndogenousDetectionRace.middle_disjoint_locked",
         "Becoming.EndogenousDetectionRace.mirror_strict_disfavours_iff",
         "Becoming.EndogenousDetectionRace.mirror_strict_favours_iff",
+        "Becoming.EndogenousDetectionRace.multi_site_local",
         "Becoming.EndogenousDetectionRace.paced_post_order_mono",
         "Becoming.EndogenousDetectionRace.race_exo_no_false_turn",
         "Becoming.EndogenousDetectionRace.race_fast_cadence",
@@ -214,6 +257,7 @@
         "Becoming.EndogenousDetectionRace.race_probe_blocked",
         "Becoming.EndogenousDetectionRace.race_slow_cadence",
         "Becoming.EndogenousDetectionRace.reading_state_four_way",
+        "Becoming.EndogenousDetectionRace.remedy_not_identified",
         "Becoming.EndogenousDetectionRace.retag_symmetry",
         "Becoming.EndogenousDetectionRace.select_order_mono",
         "Becoming.EndogenousDetectionRace.silencing_consensus",
@@ -222,9 +266,18 @@
         "Becoming.EndogenousDetectionRace.split_silenced_trapped",
         "Becoming.EndogenousDetectionRace.split_witness_endo",
         "Becoming.EndogenousDetectionRace.stockSignal",
+        "Becoming.EndogenousDetectionRace.unitEq_lawful",
         "Becoming.EndogenousDetectionRace.verdict_leak",
         "Becoming.EndogenousDetectionRace.wSkew",
         "Becoming.EndogenousDetectionRace.wUnstrained",
+        "Becoming.EndogenousDetectionRace.watch_earliest",
+        "Becoming.EndogenousDetectionRace.watch_flag_le",
+        "Becoming.EndogenousDetectionRace.watch_quiet_iff_fits",
+        "Becoming.EndogenousDetectionRace.watch_registration_metaethical_firewall",
+        "Becoming.EndogenousDetectionRace.watch_respond_until_alarm",
+        "Becoming.EndogenousDetectionRace.watch_thin_in_time",
+        "Becoming.EndogenousDetectionRace.watch_thin_too_late",
+        "Becoming.EndogenousDetectionRace.watch_turns",
         "Becoming.EndogenousDetectionRace.weightedTags",
         "Becoming.EndogenousDetectionRace.weightedTags_congr",
         "Becoming.EndogenousDetectionRace.weightedTags_unit_eq_countTags",
@@ -237,14 +290,16 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EndogenousEmergence.lean",
       "role": "proof",
-      "sha256": "88ba811aec4a20dc7da4a14861a907a87956cced206982cfcb67d8464b0b9ae8",
+      "sha256": "f3a30a61681c609bef30e0a15da8ef423f6d96f729300d6ff89ad661d2cd0b8d",
       "declarations": [
         "Becoming.EndogenousEmergence.emergent_order_firewall",
         "Becoming.EndogenousEmergence.endogenous_emergence_sufficiency",
         "Becoming.EndogenousEmergence.item12_endogenous_emergence_and_oplax_master_bridge",
+        "Becoming.EndogenousEmergence.wholeArchitecture_oplax_guarded_bridge",
         "Becoming.EndogenousEmergence.one_probe_universal_insufficiency",
         "Becoming.EndogenousEmergence.silent_cliff_universal_collapse",
-        "Becoming.EndogenousEmergence.thin_strain_band_universal_collapse"
+        "Becoming.EndogenousEmergence.thin_strain_band_universal_collapse",
+        "Becoming.EndogenousEmergence.runToFlatSpanFrom_guarded_oplax_sound"
       ]
     },
     {
@@ -262,19 +317,35 @@
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/frontier1-endogenous-capture-2026-11-24/NOTE.md",
       "role": "review",
       "sha256": "8595c486345859d273a1f5bb8ac624001219d37eeeac1b2a0ffcd151d3b0e7e9"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261125T134442.125070Z/verification.json",
+      "role": "receipt",
+      "sha256": "be13adf45d7f84c79c8bddd7bb5f7d4f1130a149b62f0252917be99d19f27211",
+      "declarations": []
+    },
+    {
+      "path": "experiments/hard-unknowns/test_endogenous_discovery_tampers.py",
+      "role": "integration",
+      "sha256": "2ac575e3256c3c331b8c9a99feb69a7708252bdf0b123a1268b9da96d300527c"
+    },
+    {
+      "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/endogenous-discovery-2026-11-25/PAPER-ATTACK.md",
+      "role": "review",
+      "sha256": "80b84c36a9b61330ca0ba834604d2737822fbbd510391b0236cfd8328e05c56f"
     }
   ],
   "proof_bindings": [
     {
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EndogenousDetectionRace.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261124T233040.232087Z/verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261125T134442.125070Z/verification.json",
       "sha256_pointer": "/source_sha256/Becoming.EndogenousDetectionRace",
       "success_pointer": "/status",
       "success_value": "passed"
     },
     {
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EndogenousEmergence.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261124T233040.232087Z/verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261125T134442.125070Z/verification.json",
       "sha256_pointer": "/source_sha256/Becoming.EndogenousEmergence",
       "success_pointer": "/status",
       "success_value": "passed"
@@ -314,6 +385,10 @@
     },
     {
       "en": "24 November 2026 UTC (Frontier 1 horizon): added Part B.9 weighted/skewed tag distributions and Part B.10 closed-loop mask-substrate coupling (103 theorems / 151 declarations, core receipt becoming-checks/20261124T233040.232087Z, R6 16/16 evidence-replay OK, horizon-critic PASS). AI-written."
+    },
+    {
+      "en": "25 November 2026: added Part C world-free stationary-contradiction Watch, twin/remedy/exogenous impossibility walls, grain/capture/multi-site witnesses, firewall watch_registration_metaethical_firewall (154 theorems / 234 declarations in EndogenousDetectionRace), and EndogenousEmergence.runToFlatSpanFrom_guarded_oplax_sound endpoint bridge into DoubleKernel (43 theorems / 102 declarations; receipt 20261125T134442.125070Z), audited APPROVE across 3 Astra Ultra rounds plus 14/14 tamper tests (keeping 40/40 false alarms on protocol_8slot_benchmark.py honest). AI-written.",
+      "zh": "2026年11月25日：新增丙部不预设世界模型之稳态矛盾监视器 Watch、健康孪生/对策不唯一/外生流失壁垒与防火墙（EndogenousDetectionRace 计 154 定理/234 声明）及 EndogenousEmergence.runToFlatSpanFrom_guarded_oplax_sound 桥接 DoubleKernel（43 定理/102 声明；回执 20261125T134442.125070Z），经三轮 Astra Ultra 审查并获 14/14 篡改测试通过（同时如实保留 8-slot 误报基准 40/40 失败）。AI-written。"
     }
   ],
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EndogenousDetectionRace.lean",

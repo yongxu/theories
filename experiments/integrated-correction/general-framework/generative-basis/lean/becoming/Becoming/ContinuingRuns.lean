@@ -22,8 +22,8 @@ date `7 * n` (`ContinuingRevision.run_at_cycle`) and installed at `7 * n + 5`
   (`run_no_renewal_at_cycle`). From the configuration before each renewal, with the return cut to
   zero, renewal leaves no fuel and nothing enabled (`run_cut_renewal`), and from there the next
   undertaking is no step (`run_cut_stops`). Every course of the process ends where the executed
-  moves end (`run_of_trace`); so from the run's start, one extra use of fuel before a cycle is no
-  course (`run_reserve_consumed`), nor is a frozen plan from its second configuration
+  moves end (`Assurance.trace_ofPartial_iff`); so from the run's start, one extra use of fuel before
+  a cycle is no course (`run_reserve_consumed`), nor is a frozen plan from its second configuration
   (`run_frozen_no_return`).
 
 No ethical predicate, ranking or axiom occurs.
@@ -36,9 +36,6 @@ open Generative
 namespace ContinuingRuns
 
 open ContinuingRevision (continuing clockNext expose Phase)
-
-/-- Nothing is something. -/
-theorem none_ne_some {α : Type} {a : α} (h : (none : Option α) = some a) : False := nomatch h
 
 /-- **The configuration of the run at every date of a cycle is that cycle's configuration.** -/
 theorem run_at (n k : Nat) :
@@ -106,7 +103,7 @@ theorem run_retired_choice (n : Nat) :
 /-- **At each cycle's start of the run, renewal is no step**: renewal needs a success first. -/
 theorem run_no_renewal_at_cycle (n : Nat) :
     ¬ ∃ t, (ContinuingRevision.P 9).step (continuing.state (7 * n)) .renew t :=
-  fun ⟨t, step⟩ => False.elim <| none_ne_some
+  fun ⟨t, step⟩ => False.elim <| ListTests.none_ne_some
     ((ContinuingRevision.no_return_without_success n).symm.trans
       (Eq.subst (motive := fun s => ContinuingRevision.execute 9 s .renew = some t)
         (ContinuingRevision.run_at_cycle n) step))
@@ -124,7 +121,7 @@ theorem run_cut_renewal (n : Nat) :
         (ContinuingRevision.cut_return n))
     ⟨t, Eq.subst (motive := fun s => ContinuingRevision.execute 0 s .renew = some t) at6.symm h,
      congrArg Prod.fst same, congrArg Prod.snd same⟩
-  | none => False.elim <| none_ne_some
+  | none => False.elim <| ListTests.none_ne_some
       ((congrArg (Option.map fun s : ContinuingRevision.State => (s.work.fuel, s.enabled)) h).symm.trans
         (ContinuingRevision.cut_return n))
 
@@ -140,30 +137,23 @@ theorem run_cut_stops (n : Nat) (t : ContinuingRevision.State)
     (congrArg (fun o => o.bind fun s : ContinuingRevision.State =>
         ContinuingRevision.execute 0 s (.native (.perform (s.carrier + 1) true))) h).symm.trans
       (ContinuingRevision.cut_stops_next n)
-  fun ⟨_, step⟩ => none_ne_some (stops.symm.trans step)
-
-/-- **Every course of the process ends where the executed moves end.** -/
-theorem run_of_trace {yield : Nat} :
-    ∀ {s t : ContinuingRevision.State} {as : List ContinuingRevision.Act},
-      Trace (ContinuingRevision.P yield) s as t → ContinuingRevision.run yield s as = some t
-  | _, _, [], .nil _ => rfl
-  | _, _, _ :: as, .cons step tail =>
-    (congrArg (fun o => o.bind fun m => ContinuingRevision.run yield m as) step).trans
-      (run_of_trace tail)
+  fun ⟨_, step⟩ => ListTests.none_ne_some (stops.symm.trans step)
 
 /-- **One extra use of fuel before a cycle is no course from the run's start.** -/
 theorem run_reserve_consumed :
     ¬ ∃ t, Trace (ContinuingRevision.P 9) (continuing.state 0)
       (.native .erase :: ContinuingRevision.word 0) t :=
-  fun ⟨_, path⟩ => False.elim <| none_ne_some
-    (ContinuingRevision.reserve_consumed.symm.trans (run_of_trace path))
+  fun ⟨_, path⟩ => False.elim <| ListTests.none_ne_some
+    (ContinuingRevision.reserve_consumed.symm.trans
+      ((Assurance.trace_ofPartial_iff (ContinuingRevision.execute 9)).mp path))
 
 /-- **A frozen plan is no course from the run's second configuration** through use and renewal. -/
 theorem run_frozen_no_return :
     ¬ ∃ t, Trace (ContinuingRevision.P 9) (continuing.state 1)
       [.native .frozen, .native .probe, .native .install, .native (.perform 1 true), .renew] t :=
-  fun ⟨_, path⟩ => False.elim <| none_ne_some
-    (ContinuingRevision.frozen_plan_no_return.symm.trans (run_of_trace path))
+  fun ⟨_, path⟩ => False.elim <| ListTests.none_ne_some
+    (ContinuingRevision.frozen_plan_no_return.symm.trans
+      ((Assurance.trace_ofPartial_iff (ContinuingRevision.execute 9)).mp path))
 
 end ContinuingRuns
 

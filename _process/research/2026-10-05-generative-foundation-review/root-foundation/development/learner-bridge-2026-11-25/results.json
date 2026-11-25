@@ -1,0 +1,229 @@
+{
+  "ai_written": true,
+  "checkpoints_sha256": "630f236411d7cab20f109661714a04820f1bc0b2c76d85b7383750f3111e8de0",
+  "emp_risk_violations_beyond_allow": 0,
+  "emp_signed_violations_beyond_allow": 0,
+  "evaluate_cpu_seconds": 1.9667180000000002,
+  "exact_tube_violations": 0,
+  "impl_sanity_passed": true,
+  "max_emp_vs_macro_tv": 0.3623462361767358,
+  "max_impl_tv": 0.041835462417704285,
+  "n_checks": 168,
+  "n_rollouts_per_cell": 1024,
+  "online_nonstationary_stress": {
+    "frozen_control": {
+      "emp_macro_t32": [
+        0.359375,
+        0.294921875,
+        0.2451171875,
+        0.1005859375
+      ],
+      "exceeds_frozen_signed_tube": false,
+      "frozen_signed_tube_t32": 0.2464327765740128,
+      "tv_vs_frozen_macro_t32": 0.2143753804222616
+    },
+    "online_lr_0_25": {
+      "emp_macro_t32": [
+        0.0,
+        0.0302734375,
+        0.8447265625,
+        0.125
+      ],
+      "exceeds_frozen_signed_tube": true,
+      "frozen_signed_tube_t32": 0.2464327765740128,
+      "tv_vs_frozen_macro_t32": 0.6203828919542453
+    }
+  },
+  "predict_cpu_seconds": 0.44288700000000003,
+  "prediction_sha256": "a6859e28049902d683e998698696b3802d2e32ca119231f5f2e0eeae2579d299",
+  "prospective_learners": {
+    "learner_A_slow": {
+      "all_signed_tubes_non_vacuous_all_horizon": true,
+      "cells": {
+        "(12)^inf_s3": {
+          "max_emp_vs_macro_tv": 0.1573870664027372,
+          "max_impl_tv": 0.039503625316434365,
+          "risk_violations_beyond_allow": 0,
+          "signed_tube_violations_beyond_allow": 0
+        },
+        "(12)^inf_s4": {
+          "max_emp_vs_macro_tv": 0.08089418359726279,
+          "max_impl_tv": 0.041835462417704285,
+          "risk_violations_beyond_allow": 0,
+          "signed_tube_violations_beyond_allow": 0
+        },
+        "(21)^inf_s3": {
+          "max_emp_vs_macro_tv": 0.12865345216085378,
+          "max_impl_tv": 0.022943146108248533,
+          "risk_violations_beyond_allow": 0,
+          "signed_tube_violations_beyond_allow": 0
+        },
+        "(21)^inf_s4": {
+          "max_emp_vs_macro_tv": 0.10083873533914624,
+          "max_impl_tv": 0.03484595610436306,
+          "risk_violations_beyond_allow": 0,
+          "signed_tube_violations_beyond_allow": 0
+        },
+        "1^inf_s3": {
+          "max_emp_vs_macro_tv": 0.24383133372429255,
+          "max_impl_tv": 0.02802315625476392,
+          "risk_violations_beyond_allow": 0,
+          "signed_tube_violations_beyond_allow": 0
+        },
+        "1^inf_s4": {
+          "max_emp_vs_macro_tv": 0.12781085131342415,
+          "max_impl_tv": 0.02845350296525867,
+          "risk_violations_beyond_allow": 0,
+          "signed_tube_violations_beyond_allow": 0
+        },
+        "2^inf_s3": {
+          "max_emp_vs_macro_tv": 0.20848393446513536,
+          "max_impl_tv": 0.02647208626044184,
+          "risk_violations_beyond_allow": 0,
+          "signed_tube_violations_beyond_allow": 0
+        },
+        "2^inf_s4": {
+          "max_emp_vs_macro_tv": 0.1914200901983762,
+          "max_impl_tv": 0.016025494271925983,
+          "risk_violations_beyond_allow": 0,
+          "signed_tube_violations_beyond_allow": 0
+        }
+      },
+      "cemetery_identity_exact": true,
+      "mode1_first_nonvac_m": null,
+      "mode1_unif_beta_all_horizon": 1.5105540038442162,
+      "mode2_unif_beta_all_horizon": 0.8125978358680923
+    },
+    "learner_B_mid": {
+      "all_signed_tubes_non_vacuous_all_horizon": true,
+      "cells": {
+        "(12)^inf_s3": {
+          "max_emp_vs_macro_tv": 0.3299457338352503,
+          "max_impl_tv": 0.012347810504611575,
+          "risk_violations_beyond_allow": 0,
+          "signed_tube_violations_beyond_allow": 0
+        },
+        "(12)^inf_s4": {
+          "max_emp_vs_macro_tv": 0.3448940594672808,
+          "max_impl_tv": 0.023138963571283436,
+          "risk_violations_beyond_allow": 0,
+          "signed_tube_violations_beyond_allow": 0
+        },
+        "(21)^inf_s3": {
+          "max_emp_vs_macro_tv": 0.3319897013232642,
+          "max_impl_tv": 0.010030407329499447,
+          "risk_violations_beyond_allow": 0,
+          "signed_tube_violations_beyond_allow": 0
+        },
+        "(21)^inf_s4": {
+          "max_emp_vs_macro_tv": 0.3623462361767358,
+          "max_impl_tv": 0.03125109685260992,
+          "risk_violations_beyond_allow": 0,
+          "signed_tube_violations_beyond_allow": 0
+        },
+        "1^inf_s3": {
+          "max_emp_vs_macro_tv": 0.3475238588352503,
+          "max_impl_tv": 0.029147651852370046,
+          "risk_violations_beyond_allow": 0,
+          "signed_tube_violations_beyond_allow": 0
+        },
+        "1^inf_s4": {
+          "max_emp_vs_macro_tv": 0.3321636411647497,
+          "max_impl_tv": 0.02861884892871655,
+          "risk_violations_beyond_allow": 0,
+          "signed_tube_violations_beyond_allow": 0
+        },
+        "2^inf_s3": {
+          "max_emp_vs_macro_tv": 0.3348285463352503,
+          "max_impl_tv": 0.009168033196255709,
+          "risk_violations_beyond_allow": 0,
+          "signed_tube_violations_beyond_allow": 0
+        },
+        "2^inf_s4": {
+          "max_emp_vs_macro_tv": 0.3389087361767358,
+          "max_impl_tv": 0.014195028844922242,
+          "risk_violations_beyond_allow": 0,
+          "signed_tube_violations_beyond_allow": 0
+        }
+      },
+      "cemetery_identity_exact": true,
+      "mode1_first_nonvac_m": 4,
+      "mode1_unif_beta_all_horizon": 1.6286564107650452,
+      "mode2_unif_beta_all_horizon": 0.8334198877347627
+    },
+    "learner_C_low_entropy": {
+      "all_signed_tubes_non_vacuous_all_horizon": true,
+      "cells": {
+        "(12)^inf_s3": {
+          "max_emp_vs_macro_tv": 0.1654941739015101,
+          "max_impl_tv": 0.03402452152880614,
+          "risk_violations_beyond_allow": 0,
+          "signed_tube_violations_beyond_allow": 0
+        },
+        "(12)^inf_s4": {
+          "max_emp_vs_macro_tv": 0.0923183260984899,
+          "max_impl_tv": 0.017597823220186708,
+          "risk_violations_beyond_allow": 0,
+          "signed_tube_violations_beyond_allow": 0
+        },
+        "(21)^inf_s3": {
+          "max_emp_vs_macro_tv": 0.14944362246744747,
+          "max_impl_tv": 0.032568409082758806,
+          "risk_violations_beyond_allow": 0,
+          "signed_tube_violations_beyond_allow": 0
+        },
+        "(21)^inf_s4": {
+          "max_emp_vs_macro_tv": 0.0822825979479539,
+          "max_impl_tv": 0.03181948085221299,
+          "risk_violations_beyond_allow": 0,
+          "signed_tube_violations_beyond_allow": 0
+        },
+        "1^inf_s3": {
+          "max_emp_vs_macro_tv": 0.2430561678071049,
+          "max_impl_tv": 0.035219649466899136,
+          "risk_violations_beyond_allow": 0,
+          "signed_tube_violations_beyond_allow": 0
+        },
+        "1^inf_s4": {
+          "max_emp_vs_macro_tv": 0.12966105133422556,
+          "max_impl_tv": 0.03823725073541517,
+          "risk_violations_beyond_allow": 0,
+          "signed_tube_violations_beyond_allow": 0
+        },
+        "2^inf_s3": {
+          "max_emp_vs_macro_tv": 0.20899414512348607,
+          "max_impl_tv": 0.0314497948709187,
+          "risk_violations_beyond_allow": 0,
+          "signed_tube_violations_beyond_allow": 0
+        },
+        "2^inf_s4": {
+          "max_emp_vs_macro_tv": 0.19144606395345615,
+          "max_impl_tv": 0.029149837613062335,
+          "risk_violations_beyond_allow": 0,
+          "signed_tube_violations_beyond_allow": 0
+        }
+      },
+      "cemetery_identity_exact": true,
+      "mode1_first_nonvac_m": null,
+      "mode1_unif_beta_all_horizon": 1.6491431253361655,
+      "mode2_unif_beta_all_horizon": 0.845400933052549
+    }
+  },
+  "risk_allow": 0.06812926668862548,
+  "sharpness_negative_control": {
+    "eps": "1/16",
+    "exact_block_eps_plus_alpha_eq_1_all_m": true,
+    "exact_tube_attainment_all_n": true,
+    "first_n_exceeding_0_85": 30,
+    "horizon": 64,
+    "sample_d_n": {
+      "1": 0.0625,
+      "16": 0.6439258695482072,
+      "30": 0.8557425363888351,
+      "4": 0.2275238037109375,
+      "64": 0.9839246036490473
+    }
+  },
+  "total_cpu_seconds": 2.409605,
+  "tv_allow": 0.07742996878832509
+}

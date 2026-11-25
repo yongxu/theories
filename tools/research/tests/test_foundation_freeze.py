@@ -957,6 +957,137 @@ class FoundationFreezeVerifierTest(unittest.TestCase):
             self.assertGreater(rep["tier_a_core"]["stale_source_count"], 0)
             self.assertIn("stale:becoming/Becoming/SeamLoop.lean", rep["tier_a_core"]["stale_sources"])
 
+    def test_r6_guillemet_root_true_hollow_and_part_c_caught(self) -> None:
+        with tempfile.TemporaryDirectory(prefix="freeze-r6-gtrue-") as tmp:
+            root = Path(tmp)
+            spec = _build_synthetic_repo(root, post_surgery_clean=True)
+            ms_path = root / spec["flagship_lean_files"][0]
+            ms_orig = ms_path.read_text(encoding="utf-8")
+            # Inject `_root_.«True»` inside a Unit firewall
+            ms_new = ms_orig.replace(
+                "\nend Becoming.MasterSpine",
+                "\ndef hollowGuil : Prop := (fun _ : Unit => _root_.«True») ()\nend Becoming.MasterSpine",
+            )
+            _write_text(ms_path, ms_new)
+            verif_path = root / spec["paths"]["core_verification"]
+            verif = json.loads(verif_path.read_text(encoding="utf-8"))
+            verif["source_sha256"]["Becoming.MasterSpine"] = _sha256(ms_new)
+            for me in verif["modules"]:
+                if me["module"] == "Becoming.MasterSpine":
+                    me["declarations"].append({"kind": "def", "name": "Becoming.MasterSpine.hollowGuil"})
+                    me["axiom_dependencies"]["Becoming.MasterSpine.hollowGuil"] = []
+            _write_json(verif_path, verif)
+
+            rep = cff.evaluate_freeze(root, strict_post_surgery=True)
+            self.assertFalse(rep["ok"])
+            self.assertFalse(rep["post_surgery_ready"])
+            self.assertEqual(rep["flagship_scan"]["hollow_firewall_hits_total"], 1)
+
+        with tempfile.TemporaryDirectory(prefix="freeze-r6-partc-g-") as tmp2:
+            root2 = Path(tmp2)
+            spec2 = _build_synthetic_repo(root2, post_surgery_clean=False)
+            edr_path = root2 / spec2["flagship_lean_files"][6]
+            verif_path2 = root2 / spec2["paths"]["core_verification"]
+            stub_src = _wrap_mod(
+                "Becoming.EndogenousDetectionRace",
+                "section PartC\ntheorem stubGuil : _root_.«True» := trivial\nend PartC",
+            )
+            _write_text(edr_path, stub_src)
+            v2 = json.loads(verif_path2.read_text(encoding="utf-8"))
+            v2["source_sha256"]["Becoming.EndogenousDetectionRace"] = _sha256(stub_src)
+            for me in v2["modules"]:
+                if me["module"] == "Becoming.EndogenousDetectionRace":
+                    me["declarations"] = [{"kind": "theorem", "name": "Becoming.EndogenousDetectionRace.stubGuil"}]
+                    me["axiom_dependencies"] = {"Becoming.EndogenousDetectionRace.stubGuil": []}
+                    me["theorems"] = 1
+            _write_json(verif_path2, v2)
+            rep2 = cff.evaluate_freeze(root2, strict_post_surgery=True)
+            self.assertFalse(rep2["ok"])
+            self.assertFalse(rep2["flagship_scan"]["part_c_promoted"])
+            self.assertIn("stubGuil", rep2["flagship_scan"]["part_c_rejected_trivial"])
+
+            # Now test `section PartC` non-trivial theorem compiled in receipt + ensure `«_root_.True»` is not misread
+            good_src = _wrap_mod(
+                "Becoming.EndogenousDetectionRace",
+                "section PartC\ntheorem real_watch : 1 = 1 := rfl\nend PartC",
+            )
+            _write_text(edr_path, good_src)
+            v2["source_sha256"]["Becoming.EndogenousDetectionRace"] = _sha256(good_src)
+            for me in v2["modules"]:
+                if me["module"] == "Becoming.EndogenousDetectionRace":
+                    me["declarations"] = [{"kind": "theorem", "name": "Becoming.EndogenousDetectionRace.real_watch"}]
+                    me["axiom_dependencies"] = {"Becoming.EndogenousDetectionRace.real_watch": []}
+                    me["theorems"] = 1
+            _write_json(verif_path2, v2)
+            rep3 = cff.evaluate_freeze(root2, strict_post_surgery=True)
+            self.assertTrue(rep3["flagship_scan"]["part_c_promoted"])
+            self.assertIn("real_watch", rep3["flagship_scan"]["part_c_receipt_matched"])
+            self.assertFalse(cff._is_lean_true_ident("«_root_.True»"))
+
+    def test_r6_named_instance_omission_caught_and_anonymous_instance_ignored(self) -> None:
+        with tempfile.TemporaryDirectory(prefix="freeze-r6-inst-") as tmp:
+            root = Path(tmp)
+            spec = _build_synthetic_repo(root, post_surgery_clean=True)
+            seam_path = root / spec["flagship_lean_files"][1]
+            seam_orig = seam_path.read_text(encoding="utf-8")
+            seam_new = seam_orig.replace(
+                "\nend Becoming.SeamLoop",
+                "\ninstance namedDec : Decidable (1 = 1) := isTrue rfl\n"
+                "instance (x : Nat) : Decidable (x = x) := isTrue rfl\n"
+                "instance : Nonempty Unit := ⟨()⟩\n"
+                "instance where\nend Becoming.SeamLoop",
+            )
+            _write_text(seam_path, seam_new)
+            verif_path = root / spec["paths"]["core_verification"]
+            verif = json.loads(verif_path.read_text(encoding="utf-8"))
+            verif["source_sha256"]["Becoming.SeamLoop"] = _sha256(seam_new)
+            _write_json(verif_path, verif)
+
+            # Missing named instance MUST fail Tier A
+            rep1 = cff.evaluate_freeze(root, strict_post_surgery=False)
+            self.assertFalse(rep1["base_invariants_ok"])
+            self.assertIn("Becoming.SeamLoop:Becoming.SeamLoop.namedDec", rep1["tier_a_core"]["missing_source_decls"])
+
+            # Once named instance is in receipt, anonymous instances must NOT false-positive
+            for me in verif["modules"]:
+                if me["module"] == "Becoming.SeamLoop":
+                    me["declarations"].append({"kind": "def", "name": "Becoming.SeamLoop.namedDec"})
+                    me["axiom_dependencies"]["Becoming.SeamLoop.namedDec"] = []
+            _write_json(verif_path, verif)
+            rep2 = cff.evaluate_freeze(root, strict_post_surgery=False)
+            self.assertTrue(rep2["base_invariants_ok"])
+            self.assertEqual(rep2["tier_a_core"]["missing_source_decls_count"], 0)
+
+    def test_r6_single_component_guillemet_dot_name_distinguished_from_qualified(self) -> None:
+        with tempfile.TemporaryDirectory(prefix="freeze-r6-gdot-") as tmp:
+            root = Path(tmp)
+            spec = _build_synthetic_repo(root, post_surgery_clean=True)
+            seam_path = root / spec["flagship_lean_files"][1]
+            seam_orig = seam_path.read_text(encoding="utf-8")
+            seam_new = seam_orig.replace(
+                "\nend Becoming.SeamLoop",
+                "\ndef «Test.value» : Nat := 1\n"
+                "namespace Test\n"
+                "def value : Nat := 2\n"
+                "end Test\n"
+                "end Becoming.SeamLoop",
+            )
+            _write_text(seam_path, seam_new)
+            verif_path = root / spec["paths"]["core_verification"]
+            verif = json.loads(verif_path.read_text(encoding="utf-8"))
+            verif["source_sha256"]["Becoming.SeamLoop"] = _sha256(seam_new)
+            for me in verif["modules"]:
+                if me["module"] == "Becoming.SeamLoop":
+                    # Retain ONLY `Test.value`, omitting single-component `«Test.value»`
+                    me["declarations"].append({"kind": "def", "name": "Becoming.SeamLoop.Test.value"})
+                    me["axiom_dependencies"]["Becoming.SeamLoop.Test.value"] = []
+            _write_json(verif_path, verif)
+
+            rep = cff.evaluate_freeze(root, strict_post_surgery=False)
+            self.assertFalse(rep["base_invariants_ok"])
+            self.assertEqual(rep["tier_a_core"]["missing_source_decls_count"], 1)
+            self.assertIn("Becoming.SeamLoop:Becoming.SeamLoop.Test.value", rep["tier_a_core"]["missing_source_decls"])
+
 
 if __name__ == "__main__":
     unittest.main()
