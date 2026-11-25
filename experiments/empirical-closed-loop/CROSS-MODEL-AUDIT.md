@@ -93,3 +93,22 @@ Running `scratch_build.py` on a disposable temp copy of `experiments/empirical-c
 ```
 
 Negative tamper test replacing `61832 + 3 * 32000` with `61832 + 4 * 32000` inside `EmpiricalLoopCracks.lean` failed compilation cleanly (`TAMPER_EXIT: 1`).
+
+---
+
+## 7. Round 2 Pre-Run & Post-Run Cross-Model Adversarial Audits (`Astra` + `Claude Opus`)
+
+Round 2 runs (`Batch 3` + `Live Adversary`) underwent dual independent pre-run protocol audits before locking frozen commit `163191d56`, followed by dual post-run adversarial audits against the untouched `c1cba95cc` outputs:
+
+- **Pre-Run Audits (before `163191d56`):**
+  - **Astra (`cx -m gpt-6.2-astra -e high`, session `01a21349...`):** Caught same-RNG matched-policy reuse across `K=1`/`K=8` (`copy.deepcopy` + identical eval seed required), live closed-loop `update_step` wiring on each tick instead of post-hoc replay, removing leaked `pending_alarm` policy cues, strict alive policy-controlled metrics, canonical HEAD-blob freeze hashing, exact `sqlite_version == "3.54.0"`, and Batch 3 controller/budget calibrations.
+  - **Claude Opus (`claude -p --model opus`):** Caught in-runner exact binomial sign tests, 3-way hypothesis verdict schemas (`SUPPORTED`/`DEFEATED`/`INCONCLUSIVE`), `S_INIT = 7.2` + `LATENCIES = (1, 8)` pre-registration, and strict pilot/freeze CLI guardrails.
+- **Post-Run Audits (after `c1cba95cc` / initial `97fabf50d`):**
+  - **Astra (`cx -m gpt-6.2-astra -e high`, session `01a2135f...`) & Claude Opus (`claude -p --model opus`):**
+    1. *Verifier manifest & source integrity (`independent_checks.py`):* Required non-missing non-symlink freeze manifests, SHA-256 verification of all entries in `manifest["sources"]`, canonical `git_head_sha` pinning, and `sqlite_version == "3.54.0"`. **Fixed** via `_verify_sources_and_git_head` and strict manifest checks.
+    2. *Verifier replay completeness (`independent_checks.py`):* Required Batch 3 queue conservation, WAL continuity, reconstructed `short_fa`, due forced releases, controller policy checks, `controller_aggregates`, `throughput_ratio_v3b_vs_wal_size_only`, and Live cross-latency prefix parity across all 4 arms prior to override, per-tick `proxy_utility`/`learn_reward`, `total_net_learning_reward`, action bounds `0..3`, full ledger fields, and all 8 `paired_verdicts` sub-dicts & collapse rates. **Fixed** and covered by negative tamper tests in `tests/test_empirical_closed_loop.py`.
+    3. *Lean constructiveness & Rule-2 honesty (`EmpiricalLoopCracks.lean`):* Replaced tautological Batch 3 witness & ambiguous live docstring with constructive `deferred_burst_plus_throttled_window_le` + `deferred_breach_implies_burst_exceeded_estimate`, exact `seed 3112` `batch3_seed3112_ewma_deferral_witness` (`74,192 + 38,877 + 3 * 16,384 <= 165,000` vs `181,312 > 165,000`), `larger_reserve_monotonically_enlarges_trigger_set`, honest Rule-2 docstrings on `live_static_schedule_evasion_bridge` & `total_detection_plus_actuation_latency_iff`, and explicit `11+1` vs `4+8` contrast in `live_total_latency_threshold_witness`. **Fixed** (`21` theorems, `23` declarations, `"with_axioms": {}`, `TAMPER_B3_EXIT=1`, `TAMPER_LIVE_EXIT=1`).
+    4. *Prose / trace precision (`CRACK-REPORT.md`, `RESULTS.md`):* Reconciled `RESULTS.md` §3 vs §5.3 Lean counts, fixed `seed 3112` tick 25/28 numbers (`wal=74,192 B`, reconstructed `ewma=38,877 B`), qualified `ewma_lag_crack_observed = True` honestly (`1/40` vs `1/40`), added Batch 3 stationary `0.9976` / `0.9997` throughput ratios, and corrected Live H1 (`40/96`, `45/103`) & H3 (`13/14` collapsed without alarm, `1` on collapse tick; `12/17` first alarms on `2` flags) empirical descriptions. **Fixed.**
+- **Round 2 Frozen Immutability Anchors (`163191d56`):**
+  - `freeze_manifest_batch3.json` (`49b2fd989af2382473d2c00792f2e47eba003968cf006a1544ea826b31a19108`) protecting `PROTOCOL-BATCH3.md`, `prospective_sqlite_wal_b3.py`, and unseen `results/batch3_stationary_sqlite_wal.json` & `results/batch3_regime_shift_sqlite_wal.json`.
+  - `freeze_manifest_live_adversary.json` (`313790249b49b8d5997bf857c19a1e238215c5b4775417c380a92b887168ec32`) protecting `PROTOCOL-LIVE-ADVERSARY.md`, `live_adversarial_loop.py`, and unseen `results/live_adversarial_loop.json`.
