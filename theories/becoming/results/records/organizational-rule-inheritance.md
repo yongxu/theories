@@ -95,6 +95,7 @@ Social continuations differentiate through work, mandates and retained rule hist
 | receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261018T210832.866808Z/verification.json) | — |
 | receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261019T213206.644158Z/verification.json) | — |
 | receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261019T231053.882924Z/verification.json) | — |
+| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261125T134442.125070Z/verification.json) | — |
 
 Aliases: `OrganizationalRuleInheritance.inherited_revision_continues`, `Becoming.Gated.kept_along_iff`, `Becoming.Gated.change_passes_gate`, `Becoming.Gated.change_located`, `Becoming.Instances.trace_iff_run`, `Becoming.Instances.rule_kept`, `Becoming.Instances.rule_inherited`, `Becoming.Instances.rule_change_located`
 

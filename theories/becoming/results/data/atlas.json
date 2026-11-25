@@ -64346,13 +64346,6 @@
     ],
     "used_by": [
      {
-      "used": "Becoming.EndogenousOrder.adaptive_order_joins_coupledEnding",
-      "dynamic": "whole-becoming-master-spine",
-      "in": [
-       "Becoming.MasterSpine.whole_architecture_viable_and_coupled"
-      ]
-     },
-     {
       "used": "Becoming.EndogenousOrder.OnlineWeightWitness.partial_reverses_and_firewall",
       "dynamic": "whole-becoming-master-spine",
       "in": [
@@ -64385,21 +64378,6 @@
       "dynamic": "whole-becoming-master-spine",
       "in": [
        "Becoming.MasterSpine.full_obstruction_and_sharpness_panorama"
-      ]
-     },
-     {
-      "used": "Becoming.EndogenousOrder.course_menu_widening_nash_obstruction",
-      "dynamic": "whole-becoming-master-spine",
-      "in": [
-       "Becoming.MasterSpine.whole_architecture_viable_and_coupled",
-       "Becoming.MasterSpine.masterSpine_grammar_lifts"
-      ]
-     },
-     {
-      "used": "Becoming.EndogenousOrder.reciprocal_gate_restores_viable_nash",
-      "dynamic": "whole-becoming-master-spine",
-      "in": [
-       "Becoming.MasterSpine.whole_architecture_viable_and_coupled"
       ]
      },
      {
@@ -64816,7 +64794,10 @@
     "Becoming.MasterSpine.k6_ethics_chain_and_firewall",
     "Becoming.MasterSpine.whole_becoming_master_theorem",
     "Becoming.MasterSpine.WholeBecomingWitness.witnessArchitecture",
-    "Becoming.MasterSpine.WholeBecomingWitness.witness_holds_master_theorem"
+    "Becoming.MasterSpine.WholeBecomingWitness.witness_holds_master_theorem",
+    "Becoming.MasterSpine.wholeArchitecture_cannot_entail_unrestricted",
+    "Becoming.MasterSpine.WholeBecomingWitness.wWideKids",
+    "Becoming.MasterSpine.WholeBecomingWitness.wWideKids_below"
    ],
    "base": "any type",
    "hypotheses": [
@@ -64939,7 +64920,7 @@
     }
    ],
    "uses_between_proofs": {
-    "read": 12,
+    "read": 14,
     "uses": [
      {
       "dynamic": "a-reading-kept-by-its-update",
@@ -65343,13 +65324,6 @@
      },
      {
       "dynamic": "endogenous-order-scope-coevolution-and-nash",
-      "used": "Becoming.EndogenousOrder.adaptive_order_joins_coupledEnding",
-      "in": [
-       "Becoming.MasterSpine.whole_architecture_viable_and_coupled"
-      ]
-     },
-     {
-      "dynamic": "endogenous-order-scope-coevolution-and-nash",
       "used": "Becoming.EndogenousOrder.OnlineWeightWitness.partial_reverses_and_firewall",
       "in": [
        "Becoming.MasterSpine.full_obstruction_and_sharpness_panorama"
@@ -65381,21 +65355,6 @@
       "used": "Becoming.EndogenousOrder.ScopeCoEvolutionWitness.AssortmentLineage.witness_holds",
       "in": [
        "Becoming.MasterSpine.full_obstruction_and_sharpness_panorama"
-      ]
-     },
-     {
-      "dynamic": "endogenous-order-scope-coevolution-and-nash",
-      "used": "Becoming.EndogenousOrder.course_menu_widening_nash_obstruction",
-      "in": [
-       "Becoming.MasterSpine.whole_architecture_viable_and_coupled",
-       "Becoming.MasterSpine.masterSpine_grammar_lifts"
-      ]
-     },
-     {
-      "dynamic": "endogenous-order-scope-coevolution-and-nash",
-      "used": "Becoming.EndogenousOrder.reciprocal_gate_restores_viable_nash",
-      "in": [
-       "Becoming.MasterSpine.whole_architecture_viable_and_coupled"
       ]
      },
      {
@@ -65795,26 +65754,66 @@
        "endogenous-order-scope-coevolution-and-nash"
       ],
       "chain": [
+       "Becoming.MasterSpine.whole_architecture_viable_and_coupled",
+       "Becoming.EndogenousOrder.CoupledEndingOrderCase.ranks",
+       "Becoming.EndogenousOrder.adaptive_order_joins_coupledEnding"
+      ]
+     },
+     {
+      "dynamics": [
+       "endogenous-order-scope-coevolution-and-nash"
+      ],
+      "chain": [
        "Becoming.MasterSpine.full_obstruction_and_sharpness_panorama",
        "Becoming.EndogenousOrder.ScopeCoEvolutionWitness.LagSplit.witness_holds",
        "Becoming.EndogenousOrder.ScopeCoEvolutionWitness.LagSplit.timely_kernel",
        "Becoming.EndogenousOrder.timely_modeSwitch_viability_kernel"
+      ]
+     },
+     {
+      "dynamics": [
+       "endogenous-order-scope-coevolution-and-nash"
+      ],
+      "chain": [
+       "Becoming.MasterSpine.whole_architecture_viable_and_coupled",
+       "Becoming.EndogenousOrder.CourseMenuGateCase.obstruction",
+       "Becoming.EndogenousOrder.course_menu_widening_nash_obstruction"
+      ]
+     },
+     {
+      "dynamics": [
+       "endogenous-order-scope-coevolution-and-nash"
+      ],
+      "chain": [
+       "Becoming.MasterSpine.masterSpine_grammar_lifts",
+       "Becoming.EndogenousOrder.CourseMenuGateCase.obstruction",
+       "Becoming.EndogenousOrder.course_menu_widening_nash_obstruction"
+      ]
+     },
+     {
+      "dynamics": [
+       "endogenous-order-scope-coevolution-and-nash"
+      ],
+      "chain": [
+       "Becoming.MasterSpine.whole_architecture_viable_and_coupled",
+       "Becoming.EndogenousOrder.CourseMenuGateCase.restoration",
+       "Becoming.EndogenousOrder.reciprocal_gate_restores_viable_nash"
       ]
      }
     ],
     "used_by": [
      {
       "used": "Becoming.MasterSpine.masterSpine_cannot_entail_unrestricted",
-      "dynamic": "endogenous-detection-before-capture-lock",
-      "in": [
-       "Becoming.EndogenousEmergence.item12_endogenous_emergence_and_oplax_master_bridge"
-      ]
-     },
-     {
-      "used": "Becoming.MasterSpine.masterSpine_cannot_entail_unrestricted",
       "dynamic": "six-seam-alignment-loop",
       "in": [
        "Becoming.SeamLoop.seamLoop_metaethical_firewall"
+      ]
+     },
+     {
+      "used": "Becoming.MasterSpine.wholeArchitecture_cannot_entail_unrestricted",
+      "dynamic": "endogenous-detection-before-capture-lock",
+      "in": [
+       "Becoming.EndogenousEmergence.item12_endogenous_emergence_and_oplax_master_bridge"
       ]
      }
     ],
@@ -65833,7 +65832,8 @@
       "Becoming.MasterSpine.MasterSpineGrammarLiftsProp",
       "Becoming.MasterSpine.FullObstructionPanoramaProp",
       "Becoming.MasterSpine.K6EthicsFirewallProp",
-      "Becoming.MasterSpine.WholeBecomingWitness.witnessArchitecture"
+      "Becoming.MasterSpine.WholeBecomingWitness.witnessArchitecture",
+      "Becoming.MasterSpine.WholeBecomingWitness.wWideKids"
      ],
      "not_in_the_receipt_as_written": []
     },
@@ -66461,6 +66461,13 @@
       ]
      },
      {
+      "used": "Becoming.OplaxHistory.prodUnitToF_natural",
+      "dynamic": "endogenous-detection-before-capture-lock",
+      "in": [
+       "Becoming.EndogenousEmergence.runToFlatSpanFrom_guarded_oplax_sound"
+      ]
+     },
+     {
       "used": "Becoming.OplaxHistory.inhabitedOptionFunctor_chi_not_surjective",
       "dynamic": "guarded-double-category-certificate-kernel",
       "in": [
@@ -66701,7 +66708,15 @@
      }
     ],
     "chains": [],
-    "used_by": [],
+    "used_by": [
+     {
+      "used": "Becoming.DoubleKernel.guarded_oplax_sound",
+      "dynamic": "endogenous-detection-before-capture-lock",
+      "in": [
+       "Becoming.EndogenousEmergence.runToFlatSpanFrom_guarded_oplax_sound"
+      ]
+     }
+    ],
     "shared": [],
     "not_read": {
      "theorems_of_the_receipt_without_row": [],
@@ -66787,7 +66802,12 @@
     "ObservationalFidelity.rowDefect_eq_zero_iff_pushforward",
     "ObservationalFidelity.modeRowDefect_eq_zero_iff_pushforward",
     "ObservationalFidelity.fiberLumpable_iff_exists_zero_rowDefect",
-    "ObservationalFidelity.fixed_macro_nonzero_rowDefect_witness"
+    "ObservationalFidelity.fixed_macro_nonzero_rowDefect_witness",
+    "ObservationalFidelity.cemetery_dobrushin_eq_max_survival",
+    "ObservationalFidelity.cemetery_contraction_iff_death",
+    "ObservationalFidelity.aggregated_defect_support_tube",
+    "ObservationalFidelity.switched_defect_support_tube",
+    "ObservationalFidelity.cemetery_direction_tube_attained"
    ],
    "base": "periphery",
    "hypotheses": [
@@ -66878,6 +66898,10 @@
     {
      "en": "Does not prove finite-sample empirical convergence rates, continuous measurable-space Radon-Nikodym bounds, or continuous-time SDEs.",
      "source": "theories/becoming/results/records/observational-fidelity-and-multi-regime-error.md#does-not-show--未表明"
+    },
+    {
+     "en": "Micro-free mode-1 uniform defect-support tubes still turn vacuous (1.51-1.65 > 1) on constant mode-1 strings without state-dependent support, and frozen-policy tubes do not certify online updated policies (update_step(lr=0.25) breaks frozen tubes in the prospective CPU study).",
+     "source": "theories/becoming/results/records/observational-fidelity-and-multi-regime-error.md#does-not-show--未表明"
     }
    ],
    "valence": "none asserted",
@@ -66953,7 +66977,12 @@
       "ObservationalFidelity.rowDefect_eq_zero_iff_pushforward",
       "ObservationalFidelity.modeRowDefect_eq_zero_iff_pushforward",
       "ObservationalFidelity.fiberLumpable_iff_exists_zero_rowDefect",
-      "ObservationalFidelity.fixed_macro_nonzero_rowDefect_witness"
+      "ObservationalFidelity.fixed_macro_nonzero_rowDefect_witness",
+      "ObservationalFidelity.cemetery_dobrushin_eq_max_survival",
+      "ObservationalFidelity.cemetery_contraction_iff_death",
+      "ObservationalFidelity.aggregated_defect_support_tube",
+      "ObservationalFidelity.switched_defect_support_tube",
+      "ObservationalFidelity.cemetery_direction_tube_attained"
      ]
     },
     "no_row": {
@@ -67417,7 +67446,18 @@
     "Becoming.EndogenousEmergence.silent_cliff_universal_collapse",
     "Becoming.EndogenousEmergence.one_probe_universal_insufficiency",
     "Becoming.EndogenousEmergence.thin_strain_band_universal_collapse",
-    "Becoming.EndogenousEmergence.item12_endogenous_emergence_and_oplax_master_bridge"
+    "Becoming.EndogenousEmergence.item12_endogenous_emergence_and_oplax_master_bridge",
+    "Becoming.EndogenousEmergence.runToFlatSpanFrom_guarded_oplax_sound",
+    "Becoming.EndogenousDetectionRace.watch_quiet_iff_fits",
+    "Becoming.EndogenousDetectionRace.watch_earliest",
+    "Becoming.EndogenousDetectionRace.healthy_twin_same_course",
+    "Becoming.EndogenousDetectionRace.remedy_not_identified",
+    "Becoming.EndogenousDetectionRace.watch_thin_in_time",
+    "Becoming.EndogenousDetectionRace.watch_thin_too_late",
+    "Becoming.EndogenousDetectionRace.grain_two_sided",
+    "Becoming.EndogenousDetectionRace.capture_locks_registration",
+    "Becoming.EndogenousDetectionRace.multi_site_local",
+    "Becoming.EndogenousDetectionRace.watch_registration_metaethical_firewall"
    ],
    "base": "any type",
    "hypotheses": [
@@ -67506,6 +67546,14 @@
     {
      "en": "Part B proves silenced collapse and exchange survival under closed-loop mask-substrate coupling (closedSplitStep) as well as weighted marginal conservation under retag-invariant tag weights and the wSkew skewness countermodel; arbitrary non-invariant multi-step tag priors remain open, and CarrierCounts turning does not guarantee stock survival on coarser cadences if lockouts drain stock first.",
      "source": "theories/becoming/results/records/endogenous-detection-before-capture-lock.md#does-not-show--未表明"
+    },
+    {
+     "en": "Part C return-stream provenance (whether an empirical stream comes from an intact stationary UpstreamLaw or a hidden drain) remains a Rule 2 recognition judgment; healthy_twin_same_course proves observation alone never distinguishes a draining world from its healthy twin, and remedy_not_identified proves alarm detection alone does not uniquely identify a corrective action across candidate worlds.",
+     "source": "theories/becoming/results/records/endogenous-detection-before-capture-lock.md#does-not-show--未表明"
+    },
+    {
+     "en": "Empirically, stationary-prefix heuristic recognition still fails 40/40 false-alarm stress trials on protocol_8slot_benchmark.py (honestly retained alongside PASS discovery checks and 14/14 semantic tamper tests).",
+     "source": "theories/becoming/results/records/endogenous-detection-before-capture-lock.md#does-not-show--未表明"
     }
    ],
    "valence": "none asserted",
@@ -67540,7 +67588,7 @@
     }
    ],
    "uses_between_proofs": {
-    "read": 30,
+    "read": 41,
     "uses": [
      {
       "dynamic": "readers-drawn-from-the-selected",
@@ -67580,9 +67628,30 @@
      },
      {
       "dynamic": "whole-becoming-master-spine",
-      "used": "Becoming.MasterSpine.masterSpine_cannot_entail_unrestricted",
+      "used": "Becoming.MasterSpine.wholeArchitecture_cannot_entail_unrestricted",
       "in": [
        "Becoming.EndogenousEmergence.item12_endogenous_emergence_and_oplax_master_bridge"
+      ]
+     },
+     {
+      "dynamic": "oplax-history-comparison-and-relational-loss",
+      "used": "Becoming.OplaxHistory.prodUnitToF_natural",
+      "in": [
+       "Becoming.EndogenousEmergence.runToFlatSpanFrom_guarded_oplax_sound"
+      ]
+     },
+     {
+      "dynamic": "guarded-double-category-certificate-kernel",
+      "used": "Becoming.DoubleKernel.guarded_oplax_sound",
+      "in": [
+       "Becoming.EndogenousEmergence.runToFlatSpanFrom_guarded_oplax_sound"
+      ]
+     },
+     {
+      "dynamic": "causal-cone-downstream-impossibility",
+      "used": "Becoming.CausalConeDownstream.causal_cone_metaethical_firewall",
+      "in": [
+       "Becoming.EndogenousDetectionRace.watch_registration_metaethical_firewall"
       ]
      }
     ],
@@ -67729,6 +67798,26 @@
        "Becoming.EndogenousEmergence.item12_endogenous_emergence_and_oplax_master_bridge",
        "Becoming.EndogenousEmergence.emergent_grammar_lumping_and_fiber_split",
        "Becoming.OplaxHistory.span_step_grammar_lumping"
+      ]
+     },
+     {
+      "dynamics": [
+       "causal-cone-downstream-impossibility"
+      ],
+      "chain": [
+       "Becoming.EndogenousDetectionRace.healthy_twin_same_course",
+       "Becoming.EndogenousDetectionRace.healthy_twin_indistinguishable",
+       "Becoming.CausalConeDownstream.coneOrbit_proj_eq_upOrbit"
+      ]
+     },
+     {
+      "dynamics": [
+       "causal-cone-downstream-impossibility"
+      ],
+      "chain": [
+       "Becoming.EndogenousDetectionRace.capture_locks_registration",
+       "Becoming.EndogenousDetectionRace.loopOrbit_strainWorld",
+       "Becoming.CausalConeDownstream.strainWorld_upOrbit_eq_closedOrbit"
       ]
      }
     ],
@@ -69030,6 +69119,13 @@
      }
     ],
     "used_by": [
+     {
+      "used": "Becoming.CausalConeDownstream.causal_cone_metaethical_firewall",
+      "dynamic": "endogenous-detection-before-capture-lock",
+      "in": [
+       "Becoming.EndogenousDetectionRace.watch_registration_metaethical_firewall"
+      ]
+     },
      {
       "used": "Becoming.CausalConeDownstream.causal_cone_metaethical_firewall",
       "dynamic": "six-seam-alignment-loop",
@@ -212466,18 +212562,18 @@
   "printer_sha256": "0fc888421a6cee8283a8e74f7622eeb0e9fb96a77bbeaee4cfb2cb9d5b4d48a6",
   "toolchain": "leanprover/lean4:v4.29.1",
   "printed_from": {
-   "commit": "c2444a570c8e471a00653077eace0cae5f2c5bb8",
-   "core_run": "20261125T073030.514409Z"
+   "commit": "82b4ac1a32567689a433ff697c372e10027ea6ae",
+   "core_run": "20261125T134442.125070Z"
   },
-  "core_sources_sha256": "e9cfcdb6e04262d25d99a0daef135c35945bed229da55318a244eee3d006ee45",
+  "core_sources_sha256": "254573cb39a2482812bb276e7f22909147c6e1a84c31696520f4c2320fdde084",
   "counts": {
    "modules": 444,
-   "theorems": 23174,
+   "theorems": 23227,
    "uses_without_row": 60
   },
   "counted": {
    "modules": 444,
-   "theorems": 23174,
+   "theorems": 23227,
    "uses_without_row": 60
   },
   "binds_receipt": true,

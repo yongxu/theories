@@ -12,9 +12,9 @@ Theorems and lemmas are individually listed; definitions and type declarations s
 
 | Topic | Entries | theorem/lemma occurrences |
 |---|---:|---:|
-| [Becoming pure core](lean-declarations/becoming-core.md) | 426 | 21,440 |
+| [Becoming pure core](lean-declarations/becoming-core.md) | 426 | 21,494 |
 | [Becoming instances and applications](lean-declarations/becoming-ring.md) | 18 | 1,072 |
-| [Becoming active periphery](lean-declarations/becoming-periphery.md) | 18 | 726 |
+| [Becoming active periphery](lean-declarations/becoming-periphery.md) | 18 | 757 |
 | [The ethics and the generative direction](lean-declarations/ethics.md) | 139 | 2,533 |
 | [Valuation development and liangzhi](lean-declarations/valuation.md) | 19 | 202 |
 | [Attainable inquiry, contact and process laws](lean-declarations/inquiry.md) | 71 | 1,864 |
@@ -376,7 +376,7 @@ rg -n 'theorem_name' theories/becoming/results/lean-declarations/
 | [FaultEnvelopes.lean](lean-declarations/becoming-core-part-2.md#module-7443b38c23a7) | Becoming pure core |
 | [FaultTolerantCorrection.lean](lean-declarations/ethics-part-2.md#module-a06a1493760d) | The ethics and the generative direction |
 | [FaultTolerantCorrectionCases.lean](lean-declarations/ethics-part-2.md#module-b9ae5b1bfe94) | The ethics and the generative direction |
-| [Feedback.lean](lean-declarations/becoming-core-part-2.md#module-cfe2b12d408e) | Becoming pure core |
+| [Feedback.lean](lean-declarations/becoming-core-part-3.md#module-cfe2b12d408e) | Becoming pure core |
 | [FeedbackDynamics.lean](lean-declarations/learning.md#module-95c70a079b33) | Learning, prediction and dynamics |
 | [FeedbackExamples.lean](lean-declarations/learning.md#module-0db80602d519) | Learning, prediction and dynamics |
 | [FeedbackMemory.lean](lean-declarations/learning.md#module-9889c88e9097) | Learning, prediction and dynamics |
@@ -528,7 +528,7 @@ rg -n 'theorem_name' theories/becoming/results/lean-declarations/
 | [IntegerOrder.lean](lean-declarations/becoming-core-part-3.md#module-a859e8895cf6) | Becoming pure core |
 | [Integers.lean](lean-declarations/becoming-core-part-3.md#module-6301489d5d60) | Becoming pure core |
 | [IntegratedPortContinuation.lean](lean-declarations/inquiry.md#module-9e3c69c03ebf) | Attainable inquiry, contact and process laws |
-| [Interdependence.lean](lean-declarations/becoming-core-part-3.md#module-9b2e13db3d20) | Becoming pure core |
+| [Interdependence.lean](lean-declarations/becoming-core-part-4.md#module-9b2e13db3d20) | Becoming pure core |
 | [InterfaceBits.lean](lean-declarations/becoming-periphery.md#module-faea6a3ebb58) | Becoming active periphery |
 | [Interleavings.lean](lean-declarations/becoming-core-part-4.md#module-4429a1ae5e70) | Becoming pure core |
 | [Irreversibility.lean](lean-declarations/becoming-core-part-4.md#module-317f024855f2) | Becoming pure core |
@@ -612,7 +612,7 @@ rg -n 'theorem_name' theories/becoming/results/lean-declarations/
 | [MarketDiagnosis.lean](lean-declarations/other.md#module-e2732406feff) | Other formal studies |
 | [MarketGenerativity.lean](lean-declarations/other.md#module-e2e5c347dc5a) | Other formal studies |
 | [MarketInstances.lean](lean-declarations/other.md#module-96b312116575) | Other formal studies |
-| [MasterSpine.lean](lean-declarations/becoming-core-part-4.md#module-77367a71bc04) | Becoming pure core |
+| [MasterSpine.lean](lean-declarations/becoming-core-part-5.md#module-77367a71bc04) | Becoming pure core |
 | [MatchedCourses.lean](lean-declarations/becoming-core-part-5.md#module-7e62abf919a9) | Becoming pure core |
 | [MaterialMaturation.lean](lean-declarations/ethics-part-1.md#module-e4e9dd7ab622) | The ethics and the generative direction |
 | [MeasuredFeedback.lean](lean-declarations/learning.md#module-99c139232337) | Learning, prediction and dynamics |

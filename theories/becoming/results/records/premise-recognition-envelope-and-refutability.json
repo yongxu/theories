@@ -147,7 +147,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PremiseRecognition.lean",
       "role": "proof",
-      "sha256": "9f274f3d176ef843a547655bab73b224e7bff147e8c98b8efa947b2cbf4907a4",
+      "sha256": "22b9701b9a1de35c27664a3d7f168e95eb6025f3c2a6a6c418cdf697745cd4f8",
       "declarations": [
         "Becoming.PremiseRecognition.MonitorSound",
         "Becoming.PremiseRecognition.PremiseClass",
@@ -198,12 +198,18 @@
       "path": "experiments/hard-unknowns/test_rule2_recognition_tampers.py",
       "role": "integration",
       "sha256": "042f25d1f47580068f650ee2e54c2a4a79e9bc91887b363ba00ea6fe77ef7e7e"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261125T134442.125070Z/verification.json",
+      "role": "receipt",
+      "sha256": "be13adf45d7f84c79c8bddd7bb5f7d4f1130a149b62f0252917be99d19f27211",
+      "declarations": []
     }
   ],
   "proof_bindings": [
     {
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PremiseRecognition.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261125T073030.514409Z/verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261125T134442.125070Z/verification.json",
       "sha256_pointer": "/source_sha256/Becoming.PremiseRecognition",
       "success_pointer": "/status",
       "success_value": "passed"

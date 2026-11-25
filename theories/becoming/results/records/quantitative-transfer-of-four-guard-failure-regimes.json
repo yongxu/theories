@@ -178,7 +178,7 @@
   "proof_bindings": [
     {
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/quantitative-transfer/QuantitativeTransfer.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/quantitative-transfer/quantitative-transfer-checks/20261125T000202.244531Z/verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/quantitative-transfer/quantitative-transfer-checks/20261125T124952.970388Z/verification.json",
       "sha256_pointer": "/source_sha256/QuantitativeTransfer",
       "success_pointer": "/status",
       "success_value": "passed"
@@ -296,6 +296,12 @@
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/frontier3-quantitative-transfer-2026-11-24/NOTE.md",
       "role": "review",
       "sha256": "de89fe121f83ecfd0d622629fa29ffb50cbaabac629645f81e30c982f32dfde9"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantitative-transfer/quantitative-transfer-checks/20261125T124952.970388Z/verification.json",
+      "role": "receipt",
+      "sha256": "4118e35c4d89811c25f9b1c472887e98ab8c228e2ac497b0114bfa1edd460582",
+      "declarations": []
     }
   ],
   "aliases": [],

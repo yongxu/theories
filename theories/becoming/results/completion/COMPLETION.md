@@ -2,7 +2,7 @@
 
 # The completion criterion, run
 
-The criterion K1–K7, proposed in [study §218](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/mirror/BECOMING-RENEWAL-READING/218.md#218-r25-the-twentieth-reviews-step-1-docs-now) and adopted on 20 October 2026 ([§231](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/mirror/BECOMING-RENEWAL-READING/231.md#231-the-completion-criterion-runs-r39)), run by [`completion.py`](../../../../tools/research/completion.py) on the coverage file [`COVERAGE.json`](COVERAGE.json), the core receipt `20261125T073030.514409Z` and the connectivity measure of `b36a2727a` (core receipt `20261125T073030.514409Z`). A criterion is met when it has no finding. Statements are read from the Lean source text, so a premise reached only through a definition the statement unfolds is not found.
+The criterion K1–K7, proposed in [study §218](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/mirror/BECOMING-RENEWAL-READING/218.md#218-r25-the-twentieth-reviews-step-1-docs-now) and adopted on 20 October 2026 ([§231](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/mirror/BECOMING-RENEWAL-READING/231.md#231-the-completion-criterion-runs-r39)), run by [`completion.py`](../../../../tools/research/completion.py) on the coverage file [`COVERAGE.json`](COVERAGE.json), the core receipt `20261125T134442.125070Z` and the connectivity measure of `aee2e0a4f` (core receipt `20261125T134442.125070Z`). A criterion is met when it has no finding. Statements are read from the Lean source text, so a premise reached only through a definition the statement unfolds is not found.
 
 | | Criterion | Met | Findings |
 |---|---|---|---:|
@@ -129,12 +129,12 @@ Resting on no shared law (39), by row:
 
 ## Alignment Spine Extension Audit (Nov 23–25 Core Modules)
 
-Audits `COVERAGE.json`'s `extension_declarations` (59 central declarations across 27 Nov 23–25 core modules) under K1–K5 checks while keeping the 117-declaration baseline rows unchanged. Passing all K1–K5: **55 of 59**; with open findings: **4**. K4 checked 0 `natural_number_laws` entries from this extension (0 means K4 tagged modelling choices only and checked no dense-form obligations).
+Audits `COVERAGE.json`'s `extension_declarations` (59 central declarations across 27 Nov 23–25 core modules) under K1–K5 checks while keeping the 117-declaration baseline rows unchanged. Passing all K1–K5: **56 of 59**; with open findings: **3**. K4 checked 0 `natural_number_laws` entries from this extension (0 means K4 tagged modelling choices only and checked no dense-form obligations).
 
 | Criterion | Met | Findings |
 |---|---|---:|
-| K1 (Coverage) | no | 1 |
-| K2 (Unity) | no | 1 |
+| K1 (Coverage) | yes | 0 |
+| K2 (Unity) | yes | 0 |
 | K3 (Premises) | no | 3 |
 | K4 (Representation) | yes | 0 |
 | K5 (Enclosure) | yes | 0 |
@@ -145,8 +145,6 @@ Supplied parameters found in extension statements: observation (10); significanc
 
 ### Open Extension Findings
 
-- **K1**: extension: Becoming.DoubleKernel.guarded_oplax_sound stands apart from both base families (apart: own vocabulary)
-- **K2**: extension: Becoming.DoubleKernel.guarded_oplax_sound: its statement is not on a base family (apart: own vocabulary) and no base-family instance reaching it is listed
 - **K3**: Becoming.UnifiedDrawdown.parametric_local_accounts_depletion: takes balance and lists no form over the exchange
 - **K3**: Becoming.EndogenousOrder.assorted_wide_scope_emerges: takes only active relata give and lists no form over the exchange
 - **K3**: Becoming.EvolutionaryDrawdown.derived_surplus_drawdown_collapse: takes balance, activity needing support, only active relata give and lists no form over the exchange
@@ -160,7 +158,7 @@ Supplied parameters found in extension statements: observation (10); significanc
 | `Becoming.AlignmentSpine` | `AlignmentSpine.ComposedSpine.master_alignment_spine_viable`, `AlignmentSpine.ComposedSpine.replace_right_viable` | pass |
 | `Becoming.CausalAbstraction` | `exactCausal_trace_exact_iff`, `laxCausal_openLoop_kernel_transfer` | pass |
 | `Becoming.CausalConeDownstream` | `CausalConeDownstream.cone_refutes_macro_joint_viability`, `CausalConeDownstream.commons_downstream_coupling` | pass |
-| `Becoming.DoubleKernel` | `DoubleKernel.guarded_oplax_sound` | open (K1: DoubleKernel.guarded_oplax_sound; K2: DoubleKernel.guarded_oplax_sound) |
+| `Becoming.DoubleKernel` | `DoubleKernel.guarded_oplax_sound` | pass |
 | `Becoming.EndogenousDetectionRace` | `EndogenousDetectionRace.mark_kept_locks_out`, `EndogenousDetectionRace.race_in_time` | pass |
 | `Becoming.EndogenousEmergence` | `EndogenousEmergence.endogenous_emergence_sufficiency`, `EndogenousEmergence.item12_endogenous_emergence_and_oplax_master_bridge` | pass |
 | `Becoming.EndogenousOrder` | `EndogenousOrder.assorted_wide_scope_emerges`, `EndogenousOrder.timely_modeSwitch_viability_kernel`, `EndogenousOrder.endogenousOrder_cannot_entail_unrestricted` | open (K3: EndogenousOrder.assorted_wide_scope_emerges) |

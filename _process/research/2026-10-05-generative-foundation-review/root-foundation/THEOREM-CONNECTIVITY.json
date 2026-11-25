@@ -1,11 +1,11 @@
 {
- "commit": "b36a2727ad70307a5a3427be592e5671bfb9ca50",
+ "commit": "aee2e0a4fe07b8a9843f1b4a4c37392dd5d84bca",
  "sources_match_commit": true,
- "core_receipt_at_commit": "20261125T073030.514409Z",
+ "core_receipt_at_commit": "20261125T134442.125070Z",
  "lean": "Lean (version 4.29.1, arm64-apple-darwin24.6.0, commit f72c35b3f637c8c6571d353742168ab66cc22c00, Release)",
  "tracked_modules": 444,
- "constants": 70007,
- "spine_theorems": 22260,
+ "constants": 70168,
+ "spine_theorems": 22314,
  "base": {
   "Process family": [
    "Generative.Process",
@@ -26,21 +26,21 @@
   "Process reaches World family": false
  },
  "classes": {
-  "statement on both families": 1228,
-  "statement on Process/Frame/Run/Trace": 4241,
-  "statement on World/Flow/Web": 5071,
+  "statement on both families": 1229,
+  "statement on Process/Frame/Run/Trace": 4244,
+  "statement on World/Flow/Web": 5075,
   "statement on the base only through a law of its own module": 346,
-  "proof through a base family": 347,
-  "used by a theorem on the base": 7046,
+  "proof through a base family": 346,
+  "used by a theorem on the base": 7072,
   "instance on the base recorded": 158,
-  "apart: own vocabulary": 3594,
-  "apart: prelude-only statement": 229
+  "apart: own vocabulary": 3612,
+  "apart: prelude-only statement": 232
  },
- "apart": 3823,
- "apart_general_structure_by_design": 1448,
- "apart_otherwise": 2375,
+ "apart": 3844,
+ "apart_general_structure_by_design": 1446,
+ "apart_otherwise": 2398,
  "pure_forwarders": {
-  "spine theorems that are pure forwarders": 207,
+  "spine theorems that are pure forwarders": 213,
   "of them on the base": 98,
   "their targets, by class": {
    "statement on World/Flow/Web": 20,
@@ -80,18 +80,34 @@
   "Becoming.TurningInTime": 1,
   "Becoming.AdaptiveLoops": 1
  },
- "apart_used_by_nothing": 1916,
- "apart_roots": 1916,
+ "apart_used_by_nothing": 1928,
+ "apart_roots": 1928,
  "apart_roots_by_category": {
   "model-witness": 924,
-  "general-structure": 734,
+  "general-structure": 733,
   "support": 204,
   "calibration": 28,
   "restates": 14,
   "logical-strength": 12
  },
- "apart_roots_unclassified": [],
- "register_entries_not_apart_roots": [],
+ "apart_roots_unclassified": [
+  "Becoming.EndogenousDetectionRace.capture_locks_registration",
+  "Becoming.EndogenousDetectionRace.clock_reading_survives",
+  "Becoming.EndogenousDetectionRace.exo_no_rescue",
+  "Becoming.EndogenousDetectionRace.grain_two_sided",
+  "Becoming.EndogenousDetectionRace.healthy_twin_same_course",
+  "Becoming.EndogenousDetectionRace.loop_lockstep",
+  "Becoming.EndogenousDetectionRace.multi_site_local",
+  "Becoming.EndogenousDetectionRace.remedy_not_identified",
+  "Becoming.EndogenousDetectionRace.unitEq_lawful",
+  "Becoming.EndogenousDetectionRace.watch_flag_le",
+  "Becoming.EndogenousDetectionRace.watch_respond_until_alarm",
+  "Becoming.EndogenousDetectionRace.watch_turns",
+  "Becoming.MasterSpine.WholeBecomingWitness.wWideKids_below"
+ ],
+ "register_entries_not_apart_roots": [
+  "Becoming.DoubleKernel.guarded_oplax_sound"
+ ],
  "statements_on_both_by_module": {
   "Becoming.Counting": 172,
   "Becoming.OneStep": 73,
@@ -117,10 +133,10 @@
   "Becoming.CensusTable": 17,
   "Becoming.Relevance": 17,
   "Becoming.Runs": 16,
+  "Becoming.MasterSpine": 16,
   "Becoming.Labelled": 15,
   "Becoming.Sampling": 15,
   "Becoming.Descent": 15,
-  "Becoming.MasterSpine": 15,
   "Becoming.Entropy": 14,
   "Becoming.Direction": 10,
   "Becoming.CourseRoles": 10,
@@ -267,6 +283,10 @@
    51,
    51
   ],
+  "Becoming.EndogenousDetectionRace": [
+   50,
+   154
+  ],
   "Becoming.GrammarConditionals": [
    49,
    49
@@ -319,13 +339,13 @@
    36,
    89
   ],
-  "Becoming.DoubleKernel": [
-   36,
-   36
-  ],
   "Becoming.PairFlow": [
    35,
    77
+  ],
+  "Becoming.DoubleKernel": [
+   35,
+   36
   ],
   "Becoming.GrammarScope": [
    34,
@@ -334,10 +354,6 @@
   "Becoming.RevisionPlans": [
    33,
    33
-  ],
-  "Becoming.RelSpan": [
-   33,
-   38
   ],
   "Becoming.CommonResponse": [
    32,
@@ -350,6 +366,10 @@
   "Becoming.ReaderRebuilding": [
    32,
    32
+  ],
+  "Becoming.RelSpan": [
+   28,
+   38
   ],
   "Becoming.Training": [
    27,
@@ -390,10 +410,6 @@
   "Becoming.HexagramSites": [
    23,
    96
-  ],
-  "Becoming.EndogenousDetectionRace": [
-   22,
-   103
   ],
   "Becoming.GrammarTransport": [
    21,
@@ -597,7 +613,7 @@
   ],
   "Becoming.EndogenousOrder": [
    9,
-   122
+   125
   ],
   "Becoming.Openness": [
    8,
@@ -633,7 +649,7 @@
   ],
   "Becoming.EndogenousEmergence": [
    8,
-   42
+   43
   ],
   "Becoming.CoreHelpers": [
    7,
@@ -695,10 +711,6 @@
    7,
    105
   ],
-  "Becoming.OplaxHistory": [
-   7,
-   22
-  ],
   "Becoming.GrammarTesting": [
    6,
    6
@@ -730,6 +742,10 @@
   "Becoming.MultiScaleViability": [
    6,
    39
+  ],
+  "Becoming.MasterSpine": [
+   6,
+   63
   ],
   "Becoming.Population": [
    5,
@@ -775,9 +791,9 @@
    5,
    64
   ],
-  "Becoming.MasterSpine": [
+  "Becoming.OplaxHistory": [
    5,
-   58
+   22
   ],
   "Becoming.Coverage": [
    5,
@@ -1147,18 +1163,18 @@
  "rings": {
   "core": {
    "modules": 423,
-   "theorems": 21188,
-   "apart": 3470,
+   "theorems": 21242,
+   "apart": 3491,
    "classes": {
-    "statement on both families": 1214,
-    "statement on Process/Frame/Run/Trace": 3984,
-    "statement on World/Flow/Web": 5046,
+    "statement on both families": 1215,
+    "statement on Process/Frame/Run/Trace": 3987,
+    "statement on World/Flow/Web": 5050,
     "statement on the base only through a law of its own module": 300,
-    "proof through a base family": 336,
-    "used by a theorem on the base": 6680,
+    "proof through a base family": 335,
+    "used by a theorem on the base": 6706,
     "instance on the base recorded": 158,
-    "apart: own vocabulary": 3259,
-    "apart: prelude-only statement": 211
+    "apart: own vocabulary": 3277,
+    "apart: prelude-only statement": 214
    }
   },
   "instances": {
@@ -1327,9 +1343,9 @@
   "statement on World/Flow/Web": 163,
   "statement on the base only through a law of its own module": 6,
   "proof through a base family": 9,
-  "used by a theorem on the base": 27,
+  "used by a theorem on the base": 28,
   "instance on the base recorded": 1,
-  "apart: own vocabulary": 44
+  "apart: own vocabulary": 43
  },
  "records_resting_only_on_apart_theorems": [
   {
@@ -1420,12 +1436,6 @@
    "id": "graded-significance-and-priority",
    "modules": [
     "Becoming.Weightings"
-   ]
-  },
-  {
-   "id": "guarded-double-category-certificate-kernel",
-   "modules": [
-    "Becoming.DoubleKernel"
    ]
   },
   {
@@ -7393,8 +7403,8 @@
   "Becoming.World.embodiedQueue_premised": "statement on both families",
   "Becoming.World.counting_free_witnessed": "statement on both families",
   "Becoming.World.counting_free": "statement on both families",
-  "Becoming.World.counting_binds_jointly": "statement on both families",
   "Becoming.World.active_of_coming_jointly": "statement on both families",
+  "Becoming.World.counting_binds_jointly": "statement on both families",
   "Becoming.World.active_of_coming_taking": "statement on both families",
   "Becoming.OpenQueue.outside": "used by a theorem on the base",
   "Becoming.OpenQueue.member_inj": "used by a theorem on the base",
@@ -7414,6 +7424,7 @@
   "Becoming.World.binds_adds": "statement on both families",
   "Becoming.World.drivenQueue_holds": "statement on both families",
   "Becoming.World.taking_binds_counting": "statement on both families",
+  "Becoming.World.active_of_coming_enclosed": "statement on both families",
   "Becoming.World.enclosed_binds_counting": "statement on both families",
   "Becoming.World.queue_meets": "statement on both families",
   "Becoming.World.embodiedQueue_meets": "statement on both families",
@@ -7426,7 +7437,6 @@
   "Becoming.World.length_le_stock": "statement on both families",
   "Becoming.World.enclosure_bounds_change": "statement on both families",
   "Becoming.World.enclosure_bounds_change_counted": "statement on both families",
-  "Becoming.World.active_of_coming_enclosed": "statement on both families",
   "Becoming.EnclosedQueue.place_pos": "used by a theorem on the base",
   "Becoming.EnclosedQueue.place_zero": "used by a theorem on the base",
   "Becoming.EnclosedQueue.total_place": "used by a theorem on the base",
@@ -19780,12 +19790,9 @@
   "Becoming.RuleHandoff.admitted_requires_review": "instance on the base recorded",
   "Becoming.RuleHandoff.adoption_uses_recorded_proposal": "used by a theorem on the base",
   "Becoming.RuleHandoff.rule_kept": "statement on Process/Frame/Run/Trace",
-  "Becoming.RuleHandoff.adopts_of_nonAdopting": "used by a theorem on the base",
-  "Becoming.RuleHandoff.nonadopting_step_preserves": "proof through a base family",
   "Becoming.RuleHandoff.changed_rule_requires_adoption": "proof through a base family",
-  "Becoming.RuleHandoff.nonadopting_trace_keeps_rule": "statement on Process/Frame/Run/Trace",
-  "Becoming.RuleHandoff.nonadopting_history_inherits": "proof through a base family",
   "Becoming.RuleHandoff.rule_inherited": "statement on Process/Frame/Run/Trace",
+  "Becoming.RuleHandoff.nonadopting_history_inherits": "proof through a base family",
   "Becoming.RuleHandoff.rule_change_located": "statement on Process/Frame/Run/Trace",
   "Becoming.RuleHandoff.handoff_preserves_record": "used by a theorem on the base",
   "Becoming.RuleHandoff.handoff_does_not_invent_participation": "used by a theorem on the base",
@@ -20217,7 +20224,6 @@
   "Becoming.ContextualRuns.passes_local": "statement on Process/Frame/Run/Trace",
   "Becoming.ContextualRuns.specker_not_passes": "statement on Process/Frame/Run/Trace",
   "Becoming.ContextualRuns.square_not_passes": "statement on Process/Frame/Run/Trace",
-  "Becoming.ContinuingRuns.none_ne_some": "used by a theorem on the base",
   "Becoming.ContinuingRuns.run_at": "statement on Process/Frame/Run/Trace",
   "Becoming.ContinuingRuns.run_cycle_amounts": "statement on Process/Frame/Run/Trace",
   "Becoming.ContinuingRuns.run_method_changed": "statement on Process/Frame/Run/Trace",
@@ -20226,7 +20232,6 @@
   "Becoming.ContinuingRuns.run_no_renewal_at_cycle": "statement on Process/Frame/Run/Trace",
   "Becoming.ContinuingRuns.run_cut_renewal": "statement on Process/Frame/Run/Trace",
   "Becoming.ContinuingRuns.run_cut_stops": "statement on Process/Frame/Run/Trace",
-  "Becoming.ContinuingRuns.run_of_trace": "statement on Process/Frame/Run/Trace",
   "Becoming.ContinuingRuns.run_reserve_consumed": "statement on Process/Frame/Run/Trace",
   "Becoming.ContinuingRuns.run_frozen_no_return": "statement on Process/Frame/Run/Trace",
   "Becoming.CopyCourses.swap_course_iff": "statement on Process/Frame/Run/Trace",
@@ -20415,7 +20420,6 @@
   "Becoming.ListedWebs.rests_unrefuted_iff": "statement on both families",
   "Becoming.ReferencePlanTraces.step_iff": "statement on Process/Frame/Run/Trace",
   "Becoming.ReferencePlanTraces.enabled_iff": "statement on Process/Frame/Run/Trace",
-  "Becoming.ReferencePlanTraces.run_iff": "statement on Process/Frame/Run/Trace",
   "Becoming.ReferencePlanTraces.trace_unique": "statement on Process/Frame/Run/Trace",
   "Becoming.ReferencePlanTraces.trace_iff_of_run": "statement on Process/Frame/Run/Trace",
   "Becoming.ReferencePlanTraces.step_iff_of_execute": "statement on Process/Frame/Run/Trace",
@@ -22767,6 +22771,7 @@
   "Becoming.EndogenousOrder.adaptive_order_converges_increasingInOwn": "used by a theorem on the base",
   "Becoming.EndogenousOrder.adaptive_ranks_converges": "apart: own vocabulary",
   "Becoming.EndogenousOrder.adaptive_order_joins_coupledEnding": "statement on World/Flow/Web",
+  "Becoming.EndogenousOrder.CoupledEndingOrderCase.ranks": "statement on World/Flow/Web",
   "Becoming.EndogenousOrder.online_ranksAt_cycleFree": "used by a theorem on the base",
   "Becoming.EndogenousOrder.online_off_support_reversal": "used by a theorem on the base",
   "Becoming.EndogenousOrder.online_weight_learner_reverses_off_support": "used by a theorem on the base",
@@ -22844,6 +22849,8 @@
   "Becoming.EndogenousOrder.CourseRealization.rank₂_eq_cutoff": "statement on World/Flow/Web",
   "Becoming.EndogenousOrder.course_menu_widening_nash_obstruction": "statement on World/Flow/Web",
   "Becoming.EndogenousOrder.reciprocal_gate_restores_viable_nash": "statement on World/Flow/Web",
+  "Becoming.EndogenousOrder.CourseMenuGateCase.obstruction": "statement on World/Flow/Web",
+  "Becoming.EndogenousOrder.CourseMenuGateCase.restoration": "statement on World/Flow/Web",
   "Becoming.EndogenousOrder.CourseNashObstructionWitness.waitsAll_restrain_p1": "statement on Process/Frame/Run/Trace",
   "Becoming.EndogenousOrder.CourseNashObstructionWitness.waitsAll_restrain_p2": "statement on Process/Frame/Run/Trace",
   "Becoming.EndogenousOrder.CourseNashObstructionWitness.gateOpen_true_iff_p1": "statement on Process/Frame/Run/Trace",
@@ -22957,6 +22964,7 @@
   "Becoming.MasterSpine.masterSpine_readsOnlyDynamics": "apart: own vocabulary",
   "Becoming.MasterSpine.masterSpine_admits_rival": "apart: own vocabulary",
   "Becoming.MasterSpine.masterSpine_cannot_entail_unrestricted": "used by a theorem on the base",
+  "Becoming.MasterSpine.wholeArchitecture_cannot_entail_unrestricted": "statement on both families",
   "Becoming.MasterSpine.k6_ethics_chain_and_firewall": "statement on both families",
   "Becoming.MasterSpine.whole_becoming_master_theorem": "statement on both families",
   "Becoming.MasterSpine.WholeBecomingWitness.wG_rises": "used by a theorem on the base",
@@ -22972,10 +22980,14 @@
   "Becoming.MasterSpine.WholeBecomingWitness.cappedDistNat_zero_iff": "used by a theorem on the base",
   "Becoming.MasterSpine.WholeBecomingWitness.wCausal_goAlike": "statement on Process/Frame/Run/Trace",
   "Becoming.MasterSpine.WholeBecomingWitness.wCausal_nonconst": "used by a theorem on the base",
+  "Becoming.MasterSpine.WholeBecomingWitness.wWideKids_below": "apart: own vocabulary",
+  "Becoming.MasterSpine.WholeBecomingWitness.wWideKids_live": "used by a theorem on the base",
+  "Becoming.MasterSpine.WholeBecomingWitness.wEvo_sub_viable": "statement on Process/Frame/Run/Trace",
+  "Becoming.MasterSpine.WholeBecomingWitness.wWideKids_at_run": "statement on Process/Frame/Run/Trace",
   "Becoming.MasterSpine.WholeBecomingWitness.wEvo_acting": "statement on both families",
-  "Becoming.MasterSpine.WholeBecomingWitness.wEvo_family_eq": "used by a theorem on the base",
+  "Becoming.MasterSpine.WholeBecomingWitness.wEvo_family_eq": "statement on Process/Frame/Run/Trace",
   "Becoming.MasterSpine.WholeBecomingWitness.wEvo_descended": "statement on both families",
-  "Becoming.MasterSpine.WholeBecomingWitness.wEvo_exact": "used by a theorem on the base",
+  "Becoming.MasterSpine.WholeBecomingWitness.wEvo_exact": "statement on Process/Frame/Run/Trace",
   "Becoming.MasterSpine.WholeBecomingWitness.wBad_balances": "statement on World/Flow/Web",
   "Becoming.MasterSpine.WholeBecomingWitness.wBad_acting": "statement on World/Flow/Web",
   "Becoming.MasterSpine.WholeBecomingWitness.wBad_dependent": "statement on World/Flow/Web",
@@ -23013,11 +23025,11 @@
   "Becoming.OplaxHistory.evalPartition_proj_unique": "apart: own vocabulary",
   "Becoming.OplaxHistory.macro_refinement_functorial": "apart: own vocabulary",
   "Becoming.OplaxHistory.BCLeft.ext_sameU": "apart: own vocabulary",
-  "Becoming.OplaxHistory.bcRight_val_eq_of_eq": "apart: own vocabulary",
-  "Becoming.OplaxHistory.bcLeft_mk_ext": "apart: own vocabulary",
-  "Becoming.OplaxHistory.bcRight_mk_ext": "apart: own vocabulary",
-  "Becoming.OplaxHistory.chi_bijective_iff_pullback": "apart: own vocabulary",
-  "Becoming.OplaxHistory.chi_bijective_iff_bc_all": "apart: own vocabulary",
+  "Becoming.OplaxHistory.bcRight_val_eq_of_eq": "used by a theorem on the base",
+  "Becoming.OplaxHistory.bcLeft_mk_ext": "used by a theorem on the base",
+  "Becoming.OplaxHistory.bcRight_mk_ext": "used by a theorem on the base",
+  "Becoming.OplaxHistory.chi_bijective_iff_pullback": "used by a theorem on the base",
+  "Becoming.OplaxHistory.chi_bijective_iff_bc_all": "used by a theorem on the base",
   "Becoming.OplaxHistory.eqRec_symm_cancel": "apart: prelude-only statement",
   "Becoming.OplaxHistory.bc_isBijective_of_chi_bij": "apart: own vocabulary",
   "Becoming.OplaxHistory.bc_empty_family_trivial_counterexample": "apart: own vocabulary",
@@ -23047,11 +23059,11 @@
   "Becoming.OplaxHistory.C2CoupledAlignmentWitness.c2_coupled_no_macro_soundness": "statement on Process/Frame/Run/Trace",
   "Becoming.OplaxHistory.coprod_strong_vs_time_oplax": "apart: own vocabulary",
   "Becoming.OplaxHistory.sumPreserving_empty_isEmpty": "apart: own vocabulary",
-  "Becoming.OplaxHistory.prodUnitToF_natural": "apart: own vocabulary",
+  "Becoming.OplaxHistory.prodUnitToF_natural": "used by a theorem on the base",
   "Becoming.OplaxHistory.prodUnitToF_isBijective": "apart: own vocabulary",
   "Becoming.OplaxHistory.sumPreserving_finPres_chi_bijective": "apart: own vocabulary",
   "Becoming.OplaxHistory.inhabitedOptionFunctor_chi_not_surjective": "apart: own vocabulary",
-  "Becoming.OplaxHistory.guarded_interchange_upgrades_iff_bc": "apart: own vocabulary",
+  "Becoming.OplaxHistory.guarded_interchange_upgrades_iff_bc": "used by a theorem on the base",
   "Becoming.OplaxHistory.reserve_disjoint_vs_serial_reconfig": "statement on Process/Frame/Run/Trace",
   "Becoming.OplaxHistory.span_step_grammar_lumping": "statement on Process/Frame/Run/Trace",
   "Becoming.DoubleKernel.congrArg2": "apart: prelude-only statement",
@@ -23087,7 +23099,7 @@
   "Becoming.DoubleKernel.evalCell3Term_compV3_compat": "apart: own vocabulary",
   "Becoming.DoubleKernel.evalCell3Term_compR_compat": "apart: own vocabulary",
   "Becoming.DoubleKernel.free_3d_eval_sound": "apart: own vocabulary",
-  "Becoming.DoubleKernel.guarded_oplax_sound": "apart: own vocabulary",
+  "Becoming.DoubleKernel.guarded_oplax_sound": "used by a theorem on the base",
   "Becoming.DoubleKernel.finite_non_invertible_chiStep_witness": "apart: own vocabulary",
   "Becoming.DoubleKernel.strict_vs_guarded_separation_witness": "apart: own vocabulary",
   "Becoming.EndogenousEmergence.closedOrbit_succ_snd": "apart: own vocabulary",
@@ -23130,6 +23142,7 @@
   "Becoming.EndogenousEmergence.parSeqChain_left_inv": "apart: own vocabulary",
   "Becoming.EndogenousEmergence.chiChainProof_commutes_chiConstFlat": "used by a theorem on the base",
   "Becoming.EndogenousEmergence.wholeArchitecture_oplax_guarded_bridge": "statement on both families",
+  "Becoming.EndogenousEmergence.runToFlatSpanFrom_guarded_oplax_sound": "statement on Process/Frame/Run/Trace",
   "Becoming.EndogenousEmergence.witnessArchitecture_sensory_fiber_split": "statement on both families",
   "Becoming.EndogenousEmergence.item12_endogenous_emergence_and_oplax_master_bridge": "statement on both families",
   "Becoming.EndogenousDetectionRace.gate_extract": "used by a theorem on the base",
@@ -23235,6 +23248,57 @@
   "Becoming.EndogenousDetectionRace.closedSplit_silenced_collapses": "statement on Process/Frame/Run/Trace",
   "Becoming.EndogenousDetectionRace.closedSplit_exchange_saves_stock": "statement on Process/Frame/Run/Trace",
   "Becoming.EndogenousDetectionRace.closedSplit_unstrained_no_false_turn": "statement on Process/Frame/Run/Trace",
+  "Becoming.EndogenousDetectionRace.lawfulEq_false": "used by a theorem on the base",
+  "Becoming.EndogenousDetectionRace.cond_same": "used by a theorem on the base",
+  "Becoming.EndogenousDetectionRace.loopOrbit_strainWorld": "apart: own vocabulary",
+  "Becoming.EndogenousDetectionRace.loopOrbit_replay": "apart: own vocabulary",
+  "Becoming.EndogenousDetectionRace.loop_lockstep": "apart: own vocabulary",
+  "Becoming.EndogenousDetectionRace.reproduces_world_eq": "used by a theorem on the base",
+  "Becoming.EndogenousDetectionRace.follows_while_consistent": "used by a theorem on the base",
+  "Becoming.EndogenousDetectionRace.follows_while_consistent_acts": "used by a theorem on the base",
+  "Becoming.EndogenousDetectionRace.watch_flag_mono": "used by a theorem on the base",
+  "Becoming.EndogenousDetectionRace.watch_flag_le": "apart: own vocabulary",
+  "Becoming.EndogenousDetectionRace.watch_alarm_mono": "apart: own vocabulary",
+  "Becoming.EndogenousDetectionRace.watch_alarm_le": "apart: own vocabulary",
+  "Becoming.EndogenousDetectionRace.watch_alarm_of_flag": "used by a theorem on the base",
+  "Becoming.EndogenousDetectionRace.watch_alarm_iff_exists_flag": "used by a theorem on the base",
+  "Becoming.EndogenousDetectionRace.watch_quiet_iff_all_unflagged": "used by a theorem on the base",
+  "Becoming.EndogenousDetectionRace.watch_turns": "apart: own vocabulary",
+  "Becoming.EndogenousDetectionRace.watch_id_orbit": "used by a theorem on the base",
+  "Becoming.EndogenousDetectionRace.watch_id_act": "used by a theorem on the base",
+  "Becoming.EndogenousDetectionRace.watch_id_ret": "used by a theorem on the base",
+  "Becoming.EndogenousDetectionRace.watchInv_all": "used by a theorem on the base",
+  "Becoming.EndogenousDetectionRace.watch_flag_iff": "used by a theorem on the base",
+  "Becoming.EndogenousDetectionRace.watch_quiet_iff_fits": "used by a theorem on the base",
+  "Becoming.EndogenousDetectionRace.watch_stationary_quiet": "apart: own vocabulary",
+  "Becoming.EndogenousDetectionRace.watch_reproduces_on_stationary": "apart: own vocabulary",
+  "Becoming.EndogenousDetectionRace.watch_earliest": "used by a theorem on the base",
+  "Becoming.EndogenousDetectionRace.watch_respond_until_alarm": "apart: own vocabulary",
+  "Becoming.EndogenousDetectionRace.sameEmergenceAct_lawful": "used by a theorem on the base",
+  "Becoming.EndogenousDetectionRace.natBeq_lawful": "used by a theorem on the base",
+  "Becoming.EndogenousDetectionRace.unitEq_lawful": "apart: own vocabulary",
+  "Becoming.EndogenousDetectionRace.plateauWorld_snd_eq_stationary": "used by a theorem on the base",
+  "Becoming.EndogenousDetectionRace.strainWatch_holds_stock": "used by a theorem on the base",
+  "Becoming.EndogenousDetectionRace.watch_thin_in_time": "used by a theorem on the base",
+  "Becoming.EndogenousDetectionRace.watch_thin_too_late": "statement on Process/Frame/Run/Trace",
+  "Becoming.EndogenousDetectionRace.extractClock_snd": "apart: own vocabulary",
+  "Becoming.EndogenousDetectionRace.clockLoop_state": "apart: own vocabulary",
+  "Becoming.EndogenousDetectionRace.clock_reading_survives": "apart: own vocabulary",
+  "Becoming.EndogenousDetectionRace.healthyTwin_cone_eq": "apart: own vocabulary",
+  "Becoming.EndogenousDetectionRace.healthyTwinExt_d_const": "apart: own vocabulary",
+  "Becoming.EndogenousDetectionRace.healthy_twin_indistinguishable": "apart: own vocabulary",
+  "Becoming.EndogenousDetectionRace.healthy_twin_same_course": "apart: own vocabulary",
+  "Becoming.EndogenousDetectionRace.exo_no_rescue": "apart: own vocabulary",
+  "Becoming.EndogenousDetectionRace.sameTriAct_lawful": "apart: own vocabulary",
+  "Becoming.EndogenousDetectionRace.remedy_not_identified": "apart: own vocabulary",
+  "Becoming.EndogenousDetectionRace.freshLabels_act": "apart: own vocabulary",
+  "Becoming.EndogenousDetectionRace.grain_two_sided": "apart: own vocabulary",
+  "Becoming.EndogenousDetectionRace.capture_locks_registration": "apart: own vocabulary",
+  "Becoming.EndogenousDetectionRace.two_mul_mod_two": "apart: prelude-only statement",
+  "Becoming.EndogenousDetectionRace.two_mul_succ_mod_two": "apart: prelude-only statement",
+  "Becoming.EndogenousDetectionRace.nat_mod_two_cases": "apart: prelude-only statement",
+  "Becoming.EndogenousDetectionRace.multi_site_local": "apart: own vocabulary",
+  "Becoming.EndogenousDetectionRace.watch_registration_metaethical_firewall": "statement on World/Flow/Web",
   "Becoming.OpenEndedComposition.altBool_succ_of_false": "used by a theorem on the base",
   "Becoming.OpenEndedComposition.altBool_succ_of_true": "used by a theorem on the base",
   "Becoming.OpenEndedComposition.bool_or_of_left": "used by a theorem on the base",

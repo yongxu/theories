@@ -1204,5 +1204,10 @@
     "Becoming.SeamLoop.renewable_reading_via_agree_bus",
     "Becoming.SeamLoop.detected_upgrade_preserves_epoch_kernel_on_run",
     "Becoming.SeamLoop.seamLoop_metaethical_firewall"
-  ]
+  ],
+  "extension_instances": {
+    "Becoming.DoubleKernel.guarded_oplax_sound": [
+      "Becoming.EndogenousEmergence.runToFlatSpanFrom_guarded_oplax_sound"
+    ]
+  }
 }

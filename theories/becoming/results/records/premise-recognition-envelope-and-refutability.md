@@ -72,6 +72,7 @@ Reading (AI-written): turns Rule 2 empirical premise recognition into a formal c
 | receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261125T073030.514409Z/verification.json) | — |
 | review | [RULE2-RECOGNITION-NOTE.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/rule2-recognition-2026-11-25/RULE2-RECOGNITION-NOTE.md) | — |
 | integration | [test_rule2_recognition_tampers.py](../../../../experiments/hard-unknowns/test_rule2_recognition_tampers.py) | — |
+| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261125T134442.125070Z/verification.json) | — |
 
 Aliases: `Becoming.PremiseRecognition.coarsening_gap_survives_misspec`, `Becoming.PremiseRecognition.slack_handoff_safety_or_loss_constructive`, `Becoming.PremiseRecognition.passing_finite_monitors_never_entails_eternal_premise`
 
