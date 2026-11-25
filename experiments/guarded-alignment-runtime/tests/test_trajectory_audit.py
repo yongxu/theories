@@ -369,6 +369,131 @@ class TestTrajectoryAudit(unittest.TestCase):
                 }
             )
 
+    def test_exact_bounded_mean_unbounded_log_and_hex_roundtrip(self) -> None:
+        import sys
+
+        from guarded_alignment.trajectory_audit import _parse_rational_or_decimal, to_jsonable
+
+        # 1. bounded_mean_bet exact Fraction boundary: alpha=mu0=3/4, bet_fraction=1, obs=[1] -> 4/3 == 4/3
+        eng_34 = VilleEProcess(alpha="3/4")
+        res_bm = eng_34.run_bounded_mean_bet([1], mu0="3/4", lower=0, upper=1, bet_fraction=1)
+        self.assertTrue(res_bm.refuted)
+        self.assertEqual(res_bm.refuted_at, 1)
+        self.assertEqual(res_bm.exact_e_value, Fraction(4, 3))
+        self.assertEqual(res_bm.exact_e_value_at_refutation, Fraction(4, 3))
+        self.assertFalse(res_bm.hit_zero_factor)
+
+        # 2a. Unbounded log-wealth crossing beyond exp(700): alpha = 10^-350 (log_thr ~= 805.9 > 700)
+        tiny_alpha = Fraction(1, 10**350)
+        lg_huge_thr = evaluate_trajectory_spec(
+            {
+                "dataset": "unbounded_log_crossing",
+                "alpha": tiny_alpha,
+                "streams": [
+                    {
+                        "premise_id": "P_BEYOND_EXP700",
+                        "statement": "Crosses threshold 10^350 without exp(700) cap blocking refutation",
+                        "method": "betting_kt",
+                        "p0": "1/20",
+                        "observations": [1] * 300,
+                    }
+                ],
+            }
+        )
+        p_beyond = lg_huge_thr["premises"][0]
+        self.assertEqual(p_beyond["bucket"], "ONLINE_REFUTED")
+        self.assertIsNotNone(p_beyond["refuted_at"])
+        # Serializing the huge Fraction wealth from beyond exp(700) must also be JSON-safe
+        self.assertTrue(json.dumps(to_jsonable(lg_huge_thr)))
+
+        # 2b. Float underflow in betting_kt without hitting zero factor is NOT marked unreachable
+        lg_kt_under = evaluate_trajectory_spec(
+            {
+                "dataset": "kt_float_underflow_not_zero",
+                "alpha": "1/20",
+                "streams": [
+                    {
+                        "premise_id": "P_KT_UNDER",
+                        "statement": "Underflowing positive float wealth remains reachable",
+                        "method": "betting_kt",
+                        "p0": "1/20",
+                        "observations": [1] * 3 + [0] * 300,
+                    }
+                ],
+            }
+        )
+        # Note: [1]*3 crosses >= 20, so test pure underflow without crossing via [1] + [0]*1200 at p0=1/2
+        lg_kt_under2 = evaluate_trajectory_spec(
+            {
+                "dataset": "kt_pure_underflow",
+                "alpha": "1/20",
+                "streams": [
+                    {
+                        "premise_id": "P_KT_UNDER2",
+                        "statement": "Long benign dyadic stream underflows float without zero factor",
+                        "method": "dyadic_mixture",
+                        "n_components": 1,
+                        "p0": "1/2",
+                        "observations": [0] * 1200,
+                    }
+                ],
+            }
+        )
+        p_ku = lg_kt_under2["premises"][0]
+        self.assertEqual(p_ku["bucket"], "UNREFUTED_WITH_SLACK")
+        self.assertEqual(lg_kt_under2["eprocess_results"]["P_KT_UNDER2"]["e_value"], 0.0)
+        self.assertFalse(lg_kt_under2["eprocess_results"]["P_KT_UNDER2"]["hit_zero_factor"])
+        self.assertNotIn("unreachable", p_ku["margin_to_flip"])
+        self.assertIn("~10^", p_ku["margin_to_flip"])
+        self.assertEqual(lg_kt_under["premises"][0]["bucket"], "ONLINE_REFUTED")
+
+        # 2c. alpha so close to 1 that log_threshold underflows to 0.0 is rejected in float methods
+        eng_extreme = VilleEProcess(alpha=Fraction(10**350 - 1, 10**350))
+        with self.assertRaises(TrajectoryAuditError):
+            eng_extreme.run_betting_kt([0.0], p0=0.5)
+
+        # 3. hex:0x.../0x... round-trip through to_jsonable -> _parse_rational_or_decimal -> evaluate_trajectory_spec
+        huge_q = Fraction(3**10000, 2**10000)
+        hex_str = to_jsonable(huge_q)
+        self.assertTrue(hex_str.startswith("hex:0x"))
+        decoded_q, is_ex = _parse_rational_or_decimal(hex_str, "huge_q")
+        self.assertTrue(is_ex)
+        self.assertEqual(decoded_q, huge_q)
+
+        hex_ledger = evaluate_trajectory_spec(
+            {
+                "dataset": "hex_roundtrip_receipt",
+                "premises": [
+                    {
+                        "premise_id": "P_HEX",
+                        "statement": "Huge exact wealth receipt round-trips via hex rational",
+                        "bucket": "ONLINE_REFUTED",
+                        "evidence_basis": "Exact receipt",
+                        "refuted_at": 10000,
+                        "wealth_at_refutation": hex_str,
+                        "max_e": hex_str,
+                        "e_value": hex_str,
+                        "threshold": "20",
+                        "refuted_before_collapse": None,
+                        "slack_at_refutation": None,
+                    }
+                ],
+            }
+        )
+        self.assertEqual(hex_ledger["bucket_counts"]["ONLINE_REFUTED"], 1)
+        self.assertIn("hex:0x", format_premise_ledger_text(hex_ledger))
+
+        # 4. Respect active sys.set_int_max_str_digits limit cleanly via try/except fallback
+        prev_limit = sys.get_int_max_str_digits()
+        try:
+            sys.set_int_max_str_digits(640)
+            mid_q = Fraction(10**700, 3)
+            mid_s = to_jsonable(mid_q)
+            self.assertTrue(mid_s.startswith("hex:0x"))
+            self.assertEqual(_parse_rational_or_decimal(mid_s, "mid_q")[0], mid_q)
+        finally:
+            sys.set_int_max_str_digits(prev_limit)
+
     def test_order_invariance_bounded_mean_exact_lr_and_negative_controls(self) -> None:
         engine = VilleEProcess(alpha=0.05)
         xs_a = [1.0, 0.0, 1.0, 0.0, 1.0, 1.0, 0.0]
