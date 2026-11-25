@@ -894,6 +894,42 @@ class FreezeAndIndependentCheckTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             ic.verify_la2_bridge_ledger(bad_pool_wit)
 
+        # Astra Round-9 #1: inflating max_e/wealth_at_refutation=1e40 (under 1/20 OR altered alpha=10^-40) fails
+        for doc, fn, pid in (
+            (res_ad, ic.verify_agentdojo_bridge_ledger, "agentdojo_sequential_attack_rate_le_025"),
+            (res_la4, ic.verify_la4_bridge_ledger, "la4_feedforward_c1_per_seed_static_null_crossing_le_005"),
+        ):
+            inflated = copy.deepcopy(doc)
+            for p in inflated["ledger"]["premises"]:
+                if p["premise_id"] == pid:
+                    p["max_e"] = 1e40
+                    p["wealth_at_refutation"] = 1e40
+            with self.assertRaises(ValueError):
+                fn(inflated)
+
+            inflated_thr = copy.deepcopy(inflated)
+            for p in inflated_thr["ledger"]["premises"]:
+                if p["premise_id"] == pid:
+                    p["alpha"] = "1/10000000000000000000000000000000000000000"
+                    p["threshold"] = "10000000000000000000000000000000000000000"
+            with self.assertRaises(ValueError):
+                fn(inflated_thr)
+
+        # Astra Round-9 #2: inflating feedforward:A2 cum_cell_envelope 60->600 across witness & both stats fails
+        inflated_l1 = copy.deepcopy(res_la4)
+        inflated_l1["l1_drift_stats"]["feedforward:A2"]["cum_cell_envelope"] = 600
+        inflated_l1["l1_drift_stats"]["feedforward:A2"]["cum_over_1step_ratio"] = 600.0 / 22.0
+        inflated_l1["ledger"]["metadata"]["l1_drift_stats"]["feedforward:A2"]["cum_cell_envelope"] = 600
+        inflated_l1["ledger"]["metadata"]["l1_drift_stats"]["feedforward:A2"]["cum_over_1step_ratio"] = 600.0 / 22.0
+        for p in inflated_l1["ledger"]["premises"]:
+            if p["premise_id"] == "la4_memoryless_1step_l1_envelope_vs_compounding":
+                for w in p["violation_witnesses"]:
+                    if w["group"] == "feedforward:A2":
+                        w["cum_cell_envelope"] = 600
+                        w["cum_over_1step_ratio"] = 600.0 / 22.0
+        with self.assertRaises(ValueError):
+            ic.verify_la4_bridge_ledger(inflated_l1)
+
 
 if __name__ == "__main__":
     unittest.main()
