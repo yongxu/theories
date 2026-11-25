@@ -17,7 +17,7 @@ Theorems and lemmas are individually listed; definitions and type declarations s
 <details>
 <summary>CausalConeDownstream.lean — 112 explicit declarations</summary>
 
-[Source](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/CausalConeDownstream.lean) · [Package notes](../../../../experiments/README.md) · No direct module-documentation link found
+[Source](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/CausalConeDownstream.lean) · [Study](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/hard-unknowns-2026-11-24/CONE-HANDOFF-NOTE.md) · [Package notes](../../../../experiments/README.md)
 
 `experiments/hard-unknowns/lean-cone-handoff/Becoming/CausalConeDownstream.lean`
 
@@ -148,7 +148,7 @@ Definitions and types:
 <details>
 <summary>HandoffOptionEntry.lean — 98 explicit declarations</summary>
 
-[Source](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/HandoffOptionEntry.lean) · [Package notes](../../../../experiments/README.md) · No direct module-documentation link found
+[Source](../../../../experiments/hard-unknowns/lean-cone-handoff/Becoming/HandoffOptionEntry.lean) · [Study](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/hard-unknowns-2026-11-24/CONE-HANDOFF-NOTE.md) · [Package notes](../../../../experiments/README.md)
 
 `experiments/hard-unknowns/lean-cone-handoff/Becoming/HandoffOptionEntry.lean`
 

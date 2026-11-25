@@ -1958,6 +1958,29 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenEndedComposition.lean"
       ]
     },
+    "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/hard-unknowns-2026-11-24/CONE-HANDOFF-NOTE.md": {
+      "title": "Hard Unknowns Wave 2 Receipt: Causal Cone Downstream & Option-Value Coarsening / Handoff Protocols",
+      "local_links": [
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/hard-unknowns-2026-11-24/CONE-HANDOFF-CRITIQUE-LOG.md",
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/hard-unknowns-2026-11-24/CONE-HANDOFF-PAPER-ATTACK.md",
+        "experiments/hard-unknowns/lean-cone-handoff/Becoming/CausalConeDownstream.lean",
+        "experiments/hard-unknowns/lean-cone-handoff/Becoming/HandoffOptionEntry.lean",
+        "experiments/hard-unknowns/test_cone_handoff_tampers.py"
+      ]
+    },
+    "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/hard-unknowns-2026-11-24/ROADMAP.md": {
+      "title": "Hard Scientific & Theoretical Unknowns — 4-Pillar Research Program",
+      "local_links": [
+        "_process/DIRECTION.md",
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/full-picture-decisions-2026-11-24/ZETA-AND-THE-FULL-MAP.zh.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenComposition.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PolyComposition.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/TransformativeViability.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/ConsequenceDuality.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/encounter-entry/EncounterEntry.lean",
+        "experiments/neural-alignment-stress-lab/RESULTS.md"
+      ]
+    },
     "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/j1-route-b-joined/NOTE.md": {
       "title": "J1: route (b) joined, and its rule-9 moves (AI-written, Claude Opus 5.5, 9 November 2026)",
       "local_links": [
