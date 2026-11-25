@@ -64,9 +64,9 @@
       ],
       "hollow_firewall_patterns": [
         "(?:fun|λ)\\s*(?:\\(\\s*)*(?:«[^»\\n]+»|[\\w']+)\\s*:\\s*(?:\\(\\s*)*(?:(?:_root_|«_root_»)\\.)?(?:Unit|«Unit»)(?:\\s*\\))*\\s*(?:=>|↦)",
-        "(?:K6EthicsFirewallProp|masterSpine_cannot_entail_unrestricted|whole_becoming_master_theorem|seamLoop_metaethical_firewall).{0,160}?(?:fun|λ)\\s*(?:\\(\\s*)*(?:«[^»\\n]+»|[\\w']+)\\s*(?::\\s*(?:\\(\\s*)*(?:(?:_root_|«_root_»)\\.)?(?:Unit|«Unit»)(?:\\s*\\))*\\s*)?(?:\\s*\\))*\\s*(?:=>|↦)"
+        "(?:K6EthicsFirewallProp|masterSpine_cannot_entail_unrestricted|whole_becoming_master_theorem|seamLoop_metaethical_firewall)[\\s\\S]*?(?:fun|λ)\\s*(?:\\(\\s*)*(?:«[^»\\n]+»|[\\w']+)\\s*(?::\\s*(?:\\(\\s*)*(?:(?:_root_|«_root_»)\\.)?(?:Unit|«Unit»)(?:\\s*\\))*\\s*)?(?:\\s*\\))*\\s*(?:=>|↦)"
       ],
-      "hollow_firewall_body_rule": "balanced_paren_unit_and_true_not_compound",
+      "hollow_firewall_body_rule": "balanced_call_arg_unit_and_true_not_compound",
       "surgery_tracked_lean_files": [
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoop.lean",
@@ -124,7 +124,8 @@
         "require_status_passed": true,
         "require_core_compiles_from_prelude": true,
         "max_nonempty_authored_axioms": 0,
-        "expected_toolchain": "leanprover/lean4:v4.29.1"
+        "expected_toolchain": "leanprover/lean4:v4.29.1",
+        "producer_script": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/check_becoming.py"
       },
       "tier_b": {
         "expected_entries": 18,

@@ -33,6 +33,7 @@ Outputs structured JSON to stdout.
 from __future__ import annotations
 
 import argparse
+import ast
 import hashlib
 import json
 from pathlib import Path
@@ -89,6 +90,11 @@ _NEXT_DECL_BOUNDARY_RE = re.compile(
 _LEAN_IDENT_RE = re.compile(r"(?:«[^»\n]+»|[\w']+)(?:\.(?:«[^»\n]+»|[\w']+))*")
 _BINDER_IDENT_RE = re.compile(r"(?:«[^»\n]+»|[\w']+)")
 _FUN_KW_RE = re.compile(r"(?<![\w.\'«»])(?:fun|λ)(?=\s|\()")
+_ANY_AXIOM_DECL_RE = re.compile(
+    r"^[ \t]*(?:@\[[^\]]+\]\s+|(?:private|protected|local|scoped|noncomputable|partial|unsafe)\s+)*"
+    r"axiom\s+(" + _LEAN_TOKEN + r")(?=\s|[:(\[{⦃]|$)",
+    re.M,
+)
 _ANCHOR_FIREWALL_RE = re.compile(
     r"(?:K6EthicsFirewallProp|masterSpine_cannot_entail_unrestricted|whole_becoming_master_theorem|seamLoop_metaethical_firewall)"
 )
@@ -553,7 +559,40 @@ def _find_missing_source_decls(
                 source_axioms_out[fq_name] = ["<source-axiom>"]
             if full not in rnames_tuples:
                 missing.append(f"{mod_name}:{fq_name}")
+    if source_axioms_out is not None:
+        for axm in _ANY_AXIOM_DECL_RE.finditer(stripped_src):
+            tok = ".".join(_split_lean_name(axm.group(1)))
+            if tok not in source_axioms_out and not any(k.endswith("." + tok) for k in source_axioms_out):
+                source_axioms_out[tok] = ["<source-axiom>"]
     return missing
+
+
+def _load_producer_core_modules(producer_path: Path, base_errors: list[str]) -> set[str] | None:
+    """Extract the literal top-level `CORE` module list from `check_becoming.py` without executing it."""
+    try:
+        src = producer_path.read_text(encoding="utf-8")
+        tree = ast.parse(src, filename=str(producer_path))
+    except (OSError, SyntaxError, UnicodeDecodeError) as exc:
+        base_errors.append(f"Tier A failed to parse producer script {producer_path.as_posix()}: {exc}")
+        return None
+    for node in tree.body:
+        val_node = None
+        if isinstance(node, ast.Assign) and any(isinstance(t, ast.Name) and t.id == "CORE" for t in node.targets):
+            val_node = node.value
+        elif isinstance(node, ast.AnnAssign) and isinstance(node.target, ast.Name) and node.target.id == "CORE":
+            val_node = node.value
+        if val_node is not None:
+            try:
+                val = ast.literal_eval(val_node)
+            except (ValueError, SyntaxError) as exc:
+                base_errors.append(f"Tier A producer script CORE is not a literal list: {exc}")
+                return None
+            if not isinstance(val, list) or not val or not all(isinstance(x, str) and x for x in val):
+                base_errors.append("Tier A producer script CORE must be a nonempty list of module strings")
+                return None
+            return set(val)
+    base_errors.append(f"Tier A producer script missing top-level CORE assignment: {producer_path.as_posix()}")
+    return None
 
 
 def check_tier_a_core(
@@ -608,6 +647,24 @@ def check_tier_a_core(
         core_set: set[str] = set()
     else:
         core_set = {str(m) for m in core_modules if isinstance(m, str) and m}
+
+    producer_rel = tier_a_cfg.get("producer_script")
+    producer_core_set: set[str] | None = None
+    if isinstance(producer_rel, str) and producer_rel:
+        producer_path = repo_root / producer_rel
+        if not producer_path.is_file():
+            base_errors.append(f"Tier A missing producer_script: {producer_rel}")
+        else:
+            producer_core_set = _load_producer_core_modules(producer_path, base_errors)
+    elif (verif_path.parent / "check_becoming.py").is_file():
+        producer_core_set = _load_producer_core_modules(verif_path.parent / "check_becoming.py", base_errors)
+
+    if producer_core_set is not None and core_set != producer_core_set:
+        missing_prod = sorted(producer_core_set - core_set)
+        extra_prod = sorted(core_set - producer_core_set)
+        base_errors.append(
+            f"Tier A core_modules != check_becoming.py CORE (missing={missing_prod[:5]}, extra={extra_prod[:5]})"
+        )
 
     closure_modules = data.get("core_closure")
     if not isinstance(closure_modules, list) or not closure_modules:
@@ -822,6 +879,7 @@ def check_tier_a_core(
         "retained_run": data.get("retained_run"),
         "core_compiles_from_prelude": prelude_ok,
         "core_module_count": len(core_set),
+        "producer_core_count": len(producer_core_set) if producer_core_set is not None else None,
         "closure_module_count": len(closure_set),
         "live_bfs_closure_count": len(live_bfs_closure),
         "reported_module_count": len(reported_modules),
@@ -1145,17 +1203,137 @@ def check_completion(
     }
 
 
-def _anchor_window_end(code_only: str, start: int, max_non_ws: int = 240) -> int:
-    """Scan up to `max_non_ws` non-whitespace chars past anchor (stopping at next top-level decl)."""
+_CALL_OPEN_DELIMS = {"(": ")", "{": "}", "[": "]", "⟨": "⟩", "⦃": "⦄"}
+_CALL_CLOSE_DELIMS = set(_CALL_OPEN_DELIMS.values())
+_CALL_STOP_2 = (":=", "->", "/\\", "\\/", "=>")
+_CALL_STOP_1 = set(",∧∨↔→|)]}⟩⦄;=≠:↦")
+_CALL_LAMBDA_STOP_2 = (":=", "->", "/\\", "\\/")
+_CALL_LAMBDA_STOP_1 = set(",∧∨↔→|)]}⟩⦄;=≠")
+_CALL_STOP_WORDS = (
+    "by",
+    "where",
+    "in",
+    "then",
+    "else",
+    "with",
+    "do",
+    "have",
+    "let",
+    "show",
+    "from",
+    "calc",
+    "match",
+    "if",
+)
+_CALL_STOP_WORD_RE = re.compile(
+    r"(?:" + "|".join(_CALL_STOP_WORDS) + r")(?!(?:[\w'.]|«))"
+)
+
+
+def _unwrap_span_parens(code_only: str, start: int, end: int) -> tuple[int, int]:
+    """Trim whitespace and matching outer `( ... )` wrappers within `code_only[start:end]`."""
+    s, e = start, end
+    while s < e and code_only[s].isspace():
+        s += 1
+    while e > s and code_only[e - 1].isspace():
+        e -= 1
+    while e - s >= 2 and code_only[s] == "(" and code_only[e - 1] == ")":
+        depth = 0
+        matched = True
+        for idx in range(s, e):
+            ch = code_only[idx]
+            if ch == "(":
+                depth += 1
+            elif ch == ")":
+                depth -= 1
+                if depth == 0 and idx != e - 1:
+                    matched = False
+                    break
+        if not matched or depth != 0:
+            break
+        s += 1
+        e -= 1
+        while s < e and code_only[s].isspace():
+            s += 1
+        while e > s and code_only[e - 1].isspace():
+            e -= 1
+    return s, e
+
+
+def _at_call_stop(code_only: str, pos: int, lambda_mode: bool = False) -> bool:
+    stop_2 = _CALL_LAMBDA_STOP_2 if lambda_mode else _CALL_STOP_2
+    stop_1 = _CALL_LAMBDA_STOP_1 if lambda_mode else _CALL_STOP_1
+    for tok in stop_2:
+        if code_only.startswith(tok, pos):
+            return True
+    if code_only[pos] in stop_1:
+        return True
+    prev_ok = pos == 0 or (not code_only[pos - 1] in _IDENT_CONT and code_only[pos - 1] != "»")
+    if prev_ok and _CALL_STOP_WORD_RE.match(code_only, pos):
+        return True
+    return False
+
+
+def _iter_anchor_call_arg_spans(code_only: str, start: int) -> list[tuple[int, int]]:
+    """Extract direct curried argument spans `[start, end)` following a firewall anchor call."""
     nd = _NEXT_DECL_BOUNDARY_RE.search(code_only, start)
-    limit = nd.start() if nd else len(code_only)
-    non_ws = 0
+    end_limit = nd.start() if nd else len(code_only)
+    args: list[tuple[int, int]] = []
     pos = start
-    while pos < limit and non_ws < max_non_ws:
-        if not code_only[pos].isspace():
-            non_ws += 1
-        pos += 1
-    return pos
+    while pos < end_limit:
+        while pos < end_limit and code_only[pos].isspace():
+            pos += 1
+        if pos >= end_limit or _at_call_stop(code_only, pos, lambda_mode=False):
+            break
+        ch = code_only[pos]
+        if ch in _CALL_OPEN_DELIMS:
+            arg_start = pos
+            stack = [_CALL_OPEN_DELIMS[ch]]
+            pos += 1
+            while pos < end_limit and stack:
+                c = code_only[pos]
+                if c in _CALL_OPEN_DELIMS:
+                    stack.append(_CALL_OPEN_DELIMS[c])
+                elif c == stack[-1]:
+                    stack.pop()
+                pos += 1
+            if stack:
+                break
+            args.append((arg_start, pos))
+        elif _FUN_KW_RE.match(code_only, pos):
+            arg_start = pos
+            stack: list[str] = []
+            while pos < end_limit:
+                c = code_only[pos]
+                if stack:
+                    if c in _CALL_OPEN_DELIMS:
+                        stack.append(_CALL_OPEN_DELIMS[c])
+                    elif c == stack[-1]:
+                        stack.pop()
+                    pos += 1
+                    continue
+                if c in _CALL_OPEN_DELIMS:
+                    stack.append(_CALL_OPEN_DELIMS[c])
+                    pos += 1
+                    continue
+                if _at_call_stop(code_only, pos, lambda_mode=True):
+                    break
+                pos += 1
+            args.append((arg_start, pos))
+            break
+        else:
+            arg_start = pos
+            while pos < end_limit:
+                c = code_only[pos]
+                if c.isspace() or c in _CALL_OPEN_DELIMS or c in _CALL_CLOSE_DELIMS:
+                    break
+                if any(code_only.startswith(tok, pos) for tok in _CALL_STOP_2) or c in _CALL_STOP_1:
+                    break
+                pos += 1
+            if pos == arg_start:
+                break
+            args.append((arg_start, pos))
+    return args
 
 
 def _is_lean_unit_ident(token: str) -> bool:
@@ -1375,13 +1553,21 @@ def scan_flagship_lean_files(
                 collapsed = re.sub(r"\s+", " ", code_only[fm.start() : body_end]).strip()[:160]
                 h_hits.append({"line": line_num, "snippet": collapsed})
         for am in _ANCHOR_FIREWALL_RE.finditer(code_only):
-            win_end = _anchor_window_end(code_only, am.end())
-            for fm in _FUN_KW_RE.finditer(code_only, am.end(), win_end):
+            for a_start, a_end in _iter_anchor_call_arg_spans(code_only, am.end()):
+                in_start, in_end = _unwrap_span_parens(code_only, a_start, a_end)
+                fm = _FUN_KW_RE.match(code_only, in_start)
+                if fm is None:
+                    continue
                 body_end = _match_hollow_unit_lambda(code_only, fm.end(), require_unit_type=False)
-                if body_end is not None and body_end not in seen_ends:
+                if (
+                    body_end is not None
+                    and body_end <= in_end
+                    and code_only[body_end:in_end].strip() == ""
+                    and body_end not in seen_ends
+                ):
                     seen_ends.add(body_end)
                     line_num = code_only.count("\n", 0, fm.start()) + 1
-                    collapsed = re.sub(r"\s+", " ", code_only[am.start() : body_end]).strip()[:160]
+                    collapsed = re.sub(r"\s+", " ", code_only[am.start() : a_end]).strip()[:160]
                     h_hits.append({"line": line_num, "snippet": collapsed})
         h_hits.sort(key=lambda h: h["line"])
 

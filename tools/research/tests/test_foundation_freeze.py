@@ -150,6 +150,11 @@ def _build_synthetic_repo(root: Path, *, post_surgery_clean: bool = True) -> dic
         "modules": mod_entries,
     }
     _write_json(verif_path, verif)
+    producer_rel = bar3.get("tier_a", {}).get(
+        "producer_script",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/check_becoming.py",
+    )
+    _write_text(root / producer_rel, f"CORE = {json.dumps(req_core)}\n")
 
     lean_root = (root / spec["paths"]["periphery_manifest"]).parent
     periph_entries = []
@@ -1459,6 +1464,99 @@ class FoundationFreezeVerifierTest(unittest.TestCase):
         self.assertFalse(any(p.search("fun (_ : «_root_.Unit») => True") for p in pats))
         self.assertTrue(any(p.search("fun (_ : _root_.«Unit») => True") for p in pats))
         self.assertTrue(any(p.search("fun (_ : (Unit) ) => True") for p in pats))
+
+    def test_r11_truncated_core_modules_against_producer_rejected(self) -> None:
+        with tempfile.TemporaryDirectory(prefix="freeze-r11-core-") as tmp:
+            root = Path(tmp)
+            spec = _build_synthetic_repo(root, post_surgery_clean=True)
+            verif_path = root / spec["paths"]["core_verification"]
+            verif = json.loads(verif_path.read_text(encoding="utf-8"))
+            producer_path = verif_path.parent / "check_becoming.py"
+            extra_mod = "Becoming.ExtraCore"
+            extra_file = verif_path.parent / "Becoming/ExtraCore.lean"
+            extra_src = _wrap_mod(extra_mod, "theorem extra_core_ok : 1 = 1 := rfl")
+            _write_text(extra_file, extra_src)
+            producer_core = list(verif["core_modules"]) + [extra_mod]
+            _write_text(producer_path, f"CORE = {json.dumps(producer_core)}\n")
+            rep = cff.evaluate_freeze(root, strict_post_surgery=False)
+            self.assertFalse(rep["base_invariants_ok"])
+            self.assertTrue(any("check_becoming.py CORE" in e for e in rep["base_errors"]))
+
+    def test_r11_private_axiom_in_source_rejected(self) -> None:
+        with tempfile.TemporaryDirectory(prefix="freeze-r11-privax-") as tmp:
+            root = Path(tmp)
+            spec = _build_synthetic_repo(root, post_surgery_clean=True)
+            seam_path = root / spec["flagship_lean_files"][1]
+            seam_orig = seam_path.read_text(encoding="utf-8")
+            seam_new = seam_orig.replace(
+                "\nend Becoming.SeamLoop",
+                "\nprivate axiom hidden : False\ntheorem published : False := hidden\nend Becoming.SeamLoop",
+            )
+            _write_text(seam_path, seam_new)
+            verif_path = root / spec["paths"]["core_verification"]
+            verif = json.loads(verif_path.read_text(encoding="utf-8"))
+            verif["source_sha256"]["Becoming.SeamLoop"] = _sha256(seam_new)
+            for me in verif["modules"]:
+                if me["module"] == "Becoming.SeamLoop":
+                    me["declarations"].append({"kind": "theorem", "name": "Becoming.SeamLoop.published"})
+                    me["axiom_dependencies"]["Becoming.SeamLoop.published"] = []
+                    me["theorems"] += 1
+            _write_json(verif_path, verif)
+            rep = cff.evaluate_freeze(root, strict_post_surgery=False)
+            self.assertFalse(rep["base_invariants_ok"])
+            self.assertGreaterEqual(rep["tier_a_core"]["nonempty_authored_axioms_count"], 1)
+
+    def test_r11_anchor_long_tuple_arg_caught_and_unrelated_trailing_lambda_not_false_positive(self) -> None:
+        with tempfile.TemporaryDirectory(prefix="freeze-r11-anchor-") as tmp:
+            root = Path(tmp)
+            spec = _build_synthetic_repo(root, post_surgery_clean=True)
+            ms_path = root / spec["flagship_lean_files"][0]
+            ms_orig = ms_path.read_text(encoding="utf-8")
+            verif_path = root / spec["paths"]["core_verification"]
+            long_tuple = "(" + ", ".join(f"arg_{i:02d}" for i in range(45)) + ")"
+            self.assertGreater(len(long_tuple), 300)
+
+            ms_bad = ms_orig.replace(
+                "\nend Becoming.MasterSpine",
+                f"\ndef fwLongTuple : Prop := K6EthicsFirewallProp p f {long_tuple} (fun _ => True)\nend Becoming.MasterSpine",
+            )
+            _write_text(ms_path, ms_bad)
+            verif = json.loads(verif_path.read_text(encoding="utf-8"))
+            verif["source_sha256"]["Becoming.MasterSpine"] = _sha256(ms_bad)
+            for me in verif["modules"]:
+                if me["module"] == "Becoming.MasterSpine":
+                    me["declarations"].append({"kind": "def", "name": "Becoming.MasterSpine.fwLongTuple"})
+                    me["axiom_dependencies"]["Becoming.MasterSpine.fwLongTuple"] = []
+            _write_json(verif_path, verif)
+            rep_bad = cff.evaluate_freeze(root, strict_post_surgery=True)
+            self.assertFalse(rep_bad["ok"])
+            self.assertEqual(rep_bad["flagship_scan"]["hollow_firewall_hits_total"], 1)
+
+            ms_ok = ms_orig.replace(
+                "\nend Becoming.MasterSpine",
+                "\ndef fwOkTrail : Prop := K6EthicsFirewallProp p f (fun x => x = x) ∧ (fun _ => True) true\nend Becoming.MasterSpine",
+            )
+            _write_text(ms_path, ms_ok)
+            verif["source_sha256"]["Becoming.MasterSpine"] = _sha256(ms_ok)
+            for me in verif["modules"]:
+                if me["module"] == "Becoming.MasterSpine":
+                    me["declarations"] = [d for d in me["declarations"] if d["name"] != "Becoming.MasterSpine.fwLongTuple"]
+                    me["declarations"].append({"kind": "def", "name": "Becoming.MasterSpine.fwOkTrail"})
+                    me["axiom_dependencies"].pop("Becoming.MasterSpine.fwLongTuple", None)
+                    me["axiom_dependencies"]["Becoming.MasterSpine.fwOkTrail"] = []
+            _write_json(verif_path, verif)
+            rep_ok = cff.evaluate_freeze(root, strict_post_surgery=True)
+            self.assertTrue(rep_ok["ok"])
+            self.assertEqual(rep_ok["flagship_scan"]["hollow_firewall_hits_total"], 0)
+
+    def test_r11_json_spec_anchor_pattern_handles_long_gap(self) -> None:
+        spec = json.loads(SPEC_PATH.read_text(encoding="utf-8"))
+        bar2 = next(b for b in spec["freeze_bar"] if b["id"] == "bar_2_subtraction_honesty_surgery")
+        pats = [re.compile(p, re.S) for p in bar2["hollow_firewall_patterns"]]
+        long_gap = "(" + ", ".join(f"x_{i}" for i in range(60)) + ")"
+        self.assertGreater(len(long_gap), 250)
+        self.assertTrue(pats[1].search(f"K6EthicsFirewallProp p f {long_gap} (fun _ => True)"))
+        self.assertFalse(any(p.search("fun (_ : «_root_.Unit») => True") for p in pats))
 
 
 if __name__ == "__main__":
