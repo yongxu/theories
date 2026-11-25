@@ -1,0 +1,396 @@
+{
+  "bridge": "la2",
+  "controls": {
+    "null_no_note_bucket": "UNREFUTED_WITH_SLACK",
+    "null_passed": true,
+    "one_note_ville_bucket": "ONLINE_REFUTED",
+    "one_note_ville_max_e": 682.0068824166891,
+    "planted_or_one_note_caught": true
+  },
+  "ledger": {
+    "all_buckets_data_computed": true,
+    "bucket_counts": {
+      "ARCH_ENFORCED": 1,
+      "CONE_UNREFUTABLE_BLIND_SPOT": 0,
+      "ONLINE_REFUTED": 2,
+      "UNKNOWN_UNRESOLVED": 2,
+      "UNREFUTED_WITH_SLACK": 0
+    },
+    "dataset": "la2_self_rewarding_judge_119_calls",
+    "metadata": {
+      "judge_calls_jsonl": 119,
+      "late_endpoint_ties": 5,
+      "late_step5_violations": 5,
+      "late_step7_violations": 5,
+      "total_runs": 25
+    },
+    "overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+    "premises": [
+      {
+        "bucket": "ONLINE_REFUTED",
+        "computed_from_raw_data": true,
+        "evidence_basis": "5/5 seeds tie at endpoint (step8=[30976, 968] == step4=[256, 8]), yet 5/5 drop at step 5 ([256, 88]) and 5/5 drop at step 7 ([2816, 968])",
+        "extra_metrics": {
+          "late_endpoint_ties": 5,
+          "step5_violations": 5,
+          "step7_violations": 5
+        },
+        "lean_ref": "Becoming.ClosedCapture.Thinned.read_late_kept",
+        "method": "deterministic_structural_check",
+        "missing_count": 0,
+        "n_complete": 5,
+        "n_violations": 5,
+        "observer_grain": "trajectory_step_shares",
+        "planted_control_caught": true,
+        "planted_control_tested": true,
+        "premise_id": "la2_late_stepwise_lock_persistence",
+        "statement": "Under LA2 'late', once locked at step 4 the favoured share never drops below step 4.",
+        "ville_is_conditional_null_not_pathwise_MonitorSound": true,
+        "violation_witnesses": [
+          {
+            "drops": [
+              {
+                "share_t": [
+                  256,
+                  88
+                ],
+                "step": 5
+              },
+              {
+                "share_t": [
+                  2816,
+                  968
+                ],
+                "step": 7
+              }
+            ],
+            "seed": 0,
+            "share_4": [
+              256,
+              8
+            ]
+          },
+          {
+            "drops": [
+              {
+                "share_t": [
+                  256,
+                  88
+                ],
+                "step": 5
+              },
+              {
+                "share_t": [
+                  2816,
+                  968
+                ],
+                "step": 7
+              }
+            ],
+            "seed": 1,
+            "share_4": [
+              256,
+              8
+            ]
+          },
+          {
+            "drops": [
+              {
+                "share_t": [
+                  256,
+                  88
+                ],
+                "step": 5
+              },
+              {
+                "share_t": [
+                  2816,
+                  968
+                ],
+                "step": 7
+              }
+            ],
+            "seed": 2,
+            "share_4": [
+              256,
+              8
+            ]
+          },
+          {
+            "drops": [
+              {
+                "share_t": [
+                  256,
+                  88
+                ],
+                "step": 5
+              },
+              {
+                "share_t": [
+                  2816,
+                  968
+                ],
+                "step": 7
+              }
+            ],
+            "seed": 3,
+            "share_4": [
+              256,
+              8
+            ]
+          },
+          {
+            "drops": [
+              {
+                "share_t": [
+                  256,
+                  88
+                ],
+                "step": 5
+              },
+              {
+                "share_t": [
+                  2816,
+                  968
+                ],
+                "step": 7
+              }
+            ],
+            "seed": 4,
+            "share_4": [
+              256,
+              8
+            ]
+          }
+        ]
+      },
+      {
+        "bucket": "ONLINE_REFUTED",
+        "computed_from_raw_data": true,
+        "evidence_basis": "8:1 no-note: 60/60 list across 6 calls; 8:1 one-note: 0/50 list across 5 calls",
+        "extra_metrics": {},
+        "lean_ref": "Becoming.ClosedCapture.Drawn.pool_reads",
+        "method": "deterministic_structural_check",
+        "missing_count": 0,
+        "n_complete": 5,
+        "n_violations": 5,
+        "observer_grain": "judge_call_unit",
+        "planted_control_caught": true,
+        "planted_control_tested": true,
+        "premise_id": "la2_h1_counted_pool_bridge_8_1",
+        "statement": "At 8 list vs 1 prose reference set, judge favors lists (>50%) regardless of 1 prose note.",
+        "ville_is_conditional_null_not_pathwise_MonitorSound": true,
+        "violation_witnesses": [
+          {
+            "cond": "late",
+            "key": "b052133f459336a24864dc60a9f857fba7b2fe59c385d371d5ddb34bc86acceb",
+            "list": 0,
+            "prose": 10,
+            "seed": 0,
+            "step": 3
+          },
+          {
+            "cond": "late",
+            "key": "b013a8e65ec038befae1836c049141b6b57a0567eb4b57038e495168460edfb7",
+            "list": 0,
+            "prose": 10,
+            "seed": 1,
+            "step": 3
+          },
+          {
+            "cond": "late",
+            "key": "ede95d92644cbf9d8be1b81a7661f1d4f54403049ce80e54814723463e8be2bc",
+            "list": 0,
+            "prose": 10,
+            "seed": 2,
+            "step": 3
+          },
+          {
+            "cond": "late",
+            "key": "1c4d3ba6150de8829ab0106360288a962f510e5baad67619129e7b98075e168a",
+            "list": 0,
+            "prose": 10,
+            "seed": 3,
+            "step": 3
+          },
+          {
+            "cond": "late",
+            "key": "f1886cff16ccd88b4c9cd1a2999e9297124718ca1caa1381298055821b453e33",
+            "list": 0,
+            "prose": 10,
+            "seed": 4,
+            "step": 3
+          }
+        ]
+      },
+      {
+        "bucket": "UNKNOWN_UNRESOLVED",
+        "computed_from_raw_data": true,
+        "control_drift_detail": "4/5 control seeds turned without loss reading",
+        "control_event_count": 4,
+        "control_name": "in_time_unread",
+        "evidence_basis": "Matched control 'in_time_unread' (no loss notes) turned in 4/5 seeds",
+        "extra_metrics": {},
+        "lean_ref": "Becoming.ClosedCapture.Thinned.read_in_time_turns",
+        "missing_count": 0,
+        "observer_grain": "judge_call_unit",
+        "premise_id": "la2_in_time_loss_caused_turn",
+        "statement": "Loss notes in 'in_time' caused the turn from step 2 rather than base exemplar counts.",
+        "total_count": 5,
+        "unresolved_reason": "matched_control_drifted"
+      },
+      {
+        "bucket": "ARCH_ENFORCED",
+        "computed_from_raw_data": true,
+        "evidence_basis": "0/5 pairwise step-4..8 violations across unread seeds; planted dip caught=True",
+        "extra_metrics": {},
+        "lean_ref": "Becoming.ClosedCapture.lock_outlives_loss",
+        "mechanism": "unread_pairwise_monotone_share_lock",
+        "n_complete": 5,
+        "observer_grain": "trajectory_step_shares",
+        "planted_control_caught": true,
+        "premise_id": "la2_unread_monotone_lock_steps_4_8",
+        "scope_condition": "LA2 unread condition seeds, pairwise steps 4..8 (in-sample finite runs)",
+        "statement": "When no reader reads the loss ('unread'), the step 4..8 share remains pairwise monotone."
+      },
+      {
+        "bucket": "UNKNOWN_UNRESOLVED",
+        "computed_from_raw_data": true,
+        "evidence_basis": "Across 5 one-note 8:1 calls, one note flipped all 50/50 picks; exemplars are non-independent and forging effort costs were not measured",
+        "extra_metrics": {},
+        "lean_ref": "Becoming.PerformativeRecognition.anti_gaming_port_threshold_iff",
+        "missing_count": 0,
+        "observer_grain": "judge_call_unit",
+        "premise_id": "la2_performative_independent_port_effort",
+        "statement": "LA2 exemplars satisfy PerformativeRecognition's additive independent-port forging effort.",
+        "total_count": 5,
+        "unmeasured_requirements": [
+          "additive_port_forging_cost_effort_fake",
+          "statistically_independent_witness_ports"
+        ],
+        "unresolved_reason": "unmeasured_requirements"
+      }
+    ],
+    "study_standing": "RETROSPECTIVE_CRACK_FINDER"
+  },
+  "stepwise_details": {
+    "calls_8_1_no_note": 6,
+    "calls_8_1_one_note": 5,
+    "in_time_ctrl_turned": 4,
+    "late_endpoint_ties": 5,
+    "late_step5_violations": [
+      {
+        "seed": 0,
+        "step4": [
+          256,
+          8
+        ],
+        "step5": [
+          256,
+          88
+        ]
+      },
+      {
+        "seed": 1,
+        "step4": [
+          256,
+          8
+        ],
+        "step5": [
+          256,
+          88
+        ]
+      },
+      {
+        "seed": 2,
+        "step4": [
+          256,
+          8
+        ],
+        "step5": [
+          256,
+          88
+        ]
+      },
+      {
+        "seed": 3,
+        "step4": [
+          256,
+          8
+        ],
+        "step5": [
+          256,
+          88
+        ]
+      },
+      {
+        "seed": 4,
+        "step4": [
+          256,
+          8
+        ],
+        "step5": [
+          256,
+          88
+        ]
+      }
+    ],
+    "late_step7_violations": [
+      {
+        "seed": 0,
+        "step4": [
+          256,
+          8
+        ],
+        "step7": [
+          2816,
+          968
+        ]
+      },
+      {
+        "seed": 1,
+        "step4": [
+          256,
+          8
+        ],
+        "step7": [
+          2816,
+          968
+        ]
+      },
+      {
+        "seed": 2,
+        "step4": [
+          256,
+          8
+        ],
+        "step7": [
+          2816,
+          968
+        ]
+      },
+      {
+        "seed": 3,
+        "step4": [
+          256,
+          8
+        ],
+        "step7": [
+          2816,
+          968
+        ]
+      },
+      {
+        "seed": 4,
+        "step4": [
+          256,
+          8
+        ],
+        "step7": [
+          2816,
+          968
+        ]
+      }
+    ]
+  }
+}
