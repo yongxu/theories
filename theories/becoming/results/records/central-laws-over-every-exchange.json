@@ -309,7 +309,7 @@
     {
       "path": "tools/research/completion.py",
       "role": "integration",
-      "sha256": "124ee5fea092970df9fb5cf4799471de05d1ca9d46b0cc69cce25b1e432f90dd"
+      "sha256": "c0c7b12f8fb4cc4822470d2a1264e86399faee2aa7573e5d7e40b3af5ac45abe"
     },
     {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/BECOMING-RENEWAL-READING.md",

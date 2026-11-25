@@ -328,7 +328,7 @@ def build(records):
                     f'graph through records and chapter-section anchors), and all {formal_reuse_edges_count} formal-reuse '
                     'edges are declared in record metadata without Lean proof-term verification (for Lean-checked theorem '
                     'connectivity and proof-use dependencies, see THEOREM-CONNECTIVITY.json and '
-                    'theories/becoming/results/data/proof-uses/).'
+                    'theories/becoming/results/atlas/proof-uses/).'
                 ),
             },
             'classified_total': classified_total(),
@@ -397,7 +397,7 @@ def page(graph):
              f'> **Honesty note (machine-generated):** {atlas_n:,} of {len(graph["nodes"]):,} nodes here are atlas entities '
              '(dynamics, exits, transitions, tests, premises or correspondences live in `atlas.json` and meet this graph through records and chapter-section anchors). '
              f'All {reuse_n:,} `formal-reuse` edges are non-Lean-verified record metadata links (`dependencies` fields in record JSON), '
-             'not checked against Lean proof terms; for Lean-checked theorem-level connectivity and proof-use dependencies, see `THEOREM-CONNECTIVITY.json` and `theories/becoming/results/data/proof-uses/`.', '',
+             'not checked against Lean proof terms; for Lean-checked theorem-level connectivity and proof-use dependencies, see `THEOREM-CONNECTIVITY.json` and `theories/becoming/results/atlas/proof-uses/`.', '',
              ]
     lead = spine.lead(graph, PAGE)
     lines += lead

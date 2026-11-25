@@ -777,6 +777,25 @@ def build_real_audit(n_seeds: int = DEFAULT_SEEDS) -> dict[str, Any]:
         refuting_run_collapse = None
         if cell_runs is not None and ref_dec is not None:
             refuting_run_collapse = cell_runs[ref_dec["run_index"]]["collapse_step"]
+        eligible_runs = {sid // STEP_STRIDE for sid in plan["stream"]["step_ids"]}
+        event_runs = {
+            sid // STEP_STRIDE
+            for sid, obs in zip(plan["stream"]["step_ids"], plan["stream"]["observations"])
+            if obs == 1
+        }
+        runs_with_event = len(event_runs)
+        _, run_wilson_hi = wilson_interval(runs_with_event, n_seeds)
+        margin = entry.get("margin_to_flip")
+        if isinstance(margin, str) and " (Wilson 95% upper " in margin:
+            head, _, tail = margin.partition(" (Wilson 95% upper ")
+            pct_str, close_sep, rest = tail.partition("); ")
+            if close_sep:
+                entry["margin_to_flip"] = (
+                    f"{head} (unclustered step-level Wilson 95% upper {pct_str}, "
+                    f"assuming step independence across {n_seeds} clustered runs; "
+                    f"run-level any-event {runs_with_event}/{n_seeds} runs, "
+                    f"run Wilson 95% upper {run_wilson_hi:.4f}{close_sep}{rest}"
+                )
         stream_summary.append(
             {
                 "premise_id": pid,
@@ -787,6 +806,9 @@ def build_real_audit(n_seeds: int = DEFAULT_SEEDS) -> dict[str, Any]:
                 "vacuous": res["n_steps"] == 0,
                 "p0": plan["spec"]["p0"],
                 "n_runs": n_seeds,
+                "runs_eligible": len(eligible_runs),
+                "runs_with_event": runs_with_event,
+                "run_level_event_wilson_upper": run_wilson_hi,
                 "runs_collapsed": (
                     None if cell_runs is None else sum(1 for r in cell_runs if r["collapse_step"] is not None)
                 ),

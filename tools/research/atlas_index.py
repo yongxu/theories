@@ -595,7 +595,7 @@ def page(m: dict, atlas_data: dict, family_names: dict) -> str:
             f'and {_n(m["graph_formal_reuse_edges"])} `formal-reuse` edges (of {_n(m["graph_edges"])} total edges). '
             'Those `formal-reuse` edges are non-Lean-verified record metadata links (`dependencies` fields in record JSON), not checked against '
             'Lean proof terms; for Lean-checked theorem-level connectivity and proof-use dependencies, read `THEOREM-CONNECTIVITY.json` and '
-            '`theories/becoming/results/data/proof-uses/`.', '']
+            '`theories/becoming/results/atlas/proof-uses/`.', '']
 
     out += ['## Declarations', '',
             f'The core run lists {_n(m["core"])} declarations. The atlas\'s dynamics name {_n(m["dynamic_declarations"])}, of which '

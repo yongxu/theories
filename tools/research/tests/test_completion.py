@@ -1,8 +1,10 @@
+import hashlib
 import json
 import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[3]
 if str(ROOT) not in sys.path:
@@ -309,6 +311,77 @@ class ConnectivityHardeningTests(unittest.TestCase):
         stale_audit = completion.extension_audit(cov, decls, stale_conn, '', receipt)
         self.assertEqual(stale_audit['passing'], 0)
         self.assertFalse(stale_audit['per_declaration']['Becoming.Ext.clean']['passed'])
+
+    def _ext_inputs(self, cov, decls):
+        ext_cov = dict(cov)
+        ext_cov.update({
+            'premises': {'items': [], 'tying': [], 'exchange_forms': {}},
+            'representation': {'choices': [], 'natural_number_laws': []},
+            'enclosure': {'parameters': []},
+            'extension_declarations': ['Becoming.X.law'],
+        })
+        ext_decls = dict(decls)
+        ext_decls['Becoming.X.law'] = dict(
+            decls['Becoming.X.law'],
+            module='Becoming.X',
+            statement='theorem law : True',
+            proof='trivial',
+        )
+        return ext_cov, ext_decls
+
+    def test_changed_lean_source_sha256_fails_freshness(self):
+        cov, decls, conn, receipt = self.base_inputs()
+        ext_cov, ext_decls = self._ext_inputs(cov, decls)
+        with tempfile.TemporaryDirectory() as tmp:
+            lean_file = Path(tmp) / completion.LEAN_ROOT / 'Becoming' / 'A.lean'
+            lean_file.parent.mkdir(parents=True, exist_ok=True)
+            original = b'-- original source\n'
+            lean_file.write_bytes(original)
+            receipt['source_paths'] = {'Becoming.A': 'Becoming/A.lean'}
+            receipt['source_sha256'] = {'Becoming.A': hashlib.sha256(original).hexdigest()}
+            with mock.patch.object(completion, 'ROOT', Path(tmp)):
+                self.assertEqual(completion.connectivity_freshness(conn, receipt), [])
+                self.assertEqual(completion.k1(cov, decls, conn, receipt), [])
+                self.assertEqual(completion.k2(cov, decls, conn, receipt), [])
+                self.assertEqual(completion.extension_audit(ext_cov, ext_decls, conn, '', receipt)['passing'], 1)
+                lean_file.write_bytes(b'-- modified source\n')
+                fresh = completion.connectivity_freshness(conn, receipt)
+                self.assertEqual(len(fresh), 1, fresh)
+                self.assertIn('Lean source file(s) changed', fresh[0])
+                self.assertTrue(any('Lean source file(s) changed' in f for f in completion.k1(cov, decls, conn, receipt)))
+                self.assertTrue(any('Lean source file(s) changed' in f for f in completion.k2(cov, decls, conn, receipt)))
+                audit = completion.extension_audit(ext_cov, ext_decls, conn, '', receipt)
+                self.assertEqual(audit['passing'], 0)
+                self.assertFalse(audit['per_declaration']['Becoming.X.law']['passed'])
+
+    def test_family_direction_missing_or_false_fails_k2_and_extension_audit(self):
+        for reach_map, expected_word in (
+            ({}, 'is missing'),
+            ({'World reaches Process family': False}, 'is false'),
+        ):
+            cov, decls, conn, receipt = self.base_inputs()
+            cov['unity'] = {'definitional': ['World reaches Process family'], 'constructions': []}
+            ext_cov, ext_decls = self._ext_inputs(cov, decls)
+            conn['families_reach_each_other'] = reach_map
+            f2 = completion.k2(cov, decls, conn, receipt)
+            self.assertTrue(any('World reaches Process family' in f and expected_word in f for f in f2), f2)
+            audit = completion.extension_audit(ext_cov, ext_decls, conn, '', receipt)
+            self.assertFalse(audit['met']['K2'])
+            self.assertEqual(audit['passing'], 0)
+            self.assertFalse(audit['per_declaration']['Becoming.X.law']['passed'])
+            self.assertTrue(any('World reaches Process family' in f and expected_word in f for f in audit['findings']['K2']))
+
+    def test_periphery_outside_main_component_fails_k2_and_extension_audit(self):
+        cov, decls, conn, receipt = self.base_inputs()
+        ext_cov, ext_decls = self._ext_inputs(cov, decls)
+        conn['periphery'] = {'theorems_outside_the_main_component': ['Becoming.X.law']}
+        f2 = completion.k2(cov, decls, conn, receipt)
+        self.assertTrue(any('lies outside the main dependency component' in f for f in f2), f2)
+        audit = completion.extension_audit(ext_cov, ext_decls, conn, '', receipt)
+        self.assertFalse(audit['met']['K2'])
+        self.assertEqual(audit['passing'], 0)
+        self.assertFalse(audit['per_declaration']['Becoming.X.law']['passed'])
+        self.assertTrue(any('lies outside the main dependency component' in f for f in audit['findings']['K2']))
 
 
 if __name__ == '__main__':

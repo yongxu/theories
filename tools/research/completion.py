@@ -34,6 +34,7 @@ usage: python3 -B tools/research/completion.py [--json]
 from __future__ import annotations
 
 import collections
+import hashlib
 import json
 import re
 import sys
@@ -312,7 +313,7 @@ def validate(cov: dict, decls: dict, record_ids: set) -> list[str]:
 
 
 def connectivity_freshness(conn: dict, receipt: dict | None) -> list[str]:
-    """Check that THEOREM-CONNECTIVITY.json matches the current core receipt (fails closed when receipt is passed)."""
+    """Check that THEOREM-CONNECTIVITY.json matches the current core receipt and on-disk Lean sources (fails closed)."""
     if receipt is None:
         return []
     if not isinstance(receipt, dict) or not receipt.get('utc') or not receipt.get('modules'):
@@ -337,18 +338,38 @@ def connectivity_freshness(conn: dict, receipt: dict | None) -> list[str]:
             f'connectivity measure recorded sources_match_commit={conn.get("sources_match_commit")!r} '
             '(expected true; Lean sources may differ from HEAD)'
         )
+    src_hashes = receipt.get('source_sha256')
+    src_paths = receipt.get('source_paths')
+    if isinstance(src_hashes, dict) and isinstance(src_paths, dict):
+        changed = []
+        for mod, expected in src_hashes.items():
+            rel = src_paths.get(mod)
+            path = (ROOT / LEAN_ROOT / rel) if rel else None
+            if not path or not path.is_file():
+                changed.append(f'{mod} (missing {rel})')
+            else:
+                actual = hashlib.sha256(path.read_bytes()).hexdigest()
+                if actual != expected:
+                    changed.append(f'{mod} ({rel})')
+        if changed:
+            preview = ', '.join(changed[:5]) + (f', ... (+{len(changed) - 5} more)' if len(changed) > 5 else '')
+            findings.append(
+                f'connectivity measure is stale: {len(changed)} Lean source file(s) changed since receipt '
+                f'{rec_utc!r}: {preview}'
+            )
     return findings
 
 
 def _outside_main_component(conn: dict) -> tuple[set[str], list[str]]:
-    """Read theorems_outside_the_main_component fail-closed."""
+    """Read theorems_outside_the_main_component across spine and periphery fail-closed."""
     comps = conn.get('components')
     if not isinstance(comps, dict) or not isinstance(comps.get('theorems_outside_the_main_component'), list):
         return set(), ['connectivity measure is missing components.theorems_outside_the_main_component']
     outside = set(comps['theorems_outside_the_main_component'])
-    periph = conn.get('periphery_components')
-    if isinstance(periph, dict) and isinstance(periph.get('theorems_outside_the_main_component'), list):
-        outside |= set(periph['theorems_outside_the_main_component'])
+    for key in ('periphery', 'periphery_components'):
+        periph = conn.get(key)
+        if isinstance(periph, dict) and isinstance(periph.get('theorems_outside_the_main_component'), list):
+            outside |= set(periph['theorems_outside_the_main_component'])
     return outside, []
 
 
@@ -383,6 +404,28 @@ def k1(cov, decls, conn, receipt=None):
 OWN_MODULE = 'statement on the base only through a law of its own module'
 
 
+def _family_direction_findings(cov: dict, conn: dict) -> list[str]:
+    """Check all listed and required family-reachability directions fail-closed."""
+    unity = cov.get('unity', {})
+    reach = conn.get('families_reach_each_other', {})
+    if not isinstance(reach, dict):
+        return ['families_reach_each_other: missing or invalid mapping in THEOREM-CONNECTIVITY.json']
+    built = {c['direction']: c for c in unity.get('constructions', []) if isinstance(c, dict) and 'direction' in c}
+    required = list(unity.get('definitional', [])) + [c['direction'] for c in unity.get('constructions', []) if isinstance(c, dict) and 'direction' in c]
+    directions = list(dict.fromkeys([*reach.keys(), *required]))
+    findings = []
+    for direction in directions:
+        holds = reach.get(direction)
+        if holds is True:
+            continue
+        state = 'missing' if direction not in reach else repr(holds).lower()
+        if direction in unity.get('definitional', []):
+            findings.append(f'families_reach_each_other: {direction} is {state}, and it is asked by definition')
+        elif direction not in built:
+            findings.append(f'families_reach_each_other: {direction} is {state} and no construction is listed')
+    return findings
+
+
 def k2(cov, decls, conn, receipt=None):
     """Every central declaration in the main component and either stated on a base family (directly or through
     its own module's definitions) or a general law with a named base-family instance whose proof reaches it; the
@@ -405,16 +448,7 @@ def k2(cov, decls, conn, receipt=None):
             if not good:
                 findings.append(f'{row["id"]}: {name}: its statement is not on a base family ({cls}) and no base-family '
                                 'instance reaching it is listed' + (f' (listed: {", ".join(instances[name])})' if instances.get(name) else ''))
-    unity = cov.get('unity', {})
-    reach = conn.get('families_reach_each_other', {})
-    built = {c['direction']: c for c in unity.get('constructions', [])}
-    for direction, holds in reach.items():
-        if holds:
-            continue
-        if direction in unity.get('definitional', []):
-            findings.append(f'families_reach_each_other: {direction} is false, and it is asked by definition')
-        elif direction not in built:
-            findings.append(f'families_reach_each_other: {direction} is false and no construction is listed')
+    findings += _family_direction_findings(cov, conn)
     return findings
 
 
@@ -733,17 +767,9 @@ def extension_audit(cov, decls, conn, chapter, receipt=None):
             if re.search(p['pattern'], st):
                 params_found[p['name']].add(name)
 
-    # K2 family-direction unity check (same logic as k2)
-    unity = cov.get('unity', {})
-    reach = conn.get('families_reach_each_other', {})
-    built = {c['direction']: c for c in unity.get('constructions', [])}
-    for direction, holds in reach.items():
-        if holds:
-            continue
-        if direction in unity.get('definitional', []):
-            f2.append(f'families_reach_each_other: {direction} is false, and it is asked by definition')
-        elif direction not in built:
-            f2.append(f'families_reach_each_other: {direction} is false and no construction is listed')
+    # K2 family-direction unity check (same fail-closed logic as k2)
+    dir_findings = _family_direction_findings(cov, conn)
+    f2.extend(dir_findings)
 
     # K3 aggregate premise witness / logical premise checks on premises used by extension declarations
     for p in pr['items']:
@@ -786,7 +812,7 @@ def extension_audit(cov, decls, conn, chapter, receipt=None):
                 failing_names.add(n)
                 per_decl[n]['findings'].append({'criterion': 'K5', 'message': msg})
 
-    global_connectivity_failed = bool(freshness or comp_findings)
+    global_connectivity_failed = bool(freshness or comp_findings or dir_findings)
     if global_connectivity_failed:
         failing_names.update(ext)
     for name, info in per_decl.items():

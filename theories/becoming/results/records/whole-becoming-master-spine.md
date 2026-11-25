@@ -29,7 +29,7 @@
 ## Does not show
 
 - Showing an architecture is internally consistent in Lean never shows that any actual AI training pipeline, exchange, or institution satisfies WholeArchitecture's alarm, cap_within, or G_rises premises (Rule 2 recognition boundary).
-- Purely dynamical invariants leave unrestricted ethical significance unforced: masterSpine_cannot_entail_unrestricted holds unconditionally on every dynamical law of MasterSpine.
+- Purely dynamical invariants leave unrestricted ethical significance unforced: wholeArchitecture_cannot_entail_unrestricted holds unconditionally for WholeArchitectureViableProp on any WholeArchitecture, while generic masterSpine_cannot_entail_unrestricted holds for any MasterLaw satisfied by some witness d (holds : MasterLaw d).
 - **Counterexample:** full_obstruction_and_sharpness_panorama and AlignmentSpine.AlignmentDichotomy.master_alignment_dichotomy exhibit exact finite witnesses failing whenever silence summation, monotonicity, causal non-leakage, cadence slack, or reciprocal gating is dropped. [source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean)
 - **Counterexample:** WholeBecomingWitness.wWideKids_below shows that whenever substrate stock falls below threshold 8, the wide lineage produces [] (0 offspring), replacing the former trivial Unit witness. [source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean)
 

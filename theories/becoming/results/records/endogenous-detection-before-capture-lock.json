@@ -93,14 +93,15 @@
       ]
     },
     {
-      "en": "Observation-only emergence prerequisite: emergentLoop shifts endogenous weights over returning support under non-myopic return (endogenous_emergence_sufficiency), lifts onto MasterSpine via (n+1)-step GuardedProof (item12_endogenous_emergence_and_oplax_master_bridge), and breaks universally when sensory strain, two-step probing, or width fails. Run-level endpoint preservation lifts through DoubleKernel.guarded_oplax_sound (runToFlatSpanFrom_guarded_oplax_sound).",
-      "zh": "仅读回报之内生涌现前提：emergentLoop 于非近视回报下调整自返权重（endogenous_emergence_sufficiency）并经 (n+1) 步 GuardedProof 接至主干（item12_endogenous_emergence_and_oplax_master_bridge），缺感官应变、两步探针或宽度则普适失效。 运行级端点保真经 DoubleKernel.guarded_oplax_sound 提升至主干（runToFlatSpanFrom_guarded_oplax_sound）。",
+      "en": "Observation-only emergence prerequisite: emergentLoop shifts endogenous weights over returning support under non-myopic return (endogenous_emergence_sufficiency), breaks universally when sensory strain, two-step probing, or width fails, and lifts onto MasterSpine via n-horizon chain bijection posChainFlatSpanBij (item12_endogenous_emergence_and_oplax_master_bridge). The (n+1)-step GuardedProof commutation and DoubleKernel.guarded_oplax_sound run-endpoint preservation bridge live in wholeArchitecture_oplax_guarded_bridge and runToFlatSpanFrom_guarded_oplax_sound.",
+      "zh": "仅读回报之内生涌现前提：emergentLoop 于非近视回报下调整自返权重（endogenous_emergence_sufficiency），缺感官应变、两步探针或宽度则普适失效，并经 n 步链双射 posChainFlatSpanBij 接至主干（item12_endogenous_emergence_and_oplax_master_bridge）；(n+1) 步 GuardedProof 交换律及 DoubleKernel.guarded_oplax_sound 运行级端点保真桥由 wholeArchitecture_oplax_guarded_bridge 与 runToFlatSpanFrom_guarded_oplax_sound 给出。",
       "declarations": [
         "Becoming.EndogenousEmergence.endogenous_emergence_sufficiency",
         "Becoming.EndogenousEmergence.silent_cliff_universal_collapse",
         "Becoming.EndogenousEmergence.one_probe_universal_insufficiency",
         "Becoming.EndogenousEmergence.thin_strain_band_universal_collapse",
         "Becoming.EndogenousEmergence.item12_endogenous_emergence_and_oplax_master_bridge",
+        "Becoming.EndogenousEmergence.wholeArchitecture_oplax_guarded_bridge",
         "Becoming.EndogenousEmergence.runToFlatSpanFrom_guarded_oplax_sound"
       ]
     },
@@ -125,8 +126,8 @@
       ]
     },
     {
-      "en": "Part C (world-free stationary-contradiction Watch): over arbitrary UpstreamLaw carriers and lawful key/observation predicates, Watch preserves loop behavior up to first alarm (watch_respond_until_alarm), stays quiet iff the observed prefix fits stationary laws (watch_quiet_iff_fits), fires at the earliest contradicting step (watch_earliest), and separates timely turning (watch_thin_in_time) from late collapse (watch_thin_too_late), exogenous schedules (clock_reading_survives), healthy twins (healthy_twin_same_course), exogenous drain (exo_no_rescue), two-world remedy ambiguity (remedy_not_identified), two-sided grain (grain_two_sided), capture lockout (capture_locks_registration), multi-site locality (multi_site_local), and Unrestricted non-entailment (watch_registration_metaethical_firewall).",
-      "zh": "丙部（不读世界之稳态矛盾监视器 Watch）：在任意上游律与合法键/观谓词上，警报前保持原回路行为不变（watch_respond_until_alarm），前缀吻合稳态律当且仅当未报警（watch_quiet_iff_fits），并在最早矛盾步登记（watch_earliest）；由此分离及时转向与过迟崩溃、钟控存活、健康孪生体不可分辨与外生流失不可救壁垒、对策不唯一壁垒、双侧粒度壁垒、捕获锁定覆盖、多位点局部性及元伦理防火墙。",
+      "en": "Part C (world-free stationary-contradiction Watch): over arbitrary UpstreamLaw carriers and lawful key/observation predicates, Watch preserves loop behavior up to first alarm (watch_respond_until_alarm), stays quiet iff the observed prefix fits stationary laws (watch_quiet_iff_fits), fires at the earliest contradicting step (watch_earliest), and separates timely turning (watch_thin_in_time) from late collapse (watch_thin_too_late), exogenous schedules (clock_reading_survives), healthy twins (healthy_twin_indistinguishable, healthy_twin_same_course), exogenous drain (exo_no_rescue), two-world remedy ambiguity (remedy_not_identified), two-sided grain (grain_two_sided), capture lockout (capture_locks_registration), multi-site locality (multi_site_local), and Unrestricted non-entailment (watch_registration_metaethical_firewall).",
+      "zh": "丙部（不读世界之稳态矛盾监视器 Watch）：在任意上游律与合法键/观谓词上，警报前保持原回路行为不变（watch_respond_until_alarm），前缀吻合稳态律当且仅当未报警（watch_quiet_iff_fits），并在最早矛盾步登记（watch_earliest）；由此分离及时转向与过迟崩溃、钟控存活、健康孪生体不可分辨（healthy_twin_indistinguishable、healthy_twin_same_course）与外生流失不可救壁垒、对策不唯一壁垒、双侧粒度壁垒、捕获锁定覆盖、多位点局部性及元伦理防火墙。",
       "declarations": [
         "Becoming.EndogenousDetectionRace.watch_flag_le",
         "Becoming.EndogenousDetectionRace.watch_turns",
@@ -136,6 +137,7 @@
         "Becoming.EndogenousDetectionRace.watch_thin_in_time",
         "Becoming.EndogenousDetectionRace.watch_thin_too_late",
         "Becoming.EndogenousDetectionRace.clock_reading_survives",
+        "Becoming.EndogenousDetectionRace.healthy_twin_indistinguishable",
         "Becoming.EndogenousDetectionRace.healthy_twin_same_course",
         "Becoming.EndogenousDetectionRace.exo_no_rescue",
         "Becoming.EndogenousDetectionRace.remedy_not_identified",
@@ -160,9 +162,9 @@
     },
     {
       "kind": "correspondence",
-      "en": "Part C return-stream provenance (whether an empirical stream comes from an intact stationary UpstreamLaw or a hidden drain) remains a Rule 2 recognition judgment; healthy_twin_same_course proves observation alone never distinguishes a draining world from its healthy twin, and remedy_not_identified proves alarm detection alone does not uniquely identify a corrective action across candidate worlds.",
-      "zh": "丙部回传流之来历（观测流究竟来自稳态系统抑或隐蔽消耗）仍受规则二辨识限制；healthy_twin_same_course 证明单凭观测不能区分流失世界与健康孪生世界，remedy_not_identified 证明仅报警不唯一确定跨世界补救动作。",
-      "witness": "Becoming.EndogenousDetectionRace.healthy_twin_same_course"
+      "en": "Part C return-stream provenance (whether an empirical stream comes from an intact stationary UpstreamLaw or a hidden drain) remains a Rule 2 recognition judgment; healthy_twin_indistinguishable proves for every StrainWorld W and loop L that upstreamOfStrain W and healthyTwin W agree at every step t in auxiliary state, action, and return (with concrete collapse-vs-alarm witness healthy_twin_same_course on wEndo), and remedy_not_identified proves alarm detection alone does not uniquely identify a corrective action across candidate worlds.",
+      "zh": "丙部回传流之来历（观测流究竟来自稳态系统抑或隐蔽消耗）仍受规则二辨识限制；healthy_twin_indistinguishable 对任意 StrainWorld 与回路证明 upstreamOfStrain W 与 healthyTwin W 于每步之辅态、动作与回报均不可分（并由 healthy_twin_same_course 在 wEndo 给出崩溃与同报警实例），remedy_not_identified 证明仅报警不唯一确定跨世界补救动作。",
+      "witness": "Becoming.EndogenousDetectionRace.healthy_twin_indistinguishable"
     },
     {
       "kind": "scope",
@@ -223,6 +225,7 @@
         "Becoming.EndogenousDetectionRace.exo_no_rescue",
         "Becoming.EndogenousDetectionRace.gated_eq_closed",
         "Becoming.EndogenousDetectionRace.grain_two_sided",
+        "Becoming.EndogenousDetectionRace.healthy_twin_indistinguishable",
         "Becoming.EndogenousDetectionRace.healthy_twin_same_course",
         "Becoming.EndogenousDetectionRace.lockout_learner_irrelevant",
         "Becoming.EndogenousDetectionRace.lockout_pure_extract",
@@ -292,6 +295,7 @@
         "Becoming.EndogenousEmergence.emergent_order_firewall",
         "Becoming.EndogenousEmergence.endogenous_emergence_sufficiency",
         "Becoming.EndogenousEmergence.item12_endogenous_emergence_and_oplax_master_bridge",
+        "Becoming.EndogenousEmergence.wholeArchitecture_oplax_guarded_bridge",
         "Becoming.EndogenousEmergence.one_probe_universal_insufficiency",
         "Becoming.EndogenousEmergence.silent_cliff_universal_collapse",
         "Becoming.EndogenousEmergence.thin_strain_band_universal_collapse",

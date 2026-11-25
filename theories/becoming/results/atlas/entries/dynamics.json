@@ -44458,9 +44458,11 @@
       "Becoming.EndogenousEmergence.one_probe_universal_insufficiency",
       "Becoming.EndogenousEmergence.thin_strain_band_universal_collapse",
       "Becoming.EndogenousEmergence.item12_endogenous_emergence_and_oplax_master_bridge",
+      "Becoming.EndogenousEmergence.wholeArchitecture_oplax_guarded_bridge",
       "Becoming.EndogenousEmergence.runToFlatSpanFrom_guarded_oplax_sound",
       "Becoming.EndogenousDetectionRace.watch_quiet_iff_fits",
       "Becoming.EndogenousDetectionRace.watch_earliest",
+      "Becoming.EndogenousDetectionRace.healthy_twin_indistinguishable",
       "Becoming.EndogenousDetectionRace.healthy_twin_same_course",
       "Becoming.EndogenousDetectionRace.remedy_not_identified",
       "Becoming.EndogenousDetectionRace.watch_thin_in_time",
@@ -44534,7 +44536,7 @@
         "source": "theories/becoming/results/records/endogenous-detection-before-capture-lock.md#does-not-show--未表明"
       },
       {
-        "en": "Part C return-stream provenance (whether an empirical stream comes from an intact stationary UpstreamLaw or a hidden drain) remains a Rule 2 recognition judgment; healthy_twin_same_course proves observation alone never distinguishes a draining world from its healthy twin, and remedy_not_identified proves alarm detection alone does not uniquely identify a corrective action across candidate worlds.",
+        "en": "Part C return-stream provenance (whether an empirical stream comes from an intact stationary UpstreamLaw or a hidden drain) remains a Rule 2 recognition judgment; healthy_twin_indistinguishable proves for every StrainWorld W and loop L that upstreamOfStrain W and healthyTwin W agree at every step t in auxiliary state, action, and return (with concrete collapse-vs-alarm witness healthy_twin_same_course on wEndo), and remedy_not_identified proves alarm detection alone does not uniquely identify a corrective action across candidate worlds.",
         "source": "theories/becoming/results/records/endogenous-detection-before-capture-lock.md#does-not-show--未表明"
       },
       {

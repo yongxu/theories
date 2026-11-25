@@ -7,7 +7,7 @@
   "formal_reuse_edges": 1466,
   "total_edges": 7685,
   "formal_reuse_lean_verified": false,
-  "warning": "Non-Lean-verified record graph: 0 of 3372 nodes are atlas entities (dynamics, exits, transitions, tests, premises, correspondences live in atlas.json and meet this graph through records and chapter-section anchors), and all 1466 formal-reuse edges are declared in record metadata without Lean proof-term verification (for Lean-checked theorem connectivity and proof-use dependencies, see THEOREM-CONNECTIVITY.json and theories/becoming/results/data/proof-uses/)."
+  "warning": "Non-Lean-verified record graph: 0 of 3372 nodes are atlas entities (dynamics, exits, transitions, tests, premises, correspondences live in atlas.json and meet this graph through records and chapter-section anchors), and all 1466 formal-reuse edges are declared in record metadata without Lean proof-term verification (for Lean-checked theorem connectivity and proof-use dependencies, see THEOREM-CONNECTIVITY.json and theories/becoming/results/atlas/proof-uses/)."
  },
  "classified_total": 4116,
  "regions": {

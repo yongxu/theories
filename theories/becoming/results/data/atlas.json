@@ -65803,6 +65803,13 @@
     ],
     "used_by": [
      {
+      "used": "Becoming.MasterSpine.whole_architecture_viable_and_coupled",
+      "dynamic": "endogenous-detection-before-capture-lock",
+      "in": [
+       "Becoming.EndogenousEmergence.wholeArchitecture_oplax_guarded_bridge"
+      ]
+     },
+     {
       "used": "Becoming.MasterSpine.masterSpine_cannot_entail_unrestricted",
       "dynamic": "six-seam-alignment-loop",
       "in": [
@@ -66458,6 +66465,13 @@
       "in": [
        "Becoming.DoubleKernel.guarded_oplax_sound",
        "Becoming.DoubleKernel.strict_vs_guarded_separation_witness"
+      ]
+     },
+     {
+      "used": "Becoming.OplaxHistory.span_step_grammar_lumping",
+      "dynamic": "endogenous-detection-before-capture-lock",
+      "in": [
+       "Becoming.EndogenousEmergence.wholeArchitecture_oplax_guarded_bridge"
       ]
      },
      {
@@ -67447,9 +67461,11 @@
     "Becoming.EndogenousEmergence.one_probe_universal_insufficiency",
     "Becoming.EndogenousEmergence.thin_strain_band_universal_collapse",
     "Becoming.EndogenousEmergence.item12_endogenous_emergence_and_oplax_master_bridge",
+    "Becoming.EndogenousEmergence.wholeArchitecture_oplax_guarded_bridge",
     "Becoming.EndogenousEmergence.runToFlatSpanFrom_guarded_oplax_sound",
     "Becoming.EndogenousDetectionRace.watch_quiet_iff_fits",
     "Becoming.EndogenousDetectionRace.watch_earliest",
+    "Becoming.EndogenousDetectionRace.healthy_twin_indistinguishable",
     "Becoming.EndogenousDetectionRace.healthy_twin_same_course",
     "Becoming.EndogenousDetectionRace.remedy_not_identified",
     "Becoming.EndogenousDetectionRace.watch_thin_in_time",
@@ -67548,7 +67564,7 @@
      "source": "theories/becoming/results/records/endogenous-detection-before-capture-lock.md#does-not-show--未表明"
     },
     {
-     "en": "Part C return-stream provenance (whether an empirical stream comes from an intact stationary UpstreamLaw or a hidden drain) remains a Rule 2 recognition judgment; healthy_twin_same_course proves observation alone never distinguishes a draining world from its healthy twin, and remedy_not_identified proves alarm detection alone does not uniquely identify a corrective action across candidate worlds.",
+     "en": "Part C return-stream provenance (whether an empirical stream comes from an intact stationary UpstreamLaw or a hidden drain) remains a Rule 2 recognition judgment; healthy_twin_indistinguishable proves for every StrainWorld W and loop L that upstreamOfStrain W and healthyTwin W agree at every step t in auxiliary state, action, and return (with concrete collapse-vs-alarm witness healthy_twin_same_course on wEndo), and remedy_not_identified proves alarm detection alone does not uniquely identify a corrective action across candidate worlds.",
      "source": "theories/becoming/results/records/endogenous-detection-before-capture-lock.md#does-not-show--未表明"
     },
     {
@@ -67588,7 +67604,7 @@
     }
    ],
    "uses_between_proofs": {
-    "read": 41,
+    "read": 43,
     "uses": [
      {
       "dynamic": "readers-drawn-from-the-selected",
@@ -67628,9 +67644,23 @@
      },
      {
       "dynamic": "whole-becoming-master-spine",
+      "used": "Becoming.MasterSpine.whole_architecture_viable_and_coupled",
+      "in": [
+       "Becoming.EndogenousEmergence.wholeArchitecture_oplax_guarded_bridge"
+      ]
+     },
+     {
+      "dynamic": "whole-becoming-master-spine",
       "used": "Becoming.MasterSpine.wholeArchitecture_cannot_entail_unrestricted",
       "in": [
        "Becoming.EndogenousEmergence.item12_endogenous_emergence_and_oplax_master_bridge"
+      ]
+     },
+     {
+      "dynamic": "oplax-history-comparison-and-relational-loss",
+      "used": "Becoming.OplaxHistory.span_step_grammar_lumping",
+      "in": [
+       "Becoming.EndogenousEmergence.wholeArchitecture_oplax_guarded_bridge"
       ]
      },
      {
@@ -67652,6 +67682,13 @@
       "used": "Becoming.CausalConeDownstream.causal_cone_metaethical_firewall",
       "in": [
        "Becoming.EndogenousDetectionRace.watch_registration_metaethical_firewall"
+      ]
+     },
+     {
+      "dynamic": "causal-cone-downstream-impossibility",
+      "used": "Becoming.CausalConeDownstream.coneOrbit_proj_eq_upOrbit",
+      "in": [
+       "Becoming.EndogenousDetectionRace.healthy_twin_indistinguishable"
       ]
      }
     ],
@@ -67724,6 +67761,16 @@
       ],
       "chain": [
        "Becoming.EndogenousEmergence.item12_endogenous_emergence_and_oplax_master_bridge",
+       "Becoming.EndogenousEmergence.witnessArchitecture_sensory_fiber_split",
+       "Becoming.MasterSpine.WholeArchitecture.rOp_kernel",
+       "Becoming.OpenComposition.close_contract_kernel"
+      ]
+     },
+     {
+      "dynamics": [
+       "open-interface-composition-and-replacement"
+      ],
+      "chain": [
        "Becoming.EndogenousEmergence.wholeArchitecture_oplax_guarded_bridge",
        "Becoming.MasterSpine.WholeArchitecture.rOp_kernel",
        "Becoming.OpenComposition.close_contract_kernel"
@@ -67775,9 +67822,9 @@
        "whole-becoming-master-spine"
       ],
       "chain": [
-       "Becoming.EndogenousEmergence.item12_endogenous_emergence_and_oplax_master_bridge",
        "Becoming.EndogenousEmergence.wholeArchitecture_oplax_guarded_bridge",
-       "Becoming.MasterSpine.whole_architecture_viable_and_coupled"
+       "Becoming.MasterSpine.WholeArchitecture.rOp_kernel",
+       "Becoming.MasterSpine.postProbeRun_opInvariants"
       ]
      },
      {
@@ -67788,26 +67835,6 @@
        "Becoming.EndogenousEmergence.item12_endogenous_emergence_and_oplax_master_bridge",
        "Becoming.EndogenousEmergence.emergent_grammar_lumping_and_fiber_split",
        "Becoming.OplaxHistory.fiberSplit_refutes_macro_viability_soundness"
-      ]
-     },
-     {
-      "dynamics": [
-       "oplax-history-comparison-and-relational-loss"
-      ],
-      "chain": [
-       "Becoming.EndogenousEmergence.item12_endogenous_emergence_and_oplax_master_bridge",
-       "Becoming.EndogenousEmergence.emergent_grammar_lumping_and_fiber_split",
-       "Becoming.OplaxHistory.span_step_grammar_lumping"
-      ]
-     },
-     {
-      "dynamics": [
-       "causal-cone-downstream-impossibility"
-      ],
-      "chain": [
-       "Becoming.EndogenousDetectionRace.healthy_twin_same_course",
-       "Becoming.EndogenousDetectionRace.healthy_twin_indistinguishable",
-       "Becoming.CausalConeDownstream.coneOrbit_proj_eq_upOrbit"
       ]
      },
      {
@@ -69131,6 +69158,13 @@
       "dynamic": "six-seam-alignment-loop",
       "in": [
        "Becoming.SeamLoop.seamLoop_metaethical_firewall"
+      ]
+     },
+     {
+      "used": "Becoming.CausalConeDownstream.coneOrbit_proj_eq_upOrbit",
+      "dynamic": "endogenous-detection-before-capture-lock",
+      "in": [
+       "Becoming.EndogenousDetectionRace.healthy_twin_indistinguishable"
       ]
      },
      {

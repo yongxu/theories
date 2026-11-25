@@ -77,7 +77,7 @@
     },
     {
       "kind": "non-implication",
-      "en": "Purely dynamical invariants leave unrestricted ethical significance unforced: masterSpine_cannot_entail_unrestricted holds unconditionally on every dynamical law of MasterSpine."
+      "en": "Purely dynamical invariants leave unrestricted ethical significance unforced: wholeArchitecture_cannot_entail_unrestricted holds unconditionally for WholeArchitectureViableProp on any WholeArchitecture, while generic masterSpine_cannot_entail_unrestricted holds for any MasterLaw satisfied by some witness d (holds : MasterLaw d)."
     }
   ],
   "counterexamples": [

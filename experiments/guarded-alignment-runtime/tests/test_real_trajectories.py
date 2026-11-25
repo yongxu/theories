@@ -158,12 +158,25 @@ class TestRealAuditLedger(unittest.TestCase):
         required = {
             "premise_id", "bucket", "n_obs", "refuted_at", "refuted_before_collapse",
             "first_fleet_collapse_step_id", "bonferroni_refuted", "max_e", "terminal_e", "vacuous",
+            "runs_eligible", "runs_with_event", "run_level_event_wilson_upper",
         }
         for st in self.ledger["real_trajectory_summary"]["streams"]:
             self.assertTrue(required <= set(st), msg=st["premise_id"])
             self.assertEqual(st["bucket"] == "ONLINE_REFUTED", st["refuted_at"] is not None)
             if st["bonferroni_refuted"]:
                 self.assertEqual(st["bucket"], "ONLINE_REFUTED")
+
+    def test_clustered_step_wilson_qualified_with_run_level_bound(self) -> None:
+        unr = [
+            p for p in self.ledger["premises"]
+            if p["bucket"] == "UNREFUTED_WITH_SLACK" and p["n_observations"] > 0
+        ]
+        self.assertTrue(unr)
+        for p in unr:
+            margin = p["margin_to_flip"]
+            self.assertIn("unclustered step-level Wilson 95% upper", margin, msg=p["premise_id"])
+            self.assertIn("clustered runs; run-level any-event", margin, msg=p["premise_id"])
+            self.assertIn("run Wilson 95% upper", margin, msg=p["premise_id"])
 
     def test_hazard_refutation_never_precedes_collapse(self) -> None:
         for st in self.ledger["real_trajectory_summary"]["streams"]:
