@@ -61,7 +61,7 @@ _DECL_NAME_RE = re.compile(
     r"\b(?:theorem|lemma|def|structure|inductive)\s+((?:«[^»\n]+»|[\w\'.])+)"
 )
 _DECL_MODS = r"(?:@\[[^\]]+\]\s+|(?:protected|local|scoped|noncomputable|partial|unsafe)\s+)*"
-_LEAN_TOKEN = r"(?:«[^»\n]+»|[\w\'.])+"
+_LEAN_TOKEN = r"(?:«[^»\n]+»|[\w\'.!?])+"
 _SCOPE_KW_LOOKAHEAD = (
     r"(?!(?:namespace|section|end|theorem|lemma|def|abbrev|structure|inductive|class|"
     r"instance|axiom|opaque|open|variable|universe|import|private|protected|local|scoped|"
@@ -87,11 +87,11 @@ _NEXT_DECL_BOUNDARY_RE = re.compile(
     r"\n[ \t]*(?:@\[[^\]]+\]\s+|(?:protected|private|local|scoped|noncomputable|partial|unsafe)\s+)*"
     r"(?:theorem|lemma|def|abbrev|structure|inductive|class|instance|axiom|opaque|namespace|section|end)\b"
 )
-_LEAN_IDENT_RE = re.compile(r"(?:«[^»\n]+»|[\w']+)(?:\.(?:«[^»\n]+»|[\w']+))*")
-_BINDER_IDENT_RE = re.compile(r"(?:«[^»\n]+»|[\w']+)")
+_LEAN_IDENT_RE = re.compile(r"(?:«[^»\n]+»|[\w\'!?]+)(?:\.(?:«[^»\n]+»|[\w\'!?]+))*")
+_BINDER_IDENT_RE = re.compile(r"(?:«[^»\n]+»|[\w\'!?]+)")
 _FUN_KW_RE = re.compile(r"(?<![\w.\'«»])(?:fun|λ)(?=\s|\()")
 _ANY_AXIOM_DECL_RE = re.compile(
-    r"(?<![\w.'«»])axiom\s+(" + _LEAN_TOKEN + r")(?=\s|[:(\[{⦃]|$)"
+    r"«[^»\n]*»|(?<![\w.'!?«»])axiom\s+((?:«[^»\n]+»|[^\s:()\[\]{}⟨⟩⦃⦄,;«»])+)(?=\s|[:(\[{⦃]|$)"
 )
 _MODIFIER_LINE_RE = re.compile(
     r"^(?:@\[[^\]]+\]|private|protected|local|scoped|noncomputable|partial|unsafe|"
@@ -125,7 +125,7 @@ _IMPORT_RE = re.compile(
     r"^\s*(?:public\s+|private\s+)?(?:meta\s+)?import\s+(?:all\s+)?([A-Za-z0-9_.]+)",
     re.M,
 )
-_IDENT_CONT = set("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_\'.")
+_IDENT_CONT = set("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_\'.!?")
 _COMPOUND_NEXT = ("→", "->", "∧", "∨", "↔", "/\\", "\\/", "=", "≠")
 
 
@@ -586,6 +586,8 @@ def _find_missing_source_decls(
                 missing.append(f"{mod_name}:{fq_name}")
     if source_axioms_out is not None:
         for axm in _ANY_AXIOM_DECL_RE.finditer(stripped_src):
+            if axm.group(1) is None:
+                continue
             tok = ".".join(_split_lean_name(axm.group(1)))
             if tok not in source_axioms_out and not any(k.endswith("." + tok) for k in source_axioms_out):
                 source_axioms_out[tok] = ["<source-axiom>"]
@@ -1320,15 +1322,71 @@ def _at_call_stop(code_only: str, pos: int, lambda_mode: bool = False) -> bool:
     return False
 
 
-def _iter_anchor_call_arg_spans(code_only: str, start: int) -> list[tuple[int, int]]:
+_ANCHOR_WRAPPER_EXPR_INTRODUCERS = frozenset(
+    {
+        "by",
+        "exact",
+        "have",
+        "let",
+        "show",
+        "in",
+        "then",
+        "else",
+        "return",
+        "do",
+        "from",
+        "not",
+        "where",
+        "with",
+    }
+)
+
+
+def _count_anchor_wrapper_parens(code_only: str, head_start: int) -> int:
+    """Count unmatched `(` wrapping an anchor partial application rather than an outer call arg."""
+    open_count = 0
+    idx = head_start - 1
+    while idx >= 0:
+        if code_only[idx].isspace():
+            idx -= 1
+            continue
+        if code_only[idx] == "(":
+            open_count += 1
+            idx -= 1
+            continue
+        break
+    if open_count == 0:
+        return 0
+    prev = idx
+    if prev >= 0 and (code_only[prev] in _IDENT_CONT or code_only[prev] in "»)]}⟩⦄"):
+        w_start = prev
+        while w_start > 0 and code_only[w_start - 1] in _IDENT_CONT:
+            w_start -= 1
+        word = code_only[w_start : prev + 1]
+        if code_only[prev] in _IDENT_CONT and word in _ANCHOR_WRAPPER_EXPR_INTRODUCERS:
+            return open_count
+        return open_count - 1
+    return open_count
+
+
+def _iter_anchor_call_arg_spans(
+    code_only: str,
+    start: int,
+    max_close_wrappers: int = 0,
+) -> list[tuple[int, int]]:
     """Extract direct curried argument spans `[start, end)` following a firewall anchor call."""
     nd = _NEXT_DECL_BOUNDARY_RE.search(code_only, start)
     end_limit = nd.start() if nd else len(code_only)
     args: list[tuple[int, int]] = []
+    wrappers_left = max_close_wrappers
     pos = start
     while pos < end_limit:
         while pos < end_limit and code_only[pos].isspace():
             pos += 1
+        if pos < end_limit and code_only[pos] == ")" and wrappers_left > 0:
+            wrappers_left -= 1
+            pos += 1
+            continue
         if pos < end_limit and code_only.startswith("<|", pos):
             pos += 2
             continue
@@ -1401,7 +1459,7 @@ def _split_named_arg(code_only: str, start: int, end: int) -> tuple[str, int, in
     bm = _BINDER_IDENT_RE.match(code_only, pos)
     if bm is None or bm.end() >= end:
         return None
-    name = bm.group(0)
+    name = ".".join(_split_lean_name(bm.group(0)))
     pos = bm.end()
     while pos < end and code_only[pos].isspace():
         pos += 1
@@ -1428,9 +1486,16 @@ def _extract_anchor_law_arg_span(
     while k >= 0 and (code_only[k] in _IDENT_CONT or code_only[k] in "«»"):
         k -= 1
     at_prefixed = k >= 0 and code_only[k] == "@"
+    head_start = k if at_prefixed else k + 1
+    call_start = am_end + 1 if am_end < len(code_only) and code_only[am_end] == "»" else am_end
+    wrapper_parens = _count_anchor_wrapper_parens(code_only, head_start)
     remaining = list(all_params if at_prefixed else explicit_params)
     bound: dict[str, tuple[int, int]] = {}
-    for a_start, a_end in _iter_anchor_call_arg_spans(code_only, am_end):
+    for a_start, a_end in _iter_anchor_call_arg_spans(
+        code_only,
+        call_start,
+        max_close_wrappers=wrapper_parens,
+    ):
         opener = code_only[a_start]
         if opener in ("{", "⦃") and not at_prefixed:
             inner_s, inner_e = _unwrap_span_parens(code_only, a_start + 1, a_end - 1)

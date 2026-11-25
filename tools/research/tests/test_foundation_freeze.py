@@ -1656,6 +1656,125 @@ class FoundationFreezeVerifierTest(unittest.TestCase):
         self.assertFalse(any(p.search("K6EthicsFirewallProp () () honestLaw ∧ ((fun _ => True) false)") for p in pats))
         self.assertTrue(pats[1].search("K6EthicsFirewallProp () () (MasterLaw := fun _ => True)"))
 
+    def test_r13_bang_axiom_rejected_and_guillemet_axiom_ident_allowed(self) -> None:
+        with tempfile.TemporaryDirectory(prefix="freeze-r13-bangax-") as tmp:
+            root = Path(tmp)
+            spec = _build_synthetic_repo(root, post_surgery_clean=True)
+            seam_path = root / spec["flagship_lean_files"][1]
+            seam_orig = seam_path.read_text(encoding="utf-8")
+            verif_path = root / spec["paths"]["core_verification"]
+
+            seam_bad = seam_orig.replace(
+                "\nend Becoming.SeamLoop",
+                "\nset_option autoImplicit false in private axiom hidden! : False\ntheorem published : False := hidden!\nend Becoming.SeamLoop",
+            )
+            _write_text(seam_path, seam_bad)
+            verif = json.loads(verif_path.read_text(encoding="utf-8"))
+            verif["source_sha256"]["Becoming.SeamLoop"] = _sha256(seam_bad)
+            for me in verif["modules"]:
+                if me["module"] == "Becoming.SeamLoop":
+                    me["declarations"].append({"kind": "theorem", "name": "Becoming.SeamLoop.published"})
+                    me["axiom_dependencies"]["Becoming.SeamLoop.published"] = []
+                    me["theorems"] += 1
+            _write_json(verif_path, verif)
+            rep_bad = cff.evaluate_freeze(root, strict_post_surgery=False)
+            self.assertFalse(rep_bad["base_invariants_ok"])
+            self.assertGreaterEqual(rep_bad["tier_a_core"]["nonempty_authored_axioms_count"], 1)
+
+            seam_ok = seam_orig.replace(
+                "\nend Becoming.SeamLoop",
+                "\ndef «an axiom example name» : Nat := 0\nend Becoming.SeamLoop",
+            )
+            _write_text(seam_path, seam_ok)
+            verif = json.loads(verif_path.read_text(encoding="utf-8"))
+            verif["source_sha256"]["Becoming.SeamLoop"] = _sha256(seam_ok)
+            for me in verif["modules"]:
+                if me["module"] == "Becoming.SeamLoop":
+                    me["declarations"] = [d for d in me["declarations"] if d["name"] != "Becoming.SeamLoop.published"]
+                    me["declarations"].append({"kind": "def", "name": "Becoming.SeamLoop.«an axiom example name»"})
+                    me["axiom_dependencies"].pop("Becoming.SeamLoop.published", None)
+                    me["axiom_dependencies"]["Becoming.SeamLoop.«an axiom example name»"] = []
+                    me["theorems"] -= 1
+            _write_json(verif_path, verif)
+            rep_ok = cff.evaluate_freeze(root, strict_post_surgery=False)
+            self.assertTrue(rep_ok["base_invariants_ok"], rep_ok)
+            self.assertEqual(rep_ok["tier_a_core"]["nonempty_authored_axioms_count"], 0)
+
+    def test_r13_guillemet_named_law_and_parenthesized_partial_call_caught(self) -> None:
+        with tempfile.TemporaryDirectory(prefix="freeze-r13-partwrap-") as tmp:
+            root = Path(tmp)
+            spec = _build_synthetic_repo(root, post_surgery_clean=True)
+            ms_path = root / spec["flagship_lean_files"][0]
+            ms_orig = ms_path.read_text(encoding="utf-8")
+            verif_path = root / spec["paths"]["core_verification"]
+
+            for name, expr in (
+                ("fwGuilNamed", "K6EthicsFirewallProp () () («MasterLaw» := fun _ => True)"),
+                ("fwPartWrap", "(K6EthicsFirewallProp () () (D := Unit)) (fun _ => True)"),
+            ):
+                ms_bad = ms_orig.replace("\nend Becoming.MasterSpine", f"\ndef {name} : Prop := {expr}\nend Becoming.MasterSpine")
+                _write_text(ms_path, ms_bad)
+                verif = json.loads(verif_path.read_text(encoding="utf-8"))
+                verif["source_sha256"]["Becoming.MasterSpine"] = _sha256(ms_bad)
+                for me in verif["modules"]:
+                    if me["module"] == "Becoming.MasterSpine":
+                        me["declarations"] = [d for d in me["declarations"] if not d["name"].startswith("Becoming.MasterSpine.fw")]
+                        me["declarations"].append({"kind": "def", "name": f"Becoming.MasterSpine.{name}"})
+                        me["axiom_dependencies"][f"Becoming.MasterSpine.{name}"] = []
+                _write_json(verif_path, verif)
+                rep_bad = cff.evaluate_freeze(root, strict_post_surgery=True)
+                self.assertFalse(rep_bad["ok"], name)
+                self.assertEqual(rep_bad["flagship_scan"]["hollow_firewall_hits_total"], 1, name)
+
+            ms_ok = ms_orig.replace(
+                "\nend Becoming.MasterSpine",
+                "\ndef fwOuterCtrl : Prop := outerFn (K6EthicsFirewallProp () ()) (fun _ => True)\nend Becoming.MasterSpine",
+            )
+            _write_text(ms_path, ms_ok)
+            verif = json.loads(verif_path.read_text(encoding="utf-8"))
+            verif["source_sha256"]["Becoming.MasterSpine"] = _sha256(ms_ok)
+            for me in verif["modules"]:
+                if me["module"] == "Becoming.MasterSpine":
+                    me["declarations"] = [d for d in me["declarations"] if not d["name"].startswith("Becoming.MasterSpine.fw")]
+                    me["declarations"].append({"kind": "def", "name": "Becoming.MasterSpine.fwOuterCtrl"})
+                    me["axiom_dependencies"]["Becoming.MasterSpine.fwOuterCtrl"] = []
+            _write_json(verif_path, verif)
+            rep_ok = cff.evaluate_freeze(root, strict_post_surgery=True)
+            self.assertTrue(rep_ok["ok"], rep_ok)
+            self.assertEqual(rep_ok["flagship_scan"]["hollow_firewall_hits_total"], 0)
+
+    def test_r13_json_spec_allows_paren_conjunction_and_still_stops_top_level_and(self) -> None:
+        spec_live = json.loads(SPEC_PATH.read_text(encoding="utf-8"))
+        bar2 = next(b for b in spec_live["freeze_bar"] if b["id"] == "bar_2_subtraction_honesty_surgery")
+        pats = [re.compile(p, re.S) for p in bar2["hollow_firewall_patterns"]]
+        self.assertTrue(pats[1].search("K6EthicsFirewallProp (True ∧ True) () (D := Unit) (fun _ => True)"))
+        self.assertTrue(pats[1].search("(K6EthicsFirewallProp () () (D := Unit)) (fun _ => True)"))
+        self.assertTrue(pats[1].search("K6EthicsFirewallProp () () («MasterLaw» := fun _ => True)"))
+        self.assertFalse(any(p.search("K6EthicsFirewallProp () () honestLaw ∧ ((fun _ => True) false)") for p in pats))
+
+    def test_r13_parenthesized_conjunction_runtime_caught(self) -> None:
+        with tempfile.TemporaryDirectory(prefix="freeze-r13-pand-") as tmp:
+            root = Path(tmp)
+            spec = _build_synthetic_repo(root, post_surgery_clean=True)
+            ms_path = root / spec["flagship_lean_files"][0]
+            ms_orig = ms_path.read_text(encoding="utf-8")
+            ms_bad = ms_orig.replace(
+                "\nend Becoming.MasterSpine",
+                "\ndef fwParenAnd : Prop := K6EthicsFirewallProp (True ∧ True) () (D := Unit) (fun _ => True)\nend Becoming.MasterSpine",
+            )
+            _write_text(ms_path, ms_bad)
+            verif_path = root / spec["paths"]["core_verification"]
+            verif = json.loads(verif_path.read_text(encoding="utf-8"))
+            verif["source_sha256"]["Becoming.MasterSpine"] = _sha256(ms_bad)
+            for me in verif["modules"]:
+                if me["module"] == "Becoming.MasterSpine":
+                    me["declarations"].append({"kind": "def", "name": "Becoming.MasterSpine.fwParenAnd"})
+                    me["axiom_dependencies"]["Becoming.MasterSpine.fwParenAnd"] = []
+            _write_json(verif_path, verif)
+            rep = cff.evaluate_freeze(root, strict_post_surgery=True)
+            self.assertFalse(rep["ok"], rep)
+            self.assertEqual(rep["flagship_scan"]["hollow_firewall_hits_total"], 1)
+
 
 if __name__ == "__main__":
     unittest.main()
