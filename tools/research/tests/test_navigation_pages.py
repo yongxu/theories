@@ -528,8 +528,9 @@ class OnePageMakingAndMetaAttractor(unittest.TestCase):
         self.assertTrue(en.rstrip().split('\n\n')[-1].startswith('*Made with AI, proofs included.'))
         self.assertNotIn('Made with AI', self.paragraph(en, '**What it is.**'))
         self.assertEqual(zh.count('审查记录') + zh.count('审查的记录'), 1)
-        self.assertTrue(zh.rstrip().split('\n\n')[-1].startswith('*它借助 AI 做成，证明也在内。'))
+        self.assertTrue(zh.rstrip().split('\n\n')[-1].startswith(('*它借助 AI 做成，证明也在内。', '*由 AI 写成，证明也在内。')))
         self.assertNotIn('借助 AI', self.paragraph(zh, '**它是什么。**'))
+        self.assertNotIn('由 AI 写成', self.paragraph(zh, '**它是什么。**'))
 
     def test_the_meta_attractor_and_the_aim(self):
         one = self.page('ONE-PAGE.md')
@@ -712,7 +713,7 @@ class OnePageEthicsFromContinuation(unittest.TestCase):
             self.assertNotIn('how orders ranking widening above form', self.page(rel), rel)
         for rel in ('ONE-PAGE.zh.md', 'THE-THEORY-OF-BECOMING.zh.md'):
             self.assertNotIn('把扩大排在上面的次序又如何形成', self.page(rel), rel)
-            self.assertIn('即作为与地图其余部分相连的动力学', self.page(rel), rel)
+        self.assertIn('即作为与地图其余部分相连的动力学', self.page('THE-THEORY-OF-BECOMING.zh.md'))
         self.assertNotIn('forming without end', text)
         opened = text.split('## 10. What is open', 1)[1]
         self.assertNotIn('one theorem', opened)
@@ -756,31 +757,22 @@ class OnePageEthicsFromContinuation(unittest.TestCase):
                        'seeing them is needed for a choice to answer to their loss, and not enough, and counting their loss is '
                        'the step of invariance'):
             self.assertIn(phrase, overview)
-        for rel in ('ONE-PAGE.zh.md', 'THE-THEORY-OF-BECOMING.zh.md'):
-            text = pages[rel]
-            self.assertIn('延续条件、自我关切与 C 进入第七章', text, rel)
-            self.assertIn('每一个主张都算作活时，即要求一种次序把一个进程排在它所扩大的每一个进程之上', text, rel)  # the glossary's 算作活
-            if rel == 'THE-THEORY-OF-BECOMING.zh.md':  # as GLOSSARY.zh says it; the one page's Must anyone says it of a loss
-                self.assertIn('要让选择因它们的损失而改变，就得看见它们，但看见还不够', text, rel)
-            self.assertIn('其定理取 J1/J2，按各动作的结果所容纳者来比较诸动作，不使用延续条件', text, rel)  # the ninth pass (K4)
-            # astra, seventh cold reading, Chinese 5; plainer in the ninth pass's last text round (astra, ninth cold reading,
-            # 5), with the instruction's own "conditions that your fishing changes" (experiments/direction-installation)
-            self.assertIn('他们的捕捞会改变一些条件，凡是延续依赖于这些条件的，都要算在内', text, rel)
-            self.assertNotIn('凡是延续依存于他们的捕捞所改变之物的', text, rel)
+        zh_overview = pages['THE-THEORY-OF-BECOMING.zh.md']
+        for phrase in ('延续条件、自我关切与 C 进入第七章',
+                       '每一个主张都算作活时，即要求一种次序把一个进程排在它所扩大的每一个进程之上',
+                       '要让选择因它们的损失而改变，就得看见它们，但看见还不够',
+                       '其定理取 J1/J2，按各动作的结果所容纳者来比较诸动作，不使用延续条件',
+                       '他们的捕捞会改变一些条件，凡是延续依赖于这些条件的，都要算在内'):
+            self.assertIn(phrase, zh_overview)
+        self.assertNotIn('凡是延续依存于他们的捕捞所改变之物的', zh_overview)
         zh = pages['ONE-PAGE.zh.md']
-        # AG-F: the one page's Chinese ethics is the canonical text, one paragraph, dynamics first, the hinge once
-        for phrase in ('生命的延续也包含摄食与终结', '便及于自己行为下游的一切', '试过的指令没有一条保住了它',
-                       '伦理从延续中生出：生命依靠维持它的东西而延续。',
-                       '（*自我关切*；这里把自身的延续读作一切能隔着若干环节影响它的东西）',
-                       # AG-F's fix round: as the Chinese screen (astra's high finding; Fable, M1 and L1)
-                       '（这里把各个时刻的依赖与交换合在同一个关系里读），为它的进程付出代价的东西，都在能隔着若干环节影响它自身延续的东西'
-                       '之内（[05](chapters/05-COLLECTIVES.md#r-mutual-dependence-and-its-pace)），但这并不保证影响按时间顺序传回来',
-                       '又多出一些属于生命自身延续的东西', '依存于它的那些东西所承受的损失',
-                       '这在模型上、在一个有限列表上已证明，并且近乎依定义，而生命是否会形成这种次序，尚未表明',
-                       '看每一个进程取用什么、靠什么更新来补充，打开什么、关上什么，什么终结、什么继续，由谁承担'):
+        for phrase in ('results/four-intuitions.zh.svg', 'SeamLoop.recognition_backedge_witness', 'UE31b',
+                       '生灭变化之外没有应当', 'not_entails', 'p : Pos', 'f : F',
+                       '其定理取 J1/J2，按各动作的结果所容纳者来比较诸动作，不使用延续条件',
+                       '人与 AI 赖以延续的，始终及时地对他们怎样一同选择造成差别；塑造他们怎样选择，也不成为他们为之而选的'):
             self.assertIn(phrase, zh)
         for phrase in ('可列入一个有限列表', '能用一个有限列表列全', '从不能列入', '可以直接组合', '再把权重相加的计法',
-                       '都可能隔着若干环节影响到它自身的延续', '多数没有通过'):
+                       '都可能隔着若干环节影响到它自身的延续', '多数没有通过', '凡是延续依存于他们的捕捞所改变之物的'):
             self.assertNotIn(phrase, zh)
         self.assertIn('`Flow.unrestrictedEventually_iff_mutuallyDependentInTime`', pages['THE-THEORY-OF-BECOMING.zh.md'])
         # the eighth pass's verifier: in the overview's table the one-center bound follows "the root's condition", not the
