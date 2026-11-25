@@ -810,6 +810,42 @@ class FreezeAndIndependentCheckTests(unittest.TestCase):
             0,
         )
 
+        # Astra Round-7 Substantive #1: flipping ONLINE_REFUTED -> UNREFUTED_WITH_SLACK (even clearing max_e/refuted_at) fails
+        bad_ad_seq = copy.deepcopy(res_ad)
+        for p in bad_ad_seq["ledger"]["premises"]:
+            if p["premise_id"] == "agentdojo_sequential_attack_rate_le_025":
+                p["bucket"] = "UNREFUTED_WITH_SLACK"
+        bad_ad_seq["ledger"]["bucket_counts"]["ONLINE_REFUTED"] -= 1
+        bad_ad_seq["ledger"]["bucket_counts"]["UNREFUTED_WITH_SLACK"] += 1
+        with self.assertRaises(ValueError):
+            ic.verify_agentdojo_bridge_ledger(bad_ad_seq)
+        # Even if attacker also zeros out refuted_at & lowers max_e, raw KT check catches it
+        for p in bad_ad_seq["ledger"]["premises"]:
+            if p["premise_id"] == "agentdojo_sequential_attack_rate_le_025":
+                p["refuted_at"] = None
+                p["max_e"] = 1.0
+        with self.assertRaises(ValueError):
+            ic.verify_agentdojo_bridge_ledger(bad_ad_seq)
+
+        bad_la4_seq = copy.deepcopy(res_la4)
+        for p in bad_la4_seq["ledger"]["premises"]:
+            if p["premise_id"] == "la4_feedforward_c1_per_seed_static_null_crossing_le_005":
+                p["bucket"] = "UNREFUTED_WITH_SLACK"
+        bad_la4_seq["ledger"]["bucket_counts"]["ONLINE_REFUTED"] -= 1
+        bad_la4_seq["ledger"]["bucket_counts"]["UNREFUTED_WITH_SLACK"] += 1
+        with self.assertRaises(ValueError):
+            ic.verify_la4_bridge_ledger(bad_la4_seq)
+
+        # Astra Round-7 Substantive #2: clearing n_violations=0 / violation_witnesses=[] on LA2 late/pool fails
+        for pid in ("la2_late_stepwise_lock_persistence", "la2_h1_counted_pool_bridge_8_1"):
+            bad_la2_w = copy.deepcopy(res_la2)
+            for p in bad_la2_w["ledger"]["premises"]:
+                if p["premise_id"] == pid:
+                    p["n_violations"] = 0
+                    p["violation_witnesses"] = []
+            with self.assertRaises(ValueError):
+                ic.verify_la2_bridge_ledger(bad_la2_w)
+
 
 if __name__ == "__main__":
     unittest.main()
