@@ -64606,7 +64606,7 @@
     },
     {
      "to": {
-      "en": "full five-grammar unification, U1-U4 sharpness panorama, K6 compatibility, and unconditional Unrestricted non-entailment"
+      "en": "full five-grammar unification, U1-U4 sharpness panorama, K6 compatibility, and Unrestricted non-entailment (given at least one standpoint and one formation)"
      },
      "law": "Becoming.MasterSpine.whole_becoming_master_theorem",
      "edge": {
@@ -64655,7 +64655,7 @@
      "source": "theories/becoming/results/records/whole-becoming-master-spine.md#does-not-show--未表明"
     },
     {
-     "en": "Purely dynamical invariants leave unrestricted ethical significance unforced: masterSpine_cannot_entail_unrestricted holds unconditionally on every dynamical law of MasterSpine.",
+     "en": "Purely dynamical invariants leave unrestricted ethical significance unforced: given at least one standpoint and one formation (p : Pos, f : F), masterSpine_cannot_entail_unrestricted holds on every dynamical law of MasterSpine.",
      "source": "theories/becoming/results/records/whole-becoming-master-spine.md#does-not-show--未表明"
     }
    ],
@@ -68624,7 +68624,7 @@
      "record": "handoff-option-value-and-entry-screening",
      "index": 2,
      "text": {
-      "en": "Aligned-grid Brier gap assumes weights divisible by grid denominator D; three-way static and independent-menu caps assume integer quotas summing within reserve B = 30."
+      "en": "Aligned-grid Brier gap assumes fine and coarse posterior ratios lie on the 1/D grid; three-way static and independent-menu caps assume integer quotas summing within reserve B = 30."
      }
     }
    ],
@@ -69395,12 +69395,12 @@
      "record": "six-seam-alignment-loop",
      "index": 2,
      "text": {
-      "en": "Positive closed-loop transport requires an actual detector-branched controller passing EpochHandoffGate before floor breach; recognition back-edge rescue requires a sound monitor refuting strictly before substrate exhaustion."
+      "en": "Positive closed-loop transport requires an actual detector-branched controller passing EpochHandoffGate before floor breach; recognition back-edge rescue requires a sound monitor refuting strictly before substrate exhaustion plus sufficient post-switch reserve and a floor-preserving safe step."
      }
     }
    ],
    "forbids": {
-    "en": "Assuming an equivalence-invariant certificate can separate agreeing elements that differ on viability, that silent observation matches residual-triggered epoch upgrades, or that closing all six dynamical alignment seams entails unconditional ethical concern."
+    "en": "Assuming an equivalence-invariant certificate can separate agreeing elements that differ on viability, that silent observation matches residual-triggered epoch upgrades, or that linking these cross-seam dynamical bridges entails unrestricted ethical concern."
    },
    "exits": [
     {
@@ -69507,7 +69507,7 @@
      "source": "theories/becoming/results/records/six-seam-alignment-loop.md#does-not-show--未表明"
     },
     {
-     "en": "Does not show that closing all six dynamical alignment seams entails unconditional ethical concern (seamLoop_metaethical_firewall).",
+     "en": "Does not show that linking these cross-seam dynamical bridges entails unrestricted ethical concern for every significance assignment (seamLoop_metaethical_firewall).",
      "source": "theories/becoming/results/records/six-seam-alignment-loop.md#does-not-show--未表明"
     }
    ],

@@ -5,7 +5,7 @@
 
 `premise-recognition-envelope-and-refutability` · **recorded-checked** · theorem · F04 · [record](premise-recognition-envelope-and-refutability.json) · [register](../../../../RESULTS.md)
 
-> Option-value gaps survive bounded L1 table misspecification, graded-slack M-code handoffs trade safety against tight reserve loss, and finite trace monitors split premises into enforced, early-refutable, and cone-unrefutable classes while keeping finite passing runs undecided.
+> Option-value gaps survive bounded L1 table misspecification, graded-slack M-code handoffs trade safety against tight reserve loss, and a three-class premise taxonomy (architectural, online-refutable, and cone-unrefutable) is defined and witnessed while keeping finite passing runs undecided.
 
 <a id="laws--规律"></a>
 ## Laws

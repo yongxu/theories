@@ -21,7 +21,7 @@
 ## Conditions
 
 - Zero-axiom Lean Init core over finite weighted tables with exact boolean equality reflectors (eqO a b = true iff a = b), integer thresholds (k, D), and natural-number reserve range 0..B.
-- Aligned-grid Brier gap assumes weights divisible by grid denominator D; three-way static and independent-menu caps assume integer quotas summing within reserve B = 30.
+- Aligned-grid Brier gap assumes fine and coarse posterior ratios lie on the 1/D grid; three-way static and independent-menu caps assume integer quotas summing within reserve B = 30.
 
 <a id="does-not-show--未表明"></a>
 ## Does not show

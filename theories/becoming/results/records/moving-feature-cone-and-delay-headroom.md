@@ -5,7 +5,7 @@
 
 `moving-feature-cone-and-delay-headroom` · **recorded-checked** · theorem · F01 · [record](moving-feature-cone-and-delay-headroom.json) · [register](../../../../RESULTS.md)
 
-> MovingFeatureCone proves arbitrary-threshold 2D cone equivalences, exact algebraic Schur-Woodbury block reductions, perturbation stability, path inclusions, two-stage rotation relapse, and AlignmentReals delay headroom paired with pre-registered Schur/BBP LDL checks.
+> MovingFeatureCone proves 2D cone equivalences for tau >= 1, exact algebraic Schur-Woodbury block reductions, perturbation stability, path inclusions, two-stage rotation relapse, and AlignmentReals delay headroom paired with pre-registered Schur/BBP LDL checks.
 
 <a id="laws--规律"></a>
 ## Laws

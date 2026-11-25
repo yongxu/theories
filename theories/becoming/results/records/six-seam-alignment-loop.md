@@ -12,27 +12,27 @@
 
 1. Whenever two elements agree under an equivalence relation while differing on a target property, any invariant certificate cannot be both sound and complete; this single bus directly yields OplaxHistory.FiberViabilitySplit, PremiseRecognition.PremiseMonitor, and LabelledRoles.Renewable prefix obstructions. (`Becoming.SeamLoop.agree_refutes_factorizing_cert`, `Becoming.SeamLoop.fiberSplit_via_agree_bus`, `Becoming.SeamLoop.premiseMonitor_via_agree_bus`, `Becoming.SeamLoop.renewable_reading_via_agree_bus`)
    - *Shared laws, by Lean dependency:* no shared law's anchor among the constants its declarations use.
-2. Composing causal-cone noninterference with finite-monitor agreement shows that every sound upstream monitor stays undecided across all finite horizons on any one-way downstream extension, witnessed on a tagged buffered plant. (`Becoming.SeamLoop.causalCone_blocks_upstream_monitor`, `Becoming.SeamLoop.causalCone_upstream_monitor_witness`)
+2. Composing causal-cone noninterference with finite-monitor agreement shows that given a comparison run satisfying the monitored premise and sharing the upstream law, mechanism, disturbance, and initial upstream state, every sound upstream monitor stays undecided across all finite horizons on any one-way downstream extension (witnessed on a tagged buffered plant). (`Becoming.SeamLoop.causalCone_blocks_upstream_monitor`, `Becoming.SeamLoop.causalCone_upstream_monitor_witness`)
    - *Shared laws, by Lean dependency:* no shared law's anchor among the constants its declarations use.
 3. A controller run triggering a gated epoch upgrade transports via RelSpan.mapTrace into epochClosedProcess's viability kernel; on EndogenousSiteDiscoveryWitness, residual detection upgrades at step 2 and preserves both floors eternally while silent observation fails to trigger through step 6 and breaches the new site at step 7. (`Becoming.SeamLoop.epochStep_upgrade_inv`, `Becoming.SeamLoop.detected_upgrade_preserves_epoch_kernel_on_run`, `Becoming.SeamLoop.detectCtrlOrbit_hist`, `Becoming.SeamLoop.detected_upgrade_execution_witness`)
    - *Shared laws, by Lean dependency:* closure; its declarations reach the grammar.
 4. Coarse M-code summaries of an epoch family either breach graded-slack handoff safety, lose at least B/M - sigma safe proposals, or induce a FiberViabilitySplit alongside option-value loss; on UnboundedAscendingEpochsWitness, exact fine handoff separates from M=8, sigma=1 coarsening. (`Becoming.SeamLoop.epochSummary_slack_or_fiberSplit`, `Becoming.SeamLoop.ascendingFamily_gate_iff_le`, `Becoming.SeamLoop.epochSummary_fine_vs_coarse_witness`)
    - *Shared laws, by Lean dependency:* finite runs; its declarations do not reach the grammar.
-5. On a single monitor-controlled closed-loop plant, early reserve-monitor refutation switches into eternal safety whereas any sound observation-only monitor stays undecided through step 3 and lets the same plant collapse, while the combined dynamical seam law preserves the MasterSpine, causal-cone, and performative metaethical firewalls. (`Becoming.SeamLoop.MonitorControlledPlant`, `Becoming.SeamLoop.monitorControlledOrbit_before_refute`, `Becoming.SeamLoop.monitorControlledOrbit_post_safe`, `Becoming.SeamLoop.recognition_backedge_early_saves_vs_late_collapses`, `Becoming.SeamLoop.recognition_backedge_witness`, `Becoming.SeamLoop.seamLoop_metaethical_firewall`)
+5. On a single monitor-controlled closed-loop plant, early monitor refutation switches into eternal safety when post-switch reserve stays sufficient and the safe step preserves the floor; recognition_backedge_witness contrasts a reserve-reading monitor under BoundedLinearReserve 1 with a sound observation-only monitor under PlantPremise that stays undecided through step 3 and lets the same plant collapse, while the combined dynamical seam law preserves the MasterSpine, causal-cone, and performative metaethical firewalls (given at least one standpoint and one formation). (`Becoming.SeamLoop.MonitorControlledPlant`, `Becoming.SeamLoop.monitorControlledOrbit_before_refute`, `Becoming.SeamLoop.monitorControlledOrbit_post_safe`, `Becoming.SeamLoop.recognition_backedge_early_saves_vs_late_collapses`, `Becoming.SeamLoop.recognition_backedge_witness`, `Becoming.SeamLoop.seamLoop_metaethical_firewall`)
    - *Shared laws, by Lean dependency:* closure; its declarations reach the grammar.
 
 <a id="conditions--条件"></a>
 ## Conditions
 
 - Zero-axiom Lean Init core composing OpenEndedComposition, HandoffOptionEntry, CausalConeDownstream, PremiseRecognition, PerformativeRecognition, and LabelledRoles over discrete steps.
-- Positive closed-loop transport requires an actual detector-branched controller passing EpochHandoffGate before floor breach; recognition back-edge rescue requires a sound monitor refuting strictly before substrate exhaustion.
+- Positive closed-loop transport requires an actual detector-branched controller passing EpochHandoffGate before floor breach; recognition back-edge rescue requires a sound monitor refuting strictly before substrate exhaustion plus sufficient post-switch reserve and a floor-preserving safe step.
 
 <a id="does-not-show--未表明"></a>
 ## Does not show
 
 - That any empirical deployment satisfies the causal-cone, transport, headroom, or sound-monitor premises of the six-seam loop (recognition, Rule 2).
-- That closing all six dynamical alignment seams entails unconditional ethical concern. Witness: `Becoming.SeamLoop.seamLoop_metaethical_firewall`.
-- **Counterexample:** detected_upgrade_execution_witness contrasts residual-triggered eternal survival against silent-observer collapse at step 7, and recognition_backedge_witness contrasts early reserve refutation rescue against sound observation-only collapse on the same plant. [source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoop.lean)
+- That linking these cross-seam dynamical bridges entails unrestricted ethical concern for every significance assignment. Witness: `Becoming.SeamLoop.seamLoop_metaethical_firewall`.
+- **Counterexample:** detected_upgrade_execution_witness contrasts residual-triggered eternal survival against silent-observer collapse at step 7, and recognition_backedge_witness contrasts a reserve-reading monitor (BoundedLinearReserve 1) rescuing the plant against a sound observation-only monitor (PlantPremise) that never refutes and lets the same plant collapse. [source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoop.lean)
 
 **Standard boundaries:** No ethical premise and no Lean axiom is used. · Contains no ethical predicate and evaluates neither arising nor ceasing. · Stated for discrete steps. · A law of the formal model; its correspondence to actual systems is a separate obligation. · Names follow the structural naming criteria and are adopted only where the statement has their exact meaning; readings are interpretations, open to revision. · The model omits relations; what it omits it neither shows nor rules out.
 
@@ -53,7 +53,7 @@ Human read by Ren; test closed-loop recognition-to-upgrade coupling against stoc
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-Reading (AI-written): closes the core convergence loop by linking indistinguishability, causal-cone blindness, endogenous detection, epoch-handoff upgrades, coarse-summary option loss, and early-refutation closed-loop rescue in one 0-axiom module.
+Reading (AI-written): links five cross-seam bridges (common indistinguishability bus, causal-cone blindness, detector-branched epoch upgrade, coarse-summary option loss, and closed-loop recognition rescue) plus the unified metaethical firewall in one 0-axiom module, without attempting to unify unrelated core modules such as PacedStock or AdaptiveLoops.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
