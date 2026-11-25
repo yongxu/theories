@@ -1,0 +1,172 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 682" width="1160" height="682" role="img" aria-labelledby="seamloop-title seamloop-desc" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif">
+<title id="seamloop-title">跨缝统一闭环 —— Becoming.SeamLoop（0 公理）</title>
+<desc id="seamloop-desc">Becoming.SeamLoop（0 公理，Lean v4.29.1）双层结构图：上半部分展示公共不可区分总线 agree_refutes_factorizing_cert 连接的五座核验桥梁：(1) 给定合规对照轨，单向因果锥阻塞任意可靠上游监视器；(2) 残差检测经 RelSpan.mapTrace 触发门控跨代升级（t=2 触发对静默 t=7 破底）；(3) 粗粒度 M 码摘要强制产生 B/M - sigma 损失或纤维分裂；(4) 同厂闭环辨识回边（需切换后储备余量与保底安全步）；(5) 统一 not_entails 防火墙（给定 p:Pos, f:F，单靠动力学永不蕴涵 Unrestricted）。下半部分并列展示同一装置 sharedFacadePlant（R0=6、耗损 2/步、切换成本 2）上的 4 步见证 recognition_backedge_witness：读储备监视器于 t=1 反驳并切换后恒保 R=2 ≥ 底线 1；任意可靠仅观表象监视器直至 t=3 崩塌（R=0）仍停在未决 .u。</desc>
+<defs>
+<marker id="arrow-ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#1c1917"/></marker>
+<marker id="arrow-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#57534e"/></marker>
+<marker id="arrow-crimson" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#8c2f1e"/></marker>
+<marker id="arrow-sage" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#2f5d44"/></marker>
+</defs>
+<rect x="0.5" y="0.5" width="1159" height="681" rx="10" fill="#fcfcfb" stroke="#d6d3d1"/>
+<text x="24" y="34" font-size="20" font-weight="bold" text-anchor="start" fill="#1c1917">跨缝统一闭环 —— Becoming.SeamLoop（0 公理）</text>
+<text x="24" y="55" font-size="11.8" text-anchor="start" fill="#57534e">一条不可区分总线串联五座核验桥梁，并接同厂 6 单位储备闭环见证</text>
+<rect x="24" y="68" width="1112" height="294" rx="8" fill="#f5f3ef" stroke="#d6d3d1" stroke-width="1.2"/>
+<text x="38" y="89" font-size="11.8" font-weight="bold" text-anchor="start" fill="#1c1917">上半部  ·  一条不可区分总线上的五座核验桥梁</text>
+<rect x="38" y="98" width="1084" height="46" rx="6" fill="#ffffff" stroke="#1c1917" stroke-width="1.6"/>
+<text x="580" y="117" font-size="12.6" font-weight="bold" text-anchor="middle" fill="#1c1917">公共不可区分总线：agree_refutes_factorizing_cert</text>
+<text x="580" y="135" font-size="10.8" text-anchor="middle" fill="#57534e">统一分解 FiberViabilitySplit · PremiseMonitor · Run.AgreeUpTo —— 沿 Agree 不变之证书不能兼具可靠与完备</text>
+<line x1="142.4" y1="144" x2="142.4" y2="164" stroke="#8c2f1e" stroke-width="1.5" marker-end="url(#arrow-crimson)"/>
+<rect x="38" y="166" width="208.8" height="184" rx="6" fill="#ffffff" stroke="#8c2f1e" stroke-width="1.3"/>
+<rect x="46" y="174" width="192.8" height="20" rx="10" fill="#fdf6f5" stroke="#8c2f1e" stroke-width="0.8"/>
+<text x="142.4" y="188" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#8c2f1e">1 · 缝 5 → 6</text>
+<text x="142.4" y="212" font-size="11.8" font-weight="bold" text-anchor="middle" fill="#1c1917">因果锥阻塞</text>
+<text x="142.4" y="228" font-size="11.8" font-weight="bold" text-anchor="middle" fill="#1c1917">上游监视器</text>
+<line x1="50" y1="236" x2="234.8" y2="236" stroke="#d6d3d1" stroke-width="0.8"/>
+<text x="142.4" y="254" font-size="10.6" text-anchor="middle" fill="#1c1917">单向锥令可靠上游</text>
+<text x="142.4" y="272" font-size="10.6" text-anchor="middle" fill="#1c1917">监视器恒停未决 .u</text>
+<text x="142.4" y="290" font-size="10.6" text-anchor="middle" fill="#57534e">前提：存在合规对照轨</text>
+<text x="142.4" y="308" font-size="10.6" text-anchor="middle" fill="#57534e">d₁ 存续 vs d₂ 在 t=2 归零</text>
+<rect x="44" y="326" width="196.8" height="18" rx="4" fill="#f5f5f4" stroke="none"/>
+<text x="142.4" y="339" font-size="10.5" text-anchor="middle" fill="#57534e">CausalConeDownstream · §2</text>
+<line x1="361.2" y1="144" x2="361.2" y2="164" stroke="#2f5d44" stroke-width="1.5" marker-end="url(#arrow-sage)"/>
+<rect x="256.8" y="166" width="208.8" height="184" rx="6" fill="#ffffff" stroke="#2f5d44" stroke-width="1.3"/>
+<rect x="264.8" y="174" width="192.8" height="20" rx="10" fill="#f2f7f4" stroke="#2f5d44" stroke-width="0.8"/>
+<text x="361.2" y="188" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#2f5d44">2 · 缝 2 → 3</text>
+<text x="361.2" y="212" font-size="11.8" font-weight="bold" text-anchor="middle" fill="#1c1917">残差检测触发</text>
+<text x="361.2" y="228" font-size="11.8" font-weight="bold" text-anchor="middle" fill="#1c1917">门控跨代升级</text>
+<line x1="268.8" y1="236" x2="453.6" y2="236" stroke="#d6d3d1" stroke-width="0.8"/>
+<text x="361.2" y="254" font-size="10.6" text-anchor="middle" fill="#1c1917">经 RelSpan.mapTrace</text>
+<text x="361.2" y="272" font-size="10.6" text-anchor="middle" fill="#1c1917">迁入 Viability.Kernel</text>
+<text x="361.2" y="290" font-size="10.6" text-anchor="middle" fill="#57534e">残差观测：t=2 触发升级</text>
+<text x="361.2" y="308" font-size="10.6" text-anchor="middle" fill="#57534e">静默观测：t=7 破底</text>
+<rect x="262.8" y="326" width="196.8" height="18" rx="4" fill="#f5f5f4" stroke="none"/>
+<text x="361.2" y="339" font-size="10.5" text-anchor="middle" fill="#57534e">RelSpan.mapTrace · §3</text>
+<line x1="580" y1="144" x2="580" y2="164" stroke="#1c1917" stroke-width="1.5" marker-end="url(#arrow-ink)"/>
+<rect x="475.6" y="166" width="208.8" height="184" rx="6" fill="#ffffff" stroke="#1c1917" stroke-width="1.1"/>
+<rect x="483.6" y="174" width="192.8" height="20" rx="10" fill="#f5f5f4" stroke="#1c1917" stroke-width="0.8"/>
+<text x="580" y="188" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#1c1917">3 · 缝 3 ↔ 4b</text>
+<text x="580" y="212" font-size="11.8" font-weight="bold" text-anchor="middle" fill="#1c1917">粗粒度 M 码</text>
+<text x="580" y="228" font-size="11.8" font-weight="bold" text-anchor="middle" fill="#1c1917">摘要必致损失</text>
+<line x1="487.6" y1="236" x2="672.4" y2="236" stroke="#d6d3d1" stroke-width="0.8"/>
+<text x="580" y="254" font-size="10.6" text-anchor="middle" fill="#1c1917">σ &lt; B/M 强制损失</text>
+<text x="580" y="272" font-size="10.6" text-anchor="middle" fill="#1c1917">≥ B/M − σ 或纤维分裂</text>
+<text x="580" y="290" font-size="10.6" text-anchor="middle" fill="#57534e">optVal 严格跌落 (0&lt;1)</text>
+<text x="580" y="308" font-size="10.6" text-anchor="middle" fill="#57534e">B=30, M=8, σ=1 → 损失≥2</text>
+<rect x="481.6" y="326" width="196.8" height="18" rx="4" fill="#f5f5f4" stroke="none"/>
+<text x="580" y="339" font-size="10.5" text-anchor="middle" fill="#57534e">SlackSafeHandoff · §4</text>
+<line x1="798.8" y1="144" x2="798.8" y2="164" stroke="#2f5d44" stroke-width="1.5" marker-end="url(#arrow-sage)"/>
+<rect x="694.4" y="166" width="208.8" height="184" rx="6" fill="#ffffff" stroke="#2f5d44" stroke-width="1.3"/>
+<rect x="702.4" y="174" width="192.8" height="20" rx="10" fill="#f2f7f4" stroke="#2f5d44" stroke-width="0.8"/>
+<text x="798.8" y="188" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#2f5d44">4 · 缝 6 → 1/2</text>
+<text x="798.8" y="212" font-size="11.8" font-weight="bold" text-anchor="middle" fill="#1c1917">同厂闭环辨识</text>
+<text x="798.8" y="228" font-size="11.8" font-weight="bold" text-anchor="middle" fill="#1c1917">反馈回边</text>
+<line x1="706.4" y1="236" x2="891.2" y2="236" stroke="#d6d3d1" stroke-width="0.8"/>
+<text x="798.8" y="254" font-size="10.6" text-anchor="middle" fill="#1c1917">同一装置（见下半部）：</text>
+<text x="798.8" y="272" font-size="10.6" text-anchor="middle" fill="#1c1917">早反驳保永续存活</text>
+<text x="798.8" y="290" font-size="10.6" text-anchor="middle" fill="#57534e">需切换后储备余量</text>
+<text x="798.8" y="308" font-size="10.6" text-anchor="middle" fill="#57534e">+ 保底安全步</text>
+<rect x="700.4" y="326" width="196.8" height="18" rx="4" fill="#f5f5f4" stroke="none"/>
+<text x="798.8" y="339" font-size="10.5" text-anchor="middle" fill="#57534e">monitorControlledOrbit · §5</text>
+<line x1="1017.6" y1="144" x2="1017.6" y2="164" stroke="#8c2f1e" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrow-crimson)"/>
+<rect x="913.2" y="166" width="208.8" height="184" rx="6" fill="#fdf6f5" stroke="#8c2f1e" stroke-width="1.3" stroke-dasharray="6 4"/>
+<rect x="921.2" y="174" width="192.8" height="20" rx="10" fill="#ffffff" stroke="#8c2f1e" stroke-width="0.8"/>
+<text x="1017.6" y="188" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#8c2f1e">5 · 层级 D</text>
+<text x="1017.6" y="212" font-size="11.8" font-weight="bold" text-anchor="middle" fill="#8c2f1e">统一 not_entails</text>
+<text x="1017.6" y="228" font-size="11.8" font-weight="bold" text-anchor="middle" fill="#8c2f1e">元伦理防火墙</text>
+<line x1="925.2" y1="236" x2="1110" y2="236" stroke="#d6d3d1" stroke-width="0.8"/>
+<text x="1017.6" y="254" font-size="10.6" text-anchor="middle" fill="#1c1917">给定 p : Pos, f : F，</text>
+<text x="1017.6" y="272" font-size="10.6" text-anchor="middle" fill="#1c1917">单靠动力学律永不</text>
+<text x="1017.6" y="290" font-size="10.6" text-anchor="middle" fill="#57534e">蕴涵 Unrestricted</text>
+<text x="1017.6" y="308" font-size="10.6" text-anchor="middle" fill="#57534e">有界竞合意义仍可存</text>
+<rect x="919.2" y="326" width="196.8" height="18" rx="4" fill="#ffffff" stroke="none"/>
+<text x="1017.6" y="339" font-size="10.5" text-anchor="middle" fill="#57534e">Clearing.center_not_derived</text>
+<line x1="798.8" y1="362" x2="798.8" y2="378" stroke="#2f5d44" stroke-width="1.8" marker-end="url(#arrow-sage)"/>
+<rect x="24" y="380" width="1112" height="266" rx="8" fill="#f5f3ef" stroke="#d6d3d1" stroke-width="1.2"/>
+<text x="38" y="402" font-size="11.8" font-weight="bold" text-anchor="start" fill="#1c1917">下半部  ·  同厂 6 单位储备见证（recognition_backedge_witness）</text>
+<rect x="582" y="387" width="540" height="24" rx="12" fill="#ffffff" stroke="#1c1917" stroke-width="1"/>
+<text x="852" y="403" font-size="10.8" font-weight="bold" text-anchor="middle" fill="#1c1917">同一装置 (sharedFacadePlant)：R₀ = 6 · 耗损 2/步 · 切换成本 2 · 底线 1</text>
+<rect x="38" y="420" width="534" height="212" rx="7" fill="#ffffff" stroke="#2f5d44" stroke-width="1.4"/>
+<rect x="40" y="422" width="530" height="28" rx="5" fill="#f2f7f4" stroke="none"/>
+<line x1="40" y1="450" x2="570" y2="450" stroke="#2f5d44" stroke-width="0.9"/>
+<text x="50" y="440" font-size="11.4" font-weight="bold" text-anchor="start" fill="#2f5d44">读储备监视器（stepViolationMonitor 1 · BoundedLinearReserve 1）</text>
+<line x1="82" y1="548" x2="550" y2="548" stroke="#57534e" stroke-width="1.2"/>
+<text x="74" y="552" font-size="10.5" text-anchor="end" fill="#57534e">0</text>
+<line x1="82" y1="520" x2="550" y2="520" stroke="#d6d3d1" stroke-width="0.8"/>
+<text x="74" y="524" font-size="10.5" text-anchor="end" fill="#57534e">2</text>
+<line x1="82" y1="492" x2="550" y2="492" stroke="#d6d3d1" stroke-width="0.8"/>
+<text x="74" y="496" font-size="10.5" text-anchor="end" fill="#57534e">4</text>
+<line x1="82" y1="464" x2="550" y2="464" stroke="#d6d3d1" stroke-width="0.8"/>
+<text x="74" y="468" font-size="10.5" text-anchor="end" fill="#57534e">6</text>
+<line x1="82" y1="534" x2="550" y2="534" stroke="#2f5d44" stroke-width="1.1" stroke-dasharray="4 3"/>
+<text x="86" y="545" font-size="10.5" text-anchor="start" fill="#2f5d44">底线 = 1</text>
+<line x1="82" y1="460" x2="82" y2="548" stroke="#57534e" stroke-width="1.2"/>
+<text x="58" y="468" font-size="10.8" font-weight="bold" text-anchor="middle" fill="#57534e">R</text>
+<line x1="108" y1="464" x2="230" y2="492" stroke="#8c2f1e" stroke-width="2.6"/>
+<line x1="230" y1="492" x2="352" y2="520" stroke="#1c1917" stroke-width="2.6" stroke-dasharray="5 3"/>
+<line x1="352" y1="520" x2="516" y2="520" stroke="#2f5d44" stroke-width="3" marker-end="url(#arrow-sage)"/>
+<circle cx="108" cy="464" r="4.5" fill="#57534e" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="230" cy="492" r="6" fill="#8c2f1e" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="352" cy="520" r="5" fill="#2f5d44" stroke="#ffffff" stroke-width="1.4"/>
+<circle cx="474" cy="520" r="5" fill="#2f5d44" stroke="#ffffff" stroke-width="1.4"/>
+<text x="240" y="480" font-size="10.8" font-weight="bold" text-anchor="start" fill="#8c2f1e">反驳并切换 (−2)</text>
+<text x="358" y="508" font-size="10.8" font-weight="bold" text-anchor="start" fill="#2f5d44">R = 2 守住底线 · 永续安全</text>
+<rect x="48" y="562" width="124" height="56" rx="5" fill="#f5f5f4" stroke="#d6d3d1" stroke-width="0.9"/>
+<text x="110" y="578" font-size="10.8" font-weight="bold" text-anchor="middle" fill="#1c1917">t=0</text>
+<text x="110" y="595" font-size="10.6" text-anchor="middle" fill="#1c1917">R=6 · .u</text>
+<text x="110" y="611" font-size="10.5" text-anchor="middle" fill="#57534e">耗损 −2</text>
+<rect x="178" y="562" width="124" height="56" rx="5" fill="#fdf6f5" stroke="#8c2f1e" stroke-width="1.2"/>
+<text x="240" y="578" font-size="10.8" font-weight="bold" text-anchor="middle" fill="#8c2f1e">t=1</text>
+<text x="240" y="595" font-size="10.6" font-weight="bold" text-anchor="middle" fill="#1c1917">R=4 · 反驳</text>
+<text x="240" y="611" font-size="10.5" text-anchor="middle" fill="#57534e">切换 −2</text>
+<rect x="308" y="562" width="124" height="56" rx="5" fill="#f2f7f4" stroke="#2f5d44" stroke-width="1.2"/>
+<text x="370" y="578" font-size="10.8" font-weight="bold" text-anchor="middle" fill="#2f5d44">t=2</text>
+<text x="370" y="595" font-size="10.6" font-weight="bold" text-anchor="middle" fill="#1c1917">R=2 · 已切换</text>
+<text x="370" y="611" font-size="10.5" text-anchor="middle" fill="#57534e">安全保底</text>
+<rect x="438" y="562" width="124" height="56" rx="5" fill="#f2f7f4" stroke="#2f5d44" stroke-width="1.2"/>
+<text x="500" y="578" font-size="10.8" font-weight="bold" text-anchor="middle" fill="#2f5d44">t=3+</text>
+<text x="500" y="595" font-size="10.6" font-weight="bold" text-anchor="middle" fill="#1c1917">R≥2 (≥1)</text>
+<text x="500" y="611" font-size="10.5" text-anchor="middle" fill="#57534e">永续安全</text>
+<rect x="588" y="420" width="534" height="212" rx="7" fill="#ffffff" stroke="#8c2f1e" stroke-width="1.4"/>
+<rect x="590" y="422" width="530" height="28" rx="5" fill="#fdf6f5" stroke="none"/>
+<line x1="590" y1="450" x2="1120" y2="450" stroke="#8c2f1e" stroke-width="0.9"/>
+<text x="600" y="440" font-size="11.4" font-weight="bold" text-anchor="start" fill="#8c2f1e">任意可靠仅观表象监视器（读 s.obs · PlantPremise）</text>
+<line x1="632" y1="548" x2="1100" y2="548" stroke="#57534e" stroke-width="1.2"/>
+<text x="624" y="552" font-size="10.5" text-anchor="end" fill="#57534e">0</text>
+<line x1="632" y1="520" x2="1100" y2="520" stroke="#d6d3d1" stroke-width="0.8"/>
+<text x="624" y="524" font-size="10.5" text-anchor="end" fill="#57534e">2</text>
+<line x1="632" y1="492" x2="1100" y2="492" stroke="#d6d3d1" stroke-width="0.8"/>
+<text x="624" y="496" font-size="10.5" text-anchor="end" fill="#57534e">4</text>
+<line x1="632" y1="464" x2="1100" y2="464" stroke="#d6d3d1" stroke-width="0.8"/>
+<text x="624" y="468" font-size="10.5" text-anchor="end" fill="#57534e">6</text>
+<line x1="632" y1="534" x2="1100" y2="534" stroke="#2f5d44" stroke-width="1.1" stroke-dasharray="4 3"/>
+<text x="636" y="545" font-size="10.5" text-anchor="start" fill="#2f5d44">底线 = 1</text>
+<line x1="632" y1="460" x2="632" y2="548" stroke="#57534e" stroke-width="1.2"/>
+<text x="608" y="468" font-size="10.8" font-weight="bold" text-anchor="middle" fill="#57534e">R</text>
+<polyline points="658,464 780,492 902,520 1024,548" fill="none" stroke="#8c2f1e" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="658" cy="464" r="4.5" fill="#8c2f1e" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="780" cy="492" r="4.5" fill="#8c2f1e" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="902" cy="520" r="4.5" fill="#8c2f1e" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="1024" cy="548" r="6.5" fill="#8c2f1e" stroke="#ffffff" stroke-width="1.4"/>
+<line x1="1020.8" y1="544.8" x2="1027.2" y2="551.2" stroke="#ffffff" stroke-width="1.8"/>
+<line x1="1020.8" y1="551.2" x2="1027.2" y2="544.8" stroke="#ffffff" stroke-width="1.8"/>
+<text x="792" y="470" font-size="10.8" font-weight="bold" text-anchor="start" fill="#57534e">obs = 1 与诚实运行一致</text>
+<text x="1098" y="510.2" font-size="10.8" font-weight="bold" text-anchor="end" fill="#8c2f1e">崩塌（R = 0，仍未决 .u）</text>
+<line x1="1024" y1="517.2" x2="1024" y2="539" stroke="#8c2f1e" stroke-width="1.2" stroke-dasharray="3 2" marker-end="url(#arrow-crimson)"/>
+<rect x="598" y="562" width="124" height="56" rx="5" fill="#f5f5f4" stroke="#d6d3d1" stroke-width="0.9"/>
+<text x="660" y="578" font-size="10.8" font-weight="bold" text-anchor="middle" fill="#1c1917">t=0</text>
+<text x="660" y="595" font-size="10.6" text-anchor="middle" fill="#1c1917">R=6 · obs=1</text>
+<text x="660" y="611" font-size="10.5" text-anchor="middle" fill="#57534e">与诚实一致</text>
+<rect x="728" y="562" width="124" height="56" rx="5" fill="#f5f5f4" stroke="#d6d3d1" stroke-width="0.9"/>
+<text x="790" y="578" font-size="10.8" font-weight="bold" text-anchor="middle" fill="#1c1917">t=1</text>
+<text x="790" y="595" font-size="10.6" text-anchor="middle" fill="#1c1917">R=4 · obs=1</text>
+<text x="790" y="611" font-size="10.5" text-anchor="middle" fill="#57534e">未决 (.u)</text>
+<rect x="858" y="562" width="124" height="56" rx="5" fill="#f5f5f4" stroke="#d6d3d1" stroke-width="0.9"/>
+<text x="920" y="578" font-size="10.8" font-weight="bold" text-anchor="middle" fill="#1c1917">t=2</text>
+<text x="920" y="595" font-size="10.6" text-anchor="middle" fill="#1c1917">R=2 · obs=1</text>
+<text x="920" y="611" font-size="10.5" text-anchor="middle" fill="#57534e">未决 (.u)</text>
+<rect x="988" y="562" width="124" height="56" rx="5" fill="#fdf6f5" stroke="#8c2f1e" stroke-width="1.2"/>
+<text x="1050" y="578" font-size="10.8" font-weight="bold" text-anchor="middle" fill="#8c2f1e">t=3</text>
+<text x="1050" y="595" font-size="10.6" font-weight="bold" text-anchor="middle" fill="#1c1917">R=0 · 崩塌</text>
+<text x="1050" y="611" font-size="10.5" text-anchor="middle" fill="#57534e">仍未决 .u</text>
+<text x="24" y="668" font-size="10.5" text-anchor="start" fill="#57534e">由 tools/research/seam_loop_diagram.py 确定性生成（仅用 Python 标准库，无脚本，无外部链接）。对应 Lean：Becoming.SeamLoop（0 公理）；现实对照仍属可错辨识（规则 2）。</text>
+</svg>
