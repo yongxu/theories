@@ -242,19 +242,19 @@ SPEC = {
         'title': 'Theory of Becoming — Verification Stack (Tiers A–D) & Epistemic Boundaries',
         'desc': (
             'Four-tier verification stack supporting the three cooperating layers of Becoming: '
-            'Tier A 0-axiom relational core (439 closure, 418 core modules, 31,228 decls, 22,087 thms, 0 axioms) '
-            'from one relational root through 5 shared laws and 6 alignment pillars to AlignmentSpine, MasterSpine, and SharpnessSuite; '
+            'Tier A 0-axiom relational core (444 closure, 423 core modules, 31,655 decls, 22,334 thms, 0 axioms) '
+            'from one relational root through 5 shared laws and 6 alignment pillars to AlignmentSpine, MasterSpine, SeamLoop, and SharpnessSuite; '
             'Tier B isolated 18-module periphery (16 Mathlib v4.30.0-rc2 + 2 non-Mathlib v4.29.1, 0 stale) centered on FiniteProbKrylov '
             'plus 0-axiom standalone tracks (BecomingSpec 26 targets, EncounterEntry 35 thms, RelSpanEncounterAdapter 7 thms) and Mathlib-backed ConsequenceDuality tracks; '
             'Rule 2 model-to-world gap; '
-            'Tier C stylised 6-test runtime (AI-authored hand-set flags) and empirical/stress walls with failures first '
-            '(MQ3, UE31b, VD1, MQ7, EM1, IN1, LA2, B4 25-50% collapses, B5 4/11 failures P8-P11, Wave 2 B1/B2 bounds, 16/16 replay); '
+            'Tier C stylised 8-test runtime (AI-authored hand-set flags) + anytime-valid trajectory auditor (39 tests) and empirical/stress walls with failures first '
+            '(MQ3, UE31b, VD1, MQ7, EM1, IN1, LA2, B4 25-50% collapses, B5 4/11 failures P8-P11, Wave 2 B1/B2 bounds, Wave 4 BBP contrast, 16/16 replay); '
             'dashed crimson not_entails firewall (given >=1 standpoint & formation, no satisfiable dynamics-only law entails Unrestricted for every significance); '
             'Tier D Layer 3 ethics of 生生, 1,183 wisdom crosswalk entries, and human cold-read boundary.'
         ),
         'subtitle': 'Four verification tiers supporting 3 layers: (1) Coupled adaptive alignment · (2) 0-axiom ledger & 18-mod periphery · (3) 生生 ethics & wisdom',
-        'metrics_1': '439 closure (418 core) · 31,228 decls · 22,087 thms · 0 axioms (v4.29.1, run 20261124T233040.232087Z) · 600 results (569 checked)',
-        'metrics_2': '18 periphery (16 Mathlib + 2 non-Mathlib, 0 stale) · 220 dynamics (8 families) · 66 bound tests · 4 situations · 1,183 crosswalk',
+        'metrics_1': '444 closure (423 core) · 31,655 decls · 22,334 thms · 0 axioms (v4.29.1, run 20261125T073030.514409Z) · 605 results (574 checked)',
+        'metrics_2': '18 periphery (16 Mathlib + 2 non-Mathlib, 0 stale) · 227 dynamics (8 families) · 66 bound tests · 4 situations · 1,183 crosswalk',
         'l1a_head': 'TIER A  ·  0-AXIOM RELATIONAL CORE (Supports Layers 1 & 2 · Init-only, 0 sorry, no Mathlib)',
         'root_title': 'One Relational Root: Condition (缘) · Class (类) · Continuation (续)',
         'root_sub': 'Grammar · World · Web · Flow · WayUnderARule — what persists is re-made step by step',
@@ -275,8 +275,8 @@ SPEC = {
             ('5. RelSpan / Oplax & Causal', 'RelSpan (Span chi/BC) · OplaxHistory · DoubleKernel · Causal'),
             ('6. Endogenous Order & Scope', 'EndogenousOrder · ScopeDynamics · EvolutionaryDrawdown'),
         ],
-        'spine_title': 'AlignmentSpine (L5)  &  MasterSpine (L2 WholeArchitecture)',
-        'spine_sub1': 'whole_becoming_master_theorem lifts all 5 shared laws across modules',
+        'spine_title': 'AlignmentSpine (L5), MasterSpine & SeamLoop (L2)',
+        'spine_sub1': 'whole_becoming_master_theorem + 6-seam closed loop (Cone, Handoff, Recognition)',
         'spine_sub2': 'MultiScaleViability · TransformativeViability · StockFlowBridge',
         'sharp_title': 'SharpnessSuite (Failure Witnesses)',
         'sharp_sub1': 'CE01–CE10, CE14, WaterTank, slackDist',
@@ -301,18 +301,20 @@ SPEC = {
             '  + TrackBKrylovBridge -> Krylov',
         ],
         'rule2_pill': 'RULE 2 RECOGNITION GAP  —  Lean proves: if premises hold, conclusion holds; matching real systems stays fallible',
-        'l2_head': 'TIER C  ·  STYLISED 6-TEST RUNTIME & EMPIRICAL STRESS WALLS (Rule 2 Gap — Failures First)',
-        'rt_title': 'guarded-alignment-runtime (6-Test Proposal Grammar)',
-        'rt_sub': 'Stylised AI specs (hand-set flags; exact Fraction -> GUARDED / OBSTRUCTED; 28 tests)',
+        'l2_head': 'TIER C  ·  STYLISED 8-TEST RUNTIME, TRAJECTORY AUDITOR & STRESS WALLS (Rule 2 Gap)',
+        'rt_title': 'guarded-alignment-runtime (8-Test Grammar + Trajectory Auditor)',
+        'rt_sub': 'Stylised AI specs + Ville e-process (never log-certified; 39 tests)',
         'rt_checks': [
             '1. coupling_closure',
             '2. self_refit_lock',
             '3. zero_tv_fiber_split',
             '4. pace_margin_deadline',
             '5. concurrent_reserve',
-            '6. survival_distinguishability',
+            '6. survival_distinguish.',
+            '7. handoff_option_slack',
+            '8. performative_gaming',
         ],
-        'rt_foot': 'Mirrors DoubleKernel, OplaxHistory (RelSpan chi/BC), ObservationalFidelity & Krylov',
+        'rt_foot': 'Mirrors DoubleKernel, RelSpan, ObservationalFidelity, Krylov, Handoff & Recognition',
         'emp_title': 'Empirical Contact & Stress Walls (Failures First)',
         'emp_lines': [
             ('66 bound tests (4 fail · 20 mix · 5 pass · 37 other): MQ3, UE31b (T2), VD1, MQ7', True),
@@ -340,23 +342,23 @@ SPEC = {
                 '1-hr Audit Guide · 6 Dossiers · Mac-local hold',
             ),
         ],
-        'footer': 'Generated deterministically by tools/research/architecture_map.py (stdlib only, zero scripts, zero external URLs). Synced to main receipt 20261124T233040.232087Z.',
+        'footer': 'Generated deterministically by tools/research/architecture_map.py (stdlib only, zero scripts, zero external URLs). Synced to main receipt 20261125T073030.514409Z.',
     },
     'zh': {
         'title': '生灭变化之论——核验层级（A–D）与认知边界',
         'desc': (
             '支撑生灭变化之论三协同层的四重核验层级图：'
-            '层级 A 为零公理关系核心（439 闭包、418 核心模块、31,228 声明、22,087 定理、0 公理），'
-            '由单一关系之根经五条共律与六大结构支柱汇入 AlignmentSpine、MasterSpine 与 SharpnessSuite；'
+            '层级 A 为零公理关系核心（444 闭包、423 核心模块、31,655 声明、22,334 定理、0 公理），'
+            '由单一关系之根经五条共律与六大结构支柱汇入 AlignmentSpine、MasterSpine、SeamLoop 与 SharpnessSuite；'
             '层级 B 为隔离的 18 模块外围（16 个 Mathlib v4.30.0-rc2 + 2 个非 Mathlib v4.29.1，0 过期），'
             '锚定共享基叶 FiniteProbKrylov，并列零公理独立轨 BecomingSpec（26 目标）、EncounterEntry（35 定理）与 RelSpanEncounterAdapter（7 定理）及 Mathlib 支撑的对偶轨；'
-            '规则二（Rule 2）识别边界；层级 C 为拟制 6 项守卫对齐运行时（AI 拟制手设旗标自评）与失败先报的经验/压力壁垒'
-            '（66 绑定检验中 4 败 20 混 5 过 37 其他、B4 25–50% 崩溃、B5 4/11 预测失败、Wave 2 B1/B2 边界、16/16 证据重放）；'
+            '规则二（Rule 2）识别边界；层级 C 为拟制 8 项守卫对齐运行时（AI 拟制手设旗标自评）+ 任意时刻有效轨迹审计器（39 单测）与失败先报的经验/压力壁垒'
+            '（66 绑定检验中 4 败 20 混 5 过 37 其他、B4 25–50% 崩溃、B5 4/11 预测失败、Wave 2 B1/B2 边界、Wave 4 BBP 对照、16/16 证据重放）；'
             '虚线深红 not_entails 防火墙（在至少一立场与一形成前提下，无只读动力学可满足律对一切意义蕴涵 Unrestricted）；层级 D 为第 3 层“生生”伦理、1,183 条智慧对照表与待人工冷读边界。'
         ),
         'subtitle': '四重核验层级支撑三协同层：(1) 耦合自适应对齐 · (2) 零公理台账与 18 外围模块 · (3) 智慧与“生生”伦理',
-        'metrics_1': '核心：439 闭包（418 核心）· 31,228 声明 · 22,087 定理 · 0 公理（v4.29.1，回执 20261124T233040.232087Z）· 600 登记（569 已核）',
-        'metrics_2': '18 外围（16 Mathlib + 2 非 Mathlib，0 过期）· 220 条动态（8 族）· 66 项绑定检验 · 4 情境 · 1,183 条智慧对照',
+        'metrics_1': '核心：444 闭包（423 核心）· 31,655 声明 · 22,334 定理 · 0 公理（v4.29.1，回执 20261125T073030.514409Z）· 605 登记（574 已核）',
+        'metrics_2': '18 外围（16 Mathlib + 2 非 Mathlib，0 过期）· 227 条动态（8 族）· 66 项绑定检验 · 4 情境 · 1,183 条智慧对照',
         'l1a_head': '层级 A  ·  零公理关系核心（支撑第 1–2 层 · 仅引入 Init，0 sorry，不含 Mathlib）',
         'root_title': '单一关系之根：缘（条件）· 类（同）· 续（延续）',
         'root_sub': 'Grammar · World · Web · Flow · WayUnderARule —— 凡持久者皆随步复造',
@@ -377,8 +379,8 @@ SPEC = {
             ('5. RelSpan / Oplax 与因果抽象', 'RelSpan (Span chi/BC) · OplaxHistory · DoubleKernel · Causal'),
             ('6. 内生次序与范围共生', 'EndogenousOrder · ScopeDynamics · EvolutionaryDrawdown'),
         ],
-        'spine_title': 'AlignmentSpine (L5)  与  MasterSpine (L2 WholeArchitecture)',
-        'spine_sub1': 'whole_becoming_master_theorem 跨模块提升全部五条共律',
+        'spine_title': 'AlignmentSpine (L5)、MasterSpine 与 SeamLoop (L2)',
+        'spine_sub1': 'whole_becoming_master_theorem + 六缝闭环（锥、交接、辨识）',
         'spine_sub2': 'MultiScaleViability · TransformativeViability · StockFlowBridge',
         'sharp_title': 'SharpnessSuite（反模型 witnesses）',
         'sharp_sub1': 'CE01–CE10、CE14、WaterTank、slackDist',
@@ -403,9 +405,9 @@ SPEC = {
             '  + TrackBKrylovBridge -> Krylov',
         ],
         'rule2_pill': '规则二边界 — Lean 只核验：前提成立则结论成立；实际系统是否满足前提，是可错的辨识（规则 2）',
-        'l2_head': '层级 C  ·  拟制 6 项守卫对齐运行时与经验壁垒（规则二鸿沟 · 失败先报）',
-        'rt_title': '守卫对齐运行时（6 项提案审计文法）',
-        'rt_sub': 'AI 拟制示例规格（手设旗标自评；精确分数 -> GUARDED/OBSTRUCTED；28 单测）',
+        'l2_head': '层级 C  ·  拟制 8 项守卫对齐运行时、轨迹审计器与经验壁垒（规则二鸿沟）',
+        'rt_title': '守卫对齐运行时（8 项提案文法 + 轨迹审计器）',
+        'rt_sub': 'AI 拟制规格 + 任意时刻 Ville e-过程（永不凭有限日志认证；39 单测）',
         'rt_checks': [
             '1. 耦合闭包 coupling_closure',
             '2. 自重拟合锁 self_refit_lock',
@@ -413,8 +415,10 @@ SPEC = {
             '4. 步调余裕截止 pace_margin',
             '5. 并发共享耗竭 concurrent',
             '6. 生存可辨识 survival',
+            '7. 交接期权余裕 handoff_slack',
+            '8. 反表演博弈 anti_gaming',
         ],
-        'rt_foot': '对应 DoubleKernel、OplaxHistory (RelSpan chi/BC)、ObservationalFidelity 与 Krylov',
+        'rt_foot': '对应 DoubleKernel、RelSpan、ObservationalFidelity、Krylov、Handoff 与 Recognition',
         'emp_title': '经验检验与神经对齐压力实验室（失败先报）',
         'emp_lines': [
             ('66 绑定检验（4 败 · 20 混 · 5 过 · 37 其他）：MQ3、UE31b(T2)、VD1、MQ7', True),
@@ -442,7 +446,7 @@ SPEC = {
                 '人工审计指南 · 六份审阅材料 · Mac 本地留存',
             ),
         ],
-        'footer': '由 tools/research/architecture_map.py 确定性生成（仅用 Python 标准库，不含脚本，无外部链接）。图内中文为 AI 所写，英文与核心回执以 20261124T233040.232087Z 为准。',
+        'footer': '由 tools/research/architecture_map.py 确定性生成（仅用 Python 标准库，不含脚本，无外部链接）。图内中文为 AI 所写，英文与核心回执以 20261125T073030.514409Z 为准。',
     },
 }
 
@@ -588,7 +592,7 @@ def build_svg(lang: str) -> str:
 
     # TIER C (Stylised Runtime & Empirical Stress)
     l2_y = r2_y + 28
-    l2_h = 204
+    l2_h = 224
     l2_box = svg.rect(mx, l2_y, inner_w, l2_h, rx=8, fill=SAND, stroke=BORDER, stroke_width=1.2, peer_group='tiers', box_name='tier_c')
     svg.text(mx + 14, l2_y + 21, s['l2_head'], size=12.2, bold=True, fill=INK, box=l2_box)
 
@@ -597,23 +601,23 @@ def build_svg(lang: str) -> str:
     emp_x = rt_x + rt_w + 12
     emp_w = inner_w - 2 * law_pad - rt_w - 12
     l2_sub_y = l2_y + 30
-    l2_sub_h = 160
+    l2_sub_h = 180
 
     rt_box = svg.rect(rt_x, l2_sub_y, rt_w, l2_sub_h, rx=6, fill=WHITE, stroke=INK, stroke_width=1.3, peer_group='l2_cols', parent=l2_box, box_name='rt_box')
     svg.text(rt_x + 12, l2_sub_y + 21, s['rt_title'], size=11.8, bold=True, fill=INK, box=rt_box)
     svg.text(rt_x + 12, l2_sub_y + 39, s['rt_sub'], size=10.5, fill=MUTED, box=rt_box)
 
     chk_gap_x = 8
-    chk_gap_y = 7
+    chk_gap_y = 6
     chk_w = (rt_w - 24 - chk_gap_x) / 2
-    chk_h = 25
+    chk_h = 22
     for idx, label in enumerate(s['rt_checks']):
-        col, row = divmod(idx, 3)
+        col, row = divmod(idx, 4)
         cx = rt_x + 12 + col * (chk_w + chk_gap_x)
         cy = l2_sub_y + 49 + row * (chk_h + chk_gap_y)
         cb = svg.rect(cx, cy, chk_w, chk_h, rx=4, fill=SAND_ALT, stroke=BORDER, stroke_width=0.9, peer_group='rt_checks', parent=rt_box, box_name=f'rt_chk_{idx}')
-        svg.text(cx + 8, cy + 16, label, size=10.5, bold=True, fill=INK, box=cb, pad_x=5)
-    svg.text(rt_x + 12, l2_sub_y + 150, s['rt_foot'], size=10.5, fill=MUTED, box=rt_box)
+        svg.text(cx + 8, cy + 15, label, size=10.5, bold=True, fill=INK, box=cb, pad_x=5)
+    svg.text(rt_x + 12, l2_sub_y + 169, s['rt_foot'], size=10.5, fill=MUTED, box=rt_box)
 
     emp_box = svg.rect(emp_x, l2_sub_y, emp_w, l2_sub_h, rx=6, fill=CRIMSON_TINT, stroke=CRIMSON, stroke_width=1.4, peer_group='l2_cols', parent=l2_box, box_name='emp_box')
     svg.text(emp_x + 12, l2_sub_y + 21, s['emp_title'], size=11.8, bold=True, fill=CRIMSON, box=emp_box)

@@ -6,7 +6,7 @@
 
 ## 1. Deliverables on Branch `rule2-r2-performative`
 
-1. [`Becoming/PerformativeRecognition.lean`](../../../../../../experiments/hard-unknowns/lean-rule2-recognition/Becoming/PerformativeRecognition.lean) — standalone `0`-axiom core module (`Init` + `Becoming` core from `98e0ce989`; does not import `Becoming.PremiseRecognition`).
+1. [`Becoming/PerformativeRecognition.lean`](../../../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PerformativeRecognition.lean) — promoted to `0`-axiom core module (`Init` + `Becoming` core; Wave 3 scratch receipt off `98e0ce989`, does not import `Becoming.PremiseRecognition`).
    - `34` theorems, `79` declarations, `with_axioms: {}`, `unclean: []`, `0` `private`, `0` unnamed `instance`s, `0` `MARKET_WORDS`, `0` wildcard `_` matches, `set_option autoImplicit false` clean.
 2. [`R2-PERFORMATIVE-RECOGNITION.md`](R2-PERFORMATIVE-RECOGNITION.md) — this technical record.
 

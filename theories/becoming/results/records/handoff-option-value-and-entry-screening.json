@@ -175,7 +175,7 @@
     {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/hard-unknowns-2026-11-24/CONE-HANDOFF-NOTE.md",
       "role": "review",
-      "sha256": "89a1f1f25c43b3927f5f5857dc44b18d775220fb38873f9d8f3faa66eef6cd93"
+      "sha256": "cfa8e192ac98ac6a4cb67acc3f342ac3e7f61bd11a5130a9e26606d74571a6c8"
     },
     {
       "path": "experiments/hard-unknowns/test_cone_handoff_tampers.py",

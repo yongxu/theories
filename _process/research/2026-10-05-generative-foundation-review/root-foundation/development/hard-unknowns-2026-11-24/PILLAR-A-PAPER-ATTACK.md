@@ -113,14 +113,14 @@ Even after all theorems below compile with `0` axioms:
 
 *Verified on isolated local branch `hard-unknowns-pillar-a` (based at `0397c5edd`, zero overlap with `main` or active sibling worktrees) after final edits:*
 
-- **Lean Module:** [OpenEndedComposition.lean](file:///Users/ren/theories/.claude/worktrees/integrator-main/experiments/hard-unknowns/lean-pillar-a/Becoming/OpenEndedComposition.lean) (`Type 0`, pure prelude importing `Becoming.TransformativeViability` and `Becoming.PolyComposition`)
+- **Lean Module:** [OpenEndedComposition.lean](../../../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenEndedComposition.lean) (promoted to core; `Type 0`, pure prelude importing `Becoming.TransformativeViability` and `Becoming.PolyComposition`)
 - **Build & Axiom Audit:**
   ```bash
   python3 -B experiments/integrated-correction/general-framework/generative-basis/lean/becoming/scratch_build.py experiments/hard-unknowns/lean-pillar-a Becoming.OpenEndedComposition
   ```
   - Exit code `0`; `"modules": 160`, `"reused": 159`, `"unclean": []`, `"failed"` absent.
   - `"audits": { "Becoming.OpenEndedComposition": { "theorems": 69, "declarations": 145, "with_axioms": {} } }` (`0` axioms across all 145 declarations — zero `propext`, `Classical.choice`, `Quot.sound`, `sorryAx`; zero compiler warnings; zero `sorry`/`axiom`/`private`/`lemma`/`class`/`instance`/`.injEq`).
-- **Negative Semantic Tamper Suite:** [test_pillar_a_tampers.py](file:///Users/ren/theories/.claude/worktrees/integrator-main/experiments/hard-unknowns/test_pillar_a_tampers.py)
+- **Negative Semantic Tamper Suite:** [test_pillar_a_tampers.py](../../../../../../experiments/hard-unknowns/test_pillar_a_tampers.py)
   ```bash
   PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s experiments/hard-unknowns -p 'test_*.py' -v
   ```

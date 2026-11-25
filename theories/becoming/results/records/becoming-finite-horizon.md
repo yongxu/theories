@@ -89,7 +89,7 @@ This is an existence result: one process suffices to show that a finite prefix d
 - related, not a proved adapter: [becoming-return-grades](becoming-return-grades.md). Return grades and the formation-level cycle reading are fixed by the whole run (Renewable.cycle_reading_not_finite), the event-level cycle reading by a finite history; this result constrains the latter.
 - related, not a proved adapter: [what-a-finite-history-refutes](what-a-finite-history-refutes.md). The other half of the module: no finite prefix decides the whole-run classification, while a reading finite histories refute holds, up to double negation, where a run adheres to it, and refutability of readings made of tests is exactly Markov's principle.
 
-**Used by:** [what-a-finite-history-refutes](what-a-finite-history-refutes.md)
+**Used by:** [six-seam-alignment-loop](six-seam-alignment-loop.md) · [what-a-finite-history-refutes](what-a-finite-history-refutes.md)
 
 <a id="sources--来源"></a>
 ### Sources

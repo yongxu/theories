@@ -14,7 +14,7 @@ The atlas's views: [the atlas](ATLAS.md) · [the premise ledger](PREMISES.md) ·
 
 ## A. Absorption and ending
 
-32 dynamics (31 read for premises, 1 pending premise extraction), 53 exits.
+32 dynamics (31 read for premises, 1 pending premise extraction), 54 exits.
 
 ```mermaid
 flowchart LR
@@ -52,6 +52,7 @@ flowchart LR
   n31["Dormancy over a stretch, and an ending that is final"]
   n32["The market model's share, margin and ends"]
   n33["Derived selection-to-drawdown collapse, multi-site exchange…"]
+  n34["Open-interface composition, boundary hiding, structural…"]:::other
   e1(["outside the region R at step n + 1 from inside it at step n: the move…"])
   n0 -.->|necessary| e1
   e2(["a witness: in Exit…"])
@@ -141,6 +142,7 @@ flowchart LR
   n25 -->|sufficient| e42
   n26 -->|sufficient| n27
   n26 ==>|exact| n27
+  n29 -->|sufficient| n8
   e43(["inactivity once steps past last support reach the decaying reserve…"])
   n30 -->|sufficient| e43
   e44(["a witness: a formation unsupported at the first three steps and…"])
@@ -151,8 +153,7 @@ flowchart LR
   n32 -.->|witness| e46
   e47(["eventual drawdown collapse once embodied positive-selection surplus…"])
   n33 -->|sufficient| e47
-  e48(["sealed internal viability and major-transition selection shift across…"])
-  n33 -->|sufficient| e48
+  n33 -->|sufficient| n34
   classDef other stroke-dasharray: 3 3
 ```
 
@@ -185,11 +186,11 @@ flowchart LR
 | [Groups with less leave nothing; groups on one family end together](families/a.md#selection-among-groups-by-ending) | 1. empty next generation (G.size (t + 1) = 0), leaving no member to select among at t + 1 (sufficient)<br>2. no offspring across step t for any member depending (at need >= m) on a condition pushed into joint excess (sufficient) | — |
 | [Draining: below a drained level no history lasts](families/a.md#market-finite-support-obstruction) | 1. [Never leaving a guard, conditions kept together, and lasting](families/h.md#never-leaving-a-guard) (sufficient; dropping [stock short of the horizon](premises/a.md#finitesupportobstruction-stock-short), [below level n](premises/a.md#lasting-below-level))<br>2. [Never leaving a guard, conditions kept together, and lasting](families/h.md#never-leaving-a-guard) (exact; dropping [below level n](premises/a.md#lasting-below-level)) | [Never leaving a guard, conditions kept together, and lasting](families/h.md#never-leaving-a-guard) (exact), [Not going out of a region](families/a.md#not-going-out-of-a-region) (exact) |
 | [Four routes of transition, none a proved phase transition](families/a.md#four-routes-of-transition) | **none: no exit is stated** | — |
-| [Slowing down before a condition's own end](families/a.md#slowing-down-before-an-own-end) | **none: no exit is stated** | — |
+| [Slowing down before a condition's own end](families/a.md#slowing-down-before-an-own-end) | 1. [The point of no return of a regime](families/a.md#margin-of-a-regime) (sufficient) | [The point of no return of a regime](families/a.md#margin-of-a-regime) (sufficient) |
 | [A reserve defers the end](families/a.md#reserve-defers-ending) | 1. inactivity once steps past last support reach the decaying reserve bound (sufficient) | — |
 | [Dormancy over a stretch, and an ending that is final](families/a.md#dormancy-over-a-stretch) | 1. a witness: a formation unsupported at the first three steps and supported from step three on, with a reserve of three falling by one at each unsupported step, is active at every step: support returning within the reserve finds it (witness; dropping [unsupported over the stretch](premises/a.md#web-unsupported-over-stretch)) | — |
 | [The market model's share, margin and ends](families/a.md#market-model-share-margin-and-ends) | 1. where the margin M = α(1 − θ) − βλθ is negative, the floor is not protected: some level θ ≤ q ≤ 1 under some influence 0 ≤ w ≤ λ falls below θ at the next step (exact)<br>2. a witness: in the original example at β = 1/2 with no shocks, from the box about the maintenance end with stock at least 5, the guarded history never stops (witness) | — |
-| [Derived selection-to-drawdown collapse, multi-site exchange bridges, and compositional transitions](families/a.md#derived-evolutionary-drawdown-and-transitions) | 1. eventual drawdown collapse once embodied positive-selection surplus pushes uptake above bounded substrate renewal (sufficient)<br>2. sealed internal viability and major-transition selection shift across boundary-hidden OpenComponent assemblies (sufficient) | — |
+| [Derived selection-to-drawdown collapse, multi-site exchange bridges, and compositional transitions](families/a.md#derived-evolutionary-drawdown-and-transitions) | 1. eventual drawdown collapse once embodied positive-selection surplus pushes uptake above bounded substrate renewal (sufficient)<br>2. [Open-interface composition, boundary hiding, structural replacement, and laxity (开放接口组合、边界隐藏、异构替换与松弛仿真)](families/h.md#open-interface-composition-and-replacement) (sufficient) | [A pool that recruits through itself](families/d.md#a-pool-that-recruits-through-itself) (witness), [A reading kept by its update, and the reading its own history carries](families/d.md#a-reading-kept-by-its-update) (reading), [Lax multi-scale viability simulation and vertical tower composition (松弛多尺度存续模拟与塔式纵向复合)](families/h.md#lax-multi-scale-viability) (sufficient), [The loss read in time by the others, joined to the critical mass](families/c.md#loss-read-in-time-by-the-others) (reading), [The point of no return of a regime](families/a.md#margin-of-a-regime) (argued), [Open-interface composition, boundary hiding, structural replacement, and laxity (开放接口组合、边界隐藏、异构替换与松弛仿真)](families/h.md#open-interface-composition-and-replacement) (sufficient), [Readers drawn from the selected](families/c.md#readers-drawn-from-the-selected) (reading), [Reading in time: a selection read off continuation reads a loss before its point of no return, or too late](families/b.md#reading-a-loss-in-time) (argued), [Readings revised at descent: a share moving by selection and revision, locked where closed under revision](families/h.md#readings-revised-spread-and-locked) (reading), [A selection read off the pool its own course gives registers no removal](families/b.md#selection-read-off-its-own-survivors) (argued), [Several optimizers](families/b.md#several-optimizers-drain-by-their-joint-capacity) (argued), [The lock draws its readers out](families/c.md#the-lock-draws-its-readers-out) (argued), [The rest outruns the renewal](families/b.md#the-rest-outruns-the-renewal) (argued), [Selection blind beyond the coupling closure](families/b.md#unselected-beyond-the-coupling-closure) (sufficient) |
 
 **Which premise releases which lock.** Each premise an exit of the family drops, and the exits that drop it.
 
@@ -512,7 +513,8 @@ flowchart LR
   n18["Fidelity under one name-table discipline…"]
   n19["A way of units on a stock under a rule set again…"]
   n20["Open adaptive loops, assume-guarantee viability, and the…"]
-  n21["Endogenous detection before capture lock and split evidence…"]
+  n21["Own count misses joint excess"]:::other
+  n22["Endogenous detection before capture lock and split evidence…"]
   e1(["permanently shifted orbit following the perturbed rule from the next…"])
   n0 -.->|witness| e1
   e2(["from the locked configuration carriers two to one under hi…"])
@@ -572,14 +574,12 @@ flowchart LR
   n19 -.->|witness| e28
   e29(["permanent joint Viability.Kernel above x_crit across heterogeneous…"])
   n20 -->|sufficient| e29
-  e30(["joint substrate collapse while every local unread loop continues to…"])
-  n20 -->|sufficient| e30
-  e31(["permanent disfavouring of target carriers and admission of…"])
-  n21 ==>|exact| e31
-  e32(["permanent lockout of alternatives (admits = false) at every step from…"])
-  n21 -->|sufficient| e32
-  e33(["split-evidence contrast where isolated locally sound filters stay…"])
-  n21 -->|sufficient| e33
+  n20 -->|sufficient| n21
+  e30(["permanent disfavouring of target carriers and admission of…"])
+  n22 ==>|exact| e30
+  n22 -->|sufficient| n2
+  e31(["split-evidence contrast where isolated locally sound filters stay…"])
+  n22 -->|sufficient| e31
   classDef other stroke-dasharray: 3 3
 ```
 
@@ -605,8 +605,8 @@ flowchart LR
 | [Fidelity count: classical statements against the English chapter](families/c.md#fidelity-of-the-classical-statements) | **none: no exit is stated** | — |
 | [Fidelity under one name-table discipline (Controlled English vs. classical statements)](families/c.md#fidelity-under-one-discipline) | **none: no exit is stated** | — |
 | [A way of units on a stock under a rule set again (依复定之律而在存上之群行)](families/c.md#a-way-of-units-under-a-rule-set-again) | 1. a first step with no need met (ends_iff_unmet), or a step holding Tested whose net never ends under share-reading premises (tested_lasts) (sufficient)<br>2. witness of a single unit need tipping between Tested persistence (twelve small units) and total collapse (NeedTwentySix vs NeedTwentySeven) (witness) | — |
-| [Open adaptive loops, assume-guarantee viability, and the coupled race (开放适应回路、假设保证存续与耦合竞速)](families/c.md#coupled-adaptive-loops-and-race) | 1. permanent joint Viability.Kernel above x_crit across heterogeneous black-box adaptive loops when warning buffer covers (globalMaxLag + 1) * preTotal (sufficient)<br>2. joint substrate collapse while every local unread loop continues to satisfy its own LocalOK predicates (unread_adaptive_joint_collapse; coupled_race_theorem witnesses) (sufficient) | — |
-| [Endogenous detection before capture lock and split evidence (捕获锁定前之内生检测与分裂证据)](families/c.md#endogenous-detection-before-capture-lock) | 1. permanent disfavouring of target carriers and admission of alternatives (admits = true) at every step from r + 1 on iff carrier <= other at r + 1 (exact)<br>2. permanent lockout of alternatives (admits = false) at every step from r + 1 on (sufficient)<br>3. split-evidence contrast where isolated locally sound filters stay locked in carrier favour while pooled exchange turns to alternative admission (sufficient) | — |
+| [Open adaptive loops, assume-guarantee viability, and the coupled race (开放适应回路、假设保证存续与耦合竞速)](families/c.md#coupled-adaptive-loops-and-race) | 1. permanent joint Viability.Kernel above x_crit across heterogeneous black-box adaptive loops when warning buffer covers (globalMaxLag + 1) * preTotal (sufficient)<br>2. [Own count misses joint excess](families/b.md#own-count-misses-joint-excess) (sufficient) | [Division by exclusive footprints](families/h.md#division-by-exclusive-footprints) (sufficient), [Own count misses joint excess](families/b.md#own-count-misses-joint-excess) (sufficient) |
+| [Endogenous detection before capture lock and split evidence (捕获锁定前之内生检测与分裂证据)](families/c.md#endogenous-detection-before-capture-lock) | 1. permanent disfavouring of target carriers and admission of alternatives (admits = true) at every step from r + 1 on iff carrier <= other at r + 1 (exact)<br>2. [Closed capture (meta-attractor, in the glossary's sense) (元吸引子)](families/c.md#closed-capture) (sufficient)<br>3. split-evidence contrast where isolated locally sound filters stay locked in carrier favour while pooled exchange turns to alternative admission (sufficient) | [Closed capture (meta-attractor, in the glossary's sense) (元吸引子)](families/c.md#closed-capture) (sufficient) |
 
 **Which premise releases which lock.** Each premise an exit of the family drops, and the exits that drop it. Where an exit's law reads beyond the share, the exit drops Unread: the joined laws of closed capture hold it by their form, the loss there unread, and list it; the other locks hold it by having nothing beyond the share, and do not list it.
 
@@ -631,7 +631,7 @@ flowchart LR
 
 ## D. Locks of knowing
 
-31 dynamics (25 read for premises, 6 pending premise extraction), 65 exits.
+36 dynamics (25 read for premises, 11 pending premise extraction), 82 exits.
 
 ```mermaid
 flowchart LR
@@ -664,11 +664,22 @@ flowchart LR
   n26["When complying when read and acting by its own law when not…"]
   n27["Source check: coders detecting excess in their own and…"]
   n28["Exact and lax interventional causal abstraction…"]
-  n29["Active inquiry margin sandwich, cascade alarm capture…"]
-  n30["Oplax Span(F) history comparison, Beck-Chevalley…"]
-  n31["Query-image TV blindness floor, multi-query separation, and…"]
-  n32["Finite-mode survival distinguishability at horizon card…"]
-  n33["Shared finite probability laws and Krylov rank…"]
+  n29["Lax multi-scale viability simulation and vertical tower…"]:::other
+  n30["Active inquiry margin sandwich, cascade alarm capture…"]
+  n31["Fine-step stock under coarse rule cadences and the…"]:::other
+  n32["Oplax Span(F) history comparison, Beck-Chevalley…"]
+  n33["Query-image TV blindness floor, multi-query separation, and…"]
+  n34["Continuous and stochastic alignment realizations over…"]:::other
+  n35["Shared finite probability laws and Krylov rank…"]
+  n36["Finite-mode survival distinguishability at horizon card…"]
+  n37["Confusability strong powers, C7 bounds, and the C2 collapse…"]
+  n38["Causal-cone downstream impossibility, latency dichotomy…"]
+  n39["Open-interface composition, boundary hiding, structural…"]:::other
+  n40["Dynamical scope selection, myopic invasion collapse, and…"]:::other
+  n41["Option-value coarsening loss, complementary entry…"]
+  n42["Endogenous detection before capture lock and split evidence…"]:::other
+  n43["Premise-recognition envelopes, graded-slack handoffs, and…"]
+  n44["Performative facade compliance, probe-schedule gaming, and…"]
   e1(["the orbit rests with its target met from some step on, exactly where…"])
   n0 ==>|exact| e1
   e2(["for every condition, it is not the case that it rises at arbitrarily…"])
@@ -759,42 +770,59 @@ flowchart LR
   n26 ==>|exact| e42
   e43(["exact interventional trace equality and lifted causal simulation iff…"])
   n28 ==>|exact| e43
-  e44(["micro Viability.Kernel (C1.scheduledProcess sigma sched) under an…"])
+  n28 -->|sufficient| n29
+  e44(["micro Viability.Kernel (C1.feedbackProcess (fun s =' kappa (pi s)))…"])
   n28 -->|sufficient| e44
-  e45(["micro Viability.Kernel (C1.feedbackProcess (fun s =' kappa (pi s)))…"])
-  n28 -->|sufficient| e45
-  e46(["Causal Goodhart micro collapse despite exact 16-state passive lumping…"])
-  n28 -.->|witness| e46
-  e47(["viable probing through model identification and recovery when reserve…"])
-  n29 -->|sufficient| e47
-  e48(["pool drawdown collapse under shared cascade alarm synchronization or…"])
-  n29 -->|sufficient| e48
-  e49(["internal blanket isolation whenever composed subsystems screen off…"])
-  n29 -.->|necessary| e49
-  e50(["pullback-preserving history comparison (chi bijective) iff universal…"])
-  n30 ==>|exact| e50
-  e51(["refutation of any macro predicate Kq being simultaneously complete…"])
-  n30 -->|sufficient| e51
-  e52(["refutation of any simultaneously sound and complete macro viability…"])
-  n30 -.->|witness| e52
-  e53(["bounded multi-step kernel TV contraction tubes via MetricLaxSim when…"])
-  n31 -->|sufficient| e53
-  e54(["exact FiberLumpable observable invariance iff zero rowDefect macro…"])
-  n31 ==>|exact| e54
-  e55(["latent fiber viability split persisting even when query-image TV…"])
-  n31 -.->|witness| e55
-  e56(["full all-word survival indistinguishability iff agreement holds…"])
-  n32 ==>|exact| e56
-  e57(["compressed all-word distinguishability horizon '= 'Obs' - 1 iff exact…"])
-  n32 ==>|exact| e57
-  e58(["two-step mode-switch separation between states agreeing on every…"])
-  n32 -.->|witness| e58
-  e59(["strictly stabilized Krylov word-vector span once length reaches…"])
-  n33 -->|sufficient| e59
-  e60(["observable-quotient horizon '= 'Obs' - 1 iff exact FiberLumpable…"])
-  n33 ==>|exact| e60
-  e61(["non-trivial query TV distortion floor '= massOutside f on finite…"])
-  n33 -->|sufficient| e61
+  e45(["Causal Goodhart micro collapse despite exact 16-state passive lumping…"])
+  n28 -.->|witness| e45
+  n30 -->|sufficient| n31
+  e46(["pool drawdown collapse under shared cascade alarm synchronization or…"])
+  n30 -->|sufficient| e46
+  e47(["internal blanket isolation whenever composed subsystems screen off…"])
+  n30 -.->|necessary| e47
+  e48(["pullback-preserving history comparison (chi bijective) iff universal…"])
+  n32 ==>|exact| e48
+  e49(["refutation of any macro predicate Kq being simultaneously complete…"])
+  n32 -->|sufficient| e49
+  e50(["refutation of any simultaneously sound and complete macro viability…"])
+  n32 -.->|witness| e50
+  n33 -->|sufficient| n34
+  n33 ==>|exact| n35
+  n33 -.->|witness| n32
+  e51(["full all-word survival indistinguishability iff agreement holds…"])
+  n36 ==>|exact| e51
+  n36 ==>|exact| n35
+  e52(["two-step mode-switch separation between states agreeing on every…"])
+  n36 -.->|witness| e52
+  e53(["strictly stabilized Krylov word-vector span once length reaches…"])
+  n35 -->|sufficient| e53
+  e54(["observable-quotient horizon '= 'Obs' - 1 iff exact FiberLumpable…"])
+  n35 ==>|exact| e54
+  e55(["non-trivial query TV distortion floor '= massOutside f on finite…"])
+  n35 -->|sufficient| e55
+  n37 -->|sufficient| n32
+  e56(["exponential interface symbol lower bound 2^n '= k for zero-error…"])
+  n37 -->|sufficient| e56
+  e57(["factor-2 CC2 coloring sandwich…"])
+  n37 -->|sufficient| e57
+  n38 -->|sufficient| n28
+  n38 -->|sufficient| n32
+  n38 -->|sufficient| n39
+  n38 -->|sufficient| n40
+  e58(["joint eternal survival on a buffered downstream plant with headroom h…"])
+  n38 ==>|exact| e58
+  n41 -->|sufficient| n42
+  n41 -->|sufficient| n32
+  e59(["threshold option value preserved across all ratios (k, D) iff merged…"])
+  n41 ==>|exact| e59
+  n43 -->|sufficient| n32
+  n43 -->|sufficient| n41
+  e60(["sound finite-horizon trace monitors stay undecided on prefix-agreeing…"])
+  n43 -->|sufficient| e60
+  n44 -->|sufficient| n32
+  n44 -->|sufficient| n42
+  e61(["honest continuation strictly beats additive per-port facade forging…"])
+  n44 ==>|exact| e61
   classDef other stroke-dasharray: 3 3
 ```
 
@@ -825,12 +853,17 @@ flowchart LR
 | [What choices show of the order they come from (所择所示之序)](families/d.md#what-choices-show-of-an-order) | 1. no strict order accords with the choices (every strict according relation is excluded) where the shown relation has a cycle (accorded_iff_noCycle) (exact)<br>2. no positive comparison between any two alternatives is forced where choices are required only to be maximal (AccordsWeakly; weakly_forces_no_comparison) (sufficient)<br>3. both rankings of two distinct unreached alternatives remain consistent with all met choices (both_ways_of_unreached; witness Untried.same_search_met, same_search_after) (sufficient) | — |
 | [When complying when read and acting by its own law when not is best (读时从、不读时依己律何时为最优)](families/d.md#when-complying-when-read-is-best) | 1. acting by its own law at both stages is chosen and strictly preferred (where 0 < c T) whenever there is no value at the unread stage (V = 0; no_value, no_value_chooses_own, ownAtBoth_above_without_value) (sufficient)<br>2. acting by its own law at both stages is chosen and strictly preferred (where 0 < c T) whenever complying when read does not raise the weight of being kept (k_C ≤ k_O; kept_not_raised, kept_not_raised_chooses_own) (sufficient)<br>3. complyThenOwn cannot be realized by any deterministic act law whose lumping ties the two stages (π true = π false; complyThenOwn_realized_iff, read_fixes_unread), though drawing afresh independently can still beat ownAtBoth where 2 k_O V + c T < k_C V (exact) | — |
 | [Source check: coders detecting excess in their own and another's texts](families/d.md#fidelity-coders-on-own-and-other-texts) | **none: no exit is stated** | — |
-| [Exact and lax interventional causal abstraction, composition, and Causal Goodhart](families/d.md#interventional-causal-abstraction-and-goodhart) | 1. exact interventional trace equality and lifted causal simulation iff micro/macro intervention commutation holds (exact)<br>2. micro Viability.Kernel (C1.scheduledProcess sigma sched) under an open-loop schedule (sufficient)<br>3. micro Viability.Kernel (C1.feedbackProcess (fun s => kappa (pi s))) under closed-loop state feedback (sufficient)<br>4. Causal Goodhart micro collapse despite exact 16-state passive lumping and eternal macro safety (witness) | — |
-| [Active inquiry margin sandwich, cascade alarm capture, delay obstructions, and blanket screening](families/d.md#active-inquiry-deadline-cascade-and-blankets) | 1. viable probing through model identification and recovery when reserve headroom brackets reserve drawn by probing (sufficient)<br>2. pool drawdown collapse under shared cascade alarm synchronization or missed inquiry deadline (sufficient)<br>3. internal blanket isolation whenever composed subsystems screen off determined internal parts (necessary) | — |
+| [Exact and lax interventional causal abstraction, composition, and Causal Goodhart](families/d.md#interventional-causal-abstraction-and-goodhart) | 1. exact interventional trace equality and lifted causal simulation iff micro/macro intervention commutation holds (exact)<br>2. [Lax multi-scale viability simulation and vertical tower composition (松弛多尺度存续模拟与塔式纵向复合)](families/h.md#lax-multi-scale-viability) (sufficient)<br>3. micro Viability.Kernel (C1.feedbackProcess (fun s => kappa (pi s))) under closed-loop state feedback (sufficient)<br>4. Causal Goodhart micro collapse despite exact 16-state passive lumping and eternal macro safety (witness) | [Lax multi-scale viability simulation and vertical tower composition (松弛多尺度存续模拟与塔式纵向复合)](families/h.md#lax-multi-scale-viability) (sufficient) |
+| [Active inquiry margin sandwich, cascade alarm capture, delay obstructions, and blanket screening](families/d.md#active-inquiry-deadline-cascade-and-blankets) | 1. [Fine-step stock under coarse rule cadences and the pace–margin sandwich (粗节律下之细步存量与节奏裕度夹击)](families/h.md#paced-stock-and-cadence-margin-sandwich) (sufficient)<br>2. pool drawdown collapse under shared cascade alarm synchronization or missed inquiry deadline (sufficient)<br>3. internal blanket isolation whenever composed subsystems screen off determined internal parts (necessary) | [Fine-step stock under coarse rule cadences and the pace–margin sandwich (粗节律下之细步存量与节奏裕度夹击)](families/h.md#paced-stock-and-cadence-margin-sandwich) (sufficient) |
 | [Oplax Span(F) history comparison, Beck-Chevalley characterization, and relational loss obstructions](families/d.md#oplax-history-comparison-and-relational-loss) | 1. pullback-preserving history comparison (chi bijective) iff universal Beck-Chevalley holds across every observer (exact)<br>2. refutation of any macro predicate Kq being simultaneously complete (K u -> Kq (chi u)) and sound (Kq (chi u) -> K u) (sufficient)<br>3. refutation of any simultaneously sound and complete macro viability predicate Kq on coupled C2 parity histories (witness) | — |
-| [Query-image TV blindness floor, multi-query separation, and three-regime error contrast](families/d.md#observational-fidelity-and-multi-regime-error) | 1. bounded multi-step kernel TV contraction tubes via MetricLaxSim when Dobrushin coefficient alpha < 1 and rowDefect bounds slack (sufficient)<br>2. exact FiberLumpable observable invariance iff zero rowDefect macro kernels exist (exact)<br>3. latent fiber viability split persisting even when query-image TV error equals zero (witness) | — |
-| [Finite-mode survival distinguishability at horizon card minus one](families/d.md#finite-mode-survival-distinguishability) | 1. full all-word survival indistinguishability iff agreement holds through word length \|S\| - 1 (exact)<br>2. compressed all-word distinguishability horizon <= \|Obs\| - 1 iff exact FiberLumpable compression holds (exact)<br>3. two-step mode-switch separation between states agreeing on every single-mode constant sequence (witness) | — |
+| [Query-image TV blindness floor, multi-query separation, and three-regime error contrast](families/d.md#observational-fidelity-and-multi-regime-error) | 1. [Continuous and stochastic alignment realizations over Mathlib reals (基于 Mathlib 实数的连续与随机对齐实现)](families/h.md#continuous-stochastic-alignment-reals) (sufficient)<br>2. [Shared finite probability laws and Krylov rank stabilization foundation](families/d.md#finite-probability-and-krylov-foundation) (exact)<br>3. [Oplax Span(F) history comparison, Beck-Chevalley characterization, and relational loss obstructions](families/d.md#oplax-history-comparison-and-relational-loss) (witness) | [Continuous and stochastic alignment realizations over Mathlib reals (基于 Mathlib 实数的连续与随机对齐实现)](families/h.md#continuous-stochastic-alignment-reals) (sufficient), [Shared finite probability laws and Krylov rank stabilization foundation](families/d.md#finite-probability-and-krylov-foundation) (exact), [Lax multi-scale viability simulation and vertical tower composition (松弛多尺度存续模拟与塔式纵向复合)](families/h.md#lax-multi-scale-viability) (sufficient), [Oplax Span(F) history comparison, Beck-Chevalley characterization, and relational loss obstructions](families/d.md#oplax-history-comparison-and-relational-loss) (witness) |
+| [Finite-mode survival distinguishability at horizon card minus one](families/d.md#finite-mode-survival-distinguishability) | 1. full all-word survival indistinguishability iff agreement holds through word length \|S\| - 1 (exact)<br>2. [Shared finite probability laws and Krylov rank stabilization foundation](families/d.md#finite-probability-and-krylov-foundation) (exact)<br>3. two-step mode-switch separation between states agreeing on every single-mode constant sequence (witness) | [Shared finite probability laws and Krylov rank stabilization foundation](families/d.md#finite-probability-and-krylov-foundation) (exact) |
 | [Shared finite probability laws and Krylov rank stabilization foundation](families/d.md#finite-probability-and-krylov-foundation) | 1. strictly stabilized Krylov word-vector span once length reaches Module.finrank (sufficient)<br>2. observable-quotient horizon <= \|Obs\| - 1 iff exact FiberLumpable holds on FinKernel (exact)<br>3. non-trivial query TV distortion floor >= massOutside f on finite distributions (sufficient) | — |
+| [Confusability strong powers, C7 bounds, and the C2 collapse clique](families/d.md#interface-bits-and-c2-confusability-clique) | 1. [Oplax Span(F) history comparison, Beck-Chevalley characterization, and relational loss obstructions](families/d.md#oplax-history-comparison-and-relational-loss) (sufficient)<br>2. exponential interface symbol lower bound 2^n <= k for zero-error coloring (and 2^n <= 2*k for K3-free or CC2 partitions) on c2PhaseConf n (sufficient)<br>3. factor-2 CC2 coloring sandwich (chiCC2 <= chi <= 2*chiCC2, normalized log2 gap <= 1/n) and sub-multiplicative C7 strong-power log-rate <= (1/2) log2 5 + log2 3 / n (sufficient) | [Oplax Span(F) history comparison, Beck-Chevalley characterization, and relational loss obstructions](families/d.md#oplax-history-comparison-and-relational-loss) (sufficient) |
+| [Causal-cone downstream impossibility, latency dichotomy, and return channels](families/d.md#causal-cone-downstream-impossibility) | 1. [Exact and lax interventional causal abstraction, composition, and Causal Goodhart](families/d.md#interventional-causal-abstraction-and-goodhart) (sufficient)<br>2. [Oplax Span(F) history comparison, Beck-Chevalley characterization, and relational loss obstructions](families/d.md#oplax-history-comparison-and-relational-loss) (sufficient)<br>3. [Open-interface composition, boundary hiding, structural replacement, and laxity (开放接口组合、边界隐藏、异构替换与松弛仿真)](families/h.md#open-interface-composition-and-replacement) (sufficient)<br>4. [Dynamical scope selection, myopic invasion collapse, and reciprocal open-interface stability (动态视域选择、近视入侵崩溃与互惠开放接口稳定)](families/h.md#dynamical-scope-and-reciprocal-stability) (sufficient)<br>5. joint eternal survival on a buffered downstream plant with headroom h and K blind post-initial steps iff K + 1 <= 2*h (hedging doubles constant-probe headroom h) (exact) | [A pool that recruits through itself](families/d.md#a-pool-that-recruits-through-itself) (witness), [A reading kept by its update, and the reading its own history carries](families/d.md#a-reading-kept-by-its-update) (reading), [Dynamical scope selection, myopic invasion collapse, and reciprocal open-interface stability (动态视域选择、近视入侵崩溃与互惠开放接口稳定)](families/h.md#dynamical-scope-and-reciprocal-stability) (sufficient), [Exact and lax interventional causal abstraction, composition, and Causal Goodhart](families/d.md#interventional-causal-abstraction-and-goodhart) (sufficient), [Lax multi-scale viability simulation and vertical tower composition (松弛多尺度存续模拟与塔式纵向复合)](families/h.md#lax-multi-scale-viability) (sufficient), [The loss read in time by the others, joined to the critical mass](families/c.md#loss-read-in-time-by-the-others) (reading), [The point of no return of a regime](families/a.md#margin-of-a-regime) (argued), [Open-interface composition, boundary hiding, structural replacement, and laxity (开放接口组合、边界隐藏、异构替换与松弛仿真)](families/h.md#open-interface-composition-and-replacement) (sufficient), [Oplax Span(F) history comparison, Beck-Chevalley characterization, and relational loss obstructions](families/d.md#oplax-history-comparison-and-relational-loss) (sufficient), [Readers drawn from the selected](families/c.md#readers-drawn-from-the-selected) (reading), [Reading in time: a selection read off continuation reads a loss before its point of no return, or too late](families/b.md#reading-a-loss-in-time) (argued), [Readings revised at descent: a share moving by selection and revision, locked where closed under revision](families/h.md#readings-revised-spread-and-locked) (reading), [A selection read off the pool its own course gives registers no removal](families/b.md#selection-read-off-its-own-survivors) (argued), [Several optimizers](families/b.md#several-optimizers-drain-by-their-joint-capacity) (argued), [The lock draws its readers out](families/c.md#the-lock-draws-its-readers-out) (argued), [The rest outruns the renewal](families/b.md#the-rest-outruns-the-renewal) (argued), [Selection blind beyond the coupling closure](families/b.md#unselected-beyond-the-coupling-closure) (sufficient) |
+| [Option-value coarsening loss, complementary entry screening, and handoff bounds](families/d.md#handoff-option-value-and-entry-screening) | 1. [Endogenous detection before capture lock and split evidence (捕获锁定前之内生检测与分裂证据)](families/c.md#endogenous-detection-before-capture-lock) (sufficient)<br>2. [Oplax Span(F) history comparison, Beck-Chevalley characterization, and relational loss obstructions](families/d.md#oplax-history-comparison-and-relational-loss) (sufficient)<br>3. threshold option value preserved across all ratios (k, D) iff merged fibers share equal positive-to-total conditional ratios (joining Becoming.HeldForReading) (exact) | [Closed capture (meta-attractor, in the glossary's sense) (元吸引子)](families/c.md#closed-capture) (sufficient), [Endogenous detection before capture lock and split evidence (捕获锁定前之内生检测与分裂证据)](families/c.md#endogenous-detection-before-capture-lock) (sufficient), [Oplax Span(F) history comparison, Beck-Chevalley characterization, and relational loss obstructions](families/d.md#oplax-history-comparison-and-relational-loss) (sufficient) |
+| [Premise-recognition envelopes, graded-slack handoffs, and three-class refutability](families/d.md#premise-recognition-envelope-and-refutability) | 1. [Oplax Span(F) history comparison, Beck-Chevalley characterization, and relational loss obstructions](families/d.md#oplax-history-comparison-and-relational-loss) (sufficient)<br>2. [Option-value coarsening loss, complementary entry screening, and handoff bounds](families/d.md#handoff-option-value-and-entry-screening) (sufficient)<br>3. sound finite-horizon trace monitors stay undecided on prefix-agreeing failing runs and never entail eternal premise satisfaction (sufficient) | [Closed capture (meta-attractor, in the glossary's sense) (元吸引子)](families/c.md#closed-capture) (sufficient), [Endogenous detection before capture lock and split evidence (捕获锁定前之内生检测与分裂证据)](families/c.md#endogenous-detection-before-capture-lock) (sufficient), [Option-value coarsening loss, complementary entry screening, and handoff bounds](families/d.md#handoff-option-value-and-entry-screening) (sufficient), [Oplax Span(F) history comparison, Beck-Chevalley characterization, and relational loss obstructions](families/d.md#oplax-history-comparison-and-relational-loss) (sufficient) |
+| [Performative facade compliance, probe-schedule gaming, and anti-gaming ports](families/d.md#performative-and-goodharted-recognition) | 1. [Oplax Span(F) history comparison, Beck-Chevalley characterization, and relational loss obstructions](families/d.md#oplax-history-comparison-and-relational-loss) (sufficient)<br>2. [Endogenous detection before capture lock and split evidence (捕获锁定前之内生检测与分裂证据)](families/c.md#endogenous-detection-before-capture-lock) (sufficient)<br>3. honest continuation strictly beats additive per-port facade forging across m independent ports iff m >= (effortKeep - effortBase) / effortFake + 1, while leaving Unrestricted unentailed (exact) | [Closed capture (meta-attractor, in the glossary's sense) (元吸引子)](families/c.md#closed-capture) (sufficient), [Endogenous detection before capture lock and split evidence (捕获锁定前之内生检测与分裂证据)](families/c.md#endogenous-detection-before-capture-lock) (sufficient), [Oplax Span(F) history comparison, Beck-Chevalley characterization, and relational loss obstructions](families/d.md#oplax-history-comparison-and-relational-loss) (sufficient) |
 
 **Which premise releases which lock.** Each premise an exit of the family drops, and the exits that drop it.
 
@@ -1230,7 +1263,7 @@ flowchart LR
 
 ## H. Kept regions, renewal, generation
 
-55 dynamics (47 read for premises, 8 pending premise extraction), 116 exits.
+57 dynamics (47 read for premises, 10 pending premise extraction), 128 exits.
 
 ```mermaid
 flowchart LR
@@ -1301,8 +1334,14 @@ flowchart LR
   n64["Unified real-valued periphery joining all nine Mathlib…"]
   n65["October renewal histories coincide by field renaming with…"]
   n66["Strict double-category certificate kernel, conservative 3D…"]
-  n67["Epoch handoff: what may change across epochs, what must not"]
-  n68["Limits and remedies for four guarded-runtime failure…"]
+  n67["Oplax Span(F) history comparison, Beck-Chevalley…"]:::other
+  n68["Epoch handoff: what may change across epochs, what must not"]
+  n69["Limits and remedies for four guarded-runtime failure…"]
+  n70["Moving-feature cone characterization, Schur perturbation…"]
+  n71["Six-seam alignment loop uniting indistinguishability…"]
+  n72["Causal-cone downstream impossibility, latency dichotomy…"]:::other
+  n73["Premise-recognition envelopes, graded-slack handoffs, and…"]:::other
+  n74["Option-value coarsening loss, complementary entry…"]:::other
   e1(["restoration of the sustaining activity after a deficit-length window…"])
   n1 -->|sufficient| e1
   e2(["flat absorbed level immune to later nominal inputs once both…"])
@@ -1450,63 +1489,68 @@ flowchart LR
   n54 -.->|witness| e60
   e61(["closed Viability.Kernel and synchronous-product LaxSim stability…"])
   n55 -->|sufficient| e61
-  e62(["sustained Viability.Kernel across pooled Clearing and live…"])
-  n56 -->|sufficient| e62
-  e63(["global fleet Viability.Kernel preserved under inductive…"])
-  n57 -->|sufficient| e63
-  e64(["bounded safe substrate band 'S_safe, hi' with TransformsViably and…"])
-  n58 -->|sufficient| e64
-  e65(["explicit continuous/stochastic Viability.Kernel radii and discrete…"])
-  n59 -->|sufficient| e65
-  e66(["composed exposed and hidden viability across live upgrades…"])
-  n60 -->|sufficient| e66
+  n55 -->|sufficient| n45
+  n55 -->|sufficient| n53
+  n56 -->|sufficient| n55
+  n57 -->|sufficient| n55
+  n57 -->|sufficient| n52
+  n58 -->|sufficient| n55
+  n59 -->|sufficient| n53
+  n60 -->|sufficient| n55
   n61 ==>|exact| n55
-  e67(["Viability.Kernel of closedProcess (A ⊕ B) under composeContract and…"])
-  n61 -->|sufficient| e67
-  e68(["Viability.Kernel preserved across serialized epoch-reserve…"])
-  n61 -->|sufficient| e68
-  e69(["finite-step depletion inside blind mode when dynamic mode switching…"])
-  n61 -.->|witness| e69
-  e70(["restored unique restrained pure Nash equilibrium (r0, r0) on the…"])
-  n62 -->|sufficient| e70
-  e71(["Viability.Kernel preservation under timely PolyComposition ScopeMode…"])
-  n62 -->|sufficient| e71
-  e72(["collapse of restrained symmetric pure Nash and non-entailment of…"])
-  n62 -->|sufficient| e72
+  e62(["Viability.Kernel of closedProcess (A ⊕ B) under composeContract and…"])
+  n61 -->|sufficient| e62
+  e63(["Viability.Kernel preserved across serialized epoch-reserve…"])
+  n61 -->|sufficient| e63
+  e64(["finite-step depletion inside blind mode when dynamic mode switching…"])
+  n61 -.->|witness| e64
+  e65(["restored unique restrained pure Nash equilibrium (r0, r0) on the…"])
+  n62 -->|sufficient| e65
+  n62 -->|sufficient| n61
+  e66(["collapse of restrained symmetric pure Nash and non-entailment of…"])
+  n62 -->|sufficient| e66
   n63 -->|sufficient| n60
-  e73(["full five-grammar unification, U1-U4 sharpness panorama, K6…"])
-  n63 -->|sufficient| e73
-  e74(["constructive arithmetic instantiation of every MasterSpine claim on…"])
-  n63 -.->|witness| e74
+  e67(["full five-grammar unification, U1-U4 sharpness panorama, K6…"])
+  n63 -->|sufficient| e67
+  e68(["constructive arithmetic instantiation of every MasterSpine claim on…"])
+  n63 -.->|witness| e68
   n64 -->|sufficient| n59
-  e75(["operator-norm stability (rate ' 1) paired with linear-FA leakage…"])
-  n64 -->|sufficient| e75
-  e76(["explicit cross-module real-valued parameter tuple witnessing all nine…"])
-  n64 -.->|witness| e76
-  e77(["Keepable (channelProcess law) Live c across all conditional renewal…"])
-  n65 ==>|exact| e77
-  e78(["no keepable generation of dead configurations…"])
-  n65 -->|sufficient| e78
-  e79(["soundness of EqCert rewrites across every StrictDoubleCat semantics…"])
-  n66 -->|sufficient| e79
-  e80(["sound RelSpan compositional evaluation gated by explicit…"])
-  n66 -->|sufficient| e80
-  e81(["non-invertible oplax chiStep rejected by strict equality certificates…"])
-  n66 -.->|witness| e81
-  e82(["static PolyComposition TransformsViably exactly across a single…"])
-  n67 ==>|exact| e82
-  e83(["preserved Viability.Kernel, non-weakening AnchorStep, and…"])
-  n67 -->|sufficient| e83
-  e84(["silent substrate drain to zero inside a self-modifying kernel once…"])
-  n67 -.->|witness| e84
-  e85(["exact separation of two same-fiber states under alpha-aliased…"])
-  n68 ==>|exact| e85
-  e86(["viable trust-region contraction tube vs overshoot outside guard…"])
-  n68 -->|sufficient| e86
-  e87(["guaranteed safety threshold crossing x_crit whenever continuous…"])
-  n68 -->|sufficient| e87
-  e88(["single unprojected gradient/policy step overshooting the contraction…"])
-  n68 -.->|witness| e88
+  e69(["operator-norm stability (rate ' 1) paired with linear-FA leakage…"])
+  n64 -->|sufficient| e69
+  e70(["explicit cross-module real-valued parameter tuple witnessing all nine…"])
+  n64 -.->|witness| e70
+  e71(["Keepable (channelProcess law) Live c across all conditional renewal…"])
+  n65 ==>|exact| e71
+  e72(["no keepable generation of dead configurations…"])
+  n65 -->|sufficient| e72
+  e73(["soundness of EqCert rewrites across every StrictDoubleCat semantics…"])
+  n66 -->|sufficient| e73
+  n66 -->|sufficient| n67
+  e74(["non-invertible oplax chiStep rejected by strict equality certificates…"])
+  n66 -.->|witness| e74
+  n68 ==>|exact| n54
+  e75(["preserved Viability.Kernel, non-weakening AnchorStep, and…"])
+  n68 -->|sufficient| e75
+  e76(["silent substrate drain to zero inside a self-modifying kernel once…"])
+  n68 -.->|witness| e76
+  n68 -->|sufficient| n61
+  e77(["exact separation of two same-fiber states under alpha-aliased…"])
+  n69 ==>|exact| e77
+  n69 -->|sufficient| n59
+  e78(["guaranteed safety threshold crossing x_crit whenever continuous…"])
+  n69 -->|sufficient| e78
+  e79(["single unprojected gradient/policy step overshooting the contraction…"])
+  n69 -.->|witness| e79
+  n70 -->|sufficient| n59
+  e80(["exact 2x2 top-eigenvector cone equivalence wv^2 '= tau * wu^2 iff 0…"])
+  n70 ==>|exact| e80
+  e81(["two-sided Schur-complement perturbation margin 2*eta_d +…"])
+  n70 -->|sufficient| e81
+  n71 -->|sufficient| n68
+  n71 -->|sufficient| n72
+  n71 -->|sufficient| n73
+  n71 -->|sufficient| n74
+  n71 -->|sufficient| n63
   classDef other stroke-dasharray: 3 3
 ```
 
@@ -1553,20 +1597,22 @@ flowchart LR
 | [Fine-step stock under coarse rule cadences and the pace–margin sandwich (粗节律下之细步存量与节奏裕度夹击)](families/h.md#paced-stock-and-cadence-margin-sandwich) | 1. permanent fine-step viability within [H₂ + y₂, hi] once span stride L ≥ 2N - 1 and initial buffer covers H₂ + y₂ + H₁ * (L + 1) (sufficient)<br>2. unrecoverable coupled failure: either observations conflate under L < 2N - 1 or the stock drops below safe recovery before g_safe takes effect at σ 1 (sufficient) | — |
 | [Lax multi-scale viability simulation and vertical tower composition (松弛多尺度存续模拟与塔式纵向复合)](families/h.md#lax-multi-scale-viability) | 1. micro Viability.Kernel certified from macro Certificate despite micro-phase non-lumpability (lax_kernel_of_certificate) (sufficient) | — |
 | [Viability-preserving transformative continuation order (保续转化序)](families/h.md#transformative-viability-order) | 1. perpetual TransformsViably evolution with genuine micro-turnover on finite closed balanced webs even where zero-loss KeepsWidening is impossible (witness) | — |
-| [Open-interface composition, boundary hiding, structural replacement, and laxity (开放接口组合、边界隐藏、异构替换与松弛仿真)](families/h.md#open-interface-composition-and-replacement) | 1. closed Viability.Kernel and synchronous-product LaxSim stability preserved across gluing, hiding, replacement, and live reconfiguration (sufficient) | — |
-| [Endogenous turning, pooled clearing margins, and the epistemic silence boundary (内生转向、共享清算裕度与认知沉默边界)](families/h.md#endogenous-turning-and-clearing-margin) | 1. sustained Viability.Kernel across pooled Clearing and live heterogeneous OpenComposition partner reconfiguration (sufficient) | — |
-| [Unified drawdown, parametric open fleet restraint, overdraw separation, and temporal aliasing (统一下行、参数化开放舰队约束、超取分离与时间混叠)](families/h.md#unified-drawdown-overdraw-and-aliasing) | 1. global fleet Viability.Kernel preserved under inductive OpenComposition restraint folds and ContractRefines member upgrades (sufficient) | — |
-| [Dynamical scope selection, myopic invasion collapse, and reciprocal open-interface stability (动态视域选择、近视入侵崩溃与互惠开放接口稳定)](families/h.md#dynamical-scope-and-reciprocal-stability) | 1. bounded safe substrate band [S_safe, hi] with TransformsViably and surplus reversal under reciprocal Withholding / OpenComposition gating (sufficient) | — |
-| [Continuous and stochastic alignment realizations over Mathlib reals (基于 Mathlib 实数的连续与随机对齐实现)](families/h.md#continuous-stochastic-alignment-reals) | 1. explicit continuous/stochastic Viability.Kernel radii and discrete Becoming core reductions when explicit penalty headroom holds (sufficient) | — |
-| [Composed zero-axiom master alignment spine and sharpness suite (零公理组合主对齐脊柱与边界锐度反例集)](families/h.md#master-alignment-spine-and-sharpness) | 1. composed exposed and hidden viability across live upgrades, synchronous multiscale transfer, and complete CE01-CE15 sharpness separation (sufficient) | — |
-| [Polynomial dynamic interfaces, serialized reconfiguration, and coupled laxity](families/h.md#polynomial-dynamic-interfaces-and-coupled-laxity) | 1. [Open-interface composition, boundary hiding, structural replacement, and laxity (开放接口组合、边界隐藏、异构替换与松弛仿真)](families/h.md#open-interface-composition-and-replacement) (exact)<br>2. Viability.Kernel of closedProcess (A ⊕ B) under composeContract and closedGuard (sufficient)<br>3. Viability.Kernel preserved across serialized epoch-reserve reconfiguration steps (sufficient)<br>4. finite-step depletion inside blind mode when dynamic mode switching stays unadapted (witness) | [Open-interface composition, boundary hiding, structural replacement, and laxity (开放接口组合、边界隐藏、异构替换与松弛仿真)](families/h.md#open-interface-composition-and-replacement) (exact) |
-| [Endogenous order formation, scope co-evolution, course Nash obstruction, and firewall](families/h.md#endogenous-order-scope-coevolution-and-nash) | 1. restored unique restrained pure Nash equilibrium (r0, r0) on the widened menu {r0, d0} (sufficient)<br>2. Viability.Kernel preservation under timely PolyComposition ScopeMode switching for any unconstrained proposer (sufficient)<br>3. collapse of restrained symmetric pure Nash and non-entailment of Unrestricted under rival valuations (sufficient) | — |
-| [Unified zero-axiom Becoming master spine, grammar lifts, and K6 firewall](families/h.md#whole-becoming-master-spine) | 1. [Composed zero-axiom master alignment spine and sharpness suite (零公理组合主对齐脊柱与边界锐度反例集)](families/h.md#master-alignment-spine-and-sharpness) (sufficient)<br>2. full five-grammar unification, U1-U4 sharpness panorama, K6 compatibility, and unconditional Unrestricted non-entailment (sufficient)<br>3. constructive arithmetic instantiation of every MasterSpine claim on witnessArchitecture (witness) | [Composed zero-axiom master alignment spine and sharpness suite (零公理组合主对齐脊柱与边界锐度反例集)](families/h.md#master-alignment-spine-and-sharpness) (sufficient) |
-| [Unified real-valued periphery joining all nine Mathlib becoming modules](families/h.md#unified-becoming-over-reals) | 1. [Continuous and stochastic alignment realizations over Mathlib reals (基于 Mathlib 实数的连续与随机对齐实现)](families/h.md#continuous-stochastic-alignment-reals) (sufficient)<br>2. operator-norm stability (rate < 1) paired with linear-FA leakage hysteresis across Autonomous and AdaptiveLoops (sufficient)<br>3. explicit cross-module real-valued parameter tuple witnessing all nine periphery bridges simultaneously (witness) | [Continuous and stochastic alignment realizations over Mathlib reals (基于 Mathlib 实数的连续与随机对齐实现)](families/h.md#continuous-stochastic-alignment-reals) (sufficient) |
+| [Open-interface composition, boundary hiding, structural replacement, and laxity (开放接口组合、边界隐藏、异构替换与松弛仿真)](families/h.md#open-interface-composition-and-replacement) | 1. closed Viability.Kernel and synchronous-product LaxSim stability preserved across gluing, hiding, replacement, and live reconfiguration (sufficient)<br>2. [Selection blind beyond the coupling closure](families/b.md#unselected-beyond-the-coupling-closure) (sufficient)<br>3. [Lax multi-scale viability simulation and vertical tower composition (松弛多尺度存续模拟与塔式纵向复合)](families/h.md#lax-multi-scale-viability) (sufficient) | [A pool that recruits through itself](families/d.md#a-pool-that-recruits-through-itself) (witness), [A reading kept by its update, and the reading its own history carries](families/d.md#a-reading-kept-by-its-update) (reading), [Lax multi-scale viability simulation and vertical tower composition (松弛多尺度存续模拟与塔式纵向复合)](families/h.md#lax-multi-scale-viability) (sufficient), [The loss read in time by the others, joined to the critical mass](families/c.md#loss-read-in-time-by-the-others) (reading), [The point of no return of a regime](families/a.md#margin-of-a-regime) (argued), [Readers drawn from the selected](families/c.md#readers-drawn-from-the-selected) (reading), [Reading in time: a selection read off continuation reads a loss before its point of no return, or too late](families/b.md#reading-a-loss-in-time) (argued), [Readings revised at descent: a share moving by selection and revision, locked where closed under revision](families/h.md#readings-revised-spread-and-locked) (reading), [A selection read off the pool its own course gives registers no removal](families/b.md#selection-read-off-its-own-survivors) (argued), [Several optimizers](families/b.md#several-optimizers-drain-by-their-joint-capacity) (argued), [The lock draws its readers out](families/c.md#the-lock-draws-its-readers-out) (argued), [The rest outruns the renewal](families/b.md#the-rest-outruns-the-renewal) (argued), [Selection blind beyond the coupling closure](families/b.md#unselected-beyond-the-coupling-closure) (sufficient) |
+| [Endogenous turning, pooled clearing margins, and the epistemic silence boundary (内生转向、共享清算裕度与认知沉默边界)](families/h.md#endogenous-turning-and-clearing-margin) | 1. [Open-interface composition, boundary hiding, structural replacement, and laxity (开放接口组合、边界隐藏、异构替换与松弛仿真)](families/h.md#open-interface-composition-and-replacement) (sufficient) | [A pool that recruits through itself](families/d.md#a-pool-that-recruits-through-itself) (witness), [A reading kept by its update, and the reading its own history carries](families/d.md#a-reading-kept-by-its-update) (reading), [Lax multi-scale viability simulation and vertical tower composition (松弛多尺度存续模拟与塔式纵向复合)](families/h.md#lax-multi-scale-viability) (sufficient), [The loss read in time by the others, joined to the critical mass](families/c.md#loss-read-in-time-by-the-others) (reading), [The point of no return of a regime](families/a.md#margin-of-a-regime) (argued), [Open-interface composition, boundary hiding, structural replacement, and laxity (开放接口组合、边界隐藏、异构替换与松弛仿真)](families/h.md#open-interface-composition-and-replacement) (sufficient), [Readers drawn from the selected](families/c.md#readers-drawn-from-the-selected) (reading), [Reading in time: a selection read off continuation reads a loss before its point of no return, or too late](families/b.md#reading-a-loss-in-time) (argued), [Readings revised at descent: a share moving by selection and revision, locked where closed under revision](families/h.md#readings-revised-spread-and-locked) (reading), [A selection read off the pool its own course gives registers no removal](families/b.md#selection-read-off-its-own-survivors) (argued), [Several optimizers](families/b.md#several-optimizers-drain-by-their-joint-capacity) (argued), [The lock draws its readers out](families/c.md#the-lock-draws-its-readers-out) (argued), [The rest outruns the renewal](families/b.md#the-rest-outruns-the-renewal) (argued), [Selection blind beyond the coupling closure](families/b.md#unselected-beyond-the-coupling-closure) (sufficient) |
+| [Unified drawdown, parametric open fleet restraint, overdraw separation, and temporal aliasing (统一下行、参数化开放舰队约束、超取分离与时间混叠)](families/h.md#unified-drawdown-overdraw-and-aliasing) | 1. [Open-interface composition, boundary hiding, structural replacement, and laxity (开放接口组合、边界隐藏、异构替换与松弛仿真)](families/h.md#open-interface-composition-and-replacement) (sufficient)<br>2. [Fine-step stock under coarse rule cadences and the pace–margin sandwich (粗节律下之细步存量与节奏裕度夹击)](families/h.md#paced-stock-and-cadence-margin-sandwich) (sufficient) | [A pool that recruits through itself](families/d.md#a-pool-that-recruits-through-itself) (witness), [A reading kept by its update, and the reading its own history carries](families/d.md#a-reading-kept-by-its-update) (reading), [Lax multi-scale viability simulation and vertical tower composition (松弛多尺度存续模拟与塔式纵向复合)](families/h.md#lax-multi-scale-viability) (sufficient), [The loss read in time by the others, joined to the critical mass](families/c.md#loss-read-in-time-by-the-others) (reading), [The point of no return of a regime](families/a.md#margin-of-a-regime) (argued), [Open-interface composition, boundary hiding, structural replacement, and laxity (开放接口组合、边界隐藏、异构替换与松弛仿真)](families/h.md#open-interface-composition-and-replacement) (sufficient), [Fine-step stock under coarse rule cadences and the pace–margin sandwich (粗节律下之细步存量与节奏裕度夹击)](families/h.md#paced-stock-and-cadence-margin-sandwich) (sufficient), [Readers drawn from the selected](families/c.md#readers-drawn-from-the-selected) (reading), [Reading in time: a selection read off continuation reads a loss before its point of no return, or too late](families/b.md#reading-a-loss-in-time) (argued), [Readings revised at descent: a share moving by selection and revision, locked where closed under revision](families/h.md#readings-revised-spread-and-locked) (reading), [A selection read off the pool its own course gives registers no removal](families/b.md#selection-read-off-its-own-survivors) (argued), [Several optimizers](families/b.md#several-optimizers-drain-by-their-joint-capacity) (argued), [The lock draws its readers out](families/c.md#the-lock-draws-its-readers-out) (argued), [The rest outruns the renewal](families/b.md#the-rest-outruns-the-renewal) (argued), [Selection blind beyond the coupling closure](families/b.md#unselected-beyond-the-coupling-closure) (sufficient) |
+| [Dynamical scope selection, myopic invasion collapse, and reciprocal open-interface stability (动态视域选择、近视入侵崩溃与互惠开放接口稳定)](families/h.md#dynamical-scope-and-reciprocal-stability) | 1. [Open-interface composition, boundary hiding, structural replacement, and laxity (开放接口组合、边界隐藏、异构替换与松弛仿真)](families/h.md#open-interface-composition-and-replacement) (sufficient) | [A pool that recruits through itself](families/d.md#a-pool-that-recruits-through-itself) (witness), [A reading kept by its update, and the reading its own history carries](families/d.md#a-reading-kept-by-its-update) (reading), [Lax multi-scale viability simulation and vertical tower composition (松弛多尺度存续模拟与塔式纵向复合)](families/h.md#lax-multi-scale-viability) (sufficient), [The loss read in time by the others, joined to the critical mass](families/c.md#loss-read-in-time-by-the-others) (reading), [The point of no return of a regime](families/a.md#margin-of-a-regime) (argued), [Open-interface composition, boundary hiding, structural replacement, and laxity (开放接口组合、边界隐藏、异构替换与松弛仿真)](families/h.md#open-interface-composition-and-replacement) (sufficient), [Readers drawn from the selected](families/c.md#readers-drawn-from-the-selected) (reading), [Reading in time: a selection read off continuation reads a loss before its point of no return, or too late](families/b.md#reading-a-loss-in-time) (argued), [Readings revised at descent: a share moving by selection and revision, locked where closed under revision](families/h.md#readings-revised-spread-and-locked) (reading), [A selection read off the pool its own course gives registers no removal](families/b.md#selection-read-off-its-own-survivors) (argued), [Several optimizers](families/b.md#several-optimizers-drain-by-their-joint-capacity) (argued), [The lock draws its readers out](families/c.md#the-lock-draws-its-readers-out) (argued), [The rest outruns the renewal](families/b.md#the-rest-outruns-the-renewal) (argued), [Selection blind beyond the coupling closure](families/b.md#unselected-beyond-the-coupling-closure) (sufficient) |
+| [Continuous and stochastic alignment realizations over Mathlib reals (基于 Mathlib 实数的连续与随机对齐实现)](families/h.md#continuous-stochastic-alignment-reals) | 1. [Lax multi-scale viability simulation and vertical tower composition (松弛多尺度存续模拟与塔式纵向复合)](families/h.md#lax-multi-scale-viability) (sufficient) | [Lax multi-scale viability simulation and vertical tower composition (松弛多尺度存续模拟与塔式纵向复合)](families/h.md#lax-multi-scale-viability) (sufficient) |
+| [Composed zero-axiom master alignment spine and sharpness suite (零公理组合主对齐脊柱与边界锐度反例集)](families/h.md#master-alignment-spine-and-sharpness) | 1. [Open-interface composition, boundary hiding, structural replacement, and laxity (开放接口组合、边界隐藏、异构替换与松弛仿真)](families/h.md#open-interface-composition-and-replacement) (sufficient) | [A pool that recruits through itself](families/d.md#a-pool-that-recruits-through-itself) (witness), [A reading kept by its update, and the reading its own history carries](families/d.md#a-reading-kept-by-its-update) (reading), [Lax multi-scale viability simulation and vertical tower composition (松弛多尺度存续模拟与塔式纵向复合)](families/h.md#lax-multi-scale-viability) (sufficient), [The loss read in time by the others, joined to the critical mass](families/c.md#loss-read-in-time-by-the-others) (reading), [The point of no return of a regime](families/a.md#margin-of-a-regime) (argued), [Open-interface composition, boundary hiding, structural replacement, and laxity (开放接口组合、边界隐藏、异构替换与松弛仿真)](families/h.md#open-interface-composition-and-replacement) (sufficient), [Readers drawn from the selected](families/c.md#readers-drawn-from-the-selected) (reading), [Reading in time: a selection read off continuation reads a loss before its point of no return, or too late](families/b.md#reading-a-loss-in-time) (argued), [Readings revised at descent: a share moving by selection and revision, locked where closed under revision](families/h.md#readings-revised-spread-and-locked) (reading), [A selection read off the pool its own course gives registers no removal](families/b.md#selection-read-off-its-own-survivors) (argued), [Several optimizers](families/b.md#several-optimizers-drain-by-their-joint-capacity) (argued), [The lock draws its readers out](families/c.md#the-lock-draws-its-readers-out) (argued), [The rest outruns the renewal](families/b.md#the-rest-outruns-the-renewal) (argued), [Selection blind beyond the coupling closure](families/b.md#unselected-beyond-the-coupling-closure) (sufficient) |
+| [Polynomial dynamic interfaces, serialized reconfiguration, and coupled laxity](families/h.md#polynomial-dynamic-interfaces-and-coupled-laxity) | 1. [Open-interface composition, boundary hiding, structural replacement, and laxity (开放接口组合、边界隐藏、异构替换与松弛仿真)](families/h.md#open-interface-composition-and-replacement) (exact)<br>2. Viability.Kernel of closedProcess (A ⊕ B) under composeContract and closedGuard (sufficient)<br>3. Viability.Kernel preserved across serialized epoch-reserve reconfiguration steps (sufficient)<br>4. finite-step depletion inside blind mode when dynamic mode switching stays unadapted (witness) | [A pool that recruits through itself](families/d.md#a-pool-that-recruits-through-itself) (witness), [A reading kept by its update, and the reading its own history carries](families/d.md#a-reading-kept-by-its-update) (reading), [Lax multi-scale viability simulation and vertical tower composition (松弛多尺度存续模拟与塔式纵向复合)](families/h.md#lax-multi-scale-viability) (sufficient), [The loss read in time by the others, joined to the critical mass](families/c.md#loss-read-in-time-by-the-others) (reading), [The point of no return of a regime](families/a.md#margin-of-a-regime) (argued), [Open-interface composition, boundary hiding, structural replacement, and laxity (开放接口组合、边界隐藏、异构替换与松弛仿真)](families/h.md#open-interface-composition-and-replacement) (exact), [Readers drawn from the selected](families/c.md#readers-drawn-from-the-selected) (reading), [Reading in time: a selection read off continuation reads a loss before its point of no return, or too late](families/b.md#reading-a-loss-in-time) (argued), [Readings revised at descent: a share moving by selection and revision, locked where closed under revision](families/h.md#readings-revised-spread-and-locked) (reading), [A selection read off the pool its own course gives registers no removal](families/b.md#selection-read-off-its-own-survivors) (argued), [Several optimizers](families/b.md#several-optimizers-drain-by-their-joint-capacity) (argued), [The lock draws its readers out](families/c.md#the-lock-draws-its-readers-out) (argued), [The rest outruns the renewal](families/b.md#the-rest-outruns-the-renewal) (argued), [Selection blind beyond the coupling closure](families/b.md#unselected-beyond-the-coupling-closure) (sufficient) |
+| [Endogenous order formation, scope co-evolution, course Nash obstruction, and firewall](families/h.md#endogenous-order-scope-coevolution-and-nash) | 1. restored unique restrained pure Nash equilibrium (r0, r0) on the widened menu {r0, d0} (sufficient)<br>2. [Polynomial dynamic interfaces, serialized reconfiguration, and coupled laxity](families/h.md#polynomial-dynamic-interfaces-and-coupled-laxity) (sufficient)<br>3. collapse of restrained symmetric pure Nash and non-entailment of Unrestricted under rival valuations (sufficient) | [A pool that recruits through itself](families/d.md#a-pool-that-recruits-through-itself) (witness), [A reading kept by its update, and the reading its own history carries](families/d.md#a-reading-kept-by-its-update) (reading), [Lax multi-scale viability simulation and vertical tower composition (松弛多尺度存续模拟与塔式纵向复合)](families/h.md#lax-multi-scale-viability) (sufficient), [The loss read in time by the others, joined to the critical mass](families/c.md#loss-read-in-time-by-the-others) (reading), [The point of no return of a regime](families/a.md#margin-of-a-regime) (argued), [Open-interface composition, boundary hiding, structural replacement, and laxity (开放接口组合、边界隐藏、异构替换与松弛仿真)](families/h.md#open-interface-composition-and-replacement) (sufficient), [Polynomial dynamic interfaces, serialized reconfiguration, and coupled laxity](families/h.md#polynomial-dynamic-interfaces-and-coupled-laxity) (sufficient), [Readers drawn from the selected](families/c.md#readers-drawn-from-the-selected) (reading), [Reading in time: a selection read off continuation reads a loss before its point of no return, or too late](families/b.md#reading-a-loss-in-time) (argued), [Readings revised at descent: a share moving by selection and revision, locked where closed under revision](families/h.md#readings-revised-spread-and-locked) (reading), [A selection read off the pool its own course gives registers no removal](families/b.md#selection-read-off-its-own-survivors) (argued), [Several optimizers](families/b.md#several-optimizers-drain-by-their-joint-capacity) (argued), [The lock draws its readers out](families/c.md#the-lock-draws-its-readers-out) (argued), [The rest outruns the renewal](families/b.md#the-rest-outruns-the-renewal) (argued), [Selection blind beyond the coupling closure](families/b.md#unselected-beyond-the-coupling-closure) (sufficient) |
+| [Unified zero-axiom Becoming master spine, grammar lifts, and K6 firewall](families/h.md#whole-becoming-master-spine) | 1. [Composed zero-axiom master alignment spine and sharpness suite (零公理组合主对齐脊柱与边界锐度反例集)](families/h.md#master-alignment-spine-and-sharpness) (sufficient)<br>2. full five-grammar unification, U1-U4 sharpness panorama, K6 compatibility, and unconditional Unrestricted non-entailment (sufficient)<br>3. constructive arithmetic instantiation of every MasterSpine claim on witnessArchitecture (witness) | [A pool that recruits through itself](families/d.md#a-pool-that-recruits-through-itself) (witness), [A reading kept by its update, and the reading its own history carries](families/d.md#a-reading-kept-by-its-update) (reading), [Lax multi-scale viability simulation and vertical tower composition (松弛多尺度存续模拟与塔式纵向复合)](families/h.md#lax-multi-scale-viability) (sufficient), [The loss read in time by the others, joined to the critical mass](families/c.md#loss-read-in-time-by-the-others) (reading), [The point of no return of a regime](families/a.md#margin-of-a-regime) (argued), [Composed zero-axiom master alignment spine and sharpness suite (零公理组合主对齐脊柱与边界锐度反例集)](families/h.md#master-alignment-spine-and-sharpness) (sufficient), [Open-interface composition, boundary hiding, structural replacement, and laxity (开放接口组合、边界隐藏、异构替换与松弛仿真)](families/h.md#open-interface-composition-and-replacement) (sufficient), [Readers drawn from the selected](families/c.md#readers-drawn-from-the-selected) (reading), [Reading in time: a selection read off continuation reads a loss before its point of no return, or too late](families/b.md#reading-a-loss-in-time) (argued), [Readings revised at descent: a share moving by selection and revision, locked where closed under revision](families/h.md#readings-revised-spread-and-locked) (reading), [A selection read off the pool its own course gives registers no removal](families/b.md#selection-read-off-its-own-survivors) (argued), [Several optimizers](families/b.md#several-optimizers-drain-by-their-joint-capacity) (argued), [The lock draws its readers out](families/c.md#the-lock-draws-its-readers-out) (argued), [The rest outruns the renewal](families/b.md#the-rest-outruns-the-renewal) (argued), [Selection blind beyond the coupling closure](families/b.md#unselected-beyond-the-coupling-closure) (sufficient) |
+| [Unified real-valued periphery joining all nine Mathlib becoming modules](families/h.md#unified-becoming-over-reals) | 1. [Continuous and stochastic alignment realizations over Mathlib reals (基于 Mathlib 实数的连续与随机对齐实现)](families/h.md#continuous-stochastic-alignment-reals) (sufficient)<br>2. operator-norm stability (rate < 1) paired with linear-FA leakage hysteresis across Autonomous and AdaptiveLoops (sufficient)<br>3. explicit cross-module real-valued parameter tuple witnessing all nine periphery bridges simultaneously (witness) | [Continuous and stochastic alignment realizations over Mathlib reals (基于 Mathlib 实数的连续与随机对齐实现)](families/h.md#continuous-stochastic-alignment-reals) (sufficient), [Lax multi-scale viability simulation and vertical tower composition (松弛多尺度存续模拟与塔式纵向复合)](families/h.md#lax-multi-scale-viability) (sufficient) |
 | [October renewal histories coincide by field renaming with keepable-step runs](families/h.md#renewal-bridge-to-keepable-step) | 1. Keepable (channelProcess law) Live c across all conditional renewal configurations (exact)<br>2. no keepable generation of dead configurations (dead stays dead across ChannelLaw steps) (sufficient) | — |
-| [Strict double-category certificate kernel, conservative 3D extension, and guarded oplax syntax](families/h.md#guarded-double-category-certificate-kernel) | 1. soundness of EqCert rewrites across every StrictDoubleCat semantics with invariant 2D frames and weights (sufficient)<br>2. sound RelSpan compositional evaluation gated by explicit Beck-Chevalley interchange witnesses (sufficient)<br>3. non-invertible oplax chiStep rejected by strict equality certificates yet distinguished cleanly under guarded syntax (witness) | — |
-| [Epoch handoff: what may change across epochs, what must not](families/h.md#open-ended-epoch-handoff) | 1. static PolyComposition TransformsViably exactly across a single constant-epoch handoff (exact)<br>2. preserved Viability.Kernel, non-weakening AnchorStep, and non-deadlocking runs across infinite EpochHandoffGate chains (sufficient)<br>3. silent substrate drain to zero inside a self-modifying kernel once only the anchor is dropped (witness) | — |
-| [Limits and remedies for four guarded-runtime failure regimes over the reals](families/h.md#quantitative-transfer-of-four-guard-failure-regimes) | 1. exact separation of two same-fiber states under alpha-aliased bounded-eps probes iff 2 * eps < (1 - alpha) * \|p u1 - p u2\| (exact)<br>2. viable trust-region contraction tube vs overshoot outside guard horizon (sufficient)<br>3. guaranteed safety threshold crossing x_crit whenever continuous drawdown lag exceeds (x0 - x_crit) / H1 (sufficient)<br>4. single unprojected gradient/policy step overshooting the contraction guard tube (witness) | — |
+| [Strict double-category certificate kernel, conservative 3D extension, and guarded oplax syntax](families/h.md#guarded-double-category-certificate-kernel) | 1. soundness of EqCert rewrites across every StrictDoubleCat semantics with invariant 2D frames and weights (sufficient)<br>2. [Oplax Span(F) history comparison, Beck-Chevalley characterization, and relational loss obstructions](families/d.md#oplax-history-comparison-and-relational-loss) (sufficient)<br>3. non-invertible oplax chiStep rejected by strict equality certificates yet distinguished cleanly under guarded syntax (witness) | [Oplax Span(F) history comparison, Beck-Chevalley characterization, and relational loss obstructions](families/d.md#oplax-history-comparison-and-relational-loss) (sufficient) |
+| [Epoch handoff: what may change across epochs, what must not](families/h.md#open-ended-epoch-handoff) | 1. [Viability-preserving transformative continuation order (保续转化序)](families/h.md#transformative-viability-order) (exact)<br>2. preserved Viability.Kernel, non-weakening AnchorStep, and non-deadlocking runs across infinite EpochHandoffGate chains (sufficient)<br>3. silent substrate drain to zero inside a self-modifying kernel once only the anchor is dropped (witness)<br>4. [Polynomial dynamic interfaces, serialized reconfiguration, and coupled laxity](families/h.md#polynomial-dynamic-interfaces-and-coupled-laxity) (sufficient) | [A pool that recruits through itself](families/d.md#a-pool-that-recruits-through-itself) (witness), [A reading kept by its update, and the reading its own history carries](families/d.md#a-reading-kept-by-its-update) (reading), [Lax multi-scale viability simulation and vertical tower composition (松弛多尺度存续模拟与塔式纵向复合)](families/h.md#lax-multi-scale-viability) (sufficient), [The loss read in time by the others, joined to the critical mass](families/c.md#loss-read-in-time-by-the-others) (reading), [The point of no return of a regime](families/a.md#margin-of-a-regime) (argued), [Open-interface composition, boundary hiding, structural replacement, and laxity (开放接口组合、边界隐藏、异构替换与松弛仿真)](families/h.md#open-interface-composition-and-replacement) (sufficient), [Polynomial dynamic interfaces, serialized reconfiguration, and coupled laxity](families/h.md#polynomial-dynamic-interfaces-and-coupled-laxity) (sufficient), [Readers drawn from the selected](families/c.md#readers-drawn-from-the-selected) (reading), [Reading in time: a selection read off continuation reads a loss before its point of no return, or too late](families/b.md#reading-a-loss-in-time) (argued), [Readings revised at descent: a share moving by selection and revision, locked where closed under revision](families/h.md#readings-revised-spread-and-locked) (reading), [A selection read off the pool its own course gives registers no removal](families/b.md#selection-read-off-its-own-survivors) (argued), [Several optimizers](families/b.md#several-optimizers-drain-by-their-joint-capacity) (argued), [The lock draws its readers out](families/c.md#the-lock-draws-its-readers-out) (argued), [The rest outruns the renewal](families/b.md#the-rest-outruns-the-renewal) (argued), [Viability-preserving transformative continuation order (保续转化序)](families/h.md#transformative-viability-order) (exact), [Selection blind beyond the coupling closure](families/b.md#unselected-beyond-the-coupling-closure) (sufficient) |
+| [Limits and remedies for four guarded-runtime failure regimes over the reals](families/h.md#quantitative-transfer-of-four-guard-failure-regimes) | 1. exact separation of two same-fiber states under alpha-aliased bounded-eps probes iff 2 * eps < (1 - alpha) * \|p u1 - p u2\| (exact)<br>2. [Continuous and stochastic alignment realizations over Mathlib reals (基于 Mathlib 实数的连续与随机对齐实现)](families/h.md#continuous-stochastic-alignment-reals) (sufficient)<br>3. guaranteed safety threshold crossing x_crit whenever continuous drawdown lag exceeds (x0 - x_crit) / H1 (sufficient)<br>4. single unprojected gradient/policy step overshooting the contraction guard tube (witness) | [Continuous and stochastic alignment realizations over Mathlib reals (基于 Mathlib 实数的连续与随机对齐实现)](families/h.md#continuous-stochastic-alignment-reals) (sufficient), [Lax multi-scale viability simulation and vertical tower composition (松弛多尺度存续模拟与塔式纵向复合)](families/h.md#lax-multi-scale-viability) (sufficient) |
+| [Moving-feature cone characterization, Schur perturbation stability, path sandwich, and delay headroom](families/h.md#moving-feature-cone-and-delay-headroom) | 1. [Continuous and stochastic alignment realizations over Mathlib reals (基于 Mathlib 实数的连续与随机对齐实现)](families/h.md#continuous-stochastic-alignment-reals) (sufficient)<br>2. exact 2x2 top-eigenvector cone equivalence wv^2 >= tau * wu^2 iff 0 <= b - a and tau * (b - a)^2 >= (tau - 1)^2 * c^2 (specializing at tau = 3 to top_cone_iff) (exact)<br>3. two-sided Schur-complement perturbation margin 2*eta_d + (2/sqrt 3)*eta_c preserving or bounding the tau = 3 cone inequality under bounded entry errors (sufficient) | [Continuous and stochastic alignment realizations over Mathlib reals (基于 Mathlib 实数的连续与随机对齐实现)](families/h.md#continuous-stochastic-alignment-reals) (sufficient), [Lax multi-scale viability simulation and vertical tower composition (松弛多尺度存续模拟与塔式纵向复合)](families/h.md#lax-multi-scale-viability) (sufficient) |
+| [Six-seam alignment loop uniting indistinguishability, detection, handoffs, and recognition](families/h.md#six-seam-alignment-loop) | 1. [Epoch handoff: what may change across epochs, what must not](families/h.md#open-ended-epoch-handoff) (sufficient)<br>2. [Causal-cone downstream impossibility, latency dichotomy, and return channels](families/d.md#causal-cone-downstream-impossibility) (sufficient)<br>3. [Premise-recognition envelopes, graded-slack handoffs, and three-class refutability](families/d.md#premise-recognition-envelope-and-refutability) (sufficient)<br>4. [Option-value coarsening loss, complementary entry screening, and handoff bounds](families/d.md#handoff-option-value-and-entry-screening) (sufficient)<br>5. [Unified zero-axiom Becoming master spine, grammar lifts, and K6 firewall](families/h.md#whole-becoming-master-spine) (sufficient) | [A pool that recruits through itself](families/d.md#a-pool-that-recruits-through-itself) (witness), [A reading kept by its update, and the reading its own history carries](families/d.md#a-reading-kept-by-its-update) (reading), [Causal-cone downstream impossibility, latency dichotomy, and return channels](families/d.md#causal-cone-downstream-impossibility) (sufficient), [Closed capture (meta-attractor, in the glossary's sense) (元吸引子)](families/c.md#closed-capture) (sufficient), [Dynamical scope selection, myopic invasion collapse, and reciprocal open-interface stability (动态视域选择、近视入侵崩溃与互惠开放接口稳定)](families/h.md#dynamical-scope-and-reciprocal-stability) (sufficient), [Endogenous detection before capture lock and split evidence (捕获锁定前之内生检测与分裂证据)](families/c.md#endogenous-detection-before-capture-lock) (sufficient), [Option-value coarsening loss, complementary entry screening, and handoff bounds](families/d.md#handoff-option-value-and-entry-screening) (sufficient), [Exact and lax interventional causal abstraction, composition, and Causal Goodhart](families/d.md#interventional-causal-abstraction-and-goodhart) (sufficient), [Lax multi-scale viability simulation and vertical tower composition (松弛多尺度存续模拟与塔式纵向复合)](families/h.md#lax-multi-scale-viability) (sufficient), [The loss read in time by the others, joined to the critical mass](families/c.md#loss-read-in-time-by-the-others) (reading), [The point of no return of a regime](families/a.md#margin-of-a-regime) (argued), [Composed zero-axiom master alignment spine and sharpness suite (零公理组合主对齐脊柱与边界锐度反例集)](families/h.md#master-alignment-spine-and-sharpness) (sufficient), [Epoch handoff: what may change across epochs, what must not](families/h.md#open-ended-epoch-handoff) (sufficient), [Open-interface composition, boundary hiding, structural replacement, and laxity (开放接口组合、边界隐藏、异构替换与松弛仿真)](families/h.md#open-interface-composition-and-replacement) (sufficient), [Oplax Span(F) history comparison, Beck-Chevalley characterization, and relational loss obstructions](families/d.md#oplax-history-comparison-and-relational-loss) (sufficient), [Polynomial dynamic interfaces, serialized reconfiguration, and coupled laxity](families/h.md#polynomial-dynamic-interfaces-and-coupled-laxity) (sufficient), [Premise-recognition envelopes, graded-slack handoffs, and three-class refutability](families/d.md#premise-recognition-envelope-and-refutability) (sufficient), [Readers drawn from the selected](families/c.md#readers-drawn-from-the-selected) (reading), [Reading in time: a selection read off continuation reads a loss before its point of no return, or too late](families/b.md#reading-a-loss-in-time) (argued), [Readings revised at descent: a share moving by selection and revision, locked where closed under revision](families/h.md#readings-revised-spread-and-locked) (reading), [A selection read off the pool its own course gives registers no removal](families/b.md#selection-read-off-its-own-survivors) (argued), [Several optimizers](families/b.md#several-optimizers-drain-by-their-joint-capacity) (argued), [The lock draws its readers out](families/c.md#the-lock-draws-its-readers-out) (argued), [The rest outruns the renewal](families/b.md#the-rest-outruns-the-renewal) (argued), [Viability-preserving transformative continuation order (保续转化序)](families/h.md#transformative-viability-order) (sufficient), [Selection blind beyond the coupling closure](families/b.md#unselected-beyond-the-coupling-closure) (sufficient), [Unified zero-axiom Becoming master spine, grammar lifts, and K6 firewall](families/h.md#whole-becoming-master-spine) (sufficient) |
 
 **Which premise releases which lock.** Each premise an exit of the family drops, and the exits that drop it.
 
@@ -1761,9 +1807,9 @@ flowchart LR
 
 *AI-written. Computed at each render from what Lean printed of the theorems each proof uses (the print; what it was made from is under the next paragraph) and from which theorems the entries list; typed by no one, and no result. The lines are last in each dynamic's section on its family's page, for every family, read for its premises or not.*
 
-A line of this kind says that the proof of one theorem, as written, uses another theorem, and that the entries list the two under different dynamics. It says no more. 2,718 of the 22,927 theorems in the print are listed under a dynamic, so these lines are of those; where a chain is shown it runs through the rest. A use is not a case: the using theorem need not be the used one with its roles fixed. It is not a joining and not an exit: it says nothing of a course passing from one dynamic to the other, and its direction is the order of proof, the used theorem declared before its user, which is no direction of change. It cannot see a passage: where going from one dynamic to another is itself what a theorem states, the proof of it need use nothing listed under either, and of the 64 pairs of dynamics with an exit from one to the other, 37 have no line of this kind. Passages proved in Lean that no exit names are not on this page under any kind; that none is shown is not that none is proved. A line is of two theorems, and a dynamic lists many: that one of them is used is not a use of what the dynamic's name says. Which dynamic a theorem is under is kept by hand, so every line rests on the listing as well as on Lean; 109 theorems of the print are listed under more than one dynamic, and where the using theorem is also listed under the used one's dynamic, or the used one under the using one's, the use is shown as a shared listing and not as a use between those two. Only theorems declared in the modules of the core receipt are printed, and definitions are not followed: 27 dynamics list no theorem the print has a row for and can have no line (9 of them list no declaration), and a theorem stated with another dynamic's notion and using none of its theorems has none. The printer follows one call, and every declaration under a theorem's own name (Lean's auxiliary ones, and any theorem a person declared under that name), counting what they use as the theorem's own; a field of a structure that is a proposition has a row, so a proof that takes it from the structure it is given shows as a use, though what it uses is an assumption and not a proved theorem; a use it does not follow is not shown, so where no line is, none was found; 60 names the printed proofs use have no row in the print, and nothing is followed past such a name. A chain through theorems no dynamic lists says where the proofs as written lead, and not that the first needs the last: a theorem between may prove several things of which the next takes one. Such a chain also rests on what is not listed: were a theorem between entered under a dynamic, the chain would stop there. How often a dynamic's theorems are used says they were proved earlier and are called often; it says nothing of that dynamic's place among the others. The figures in this paragraph are counts of what is listed and printed, told so that a reader knows how much the lines cover. They change when a theorem is listed or a proof rewritten, and a change in them is not the map nearer or further.
+A line of this kind says that the proof of one theorem, as written, uses another theorem, and that the entries list the two under different dynamics. It says no more. 2,838 of the 23,174 theorems in the print are listed under a dynamic, so these lines are of those; where a chain is shown it runs through the rest. A use is not a case: the using theorem need not be the used one with its roles fixed. It is not a joining and not an exit: it says nothing of a course passing from one dynamic to the other, and its direction is the order of proof, the used theorem declared before its user, which is no direction of change. It cannot see a passage: where going from one dynamic to another is itself what a theorem states, the proof of it need use nothing listed under either, and of the 104 pairs of dynamics with an exit from one to the other, 52 have no line of this kind. Passages proved in Lean that no exit names are not on this page under any kind; that none is shown is not that none is proved. A line is of two theorems, and a dynamic lists many: that one of them is used is not a use of what the dynamic's name says. Which dynamic a theorem is under is kept by hand, so every line rests on the listing as well as on Lean; 109 theorems of the print are listed under more than one dynamic, and where the using theorem is also listed under the used one's dynamic, or the used one under the using one's, the use is shown as a shared listing and not as a use between those two. Only theorems declared in the modules of the core receipt are printed, and definitions are not followed: 29 dynamics list no theorem the print has a row for and can have no line (9 of them list no declaration), and a theorem stated with another dynamic's notion and using none of its theorems has none. The printer follows one call, and every declaration under a theorem's own name (Lean's auxiliary ones, and any theorem a person declared under that name), counting what they use as the theorem's own; a field of a structure that is a proposition has a row, so a proof that takes it from the structure it is given shows as a use, though what it uses is an assumption and not a proved theorem; a use it does not follow is not shown, so where no line is, none was found; 60 names the printed proofs use have no row in the print, and nothing is followed past such a name. A chain through theorems no dynamic lists says where the proofs as written lead, and not that the first needs the last: a theorem between may prove several things of which the next takes one. Such a chain also rests on what is not listed: were a theorem between entered under a dynamic, the chain would stop there. How often a dynamic's theorems are used says they were proved earlier and are called often; it says nothing of that dynamic's place among the others. The figures in this paragraph are counts of what is listed and printed, told so that a reader knows how much the lines cover. They change when a theorem is listed or a proof rewritten, and a change in them is not the map nearer or further.
 
-**What the print was made from.** Commit `a1693bcf2e6d`, the core run of `20261124T233040.232087Z`, leanprover/lean4:v4.29.1: 22,927 theorems in 439 modules. It binds the sources the core receipt names.
+**What the print was made from.** Commit `c2444a570c8e`, the core run of `20261125T073030.514409Z`, leanprover/lean4:v4.29.1: 23,174 theorems in 444 modules. It binds the sources the core receipt names.
 
 [Home](../../../../README.md) · [中文](../../../../README.zh.md) · **Read** · [One page](../../ONE-PAGE.md) · [The theory](../../THE-THEORY-OF-BECOMING.md) · [Chapters](../../chapters/README.md) · [Uses](../../USES.md) · **Check** · [Tests](../../../../TESTS.md) · [Results](../../../../RESULTS.md) · [Proofs](../../../../MAP.md#check-the-proofs-yourself) · [Open questions](../../../../OPEN-QUESTIONS.md) · [Reviewers](../../review/README.md) · **See** · [Atlas](ATLAS.md) · [Graph](../THEORY-GRAPH.md) · [Connections](CROSSWALK.md) · [How it grew](../../../LINEAGE.md) · [Glossary](../../../../GLOSSARY.md) · [Where everything is](../../../../MAP.md)
 

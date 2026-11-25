@@ -171,7 +171,7 @@
     {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/rule2-recognition-2026-11-25/RULE2-RECOGNITION-NOTE.md",
       "role": "review",
-      "sha256": "3e3d9b034fbce3da19e8e7db9099c43039a9980362d47969ea5794a5ecb5070a"
+      "sha256": "4448dab7914c2bb97b740747aef496f540945c05fe524d15aefbbc5d61cb29bc"
     },
     {
       "path": "experiments/hard-unknowns/test_rule2_recognition_tampers.py",

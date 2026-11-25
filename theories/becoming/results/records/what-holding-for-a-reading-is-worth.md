@@ -104,7 +104,7 @@ In counts: the worth of a reading telling the candidate is the perfect-informati
 - related, not a proved adapter: [a-reading-informed-and-revalued](a-reading-informed-and-revalued.md). The reading formation's own listing and valuation as state: holding for its answer through a map falls short by the least shortfall and a residual; a finer map never raises the first, revaluing moves the second alone, in one blanketed law.
 - related, not a proved adapter: [when-holding-for-a-reading-stands-above-a-route](when-holding-for-a-reading-stands-above-a-route.md). Its balances, ties, thresholds and comparisons with an amount forgone are proved from that record's order of plans, holding for a rule a plan whose excess is the rule's shortfall (HeldForReading.excess_held).
 
-**Used by:** [a-reading-informed-and-revalued](a-reading-informed-and-revalued.md)
+**Used by:** [a-reading-informed-and-revalued](a-reading-informed-and-revalued.md) · [handoff-option-value-and-entry-screening](handoff-option-value-and-entry-screening.md)
 
 <a id="sources--来源"></a>
 ### Sources

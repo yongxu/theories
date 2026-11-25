@@ -204,7 +204,7 @@ Extends the single-pass reward-model pipeline across rounds without splitting po
 | [Readers drawn from the selected](families/c.md#readers-drawn-from-the-selected) | 1: where the carriers are fewer than the others at the reading step at which the loss has reached its bound, the rule in… | not read | exact proportion threshold across raters vs AI judges is uncalibrated |
 | [The loss read in time by the others, joined to the critical mass](families/c.md#loss-read-in-time-by-the-others) | 1: at a reading step r at which the loss has reached its bound and the late reading favours the others there… | closed | step-5 read arrives strictly after step-4 deadline |
 | [Open adaptive loops, assume-guarantee viability, and the coupled race (开放适应回路、假设保证存续与耦合竞速)](families/c.md#coupled-adaptive-loops-and-race) | 1: permanent joint Viability.Kernel above x_crit across heterogeneous black-box adaptive loops when warning buffer covers… | closed | buffer falls below (globalMaxLag + 1) * preTotal once rater exhaustion hits step 4 |
-| [Open adaptive loops, assume-guarantee viability, and the coupled race (开放适应回路、假设保证存续与耦合竞速)](families/c.md#coupled-adaptive-loops-and-race) | 2: joint substrate collapse while every local unread loop continues to satisfy its own LocalOK predicates… | open | joint unread collapse threatens whenever shared rater capacity stays unread |
+| [Open adaptive loops, assume-guarantee viability, and the coupled race (开放适应回路、假设保证存续与耦合竞速)](families/c.md#coupled-adaptive-loops-and-race) | 2: Own count misses joint excess | open | joint unread collapse threatens whenever shared rater capacity stays unread |
 
 **Who bears what.**
 

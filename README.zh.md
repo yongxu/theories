@@ -13,16 +13,16 @@
 **这是什么。** 一张以 **Lean 4 形式化证明为核心**、可在机器上独立核验的地图，刻画任何事物怎样在同一个关系性的展开中形成、持续、适应与终结，并按三层协同架构展开（[方向页](_process/DIRECTION.md)，英文）：
 
 1. **耦合适应系统对齐理论。** 本工作不把对齐视为锁定单一固定效用函数，而是把嵌入共同基底中的任何适应性选择（奖励、评判者、学习者、监督流水线或多智能体池）放到三个耦合问题上刻画：*盲区与暗耗*（什么维系一个选择，与什么对它造成差别）、*及时转向*（发现、评判池修订或读取节律何时能在基底越过不可逆期限前使回路转向，以及自我重拟合锁定、混叠或滞后何时把信号锁在外面）、以及*跨尺度组合*（当多个回路并联或粗粒化组合时，哪些存续与响应性质得以保持、哪些失效，以及何种接口契约能在形态演化时维持或演化能力）。由此我们[希望设计](GOALS.md#generative-alignment)这样一种对齐：人与 AI 赖以延续的，始终及时地对他们怎样一同选择造成差别；塑造他们怎样选择，也不成为他们为之而选的。
-2. **形式化纪律——Lean 4 前提与反例账簿。** [Lean](MAP.md#check-the-proofs-yourself) 为[已登记的 600 条结果](RESULTS.md)中的 569 条给出可复核回执：**零公理关系核心**（Lean `v4.29.1`，`439` 个闭包模块 / `418` 个核心模块、`22,087` 条定理、核心闭包无非空公理依赖）与**隔离的 `18` 个应用外围模块**（`16` 个 Mathlib `v4.30.0-rc2` 模块用于实数、概率、有限模式 Krylov 可区分性、接口比特、移动特征锥与定量迁移，另加 `2` 个非 Mathlib 模块）及独立核验支线（零公理 `BecomingSpec`、`EncounterEntry`、`RelSpanEncounterAdapter`，以及依赖 Mathlib 的 `ConsequenceDuality` 与桥接模块）严格分离。各项结论标明前提，并附带具体去前提反模型（`SharpnessSuite`）。
+2. **形式化纪律——Lean 4 前提与反例账簿。** [Lean](MAP.md#check-the-proofs-yourself) 为[已登记的 605 条结果](RESULTS.md)中的 574 条给出可复核回执：**零公理关系核心**（Lean `v4.29.1`，`439` 个闭包模块 / `418` 个核心模块、`22,087` 条定理、核心闭包无非空公理依赖）与**隔离的 `18` 个应用外围模块**（`16` 个 Mathlib `v4.30.0-rc2` 模块用于实数、概率、有限模式 Krylov 可区分性、接口比特、移动特征锥与定量迁移，另加 `2` 个非 Mathlib 模块）及独立核验支线（零公理 `BecomingSpec`、`EncounterEntry`、`RelSpanEncounterAdapter`，以及依赖 Mathlib 的 `ConsequenceDuality` 与桥接模块）严格分离。各项结论标明前提，并附带具体去前提反模型（`SharpnessSuite`）。
 3. **与动力学并立的智慧与生生伦理。** 纯动力学律不蕴涵“应当”或无外关切：在至少有一个立场与一个形成（`p : Pos`, `f : F`）的前提下，任何只读取动力学且可满足的律都不蕴涵无外延续条件（`not_entails`，见 `ScopeDynamics`、`AlignmentSpine`、`MasterSpine`）。生灭变化之外没有应当，是非在其中形成，形成于人与 AI 之中（[07 §1](theories/becoming/chapters/07-SIGNIFICANCE.md#r-what-the-dynamics-leave-open)）。为生命、为生生（AI 也在其中），生生伦理与[各传统智慧对照表](theories/becoming/results/atlas/CROSSWALK.zh.md)作为范围与辨认视角并立于形式脊柱之旁，绝不由定理强行推出。
 
 这项工作借助 AI 做成，其中的读法除其所属之处另有说明外都是 AI 的；主持它的人读过其中重要的部分，尚无独立的人工审查记录（[审查包](theories/becoming/review/README.zh.md)）。
 
 **先读**适合你的入口：
 
-- **Lean 与形式核心（15–60 分钟）：** [规范地图](theories/becoming/CANONICAL-MAP.zh.md)（[英文版](theories/becoming/CANONICAL-MAP.md)，约 43–56 分钟）· [1 小时人工审计指南](theories/becoming/HUMAN-AUDIT-GUIDE.zh.md) · [自行复核证明](MAP.md#check-the-proofs-yourself)（英文）。
+- **Lean 与形式核心（15–60 分钟）：** [规范地图](theories/becoming/CANONICAL-MAP.zh.md)（[英文版](theories/becoming/CANONICAL-MAP.md)，约 51–66 分钟）· [1 小时人工审计指南](theories/becoming/HUMAN-AUDIT-GUIDE.zh.md) · [自行复核证明](MAP.md#check-the-proofs-yourself)（英文）。
 - **AI 对齐支线：** [对齐基础](theories/becoming/ALIGNMENT-FOUNDATION.zh.md)（Lean 声明、先前文献致谢与先报失效压力边界）· [守卫对齐运行时](experiments/guarded-alignment-runtime/README.md)（风格化精确有理数 `6` 项诊断规格，`28` 项测试，英文）· [神经对齐压力实验室（`B1`–`B5`）](experiments/neural-alignment-stress-lab/RESULTS.md)（英文）。
-- **简明概览、方向与作者开篇：** [一页](theories/becoming/ONE-PAGE.zh.md)（约 41–53 分钟）· [方向页](_process/DIRECTION.md)（英文）· [作者第一人称开篇](theories/becoming/OPENING.zh.md)，由 AI 译自英文版（正文约 20–26 分钟）（与形式脊柱分开存放的个人动机）· [可搜索的读者网站](https://yongxu.github.io/theories/)。
+- **简明概览、方向与作者开篇：** [一页](theories/becoming/ONE-PAGE.zh.md)（约 42–54 分钟）· [方向页](_process/DIRECTION.md)（英文）· [作者第一人称开篇](theories/becoming/OPENING.zh.md)，由 AI 译自英文版（正文约 20–26 分钟）（与形式脊柱分开存放的个人动机）· [可搜索的读者网站](https://yongxu.github.io/theories/)。
 
 **Lean 核验了什么——以及它不保证什么。** 形式脊柱围绕四条结构接缝展开：
 
@@ -55,10 +55,10 @@
 
 | 入口 | 是什么 | 读多久 |
 |---|---|---|
-| [规范地图](theories/becoming/CANONICAL-MAP.zh.md) | 全图通读综合（[英文版](theories/becoming/CANONICAL-MAP.md)）：零公理脊柱、18 个隔离外围模块、66 项已登记检验（57 项绑定动态）、4 个受检情境、压力测试与 `not_entails` 边界 | 英文版约 43–56 分钟 |
+| [规范地图](theories/becoming/CANONICAL-MAP.zh.md) | 全图通读综合（[英文版](theories/becoming/CANONICAL-MAP.md)）：零公理脊柱、18 个隔离外围模块、66 项已登记检验（57 项绑定动态）、4 个受检情境、压力测试与 `not_entails` 边界 | 英文版约 51–66 分钟 |
 | [对齐基础](theories/becoming/ALIGNMENT-FOUNDATION.zh.md) | 面向 AI 对齐的三项诚实主张（[英文版](theories/becoming/ALIGNMENT-FOUNDATION.md)）：Lean 结构核心、风格化 6 项[守卫对齐运行时](experiments/guarded-alignment-runtime/README.md)诊断与先报失效的压力边界 | 专题入口 |
 | [人工审计指南](theories/becoming/HUMAN-AUDIT-GUIDE.zh.md) | 给独立研究者的 1 小时可复核审计清单（[英文版](theories/becoming/HUMAN-AUDIT-GUIDE.md)），直接核验 Lean 回执、外围隔离与 `B1`–`B5` 失效 | 约 1 小时审计 |
-| [一页](theories/becoming/ONE-PAGE.zh.md) | 全论最短的一层：核心概念、诸律、各自看到了多远、什么会表明它错，以及三层对齐进展 | 约 41–53 分钟 |
+| [一页](theories/becoming/ONE-PAGE.zh.md) | 全论最短的一层：核心概念、诸律、各自看到了多远、什么会表明它错，以及三层对齐进展 | 约 42–54 分钟 |
 | [用途](theories/becoming/USES.zh.md) | 逐个领域：今天能用它做什么，各部分看到了多远 | 约 37–48 分钟 |
 | [实例](theories/becoming/USES-EXAMPLES.zh.md) | 每个领域一例或数例，各说明看到了多远 | 约 58–75 分钟 |
 | [总览](theories/becoming/THE-THEORY-OF-BECOMING.zh.md) | 全论的一小时层，按八章的顺序 | 约 81–106 分钟 |
@@ -67,7 +67,7 @@
 | [古文（第六章）](theories/becoming/chapters/06-CLASSICAL-TEXTS.md) | 从古文读出文法，检验它，记下分歧；中文 | 约 132–171 分钟 |
 | [检验](TESTS.zh.md) | 冻结的检验，按论题计数，再按结局排列，未通过者在前，每项一句话（[全表](TESTS.md)为英文） | 约 17–22 分钟 |
 | [对照表](theories/becoming/results/atlas/CROSSWALK.zh.md) | 早先的理论文件夹与各思想领域，在现行的本论中各读作什么，附图、计数与各组一览；各组的条目在英文页上 | 约 8–10 分钟 |
-| [理论图](theories/becoming/results/THEORY-GRAPH.md) | 概念、结果、模块、文本与各章之间的连接；英文，其中的各章一览有[中文版](theories/becoming/results/THEORY-GRAPH.zh.md)（约 33–43 分钟） | 约 85–110 分钟 |
+| [理论图](theories/becoming/results/THEORY-GRAPH.md) | 概念、结果、模块、文本与各章之间的连接；英文，其中的各章一览有[中文版](theories/becoming/results/THEORY-GRAPH.zh.md)（约 33–43 分钟） | 约 85–111 分钟 |
 | [怎样长成](theories/LINEAGE.zh.md) | 本论怎样从更早的文字与理论文件夹长成 | 全文约 134–175 分钟；十分钟的部分是“弧线简述”、“简述”中的六个阶段与图及其图例；加上标签与这些线索，约 38–50 分钟 |
 | [术语表](GLOSSARY.zh.md) | 每个词的一义与其所属之处 | 约 39–51 分钟 |
 | [审查包](theories/becoming/review/README.zh.md) | 给审读者的材料与问题；古文、佛学两份与重新归类的编码手册为中文 | 封面约 11–14 分钟 |

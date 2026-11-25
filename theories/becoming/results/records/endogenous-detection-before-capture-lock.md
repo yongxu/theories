@@ -69,6 +69,8 @@ Observation-only emergence coupled to ClosedCapture turning windows and distribu
 - **formal-reuse**: [whole-becoming-master-spine](whole-becoming-master-spine.md). EndogenousEmergence bridges onto MasterSpine.WholeArchitecture via (n + 1)-step GuardedProof.
 - related, not a proved adapter: [closed-capture](closed-capture.md). ClosedCapture.Thinned treats the threshold N at which others read the loss as a parameter; here N is derived from an observation-only learner registration step.
 
+**Used by:** [causal-cone-downstream-impossibility](causal-cone-downstream-impossibility.md) · [handoff-option-value-and-entry-screening](handoff-option-value-and-entry-screening.md) · [performative-and-goodharted-recognition](performative-and-goodharted-recognition.md)
+
 <a id="sources--来源"></a>
 ### Sources
 

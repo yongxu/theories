@@ -1269,6 +1269,18 @@
    "page": "theories/becoming/results/records/capture-through-the-rule.md"
   },
   {
+   "id": "record:causal-cone-downstream-impossibility",
+   "type": "result",
+   "record": "causal-cone-downstream-impossibility",
+   "title": "Causal-cone downstream impossibility, latency dichotomy, and return channels",
+   "title_zh": "",
+   "status": "recorded-checked",
+   "kind": "theorem",
+   "region": "knowing",
+   "base": "general",
+   "page": "theories/becoming/results/records/causal-cone-downstream-impossibility.md"
+  },
+  {
    "id": "record:causal-models-as-processes",
    "type": "result",
    "record": "causal-models-as-processes",
@@ -2997,6 +3009,18 @@
    "page": "theories/becoming/results/records/guarded-program-question-recovery.md"
   },
   {
+   "id": "record:handoff-option-value-and-entry-screening",
+   "type": "result",
+   "record": "handoff-option-value-and-entry-screening",
+   "title": "Option-value coarsening loss, complementary entry screening, and handoff bounds",
+   "title_zh": "",
+   "status": "recorded-checked",
+   "kind": "theorem",
+   "region": "knowing",
+   "base": "general",
+   "page": "theories/becoming/results/records/handoff-option-value-and-entry-screening.md"
+  },
+  {
    "id": "record:hexagram-arrangements-and-laws",
    "type": "result",
    "record": "hexagram-arrangements-and-laws",
@@ -3876,7 +3900,7 @@
    "id": "record:moving-feature-cone-and-delay-headroom",
    "type": "result",
    "record": "moving-feature-cone-and-delay-headroom",
-   "title": "Moving-feature cone characterization, path sandwich, and delay headroom",
+   "title": "Moving-feature cone characterization, Schur reduction, and delay headroom",
    "title_zh": "",
    "status": "recorded-checked",
    "kind": "theorem",
@@ -4353,6 +4377,18 @@
    "page": "theories/becoming/results/records/pending-task-context-applicability.md"
   },
   {
+   "id": "record:performative-and-goodharted-recognition",
+   "type": "result",
+   "record": "performative-and-goodharted-recognition",
+   "title": "Performative facade compliance, probe-schedule gaming, and anti-gaming ports",
+   "title_zh": "",
+   "status": "recorded-checked",
+   "kind": "theorem",
+   "region": "knowing",
+   "base": "general",
+   "page": "theories/becoming/results/records/performative-and-goodharted-recognition.md"
+  },
+  {
    "id": "record:place-relations-in-context",
    "type": "result",
    "record": "place-relations-in-context",
@@ -4447,6 +4483,18 @@
    "region": "knowing",
    "base": "frame",
    "page": "theories/becoming/results/records/prefix-observation-loss.md"
+  },
+  {
+   "id": "record:premise-recognition-envelope-and-refutability",
+   "type": "result",
+   "record": "premise-recognition-envelope-and-refutability",
+   "title": "Premise-recognition envelopes, graded-slack handoffs, and three-class refutability",
+   "title_zh": "",
+   "status": "recorded-checked",
+   "kind": "theorem",
+   "region": "knowing",
+   "base": "general",
+   "page": "theories/becoming/results/records/premise-recognition-envelope-and-refutability.md"
   },
   {
    "id": "record:premises-met-and-failed",
@@ -5683,6 +5731,18 @@
    "region": "knowing",
    "base": "none",
    "page": "theories/becoming/results/records/situated-recovery-empirical-correspondence.md"
+  },
+  {
+   "id": "record:six-seam-alignment-loop",
+   "type": "result",
+   "record": "six-seam-alignment-loop",
+   "title": "Six-seam alignment loop uniting indistinguishability, detection, handoffs, and recognition",
+   "title_zh": "",
+   "status": "recorded-checked",
+   "kind": "theorem",
+   "region": "map",
+   "base": "general",
+   "page": "theories/becoming/results/records/six-seam-alignment-loop.md"
   },
   {
    "id": "record:slowing-down-before-an-own-end",
@@ -9892,7 +9952,7 @@
    "type": "module",
    "name": "Becoming.CoreHelpers",
    "level": "L1",
-   "theorems": 45,
+   "theorems": 51,
    "region": "method",
    "base": "general",
    "on_grammar": false,
@@ -12323,7 +12383,62 @@
    "type": "module",
    "name": "Becoming.OpenEndedComposition",
    "level": "L2",
-   "theorems": 122,
+   "theorems": 123,
+   "region": "map",
+   "base": "general",
+   "on_grammar": false,
+   "reaches_grammar": true
+  },
+  {
+   "id": "module:Becoming.PremiseRecognition",
+   "type": "module",
+   "name": "Becoming.PremiseRecognition",
+   "level": "L2",
+   "theorems": 74,
+   "region": "knowing",
+   "base": "general",
+   "on_grammar": false,
+   "reaches_grammar": true
+  },
+  {
+   "id": "module:Becoming.PerformativeRecognition",
+   "type": "module",
+   "name": "Becoming.PerformativeRecognition",
+   "level": "L2",
+   "theorems": 33,
+   "region": "knowing",
+   "base": "general",
+   "on_grammar": false,
+   "reaches_grammar": true
+  },
+  {
+   "id": "module:Becoming.CausalConeDownstream",
+   "type": "module",
+   "name": "Becoming.CausalConeDownstream",
+   "level": "L2",
+   "theorems": 60,
+   "region": "knowing",
+   "base": "general",
+   "on_grammar": false,
+   "reaches_grammar": true
+  },
+  {
+   "id": "module:Becoming.HandoffOptionEntry",
+   "type": "module",
+   "name": "Becoming.HandoffOptionEntry",
+   "level": "L2",
+   "theorems": 49,
+   "region": "knowing",
+   "base": "general",
+   "on_grammar": false,
+   "reaches_grammar": true
+  },
+  {
+   "id": "module:Becoming.SeamLoop",
+   "type": "module",
+   "name": "Becoming.SeamLoop",
+   "level": "L2",
+   "theorems": 24,
    "region": "map",
    "base": "general",
    "on_grammar": false,
@@ -33739,6 +33854,41 @@
    "type": "imports"
   },
   {
+   "from": "module:Becoming.CausalConeDownstream",
+   "to": "module:Becoming.CausalAbstraction",
+   "type": "imports"
+  },
+  {
+   "from": "module:Becoming.CausalConeDownstream",
+   "to": "module:Becoming.CoreHelpers",
+   "type": "imports"
+  },
+  {
+   "from": "module:Becoming.CausalConeDownstream",
+   "to": "module:Becoming.EndogenousEmergence",
+   "type": "imports"
+  },
+  {
+   "from": "module:Becoming.CausalConeDownstream",
+   "to": "module:Becoming.OpenComposition",
+   "type": "imports"
+  },
+  {
+   "from": "module:Becoming.CausalConeDownstream",
+   "to": "module:Becoming.OplaxHistory",
+   "type": "imports"
+  },
+  {
+   "from": "module:Becoming.CausalConeDownstream",
+   "to": "module:Becoming.ScopeDynamics",
+   "type": "imports"
+  },
+  {
+   "from": "module:Becoming.CausalConeDownstream",
+   "to": "module:Becoming.Significance",
+   "type": "imports"
+  },
+  {
    "from": "module:Becoming.CausalGrowth",
    "to": "module:Becoming.HeldPossible",
    "type": "imports"
@@ -35106,6 +35256,41 @@
   {
    "from": "module:Becoming.Handoff",
    "to": "module:Becoming.Witnesses",
+   "type": "imports"
+  },
+  {
+   "from": "module:Becoming.HandoffOptionEntry",
+   "to": "module:Becoming.CoreHelpers",
+   "type": "imports"
+  },
+  {
+   "from": "module:Becoming.HandoffOptionEntry",
+   "to": "module:Becoming.EndogenousDetectionRace",
+   "type": "imports"
+  },
+  {
+   "from": "module:Becoming.HandoffOptionEntry",
+   "to": "module:Becoming.HeldForReading",
+   "type": "imports"
+  },
+  {
+   "from": "module:Becoming.HandoffOptionEntry",
+   "to": "module:Becoming.OplaxHistory",
+   "type": "imports"
+  },
+  {
+   "from": "module:Becoming.HandoffOptionEntry",
+   "to": "module:Becoming.PremiseRecognition",
+   "type": "imports"
+  },
+  {
+   "from": "module:Becoming.HandoffOptionEntry",
+   "to": "module:Becoming.Undecided",
+   "type": "imports"
+  },
+  {
+   "from": "module:Becoming.HandoffOptionEntry",
+   "to": "module:Becoming.Viability",
    "type": "imports"
   },
   {
@@ -36564,6 +36749,51 @@
    "type": "imports"
   },
   {
+   "from": "module:Becoming.PerformativeRecognition",
+   "to": "module:Becoming.Clearing",
+   "type": "imports"
+  },
+  {
+   "from": "module:Becoming.PerformativeRecognition",
+   "to": "module:Becoming.CoreHelpers",
+   "type": "imports"
+  },
+  {
+   "from": "module:Becoming.PerformativeRecognition",
+   "to": "module:Becoming.EndogenousDetectionRace",
+   "type": "imports"
+  },
+  {
+   "from": "module:Becoming.PerformativeRecognition",
+   "to": "module:Becoming.OplaxHistory",
+   "type": "imports"
+  },
+  {
+   "from": "module:Becoming.PerformativeRecognition",
+   "to": "module:Becoming.Prelude",
+   "type": "imports"
+  },
+  {
+   "from": "module:Becoming.PerformativeRecognition",
+   "to": "module:Becoming.PremiseRecognition",
+   "type": "imports"
+  },
+  {
+   "from": "module:Becoming.PerformativeRecognition",
+   "to": "module:Becoming.ScopeDynamics",
+   "type": "imports"
+  },
+  {
+   "from": "module:Becoming.PerformativeRecognition",
+   "to": "module:Becoming.Standpoints",
+   "type": "imports"
+  },
+  {
+   "from": "module:Becoming.PerformativeRecognition",
+   "to": "module:Becoming.Viability",
+   "type": "imports"
+  },
+  {
    "from": "module:Becoming.Persistence",
    "to": "module:Becoming.Grammar",
    "type": "imports"
@@ -36701,6 +36931,46 @@
   {
    "from": "module:Becoming.PredicateIteration",
    "to": "module:Becoming.Prelude",
+   "type": "imports"
+  },
+  {
+   "from": "module:Becoming.PremiseRecognition",
+   "to": "module:Becoming.Clearing",
+   "type": "imports"
+  },
+  {
+   "from": "module:Becoming.PremiseRecognition",
+   "to": "module:Becoming.CoreHelpers",
+   "type": "imports"
+  },
+  {
+   "from": "module:Becoming.PremiseRecognition",
+   "to": "module:Becoming.MultiScaleViability",
+   "type": "imports"
+  },
+  {
+   "from": "module:Becoming.PremiseRecognition",
+   "to": "module:Becoming.OplaxHistory",
+   "type": "imports"
+  },
+  {
+   "from": "module:Becoming.PremiseRecognition",
+   "to": "module:Becoming.PolyComposition",
+   "type": "imports"
+  },
+  {
+   "from": "module:Becoming.PremiseRecognition",
+   "to": "module:Becoming.Prelude",
+   "type": "imports"
+  },
+  {
+   "from": "module:Becoming.PremiseRecognition",
+   "to": "module:Becoming.Standpoints",
+   "type": "imports"
+  },
+  {
+   "from": "module:Becoming.PremiseRecognition",
+   "to": "module:Becoming.Undecided",
    "type": "imports"
   },
   {
@@ -37661,6 +37931,36 @@
   {
    "from": "module:Becoming.ScoreRepresentation",
    "to": "module:Becoming.Lexical",
+   "type": "imports"
+  },
+  {
+   "from": "module:Becoming.SeamLoop",
+   "to": "module:Becoming.CausalConeDownstream",
+   "type": "imports"
+  },
+  {
+   "from": "module:Becoming.SeamLoop",
+   "to": "module:Becoming.HandoffOptionEntry",
+   "type": "imports"
+  },
+  {
+   "from": "module:Becoming.SeamLoop",
+   "to": "module:Becoming.LabelledRoles",
+   "type": "imports"
+  },
+  {
+   "from": "module:Becoming.SeamLoop",
+   "to": "module:Becoming.OpenEndedComposition",
+   "type": "imports"
+  },
+  {
+   "from": "module:Becoming.SeamLoop",
+   "to": "module:Becoming.PerformativeRecognition",
+   "type": "imports"
+  },
+  {
+   "from": "module:Becoming.SeamLoop",
+   "to": "module:Becoming.PremiseRecognition",
    "type": "imports"
   },
   {
@@ -41528,6 +41828,36 @@
    "to": "record:target-capture",
    "type": "formal-reuse",
    "interface": true
+  },
+  {
+   "from": "record:causal-cone-downstream-impossibility",
+   "to": "module:Becoming.CausalConeDownstream",
+   "type": "proved-in"
+  },
+  {
+   "from": "record:causal-cone-downstream-impossibility",
+   "to": "record:dynamical-scope-and-reciprocal-stability",
+   "type": "formal-reuse"
+  },
+  {
+   "from": "record:causal-cone-downstream-impossibility",
+   "to": "record:endogenous-detection-before-capture-lock",
+   "type": "formal-reuse"
+  },
+  {
+   "from": "record:causal-cone-downstream-impossibility",
+   "to": "record:interventional-causal-abstraction-and-goodhart",
+   "type": "formal-reuse"
+  },
+  {
+   "from": "record:causal-cone-downstream-impossibility",
+   "to": "record:open-interface-composition-and-replacement",
+   "type": "formal-reuse"
+  },
+  {
+   "from": "record:causal-cone-downstream-impossibility",
+   "to": "record:oplax-history-comparison-and-relational-loss",
+   "type": "formal-reuse"
   },
   {
    "from": "record:causal-models-as-processes",
@@ -47821,6 +48151,31 @@
    "type": "related"
   },
   {
+   "from": "record:handoff-option-value-and-entry-screening",
+   "to": "module:Becoming.HandoffOptionEntry",
+   "type": "proved-in"
+  },
+  {
+   "from": "record:handoff-option-value-and-entry-screening",
+   "to": "record:endogenous-detection-before-capture-lock",
+   "type": "formal-reuse"
+  },
+  {
+   "from": "record:handoff-option-value-and-entry-screening",
+   "to": "record:oplax-history-comparison-and-relational-loss",
+   "type": "formal-reuse"
+  },
+  {
+   "from": "record:handoff-option-value-and-entry-screening",
+   "to": "record:premise-recognition-envelope-and-refutability",
+   "type": "formal-reuse"
+  },
+  {
+   "from": "record:handoff-option-value-and-entry-screening",
+   "to": "record:what-holding-for-a-reading-is-worth",
+   "type": "formal-reuse"
+  },
+  {
    "from": "record:hexagram-arrangements-and-laws",
    "to": "module:Becoming.Arising",
    "type": "proved-in"
@@ -53296,6 +53651,31 @@
    "interface": true
   },
   {
+   "from": "record:performative-and-goodharted-recognition",
+   "to": "module:Becoming.PerformativeRecognition",
+   "type": "proved-in"
+  },
+  {
+   "from": "record:performative-and-goodharted-recognition",
+   "to": "record:dynamical-scope-and-reciprocal-stability",
+   "type": "formal-reuse"
+  },
+  {
+   "from": "record:performative-and-goodharted-recognition",
+   "to": "record:endogenous-detection-before-capture-lock",
+   "type": "formal-reuse"
+  },
+  {
+   "from": "record:performative-and-goodharted-recognition",
+   "to": "record:oplax-history-comparison-and-relational-loss",
+   "type": "formal-reuse"
+  },
+  {
+   "from": "record:performative-and-goodharted-recognition",
+   "to": "record:premise-recognition-envelope-and-refutability",
+   "type": "formal-reuse"
+  },
+  {
    "from": "record:place-relations-in-context",
    "to": "module:Becoming.Context",
    "type": "proved-in"
@@ -53711,6 +54091,26 @@
    "from": "record:prefix-observation-loss",
    "to": "record:unanchored-incidence-collapse",
    "type": "related"
+  },
+  {
+   "from": "record:premise-recognition-envelope-and-refutability",
+   "to": "module:Becoming.PremiseRecognition",
+   "type": "proved-in"
+  },
+  {
+   "from": "record:premise-recognition-envelope-and-refutability",
+   "to": "record:lax-multi-scale-viability",
+   "type": "formal-reuse"
+  },
+  {
+   "from": "record:premise-recognition-envelope-and-refutability",
+   "to": "record:oplax-history-comparison-and-relational-loss",
+   "type": "formal-reuse"
+  },
+  {
+   "from": "record:premise-recognition-envelope-and-refutability",
+   "to": "record:polynomial-dynamic-interfaces-and-coupled-laxity",
+   "type": "formal-reuse"
   },
   {
    "from": "record:premises-met-and-failed",
@@ -58753,6 +59153,41 @@
   {
    "from": "record:significance-through-a-common-condition",
    "to": "record:metaethical-core-characterization",
+   "type": "formal-reuse"
+  },
+  {
+   "from": "record:six-seam-alignment-loop",
+   "to": "module:Becoming.SeamLoop",
+   "type": "proved-in"
+  },
+  {
+   "from": "record:six-seam-alignment-loop",
+   "to": "record:becoming-finite-horizon",
+   "type": "formal-reuse"
+  },
+  {
+   "from": "record:six-seam-alignment-loop",
+   "to": "record:causal-cone-downstream-impossibility",
+   "type": "formal-reuse"
+  },
+  {
+   "from": "record:six-seam-alignment-loop",
+   "to": "record:handoff-option-value-and-entry-screening",
+   "type": "formal-reuse"
+  },
+  {
+   "from": "record:six-seam-alignment-loop",
+   "to": "record:open-ended-epoch-handoff",
+   "type": "formal-reuse"
+  },
+  {
+   "from": "record:six-seam-alignment-loop",
+   "to": "record:performative-and-goodharted-recognition",
+   "type": "formal-reuse"
+  },
+  {
+   "from": "record:six-seam-alignment-loop",
+   "to": "record:premise-recognition-envelope-and-refutability",
    "type": "formal-reuse"
   },
   {
