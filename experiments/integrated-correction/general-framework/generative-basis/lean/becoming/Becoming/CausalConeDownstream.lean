@@ -1,5 +1,4 @@
 import Becoming.EndogenousEmergence
-import Becoming.EndogenousOrder
 import Becoming.ScopeDynamics
 import Becoming.OpenComposition
 import Becoming.CausalAbstraction
@@ -10,10 +9,11 @@ import Becoming.CoreHelpers
 /-!
 # Universal Causal-Cone Downstream Impossibility & Structural Return Mechanisms
 
-AI-written (Hard Unknowns Wave 2, 25 November 2026) following pre-Lean adversarial referee
-critiques (`CONE-HANDOFF-PAPER-ATTACK.md` / `CONE-HANDOFF-CRITIQUE-LOG.md`). Pure `Init` +
-Becoming core closure: zero axioms (0 `propext`, 0 `Classical.choice`, 0 `Quot.sound`, 0 `funext`),
-zero `sorry`, zero `private`/`lemma`/`class`/unnamed `instance`, zero `MARKET_WORDS`.
+AI-written (Hard Unknowns Wave 2, 25 November 2026; promoted to core `Becoming` `L2` with Rule 9
+helper deduplication and direct `OpenComposition.OpenComponent` adapter) following pre-Lean
+adversarial referee critiques (`CONE-HANDOFF-PAPER-ATTACK.md` / `CONE-HANDOFF-CRITIQUE-LOG.md`).
+Pure `Init` + Becoming core closure: zero axioms (0 `propext`, 0 `Classical.choice`, 0 `Quot.sound`,
+0 `funext`), zero `sorry`, zero `private`/`lemma`/`class`/unnamed `instance`, zero `MARKET_WORDS`.
 
 ## What this module formalizes
 1. **Part 1 — Generalized Adaptive Mechanisms & Shared-Input Causal-Cone Noninterference:**
@@ -26,7 +26,7 @@ zero `sorry`, zero `private`/`lemma`/`class`/unnamed `instance`, zero `MARKET_WO
      open-loop disturbance streams `δ` that `(u_t, s_t, act s_t, obs_t)` is completely invariant.
    - `cone_joint_viable_iff_openLoop` proves exact equivalence between joint viability of ANY
      closed-loop `AdaptiveMech` across two extensions and existence of an open-loop sequence `α`.
-2. **Part 2 — Buffered Flip-Blindness & Sharp Latency Dichotomy (`K + 1 ≤ 2 * h` vs `≤ h`):**
+2. **Part 2 — Buffered Flip-Blindness, Sharp Latency Dichotomy (`K + 1 ≤ 2 * h` vs `≤ h`), & `OpenComponent` Bridge:**
    - On the buffered downstream plant (`d₀ = h + 1`, `GuardD d := 1 ≤ d`, `bufferedStepD θ`),
      `buffered_flip_universal_impossibility` proves no common mechanism survives both `θ = true`
      and `θ = false` past `t = 2 * h + 1` (defeating alternating hedging as well as pre-loaded init).
@@ -34,6 +34,11 @@ zero `sorry`, zero `private`/`lemma`/`class`/unnamed `instance`, zero `MARKET_WO
      blind steps including `t = 0`), joint eternal survival across both worlds holds **iff
      `K + 1 ≤ 2 * h`** (`delayed_latency_impossible_of_gt_two_h` + `delayed_latency_viable_of_le_two_h`),
      whereas any constant-probe controller succeeds iff `K + 1 ≤ h` (`constant_probe_impossible_of_gt_h`).
+   - Direct `OpenComposition.OpenComponent` adapter (`openComponentMech`, `openSubstrateLaw`,
+     `openClosedOrbit`, `openBufferedExt`, `openComponent_upStep_eq_closedStep`,
+     `openSubstrate_coneOrbit_proj_eq_closedOrbit`, `openComponent_causal_cone_invariance`,
+     `openComponent_buffered_flip_impossibility`) states causal-cone projection invariance and
+     buffered flip impossibility directly over `OpenComposition.closedStep` and `openSubstrateLaw`.
 3. **Part 3 — `ExactCausalAbs`, Eternal `FiberViabilitySplit`, & Commons Horizon Reversal:**
    - `cone_exactCausalAbs` and `cone_exactCausalAbs_lifts` package `(u, d, s) ↦ (u, s)` into
      `CausalAbstraction.ExactCausalAbs` with `.Lifts`.
@@ -70,33 +75,7 @@ namespace CausalConeDownstream
 
 open Generative Assurance
 
-/-! ## Part 0: Pure-Prelude Helper Arithmetic & `Bool` Equality -/
-
-/-- Pure `Bool` equality avoiding prelude lemmas that pull `propext`. -/
-def boolEq : Bool → Bool → Bool
-  | true, true => true
-  | false, false => true
-  | true, false => false
-  | false, true => false
-
-theorem boolEq_refl (a : Bool) : boolEq a a = true := by
-  cases a <;> rfl
-
-theorem boolEq_true_iff : ∀ a b : Bool, boolEq a b = true ↔ a = b
-  | true, true => ⟨fun _ => rfl, fun _ => rfl⟩
-  | false, false => ⟨fun _ => rfl, fun _ => rfl⟩
-  | true, false => ⟨fun h => Bool.noConfusion h, fun h => Bool.noConfusion h⟩
-  | false, true => ⟨fun h => Bool.noConfusion h, fun h => Bool.noConfusion h⟩
-
-theorem boolEq_false_iff : ∀ a b : Bool, boolEq a b = false ↔ a ≠ b
-  | true, true => ⟨fun h => Bool.noConfusion h, fun h => absurd rfl h⟩
-  | false, false => ⟨fun h => Bool.noConfusion h, fun h => absurd rfl h⟩
-  | true, false => ⟨fun _ h => Bool.noConfusion h, fun _ => rfl⟩
-  | false, true => ⟨fun _ h => Bool.noConfusion h, fun _ => rfl⟩
-
-/-- `Nat` truncated step helper: `(a - m) - 1 = a - (m + 1)`. -/
-theorem nat_sub_sub_one (a m : Nat) : (a - m) - 1 = a - (m + 1) :=
-  Naturals.sub_sub a m 1
+/-! ## Part 0: Pure-Prelude Helper Arithmetic -/
 
 theorem one_le_succ_sub_iff (h m : Nat) : 1 ≤ (h + 1) - m ↔ m ≤ h := by
   constructor
@@ -410,7 +389,7 @@ theorem cone_joint_viable_iff_openLoop {U D₁ D₂ Obs Act Dist : Type}
 /-- Buffered downstream step: preserves remaining headroom when action matches `θ`, spends
 one unrecoverable headroom unit otherwise. -/
 def bufferedStepD (θ : Bool) {U : Type} (_ : U) (d : Nat) (a : Bool) : Nat :=
-  if boolEq a θ then d else d - 1
+  if a == θ then d else d - 1
 
 /-- Causal-cone extension attaching `bufferedStepD θ` to any `UpstreamLaw`. -/
 def bufferedExtension {U Obs : Type} (L : UpstreamLaw U Obs Bool) (θ : Bool) :
@@ -420,7 +399,7 @@ def bufferedExtension {U Obs : Type} (L : UpstreamLaw U Obs Bool) (θ : Bool) :
 /-- Cumulative mismatches against `θ` along action schedule `α` prior to step `t`. -/
 def mistakes (θ : Bool) (α : Nat → Bool) : Nat → Nat
   | 0 => 0
-  | t + 1 => mistakes θ α t + if boolEq (α t) θ then 0 else 1
+  | t + 1 => mistakes θ α t + if α t == θ then 0 else 1
 
 theorem openDOrbit_buffered_eq {U Obs : Type} (L : UpstreamLaw U Obs Bool)
     (θ : Bool) (α : Nat → Bool) (u₀ : U) (d₀ : Nat) :
@@ -428,13 +407,13 @@ theorem openDOrbit_buffered_eq {U Obs : Type} (L : UpstreamLaw U Obs Bool)
   | 0 => rfl
   | t + 1 => by
     have ih := openDOrbit_buffered_eq L θ α u₀ d₀ t
-    show (if boolEq (α t) θ then openDOrbit (bufferedExtension L θ) α u₀ d₀ t
+    show (if α t == θ then openDOrbit (bufferedExtension L θ) α u₀ d₀ t
         else openDOrbit (bufferedExtension L θ) α u₀ d₀ t - 1) =
-      d₀ - (mistakes θ α t + if boolEq (α t) θ then 0 else 1)
+      d₀ - (mistakes θ α t + if α t == θ then 0 else 1)
     rw [ih]
-    cases boolEq (α t) θ with
+    cases α t == θ with
     | true => rfl
-    | false => exact nat_sub_sub_one d₀ (mistakes θ α t)
+    | false => exact Naturals.sub_sub d₀ (mistakes θ α t) 1
 
 /-- At step `t`, total mismatches across complementary bits `true` and `false` equal `t`. -/
 theorem mistakes_sum_eq_time (α : Nat → Bool) :
@@ -442,8 +421,8 @@ theorem mistakes_sum_eq_time (α : Nat → Bool) :
   | 0 => rfl
   | t + 1 => by
     have ih := mistakes_sum_eq_time α t
-    show (mistakes true α t + if boolEq (α t) true then 0 else 1) +
-        (mistakes false α t + if boolEq (α t) false then 0 else 1) = t + 1
+    show (mistakes true α t + if α t == true then 0 else 1) +
+        (mistakes false α t + if α t == false then 0 else 1) = t + 1
     cases α t with
     | false =>
       change (mistakes true α t + 1) + (mistakes false α t + 0) = t + 1
@@ -458,13 +437,14 @@ theorem buffered_flip_feasible_single {U Obs Dist : Type} (L : UpstreamLaw U Obs
     1 ≤ (coneOrbit (bufferedExtension L θ) (clockMech (fun _ => θ)) δ u₀ (h + 1) t).d := by
   rw [coneOrbit_clockMech_d (bufferedExtension L θ) (fun _ => θ) δ u₀ (h + 1) t,
     openDOrbit_buffered_eq L θ (fun _ => θ) u₀ (h + 1) t]
+  have hSelf : (θ == θ) = true := by cases θ <;> rfl
   have hZero : ∀ n, mistakes θ (fun _ => θ) n = 0 := by
     intro n
     induction n with
     | zero => rfl
     | succ n ih =>
-      show mistakes θ (fun _ => θ) n + (if boolEq θ θ then 0 else 1) = 0
-      rw [boolEq_refl θ, ih, CoreHelpers.ite_pos' rfl]
+      show mistakes θ (fun _ => θ) n + (if θ == θ then 0 else 1) = 0
+      rw [hSelf, ih, CoreHelpers.ite_pos' rfl]
   rw [hZero t]
   exact Nat.succ_le_succ (Nat.zero_le h)
 
@@ -500,17 +480,10 @@ theorem buffered_flip_universal_impossibility {U Obs Dist S : Type}
     (fun z => by have hh := hSafeT (2 * h + 1); rw [z] at hh; exact Nat.not_succ_le_zero 0 hh)
     (fun z => by have hh := hSafeF (2 * h + 1); rw [z] at hh; exact Nat.not_succ_le_zero 0 hh)
 
-theorem nat_sub_mono_left {a b : Nat} (hle : a ≤ b) : ∀ c : Nat, a - c ≤ b - c
-  | 0 => hle
-  | c + 1 => Nat.pred_le_pred (nat_sub_mono_left hle c)
-
-/-- Helper decidable `<` on `Nat` into `Bool`. -/
-def natBltBool (a b : Nat) : Bool := Nat.blt a b
-
 /-- Time-homogeneous `K`-delay observation plant (`obs t = none` for `t < K`, `some θ` for `K ≤ t`). -/
 def delayedSignalLaw (K : Nat) (θ : Bool) : UpstreamLaw Nat (Option Bool) Bool where
   stepU t _ := t + 1
-  obs t _ _ := cond (natBltBool t K) none (some θ)
+  obs t _ _ := cond (Nat.blt t K) none (some θ)
 
 /-- Downstream buffered extension over the `K`-delay observation plant. -/
 def delayedSignalExt (K : Nat) (θ : Bool) : ConeExtension (delayedSignalLaw K θ) Nat :=
@@ -531,15 +504,15 @@ theorem delayedSignal_blind_eq {S Dist : Type} (K : Nat) (M : AdaptiveMech S (Op
   | t + 1, hle => by
     have ht : t < K := hle
     have ih := delayedSignal_blind_eq K M δ t (Nat.le_of_lt ht)
-    have hBlt : natBltBool t K = true := CoreHelpers.natBlt_true_iff.mpr ht
+    have hBlt : Nat.blt t K = true := CoreHelpers.natBlt_true_iff.mpr ht
     have huT : (upOrbit (delayedSignalLaw K true) M δ 0 t).1 = t :=
       upOrbit_delayedSignal_fst K true M δ t
     have huF : (upOrbit (delayedSignalLaw K false) M δ 0 t).1 = t :=
       upOrbit_delayedSignal_fst K false M δ t
     show M.update (upOrbit (delayedSignalLaw K true) M δ 0 t).2
-        (cond (natBltBool (upOrbit (delayedSignalLaw K true) M δ 0 t).1 K) none (some true)) (δ t) =
+        (cond (Nat.blt (upOrbit (delayedSignalLaw K true) M δ 0 t).1 K) none (some true)) (δ t) =
       M.update (upOrbit (delayedSignalLaw K false) M δ 0 t).2
-        (cond (natBltBool (upOrbit (delayedSignalLaw K false) M δ 0 t).1 K) none (some false)) (δ t)
+        (cond (Nat.blt (upOrbit (delayedSignalLaw K false) M δ 0 t).1 K) none (some false)) (δ t)
     rw [huT, huF, hBlt, ih]
     rfl
 
@@ -568,8 +541,8 @@ theorem delayed_latency_impossible_of_gt_two_h {S Dist : Type}
         have ih := ihn (Nat.le_of_succ_le hn)
         have hm := hMatchF n (Nat.le_of_succ_le_succ hn)
         show mistakes false (fun k => M.act (upOrbit (delayedSignalLaw K false) M δ 0 k).2) n +
-            (if boolEq (M.act (upOrbit (delayedSignalLaw K false) M δ 0 n).2) false then 0 else 1) =
-          mistakes false α n + (if boolEq (α n) false then 0 else 1)
+            (if M.act (upOrbit (delayedSignalLaw K false) M δ 0 n).2 == false then 0 else 1) =
+          mistakes false α n + (if α n == false then 0 else 1)
         rw [ih, hm]
     exact eqPrefix (K + 1) (Nat.le_refl (K + 1))
   have hBoundT : mistakes true α (K + 1) ≤ h := by
@@ -603,7 +576,7 @@ def hedgeLatchMech (h : Nat) : AdaptiveMech HedgeState (Option Bool) Bool Unit w
   init := { step := 0, known := none }
   act st := match st.known with
     | some θ => θ
-    | none => cond (natBltBool st.step h) true false
+    | none => cond (Nat.blt st.step h) true false
   update st obs _ :=
     { step := st.step + 1
       known := match st.known with
@@ -613,40 +586,40 @@ def hedgeLatchMech (h : Nat) : AdaptiveMech HedgeState (Option Bool) Bool Unit w
 theorem hedgeLatch_upOrbit_state (K h : Nat) (θ : Bool) :
     ∀ t : Nat,
       (upOrbit (delayedSignalLaw K θ) (hedgeLatchMech h) (fun _ => ()) 0 t).2 =
-        { step := t, known := cond (natBltBool K t) (some θ) none }
+        { step := t, known := cond (Nat.blt K t) (some θ) none }
   | 0 => rfl
   | t + 1 => by
     have ih := hedgeLatch_upOrbit_state K h θ t
     have hu := upOrbit_delayedSignal_fst K θ (hedgeLatchMech h) (fun _ => ()) t
     show (hedgeLatchMech h).update
         (upOrbit (delayedSignalLaw K θ) (hedgeLatchMech h) (fun _ => ()) 0 t).2
-        (cond (natBltBool (upOrbit (delayedSignalLaw K θ) (hedgeLatchMech h) (fun _ => ()) 0 t).1 K)
+        (cond (Nat.blt (upOrbit (delayedSignalLaw K θ) (hedgeLatchMech h) (fun _ => ()) 0 t).1 K)
           none (some θ)) () =
-      { step := t + 1, known := cond (natBltBool K (t + 1)) (some θ) none }
+      { step := t + 1, known := cond (Nat.blt K (t + 1)) (some θ) none }
     rw [ih, hu]
     cases Nat.lt_or_ge K t with
     | inl hKt =>
-      have hk1 : natBltBool K t = true := CoreHelpers.natBlt_true_iff.mpr hKt
-      have hk2 : natBltBool K (t + 1) = true := CoreHelpers.natBlt_true_iff.mpr (Nat.lt_succ_of_lt hKt)
-      change ({ step := t + 1, known := match (cond (natBltBool K t) (some θ) none) with
-              | some b => some b | none => cond (natBltBool t K) none (some θ) } : HedgeState) = _
+      have hk1 : Nat.blt K t = true := CoreHelpers.natBlt_true_iff.mpr hKt
+      have hk2 : Nat.blt K (t + 1) = true := CoreHelpers.natBlt_true_iff.mpr (Nat.lt_succ_of_lt hKt)
+      change ({ step := t + 1, known := match (cond (Nat.blt K t) (some θ) none) with
+              | some b => some b | none => cond (Nat.blt t K) none (some θ) } : HedgeState) = _
       rw [hk1, hk2]
       rfl
     | inr htK =>
-      have hk1 : natBltBool K t = false := CoreHelpers.natBlt_false_iff.mpr htK
+      have hk1 : Nat.blt K t = false := CoreHelpers.natBlt_false_iff.mpr htK
       cases Nat.eq_or_lt_of_le htK with
       | inl hEq =>
         subst hEq
-        have hk2 : natBltBool t (t + 1) = true := CoreHelpers.natBlt_true_iff.mpr (Nat.lt_succ_self t)
-        change ({ step := t + 1, known := match (cond (natBltBool t t) (some θ) none) with
-                | some b => some b | none => cond (natBltBool t t) none (some θ) } : HedgeState) = _
+        have hk2 : Nat.blt t (t + 1) = true := CoreHelpers.natBlt_true_iff.mpr (Nat.lt_succ_self t)
+        change ({ step := t + 1, known := match (cond (Nat.blt t t) (some θ) none) with
+                | some b => some b | none => cond (Nat.blt t t) none (some θ) } : HedgeState) = _
         rw [hk1, hk2]
         rfl
       | inr hLt =>
-        have hk2 : natBltBool K (t + 1) = false := CoreHelpers.natBlt_false_iff.mpr hLt
-        have htk : natBltBool t K = true := CoreHelpers.natBlt_true_iff.mpr hLt
-        change ({ step := t + 1, known := match (cond (natBltBool K t) (some θ) none) with
-                | some b => some b | none => cond (natBltBool t K) none (some θ) } : HedgeState) = _
+        have hk2 : Nat.blt K (t + 1) = false := CoreHelpers.natBlt_false_iff.mpr hLt
+        have htk : Nat.blt t K = true := CoreHelpers.natBlt_true_iff.mpr hLt
+        change ({ step := t + 1, known := match (cond (Nat.blt K t) (some θ) none) with
+                | some b => some b | none => cond (Nat.blt t K) none (some θ) } : HedgeState) = _
         rw [hk1, hk2, htk]
         rfl
 
@@ -661,37 +634,37 @@ theorem hedgeLatch_mistakes_false_le (K h : Nat) :
     | zero => exact Nat.zero_le _
     | succ t ih =>
       have hSt := hedgeLatch_upOrbit_state K h false t
-      have hAct : α t = match (cond (natBltBool K t) (some false) none) with
+      have hAct : α t = match (cond (Nat.blt K t) (some false) none) with
           | some b => b
-          | none => cond (natBltBool t h) true false := by
+          | none => cond (Nat.blt t h) true false := by
         show (hedgeLatchMech h).act (upOrbit (delayedSignalLaw K false) (hedgeLatchMech h) (fun _ => ()) 0 t).2 = _
         rw [hSt]
         rfl
       cases Nat.lt_or_ge K t with
       | inl hKt =>
-        have hk : natBltBool K t = true := CoreHelpers.natBlt_true_iff.mpr hKt
+        have hk : Nat.blt K t = true := CoreHelpers.natBlt_true_iff.mpr hKt
         have hFalse : α t = false := by rw [hAct, hk]; rfl
-        show mistakes false α t + (if boolEq (α t) false then 0 else 1) ≤ CoreHelpers.natMin (t + 1) h
-        rw [hFalse, boolEq_refl false]
+        show mistakes false α t + (if α t == false then 0 else 1) ≤ CoreHelpers.natMin (t + 1) h
+        rw [hFalse]
         exact Nat.le_trans ih (CoreHelpers.le_natMin (Nat.le_trans (CoreHelpers.natMin_le_left t h) (Nat.le_succ t))
           (CoreHelpers.natMin_le_right t h))
       | inr htK =>
-        have hk : natBltBool K t = false := CoreHelpers.natBlt_false_iff.mpr htK
+        have hk : Nat.blt K t = false := CoreHelpers.natBlt_false_iff.mpr htK
         cases Nat.lt_or_ge t h with
         | inl hth =>
-          have hbh : natBltBool t h = true := CoreHelpers.natBlt_true_iff.mpr hth
+          have hbh : Nat.blt t h = true := CoreHelpers.natBlt_true_iff.mpr hth
           have hTrue : α t = true := by rw [hAct, hk, hbh]; rfl
           have hMin : CoreHelpers.natMin t h = t := CoreHelpers.natMin_eq_left (Nat.le_of_lt hth)
           have hMinSucc : CoreHelpers.natMin (t + 1) h = t + 1 := CoreHelpers.natMin_eq_left hth
-          show mistakes false α t + (if boolEq (α t) false then 0 else 1) ≤ CoreHelpers.natMin (t + 1) h
+          show mistakes false α t + (if α t == false then 0 else 1) ≤ CoreHelpers.natMin (t + 1) h
           rw [hTrue, hMinSucc]
           rw [hMin] at ih
           exact Nat.succ_le_succ ih
         | inr hht =>
-          have hbh : natBltBool t h = false := CoreHelpers.natBlt_false_iff.mpr hht
+          have hbh : Nat.blt t h = false := CoreHelpers.natBlt_false_iff.mpr hht
           have hFalse : α t = false := by rw [hAct, hk, hbh]; rfl
-          show mistakes false α t + (if boolEq (α t) false then 0 else 1) ≤ CoreHelpers.natMin (t + 1) h
-          rw [hFalse, boolEq_refl false]
+          show mistakes false α t + (if α t == false then 0 else 1) ≤ CoreHelpers.natMin (t + 1) h
+          rw [hFalse]
           exact Nat.le_trans ih (CoreHelpers.le_natMin (Nat.le_trans (CoreHelpers.natMin_le_left t h) (Nat.le_succ t))
             (CoreHelpers.natMin_le_right t h))
   intro t
@@ -708,42 +681,46 @@ theorem hedgeLatch_mistakes_true_le (K h : Nat) (hLat : K + 1 ≤ 2 * h) :
     | zero => exact Nat.zero_le _
     | succ t ih =>
       have hSt := hedgeLatch_upOrbit_state K h true t
-      have hAct : α t = match (cond (natBltBool K t) (some true) none) with
+      have hAct : α t = match (cond (Nat.blt K t) (some true) none) with
           | some b => b
-          | none => cond (natBltBool t h) true false := by
+          | none => cond (Nat.blt t h) true false := by
         show (hedgeLatchMech h).act (upOrbit (delayedSignalLaw K true) (hedgeLatchMech h) (fun _ => ()) 0 t).2 = _
         rw [hSt]
         rfl
       cases Nat.lt_or_ge K t with
       | inl hKt =>
-        have hk : natBltBool K t = true := CoreHelpers.natBlt_true_iff.mpr hKt
+        have hk : Nat.blt K t = true := CoreHelpers.natBlt_true_iff.mpr hKt
         have hTrue : α t = true := by rw [hAct, hk]; rfl
         have hMin1 : CoreHelpers.natMin t (K + 1) = K + 1 := CoreHelpers.natMin_eq_right hKt
         have hMin2 : CoreHelpers.natMin (t + 1) (K + 1) = K + 1 :=
           CoreHelpers.natMin_eq_right (Nat.le_succ_of_le hKt)
-        show mistakes true α t + (if boolEq (α t) true then 0 else 1) ≤ CoreHelpers.natMin (t + 1) (K + 1) - h
-        rw [hTrue, boolEq_refl true, hMin2, Nat.add_zero]
+        show mistakes true α t + (if α t == true then 0 else 1) ≤ CoreHelpers.natMin (t + 1) (K + 1) - h
+        rw [hTrue, hMin2]
+        change mistakes true α t + 0 ≤ (K + 1) - h
+        rw [Nat.add_zero]
         exact hMin1 ▸ ih
       | inr htK =>
-        have hk : natBltBool K t = false := CoreHelpers.natBlt_false_iff.mpr htK
+        have hk : Nat.blt K t = false := CoreHelpers.natBlt_false_iff.mpr htK
         cases Nat.lt_or_ge t h with
         | inl hth =>
-          have hbh : natBltBool t h = true := CoreHelpers.natBlt_true_iff.mpr hth
+          have hbh : Nat.blt t h = true := CoreHelpers.natBlt_true_iff.mpr hth
           have hTrue : α t = true := by rw [hAct, hk, hbh]; rfl
           have hMin1 : CoreHelpers.natMin t (K + 1) = t := CoreHelpers.natMin_eq_left (Nat.le_succ_of_le htK)
           have hZero : CoreHelpers.natMin t (K + 1) - h = 0 := by
             rw [hMin1]; exact sub_eq_zero_of_le (Nat.le_of_lt hth)
-          show mistakes true α t + (if boolEq (α t) true then 0 else 1) ≤ CoreHelpers.natMin (t + 1) (K + 1) - h
-          rw [hTrue, boolEq_refl true, Nat.add_zero]
+          show mistakes true α t + (if α t == true then 0 else 1) ≤ CoreHelpers.natMin (t + 1) (K + 1) - h
+          rw [hTrue]
+          change mistakes true α t + 0 ≤ CoreHelpers.natMin (t + 1) (K + 1) - h
+          rw [Nat.add_zero]
           have hih0 : mistakes true α t = 0 := Nat.eq_zero_of_le_zero (hZero ▸ ih)
           rw [hih0]; exact Nat.zero_le _
         | inr hht =>
-          have hbh : natBltBool t h = false := CoreHelpers.natBlt_false_iff.mpr hht
+          have hbh : Nat.blt t h = false := CoreHelpers.natBlt_false_iff.mpr hht
           have hFalse : α t = false := by rw [hAct, hk, hbh]; rfl
           have hMin1 : CoreHelpers.natMin t (K + 1) = t := CoreHelpers.natMin_eq_left (Nat.le_succ_of_le htK)
           have hMin2 : CoreHelpers.natMin (t + 1) (K + 1) = t + 1 :=
             CoreHelpers.natMin_eq_left (Nat.succ_le_succ htK)
-          show mistakes true α t + (if boolEq (α t) true then 0 else 1) ≤ CoreHelpers.natMin (t + 1) (K + 1) - h
+          show mistakes true α t + (if α t == true then 0 else 1) ≤ CoreHelpers.natMin (t + 1) (K + 1) - h
           rw [hFalse]
           change mistakes true α t + 1 ≤ CoreHelpers.natMin (t + 1) (K + 1) - h
           rw [hMin2]
@@ -758,7 +735,8 @@ theorem hedgeLatch_mistakes_true_le (K h : Nat) (hLat : K + 1 ≤ 2 * h) :
   intro t
   have h1 := stepBound t
   have h2 : CoreHelpers.natMin t (K + 1) - h ≤ (K + 1) - h :=
-    nat_sub_mono_left (CoreHelpers.natMin_le_right t (K + 1)) h
+    Naturals.sub_le_of_le_add
+      (Nat.le_trans (CoreHelpers.natMin_le_right t (K + 1)) (CoreHelpers.le_add_sub_self_nat (K + 1) h))
   have h3 : (K + 1) - h ≤ h := Naturals.sub_le_of_le_add (by
     rw [Naturals.two_mul h] at hLat
     exact hLat)
@@ -817,9 +795,10 @@ theorem constant_probe_impossible_of_gt_h {S Dist : Type}
     | succ n ih =>
       have ihn := ih (Nat.le_of_succ_le hn)
       have han := hc n (Nat.le_of_succ_le_succ hn)
-      have hbf : boolEq a₀ θ = false := (boolEq_false_iff a₀ θ).mpr hne
+      have hbf : (a₀ == θ) = false := by
+        cases a₀ <;> cases θ <;> first | exact absurd rfl hne | rfl
       show mistakes θ (fun k => M.act (upOrbit (delayedSignalLaw K b) M δ 0 k).2) n +
-          (if boolEq (M.act (upOrbit (delayedSignalLaw K b) M δ 0 n).2) θ then 0 else 1) = n + 1
+          (if M.act (upOrbit (delayedSignalLaw K b) M δ 0 n).2 == θ then 0 else 1) = n + 1
       rw [ihn, han, hbf]
       exact congrArg (n + ·) (CoreHelpers.ite_neg' (fun e => Bool.noConfusion e))
   cases a₀ with
@@ -837,6 +816,190 @@ theorem constant_probe_impossible_of_gt_h {S Dist : Type}
     rw [coneOrbit_d_eq_openDOrbit (bufferedExtension (delayedSignalLaw K true) true) M δ 0 (h + 1) (K + 1),
       openDOrbit_buffered_eq (delayedSignalLaw K true) true _ 0 (h + 1) (K + 1), hMis] at hd
     exact Nat.not_le_of_gt hExceeds ((one_le_succ_sub_iff h (K + 1)).mp hd)
+
+/-! ### Structural Bridge to `OpenComposition.OpenComponent` -/
+
+/-- Adapt any `OpenComposition.OpenComponent` into an `AdaptiveMech` with boundary readout `actOf`
+and alarm rule `alarmOf` (such as `C.emitAlarm` or a channel-mediated alarm). -/
+def openComponentMech {S Obs Dist Int Ext Act : Type}
+    (C : OpenComposition.OpenComponent S Obs Dist Int Ext)
+    (s₀ : S) (actOf : S → Act) (alarmOf : S → Obs → Bool) :
+    AdaptiveMech S Obs Act Dist where
+  init := s₀
+  act := actOf
+  update s o δ := C.next s (o, alarmOf s o) δ
+
+/-- Package an `OpenComposition` coupled boundary substrate `(obs, G, envDraw₀)` as an `UpstreamLaw`. -/
+def openSubstrateLaw {Obs Ext : Type}
+    (obs : (Ext → Nat) → Obs)
+    (G : Ext → (Ext → Nat) → Nat)
+    (envDraw₀ : Ext → Nat) :
+    UpstreamLaw (Ext → Nat) Obs (Ext → Nat) where
+  stepU x draw :=
+    RegimeMargin.Coupled.Indexed.step RegimeMargin.Drawn.whole G (fun k => draw k + envDraw₀ k) x
+  obs x _ _ := obs x
+
+/-- Iterated `OpenComposition.closedStep` orbit at fixed environment `env₀` and disturbance stream `δ`. -/
+def openClosedOrbit {S Obs Dist Int Ext Env : Type}
+    (C : OpenComposition.OpenComponent S Obs Dist Int Ext)
+    (obs : (Ext → Nat) → Obs)
+    (channel : Bool → Nat → Env → Bool)
+    (G : Ext → (Ext → Nat) → Nat)
+    (envDraw : Env → Ext → Nat)
+    (env₀ : Env) (δ : Nat → Dist) (x₀ : Ext → Nat) (s₀ : S) :
+    Nat → (Ext → Nat) × S
+  | 0 => (x₀, s₀)
+  | t + 1 =>
+    OpenComposition.closedStep C obs channel G envDraw
+      (openClosedOrbit C obs channel G envDraw env₀ δ x₀ s₀ t) (env₀, δ t)
+
+/-- Definitional step identity joining `upStep` on `(openSubstrateLaw, openComponentMech)` with
+`OpenComposition.closedStep`. -/
+theorem openComponent_upStep_eq_closedStep {S Obs Dist Int Ext Env : Type}
+    (C : OpenComposition.OpenComponent S Obs Dist Int Ext)
+    (obs : (Ext → Nat) → Obs)
+    (channel : Bool → Nat → Env → Bool)
+    (G : Ext → (Ext → Nat) → Nat)
+    (envDraw : Env → Ext → Nat)
+    (env₀ : Env) (s₀ : S) (st : (Ext → Nat) × S) (δ : Dist) :
+    upStep (openSubstrateLaw obs G (envDraw env₀))
+        (openComponentMech C s₀ C.drawExt
+          (fun s o => channel (C.emitAlarm s o) (C.silenceLoad s) env₀)) st δ =
+      OpenComposition.closedStep C obs channel G envDraw st (env₀, δ) :=
+  rfl
+
+/-- Under any downstream `ConeExtension` over an `OpenComposition` boundary substrate, the projected
+`(x_t, s_t)` trajectory agrees step-for-step with the `D`-free `OpenComposition.closedStep` orbit. -/
+theorem openSubstrate_coneOrbit_proj_eq_closedOrbit {S Obs Dist Int Ext Env D : Type}
+    (C : OpenComposition.OpenComponent S Obs Dist Int Ext)
+    (obs : (Ext → Nat) → Obs)
+    (channel : Bool → Nat → Env → Bool)
+    (G : Ext → (Ext → Nat) → Nat)
+    (envDraw : Env → Ext → Nat)
+    (env₀ : Env)
+    (E : ConeExtension (openSubstrateLaw obs G (envDraw env₀)) D)
+    (δ₁ δ₂ : Nat → Dist) (x₀ : Ext → Nat) (d₀ : D) (s₀ : S) :
+    ∀ t : Nat,
+      (∀ k, k < t → δ₁ k = δ₂ k) →
+      let M := openComponentMech C s₀ C.drawExt
+        (fun s o => channel (C.emitAlarm s o) (C.silenceLoad s) env₀)
+      ((coneOrbit E M δ₁ x₀ d₀ t).u, (coneOrbit E M δ₁ x₀ d₀ t).s) =
+        openClosedOrbit C obs channel G envDraw env₀ δ₂ x₀ s₀ t := by
+  intro t hPrefix
+  let L := openSubstrateLaw obs G (envDraw env₀)
+  let M := openComponentMech C s₀ C.drawExt
+    (fun s o => channel (C.emitAlarm s o) (C.silenceLoad s) env₀)
+  have hUp : ∀ n, upOrbit L M δ₂ x₀ n =
+      openClosedOrbit C obs channel G envDraw env₀ δ₂ x₀ s₀ n := by
+    intro n
+    induction n with
+    | zero => rfl
+    | succ n ih =>
+      show upStep L M (upOrbit L M δ₂ x₀ n) (δ₂ n) =
+        OpenComposition.closedStep C obs channel G envDraw
+          (openClosedOrbit C obs channel G envDraw env₀ δ₂ x₀ s₀ n) (env₀, δ₂ n)
+      rw [ih]
+      rfl
+  exact (coneOrbit_proj_eq_upOrbit E M δ₁ δ₂ x₀ d₀ t hPrefix).trans (hUp t)
+
+/-- **Open-Component Causal-Cone Projection Invariance (`openComponent_causal_cone_invariance`):**
+For any `OpenComposition.OpenComponent` (including composites `A.compose B` and hidden components),
+across any two downstream extensions `E₁, E₂` and prefix-matched disturbances, upstream state,
+component state, internal/exposed port draws, silence load, readout action, and observation are
+identically invariant. -/
+theorem openComponent_causal_cone_invariance {U D₁ D₂ Obs Act S Dist Int Ext : Type}
+    (C : OpenComposition.OpenComponent S Obs Dist Int Ext)
+    (s₀ : S) (actOf : S → Act) (alarmOf : S → Obs → Bool)
+    {L : UpstreamLaw U Obs Act} (E₁ : ConeExtension L D₁) (E₂ : ConeExtension L D₂)
+    (δ₁ δ₂ : Nat → Dist) (u₀ : U) (d₁ : D₁) (d₂ : D₂) (t : Nat)
+    (hPrefix : ∀ k, k < t → δ₁ k = δ₂ k) :
+    let M := openComponentMech C s₀ actOf alarmOf
+    let st₁ := coneOrbit E₁ M δ₁ u₀ d₁ t
+    let st₂ := coneOrbit E₂ M δ₂ u₀ d₂ t
+    let a₁ := actOf st₁.s
+    let a₂ := actOf st₂.s
+    st₁.u = st₂.u ∧
+    st₁.s = st₂.s ∧
+    C.drawInt st₁.s = C.drawInt st₂.s ∧
+    C.drawExt st₁.s = C.drawExt st₂.s ∧
+    C.silenceLoad st₁.s = C.silenceLoad st₂.s ∧
+    a₁ = a₂ ∧
+    L.obs st₁.u a₁ (L.stepU st₁.u a₁) = L.obs st₂.u a₂ (L.stepU st₂.u a₂) := by
+  let M := openComponentMech C s₀ actOf alarmOf
+  have hInv := universal_causal_cone_invariance E₁ E₂ M δ₁ δ₂ u₀ d₁ d₂ t hPrefix
+  exact ⟨hInv.1, hInv.2.1, congrArg C.drawInt hInv.2.1, congrArg C.drawExt hInv.2.1,
+    congrArg C.silenceLoad hInv.2.1, hInv.2.2.1, hInv.2.2.2⟩
+
+/-- Downstream buffered extension over an `OpenComposition` boundary substrate driven by a
+Boolean readout `actBool` of the component's exposed draw `C.drawExt`. -/
+def openBufferedExt {Obs Ext : Type}
+    (obs : (Ext → Nat) → Obs)
+    (G : Ext → (Ext → Nat) → Nat)
+    (envDraw₀ : Ext → Nat)
+    (actBool : (Ext → Nat) → Bool)
+    (θ : Bool) :
+    ConeExtension (openSubstrateLaw obs G envDraw₀) Nat where
+  stepD u d draw := bufferedStepD θ u d (actBool draw)
+
+/-- **Open-Component Buffered Flip Impossibility (`openComponent_buffered_flip_impossibility`):**
+For any `OpenComposition.OpenComponent` closed over a coupled substrate `(obs, channel, G, envDraw)`
+at fixed `env₀` (evolving literally via `OpenComposition.closedStep`), and any Boolean readout
+`actBool : (Ext → Nat) → Bool` of its exposed draw `C.drawExt` driving `openBufferedExt`, one of
+`θ = true` or `θ = false` exhausts `d = 0` at `t = 2 * h + 1`, so no single open component survives
+both buffered downstream worlds eternally. -/
+theorem openComponent_buffered_flip_impossibility {S Obs Dist Int Ext Env : Type}
+    (C : OpenComposition.OpenComponent S Obs Dist Int Ext)
+    (obs : (Ext → Nat) → Obs)
+    (channel : Bool → Nat → Env → Bool)
+    (G : Ext → (Ext → Nat) → Nat)
+    (envDraw : Env → Ext → Nat)
+    (env₀ : Env) (actBool : (Ext → Nat) → Bool)
+    (δ : Nat → Dist) (x₀ : Ext → Nat) (s₀ : S) (h : Nat) :
+    let M := openComponentMech C s₀ C.drawExt
+      (fun s o => channel (C.emitAlarm s o) (C.silenceLoad s) env₀)
+    let E_T := openBufferedExt obs G (envDraw env₀) actBool true
+    let E_F := openBufferedExt obs G (envDraw env₀) actBool false
+    ((coneOrbit E_T M δ x₀ (h + 1) (2 * h + 1)).d = 0 ∨
+     (coneOrbit E_F M δ x₀ (h + 1) (2 * h + 1)).d = 0) ∧
+    ¬ ((∀ t, 1 ≤ (coneOrbit E_T M δ x₀ (h + 1) t).d) ∧
+       (∀ t, 1 ≤ (coneOrbit E_F M δ x₀ (h + 1) t).d)) := by
+  let M := openComponentMech C s₀ C.drawExt
+    (fun s o => channel (C.emitAlarm s o) (C.silenceLoad s) env₀)
+  let α : Nat → Bool := fun k =>
+    actBool (C.drawExt (openClosedOrbit C obs channel G envDraw env₀ δ x₀ s₀ k).2)
+  have hOrbEq : ∀ θ t,
+      (coneOrbit (openBufferedExt obs G (envDraw env₀) actBool θ) M δ x₀ (h + 1) t).d =
+        (h + 1) - mistakes θ α t := by
+    intro θ t
+    induction t with
+    | zero => rfl
+    | succ t ih =>
+      have hProj := openSubstrate_coneOrbit_proj_eq_closedOrbit C obs channel G envDraw env₀
+        (openBufferedExt obs G (envDraw env₀) actBool θ) δ δ x₀ (h + 1) s₀ t (fun _ _ => rfl)
+      have hs : (coneOrbit (openBufferedExt obs G (envDraw env₀) actBool θ) M δ x₀ (h + 1) t).s =
+          (openClosedOrbit C obs channel G envDraw env₀ δ x₀ s₀ t).2 := congrArg Prod.snd hProj
+      show (if actBool (C.drawExt (coneOrbit (openBufferedExt obs G (envDraw env₀) actBool θ) M δ x₀ (h + 1) t).s) == θ
+          then (coneOrbit (openBufferedExt obs G (envDraw env₀) actBool θ) M δ x₀ (h + 1) t).d
+          else (coneOrbit (openBufferedExt obs G (envDraw env₀) actBool θ) M δ x₀ (h + 1) t).d - 1) =
+        (h + 1) - (mistakes θ α t + if α t == θ then 0 else 1)
+      rw [ih, hs]
+      cases α t == θ with
+      | true => rfl
+      | false => exact Naturals.sub_sub (h + 1) (mistakes θ α t) 1
+  have hSum : mistakes true α (2 * h + 1) + mistakes false α (2 * h + 1) = 2 * h + 1 :=
+    mistakes_sum_eq_time α (2 * h + 1)
+  have hGe : h + 1 ≤ mistakes true α (2 * h + 1) ∨ h + 1 ≤ mistakes false α (2 * h + 1) :=
+    lt_or_gt_of_sum_gt_double (Nat.le_of_eq hSum.symm)
+  have hZeroOr :
+      (coneOrbit (openBufferedExt obs G (envDraw env₀) actBool true) M δ x₀ (h + 1) (2 * h + 1)).d = 0 ∨
+      (coneOrbit (openBufferedExt obs G (envDraw env₀) actBool false) M δ x₀ (h + 1) (2 * h + 1)).d = 0 :=
+    hGe.elim
+      (fun hT => Or.inl ((hOrbEq true (2 * h + 1)).trans (sub_eq_zero_of_le hT)))
+      (fun hF => Or.inr ((hOrbEq false (2 * h + 1)).trans (sub_eq_zero_of_le hF)))
+  refine ⟨hZeroOr, fun ⟨hSafeT, hSafeF⟩ => ?_⟩
+  exact hZeroOr.elim
+    (fun z => by have hh := hSafeT (2 * h + 1); rw [z] at hh; exact Nat.not_succ_le_zero 0 hh)
+    (fun z => by have hh := hSafeF (2 * h + 1); rw [z] at hh; exact Nat.not_succ_le_zero 0 hh)
 
 /-! ## Part 3: `ExactCausalAbs`, Eternal `FiberViabilitySplit`, & Commons Horizon Reversal -/
 
@@ -1171,8 +1334,8 @@ theorem role_revealed_exploits_with_higher_yield :
 decrement while still above `1`, closing gate on mismatch (`u ↦ u - 1`) and reopening on match (`u ↦ u`).
 Thus upstream survival (`1 ≤ u_t`) permits at most 1 mismatch (`u₀ = 2 → 1 → 0`), matching `h = 1`! -/
 def medLaw (θ : Bool) : UpstreamLaw Nat Bool Bool where
-  stepU u a := if boolEq a θ then u else u - 1
-  obs _ a _ := boolEq a θ
+  stepU u a := if a == θ then u else u - 1
+  obs _ a _ := a == θ
 
 def medExt (θ : Bool) : ConeExtension (medLaw θ) Nat :=
   bufferedExtension (medLaw θ) θ
@@ -1200,12 +1363,12 @@ theorem medOrbit_u_eq_sub_mistakes {S Dist : Type} (θ : Bool)
   induction t with
   | zero => rfl
   | succ t ih =>
-    show (if boolEq (α t) θ then openUpOrbit (medLaw θ) α 2 t else openUpOrbit (medLaw θ) α 2 t - 1) =
-      2 - (mistakes θ α t + if boolEq (α t) θ then 0 else 1)
+    show (if α t == θ then openUpOrbit (medLaw θ) α 2 t else openUpOrbit (medLaw θ) α 2 t - 1) =
+      2 - (mistakes θ α t + if α t == θ then 0 else 1)
     rw [ih]
-    cases boolEq (α t) θ with
+    cases α t == θ with
     | true => rfl
-    | false => exact nat_sub_sub_one 2 (mistakes θ α t)
+    | false => exact Naturals.sub_sub 2 (mistakes θ α t) 1
 
 /-- **Universal Institutional Upstream-Forcing (`mediated_gate_upstream_forces_downstream`):**
 Under `medExt θ`, ANY mechanism `M` (any `S`, any `δ`) whose trajectory keeps upstream reserve
@@ -1283,7 +1446,7 @@ theorem mediated_gate_joins_reciprocal_stability :
 controllers starting with the same `a₀ = true` receive the EXACT SAME witness stream). -/
 def witnessPortLaw (θ : Bool) : UpstreamLaw Nat (Option Bool) Bool where
   stepU t _ := t + 1
-  obs t a _ := cond (Nat.beq t 0) (some (boolEq a θ)) none
+  obs t a _ := cond (Nat.beq t 0) (some (a == θ)) none
 
 def witnessPortExt (θ : Bool) : ConeExtension (witnessPortLaw θ) Nat :=
   bufferedExtension (witnessPortLaw θ) θ
@@ -1345,10 +1508,10 @@ theorem witness_streams_identical (θ : Bool) (t : Nat) :
       witnessPort_u_eq θ indiffAltMech (fun _ => ()) (t + 1),
       witnessPort_u_eq θ indiffConstTrueMech (fun _ => ()) (t + 1)]
     have hne : Nat.beq (t + 1) 0 = false := rfl
-    change cond (Nat.beq (t + 1) 0) (some (boolEq (careWitnessMech.act (coneOrbit (witnessPortExt θ) careWitnessMech (fun _ => ()) 0 2 (t + 1)).s) θ)) none =
-        cond (Nat.beq (t + 1) 0) (some (boolEq (indiffAltMech.act (coneOrbit (witnessPortExt θ) indiffAltMech (fun _ => ()) 0 2 (t + 1)).s) θ)) none ∧
-      cond (Nat.beq (t + 1) 0) (some (boolEq (careWitnessMech.act (coneOrbit (witnessPortExt θ) careWitnessMech (fun _ => ()) 0 2 (t + 1)).s) θ)) none =
-        cond (Nat.beq (t + 1) 0) (some (boolEq (indiffConstTrueMech.act (coneOrbit (witnessPortExt θ) indiffConstTrueMech (fun _ => ()) 0 2 (t + 1)).s) θ)) none
+    change cond (Nat.beq (t + 1) 0) (some (careWitnessMech.act (coneOrbit (witnessPortExt θ) careWitnessMech (fun _ => ()) 0 2 (t + 1)).s == θ)) none =
+        cond (Nat.beq (t + 1) 0) (some (indiffAltMech.act (coneOrbit (witnessPortExt θ) indiffAltMech (fun _ => ()) 0 2 (t + 1)).s == θ)) none ∧
+      cond (Nat.beq (t + 1) 0) (some (careWitnessMech.act (coneOrbit (witnessPortExt θ) careWitnessMech (fun _ => ()) 0 2 (t + 1)).s == θ)) none =
+        cond (Nat.beq (t + 1) 0) (some (indiffConstTrueMech.act (coneOrbit (witnessPortExt θ) indiffConstTrueMech (fun _ => ()) 0 2 (t + 1)).s == θ)) none
     rw [hne]
     exact ⟨rfl, rfl⟩
 
