@@ -1,11 +1,13 @@
 """Command-line interface for the guarded-alignment runtime.
 
-AI-written (Wave U6 runtime, 24 November 2026). Pure Python 3 standard library.
+AI-written (Wave U6 / Tier C runtime, 24–25 November 2026). Pure Python 3 standard library.
 Usage:
   python3 -m guarded_alignment list
   python3 -m guarded_alignment run <example|all> [--json]
   python3 -m guarded_alignment check <spec.json> [--json]
   python3 -m guarded_alignment dump-example <example>
+  python3 -m guarded_alignment audit-trajectory <spec.json> [--json]
+  python3 -m guarded_alignment audit-demo [demo|all|list] [--json]
 """
 
 from __future__ import annotations
@@ -14,16 +16,26 @@ import argparse
 import json
 import sys
 from pathlib import Path
-from typing import Sequence
+from typing import Any, Sequence
 
 from .diagnostics import DiagnosticReport, evaluate_pipeline_spec
 from .examples import builtin_example_specs, run_builtin_example
+from .trajectory_audit import (
+    builtin_trajectory_demos,
+    evaluate_trajectory_spec,
+    format_premise_ledger_text,
+    run_trajectory_demo,
+    to_jsonable,
+)
 
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="guarded-alignment",
-        description="Strict 2D/3D kernel, oplax Beck-Chevalley guard, and exact rational fidelity runtime.",
+        description=(
+            "Strict 2D/3D kernel, oplax Beck-Chevalley guard, exact rational fidelity, "
+            "and anytime-valid Ville trajectory auditor."
+        ),
     )
     sub = parser.add_subparsers(dest="command", required=True)
 
@@ -40,6 +52,25 @@ def build_parser() -> argparse.ArgumentParser:
     p_dump = sub.add_parser("dump-example", help="Print JSON specification of a built-in example.")
     p_dump.add_argument("example", help="Built-in example name.")
 
+    p_traj = sub.add_parser(
+        "audit-trajectory",
+        help="Evaluate a trajectory audit JSON spec with Ville e-processes and 4-bucket Rule 2 ledger.",
+    )
+    p_traj.add_argument("spec_path", help="Path to JSON trajectory audit specification.")
+    p_traj.add_argument("--json", action="store_true", help="Emit JSON premise ledger.")
+
+    p_demo = sub.add_parser(
+        "audit-demo",
+        help="Run a built-in anytime-valid Ville e-process & 4-bucket premise ledger demo.",
+    )
+    p_demo.add_argument(
+        "demo",
+        nargs="?",
+        default="coupled_drain_and_facade_demo",
+        help="Demo name, 'all', or 'list' (default: coupled_drain_and_facade_demo).",
+    )
+    p_demo.add_argument("--json", action="store_true", help="Emit JSON premise ledger(s).")
+
     return parser
 
 
@@ -48,6 +79,13 @@ def _emit_reports(reports: list[DiagnosticReport], as_json: bool) -> str:
         payload = reports[0].to_dict() if len(reports) == 1 else [r.to_dict() for r in reports]
         return json.dumps(payload, indent=2, sort_keys=True)
     return "\n\n".join(r.format_text() for r in reports)
+
+
+def _emit_ledgers(ledgers: list[dict[str, Any]], as_json: bool) -> str:
+    if as_json:
+        payload = to_jsonable(ledgers[0]) if len(ledgers) == 1 else to_jsonable(ledgers)
+        return json.dumps(payload, indent=2, sort_keys=True)
+    return "\n\n".join(format_premise_ledger_text(lg) for lg in ledgers)
 
 
 def main(argv: Sequence[str] | None = None) -> int:
@@ -83,6 +121,31 @@ def main(argv: Sequence[str] | None = None) -> int:
         data = json.loads(path.read_text(encoding="utf-8"))
         report = evaluate_pipeline_spec(data)
         print(_emit_reports([report], args.json))
+        return 0
+
+    if args.command == "audit-trajectory":
+        path = Path(args.spec_path)
+        data = json.loads(path.read_text(encoding="utf-8"))
+        ledger = evaluate_trajectory_spec(data)
+        print(_emit_ledgers([ledger], args.json))
+        return 0
+
+    if args.command == "audit-demo":
+        demos = builtin_trajectory_demos()
+        if args.demo == "list":
+            for name in sorted(demos):
+                print(name)
+            return 0
+        if args.demo == "all":
+            res = run_trajectory_demo("all")
+            ledgers = res if isinstance(res, list) else [res]
+        elif args.demo in demos:
+            res = run_trajectory_demo(args.demo)
+            ledgers = [res] if isinstance(res, dict) else res
+        else:
+            print(f"Unknown trajectory demo {args.demo!r}", file=sys.stderr)
+            return 2
+        print(_emit_ledgers(ledgers, args.json))
         return 0
 
     return 2

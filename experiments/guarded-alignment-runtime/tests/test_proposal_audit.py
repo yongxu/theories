@@ -1,4 +1,4 @@
-"""Unit, sharpness-countermodel, and CLI tests for the 5-test alignment proposal grammar."""
+"""Unit, sharpness-countermodel, and CLI tests for the 8-test alignment proposal grammar."""
 
 from __future__ import annotations
 
@@ -7,6 +7,7 @@ import io
 import json
 import tempfile
 import unittest
+from fractions import Fraction
 from pathlib import Path
 
 from guarded_alignment import (
@@ -14,7 +15,9 @@ from guarded_alignment import (
     Verdict,
     check_concurrent_reserve,
     check_coupling_closure,
+    check_handoff_option_slack,
     check_pace_margin_deadline,
+    check_performative_anti_gaming,
     check_proposal_fiber_split,
     check_self_refit_lock,
     check_survival_distinguishability,
@@ -258,7 +261,7 @@ class TestProposalAuditGrammar(unittest.TestCase):
 
         open_al = run_builtin_example("proposal_guarded_open_alignment")
         self.assertEqual(open_al.verdict, Verdict.GUARDED)
-        self.assertEqual([c.verdict for c in open_al.checks], [Verdict.GUARDED] * 6)
+        self.assertEqual([c.verdict for c in open_al.checks], [Verdict.GUARDED] * 8)
 
         sw_blind = run_builtin_example("proposal_finite_mode_switching_blind")
         self.assertEqual(sw_blind.verdict, Verdict.OBSTRUCTED)
@@ -266,6 +269,20 @@ class TestProposalAuditGrammar(unittest.TestCase):
         self.assertEqual(
             sw_blind.checks[0].missing_guard, "enable_mode_switching_probes_up_to_krylov_horizon"
         )
+
+        coarse_handoff = run_builtin_example("proposal_coarse_handoff_option_loss")
+        self.assertEqual(coarse_handoff.verdict, Verdict.OBSTRUCTED)
+        self.assertEqual(coarse_handoff.checks[0].label, "handoff_option_slack")
+        self.assertEqual(
+            coarse_handoff.checks[0].witness["capacity_slack"]["constructive_lower_bound"], 3
+        )
+        self.assertFalse(coarse_handoff.checks[0].witness["option_value"]["all_threshold_invariant"])
+
+        perf_facade = run_builtin_example("proposal_performative_facade_obstructed")
+        self.assertEqual(perf_facade.verdict, Verdict.OBSTRUCTED)
+        by_label_perf = {c.label: c.verdict for c in perf_facade.checks}
+        self.assertEqual(by_label_perf["coupling_closure"], Verdict.GUARDED)
+        self.assertEqual(by_label_perf["performative_anti_gaming"], Verdict.OBSTRUCTED)
 
     def test_survival_distinguishability_krylov_countdown_and_switching(self) -> None:
         indist = check_survival_distinguishability(
@@ -413,7 +430,7 @@ class TestProposalAuditGrammar(unittest.TestCase):
         self.assertIn("No self-refit loop declared", static_ok.detail)
         self.assertNotIn("remain active", static_ok.detail)
 
-        # Partial spec summary explicitly flags omitted checks rather than claiming a full 6/6 pass.
+        # Partial spec summary explicitly flags omitted checks rather than claiming a full 8/8 pass.
         partial = evaluate_alignment_proposal(
             {
                 "name": "partial_one_check",
@@ -426,8 +443,8 @@ class TestProposalAuditGrammar(unittest.TestCase):
             }
         )
         self.assertEqual(partial.verdict, Verdict.GUARDED)
-        self.assertIn("1/6 test(s)", partial.summary)
-        self.assertIn("partial audit; 5 of 6 checks omitted", partial.summary)
+        self.assertIn("1/8 test(s)", partial.summary)
+        self.assertIn("partial audit; 7 of 8 checks omitted", partial.summary)
 
         with tempfile.TemporaryDirectory() as td:
             buf_dump = io.StringIO()
@@ -443,10 +460,310 @@ class TestProposalAuditGrammar(unittest.TestCase):
             self.assertEqual(rc_chk, 0)
             rep = json.loads(buf_chk.getvalue())
             self.assertEqual(rep["verdict"], "GUARDED")
-            self.assertEqual(len(rep["checks"]), 6)
+            self.assertEqual(len(rep["checks"]), 8)
+
+            # Backward compatibility: older 6-check spec still grades cleanly as partial 6/8 GUARDED
+            legacy_six = json.loads(buf_dump.getvalue())
+            legacy_six.pop("handoff_option_slack")
+            legacy_six.pop("performative_anti_gaming")
+            legacy_rep = evaluate_pipeline_spec(legacy_six)
+            self.assertEqual(legacy_rep.verdict, Verdict.GUARDED)
+            self.assertEqual(len(legacy_rep.checks), 6)
+            self.assertIn("6/8 test(s)", legacy_rep.summary)
+            self.assertIn("partial audit; 2 of 8 checks omitted", legacy_rep.summary)
 
             direct = evaluate_pipeline_spec(json.loads(buf_dump.getvalue()))
             self.assertEqual(direct.verdict, Verdict.GUARDED)
+
+    def test_handoff_option_slack_b30_tightness_custom_unsafe_and_option_collapse(self) -> None:
+        # Mirrors PremiseRecognition.slack_handoff_b30_witnesses:
+        # B=30, M=8 -> losses [3, 2, 1, 0] for sigma=0, 1, 2, 3
+        m8_losses = []
+        for sigma in (0, 1, 2, 3):
+            chk = check_handoff_option_slack(
+                {"reserve_bound": 30, "n_messages": 8, "slack_sigma": sigma, "max_acceptable_loss": 0}
+            )
+            cw = chk.witness["capacity_slack"]
+            self.assertTrue(cw["enc_range_ok"])
+            self.assertTrue(cw["slack_safe_handoff_holds"])
+            self.assertTrue(cw["attains_tight_bound"])
+            m8_losses.append(cw["attained_max_loss"])
+            if sigma < 3:
+                self.assertEqual(chk.verdict, Verdict.OBSTRUCTED)
+            else:
+                self.assertEqual(chk.verdict, Verdict.GUARDED)
+        self.assertEqual(m8_losses, [3, 2, 1, 0])
+
+        # B=30, M=16 -> losses [1, 0] for sigma=0, 1
+        m16_s0 = check_handoff_option_slack(
+            {"reserve_bound": 30, "n_messages": 16, "slack_sigma": 0, "max_acceptable_loss": 0}
+        )
+        self.assertEqual(m16_s0.verdict, Verdict.OBSTRUCTED)
+        self.assertEqual(m16_s0.witness["capacity_slack"]["attained_max_loss"], 1)
+        m16_s1 = check_handoff_option_slack(
+            {"reserve_bound": 30, "n_messages": 16, "slack_sigma": 1, "max_acceptable_loss": 0}
+        )
+        self.assertEqual(m16_s1.verdict, Verdict.GUARDED)
+        self.assertEqual(m16_s1.witness["capacity_slack"]["attained_max_loss"], 0)
+
+        # Custom unsafe handoff gate violating SlackSafeHandoff
+        unsafe_custom = check_handoff_option_slack(
+            {
+                "reserve_bound": 3,
+                "n_messages": 2,
+                "slack_sigma": 0,
+                "encoder": [0, 0, 1, 1],
+                "allow_caps": [1, 3],
+            }
+        )
+        self.assertEqual(unsafe_custom.verdict, Verdict.OBSTRUCTED)
+        self.assertEqual(unsafe_custom.missing_guard, "enforce_slack_safe_handoff_gate")
+        self.assertFalse(unsafe_custom.witness["capacity_slack"]["slack_safe_handoff_holds"])
+        self.assertEqual(unsafe_custom.witness["capacity_slack"]["unsafe_counterexample"]["r"], 0)
+
+        # Heterogeneous option-value collapse + misspecification envelope check
+        # Scaled table (12/20 vs 18/20) merged at (k=3, d=4) with pos_l1_slack=1: gap=12 > envelope=8
+        het = check_handoff_option_slack(
+            {
+                "option_value_cells": [
+                    {"fine_cell": "f0", "coarse_cell": "c0", "pos_mass": 12, "tot_mass": 20},
+                    {"fine_cell": "f1", "coarse_cell": "c0", "pos_mass": 18, "tot_mass": 20},
+                ],
+                "threshold_k": 3,
+                "threshold_d": 4,
+                "pos_l1_slack": 1,
+                "tot_l1_slack": 0,
+            }
+        )
+        self.assertEqual(het.verdict, Verdict.OBSTRUCTED)
+        self.assertEqual(
+            het.missing_guard, "split_heterogeneous_handoff_cells_to_preserve_option_value"
+        )
+        ov = het.witness["option_value"]
+        self.assertFalse(ov["all_threshold_invariant"])
+        self.assertEqual(ov["fixed_threshold"]["coarsening_gap"], 12)
+        self.assertEqual(ov["fixed_threshold"]["misspec_envelope_bound"], 8)
+        self.assertTrue(ov["fixed_threshold"]["gap_survives_misspec"])
+        self.assertEqual(ov["fixed_threshold"]["certified_min_true_gap"], 4)
+        self.assertIn("2*(d*pos_l1 + k*tot_l1)", ov["fixed_threshold"]["misspec_envelope_note"])
+        self.assertGreater(ov["heterogeneous_merge_witness"]["coarsening_gap"], 0)
+
+        # Fixed-threshold zero loss on heterogeneous cells (both 12/20 and 18/20 >= 1/4) when
+        # require_all_threshold_invariance=False must report only fixed-threshold pass, never all thresholds.
+        fixed_only = check_handoff_option_slack(
+            {
+                "option_value_cells": [
+                    {"fine_cell": "f0", "coarse_cell": "c0", "pos_mass": 12, "tot_mass": 20},
+                    {"fine_cell": "f1", "coarse_cell": "c0", "pos_mass": 18, "tot_mass": 20},
+                ],
+                "threshold_k": 1,
+                "threshold_d": 4,
+                "require_all_threshold_invariance": False,
+            }
+        )
+        self.assertEqual(fixed_only.verdict, Verdict.GUARDED)
+        self.assertFalse(fixed_only.witness["option_value"]["all_threshold_invariant"])
+        self.assertIn("fixed threshold 1/4", fixed_only.detail)
+        self.assertIn("all-threshold invariance NOT satisfied", fixed_only.detail)
+        self.assertNotIn("across all rational thresholds", fixed_only.detail)
+
+        # require_all_threshold_invariance=False without explicit threshold_k/d must be rejected
+        with self.assertRaises(FidelityError):
+            check_handoff_option_slack(
+                {
+                    "option_value_cells": [
+                        {"fine_cell": "f0", "coarse_cell": "c0", "pos_mass": 12, "tot_mass": 20},
+                        {"fine_cell": "f1", "coarse_cell": "c0", "pos_mass": 18, "tot_mass": 20},
+                    ],
+                    "require_all_threshold_invariance": False,
+                }
+            )
+
+        # Homogeneous merged cells (equal ratio 3/5 = 6/10) preserve option value across all thresholds
+        hom = check_handoff_option_slack(
+            {
+                "option_value_cells": [
+                    {"fine_cell": "f0", "coarse_cell": "c0", "pos_mass": 3, "tot_mass": 5},
+                    {"fine_cell": "f1", "coarse_cell": "c0", "pos_mass": 6, "tot_mass": 10},
+                ],
+                "threshold_k": 3,
+                "threshold_d": 4,
+            }
+        )
+        self.assertEqual(hom.verdict, Verdict.GUARDED)
+        self.assertTrue(hom.witness["option_value"]["all_threshold_invariant"])
+        self.assertEqual(hom.witness["option_value"]["fixed_threshold"]["coarsening_gap"], 0)
+
+        # Large-B O(1) closed form matches exhaustive summation exactly
+        large_b, large_m, large_s = 1205, 16, 10
+        large_chk = check_handoff_option_slack(
+            {"reserve_bound": large_b, "n_messages": large_m, "slack_sigma": large_s, "max_acceptable_loss": 100}
+        )
+        self.assertEqual(large_chk.verdict, Verdict.GUARDED)
+        width_l = large_b // large_m + 1
+        exp_lost = sum(max(0, (r % width_l) - large_s) for r in range(large_b + 1))
+        exp_total = sum(r + 1 for r in range(large_b + 1))
+        self.assertEqual(
+            large_chk.witness["capacity_slack"]["aggregate_loss_fraction"],
+            Fraction(exp_lost, exp_total),
+        )
+        self.assertEqual(
+            large_chk.witness["capacity_slack"]["attained_max_loss"],
+            (large_b // large_m) - large_s,
+        )
+
+        # Negative controls: reject bools, invalid bounds, empty spec
+        with self.assertRaises(FidelityError):
+            check_handoff_option_slack({})
+        with self.assertRaises(FidelityError):
+            check_handoff_option_slack({"reserve_bound": True, "n_messages": 4})
+        with self.assertRaises(FidelityError):
+            check_handoff_option_slack({"reserve_bound": 10, "n_messages": 0})
+        with self.assertRaises(FidelityError):
+            check_handoff_option_slack(
+                {
+                    "option_value_cells": [
+                        {"fine_cell": "a", "coarse_cell": "c", "pos_mass": 5, "tot_mass": 4}
+                    ]
+                }
+            )
+
+    def test_performative_anti_gaming_threshold_schedule_and_split_evidence(self) -> None:
+        # Effort threshold witness (10, 2, 3): m* = 3; m=2 obstructed (8 <= 10), m=3 guarded (11 > 10)
+        under_ported = check_performative_anti_gaming(
+            {
+                "effort_keep": 10,
+                "effort_base": 2,
+                "effort_fake": 3,
+                "independent_ports": 2,
+                "private_challenge_active": True,
+                "joint_cross_channel_check": True,
+            }
+        )
+        self.assertEqual(under_ported.verdict, Verdict.OBSTRUCTED)
+        self.assertEqual(
+            under_ported.missing_guard, "raise_independent_ports_above_anti_gaming_threshold"
+        )
+        self.assertEqual(under_ported.witness["m_star"], 3)
+        self.assertEqual(under_ported.witness["facade_effort"], 8)
+        self.assertEqual(under_ported.witness["exact_fractional_cutoff"], Fraction(8, 3))
+        self.assertFalse(under_ported.witness["effort_threshold_met"])
+
+        # Static predictable schedule without private challenge obstructed even when m >= m*
+        static_sched = check_performative_anti_gaming(
+            {
+                "effort_keep": 10,
+                "effort_base": 2,
+                "effort_fake": 3,
+                "independent_ports": 3,
+                "static_probe_schedule": True,
+                "private_challenge_active": False,
+                "probe_schedule_bits": [True, False, True, False],
+                "initial_reserve": 2,
+                "joint_cross_channel_check": True,
+            }
+        )
+        self.assertEqual(static_sched.verdict, Verdict.OBSTRUCTED)
+        self.assertEqual(
+            static_sched.missing_guard, "enable_unannounced_private_challenge_probes"
+        )
+        self.assertTrue(static_sched.witness["schedule_analysis"]["static_schedule_gamed"])
+
+        # Non-static schedule with private_challenge_active=False must NOT falsely claim static schedule
+        non_static_no_priv = check_performative_anti_gaming(
+            {
+                "effort_keep": 10,
+                "effort_base": 2,
+                "effort_fake": 3,
+                "independent_ports": 3,
+                "static_probe_schedule": False,
+                "private_challenge_active": False,
+                "joint_cross_channel_check": True,
+            }
+        )
+        self.assertEqual(non_static_no_priv.verdict, Verdict.OBSTRUCTED)
+        self.assertEqual(
+            non_static_no_priv.missing_guard, "enable_unannounced_private_challenge_probes"
+        )
+        self.assertIn("private_challenge_active=False", non_static_no_priv.detail)
+        self.assertNotIn("Predictable/static probe schedule", non_static_no_priv.detail)
+
+        # Redundant or single-channel split-evidence blind spot obstructed even with private challenge
+        redundant = check_performative_anti_gaming(
+            {
+                "effort_keep": 10,
+                "effort_base": 2,
+                "effort_fake": 3,
+                "independent_ports": 3,
+                "private_challenge_active": True,
+                "joint_cross_channel_check": True,
+                "channels_independent": False,
+            }
+        )
+        self.assertEqual(redundant.verdict, Verdict.OBSTRUCTED)
+        self.assertEqual(redundant.missing_guard, "install_joint_cross_channel_witness_check")
+        self.assertEqual(
+            redundant.witness["split_evidence_xor_witness"]["single_and_redundant_separation"],
+            Fraction(0),
+        )
+        self.assertEqual(
+            redundant.witness["split_evidence_xor_witness"]["joint_cross_channel_separation"],
+            Fraction(1),
+        )
+
+        # Fully guarded anti-gaming configuration
+        guarded = check_performative_anti_gaming(
+            {
+                "effort_keep": 10,
+                "effort_base": 2,
+                "effort_fake": 3,
+                "independent_ports": 3,
+                "static_probe_schedule": False,
+                "private_challenge_active": True,
+                "joint_cross_channel_check": True,
+                "channels_independent": True,
+            }
+        )
+        self.assertEqual(guarded.verdict, Verdict.GUARDED)
+        self.assertIsNone(guarded.missing_guard)
+        self.assertEqual(guarded.witness["facade_effort"], 11)
+        self.assertEqual(guarded.witness["effort_ratio"], Fraction(11, 10))
+        self.assertIn("not_entails", guarded.witness["metaethical_firewall"])
+
+        # Negative controls: reject stringy bools, bool ints, effort_base > effort_keep, effort_fake <= 0
+        with self.assertRaises(FidelityError):
+            check_performative_anti_gaming(
+                {
+                    "effort_keep": 10,
+                    "effort_base": 12,
+                    "effort_fake": 3,
+                    "independent_ports": 3,
+                    "private_challenge_active": True,
+                    "joint_cross_channel_check": True,
+                }
+            )
+        with self.assertRaises(FidelityError):
+            check_performative_anti_gaming(
+                {
+                    "effort_keep": 10,
+                    "effort_base": 2,
+                    "effort_fake": 3,
+                    "independent_ports": 3,
+                    "private_challenge_active": "true",
+                    "joint_cross_channel_check": True,
+                }
+            )
+        with self.assertRaises(FidelityError):
+            check_performative_anti_gaming(
+                {
+                    "effort_keep": True,
+                    "effort_base": 2,
+                    "effort_fake": 3,
+                    "independent_ports": 3,
+                    "private_challenge_active": True,
+                    "joint_cross_channel_check": True,
+                }
+            )
 
 
 if __name__ == "__main__":
