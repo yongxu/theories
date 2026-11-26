@@ -152,3 +152,48 @@ Astra Ultra 将四大问题的推进顺序排为 **`P2 → P1 → P3 → P4`**�
 | **P3 连续/随机桥接** | 复用核心与 Track 3 `ObservationalFidelity` | `p3_shadow_online_transfer` | `4/5`（`P3-3` 因 `q=2` 来得及制动而反向） |
 | **P4 单向依赖关切** | `TransferredConcernChain`（33 定理 / 50 声明） | `p4_transferred_concern` | `5/5` 全通过 |
 | **B4/B5 壁垒** | `ASTRA-DEEP-DIVE-CORE-WALLS.md` | `b6_veto_timing` | `1/3`（揭示面板稀释与动作分层压弱效果量） |
+
+<a id="system-guidance-after-handoff"></a>
+## 一次纠正以后，谁还能完成下一次纠正？
+
+*2026 年 11 月 26 日，AI 编写，供 Ren 审读。八个 Codex 子代理分别审读同一批成果，从数学、既有研究、实测和制度案例提出异议。下面的取舍由主笔负责。[Ren 的原话](../../../../../../sources/15-codex-theory-conversations/2026-11-26-system-guidance-after-handoff.md)。*
+
+**拟议方向。** 找出能从一次交接带到下一次交接的条件，据此在行动前判断哪些能力能够延续、重新形成，或已随旧承载者一同消失。第一项研究只追一项能力：第一次纠正已经成功，旧执行者随即离开；接手者能否用实际留下的证据渠道、资源和权限，在下一次不同的故障越过期限前完成纠正，同时继续履行已作承诺、接得住新任务？照原样提供一套全新的资源或见证者，会把要研究的因果关系抹掉。
+
+### 已有工作把问题推进到了哪里
+
+- [交接证明](../../../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenEndedComposition.lean)中的 `epochChain_nonDeadlock` 保证可达状态有后继。要判断下一项申诉能否办完，还须指定哪条实际行动链必须能走通。[沿同一条过程可实现什么](../../../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReachableRanges.lean)已经区分了分别可达与共同延续。[已核验后搁置的研究](../../../../../../_process/history/workboard/2026-11.md)还证明了从报告所容许的状态中可以找到持久的处置，即使报告不能识别一个固定环境标签；它用到的报告和作用规律是给定的。
+- [跨代学习试验](../../../../../../experiments/shared-renewal-capability/regulation/retention/formation/selectors/updaters/prediction/recipient-correction/transmission/renewal/README.md)已让实际后代继承记录、路线与资源。全程所需的物资在起点给定，同条件的常规控制器复现了汇总结果。[共同实践实例](../../../../../../theories/becoming/results/records/joint-practice-forms-continuation.md)已把本轮能完成工作与后继者有权引入下一位合格成员分开。因此，重复一次交接或延长代数，不能单独支持本研究的主张。
+- [本地管道研究](p2_two_pool_pipes/RESULTS.md)已能在连接保持到执行时辨认共享资源，故意重接会打破判断。[受影响端核验](../frontiers-convergence-2026-11-25/f1-affected-party-verification/RESULTS.md)已比较了本地纠正、噤声和定期全局审计。要隔离的差别是**第一轮怎样处置本身改变了第二轮的路径**。若第一轮只是结束、实验者再注入彼此无关的故障，更长的时间轴也回答不了这个问题。
+
+### 一次可以复算的范围检查
+
+既有 [P1 原型](lean/Becoming/EndogenousHeadroomDP.lean.txt)按输入清单中的回执取最坏成本。我在 Lean 4.29.1 中把原型重新交给 `scratch_build.py`，在编译出的模块上用 `#reduce` 代入了三个输入。这里的“无穷”指没有能覆盖所有所列分支的有限预算。
+
+| 执行条件 | 计算器枚举的回执 | 一次探查所需的最小总余量 |
+|---|---|---|
+| 两种补救均能照约执行 | 甲、乙 | 2 |
+| 在乙处境中，执行端把有效补救换成无效动作 | 甲、乙 | 无穷 |
+| 与上一行相同，保留两条真实转移和同一成本表 | 只列甲 | 2 |
+
+重放时在可访问该模块的 Lean 环境中运行：
+
+```lean
+import Becoming.EndogenousHeadroomDP
+open Becoming.EndogenousHeadroomDP Becoming.EndogenousHeadroomDP.CorrelatedTwoWorldWitness
+#reduce V actList2 obsList2 remList2 qList2 bRem2 trans2 eqW2 eqAct2 eqObs2 1 dInit2
+#reduce V actList2 obsList2 remList2 qList2 bRemCaptured trans2 eqW2 eqAct2 eqObs2 1 dInit2
+#reduce V actList2 [Obs2.oLeft] remList2 qList2 bRemCaptured trans2 eqW2 eqAct2 eqObs2 1 dInit2
+```
+
+第三行违反了把模型判断用于实际系统所需要的覆盖条件。定理仍准确描述那张不完整的表。如果只主张足够安全，要覆盖可达的实际分支，可以保守地多算。如果还主张余量最少，就要交代使下界成立的最坏情形确实可达。另一个值得分清的地方是，P1 [双队列试验](p1_headroom_queues/RESULTS.md)在留出种子上测的是[离散信念下最大化期望存活率的策略](p1_headroom_queues/run_p1_queues.py)；Lean 构造的策略最小化所列表中的最坏耗费。两项结果各自成立，这项对照提出了随后把同一策略从证明带入执行的目标。
+
+### 第一个实验怎样结束
+
+1. **先列全一个小系统。** 用一个有限的任务队列和两个接任者，独立编写执行过程，记录实际请求、回执、资源变动和最终履约。控制器只取得系统实际给它的回执和权限；评估者另外保留完整事件账。在同一起点做两种第一次修复，使其当轮的工作量、成功率和总余量相同，但其中一种耗掉了下一轮所需的独立核验机会。再做两项对照：只改实现名字、保留核验能力；保留权限名、改变它实际能暂停的动作。准许一种与“判明世界”无关但在所有相容处境都有效的处置。
+2. **在看第二种实现的结果前写定预测。** 固定交接时要读的少数事实、允许的干预和代价、哪些工作算兑现、各类请求的截止时间以及停止条件。第一种实现作为开发系统；第二种采用独立实现和事前留出的整类工作负载。两者都让旧执行者真正退役，完整继承前一轮的积压、余量、核验渠道和权限。主指标是两轮连续达标的交接比例：约定底线保持、先前接单按时且不重复完成、不同的第二次故障及时纠正、接手后能完成新任务。同时分列被拒的合法请求、各类请求的损失、队列积压和核验成本，防止挑人服务或永久停工赢得比较。
+3. **先让常规办法有机会赢。** 与同等信息、权限、预算下的排空交接、限时并行及该有限模型上最好的仅凭回执策略比较；全状态解只作可行上界。若两条实际轨迹具有相同的拟议交接摘要，能否如期纠正却相反，这份摘要即被反驳。若已有可行核与动态规划给出相同判断，保留可复用的应用对应，停止增加控制定理。只有在核实了覆盖、执行与下游计分以后，仍找到普通组合处理不了的具体现象，才提出最小的形式修改。对应无从独立核对时，保留未决。
+
+**为什么选这个目标。** 它同时让两种看法面临失败。若固定资源账和常规接管方法已足以预告后果，研究就少主张一项新机制。若当期工作一样、下一代能走的路不同，而事前写下的条件确实预告了这个差别，我们就多得到一条系统指导，可以再拿去检验真正异质的系统。以上是第一次目标运行前的提议。其后已按协议完成两套队列实现上的交接。普通队列中保留核验机会的预算边界得到复现，紧急队列中有客户在队列清空前已经逾期。逐项的支持、失败和常规基线比较见[交接实验结果](../../../../../../experiments/continuation-after-handoff/RESULTS.md)。
+
+**制度意义另有证据门槛。** [Robodebt 的既有史料审计](../../../../../../theories/becoming/history/EVIDENCE-AND-INSTITUTIONAL-CORRECTION.md)记载，多数个案裁决得到落实，共同裁决理由对其他个案的含义却常被忽略。可据此提出下一类问题：纠正了一个人的决定后，接任者能否修正所有依赖同一错误理由的案件，包括从未申诉者，同时保留有独立证据的决定？个案救济、规则改变、补救送达要分别查证。一个有害程序可以结束，而人们获得服务与提出异议的能力可以延续。哪些能力值得保护，仍要让承担后果的人参与决定；这个历史案例为问题提供依据，效果有待新的独立资料检验。

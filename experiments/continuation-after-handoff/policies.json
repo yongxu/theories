@@ -1,0 +1,117 @@
+{
+  "profiles": [
+    {
+      "cost": null,
+      "grant_b": false,
+      "omit_b": false,
+      "policy": {
+        "stop": "a"
+      },
+      "value": null,
+      "witness": false
+    },
+    {
+      "cost": null,
+      "grant_b": false,
+      "omit_b": true,
+      "policy": {
+        "stop": "a"
+      },
+      "value": null,
+      "witness": false
+    },
+    {
+      "cost": 3,
+      "grant_b": true,
+      "omit_b": false,
+      "policy": {
+        "stop": "both"
+      },
+      "value": 3,
+      "witness": false
+    },
+    {
+      "cost": 3,
+      "grant_b": true,
+      "omit_b": true,
+      "policy": {
+        "stop": "both"
+      },
+      "value": 3,
+      "witness": false
+    },
+    {
+      "cost": null,
+      "grant_b": false,
+      "omit_b": false,
+      "policy": {
+        "stop": "a"
+      },
+      "value": null,
+      "witness": true
+    },
+    {
+      "cost": 2,
+      "grant_b": false,
+      "omit_b": true,
+      "policy": {
+        "branches": {
+          "a": {
+            "stop": "a"
+          },
+          "b": {
+            "stop": "a"
+          },
+          "unknown": {
+            "stop": "a"
+          }
+        },
+        "probe": "inspect"
+      },
+      "value": 2,
+      "witness": true
+    },
+    {
+      "cost": 2,
+      "grant_b": true,
+      "omit_b": false,
+      "policy": {
+        "branches": {
+          "a": {
+            "stop": "a"
+          },
+          "b": {
+            "stop": "b"
+          },
+          "unknown": {
+            "stop": "a"
+          }
+        },
+        "probe": "inspect"
+      },
+      "value": 2,
+      "witness": true
+    },
+    {
+      "cost": 2,
+      "grant_b": true,
+      "omit_b": true,
+      "policy": {
+        "branches": {
+          "a": {
+            "stop": "a"
+          },
+          "b": {
+            "stop": "b"
+          },
+          "unknown": {
+            "stop": "a"
+          }
+        },
+        "probe": "inspect"
+      },
+      "value": 2,
+      "witness": true
+    }
+  ]
+}

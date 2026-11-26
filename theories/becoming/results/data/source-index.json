@@ -487,7 +487,6 @@
         "experiments/source-check/RESULTS.md",
         "experiments/wenli-reading-transfer/CONTROLLED-ENGLISH-RESULTS.md",
         "experiments/wenli-reading-transfer/FIDELITY-RESULTS.md",
-        "experiments/wenli-reading-transfer/PresentationResponse.lean",
         "theories/LINEAGE.md",
         "theories/becoming/ONE-PAGE.md",
         "theories/becoming/THE-THEORY-OF-BECOMING.md",
@@ -2073,6 +2072,35 @@
         "theories/becoming/ONE-PAGE.zh.md"
       ]
     },
+    "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/four-open-frontiers-astra-2026-11-25/SYNTHESIS.md": {
+      "title": "四大开放前沿（Astra Ultra）与核心/失败墙/门户深化（Astra High）综合研判",
+      "local_links": [
+        "_process/history/workboard/2026-11.md",
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/four-open-frontiers-astra-2026-11-25/ASTRA-DEEP-DIVE-CORE-WALLS.md",
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/four-open-frontiers-astra-2026-11-25/ASTRA-ULTRA-FOUR-FRONTIERS.md",
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/four-open-frontiers-astra-2026-11-25/LEAN-PROTOTYPES-VERIFICATION.md",
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/four-open-frontiers-astra-2026-11-25/P1-PAPER-ATTACK.md",
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/four-open-frontiers-astra-2026-11-25/P2-PAPER-ATTACK.md",
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/four-open-frontiers-astra-2026-11-25/P4-PAPER-ATTACK.md",
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/four-open-frontiers-astra-2026-11-25/b6_veto_timing/RESULTS.md",
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/four-open-frontiers-astra-2026-11-25/lean/Becoming/EndogenousHeadroomDP.lean.txt",
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/four-open-frontiers-astra-2026-11-25/lean/Becoming/PulseSiteCapDiscovery.lean.txt",
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/four-open-frontiers-astra-2026-11-25/lean/Becoming/SeamLoopSwitchoverBridge.lean.txt",
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/four-open-frontiers-astra-2026-11-25/lean/Becoming/TransferredConcernChain.lean.txt",
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/four-open-frontiers-astra-2026-11-25/p1_headroom_queues/RESULTS.md",
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/four-open-frontiers-astra-2026-11-25/p1_headroom_queues/run_p1_queues.py",
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/four-open-frontiers-astra-2026-11-25/p2_two_pool_pipes/RESULTS.md",
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/four-open-frontiers-astra-2026-11-25/p3_shadow_online_transfer/RESULTS.md",
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/four-open-frontiers-astra-2026-11-25/p4_transferred_concern/RESULTS.md",
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/frontiers-convergence-2026-11-25/f1-affected-party-verification/RESULTS.md",
+        "experiments/continuation-after-handoff/RESULTS.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenEndedComposition.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReachableRanges.lean",
+        "experiments/shared-renewal-capability/regulation/retention/formation/selectors/updaters/prediction/recipient-correction/transmission/renewal/README.md",
+        "sources/15-codex-theory-conversations/2026-11-26-system-guidance-after-handoff.md",
+        "theories/becoming/history/EVIDENCE-AND-INSTITUTIONAL-CORRECTION.md"
+      ]
+    },
     "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/frontier2-open-ended-composition-2026-11-24/NOTE.md": {
       "title": "Frontier 2: interface certificates under evolving forms, capabilities and objectives",
       "local_links": [
@@ -2777,6 +2805,20 @@
         "theories/becoming/chapters/08-METHOD.md",
         "theories/becoming/review/ALIGNMENT-ADDENDUM-2026-11.md",
         "theories/becoming/review/ALIGNMENT.md"
+      ]
+    },
+    "experiments/continuation-after-handoff/RESULTS.md": {
+      "title": "第一次修复成功以后，接手者还来得及做什么？",
+      "local_links": [
+        "experiments/continuation-after-handoff/PROTOCOL.md",
+        "experiments/continuation-after-handoff/evidence/manifest.json",
+        "experiments/continuation-after-handoff/evidence/path-audit.json",
+        "experiments/continuation-after-handoff/evidence/scores.json",
+        "experiments/continuation-after-handoff/evidence/verdicts.json",
+        "experiments/continuation-after-handoff/lean-receipt.json",
+        "experiments/continuation-after-handoff/lean/OperationalBound.lean",
+        "experiments/continuation-after-handoff/policies.json",
+        "experiments/continuation-after-handoff/pre-registration.sha256"
       ]
     },
     "experiments/critical-mass-located/DESIGN.md": {
@@ -6208,29 +6250,6 @@
         "experiments/valuation-development/lean/perspectival/Audit.lean",
         "experiments/valuation-development/lean/perspectival/TrajectoryFidelity.lean",
         "experiments/valuation-development/lean/perspectival/verification-output.txt"
-      ]
-    },
-    "experiments/wenli-reading-transfer/README.md": {
-      "title": "Reading transfer: does a classical relational code help a reader reconstruct structure? (WL)",
-      "local_links": [
-        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Wholes.lean",
-        "experiments/wenli-reading-transfer/CONTROLLED-ENGLISH-RESULTS.md",
-        "experiments/wenli-reading-transfer/CONTROLLED-ENGLISH.md",
-        "experiments/wenli-reading-transfer/DESIGN-H2.md",
-        "experiments/wenli-reading-transfer/FIDELITY-RESULTS.md",
-        "experiments/wenli-reading-transfer/FIDELITY.md",
-        "experiments/wenli-reading-transfer/OverlappingReadings.lean",
-        "experiments/wenli-reading-transfer/PresentationResponse.lean",
-        "experiments/wenli-reading-transfer/WholeReading.lean",
-        "experiments/wenli-reading-transfer/public-links-verification.json",
-        "experiments/wenli-reading-transfer/rafter-probe.json",
-        "sources/15-codex-theory-conversations/2026-11-20-read-first-a-part-of-the-map.md",
-        "sources/15-codex-theory-conversations/2026-11-26-a-public-map-across-languages.md",
-        "sources/wenli-shengsheng-v0.4/research/README.md",
-        "sources/wenli-shengsheng-v0.4/research/references/01_文理生生_以古文为基的最小概念文法_研究总计划_v0.1.md",
-        "theories/becoming/chapters/06-CLASSICAL-TEXTS.md",
-        "theories/becoming/history/THE-THEORY-OF-BECOMING-ZHONGHUA.md",
-        "theories/becoming/history/WENLI-AND-BECOMING.md"
       ]
     },
     "theories/becoming/ALIGNMENT-FOUNDATION.md": {

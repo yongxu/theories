@@ -1,0 +1,27 @@
+{
+  "audits": {
+    "Becoming.EndogenousHeadroomDP": {
+      "declarations": 61,
+      "theorems": 24,
+      "with_axioms": {}
+    },
+    "HandoffPolicy": {
+      "declarations": 17,
+      "theorems": 0,
+      "with_axioms": {}
+    },
+    "OperationalBound": {
+      "declarations": 10,
+      "theorems": 4,
+      "with_axioms": {}
+    }
+  },
+  "closure_modules": 245,
+  "source_sha256": {
+    "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/four-open-frontiers-astra-2026-11-25/lean/Becoming/EndogenousHeadroomDP.lean.txt": "5558b96ab05b99560c077f12957fa5d4b27cfb0d4271e547139bef9d61ea3b67",
+    "experiments/continuation-after-handoff/lean/Export.lean": "7d7214a681baaf07a7a144623c12089ae95b416b3599c78052495914903cae80",
+    "experiments/continuation-after-handoff/lean/HandoffPolicy.lean": "632396ce5f005f7624c8ab192806607f049b7f9d2a999ad3690a8d1f6e9eb6b2",
+    "experiments/continuation-after-handoff/lean/OperationalBound.lean": "ef869f1991cc030679e09a7c84662251e081a6045f65fbaa0df5683d64a7b1b4"
+  },
+  "toolchain": "leanprover/lean4:v4.29.1"
+}

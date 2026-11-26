@@ -30,8 +30,8 @@
       "imported-archive": 23,
       "working-source": 1050
     },
-    "working_named_theorem_lemma_occurrences": 34819,
-    "working_explicit_named_declaration_occurrences": 51784,
+    "working_named_theorem_lemma_occurrences": 34808,
+    "working_explicit_named_declaration_occurrences": 51788,
     "working_groups": {
       "abstraction": 45,
       "becoming-core": 426,
@@ -8643,6 +8643,35 @@
       "proof_status": "not_assessed_by_catalogue"
     },
     {
+      "path": "experiments/continuation-after-handoff/lean/Export.lean",
+      "sha256": "7d7214a681baaf07a7a144623c12089ae95b416b3599c78052495914903cae80",
+      "role": "working-source",
+      "group": "other",
+      "package_readme": "experiments/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/continuation-after-handoff/lean/HandoffPolicy.lean",
+      "sha256": "632396ce5f005f7624c8ab192806607f049b7f9d2a999ad3690a8d1f6e9eb6b2",
+      "role": "working-source",
+      "group": "other",
+      "package_readme": "experiments/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/continuation-after-handoff/lean/OperationalBound.lean",
+      "sha256": "ef869f1991cc030679e09a7c84662251e081a6045f65fbaa0df5683d64a7b1b4",
+      "role": "working-source",
+      "group": "other",
+      "package_readme": "experiments/README.md",
+      "direct_documentation_links_from": [
+        "experiments/continuation-after-handoff/RESULTS.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
       "path": "experiments/empirical-closed-loop/lean/EmpiricalLoopCracks.lean",
       "sha256": "fec08855b15f9ccc5267c434686e3d84c9b3d18d21737b39705fc2f4680a28ea",
       "role": "working-source",
@@ -13427,6 +13456,7 @@
       "direct_documentation_links_from": [
         "RESULTS.md",
         "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/four-open-frontiers-astra-2026-11-25/ASTRA-DEEP-DIVE-CORE-WALLS.md",
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/four-open-frontiers-astra-2026-11-25/SYNTHESIS.md",
         "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/frontier2-open-ended-composition-2026-11-24/NOTE.md",
         "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/hard-unknowns-2026-11-24/PILLAR-A-PAPER-ATTACK.md",
         "experiments/hard-unknowns/lean-pillar-a/README.md",
@@ -14217,6 +14247,7 @@
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/README.md",
       "direct_documentation_links_from": [
         "RESULTS.md",
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/four-open-frontiers-astra-2026-11-25/SYNTHESIS.md",
         "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/rf-formations-that-read/evidence/REVIEW-PLAN.md",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/README.md",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/README.zh.md"
@@ -16549,7 +16580,6 @@
         "_process/research/2026-10-05-generative-foundation-review/root-foundation/BECOMING-RENEWAL-READING.zh.md",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/README.md",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/README.zh.md",
-        "experiments/wenli-reading-transfer/README.md",
         "theories/becoming/history/ARGUMENTS-M-Z-2026-10-08.md",
         "theories/becoming/history/THE-THEORY-OF-BECOMING-2026-10-20.md",
         "theories/becoming/history/THE-THEORY-OF-BECOMING-2026-10-20.zh.md",
@@ -27077,40 +27107,6 @@
       "package_readme": "experiments/valuation-development/lean/perspectival/README.md",
       "direct_documentation_links_from": [
         "experiments/valuation-development/lean/perspectival/README.md"
-      ],
-      "proof_status": "not_assessed_by_catalogue"
-    },
-    {
-      "path": "experiments/wenli-reading-transfer/OverlappingReadings.lean",
-      "sha256": "21b020dd578ef4bf39074d60eb3ddd11006694dbffe11959bead57c2aa1f17d1",
-      "role": "working-source",
-      "group": "other",
-      "package_readme": "experiments/wenli-reading-transfer/README.md",
-      "direct_documentation_links_from": [
-        "experiments/wenli-reading-transfer/README.md"
-      ],
-      "proof_status": "not_assessed_by_catalogue"
-    },
-    {
-      "path": "experiments/wenli-reading-transfer/PresentationResponse.lean",
-      "sha256": "cb50ff23f5581d43c911b3604b33719861fb69e4ea2e3175cb7b6808188d7d54",
-      "role": "working-source",
-      "group": "other",
-      "package_readme": "experiments/wenli-reading-transfer/README.md",
-      "direct_documentation_links_from": [
-        "RESULTS.md",
-        "experiments/wenli-reading-transfer/README.md"
-      ],
-      "proof_status": "not_assessed_by_catalogue"
-    },
-    {
-      "path": "experiments/wenli-reading-transfer/WholeReading.lean",
-      "sha256": "db86c041f40bfb4bfa05f4ce41dbf62f0ebb849bc27c2378bbba3798159c4432",
-      "role": "working-source",
-      "group": "other",
-      "package_readme": "experiments/wenli-reading-transfer/README.md",
-      "direct_documentation_links_from": [
-        "experiments/wenli-reading-transfer/README.md"
       ],
       "proof_status": "not_assessed_by_catalogue"
     },
@@ -104452,100 +104448,6 @@
         "def": 44,
         "inductive": 1,
         "theorem": 37
-      },
-      "textual_markers": {
-        "sorry": [],
-        "admit": [],
-        "axiom": [],
-        "native_decide": [],
-        "unsafe": []
-      },
-      "print_axioms_commands": 0
-    },
-    "21b020dd578ef4bf39074d60eb3ddd11006694dbffe11959bead57c2aa1f17d1": {
-      "byte_size": 4216,
-      "line_count": 90,
-      "imports": [
-        "Becoming.CommonResponse"
-      ],
-      "declarations": [
-        {
-          "kind": "theorem",
-          "name": "shared_iff_union",
-          "qualified_name_hint": "Becoming.OverlappingReadings.shared_iff_union",
-          "line": 16
-        },
-        {
-          "kind": "theorem",
-          "name": "shared_response_iff_paths",
-          "qualified_name_hint": "Becoming.OverlappingReadings.shared_response_iff_paths",
-          "line": 26
-        },
-        {
-          "kind": "abbrev",
-          "name": "Cell",
-          "qualified_name_hint": "Becoming.OverlappingReadings.Grid.Cell",
-          "line": 45
-        },
-        {
-          "kind": "abbrev",
-          "name": "Report",
-          "qualified_name_hint": "Becoming.OverlappingReadings.Grid.Report",
-          "line": 46
-        },
-        {
-          "kind": "def",
-          "name": "row",
-          "qualified_name_hint": "Becoming.OverlappingReadings.Grid.row",
-          "line": 48
-        },
-        {
-          "kind": "def",
-          "name": "column",
-          "qualified_name_hint": "Becoming.OverlappingReadings.Grid.column",
-          "line": 49
-        },
-        {
-          "kind": "def",
-          "name": "correct",
-          "qualified_name_hint": "Becoming.OverlappingReadings.Grid.correct",
-          "line": 52
-        },
-        {
-          "kind": "theorem",
-          "name": "separately_feasible",
-          "qualified_name_hint": "Becoming.OverlappingReadings.Grid.separately_feasible",
-          "line": 56
-        },
-        {
-          "kind": "theorem",
-          "name": "two_steps",
-          "qualified_name_hint": "Becoming.OverlappingReadings.Grid.two_steps",
-          "line": 62
-        },
-        {
-          "kind": "theorem",
-          "name": "no_shared_response",
-          "qualified_name_hint": "Becoming.OverlappingReadings.Grid.no_shared_response",
-          "line": 65
-        },
-        {
-          "kind": "def",
-          "name": "columnWithComparison",
-          "qualified_name_hint": "Becoming.OverlappingReadings.Grid.columnWithComparison",
-          "line": 75
-        },
-        {
-          "kind": "theorem",
-          "name": "publishing_comparison_restores_shared",
-          "qualified_name_hint": "Becoming.OverlappingReadings.Grid.publishing_comparison_restores_shared",
-          "line": 78
-        }
-      ],
-      "declaration_counts": {
-        "abbrev": 2,
-        "def": 4,
-        "theorem": 6
       },
       "textual_markers": {
         "sorry": [],
@@ -257180,6 +257082,130 @@
       },
       "print_axioms_commands": 0
     },
+    "632396ce5f005f7624c8ab192806607f049b7f9d2a999ad3690a8d1f6e9eb6b2": {
+      "byte_size": 2017,
+      "line_count": 64,
+      "imports": [
+        "Becoming.EndogenousHeadroomDP"
+      ],
+      "declarations": [
+        {
+          "kind": "inductive",
+          "name": "World",
+          "qualified_name_hint": "HandoffPolicy.World",
+          "line": 10
+        },
+        {
+          "kind": "inductive",
+          "name": "Probe",
+          "qualified_name_hint": "HandoffPolicy.Probe",
+          "line": 11
+        },
+        {
+          "kind": "inductive",
+          "name": "Receipt",
+          "qualified_name_hint": "HandoffPolicy.Receipt",
+          "line": 12
+        },
+        {
+          "kind": "inductive",
+          "name": "Remedy",
+          "qualified_name_hint": "HandoffPolicy.Remedy",
+          "line": 13
+        },
+        {
+          "kind": "structure",
+          "name": "Profile",
+          "qualified_name_hint": "HandoffPolicy.Profile",
+          "line": 15
+        },
+        {
+          "kind": "def",
+          "name": "worlds",
+          "qualified_name_hint": "HandoffPolicy.worlds",
+          "line": 20
+        },
+        {
+          "kind": "def",
+          "name": "probes",
+          "qualified_name_hint": "HandoffPolicy.probes",
+          "line": 21
+        },
+        {
+          "kind": "def",
+          "name": "remedies",
+          "qualified_name_hint": "HandoffPolicy.remedies",
+          "line": 22
+        },
+        {
+          "kind": "def",
+          "name": "receipts",
+          "qualified_name_hint": "HandoffPolicy.receipts",
+          "line": 23
+        },
+        {
+          "kind": "def",
+          "name": "pricingReceipts",
+          "qualified_name_hint": "HandoffPolicy.pricingReceipts",
+          "line": 25
+        },
+        {
+          "kind": "def",
+          "name": "inspectReceipt",
+          "qualified_name_hint": "HandoffPolicy.inspectReceipt",
+          "line": 28
+        },
+        {
+          "kind": "def",
+          "name": "transitions",
+          "qualified_name_hint": "HandoffPolicy.transitions",
+          "line": 35
+        },
+        {
+          "kind": "def",
+          "name": "remedyDebit",
+          "qualified_name_hint": "HandoffPolicy.remedyDebit",
+          "line": 38
+        },
+        {
+          "kind": "def",
+          "name": "initialDebit",
+          "qualified_name_hint": "HandoffPolicy.initialDebit",
+          "line": 50
+        },
+        {
+          "kind": "def",
+          "name": "policy",
+          "qualified_name_hint": "HandoffPolicy.policy",
+          "line": 52
+        },
+        {
+          "kind": "def",
+          "name": "value",
+          "qualified_name_hint": "HandoffPolicy.value",
+          "line": 56
+        },
+        {
+          "kind": "def",
+          "name": "cost",
+          "qualified_name_hint": "HandoffPolicy.cost",
+          "line": 60
+        }
+      ],
+      "declaration_counts": {
+        "def": 12,
+        "inductive": 4,
+        "structure": 1
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "636b9b8cb4776729094e4ad0c54b192ee8a6422920dc09c31b79958a736f5813": {
       "byte_size": 2741,
       "line_count": 50,
@@ -317294,6 +317320,69 @@
         "unsafe": []
       },
       "print_axioms_commands": 11
+    },
+    "7d7214a681baaf07a7a144623c12089ae95b416b3599c78052495914903cae80": {
+      "byte_size": 1498,
+      "line_count": 46,
+      "imports": [
+        "HandoffPolicy",
+        "Lean.Data.Json"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "remedyName",
+          "qualified_name_hint": "HandoffPolicy.Export.remedyName",
+          "line": 11
+        },
+        {
+          "kind": "def",
+          "name": "receiptName",
+          "qualified_name_hint": "HandoffPolicy.Export.receiptName",
+          "line": 16
+        },
+        {
+          "kind": "def",
+          "name": "debitJson",
+          "qualified_name_hint": "HandoffPolicy.Export.debitJson",
+          "line": 21
+        },
+        {
+          "kind": "def",
+          "name": "policyJson",
+          "qualified_name_hint": "HandoffPolicy.Export.policyJson",
+          "line": 25
+        },
+        {
+          "kind": "def",
+          "name": "profileJson",
+          "qualified_name_hint": "HandoffPolicy.Export.profileJson",
+          "line": 31
+        },
+        {
+          "kind": "def",
+          "name": "profiles",
+          "qualified_name_hint": "HandoffPolicy.Export.profiles",
+          "line": 36
+        },
+        {
+          "kind": "def",
+          "name": "main",
+          "qualified_name_hint": "main",
+          "line": 44
+        }
+      ],
+      "declaration_counts": {
+        "def": 7
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
     },
     "7d7fb8f831c6bcd93788e4b5d8c396720ee7f9d80b708bd93a83a4ec63f268d2": {
       "byte_size": 11224,
@@ -507768,63 +507857,6 @@
       },
       "print_axioms_commands": 25
     },
-    "cb50ff23f5581d43c911b3604b33719861fb69e4ea2e3175cb7b6808188d7d54": {
-      "byte_size": 6726,
-      "line_count": 119,
-      "imports": [
-        "Becoming.Presentations",
-        "Becoming.CommonResponse"
-      ],
-      "declarations": [
-        {
-          "kind": "theorem",
-          "name": "exact_reduced_common_response",
-          "qualified_name_hint": "Becoming.PresentationResponse.exact_reduced_common_response",
-          "line": 26
-        },
-        {
-          "kind": "theorem",
-          "name": "extending_questions_preserves_common_response",
-          "qualified_name_hint": "Becoming.PresentationResponse.extending_questions_preserves_common_response",
-          "line": 37
-        },
-        {
-          "kind": "theorem",
-          "name": "translated_questions_share_common_response",
-          "qualified_name_hint": "Becoming.PresentationResponse.translated_questions_share_common_response",
-          "line": 52
-        },
-        {
-          "kind": "theorem",
-          "name": "synonymous_questions_share_common_response",
-          "qualified_name_hint": "Becoming.PresentationResponse.synonymous_questions_share_common_response",
-          "line": 69
-        },
-        {
-          "kind": "theorem",
-          "name": "refinement_iff_preserves_feasible_responses",
-          "qualified_name_hint": "Becoming.PresentationResponse.refinement_iff_preserves_feasible_responses",
-          "line": 93
-        },
-        {
-          "kind": "theorem",
-          "name": "second_question_changes_available_response",
-          "qualified_name_hint": "Becoming.PresentationResponse.second_question_changes_available_response",
-          "line": 108
-        }
-      ],
-      "declaration_counts": {
-        "theorem": 6
-      },
-      "textual_markers": {
-        "sorry": [],
-        "admit": [],
-        "axiom": [],
-        "native_decide": [],
-        "unsafe": []
-      },
-      "print_axioms_commands": 0
-    },
     "cb845b7bea4c99793d0d1bd983604ce0802305933da8256f92449185ff775624": {
       "byte_size": 10888,
       "line_count": 153,
@@ -543311,120 +543343,6 @@
         "unsafe": []
       },
       "print_axioms_commands": 39
-    },
-    "db86c041f40bfb4bfa05f4ce41dbf62f0ebb849bc27c2378bbba3798159c4432": {
-      "byte_size": 8460,
-      "line_count": 178,
-      "imports": [
-        "Becoming.Wholes",
-        "Becoming.CommonResponse",
-        "PresentationResponse"
-      ],
-      "declarations": [
-        {
-          "kind": "def",
-          "name": "Correct",
-          "qualified_name_hint": "Becoming.WholeReading.Correct",
-          "line": 17
-        },
-        {
-          "kind": "theorem",
-          "name": "common_answer_iff",
-          "qualified_name_hint": "Becoming.WholeReading.common_answer_iff",
-          "line": 23
-        },
-        {
-          "kind": "def",
-          "name": "SameGrade",
-          "qualified_name_hint": "Becoming.WholeReading.SameGrade",
-          "line": 52
-        },
-        {
-          "kind": "theorem",
-          "name": "grade_answers_intact",
-          "qualified_name_hint": "Becoming.WholeReading.grade_answers_intact",
-          "line": 57
-        },
-        {
-          "kind": "theorem",
-          "name": "rafters_distinguish_readings",
-          "qualified_name_hint": "Becoming.WholeReading.rafters_distinguish_readings",
-          "line": 75
-        },
-        {
-          "kind": "def",
-          "name": "standing",
-          "qualified_name_hint": "Becoming.WholeReading.RafterCounts.standing",
-          "line": 92
-        },
-        {
-          "kind": "def",
-          "name": "missing",
-          "qualified_name_hint": "Becoming.WholeReading.RafterCounts.missing",
-          "line": 95
-        },
-        {
-          "kind": "theorem",
-          "name": "standing_grade",
-          "qualified_name_hint": "Becoming.WholeReading.RafterCounts.standing_grade",
-          "line": 98
-        },
-        {
-          "kind": "theorem",
-          "name": "standing_and_missing_share_response",
-          "qualified_name_hint": "Becoming.WholeReading.RafterCounts.standing_and_missing_share_response",
-          "line": 105
-        },
-        {
-          "kind": "inductive",
-          "name": "Inspection",
-          "qualified_name_hint": "Becoming.WholeReading.OnSiteProbe.Inspection",
-          "line": 136
-        },
-        {
-          "kind": "def",
-          "name": "originalsInstalled",
-          "qualified_name_hint": "Becoming.WholeReading.OnSiteProbe.originalsInstalled",
-          "line": 139
-        },
-        {
-          "kind": "def",
-          "name": "replacementsInstalled",
-          "qualified_name_hint": "Becoming.WholeReading.OnSiteProbe.replacementsInstalled",
-          "line": 145
-        },
-        {
-          "kind": "def",
-          "name": "installed",
-          "qualified_name_hint": "Becoming.WholeReading.OnSiteProbe.installed",
-          "line": 150
-        },
-        {
-          "kind": "def",
-          "name": "onSite",
-          "qualified_name_hint": "Becoming.WholeReading.OnSiteProbe.onSite",
-          "line": 153
-        },
-        {
-          "kind": "theorem",
-          "name": "storage_changes_answerability",
-          "qualified_name_hint": "Becoming.WholeReading.OnSiteProbe.storage_changes_answerability",
-          "line": 158
-        }
-      ],
-      "declaration_counts": {
-        "def": 8,
-        "inductive": 1,
-        "theorem": 6
-      },
-      "textual_markers": {
-        "sorry": [],
-        "admit": [],
-        "axiom": [],
-        "native_decide": [],
-        "unsafe": []
-      },
-      "print_axioms_commands": 0
     },
     "db8787fc52cca2c16c2a82ee85d11ce4293b482042ce360bc092991214f3898c": {
       "byte_size": 20534,
@@ -595804,6 +595722,107 @@
       "declaration_counts": {
         "def": 12,
         "theorem": 30
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "ef869f1991cc030679e09a7c84662251e081a6045f65fbaa0df5683d64a7b1b4": {
+      "byte_size": 8532,
+      "line_count": 175,
+      "imports": [
+        "Becoming.EndogenousHeadroomDP"
+      ],
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "Table",
+          "qualified_name_hint": "OperationalBound.Table",
+          "line": 14
+        },
+        {
+          "kind": "structure",
+          "name": "Plant",
+          "qualified_name_hint": "OperationalBound.Plant",
+          "line": 23
+        },
+        {
+          "kind": "def",
+          "name": "Covers",
+          "qualified_name_hint": "OperationalBound.Covers",
+          "line": 28
+        },
+        {
+          "kind": "theorem",
+          "name": "covers_max_left",
+          "qualified_name_hint": "OperationalBound.covers_max_left",
+          "line": 31
+        },
+        {
+          "kind": "theorem",
+          "name": "covers_max_right",
+          "qualified_name_hint": "OperationalBound.covers_max_right",
+          "line": 37
+        },
+        {
+          "kind": "theorem",
+          "name": "stepBelief_covers_entry",
+          "qualified_name_hint": "OperationalBound.stepBelief_covers_entry",
+          "line": 45
+        },
+        {
+          "kind": "structure",
+          "name": "Coverage",
+          "qualified_name_hint": "OperationalBound.Coverage",
+          "line": 75
+        },
+        {
+          "kind": "inductive",
+          "name": "Execution",
+          "qualified_name_hint": "OperationalBound.Execution",
+          "line": 88
+        },
+        {
+          "kind": "theorem",
+          "name": "total_mono",
+          "qualified_name_hint": "OperationalBound.total_mono",
+          "line": 96
+        },
+        {
+          "kind": "theorem",
+          "name": "execution_cost_bound",
+          "qualified_name_hint": "OperationalBound.execution_cost_bound",
+          "line": 108
+        },
+        {
+          "kind": "structure",
+          "name": "Total",
+          "qualified_name_hint": "OperationalBound.Total",
+          "line": 137
+        },
+        {
+          "kind": "theorem",
+          "name": "execution_exists",
+          "qualified_name_hint": "OperationalBound.execution_exists",
+          "line": 141
+        },
+        {
+          "kind": "theorem",
+          "name": "synthesized_operational_bound",
+          "qualified_name_hint": "OperationalBound.synthesized_operational_bound",
+          "line": 158
+        }
+      ],
+      "declaration_counts": {
+        "def": 1,
+        "inductive": 1,
+        "structure": 4,
+        "theorem": 7
       },
       "textual_markers": {
         "sorry": [],

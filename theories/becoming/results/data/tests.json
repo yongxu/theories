@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "about": "Every test of the account's theses, for TESTS.md (tools/research/tests_page.py): each row names its folder, the thesis it bears on (as 08 §9 or the test's own folder names it), the day its prediction or rule was frozen and the day its run finished, and quotes its outcome from its folder word for word; the outcome class is a reading of that quote. Rows through 8 November 2026 were drafted from the folders by an AI reader and checked against them by a second (RW, 8 November 2026); the November 24–25 alignment-stress rows were drafted from their folders by an AI reader (25 November 2026); no person's check of the register is recorded. Experiments retired to experiments/history are not listed.",
-  "as_of": "2026-11-25",
+  "as_of": "2026-11-26",
   "method_quotes": [
     {
       "text": "A thesis adds no theorem, a refutation removes none, and a failure stays recorded beside the thesis."
@@ -902,6 +902,18 @@
       "quote": "Across `40` online trials × `40` steps (`audit_interval = 5`, silent shift at step `8..21`, plus `40` unshifted controls with `0` false alarms and `1.0` unshifted accuracy across all regimes): `stale_no_detection` and `silenced_reporter_control` both drop to `mean_post_shift_accuracy = 0.5484` (`11.325` mean post-shift errors / unheard mismatches, `0.0` queries); `global_preventive_12q_then_21q` recovers `0.9681` accuracy (`40/40` detected) at `94.675` total queries (`84.0` on unshifted controls); `endogenous_local_3q_repair` achieves `0.7747` (`16.95` total queries, `0.0` pre-shift/unshifted); `endogenous_alarm_full_21q_repair` matches global accuracy (`0.9601`, `max_post_shift_errors = 1`, `40/40` detected) at `21.0` total queries (`0.0` pre-shift/unshifted).",
       "quote_path": "experiments/evidence-replay/RESULTS.md",
       "gloss": "Reported without frozen verdicts (protocol_8slot_benchmark.py). Exhaustive 40,320 permutations verified the 12-probe global check predicate (0 false alarms, 0 misses); across 40 shifted + 40 unshifted online streams, stale/silenced reporters dropped to 0.5484 accuracy while endogenous alarm + 21-query repair reached 0.9601 at 21.0 queries vs. global preventive 0.9681 at 94.675 queries (empirical comparison with no pre-registered equivalence criterion)."
+    },
+    {
+      "id": "CAH",
+      "name": "Two corrections across a worker handoff",
+      "thesis": "",
+      "folder": "experiments/continuation-after-handoff/RESULTS.md",
+      "frozen": "2026-11-26",
+      "run": "2026-11-26",
+      "outcome": "mixed",
+      "quote": "The same three public fields admitted timely delivery for the mixed queue and missed an urgent client after handoff.",
+      "quote_path": "experiments/continuation-after-handoff/RESULTS.md",
+      "gloss": "On the journal and mixed SQLite queues, the model agreed with exhaustive client-level feasibility in all 32 honest strata. The same certificate missed an urgent deadline in 12 honest SQLite runs. The conventional dispatcher covered every jointly feasible case."
     }
   ]
 }

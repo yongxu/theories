@@ -8,7 +8,7 @@ Every record in the directive groups `15-*`, `16-*` of [sources](../sources/READ
 
 | Date | Record | Kind | Title | In register |
 |---|---|---|---|---|
-| 2026-11-26 | [2026-11-26-a-public-map-across-languages.md](../sources/15-codex-theory-conversations/2026-11-26-a-public-map-across-languages.md) | record | Ren on the core and a public map across languages |  |
+| 2026-11-26 | [2026-11-26-system-guidance-after-handoff.md](../sources/15-codex-theory-conversations/2026-11-26-system-guidance-after-handoff.md) | record | 形式核心怎样给系统的延续提供足够的指导 |  |
 | 2026-11-25 | [2026-11-25-v1-representability-and-parallel-map.md](../sources/15-codex-theory-conversations/2026-11-25-v1-representability-and-parallel-map.md) | record | Ren: v1.0 Representability & Parallel Non-Interfering Convergence |  |
 | 2026-11-25 | [2026-11-25-readme-alignment-context-and-github-push.md](../sources/15-codex-theory-conversations/2026-11-25-readme-alignment-context-and-github-push.md) | record | Ren: AI Alignment Reader Context in README and Push to GitHub |  |
 | 2026-11-25 | [2026-11-25-overnight-doc-alignment-and-github-push.md](../sources/15-codex-theory-conversations/2026-11-25-overnight-doc-alignment-and-github-push.md) | record | Overnight Documentation Alignment and GitHub Updates (25 November 2026) |  |
