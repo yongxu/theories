@@ -64,7 +64,7 @@
       ]
     },
     {
-      "en": "Substrate closure and interchange failure: close_contract_viable and close_contract_kernel certify Viability.Kernel on closedProcess; compose_close_interchange preserves closed viability under composeContract whenever either warning triggers the channel. Witness hidden_coupling_interchange_failure crashes composed blindDrawer at step 4.",
+      "en": "Substrate closure and interchange failure: close_contract_viable and close_contract_kernel certify Viability.Kernel on closedProcess; compose_close_interchange preserves closed viability under composeContract given aggregate margins on summed caps, draws and silence, not component viability alone. Witness hidden_coupling_interchange_failure crashes composed blindDrawer at step 4.",
       "declarations": [
         "Becoming.OpenComposition.closedStep",
         "Becoming.OpenComposition.closedAdm",
@@ -79,7 +79,7 @@
       ]
     },
     {
-      "en": "Heterogeneous replacement and interface widening: replace_contract_viable, replace_left_viable, replace_right_viable, and contractRefines_compose_{left,right} swap heterogeneous S ≠ S' and Int ≠ Int' under ContractRefines without re-checking partners; rewrite_step_viable preserves viability across live ReconfigProcess transitions (reconfig s'), while widen_interface_heals_blindness restores Viability.Kernel.",
+      "en": "Heterogeneous replacement and interface widening: replace_contract_viable, replace_left_viable, replace_right_viable, and contractRefines_compose_{left,right} swap types S, S' and Int, Int' (equal or not) under ContractRefines without re-checking partners; rewrite_step_viable preserves viability across one guarded mid-run switch A ↝ A' (reconfig s'), while widen_interface_heals_blindness restores Viability.Kernel.",
       "declarations": [
         "Becoming.OpenComposition.ContractRefines",
         "Becoming.OpenComposition.replace_contract_viable",
@@ -98,7 +98,7 @@
       ]
     },
     {
-      "en": "Compositional lax simulation: SlackDist.max and SlackDist.sum compose synchronous product simulations (prodProcess) via compose_laxSim_max (zero rate/slack inflation) and compose_laxSim_sum (explicit bounds α_comb, β_comb). ComposedNonLumpingWitness refutes ProjectedLaws.Commuting via no_reduced_law_prod and certifies prod_viability_kernel.",
+      "en": "Compositional lax simulation: SlackDist.max and SlackDist.sum compose synchronous product simulations (prodProcess) via compose_laxSim_max (zero rate/slack inflation) and compose_laxSim_sum (explicit bounds α_comb, β_comb). ComposedNonLumpingWitness refutes ProjectedLaws.Commuting for its specified product projection via no_reduced_law_prod and certifies prod_viability_kernel.",
       "declarations": [
         "Becoming.OpenComposition.SlackDist.sum",
         "Becoming.OpenComposition.SlackDist.max",
@@ -115,7 +115,7 @@
   ],
   "hypotheses": [
     {
-      "en": "No axiom. Requires RegimeMargin.Coupled.Indexed.Rises, conservative observation and warning detection before crossing warn_margin, channel delivery within combined maxSilence, lag-buffered initial margin x_crit + eta * cap ≤ x₀, ContractRefines bounds for replacement/reconfig, and synchronous prodProcess for compose_laxSim_max/sum."
+      "en": "No axiom. Requires RegimeMargin.Coupled.Indexed.Rises, conservative observation and warning detection whenever x k < warnLevel k, a channel firing with alarm input true for every jointly admissible environment whose silence load is within combined maxSilence, lag-buffered initial margin x_crit + eta * cap ≤ x₀, ContractRefines bounds for replacement/reconfig, and synchronous prodProcess for compose_laxSim_max/sum."
     }
   ],
   "does_not_show": [
@@ -144,7 +144,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenComposition.lean",
       "detail": {
-        "en": "ComposedNonLumpingWitness.no_reduced_law_prod: synchronous product WitnessTwoScale.P ⊗ P admits no ProjectedLaws.Commuting coarse reduction."
+        "en": "ComposedNonLumpingWitness.no_reduced_law_prod: synchronous product WitnessTwoScale.P ⊗ P admits no ProjectedLaws.Commuting reduction along its specified projection."
       }
     }
   ],

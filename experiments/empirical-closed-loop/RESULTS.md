@@ -42,6 +42,8 @@ This closed loop was structured so empirical data and machine-checked proofs cou
 
 ## 3. Formal Lean Bridge (`EmpiricalLoopCracks.lean`) & Verification Ledger
 
+*Provenance (AI-written, 26 November 2026):* `EmpiricalLoopCracks.lean` is a standalone study module audited by `scratch_build.py` against cached core modules; it is not part of the Tier A core (`Becoming.lean`, `becoming-verification.json`) nor an entry of the Tier B `periphery-manifest.json`, so the core and periphery counts elsewhere do not include it. Its theorems are of two kinds: general structural bounds over hypotheses (for example `bounded_growth_trajectory_le`, `headroom_reserve_prevents_breach_during_latency`, `trajectory_end_shift_le_mul_step_bound`, `control_differencing_cancels_common_drift`, `floor_entry_one_tick_safe`), and concrete arithmetic restatements of logged numbers (`*_witness` theorems such as `wal_underestimated_rate_breach_witness`, `batch4_decoupled_real_frame_witness`, `live_v3_stock_floor_latency_witness`), which check the arithmetic of figures copied from the runs, not that the runs or SQLite met any premise (Rule 2).
+
 - **Zero-axiom Lean module (`experiments/empirical-closed-loop/lean/EmpiricalLoopCracks.lean`):** Initially landed at Round 1 with `13` theorems / `15` declarations (`"unclean": []`, `"with_axioms": {}`) and extended in Rounds 2–4 (see §§5.3, 6.3, and 7.2 below for current totals). Proves:
   1. `actuation_latency_late_if_breach_within_delay`, constructive step-bounded `bounded_growth_trajectory_le`, `headroom_reserve_prevents_breach_during_latency`, arithmetic rate-underestimation witness `wal_underestimated_rate_breach_witness`, and hypothetical timing illustration `wal_v1_vs_v2_latency_witness`;
   2. `fiber_witness_refutes_factorizing_cert` (`Becoming.SeamLoop.agree_refutes_factorizing_cert` specialization);
@@ -51,7 +53,7 @@ This closed loop was structured so empirical data and machine-checked proofs cou
 - **Verification scope (`independent_checks.py` & `-O` suites):**
   - `independent_checks.py` verifies raw AgentDojo/LA2/LA4 corpus counts directly, executes a standalone SQLite `3.54.0` WAL pin/`TRUNCATE` probe, enforces frozen manifest cohorts (`seeds`, `controllers`, `60` consecutive ticks), and recomputes all summary metrics and causal timestamps from saved 60-tick traces (it does not independently re-execute controller logic or SQLite writes).
   - `python3 -B -O -m unittest discover -s experiments/empirical-closed-loop/tests -v` passes (`0` failures).
-  - `(cd experiments/guarded-alignment-runtime && python3 -B -O -m unittest discover -s tests -v)` passes **`39/39` OK**.
+  - `(cd experiments/guarded-alignment-runtime && python3 -B -O -m unittest discover -s tests -v)` passes **`55/55` OK**.
 
 ---
 

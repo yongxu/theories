@@ -9,7 +9,7 @@
   "family": "F04",
   "reviewed_at_utc": "2026-11-25T07:50:00+00:00",
   "statement": {
-    "en": "Coarsening a finite weighted observation table preserves threshold option value at every ratio iff conditional ratios stay constant across merged fibers, while greedy single-entrant screening rejects XOR pairs and M-code pre-proposal handoffs force at least B/M safe-margin loss."
+    "en": "Coarsening a finite weighted table keeps threshold option value at every ratio iff conditional ratios match across merged fibers; greedy screening rejects each XOR entrant alone, yet joint entry raises value at every interior threshold; safe M-code pre-proposal handoffs lose >= B/M at some reserve."
   },
   "laws": [
     {
@@ -36,7 +36,7 @@
       ]
     },
     {
-      "en": "As the zero-slack corollary of PremiseRecognition, any M-code pre-proposal encoder-decoder handoff over reserve 0..B either breaches safety or drops at least B/M safe proposals tightly (witnessed at B=30 for 4-bit vs 5-bit codes) and induces an encoder FiberViabilitySplit for 0 < M <= B; three-way independent menus admit at most 1331 safe triples versus 5456 retained by a post-proposal 1-bit gate.",
+      "en": "As the zero-slack corollary of PremiseRecognition, any M-code pre-proposal encoder-decoder handoff over reserve 0..B either breaches safety or drops at least B/M safe proposals at some reserve, tightly (witnessed at B=30 for 4-bit vs 5-bit codes) and induces an encoder FiberViabilitySplit for 0 < M <= B; three-way independent menus admit at most 1331 safe triples versus 5456 retained by a post-proposal 1-bit gate.",
       "declarations": [
         "Becoming.HandoffOptionEntry.SafeHandoff",
         "Becoming.HandoffOptionEntry.handoffLoss",

@@ -13,7 +13,7 @@
   },
   "laws": [
     {
-      "en": "Using distNat over finite weighted tables, cell-clipped option value is Lipschitz in positive and total mass discrepancies, coarsening contracts L1 discrepancy sums, and any coarsening gap exceeding twice the L1 envelope persists under arbitrary bounded misspecification (witnessed tightly on scaled vs unscaled tables at k=3, D=4).",
+      "en": "Using distNat over finite weighted tables, cell-clipped option value is Lipschitz in positive and total mass discrepancies, coarsening contracts L1 discrepancy sums, and any coarsening gap exceeding twice the L1 envelope persists under arbitrary bounded misspecification (witnessed on scaled vs unscaled tables at k=3, D=4; the unscaled zero-gap perturbations lie outside the (≤1, 0) ball).",
       "declarations": [
         "Becoming.PremiseRecognition.optVal",
         "Becoming.PremiseRecognition.cellOpt_misspec_lipschitz",
@@ -26,7 +26,7 @@
       ]
     },
     {
-      "en": "Under graded additive slack sigma, any M-code handoff over 0..B either violates SlackSafeHandoff or drops at least B/M - sigma safe proposals constructively via Becoming.revisits_within; balanced binning achieves this bound tightly across all B, M, and sigma, witnessed at B=30 for M=8 and M=16.",
+      "en": "Under graded additive slack sigma, any M-code handoff (0 < M) over 0..B either violates SlackSafeHandoff or, at some reserve r <= B, drops at least B/M - sigma safe proposals constructively via Becoming.revisits_within; balanced binning achieves this bound tightly across all B, sigma, and M with 0 < M, witnessed at B=30 for M=8 and M=16.",
       "declarations": [
         "Becoming.PremiseRecognition.SlackSafeHandoff",
         "Becoming.PremiseRecognition.handoffLoss",
@@ -86,19 +86,22 @@
     {
       "kind": "scope",
       "en": "Stochastic anytime-valid supermartingale error calibration (checked separately in the Python recognition auditor)."
+    },
+    {
+      "kind": "scope",
+      "en": "That every premise falls into one of the three classes: PremiseClass is a three-constructor tag witnessed by examples, not a completeness theorem."
     }
   ],
   "counterexamples": [
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PremiseRecognition.lean",
       "detail": {
-        "en": "optVal_misspec_tight_witness contrasts gap survival at scale 40 against gap collapse at scale 20, zero_headroom_no_early_refutation blocks early detection at h = 0, and cone_plant_fiber_split refutes inside-cone certification."
+        "en": "optVal_misspec_tight_witness contrasts gap survival at scale 40 within the (≤1, 0) ball against gap collapse at scale 20 under (2, 0) or (1, 1) perturbations, zero_headroom_no_early_refutation blocks early detection at h = 0, and cone_plant_fiber_split refutes inside-cone certification."
       }
     }
   ],
   "standard_boundaries": [
     "no-ethical-premise",
-    "no-evaluation",
     "discrete-steps",
     "formal-not-empirical",
     "names-provisional",
