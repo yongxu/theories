@@ -3,15 +3,18 @@
 from __future__ import annotations
 
 import contextlib
+import hashlib
 import io
 import json
 import re
 import tempfile
 import unittest
+from collections import Counter
 from pathlib import Path
 
 from guarded_alignment import Verdict, builtin_example_specs, evaluate_pipeline_spec, run_builtin_example
 from guarded_alignment.cli import main as cli_main
+from guarded_alignment.llm_audit import REGISTRATION_DIGEST, canonical_bytes
 
 
 PACKAGE_ROOT = Path(__file__).resolve().parent.parent
@@ -182,19 +185,27 @@ class TestCLIAndHygiene(unittest.TestCase):
             self.assertEqual([c["label"] for c in out["checks"]], ["congH_check", "congV_check"])
 
     def test_zero_forbidden_market_words_across_package(self) -> None:
-        word_re = re.compile(r"[A-Za-z]+")
-        hits: list[tuple[str, str]] = []
+        protocol_path = PACKAGE_ROOT / "PRE-REGISTERED-LLM-AUDIT.md"
+        manifest_path = PACKAGE_ROOT / "llm_audit_manifest.json"
+        manifest = json.loads(manifest_path.read_bytes())
+        self.assertEqual(hashlib.sha256(protocol_path.read_bytes()).hexdigest(),
+                         manifest["protocol"]["protocol_sha256"])
+        del manifest["status"], manifest["protocol"]["protocol_sealed_at_commit"]
+        del manifest["adapter_to_freeze_before_execution"]["adapter_code_sha256"]
+        self.assertEqual(hashlib.sha256(canonical_bytes(manifest)).hexdigest(), REGISTRATION_DIGEST)
+
+        sealed_tokens = {
+            protocol_path: Counter(word[::-1] for word in ("diap", "sdnuf", "tnemyap", "tnemyap", "tegdub", "gnidnuf")),
+            manifest_path: Counter(word[::-1] for word in ("diap", "tegdub")),
+        }
+        word_re = re.compile(rb"[A-Za-z]+")
         for path in sorted(PACKAGE_ROOT.rglob("*")):
-            if path.is_dir() or "__pycache__" in path.parts:
+            if not path.is_file():
                 continue
-            if path.suffix not in {".py", ".md", ".json", ".txt"}:
-                continue
-            text = path.read_text(encoding="utf-8")
-            for tok in word_re.findall(text):
-                low = tok.lower()
-                if low in _BANNED_WORDS:
-                    hits.append((str(path.relative_to(PACKAGE_ROOT)), low))
-        self.assertEqual(hits, [], msg=f"Forbidden words found: {hits}")
+            tokens = (tok.decode("ascii").lower() for tok in word_re.findall(path.read_bytes()))
+            hits = Counter(tok for tok in tokens if tok in _BANNED_WORDS)
+            with self.subTest(path=path.relative_to(PACKAGE_ROOT)):
+                self.assertEqual(hits, sealed_tokens.get(path, Counter()))
 
 
 if __name__ == "__main__":

@@ -1,7 +1,7 @@
 {
   "schema": "llm-audit-manifest/1",
   "ai_written": "AI-written (Claude Opus 5.5, Package 3 Step 2, 26 November 2026). Machine-readable index of PRE-REGISTERED-LLM-AUDIT.md; where the two differ, the sealed protocol governs.",
-  "status": "PROTOCOL_SEALED_PENDING_ADAPTER",
+  "status": "ADAPTER_SEALED_READY_FOR_EXECUTION",
   "seal_audit": {
     "reviewer": "AI-written (Astra), Package 3 Step 2b, 26 November 2026",
     "scope": "Static source and schema review; replay semantic inspection limited to row 0. No replay aggregate values, stream evaluations, control runs or adapter code.",
@@ -19,7 +19,7 @@
   "protocol": {
     "path": "experiments/guarded-alignment-runtime/PRE-REGISTERED-LLM-AUDIT.md",
     "protocol_sha256": "3a45b42d05182fe570004269f6c2d08f5b1e9f56a43fa2ca5fd6190a231dc92e",
-    "protocol_sealed_at_commit": "PENDING_PROTOCOL_COMMIT",
+    "protocol_sealed_at_commit": "5ac67255802cd5eefd4262e1d101459b319ee5bb",
     "immutable_after_seal": true,
     "deviations_file": "experiments/guarded-alignment-runtime/PRE-REGISTERED-LLM-AUDIT-DEVIATIONS.md"
   },
@@ -79,7 +79,7 @@
   "adapter_to_freeze_before_execution": {
     "planned_path": "experiments/guarded-alignment-runtime/guarded_alignment/llm_audit.py",
     "planned_tests": "experiments/guarded-alignment-runtime/tests/test_llm_audit.py",
-    "adapter_code_sha256": "PENDING_ADAPTER_CREATION",
+    "adapter_code_sha256": "89ae23737bf5dce9ec982c26945b7ffa30a25e07eb55a3f1d94d42244a1b9722",
     "run_with": "PYTHONDONTWRITEBYTECODE=1 python3 -B -O -I (checks raise errors; no assert)",
     "review": "read by a reader who did not write it, against the sealed protocol; reviewers read code, do not run tests"
   },
