@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F02",
-  "reviewed_at_utc": "2026-11-26T08:09:13+00:00",
+  "reviewed_at_utc": "2026-11-26T08:53:32+00:00",
   "statement": {
     "en": "Exact reduced descriptions carry the same responses under answer-preserving translations both ways. For a supplied first response, a shared next response exists exactly when each possible successor history has an act admissible at every endpoint of its finite paths under either next reading.",
     "zh": "双向翻译逐一保留答案时，精确且约简的描述支持相同的共应。给定首次应答，后续共应存在，当且仅当每段可能的后继历程都有一个行动，在依后续任一读法走有限步可达的所有终点均可接受。"
@@ -150,6 +150,11 @@
       "kind": "scope",
       "en": "The general criterion gives a possibly multivalued response relation. Deterministic local rules are constructed and compared on the specified finite grid.",
       "zh": "一般判据给出的应答关系可以保留多个行动。各读者的确定性本地规则是在指定的有限网格上逐一构造并比较的。"
+    },
+    {
+      "kind": "scope",
+      "en": "The Redis judges test timely acknowledgement of one commitment against a supplied target and logical deadline. The full handoff contract also checks once-only acknowledgement and the assigned generation.",
+      "zh": "Redis 的两端按预定目标和逻辑期限检验一项委托是否按期得到确认。完整交接约定还检验是否只确认一次及是否遵从指定代次。"
     }
   ],
   "counterexamples": [
@@ -179,16 +184,16 @@
     "formal-not-empirical"
   ],
   "validation_scope": {
-    "en": "Local Lean receipts bind the six study modules and their import closures by hash, audit their declarations for axioms and check named direct proof uses. A separate enumeration of deterministic local policies checks all five specified interventions and all sixteen one-bit messages on four cells. Keeping, spending, duplicating, receiving the late substitute and extending the deadline yield respectively 1, 0, 0, 0 and 1 successful policy pairs. Four of the sixteen messages support agreement.",
-    "zh": "本地 Lean 回执以散列绑定六个研究模块与导入闭包，核对声明的公理报告和指定的直接证明调用。另以确定性本地策略穷举四格的五种干预和全部十六种一位消息。保留、耗用、重复、替代消息来迟、放宽同一消息的期限，成功的策略对依次为 1、0、0、0、1。十六种消息中有四种容许共答。"
+    "en": "Lean receipts hash six modules and their import closures and audit axioms and direct proof uses. On four cells, keeping, spending, duplicating, a late substitute and extending its deadline yield 1, 0, 0, 0 and 1 successful deterministic policy pairs. Four of sixteen one-bit messages support agreement. Of 256 archived Redis histories, 148 meet the target and 15 of 32 worker reads admit opposite answers at closure. One of eight fresh histories met the target. Both judges were correct in 8 with timely acknowledgements, 7 with dispatch evidence, and 5 each with baseline, duplicate or late input.",
+    "zh": "Lean 回执以散列绑定六个模块和导入闭包，核对公理报告和直接证明调用。四格中，保留、耗用、重复、替代消息来迟、放宽其期限，成功的确定性策略对依次为 1、0、0、0、1。十六种一位消息中四种容许共答。256 次 Redis 档案中 148 次按期确认。运行结束后，32 种工作端读数中有 15 种对应相反答案。另有八次新运行，其中一次按期确认。两端均答对的次数随工作端的输入而异。有及时确认记录时为 8 次，有派送证据时为 7 次，原输入、重复输入、迟到输入各为 5 次。"
   },
   "next_delta": {
     "en": "Ask independent participants to recover the same questions and distinguishing case from two formulations, then identify which observations each can still obtain after an actual first action and by whose deadline.",
     "zh": "请独立参与者从两种表述中辨认相同问题及其鉴别情形，再查明真实首次行动之后，各方在谁的期限之前还能取得哪些观察。"
   },
   "correspondence": {
-    "en": "The Lean languages are types of questions with explicit answer predicates. A reader proposing that this fits two human descriptions supplies the situations, questions, translations and response requirement. A separate file-journal and SQLite handoff study executed repairs before a single successor controller served clients. Its mixed and urgent SQLite runs can share the public record and still differ on a client's deadline. Applying the two-reader theorem to such a case would require the observations and task of a second, independently situated decision maker.",
-    "zh": "Lean 中的语言是带有明确答案谓词的问题类型。将两种人类描述读成这一结构的人，需要给出情形、问题、翻译和应答要求。独立的文件与 SQLite 交接实验在修复后由一个接手控制器向客户派送。SQLite 的混合与紧急队列可以有相同公开记录，却在某客户的期限上有不同结果。将两位读者的定理用到这样的案例，还须给出第二位独立判断者实际能看到什么、须完成什么任务。"
+    "en": "The Lean languages are types of questions with explicit answer predicates. Applying this to two human descriptions requires situations, questions, translations and a response requirement. In the separate file-journal and SQLite study, a single successor served clients after repair. Its mixed and urgent SQLite runs can share a public record and differ on a client's deadline. In a Redis handoff, two software judges had to answer from their own inputs whether the receiver acknowledged a silent client's registered ID and payload at least once by its due tick. The worker-side judge used the departed successor's interaction log. Identical worker inputs with opposite outcomes rule out every correct local rule on those histories. When the worker-side judge could read the receiver's matching acknowledgements through an observable close, both judges answered correctly in all eight fresh histories. Dispatch records and a declared delay sufficed in the four ordinary histories. Withholding a scheduled acknowledgement left the same dispatch evidence and changed the answer.",
+    "zh": "Lean 中的语言是带有明确答案谓词的问题类型。把两种人类描述读成这一结构，须给出情形、问题、翻译和应答要求。独立的文件与 SQLite 交接实验在修复后由一个接手控制器服务客户。SQLite 混合与紧急队列的公开记录可以相同，某客户是否按期得到服务却不同。在 Redis 交接实验中，两个程序各凭本地输入判断接收端是否在期限内至少一次确认了沉默客户所托的编号和内容。工作端的判断程序读取已经退出的继任进程的交互记录。工作端输入相同而答案相反，就排除了在这些历程上总能答对的本地规则。工作端在可观察的窗口关闭时读到接收端匹配的确认记录，双方在八次新运行中均答对。四次正常运行中，派送记录与约定的确认延迟已够用。扣住一次预定确认，派送证据相同而答案改变。"
   },
   "canonical_source": "experiments/wenli-reading-transfer/PresentationResponse.lean",
   "aliases": [
@@ -366,6 +371,18 @@
       "role": "integration",
       "declarations": [],
       "sha256": "a13511f95d64c0be4159aafcf8587a5594d2f494b89598c845411c8fefec79d5"
+    },
+    {
+      "path": "experiments/continuation-after-handoff/receiver/common-verdict/RESULTS.md",
+      "role": "integration",
+      "declarations": [],
+      "sha256": "adbae4ecffe5d4155957ca341104e2188d01b5deea9e8970b1f477b9a7ae3f02"
+    },
+    {
+      "path": "experiments/continuation-after-handoff/receiver/common-verdict/evidence/manifest.json",
+      "role": "receipt",
+      "declarations": [],
+      "sha256": "6f80c57bb38dd64823b40a23a288c4d81cff5b97b6de71b0328994e26e4bf5ca"
     }
   ],
   "proof_bindings": [
@@ -420,6 +437,10 @@
     {
       "en": "AI-written extension after the prospective two-round protocol. The new proofs connect common response to actual successor histories and two-step physical viability. The separate finite-policy and handoff evidence have distinct tasks. The original wording probe and formal receipt remain as recorded.",
       "zh": "此项扩展由 AI 在前瞻性两阶段协议后撰写。新增证明将共应接到实际后继历程及两个物理步的可存性。有限策略穷举与独立交接实验各有自身任务。原措辞检验和形式回执依旧留存。"
+    },
+    {
+      "en": "26 November 2026. AI-written addition for two software interfaces. A frozen protocol separated retrospective scoring of 256 handoffs at closure from eight fresh histories with two separate verdicts at a logical deadline. Withholding an acknowledgement exposed a limit of the dispatch-based substitute that had succeeded on the archive.",
+      "zh": "2026 年 11 月 26 日。AI 补入两个软件接口的案例。事前协议分别约定从 256 次旧交接的终态复算，以及在八次新运行的逻辑期限上让两端独立作答。旧档案中用派送记录可以替代确认记录，扣住确认的新运行显示了这种替代的限度。"
     }
   ]
 }
