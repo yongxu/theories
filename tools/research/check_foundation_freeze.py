@@ -231,7 +231,7 @@ def strip_lean_comments(src: str) -> str:
                 in_str = False
             i = pos + 1
         elif mark.startswith("'"):
-            out.append(src[i:pos] + "'" + " " * (len(mark) - 2) + "'")
+            out.append(src[i:pos] + "'" + "_" * (len(mark) - 2) + "'")
             i = match.end()
         elif mark.startswith("«"):
             out.append(src[i : match.end()])
@@ -1377,7 +1377,7 @@ def _is_ident_char(ch: str) -> bool:
     cp = ord(ch)
     if cp < 128 or ch in _NON_IDENT_UNICODE:
         return False
-    if ch == "℘" or 0x1D400 <= cp <= 0x1D7FF:
+    if 0x2100 <= cp <= 0x214F or 0x1D400 <= cp <= 0x1D7FF:
         return True
     cat = unicodedata.category(ch)
     return cat[0] in ("L", "N") or cat == "Pc"
@@ -1493,7 +1493,16 @@ def _iter_anchor_call_arg_spans(
         ):
             break
         ch = code_only[pos]
-        if ch in _CALL_OPEN_DELIMS:
+        if ch == '"':
+            arg_start = pos
+            pos += 1
+            while pos < end_limit:
+                if code_only[pos] == '"' and not _is_escaped_quote(code_only, pos):
+                    pos += 1
+                    break
+                pos += 1
+            args.append((arg_start, pos))
+        elif ch in _CALL_OPEN_DELIMS:
             arg_start = pos
             stack = [_CALL_OPEN_DELIMS[ch]]
             pos += 1
