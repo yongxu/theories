@@ -11,13 +11,21 @@
 ## Laws
 
 1. Take a named claim from any reachable intermediate state. At the end of any finite continuation whose clock has strictly passed its deadline, the same claim has a timely recorded receipt. An outstanding claim at that endpoint would still need a timely slot, and serial execution cannot return a receipt dated before its own start. (`OwedEpoch.timely_at_past_due`)
+   - *Shared laws, by Lean dependency:* not measured: none of its declarations is in the spine run the measure reads.
 2. A finite order of distinct names covering all owed claims yields dated receipts when each serial slot is permitted and fits its deadline. A schedule certified against conservative bounds for a reading works in every compatible state. With a choice of such schedules, there is one policy on readings. (`OwedSchedule.good_of_slots`, `OwedResponse.good_of_cover`, `OwedResponse.uniform_of_envelopes`)
+   - *Shared laws, by Lean dependency:* not measured: none of its declarations is in the spine run the measure reads.
 3. From any snapshot where a name is owed, every finite path ends with the name still owed or a receipt dated by its original deadline. On reachable states sharing a reading, a checked schedule and the epoch guard give a common serial plan and bound its total draw by the stock at one site. (`OwedEpoch.owed_or_received_of_reach`, `OwedEpoch.reachable_joint_continuation`)
+   - *Shared laws, by Lean dependency:* not measured: none of its declarations is in the spine run the measure reads.
 4. Requiring every admitted epoch step to pass the ledger check preserves the original epoch guard and keeps each claim on any admitted suffix outstanding or timely received. The original gate admits a concrete upgrade that erases the inbox and its claims. Adding the ledger check rejects that very transition and admits a handoff followed by both deliveries. (`OwedAdmission.guard_and_suffix_obligations`, `OwedAdmission.erasing_upgrade_rejected`, `OwedAdmission.realized_handoff`)
+   - *Shared laws, by Lean dependency:* not measured: none of its declarations is in the spine run the measure reads.
 5. At a reachable scheduling decision, a finite prefix with enough stock above the floor can be dispatched. With the local command conditions, every completed run following those commands preserves the original epoch guard and protected floor and ends with timely receipts for all claims owed at any snapshot leading to that decision. (`OwedEpoch.guarded_receipts_of_service`, `OwedDispatch.dispatch_prefix`, `OwedDispatch.reachable_dispatch_receipts`)
+   - *Shared laws, by Lean dependency:* not measured: none of its declarations is in the spine run the measure reads.
 6. On one server, each of two jobs of duration one can separately meet deadline one, but no plan serves both by then. Extending the second deadline to two admits the order first then second. With both deadlines two, hiding which job is ready first can make each world feasible while ruling out every common order. (`OwedExamples.individually_timely_but_not_joint`, `OwedExamples.jointly_timely_staggered`, `OwedExamples.statewise_joint_but_no_common_order`)
+   - *Shared laws, by Lean dependency:* not measured: none of its declarations is in the spine run the measure reads.
 7. The original sensor upgrade supports a common order for two outstanding names. In a second epoch model, two successive commands add their receipts at ticks two and three and reduce the stock from four to three to two, above the original floor of one. (`OwedUpgrade.sensor_change_with_two_pending`, `OwedRealization.delivered_after_handoff`, `OwedRealization.dispatch_after_handoff`)
+   - *Shared laws, by Lean dependency:* not measured: none of its declarations is in the spine run the measure reads.
 8. If an environment may draw an additional unit during the same public command, both modeled outcomes deliver the receipt at two. One leaves three units, the other two. Starting with four units and setting aside three therefore fails the required one-unit draw condition for all possible outcomes. (`OwedCommandBoundary.outcomes`, `OwedCommandBoundary.extra_draw_refutes_effects`)
+   - *Shared laws, by Lean dependency:* not measured: none of its declarations is in the spine run the measure reads.
 
 <a id="conditions--条件"></a>
 ## Conditions
