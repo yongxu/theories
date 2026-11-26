@@ -100,7 +100,8 @@ class TheoryGraphTest(unittest.TestCase):
                    {'id': 'absent', 'laws': [{'declarations': ['Other.Left']}]}]
         for left_uses, right_uses, expected, pairs in (
             (['Right'], ['Left'], 'confirmed_direct', [['Left', 'Right']]),
-            ([], ['Left'], 'confirmed_reverse_only', [['Left', 'Right']]),
+            # Right (the target's) uses Left (the source's): kept [using, used], against the prose link.
+            ([], ['Left'], 'confirmed_reverse_only', [['Right', 'Left']]),
             (['Between'], [], 'unconfirmed_direct', []),
         ):
             with self.subTest(status=expected):
@@ -110,6 +111,8 @@ class TheoryGraphTest(unittest.TestCase):
                 counts = theory_graph._annotate_formal_reuse(records, edges, uses)
                 self.assertEqual(edges[0]['proof_use_status'], expected)
                 self.assertEqual(edges[0].get('proof_use_matches', []), pairs)
+                for using, used in pairs:  # every pair is [using_declaration, used_declaration]
+                    self.assertIn(used, uses[using])
                 self.assertEqual(edges[1]['proof_use_status'], 'no_theorem_data')
                 self.assertNotIn('proof_use_matches', edges[1])
                 self.assertEqual(counts[expected], 1)
@@ -129,6 +132,11 @@ class TheoryGraphTest(unittest.TestCase):
         self.assertIn('proof-uses/', hm['warning'])
         page = self.out[theory_graph.PAGE]
         self.assertIn('Honesty note (machine-generated)', page)
+        self.assertIn('[a, b]', hm['formal_reuse_proof_use_note'])
+        self.assertIn('opposite to the prose link', hm['formal_reuse_proof_use_note'])
+        proof_uses = theory_graph.proof_uses
+        printed = proof_uses.read_print(theory_graph.ROOT / proof_uses.DIRECTORY)[1]
+        uses = {row['name']: set(row['uses']) for rows in printed.values() for row in rows}
         statuses = ('confirmed_direct', 'confirmed_reverse_only', 'unconfirmed_direct', 'no_theorem_data')
         counts = dict.fromkeys(statuses, 0)
         for edge in self.graph['edges']:
@@ -138,6 +146,8 @@ class TheoryGraphTest(unittest.TestCase):
                 matches = edge.get('proof_use_matches', [])
                 self.assertEqual(bool(matches), status.startswith('confirmed_'))
                 self.assertLessEqual(len(matches), 5)
+                for using, used in matches:  # [using_declaration, used_declaration], whatever the status
+                    self.assertIn(used, uses[using], (edge['from'], edge['to'], status))
             else:
                 self.assertNotIn('proof_use_status', edge)
         self.assertEqual(counts, hm['formal_reuse_proof_use_counts'])

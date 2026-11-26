@@ -2,7 +2,7 @@
 import json
 import unittest
 
-from tools.research import live_metrics
+from tools.research import live_metrics, navigation
 
 
 class FrontConsistencyTest(unittest.TestCase):
@@ -74,6 +74,18 @@ class FrontConsistencyTest(unittest.TestCase):
                 self.assertNotRegex(text, r'\b(?:22,388|31,746|22,334|31,655)\b')
 
     def test_repository_runtime_count_is_live(self):
+        prefix = '- `(cd experiments/guarded-alignment-runtime'
+        filled = f"(`{self.metrics['runtime']['tests']}` tests)"
         text = (live_metrics.ROOT / '_process/navigation/REPOSITORY.md').read_text(encoding='utf-8')
-        self.check_line(text, '- `(cd experiments/guarded-alignment-runtime', '(`{{runtime:tests}}` tests)')
+        self.check_line(text, prefix, '(`{{runtime:tests}}` tests)')
         self.assertNotRegex(text, r'\b39\b`?\s+tests\b')
+        # The section as the render places it: the field filled, the template left as it is.
+        rendered = navigation.readme_repository([], 'README.md')
+        self.check_line(rendered, prefix, filled)
+        self.assertNotIn('{{', rendered)
+        # The rendered fronts (as of the last research-render).
+        for name in ('README.md', '_process/BRIEF.md'):
+            with self.subTest(page=name):
+                page = (live_metrics.ROOT / name).read_text(encoding='utf-8')
+                self.assertNotIn('{{runtime:tests}}', page)
+                self.check_line(page, prefix, filled)

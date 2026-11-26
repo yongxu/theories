@@ -227,6 +227,7 @@ def _annotate_formal_reuse(records, edges, uses):
         declarations['record:' + record['id']] = names.intersection(uses)
 
     def witnesses(source, target):
+        """[using, used] pairs: a declaration of `source` alone whose Lean proof uses one of `target`."""
         return ([name, used] for name in sorted(source - target) for used in sorted(target.intersection(uses[name])))
 
     counts = dict.fromkeys(('confirmed_direct', 'confirmed_reverse_only', 'unconfirmed_direct', 'no_theorem_data'), 0)
@@ -241,7 +242,8 @@ def _annotate_formal_reuse(records, edges, uses):
             edge['proof_use_matches'] = matches
         elif matches := list(islice(witnesses(producer, consumer), 5)):
             status = 'confirmed_reverse_only'
-            edge['proof_use_matches'] = [[used, name] for name, used in matches]
+            # Kept [using, used] as in confirmed_direct: the target record's declaration uses the source record's.
+            edge['proof_use_matches'] = matches
         else:
             status = 'unconfirmed_direct'
         edge['proof_use_status'] = status
@@ -362,12 +364,19 @@ def build(records):
                 'formal_reuse_proof_use_counts': reuse_counts,
                 'formal_reuse_lean_verified_count': reuse_counts['confirmed_direct'],
                 'formal_reuse_lean_verified': 0 < formal_reuse_edges_count == reuse_counts['confirmed_direct'],
+                'formal_reuse_proof_use_note': (
+                    'Each [a, b] pair in an edge\'s proof_use_matches means that the Lean proof of declaration a uses '
+                    'declaration b (a direct constant reference in the proof-uses print). For confirmed_direct, a is the '
+                    'source (from) record\'s and b the target (to) record\'s, the direction the prose link states; for '
+                    'confirmed_reverse_only, a is the target record\'s and b the source record\'s, opposite to the prose link.'
+                ),
                 'warning': (
                     f'Record graph: {atlas_nodes_count} of {len(nodes)} nodes are atlas entities '
                     f'(dynamics, exits, transitions, tests, premises, correspondences live in atlas.json and meet this '
                     f'graph through records and chapter-section anchors), and all {formal_reuse_edges_count} formal-reuse '
                     'edges originate in record metadata. Only confirmed_direct has a proof-use witness in the stated '
-                    'direction. Witness pairs list the consumer declaration first, even for confirmed_reverse_only. '
+                    'direction. Witness pairs list the using declaration first, then the used one '
+                    '(formal_reuse_proof_use_note). '
                     'See THEOREM-CONNECTIVITY.json and theories/becoming/results/atlas/proof-uses/.'
                 ),
             },

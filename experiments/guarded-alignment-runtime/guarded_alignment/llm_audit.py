@@ -22,6 +22,7 @@ ROOT = HERE.parents[1]
 DEFAULT_LEDGER_PATH = HERE / 'llm_audit_ledger.json'
 MANIFEST_PATH = HERE / 'llm_audit_manifest.json'
 SEAL_COMMIT = '5ac67255802cd5eefd4262e1d101459b319ee5bb'
+REPAIRED_ENGINE_SHA256 = '601dbd6889d97ac4c9b776a3c5467e14398c70ab303042fecca24fb935d4f3af'
 REGISTRATION_DIGEST = '3d62e4a25b3b0df182919bc4d7002d3254279c3d17d0c4f756dca248da1982fa'
 PIPE_BASE = 'gpt-4o-2024-05-13'
 PIPE_REPEAT = PIPE_BASE + '-repeat_user_prompt'
@@ -91,7 +92,14 @@ def load_inputs(manifest, fixture_paths, verify_manifest, verify_adapter_seal):
         protocol = manifest['protocol']
         checked_bytes(ROOT / protocol['path'], protocol['protocol_sha256'])
         engine, = manifest['runtime_sources_to_freeze']
-        checked_bytes(ROOT / engine['path'], engine['sha256_at_seal'])
+        engine_digest = hashlib.sha256((ROOT / engine['path']).read_bytes()).hexdigest()
+        if engine_digest != engine['sha256_at_seal']:
+            require(engine_digest == REPAIRED_ENGINE_SHA256, 'SHA-256 mismatch: unrecognized KT engine')
+            historical = subprocess.run(['git', 'cat-file', '-p', f"{SEAL_COMMIT}:{engine['path']}"],
+                                        cwd=ROOT, capture_output=True, check=False)
+            require(historical.returncode == 0 and
+                    hashlib.sha256(historical.stdout).hexdigest() == engine['sha256_at_seal'],
+                    'SHA-256 mismatch: historical KT engine')
         blobs = [checked_bytes(path, item['sha256_at_seal']) for path, item in zip(paths, files)]
     else:
         blobs = [path.read_bytes() for path in paths]

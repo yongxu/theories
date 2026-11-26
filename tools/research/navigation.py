@@ -241,20 +241,75 @@ def span(time):
 
 FIRST_SCREEN_FIELD = re.compile(r'\{\{([a-z]+):([^}]*)\}\}')
 SCREEN_TIME = '{{time:screen}}'
+LIVE_METRIC_KINDS = ('lean', 'periphery', 'runtime', 'atlas')
+
+
+def figure_field(kind, arg, records, source, root=ROOT):
+    """The figure a `{{count:ARG}}`, `{{tests:ARG}}` or live-metric (`{{lean:KEY}}`, `{{periphery:KEY}}`,
+    `{{runtime:KEY}}`, `{{atlas:KEY}}`) field stands for, filled at render so that no figure is copied; None for a field
+    of another kind. `{{count:registered}}` is the number of registered results and `{{count:STATUS}}` the number with
+    that status; `{{tests:ARG}}` is a count of the tests naming a thesis, by tests_page.screen_count (total, a class,
+    unrun, ran, other); a live-metric field is live_metrics.metric. `source`, the configuration key of the file the
+    field is in, names it in errors."""
+    if kind == 'count':
+        if arg == 'registered':
+            return str(len(records))
+        if arg not in STATUS_TEXT:
+            raise ValueError(source + ' names an unknown status: ' + arg)
+        return str(sum(r['status'] == arg for r in records))
+    if kind == 'tests':
+        from tools.research import tests_page  # it imports this module
+        try:
+            return str(tests_page.screen_count(arg, root))
+        except tests_page.UnknownCount as e:
+            raise ValueError(source + ' ' + str(e)) from None  # an Unreadable names the data itself
+    if kind in LIVE_METRIC_KINDS:
+        from tools.research import live_metrics
+        try:
+            return live_metrics.metric(kind, arg, root)
+        except ValueError as e:
+            raise ValueError(source + ' ' + str(e)) from None
+    return None
+
+
+def fill_figures(text, records, source, root=ROOT):
+    """`text` with each figure field filled (figure_field); a field of any other form left in it is an error."""
+    def fill(m):
+        value = figure_field(*m.groups(), records, source, root)
+        if value is None:
+            raise ValueError(source + ' has an unknown field: ' + m.group(0))
+        return value
+    filled = FIRST_SCREEN_FIELD.sub(fill, text)
+    if '{{' in filled:
+        raise ValueError(source + ' has a malformed field: ' + filled.split('{{', 1)[1][:40])
+    return filled
+
+
+def readme_repository(records, destination, config=None, root=ROOT):
+    """The repository section of README and the brief: the readme_repository file, its links adapted to `destination`
+    and its figure fields filled (fill_figures); the file itself keeps the fields."""
+    repository = markdown_file('readme_repository', destination, config, root)
+    return fill_figures(repository, records, 'readme_repository', root) if repository else repository
 
 
 def timed_paths(config=None, root=ROOT):
-    """The files the first screen's `{{time:PATH}}` and live-metric fields name, which README depends on as it does on
-    its readme_* files (the render's input snapshot holds them)."""
+    """The files the first screen's `{{time:PATH}}` fields and the live-metric fields of the first screen and the
+    repository section name, which README depends on as it does on its readme_* files (the render's input snapshot
+    holds them)."""
     from tools.research import live_metrics
-    configured = (read(CONFIG) if config is None else config).get('readme_first_screen')
-    p = root / configured if isinstance(configured, str) else None
-    if p is None or not p.is_file():
-        return []
-    fields = FIRST_SCREEN_FIELD.findall(p.read_text())
-    paths = [root / arg for kind, arg in fields
-             if kind == 'time' and arg not in ('screen', 'opening', 'notes')]
-    if any(kind in live_metrics.PROVIDERS for kind, _ in fields):
+    config = read(CONFIG) if config is None else config
+    paths, live = [], False
+    for key in ('readme_first_screen', 'readme_repository'):
+        configured = config.get(key)
+        p = root / configured if isinstance(configured, str) else None
+        if p is None or not p.is_file():
+            continue
+        fields = FIRST_SCREEN_FIELD.findall(p.read_text())
+        if key == 'readme_first_screen':
+            paths += [root / arg for kind, arg in fields
+                      if kind == 'time' and arg not in ('screen', 'opening', 'notes')]
+        live = live or any(kind in live_metrics.PROVIDERS for kind, _ in fields)
+    if live:
         paths.extend(live_metrics.input_paths(root))
     return paths
 
@@ -268,8 +323,8 @@ def first_screen(records, opening, config=None, root=ROOT, above='', below=''):
     navigation and status), the file with its own time filled in (where filling it in moves the time back and forth, the
     longer) and `below` (the ways in, which stand before the opening's heading); `{{count:registered}}` is the number of
     registered results and `{{count:STATUS}}` the number with that status; `{{tests:ARG}}` is a count of the tests naming a thesis, by tests_page.screen_count (total, a class, unrun, ran,
-    other), which README.zh.md's fields share. A field of no such
-    form left in the file is an error."""
+    other), which README.zh.md's fields share; these and the live-metric fields are figure_field's, which the repository
+    section shares (readme_repository). A field of no such form left in the file is an error."""
     lead = markdown_file('readme_first_screen', 'README.md', config, root)
     if not lead:
         return lead
@@ -277,24 +332,9 @@ def first_screen(records, opening, config=None, root=ROOT, above='', below=''):
 
     def fill(m):
         kind, arg = m.groups()
-        if kind == 'count':
-            if arg == 'registered':
-                return str(len(records))
-            if arg not in STATUS_TEXT:
-                raise ValueError('readme_first_screen names an unknown status: ' + arg)
-            return str(sum(r['status'] == arg for r in records))
-        if kind == 'tests':
-            from tools.research import tests_page  # it imports this module
-            try:
-                return str(tests_page.screen_count(arg, root))
-            except tests_page.UnknownCount as e:
-                raise ValueError('readme_first_screen ' + str(e)) from None  # an Unreadable names the data itself
-        if kind in ('lean', 'periphery', 'runtime', 'atlas'):
-            from tools.research import live_metrics
-            try:
-                return live_metrics.metric(kind, arg, root)
-            except ValueError as e:
-                raise ValueError('readme_first_screen ' + str(e)) from None
+        figure = figure_field(kind, arg, records, 'readme_first_screen', root)
+        if figure is not None:
+            return figure
         if kind == 'time':
             if arg == 'screen':
                 return m.group(0)
@@ -378,7 +418,7 @@ def validate_goals(records):
         opening = None
     for check in (lambda: featured_results(records), lambda: conditional_results(records), lambda: research_goals(goal_records),
                   lambda: opening is None or first_screen(records, opening), lambda: markdown_file('readme_lead', 'README.md'),
-                  lambda: markdown_file('readme_repository', 'README.md'),
+                  lambda: readme_repository(records, 'README.md'),
                   open_question_links):
         try:
             check()
@@ -924,7 +964,7 @@ def render_views(records):
         if kind in ('home', 'brief'):
             if kind == 'brief':
                 lines += ['Canonical entry: ' + link(CANONICAL, path, 'The Theory of Becoming') + ', the overview, which states the theory in one account and leads to the eight chapters (' + link(CHAPTERS + '/01-ROOT.md', path, 'the root') + ' first, ' + link(CHAPTERS + '/08-METHOD.md', path, 'method') + ' last), each result stated once in its home section; ' + link(THEORY + '/ONE-PAGE.md', path, 'the one page') + ' says it in a page. ' + link('_process/BECOMING-WORKBOARD.md', path, 'The work board') + ' holds claims and the landing queue.', '']
-            repository = markdown_file('readme_repository', path, config)
+            repository = readme_repository(records, path, config)
             if repository:
                 lines += [repository, '']
         if kind == 'register':

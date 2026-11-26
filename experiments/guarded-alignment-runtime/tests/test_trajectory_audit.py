@@ -49,6 +49,25 @@ class TestTrajectoryAudit(unittest.TestCase):
                 for step in result.steps:
                     self.assertTrue(all(math.isfinite(value) for value in (step.factor, step.e_value, step.max_e)))
 
+        with self.subTest(boundary="exactly four"):
+            result = VilleEProcess(alpha="1/4").run_betting_kt([1], p0="1/8")
+            self.assertTrue(result.refuted)
+            self.assertEqual(result.e_value, 4.0)
+            self.assertEqual(result.refuted_at, 1)
+
+        with self.subTest(boundary="just below thirty-one"):
+            result = VilleEProcess(alpha="1/31").run_betting_kt([1], p0=0.01612903225806452)
+            self.assertFalse(result.refuted)
+            self.assertLess(result.e_value, 31.0)
+            self.assertIsNone(result.refuted_at)
+
+        with self.subTest(boundary="subnormal null"):
+            result = VilleEProcess(alpha="1/20").run_betting_kt([0, 1], p0=tiny)
+            self.assertTrue(result.refuted)
+            self.assertEqual(result.refuted_at, 2)
+            self.assertFalse(math.isnan(result.e_value))
+            json.dumps(result.to_dict(include_steps=True), allow_nan=False)
+
     def test_exact_ville_bound_holds_dyadic_and_kt(self) -> None:
         for method in ("dyadic", "kt"):
             with self.subTest(method=method):

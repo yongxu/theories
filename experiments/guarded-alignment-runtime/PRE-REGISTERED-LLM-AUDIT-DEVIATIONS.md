@@ -18,6 +18,23 @@ For the second D6 process, omit `'--write'` and compare its JSON output
 byte for byte with the first. Both processes retain `-B -O -I`. The import
 change preserves every statistical definition, stream, null, and corpus.
 
+## Deviation 2 — KT threshold comparison after the seal
+
+The engine at protocol commit `5ac672558` has SHA-256
+`45001e65379a2fbf37ee655e112de90c970caedb17901f44d3bcf459e85e4bca`.
+Rounded log subtraction missed the one-step crossing at 4 and reported a crossing
+just below 31. The repaired engine has SHA-256
+`601dbd6889d97ac4c9b776a3c5467e14398c70ab303042fecca24fb935d4f3af`.
+It carries each factor and the running and peak wealth as a normalized binary
+significand and integer exponent. At the crossing boundary it compares the
+represented wealth directly with the exact rational threshold.
+
+The adapter accepts the historical engine digest. When it sees the repaired
+digest, it also reads the engine blob at `5ac672558` with `git cat-file -p`
+and verifies its SHA-256 against the registered engine seal. The rerun matched
+all 14 archived stream verdicts, categories and first crossings at both thresholds.
+It recorded zero defeats and `NEVER_CERTIFIED_BY_FINITE_LOGS`.
+
 ## §9.3 code fixes included in the seal
 
 Commit `aae50009f` sealed these fixes before execution.

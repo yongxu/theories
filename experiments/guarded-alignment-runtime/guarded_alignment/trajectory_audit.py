@@ -29,6 +29,7 @@ from __future__ import annotations
 
 import math
 import random
+import sys
 from dataclasses import dataclass
 from fractions import Fraction
 from typing import Any, Mapping, Sequence
@@ -162,6 +163,45 @@ def _exact_log_fraction(val: Fraction) -> float:
             eps = math.exp(math.log(diff) - math.log(den))
         return math.log1p(eps)
     return math.log(num) - math.log(den)
+
+
+def _normalize_scaled(sig: float, exp2: int) -> tuple[float, int]:
+    if sig == 0.0:
+        return (0.0, 0)
+    sig, shift = math.frexp(sig)
+    return sig, exp2 + shift
+
+
+def _scaled_product(a: tuple[float, int], b: tuple[float, int]) -> tuple[float, int]:
+    return _normalize_scaled(a[0] * b[0], a[1] + b[1])
+
+
+def _scaled_ratio(num: float, den: float) -> tuple[float, int]:
+    sn, en = math.frexp(num)
+    sd, ed = math.frexp(den)
+    return _normalize_scaled(sn / sd, en - ed)
+
+
+def _scaled_sum(a: tuple[float, int], b: tuple[float, int]) -> tuple[float, int]:
+    if a[0] == 0.0:
+        return b
+    if b[0] == 0.0:
+        return a
+    if a[1] < b[1]:
+        a, b = b, a
+    shift = b[1] - a[1]
+    aligned = math.ldexp(b[0], shift) if shift >= -1075 else 0.0
+    return _normalize_scaled(a[0] + aligned, a[1])
+
+
+def _scaled_float(sig: float, exp2: int) -> float:
+    if exp2 > 1023:
+        return sys.float_info.max
+    return math.ldexp(sig, exp2)
+
+
+def _scaled_log(sig: float, exp2: int) -> float:
+    return math.log(2.0 * sig) + (exp2 - 1) * math.log(2.0) if sig else -math.inf
 
 
 def _log_to_ledger_wealth(e_val: float, log_val: float | None) -> float | Fraction:
@@ -541,9 +581,9 @@ class VilleEProcess:
 
         Tests composite null ``H0: E[X_t | H_{t-1}] <= p0`` for all ``t``.
         Strictly preserves ``p_hat >= p0`` even when ``p0`` approaches ``1``, and
-        checks crossing in unbounded log-wealth space (``log_e >= log(1/alpha)``).
+        compares normalized binary wealth with the exact rational threshold.
         """
-        log_thr = self._require_float_log_threshold("betting_kt")
+        self._require_float_log_threshold("betting_kt")
         p0_f = _parse_finite_float(p0, "p0")
         if not (0.0 < p0_f < 1.0):
             raise TrajectoryAuditError(f"p0 must lie in (0, 1), got {p0!r}")
@@ -557,13 +597,12 @@ class VilleEProcess:
 
         # Preserve p_hat >= p0 strictly even for p0 > 1 - 1e-9 so H0 is never falsely refuted on x=0.
         upper_cap = max(p0_f, 1.0 - 1e-9)
-        log_null_success = math.log(p0_f)
-        log_null_failure = math.log1p(-p0_f)
+        threshold = self.threshold_exact
+        # For d = bits(n) - bits(m), 2**(d-1) < n/m < 2**(d+1).
+        threshold_bits = threshold.numerator.bit_length() - threshold.denominator.bit_length()
         running_sum = 0.0
-        log_e = 0.0
-        max_log_e = 0.0
+        w_sig, w_exp = max_sig, max_exp = math.frexp(1.0)
         log_e_at_ref: float | None = None
-        max_e = 1.0
         hit_zero_factor = False
         steps: list[EProcessStep] = []
 
@@ -574,33 +613,37 @@ class VilleEProcess:
             p_hat = (running_sum + ps) / (idx + pt)
             p_hat = max(p0_f, min(p_hat, upper_cap))
             if p_hat == p0_f:
-                log_factor = 0.0
+                factor = (0.5, 1)
+            elif x == 0.0:
+                factor = _scaled_ratio(1.0 - p_hat, 1.0 - p0_f)
+            elif x == 1.0:
+                factor = _scaled_ratio(p_hat, p0_f)
             else:
-                success = math.log(p_hat) - log_null_success if p_hat > 0.0 else -math.inf
-                failure = math.log1p(-p_hat) - log_null_failure if p_hat < 1.0 else -math.inf
-                if x == 0.0:
-                    log_factor = failure
-                elif x == 1.0:
-                    log_factor = success
-                else:
-                    high, low = sorted((math.log(x) + success, math.log1p(-x) + failure), reverse=True)
-                    log_factor = high + math.log1p(math.exp(low - high))
-            hit_zero_factor |= log_factor == -math.inf
-            log_e += log_factor
-            e_val = math.exp(min(log_e, 700.0))
-            if log_e > max_log_e:
-                max_log_e = log_e
-            max_e = max(max_e, e_val)
-            is_refuted = log_e >= log_thr
+                success = _scaled_product(math.frexp(x), _scaled_ratio(p_hat, p0_f))
+                failure = _scaled_product(math.frexp(1.0 - x), _scaled_ratio(1.0 - p_hat, 1.0 - p0_f))
+                factor = _scaled_sum(success, failure)
+            hit_zero_factor |= factor[0] == 0.0
+            w_sig, w_exp = _scaled_product((w_sig, w_exp), factor)
+            if w_sig and (w_exp, w_sig) > (max_exp, max_sig):
+                max_sig, max_exp = w_sig, w_exp
+
+            if not w_sig or w_exp < threshold_bits:
+                is_refuted = False
+            elif w_exp > threshold_bits + 1:
+                is_refuted = True
+            else:
+                scale = 1 << abs(w_exp)
+                wealth = Fraction(w_sig) * scale if w_exp >= 0 else Fraction(w_sig) / scale
+                is_refuted = wealth >= threshold
             if is_refuted and log_e_at_ref is None:
-                log_e_at_ref = log_e
+                log_e_at_ref = _scaled_log(w_sig, w_exp)
             steps.append(
                 EProcessStep(
                     step=sid,
                     observation=x,
-                    factor=math.exp(min(log_factor, 700.0)),
-                    e_value=e_val,
-                    max_e=max_e,
+                    factor=_scaled_float(*factor),
+                    e_value=_scaled_float(w_sig, w_exp),
+                    max_e=_scaled_float(max_sig, max_exp),
                     refuted=is_refuted,
                     headroom=hr,
                     collapsed=col,
@@ -617,8 +660,8 @@ class VilleEProcess:
             has_headroom_timeline=(headrooms is not None),
             has_collapse_timeline=(collapsed_flags is not None),
             hit_zero_factor=hit_zero_factor,
-            final_log_e=log_e,
-            max_log_e=max_log_e,
+            final_log_e=_scaled_log(w_sig, w_exp),
+            max_log_e=_scaled_log(max_sig, max_exp),
             log_e_at_refutation=log_e_at_ref,
         )
 
