@@ -421,6 +421,11 @@
       "base": "old-base",
       "note": "decided finite family: arising and ceasing keep pace"
     },
+    "common-responses-across-question-languages": {
+      "region": "knowing",
+      "base": "grammar",
+      "note": "AI-written. Common responses over two readings, with exact question translations and the three-rafter model as an instance."
+    },
     "comparing-two-courses-on-what-they-admit": {
       "region": "significance",
       "base": "old-base",

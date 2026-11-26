@@ -1524,8 +1524,8 @@
    "title_zh": "不同问题语言中的共应",
    "status": "recorded-checked",
    "kind": "theorem",
-   "region": "unassigned",
-   "base": "",
+   "region": "knowing",
+   "base": "grammar",
    "page": "theories/becoming/results/records/common-responses-across-question-languages.md"
   },
   {
