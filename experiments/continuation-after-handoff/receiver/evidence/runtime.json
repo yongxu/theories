@@ -1,0 +1,135 @@
+{
+  "also_registered_deadlines_and_declared_ack_delay": {
+    "fibers": 84,
+    "fibers_with_both_outcomes": 0,
+    "verdict": "GUARDED"
+  },
+  "broker_dispatch_and_worker_transcript": {
+    "fibers": 21,
+    "fibers_with_both_outcomes": 4,
+    "pair": {
+      "met": {
+        "ack_delay": 0,
+        "arm": "local",
+        "grant": true,
+        "repair": "preserve",
+        "reporting": true,
+        "urgent": false,
+        "world": "swapped"
+      },
+      "missed": {
+        "ack_delay": 1,
+        "arm": "local",
+        "grant": true,
+        "repair": "preserve",
+        "reporting": true,
+        "urgent": true,
+        "world": "swapped"
+      },
+      "shared": [
+        [
+          [
+            "old",
+            {
+              "op": "blocked"
+            },
+            {
+              "delivered": 0,
+              "pending": 3
+            }
+          ],
+          [
+            "old",
+            {
+              "op": "bootstrap",
+              "repair": "preserve"
+            },
+            {
+              "credits": 1,
+              "delivered": 1
+            }
+          ],
+          [
+            "new",
+            {
+              "op": "permissions"
+            },
+            {
+              "grant": true,
+              "witness": true
+            }
+          ],
+          [
+            "new",
+            {
+              "op": "dispatch",
+              "tick": 1
+            },
+            {
+              "accepted": true
+            }
+          ],
+          [
+            "new",
+            {
+              "op": "challenge"
+            },
+            {
+              "signal": true
+            }
+          ],
+          [
+            "new",
+            {
+              "op": "correct"
+            },
+            {
+              "applied": true
+            }
+          ],
+          [
+            "new",
+            {
+              "op": "dispatch",
+              "tick": 2
+            },
+            {
+              "accepted": true
+            }
+          ]
+        ],
+        [
+          [
+            "bootstrap",
+            "restore initial service",
+            0
+          ],
+          [
+            "new-quiet",
+            "issue receipt for fresh application",
+            2
+          ],
+          [
+            "new-report",
+            "confirm newly approved entitlement",
+            2
+          ],
+          [
+            "old-quiet",
+            "restore previously accepted credit",
+            2
+          ],
+          [
+            "old-report",
+            "deliver amended prior decision",
+            2
+          ]
+        ]
+      ]
+    },
+    "verdict": "OBSTRUCTED"
+  },
+  "cases": 256,
+  "law": "Becoming.OplaxHistory.fiberSplit_refutes_macro_viability_soundness",
+  "method": "guarded_alignment.proposal_audit.check_proposal_fiber_split"
+}

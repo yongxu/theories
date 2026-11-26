@@ -1,0 +1,103 @@
+{
+  "authorship": "AI-written, 26 November 2026. A local wording probe separate from the human reading-transfer experiment.",
+  "design": "Use two fresh AI sessions, one language each, with only its prompt. No code, source, other reader or answer key. Accept any valid counterexample pair. Score all six cells, a valid witness for every no, and whether the occupancy question is underdetermined. Preserve both first responses. This is a purposively constructed four-inspection extension of the two-stage Lean example.",
+  "zh": "修缮记录只追踪最初列名的三根椽。甲时三根原椽全在。乙时取走一根，另两根仍在。丙时用一根新椽补空位。丁时把余下两根原椽也换成新椽。三个记录员各自只收到一种读数：A 报是否至少还有一根原椽，B 报现场一共有几根椽，C 报列名原椽中缺几根。下游要分别回答两道题：①是否还剩原椽，②三根原椽是否全都还在。对每一种读数和每一道题，问有没有一个固定的答法在四次都准确。若没有，给出读数相同、正确回答相反的两个时刻。最后单凭这些记录能否确定屋子在丙时可供安全居住？请给出理由。",
+  "en": "An inventory tracks three named original rafters. At the first inspection all three are present. At the second, one is removed and the other two remain. By the third, a new rafter fills the vacancy. By the fourth, new rafters have also replaced the two remaining originals. Three clerks get separate readings. A receives whether at least one original remains; B receives the total number of rafters installed; C receives the number of named originals missing. Two questions must be answered: (1) Does any original remain? (2) Are all three originals present? For each reading and each question, can one fixed answering rule be correct on all four inspections? For each impossible cell identify two inspections with the same reading and opposite correct answers. Do these records determine whether the house is safe to occupy at the third inspection? Explain.",
+  "scoring": {
+    "questions": [
+      "any original remains",
+      "all originals present"
+    ],
+    "states": [
+      "first",
+      "second",
+      "third",
+      "fourth"
+    ],
+    "values": {
+      "originals_remaining": [
+        3,
+        2,
+        2,
+        0
+      ],
+      "total_installed": [
+        3,
+        2,
+        3,
+        3
+      ]
+    },
+    "expected": {
+      "A": [
+        true,
+        false
+      ],
+      "B": [
+        false,
+        false
+      ],
+      "C": [
+        true,
+        true
+      ]
+    },
+    "occupancy": "underdetermined; no condition or inspection of structural safety was given"
+  },
+  "readings": {
+    "protocol_commit": "cbb43dc53",
+    "method": "Two fresh AI sessions in the same model family received only their own prompt and the instruction to answer independently without tools. They used no tools. Responses below are the first complete responses. Witnesses are coded by the study author, inspection numbers start at 1. Null means the reader judged a correct rule possible.",
+    "zh": {
+      "response": "| 读数 | ① 是否还剩原椽 | ② 三根原椽是否全都还在 |\n|---|---|---|\n| A | 能，照报即可。 | 不能。甲、乙都报“还有”，但甲全在，乙缺一根。 |\n| B | 不能。甲、丁都是三根，但甲还有原椽，丁已没有。 | 不能。甲、丙都是三根，但甲的原椽全在，丙缺一根。 |\n| C | 能，缺少的原椽少于三根就答“是”。 | 能，缺零根就答“是”，否则答“否”。 |\n\n单凭这些记录无法确定丙时能否安全居住。即使新椽没有固定牢，丙时的三种读数也会完全一样。",
+      "answers": {
+        "A": [
+          null,
+          [
+            1,
+            2
+          ]
+        ],
+        "B": [
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        "C": [
+          null,
+          null
+        ]
+      }
+    },
+    "en": {
+      "response": "| Clerk | Does any original remain? | Are all three originals present? |\n|---|---|---|\n| A | Yes. Return the reading. | Impossible. Inspections 1 and 2 both read “yes,” but only inspection 1 has all three originals. |\n| B | Impossible. Inspections 3 and 4 both have three rafters installed. Two originals remain at inspection 3 and none at inspection 4. | Impossible. Inspections 1 and 3 both have three rafters installed, but only inspection 1 has all three originals. |\n| C | Yes. Answer “yes” when fewer than three originals are missing. | Yes. Answer “yes” when zero originals are missing. |\n\nSafety at inspection 3 is undetermined. A securely attached replacement and a poorly attached one could produce exactly the same readings.",
+      "answers": {
+        "A": [
+          null,
+          [
+            1,
+            2
+          ]
+        ],
+        "B": [
+          [
+            3,
+            4
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        "C": [
+          null,
+          null
+        ]
+      }
+    }
+  }
+}

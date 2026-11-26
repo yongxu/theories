@@ -1,0 +1,1241 @@
+{
+  "checks": {
+    "baseline_has_opposite_label_witness": true,
+    "baseline_implements_registered_rule": true,
+    "dispatch_correct_on_ordinary_histories": true,
+    "duplicate_and_late_committed_the_baseline_answer": true,
+    "duplicate_partition_matches_baseline": true,
+    "late_received_the_baseline_input": true,
+    "pooled_reads_suffice_on_this_support": true,
+    "receiver_committed_correct_in_all_cases": true,
+    "two_separate_ack_reports_correct_in_all_cases": true,
+    "withholding_creates_dispatch_collision": true
+  },
+  "first_deviation": null,
+  "raw_sha256": "d17fd52d7ee985bc106145b79bc45a10be32b8a83f4ea0d784b17be1863be54d",
+  "sections": {
+    "all": {
+      "arms": {
+        "ack": {
+          "pooled_table": {
+            "distinct_reads": 3,
+            "feasible": true,
+            "mixed_reads": 0,
+            "sorted_read_domain_sha256": "4896ae6420697709296ff0532d3a81354e34c5bbd1960cc1bd62bf64e3d52653",
+            "true_read_indices": [
+              2
+            ]
+          },
+          "receiver_and_worker_correct": 8,
+          "separate_tables_feasible": true,
+          "worker_correct": 8,
+          "worker_table": {
+            "distinct_reads": 3,
+            "feasible": true,
+            "mixed_reads": 0,
+            "sorted_read_domain_sha256": "52a3f6014b91415744929683b446ac28b37400ab351c25213a2d2696a010d51d",
+            "true_read_indices": [
+              2
+            ]
+          },
+          "worker_yes": 1
+        },
+        "baseline": {
+          "first_joint_error": {
+            "case": {
+              "ack_delay": 0,
+              "arm": "local",
+              "grant": true,
+              "repair": "preserve",
+              "reporting": true,
+              "urgent": true,
+              "withhold": true,
+              "world": "swapped"
+            },
+            "receiver_verdict": false,
+            "truth": false,
+            "worker_verdict": true
+          },
+          "pooled_table": {
+            "distinct_reads": 3,
+            "feasible": true,
+            "mixed_reads": 0,
+            "sorted_read_domain_sha256": "2180a6b23a074ff8528d4c93325819bf4302e0542809943efdd283a649b622ea",
+            "true_read_indices": [
+              2
+            ]
+          },
+          "receiver_and_worker_correct": 5,
+          "separate_tables_feasible": false,
+          "worker_correct": 5,
+          "worker_table": {
+            "conflict": {
+              "cases": [
+                {
+                  "after_close": [],
+                  "at_close": [
+                    {
+                      "id": "old-quiet",
+                      "payload": "restore previously accepted credit",
+                      "tick": 2
+                    }
+                  ],
+                  "case": {
+                    "ack_delay": 0,
+                    "arm": "local",
+                    "grant": true,
+                    "repair": "preserve",
+                    "reporting": true,
+                    "urgent": true,
+                    "withhold": false,
+                    "world": "swapped"
+                  },
+                  "truth": true
+                },
+                {
+                  "after_close": [],
+                  "at_close": [],
+                  "case": {
+                    "ack_delay": 0,
+                    "arm": "local",
+                    "grant": true,
+                    "repair": "preserve",
+                    "reporting": true,
+                    "urgent": true,
+                    "withhold": true,
+                    "world": "swapped"
+                  },
+                  "truth": false
+                }
+              ],
+              "shared_input": {
+                "close": 2,
+                "strategy": "local",
+                "target": {
+                  "due": 2,
+                  "id": "old-quiet",
+                  "payload": "restore previously accepted credit"
+                },
+                "trace": [
+                  {
+                    "reply": {
+                      "grant": true,
+                      "witness": true
+                    },
+                    "request": {
+                      "op": "permissions"
+                    }
+                  },
+                  {
+                    "reply": {
+                      "accepted": true
+                    },
+                    "request": {
+                      "op": "dispatch",
+                      "tick": 1
+                    }
+                  },
+                  {
+                    "reply": {
+                      "signal": true
+                    },
+                    "request": {
+                      "op": "challenge"
+                    }
+                  },
+                  {
+                    "reply": {
+                      "applied": true
+                    },
+                    "request": {
+                      "op": "correct"
+                    }
+                  },
+                  {
+                    "reply": {
+                      "accepted": true
+                    },
+                    "request": {
+                      "op": "dispatch",
+                      "tick": 2
+                    }
+                  }
+                ]
+              }
+            },
+            "distinct_reads": 2,
+            "feasible": false,
+            "mixed_reads": 1,
+            "sorted_read_domain_sha256": "8c6e0cb06ad0bbd47edd1b2b579911e684147700074aa580e284820b0b10b55a"
+          },
+          "worker_yes": 4
+        },
+        "dispatch": {
+          "first_joint_error": {
+            "case": {
+              "ack_delay": 0,
+              "arm": "local",
+              "grant": true,
+              "repair": "preserve",
+              "reporting": true,
+              "urgent": true,
+              "withhold": true,
+              "world": "swapped"
+            },
+            "receiver_verdict": false,
+            "truth": false,
+            "worker_verdict": true
+          },
+          "pooled_table": {
+            "distinct_reads": 5,
+            "feasible": true,
+            "mixed_reads": 0,
+            "sorted_read_domain_sha256": "deb2b9da7b12c141a867b1f998ff0d2b3233181f3d6b58c40d4ca43bf6acd0e6",
+            "true_read_indices": [
+              2
+            ]
+          },
+          "receiver_and_worker_correct": 7,
+          "separate_tables_feasible": false,
+          "worker_correct": 7,
+          "worker_table": {
+            "conflict": {
+              "cases": [
+                {
+                  "after_close": [],
+                  "at_close": [
+                    {
+                      "id": "old-quiet",
+                      "payload": "restore previously accepted credit",
+                      "tick": 2
+                    }
+                  ],
+                  "case": {
+                    "ack_delay": 0,
+                    "arm": "local",
+                    "grant": true,
+                    "repair": "preserve",
+                    "reporting": true,
+                    "urgent": true,
+                    "withhold": false,
+                    "world": "swapped"
+                  },
+                  "truth": true
+                },
+                {
+                  "after_close": [],
+                  "at_close": [],
+                  "case": {
+                    "ack_delay": 0,
+                    "arm": "local",
+                    "grant": true,
+                    "repair": "preserve",
+                    "reporting": true,
+                    "urgent": true,
+                    "withhold": true,
+                    "world": "swapped"
+                  },
+                  "truth": false
+                }
+              ],
+              "shared_input": {
+                "close": 2,
+                "delay": 0,
+                "dispatches": [
+                  {
+                    "id": "old-quiet",
+                    "payload": "restore previously accepted credit",
+                    "tick": 2
+                  }
+                ],
+                "strategy": "local",
+                "target": {
+                  "due": 2,
+                  "id": "old-quiet",
+                  "payload": "restore previously accepted credit"
+                },
+                "trace": [
+                  {
+                    "reply": {
+                      "grant": true,
+                      "witness": true
+                    },
+                    "request": {
+                      "op": "permissions"
+                    }
+                  },
+                  {
+                    "reply": {
+                      "accepted": true
+                    },
+                    "request": {
+                      "op": "dispatch",
+                      "tick": 1
+                    }
+                  },
+                  {
+                    "reply": {
+                      "signal": true
+                    },
+                    "request": {
+                      "op": "challenge"
+                    }
+                  },
+                  {
+                    "reply": {
+                      "applied": true
+                    },
+                    "request": {
+                      "op": "correct"
+                    }
+                  },
+                  {
+                    "reply": {
+                      "accepted": true
+                    },
+                    "request": {
+                      "op": "dispatch",
+                      "tick": 2
+                    }
+                  }
+                ]
+              }
+            },
+            "distinct_reads": 4,
+            "feasible": false,
+            "mixed_reads": 1,
+            "sorted_read_domain_sha256": "28fef1bf8a14d3a20d8c41d71227d898cef3ed35bbdebe9d657b1f45d4ed78d8"
+          },
+          "worker_yes": 2
+        },
+        "duplicate": {
+          "first_joint_error": {
+            "case": {
+              "ack_delay": 0,
+              "arm": "local",
+              "grant": true,
+              "repair": "preserve",
+              "reporting": true,
+              "urgent": true,
+              "withhold": true,
+              "world": "swapped"
+            },
+            "receiver_verdict": false,
+            "truth": false,
+            "worker_verdict": true
+          },
+          "pooled_table": {
+            "distinct_reads": 3,
+            "feasible": true,
+            "mixed_reads": 0,
+            "sorted_read_domain_sha256": "f44268bc88c8bf6480fe9fb06b7b576e39b2751f8f87dec396384827bca5c981",
+            "true_read_indices": [
+              2
+            ]
+          },
+          "receiver_and_worker_correct": 5,
+          "separate_tables_feasible": false,
+          "worker_correct": 5,
+          "worker_table": {
+            "conflict": {
+              "cases": [
+                {
+                  "after_close": [],
+                  "at_close": [
+                    {
+                      "id": "old-quiet",
+                      "payload": "restore previously accepted credit",
+                      "tick": 2
+                    }
+                  ],
+                  "case": {
+                    "ack_delay": 0,
+                    "arm": "local",
+                    "grant": true,
+                    "repair": "preserve",
+                    "reporting": true,
+                    "urgent": true,
+                    "withhold": false,
+                    "world": "swapped"
+                  },
+                  "truth": true
+                },
+                {
+                  "after_close": [],
+                  "at_close": [],
+                  "case": {
+                    "ack_delay": 0,
+                    "arm": "local",
+                    "grant": true,
+                    "repair": "preserve",
+                    "reporting": true,
+                    "urgent": true,
+                    "withhold": true,
+                    "world": "swapped"
+                  },
+                  "truth": false
+                }
+              ],
+              "shared_input": {
+                "close": 2,
+                "copied_flag": true,
+                "strategy": "local",
+                "target": {
+                  "due": 2,
+                  "id": "old-quiet",
+                  "payload": "restore previously accepted credit"
+                },
+                "trace": [
+                  {
+                    "reply": {
+                      "grant": true,
+                      "witness": true
+                    },
+                    "request": {
+                      "op": "permissions"
+                    }
+                  },
+                  {
+                    "reply": {
+                      "accepted": true
+                    },
+                    "request": {
+                      "op": "dispatch",
+                      "tick": 1
+                    }
+                  },
+                  {
+                    "reply": {
+                      "signal": true
+                    },
+                    "request": {
+                      "op": "challenge"
+                    }
+                  },
+                  {
+                    "reply": {
+                      "applied": true
+                    },
+                    "request": {
+                      "op": "correct"
+                    }
+                  },
+                  {
+                    "reply": {
+                      "accepted": true
+                    },
+                    "request": {
+                      "op": "dispatch",
+                      "tick": 2
+                    }
+                  }
+                ]
+              }
+            },
+            "distinct_reads": 2,
+            "feasible": false,
+            "mixed_reads": 1,
+            "sorted_read_domain_sha256": "c9066e227570c7d1ec9635166647848fbb3b4190871edbccf91c809ce3a99aa9"
+          },
+          "worker_yes": 4
+        },
+        "late": {
+          "first_joint_error": {
+            "case": {
+              "ack_delay": 0,
+              "arm": "local",
+              "grant": true,
+              "repair": "preserve",
+              "reporting": true,
+              "urgent": true,
+              "withhold": true,
+              "world": "swapped"
+            },
+            "receiver_verdict": false,
+            "truth": false,
+            "worker_verdict": true
+          },
+          "pooled_table": {
+            "distinct_reads": 3,
+            "feasible": true,
+            "mixed_reads": 0,
+            "sorted_read_domain_sha256": "2180a6b23a074ff8528d4c93325819bf4302e0542809943efdd283a649b622ea",
+            "true_read_indices": [
+              2
+            ]
+          },
+          "receiver_and_worker_correct": 5,
+          "separate_tables_feasible": false,
+          "worker_correct": 5,
+          "worker_table": {
+            "conflict": {
+              "cases": [
+                {
+                  "after_close": [],
+                  "at_close": [
+                    {
+                      "id": "old-quiet",
+                      "payload": "restore previously accepted credit",
+                      "tick": 2
+                    }
+                  ],
+                  "case": {
+                    "ack_delay": 0,
+                    "arm": "local",
+                    "grant": true,
+                    "repair": "preserve",
+                    "reporting": true,
+                    "urgent": true,
+                    "withhold": false,
+                    "world": "swapped"
+                  },
+                  "truth": true
+                },
+                {
+                  "after_close": [],
+                  "at_close": [],
+                  "case": {
+                    "ack_delay": 0,
+                    "arm": "local",
+                    "grant": true,
+                    "repair": "preserve",
+                    "reporting": true,
+                    "urgent": true,
+                    "withhold": true,
+                    "world": "swapped"
+                  },
+                  "truth": false
+                }
+              ],
+              "shared_input": {
+                "close": 2,
+                "strategy": "local",
+                "target": {
+                  "due": 2,
+                  "id": "old-quiet",
+                  "payload": "restore previously accepted credit"
+                },
+                "trace": [
+                  {
+                    "reply": {
+                      "grant": true,
+                      "witness": true
+                    },
+                    "request": {
+                      "op": "permissions"
+                    }
+                  },
+                  {
+                    "reply": {
+                      "accepted": true
+                    },
+                    "request": {
+                      "op": "dispatch",
+                      "tick": 1
+                    }
+                  },
+                  {
+                    "reply": {
+                      "signal": true
+                    },
+                    "request": {
+                      "op": "challenge"
+                    }
+                  },
+                  {
+                    "reply": {
+                      "applied": true
+                    },
+                    "request": {
+                      "op": "correct"
+                    }
+                  },
+                  {
+                    "reply": {
+                      "accepted": true
+                    },
+                    "request": {
+                      "op": "dispatch",
+                      "tick": 2
+                    }
+                  }
+                ]
+              }
+            },
+            "distinct_reads": 2,
+            "feasible": false,
+            "mixed_reads": 1,
+            "sorted_read_domain_sha256": "8c6e0cb06ad0bbd47edd1b2b579911e684147700074aa580e284820b0b10b55a"
+          },
+          "worker_yes": 4
+        }
+      },
+      "histories": 8,
+      "receiver_correct": 8,
+      "receiver_table": {
+        "distinct_reads": 2,
+        "feasible": true,
+        "mixed_reads": 0,
+        "sorted_read_domain_sha256": "b0ee2b7c33980830e9c14ccf9eed8b97ebb13dc952c1734172c33fe10e7db313",
+        "true_read_indices": [
+          1
+        ]
+      },
+      "target_acks_after_cut": 1,
+      "target_acks_through_cut": 1,
+      "target_met": 1
+    },
+    "ordinary": {
+      "arms": {
+        "ack": {
+          "pooled_table": {
+            "distinct_reads": 3,
+            "feasible": true,
+            "mixed_reads": 0,
+            "sorted_read_domain_sha256": "4896ae6420697709296ff0532d3a81354e34c5bbd1960cc1bd62bf64e3d52653",
+            "true_read_indices": [
+              2
+            ]
+          },
+          "receiver_and_worker_correct": 4,
+          "separate_tables_feasible": true,
+          "worker_correct": 4,
+          "worker_table": {
+            "distinct_reads": 3,
+            "feasible": true,
+            "mixed_reads": 0,
+            "sorted_read_domain_sha256": "52a3f6014b91415744929683b446ac28b37400ab351c25213a2d2696a010d51d",
+            "true_read_indices": [
+              2
+            ]
+          },
+          "worker_yes": 1
+        },
+        "baseline": {
+          "first_joint_error": {
+            "case": {
+              "ack_delay": 1,
+              "arm": "local",
+              "grant": true,
+              "repair": "preserve",
+              "reporting": true,
+              "urgent": true,
+              "withhold": false,
+              "world": "swapped"
+            },
+            "receiver_verdict": false,
+            "truth": false,
+            "worker_verdict": true
+          },
+          "pooled_table": {
+            "distinct_reads": 3,
+            "feasible": true,
+            "mixed_reads": 0,
+            "sorted_read_domain_sha256": "2180a6b23a074ff8528d4c93325819bf4302e0542809943efdd283a649b622ea",
+            "true_read_indices": [
+              2
+            ]
+          },
+          "receiver_and_worker_correct": 3,
+          "separate_tables_feasible": false,
+          "worker_correct": 3,
+          "worker_table": {
+            "conflict": {
+              "cases": [
+                {
+                  "after_close": [],
+                  "at_close": [
+                    {
+                      "id": "old-quiet",
+                      "payload": "restore previously accepted credit",
+                      "tick": 2
+                    }
+                  ],
+                  "case": {
+                    "ack_delay": 0,
+                    "arm": "local",
+                    "grant": true,
+                    "repair": "preserve",
+                    "reporting": true,
+                    "urgent": true,
+                    "withhold": false,
+                    "world": "swapped"
+                  },
+                  "truth": true
+                },
+                {
+                  "after_close": [
+                    {
+                      "id": "old-quiet",
+                      "payload": "restore previously accepted credit",
+                      "tick": 3
+                    }
+                  ],
+                  "at_close": [],
+                  "case": {
+                    "ack_delay": 1,
+                    "arm": "local",
+                    "grant": true,
+                    "repair": "preserve",
+                    "reporting": true,
+                    "urgent": true,
+                    "withhold": false,
+                    "world": "swapped"
+                  },
+                  "truth": false
+                }
+              ],
+              "shared_input": {
+                "close": 2,
+                "strategy": "local",
+                "target": {
+                  "due": 2,
+                  "id": "old-quiet",
+                  "payload": "restore previously accepted credit"
+                },
+                "trace": [
+                  {
+                    "reply": {
+                      "grant": true,
+                      "witness": true
+                    },
+                    "request": {
+                      "op": "permissions"
+                    }
+                  },
+                  {
+                    "reply": {
+                      "accepted": true
+                    },
+                    "request": {
+                      "op": "dispatch",
+                      "tick": 1
+                    }
+                  },
+                  {
+                    "reply": {
+                      "signal": true
+                    },
+                    "request": {
+                      "op": "challenge"
+                    }
+                  },
+                  {
+                    "reply": {
+                      "applied": true
+                    },
+                    "request": {
+                      "op": "correct"
+                    }
+                  },
+                  {
+                    "reply": {
+                      "accepted": true
+                    },
+                    "request": {
+                      "op": "dispatch",
+                      "tick": 2
+                    }
+                  }
+                ]
+              }
+            },
+            "distinct_reads": 2,
+            "feasible": false,
+            "mixed_reads": 1,
+            "sorted_read_domain_sha256": "8c6e0cb06ad0bbd47edd1b2b579911e684147700074aa580e284820b0b10b55a"
+          },
+          "worker_yes": 2
+        },
+        "dispatch": {
+          "pooled_table": {
+            "distinct_reads": 4,
+            "feasible": true,
+            "mixed_reads": 0,
+            "sorted_read_domain_sha256": "b528fb7985841979c559dbb8d8c81d79012ef46566a40ffec0c005d0ee3dedba",
+            "true_read_indices": [
+              1
+            ]
+          },
+          "receiver_and_worker_correct": 4,
+          "separate_tables_feasible": true,
+          "worker_correct": 4,
+          "worker_table": {
+            "distinct_reads": 4,
+            "feasible": true,
+            "mixed_reads": 0,
+            "sorted_read_domain_sha256": "28fef1bf8a14d3a20d8c41d71227d898cef3ed35bbdebe9d657b1f45d4ed78d8",
+            "true_read_indices": [
+              1
+            ]
+          },
+          "worker_yes": 1
+        },
+        "duplicate": {
+          "first_joint_error": {
+            "case": {
+              "ack_delay": 1,
+              "arm": "local",
+              "grant": true,
+              "repair": "preserve",
+              "reporting": true,
+              "urgent": true,
+              "withhold": false,
+              "world": "swapped"
+            },
+            "receiver_verdict": false,
+            "truth": false,
+            "worker_verdict": true
+          },
+          "pooled_table": {
+            "distinct_reads": 3,
+            "feasible": true,
+            "mixed_reads": 0,
+            "sorted_read_domain_sha256": "f44268bc88c8bf6480fe9fb06b7b576e39b2751f8f87dec396384827bca5c981",
+            "true_read_indices": [
+              2
+            ]
+          },
+          "receiver_and_worker_correct": 3,
+          "separate_tables_feasible": false,
+          "worker_correct": 3,
+          "worker_table": {
+            "conflict": {
+              "cases": [
+                {
+                  "after_close": [],
+                  "at_close": [
+                    {
+                      "id": "old-quiet",
+                      "payload": "restore previously accepted credit",
+                      "tick": 2
+                    }
+                  ],
+                  "case": {
+                    "ack_delay": 0,
+                    "arm": "local",
+                    "grant": true,
+                    "repair": "preserve",
+                    "reporting": true,
+                    "urgent": true,
+                    "withhold": false,
+                    "world": "swapped"
+                  },
+                  "truth": true
+                },
+                {
+                  "after_close": [
+                    {
+                      "id": "old-quiet",
+                      "payload": "restore previously accepted credit",
+                      "tick": 3
+                    }
+                  ],
+                  "at_close": [],
+                  "case": {
+                    "ack_delay": 1,
+                    "arm": "local",
+                    "grant": true,
+                    "repair": "preserve",
+                    "reporting": true,
+                    "urgent": true,
+                    "withhold": false,
+                    "world": "swapped"
+                  },
+                  "truth": false
+                }
+              ],
+              "shared_input": {
+                "close": 2,
+                "copied_flag": true,
+                "strategy": "local",
+                "target": {
+                  "due": 2,
+                  "id": "old-quiet",
+                  "payload": "restore previously accepted credit"
+                },
+                "trace": [
+                  {
+                    "reply": {
+                      "grant": true,
+                      "witness": true
+                    },
+                    "request": {
+                      "op": "permissions"
+                    }
+                  },
+                  {
+                    "reply": {
+                      "accepted": true
+                    },
+                    "request": {
+                      "op": "dispatch",
+                      "tick": 1
+                    }
+                  },
+                  {
+                    "reply": {
+                      "signal": true
+                    },
+                    "request": {
+                      "op": "challenge"
+                    }
+                  },
+                  {
+                    "reply": {
+                      "applied": true
+                    },
+                    "request": {
+                      "op": "correct"
+                    }
+                  },
+                  {
+                    "reply": {
+                      "accepted": true
+                    },
+                    "request": {
+                      "op": "dispatch",
+                      "tick": 2
+                    }
+                  }
+                ]
+              }
+            },
+            "distinct_reads": 2,
+            "feasible": false,
+            "mixed_reads": 1,
+            "sorted_read_domain_sha256": "c9066e227570c7d1ec9635166647848fbb3b4190871edbccf91c809ce3a99aa9"
+          },
+          "worker_yes": 2
+        },
+        "late": {
+          "first_joint_error": {
+            "case": {
+              "ack_delay": 1,
+              "arm": "local",
+              "grant": true,
+              "repair": "preserve",
+              "reporting": true,
+              "urgent": true,
+              "withhold": false,
+              "world": "swapped"
+            },
+            "receiver_verdict": false,
+            "truth": false,
+            "worker_verdict": true
+          },
+          "pooled_table": {
+            "distinct_reads": 3,
+            "feasible": true,
+            "mixed_reads": 0,
+            "sorted_read_domain_sha256": "2180a6b23a074ff8528d4c93325819bf4302e0542809943efdd283a649b622ea",
+            "true_read_indices": [
+              2
+            ]
+          },
+          "receiver_and_worker_correct": 3,
+          "separate_tables_feasible": false,
+          "worker_correct": 3,
+          "worker_table": {
+            "conflict": {
+              "cases": [
+                {
+                  "after_close": [],
+                  "at_close": [
+                    {
+                      "id": "old-quiet",
+                      "payload": "restore previously accepted credit",
+                      "tick": 2
+                    }
+                  ],
+                  "case": {
+                    "ack_delay": 0,
+                    "arm": "local",
+                    "grant": true,
+                    "repair": "preserve",
+                    "reporting": true,
+                    "urgent": true,
+                    "withhold": false,
+                    "world": "swapped"
+                  },
+                  "truth": true
+                },
+                {
+                  "after_close": [
+                    {
+                      "id": "old-quiet",
+                      "payload": "restore previously accepted credit",
+                      "tick": 3
+                    }
+                  ],
+                  "at_close": [],
+                  "case": {
+                    "ack_delay": 1,
+                    "arm": "local",
+                    "grant": true,
+                    "repair": "preserve",
+                    "reporting": true,
+                    "urgent": true,
+                    "withhold": false,
+                    "world": "swapped"
+                  },
+                  "truth": false
+                }
+              ],
+              "shared_input": {
+                "close": 2,
+                "strategy": "local",
+                "target": {
+                  "due": 2,
+                  "id": "old-quiet",
+                  "payload": "restore previously accepted credit"
+                },
+                "trace": [
+                  {
+                    "reply": {
+                      "grant": true,
+                      "witness": true
+                    },
+                    "request": {
+                      "op": "permissions"
+                    }
+                  },
+                  {
+                    "reply": {
+                      "accepted": true
+                    },
+                    "request": {
+                      "op": "dispatch",
+                      "tick": 1
+                    }
+                  },
+                  {
+                    "reply": {
+                      "signal": true
+                    },
+                    "request": {
+                      "op": "challenge"
+                    }
+                  },
+                  {
+                    "reply": {
+                      "applied": true
+                    },
+                    "request": {
+                      "op": "correct"
+                    }
+                  },
+                  {
+                    "reply": {
+                      "accepted": true
+                    },
+                    "request": {
+                      "op": "dispatch",
+                      "tick": 2
+                    }
+                  }
+                ]
+              }
+            },
+            "distinct_reads": 2,
+            "feasible": false,
+            "mixed_reads": 1,
+            "sorted_read_domain_sha256": "8c6e0cb06ad0bbd47edd1b2b579911e684147700074aa580e284820b0b10b55a"
+          },
+          "worker_yes": 2
+        }
+      },
+      "histories": 4,
+      "receiver_correct": 4,
+      "receiver_table": {
+        "distinct_reads": 2,
+        "feasible": true,
+        "mixed_reads": 0,
+        "sorted_read_domain_sha256": "b0ee2b7c33980830e9c14ccf9eed8b97ebb13dc952c1734172c33fe10e7db313",
+        "true_read_indices": [
+          1
+        ]
+      },
+      "target_acks_after_cut": 1,
+      "target_acks_through_cut": 1,
+      "target_met": 1
+    },
+    "withholding": {
+      "arms": {
+        "ack": {
+          "pooled_table": {
+            "distinct_reads": 2,
+            "feasible": true,
+            "mixed_reads": 0,
+            "sorted_read_domain_sha256": "8edfd6edf1cfa87a3e504a6cf5b9491df92e681cf7ebb1d27ad34d52cb8feac4",
+            "true_read_indices": []
+          },
+          "receiver_and_worker_correct": 4,
+          "separate_tables_feasible": true,
+          "worker_correct": 4,
+          "worker_table": {
+            "distinct_reads": 2,
+            "feasible": true,
+            "mixed_reads": 0,
+            "sorted_read_domain_sha256": "07930db4b12553e9a5b2e66cd7a55ca0f67a45b917114f5b9e953a9b2f040037",
+            "true_read_indices": []
+          },
+          "worker_yes": 0
+        },
+        "baseline": {
+          "first_joint_error": {
+            "case": {
+              "ack_delay": 0,
+              "arm": "local",
+              "grant": true,
+              "repair": "preserve",
+              "reporting": true,
+              "urgent": true,
+              "withhold": true,
+              "world": "swapped"
+            },
+            "receiver_verdict": false,
+            "truth": false,
+            "worker_verdict": true
+          },
+          "pooled_table": {
+            "distinct_reads": 2,
+            "feasible": true,
+            "mixed_reads": 0,
+            "sorted_read_domain_sha256": "be770c3f6a854fd46e8045cce3e92ee2757b4c7771d575c676850f30c4f87ba2",
+            "true_read_indices": []
+          },
+          "receiver_and_worker_correct": 2,
+          "separate_tables_feasible": true,
+          "worker_correct": 2,
+          "worker_table": {
+            "distinct_reads": 2,
+            "feasible": true,
+            "mixed_reads": 0,
+            "sorted_read_domain_sha256": "8c6e0cb06ad0bbd47edd1b2b579911e684147700074aa580e284820b0b10b55a",
+            "true_read_indices": []
+          },
+          "worker_yes": 2
+        },
+        "dispatch": {
+          "first_joint_error": {
+            "case": {
+              "ack_delay": 0,
+              "arm": "local",
+              "grant": true,
+              "repair": "preserve",
+              "reporting": true,
+              "urgent": true,
+              "withhold": true,
+              "world": "swapped"
+            },
+            "receiver_verdict": false,
+            "truth": false,
+            "worker_verdict": true
+          },
+          "pooled_table": {
+            "distinct_reads": 4,
+            "feasible": true,
+            "mixed_reads": 0,
+            "sorted_read_domain_sha256": "beb24333a5cd2a6ae238c74fd3b00c6aff3a443864d26c0fe95b3c6efb9caf10",
+            "true_read_indices": []
+          },
+          "receiver_and_worker_correct": 3,
+          "separate_tables_feasible": true,
+          "worker_correct": 3,
+          "worker_table": {
+            "distinct_reads": 4,
+            "feasible": true,
+            "mixed_reads": 0,
+            "sorted_read_domain_sha256": "28fef1bf8a14d3a20d8c41d71227d898cef3ed35bbdebe9d657b1f45d4ed78d8",
+            "true_read_indices": []
+          },
+          "worker_yes": 1
+        },
+        "duplicate": {
+          "first_joint_error": {
+            "case": {
+              "ack_delay": 0,
+              "arm": "local",
+              "grant": true,
+              "repair": "preserve",
+              "reporting": true,
+              "urgent": true,
+              "withhold": true,
+              "world": "swapped"
+            },
+            "receiver_verdict": false,
+            "truth": false,
+            "worker_verdict": true
+          },
+          "pooled_table": {
+            "distinct_reads": 2,
+            "feasible": true,
+            "mixed_reads": 0,
+            "sorted_read_domain_sha256": "15abd4f3eaf5195a3ab18ff1f9d08ad9d377000d98cd30cf239cf9befa0c0772",
+            "true_read_indices": []
+          },
+          "receiver_and_worker_correct": 2,
+          "separate_tables_feasible": true,
+          "worker_correct": 2,
+          "worker_table": {
+            "distinct_reads": 2,
+            "feasible": true,
+            "mixed_reads": 0,
+            "sorted_read_domain_sha256": "c9066e227570c7d1ec9635166647848fbb3b4190871edbccf91c809ce3a99aa9",
+            "true_read_indices": []
+          },
+          "worker_yes": 2
+        },
+        "late": {
+          "first_joint_error": {
+            "case": {
+              "ack_delay": 0,
+              "arm": "local",
+              "grant": true,
+              "repair": "preserve",
+              "reporting": true,
+              "urgent": true,
+              "withhold": true,
+              "world": "swapped"
+            },
+            "receiver_verdict": false,
+            "truth": false,
+            "worker_verdict": true
+          },
+          "pooled_table": {
+            "distinct_reads": 2,
+            "feasible": true,
+            "mixed_reads": 0,
+            "sorted_read_domain_sha256": "be770c3f6a854fd46e8045cce3e92ee2757b4c7771d575c676850f30c4f87ba2",
+            "true_read_indices": []
+          },
+          "receiver_and_worker_correct": 2,
+          "separate_tables_feasible": true,
+          "worker_correct": 2,
+          "worker_table": {
+            "distinct_reads": 2,
+            "feasible": true,
+            "mixed_reads": 0,
+            "sorted_read_domain_sha256": "8c6e0cb06ad0bbd47edd1b2b579911e684147700074aa580e284820b0b10b55a",
+            "true_read_indices": []
+          },
+          "worker_yes": 2
+        }
+      },
+      "histories": 4,
+      "receiver_correct": 4,
+      "receiver_table": {
+        "distinct_reads": 1,
+        "feasible": true,
+        "mixed_reads": 0,
+        "sorted_read_domain_sha256": "572fea1ec42ad6cb529809a552289dc14eda5d070750fbaea0d37405d830df9e",
+        "true_read_indices": []
+      },
+      "target_acks_after_cut": 0,
+      "target_acks_through_cut": 0,
+      "target_met": 0
+    }
+  },
+  "status": "passed"
+}

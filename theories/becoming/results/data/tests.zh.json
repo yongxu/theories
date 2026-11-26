@@ -258,6 +258,18 @@
       "en": "On the journal and mixed SQLite queues, the model agreed with exhaustive client-level feasibility in all 32 honest strata. The same certificate missed an urgent deadline in 12 honest SQLite runs. The conventional dispatcher covered every jointly feasible case.",
       "name": "工作进程交接前后的两次纠正",
       "gloss": "日志队列与 SQLite 混合队列的 32 组按实执行、回执齐全的条件中，模型对能否按时完成全部委托的判断都与穷举一致。在另设紧急期限的 SQLite 队列中，有 12 次正常执行取得了同样的保证，却错过紧急委托的期限。常规调度器覆盖了所有能同时应对两种隐藏处境的条件。"
+    },
+    "CAHR": {
+      "en_name": "Receiver-confirmed commitments across worker retirement",
+      "en": "The client-level forecast matched all 256 Redis runs. The dispatch-only forecast gave 16 false guarantees. Identical dispatch histories could keep every commitment or miss a deadline for a client who never reported.",
+      "name": "接收端核对工作进程交接前后的履约",
+      "gloss": "256 次本地 Redis 运行均符合逐项履约预测。只看派送是否完成给出了 16 次错误保证。派送记录相同时，一次能全员履约，另一次有一位未报告问题的客户逾期。"
+    },
+    "CAHR-CV": {
+      "en_name": "Two endpoints judge a silent client’s confirmation",
+      "en": "Of 32 original worker reads in 256 archived runs, 15 admitted opposite answers. Across eight fresh Redis histories both judges were correct in eight with the on-time acknowledgement feed, seven with dispatch and registered delay, and five each with the baseline, duplicate and late inputs. A withheld acknowledgement defeated the dispatch rule.",
+      "name": "交接后两端各自判断一项旧委托是否按时得到确认",
+      "gloss": "在 256 次旧运行中，工作端的 32 种原始读数有 15 种对应相反答案。在 8 次新的 Redis 交接中，按时读取确认流时，两端 8 次都各自答对。根据派送记录和登记延迟，两端都答对了 7 次。使用原输入、重复输入或迟到输入时，两端都答对的次数各为 5 次。派送规则误判的那次，接收端扣留了确认。"
     }
   }
 }

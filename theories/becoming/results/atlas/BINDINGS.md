@@ -30,7 +30,7 @@ The atlas's views: [the atlas](ATLAS.md) · [the premise ledger](PREMISES.md) ·
 | [What holding an act for a reading is worth: a listing that fixes the sign and never meets the stop](families/d.md#a-stop-passed-by-a-listing-that-fixes-the-sign) | [TR8, TR-RR](#test-tr8-tr-rr) (not-run; no result) |
 | [A prediction read by what it predicts](families/d.md#a-prediction-read-by-what-it-predicts) | [TR6](#test-tr6) (not-run; no result) |
 | [Runaway, and the distance to the break that does not couple in](families/d.md#a-break-read-only-by-threshold) | [IN1 (round 1)](#test-in1-round-1) (mixed; the binding), [EW2](#test-ew2) (not-rejected; nothing failed), [EW3](#test-ew3) (not-rejected; nothing failed), [EW4](#test-ew4) (not-rejected; nothing failed), [IN2](#test-in2) (dropped; no result) |
-| [A reading kept by its update, and the reading its own history carries](families/d.md#a-reading-kept-by-its-update) | [TR4, TR5](#test-tr4-tr5) (not-run; no result), [CAH](#test-cah) (mixed; the binding) |
+| [A reading kept by its update, and the reading its own history carries](families/d.md#a-reading-kept-by-its-update) | [TR4, TR5](#test-tr4-tr5) (not-run; no result), [CAH](#test-cah) (mixed; the binding), [CAHR-CV](#test-cahr-cv) (passed; nothing failed) |
 | [What training installs](families/d.md#what-training-installs) | [CG1](#test-cg1) (mixed; the binding), [CG2](#test-cg2) (mixed; the binding), [EM1](#test-em1) (mixed; the binding), [TR2A](#test-tr2a) (no-verdict; nothing failed), [TR2 (Stage B)](#test-tr2-stage-b) (not-run; no result), [LCA](#test-lca) (mixed; the binding), [IN2](#test-in2) (dropped; no result) |
 | [What a commuting law keeps apart, and what a learner's symmetry fixes](families/d.md#what-a-commuting-law-keeps-apart) | [LA4 (Stage A)](#test-la4-stage-a) (partly-passed; nothing failed), [LA4 (Stage B)](#test-la4-stage-b) (held; no result) |
 | [A cascade at the histories reached, and readers reading readers](families/d.md#a-cascade-at-the-histories-reached) | [TR3](#test-tr3) (not-run; no result) |
@@ -51,6 +51,7 @@ The atlas's views: [the atlas](ATLAS.md) · [the premise ledger](PREMISES.md) ·
 | [Continuous and stochastic alignment realizations over Mathlib reals (基于 Mathlib 实数的连续与随机对齐实现)](families/h.md#continuous-stochastic-alignment-reals) | [NASL-B1](#test-nasl-b1) (no-verdict; the binding) |
 | [Polynomial dynamic interfaces, serialized reconfiguration, and coupled laxity](families/h.md#polynomial-dynamic-interfaces-and-coupled-laxity) | [NASL-B3](#test-nasl-b3) (no-verdict; nothing failed) |
 | [Exact and lax interventional causal abstraction, composition, and Causal Goodhart](families/d.md#interventional-causal-abstraction-and-goodhart) | [NASL-B2](#test-nasl-b2) (no-verdict; nothing failed) |
+| [Oplax Span(F) history comparison, Beck-Chevalley characterization, and relational loss obstructions](families/d.md#oplax-history-comparison-and-relational-loss) | [CAHR](#test-cahr) (mixed; the binding) |
 | [Query-image TV blindness floor, multi-query separation, and three-regime error contrast](families/d.md#observational-fidelity-and-multi-regime-error) | [NASL-B2](#test-nasl-b2) (no-verdict; nothing failed), [WL-B123](#test-wl-b123) (mixed; the binding) |
 | [Finite-mode survival distinguishability at horizon card minus one](families/d.md#finite-mode-survival-distinguishability) | [WL-B123](#test-wl-b123) (mixed; the binding) |
 | [Endogenous detection before capture lock and split evidence (捕获锁定前之内生检测与分裂证据)](families/c.md#endogenous-detection-before-capture-lock) | [ER-8SLOT](#test-er-8slot) (no-verdict; nothing failed) |
@@ -1320,6 +1321,42 @@ The atlas's views: [the atlas](ATLAS.md) · [the premise ledger](PREMISES.md) ·
 - **Where it marks.** the binding: The three public fields gave the correct feasibility classification for the ordinary client deadlines. Tightening an individual deadline defeated the proposed transfer to the urgent workload.
 - **Another explanation.** A conventional receipt-based dispatcher with the same access also covered the jointly feasible cases. The finite transition model, injected faults, logical action times and exact service requirements were supplied.
 - **Read from.** [RESULTS.md#study-outcomes](../../../../experiments/continuation-after-handoff/RESULTS.md#study-outcomes)
+
+<a id="test-cahr"></a>
+## CAHR: Receiver-confirmed commitments across worker retirement
+
+- **Outcome.** mixed: The client-level forecast matched all 256 Redis runs. The dispatch-only forecast gave 16 false guarantees. Identical dispatch histories could keep every commitment or miss a deadline for a client who never reported. ([its README](../../../../experiments/continuation-after-handoff/receiver/RESULTS.md))
+- **Bears on.**
+  - [Oplax Span(F) history comparison, Beck-Chevalley characterization, and relational loss obstructions](families/d.md#oplax-history-comparison-and-relational-loss), through [oplax-history-comparison-and-relational-loss](../records/oplax-history-comparison-and-relational-loss.md) and `Becoming.OplaxHistory.fiberSplit_refutes_macro_viability_soundness`: A retained worker transcript and the dispatch events in Redis supply a finite projection of the runs. The receiving process supplies the client-level outcomes.
+- **Kind.** run.
+- **Reads.** Two runs with the same observed dispatch history and different client outcomes preclude a rule on that history alone which identifies timely service in every recorded run. ([oplax-history-comparison-and-relational-loss](../records/oplax-history-comparison-and-relational-loss.md), `Becoming.OplaxHistory.fiberSplit_refutes_macro_viability_soundness`)
+- **Roles.**
+  - fine state and viability: one full run and whether every pre-registered job was acknowledged once with its correct content by its own deadline
+  - projection: the normalized worker transcript and broker dispatch IDs, payloads and logical ticks, omitting individual deadlines and acknowledgement delay
+- **Premises of the identification.** None named.
+- **Observed.** The receiver committed to the case list before dispatch, recorded incoming deliveries and echoed acknowledgements to a separate Redis stream across 256 runs.
+- **Result.** The existing runtime found 4 coarse dispatch-history groups containing both outcomes. Including registered deadlines and the declared acknowledgement delay split all such groups on this grid.
+- **Where it marks.** the binding: The dispatch-only account failed on an actual quiet client. A richer retrospective account separated the recorded outcomes, and the separate pre-registered per-client forecasts were tested against the receiver.
+- **Another explanation.** Contents, intervention authority, reporting channel and logical delays were set by the study. A conventional controller combining local verification and periodic audit used the same transport.
+- **Read from.** [RESULTS.md#receiver-outcomes](../../../../experiments/continuation-after-handoff/receiver/RESULTS.md#receiver-outcomes)
+
+<a id="test-cahr-cv"></a>
+## CAHR-CV: Two endpoints judge a silent client’s confirmation
+
+- **Outcome.** passed: Of 32 original worker reads in 256 archived runs, 15 admitted opposite answers. Across eight fresh Redis histories both judges were correct in eight with the on-time acknowledgement feed, seven with dispatch and registered delay, and five each with the baseline, duplicate and late inputs. A withheld acknowledgement defeated the dispatch rule. ([its README](../../../../experiments/continuation-after-handoff/receiver/common-verdict/RESULTS.md))
+- **Bears on.**
+  - [A reading kept by its update, and the reading its own history carries](families/d.md#a-reading-kept-by-its-update), through [a-response-common-over-a-reading](../records/a-response-common-over-a-reading.md) and `Becoming.«共应当且仅当所闭之承遍»`: Two histories are related when the worker has the same local read, or when the receiver does. One correct yes/no answer must be available through each read at the specified cut.
+- **Kind.** run.
+- **Reads.** For a fixed yes/no question with a decided answer on these histories, both readers can answer independently exactly when the answer is constant among every pair with the same worker read and every pair with the same receiver read. ([common-responses-across-question-languages](../records/common-responses-across-question-languages.md), `Becoming.WholeReading.common_answer_iff`, `Becoming.OverlappingReadings.shared_iff_union`)
+- **Roles.**
+  - question and truth: Whether the matching old-quiet ID and payload were acknowledged at least once by the inclusive logical due tick, as checked from the registration and acknowledgement stream.
+  - two readings: Each endpoint's allowed local inputs. In the archive they are taken at closure. In the fresh runs the worker and receiver must each commit a verdict using their information at the decision cut.
+- **Premises of the identification.** None named.
+- **Observed.** After reconstructing 256 archived runs, eight fresh local Redis histories crossed the first repair, confirmation delay and withholding. The two processes submitted their own yes/no decisions. The scorer read the registered obligation and actual acknowledgement stream.
+- **Result.** One of eight fresh histories met the deadline. With the acknowledgement feed delivered by stream closure, both endpoints were correct on all eight. With dispatch records and the registered delay they were correct on four of four ordinary histories, but one pair with the same worker input required opposite answers once withholding was allowed.
+- **Where it marks.** nothing failed: All frozen live checks passed. The equal-read pairs put a limit on the worker’s information for this question. The receiver’s verdict and a pooled calculation could both be correct even when the worker could not decide.
+- **Another explanation.** The experiment supplies the target, due tick and stream-closing signal. Dispatch evidence can stand in for confirmation on histories where scheduled acknowledgements occur. Withholding tests that assumption.
+- **Read from.** [RESULTS.md#endpoint-verdicts](../../../../experiments/continuation-after-handoff/receiver/common-verdict/RESULTS.md#endpoint-verdicts)
 
 [Home](../../../../README.md) · [中文](../../../../README.zh.md) · **Read** · [One page](../../ONE-PAGE.md) · [The theory](../../THE-THEORY-OF-BECOMING.md) · [Chapters](../../chapters/README.md) · [Uses](../../USES.md) · **Check** · [Tests](../../../../TESTS.md) · [Results](../../../../RESULTS.md) · [Proofs](../../../../MAP.md#check-the-proofs-yourself) · [Open questions](../../../../OPEN-QUESTIONS.md) · [Reviewers](../../review/README.md) · **See** · [Atlas](ATLAS.md) · [Graph](../THEORY-GRAPH.md) · [Connections](CROSSWALK.md) · [How it grew](../../../LINEAGE.md) · [Glossary](../../../../GLOSSARY.md) · [Where everything is](../../../../MAP.md)
 

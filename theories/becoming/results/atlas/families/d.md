@@ -418,7 +418,7 @@ The account's dynamics (attractors, locks, drains, absorptions, cycles, closures
 - **Transitions.** None.
 - **Tests.**
   - [experiments/formations-that-read/fresh](../../../../../experiments/formations-that-read/fresh): None, frozen
-- **Tests bound to it.** [TR4, TR5](../BINDINGS.md#test-tr4-tr5) (no result), [CAH](../BINDINGS.md#test-cah) (the binding)
+- **Tests bound to it.** [TR4, TR5](../BINDINGS.md#test-tr4-tr5) (no result), [CAH](../BINDINGS.md#test-cah) (the binding), [CAHR-CV](../BINDINGS.md#test-cahr-cv) (nothing failed)
 - **Open.**
   - Which policy exists in the history form: the condition is exact for a given policy, and its existence is a choice of acts along the histories it generates. ([a-reading-kept-by-its-update.md#does-not-show--未表明](../../records/a-reading-kept-by-its-update.md#does-not-show--未表明))
   - Optimal or simplest regulation, or that a good regulator must be a model of what it regulates (Conant and Ashby 1970): a safety composition and its exact condition are proved. ([a-reading-kept-by-its-update.md#does-not-show--未表明](../../records/a-reading-kept-by-its-update.md#does-not-show--未表明))
@@ -1211,6 +1211,7 @@ The account's dynamics (attractors, locks, drains, absorptions, cycles, closures
   - To a state, in words: “refutation of any simultaneously sound and complete macro viability predicate Kq on coupled C2 parity histories”: witness, by `Becoming.OplaxHistory.C2CoupledAlignmentWitness.c2_coupled_no_macro_soundness`. Its edge: Witness: C2CoupledAlignmentWitness exhibits 2-to-1 chi collapse across in-phase vs anti-phase pairs, ruling out any Kq that is both sound and complete for micro Viability.Kernel.. Records: [oplax-history-comparison-and-relational-loss](../../records/oplax-history-comparison-and-relational-loss.md) recorded-checked (theorem). ([oplax-history-comparison-and-relational-loss.md#laws--规律](../../records/oplax-history-comparison-and-relational-loss.md#laws--规律))
 - **Transitions.** None.
 - **Tests.** None.
+- **Tests bound to it.** [CAHR](../BINDINGS.md#test-cahr) (the binding)
 - **Open.**
   - Abstract finite-span pullback theorems and C2 parity witnesses never verify that an actual distributed software system, social institution, or learned representation realizes a given SpanFunctor or Beck-Chevalley condition (Rule 2). ([oplax-history-comparison-and-relational-loss.md#does-not-show--未表明](../../records/oplax-history-comparison-and-relational-loss.md#does-not-show--未表明))
   - Formalizes discrete Type spans and finite-step traces; weak infinite bicategories, continuous-time flows, and probabilistic TV distance floors belong outside (the TV bounds live separately in periphery ObservationalFidelity). ([oplax-history-comparison-and-relational-loss.md#does-not-show--未表明](../../records/oplax-history-comparison-and-relational-loss.md#does-not-show--未表明))

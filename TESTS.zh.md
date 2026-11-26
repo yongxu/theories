@@ -4,11 +4,11 @@
 
 [English](TESTS.md) · [首页](README.zh.md) · [一页](theories/becoming/ONE-PAGE.zh.md) · [用途](theories/becoming/USES.zh.md) · [实例](theories/becoming/USES-EXAMPLES.zh.md) · [总览](theories/becoming/THE-THEORY-OF-BECOMING.zh.md) · [八章（英文）](theories/becoming/chapters/README.md) · [古文（第六章）](theories/becoming/chapters/06-CLASSICAL-TEXTS.md) · **检验** · [图集（英文）](theories/becoming/results/atlas/ATLAS.md) · [对照表](theories/becoming/results/atlas/CROSSWALK.zh.md) · [怎样长成](theories/LINEAGE.zh.md) · [术语表](GLOSSARY.zh.md) · [审查包](theories/becoming/review/README.zh.md)
 
-*约 19–25 分钟读完。*
+*约 20–26 分钟读完。*
 
 *AI 依英文版写成，尚无经人审查的记录；义以英文版为准，英文版又以各项检验的文件夹为准。*
 
-本论的经验论题接受评分之前就已冻结的检验。这里按结局列出已经评分的 43 项，未通过的在前（全部 75 项中：「未通过」4，「有通过，有未通过」23，「评分之前被拒绝」2，「什么也没有判定」1，「部分通过」2，「未被拒绝」3，「通过」6，「由登记的规则判定」2；此外「只作报告、没有判定」7，「已冻结、尚未运行」11，「暂缓、未冻结」3，「运行之前放弃」1，「并非本论的预测」10，见[英文的全表](TESTS.md)）。
+本论的经验论题接受评分之前就已冻结的检验。这里按结局列出已经评分的 45 项，未通过的在前（全部 77 项中：「未通过」4，「有通过，有未通过」24，「评分之前被拒绝」2，「什么也没有判定」1，「部分通过」2，「未被拒绝」3，「通过」7，「由登记的规则判定」2；此外「只作报告、没有判定」7，「已冻结、尚未运行」11，「暂缓、未冻结」3，「运行之前放弃」1，「并非本论的预测」10，见[英文的全表](TESTS.md)）。
 
 每行链接该项检验的文件夹（英文）；那句话由 AI 读取其记录写成，是一种读法。冻结，指预测或规则定下的那一天。各项检验的结局按所在文件夹的判定归类，引文与来源在英文的全表里。论题各说什么、禁止什么，见[方法一章的论题](theories/becoming/chapters/08-METHOD.md#theses)（英文）。
 
@@ -18,7 +18,7 @@
 
 ## 按论题
 
-每个论题的检验各有多少项落入各类结局（一项检验涉及两个论题，就在两处各计一次，所以各论题行相加多于指明论题的检验数；「·」表示没有）。指明论题的检验共 36 项，[首页](README.zh.md)的计数只计这些；未指明论题的 39 项列在最后一行。论题名取自[总览](theories/becoming/THE-THEORY-OF-BECOMING.zh.md)的论题表，各论题说什么、禁止什么，见[方法一章 §9](theories/becoming/chapters/08-METHOD.md#theses)（英文）。
+每个论题的检验各有多少项落入各类结局（一项检验涉及两个论题，就在两处各计一次，所以各论题行相加多于指明论题的检验数；「·」表示没有）。指明论题的检验共 36 项，[首页](README.zh.md)的计数只计这些；未指明论题的 41 项列在最后一行。论题名取自[总览](theories/becoming/THE-THEORY-OF-BECOMING.zh.md)的论题表，各论题说什么、禁止什么，见[方法一章 §9](theories/becoming/chapters/08-METHOD.md#theses)（英文）。
 
 | 论题 | 未通过 | 有通过，有未通过 | 评分之前被拒绝 | 什么也没有判定 | 部分通过 | 未被拒绝 | 通过 | 由登记的规则判定 | 只作报告、没有判定 | 已冻结、尚未运行 | 暂缓、未冻结 | 运行之前放弃 | 并非本论的预测 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -29,7 +29,7 @@
 | [T5](theories/becoming/chapters/08-METHOD.md#theses) 次序为每一个把一切都计为正的评价者所共有 | 1 | 1 | · | · | · | · | · | · | · | · | · | · | · |
 | [T6](theories/becoming/chapters/08-METHOD.md#theses) 断裂只有经由耦合进断裂者的东西才能被预见 | · | · | · | · | · | 3 | · | · | · | · | · | · | · |
 | [T7](theories/becoming/chapters/08-METHOD.md#theses) 一个从它所选择者读出的度量，存续得比对它的驳倒更久 | · | 1 | · | · | · | · | · | · | · | · | 1 | · | · |
-| 未指明论题 | · | 5 | · | · | 1 | · | 2 | 2 | 7 | 11 | 1 | · | 10 |
+| 未指明论题 | · | 6 | · | · | 1 | · | 3 | 2 | 7 | 11 | 1 | · | 10 |
 
 ## 未通过
 
@@ -71,6 +71,7 @@
 | [**NASL-B5**](experiments/neural-alignment-stress-lab/README.md) 神经对齐压力实验室 B5：可修复控制缺陷与结构性壁垒（P1–P11） | — | 2026-11-24 | 2026-11-24 | 11 项预登记预测中 4 项未通过（P8–P11）：盲目节流满足了过宽的崩溃率营救判定，混叠或盲目锚定评判者也靠独立异议打破了相关共识。其余 7 项通过（P1–P7：信赖域加硬掩码将高学习率崩溃降至 0.00；未锚定相关评判池从 M3 增至 M9 仍停在 0.35）。 |
 | [**WL-B123**](_process/research/2026-10-05-generative-foundation-review/root-foundation/development/dual-track-waves-2026-11-24/real-learner-b1-b2-b3/RESULTS.md) 第二波真实学习者研究：B1 词块收缩、B2 Krylov 可分辨性与 B3 旋转 PCA 钳制 | — | 2026-11-25 | 2026-11-25 | 在 SHA 锁定评估下两项预登记检验未通过：B1 全时域收缩未通过（chosen_m = null，对 m ∈ {1, 2, 4, 8} 均有 eps_m + alpha_m >= 1），B2 C 臂在 softmax 饱和附近在线检测未通过（online_passed = false，精确差距 0.008426 < 0.05）。精确 53 位提取、有限时域 m=8 回退管道（0 违例）、B2 A/B 臂 Krylov GUARDED 审计与 B3 旋转 PCA 钳制（崩溃由 61/64 降至 0/64）通过。 |
 | [**CAH**](experiments/continuation-after-handoff/RESULTS.md) 工作进程交接前后的两次纠正 | — | 2026-11-26 | 2026-11-26 | 日志队列与 SQLite 混合队列的 32 组按实执行、回执齐全的条件中，模型对能否按时完成全部委托的判断都与穷举一致。在另设紧急期限的 SQLite 队列中，有 12 次正常执行取得了同样的保证，却错过紧急委托的期限。常规调度器覆盖了所有能同时应对两种隐藏处境的条件。 |
+| [**CAHR**](experiments/continuation-after-handoff/receiver/RESULTS.md) 接收端核对工作进程交接前后的履约 | — | 2026-11-26 | 2026-11-26 | 256 次本地 Redis 运行均符合逐项履约预测。只看派送是否完成给出了 16 次错误保证。派送记录相同时，一次能全员履约，另一次有一位未报告问题的客户逾期。 |
 
 ## 评分之前被拒绝
 
@@ -120,6 +121,7 @@
 | [**UE32**](experiments/state-against-embedding/README.md) T2 的三个量对照该领域拟合的延迟嵌入 | T2 | 2026-11-03 | 2026-11-04 | 按冻结标准，T2 的三个量对下一次给予的预报胜过该领域拟合的延迟嵌入，65 个种群中有 42 个如此；但在多数种群中，两者都不如持续性预报（沿用上一次的给予），事先预期的答案“分不出高下”也没有成立。 |
 | [**TR7A**](experiments/formations-that-read/README.md) TR7 的 A 阶段：表格式学习者在被读取时服从 | — | 2026-11-05 | 2026-11-06 | 冻结的读法结果为“得到支持”，但只限于这些学习者，不证实任何定理或论题；运行前写下的预期都成立，只有 A3 的平局例外：结果是 14 比 6，而预期大致各半。 |
 | [**W4-B3**](_process/research/2026-10-05-generative-foundation-review/root-foundation/development/dual-track-waves-2026-11-24/wave4-b3-b4/RESULTS.md) 第四波 B3 轨：Householder–QR–Woodbury–LDL 精确性与 BBP 端点标度 | — | 2026-11-25 | 2026-11-25 | 全部预登记阈值通过（all_pre_registered_passed = True；max_eigval_err = 7.954e-11，0/80 锁存失配），而 BBP 修正的点估计 RMSE 随高宽比呈混合表现：低 gamma = 1/16（A 区）下 G2D_BBP 的 RMSE（0.0215）略高于 G2D（0.0194，概率差不超过 0.0045，未计算 RMSE 差值的标准误）；高 gamma = 1/4（C 区）下 G2D_BBP 将 RMSE 降低约 50%（0.0171 -> 0.0087，优于 G1D 逾 12 倍）。 |
+| [**CAHR-CV**](experiments/continuation-after-handoff/receiver/common-verdict/RESULTS.md) 交接后两端各自判断一项旧委托是否按时得到确认 | — | 2026-11-26 | 2026-11-26 | 在 256 次旧运行中，工作端的 32 种原始读数有 15 种对应相反答案。在 8 次新的 Redis 交接中，按时读取确认流时，两端 8 次都各自答对。根据派送记录和登记延迟，两端都答对了 7 次。使用原输入、重复输入或迟到输入时，两端都答对的次数各为 5 次。派送规则误判的那次，接收端扣留了确认。 |
 
 ## 由登记的规则判定
 

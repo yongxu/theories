@@ -1,0 +1,403 @@
+{
+  "schema_version": 2,
+  "id": "outstanding-commitments-through-handoff",
+  "title": {
+    "en": "Outstanding commitments through handoff",
+    "zh": "交接后仍须兑现的承诺"
+  },
+  "kind": "theorem",
+  "status": "recorded-checked",
+  "family": "F01",
+  "reviewed_at_utc": "2026-11-26T08:43:54+00:00",
+  "statement": {
+    "en": "Every step preserves receipts and carries each owed name or adds its timely receipt. If one serial order per reading covers all owed names and meets their original deadlines in every reachable state, any state strictly past a previously owed name’s deadline must already hold its timely receipt.",
+    "zh": "每一步都保留旧回执，并逐项延续原待办或新增其按时回执。若每种读数共用的串行排程都覆盖相容可达状态中的所有待办，且逐项满足原期限，则在任何时钟已严格越过先前某项待办原期限的可达状态，该项的按时回执必已在账。"
+  },
+  "laws": [
+    {
+      "en": "Take a named claim from any reachable intermediate state. At the end of any finite continuation whose clock has strictly passed its deadline, the same claim has a timely recorded receipt. An outstanding claim at that endpoint would still need a timely slot, and serial execution cannot return a receipt dated before its own start.",
+      "zh": "任取可达的中间状态中所欠的一项工作。只要某段有限后续路径终点的时钟已严格越过它的期限，终点就有该项的按时回执。若该项仍未清，终点就须还有按时可用的时段，而串行执行所给回执的时间不可能早于该次执行的起点。",
+      "declarations": [
+        "OwedEpoch.timely_at_past_due"
+      ]
+    },
+    {
+      "en": "A finite order of distinct names covering all owed claims yields dated receipts when each serial slot is permitted and fits its deadline. A schedule certified against conservative bounds for a reading works in every compatible state. With a choice of such schedules, there is one policy on readings.",
+      "zh": "若一张不重名的有限排程覆盖所欠事项、每个时段都有权限且赶得上其期限，执行便为各项生成带时间的回执。在每种读数的保守条件下通过检验的排程，对该读数下的每个状态都有效。按读数作选择，就有一项共同策略。",
+      "declarations": [
+        "OwedSchedule.good_of_slots",
+        "OwedResponse.good_of_cover",
+        "OwedResponse.uniform_of_envelopes"
+      ]
+    },
+    {
+      "en": "From any snapshot where a name is owed, every finite path ends with the name still owed or a receipt dated by its original deadline. On reachable states sharing a reading, a checked schedule and the epoch guard give a common serial plan and bound its total draw by the stock at one site.",
+      "zh": "从任何仍欠某一项的状态出发，每条有限路径的终点都仍欠该项，或已有不晚于原期限的回执。在给出同一读数的可达状态，已检验的排程和阶段守卫共同给出可用的串行排程，并保证其总用量不超过指定地点的现有库存。",
+      "declarations": [
+        "OwedEpoch.owed_or_received_of_reach",
+        "OwedEpoch.reachable_joint_continuation"
+      ]
+    },
+    {
+      "en": "Requiring every admitted epoch step to pass the ledger check preserves the original epoch guard and keeps each claim on any admitted suffix outstanding or timely received. The original gate admits a concrete upgrade that erases the inbox and its claims. Adding the ledger check rejects that very transition and admits a handoff followed by both deliveries.",
+      "zh": "把账本检验放进每一步的准入条件，则原阶段守卫得以保持，且每条准入路径在任一处所欠的事项到终点仍然待办或已有按时回执。原守卫允许一次会抹去收件箱及其待办的具体升级，而额外检验拒绝同一次转移，同时允许另一次保留待办的交接及随后的两项送达。",
+      "declarations": [
+        "OwedAdmission.guard_and_suffix_obligations",
+        "OwedAdmission.erasing_upgrade_rejected",
+        "OwedAdmission.realized_handoff"
+      ]
+    },
+    {
+      "en": "At a reachable scheduling decision, a finite prefix with enough stock above the floor can be dispatched. With the local command conditions, every completed run following those commands preserves the original epoch guard and protected floor and ends with timely receipts for all claims owed at any snapshot leading to that decision.",
+      "zh": "在可达的排程决策状态，队首的一段排程若各项按时且有足够的下限以上库存，便可实际派发。在逐条命令的条件成立时，遵循它们的每条完整运行都保住原阶段守卫和指定下限，并在终点持有通往决策状态的任一先前状态所欠事项的按时回执。",
+      "declarations": [
+        "OwedEpoch.guarded_receipts_of_service",
+        "OwedDispatch.dispatch_prefix",
+        "OwedDispatch.reachable_dispatch_receipts"
+      ]
+    },
+    {
+      "en": "On one server, each of two jobs of duration one can separately meet deadline one, but no plan serves both by then. Extending the second deadline to two admits the order first then second. With both deadlines two, hiding which job is ready first can make each world feasible while ruling out every common order.",
+      "zh": "在单个服务端，两项各需一刻的工作都能单独在第一刻完成，却没有排程能让两项都按时。把第二项的期限放宽至第二刻，依次服务即可。即使两项期限都是第二刻，如读数隐去哪一项先就绪，也可能各情形都能按时服务两项，却没有共用的次序。",
+      "declarations": [
+        "OwedExamples.individually_timely_but_not_joint",
+        "OwedExamples.jointly_timely_staggered",
+        "OwedExamples.statewise_joint_but_no_common_order"
+      ]
+    },
+    {
+      "en": "The original sensor upgrade supports a common order for two outstanding names. In a second epoch model, two successive commands add their receipts at ticks two and three and reduce the stock from four to three to two, above the original floor of one.",
+      "zh": "在原传感器升级模型中，两项未清事项共用一张排程。在另一个阶段模型中，两条连续的命令分别在第二、第三刻留下回执，库存从四降至三再降至二，仍高于原下限一。",
+      "declarations": [
+        "OwedUpgrade.sensor_change_with_two_pending",
+        "OwedRealization.delivered_after_handoff",
+        "OwedRealization.dispatch_after_handoff"
+      ]
+    },
+    {
+      "en": "If an environment may draw an additional unit during the same public command, both modeled outcomes deliver the receipt at two. One leaves three units, the other two. Starting with four units and setting aside three therefore fails the required one-unit draw condition for all possible outcomes.",
+      "zh": "同一条公开命令若还允许环境多用一单位库存，模型中两种后继都在第二刻收到回执，但一种剩三单位，另一种剩两单位。从四单位库存出发要留住三单位，只检查一种后继，就会漏掉违反单步用量条件的情形。",
+      "declarations": [
+        "OwedCommandBoundary.outcomes",
+        "OwedCommandBoundary.extra_draw_refutes_effects"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "en": "Each name keeps one absolute deadline. Every internal step and every handoff preserves existing receipts, advances or preserves the clock, and either carries each outstanding name or adds a new matching receipt dated within that step and by its original deadline.",
+      "zh": "每个名字都有固定的绝对期限。每个内部步骤和每次交接都须保留旧回执，时钟保持或前进，并逐项延续同一待办或新增同名回执，该回执时刻须落在该步的时间区间内且不晚于原期限。"
+    },
+    {
+      "en": "One finite order of distinct names for each reading covers all outstanding names in every compatible invariant state. Every slot must have permission and meet its own deadline under the public upper bounds on the clock, evidence readiness and service durations. A supplied order per reading suffices, or choices can be supplied for the policy existence theorem.",
+      "zh": "同一读数共用一张有限且不重名的排程，覆盖每个相容不变量状态中的所有未清事项。逐项须有权限，且按公开的时钟、证据就绪时刻及服务时长上界依次执行，每项都赶得上其原期限。可按读数直接给出排程，或为策略存在性定理给出按读数作选择的条件。"
+    },
+    {
+      "en": "The initial state meets the epoch certificate, controller-set and headroom conditions. The site substrate laws satisfy Rises. The gross-stock bound also assumes the plan’s total draw fits the original site floor. Dispatch uses the stronger operational check that the plan fits above the protected floor.",
+      "zh": "初始状态满足阶段认证、控制器集合与基底余量条件，各地点的基底律满足 Rises。总库存界另假设排程总用量不超过指定地点的初始下限。实际调度检验另查保住下限后剩余库存能否承担排程。"
+    },
+    {
+      "en": "For dispatch, the chosen schedule is a queue prefix. A ready first job enables the chosen command. Every outcome must issue its matching timely receipt, preserve the remaining queue ahead of new arrivals, meet the modeled finish bound, preserve permissions and time bounds for waiting jobs, deduct that job’s draw, and remain in the dispatch domain.",
+      "zh": "调度时，所选排程是队首的一段。首项就绪即可执行所选命令，每个后继都须留下同项按时回执，使原队尾仍先于新增事项，时钟不超过该项预计完成时刻，保留等待项的权限与时间界，扣去已用的库存，且仍处于可调度状态集合中。"
+    }
+  ],
+  "does_not_show": [
+    {
+      "kind": "scope",
+      "en": "A clock can stay before or at a deadline indefinitely, so eventual delivery on every uncontrolled run requires a clock-progress or execution condition. Deducing that a one-time draw preserves the floor requires enough stock above it.",
+      "zh": "时钟可能无限期停留在期限以内。要担保每条不受控制的运行最终都有回执，还须有时钟推进或执行条件。用总库存承担排程用量时，若还要保住下限，须有足够余量。"
+    },
+    {
+      "kind": "correspondence",
+      "en": "An actual handoff requires evidence that names, deadlines, permissions and timing bounds survive the switch and that a reported receipt identifies the intended recipient.",
+      "zh": "实际交接须核对名字、期限、权限和时间上界在切换后是否仍然有效，以及回执是否确实来自预定接收方。"
+    }
+  ],
+  "counterexamples": [
+    {
+      "path": "experiments/continuation-after-handoff/obligations/OwedExamples.lean",
+      "detail": {
+        "en": "A single tick suffices for either unit job alone. At the end of the first job no time remains before their common deadline for the other.",
+        "zh": "单独执行任一项都只需一刻。第一项完成时已到两项的共同期限，另一项无时可用。"
+      }
+    },
+    {
+      "path": "experiments/continuation-after-handoff/obligations/OwedExamples.lean",
+      "detail": {
+        "en": "A job is ready at one and takes one tick in one state, or is ready at zero and takes two in the other. Both finish at two. A common bound must allow for readiness one and duration two together. Both states therefore admit the same plan even though that bound misses the deadline.",
+        "zh": "同一项工作在一种情形中第一刻就绪、耗时一刻，在另一种情形中第零刻就绪、耗时两刻，都能在第二刻完成。共同上界须同时容纳第一刻才就绪和耗时两刻。"
+      }
+    }
+  ],
+  "standard_boundaries": [
+    "formal-not-empirical"
+  ],
+  "validation_scope": {
+    "en": "The applied modules compile in a local scratch build against the core. The receipt binds their source and import hashes, audits their declarations for axioms, and lists direct uses in the compiled proofs.",
+    "zh": "这些应用模块在本地临时构建中与核心一同编译。核验记录绑定源码及导入模块的散列，检查声明所用的公理，并列出编译后证明的直接依赖。"
+  },
+  "next_delta": {
+    "en": "For a specified receiver, check before the handoff whether its reading supports one admitted plan for all pending names, then compare the predicted receipt times with its log.",
+    "zh": "选定接收方，在交接前检验其读数能否为所有未清事项选出一张获准排程，再将预报的回执时刻与其日志对照。"
+  },
+  "correspondence": {
+    "en": "The receiver experiment distinguishes an empty queue from an on-time receipt. Relating a service trace to that experiment requires identifying the accountable receiver and matching a permitted step with the receipt for the same name.",
+    "zh": "接收端实验区分队列清空和按时收到消息。要将某条服务路径与实验对应，须指明接收方，并核对获准执行的一步是否留下了同名事项的接收方回执。"
+  },
+  "canonical_source": "experiments/continuation-after-handoff/obligations/OwedEpoch.lean",
+  "aliases": [
+    "OwedEpoch.timely_at_past_due",
+    "OwedEpoch.reachable_joint_continuation",
+    "OwedResponse.uniform_of_envelopes",
+    "OwedExamples.individually_timely_but_not_joint",
+    "OwedDispatch.reachable_dispatch_receipts"
+  ],
+  "dependencies": [
+    {
+      "id": "open-ended-epoch-handoff",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "The applied proof invokes the epoch-chain viability theorem for reachable anchored states. Its service ledger and absolute deadlines are further input.",
+        "zh": "应用证明对可达的有锚状态使用阶段链可维持性定理，另给服务账本与绝对期限。"
+      },
+      "interface": {
+        "output": {
+          "en": "Certified transitions keep the epoch guard and original substrate floor in the viability kernel.",
+          "zh": "通过检验的转移使阶段守卫与原基底下限在可维持核中得到保持。"
+        },
+        "input": {
+          "en": "The original epoch process supplies the reachable states at which the additional receipt and service conditions are checked.",
+          "zh": "原阶段过程给出可达状态，在这些状态上再检验回执和服务条件。"
+        },
+        "conditions": {
+          "en": "The initial state belongs to the certified controller set and has the required headroom, and the site substrate laws satisfy Rises.",
+          "zh": "初始控制器状态属于认证集合且有规定的余量，各地点的基底律满足 Rises。"
+        },
+        "evidence": "experiments/continuation-after-handoff/obligations/OwedEpoch.lean"
+      }
+    },
+    {
+      "id": "when-to-inquire-and-when-to-respond",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "The proof invokes uniform_policy_iff_fiber_feasible to turn the same feasible schedule in every state with one reading into a reading-based policy.",
+        "zh": "证明使用 uniform_policy_iff_fiber_feasible，把同一读数下各状态都可执行的排程转为按读数行动的策略。"
+      },
+      "interface": {
+        "output": {
+          "en": "A policy exists exactly when each reading has some response which works in every state with that reading, given choice over readings.",
+          "zh": "给定按读数作选择的条件，策略存在恰好要求每种读数都允许一个在所有相容状态下可行的应答。"
+        },
+        "input": {
+          "en": "The response is a finite serial schedule and success means execution produces a timely receipt for every outstanding name.",
+          "zh": "应答是一张有限的串行排程，成功指执行可为全部未清事项生成按时回执。"
+        },
+        "conditions": {
+          "en": "Permissions and upper bounds are checked for every state represented by a reading.",
+          "zh": "同一读数所代表的每个状态都须满足相应权限和上界。"
+        },
+        "evidence": "experiments/continuation-after-handoff/obligations/OwedResponse.lean"
+      }
+    },
+    {
+      "id": "where-the-possible-grows",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Admission uses Reach.of_heldMoves to project a path of ledger-checked steps to the original epoch process.",
+        "zh": "准入证明使用 Reach.of_heldMoves，把每一步都通过账本检验的路径投影回原阶段过程。"
+      },
+      "interface": {
+        "output": {
+          "en": "A path using only steps that satisfy an additional relation is also a path of the underlying process.",
+          "zh": "仅沿满足附加关系的步骤所走的路径，也是底层过程的路径。"
+        },
+        "input": {
+          "en": "The underlying epoch guard therefore applies to every endpoint reachable through the additional ledger check.",
+          "zh": "因此原阶段守卫适用于每个通过附加账本检验所能到达的终点。"
+        },
+        "conditions": {
+          "en": "The new process keeps precisely those epoch steps whose two endpoint states satisfy the ledger relation.",
+          "zh": "新过程只留下两端状态满足账本关系的阶段步骤。"
+        },
+        "evidence": "experiments/continuation-after-handoff/obligations/OwedAdmission.lean"
+      }
+    }
+  ],
+  "related": [],
+  "history": [
+    {
+      "en": "26 November 2026. AI-written record linking the receiver handoff study, serial service and the existing epoch and common-response theorems.",
+      "zh": "2026 年 11 月 26 日。此记录由 AI 撰写，将接收端交接研究和串行服务同已有的阶段定理及共应定理连接起来。"
+    }
+  ],
+  "references": [
+    {
+      "path": "experiments/continuation-after-handoff/obligations/OwedSchedule.lean",
+      "role": "proof",
+      "declarations": [
+        "OwedSchedule.good_of_slots"
+      ],
+      "sha256": "584a551a64d9ce9d5d7bc4df0ca17397b8f63c3727e6e480813fbbf1191eb247"
+    },
+    {
+      "path": "experiments/continuation-after-handoff/obligations/OwedResponse.lean",
+      "role": "proof",
+      "declarations": [
+        "OwedResponse.good_of_cover",
+        "OwedResponse.uniform_of_envelopes"
+      ],
+      "sha256": "7163e20392e4c107b4f34d49f7bff4466fe5c3cab18fe042091f48d680bf6010"
+    },
+    {
+      "path": "experiments/continuation-after-handoff/obligations/OwedEpoch.lean",
+      "role": "proof",
+      "declarations": [
+        "OwedEpoch.owed_or_received_of_reach",
+        "OwedEpoch.reachable_joint_continuation",
+        "OwedEpoch.guarded_receipts_of_service"
+      ],
+      "sha256": "5f4702dcd8fd09678542b24ec60f7c761610eb0754a49225a63b5f8d1c8ccf0e"
+    },
+    {
+      "path": "experiments/continuation-after-handoff/obligations/OwedExamples.lean",
+      "role": "proof",
+      "declarations": [
+        "OwedExamples.individually_timely_but_not_joint",
+        "OwedExamples.jointly_timely_staggered",
+        "OwedExamples.statewise_joint_but_no_common_order"
+      ],
+      "sha256": "a81a2f64e76530fef2453c3368aa6d23119b28b1aaea711e96efd8ee2412a75d"
+    },
+    {
+      "path": "experiments/continuation-after-handoff/obligations/OwedUpgrade.lean",
+      "role": "proof",
+      "declarations": [
+        "OwedUpgrade.sensor_change_with_two_pending"
+      ],
+      "sha256": "c257ca3aaa188b1a56e27dda922d3a9c407cd20c7b1ef26f4c7879a214c84b0a"
+    },
+    {
+      "path": "experiments/continuation-after-handoff/obligations/OwedDispatch.lean",
+      "role": "proof",
+      "declarations": [
+        "OwedDispatch.dispatch_prefix",
+        "OwedDispatch.reachable_dispatch_receipts"
+      ],
+      "sha256": "94c2b713e99c49b39bab393598f74ab8bccce94291796f0eded65b88ffdce30c"
+    },
+    {
+      "path": "experiments/continuation-after-handoff/obligations/OwedRealization.lean",
+      "role": "proof",
+      "declarations": [
+        "OwedRealization.delivered_after_handoff",
+        "OwedRealization.dispatch_after_handoff"
+      ],
+      "sha256": "d7cd287b102191be2149140f4b35e9d5ce61642538b40b63a477868d620e0dc4"
+    },
+    {
+      "path": "experiments/continuation-after-handoff/obligations/OwedCut.lean",
+      "role": "proof",
+      "declarations": [
+        "OwedEpoch.timely_at_past_due"
+      ],
+      "sha256": "2f9d946eb03268ee71b5a66b9e12561a1f10da12c586db8f2714e6795d024207"
+    },
+    {
+      "path": "experiments/continuation-after-handoff/obligations/OwedAdmission.lean",
+      "role": "proof",
+      "declarations": [
+        "OwedAdmission.guard_and_suffix_obligations",
+        "OwedAdmission.erasing_upgrade_rejected",
+        "OwedAdmission.realized_handoff"
+      ],
+      "sha256": "48c9f608ea62c318d25d6975ddf0a2c19d59fe6c2aa1983a88d518411b996e04"
+    },
+    {
+      "path": "experiments/continuation-after-handoff/obligations/OwedCommandBoundary.lean",
+      "role": "proof",
+      "declarations": [
+        "OwedCommandBoundary.outcomes",
+        "OwedCommandBoundary.extra_draw_refutes_effects"
+      ],
+      "sha256": "4b0551d1d22986d9aa2667e0b9ac7399dd7630d6ad425a2633eafad9045694ea"
+    },
+    {
+      "path": "experiments/continuation-after-handoff/obligations/verification.json",
+      "role": "receipt",
+      "declarations": [],
+      "sha256": "a30a39afe1640d6048ae87588709f25eaf46badb837f69da701b01d9292713a1"
+    }
+  ],
+  "proof_bindings": [
+    {
+      "source": "experiments/continuation-after-handoff/obligations/OwedSchedule.lean",
+      "receipt": "experiments/continuation-after-handoff/obligations/verification.json",
+      "sha256_pointer": "/source_sha256/OwedSchedule",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/continuation-after-handoff/obligations/OwedResponse.lean",
+      "receipt": "experiments/continuation-after-handoff/obligations/verification.json",
+      "sha256_pointer": "/source_sha256/OwedResponse",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/continuation-after-handoff/obligations/OwedEpoch.lean",
+      "receipt": "experiments/continuation-after-handoff/obligations/verification.json",
+      "sha256_pointer": "/source_sha256/OwedEpoch",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/continuation-after-handoff/obligations/OwedExamples.lean",
+      "receipt": "experiments/continuation-after-handoff/obligations/verification.json",
+      "sha256_pointer": "/source_sha256/OwedExamples",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/continuation-after-handoff/obligations/OwedUpgrade.lean",
+      "receipt": "experiments/continuation-after-handoff/obligations/verification.json",
+      "sha256_pointer": "/source_sha256/OwedUpgrade",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/continuation-after-handoff/obligations/OwedDispatch.lean",
+      "receipt": "experiments/continuation-after-handoff/obligations/verification.json",
+      "sha256_pointer": "/source_sha256/OwedDispatch",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/continuation-after-handoff/obligations/OwedRealization.lean",
+      "receipt": "experiments/continuation-after-handoff/obligations/verification.json",
+      "sha256_pointer": "/source_sha256/OwedRealization",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/continuation-after-handoff/obligations/OwedCut.lean",
+      "receipt": "experiments/continuation-after-handoff/obligations/verification.json",
+      "sha256_pointer": "/source_sha256/OwedCut",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/continuation-after-handoff/obligations/OwedAdmission.lean",
+      "receipt": "experiments/continuation-after-handoff/obligations/verification.json",
+      "sha256_pointer": "/source_sha256/OwedAdmission",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/continuation-after-handoff/obligations/OwedCommandBoundary.lean",
+      "receipt": "experiments/continuation-after-handoff/obligations/verification.json",
+      "sha256_pointer": "/source_sha256/OwedCommandBoundary",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    }
+  ]
+}

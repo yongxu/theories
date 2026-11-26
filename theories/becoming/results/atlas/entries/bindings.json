@@ -5402,5 +5402,146 @@
    },
    "source": "experiments/continuation-after-handoff/RESULTS.md#study-outcomes"
   }
+ },
+ {
+  "id": "test-cahr",
+  "test": "CAHR",
+  "bears_on": [
+   {
+    "dynamic": "oplax-history-comparison-and-relational-loss",
+    "records": [
+     "oplax-history-comparison-and-relational-loss"
+    ],
+    "laws": [
+     "Becoming.OplaxHistory.fiberSplit_refutes_macro_viability_soundness"
+    ],
+    "how": {
+     "en": "A retained worker transcript and the dispatch events in Redis supply a finite projection of the runs. The receiving process supplies the client-level outcomes."
+    }
+   }
+  ],
+  "binding": {
+   "kind": "run",
+   "target": {
+    "records": [
+     "oplax-history-comparison-and-relational-loss"
+    ],
+    "laws": [
+     "Becoming.OplaxHistory.fiberSplit_refutes_macro_viability_soundness"
+    ],
+    "conclusion": {
+     "en": "Two runs with the same observed dispatch history and different client outcomes preclude a rule on that history alone which identifies timely service in every recorded run."
+    }
+   },
+   "roles": [
+    {
+     "role": {
+      "en": "fine state and viability"
+     },
+     "as": {
+      "en": "one full run and whether every pre-registered job was acknowledged once with its correct content by its own deadline"
+     }
+    },
+    {
+     "role": {
+      "en": "projection"
+     },
+     "as": {
+      "en": "the normalized worker transcript and broker dispatch IDs, payloads and logical ticks, omitting individual deadlines and acknowledgement delay"
+     }
+    }
+   ],
+   "premises": [],
+   "observed": {
+    "en": "The receiver committed to the case list before dispatch, recorded incoming deliveries and echoed acknowledgements to a separate Redis stream across 256 runs."
+   },
+   "result": {
+    "en": "The existing runtime found 4 coarse dispatch-history groups containing both outcomes. Including registered deadlines and the declared acknowledgement delay split all such groups on this grid."
+   },
+   "marks": "the binding",
+   "marks_why": {
+    "en": "The dispatch-only account failed on an actual quiet client. A richer retrospective account separated the recorded outcomes, and the separate pre-registered per-client forecasts were tested against the receiver."
+   },
+   "alternative": {
+    "en": "Contents, intervention authority, reporting channel and logical delays were set by the study. A conventional controller combining local verification and periodic audit used the same transport."
+   },
+   "source": "experiments/continuation-after-handoff/receiver/RESULTS.md#receiver-outcomes"
+  }
+ },
+ {
+  "id": "test-cahr-cv",
+  "test": "CAHR-CV",
+  "bears_on": [
+   {
+    "dynamic": "a-reading-kept-by-its-update",
+    "records": [
+     "a-response-common-over-a-reading"
+    ],
+    "laws": [
+     "Becoming.«共应当且仅当所闭之承遍»"
+    ],
+    "how": {
+     "en": "Two histories are related when the worker has the same local read, or when the receiver does. One correct yes/no answer must be available through each read at the specified cut.",
+     "zh": "若两个历程给工作进程相同的本地读数，或给接收进程相同的本地读数，就把它们关联起来。到指定截止点，两方各凭自己的读数都须能给出同一正确的是非判断。"
+    }
+   }
+  ],
+  "binding": {
+   "kind": "run",
+   "target": {
+    "records": [
+     "common-responses-across-question-languages"
+    ],
+    "laws": [
+     "Becoming.WholeReading.common_answer_iff",
+     "Becoming.OverlappingReadings.shared_iff_union"
+    ],
+    "conclusion": {
+     "en": "For a fixed yes/no question with a decided answer on these histories, both readers can answer independently exactly when the answer is constant among every pair with the same worker read and every pair with the same receiver read.",
+     "zh": "在这些历程中，对一个答案可判定的是非问题，两方能各自正确作答，恰当工作进程读数相同的每一对历程都具有相同答案，接收进程读数相同的每一对历程也都如此。"
+    }
+   },
+   "roles": [
+    {
+     "role": {
+      "en": "question and truth",
+      "zh": "问题与真值"
+     },
+     "as": {
+      "en": "Whether the matching old-quiet ID and payload were acknowledged at least once by the inclusive logical due tick, as checked from the registration and acknowledgement stream.",
+      "zh": "根据登记和确认流，检查在逻辑截止时刻（含）之前，是否至少确认过一次与 old-quiet 的标识和内容相符的任务。"
+     }
+    },
+    {
+     "role": {
+      "en": "two readings",
+      "zh": "两种读法"
+     },
+     "as": {
+      "en": "Each endpoint's allowed local inputs. In the archive they are taken at closure. In the fresh runs the worker and receiver must each commit a verdict using their information at the decision cut.",
+      "zh": "各端点获准读取的本地输入。在档案中读至整次运行结束。在新运行中，工作进程和接收进程各自只凭判断截止点前可用的信息提交结论。"
+     }
+    }
+   ],
+   "premises": [],
+   "observed": {
+    "en": "After reconstructing 256 archived runs, eight fresh local Redis histories crossed the first repair, confirmation delay and withholding. The two processes submitted their own yes/no decisions. The scorer read the registered obligation and actual acknowledgement stream.",
+    "zh": "重读 256 次旧运行后，另在本地 Redis 中交叉改变首轮修复、确认延迟和是否扣留确认，得到 8 次新历程。两个进程各自提交是非判断。评分程序核对所登记的委托及实际确认流。"
+   },
+   "result": {
+    "en": "One of eight fresh histories met the deadline. With the acknowledgement feed delivered by stream closure, both endpoints were correct on all eight. With dispatch records and the registered delay they were correct on four of four ordinary histories, but one pair with the same worker input required opposite answers once withholding was allowed.",
+    "zh": "8 次新历程中有 1 次按时确认。工作端在流关闭时已收到确认流，两端 8 次都各自答对。工作端根据派送记录和登记延迟，两端在 4 次正常历程中都答对。允许接收端扣留确认后，出现一对工作端输入相同、须给出相反答案的历程。"
+   },
+   "marks": "nothing failed",
+   "marks_why": {
+    "en": "All frozen live checks passed. The equal-read pairs put a limit on the worker’s information for this question. The receiver’s verdict and a pooled calculation could both be correct even when the worker could not decide.",
+    "zh": "新运行的事前检验均通过。读数相同却须给出相反答案的历程对，指出工作端的信息在这个问题上能支持什么判断。接收端和集中读两端记录的人都能答对时，工作端仍可能无法作出判断。"
+   },
+   "alternative": {
+    "en": "The experiment supplies the target, due tick and stream-closing signal. Dispatch evidence can stand in for confirmation on histories where scheduled acknowledgements occur. Withholding tests that assumption.",
+    "zh": "实验给定了要判断的任务、逻辑截止时刻和流关闭信号。在确认按计划发生的历程中，派送证据可代替确认证据。扣留确认的干预检验了这一假定。"
+   },
+   "source": "experiments/continuation-after-handoff/receiver/common-verdict/RESULTS.md#endpoint-verdicts"
+  }
  }
 ]

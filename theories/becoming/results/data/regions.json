@@ -421,6 +421,11 @@
       "base": "old-base",
       "note": "decided finite family: arising and ceasing keep pace"
     },
+    "common-responses-across-question-languages": {
+      "region": "knowing",
+      "base": "grammar",
+      "note": "AI-written. Common responses over two readings, with exact question translations and the three-rafter model as an instance."
+    },
     "comparing-two-courses-on-what-they-admit": {
       "region": "significance",
       "base": "old-base",
@@ -2980,6 +2985,11 @@
       "region": "knowing",
       "base": "general",
       "note": "Becoming.EndogenousDetectionRace + EndogenousEmergence (Frontier 1): pre-capture turning window under any cadence and split-evidence exchange vs closed silencing"
+    },
+    "outstanding-commitments-through-handoff": {
+      "region": "collective",
+      "base": "frame",
+      "note": "AI-written. The obligation ledger is checked along steps and finite paths of the anchored epoch process in the collectives chapter."
     },
     "open-ended-epoch-handoff": {
       "region": "map",

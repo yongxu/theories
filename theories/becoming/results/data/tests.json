@@ -914,6 +914,30 @@
       "quote": "The same three public fields admitted timely delivery for the mixed queue and missed an urgent client after handoff.",
       "quote_path": "experiments/continuation-after-handoff/RESULTS.md",
       "gloss": "On the journal and mixed SQLite queues, the model agreed with exhaustive client-level feasibility in all 32 honest strata. The same certificate missed an urgent deadline in 12 honest SQLite runs. The conventional dispatcher covered every jointly feasible case."
+    },
+    {
+      "id": "CAHR",
+      "name": "Receiver-confirmed commitments across worker retirement",
+      "thesis": "",
+      "folder": "experiments/continuation-after-handoff/receiver/RESULTS.md",
+      "frozen": "2026-11-26",
+      "run": "2026-11-26",
+      "outcome": "mixed",
+      "quote": "Receiver receipts and precommitted deadlines identified the first missed commitments after the original worker had retired.",
+      "quote_path": "experiments/continuation-after-handoff/receiver/RESULTS.md",
+      "gloss": "The client-level forecast matched all 256 Redis runs. The dispatch-only forecast gave 16 false guarantees. Identical dispatch histories could keep every commitment or miss a deadline for a client who never reported."
+    },
+    {
+      "id": "CAHR-CV",
+      "name": "Two endpoints judge a silent client’s confirmation",
+      "thesis": "",
+      "folder": "experiments/continuation-after-handoff/receiver/common-verdict/RESULTS.md",
+      "frozen": "2026-11-26",
+      "run": "2026-11-26",
+      "outcome": "passed",
+      "quote": "With the closed acknowledgement stream available to the worker, both endpoint judges correctly determined in all eight histories whether confirmation was timely. Dispatch records and registered delay sufficed on the four ordinary histories and gave the wrong answer once when the receiver withheld confirmation.",
+      "quote_path": "experiments/continuation-after-handoff/receiver/common-verdict/RESULTS.md",
+      "gloss": "Of 32 original worker reads in 256 archived runs, 15 admitted opposite answers. Across eight fresh Redis histories both judges were correct in eight with the on-time acknowledgement feed, seven with dispatch and registered delay, and five each with the baseline, duplicate and late inputs. A withheld acknowledgement defeated the dispatch rule."
     }
   ]
 }

@@ -1,0 +1,564 @@
+{
+  "assigned_pairs": 8,
+  "assigned_trials": 16,
+  "by_arm": {
+    "delayed": {
+      "long": {
+        "received": 8
+      },
+      "server_transfer_matches": 8,
+      "short": {
+        "timeout": 8
+      }
+    },
+    "fast": {
+      "long": {
+        "received": 8
+      },
+      "server_transfer_matches": 8,
+      "short": {
+        "received": 8
+      }
+    }
+  },
+  "pair_counts": {
+    "matched": 8
+  },
+  "pairs": [
+    {
+      "delayed_long": "received",
+      "delayed_short": "timeout",
+      "fast_long": "received",
+      "fast_short": "received",
+      "pair": 0,
+      "status": "matched"
+    },
+    {
+      "delayed_long": "received",
+      "delayed_short": "timeout",
+      "fast_long": "received",
+      "fast_short": "received",
+      "pair": 1,
+      "status": "matched"
+    },
+    {
+      "delayed_long": "received",
+      "delayed_short": "timeout",
+      "fast_long": "received",
+      "fast_short": "received",
+      "pair": 2,
+      "status": "matched"
+    },
+    {
+      "delayed_long": "received",
+      "delayed_short": "timeout",
+      "fast_long": "received",
+      "fast_short": "received",
+      "pair": 3,
+      "status": "matched"
+    },
+    {
+      "delayed_long": "received",
+      "delayed_short": "timeout",
+      "fast_long": "received",
+      "fast_short": "received",
+      "pair": 4,
+      "status": "matched"
+    },
+    {
+      "delayed_long": "received",
+      "delayed_short": "timeout",
+      "fast_long": "received",
+      "fast_short": "received",
+      "pair": 5,
+      "status": "matched"
+    },
+    {
+      "delayed_long": "received",
+      "delayed_short": "timeout",
+      "fast_long": "received",
+      "fast_short": "received",
+      "pair": 6,
+      "status": "matched"
+    },
+    {
+      "delayed_long": "received",
+      "delayed_short": "timeout",
+      "fast_long": "received",
+      "fast_short": "received",
+      "pair": 7,
+      "status": "matched"
+    }
+  ],
+  "recorded_rows": 16,
+  "trial_counts": {
+    "matched": 16
+  },
+  "trials": [
+    {
+      "arm": "fast",
+      "blocked_at_registration": 2,
+      "long": "received",
+      "order": 0,
+      "pair": 0,
+      "payload": "accepted-obligation-0",
+      "pending_key": "timed:0:fast:pending",
+      "process_pids": {
+        "long": 34142,
+        "prior": 34140,
+        "publish": 34145,
+        "short": 34141
+      },
+      "published_id": "1795679058445-0",
+      "reader_elapsed_ms": {
+        "long": 35.927166,
+        "short": 37.744708
+      },
+      "release_exit_minus_target_ms": 8.180292,
+      "release_start_minus_target_ms": 0.787667,
+      "server_transfer_matches": true,
+      "short": "received",
+      "status": "matched",
+      "stream": "timed:0:fast:deliveries",
+      "trial_elapsed_ms": 49.092333,
+      "trial_end_ns": 1902216644875541,
+      "trial_start_ns": 1902216595783208
+    },
+    {
+      "arm": "delayed",
+      "blocked_at_registration": 2,
+      "long": "received",
+      "order": 1,
+      "pair": 0,
+      "payload": "accepted-obligation-0",
+      "pending_key": "timed:0:delayed:pending",
+      "process_pids": {
+        "long": 34148,
+        "prior": 34146,
+        "publish": 34179,
+        "short": 34147
+      },
+      "published_id": "1795679059024-0",
+      "reader_elapsed_ms": {
+        "long": 566.871792,
+        "short": 245.257084
+      },
+      "release_exit_minus_target_ms": 8.877,
+      "release_start_minus_target_ms": 1.856,
+      "server_transfer_matches": true,
+      "short": "timeout",
+      "status": "matched",
+      "stream": "timed:0:delayed:deliveries",
+      "trial_elapsed_ms": 576.059959,
+      "trial_end_ns": 1902217223224500,
+      "trial_start_ns": 1902216647164541
+    },
+    {
+      "arm": "fast",
+      "blocked_at_registration": 2,
+      "long": "received",
+      "order": 1,
+      "pair": 1,
+      "payload": "accepted-obligation-1",
+      "pending_key": "timed:1:fast:pending",
+      "process_pids": {
+        "long": 34218,
+        "prior": 34217,
+        "publish": 34243,
+        "short": 34219
+      },
+      "published_id": "1795679059656-0",
+      "reader_elapsed_ms": {
+        "long": 36.263708,
+        "short": 34.450459
+      },
+      "release_exit_minus_target_ms": 6.682834,
+      "release_start_minus_target_ms": 0.138125,
+      "server_transfer_matches": true,
+      "short": "received",
+      "status": "matched",
+      "stream": "timed:1:fast:deliveries",
+      "trial_elapsed_ms": 43.336083,
+      "trial_end_ns": 1902217854941458,
+      "trial_start_ns": 1902217811605375
+    },
+    {
+      "arm": "delayed",
+      "blocked_at_registration": 2,
+      "long": "received",
+      "order": 0,
+      "pair": 1,
+      "payload": "accepted-obligation-1",
+      "pending_key": "timed:1:delayed:pending",
+      "process_pids": {
+        "long": 34182,
+        "prior": 34181,
+        "publish": 34215,
+        "short": 34183
+      },
+      "published_id": "1795679059609-0",
+      "reader_elapsed_ms": {
+        "long": 571.399708,
+        "short": 269.432042
+      },
+      "release_exit_minus_target_ms": 12.175834,
+      "release_start_minus_target_ms": 5.029917,
+      "server_transfer_matches": true,
+      "short": "timeout",
+      "status": "matched",
+      "stream": "timed:1:delayed:deliveries",
+      "trial_elapsed_ms": 578.375291,
+      "trial_end_ns": 1902217808116041,
+      "trial_start_ns": 1902217229740750
+    },
+    {
+      "arm": "fast",
+      "blocked_at_registration": 2,
+      "long": "received",
+      "order": 0,
+      "pair": 2,
+      "payload": "accepted-obligation-2",
+      "pending_key": "timed:2:fast:pending",
+      "process_pids": {
+        "long": 34247,
+        "prior": 34245,
+        "publish": 34249,
+        "short": 34246
+      },
+      "published_id": "1795679059697-0",
+      "reader_elapsed_ms": {
+        "long": 32.970125,
+        "short": 34.439333
+      },
+      "release_exit_minus_target_ms": 7.1615,
+      "release_start_minus_target_ms": 0.423375,
+      "server_transfer_matches": true,
+      "short": "received",
+      "status": "matched",
+      "stream": "timed:2:fast:deliveries",
+      "trial_elapsed_ms": 40.77375,
+      "trial_end_ns": 1902217896278583,
+      "trial_start_ns": 1902217855504833
+    },
+    {
+      "arm": "delayed",
+      "blocked_at_registration": 2,
+      "long": "received",
+      "order": 1,
+      "pair": 2,
+      "payload": "accepted-obligation-2",
+      "pending_key": "timed:2:delayed:pending",
+      "process_pids": {
+        "long": 34254,
+        "prior": 34251,
+        "publish": 34298,
+        "short": 34252
+      },
+      "published_id": "1795679060278-0",
+      "reader_elapsed_ms": {
+        "long": 564.558084,
+        "short": 202.043417
+      },
+      "release_exit_minus_target_ms": 8.633417,
+      "release_start_minus_target_ms": 1.954708,
+      "server_transfer_matches": true,
+      "short": "timeout",
+      "status": "matched",
+      "stream": "timed:2:delayed:deliveries",
+      "trial_elapsed_ms": 572.990333,
+      "trial_end_ns": 1902218477398416,
+      "trial_start_ns": 1902217904408083
+    },
+    {
+      "arm": "fast",
+      "blocked_at_registration": 2,
+      "long": "received",
+      "order": 1,
+      "pair": 3,
+      "payload": "accepted-obligation-3",
+      "pending_key": "timed:3:fast:pending",
+      "process_pids": {
+        "long": 34415,
+        "prior": 34414,
+        "publish": 34418,
+        "short": 34416
+      },
+      "published_id": "1795679060932-0",
+      "reader_elapsed_ms": {
+        "long": 58.852917,
+        "short": 55.749292
+      },
+      "release_exit_minus_target_ms": 26.880458,
+      "release_start_minus_target_ms": 6.915291,
+      "server_transfer_matches": true,
+      "short": "received",
+      "status": "matched",
+      "stream": "timed:3:fast:deliveries",
+      "trial_elapsed_ms": 67.616584,
+      "trial_end_ns": 1902219132370125,
+      "trial_start_ns": 1902219064753541
+    },
+    {
+      "arm": "delayed",
+      "blocked_at_registration": 2,
+      "long": "received",
+      "order": 0,
+      "pair": 3,
+      "payload": "accepted-obligation-3",
+      "pending_key": "timed:3:delayed:pending",
+      "process_pids": {
+        "long": 34300,
+        "prior": 34299,
+        "publish": 34413,
+        "short": 34301
+      },
+      "published_id": "1795679060863-0",
+      "reader_elapsed_ms": {
+        "long": 568.8345,
+        "short": 223.629542
+      },
+      "release_exit_minus_target_ms": 10.35925,
+      "release_start_minus_target_ms": 2.133084,
+      "server_transfer_matches": true,
+      "short": "timeout",
+      "status": "matched",
+      "stream": "timed:3:delayed:deliveries",
+      "trial_elapsed_ms": 575.815333,
+      "trial_end_ns": 1902219062843833,
+      "trial_start_ns": 1902218487028500
+    },
+    {
+      "arm": "fast",
+      "blocked_at_registration": 2,
+      "long": "received",
+      "order": 0,
+      "pair": 4,
+      "payload": "accepted-obligation-4",
+      "pending_key": "timed:4:fast:pending",
+      "process_pids": {
+        "long": 34421,
+        "prior": 34419,
+        "publish": 34423,
+        "short": 34420
+      },
+      "published_id": "1795679061013-0",
+      "reader_elapsed_ms": {
+        "long": 56.817709,
+        "short": 59.024667
+      },
+      "release_exit_minus_target_ms": 24.250125,
+      "release_start_minus_target_ms": 5.239708,
+      "server_transfer_matches": true,
+      "short": "received",
+      "status": "matched",
+      "stream": "timed:4:fast:deliveries",
+      "trial_elapsed_ms": 83.873042,
+      "trial_end_ns": 1902219216973083,
+      "trial_start_ns": 1902219133100041
+    },
+    {
+      "arm": "delayed",
+      "blocked_at_registration": 2,
+      "long": "received",
+      "order": 1,
+      "pair": 4,
+      "payload": "accepted-obligation-4",
+      "pending_key": "timed:4:delayed:pending",
+      "process_pids": {
+        "long": 34427,
+        "prior": 34425,
+        "publish": 34441,
+        "short": 34426
+      },
+      "published_id": "1795679061640-0",
+      "reader_elapsed_ms": {
+        "long": 583.803708,
+        "short": 281.74775
+      },
+      "release_exit_minus_target_ms": 13.31775,
+      "release_start_minus_target_ms": 3.177417,
+      "server_transfer_matches": true,
+      "short": "timeout",
+      "status": "matched",
+      "stream": "timed:4:delayed:deliveries",
+      "trial_elapsed_ms": 621.532708,
+      "trial_end_ns": 1902219839064916,
+      "trial_start_ns": 1902219217532208
+    },
+    {
+      "arm": "fast",
+      "blocked_at_registration": 2,
+      "long": "received",
+      "order": 1,
+      "pair": 5,
+      "payload": "accepted-obligation-5",
+      "pending_key": "timed:5:fast:pending",
+      "process_pids": {
+        "long": 34465,
+        "prior": 34464,
+        "publish": 34468,
+        "short": 34466
+      },
+      "published_id": "1795679062333-0",
+      "reader_elapsed_ms": {
+        "long": 41.16075,
+        "short": 38.554667
+      },
+      "release_exit_minus_target_ms": 9.751334,
+      "release_start_minus_target_ms": 0.834125,
+      "server_transfer_matches": true,
+      "short": "received",
+      "status": "matched",
+      "stream": "timed:5:fast:deliveries",
+      "trial_elapsed_ms": 51.414042,
+      "trial_end_ns": 1902220532393000,
+      "trial_start_ns": 1902220480978958
+    },
+    {
+      "arm": "delayed",
+      "blocked_at_registration": 2,
+      "long": "received",
+      "order": 0,
+      "pair": 5,
+      "payload": "accepted-obligation-5",
+      "pending_key": "timed:5:delayed:pending",
+      "process_pids": {
+        "long": 34444,
+        "prior": 34443,
+        "publish": 34463,
+        "short": 34445
+      },
+      "published_id": "1795679062281-0",
+      "reader_elapsed_ms": {
+        "long": 620.473375,
+        "short": 266.532834
+      },
+      "release_exit_minus_target_ms": 13.103333,
+      "release_start_minus_target_ms": 4.30925,
+      "server_transfer_matches": true,
+      "short": "timeout",
+      "status": "matched",
+      "stream": "timed:5:delayed:deliveries",
+      "trial_elapsed_ms": 638.140416,
+      "trial_end_ns": 1902220479855291,
+      "trial_start_ns": 1902219841714875
+    },
+    {
+      "arm": "fast",
+      "blocked_at_registration": 2,
+      "long": "received",
+      "order": 0,
+      "pair": 6,
+      "payload": "accepted-obligation-6",
+      "pending_key": "timed:6:fast:pending",
+      "process_pids": {
+        "long": 34471,
+        "prior": 34469,
+        "publish": 34473,
+        "short": 34470
+      },
+      "published_id": "1795679062381-0",
+      "reader_elapsed_ms": {
+        "long": 37.508166,
+        "short": 39.641333
+      },
+      "release_exit_minus_target_ms": 9.488541,
+      "release_start_minus_target_ms": 1.13775,
+      "server_transfer_matches": true,
+      "short": "received",
+      "status": "matched",
+      "stream": "timed:6:fast:deliveries",
+      "trial_elapsed_ms": 47.789,
+      "trial_end_ns": 1902220580472000,
+      "trial_start_ns": 1902220532683000
+    },
+    {
+      "arm": "delayed",
+      "blocked_at_registration": 2,
+      "long": "received",
+      "order": 1,
+      "pair": 6,
+      "payload": "accepted-obligation-6",
+      "pending_key": "timed:6:delayed:pending",
+      "process_pids": {
+        "long": 34477,
+        "prior": 34474,
+        "publish": 34508,
+        "short": 34476
+      },
+      "published_id": "1795679062986-0",
+      "reader_elapsed_ms": {
+        "long": 593.351084,
+        "short": 257.427709
+      },
+      "release_exit_minus_target_ms": 34.883542,
+      "release_start_minus_target_ms": 0.951125,
+      "server_transfer_matches": true,
+      "short": "timeout",
+      "status": "matched",
+      "stream": "timed:6:delayed:deliveries",
+      "trial_elapsed_ms": 605.607459,
+      "trial_end_ns": 1902221187912875,
+      "trial_start_ns": 1902220582305416
+    },
+    {
+      "arm": "fast",
+      "blocked_at_registration": 2,
+      "long": "received",
+      "order": 1,
+      "pair": 7,
+      "payload": "accepted-obligation-7",
+      "pending_key": "timed:7:fast:pending",
+      "process_pids": {
+        "long": 34530,
+        "prior": 34529,
+        "publish": 34551,
+        "short": 34531
+      },
+      "published_id": "1795679063674-0",
+      "reader_elapsed_ms": {
+        "long": 42.677291,
+        "short": 40.2665
+      },
+      "release_exit_minus_target_ms": 11.454,
+      "release_start_minus_target_ms": 3.169208,
+      "server_transfer_matches": true,
+      "short": "received",
+      "status": "matched",
+      "stream": "timed:7:fast:deliveries",
+      "trial_elapsed_ms": 51.661208,
+      "trial_end_ns": 1902221872952666,
+      "trial_start_ns": 1902221821291458
+    },
+    {
+      "arm": "delayed",
+      "blocked_at_registration": 2,
+      "long": "received",
+      "order": 0,
+      "pair": 7,
+      "payload": "accepted-obligation-7",
+      "pending_key": "timed:7:delayed:pending",
+      "process_pids": {
+        "long": 34515,
+        "prior": 34511,
+        "publish": 34528,
+        "short": 34516
+      },
+      "published_id": "1795679063620-0",
+      "reader_elapsed_ms": {
+        "long": 606.293042,
+        "short": 244.753375
+      },
+      "release_exit_minus_target_ms": 13.77875,
+      "release_start_minus_target_ms": 0.749375,
+      "server_transfer_matches": true,
+      "short": "timeout",
+      "status": "matched",
+      "stream": "timed:7:delayed:deliveries",
+      "trial_elapsed_ms": 630.356417,
+      "trial_end_ns": 1902221819428750,
+      "trial_start_ns": 1902221189072333
+    }
+  ],
+  "verdict": "SUPPORTED"
+}

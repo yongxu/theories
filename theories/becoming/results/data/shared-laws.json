@@ -58,9 +58,9 @@
   ]
  },
  "counts": {
-  "laws": 4589,
+  "laws": 4609,
   "no_declarations": 9,
-  "outside": 433,
+  "outside": 453,
   "grammar": 1187,
   "balance, represented": 644,
   "anchor, not reached": 102,
@@ -10352,6 +10352,144 @@
     ],
     "grammar": false,
     "dependence": "balance, represented"
+   }
+  ],
+  "common-responses-across-question-languages": [
+   {
+    "law": 1,
+    "declarations": [
+     "Becoming.PresentationResponse.exact_reduced_common_response",
+     "Becoming.PresentationResponse.extending_questions_preserves_common_response",
+     "Becoming.PresentationResponse.translated_questions_share_common_response",
+     "Becoming.PresentationResponse.synonymous_questions_share_common_response"
+    ],
+    "outside": [
+     "Becoming.PresentationResponse.exact_reduced_common_response",
+     "Becoming.PresentationResponse.extending_questions_preserves_common_response",
+     "Becoming.PresentationResponse.translated_questions_share_common_response",
+     "Becoming.PresentationResponse.synonymous_questions_share_common_response"
+    ]
+   },
+   {
+    "law": 2,
+    "declarations": [
+     "Becoming.PresentationResponse.refinement_iff_preserves_feasible_responses",
+     "Becoming.PresentationResponse.second_question_changes_available_response"
+    ],
+    "outside": [
+     "Becoming.PresentationResponse.refinement_iff_preserves_feasible_responses",
+     "Becoming.PresentationResponse.second_question_changes_available_response"
+    ]
+   },
+   {
+    "law": 3,
+    "declarations": [
+     "Becoming.WholeReading.common_answer_iff",
+     "Becoming.WholeReading.grade_answers_intact"
+    ],
+    "outside": [
+     "Becoming.WholeReading.common_answer_iff",
+     "Becoming.WholeReading.grade_answers_intact"
+    ]
+   },
+   {
+    "law": 4,
+    "declarations": [
+     "Becoming.WholeReading.rafters_distinguish_readings",
+     "Becoming.WholeReading.RafterCounts.standing_grade",
+     "Becoming.WholeReading.RafterCounts.standing_and_missing_share_response"
+    ],
+    "outside": [
+     "Becoming.WholeReading.rafters_distinguish_readings",
+     "Becoming.WholeReading.RafterCounts.standing_grade",
+     "Becoming.WholeReading.RafterCounts.standing_and_missing_share_response"
+    ]
+   },
+   {
+    "law": 5,
+    "declarations": [
+     "Becoming.WholeReading.OnSiteProbe.storage_changes_answerability"
+    ],
+    "outside": [
+     "Becoming.WholeReading.OnSiteProbe.storage_changes_answerability"
+    ]
+   },
+   {
+    "law": 6,
+    "declarations": [
+     "Becoming.OverlappingReadings.shared_iff_union",
+     "Becoming.OverlappingReadings.shared_response_iff_paths"
+    ],
+    "outside": [
+     "Becoming.OverlappingReadings.shared_iff_union",
+     "Becoming.OverlappingReadings.shared_response_iff_paths"
+    ]
+   },
+   {
+    "law": 7,
+    "declarations": [
+     "Becoming.OverlappingReadings.Grid.separately_feasible",
+     "Becoming.OverlappingReadings.Grid.two_steps",
+     "Becoming.OverlappingReadings.Grid.no_shared_response",
+     "Becoming.OverlappingReadings.Grid.publishing_comparison_restores_shared"
+    ],
+    "outside": [
+     "Becoming.OverlappingReadings.Grid.separately_feasible",
+     "Becoming.OverlappingReadings.Grid.two_steps",
+     "Becoming.OverlappingReadings.Grid.no_shared_response",
+     "Becoming.OverlappingReadings.Grid.publishing_comparison_restores_shared"
+    ]
+   },
+   {
+    "law": 8,
+    "declarations": [
+     "Becoming.TwoRoundResponse.fixed_response_iff_paths"
+    ],
+    "outside": [
+     "Becoming.TwoRoundResponse.fixed_response_iff_paths"
+    ]
+   },
+   {
+    "law": 9,
+    "declarations": [
+     "Becoming.TwoRoundResponse.guarded_two_rounds_viable"
+    ],
+    "outside": [
+     "Becoming.TwoRoundResponse.guarded_two_rounds_viable"
+    ]
+   },
+   {
+    "law": 10,
+    "declarations": [
+     "Becoming.ReachableReadings.common_report_on_histories",
+     "Becoming.ReachableReadings.paths_after_restriction",
+     "Becoming.ReachableReadings.paths_before_restriction_fail"
+    ],
+    "outside": [
+     "Becoming.ReachableReadings.common_report_on_histories",
+     "Becoming.ReachableReadings.paths_after_restriction",
+     "Becoming.ReachableReadings.paths_before_restriction_fail"
+    ]
+   },
+   {
+    "law": 11,
+    "declarations": [
+     "Becoming.TwoRoundGrid.separately_feasible",
+     "Becoming.TwoRoundGrid.shared_iff_separates"
+    ],
+    "outside": [
+     "Becoming.TwoRoundGrid.separately_feasible",
+     "Becoming.TwoRoundGrid.shared_iff_separates"
+    ]
+   },
+   {
+    "law": 12,
+    "declarations": [
+     "Becoming.TwoRoundGrid.intervention_verdicts"
+    ],
+    "outside": [
+     "Becoming.TwoRoundGrid.intervention_verdicts"
+    ]
    }
   ],
   "comparing-two-courses-on-what-they-admit": [
@@ -38211,6 +38349,104 @@
     ],
     "grammar": false,
     "dependence": "balance, represented"
+   }
+  ],
+  "outstanding-commitments-through-handoff": [
+   {
+    "law": 1,
+    "declarations": [
+     "OwedEpoch.timely_at_past_due"
+    ],
+    "outside": [
+     "OwedEpoch.timely_at_past_due"
+    ]
+   },
+   {
+    "law": 2,
+    "declarations": [
+     "OwedSchedule.good_of_slots",
+     "OwedResponse.good_of_cover",
+     "OwedResponse.uniform_of_envelopes"
+    ],
+    "outside": [
+     "OwedSchedule.good_of_slots",
+     "OwedResponse.good_of_cover",
+     "OwedResponse.uniform_of_envelopes"
+    ]
+   },
+   {
+    "law": 3,
+    "declarations": [
+     "OwedEpoch.owed_or_received_of_reach",
+     "OwedEpoch.reachable_joint_continuation"
+    ],
+    "outside": [
+     "OwedEpoch.owed_or_received_of_reach",
+     "OwedEpoch.reachable_joint_continuation"
+    ]
+   },
+   {
+    "law": 4,
+    "declarations": [
+     "OwedAdmission.guard_and_suffix_obligations",
+     "OwedAdmission.erasing_upgrade_rejected",
+     "OwedAdmission.realized_handoff"
+    ],
+    "outside": [
+     "OwedAdmission.guard_and_suffix_obligations",
+     "OwedAdmission.erasing_upgrade_rejected",
+     "OwedAdmission.realized_handoff"
+    ]
+   },
+   {
+    "law": 5,
+    "declarations": [
+     "OwedEpoch.guarded_receipts_of_service",
+     "OwedDispatch.dispatch_prefix",
+     "OwedDispatch.reachable_dispatch_receipts"
+    ],
+    "outside": [
+     "OwedEpoch.guarded_receipts_of_service",
+     "OwedDispatch.dispatch_prefix",
+     "OwedDispatch.reachable_dispatch_receipts"
+    ]
+   },
+   {
+    "law": 6,
+    "declarations": [
+     "OwedExamples.individually_timely_but_not_joint",
+     "OwedExamples.jointly_timely_staggered",
+     "OwedExamples.statewise_joint_but_no_common_order"
+    ],
+    "outside": [
+     "OwedExamples.individually_timely_but_not_joint",
+     "OwedExamples.jointly_timely_staggered",
+     "OwedExamples.statewise_joint_but_no_common_order"
+    ]
+   },
+   {
+    "law": 7,
+    "declarations": [
+     "OwedUpgrade.sensor_change_with_two_pending",
+     "OwedRealization.delivered_after_handoff",
+     "OwedRealization.dispatch_after_handoff"
+    ],
+    "outside": [
+     "OwedUpgrade.sensor_change_with_two_pending",
+     "OwedRealization.delivered_after_handoff",
+     "OwedRealization.dispatch_after_handoff"
+    ]
+   },
+   {
+    "law": 8,
+    "declarations": [
+     "OwedCommandBoundary.outcomes",
+     "OwedCommandBoundary.extra_draw_refutes_effects"
+    ],
+    "outside": [
+     "OwedCommandBoundary.outcomes",
+     "OwedCommandBoundary.extra_draw_refutes_effects"
+    ]
    }
   ],
   "own-count-misses-joint-excess": [

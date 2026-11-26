@@ -1,0 +1,446 @@
+{
+  "schema_version": 2,
+  "id": "common-responses-across-question-languages",
+  "title": {
+    "en": "Common responses across question languages",
+    "zh": "不同问题语言中的共应"
+  },
+  "kind": "theorem",
+  "status": "recorded-checked",
+  "family": "F02",
+  "reviewed_at_utc": "2026-11-26T08:53:32+00:00",
+  "statement": {
+    "en": "Exact reduced descriptions carry the same responses under answer-preserving translations both ways. For a supplied first response, a shared next response exists exactly when each possible successor history has an act admissible at every endpoint of its finite paths under either next reading.",
+    "zh": "双向翻译逐一保留答案时，精确且约简的描述支持相同的共应。给定首次应答，后续共应存在，当且仅当每段可能的后继历程都有一个行动，在依后续任一读法走有限步可达的所有终点均可接受。"
+  },
+  "laws": [
+    {
+      "en": "For one question family, exact, reduced encodings identify the same pairs of situations and support the same response relation. Adding questions preserves each old response if the old encoding is reduced, the new one is exact, and every old answer is preserved. Translation in both directions gives equivalence, even with synonymous questions.",
+      "zh": "对于同一组问题，精确且约简的编码把相同的情形对视为相同，因而支持同一应答关系。旧编码约简、新编码精确且保留每个旧问题的答案时，增加问题保留每个旧共应。双向保留答案就得到等价，两种语言可以有不同数目的同义问题。",
+      "declarations": [
+        "Becoming.PresentationResponse.exact_reduced_common_response",
+        "Becoming.PresentationResponse.extending_questions_preserves_common_response",
+        "Becoming.PresentationResponse.translated_questions_share_common_response",
+        "Becoming.PresentationResponse.synonymous_questions_share_common_response"
+      ]
+    },
+    {
+      "en": "A finer reading preserves every old distinction exactly when it preserves the existence of a common response for every requirement whose acts are the old codes. Asking for the old code itself suffices to test the converse. In the two-bit example, reading only the first bit makes it impossible to report the second.",
+      "zh": "一种读法保留旧读法作出的每个区分，当且仅当对于每个以旧编码作为行动的要求，只要旧读法容许共应，新读法也容许。反向只需考察要求报出旧编码的情形。在两位的例子中，只读第一位就无法保证报对第二位。",
+      "declarations": [
+        "Becoming.PresentationResponse.refinement_iff_preserves_feasible_responses",
+        "Becoming.PresentationResponse.second_question_changes_available_response"
+      ]
+    },
+    {
+      "en": "A common yes/no report exists exactly when truth is decided at every situation and agrees on every related pair. If a whole is active exactly while every listed part is active and part activity is decided at each step, the number of active parts supports a correct report of whether the whole is active.",
+      "zh": "每种情形都能判定所问命题、且被读法关联的任意两种情形真值一致，恰是能作出共同的是非报告的条件。若整体恰在所列各部分都活跃时活跃，且每一步都能判定各部分是否活跃，则活跃部分的个数足以正确报告整体是否活跃。",
+      "declarations": [
+        "Becoming.WholeReading.common_answer_iff",
+        "Becoming.WholeReading.grade_answers_intact"
+      ]
+    },
+    {
+      "en": "On the same three-rafter history, one response relation reports intactness correctly under either the standing count or the missing count. Reporting only whether any rafter remains merges the initial step with the next, when the answers differ.",
+      "zh": "在同一段三椽房屋的历程中，无论数还在的椽还是数已拆的椽，同一应答关系都能正确报告房屋是否完整。只报告是否还有椽，会把初始一步和下一步合在一起，而两步的正确答案相反。",
+      "declarations": [
+        "Becoming.WholeReading.rafters_distinguish_readings",
+        "Becoming.WholeReading.RafterCounts.standing_grade",
+        "Becoming.WholeReading.RafterCounts.standing_and_missing_share_response"
+      ]
+    },
+    {
+      "en": "In a separate four-inspection model, every removed original stays on site and replacements are installed. Counting installed rafters merges the first and fourth inspections, where opposite answers are required about whether an original is still installed. Counting all rafters on site separates the answers throughout these four inspections.",
+      "zh": "另设四次查验，拆下的原椽都留在现场，并装上替换椽。按已安装的椽数，第一次与第四次查验相同，但对是否仍有原椽装着须给出相反答案。数现场所有椽，在这四次查验中都足以回答该问题。",
+      "declarations": [
+        "Becoming.WholeReading.OnSiteProbe.storage_changes_answerability"
+      ]
+    },
+    {
+      "en": "One response relation works through both readings exactly when it works through their union. Such a response exists exactly when, at every starting situation, some one act meets the requirement at every endpoint of every finite path that follows steps of either reading.",
+      "zh": "同一应答关系能用于两种读法，恰当它能用于这两种关系的并。这样的应答存在，恰当从每种起始情形都有一个行动，在沿两种读法中的任一种逐步前行所能到达的每条有限路径的终点都可接受。",
+      "declarations": [
+        "Becoming.OverlappingReadings.shared_iff_union",
+        "Becoming.OverlappingReadings.shared_response_iff_paths"
+      ]
+    },
+    {
+      "en": "On a two-by-two grid, a report names a coordinate and gives its value. Reading the row or reading the column each permits a correct report. Two steps, one preserving the row and one the column, can reach any cell, so the two readings share no response. Giving the column reader the extra bit saying whether the coordinates agree restores the row report for both.",
+      "zh": "在二乘二的格子上，报告须指明一个坐标并报准它的值。只读行或只读列，各自都能作出正确报告。保持行走一步、再保持列走一步，就可到达任何格子，因此两种读法没有共同的应答关系。让读列的一方多读一位，知道行列坐标是否相等，两方就能共用报行的应答。",
+      "declarations": [
+        "Becoming.OverlappingReadings.Grid.separately_feasible",
+        "Becoming.OverlappingReadings.Grid.two_steps",
+        "Becoming.OverlappingReadings.Grid.no_shared_response",
+        "Becoming.OverlappingReadings.Grid.publishing_comparison_restores_shared"
+      ]
+    },
+    {
+      "en": "A supplied first response works for both current readings and admits a common next response exactly when it offers an act at each source, every offer is an enabled guarded move, each offer is preserved by either current reading, and each actual history has a next act acceptable at all endpoints of finite paths under either next reading.",
+      "zh": "给定的首次应答对当前两种读法均成立且容许共同的后续应答，当且仅当每个起点都有提议的行动，每项提议都可执行并保持守护条件，沿当前任一读法都保留该提议，且每段实际可达的历程都有一个后续行动，在依两种新读法任意走有限步可达的所有终点均可接受。",
+      "declarations": [
+        "Becoming.TwoRoundResponse.fixed_response_iff_paths"
+      ]
+    },
+    {
+      "en": "If the offered first moves and the common next moves are both enabled, start within the guard and keep every physical successor within it, each declared starting state is viable for two process steps.",
+      "zh": "若首次提议的行动与后续共应的行动都能执行，行动前满足守护条件且每个可能后继仍满足该条件，则从每个指定起点都能维持两个过程步的守护条件。",
+      "declarations": [
+        "Becoming.TwoRoundResponse.guarded_two_rounds_viable"
+      ]
+    },
+    {
+      "en": "Restricting the two readings to actual successor histories before taking paths can preserve a common report. In the three-state example both readers distinguish the two possible outcomes. A path joining them through an impossible middle state would require the same report to give opposite answers.",
+      "zh": "先把两种读法限制在实际可达的后继历程上再取路径，可以保留一种共同报告。三状态例中两人都能区分两个可能的结果。若让路径经由不可能到达的中间状态把它们接起来，同一报告便须给出相反答案。",
+      "declarations": [
+        "Becoming.ReachableReadings.common_report_on_histories",
+        "Becoming.ReachableReadings.paths_after_restriction",
+        "Becoming.ReachableReadings.paths_before_restriction_fail"
+      ]
+    },
+    {
+      "en": "In a four-cell model the first move fixes the record available and can reach every cell. Both readers can separately report a coordinate correctly. A common response works exactly when the message delivered to the column reader distinguishes the two possible rows at each fixed column. This criterion permits any type of message.",
+      "zh": "四格例中，首次行动决定可用的记录，四个格子都可到达。两位读者各自都能正确报告一个坐标。当且仅当送达看列一方的消息在每个固定列内都能区别两种行值，两方才有共应。消息可以取任意类型的值。",
+      "declarations": [
+        "Becoming.TwoRoundGrid.separately_feasible",
+        "Becoming.TwoRoundGrid.shared_iff_separates"
+      ]
+    },
+    {
+      "en": "In that model the retained comparison bit arrives at time one and lets both readers report the row. If the first move removes it, the readers lack a common response at deadline one with no message, a duplicate column bit, or an independent row bit arriving at time two. The same independent bit permits a common response at deadline two.",
+      "zh": "在该模型中，留下的行列相等位于时刻一送达，两人都能报出行值。若已耗用这一位，在期限一时，没有消息、只收到重复的列值或独立的行值要到时刻二才送达，均无共应。同一份独立行值在期限二时足以使两方共答。",
+      "declarations": [
+        "Becoming.TwoRoundGrid.intervention_verdicts"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "en": "Both languages refer to the same situations. Exactness means the code answers every specified question correctly. Reduction means situations with the same answers receive the same code. In each direction, the translation preserves the answer at every situation.",
+      "zh": "两种语言谈论同一组情形。精确指编码正确回答每个指定的问题。约简指所有答案都相同的情形得到同一编码。每个方向的翻译都须在每种情形下保留所译问题的答案。"
+    },
+    {
+      "en": "The admissibility of each act at each situation is given. A common response offers at least one admissible act everywhere and preserves each offer along the reading relation. For the house, the requirement is to answer whether all listed parts are active.",
+      "zh": "哪些行动在何种情形下可接受，是给定的。共应在每种情形至少提供一个可接受的行动，并沿读法所关联的情形保留每个已提供的行动。房屋例要求回答所列各部分是否都活跃。"
+    },
+    {
+      "en": "The shared-response criterion takes two directed relations on the same situations and one admissibility requirement for both. Paths may have length zero, so the chosen act must also be admissible at the start.",
+      "zh": "共用应答的判据取同一组情形上的两个有向关系，两者使用同一行动可接受条件。路径可以是零步，所以选出的行动在起始情形也须可接受。"
+    },
+    {
+      "en": "Each declared source maps to a physical state. A successor history records that source, an act the supplied response permits there and a successor the process can produce. Future readings may retain or forget the source and act. Steps along a reading compare histories and do not advance physical time.",
+      "zh": "每个指定起点对应一个物理状态。后继历程由起点、首次应答在那里允许的一项行动及该行动确能产生的后继组成。后续读法可保留或忘却起点和行动。沿读法走一步只比较两段历程，不推进物理时间。"
+    },
+    {
+      "en": "In the grid test either first action costs one and produces the same success receipt before the hidden cell is drawn. All four cells are possible. Readers know the intervention, follow deterministic local rules with no further communication and must give the same correct coordinate tag and bit in every cell by the stated deadline.",
+      "zh": "在四格检验中，两种首次行动均耗一单位，并在隐藏格确定前产生同一成功回执。四格均可达。两人知道已采取哪一行动，按确定性的本地规则作答，之后不能通信，须在指定期限内对每格给出标签与位值都相同且正确的报告。"
+    }
+  ],
+  "does_not_show": [
+    {
+      "kind": "correspondence",
+      "en": "Whether people agree on the questions, admissible acts, meaning of an expression or parts of an actual whole requires evidence from those cases.",
+      "zh": "人们是否就问题、可接受的行动、某种表达的意义或实际整体由哪些部分组成达成一致，须从相应案例取得证据。"
+    },
+    {
+      "kind": "scope",
+      "en": "Two-step physical viability bounds the stated horizon. The finite four-cell test fixes both observers, their common task, observations and deadline.",
+      "zh": "两步可存性只针对所给的物理步数。四格穷举预先给定了两位读者、共同任务、可获观察和期限。"
+    },
+    {
+      "kind": "scope",
+      "en": "The general criterion gives a possibly multivalued response relation. Deterministic local rules are constructed and compared on the specified finite grid.",
+      "zh": "一般判据给出的应答关系可以保留多个行动。各读者的确定性本地规则是在指定的有限网格上逐一构造并比较的。"
+    },
+    {
+      "kind": "scope",
+      "en": "The Redis judges test timely acknowledgement of one commitment against a supplied target and logical deadline. The full handoff contract also checks once-only acknowledgement and the assigned generation.",
+      "zh": "Redis 的两端按预定目标和逻辑期限检验一项委托是否按期得到确认。完整交接约定还检验是否只确认一次及是否遵从指定代次。"
+    }
+  ],
+  "counterexamples": [
+    {
+      "path": "experiments/wenli-reading-transfer/WholeReading.lean",
+      "detail": {
+        "en": "At steps zero and one a rafter remains. The whole house is active only at the first of those two steps.",
+        "zh": "第零步和第一步都还有椽，房屋这个整体在这两步中仅于第零步活跃。"
+      }
+    },
+    {
+      "path": "experiments/wenli-reading-transfer/OverlappingReadings.lean",
+      "detail": {
+        "en": "The row reader can report the first bit and the column reader the second. From (false, false) both that cell and (true, true) are reachable, and no single tagged bit report is correct at both ends.",
+        "zh": "读行的人能报第一位，读列的人能报第二位。从（假，假）可到达它自身及（真，真），没有一份注明坐标的报告能在这两个终点都正确。"
+      }
+    },
+    {
+      "path": "experiments/wenli-reading-transfer/ReachableReadings.lean",
+      "detail": {
+        "en": "A common report distinguishes the two actual successors. An ambient observation path passes through an unreachable middle state and would falsely rule it out.",
+        "zh": "共同报告能区别两个实际后继。若容许观察路径经过不可达的中间状态，就会错误地判作没有这种报告。"
+      }
+    }
+  ],
+  "standard_boundaries": [
+    "formal-not-empirical"
+  ],
+  "validation_scope": {
+    "en": "Lean receipts hash six modules and their import closures and audit axioms and direct proof uses. On four cells, keeping, spending, duplicating, a late substitute and extending its deadline yield 1, 0, 0, 0 and 1 successful deterministic policy pairs. Four of sixteen one-bit messages support agreement. Of 256 archived Redis histories, 148 meet the target and 15 of 32 worker reads admit opposite answers at closure. One of eight fresh histories met the target. Both judges were correct in 8 with timely acknowledgements, 7 with dispatch evidence, and 5 each with baseline, duplicate or late input.",
+    "zh": "Lean 回执以散列绑定六个模块和导入闭包，核对公理报告和直接证明调用。四格中，保留、耗用、重复、替代消息来迟、放宽其期限，成功的确定性策略对依次为 1、0、0、0、1。十六种一位消息中四种容许共答。256 次 Redis 档案中 148 次按期确认。运行结束后，32 种工作端读数中有 15 种对应相反答案。另有八次新运行，其中一次按期确认。两端均答对的次数随工作端的输入而异。有及时确认记录时为 8 次，有派送证据时为 7 次，原输入、重复输入、迟到输入各为 5 次。"
+  },
+  "next_delta": {
+    "en": "Ask independent participants to recover the same questions and distinguishing case from two formulations, then identify which observations each can still obtain after an actual first action and by whose deadline.",
+    "zh": "请独立参与者从两种表述中辨认相同问题及其鉴别情形，再查明真实首次行动之后，各方在谁的期限之前还能取得哪些观察。"
+  },
+  "correspondence": {
+    "en": "The Lean languages are types of questions with explicit answer predicates. Applying this to two human descriptions requires situations, questions, translations and a response requirement. In the separate file-journal and SQLite study, a single successor served clients after repair. Its mixed and urgent SQLite runs can share a public record and differ on a client's deadline. In a Redis handoff, two software judges had to answer from their own inputs whether the receiver acknowledged a silent client's registered ID and payload at least once by its due tick. The worker-side judge used the departed successor's interaction log. Identical worker inputs with opposite outcomes rule out every correct local rule on those histories. When the worker-side judge could read the receiver's matching acknowledgements through an observable close, both judges answered correctly in all eight fresh histories. Dispatch records and a declared delay sufficed in the four ordinary histories. Withholding a scheduled acknowledgement left the same dispatch evidence and changed the answer.",
+    "zh": "Lean 中的语言是带有明确答案谓词的问题类型。把两种人类描述读成这一结构，须给出情形、问题、翻译和应答要求。独立的文件与 SQLite 交接实验在修复后由一个接手控制器服务客户。SQLite 混合与紧急队列的公开记录可以相同，某客户是否按期得到服务却不同。在 Redis 交接实验中，两个程序各凭本地输入判断接收端是否在期限内至少一次确认了沉默客户所托的编号和内容。工作端的判断程序读取已经退出的继任进程的交互记录。工作端输入相同而答案相反，就排除了在这些历程上总能答对的本地规则。工作端在可观察的窗口关闭时读到接收端匹配的确认记录，双方在八次新运行中均答对。四次正常运行中，派送记录与约定的确认延迟已够用。扣住一次预定确认，派送证据相同而答案改变。"
+  },
+  "canonical_source": "experiments/wenli-reading-transfer/PresentationResponse.lean",
+  "aliases": [
+    "Becoming.PresentationResponse.translated_questions_share_common_response",
+    "Becoming.WholeReading.RafterCounts.standing_and_missing_share_response",
+    "Becoming.OverlappingReadings.shared_response_iff_paths"
+  ],
+  "dependencies": [
+    {
+      "id": "functional-joining-common-structure",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "The record’s reduced_exact_kernel is used by reduced_presentations_same_kernel, which exact_reduced_common_response uses.",
+        "zh": "该记录的 reduced_exact_kernel 被 reduced_presentations_same_kernel 使用，后者被 exact_reduced_common_response 使用。"
+      },
+      "interface": {
+        "output": {
+          "en": "Equal codes exactly match equal answers.",
+          "zh": "编码相同恰好对应答案相同。"
+        },
+        "input": {
+          "en": "The two encodings identify exactly the same pairs of situations.",
+          "zh": "两种编码把相同的情形对视为相同。"
+        },
+        "conditions": {
+          "en": "Both encodings are exact and reduced for the same questions.",
+          "zh": "两种编码对于同一组问题都精确且约简。"
+        },
+        "evidence": "experiments/wenli-reading-transfer/PresentationResponse.lean"
+      }
+    },
+    {
+      "id": "a-response-common-over-a-reading",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Common responses survive refinement by 共应之细, used for question extension and the restricted histories. common_report_on_histories also uses 依读而应则共应. common_answer_iff uses 共应当且仅当所闭之承遍.",
+        "zh": "问题扩展与受限历程都以「共应之细」保留原共应。common_report_on_histories 还使用「依读而应则共应」。是非判据 common_answer_iff 使用「共应当且仅当所闭之承遍」。"
+      },
+      "interface": {
+        "output": {
+          "en": "A common response stays available when its reading is refined.",
+          "zh": "细化读法保留原有的共应。"
+        },
+        "input": {
+          "en": "Preserving every old answer makes equality of new codes imply equality of old codes.",
+          "zh": "保留每个旧问题的答案，使新编码相同蕴含旧编码相同。"
+        },
+        "conditions": {
+          "en": "The same admissible acts and the same response relation are used on both sides.",
+          "zh": "两侧都使用相同的行动可接受条件和相同的应答关系。"
+        },
+        "evidence": "experiments/wenli-reading-transfer/PresentationResponse.lean"
+      }
+    },
+    {
+      "id": "a-whole-of-every-part",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "grade_answers_intact uses Web.Grade.eq_length_iff. rafters_distinguish_readings uses Rafters.taken for the conflicting pair.",
+        "zh": "grade_answers_intact 使用 Web.Grade.eq_length_iff。rafters_distinguish_readings 使用 Rafters.taken 给出正确答案相反的两步。"
+      },
+      "interface": {
+        "output": {
+          "en": "Full grade means every listed part is active. The rafter history supplies the first two steps.",
+          "zh": "等级达到列表长度意味着所列各部分都活跃。三椽历程给出最初两步。"
+        },
+        "input": {
+          "en": "Equal grades agree on whether the whole is active. The observation that some part remains fails this test.",
+          "zh": "等级相同的两步在整体是否活跃上给出同一答案。只读是否还有部分留下，在三椽例中通不过这个检验。"
+        },
+        "conditions": {
+          "en": "The whole requires all listed parts, whose activity is decided at every step.",
+          "zh": "整体要求所列各部分都活跃，且各部分的活跃性在每一步都可判定。"
+        },
+        "evidence": "experiments/wenli-reading-transfer/WholeReading.lean"
+      }
+    }
+  ],
+  "related": [],
+  "references": [
+    {
+      "path": "experiments/wenli-reading-transfer/PresentationResponse.lean",
+      "role": "proof",
+      "declarations": [
+        "Becoming.PresentationResponse.exact_reduced_common_response",
+        "Becoming.PresentationResponse.extending_questions_preserves_common_response",
+        "Becoming.PresentationResponse.translated_questions_share_common_response",
+        "Becoming.PresentationResponse.synonymous_questions_share_common_response",
+        "Becoming.PresentationResponse.refinement_iff_preserves_feasible_responses",
+        "Becoming.PresentationResponse.second_question_changes_available_response"
+      ],
+      "sha256": "cb50ff23f5581d43c911b3604b33719861fb69e4ea2e3175cb7b6808188d7d54"
+    },
+    {
+      "path": "experiments/wenli-reading-transfer/WholeReading.lean",
+      "role": "proof",
+      "declarations": [
+        "Becoming.WholeReading.common_answer_iff",
+        "Becoming.WholeReading.grade_answers_intact",
+        "Becoming.WholeReading.rafters_distinguish_readings",
+        "Becoming.WholeReading.RafterCounts.standing_grade",
+        "Becoming.WholeReading.RafterCounts.standing_and_missing_share_response",
+        "Becoming.WholeReading.OnSiteProbe.storage_changes_answerability"
+      ],
+      "sha256": "db86c041f40bfb4bfa05f4ce41dbf62f0ebb849bc27c2378bbba3798159c4432"
+    },
+    {
+      "path": "experiments/wenli-reading-transfer/OverlappingReadings.lean",
+      "role": "proof",
+      "declarations": [
+        "Becoming.OverlappingReadings.shared_iff_union",
+        "Becoming.OverlappingReadings.shared_response_iff_paths",
+        "Becoming.OverlappingReadings.Grid.separately_feasible",
+        "Becoming.OverlappingReadings.Grid.two_steps",
+        "Becoming.OverlappingReadings.Grid.no_shared_response",
+        "Becoming.OverlappingReadings.Grid.publishing_comparison_restores_shared"
+      ],
+      "sha256": "21b020dd578ef4bf39074d60eb3ddd11006694dbffe11959bead57c2aa1f17d1"
+    },
+    {
+      "path": "experiments/wenli-reading-transfer/public-links-verification.json",
+      "role": "receipt",
+      "declarations": [],
+      "sha256": "8c52c1e241f312faa2b942cf31890d8d28e1fb18a8059c68b686674785d72917"
+    },
+    {
+      "path": "experiments/wenli-reading-transfer/TwoRoundResponse.lean",
+      "role": "proof",
+      "declarations": [
+        "Becoming.TwoRoundResponse.fixed_response_iff_paths",
+        "Becoming.TwoRoundResponse.guarded_two_rounds_viable"
+      ],
+      "sha256": "67c101485f1573f58b1cd9f71c0f29e825d9cf5543072085d783778369744ea6"
+    },
+    {
+      "path": "experiments/wenli-reading-transfer/ReachableReadings.lean",
+      "role": "proof",
+      "declarations": [
+        "Becoming.ReachableReadings.common_report_on_histories",
+        "Becoming.ReachableReadings.paths_after_restriction",
+        "Becoming.ReachableReadings.paths_before_restriction_fail"
+      ],
+      "sha256": "885ba09bdd99883f57f0780ca9713484378cdeca05c0683a09a1ebac4814e41d"
+    },
+    {
+      "path": "experiments/wenli-reading-transfer/TwoRoundGrid.lean",
+      "role": "proof",
+      "declarations": [
+        "Becoming.TwoRoundGrid.separately_feasible",
+        "Becoming.TwoRoundGrid.shared_iff_separates",
+        "Becoming.TwoRoundGrid.intervention_verdicts"
+      ],
+      "sha256": "5613f9c090124f5d87b88fe962f078265c06e1d3b7da7da9f002b67ddcdd5171"
+    },
+    {
+      "path": "experiments/wenli-reading-transfer/two-round-links-verification.json",
+      "role": "receipt",
+      "declarations": [],
+      "sha256": "e1d4a1b4f1cf2e4b8b445fb739e632197b679b801af52052e4a102cc2e8623cb"
+    },
+    {
+      "path": "experiments/wenli-reading-transfer/two-round-policies.json",
+      "role": "receipt",
+      "declarations": [],
+      "sha256": "6d460ee46356d4eacc4fdfb27aaa6f64ab4cdf8982ec145de6d68f758f33132b"
+    },
+    {
+      "path": "experiments/wenli-reading-transfer/TWO-ROUND.md",
+      "role": "review",
+      "declarations": [],
+      "sha256": "fdce0d1ea710b500017e9cae751ed2cc46be52536ac6497b13600149958d711e"
+    },
+    {
+      "path": "experiments/continuation-after-handoff/RESULTS.md",
+      "role": "integration",
+      "declarations": [],
+      "sha256": "a13511f95d64c0be4159aafcf8587a5594d2f494b89598c845411c8fefec79d5"
+    },
+    {
+      "path": "experiments/continuation-after-handoff/receiver/common-verdict/RESULTS.md",
+      "role": "integration",
+      "declarations": [],
+      "sha256": "adbae4ecffe5d4155957ca341104e2188d01b5deea9e8970b1f477b9a7ae3f02"
+    },
+    {
+      "path": "experiments/continuation-after-handoff/receiver/common-verdict/evidence/manifest.json",
+      "role": "receipt",
+      "declarations": [],
+      "sha256": "6f80c57bb38dd64823b40a23a288c4d81cff5b97b6de71b0328994e26e4bf5ca"
+    }
+  ],
+  "proof_bindings": [
+    {
+      "source": "experiments/wenli-reading-transfer/PresentationResponse.lean",
+      "receipt": "experiments/wenli-reading-transfer/public-links-verification.json",
+      "sha256_pointer": "/source_sha256/PresentationResponse",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/wenli-reading-transfer/WholeReading.lean",
+      "receipt": "experiments/wenli-reading-transfer/public-links-verification.json",
+      "sha256_pointer": "/source_sha256/WholeReading",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/wenli-reading-transfer/OverlappingReadings.lean",
+      "receipt": "experiments/wenli-reading-transfer/public-links-verification.json",
+      "sha256_pointer": "/source_sha256/OverlappingReadings",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/wenli-reading-transfer/TwoRoundResponse.lean",
+      "receipt": "experiments/wenli-reading-transfer/two-round-links-verification.json",
+      "sha256_pointer": "/source_sha256/TwoRoundResponse",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/wenli-reading-transfer/ReachableReadings.lean",
+      "receipt": "experiments/wenli-reading-transfer/two-round-links-verification.json",
+      "sha256_pointer": "/source_sha256/ReachableReadings",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/wenli-reading-transfer/TwoRoundGrid.lean",
+      "receipt": "experiments/wenli-reading-transfer/two-round-links-verification.json",
+      "sha256_pointer": "/source_sha256/TwoRoundGrid",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    }
+  ],
+  "history": [
+    {
+      "en": "26 November 2026. AI-written record joining the reading-transfer proofs to their supporting results. The wording probe led to the separate four-inspection storage example.",
+      "zh": "2026 年 11 月 26 日。此记录由 AI 撰写，将阅读迁移证明与它们所用的既有结果相连。对两种措辞的检验引出了另设的四次查验与存放原椽之例。"
+    },
+    {
+      "en": "AI-written extension after the prospective two-round protocol. The new proofs connect common response to actual successor histories and two-step physical viability. The separate finite-policy and handoff evidence have distinct tasks. The original wording probe and formal receipt remain as recorded.",
+      "zh": "此项扩展由 AI 在前瞻性两阶段协议后撰写。新增证明将共应接到实际后继历程及两个物理步的可存性。有限策略穷举与独立交接实验各有自身任务。原措辞检验和形式回执依旧留存。"
+    },
+    {
+      "en": "26 November 2026. AI-written addition for two software interfaces. A frozen protocol separated retrospective scoring of 256 handoffs at closure from eight fresh histories with two separate verdicts at a logical deadline. Withholding an acknowledgement exposed a limit of the dispatch-based substitute that had succeeded on the archive.",
+      "zh": "2026 年 11 月 26 日。AI 补入两个软件接口的案例。事前协议分别约定从 256 次旧交接的终态复算，以及在八次新运行的逻辑期限上让两端独立作答。旧档案中用派送记录可以替代确认记录，扣住确认的新运行显示了这种替代的限度。"
+    }
+  ]
+}

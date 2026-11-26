@@ -92,6 +92,7 @@
         "_process/research/2026-10-05-generative-foundation-review/root-foundation/CROSSED-CLAIMS-ARGUMENT.md",
         "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/cr1-coupling-correspondence/CORRESPONDENCE.md",
         "_process/research/2026-10-05-generative-foundation-review/root-foundation/mirror/BECOMING-RENEWAL-READING/README.md",
+        "experiments/continuation-after-handoff/obligations/OwedEpoch.lean",
         "experiments/integrated-correction/general-framework/generative-basis/inquiry-correspondence/contingent-learning/README.md",
         "experiments/integrated-correction/general-framework/generative-basis/inquiry-correspondence/naming-attention/README.md",
         "experiments/integrated-correction/general-framework/generative-basis/inquiry-correspondence/situated-recovery/MEMORY-UPDATING.md",
@@ -487,6 +488,7 @@
         "experiments/source-check/RESULTS.md",
         "experiments/wenli-reading-transfer/CONTROLLED-ENGLISH-RESULTS.md",
         "experiments/wenli-reading-transfer/FIDELITY-RESULTS.md",
+        "experiments/wenli-reading-transfer/PresentationResponse.lean",
         "theories/LINEAGE.md",
         "theories/becoming/ONE-PAGE.md",
         "theories/becoming/THE-THEORY-OF-BECOMING.md",
@@ -2818,7 +2820,42 @@
         "experiments/continuation-after-handoff/lean-receipt.json",
         "experiments/continuation-after-handoff/lean/OperationalBound.lean",
         "experiments/continuation-after-handoff/policies.json",
-        "experiments/continuation-after-handoff/pre-registration.sha256"
+        "experiments/continuation-after-handoff/pre-registration.sha256",
+        "experiments/continuation-after-handoff/receiver/RESULTS.md"
+      ]
+    },
+    "experiments/continuation-after-handoff/obligations/RESULTS.md": {
+      "title": "换了处理者，原来答应的事还来得及吗？",
+      "local_links": [
+        "experiments/continuation-after-handoff/obligations/OwedAdmission.lean",
+        "experiments/continuation-after-handoff/obligations/OwedCommandBoundary.lean",
+        "experiments/continuation-after-handoff/obligations/OwedCut.lean",
+        "experiments/continuation-after-handoff/obligations/OwedDispatch.lean",
+        "experiments/continuation-after-handoff/obligations/OwedEpoch.lean",
+        "experiments/continuation-after-handoff/obligations/OwedExamples.lean",
+        "experiments/continuation-after-handoff/obligations/OwedRealization.lean",
+        "experiments/continuation-after-handoff/obligations/OwedResponse.lean",
+        "experiments/continuation-after-handoff/obligations/OwedUpgrade.lean",
+        "experiments/continuation-after-handoff/obligations/check.py",
+        "experiments/continuation-after-handoff/obligations/verification.json",
+        "experiments/continuation-after-handoff/receiver/RESULTS.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenEndedComposition.lean"
+      ]
+    },
+    "experiments/continuation-after-handoff/receiver/common-verdict/RESULTS.md": {
+      "title": "一项旧委托是否按时得到确认，两端各自知道吗？",
+      "local_links": [
+        "experiments/continuation-after-handoff/receiver/common-verdict/PROTOCOL.md",
+        "experiments/continuation-after-handoff/receiver/common-verdict/archive-result.json",
+        "experiments/continuation-after-handoff/receiver/common-verdict/archive.py",
+        "experiments/continuation-after-handoff/receiver/common-verdict/endpoint.py",
+        "experiments/continuation-after-handoff/receiver/common-verdict/evidence/live-score.json",
+        "experiments/continuation-after-handoff/receiver/common-verdict/evidence/live.jsonl.gz",
+        "experiments/continuation-after-handoff/receiver/common-verdict/evidence/manifest.json",
+        "experiments/continuation-after-handoff/receiver/common-verdict/readers.py",
+        "experiments/continuation-after-handoff/receiver/common-verdict/run_live.py",
+        "experiments/wenli-reading-transfer/TWO-ROUND.md",
+        "experiments/wenli-reading-transfer/WholeReading.lean"
       ]
     },
     "experiments/critical-mass-located/DESIGN.md": {
@@ -6252,6 +6289,42 @@
         "experiments/valuation-development/lean/perspectival/verification-output.txt"
       ]
     },
+    "experiments/wenli-reading-transfer/README.md": {
+      "title": "Reading transfer: does a classical relational code help a reader reconstruct structure? (WL)",
+      "local_links": [
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Wholes.lean",
+        "experiments/wenli-reading-transfer/CONTROLLED-ENGLISH-RESULTS.md",
+        "experiments/wenli-reading-transfer/CONTROLLED-ENGLISH.md",
+        "experiments/wenli-reading-transfer/DESIGN-H2.md",
+        "experiments/wenli-reading-transfer/FIDELITY-RESULTS.md",
+        "experiments/wenli-reading-transfer/FIDELITY.md",
+        "experiments/wenli-reading-transfer/OverlappingReadings.lean",
+        "experiments/wenli-reading-transfer/PresentationResponse.lean",
+        "experiments/wenli-reading-transfer/TWO-ROUND.md",
+        "experiments/wenli-reading-transfer/WholeReading.lean",
+        "experiments/wenli-reading-transfer/public-links-verification.json",
+        "experiments/wenli-reading-transfer/rafter-probe.json",
+        "sources/15-codex-theory-conversations/2026-11-20-read-first-a-part-of-the-map.md",
+        "sources/15-codex-theory-conversations/2026-11-26-a-public-map-across-languages.md",
+        "sources/wenli-shengsheng-v0.4/research/README.md",
+        "sources/wenli-shengsheng-v0.4/research/references/01_文理生生_以古文为基的最小概念文法_研究总计划_v0.1.md",
+        "theories/becoming/chapters/06-CLASSICAL-TEXTS.md",
+        "theories/becoming/history/THE-THEORY-OF-BECOMING-ZHONGHUA.md",
+        "theories/becoming/history/WENLI-AND-BECOMING.md"
+      ]
+    },
+    "experiments/wenli-reading-transfer/TWO-ROUND.md": {
+      "title": "What the first action leaves two readers able to do",
+      "local_links": [
+        "experiments/continuation-after-handoff/RESULTS.md",
+        "experiments/wenli-reading-transfer/ReachableReadings.lean",
+        "experiments/wenli-reading-transfer/TwoRoundGrid.lean",
+        "experiments/wenli-reading-transfer/TwoRoundResponse.lean",
+        "experiments/wenli-reading-transfer/check_two_round_policies.py",
+        "experiments/wenli-reading-transfer/two-round-links-verification.json",
+        "experiments/wenli-reading-transfer/two-round-policies.json"
+      ]
+    },
     "theories/becoming/ALIGNMENT-FOUNDATION.md": {
       "title": "Becoming as a Structural Foundation for AI Alignment",
       "local_links": [
@@ -6694,6 +6767,8 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/ExpectedFreeEnergyReals.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/FreeEnergyReals.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/universal-ethics/evolution-connectionism/calibration-renewal-verification.json",
+        "experiments/wenli-reading-transfer/README.md",
+        "experiments/wenli-reading-transfer/TWO-ROUND.md",
         "theories/LINEAGE.md",
         "theories/becoming/CANONICAL-MAP.md",
         "theories/becoming/FREE-ENERGY-PRINCIPLE.md",

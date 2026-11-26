@@ -231,7 +231,7 @@ Drafts written for readers outside the repository, and what of each stands in th
 
 ## Growth in the records
 
-The records' history entries by the week of their leading date, to 11 November 2026 (the date of the commit count above), as the records now stand: 5047 dated entries; 280 with no leading date, and any dated later, left out. An entry is a dated note of a change to a result, so the count measures changes recorded, not results.
+The records' history entries by the week of their leading date, to 11 November 2026 (the date of the commit count above), as the records now stand: 5047 dated entries; 281 with no leading date, and any dated later, left out. An entry is a dated note of a change to a result, so the count measures changes recorded, not results.
 
 | Week of (Monday) | Entries |
 |---|---:|

@@ -1,0 +1,286 @@
+{
+  "status": "passed",
+  "scope": "Authored study declarations and selected direct uses in their compiled proof terms.",
+  "toolchain": "leanprover/lean4:v4.29.1",
+  "source_sha256": {
+    "Becoming.Amounts": "f2225b617dfdcc6d80989c5796bddd0e5146cfed125cee37cb5afcb5ff426597",
+    "Becoming.Arising": "77e62221c4556f61fd75c45ca7f9e1cd8528f08c9e14f7bbbc86867e2f6d4c71",
+    "Becoming.Attraction": "3a2c1c3a431e96b6da8f5ddea9dfcccb60d56d08816d16d6ae778916af29c4fd",
+    "Becoming.Branching": "0f8ef260bc3919fb9468207af73f6128fa71dd88454848d4a8c22ec8059500e8",
+    "Becoming.Capture": "95eb0059f6d4e69cbe4d803a5300488ffc584126dd66eb6282ce0245972fee0d",
+    "Becoming.Change": "537e5f614427fbb047400d2dc901a1ead289724ad69d7fe1e803d5522e1248a9",
+    "Becoming.CommonResponse": "988b1918d0261e3cb589cb7ccd1fa5592e16a8d2b589313fbc97667c95e13f16",
+    "Becoming.Composition": "76a04a19cd0b43eacdac5c8444b6f85b89c50c286088f694197cf48ebc7673e0",
+    "Becoming.Continuation": "942be19cc8e69be3535441a50a2a914f756145f4030b41fcf59f9d6ac5c592df",
+    "Becoming.Decidedness": "e40baeb8f754619ce00f33a1fc47635a00e4e29b1ba9428e3a2c8a54df66c20c",
+    "Becoming.Dependence": "6c522be9ffb1099e2cb1a97e9aa6fed196c6552f7c224b3c75fe965e6204ef80",
+    "Becoming.Dissipation": "dcb3edc1d8706b864cb7c8b2fb093171c1083b9d9b6e45d9eab5f99af0e4c8f6",
+    "Becoming.Evolution": "ff397af9f86d0a1e4e7546cb8072c350b4b34e8574a751f31f491b93af480e66",
+    "Becoming.Experiment": "7634077005d8a36d9d0a9c0f85fc408aa7a13a97aa6db60b43a5c4c722086045",
+    "Becoming.Flow": "3e88ad9f714b60ef56bdec298d89aa8b843c4d225f07993ee39f022af3016e05",
+    "Becoming.Frame": "587cbe0f1adb0ceffa160d6b268afcc07cbc8bcd5ffa8e3b7538132823418466",
+    "Becoming.Grammar": "2093db006e8951b772c73a94ef8ca565b606d25055d44794c42e6d5b4a13c7b9",
+    "Becoming.GrammarLaws": "ad75f543221246585f178439d86fa8f0459bb5107edd4a3878a7179ff4cff0d4",
+    "Becoming.GrammarMap": "4abe8d6ca583e438b5ccd7e851083981b9ea7fb067501c171a4b11c2ae73a485",
+    "Becoming.Histories": "8c23a374071dcca7da22894475ddc902dcf8e89fdd5a936e5cfee6a79d49f8e9",
+    "Becoming.Identity": "49869703e523b506b003dcb3acd9c426af8c370719b329415c492f7c11517c95",
+    "Becoming.InAmounts": "5b84fdc127a7293130ea67fa88c89a065fa97f4848ad3e1f20b609f784a0f599",
+    "Becoming.Joint": "f00f55338b2185622319a740c153d44fe0e66ee8cd30eda26565335e370b0e8f",
+    "Becoming.JointPlans": "e79cb339076a2ac8b66cd981991c5287721d707a9c449d622b660e8c495f5145",
+    "Becoming.Labelled": "ced01e53d0dc9c9cc8141c1a020f154cd5599feadbafb2d26826d48dedefe2d7",
+    "Becoming.Laws": "8c6e2761b19bbf4e5379270cbc133ff1a642d865f5f1f5ed5dceb2b69559c905",
+    "Becoming.Likeness": "bcd46cbecbd4173232cba5ba15f11f9b22acebb44f65561e459955e5f7f5129f",
+    "Becoming.Locality": "caa8f852c555caa3bf9cbe09b4bc008ae6e3c576f2fe0884e8ca276b078d4aa8",
+    "Becoming.Mechanism": "1c171f1fb4ad08e0391e82cc42ec5befef44ed21c7aee92dedee4cf9ad545d46",
+    "Becoming.Population": "ff6f2ba5ddcb739270d987a8ddc145ff6075df55a987f7debddd75fe90796a2f",
+    "Becoming.PredicateIteration": "113dc53073eafd4510ada5ea3d5bc9398bb8f71bb818b6eccc6ab90c815baaa6",
+    "Becoming.Prelude": "cb2c9c8ba8e16916b41a36e1c392f3cd4840a7436b2817c12796c866908020a7",
+    "Becoming.Presentations": "f7832511f43e9e6d4344f3580c6ce17aa4b308228cbc2d5be050cfb1a1535a0a",
+    "Becoming.Recurrence": "63e0f1a37d457ba81c0f553b75616239598c2e6fe58399fb06b365ce5a7724b2",
+    "Becoming.Refinement": "5c31a7b3a1f4a68ff42e9274e498ed353154a07add12b8e70720b76b604389ce",
+    "Becoming.Renewal": "8dcc06f6a8b394bbd5abbc72f7086e6a8616fb2f2ee6b40e34bf815b3d529e45",
+    "Becoming.Reserve": "ea2716bcbc0107f5c30f3151928e9f6834f3cc5b648368859b69ca84358cffb3",
+    "Becoming.Restoration": "1da0f5d666aed89645f7eab3206701c2e366470440693eda7728f478dc8fc114",
+    "Becoming.Roles": "be8934ab1302ff354c8c274709f4c333c5e9cadb109f53d0edb9c479dd151245",
+    "Becoming.Space": "477bd4a687925da7ba44dddb493012b2595dd3866096432eab1d2012dc2bfdf9",
+    "Becoming.Unfolding": "40e3a36f79faf60560037490d9b849c89349ba9210c42d96fadcca0252004b7c",
+    "Becoming.Wholes": "f02bb25d687755fd7fb88f7a405c3725eadc38fea58f06b38241d3493d183d07",
+    "Becoming.Witnesses": "a9be4cf09e2d1a6a60fd88ed7a72c3799f7919e981a7e1894f4ec48b8637d6db",
+    "Becoming.World": "d780202d3fb0bdb7d056bcc77027b4865f7d7ee2cd91a7835dc5760ebfe46b8a",
+    "GenerativeCore": "e3daca1b729118fc309585a5d3ba1af60ac99cd80bab41e477aed204177069e8",
+    "OverlappingReadings": "21b020dd578ef4bf39074d60eb3ddd11006694dbffe11959bead57c2aa1f17d1",
+    "PresentationResponse": "cb50ff23f5581d43c911b3604b33719861fb69e4ea2e3175cb7b6808188d7d54",
+    "RelationalRenewal": "b97719c886e3dcd0f143a23db62fb7b8556dac35ec5c312fcdf7e14d47cee1d4",
+    "WholeReading": "db86c041f40bfb4bfa05f4ce41dbf62f0ebb849bc27c2378bbba3798159c4432"
+  },
+  "audits": {
+    "PresentationResponse": {
+      "theorems": 6,
+      "declarations": 6,
+      "with_axioms": {}
+    },
+    "WholeReading": {
+      "theorems": 6,
+      "declarations": 15,
+      "with_axioms": {}
+    },
+    "OverlappingReadings": {
+      "theorems": 6,
+      "declarations": 12,
+      "with_axioms": {}
+    }
+  },
+  "modules": [
+    {
+      "module": "PresentationResponse",
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "Becoming.PresentationResponse.exact_reduced_common_response"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.PresentationResponse.extending_questions_preserves_common_response"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.PresentationResponse.translated_questions_share_common_response"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.PresentationResponse.synonymous_questions_share_common_response"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.PresentationResponse.refinement_iff_preserves_feasible_responses"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.PresentationResponse.second_question_changes_available_response"
+        }
+      ]
+    },
+    {
+      "module": "WholeReading",
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "Becoming.WholeReading.Correct"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.WholeReading.common_answer_iff"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.WholeReading.SameGrade"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.WholeReading.grade_answers_intact"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.WholeReading.rafters_distinguish_readings"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.WholeReading.RafterCounts.standing"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.WholeReading.RafterCounts.missing"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.WholeReading.RafterCounts.standing_grade"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.WholeReading.RafterCounts.standing_and_missing_share_response"
+        },
+        {
+          "kind": "inductive",
+          "name": "Becoming.WholeReading.OnSiteProbe.Inspection"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.WholeReading.OnSiteProbe.originalsInstalled"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.WholeReading.OnSiteProbe.replacementsInstalled"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.WholeReading.OnSiteProbe.installed"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.WholeReading.OnSiteProbe.onSite"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.WholeReading.OnSiteProbe.storage_changes_answerability"
+        }
+      ]
+    },
+    {
+      "module": "OverlappingReadings",
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "Becoming.OverlappingReadings.shared_iff_union"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.OverlappingReadings.shared_response_iff_paths"
+        },
+        {
+          "kind": "abbrev",
+          "name": "Becoming.OverlappingReadings.Grid.Cell"
+        },
+        {
+          "kind": "abbrev",
+          "name": "Becoming.OverlappingReadings.Grid.Report"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.OverlappingReadings.Grid.row"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.OverlappingReadings.Grid.column"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.OverlappingReadings.Grid.correct"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.OverlappingReadings.Grid.separately_feasible"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.OverlappingReadings.Grid.two_steps"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.OverlappingReadings.Grid.no_shared_response"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.OverlappingReadings.Grid.columnWithComparison"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.OverlappingReadings.Grid.publishing_comparison_restores_shared"
+        }
+      ]
+    }
+  ],
+  "direct_proof_uses": {
+    "Becoming.PresentationResponse.translated_questions_share_common_response": [
+      "Becoming.PresentationResponse.extending_questions_preserves_common_response"
+    ],
+    "Becoming.PresentationResponse.extending_questions_preserves_common_response": [
+      "Becoming.«共应之细»"
+    ],
+    "Becoming.PresentationResponse.synonymous_questions_share_common_response": [
+      "Becoming.PresentationResponse.translated_questions_share_common_response"
+    ],
+    "Becoming.PresentationResponse.refinement_iff_preserves_feasible_responses": [
+      "Becoming.«映应共应当且仅当同读同应»"
+    ],
+    "Becoming.PresentationResponse.second_question_changes_available_response": [
+      "Becoming.Presentations.first_summary_cannot_answer_both"
+    ],
+    "Becoming.PresentationResponse.exact_reduced_common_response": [
+      "Becoming.Presentations.reduced_presentations_same_kernel"
+    ],
+    "Becoming.Presentations.reduced_presentations_same_kernel": [
+      "Becoming.Presentations.reduced_exact_kernel"
+    ],
+    "Becoming.WholeReading.common_answer_iff": [
+      "Becoming.«共应当且仅当所闭之承遍»"
+    ],
+    "Becoming.WholeReading.grade_answers_intact": [
+      "Becoming.WholeReading.common_answer_iff",
+      "Becoming.Web.Grade.eq_length_iff"
+    ],
+    "Becoming.WholeReading.OnSiteProbe.storage_changes_answerability": [
+      "Becoming.WholeReading.common_answer_iff"
+    ],
+    "Becoming.WholeReading.rafters_distinguish_readings": [
+      "Becoming.WholeReading.grade_answers_intact",
+      "Becoming.Rafters.taken"
+    ],
+    "Becoming.WholeReading.RafterCounts.standing_grade": [
+      "Becoming.Rafters.taken"
+    ],
+    "Becoming.WholeReading.RafterCounts.standing_and_missing_share_response": [
+      "Becoming.WholeReading.rafters_distinguish_readings",
+      "Becoming.PresentationResponse.exact_reduced_common_response"
+    ],
+    "Becoming.OverlappingReadings.shared_iff_union": [
+      "Becoming.«共应之细»"
+    ],
+    "Becoming.OverlappingReadings.shared_response_iff_paths": [
+      "Becoming.OverlappingReadings.shared_iff_union",
+      "Becoming.«共应当且仅当所闭之承遍»",
+      "Becoming.«所闭当且仅当有迭»"
+    ],
+    "Becoming.OverlappingReadings.Grid.separately_feasible": [
+      "Becoming.«依读而应则共应»"
+    ],
+    "Becoming.OverlappingReadings.Grid.two_steps": [],
+    "Becoming.OverlappingReadings.Grid.no_shared_response": [
+      "Becoming.OverlappingReadings.shared_response_iff_paths",
+      "Becoming.OverlappingReadings.Grid.two_steps"
+    ],
+    "Becoming.OverlappingReadings.Grid.publishing_comparison_restores_shared": [
+      "Becoming.OverlappingReadings.Grid.separately_feasible",
+      "Becoming.«共应之细»"
+    ]
+  }
+}

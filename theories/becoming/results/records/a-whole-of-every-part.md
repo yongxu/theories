@@ -66,6 +66,8 @@ Series, parallel and k-out-of-n systems of reliability theory, the life of a ser
   - Preserved conditions: Some part, for the comparison. [Wholes.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Wholes.lean)
 - related, not a proved adapter: [civilization-thought-on-the-spine](civilization-thought-on-the-spine.md). States the gap its map found in 华严六相 and 墨经「損」 (entries huayan-liu-xiang, mojing-sun-jian-ti, suzhe-che-bu-ke-shu).
 
+**Used by:** [common-responses-across-question-languages](common-responses-across-question-languages.md)
+
 <a id="sources--来源"></a>
 ### Sources
 

@@ -1,0 +1,14 @@
+{
+  "clock": "logical ticks with separately recorded process ordering in monotonic nanoseconds",
+  "episodes": 256,
+  "freeze_commit": "d0938a02a5a7d0ed9d2ef0c184617b7e417d1d92",
+  "jobs": 4,
+  "python": "3.14.3",
+  "redis": "8.2.1",
+  "sha256": {
+    "observations.jsonl.gz": "9f11db135862ffd0d50d56f7d2dea11d213755f7326ad0db02ce2dfa7d911818",
+    "runtime.json": "cc769987de80bf311a500e1ddd3b0cece9cae3f09ca70ee7a2657f49a2e29474",
+    "scores.json": "6c3b04603ef279f091ae7fd30cbbb87695239a7024579fa91cb64a1c5cb8cea7"
+  },
+  "uncompressed_sha256": "91e71a4ceb74fc40687d1a37f265f40452983768c832c9a3f3e3c3da7082efaa"
+}

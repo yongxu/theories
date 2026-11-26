@@ -104,6 +104,329 @@ Definitions and types:
 
 </details>
 
+<a id="module-8955a914f245"></a>
+
+<details>
+<summary>OwedAdmission.lean — 4 explicit declarations</summary>
+
+[Source](../../../../experiments/continuation-after-handoff/obligations/OwedAdmission.lean) · [Package notes](../../../../experiments/README.md)
+
+`experiments/continuation-after-handoff/obligations/OwedAdmission.lean`
+
+Imports: `OwedRealization`, `Becoming.HeldPossible`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [OwedAdmission.guard_and_suffix_obligations](../../../../experiments/continuation-after-handoff/obligations/OwedAdmission.lean#L20) | 20 |
+| [OwedAdmission.realized_handoff](../../../../experiments/continuation-after-handoff/obligations/OwedAdmission.lean#L42) | 42 |
+| [OwedAdmission.erasing_upgrade_rejected](../../../../experiments/continuation-after-handoff/obligations/OwedAdmission.lean#L65) | 65 |
+
+Definitions and types:
+
+- `def` [OwedAdmission.process](../../../../experiments/continuation-after-handoff/obligations/OwedAdmission.lean#L13) (L13)
+
+</details>
+
+<a id="module-edcc0e7c35e2"></a>
+
+<details>
+<summary>OwedCommandBoundary.lean — 9 explicit declarations</summary>
+
+[Source](../../../../experiments/continuation-after-handoff/obligations/OwedCommandBoundary.lean) · [Package notes](../../../../experiments/README.md)
+
+`experiments/continuation-after-handoff/obligations/OwedCommandBoundary.lean`
+
+Imports: `OwedRealization`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [OwedCommandBoundary.outcomes](../../../../experiments/continuation-after-handoff/obligations/OwedCommandBoundary.lean#L34) | 34 |
+| [OwedCommandBoundary.extra_draw_refutes_effects](../../../../experiments/continuation-after-handoff/obligations/OwedCommandBoundary.lean#L43) | 43 |
+| [OwedCommandBoundary.one_run_preserves_floor_but_not_all](../../../../experiments/continuation-after-handoff/obligations/OwedCommandBoundary.lean#L57) | 57 |
+
+Definitions and types:
+
+- `def` [OwedCommandBoundary.family](../../../../experiments/continuation-after-handoff/obligations/OwedCommandBoundary.lean#L12) (L12)
+- `def` [OwedCommandBoundary.layer](../../../../experiments/continuation-after-handoff/obligations/OwedCommandBoundary.lean#L19) (L19)
+- `def` [OwedCommandBoundary.command](../../../../experiments/continuation-after-handoff/obligations/OwedCommandBoundary.lean#L23) (L23)
+- `def` [OwedCommandBoundary.label](../../../../experiments/continuation-after-handoff/obligations/OwedCommandBoundary.lean#L25) (L25)
+- `def` [OwedCommandBoundary.allows](../../../../experiments/continuation-after-handoff/obligations/OwedCommandBoundary.lean#L27) (L27)
+- `def` [OwedCommandBoundary.result](../../../../experiments/continuation-after-handoff/obligations/OwedCommandBoundary.lean#L29) (L29)
+
+</details>
+
+<a id="module-5b1e9131ca2a"></a>
+
+<details>
+<summary>OwedCut.lean — 2 explicit declarations</summary>
+
+[Source](../../../../experiments/continuation-after-handoff/obligations/OwedCut.lean) · [Package notes](../../../../experiments/README.md)
+
+`experiments/continuation-after-handoff/obligations/OwedCut.lean`
+
+Imports: `OwedEpoch`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [OwedSchedule.start_le_receipt](../../../../experiments/continuation-after-handoff/obligations/OwedCut.lean#L9) | 9 |
+| [OwedEpoch.timely_at_past_due](../../../../experiments/continuation-after-handoff/obligations/OwedCut.lean#L42) | 42 |
+
+</details>
+
+<a id="module-e832be83b5a9"></a>
+
+<details>
+<summary>OwedDispatch.lean — 7 explicit declarations</summary>
+
+[Source](../../../../experiments/continuation-after-handoff/obligations/OwedDispatch.lean) · [Package notes](../../../../experiments/README.md)
+
+`experiments/continuation-after-handoff/obligations/OwedDispatch.lean`
+
+Imports: `OwedEpoch`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [OwedDispatch.append_waiting](../../../../experiments/continuation-after-handoff/obligations/OwedDispatch.lean#L58) | 58 |
+| [OwedDispatch.dispatch_prefix](../../../../experiments/continuation-after-handoff/obligations/OwedDispatch.lean#L70) | 70 |
+| [OwedDispatch.reachable_dispatch_receipts](../../../../experiments/continuation-after-handoff/obligations/OwedDispatch.lean#L122) | 122 |
+
+Definitions and types:
+
+- `structure` [OwedDispatch.Ready](../../../../experiments/continuation-after-handoff/obligations/OwedDispatch.lean#L16) (L16)
+- `structure` [OwedDispatch.Effects](../../../../experiments/continuation-after-handoff/obligations/OwedDispatch.lean#L24) (L24)
+- `structure` [OwedDispatch.Dispatch](../../../../experiments/continuation-after-handoff/obligations/OwedDispatch.lean#L34) (L34)
+- `inductive` [OwedDispatch.Follows](../../../../experiments/continuation-after-handoff/obligations/OwedDispatch.lean#L49) (L49)
+
+</details>
+
+<a id="module-ca2cf9f6d0e3"></a>
+
+<details>
+<summary>OwedEpoch.lean — 22 explicit declarations</summary>
+
+[Source](../../../../experiments/continuation-after-handoff/obligations/OwedEpoch.lean) · [Package notes](../../../../experiments/README.md)
+
+`experiments/continuation-after-handoff/obligations/OwedEpoch.lean`
+
+Imports: `OwedResponse`, `Becoming.OpenEndedComposition`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [OwedEpoch.debit_exact](../../../../experiments/continuation-after-handoff/obligations/OwedEpoch.lean#L47) | 47 |
+| [OwedEpoch.debit_of_le](../../../../experiments/continuation-after-handoff/obligations/OwedEpoch.lean#L59) | 59 |
+| [OwedEpoch.receipts_persist](../../../../experiments/continuation-after-handoff/obligations/OwedEpoch.lean#L77) | 77 |
+| [OwedEpoch.owed_or_received_of_process_reach](../../../../experiments/continuation-after-handoff/obligations/OwedEpoch.lean#L87) | 87 |
+| [OwedEpoch.owed_or_received_of_reach](../../../../experiments/continuation-after-handoff/obligations/OwedEpoch.lean#L107) | 107 |
+| [OwedEpoch.reachable_joint_continuation](../../../../experiments/continuation-after-handoff/obligations/OwedEpoch.lean#L116) | 116 |
+| [OwedEpoch.ServiceTrace.reaches](../../../../experiments/continuation-after-handoff/obligations/OwedEpoch.lean#L142) | 142 |
+| [OwedEpoch.ServiceTrace.received](../../../../experiments/continuation-after-handoff/obligations/OwedEpoch.lean#L148) | 148 |
+| [OwedEpoch.slots_after_service](../../../../experiments/continuation-after-handoff/obligations/OwedEpoch.lean#L168) | 168 |
+| [OwedEpoch.funding_of_reach](../../../../experiments/continuation-after-handoff/obligations/OwedEpoch.lean#L190) | 190 |
+| [OwedEpoch.guarded_receipts_of_service](../../../../experiments/continuation-after-handoff/obligations/OwedEpoch.lean#L199) | 199 |
+
+Definitions and types:
+
+- `structure` [OwedEpoch.Layer](../../../../experiments/continuation-after-handoff/obligations/OwedEpoch.lean#L13) (L13)
+- `def` [OwedEpoch.Timely](../../../../experiments/continuation-after-handoff/obligations/OwedEpoch.lean#L24) (L24)
+- `def` [OwedEpoch.Emits](../../../../experiments/continuation-after-handoff/obligations/OwedEpoch.lean#L28) (L28)
+- `structure` [OwedEpoch.AccountStep](../../../../experiments/continuation-after-handoff/obligations/OwedEpoch.lean#L32) (L32)
+- `def` [OwedEpoch.fees](../../../../experiments/continuation-after-handoff/obligations/OwedEpoch.lean#L37) (L37)
+- `inductive` [OwedEpoch.Debit](../../../../experiments/continuation-after-handoff/obligations/OwedEpoch.lean#L42) (L42)
+- `structure` [OwedEpoch.ServiceChecks](../../../../experiments/continuation-after-handoff/obligations/OwedEpoch.lean#L66) (L66)
+- `structure` [OwedEpoch.LocalChecks](../../../../experiments/continuation-after-handoff/obligations/OwedEpoch.lean#L74) (L74)
+- `inductive` [OwedEpoch.ServiceTrace](../../../../experiments/continuation-after-handoff/obligations/OwedEpoch.lean#L135) (L135)
+- `def` [OwedEpoch.JobCover](../../../../experiments/continuation-after-handoff/obligations/OwedEpoch.lean#L164) (L164)
+- `def` [OwedEpoch.Enough](../../../../experiments/continuation-after-handoff/obligations/OwedEpoch.lean#L187) (L187)
+
+</details>
+
+<a id="module-874f8e3cae21"></a>
+
+<details>
+<summary>OwedExamples.lean — 13 explicit declarations</summary>
+
+[Source](../../../../experiments/continuation-after-handoff/obligations/OwedExamples.lean) · [Package notes](../../../../experiments/README.md)
+
+`experiments/continuation-after-handoff/obligations/OwedExamples.lean`
+
+Imports: `OwedResponse`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [OwedExamples.head_receipts](../../../../experiments/continuation-after-handoff/obligations/OwedExamples.lean#L17) | 17 |
+| [OwedExamples.receipt_after](../../../../experiments/continuation-after-handoff/obligations/OwedExamples.lean#L32) | 32 |
+| [OwedExamples.misses_after_head](../../../../experiments/continuation-after-handoff/obligations/OwedExamples.lean#L48) | 48 |
+| [OwedExamples.empty_misses](../../../../experiments/continuation-after-handoff/obligations/OwedExamples.lean#L60) | 60 |
+| [OwedExamples.individually_timely_but_not_joint](../../../../experiments/continuation-after-handoff/obligations/OwedExamples.lean#L70) | 70 |
+| [OwedExamples.jointly_timely_staggered](../../../../experiments/continuation-after-handoff/obligations/OwedExamples.lean#L90) | 90 |
+| [OwedExamples.statewise_joint_but_no_common_order](../../../../experiments/continuation-after-handoff/obligations/OwedExamples.lean#L107) | 107 |
+| [OwedExamples.common_plan_without_certifiable_envelope](../../../../experiments/continuation-after-handoff/obligations/OwedExamples.lean#L142) | 142 |
+
+Definitions and types:
+
+- `def` [OwedExamples.unitServer](../../../../experiments/continuation-after-handoff/obligations/OwedExamples.lean#L12) (L12)
+- `def` [OwedExamples.staggeredDue](../../../../experiments/continuation-after-handoff/obligations/OwedExamples.lean#L87) (L87)
+- `def` [OwedExamples.readyIn](../../../../experiments/continuation-after-handoff/obligations/OwedExamples.lean#L99) (L99)
+- `def` [OwedExamples.orderFor](../../../../experiments/continuation-after-handoff/obligations/OwedExamples.lean#L101) (L101)
+- `def` [OwedExamples.correlatedProfile](../../../../experiments/continuation-after-handoff/obligations/OwedExamples.lean#L132) (L132)
+
+</details>
+
+<a id="module-2c19c2e75fcd"></a>
+
+<details>
+<summary>OwedRealization.lean — 44 explicit declarations</summary>
+
+[Source](../../../../experiments/continuation-after-handoff/obligations/OwedRealization.lean) · [Package notes](../../../../experiments/README.md)
+
+`experiments/continuation-after-handoff/obligations/OwedRealization.lean`
+
+Imports: `OwedUpgrade`, `OwedDispatch`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [OwedRealization.tail_bound](../../../../experiments/continuation-after-handoff/obligations/OwedRealization.lean#L26) | 26 |
+| [OwedRealization.certified](../../../../experiments/continuation-after-handoff/obligations/OwedRealization.lean#L108) | 108 |
+| [OwedRealization.handoff](../../../../experiments/continuation-after-handoff/obligations/OwedRealization.lean#L130) | 130 |
+| [OwedRealization.review_step](../../../../experiments/continuation-after-handoff/obligations/OwedRealization.lean#L139) | 139 |
+| [OwedRealization.credit_step](../../../../experiments/continuation-after-handoff/obligations/OwedRealization.lean#L142) | 142 |
+| [OwedRealization.review_received](../../../../experiments/continuation-after-handoff/obligations/OwedRealization.lean#L164) | 164 |
+| [OwedRealization.credit_received](../../../../experiments/continuation-after-handoff/obligations/OwedRealization.lean#L167) | 167 |
+| [OwedRealization.rises](../../../../experiments/continuation-after-handoff/obligations/OwedRealization.lean#L173) | 173 |
+| [OwedRealization.initial_inK](../../../../experiments/continuation-after-handoff/obligations/OwedRealization.lean#L176) | 176 |
+| [OwedRealization.initial_margin](../../../../experiments/continuation-after-handoff/obligations/OwedRealization.lean#L178) | 178 |
+| [OwedRealization.handoff_accounts](../../../../experiments/continuation-after-handoff/obligations/OwedRealization.lean#L181) | 181 |
+| [OwedRealization.review_accounts](../../../../experiments/continuation-after-handoff/obligations/OwedRealization.lean#L184) | 184 |
+| [OwedRealization.credit_accounts](../../../../experiments/continuation-after-handoff/obligations/OwedRealization.lean#L191) | 191 |
+| [OwedRealization.service_trace](../../../../experiments/continuation-after-handoff/obligations/OwedRealization.lean#L198) | 198 |
+| [OwedRealization.delivered_after_handoff](../../../../experiments/continuation-after-handoff/obligations/OwedRealization.lean#L204) | 204 |
+| [OwedRealization.command_enabled](../../../../experiments/continuation-after-handoff/obligations/OwedRealization.lean#L221) | 221 |
+| [OwedRealization.command_outcome](../../../../experiments/continuation-after-handoff/obligations/OwedRealization.lean#L226) | 226 |
+| [OwedRealization.service_label](../../../../experiments/continuation-after-handoff/obligations/OwedRealization.lean#L243) | 243 |
+| [OwedRealization.finish_unit](../../../../experiments/continuation-after-handoff/obligations/OwedRealization.lean#L255) | 255 |
+| [OwedRealization.pay_one](../../../../experiments/continuation-after-handoff/obligations/OwedRealization.lean#L258) | 258 |
+| [OwedRealization.dispatch_after_handoff](../../../../experiments/continuation-after-handoff/obligations/OwedRealization.lean#L301) | 301 |
+| [OwedRealization.core_upgrade_can_drop_debt](../../../../experiments/continuation-after-handoff/obligations/OwedRealization.lean#L314) | 314 |
+
+Definitions and types:
+
+- `structure` [OwedRealization.Inbox](../../../../experiments/continuation-after-handoff/obligations/OwedRealization.lean#L12) (L12)
+- `def` [OwedRealization.serve](../../../../experiments/continuation-after-handoff/obligations/OwedRealization.lean#L17) (L17)
+- `def` [OwedRealization.draw](../../../../experiments/continuation-after-handoff/obligations/OwedRealization.lean#L22) (L22)
+- `def` [OwedRealization.component](../../../../experiments/continuation-after-handoff/obligations/OwedRealization.lean#L32) (L32)
+- `def` [OwedRealization.initial](../../../../experiments/continuation-after-handoff/obligations/OwedRealization.lean#L41) (L41)
+- `def` [OwedRealization.contract](../../../../experiments/continuation-after-handoff/obligations/OwedRealization.lean#L43) (L43)
+- `def` [OwedRealization.family](../../../../experiments/continuation-after-handoff/obligations/OwedRealization.lean#L82) (L82)
+- `def` [OwedRealization.state](../../../../experiments/continuation-after-handoff/obligations/OwedRealization.lean#L120) (L120)
+- `def` [OwedRealization.before](../../../../experiments/continuation-after-handoff/obligations/OwedRealization.lean#L123) (L123)
+- `def` [OwedRealization.handed](../../../../experiments/continuation-after-handoff/obligations/OwedRealization.lean#L124) (L124)
+- `def` [OwedRealization.afterReview](../../../../experiments/continuation-after-handoff/obligations/OwedRealization.lean#L125) (L125)
+- `def` [OwedRealization.afterCredit](../../../../experiments/continuation-after-handoff/obligations/OwedRealization.lean#L126) (L126)
+- `abbrev` [OwedRealization.process](../../../../experiments/continuation-after-handoff/obligations/OwedRealization.lean#L128) (L128)
+- `abbrev` [OwedRealization.command](../../../../experiments/continuation-after-handoff/obligations/OwedRealization.lean#L137) (L137)
+- `structure` [OwedRealization.Reading](../../../../experiments/continuation-after-handoff/obligations/OwedRealization.lean#L147) (L147)
+- `def` [OwedRealization.profile](../../../../experiments/continuation-after-handoff/obligations/OwedRealization.lean#L152) (L152)
+- `def` [OwedRealization.layer](../../../../experiments/continuation-after-handoff/obligations/OwedRealization.lean#L155) (L155)
+- `def` [OwedRealization.next](../../../../experiments/continuation-after-handoff/obligations/OwedRealization.lean#L218) (L218)
+- `def` [OwedRealization.Current](../../../../experiments/continuation-after-handoff/obligations/OwedRealization.lean#L232) (L232)
+- `def` [OwedRealization.choose](../../../../experiments/continuation-after-handoff/obligations/OwedRealization.lean#L235) (L235)
+- `def` [OwedRealization.allows](../../../../experiments/continuation-after-handoff/obligations/OwedRealization.lean#L239) (L239)
+- `def` [OwedRealization.dispatch](../../../../experiments/continuation-after-handoff/obligations/OwedRealization.lean#L266) (L266)
+
+</details>
+
+<a id="module-074ccdbc4188"></a>
+
+<details>
+<summary>OwedResponse.lean — 10 explicit declarations</summary>
+
+[Source](../../../../experiments/continuation-after-handoff/obligations/OwedResponse.lean) · [Package notes](../../../../experiments/README.md)
+
+`experiments/continuation-after-handoff/obligations/OwedResponse.lean`
+
+Imports: `OwedSchedule`, `Becoming.CoreHelpers`, `Becoming.GuardHorizon`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [OwedResponse.finishAt_le_of_cover](../../../../experiments/continuation-after-handoff/obligations/OwedResponse.lean#L32) | 32 |
+| [OwedResponse.slots_of_cover](../../../../experiments/continuation-after-handoff/obligations/OwedResponse.lean#L41) | 41 |
+| [OwedResponse.good_of_cover](../../../../experiments/continuation-after-handoff/obligations/OwedResponse.lean#L51) | 51 |
+| [OwedResponse.uniform_of_envelopes](../../../../experiments/continuation-after-handoff/obligations/OwedResponse.lean#L61) | 61 |
+| [OwedResponse.individual_world_plans_not_uniform](../../../../experiments/continuation-after-handoff/obligations/OwedResponse.lean#L88) | 88 |
+
+Definitions and types:
+
+- `structure` [OwedResponse.Profile](../../../../experiments/continuation-after-handoff/obligations/OwedResponse.lean#L15) (L15)
+- `structure` [OwedResponse.ResourcesCover](../../../../experiments/continuation-after-handoff/obligations/OwedResponse.lean#L22) (L22)
+- `structure` [OwedResponse.Covers](../../../../experiments/continuation-after-handoff/obligations/OwedResponse.lean#L27) (L27)
+- `def` [OwedResponse.hiddenResource](../../../../experiments/continuation-after-handoff/obligations/OwedResponse.lean#L78) (L78)
+- `def` [OwedResponse.hiddenGood](../../../../experiments/continuation-after-handoff/obligations/OwedResponse.lean#L83) (L83)
+
+</details>
+
+<a id="module-5d6d5ce23008"></a>
+
+<details>
+<summary>OwedSchedule.lean — 10 explicit declarations</summary>
+
+[Source](../../../../experiments/continuation-after-handoff/obligations/OwedSchedule.lean) · [Package notes](../../../../experiments/README.md) · No direct module-documentation link found
+
+`experiments/continuation-after-handoff/obligations/OwedSchedule.lean`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [OwedSchedule.slots_execute](../../../../experiments/continuation-after-handoff/obligations/OwedSchedule.lean#L48) | 48 |
+| [OwedSchedule.good_of_slots](../../../../experiments/continuation-after-handoff/obligations/OwedSchedule.lean#L70) | 70 |
+| [OwedSchedule.Certificate.good](../../../../experiments/continuation-after-handoff/obligations/OwedSchedule.lean#L77) | 77 |
+| [OwedSchedule.execute_names](../../../../experiments/continuation-after-handoff/obligations/OwedSchedule.lean#L85) | 85 |
+
+Definitions and types:
+
+- `structure` [OwedSchedule.Resources](../../../../experiments/continuation-after-handoff/obligations/OwedSchedule.lean#L9) (L9)
+- `def` [OwedSchedule.finishAt](../../../../experiments/continuation-after-handoff/obligations/OwedSchedule.lean#L14) (L14)
+- `def` [OwedSchedule.execute](../../../../experiments/continuation-after-handoff/obligations/OwedSchedule.lean#L18) (L18)
+- `def` [OwedSchedule.Slots](../../../../experiments/continuation-after-handoff/obligations/OwedSchedule.lean#L31) (L31)
+- `def` [OwedSchedule.Good](../../../../experiments/continuation-after-handoff/obligations/OwedSchedule.lean#L38) (L38)
+- `def` [OwedSchedule.Certificate](../../../../experiments/continuation-after-handoff/obligations/OwedSchedule.lean#L43) (L43)
+
+</details>
+
+<a id="module-fb2553eadb47"></a>
+
+<details>
+<summary>OwedUpgrade.lean — 17 explicit declarations</summary>
+
+[Source](../../../../experiments/continuation-after-handoff/obligations/OwedUpgrade.lean) · [Package notes](../../../../experiments/README.md)
+
+`experiments/continuation-after-handoff/obligations/OwedUpgrade.lean`
+
+Imports: `OwedEpoch`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [OwedUpgrade.sensor_handoff](../../../../experiments/continuation-after-handoff/obligations/OwedUpgrade.lean#L39) | 39 |
+| [OwedUpgrade.clock_forward](../../../../experiments/continuation-after-handoff/obligations/OwedUpgrade.lean#L43) | 43 |
+| [OwedUpgrade.plan_fits](../../../../experiments/continuation-after-handoff/obligations/OwedUpgrade.lean#L54) | 54 |
+| [OwedUpgrade.receipts_after_handoff](../../../../experiments/continuation-after-handoff/obligations/OwedUpgrade.lean#L70) | 70 |
+| [OwedUpgrade.checks](../../../../experiments/continuation-after-handoff/obligations/OwedUpgrade.lean#L88) | 88 |
+| [OwedUpgrade.enough_above_floor_at_handoff](../../../../experiments/continuation-after-handoff/obligations/OwedUpgrade.lean#L105) | 105 |
+| [OwedUpgrade.common_plan_after_reach](../../../../experiments/continuation-after-handoff/obligations/OwedUpgrade.lean#L112) | 112 |
+| [OwedUpgrade.sensor_change_with_two_pending](../../../../experiments/continuation-after-handoff/obligations/OwedUpgrade.lean#L131) | 131 |
+
+Definitions and types:
+
+- `inductive` [OwedUpgrade.Job](../../../../experiments/continuation-after-handoff/obligations/OwedUpgrade.lean#L13) (L13)
+- `def` [OwedUpgrade.due](../../../../experiments/continuation-after-handoff/obligations/OwedUpgrade.lean#L17) (L17)
+- `def` [OwedUpgrade.service](../../../../experiments/continuation-after-handoff/obligations/OwedUpgrade.lean#L21) (L21)
+- `def` [OwedUpgrade.plan](../../../../experiments/continuation-after-handoff/obligations/OwedUpgrade.lean#L26) (L26)
+- `abbrev` [OwedUpgrade.family](../../../../experiments/continuation-after-handoff/obligations/OwedUpgrade.lean#L28) (L28)
+- `def` [OwedUpgrade.allow](../../../../experiments/continuation-after-handoff/obligations/OwedUpgrade.lean#L30) (L30)
+- `def` [OwedUpgrade.state](../../../../experiments/continuation-after-handoff/obligations/OwedUpgrade.lean#L32) (L32)
+- `def` [OwedUpgrade.clock](../../../../experiments/continuation-after-handoff/obligations/OwedUpgrade.lean#L34) (L34)
+- `def` [OwedUpgrade.layer](../../../../experiments/continuation-after-handoff/obligations/OwedUpgrade.lean#L77) (L77)
+
+</details>
+
 <a id="module-4f163d2d5ad0"></a>
 
 <details>
@@ -2073,6 +2396,178 @@ Definitions and types:
 - `def` [Becoming.VersionedTaskInstances.withQueue](../../../../experiments/market-generativity/meta-attractor/VersionedTaskInstances.lean#L98) (L98)
 - `def` [Becoming.VersionedTaskInstances.reviews](../../../../experiments/market-generativity/meta-attractor/VersionedTaskInstances.lean#L477) (L477)
 - `def` [Becoming.VersionedTaskInstances.clears](../../../../experiments/market-generativity/meta-attractor/VersionedTaskInstances.lean#L482) (L482)
+
+</details>
+
+<a id="module-29dac842fe77"></a>
+
+<details>
+<summary>OverlappingReadings.lean — 12 explicit declarations</summary>
+
+[Source](../../../../experiments/wenli-reading-transfer/OverlappingReadings.lean) · [Package notes](../../../../experiments/wenli-reading-transfer/README.md)
+
+`experiments/wenli-reading-transfer/OverlappingReadings.lean`
+
+Imports: `Becoming.CommonResponse`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [Becoming.OverlappingReadings.shared_iff_union](../../../../experiments/wenli-reading-transfer/OverlappingReadings.lean#L16) | 16 |
+| [Becoming.OverlappingReadings.shared_response_iff_paths](../../../../experiments/wenli-reading-transfer/OverlappingReadings.lean#L26) | 26 |
+| [Becoming.OverlappingReadings.Grid.separately_feasible](../../../../experiments/wenli-reading-transfer/OverlappingReadings.lean#L56) | 56 |
+| [Becoming.OverlappingReadings.Grid.two_steps](../../../../experiments/wenli-reading-transfer/OverlappingReadings.lean#L62) | 62 |
+| [Becoming.OverlappingReadings.Grid.no_shared_response](../../../../experiments/wenli-reading-transfer/OverlappingReadings.lean#L65) | 65 |
+| [Becoming.OverlappingReadings.Grid.publishing_comparison_restores_shared](../../../../experiments/wenli-reading-transfer/OverlappingReadings.lean#L78) | 78 |
+
+Definitions and types:
+
+- `abbrev` [Becoming.OverlappingReadings.Grid.Cell](../../../../experiments/wenli-reading-transfer/OverlappingReadings.lean#L45) (L45)
+- `abbrev` [Becoming.OverlappingReadings.Grid.Report](../../../../experiments/wenli-reading-transfer/OverlappingReadings.lean#L46) (L46)
+- `def` [Becoming.OverlappingReadings.Grid.row](../../../../experiments/wenli-reading-transfer/OverlappingReadings.lean#L48) (L48)
+- `def` [Becoming.OverlappingReadings.Grid.column](../../../../experiments/wenli-reading-transfer/OverlappingReadings.lean#L49) (L49)
+- `def` [Becoming.OverlappingReadings.Grid.correct](../../../../experiments/wenli-reading-transfer/OverlappingReadings.lean#L52) (L52)
+- `def` [Becoming.OverlappingReadings.Grid.columnWithComparison](../../../../experiments/wenli-reading-transfer/OverlappingReadings.lean#L75) (L75)
+
+</details>
+
+<a id="module-880fd2ec309f"></a>
+
+<details>
+<summary>PresentationResponse.lean — 6 explicit declarations</summary>
+
+[Source](../../../../experiments/wenli-reading-transfer/PresentationResponse.lean) · [Package notes](../../../../experiments/wenli-reading-transfer/README.md)
+
+`experiments/wenli-reading-transfer/PresentationResponse.lean`
+
+Imports: `Becoming.Presentations`, `Becoming.CommonResponse`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [Becoming.PresentationResponse.exact_reduced_common_response](../../../../experiments/wenli-reading-transfer/PresentationResponse.lean#L26) | 26 |
+| [Becoming.PresentationResponse.extending_questions_preserves_common_response](../../../../experiments/wenli-reading-transfer/PresentationResponse.lean#L37) | 37 |
+| [Becoming.PresentationResponse.translated_questions_share_common_response](../../../../experiments/wenli-reading-transfer/PresentationResponse.lean#L52) | 52 |
+| [Becoming.PresentationResponse.synonymous_questions_share_common_response](../../../../experiments/wenli-reading-transfer/PresentationResponse.lean#L69) | 69 |
+| [Becoming.PresentationResponse.refinement_iff_preserves_feasible_responses](../../../../experiments/wenli-reading-transfer/PresentationResponse.lean#L93) | 93 |
+| [Becoming.PresentationResponse.second_question_changes_available_response](../../../../experiments/wenli-reading-transfer/PresentationResponse.lean#L108) | 108 |
+
+</details>
+
+<a id="module-62f85deba748"></a>
+
+<details>
+<summary>ReachableReadings.lean — 10 explicit declarations</summary>
+
+[Source](../../../../experiments/wenli-reading-transfer/ReachableReadings.lean) · [Package notes](../../../../experiments/wenli-reading-transfer/README.md)
+
+`experiments/wenli-reading-transfer/ReachableReadings.lean`
+
+Imports: `TwoRoundResponse`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [Becoming.ReachableReadings.common_report_on_histories](../../../../experiments/wenli-reading-transfer/ReachableReadings.lean#L39) | 39 |
+| [Becoming.ReachableReadings.paths_after_restriction](../../../../experiments/wenli-reading-transfer/ReachableReadings.lean#L51) | 51 |
+| [Becoming.ReachableReadings.paths_before_restriction_fail](../../../../experiments/wenli-reading-transfer/ReachableReadings.lean#L67) | 67 |
+
+Definitions and types:
+
+- `inductive` [Becoming.ReachableReadings.State](../../../../experiments/wenli-reading-transfer/ReachableReadings.lean#L16) (L16)
+- `def` [Becoming.ReachableReadings.firstRead](../../../../experiments/wenli-reading-transfer/ReachableReadings.lean#L19) (L19)
+- `def` [Becoming.ReachableReadings.secondRead](../../../../experiments/wenli-reading-transfer/ReachableReadings.lean#L23) (L23)
+- `def` [Becoming.ReachableReadings.process](../../../../experiments/wenli-reading-transfer/ReachableReadings.lean#L27) (L27)
+- `abbrev` [Becoming.ReachableReadings.H](../../../../experiments/wenli-reading-transfer/ReachableReadings.lean#L30) (L30)
+- `def` [Becoming.ReachableReadings.alike](../../../../experiments/wenli-reading-transfer/ReachableReadings.lean#L33) (L33)
+- `def` [Becoming.ReachableReadings.correct](../../../../experiments/wenli-reading-transfer/ReachableReadings.lean#L35) (L35)
+
+</details>
+
+<a id="module-143ecd3aed3c"></a>
+
+<details>
+<summary>TwoRoundGrid.lean — 14 explicit declarations</summary>
+
+[Source](../../../../experiments/wenli-reading-transfer/TwoRoundGrid.lean) · [Package notes](../../../../experiments/wenli-reading-transfer/README.md)
+
+`experiments/wenli-reading-transfer/TwoRoundGrid.lean`
+
+Imports: `TwoRoundResponse`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [Becoming.TwoRoundGrid.separately_feasible](../../../../experiments/wenli-reading-transfer/TwoRoundGrid.lean#L46) | 46 |
+| [Becoming.TwoRoundGrid.shared_iff_separates](../../../../experiments/wenli-reading-transfer/TwoRoundGrid.lean#L58) | 58 |
+| [Becoming.TwoRoundGrid.intervention_verdicts](../../../../experiments/wenli-reading-transfer/TwoRoundGrid.lean#L117) | 117 |
+
+Definitions and types:
+
+- `inductive` [Becoming.TwoRoundGrid.First](../../../../experiments/wenli-reading-transfer/TwoRoundGrid.lean#L15) (L15)
+- `def` [Becoming.TwoRoundGrid.plant](../../../../experiments/wenli-reading-transfer/TwoRoundGrid.lean#L20) (L20)
+- `def` [Becoming.TwoRoundGrid.initial](../../../../experiments/wenli-reading-transfer/TwoRoundGrid.lean#L23) (L23)
+- `def` [Becoming.TwoRoundGrid.choose](../../../../experiments/wenli-reading-transfer/TwoRoundGrid.lean#L25) (L25)
+- `abbrev` [Becoming.TwoRoundGrid.Run](../../../../experiments/wenli-reading-transfer/TwoRoundGrid.lean#L27) (L27)
+- `def` [Becoming.TwoRoundGrid.reach](../../../../experiments/wenli-reading-transfer/TwoRoundGrid.lean#L29) (L29)
+- `def` [Becoming.TwoRoundGrid.sameRow](../../../../experiments/wenli-reading-transfer/TwoRoundGrid.lean#L31) (L31)
+- `def` [Becoming.TwoRoundGrid.sameColumn](../../../../experiments/wenli-reading-transfer/TwoRoundGrid.lean#L33) (L33)
+- `def` [Becoming.TwoRoundGrid.Works](../../../../experiments/wenli-reading-transfer/TwoRoundGrid.lean#L38) (L38)
+- `inductive` [Becoming.TwoRoundGrid.Substitute](../../../../experiments/wenli-reading-transfer/TwoRoundGrid.lean#L102) (L102)
+- `def` [Becoming.TwoRoundGrid.delivered](../../../../experiments/wenli-reading-transfer/TwoRoundGrid.lean#L108) (L108)
+
+</details>
+
+<a id="module-3f7ba2898947"></a>
+
+<details>
+<summary>TwoRoundResponse.lean — 4 explicit declarations</summary>
+
+[Source](../../../../experiments/wenli-reading-transfer/TwoRoundResponse.lean) · [Package notes](../../../../experiments/wenli-reading-transfer/README.md)
+
+`experiments/wenli-reading-transfer/TwoRoundResponse.lean`
+
+Imports: `OverlappingReadings`, `Becoming.GuardHorizon`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [Becoming.TwoRoundResponse.fixed_response_iff_paths](../../../../experiments/wenli-reading-transfer/TwoRoundResponse.lean#L38) | 38 |
+| [Becoming.TwoRoundResponse.guarded_two_rounds_viable](../../../../experiments/wenli-reading-transfer/TwoRoundResponse.lean#L59) | 59 |
+
+Definitions and types:
+
+- `structure` [Becoming.TwoRoundResponse.History](../../../../experiments/wenli-reading-transfer/TwoRoundResponse.lean#L21) (L21)
+- `def` [Becoming.TwoRoundResponse.guarded](../../../../experiments/wenli-reading-transfer/TwoRoundResponse.lean#L29) (L29)
+
+</details>
+
+<a id="module-89f448de7125"></a>
+
+<details>
+<summary>WholeReading.lean — 15 explicit declarations</summary>
+
+[Source](../../../../experiments/wenli-reading-transfer/WholeReading.lean) · [Package notes](../../../../experiments/wenli-reading-transfer/README.md)
+
+`experiments/wenli-reading-transfer/WholeReading.lean`
+
+Imports: `Becoming.Wholes`, `Becoming.CommonResponse`, `PresentationResponse`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [Becoming.WholeReading.common_answer_iff](../../../../experiments/wenli-reading-transfer/WholeReading.lean#L23) | 23 |
+| [Becoming.WholeReading.grade_answers_intact](../../../../experiments/wenli-reading-transfer/WholeReading.lean#L57) | 57 |
+| [Becoming.WholeReading.rafters_distinguish_readings](../../../../experiments/wenli-reading-transfer/WholeReading.lean#L75) | 75 |
+| [Becoming.WholeReading.RafterCounts.standing_grade](../../../../experiments/wenli-reading-transfer/WholeReading.lean#L98) | 98 |
+| [Becoming.WholeReading.RafterCounts.standing_and_missing_share_response](../../../../experiments/wenli-reading-transfer/WholeReading.lean#L105) | 105 |
+| [Becoming.WholeReading.OnSiteProbe.storage_changes_answerability](../../../../experiments/wenli-reading-transfer/WholeReading.lean#L158) | 158 |
+
+Definitions and types:
+
+- `def` [Becoming.WholeReading.Correct](../../../../experiments/wenli-reading-transfer/WholeReading.lean#L17) (L17)
+- `def` [Becoming.WholeReading.SameGrade](../../../../experiments/wenli-reading-transfer/WholeReading.lean#L52) (L52)
+- `def` [Becoming.WholeReading.RafterCounts.standing](../../../../experiments/wenli-reading-transfer/WholeReading.lean#L92) (L92)
+- `def` [Becoming.WholeReading.RafterCounts.missing](../../../../experiments/wenli-reading-transfer/WholeReading.lean#L95) (L95)
+- `inductive` [Becoming.WholeReading.OnSiteProbe.Inspection](../../../../experiments/wenli-reading-transfer/WholeReading.lean#L136) (L136)
+- `def` [Becoming.WholeReading.OnSiteProbe.originalsInstalled](../../../../experiments/wenli-reading-transfer/WholeReading.lean#L139) (L139)
+- `def` [Becoming.WholeReading.OnSiteProbe.replacementsInstalled](../../../../experiments/wenli-reading-transfer/WholeReading.lean#L145) (L145)
+- `def` [Becoming.WholeReading.OnSiteProbe.installed](../../../../experiments/wenli-reading-transfer/WholeReading.lean#L150) (L150)
+- `def` [Becoming.WholeReading.OnSiteProbe.onSite](../../../../experiments/wenli-reading-transfer/WholeReading.lean#L153) (L153)
 
 </details>
 

@@ -44920,7 +44920,8 @@
       "en": "Governs open-ended multi-epoch upgrades across changing observation/action domains via EpochHandoffGate: proves upgrades preserving EpochCert, AnchorStep, totality, and live headroom maintain the original substrate floor and current guard along every infinite run (non-deadlocking, non-weakening anchor), recovers static anchored_selfMod_viable at one epoch, separates unbounded ascending epochs from static envelopes, and proves unanchored or concurrent un-gated self-modification drains to 0."
     },
     "records": [
-      "open-ended-epoch-handoff"
+      "open-ended-epoch-handoff",
+      "outstanding-commitments-through-handoff"
     ],
     "declarations": [
       "Becoming.OpenEndedComposition.TransformsAcrossEpochs",
@@ -44955,13 +44956,18 @@
       "Becoming.OpenEndedComposition.SimultaneousUpgradeObstruction.concurrent_evolve_collapses",
       "Becoming.OpenEndedComposition.SimultaneousUpgradeObstruction.no_local_gate_soloComplete_and_concurrentSafe",
       "Becoming.OpenEndedComposition.SimultaneousUpgradeObstruction.bounded_supremum_local_gate_composes",
-      "Becoming.OpenEndedComposition.SimultaneousUpgradeObstruction.reciprocal_evolve_rejects_8_and_certifies_11"
+      "Becoming.OpenEndedComposition.SimultaneousUpgradeObstruction.reciprocal_evolve_rejects_8_and_certifies_11",
+      "OwedEpoch.reachable_joint_continuation"
     ],
     "base": "any type",
     "hypotheses": [
       {
         "record": "open-ended-epoch-handoff",
         "index": 1
+      },
+      {
+        "record": "outstanding-commitments-through-handoff",
+        "index": 2
       }
     ],
     "forbids": {
@@ -45019,6 +45025,22 @@
           "open-ended-epoch-handoff"
         ],
         "source": "theories/becoming/results/records/open-ended-epoch-handoff.md#laws--规律"
+      },
+      {
+        "to": {
+          "en": "one feasible serial schedule for outstanding claims in all reachable states sharing a reading",
+          "zh": "在给出同一读数的各个可达状态中，一张排程可按时服务全部未清事项"
+        },
+        "law": "OwedEpoch.reachable_joint_continuation",
+        "edge": {
+          "en": "Local ledger steps preserve each name or a timely receipt. A checked schedule for a reading covers every outstanding name in its reachable states.",
+          "zh": "每步都须保留未清事项或其按时回执。按读数检验过的排程覆盖给出该读数的各个可达状态的全部未清事项。"
+        },
+        "strength": "sufficient",
+        "records": [
+          "outstanding-commitments-through-handoff"
+        ],
+        "source": "theories/becoming/chapters/05-COLLECTIVES.md#r-outstanding-commitments-through-handoff"
       }
     ],
     "transitions": [],
@@ -45035,10 +45057,11 @@
     ],
     "valence": "none asserted",
     "beyond": {
-      "en": "0-axiom core; requires EpochCert, AnchorStep preservation, live substrate headroom across switchover, and reciprocal bounds on coupled upgrades."
+      "en": "0-axiom core; requires EpochCert, AnchorStep preservation, live substrate headroom across switchover, and reciprocal bounds on coupled upgrades. The named-service extension compiles separately and requires local ledger and schedule checks."
     },
     "sources": [
-      "theories/becoming/results/records/open-ended-epoch-handoff.md#laws--规律"
+      "theories/becoming/results/records/open-ended-epoch-handoff.md#laws--规律",
+      "theories/becoming/chapters/05-COLLECTIVES.md#r-outstanding-commitments-through-handoff"
     ],
     "standing_without_record": null,
     "premises": [

@@ -19,7 +19,7 @@ Valid inference, recognition, motivation, implementation and universal scope are
 <a id="覆盖范围--coverage"></a>
 ## Coverage
 
-The inventory contains **2,394 `.lean` paths and 1,986 distinct byte contents**, including 139 groups of exact copies. Copies are not independent proofs, and changed bytes need not mean changed propositions.
+The inventory contains **2,410 `.lean` paths and 2,002 distinct byte contents**, including 139 groups of exact copies. Copies are not independent proofs, and changed bytes need not mean changed propositions.
 
 | File role | Paths |
 |---|---:|
@@ -27,9 +27,9 @@ The inventory contains **2,394 `.lean` paths and 1,986 distinct byte contents**,
 | Development attempt | 1,305 |
 | Historical draft | 3 |
 | Imported archive | 23 |
-| Working source | 1,050 |
+| Working source | 1,066 |
 
-The working-source and audit entries contain **34,808 explicit theorem/lemma occurrences** and 51,788 explicit named declarations. These are source-location counts, **not counts of distinct propositions, passed proofs or research contributions**.
+The working-source and audit entries contain **34,903 explicit theorem/lemma occurrences** and 51,987 explicit named declarations. These are source-location counts, **not counts of distinct propositions, passed proofs or research contributions**.
 
 Hidden, ignored and untracked files are included; `.git`, `.lake`, `.build`, `node_modules`, `.venv`, `venv`, `__pycache__` and other sessions' worktrees (`.claude/worktrees`) are excluded, and directory symlinks are not followed. Archives and attempts remain in the JSON inventory without repeating them in the main table; saved copies in run, check, snapshot and history folders are neither read nor listed, each being bound by its own run's receipt, so a checker run leaves this catalogue unchanged. Working-source is a documentary role, not acceptance or verification status.
 
@@ -52,7 +52,7 @@ The scan lists explicit theorem, lemma, def, abbrev, structure, inductive, opaqu
 | [Concern and shared activity](#group-concern) | 15 |
 | [Organizational formation through revisable evaluation](#group-shared) | 66 |
 | [Generative core and relational structure](#group-core) | 149 |
-| [Other formal studies](#group-other) | 34 |
+| [Other formal studies](#group-other) | 50 |
 
 <a id="group-becoming-core"></a>
 
@@ -1238,6 +1238,16 @@ Conceptual entry: [GENERATIVE-GROUNDING](../history/GENERATIVE-GROUNDING.md) (ea
 | [Export](../../../experiments/continuation-after-handoff/lean/Export.lean) · [Names](lean-declarations/other.md#module-6c1fd9e1dba5) | 0 | 7 | [Package notes](../../../experiments/README.md) · No direct module-documentation link found |
 | [HandoffPolicy](../../../experiments/continuation-after-handoff/lean/HandoffPolicy.lean) · [Names](lean-declarations/other.md#module-1680ef6cd5e8) | 0 | 17 | [Package notes](../../../experiments/README.md) · No direct module-documentation link found |
 | [OperationalBound](../../../experiments/continuation-after-handoff/lean/OperationalBound.lean) · [Names](lean-declarations/other.md#module-667b028bf1ab) | 7 | 6 | [Package notes](../../../experiments/README.md) |
+| [OwedAdmission](../../../experiments/continuation-after-handoff/obligations/OwedAdmission.lean) · [Names](lean-declarations/other.md#module-8955a914f245) | 3 | 1 | [Package notes](../../../experiments/README.md) |
+| [OwedCommandBoundary](../../../experiments/continuation-after-handoff/obligations/OwedCommandBoundary.lean) · [Names](lean-declarations/other.md#module-edcc0e7c35e2) | 3 | 6 | [Package notes](../../../experiments/README.md) |
+| [OwedCut](../../../experiments/continuation-after-handoff/obligations/OwedCut.lean) · [Names](lean-declarations/other.md#module-5b1e9131ca2a) | 2 | 0 | [Package notes](../../../experiments/README.md) |
+| [OwedDispatch](../../../experiments/continuation-after-handoff/obligations/OwedDispatch.lean) · [Names](lean-declarations/other.md#module-e832be83b5a9) | 3 | 4 | [Package notes](../../../experiments/README.md) |
+| [OwedEpoch](../../../experiments/continuation-after-handoff/obligations/OwedEpoch.lean) · [Names](lean-declarations/other.md#module-ca2cf9f6d0e3) | 11 | 11 | [Package notes](../../../experiments/README.md) |
+| [OwedExamples](../../../experiments/continuation-after-handoff/obligations/OwedExamples.lean) · [Names](lean-declarations/other.md#module-874f8e3cae21) | 8 | 5 | [Package notes](../../../experiments/README.md) |
+| [OwedRealization](../../../experiments/continuation-after-handoff/obligations/OwedRealization.lean) · [Names](lean-declarations/other.md#module-2c19c2e75fcd) | 22 | 22 | [Package notes](../../../experiments/README.md) |
+| [OwedResponse](../../../experiments/continuation-after-handoff/obligations/OwedResponse.lean) · [Names](lean-declarations/other.md#module-074ccdbc4188) | 5 | 5 | [Package notes](../../../experiments/README.md) |
+| [OwedSchedule](../../../experiments/continuation-after-handoff/obligations/OwedSchedule.lean) · [Names](lean-declarations/other.md#module-5d6d5ce23008) | 4 | 6 | [Package notes](../../../experiments/README.md) · No direct module-documentation link found |
+| [OwedUpgrade](../../../experiments/continuation-after-handoff/obligations/OwedUpgrade.lean) · [Names](lean-declarations/other.md#module-fb2553eadb47) | 8 | 9 | [Package notes](../../../experiments/README.md) |
 | [EmpiricalLoopCracks](../../../experiments/empirical-closed-loop/lean/EmpiricalLoopCracks.lean) · [Names](lean-declarations/other.md#module-4f163d2d5ad0) | 30 | 2 | [Package notes](../../../experiments/README.md) · No direct module-documentation link found |
 | [Driver](../../../experiments/integrated-correction/general-framework/generative-basis/ecological-selection/network-comparison/Driver.lean) · [Names](lean-declarations/other.md#module-db86581947bf) | 0 | 5 | [Package notes](../../../experiments/integrated-correction/general-framework/generative-basis/ecological-selection/network-comparison/README.md) |
 | [FiniteSupportObstruction](../../../experiments/market-generativity/formal/FiniteSupportObstruction.lean) · [Names](lean-declarations/other.md#module-805a098f4dbd) | 17 | 5 | [Study](../../../_process/research/2026-10-05-generative-foundation-review/foundation-assessment/MARKET-INTERNET-DEGENERATION.md) · [Package notes](../../../experiments/market-generativity/formal/README.md) |
@@ -1268,6 +1278,12 @@ Conceptual entry: [GENERATIVE-GROUNDING](../history/GENERATIVE-GROUNDING.md) (ea
 | [SharedStockInstances](../../../experiments/market-generativity/meta-attractor/SharedStockInstances.lean) · [Names](lean-declarations/other.md#module-cb1d1649776a) | 4 | 1 | [Theory](../history/THE-THEORY-OF-BECOMING-2026-10-20.zh.md) · [Package notes](../../../experiments/market-generativity/meta-attractor/README.md) |
 | [TestingReorganization](../../../experiments/market-generativity/meta-attractor/TestingReorganization.lean) · [Names](lean-declarations/other.md#module-e1b765e5997b) | 43 | 40 | [Package notes](../../../experiments/market-generativity/meta-attractor/README.md) |
 | [VersionedTaskInstances](../../../experiments/market-generativity/meta-attractor/VersionedTaskInstances.lean) · [Names](lean-declarations/other.md#module-f82d00be1c12) | 22 | 8 | [Theory](../history/THE-THEORY-OF-BECOMING-2026-10-20.zh.md) · [Package notes](../../../experiments/market-generativity/meta-attractor/README.md) |
+| [OverlappingReadings](../../../experiments/wenli-reading-transfer/OverlappingReadings.lean) · [Names](lean-declarations/other.md#module-29dac842fe77) | 6 | 6 | [Package notes](../../../experiments/wenli-reading-transfer/README.md) |
+| [PresentationResponse](../../../experiments/wenli-reading-transfer/PresentationResponse.lean) · [Names](lean-declarations/other.md#module-880fd2ec309f) | 6 | 0 | [Package notes](../../../experiments/wenli-reading-transfer/README.md) |
+| [ReachableReadings](../../../experiments/wenli-reading-transfer/ReachableReadings.lean) · [Names](lean-declarations/other.md#module-62f85deba748) | 3 | 7 | [Package notes](../../../experiments/wenli-reading-transfer/README.md) |
+| [TwoRoundGrid](../../../experiments/wenli-reading-transfer/TwoRoundGrid.lean) · [Names](lean-declarations/other.md#module-143ecd3aed3c) | 3 | 11 | [Package notes](../../../experiments/wenli-reading-transfer/README.md) |
+| [TwoRoundResponse](../../../experiments/wenli-reading-transfer/TwoRoundResponse.lean) · [Names](lean-declarations/other.md#module-3f7ba2898947) | 2 | 2 | [Package notes](../../../experiments/wenli-reading-transfer/README.md) |
+| [WholeReading](../../../experiments/wenli-reading-transfer/WholeReading.lean) · [Names](lean-declarations/other.md#module-89f448de7125) | 6 | 9 | [Package notes](../../../experiments/wenli-reading-transfer/README.md) |
 | [boundary_check](../../../tools/research/boundary_check.lean) · [Names](lean-declarations/other.md#module-9c753b6e9d67) | 0 | 34 | [Study](../../../_process/research/2026-10-05-repository-reconciliation/architecture/mv/BOUNDARY-FIELD.md) |
 
 <a id="更新目录--refresh-the-catalogue"></a>
