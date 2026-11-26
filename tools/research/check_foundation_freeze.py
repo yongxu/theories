@@ -58,7 +58,7 @@ _CHAR_LIT_PAT = (
 _STRIP_NEXT = {
     "code": re.compile(
         _CHAR_LIT_PAT
-        + r'|«[^»]*»|--|/-|(?<![\w.\'«»])r#*"|(?<![\w.\'!?«»])[A-Za-z_][\w\']*!"|"|[{}]'
+        + r'|«[^»]*»|--|/-|(?<![\w.\'«»])r#*"|(?<![\w.\'!?«»])[A-Za-z_][\w\']*!(?=\s|/-|--|")|"|[{}]'
     ),
     "str": re.compile(r'"'),
     "interp_str": re.compile(r'["{]'),
@@ -216,6 +216,7 @@ def strip_lean_comments(src: str) -> str:
     i = 0
     n = len(src)
     depth = 0
+    pending_interp = False
     stack: list[list[Any]] = []
     while i < n:
         if depth:
@@ -231,6 +232,8 @@ def strip_lean_comments(src: str) -> str:
             break
         pos = match.start()
         mark = match.group()
+        if state == "code" and pending_interp and src[i:pos].strip():
+            pending_interp = False
         if depth:
             depth += 1 if mark == "/-" else -1
             out.append(_blank_preserve_newlines(src[i : pos + 2]))
@@ -253,12 +256,15 @@ def strip_lean_comments(src: str) -> str:
                 stack.pop()
             i = pos + 1
         elif mark.startswith("'"):
+            pending_interp = False
             out.append(src[i:pos] + "'" + "_" * (len(mark) - 2) + "'")
             i = match.end()
         elif mark.startswith("«"):
+            pending_interp = False
             out.append(src[i : match.end()])
             i = match.end()
         elif mark.startswith("r") and mark.endswith('"'):
+            pending_interp = False
             num_hashes = len(mark) - 2
             term = '"' + "#" * num_hashes
             raw_end = src.find(term, pos + len(mark))
@@ -271,21 +277,24 @@ def strip_lean_comments(src: str) -> str:
                 + term
             )
             i = raw_end + len(term)
-        elif mark.endswith('!"'):
+        elif mark.endswith("!"):
             out.append(src[i : match.end()])
-            stack.append(["interp_str"])
+            pending_interp = True
             i = match.end()
         elif mark == '"':
             if not _is_escaped_quote(src, pos) and not (pos > 0 and src[pos - 1] == "'"):
-                stack.append(["str"])
+                stack.append(["interp_str"] if pending_interp else ["str"])
+            pending_interp = False
             out.append(src[i : pos + 1])
             i = pos + 1
         elif mark == "{":
+            pending_interp = False
             if stack and stack[-1][0] == "interp_expr":
                 stack[-1][1] += 1
             out.append(src[i : pos + 1])
             i = pos + 1
         elif mark == "}":
+            pending_interp = False
             if stack and stack[-1][0] == "interp_expr":
                 if stack[-1][1] == 0:
                     stack.pop()
@@ -1465,7 +1474,7 @@ def _count_anchor_wrapper_parens(code_only: str, head_start: int) -> int:
 
 
 _RAW_STR_START_RE = re.compile(r'r#*"')
-_INTERP_STR_START_RE = re.compile(r'[A-Za-z_][\w\']*!"')
+_INTERP_STR_START_RE = re.compile(r'[A-Za-z_][\w\']*!\s*"')
 
 
 def _skip_interp_string(code_only: str, pos: int, end_limit: int) -> int:

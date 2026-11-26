@@ -2251,6 +2251,53 @@ class FoundationFreezeVerifierTest(unittest.TestCase):
             self.assertFalse(rep["base_invariants_ok"])
             self.assertGreaterEqual(rep["tier_a_core"]["nonempty_authored_axioms_count"], 1)
 
+    def test_r20_spaced_and_commented_interp_string_caught(self) -> None:
+        """Whitespace/comments between interp macro `s!` and quote must still lex as an interp string."""
+        with tempfile.TemporaryDirectory(prefix="freeze-r20-gapinterp-") as tmp:
+            root = Path(tmp)
+            spec = _build_synthetic_repo(root, post_surgery_clean=True)
+            ms_path = root / spec["flagship_lean_files"][0]
+            ms_orig = ms_path.read_text(encoding="utf-8")
+            verif_path = root / spec["paths"]["core_verification"]
+            verif_orig = json.loads(verif_path.read_text(encoding="utf-8"))
+            for name, expr in (
+                ("fwSpacedInterp", 'K6EthicsFirewallProp s! "{"hello world"}" () (D := Unit) (fun _ => True)'),
+                ("fwCommentInterp", 'K6EthicsFirewallProp s! /- gap -/ "{"hello world"}" () (D := Unit) (fun _ => True)'),
+            ):
+                ms_bad = ms_orig.replace("\nend Becoming.MasterSpine", f"\ndef {name} : Prop := {expr}\nend Becoming.MasterSpine")
+                _write_text(ms_path, ms_bad)
+                verif = copy.deepcopy(verif_orig)
+                verif["source_sha256"]["Becoming.MasterSpine"] = _sha256(ms_bad)
+                for me in verif["modules"]:
+                    if me["module"] == "Becoming.MasterSpine":
+                        me["declarations"] = [d for d in me["declarations"] if not d["name"].startswith("Becoming.MasterSpine.fw")]
+                        me["declarations"].append({"kind": "def", "name": f"Becoming.MasterSpine.{name}"})
+                        me["axiom_dependencies"][f"Becoming.MasterSpine.{name}"] = []
+                _write_json(verif_path, verif)
+                rep = cff.evaluate_freeze(root, strict_post_surgery=True)
+                self.assertFalse(rep["ok"], name)
+                self.assertEqual(rep["flagship_scan"]["hollow_firewall_hits_total"], 1, name)
+
+            _write_text(ms_path, ms_orig)
+            seam_path = root / spec["flagship_lean_files"][1]
+            seam_orig = seam_path.read_text(encoding="utf-8")
+            seam_bad = seam_orig.replace(
+                "\nend Becoming.SeamLoop",
+                '\nprivate def label : String := s! "{"/-"}"\nset_option autoImplicit false in private axiom hidden! : False\ntheorem published : False := hidden!\nend Becoming.SeamLoop',
+            )
+            _write_text(seam_path, seam_bad)
+            verif_ax = copy.deepcopy(verif_orig)
+            verif_ax["source_sha256"]["Becoming.SeamLoop"] = _sha256(seam_bad)
+            for me in verif_ax["modules"]:
+                if me["module"] == "Becoming.SeamLoop":
+                    me["declarations"].append({"kind": "theorem", "name": "Becoming.SeamLoop.published"})
+                    me["axiom_dependencies"]["Becoming.SeamLoop.published"] = []
+                    me["theorems"] += 1
+            _write_json(verif_path, verif_ax)
+            rep_ax = cff.evaluate_freeze(root, strict_post_surgery=False)
+            self.assertFalse(rep_ax["base_invariants_ok"])
+            self.assertGreaterEqual(rep_ax["tier_a_core"]["nonempty_authored_axioms_count"], 1)
+
 
 if __name__ == "__main__":
     unittest.main()

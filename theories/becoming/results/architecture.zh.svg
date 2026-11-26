@@ -11,7 +11,7 @@
 <text x="24" y="58" font-size="12" text-anchor="start" fill="#57534e">四重核验层级支撑三协同层：(1) 耦合自适应对齐 · (2) 零公理台账与 18 外围模块 · (3) 智慧与“生生”伦理</text>
 <rect x="24" y="72" width="1152" height="48" rx="6" fill="#f5f3ef" stroke="#d6d3d1" stroke-width="1"/>
 <text x="600" y="92" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#1c1917">核心：444 闭包（423 核心）· 31,744 声明 · 22,386 定理 · 0 公理（v4.29.1，回执 20261125T164925.655117Z）· 605 登记（574 已核）</text>
-<text x="600" y="111" font-size="11.2" text-anchor="middle" fill="#57534e">18 外围（16 Mathlib + 2 非 Mathlib，0 过期）· 227 条动态（8 族）· 74 项绑定检验 · 4 情境 · 1,183 条智慧对照</text>
+<text x="600" y="111" font-size="11.2" text-anchor="middle" fill="#57534e">18 外围（16 Mathlib + 2 非 Mathlib，0 过期）· 239 条动态（8 族）· 74 项绑定检验 · 4 情境 · 1,183 条智慧对照</text>
 <rect x="24" y="134" width="1152" height="414" rx="8" fill="#f5f3ef" stroke="#d6d3d1" stroke-width="1.2"/>
 <text x="38" y="155" font-size="12.2" font-weight="bold" text-anchor="start" fill="#1c1917">层级 A  ·  零公理关系核心（支撑第 1–2 层 · 仅引入 Init，0 sorry，不含 Mathlib）</text>
 <rect x="220" y="166" width="760" height="46" rx="6" fill="#ffffff" stroke="#1c1917" stroke-width="1.5"/>
