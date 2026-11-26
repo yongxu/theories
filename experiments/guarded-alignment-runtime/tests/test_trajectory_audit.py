@@ -53,6 +53,8 @@ class TestTrajectoryAudit(unittest.TestCase):
             result = VilleEProcess(alpha="1/4").run_betting_kt([1], p0="1/8")
             self.assertTrue(result.refuted)
             self.assertEqual(result.e_value, 4.0)
+            self.assertEqual(result.exact_e_value_at_refutation, 4)
+            self.assertEqual(result.log_e_at_refutation, math.log(4))
             self.assertEqual(result.refuted_at, 1)
 
         for p0 in ("3/16", Fraction(3, 16), 0.1875):
@@ -72,6 +74,35 @@ class TestTrajectoryAudit(unittest.TestCase):
             self.assertFalse(result.refuted)
             self.assertLess(result.e_value, 31.0)
             self.assertIsNone(result.refuted_at)
+
+        with self.subTest(boundary="subnormal rational observation and null"):
+            x, p0 = Fraction("2e-322"), Fraction("7e-324")
+            wealth = (x / p0 + (1 - x) / (1 - p0)) / 2
+            result = VilleEProcess(alpha="1/20").run_betting_kt(["2e-322"], p0="7e-324")
+            self.assertEqual(result.exact_e_value, wealth)
+            self.assertEqual(result.max_e, float(wealth))
+            self.assertFalse(result.refuted)
+            self.assertIsNone(result.refuted_at)
+
+        with self.subTest(boundary="near-one rational prior"):
+            result = VilleEProcess(alpha="1/10").run_betting_kt(
+                [0, 1], p0="1/10000000000", prior_successes="0.999999998", prior_total=1
+            )
+            wealth = Fraction(20, 9_999_999_999) * 4_999_999_990
+            self.assertEqual(result.exact_e_value, wealth)
+            self.assertEqual(result.max_e, float(wealth))
+            self.assertFalse(result.refuted)
+            self.assertIsNone(result.log_e_at_refutation)
+
+        with self.subTest(boundary="rounded wealth equals threshold in ledger"):
+            p0 = Fraction(1, 40) + Fraction(1, 10**20)
+            ledger = evaluate_trajectory_spec({"streams": [{
+                "premise_id": "KT_NEAR", "statement": "KT stays below 20",
+                "method": "betting_kt", "p0": p0, "observations": [1],
+            }]})
+            self.assertEqual(ledger["eprocess_results"]["KT_NEAR"]["max_e"], 20.0)
+            self.assertEqual(ledger["premises"][0]["max_e"], Fraction(1, 2) / p0)
+            self.assertEqual(ledger["premises"][0]["bucket"], "UNREFUTED_WITH_SLACK")
 
         with self.subTest(boundary="subnormal null"):
             result = VilleEProcess(alpha="1/20").run_betting_kt([0, 1], p0=tiny)

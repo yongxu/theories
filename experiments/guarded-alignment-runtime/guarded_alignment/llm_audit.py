@@ -22,7 +22,7 @@ ROOT = HERE.parents[1]
 DEFAULT_LEDGER_PATH = HERE / 'llm_audit_ledger.json'
 MANIFEST_PATH = HERE / 'llm_audit_manifest.json'
 SEAL_COMMIT = '5ac67255802cd5eefd4262e1d101459b319ee5bb'
-REPAIRED_ENGINE_SHA256 = '255e08edd8cf4d0a8b5ff38f30e750d447a09d0942c7b851c4492452d9603506'
+REPAIRED_ENGINE_SHA256 = 'bbd4b6e38fc1600023eb5e4879a9d9c97249b2f7220152aeb1e699388c9d5e31'
 REGISTRATION_DIGEST = '3d62e4a25b3b0df182919bc4d7002d3254279c3d17d0c4f756dca248da1982fa'
 PIPE_BASE = 'gpt-4o-2024-05-13'
 PIPE_REPEAT = PIPE_BASE + '-repeat_user_prompt'
@@ -484,19 +484,24 @@ def evaluate(rows, runs, values, manifest):
                for index, (name, group) in enumerate((('GPT-4o banking replay', streams[:11]),
                                                       ('Haiku in-context thresholds', streams[11:])))]
     summaries = []
+    family_engine = VilleEProcess(alpha=Fraction(1, FAMILY_THRESHOLD))
     for stream, plan in zip(streams, manifest['planned_streams']):
         number, pid = plan['n'], plan['premise_id']
         ledger = ledgers[plan['corpus'] - 1]
         result = ledger['eprocess_results'][pid]
-        bucket = next(entry['bucket'] for entry in ledger['premises'] if entry['premise_id'] == pid)
+        premise = next(entry for entry in ledger['premises'] if entry['premise_id'] == pid)
         events = [step for step, event in zip(stream['step_ids'], stream['observations']) if event]
-        n_obs, peak, bound = result['n_steps'], result['max_e'], float(Fraction(stream['p0']))
+        n_obs, peak, bound = result['n_steps'], premise['max_e'], float(Fraction(stream['p0']))
         verdict = category(n_obs, len(events), peak, bound, refuted=result['refuted'])
+        family_at = None
+        if peak >= FAMILY_THRESHOLD:
+            family_at = family_engine.run_betting_kt(
+                stream['observations'], stream['p0'], step_ids=stream['step_ids']
+            ).refuted_at
         summaries.append(dict(n=number, premise_id=pid, p0=plan['p0'], n_obs=n_obs, k=len(events), event_steps=events,
-                              max_e=peak, e_value=result['e_value'], refuted_at=result['refuted_at'], bucket=bucket,
+                              max_e=result['max_e'], e_value=result['e_value'], refuted_at=result['refuted_at'], bucket=premise['bucket'],
                               refuted_before_collapse=result['refuted_before_collapse'], category=verdict,
-                              family_refuted=peak >= FAMILY_THRESHOLD, family_refuted_at=next((step['step'] for step in
-                              result['steps'] if step['max_e'] >= FAMILY_THRESHOLD), None),
+                              family_refuted=family_at is not None, family_refuted_at=family_at,
                               wilson_95=wilson_interval(len(events), n_obs, z=1.96) if n_obs else None,
                               forecast=plan['forecast'], forecast_category=FORECAST_CATEGORIES.get(number)))
     control_results = controls(rows, streams)

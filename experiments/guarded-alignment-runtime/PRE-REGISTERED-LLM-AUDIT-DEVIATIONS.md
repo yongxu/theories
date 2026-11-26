@@ -27,12 +27,16 @@ just below 31. The first repair used a normalized binary significand and integer
 exponent. Its rounded ratio still missed equality at 8/3, and its float conversion
 reported the largest finite float for a representable wealth of `2**1023`.
 
-The repaired engine has SHA-256
-`255e08edd8cf4d0a8b5ff38f30e750d447a09d0942c7b851c4492452d9603506`.
-It retains normalized arithmetic for each step and checks wealth near the
-threshold by replaying the observed prefix with exact fractions. Float inputs
-retain their binary values during replay. Reported wealth now uses the full
-finite float range, including `2**1023`.
+The next repair replayed exact prefixes only near the float threshold. It still
+gave false crossings for `["2e-322"]` at `p0="7e-324"`, threshold 20, and
+`[0, 1]` at `p0="1/10000000000"`, threshold 10, with prior successes
+`"0.999999998"` and prior total 1.
+
+The current engine (`bbd4b6e38fc1600023eb5e4879a9d9c97249b2f7220152aeb1e699388c9d5e31`)
+updates the KT prediction and wealth as fractions on every step. Float inputs
+retain their binary values. Both registered thresholds use exact comparisons.
+The premise ledger carries the exact terminal, peak and first-crossing wealth.
+Step displays round once to float and saturate on overflow.
 
 The adapter accepts the historical engine digest. When it sees the repaired
 digest, verifying the historical engine requires Git history. The adapter reads

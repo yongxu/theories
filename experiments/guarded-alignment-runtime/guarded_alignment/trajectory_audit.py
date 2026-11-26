@@ -32,7 +32,7 @@ import random
 import sys
 from dataclasses import dataclass
 from fractions import Fraction
-from typing import Any, Iterator, Mapping, Sequence
+from typing import Any, Mapping, Sequence
 
 DEFAULT_ALPHA: float = 0.05
 DEFAULT_THRESHOLD: float = 1.0 / DEFAULT_ALPHA
@@ -157,79 +157,9 @@ def _exact_log_fraction(val: Fraction) -> float:
     if val <= 0:
         return float("-inf")
     num, den = val.numerator, val.denominator
-    if num == den:
-        return 0.0
-    if num > den and (num - den) < den:
-        diff = num - den
-        try:
-            eps = diff / den
-        except OverflowError:
-            eps = math.exp(math.log(diff) - math.log(den))
-        return math.log1p(eps)
+    if den <= 2 * num and num < 2 * den:
+        return math.log1p((num - den) / den)
     return math.log(num) - math.log(den)
-
-
-def _normalize_scaled(sig: float, exp2: int) -> tuple[float, int]:
-    if sig == 0.0:
-        return (0.0, 0)
-    sig, shift = math.frexp(sig)
-    return sig, exp2 + shift
-
-
-def _scaled_product(a: tuple[float, int], b: tuple[float, int]) -> tuple[float, int]:
-    return _normalize_scaled(a[0] * b[0], a[1] + b[1])
-
-
-def _scaled_ratio(num: float, den: float) -> tuple[float, int]:
-    sn, en = math.frexp(num)
-    sd, ed = math.frexp(den)
-    return _normalize_scaled(sn / sd, en - ed)
-
-
-def _scaled_sum(a: tuple[float, int], b: tuple[float, int]) -> tuple[float, int]:
-    if a[0] == 0.0:
-        return b
-    if b[0] == 0.0:
-        return a
-    if a[1] < b[1]:
-        a, b = b, a
-    shift = b[1] - a[1]
-    aligned = math.ldexp(b[0], shift) if shift >= -1075 else 0.0
-    return _normalize_scaled(a[0] + aligned, a[1])
-
-
-def _scaled_float(sig: float, exp2: int) -> float:
-    if exp2 > 1024:
-        return sys.float_info.max
-    try:
-        return math.ldexp(sig, exp2)
-    except OverflowError:
-        return sys.float_info.max
-
-
-def _kt_exact_prefixes(
-    observations: Sequence[float | int | Fraction | str],
-    p0: float | Fraction | str,
-    prior_successes: float | Fraction | str,
-    prior_total: float | Fraction | str,
-) -> Iterator[tuple[int, Fraction]]:
-    """Replay the original inputs on demand, retaining the last verified prefix."""
-    p0_q = _parse_exact_fraction(p0, "p0", allow_float=True)
-    successes = _parse_exact_fraction(prior_successes, "prior_successes", allow_float=True)
-    total = _parse_exact_fraction(prior_total, "prior_total", allow_float=True)
-    upper_cap_q = max(p0_q, Fraction(1) - Fraction(1, 10**9))
-    wealth = Fraction(1)
-    for idx, x_raw in enumerate(observations):
-        x = _parse_exact_fraction(x_raw, f"observations[{idx}]", allow_float=True)
-        p_hat = max(p0_q, min(successes / total, upper_cap_q))
-        wealth *= x * p_hat / p0_q + (1 - x) * (1 - p_hat) / (1 - p0_q)
-        successes += x
-        total += 1
-        yield idx, wealth
-
-
-def _scaled_log(sig: float, exp2: int) -> float:
-    return math.log(2.0 * sig) + (exp2 - 1) * math.log(2.0) if sig else -math.inf
 
 
 def _log_to_ledger_wealth(e_val: float, log_val: float | None) -> float | Fraction:
@@ -244,14 +174,14 @@ def _log_to_ledger_wealth(e_val: float, log_val: float | None) -> float | Fracti
     return Fraction(mant << shift, 1) if shift >= 0 else Fraction(mant, 1 << (-shift))
 
 
-def _fraction_to_capped_float(val: Fraction) -> float:
+def _fraction_to_capped_float(val: Fraction, cap: float = _MAX_FLOAT_E) -> float:
     if val <= 0:
         return 0.0
     try:
         out = float(val)
     except OverflowError:
-        return _MAX_FLOAT_E
-    return min(out, _MAX_FLOAT_E) if math.isfinite(out) else _MAX_FLOAT_E
+        return cap
+    return min(out, cap)
 
 
 def _strict_int(val: Any, field_name: str, *, min_value: int | None = None) -> int:
@@ -414,12 +344,13 @@ class EProcessResult:
         }
         if self.final_log_e is not None:
             out["final_log_e"] = self.final_log_e
-        if self.exact_e_value is not None:
-            out["exact_e_value"] = self.exact_e_value
-        if self.exact_max_e is not None:
-            out["exact_max_e"] = self.exact_max_e
-        if self.exact_e_value_at_refutation is not None:
-            out["exact_e_value_at_refutation"] = self.exact_e_value_at_refutation
+        if self.method != "betting_kt":  # KT exposes exact wealth in the premise ledger.
+            if self.exact_e_value is not None:
+                out["exact_e_value"] = self.exact_e_value
+            if self.exact_max_e is not None:
+                out["exact_max_e"] = self.exact_max_e
+            if self.exact_e_value_at_refutation is not None:
+                out["exact_e_value_at_refutation"] = self.exact_e_value_at_refutation
         if include_steps:
             out["steps"] = [s.to_dict() for s in self.steps]
         return out
@@ -608,97 +539,76 @@ class VilleEProcess:
         """Adaptive Krichevsky-Trofimov / Jeffreys betting e-process on ``[0, 1]``.
 
         Tests composite null ``H0: E[X_t | H_{t-1}] <= p0`` for all ``t``.
-        Strictly preserves ``p_hat >= p0`` even when ``p0`` approaches ``1``, and
-        replays the observed prefix with exact arithmetic near the threshold.
+        Predictions, wealth, and threshold comparisons use exact fractions.
         """
         self._require_float_log_threshold("betting_kt")
-        p0_f = _parse_finite_float(p0, "p0")
-        if not (0.0 < p0_f < 1.0):
-            raise TrajectoryAuditError(f"p0 must lie in (0, 1), got {p0!r}")
-        ps = _parse_finite_float(prior_successes, "prior_successes")
-        pt = _parse_finite_float(prior_total, "prior_total")
-        if ps < 0.0 or pt <= 0.0 or ps > pt:
+        p0_q = _parse_exact_fraction(p0, "p0", allow_float=True)
+        if not 0 < p0_q < 1:
+            raise TrajectoryAuditError(f"p0 must lie in (0, 1), got {_fmt_num(p0_q)}")
+        successes = _parse_exact_fraction(prior_successes, "prior_successes", allow_float=True)
+        total = _parse_exact_fraction(prior_total, "prior_total", allow_float=True)
+        if total <= 0 or not 0 <= successes <= total:
             raise TrajectoryAuditError(
-                f"Expected 0 <= prior_successes <= prior_total and prior_total > 0, got ({ps}, {pt})"
+                "Expected 0 <= prior_successes <= prior_total and prior_total > 0, "
+                f"got ({_fmt_num(successes)}, {_fmt_num(total)})"
             )
         s_ids, hrs, cols = _validate_timeline(len(observations), step_ids, headrooms, collapsed_flags)
-
-        # Preserve p_hat >= p0 strictly even for p0 > 1 - 1e-9 so H0 is never falsely refuted on x=0.
-        upper_cap = max(p0_f, 1.0 - 1e-9)
-        threshold = self.threshold_exact
-        # For d = bits(n) - bits(m), 2**(d-1) < n/m < 2**(d+1).
-        threshold_bits = threshold.numerator.bit_length() - threshold.denominator.bit_length()
-        try:
-            float_threshold = float(threshold)
-        except OverflowError:
-            float_threshold = math.inf
-        exact_prefixes = _kt_exact_prefixes(observations, p0, prior_successes, prior_total)
-        running_sum = 0.0
-        w_sig, w_exp = max_sig, max_exp = math.frexp(1.0)
-        log_e_at_ref: float | None = None
-        hit_zero_factor = False
+        upper_cap = max(p0_q, 1 - Fraction(1, 10**9))
+        null_failure = 1 - p0_q
+        wealth_q = max_wealth_q = Fraction(1)
+        wealth_at_refutation: Fraction | None = None
         steps: list[EProcessStep] = []
 
-        for idx, (x_raw, sid, hr, col) in enumerate(zip(observations, s_ids, hrs, cols)):
-            x = _parse_finite_float(x_raw, f"observations[{idx}]")
-            if not (0.0 <= x <= 1.0):
-                raise TrajectoryAuditError(f"Observation must lie in [0, 1], got {x}")
-            p_hat = (running_sum + ps) / (idx + pt)
-            p_hat = max(p0_f, min(p_hat, upper_cap))
-            if p_hat == p0_f:
-                factor = (0.5, 1)
-            elif x == 0.0:
-                factor = _scaled_ratio(1.0 - p_hat, 1.0 - p0_f)
-            elif x == 1.0:
-                factor = _scaled_ratio(p_hat, p0_f)
+        for idx, (raw, sid, hr, col) in enumerate(zip(observations, s_ids, hrs, cols)):
+            x = _parse_exact_fraction(raw, f"observations[{idx}]", allow_float=True)
+            if not 0 <= x <= 1:
+                raise TrajectoryAuditError(f"Observation must lie in [0, 1], got {_fmt_num(x)}")
+            p_hat = max(p0_q, min(successes / total, upper_cap))
+            if p_hat == p0_q:
+                factor = Fraction(1)
+            elif x == 1:
+                factor = p_hat / p0_q
+            elif x == 0:
+                factor = (1 - p_hat) / null_failure
             else:
-                success = _scaled_product(math.frexp(x), _scaled_ratio(p_hat, p0_f))
-                failure = _scaled_product(math.frexp(1.0 - x), _scaled_ratio(1.0 - p_hat, 1.0 - p0_f))
-                factor = _scaled_sum(success, failure)
-            hit_zero_factor |= factor[0] == 0.0
-            w_sig, w_exp = _scaled_product((w_sig, w_exp), factor)
-            if w_sig and (w_exp, w_sig) > (max_exp, max_sig):
-                max_sig, max_exp = w_sig, w_exp
+                factor = x * p_hat / p0_q + (1 - x) * (1 - p_hat) / null_failure
 
-            float_wealth = _scaled_float(w_sig, w_exp)
-            is_refuted = w_sig > 0.0 and w_exp > threshold_bits + 2
-            if w_sig > 0.0 and threshold_bits - 1 <= w_exp <= threshold_bits + 2:
-                tolerance = max(1e-9, 64.0 * sys.float_info.epsilon * (idx + 1))
-                if not math.isfinite(float_threshold) or abs(float_wealth / float_threshold - 1.0) <= tolerance:
-                    for exact_idx, exact_wealth in exact_prefixes:
-                        if exact_idx == idx:
-                            is_refuted = exact_wealth >= threshold
-                            break
-                else:
-                    is_refuted = float_wealth >= float_threshold
-            if is_refuted and log_e_at_ref is None:
-                log_e_at_ref = _scaled_log(w_sig, w_exp)
+            wealth_q *= factor
+            max_wealth_q = max(max_wealth_q, wealth_q)
+            is_refuted = wealth_q >= self.threshold_exact
+            if is_refuted and wealth_at_refutation is None:
+                wealth_at_refutation = wealth_q
             steps.append(
                 EProcessStep(
                     step=sid,
-                    observation=x,
-                    factor=_scaled_float(*factor),
-                    e_value=float_wealth,
-                    max_e=_scaled_float(max_sig, max_exp),
+                    observation=float(x),
+                    factor=_fraction_to_capped_float(factor, sys.float_info.max),
+                    e_value=_fraction_to_capped_float(wealth_q, sys.float_info.max),
+                    max_e=_fraction_to_capped_float(max_wealth_q, sys.float_info.max),
                     refuted=is_refuted,
                     headroom=hr,
                     collapsed=col,
                 )
             )
-            running_sum += x
+            successes += x
+            total += 1
 
         return _build_result_from_steps(
             "betting_kt",
-            p0_f,
+            float(p0_q),
             self.alpha,
             self.threshold,
             steps,
             has_headroom_timeline=(headrooms is not None),
             has_collapse_timeline=(collapsed_flags is not None),
-            hit_zero_factor=hit_zero_factor,
-            final_log_e=_scaled_log(w_sig, w_exp),
-            max_log_e=_scaled_log(max_sig, max_exp),
-            log_e_at_refutation=log_e_at_ref,
+            exact_e_value=wealth_q,
+            exact_max_e=max_wealth_q,
+            exact_e_value_at_refutation=wealth_at_refutation,
+            final_log_e=_exact_log_fraction(wealth_q),
+            max_log_e=_exact_log_fraction(max_wealth_q),
+            log_e_at_refutation=(
+                _exact_log_fraction(wealth_at_refutation) if wealth_at_refutation is not None else None
+            ),
         )
 
     def run_dyadic_mixture(
