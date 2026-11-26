@@ -21,9 +21,9 @@
   },
   "theories/becoming/CANONICAL-MAP.zh.md": {
    "revised": "2026-11-26",
-   "english": "57d14501fccb61fd9e034fd7c8cc2f537fc87edb8bf4f2d33bcf748375ccd97a",
-   "chinese": "177ed22ad05d06237aaa9a8139779a555bf84d43a5619d7a20b23382e15e1ba1",
-   "english_commit": "23c2f4a99"
+   "english": "18b31bc719e4dcd91577d8d17846d281180e9b1d12670ba71507927cdf52bc38",
+   "chinese": "0b397633b9121a871bddf8409a250c6e66af2380fe6a4e43cdf3e74d495e31fe",
+   "english_commit": "9a6b50c21"
   },
   "theories/becoming/HUMAN-AUDIT-GUIDE.zh.md": {
    "revised": "2026-11-26",
@@ -33,9 +33,10 @@
   },
   "theories/becoming/ONE-PAGE.zh.md": {
    "revised": "2026-11-26",
-   "english": "ebe84fe42a3af95488c2f07f7116590110f0b0de5e860b4191521ec841750934",
+   "english": "f38164fa1ce1057cbc7b63b5d13fb6edcf3be0271a4568c25e63e7f84ba97ec9",
    "chinese": "7a3b2efd8be431eb479c73039f8d3bb1dce52b0030cf75a37cc435afd92cb26f",
-   "english_commit": "23c2f4a99"
+   "english_commit": "9a6b50c21",
+   "unchanged": "English prose reading time adjusted Fifteen->Sixteen; Chinese reading time remains 15-20"
   },
   "theories/becoming/OPENING.zh.md": {
    "revised": "2026-11-13",
