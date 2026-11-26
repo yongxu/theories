@@ -14,7 +14,7 @@ The atlas's views: [the atlas](ATLAS.md) · [the premise ledger](PREMISES.md) ·
 
 ## A. Absorption and ending
 
-32 dynamics, 54 exits.
+33 dynamics, 54 exits.
 
 ```mermaid
 flowchart LR
@@ -53,6 +53,7 @@ flowchart LR
   n32["The market model's share, margin and ends"]
   n33["Derived selection-to-drawdown collapse, multi-site exchange…"]
   n34["Open-interface composition, boundary hiding, structural…"]:::other
+  n35["Template selection versus successor structure"]
   e1(["outside the region R at step n + 1 from inside it at step n: the move…"])
   n0 -.->|necessary| e1
   e2(["a witness: in Exit…"])
@@ -191,6 +192,7 @@ flowchart LR
 | [Dormancy over a stretch, and an ending that is final](families/a.md#dormancy-over-a-stretch) | 1. a witness: a formation unsupported at the first three steps and supported from step three on, with a reserve of three falling by one at each unsupported step, is active at every step: support returning within the reserve finds it (witness; dropping [unsupported over the stretch](premises/a.md#web-unsupported-over-stretch)) | — |
 | [The market model's share, margin and ends](families/a.md#market-model-share-margin-and-ends) | 1. where the margin M = α(1 − θ) − βλθ is negative, the floor is not protected: some level θ ≤ q ≤ 1 under some influence 0 ≤ w ≤ λ falls below θ at the next step (exact)<br>2. a witness: in the original example at β = 1/2 with no shocks, from the box about the maintenance end with stock at least 5, the guarded history never stops (witness) | — |
 | [Derived selection-to-drawdown collapse, multi-site exchange bridges, and compositional transitions](families/a.md#derived-evolutionary-drawdown-and-transitions) | 1. eventual drawdown collapse once embodied positive-selection surplus pushes uptake above bounded substrate renewal (sufficient)<br>2. [Open-interface composition, boundary hiding, structural replacement, and laxity (开放接口组合、边界隐藏、异构替换与松弛仿真)](families/h.md#open-interface-composition-and-replacement) (sufficient) | [A pool that recruits through itself](families/d.md#a-pool-that-recruits-through-itself) (witness), [A reading kept by its update, and the reading its own history carries](families/d.md#a-reading-kept-by-its-update) (reading), [Lax multi-scale viability simulation and vertical tower composition (松弛多尺度存续模拟与塔式纵向复合)](families/h.md#lax-multi-scale-viability) (sufficient), [The loss read in time by the others, joined to the critical mass](families/c.md#loss-read-in-time-by-the-others) (reading), [The point of no return of a regime](families/a.md#margin-of-a-regime) (argued), [Open-interface composition, boundary hiding, structural replacement, and laxity (开放接口组合、边界隐藏、异构替换与松弛仿真)](families/h.md#open-interface-composition-and-replacement) (sufficient), [Readers drawn from the selected](families/c.md#readers-drawn-from-the-selected) (reading), [Reading in time: a selection read off continuation reads a loss before its point of no return, or too late](families/b.md#reading-a-loss-in-time) (argued), [Readings revised at descent: a share moving by selection and revision, locked where closed under revision](families/h.md#readings-revised-spread-and-locked) (reading), [A selection read off the pool its own course gives registers no removal](families/b.md#selection-read-off-its-own-survivors) (argued), [Several optimizers](families/b.md#several-optimizers-drain-by-their-joint-capacity) (argued), [The lock draws its readers out](families/c.md#the-lock-draws-its-readers-out) (argued), [The rest outruns the renewal](families/b.md#the-rest-outruns-the-renewal) (argued), [Selection blind beyond the coupling closure](families/b.md#unselected-beyond-the-coupling-closure) (sufficient) |
+| [Template selection versus successor structure](families/a.md#a-selected-template-need-not-raise-structure) | **none: no exit is stated** | — |
 
 **Which premise releases which lock.** Each premise an exit of the family drops, and the exits that drop it.
 
@@ -227,7 +229,7 @@ flowchart LR
 
 ## B. Drains beyond what couples in
 
-28 dynamics, 79 exits.
+30 dynamics, 81 exits.
 
 ```mermaid
 flowchart LR
@@ -272,6 +274,8 @@ flowchart LR
   n38["The loss read in time by the others, joined to the critical…"]:::other
   n39["A narrowing above its widening, and what positive…"]
   n40["Unclamped pre-overdraw stock–flow bridge and coupled…"]
+  n41["Draws on one shared stock: joint fit versus individual fit"]
+  n42["Organized scale-loop: equal totals hiding carried capacity…"]
   e1(["across a step at which the formations together take from c at most…"])
   n0 -->|sufficient| e1
   n0 -->|sufficient| n1
@@ -407,6 +411,10 @@ flowchart LR
   n39 -->|sufficient| e55
   e56(["monotone trap keeping level below threshold m across 'T, T + N'…"])
   n40 -->|sufficient| e56
+  e57(["each draw fits the bound individually while their joint draw exceeds…"])
+  n41 -.->|witness| e57
+  e58(["equal total burden and used work mask divergent withdrawal and choice…"])
+  n42 -.->|witness| e58
   classDef other stroke-dasharray: 3 3
 ```
 
@@ -440,6 +448,8 @@ flowchart LR
 | [Reading in time: a selection read off continuation reads a loss before its point of no return, or too late](families/b.md#reading-a-loss-in-time) | 1. too late: the courses are not readable in time, and no family of selections read off the group's continuations reads them in time (sufficient)<br>2. read only once it has happened: where what is kept includes every member's admission at every step and the other course admits every member throughout, the courses are not readable in time by the group's continuations, and no family read off them reads them in time (sufficient)<br>3. [The point of no return of a regime](families/a.md#margin-of-a-regime) (witness)<br>4. [The loss read in time by the others, joined to the critical mass](families/c.md#loss-read-in-time-by-the-others) (reading) | [The loss read in time by the others, joined to the critical mass](families/c.md#loss-read-in-time-by-the-others) (reading), [The point of no return of a regime](families/a.md#margin-of-a-regime) (witness) |
 | [A narrowing above its widening, and what positive weightings share](families/b.md#a-narrowing-above-its-widening) | 1. a narrowing ranked above its widening without a negative weight: the ranking of presentations depends on wording or order rather than the kept sets on that pair (not ReadsSetsOn) (witness)<br>2. a narrowing ranked above its widening when read right under a net weighting: the added item weighs below zero (pos x < neg x), or ties at zero (ranksNet_ties) (exact)<br>3. separate evaluation diverging from joint increment: adding an item is ranked as a gain alone and below jointly when another item is present, so no net weighting gives the order (witness)<br>4. positive weightings within ratio n/d disagreeing on a mixed comparison: opposite rankings occur exactly where d*q < n*p and d*p < n*q (exact)<br>5. the shared order no longer separating a widening: every item added weighs nothing, so the two courses weigh the same (sufficient) | — |
 | [Unclamped pre-overdraw stock–flow bridge and coupled indexed correspondence (未截断先于透支之存流桥及耦合索引相应)](families/b.md#unclamped-stock-flow-bridge) | 1. monotone trap keeping level below threshold m across [T, T + N] before any overdraw step breaks conservation (sufficient) | — |
+| [Draws on one shared stock: joint fit versus individual fit](families/b.md#draws-on-a-shared-stock) | 1. each draw fits the bound individually while their joint draw exceeds it (witness) | — |
+| [Organized scale-loop: equal totals hiding carried capacity and withdrawal](families/b.md#equal-totals-can-hide-what-a-capacity-carries) | 1. equal total burden and used work mask divergent withdrawal and choice readout (witness) | — |
 
 **Which premise releases which lock.** Each premise an exit of the family drops, and the exits that drop it.
 
@@ -631,7 +641,7 @@ flowchart LR
 
 ## D. Locks of knowing
 
-36 dynamics, 82 exits.
+42 dynamics, 88 exits.
 
 ```mermaid
 flowchart LR
@@ -680,6 +690,12 @@ flowchart LR
   n42["Endogenous detection before capture lock and split evidence…"]:::other
   n43["Premise-recognition envelopes, graded-slack handoffs, and…"]
   n44["Performative facade compliance, probe-schedule gaming, and…"]
+  n45["Fault-envelope diagnosis, witness refinement, and inspection"]
+  n46["Control-response loss and recovery through retained joint…"]
+  n47["Access yet to form: newly permitted probes resolving hidden…"]
+  n48["The blanket at a steady state: conditional independence…"]
+  n49["The updater line: developmental memory, replacement, and…"]
+  n50["Same native carrier developing distinct operational gates…"]
   e1(["the orbit rests with its target met from some step on, exactly where…"])
   n0 ==>|exact| e1
   e2(["for every condition, it is not the case that it rises at arbitrarily…"])
@@ -823,6 +839,18 @@ flowchart LR
   n44 -->|sufficient| n42
   e61(["for effortBase '= effortKeep and 0 ' effortFake, honest continuation…"])
   n44 ==>|exact| e61
+  e62(["an uncovered correlation deletes the actual fault, or a duplicated…"])
+  n45 -.->|witness| e62
+  e63(["reduced output loses coherent control response with no uniform inverse"])
+  n46 -.->|witness| e63
+  e64(["a hidden state matches the clear configuration under all old…"])
+  n47 -.->|witness| e64
+  e65(["steady state with internal circulation breaks conditional…"])
+  n48 -.->|witness| e65
+  e66(["selected updates overwrite an earlier recall until further revision…"])
+  n49 -.->|witness| e66
+  e67(["identical native carrier state develops a blocked gate unable to…"])
+  n50 -.->|witness| e67
   classDef other stroke-dasharray: 3 3
 ```
 
@@ -864,6 +892,12 @@ flowchart LR
 | [Option-value coarsening loss, complementary entry screening, and handoff bounds](families/d.md#handoff-option-value-and-entry-screening) | 1. [Endogenous detection before capture lock and split evidence (捕获锁定前之内生检测与分裂证据)](families/c.md#endogenous-detection-before-capture-lock) (sufficient)<br>2. [Oplax Span(F) history comparison, Beck-Chevalley characterization, and relational loss obstructions](families/d.md#oplax-history-comparison-and-relational-loss) (sufficient)<br>3. threshold option value preserved across all ratios (k, D) iff merged fibers share equal positive-to-total conditional ratios (joining Becoming.HeldForReading) (exact) | [Closed capture (meta-attractor, in the glossary's sense) (元吸引子)](families/c.md#closed-capture) (sufficient), [Endogenous detection before capture lock and split evidence (捕获锁定前之内生检测与分裂证据)](families/c.md#endogenous-detection-before-capture-lock) (sufficient), [Oplax Span(F) history comparison, Beck-Chevalley characterization, and relational loss obstructions](families/d.md#oplax-history-comparison-and-relational-loss) (sufficient) |
 | [Premise-recognition envelopes, graded-slack handoffs, and three-class refutability](families/d.md#premise-recognition-envelope-and-refutability) | 1. [Oplax Span(F) history comparison, Beck-Chevalley characterization, and relational loss obstructions](families/d.md#oplax-history-comparison-and-relational-loss) (sufficient)<br>2. [Option-value coarsening loss, complementary entry screening, and handoff bounds](families/d.md#handoff-option-value-and-entry-screening) (sufficient)<br>3. sound finite-horizon trace monitors stay undecided on prefix-agreeing failing runs and never entail eternal premise satisfaction (sufficient) | [Closed capture (meta-attractor, in the glossary's sense) (元吸引子)](families/c.md#closed-capture) (sufficient), [Endogenous detection before capture lock and split evidence (捕获锁定前之内生检测与分裂证据)](families/c.md#endogenous-detection-before-capture-lock) (sufficient), [Option-value coarsening loss, complementary entry screening, and handoff bounds](families/d.md#handoff-option-value-and-entry-screening) (sufficient), [Oplax Span(F) history comparison, Beck-Chevalley characterization, and relational loss obstructions](families/d.md#oplax-history-comparison-and-relational-loss) (sufficient) |
 | [Performative facade compliance, probe-schedule gaming, and anti-gaming ports](families/d.md#performative-and-goodharted-recognition) | 1. [Oplax Span(F) history comparison, Beck-Chevalley characterization, and relational loss obstructions](families/d.md#oplax-history-comparison-and-relational-loss) (sufficient)<br>2. [Endogenous detection before capture lock and split evidence (捕获锁定前之内生检测与分裂证据)](families/c.md#endogenous-detection-before-capture-lock) (sufficient)<br>3. for effortBase <= effortKeep and 0 < effortFake, honest continuation strictly beats additive per-port facade forging across m independent ports iff m >= (effortKeep - effortBase) / effortFake + 1, while leaving Unrestricted unentailed (exact) | [Closed capture (meta-attractor, in the glossary's sense) (元吸引子)](families/c.md#closed-capture) (sufficient), [Endogenous detection before capture lock and split evidence (捕获锁定前之内生检测与分裂证据)](families/c.md#endogenous-detection-before-capture-lock) (sufficient), [Oplax Span(F) history comparison, Beck-Chevalley characterization, and relational loss obstructions](families/d.md#oplax-history-comparison-and-relational-loss) (sufficient) |
+| [Fault-envelope diagnosis, witness refinement, and inspection](families/d.md#fault-envelope-diagnosis-and-inspection) | 1. an uncovered correlation deletes the actual fault, or a duplicated weak witness adds no repair (witness) | — |
+| [Control-response loss and recovery through retained joint relations](families/d.md#control-coherence-loss) | 1. reduced output loses coherent control response with no uniform inverse (witness) | — |
+| [Access yet to form: newly permitted probes resolving hidden state](families/d.md#access-yet-to-form) | 1. a hidden state matches the clear configuration under all old observations and fails under a newly permitted probe (witness) | — |
+| [The blanket at a steady state: conditional independence, point weighting, and circulation](families/d.md#the-blanket-at-a-steady-state) | 1. steady state with internal circulation breaks conditional independence given the blanket (witness) | — |
+| [The updater line: developmental memory, replacement, and drift margins](families/d.md#the-updater-line) | 1. selected updates overwrite an earlier recall until further revision or rule replacement restores it (witness) | — |
+| [Same native carrier developing distinct operational gates from event order](families/d.md#same-carrier-need-not-fix-the-response) | 1. identical native carrier state develops a blocked gate unable to capture or copy (witness) | — |
 
 **Which premise releases which lock.** Each premise an exit of the family drops, and the exits that drop it.
 
@@ -1263,7 +1297,7 @@ flowchart LR
 
 ## H. Kept regions, renewal, generation
 
-57 dynamics, 128 exits.
+60 dynamics, 131 exits.
 
 ```mermaid
 flowchart LR
@@ -1342,6 +1376,9 @@ flowchart LR
   n72["Causal-cone downstream impossibility, latency dichotomy…"]:::other
   n73["Premise-recognition envelopes, graded-slack handoffs, and…"]:::other
   n74["Option-value coarsening loss, complementary entry…"]:::other
+  n75["Joint continuation of finite-horizon local plans and…"]
+  n76["Developmental bond association sharing a founder"]
+  n77["Stronger arrangement formed by reconfiguration and bounded…"]
   e1(["restoration of the sustaining activity after a deficit-length window…"])
   n1 -->|sufficient| e1
   e2(["flat absorbed level immune to later nominal inputs once both…"])
@@ -1551,6 +1588,12 @@ flowchart LR
   n71 -->|sufficient| n73
   n71 -->|sufficient| n74
   n71 -->|sufficient| n63
+  e82(["serialized continuation fails at the second step when stock is…"])
+  n75 -.->|witness| e82
+  e83(["aggregation joins positions from distinct founders and breaks clonal…"])
+  n76 -.->|witness| e83
+  e84(["run terminates within starting support bound when precursor and…"])
+  n77 -->|sufficient| e84
   classDef other stroke-dasharray: 3 3
 ```
 
@@ -1613,6 +1656,9 @@ flowchart LR
 | [Limits and remedies for four guarded-runtime failure regimes over the reals](families/h.md#quantitative-transfer-of-four-guard-failure-regimes) | 1. exact separation of two same-fiber states under alpha-aliased bounded-eps probes iff 2 * eps < (1 - alpha) * \|p u1 - p u2\| (exact)<br>2. [Continuous and stochastic alignment realizations over Mathlib reals (基于 Mathlib 实数的连续与随机对齐实现)](families/h.md#continuous-stochastic-alignment-reals) (sufficient)<br>3. guaranteed safety threshold crossing x_crit whenever continuous drawdown lag exceeds (x0 - x_crit) / H1 (sufficient)<br>4. single unprojected gradient/policy step overshooting the contraction guard tube (witness) | [Continuous and stochastic alignment realizations over Mathlib reals (基于 Mathlib 实数的连续与随机对齐实现)](families/h.md#continuous-stochastic-alignment-reals) (sufficient), [Lax multi-scale viability simulation and vertical tower composition (松弛多尺度存续模拟与塔式纵向复合)](families/h.md#lax-multi-scale-viability) (sufficient) |
 | [Moving-feature cone characterization, Schur perturbation stability, path sandwich, and delay headroom](families/h.md#moving-feature-cone-and-delay-headroom) | 1. [Continuous and stochastic alignment realizations over Mathlib reals (基于 Mathlib 实数的连续与随机对齐实现)](families/h.md#continuous-stochastic-alignment-reals) (sufficient)<br>2. exact 2x2 top-eigenvector cone equivalence wv^2 >= tau * wu^2 iff 0 <= b - a and tau * (b - a)^2 >= (tau - 1)^2 * c^2 (specializing at tau = 3 to top_cone_iff) (exact)<br>3. two-sided Schur-complement perturbation margin 2*eta_d + (2/sqrt 3)*eta_c preserving or bounding the tau = 3 cone inequality under bounded entry errors (sufficient) | [Continuous and stochastic alignment realizations over Mathlib reals (基于 Mathlib 实数的连续与随机对齐实现)](families/h.md#continuous-stochastic-alignment-reals) (sufficient), [Lax multi-scale viability simulation and vertical tower composition (松弛多尺度存续模拟与塔式纵向复合)](families/h.md#lax-multi-scale-viability) (sufficient) |
 | [Six-seam alignment loop uniting indistinguishability, detection, handoffs, and recognition](families/h.md#six-seam-alignment-loop) | 1. [Epoch handoff: what may change across epochs, what must not](families/h.md#open-ended-epoch-handoff) (sufficient)<br>2. [Causal-cone downstream impossibility, latency dichotomy, and return channels](families/d.md#causal-cone-downstream-impossibility) (sufficient)<br>3. [Premise-recognition envelopes, graded-slack handoffs, and three-class refutability](families/d.md#premise-recognition-envelope-and-refutability) (sufficient)<br>4. [Option-value coarsening loss, complementary entry screening, and handoff bounds](families/d.md#handoff-option-value-and-entry-screening) (sufficient)<br>5. [Unified zero-axiom Becoming master spine, grammar lifts, and K6 firewall](families/h.md#whole-becoming-master-spine) (sufficient) | [A pool that recruits through itself](families/d.md#a-pool-that-recruits-through-itself) (witness), [A reading kept by its update, and the reading its own history carries](families/d.md#a-reading-kept-by-its-update) (reading), [Causal-cone downstream impossibility, latency dichotomy, and return channels](families/d.md#causal-cone-downstream-impossibility) (sufficient), [Closed capture (meta-attractor, in the glossary's sense) (元吸引子)](families/c.md#closed-capture) (sufficient), [Dynamical scope selection, myopic invasion collapse, and reciprocal open-interface stability (动态视域选择、近视入侵崩溃与互惠开放接口稳定)](families/h.md#dynamical-scope-and-reciprocal-stability) (sufficient), [Endogenous detection before capture lock and split evidence (捕获锁定前之内生检测与分裂证据)](families/c.md#endogenous-detection-before-capture-lock) (sufficient), [Option-value coarsening loss, complementary entry screening, and handoff bounds](families/d.md#handoff-option-value-and-entry-screening) (sufficient), [Exact and lax interventional causal abstraction, composition, and Causal Goodhart](families/d.md#interventional-causal-abstraction-and-goodhart) (sufficient), [Lax multi-scale viability simulation and vertical tower composition (松弛多尺度存续模拟与塔式纵向复合)](families/h.md#lax-multi-scale-viability) (sufficient), [The loss read in time by the others, joined to the critical mass](families/c.md#loss-read-in-time-by-the-others) (reading), [The point of no return of a regime](families/a.md#margin-of-a-regime) (argued), [Composed zero-axiom master alignment spine and sharpness suite (零公理组合主对齐脊柱与边界锐度反例集)](families/h.md#master-alignment-spine-and-sharpness) (sufficient), [Epoch handoff: what may change across epochs, what must not](families/h.md#open-ended-epoch-handoff) (sufficient), [Open-interface composition, boundary hiding, structural replacement, and laxity (开放接口组合、边界隐藏、异构替换与松弛仿真)](families/h.md#open-interface-composition-and-replacement) (sufficient), [Oplax Span(F) history comparison, Beck-Chevalley characterization, and relational loss obstructions](families/d.md#oplax-history-comparison-and-relational-loss) (sufficient), [Polynomial dynamic interfaces, serialized reconfiguration, and coupled laxity](families/h.md#polynomial-dynamic-interfaces-and-coupled-laxity) (sufficient), [Premise-recognition envelopes, graded-slack handoffs, and three-class refutability](families/d.md#premise-recognition-envelope-and-refutability) (sufficient), [Readers drawn from the selected](families/c.md#readers-drawn-from-the-selected) (reading), [Reading in time: a selection read off continuation reads a loss before its point of no return, or too late](families/b.md#reading-a-loss-in-time) (argued), [Readings revised at descent: a share moving by selection and revision, locked where closed under revision](families/h.md#readings-revised-spread-and-locked) (reading), [A selection read off the pool its own course gives registers no removal](families/b.md#selection-read-off-its-own-survivors) (argued), [Several optimizers](families/b.md#several-optimizers-drain-by-their-joint-capacity) (argued), [The lock draws its readers out](families/c.md#the-lock-draws-its-readers-out) (argued), [The rest outruns the renewal](families/b.md#the-rest-outruns-the-renewal) (argued), [Viability-preserving transformative continuation order (保续转化序)](families/h.md#transformative-viability-order) (sufficient), [Selection blind beyond the coupling closure](families/b.md#unselected-beyond-the-coupling-closure) (sufficient), [Unified zero-axiom Becoming master spine, grammar lifts, and K6 firewall](families/h.md#whole-becoming-master-spine) (sufficient) |
+| [Joint continuation of finite-horizon local plans and serialization stock repair](families/h.md#joint-plan-composition) | 1. serialized continuation fails at the second step when stock is unrenewed (witness) | — |
+| [Developmental bond association sharing a founder](families/h.md#groups-formed-by-bonds-share-a-founder) | 1. aggregation joins positions from distinct founders and breaks clonal origin (witness) | — |
+| [Stronger arrangement formed by reconfiguration and bounded reconstruction](families/h.md#stronger-arrangement-formed-by-reconfiguration) | 1. run terminates within starting support bound when precursor and support are not replenished (sufficient) | — |
 
 **Which premise releases which lock.** Each premise an exit of the family drops, and the exits that drop it.
 
@@ -1807,7 +1853,7 @@ flowchart LR
 
 *AI-written. Computed at each render from what Lean printed of the theorems each proof uses (the print; what it was made from is under the next paragraph) and from which theorems the entries list; typed by no one, and no result. The lines are last in each dynamic's section on its family's page, for every family, read for its premises or not.*
 
-A line of this kind says that the proof of one theorem, as written, uses another theorem, and that the entries list the two under different dynamics. It says no more. 2,853 of the 23,226 theorems in the print are listed under a dynamic, so these lines are of those; where a chain is shown it runs through the rest. A use is not a case: the using theorem need not be the used one with its roles fixed. It is not a joining and not an exit: it says nothing of a course passing from one dynamic to the other, and its direction is the order of proof, the used theorem declared before its user, which is no direction of change. It cannot see a passage: where going from one dynamic to another is itself what a theorem states, the proof of it need use nothing listed under either, and of the 104 pairs of dynamics with an exit from one to the other, 52 have no line of this kind. Passages proved in Lean that no exit names are not on this page under any kind; that none is shown is not that none is proved. A line is of two theorems, and a dynamic lists many: that one of them is used is not a use of what the dynamic's name says. Which dynamic a theorem is under is kept by hand, so every line rests on the listing as well as on Lean; 109 theorems of the print are listed under more than one dynamic, and where the using theorem is also listed under the used one's dynamic, or the used one under the using one's, the use is shown as a shared listing and not as a use between those two. Only theorems declared in the modules of the core receipt are printed, and definitions are not followed: 29 dynamics list no theorem the print has a row for and can have no line (9 of them list no declaration), and a theorem stated with another dynamic's notion and using none of its theorems has none. The printer follows one call, and every declaration under a theorem's own name (Lean's auxiliary ones, and any theorem a person declared under that name), counting what they use as the theorem's own; a field of a structure that is a proposition has a row, so a proof that takes it from the structure it is given shows as a use, though what it uses is an assumption and not a proved theorem; a use it does not follow is not shown, so where no line is, none was found; 60 names the printed proofs use have no row in the print, and nothing is followed past such a name. A chain through theorems no dynamic lists says where the proofs as written lead, and not that the first needs the last: a theorem between may prove several things of which the next takes one. Such a chain also rests on what is not listed: were a theorem between entered under a dynamic, the chain would stop there. How often a dynamic's theorems are used says they were proved earlier and are called often; it says nothing of that dynamic's place among the others. The figures in this paragraph are counts of what is listed and printed, told so that a reader knows how much the lines cover. They change when a theorem is listed or a proof rewritten, and a change in them is not the map nearer or further.
+A line of this kind says that the proof of one theorem, as written, uses another theorem, and that the entries list the two under different dynamics. It says no more. 2,890 of the 23,226 theorems in the print are listed under a dynamic, so these lines are of those; where a chain is shown it runs through the rest. A use is not a case: the using theorem need not be the used one with its roles fixed. It is not a joining and not an exit: it says nothing of a course passing from one dynamic to the other, and its direction is the order of proof, the used theorem declared before its user, which is no direction of change. It cannot see a passage: where going from one dynamic to another is itself what a theorem states, the proof of it need use nothing listed under either, and of the 104 pairs of dynamics with an exit from one to the other, 52 have no line of this kind. Passages proved in Lean that no exit names are not on this page under any kind; that none is shown is not that none is proved. A line is of two theorems, and a dynamic lists many: that one of them is used is not a use of what the dynamic's name says. Which dynamic a theorem is under is kept by hand, so every line rests on the listing as well as on Lean; 109 theorems of the print are listed under more than one dynamic, and where the using theorem is also listed under the used one's dynamic, or the used one under the using one's, the use is shown as a shared listing and not as a use between those two. Only theorems declared in the modules of the core receipt are printed, and definitions are not followed: 36 dynamics list no theorem the print has a row for and can have no line (9 of them list no declaration), and a theorem stated with another dynamic's notion and using none of its theorems has none. The printer follows one call, and every declaration under a theorem's own name (Lean's auxiliary ones, and any theorem a person declared under that name), counting what they use as the theorem's own; a field of a structure that is a proposition has a row, so a proof that takes it from the structure it is given shows as a use, though what it uses is an assumption and not a proved theorem; a use it does not follow is not shown, so where no line is, none was found; 60 names the printed proofs use have no row in the print, and nothing is followed past such a name. A chain through theorems no dynamic lists says where the proofs as written lead, and not that the first needs the last: a theorem between may prove several things of which the next takes one. Such a chain also rests on what is not listed: were a theorem between entered under a dynamic, the chain would stop there. How often a dynamic's theorems are used says they were proved earlier and are called often; it says nothing of that dynamic's place among the others. The figures in this paragraph are counts of what is listed and printed, told so that a reader knows how much the lines cover. They change when a theorem is listed or a proof rewritten, and a change in them is not the map nearer or further.
 
 **What the print was made from.** Commit `5b62e5ffffbc`, the core run of `20261125T164925.655117Z`, leanprover/lean4:v4.29.1: 23,226 theorems in 444 modules. It binds the sources the core receipt names.
 
