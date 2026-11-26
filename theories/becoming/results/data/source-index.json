@@ -92,6 +92,7 @@
         "_process/research/2026-10-05-generative-foundation-review/root-foundation/CROSSED-CLAIMS-ARGUMENT.md",
         "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/cr1-coupling-correspondence/CORRESPONDENCE.md",
         "_process/research/2026-10-05-generative-foundation-review/root-foundation/mirror/BECOMING-RENEWAL-READING/README.md",
+        "experiments/continuation-after-handoff/obligations/OwedEpoch.lean",
         "experiments/integrated-correction/general-framework/generative-basis/inquiry-correspondence/contingent-learning/README.md",
         "experiments/integrated-correction/general-framework/generative-basis/inquiry-correspondence/naming-attention/README.md",
         "experiments/integrated-correction/general-framework/generative-basis/inquiry-correspondence/situated-recovery/MEMORY-UPDATING.md",
@@ -2821,6 +2822,24 @@
         "experiments/continuation-after-handoff/policies.json",
         "experiments/continuation-after-handoff/pre-registration.sha256",
         "experiments/continuation-after-handoff/receiver/RESULTS.md"
+      ]
+    },
+    "experiments/continuation-after-handoff/obligations/RESULTS.md": {
+      "title": "换了处理者，原来答应的事还来得及吗？",
+      "local_links": [
+        "experiments/continuation-after-handoff/obligations/OwedAdmission.lean",
+        "experiments/continuation-after-handoff/obligations/OwedCommandBoundary.lean",
+        "experiments/continuation-after-handoff/obligations/OwedCut.lean",
+        "experiments/continuation-after-handoff/obligations/OwedDispatch.lean",
+        "experiments/continuation-after-handoff/obligations/OwedEpoch.lean",
+        "experiments/continuation-after-handoff/obligations/OwedExamples.lean",
+        "experiments/continuation-after-handoff/obligations/OwedRealization.lean",
+        "experiments/continuation-after-handoff/obligations/OwedResponse.lean",
+        "experiments/continuation-after-handoff/obligations/OwedUpgrade.lean",
+        "experiments/continuation-after-handoff/obligations/check.py",
+        "experiments/continuation-after-handoff/obligations/verification.json",
+        "experiments/continuation-after-handoff/receiver/RESULTS.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenEndedComposition.lean"
       ]
     },
     "experiments/critical-mass-located/DESIGN.md": {

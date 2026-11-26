@@ -24,7 +24,7 @@ Theorems and lemmas are individually listed; definitions and type declarations s
 | [Concern and shared activity](lean-declarations/concern.md) | 15 | 246 |
 | [Organizational formation through revisable evaluation](lean-declarations/shared.md) | 66 | 1,480 |
 | [Generative core and relational structure](lean-declarations/core.md) | 149 | 2,072 |
-| [Other formal studies](lean-declarations/other.md) | 40 | 936 |
+| [Other formal studies](lean-declarations/other.md) | 50 | 1,005 |
 
 <a id="按名称查找--find-by-name"></a>
 ## Find by name
@@ -679,6 +679,16 @@ rg -n 'theorem_name' theories/becoming/results/lean-declarations/
 | [OutcomeContinuation.lean](lean-declarations/core.md#module-c48ee824a0b3) | Generative core and relational structure |
 | [OverExchange.lean](lean-declarations/becoming-core-part-5.md#module-958bcd7f9971) | Becoming pure core |
 | [OverlappingReadings.lean](lean-declarations/other.md#module-29dac842fe77) | Other formal studies |
+| [OwedAdmission.lean](lean-declarations/other.md#module-8955a914f245) | Other formal studies |
+| [OwedCommandBoundary.lean](lean-declarations/other.md#module-edcc0e7c35e2) | Other formal studies |
+| [OwedCut.lean](lean-declarations/other.md#module-5b1e9131ca2a) | Other formal studies |
+| [OwedDispatch.lean](lean-declarations/other.md#module-e832be83b5a9) | Other formal studies |
+| [OwedEpoch.lean](lean-declarations/other.md#module-ca2cf9f6d0e3) | Other formal studies |
+| [OwedExamples.lean](lean-declarations/other.md#module-874f8e3cae21) | Other formal studies |
+| [OwedRealization.lean](lean-declarations/other.md#module-2c19c2e75fcd) | Other formal studies |
+| [OwedResponse.lean](lean-declarations/other.md#module-074ccdbc4188) | Other formal studies |
+| [OwedSchedule.lean](lean-declarations/other.md#module-5d6d5ce23008) | Other formal studies |
+| [OwedUpgrade.lean](lean-declarations/other.md#module-fb2553eadb47) | Other formal studies |
 | [OwnClass.lean](lean-declarations/becoming-core-part-5.md#module-ba36a94fd1ca) | Becoming pure core |
 | [OwnWidening.lean](lean-declarations/becoming-core-part-5.md#module-4cd46e389136) | Becoming pure core |
 | [Pace.lean](lean-declarations/becoming-core-part-5.md#module-f1acf0f3e260) | Becoming pure core |

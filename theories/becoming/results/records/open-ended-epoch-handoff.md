@@ -63,7 +63,7 @@ Reading (AI-written): what is evolvable (modes, sensors, capabilities, envelopes
 - **formal-reuse**: [transformative-viability-order](transformative-viability-order.md). TransformsViably is the one-epoch case of TransformsAcrossEpochs (constantEpoch_iff_transformsViably).
 - **formal-reuse**: [polynomial-dynamic-interfaces-and-coupled-laxity](polynomial-dynamic-interfaces-and-coupled-laxity.md). polyClosedStep, PolyContract, compose; anchored_selfMod_viable and monotone_selfWidening_viable recovered as single-epoch cases.
 
-**Used by:** [six-seam-alignment-loop](six-seam-alignment-loop.md)
+**Used by:** [outstanding-commitments-through-handoff](outstanding-commitments-through-handoff.md) · [six-seam-alignment-loop](six-seam-alignment-loop.md)
 
 <a id="sources--来源"></a>
 ### Sources

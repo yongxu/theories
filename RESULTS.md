@@ -5,7 +5,7 @@
 
 [Home](README.md) · [中文](README.zh.md) · **Read** · [One page](theories/becoming/ONE-PAGE.md) · [The theory](theories/becoming/THE-THEORY-OF-BECOMING.md) · [Chapters](theories/becoming/chapters/README.md) · [Uses](theories/becoming/USES.md) · **Check** · [Tests](TESTS.md) · [Results](RESULTS.md) · [Proofs](MAP.md#check-the-proofs-yourself) · [Open questions](OPEN-QUESTIONS.md) · [Reviewers](theories/becoming/review/README.md) · **See** · [Atlas](theories/becoming/results/atlas/ATLAS.md) · [Graph](theories/becoming/results/THEORY-GRAPH.md) · [Connections](theories/becoming/results/atlas/CROSSWALK.md) · [How it grew](theories/LINEAGE.md) · [Glossary](GLOSSARY.md) · [Where everything is](MAP.md)
 
-606 registered results: 575 with a recorded Lean receipt (`recorded-checked`), 20 reviewed at their stated scope (`reviewed-scoped`), 3 open targets (`open`), 7 superseded (`superseded`) and 1 withdrawn (`withdrawn`). Results not yet migrated keep their existing sources and are not counted here. `recorded-checked` credits an existing Lean receipt and `reviewed-scoped` an existing substantive review; neither certifies a stronger claim. Files, checks and repeated acceptances are not independent results. Each row links the result's record, which names its premises, evidence and boundary.
+607 registered results: 576 with a recorded Lean receipt (`recorded-checked`), 20 reviewed at their stated scope (`reviewed-scoped`), 3 open targets (`open`), 7 superseded (`superseded`) and 1 withdrawn (`withdrawn`). Results not yet migrated keep their existing sources and are not counted here. `recorded-checked` credits an existing Lean receipt and `reviewed-scoped` an existing substantive review; neither certifies a stronger claim. Files, checks and repeated acceptances are not independent results. Each row links the result's record, which names its premises, evidence and boundary.
 
 ## Start here
 
@@ -23,7 +23,7 @@ No theorem here evaluates, and the ethics emerges from continuation; each rankin
 <a id="已登记成果--registered-results"></a>
 ## Registered results
 
-By the chapter that states each, in that chapter's order: [Chapter 1](#chapter-01) (86) · [Chapter 2](#chapter-02) (102) · [Chapter 3](#chapter-03) (111) · [Chapter 4](#chapter-04) (46) · [Chapter 5](#chapter-05) (74) · [Chapter 6](#chapter-06) (16) · [Chapter 7](#chapter-07) (104) · [Chapter 8](#chapter-08) (21) · [Stated in no chapter](#not-in-a-chapter) (46).
+By the chapter that states each, in that chapter's order: [Chapter 1](#chapter-01) (86) · [Chapter 2](#chapter-02) (102) · [Chapter 3](#chapter-03) (111) · [Chapter 4](#chapter-04) (46) · [Chapter 5](#chapter-05) (75) · [Chapter 6](#chapter-06) (16) · [Chapter 7](#chapter-07) (104) · [Chapter 8](#chapter-08) (21) · [Stated in no chapter](#not-in-a-chapter) (46).
 
 <a id="chapter-01"></a>
 ### Chapter 1. The root: continuation relative to a class
@@ -469,6 +469,7 @@ By the chapter that states each, in that chapter's order: [Chapter 1](#chapter-0
 | `market-finite-support-obstruction` | [Positive seed intervals that finite support cannot rescue in time](theories/becoming/results/records/market-finite-support-obstruction.md) | theorem | recorded-checked | [FiniteSupportObstruction.lean](experiments/market-generativity/formal/FiniteSupportObstruction.lean) |
 | `succession-on-a-funded-carrier` | [Succession on a carrier provided for migration](theories/becoming/results/records/succession-on-a-funded-carrier.md) | theorem | recorded-checked | [AlignmentSuccession.lean](experiments/market-generativity/meta-attractor/AlignmentSuccession.lean) |
 | `joint-plan-composition` | [Joint continuation of local plans](theories/becoming/results/records/joint-plan-composition.md) | theorem | recorded-checked | [Keeping.lean](experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Keeping.lean) |
+| `outstanding-commitments-through-handoff` | [Outstanding commitments through handoff](theories/becoming/results/records/outstanding-commitments-through-handoff.md) | theorem | recorded-checked | [OwedEpoch.lean](experiments/continuation-after-handoff/obligations/OwedEpoch.lean) |
 | `joint-plans-from-a-supported-start` | [Joint plans from a supported start](theories/becoming/results/records/joint-plans-from-a-supported-start.md) | theorem | recorded-checked | [SeededContinuation.lean](experiments/integrated-correction/general-framework/generative-basis/lean/systems-complexity/analysis/SeededContinuation.lean) |
 | `formed-software-continuation` | [Continuation and dependence within shared software activity](theories/becoming/results/records/formed-software-continuation.md) | assessment | reviewed-scoped | [MARKETS-AND-GENERATIVE-REGIMES.md](theories/becoming/history/MARKETS-AND-GENERATIVE-REGIMES.md) |
 | `organizational-formation-from-generative-comparison` | [Required organization under a strict comparison with improvement witnesses](theories/becoming/results/records/organizational-formation-from-generative-comparison.md) | argument | reviewed-scoped | [ETHICAL-LEARNING.md](theories/becoming/history/ETHICAL-LEARNING.md) |
