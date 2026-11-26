@@ -923,7 +923,7 @@
       "frozen": "2026-11-26",
       "run": "2026-11-26",
       "outcome": "mixed",
-      "quote": "The receiver recorded the first missed commitments after the original worker had retired.",
+      "quote": "Receiver receipts and precommitted deadlines identified the first missed commitments after the original worker had retired.",
       "quote_path": "experiments/continuation-after-handoff/receiver/RESULTS.md",
       "gloss": "The client-level forecast matched all 256 Redis runs. The dispatch-only forecast gave 16 false guarantees. Identical dispatch histories could keep every commitment or miss a deadline for a client who never reported."
     }

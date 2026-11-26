@@ -1,4 +1,4 @@
-"""AI-written. Verify receiver evidence and regenerate both reports from the freeze."""
+"""AI-written. Verify receiver evidence and regenerate reports from each study's freeze."""
 
 import argparse
 import gzip
@@ -36,7 +36,7 @@ def file_digest(path):
         return hashlib.file_digest(source, "sha256").hexdigest()
 
 
-def frozen_tree(destination, revision):
+def frozen_tree(destination, revision, registration, reports):
     if not isinstance(revision, str) or not re.fullmatch(r"[0-9a-f]{40}|[0-9a-f]{64}", revision):
         raise ValueError("freeze_commit must be a full Git object ID")
     git = ["git", "-C", str(STUDY)]
@@ -46,7 +46,7 @@ def frozen_tree(destination, revision):
     if commit != revision:
         raise ValueError("freeze_commit does not name the commit directly")
     study = STUDY.relative_to(root)
-    index = study / "pre-registration.sha256"
+    index = study / registration
     registered = subprocess.check_output([*git, "cat-file", "blob", f"{commit}:{index}"])
     if (root / index).read_bytes() != registered:
         raise ValueError("local pre-registration differs from the frozen commit")
@@ -66,28 +66,29 @@ def frozen_tree(destination, revision):
         target = destination / path
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes(data)
-    if any(study / script not in paths for script in REPORTS.values()):
+    if any(study / script not in paths for script in reports.values()):
         raise ValueError("missing scorer in frozen input list")
     (destination / index).write_bytes(registered)
     return destination / study, len(paths)
 
 
-def replay(evidence):
-    manifest = read_json(evidence / "manifest.json")
-    if set(manifest["sha256"]) != {ARCHIVE, *REPORTS}:
-        raise ValueError("expected the archive and both retained reports in the manifest")
+def replay(evidence, manifest_name="manifest.json", registration="pre-registration.sha256",
+           archive=ARCHIVE, reports=REPORTS):
+    manifest = read_json(evidence / manifest_name)
+    if set(manifest["sha256"]) != {archive, *reports}:
+        raise ValueError(f"unexpected file list in {manifest_name}")
     for name, digest in manifest["sha256"].items():
         if file_digest(evidence / name) != digest:
             raise ValueError(f"retained evidence hash mismatch for {name}")
     with TemporaryDirectory(prefix="receiver-replay-") as directory:
         temp = Path(directory)
-        source, count = frozen_tree(temp / "frozen", manifest["freeze_commit"])
-        raw = temp / "observations.jsonl"
-        with gzip.open(evidence / ARCHIVE, "rb") as stream, raw.open("wb") as target:
+        source, count = frozen_tree(temp / "frozen", manifest["freeze_commit"], registration, reports)
+        raw = temp / archive.removesuffix(".gz")
+        with gzip.open(evidence / archive, "rb") as stream, raw.open("wb") as target:
             shutil.copyfileobj(stream, target)
         if file_digest(raw) != manifest["uncompressed_sha256"]:
             raise ValueError("decompressed observations hash mismatch")
-        for name, script in REPORTS.items():
+        for name, script in reports.items():
             output = temp / name
             subprocess.run([sys.executable, "-E", "-s", "-B", str(source / script),
                             str(raw), "--out", str(output)], cwd=source, check=True)
@@ -104,10 +105,14 @@ def main():
     args = parser.parse_args()
     try:
         count, commit = replay(args.evidence)
+        print(f"Verified {count} frozen inputs at {commit}, the original archive and both reports.")
+        if (args.evidence / "timed-manifest.json").exists():
+            count, commit = replay(args.evidence, "timed-manifest.json", "timed-pre-registration.sha256",
+                                   "timed-observations.jsonl.gz", {"timed-scores.json": "timed_score.py"})
+            print(f"Verified {count} frozen inputs at {commit}, the timed archive and its report.")
     except (KeyError, TypeError, ValueError, OSError, EOFError, zlib.error,
             subprocess.CalledProcessError) as error:
         parser.exit(1, f"replay failed: {error}\n")
-    print(f"Verified {count} frozen inputs at {commit}, the original archive and both reports.")
 
 
 if __name__ == "__main__":
