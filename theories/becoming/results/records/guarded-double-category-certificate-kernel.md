@@ -5,22 +5,22 @@
 
 `guarded-double-category-certificate-kernel` · **recorded-checked** · theorem · F01 · [record](guarded-double-category-certificate-kernel.json) · [register](../../../../RESULTS.md)
 
-> With 0 axioms, Becoming.DoubleKernel proves unique 2D frame typing (T1), EqCert soundness and initiality (T2, T4, T5), conservative 3D directed extension (Lem 6, T8, T9), and Guarded Oplax Double Syntax gated by explicit Beck-Chevalley witnesses in OplaxHistory.RelSpan.
+> With 0 axioms, Becoming.DoubleKernel proves at most one 2D frame per square term (T1), EqCert soundness and eval uniqueness (T2, T4, T5), conservative 3D directed extension (Lem 6, T8, T9), and Guarded Oplax Double Syntax gated by explicit Beck-Chevalley witnesses in OplaxHistory.RelSpan.
 
 <a id="laws--规律"></a>
 ## Laws
 
-1. DoubleSig square terms SqTerm have unique Frame typing (hasFrame_unique, T1); EqCert (15 constructors, 10 structural square equations) preserves frames and evaluates soundly and uniquely into any StrictDoubleCat (eqCert_preserves_frame T2, eqCert_sound T5, free_double_eval_unique T4), separated by natTallyDoubleCat (distinct_same_frame_gens_not_cert_eq, Cor 4.0). (`Becoming.DoubleKernel.DoubleSig`, `Becoming.DoubleKernel.TypedPath`, `Becoming.DoubleKernel.Frame`, `Becoming.DoubleKernel.SqTerm`, `Becoming.DoubleKernel.HasFrame`, `Becoming.DoubleKernel.hasFrame_unique`, `Becoming.DoubleKernel.EqCert`, `Becoming.DoubleKernel.eqCert_preserves_frame`, `Becoming.DoubleKernel.StrictDoubleCat`, `Becoming.DoubleKernel.eqCert_sound`, `Becoming.DoubleKernel.free_double_eval_unique`, `Becoming.DoubleKernel.natTallyDoubleCat`, `Becoming.DoubleKernel.eqCert_preserves_weight`, `Becoming.DoubleKernel.distinct_same_frame_gens_not_cert_eq`)
+1. A SqTerm has at most one Frame (hasFrame_unique, T1); EqCert (15 constructors, 10 square equations) preserves frames and is sound in any StrictDoubleCat; a functorial evaluator extending a fixed generator interpretation I equals evalSqTerm I on framed terms (eqCert_preserves_frame T2, eqCert_sound T5, free_double_eval_unique T4); natTallyDoubleCat separates (distinct_same_frame_gens_not_cert_eq, Cor 4.0). (`Becoming.DoubleKernel.DoubleSig`, `Becoming.DoubleKernel.TypedPath`, `Becoming.DoubleKernel.Frame`, `Becoming.DoubleKernel.SqTerm`, `Becoming.DoubleKernel.HasFrame`, `Becoming.DoubleKernel.hasFrame_unique`, `Becoming.DoubleKernel.EqCert`, `Becoming.DoubleKernel.eqCert_preserves_frame`, `Becoming.DoubleKernel.StrictDoubleCat`, `Becoming.DoubleKernel.eqCert_sound`, `Becoming.DoubleKernel.free_double_eval_unique`, `Becoming.DoubleKernel.natTallyDoubleCat`, `Becoming.DoubleKernel.eqCert_preserves_weight`, `Becoming.DoubleKernel.distinct_same_frame_gens_not_cert_eq`)
    - *Shared laws, by Lean dependency:* no shared law's anchor among the constants its declarations use.
 2. Relative 3D directed modifications (Double3Sig, Cell3Term, Eq3Cert) preserve parallel 2D endpoints (cell3_eq_preserves_endpoints, Lem 6), conserve base 2D equality conservatively without collapsing distinct base cells (conservative_over_base_2d T9, strict_2d_3d_noncollapse_witness), and evaluate soundly into any StrictTripleCat (free_3d_eval_sound, T8). (`Becoming.DoubleKernel.Double3Sig`, `Becoming.DoubleKernel.Cell3Term`, `Becoming.DoubleKernel.HasEndpoints3`, `Becoming.DoubleKernel.Eq3Cert`, `Becoming.DoubleKernel.cell3_eq_preserves_endpoints`, `Becoming.DoubleKernel.conservative_over_base_2d`, `Becoming.DoubleKernel.strict_2d_3d_noncollapse_witness`, `Becoming.DoubleKernel.StrictTripleCat`, `Becoming.DoubleKernel.free_3d_eval_sound`)
    - *Shared laws, by Lean dependency:* no shared law's anchor among the constants its declarations use.
-3. GuardedExpr.assemble and GuardedProof quantify over general OplaxHistory.SpanFunctor and evaluate into RelSpan morphisms (evalGuardedProof, guarded_oplax_sound), gating chiInv by explicit Bij/BC witnesses so finite_non_invertible_chiStep_witness separates chiStep from chiInv while strict_vs_guarded_separation_witness separates guarded from strict interchange. (`Becoming.DoubleKernel.GuardedExpr`, `Becoming.DoubleKernel.evalGuardedExpr`, `Becoming.DoubleKernel.GuardedProof`, `Becoming.DoubleKernel.evalGuardedProof`, `Becoming.DoubleKernel.guarded_oplax_sound`, `Becoming.DoubleKernel.finite_non_invertible_chiStep_witness`, `Becoming.DoubleKernel.strict_vs_guarded_separation_witness`)
+3. evalGuardedExpr sends a GuardedExpr (assemble over any OplaxHistory.SpanFunctor) to a RelSpan; evalGuardedProof sends a GuardedProof to a SpanHom between those spans (guarded_oplax_sound); chiInv needs a Bij whose forward map agrees with chi, so finite_non_invertible_chiStep_witness separates chiStep from chiInv; strict_vs_guarded_separation_witness collects the chi and Beck-Chevalley facts behind guarding. (`Becoming.DoubleKernel.GuardedExpr`, `Becoming.DoubleKernel.evalGuardedExpr`, `Becoming.DoubleKernel.GuardedProof`, `Becoming.DoubleKernel.evalGuardedProof`, `Becoming.DoubleKernel.guarded_oplax_sound`, `Becoming.DoubleKernel.finite_non_invertible_chiStep_witness`, `Becoming.DoubleKernel.strict_vs_guarded_separation_witness`)
    - *Shared laws, by Lean dependency:* no shared law's anchor among the constants its declarations use.
 
 <a id="conditions--条件"></a>
 ## Conditions
 
-- Constructive Lean 4 Init types with 0 axioms and 0 private declarations; 2D free initiality assumes strict double-category equations hold identically in target M, 3D modifications require parallel 2D source/target boundary frames, and GuardedProof.chiInv requires an explicit Bij witness.
+- Constructive Lean 4 Init types with 0 axioms and 0 private declarations; 2D evaluator uniqueness assumes strict double-category equations hold identically in target M, 3D modifications require parallel 2D source/target boundary frames, and GuardedProof.chiInv requires an explicit Bij witness whose forward map agrees with chi (hb).
 
 <a id="does-not-show--未表明"></a>
 ## Does not show
@@ -53,7 +53,7 @@ Formalizes WenHeHua v9.0 formal/59 strict 2D/3D syntax and certificate kernel (T
 <a id="dependencies--依赖"></a>
 ### Dependencies
 
-- **formal-reuse**: [oplax-history-comparison-and-relational-loss](oplax-history-comparison-and-relational-loss.md). GuardedExpr and GuardedProof interpret directly into OplaxHistory.RelSpan, chi, coprodSpan, and EmergentCrossSeamWitness.
+- **formal-reuse**: [oplax-history-comparison-and-relational-loss](oplax-history-comparison-and-relational-loss.md). GuardedExpr evaluates to an OplaxHistory.RelSpan and GuardedProof to an OplaxHistory.SpanHom, using chi and coprodSpan; strict_vs_guarded_separation_witness reuses EmergentCrossSeamWitness.
 
 <a id="sources--来源"></a>
 ### Sources

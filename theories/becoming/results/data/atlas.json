@@ -61692,7 +61692,7 @@
      "record": "open-interface-composition-and-replacement",
      "index": 1,
      "text": {
-      "en": "No axiom. Requires RegimeMargin.Coupled.Indexed.Rises, conservative observation and warning detection before crossing warn_margin, channel delivery within combined maxSilence, lag-buffered initial margin x_crit + eta * cap ≤ x₀, ContractRefines bounds for replacement/reconfig, and synchronous prodProcess for compose_laxSim_max/sum."
+      "en": "No axiom. Requires RegimeMargin.Coupled.Indexed.Rises, conservative observation and warning detection whenever x k < warnLevel k, a channel firing with alarm input true for every jointly admissible environment whose silence load is within combined maxSilence, lag-buffered initial margin x_crit + eta * cap ≤ x₀, ContractRefines bounds for replacement/reconfig, and synchronous prodProcess for compose_laxSim_max/sum."
      }
     }
    ],
@@ -67734,7 +67734,7 @@
      "record": "guarded-double-category-certificate-kernel",
      "index": 1,
      "text": {
-      "en": "Constructive Lean 4 Init types with 0 axioms and 0 private declarations; 2D free initiality assumes strict double-category equations hold identically in target M, 3D modifications require parallel 2D source/target boundary frames, and GuardedProof.chiInv requires an explicit Bij witness."
+      "en": "Constructive Lean 4 Init types with 0 axioms and 0 private declarations; 2D evaluator uniqueness assumes strict double-category equations hold identically in target M, 3D modifications require parallel 2D source/target boundary frames, and GuardedProof.chiInv requires an explicit Bij witness whose forward map agrees with chi (hb)."
      }
     }
    ],

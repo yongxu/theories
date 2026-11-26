@@ -15,22 +15,21 @@
   },
   "theories/becoming/ALIGNMENT-FOUNDATION.zh.md": {
    "revised": "2026-11-26",
-   "english": "818250d2eabb392b03b9ddc1b268621ae77d652610f003567e326d2c2f43a9bc",
-   "chinese": "c0baf6d0fe9ff08c785538f4e44a5d38a75ce2b7d67c173c7ddf60ac69d8e41a",
-   "english_commit": "4af691c5c"
+   "english": "2b0caa055e567115c2f82308504ac153a27d88bd48100d912c635a29abb9dbb5",
+   "chinese": "d5ac59ff08bcd48cdb227ea5c5ef27f3d335e2e6cbf9afb2c3b968857fd13364",
+   "english_commit": "26e5e5e9b"
   },
   "theories/becoming/CANONICAL-MAP.zh.md": {
    "revised": "2026-11-26",
-   "english": "3fad7add4fa09937a4d0bebbe019ed75d938f839039e37a9e3541ab8f9b4bd87",
-   "chinese": "f30b0bdf51b8deda1eb3e5db148232cd8d78006d77f7e4178b158880093a83ac",
-   "english_commit": "570541ec5",
-   "unchanged": "tighten English wording and reading-time span to 22-29 min without changing claims"
+   "english": "066cbf682fc5992f8af015782e1261038e0c074e49ba3b1d6ee5c13c2b66bb7b",
+   "chinese": "8c2d2b7e8ad0431ce0bd1c23e4089deea27d204eea22c7342359afd9baf5ebee",
+   "english_commit": "26e5e5e9b"
   },
   "theories/becoming/HUMAN-AUDIT-GUIDE.zh.md": {
    "revised": "2026-11-26",
-   "english": "8a385c4742fa86c0ff53690f532f2a9ea3eab11cf334bef3157a28c7e3c8f532",
-   "chinese": "ff6361209cedb26f456609c80c61346136a37f84b0167c27b585515e6e7c4873",
-   "english_commit": "4af691c5c"
+   "english": "c22f7fc4d3c39a787bcbc2a8d8d091eb979587ca0cbadf26dd0b19d5faaca905",
+   "chinese": "84e86a14fe4cb2c4f5afea2686834c90168feae97c3e4efa420117a5079f3e56",
+   "english_commit": "26e5e5e9b"
   },
   "theories/becoming/ONE-PAGE.zh.md": {
    "revised": "2026-11-26",

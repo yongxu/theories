@@ -5,12 +5,12 @@
 
 `quantitative-transfer-of-four-guard-failure-regimes` · **recorded-checked** · theorem · F01 · [record](quantitative-transfer-of-four-guard-failure-regimes.json) · [register](../../../../RESULTS.md)
 
-> Rank-1 drift caps disagreement at 1 - gamma while an anchor detects it; Gaussian aliasing bounds |J| <= sqrt(1 - exp(-T*Delta^2/(4v))) across T iid steps (Dirac dichotomy at v = 0) and fails when lag beats sample complexity; trust-region steps hold a contraction tube.
+> Rank-1 drift caps disagreement at 1 - gamma while an accurate anchor detects it; Gaussian aliasing bounds |J| <= sqrt(1 - exp(-T*Delta^2/(4v))) on events of a T-step iid sum, and when lag beats sample complexity no event reaches target J before x_crit; trust-region steps hold a contraction tube.
 
 <a id="laws--规律"></a>
 ## Laws
 
-1. Scores γ c + (1 - γ) u_i with residuals in [0, 1]: disagreement ≤ 1 - γ for every M, attained for M ≥ 2; pool-mean error ≥ γ|c - t| - (1 - γ) for every M, equal to γ|c - t| at truthful residuals; anchor veto fires when τ + (1 - γ) + εₐ < γ|c - t| while internal veto with τ ≥ 1 - γ never fires. (`QuantitativeTransfer.pool_disagreement_ceiling`, `QuantitativeTransfer.pool_shared_bias_floor`, `QuantitativeTransfer.pool_ceiling_attained`, `QuantitativeTransfer.anchor_detects_shared_drift`, `QuantitativeTransfer.correlated_pool_blindness_vs_anchor`, `QuantitativeTransfer.correlated_pool_lab_witness`)
+1. Scores γ c + (1 - γ) u_i with residuals in [0, 1]: disagreement ≤ 1 - γ for every M, attained for M ≥ 2; pool-mean error ≥ γ|c - t| - (1 - γ) for every M > 0 (γ and target t in [0, 1]), equal to γ|c - t| at truthful residuals; for an anchor with ∀ x, |a x - t x| ≤ εₐ, the anchor veto fires when τ + (1 - γ) + εₐ < γ|c - t| while internal veto with τ ≥ 1 - γ never fires. (`QuantitativeTransfer.pool_disagreement_ceiling`, `QuantitativeTransfer.pool_shared_bias_floor`, `QuantitativeTransfer.pool_ceiling_attained`, `QuantitativeTransfer.anchor_detects_shared_drift`, `QuantitativeTransfer.correlated_pool_blindness_vs_anchor`, `QuantitativeTransfer.correlated_pool_lab_witness`)
    - *Shared laws, by Lean dependency:* not measured: none of its declarations is in the spine run the measure reads.
 2. Aliased readings (1 - α) p + α m∘f under bounded noise ε separate two same-fiber states iff 2ε < (1 - α)|p u₁ - p u₂|; inside, every predictor of a viability split errs by ≥ 1/2 (fiber_split_readout_floor on admissible pairs); finite mixture laws give test error sum ≥ 1 - (1 - α) tvDist ≥ α, attained. (`QuantitativeTransfer.aliased_fiber_gap`, `QuantitativeTransfer.aliased_separable_iff`, `QuantitativeTransfer.aliased_readout_floor`, `QuantitativeTransfer.aliased_lab_witness`, `QuantitativeTransfer.two_point_test_floor`, `QuantitativeTransfer.mixture_aliasing_test_floor`, `QuantitativeTransfer.mixture_floor_attained`)
    - *Shared laws, by Lean dependency:* not measured: none of its declarations is in the spine run the measure reads.
