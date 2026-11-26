@@ -63,11 +63,30 @@ class TestTrajectoryAudit(unittest.TestCase):
                 self.assertTrue(result.refuted)
                 self.assertEqual(result.refuted_at, 1)
 
+        with self.subTest(boundary="representable threshold above exp(700)"):
+            engine = VilleEProcess(Fraction(1, 2**1023))
+            self.assertEqual(engine.threshold, float(2**1023))
+
         with self.subTest(boundary="largest finite power of two"):
             result = VilleEProcess(alpha="1/20").run_betting_kt([1], p0=2.0**-1024)
             self.assertEqual(result.e_value, 2.0**1023)
             self.assertTrue(result.refuted)
             self.assertEqual(result.refuted_at, 1)
+
+        with self.subTest(boundary="log wealth just above log two"):
+            d = 2**1024
+            result = VilleEProcess("1/2").run_betting_kt([1], Fraction(d, 4 * d + 2))
+            self.assertGreater(result.exact_e_value, 2)
+            self.assertGreaterEqual(result.final_log_e, math.log(2))
+
+        with self.subTest(boundary="fractional observation rounds to zero"):
+            ledger = evaluate_trajectory_spec({"streams": [{
+                "premise_id": "KT_FRACTIONAL", "statement": "Bounded observation",
+                "method": "betting_kt", "p0": "1/4", "observations": ["1e-325"],
+            }]})
+            margin = ledger["premises"][0]["margin_to_flip"]
+            self.assertIn("across 1 step", margin)
+            self.assertNotIn("events", margin)
 
         with self.subTest(boundary="just below thirty-one"):
             result = VilleEProcess(alpha="1/31").run_betting_kt([1], p0=0.01612903225806452)
@@ -153,6 +172,16 @@ class TestTrajectoryAudit(unittest.TestCase):
         self.assertEqual(res_early.collapsed_at, 6)
         self.assertTrue(res_early.refuted_before_collapse)
         self.assertGreaterEqual(res_early.max_e, 20.0)
+
+        for headroom in ("1e-325", Fraction(1, 10**325), "-1e-325", 0):
+            for flags in (None, [False, True]):
+                with self.subTest(headroom=headroom, collapsed_flags=flags):
+                    result = VilleEProcess("1/2").run_betting_kt(
+                        [1, 0], "1/4", headrooms=[headroom, None], collapsed_flags=flags
+                    )
+                    self.assertEqual(result.refuted_at, 1)
+                    self.assertEqual(result.headroom_at_refutation, 0.0)
+                    self.assertIs(result.refuted_before_collapse, Fraction(headroom) > 0)
 
         res_late = engine.run_betting_kt(
             [1.0, 1.0, 0.0],
@@ -531,7 +560,10 @@ class TestTrajectoryAudit(unittest.TestCase):
         # 2c. alpha so close to 1 that log_threshold underflows to 0.0 is rejected in float methods
         eng_extreme = VilleEProcess(alpha=Fraction(10**350 - 1, 10**350))
         with self.assertRaises(TrajectoryAuditError):
-            eng_extreme.run_betting_kt([0.0], p0=0.5)
+            eng_extreme.run_dyadic_mixture([0.0], p0=0.5)
+        self.assertEqual(
+            VilleEProcess(Fraction(2**1075, 2**1075 + 1)).run_betting_kt([1], "1/4").refuted_at, 1
+        )
 
         # 3. hex:0x.../0x... round-trip through to_jsonable -> _parse_rational_or_decimal -> evaluate_trajectory_spec
         huge_q = Fraction(3**10000, 2**10000)

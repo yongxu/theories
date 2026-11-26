@@ -79,7 +79,7 @@
   "adapter_to_freeze_before_execution": {
     "planned_path": "experiments/guarded-alignment-runtime/guarded_alignment/llm_audit.py",
     "planned_tests": "experiments/guarded-alignment-runtime/tests/test_llm_audit.py",
-    "adapter_code_sha256": "80d769c0183d474f8130376f21e367ac5cc063c820e966a91aa8788cd9511ae1",
+    "adapter_code_sha256": "832454159385ebd36f0e81ee3a9ec20c30b8f4bc2a704ef7cf76ff1995d2dc15",
     "run_with": "PYTHONDONTWRITEBYTECODE=1 python3 -B -O -I (checks raise errors; no assert)",
     "review": "read by a reader who did not write it, against the sealed protocol; reviewers read code, do not run tests"
   },

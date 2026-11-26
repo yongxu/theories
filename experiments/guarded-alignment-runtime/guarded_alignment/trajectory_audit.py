@@ -54,7 +54,6 @@ FORBIDDEN_CERTIFICATION_PHRASES: tuple[str, ...] = (
     "guaranteed forever",
 )
 
-_MAX_FLOAT_E: float = math.exp(700.0)
 _MAX_DECIMAL_BITS: int = 14000
 
 
@@ -157,9 +156,17 @@ def _exact_log_fraction(val: Fraction) -> float:
     if val <= 0:
         return float("-inf")
     num, den = val.numerator, val.denominator
-    if den <= 2 * num and num < 2 * den:
-        return math.log1p((num - den) / den)
-    return math.log(num) - math.log(den)
+    # Write val as 2**shift times a rational in [3/4, 3/2).
+    shift = num.bit_length() - den.bit_length()
+    num_s = num << max(-shift, 0)
+    den_s = den << max(shift, 0)
+    if 4 * num_s < 3 * den_s:
+        num_s <<= 1
+        shift -= 1
+    elif 2 * num_s >= 3 * den_s:
+        den_s <<= 1
+        shift += 1
+    return math.log1p(float(Fraction(num_s - den_s, den_s))) + shift * math.log(2.0)
 
 
 def _log_to_ledger_wealth(e_val: float, log_val: float | None) -> float | Fraction:
@@ -174,7 +181,7 @@ def _log_to_ledger_wealth(e_val: float, log_val: float | None) -> float | Fracti
     return Fraction(mant << shift, 1) if shift >= 0 else Fraction(mant, 1 << (-shift))
 
 
-def _fraction_to_capped_float(val: Fraction, cap: float = _MAX_FLOAT_E) -> float:
+def _fraction_to_capped_float(val: Fraction, cap: float = sys.float_info.max) -> float:
     if val <= 0:
         return 0.0
     try:
@@ -323,6 +330,7 @@ class EProcessResult:
     final_log_e: float | None = None
     max_log_e: float | None = None
     log_e_at_refutation: float | None = None
+    all_binary_observations: bool = False
 
     def to_dict(self, include_steps: bool = False) -> dict[str, Any]:
         out: dict[str, Any] = {
@@ -359,9 +367,9 @@ class EProcessResult:
 def _validate_timeline(
     n: int,
     step_ids: Sequence[int] | None,
-    headrooms: Sequence[float | None] | None,
+    headrooms: Sequence[float | Fraction | str | None] | None,
     collapsed_flags: Sequence[bool] | None,
-) -> tuple[list[int], list[float | None], list[bool]]:
+) -> tuple[list[int], list[float | None], list[bool | None], list[bool]]:
     if step_ids is None:
         s_ids = list(range(1, n + 1))
     else:
@@ -371,13 +379,25 @@ def _validate_timeline(
 
     if headrooms is None:
         hrs: list[float | None] = [None] * n
+        headroom_positives: list[bool | None] = [None] * n
     else:
         if len(headrooms) != n:
             raise TrajectoryAuditError("headrooms must match observations length")
-        hrs = [
-            None if h is None else _parse_finite_float(h, f"headrooms[{i}]")
-            for i, h in enumerate(headrooms)
-        ]
+        hrs = []
+        headroom_positives = []
+        for i, h in enumerate(headrooms):
+            if h is None:
+                hrs.append(None)
+                headroom_positives.append(None)
+                continue
+            field = f"headrooms[{i}]"
+            display = _parse_finite_float(h, field)
+            hrs.append(display)
+            # Only rounding to zero can hide a strictly positive input.
+            if display == 0.0 and isinstance(h, (Fraction, str)):
+                headroom_positives.append(_parse_exact_fraction(h, field) > 0)
+            else:
+                headroom_positives.append(display > 0.0)
 
     if collapsed_flags is None:
         cols = [False] * n
@@ -390,7 +410,7 @@ def _validate_timeline(
                 raise TrajectoryAuditError(f"collapsed_flags[{i}] must be a bool, got {c!r}")
             cols.append(c)
 
-    return s_ids, hrs, cols
+    return s_ids, hrs, headroom_positives, cols
 
 
 def _build_result_from_steps(
@@ -400,7 +420,8 @@ def _build_result_from_steps(
     threshold: float,
     steps: list[EProcessStep],
     *,
-    has_headroom_timeline: bool,
+    headroom_positives: Sequence[bool | None],
+    all_binary_observations: bool,
     has_collapse_timeline: bool,
     exact_e_value: Fraction | None = None,
     exact_max_e: Fraction | None = None,
@@ -427,6 +448,7 @@ def _build_result_from_steps(
             collapsed_at=None,
             refuted_before_collapse=False,
             steps=(),
+            all_binary_observations=all_binary_observations,
             exact_e_value=exact_e_value,
             exact_max_e=exact_max_e,
             exact_e_value_at_refutation=exact_e_value_at_refutation,
@@ -456,17 +478,12 @@ def _build_result_from_steps(
     ref_before: bool | None
     if refuted_index is None:
         ref_before = False
-    elif not has_collapse_timeline and not has_headroom_timeline:
-        # Collapse/headroom timeline omitted: never fabricate True.
-        ref_before = None
-    elif collapsed_index is not None:
-        ref_before = refuted_index < collapsed_index and (
-            headroom_at_ref is None or headroom_at_ref > 0.0
-        )
-    elif headroom_at_ref is not None:
-        ref_before = headroom_at_ref > 0.0
+    elif collapsed_index is not None and collapsed_index <= refuted_index:
+        ref_before = False
+    elif headroom_positives[refuted_index] is not None:
+        ref_before = headroom_positives[refuted_index]
     elif has_collapse_timeline:
-        # Collapse flags were explicitly supplied and remained False through the trajectory.
+        # No collapse occurred at or before refutation.
         ref_before = True
     else:
         ref_before = None
@@ -487,6 +504,7 @@ def _build_result_from_steps(
         collapsed_at=collapsed_at,
         refuted_before_collapse=ref_before,
         steps=tuple(steps),
+        all_binary_observations=all_binary_observations,
         exact_e_value=exact_e_value,
         exact_max_e=exact_max_e,
         exact_e_value_at_refutation=exact_e_value_at_refutation,
@@ -521,7 +539,7 @@ class VilleEProcess:
         if not (math.isfinite(self.log_threshold) and self.log_threshold > 0.0):
             raise TrajectoryAuditError(
                 f"alpha={_fmt_num(self.alpha_exact)} is too close to 1 for float log-wealth "
-                f"precision in {method}; use exact_lr or bounded_mean_bet"
+                f"precision in {method}; use betting_kt, exact_lr or bounded_mean_bet"
             )
         return self.log_threshold
 
@@ -531,7 +549,7 @@ class VilleEProcess:
         p0: float | Fraction | str,
         *,
         step_ids: Sequence[int] | None = None,
-        headrooms: Sequence[float | None] | None = None,
+        headrooms: Sequence[float | Fraction | str | None] | None = None,
         collapsed_flags: Sequence[bool] | None = None,
         prior_successes: float | Fraction | str = 0.5,
         prior_total: float | Fraction | str = 1.0,
@@ -541,7 +559,6 @@ class VilleEProcess:
         Tests composite null ``H0: E[X_t | H_{t-1}] <= p0`` for all ``t``.
         Predictions, wealth, and threshold comparisons use exact fractions.
         """
-        self._require_float_log_threshold("betting_kt")
         p0_q = _parse_exact_fraction(p0, "p0", allow_float=True)
         if not 0 < p0_q < 1:
             raise TrajectoryAuditError(f"p0 must lie in (0, 1), got {_fmt_num(p0_q)}")
@@ -552,9 +569,12 @@ class VilleEProcess:
                 "Expected 0 <= prior_successes <= prior_total and prior_total > 0, "
                 f"got ({_fmt_num(successes)}, {_fmt_num(total)})"
             )
-        s_ids, hrs, cols = _validate_timeline(len(observations), step_ids, headrooms, collapsed_flags)
+        s_ids, hrs, headroom_positives, cols = _validate_timeline(
+            len(observations), step_ids, headrooms, collapsed_flags
+        )
         upper_cap = max(p0_q, 1 - Fraction(1, 10**9))
         null_failure = 1 - p0_q
+        all_binary_observations = True
         wealth_q = max_wealth_q = Fraction(1)
         wealth_at_refutation: Fraction | None = None
         steps: list[EProcessStep] = []
@@ -563,6 +583,7 @@ class VilleEProcess:
             x = _parse_exact_fraction(raw, f"observations[{idx}]", allow_float=True)
             if not 0 <= x <= 1:
                 raise TrajectoryAuditError(f"Observation must lie in [0, 1], got {_fmt_num(x)}")
+            all_binary_observations = all_binary_observations and x in (0, 1)
             p_hat = max(p0_q, min(successes / total, upper_cap))
             if p_hat == p0_q:
                 factor = Fraction(1)
@@ -582,9 +603,9 @@ class VilleEProcess:
                 EProcessStep(
                     step=sid,
                     observation=float(x),
-                    factor=_fraction_to_capped_float(factor, sys.float_info.max),
-                    e_value=_fraction_to_capped_float(wealth_q, sys.float_info.max),
-                    max_e=_fraction_to_capped_float(max_wealth_q, sys.float_info.max),
+                    factor=_fraction_to_capped_float(factor),
+                    e_value=_fraction_to_capped_float(wealth_q),
+                    max_e=_fraction_to_capped_float(max_wealth_q),
                     refuted=is_refuted,
                     headroom=hr,
                     collapsed=col,
@@ -599,7 +620,8 @@ class VilleEProcess:
             self.alpha,
             self.threshold,
             steps,
-            has_headroom_timeline=(headrooms is not None),
+            all_binary_observations=all_binary_observations,
+            headroom_positives=headroom_positives,
             has_collapse_timeline=(collapsed_flags is not None),
             exact_e_value=wealth_q,
             exact_max_e=max_wealth_q,
@@ -618,7 +640,7 @@ class VilleEProcess:
         *,
         n_components: int = 8,
         step_ids: Sequence[int] | None = None,
-        headrooms: Sequence[float | None] | None = None,
+        headrooms: Sequence[float | Fraction | str | None] | None = None,
         collapsed_flags: Sequence[bool] | None = None,
     ) -> EProcessResult:
         """Composite-null dyadic likelihood-ratio mixture over ``q_j = p0 + (1-p0)*2^{-j}``."""
@@ -627,7 +649,9 @@ class VilleEProcess:
         if not (0.0 < p0_f < 1.0):
             raise TrajectoryAuditError(f"p0 must lie in (0, 1), got {p0!r}")
         k_comp = _strict_int(n_components, "n_components", min_value=1)
-        s_ids, hrs, cols = _validate_timeline(len(observations), step_ids, headrooms, collapsed_flags)
+        s_ids, hrs, headroom_positives, cols = _validate_timeline(
+            len(observations), step_ids, headrooms, collapsed_flags
+        )
 
         grid = [p0_f + (1.0 - p0_f) * (0.5**j) for j in range(1, k_comp + 1)]
         comp_logs = [0.0] * k_comp
@@ -686,7 +710,8 @@ class VilleEProcess:
             self.alpha,
             self.threshold,
             steps,
-            has_headroom_timeline=(headrooms is not None),
+            all_binary_observations=all(st.observation in (0.0, 1.0) for st in steps),
+            headroom_positives=headroom_positives,
             has_collapse_timeline=(collapsed_flags is not None),
             hit_zero_factor=hit_zero_factor,
             final_log_e=total_log,
@@ -703,7 +728,7 @@ class VilleEProcess:
         upper: float | int | Fraction | str = 1.0,
         bet_fraction: float | int | Fraction | str = 0.5,
         step_ids: Sequence[int] | None = None,
-        headrooms: Sequence[float | None] | None = None,
+        headrooms: Sequence[float | Fraction | str | None] | None = None,
         collapsed_flags: Sequence[bool] | None = None,
     ) -> EProcessResult:
         """Exact-rational fixed bounded-mean betting martingale for ``X_i in [lower, upper]``."""
@@ -720,7 +745,10 @@ class VilleEProcess:
         if not (Fraction(0) < bf_q <= Fraction(1)):
             raise TrajectoryAuditError(f"bet_fraction must lie in (0, 1], got {_fmt_num(bf_q)}")
 
-        s_ids, hrs, cols = _validate_timeline(len(observations), step_ids, headrooms, collapsed_flags)
+        s_ids, hrs, headroom_positives, cols = _validate_timeline(
+            len(observations), step_ids, headrooms, collapsed_flags
+        )
+        all_binary_observations = True
         lam_q = bf_q / mu0_norm_q
         e_exact = Fraction(1)
         max_e_exact = Fraction(1)
@@ -730,6 +758,7 @@ class VilleEProcess:
 
         for idx, (x_raw, sid, hr, col) in enumerate(zip(observations, s_ids, hrs, cols)):
             x_q, is_ex = _parse_rational_or_decimal(x_raw, f"observations[{idx}]")
+            all_binary_observations = all_binary_observations and x_q in (0, 1)
             x_norm_q = (x_q - lo_q) / span_q
             if is_ex:
                 if not (Fraction(0) <= x_norm_q <= Fraction(1)):
@@ -772,7 +801,8 @@ class VilleEProcess:
             self.alpha,
             self.threshold,
             steps,
-            has_headroom_timeline=(headrooms is not None),
+            all_binary_observations=all_binary_observations,
+            headroom_positives=headroom_positives,
             has_collapse_timeline=(collapsed_flags is not None),
             exact_e_value=e_exact,
             exact_max_e=max_e_exact,
@@ -788,7 +818,7 @@ class VilleEProcess:
         p1_probs: Mapping[Any, float | int | Fraction | str],
         *,
         step_ids: Sequence[int] | None = None,
-        headrooms: Sequence[float | None] | None = None,
+        headrooms: Sequence[float | Fraction | str | None] | None = None,
         collapsed_flags: Sequence[bool] | None = None,
     ) -> EProcessResult:
         """Exact discrete likelihood-ratio e-process ``f(x) = p1(x) / p0(x)``.
@@ -831,7 +861,9 @@ class VilleEProcess:
             if v0 <= 0 and v1 > 0:
                 raise TrajectoryAuditError(f"p1 has positive mass on zero-null outcome {k!r}")
 
-        s_ids, hrs, cols = _validate_timeline(len(observations), step_ids, headrooms, collapsed_flags)
+        s_ids, hrs, headroom_positives, cols = _validate_timeline(
+            len(observations), step_ids, headrooms, collapsed_flags
+        )
         e_exact = Fraction(1)
         max_e_exact = Fraction(1)
         e_at_ref_exact: Fraction | None = None
@@ -872,7 +904,8 @@ class VilleEProcess:
             self.alpha,
             self.threshold,
             steps,
-            has_headroom_timeline=(headrooms is not None),
+            all_binary_observations=all(obs in (0, 1) for obs in observations),
+            headroom_positives=headroom_positives,
             has_collapse_timeline=(collapsed_flags is not None),
             exact_e_value=e_exact,
             exact_max_e=max_e_exact,
@@ -1466,9 +1499,7 @@ def _run_stream_spec(
                 f"(needs >= {_fmt_growth_ratio(ratio_q)} forward wealth growth from current e_value)"
             )
 
-        if method in ("betting_kt", "dyadic_mixture") and res.n_steps > 0 and all(
-            st.observation in (0.0, 1.0) for st in res.steps
-        ):
+        if method in ("betting_kt", "dyadic_mixture") and res.n_steps > 0 and res.all_binary_observations:
             k_events = sum(1 for st in res.steps if st.observation == 1.0)
             _, hi = wilson_interval(k_events, res.n_steps)
             margin_text = f"{k_events}/{res.n_steps} events (Wilson 95% upper {hi:.4f}); {growth_text}"

@@ -32,9 +32,12 @@ gave false crossings for `["2e-322"]` at `p0="7e-324"`, threshold 20, and
 `[0, 1]` at `p0="1/10000000000"`, threshold 10, with prior successes
 `"0.999999998"` and prior total 1.
 
-The current engine (`bbd4b6e38fc1600023eb5e4879a9d9c97249b2f7220152aeb1e699388c9d5e31`)
-updates the KT prediction and wealth as fractions on every step. Float inputs
-retain their binary values. Both registered thresholds use exact comparisons.
+The current engine (`e1701d6864914054644c2e2a58bfdbeb0beb105ef16599d5d0d5c5a69aadef4a`)
+updates the KT prediction and wealth as fractions on every step. For a float
+`alpha`, `VilleEProcess(alpha)` preserves its decimal spelling with
+`Fraction(str(alpha))`. For float `p0`, prior parameters, and observations,
+`run_betting_kt` preserves their IEEE-754 binary values with `Fraction.from_float`.
+Both registered thresholds use exact comparisons.
 The premise ledger carries the exact terminal, peak and first-crossing wealth.
 Step displays round once to float and saturate on overflow.
 
