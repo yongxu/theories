@@ -47526,31 +47526,31 @@
       {
         "law": "QuantumOperatorLayer.luders_nondisturb_iff_commute",
         "takes": [
-          "qol-finite-typeI-posdef"
+          "qol-finite-type1-posdef"
         ]
       },
       {
         "law": "QuantumOperatorLayer.typeI_center_eq_span_centralProj",
         "takes": [
-          "qol-finite-typeI-posdef"
+          "qol-finite-type1-posdef"
         ]
       },
       {
         "law": "QuantumOperatorLayer.bell_local_marginals_blind_and_global_orthogonal",
         "takes": [
-          "qol-finite-typeI-posdef"
+          "qol-finite-type1-posdef"
         ]
       },
       {
         "law": "QuantumOperatorLayer.barnum_knill_petz_bound",
         "takes": [
-          "qol-finite-typeI-posdef"
+          "qol-finite-type1-posdef"
         ]
       },
       {
         "law": "QuantumOperatorLayer.three_layer_operator_synthesis",
         "takes": [
-          "qol-finite-typeI-posdef"
+          "qol-finite-type1-posdef"
         ]
       }
     ]

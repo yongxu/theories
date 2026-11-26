@@ -36427,7 +36427,7 @@
   ]
  },
  {
-  "id": "qol-finite-typeI-posdef",
+  "id": "qol-finite-type1-posdef",
   "name": {
    "en": "finite-dimensional Type I matrix algebra, CPTP Kraus normalization, and positive-definite reference state"
   },

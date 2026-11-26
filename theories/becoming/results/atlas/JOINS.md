@@ -14,12 +14,12 @@ The map lives in five stores built apart. `tools/research/atlas_index.py` reads 
 
 | What | Measured |
 |---|---:|
-| Exits that name a destination (a dynamic, or a state in words) that a law shows | 458 of 475 |
-| Exits that name a destination no law shows (argued, conjectured, read or open) | 17 of 475 |
-| Dynamics with no exit | 43 of 239 |
+| Exits that name a destination (a dynamic, or a state in words) that a law shows | 460 of 477 |
+| Exits that name a destination no law shows (argued, conjectured, read or open) | 17 of 477 |
+| Dynamics with no exit | 43 of 240 |
 | Transitions that name what they lie between | 105 of 110 |
-| Exits that say which premise they drop (none, where they leave within the premises) | 333 of 475 |
-| Dynamics read for the premises their laws take | 239 of 239 |
+| Exits that say which premise they drop (none, where they leave within the premises) | 333 of 477 |
+| Dynamics read for the premises their laws take | 240 of 240 |
 | Tests bound to the dynamics they bear on, by the atlas's bindings (only dynamics read for their premises are bound) | 68 of 77 |
 | Tests joined to records exactly: a record cites a file in a folder holding that test alone | 11 of 77 |
 | Tests joined to records only through a folder other tests share | 31 of 77 |
@@ -28,14 +28,14 @@ The map lives in five stores built apart. `tools/research/atlas_index.py` reads 
 | Crosswalk targets that resolve to a record (named, or by its home anchor) | 2,200 of 3,772 |
 | Crosswalk entries none of whose targets resolves to a record (or with no target) | 277 of 1,183 |
 | Crosswalk entries that reach a dynamic through a record | 832 of 1,183 |
-| Live theorem records the atlas's dynamics do not cite | 119 of 577 |
-| Nodes of the theory graph that are a dynamic, exit, transition, test, premise or correspondence | 0 of 3,376 |
-| `formal-reuse` edges in the theory graph (non-Lean-verified record links) | 1,472 of 7,693 |
-| Live hypotheses, and their distinct wordings | 1,419, 1,340 |
+| Live theorem records the atlas's dynamics do not cite | 119 of 578 |
+| Nodes of the theory graph that are a dynamic, exit, transition, test, premise or correspondence | 0 of 3,377 |
+| `formal-reuse` edges in the theory graph (non-Lean-verified record links) | 1,476 of 7,697 |
+| Live hypotheses, and their distinct wordings | 1,421, 1,342 |
 
 ## Exits and transitions
 
-475 exits on 239 dynamics. 117 name another dynamic as their destination and 358 name a state in words (17 of these 475 with no law showing it: argued, conjectured, read or open); 0 name none. 192 are witnesses: a constructed example that shows a course can leave, with no condition for it. 43 dynamics have no exit. 105 of 110 transitions name what they lie between (their `between`); the rest have a kind, a condition, declarations and records, and no ends yet.
+477 exits on 240 dynamics. 119 name another dynamic as their destination and 358 name a state in words (17 of these 477 with no law showing it: argued, conjectured, read or open); 0 name none. 192 are witnesses: a constructed example that shows a course can leave, with no condition for it. 43 dynamics have no exit. 105 of 110 transitions name what they lie between (their `between`); the rest have a kind, a condition, declarations and records, and no ends yet.
 
 | Family | Dynamics | With no exit | Exits | Naming a destination | Witnesses | Transitions |
 |---|---:|---:|---:|---:|---:|---:|
@@ -46,7 +46,7 @@ The map lives in five stores built apart. `tools/research/atlas_index.py` reads 
 | E. Waiting and reciprocity | 10 | 3 | 15 | 15 | 4 | 5 |
 | F. Cycles and alternation | 24 | 15 | 11 | 11 | 2 | 7 |
 | G. Closure and stagnation | 18 | 0 | 60 | 60 | 36 | 0 |
-| H. Kept regions, renewal, generation | 60 | 8 | 132 | 132 | 45 | 25 |
+| H. Kept regions, renewal, generation | 61 | 8 | 134 | 134 | 45 | 25 |
 
 **The exits that name a destination.**
 
@@ -333,6 +333,8 @@ The map lives in five stores built apart. `tools/research/atlas_index.py` reads 
 | [quantitative-transfer-of-four-guard-failure-regimes](families/h.md#quantitative-transfer-of-four-guard-failure-regimes) (exit 2) | [continuous-stochastic-alignment-reals](families/h.md#continuous-stochastic-alignment-reals) | sufficient |
 | [quantitative-transfer-of-four-guard-failure-regimes](families/h.md#quantitative-transfer-of-four-guard-failure-regimes) (exit 3) | guaranteed safety threshold crossing x_crit whenever continuous drawdown lag exceeds (x0 - x_crit) / H1 | sufficient |
 | [quantitative-transfer-of-four-guard-failure-regimes](families/h.md#quantitative-transfer-of-four-guard-failure-regimes) (exit 4) | single unprojected gradient/policy step overshooting the contraction guard tube | witness |
+| [quantum-operator-layer-three-layer-architecture](families/h.md#quantum-operator-layer-three-layer-architecture) (exit 1) | [observational-fidelity-and-multi-regime-error](families/d.md#observational-fidelity-and-multi-regime-error) | exact |
+| [quantum-operator-layer-three-layer-architecture](families/h.md#quantum-operator-layer-three-layer-architecture) (exit 2) | [open-interface-composition-and-replacement](families/h.md#open-interface-composition-and-replacement) | sufficient |
 | [re-optimizing-above-a-renewal-ends-it](families/b.md#re-optimizing-above-a-renewal-ends-it) (exit 1) | from a start at the need, with the withdrawal within the renewal (k ≤ r), the condition stands at or above the need at every step | exact |
 | [re-optimizing-above-a-renewal-ends-it](families/b.md#re-optimizing-above-a-renewal-ends-it) (exit 2) | the draw above the renewal before T, and from T on a re-reading that keeps the need wherever it is met: the need is met at every step exactly where it is met at T | exact |
 | [re-optimizing-above-a-renewal-ends-it](families/b.md#re-optimizing-above-a-renewal-ends-it) (exit 3) | witness (Renewing, two takers of capacity one): at renewal one, a restrained course, none of whose steps is a mutual best response, keeps the source at its start and, over a course longer than twice the start, holds more in the store than the course of mutual best responses | witness |
@@ -624,7 +626,7 @@ Where a folder holds several tests, a join through it cannot tell which: 10 fold
 
 ## The crosswalk
 
-1,183 entries read against 3,772 targets. Every target resolves in its file, as the atlas render checks. In the index, 2,099 name a record and 101 name only an anchor that is a record's home (`#r-<id>`); 1,572 name a section, a heading or a page that no record or dynamic stands for, and join nothing. An entry reaches a dynamic only through a record the dynamic cites: 823 entries reach 177 dynamics through the records they name (823 and 173 counting only a dynamic's own list of records, as the joint reading counted), and 832 reach 177 counting the home anchors; 62 dynamics are reached by none. 121 entries have no target (105 not-carried, 16 history-only), and 156 have targets of which none resolves to a record.
+1,183 entries read against 3,772 targets. Every target resolves in its file, as the atlas render checks. In the index, 2,099 name a record and 101 name only an anchor that is a record's home (`#r-<id>`); 1,572 name a section, a heading or a page that no record or dynamic stands for, and join nothing. An entry reaches a dynamic only through a record the dynamic cites: 823 entries reach 177 dynamics through the records they name (823 and 173 counting only a dynamic's own list of records, as the joint reading counted), and 832 reach 177 counting the home anchors; 63 dynamics are reached by none. 121 entries have no target (105 not-carried, 16 history-only), and 156 have targets of which none resolves to a record.
 
 | Domain | Entries | Reaching a dynamic | Targets | Resolving to a record |
 |---|---:|---:|---:|---:|
@@ -644,13 +646,13 @@ Where a folder holds several tests, a join through it cannot tell which: 10 fold
 
 ## The atlas and the theory graph
 
-The theory graph has 3,376 nodes (1,724 text, 607 result, 561 section, 440 module, 41 concept, 3 dossier), and none of them is a dynamic, exit, transition, test, premise or correspondence: the atlas and the graph share no node. They meet only through records: 232 of 239 dynamics cite a record that is a result node of the graph, and 7 cite no record ([four-routes-of-transition](families/a.md#four-routes-of-transition), reading; [capture-reaching-the-routes-of-correction](families/c.md#capture-reaching-the-routes-of-correction), reading; [selection-for-narrowing-what-couples-in](families/c.md#selection-for-narrowing-what-couples-in), reading; [self-reproducing-selection-across-carriers](families/c.md#self-reproducing-selection-across-carriers), open; [locked-seeking](families/d.md#locked-seeking), reading; [obscuration-and-reopening](families/d.md#obscuration-and-reopening), reading; [cooperation-read-as-giving-that-waits](families/e.md#cooperation-read-as-giving-that-waits), reading).
+The theory graph has 3,377 nodes (1,724 text, 608 result, 561 section, 440 module, 41 concept, 3 dossier), and none of them is a dynamic, exit, transition, test, premise or correspondence: the atlas and the graph share no node. They meet only through records: 233 of 240 dynamics cite a record that is a result node of the graph, and 7 cite no record ([four-routes-of-transition](families/a.md#four-routes-of-transition), reading; [capture-reaching-the-routes-of-correction](families/c.md#capture-reaching-the-routes-of-correction), reading; [selection-for-narrowing-what-couples-in](families/c.md#selection-for-narrowing-what-couples-in), reading; [self-reproducing-selection-across-carriers](families/c.md#self-reproducing-selection-across-carriers), open; [locked-seeking](families/d.md#locked-seeking), reading; [obscuration-and-reopening](families/d.md#obscuration-and-reopening), reading; [cooperation-read-as-giving-that-waits](families/e.md#cooperation-read-as-giving-that-waits), reading).
 
-> **Honesty warning (machine-generated):** `theory-graph.json` carries 0 of 3,376 atlas nodes (atlas entities live in `atlas.json` and meet the graph through records and chapter-section anchors) and 1,472 `formal-reuse` edges (of 7,693 total edges). Those `formal-reuse` edges are non-Lean-verified record metadata links (`dependencies` fields in record JSON), not checked against Lean proof terms; for Lean-checked theorem-level connectivity and proof-use dependencies, read `THEOREM-CONNECTIVITY.json` and `theories/becoming/results/atlas/proof-uses/`.
+> **Honesty warning (machine-generated):** `theory-graph.json` carries 0 of 3,377 atlas nodes (atlas entities live in `atlas.json` and meet the graph through records and chapter-section anchors) and 1,476 `formal-reuse` edges (of 7,697 total edges). Those `formal-reuse` edges are non-Lean-verified record metadata links (`dependencies` fields in record JSON), not checked against Lean proof terms; for Lean-checked theorem-level connectivity and proof-use dependencies, read `THEOREM-CONNECTIVITY.json` and `theories/becoming/results/atlas/proof-uses/`.
 
 ## Declarations
 
-The core run lists 31,744 declarations. The atlas's dynamics name 4,001, of which 3,466 are in the core run's list and the rest in the periphery (the atlas render checks that each is declared in a live Lean file). Of the 4,116 times a dynamic names a declaration, 18 name one that none of the dynamic's own records lists, so the declaration joins the dynamic to no record; 398 of the declarations named are listed by more than one record. The records list 27,292 declarations, 24,706 of them by the core run's name. The Lean catalogue (`lean-index.json`) is loaded in the index the command writes and not read here: the same render writes it later, so a page reading it would lag a render.
+The core run lists 31,744 declarations. The atlas's dynamics name 4,020, of which 3,466 are in the core run's list and the rest in the periphery (the atlas render checks that each is declared in a live Lean file). Of the 4,135 times a dynamic names a declaration, 18 name one that none of the dynamic's own records lists, so the declaration joins the dynamic to no record; 398 of the declarations named are listed by more than one record. The records list 27,367 declarations, 24,706 of them by the core run's name. The Lean catalogue (`lean-index.json`) is loaded in the index the command writes and not read here: the same render writes it later, so a page reading it would lag a render.
 
 ## Ambiguous joins
 
@@ -661,13 +663,13 @@ The core run lists 31,744 declarations. The atlas's dynamics name 4,001, of whic
 
 ## Records the atlas does not cite
 
-599 records are live, 577 of them theorems. The atlas's dynamics cite 458 of the theorems (in their records, exits, transitions, hypotheses or standings; 456 in an entry's own list of records) and leave 119. Of those, 57 are reached by a crosswalk target, which ties them to a domain and no dynamic. 39 live theorems have no home section in a chapter in the theory graph.
+600 records are live, 578 of them theorems. The atlas's dynamics cite 459 of the theorems (in their records, exits, transitions, hypotheses or standings; 457 in an entry's own list of records) and leave 119. Of those, 57 are reached by a crosswalk target, which ties them to a domain and no dynamic. 40 live theorems have no home section in a chapter in the theory graph.
 
 **By family.** The family is the record's own field, the session map's of 8 October 2026, not the atlas's.
 
 | Family | Live theorems | Not cited |
 |---|---:|---:|
-| F01 Relational core and explanatory adequacy | 364 | 73 |
+| F01 Relational core and explanatory adequacy | 365 | 73 |
 | F02 Shared support and plan composition | 12 | 5 |
 | F03 Readiness and actual progress | 4 | 0 |
 | F04 Description and feedback reliability | 57 | 0 |
@@ -685,7 +687,7 @@ The core run lists 31,744 declarations. The atlas's dynamics name 4,001, of whic
 
 | Chapter | Live theorems | Not cited |
 |---|---:|---:|
-| no home section in a chapter | 39 | 0 |
+| no home section in a chapter | 40 | 0 |
 | [01-ROOT.md](../../chapters/01-ROOT.md) | 86 | 46 |
 | [02-MAP.md](../../chapters/02-MAP.md) | 102 | 3 |
 | [03-KNOWING.md](../../chapters/03-KNOWING.md) | 103 | 29 |
@@ -721,7 +723,7 @@ Where two rows share a folder (LA4's two stages, IN1's two rounds), only an id c
 
 ## Pilot: premise ids
 
-K3's 17 premises (`COVERAGE.json`) were the one place premises were data until step 2 of the next phase made premises entries of their own ([the premise ledger](PREMISES.md)), seeded from them and from 08's card; this pilot is still measured, at each render, on K3's patterns. For each, a proposed id, the live record hypotheses that name it in words and those its Lean pattern matches, the dynamics that quote such a hypothesis, and how many of its witnesses the core run lists. A hypothesis is text, so a match is a candidate join, not a reading of it. 456 of the 1,419 live hypotheses match some premise, and 96 match more than one.
+K3's 17 premises (`COVERAGE.json`) were the one place premises were data until step 2 of the next phase made premises entries of their own ([the premise ledger](PREMISES.md)), seeded from them and from 08's card; this pilot is still measured, at each render, on K3's patterns. For each, a proposed id, the live record hypotheses that name it in words and those its Lean pattern matches, the dynamics that quote such a hypothesis, and how many of its witnesses the core run lists. A hypothesis is text, so a match is a candidate join, not a reading of it. 457 of the 1,421 live hypotheses match some premise, and 96 match more than one.
 
 | Premise | Proposed id | Hypotheses naming it (records) | Matching its pattern (records) | Dynamics quoting one | Witnesses in the core |
 |---|---|---:|---:|---:|---:|
@@ -734,7 +736,7 @@ K3's 17 premises (`COVERAGE.json`) were the one place premises were data until s
 | a census | `k3-a-census` | 17 (13) | 3 (3) | 6 | 2 of 2 |
 | bounded transmission | `k3-bounded-transmission` | 2 (2) | 2 (2) | 1 | 1 of 1 |
 | a reserve | `k3-a-reserve` | 0 (0) | 1 (1) | 1 | 1 of 1 |
-| finite | `k3-finite` | 132 (117) | 0 (0) | 44 | 2 of 2 |
+| finite | `k3-finite` | 133 (118) | 0 (0) | 45 | 2 of 2 |
 | enclosed | `k3-enclosed` | 10 (8) | 2 (2) | 5 | 2 of 2 |
 | decided | `k3-decided` | 141 (124) | 14 (14) | 51 | 3 of 3 (logical: what meets it, that it is unrefuted, its calibration) |
 | a supplied law of exchange | `k3-a-supplied-law-of-exchange` | 0 (0) | 15 (8) | 2 | 1 of 1 |

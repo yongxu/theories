@@ -58,9 +58,9 @@
   ]
  },
  "counts": {
-  "laws": 4609,
+  "laws": 4614,
   "no_declarations": 9,
-  "outside": 453,
+  "outside": 458,
   "grammar": 1187,
   "balance, represented": 644,
   "anchor, not reached": 102,
@@ -41796,6 +41796,171 @@
      "QuantitativeTransfer.positive_youdenJ_refutes_macro_factorization",
      "QuantitativeTransfer.aliased_anchor_breaks_panel_sd_with_zero_youdenJ",
      "QuantitativeTransfer.consensus_break_vs_hidden_signal_witness"
+    ]
+   }
+  ],
+  "quantum-operator-layer-three-layer-architecture": [
+   {
+    "law": 1,
+    "declarations": [
+     "QuantumOperatorLayer.pauli_xz_noncommuting",
+     "QuantumOperatorLayer.noncommuting_no_common_diagonalization",
+     "QuantumOperatorLayer.pauli_xz_no_joint_povm",
+     "QuantumOperatorLayer.ludersChannel",
+     "QuantumOperatorLayer.luders_preserves_measured",
+     "QuantumOperatorLayer.luders_nondisturb_iff_commute",
+     "QuantumOperatorLayer.noncommuting_luders_disturbs",
+     "QuantumOperatorLayer.pauli_luders_disturbs_x",
+     "QuantumOperatorLayer.robertson_uncertainty",
+     "QuantumOperatorLayer.pauli_xy_robertson_attained",
+     "QuantumOperatorLayer.commuting_observables_joint_dist",
+     "QuantumOperatorLayer.classical_vs_quantum_incompatibility_contrast"
+    ],
+    "outside": [
+     "QuantumOperatorLayer.pauli_xz_noncommuting",
+     "QuantumOperatorLayer.noncommuting_no_common_diagonalization",
+     "QuantumOperatorLayer.pauli_xz_no_joint_povm",
+     "QuantumOperatorLayer.ludersChannel",
+     "QuantumOperatorLayer.luders_preserves_measured",
+     "QuantumOperatorLayer.luders_nondisturb_iff_commute",
+     "QuantumOperatorLayer.noncommuting_luders_disturbs",
+     "QuantumOperatorLayer.pauli_luders_disturbs_x",
+     "QuantumOperatorLayer.robertson_uncertainty",
+     "QuantumOperatorLayer.pauli_xy_robertson_attained",
+     "QuantumOperatorLayer.commuting_observables_joint_dist",
+     "QuantumOperatorLayer.classical_vs_quantum_incompatibility_contrast"
+    ]
+   },
+   {
+    "law": 2,
+    "declarations": [
+     "QuantumOperatorLayer.localSubalgebra",
+     "QuantumOperatorLayer.commutantSubalgebra",
+     "QuantumOperatorLayer.centerAlgebra",
+     "QuantumOperatorLayer.typeI_commutant_eq",
+     "QuantumOperatorLayer.typeI_double_commutant",
+     "QuantumOperatorLayer.typeI_center_eq_span_centralProj",
+     "QuantumOperatorLayer.center_finrank_eq",
+     "QuantumOperatorLayer.condExpChannel",
+     "QuantumOperatorLayer.condExp_is_cptp_projection",
+     "QuantumOperatorLayer.edgeLaw",
+     "QuantumOperatorLayer.inducedLocalComponent",
+     "QuantumOperatorLayer.inducedCommutantComponent",
+     "QuantumOperatorLayer.composedSubalgebraComponent",
+     "QuantumOperatorLayer.commutant_drain_blind_to_local",
+     "QuantumOperatorLayer.widening_subalgebra_heals_blindness"
+    ],
+    "outside": [
+     "QuantumOperatorLayer.localSubalgebra",
+     "QuantumOperatorLayer.commutantSubalgebra",
+     "QuantumOperatorLayer.centerAlgebra",
+     "QuantumOperatorLayer.typeI_commutant_eq",
+     "QuantumOperatorLayer.typeI_double_commutant",
+     "QuantumOperatorLayer.typeI_center_eq_span_centralProj",
+     "QuantumOperatorLayer.center_finrank_eq",
+     "QuantumOperatorLayer.condExpChannel",
+     "QuantumOperatorLayer.condExp_is_cptp_projection",
+     "QuantumOperatorLayer.edgeLaw",
+     "QuantumOperatorLayer.inducedLocalComponent",
+     "QuantumOperatorLayer.inducedCommutantComponent",
+     "QuantumOperatorLayer.composedSubalgebraComponent",
+     "QuantumOperatorLayer.commutant_drain_blind_to_local",
+     "QuantumOperatorLayer.widening_subalgebra_heals_blindness"
+    ]
+   },
+   {
+    "law": 3,
+    "declarations": [
+     "QuantumOperatorLayer.bell_local_marginals_blind_and_global_orthogonal",
+     "QuantumOperatorLayer.bell_compBasis_contrasts_joint_marginal",
+     "QuantumOperatorLayer.lhv_chsh_le_two",
+     "QuantumOperatorLayer.separable_chsh_le_two",
+     "QuantumOperatorLayer.IsSeparable",
+     "QuantumOperatorLayer.isSeparable_chsh_le_two",
+     "QuantumOperatorLayer.bell_chsh_eq_two_sqrt_two",
+     "QuantumOperatorLayer.bell_not_separable",
+     "QuantumOperatorLayer.bellPhiMinus_not_separable",
+     "QuantumOperatorLayer.three_layer_blindness_separation"
+    ],
+    "outside": [
+     "QuantumOperatorLayer.bell_local_marginals_blind_and_global_orthogonal",
+     "QuantumOperatorLayer.bell_compBasis_contrasts_joint_marginal",
+     "QuantumOperatorLayer.lhv_chsh_le_two",
+     "QuantumOperatorLayer.separable_chsh_le_two",
+     "QuantumOperatorLayer.IsSeparable",
+     "QuantumOperatorLayer.isSeparable_chsh_le_two",
+     "QuantumOperatorLayer.bell_chsh_eq_two_sqrt_two",
+     "QuantumOperatorLayer.bell_not_separable",
+     "QuantumOperatorLayer.bellPhiMinus_not_separable",
+     "QuantumOperatorLayer.three_layer_blindness_separation"
+    ]
+   },
+   {
+    "law": 4,
+    "declarations": [
+     "QuantumOperatorLayer.petzChannel",
+     "QuantumOperatorLayer.petz_is_cptp",
+     "QuantumOperatorLayer.petz_fixes_reference",
+     "QuantumOperatorLayer.petz_unitary_exact_recovery",
+     "QuantumOperatorLayer.petz_condExp_exact_recovery",
+     "QuantumOperatorLayer.petz_ampDamp_nonrecovery_witness",
+     "QuantumOperatorLayer.barnum_knill_petz_bound",
+     "QuantumOperatorLayer.barnum_knill_strict_suboptimality_witness",
+     "QuantumOperatorLayer.chi2Divergence",
+     "QuantumOperatorLayer.chi2_data_processing",
+     "QuantumOperatorLayer.traceNorm_sq_le_chi2",
+     "QuantumOperatorLayer.continuous_chi2_headroom_margin",
+     "QuantumOperatorLayer.classical_pinsker",
+     "QuantumOperatorLayer.classical_bayes_petz_recovery_bound",
+     "QuantumOperatorLayer.kl_zero_exact_reversibility",
+     "QuantumOperatorLayer.kl_loss_margin_transfer",
+     "QuantumOperatorLayer.oplax_paced_petz_summary"
+    ],
+    "outside": [
+     "QuantumOperatorLayer.petzChannel",
+     "QuantumOperatorLayer.petz_is_cptp",
+     "QuantumOperatorLayer.petz_fixes_reference",
+     "QuantumOperatorLayer.petz_unitary_exact_recovery",
+     "QuantumOperatorLayer.petz_condExp_exact_recovery",
+     "QuantumOperatorLayer.petz_ampDamp_nonrecovery_witness",
+     "QuantumOperatorLayer.barnum_knill_petz_bound",
+     "QuantumOperatorLayer.barnum_knill_strict_suboptimality_witness",
+     "QuantumOperatorLayer.chi2Divergence",
+     "QuantumOperatorLayer.chi2_data_processing",
+     "QuantumOperatorLayer.traceNorm_sq_le_chi2",
+     "QuantumOperatorLayer.continuous_chi2_headroom_margin",
+     "QuantumOperatorLayer.classical_pinsker",
+     "QuantumOperatorLayer.classical_bayes_petz_recovery_bound",
+     "QuantumOperatorLayer.kl_zero_exact_reversibility",
+     "QuantumOperatorLayer.kl_loss_margin_transfer",
+     "QuantumOperatorLayer.oplax_paced_petz_summary"
+    ]
+   },
+   {
+    "law": 5,
+    "declarations": [
+     "QuantumOperatorLayer.diagState",
+     "QuantumOperatorLayer.diagState_traceDist_eq_tvDist",
+     "QuantumOperatorLayer.diagState_chi2_eq_pearson",
+     "QuantumOperatorLayer.kernelToKraus",
+     "QuantumOperatorLayer.kernelToKraus_apply_diag",
+     "QuantumOperatorLayer.petz_specializes_to_bayes",
+     "QuantumOperatorLayer.petz_specializes_to_bayes_any",
+     "QuantumOperatorLayer.diagonal_state_obeys_chsh_two",
+     "QuantumOperatorLayer.commutative_subalgebra_induced_openComponent",
+     "QuantumOperatorLayer.three_layer_operator_synthesis"
+    ],
+    "outside": [
+     "QuantumOperatorLayer.diagState",
+     "QuantumOperatorLayer.diagState_traceDist_eq_tvDist",
+     "QuantumOperatorLayer.diagState_chi2_eq_pearson",
+     "QuantumOperatorLayer.kernelToKraus",
+     "QuantumOperatorLayer.kernelToKraus_apply_diag",
+     "QuantumOperatorLayer.petz_specializes_to_bayes",
+     "QuantumOperatorLayer.petz_specializes_to_bayes_any",
+     "QuantumOperatorLayer.diagonal_state_obeys_chsh_two",
+     "QuantumOperatorLayer.commutative_subalgebra_induced_openComponent",
+     "QuantumOperatorLayer.three_layer_operator_synthesis"
     ]
    }
   ],

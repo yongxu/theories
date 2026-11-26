@@ -1193,6 +1193,635 @@ Definitions and types:
 
 </details>
 
+<a id="module-8e4d817dd8b8"></a>
+
+<details>
+<summary>QuantumOperatorLayer.lean — 0 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer.lean) · [Theory](../../ALIGNMENT-FOUNDATION.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer.lean`
+
+Imports: `QuantumOperatorLayer.QuantumOperatorBase`, `QuantumOperatorLayer.IncompatibleObservables`, `QuantumOperatorLayer.SubalgebraBoundary`, `QuantumOperatorLayer.BellBlindness`, `QuantumOperatorLayer.PetzRecovery`, `QuantumOperatorLayer.QuantumCommutativeBridge`
+
+No explicit theorem/lemma scanned; this may be an import, audit or definition module.
+
+</details>
+
+<a id="module-55f8ae74415f"></a>
+
+<details>
+<summary>BellBlindness.lean — 76 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean`
+
+Imports: `QuantumOperatorLayer.QuantumOperatorBase`, `Becoming.OplaxHistory`, `ObservationalFidelity`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [QuantumOperatorLayer.bellPauliX_isHermitian](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean#L49) | 49 |
+| [QuantumOperatorLayer.bellPauliZ_isHermitian](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean#L53) | 53 |
+| [QuantumOperatorLayer.bellPauliX_sq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean#L57) | 57 |
+| [QuantumOperatorLayer.bellPauliZ_sq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean#L61) | 61 |
+| [QuantumOperatorLayer.bellPauliZ_mul_X_add_X_mul_Z](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean#L65) | 65 |
+| [QuantumOperatorLayer.partialTraceA_isHermitian](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean#L80) | 80 |
+| [QuantumOperatorLayer.partialTraceB_isHermitian](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean#L87) | 87 |
+| [QuantumOperatorLayer.partialTraceA_psd](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean#L94) | 94 |
+| [QuantumOperatorLayer.partialTraceB_psd](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean#L136) | 136 |
+| [QuantumOperatorLayer.partialTraceA_trace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean#L190) | 190 |
+| [QuantumOperatorLayer.partialTraceB_trace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean#L195) | 195 |
+| [QuantumOperatorLayer.trace_kronecker_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean#L213) | 213 |
+| [QuantumOperatorLayer.trace_kronecker_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean#L233) | 233 |
+| [QuantumOperatorLayer.bellPhiPlusMat_psd](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean#L262) | 262 |
+| [QuantumOperatorLayer.bellPhiMinusMat_psd](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean#L280) | 280 |
+| [QuantumOperatorLayer.fin2ToBool_boolToFin2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean#L326) | 326 |
+| [QuantumOperatorLayer.boolToFin2_fin2ToBool](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean#L329) | 329 |
+| [QuantumOperatorLayer.partialTraceA_bellPhiPlus](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean#L352) | 352 |
+| [QuantumOperatorLayer.partialTraceA_bellPhiMinus](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean#L358) | 358 |
+| [QuantumOperatorLayer.partialTraceB_bellPhiPlus](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean#L364) | 364 |
+| [QuantumOperatorLayer.partialTraceB_bellPhiMinus](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean#L370) | 370 |
+| [QuantumOperatorLayer.bell_trace_mul_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean#L376) | 376 |
+| [QuantumOperatorLayer.bell_traceNormSplit_eq_two](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean#L381) | 381 |
+| [QuantumOperatorLayer.bell_traceDist_eq_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean#L414) | 414 |
+| [QuantumOperatorLayer.bellPhiPlus_compBasisJointDist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean#L418) | 418 |
+| [QuantumOperatorLayer.bellPhiMinus_compBasisJointDist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean#L426) | 426 |
+| [QuantumOperatorLayer.bell_local_marginals_blind_and_global_orthogonal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean#L439) | 439 |
+| [QuantumOperatorLayer.bell_compBasis_contrasts_joint_marginal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean#L475) | 475 |
+| [QuantumOperatorLayer.chsh_scalar_abs_le_two](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean#L497) | 497 |
+| [QuantumOperatorLayer.lhv_chsh_le_two](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean#L526) | 526 |
+| [QuantumOperatorLayer.kronecker_smul_right_mat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean#L549) | 549 |
+| [QuantumOperatorLayer.kronecker_add_right_mat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean#L555) | 555 |
+| [QuantumOperatorLayer.kronecker_sub_right_mat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean#L561) | 561 |
+| [QuantumOperatorLayer.trace_mul_hermitian_im_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean#L567) | 567 |
+| [QuantumOperatorLayer.abs_trace_mul_hermitian_le_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean#L574) | 574 |
+| [QuantumOperatorLayer.product_state_trace_kronecker_re](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean#L581) | 581 |
+| [QuantumOperatorLayer.separable_chsh_le_two_of_contraction](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean#L589) | 589 |
+| [QuantumOperatorLayer.separable_chsh_le_two](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean#L626) | 626 |
+| [QuantumOperatorLayer.isSeparable_chsh_le_two](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean#L648) | 648 |
+| [QuantumOperatorLayer.chshA₀_involution](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean#L678) | 678 |
+| [QuantumOperatorLayer.chshA₁_involution](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean#L681) | 681 |
+| [QuantumOperatorLayer.chshB₀_involution](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean#L684) | 684 |
+| [QuantumOperatorLayer.chshB₁_involution](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean#L707) | 707 |
+| [QuantumOperatorLayer.bellPhiPlus_trace_ZZ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean#L730) | 730 |
+| [QuantumOperatorLayer.bellPhiPlus_trace_ZX](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean#L736) | 736 |
+| [QuantumOperatorLayer.bellPhiPlus_trace_XZ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean#L743) | 743 |
+| [QuantumOperatorLayer.bellPhiPlus_trace_XX](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean#L750) | 750 |
+| [QuantumOperatorLayer.bell_chsh_eq_two_sqrt_two](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean#L758) | 758 |
+| [QuantumOperatorLayer.bell_not_separable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean#L794) | 794 |
+| [QuantumOperatorLayer.bellPhiMinus_trace_ZZ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean#L802) | 802 |
+| [QuantumOperatorLayer.bellPhiMinus_trace_ZX](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean#L808) | 808 |
+| [QuantumOperatorLayer.bellPhiMinus_trace_XZ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean#L815) | 815 |
+| [QuantumOperatorLayer.bellPhiMinus_trace_XX](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean#L822) | 822 |
+| [QuantumOperatorLayer.bellPhiMinus_not_separable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean#L829) | 829 |
+| [QuantumOperatorLayer.three_layer_blindness_separation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean#L878) | 878 |
+
+Definitions and types:
+
+- `def` [QuantumOperatorLayer.bellPauliX](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean#L42) (L42)
+- `def` [QuantumOperatorLayer.bellPauliZ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean#L46) (L46)
+- `def` [QuantumOperatorLayer.partialTraceA](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean#L71) (L71)
+- `def` [QuantumOperatorLayer.partialTraceB](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean#L76) (L76)
+- `def` [QuantumOperatorLayer.partialTraceA_density](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean#L200) (L200)
+- `def` [QuantumOperatorLayer.partialTraceB_density](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean#L207) (L207)
+- `def` [QuantumOperatorLayer.bellPhiPlusMat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean#L254) (L254)
+- `def` [QuantumOperatorLayer.bellPhiMinusMat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean#L258) (L258)
+- `def` [QuantumOperatorLayer.bellPhiPlus](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean#L299) (L299)
+- `def` [QuantumOperatorLayer.bellPhiMinus](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean#L308) (L308)
+- `def` [QuantumOperatorLayer.boolToFin2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean#L319) (L319)
+- `def` [QuantumOperatorLayer.fin2ToBool](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean#L323) (L323)
+- `def` [QuantumOperatorLayer.boolEquivFin2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean#L333) (L333)
+- `def` [QuantumOperatorLayer.compBasisJointDist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean#L340) (L340)
+- `def` [QuantumOperatorLayer.chshOp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean#L545) (L545)
+- `def` [QuantumOperatorLayer.IsSeparable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean#L642) (L642)
+- `def` [QuantumOperatorLayer.chshA₀](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean#L661) (L661)
+- `def` [QuantumOperatorLayer.chshA₁](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean#L664) (L664)
+- `def` [QuantumOperatorLayer.chshB₀](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean#L667) (L667)
+- `def` [QuantumOperatorLayer.chshB₁](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean#L671) (L671)
+- `def` [QuantumOperatorLayer.bellChshOp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean#L675) (L675)
+
+</details>
+
+<a id="module-828e9dcc575e"></a>
+
+<details>
+<summary>IncompatibleObservables.lean — 76 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean`
+
+Imports: `QuantumOperatorLayer.QuantumOperatorBase`, `ObservationalFidelity`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [QuantumOperatorLayer.comm_def](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L36) | 36 |
+| [QuantumOperatorLayer.comm_self](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L40) | 40 |
+| [QuantumOperatorLayer.comm_eq_zero_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L43) | 43 |
+| [QuantumOperatorLayer.comm_antisymm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L47) | 47 |
+| [QuantumOperatorLayer.isHermitian_I_mul_comm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L51) | 51 |
+| [QuantumOperatorLayer.trace_comm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L59) | 59 |
+| [QuantumOperatorLayer.pauliX_isHermitian](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L75) | 75 |
+| [QuantumOperatorLayer.pauliY_isHermitian](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L79) | 79 |
+| [QuantumOperatorLayer.pauliZ_isHermitian](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L83) | 83 |
+| [QuantumOperatorLayer.pauliX_sq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L87) | 87 |
+| [QuantumOperatorLayer.pauliY_sq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L91) | 91 |
+| [QuantumOperatorLayer.pauliZ_sq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L96) | 96 |
+| [QuantumOperatorLayer.pauliX_isUnitary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L100) | 100 |
+| [QuantumOperatorLayer.pauliY_isUnitary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L103) | 103 |
+| [QuantumOperatorLayer.pauliZ_isUnitary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L106) | 106 |
+| [QuantumOperatorLayer.comm_pauliX_pauliY](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L109) | 109 |
+| [QuantumOperatorLayer.comm_pauliX_pauliZ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L113) | 113 |
+| [QuantumOperatorLayer.pauli_xz_noncommuting](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L119) | 119 |
+| [QuantumOperatorLayer.noncommuting_no_common_diagonalization](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L128) | 128 |
+| [QuantumOperatorLayer.ket0_norm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L175) | 175 |
+| [QuantumOperatorLayer.ket1_norm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L178) | 178 |
+| [QuantumOperatorLayer.plusVec_norm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L181) | 181 |
+| [QuantumOperatorLayer.minusVec_norm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L192) | 192 |
+| [QuantumOperatorLayer.ket0State_mat_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L235) | 235 |
+| [QuantumOperatorLayer.ket1State_mat_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L239) | 239 |
+| [QuantumOperatorLayer.plusState_mat_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L243) | 243 |
+| [QuantumOperatorLayer.pauliZProj_isOrthoProjFamily](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L261) | 261 |
+| [QuantumOperatorLayer.pauliXProj_isOrthoProjFamily](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L277) | 277 |
+| [QuantumOperatorLayer.pauliZ_spectral_sum](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L293) | 293 |
+| [QuantumOperatorLayer.pauliX_spectral_sum](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L299) | 299 |
+| [QuantumOperatorLayer.pauli_xz_no_joint_povm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L310) | 310 |
+| [QuantumOperatorLayer.ludersChannel_apply_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L362) | 362 |
+| [QuantumOperatorLayer.luders_adjoint_measured](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L367) | 367 |
+| [QuantumOperatorLayer.luders_preserves_measured](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L384) | 384 |
+| [QuantumOperatorLayer.luders_nondisturb_iff_commute](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L395) | 395 |
+| [QuantumOperatorLayer.noncommuting_luders_disturbs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L510) | 510 |
+| [QuantumOperatorLayer.pauli_luders_disturbs_x](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L523) | 523 |
+| [QuantumOperatorLayer.expect_im_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L565) | 565 |
+| [QuantumOperatorLayer.centeredOp_isHermitian](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L572) | 572 |
+| [QuantumOperatorLayer.obsVar_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L577) | 577 |
+| [QuantumOperatorLayer.comm_centeredOp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L587) | 587 |
+| [QuantumOperatorLayer.robertson_uncertainty](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L598) | 598 |
+| [QuantumOperatorLayer.pauli_xy_robertson_attained](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L694) | 694 |
+| [QuantumOperatorLayer.orthoProjFamily_prod](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L740) | 740 |
+| [QuantumOperatorLayer.commuting_observables_joint_dist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L795) | 795 |
+| [QuantumOperatorLayer.classicalProj_isOrthoProjFamily](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L849) | 849 |
+| [QuantumOperatorLayer.classicalProj_comm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L882) | 882 |
+| [QuantumOperatorLayer.orthoProjDist_classicalProj_diagDensity](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L900) | 900 |
+| [QuantumOperatorLayer.luders_classicalProj_diagDensity](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L911) | 911 |
+| [QuantumOperatorLayer.classical_vs_quantum_incompatibility_contrast](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L937) | 937 |
+
+Definitions and types:
+
+- `def` [QuantumOperatorLayer.comm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L33) (L33)
+- `def` [QuantumOperatorLayer.pauliX](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L64) (L64)
+- `def` [QuantumOperatorLayer.pauliY](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L68) (L68)
+- `def` [QuantumOperatorLayer.pauliZ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L72) (L72)
+- `def` [QuantumOperatorLayer.ket0](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L162) (L162)
+- `def` [QuantumOperatorLayer.ket1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L165) (L165)
+- `def` [QuantumOperatorLayer.plusVec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L168) (L168)
+- `def` [QuantumOperatorLayer.minusVec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L172) (L172)
+- `def` [QuantumOperatorLayer.ket0State](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L208) (L208)
+- `def` [QuantumOperatorLayer.ket1State](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L212) (L212)
+- `def` [QuantumOperatorLayer.plusState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L216) (L216)
+- `def` [QuantumOperatorLayer.projZ0](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L220) (L220)
+- `def` [QuantumOperatorLayer.projZ1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L224) (L224)
+- `def` [QuantumOperatorLayer.projXPlus](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L228) (L228)
+- `def` [QuantumOperatorLayer.projXMinus](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L232) (L232)
+- `def` [QuantumOperatorLayer.pauliZProj](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L254) (L254)
+- `def` [QuantumOperatorLayer.pauliXProj](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L258) (L258)
+- `def` [QuantumOperatorLayer.ludersApply](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L345) (L345)
+- `def` [QuantumOperatorLayer.ludersChannel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L350) (L350)
+- `def` [QuantumOperatorLayer.expect](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L551) (L551)
+- `def` [QuantumOperatorLayer.centeredOp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L556) (L556)
+- `def` [QuantumOperatorLayer.obsVar](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L561) (L561)
+- `def` [QuantumOperatorLayer.orthoProjDist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L729) (L729)
+- `def` [QuantumOperatorLayer.commutingJointDist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L780) (L780)
+- `def` [QuantumOperatorLayer.classicalProj](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L845) (L845)
+- `def` [QuantumOperatorLayer.diagDensity](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L893) (L893)
+
+</details>
+
+<a id="module-9e75e4863b13"></a>
+
+<details>
+<summary>PetzRecovery.lean — 64 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PetzRecovery.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PetzRecovery.lean`
+
+Imports: `QuantumOperatorLayer.QuantumOperatorBase`, `Becoming.OplaxHistory`, `Becoming.PacedStock`, `ObservationalFidelity`, `Mathlib.Analysis.SpecialFunctions.Log.Deriv`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [QuantumOperatorLayer.IsPosDef.add](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PetzRecovery.lean#L41) | 41 |
+| [QuantumOperatorLayer.SpectralWitness.commute_funcApply](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PetzRecovery.lean#L47) | 47 |
+| [QuantumOperatorLayer.PosSpectralWitness.sqrt_eq_of_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PetzRecovery.lean#L95) | 95 |
+| [QuantumOperatorLayer.PosSpectralWitness.invSqrt_eq_of_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PetzRecovery.lean#L116) | 116 |
+| [QuantumOperatorLayer.complex_norm_sq_eq_mul_conj_re](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PetzRecovery.lean#L124) | 124 |
+| [QuantumOperatorLayer.normSq_gram_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PetzRecovery.lean#L127) | 127 |
+| [QuantumOperatorLayer.petzChannel_apply](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PetzRecovery.lean#L186) | 186 |
+| [QuantumOperatorLayer.petz_is_cptp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PetzRecovery.lean#L205) | 205 |
+| [QuantumOperatorLayer.petz_fixes_reference](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PetzRecovery.lean#L217) | 217 |
+| [QuantumOperatorLayer.petz_unitary_exact_recovery](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PetzRecovery.lean#L231) | 231 |
+| [QuantumOperatorLayer.sectorCommUnit_apply_same](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PetzRecovery.lean#L301) | 301 |
+| [QuantumOperatorLayer.sectorCommUnit_apply_ne_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PetzRecovery.lean#L308) | 308 |
+| [QuantumOperatorLayer.sectorCommUnit_apply_ne_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PetzRecovery.lean#L314) | 314 |
+| [QuantumOperatorLayer.sectorCommUnit_conjTranspose](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PetzRecovery.lean#L320) | 320 |
+| [QuantumOperatorLayer.mul_sectorCommUnit_same_apply](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PetzRecovery.lean#L337) | 337 |
+| [QuantumOperatorLayer.mul_sectorCommUnit_ne_apply](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PetzRecovery.lean#L364) | 364 |
+| [QuantumOperatorLayer.sectorCommUnit_mul_same_apply](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PetzRecovery.lean#L373) | 373 |
+| [QuantumOperatorLayer.sectorCommUnit_mul_ne_apply](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PetzRecovery.lean#L400) | 400 |
+| [QuantumOperatorLayer.isSectorLocal_iff_commute_sectorCommUnit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PetzRecovery.lean#L409) | 409 |
+| [QuantumOperatorLayer.IsSectorLocal.mul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PetzRecovery.lean#L451) | 451 |
+| [QuantumOperatorLayer.IsSectorLocal.funcApply](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PetzRecovery.lean#L467) | 467 |
+| [QuantumOperatorLayer.sectorCondExp_adjoint_eq_apply](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PetzRecovery.lean#L566) | 566 |
+| [QuantumOperatorLayer.sectorCondExp_fixes_local](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PetzRecovery.lean#L579) | 579 |
+| [QuantumOperatorLayer.petz_condExp_exact_recovery](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PetzRecovery.lean#L602) | 602 |
+| [QuantumOperatorLayer.petz_ampDamp_nonrecovery_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PetzRecovery.lean#L645) | 645 |
+| [QuantumOperatorLayer.entanglementFidelity_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PetzRecovery.lean#L768) | 768 |
+| [QuantumOperatorLayer.bkZ_le_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PetzRecovery.lean#L789) | 789 |
+| [QuantumOperatorLayer.sum4_swap_prod](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PetzRecovery.lean#L958) | 958 |
+| [QuantumOperatorLayer.bkPetzTrace_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PetzRecovery.lean#L972) | 972 |
+| [QuantumOperatorLayer.bkX_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PetzRecovery.lean#L1084) | 1084 |
+| [QuantumOperatorLayer.barnum_knill_petz_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PetzRecovery.lean#L1101) | 1101 |
+| [QuantumOperatorLayer.barnum_knill_strict_suboptimality_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PetzRecovery.lean#L1245) | 1245 |
+| [QuantumOperatorLayer.chi2Divergence_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PetzRecovery.lean#L1378) | 1378 |
+| [QuantumOperatorLayer.cptp_traceDist_data_processing](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PetzRecovery.lean#L1390) | 1390 |
+| [QuantumOperatorLayer.chi2_data_processing](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PetzRecovery.lean#L1399) | 1399 |
+| [QuantumOperatorLayer.sum_single_quadForm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PetzRecovery.lean#L1428) | 1428 |
+| [QuantumOperatorLayer.traceNorm_sq_le_chi2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PetzRecovery.lean#L1450) | 1450 |
+| [QuantumOperatorLayer.four_mul_traceDist_sq_le_chi2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PetzRecovery.lean#L1537) | 1537 |
+| [QuantumOperatorLayer.continuous_chi2_headroom_margin](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PetzRecovery.lean#L1551) | 1551 |
+| [QuantumOperatorLayer.klDiv_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PetzRecovery.lean#L1589) | 1589 |
+| [QuantumOperatorLayer.klDiv_eq_zero_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PetzRecovery.lean#L1617) | 1617 |
+| [QuantumOperatorLayer.log_sum_ineq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PetzRecovery.lean#L1677) | 1677 |
+| [QuantumOperatorLayer.binary_pinsker](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PetzRecovery.lean#L1752) | 1752 |
+| [QuantumOperatorLayer.classical_pinsker](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PetzRecovery.lean#L1899) | 1899 |
+| [QuantumOperatorLayer.bayesKernel_apply_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PetzRecovery.lean#L2014) | 2014 |
+| [QuantumOperatorLayer.classical_bayes_petz_recovery_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PetzRecovery.lean#L2028) | 2028 |
+| [QuantumOperatorLayer.kl_zero_exact_reversibility](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PetzRecovery.lean#L2138) | 2138 |
+| [QuantumOperatorLayer.kl_loss_margin_transfer](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PetzRecovery.lean#L2158) | 2158 |
+| [QuantumOperatorLayer.oplax_paced_petz_summary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PetzRecovery.lean#L2193) | 2193 |
+
+Definitions and types:
+
+- `def` [QuantumOperatorLayer.petzChannel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PetzRecovery.lean#L166) (L166)
+- `def` [QuantumOperatorLayer.unitaryChannel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PetzRecovery.lean#L225) (L225)
+- `abbrev` [QuantumOperatorLayer.PetzSectorIdx](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PetzRecovery.lean#L278) (L278)
+- `def` [QuantumOperatorLayer.IsSectorLocal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PetzRecovery.lean#L282) (L282)
+- `def` [QuantumOperatorLayer.sectorCommUnit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PetzRecovery.lean#L289) (L289)
+- `def` [QuantumOperatorLayer.sectorCondExpKraus](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PetzRecovery.lean#L478) (L478)
+- `def` [QuantumOperatorLayer.ampDampHalfChannel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PetzRecovery.lean#L628) (L628)
+- `def` [QuantumOperatorLayer.entanglementFidelity](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PetzRecovery.lean#L764) (L764)
+- `def` [QuantumOperatorLayer.bkAop](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PetzRecovery.lean#L773) (L773)
+- `def` [QuantumOperatorLayer.bkBop](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PetzRecovery.lean#L781) (L781)
+- `def` [QuantumOperatorLayer.bitFlipQuarterChannel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PetzRecovery.lean#L1231) (L1231)
+- `def` [QuantumOperatorLayer.chi2Divergence](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PetzRecovery.lean#L1373) (L1373)
+- `def` [QuantumOperatorLayer.klDiv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PetzRecovery.lean#L1585) (L1585)
+- `def` [QuantumOperatorLayer.bayesKernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PetzRecovery.lean#L1997) (L1997)
+- `def` [QuantumOperatorLayer.bayesRecover](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PetzRecovery.lean#L2021) (L2021)
+
+</details>
+
+<a id="module-2c7dc6b99f53"></a>
+
+<details>
+<summary>QuantumCommutativeBridge.lean — 20 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumCommutativeBridge.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumCommutativeBridge.lean`
+
+Imports: `QuantumOperatorLayer.QuantumOperatorBase`, `QuantumOperatorLayer.IncompatibleObservables`, `QuantumOperatorLayer.SubalgebraBoundary`, `QuantumOperatorLayer.BellBlindness`, `QuantumOperatorLayer.PetzRecovery`, `Becoming.OpenComposition`, `Becoming.OplaxHistory`, `Becoming.PacedStock`, `ObservationalFidelity`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [QuantumOperatorLayer.diagState_eq_diagDensity](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumCommutativeBridge.lean#L54) | 54 |
+| [QuantumOperatorLayer.diagState_mat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumCommutativeBridge.lean#L59) | 59 |
+| [QuantumOperatorLayer.diagState_traceDist_eq_tvDist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumCommutativeBridge.lean#L66) | 66 |
+| [QuantumOperatorLayer.diagPosSpectralWitness_sqrt_apply](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumCommutativeBridge.lean#L93) | 93 |
+| [QuantumOperatorLayer.diagPosSpectralWitness_invSqrt_apply](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumCommutativeBridge.lean#L103) | 103 |
+| [QuantumOperatorLayer.diagState_chi2_eq_pearson](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumCommutativeBridge.lean#L115) | 115 |
+| [QuantumOperatorLayer.kernelToKraus_apply_diag](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumCommutativeBridge.lean#L189) | 189 |
+| [QuantumOperatorLayer.kernelToKraus_applyDensity_diag](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumCommutativeBridge.lean#L250) | 250 |
+| [QuantumOperatorLayer.diagPushPosSpectralWitness_invSqrt_apply](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumCommutativeBridge.lean#L271) | 271 |
+| [QuantumOperatorLayer.petz_specializes_to_bayes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumCommutativeBridge.lean#L288) | 288 |
+| [QuantumOperatorLayer.petz_specializes_to_bayes_any](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumCommutativeBridge.lean#L442) | 442 |
+| [QuantumOperatorLayer.diagState_prod_isSeparable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumCommutativeBridge.lean#L462) | 462 |
+| [QuantumOperatorLayer.diagonal_state_obeys_chsh_two](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumCommutativeBridge.lean#L510) | 510 |
+| [QuantumOperatorLayer.commutative_subalgebra_induced_openComponent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumCommutativeBridge.lean#L547) | 547 |
+| [QuantumOperatorLayer.three_layer_operator_synthesis](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumCommutativeBridge.lean#L646) | 646 |
+
+Definitions and types:
+
+- `def` [QuantumOperatorLayer.diagState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumCommutativeBridge.lean#L50) (L50)
+- `def` [QuantumOperatorLayer.diagPosSpectralWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumCommutativeBridge.lean#L84) (L84)
+- `def` [QuantumOperatorLayer.kernelToKraus](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumCommutativeBridge.lean#L145) (L145)
+- `def` [QuantumOperatorLayer.diagPushPosSpectralWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumCommutativeBridge.lean#L258) (L258)
+- `def` [QuantumOperatorLayer.compBasisDiagState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumCommutativeBridge.lean#L501) (L501)
+
+</details>
+
+<a id="module-7a1cca0d6488"></a>
+
+<details>
+<summary>QuantumOperatorBase.lean — 149 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean`
+
+Imports: `Mathlib.LinearAlgebra.Matrix.ConjTranspose`, `Mathlib.LinearAlgebra.Matrix.Trace`, `Mathlib.LinearAlgebra.Matrix.Diagonal`, `Mathlib.LinearAlgebra.Matrix.NonsingularInverse`, `Mathlib.LinearAlgebra.Matrix.Kronecker`, `Mathlib.LinearAlgebra.Matrix.SchurComplement`, `Mathlib.LinearAlgebra.Matrix.Block`, `Mathlib.LinearAlgebra.Matrix.ToLin`, `Mathlib.LinearAlgebra.Matrix.ToLinearEquiv`, `Mathlib.Algebra.Star.SelfAdjoint`, `Mathlib.Algebra.Star.StarProjection`, `Mathlib.Algebra.Star.Subalgebra`, `Mathlib.Analysis.SpecialFunctions.Log.Basic`, `Mathlib.Analysis.SpecialFunctions.Log.NegMulLog`, `Mathlib.Tactic`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [QuantumOperatorLayer.IsHermitian.eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L46) | 46 |
+| [QuantumOperatorLayer.IsHermitian.apply_conj](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L49) | 49 |
+| [QuantumOperatorLayer.isHermitian_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L54) | 54 |
+| [QuantumOperatorLayer.isHermitian_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L57) | 57 |
+| [QuantumOperatorLayer.IsHermitian.add](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L60) | 60 |
+| [QuantumOperatorLayer.IsHermitian.sub](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L64) | 64 |
+| [QuantumOperatorLayer.IsHermitian.neg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L68) | 68 |
+| [QuantumOperatorLayer.IsHermitian.smul_real](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L72) | 72 |
+| [QuantumOperatorLayer.IsHermitian.sum](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L76) | 76 |
+| [QuantumOperatorLayer.IsHermitian.conj](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L82) | 82 |
+| [QuantumOperatorLayer.IsHermitian.conj_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L86) | 86 |
+| [QuantumOperatorLayer.isHermitian_conjTranspose_mul_self](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L90) | 90 |
+| [QuantumOperatorLayer.isHermitian_mul_conjTranspose_self](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L94) | 94 |
+| [QuantumOperatorLayer.isHermitian_diagonal_real](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L98) | 98 |
+| [QuantumOperatorLayer.isHermitian_kronecker](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L102) | 102 |
+| [QuantumOperatorLayer.IsHermitian.fromBlocks](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L107) | 107 |
+| [QuantumOperatorLayer.IsHermitian.fromBlocks_self](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L114) | 114 |
+| [QuantumOperatorLayer.quadForm_conj](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L119) | 119 |
+| [QuantumOperatorLayer.IsHermitian.quadForm_im_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L125) | 125 |
+| [QuantumOperatorLayer.IsHermitian.diag_im_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L137) | 137 |
+| [QuantumOperatorLayer.IsHermitian.trace_im_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L143) | 143 |
+| [QuantumOperatorLayer.IsHermitian.trace_re_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L149) | 149 |
+| [QuantumOperatorLayer.IsHermitian.eq_zero_of_quadForm_eq_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L153) | 153 |
+| [QuantumOperatorLayer.IsHermitian.ext_quadForm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L188) | 188 |
+| [QuantumOperatorLayer.isUnitary_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L200) | 200 |
+| [QuantumOperatorLayer.IsUnitary.conjTranspose](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L204) | 204 |
+| [QuantumOperatorLayer.IsUnitary.mulVec_ne_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L208) | 208 |
+| [QuantumOperatorLayer.isHermitian_of_starProjection](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L224) | 224 |
+| [QuantumOperatorLayer.IsPosDef.psd](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L240) | 240 |
+| [QuantumOperatorLayer.isPosSemidef_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L247) | 247 |
+| [QuantumOperatorLayer.isPosSemidef_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L250) | 250 |
+| [QuantumOperatorLayer.isPosDef_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L259) | 259 |
+| [QuantumOperatorLayer.IsPosSemidef.add](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L278) | 278 |
+| [QuantumOperatorLayer.IsPosSemidef.smul_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L284) | 284 |
+| [QuantumOperatorLayer.IsPosSemidef.sum](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L290) | 290 |
+| [QuantumOperatorLayer.IsPosSemidef.gram](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L296) | 296 |
+| [QuantumOperatorLayer.IsPosSemidef.gram_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L307) | 307 |
+| [QuantumOperatorLayer.isPosSemidef_of_starProjection](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L312) | 312 |
+| [QuantumOperatorLayer.IsPosSemidef.conj](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L320) | 320 |
+| [QuantumOperatorLayer.IsPosSemidef.conj_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L327) | 327 |
+| [QuantumOperatorLayer.IsPosSemidef.diagonal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L332) | 332 |
+| [QuantumOperatorLayer.IsPosDef.diagonal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L345) | 345 |
+| [QuantumOperatorLayer.IsPosSemidef.diag_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L373) | 373 |
+| [QuantumOperatorLayer.IsPosDef.diag_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L377) | 377 |
+| [QuantumOperatorLayer.IsPosSemidef.trace_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L385) | 385 |
+| [QuantumOperatorLayer.IsPosDef.trace_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L390) | 390 |
+| [QuantumOperatorLayer.IsPosSemidef.apply_eq_zero_of_diag_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L396) | 396 |
+| [QuantumOperatorLayer.IsPosSemidef.trace_eq_zero_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L468) | 468 |
+| [QuantumOperatorLayer.IsPosSemidef.eq_zero_of_trace_eq_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L481) | 481 |
+| [QuantumOperatorLayer.IsPosSemidef.exists_gram_fin](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L485) | 485 |
+| [QuantumOperatorLayer.IsPosSemidef.exists_gram](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L619) | 619 |
+| [QuantumOperatorLayer.IsPosSemidef.kronecker](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L653) | 653 |
+| [QuantumOperatorLayer.IsPosSemidef.trace_mul_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L662) | 662 |
+| [QuantumOperatorLayer.IsPosSemidef.trace_mul_im_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L669) | 669 |
+| [QuantumOperatorLayer.IsPosSemidef.one_add_of_one_sub_sq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L676) | 676 |
+| [QuantumOperatorLayer.IsPosSemidef.one_sub_of_one_sub_sq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L706) | 706 |
+| [QuantumOperatorLayer.IsPosSemidef.abs_trace_mul_le_trace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L713) | 713 |
+| [QuantumOperatorLayer.IsPosDef.det_ne_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L723) | 723 |
+| [QuantumOperatorLayer.IsPosDef.isUnit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L731) | 731 |
+| [QuantumOperatorLayer.IsPosDef.inv_posDef](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L741) | 741 |
+| [QuantumOperatorLayer.IsPosSemidef.fromBlocks_diag](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L771) | 771 |
+| [QuantumOperatorLayer.IsPosSemidef.toBlocks₁₁](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L791) | 791 |
+| [QuantumOperatorLayer.IsPosSemidef.toBlocks₂₂](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L803) | 803 |
+| [QuantumOperatorLayer.fromBlocks_isPosSemidef_iff_schur](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L816) | 816 |
+| [QuantumOperatorLayer.fromBlocks_schur_factor_isPosSemidef](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L856) | 856 |
+| [QuantumOperatorLayer.DensityState.ext](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L870) | 870 |
+| [QuantumOperatorLayer.DensityState.isHermitian](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L874) | 874 |
+| [QuantumOperatorLayer.DensityState.trace_re](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L878) | 878 |
+| [QuantumOperatorLayer.DensityState.sub_isHermitian](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L882) | 882 |
+| [QuantumOperatorLayer.DensityState.pure_mul_trace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L914) | 914 |
+| [QuantumOperatorLayer.SpectralWitness.funcApply_isHermitian](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L973) | 973 |
+| [QuantumOperatorLayer.SpectralWitness.isHermitian](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L978) | 978 |
+| [QuantumOperatorLayer.SpectralWitness.funcApply_psd](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L983) | 983 |
+| [QuantumOperatorLayer.SpectralWitness.funcApply_posDef](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L988) | 988 |
+| [QuantumOperatorLayer.SpectralWitness.funcApply_mul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L1000) | 1000 |
+| [QuantumOperatorLayer.SpectralWitness.funcApply_id](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L1017) | 1017 |
+| [QuantumOperatorLayer.SpectralWitness.funcApply_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L1021) | 1021 |
+| [QuantumOperatorLayer.SpectralWitness.trace_funcApply](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L1025) | 1025 |
+| [QuantumOperatorLayer.SpectralWitness.signInvolution_isHermitian](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L1036) | 1036 |
+| [QuantumOperatorLayer.SpectralWitness.signInvolution_sq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L1040) | 1040 |
+| [QuantumOperatorLayer.PosSpectralWitness.isPosDef](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L1048) | 1048 |
+| [QuantumOperatorLayer.PosSpectralWitness.sqrt_isPosDef](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L1061) | 1061 |
+| [QuantumOperatorLayer.PosSpectralWitness.invSqrt_isPosDef](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L1065) | 1065 |
+| [QuantumOperatorLayer.PosSpectralWitness.sqrt_sq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L1069) | 1069 |
+| [QuantumOperatorLayer.PosSpectralWitness.invSqrt_mul_sqrt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L1085) | 1085 |
+| [QuantumOperatorLayer.PosSpectralWitness.sqrt_mul_invSqrt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L1102) | 1102 |
+| [QuantumOperatorLayer.PosSpectralWitness.invSqrt_mul_self_mul_invSqrt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L1119) | 1119 |
+| [QuantumOperatorLayer.PosSpectralWitness.inv_eq_funcApply](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L1128) | 1128 |
+| [QuantumOperatorLayer.PosSpectralWitness.invSqrt_sq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L1150) | 1150 |
+| [QuantumOperatorLayer.KrausChannel.apply_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L1181) | 1181 |
+| [QuantumOperatorLayer.KrausChannel.apply_add](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L1185) | 1185 |
+| [QuantumOperatorLayer.KrausChannel.apply_sub](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L1190) | 1190 |
+| [QuantumOperatorLayer.KrausChannel.apply_smul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L1195) | 1195 |
+| [QuantumOperatorLayer.KrausChannel.apply_isHermitian](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L1200) | 1200 |
+| [QuantumOperatorLayer.KrausChannel.apply_psd](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L1205) | 1205 |
+| [QuantumOperatorLayer.KrausChannel.apply_trace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L1210) | 1210 |
+| [QuantumOperatorLayer.KrausChannel.adjoint_isHermitian](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L1235) | 1235 |
+| [QuantumOperatorLayer.KrausChannel.adjoint_psd](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L1240) | 1240 |
+| [QuantumOperatorLayer.KrausChannel.adjoint_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L1245) | 1245 |
+| [QuantumOperatorLayer.KrausChannel.trace_adjoint_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L1249) | 1249 |
+| [QuantumOperatorLayer.KrausChannel.trace_mul_adjoint_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L1262) | 1262 |
+| [QuantumOperatorLayer.KrausChannel.id_apply](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L1272) | 1272 |
+| [QuantumOperatorLayer.KrausChannel.comp_apply](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L1298) | 1298 |
+| [QuantumOperatorLayer.KrausChannel.apply_fromBlocks_isPosSemidef](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L1315) | 1315 |
+| [QuantumOperatorLayer.traceNormSplit_bddBelow](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L1348) | 1348 |
+| [QuantumOperatorLayer.traceNormSplit_nonempty](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L1356) | 1356 |
+| [QuantumOperatorLayer.traceNormSplit_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L1407) | 1407 |
+| [QuantumOperatorLayer.traceNormSplit_le_of_split](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L1417) | 1417 |
+| [QuantumOperatorLayer.traceNormSplit_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L1422) | 1422 |
+| [QuantumOperatorLayer.traceNormSplit_neg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L1428) | 1428 |
+| [QuantumOperatorLayer.traceNormSplit_add_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L1441) | 1441 |
+| [QuantumOperatorLayer.traceNormSplit_sub_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L1464) | 1464 |
+| [QuantumOperatorLayer.traceNormSplit_le_abs_trace_of_pos_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L1470) | 1470 |
+| [QuantumOperatorLayer.traceNormSplit_eq_zero_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L1481) | 1481 |
+| [QuantumOperatorLayer.traceNormSplit_data_processing](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L1562) | 1562 |
+| [QuantumOperatorLayer.spectral_traceNormSplit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L1573) | 1573 |
+| [QuantumOperatorLayer.traceDist_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L1634) | 1634 |
+| [QuantumOperatorLayer.traceDist_self](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L1638) | 1638 |
+| [QuantumOperatorLayer.traceDist_symm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L1642) | 1642 |
+| [QuantumOperatorLayer.traceDist_triangle](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L1646) | 1646 |
+| [QuantumOperatorLayer.traceDist_eq_zero_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L1654) | 1654 |
+| [QuantumOperatorLayer.traceDist_data_processing](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L1660) | 1660 |
+| [QuantumOperatorLayer.abs_trace_mul_sub_le_traceNormSplit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L1667) | 1667 |
+
+Definitions and types:
+
+- `def` [QuantumOperatorLayer.IsHermitian](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L43) (L43)
+- `def` [QuantumOperatorLayer.IsUnitary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L197) (L197)
+- `def` [QuantumOperatorLayer.IsOrthoProjFamily](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L220) (L220)
+- `def` [QuantumOperatorLayer.IsPosSemidef](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L232) (L232)
+- `def` [QuantumOperatorLayer.IsPosDef](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L237) (L237)
+- `def` [QuantumOperatorLayer.IsPosDef.invertible](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L737) (L737)
+- `structure` [QuantumOperatorLayer.DensityState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L865) (L865)
+- `def` [QuantumOperatorLayer.DensityState.pure](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L887) (L887)
+- `def` [QuantumOperatorLayer.DensityState.maxMixed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L927) (L927)
+- `def` [QuantumOperatorLayer.DensityState.kronecker](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L938) (L938)
+- `def` [QuantumOperatorLayer.DensityState.mix](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L947) (L947)
+- `structure` [QuantumOperatorLayer.SpectralWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L958) (L958)
+- `structure` [QuantumOperatorLayer.PosSpectralWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L965) (L965)
+- `def` [QuantumOperatorLayer.SpectralWitness.funcApply](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L969) (L969)
+- `def` [QuantumOperatorLayer.SpectralWitness.signInvolution](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L1032) (L1032)
+- `def` [QuantumOperatorLayer.PosSpectralWitness.sqrt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L1053) (L1053)
+- `def` [QuantumOperatorLayer.PosSpectralWitness.invSqrt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L1057) (L1057)
+- `structure` [QuantumOperatorLayer.KrausChannel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L1164) (L1164)
+- `abbrev` [QuantumOperatorLayer.KrausChannel.K](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L1169) (L1169)
+- `def` [QuantumOperatorLayer.KrausChannel.apply](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L1173) (L1173)
+- `def` [QuantumOperatorLayer.KrausChannel.adjoint](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L1177) (L1177)
+- `def` [QuantumOperatorLayer.KrausChannel.applyDensity](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L1228) (L1228)
+- `def` [QuantumOperatorLayer.KrausChannel.id](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L1268) (L1268)
+- `def` [QuantumOperatorLayer.KrausChannel.comp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L1276) (L1276)
+- `def` [QuantumOperatorLayer.traceNormSplit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L1343) (L1343)
+- `def` [QuantumOperatorLayer.traceDist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L1630) (L1630)
+
+</details>
+
+<a id="module-e0669b463ec5"></a>
+
+<details>
+<summary>SubalgebraBoundary.lean — 115 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean`
+
+Imports: `QuantumOperatorLayer.QuantumOperatorBase`, `Becoming.OpenComposition`, `ObservationalFidelity`, `Mathlib.Algebra.Order.Floor.Defs`, `Mathlib.Algebra.Order.Floor.Ring`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [QuantumOperatorLayer.localOp_apply_same](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L183) | 183 |
+| [QuantumOperatorLayer.localOp_apply_ne](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L188) | 188 |
+| [QuantumOperatorLayer.localOp_mem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L194) | 194 |
+| [QuantumOperatorLayer.mem_localSubalgebra_iff_exists_localOp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L204) | 204 |
+| [QuantumOperatorLayer.commutantOp_apply_same](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L363) | 363 |
+| [QuantumOperatorLayer.commutantOp_apply_ne](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L368) | 368 |
+| [QuantumOperatorLayer.commutantOp_mem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L374) | 374 |
+| [QuantumOperatorLayer.mem_commutantSubalgebra_iff_exists_commutantOp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L384) | 384 |
+| [QuantumOperatorLayer.localElem_mem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L415) | 415 |
+| [QuantumOperatorLayer.localElem_apply_same](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L421) | 421 |
+| [QuantumOperatorLayer.localElem_apply_ne_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L429) | 429 |
+| [QuantumOperatorLayer.localElem_apply_ne_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L439) | 439 |
+| [QuantumOperatorLayer.commutantElem_mem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L457) | 457 |
+| [QuantumOperatorLayer.commutantElem_apply_same](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L463) | 463 |
+| [QuantumOperatorLayer.commutantElem_apply_ne_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L471) | 471 |
+| [QuantumOperatorLayer.commutantElem_apply_ne_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L481) | 481 |
+| [QuantumOperatorLayer.centralProj_isStarProjection](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L497) | 497 |
+| [QuantumOperatorLayer.centralProj_isOrthoProjFamily](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L509) | 509 |
+| [QuantumOperatorLayer.centralProj_mem_local](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L537) | 537 |
+| [QuantumOperatorLayer.centralProj_mem_commutant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L565) | 565 |
+| [QuantumOperatorLayer.centerOp_eq_diagonal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L599) | 599 |
+| [QuantumOperatorLayer.centerOp_injective](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L613) | 613 |
+| [QuantumOperatorLayer.typeI_commutant_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L664) | 664 |
+| [QuantumOperatorLayer.typeI_double_commutant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L814) | 814 |
+| [QuantumOperatorLayer.typeI_center_eq_span_centralProj](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L915) | 915 |
+| [QuantumOperatorLayer.center_finrank_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L995) | 995 |
+| [QuantumOperatorLayer.condExpKraus_apply_same](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L1017) | 1017 |
+| [QuantumOperatorLayer.condExpKraus_apply_ne_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L1026) | 1026 |
+| [QuantumOperatorLayer.condExpKraus_apply_ne_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L1033) | 1033 |
+| [QuantumOperatorLayer.condExpKraus_conjTranspose](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L1040) | 1040 |
+| [QuantumOperatorLayer.condExpChannel_apply_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L1147) | 1147 |
+| [QuantumOperatorLayer.condExpChannel_apply_mem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L1254) | 1254 |
+| [QuantumOperatorLayer.condExpChannel_apply_eq_self](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L1262) | 1262 |
+| [QuantumOperatorLayer.condExpChannel_idempotent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L1287) | 1287 |
+| [QuantumOperatorLayer.condExpChannel_adjoint_eq_apply](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L1294) | 1294 |
+| [QuantumOperatorLayer.condExpChannel_adjoint_eq_self](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L1309) | 1309 |
+| [QuantumOperatorLayer.condExpChannel_preserves_expectation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L1317) | 1317 |
+| [QuantumOperatorLayer.condExp_is_cptp_projection](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L1327) | 1327 |
+| [QuantumOperatorLayer.commutantCondExpKraus_apply_same](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L1351) | 1351 |
+| [QuantumOperatorLayer.commutantCondExpKraus_apply_ne_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L1360) | 1360 |
+| [QuantumOperatorLayer.commutantCondExpKraus_apply_ne_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L1367) | 1367 |
+| [QuantumOperatorLayer.commutantCondExpKraus_conjTranspose](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L1374) | 1374 |
+| [QuantumOperatorLayer.commutantCondExpChannel_apply_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L1477) | 1477 |
+| [QuantumOperatorLayer.commutantCondExpChannel_apply_mem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L1584) | 1584 |
+| [QuantumOperatorLayer.commutantCondExpChannel_apply_eq_self](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L1592) | 1592 |
+| [QuantumOperatorLayer.commutantCondExpChannel_idempotent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L1617) | 1617 |
+| [QuantumOperatorLayer.commutantCondExpChannel_adjoint_eq_apply](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L1625) | 1625 |
+| [QuantumOperatorLayer.commutantCondExpChannel_preserves_expectation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L1640) | 1640 |
+| [QuantumOperatorLayer.edgeLaw_condExp_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L1662) | 1662 |
+| [QuantumOperatorLayer.edgeLaw_commutantCondExp_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L1672) | 1672 |
+| [QuantumOperatorLayer.centralProj_mul_trace_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L1682) | 1682 |
+| [QuantumOperatorLayer.centralProj_mul_trace_eq_sum](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L1691) | 1691 |
+| [QuantumOperatorLayer.center_expectation_eq_edgeLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L1708) | 1708 |
+| [QuantumOperatorLayer.condExp_commutantCondExp_eq_center](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L1720) | 1720 |
+| [QuantumOperatorLayer.obsA_indep_j](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L1806) | 1806 |
+| [QuantumOperatorLayer.obsA'_indep_i](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L1823) | 1823 |
+| [QuantumOperatorLayer.commutantChannel_preserves_local](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L1883) | 1883 |
+| [QuantumOperatorLayer.drainWitnessOp_mem_commutant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L1970) | 1970 |
+| [QuantumOperatorLayer.commutantElem_conjTranspose](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L1977) | 1977 |
+| [QuantumOperatorLayer.drainWitnessOp_isHermitian](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L1996) | 1996 |
+| [QuantumOperatorLayer.drainWitnessOp_not_mem_center](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L2004) | 2004 |
+| [QuantumOperatorLayer.commutantPinchChannel_apply_offDiag_J](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L2084) | 2084 |
+| [QuantumOperatorLayer.drainWitnessOp_mul_pinch_trace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L2121) | 2121 |
+| [QuantumOperatorLayer.drainWitnessOp_sq_isPosSemidef](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L2149) | 2149 |
+| [QuantumOperatorLayer.drainWitnessOp_abs_trace_le_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L2290) | 2290 |
+| [QuantumOperatorLayer.commutant_drain_blind_to_local](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L2344) | 2344 |
+| [QuantumOperatorLayer.densityState_entry_norm_le_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L2465) | 2465 |
+| [QuantumOperatorLayer.obsA_le_scale](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L2573) | 2573 |
+| [QuantumOperatorLayer.obsA'_le_scale](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L2598) | 2598 |
+| [QuantumOperatorLayer.drawExt_le_scale](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L2623) | 2623 |
+| [QuantumOperatorLayer.widening_subalgebra_heals_blindness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L2644) | 2644 |
+| [QuantumOperatorLayer.twoSector_card_eq_eight](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L2808) | 2808 |
+| [QuantumOperatorLayer.twoSector_center_nontrivial](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L2812) | 2812 |
+| [QuantumOperatorLayer.twoSector_local_noncommutative](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L2834) | 2834 |
+| [QuantumOperatorLayer.unitLocal_le_commutant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L2873) | 2873 |
+| [QuantumOperatorLayer.unitLocal_center_eq_local](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L2883) | 2883 |
+| [QuantumOperatorLayer.unitLocal_commutative](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L2889) | 2889 |
+| [QuantumOperatorLayer.unitLocal_condExp_eq_center](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L2903) | 2903 |
+| [QuantumOperatorLayer.unitUnit_full_classical](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L2918) | 2918 |
+
+Definitions and types:
+
+- `abbrev` [QuantumOperatorLayer.SectorIdx](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L44) (L44)
+- `def` [QuantumOperatorLayer.IsLocalMatrix](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L49) (L49)
+- `def` [QuantumOperatorLayer.localSubalgebra](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L56) (L56)
+- `def` [QuantumOperatorLayer.localOpEntry](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L172) (L172)
+- `def` [QuantumOperatorLayer.localOp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L179) (L179)
+- `def` [QuantumOperatorLayer.IsCommutantMatrix](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L229) (L229)
+- `def` [QuantumOperatorLayer.commutantSubalgebra](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L236) (L236)
+- `def` [QuantumOperatorLayer.commutantOpEntry](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L352) (L352)
+- `def` [QuantumOperatorLayer.commutantOp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L359) (L359)
+- `def` [QuantumOperatorLayer.localElem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L408) (L408)
+- `def` [QuantumOperatorLayer.commutantElem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L450) (L450)
+- `def` [QuantumOperatorLayer.centralProj](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L492) (L492)
+- `def` [QuantumOperatorLayer.centerOp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L594) (L594)
+- `def` [QuantumOperatorLayer.centerAlgebra](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L625) (L625)
+- `def` [QuantumOperatorLayer.centerLinearEquiv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L966) (L966)
+- `def` [QuantumOperatorLayer.condExpKraus](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L1004) (L1004)
+- `def` [QuantumOperatorLayer.condExpChannel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L1063) (L1063)
+- `def` [QuantumOperatorLayer.commutantCondExpKraus](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L1338) (L1338)
+- `def` [QuantumOperatorLayer.commutantCondExpChannel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L1397) (L1397)
+- `def` [QuantumOperatorLayer.edgeLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L1651) (L1651)
+- `abbrev` [QuantumOperatorLayer.QState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L1763) (L1763)
+- `abbrev` [QuantumOperatorLayer.IntA](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L1769) (L1769)
+- `abbrev` [QuantumOperatorLayer.ObsA](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L1773) (L1773)
+- `abbrev` [QuantumOperatorLayer.DistA](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L1777) (L1777)
+- `abbrev` [QuantumOperatorLayer.IntA'](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L1784) (L1784)
+- `abbrev` [QuantumOperatorLayer.ObsA'](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L1788) (L1788)
+- `abbrev` [QuantumOperatorLayer.DistA'](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L1792) (L1792)
+- `def` [QuantumOperatorLayer.obsA](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L1799) (L1799)
+- `def` [QuantumOperatorLayer.obsA'](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L1816) (L1816)
+- `def` [QuantumOperatorLayer.inducedLocalComponent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L1834) (L1834)
+- `def` [QuantumOperatorLayer.inducedCommutantComponent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L1851) (L1851)
+- `def` [QuantumOperatorLayer.composedSubalgebraComponent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L1868) (L1868)
+- `def` [QuantumOperatorLayer.drainWitnessOp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L1965) (L1965)
+- `def` [QuantumOperatorLayer.commutantPinchChannel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L2022) (L2022)
+- `def` [QuantumOperatorLayer.drainWitnessState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L2302) (L2302)
+- `def` [QuantumOperatorLayer.widenedLocalComponent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L2446) (L2446)
+
+</details>
+
 <a id="module-89709f49ef41"></a>
 
 <details>

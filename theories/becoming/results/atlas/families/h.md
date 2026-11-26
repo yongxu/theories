@@ -10,7 +10,7 @@ The atlas's views: [the atlas](../ATLAS.md) · [the premise ledger](../PREMISES.
 
 The account's dynamics (attractors, locks, drains, absorptions, cycles, closures and kept regions), each with the records and declarations that state it. The atlas is a curated layer beside the records ([vocabulary](../vocabulary.json), [entries](../entries)); it creates no result and strengthens no proof. It adds nothing to how far anything has been seen: an entry shows each of its records' status and kind as the record says, never merged into one scale, and an entry with no record says whether it is argued, conjectured, a reading or open, and cites where. Hypotheses are quoted from the records by their place in the record's list, counted from 1. The atlas maps dynamics: how what one opens or closes ranks is [chapter 7's question](../../../chapters/07-SIGNIFICANCE.md), where widening and narrowing are more and less future, not good and evil, so no entry marks a dynamic good or bad, and what one does to what lies beyond its couplings is under *Beyond its couplings*. The lines on uses between proofs, last in an entry's section, are no part of the curated layer: they are computed at each render from what Lean printed of its proof terms and from the declarations the entries list, and typed by no one; they too create no result.
 
-60 of the atlas's 239 dynamics. A catalogue to look things up in, not to read through: the table is its index, and an entry's section holds the rest.
+61 of the atlas's 240 dynamics. A catalogue to look things up in, not to read through: the table is its index, and an entry's section holds the rest.
 
 | Dynamic | Records | Base | How far seen | Exits | Open |
 |---|---|---|---|---:|---:|
@@ -74,6 +74,7 @@ The account's dynamics (attractors, locks, drains, absorptions, cycles, closures
 | [Joint continuation of finite-horizon local plans and serialization stock repair](#joint-plan-composition) | [joint-plan-composition](../../records/joint-plan-composition.md), [finite-continuation-plans](../../records/finite-continuation-plans.md) | any process | recorded-checked (theorem); recorded-checked (theorem) | 1 | 0 |
 | [Developmental bond association sharing a founder](#groups-formed-by-bonds-share-a-founder) | [groups-formed-by-bonds-share-a-founder](../../records/groups-formed-by-bonds-share-a-founder.md) | periphery | recorded-checked (theorem) | 1 | 0 |
 | [Stronger arrangement formed by reconfiguration and bounded reconstruction](#stronger-arrangement-formed-by-reconfiguration) | [stronger-arrangement-formed-by-reconfiguration](../../records/stronger-arrangement-formed-by-reconfiguration.md) | periphery | recorded-checked (theorem) | 1 | 0 |
+| [Non-commutative operator-algebra blindness, subalgebra edge modes, Bell separation, and Petz recovery](#quantum-operator-layer-three-layer-architecture) | [quantum-operator-layer-three-layer-architecture](../../records/quantum-operator-layer-three-layer-architecture.md) | periphery | recorded-checked (theorem) | 2 | 1 |
 
 <a id="generation-and-degeneration-at-two-grains"></a>
 ### Generation, keeping and degeneration at two grains (生成、守、退化)
@@ -2588,6 +2589,34 @@ The account's dynamics (attractors, locks, drains, absorptions, cycles, closures
 - **Open.** None.
 - **Beyond its couplings.** Not stated.
 - **Sources.** [stronger-arrangement-formed-by-reconfiguration.md#laws--规律](../../records/stronger-arrangement-formed-by-reconfiguration.md#laws--规律)
+- **Uses between proofs.** Not read: this entry lists no theorem of the print, so no line can be computed for it ([what a line of this kind says, and what it does not](../TERRAIN.md#uses-between-proofs)).
+
+<a id="quantum-operator-layer-three-layer-architecture"></a>
+### Non-commutative operator-algebra blindness, subalgebra edge modes, Bell separation, and Petz recovery
+
+- **Mechanism.** AI-written entry from verified record (Mathlib Tier B #19 QuantumOperatorLayer). Extends open composition, observational blindness, and turning-margin bounds from deterministic relations and classical Markov kernels to finite-dimensional Type I von Neumann subalgebras and CPTP channels, while recovering ObservationalFidelity, OpenComposition, OplaxHistory, and PacedStock under commutative subalgebras.
+- **Base.** periphery
+- **How far seen.** [quantum-operator-layer-three-layer-architecture](../../records/quantum-operator-layer-three-layer-architecture.md) recorded-checked (theorem)
+- **Declarations.** `QuantumOperatorLayer.pauli_xz_no_joint_povm`, `QuantumOperatorLayer.luders_nondisturb_iff_commute`, `QuantumOperatorLayer.robertson_uncertainty`, `QuantumOperatorLayer.typeI_commutant_eq`, `QuantumOperatorLayer.typeI_double_commutant`, `QuantumOperatorLayer.typeI_center_eq_span_centralProj`, `QuantumOperatorLayer.composedSubalgebraComponent`, `QuantumOperatorLayer.commutant_drain_blind_to_local`, `QuantumOperatorLayer.widening_subalgebra_heals_blindness`, `QuantumOperatorLayer.bell_local_marginals_blind_and_global_orthogonal`, `QuantumOperatorLayer.bell_chsh_eq_two_sqrt_two`, `QuantumOperatorLayer.three_layer_blindness_separation`, `QuantumOperatorLayer.petz_is_cptp`, `QuantumOperatorLayer.barnum_knill_petz_bound`, `QuantumOperatorLayer.chi2_data_processing`, `QuantumOperatorLayer.traceNorm_sq_le_chi2`, `QuantumOperatorLayer.diagState_traceDist_eq_tvDist`, `QuantumOperatorLayer.petz_specializes_to_bayes_any`, `QuantumOperatorLayer.three_layer_operator_synthesis`
+- **Hypotheses, quoted from the records.**
+  - [quantum-operator-layer-three-layer-architecture](../../records/quantum-operator-layer-three-layer-architecture.md), hypothesis 1: Lean v4.30.0-rc2 Mathlib periphery package (#19, pinned to Mathlib ea11ccc0c5c7c4c562742e918fe2e0b2814a58aa) using standard axioms [Classical.choice, Quot.sound, propext] across 7 modules (500 declarations, 371 theorems), downstream of frozen Tier A (Becoming.OpenComposition, Becoming.OplaxHistory, Becoming.PacedStock) and Tier B ObservationalFidelity.
+  - [quantum-operator-layer-three-layer-architecture](../../records/quantum-operator-layer-three-layer-architecture.md), hypothesis 2: Finite-dimensional Hilbert/matrix spaces (M_n(C) and direct sums of Type I sectors), finite Kraus families satisfying sum K_k^dagger K_k = 1, and strictly positive reference/target density matrices (IsPosDef) where Petz inverse square roots or chi^2_1 inverses appear.
+- **Premises, by law.** Every hypothesis its statement binds, and premises it takes another way: [how the lists are read](../PREMISES.md).
+  - `QuantumOperatorLayer.luders_nondisturb_iff_commute`: [finite-dimensional Type I matrix algebra, CPTP Kraus normalization, and positive-definite reference state](../premises/h.md#qol-finite-type1-posdef)
+  - `QuantumOperatorLayer.typeI_center_eq_span_centralProj`: [finite-dimensional Type I matrix algebra, CPTP Kraus normalization, and positive-definite reference state](../premises/h.md#qol-finite-type1-posdef)
+  - `QuantumOperatorLayer.bell_local_marginals_blind_and_global_orthogonal`: [finite-dimensional Type I matrix algebra, CPTP Kraus normalization, and positive-definite reference state](../premises/h.md#qol-finite-type1-posdef)
+  - `QuantumOperatorLayer.barnum_knill_petz_bound`: [finite-dimensional Type I matrix algebra, CPTP Kraus normalization, and positive-definite reference state](../premises/h.md#qol-finite-type1-posdef)
+  - `QuantumOperatorLayer.three_layer_operator_synthesis`: [finite-dimensional Type I matrix algebra, CPTP Kraus normalization, and positive-definite reference state](../premises/h.md#qol-finite-type1-posdef)
+- **Forbids.** Claiming naive non-commutative Pinsker-Petz (0.5*||rho - R(Phi(rho))||_1^2 <= Delta D, refuted on 2x2 Z-dephasing: 0.379793 > 0.357628), claiming JRS rotated Petz / Umegaki DPI (deferred), or treating classical neural networks as physically quantum without Rule 2 empirical checks.
+- **Exits.**
+  - To [Query-image TV blindness floor, multi-query separation, and three-regime error contrast](d.md#observational-fidelity-and-multi-regime-error): exact, by `QuantumOperatorLayer.diagState_traceDist_eq_tvDist`. Its edge: Diagonal/commutative subalgebras recover ObservationalFidelity.tvDist, Pearson chi^2, pushKernel, Bayes recovery, and CHSH <= 2.. Records: [quantum-operator-layer-three-layer-architecture](../../records/quantum-operator-layer-three-layer-architecture.md) recorded-checked (theorem). ([quantum-operator-layer-three-layer-architecture.md#laws--规律](../../records/quantum-operator-layer-three-layer-architecture.md#laws--规律))
+  - To [Open-interface composition, boundary hiding, structural replacement, and laxity (开放接口组合、边界隐藏、异构替换与松弛仿真)](#open-interface-composition-and-replacement): sufficient, by `QuantumOperatorLayer.composedSubalgebraComponent`. Its edge: Type I subalgebra center Z(A) = A cap A_prime induces boundary edgeLaw and glues OpenComposition.OpenComponents endogenously.. Records: [quantum-operator-layer-three-layer-architecture](../../records/quantum-operator-layer-three-layer-architecture.md) recorded-checked (theorem). ([quantum-operator-layer-three-layer-architecture.md#laws--规律](../../records/quantum-operator-layer-three-layer-architecture.md#laws--规律))
+- **Transitions.** None.
+- **Tests.** None.
+- **Open.**
+  - JRS rotated Petz universal recovery and general matrix-logarithm Umegaki DPI (4.0b) remain deferred pending Mathlib Lieb/CFC support; infinite-dimensional Type II/III factors remain out of scope. ([quantum-operator-layer-three-layer-architecture.md#does-not-show--未表明](../../records/quantum-operator-layer-three-layer-architecture.md#does-not-show--未表明))
+- **Beyond its couplings.** Mathlib v4.30.0-rc2 finite-dimensional non-commutative operator-algebra layer (#19) extending the two-layer map to three nested semantic layers.
+- **Sources.** [quantum-operator-layer-three-layer-architecture.md#laws--规律](../../records/quantum-operator-layer-three-layer-architecture.md#laws--规律)
 - **Uses between proofs.** Not read: this entry lists no theorem of the print, so no line can be computed for it ([what a line of this kind says, and what it does not](../TERRAIN.md#uses-between-proofs)).
 
 [The atlas](../ATLAS.md), with every family's index. Families: [A](a.md), [B](b.md), [C](c.md), [D](d.md), [E](e.md), [F](f.md), [G](g.md), **H**.

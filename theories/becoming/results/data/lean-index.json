@@ -20,22 +20,22 @@
     "classification": "Path-based documentary roles; working-source is not a claim of accepted, complete, canonical or checked status. A file containing only #print axioms and no inventoried named declarations is an audit-driver."
   },
   "statistics": {
-    "lean_paths": 2410,
-    "distinct_byte_contents": 2002,
+    "lean_paths": 2417,
+    "distinct_byte_contents": 2009,
     "byte_identical_duplicate_groups": 139,
     "roles": {
       "audit-driver": 13,
       "development-attempt": 1305,
       "historical-draft": 3,
       "imported-archive": 23,
-      "working-source": 1066
+      "working-source": 1073
     },
-    "working_named_theorem_lemma_occurrences": 34903,
-    "working_explicit_named_declaration_occurrences": 51987,
+    "working_named_theorem_lemma_occurrences": 35274,
+    "working_explicit_named_declaration_occurrences": 52487,
     "working_groups": {
       "abstraction": 45,
       "becoming-core": 426,
-      "becoming-periphery": 18,
+      "becoming-periphery": 25,
       "becoming-ring": 18,
       "concern": 15,
       "core": 149,
@@ -19607,6 +19607,73 @@
         "theories/becoming/ALIGNMENT-FOUNDATION.md",
         "theories/becoming/ALIGNMENT-FOUNDATION.zh.md"
       ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer.lean",
+      "sha256": "db812d61670d8feda7a608bf891746d7295dff9451d88a5746849bc3e0c54ec0",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "RESULTS.md",
+        "theories/becoming/ALIGNMENT-FOUNDATION.md",
+        "theories/becoming/ALIGNMENT-FOUNDATION.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean",
+      "sha256": "b8f2a6cf12a56963f8ed2bfe303f35ee1e1708ba70735fe495a8fd7b6e35902c",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean",
+      "sha256": "64a32b86903d53c7e0cdffc1548829b6867e8b99fede7dbb7b59f24b0b21f8b3",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PetzRecovery.lean",
+      "sha256": "ff715c095eaa0365cb5d45c758a8846a18a67cad3aa955e4c5a97e6fba308179",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumCommutativeBridge.lean",
+      "sha256": "6e1e6822399e3cf447c3a34dc2173f63a0e9505372995b57800fea7696eb883a",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean",
+      "sha256": "7bc7383f7e744dc158aeea343433a35b11fe049b3412ef58108fe6ff48468746",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean",
+      "sha256": "082ee51e6a78610bd1f487728cd375e3f280c3c51f3a66a0471069b2517340f6",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
       "proof_status": "not_assessed_by_catalogue"
     },
     {
@@ -39391,6 +39458,722 @@
       "declaration_counts": {
         "def": 3,
         "theorem": 11
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "082ee51e6a78610bd1f487728cd375e3f280c3c51f3a66a0471069b2517340f6": {
+      "byte_size": 157962,
+      "line_count": 2933,
+      "imports": [
+        "QuantumOperatorLayer.QuantumOperatorBase",
+        "Becoming.OpenComposition",
+        "ObservationalFidelity",
+        "Mathlib.Algebra.Order.Floor.Defs",
+        "Mathlib.Algebra.Order.Floor.Ring"
+      ],
+      "declarations": [
+        {
+          "kind": "abbrev",
+          "name": "SectorIdx",
+          "qualified_name_hint": "QuantumOperatorLayer.SectorIdx",
+          "line": 44
+        },
+        {
+          "kind": "def",
+          "name": "IsLocalMatrix",
+          "qualified_name_hint": "QuantumOperatorLayer.IsLocalMatrix",
+          "line": 49
+        },
+        {
+          "kind": "def",
+          "name": "localSubalgebra",
+          "qualified_name_hint": "QuantumOperatorLayer.localSubalgebra",
+          "line": 56
+        },
+        {
+          "kind": "def",
+          "name": "localOpEntry",
+          "qualified_name_hint": "QuantumOperatorLayer.localOpEntry",
+          "line": 172
+        },
+        {
+          "kind": "def",
+          "name": "localOp",
+          "qualified_name_hint": "QuantumOperatorLayer.localOp",
+          "line": 179
+        },
+        {
+          "kind": "theorem",
+          "name": "localOp_apply_same",
+          "qualified_name_hint": "QuantumOperatorLayer.localOp_apply_same",
+          "line": 183
+        },
+        {
+          "kind": "theorem",
+          "name": "localOp_apply_ne",
+          "qualified_name_hint": "QuantumOperatorLayer.localOp_apply_ne",
+          "line": 188
+        },
+        {
+          "kind": "theorem",
+          "name": "localOp_mem",
+          "qualified_name_hint": "QuantumOperatorLayer.localOp_mem",
+          "line": 194
+        },
+        {
+          "kind": "theorem",
+          "name": "mem_localSubalgebra_iff_exists_localOp",
+          "qualified_name_hint": "QuantumOperatorLayer.mem_localSubalgebra_iff_exists_localOp",
+          "line": 204
+        },
+        {
+          "kind": "def",
+          "name": "IsCommutantMatrix",
+          "qualified_name_hint": "QuantumOperatorLayer.IsCommutantMatrix",
+          "line": 229
+        },
+        {
+          "kind": "def",
+          "name": "commutantSubalgebra",
+          "qualified_name_hint": "QuantumOperatorLayer.commutantSubalgebra",
+          "line": 236
+        },
+        {
+          "kind": "def",
+          "name": "commutantOpEntry",
+          "qualified_name_hint": "QuantumOperatorLayer.commutantOpEntry",
+          "line": 352
+        },
+        {
+          "kind": "def",
+          "name": "commutantOp",
+          "qualified_name_hint": "QuantumOperatorLayer.commutantOp",
+          "line": 359
+        },
+        {
+          "kind": "theorem",
+          "name": "commutantOp_apply_same",
+          "qualified_name_hint": "QuantumOperatorLayer.commutantOp_apply_same",
+          "line": 363
+        },
+        {
+          "kind": "theorem",
+          "name": "commutantOp_apply_ne",
+          "qualified_name_hint": "QuantumOperatorLayer.commutantOp_apply_ne",
+          "line": 368
+        },
+        {
+          "kind": "theorem",
+          "name": "commutantOp_mem",
+          "qualified_name_hint": "QuantumOperatorLayer.commutantOp_mem",
+          "line": 374
+        },
+        {
+          "kind": "theorem",
+          "name": "mem_commutantSubalgebra_iff_exists_commutantOp",
+          "qualified_name_hint": "QuantumOperatorLayer.mem_commutantSubalgebra_iff_exists_commutantOp",
+          "line": 384
+        },
+        {
+          "kind": "def",
+          "name": "localElem",
+          "qualified_name_hint": "QuantumOperatorLayer.localElem",
+          "line": 408
+        },
+        {
+          "kind": "theorem",
+          "name": "localElem_mem",
+          "qualified_name_hint": "QuantumOperatorLayer.localElem_mem",
+          "line": 415
+        },
+        {
+          "kind": "theorem",
+          "name": "localElem_apply_same",
+          "qualified_name_hint": "QuantumOperatorLayer.localElem_apply_same",
+          "line": 421
+        },
+        {
+          "kind": "theorem",
+          "name": "localElem_apply_ne_left",
+          "qualified_name_hint": "QuantumOperatorLayer.localElem_apply_ne_left",
+          "line": 429
+        },
+        {
+          "kind": "theorem",
+          "name": "localElem_apply_ne_right",
+          "qualified_name_hint": "QuantumOperatorLayer.localElem_apply_ne_right",
+          "line": 439
+        },
+        {
+          "kind": "def",
+          "name": "commutantElem",
+          "qualified_name_hint": "QuantumOperatorLayer.commutantElem",
+          "line": 450
+        },
+        {
+          "kind": "theorem",
+          "name": "commutantElem_mem",
+          "qualified_name_hint": "QuantumOperatorLayer.commutantElem_mem",
+          "line": 457
+        },
+        {
+          "kind": "theorem",
+          "name": "commutantElem_apply_same",
+          "qualified_name_hint": "QuantumOperatorLayer.commutantElem_apply_same",
+          "line": 463
+        },
+        {
+          "kind": "theorem",
+          "name": "commutantElem_apply_ne_left",
+          "qualified_name_hint": "QuantumOperatorLayer.commutantElem_apply_ne_left",
+          "line": 471
+        },
+        {
+          "kind": "theorem",
+          "name": "commutantElem_apply_ne_right",
+          "qualified_name_hint": "QuantumOperatorLayer.commutantElem_apply_ne_right",
+          "line": 481
+        },
+        {
+          "kind": "def",
+          "name": "centralProj",
+          "qualified_name_hint": "QuantumOperatorLayer.centralProj",
+          "line": 492
+        },
+        {
+          "kind": "theorem",
+          "name": "centralProj_isStarProjection",
+          "qualified_name_hint": "QuantumOperatorLayer.centralProj_isStarProjection",
+          "line": 497
+        },
+        {
+          "kind": "theorem",
+          "name": "centralProj_isOrthoProjFamily",
+          "qualified_name_hint": "QuantumOperatorLayer.centralProj_isOrthoProjFamily",
+          "line": 509
+        },
+        {
+          "kind": "theorem",
+          "name": "centralProj_mem_local",
+          "qualified_name_hint": "QuantumOperatorLayer.centralProj_mem_local",
+          "line": 537
+        },
+        {
+          "kind": "theorem",
+          "name": "centralProj_mem_commutant",
+          "qualified_name_hint": "QuantumOperatorLayer.centralProj_mem_commutant",
+          "line": 565
+        },
+        {
+          "kind": "def",
+          "name": "centerOp",
+          "qualified_name_hint": "QuantumOperatorLayer.centerOp",
+          "line": 594
+        },
+        {
+          "kind": "theorem",
+          "name": "centerOp_eq_diagonal",
+          "qualified_name_hint": "QuantumOperatorLayer.centerOp_eq_diagonal",
+          "line": 599
+        },
+        {
+          "kind": "theorem",
+          "name": "centerOp_injective",
+          "qualified_name_hint": "QuantumOperatorLayer.centerOp_injective",
+          "line": 613
+        },
+        {
+          "kind": "def",
+          "name": "centerAlgebra",
+          "qualified_name_hint": "QuantumOperatorLayer.centerAlgebra",
+          "line": 625
+        },
+        {
+          "kind": "theorem",
+          "name": "typeI_commutant_eq",
+          "qualified_name_hint": "QuantumOperatorLayer.typeI_commutant_eq",
+          "line": 664
+        },
+        {
+          "kind": "theorem",
+          "name": "typeI_double_commutant",
+          "qualified_name_hint": "QuantumOperatorLayer.typeI_double_commutant",
+          "line": 814
+        },
+        {
+          "kind": "theorem",
+          "name": "typeI_center_eq_span_centralProj",
+          "qualified_name_hint": "QuantumOperatorLayer.typeI_center_eq_span_centralProj",
+          "line": 915
+        },
+        {
+          "kind": "def",
+          "name": "centerLinearEquiv",
+          "qualified_name_hint": "QuantumOperatorLayer.centerLinearEquiv",
+          "line": 966
+        },
+        {
+          "kind": "theorem",
+          "name": "center_finrank_eq",
+          "qualified_name_hint": "QuantumOperatorLayer.center_finrank_eq",
+          "line": 995
+        },
+        {
+          "kind": "def",
+          "name": "condExpKraus",
+          "qualified_name_hint": "QuantumOperatorLayer.condExpKraus",
+          "line": 1004
+        },
+        {
+          "kind": "theorem",
+          "name": "condExpKraus_apply_same",
+          "qualified_name_hint": "QuantumOperatorLayer.condExpKraus_apply_same",
+          "line": 1017
+        },
+        {
+          "kind": "theorem",
+          "name": "condExpKraus_apply_ne_left",
+          "qualified_name_hint": "QuantumOperatorLayer.condExpKraus_apply_ne_left",
+          "line": 1026
+        },
+        {
+          "kind": "theorem",
+          "name": "condExpKraus_apply_ne_right",
+          "qualified_name_hint": "QuantumOperatorLayer.condExpKraus_apply_ne_right",
+          "line": 1033
+        },
+        {
+          "kind": "theorem",
+          "name": "condExpKraus_conjTranspose",
+          "qualified_name_hint": "QuantumOperatorLayer.condExpKraus_conjTranspose",
+          "line": 1040
+        },
+        {
+          "kind": "def",
+          "name": "condExpChannel",
+          "qualified_name_hint": "QuantumOperatorLayer.condExpChannel",
+          "line": 1063
+        },
+        {
+          "kind": "theorem",
+          "name": "condExpChannel_apply_eq",
+          "qualified_name_hint": "QuantumOperatorLayer.condExpChannel_apply_eq",
+          "line": 1147
+        },
+        {
+          "kind": "theorem",
+          "name": "condExpChannel_apply_mem",
+          "qualified_name_hint": "QuantumOperatorLayer.condExpChannel_apply_mem",
+          "line": 1254
+        },
+        {
+          "kind": "theorem",
+          "name": "condExpChannel_apply_eq_self",
+          "qualified_name_hint": "QuantumOperatorLayer.condExpChannel_apply_eq_self",
+          "line": 1262
+        },
+        {
+          "kind": "theorem",
+          "name": "condExpChannel_idempotent",
+          "qualified_name_hint": "QuantumOperatorLayer.condExpChannel_idempotent",
+          "line": 1287
+        },
+        {
+          "kind": "theorem",
+          "name": "condExpChannel_adjoint_eq_apply",
+          "qualified_name_hint": "QuantumOperatorLayer.condExpChannel_adjoint_eq_apply",
+          "line": 1294
+        },
+        {
+          "kind": "theorem",
+          "name": "condExpChannel_adjoint_eq_self",
+          "qualified_name_hint": "QuantumOperatorLayer.condExpChannel_adjoint_eq_self",
+          "line": 1309
+        },
+        {
+          "kind": "theorem",
+          "name": "condExpChannel_preserves_expectation",
+          "qualified_name_hint": "QuantumOperatorLayer.condExpChannel_preserves_expectation",
+          "line": 1317
+        },
+        {
+          "kind": "theorem",
+          "name": "condExp_is_cptp_projection",
+          "qualified_name_hint": "QuantumOperatorLayer.condExp_is_cptp_projection",
+          "line": 1327
+        },
+        {
+          "kind": "def",
+          "name": "commutantCondExpKraus",
+          "qualified_name_hint": "QuantumOperatorLayer.commutantCondExpKraus",
+          "line": 1338
+        },
+        {
+          "kind": "theorem",
+          "name": "commutantCondExpKraus_apply_same",
+          "qualified_name_hint": "QuantumOperatorLayer.commutantCondExpKraus_apply_same",
+          "line": 1351
+        },
+        {
+          "kind": "theorem",
+          "name": "commutantCondExpKraus_apply_ne_left",
+          "qualified_name_hint": "QuantumOperatorLayer.commutantCondExpKraus_apply_ne_left",
+          "line": 1360
+        },
+        {
+          "kind": "theorem",
+          "name": "commutantCondExpKraus_apply_ne_right",
+          "qualified_name_hint": "QuantumOperatorLayer.commutantCondExpKraus_apply_ne_right",
+          "line": 1367
+        },
+        {
+          "kind": "theorem",
+          "name": "commutantCondExpKraus_conjTranspose",
+          "qualified_name_hint": "QuantumOperatorLayer.commutantCondExpKraus_conjTranspose",
+          "line": 1374
+        },
+        {
+          "kind": "def",
+          "name": "commutantCondExpChannel",
+          "qualified_name_hint": "QuantumOperatorLayer.commutantCondExpChannel",
+          "line": 1397
+        },
+        {
+          "kind": "theorem",
+          "name": "commutantCondExpChannel_apply_eq",
+          "qualified_name_hint": "QuantumOperatorLayer.commutantCondExpChannel_apply_eq",
+          "line": 1477
+        },
+        {
+          "kind": "theorem",
+          "name": "commutantCondExpChannel_apply_mem",
+          "qualified_name_hint": "QuantumOperatorLayer.commutantCondExpChannel_apply_mem",
+          "line": 1584
+        },
+        {
+          "kind": "theorem",
+          "name": "commutantCondExpChannel_apply_eq_self",
+          "qualified_name_hint": "QuantumOperatorLayer.commutantCondExpChannel_apply_eq_self",
+          "line": 1592
+        },
+        {
+          "kind": "theorem",
+          "name": "commutantCondExpChannel_idempotent",
+          "qualified_name_hint": "QuantumOperatorLayer.commutantCondExpChannel_idempotent",
+          "line": 1617
+        },
+        {
+          "kind": "theorem",
+          "name": "commutantCondExpChannel_adjoint_eq_apply",
+          "qualified_name_hint": "QuantumOperatorLayer.commutantCondExpChannel_adjoint_eq_apply",
+          "line": 1625
+        },
+        {
+          "kind": "theorem",
+          "name": "commutantCondExpChannel_preserves_expectation",
+          "qualified_name_hint": "QuantumOperatorLayer.commutantCondExpChannel_preserves_expectation",
+          "line": 1640
+        },
+        {
+          "kind": "def",
+          "name": "edgeLaw",
+          "qualified_name_hint": "QuantumOperatorLayer.edgeLaw",
+          "line": 1651
+        },
+        {
+          "kind": "theorem",
+          "name": "edgeLaw_condExp_eq",
+          "qualified_name_hint": "QuantumOperatorLayer.edgeLaw_condExp_eq",
+          "line": 1662
+        },
+        {
+          "kind": "theorem",
+          "name": "edgeLaw_commutantCondExp_eq",
+          "qualified_name_hint": "QuantumOperatorLayer.edgeLaw_commutantCondExp_eq",
+          "line": 1672
+        },
+        {
+          "kind": "theorem",
+          "name": "centralProj_mul_trace_eq",
+          "qualified_name_hint": "QuantumOperatorLayer.centralProj_mul_trace_eq",
+          "line": 1682
+        },
+        {
+          "kind": "theorem",
+          "name": "centralProj_mul_trace_eq_sum",
+          "qualified_name_hint": "QuantumOperatorLayer.centralProj_mul_trace_eq_sum",
+          "line": 1691
+        },
+        {
+          "kind": "theorem",
+          "name": "center_expectation_eq_edgeLaw",
+          "qualified_name_hint": "QuantumOperatorLayer.center_expectation_eq_edgeLaw",
+          "line": 1708
+        },
+        {
+          "kind": "theorem",
+          "name": "condExp_commutantCondExp_eq_center",
+          "qualified_name_hint": "QuantumOperatorLayer.condExp_commutantCondExp_eq_center",
+          "line": 1720
+        },
+        {
+          "kind": "abbrev",
+          "name": "QState",
+          "qualified_name_hint": "QuantumOperatorLayer.QState",
+          "line": 1763
+        },
+        {
+          "kind": "abbrev",
+          "name": "IntA",
+          "qualified_name_hint": "QuantumOperatorLayer.IntA",
+          "line": 1769
+        },
+        {
+          "kind": "abbrev",
+          "name": "ObsA",
+          "qualified_name_hint": "QuantumOperatorLayer.ObsA",
+          "line": 1773
+        },
+        {
+          "kind": "abbrev",
+          "name": "DistA",
+          "qualified_name_hint": "QuantumOperatorLayer.DistA",
+          "line": 1777
+        },
+        {
+          "kind": "abbrev",
+          "name": "IntA'",
+          "qualified_name_hint": "QuantumOperatorLayer.IntA'",
+          "line": 1784
+        },
+        {
+          "kind": "abbrev",
+          "name": "ObsA'",
+          "qualified_name_hint": "QuantumOperatorLayer.ObsA'",
+          "line": 1788
+        },
+        {
+          "kind": "abbrev",
+          "name": "DistA'",
+          "qualified_name_hint": "QuantumOperatorLayer.DistA'",
+          "line": 1792
+        },
+        {
+          "kind": "def",
+          "name": "obsA",
+          "qualified_name_hint": "QuantumOperatorLayer.obsA",
+          "line": 1799
+        },
+        {
+          "kind": "theorem",
+          "name": "obsA_indep_j",
+          "qualified_name_hint": "QuantumOperatorLayer.obsA_indep_j",
+          "line": 1806
+        },
+        {
+          "kind": "def",
+          "name": "obsA'",
+          "qualified_name_hint": "QuantumOperatorLayer.obsA'",
+          "line": 1816
+        },
+        {
+          "kind": "theorem",
+          "name": "obsA'_indep_i",
+          "qualified_name_hint": "QuantumOperatorLayer.obsA'_indep_i",
+          "line": 1823
+        },
+        {
+          "kind": "def",
+          "name": "inducedLocalComponent",
+          "qualified_name_hint": "QuantumOperatorLayer.inducedLocalComponent",
+          "line": 1834
+        },
+        {
+          "kind": "def",
+          "name": "inducedCommutantComponent",
+          "qualified_name_hint": "QuantumOperatorLayer.inducedCommutantComponent",
+          "line": 1851
+        },
+        {
+          "kind": "def",
+          "name": "composedSubalgebraComponent",
+          "qualified_name_hint": "QuantumOperatorLayer.composedSubalgebraComponent",
+          "line": 1868
+        },
+        {
+          "kind": "theorem",
+          "name": "commutantChannel_preserves_local",
+          "qualified_name_hint": "QuantumOperatorLayer.commutantChannel_preserves_local",
+          "line": 1883
+        },
+        {
+          "kind": "def",
+          "name": "drainWitnessOp",
+          "qualified_name_hint": "QuantumOperatorLayer.drainWitnessOp",
+          "line": 1965
+        },
+        {
+          "kind": "theorem",
+          "name": "drainWitnessOp_mem_commutant",
+          "qualified_name_hint": "QuantumOperatorLayer.drainWitnessOp_mem_commutant",
+          "line": 1970
+        },
+        {
+          "kind": "theorem",
+          "name": "commutantElem_conjTranspose",
+          "qualified_name_hint": "QuantumOperatorLayer.commutantElem_conjTranspose",
+          "line": 1977
+        },
+        {
+          "kind": "theorem",
+          "name": "drainWitnessOp_isHermitian",
+          "qualified_name_hint": "QuantumOperatorLayer.drainWitnessOp_isHermitian",
+          "line": 1996
+        },
+        {
+          "kind": "theorem",
+          "name": "drainWitnessOp_not_mem_center",
+          "qualified_name_hint": "QuantumOperatorLayer.drainWitnessOp_not_mem_center",
+          "line": 2004
+        },
+        {
+          "kind": "def",
+          "name": "commutantPinchChannel",
+          "qualified_name_hint": "QuantumOperatorLayer.commutantPinchChannel",
+          "line": 2022
+        },
+        {
+          "kind": "theorem",
+          "name": "commutantPinchChannel_apply_offDiag_J",
+          "qualified_name_hint": "QuantumOperatorLayer.commutantPinchChannel_apply_offDiag_J",
+          "line": 2084
+        },
+        {
+          "kind": "theorem",
+          "name": "drainWitnessOp_mul_pinch_trace",
+          "qualified_name_hint": "QuantumOperatorLayer.drainWitnessOp_mul_pinch_trace",
+          "line": 2121
+        },
+        {
+          "kind": "theorem",
+          "name": "drainWitnessOp_sq_isPosSemidef",
+          "qualified_name_hint": "QuantumOperatorLayer.drainWitnessOp_sq_isPosSemidef",
+          "line": 2149
+        },
+        {
+          "kind": "theorem",
+          "name": "drainWitnessOp_abs_trace_le_one",
+          "qualified_name_hint": "QuantumOperatorLayer.drainWitnessOp_abs_trace_le_one",
+          "line": 2290
+        },
+        {
+          "kind": "def",
+          "name": "drainWitnessState",
+          "qualified_name_hint": "QuantumOperatorLayer.drainWitnessState",
+          "line": 2302
+        },
+        {
+          "kind": "theorem",
+          "name": "commutant_drain_blind_to_local",
+          "qualified_name_hint": "QuantumOperatorLayer.commutant_drain_blind_to_local",
+          "line": 2344
+        },
+        {
+          "kind": "def",
+          "name": "widenedLocalComponent",
+          "qualified_name_hint": "QuantumOperatorLayer.widenedLocalComponent",
+          "line": 2446
+        },
+        {
+          "kind": "theorem",
+          "name": "densityState_entry_norm_le_one",
+          "qualified_name_hint": "QuantumOperatorLayer.densityState_entry_norm_le_one",
+          "line": 2465
+        },
+        {
+          "kind": "theorem",
+          "name": "obsA_le_scale",
+          "qualified_name_hint": "QuantumOperatorLayer.obsA_le_scale",
+          "line": 2573
+        },
+        {
+          "kind": "theorem",
+          "name": "obsA'_le_scale",
+          "qualified_name_hint": "QuantumOperatorLayer.obsA'_le_scale",
+          "line": 2598
+        },
+        {
+          "kind": "theorem",
+          "name": "drawExt_le_scale",
+          "qualified_name_hint": "QuantumOperatorLayer.drawExt_le_scale",
+          "line": 2623
+        },
+        {
+          "kind": "theorem",
+          "name": "widening_subalgebra_heals_blindness",
+          "qualified_name_hint": "QuantumOperatorLayer.widening_subalgebra_heals_blindness",
+          "line": 2644
+        },
+        {
+          "kind": "theorem",
+          "name": "twoSector_card_eq_eight",
+          "qualified_name_hint": "QuantumOperatorLayer.twoSector_card_eq_eight",
+          "line": 2808
+        },
+        {
+          "kind": "theorem",
+          "name": "twoSector_center_nontrivial",
+          "qualified_name_hint": "QuantumOperatorLayer.twoSector_center_nontrivial",
+          "line": 2812
+        },
+        {
+          "kind": "theorem",
+          "name": "twoSector_local_noncommutative",
+          "qualified_name_hint": "QuantumOperatorLayer.twoSector_local_noncommutative",
+          "line": 2834
+        },
+        {
+          "kind": "theorem",
+          "name": "unitLocal_le_commutant",
+          "qualified_name_hint": "QuantumOperatorLayer.unitLocal_le_commutant",
+          "line": 2873
+        },
+        {
+          "kind": "theorem",
+          "name": "unitLocal_center_eq_local",
+          "qualified_name_hint": "QuantumOperatorLayer.unitLocal_center_eq_local",
+          "line": 2883
+        },
+        {
+          "kind": "theorem",
+          "name": "unitLocal_commutative",
+          "qualified_name_hint": "QuantumOperatorLayer.unitLocal_commutative",
+          "line": 2889
+        },
+        {
+          "kind": "theorem",
+          "name": "unitLocal_condExp_eq_center",
+          "qualified_name_hint": "QuantumOperatorLayer.unitLocal_condExp_eq_center",
+          "line": 2903
+        },
+        {
+          "kind": "theorem",
+          "name": "unitUnit_full_classical",
+          "qualified_name_hint": "QuantumOperatorLayer.unitUnit_full_classical",
+          "line": 2918
+        }
+      ],
+      "declaration_counts": {
+        "abbrev": 8,
+        "def": 28,
+        "theorem": 79
       },
       "textual_markers": {
         "sorry": [],
@@ -260486,6 +261269,484 @@
       },
       "print_axioms_commands": 0
     },
+    "64a32b86903d53c7e0cdffc1548829b6867e8b99fede7dbb7b59f24b0b21f8b3": {
+      "byte_size": 48299,
+      "line_count": 990,
+      "imports": [
+        "QuantumOperatorLayer.QuantumOperatorBase",
+        "ObservationalFidelity"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "comm",
+          "qualified_name_hint": "QuantumOperatorLayer.comm",
+          "line": 33
+        },
+        {
+          "kind": "theorem",
+          "name": "comm_def",
+          "qualified_name_hint": "QuantumOperatorLayer.comm_def",
+          "line": 36
+        },
+        {
+          "kind": "theorem",
+          "name": "comm_self",
+          "qualified_name_hint": "QuantumOperatorLayer.comm_self",
+          "line": 40
+        },
+        {
+          "kind": "theorem",
+          "name": "comm_eq_zero_iff",
+          "qualified_name_hint": "QuantumOperatorLayer.comm_eq_zero_iff",
+          "line": 43
+        },
+        {
+          "kind": "theorem",
+          "name": "comm_antisymm",
+          "qualified_name_hint": "QuantumOperatorLayer.comm_antisymm",
+          "line": 47
+        },
+        {
+          "kind": "theorem",
+          "name": "isHermitian_I_mul_comm",
+          "qualified_name_hint": "QuantumOperatorLayer.isHermitian_I_mul_comm",
+          "line": 51
+        },
+        {
+          "kind": "theorem",
+          "name": "trace_comm",
+          "qualified_name_hint": "QuantumOperatorLayer.trace_comm",
+          "line": 59
+        },
+        {
+          "kind": "def",
+          "name": "pauliX",
+          "qualified_name_hint": "QuantumOperatorLayer.pauliX",
+          "line": 64
+        },
+        {
+          "kind": "def",
+          "name": "pauliY",
+          "qualified_name_hint": "QuantumOperatorLayer.pauliY",
+          "line": 68
+        },
+        {
+          "kind": "def",
+          "name": "pauliZ",
+          "qualified_name_hint": "QuantumOperatorLayer.pauliZ",
+          "line": 72
+        },
+        {
+          "kind": "theorem",
+          "name": "pauliX_isHermitian",
+          "qualified_name_hint": "QuantumOperatorLayer.pauliX_isHermitian",
+          "line": 75
+        },
+        {
+          "kind": "theorem",
+          "name": "pauliY_isHermitian",
+          "qualified_name_hint": "QuantumOperatorLayer.pauliY_isHermitian",
+          "line": 79
+        },
+        {
+          "kind": "theorem",
+          "name": "pauliZ_isHermitian",
+          "qualified_name_hint": "QuantumOperatorLayer.pauliZ_isHermitian",
+          "line": 83
+        },
+        {
+          "kind": "theorem",
+          "name": "pauliX_sq",
+          "qualified_name_hint": "QuantumOperatorLayer.pauliX_sq",
+          "line": 87
+        },
+        {
+          "kind": "theorem",
+          "name": "pauliY_sq",
+          "qualified_name_hint": "QuantumOperatorLayer.pauliY_sq",
+          "line": 91
+        },
+        {
+          "kind": "theorem",
+          "name": "pauliZ_sq",
+          "qualified_name_hint": "QuantumOperatorLayer.pauliZ_sq",
+          "line": 96
+        },
+        {
+          "kind": "theorem",
+          "name": "pauliX_isUnitary",
+          "qualified_name_hint": "QuantumOperatorLayer.pauliX_isUnitary",
+          "line": 100
+        },
+        {
+          "kind": "theorem",
+          "name": "pauliY_isUnitary",
+          "qualified_name_hint": "QuantumOperatorLayer.pauliY_isUnitary",
+          "line": 103
+        },
+        {
+          "kind": "theorem",
+          "name": "pauliZ_isUnitary",
+          "qualified_name_hint": "QuantumOperatorLayer.pauliZ_isUnitary",
+          "line": 106
+        },
+        {
+          "kind": "theorem",
+          "name": "comm_pauliX_pauliY",
+          "qualified_name_hint": "QuantumOperatorLayer.comm_pauliX_pauliY",
+          "line": 109
+        },
+        {
+          "kind": "theorem",
+          "name": "comm_pauliX_pauliZ",
+          "qualified_name_hint": "QuantumOperatorLayer.comm_pauliX_pauliZ",
+          "line": 113
+        },
+        {
+          "kind": "theorem",
+          "name": "pauli_xz_noncommuting",
+          "qualified_name_hint": "QuantumOperatorLayer.pauli_xz_noncommuting",
+          "line": 119
+        },
+        {
+          "kind": "theorem",
+          "name": "noncommuting_no_common_diagonalization",
+          "qualified_name_hint": "QuantumOperatorLayer.noncommuting_no_common_diagonalization",
+          "line": 128
+        },
+        {
+          "kind": "def",
+          "name": "ket0",
+          "qualified_name_hint": "QuantumOperatorLayer.ket0",
+          "line": 162
+        },
+        {
+          "kind": "def",
+          "name": "ket1",
+          "qualified_name_hint": "QuantumOperatorLayer.ket1",
+          "line": 165
+        },
+        {
+          "kind": "def",
+          "name": "plusVec",
+          "qualified_name_hint": "QuantumOperatorLayer.plusVec",
+          "line": 168
+        },
+        {
+          "kind": "def",
+          "name": "minusVec",
+          "qualified_name_hint": "QuantumOperatorLayer.minusVec",
+          "line": 172
+        },
+        {
+          "kind": "theorem",
+          "name": "ket0_norm",
+          "qualified_name_hint": "QuantumOperatorLayer.ket0_norm",
+          "line": 175
+        },
+        {
+          "kind": "theorem",
+          "name": "ket1_norm",
+          "qualified_name_hint": "QuantumOperatorLayer.ket1_norm",
+          "line": 178
+        },
+        {
+          "kind": "theorem",
+          "name": "plusVec_norm",
+          "qualified_name_hint": "QuantumOperatorLayer.plusVec_norm",
+          "line": 181
+        },
+        {
+          "kind": "theorem",
+          "name": "minusVec_norm",
+          "qualified_name_hint": "QuantumOperatorLayer.minusVec_norm",
+          "line": 192
+        },
+        {
+          "kind": "def",
+          "name": "ket0State",
+          "qualified_name_hint": "QuantumOperatorLayer.ket0State",
+          "line": 208
+        },
+        {
+          "kind": "def",
+          "name": "ket1State",
+          "qualified_name_hint": "QuantumOperatorLayer.ket1State",
+          "line": 212
+        },
+        {
+          "kind": "def",
+          "name": "plusState",
+          "qualified_name_hint": "QuantumOperatorLayer.plusState",
+          "line": 216
+        },
+        {
+          "kind": "def",
+          "name": "projZ0",
+          "qualified_name_hint": "QuantumOperatorLayer.projZ0",
+          "line": 220
+        },
+        {
+          "kind": "def",
+          "name": "projZ1",
+          "qualified_name_hint": "QuantumOperatorLayer.projZ1",
+          "line": 224
+        },
+        {
+          "kind": "def",
+          "name": "projXPlus",
+          "qualified_name_hint": "QuantumOperatorLayer.projXPlus",
+          "line": 228
+        },
+        {
+          "kind": "def",
+          "name": "projXMinus",
+          "qualified_name_hint": "QuantumOperatorLayer.projXMinus",
+          "line": 232
+        },
+        {
+          "kind": "theorem",
+          "name": "ket0State_mat_eq",
+          "qualified_name_hint": "QuantumOperatorLayer.ket0State_mat_eq",
+          "line": 235
+        },
+        {
+          "kind": "theorem",
+          "name": "ket1State_mat_eq",
+          "qualified_name_hint": "QuantumOperatorLayer.ket1State_mat_eq",
+          "line": 239
+        },
+        {
+          "kind": "theorem",
+          "name": "plusState_mat_eq",
+          "qualified_name_hint": "QuantumOperatorLayer.plusState_mat_eq",
+          "line": 243
+        },
+        {
+          "kind": "def",
+          "name": "pauliZProj",
+          "qualified_name_hint": "QuantumOperatorLayer.pauliZProj",
+          "line": 254
+        },
+        {
+          "kind": "def",
+          "name": "pauliXProj",
+          "qualified_name_hint": "QuantumOperatorLayer.pauliXProj",
+          "line": 258
+        },
+        {
+          "kind": "theorem",
+          "name": "pauliZProj_isOrthoProjFamily",
+          "qualified_name_hint": "QuantumOperatorLayer.pauliZProj_isOrthoProjFamily",
+          "line": 261
+        },
+        {
+          "kind": "theorem",
+          "name": "pauliXProj_isOrthoProjFamily",
+          "qualified_name_hint": "QuantumOperatorLayer.pauliXProj_isOrthoProjFamily",
+          "line": 277
+        },
+        {
+          "kind": "theorem",
+          "name": "pauliZ_spectral_sum",
+          "qualified_name_hint": "QuantumOperatorLayer.pauliZ_spectral_sum",
+          "line": 293
+        },
+        {
+          "kind": "theorem",
+          "name": "pauliX_spectral_sum",
+          "qualified_name_hint": "QuantumOperatorLayer.pauliX_spectral_sum",
+          "line": 299
+        },
+        {
+          "kind": "theorem",
+          "name": "pauli_xz_no_joint_povm",
+          "qualified_name_hint": "QuantumOperatorLayer.pauli_xz_no_joint_povm",
+          "line": 310
+        },
+        {
+          "kind": "def",
+          "name": "ludersApply",
+          "qualified_name_hint": "QuantumOperatorLayer.ludersApply",
+          "line": 345
+        },
+        {
+          "kind": "def",
+          "name": "ludersChannel",
+          "qualified_name_hint": "QuantumOperatorLayer.ludersChannel",
+          "line": 350
+        },
+        {
+          "kind": "theorem",
+          "name": "ludersChannel_apply_eq",
+          "qualified_name_hint": "QuantumOperatorLayer.ludersChannel_apply_eq",
+          "line": 362
+        },
+        {
+          "kind": "theorem",
+          "name": "luders_adjoint_measured",
+          "qualified_name_hint": "QuantumOperatorLayer.luders_adjoint_measured",
+          "line": 367
+        },
+        {
+          "kind": "theorem",
+          "name": "luders_preserves_measured",
+          "qualified_name_hint": "QuantumOperatorLayer.luders_preserves_measured",
+          "line": 384
+        },
+        {
+          "kind": "theorem",
+          "name": "luders_nondisturb_iff_commute",
+          "qualified_name_hint": "QuantumOperatorLayer.luders_nondisturb_iff_commute",
+          "line": 395
+        },
+        {
+          "kind": "theorem",
+          "name": "noncommuting_luders_disturbs",
+          "qualified_name_hint": "QuantumOperatorLayer.noncommuting_luders_disturbs",
+          "line": 510
+        },
+        {
+          "kind": "theorem",
+          "name": "pauli_luders_disturbs_x",
+          "qualified_name_hint": "QuantumOperatorLayer.pauli_luders_disturbs_x",
+          "line": 523
+        },
+        {
+          "kind": "def",
+          "name": "expect",
+          "qualified_name_hint": "QuantumOperatorLayer.expect",
+          "line": 551
+        },
+        {
+          "kind": "def",
+          "name": "centeredOp",
+          "qualified_name_hint": "QuantumOperatorLayer.centeredOp",
+          "line": 556
+        },
+        {
+          "kind": "def",
+          "name": "obsVar",
+          "qualified_name_hint": "QuantumOperatorLayer.obsVar",
+          "line": 561
+        },
+        {
+          "kind": "theorem",
+          "name": "expect_im_zero",
+          "qualified_name_hint": "QuantumOperatorLayer.expect_im_zero",
+          "line": 565
+        },
+        {
+          "kind": "theorem",
+          "name": "centeredOp_isHermitian",
+          "qualified_name_hint": "QuantumOperatorLayer.centeredOp_isHermitian",
+          "line": 572
+        },
+        {
+          "kind": "theorem",
+          "name": "obsVar_nonneg",
+          "qualified_name_hint": "QuantumOperatorLayer.obsVar_nonneg",
+          "line": 577
+        },
+        {
+          "kind": "theorem",
+          "name": "comm_centeredOp",
+          "qualified_name_hint": "QuantumOperatorLayer.comm_centeredOp",
+          "line": 587
+        },
+        {
+          "kind": "theorem",
+          "name": "robertson_uncertainty",
+          "qualified_name_hint": "QuantumOperatorLayer.robertson_uncertainty",
+          "line": 598
+        },
+        {
+          "kind": "theorem",
+          "name": "pauli_xy_robertson_attained",
+          "qualified_name_hint": "QuantumOperatorLayer.pauli_xy_robertson_attained",
+          "line": 694
+        },
+        {
+          "kind": "def",
+          "name": "orthoProjDist",
+          "qualified_name_hint": "QuantumOperatorLayer.orthoProjDist",
+          "line": 729
+        },
+        {
+          "kind": "theorem",
+          "name": "orthoProjFamily_prod",
+          "qualified_name_hint": "QuantumOperatorLayer.orthoProjFamily_prod",
+          "line": 740
+        },
+        {
+          "kind": "def",
+          "name": "commutingJointDist",
+          "qualified_name_hint": "QuantumOperatorLayer.commutingJointDist",
+          "line": 780
+        },
+        {
+          "kind": "theorem",
+          "name": "commuting_observables_joint_dist",
+          "qualified_name_hint": "QuantumOperatorLayer.commuting_observables_joint_dist",
+          "line": 795
+        },
+        {
+          "kind": "def",
+          "name": "classicalProj",
+          "qualified_name_hint": "QuantumOperatorLayer.classicalProj",
+          "line": 845
+        },
+        {
+          "kind": "theorem",
+          "name": "classicalProj_isOrthoProjFamily",
+          "qualified_name_hint": "QuantumOperatorLayer.classicalProj_isOrthoProjFamily",
+          "line": 849
+        },
+        {
+          "kind": "theorem",
+          "name": "classicalProj_comm",
+          "qualified_name_hint": "QuantumOperatorLayer.classicalProj_comm",
+          "line": 882
+        },
+        {
+          "kind": "def",
+          "name": "diagDensity",
+          "qualified_name_hint": "QuantumOperatorLayer.diagDensity",
+          "line": 893
+        },
+        {
+          "kind": "theorem",
+          "name": "orthoProjDist_classicalProj_diagDensity",
+          "qualified_name_hint": "QuantumOperatorLayer.orthoProjDist_classicalProj_diagDensity",
+          "line": 900
+        },
+        {
+          "kind": "theorem",
+          "name": "luders_classicalProj_diagDensity",
+          "qualified_name_hint": "QuantumOperatorLayer.luders_classicalProj_diagDensity",
+          "line": 911
+        },
+        {
+          "kind": "theorem",
+          "name": "classical_vs_quantum_incompatibility_contrast",
+          "qualified_name_hint": "QuantumOperatorLayer.classical_vs_quantum_incompatibility_contrast",
+          "line": 937
+        }
+      ],
+      "declaration_counts": {
+        "def": 26,
+        "theorem": 50
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "64e4d9757051c817012cac345e0541ae3e76e228527b22fb7de036326dff2929": {
       "byte_size": 15851,
       "line_count": 304,
@@ -279847,6 +281108,155 @@
         "unsafe": []
       },
       "print_axioms_commands": 11
+    },
+    "6e1e6822399e3cf447c3a34dc2173f63a0e9505372995b57800fea7696eb883a": {
+      "byte_size": 45081,
+      "line_count": 780,
+      "imports": [
+        "QuantumOperatorLayer.QuantumOperatorBase",
+        "QuantumOperatorLayer.IncompatibleObservables",
+        "QuantumOperatorLayer.SubalgebraBoundary",
+        "QuantumOperatorLayer.BellBlindness",
+        "QuantumOperatorLayer.PetzRecovery",
+        "Becoming.OpenComposition",
+        "Becoming.OplaxHistory",
+        "Becoming.PacedStock",
+        "ObservationalFidelity"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "diagState",
+          "qualified_name_hint": "QuantumOperatorLayer.diagState",
+          "line": 50
+        },
+        {
+          "kind": "theorem",
+          "name": "diagState_eq_diagDensity",
+          "qualified_name_hint": "QuantumOperatorLayer.diagState_eq_diagDensity",
+          "line": 54
+        },
+        {
+          "kind": "theorem",
+          "name": "diagState_mat",
+          "qualified_name_hint": "QuantumOperatorLayer.diagState_mat",
+          "line": 59
+        },
+        {
+          "kind": "theorem",
+          "name": "diagState_traceDist_eq_tvDist",
+          "qualified_name_hint": "QuantumOperatorLayer.diagState_traceDist_eq_tvDist",
+          "line": 66
+        },
+        {
+          "kind": "def",
+          "name": "diagPosSpectralWitness",
+          "qualified_name_hint": "QuantumOperatorLayer.diagPosSpectralWitness",
+          "line": 84
+        },
+        {
+          "kind": "theorem",
+          "name": "diagPosSpectralWitness_sqrt_apply",
+          "qualified_name_hint": "QuantumOperatorLayer.diagPosSpectralWitness_sqrt_apply",
+          "line": 93
+        },
+        {
+          "kind": "theorem",
+          "name": "diagPosSpectralWitness_invSqrt_apply",
+          "qualified_name_hint": "QuantumOperatorLayer.diagPosSpectralWitness_invSqrt_apply",
+          "line": 103
+        },
+        {
+          "kind": "theorem",
+          "name": "diagState_chi2_eq_pearson",
+          "qualified_name_hint": "QuantumOperatorLayer.diagState_chi2_eq_pearson",
+          "line": 115
+        },
+        {
+          "kind": "def",
+          "name": "kernelToKraus",
+          "qualified_name_hint": "QuantumOperatorLayer.kernelToKraus",
+          "line": 145
+        },
+        {
+          "kind": "theorem",
+          "name": "kernelToKraus_apply_diag",
+          "qualified_name_hint": "QuantumOperatorLayer.kernelToKraus_apply_diag",
+          "line": 189
+        },
+        {
+          "kind": "theorem",
+          "name": "kernelToKraus_applyDensity_diag",
+          "qualified_name_hint": "QuantumOperatorLayer.kernelToKraus_applyDensity_diag",
+          "line": 250
+        },
+        {
+          "kind": "def",
+          "name": "diagPushPosSpectralWitness",
+          "qualified_name_hint": "QuantumOperatorLayer.diagPushPosSpectralWitness",
+          "line": 258
+        },
+        {
+          "kind": "theorem",
+          "name": "diagPushPosSpectralWitness_invSqrt_apply",
+          "qualified_name_hint": "QuantumOperatorLayer.diagPushPosSpectralWitness_invSqrt_apply",
+          "line": 271
+        },
+        {
+          "kind": "theorem",
+          "name": "petz_specializes_to_bayes",
+          "qualified_name_hint": "QuantumOperatorLayer.petz_specializes_to_bayes",
+          "line": 288
+        },
+        {
+          "kind": "theorem",
+          "name": "petz_specializes_to_bayes_any",
+          "qualified_name_hint": "QuantumOperatorLayer.petz_specializes_to_bayes_any",
+          "line": 442
+        },
+        {
+          "kind": "theorem",
+          "name": "diagState_prod_isSeparable",
+          "qualified_name_hint": "QuantumOperatorLayer.diagState_prod_isSeparable",
+          "line": 462
+        },
+        {
+          "kind": "def",
+          "name": "compBasisDiagState",
+          "qualified_name_hint": "QuantumOperatorLayer.compBasisDiagState",
+          "line": 501
+        },
+        {
+          "kind": "theorem",
+          "name": "diagonal_state_obeys_chsh_two",
+          "qualified_name_hint": "QuantumOperatorLayer.diagonal_state_obeys_chsh_two",
+          "line": 510
+        },
+        {
+          "kind": "theorem",
+          "name": "commutative_subalgebra_induced_openComponent",
+          "qualified_name_hint": "QuantumOperatorLayer.commutative_subalgebra_induced_openComponent",
+          "line": 547
+        },
+        {
+          "kind": "theorem",
+          "name": "three_layer_operator_synthesis",
+          "qualified_name_hint": "QuantumOperatorLayer.three_layer_operator_synthesis",
+          "line": 646
+        }
+      ],
+      "declaration_counts": {
+        "def": 5,
+        "theorem": 15
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
     },
     "6e219ae82307702552b0388ca137a5bb51da98f20c014add5d8366377a3c2fe7": {
       "byte_size": 12719,
@@ -312505,6 +313915,937 @@
         "unsafe": []
       },
       "print_axioms_commands": 10
+    },
+    "7bc7383f7e744dc158aeea343433a35b11fe049b3412ef58108fe6ff48468746": {
+      "byte_size": 85268,
+      "line_count": 1673,
+      "imports": [
+        "Mathlib.LinearAlgebra.Matrix.ConjTranspose",
+        "Mathlib.LinearAlgebra.Matrix.Trace",
+        "Mathlib.LinearAlgebra.Matrix.Diagonal",
+        "Mathlib.LinearAlgebra.Matrix.NonsingularInverse",
+        "Mathlib.LinearAlgebra.Matrix.Kronecker",
+        "Mathlib.LinearAlgebra.Matrix.SchurComplement",
+        "Mathlib.LinearAlgebra.Matrix.Block",
+        "Mathlib.LinearAlgebra.Matrix.ToLin",
+        "Mathlib.LinearAlgebra.Matrix.ToLinearEquiv",
+        "Mathlib.Algebra.Star.SelfAdjoint",
+        "Mathlib.Algebra.Star.StarProjection",
+        "Mathlib.Algebra.Star.Subalgebra",
+        "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+        "Mathlib.Analysis.SpecialFunctions.Log.NegMulLog",
+        "Mathlib.Tactic"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "IsHermitian",
+          "qualified_name_hint": "QuantumOperatorLayer.IsHermitian",
+          "line": 43
+        },
+        {
+          "kind": "theorem",
+          "name": "IsHermitian.eq",
+          "qualified_name_hint": "QuantumOperatorLayer.IsHermitian.eq",
+          "line": 46
+        },
+        {
+          "kind": "theorem",
+          "name": "IsHermitian.apply_conj",
+          "qualified_name_hint": "QuantumOperatorLayer.IsHermitian.apply_conj",
+          "line": 49
+        },
+        {
+          "kind": "theorem",
+          "name": "isHermitian_zero",
+          "qualified_name_hint": "QuantumOperatorLayer.isHermitian_zero",
+          "line": 54
+        },
+        {
+          "kind": "theorem",
+          "name": "isHermitian_one",
+          "qualified_name_hint": "QuantumOperatorLayer.isHermitian_one",
+          "line": 57
+        },
+        {
+          "kind": "theorem",
+          "name": "IsHermitian.add",
+          "qualified_name_hint": "QuantumOperatorLayer.IsHermitian.add",
+          "line": 60
+        },
+        {
+          "kind": "theorem",
+          "name": "IsHermitian.sub",
+          "qualified_name_hint": "QuantumOperatorLayer.IsHermitian.sub",
+          "line": 64
+        },
+        {
+          "kind": "theorem",
+          "name": "IsHermitian.neg",
+          "qualified_name_hint": "QuantumOperatorLayer.IsHermitian.neg",
+          "line": 68
+        },
+        {
+          "kind": "theorem",
+          "name": "IsHermitian.smul_real",
+          "qualified_name_hint": "QuantumOperatorLayer.IsHermitian.smul_real",
+          "line": 72
+        },
+        {
+          "kind": "theorem",
+          "name": "IsHermitian.sum",
+          "qualified_name_hint": "QuantumOperatorLayer.IsHermitian.sum",
+          "line": 76
+        },
+        {
+          "kind": "theorem",
+          "name": "IsHermitian.conj",
+          "qualified_name_hint": "QuantumOperatorLayer.IsHermitian.conj",
+          "line": 82
+        },
+        {
+          "kind": "theorem",
+          "name": "IsHermitian.conj_right",
+          "qualified_name_hint": "QuantumOperatorLayer.IsHermitian.conj_right",
+          "line": 86
+        },
+        {
+          "kind": "theorem",
+          "name": "isHermitian_conjTranspose_mul_self",
+          "qualified_name_hint": "QuantumOperatorLayer.isHermitian_conjTranspose_mul_self",
+          "line": 90
+        },
+        {
+          "kind": "theorem",
+          "name": "isHermitian_mul_conjTranspose_self",
+          "qualified_name_hint": "QuantumOperatorLayer.isHermitian_mul_conjTranspose_self",
+          "line": 94
+        },
+        {
+          "kind": "theorem",
+          "name": "isHermitian_diagonal_real",
+          "qualified_name_hint": "QuantumOperatorLayer.isHermitian_diagonal_real",
+          "line": 98
+        },
+        {
+          "kind": "theorem",
+          "name": "isHermitian_kronecker",
+          "qualified_name_hint": "QuantumOperatorLayer.isHermitian_kronecker",
+          "line": 102
+        },
+        {
+          "kind": "theorem",
+          "name": "IsHermitian.fromBlocks",
+          "qualified_name_hint": "QuantumOperatorLayer.IsHermitian.fromBlocks",
+          "line": 107
+        },
+        {
+          "kind": "theorem",
+          "name": "IsHermitian.fromBlocks_self",
+          "qualified_name_hint": "QuantumOperatorLayer.IsHermitian.fromBlocks_self",
+          "line": 114
+        },
+        {
+          "kind": "theorem",
+          "name": "quadForm_conj",
+          "qualified_name_hint": "QuantumOperatorLayer.quadForm_conj",
+          "line": 119
+        },
+        {
+          "kind": "theorem",
+          "name": "IsHermitian.quadForm_im_zero",
+          "qualified_name_hint": "QuantumOperatorLayer.IsHermitian.quadForm_im_zero",
+          "line": 125
+        },
+        {
+          "kind": "theorem",
+          "name": "IsHermitian.diag_im_zero",
+          "qualified_name_hint": "QuantumOperatorLayer.IsHermitian.diag_im_zero",
+          "line": 137
+        },
+        {
+          "kind": "theorem",
+          "name": "IsHermitian.trace_im_zero",
+          "qualified_name_hint": "QuantumOperatorLayer.IsHermitian.trace_im_zero",
+          "line": 143
+        },
+        {
+          "kind": "theorem",
+          "name": "IsHermitian.trace_re_eq",
+          "qualified_name_hint": "QuantumOperatorLayer.IsHermitian.trace_re_eq",
+          "line": 149
+        },
+        {
+          "kind": "theorem",
+          "name": "IsHermitian.eq_zero_of_quadForm_eq_zero",
+          "qualified_name_hint": "QuantumOperatorLayer.IsHermitian.eq_zero_of_quadForm_eq_zero",
+          "line": 153
+        },
+        {
+          "kind": "theorem",
+          "name": "IsHermitian.ext_quadForm",
+          "qualified_name_hint": "QuantumOperatorLayer.IsHermitian.ext_quadForm",
+          "line": 188
+        },
+        {
+          "kind": "def",
+          "name": "IsUnitary",
+          "qualified_name_hint": "QuantumOperatorLayer.IsUnitary",
+          "line": 197
+        },
+        {
+          "kind": "theorem",
+          "name": "isUnitary_one",
+          "qualified_name_hint": "QuantumOperatorLayer.isUnitary_one",
+          "line": 200
+        },
+        {
+          "kind": "theorem",
+          "name": "IsUnitary.conjTranspose",
+          "qualified_name_hint": "QuantumOperatorLayer.IsUnitary.conjTranspose",
+          "line": 204
+        },
+        {
+          "kind": "theorem",
+          "name": "IsUnitary.mulVec_ne_zero",
+          "qualified_name_hint": "QuantumOperatorLayer.IsUnitary.mulVec_ne_zero",
+          "line": 208
+        },
+        {
+          "kind": "def",
+          "name": "IsOrthoProjFamily",
+          "qualified_name_hint": "QuantumOperatorLayer.IsOrthoProjFamily",
+          "line": 220
+        },
+        {
+          "kind": "theorem",
+          "name": "isHermitian_of_starProjection",
+          "qualified_name_hint": "QuantumOperatorLayer.isHermitian_of_starProjection",
+          "line": 224
+        },
+        {
+          "kind": "def",
+          "name": "IsPosSemidef",
+          "qualified_name_hint": "QuantumOperatorLayer.IsPosSemidef",
+          "line": 232
+        },
+        {
+          "kind": "def",
+          "name": "IsPosDef",
+          "qualified_name_hint": "QuantumOperatorLayer.IsPosDef",
+          "line": 237
+        },
+        {
+          "kind": "theorem",
+          "name": "IsPosDef.psd",
+          "qualified_name_hint": "QuantumOperatorLayer.IsPosDef.psd",
+          "line": 240
+        },
+        {
+          "kind": "theorem",
+          "name": "isPosSemidef_zero",
+          "qualified_name_hint": "QuantumOperatorLayer.isPosSemidef_zero",
+          "line": 247
+        },
+        {
+          "kind": "theorem",
+          "name": "isPosSemidef_one",
+          "qualified_name_hint": "QuantumOperatorLayer.isPosSemidef_one",
+          "line": 250
+        },
+        {
+          "kind": "theorem",
+          "name": "isPosDef_one",
+          "qualified_name_hint": "QuantumOperatorLayer.isPosDef_one",
+          "line": 259
+        },
+        {
+          "kind": "theorem",
+          "name": "IsPosSemidef.add",
+          "qualified_name_hint": "QuantumOperatorLayer.IsPosSemidef.add",
+          "line": 278
+        },
+        {
+          "kind": "theorem",
+          "name": "IsPosSemidef.smul_nonneg",
+          "qualified_name_hint": "QuantumOperatorLayer.IsPosSemidef.smul_nonneg",
+          "line": 284
+        },
+        {
+          "kind": "theorem",
+          "name": "IsPosSemidef.sum",
+          "qualified_name_hint": "QuantumOperatorLayer.IsPosSemidef.sum",
+          "line": 290
+        },
+        {
+          "kind": "theorem",
+          "name": "IsPosSemidef.gram",
+          "qualified_name_hint": "QuantumOperatorLayer.IsPosSemidef.gram",
+          "line": 296
+        },
+        {
+          "kind": "theorem",
+          "name": "IsPosSemidef.gram_left",
+          "qualified_name_hint": "QuantumOperatorLayer.IsPosSemidef.gram_left",
+          "line": 307
+        },
+        {
+          "kind": "theorem",
+          "name": "isPosSemidef_of_starProjection",
+          "qualified_name_hint": "QuantumOperatorLayer.isPosSemidef_of_starProjection",
+          "line": 312
+        },
+        {
+          "kind": "theorem",
+          "name": "IsPosSemidef.conj",
+          "qualified_name_hint": "QuantumOperatorLayer.IsPosSemidef.conj",
+          "line": 320
+        },
+        {
+          "kind": "theorem",
+          "name": "IsPosSemidef.conj_right",
+          "qualified_name_hint": "QuantumOperatorLayer.IsPosSemidef.conj_right",
+          "line": 327
+        },
+        {
+          "kind": "theorem",
+          "name": "IsPosSemidef.diagonal",
+          "qualified_name_hint": "QuantumOperatorLayer.IsPosSemidef.diagonal",
+          "line": 332
+        },
+        {
+          "kind": "theorem",
+          "name": "IsPosDef.diagonal",
+          "qualified_name_hint": "QuantumOperatorLayer.IsPosDef.diagonal",
+          "line": 345
+        },
+        {
+          "kind": "theorem",
+          "name": "IsPosSemidef.diag_nonneg",
+          "qualified_name_hint": "QuantumOperatorLayer.IsPosSemidef.diag_nonneg",
+          "line": 373
+        },
+        {
+          "kind": "theorem",
+          "name": "IsPosDef.diag_pos",
+          "qualified_name_hint": "QuantumOperatorLayer.IsPosDef.diag_pos",
+          "line": 377
+        },
+        {
+          "kind": "theorem",
+          "name": "IsPosSemidef.trace_nonneg",
+          "qualified_name_hint": "QuantumOperatorLayer.IsPosSemidef.trace_nonneg",
+          "line": 385
+        },
+        {
+          "kind": "theorem",
+          "name": "IsPosDef.trace_pos",
+          "qualified_name_hint": "QuantumOperatorLayer.IsPosDef.trace_pos",
+          "line": 390
+        },
+        {
+          "kind": "theorem",
+          "name": "IsPosSemidef.apply_eq_zero_of_diag_zero",
+          "qualified_name_hint": "QuantumOperatorLayer.IsPosSemidef.apply_eq_zero_of_diag_zero",
+          "line": 396
+        },
+        {
+          "kind": "theorem",
+          "name": "IsPosSemidef.trace_eq_zero_iff",
+          "qualified_name_hint": "QuantumOperatorLayer.IsPosSemidef.trace_eq_zero_iff",
+          "line": 468
+        },
+        {
+          "kind": "theorem",
+          "name": "IsPosSemidef.eq_zero_of_trace_eq_zero",
+          "qualified_name_hint": "QuantumOperatorLayer.IsPosSemidef.eq_zero_of_trace_eq_zero",
+          "line": 481
+        },
+        {
+          "kind": "theorem",
+          "name": "IsPosSemidef.exists_gram_fin",
+          "qualified_name_hint": "QuantumOperatorLayer.IsPosSemidef.exists_gram_fin",
+          "line": 485
+        },
+        {
+          "kind": "theorem",
+          "name": "IsPosSemidef.exists_gram",
+          "qualified_name_hint": "QuantumOperatorLayer.IsPosSemidef.exists_gram",
+          "line": 619
+        },
+        {
+          "kind": "theorem",
+          "name": "IsPosSemidef.kronecker",
+          "qualified_name_hint": "QuantumOperatorLayer.IsPosSemidef.kronecker",
+          "line": 653
+        },
+        {
+          "kind": "theorem",
+          "name": "IsPosSemidef.trace_mul_nonneg",
+          "qualified_name_hint": "QuantumOperatorLayer.IsPosSemidef.trace_mul_nonneg",
+          "line": 662
+        },
+        {
+          "kind": "theorem",
+          "name": "IsPosSemidef.trace_mul_im_zero",
+          "qualified_name_hint": "QuantumOperatorLayer.IsPosSemidef.trace_mul_im_zero",
+          "line": 669
+        },
+        {
+          "kind": "theorem",
+          "name": "IsPosSemidef.one_add_of_one_sub_sq",
+          "qualified_name_hint": "QuantumOperatorLayer.IsPosSemidef.one_add_of_one_sub_sq",
+          "line": 676
+        },
+        {
+          "kind": "theorem",
+          "name": "IsPosSemidef.one_sub_of_one_sub_sq",
+          "qualified_name_hint": "QuantumOperatorLayer.IsPosSemidef.one_sub_of_one_sub_sq",
+          "line": 706
+        },
+        {
+          "kind": "theorem",
+          "name": "IsPosSemidef.abs_trace_mul_le_trace",
+          "qualified_name_hint": "QuantumOperatorLayer.IsPosSemidef.abs_trace_mul_le_trace",
+          "line": 713
+        },
+        {
+          "kind": "theorem",
+          "name": "IsPosDef.det_ne_zero",
+          "qualified_name_hint": "QuantumOperatorLayer.IsPosDef.det_ne_zero",
+          "line": 723
+        },
+        {
+          "kind": "theorem",
+          "name": "IsPosDef.isUnit",
+          "qualified_name_hint": "QuantumOperatorLayer.IsPosDef.isUnit",
+          "line": 731
+        },
+        {
+          "kind": "def",
+          "name": "IsPosDef.invertible",
+          "qualified_name_hint": "QuantumOperatorLayer.IsPosDef.invertible",
+          "line": 737
+        },
+        {
+          "kind": "theorem",
+          "name": "IsPosDef.inv_posDef",
+          "qualified_name_hint": "QuantumOperatorLayer.IsPosDef.inv_posDef",
+          "line": 741
+        },
+        {
+          "kind": "theorem",
+          "name": "IsPosSemidef.fromBlocks_diag",
+          "qualified_name_hint": "QuantumOperatorLayer.IsPosSemidef.fromBlocks_diag",
+          "line": 771
+        },
+        {
+          "kind": "theorem",
+          "name": "IsPosSemidef.toBlocks₁₁",
+          "qualified_name_hint": "QuantumOperatorLayer.IsPosSemidef.toBlocks₁₁",
+          "line": 791
+        },
+        {
+          "kind": "theorem",
+          "name": "IsPosSemidef.toBlocks₂₂",
+          "qualified_name_hint": "QuantumOperatorLayer.IsPosSemidef.toBlocks₂₂",
+          "line": 803
+        },
+        {
+          "kind": "theorem",
+          "name": "fromBlocks_isPosSemidef_iff_schur",
+          "qualified_name_hint": "QuantumOperatorLayer.fromBlocks_isPosSemidef_iff_schur",
+          "line": 816
+        },
+        {
+          "kind": "theorem",
+          "name": "fromBlocks_schur_factor_isPosSemidef",
+          "qualified_name_hint": "QuantumOperatorLayer.fromBlocks_schur_factor_isPosSemidef",
+          "line": 856
+        },
+        {
+          "kind": "structure",
+          "name": "DensityState",
+          "qualified_name_hint": "QuantumOperatorLayer.DensityState",
+          "line": 865
+        },
+        {
+          "kind": "theorem",
+          "name": "DensityState.ext",
+          "qualified_name_hint": "QuantumOperatorLayer.DensityState.ext",
+          "line": 870
+        },
+        {
+          "kind": "theorem",
+          "name": "DensityState.isHermitian",
+          "qualified_name_hint": "QuantumOperatorLayer.DensityState.isHermitian",
+          "line": 874
+        },
+        {
+          "kind": "theorem",
+          "name": "DensityState.trace_re",
+          "qualified_name_hint": "QuantumOperatorLayer.DensityState.trace_re",
+          "line": 878
+        },
+        {
+          "kind": "theorem",
+          "name": "DensityState.sub_isHermitian",
+          "qualified_name_hint": "QuantumOperatorLayer.DensityState.sub_isHermitian",
+          "line": 882
+        },
+        {
+          "kind": "def",
+          "name": "DensityState.pure",
+          "qualified_name_hint": "QuantumOperatorLayer.DensityState.pure",
+          "line": 887
+        },
+        {
+          "kind": "theorem",
+          "name": "DensityState.pure_mul_trace",
+          "qualified_name_hint": "QuantumOperatorLayer.DensityState.pure_mul_trace",
+          "line": 914
+        },
+        {
+          "kind": "def",
+          "name": "DensityState.maxMixed",
+          "qualified_name_hint": "QuantumOperatorLayer.DensityState.maxMixed",
+          "line": 927
+        },
+        {
+          "kind": "def",
+          "name": "DensityState.kronecker",
+          "qualified_name_hint": "QuantumOperatorLayer.DensityState.kronecker",
+          "line": 938
+        },
+        {
+          "kind": "def",
+          "name": "DensityState.mix",
+          "qualified_name_hint": "QuantumOperatorLayer.DensityState.mix",
+          "line": 947
+        },
+        {
+          "kind": "structure",
+          "name": "SpectralWitness",
+          "qualified_name_hint": "QuantumOperatorLayer.SpectralWitness",
+          "line": 958
+        },
+        {
+          "kind": "structure",
+          "name": "PosSpectralWitness",
+          "qualified_name_hint": "QuantumOperatorLayer.PosSpectralWitness",
+          "line": 965
+        },
+        {
+          "kind": "def",
+          "name": "SpectralWitness.funcApply",
+          "qualified_name_hint": "QuantumOperatorLayer.SpectralWitness.funcApply",
+          "line": 969
+        },
+        {
+          "kind": "theorem",
+          "name": "SpectralWitness.funcApply_isHermitian",
+          "qualified_name_hint": "QuantumOperatorLayer.SpectralWitness.funcApply_isHermitian",
+          "line": 973
+        },
+        {
+          "kind": "theorem",
+          "name": "SpectralWitness.isHermitian",
+          "qualified_name_hint": "QuantumOperatorLayer.SpectralWitness.isHermitian",
+          "line": 978
+        },
+        {
+          "kind": "theorem",
+          "name": "SpectralWitness.funcApply_psd",
+          "qualified_name_hint": "QuantumOperatorLayer.SpectralWitness.funcApply_psd",
+          "line": 983
+        },
+        {
+          "kind": "theorem",
+          "name": "SpectralWitness.funcApply_posDef",
+          "qualified_name_hint": "QuantumOperatorLayer.SpectralWitness.funcApply_posDef",
+          "line": 988
+        },
+        {
+          "kind": "theorem",
+          "name": "SpectralWitness.funcApply_mul",
+          "qualified_name_hint": "QuantumOperatorLayer.SpectralWitness.funcApply_mul",
+          "line": 1000
+        },
+        {
+          "kind": "theorem",
+          "name": "SpectralWitness.funcApply_id",
+          "qualified_name_hint": "QuantumOperatorLayer.SpectralWitness.funcApply_id",
+          "line": 1017
+        },
+        {
+          "kind": "theorem",
+          "name": "SpectralWitness.funcApply_one",
+          "qualified_name_hint": "QuantumOperatorLayer.SpectralWitness.funcApply_one",
+          "line": 1021
+        },
+        {
+          "kind": "theorem",
+          "name": "SpectralWitness.trace_funcApply",
+          "qualified_name_hint": "QuantumOperatorLayer.SpectralWitness.trace_funcApply",
+          "line": 1025
+        },
+        {
+          "kind": "def",
+          "name": "SpectralWitness.signInvolution",
+          "qualified_name_hint": "QuantumOperatorLayer.SpectralWitness.signInvolution",
+          "line": 1032
+        },
+        {
+          "kind": "theorem",
+          "name": "SpectralWitness.signInvolution_isHermitian",
+          "qualified_name_hint": "QuantumOperatorLayer.SpectralWitness.signInvolution_isHermitian",
+          "line": 1036
+        },
+        {
+          "kind": "theorem",
+          "name": "SpectralWitness.signInvolution_sq",
+          "qualified_name_hint": "QuantumOperatorLayer.SpectralWitness.signInvolution_sq",
+          "line": 1040
+        },
+        {
+          "kind": "theorem",
+          "name": "PosSpectralWitness.isPosDef",
+          "qualified_name_hint": "QuantumOperatorLayer.PosSpectralWitness.isPosDef",
+          "line": 1048
+        },
+        {
+          "kind": "def",
+          "name": "PosSpectralWitness.sqrt",
+          "qualified_name_hint": "QuantumOperatorLayer.PosSpectralWitness.sqrt",
+          "line": 1053
+        },
+        {
+          "kind": "def",
+          "name": "PosSpectralWitness.invSqrt",
+          "qualified_name_hint": "QuantumOperatorLayer.PosSpectralWitness.invSqrt",
+          "line": 1057
+        },
+        {
+          "kind": "theorem",
+          "name": "PosSpectralWitness.sqrt_isPosDef",
+          "qualified_name_hint": "QuantumOperatorLayer.PosSpectralWitness.sqrt_isPosDef",
+          "line": 1061
+        },
+        {
+          "kind": "theorem",
+          "name": "PosSpectralWitness.invSqrt_isPosDef",
+          "qualified_name_hint": "QuantumOperatorLayer.PosSpectralWitness.invSqrt_isPosDef",
+          "line": 1065
+        },
+        {
+          "kind": "theorem",
+          "name": "PosSpectralWitness.sqrt_sq",
+          "qualified_name_hint": "QuantumOperatorLayer.PosSpectralWitness.sqrt_sq",
+          "line": 1069
+        },
+        {
+          "kind": "theorem",
+          "name": "PosSpectralWitness.invSqrt_mul_sqrt",
+          "qualified_name_hint": "QuantumOperatorLayer.PosSpectralWitness.invSqrt_mul_sqrt",
+          "line": 1085
+        },
+        {
+          "kind": "theorem",
+          "name": "PosSpectralWitness.sqrt_mul_invSqrt",
+          "qualified_name_hint": "QuantumOperatorLayer.PosSpectralWitness.sqrt_mul_invSqrt",
+          "line": 1102
+        },
+        {
+          "kind": "theorem",
+          "name": "PosSpectralWitness.invSqrt_mul_self_mul_invSqrt",
+          "qualified_name_hint": "QuantumOperatorLayer.PosSpectralWitness.invSqrt_mul_self_mul_invSqrt",
+          "line": 1119
+        },
+        {
+          "kind": "theorem",
+          "name": "PosSpectralWitness.inv_eq_funcApply",
+          "qualified_name_hint": "QuantumOperatorLayer.PosSpectralWitness.inv_eq_funcApply",
+          "line": 1128
+        },
+        {
+          "kind": "theorem",
+          "name": "PosSpectralWitness.invSqrt_sq",
+          "qualified_name_hint": "QuantumOperatorLayer.PosSpectralWitness.invSqrt_sq",
+          "line": 1150
+        },
+        {
+          "kind": "structure",
+          "name": "KrausChannel",
+          "qualified_name_hint": "QuantumOperatorLayer.KrausChannel",
+          "line": 1164
+        },
+        {
+          "kind": "abbrev",
+          "name": "KrausChannel.K",
+          "qualified_name_hint": "QuantumOperatorLayer.KrausChannel.K",
+          "line": 1169
+        },
+        {
+          "kind": "def",
+          "name": "KrausChannel.apply",
+          "qualified_name_hint": "QuantumOperatorLayer.KrausChannel.apply",
+          "line": 1173
+        },
+        {
+          "kind": "def",
+          "name": "KrausChannel.adjoint",
+          "qualified_name_hint": "QuantumOperatorLayer.KrausChannel.adjoint",
+          "line": 1177
+        },
+        {
+          "kind": "theorem",
+          "name": "KrausChannel.apply_zero",
+          "qualified_name_hint": "QuantumOperatorLayer.KrausChannel.apply_zero",
+          "line": 1181
+        },
+        {
+          "kind": "theorem",
+          "name": "KrausChannel.apply_add",
+          "qualified_name_hint": "QuantumOperatorLayer.KrausChannel.apply_add",
+          "line": 1185
+        },
+        {
+          "kind": "theorem",
+          "name": "KrausChannel.apply_sub",
+          "qualified_name_hint": "QuantumOperatorLayer.KrausChannel.apply_sub",
+          "line": 1190
+        },
+        {
+          "kind": "theorem",
+          "name": "KrausChannel.apply_smul",
+          "qualified_name_hint": "QuantumOperatorLayer.KrausChannel.apply_smul",
+          "line": 1195
+        },
+        {
+          "kind": "theorem",
+          "name": "KrausChannel.apply_isHermitian",
+          "qualified_name_hint": "QuantumOperatorLayer.KrausChannel.apply_isHermitian",
+          "line": 1200
+        },
+        {
+          "kind": "theorem",
+          "name": "KrausChannel.apply_psd",
+          "qualified_name_hint": "QuantumOperatorLayer.KrausChannel.apply_psd",
+          "line": 1205
+        },
+        {
+          "kind": "theorem",
+          "name": "KrausChannel.apply_trace",
+          "qualified_name_hint": "QuantumOperatorLayer.KrausChannel.apply_trace",
+          "line": 1210
+        },
+        {
+          "kind": "def",
+          "name": "KrausChannel.applyDensity",
+          "qualified_name_hint": "QuantumOperatorLayer.KrausChannel.applyDensity",
+          "line": 1228
+        },
+        {
+          "kind": "theorem",
+          "name": "KrausChannel.adjoint_isHermitian",
+          "qualified_name_hint": "QuantumOperatorLayer.KrausChannel.adjoint_isHermitian",
+          "line": 1235
+        },
+        {
+          "kind": "theorem",
+          "name": "KrausChannel.adjoint_psd",
+          "qualified_name_hint": "QuantumOperatorLayer.KrausChannel.adjoint_psd",
+          "line": 1240
+        },
+        {
+          "kind": "theorem",
+          "name": "KrausChannel.adjoint_one",
+          "qualified_name_hint": "QuantumOperatorLayer.KrausChannel.adjoint_one",
+          "line": 1245
+        },
+        {
+          "kind": "theorem",
+          "name": "KrausChannel.trace_adjoint_eq",
+          "qualified_name_hint": "QuantumOperatorLayer.KrausChannel.trace_adjoint_eq",
+          "line": 1249
+        },
+        {
+          "kind": "theorem",
+          "name": "KrausChannel.trace_mul_adjoint_eq",
+          "qualified_name_hint": "QuantumOperatorLayer.KrausChannel.trace_mul_adjoint_eq",
+          "line": 1262
+        },
+        {
+          "kind": "def",
+          "name": "KrausChannel.id",
+          "qualified_name_hint": "QuantumOperatorLayer.KrausChannel.id",
+          "line": 1268
+        },
+        {
+          "kind": "theorem",
+          "name": "KrausChannel.id_apply",
+          "qualified_name_hint": "QuantumOperatorLayer.KrausChannel.id_apply",
+          "line": 1272
+        },
+        {
+          "kind": "def",
+          "name": "KrausChannel.comp",
+          "qualified_name_hint": "QuantumOperatorLayer.KrausChannel.comp",
+          "line": 1276
+        },
+        {
+          "kind": "theorem",
+          "name": "KrausChannel.comp_apply",
+          "qualified_name_hint": "QuantumOperatorLayer.KrausChannel.comp_apply",
+          "line": 1298
+        },
+        {
+          "kind": "theorem",
+          "name": "KrausChannel.apply_fromBlocks_isPosSemidef",
+          "qualified_name_hint": "QuantumOperatorLayer.KrausChannel.apply_fromBlocks_isPosSemidef",
+          "line": 1315
+        },
+        {
+          "kind": "def",
+          "name": "traceNormSplit",
+          "qualified_name_hint": "QuantumOperatorLayer.traceNormSplit",
+          "line": 1343
+        },
+        {
+          "kind": "theorem",
+          "name": "traceNormSplit_bddBelow",
+          "qualified_name_hint": "QuantumOperatorLayer.traceNormSplit_bddBelow",
+          "line": 1348
+        },
+        {
+          "kind": "theorem",
+          "name": "traceNormSplit_nonempty",
+          "qualified_name_hint": "QuantumOperatorLayer.traceNormSplit_nonempty",
+          "line": 1356
+        },
+        {
+          "kind": "theorem",
+          "name": "traceNormSplit_nonneg",
+          "qualified_name_hint": "QuantumOperatorLayer.traceNormSplit_nonneg",
+          "line": 1407
+        },
+        {
+          "kind": "theorem",
+          "name": "traceNormSplit_le_of_split",
+          "qualified_name_hint": "QuantumOperatorLayer.traceNormSplit_le_of_split",
+          "line": 1417
+        },
+        {
+          "kind": "theorem",
+          "name": "traceNormSplit_zero",
+          "qualified_name_hint": "QuantumOperatorLayer.traceNormSplit_zero",
+          "line": 1422
+        },
+        {
+          "kind": "theorem",
+          "name": "traceNormSplit_neg",
+          "qualified_name_hint": "QuantumOperatorLayer.traceNormSplit_neg",
+          "line": 1428
+        },
+        {
+          "kind": "theorem",
+          "name": "traceNormSplit_add_le",
+          "qualified_name_hint": "QuantumOperatorLayer.traceNormSplit_add_le",
+          "line": 1441
+        },
+        {
+          "kind": "theorem",
+          "name": "traceNormSplit_sub_le",
+          "qualified_name_hint": "QuantumOperatorLayer.traceNormSplit_sub_le",
+          "line": 1464
+        },
+        {
+          "kind": "theorem",
+          "name": "traceNormSplit_le_abs_trace_of_pos_bound",
+          "qualified_name_hint": "QuantumOperatorLayer.traceNormSplit_le_abs_trace_of_pos_bound",
+          "line": 1470
+        },
+        {
+          "kind": "theorem",
+          "name": "traceNormSplit_eq_zero_iff",
+          "qualified_name_hint": "QuantumOperatorLayer.traceNormSplit_eq_zero_iff",
+          "line": 1481
+        },
+        {
+          "kind": "theorem",
+          "name": "traceNormSplit_data_processing",
+          "qualified_name_hint": "QuantumOperatorLayer.traceNormSplit_data_processing",
+          "line": 1562
+        },
+        {
+          "kind": "theorem",
+          "name": "spectral_traceNormSplit",
+          "qualified_name_hint": "QuantumOperatorLayer.spectral_traceNormSplit",
+          "line": 1573
+        },
+        {
+          "kind": "def",
+          "name": "traceDist",
+          "qualified_name_hint": "QuantumOperatorLayer.traceDist",
+          "line": 1630
+        },
+        {
+          "kind": "theorem",
+          "name": "traceDist_nonneg",
+          "qualified_name_hint": "QuantumOperatorLayer.traceDist_nonneg",
+          "line": 1634
+        },
+        {
+          "kind": "theorem",
+          "name": "traceDist_self",
+          "qualified_name_hint": "QuantumOperatorLayer.traceDist_self",
+          "line": 1638
+        },
+        {
+          "kind": "theorem",
+          "name": "traceDist_symm",
+          "qualified_name_hint": "QuantumOperatorLayer.traceDist_symm",
+          "line": 1642
+        },
+        {
+          "kind": "theorem",
+          "name": "traceDist_triangle",
+          "qualified_name_hint": "QuantumOperatorLayer.traceDist_triangle",
+          "line": 1646
+        },
+        {
+          "kind": "theorem",
+          "name": "traceDist_eq_zero_iff",
+          "qualified_name_hint": "QuantumOperatorLayer.traceDist_eq_zero_iff",
+          "line": 1654
+        },
+        {
+          "kind": "theorem",
+          "name": "traceDist_data_processing",
+          "qualified_name_hint": "QuantumOperatorLayer.traceDist_data_processing",
+          "line": 1660
+        },
+        {
+          "kind": "theorem",
+          "name": "abs_trace_mul_sub_le_traceNormSplit",
+          "qualified_name_hint": "QuantumOperatorLayer.abs_trace_mul_sub_le_traceNormSplit",
+          "line": 1667
+        }
+      ],
+      "declaration_counts": {
+        "abbrev": 1,
+        "def": 21,
+        "structure": 4,
+        "theorem": 123
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
     },
     "7bcc1ca10eb46afc25efe9c5d8c54ce9840c0be831b8427f0dc3b024117786a3": {
       "byte_size": 36175,
@@ -462891,6 +465232,485 @@
       },
       "print_axioms_commands": 4
     },
+    "b8f2a6cf12a56963f8ed2bfe303f35ee1e1708ba70735fe495a8fd7b6e35902c": {
+      "byte_size": 52825,
+      "line_count": 936,
+      "imports": [
+        "QuantumOperatorLayer.QuantumOperatorBase",
+        "Becoming.OplaxHistory",
+        "ObservationalFidelity"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "bellPauliX",
+          "qualified_name_hint": "QuantumOperatorLayer.bellPauliX",
+          "line": 42
+        },
+        {
+          "kind": "def",
+          "name": "bellPauliZ",
+          "qualified_name_hint": "QuantumOperatorLayer.bellPauliZ",
+          "line": 46
+        },
+        {
+          "kind": "theorem",
+          "name": "bellPauliX_isHermitian",
+          "qualified_name_hint": "QuantumOperatorLayer.bellPauliX_isHermitian",
+          "line": 49
+        },
+        {
+          "kind": "theorem",
+          "name": "bellPauliZ_isHermitian",
+          "qualified_name_hint": "QuantumOperatorLayer.bellPauliZ_isHermitian",
+          "line": 53
+        },
+        {
+          "kind": "theorem",
+          "name": "bellPauliX_sq",
+          "qualified_name_hint": "QuantumOperatorLayer.bellPauliX_sq",
+          "line": 57
+        },
+        {
+          "kind": "theorem",
+          "name": "bellPauliZ_sq",
+          "qualified_name_hint": "QuantumOperatorLayer.bellPauliZ_sq",
+          "line": 61
+        },
+        {
+          "kind": "theorem",
+          "name": "bellPauliZ_mul_X_add_X_mul_Z",
+          "qualified_name_hint": "QuantumOperatorLayer.bellPauliZ_mul_X_add_X_mul_Z",
+          "line": 65
+        },
+        {
+          "kind": "def",
+          "name": "partialTraceA",
+          "qualified_name_hint": "QuantumOperatorLayer.partialTraceA",
+          "line": 71
+        },
+        {
+          "kind": "def",
+          "name": "partialTraceB",
+          "qualified_name_hint": "QuantumOperatorLayer.partialTraceB",
+          "line": 76
+        },
+        {
+          "kind": "theorem",
+          "name": "partialTraceA_isHermitian",
+          "qualified_name_hint": "QuantumOperatorLayer.partialTraceA_isHermitian",
+          "line": 80
+        },
+        {
+          "kind": "theorem",
+          "name": "partialTraceB_isHermitian",
+          "qualified_name_hint": "QuantumOperatorLayer.partialTraceB_isHermitian",
+          "line": 87
+        },
+        {
+          "kind": "theorem",
+          "name": "partialTraceA_psd",
+          "qualified_name_hint": "QuantumOperatorLayer.partialTraceA_psd",
+          "line": 94
+        },
+        {
+          "kind": "theorem",
+          "name": "partialTraceB_psd",
+          "qualified_name_hint": "QuantumOperatorLayer.partialTraceB_psd",
+          "line": 136
+        },
+        {
+          "kind": "theorem",
+          "name": "partialTraceA_trace",
+          "qualified_name_hint": "QuantumOperatorLayer.partialTraceA_trace",
+          "line": 190
+        },
+        {
+          "kind": "theorem",
+          "name": "partialTraceB_trace",
+          "qualified_name_hint": "QuantumOperatorLayer.partialTraceB_trace",
+          "line": 195
+        },
+        {
+          "kind": "def",
+          "name": "partialTraceA_density",
+          "qualified_name_hint": "QuantumOperatorLayer.partialTraceA_density",
+          "line": 200
+        },
+        {
+          "kind": "def",
+          "name": "partialTraceB_density",
+          "qualified_name_hint": "QuantumOperatorLayer.partialTraceB_density",
+          "line": 207
+        },
+        {
+          "kind": "theorem",
+          "name": "trace_kronecker_left",
+          "qualified_name_hint": "QuantumOperatorLayer.trace_kronecker_left",
+          "line": 213
+        },
+        {
+          "kind": "theorem",
+          "name": "trace_kronecker_right",
+          "qualified_name_hint": "QuantumOperatorLayer.trace_kronecker_right",
+          "line": 233
+        },
+        {
+          "kind": "def",
+          "name": "bellPhiPlusMat",
+          "qualified_name_hint": "QuantumOperatorLayer.bellPhiPlusMat",
+          "line": 254
+        },
+        {
+          "kind": "def",
+          "name": "bellPhiMinusMat",
+          "qualified_name_hint": "QuantumOperatorLayer.bellPhiMinusMat",
+          "line": 258
+        },
+        {
+          "kind": "theorem",
+          "name": "bellPhiPlusMat_psd",
+          "qualified_name_hint": "QuantumOperatorLayer.bellPhiPlusMat_psd",
+          "line": 262
+        },
+        {
+          "kind": "theorem",
+          "name": "bellPhiMinusMat_psd",
+          "qualified_name_hint": "QuantumOperatorLayer.bellPhiMinusMat_psd",
+          "line": 280
+        },
+        {
+          "kind": "def",
+          "name": "bellPhiPlus",
+          "qualified_name_hint": "QuantumOperatorLayer.bellPhiPlus",
+          "line": 299
+        },
+        {
+          "kind": "def",
+          "name": "bellPhiMinus",
+          "qualified_name_hint": "QuantumOperatorLayer.bellPhiMinus",
+          "line": 308
+        },
+        {
+          "kind": "def",
+          "name": "boolToFin2",
+          "qualified_name_hint": "QuantumOperatorLayer.boolToFin2",
+          "line": 319
+        },
+        {
+          "kind": "def",
+          "name": "fin2ToBool",
+          "qualified_name_hint": "QuantumOperatorLayer.fin2ToBool",
+          "line": 323
+        },
+        {
+          "kind": "theorem",
+          "name": "fin2ToBool_boolToFin2",
+          "qualified_name_hint": "QuantumOperatorLayer.fin2ToBool_boolToFin2",
+          "line": 326
+        },
+        {
+          "kind": "theorem",
+          "name": "boolToFin2_fin2ToBool",
+          "qualified_name_hint": "QuantumOperatorLayer.boolToFin2_fin2ToBool",
+          "line": 329
+        },
+        {
+          "kind": "def",
+          "name": "boolEquivFin2",
+          "qualified_name_hint": "QuantumOperatorLayer.boolEquivFin2",
+          "line": 333
+        },
+        {
+          "kind": "def",
+          "name": "compBasisJointDist",
+          "qualified_name_hint": "QuantumOperatorLayer.compBasisJointDist",
+          "line": 340
+        },
+        {
+          "kind": "theorem",
+          "name": "partialTraceA_bellPhiPlus",
+          "qualified_name_hint": "QuantumOperatorLayer.partialTraceA_bellPhiPlus",
+          "line": 352
+        },
+        {
+          "kind": "theorem",
+          "name": "partialTraceA_bellPhiMinus",
+          "qualified_name_hint": "QuantumOperatorLayer.partialTraceA_bellPhiMinus",
+          "line": 358
+        },
+        {
+          "kind": "theorem",
+          "name": "partialTraceB_bellPhiPlus",
+          "qualified_name_hint": "QuantumOperatorLayer.partialTraceB_bellPhiPlus",
+          "line": 364
+        },
+        {
+          "kind": "theorem",
+          "name": "partialTraceB_bellPhiMinus",
+          "qualified_name_hint": "QuantumOperatorLayer.partialTraceB_bellPhiMinus",
+          "line": 370
+        },
+        {
+          "kind": "theorem",
+          "name": "bell_trace_mul_zero",
+          "qualified_name_hint": "QuantumOperatorLayer.bell_trace_mul_zero",
+          "line": 376
+        },
+        {
+          "kind": "theorem",
+          "name": "bell_traceNormSplit_eq_two",
+          "qualified_name_hint": "QuantumOperatorLayer.bell_traceNormSplit_eq_two",
+          "line": 381
+        },
+        {
+          "kind": "theorem",
+          "name": "bell_traceDist_eq_one",
+          "qualified_name_hint": "QuantumOperatorLayer.bell_traceDist_eq_one",
+          "line": 414
+        },
+        {
+          "kind": "theorem",
+          "name": "bellPhiPlus_compBasisJointDist",
+          "qualified_name_hint": "QuantumOperatorLayer.bellPhiPlus_compBasisJointDist",
+          "line": 418
+        },
+        {
+          "kind": "theorem",
+          "name": "bellPhiMinus_compBasisJointDist",
+          "qualified_name_hint": "QuantumOperatorLayer.bellPhiMinus_compBasisJointDist",
+          "line": 426
+        },
+        {
+          "kind": "theorem",
+          "name": "bell_local_marginals_blind_and_global_orthogonal",
+          "qualified_name_hint": "QuantumOperatorLayer.bell_local_marginals_blind_and_global_orthogonal",
+          "line": 439
+        },
+        {
+          "kind": "theorem",
+          "name": "bell_compBasis_contrasts_joint_marginal",
+          "qualified_name_hint": "QuantumOperatorLayer.bell_compBasis_contrasts_joint_marginal",
+          "line": 475
+        },
+        {
+          "kind": "theorem",
+          "name": "chsh_scalar_abs_le_two",
+          "qualified_name_hint": "QuantumOperatorLayer.chsh_scalar_abs_le_two",
+          "line": 497
+        },
+        {
+          "kind": "theorem",
+          "name": "lhv_chsh_le_two",
+          "qualified_name_hint": "QuantumOperatorLayer.lhv_chsh_le_two",
+          "line": 526
+        },
+        {
+          "kind": "def",
+          "name": "chshOp",
+          "qualified_name_hint": "QuantumOperatorLayer.chshOp",
+          "line": 545
+        },
+        {
+          "kind": "theorem",
+          "name": "kronecker_smul_right_mat",
+          "qualified_name_hint": "QuantumOperatorLayer.kronecker_smul_right_mat",
+          "line": 549
+        },
+        {
+          "kind": "theorem",
+          "name": "kronecker_add_right_mat",
+          "qualified_name_hint": "QuantumOperatorLayer.kronecker_add_right_mat",
+          "line": 555
+        },
+        {
+          "kind": "theorem",
+          "name": "kronecker_sub_right_mat",
+          "qualified_name_hint": "QuantumOperatorLayer.kronecker_sub_right_mat",
+          "line": 561
+        },
+        {
+          "kind": "theorem",
+          "name": "trace_mul_hermitian_im_zero",
+          "qualified_name_hint": "QuantumOperatorLayer.trace_mul_hermitian_im_zero",
+          "line": 567
+        },
+        {
+          "kind": "theorem",
+          "name": "abs_trace_mul_hermitian_le_one",
+          "qualified_name_hint": "QuantumOperatorLayer.abs_trace_mul_hermitian_le_one",
+          "line": 574
+        },
+        {
+          "kind": "theorem",
+          "name": "product_state_trace_kronecker_re",
+          "qualified_name_hint": "QuantumOperatorLayer.product_state_trace_kronecker_re",
+          "line": 581
+        },
+        {
+          "kind": "theorem",
+          "name": "separable_chsh_le_two_of_contraction",
+          "qualified_name_hint": "QuantumOperatorLayer.separable_chsh_le_two_of_contraction",
+          "line": 589
+        },
+        {
+          "kind": "theorem",
+          "name": "separable_chsh_le_two",
+          "qualified_name_hint": "QuantumOperatorLayer.separable_chsh_le_two",
+          "line": 626
+        },
+        {
+          "kind": "def",
+          "name": "IsSeparable",
+          "qualified_name_hint": "QuantumOperatorLayer.IsSeparable",
+          "line": 642
+        },
+        {
+          "kind": "theorem",
+          "name": "isSeparable_chsh_le_two",
+          "qualified_name_hint": "QuantumOperatorLayer.isSeparable_chsh_le_two",
+          "line": 648
+        },
+        {
+          "kind": "def",
+          "name": "chshA₀",
+          "qualified_name_hint": "QuantumOperatorLayer.chshA₀",
+          "line": 661
+        },
+        {
+          "kind": "def",
+          "name": "chshA₁",
+          "qualified_name_hint": "QuantumOperatorLayer.chshA₁",
+          "line": 664
+        },
+        {
+          "kind": "def",
+          "name": "chshB₀",
+          "qualified_name_hint": "QuantumOperatorLayer.chshB₀",
+          "line": 667
+        },
+        {
+          "kind": "def",
+          "name": "chshB₁",
+          "qualified_name_hint": "QuantumOperatorLayer.chshB₁",
+          "line": 671
+        },
+        {
+          "kind": "def",
+          "name": "bellChshOp",
+          "qualified_name_hint": "QuantumOperatorLayer.bellChshOp",
+          "line": 675
+        },
+        {
+          "kind": "theorem",
+          "name": "chshA₀_involution",
+          "qualified_name_hint": "QuantumOperatorLayer.chshA₀_involution",
+          "line": 678
+        },
+        {
+          "kind": "theorem",
+          "name": "chshA₁_involution",
+          "qualified_name_hint": "QuantumOperatorLayer.chshA₁_involution",
+          "line": 681
+        },
+        {
+          "kind": "theorem",
+          "name": "chshB₀_involution",
+          "qualified_name_hint": "QuantumOperatorLayer.chshB₀_involution",
+          "line": 684
+        },
+        {
+          "kind": "theorem",
+          "name": "chshB₁_involution",
+          "qualified_name_hint": "QuantumOperatorLayer.chshB₁_involution",
+          "line": 707
+        },
+        {
+          "kind": "theorem",
+          "name": "bellPhiPlus_trace_ZZ",
+          "qualified_name_hint": "QuantumOperatorLayer.bellPhiPlus_trace_ZZ",
+          "line": 730
+        },
+        {
+          "kind": "theorem",
+          "name": "bellPhiPlus_trace_ZX",
+          "qualified_name_hint": "QuantumOperatorLayer.bellPhiPlus_trace_ZX",
+          "line": 736
+        },
+        {
+          "kind": "theorem",
+          "name": "bellPhiPlus_trace_XZ",
+          "qualified_name_hint": "QuantumOperatorLayer.bellPhiPlus_trace_XZ",
+          "line": 743
+        },
+        {
+          "kind": "theorem",
+          "name": "bellPhiPlus_trace_XX",
+          "qualified_name_hint": "QuantumOperatorLayer.bellPhiPlus_trace_XX",
+          "line": 750
+        },
+        {
+          "kind": "theorem",
+          "name": "bell_chsh_eq_two_sqrt_two",
+          "qualified_name_hint": "QuantumOperatorLayer.bell_chsh_eq_two_sqrt_two",
+          "line": 758
+        },
+        {
+          "kind": "theorem",
+          "name": "bell_not_separable",
+          "qualified_name_hint": "QuantumOperatorLayer.bell_not_separable",
+          "line": 794
+        },
+        {
+          "kind": "theorem",
+          "name": "bellPhiMinus_trace_ZZ",
+          "qualified_name_hint": "QuantumOperatorLayer.bellPhiMinus_trace_ZZ",
+          "line": 802
+        },
+        {
+          "kind": "theorem",
+          "name": "bellPhiMinus_trace_ZX",
+          "qualified_name_hint": "QuantumOperatorLayer.bellPhiMinus_trace_ZX",
+          "line": 808
+        },
+        {
+          "kind": "theorem",
+          "name": "bellPhiMinus_trace_XZ",
+          "qualified_name_hint": "QuantumOperatorLayer.bellPhiMinus_trace_XZ",
+          "line": 815
+        },
+        {
+          "kind": "theorem",
+          "name": "bellPhiMinus_trace_XX",
+          "qualified_name_hint": "QuantumOperatorLayer.bellPhiMinus_trace_XX",
+          "line": 822
+        },
+        {
+          "kind": "theorem",
+          "name": "bellPhiMinus_not_separable",
+          "qualified_name_hint": "QuantumOperatorLayer.bellPhiMinus_not_separable",
+          "line": 829
+        },
+        {
+          "kind": "theorem",
+          "name": "three_layer_blindness_separation",
+          "qualified_name_hint": "QuantumOperatorLayer.three_layer_blindness_separation",
+          "line": 878
+        }
+      ],
+      "declaration_counts": {
+        "def": 21,
+        "theorem": 55
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "b917ae91ff6db176d460a5d332e193d545ad4277abfc0e95224a97d2894ad84e": {
       "byte_size": 1598,
       "line_count": 28,
@@ -544959,6 +547779,28 @@
         "unsafe": []
       },
       "print_axioms_commands": 39
+    },
+    "db812d61670d8feda7a608bf891746d7295dff9451d88a5746849bc3e0c54ec0": {
+      "byte_size": 797,
+      "line_count": 18,
+      "imports": [
+        "QuantumOperatorLayer.QuantumOperatorBase",
+        "QuantumOperatorLayer.IncompatibleObservables",
+        "QuantumOperatorLayer.SubalgebraBoundary",
+        "QuantumOperatorLayer.BellBlindness",
+        "QuantumOperatorLayer.PetzRecovery",
+        "QuantumOperatorLayer.QuantumCommutativeBridge"
+      ],
+      "declarations": [],
+      "declaration_counts": {},
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
     },
     "db86c041f40bfb4bfa05f4ce41dbf62f0ebb849bc27c2378bbba3798159c4432": {
       "byte_size": 8460,
@@ -634594,6 +637436,416 @@
       "declaration_counts": {
         "def": 25,
         "theorem": 116
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "ff715c095eaa0365cb5d45c758a8846a18a67cad3aa955e4c5a97e6fba308179": {
+      "byte_size": 126936,
+      "line_count": 2210,
+      "imports": [
+        "QuantumOperatorLayer.QuantumOperatorBase",
+        "Becoming.OplaxHistory",
+        "Becoming.PacedStock",
+        "ObservationalFidelity",
+        "Mathlib.Analysis.SpecialFunctions.Log.Deriv"
+      ],
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "IsPosDef.add",
+          "qualified_name_hint": "QuantumOperatorLayer.IsPosDef.add",
+          "line": 41
+        },
+        {
+          "kind": "theorem",
+          "name": "SpectralWitness.commute_funcApply",
+          "qualified_name_hint": "QuantumOperatorLayer.SpectralWitness.commute_funcApply",
+          "line": 47
+        },
+        {
+          "kind": "theorem",
+          "name": "PosSpectralWitness.sqrt_eq_of_eq",
+          "qualified_name_hint": "QuantumOperatorLayer.PosSpectralWitness.sqrt_eq_of_eq",
+          "line": 95
+        },
+        {
+          "kind": "theorem",
+          "name": "PosSpectralWitness.invSqrt_eq_of_eq",
+          "qualified_name_hint": "QuantumOperatorLayer.PosSpectralWitness.invSqrt_eq_of_eq",
+          "line": 116
+        },
+        {
+          "kind": "theorem",
+          "name": "complex_norm_sq_eq_mul_conj_re",
+          "qualified_name_hint": "QuantumOperatorLayer.complex_norm_sq_eq_mul_conj_re",
+          "line": 124
+        },
+        {
+          "kind": "theorem",
+          "name": "normSq_gram_eq",
+          "qualified_name_hint": "QuantumOperatorLayer.normSq_gram_eq",
+          "line": 127
+        },
+        {
+          "kind": "def",
+          "name": "petzChannel",
+          "qualified_name_hint": "QuantumOperatorLayer.petzChannel",
+          "line": 166
+        },
+        {
+          "kind": "theorem",
+          "name": "petzChannel_apply",
+          "qualified_name_hint": "QuantumOperatorLayer.petzChannel_apply",
+          "line": 186
+        },
+        {
+          "kind": "theorem",
+          "name": "petz_is_cptp",
+          "qualified_name_hint": "QuantumOperatorLayer.petz_is_cptp",
+          "line": 205
+        },
+        {
+          "kind": "theorem",
+          "name": "petz_fixes_reference",
+          "qualified_name_hint": "QuantumOperatorLayer.petz_fixes_reference",
+          "line": 217
+        },
+        {
+          "kind": "def",
+          "name": "unitaryChannel",
+          "qualified_name_hint": "QuantumOperatorLayer.unitaryChannel",
+          "line": 225
+        },
+        {
+          "kind": "theorem",
+          "name": "petz_unitary_exact_recovery",
+          "qualified_name_hint": "QuantumOperatorLayer.petz_unitary_exact_recovery",
+          "line": 231
+        },
+        {
+          "kind": "abbrev",
+          "name": "PetzSectorIdx",
+          "qualified_name_hint": "QuantumOperatorLayer.PetzSectorIdx",
+          "line": 278
+        },
+        {
+          "kind": "def",
+          "name": "IsSectorLocal",
+          "qualified_name_hint": "QuantumOperatorLayer.IsSectorLocal",
+          "line": 282
+        },
+        {
+          "kind": "def",
+          "name": "sectorCommUnit",
+          "qualified_name_hint": "QuantumOperatorLayer.sectorCommUnit",
+          "line": 289
+        },
+        {
+          "kind": "theorem",
+          "name": "sectorCommUnit_apply_same",
+          "qualified_name_hint": "QuantumOperatorLayer.sectorCommUnit_apply_same",
+          "line": 301
+        },
+        {
+          "kind": "theorem",
+          "name": "sectorCommUnit_apply_ne_left",
+          "qualified_name_hint": "QuantumOperatorLayer.sectorCommUnit_apply_ne_left",
+          "line": 308
+        },
+        {
+          "kind": "theorem",
+          "name": "sectorCommUnit_apply_ne_right",
+          "qualified_name_hint": "QuantumOperatorLayer.sectorCommUnit_apply_ne_right",
+          "line": 314
+        },
+        {
+          "kind": "theorem",
+          "name": "sectorCommUnit_conjTranspose",
+          "qualified_name_hint": "QuantumOperatorLayer.sectorCommUnit_conjTranspose",
+          "line": 320
+        },
+        {
+          "kind": "theorem",
+          "name": "mul_sectorCommUnit_same_apply",
+          "qualified_name_hint": "QuantumOperatorLayer.mul_sectorCommUnit_same_apply",
+          "line": 337
+        },
+        {
+          "kind": "theorem",
+          "name": "mul_sectorCommUnit_ne_apply",
+          "qualified_name_hint": "QuantumOperatorLayer.mul_sectorCommUnit_ne_apply",
+          "line": 364
+        },
+        {
+          "kind": "theorem",
+          "name": "sectorCommUnit_mul_same_apply",
+          "qualified_name_hint": "QuantumOperatorLayer.sectorCommUnit_mul_same_apply",
+          "line": 373
+        },
+        {
+          "kind": "theorem",
+          "name": "sectorCommUnit_mul_ne_apply",
+          "qualified_name_hint": "QuantumOperatorLayer.sectorCommUnit_mul_ne_apply",
+          "line": 400
+        },
+        {
+          "kind": "theorem",
+          "name": "isSectorLocal_iff_commute_sectorCommUnit",
+          "qualified_name_hint": "QuantumOperatorLayer.isSectorLocal_iff_commute_sectorCommUnit",
+          "line": 409
+        },
+        {
+          "kind": "theorem",
+          "name": "IsSectorLocal.mul",
+          "qualified_name_hint": "QuantumOperatorLayer.IsSectorLocal.mul",
+          "line": 451
+        },
+        {
+          "kind": "theorem",
+          "name": "IsSectorLocal.funcApply",
+          "qualified_name_hint": "QuantumOperatorLayer.IsSectorLocal.funcApply",
+          "line": 467
+        },
+        {
+          "kind": "def",
+          "name": "sectorCondExpKraus",
+          "qualified_name_hint": "QuantumOperatorLayer.sectorCondExpKraus",
+          "line": 478
+        },
+        {
+          "kind": "theorem",
+          "name": "sectorCondExp_adjoint_eq_apply",
+          "qualified_name_hint": "QuantumOperatorLayer.sectorCondExp_adjoint_eq_apply",
+          "line": 566
+        },
+        {
+          "kind": "theorem",
+          "name": "sectorCondExp_fixes_local",
+          "qualified_name_hint": "QuantumOperatorLayer.sectorCondExp_fixes_local",
+          "line": 579
+        },
+        {
+          "kind": "theorem",
+          "name": "petz_condExp_exact_recovery",
+          "qualified_name_hint": "QuantumOperatorLayer.petz_condExp_exact_recovery",
+          "line": 602
+        },
+        {
+          "kind": "def",
+          "name": "ampDampHalfChannel",
+          "qualified_name_hint": "QuantumOperatorLayer.ampDampHalfChannel",
+          "line": 628
+        },
+        {
+          "kind": "theorem",
+          "name": "petz_ampDamp_nonrecovery_witness",
+          "qualified_name_hint": "QuantumOperatorLayer.petz_ampDamp_nonrecovery_witness",
+          "line": 645
+        },
+        {
+          "kind": "def",
+          "name": "entanglementFidelity",
+          "qualified_name_hint": "QuantumOperatorLayer.entanglementFidelity",
+          "line": 764
+        },
+        {
+          "kind": "theorem",
+          "name": "entanglementFidelity_nonneg",
+          "qualified_name_hint": "QuantumOperatorLayer.entanglementFidelity_nonneg",
+          "line": 768
+        },
+        {
+          "kind": "def",
+          "name": "bkAop",
+          "qualified_name_hint": "QuantumOperatorLayer.bkAop",
+          "line": 773
+        },
+        {
+          "kind": "def",
+          "name": "bkBop",
+          "qualified_name_hint": "QuantumOperatorLayer.bkBop",
+          "line": 781
+        },
+        {
+          "kind": "theorem",
+          "name": "bkZ_le_one",
+          "qualified_name_hint": "QuantumOperatorLayer.bkZ_le_one",
+          "line": 789
+        },
+        {
+          "kind": "theorem",
+          "name": "sum4_swap_prod",
+          "qualified_name_hint": "QuantumOperatorLayer.sum4_swap_prod",
+          "line": 958
+        },
+        {
+          "kind": "theorem",
+          "name": "bkPetzTrace_eq",
+          "qualified_name_hint": "QuantumOperatorLayer.bkPetzTrace_eq",
+          "line": 972
+        },
+        {
+          "kind": "theorem",
+          "name": "bkX_eq",
+          "qualified_name_hint": "QuantumOperatorLayer.bkX_eq",
+          "line": 1084
+        },
+        {
+          "kind": "theorem",
+          "name": "barnum_knill_petz_bound",
+          "qualified_name_hint": "QuantumOperatorLayer.barnum_knill_petz_bound",
+          "line": 1101
+        },
+        {
+          "kind": "def",
+          "name": "bitFlipQuarterChannel",
+          "qualified_name_hint": "QuantumOperatorLayer.bitFlipQuarterChannel",
+          "line": 1231
+        },
+        {
+          "kind": "theorem",
+          "name": "barnum_knill_strict_suboptimality_witness",
+          "qualified_name_hint": "QuantumOperatorLayer.barnum_knill_strict_suboptimality_witness",
+          "line": 1245
+        },
+        {
+          "kind": "def",
+          "name": "chi2Divergence",
+          "qualified_name_hint": "QuantumOperatorLayer.chi2Divergence",
+          "line": 1373
+        },
+        {
+          "kind": "theorem",
+          "name": "chi2Divergence_nonneg",
+          "qualified_name_hint": "QuantumOperatorLayer.chi2Divergence_nonneg",
+          "line": 1378
+        },
+        {
+          "kind": "theorem",
+          "name": "cptp_traceDist_data_processing",
+          "qualified_name_hint": "QuantumOperatorLayer.cptp_traceDist_data_processing",
+          "line": 1390
+        },
+        {
+          "kind": "theorem",
+          "name": "chi2_data_processing",
+          "qualified_name_hint": "QuantumOperatorLayer.chi2_data_processing",
+          "line": 1399
+        },
+        {
+          "kind": "theorem",
+          "name": "sum_single_quadForm",
+          "qualified_name_hint": "QuantumOperatorLayer.sum_single_quadForm",
+          "line": 1428
+        },
+        {
+          "kind": "theorem",
+          "name": "traceNorm_sq_le_chi2",
+          "qualified_name_hint": "QuantumOperatorLayer.traceNorm_sq_le_chi2",
+          "line": 1450
+        },
+        {
+          "kind": "theorem",
+          "name": "four_mul_traceDist_sq_le_chi2",
+          "qualified_name_hint": "QuantumOperatorLayer.four_mul_traceDist_sq_le_chi2",
+          "line": 1537
+        },
+        {
+          "kind": "theorem",
+          "name": "continuous_chi2_headroom_margin",
+          "qualified_name_hint": "QuantumOperatorLayer.continuous_chi2_headroom_margin",
+          "line": 1551
+        },
+        {
+          "kind": "def",
+          "name": "klDiv",
+          "qualified_name_hint": "QuantumOperatorLayer.klDiv",
+          "line": 1585
+        },
+        {
+          "kind": "theorem",
+          "name": "klDiv_nonneg",
+          "qualified_name_hint": "QuantumOperatorLayer.klDiv_nonneg",
+          "line": 1589
+        },
+        {
+          "kind": "theorem",
+          "name": "klDiv_eq_zero_iff",
+          "qualified_name_hint": "QuantumOperatorLayer.klDiv_eq_zero_iff",
+          "line": 1617
+        },
+        {
+          "kind": "theorem",
+          "name": "log_sum_ineq",
+          "qualified_name_hint": "QuantumOperatorLayer.log_sum_ineq",
+          "line": 1677
+        },
+        {
+          "kind": "theorem",
+          "name": "binary_pinsker",
+          "qualified_name_hint": "QuantumOperatorLayer.binary_pinsker",
+          "line": 1752
+        },
+        {
+          "kind": "theorem",
+          "name": "classical_pinsker",
+          "qualified_name_hint": "QuantumOperatorLayer.classical_pinsker",
+          "line": 1899
+        },
+        {
+          "kind": "def",
+          "name": "bayesKernel",
+          "qualified_name_hint": "QuantumOperatorLayer.bayesKernel",
+          "line": 1997
+        },
+        {
+          "kind": "theorem",
+          "name": "bayesKernel_apply_pos",
+          "qualified_name_hint": "QuantumOperatorLayer.bayesKernel_apply_pos",
+          "line": 2014
+        },
+        {
+          "kind": "def",
+          "name": "bayesRecover",
+          "qualified_name_hint": "QuantumOperatorLayer.bayesRecover",
+          "line": 2021
+        },
+        {
+          "kind": "theorem",
+          "name": "classical_bayes_petz_recovery_bound",
+          "qualified_name_hint": "QuantumOperatorLayer.classical_bayes_petz_recovery_bound",
+          "line": 2028
+        },
+        {
+          "kind": "theorem",
+          "name": "kl_zero_exact_reversibility",
+          "qualified_name_hint": "QuantumOperatorLayer.kl_zero_exact_reversibility",
+          "line": 2138
+        },
+        {
+          "kind": "theorem",
+          "name": "kl_loss_margin_transfer",
+          "qualified_name_hint": "QuantumOperatorLayer.kl_loss_margin_transfer",
+          "line": 2158
+        },
+        {
+          "kind": "theorem",
+          "name": "oplax_paced_petz_summary",
+          "qualified_name_hint": "QuantumOperatorLayer.oplax_paced_petz_summary",
+          "line": 2193
+        }
+      ],
+      "declaration_counts": {
+        "abbrev": 1,
+        "def": 14,
+        "theorem": 49
       },
       "textual_markers": {
         "sorry": [],
