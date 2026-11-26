@@ -38,6 +38,8 @@ The existing three-rafter model specifies activity at each step. Its conclusion 
 
 **各自能回答，能否共同回答？ · When readings only partly overlap.** A rule that works for one observer and a rule that works for another may offer different acts. For the same admissibility requirement, a single response relation works for both exactly when each starting situation has an act acceptable everywhere reachable by finitely many steps that either observer treats alike. 在四格模型里，一人只能看到行，另一人只能看到列。任务允许如实报出自己看到的是哪一位及其值。两人各有正确的办法，但从任何格先沿同行、再沿同列即可到达四格，任何固定的报告总会在其中一格错。再告诉看列的人「行和列的值是否相同」，他就能推回行值，两人于是可以用同一套报告。这里明确给出了传递什么信息足以使共同判断成为可能。[判据、反例与修复](OverlappingReadings.lean)
 
+**一次行动怎样改变下一次的共同判断？** 两种做法都能完成眼前任务。要判断下一轮两方是否还能独立给出相同且正确的答复，需要知道该行动可能留下哪些情形、每一方到截止时能读到什么，以及什么答案在那些情形中可接受。四格试验把核验记录、冗余记录和按时或迟到的替代记录逐一换入。 [两轮协议、结果与复算](TWO-ROUND.md)
+
 从仓库根目录重跑。The command checks the study declarations with the repository's pinned Lean, compares the stated links with its compiled proof terms, and verifies the source-bound [formal receipt](public-links-verification.json). Separately, the script enumerates the four inspections and checks the six coded cells and counterexample pairs for each reader. We compared the coding with the first responses and read both occupancy answers by inspection. Readers can inspect those transcriptions and challenge our coding.
 
 ```sh

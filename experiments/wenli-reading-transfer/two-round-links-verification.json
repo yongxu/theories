@@ -1,0 +1,203 @@
+{
+  "status": "passed",
+  "scope": "Authored study declarations and selected direct uses in their compiled proof terms.",
+  "toolchain": "leanprover/lean4:v4.29.1",
+  "source_sha256": {
+    "Becoming.Acceptance": "a8ff1a2cd56eedd784d76e833f853085f6070f9b26b9115b03df045e3783d093",
+    "Becoming.CommonResponse": "988b1918d0261e3cb589cb7ccd1fa5592e16a8d2b589313fbc97667c95e13f16",
+    "Becoming.Frame": "587cbe0f1adb0ceffa160d6b268afcc07cbc8bcd5ffa8e3b7538132823418466",
+    "Becoming.Grammar": "2093db006e8951b772c73a94ef8ca565b606d25055d44794c42e6d5b4a13c7b9",
+    "Becoming.GrammarLaws": "ad75f543221246585f178439d86fa8f0459bb5107edd4a3878a7179ff4cff0d4",
+    "Becoming.GrammarMap": "4abe8d6ca583e438b5ccd7e851083981b9ea7fb067501c171a4b11c2ae73a485",
+    "Becoming.GuardHorizon": "f783af06a2c37b75b37ef635fc0f2efbf6468777c71767a3b96ec8a01b89d2b7",
+    "Becoming.IntegerOrder": "5c5fff3ecc1ed76bc6a19bd95432eac70f3c579e98e7ddcef84eb41fabe2165c",
+    "Becoming.Integers": "82c9948198f3d18805df7a1a452d2dd567da2a81fc311341238b05e087eaa122",
+    "Becoming.Keeping": "746e129b6140ad62f94ed9bf5958f9e6c2e8a80c9489c6d5c65ea66ff6732dec",
+    "Becoming.PredicateIteration": "113dc53073eafd4510ada5ea3d5bc9398bb8f71bb818b6eccc6ab90c815baaa6",
+    "Becoming.Prelude": "cb2c9c8ba8e16916b41a36e1c392f3cd4840a7436b2817c12796c866908020a7",
+    "Becoming.Viability": "1487ee72b7f744f8f803c73497dbac7dded69c6de76767575326ed0d3a6679e2",
+    "Becoming.Witnesses": "a9be4cf09e2d1a6a60fd88ed7a72c3799f7919e981a7e1894f4ec48b8637d6db",
+    "Becoming.World": "d780202d3fb0bdb7d056bcc77027b4865f7d7ee2cd91a7835dc5760ebfe46b8a",
+    "GenerativeCore": "e3daca1b729118fc309585a5d3ba1af60ac99cd80bab41e477aed204177069e8",
+    "InquirySufficiency": "d4a95ca842f46ffa9c23eea92d04cdb45027dc6842148d3d0bdc17cd65ad18f2",
+    "OverlappingReadings": "21b020dd578ef4bf39074d60eb3ddd11006694dbffe11959bead57c2aa1f17d1",
+    "ReachableReadings": "885ba09bdd99883f57f0780ca9713484378cdeca05c0683a09a1ebac4814e41d",
+    "TwoRoundGrid": "5613f9c090124f5d87b88fe962f078265c06e1d3b7da7da9f002b67ddcdd5171",
+    "TwoRoundResponse": "67c101485f1573f58b1cd9f71c0f29e825d9cf5543072085d783778369744ea6"
+  },
+  "audits": {
+    "TwoRoundResponse": {
+      "theorems": 2,
+      "declarations": 4,
+      "with_axioms": {}
+    },
+    "ReachableReadings": {
+      "theorems": 3,
+      "declarations": 10,
+      "with_axioms": {}
+    },
+    "TwoRoundGrid": {
+      "theorems": 3,
+      "declarations": 14,
+      "with_axioms": {}
+    }
+  },
+  "modules": [
+    {
+      "module": "TwoRoundResponse",
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "Becoming.TwoRoundResponse.History"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.TwoRoundResponse.guarded"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.TwoRoundResponse.fixed_response_iff_paths"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.TwoRoundResponse.guarded_two_rounds_viable"
+        }
+      ]
+    },
+    {
+      "module": "ReachableReadings",
+      "declarations": [
+        {
+          "kind": "inductive",
+          "name": "Becoming.ReachableReadings.State"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.ReachableReadings.firstRead"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.ReachableReadings.secondRead"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.ReachableReadings.process"
+        },
+        {
+          "kind": "abbrev",
+          "name": "Becoming.ReachableReadings.H"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.ReachableReadings.alike"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.ReachableReadings.correct"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.ReachableReadings.common_report_on_histories"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.ReachableReadings.paths_after_restriction"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.ReachableReadings.paths_before_restriction_fail"
+        }
+      ]
+    },
+    {
+      "module": "TwoRoundGrid",
+      "declarations": [
+        {
+          "kind": "inductive",
+          "name": "Becoming.TwoRoundGrid.First"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.TwoRoundGrid.plant"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.TwoRoundGrid.initial"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.TwoRoundGrid.choose"
+        },
+        {
+          "kind": "abbrev",
+          "name": "Becoming.TwoRoundGrid.Run"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.TwoRoundGrid.reach"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.TwoRoundGrid.sameRow"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.TwoRoundGrid.sameColumn"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.TwoRoundGrid.Works"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.TwoRoundGrid.separately_feasible"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.TwoRoundGrid.shared_iff_separates"
+        },
+        {
+          "kind": "inductive",
+          "name": "Becoming.TwoRoundGrid.Substitute"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.TwoRoundGrid.delivered"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.TwoRoundGrid.intervention_verdicts"
+        }
+      ]
+    }
+  ],
+  "direct_proof_uses": {
+    "Becoming.TwoRoundResponse.fixed_response_iff_paths": [
+      "Becoming.OverlappingReadings.shared_iff_union",
+      "Becoming.OverlappingReadings.shared_response_iff_paths"
+    ],
+    "Becoming.TwoRoundResponse.guarded_two_rounds_viable": [
+      "Becoming.GuardHorizon.viable_succ_iff"
+    ],
+    "Becoming.ReachableReadings.common_report_on_histories": [
+      "Becoming.«依读而应则共应»",
+      "Becoming.«共应之细»"
+    ],
+    "Becoming.ReachableReadings.paths_after_restriction": [
+      "Becoming.TwoRoundResponse.fixed_response_iff_paths",
+      "Becoming.ReachableReadings.common_report_on_histories"
+    ],
+    "Becoming.ReachableReadings.paths_before_restriction_fail": [],
+    "Becoming.TwoRoundGrid.separately_feasible": [
+      "Becoming.«依读而应则共应»"
+    ],
+    "Becoming.TwoRoundGrid.shared_iff_separates": [
+      "Becoming.TwoRoundResponse.fixed_response_iff_paths",
+      "Becoming.«依读而应则共应»",
+      "Becoming.«共应之细»"
+    ],
+    "Becoming.TwoRoundGrid.intervention_verdicts": [
+      "Becoming.TwoRoundGrid.shared_iff_separates"
+    ]
+  }
+}
