@@ -1,0 +1,16 @@
+{
+  "archive_code_commit": "9de3a287ec6272ab6c2f8a3bf4fc0aab11a19757",
+  "histories": 8,
+  "live_code_commit": "b0e2c9843a9a039ec63e0f83326f2a3d48a64217",
+  "protocol_commit": "cd4366fe734750d1fa2ed2c9acc7d66fa64ec7ae",
+  "python": "3.14.3",
+  "redis_versions": [
+    "8.2.1"
+  ],
+  "sha256": {
+    "archive-result.json": "e6d81043ea933a73de9284c7918550e357316fc5f0e5440b039e49160fd4ce3b",
+    "evidence/live-score.json": "993e96f2316b2497a03e3d947977e4708aa7b3225fe6beb4e38fba4adc9092bc",
+    "evidence/live.jsonl.gz": "d17fd52d7ee985bc106145b79bc45a10be32b8a83f4ea0d784b17be1863be54d"
+  },
+  "uncompressed_live_sha256": "f55e958022a180722b3d21166f331aac4012a23591cdf7904f31d893aec5c8df"
+}
