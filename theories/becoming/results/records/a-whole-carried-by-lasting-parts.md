@@ -16,7 +16,8 @@
 <a id="conditions--条件"></a>
 ## Conditions
 
-- No axiom; the parts' arising and lasting as stated; discrete steps.
+- The parts' arising and lasting as stated.
+- Discrete steps.
 
 <a id="does-not-show--未表明"></a>
 ## Does not show
@@ -73,7 +74,8 @@ Aliases: `A whole carried by lasting parts`, `持续之部分承整体`, `Becomi
 ### History
 
 - 22 October 2026: added (ZG), for the gap the ZH reading raised; study section 340.
+- Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence).
 
 </details>
 
-Documentary review UTC: `2026-10-22T05:43:13+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-25T17:52:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

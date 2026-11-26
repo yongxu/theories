@@ -7,7 +7,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-25T14:00:00+00:00",
+  "reviewed_at_utc": "2026-11-25T17:52:00+00:00",
   "statement": {
     "en": "Over Mathlib ℝ, ObservationalFidelity proves query TV floors, empty-source infeasibility, zero-TV FiberViabilitySplit, Dobrushin-MetricLaxSim risk tubes, feedback breakdown, and Part 6 cemetery collapse vs. signed aggDefect defect-support tubes."
   },
@@ -102,7 +102,10 @@
   ],
   "hypotheses": [
     {
-      "en": "Lean v4.30.0-rc2 + Mathlib standard axioms (propext, Classical.choice, Quot.sound) through the Mathlib periphery workspace; requires finite Fintype state/query spaces, Nonempty U for optimal TV attainment, time-homogeneous Markov steps, and [0, 1]-bounded macro readout b for risk transfer."
+      "en": "Periphery: Mathlib reals."
+    },
+    {
+      "en": "Finite Fintype state/query spaces, Nonempty U for optimal TV attainment, time-homogeneous Markov steps, and [0, 1]-bounded macro readout b for risk transfer."
     },
     {
       "en": "kernel_contraction_tube_via_metricLaxSim additionally assumes alpha in [0, 1), uniform Dobrushin bound <= alpha, uniform rowDefect <= eps (eps >= 0), a macro Viability.Certificate (guardQ, invQ), initial invQ lam0 with tvDist (pushforward f p0) lam0 <= d0 (d0 >= 0), and guard closure (guardQ lam and tvDist (pushforward f p) lam <= max d0 (eps / (1 - alpha)) -> guardS p)."
@@ -299,6 +302,9 @@
     },
     {
       "en": "25 November 2026 (learner-bridge-2026-11-25): added Part 6 cemetery Dobrushin max-survival collapse (cemetery_dobrushin_eq_max_survival, cemetery_contraction_iff_death), signed aggDefect defect-support and switched tubes, and sharp immortal-micro/mortal-macro witness (99 declarations, 70 theorems, receipt 20261125T124818.181422Z) paired with prospective CPU validation (30/30 exact, signed tubes < 1, micro-free uniform vacuity & online lr=0.25 break retained) and audit-real B5 CLI bridge. AI-written."
+    },
+    {
+      "en": "Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence)."
     }
   ]
 }

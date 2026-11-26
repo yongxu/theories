@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-10-26T22:00:00+00:00",
+  "reviewed_at_utc": "2026-11-25T17:52:00+00:00",
   "statement": {
     "en": "A process reaches a configuration from its seeds exactly where every property holding at the seeds and kept by every step holds there; such a property separates it exactly where it is unreached. That every process reaches each configuration none separates is exactly double-negation elimination.",
     "zh": "过程自诸种子到达一个构形，恰在诸种子处成立、为每一步所保持的每个性质都在那里成立之处；这样的性质把它分开，恰在它不可及之处。“每个过程都到达无此种性质分开的每个构形”恰是双重否定消去。"
@@ -59,10 +59,6 @@
     }
   ],
   "hypotheses": [
-    {
-      "en": "No axiom: every cited declaration has an empty axiom report, in a module of the application ring held to the core's conditions (Lean's prelude only).",
-      "zh": "不加公理：所引每项声明的公理报告皆空，所在模块属应用环，守核心之条件（仅用 Lean 前奏）。"
-    },
     {
       "en": "Any process, a step relation on configurations with each step under a move, and any seed property; reach is by finite courses of steps, the empty course included, and properties are Prop-valued.",
       "zh": "任意过程（构形上的步关系，每步有一动作）与任意种子性质；可及经有限步程（含空步程），性质取 Prop 值。"
@@ -206,6 +202,9 @@
     {
       "en": "27 October 2026: added (DF2), reach from a seed as the least invariant, separation exactly where unreached, and the double-negation calibration of the converse; from DEFECTS-FOUND (triage row 55); study section 426.",
       "zh": "2026年10月27日：新增（DF2），自种子之所及为最小不变性质，恰在不可及处被分开，以及逆向之双重否定校准；出自 DEFECTS-FOUND（分诊第 55 行）；研究第 426 节。"
+    },
+    {
+      "en": "Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence)."
     }
   ]
 }

@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "superseded",
   "family": "F01",
-  "reviewed_at_utc": "2026-10-21T18:54:21+00:00",
+  "reviewed_at_utc": "2026-11-25T17:52:00+00:00",
   "statement": {
     "en": "With two drawers in turn, each ranking what it draws over the steps that remain, every profile at a mutual best response at every step from every level draws everything: the base stands from the first step at what stands at nothing.",
     "zh": "两个抽取者轮流、各自按其后各步所抽取排序时，每步、从每个水平都处于相互最优回应的每个组合都全部抽取：自第一步起基础立于零处所立者。"
@@ -62,8 +62,12 @@
   ],
   "hypotheses": [
     {
-      "en": "No axiom. Any law G of what stands; two drawers in turn at each step, the first moving first, no capacity limiting a draw; each ranking the plain sum of its draws over the steps that remain; rules reading the step and the level; natural amounts, discrete steps.",
-      "zh": "不加公理。任一所立之律 G；每步两个抽取者轮流，第一个先抽，无容量限制抽取；各自按其后各步所抽取之和排序；规则读取步与水平；自然数量，离散步。"
+      "en": "Any law G of what stands; two drawers in turn at each step, the first moving first, no capacity limiting a draw; each ranking the plain sum of its draws over the steps that remain; rules reading the step and the level.",
+      "zh": "任一所立之律 G；每步两个抽取者轮流，第一个先抽，无容量限制抽取；各自按其后各步所抽取之和排序；规则读取步与水平。"
+    },
+    {
+      "en": "Discrete steps, natural-number amounts.",
+      "zh": "离散步，自然数量。"
     }
   ],
   "does_not_show": [
@@ -282,6 +286,9 @@
     {
       "en": "22 October 2026, PL1 landing (with CK1, CR1, EM1): THE-THEORY-OF-BECOMING.md re-pointed. Since this record's reviewed hash, the cited text changed only by additions in sections 5, 7.4, 7.5, 7.7, 8.1 item 3 and 8.7 (pools along a run, what a center can know by a step, the deployed pipelines, learners that generalize). Read before re-pointing. The claim is unchanged.",
       "zh": "2026年10月22日，PL1 落地（与 CK1、CR1、EM1）：THE-THEORY-OF-BECOMING.md 重新指向。自本记录所审哈希以来，所引文字只因第 5、7.4、7.5、7.7 节、8.1 第 3 项与 8.7 的增补而变（沿历程的合池、中心逐步能知者、已部署流程、跨状态推广的学习者）。重新指向前已读。论断不变。"
+    },
+    {
+      "en": "Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence)."
     }
   ],
   "superseded_by": "drawers-in-turn"

@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F11",
-  "reviewed_at_utc": "2026-10-26T22:00:00+00:00",
+  "reviewed_at_utc": "2026-11-25T17:52:00+00:00",
   "statement": {
     "en": "In an object calculus with identity, primitive steps, cut and framing and no contraction rule, given a left unit and steps kept under every left context, contraction at a holds, and is admissible, exactly where a reaches a ⊗ a; derivability is then reachability.",
     "zh": "在有恒等、原始步、切与框而无收缩规则的对象演算中，给定左单位且诸步在每个左语境下保持时，a 处的收缩成立且可容许，恰在 a 可达 a ⊗ a 之处；此时可推导即可达。"
@@ -85,8 +85,8 @@
       "zh": "可靠性只是与有限终点可达的对应：构形充当资源表达式，不是命题语言。"
     },
     {
-      "en": "No ethical premise. Axioms: the calculus's theorems have empty axiom reports (its definitions are not audited); of the witnesses, step_frame, the two-unit duplication and the port's have empty reports, the five-state example's and the stock's left unit use propext, and the stock's no-duplication and no-contraction propext and Quot.sound, as the receipt reports.",
-      "zh": "不用伦理前提。公理：演算的定理公理报告皆空（其定义不受审）；见证中，step_frame、两单位之复制与端口的报告为空，五状态例与储备之左单位用 propext，储备之不可复制与不可收缩用 propext 与 Quot.sound，如回执所报。"
+      "en": "No ethical premise.",
+      "zh": "不用伦理前提。"
     }
   ],
   "does_not_show": [
@@ -234,6 +234,9 @@
     {
       "en": "27 October 2026: added (DF2), contraction holding and admissible exactly where duplication is reachable, derivability as reachability, and the witnesses that the context hypothesis is needed; from DEFECTS-FOUND (triage row 286); study section 426.",
       "zh": "2026年10月27日：新增（DF2），收缩恰在复制可达之处成立且可容许，可推导即可达，以及表明语境假设不可去的见证；出自 DEFECTS-FOUND（分诊第 286 行）；研究第 426 节。"
+    },
+    {
+      "en": "Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence)."
     }
   ]
 }

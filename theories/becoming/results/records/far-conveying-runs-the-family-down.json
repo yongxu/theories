@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-10-22T05:43:13+00:00",
+  "reviewed_at_utc": "2026-11-25T17:52:00+00:00",
   "statement": {
     "en": "Balanced and dissipated on across N steps, each conveying from a member of the family, the family's stock falls by at least N; so from a stock of S at most S stages are conveyed.",
     "zh": "族跨 N 步皆衡且耗、每步自族之一员有所输送，则族之存量至少降 N；所以起点存量为 S 者至多输送 S 程。"
@@ -25,8 +25,12 @@
   ],
   "hypotheses": [
     {
-      "en": "No axiom; balance and dissipation on the family at each step of the stretch; whole-number amounts.",
-      "zh": "不加公理；该段每步族上衡且耗；整数之量。"
+      "en": "Whole-number amounts.",
+      "zh": "整数之量。"
+    },
+    {
+      "en": "Balance and dissipation on the family at each step of the stretch.",
+      "zh": "该段每步族上衡且耗。"
     }
   ],
   "does_not_show": [
@@ -148,6 +152,9 @@
     {
       "en": "22 October 2026: added (ZG), for the gap the ZH reading raised; study section 338.",
       "zh": "2026年10月22日：新增（ZG），补中华思想脉络之读所提出的缺口；研究第 338 节。"
+    },
+    {
+      "en": "Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence)."
     }
   ]
 }

@@ -10325,5 +10325,423 @@
   "takes_unbound": {
    "card-discrete-steps": "commitment"
   }
+ },
+ "Becoming.WitnessRefinement.complete_diagnosability_iff_cross_separation": {
+  "family": "D",
+  "source": "lister",
+  "binders": [
+   {
+    "position": 6,
+    "name": "different",
+    "type": "x ≠ y",
+    "premises": [
+     "witnessrefinement-complete-and-separated"
+    ]
+   }
+  ],
+  "takes_unbound": {}
+ },
+ "Becoming.WitnessRefinement.explains_complete_iff": {
+  "family": "D",
+  "source": "lister",
+  "binders": [
+   {
+    "position": 5,
+    "name": "complete",
+    "type": "∀ (d : Becoming.FaultEnvelopes.Domain), d ∈ roster → reports d ≠ none",
+    "premises": [
+     "witnessrefinement-complete-and-separated"
+    ]
+   }
+  ],
+  "takes_unbound": {}
+ },
+ "Becoming.WitnessRefinement.compatible_complete_iff": {
+  "family": "D",
+  "source": "lister",
+  "binders": [
+   {
+    "position": 5,
+    "name": "complete",
+    "type": "∀ (d : Becoming.FaultEnvelopes.Domain), d ∈ roster → reports d ≠ none",
+    "premises": [
+     "witnessrefinement-complete-and-separated"
+    ]
+   }
+  ],
+  "takes_unbound": {}
+ },
+ "Becoming.Readout.no_common_report_iff": {
+  "family": "D",
+  "source": "lister",
+  "binders": [
+   {
+    "position": 8,
+    "name": "different",
+    "type": "x ≠ y",
+    "premises": [
+     "witnessrefinement-complete-and-separated"
+    ]
+   }
+  ],
+  "takes_unbound": {}
+ },
+ "Becoming.Readout.no_common_report_envelopes_iff": {
+  "family": "D",
+  "source": "lister",
+  "binders": [
+   {
+    "position": 8,
+    "name": "different",
+    "type": "x ≠ y",
+    "premises": [
+     "witnessrefinement-complete-and-separated"
+    ]
+   }
+  ],
+  "takes_unbound": {}
+ },
+ "Becoming.WitnessRefinementRuns.run_narrows": {
+  "family": "D",
+  "source": "lister",
+  "binders": [
+   {
+    "position": 9,
+    "name": "a._@._internal._hyg.0",
+    "type": "h ∈ r.state (n + k)",
+    "premises": [
+     "witnessrefinement-complete-and-separated"
+    ]
+   }
+  ],
+  "takes_unbound": {
+   "card-discrete-steps": "commitment",
+   "card-process": "commitment"
+  }
+ },
+ "Becoming.Courses.run_reports_apart": {
+  "family": "D",
+  "source": "lister",
+  "binders": [
+   {
+    "position": 10,
+    "name": "different",
+    "type": "x ≠ y",
+    "premises": [
+     "witnessrefinement-complete-and-separated"
+    ]
+   },
+   {
+    "position": 11,
+    "name": "common",
+    "type": "Becoming.Readout.CommonWitness roster a b",
+    "premises": [
+     "witnessrefinement-complete-and-separated"
+    ]
+   },
+   {
+    "position": 13,
+    "name": "a._@._internal._hyg.0",
+    "type": "Becoming.Readout.Explains roster a x fun d => o (r.state d)",
+    "premises": [
+     "witnessrefinement-complete-and-separated"
+    ]
+   }
+  ],
+  "takes_unbound": {
+   "card-process": "commitment"
+  }
+ },
+ "Becoming.Dephasing.dephase_keeps_response_iff": {
+  "family": "D",
+  "source": "lister",
+  "binders": [],
+  "takes_unbound": {
+   "dephasing-merged-reduction-and-joint-register": "definition"
+  }
+ },
+ "Becoming.Dephasing.joint_reversal_restores_control": {
+  "family": "D",
+  "source": "lister",
+  "binders": [],
+  "takes_unbound": {
+   "dephasing-merged-reduction-and-joint-register": "definition"
+  }
+ },
+ "Becoming.Dephasing.not_lossless": {
+  "family": "D",
+  "source": "lister",
+  "binders": [],
+  "takes_unbound": {
+   "card-process": "commitment",
+   "dephasing-merged-reduction-and-joint-register": "definition"
+  }
+ },
+ "Becoming.Dephasing.no_restore_along": {
+  "family": "D",
+  "source": "lister",
+  "binders": [],
+  "takes_unbound": {
+   "card-discrete-steps": "commitment",
+   "card-process": "commitment",
+   "dephasing-merged-reduction-and-joint-register": "definition"
+  }
+ },
+ "Generative.ReconfigurableSupportLogic.fixed_route_behavior_iff": {
+  "family": "D",
+  "source": "source text",
+  "binders": [
+   {
+    "position": 6,
+    "name": "route",
+    "type": "s.route = t.route",
+    "premises": [
+     "reconf-support-fixed-route-and-permitted"
+    ]
+   }
+  ],
+  "takes_unbound": {
+   "card-process": "commitment"
+  }
+ },
+ "Generative.ReconfigurableSupportLogic.probe_exact": {
+  "family": "D",
+  "source": "source text",
+  "binders": [],
+  "takes_unbound": {
+   "card-process": "commitment",
+   "reconf-support-fixed-route-and-permitted": "definition"
+  }
+ },
+ "Generative.ReconfigurableSupportLogic.Witness.hidden_formed": {
+  "family": "D",
+  "source": "source text",
+  "binders": [],
+  "takes_unbound": {}
+ },
+ "Becoming.BlanketWeights.independentGiven_of_detailedBalance": {
+  "family": "D",
+  "source": "lister",
+  "binders": [
+   {
+    "position": 9,
+    "name": "pos",
+    "type": "∀ (i : I) (b : B) (e : E), 0 < w i b e",
+    "premises": [
+     "blanketweights-positive-detailed-balance-and-closure"
+    ]
+   },
+   {
+    "position": 10,
+    "name": "balanced",
+    "type": "Becoming.BlanketWeights.DetailedBalance w rate",
+    "premises": [
+     "blanketweights-positive-detailed-balance-and-closure"
+    ]
+   },
+   {
+    "position": 11,
+    "name": "moves",
+    "type": "∀ (b : B) (e : E) (i i' : I), adj b i i' → 0 < rate b e i i'",
+    "premises": [
+     "blanketweights-positive-detailed-balance-and-closure"
+    ]
+   },
+   {
+    "position": 12,
+    "name": "ratio",
+    "type": "∀ (b : B) (e e' : E) (i i' : I), adj b i i' → rate b e i i' * rate b e' i' i = rate b e i' i * rate b e' i i'",
+    "premises": [
+     "blanketweights-positive-detailed-balance-and-closure"
+    ]
+   },
+   {
+    "position": 13,
+    "name": "joined",
+    "type": "∀ (b : B) (i i' : I), Becoming.«所闭» (adj b) i i'",
+    "premises": [
+     "blanketweights-positive-detailed-balance-and-closure"
+    ]
+   }
+  ],
+  "takes_unbound": {}
+ },
+ "Becoming.BlanketWeights.factorsGiven_of_independentGiven": {
+  "family": "D",
+  "source": "lister",
+  "binders": [
+   {
+    "position": 9,
+    "name": "dl",
+    "type": "Becoming.Distinct li",
+    "premises": [
+     "card-listed"
+    ]
+   },
+   {
+    "position": 10,
+    "name": "de",
+    "type": "Becoming.Distinct le",
+    "premises": [
+     "card-listed"
+    ]
+   },
+   {
+    "position": 11,
+    "name": "indep",
+    "type": "Becoming.BlanketWeights.IndependentGiven li le w",
+    "premises": [
+     "blanketweights-positive-detailed-balance-and-closure"
+    ]
+   }
+  ],
+  "takes_unbound": {
+   "k3-decided": "data"
+  }
+ },
+ "Becoming.BlanketWeights.Cycle.not_crossForm": {
+  "family": "D",
+  "source": "lister",
+  "binders": [],
+  "takes_unbound": {}
+ },
+ "Becoming.BlanketWeights.Cycle.periodic": {
+  "family": "D",
+  "source": "lister",
+  "binders": [],
+  "takes_unbound": {}
+ },
+ "Becoming.BlanketWeights.LagRelay.circulates": {
+  "family": "D",
+  "source": "lister",
+  "binders": [],
+  "takes_unbound": {}
+ },
+ "Becoming.BlanketWeights.LagRelay.not_independentGiven": {
+  "family": "D",
+  "source": "lister",
+  "binders": [],
+  "takes_unbound": {}
+ },
+ "ConnectionistRecovery.developmental_response": {
+  "family": "D",
+  "source": "source text",
+  "binders": [
+   {
+    "position": 4,
+    "name": "hσ",
+    "type": "∀ x, HasDerivAt σ (σ' x) x",
+    "premises": [
+     "updater-tanh-aligned-and-conserved-step"
+    ]
+   }
+  ],
+  "takes_unbound": {
+   "card-discrete-steps": "commitment"
+  }
+ },
+ "ConnectionistRecovery.beneficial_iff_hebbian": {
+  "family": "D",
+  "source": "source text",
+  "binders": [
+   {
+    "position": 11,
+    "name": "hτ",
+    "type": "0 < τ",
+    "premises": [
+     "updater-tanh-aligned-and-conserved-step"
+    ]
+   },
+   {
+    "position": 12,
+    "name": "hm",
+    "type": "0 < m",
+    "premises": [
+     "updater-tanh-aligned-and-conserved-step"
+    ]
+   },
+   {
+    "position": 13,
+    "name": "aligned",
+    "type": "g b = m * s b",
+    "premises": [
+     "updater-tanh-aligned-and-conserved-step"
+    ]
+   }
+  ],
+  "takes_unbound": {}
+ },
+ "UpdaterConsequences.cycle_conserves": {
+  "family": "D",
+  "source": "source text",
+  "binders": [],
+  "takes_unbound": {
+   "updater-tanh-aligned-and-conserved-step": "definition"
+  }
+ },
+ "UpdaterConsequences.finite_history_conserves": {
+  "family": "D",
+  "source": "source text",
+  "binders": [],
+  "takes_unbound": {
+   "updater-tanh-aligned-and-conserved-step": "definition"
+  }
+ },
+ "DevelopedResponse.command_uses_gate_and_reading": {
+  "family": "D",
+  "source": "source text",
+  "binders": [
+   {
+    "position": 3,
+    "name": "gate",
+    "type": "s.gate = t.gate",
+    "premises": [
+     "devresponse-enabled-runnable-gate-reading"
+    ]
+   },
+   {
+    "position": 4,
+    "name": "reading",
+    "type": "s.reading = t.reading",
+    "premises": [
+     "devresponse-enabled-runnable-gate-reading"
+    ]
+   }
+  ],
+  "takes_unbound": {}
+ },
+ "DevelopedResponse.enabled_energy_balance": {
+  "family": "D",
+  "source": "source text",
+  "binders": [
+   {
+    "position": 4,
+    "name": "enabled",
+    "type": "Enabled m s e",
+    "premises": [
+     "devresponse-enabled-runnable-gate-reading"
+    ]
+   }
+  ],
+  "takes_unbound": {
+   "card-natural-number-amounts": "commitment"
+  }
+ },
+ "DevelopedResponse.runnable_energy_balance": {
+  "family": "D",
+  "source": "source text",
+  "binders": [
+   {
+    "position": 4,
+    "name": "r",
+    "type": "Runnable m s es",
+    "premises": [
+     "devresponse-enabled-runnable-gate-reading"
+    ]
+   }
+  ],
+  "takes_unbound": {
+   "card-natural-number-amounts": "commitment"
+  }
  }
 }

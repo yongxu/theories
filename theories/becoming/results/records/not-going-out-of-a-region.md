@@ -22,7 +22,6 @@
 <a id="conditions--条件"></a>
 ## Conditions
 
-- No axiom: every cited declaration has an empty axiom report, in core modules held to the core's conditions (Lean's prelude only).
 - Any carrier, any relation and any region given by a Prop-valued predicate; a line is a finite chain of steps of continuation (相续) under any class, the relation met with the class.
 - «不外者内则不出当且仅当闭» takes as a hypothesis that membership is stable, whatever is not outside the region lying in it; «内至外之线有出步» that every step of continuation keeps to the region, its end a member wherever its start is, or goes from a member to something outside; «定则内至外之线有出步» that membership is decided; «对称则不出当且仅当逆不出» that the relation is symmetric.
 
@@ -94,7 +93,8 @@ Aliases: `not going out of a region`, `不出一域`, `不出`, `nothing comes i
 
 - 31 October 2026, board item BD2: created. The formal gap BD's reading of boundaries left (the World's cut defined apart from the grammar's closed region) closed by the grammar's not going out (Becoming.GrammarCrossing): its laws against the closed region, going out and coming in, and the step going out on a line, with the excluded-middle lemma as a witness of what it does not show; the World's cut read as it by definition in conveyance-crosses-the-boundary's seventh law; «所经必同» proved from the step going out. Home 01 §9.9.
 - 1 November 2026, board item OU7 (study section 492): «不出», «闭则不出» and «所闭不出» are now stated in GrammarLaws, after «所闭之界» (the grammar's owner's item held from BD2, patches/owner/02), unchanged: they move from the GrammarCrossing reference to a GrammarLaws reference and proof binding, and the validation scope's receipt and GrammarCrossing's counts are receipt 20261101T094230.205342Z's. Nothing else the record states changed.
+- Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence).
 
 </details>
 
-Documentary review UTC: `2026-11-01T09:47:31+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-25T17:52:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

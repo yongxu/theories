@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F04",
-  "reviewed_at_utc": "2026-10-21T07:10:48+00:00",
+  "reviewed_at_utc": "2026-11-25T17:52:00+00:00",
   "statement": {
     "en": "Below a level out of one step's reach, where the next level and the weighted gain rise with the level, every optimum of a far-sighted order rebuilds the base as fast as it renews, drawing nothing, and restores every dependence whose need the rising level meets.",
     "zh": "在一步不可及的水平之下，下一水平与加权增益都随水平上升时，远见之序的每个最优都按更新尽快重建基础、不抽取，并恢复其需要为上升水平所满足的每个依存。"
@@ -88,12 +88,16 @@
   ],
   "hypotheses": [
     {
-      "en": "No axiom. Discrete steps, natural amounts, natural weights. Courses open from s at most y; a renewal law R with z + R z rising with z below y; n + 1 steps; the weighted gain rising with the level up to y (strictly, for every optimum) and greatest at y (more than every other level, for standing at y); a capacity covering y + R y and R 0.",
-      "zh": "不加公理。离散步、自然数量与自然数权重。自不超过 y 的 s 开放的过程；更新之律 R，z + R z 在 y 之下随 z 上升；n + 1 步；加权增益随水平升至 y（对每个最优须严格）且在 y 最大（对处于 y 须多于其他每个水平）；容量足以承担 y + R y 与 R 0。"
+      "en": "Discrete steps, natural amounts, natural weights. Courses open from s at most y; a renewal law R with z + R z rising with z below y; n + 1 steps; the weighted gain rising with the level up to y (strictly, for every optimum) and greatest at y (more than every other level, for standing at y); a capacity covering y + R y and R 0.",
+      "zh": "离散步、自然数量与自然数权重。自不超过 y 的 s 开放的过程；更新之律 R，z + R z 在 y 之下随 z 上升；n + 1 步；加权增益随水平升至 y（对每个最优须严格）且在 y 最大（对处于 y 须多于其他每个水平）；容量足以承担 y + R y 与 R 0。"
     },
     {
-      "en": "For the web law, a dependence on the condition as it stands at the start. Which formation optimizes, by which order, weighting, capacity and horizon, and the renewal law are supplied; the core asserts no course of any actual optimizer.",
-      "zh": "对网之律：起始时的依存。哪个构成优化、按何序、权重、容量与视野，以及更新之律，都是给定的；核心不对任何实际优化者的过程作断言。"
+      "en": "For the web law, a dependence on the condition as it stands at the start.",
+      "zh": "对网之律：起始时的依存。"
+    },
+    {
+      "en": "Which formation optimizes, by which order, weighting, capacity and horizon, and the renewal law are supplied; the core asserts no course of any actual optimizer.",
+      "zh": "哪个构成优化、按何序、权重、容量与视野，以及更新之律，都是给定的；核心不对任何实际优化者的过程作断言。"
     }
   ],
   "does_not_show": [
@@ -586,6 +590,9 @@
     {
       "en": "22 October 2026, SG13: steps met again after a fall are answered (record steps-met-again-after-a-fall, study section 323); its open item says so. Its laws are unchanged.",
       "zh": "2026年10月22日，SG13：跌落后再被满足的步已回答（记录 steps-met-again-after-a-fall，研究第 323 节）；其开放项如此说明。其规律不变。"
+    },
+    {
+      "en": "Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence)."
     }
   ]
 }

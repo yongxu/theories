@@ -20,7 +20,6 @@
 <a id="conditions--条件"></a>
 ## Conditions
 
-- No axiom: the cited declarations have empty axiom reports (core modules Becoming.ValuationFrames and Becoming.Metaethics).
 - The relational reading of living (active and not consuming in the run) and relation as taking part in a common condition are disclosed reading choices, not proved correspondences; standpoints, their regions and significance are supplied.
 - The characterization needs a common condition and some living event; the transmission needs relational neutrality, a hypothesis whose normative standing is a separate question.
 
@@ -82,7 +81,8 @@ Aliases: `Significance through a common condition`, `经共同条件的意义`, 
 ### History
 
 - 27 October 2026: added (DF2), separated from becoming-renewal-reading's claim: read through a run's conditions, a common condition connects the whole, so living significance is a seed with both neutralities, and under relational neutrality valuing a consumer reaches a formation whose support the drawing fails; from DEFECTS-FOUND (triage row 36); study section 426.
+- Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence).
 
 </details>
 
-Documentary review UTC: `2026-10-26T17:10:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-25T17:52:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

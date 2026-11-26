@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F09",
-  "reviewed_at_utc": "2026-10-26T21:50:00+00:00",
+  "reviewed_at_utc": "2026-11-25T17:52:00+00:00",
   "statement": {
     "en": "In a declared joint history of contact, ingestion, transit, acquisition and withdrawal, two histories from one state can end with equal current conditions and used work yet differ in withdrawal, and equal whole-organ burden can carry different signals: the response follows relations the totals omit.",
     "zh": "在所声明的接触、摄入、转运、取得与撤回的联合历史中，由同一状态出发的两段历史可终于相同的当前条件与已用功而撤回不同；相同的整器官负荷可承载不同的信号：回应随总量所略去的关系而定。"
@@ -59,10 +59,6 @@
     {
       "en": "A conditional mechanism, not a calibrated connectome or fitted physiology; the two impossibilities quantify over every state of the joint law, the first uses two histories from one state, the second two states that differ only in where one unit lies.",
       "zh": "条件机制，不是校准的连接组或拟合的生理学；两项不可能对联合之律的每个状态量化，前者用由同一状态出发的两段历史，后者用只在一单位所在上不同的两个状态。"
-    },
-    {
-      "en": "Periphery (its imports reach Mathlib): the account and acquisition laws use propext, with Quot.sound in the account and withdrawal laws; the impossibilities and their witnesses none, as the receipt reports; Classical.choice enters only the module's view laws, not cited here.",
-      "zh": "外围（其导入链含 Mathlib）：账目与取得诸律用 propext，账目与撤回诸律另用 Quot.sound；诸不可能及其见证不用公理，如回执所报；Classical.choice 只进入模块的视图诸律，此处未引。"
     }
   ],
   "does_not_show": [
@@ -170,6 +166,9 @@
     {
       "en": "27 October 2026: added (DF2), equal totals can hide what a capacity carries: material and work kept by every finite history, acquisition and withdrawal, the two histories with equal current conditions and different withdrawal, and equal burden carrying different signals; from DEFECTS-FOUND (triage rows 149 and 113); study section 426.",
       "zh": "2026年10月27日：新增（DF2），相同的总量可隐去能力所承载者：每段有限历史保持物质与功、取得与撤回、当前条件相同而撤回不同的两段历史，以及相同负荷承载不同信号；出自 DEFECTS-FOUND（分诊第 149 行与第 113 行）；研究第 426 节。"
+    },
+    {
+      "en": "Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence)."
     }
   ]
 }

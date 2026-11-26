@@ -36,7 +36,8 @@
 ## Conditions
 
 - Covering (every formation within some admissible boundary of every self), the presupposition sub-true at every standpoint, and boundary-invariance are hypotheses, not Lean axioms; along a relation the admissible boundaries are every region holding the center that is closed under the relation, the whole included, and that admissibility is a substantive choice.
-- The general theorems assume only balance (Flow.Balances); a part is a decided family of formations.
+- Balance (Flow.Balances).
+- A part is a decided family (part : F → Bool).
 - Comparisons with and without a part use withheld levels (Flow.WithheldLevels): the levels with the part withheld and the rest of the exchange unchanged, a choice of the representation; a comparison of two flows is given the second flow.
 - Discrete steps, counted from step 0; natural-number levels, needs and amounts.
 
@@ -175,6 +176,7 @@ Aliases: `Becoming.Boundary`, `Becoming.Boundary.closure`, `Becoming.Boundary.wh
 - 20 October 2026, R30 (one notion, one name: names that stated a meaning the statement does not have, or collided, renamed by one table, development/r30-names/RENAME-TABLE.json): Proof bindings (Boundaries.lean, Interdependence.lean, Significance.lean) rebound to core receipt 20261019T194851.524223Z. Re-pointed after reading the change: Boundaries.lean, declarations, namespaces and uses renamed by the R30 table (one notion, one name); statements and proofs unchanged; Interdependence.lean, declarations, namespaces and uses renamed by the R30 table (one notion, one name); statements and proofs unchanged; Significance.lean, declarations, namespaces and uses renamed by the R30 table (one notion, one name); statements and proofs unchanged; THE-THEORY-OF-BECOMING.md, names follow the R30 rename table; the retired Lean names of 20 October are in the glossary; §9 (receipt) follows R30. Also re-pointed after reading the change: BECOMING-RENEWAL-READING.md, section 221 added; the links of earlier sections to the renamed modules' files follow the table, their text unchanged. The claim is unchanged.
 - 21 October 2026, EC1 (study section 307): declarations moved with their full names: ClosedUnder, WithinClosure, closedUnder_withinClosure to Becoming.Frame; Flow.FedFrom to Becoming.Interdependence. The cited Lean source and its proof binding follow them; the claim is unchanged.
 - 25 October 2026, board item DF (study section 418): the retired label replaced by the current term: 'the axiom' in the dependency interfaces, related details and correspondence reads 'the continuation condition', and readings are labelled as AI readings instead of 'adopted on Ren's delegation', quoted words kept verbatim. The hypothesis recording the fold of G0, a premise of none of the laws, is removed; the retired label is explained once in the method chapter; N_std in the correspondence reads standpoint neutrality. No law changed.
+- Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence).
 - 8 rebinding entries (2026-10-13 to 2026-10-20): receipts re-pointed or sources rehashed after reading their changes, with the claim unchanged. Each is kept in the [record](presupposition-scopes.json).
 
 <a id="earlier-text--早期文本"></a>
@@ -185,4 +187,4 @@ Aliases: `Becoming.Boundary`, `Becoming.Boundary.closure`, `Becoming.Boundary.wh
 
 </details>
 
-Documentary review UTC: `2026-10-25T17:02:48+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-25T17:52:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

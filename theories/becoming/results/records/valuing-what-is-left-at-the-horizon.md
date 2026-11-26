@@ -24,7 +24,8 @@
 <a id="conditions--条件"></a>
 ## Conditions
 
-- No axiom. A renewal law R of the level, at most r at every level and r at some y with y ≤ s + R s; a capacity k with s + R s ≤ y + k and r ≤ k, any horizon (the course draining at the end also y + r ≤ k and at least two steps; the broken law at least two steps); what is left valued one for one with what is drawn; natural amounts, discrete steps.
+- A renewal law R of the level, at most r at every level and r at some y with y ≤ s + R s; a capacity k with s + R s ≤ y + k and r ≤ k, any horizon (the course draining at the end also y + r ≤ k and at least two steps; the broken law at least two steps); what is left valued one for one with what is drawn.
+- Discrete steps, natural-number amounts.
 
 <a id="does-not-show--未表明"></a>
 ## Does not show
@@ -110,7 +111,8 @@ Aliases: `valuing what is left at the horizon`, `a terminal value at the worth o
 - 22 October 2026: added (SG11), valuing what is left at the horizon: with what is left valued one for one with what is drawn, every optimum holds a level of greatest renewal to the horizon, the drain at the end no longer forced; a dependence above every such level is still broken; study section 321.
 - 22 October 2026, SG12: a worth on what is left other than one for one is answered where the most a course can leave is regrown in one step (record valuing-what-is-left-at-any-worth, study section 322); the open item now names the rest. Its laws are unchanged.
 - 22 October 2026, SG13: steps met again after a fall are answered (record steps-met-again-after-a-fall, study section 323); its open item says so. Its laws are unchanged.
+- Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence).
 
 </details>
 
-Documentary review UTC: `2026-10-21T17:38:09+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-25T17:52:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F04",
-  "reviewed_at_utc": "2026-10-25T14:45:55+00:00",
+  "reviewed_at_utc": "2026-11-25T17:52:00+00:00",
   "statement": {
     "zh": "主张只经耦合入者的差别被排除，相对于模型的排除是对模型与主张一起的排除。成员只经自己的耦合回应时，耦合闭包之外的不在其中显出；检验是关系的。",
     "en": "A claim is excluded only through a difference in what couples in, and exclusion relative to a model excludes the model and the claim together. Where members respond only through their own couplings, nothing beyond the coupling closure shows within it; testing is relational."
@@ -136,32 +136,36 @@
   ],
   "hypotheses": [
     {
-      "zh": "耦合与排除的定义不设前提；模型是给出的可容许历史类。",
-      "en": "The definitions of coupling and exclusion assume nothing; a model is a supplied class of admissible histories."
+      "en": "The definitions of coupling and exclusion assume nothing; a model is a supplied class of admissible histories.",
+      "zh": "耦合与排除的定义不设前提；模型是给出的可容许历史类。"
     },
     {
-      "zh": "平衡只在耦合入的条件上逐步假设（Flow.BalancesOn，单元素家族，不需要有限性）；整体的平衡经 Flow.Balances.on 给出它。",
-      "en": "Balance is assumed only on the conditions coupled in, at each step (Flow.BalancesOn, singleton families, needing no finiteness); global balance gives it through Flow.Balances.on."
+      "en": "Balance is assumed only on the conditions coupled in, at each step (Flow.BalancesOn, singleton families, needing no finiteness); global balance gives it through Flow.Balances.on.",
+      "zh": "平衡只在耦合入的条件上逐步假设（Flow.BalancesOn，单元素家族，不需要有限性）；整体的平衡经 Flow.Balances.on 给出它。"
     },
     {
-      "zh": "Flow.alike_within_closed 另设区域在两个流中封闭、起始相同与成员只经自己的耦合回应，都是给出的假设：他者怎样回应是给出的。有与无部分的比较用扣留水平（Flow.WithheldLevels，其余交换不变，是表示上的选择）；部分是判定的形成家族。",
-      "en": "Flow.alike_within_closed further assumes the region closed in both flows, the starts alike, and the members responding only through their own couplings, all supplied: how others respond is supplied. The comparison with and without a part uses withheld levels (Flow.WithheldLevels, the rest of the exchange unchanged, a choice of the representation); a part is a decided family of formations."
+      "en": "Flow.alike_within_closed further assumes the region closed in both flows, the starts alike, and the members responding only through their own couplings, all supplied: how others respond is supplied. The comparison with and without a part uses withheld levels (Flow.WithheldLevels, the rest of the exchange unchanged, a choice of the representation); a part is a decided family of formations.",
+      "zh": "Flow.alike_within_closed 另设区域在两个流中封闭、起始相同与成员只经自己的耦合回应，都是给出的假设：他者怎样回应是给出的。有与无部分的比较用扣留水平（Flow.WithheldLevels，其余交换不变，是表示上的选择）；部分是判定的形成家族。"
     },
     {
-      "zh": "耦合：支持与经水平耦合入之条件的水平（obs，参数）；活动由表示给出，不算作耦合入者。排除是对一个形成、在一步、在一个水平历史之下的；主张是关于水平历史的任何命题。",
-      "en": "Coupling: support and the levels of the conditions coupled in by level (obs, a parameter); activity is supplied by the representation and is not counted as coupled in. Exclusion is by one formation, at a step, under one level history; a claim is any proposition about level histories."
+      "en": "Coupling: support and the levels of the conditions coupled in by level (obs, a parameter); activity is supplied by the representation and is not counted as coupled in. Exclusion is by one formation, at a step, under one level history; a claim is any proposition about level histories.",
+      "zh": "耦合：支持与经水平耦合入之条件的水平（obs，参数）；活动由表示给出，不算作耦合入者。排除是对一个形成、在一步、在一个水平历史之下的；主张是关于水平历史的任何命题。"
     },
     {
-      "zh": "形成自身的立着是否算作耦合入者（Ren 的第 4 问，当时问的是“是否被识”）由 AI 探索后决定：基础只有支持耦合入（thresholdOnly）；一类读法中自身的立着经承担自身（Web.SelfBearing）经阈耦合入；量度自身（ownStanding）是经水平耦合的前提。理由见整合文档。",
-      "en": "Whether a formation's own standing counts as coupled in (Ren's question 4, asked then as whether it is registered) was decided by the AI after exploring the options: only support couples into the base (thresholdOnly); in the one-kind reading own standing couples in by threshold through self-bearing (Web.SelfBearing); a gauge of oneself (ownStanding) is a premise of coupling by level. The reasons are in the integration note."
+      "en": "Whether a formation's own standing counts as coupled in (Ren's question 4, asked then as whether it is registered) was decided by the AI after exploring the options: only support couples into the base (thresholdOnly); in the one-kind reading own standing couples in by threshold through self-bearing (Web.SelfBearing); a gauge of oneself (ownStanding) is a premise of coupling by level. The reasons are in the integration note.",
+      "zh": "形成自身的立着是否算作耦合入者（Ren 的第 4 问，当时问的是“是否被识”）由 AI 探索后决定：基础只有支持耦合入（thresholdOnly）；一类读法中自身的立着经承担自身（Web.SelfBearing）经阈耦合入；量度自身（ownStanding）是经水平耦合的前提。理由见整合文档。"
     },
     {
-      "zh": "见证的结论：各见证的流、网与模型（Clearing、Prey、Stationary）。",
-      "en": "For the witnesses: their flows, webs and models (Clearing, Prey, Stationary)."
+      "en": "For the witnesses: their flows, webs and models (Clearing, Prey, Stationary).",
+      "zh": "见证的结论：各见证的流、网与模型（Clearing、Prey、Stationary）。"
     },
     {
-      "zh": "离散的步（从第 0 步计）；自然数的水平、所需与数量；条件上的判定相等（DecidableEq）只在按条件分情形处使用，不用经典推理。",
-      "en": "Discrete steps, counted from step 0; natural-number levels, needs and amounts; decidable equality of conditions (DecidableEq) is used only to split cases on conditions, and no classical reasoning is used."
+      "en": "Discrete steps, counted from step 0; natural-number levels, needs and amounts.",
+      "zh": "离散的步（从第 0 步计）；自然数的水平、所需与数量。"
+    },
+    {
+      "en": "Decidable equality of conditions (DecidableEq) is used only to split cases on conditions, and no classical reasoning is used.",
+      "zh": "条件上的判定相等（DecidableEq）只在按条件分情形处使用，不用经典推理。"
     }
   ],
   "does_not_show": [
@@ -940,6 +944,9 @@
     {
       "en": "25 October 2026, board item DF (study section 418): the fourth law made exact to the Lean: it takes equality of conditions decided and holds for every level history and step, at any formation under any coupling by level; and the superseded reading of 理, “a model answerable to registration”, is quoted as that former wording, as generalization-through-lumping cites it; and the readings in the correspondence are the AI's without 'adopted on Ren's delegation'.",
       "zh": "2026年10月25日，工作板条目 DF（研究第 418 节）：第四条律依 Lean 改精确：它取条件之相等可判定，对每段水平历史与每一步、任何形成与任何经水平的耦合成立；已被取代的理之读法“对识负责的模型”作为当时措辞加引号，与 generalization-through-lumping 的引用一致；对应中的读法标为 AI 的，不再写“依 Ren 的交托采用”。"
+    },
+    {
+      "en": "Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence)."
     }
   ],
   "text_versions": [

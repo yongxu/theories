@@ -26,7 +26,7 @@
 
 - The context operation (a ⊗ b), its left unit and StepFrame are supplied, not derived; no associativity, commutativity or other law of the operation is assumed.
 - Soundness is correspondence with finite endpoint reachability only: configurations serve as resource expressions, not as a propositional language.
-- No ethical premise. Axioms: the calculus's theorems have empty axiom reports (its definitions are not audited); of the witnesses, step_frame, the two-unit duplication and the port's have empty reports, the five-state example's and the stock's left unit use propext, and the stock's no-duplication and no-contraction propext and Quot.sound, as the receipt reports.
+- No ethical premise.
 
 <a id="does-not-show--未表明"></a>
 ## Does not show
@@ -79,7 +79,8 @@ Aliases: `contraction is admissible exactly where duplication is reachable`, `�
 ### History
 
 - 27 October 2026: added (DF2), contraction holding and admissible exactly where duplication is reachable, derivability as reachability, and the witnesses that the context hypothesis is needed; from DEFECTS-FOUND (triage row 286); study section 426.
+- Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence).
 
 </details>
 
-Documentary review UTC: `2026-10-26T22:00:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-25T17:52:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

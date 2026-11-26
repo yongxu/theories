@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F04",
-  "reviewed_at_utc": "2026-11-03T04:29:29+00:00",
+  "reviewed_at_utc": "2026-11-25T17:52:00+00:00",
   "statement": {
     "en": "Over a course in which a part re-optimizes at every step, a dependence on a condition beyond, renewed by r at its need and at most r below, is lost exactly where the draw exceeds r, for good; the renewal below the need decides only the drawers' take; several optimizers jointly above r lose it.",
     "zh": "部分每步重新优化的过程中，对之外条件的依存（在其需要处每步更新 r、其下至多 r）恰在那里的汲取超出 r 时永久丧失；需要之下的更新只决定汲取者所取；合计超出 r 的多个优化者使其丧失。"
@@ -180,12 +180,20 @@
   ],
   "hypotheses": [
     {
-      "en": "No axiom. Discrete steps, natural amounts. A course of re-optimizing steps (each an optimum of the part's rising order among the outcomes open to it, the rest exchanging as it does) or a balanced course of mutual best responses; the condition beyond; the rest giving it exactly r at or above a positive need, at most r below; its take with the capacity k a step; a dependence at that need met at the start.",
-      "zh": "不加公理。离散步与自然数量；重新优化的过程（每步是部分升高之序在可达结果中的最优，其余者照常交换），或相互最优回应的平衡过程；条件在之外；其余者在正的需要处或其上恰给予 r、其下至多 r；其所取连同容量每步为 k；该需要处起始时被满足的依存。"
+      "en": "Discrete steps, natural-number amounts.",
+      "zh": "离散步，自然数量。"
     },
     {
-      "en": "For the draw, the renewal below the need: nothing there (gated) or at least a at every step (ungated). Which formations optimize, by which order and capacity, and the renewal, are supplied; the core asserts no course of any actual optimizer.",
-      "zh": "对汲取而言，需要之下的更新：为零（有闸门）或每步至少 a（无闸门）。哪些构成优化、按何序与容量，以及更新，都是给定的；核心不对任何实际优化者的过程作断言。"
+      "en": "A course of re-optimizing steps (each an optimum of the part's rising order among the outcomes open to it, the rest exchanging as it does) or a balanced course of mutual best responses; the condition beyond; the rest giving it exactly r at or above a positive need, at most r below; its take with the capacity k a step; a dependence at that need met at the start.",
+      "zh": "重新优化的过程（每步是部分升高之序在可达结果中的最优，其余者照常交换），或相互最优回应的平衡过程；条件在之外；其余者在正的需要处或其上恰给予 r、其下至多 r；其所取连同容量每步为 k；该需要处起始时被满足的依存。"
+    },
+    {
+      "en": "For the draw, the renewal below the need: nothing there (gated) or at least a at every step (ungated).",
+      "zh": "对汲取而言，需要之下的更新：为零（有闸门）或每步至少 a（无闸门）。"
+    },
+    {
+      "en": "Which formations optimize, by which order and capacity, and the renewal, are supplied; the core asserts no course of any actual optimizer.",
+      "zh": "哪些构成优化、按何序与容量，以及更新，都是给定的；核心不对任何实际优化者的过程作断言。"
     }
   ],
   "does_not_show": [
@@ -890,6 +898,9 @@
     {
       "en": "6 November 2026, board item LM: the helper lemmas this record lists are stated once now, in Prelude, Flow, Change or Laws, or are Lean's own and dropped from the lists; the names changed and no law did.",
       "zh": "2026年11月6日，工作板条目 LM：此记录所列辅助引理现只陈述一次，在 Prelude、Flow、Change 或 Laws，或即 Lean 自有者而从列表除去；改其名，诸律不变。"
+    },
+    {
+      "en": "Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence)."
     }
   ]
 }

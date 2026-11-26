@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F06",
-  "reviewed_at_utc": "2026-10-26T16:40:00+00:00",
+  "reviewed_at_utc": "2026-11-25T17:52:00+00:00",
   "statement": {
     "en": "Under a certificate for correction plus migration, a carrier refining the market step, running a command other than shutdown with a part and an authentic credential, steps each generation from a safe start; a safe aggregate can lack a carrier; safety for correction alone need not cover migration.",
     "zh": "在为纠正加迁移之证书下，细化市场之步之承载者，运行非关机之命令、有部件且凭据真确时，自安全之起点每一代皆走其一步；总量安全时可无承载者；只为纠正之安全未必兼顾迁移。"
@@ -61,10 +61,6 @@
     {
       "en": "Rational market states with natural counts of parts and work, one step at a time; the copied payload's physical fidelity is a premise.",
       "zh": "有理数之市场状态，部件与工为自然数之计数，逐步；所抄载荷之物理保真为前提。"
-    },
-    {
-      "en": "Periphery (imports MarketGenerativity and EffectiveCommand): every cited declaration reports propext, Quot.sound and Classical.choice except the structures Payload and Carrier, whose reports are empty.",
-      "zh": "外围（引入 MarketGenerativity 与 EffectiveCommand）：所引声明除结构 Payload 与 Carrier（公理报告为空）外，皆报告 propext、Quot.sound 与 Classical.choice。"
     }
   ],
   "does_not_show": [
@@ -189,6 +185,9 @@
     {
       "en": "27 October 2026: added (DF2), a carrier refining the market step with migration added to correction takes its step in every generation under a certificate for the larger draw, a safe aggregate can lack a carrier, and a state safe for correction alone need not cover migration; from DEFECTS-FOUND (triage row 198); study section 426.",
       "zh": "2026年10月27日：新增（DF2），于纠正之外加上迁移、细化市场之步之承载者，在为较大所需之证书下每代皆走其一步，总量安全时可无承载者，只为纠正而安全之状态未必能兼顾迁移；出自 DEFECTS-FOUND（分诊第 198 行）；研究第 426 节。"
+    },
+    {
+      "en": "Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence)."
     }
   ]
 }

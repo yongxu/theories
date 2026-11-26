@@ -20,7 +20,7 @@
 <a id="conditions--条件"></a>
 ## Conditions
 
-- No axiom. Natural counts; selection multiplying each kind by what the rule in force gives it, the loss borne added as the capacity to shape the rule writes a cost and a return.
+- Natural counts; selection multiplying each kind by what the rule in force gives it, the loss borne added as the capacity to shape the rule writes a cost and a return.
 - Whom the loss falls on is supplied, as a function of the loss, which grows one a step.
 - For the lock staying closed: the share-readers' rule monotone in the share, favouring kept upward.
 
@@ -85,7 +85,8 @@ Aliases: `on whom the loss falls`, `a loss borne by the shapers or the others`, 
 ### History
 
 - 10 November 2026, route (b)'s round K, on Ren's words of 9 November kept in sources (2026-11-09-route-b-ethics-forms.md) and of 10 November (the dynamics connected, mapped and unified): added. A design read cold by another model before the Lean replaced readers removed by a loss growing one a step whatever the selection did with a loss drawn off the course; that design is kept in the study's DESIGN.md.
+- Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence).
 
 </details>
 
-Documentary review UTC: `2026-11-10T13:25:43+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-25T17:52:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

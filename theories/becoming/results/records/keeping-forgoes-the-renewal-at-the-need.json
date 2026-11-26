@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F04",
-  "reviewed_at_utc": "2026-10-25T14:49:05+00:00",
+  "reviewed_at_utc": "2026-11-25T17:52:00+00:00",
   "statement": {
     "en": "Keeping a dependence at its need over a horizon forgoes exactly the renewal given up each step and the need left at the end; a coupling below that leaves only optima breaking it, one beyond it only optima keeping it; the amount grows with the horizon where the need lies above the greatest renewal.",
     "zh": "在视野上，把依存保持在其所需处恰放弃那里每步放弃的更新与终了所留的所需；低于此量的耦合只留下打破它的最优，高于此量的只留下保持它的最优；所需高于最大更新的水平时此量随视野增长。"
@@ -120,12 +120,20 @@
   ],
   "hypotheses": [
     {
-      "en": "No axiom. Discrete steps, natural amounts. Courses open from s (each step leaving at most the level with what is given, drawing at most k); a renewal law R ≤ r, and ≤ q at or above a need m, r and q taken within s + R s; n + 1 steps, 0 < n; capacity for the first step down to the level held and for it with its renewal down to the end; an order by the draw, or by a worth bounded by it and a coupling w of keeping m.",
-      "zh": "不加公理。离散步与自然数量。自 s 开放的过程（每步所留不超过水平加所给、汲取至多 k）；水平之律 R 的更新，处处至多 r、在不低于需要 m 处至多 q，r 与 q 在 s 加 R s 之内的水平处取得；n + 1 步的视野且 0 < n；容量足以在第一步降到所保持的水平并承担它加其更新降到终点；随汲取升高之序，或随以汲取与保持 m 的耦合 w 为界的值升高之序。"
+      "en": "Discrete steps, natural-number amounts.",
+      "zh": "离散步，自然数量。"
     },
     {
-      "en": "For the web laws, a dependence at need m at every step, met at the start. Which formation optimizes, by which order, capacity and horizon, the renewal law and the coupling are supplied; the core asserts no course of any actual optimizer.",
-      "zh": "对网之律：每步需要 m 处的依存，起始时被满足。哪个构成优化、按何序、容量与视野，更新之律与耦合，都是给定的；核心不对任何实际优化者的过程作断言。"
+      "en": "Courses open from s (each step leaving at most the level with what is given, drawing at most k); a renewal law R ≤ r, and ≤ q at or above a need m, r and q taken within s + R s; n + 1 steps, 0 < n; capacity for the first step down to the level held and for it with its renewal down to the end; an order by the draw, or by a worth bounded by it and a coupling w of keeping m.",
+      "zh": "自 s 开放的过程（每步所留不超过水平加所给、汲取至多 k）；水平之律 R 的更新，处处至多 r、在不低于需要 m 处至多 q，r 与 q 在 s 加 R s 之内的水平处取得；n + 1 步的视野且 0 < n；容量足以在第一步降到所保持的水平并承担它加其更新降到终点；随汲取升高之序，或随以汲取与保持 m 的耦合 w 为界的值升高之序。"
+    },
+    {
+      "en": "For the web laws, a dependence at need m at every step, met at the start.",
+      "zh": "对网之律：每步需要 m 处的依存，起始时被满足。"
+    },
+    {
+      "en": "Which formation optimizes, by which order, capacity and horizon, the renewal law and the coupling are supplied; the core asserts no course of any actual optimizer.",
+      "zh": "哪个构成优化、按何序、容量与视野，更新之律与耦合，都是给定的；核心不对任何实际优化者的过程作断言。"
     }
   ],
   "does_not_show": [
@@ -690,6 +698,9 @@
     {
       "en": "7 November 2026, board item AA: the atlas's readers found lines gone stale against records a-step-coupling-keeps-at-every-horizon, a-weighting-faster-than-renewal-ends-the-base and optima-rebuild-a-depleted-base, the coupling under a discount kept open; corrected against the Lean and the later records.",
       "zh": "2026年11月7日，工作板条目 AA：图谱读者发现数行已落后于记录 a-step-coupling-keeps-at-every-horizon、a-weighting-faster-than-renewal-ends-the-base 与 optima-rebuild-a-depleted-base，折现之下的此耦合仍开放；已对照 Lean 与后来的记录改正。"
+    },
+    {
+      "en": "Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence)."
     }
   ]
 }

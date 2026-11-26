@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F05",
-  "reviewed_at_utc": "2026-10-26T23:00:00+00:00",
+  "reviewed_at_utc": "2026-11-25T17:52:00+00:00",
   "statement": {
     "en": "Every lawful history of readings, admitted changes and responses keeps the actual world among the possible ones once it is there, so a certificate over their pooled models stays sound; predicting a change can reopen excluded alternatives, and an understated change can leave false confidence.",
     "zh": "由读数、被允许之变化与回应构成的每段合律历史，都使已在可能世界之中的实际世界留在其中，故其汇集模型上的证书保持可靠；预测一次变化可重开已排除的备择，被低报的变化可留下虚假的信心。"
@@ -60,10 +60,6 @@
     {
       "en": "For the bound, the error model σ + ρt and an additive intervention bounded by what is left are supplied, over the real numbers (Mathlib).",
       "zh": "就界而言，误差模型 σ + ρt 与以剩余为界的相加干预为给定，在实数上（Mathlib）。"
-    },
-    {
-      "en": "Axioms: in TemporalInspection received_actual_retained and the understated-change witness use propext, the prediction and history laws propext and Quot.sound, the reset and control witnesses none; the ChangingDependency declarations use propext, Quot.sound and Classical.choice, as their receipts report.",
-      "zh": "公理：TemporalInspection 中 received_actual_retained 与低报变化之见证用 propext，预测与历史诸律用 propext 与 Quot.sound，重置与控制见证无公理；ChangingDependency 的声明用 propext、Quot.sound 与 Classical.choice，如其回执所报。"
     }
   ],
   "does_not_show": [
@@ -213,6 +209,9 @@
     {
       "en": "27 October 2026: added (DF2), that candidates propagated through admitted change keep the actual world and a pooled certificate sound, the witnesses of unpredicted and understated change, and the tolerance a growing error needs; from DEFECTS-FOUND (triage row 133); study section 426.",
       "zh": "2026年10月27日：新增（DF2），经被允许之变化传播的候选保留实际世界并使汇集证书可靠，未预测与被低报之变化的见证，以及增长之误差所需的容差；出自 DEFECTS-FOUND（分诊第 133 行）；研究第 426 节。"
+    },
+    {
+      "en": "Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence)."
     }
   ]
 }

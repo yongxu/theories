@@ -37,8 +37,10 @@
 <a id="conditions--条件"></a>
 ## Conditions
 
-- No axiom. Discrete steps, natural amounts. A course of re-optimizing steps (each an optimum of the part's rising order among the outcomes open to it, the rest exchanging as it does) or a balanced course of mutual best responses; the condition beyond; the rest giving it exactly r at or above a positive need, at most r below; its take with the capacity k a step; a dependence at that need met at the start.
-- For the draw, the renewal below the need: nothing there (gated) or at least a at every step (ungated). Which formations optimize, by which order and capacity, and the renewal, are supplied; the core asserts no course of any actual optimizer.
+- Discrete steps, natural-number amounts.
+- A course of re-optimizing steps (each an optimum of the part's rising order among the outcomes open to it, the rest exchanging as it does) or a balanced course of mutual best responses; the condition beyond; the rest giving it exactly r at or above a positive need, at most r below; its take with the capacity k a step; a dependence at that need met at the start.
+- For the draw, the renewal below the need: nothing there (gated) or at least a at every step (ungated).
+- Which formations optimize, by which order and capacity, and the renewal, are supplied; the core asserts no course of any actual optimizer.
 
 <a id="does-not-show--未表明"></a>
 ## Does not show
@@ -157,7 +159,8 @@ Aliases: `re-optimizing above a renewal ends it`, `a course of re-optimizing ste
 - 25 October 2026, board item DF (study section 418): a boundary names the source of the term 'sole owner' (Scott, in the fisheries literature) instead of using it as the theory's own word for an optimizer ranking courses. No law changed.
 - 3 November 2026, board item ZH (study note zh-proxy-problem): a law added, a re-reading in time on the level law, an analogue of the timing of Zhuang and Hadfield-Menell's interactive remedy, its deadline exact, and, gated, no later re-reading restoring a need already lost (three declarations in Becoming.Optimum). Every earlier law unchanged.
 - 6 November 2026, board item LM: the helper lemmas this record lists are stated once now, in Prelude, Flow, Change or Laws, or are Lean's own and dropped from the lists; the names changed and no law did.
+- Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence).
 
 </details>
 
-Documentary review UTC: `2026-11-03T04:29:29+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-25T17:52:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-10-25T17:48:13+00:00",
+  "reviewed_at_utc": "2026-11-25T17:52:00+00:00",
   "statement": {
     "en": "Under balance on the lineages, offspring standing at m or more, parents at most m and exact transmission, a total rises by at most what flows into carrying lineages over m, and a cap on each parent's lineage inflow caps its growth at a power of the cap; a bound by the whole's inflow is false.",
     "zh": "平衡于谱系、后代所立不少于 m、亲代至多 m、传递确切时，一量之总所升不过流入携带者谱系者除以 m；流入每亲谱系者有上限，则其增长不过此上限之幂；以整体之流入为界则不成立。"
@@ -397,8 +397,12 @@
   ],
   "hypotheses": [
     {
-      "en": "No axiom: discrete steps; natural-number amounts and standings; generations each listed as the offspring of the last (SelectionTerm.Generations); balance only on the family the lineage occupies across the step (Flow.BalancesOn); each offspring coming to stand at a supplied least standing m or more. Dissipation is not used.",
-      "zh": "不加公理：离散之步；自然数之量与所立；诸代各列为前一代之后代（SelectionTerm.Generations）；流仅平衡于谱系于此步所占之族（Flow.BalancesOn）；每一后代立起，所立不少于所给之最少所立 m。不用耗散。"
+      "en": "Discrete steps.",
+      "zh": "离散步。"
+    },
+    {
+      "en": "Natural-number amounts and standings; generations each listed as the offspring of the last (SelectionTerm.Generations); balance only on the family the lineage occupies across the step (Flow.BalancesOn); each offspring coming to stand at a supplied least standing m or more. Dissipation is not used.",
+      "zh": "自然数之量与所立；诸代各列为前一代之后代（SelectionTerm.Generations）；流仅平衡于谱系于此步所占之族（Flow.BalancesOn）；每一后代立起，所立不少于所给之最少所立 m。不用耗散。"
     },
     {
       "en": "Where a law states them: each parent standing at most m, exact transmission, a population not shrinking, an amount of zero or one (the carriers' laws), what flows into each parent's lineage with m at most k · m (the factor laws), and offspring number itself transmitted exactly (the response-squared law).",
@@ -890,6 +894,9 @@
     {
       "en": "9 November 2026, board item WB: the ethics' framing re-said on Ren's words of 8–9 November 2026 (sources/15-codex-theory-conversations/2026-11-08-within-becoming-no-should.md): the two premises named as the readings the ranking results use, a ranking held by whoever ranks, no warrant from outside sought; no change to the claim, its hypotheses or its Lean.",
       "zh": "2026年11月9日，工作板条目 WB：据 Ren 11 月 8–9 日之言重述伦理之框架：两个前提称为排序之果所用之两种读法，排序为排序者所持，不求外来之根据；主张、假设与 Lean 皆不变。"
+    },
+    {
+      "en": "Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence)."
     }
   ]
 }

@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-10-21T18:32:45+00:00",
+  "reviewed_at_utc": "2026-11-25T17:52:00+00:00",
   "statement": {
     "en": "Counted at every step met, wherever, a coupling a step keeps a need under every optimum where r + e < q + c + m and e < c, strictly above the count from the start: a fall met again loses the coupling only at the steps below.",
     "zh": "按每个被满足的步计数（不论位置）时，每步的耦合在 r + e < q + c + m 且 e < c 时使每个最优保持所需，严格高于自起点计数的门槛：跌落后再被满足只在其下各步失去耦合。"
@@ -82,8 +82,12 @@
   ],
   "hypotheses": [
     {
-      "en": "No axiom. A renewal law R of the level, at most r at every level, at most q at or above a need m and q at some y with y ≤ s + R s; a start meeting m; a capacity covering what the first step draws down to y and y with q down to some e between m and y; a horizon of at least two steps; a worth adding at least c a step to a keeping course and at most c for each step met, wherever; natural amounts, discrete steps.",
-      "zh": "不加公理。水平的更新之律 R，各水平至多 r，所需 m 及以上至多 q，在某个 y ≤ s + R s 处为 q；起点满足 m；容量足以承担第一步降到 y 的抽取与 y 加 q 降到 m 与 y 之间某个 e；视野至少两步；一个价值对保持的进程每步至少加 c，对每个被满足的步不论位置至多加 c；自然数量，离散步。"
+      "en": "A renewal law R of the level, at most r at every level, at most q at or above a need m and q at some y with y ≤ s + R s; a start meeting m; a capacity covering what the first step draws down to y and y with q down to some e between m and y; a horizon of at least two steps; a worth adding at least c a step to a keeping course and at most c for each step met, wherever.",
+      "zh": "水平的更新之律 R，各水平至多 r，所需 m 及以上至多 q，在某个 y ≤ s + R s 处为 q；起点满足 m；容量足以承担第一步降到 y 的抽取与 y 加 q 降到 m 与 y 之间某个 e；视野至少两步；一个价值对保持的进程每步至少加 c，对每个被满足的步不论位置至多加 c。"
+    },
+    {
+      "en": "Discrete steps, natural-number amounts.",
+      "zh": "离散步，自然数量。"
     }
   ],
   "does_not_show": [
@@ -353,6 +357,9 @@
     {
       "en": "7 November 2026, board item AA: the atlas's readers found a statement saying exactly where its law gives one direction; corrected against the Lean and the later records.",
       "zh": "2026年11月7日，工作板条目 AA：图谱读者发现一个陈述说恰当而其律只给一个方向；已对照 Lean 与后来的记录改正。"
+    },
+    {
+      "en": "Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence)."
     }
   ]
 }

@@ -27,7 +27,8 @@
 ## Conditions
 
 - Any flow and web; the added relatum is never active and requires nothing.
-- Discrete steps; natural-number levels and amounts, with truncated subtraction.
+- Discrete steps.
+- Natural-number levels and amounts, with truncated subtraction.
 
 <a id="does-not-show--未表明"></a>
 ## Does not show
@@ -123,6 +124,7 @@ Aliases: `Becoming.sub_eq_zero_of_le`, `Becoming.le_of_sub_eq_zero`, `Becoming.m
 - 20 October 2026, R32 (forwarders, copies and reading modules: pure forwarders removed, statements stated once, reading modules folded into the module they read): Proof bindings (Prelude.lean, Resolution.lean) rebound to core receipt 20261019T231053.882924Z. Re-pointed after reading the change: BECOMING-RENEWAL-READING.md, section 223 added; Prelude.lean, twelve statements stated in two or more modules each, stated here once under the name kept; Resolution.lean, pure forwarders and copies removed (B10, B9), uses pointed at the law they restate; imports follow the folds; kept statements unchanged; THE-THEORY-OF-BECOMING.md, §9 (receipt, counts, connectivity under the measure that no longer counts restatement) follows R32. The claim is unchanged.
 - 28 October 2026: migrated to schema 2 (DF3 batch B, study section 441): title and statement kept; the claim split into six laws, each read against its declarations in Imbalance.lean, Flow.lean, Resolution.lean and Prelude.lean; the limitations to two does-not-show items, the standard boundaries no-ethical-premise, discrete-steps and names-provisional, the second hypothesis (now with amounts and truncated subtraction) and, for the adoption's losslessness, the correspondence; the counterexample kept to its witnessed first sentence, “condition” there read as premise, as Premises.lean has it, its restatement of two laws carried by laws three and five, “does not remove the condition but moves it” by a does-not-show item (premise for condition), and its last sentence by the related entry premises-read-off-the-exchange; the next step stated positively; “local condition” in the correspondence read as local hypothesis, the glossary keeping condition for a relatum's role; the correspondence's adoption by Ren restated as the construction with his words as provenance, and the source of “please, finish all” added as a provenance reference; no premise's content, status, proof binding or source hash changed. Every earlier sentence is mapped in [imbalance-as-relatum.md](../../../../_process/research/2026-10-05-repository-reconciliation/architecture/df/df3-mapping/imbalance-as-relatum.md); the exact earlier record is the first text_versions entry. The migration's skeptical review was taken in laws, the next step, each read against the Lean it cites.
 - 6 November 2026, board item LM: declarations this record lists moved with the helpers stated once; its references follow them, and no law changed.
+- Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence).
 - 9 rebinding entries (2026-10-13 to 2026-10-20): receipts re-pointed or sources rehashed after reading their changes, with the claim unchanged. Each is kept in the [record](imbalance-as-relatum.json).
 
 <a id="earlier-text--早期文本"></a>
@@ -133,4 +135,4 @@ Aliases: `Becoming.sub_eq_zero_of_le`, `Becoming.le_of_sub_eq_zero`, `Becoming.m
 
 </details>
 
-Documentary review UTC: `2026-10-28T11:54:51+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-25T17:52:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

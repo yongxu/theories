@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-10-14T16:00:00+00:00",
+  "reviewed_at_utc": "2026-11-25T17:52:00+00:00",
   "statement": {
     "zh": "以包含比较有它与无它的水平路径，部分扩大、缩小、保持不变或混合。每步给回不少于所取者不关闭，给予不多于所取者不打开；混合的部分不为包含定序，给它定序需要度量。",
     "en": "By inclusion of the level paths with it and with it withheld, a part widens, narrows, keeps the same or is mixed. Giving back at least what it takes at every step closes nothing, giving no more than it takes opens nothing; a mixed part is not ordered by inclusion, and ordering it needs a measure."
@@ -105,20 +105,20 @@
   ],
   "hypotheses": [
     {
-      "zh": "有部分的流平衡；扣留后的水平从同一起点按扣留后的流平衡（每个见证中存在且唯一）。",
-      "en": "The flow with the part balances; the levels without the part balance the withheld flow from the same start (in each witness they exist and are unique)."
+      "en": "The flow with the part balances; the levels without the part balance the withheld flow from the same start (in each witness they exist and are unique).",
+      "zh": "有部分的流平衡；扣留后的水平从同一起点按扣留后的流平衡（每个见证中存在且唯一）。"
     },
     {
-      "zh": "closes_nothing、opens_nothing 与 changes_nothing 比较部分在每步、每个条件上的取用与给予。",
-      "en": "closes_nothing, opens_nothing and changes_nothing compare the part's taking and giving at every step and on every condition."
+      "en": "closes_nothing, opens_nothing and changes_nothing compare the part's taking and giving at every step and on every condition.",
+      "zh": "closes_nothing、opens_nothing 与 changes_nothing 比较部分在每步、每个条件上的取用与给予。"
     },
     {
-      "zh": "包含比较每步被接纳的形成；包含或超出两向皆已判定之处，四种情形必居其一，是根律（`«四比之周»`）；对每一对皆作此判定恰是排中律（`«则逾之定当且仅当排中»`）。",
-      "en": "Inclusion compares the formations admitted at each step; wherever inclusion or exceeding is decided both ways one of the four cases holds, a root law (`«四比之周»`), and deciding it for every pair is exactly excluded middle (`«则逾之定当且仅当排中»`)."
+      "en": "Inclusion compares the formations admitted at each step; wherever inclusion or exceeding is decided both ways one of the four cases holds, a root law (`«四比之周»`), and deciding it for every pair is exactly excluded middle (`«则逾之定当且仅当排中»`).",
+      "zh": "包含比较每步被接纳的形成；包含或超出两向皆已判定之处，四种情形必居其一，是根律（`«四比之周»`）；对每一对皆作此判定恰是排中律（`«则逾之定当且仅当排中»`）。"
     },
     {
-      "zh": "离散的步（从第零步计）；自然数的水平、所需与数量。",
-      "en": "Discrete steps, counted from step zero; natural-number levels, needs and amounts."
+      "en": "Discrete steps, counted from step 0; natural-number levels, needs and amounts.",
+      "zh": "离散的步（从第 0 步计）；自然数的水平、所需与数量。"
     }
   ],
   "does_not_show": [
@@ -716,6 +716,9 @@
     {
       "en": "3 November 2026, CD (board item CD): a hypothesis said that the split into four cases is classical logic, not a Lean theorem. Wherever inclusion or exceeding is decided both ways one of the cases holds by a root law for every relation (`«四比之周»`), and only deciding it for every pair is excluded middle; the hypothesis and its home section in 07 §2 now say so. The claim is unchanged.",
       "zh": "2026年11月3日，工作板条目 CD：一条假设原说分为四种情形是经典逻辑，不是 Lean 定理。包含或超出两向皆已判定之处，由对每个关系皆成立的根律（`«四比之周»`），四种情形必居其一，唯对每一对皆作此判定方为排中律；该假设与 07 §2 的本节今如此说。主张不变。"
+    },
+    {
+      "en": "Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence)."
     }
   ],
   "text_versions": [

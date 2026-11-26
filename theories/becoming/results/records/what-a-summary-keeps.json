@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-10-26T22:00:00+00:00",
+  "reviewed_at_utc": "2026-11-25T17:52:00+00:00",
   "statement": {
     "en": "A summary map represents finite histories exactly where projected one-step possibilities agree, then keeping every word's feasibility; a summary keeping feasibility separates configurations differing on a word; the history so far carries each prefix-closed language holding the empty word.",
     "zh": "摘要映射精确表示有限历史，恰在投影后的一步可能相同之处，此时保持每个词的可行性；保持可行性的摘要区分在某个词上不同的构形；迄今之历史承载每个含空词的前缀封闭语言。"
@@ -77,10 +77,6 @@
     {
       "en": "The access model's permitted set, routes and supports are supplied, with identity of supports decided.",
       "zh": "存取模型的许可集合、路线与支撑为给定，支撑之同一已判定。"
-    },
-    {
-      "en": "Axioms: the GenerativeCore and HistoryLanguages declarations have empty axiom reports; in the access model exact_reader_separates uses propext and unrestricted_reader_injective propext and Quot.sound, as its receipt reports.",
-      "zh": "公理：GenerativeCore 与 HistoryLanguages 的声明公理报告皆空；存取模型中 exact_reader_separates 用 propext，unrestricted_reader_injective 用 propext 与 Quot.sound，如其回执所报。"
     }
   ],
   "does_not_show": [
@@ -269,6 +265,9 @@
     {
       "en": "27 October 2026: added (DF2), exact summaries by one-step agreement, the distinctions a feasibility-keeping summary must keep, in general and in the access model, and the realization of every prefix-closed language by its histories; from DEFECTS-FOUND (triage row 283); study section 426.",
       "zh": "2026年10月27日：新增（DF2），以一步相同刻画的精确摘要，保持可行性的摘要（一般地与在存取模型中）必须保留的区分，以及每个前缀封闭语言由其历史实现；出自 DEFECTS-FOUND（分诊第 283 行）；研究第 426 节。"
+    },
+    {
+      "en": "Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence)."
     }
   ]
 }

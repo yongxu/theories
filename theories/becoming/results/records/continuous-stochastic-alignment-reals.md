@@ -22,7 +22,8 @@
 <a id="conditions--条件"></a>
 ## Conditions
 
-- Mathlib periphery (leanprover/lean4:v4.30.0-rc2, Mathlib ea11ccc0, standard axioms only, excluded from core). Requires 0 < α < 1 for inertia, finite laws with 0 < δ and 2 * N - 1 bounds for delay, PseudoMetricSpace (0 ≤ α < 1, 1 ≤ β) for MetricLaxSim, and explicit M_delay / leakage ρ hypotheses.
+- Periphery: Mathlib reals.
+- 0 < α < 1 for inertia, finite laws with 0 < δ and 2 * N - 1 bounds for delay, PseudoMetricSpace (0 ≤ α < 1, 1 ≤ β) for MetricLaxSim, and explicit M_delay / leakage ρ hypotheses.
 
 <a id="does-not-show--未表明"></a>
 ## Does not show
@@ -79,7 +80,8 @@ Aliases: `Becoming.AlignmentReals.inertia_lag_headroom_penalty`, `Becoming.Align
 ### History
 
 - 24 November 2026: added (AlignmentReals, L4 Mathlib periphery) proving inertia lag headroom penalties, finite-distribution delay survival bounds, metric LaxSim contraction tubes and discretization, and linear FA feature-leakage hysteresis over ℝ. AI-written.
+- Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence).
 
 </details>
 
-Documentary review UTC: `2026-11-23T18:13:21+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-25T17:52:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F09",
-  "reviewed_at_utc": "2026-10-26T22:00:00+00:00",
+  "reviewed_at_utc": "2026-11-25T17:52:00+00:00",
   "statement": {
     "en": "In declared tanh networks the developmental response is the derivative of the developed state in a link's weight; selected updates can overwrite an old recall and further revision restore it; a failed updating rule can be replaced; bounded drift fixes how long reference readings decide a margin.",
     "zh": "在所声明的 tanh 网络中，发育回应是发育状态对一条连接权重的导数；被选的更新可覆盖旧的回忆，进一步修订可使之恢复；失败的更新规则可被替换；有界漂移决定参照读数能判定余量多久。"
@@ -85,10 +85,6 @@
     {
       "en": "Ages count local changes, not seconds; recall margins are how far a response lies beyond zero in its pattern's sign.",
       "zh": "年龄计局部改变，不是秒；回忆余量是回应在其模式之号上超出零的距离。"
-    },
-    {
-      "en": "Periphery: real numbers and calculus from Mathlib; every cited theorem uses propext, Quot.sound and Classical.choice, as the receipt reports.",
-      "zh": "外围：实数与微积分来自 Mathlib；所引每条定理用 propext、Quot.sound 与 Classical.choice，如回执所报。"
     }
   ],
   "does_not_show": [
@@ -279,6 +275,9 @@
     {
       "en": "27 October 2026: added (DF2), the updater line: the developmental response as a derivative and the Hebbian sign in one step, memory overwritten and restored, an updating rule replaced within finite accounts, and the drift radius, its exact window and the two margin witnesses; from DEFECTS-FOUND (triage rows 150 and 113); study section 426.",
       "zh": "2026年10月27日：新增（DF2），更新者一线：发育回应为导数及一步中的 Hebb 之号、记忆的覆盖与恢复、更新规则在有限账目内被替换，以及漂移半径、其精确窗口与两个余量见证；出自 DEFECTS-FOUND（分诊第 150 行与第 113 行）；研究第 426 节。"
+    },
+    {
+      "en": "Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence)."
     }
   ]
 }

@@ -32,7 +32,8 @@
 <a id="conditions--条件"></a>
 ## Conditions
 
-- No axiom. Any law G of what stands; k drawers in turn at each step, each leaving between its floor and what it is given; plain sums over the steps that remain; rules reading the drawer, the step and the level; for the drain and the revision two drawers with no floor, the start leaving at most what it is given; natural amounts, discrete steps.
+- Any law G of what stands; k drawers in turn at each step, each leaving between its floor and what it is given; plain sums over the steps that remain; rules reading the drawer, the step and the level; for the drain and the revision two drawers with no floor, the start leaving at most what it is given.
+- Discrete steps, natural-number amounts.
 
 <a id="does-not-show--未表明"></a>
 ## Does not show
@@ -103,7 +104,8 @@ Aliases: `drawers in turn`, `one model of drawers in turn`, `轮流的抽取者`
 - 22 October 2026, UM3: drawing at once from portions added as a second arrangement on the same law, the drain holding where each portion returns less than one for one; the law's strict form (floor_of_less) stated, leaves_floor its case (study section 337).
 - 22 October 2026, PL1 landing (with CK1, CR1, EM1): THE-THEORY-OF-BECOMING.md re-pointed. Since this record's reviewed hash, the cited text changed only by additions in sections 5, 7.4, 7.5, 7.7, 8.1 item 3 and 8.7 (pools along a run, what a center can know by a step, the deployed pipelines, learners that generalize). Read before re-pointing. The claim is unchanged.
 - 22 October 2026, AL1: the open item on drawing at once where a portion returns at least one for one answered by the exact converse of the drain (drain_perfect_iff); UM3's reading of ReturnsLess as a share of renewal below one corrected: in whole amounts it means a unit left returns nothing, so the drain costs no drawer anything (drain_most); whom holding pays and the standpoint of the whole added, with the halves as witness (study section 362).
+- Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence).
 
 </details>
 
-Documentary review UTC: `2026-10-22T04:54:10+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-25T17:52:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

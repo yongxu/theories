@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-03T15:58:27+00:00",
+  "reviewed_at_utc": "2026-11-25T17:52:00+00:00",
   "statement": {
     "en": "Under an adjustment rising with what is left and with the recent giving, within a band, the runs that rest below the draw are exactly those from levels below a least level for each recent giving, decided; that level does not rise as the recent giving rises.",
     "zh": "调整随所剩与近来所给而升时，在带内，静于汲取之下的运行恰是自低于每个近来所给之最小水平出发者，可判定；该水平不随近来所给上升而升。"
@@ -84,8 +84,12 @@
   ],
   "hypotheses": [
     {
-      "en": "No axiom. Whole-number amounts and discrete steps; one condition; the draw taken first, as much as there is; the state the level and one recent giving; each law's own premises as hypotheses: the adjustment rising with what is left and with the recent giving, a band the step keeps, and for the regime's case giving short of the draw below y, meeting it at every z from y with z + H at most the band's top, nothing from nothing, and the band reaching the point.",
-      "zh": "不加公理。整数量与离散步；一个条件；汲取先取，有多少取多少；状态是水平与一个近来所给；各律自身的前提为假设：调整随所剩与近来所给而升，步所保持的带，以及体制情形中所给在 y 之下不及汲取、在每个不小于 y 且加上汲取不超过带顶的 z 处满足汲取、自无给无、带达到此点。"
+      "en": "Discrete steps, whole-number amounts.",
+      "zh": "离散步，整数量。"
+    },
+    {
+      "en": "One condition; the draw taken first, as much as there is; the state the level and one recent giving; each law's own premises as hypotheses: the adjustment rising with what is left and with the recent giving, a band the step keeps, and for the regime's case giving short of the draw below y, meeting it at every z from y with z + H at most the band's top, nothing from nothing, and the band reaching the point.",
+      "zh": "一个条件；汲取先取，有多少取多少；状态是水平与一个近来所给；各律自身的前提为假设：调整随所剩与近来所给而升，步所保持的带，以及体制情形中所给在 y 之下不及汲取、在每个不小于 y 且加上汲取不超过带顶的 z 处满足汲取、自无给无、带达到此点。"
     }
   ],
   "does_not_show": [
@@ -558,6 +562,9 @@
     {
       "en": "7 November 2026, board item AA: the atlas's readers found lines gone stale against record webs-with-a-recent-giving; corrected against the Lean and the later records.",
       "zh": "2026年11月7日，工作板条目 AA：图谱读者发现数行已落后于记录 webs-with-a-recent-giving；已对照 Lean 与后来的记录改正。"
+    },
+    {
+      "en": "Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence)."
     }
   ]
 }

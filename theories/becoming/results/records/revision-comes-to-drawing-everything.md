@@ -22,7 +22,8 @@
 <a id="conditions--条件"></a>
 ## Conditions
 
-- No axiom. SG14's model: any law G of what stands; two drawers in turn, no capacity limit; plain sums over the steps that remain; rules reading the step and the level; revision simultaneous, each new rule a best response against the old profile at every step from every level; natural amounts, discrete steps.
+- SG14's model: any law G of what stands; two drawers in turn, no capacity limit; plain sums over the steps that remain; rules reading the step and the level; revision simultaneous, each new rule a best response against the old profile at every step from every level.
+- Discrete steps, natural-number amounts.
 
 <a id="does-not-show--未表明"></a>
 ## Does not show
@@ -82,7 +83,8 @@ Aliases: `revision comes to drawing everything`, `how drawers come to a mutual b
 - 22 October 2026, SG17: the two drawers' perfect_ends and perfect_levels, removed as the case k = 2 of the general laws, are cited as Many.perfect_ends and Many.perfect_levels (record any-number-of-drawers-in-turn); its laws are unchanged.
 - 22 October 2026, UM: superseded by drawers-in-turn, one model of drawers in turn on one law of best response, of which these laws are cases; the Lean they cited was replaced, and is kept as provenance in the receipt copy experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261022T040548.209667Z/Becoming.Optimum.lean (study section 335). The claim is unchanged.
 - 22 October 2026, PL1 landing (with CK1, CR1, EM1): THE-THEORY-OF-BECOMING.md re-pointed. Since this record's reviewed hash, the cited text changed only by additions in sections 5, 7.4, 7.5, 7.7, 8.1 item 3 and 8.7 (pools along a run, what a center can know by a step, the deployed pipelines, learners that generalize). Read before re-pointing. The claim is unchanged.
+- Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence).
 
 </details>
 
-Documentary review UTC: `2026-10-21T21:36:01+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-25T17:52:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

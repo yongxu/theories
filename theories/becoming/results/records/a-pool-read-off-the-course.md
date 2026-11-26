@@ -20,7 +20,8 @@
 <a id="conditions--条件"></a>
 ## Conditions
 
-- No axiom. Discrete steps; the two-level course with a fixed schedule of reading steps; the fast configuration the share and what lies beyond it.
+- Discrete steps.
+- The two-level course with a fixed schedule of reading steps; the fast configuration the share and what lies beyond it.
 - Where a reader of what lies beyond is present is a supplied predicate on the configuration; that the rule read is the share-readers' where none is, and that none is brought back, are supplied.
 - The share-readers' rule is monotone in the share, and favouring is kept upward.
 - For closed staying closed: the selection raises the share under every favouring rule on the whole configuration.
@@ -87,7 +88,8 @@ Aliases: `a pool read off the course`, `where a lock read off the share can be l
 ### History
 
 - 10 November 2026, route (b)'s round K, on Ren's words of 9 November kept in sources (2026-11-09-route-b-ethics-forms.md) and of 10 November (the dynamics connected, mapped and unified): added. A design read cold by another model before the Lean replaced readers removed by a loss growing one a step whatever the selection did with a loss drawn off the course; that design is kept in the study's DESIGN.md.
+- Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence).
 
 </details>
 
-Documentary review UTC: `2026-11-10T13:25:43+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-25T17:52:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

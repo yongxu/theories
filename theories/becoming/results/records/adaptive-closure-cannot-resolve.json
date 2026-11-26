@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F05",
-  "reviewed_at_utc": "2026-10-26T23:00:00+00:00",
+  "reviewed_at_utc": "2026-11-25T17:52:00+00:00",
   "statement": {
     "en": "Where a reference changes outside what is retained, two histories share their view while their present answers differ, and every policy choosing locally closed moves from the view keeps them so at every step; a sound answer from the view abstains, and reopening with inspection repairs.",
     "zh": "参照改变而未进入所保留者时，两个历史所见相同而当下答案不同；每个由所见选择局部封闭动作的确定性策略，在每一步都使之如此；由所见作出的可靠回答必须弃答，重新打开并检查则修复。"
@@ -59,10 +59,6 @@
     {
       "en": "The named model is supplied: the states, the events and their law, the view and the target; local closure is a stated property of each event, and the policy is a function of the view.",
       "zh": "所命名的模型为给定：状态、事件及其律、所见与目标；局部封闭是每个事件的一项所述性质，策略是所见的函数。"
-    },
-    {
-      "en": "Axioms: ClosedLocal, adaptive_closed_invariant, adaptive_closed_cannot_resolve, closed_continuations_remain_unresolved and historical_truth_present_error use propext; the other declarations cited have empty axiom reports, as the module's receipt reports.",
-      "zh": "公理：ClosedLocal、adaptive_closed_invariant、adaptive_closed_cannot_resolve、closed_continuations_remain_unresolved 与 historical_truth_present_error 用 propext；其余所引声明公理报告皆空，如该模块回执所报。"
     }
   ],
   "does_not_show": [
@@ -182,6 +178,9 @@
     {
       "en": "27 October 2026: added (DF2), that a policy choosing closed moves from a view keeps a changed reference unresolved, that a sound answer abstains, and what repairs it; from DEFECTS-FOUND (triage row 132); study section 426.",
       "zh": "2026年10月27日：新增（DF2），由所见选择封闭动作的策略使已变参照始终不可分辨，可靠的回答弃答，以及何者修复；出自 DEFECTS-FOUND（分诊第 132 行）；研究第 426 节。"
+    },
+    {
+      "en": "Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence)."
     }
   ]
 }

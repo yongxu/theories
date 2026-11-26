@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-10-30T05:54:02+00:00",
+  "reviewed_at_utc": "2026-11-25T17:52:00+00:00",
   "statement": {
     "en": "Over finitely many causes, a belief zero where the joint weight is has variational free energy at least the record's surprisal, equal exactly at the posterior; in a core generative model that is the share given the record, so minimizing free energy over such beliefs is conditioning.",
     "zh": "于有限诸因之上，于联合权重为零处为零之信念，其变分自由能至少为记录之惊异，恰于后验取等；于核心之生成模型，此即记录下之份额，故于此等信念上最小化自由能即条件化。"
@@ -165,8 +165,12 @@
   ],
   "hypotheses": [
     {
-      "en": "In the periphery, on Mathlib's reals: each declaration depends on Lean's three standard axioms at most, reported by the module's checker, Share.toReal and its three lemmas among them, periphery definitions in the core's namespace; the core laws it reads have empty axiom reports.",
-      "zh": "于外围，基于 Mathlib 之实数：每一声明至多依赖 Lean 之三条标准公理，由本模块之检查器报告，Share.toReal 及其三引理亦然，为置于核心命名空间之外围定义；其所读之核心之律公理报告皆空。"
+      "en": "Periphery: Mathlib reals.",
+      "zh": "外围：Mathlib 实数。"
+    },
+    {
+      "en": "Share.toReal and its three lemmas among them, periphery definitions in the core's namespace; the core laws it reads have empty axiom reports.",
+      "zh": "Share.toReal 及其三引理亦然，为置于核心命名空间之外围定义；其所读之核心之律公理报告皆空。"
     },
     {
       "en": "The belief is nonnegative with total one and zero wherever the joint weight is, where its free energy is finite as usually defined; equality and the posterior's value need the joint weights' total not zero; such a belief over the core's hypotheses exists only where the record weighs something (record_pos_of_belief).",
@@ -548,6 +552,9 @@
     {
       "en": "30 October 2026, board item UE22 (study section 462): the counting form joined to the real form, four laws citing the 29 new declarations of FreeEnergyReals (gap_counts, the two bounds as one, the bound, equality and strictness from the core's counting laws, the divergence and exponential forms, the generative model with the whole weight dropping out, three witnesses), a hypothesis, a does-not-show item, two counterexamples, a formal-reuse dependency and a binding to the core receipt for Becoming.FreeEnergyCounting; the fourth does-not-show item no longer names the counting form's record; the third law, the first hypothesis and the first counterexample brought to the witnesses (the bound can fail off the support) and to Share.toReal's three lemmas; receipt 20261030T043328.214810Z; after a review and a re-check. No earlier statement or declaration changed.",
       "zh": "2026年10月30日，工作板条目 UE22（研究第 462 节）：计数形式与实数形式相接，四律引 FreeEnergyReals 之 29 项新声明（gap_counts、二界为一、由核心计数之律所得之界、取等与严格、散度与指数之形式、整体权重消去之生成模型、三见证），一前提、一所不示、二反例、一形式复用之依赖，并绑定 Becoming.FreeEnergyCounting 之核心回执；所不示之第四项不再指明计数形式之记录；第三律、第一前提与第一反例依见证（离支撑界或不成立）与 Share.toReal 之三引理修订；回执 20261030T043328.214810Z；经审查与复查。先前之陈述与声明皆未改变。"
+    },
+    {
+      "en": "Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence)."
     }
   ]
 }

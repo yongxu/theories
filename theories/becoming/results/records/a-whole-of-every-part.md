@@ -26,7 +26,8 @@
 <a id="conditions--条件"></a>
 ## Conditions
 
-- No axiom. Activity a proposition at each step; for the grade, finitely many listed parts whose activity is decided where the grade is taken (the whole of at least j parts asks a grade at every step, and the converses from the two wholes ask decided activity); some part where the two wholes are compared; discrete steps.
+- Activity a proposition at each step; for the grade, finitely many listed parts whose activity is decided where the grade is taken (the whole of at least j parts asks a grade at every step, and the converses from the two wholes ask decided activity); some part where the two wholes are compared.
+- Discrete steps.
 
 <a id="does-not-show--未表明"></a>
 ## Does not show
@@ -89,7 +90,8 @@ Aliases: `a whole of every part`, `conjunctive whole`, `graded whole`, `diminish
 ### History
 
 - 22 October 2026: added (WH1), the whole of every part, the grade and the diminished whole, for the gap the ZH reading raised; study section 333.
+- Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence).
 
 </details>
 
-Documentary review UTC: `2026-10-22T04:28:57+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-25T17:52:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

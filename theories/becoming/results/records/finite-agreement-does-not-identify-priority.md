@@ -21,7 +21,6 @@
 ## Conditions
 
 - Histories are pairs of a Boolean protection status and a natural count; samples are finite lists; both comparators, lexical priority and the weighted score, are supplied, not derived.
-- Periphery, off the spine (the module imports Lean's Std): the cited declarations report at most propext and Quot.sound, the main theorem both; none uses Classical.choice.
 
 <a id="does-not-show--未表明"></a>
 ## Does not show
@@ -73,7 +72,8 @@ Aliases: `Finite agreement does not identify lexical priority`, `有限一致不
 ### History
 
 - 27 October 2026: added (DF2), every finite sample of histories has a positive weight agreeing with lexical priority on it, and no fixed weight agrees on every pair; from DEFECTS-FOUND (triage row 267); study section 426.
+- Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence).
 
 </details>
 
-Documentary review UTC: `2026-10-26T16:20:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-25T17:52:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-10-26T21:20:00+00:00",
+  "reviewed_at_utc": "2026-11-25T17:52:00+00:00",
   "statement": {
     "en": "Counting one copying event by template and successor, with positive counts and weight, A's mean share rises exactly where a(AH + HH) < h(AA + HA), comparing successor columns, not template rows; faithful or balanced transfer makes the two agree; with all four transfers positive they can disagree.",
     "zh": "按模板与后继计数一次复制事件，计数与权重为正时，其后 A 的平均份额恰当 a(AH + HH) < h(AA + HA) 时上升，比较的是后继之列而非模板之行；忠实或平衡的转移使二者一致，四种转移皆为正时二者可以不一致。"
@@ -70,10 +70,6 @@
     {
       "en": "The transfer cells AH and HA extend the event law; they are not mutation in the native copying, which keeps the template's kind. No instance theorem joins the table to Price's equation in counting form.",
       "zh": "转移格 AH 与 HA 扩展事件律；它们不是原生复制中的突变，原生复制保持模板之类。无实例定理把此表接到计数形式的 Price 方程。"
-    },
-    {
-      "en": "Periphery, a module before the spine on Lean's core library and Std: propext in 9 of its 19 declarations, the other 10 none, as the receipt reports.",
-      "zh": "外围，脊柱之前的模块，基于 Lean 核心库与 Std：其 19 项声明中 9 项用 propext，其余 10 项不用公理，如回执所报。"
     }
   ],
   "does_not_show": [
@@ -209,6 +205,9 @@
     {
       "en": "31 October 2026, RV21c (study section 480): axiom reports from the renewed receipt; fewer, the same declarations, none gained, from FormedSelection's set_option line of 8 October.",
       "zh": "2026年10月31日，RV21c（研究第 480 节）：公理报告取自更新的回执；更少，声明相同，无一增加，出自 FormedSelection 10月8日的 set_option 一行。"
+    },
+    {
+      "en": "Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence)."
     }
   ]
 }

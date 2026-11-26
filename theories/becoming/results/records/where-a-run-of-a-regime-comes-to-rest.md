@@ -25,7 +25,8 @@
 <a id="conditions--条件"></a>
 ## Conditions
 
-- No axiom. Whole-number amounts and discrete steps; one condition; the draw taken first, as much as there is; the state the level and one recent giving; for each law its own premises as hypotheses: giving, or the adjustment, rising with what is left (and with the recent giving), and a band the step keeps. RestsAtDraw only names the regime, since every adjustment A satisfies it for g e = A e H.
+- Discrete steps, whole-number amounts.
+- One condition; the draw taken first, as much as there is; the state the level and one recent giving; for each law its own premises as hypotheses: giving, or the adjustment, rising with what is left (and with the recent giving), and a band the step keeps. RestsAtDraw only names the regime, since every adjustment A satisfies it for g e = A e H.
 
 <a id="does-not-show--未表明"></a>
 ## Does not show
@@ -136,7 +137,8 @@ Aliases: `where a run of a regime comes to rest`, `every run of a rising adjustm
 - 21 October 2026, RM7: more than two coupled conditions are stated as a web under the regime's step (record coupled-webs, study section 311); its next delta no longer lists them. Its laws are unchanged.
 - 23 October 2026, EC6 (study section 375): LastChange.still_within is now proved as a case of rest by balance (record rest-by-balance) instead of by its own induction; its statement and this record's laws are unchanged.
 - 7 November 2026, board item AA: the atlas's readers found a line gone stale against the experiment's own report; corrected against the Lean and the later records.
+- Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence).
 
 </details>
 
-Documentary review UTC: `2026-10-21T09:37:13+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-25T17:52:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

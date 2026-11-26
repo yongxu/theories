@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-01T09:47:31+00:00",
+  "reviewed_at_utc": "2026-11-25T17:52:00+00:00",
   "statement": {
     "en": "Nothing in a region goes out of it along a relation exactly where what is not outside is closed under it; a closed region is not gone out of, and the two are one where membership is stable. Where each step keeps to the region or leaves it, a line from inside to outside has a step out, placed on it.",
     "zh": "一域沿一关系不出，恰是不外于域者在此关系下闭；闭之域不出，凡不外者皆内处二者为一。每步或守于域或出之，则自内至外之线上有一出步，定其所在。"
@@ -51,10 +51,6 @@
     }
   ],
   "hypotheses": [
-    {
-      "en": "No axiom: every cited declaration has an empty axiom report, in core modules held to the core's conditions (Lean's prelude only).",
-      "zh": "不加公理：所引每项声明的公理报告皆空，所在模块属核心，守核心之条件（仅用 Lean 前奏）。"
-    },
     {
       "en": "Any carrier, any relation and any region given by a Prop-valued predicate; a line is a finite chain of steps of continuation (相续) under any class, the relation met with the class.",
       "zh": "任意载体、任意关系，及以取 Prop 值之谓词给出之任意域；线是任一类下有限步之续（相续），续即关系与类之合。"
@@ -290,6 +286,9 @@
     {
       "en": "1 November 2026, board item OU7 (study section 492): «不出», «闭则不出» and «所闭不出» are now stated in GrammarLaws, after «所闭之界» (the grammar's owner's item held from BD2, patches/owner/02), unchanged: they move from the GrammarCrossing reference to a GrammarLaws reference and proof binding, and the validation scope's receipt and GrammarCrossing's counts are receipt 20261101T094230.205342Z's. Nothing else the record states changed.",
       "zh": "2026年11月1日，工作板条目 OU7（研究第 492 节）：«不出»、«闭则不出» 与 «所闭不出» 今陈于 GrammarLaws，在 «所闭之界» 之后（文法之主人于 BD2 所留之项，patches/owner/02），原样不变：三者自 GrammarCrossing 之引用移至 GrammarLaws 之引用与证明绑定，验证范围之回执与 GrammarCrossing 之数目为收据 20261101T094230.205342Z 者。记录所述余无改变。"
+    },
+    {
+      "en": "Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence)."
     }
   ]
 }

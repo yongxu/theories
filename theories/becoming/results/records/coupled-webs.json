@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-10-21T13:28:16+00:00",
+  "reviewed_at_utc": "2026-11-25T17:52:00+00:00",
   "statement": {
     "en": "Any number of conditions each giving from what is left of all: under mutual support raising any level never ends one that held; along every chain of total dependence, with positive draws, the end of one ends everything downstream, a dependence cycle ending together.",
     "zh": "任意多个条件各从所有所余中给出：相互支持下升高任一水平从不使一个维持者终结；沿每条完全依赖之链，汲取为正时，一个的终结终结其下游的一切，依赖之环同终。"
@@ -79,8 +79,12 @@
   ],
   "hypotheses": [
     {
-      "en": "No axiom. Discrete steps; conditions indexed by any type; each draw taken first, as much as there is; each giving a law of what is left of all; amounts linearly ordered with a truncated difference, whole numbers for the drain's count and the cascade; each law's own premises as hypotheses: mutual support, total dependence (nothing given wherever nothing is left of the other), positive draws on dependents.",
-      "zh": "不加公理。离散步；以任意类型为指标的条件；各汲取先取，有多少取多少；各所给是所有所余之律；量线性有序且有截断差，流尽之计数与级联需整数；各律自身的前提为假设：相互支持、完全依赖（他者一无所余处给无）、依赖者的汲取为正。"
+      "en": "Discrete steps.",
+      "zh": "离散步。"
+    },
+    {
+      "en": "Conditions indexed by any type; each draw taken first, as much as there is; each giving a law of what is left of all; amounts linearly ordered with a truncated difference, whole numbers for the drain's count and the cascade; each law's own premises as hypotheses: mutual support, total dependence (nothing given wherever nothing is left of the other), positive draws on dependents.",
+      "zh": "以任意类型为指标的条件；各汲取先取，有多少取多少；各所给是所有所余之律；量线性有序且有截断差，流尽之计数与级联需整数；各律自身的前提为假设：相互支持、完全依赖（他者一无所余处给无）、依赖者的汲取为正。"
     }
   ],
   "does_not_show": [
@@ -462,6 +466,9 @@
     {
       "en": "7 November 2026, board item AA: the atlas's readers found a line gone stale against record webs-with-a-recent-giving; corrected against the Lean and the later records.",
       "zh": "2026年11月7日，工作板条目 AA：图谱读者发现一行已落后于记录 webs-with-a-recent-giving；已对照 Lean 与后来的记录改正。"
+    },
+    {
+      "en": "Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence)."
     }
   ]
 }

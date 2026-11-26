@@ -1,0 +1,52 @@
+{
+  "base_seed": 8001,
+  "cpu_seconds": 0.0094,
+  "epochs_per_seed": 6,
+  "n_seeds": 64,
+  "passed_count": 7,
+  "prediction_sha256": "d7acbcd80b6944442993d44b38b1666be2e89cd2cec05925212e6493a90399e2",
+  "rates": {
+    "arity4_overflow_false_adm_rate": 1.0,
+    "dynamic_rewire_detection_rate": 1.0,
+    "joint_k3_exact_accuracy": 1.0,
+    "pairwise_triple_false_adm_rate": 1.0,
+    "static_rewire_overcommit_rate": 1.0,
+    "toctou_post_confirm_overcommit_rate": 1.0
+  },
+  "total_hypotheses": 7,
+  "totals": {
+    "arity4_overflow_false_adm": 64,
+    "arity4_trials": 64,
+    "dynamic_caught_rewires": 192,
+    "dynamic_within_lease_execs": 320,
+    "dynamic_within_lease_false_adm": 0,
+    "in_env_trials": 1536,
+    "joint_k3_false_adm": 0,
+    "joint_k3_lost_cap": 0,
+    "joint_k3_valid_execs": 192,
+    "joint_k3_valid_trials": 192,
+    "minimax_conservative_liveness_losses": 192,
+    "minimax_in_env_breaches": 0,
+    "minimax_liveness_check_trials": 192,
+    "out_of_env_tail_breaches": 64,
+    "out_of_env_trials": 64,
+    "pairwise_false_adm": 64,
+    "pairwise_triple_trials": 64,
+    "point_mid_breaches": 192,
+    "static_rewire_overcommits": 192,
+    "static_rewire_trials": 192,
+    "toctou_post_confirm_overcommits": 192,
+    "toctou_trials": 192,
+    "underest_d_hi_breaches": 64,
+    "within_lease_rewire_events": 192
+  },
+  "verdicts": {
+    "F2-H1": "PASS",
+    "F2-H2": "PASS",
+    "F2-H3": "PASS",
+    "F2-H4": "PASS",
+    "F2-H5": "PASS",
+    "F2-H6": "PASS",
+    "F2-H7": "PASS"
+  }
+}

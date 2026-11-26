@@ -20,7 +20,8 @@
 <a id="conditions--条件"></a>
 ## Conditions
 
-- No axiom; reserve, decay and finality as stated; discrete steps.
+- Reserve, decay and finality as stated.
+- Discrete steps.
 
 <a id="does-not-show--未表明"></a>
 ## Does not show
@@ -77,7 +78,8 @@ Aliases: `Dormancy over a stretch, and final ending`, `一段上之休眠与终�
 
 - 22 October 2026: added (ZG), for the gap the ZH reading raised; study section 340.
 - 7 November 2026, CX: the correspondence corrected where a reader of the crosswalk found it wider than its source or its home (the crosswalk's live flags, checked at home); no law, premise or scope of this record changed.
+- Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence).
 
 </details>
 
-Documentary review UTC: `2026-10-22T05:43:13+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-25T17:52:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

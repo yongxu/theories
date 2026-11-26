@@ -31,7 +31,7 @@
 - Regions of formations are parameters of the statement (predicates on formations); the whole is the region of all formations of the web, the represented whole.
 - For the Clearing results: balance; the clearer depends only on its resource; the levels without the clearer's part from the same start (Clearing.withheld).
 - The comparison is at each step and holds the rest of the exchange fixed.
-- Discrete steps, counted from step zero; natural-number levels, needs and amounts.
+- Discrete steps, counted from step 0; natural-number levels, needs and amounts.
 
 <a id="does-not-show--未表明"></a>
 ## Does not show
@@ -130,6 +130,7 @@ Aliases: `Becoming.Web.AdmitsWithin`, `Becoming.Web.LosesBeyond`, `Becoming.Web.
 - 18 October 2026, the N6 reading pass (board item N6, proposed to Ren and not landed; the vocabulary adopted in section 7 of the naming study): prose read by sense, no statement changed. Changed by the pass, in docstrings or prose only: THE-THEORY-OF-BECOMING.md. The claim is unchanged.
 - 20 October 2026, R30 (one notion, one name: names that stated a meaning the statement does not have, or collided, renamed by one table, development/r30-names/RENAME-TABLE.json): Proof bindings (Continuation.lean) rebound to core receipt 20261019T194851.524223Z. Re-pointed after reading the change: Continuation.lean, declarations, namespaces and uses renamed by the R30 table (one notion, one name); statements and proofs unchanged; THE-THEORY-OF-BECOMING.md, names follow the R30 rename table; the retired Lean names of 20 October are in the glossary; §9 (receipt) follows R30. Also re-pointed after reading the change: BECOMING-RENEWAL-READING.md, section 221 added; the links of earlier sections to the renamed modules' files follow the table, their text unchanged. The claim is unchanged.
 - 25 October 2026, board item DF (study section 418): in the correspondence "the author's reading (an AI argument …)" now reads "a reading (the AI's argument …)", and "the author had said" (the AI) now "the AI had said", keeping the AI label; Ren's quoted words and the laws are unchanged.
+- Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence).
 - 9 rebinding entries (2026-10-10 to 2026-10-20): receipts re-pointed or sources rehashed after reading their changes, with the claim unchanged. Each is kept in the [record](loss-beyond-a-region.json).
 
 <a id="earlier-text--早期文本"></a>
@@ -140,4 +141,4 @@ Aliases: `Becoming.Web.AdmitsWithin`, `Becoming.Web.LosesBeyond`, `Becoming.Web.
 
 </details>
 
-Documentary review UTC: `2026-10-25T17:03:04+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-25T17:52:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

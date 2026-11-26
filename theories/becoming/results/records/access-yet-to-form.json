@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F22",
-  "reviewed_at_utc": "2026-10-26T23:00:00+00:00",
+  "reviewed_at_utc": "2026-11-25T17:52:00+00:00",
   "statement": {
     "en": "With the route fixed, two configurations of the access model give every finite word the same feasibility exactly where they agree in occupancy on the permitted supports; a history can form one alike to the clear configuration in old observation and active view, told apart by a newly permitted probe.",
     "zh": "路线固定时，存取模型的两个构形使每个有限词的可行性相同，恰当其占用在每个许可的支撑上一致；一段历史可形成一个在旧观察下与当前视图中都与空构形无别的构形，而新许可的探测把它们分开。"
@@ -54,10 +54,6 @@
     {
       "en": "The supports, the permitted set, the route and the operations are supplied, with identity of supports decided; the witness has two supports.",
       "zh": "支撑、许可集合、路线与操作为给定，支撑之同一已判定；见证有两个支撑。"
-    },
-    {
-      "en": "Axioms: fixed_route_behavior_iff uses propext, old_observation_same Quot.sound and old_workload_exact both; the other theorems cited have empty axiom reports, as the module's receipt reports.",
-      "zh": "公理：fixed_route_behavior_iff 用 propext，old_observation_same 用 Quot.sound，old_workload_exact 二者皆用；其余所引定理公理报告皆空，如该模块回执所报。"
     }
   ],
   "does_not_show": [
@@ -172,6 +168,9 @@
     {
       "en": "27 October 2026: added (DF2), that with the route fixed feasibility is occupancy on the permitted supports, and that a newly permitted probe tells apart a configuration formed alike under old observations; from DEFECTS-FOUND (triage row 139); study section 426.",
       "zh": "2026年10月27日：新增（DF2），路线固定时可行性即许可支撑上的占用，以及新许可的探测分开在旧观察下形成为无别的构形；出自 DEFECTS-FOUND（分诊第 139 行）；研究第 426 节。"
+    },
+    {
+      "en": "Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence)."
     }
   ]
 }

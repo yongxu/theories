@@ -22,7 +22,8 @@
 <a id="conditions--条件"></a>
 ## Conditions
 
-- No axiom. Discrete steps; a loss growing by at least one a step; the readers' standing ending at a bound of the loss, supplied.
+- Discrete steps.
+- A loss growing by at least one a step; the readers' standing ending at a bound of the loss, supplied.
 - For the laws before and past the bound: the share's selection raising it under a favouring rule, the share-readers' rule monotone in the share, favouring kept upward.
 - For the order law: the readers read from when they stand, their own reading monotone in the share and the loss and never more favourably than the share-readers; selection, the share-readers' reading and the drain monotone.
 - In the witness, the drain stepping up where the carriers outnumber the others sixteen to one is chosen.
@@ -100,7 +101,8 @@ Aliases: `readers a loss removes`, `the lock drawing its readers out`, `损失�
 ### History
 
 - 10 November 2026, route (b)'s round K, on Ren's words of 9 November kept in sources (2026-11-09-route-b-ethics-forms.md) and of 10 November (the dynamics connected, mapped and unified): added. A design read cold by another model before the Lean replaced readers removed by a loss growing one a step whatever the selection did with a loss drawn off the course; that design is kept in the study's DESIGN.md.
+- Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence).
 
 </details>
 
-Documentary review UTC: `2026-11-10T13:25:43+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-25T17:52:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

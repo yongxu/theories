@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-10T14:30:00+00:00",
+  "reviewed_at_utc": "2026-11-25T17:52:00+00:00",
   "statement": {
     "en": "Under a standing draw and each law's premises, the point of no return, the draw above the least level whose giving meets it, is exact up to a top the step keeps, more than the draw above the need where giving there falls short, and rises with the draw, superadditively for joint draws, up to one.",
     "zh": "在常设汲取下且各律前提成立时，不可回返点即所给满足汲取的最低水平加上汲取，在步所保持之上限内确切；在需求处所给不足汲取时高出需求不止一份汲取；随汲取升高，联合汲取下其升高在一单位之内超可加。"
@@ -97,8 +97,12 @@
   ],
   "hypotheses": [
     {
-      "en": "No axiom. Whole-number amounts and discrete steps; one condition; the draw taken first, as much as there is; giving a function of what is left, with no hidden state; each law's own premises (Short, FromNothing, Meets, Keeps, Root, Gated, Lowered, SubadditiveAbove, AtMost; StaysShort and StaysMet for the adjusted forms laws 1 and 2 cite; and the positivity and order premises a law states) as hypotheses.",
-      "zh": "不加公理。整数量与离散步；一个条件；汲取先取，有多少取多少；所给是所留者的函数，无隐藏状态；各规律自身的前提（Short、FromNothing、Meets、Keeps、Root、Gated、Lowered、SubadditiveAbove、AtMost；规律 1 与 2 所引调整形式的 StaysShort 与 StaysMet；以及某规律所述的正性与次序前提）为假设。"
+      "en": "Discrete steps, whole-number amounts.",
+      "zh": "离散步，整数量。"
+    },
+    {
+      "en": "One condition; the draw taken first, as much as there is; giving a function of what is left, with no hidden state; each law's own premises (Short, FromNothing, Meets, Keeps, Root, Gated, Lowered, SubadditiveAbove, AtMost; StaysShort and StaysMet for the adjusted forms laws 1 and 2 cite; and the positivity and order premises a law states) as hypotheses.",
+      "zh": "一个条件；汲取先取，有多少取多少；所给是所留者的函数，无隐藏状态；各规律自身的前提（Short、FromNothing、Meets、Keeps、Root、Gated、Lowered、SubadditiveAbove、AtMost；规律 1 与 2 所引调整形式的 StaysShort 与 StaysMet；以及某规律所述的正性与次序前提）为假设。"
     }
   ],
   "does_not_show": [
@@ -496,6 +500,9 @@
     {
       "en": "10 November 2026, board item ED6 (the batched pass): the correspondence said each law was measured in the simulated yeast and the gridworld; MQ1 measured the point under one draw, the time to break within its band and the joint draws' harm by removal, not the joint rise of the point, and it now says so. No law, premise or proof changed.",
       "zh": "2026年11月10日，ED6（批量校正）：对应原说每条规律都在模拟酵母与网格世界中测量过；MQ1 测的是单一汲取下的不可回返点、破断时间所在的区间与以移除读出的联合汲取之害，而非联合汲取下该点的升高，今如实说。诸律、前提与证明皆不变。"
+    },
+    {
+      "en": "Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence)."
     }
   ]
 }

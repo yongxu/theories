@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F11",
-  "reviewed_at_utc": "2026-10-26T23:00:00+00:00",
+  "reviewed_at_utc": "2026-11-25T17:52:00+00:00",
   "statement": {
     "en": "For affine channels of nonzero gain, readings at two references recover the report of success exactly, and signs transfer between epochs exactly where the bias is kept and the gains agree in sign; renewed references repair an overwritten matrix; one reference, mixed epochs and later change fail.",
     "zh": "对增益非零的仿射通道，两个参照处的读数精确恢复成功之报告；符号在前后时期间转移，恰当偏置不变且两增益同号；更新的参照修复被覆盖的矩阵，而单一参照、混合时期与其后的变化都失败。"
@@ -62,10 +62,6 @@
     {
       "en": "Channels are affine maps over the real numbers (Mathlib); the apparatus of three channels, the reference inputs 0 and 1, the update law, the network and the tasks are supplied.",
       "zh": "通道为实数上的仿射映射（Mathlib）；三通道的装置、参照输入 0 与 1、更新律、网络与任务为给定。"
-    },
-    {
-      "en": "Axioms: every CalibratedUpdater and CalibrationRenewal declaration cited uses propext, Quot.sound and Classical.choice, as their receipt reports.",
-      "zh": "公理：所引 CalibratedUpdater 与 CalibrationRenewal 的每个声明都用 propext、Quot.sound 与 Classical.choice，如其回执所报。"
     }
   ],
   "does_not_show": [
@@ -217,6 +213,9 @@
     {
       "en": "27 October 2026: added (DF2), that two references recover the report of an affine channel, the exact criterion for signs to transfer, renewal of references, and the failures of one reference, mixed epochs and later change; from DEFECTS-FOUND (triage row 134); study section 426.",
       "zh": "2026年10月27日：新增（DF2），两个参照恢复仿射通道的报告、符号转移的精确准则、参照的更新，以及单一参照、混合时期与其后变化之失败；出自 DEFECTS-FOUND（分诊第 134 行）；研究第 426 节。"
+    },
+    {
+      "en": "Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence)."
     }
   ]
 }

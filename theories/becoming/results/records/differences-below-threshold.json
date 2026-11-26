@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F04",
-  "reviewed_at_utc": "2026-10-28T12:39:42+00:00",
+  "reviewed_at_utc": "2026-11-25T17:52:00+00:00",
   "statement": {
     "zh": "交换随形成的耦合时，只经阈耦合入它的储量上的差别保持到两网的支持分岔；储量经水平耦合入则解除它，他者回应储量本身时则不然。",
     "en": "Where the exchange follows a formation's couplings, a difference in a stock coupled into it by threshold only stays until the two webs' support diverges; coupling the stock in by level lifts it, and others responding to the stock itself break it."
@@ -112,24 +112,28 @@
   ],
   "hypotheses": [
     {
-      "zh": "平衡只在耦合入的条件上逐步假设（Flow.BalancesOn，单元素家族，不需要有限性）；整体的平衡经 Flow.Balances.on 给出它。",
-      "en": "Balance is assumed only on the conditions coupled in, at each step (Flow.BalancesOn, singleton families, needing no finiteness); global balance gives it through Flow.Balances.on."
+      "en": "Balance is assumed only on the conditions coupled in, at each step (Flow.BalancesOn, singleton families, needing no finiteness); global balance gives it through Flow.Balances.on.",
+      "zh": "平衡只在耦合入的条件上逐步假设（Flow.BalancesOn，单元素家族，不需要有限性）；整体的平衡经 Flow.Balances.on 给出它。"
     },
     {
-      "zh": "交换随耦合入者（Flow.ExchangeFollows）是给出的假设，不由动力学推出：它是关于 g 周围全部交换的，排除他者对不耦合入 g 者作出回应；Attracting 是它不成立时的反例。",
-      "en": "The exchange following what couples in (Flow.ExchangeFollows) is a supplied hypothesis, not derived from the dynamics: it concerns the whole exchange around g and excludes others responding to what does not couple into g; Attracting is the counterexample where it fails."
+      "en": "The exchange following what couples in (Flow.ExchangeFollows) is a supplied hypothesis, not derived from the dynamics: it concerns the whole exchange around g and excludes others responding to what does not couple into g; Attracting is the counterexample where it fails.",
+      "zh": "交换随耦合入者（Flow.ExchangeFollows）是给出的假设，不由动力学推出：它是关于 g 周围全部交换的，排除他者对不耦合入 g 者作出回应；Attracting 是它不成立时的反例。"
     },
     {
-      "zh": "耦合：耦合入形成的，是它的支持（水平是否接纳它），经阈，与经水平耦合入它之条件的水平（obs，参数，基础是 thresholdOnly）。活动由表示给出，不算作耦合入者；在 Web.Dependent 之下它不能超出支持。",
-      "en": "Coupling: into a formation couple its support (whether the levels admit it), by threshold, and the levels of the conditions coupled into it by level (obs, a parameter, with thresholdOnly the base). Activity is supplied by the representation and is not counted as coupled in; under Web.Dependent it cannot outrun support."
+      "en": "Coupling: into a formation couple its support (whether the levels admit it), by threshold, and the levels of the conditions coupled into it by level (obs, a parameter, with thresholdOnly the base). Activity is supplied by the representation and is not counted as coupled in; under Web.Dependent it cannot outrun support.",
+      "zh": "耦合：耦合入形成的，是它的支持（水平是否接纳它），经阈，与经水平耦合入它之条件的水平（obs，参数，基础是 thresholdOnly）。活动由表示给出，不算作耦合入者；在 Web.Dependent 之下它不能超出支持。"
     },
     {
-      "zh": "见证的结论：各见证的流与网（SupportDrawn、JointFailure、Gauged、Attracting、SelfPrey）。",
-      "en": "For the witnesses: their flows and webs (SupportDrawn, JointFailure, Gauged, Attracting, SelfPrey)."
+      "en": "For the witnesses: their flows and webs (SupportDrawn, JointFailure, Gauged, Attracting, SelfPrey).",
+      "zh": "见证的结论：各见证的流与网（SupportDrawn、JointFailure、Gauged、Attracting、SelfPrey）。"
     },
     {
-      "zh": "离散的步（从第 0 步计）；自然数的水平、所需与数量；条件上的判定相等（DecidableEq）只在按条件分情形处使用，不用经典推理。",
-      "en": "Discrete steps, counted from step 0; natural-number levels, needs and amounts; decidable equality of conditions (DecidableEq) is used only to split cases on conditions, and no classical reasoning is used."
+      "en": "Discrete steps, counted from step 0; natural-number levels, needs and amounts.",
+      "zh": "离散的步（从第 0 步计）；自然数的水平、所需与数量。"
+    },
+    {
+      "en": "Decidable equality of conditions (DecidableEq) is used only to split cases on conditions, and no classical reasoning is used.",
+      "zh": "条件上的判定相等（DecidableEq）只在按条件分情形处使用，不用经典推理。"
     }
   ],
   "does_not_show": [
@@ -707,6 +711,9 @@
     {
       "en": "28 October 2026: migrated to schema 2 (DF3 batch B, study section 441): statement kept; the claim split into thirteen laws, each read against its declarations in Testing.lean and Flow.lean, each law naming the balance, the exchange following the couplings and the start conditions it takes, the divergence law narrowed to the negated universals the Lean proves (no longer “at some earlier step … did not support it”); the limitations to three does-not-show items and the standard boundaries no-ethical-premise and no-evaluation, the pointer to loops, gain and runaway left to the related entries; Web.CoupledInto and Web.AlikeThrough added to Testing.lean's references; the correspondence brought within its cap: its process markers cut, its account of the Chinese word for the retired “registers”, the review's list of the three scopes and two of Ren's three quoted passages left to the snapshot and the cited source, the third kept verbatim with its date and the answer it received stated as provenance; no premise, status, source hash or proof binding changed. Every earlier sentence is mapped in [differences-below-threshold.md](../../../../_process/research/2026-10-05-repository-reconciliation/architecture/df/df3-mapping/differences-below-threshold.md); the exact earlier record is the first text_versions entry. The migration's skeptical review was taken in laws, the correspondence, each read against the Lean it cites.",
       "zh": "2026年10月28日：迁移到 schema 2（DF3 第二批，研究第 441 节）：陈述保留；主张拆为十三条规律，各条对照 Testing.lean 与 Flow.lean 中的声明核读，每条写明它所需的平衡、交换随耦合与起初条件，分岔之律按 Lean 所证的否定全称收窄（不再说“在此前某步……不支持它”）；限制改为三条“未表明”与通用边界 no-ethical-premise、no-evaluation，回路、增益与失控的指引留给相关条目；Web.CoupledInto 与 Web.AlikeThrough 加入 Testing.lean 的引用；对应压到上限之内：删去过程标记，关于退役的“registers”之中文译名的经过、审查列出的三种范围与 Ren 三段原话中的两段留在快照与所引来源中，第三段连同日期逐字保留，所得的回答写为来源；前提、状态、来源哈希与证明绑定均未改变。每句旧文本的去向见 [differences-below-threshold.md](../../../../_process/research/2026-10-05-repository-reconciliation/architecture/df/df3-mapping/differences-below-threshold.md)；迁移前的完整记录为 text_versions 首项。迁移的审查意见已采纳，涉及规律、对应，各条对照所引 Lean 核读。"
+    },
+    {
+      "en": "Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence)."
     }
   ],
   "text_versions": [

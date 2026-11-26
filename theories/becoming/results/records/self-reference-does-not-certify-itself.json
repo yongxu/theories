@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F11",
-  "reviewed_at_utc": "2026-10-26T22:00:00+00:00",
+  "reviewed_at_utc": "2026-11-25T17:52:00+00:00",
   "statement": {
     "en": "Carrying each value unchanged from premise role to conclusion role holds exactly where the premise criterion implies the conclusion criterion; admitting C ↔ (C → Q) yields Q; with one carrier at every atomic index, every closed source-free term of type atom(i) → atom(i) evaluates to the identity.",
     "zh": "每个值原样从前提角色承载到结论角色，恰在前提标准蕴涵结论标准之处；承认 C ↔ (C → Q) 即得 Q；每个原子指标用同一载体时，类型为原子(i) → 原子(i) 的每个闭的无来源项都求值为恒等。"
@@ -63,10 +63,6 @@
     }
   ],
   "hypotheses": [
-    {
-      "en": "No axiom: every cited theorem has an empty axiom report in its receipt; the cited definitions are not audited. Both modules are pre-spine: ReflectiveIdentity imports Std, RecognitionalBinding the term language of InferentialGrounds and GroundRelationTransport.",
-      "zh": "不加公理：所引每条定理在其回执中公理报告皆空；所引定义不受审。二者皆为主干之前的模块：ReflectiveIdentity 导入 Std，RecognitionalBinding 导入 InferentialGrounds 与 GroundRelationTransport 的项语言。"
-    },
     {
       "en": "Relative to Lean's type theory, the explicit criteria and the supplied finite typed-term language; the fixed-point equivalence is a hypothesis, and no self-referential sentence or truth predicate is postulated.",
       "zh": "相对于 Lean 的类型论、明示的标准与所给的有限类型化项语言；不动点等价是假设，不设自指语句或真谓词。"
@@ -210,6 +206,9 @@
     {
       "en": "27 October 2026: added (DF2), carry-over exactly where the premise criterion implies the conclusion criterion, the Curry consequence of a fixed point, and the identity forced on closed source-free terms; from DEFECTS-FOUND (triage row 287); study section 426.",
       "zh": "2026年10月27日：新增（DF2），承载恰在前提标准蕴涵结论标准之处，不动点的 Curry 推论，以及闭的无来源项被迫为恒等；出自 DEFECTS-FOUND（分诊第 287 行）；研究第 426 节。"
+    },
+    {
+      "en": "Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence)."
     }
   ]
 }

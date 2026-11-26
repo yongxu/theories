@@ -29,8 +29,10 @@
 <a id="conditions--条件"></a>
 ## Conditions
 
-- No axiom. Discrete steps, natural amounts. Courses open from a start s: each step leaving at most the level with what is given, drawing at most k; what is given a law R of the level, at most r at every level and r at some y with y ≤ s + R s; a horizon of n + 1 steps with 0 < n; s + R s ≤ y + k and y + r ≤ k; an order rising with what is drawn across the horizon.
-- For the web laws, a dependence at a need m met at the start, and every level where R gives r below m (broken) or meeting a positive m (kept). Which formation optimizes, by which order, capacity and horizon, and the renewal law, are supplied; the core asserts no course of any actual optimizer.
+- Discrete steps, natural-number amounts.
+- Courses open from a start s: each step leaving at most the level with what is given, drawing at most k; what is given a law R of the level, at most r at every level and r at some y with y ≤ s + R s; a horizon of n + 1 steps with 0 < n; s + R s ≤ y + k and y + r ≤ k; an order rising with what is drawn across the horizon.
+- For the web laws, a dependence at a need m met at the start, and every level where R gives r below m (broken) or meeting a positive m (kept).
+- Which formation optimizes, by which order, capacity and horizon, and the renewal law, are supplied; the core asserts no course of any actual optimizer.
 
 <a id="does-not-show--未表明"></a>
 ## Does not show
@@ -144,7 +146,8 @@ Aliases: `horizon optima hold the greatest renewal`, `courses ranked over a hori
 - 3 November 2026, CD (board item CD): "ranked" dropped from the statement's first clause, an identity of amounts with no order in it; the orders enter in the next clause, which names them. The claim is unchanged.
 - 6 November 2026, board item LM: the helper lemmas this record lists are stated once now, in Prelude, Flow, Change or Laws, or are Lean's own and dropped from the lists; the names changed and no law did.
 - 7 November 2026, board item AA: the atlas's readers found a line gone stale against records a-weighting-faster-than-renewal-ends-the-base and optima-rebuild-a-depleted-base; corrected against the Lean and the later records.
+- Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence).
 
 </details>
 
-Documentary review UTC: `2026-10-21T04:36:42+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-25T17:52:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

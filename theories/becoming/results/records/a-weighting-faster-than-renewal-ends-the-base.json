@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F04",
-  "reviewed_at_utc": "2026-10-21T06:44:43+00:00",
+  "reviewed_at_utc": "2026-11-25T17:52:00+00:00",
   "statement": {
     "en": "Under an order weighting later draws less, every optimum gains at each step what a course of greatest weighted gain does; where the weighting falls faster than every positive level renews, every optimum ends its own base at the first step; where a level within reach renews faster, none does.",
     "zh": "在后来的汲取权重更小之序下，每个最优每步的增益等于最大加权增益进程的增益；权重下降快于每个正水平的更新时，每个最优在第一步终结自己的基础；可及的某水平更新更快时，没有最优这样做。"
@@ -94,12 +94,16 @@
   ],
   "hypotheses": [
     {
-      "en": "No axiom. Discrete steps, natural amounts, natural weights. Courses open from s; a renewal law R; n + 1 steps, 0 < n; a reference course open from s, leaving nothing at the last step, whose level gains at each step at least what any level does; capacities covering the first step's draw down and, for leaving, a level held with its renewal; R 0 = 0 for leaving.",
-      "zh": "不加公理。离散步、自然数量与自然数权重。自 s 开放的过程；更新之律 R；n + 1 步且 0 < n；自 s 开放、最后不留、每步水平增益不少于任何水平的参照进程；容量足以在第一步降下，对不终结之律还须承担所保持的水平加其更新；不终结之律另需 R 0 = 0。"
+      "en": "Discrete steps, natural amounts, natural weights. Courses open from s; a renewal law R; n + 1 steps, 0 < n; a reference course open from s, leaving nothing at the last step, whose level gains at each step at least what any level does; capacities covering the first step's draw down and, for leaving, a level held with its renewal; R 0 = 0 for leaving.",
+      "zh": "离散步、自然数量与自然数权重。自 s 开放的过程；更新之律 R；n + 1 步且 0 < n；自 s 开放、最后不留、每步水平增益不少于任何水平的参照进程；容量足以在第一步降下，对不终结之律还须承担所保持的水平加其更新；不终结之律另需 R 0 = 0。"
     },
     {
-      "en": "For the web laws, a dependence met at the start, with a positive need or a need above every level of greatest weighted gain. Which formation optimizes, by which order, weighting, capacity and horizon, and the renewal law are supplied; the core asserts no course of any actual optimizer.",
-      "zh": "对网之律：起始时被满足的依存，所需为正或高于每个最大加权增益水平。哪个构成优化、按何序、权重、容量与视野，以及更新之律，都是给定的；核心不对任何实际优化者的过程作断言。"
+      "en": "For the web laws, a dependence met at the start, with a positive need or a need above every level of greatest weighted gain.",
+      "zh": "对网之律：起始时被满足的依存，所需为正或高于每个最大加权增益水平。"
+    },
+    {
+      "en": "Which formation optimizes, by which order, weighting, capacity and horizon, and the renewal law are supplied; the core asserts no course of any actual optimizer.",
+      "zh": "哪个构成优化、按何序、权重、容量与视野，以及更新之律，都是给定的；核心不对任何实际优化者的过程作断言。"
     }
   ],
   "does_not_show": [
@@ -645,6 +649,9 @@
     {
       "en": "7 November 2026, board item AA: the atlas's readers found a line gone stale against record optima-rebuild-a-depleted-base; corrected against the Lean and the later records.",
       "zh": "2026年11月7日，工作板条目 AA：图谱读者发现一行已落后于记录 optima-rebuild-a-depleted-base；已对照 Lean 与后来的记录改正。"
+    },
+    {
+      "en": "Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence)."
     }
   ]
 }

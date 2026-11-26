@@ -19,7 +19,6 @@
 ## Conditions
 
 - One declared two-phase process with a Boolean selector and a supplied transition: one value selects alternation, the other holding the phase; steps in order.
-- No axiom: the checked bytes gave every FixedSelector theorem an empty axiom report (Lean 4.29.1 with Std); a module before the spine, not on the pure core.
 
 <a id="does-not-show--未表明"></a>
 ## Does not show
@@ -71,7 +70,8 @@ Aliases: `Recurrence without revision of the selector`, `选择者不修订的�
 ### History
 
 - 27 October 2026: added (DF2), recurrence without revision of the selector: a process returning after two steps and changing at every step with its operative selector the same at every time; reviewed-scoped, since no passing receipt binds the file's current bytes; from DEFECTS-FOUND (triage rows 148 and 113); study section 426.
+- Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence).
 
 </details>
 
-Documentary review UTC: `2026-10-26T21:40:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-25T17:52:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

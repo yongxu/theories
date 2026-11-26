@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F11",
-  "reviewed_at_utc": "2026-10-26T22:00:00+00:00",
+  "reviewed_at_utc": "2026-11-25T17:52:00+00:00",
   "statement": {
     "en": "Iterating the binary product from a seed keeps, both ways, the seed's being empty, inhabited or of at most one element, and the diagonal keeps distinct elements of the seed distinct; reachability is the least reflexive-transitive relation containing the steps, and with no steps it is equality.",
     "zh": "自种子迭代二元积，双向保持种子之为空、非空或至多一元，对角映射使种子中不同的元素保持不同；可达是含诸步的最小自反传递关系，无步时即相等。"
@@ -51,10 +51,6 @@
     }
   ],
   "hypotheses": [
-    {
-      "en": "No axiom: every cited theorem has an empty axiom report; ProductTower imports only Lean's prelude and GeneratedPaths only GenerativeCore. Both are pre-spine modules, not on the Becoming spine.",
-      "zh": "不加公理：所引每条定理公理报告皆空；ProductTower 只用 Lean 前奏，GeneratedPaths 只导入 GenerativeCore。二者皆为主干之前的模块，不在 Becoming 主干上。"
-    },
     {
       "en": "Any type as the seed; any process for reachability, by finite courses of steps; uniqueness is pointwise, with no extensionality.",
       "zh": "任一类型为种子；可达对任一过程，经有限步程；唯一性是逐点的，不用外延性。"
@@ -201,6 +197,9 @@
     {
       "en": "31 October 2026: the title worded (BD): \"the seed's boundary\" meant the seed's size bounds, its being empty, inhabited or of at most one element, and the glossary gives \"boundary\" one sense, the delimitation of a region; it now reads \"the seed's size bounds\". The claim, its laws and its declarations are unchanged.",
       "zh": "2026年10月31日：标题措辞（BD）：“种子之界”原指种子之大小界限，即其空、非空或至多一元；词汇表给“边界”一义，即区域之划定；今作“种子之大小界限”。所述之义、诸律与所引声明不变。"
+    },
+    {
+      "en": "Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence)."
     }
   ]
 }

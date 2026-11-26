@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-10-21T22:35:14+00:00",
+  "reviewed_at_utc": "2026-11-25T17:52:00+00:00",
   "statement": {
     "en": "A web whose giving reads what each condition gave last keeps the order of states under mutual support, so its bounded runs have ending decided and each threshold exact and at most what it was as any level or recent giving rises; what was given can lower a threshold.",
     "zh": "所给读取各条件上次所给的网，在相互支持下保持状态之序，故其有界运行的终结可判定，每个阈值精确，且在任何水平或近来所给上升时至多为原值；所给可降低阈值。"
@@ -76,8 +76,12 @@
   ],
   "hypotheses": [
     {
-      "en": "No axiom. Whole numbers; finitely many conditions listed by a list covering them; draws taken first, as much as there is; each giving a law of what is left of all and what each gave last, read condition by condition (for the decision) and rising with each (mutual support, for the threshold); the run from the top level considered within a bound B; discrete steps.",
-      "zh": "不加公理。整数；由覆盖列表列出的有限多个条件；汲取先取，有多少取多少；各所给是所有所余与各自上次所给之律，逐条件读取（用于判定），且随每个上升（相互支持，用于阈值）；自所考虑顶水平的运行在界 B 之内；离散步。"
+      "en": "Whole-number amounts.",
+      "zh": "整数之量。"
+    },
+    {
+      "en": "Finitely many conditions listed by a list covering them; draws taken first, as much as there is; each giving a law of what is left of all and what each gave last, read condition by condition (for the decision) and rising with each (mutual support, for the threshold); the run from the top level considered within a bound B; discrete steps.",
+      "zh": "由覆盖列表列出的有限多个条件；汲取先取，有多少取多少；各所给是所有所余与各自上次所给之律，逐条件读取（用于判定），且随每个上升（相互支持，用于阈值）；自所考虑顶水平的运行在界 B 之内；离散步。"
     }
   ],
   "does_not_show": [
@@ -323,6 +327,9 @@
     {
       "en": "7 November 2026, CX: the correspondence corrected where a reader of the crosswalk found it wider than its source or its home (the crosswalk's live flags, checked at home); no law, premise or scope of this record changed.",
       "zh": "2026年11月7日，CX：交叉对照之读者发现对应说得比其来源或本处更宽，于本处查实后更正；本记录之律、前提与范围均未变。"
+    },
+    {
+      "en": "Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence)."
     }
   ]
 }

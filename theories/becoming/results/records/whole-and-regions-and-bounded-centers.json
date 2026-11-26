@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F07",
-  "reviewed_at_utc": "2026-10-25T15:09:23+00:00",
+  "reviewed_at_utc": "2026-11-25T17:52:00+00:00",
   "statement": {
     "zh": "有意义者越少保留越多；延续条件之下在整体中保留的在每个区域内保留，反过来不成立。让每个形成的意义止于其依存时，清除者的部分从清除者的立场保留一切，从栖居者的立场失去栖居者；延续条件之下它从每个立场失去栖居者。",
     "en": "Fewer significant continuations retain more; under the continuation condition what retains in the whole retains in every region, not conversely. Bounded by dependence, the clearer's part retains all for the clearer, loses the dweller for the dweller, and under the condition for every standpoint."
@@ -74,16 +74,20 @@
   ],
   "hypotheses": [
     {
-      "zh": "延续条件：Unrestricted sig，即从每个立场，任何东西在每一步的延续都有意义（对指标 (p, t, f) 的边界中立）。它是定理的假设，此处不加证明；把“for anything, its continuation into the future has significance”读作 Unrestricted 是 AI 的读法（D16）。",
-      "en": "The continuation condition: Unrestricted sig, that from every standpoint the continuation of anything has significance at every step (boundary neutrality over the index (p, t, f)). It is a hypothesis of the theorems and is not proved here; reading “for anything, its continuation into the future has significance” as Unrestricted is an AI reading (D16)."
+      "en": "The continuation condition: Unrestricted sig, that from every standpoint the continuation of anything has significance at every step (boundary neutrality over the index (p, t, f)). It is a hypothesis of the theorems and is not proved here; reading “for anything, its continuation into the future has significance” as Unrestricted is an AI reading (D16).",
+      "zh": "延续条件：Unrestricted sig，即从每个立场，任何东西在每一步的延续都有意义（对指标 (p, t, f) 的边界中立）。它是定理的假设，此处不加证明；把“for anything, its continuation into the future has significance”读作 Unrestricted 是 AI 的读法（D16）。"
     },
     {
-      "zh": "区域是陈述的参数；以依存为界的区域（dependenceRegion）是一个选择。",
-      "en": "Regions are parameters of the statement; the region along dependence (dependenceRegion) is a choice."
+      "en": "Regions are parameters of the statement; the region along dependence (dependenceRegion) is a choice.",
+      "zh": "区域是陈述的参数；以依存为界的区域（dependenceRegion）是一个选择。"
     },
     {
-      "zh": "离散的步（从第零步计）；自然数的水平、所需与数量；部分是可判定的家族（part : F → Bool）。",
-      "en": "Discrete steps, counted from step zero; natural-number levels, needs and amounts; a part is a decided family (part : F → Bool)."
+      "en": "Discrete steps, counted from step 0; natural-number levels, needs and amounts.",
+      "zh": "离散的步（从第 0 步计）；自然数的水平、所需与数量。"
+    },
+    {
+      "en": "A part is a decided family (part : F → Bool).",
+      "zh": "部分是可判定的家族（part : F → Bool）。"
     }
   ],
   "does_not_show": [
@@ -653,6 +657,9 @@
     {
       "en": "3 November 2026, CD (board item CD): retitled \"The whole and its regions, and centers bounded by dependence\", and the id renamed to whole-and-regions-and-bounded-centers, the old id kept. \"The whole first\" (优先) stated a priority; the record shows that under the continuation condition what retains in the whole retains in every region, not conversely, and no priority. The input of its dependency on significance-retained-within-margin, which still said \"the whole first\", follows the title. Law 3 and the input of its dependency on continuation-condition-yields-living-significance said that the whole's judgment decides every narrower one, which holds of retaining only (a losing verdict of the whole decides nothing narrower, laws 4 to 6); they now say that what retains in the whole retains in every region. The claim is unchanged.",
       "zh": "2026年11月3日，工作板条目 CD：标题改为“整体与其区域，与以依存为界的中心”，标识改为 whole-and-regions-and-bounded-centers，旧标识保留。“整体优先”说的是一种优先；本记录所示是：延续条件之下在整体中保留的在每个区域内保留，反过来不成立，而非优先。其对 significance-retained-within-margin 之依赖的输入原仍作“整体优先”，今随标题。律 3 与其对 continuation-condition-yields-living-significance 之依赖的输入原说整体的判断决定每个较窄的判断，此仅于保留成立（整体判为失者不决定任何较窄者，律 4 至 6）；今改说在整体中保留的在每个区域内保留。主张不变。"
+    },
+    {
+      "en": "Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence)."
     }
   ],
   "text_versions": [

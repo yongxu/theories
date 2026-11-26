@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F22",
-  "reviewed_at_utc": "2026-10-26T23:00:00+00:00",
+  "reviewed_at_utc": "2026-11-25T17:52:00+00:00",
   "statement": {
     "en": "Every predictor of a routing law reading only the total of two coordinates errs by at least its coupling at one of two equal-total states, and keeping one coordinate restores an exact law; a transfer keeps the total exactly and hides the loss of a coordinate, which no predicate of the total detects.",
     "zh": "只读两个坐标之总量的路由律预测，在总量相同的两个状态之一处误差至少为其耦合，保留一个坐标则恢复精确律；转移精确保持总量而隐去一个坐标的损失，总量的任何谓词都察觉不到。"
@@ -51,10 +51,6 @@
     {
       "en": "Two real coordinates (Mathlib); the routing coefficient, the transfer, the threshold and the error bound are supplied illustrations.",
       "zh": "两个实数坐标（Mathlib）；路由系数、转移、阈值与误差界为给定的示例。"
-    },
-    {
-      "en": "Axioms: every RelationsAcrossScales theorem cited uses propext, Quot.sound and Classical.choice, as its receipt reports.",
-      "zh": "公理：所引 RelationsAcrossScales 的每个定理都用 propext、Quot.sound 与 Classical.choice，如其回执所报。"
     }
   ],
   "does_not_show": [
@@ -181,6 +177,9 @@
     {
       "en": "27 October 2026: added (DF2), the error a total makes for a routing law, the loss an exact total can hide, and threshold verdicts from calibrated readouts; from DEFECTS-FOUND (triage row 138); study section 426.",
       "zh": "2026年10月27日：新增（DF2），总量对路由律所致的误差、精确总量可隐去的损失，以及由校准读数作出的阈值判决；出自 DEFECTS-FOUND（分诊第 138 行）；研究第 426 节。"
+    },
+    {
+      "en": "Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence)."
     }
   ]
 }

@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F07",
-  "reviewed_at_utc": "2026-10-25T15:09:23+00:00",
+  "reviewed_at_utc": "2026-11-25T17:52:00+00:00",
   "statement": {
     "zh": "“从每个立场看，任何东西的延续都有意义”这一延续条件，在主张的意义即某形成之延续的意义的每种读法上推出生生之意义、每个立场的自身意义、两种中立与种子，在水平路径上使保留且增加有意义者满足 C，并解除生生之意义的每处用法。",
     "en": "The continuation condition yields living significance, self-significance at every standpoint, both neutralities and a seed on every reading where a claim's significance is a formation's continuation, makes retaining and adding meet C on level paths, and discharges every use of living significance."
@@ -171,28 +171,32 @@
   ],
   "hypotheses": [
     {
-      "zh": "延续条件：Unrestricted sig，即从每个立场，任何东西在每一步的延续都有意义（对指标 (p, t, f) 的边界中立）。它是定理的假设，此处不加证明；把“for anything, its continuation into the future has significance”读作 Unrestricted 是 AI 的读法（D16）。",
-      "en": "The continuation condition: Unrestricted sig, that from every standpoint the continuation of anything has significance at every step (boundary neutrality over the index (p, t, f)). It is a hypothesis of the theorems and is not proved here; reading “for anything, its continuation into the future has significance” as Unrestricted is an AI reading (D16)."
+      "en": "The continuation condition: Unrestricted sig, that from every standpoint the continuation of anything has significance at every step (boundary neutrality over the index (p, t, f)). It is a hypothesis of the theorems and is not proved here; reading “for anything, its continuation into the future has significance” as Unrestricted is an AI reading (D16).",
+      "zh": "延续条件：Unrestricted sig，即从每个立场，任何东西在每一步的延续都有意义（对指标 (p, t, f) 的边界中立）。它是定理的假设，此处不加证明；把“for anything, its continuation into the future has significance”读作 Unrestricted 是 AI 的读法（D16）。"
     },
     {
-      "zh": "对应：主张的意义读作某形成在某步之延续的意义（formation、step 与 reads）；不满足它的读法上，定理不说什么。",
-      "en": "Correspondence: a claim's significance is read as that of some formation's continuation at some step (formation, step and reads); on readings that do not meet it the theorem says nothing."
+      "en": "Correspondence: a claim's significance is read as that of some formation's continuation at some step (formation, step and reads); on readings that do not meet it the theorem says nothing.",
+      "zh": "对应：主张的意义读作某形成在某步之延续的意义（formation、step 与 reads）；不满足它的读法上，定理不说什么。"
     },
     {
-      "zh": "在水平路径的框架上，在条件之下，保留且增加有意义者的次序满足 C，且这一次序就是扩大（`Web.widens_iff_retains_adds`）：按它给诸进程排序是所取者，不单由条件推出；在一般的框架上 C（`Comparison`）在某定理取用之处为假设。",
-      "en": "On the frame of level paths, under the condition, the order that retains and adds what has significance meets C, and that order is widening (`Web.widens_iff_retains_adds`): that courses are ranked by it is taken, not a consequence of the condition alone; on a general frame C (`Comparison`) is a hypothesis where a theorem takes it."
+      "en": "On the frame of level paths, under the condition, the order that retains and adds what has significance meets C, and that order is widening (`Web.widens_iff_retains_adds`): that courses are ranked by it is taken, not a consequence of the condition alone; on a general frame C (`Comparison`) is a hypothesis where a theorem takes it.",
+      "zh": "在水平路径的框架上，在条件之下，保留且增加有意义者的次序满足 C，且这一次序就是扩大（`Web.widens_iff_retains_adds`）：按它给诸进程排序是所取者，不单由条件推出；在一般的框架上 C（`Comparison`）在某定理取用之处为假设。"
     },
     {
-      "zh": "离散的步（从第零步计）；自然数的水平、所需与数量；部分是可判定的家族（part : F → Bool）。",
-      "en": "Discrete steps, counted from step zero; natural-number levels, needs and amounts; a part is a decided family (part : F → Bool)."
+      "en": "Discrete steps, counted from step 0; natural-number levels, needs and amounts.",
+      "zh": "离散的步（从第 0 步计）；自然数的水平、所需与数量。"
     },
     {
-      "zh": "从意义读出的正面相关（Frame.relevance）与读在活的内容上的 A（articulatesLiving）是定义；A 仍是前提，只换了读法。审计的完整性来自对生生之意义全部出现的逐处阅读，不是 Lean 定理；Lean 给出解除引理，以及桥接已导入的三项外围定理的转移。",
-      "en": "Positive relevance read from significance (Frame.relevance) and A read on living content (articulatesLiving) are definitions; A remains a premise, only its reading changes. The audit's completeness comes from reading every occurrence of living significance, not from a Lean theorem; Lean gives the discharging lemmas and the transfer of the three periphery theorems the bridge imports."
+      "en": "A part is a decided family (part : F → Bool).",
+      "zh": "部分是可判定的家族（part : F → Bool）。"
     },
     {
-      "zh": "生生之意义作为条件陈述，在延续条件之下作为定理推出；正面相关从意义读出（Frame.relevance），把 A 读在活的内容上是 AI 的读法（D16）。",
-      "en": "Living significance is stated as a condition and follows as a theorem under the continuation condition; positive relevance is read from significance (Frame.relevance), and reading A on living content is an AI reading (D16)."
+      "en": "Positive relevance read from significance (Frame.relevance) and A read on living content (articulatesLiving) are definitions; A remains a premise, only its reading changes. The audit's completeness comes from reading every occurrence of living significance, not from a Lean theorem; Lean gives the discharging lemmas and the transfer of the three periphery theorems the bridge imports.",
+      "zh": "从意义读出的正面相关（Frame.relevance）与读在活的内容上的 A（articulatesLiving）是定义；A 仍是前提，只换了读法。审计的完整性来自对生生之意义全部出现的逐处阅读，不是 Lean 定理；Lean 给出解除引理，以及桥接已导入的三项外围定理的转移。"
+    },
+    {
+      "en": "Living significance is stated as a condition and follows as a theorem under the continuation condition; positive relevance is read from significance (Frame.relevance), and reading A on living content is an AI reading (D16).",
+      "zh": "生生之意义作为条件陈述，在延续条件之下作为定理推出；正面相关从意义读出（Frame.relevance），把 A 读在活的内容上是 AI 的读法（D16）。"
     }
   ],
   "does_not_show": [
@@ -1352,6 +1356,9 @@
     {
       "en": "10 November 2026, AG review, closing round (pass 9d, its verifier): the statement and the first dependency's interface said the condition yields \"an order meeting C\" and \"on level paths, C\"; they now say what Web.paths_livingSignificance_comparison gives (opened), that under the condition retaining and adding what has significance meets C on level paths, so that the condition, which ranks nothing by itself, is not said to give an order. The third hypothesis now puts \"under the condition\" before that order meeting C, since without it adding can fail on an extension whose new content has no significance. No law changed.",
       "zh": "2026年11月10日，AG 审查收尾一轮（第九轮之四，其核对者）：陈述与第一项依赖之接口原言条件给出「满足 C 的次序」与「在水平路径上，C」；今言 Web.paths_livingSignificance_comparison 所给者（已查）：在条件之下，保留且增加有意义者在水平路径上满足 C，故不说条件给出一种次序，条件本身不排序。第三条假设今把「在条件之下」置于该次序满足 C 之前，因无此条件时，新内容无意义的扩展上增加可不成立。诸律不变。"
+    },
+    {
+      "en": "Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence)."
     }
   ],
   "text_versions": [

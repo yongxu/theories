@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-10-21T09:37:13+00:00",
+  "reviewed_at_utc": "2026-11-25T17:52:00+00:00",
   "statement": {
     "en": "Every run of an adjustment of giving rising with what is left and with the recent giving, within a band up to hi, comes to rest within 3 hi + 3 steps, at the regime's point or below the draw; whether it changes again is decided at each step.",
     "zh": "所给之调整随所剩与近来所给而升时，至 hi 的带内每个运行至多 3 hi + 3 步后静止，静于体制之点或汲取之下；是否再变每步可判定。"
@@ -79,8 +79,12 @@
   ],
   "hypotheses": [
     {
-      "en": "No axiom. Whole-number amounts and discrete steps; one condition; the draw taken first, as much as there is; the state the level and one recent giving; for each law its own premises as hypotheses: giving, or the adjustment, rising with what is left (and with the recent giving), and a band the step keeps. RestsAtDraw only names the regime, since every adjustment A satisfies it for g e = A e H.",
-      "zh": "不加公理。整数量与离散步；一个条件；汲取先取，有多少取多少；状态是水平与一个近来所给；各律自身的前提为假设：所给或调整随所剩（与近来所给）而升，以及步所保持的带。RestsAtDraw 只为体制命名，因每个调整 A 对 g e = A e H 皆满足它。"
+      "en": "Discrete steps, whole-number amounts.",
+      "zh": "离散步，整数量。"
+    },
+    {
+      "en": "One condition; the draw taken first, as much as there is; the state the level and one recent giving; for each law its own premises as hypotheses: giving, or the adjustment, rising with what is left (and with the recent giving), and a band the step keeps. RestsAtDraw only names the regime, since every adjustment A satisfies it for g e = A e H.",
+      "zh": "一个条件；汲取先取，有多少取多少；状态是水平与一个近来所给；各律自身的前提为假设：所给或调整随所剩（与近来所给）而升，以及步所保持的带。RestsAtDraw 只为体制命名，因每个调整 A 对 g e = A e H 皆满足它。"
     }
   ],
   "does_not_show": [
@@ -605,6 +609,9 @@
     {
       "en": "7 November 2026, board item AA: the atlas's readers found a line gone stale against the experiment's own report; corrected against the Lean and the later records.",
       "zh": "2026年11月7日，工作板条目 AA：图谱读者发现一行已落后于该实验自己的报告；已对照 Lean 与后来的记录改正。"
+    },
+    {
+      "en": "Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence)."
     }
   ]
 }

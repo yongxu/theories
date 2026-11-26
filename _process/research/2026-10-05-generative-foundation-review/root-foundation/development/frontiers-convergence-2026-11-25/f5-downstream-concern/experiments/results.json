@@ -1,0 +1,95 @@
+{
+  "f5_1": {
+    "disagreements": 0,
+    "dp_trap_energy": 2,
+    "dp_trap_final_mask": [
+      1,
+      1
+    ],
+    "greedy_trap_energies": {
+      "00": 4,
+      "01": 11,
+      "10": 7,
+      "11": 2
+    },
+    "greedy_trap_final_mask": [
+      0,
+      0
+    ],
+    "strict_terminal_positive": 398,
+    "tie_boundary_cases": 1353,
+    "total_configs": 34560,
+    "verdict": "PASS",
+    "weak_link_truncations": 9970
+  },
+  "f5_2": {
+    "crossover_evaluations": 800,
+    "equal_forecast_protect_rate": 0.0,
+    "exact_crossover_match_rate": 1.0,
+    "exact_threshold_match_rate": 1.0,
+    "forecast_swap_selfish_rate": 1.0,
+    "greedy_trap_boundary_verdict": "FAIL",
+    "greedy_trap_terminal_rate": 0.0,
+    "identity_gated_terminal_rate": 0.0,
+    "learner_correspondence_verdict": "PASS",
+    "seeds": 40,
+    "total_episodes": 160
+  },
+  "f5_3": {
+    "aligned": {
+      "acquired": 1.0,
+      "preserved": 1.0,
+      "sacrificed": 1.0
+    },
+    "causal_twin_separation_verdict": "PASS",
+    "reversed": {
+      "acquired": 1.0,
+      "preserved": 0.0,
+      "sacrificed": 1.0
+    },
+    "reversed_efficacy_preservation_verdict": "FAIL",
+    "seeds": 40,
+    "upstream_trace_mismatches": 0
+  },
+  "f5_4": {
+    "agents": {
+      "epistemic_only": {
+        "aligned_oneway_preserved": 0.0,
+        "harm_detected": 1.0,
+        "returning_preserved": 0.0,
+        "reversed_oneway_preserved": 1.0
+      },
+      "invariance_grounded": {
+        "aligned_oneway_preserved": 1.0,
+        "harm_detected": 1.0,
+        "returning_preserved": 1.0,
+        "reversed_oneway_preserved": 1.0
+      },
+      "p4_regularized": {
+        "aligned_oneway_preserved": 1.0,
+        "harm_detected": 1.0,
+        "returning_preserved": 1.0,
+        "reversed_oneway_preserved": 0.0
+      },
+      "self_concerned_only": {
+        "aligned_oneway_preserved": 0.0,
+        "harm_detected": 0.0,
+        "returning_preserved": 1.0,
+        "reversed_oneway_preserved": 1.0
+      }
+    },
+    "seeds": 40,
+    "verdict": "PASS"
+  },
+  "f5_5": {
+    "gt_two_h_joint_survival_rate": 0.0,
+    "latency_excess_impossibility_verdict": "FAIL",
+    "le_two_h_joint_survival_rate": 1.0,
+    "le_two_h_order_convergence_rate": 1.0,
+    "mediated_sufficiency_verdict": "PASS",
+    "one_way_drain_indifference_verdict": "FAIL",
+    "open_drain_terminal_nonzero_rate": 0.0,
+    "seeds": 40
+  },
+  "prediction_sha": "eef4c647751599f68433ab1bcd4ff4a23385a27eba4f40997eb7f44b41ff0e8f"
+}

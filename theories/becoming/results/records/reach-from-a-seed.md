@@ -22,7 +22,6 @@
 <a id="conditions--条件"></a>
 ## Conditions
 
-- No axiom: every cited declaration has an empty axiom report, in a module of the application ring held to the core's conditions (Lean's prelude only).
 - Any process, a step relation on configurations with each step under a move, and any seed property; reach is by finite courses of steps, the empty course included, and properties are Prop-valued.
 - fromSeed_iff_not_separated_of_decidable takes as a hypothesis that reach at that configuration is decided.
 - The calibration quantifies over every process whose configurations and moves lie in one universe; its witness process exists at every universe.
@@ -79,7 +78,8 @@ Aliases: `reach from a seed`, `自种子之所及`, `reach from seeds is the lea
 ### History
 
 - 27 October 2026: added (DF2), reach from a seed as the least invariant, separation exactly where unreached, and the double-negation calibration of the converse; from DEFECTS-FOUND (triage row 55); study section 426.
+- Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence).
 
 </details>
 
-Documentary review UTC: `2026-10-26T22:00:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-25T17:52:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
