@@ -52,13 +52,24 @@ CANONICAL_BUCKETS = (
     "empirical_crack_maintenance_channel",
 )
 
+_LEAN_ID_EXTRA = (
+    "\u03a2\u03ca-\u03fb\u1f00-\u1ffe\u2100-\u214f"
+    "\u2080-\u2089\u2090-\u209c\u1d62-\u1d6a\u2c7c"
+    "\U0001d400-\U0001d7ff"
+)
 _CHAR_LIT_PAT = (
-    r"(?<![\w.!?»])'(?:\\(?:x[0-9a-fA-F]{2}|u[0-9a-fA-F]{4}|U[0-9a-fA-F]{8}|[^\n])|[^'\\\n])'"
+    r"(?<![\w.!?»"
+    + _LEAN_ID_EXTRA
+    + r"])'(?:\\(?:x[0-9a-fA-F]{2}|u[0-9a-fA-F]{4}|U[0-9a-fA-F]{8}|[^\n])|[^'\\\n])'"
 )
 _STRIP_NEXT = {
     "code": re.compile(
         _CHAR_LIT_PAT
-        + r'|«[^»]*»|--|/-|(?<![\w.\'«»])r#*"|(?<![\w.\'!?«»])(?:s|f|println)!(?=\s|/-|--|")|"|[{}]'
+        + r'|«[^»]*»|--|/-|(?<![\w.\'!?«»'
+        + _LEAN_ID_EXTRA
+        + r'])r#*"|(?<![\w.\'!?«»'
+        + _LEAN_ID_EXTRA
+        + r'])(?:s|f|println)!(?=\s|/-|--|")|"|[{}]'
     ),
     "str": re.compile(r'"'),
     "interp_str": re.compile(r'["{]'),
@@ -1473,8 +1484,10 @@ def _count_anchor_wrapper_parens(code_only: str, head_start: int) -> int:
     return open_count
 
 
-_RAW_STR_START_RE = re.compile(r'r#*"')
-_INTERP_STR_START_RE = re.compile(r'(?<![\w.\'!?«»])(?:s|f|println)!\s*"')
+_RAW_STR_START_RE = re.compile(r"(?<![\w.'!?«»" + _LEAN_ID_EXTRA + r'])r#*"')
+_INTERP_STR_START_RE = re.compile(
+    r"(?<![\w.'!?«»" + _LEAN_ID_EXTRA + r'])(?:s|f|println)!\s*"'
+)
 
 
 def _skip_interp_string(code_only: str, pos: int, end_limit: int) -> int:
