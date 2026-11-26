@@ -1,0 +1,21 @@
+{
+  "arena": "CFG_DRIFT_n_self_9",
+  "base_seed": 6001,
+  "n_seeds": 40,
+  "n_shams": 200,
+  "predictions": {
+    "B6-1_true_anchor_positive_timing_gain": {
+      "mean_delta_gt": 0.05,
+      "sign_p_lt": 0.01
+    },
+    "B6-2_aliased_anchor_near_zero_timing_gain": {
+      "abs_mean_delta_lt": 0.03
+    },
+    "B6-3_true_beats_aliased_paired": {
+      "mean_diff_gt": 0.05,
+      "sign_p_lt": 0.01
+    }
+  },
+  "study": "b6_veto_timing",
+  "veto_sd_thr": 0.14
+}

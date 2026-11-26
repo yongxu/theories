@@ -1,0 +1,33 @@
+{
+  "base_seed": 7001,
+  "n_rounds": 4,
+  "n_seeds": 32,
+  "predictions": {
+    "P2-1_alias_accuracy_eq_1": {
+      "metric": "alias_accuracy",
+      "op": "==",
+      "target": 1.0
+    },
+    "P2-2_zero_stable_errors": {
+      "metric": "stable_false_adm + stable_lost_cap",
+      "op": "==",
+      "target": 0
+    },
+    "P2-3_broken_lease_overcommits": {
+      "metric": "broken_overcommit_rate",
+      "op": ">",
+      "target": 0.5
+    },
+    "P2-4_naive_no_alias_false_admissions": {
+      "metric": "naive_false_adm",
+      "op": ">",
+      "target": 0
+    },
+    "P2-5_coevolution_unlocks_new_joint_cap": {
+      "metric": "seeds_unlocked_new_joint_cap",
+      "op": "==",
+      "target": 32
+    }
+  },
+  "study": "p2_two_pool_pipes"
+}

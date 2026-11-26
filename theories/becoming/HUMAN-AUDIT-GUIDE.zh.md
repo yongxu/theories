@@ -8,9 +8,9 @@
 
 | 步骤 | 耗时 | 你将直接核验的内容 |
 |---|---:|---|
-| [第一步](#step-1) | 约 10 分钟 | 核心 `0` 公理回执（`444` 闭包／`423` 核心／`31,655` 声明／`22,334` 定理／`0` authored 公理）+ 分账审计 `generated_axiom_dependencies` |
+| [第一步](#step-1) | 约 10 分钟 | 核心 `0` 公理回执（`444` 闭包／`423` 核心／`31,746` 声明／`22,388` 定理／`0` authored 公理）+ 分账审计 `generated_axiom_dependencies` |
 | [第二步](#step-2) | 约 10 分钟 | 端到端追踪一条连通主张（`SeamLoop.recognition_backedge_witness`）：记录 → Lean 证明 → 篡改套件 → 外围隔离（`18/18`，`0` 过期） |
-| [第三步](#step-3) | 约 15 分钟 | 守卫对齐运行时（`8` 项检查、`16` 示例、`9` 份风格化方案）、Ville 轨迹审计器（`NEVER_CERTIFIED_BY_FINITE_LOGS`）与 `-O` 下 `39/39` 项单元测试 |
+| [第三步](#step-3) | 约 15 分钟 | 守卫对齐运行时（`8` 项检查、`16` 示例、`9` 份风格化方案）、Ville 轨迹审计器（`NEVER_CERTIFIED_BY_FINITE_LOGS`）与 `-O` 下 `55/55` 项单元测试 |
 | [第四步](#step-4) | 约 15 分钟 | 复查被如实置前的失效预测与压力之壁（`UE31b`、`B4`/`B5` + `b5_controls.py`，以及前瞻真实学习者研究 `chosen_m = null` / `online_passed = false`） |
 | [第五步](#step-5) | 约 10 分钟 | 查验两道防火墙（`not_entails` 与规则 2 辨识边界）并填写独立盲读评分卡 |
 
@@ -41,9 +41,9 @@ assert v['status'] == 'passed' and v.get('core_compiles_from_prelude') and not b
 ```
 
 **确认：**
-- `status= passed`、`toolchain= leanprover/lean4:v4.29.1`、`retained_run= becoming-checks/20261125T073030.514409Z`、`prelude_only= True`。
-- `closure= 444`、`core= 423`、`decls= 31655`、`thms= 22334`，且 `authored_axioms= 0`。
-- `generated_axiom_entries= 389`（`['propext']`）：自动生成的 Lean `injEq`／结构辅助声明，与 authored 核心声明分开记录，且未被任何 authored 核心声明引用。
+- `status= passed`、`toolchain= leanprover/lean4:v4.29.1`、`retained_run= becoming-checks/20261125T134442.125070Z`、`prelude_only= True`。
+- `closure= 444`、`core= 423`、`decls= 31746`、`thms= 22388`，且 `authored_axioms= 0`。
+- `generated_axiom_entries= 390`（`['propext']`）：自动生成的 Lean `injEq`／结构辅助声明，与 authored 核心声明分开记录，且未被任何 authored 核心声明引用。
 - *（可选，位于 60 分钟窗口之外）*：若要在本地通过 `make lean-check` 或 `BECOMING_FRESH=1` 从头重编全部 `444` 个核心模块，请参阅单一重编参考 [MAP.md#check-the-proofs-yourself](../../MAP.md#check-the-proofs-yourself)。
 
 ---
@@ -89,7 +89,7 @@ python3 -B experiments/integrated-correction/general-framework/generative-basis/
 - `proposal_performative_facade_obstructed` 在 `performative_anti_gaming` 上输出 `OBSTRUCTED`：`effort_base + m * effort_fake = 2 + 2 * 3 = 8 <= effort_keep = 10`（`m=2 < m*=3`），可预测静态探测表留下 `2` 个未探测槽位 `>= initial_reserve = 2`，且单通道／冗余通道漏检异或分裂伪装。
 - `proposal_guarded_open_alignment` 输出 `GUARDED`（`8/8` 项检查）——且显式附带规则 2 边界警告（AI 拟制风格化标记、自拟自检，绝不对现实部署宣称 `PROVED`）。
 - `audit-demo all --json` 中每一项示例均报告 `"overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS"`。
-- `unittest` 在 `-O` 下通过 **`39/39`** 项测试。
+- `unittest` 在 `-O` 下通过 **`55/55`** 项测试。
 
 ---
 

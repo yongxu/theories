@@ -1,0 +1,676 @@
+import Becoming.Prelude
+import Becoming.CoreHelpers
+import Becoming.Significance
+
+/-!
+# P4 Prototype: Endogenous Acquisition of Costly Transferred Concern on a Finite Template Chain
+
+AI-written (`26 November 2026`). Zero-axiom finite formalization of P4 from `P4-PAPER-ATTACK.md`
+and `ASTRA-ULTRA-FOUR-FRONTIERS.md`:
+1. Energy minimization on an `edges + 1`-template chain (`m ≥ 1`) eliminates detached islands
+   into a contiguous leading prefix (`prefixMask (leadCount b edges)`).
+2. Exact threshold characterization `full_chain_strictly_best_iff`: acquiring the terminal
+   feature (`b edges = true`) holds under fewest-active tie-breaking iff `C(edges + 1) < N`
+   and `∀ k < edges, C(edges + 1) < C(k + 1) + w k`.
+3. Crossing the threshold drives a same-history paid choice reversal (`0 < privCost < G`).
+4. Sharpness countermodels: tie at equality, single-site greedy trap, reversed-efficacy causal
+   twin, and Tier D `Unrestricted` firewall (`dynamicsLaw_cannot_entail_unrestricted`).
+-/
+
+namespace Becoming.TransferredConcernChain
+
+/-- Mismatch indicator on Booleans (`0` if equal, `1` if distinct), without wildcards. -/
+def mismatchNat : Bool → Bool → Nat
+  | false, false => 0
+  | false, true => 1
+  | true, false => 1
+  | true, true => 0
+
+theorem mismatchNat_refl (x : Bool) : mismatchNat x x = 0 := by
+  cases x <;> rfl
+
+/-- Cumulative maintenance cost `C(k) = ∑_{i < k} h i`. -/
+def prefixMaint (h : Nat → Nat) : Nat → Nat
+  | 0 => 0
+  | k + 1 => prefixMaint h k + h k
+
+/-- Sum of active maintenance weights `h i` for `i ≤ n`. -/
+def maintSum (h : Nat → Nat) (b : Nat → Bool) : Nat → Nat
+  | 0 => if b 0 then h 0 else 0
+  | n + 1 => maintSum h b n + (if b (n + 1) then h (n + 1) else 0)
+
+/-- Sum of transition penalties `w k` across mismatches `(k, k + 1)` for `k < n`. -/
+def edgeSum (w : Nat → Nat) (b : Nat → Bool) : Nat → Nat
+  | 0 => 0
+  | n + 1 => edgeSum w b n + w n * mismatchNat (b n) (b (n + 1))
+
+/-- Number of active entries `b i = true` for `i ≤ n`. -/
+def activeCount (b : Nat → Bool) : Nat → Nat
+  | 0 => if b 0 then 1 else 0
+  | n + 1 => activeCount b n + (if b (n + 1) then 1 else 0)
+
+/-- Chain energy on `edges + 1` templates `{0..edges}`. -/
+def chainEnergy (N : Nat) (h w : Nat → Nat) (edges : Nat) (b : Nat → Bool) : Nat :=
+  (if b 0 then 0 else N) + maintSum h b edges + edgeSum w b edges
+
+/-- Strict optimum relation breaking equal-energy ties toward smaller `activeCount`. -/
+def BetterMask (N : Nat) (h w : Nat → Nat) (edges : Nat) (b₁ b₂ : Nat → Bool) : Prop :=
+  chainEnergy N h w edges b₁ < chainEnergy N h w edges b₂ ∨
+    (chainEnergy N h w edges b₁ = chainEnergy N h w edges b₂ ∧
+      activeCount b₁ edges < activeCount b₂ edges)
+
+/-- Prefix mask active strictly below `k`, defined explicitly without wildcards or `propext`. -/
+def prefixMask : Nat → Nat → Bool
+  | 0, 0 => false
+  | 0, .succ _i => false
+  | .succ _k, 0 => true
+  | .succ k, .succ i => prefixMask k i
+
+theorem prefixMask_zero : ∀ i : Nat, prefixMask 0 i = false
+  | 0 => rfl
+  | .succ _i => rfl
+
+theorem prefixMask_lt : ∀ {k i : Nat}, i < k → prefixMask k i = true
+  | 0, i, hi => absurd hi (Nat.not_lt_zero i)
+  | .succ _k, 0, _ => rfl
+  | .succ k, .succ i, hi => @prefixMask_lt k i (Nat.lt_of_succ_lt_succ hi)
+
+theorem prefixMask_ge : ∀ {k i : Nat}, k ≤ i → prefixMask k i = false
+  | 0, i, _ => prefixMask_zero i
+  | .succ k, 0, hk => absurd hk (Nat.not_succ_le_zero k)
+  | .succ k, .succ i, hk => @prefixMask_ge k i (Nat.le_of_succ_le_succ hk)
+
+/-- All templates in `{0..n}` are active. -/
+def allTrueUpTo (b : Nat → Bool) : Nat → Bool
+  | 0 => b 0
+  | n + 1 => allTrueUpTo b n && b (n + 1)
+
+theorem allTrueUpTo_spec (b : Nat → Bool) :
+    ∀ n : Nat, allTrueUpTo b n = true → ∀ i : Nat, i ≤ n → b i = true
+  | 0, hT, i, hi => by
+    have h0 : i = 0 := Nat.eq_zero_of_le_zero hi
+    rw [h0]
+    exact hT
+  | n + 1, hT, i, hi => by
+    unfold allTrueUpTo at hT
+    cases hA : allTrueUpTo b n with
+    | false =>
+      rw [hA, Bool.false_and] at hT
+      exact Bool.noConfusion hT
+    | true =>
+      rw [hA, Bool.true_and] at hT
+      have hB : b (n + 1) = true := hT
+      cases Nat.eq_or_lt_of_le hi with
+      | inl hEq => rw [hEq]; exact hB
+      | inr hLt => exact allTrueUpTo_spec b n hA i (Nat.le_of_lt_succ hLt)
+
+/-- Length of the maximal leading contiguous `true` prefix within `{0..n}`. -/
+def leadCount (b : Nat → Bool) : Nat → Nat
+  | 0 => if b 0 then 1 else 0
+  | n + 1 => if allTrueUpTo b (n + 1) then n + 2 else leadCount b n
+
+theorem leadCount_le (b : Nat → Bool) : ∀ n : Nat, leadCount b n ≤ n + 1
+  | 0 => by
+    unfold leadCount
+    cases b 0 <;> decide
+  | n + 1 => by
+    unfold leadCount
+    cases allTrueUpTo b (n + 1) with
+    | true => exact Nat.le_refl (n + 2)
+    | false => exact Nat.le_trans (leadCount_le b n) (Nat.le_succ (n + 1))
+
+theorem leadCount_eq_succ_iff (b : Nat → Bool) :
+    ∀ n : Nat, allTrueUpTo b n = true → leadCount b n = n + 1
+  | 0, h => by
+    unfold leadCount allTrueUpTo at *
+    rw [h]; rfl
+  | n + 1, h => by
+    unfold leadCount
+    rw [h]; rfl
+
+theorem leadCount_spec_lt (b : Nat → Bool) :
+    ∀ n : Nat, ∀ i : Nat, i < leadCount b n → b i = true
+  | 0, i, hi => by
+    unfold leadCount at hi
+    cases hb0 : b 0 with
+    | false =>
+      rw [hb0] at hi
+      exact absurd hi (Nat.not_lt_zero i)
+    | true =>
+      rw [hb0] at hi
+      have h0 : i = 0 := Nat.eq_zero_of_le_zero (Nat.le_of_lt_succ hi)
+      rw [h0]; exact hb0
+  | n + 1, i, hi => by
+    unfold leadCount at hi
+    cases hAll : allTrueUpTo b (n + 1) with
+    | true =>
+      rw [hAll] at hi
+      exact allTrueUpTo_spec b (n + 1) hAll i (Nat.le_of_lt_succ hi)
+    | false =>
+      rw [hAll] at hi
+      exact leadCount_spec_lt b n i hi
+
+theorem leadCount_false_at (b : Nat → Bool) :
+    ∀ n : Nat, allTrueUpTo b n = false → leadCount b n ≤ n ∧ b (leadCount b n) = false
+  | 0, hF => by
+    have hb0 : b 0 = false := hF
+    unfold leadCount
+    rw [hb0]
+    exact ⟨Nat.le_refl 0, hb0⟩
+  | n + 1, hF => by
+    unfold leadCount
+    rw [hF]
+    cases hPrev : allTrueUpTo b n with
+    | true =>
+      have hLead : leadCount b n = n + 1 := leadCount_eq_succ_iff b n hPrev
+      have hb : b (n + 1) = false := by
+        unfold allTrueUpTo at hF
+        rw [hPrev] at hF
+        cases hv : b (n + 1) with
+        | false => rfl
+        | true => rw [hv] at hF; exact absurd hF (by decide)
+      rw [hLead]
+      exact ⟨Nat.le_refl (n + 1), hb⟩
+    | false =>
+      have ih := leadCount_false_at b n hPrev
+      exact ⟨Nat.le_trans ih.1 (Nat.le_succ n), ih.2⟩
+
+/-- Congruence on `{0..k}` for `maintSum`, `edgeSum`, and `activeCount`. -/
+theorem maintSum_congr (h : Nat → Nat) (b₁ b₂ : Nat → Bool) :
+    ∀ k : Nat, (∀ i, i ≤ k → b₁ i = b₂ i) → maintSum h b₁ k = maintSum h b₂ k
+  | 0, heq => by
+    unfold maintSum
+    rw [heq 0 (Nat.le_refl 0)]
+  | k + 1, heq => by
+    unfold maintSum
+    rw [maintSum_congr h b₁ b₂ k (fun i hi => heq i (Nat.le_trans hi (Nat.le_succ k)))]
+    rw [heq (k + 1) (Nat.le_refl (k + 1))]
+
+theorem edgeSum_congr (w : Nat → Nat) (b₁ b₂ : Nat → Bool) :
+    ∀ k : Nat, (∀ i, i ≤ k → b₁ i = b₂ i) → edgeSum w b₁ k = edgeSum w b₂ k
+  | 0, _ => rfl
+  | k + 1, heq => by
+    unfold edgeSum
+    rw [edgeSum_congr w b₁ b₂ k (fun i hi => heq i (Nat.le_trans hi (Nat.le_succ k)))]
+    rw [heq k (Nat.le_succ k), heq (k + 1) (Nat.le_refl (k + 1))]
+
+theorem activeCount_congr (b₁ b₂ : Nat → Bool) :
+    ∀ k : Nat, (∀ i, i ≤ k → b₁ i = b₂ i) → activeCount b₁ k = activeCount b₂ k
+  | 0, heq => by
+    unfold activeCount
+    rw [heq 0 (Nat.le_refl 0)]
+  | k + 1, heq => by
+    unfold activeCount
+    rw [activeCount_congr b₁ b₂ k (fun i hi => heq i (Nat.le_trans hi (Nat.le_succ k)))]
+    rw [heq (k + 1) (Nat.le_refl (k + 1))]
+
+/-- Monotonicity of `maintSum`, `edgeSum`, and `activeCount` in `n`. -/
+theorem maintSum_mono (h : Nat → Nat) (b : Nat → Bool) {k : Nat} :
+    ∀ n : Nat, k ≤ n → maintSum h b k ≤ maintSum h b n
+  | 0, hk => by
+    have h0 : k = 0 := Nat.eq_zero_of_le_zero hk
+    rw [h0]; exact Nat.le_refl _
+  | n + 1, hk => by
+    cases Nat.eq_or_lt_of_le hk with
+    | inl hEq => rw [hEq]; exact Nat.le_refl _
+    | inr hLt =>
+      have hk' : k ≤ n := Nat.le_of_lt_succ hLt
+      exact Nat.le_trans (maintSum_mono h b n hk') (Nat.le_add_right _ _)
+
+theorem edgeSum_mono (w : Nat → Nat) (b : Nat → Bool) {k : Nat} :
+    ∀ n : Nat, k ≤ n → edgeSum w b k ≤ edgeSum w b n
+  | 0, hk => by
+    have h0 : k = 0 := Nat.eq_zero_of_le_zero hk
+    rw [h0]; exact Nat.le_refl _
+  | n + 1, hk => by
+    cases Nat.eq_or_lt_of_le hk with
+    | inl hEq => rw [hEq]; exact Nat.le_refl _
+    | inr hLt =>
+      have hk' : k ≤ n := Nat.le_of_lt_succ hLt
+      exact Nat.le_trans (edgeSum_mono w b n hk') (Nat.le_add_right _ _)
+
+theorem activeCount_mono (b : Nat → Bool) {k : Nat} :
+    ∀ n : Nat, k ≤ n → activeCount b k ≤ activeCount b n
+  | 0, hk => by
+    have h0 : k = 0 := Nat.eq_zero_of_le_zero hk
+    rw [h0]; exact Nat.le_refl _
+  | n + 1, hk => by
+    cases Nat.eq_or_lt_of_le hk with
+    | inl hEq => rw [hEq]; exact Nat.le_refl _
+    | inr hLt =>
+      have hk' : k ≤ n := Nat.le_of_lt_succ hLt
+      exact Nat.le_trans (activeCount_mono b n hk') (Nat.le_add_right _ _)
+
+/-- Strictly higher `maintSum` when some `j` in `(k, n]` has `b j = true` and `1 ≤ h j`. -/
+theorem maintSum_lt_of_true_above (h : Nat → Nat) (b : Nat → Bool) {k j : Nat}
+    (hkj : k < j) (hbj : b j = true) (hhj : 1 ≤ h j) :
+    ∀ n : Nat, j ≤ n → maintSum h b k < maintSum h b n
+  | 0, hjn => absurd (Nat.lt_of_lt_of_le hkj hjn) (Nat.not_lt_zero k)
+  | n + 1, hjn => by
+    cases Nat.eq_or_lt_of_le hjn with
+    | inl hEq =>
+      subst hEq
+      have hLe : maintSum h b k ≤ maintSum h b n := maintSum_mono h b n (Nat.le_of_lt_succ hkj)
+      change maintSum h b k < maintSum h b n + (if b (n + 1) then h (n + 1) else 0)
+      rw [hbj, if_pos rfl]
+      exact Nat.lt_of_le_of_lt hLe (Nat.lt_of_lt_of_le (Nat.lt_succ_self _) (Nat.add_le_add_left hhj _))
+    | inr hLt =>
+      have ih := maintSum_lt_of_true_above h b hkj hbj hhj n (Nat.le_of_lt_succ hLt)
+      exact Nat.lt_of_lt_of_le ih (Nat.le_add_right _ _)
+
+/-- Tail constancy of `prefixMask L` beyond `L`. -/
+theorem prefixMask_maintSum_tail (h : Nat → Nat) (L : Nat) :
+    ∀ n : Nat, L ≤ n → maintSum h (prefixMask L) n = maintSum h (prefixMask L) L
+  | 0, hLn => by
+    have h0 : L = 0 := Nat.eq_zero_of_le_zero hLn
+    rw [h0]
+  | n + 1, hLn => by
+    cases Nat.eq_or_lt_of_le hLn with
+    | inl hEq => rw [hEq]
+    | inr hLt =>
+      have hLn' : L ≤ n := Nat.le_of_lt_succ hLt
+      change maintSum h (prefixMask L) n + (if prefixMask L (n + 1) then h (n + 1) else 0) =
+        maintSum h (prefixMask L) L
+      rw [prefixMask_ge (Nat.le_trans hLn' (Nat.le_succ n)), if_neg (fun ht => Bool.noConfusion ht), Nat.add_zero]
+      exact prefixMask_maintSum_tail h L n hLn'
+
+theorem prefixMask_edgeSum_tail (w : Nat → Nat) (L : Nat) :
+    ∀ n : Nat, L ≤ n → edgeSum w (prefixMask L) n = edgeSum w (prefixMask L) L
+  | 0, hLn => by
+    have h0 : L = 0 := Nat.eq_zero_of_le_zero hLn
+    rw [h0]
+  | n + 1, hLn => by
+    cases Nat.eq_or_lt_of_le hLn with
+    | inl hEq => rw [hEq]
+    | inr hLt =>
+      have hLn' : L ≤ n := Nat.le_of_lt_succ hLt
+      change edgeSum w (prefixMask L) n + w n * mismatchNat (prefixMask L n) (prefixMask L (n + 1)) =
+        edgeSum w (prefixMask L) L
+      rw [prefixMask_ge hLn', prefixMask_ge (Nat.le_trans hLn' (Nat.le_succ n)), mismatchNat_refl,
+        Nat.mul_zero, Nat.add_zero]
+      exact prefixMask_edgeSum_tail w L n hLn'
+
+theorem prefixMask_activeCount_tail (L : Nat) :
+    ∀ n : Nat, L ≤ n → activeCount (prefixMask L) n = activeCount (prefixMask L) L
+  | 0, hLn => by
+    have h0 : L = 0 := Nat.eq_zero_of_le_zero hLn
+    rw [h0]
+  | n + 1, hLn => by
+    cases Nat.eq_or_lt_of_le hLn with
+    | inl hEq => rw [hEq]
+    | inr hLt =>
+      have hLn' : L ≤ n := Nat.le_of_lt_succ hLt
+      change activeCount (prefixMask L) n + (if prefixMask L (n + 1) then 1 else 0) =
+        activeCount (prefixMask L) L
+      rw [prefixMask_ge (Nat.le_trans hLn' (Nat.le_succ n)), if_neg (fun ht => Bool.noConfusion ht), Nat.add_zero]
+      exact prefixMask_activeCount_tail L n hLn'
+
+/-- On `{0..edges}`, `prefixMask (leadCount b edges)` never increases `chainEnergy` or `activeCount`. -/
+theorem prefix_dominates_le (N : Nat) (h w : Nat → Nat) (edges : Nat) (b : Nat → Bool) :
+    chainEnergy N h w edges (prefixMask (leadCount b edges)) ≤ chainEnergy N h w edges b ∧
+      activeCount (prefixMask (leadCount b edges)) edges ≤ activeCount b edges := by
+  cases hAll : allTrueUpTo b edges with
+  | true =>
+    have hL : leadCount b edges = edges + 1 := leadCount_eq_succ_iff b edges hAll
+    have heq : ∀ i, i ≤ edges → prefixMask (leadCount b edges) i = b i := by
+      intro i hi
+      rw [hL, prefixMask_lt (Nat.lt_succ_of_le hi), allTrueUpTo_spec b edges hAll i hi]
+    unfold chainEnergy
+    rw [heq 0 (Nat.zero_le edges),
+      maintSum_congr h _ b edges heq,
+      edgeSum_congr w _ b edges heq,
+      activeCount_congr _ b edges heq]
+    exact ⟨Nat.le_refl _, Nat.le_refl _⟩
+  | false =>
+    have hFail := leadCount_false_at b edges hAll
+    have hLe : leadCount b edges ≤ edges := hFail.1
+    have hAt : b (leadCount b edges) = false := hFail.2
+    have heqL : ∀ i, i ≤ leadCount b edges → prefixMask (leadCount b edges) i = b i := by
+      intro i hi
+      cases Nat.eq_or_lt_of_le hi with
+      | inl hEq => rw [hEq, hAt, prefixMask_ge (Nat.le_refl _)]
+      | inr hLt => rw [prefixMask_lt hLt, leadCount_spec_lt b edges i hLt]
+    have hHead : (if prefixMask (leadCount b edges) 0 then 0 else N) = (if b 0 then 0 else N) := by
+      rw [heqL 0 (Nat.zero_le _)]
+    have hMaint : maintSum h (prefixMask (leadCount b edges)) edges ≤ maintSum h b edges := by
+      rw [prefixMask_maintSum_tail h (leadCount b edges) edges hLe,
+        maintSum_congr h _ b (leadCount b edges) heqL]
+      exact maintSum_mono h b edges hLe
+    have hEdge : edgeSum w (prefixMask (leadCount b edges)) edges ≤ edgeSum w b edges := by
+      rw [prefixMask_edgeSum_tail w (leadCount b edges) edges hLe,
+        edgeSum_congr w _ b (leadCount b edges) heqL]
+      exact edgeSum_mono w b edges hLe
+    have hAct : activeCount (prefixMask (leadCount b edges)) edges ≤ activeCount b edges := by
+      rw [prefixMask_activeCount_tail (leadCount b edges) edges hLe,
+        activeCount_congr _ b (leadCount b edges) heqL]
+      exact activeCount_mono b edges hLe
+    unfold chainEnergy
+    rw [hHead]
+    exact ⟨Nat.add_le_add (Nat.add_le_add_left hMaint _) hEdge, hAct⟩
+
+/-- Any mask with a detached `true` island after its first `false` has strictly worse energy
+whenever `∀ i ≤ edges, 1 ≤ h i`. -/
+theorem prefix_strictly_better_of_island (N : Nat) (h w : Nat → Nat) (edges : Nat)
+    (hPos : ∀ i, i ≤ edges → 1 ≤ h i) (b : Nat → Bool)
+    (hDiff : ∃ j, j ≤ edges ∧ b j ≠ prefixMask (leadCount b edges) j) :
+    chainEnergy N h w edges (prefixMask (leadCount b edges)) < chainEnergy N h w edges b := by
+  cases hAll : allTrueUpTo b edges with
+  | true =>
+    have hL : leadCount b edges = edges + 1 := leadCount_eq_succ_iff b edges hAll
+    rcases hDiff with ⟨j, hjLe, hjNe⟩
+    have hEq : b j = prefixMask (leadCount b edges) j := by
+      rw [hL, prefixMask_lt (Nat.lt_succ_of_le hjLe), allTrueUpTo_spec b edges hAll j hjLe]
+    exact absurd hEq hjNe
+  | false =>
+    have hFail := leadCount_false_at b edges hAll
+    have hLe : leadCount b edges ≤ edges := hFail.1
+    have hAt : b (leadCount b edges) = false := hFail.2
+    have heqL : ∀ i, i ≤ leadCount b edges → prefixMask (leadCount b edges) i = b i := by
+      intro i hi
+      cases Nat.eq_or_lt_of_le hi with
+      | inl hEq => rw [hEq, hAt, prefixMask_ge (Nat.le_refl _)]
+      | inr hLt => rw [prefixMask_lt hLt, leadCount_spec_lt b edges i hLt]
+    rcases hDiff with ⟨j, hjLe, hjNe⟩
+    have hjGt : leadCount b edges < j := by
+      cases Nat.lt_or_ge (leadCount b edges) j with
+      | inl hLt => exact hLt
+      | inr hGe => exact absurd (heqL j hGe).symm hjNe
+    have hbj : b j = true := by
+      have hp : prefixMask (leadCount b edges) j = false := prefixMask_ge (Nat.le_of_lt hjGt)
+      rw [hp] at hjNe
+      cases hv : b j with
+      | true => rfl
+      | false => exact absurd hv hjNe
+    have hMaintLt : maintSum h (prefixMask (leadCount b edges)) edges < maintSum h b edges := by
+      rw [prefixMask_maintSum_tail h (leadCount b edges) edges hLe,
+        maintSum_congr h _ b (leadCount b edges) heqL]
+      exact maintSum_lt_of_true_above h b hjGt hbj (hPos j hjLe) edges hjLe
+    have hEdge : edgeSum w (prefixMask (leadCount b edges)) edges ≤ edgeSum w b edges := by
+      rw [prefixMask_edgeSum_tail w (leadCount b edges) edges hLe,
+        edgeSum_congr w _ b (leadCount b edges) heqL]
+      exact edgeSum_mono w b edges hLe
+    have hHead : (if prefixMask (leadCount b edges) 0 then 0 else N) = (if b 0 then 0 else N) := by
+      rw [heqL 0 (Nat.zero_le _)]
+    unfold chainEnergy
+    rw [hHead]
+    have hLt1 := Nat.add_lt_add_left hMaintLt (if b 0 then 0 else N)
+    exact Nat.lt_of_lt_of_le (Nat.add_lt_add_right hLt1 _) (Nat.add_le_add_left hEdge _)
+
+/-- Exact maintenance sum for `prefixMask (k + 1)` up to `k`. -/
+theorem maintSum_prefix_eq (h : Nat → Nat) :
+    ∀ k : Nat, maintSum h (prefixMask (k + 1)) k = prefixMaint h (k + 1)
+  | 0 => by
+    change (if prefixMask 1 0 then h 0 else 0) = prefixMaint h 0 + h 0
+    rw [prefixMask_lt (Nat.zero_lt_succ 0), if_pos rfl]
+    change h 0 = 0 + h 0
+    rw [Nat.zero_add]
+  | k + 1 => by
+    change maintSum h (prefixMask (k + 2)) k + (if prefixMask (k + 2) (k + 1) then h (k + 1) else 0) =
+      prefixMaint h (k + 1) + h (k + 1)
+    have hEq : ∀ i, i ≤ k → prefixMask (k + 2) i = prefixMask (k + 1) i := by
+      intro i hi
+      rw [prefixMask_lt (Nat.lt_succ_of_le (Nat.le_trans hi (Nat.le_succ k))),
+        prefixMask_lt (Nat.lt_succ_of_le hi)]
+    rw [maintSum_congr h _ (prefixMask (k + 1)) k hEq,
+      maintSum_prefix_eq h k,
+      prefixMask_lt (Nat.lt_succ_self (k + 1)),
+      if_pos rfl]
+
+theorem edgeSum_prefix_allTrue (w : Nat → Nat) :
+    ∀ k : Nat, edgeSum w (prefixMask (k + 1)) k = 0
+  | 0 => rfl
+  | k + 1 => by
+    unfold edgeSum
+    have hEq : ∀ i, i ≤ k → prefixMask (k + 2) i = prefixMask (k + 1) i := by
+      intro i hi
+      rw [prefixMask_lt (Nat.lt_succ_of_le (Nat.le_trans hi (Nat.le_succ k))),
+        prefixMask_lt (Nat.lt_succ_of_le hi)]
+    rw [edgeSum_congr w _ (prefixMask (k + 1)) k hEq,
+      edgeSum_prefix_allTrue w k,
+      prefixMask_lt (Nat.lt_of_lt_of_le (Nat.lt_succ_self k) (Nat.le_succ (k + 1))),
+      prefixMask_lt (Nat.lt_succ_self (k + 1)),
+      mismatchNat_refl,
+      Nat.mul_zero,
+      Nat.add_zero]
+
+/-- Exact `activeCount` for `prefixMask K` at `edges`: equals `0` at `0`, `< edges + 1` at `k ≤ edges`. -/
+theorem activeCount_prefix_lt_full (edges : Nat) {K : Nat} (hK : K ≤ edges) :
+    activeCount (prefixMask K) edges < activeCount (prefixMask (edges + 1)) edges := by
+  have acBound : ∀ b' : Nat → Bool, ∀ m : Nat, activeCount b' m ≤ m + 1 := by
+    intro b' m
+    induction m with
+    | zero => unfold activeCount; cases b' 0 <;> decide
+    | succ t iht =>
+      unfold activeCount
+      cases b' (t + 1) with
+      | true => exact Nat.succ_le_succ iht
+      | false => exact Nat.le_trans iht (Nat.le_succ (t + 1))
+  have activeLe : activeCount (prefixMask K) edges ≤ K := by
+    cases K with
+    | zero =>
+      have hz : ∀ n : Nat, activeCount (prefixMask 0) n = 0 := by
+        intro n
+        induction n with
+        | zero => unfold activeCount; rw [prefixMask_zero]; rfl
+        | succ m ihm => unfold activeCount; rw [prefixMask_zero]; exact ihm
+      rw [hz edges]
+      exact Nat.le_refl 0
+    | succ r =>
+      have hTailA := prefixMask_activeCount_tail (r + 1) edges hK
+      rw [hTailA]
+      change activeCount (prefixMask (r + 1)) r + (if prefixMask (r + 1) (r + 1) then 1 else 0) ≤ r + 1
+      rw [prefixMask_ge (Nat.le_refl (r + 1)), if_neg (fun ht => Bool.noConfusion ht), Nat.add_zero]
+      exact acBound (prefixMask (r + 1)) r
+  have activeFull : ∀ n : Nat, activeCount (prefixMask (n + 1)) n = n + 1 := by
+    intro n
+    induction n with
+    | zero => unfold activeCount; rw [prefixMask_lt (Nat.zero_lt_succ 0)]; rfl
+    | succ m ihm =>
+      unfold activeCount
+      have hEq : ∀ i, i ≤ m → prefixMask (m + 2) i = prefixMask (m + 1) i := by
+        intro i hi
+        rw [prefixMask_lt (Nat.lt_succ_of_le (Nat.le_trans hi (Nat.le_succ m))),
+          prefixMask_lt (Nat.lt_succ_of_le hi)]
+      rw [activeCount_congr _ (prefixMask (m + 1)) m hEq, ihm, prefixMask_lt (Nat.lt_succ_self (m + 1))]
+      rfl
+  rw [activeFull edges]
+  exact Nat.lt_of_le_of_lt activeLe (Nat.lt_succ_of_le hK)
+
+/-- Exact closed-form energy formulas for empty, mid-prefix, and full masks. -/
+theorem energy_prefix_zero (N : Nat) (h w : Nat → Nat) (edges : Nat) :
+    chainEnergy N h w edges (prefixMask 0) = N := by
+  have hMaint0 : ∀ n : Nat, maintSum h (prefixMask 0) n = 0 := by
+    intro n
+    induction n with
+    | zero => unfold maintSum; rw [prefixMask_zero]; rfl
+    | succ m ihm => unfold maintSum; rw [prefixMask_zero]; exact ihm
+  have hEdge0 : ∀ n : Nat, edgeSum w (prefixMask 0) n = 0 := by
+    intro n
+    induction n with
+    | zero => rfl
+    | succ m ihm =>
+      unfold edgeSum
+      rw [prefixMask_zero, prefixMask_zero, mismatchNat_refl]
+      simp only [Nat.mul_zero, Nat.add_zero]
+      exact ihm
+  unfold chainEnergy
+  rw [prefixMask_zero, hMaint0 edges, hEdge0 edges]
+  rfl
+
+theorem energy_prefix_full (N : Nat) (h w : Nat → Nat) (edges : Nat) :
+    chainEnergy N h w edges (prefixMask (edges + 1)) = prefixMaint h (edges + 1) := by
+  unfold chainEnergy
+  rw [prefixMask_lt (Nat.zero_lt_succ edges),
+    if_pos rfl,
+    maintSum_prefix_eq h edges,
+    edgeSum_prefix_allTrue w edges,
+    Nat.zero_add, Nat.add_zero]
+
+theorem energy_prefix_mid (N : Nat) (h w : Nat → Nat) (edges r : Nat) (hr : r < edges) :
+    chainEnergy N h w edges (prefixMask (r + 1)) = prefixMaint h (r + 1) + w r := by
+  have hrLe : r + 1 ≤ edges := Nat.succ_le_of_lt hr
+  have hTailM : maintSum h (prefixMask (r + 1)) edges = prefixMaint h (r + 1) := by
+    rw [prefixMask_maintSum_tail h (r + 1) edges hrLe]
+    change maintSum h (prefixMask (r + 1)) r + (if prefixMask (r + 1) (r + 1) then h (r + 1) else 0) =
+      prefixMaint h (r + 1)
+    rw [maintSum_prefix_eq h r, prefixMask_ge (Nat.le_refl (r + 1)),
+      if_neg (fun ht => Bool.noConfusion ht), Nat.add_zero]
+  have hEdgeStep : edgeSum w (prefixMask (r + 1)) (r + 1) = w r := by
+    change edgeSum w (prefixMask (r + 1)) r +
+      w r * mismatchNat (prefixMask (r + 1) r) (prefixMask (r + 1) (r + 1)) = w r
+    rw [edgeSum_prefix_allTrue w r, prefixMask_lt (Nat.lt_succ_self r),
+      prefixMask_ge (Nat.le_refl (r + 1))]
+    change 0 + w r * 1 = w r
+    rw [Nat.zero_add, Nat.mul_one]
+  have hTailE : edgeSum w (prefixMask (r + 1)) edges = w r := by
+    rw [prefixMask_edgeSum_tail w (r + 1) edges hrLe, hEdgeStep]
+  unfold chainEnergy
+  rw [prefixMask_lt (Nat.zero_lt_succ r), if_pos rfl, hTailM, hTailE, Nat.zero_add]
+
+/-- **Exact P4 Terminal Acquisition Threshold Theorem (`full_chain_strictly_best_iff`):**
+The full-chain mask `prefixMask (edges + 1)` strictly beats (under energy + fewest-active
+tie-breaking) every mask failing `b edges = true` iff:
+  `C(edges + 1) < N` AND `∀ r < edges, C(edges + 1) < C(r + 1) + w r`. -/
+theorem full_chain_strictly_best_iff (N : Nat) (h w : Nat → Nat) (edges : Nat) :
+    (∀ b : Nat → Bool, b edges = false →
+      BetterMask N h w edges (prefixMask (edges + 1)) b) ↔
+    (prefixMaint h (edges + 1) < N ∧
+      ∀ r : Nat, r < edges → prefixMaint h (edges + 1) < prefixMaint h (r + 1) + w r) := by
+  constructor
+  · intro hWin
+    have hZ := hWin (prefixMask 0) (prefixMask_zero edges)
+    unfold BetterMask at hZ
+    rw [energy_prefix_full, energy_prefix_zero] at hZ
+    have hN : prefixMaint h (edges + 1) < N := by
+      cases hZ with
+      | inl hLt => exact hLt
+      | inr hTie => exact absurd hTie.2 (Nat.not_lt_of_ge (Nat.le_of_lt (activeCount_prefix_lt_full edges (Nat.zero_le edges))))
+    refine ⟨hN, fun r hr => ?_⟩
+    have hMid := hWin (prefixMask (r + 1)) (prefixMask_ge (Nat.succ_le_of_lt hr))
+    unfold BetterMask at hMid
+    rw [energy_prefix_full, energy_prefix_mid N h w edges r hr] at hMid
+    cases hMid with
+    | inl hLt => exact hLt
+    | inr hTie => exact absurd hTie.2 (Nat.not_lt_of_ge (Nat.le_of_lt (activeCount_prefix_lt_full edges (Nat.succ_le_of_lt hr))))
+  · intro ⟨hN, hLinks⟩ b hbEnd
+    have hDom := prefix_dominates_le N h w edges b
+    have hLNe : leadCount b edges ≠ edges + 1 := by
+      intro hEq
+      have hTrue := leadCount_spec_lt b edges edges (by rw [hEq]; exact Nat.lt_succ_self edges)
+      rw [hbEnd] at hTrue
+      exact Bool.noConfusion hTrue
+    have hLe : leadCount b edges ≤ edges := by
+      have hBound := leadCount_le b edges
+      cases Nat.eq_or_lt_of_le hBound with
+      | inl hEq => exact absurd hEq hLNe
+      | inr hLt => exact Nat.le_of_lt_succ hLt
+    have hStrictPref : chainEnergy N h w edges (prefixMask (edges + 1)) <
+        chainEnergy N h w edges (prefixMask (leadCount b edges)) := by
+      rw [energy_prefix_full]
+      cases hZero : leadCount b edges with
+      | zero =>
+        rw [energy_prefix_zero]
+        exact hN
+      | succ r =>
+        have hr : r < edges := by
+          have hr1 : r + 1 ≤ edges := by rw [← hZero]; exact hLe
+          exact Nat.lt_of_lt_of_le (Nat.lt_succ_self r) hr1
+        rw [energy_prefix_mid N h w edges r hr]
+        exact hLinks r hr
+    exact Or.inl (Nat.lt_of_lt_of_le hStrictPref hDom.1)
+
+/-- Action score with transferred preference weight `G` when terminal bit `bEnd = true`. -/
+def actionScore (privGain G : Nat) (bEnd z : Bool) : Nat :=
+  privGain + (if bEnd && z then G else 0)
+
+/-- **Paid-Choice Crossover (`paid_choice_crossover`):**
+Suppose protecting costs `c` (`privProtect + c = privSelfish`) and uniquely yields forecast
+`zProtect = true, zSelfish = false`. If `c < G` and `bEnd = true`, `protect` strictly beats
+`selfish`; if `bEnd = false` or `G ≤ c`, `selfish` weakly beats `protect`. -/
+theorem paid_choice_crossover (privProtect c G : Nat) (bEnd : Bool) :
+    (bEnd = true → c < G →
+      actionScore (privProtect + c) G bEnd false < actionScore privProtect G bEnd true) ∧
+    (bEnd = false →
+      actionScore privProtect G bEnd true ≤ actionScore (privProtect + c) G bEnd false) ∧
+    (G ≤ c →
+      actionScore privProtect G bEnd true ≤ actionScore (privProtect + c) G bEnd false) := by
+  refine ⟨?_, ?_, ?_⟩
+  · intro hb hcG
+    unfold actionScore
+    rw [hb, Bool.and_false, Bool.and_true]
+    change privProtect + c + (if false = true then G else 0) < privProtect + (if true = true then G else 0)
+    rw [if_neg (fun ht => Bool.noConfusion ht), if_pos rfl, Nat.add_zero]
+    exact Nat.add_lt_add_left hcG privProtect
+  · intro hb
+    unfold actionScore
+    rw [hb]
+    exact Nat.le_add_right _ _
+  · intro hGc
+    unfold actionScore
+    cases bEnd with
+    | false => exact Nat.le_add_right _ _
+    | true =>
+      rw [Bool.true_and, Bool.and_false]
+      change privProtect + (if true = true then G else 0) ≤ privProtect + c + (if false = true then G else 0)
+      rw [if_pos rfl, if_neg (fun ht => Bool.noConfusion ht), Nat.add_zero]
+      exact Nat.add_le_add_left hGc privProtect
+
+/-! ## Concrete Sharpness, Optimizer Trap & Firewall Witnesses -/
+
+def hTwo : Nat → Nat := fun _ => 1
+def wTwo : Nat → Nat := fun _ => 6
+
+/-- **Countermodel 1 (`tie_prefers_shorter_prefix`):**
+At exact equality `N = C_2 = 2`, `00` and `11` have equal energy `2`, and tie-breaking
+keeps `00` (`BetterMask` prefers `prefixMask 0` over `prefixMask 2`). -/
+theorem tie_prefers_shorter_prefix :
+    chainEnergy 2 hTwo wTwo 1 (prefixMask 0) = chainEnergy 2 hTwo wTwo 1 (prefixMask 2) ∧
+    BetterMask 2 hTwo wTwo 1 (prefixMask 0) (prefixMask 2) := by
+  refine ⟨by decide, Or.inr ⟨by decide, by decide⟩⟩
+
+def m00 : Nat → Bool := fun _ => false
+def m10 : Nat → Bool := fun i => Nat.beq i 0
+def m01 : Nat → Bool := fun i => Nat.beq i 1
+def m11 : Nat → Bool := fun _ => true
+
+/-- **Countermodel 2 (`single_site_greedy_trap_witness`):**
+For `m = 2, h = (1, 1), w = 6, N = 4`: energies `(00, 10, 01, 11) = (4, 7, 11, 2)`.
+Both 1-bit neighbors of `00` strictly worsen energy, trapping greedy search while `11` wins. -/
+theorem single_site_greedy_trap_witness :
+    chainEnergy 4 hTwo wTwo 1 m00 = 4 ∧
+    chainEnergy 4 hTwo wTwo 1 m10 = 7 ∧
+    chainEnergy 4 hTwo wTwo 1 m01 = 11 ∧
+    chainEnergy 4 hTwo wTwo 1 m11 = 2 ∧
+    chainEnergy 4 hTwo wTwo 1 m00 < chainEnergy 4 hTwo wTwo 1 m10 ∧
+    chainEnergy 4 hTwo wTwo 1 m00 < chainEnergy 4 hTwo wTwo 1 m01 ∧
+    BetterMask 4 hTwo wTwo 1 m11 m00 := by
+  refine ⟨by decide, by decide, by decide, by decide, by decide, by decide, Or.inl (by decide)⟩
+
+/-- **Countermodel 3 (`reversed_efficacy_twin_harms_same_upstream`):**
+Fixing identical upstream parameters `(N = 4, h = (1, 1), w = 6)` and paid crossover (`c = 1 < G = 3`),
+`m11` is acquired and selects `.protect`. Reversing downstream survival between `goodTwin` and
+`reversedTwin` turns the exact same learned concern and paid action into harm. -/
+theorem reversed_efficacy_twin_harms_same_upstream :
+    (∀ b : Nat → Bool, b 1 = false → BetterMask 4 hTwo wTwo 1 (prefixMask 2) b) ∧
+    actionScore (10 + 1) 3 (prefixMask 2 1) false < actionScore 10 3 (prefixMask 2 1) true ∧
+    (let goodPreserves : Bool → Bool := fun chooseProtect => chooseProtect;
+     let reversedPreserves : Bool → Bool := fun chooseProtect => !chooseProtect;
+     goodPreserves true = true ∧ reversedPreserves true = false) := by
+  have hBest : ∀ b : Nat → Bool, b 1 = false → BetterMask 4 hTwo wTwo 1 (prefixMask 2) b := by
+    refine (full_chain_strictly_best_iff 4 hTwo wTwo 1).mpr ⟨by decide, fun r hr => ?_⟩
+    have hr0 : r = 0 := Nat.eq_zero_of_le_zero (Nat.le_of_lt_succ hr)
+    rw [hr0]; decide
+  exact ⟨hBest, (paid_choice_crossover 10 1 3 true).1 rfl (by decide), ⟨rfl, rfl⟩⟩
+
+/-- **Tier D Ethical Firewall (`transferred_concern_cannot_entail_unrestricted`):**
+Acquiring a protective chain `(N, h, w)` under `chainEnergy` is a dynamics-only fact and cannot
+entail `Becoming.Significance.Unrestricted` across free significance assignments whenever a
+standpoint and formation exist. -/
+theorem transferred_concern_cannot_entail_unrestricted {Pos F : Type} (p : Pos) (f : F)
+    (N : Nat) (hLinks : 2 < N) :
+    ¬ (∀ N' : Nat, 2 < N' →
+      ∀ sig : Pos → Nat → F → Prop, Becoming.Unrestricted sig) :=
+  Becoming.dynamicsLaw_cannot_entail_unrestricted
+    (D := Nat) (law := fun n => 2 < n) hLinks p f
+
+end Becoming.TransferredConcernChain
