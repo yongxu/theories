@@ -1031,6 +1031,12 @@ class FreezeAndIndependentCheckTests(unittest.TestCase):
                     freeze_sha="0" * 64,
                 )
 
+    def test_shared_runtime_rejects_tampered_source_hash(self) -> None:
+        path = "experiments/guarded-alignment-runtime/guarded_alignment/trajectory_audit.py"
+        freeze_commit = "163191d56d96f05aa5cf210ffce5ca24e1c3a3c2"
+        with self.assertRaisesRegex(ValueError, "Frozen source bytes altered"):
+            ic._verify_sources_and_git_head({path: "0" * 64}, freeze_commit)
+
     def test_round2_saved_results_and_tamper_rejection(self) -> None:
         b3_stat = json.loads((ROOT / "results" / "batch3_stationary_sqlite_wal.json").read_text(encoding="utf-8"))
         b3_shift = json.loads((ROOT / "results" / "batch3_regime_shift_sqlite_wal.json").read_text(encoding="utf-8"))

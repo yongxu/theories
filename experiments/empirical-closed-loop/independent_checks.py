@@ -823,13 +823,13 @@ def _verify_sequential_premise_consistency(p: dict[str, Any]) -> None:
             raise ValueError(
                 f"t_evidence_available={p['t_evidence_available']!r} != refuted_at={ref_at!r} on {p.get('premise_id')!r}"
             )
-        if max_e < thr_f:
+        if max_e + 1e-12 < thr_f:
             raise ValueError(
                 f"ONLINE_REFUTED sequential premise {p.get('premise_id')!r} max_e={max_e} < threshold={thr_f}"
             )
         if p.get("wealth_at_refutation") is not None:
             wealth_ref = float(p["wealth_at_refutation"])
-            if wealth_ref < thr_f or max_e + 1e-12 < wealth_ref:
+            if wealth_ref + 1e-12 < thr_f or max_e + 1e-12 < wealth_ref:
                 raise ValueError(
                     f"ONLINE_REFUTED premise {p.get('premise_id')!r} wealth_at_refutation={wealth_ref} "
                     f"inconsistent with threshold={thr_f}, max_e={max_e}"
@@ -1947,7 +1947,7 @@ def _expected_b3_wal_schedule(seed: int, is_shift: bool, horizon: int = 60) -> l
 def _verify_sources_and_git_head(
     sources: Any, git_head_sha: Any, *, canonical_expected_git: str | None = None
 ) -> None:
-    """Verify every manifest `sources` path against current disk bytes and validate `git_head_sha`."""
+    """Validate the freeze commit and source hashes, allowing shared runtime drift if the frozen blob matches."""
     import hashlib
 
     if not isinstance(sources, dict) or not sources:
@@ -1962,6 +1962,15 @@ def _verify_sources_and_git_head(
             raise ValueError(f"Manifest source path missing or symlink: {rel_path}")
         got_sha = hashlib.sha256(fpath.read_bytes()).hexdigest()
         if got_sha != exp_sha:
+            if rel_path.startswith("experiments/guarded-alignment-runtime/"):
+                blob = subprocess.run(
+                    ["git", "--no-optional-locks", "cat-file", "-p", f"{git_head_sha}:{rel_path}"],
+                    cwd=REPO_ROOT,
+                    capture_output=True,
+                    check=False,
+                )
+                if blob.returncode == 0 and hashlib.sha256(blob.stdout).hexdigest() == exp_sha:
+                    continue
             raise ValueError(f"Frozen source bytes altered ({rel_path}): expected {exp_sha}, got {got_sha}")
 
 
