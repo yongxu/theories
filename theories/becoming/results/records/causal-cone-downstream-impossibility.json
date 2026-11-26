@@ -28,7 +28,7 @@
       ]
     },
     {
-      "en": "On a buffered downstream plant with headroom h, blind control fails universally past 2*h + 1 steps, delayed observation with K blind post-initial steps admits joint eternal survival iff K + 1 <= 2*h (hedging doubles constant-probe headroom h), and the same invariance and flip impossibility hold over OpenComposition.",
+      "en": "On a buffered downstream plant with headroom h, every blind controller exhausts the buffer in at least one orientation theta by step 2*h + 1, delayed observation with K blind post-initial steps admits joint eternal survival iff K + 1 <= 2*h (hedging doubles constant-probe headroom h), and the same invariance and flip impossibility hold over OpenComposition.",
       "declarations": [
         "Becoming.CausalConeDownstream.buffered_flip_feasible_single",
         "Becoming.CausalConeDownstream.buffered_flip_universal_impossibility",
@@ -108,7 +108,6 @@
   ],
   "standard_boundaries": [
     "no-ethical-premise",
-    "no-evaluation",
     "discrete-steps",
     "formal-not-empirical",
     "names-provisional",

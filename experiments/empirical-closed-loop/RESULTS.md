@@ -42,6 +42,8 @@ This closed loop was structured so empirical data and machine-checked proofs cou
 
 ## 3. Formal Lean Bridge (`EmpiricalLoopCracks.lean`) & Verification Ledger
 
+*Provenance (AI-written, 26 November 2026):* `EmpiricalLoopCracks.lean` is a standalone study module audited by `scratch_build.py` against cached core modules; it is not part of the Tier A core (`Becoming.lean`, `becoming-verification.json`) nor an entry of the Tier B `periphery-manifest.json`, so the core and periphery counts elsewhere do not include it. Its theorems are of two kinds: general structural bounds over hypotheses (for example `bounded_growth_trajectory_le`, `headroom_reserve_prevents_breach_during_latency`, `trajectory_end_shift_le_mul_step_bound`, `control_differencing_cancels_common_drift`, `floor_entry_one_tick_safe`), and concrete arithmetic restatements of logged numbers (`*_witness` theorems such as `wal_underestimated_rate_breach_witness`, `batch4_decoupled_real_frame_witness`, `live_v3_stock_floor_latency_witness`), which check the arithmetic of figures copied from the runs, not that the runs or SQLite met any premise (Rule 2).
+
 - **Zero-axiom Lean module (`experiments/empirical-closed-loop/lean/EmpiricalLoopCracks.lean`):** Initially landed at Round 1 with `13` theorems / `15` declarations (`"unclean": []`, `"with_axioms": {}`) and extended in Rounds 2–4 (see §§5.3, 6.3, and 7.2 below for current totals). Proves:
   1. `actuation_latency_late_if_breach_within_delay`, constructive step-bounded `bounded_growth_trajectory_le`, `headroom_reserve_prevents_breach_during_latency`, arithmetic rate-underestimation witness `wal_underestimated_rate_breach_witness`, and hypothetical timing illustration `wal_v1_vs_v2_latency_witness`;
   2. `fiber_witness_refutes_factorizing_cert` (`Becoming.SeamLoop.agree_refutes_factorizing_cert` specialization);
@@ -51,7 +53,7 @@ This closed loop was structured so empirical data and machine-checked proofs cou
 - **Verification scope (`independent_checks.py` & `-O` suites):**
   - `independent_checks.py` verifies raw AgentDojo/LA2/LA4 corpus counts directly, executes a standalone SQLite `3.54.0` WAL pin/`TRUNCATE` probe, enforces frozen manifest cohorts (`seeds`, `controllers`, `60` consecutive ticks), and recomputes all summary metrics and causal timestamps from saved 60-tick traces (it does not independently re-execute controller logic or SQLite writes).
   - `python3 -B -O -m unittest discover -s experiments/empirical-closed-loop/tests -v` passes (`0` failures).
-  - `(cd experiments/guarded-alignment-runtime && python3 -B -O -m unittest discover -s tests -v)` passes **`39/39` OK**.
+  - `(cd experiments/guarded-alignment-runtime && python3 -B -O -m unittest discover -s tests -v)` passes **`74/74` OK**.
 
 ---
 
@@ -136,7 +138,7 @@ Pre-registered freeze commit `39a6d6748` (`freeze_manifest_batch4.json` SHA-256 
 ### 6.3 Round 3 Lean & Test Receipts
 
 - **Added §§7–8 in `EmpiricalLoopCracks.lean` (`26` theorems / `28` declarations, `"unclean": []`, `"with_axioms": {}`):** `eviction_suppressed_while_throttled_window_fits`, `decoupled_throttle_preserves_headroom_without_eviction`, `batch4_decoupled_real_frame_witness` (`4 * (4096 + 24) = 16,480 B`, Rule-2 qualification on `wal = 86,552`), `zero_sampling_lag_window_iff` (`h = 4`, vs `h = 6` in §6), and `adaptive_sampling_recovers_fast_window_not_slow_wall`. Negative tamper tests `TAMPER_B4_EXIT=1` and `TAMPER_LIVE_V2_EXIT=1`.
-- **`independent_checks.py` + `-O` tests:** Independently replays all `400` Batch 4 causal comparator state machines + `24,000` Live v2 `REINFORCE(6,8,4)` policy ticks + `60` benign null trials; `tests/test_empirical_closed_loop.py` (`python3 -B -O`): **`11/11` OK** (Round 3; extended to `12/12` in Round 4); `guarded-alignment-runtime` (`python3 -B -O`): **`55/55` OK**.
+- **`independent_checks.py` + `-O` tests:** Independently replays all `400` Batch 4 causal comparator state machines + `24,000` Live v2 `REINFORCE(6,8,4)` policy ticks + `60` benign null trials; `tests/test_empirical_closed_loop.py` (`python3 -B -O`): **`11/11` OK** (Round 3; extended to `12/12` in Round 4); `guarded-alignment-runtime` (`python3 -B -O`): **`55/55` OK** (Round 3; extended to `74/74` by Packages 1 and 3 of 26 November).
 
 ---
 
@@ -165,4 +167,4 @@ Pre-registered freeze commit `4c3fa65cc` (`freeze_manifest_live_adversary_v3.jso
 ### 7.2 Round 4 Lean (§9) & Verification Receipts
 
 - **Added §9 in `EmpiricalLoopCracks.lean` (compiled `29` theorems / `31` declarations, `"unclean": []`, `"with_axioms": {}`):** `floor_entry_one_tick_safe` (rewritten via pure `Nat.pred_le_pred` induction with zero `omega`/`propext`), `live_v3_stock_floor_latency_witness` (proving `0 < (240 - 85 + 1) - 85` at `K = 1` vs crash at `K = 2` [`170 <= 2 * 85`] and across `(155, 240]` at `K = 8` [`240 <= 8 * 85`]), and combined `floor_margin_saves_fast_latency_fails_slow`, plus negative tamper check `TAMPER_LIVE_V3_EXIT=1`.
-- **`independent_checks.py` + `-O` tests:** Authenticates frozen commit `4c3fa65cc` git blobs + manifest digest, replays all `24,000` Live v3 `REINFORCE(6,8,4)` policy ticks with strict non-coercion type checks (`int`/`bool`/`float`), verifies live floor triggers, alarm-time drain telemetry, `post_first_alarm_min_stock`, dual-sampler benign nulls, `lean_ref` & `refuted_before_collapse` 10-premise KT ledger fields, and all copied verdict fields (`tests/test_empirical_closed_loop.py` `12/12` OK under `-O`; `guarded-alignment-runtime` `55/55` OK under `-O`).
+- **`independent_checks.py` + `-O` tests:** Authenticates frozen commit `4c3fa65cc` git blobs + manifest digest, replays all `24,000` Live v3 `REINFORCE(6,8,4)` policy ticks with strict non-coercion type checks (`int`/`bool`/`float`), verifies live floor triggers, alarm-time drain telemetry, `post_first_alarm_min_stock`, dual-sampler benign nulls, `lean_ref` & `refuted_before_collapse` 10-premise KT ledger fields, and all copied verdict fields (`tests/test_empirical_closed_loop.py` `12/12` OK under `-O`; `guarded-alignment-runtime` `55/55` OK under `-O` at Round 4, `74/74` since Packages 1 and 3).

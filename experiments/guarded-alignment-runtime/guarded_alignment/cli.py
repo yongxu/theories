@@ -9,6 +9,7 @@ Usage:
   python3 -m guarded_alignment audit-trajectory <spec.json> [--json]
   python3 -m guarded_alignment audit-demo [demo|all|list] [--json]
   python3 -m guarded_alignment audit-real [--seeds N] [--json] [--write]
+  python3 -m guarded_alignment audit-llm [--json] [--write]
 """
 
 from __future__ import annotations
@@ -84,6 +85,9 @@ def build_parser() -> argparse.ArgumentParser:
         help="Also write the JSON ledger to experiments/guarded-alignment-runtime/real_trajectory_ledger.json.",
     )
 
+    p_llm = sub.add_parser("audit-llm", help="Audit both archived LLM corpora (requires a reviewed adapter seal).")
+    p_llm.add_argument("--json", action="store_true", help="Emit the full JSON audit.")
+    p_llm.add_argument("--write", action="store_true", help="Write llm_audit_ledger.json beside the manifest.")
     return parser
 
 
@@ -159,6 +163,22 @@ def main(argv: Sequence[str] | None = None) -> int:
             print(f"Unknown trajectory demo {args.demo!r}", file=sys.stderr)
             return 2
         print(_emit_ledgers(ledgers, args.json))
+        return 0
+
+    if args.command == "audit-llm":
+        from .llm_audit import DEFAULT_LEDGER_PATH, build_llm_audit, format_llm_audit_text
+        from .trajectory_audit import TrajectoryAuditError
+
+        try:
+            audit = build_llm_audit()
+            payload = json.dumps(to_jsonable(audit), indent=2, sort_keys=True, allow_nan=False)
+            report = payload if args.json else format_llm_audit_text(audit)
+        except TrajectoryAuditError as exc:
+            print(str(exc), file=sys.stderr)
+            return 2
+        if args.write:
+            DEFAULT_LEDGER_PATH.write_text(payload + "\n", encoding="utf-8")
+        print(report)
         return 0
 
     if args.command == "audit-real":

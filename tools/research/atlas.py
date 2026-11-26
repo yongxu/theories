@@ -1694,6 +1694,8 @@ def page(atlas: dict) -> str:
                and any(d['family'] == f['id'] and 'premises' in d for d in atlas['dynamics'])]
     unread = [f for f in families if f not in read and f not in partial]
     pending_n = sum(1 for d in atlas['dynamics'] if 'premises' not in d and any(d['family'] == f['id'] for f in partial))
+    bindings = atlas.get('bindings', [])
+    bound_n = sum(1 for binding in bindings if binding['bears_on'])
     behind = _behind_words(atlas)
     out = [GENERATED, '', '# The atlas of dynamics', '', _navigation(PAGE, atlas), '',
            *([f'**How far it is read** ([AA\'s plan §13]({_href(PLAN_NEXT)})). Every dynamic is listed with the records and '
@@ -1707,8 +1709,9 @@ def page(atlas: dict) -> str:
                  f'dynamic{"s" if pending_n != 1 else ""} pending premise extraction'
                  + (f' ([the premise ledger]({_href(PREMISES_PAGE)}), [the terrain]({_href(TERRAIN)}))' if not read else '')
                  + '. ' if partial else '')
-              + (f'{len(atlas["bindings"])} rows of the tests table are bound to the dynamics they bear on ([the bindings]({_href(BINDINGS_PAGE)})). '
-                 if atlas.get('bindings') else '')
+              + (f'{bound_n} of {len(bindings)} rows of the tests table are bound to the dynamics they bear on '
+                 f'(rows without a dynamic binding: {len(bindings) - bound_n}) ([the bindings]({_href(BINDINGS_PAGE)})). '
+                 if bindings else '')
               + (f'{len(atlas["situations"])} situation{"s are" if len(atlas["situations"]) != 1 else " is"} written in the account\'s '
                  f'words ([the situations]({_href(SITUATIONS_PAGE)})). ' if atlas.get('situations') else '')
               + (f'The other {len(unread)} famil{"ies are" if len(unread) != 1 else "y is"} not yet read for premises or exits.' if unread and (read or partial) else '')

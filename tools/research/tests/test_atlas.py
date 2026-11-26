@@ -1066,11 +1066,13 @@ class SliceTests(AtlasCase):
         self.assertOne(self.check([empty_bridged]), 'bears_on', 'nonempty list')
         self.write_atlas(self.read())
         (self.root / atlas.VOCABULARY).write_text(json.dumps(SLICE_VOCABULARY, ensure_ascii=False, indent=1) + '\n')
-        for kind, rows in (('premises', [premise()]), ('bindings', [held]), ('situations', [])):
+        for kind, rows in (('premises', [premise()]), ('bindings', [binding(), held]), ('situations', [])):
             (self.root / atlas.ENTRIES / f'{kind}.json').write_text(json.dumps(rows, ensure_ascii=False, indent=1) + '\n')
         pages, errors = atlas.render(RECORDS)
         self.assertEqual(errors, [])
         self.assertIn('- **Bears on.** No atlas dynamic.', pages[atlas.BINDINGS_PAGE])
+        self.assertIn('1 of 2 rows of the tests table are bound to the dynamics they bear on '
+                      '(rows without a dynamic binding: 1)', pages[atlas.PAGE])
 
     def test_a_situation_validates_timed_couplings_refits_and_substrates(self):
         bad_lag = situation()

@@ -9,11 +9,11 @@
   "family": "F01",
   "reviewed_at_utc": "2026-11-24T08:58:00+00:00",
   "statement": {
-    "en": "With 0 axioms, Becoming.DoubleKernel proves unique 2D frame typing (T1), EqCert soundness and initiality (T2, T4, T5), conservative 3D directed extension (Lem 6, T8, T9), and Guarded Oplax Double Syntax gated by explicit Beck-Chevalley witnesses in OplaxHistory.RelSpan."
+    "en": "With 0 axioms, Becoming.DoubleKernel proves at most one 2D frame per square term (T1), EqCert soundness and eval uniqueness (T2, T4, T5), conservative 3D directed extension (Lem 6, T8, T9), and Guarded Oplax Double Syntax gated by explicit Beck-Chevalley witnesses in OplaxHistory.RelSpan."
   },
   "laws": [
     {
-      "en": "DoubleSig square terms SqTerm have unique Frame typing (hasFrame_unique, T1); EqCert (15 constructors, 10 structural square equations) preserves frames and evaluates soundly and uniquely into any StrictDoubleCat (eqCert_preserves_frame T2, eqCert_sound T5, free_double_eval_unique T4), separated by natTallyDoubleCat (distinct_same_frame_gens_not_cert_eq, Cor 4.0).",
+      "en": "A SqTerm has at most one Frame (hasFrame_unique, T1); EqCert (15 constructors, 10 square equations) preserves frames and is sound in any StrictDoubleCat; a functorial evaluator extending a fixed generator interpretation I equals evalSqTerm I on framed terms (eqCert_preserves_frame T2, eqCert_sound T5, free_double_eval_unique T4); natTallyDoubleCat separates (distinct_same_frame_gens_not_cert_eq, Cor 4.0).",
       "declarations": [
         "Becoming.DoubleKernel.DoubleSig",
         "Becoming.DoubleKernel.TypedPath",
@@ -46,7 +46,7 @@
       ]
     },
     {
-      "en": "GuardedExpr.assemble and GuardedProof quantify over general OplaxHistory.SpanFunctor and evaluate into RelSpan morphisms (evalGuardedProof, guarded_oplax_sound), gating chiInv by explicit Bij/BC witnesses so finite_non_invertible_chiStep_witness separates chiStep from chiInv while strict_vs_guarded_separation_witness separates guarded from strict interchange.",
+      "en": "evalGuardedExpr sends a GuardedExpr (assemble over any OplaxHistory.SpanFunctor) to a RelSpan; evalGuardedProof sends a GuardedProof to a SpanHom between those spans (guarded_oplax_sound); chiInv needs a Bij whose forward map agrees with chi, so finite_non_invertible_chiStep_witness separates chiStep from chiInv; strict_vs_guarded_separation_witness collects the chi and Beck-Chevalley facts behind guarding.",
       "declarations": [
         "Becoming.DoubleKernel.GuardedExpr",
         "Becoming.DoubleKernel.evalGuardedExpr",
@@ -60,7 +60,7 @@
   ],
   "hypotheses": [
     {
-      "en": "Constructive Lean 4 Init types with 0 axioms and 0 private declarations; 2D free initiality assumes strict double-category equations hold identically in target M, 3D modifications require parallel 2D source/target boundary frames, and GuardedProof.chiInv requires an explicit Bij witness."
+      "en": "Constructive Lean 4 Init types with 0 axioms and 0 private declarations; 2D evaluator uniqueness assumes strict double-category equations hold identically in target M, 3D modifications require parallel 2D source/target boundary frames, and GuardedProof.chiInv requires an explicit Bij witness whose forward map agrees with chi (hb)."
     }
   ],
   "does_not_show": [
@@ -105,7 +105,7 @@
       "id": "oplax-history-comparison-and-relational-loss",
       "relation": "formal-reuse",
       "detail": {
-        "en": "GuardedExpr and GuardedProof interpret directly into OplaxHistory.RelSpan, chi, coprodSpan, and EmergentCrossSeamWitness."
+        "en": "GuardedExpr evaluates to an OplaxHistory.RelSpan and GuardedProof to an OplaxHistory.SpanHom, using chi and coprodSpan; strict_vs_guarded_separation_witness reuses EmergentCrossSeamWitness."
       }
     }
   ],

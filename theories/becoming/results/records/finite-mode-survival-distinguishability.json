@@ -37,7 +37,7 @@
       ]
     },
     {
-      "en": "Restricting Becoming.OplaxHistory.C2CoupledAlignmentWitness to live configurations (Bool x Bool) x Bool yields a finite sub-stochastic operator separating same-projection states finInPhase and finAntiPhase at length 1 <= card - 1 (c2_coupled_survival_separation).",
+      "en": "Becoming.OplaxHistory.C2CoupledAlignmentWitness has natural-number stock, every stock >= 1 live; its eight-state Boolean slice (Bool x Bool) x Bool (stock in {0, 1}) has 4 live configurations carrying the induced step (zero rows on dead states), giving a finite sub-stochastic operator c2Op separating same-projection states finInPhase and finAntiPhase at length 1 <= card - 1 (c2_coupled_survival_separation).",
       "declarations": [
         "SurvivalDistinguishability.C2FinState",
         "SurvivalDistinguishability.c2Embed",

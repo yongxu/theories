@@ -44,7 +44,7 @@
       ]
     },
     {
-      "en": "DynamicPortWitness contrasts stayBlind_crashes (step 7) against cycleRun_modes_and_viability, which cycles .blind -> .widened -> .contracted indefinitely while keeping x ≥ x_crit = 3.",
+      "en": "DynamicPortWitness contrasts stayBlind_crashes (step 7) against cycleRun_modes_and_viability, which starts .blind once and then alternates .widened/.contracted indefinitely while keeping x ≥ x_crit = 3 at every site.",
       "declarations": [
         "Becoming.PolyComposition.DynamicPortWitness.stayBlind_crashes",
         "Becoming.PolyComposition.DynamicPortWitness.dyn_viable_kernel",
@@ -86,7 +86,7 @@
       ]
     },
     {
-      "en": "OpenSubLaxSim and SubstrateLaxSim compose directly over coupled closedProcess (OpenComponent.compose A B) across strict strides via coupled_excursion_bound, coupled_closed_laxSim, and coupled_closed_lax_kernel under small-gain headroom at Δ.",
+      "en": "OpenSubLaxSim and SubstrateLaxSim compose directly over coupled closedProcess (OpenComponent.compose A B, two fixed OpenComponents, separate from the dynamic-mode PolyComponents) across strict strides via coupled_excursion_bound, coupled_closed_laxSim, and coupled_closed_lax_kernel under small-gain headroom at Δ.",
       "declarations": [
         "Becoming.PolyComposition.distNat_add_le",
         "Becoming.PolyComposition.distNat_sub_le",
@@ -143,7 +143,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PolyComposition.lean",
       "detail": {
-        "en": "DynamicPortWitness.stayBlind_crashes: remaining in .blind crashes Site 0 from 8 to 0 by step 7, whereas cycleRun cycles .blind -> .widened -> .contracted -> .widened eternally above x_crit = 3."
+        "en": "DynamicPortWitness.stayBlind_crashes: remaining in .blind crashes Site 0 from 8 to 0 by step 7, whereas cycleRun starts .blind once, then alternates .widened/.contracted eternally at or above x_crit = 3."
       }
     },
     {

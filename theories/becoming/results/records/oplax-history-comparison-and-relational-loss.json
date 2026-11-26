@@ -35,7 +35,7 @@
       ]
     },
     {
-      "en": "chi is bijective iff F maps the composition pullback square to a pullback (chi_bijective_iff_pullback) and iff bcMap is bijective for every observer family E -> D (chi_bijective_iff_bc_all, with empty-family trap bc_empty_family_trivial_counterexample), separated by constructive emergent cross-seam spans (0 -> 1 and 2 -> 4) and C2 equivariant loss spans (2 -> 1 and 2^n -> 1).",
+      "en": "chi is bijective iff F maps the composition pullback square to a pullback (chi_bijective_iff_pullback) and iff bcMap is bijective for every dependent family E : F.obj H.W → Type and v : F.obj K.W (chi_bijective_iff_bc_all; empty-family trap bc_empty_family_trivial_counterexample), separated by emergent cross-seam spans (0 -> 1, 2 -> 4) and C2 equivariant loss spans (2 -> 1; 2^n distinct bit encodings to one).",
       "declarations": [
         "Becoming.OplaxHistory.bcMap",
         "Becoming.OplaxHistory.FImageIsPullback",
@@ -67,7 +67,7 @@
       ]
     },
     {
-      "en": "Disjoint coproducts preserve pullbacks strictly while time stays oplax (coprod_strong_vs_time_oplax), guarded interchange requires Beck-Chevalley (guarded_interchange_upgrades_iff_bc), reserve serialization joins ConcurrentSerialWitness, and quotient spans reduce to GrammarLaws lumping (span_step_grammar_lumping).",
+      "en": "Disjoint coproducts preserve pullbacks up to an explicit bijection (coprod_pullback_iso) while time stays oplax (coprod_strong_vs_time_oplax), guarded interchange requires Beck-Chevalley (guarded_interchange_upgrades_iff_bc), reserve serialization joins ConcurrentSerialWitness, and quotient spans reduce to GrammarLaws lumping (span_step_grammar_lumping).",
       "declarations": [
         "Becoming.OplaxHistory.coprod_pullback_iso",
         "Becoming.OplaxHistory.coprod_strong_vs_time_oplax",

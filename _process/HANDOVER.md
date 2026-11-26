@@ -1,5 +1,9 @@
 # Hand-over, 23 November 2026
 
+> **Historical snapshot (AI-written status note, 26 November 2026).** This page is the hand-over as it stood on 23 November 2026, preserved unchanged below this note.
+> It is superseded for current state and direction by [DIRECTION.md](DIRECTION.md) and [FOUNDATION-FREEZE-v1.md](FOUNDATION-FREEZE-v1.md); read those first.
+> Its "two ways" phrasing of the aim was retired on 24 November 2026 (AGENTS.md, Ren's `1A`); where it uses that phrase, read it as history.
+
 *AI-written (Claude Fable, the session that carried the coordinator's role on 23 November 2026). Written at Ren's word of 17:33 WIB that he will give the repository to another agent to review and continue ([his words](../sources/15-codex-theory-conversations/2026-11-23-be-the-new-coordinator.md), the last section). It is one session's account, read by no one else, and it is meant to be struck through as the next agent finds it wrong. Read [AGENTS.md](../AGENTS.md) first; this page tells where things stand, not what the work is.*
 
 ## The head

@@ -5,6 +5,8 @@ from __future__ import annotations
 import contextlib
 import io
 import json
+import math
+import sys
 import tempfile
 import unittest
 from fractions import Fraction
@@ -30,6 +32,113 @@ from guarded_alignment.cli import main as cli_main
 
 
 class TestTrajectoryAudit(unittest.TestCase):
+    def test_kt_extreme_nulls_keep_log_wealth_and_decisions(self) -> None:
+        tiny = 1e-320
+        for observations, null, crossing, expected_log in (
+            ([0, 1], tiny, 2, math.log(0.125) - math.log(tiny)),
+            ([0, 0], tiny, None, math.log(0.375)),
+            ([0.5, 0.5], tiny, 1, 2 * (math.log(0.25) - math.log(tiny))),
+            ([0, 0.5, 1], 1.0 - 1e-12, None, 0.0),
+        ):
+            with self.subTest(observations=observations, null=null):
+                result = VilleEProcess().run_betting_kt(observations, null)
+                self.assertEqual(result.refuted, crossing is not None)
+                self.assertEqual(result.refuted_at, crossing)
+                self.assertAlmostEqual(result.final_log_e, expected_log)
+                self.assertAlmostEqual(result.max_log_e, max(0.0, expected_log))
+                self.assertFalse(result.hit_zero_factor)
+                for step in result.steps:
+                    self.assertTrue(all(math.isfinite(value) for value in (step.factor, step.e_value, step.max_e)))
+
+        with self.subTest(boundary="exactly four"):
+            result = VilleEProcess(alpha="1/4").run_betting_kt([1], p0="1/8")
+            self.assertTrue(result.refuted)
+            self.assertEqual(result.e_value, 4.0)
+            self.assertEqual(result.exact_e_value_at_refutation, 4)
+            self.assertEqual(result.log_e_at_refutation, math.log(4))
+            self.assertEqual(result.refuted_at, 1)
+
+        for p0 in ("3/16", Fraction(3, 16), 0.1875):
+            with self.subTest(boundary="exactly eight thirds", p0=p0):
+                result = VilleEProcess(alpha="3/8").run_betting_kt([1], p0=p0)
+                self.assertTrue(result.refuted)
+                self.assertEqual(result.refuted_at, 1)
+
+        with self.subTest(boundary="representable threshold above exp(700)"):
+            engine = VilleEProcess(Fraction(1, 2**1023))
+            self.assertEqual(engine.threshold, float(2**1023))
+
+        with self.subTest(boundary="largest finite power of two"):
+            result = VilleEProcess(alpha="1/20").run_betting_kt([1], p0=2.0**-1024)
+            self.assertEqual(result.e_value, 2.0**1023)
+            self.assertTrue(result.refuted)
+            self.assertEqual(result.refuted_at, 1)
+
+        with self.subTest(boundary="log wealth just above log two"):
+            d = 2**1024
+            result = VilleEProcess("1/2").run_betting_kt([1], Fraction(d, 4 * d + 2))
+            self.assertGreater(result.exact_e_value, 2)
+            self.assertGreaterEqual(result.final_log_e, math.log(2))
+
+        with self.subTest(boundary="log wealth monotonic near 3072"):
+            thr_q = 3072 - Fraction(1, 2**53)
+            eng = VilleEProcess(1 / thr_q)
+            res = eng.run_betting_kt([1], "1/6144")
+            self.assertEqual(res.refuted_at, 1)
+            self.assertGreaterEqual(res.final_log_e, eng.log_threshold)
+
+        with self.subTest(boundary="fractional observation rounds to zero"):
+            for method in ("betting_kt", "dyadic_mixture"):
+                ledger = evaluate_trajectory_spec({"streams": [{
+                    "premise_id": f"FRACTIONAL_{method}", "statement": "Bounded observation",
+                    "method": method, "p0": "1/4", "observations": ["1e-325"],
+                }]})
+                margin = ledger["premises"][0]["margin_to_flip"]
+                self.assertIn("across 1 step", margin)
+                self.assertNotIn("events", margin)
+
+        with self.subTest(boundary="just below thirty-one"):
+            result = VilleEProcess(alpha="1/31").run_betting_kt([1], p0=0.01612903225806452)
+            self.assertFalse(result.refuted)
+            self.assertLess(result.e_value, 31.0)
+            self.assertIsNone(result.refuted_at)
+
+        with self.subTest(boundary="subnormal rational observation and null"):
+            x, p0 = Fraction("2e-322"), Fraction("7e-324")
+            wealth = (x / p0 + (1 - x) / (1 - p0)) / 2
+            result = VilleEProcess(alpha="1/20").run_betting_kt(["2e-322"], p0="7e-324")
+            self.assertEqual(result.exact_e_value, wealth)
+            self.assertEqual(result.max_e, float(wealth))
+            self.assertFalse(result.refuted)
+            self.assertIsNone(result.refuted_at)
+
+        with self.subTest(boundary="near-one rational prior"):
+            result = VilleEProcess(alpha="1/10").run_betting_kt(
+                [0, 1], p0="1/10000000000", prior_successes="0.999999998", prior_total=1
+            )
+            wealth = Fraction(20, 9_999_999_999) * 4_999_999_990
+            self.assertEqual(result.exact_e_value, wealth)
+            self.assertEqual(result.max_e, float(wealth))
+            self.assertFalse(result.refuted)
+            self.assertIsNone(result.log_e_at_refutation)
+
+        with self.subTest(boundary="rounded wealth equals threshold in ledger"):
+            p0 = Fraction(1, 40) + Fraction(1, 10**20)
+            ledger = evaluate_trajectory_spec({"streams": [{
+                "premise_id": "KT_NEAR", "statement": "KT stays below 20",
+                "method": "betting_kt", "p0": p0, "observations": [1],
+            }]})
+            self.assertEqual(ledger["eprocess_results"]["KT_NEAR"]["max_e"], 20.0)
+            self.assertEqual(ledger["premises"][0]["max_e"], Fraction(1, 2) / p0)
+            self.assertEqual(ledger["premises"][0]["bucket"], "UNREFUTED_WITH_SLACK")
+
+        with self.subTest(boundary="subnormal null"):
+            result = VilleEProcess(alpha="1/20").run_betting_kt([0, 1], p0=tiny)
+            self.assertTrue(result.refuted)
+            self.assertEqual(result.refuted_at, 2)
+            self.assertFalse(math.isnan(result.e_value))
+            json.dumps(result.to_dict(include_steps=True), allow_nan=False)
+
     def test_exact_ville_bound_holds_dyadic_and_kt(self) -> None:
         for method in ("dyadic", "kt"):
             with self.subTest(method=method):
@@ -72,6 +181,19 @@ class TestTrajectoryAudit(unittest.TestCase):
         self.assertEqual(res_early.collapsed_at, 6)
         self.assertTrue(res_early.refuted_before_collapse)
         self.assertGreaterEqual(res_early.max_e, 20.0)
+
+        for headroom in ("1e-325", Fraction(1, 10**325), "-1e-325", 0, Fraction(2**1024)):
+            for flags in (None, [False, True]):
+                with self.subTest(headroom=headroom, collapsed_flags=flags):
+                    result = VilleEProcess("1/2").run_betting_kt(
+                        [1, 0], "1/4", headrooms=[headroom, None], collapsed_flags=flags
+                    )
+                    self.assertEqual(result.refuted_at, 1)
+                    if headroom == Fraction(2**1024):
+                        self.assertEqual(result.headroom_at_refutation, sys.float_info.max)
+                    else:
+                        self.assertEqual(result.headroom_at_refutation, 0.0)
+                    self.assertIs(result.refuted_before_collapse, Fraction(headroom) > 0)
 
         res_late = engine.run_betting_kt(
             [1.0, 1.0, 0.0],
@@ -450,7 +572,10 @@ class TestTrajectoryAudit(unittest.TestCase):
         # 2c. alpha so close to 1 that log_threshold underflows to 0.0 is rejected in float methods
         eng_extreme = VilleEProcess(alpha=Fraction(10**350 - 1, 10**350))
         with self.assertRaises(TrajectoryAuditError):
-            eng_extreme.run_betting_kt([0.0], p0=0.5)
+            eng_extreme.run_dyadic_mixture([0.0], p0=0.5)
+        self.assertEqual(
+            VilleEProcess(Fraction(2**1075, 2**1075 + 1)).run_betting_kt([1], "1/4").refuted_at, 1
+        )
 
         # 3. hex:0x.../0x... round-trip through to_jsonable -> _parse_rational_or_decimal -> evaluate_trajectory_spec
         huge_q = Fraction(3**10000, 2**10000)

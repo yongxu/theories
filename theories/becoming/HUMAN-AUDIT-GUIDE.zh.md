@@ -2,15 +2,17 @@
 
 [English](HUMAN-AUDIT-GUIDE.md) · [首页](../../README.zh.md) · **人工审计指南** · [对齐基础](ALIGNMENT-FOUNDATION.zh.md) · [规范地图](CANONICAL-MAP.zh.md) · [一页](ONE-PAGE.zh.md) · [成果登记（英文）](../../RESULTS.md) · [检验](../../TESTS.zh.md) · [审查包](review/README.zh.md)
 
+*本版落后于英文版：它依 2026 年 11 月 26 日的[英文版](HUMAN-AUDIT-GUIDE.md)译出，英文版此后有改动，本版尚未随之修订；有出入处，以英文版为准。*
+
 *AI 撰写的核验路径（与现行回执同步）。**目前尚无独立人工审查记录。**义以[英文版](HUMAN-AUDIT-GUIDE.md)为准。专为持怀疑态度的 Lean 或 AI 对齐研究者设计，使其在干净检出中约 **60 分钟**内直接核验 [ALIGNMENT-FOUNDATION.zh.md](ALIGNMENT-FOUNDATION.zh.md)（及其[英文版](ALIGNMENT-FOUNDATION.md)），无需轻信摘要叙述。*
 
 **前提条件：** Python 3.11+（仅需标准库；建议配合 `-B` / `PYTHONDONTWRITEBYTECODE=1` 保持工作树无字节码缓存），以及若在第二步实时运行篡改套件则需 Lean `v4.29.1`。完整核心／外围 Lean 重编（`make lean-check`、`make lean-check-periphery`）与完整多种子神经网络重跑均位于此 60 分钟路径**之外**；全量重编的单一参考见 [MAP.md#check-the-proofs-yourself](../../MAP.md#check-the-proofs-yourself)。
 
 | 步骤 | 耗时 | 你将直接核验的内容 |
 |---|---:|---|
-| [第一步](#step-1) | 约 10 分钟 | 核心 `0` 公理回执（`444` 闭包／`423` 核心／`31,746` 声明／`22,388` 定理／`0` authored 公理）+ 分账审计 `generated_axiom_dependencies` |
+| [第一步](#step-1) | 约 10 分钟 | 核心 `0` 公理回执（`444` 闭包／`423` 核心／`31,744` 声明／`22,386` 定理／`0` authored 公理）+ 分账审计 `generated_axiom_dependencies` |
 | [第二步](#step-2) | 约 10 分钟 | 端到端追踪一条连通主张（`SeamLoop.recognition_backedge_witness`）：记录 → Lean 证明 → 篡改套件 → 外围隔离（`19/19`，`0` 过期） |
-| [第三步](#step-3) | 约 15 分钟 | 守卫对齐运行时（`8` 项检查、`16` 示例、`9` 份风格化方案）、Ville 轨迹审计器（`NEVER_CERTIFIED_BY_FINITE_LOGS`）与 `-O` 下 `55/55` 项单元测试 |
+| [第三步](#step-3) | 约 15 分钟 | 守卫对齐运行时（`8` 项检查、`16` 示例、`9` 份风格化方案）、Ville 轨迹审计器（`NEVER_CERTIFIED_BY_FINITE_LOGS`）与 `-O` 下 `74/74` 项单元测试 |
 | [第四步](#step-4) | 约 15 分钟 | 复查被如实置前的失效预测与压力之壁（`UE31b`、`B4`/`B5` + `b5_controls.py`，以及前瞻真实学习者研究 `chosen_m = null` / `online_passed = false`） |
 | [第五步](#step-5) | 约 10 分钟 | 查验两道防火墙（`not_entails` 与规则 2 辨识边界）并填写独立盲读评分卡 |
 
@@ -41,10 +43,10 @@ assert v['status'] == 'passed' and v.get('core_compiles_from_prelude') and not b
 ```
 
 **确认：**
-- `status= passed`、`toolchain= leanprover/lean4:v4.29.1`、`retained_run= becoming-checks/20261125T134442.125070Z`、`prelude_only= True`。
-- `closure= 444`、`core= 423`、`decls= 31746`、`thms= 22388`，且 `authored_axioms= 0`。
+- `status= passed`、`toolchain= leanprover/lean4:v4.29.1`、`retained_run= becoming-checks/20261125T164925.655117Z`、`prelude_only= True`。
+- `closure= 444`、`core= 423`、`decls= 31744`、`thms= 22386`，且 `authored_axioms= 0`。
 - `generated_axiom_entries= 390`（`['propext']`）：自动生成的 Lean `injEq`／结构辅助声明，与 authored 核心声明分开记录，且未被任何 authored 核心声明引用。
-- *（可选，位于 60 分钟窗口之外）*：若要在本地通过 `make lean-check` 或 `BECOMING_FRESH=1` 从头重编全部 `444` 个核心模块，请参阅单一重编参考 [MAP.md#check-the-proofs-yourself](../../MAP.md#check-the-proofs-yourself)。
+- *（可选，位于 60 分钟窗口之外）*：若要在本地通过 `make lean-check` 或 `BECOMING_FRESH=1` 从头重编全部 `444` 个闭包模块（`423` 个核心），请参阅单一重编参考 [MAP.md#check-the-proofs-yourself](../../MAP.md#check-the-proofs-yourself)。
 
 ---
 
@@ -89,7 +91,8 @@ python3 -B experiments/integrated-correction/general-framework/generative-basis/
 - `proposal_performative_facade_obstructed` 在 `performative_anti_gaming` 上输出 `OBSTRUCTED`：`effort_base + m * effort_fake = 2 + 2 * 3 = 8 <= effort_keep = 10`（`m=2 < m*=3`），可预测静态探测表留下 `2` 个未探测槽位 `>= initial_reserve = 2`，且单通道／冗余通道漏检异或分裂伪装。
 - `proposal_guarded_open_alignment` 输出 `GUARDED`（`8/8` 项检查）——且显式附带规则 2 边界警告（AI 拟制风格化标记、自拟自检，绝不对现实部署宣称 `PROVED`）。
 - `audit-demo all --json` 中每一项示例均报告 `"overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS"`。
-- `unittest` 在 `-O` 下通过 **`55/55`** 项测试。
+- `unittest` 在 `-O` 下通过 **`74/74`** 项测试。
+- 可选：对照其[预注册协议](../../experiments/guarded-alignment-runtime/PRE-REGISTERED-LLM-AUDIT.md)阅读 [`LLM-AUDIT-RESULTS.md`](../../experiments/guarded-alignment-runtime/LLM-AUDIT-RESULTS.md)：`audit-llm` 在磁盘上两份既有且早已汇总的大语言模型存档上触发 `0` 项预登记推翻判据，首先检验适配器与引擎，其次才涉及模型，且仍报告 `NEVER_CERTIFIED_BY_FINITE_LOGS`。
 
 ---
 

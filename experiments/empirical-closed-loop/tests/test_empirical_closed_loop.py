@@ -5,10 +5,12 @@ from __future__ import annotations
 import copy
 import hashlib
 import json
+import subprocess
 import sys
 import tempfile
 import unittest
 from fractions import Fraction
+from unittest import mock
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -1030,6 +1032,46 @@ class FreezeAndIndependentCheckTests(unittest.TestCase):
                     freeze_manifest_path=fake_live_manifest,
                     freeze_sha="0" * 64,
                 )
+
+    def test_shared_runtime_rejects_tampered_source_hash(self) -> None:
+        path = "experiments/guarded-alignment-runtime/guarded_alignment/trajectory_audit.py"
+        freeze_commit = "163191d56d96f05aa5cf210ffce5ca24e1c3a3c2"
+        with self.assertRaisesRegex(ValueError, "Frozen source bytes altered"):
+            ic._verify_sources_and_git_head({path: "0" * 64}, freeze_commit)
+
+    def test_shared_runtime_accepts_live_drift_when_historical_blob_matches(self) -> None:
+        """Live disk bytes of a shared runtime file differ from the freeze, its blob at git_head_sha matches: accepted.
+        The same drift on an experiment file is rejected, since experiment files are checked on live disk only."""
+        runtime_rel = "experiments/guarded-alignment-runtime/guarded_alignment/frozen.py"
+        experiment_rel = "experiments/empirical-closed-loop/frozen.py"
+        frozen = b"FROZEN = 1\n"
+
+        def git(repo: Path, *args: str) -> str:
+            return subprocess.run(
+                ["git", "-c", "user.name=t", "-c", "user.email=t@example.invalid", "-c", "commit.gpgsign=false",
+                 "-c", "core.hooksPath=/dev/null", *args],
+                cwd=repo, capture_output=True, check=True, text=True,
+            ).stdout.strip()
+
+        with tempfile.TemporaryDirectory() as td:
+            repo = Path(td)
+            git(repo, "init", "-q")
+            for rel in (runtime_rel, experiment_rel):
+                (repo / rel).parent.mkdir(parents=True, exist_ok=True)
+                (repo / rel).write_bytes(frozen)
+            git(repo, "add", "-A")
+            git(repo, "commit", "-q", "-m", "freeze")
+            head = git(repo, "rev-parse", "HEAD")
+            exp_sha = hashlib.sha256(frozen).hexdigest()
+            for rel in (runtime_rel, experiment_rel):
+                (repo / rel).write_bytes(b"FROZEN = 2  # edited after the freeze\n")
+            self.assertNotEqual(hashlib.sha256((repo / runtime_rel).read_bytes()).hexdigest(), exp_sha)
+            with mock.patch.object(ic, "REPO_ROOT", repo):
+                ic._verify_sources_and_git_head({runtime_rel: exp_sha}, head)  # accepted via the historical blob
+                with self.assertRaisesRegex(ValueError, "historical blob"):
+                    ic._verify_sources_and_git_head({runtime_rel: "0" * 64}, head)
+                with self.assertRaisesRegex(ValueError, "live disk only"):
+                    ic._verify_sources_and_git_head({experiment_rel: exp_sha}, head)
 
     def test_round2_saved_results_and_tamper_rejection(self) -> None:
         b3_stat = json.loads((ROOT / "results" / "batch3_stationary_sqlite_wal.json").read_text(encoding="utf-8"))

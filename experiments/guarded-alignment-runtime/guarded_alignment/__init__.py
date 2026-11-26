@@ -22,6 +22,7 @@ from .double_kernel import (
     term_weight,
 )
 from .examples import builtin_example_specs, run_builtin_example
+from .llm_audit import build_llm_audit
 from .observational_fidelity import (
     FidelityError,
     FinDist,
@@ -137,6 +138,7 @@ __all__ = [
     "analyze_chi",
     "analyze_chi_square",
     "binomial_mixture_evalue",
+    "build_llm_audit",
     "build_premise_ledger",
     "builtin_example_specs",
     "builtin_trajectory_demos",

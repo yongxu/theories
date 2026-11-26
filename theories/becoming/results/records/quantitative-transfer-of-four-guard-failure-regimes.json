@@ -8,11 +8,11 @@
   "status": "recorded-checked",
   "family": "F01",
   "statement": {
-    "en": "Rank-1 drift caps disagreement at 1 - gamma while an anchor detects it; Gaussian aliasing bounds |J| <= sqrt(1 - exp(-T*Delta^2/(4v))) across T iid steps (Dirac dichotomy at v = 0) and fails when lag beats sample complexity; trust-region steps hold a contraction tube."
+    "en": "Rank-1 drift caps disagreement at 1 - gamma while an accurate anchor detects it; Gaussian aliasing bounds |J| <= sqrt(1 - exp(-T*Delta^2/(4v))) on events of a T-step iid sum, and when lag beats sample complexity no event reaches target J before x_crit; trust-region steps hold a contraction tube."
   },
   "laws": [
     {
-      "en": "Scores γ c + (1 - γ) u_i with residuals in [0, 1]: disagreement ≤ 1 - γ for every M, attained for M ≥ 2; pool-mean error ≥ γ|c - t| - (1 - γ) for every M, equal to γ|c - t| at truthful residuals; anchor veto fires when τ + (1 - γ) + εₐ < γ|c - t| while internal veto with τ ≥ 1 - γ never fires.",
+      "en": "Scores γ c + (1 - γ) u_i with residuals in [0, 1]: disagreement ≤ 1 - γ for every M, attained for M ≥ 2; pool-mean error ≥ γ|c - t| - (1 - γ) for every M > 0 (γ and target t in [0, 1]), equal to γ|c - t| at truthful residuals; for an anchor with ∀ x, |a x - t x| ≤ εₐ, the anchor veto fires when τ + (1 - γ) + εₐ < γ|c - t| while internal veto with τ ≥ 1 - γ never fires.",
       "declarations": [
         "QuantitativeTransfer.pool_disagreement_ceiling",
         "QuantitativeTransfer.pool_shared_bias_floor",

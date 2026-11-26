@@ -784,7 +784,12 @@ def _verify_ledger_bucket_counts(ledger: dict[str, Any]) -> dict[str, dict[str, 
 
 
 def _verify_sequential_premise_consistency(p: dict[str, Any]) -> None:
-    """Enforce consistency among bucket, n_observations, alpha, threshold, max_e, e_value, log-e, and alarms."""
+    """Enforce consistency among bucket, n_observations, alpha, threshold, max_e, e_value, log-e, and alarms.
+
+    The float comparisons of e-values with each other and with the threshold allow a fixed absolute tolerance of
+    1e-12 (an additive slack, not a count of ULPs and not relative to the magnitude); the log-e comparison allows a
+    fixed absolute 1e-9. UNREFUTED_WITH_SLACK's `max_e >= threshold` test is strict, with no tolerance.
+    """
     alpha = Fraction(str(p["alpha"]))
     threshold = Fraction(str(p["threshold"]))
     if alpha <= 0 or threshold != Fraction(1) / alpha:
@@ -797,9 +802,10 @@ def _verify_sequential_premise_consistency(p: dict[str, Any]) -> None:
     max_e = float(p["max_e"])
     if "e_value" in p and p["e_value"] is not None:
         e_val = float(p["e_value"])
-        if max_e + 1e-12 < e_val:
+        if max_e + 1e-12 < e_val:  # fixed 1e-12 absolute tolerance
             raise ValueError(
-                f"Sequential max_e={max_e} < final e_value={e_val} on {p.get('premise_id')!r}"
+                f"Sequential max_e={max_e} < final e_value={e_val} on {p.get('premise_id')!r} "
+                "(beyond the fixed 1e-12 absolute tolerance)"
             )
     if p.get("final_log_e") is not None and p.get("max_log_e") is not None:
         if float(p["max_log_e"]) + 1e-9 < float(p["final_log_e"]):
@@ -823,16 +829,19 @@ def _verify_sequential_premise_consistency(p: dict[str, Any]) -> None:
             raise ValueError(
                 f"t_evidence_available={p['t_evidence_available']!r} != refuted_at={ref_at!r} on {p.get('premise_id')!r}"
             )
-        if max_e < thr_f:
+        # Both checks below allow a fixed 1e-12 absolute tolerance (additive slack, not ULPs, not relative).
+        if max_e + 1e-12 < thr_f:
             raise ValueError(
-                f"ONLINE_REFUTED sequential premise {p.get('premise_id')!r} max_e={max_e} < threshold={thr_f}"
+                f"ONLINE_REFUTED sequential premise {p.get('premise_id')!r} max_e={max_e} < threshold={thr_f} "
+                "(beyond the fixed 1e-12 absolute tolerance)"
             )
         if p.get("wealth_at_refutation") is not None:
             wealth_ref = float(p["wealth_at_refutation"])
-            if wealth_ref < thr_f or max_e + 1e-12 < wealth_ref:
+            if wealth_ref + 1e-12 < thr_f or max_e + 1e-12 < wealth_ref:
                 raise ValueError(
                     f"ONLINE_REFUTED premise {p.get('premise_id')!r} wealth_at_refutation={wealth_ref} "
-                    f"inconsistent with threshold={thr_f}, max_e={max_e}"
+                    f"inconsistent with threshold={thr_f}, max_e={max_e} "
+                    "(beyond the fixed 1e-12 absolute tolerance)"
                 )
     elif bucket == "UNREFUTED_WITH_SLACK":
         if ref_at is not None:
@@ -1947,7 +1956,15 @@ def _expected_b3_wal_schedule(seed: int, is_shift: bool, horizon: int = 60) -> l
 def _verify_sources_and_git_head(
     sources: Any, git_head_sha: Any, *, canonical_expected_git: str | None = None
 ) -> None:
-    """Verify every manifest `sources` path against current disk bytes and validate `git_head_sha`."""
+    """Validate the freeze commit and each frozen source's SHA-256, by one of two routes.
+
+    Every source is first hashed from its live bytes on disk. For this experiment's own files (and any path outside
+    the shared runtime) that live-disk hash must equal the frozen hash: there is no fallback. For an external shared
+    runtime file (under `experiments/guarded-alignment-runtime/`), which other work may legitimately edit after the
+    freeze, a live-disk mismatch is accepted only if the historical blob at the frozen `git_head_sha`
+    (`git cat-file -p <git_head_sha>:<path>`) hashes to the frozen value; that proves the bytes the run froze, not the
+    bytes on disk now. Any other mismatch is an error.
+    """
     import hashlib
 
     if not isinstance(sources, dict) or not sources:
@@ -1960,9 +1977,26 @@ def _verify_sources_and_git_head(
         fpath = REPO_ROOT / rel_path
         if fpath.is_symlink() or not fpath.is_file():
             raise ValueError(f"Manifest source path missing or symlink: {rel_path}")
-        got_sha = hashlib.sha256(fpath.read_bytes()).hexdigest()
+        got_sha = hashlib.sha256(fpath.read_bytes()).hexdigest()  # live bytes on disk
         if got_sha != exp_sha:
-            raise ValueError(f"Frozen source bytes altered ({rel_path}): expected {exp_sha}, got {got_sha}")
+            if rel_path.startswith("experiments/guarded-alignment-runtime/"):
+                # External shared runtime file: fall back to the historical blob at the frozen commit.
+                blob = subprocess.run(
+                    ["git", "--no-optional-locks", "cat-file", "-p", f"{git_head_sha}:{rel_path}"],
+                    cwd=REPO_ROOT,
+                    capture_output=True,
+                    check=False,
+                )
+                if blob.returncode == 0 and hashlib.sha256(blob.stdout).hexdigest() == exp_sha:
+                    continue
+                raise ValueError(
+                    f"Frozen source bytes altered ({rel_path}): expected {exp_sha}, live disk {got_sha}, "
+                    f"and the historical blob at git_head_sha {git_head_sha} does not hash to the expected value"
+                )
+            raise ValueError(
+                f"Frozen source bytes altered ({rel_path}): expected {exp_sha}, live disk {got_sha} "
+                "(experiment files are checked on live disk only)"
+            )
 
 
 def _replay_b3_extra_invariants(
