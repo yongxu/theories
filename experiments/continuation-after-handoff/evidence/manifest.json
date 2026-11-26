@@ -1,0 +1,23 @@
+{
+  "client_clock": "logical action ticks",
+  "freeze_commit": "e578f44ea976b397fe342454238e7211e5e90d6c",
+  "python": "3.14.3",
+  "rows": {
+    "forced-paths.jsonl": 1152,
+    "policy-runs.jsonl": 768
+  },
+  "sha256": {
+    "forced-paths.jsonl.gz": "9bd47f1f423ef8f6e432ac43efcd05dcf58deccd3ae7c13db20d86fe9409f59b",
+    "path-audit.json": "86f9da6cf94a47c7a2579dbf5a541904d600a88b89a7e87e23c6ef40f214d2ee",
+    "policy-runs.jsonl.gz": "7a8fd00d8ce47a43b444428a44d2eb78b226d7663caac33863d2e68b177168d1",
+    "scores.json": "ba177334487a955864253e49dd65f6832ebe6716265cab673977c52b1b95a532",
+    "verdicts.json": "db8e5f1cd61b08f2aeb048a43adfd9ad0f488d01fb32e10dcb676ff530a48a64"
+  },
+  "sqlite": "3.53.4",
+  "sweeps": "policy arms and forced action sequences, all three backend/family pairs",
+  "uncompressed_sha256": {
+    "forced-paths.jsonl": "1d74e2817cca613a51cf7c1df82d101091286f4f783736ca7dc6a5d5d40e7f28",
+    "policy-runs.jsonl": "bb4ffba1fbba8e7d12914e890336ab74b458ad7ba36bdaf5cb67b3c1e67265ee"
+  },
+  "workers_per_sweep": 4
+}

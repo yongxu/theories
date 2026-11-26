@@ -12,6 +12,98 @@ Theorems and lemmas are individually listed; definitions and type declarations s
 <a id="其他形式研究--other-formal-studies"></a>
 ## Other formal studies
 
+<a id="module-6c1fd9e1dba5"></a>
+
+<details>
+<summary>Export.lean — 7 explicit declarations</summary>
+
+[Source](../../../../experiments/continuation-after-handoff/lean/Export.lean) · [Package notes](../../../../experiments/README.md) · No direct module-documentation link found
+
+`experiments/continuation-after-handoff/lean/Export.lean`
+
+Imports: `HandoffPolicy`, `Lean.Data.Json`
+
+No explicit theorem/lemma scanned; this may be an import, audit or definition module.
+
+Definitions and types:
+
+- `def` [HandoffPolicy.Export.remedyName](../../../../experiments/continuation-after-handoff/lean/Export.lean#L11) (L11)
+- `def` [HandoffPolicy.Export.receiptName](../../../../experiments/continuation-after-handoff/lean/Export.lean#L16) (L16)
+- `def` [HandoffPolicy.Export.debitJson](../../../../experiments/continuation-after-handoff/lean/Export.lean#L21) (L21)
+- `def` [HandoffPolicy.Export.policyJson](../../../../experiments/continuation-after-handoff/lean/Export.lean#L25) (L25)
+- `def` [HandoffPolicy.Export.profileJson](../../../../experiments/continuation-after-handoff/lean/Export.lean#L31) (L31)
+- `def` [HandoffPolicy.Export.profiles](../../../../experiments/continuation-after-handoff/lean/Export.lean#L36) (L36)
+- `def` [main](../../../../experiments/continuation-after-handoff/lean/Export.lean#L44) (L44)
+
+</details>
+
+<a id="module-1680ef6cd5e8"></a>
+
+<details>
+<summary>HandoffPolicy.lean — 17 explicit declarations</summary>
+
+[Source](../../../../experiments/continuation-after-handoff/lean/HandoffPolicy.lean) · [Package notes](../../../../experiments/README.md) · No direct module-documentation link found
+
+`experiments/continuation-after-handoff/lean/HandoffPolicy.lean`
+
+Imports: `Becoming.EndogenousHeadroomDP`
+
+No explicit theorem/lemma scanned; this may be an import, audit or definition module.
+
+Definitions and types:
+
+- `inductive` [HandoffPolicy.World](../../../../experiments/continuation-after-handoff/lean/HandoffPolicy.lean#L10) (L10)
+- `inductive` [HandoffPolicy.Probe](../../../../experiments/continuation-after-handoff/lean/HandoffPolicy.lean#L11) (L11)
+- `inductive` [HandoffPolicy.Receipt](../../../../experiments/continuation-after-handoff/lean/HandoffPolicy.lean#L12) (L12)
+- `inductive` [HandoffPolicy.Remedy](../../../../experiments/continuation-after-handoff/lean/HandoffPolicy.lean#L13) (L13)
+- `structure` [HandoffPolicy.Profile](../../../../experiments/continuation-after-handoff/lean/HandoffPolicy.lean#L15) (L15)
+- `def` [HandoffPolicy.worlds](../../../../experiments/continuation-after-handoff/lean/HandoffPolicy.lean#L20) (L20)
+- `def` [HandoffPolicy.probes](../../../../experiments/continuation-after-handoff/lean/HandoffPolicy.lean#L21) (L21)
+- `def` [HandoffPolicy.remedies](../../../../experiments/continuation-after-handoff/lean/HandoffPolicy.lean#L22) (L22)
+- `def` [HandoffPolicy.receipts](../../../../experiments/continuation-after-handoff/lean/HandoffPolicy.lean#L23) (L23)
+- `def` [HandoffPolicy.pricingReceipts](../../../../experiments/continuation-after-handoff/lean/HandoffPolicy.lean#L25) (L25)
+- `def` [HandoffPolicy.inspectReceipt](../../../../experiments/continuation-after-handoff/lean/HandoffPolicy.lean#L28) (L28)
+- `def` [HandoffPolicy.transitions](../../../../experiments/continuation-after-handoff/lean/HandoffPolicy.lean#L35) (L35)
+- `def` [HandoffPolicy.remedyDebit](../../../../experiments/continuation-after-handoff/lean/HandoffPolicy.lean#L38) (L38)
+- `def` [HandoffPolicy.initialDebit](../../../../experiments/continuation-after-handoff/lean/HandoffPolicy.lean#L50) (L50)
+- `def` [HandoffPolicy.policy](../../../../experiments/continuation-after-handoff/lean/HandoffPolicy.lean#L52) (L52)
+- `def` [HandoffPolicy.value](../../../../experiments/continuation-after-handoff/lean/HandoffPolicy.lean#L56) (L56)
+- `def` [HandoffPolicy.cost](../../../../experiments/continuation-after-handoff/lean/HandoffPolicy.lean#L60) (L60)
+
+</details>
+
+<a id="module-667b028bf1ab"></a>
+
+<details>
+<summary>OperationalBound.lean — 13 explicit declarations</summary>
+
+[Source](../../../../experiments/continuation-after-handoff/lean/OperationalBound.lean) · [Package notes](../../../../experiments/README.md)
+
+`experiments/continuation-after-handoff/lean/OperationalBound.lean`
+
+Imports: `Becoming.EndogenousHeadroomDP`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [OperationalBound.covers_max_left](../../../../experiments/continuation-after-handoff/lean/OperationalBound.lean#L31) | 31 |
+| [OperationalBound.covers_max_right](../../../../experiments/continuation-after-handoff/lean/OperationalBound.lean#L37) | 37 |
+| [OperationalBound.stepBelief_covers_entry](../../../../experiments/continuation-after-handoff/lean/OperationalBound.lean#L45) | 45 |
+| [OperationalBound.total_mono](../../../../experiments/continuation-after-handoff/lean/OperationalBound.lean#L96) | 96 |
+| [OperationalBound.execution_cost_bound](../../../../experiments/continuation-after-handoff/lean/OperationalBound.lean#L108) | 108 |
+| [OperationalBound.execution_exists](../../../../experiments/continuation-after-handoff/lean/OperationalBound.lean#L141) | 141 |
+| [OperationalBound.synthesized_operational_bound](../../../../experiments/continuation-after-handoff/lean/OperationalBound.lean#L158) | 158 |
+
+Definitions and types:
+
+- `structure` [OperationalBound.Table](../../../../experiments/continuation-after-handoff/lean/OperationalBound.lean#L14) (L14)
+- `structure` [OperationalBound.Plant](../../../../experiments/continuation-after-handoff/lean/OperationalBound.lean#L23) (L23)
+- `def` [OperationalBound.Covers](../../../../experiments/continuation-after-handoff/lean/OperationalBound.lean#L28) (L28)
+- `structure` [OperationalBound.Coverage](../../../../experiments/continuation-after-handoff/lean/OperationalBound.lean#L75) (L75)
+- `inductive` [OperationalBound.Execution](../../../../experiments/continuation-after-handoff/lean/OperationalBound.lean#L88) (L88)
+- `structure` [OperationalBound.Total](../../../../experiments/continuation-after-handoff/lean/OperationalBound.lean#L137) (L137)
+
+</details>
+
 <a id="module-4f163d2d5ad0"></a>
 
 <details>

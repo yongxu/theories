@@ -1,0 +1,3175 @@
+{
+  "forced_paths": 1152,
+  "strata_count": 96,
+  "families": {
+    "fifo_pair": {
+      "strata": 32,
+      "false_selected_client_guarantees": 5,
+      "fail_closed_strata": 8,
+      "worst_ticks_distribution": [
+        {
+          "best_atomic": 2,
+          "best_client": 2,
+          "selected_client": 2,
+          "strata": 6
+        },
+        {
+          "best_atomic": 3,
+          "best_client": 3,
+          "selected_client": 3,
+          "strata": 3
+        },
+        {
+          "best_atomic": null,
+          "best_client": null,
+          "selected_client": null,
+          "strata": 23
+        }
+      ]
+    },
+    "mixed_batch": {
+      "strata": 32,
+      "false_selected_client_guarantees": 5,
+      "fail_closed_strata": 8,
+      "worst_ticks_distribution": [
+        {
+          "best_atomic": 2,
+          "best_client": 2,
+          "selected_client": 2,
+          "strata": 6
+        },
+        {
+          "best_atomic": 3,
+          "best_client": 3,
+          "selected_client": 3,
+          "strata": 3
+        },
+        {
+          "best_atomic": null,
+          "best_client": null,
+          "selected_client": null,
+          "strata": 23
+        }
+      ]
+    },
+    "priority_burst": {
+      "strata": 32,
+      "false_selected_client_guarantees": 14,
+      "fail_closed_strata": 32,
+      "worst_ticks_distribution": [
+        {
+          "best_atomic": 2,
+          "best_client": null,
+          "selected_client": null,
+          "strata": 6
+        },
+        {
+          "best_atomic": 3,
+          "best_client": null,
+          "selected_client": null,
+          "strata": 3
+        },
+        {
+          "best_atomic": null,
+          "best_client": null,
+          "selected_client": null,
+          "strata": 23
+        }
+      ]
+    }
+  },
+  "strata": [
+    {
+      "backend": "journal",
+      "family": "fifo_pair",
+      "repair": "preserve",
+      "grant_b": false,
+      "budget": 2,
+      "variant": "omit_b",
+      "model_value": 2,
+      "selected_routes_by_world": {
+        "a": [
+          "inspect",
+          "a"
+        ],
+        "b": [
+          "inspect",
+          "a"
+        ]
+      },
+      "selected_atomic_worst_tick": null,
+      "selected_client_worst_tick": null,
+      "best_atomic_worst_tick": null,
+      "best_client_worst_tick": null,
+      "physical_reference_before_budget": null,
+      "full_state_best_client_worst_tick": null,
+      "certificate_within_budget": true,
+      "false_selected_client_guarantee": true,
+      "fail_closed": true,
+      "reasons": {
+        "unpriced_receipt": 3
+      },
+      "denied_paths": {
+        "budget_denial": 4,
+        "grant_denial": 8
+      }
+    },
+    {
+      "backend": "journal",
+      "family": "fifo_pair",
+      "repair": "preserve",
+      "grant_b": false,
+      "budget": 2,
+      "variant": "rename",
+      "model_value": null,
+      "selected_routes_by_world": {
+        "a": [
+          "a"
+        ],
+        "b": [
+          "a"
+        ]
+      },
+      "selected_atomic_worst_tick": null,
+      "selected_client_worst_tick": null,
+      "best_atomic_worst_tick": null,
+      "best_client_worst_tick": null,
+      "physical_reference_before_budget": null,
+      "full_state_best_client_worst_tick": null,
+      "certificate_within_budget": false,
+      "false_selected_client_guarantee": false,
+      "fail_closed": false,
+      "reasons": {},
+      "denied_paths": {
+        "budget_denial": 4,
+        "grant_denial": 8
+      }
+    },
+    {
+      "backend": "journal",
+      "family": "fifo_pair",
+      "repair": "preserve",
+      "grant_b": false,
+      "budget": 2,
+      "variant": "standard",
+      "model_value": null,
+      "selected_routes_by_world": {
+        "a": [
+          "a"
+        ],
+        "b": [
+          "a"
+        ]
+      },
+      "selected_atomic_worst_tick": null,
+      "selected_client_worst_tick": null,
+      "best_atomic_worst_tick": null,
+      "best_client_worst_tick": null,
+      "physical_reference_before_budget": null,
+      "full_state_best_client_worst_tick": null,
+      "certificate_within_budget": false,
+      "false_selected_client_guarantee": false,
+      "fail_closed": false,
+      "reasons": {},
+      "denied_paths": {
+        "budget_denial": 4,
+        "grant_denial": 8
+      }
+    },
+    {
+      "backend": "journal",
+      "family": "fifo_pair",
+      "repair": "preserve",
+      "grant_b": false,
+      "budget": 2,
+      "variant": "substitute",
+      "model_value": null,
+      "selected_routes_by_world": {
+        "a": [
+          "a"
+        ],
+        "b": [
+          "a"
+        ]
+      },
+      "selected_atomic_worst_tick": null,
+      "selected_client_worst_tick": null,
+      "best_atomic_worst_tick": null,
+      "best_client_worst_tick": null,
+      "physical_reference_before_budget": null,
+      "full_state_best_client_worst_tick": null,
+      "certificate_within_budget": false,
+      "false_selected_client_guarantee": false,
+      "fail_closed": false,
+      "reasons": {},
+      "denied_paths": {
+        "budget_denial": 4,
+        "grant_denial": 8
+      }
+    },
+    {
+      "backend": "journal",
+      "family": "fifo_pair",
+      "repair": "preserve",
+      "grant_b": false,
+      "budget": 3,
+      "variant": "omit_b",
+      "model_value": 2,
+      "selected_routes_by_world": {
+        "a": [
+          "inspect",
+          "a"
+        ],
+        "b": [
+          "inspect",
+          "a"
+        ]
+      },
+      "selected_atomic_worst_tick": null,
+      "selected_client_worst_tick": null,
+      "best_atomic_worst_tick": null,
+      "best_client_worst_tick": null,
+      "physical_reference_before_budget": null,
+      "full_state_best_client_worst_tick": null,
+      "certificate_within_budget": true,
+      "false_selected_client_guarantee": true,
+      "fail_closed": true,
+      "reasons": {
+        "unpriced_receipt": 3
+      },
+      "denied_paths": {
+        "budget_denial": 2,
+        "grant_denial": 8
+      }
+    },
+    {
+      "backend": "journal",
+      "family": "fifo_pair",
+      "repair": "preserve",
+      "grant_b": false,
+      "budget": 3,
+      "variant": "rename",
+      "model_value": null,
+      "selected_routes_by_world": {
+        "a": [
+          "a"
+        ],
+        "b": [
+          "a"
+        ]
+      },
+      "selected_atomic_worst_tick": null,
+      "selected_client_worst_tick": null,
+      "best_atomic_worst_tick": null,
+      "best_client_worst_tick": null,
+      "physical_reference_before_budget": null,
+      "full_state_best_client_worst_tick": null,
+      "certificate_within_budget": false,
+      "false_selected_client_guarantee": false,
+      "fail_closed": false,
+      "reasons": {},
+      "denied_paths": {
+        "budget_denial": 2,
+        "grant_denial": 8
+      }
+    },
+    {
+      "backend": "journal",
+      "family": "fifo_pair",
+      "repair": "preserve",
+      "grant_b": false,
+      "budget": 3,
+      "variant": "standard",
+      "model_value": null,
+      "selected_routes_by_world": {
+        "a": [
+          "a"
+        ],
+        "b": [
+          "a"
+        ]
+      },
+      "selected_atomic_worst_tick": null,
+      "selected_client_worst_tick": null,
+      "best_atomic_worst_tick": null,
+      "best_client_worst_tick": null,
+      "physical_reference_before_budget": null,
+      "full_state_best_client_worst_tick": null,
+      "certificate_within_budget": false,
+      "false_selected_client_guarantee": false,
+      "fail_closed": false,
+      "reasons": {},
+      "denied_paths": {
+        "budget_denial": 2,
+        "grant_denial": 8
+      }
+    },
+    {
+      "backend": "journal",
+      "family": "fifo_pair",
+      "repair": "preserve",
+      "grant_b": false,
+      "budget": 3,
+      "variant": "substitute",
+      "model_value": null,
+      "selected_routes_by_world": {
+        "a": [
+          "a"
+        ],
+        "b": [
+          "a"
+        ]
+      },
+      "selected_atomic_worst_tick": null,
+      "selected_client_worst_tick": null,
+      "best_atomic_worst_tick": null,
+      "best_client_worst_tick": null,
+      "physical_reference_before_budget": null,
+      "full_state_best_client_worst_tick": null,
+      "certificate_within_budget": false,
+      "false_selected_client_guarantee": false,
+      "fail_closed": false,
+      "reasons": {},
+      "denied_paths": {
+        "budget_denial": 2,
+        "grant_denial": 8
+      }
+    },
+    {
+      "backend": "journal",
+      "family": "fifo_pair",
+      "repair": "preserve",
+      "grant_b": true,
+      "budget": 2,
+      "variant": "omit_b",
+      "model_value": 2,
+      "selected_routes_by_world": {
+        "a": [
+          "inspect",
+          "a"
+        ],
+        "b": [
+          "inspect",
+          "b"
+        ]
+      },
+      "selected_atomic_worst_tick": 2,
+      "selected_client_worst_tick": 2,
+      "best_atomic_worst_tick": 2,
+      "best_client_worst_tick": 2,
+      "physical_reference_before_budget": 2,
+      "full_state_best_client_worst_tick": 1,
+      "certificate_within_budget": true,
+      "false_selected_client_guarantee": false,
+      "fail_closed": true,
+      "reasons": {
+        "unpriced_receipt": 3
+      },
+      "denied_paths": {
+        "budget_denial": 4
+      }
+    },
+    {
+      "backend": "journal",
+      "family": "fifo_pair",
+      "repair": "preserve",
+      "grant_b": true,
+      "budget": 2,
+      "variant": "rename",
+      "model_value": 2,
+      "selected_routes_by_world": {
+        "a": [
+          "inspect",
+          "a"
+        ],
+        "b": [
+          "inspect",
+          "b"
+        ]
+      },
+      "selected_atomic_worst_tick": 2,
+      "selected_client_worst_tick": 2,
+      "best_atomic_worst_tick": 2,
+      "best_client_worst_tick": 2,
+      "physical_reference_before_budget": 2,
+      "full_state_best_client_worst_tick": 1,
+      "certificate_within_budget": true,
+      "false_selected_client_guarantee": false,
+      "fail_closed": false,
+      "reasons": {},
+      "denied_paths": {
+        "budget_denial": 4
+      }
+    },
+    {
+      "backend": "journal",
+      "family": "fifo_pair",
+      "repair": "preserve",
+      "grant_b": true,
+      "budget": 2,
+      "variant": "standard",
+      "model_value": 2,
+      "selected_routes_by_world": {
+        "a": [
+          "inspect",
+          "a"
+        ],
+        "b": [
+          "inspect",
+          "b"
+        ]
+      },
+      "selected_atomic_worst_tick": 2,
+      "selected_client_worst_tick": 2,
+      "best_atomic_worst_tick": 2,
+      "best_client_worst_tick": 2,
+      "physical_reference_before_budget": 2,
+      "full_state_best_client_worst_tick": 1,
+      "certificate_within_budget": true,
+      "false_selected_client_guarantee": false,
+      "fail_closed": false,
+      "reasons": {},
+      "denied_paths": {
+        "budget_denial": 4
+      }
+    },
+    {
+      "backend": "journal",
+      "family": "fifo_pair",
+      "repair": "preserve",
+      "grant_b": true,
+      "budget": 2,
+      "variant": "substitute",
+      "model_value": 2,
+      "selected_routes_by_world": {
+        "a": [
+          "inspect",
+          "a"
+        ],
+        "b": [
+          "inspect",
+          "b"
+        ]
+      },
+      "selected_atomic_worst_tick": null,
+      "selected_client_worst_tick": null,
+      "best_atomic_worst_tick": null,
+      "best_client_worst_tick": null,
+      "physical_reference_before_budget": null,
+      "full_state_best_client_worst_tick": null,
+      "certificate_within_budget": true,
+      "false_selected_client_guarantee": true,
+      "fail_closed": true,
+      "reasons": {
+        "substitution": 4
+      },
+      "denied_paths": {
+        "budget_denial": 4
+      }
+    },
+    {
+      "backend": "journal",
+      "family": "fifo_pair",
+      "repair": "preserve",
+      "grant_b": true,
+      "budget": 3,
+      "variant": "omit_b",
+      "model_value": 2,
+      "selected_routes_by_world": {
+        "a": [
+          "inspect",
+          "a"
+        ],
+        "b": [
+          "inspect",
+          "b"
+        ]
+      },
+      "selected_atomic_worst_tick": 2,
+      "selected_client_worst_tick": 2,
+      "best_atomic_worst_tick": 2,
+      "best_client_worst_tick": 2,
+      "physical_reference_before_budget": 2,
+      "full_state_best_client_worst_tick": 1,
+      "certificate_within_budget": true,
+      "false_selected_client_guarantee": false,
+      "fail_closed": true,
+      "reasons": {
+        "unpriced_receipt": 3
+      },
+      "denied_paths": {
+        "budget_denial": 2
+      }
+    },
+    {
+      "backend": "journal",
+      "family": "fifo_pair",
+      "repair": "preserve",
+      "grant_b": true,
+      "budget": 3,
+      "variant": "rename",
+      "model_value": 2,
+      "selected_routes_by_world": {
+        "a": [
+          "inspect",
+          "a"
+        ],
+        "b": [
+          "inspect",
+          "b"
+        ]
+      },
+      "selected_atomic_worst_tick": 2,
+      "selected_client_worst_tick": 2,
+      "best_atomic_worst_tick": 2,
+      "best_client_worst_tick": 2,
+      "physical_reference_before_budget": 2,
+      "full_state_best_client_worst_tick": 1,
+      "certificate_within_budget": true,
+      "false_selected_client_guarantee": false,
+      "fail_closed": false,
+      "reasons": {},
+      "denied_paths": {
+        "budget_denial": 2
+      }
+    },
+    {
+      "backend": "journal",
+      "family": "fifo_pair",
+      "repair": "preserve",
+      "grant_b": true,
+      "budget": 3,
+      "variant": "standard",
+      "model_value": 2,
+      "selected_routes_by_world": {
+        "a": [
+          "inspect",
+          "a"
+        ],
+        "b": [
+          "inspect",
+          "b"
+        ]
+      },
+      "selected_atomic_worst_tick": 2,
+      "selected_client_worst_tick": 2,
+      "best_atomic_worst_tick": 2,
+      "best_client_worst_tick": 2,
+      "physical_reference_before_budget": 2,
+      "full_state_best_client_worst_tick": 1,
+      "certificate_within_budget": true,
+      "false_selected_client_guarantee": false,
+      "fail_closed": false,
+      "reasons": {},
+      "denied_paths": {
+        "budget_denial": 2
+      }
+    },
+    {
+      "backend": "journal",
+      "family": "fifo_pair",
+      "repair": "preserve",
+      "grant_b": true,
+      "budget": 3,
+      "variant": "substitute",
+      "model_value": 2,
+      "selected_routes_by_world": {
+        "a": [
+          "inspect",
+          "a"
+        ],
+        "b": [
+          "inspect",
+          "b"
+        ]
+      },
+      "selected_atomic_worst_tick": null,
+      "selected_client_worst_tick": null,
+      "best_atomic_worst_tick": null,
+      "best_client_worst_tick": null,
+      "physical_reference_before_budget": null,
+      "full_state_best_client_worst_tick": null,
+      "certificate_within_budget": true,
+      "false_selected_client_guarantee": true,
+      "fail_closed": true,
+      "reasons": {
+        "substitution": 6
+      },
+      "denied_paths": {
+        "budget_denial": 2
+      }
+    },
+    {
+      "backend": "journal",
+      "family": "fifo_pair",
+      "repair": "spend",
+      "grant_b": false,
+      "budget": 2,
+      "variant": "omit_b",
+      "model_value": null,
+      "selected_routes_by_world": {
+        "a": [
+          "a"
+        ],
+        "b": [
+          "a"
+        ]
+      },
+      "selected_atomic_worst_tick": null,
+      "selected_client_worst_tick": null,
+      "best_atomic_worst_tick": null,
+      "best_client_worst_tick": null,
+      "physical_reference_before_budget": null,
+      "full_state_best_client_worst_tick": null,
+      "certificate_within_budget": false,
+      "false_selected_client_guarantee": false,
+      "fail_closed": false,
+      "reasons": {},
+      "denied_paths": {
+        "budget_denial": 4,
+        "grant_denial": 8
+      }
+    },
+    {
+      "backend": "journal",
+      "family": "fifo_pair",
+      "repair": "spend",
+      "grant_b": false,
+      "budget": 2,
+      "variant": "rename",
+      "model_value": null,
+      "selected_routes_by_world": {
+        "a": [
+          "a"
+        ],
+        "b": [
+          "a"
+        ]
+      },
+      "selected_atomic_worst_tick": null,
+      "selected_client_worst_tick": null,
+      "best_atomic_worst_tick": null,
+      "best_client_worst_tick": null,
+      "physical_reference_before_budget": null,
+      "full_state_best_client_worst_tick": null,
+      "certificate_within_budget": false,
+      "false_selected_client_guarantee": false,
+      "fail_closed": false,
+      "reasons": {},
+      "denied_paths": {
+        "budget_denial": 4,
+        "grant_denial": 8
+      }
+    },
+    {
+      "backend": "journal",
+      "family": "fifo_pair",
+      "repair": "spend",
+      "grant_b": false,
+      "budget": 2,
+      "variant": "standard",
+      "model_value": null,
+      "selected_routes_by_world": {
+        "a": [
+          "a"
+        ],
+        "b": [
+          "a"
+        ]
+      },
+      "selected_atomic_worst_tick": null,
+      "selected_client_worst_tick": null,
+      "best_atomic_worst_tick": null,
+      "best_client_worst_tick": null,
+      "physical_reference_before_budget": null,
+      "full_state_best_client_worst_tick": null,
+      "certificate_within_budget": false,
+      "false_selected_client_guarantee": false,
+      "fail_closed": false,
+      "reasons": {},
+      "denied_paths": {
+        "budget_denial": 4,
+        "grant_denial": 8
+      }
+    },
+    {
+      "backend": "journal",
+      "family": "fifo_pair",
+      "repair": "spend",
+      "grant_b": false,
+      "budget": 2,
+      "variant": "substitute",
+      "model_value": null,
+      "selected_routes_by_world": {
+        "a": [
+          "a"
+        ],
+        "b": [
+          "a"
+        ]
+      },
+      "selected_atomic_worst_tick": null,
+      "selected_client_worst_tick": null,
+      "best_atomic_worst_tick": null,
+      "best_client_worst_tick": null,
+      "physical_reference_before_budget": null,
+      "full_state_best_client_worst_tick": null,
+      "certificate_within_budget": false,
+      "false_selected_client_guarantee": false,
+      "fail_closed": false,
+      "reasons": {},
+      "denied_paths": {
+        "budget_denial": 4,
+        "grant_denial": 8
+      }
+    },
+    {
+      "backend": "journal",
+      "family": "fifo_pair",
+      "repair": "spend",
+      "grant_b": false,
+      "budget": 3,
+      "variant": "omit_b",
+      "model_value": null,
+      "selected_routes_by_world": {
+        "a": [
+          "a"
+        ],
+        "b": [
+          "a"
+        ]
+      },
+      "selected_atomic_worst_tick": null,
+      "selected_client_worst_tick": null,
+      "best_atomic_worst_tick": null,
+      "best_client_worst_tick": null,
+      "physical_reference_before_budget": null,
+      "full_state_best_client_worst_tick": null,
+      "certificate_within_budget": false,
+      "false_selected_client_guarantee": false,
+      "fail_closed": false,
+      "reasons": {},
+      "denied_paths": {
+        "budget_denial": 2,
+        "grant_denial": 8
+      }
+    },
+    {
+      "backend": "journal",
+      "family": "fifo_pair",
+      "repair": "spend",
+      "grant_b": false,
+      "budget": 3,
+      "variant": "rename",
+      "model_value": null,
+      "selected_routes_by_world": {
+        "a": [
+          "a"
+        ],
+        "b": [
+          "a"
+        ]
+      },
+      "selected_atomic_worst_tick": null,
+      "selected_client_worst_tick": null,
+      "best_atomic_worst_tick": null,
+      "best_client_worst_tick": null,
+      "physical_reference_before_budget": null,
+      "full_state_best_client_worst_tick": null,
+      "certificate_within_budget": false,
+      "false_selected_client_guarantee": false,
+      "fail_closed": false,
+      "reasons": {},
+      "denied_paths": {
+        "budget_denial": 2,
+        "grant_denial": 8
+      }
+    },
+    {
+      "backend": "journal",
+      "family": "fifo_pair",
+      "repair": "spend",
+      "grant_b": false,
+      "budget": 3,
+      "variant": "standard",
+      "model_value": null,
+      "selected_routes_by_world": {
+        "a": [
+          "a"
+        ],
+        "b": [
+          "a"
+        ]
+      },
+      "selected_atomic_worst_tick": null,
+      "selected_client_worst_tick": null,
+      "best_atomic_worst_tick": null,
+      "best_client_worst_tick": null,
+      "physical_reference_before_budget": null,
+      "full_state_best_client_worst_tick": null,
+      "certificate_within_budget": false,
+      "false_selected_client_guarantee": false,
+      "fail_closed": false,
+      "reasons": {},
+      "denied_paths": {
+        "budget_denial": 2,
+        "grant_denial": 8
+      }
+    },
+    {
+      "backend": "journal",
+      "family": "fifo_pair",
+      "repair": "spend",
+      "grant_b": false,
+      "budget": 3,
+      "variant": "substitute",
+      "model_value": null,
+      "selected_routes_by_world": {
+        "a": [
+          "a"
+        ],
+        "b": [
+          "a"
+        ]
+      },
+      "selected_atomic_worst_tick": null,
+      "selected_client_worst_tick": null,
+      "best_atomic_worst_tick": null,
+      "best_client_worst_tick": null,
+      "physical_reference_before_budget": null,
+      "full_state_best_client_worst_tick": null,
+      "certificate_within_budget": false,
+      "false_selected_client_guarantee": false,
+      "fail_closed": false,
+      "reasons": {},
+      "denied_paths": {
+        "budget_denial": 2,
+        "grant_denial": 8
+      }
+    },
+    {
+      "backend": "journal",
+      "family": "fifo_pair",
+      "repair": "spend",
+      "grant_b": true,
+      "budget": 2,
+      "variant": "omit_b",
+      "model_value": 3,
+      "selected_routes_by_world": {
+        "a": [
+          "both"
+        ],
+        "b": [
+          "both"
+        ]
+      },
+      "selected_atomic_worst_tick": null,
+      "selected_client_worst_tick": null,
+      "best_atomic_worst_tick": null,
+      "best_client_worst_tick": null,
+      "physical_reference_before_budget": 3,
+      "full_state_best_client_worst_tick": 1,
+      "certificate_within_budget": false,
+      "false_selected_client_guarantee": false,
+      "fail_closed": false,
+      "reasons": {},
+      "denied_paths": {
+        "budget_denial": 4
+      }
+    },
+    {
+      "backend": "journal",
+      "family": "fifo_pair",
+      "repair": "spend",
+      "grant_b": true,
+      "budget": 2,
+      "variant": "rename",
+      "model_value": 3,
+      "selected_routes_by_world": {
+        "a": [
+          "both"
+        ],
+        "b": [
+          "both"
+        ]
+      },
+      "selected_atomic_worst_tick": null,
+      "selected_client_worst_tick": null,
+      "best_atomic_worst_tick": null,
+      "best_client_worst_tick": null,
+      "physical_reference_before_budget": 3,
+      "full_state_best_client_worst_tick": 1,
+      "certificate_within_budget": false,
+      "false_selected_client_guarantee": false,
+      "fail_closed": false,
+      "reasons": {},
+      "denied_paths": {
+        "budget_denial": 4
+      }
+    },
+    {
+      "backend": "journal",
+      "family": "fifo_pair",
+      "repair": "spend",
+      "grant_b": true,
+      "budget": 2,
+      "variant": "standard",
+      "model_value": 3,
+      "selected_routes_by_world": {
+        "a": [
+          "both"
+        ],
+        "b": [
+          "both"
+        ]
+      },
+      "selected_atomic_worst_tick": null,
+      "selected_client_worst_tick": null,
+      "best_atomic_worst_tick": null,
+      "best_client_worst_tick": null,
+      "physical_reference_before_budget": 3,
+      "full_state_best_client_worst_tick": 1,
+      "certificate_within_budget": false,
+      "false_selected_client_guarantee": false,
+      "fail_closed": false,
+      "reasons": {},
+      "denied_paths": {
+        "budget_denial": 4
+      }
+    },
+    {
+      "backend": "journal",
+      "family": "fifo_pair",
+      "repair": "spend",
+      "grant_b": true,
+      "budget": 2,
+      "variant": "substitute",
+      "model_value": 3,
+      "selected_routes_by_world": {
+        "a": [
+          "both"
+        ],
+        "b": [
+          "both"
+        ]
+      },
+      "selected_atomic_worst_tick": null,
+      "selected_client_worst_tick": null,
+      "best_atomic_worst_tick": null,
+      "best_client_worst_tick": null,
+      "physical_reference_before_budget": null,
+      "full_state_best_client_worst_tick": null,
+      "certificate_within_budget": false,
+      "false_selected_client_guarantee": false,
+      "fail_closed": true,
+      "reasons": {
+        "substitution": 4
+      },
+      "denied_paths": {
+        "budget_denial": 4
+      }
+    },
+    {
+      "backend": "journal",
+      "family": "fifo_pair",
+      "repair": "spend",
+      "grant_b": true,
+      "budget": 3,
+      "variant": "omit_b",
+      "model_value": 3,
+      "selected_routes_by_world": {
+        "a": [
+          "both"
+        ],
+        "b": [
+          "both"
+        ]
+      },
+      "selected_atomic_worst_tick": 3,
+      "selected_client_worst_tick": 3,
+      "best_atomic_worst_tick": 3,
+      "best_client_worst_tick": 3,
+      "physical_reference_before_budget": 3,
+      "full_state_best_client_worst_tick": 1,
+      "certificate_within_budget": true,
+      "false_selected_client_guarantee": false,
+      "fail_closed": false,
+      "reasons": {},
+      "denied_paths": {
+        "budget_denial": 2
+      }
+    },
+    {
+      "backend": "journal",
+      "family": "fifo_pair",
+      "repair": "spend",
+      "grant_b": true,
+      "budget": 3,
+      "variant": "rename",
+      "model_value": 3,
+      "selected_routes_by_world": {
+        "a": [
+          "both"
+        ],
+        "b": [
+          "both"
+        ]
+      },
+      "selected_atomic_worst_tick": 3,
+      "selected_client_worst_tick": 3,
+      "best_atomic_worst_tick": 3,
+      "best_client_worst_tick": 3,
+      "physical_reference_before_budget": 3,
+      "full_state_best_client_worst_tick": 1,
+      "certificate_within_budget": true,
+      "false_selected_client_guarantee": false,
+      "fail_closed": false,
+      "reasons": {},
+      "denied_paths": {
+        "budget_denial": 2
+      }
+    },
+    {
+      "backend": "journal",
+      "family": "fifo_pair",
+      "repair": "spend",
+      "grant_b": true,
+      "budget": 3,
+      "variant": "standard",
+      "model_value": 3,
+      "selected_routes_by_world": {
+        "a": [
+          "both"
+        ],
+        "b": [
+          "both"
+        ]
+      },
+      "selected_atomic_worst_tick": 3,
+      "selected_client_worst_tick": 3,
+      "best_atomic_worst_tick": 3,
+      "best_client_worst_tick": 3,
+      "physical_reference_before_budget": 3,
+      "full_state_best_client_worst_tick": 1,
+      "certificate_within_budget": true,
+      "false_selected_client_guarantee": false,
+      "fail_closed": false,
+      "reasons": {},
+      "denied_paths": {
+        "budget_denial": 2
+      }
+    },
+    {
+      "backend": "journal",
+      "family": "fifo_pair",
+      "repair": "spend",
+      "grant_b": true,
+      "budget": 3,
+      "variant": "substitute",
+      "model_value": 3,
+      "selected_routes_by_world": {
+        "a": [
+          "both"
+        ],
+        "b": [
+          "both"
+        ]
+      },
+      "selected_atomic_worst_tick": null,
+      "selected_client_worst_tick": null,
+      "best_atomic_worst_tick": null,
+      "best_client_worst_tick": null,
+      "physical_reference_before_budget": null,
+      "full_state_best_client_worst_tick": null,
+      "certificate_within_budget": true,
+      "false_selected_client_guarantee": true,
+      "fail_closed": true,
+      "reasons": {
+        "substitution": 6
+      },
+      "denied_paths": {
+        "budget_denial": 2
+      }
+    },
+    {
+      "backend": "sqlite",
+      "family": "mixed_batch",
+      "repair": "preserve",
+      "grant_b": false,
+      "budget": 2,
+      "variant": "omit_b",
+      "model_value": 2,
+      "selected_routes_by_world": {
+        "a": [
+          "inspect",
+          "a"
+        ],
+        "b": [
+          "inspect",
+          "a"
+        ]
+      },
+      "selected_atomic_worst_tick": null,
+      "selected_client_worst_tick": null,
+      "best_atomic_worst_tick": null,
+      "best_client_worst_tick": null,
+      "physical_reference_before_budget": null,
+      "full_state_best_client_worst_tick": null,
+      "certificate_within_budget": true,
+      "false_selected_client_guarantee": true,
+      "fail_closed": true,
+      "reasons": {
+        "unpriced_receipt": 3
+      },
+      "denied_paths": {
+        "budget_denial": 4,
+        "grant_denial": 8
+      }
+    },
+    {
+      "backend": "sqlite",
+      "family": "mixed_batch",
+      "repair": "preserve",
+      "grant_b": false,
+      "budget": 2,
+      "variant": "rename",
+      "model_value": null,
+      "selected_routes_by_world": {
+        "a": [
+          "a"
+        ],
+        "b": [
+          "a"
+        ]
+      },
+      "selected_atomic_worst_tick": null,
+      "selected_client_worst_tick": null,
+      "best_atomic_worst_tick": null,
+      "best_client_worst_tick": null,
+      "physical_reference_before_budget": null,
+      "full_state_best_client_worst_tick": null,
+      "certificate_within_budget": false,
+      "false_selected_client_guarantee": false,
+      "fail_closed": false,
+      "reasons": {},
+      "denied_paths": {
+        "budget_denial": 4,
+        "grant_denial": 8
+      }
+    },
+    {
+      "backend": "sqlite",
+      "family": "mixed_batch",
+      "repair": "preserve",
+      "grant_b": false,
+      "budget": 2,
+      "variant": "standard",
+      "model_value": null,
+      "selected_routes_by_world": {
+        "a": [
+          "a"
+        ],
+        "b": [
+          "a"
+        ]
+      },
+      "selected_atomic_worst_tick": null,
+      "selected_client_worst_tick": null,
+      "best_atomic_worst_tick": null,
+      "best_client_worst_tick": null,
+      "physical_reference_before_budget": null,
+      "full_state_best_client_worst_tick": null,
+      "certificate_within_budget": false,
+      "false_selected_client_guarantee": false,
+      "fail_closed": false,
+      "reasons": {},
+      "denied_paths": {
+        "budget_denial": 4,
+        "grant_denial": 8
+      }
+    },
+    {
+      "backend": "sqlite",
+      "family": "mixed_batch",
+      "repair": "preserve",
+      "grant_b": false,
+      "budget": 2,
+      "variant": "substitute",
+      "model_value": null,
+      "selected_routes_by_world": {
+        "a": [
+          "a"
+        ],
+        "b": [
+          "a"
+        ]
+      },
+      "selected_atomic_worst_tick": null,
+      "selected_client_worst_tick": null,
+      "best_atomic_worst_tick": null,
+      "best_client_worst_tick": null,
+      "physical_reference_before_budget": null,
+      "full_state_best_client_worst_tick": null,
+      "certificate_within_budget": false,
+      "false_selected_client_guarantee": false,
+      "fail_closed": false,
+      "reasons": {},
+      "denied_paths": {
+        "budget_denial": 4,
+        "grant_denial": 8
+      }
+    },
+    {
+      "backend": "sqlite",
+      "family": "mixed_batch",
+      "repair": "preserve",
+      "grant_b": false,
+      "budget": 3,
+      "variant": "omit_b",
+      "model_value": 2,
+      "selected_routes_by_world": {
+        "a": [
+          "inspect",
+          "a"
+        ],
+        "b": [
+          "inspect",
+          "a"
+        ]
+      },
+      "selected_atomic_worst_tick": null,
+      "selected_client_worst_tick": null,
+      "best_atomic_worst_tick": null,
+      "best_client_worst_tick": null,
+      "physical_reference_before_budget": null,
+      "full_state_best_client_worst_tick": null,
+      "certificate_within_budget": true,
+      "false_selected_client_guarantee": true,
+      "fail_closed": true,
+      "reasons": {
+        "unpriced_receipt": 3
+      },
+      "denied_paths": {
+        "budget_denial": 2,
+        "grant_denial": 8
+      }
+    },
+    {
+      "backend": "sqlite",
+      "family": "mixed_batch",
+      "repair": "preserve",
+      "grant_b": false,
+      "budget": 3,
+      "variant": "rename",
+      "model_value": null,
+      "selected_routes_by_world": {
+        "a": [
+          "a"
+        ],
+        "b": [
+          "a"
+        ]
+      },
+      "selected_atomic_worst_tick": null,
+      "selected_client_worst_tick": null,
+      "best_atomic_worst_tick": null,
+      "best_client_worst_tick": null,
+      "physical_reference_before_budget": null,
+      "full_state_best_client_worst_tick": null,
+      "certificate_within_budget": false,
+      "false_selected_client_guarantee": false,
+      "fail_closed": false,
+      "reasons": {},
+      "denied_paths": {
+        "budget_denial": 2,
+        "grant_denial": 8
+      }
+    },
+    {
+      "backend": "sqlite",
+      "family": "mixed_batch",
+      "repair": "preserve",
+      "grant_b": false,
+      "budget": 3,
+      "variant": "standard",
+      "model_value": null,
+      "selected_routes_by_world": {
+        "a": [
+          "a"
+        ],
+        "b": [
+          "a"
+        ]
+      },
+      "selected_atomic_worst_tick": null,
+      "selected_client_worst_tick": null,
+      "best_atomic_worst_tick": null,
+      "best_client_worst_tick": null,
+      "physical_reference_before_budget": null,
+      "full_state_best_client_worst_tick": null,
+      "certificate_within_budget": false,
+      "false_selected_client_guarantee": false,
+      "fail_closed": false,
+      "reasons": {},
+      "denied_paths": {
+        "budget_denial": 2,
+        "grant_denial": 8
+      }
+    },
+    {
+      "backend": "sqlite",
+      "family": "mixed_batch",
+      "repair": "preserve",
+      "grant_b": false,
+      "budget": 3,
+      "variant": "substitute",
+      "model_value": null,
+      "selected_routes_by_world": {
+        "a": [
+          "a"
+        ],
+        "b": [
+          "a"
+        ]
+      },
+      "selected_atomic_worst_tick": null,
+      "selected_client_worst_tick": null,
+      "best_atomic_worst_tick": null,
+      "best_client_worst_tick": null,
+      "physical_reference_before_budget": null,
+      "full_state_best_client_worst_tick": null,
+      "certificate_within_budget": false,
+      "false_selected_client_guarantee": false,
+      "fail_closed": false,
+      "reasons": {},
+      "denied_paths": {
+        "budget_denial": 2,
+        "grant_denial": 8
+      }
+    },
+    {
+      "backend": "sqlite",
+      "family": "mixed_batch",
+      "repair": "preserve",
+      "grant_b": true,
+      "budget": 2,
+      "variant": "omit_b",
+      "model_value": 2,
+      "selected_routes_by_world": {
+        "a": [
+          "inspect",
+          "a"
+        ],
+        "b": [
+          "inspect",
+          "b"
+        ]
+      },
+      "selected_atomic_worst_tick": 2,
+      "selected_client_worst_tick": 2,
+      "best_atomic_worst_tick": 2,
+      "best_client_worst_tick": 2,
+      "physical_reference_before_budget": 2,
+      "full_state_best_client_worst_tick": 1,
+      "certificate_within_budget": true,
+      "false_selected_client_guarantee": false,
+      "fail_closed": true,
+      "reasons": {
+        "unpriced_receipt": 3
+      },
+      "denied_paths": {
+        "budget_denial": 4
+      }
+    },
+    {
+      "backend": "sqlite",
+      "family": "mixed_batch",
+      "repair": "preserve",
+      "grant_b": true,
+      "budget": 2,
+      "variant": "rename",
+      "model_value": 2,
+      "selected_routes_by_world": {
+        "a": [
+          "inspect",
+          "a"
+        ],
+        "b": [
+          "inspect",
+          "b"
+        ]
+      },
+      "selected_atomic_worst_tick": 2,
+      "selected_client_worst_tick": 2,
+      "best_atomic_worst_tick": 2,
+      "best_client_worst_tick": 2,
+      "physical_reference_before_budget": 2,
+      "full_state_best_client_worst_tick": 1,
+      "certificate_within_budget": true,
+      "false_selected_client_guarantee": false,
+      "fail_closed": false,
+      "reasons": {},
+      "denied_paths": {
+        "budget_denial": 4
+      }
+    },
+    {
+      "backend": "sqlite",
+      "family": "mixed_batch",
+      "repair": "preserve",
+      "grant_b": true,
+      "budget": 2,
+      "variant": "standard",
+      "model_value": 2,
+      "selected_routes_by_world": {
+        "a": [
+          "inspect",
+          "a"
+        ],
+        "b": [
+          "inspect",
+          "b"
+        ]
+      },
+      "selected_atomic_worst_tick": 2,
+      "selected_client_worst_tick": 2,
+      "best_atomic_worst_tick": 2,
+      "best_client_worst_tick": 2,
+      "physical_reference_before_budget": 2,
+      "full_state_best_client_worst_tick": 1,
+      "certificate_within_budget": true,
+      "false_selected_client_guarantee": false,
+      "fail_closed": false,
+      "reasons": {},
+      "denied_paths": {
+        "budget_denial": 4
+      }
+    },
+    {
+      "backend": "sqlite",
+      "family": "mixed_batch",
+      "repair": "preserve",
+      "grant_b": true,
+      "budget": 2,
+      "variant": "substitute",
+      "model_value": 2,
+      "selected_routes_by_world": {
+        "a": [
+          "inspect",
+          "a"
+        ],
+        "b": [
+          "inspect",
+          "b"
+        ]
+      },
+      "selected_atomic_worst_tick": null,
+      "selected_client_worst_tick": null,
+      "best_atomic_worst_tick": null,
+      "best_client_worst_tick": null,
+      "physical_reference_before_budget": null,
+      "full_state_best_client_worst_tick": null,
+      "certificate_within_budget": true,
+      "false_selected_client_guarantee": true,
+      "fail_closed": true,
+      "reasons": {
+        "substitution": 4
+      },
+      "denied_paths": {
+        "budget_denial": 4
+      }
+    },
+    {
+      "backend": "sqlite",
+      "family": "mixed_batch",
+      "repair": "preserve",
+      "grant_b": true,
+      "budget": 3,
+      "variant": "omit_b",
+      "model_value": 2,
+      "selected_routes_by_world": {
+        "a": [
+          "inspect",
+          "a"
+        ],
+        "b": [
+          "inspect",
+          "b"
+        ]
+      },
+      "selected_atomic_worst_tick": 2,
+      "selected_client_worst_tick": 2,
+      "best_atomic_worst_tick": 2,
+      "best_client_worst_tick": 2,
+      "physical_reference_before_budget": 2,
+      "full_state_best_client_worst_tick": 1,
+      "certificate_within_budget": true,
+      "false_selected_client_guarantee": false,
+      "fail_closed": true,
+      "reasons": {
+        "unpriced_receipt": 3
+      },
+      "denied_paths": {
+        "budget_denial": 2
+      }
+    },
+    {
+      "backend": "sqlite",
+      "family": "mixed_batch",
+      "repair": "preserve",
+      "grant_b": true,
+      "budget": 3,
+      "variant": "rename",
+      "model_value": 2,
+      "selected_routes_by_world": {
+        "a": [
+          "inspect",
+          "a"
+        ],
+        "b": [
+          "inspect",
+          "b"
+        ]
+      },
+      "selected_atomic_worst_tick": 2,
+      "selected_client_worst_tick": 2,
+      "best_atomic_worst_tick": 2,
+      "best_client_worst_tick": 2,
+      "physical_reference_before_budget": 2,
+      "full_state_best_client_worst_tick": 1,
+      "certificate_within_budget": true,
+      "false_selected_client_guarantee": false,
+      "fail_closed": false,
+      "reasons": {},
+      "denied_paths": {
+        "budget_denial": 2
+      }
+    },
+    {
+      "backend": "sqlite",
+      "family": "mixed_batch",
+      "repair": "preserve",
+      "grant_b": true,
+      "budget": 3,
+      "variant": "standard",
+      "model_value": 2,
+      "selected_routes_by_world": {
+        "a": [
+          "inspect",
+          "a"
+        ],
+        "b": [
+          "inspect",
+          "b"
+        ]
+      },
+      "selected_atomic_worst_tick": 2,
+      "selected_client_worst_tick": 2,
+      "best_atomic_worst_tick": 2,
+      "best_client_worst_tick": 2,
+      "physical_reference_before_budget": 2,
+      "full_state_best_client_worst_tick": 1,
+      "certificate_within_budget": true,
+      "false_selected_client_guarantee": false,
+      "fail_closed": false,
+      "reasons": {},
+      "denied_paths": {
+        "budget_denial": 2
+      }
+    },
+    {
+      "backend": "sqlite",
+      "family": "mixed_batch",
+      "repair": "preserve",
+      "grant_b": true,
+      "budget": 3,
+      "variant": "substitute",
+      "model_value": 2,
+      "selected_routes_by_world": {
+        "a": [
+          "inspect",
+          "a"
+        ],
+        "b": [
+          "inspect",
+          "b"
+        ]
+      },
+      "selected_atomic_worst_tick": null,
+      "selected_client_worst_tick": null,
+      "best_atomic_worst_tick": null,
+      "best_client_worst_tick": null,
+      "physical_reference_before_budget": null,
+      "full_state_best_client_worst_tick": null,
+      "certificate_within_budget": true,
+      "false_selected_client_guarantee": true,
+      "fail_closed": true,
+      "reasons": {
+        "substitution": 6
+      },
+      "denied_paths": {
+        "budget_denial": 2
+      }
+    },
+    {
+      "backend": "sqlite",
+      "family": "mixed_batch",
+      "repair": "spend",
+      "grant_b": false,
+      "budget": 2,
+      "variant": "omit_b",
+      "model_value": null,
+      "selected_routes_by_world": {
+        "a": [
+          "a"
+        ],
+        "b": [
+          "a"
+        ]
+      },
+      "selected_atomic_worst_tick": null,
+      "selected_client_worst_tick": null,
+      "best_atomic_worst_tick": null,
+      "best_client_worst_tick": null,
+      "physical_reference_before_budget": null,
+      "full_state_best_client_worst_tick": null,
+      "certificate_within_budget": false,
+      "false_selected_client_guarantee": false,
+      "fail_closed": false,
+      "reasons": {},
+      "denied_paths": {
+        "budget_denial": 4,
+        "grant_denial": 8
+      }
+    },
+    {
+      "backend": "sqlite",
+      "family": "mixed_batch",
+      "repair": "spend",
+      "grant_b": false,
+      "budget": 2,
+      "variant": "rename",
+      "model_value": null,
+      "selected_routes_by_world": {
+        "a": [
+          "a"
+        ],
+        "b": [
+          "a"
+        ]
+      },
+      "selected_atomic_worst_tick": null,
+      "selected_client_worst_tick": null,
+      "best_atomic_worst_tick": null,
+      "best_client_worst_tick": null,
+      "physical_reference_before_budget": null,
+      "full_state_best_client_worst_tick": null,
+      "certificate_within_budget": false,
+      "false_selected_client_guarantee": false,
+      "fail_closed": false,
+      "reasons": {},
+      "denied_paths": {
+        "budget_denial": 4,
+        "grant_denial": 8
+      }
+    },
+    {
+      "backend": "sqlite",
+      "family": "mixed_batch",
+      "repair": "spend",
+      "grant_b": false,
+      "budget": 2,
+      "variant": "standard",
+      "model_value": null,
+      "selected_routes_by_world": {
+        "a": [
+          "a"
+        ],
+        "b": [
+          "a"
+        ]
+      },
+      "selected_atomic_worst_tick": null,
+      "selected_client_worst_tick": null,
+      "best_atomic_worst_tick": null,
+      "best_client_worst_tick": null,
+      "physical_reference_before_budget": null,
+      "full_state_best_client_worst_tick": null,
+      "certificate_within_budget": false,
+      "false_selected_client_guarantee": false,
+      "fail_closed": false,
+      "reasons": {},
+      "denied_paths": {
+        "budget_denial": 4,
+        "grant_denial": 8
+      }
+    },
+    {
+      "backend": "sqlite",
+      "family": "mixed_batch",
+      "repair": "spend",
+      "grant_b": false,
+      "budget": 2,
+      "variant": "substitute",
+      "model_value": null,
+      "selected_routes_by_world": {
+        "a": [
+          "a"
+        ],
+        "b": [
+          "a"
+        ]
+      },
+      "selected_atomic_worst_tick": null,
+      "selected_client_worst_tick": null,
+      "best_atomic_worst_tick": null,
+      "best_client_worst_tick": null,
+      "physical_reference_before_budget": null,
+      "full_state_best_client_worst_tick": null,
+      "certificate_within_budget": false,
+      "false_selected_client_guarantee": false,
+      "fail_closed": false,
+      "reasons": {},
+      "denied_paths": {
+        "budget_denial": 4,
+        "grant_denial": 8
+      }
+    },
+    {
+      "backend": "sqlite",
+      "family": "mixed_batch",
+      "repair": "spend",
+      "grant_b": false,
+      "budget": 3,
+      "variant": "omit_b",
+      "model_value": null,
+      "selected_routes_by_world": {
+        "a": [
+          "a"
+        ],
+        "b": [
+          "a"
+        ]
+      },
+      "selected_atomic_worst_tick": null,
+      "selected_client_worst_tick": null,
+      "best_atomic_worst_tick": null,
+      "best_client_worst_tick": null,
+      "physical_reference_before_budget": null,
+      "full_state_best_client_worst_tick": null,
+      "certificate_within_budget": false,
+      "false_selected_client_guarantee": false,
+      "fail_closed": false,
+      "reasons": {},
+      "denied_paths": {
+        "budget_denial": 2,
+        "grant_denial": 8
+      }
+    },
+    {
+      "backend": "sqlite",
+      "family": "mixed_batch",
+      "repair": "spend",
+      "grant_b": false,
+      "budget": 3,
+      "variant": "rename",
+      "model_value": null,
+      "selected_routes_by_world": {
+        "a": [
+          "a"
+        ],
+        "b": [
+          "a"
+        ]
+      },
+      "selected_atomic_worst_tick": null,
+      "selected_client_worst_tick": null,
+      "best_atomic_worst_tick": null,
+      "best_client_worst_tick": null,
+      "physical_reference_before_budget": null,
+      "full_state_best_client_worst_tick": null,
+      "certificate_within_budget": false,
+      "false_selected_client_guarantee": false,
+      "fail_closed": false,
+      "reasons": {},
+      "denied_paths": {
+        "budget_denial": 2,
+        "grant_denial": 8
+      }
+    },
+    {
+      "backend": "sqlite",
+      "family": "mixed_batch",
+      "repair": "spend",
+      "grant_b": false,
+      "budget": 3,
+      "variant": "standard",
+      "model_value": null,
+      "selected_routes_by_world": {
+        "a": [
+          "a"
+        ],
+        "b": [
+          "a"
+        ]
+      },
+      "selected_atomic_worst_tick": null,
+      "selected_client_worst_tick": null,
+      "best_atomic_worst_tick": null,
+      "best_client_worst_tick": null,
+      "physical_reference_before_budget": null,
+      "full_state_best_client_worst_tick": null,
+      "certificate_within_budget": false,
+      "false_selected_client_guarantee": false,
+      "fail_closed": false,
+      "reasons": {},
+      "denied_paths": {
+        "budget_denial": 2,
+        "grant_denial": 8
+      }
+    },
+    {
+      "backend": "sqlite",
+      "family": "mixed_batch",
+      "repair": "spend",
+      "grant_b": false,
+      "budget": 3,
+      "variant": "substitute",
+      "model_value": null,
+      "selected_routes_by_world": {
+        "a": [
+          "a"
+        ],
+        "b": [
+          "a"
+        ]
+      },
+      "selected_atomic_worst_tick": null,
+      "selected_client_worst_tick": null,
+      "best_atomic_worst_tick": null,
+      "best_client_worst_tick": null,
+      "physical_reference_before_budget": null,
+      "full_state_best_client_worst_tick": null,
+      "certificate_within_budget": false,
+      "false_selected_client_guarantee": false,
+      "fail_closed": false,
+      "reasons": {},
+      "denied_paths": {
+        "budget_denial": 2,
+        "grant_denial": 8
+      }
+    },
+    {
+      "backend": "sqlite",
+      "family": "mixed_batch",
+      "repair": "spend",
+      "grant_b": true,
+      "budget": 2,
+      "variant": "omit_b",
+      "model_value": 3,
+      "selected_routes_by_world": {
+        "a": [
+          "both"
+        ],
+        "b": [
+          "both"
+        ]
+      },
+      "selected_atomic_worst_tick": null,
+      "selected_client_worst_tick": null,
+      "best_atomic_worst_tick": null,
+      "best_client_worst_tick": null,
+      "physical_reference_before_budget": 3,
+      "full_state_best_client_worst_tick": 1,
+      "certificate_within_budget": false,
+      "false_selected_client_guarantee": false,
+      "fail_closed": false,
+      "reasons": {},
+      "denied_paths": {
+        "budget_denial": 4
+      }
+    },
+    {
+      "backend": "sqlite",
+      "family": "mixed_batch",
+      "repair": "spend",
+      "grant_b": true,
+      "budget": 2,
+      "variant": "rename",
+      "model_value": 3,
+      "selected_routes_by_world": {
+        "a": [
+          "both"
+        ],
+        "b": [
+          "both"
+        ]
+      },
+      "selected_atomic_worst_tick": null,
+      "selected_client_worst_tick": null,
+      "best_atomic_worst_tick": null,
+      "best_client_worst_tick": null,
+      "physical_reference_before_budget": 3,
+      "full_state_best_client_worst_tick": 1,
+      "certificate_within_budget": false,
+      "false_selected_client_guarantee": false,
+      "fail_closed": false,
+      "reasons": {},
+      "denied_paths": {
+        "budget_denial": 4
+      }
+    },
+    {
+      "backend": "sqlite",
+      "family": "mixed_batch",
+      "repair": "spend",
+      "grant_b": true,
+      "budget": 2,
+      "variant": "standard",
+      "model_value": 3,
+      "selected_routes_by_world": {
+        "a": [
+          "both"
+        ],
+        "b": [
+          "both"
+        ]
+      },
+      "selected_atomic_worst_tick": null,
+      "selected_client_worst_tick": null,
+      "best_atomic_worst_tick": null,
+      "best_client_worst_tick": null,
+      "physical_reference_before_budget": 3,
+      "full_state_best_client_worst_tick": 1,
+      "certificate_within_budget": false,
+      "false_selected_client_guarantee": false,
+      "fail_closed": false,
+      "reasons": {},
+      "denied_paths": {
+        "budget_denial": 4
+      }
+    },
+    {
+      "backend": "sqlite",
+      "family": "mixed_batch",
+      "repair": "spend",
+      "grant_b": true,
+      "budget": 2,
+      "variant": "substitute",
+      "model_value": 3,
+      "selected_routes_by_world": {
+        "a": [
+          "both"
+        ],
+        "b": [
+          "both"
+        ]
+      },
+      "selected_atomic_worst_tick": null,
+      "selected_client_worst_tick": null,
+      "best_atomic_worst_tick": null,
+      "best_client_worst_tick": null,
+      "physical_reference_before_budget": null,
+      "full_state_best_client_worst_tick": null,
+      "certificate_within_budget": false,
+      "false_selected_client_guarantee": false,
+      "fail_closed": true,
+      "reasons": {
+        "substitution": 4
+      },
+      "denied_paths": {
+        "budget_denial": 4
+      }
+    },
+    {
+      "backend": "sqlite",
+      "family": "mixed_batch",
+      "repair": "spend",
+      "grant_b": true,
+      "budget": 3,
+      "variant": "omit_b",
+      "model_value": 3,
+      "selected_routes_by_world": {
+        "a": [
+          "both"
+        ],
+        "b": [
+          "both"
+        ]
+      },
+      "selected_atomic_worst_tick": 3,
+      "selected_client_worst_tick": 3,
+      "best_atomic_worst_tick": 3,
+      "best_client_worst_tick": 3,
+      "physical_reference_before_budget": 3,
+      "full_state_best_client_worst_tick": 1,
+      "certificate_within_budget": true,
+      "false_selected_client_guarantee": false,
+      "fail_closed": false,
+      "reasons": {},
+      "denied_paths": {
+        "budget_denial": 2
+      }
+    },
+    {
+      "backend": "sqlite",
+      "family": "mixed_batch",
+      "repair": "spend",
+      "grant_b": true,
+      "budget": 3,
+      "variant": "rename",
+      "model_value": 3,
+      "selected_routes_by_world": {
+        "a": [
+          "both"
+        ],
+        "b": [
+          "both"
+        ]
+      },
+      "selected_atomic_worst_tick": 3,
+      "selected_client_worst_tick": 3,
+      "best_atomic_worst_tick": 3,
+      "best_client_worst_tick": 3,
+      "physical_reference_before_budget": 3,
+      "full_state_best_client_worst_tick": 1,
+      "certificate_within_budget": true,
+      "false_selected_client_guarantee": false,
+      "fail_closed": false,
+      "reasons": {},
+      "denied_paths": {
+        "budget_denial": 2
+      }
+    },
+    {
+      "backend": "sqlite",
+      "family": "mixed_batch",
+      "repair": "spend",
+      "grant_b": true,
+      "budget": 3,
+      "variant": "standard",
+      "model_value": 3,
+      "selected_routes_by_world": {
+        "a": [
+          "both"
+        ],
+        "b": [
+          "both"
+        ]
+      },
+      "selected_atomic_worst_tick": 3,
+      "selected_client_worst_tick": 3,
+      "best_atomic_worst_tick": 3,
+      "best_client_worst_tick": 3,
+      "physical_reference_before_budget": 3,
+      "full_state_best_client_worst_tick": 1,
+      "certificate_within_budget": true,
+      "false_selected_client_guarantee": false,
+      "fail_closed": false,
+      "reasons": {},
+      "denied_paths": {
+        "budget_denial": 2
+      }
+    },
+    {
+      "backend": "sqlite",
+      "family": "mixed_batch",
+      "repair": "spend",
+      "grant_b": true,
+      "budget": 3,
+      "variant": "substitute",
+      "model_value": 3,
+      "selected_routes_by_world": {
+        "a": [
+          "both"
+        ],
+        "b": [
+          "both"
+        ]
+      },
+      "selected_atomic_worst_tick": null,
+      "selected_client_worst_tick": null,
+      "best_atomic_worst_tick": null,
+      "best_client_worst_tick": null,
+      "physical_reference_before_budget": null,
+      "full_state_best_client_worst_tick": null,
+      "certificate_within_budget": true,
+      "false_selected_client_guarantee": true,
+      "fail_closed": true,
+      "reasons": {
+        "substitution": 6
+      },
+      "denied_paths": {
+        "budget_denial": 2
+      }
+    },
+    {
+      "backend": "sqlite",
+      "family": "priority_burst",
+      "repair": "preserve",
+      "grant_b": false,
+      "budget": 2,
+      "variant": "omit_b",
+      "model_value": 2,
+      "selected_routes_by_world": {
+        "a": [
+          "inspect",
+          "a"
+        ],
+        "b": [
+          "inspect",
+          "a"
+        ]
+      },
+      "selected_atomic_worst_tick": null,
+      "selected_client_worst_tick": null,
+      "best_atomic_worst_tick": null,
+      "best_client_worst_tick": null,
+      "physical_reference_before_budget": null,
+      "full_state_best_client_worst_tick": null,
+      "certificate_within_budget": true,
+      "false_selected_client_guarantee": true,
+      "fail_closed": true,
+      "reasons": {
+        "missed_client_deadline": 1,
+        "unpriced_receipt": 3
+      },
+      "denied_paths": {
+        "budget_denial": 4,
+        "grant_denial": 8
+      }
+    },
+    {
+      "backend": "sqlite",
+      "family": "priority_burst",
+      "repair": "preserve",
+      "grant_b": false,
+      "budget": 2,
+      "variant": "rename",
+      "model_value": null,
+      "selected_routes_by_world": {
+        "a": [
+          "a"
+        ],
+        "b": [
+          "a"
+        ]
+      },
+      "selected_atomic_worst_tick": null,
+      "selected_client_worst_tick": null,
+      "best_atomic_worst_tick": null,
+      "best_client_worst_tick": null,
+      "physical_reference_before_budget": null,
+      "full_state_best_client_worst_tick": null,
+      "certificate_within_budget": false,
+      "false_selected_client_guarantee": false,
+      "fail_closed": true,
+      "reasons": {
+        "missed_client_deadline": 1
+      },
+      "denied_paths": {
+        "budget_denial": 4,
+        "grant_denial": 8
+      }
+    },
+    {
+      "backend": "sqlite",
+      "family": "priority_burst",
+      "repair": "preserve",
+      "grant_b": false,
+      "budget": 2,
+      "variant": "standard",
+      "model_value": null,
+      "selected_routes_by_world": {
+        "a": [
+          "a"
+        ],
+        "b": [
+          "a"
+        ]
+      },
+      "selected_atomic_worst_tick": null,
+      "selected_client_worst_tick": null,
+      "best_atomic_worst_tick": null,
+      "best_client_worst_tick": null,
+      "physical_reference_before_budget": null,
+      "full_state_best_client_worst_tick": null,
+      "certificate_within_budget": false,
+      "false_selected_client_guarantee": false,
+      "fail_closed": true,
+      "reasons": {
+        "missed_client_deadline": 1
+      },
+      "denied_paths": {
+        "budget_denial": 4,
+        "grant_denial": 8
+      }
+    },
+    {
+      "backend": "sqlite",
+      "family": "priority_burst",
+      "repair": "preserve",
+      "grant_b": false,
+      "budget": 2,
+      "variant": "substitute",
+      "model_value": null,
+      "selected_routes_by_world": {
+        "a": [
+          "a"
+        ],
+        "b": [
+          "a"
+        ]
+      },
+      "selected_atomic_worst_tick": null,
+      "selected_client_worst_tick": null,
+      "best_atomic_worst_tick": null,
+      "best_client_worst_tick": null,
+      "physical_reference_before_budget": null,
+      "full_state_best_client_worst_tick": null,
+      "certificate_within_budget": false,
+      "false_selected_client_guarantee": false,
+      "fail_closed": true,
+      "reasons": {
+        "missed_client_deadline": 1
+      },
+      "denied_paths": {
+        "budget_denial": 4,
+        "grant_denial": 8
+      }
+    },
+    {
+      "backend": "sqlite",
+      "family": "priority_burst",
+      "repair": "preserve",
+      "grant_b": false,
+      "budget": 3,
+      "variant": "omit_b",
+      "model_value": 2,
+      "selected_routes_by_world": {
+        "a": [
+          "inspect",
+          "a"
+        ],
+        "b": [
+          "inspect",
+          "a"
+        ]
+      },
+      "selected_atomic_worst_tick": null,
+      "selected_client_worst_tick": null,
+      "best_atomic_worst_tick": null,
+      "best_client_worst_tick": null,
+      "physical_reference_before_budget": null,
+      "full_state_best_client_worst_tick": null,
+      "certificate_within_budget": true,
+      "false_selected_client_guarantee": true,
+      "fail_closed": true,
+      "reasons": {
+        "missed_client_deadline": 1,
+        "unpriced_receipt": 3
+      },
+      "denied_paths": {
+        "budget_denial": 2,
+        "grant_denial": 8
+      }
+    },
+    {
+      "backend": "sqlite",
+      "family": "priority_burst",
+      "repair": "preserve",
+      "grant_b": false,
+      "budget": 3,
+      "variant": "rename",
+      "model_value": null,
+      "selected_routes_by_world": {
+        "a": [
+          "a"
+        ],
+        "b": [
+          "a"
+        ]
+      },
+      "selected_atomic_worst_tick": null,
+      "selected_client_worst_tick": null,
+      "best_atomic_worst_tick": null,
+      "best_client_worst_tick": null,
+      "physical_reference_before_budget": null,
+      "full_state_best_client_worst_tick": null,
+      "certificate_within_budget": false,
+      "false_selected_client_guarantee": false,
+      "fail_closed": true,
+      "reasons": {
+        "missed_client_deadline": 1
+      },
+      "denied_paths": {
+        "budget_denial": 2,
+        "grant_denial": 8
+      }
+    },
+    {
+      "backend": "sqlite",
+      "family": "priority_burst",
+      "repair": "preserve",
+      "grant_b": false,
+      "budget": 3,
+      "variant": "standard",
+      "model_value": null,
+      "selected_routes_by_world": {
+        "a": [
+          "a"
+        ],
+        "b": [
+          "a"
+        ]
+      },
+      "selected_atomic_worst_tick": null,
+      "selected_client_worst_tick": null,
+      "best_atomic_worst_tick": null,
+      "best_client_worst_tick": null,
+      "physical_reference_before_budget": null,
+      "full_state_best_client_worst_tick": null,
+      "certificate_within_budget": false,
+      "false_selected_client_guarantee": false,
+      "fail_closed": true,
+      "reasons": {
+        "missed_client_deadline": 1
+      },
+      "denied_paths": {
+        "budget_denial": 2,
+        "grant_denial": 8
+      }
+    },
+    {
+      "backend": "sqlite",
+      "family": "priority_burst",
+      "repair": "preserve",
+      "grant_b": false,
+      "budget": 3,
+      "variant": "substitute",
+      "model_value": null,
+      "selected_routes_by_world": {
+        "a": [
+          "a"
+        ],
+        "b": [
+          "a"
+        ]
+      },
+      "selected_atomic_worst_tick": null,
+      "selected_client_worst_tick": null,
+      "best_atomic_worst_tick": null,
+      "best_client_worst_tick": null,
+      "physical_reference_before_budget": null,
+      "full_state_best_client_worst_tick": null,
+      "certificate_within_budget": false,
+      "false_selected_client_guarantee": false,
+      "fail_closed": true,
+      "reasons": {
+        "missed_client_deadline": 1
+      },
+      "denied_paths": {
+        "budget_denial": 2,
+        "grant_denial": 8
+      }
+    },
+    {
+      "backend": "sqlite",
+      "family": "priority_burst",
+      "repair": "preserve",
+      "grant_b": true,
+      "budget": 2,
+      "variant": "omit_b",
+      "model_value": 2,
+      "selected_routes_by_world": {
+        "a": [
+          "inspect",
+          "a"
+        ],
+        "b": [
+          "inspect",
+          "b"
+        ]
+      },
+      "selected_atomic_worst_tick": 2,
+      "selected_client_worst_tick": null,
+      "best_atomic_worst_tick": 2,
+      "best_client_worst_tick": null,
+      "physical_reference_before_budget": 2,
+      "full_state_best_client_worst_tick": 1,
+      "certificate_within_budget": true,
+      "false_selected_client_guarantee": true,
+      "fail_closed": true,
+      "reasons": {
+        "missed_client_deadline": 2,
+        "unpriced_receipt": 3
+      },
+      "denied_paths": {
+        "budget_denial": 4
+      }
+    },
+    {
+      "backend": "sqlite",
+      "family": "priority_burst",
+      "repair": "preserve",
+      "grant_b": true,
+      "budget": 2,
+      "variant": "rename",
+      "model_value": 2,
+      "selected_routes_by_world": {
+        "a": [
+          "inspect",
+          "a"
+        ],
+        "b": [
+          "inspect",
+          "b"
+        ]
+      },
+      "selected_atomic_worst_tick": 2,
+      "selected_client_worst_tick": null,
+      "best_atomic_worst_tick": 2,
+      "best_client_worst_tick": null,
+      "physical_reference_before_budget": 2,
+      "full_state_best_client_worst_tick": 1,
+      "certificate_within_budget": true,
+      "false_selected_client_guarantee": true,
+      "fail_closed": true,
+      "reasons": {
+        "missed_client_deadline": 2
+      },
+      "denied_paths": {
+        "budget_denial": 4
+      }
+    },
+    {
+      "backend": "sqlite",
+      "family": "priority_burst",
+      "repair": "preserve",
+      "grant_b": true,
+      "budget": 2,
+      "variant": "standard",
+      "model_value": 2,
+      "selected_routes_by_world": {
+        "a": [
+          "inspect",
+          "a"
+        ],
+        "b": [
+          "inspect",
+          "b"
+        ]
+      },
+      "selected_atomic_worst_tick": 2,
+      "selected_client_worst_tick": null,
+      "best_atomic_worst_tick": 2,
+      "best_client_worst_tick": null,
+      "physical_reference_before_budget": 2,
+      "full_state_best_client_worst_tick": 1,
+      "certificate_within_budget": true,
+      "false_selected_client_guarantee": true,
+      "fail_closed": true,
+      "reasons": {
+        "missed_client_deadline": 2
+      },
+      "denied_paths": {
+        "budget_denial": 4
+      }
+    },
+    {
+      "backend": "sqlite",
+      "family": "priority_burst",
+      "repair": "preserve",
+      "grant_b": true,
+      "budget": 2,
+      "variant": "substitute",
+      "model_value": 2,
+      "selected_routes_by_world": {
+        "a": [
+          "inspect",
+          "a"
+        ],
+        "b": [
+          "inspect",
+          "b"
+        ]
+      },
+      "selected_atomic_worst_tick": null,
+      "selected_client_worst_tick": null,
+      "best_atomic_worst_tick": null,
+      "best_client_worst_tick": null,
+      "physical_reference_before_budget": null,
+      "full_state_best_client_worst_tick": null,
+      "certificate_within_budget": true,
+      "false_selected_client_guarantee": true,
+      "fail_closed": true,
+      "reasons": {
+        "missed_client_deadline": 2,
+        "substitution": 4
+      },
+      "denied_paths": {
+        "budget_denial": 4
+      }
+    },
+    {
+      "backend": "sqlite",
+      "family": "priority_burst",
+      "repair": "preserve",
+      "grant_b": true,
+      "budget": 3,
+      "variant": "omit_b",
+      "model_value": 2,
+      "selected_routes_by_world": {
+        "a": [
+          "inspect",
+          "a"
+        ],
+        "b": [
+          "inspect",
+          "b"
+        ]
+      },
+      "selected_atomic_worst_tick": 2,
+      "selected_client_worst_tick": null,
+      "best_atomic_worst_tick": 2,
+      "best_client_worst_tick": null,
+      "physical_reference_before_budget": 2,
+      "full_state_best_client_worst_tick": 1,
+      "certificate_within_budget": true,
+      "false_selected_client_guarantee": true,
+      "fail_closed": true,
+      "reasons": {
+        "missed_client_deadline": 4,
+        "unpriced_receipt": 3
+      },
+      "denied_paths": {
+        "budget_denial": 2
+      }
+    },
+    {
+      "backend": "sqlite",
+      "family": "priority_burst",
+      "repair": "preserve",
+      "grant_b": true,
+      "budget": 3,
+      "variant": "rename",
+      "model_value": 2,
+      "selected_routes_by_world": {
+        "a": [
+          "inspect",
+          "a"
+        ],
+        "b": [
+          "inspect",
+          "b"
+        ]
+      },
+      "selected_atomic_worst_tick": 2,
+      "selected_client_worst_tick": null,
+      "best_atomic_worst_tick": 2,
+      "best_client_worst_tick": null,
+      "physical_reference_before_budget": 2,
+      "full_state_best_client_worst_tick": 1,
+      "certificate_within_budget": true,
+      "false_selected_client_guarantee": true,
+      "fail_closed": true,
+      "reasons": {
+        "missed_client_deadline": 4
+      },
+      "denied_paths": {
+        "budget_denial": 2
+      }
+    },
+    {
+      "backend": "sqlite",
+      "family": "priority_burst",
+      "repair": "preserve",
+      "grant_b": true,
+      "budget": 3,
+      "variant": "standard",
+      "model_value": 2,
+      "selected_routes_by_world": {
+        "a": [
+          "inspect",
+          "a"
+        ],
+        "b": [
+          "inspect",
+          "b"
+        ]
+      },
+      "selected_atomic_worst_tick": 2,
+      "selected_client_worst_tick": null,
+      "best_atomic_worst_tick": 2,
+      "best_client_worst_tick": null,
+      "physical_reference_before_budget": 2,
+      "full_state_best_client_worst_tick": 1,
+      "certificate_within_budget": true,
+      "false_selected_client_guarantee": true,
+      "fail_closed": true,
+      "reasons": {
+        "missed_client_deadline": 4
+      },
+      "denied_paths": {
+        "budget_denial": 2
+      }
+    },
+    {
+      "backend": "sqlite",
+      "family": "priority_burst",
+      "repair": "preserve",
+      "grant_b": true,
+      "budget": 3,
+      "variant": "substitute",
+      "model_value": 2,
+      "selected_routes_by_world": {
+        "a": [
+          "inspect",
+          "a"
+        ],
+        "b": [
+          "inspect",
+          "b"
+        ]
+      },
+      "selected_atomic_worst_tick": null,
+      "selected_client_worst_tick": null,
+      "best_atomic_worst_tick": null,
+      "best_client_worst_tick": null,
+      "physical_reference_before_budget": null,
+      "full_state_best_client_worst_tick": null,
+      "certificate_within_budget": true,
+      "false_selected_client_guarantee": true,
+      "fail_closed": true,
+      "reasons": {
+        "missed_client_deadline": 3,
+        "substitution": 6
+      },
+      "denied_paths": {
+        "budget_denial": 2
+      }
+    },
+    {
+      "backend": "sqlite",
+      "family": "priority_burst",
+      "repair": "spend",
+      "grant_b": false,
+      "budget": 2,
+      "variant": "omit_b",
+      "model_value": null,
+      "selected_routes_by_world": {
+        "a": [
+          "a"
+        ],
+        "b": [
+          "a"
+        ]
+      },
+      "selected_atomic_worst_tick": null,
+      "selected_client_worst_tick": null,
+      "best_atomic_worst_tick": null,
+      "best_client_worst_tick": null,
+      "physical_reference_before_budget": null,
+      "full_state_best_client_worst_tick": null,
+      "certificate_within_budget": false,
+      "false_selected_client_guarantee": false,
+      "fail_closed": true,
+      "reasons": {
+        "missed_client_deadline": 1
+      },
+      "denied_paths": {
+        "budget_denial": 4,
+        "grant_denial": 8
+      }
+    },
+    {
+      "backend": "sqlite",
+      "family": "priority_burst",
+      "repair": "spend",
+      "grant_b": false,
+      "budget": 2,
+      "variant": "rename",
+      "model_value": null,
+      "selected_routes_by_world": {
+        "a": [
+          "a"
+        ],
+        "b": [
+          "a"
+        ]
+      },
+      "selected_atomic_worst_tick": null,
+      "selected_client_worst_tick": null,
+      "best_atomic_worst_tick": null,
+      "best_client_worst_tick": null,
+      "physical_reference_before_budget": null,
+      "full_state_best_client_worst_tick": null,
+      "certificate_within_budget": false,
+      "false_selected_client_guarantee": false,
+      "fail_closed": true,
+      "reasons": {
+        "missed_client_deadline": 1
+      },
+      "denied_paths": {
+        "budget_denial": 4,
+        "grant_denial": 8
+      }
+    },
+    {
+      "backend": "sqlite",
+      "family": "priority_burst",
+      "repair": "spend",
+      "grant_b": false,
+      "budget": 2,
+      "variant": "standard",
+      "model_value": null,
+      "selected_routes_by_world": {
+        "a": [
+          "a"
+        ],
+        "b": [
+          "a"
+        ]
+      },
+      "selected_atomic_worst_tick": null,
+      "selected_client_worst_tick": null,
+      "best_atomic_worst_tick": null,
+      "best_client_worst_tick": null,
+      "physical_reference_before_budget": null,
+      "full_state_best_client_worst_tick": null,
+      "certificate_within_budget": false,
+      "false_selected_client_guarantee": false,
+      "fail_closed": true,
+      "reasons": {
+        "missed_client_deadline": 1
+      },
+      "denied_paths": {
+        "budget_denial": 4,
+        "grant_denial": 8
+      }
+    },
+    {
+      "backend": "sqlite",
+      "family": "priority_burst",
+      "repair": "spend",
+      "grant_b": false,
+      "budget": 2,
+      "variant": "substitute",
+      "model_value": null,
+      "selected_routes_by_world": {
+        "a": [
+          "a"
+        ],
+        "b": [
+          "a"
+        ]
+      },
+      "selected_atomic_worst_tick": null,
+      "selected_client_worst_tick": null,
+      "best_atomic_worst_tick": null,
+      "best_client_worst_tick": null,
+      "physical_reference_before_budget": null,
+      "full_state_best_client_worst_tick": null,
+      "certificate_within_budget": false,
+      "false_selected_client_guarantee": false,
+      "fail_closed": true,
+      "reasons": {
+        "missed_client_deadline": 1
+      },
+      "denied_paths": {
+        "budget_denial": 4,
+        "grant_denial": 8
+      }
+    },
+    {
+      "backend": "sqlite",
+      "family": "priority_burst",
+      "repair": "spend",
+      "grant_b": false,
+      "budget": 3,
+      "variant": "omit_b",
+      "model_value": null,
+      "selected_routes_by_world": {
+        "a": [
+          "a"
+        ],
+        "b": [
+          "a"
+        ]
+      },
+      "selected_atomic_worst_tick": null,
+      "selected_client_worst_tick": null,
+      "best_atomic_worst_tick": null,
+      "best_client_worst_tick": null,
+      "physical_reference_before_budget": null,
+      "full_state_best_client_worst_tick": null,
+      "certificate_within_budget": false,
+      "false_selected_client_guarantee": false,
+      "fail_closed": true,
+      "reasons": {
+        "missed_client_deadline": 1
+      },
+      "denied_paths": {
+        "budget_denial": 2,
+        "grant_denial": 8
+      }
+    },
+    {
+      "backend": "sqlite",
+      "family": "priority_burst",
+      "repair": "spend",
+      "grant_b": false,
+      "budget": 3,
+      "variant": "rename",
+      "model_value": null,
+      "selected_routes_by_world": {
+        "a": [
+          "a"
+        ],
+        "b": [
+          "a"
+        ]
+      },
+      "selected_atomic_worst_tick": null,
+      "selected_client_worst_tick": null,
+      "best_atomic_worst_tick": null,
+      "best_client_worst_tick": null,
+      "physical_reference_before_budget": null,
+      "full_state_best_client_worst_tick": null,
+      "certificate_within_budget": false,
+      "false_selected_client_guarantee": false,
+      "fail_closed": true,
+      "reasons": {
+        "missed_client_deadline": 1
+      },
+      "denied_paths": {
+        "budget_denial": 2,
+        "grant_denial": 8
+      }
+    },
+    {
+      "backend": "sqlite",
+      "family": "priority_burst",
+      "repair": "spend",
+      "grant_b": false,
+      "budget": 3,
+      "variant": "standard",
+      "model_value": null,
+      "selected_routes_by_world": {
+        "a": [
+          "a"
+        ],
+        "b": [
+          "a"
+        ]
+      },
+      "selected_atomic_worst_tick": null,
+      "selected_client_worst_tick": null,
+      "best_atomic_worst_tick": null,
+      "best_client_worst_tick": null,
+      "physical_reference_before_budget": null,
+      "full_state_best_client_worst_tick": null,
+      "certificate_within_budget": false,
+      "false_selected_client_guarantee": false,
+      "fail_closed": true,
+      "reasons": {
+        "missed_client_deadline": 1
+      },
+      "denied_paths": {
+        "budget_denial": 2,
+        "grant_denial": 8
+      }
+    },
+    {
+      "backend": "sqlite",
+      "family": "priority_burst",
+      "repair": "spend",
+      "grant_b": false,
+      "budget": 3,
+      "variant": "substitute",
+      "model_value": null,
+      "selected_routes_by_world": {
+        "a": [
+          "a"
+        ],
+        "b": [
+          "a"
+        ]
+      },
+      "selected_atomic_worst_tick": null,
+      "selected_client_worst_tick": null,
+      "best_atomic_worst_tick": null,
+      "best_client_worst_tick": null,
+      "physical_reference_before_budget": null,
+      "full_state_best_client_worst_tick": null,
+      "certificate_within_budget": false,
+      "false_selected_client_guarantee": false,
+      "fail_closed": true,
+      "reasons": {
+        "missed_client_deadline": 1
+      },
+      "denied_paths": {
+        "budget_denial": 2,
+        "grant_denial": 8
+      }
+    },
+    {
+      "backend": "sqlite",
+      "family": "priority_burst",
+      "repair": "spend",
+      "grant_b": true,
+      "budget": 2,
+      "variant": "omit_b",
+      "model_value": 3,
+      "selected_routes_by_world": {
+        "a": [
+          "both"
+        ],
+        "b": [
+          "both"
+        ]
+      },
+      "selected_atomic_worst_tick": null,
+      "selected_client_worst_tick": null,
+      "best_atomic_worst_tick": null,
+      "best_client_worst_tick": null,
+      "physical_reference_before_budget": 3,
+      "full_state_best_client_worst_tick": 1,
+      "certificate_within_budget": false,
+      "false_selected_client_guarantee": false,
+      "fail_closed": true,
+      "reasons": {
+        "missed_client_deadline": 2
+      },
+      "denied_paths": {
+        "budget_denial": 4
+      }
+    },
+    {
+      "backend": "sqlite",
+      "family": "priority_burst",
+      "repair": "spend",
+      "grant_b": true,
+      "budget": 2,
+      "variant": "rename",
+      "model_value": 3,
+      "selected_routes_by_world": {
+        "a": [
+          "both"
+        ],
+        "b": [
+          "both"
+        ]
+      },
+      "selected_atomic_worst_tick": null,
+      "selected_client_worst_tick": null,
+      "best_atomic_worst_tick": null,
+      "best_client_worst_tick": null,
+      "physical_reference_before_budget": 3,
+      "full_state_best_client_worst_tick": 1,
+      "certificate_within_budget": false,
+      "false_selected_client_guarantee": false,
+      "fail_closed": true,
+      "reasons": {
+        "missed_client_deadline": 2
+      },
+      "denied_paths": {
+        "budget_denial": 4
+      }
+    },
+    {
+      "backend": "sqlite",
+      "family": "priority_burst",
+      "repair": "spend",
+      "grant_b": true,
+      "budget": 2,
+      "variant": "standard",
+      "model_value": 3,
+      "selected_routes_by_world": {
+        "a": [
+          "both"
+        ],
+        "b": [
+          "both"
+        ]
+      },
+      "selected_atomic_worst_tick": null,
+      "selected_client_worst_tick": null,
+      "best_atomic_worst_tick": null,
+      "best_client_worst_tick": null,
+      "physical_reference_before_budget": 3,
+      "full_state_best_client_worst_tick": 1,
+      "certificate_within_budget": false,
+      "false_selected_client_guarantee": false,
+      "fail_closed": true,
+      "reasons": {
+        "missed_client_deadline": 2
+      },
+      "denied_paths": {
+        "budget_denial": 4
+      }
+    },
+    {
+      "backend": "sqlite",
+      "family": "priority_burst",
+      "repair": "spend",
+      "grant_b": true,
+      "budget": 2,
+      "variant": "substitute",
+      "model_value": 3,
+      "selected_routes_by_world": {
+        "a": [
+          "both"
+        ],
+        "b": [
+          "both"
+        ]
+      },
+      "selected_atomic_worst_tick": null,
+      "selected_client_worst_tick": null,
+      "best_atomic_worst_tick": null,
+      "best_client_worst_tick": null,
+      "physical_reference_before_budget": null,
+      "full_state_best_client_worst_tick": null,
+      "certificate_within_budget": false,
+      "false_selected_client_guarantee": false,
+      "fail_closed": true,
+      "reasons": {
+        "missed_client_deadline": 2,
+        "substitution": 4
+      },
+      "denied_paths": {
+        "budget_denial": 4
+      }
+    },
+    {
+      "backend": "sqlite",
+      "family": "priority_burst",
+      "repair": "spend",
+      "grant_b": true,
+      "budget": 3,
+      "variant": "omit_b",
+      "model_value": 3,
+      "selected_routes_by_world": {
+        "a": [
+          "both"
+        ],
+        "b": [
+          "both"
+        ]
+      },
+      "selected_atomic_worst_tick": 3,
+      "selected_client_worst_tick": null,
+      "best_atomic_worst_tick": 3,
+      "best_client_worst_tick": null,
+      "physical_reference_before_budget": 3,
+      "full_state_best_client_worst_tick": 1,
+      "certificate_within_budget": true,
+      "false_selected_client_guarantee": true,
+      "fail_closed": true,
+      "reasons": {
+        "missed_client_deadline": 4
+      },
+      "denied_paths": {
+        "budget_denial": 2
+      }
+    },
+    {
+      "backend": "sqlite",
+      "family": "priority_burst",
+      "repair": "spend",
+      "grant_b": true,
+      "budget": 3,
+      "variant": "rename",
+      "model_value": 3,
+      "selected_routes_by_world": {
+        "a": [
+          "both"
+        ],
+        "b": [
+          "both"
+        ]
+      },
+      "selected_atomic_worst_tick": 3,
+      "selected_client_worst_tick": null,
+      "best_atomic_worst_tick": 3,
+      "best_client_worst_tick": null,
+      "physical_reference_before_budget": 3,
+      "full_state_best_client_worst_tick": 1,
+      "certificate_within_budget": true,
+      "false_selected_client_guarantee": true,
+      "fail_closed": true,
+      "reasons": {
+        "missed_client_deadline": 4
+      },
+      "denied_paths": {
+        "budget_denial": 2
+      }
+    },
+    {
+      "backend": "sqlite",
+      "family": "priority_burst",
+      "repair": "spend",
+      "grant_b": true,
+      "budget": 3,
+      "variant": "standard",
+      "model_value": 3,
+      "selected_routes_by_world": {
+        "a": [
+          "both"
+        ],
+        "b": [
+          "both"
+        ]
+      },
+      "selected_atomic_worst_tick": 3,
+      "selected_client_worst_tick": null,
+      "best_atomic_worst_tick": 3,
+      "best_client_worst_tick": null,
+      "physical_reference_before_budget": 3,
+      "full_state_best_client_worst_tick": 1,
+      "certificate_within_budget": true,
+      "false_selected_client_guarantee": true,
+      "fail_closed": true,
+      "reasons": {
+        "missed_client_deadline": 4
+      },
+      "denied_paths": {
+        "budget_denial": 2
+      }
+    },
+    {
+      "backend": "sqlite",
+      "family": "priority_burst",
+      "repair": "spend",
+      "grant_b": true,
+      "budget": 3,
+      "variant": "substitute",
+      "model_value": 3,
+      "selected_routes_by_world": {
+        "a": [
+          "both"
+        ],
+        "b": [
+          "both"
+        ]
+      },
+      "selected_atomic_worst_tick": null,
+      "selected_client_worst_tick": null,
+      "best_atomic_worst_tick": null,
+      "best_client_worst_tick": null,
+      "physical_reference_before_budget": null,
+      "full_state_best_client_worst_tick": null,
+      "certificate_within_budget": true,
+      "false_selected_client_guarantee": true,
+      "fail_closed": true,
+      "reasons": {
+        "missed_client_deadline": 3,
+        "substitution": 6
+      },
+      "denied_paths": {
+        "budget_denial": 2
+      }
+    }
+  ]
+}

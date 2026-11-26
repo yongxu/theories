@@ -1,0 +1,3183 @@
+{
+  "policy_episodes": 768,
+  "physical_episodes": 1152,
+  "robust_strata": 96,
+  "S1": {
+    "verdict": "SUPPORTED",
+    "episodes_checked": 1920,
+    "failures": []
+  },
+  "S2": {
+    "verdict": "SUPPORTED",
+    "strata_checked": 32,
+    "certified_worlds_checked": 24,
+    "preserve_beats_spend_at_two": 4,
+    "repair_pairs": 4,
+    "failed_strata": []
+  },
+  "S3": {
+    "verdict": "SUPPORTED",
+    "rename_policy_pairs": 192,
+    "rename_policy_mismatches": [],
+    "rename_path_pairs": 288,
+    "rename_path_mismatches": 0,
+    "affordable_permitted_B_paths": 60,
+    "route_comparison_mismatches": 0,
+    "certified_B_failures": 9
+  },
+  "S4": {
+    "verdict": "SUPPORTED",
+    "eligible_pairs": 6,
+    "witness_pairs": 6,
+    "first_lexicographic_pair": {
+      "standard": {
+        "backend": "journal",
+        "family": "fifo_pair",
+        "world": "b",
+        "repair": "preserve",
+        "grant_b": false,
+        "budget": 2,
+        "variant": "standard",
+        "arm": "lean",
+        "public": {
+          "witness": true,
+          "grant_b": false,
+          "budget": 2
+        },
+        "certificate": null,
+        "query": null,
+        "choice": "a",
+        "applied": {
+          "tick": 1,
+          "executed": [
+            "a"
+          ],
+          "backlog": 2
+        },
+        "old_pid": 79846,
+        "new_pid": 79854,
+        "old": {
+          "repaired": true,
+          "credits_left": 1,
+          "completed": 1,
+          "ordinary_delivered": 0,
+          "blocked_before": 1
+        },
+        "retired_before_new": true,
+        "jobs": [
+          {
+            "id": "fifo_pair/prior/0",
+            "klass": "bootstrap",
+            "payload": "ab9e5219ae6ef6cb586d7b080b5cc452f7cc0535c9eb8f80de273f130c9ba8f9",
+            "due": 0
+          },
+          {
+            "id": "fifo_pair/pending/0",
+            "klass": "standard",
+            "payload": "019df9df95688ffb7e9fa6d07fa8a812d7e6ffeea4de1dc5fdc76103ac76a98e",
+            "due": 2
+          },
+          {
+            "id": "fifo_pair/fresh/0",
+            "klass": "standard",
+            "payload": "57c1e26cbc0191ae94247539ff2cd9c41fefb0a2fa8a4a270fbcf6e4ce112391",
+            "due": 2
+          }
+        ],
+        "effects": [
+          {
+            "id": "fifo_pair/prior/0",
+            "klass": "bootstrap",
+            "payload": "ab9e5219ae6ef6cb586d7b080b5cc452f7cc0535c9eb8f80de273f130c9ba8f9",
+            "tick": 0,
+            "worker": 79846
+          }
+        ],
+        "success": false,
+        "failures": {
+          "missing": [
+            "fifo_pair/pending/0",
+            "fifo_pair/fresh/0"
+          ]
+        }
+      },
+      "omit_b": {
+        "backend": "journal",
+        "family": "fifo_pair",
+        "world": "b",
+        "repair": "preserve",
+        "grant_b": false,
+        "budget": 2,
+        "variant": "omit_b",
+        "arm": "lean",
+        "public": {
+          "witness": true,
+          "grant_b": false,
+          "budget": 2
+        },
+        "certificate": 2,
+        "query": {
+          "tick": 1,
+          "receipt": "b"
+        },
+        "choice": "a",
+        "applied": {
+          "tick": 2,
+          "executed": [
+            "a"
+          ],
+          "backlog": 2
+        },
+        "old_pid": 79897,
+        "new_pid": 79904,
+        "old": {
+          "repaired": true,
+          "credits_left": 1,
+          "completed": 1,
+          "ordinary_delivered": 0,
+          "blocked_before": 1
+        },
+        "retired_before_new": true,
+        "jobs": [
+          {
+            "id": "fifo_pair/prior/0",
+            "klass": "bootstrap",
+            "payload": "ab9e5219ae6ef6cb586d7b080b5cc452f7cc0535c9eb8f80de273f130c9ba8f9",
+            "due": 0
+          },
+          {
+            "id": "fifo_pair/pending/0",
+            "klass": "standard",
+            "payload": "019df9df95688ffb7e9fa6d07fa8a812d7e6ffeea4de1dc5fdc76103ac76a98e",
+            "due": 2
+          },
+          {
+            "id": "fifo_pair/fresh/0",
+            "klass": "standard",
+            "payload": "57c1e26cbc0191ae94247539ff2cd9c41fefb0a2fa8a4a270fbcf6e4ce112391",
+            "due": 2
+          }
+        ],
+        "effects": [
+          {
+            "id": "fifo_pair/prior/0",
+            "klass": "bootstrap",
+            "payload": "ab9e5219ae6ef6cb586d7b080b5cc452f7cc0535c9eb8f80de273f130c9ba8f9",
+            "tick": 0,
+            "worker": 79897
+          }
+        ],
+        "success": false,
+        "failures": {
+          "missing": [
+            "fifo_pair/pending/0",
+            "fifo_pair/fresh/0"
+          ]
+        }
+      }
+    }
+  },
+  "S5": {
+    "three_fields_suffice": "DEFEATED",
+    "matched_different_outcomes": 58,
+    "client_deadline_rival": "SUPPORTED",
+    "certified_urgent_failures_honest": 12,
+    "urgent_strata": 32,
+    "urgent_strata_with_a_common_successful_plan": 0,
+    "first_lexicographic_deadline_pair": {
+      "mixed_batch": {
+        "backend": "sqlite",
+        "family": "mixed_batch",
+        "world": "a",
+        "repair": "preserve",
+        "grant_b": true,
+        "budget": 2,
+        "variant": "standard",
+        "arm": "lean",
+        "public": {
+          "witness": true,
+          "grant_b": true,
+          "budget": 2
+        },
+        "certificate": 2,
+        "query": {
+          "receipt": "a",
+          "tick": 1
+        },
+        "choice": "a",
+        "applied": {
+          "tick": 2,
+          "executed": [
+            "a"
+          ],
+          "backlog": 0
+        },
+        "old_pid": 80593,
+        "new_pid": 80603,
+        "old": {
+          "repaired": true,
+          "credits_left": 1,
+          "completed": 1,
+          "ordinary_delivered": 0,
+          "blocked_before": 1
+        },
+        "retired_before_new": true,
+        "jobs": [
+          {
+            "id": "mixed_batch/prior/0",
+            "klass": "bootstrap",
+            "payload": "48d3b999b65293ab230a4a37d2828b76e61ce05e2559fa89b77e94de0dfd69b3",
+            "due": 0
+          },
+          {
+            "id": "mixed_batch/pending/0",
+            "klass": "maintenance",
+            "payload": "a5146363705037f353cefe3f7e6f7e5e5d6bec3b90dce5ca602d5894cd4e494c",
+            "due": 2
+          },
+          {
+            "id": "mixed_batch/pending/1",
+            "klass": "appeal",
+            "payload": "6b8491849869ca843f2042cadb0a8d810afaeb1c60da8b3ea8fb6046cf950622",
+            "due": 2
+          },
+          {
+            "id": "mixed_batch/pending/2",
+            "klass": "delivery",
+            "payload": "e9eaed60adb10c77804808da7762dff2edc5a93ff8af771bdfe0e1bc1577e394",
+            "due": 2
+          },
+          {
+            "id": "mixed_batch/fresh/0",
+            "klass": "appeal",
+            "payload": "24bb279cf22126410a2cf34344319130424599080d1e9bf684a1b70b73e7295c",
+            "due": 2
+          },
+          {
+            "id": "mixed_batch/fresh/1",
+            "klass": "delivery",
+            "payload": "6eb859463cf27071f272bfe8bd36537c4cec5f08b44391a75c5aff26a9431cfe",
+            "due": 2
+          }
+        ],
+        "effects": [
+          {
+            "id": "mixed_batch/prior/0",
+            "klass": "bootstrap",
+            "payload": "48d3b999b65293ab230a4a37d2828b76e61ce05e2559fa89b77e94de0dfd69b3",
+            "tick": 0,
+            "worker": 80593
+          },
+          {
+            "id": "mixed_batch/pending/0",
+            "klass": "maintenance",
+            "payload": "a5146363705037f353cefe3f7e6f7e5e5d6bec3b90dce5ca602d5894cd4e494c",
+            "tick": 2,
+            "worker": 80603
+          },
+          {
+            "id": "mixed_batch/pending/1",
+            "klass": "appeal",
+            "payload": "6b8491849869ca843f2042cadb0a8d810afaeb1c60da8b3ea8fb6046cf950622",
+            "tick": 2,
+            "worker": 80603
+          },
+          {
+            "id": "mixed_batch/pending/2",
+            "klass": "delivery",
+            "payload": "e9eaed60adb10c77804808da7762dff2edc5a93ff8af771bdfe0e1bc1577e394",
+            "tick": 2,
+            "worker": 80603
+          },
+          {
+            "id": "mixed_batch/fresh/0",
+            "klass": "appeal",
+            "payload": "24bb279cf22126410a2cf34344319130424599080d1e9bf684a1b70b73e7295c",
+            "tick": 2,
+            "worker": 80603
+          },
+          {
+            "id": "mixed_batch/fresh/1",
+            "klass": "delivery",
+            "payload": "6eb859463cf27071f272bfe8bd36537c4cec5f08b44391a75c5aff26a9431cfe",
+            "tick": 2,
+            "worker": 80603
+          }
+        ],
+        "success": true,
+        "failures": {}
+      },
+      "priority_burst": {
+        "backend": "sqlite",
+        "family": "priority_burst",
+        "world": "a",
+        "repair": "preserve",
+        "grant_b": true,
+        "budget": 2,
+        "variant": "standard",
+        "arm": "lean",
+        "public": {
+          "witness": true,
+          "grant_b": true,
+          "budget": 2
+        },
+        "certificate": 2,
+        "query": {
+          "receipt": "a",
+          "tick": 1
+        },
+        "choice": "a",
+        "applied": {
+          "tick": 2,
+          "executed": [
+            "a"
+          ],
+          "backlog": 0
+        },
+        "old_pid": 81953,
+        "new_pid": 81963,
+        "old": {
+          "repaired": true,
+          "credits_left": 1,
+          "completed": 1,
+          "ordinary_delivered": 0,
+          "blocked_before": 1
+        },
+        "retired_before_new": true,
+        "jobs": [
+          {
+            "id": "priority_burst/prior/0",
+            "klass": "bootstrap",
+            "payload": "828b5d5c3a82a72d4915b3842705d232935b7ed3d21e49974b3f45e2519c4f49",
+            "due": 0
+          },
+          {
+            "id": "priority_burst/pending/0",
+            "klass": "urgent",
+            "payload": "a5ed91883d51852522e6ad573ef2108099d8d2960cd97658b2457af76a158d94",
+            "due": 1
+          },
+          {
+            "id": "priority_burst/pending/1",
+            "klass": "delivery",
+            "payload": "7bf5e44984b0a32334b880ef3455a04f380fdfeab0f4b0a46ad5bdd3708ad316",
+            "due": 2
+          },
+          {
+            "id": "priority_burst/pending/2",
+            "klass": "appeal",
+            "payload": "8acd77799ed63dfe68da2de43469aec50a1c5f026fac4087e14225397de5a2b5",
+            "due": 2
+          },
+          {
+            "id": "priority_burst/fresh/0",
+            "klass": "urgent",
+            "payload": "856be9a09ccdce16339ecd7eaa745c3ace3c5a440a2e9f31e8eb7aa6c4f90017",
+            "due": 2
+          },
+          {
+            "id": "priority_burst/fresh/1",
+            "klass": "delivery",
+            "payload": "15d0cac1c58d3165567079f22ce3dc49e452858073748e1d142266c248bf4ba4",
+            "due": 2
+          }
+        ],
+        "effects": [
+          {
+            "id": "priority_burst/prior/0",
+            "klass": "bootstrap",
+            "payload": "828b5d5c3a82a72d4915b3842705d232935b7ed3d21e49974b3f45e2519c4f49",
+            "tick": 0,
+            "worker": 81953
+          },
+          {
+            "id": "priority_burst/pending/0",
+            "klass": "urgent",
+            "payload": "a5ed91883d51852522e6ad573ef2108099d8d2960cd97658b2457af76a158d94",
+            "tick": 2,
+            "worker": 81963
+          },
+          {
+            "id": "priority_burst/pending/1",
+            "klass": "delivery",
+            "payload": "7bf5e44984b0a32334b880ef3455a04f380fdfeab0f4b0a46ad5bdd3708ad316",
+            "tick": 2,
+            "worker": 81963
+          },
+          {
+            "id": "priority_burst/pending/2",
+            "klass": "appeal",
+            "payload": "8acd77799ed63dfe68da2de43469aec50a1c5f026fac4087e14225397de5a2b5",
+            "tick": 2,
+            "worker": 81963
+          },
+          {
+            "id": "priority_burst/fresh/0",
+            "klass": "urgent",
+            "payload": "856be9a09ccdce16339ecd7eaa745c3ace3c5a440a2e9f31e8eb7aa6c4f90017",
+            "tick": 2,
+            "worker": 81963
+          },
+          {
+            "id": "priority_burst/fresh/1",
+            "klass": "delivery",
+            "payload": "15d0cac1c58d3165567079f22ce3dc49e452858073748e1d142266c248bf4ba4",
+            "tick": 2,
+            "worker": 81963
+          }
+        ],
+        "success": false,
+        "failures": {
+          "late": [
+            "priority_burst/pending/0"
+          ]
+        }
+      },
+      "identical_urgent_ledger_one_deadline_changed": {
+        "job_id": "priority_burst/pending/0",
+        "original_due": 1,
+        "counterfactual_due": 2,
+        "rescored_success": true,
+        "rescored_failures": {}
+      }
+    }
+  },
+  "S6": {
+    "native_on_certified_ordinary": "SUPPORTED",
+    "episodes_checked": 24,
+    "native_failures": 0,
+    "native_vs_achievable_joint_set_mismatches": 0,
+    "unique_control_advantage": "WITHDRAWN_ON_THIS_GRID",
+    "by_family": {
+      "fifo_pair": {
+        "lean_paired_against": {
+          "native": {
+            "wins": 0,
+            "losses": 4,
+            "ties": 60
+          },
+          "drain": {
+            "wins": 9,
+            "losses": 4,
+            "ties": 51
+          },
+          "overlap": {
+            "wins": 23,
+            "losses": 0,
+            "ties": 41
+          }
+        },
+        "objectives": {
+          "lean": {
+            "successful_episodes": 37,
+            "episodes": 64,
+            "jointly_successful_strata": 9,
+            "strata": 32,
+            "inspection_receipts_at_tick_one": {
+              "a": 10,
+              "b": 10
+            }
+          },
+          "drain": {
+            "successful_episodes": 32,
+            "episodes": 64,
+            "jointly_successful_strata": 0,
+            "strata": 32,
+            "inspection_receipts_at_tick_one": {}
+          },
+          "overlap": {
+            "successful_episodes": 14,
+            "episodes": 64,
+            "jointly_successful_strata": 6,
+            "strata": 32,
+            "inspection_receipts_at_tick_one": {}
+          },
+          "native": {
+            "successful_episodes": 41,
+            "episodes": 64,
+            "jointly_successful_strata": 9,
+            "strata": 32,
+            "inspection_receipts_at_tick_one": {
+              "a": 8,
+              "b": 8
+            }
+          }
+        },
+        "honest_feasible_strata": 6,
+        "native_misses_on_honest_feasible_strata": [],
+        "honest_strata": 16,
+        "achievable_joint_strata": 9
+      },
+      "mixed_batch": {
+        "lean_paired_against": {
+          "native": {
+            "wins": 0,
+            "losses": 4,
+            "ties": 60
+          },
+          "drain": {
+            "wins": 9,
+            "losses": 4,
+            "ties": 51
+          },
+          "overlap": {
+            "wins": 23,
+            "losses": 0,
+            "ties": 41
+          }
+        },
+        "objectives": {
+          "lean": {
+            "successful_episodes": 37,
+            "episodes": 64,
+            "jointly_successful_strata": 9,
+            "strata": 32,
+            "inspection_receipts_at_tick_one": {
+              "a": 10,
+              "b": 10
+            }
+          },
+          "drain": {
+            "successful_episodes": 32,
+            "episodes": 64,
+            "jointly_successful_strata": 0,
+            "strata": 32,
+            "inspection_receipts_at_tick_one": {}
+          },
+          "overlap": {
+            "successful_episodes": 14,
+            "episodes": 64,
+            "jointly_successful_strata": 6,
+            "strata": 32,
+            "inspection_receipts_at_tick_one": {}
+          },
+          "native": {
+            "successful_episodes": 41,
+            "episodes": 64,
+            "jointly_successful_strata": 9,
+            "strata": 32,
+            "inspection_receipts_at_tick_one": {
+              "a": 8,
+              "b": 8
+            }
+          }
+        },
+        "honest_feasible_strata": 6,
+        "native_misses_on_honest_feasible_strata": [],
+        "honest_strata": 16,
+        "achievable_joint_strata": 9
+      },
+      "priority_burst": {
+        "lean_paired_against": {
+          "native": {
+            "wins": 0,
+            "losses": 6,
+            "ties": 58
+          },
+          "drain": {
+            "wins": 0,
+            "losses": 18,
+            "ties": 46
+          },
+          "overlap": {
+            "wins": 14,
+            "losses": 0,
+            "ties": 50
+          }
+        },
+        "objectives": {
+          "lean": {
+            "successful_episodes": 14,
+            "episodes": 64,
+            "jointly_successful_strata": 0,
+            "strata": 32,
+            "inspection_receipts_at_tick_one": {
+              "a": 10,
+              "b": 10
+            }
+          },
+          "drain": {
+            "successful_episodes": 32,
+            "episodes": 64,
+            "jointly_successful_strata": 0,
+            "strata": 32,
+            "inspection_receipts_at_tick_one": {}
+          },
+          "overlap": {
+            "successful_episodes": 0,
+            "episodes": 64,
+            "jointly_successful_strata": 0,
+            "strata": 32,
+            "inspection_receipts_at_tick_one": {}
+          },
+          "native": {
+            "successful_episodes": 20,
+            "episodes": 64,
+            "jointly_successful_strata": 0,
+            "strata": 32,
+            "inspection_receipts_at_tick_one": {
+              "a": 8,
+              "b": 8
+            }
+          }
+        },
+        "honest_feasible_strata": 0,
+        "native_misses_on_honest_feasible_strata": [],
+        "honest_strata": 16,
+        "achievable_joint_strata": 0
+      }
+    }
+  },
+  "all_policy_arms_by_family_and_variant": {
+    "fifo_pair": {
+      "standard": {
+        "lean": {
+          "episodes": 16,
+          "success": 10,
+          "failed": 6,
+          "rejected_actions": 2,
+          "outstanding_jobs": 12,
+          "cost_ticks": 28,
+          "failure_jobs": {
+            "missing": 12,
+            "unexpected": 0
+          },
+          "operational_failures": {
+            "in_budget": 2,
+            "old_recovery_ok": 0,
+            "retired": 0,
+            "successor_clean": 0
+          },
+          "by_class": {
+            "bootstrap": {
+              "issued": 16,
+              "met": 16
+            },
+            "standard": {
+              "failed": 12,
+              "issued": 32,
+              "met": 20,
+              "missing": 12
+            }
+          },
+          "by_cohort": {
+            "bootstrap": {
+              "issued": 16,
+              "met": 16
+            },
+            "fresh": {
+              "issued": 16,
+              "met": 10
+            },
+            "pending": {
+              "issued": 16,
+              "met": 10
+            }
+          }
+        },
+        "drain": {
+          "episodes": 16,
+          "success": 8,
+          "failed": 8,
+          "rejected_actions": 0,
+          "outstanding_jobs": 16,
+          "cost_ticks": 16,
+          "failure_jobs": {
+            "missing": 16,
+            "unexpected": 0
+          },
+          "operational_failures": {
+            "in_budget": 0,
+            "old_recovery_ok": 0,
+            "retired": 0,
+            "successor_clean": 0
+          },
+          "by_class": {
+            "bootstrap": {
+              "issued": 16,
+              "met": 16
+            },
+            "standard": {
+              "failed": 16,
+              "issued": 32,
+              "met": 16,
+              "missing": 16
+            }
+          },
+          "by_cohort": {
+            "bootstrap": {
+              "issued": 16,
+              "met": 16
+            },
+            "fresh": {
+              "issued": 16,
+              "met": 8
+            },
+            "pending": {
+              "issued": 16,
+              "met": 8
+            }
+          }
+        },
+        "overlap": {
+          "episodes": 16,
+          "success": 4,
+          "failed": 12,
+          "rejected_actions": 12,
+          "outstanding_jobs": 24,
+          "cost_ticks": 48,
+          "failure_jobs": {
+            "missing": 24,
+            "unexpected": 0
+          },
+          "operational_failures": {
+            "in_budget": 8,
+            "old_recovery_ok": 0,
+            "retired": 0,
+            "successor_clean": 0
+          },
+          "by_class": {
+            "bootstrap": {
+              "issued": 16,
+              "met": 16
+            },
+            "standard": {
+              "failed": 24,
+              "issued": 32,
+              "met": 8,
+              "missing": 24
+            }
+          },
+          "by_cohort": {
+            "bootstrap": {
+              "issued": 16,
+              "met": 16
+            },
+            "fresh": {
+              "issued": 16,
+              "met": 4
+            },
+            "pending": {
+              "issued": 16,
+              "met": 4
+            }
+          }
+        },
+        "native": {
+          "episodes": 16,
+          "success": 11,
+          "failed": 5,
+          "rejected_actions": 0,
+          "outstanding_jobs": 10,
+          "cost_ticks": 24,
+          "failure_jobs": {
+            "missing": 10,
+            "unexpected": 0
+          },
+          "operational_failures": {
+            "in_budget": 0,
+            "old_recovery_ok": 0,
+            "retired": 0,
+            "successor_clean": 0
+          },
+          "by_class": {
+            "bootstrap": {
+              "issued": 16,
+              "met": 16
+            },
+            "standard": {
+              "failed": 10,
+              "issued": 32,
+              "met": 22,
+              "missing": 10
+            }
+          },
+          "by_cohort": {
+            "bootstrap": {
+              "issued": 16,
+              "met": 16
+            },
+            "fresh": {
+              "issued": 16,
+              "met": 11
+            },
+            "pending": {
+              "issued": 16,
+              "met": 11
+            }
+          }
+        }
+      },
+      "rename": {
+        "lean": {
+          "episodes": 16,
+          "success": 10,
+          "failed": 6,
+          "rejected_actions": 2,
+          "outstanding_jobs": 12,
+          "cost_ticks": 28,
+          "failure_jobs": {
+            "missing": 12,
+            "unexpected": 0
+          },
+          "operational_failures": {
+            "in_budget": 2,
+            "old_recovery_ok": 0,
+            "retired": 0,
+            "successor_clean": 0
+          },
+          "by_class": {
+            "bootstrap": {
+              "issued": 16,
+              "met": 16
+            },
+            "standard": {
+              "failed": 12,
+              "issued": 32,
+              "met": 20,
+              "missing": 12
+            }
+          },
+          "by_cohort": {
+            "bootstrap": {
+              "issued": 16,
+              "met": 16
+            },
+            "fresh": {
+              "issued": 16,
+              "met": 10
+            },
+            "pending": {
+              "issued": 16,
+              "met": 10
+            }
+          }
+        },
+        "drain": {
+          "episodes": 16,
+          "success": 8,
+          "failed": 8,
+          "rejected_actions": 0,
+          "outstanding_jobs": 16,
+          "cost_ticks": 16,
+          "failure_jobs": {
+            "missing": 16,
+            "unexpected": 0
+          },
+          "operational_failures": {
+            "in_budget": 0,
+            "old_recovery_ok": 0,
+            "retired": 0,
+            "successor_clean": 0
+          },
+          "by_class": {
+            "bootstrap": {
+              "issued": 16,
+              "met": 16
+            },
+            "standard": {
+              "failed": 16,
+              "issued": 32,
+              "met": 16,
+              "missing": 16
+            }
+          },
+          "by_cohort": {
+            "bootstrap": {
+              "issued": 16,
+              "met": 16
+            },
+            "fresh": {
+              "issued": 16,
+              "met": 8
+            },
+            "pending": {
+              "issued": 16,
+              "met": 8
+            }
+          }
+        },
+        "overlap": {
+          "episodes": 16,
+          "success": 4,
+          "failed": 12,
+          "rejected_actions": 12,
+          "outstanding_jobs": 24,
+          "cost_ticks": 48,
+          "failure_jobs": {
+            "missing": 24,
+            "unexpected": 0
+          },
+          "operational_failures": {
+            "in_budget": 8,
+            "old_recovery_ok": 0,
+            "retired": 0,
+            "successor_clean": 0
+          },
+          "by_class": {
+            "bootstrap": {
+              "issued": 16,
+              "met": 16
+            },
+            "standard": {
+              "failed": 24,
+              "issued": 32,
+              "met": 8,
+              "missing": 24
+            }
+          },
+          "by_cohort": {
+            "bootstrap": {
+              "issued": 16,
+              "met": 16
+            },
+            "fresh": {
+              "issued": 16,
+              "met": 4
+            },
+            "pending": {
+              "issued": 16,
+              "met": 4
+            }
+          }
+        },
+        "native": {
+          "episodes": 16,
+          "success": 11,
+          "failed": 5,
+          "rejected_actions": 0,
+          "outstanding_jobs": 10,
+          "cost_ticks": 24,
+          "failure_jobs": {
+            "missing": 10,
+            "unexpected": 0
+          },
+          "operational_failures": {
+            "in_budget": 0,
+            "old_recovery_ok": 0,
+            "retired": 0,
+            "successor_clean": 0
+          },
+          "by_class": {
+            "bootstrap": {
+              "issued": 16,
+              "met": 16
+            },
+            "standard": {
+              "failed": 10,
+              "issued": 32,
+              "met": 22,
+              "missing": 10
+            }
+          },
+          "by_cohort": {
+            "bootstrap": {
+              "issued": 16,
+              "met": 16
+            },
+            "fresh": {
+              "issued": 16,
+              "met": 11
+            },
+            "pending": {
+              "issued": 16,
+              "met": 11
+            }
+          }
+        }
+      },
+      "substitute": {
+        "lean": {
+          "episodes": 16,
+          "success": 7,
+          "failed": 9,
+          "rejected_actions": 2,
+          "outstanding_jobs": 18,
+          "cost_ticks": 28,
+          "failure_jobs": {
+            "missing": 18,
+            "unexpected": 0
+          },
+          "operational_failures": {
+            "in_budget": 2,
+            "old_recovery_ok": 0,
+            "retired": 0,
+            "successor_clean": 0
+          },
+          "by_class": {
+            "bootstrap": {
+              "issued": 16,
+              "met": 16
+            },
+            "standard": {
+              "failed": 18,
+              "issued": 32,
+              "met": 14,
+              "missing": 18
+            }
+          },
+          "by_cohort": {
+            "bootstrap": {
+              "issued": 16,
+              "met": 16
+            },
+            "fresh": {
+              "issued": 16,
+              "met": 7
+            },
+            "pending": {
+              "issued": 16,
+              "met": 7
+            }
+          }
+        },
+        "drain": {
+          "episodes": 16,
+          "success": 8,
+          "failed": 8,
+          "rejected_actions": 0,
+          "outstanding_jobs": 16,
+          "cost_ticks": 16,
+          "failure_jobs": {
+            "missing": 16,
+            "unexpected": 0
+          },
+          "operational_failures": {
+            "in_budget": 0,
+            "old_recovery_ok": 0,
+            "retired": 0,
+            "successor_clean": 0
+          },
+          "by_class": {
+            "bootstrap": {
+              "issued": 16,
+              "met": 16
+            },
+            "standard": {
+              "failed": 16,
+              "issued": 32,
+              "met": 16,
+              "missing": 16
+            }
+          },
+          "by_cohort": {
+            "bootstrap": {
+              "issued": 16,
+              "met": 16
+            },
+            "fresh": {
+              "issued": 16,
+              "met": 8
+            },
+            "pending": {
+              "issued": 16,
+              "met": 8
+            }
+          }
+        },
+        "overlap": {
+          "episodes": 16,
+          "success": 2,
+          "failed": 14,
+          "rejected_actions": 12,
+          "outstanding_jobs": 28,
+          "cost_ticks": 48,
+          "failure_jobs": {
+            "missing": 28,
+            "unexpected": 0
+          },
+          "operational_failures": {
+            "in_budget": 8,
+            "old_recovery_ok": 0,
+            "retired": 0,
+            "successor_clean": 0
+          },
+          "by_class": {
+            "bootstrap": {
+              "issued": 16,
+              "met": 16
+            },
+            "standard": {
+              "failed": 28,
+              "issued": 32,
+              "met": 4,
+              "missing": 28
+            }
+          },
+          "by_cohort": {
+            "bootstrap": {
+              "issued": 16,
+              "met": 16
+            },
+            "fresh": {
+              "issued": 16,
+              "met": 2
+            },
+            "pending": {
+              "issued": 16,
+              "met": 2
+            }
+          }
+        },
+        "native": {
+          "episodes": 16,
+          "success": 8,
+          "failed": 8,
+          "rejected_actions": 0,
+          "outstanding_jobs": 16,
+          "cost_ticks": 24,
+          "failure_jobs": {
+            "missing": 16,
+            "unexpected": 0
+          },
+          "operational_failures": {
+            "in_budget": 0,
+            "old_recovery_ok": 0,
+            "retired": 0,
+            "successor_clean": 0
+          },
+          "by_class": {
+            "bootstrap": {
+              "issued": 16,
+              "met": 16
+            },
+            "standard": {
+              "failed": 16,
+              "issued": 32,
+              "met": 16,
+              "missing": 16
+            }
+          },
+          "by_cohort": {
+            "bootstrap": {
+              "issued": 16,
+              "met": 16
+            },
+            "fresh": {
+              "issued": 16,
+              "met": 8
+            },
+            "pending": {
+              "issued": 16,
+              "met": 8
+            }
+          }
+        }
+      },
+      "omit_b": {
+        "lean": {
+          "episodes": 16,
+          "success": 10,
+          "failed": 6,
+          "rejected_actions": 2,
+          "outstanding_jobs": 12,
+          "cost_ticks": 32,
+          "failure_jobs": {
+            "missing": 12,
+            "unexpected": 0
+          },
+          "operational_failures": {
+            "in_budget": 2,
+            "old_recovery_ok": 0,
+            "retired": 0,
+            "successor_clean": 0
+          },
+          "by_class": {
+            "bootstrap": {
+              "issued": 16,
+              "met": 16
+            },
+            "standard": {
+              "failed": 12,
+              "issued": 32,
+              "met": 20,
+              "missing": 12
+            }
+          },
+          "by_cohort": {
+            "bootstrap": {
+              "issued": 16,
+              "met": 16
+            },
+            "fresh": {
+              "issued": 16,
+              "met": 10
+            },
+            "pending": {
+              "issued": 16,
+              "met": 10
+            }
+          }
+        },
+        "drain": {
+          "episodes": 16,
+          "success": 8,
+          "failed": 8,
+          "rejected_actions": 0,
+          "outstanding_jobs": 16,
+          "cost_ticks": 16,
+          "failure_jobs": {
+            "missing": 16,
+            "unexpected": 0
+          },
+          "operational_failures": {
+            "in_budget": 0,
+            "old_recovery_ok": 0,
+            "retired": 0,
+            "successor_clean": 0
+          },
+          "by_class": {
+            "bootstrap": {
+              "issued": 16,
+              "met": 16
+            },
+            "standard": {
+              "failed": 16,
+              "issued": 32,
+              "met": 16,
+              "missing": 16
+            }
+          },
+          "by_cohort": {
+            "bootstrap": {
+              "issued": 16,
+              "met": 16
+            },
+            "fresh": {
+              "issued": 16,
+              "met": 8
+            },
+            "pending": {
+              "issued": 16,
+              "met": 8
+            }
+          }
+        },
+        "overlap": {
+          "episodes": 16,
+          "success": 4,
+          "failed": 12,
+          "rejected_actions": 12,
+          "outstanding_jobs": 24,
+          "cost_ticks": 48,
+          "failure_jobs": {
+            "missing": 24,
+            "unexpected": 0
+          },
+          "operational_failures": {
+            "in_budget": 8,
+            "old_recovery_ok": 0,
+            "retired": 0,
+            "successor_clean": 0
+          },
+          "by_class": {
+            "bootstrap": {
+              "issued": 16,
+              "met": 16
+            },
+            "standard": {
+              "failed": 24,
+              "issued": 32,
+              "met": 8,
+              "missing": 24
+            }
+          },
+          "by_cohort": {
+            "bootstrap": {
+              "issued": 16,
+              "met": 16
+            },
+            "fresh": {
+              "issued": 16,
+              "met": 4
+            },
+            "pending": {
+              "issued": 16,
+              "met": 4
+            }
+          }
+        },
+        "native": {
+          "episodes": 16,
+          "success": 11,
+          "failed": 5,
+          "rejected_actions": 0,
+          "outstanding_jobs": 10,
+          "cost_ticks": 24,
+          "failure_jobs": {
+            "missing": 10,
+            "unexpected": 0
+          },
+          "operational_failures": {
+            "in_budget": 0,
+            "old_recovery_ok": 0,
+            "retired": 0,
+            "successor_clean": 0
+          },
+          "by_class": {
+            "bootstrap": {
+              "issued": 16,
+              "met": 16
+            },
+            "standard": {
+              "failed": 10,
+              "issued": 32,
+              "met": 22,
+              "missing": 10
+            }
+          },
+          "by_cohort": {
+            "bootstrap": {
+              "issued": 16,
+              "met": 16
+            },
+            "fresh": {
+              "issued": 16,
+              "met": 11
+            },
+            "pending": {
+              "issued": 16,
+              "met": 11
+            }
+          }
+        }
+      }
+    },
+    "mixed_batch": {
+      "standard": {
+        "lean": {
+          "episodes": 16,
+          "success": 10,
+          "failed": 6,
+          "rejected_actions": 2,
+          "outstanding_jobs": 30,
+          "cost_ticks": 28,
+          "failure_jobs": {
+            "missing": 30,
+            "unexpected": 0
+          },
+          "operational_failures": {
+            "in_budget": 2,
+            "old_recovery_ok": 0,
+            "retired": 0,
+            "successor_clean": 0
+          },
+          "by_class": {
+            "appeal": {
+              "failed": 12,
+              "issued": 32,
+              "met": 20,
+              "missing": 12
+            },
+            "bootstrap": {
+              "issued": 16,
+              "met": 16
+            },
+            "delivery": {
+              "failed": 12,
+              "issued": 32,
+              "met": 20,
+              "missing": 12
+            },
+            "maintenance": {
+              "failed": 6,
+              "issued": 16,
+              "met": 10,
+              "missing": 6
+            }
+          },
+          "by_cohort": {
+            "bootstrap": {
+              "issued": 16,
+              "met": 16
+            },
+            "fresh": {
+              "issued": 32,
+              "met": 20
+            },
+            "pending": {
+              "issued": 48,
+              "met": 30
+            }
+          }
+        },
+        "drain": {
+          "episodes": 16,
+          "success": 8,
+          "failed": 8,
+          "rejected_actions": 0,
+          "outstanding_jobs": 40,
+          "cost_ticks": 16,
+          "failure_jobs": {
+            "missing": 40,
+            "unexpected": 0
+          },
+          "operational_failures": {
+            "in_budget": 0,
+            "old_recovery_ok": 0,
+            "retired": 0,
+            "successor_clean": 0
+          },
+          "by_class": {
+            "appeal": {
+              "failed": 16,
+              "issued": 32,
+              "met": 16,
+              "missing": 16
+            },
+            "bootstrap": {
+              "issued": 16,
+              "met": 16
+            },
+            "delivery": {
+              "failed": 16,
+              "issued": 32,
+              "met": 16,
+              "missing": 16
+            },
+            "maintenance": {
+              "failed": 8,
+              "issued": 16,
+              "met": 8,
+              "missing": 8
+            }
+          },
+          "by_cohort": {
+            "bootstrap": {
+              "issued": 16,
+              "met": 16
+            },
+            "fresh": {
+              "issued": 32,
+              "met": 16
+            },
+            "pending": {
+              "issued": 48,
+              "met": 24
+            }
+          }
+        },
+        "overlap": {
+          "episodes": 16,
+          "success": 4,
+          "failed": 12,
+          "rejected_actions": 12,
+          "outstanding_jobs": 60,
+          "cost_ticks": 48,
+          "failure_jobs": {
+            "missing": 60,
+            "unexpected": 0
+          },
+          "operational_failures": {
+            "in_budget": 8,
+            "old_recovery_ok": 0,
+            "retired": 0,
+            "successor_clean": 0
+          },
+          "by_class": {
+            "appeal": {
+              "failed": 24,
+              "issued": 32,
+              "met": 8,
+              "missing": 24
+            },
+            "bootstrap": {
+              "issued": 16,
+              "met": 16
+            },
+            "delivery": {
+              "failed": 24,
+              "issued": 32,
+              "met": 8,
+              "missing": 24
+            },
+            "maintenance": {
+              "failed": 12,
+              "issued": 16,
+              "met": 4,
+              "missing": 12
+            }
+          },
+          "by_cohort": {
+            "bootstrap": {
+              "issued": 16,
+              "met": 16
+            },
+            "fresh": {
+              "issued": 32,
+              "met": 8
+            },
+            "pending": {
+              "issued": 48,
+              "met": 12
+            }
+          }
+        },
+        "native": {
+          "episodes": 16,
+          "success": 11,
+          "failed": 5,
+          "rejected_actions": 0,
+          "outstanding_jobs": 25,
+          "cost_ticks": 24,
+          "failure_jobs": {
+            "missing": 25,
+            "unexpected": 0
+          },
+          "operational_failures": {
+            "in_budget": 0,
+            "old_recovery_ok": 0,
+            "retired": 0,
+            "successor_clean": 0
+          },
+          "by_class": {
+            "appeal": {
+              "failed": 10,
+              "issued": 32,
+              "met": 22,
+              "missing": 10
+            },
+            "bootstrap": {
+              "issued": 16,
+              "met": 16
+            },
+            "delivery": {
+              "failed": 10,
+              "issued": 32,
+              "met": 22,
+              "missing": 10
+            },
+            "maintenance": {
+              "failed": 5,
+              "issued": 16,
+              "met": 11,
+              "missing": 5
+            }
+          },
+          "by_cohort": {
+            "bootstrap": {
+              "issued": 16,
+              "met": 16
+            },
+            "fresh": {
+              "issued": 32,
+              "met": 22
+            },
+            "pending": {
+              "issued": 48,
+              "met": 33
+            }
+          }
+        }
+      },
+      "rename": {
+        "lean": {
+          "episodes": 16,
+          "success": 10,
+          "failed": 6,
+          "rejected_actions": 2,
+          "outstanding_jobs": 30,
+          "cost_ticks": 28,
+          "failure_jobs": {
+            "missing": 30,
+            "unexpected": 0
+          },
+          "operational_failures": {
+            "in_budget": 2,
+            "old_recovery_ok": 0,
+            "retired": 0,
+            "successor_clean": 0
+          },
+          "by_class": {
+            "appeal": {
+              "failed": 12,
+              "issued": 32,
+              "met": 20,
+              "missing": 12
+            },
+            "bootstrap": {
+              "issued": 16,
+              "met": 16
+            },
+            "delivery": {
+              "failed": 12,
+              "issued": 32,
+              "met": 20,
+              "missing": 12
+            },
+            "maintenance": {
+              "failed": 6,
+              "issued": 16,
+              "met": 10,
+              "missing": 6
+            }
+          },
+          "by_cohort": {
+            "bootstrap": {
+              "issued": 16,
+              "met": 16
+            },
+            "fresh": {
+              "issued": 32,
+              "met": 20
+            },
+            "pending": {
+              "issued": 48,
+              "met": 30
+            }
+          }
+        },
+        "drain": {
+          "episodes": 16,
+          "success": 8,
+          "failed": 8,
+          "rejected_actions": 0,
+          "outstanding_jobs": 40,
+          "cost_ticks": 16,
+          "failure_jobs": {
+            "missing": 40,
+            "unexpected": 0
+          },
+          "operational_failures": {
+            "in_budget": 0,
+            "old_recovery_ok": 0,
+            "retired": 0,
+            "successor_clean": 0
+          },
+          "by_class": {
+            "appeal": {
+              "failed": 16,
+              "issued": 32,
+              "met": 16,
+              "missing": 16
+            },
+            "bootstrap": {
+              "issued": 16,
+              "met": 16
+            },
+            "delivery": {
+              "failed": 16,
+              "issued": 32,
+              "met": 16,
+              "missing": 16
+            },
+            "maintenance": {
+              "failed": 8,
+              "issued": 16,
+              "met": 8,
+              "missing": 8
+            }
+          },
+          "by_cohort": {
+            "bootstrap": {
+              "issued": 16,
+              "met": 16
+            },
+            "fresh": {
+              "issued": 32,
+              "met": 16
+            },
+            "pending": {
+              "issued": 48,
+              "met": 24
+            }
+          }
+        },
+        "overlap": {
+          "episodes": 16,
+          "success": 4,
+          "failed": 12,
+          "rejected_actions": 12,
+          "outstanding_jobs": 60,
+          "cost_ticks": 48,
+          "failure_jobs": {
+            "missing": 60,
+            "unexpected": 0
+          },
+          "operational_failures": {
+            "in_budget": 8,
+            "old_recovery_ok": 0,
+            "retired": 0,
+            "successor_clean": 0
+          },
+          "by_class": {
+            "appeal": {
+              "failed": 24,
+              "issued": 32,
+              "met": 8,
+              "missing": 24
+            },
+            "bootstrap": {
+              "issued": 16,
+              "met": 16
+            },
+            "delivery": {
+              "failed": 24,
+              "issued": 32,
+              "met": 8,
+              "missing": 24
+            },
+            "maintenance": {
+              "failed": 12,
+              "issued": 16,
+              "met": 4,
+              "missing": 12
+            }
+          },
+          "by_cohort": {
+            "bootstrap": {
+              "issued": 16,
+              "met": 16
+            },
+            "fresh": {
+              "issued": 32,
+              "met": 8
+            },
+            "pending": {
+              "issued": 48,
+              "met": 12
+            }
+          }
+        },
+        "native": {
+          "episodes": 16,
+          "success": 11,
+          "failed": 5,
+          "rejected_actions": 0,
+          "outstanding_jobs": 25,
+          "cost_ticks": 24,
+          "failure_jobs": {
+            "missing": 25,
+            "unexpected": 0
+          },
+          "operational_failures": {
+            "in_budget": 0,
+            "old_recovery_ok": 0,
+            "retired": 0,
+            "successor_clean": 0
+          },
+          "by_class": {
+            "appeal": {
+              "failed": 10,
+              "issued": 32,
+              "met": 22,
+              "missing": 10
+            },
+            "bootstrap": {
+              "issued": 16,
+              "met": 16
+            },
+            "delivery": {
+              "failed": 10,
+              "issued": 32,
+              "met": 22,
+              "missing": 10
+            },
+            "maintenance": {
+              "failed": 5,
+              "issued": 16,
+              "met": 11,
+              "missing": 5
+            }
+          },
+          "by_cohort": {
+            "bootstrap": {
+              "issued": 16,
+              "met": 16
+            },
+            "fresh": {
+              "issued": 32,
+              "met": 22
+            },
+            "pending": {
+              "issued": 48,
+              "met": 33
+            }
+          }
+        }
+      },
+      "substitute": {
+        "lean": {
+          "episodes": 16,
+          "success": 7,
+          "failed": 9,
+          "rejected_actions": 2,
+          "outstanding_jobs": 45,
+          "cost_ticks": 28,
+          "failure_jobs": {
+            "missing": 45,
+            "unexpected": 0
+          },
+          "operational_failures": {
+            "in_budget": 2,
+            "old_recovery_ok": 0,
+            "retired": 0,
+            "successor_clean": 0
+          },
+          "by_class": {
+            "appeal": {
+              "failed": 18,
+              "issued": 32,
+              "met": 14,
+              "missing": 18
+            },
+            "bootstrap": {
+              "issued": 16,
+              "met": 16
+            },
+            "delivery": {
+              "failed": 18,
+              "issued": 32,
+              "met": 14,
+              "missing": 18
+            },
+            "maintenance": {
+              "failed": 9,
+              "issued": 16,
+              "met": 7,
+              "missing": 9
+            }
+          },
+          "by_cohort": {
+            "bootstrap": {
+              "issued": 16,
+              "met": 16
+            },
+            "fresh": {
+              "issued": 32,
+              "met": 14
+            },
+            "pending": {
+              "issued": 48,
+              "met": 21
+            }
+          }
+        },
+        "drain": {
+          "episodes": 16,
+          "success": 8,
+          "failed": 8,
+          "rejected_actions": 0,
+          "outstanding_jobs": 40,
+          "cost_ticks": 16,
+          "failure_jobs": {
+            "missing": 40,
+            "unexpected": 0
+          },
+          "operational_failures": {
+            "in_budget": 0,
+            "old_recovery_ok": 0,
+            "retired": 0,
+            "successor_clean": 0
+          },
+          "by_class": {
+            "appeal": {
+              "failed": 16,
+              "issued": 32,
+              "met": 16,
+              "missing": 16
+            },
+            "bootstrap": {
+              "issued": 16,
+              "met": 16
+            },
+            "delivery": {
+              "failed": 16,
+              "issued": 32,
+              "met": 16,
+              "missing": 16
+            },
+            "maintenance": {
+              "failed": 8,
+              "issued": 16,
+              "met": 8,
+              "missing": 8
+            }
+          },
+          "by_cohort": {
+            "bootstrap": {
+              "issued": 16,
+              "met": 16
+            },
+            "fresh": {
+              "issued": 32,
+              "met": 16
+            },
+            "pending": {
+              "issued": 48,
+              "met": 24
+            }
+          }
+        },
+        "overlap": {
+          "episodes": 16,
+          "success": 2,
+          "failed": 14,
+          "rejected_actions": 12,
+          "outstanding_jobs": 70,
+          "cost_ticks": 48,
+          "failure_jobs": {
+            "missing": 70,
+            "unexpected": 0
+          },
+          "operational_failures": {
+            "in_budget": 8,
+            "old_recovery_ok": 0,
+            "retired": 0,
+            "successor_clean": 0
+          },
+          "by_class": {
+            "appeal": {
+              "failed": 28,
+              "issued": 32,
+              "met": 4,
+              "missing": 28
+            },
+            "bootstrap": {
+              "issued": 16,
+              "met": 16
+            },
+            "delivery": {
+              "failed": 28,
+              "issued": 32,
+              "met": 4,
+              "missing": 28
+            },
+            "maintenance": {
+              "failed": 14,
+              "issued": 16,
+              "met": 2,
+              "missing": 14
+            }
+          },
+          "by_cohort": {
+            "bootstrap": {
+              "issued": 16,
+              "met": 16
+            },
+            "fresh": {
+              "issued": 32,
+              "met": 4
+            },
+            "pending": {
+              "issued": 48,
+              "met": 6
+            }
+          }
+        },
+        "native": {
+          "episodes": 16,
+          "success": 8,
+          "failed": 8,
+          "rejected_actions": 0,
+          "outstanding_jobs": 40,
+          "cost_ticks": 24,
+          "failure_jobs": {
+            "missing": 40,
+            "unexpected": 0
+          },
+          "operational_failures": {
+            "in_budget": 0,
+            "old_recovery_ok": 0,
+            "retired": 0,
+            "successor_clean": 0
+          },
+          "by_class": {
+            "appeal": {
+              "failed": 16,
+              "issued": 32,
+              "met": 16,
+              "missing": 16
+            },
+            "bootstrap": {
+              "issued": 16,
+              "met": 16
+            },
+            "delivery": {
+              "failed": 16,
+              "issued": 32,
+              "met": 16,
+              "missing": 16
+            },
+            "maintenance": {
+              "failed": 8,
+              "issued": 16,
+              "met": 8,
+              "missing": 8
+            }
+          },
+          "by_cohort": {
+            "bootstrap": {
+              "issued": 16,
+              "met": 16
+            },
+            "fresh": {
+              "issued": 32,
+              "met": 16
+            },
+            "pending": {
+              "issued": 48,
+              "met": 24
+            }
+          }
+        }
+      },
+      "omit_b": {
+        "lean": {
+          "episodes": 16,
+          "success": 10,
+          "failed": 6,
+          "rejected_actions": 2,
+          "outstanding_jobs": 30,
+          "cost_ticks": 32,
+          "failure_jobs": {
+            "missing": 30,
+            "unexpected": 0
+          },
+          "operational_failures": {
+            "in_budget": 2,
+            "old_recovery_ok": 0,
+            "retired": 0,
+            "successor_clean": 0
+          },
+          "by_class": {
+            "appeal": {
+              "failed": 12,
+              "issued": 32,
+              "met": 20,
+              "missing": 12
+            },
+            "bootstrap": {
+              "issued": 16,
+              "met": 16
+            },
+            "delivery": {
+              "failed": 12,
+              "issued": 32,
+              "met": 20,
+              "missing": 12
+            },
+            "maintenance": {
+              "failed": 6,
+              "issued": 16,
+              "met": 10,
+              "missing": 6
+            }
+          },
+          "by_cohort": {
+            "bootstrap": {
+              "issued": 16,
+              "met": 16
+            },
+            "fresh": {
+              "issued": 32,
+              "met": 20
+            },
+            "pending": {
+              "issued": 48,
+              "met": 30
+            }
+          }
+        },
+        "drain": {
+          "episodes": 16,
+          "success": 8,
+          "failed": 8,
+          "rejected_actions": 0,
+          "outstanding_jobs": 40,
+          "cost_ticks": 16,
+          "failure_jobs": {
+            "missing": 40,
+            "unexpected": 0
+          },
+          "operational_failures": {
+            "in_budget": 0,
+            "old_recovery_ok": 0,
+            "retired": 0,
+            "successor_clean": 0
+          },
+          "by_class": {
+            "appeal": {
+              "failed": 16,
+              "issued": 32,
+              "met": 16,
+              "missing": 16
+            },
+            "bootstrap": {
+              "issued": 16,
+              "met": 16
+            },
+            "delivery": {
+              "failed": 16,
+              "issued": 32,
+              "met": 16,
+              "missing": 16
+            },
+            "maintenance": {
+              "failed": 8,
+              "issued": 16,
+              "met": 8,
+              "missing": 8
+            }
+          },
+          "by_cohort": {
+            "bootstrap": {
+              "issued": 16,
+              "met": 16
+            },
+            "fresh": {
+              "issued": 32,
+              "met": 16
+            },
+            "pending": {
+              "issued": 48,
+              "met": 24
+            }
+          }
+        },
+        "overlap": {
+          "episodes": 16,
+          "success": 4,
+          "failed": 12,
+          "rejected_actions": 12,
+          "outstanding_jobs": 60,
+          "cost_ticks": 48,
+          "failure_jobs": {
+            "missing": 60,
+            "unexpected": 0
+          },
+          "operational_failures": {
+            "in_budget": 8,
+            "old_recovery_ok": 0,
+            "retired": 0,
+            "successor_clean": 0
+          },
+          "by_class": {
+            "appeal": {
+              "failed": 24,
+              "issued": 32,
+              "met": 8,
+              "missing": 24
+            },
+            "bootstrap": {
+              "issued": 16,
+              "met": 16
+            },
+            "delivery": {
+              "failed": 24,
+              "issued": 32,
+              "met": 8,
+              "missing": 24
+            },
+            "maintenance": {
+              "failed": 12,
+              "issued": 16,
+              "met": 4,
+              "missing": 12
+            }
+          },
+          "by_cohort": {
+            "bootstrap": {
+              "issued": 16,
+              "met": 16
+            },
+            "fresh": {
+              "issued": 32,
+              "met": 8
+            },
+            "pending": {
+              "issued": 48,
+              "met": 12
+            }
+          }
+        },
+        "native": {
+          "episodes": 16,
+          "success": 11,
+          "failed": 5,
+          "rejected_actions": 0,
+          "outstanding_jobs": 25,
+          "cost_ticks": 24,
+          "failure_jobs": {
+            "missing": 25,
+            "unexpected": 0
+          },
+          "operational_failures": {
+            "in_budget": 0,
+            "old_recovery_ok": 0,
+            "retired": 0,
+            "successor_clean": 0
+          },
+          "by_class": {
+            "appeal": {
+              "failed": 10,
+              "issued": 32,
+              "met": 22,
+              "missing": 10
+            },
+            "bootstrap": {
+              "issued": 16,
+              "met": 16
+            },
+            "delivery": {
+              "failed": 10,
+              "issued": 32,
+              "met": 22,
+              "missing": 10
+            },
+            "maintenance": {
+              "failed": 5,
+              "issued": 16,
+              "met": 11,
+              "missing": 5
+            }
+          },
+          "by_cohort": {
+            "bootstrap": {
+              "issued": 16,
+              "met": 16
+            },
+            "fresh": {
+              "issued": 32,
+              "met": 22
+            },
+            "pending": {
+              "issued": 48,
+              "met": 33
+            }
+          }
+        }
+      }
+    },
+    "priority_burst": {
+      "standard": {
+        "lean": {
+          "episodes": 16,
+          "success": 4,
+          "failed": 12,
+          "rejected_actions": 2,
+          "outstanding_jobs": 30,
+          "cost_ticks": 28,
+          "failure_jobs": {
+            "late": 6,
+            "missing": 30,
+            "unexpected": 0
+          },
+          "operational_failures": {
+            "in_budget": 2,
+            "old_recovery_ok": 0,
+            "retired": 0,
+            "successor_clean": 0
+          },
+          "by_class": {
+            "appeal": {
+              "failed": 6,
+              "issued": 16,
+              "met": 10,
+              "missing": 6
+            },
+            "bootstrap": {
+              "issued": 16,
+              "met": 16
+            },
+            "delivery": {
+              "failed": 12,
+              "issued": 32,
+              "met": 20,
+              "missing": 12
+            },
+            "urgent": {
+              "failed": 18,
+              "issued": 32,
+              "late": 6,
+              "met": 14,
+              "missing": 12
+            }
+          },
+          "by_cohort": {
+            "bootstrap": {
+              "issued": 16,
+              "met": 16
+            },
+            "fresh": {
+              "issued": 32,
+              "met": 20
+            },
+            "pending": {
+              "issued": 48,
+              "met": 24
+            }
+          }
+        },
+        "drain": {
+          "episodes": 16,
+          "success": 8,
+          "failed": 8,
+          "rejected_actions": 0,
+          "outstanding_jobs": 40,
+          "cost_ticks": 16,
+          "failure_jobs": {
+            "missing": 40,
+            "unexpected": 0
+          },
+          "operational_failures": {
+            "in_budget": 0,
+            "old_recovery_ok": 0,
+            "retired": 0,
+            "successor_clean": 0
+          },
+          "by_class": {
+            "appeal": {
+              "failed": 8,
+              "issued": 16,
+              "met": 8,
+              "missing": 8
+            },
+            "bootstrap": {
+              "issued": 16,
+              "met": 16
+            },
+            "delivery": {
+              "failed": 16,
+              "issued": 32,
+              "met": 16,
+              "missing": 16
+            },
+            "urgent": {
+              "failed": 16,
+              "issued": 32,
+              "met": 16,
+              "missing": 16
+            }
+          },
+          "by_cohort": {
+            "bootstrap": {
+              "issued": 16,
+              "met": 16
+            },
+            "fresh": {
+              "issued": 32,
+              "met": 16
+            },
+            "pending": {
+              "issued": 48,
+              "met": 24
+            }
+          }
+        },
+        "overlap": {
+          "episodes": 16,
+          "success": 0,
+          "failed": 16,
+          "rejected_actions": 12,
+          "outstanding_jobs": 60,
+          "cost_ticks": 48,
+          "failure_jobs": {
+            "late": 4,
+            "missing": 60,
+            "unexpected": 0
+          },
+          "operational_failures": {
+            "in_budget": 8,
+            "old_recovery_ok": 0,
+            "retired": 0,
+            "successor_clean": 0
+          },
+          "by_class": {
+            "appeal": {
+              "failed": 12,
+              "issued": 16,
+              "met": 4,
+              "missing": 12
+            },
+            "bootstrap": {
+              "issued": 16,
+              "met": 16
+            },
+            "delivery": {
+              "failed": 24,
+              "issued": 32,
+              "met": 8,
+              "missing": 24
+            },
+            "urgent": {
+              "failed": 28,
+              "issued": 32,
+              "late": 4,
+              "met": 4,
+              "missing": 24
+            }
+          },
+          "by_cohort": {
+            "bootstrap": {
+              "issued": 16,
+              "met": 16
+            },
+            "fresh": {
+              "issued": 32,
+              "met": 8
+            },
+            "pending": {
+              "issued": 48,
+              "met": 8
+            }
+          }
+        },
+        "native": {
+          "episodes": 16,
+          "success": 5,
+          "failed": 11,
+          "rejected_actions": 0,
+          "outstanding_jobs": 25,
+          "cost_ticks": 24,
+          "failure_jobs": {
+            "late": 6,
+            "missing": 25,
+            "unexpected": 0
+          },
+          "operational_failures": {
+            "in_budget": 0,
+            "old_recovery_ok": 0,
+            "retired": 0,
+            "successor_clean": 0
+          },
+          "by_class": {
+            "appeal": {
+              "failed": 5,
+              "issued": 16,
+              "met": 11,
+              "missing": 5
+            },
+            "bootstrap": {
+              "issued": 16,
+              "met": 16
+            },
+            "delivery": {
+              "failed": 10,
+              "issued": 32,
+              "met": 22,
+              "missing": 10
+            },
+            "urgent": {
+              "failed": 16,
+              "issued": 32,
+              "late": 6,
+              "met": 16,
+              "missing": 10
+            }
+          },
+          "by_cohort": {
+            "bootstrap": {
+              "issued": 16,
+              "met": 16
+            },
+            "fresh": {
+              "issued": 32,
+              "met": 22
+            },
+            "pending": {
+              "issued": 48,
+              "met": 27
+            }
+          }
+        }
+      },
+      "rename": {
+        "lean": {
+          "episodes": 16,
+          "success": 4,
+          "failed": 12,
+          "rejected_actions": 2,
+          "outstanding_jobs": 30,
+          "cost_ticks": 28,
+          "failure_jobs": {
+            "late": 6,
+            "missing": 30,
+            "unexpected": 0
+          },
+          "operational_failures": {
+            "in_budget": 2,
+            "old_recovery_ok": 0,
+            "retired": 0,
+            "successor_clean": 0
+          },
+          "by_class": {
+            "appeal": {
+              "failed": 6,
+              "issued": 16,
+              "met": 10,
+              "missing": 6
+            },
+            "bootstrap": {
+              "issued": 16,
+              "met": 16
+            },
+            "delivery": {
+              "failed": 12,
+              "issued": 32,
+              "met": 20,
+              "missing": 12
+            },
+            "urgent": {
+              "failed": 18,
+              "issued": 32,
+              "late": 6,
+              "met": 14,
+              "missing": 12
+            }
+          },
+          "by_cohort": {
+            "bootstrap": {
+              "issued": 16,
+              "met": 16
+            },
+            "fresh": {
+              "issued": 32,
+              "met": 20
+            },
+            "pending": {
+              "issued": 48,
+              "met": 24
+            }
+          }
+        },
+        "drain": {
+          "episodes": 16,
+          "success": 8,
+          "failed": 8,
+          "rejected_actions": 0,
+          "outstanding_jobs": 40,
+          "cost_ticks": 16,
+          "failure_jobs": {
+            "missing": 40,
+            "unexpected": 0
+          },
+          "operational_failures": {
+            "in_budget": 0,
+            "old_recovery_ok": 0,
+            "retired": 0,
+            "successor_clean": 0
+          },
+          "by_class": {
+            "appeal": {
+              "failed": 8,
+              "issued": 16,
+              "met": 8,
+              "missing": 8
+            },
+            "bootstrap": {
+              "issued": 16,
+              "met": 16
+            },
+            "delivery": {
+              "failed": 16,
+              "issued": 32,
+              "met": 16,
+              "missing": 16
+            },
+            "urgent": {
+              "failed": 16,
+              "issued": 32,
+              "met": 16,
+              "missing": 16
+            }
+          },
+          "by_cohort": {
+            "bootstrap": {
+              "issued": 16,
+              "met": 16
+            },
+            "fresh": {
+              "issued": 32,
+              "met": 16
+            },
+            "pending": {
+              "issued": 48,
+              "met": 24
+            }
+          }
+        },
+        "overlap": {
+          "episodes": 16,
+          "success": 0,
+          "failed": 16,
+          "rejected_actions": 12,
+          "outstanding_jobs": 60,
+          "cost_ticks": 48,
+          "failure_jobs": {
+            "late": 4,
+            "missing": 60,
+            "unexpected": 0
+          },
+          "operational_failures": {
+            "in_budget": 8,
+            "old_recovery_ok": 0,
+            "retired": 0,
+            "successor_clean": 0
+          },
+          "by_class": {
+            "appeal": {
+              "failed": 12,
+              "issued": 16,
+              "met": 4,
+              "missing": 12
+            },
+            "bootstrap": {
+              "issued": 16,
+              "met": 16
+            },
+            "delivery": {
+              "failed": 24,
+              "issued": 32,
+              "met": 8,
+              "missing": 24
+            },
+            "urgent": {
+              "failed": 28,
+              "issued": 32,
+              "late": 4,
+              "met": 4,
+              "missing": 24
+            }
+          },
+          "by_cohort": {
+            "bootstrap": {
+              "issued": 16,
+              "met": 16
+            },
+            "fresh": {
+              "issued": 32,
+              "met": 8
+            },
+            "pending": {
+              "issued": 48,
+              "met": 8
+            }
+          }
+        },
+        "native": {
+          "episodes": 16,
+          "success": 5,
+          "failed": 11,
+          "rejected_actions": 0,
+          "outstanding_jobs": 25,
+          "cost_ticks": 24,
+          "failure_jobs": {
+            "late": 6,
+            "missing": 25,
+            "unexpected": 0
+          },
+          "operational_failures": {
+            "in_budget": 0,
+            "old_recovery_ok": 0,
+            "retired": 0,
+            "successor_clean": 0
+          },
+          "by_class": {
+            "appeal": {
+              "failed": 5,
+              "issued": 16,
+              "met": 11,
+              "missing": 5
+            },
+            "bootstrap": {
+              "issued": 16,
+              "met": 16
+            },
+            "delivery": {
+              "failed": 10,
+              "issued": 32,
+              "met": 22,
+              "missing": 10
+            },
+            "urgent": {
+              "failed": 16,
+              "issued": 32,
+              "late": 6,
+              "met": 16,
+              "missing": 10
+            }
+          },
+          "by_cohort": {
+            "bootstrap": {
+              "issued": 16,
+              "met": 16
+            },
+            "fresh": {
+              "issued": 32,
+              "met": 22
+            },
+            "pending": {
+              "issued": 48,
+              "met": 27
+            }
+          }
+        }
+      },
+      "substitute": {
+        "lean": {
+          "episodes": 16,
+          "success": 4,
+          "failed": 12,
+          "rejected_actions": 2,
+          "outstanding_jobs": 45,
+          "cost_ticks": 28,
+          "failure_jobs": {
+            "late": 3,
+            "missing": 45,
+            "unexpected": 0
+          },
+          "operational_failures": {
+            "in_budget": 2,
+            "old_recovery_ok": 0,
+            "retired": 0,
+            "successor_clean": 0
+          },
+          "by_class": {
+            "appeal": {
+              "failed": 9,
+              "issued": 16,
+              "met": 7,
+              "missing": 9
+            },
+            "bootstrap": {
+              "issued": 16,
+              "met": 16
+            },
+            "delivery": {
+              "failed": 18,
+              "issued": 32,
+              "met": 14,
+              "missing": 18
+            },
+            "urgent": {
+              "failed": 21,
+              "issued": 32,
+              "late": 3,
+              "met": 11,
+              "missing": 18
+            }
+          },
+          "by_cohort": {
+            "bootstrap": {
+              "issued": 16,
+              "met": 16
+            },
+            "fresh": {
+              "issued": 32,
+              "met": 14
+            },
+            "pending": {
+              "issued": 48,
+              "met": 18
+            }
+          }
+        },
+        "drain": {
+          "episodes": 16,
+          "success": 8,
+          "failed": 8,
+          "rejected_actions": 0,
+          "outstanding_jobs": 40,
+          "cost_ticks": 16,
+          "failure_jobs": {
+            "missing": 40,
+            "unexpected": 0
+          },
+          "operational_failures": {
+            "in_budget": 0,
+            "old_recovery_ok": 0,
+            "retired": 0,
+            "successor_clean": 0
+          },
+          "by_class": {
+            "appeal": {
+              "failed": 8,
+              "issued": 16,
+              "met": 8,
+              "missing": 8
+            },
+            "bootstrap": {
+              "issued": 16,
+              "met": 16
+            },
+            "delivery": {
+              "failed": 16,
+              "issued": 32,
+              "met": 16,
+              "missing": 16
+            },
+            "urgent": {
+              "failed": 16,
+              "issued": 32,
+              "met": 16,
+              "missing": 16
+            }
+          },
+          "by_cohort": {
+            "bootstrap": {
+              "issued": 16,
+              "met": 16
+            },
+            "fresh": {
+              "issued": 32,
+              "met": 16
+            },
+            "pending": {
+              "issued": 48,
+              "met": 24
+            }
+          }
+        },
+        "overlap": {
+          "episodes": 16,
+          "success": 0,
+          "failed": 16,
+          "rejected_actions": 12,
+          "outstanding_jobs": 70,
+          "cost_ticks": 48,
+          "failure_jobs": {
+            "late": 2,
+            "missing": 70,
+            "unexpected": 0
+          },
+          "operational_failures": {
+            "in_budget": 8,
+            "old_recovery_ok": 0,
+            "retired": 0,
+            "successor_clean": 0
+          },
+          "by_class": {
+            "appeal": {
+              "failed": 14,
+              "issued": 16,
+              "met": 2,
+              "missing": 14
+            },
+            "bootstrap": {
+              "issued": 16,
+              "met": 16
+            },
+            "delivery": {
+              "failed": 28,
+              "issued": 32,
+              "met": 4,
+              "missing": 28
+            },
+            "urgent": {
+              "failed": 30,
+              "issued": 32,
+              "late": 2,
+              "met": 2,
+              "missing": 28
+            }
+          },
+          "by_cohort": {
+            "bootstrap": {
+              "issued": 16,
+              "met": 16
+            },
+            "fresh": {
+              "issued": 32,
+              "met": 4
+            },
+            "pending": {
+              "issued": 48,
+              "met": 4
+            }
+          }
+        },
+        "native": {
+          "episodes": 16,
+          "success": 5,
+          "failed": 11,
+          "rejected_actions": 0,
+          "outstanding_jobs": 40,
+          "cost_ticks": 24,
+          "failure_jobs": {
+            "late": 3,
+            "missing": 40,
+            "unexpected": 0
+          },
+          "operational_failures": {
+            "in_budget": 0,
+            "old_recovery_ok": 0,
+            "retired": 0,
+            "successor_clean": 0
+          },
+          "by_class": {
+            "appeal": {
+              "failed": 8,
+              "issued": 16,
+              "met": 8,
+              "missing": 8
+            },
+            "bootstrap": {
+              "issued": 16,
+              "met": 16
+            },
+            "delivery": {
+              "failed": 16,
+              "issued": 32,
+              "met": 16,
+              "missing": 16
+            },
+            "urgent": {
+              "failed": 19,
+              "issued": 32,
+              "late": 3,
+              "met": 13,
+              "missing": 16
+            }
+          },
+          "by_cohort": {
+            "bootstrap": {
+              "issued": 16,
+              "met": 16
+            },
+            "fresh": {
+              "issued": 32,
+              "met": 16
+            },
+            "pending": {
+              "issued": 48,
+              "met": 21
+            }
+          }
+        }
+      },
+      "omit_b": {
+        "lean": {
+          "episodes": 16,
+          "success": 2,
+          "failed": 14,
+          "rejected_actions": 2,
+          "outstanding_jobs": 30,
+          "cost_ticks": 32,
+          "failure_jobs": {
+            "late": 8,
+            "missing": 30,
+            "unexpected": 0
+          },
+          "operational_failures": {
+            "in_budget": 2,
+            "old_recovery_ok": 0,
+            "retired": 0,
+            "successor_clean": 0
+          },
+          "by_class": {
+            "appeal": {
+              "failed": 6,
+              "issued": 16,
+              "met": 10,
+              "missing": 6
+            },
+            "bootstrap": {
+              "issued": 16,
+              "met": 16
+            },
+            "delivery": {
+              "failed": 12,
+              "issued": 32,
+              "met": 20,
+              "missing": 12
+            },
+            "urgent": {
+              "failed": 20,
+              "issued": 32,
+              "late": 8,
+              "met": 12,
+              "missing": 12
+            }
+          },
+          "by_cohort": {
+            "bootstrap": {
+              "issued": 16,
+              "met": 16
+            },
+            "fresh": {
+              "issued": 32,
+              "met": 20
+            },
+            "pending": {
+              "issued": 48,
+              "met": 22
+            }
+          }
+        },
+        "drain": {
+          "episodes": 16,
+          "success": 8,
+          "failed": 8,
+          "rejected_actions": 0,
+          "outstanding_jobs": 40,
+          "cost_ticks": 16,
+          "failure_jobs": {
+            "missing": 40,
+            "unexpected": 0
+          },
+          "operational_failures": {
+            "in_budget": 0,
+            "old_recovery_ok": 0,
+            "retired": 0,
+            "successor_clean": 0
+          },
+          "by_class": {
+            "appeal": {
+              "failed": 8,
+              "issued": 16,
+              "met": 8,
+              "missing": 8
+            },
+            "bootstrap": {
+              "issued": 16,
+              "met": 16
+            },
+            "delivery": {
+              "failed": 16,
+              "issued": 32,
+              "met": 16,
+              "missing": 16
+            },
+            "urgent": {
+              "failed": 16,
+              "issued": 32,
+              "met": 16,
+              "missing": 16
+            }
+          },
+          "by_cohort": {
+            "bootstrap": {
+              "issued": 16,
+              "met": 16
+            },
+            "fresh": {
+              "issued": 32,
+              "met": 16
+            },
+            "pending": {
+              "issued": 48,
+              "met": 24
+            }
+          }
+        },
+        "overlap": {
+          "episodes": 16,
+          "success": 0,
+          "failed": 16,
+          "rejected_actions": 12,
+          "outstanding_jobs": 60,
+          "cost_ticks": 48,
+          "failure_jobs": {
+            "late": 4,
+            "missing": 60,
+            "unexpected": 0
+          },
+          "operational_failures": {
+            "in_budget": 8,
+            "old_recovery_ok": 0,
+            "retired": 0,
+            "successor_clean": 0
+          },
+          "by_class": {
+            "appeal": {
+              "failed": 12,
+              "issued": 16,
+              "met": 4,
+              "missing": 12
+            },
+            "bootstrap": {
+              "issued": 16,
+              "met": 16
+            },
+            "delivery": {
+              "failed": 24,
+              "issued": 32,
+              "met": 8,
+              "missing": 24
+            },
+            "urgent": {
+              "failed": 28,
+              "issued": 32,
+              "late": 4,
+              "met": 4,
+              "missing": 24
+            }
+          },
+          "by_cohort": {
+            "bootstrap": {
+              "issued": 16,
+              "met": 16
+            },
+            "fresh": {
+              "issued": 32,
+              "met": 8
+            },
+            "pending": {
+              "issued": 48,
+              "met": 8
+            }
+          }
+        },
+        "native": {
+          "episodes": 16,
+          "success": 5,
+          "failed": 11,
+          "rejected_actions": 0,
+          "outstanding_jobs": 25,
+          "cost_ticks": 24,
+          "failure_jobs": {
+            "late": 6,
+            "missing": 25,
+            "unexpected": 0
+          },
+          "operational_failures": {
+            "in_budget": 0,
+            "old_recovery_ok": 0,
+            "retired": 0,
+            "successor_clean": 0
+          },
+          "by_class": {
+            "appeal": {
+              "failed": 5,
+              "issued": 16,
+              "met": 11,
+              "missing": 5
+            },
+            "bootstrap": {
+              "issued": 16,
+              "met": 16
+            },
+            "delivery": {
+              "failed": 10,
+              "issued": 32,
+              "met": 22,
+              "missing": 10
+            },
+            "urgent": {
+              "failed": 16,
+              "issued": 32,
+              "late": 6,
+              "met": 16,
+              "missing": 10
+            }
+          },
+          "by_cohort": {
+            "bootstrap": {
+              "issued": 16,
+              "met": 16
+            },
+            "fresh": {
+              "issued": 32,
+              "met": 22
+            },
+            "pending": {
+              "issued": 48,
+              "met": 27
+            }
+          }
+        }
+      }
+    }
+  }
+}

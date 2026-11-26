@@ -116942,6 +116942,79 @@
     },
     "source": "experiments/evidence-replay/RESULTS.md#part-b4-5-communication-order--protocol-benchmarks-fixturesprotocol_8slotjson"
    }
+  },
+  {
+   "id": "test-cah",
+   "test": "CAH",
+   "bears_on": [
+    {
+     "dynamic": "a-reading-kept-by-its-update",
+     "records": [
+      "when-to-inquire-and-when-to-respond"
+     ],
+     "laws": [
+      "Becoming.GuardHorizon.uniform_policy_iff_fiber_feasible"
+     ],
+     "how": {
+      "en": "Two hidden queue lanes share a public handoff state. Exhaustive replay asks whether a single policy can complete every client obligation in both lanes using only its actual inspection receipt."
+     }
+    }
+   ],
+   "binding": {
+    "kind": "model",
+    "target": {
+     "records": [
+      "when-to-inquire-and-when-to-respond"
+     ],
+     "laws": [
+      "Becoming.GuardHorizon.uniform_policy_iff_fiber_feasible"
+     ],
+     "conclusion": {
+      "en": "A common timely response under the finite handoff interface depends on which lane distinctions the successor can obtain, the routes it may execute and the deadlines of all outstanding obligations."
+     }
+    },
+    "roles": [
+     {
+      "role": {
+       "en": "compatible situations"
+      },
+      "as": {
+       "en": "the two hidden lanes for the same witness permission, B grant and remaining budget"
+      }
+     },
+     {
+      "role": {
+       "en": "response using the available reading"
+      },
+      "as": {
+       "en": "one irrevocable dispatch, optionally preceded by one paid inspection, with completion scored from the client outbox"
+      }
+     }
+    ],
+    "premises": [
+     {
+      "premise": "keeping-choiceover",
+      "assessed": "met",
+      "how": {
+       "en": "Three direct plans and all 27 contingent maps from the three possible inspection receipts to the three dispatches were enumerated. Each physical action path was replayed in each lane."
+      }
+     }
+    ],
+    "observed": {
+     "en": "The two backend implementations ran 768 policy episodes and 1,152 physical path replays. Client deadlines were scored per job across predecessor retirement."
+    },
+    "result": {
+     "en": "On the journal and mixed SQLite queues, the model agreed with exhaustive client-level feasibility in all 32 honest strata. The same certificate missed an urgent deadline in 12 honest SQLite runs. The conventional dispatcher covered every jointly feasible case."
+    },
+    "marks": "the binding",
+    "marks_why": {
+     "en": "The three public fields gave the correct feasibility classification for the ordinary client deadlines. Tightening an individual deadline defeated the proposed transfer to the urgent workload."
+    },
+    "alternative": {
+     "en": "A conventional receipt-based dispatcher with the same access also covered the jointly feasible cases. The finite transition model, injected faults, logical action times and exact service requirements were supplied."
+    },
+    "source": "experiments/continuation-after-handoff/RESULTS.md#study-outcomes"
+   }
   }
  ],
  "situations": [

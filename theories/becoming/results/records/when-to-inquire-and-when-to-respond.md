@@ -59,7 +59,7 @@ State the dosing case on the core: inquiry as a move of a process whose readings
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-Choosing from observation classes is an observation-based (memoryless) policy for a partially observed system; that probing changes what the later response meets is the dual effect of control (Feldbaum 1960). Reading inquiry as a move within the same unfolding is the AI's reading.
+Choosing from observation classes is an observation-based (memoryless) policy for a partially observed system; that probing changes what the later response meets is the dual effect of control (Feldbaum 1960). Reading inquiry as a move within the same unfolding is the AI's reading. The worker-handoff study checks the common-response question by exhaustive replay against individual client deadlines on a journal and SQLite queue.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -88,6 +88,8 @@ Choosing from observation classes is an observation-based (memoryless) policy fo
 | receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261102T051236.940686Z/verification.json) | — |
 | receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261121T212524.793950Z/verification.json) | — |
 | receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261123T212116.218407Z/verification.json) | — |
+| integration | [PROTOCOL.md](../../../../experiments/continuation-after-handoff/PROTOCOL.md) | — |
+| integration | [verdicts.json](../../../../experiments/continuation-after-handoff/evidence/verdicts.json) | — |
 
 Aliases: `when to inquire and when to respond`, `何时探究，何时回应`, `Becoming.GuardHorizon.uniform_policy_iff_fiber_feasible`, `InquiryChoice.observed_class_policy_iff`
 
@@ -97,7 +99,8 @@ Aliases: `when to inquire and when to respond`, `何时探究，何时回应`, `
 - 27 October 2026: added (DF2), choice of moves from readings in the core and the periphery, and the dosing witnesses on inquiry and immediate response; from DEFECTS-FOUND (triage row 94); study section 426.
 - 2 November 2026: statewise_not_uniform (law 2) re-proved from the core's witness «共应之例».EachNotCommon, its statement unchanged; GuardHorizon gains uniform_policy_iff_common: with every reading given by some configuration, law 1's equivalence with the condition read as a response common over the reading's sameness, recorded as the seventh law of a-response-common-over-a-reading.
 - Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence).
+- 26 November 2026 (AI-written): added the finite worker-handoff correspondence. The policy is exported from the separately checked EndogenousHeadroomDP prototype. The common-response law here supplies the comparison question.
 
 </details>
 
-Documentary review UTC: `2026-11-25T17:52:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-26T05:04:44+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
