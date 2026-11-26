@@ -1,0 +1,79 @@
+"""AI-written drift checks for the authored fronts, without rendering them."""
+import json
+import unittest
+
+from tools.research import live_metrics
+
+
+class FrontConsistencyTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        root = live_metrics.ROOT
+        cls.metrics = live_metrics.snapshot()
+        cls.receipt = json.loads((root / live_metrics.BECOMING_RECEIPT).read_text(encoding='utf-8'))
+        cls.pages = {name: (root / 'theories/becoming' / name).read_text(encoding='utf-8')
+                     for name in ('CANONICAL-MAP.md', 'ALIGNMENT-FOUNDATION.md',
+                                  'HUMAN-AUDIT-GUIDE.md', 'chapters/08-METHOD.md')}
+
+    def check_line(self, text, prefix, *fields):
+        lines = [line for line in text.splitlines() if line.startswith(prefix)]
+        self.assertEqual(len(lines), 1, prefix)
+        for field in fields:
+            self.assertIn(field, lines[0], prefix)
+
+    def test_core_ledger(self):
+        lean = live_metrics.lean_metrics()
+        self.assertEqual(lean, self.metrics['lean'])
+        receipt = self.receipt
+        modules = receipt['modules']
+        core_names = set(receipt['core_modules'])
+        core_theorems = sum(module['theorems'] for module in modules if module['module'] in core_names)
+        run = receipt['retained_run']
+        self.assertEqual(lean['receipt'], run.rsplit('/', 1)[-1])
+        self.assertEqual(lean['closure_modules'], str(len(receipt['core_closure'])))
+        self.assertEqual(lean['core_modules'], str(len(core_names)))
+        self.assertEqual(lean['theorems'], f"{sum(module['theorems'] for module in modules):,}")
+        self.assertEqual(lean['declarations'], f"{sum(len(module['declarations']) for module in modules):,}")
+        closure, core = lean['closure_modules'], lean['core_modules']
+        thms, decls = lean['theorems'], lean['declarations']
+        canonical = self.pages['CANONICAL-MAP.md']
+        self.check_line(canonical, '*AI-written synthesis', f'core receipt `{run}`')
+        self.check_line(canonical, '*Generated deterministically', f"receipt `{lean['receipt']}`")
+        for name, prefix, qualifier in [('CANONICAL-MAP.md', '| **Core Lean Spine', 'core closure'),
+                                        ('ALIGNMENT-FOUNDATION.md', '- **`0`-Axiom Core Spine', 'closure')]:
+            with self.subTest(page=name):
+                self.check_line(self.pages[name], prefix, f'`{run}`', f'`{closure}` {qualifier} modules',
+                                f'`{core}` core', f'`{thms}` theorems', f'`{decls}` authored declarations')
+        guide = self.pages['HUMAN-AUDIT-GUIDE.md']
+        self.check_line(guide, '| [Step 1]', f'`{closure}` closure', f'`{core}` core',
+                        f'`{decls}` decls', f'`{thms}` thms')
+        self.check_line(guide, '- `status=', f'`retained_run= {run}`')
+        self.check_line(guide, '- `closure=', f'`closure= {closure}`', f'`core= {core}`',
+                        f"`decls= {lean['declarations_raw']}`", f"`thms= {lean['theorems_raw']}`")
+        method = self.pages['chapters/08-METHOD.md'].partition('\n## 3. ')[2].partition('\n## ')[0]
+        self.check_line(method, 'At core receipt ', f"[`{lean['receipt']}`]", f'/{run}/verification.json)',
+                        f'held {closure} modules', f' {core} core,', f' {thms} theorems;',
+                        f'the {core} core modules held {core_theorems:,} of them', f' {decls} declarations')
+
+    def test_periphery_ledger(self):
+        periphery = live_metrics.periphery_metrics()
+        self.assertEqual(periphery, self.metrics['periphery'])
+        total = periphery['total']
+        for name, prefix, total_field in (
+            ('CANONICAL-MAP.md', '| **Verified Periphery', f'`{total}/{total}` fresh modules'),
+            ('ALIGNMENT-FOUNDATION.md', '- **Isolated Periphery', f'`{total}/{total}` modules'),
+            ('HUMAN-AUDIT-GUIDE.md', '- `check_periphery.py --check-stale`', f'"total": {total},'),
+        ):
+            with self.subTest(page=name):
+                self.check_line(self.pages[name], prefix, total_field, f"`{periphery['mathlib']}` Mathlib",
+                                f"`{periphery['non_mathlib']}` non-Mathlib")
+
+    def test_no_stale_counts(self):
+        for name, text in self.pages.items():
+            with self.subTest(page=name):
+                self.assertNotRegex(text, r'\b(?:22,388|31,746|22,334|31,655)\b')
+
+    def test_repository_runtime_count_is_live(self):
+        text = (live_metrics.ROOT / '_process/navigation/REPOSITORY.md').read_text(encoding='utf-8')
+        self.check_line(text, '- `(cd experiments/guarded-alignment-runtime', '(`{{runtime:tests}}` tests)')
+        self.assertNotRegex(text, r'\b39\b`?\s+tests\b')

@@ -557,6 +557,8 @@ class VilleEProcess:
 
         # Preserve p_hat >= p0 strictly even for p0 > 1 - 1e-9 so H0 is never falsely refuted on x=0.
         upper_cap = max(p0_f, 1.0 - 1e-9)
+        log_null_success = math.log(p0_f)
+        log_null_failure = math.log1p(-p0_f)
         running_sum = 0.0
         log_e = 0.0
         max_log_e = 0.0
@@ -571,14 +573,21 @@ class VilleEProcess:
                 raise TrajectoryAuditError(f"Observation must lie in [0, 1], got {x}")
             p_hat = (running_sum + ps) / (idx + pt)
             p_hat = max(p0_f, min(p_hat, upper_cap))
-            f = x * (p_hat / p0_f) + (1.0 - x) * ((1.0 - p_hat) / (1.0 - p0_f))
-            if f <= 0.0:
-                hit_zero_factor = True
-                log_e = float("-inf")
-                e_val = 0.0
+            if p_hat == p0_f:
+                log_factor = 0.0
             else:
-                log_e += math.log(f)
-                e_val = math.exp(min(log_e, 700.0))
+                success = math.log(p_hat) - log_null_success if p_hat > 0.0 else -math.inf
+                failure = math.log1p(-p_hat) - log_null_failure if p_hat < 1.0 else -math.inf
+                if x == 0.0:
+                    log_factor = failure
+                elif x == 1.0:
+                    log_factor = success
+                else:
+                    high, low = sorted((math.log(x) + success, math.log1p(-x) + failure), reverse=True)
+                    log_factor = high + math.log1p(math.exp(low - high))
+            hit_zero_factor |= log_factor == -math.inf
+            log_e += log_factor
+            e_val = math.exp(min(log_e, 700.0))
             if log_e > max_log_e:
                 max_log_e = log_e
             max_e = max(max_e, e_val)
@@ -589,7 +598,7 @@ class VilleEProcess:
                 EProcessStep(
                     step=sid,
                     observation=x,
-                    factor=f,
+                    factor=math.exp(min(log_factor, 700.0)),
                     e_value=e_val,
                     max_e=max_e,
                     refuted=is_refuted,

@@ -5,6 +5,7 @@ from __future__ import annotations
 import contextlib
 import io
 import json
+import math
 import tempfile
 import unittest
 from fractions import Fraction
@@ -30,6 +31,24 @@ from guarded_alignment.cli import main as cli_main
 
 
 class TestTrajectoryAudit(unittest.TestCase):
+    def test_kt_extreme_nulls_keep_log_wealth_and_decisions(self) -> None:
+        tiny = 1e-320
+        for observations, null, crossing, expected_log in (
+            ([0, 1], tiny, 2, math.log(0.125) - math.log(tiny)),
+            ([0, 0], tiny, None, math.log(0.375)),
+            ([0.5, 0.5], tiny, 1, 2 * (math.log(0.25) - math.log(tiny))),
+            ([0, 0.5, 1], 1.0 - 1e-12, None, 0.0),
+        ):
+            with self.subTest(observations=observations, null=null):
+                result = VilleEProcess().run_betting_kt(observations, null)
+                self.assertEqual(result.refuted, crossing is not None)
+                self.assertEqual(result.refuted_at, crossing)
+                self.assertAlmostEqual(result.final_log_e, expected_log)
+                self.assertAlmostEqual(result.max_log_e, max(0.0, expected_log))
+                self.assertFalse(result.hit_zero_factor)
+                for step in result.steps:
+                    self.assertTrue(all(math.isfinite(value) for value in (step.factor, step.e_value, step.max_e)))
+
     def test_exact_ville_bound_holds_dyadic_and_kt(self) -> None:
         for method in ("dyadic", "kt"):
             with self.subTest(method=method):
