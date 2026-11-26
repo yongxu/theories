@@ -1,0 +1,83 @@
+QuantumOperatorLayer/QuantumCommutativeBridge.lean:177:12: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∑ v, ∑ x, star (if u₁ = u₁ ∧ v = x then ↑√((K u₁).w v) else 0) * if u₁ = u₁ ∧ v = x then ↑√((K u₁).w v) else 0
+in the target expression
+  (∑ x, ∑ x_1, star (if True ∧ x = x_1 then ↑√((K u₁).w x) else 0) * if True ∧ x = x_1 then ↑√((K u₁).w x) else 0) = 1
+
+case pos
+U : Type u_1
+V : Type u_2
+inst✝³ : Fintype U
+inst✝² : DecidableEq U
+inst✝¹ : Fintype V
+inst✝ : DecidableEq V
+K : ObservationalFidelity.FinKernel U V
+u₁ : U
+hterm :
+  ∀ (v : V),
+    (∑ x, star (if u₁ = u₁ ∧ v = x then ↑√((K u₁).w v) else 0) * if u₁ = u₁ ∧ v = x then ↑√((K u₁).w v) else 0) =
+      ↑((K u₁).w v)
+hsum :
+  (∑ v, ∑ x, star (if u₁ = u₁ ∧ v = x then ↑√((K u₁).w v) else 0) * if u₁ = u₁ ∧ v = x then ↑√((K u₁).w v) else 0) =
+    ∑ v, ↑((K u₁).w v)
+⊢ (∑ x, ∑ x_1, star (if True ∧ x = x_1 then ↑√((K u₁).w x) else 0) * if True ∧ x = x_1 then ↑√((K u₁).w x) else 0) = 1
+QuantumOperatorLayer/QuantumCommutativeBridge.lean:227:20: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  star (if u = u' ∧ v₁ = v₁ then ↑√((K u).w v₁) else 0)
+in the target expression
+  (∑ x, (if u = x ∧ True then ↑√((K u).w v₁) else 0) * Matrix.diagonal (fun u' => ↑(p.w u')) x u') *
+      star (if u = u' ∧ True then ↑√((K u).w v₁) else 0) =
+    0
+
+case h₀
+U : Type u_1
+V : Type u_2
+inst✝³ : Fintype U
+inst✝² : DecidableEq U
+inst✝¹ : Fintype V
+inst✝ : DecidableEq V
+K : ObservationalFidelity.FinKernel U V
+p : ObservationalFidelity.FinDist U
+v₁ : V
+u : U
+x✝ : u ∈ Finset.univ
+u' : U
+a✝ : u' ∈ Finset.univ
+hu' : u' ≠ u
+hright : star (if u = u' ∧ v₁ = v₁ then ↑√((K u).w v₁) else 0) = 0
+⊢ (∑ x, (if u = x ∧ True then ↑√((K u).w v₁) else 0) * Matrix.diagonal (fun u' => ↑(p.w u')) x u') *
+      star (if u = u' ∧ True then ↑√((K u).w v₁) else 0) =
+    0
+QuantumOperatorLayer/QuantumCommutativeBridge.lean:200:33: warning: declaration uses `sorry`
+QuantumOperatorLayer/QuantumCommutativeBridge.lean:322:29: error(lean.invalidField): Invalid field `symm`: The environment does not contain `Function.symm`, so it is not possible to project the field `symm` from an expression
+  hv
+of type `v₁ = v → False`
+QuantumOperatorLayer/QuantumCommutativeBridge.lean:322:8: error: unsolved goals
+case neg
+U : Type u_1
+V : Type u_2
+inst✝³ : Fintype U
+inst✝² : DecidableEq U
+inst✝¹ : Fintype V
+inst✝ : DecidableEq V
+q : ObservationalFidelity.FinDist U
+K : ObservationalFidelity.FinKernel U V
+hq : ∀ (u : U), 0 < q.w u
+hKq : ∀ (v : V), 0 < (ObservationalFidelity.pushKernel K q).w v
+r : ObservationalFidelity.FinDist V
+σw : PosSpectralWitness (diagState q).mat := diagPosSpectralWitness q hq
+τw : PosSpectralWitness ((kernelToKraus K).apply (diagState q).mat) := diagPushPosSpectralWitness q K hKq
+v : V
+u₁ : U
+v₁ : V
+hv : ¬v₁ = v
+⊢ (if v = v₁ then ↑√(q.w u₁) * ↑√((K u₁).w v) * (↑√((ObservationalFidelity.pushKernel K q).w v))⁻¹ else 0) =
+    if v₁ = v then ↑√(q.w u₁) * ↑√((K u₁).w v) * (↑√((ObservationalFidelity.pushKernel K q).w v))⁻¹ else 0
+QuantumOperatorLayer/QuantumCommutativeBridge.lean:318:47: warning: declaration uses `sorry`
+QuantumOperatorLayer/QuantumCommutativeBridge.lean:321:16: warning: This simp argument is unused:
+  ← Complex.ofReal_inv
+
+Hint: Omit it from the simp argument list.
+  simp [← C̵o̵m̵p̵l̵e̵x̵.̵o̵f̵R̵e̵a̵l̵_̵i̵n̵v̵,̵ ̵←̵ ̵Complex.ofReal_mul]
+
+Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
