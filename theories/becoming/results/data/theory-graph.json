@@ -14,7 +14,8 @@
   },
   "formal_reuse_lean_verified_count": 1099,
   "formal_reuse_lean_verified": false,
-  "warning": "Record graph: 0 of 3372 nodes are atlas entities (dynamics, exits, transitions, tests, premises, correspondences live in atlas.json and meet this graph through records and chapter-section anchors), and all 1466 formal-reuse edges originate in record metadata. Only confirmed_direct has a proof-use witness in the stated direction. Witness pairs list the consumer declaration first, even for confirmed_reverse_only. See THEOREM-CONNECTIVITY.json and theories/becoming/results/atlas/proof-uses/."
+  "formal_reuse_proof_use_note": "Each [a, b] pair in an edge's proof_use_matches means that the Lean proof of declaration a uses declaration b (a direct constant reference in the proof-uses print). For confirmed_direct, a is the source (from) record's and b the target (to) record's, the direction the prose link states; for confirmed_reverse_only, a is the target record's and b the source record's, opposite to the prose link.",
+  "warning": "Record graph: 0 of 3372 nodes are atlas entities (dynamics, exits, transitions, tests, premises, correspondences live in atlas.json and meet this graph through records and chapter-section anchors), and all 1466 formal-reuse edges originate in record metadata. Only confirmed_direct has a proof-use witness in the stated direction. Witness pairs list the using declaration first, then the used one (formal_reuse_proof_use_note). See THEOREM-CONNECTIVITY.json and theories/becoming/results/atlas/proof-uses/."
  },
  "classified_total": 4116,
  "regions": {
@@ -39668,24 +39669,24 @@
    "interface": true,
    "proof_use_matches": [
     [
-     "Becoming.Run.ConsistentUnder.earlier",
-     "Becoming.Changing.dissolving_fixed_no_law"
+     "Becoming.Changing.dissolving_fixed_no_law",
+     "Becoming.Run.ConsistentUnder.earlier"
     ],
     [
-     "Becoming.Run.law_through_coupling_iff",
-     "Becoming.Changing.dissolving_fixed_no_law"
+     "Becoming.Changing.dissolving_fixed_no_law",
+     "Becoming.Run.law_through_coupling_iff"
     ],
     [
-     "Becoming.Run.ConsistentUnder.earlier",
-     "Becoming.Changing.forming_no_law"
+     "Becoming.Changing.forming_no_law",
+     "Becoming.Run.ConsistentUnder.earlier"
     ],
     [
-     "Becoming.Run.ConsistentUnder.earlier",
-     "Becoming.Run.ConsistentThrough.earlier"
+     "Becoming.Run.ConsistentThrough.earlier",
+     "Becoming.Run.ConsistentUnder.earlier"
     ],
     [
-     "Becoming.Run.consistentUnder_of_goAlikeUnder",
-     "Becoming.Run.consistent_of_goAlike"
+     "Becoming.Run.consistent_of_goAlike",
+     "Becoming.Run.consistentUnder_of_goAlikeUnder"
     ]
    ],
    "proof_use_status": "confirmed_reverse_only"
@@ -39745,8 +39746,8 @@
    "type": "formal-reuse",
    "proof_use_matches": [
     [
-     "Becoming.Flow.member_after_never_overdrew",
-     "Becoming.Flow.persists_never_overdraws"
+     "Becoming.Flow.persists_never_overdraws",
+     "Becoming.Flow.member_after_never_overdrew"
     ]
    ],
    "proof_use_status": "confirmed_reverse_only"
@@ -40834,20 +40835,20 @@
    "type": "formal-reuse",
    "proof_use_matches": [
     [
-     "Becoming.Viability.Certificate.kernel",
-     "Becoming.Viability.kernel_iff_certificate"
+     "Becoming.Viability.kernel_iff_certificate",
+     "Becoming.Viability.Certificate.kernel"
     ],
     [
-     "Becoming.Viability.kernel_certificate",
-     "Becoming.Viability.kernel_iff_certificate"
+     "Becoming.Viability.kernel_iff_certificate",
+     "Becoming.Viability.kernel_certificate"
     ],
     [
-     "Becoming.Viability.Certificate.kernel",
-     "Becoming.Viability.kernel_largest"
+     "Becoming.Viability.kernel_largest",
+     "Becoming.Viability.Certificate.kernel"
     ],
     [
-     "Becoming.Viability.kernel_certificate",
-     "Becoming.Viability.kernel_largest"
+     "Becoming.Viability.kernel_largest",
+     "Becoming.Viability.kernel_certificate"
     ]
    ],
    "proof_use_status": "confirmed_reverse_only"
@@ -41240,16 +41241,16 @@
    "interface": true,
    "proof_use_matches": [
     [
-     "Becoming.le_of_add_le_add_right",
-     "Becoming.Flow.Balances.family_le_iff"
+     "Becoming.Flow.Balances.family_le_iff",
+     "Becoming.le_of_add_le_add_right"
     ],
     [
-     "Becoming.le_of_add_le_add_right",
-     "Becoming.Optimum.Drain.kept_takes_slack"
+     "Becoming.Optimum.Drain.kept_takes_slack",
+     "Becoming.le_of_add_le_add_right"
     ],
     [
-     "Becoming.Naturals.sub_add_cancel",
-     "Becoming.Optimum.Drain.split_shared"
+     "Becoming.Optimum.Drain.split_shared",
+     "Becoming.Naturals.sub_add_cancel"
     ]
    ],
    "proof_use_status": "confirmed_reverse_only"
@@ -41610,12 +41611,12 @@
    "interface": true,
    "proof_use_matches": [
     [
-     "Becoming.le_of_add_le_add_right",
-     "Becoming.Flow.Balances.family_le_iff"
+     "Becoming.Flow.Balances.family_le_iff",
+     "Becoming.le_of_add_le_add_right"
     ],
     [
-     "Becoming.le_of_add_le_add_right",
-     "Becoming.Optimum.Drain.kept_takes_slack"
+     "Becoming.Optimum.Drain.kept_takes_slack",
+     "Becoming.le_of_add_le_add_right"
     ]
    ],
    "proof_use_status": "confirmed_reverse_only"
@@ -41653,12 +41654,12 @@
    "interface": true,
    "proof_use_matches": [
     [
-     "Becoming.Web.Whole.needs_arising",
-     "Becoming.Countless.countless"
+     "Becoming.Countless.countless",
+     "Becoming.Web.Whole.needs_arising"
     ],
     [
-     "Becoming.Web.Whole.arises_part",
-     "Becoming.Web.Whole.parts_unceasing"
+     "Becoming.Web.Whole.parts_unceasing",
+     "Becoming.Web.Whole.arises_part"
     ]
    ],
    "proof_use_status": "confirmed_reverse_only"
@@ -42651,8 +42652,8 @@
    "interface": true,
    "proof_use_matches": [
     [
-     "Becoming.Web.static_dependent",
-     "Becoming.SupportGated.ends_for_good"
+     "Becoming.SupportGated.ends_for_good",
+     "Becoming.Web.static_dependent"
     ]
    ],
    "proof_use_status": "confirmed_reverse_only"
@@ -43406,24 +43407,24 @@
    "interface": true,
    "proof_use_matches": [
     [
-     "Becoming.World.arising_iff_ceasing",
-     "Becoming.World.drawdown_world"
+     "Becoming.World.drawdown_world",
+     "Becoming.World.arising_iff_ceasing"
     ],
     [
-     "Becoming.World.arising_iff_ceasing",
-     "Becoming.World.living_crosses_ceasing"
+     "Becoming.World.living_crosses_ceasing",
+     "Becoming.World.arising_iff_ceasing"
     ],
     [
-     "Becoming.World.arising_iff_ceasing",
-     "Becoming.World.selfDrawing_world"
+     "Becoming.World.selfDrawing_world",
+     "Becoming.World.arising_iff_ceasing"
     ],
     [
-     "Becoming.World.arising_iff_ceasing",
-     "Becoming.World.separate"
+     "Becoming.World.separate",
+     "Becoming.World.arising_iff_ceasing"
     ],
     [
-     "Becoming.World.arising_iff_ceasing",
-     "Becoming.World.shuttle_world"
+     "Becoming.World.shuttle_world",
+     "Becoming.World.arising_iff_ceasing"
     ]
    ],
    "proof_use_status": "confirmed_reverse_only"
@@ -43765,12 +43766,12 @@
    "type": "formal-reuse",
    "proof_use_matches": [
     [
-     "Becoming.CausalConeDownstream.coneOrbit_proj_eq_upOrbit",
-     "Becoming.EndogenousDetectionRace.healthy_twin_indistinguishable"
+     "Becoming.EndogenousDetectionRace.healthy_twin_indistinguishable",
+     "Becoming.CausalConeDownstream.coneOrbit_proj_eq_upOrbit"
     ],
     [
-     "Becoming.CausalConeDownstream.causal_cone_metaethical_firewall",
-     "Becoming.EndogenousDetectionRace.watch_registration_metaethical_firewall"
+     "Becoming.EndogenousDetectionRace.watch_registration_metaethical_firewall",
+     "Becoming.CausalConeDownstream.causal_cone_metaethical_firewall"
     ]
    ],
    "proof_use_status": "confirmed_reverse_only"
@@ -45236,24 +45237,24 @@
    "interface": true,
    "proof_use_matches": [
     [
-     "Becoming.Flow.Balances.on",
-     "Becoming.Flow.Balances.accumulates"
+     "Becoming.Flow.Balances.accumulates",
+     "Becoming.Flow.Balances.on"
     ],
     [
-     "Becoming.Flow.Balances.on",
-     "Becoming.Flow.Balances.renewers_over"
+     "Becoming.Flow.Balances.renewers_over",
+     "Becoming.Flow.Balances.on"
     ],
     [
-     "Becoming.Flow.Balances.on",
-     "Becoming.Flow.Balances.replenished_over"
+     "Becoming.Flow.Balances.replenished_over",
+     "Becoming.Flow.Balances.on"
     ],
     [
-     "Becoming.Flow.Balances.on",
-     "Becoming.Flow.More.renewers_unbounded"
+     "Becoming.Flow.More.renewers_unbounded",
+     "Becoming.Flow.Balances.on"
     ],
     [
-     "Becoming.Flow.Balances.on",
-     "Becoming.Flow.More.replenishment_unbounded"
+     "Becoming.Flow.More.replenishment_unbounded",
+     "Becoming.Flow.Balances.on"
     ]
    ],
    "proof_use_status": "confirmed_reverse_only"
@@ -45560,12 +45561,12 @@
    "interface": true,
    "proof_use_matches": [
     [
-     "Becoming.falls_not_recurring",
-     "Becoming.Run.not_of_depletion"
+     "Becoming.Run.not_of_depletion",
+     "Becoming.falls_not_recurring"
     ],
     [
-     "Becoming.falls_not_recurring",
-     "Becoming.Run.renewal_recurs"
+     "Becoming.Run.renewal_recurs",
+     "Becoming.falls_not_recurring"
     ]
    ],
    "proof_use_status": "confirmed_reverse_only"
@@ -45639,20 +45640,20 @@
    "interface": true,
    "proof_use_matches": [
     [
-     "Becoming.falls_not_recurring",
-     "Becoming.Flow.uptake_needs_replenishment_from"
+     "Becoming.Flow.uptake_needs_replenishment_from",
+     "Becoming.falls_not_recurring"
     ],
     [
-     "Becoming.total_pos_of_mem",
-     "Becoming.Flow.uptake_pos"
+     "Becoming.Flow.uptake_pos",
+     "Becoming.total_pos_of_mem"
     ],
     [
-     "Becoming.falls_not_recurring",
-     "Becoming.Web.depletion_not_recurring"
+     "Becoming.Web.depletion_not_recurring",
+     "Becoming.falls_not_recurring"
     ],
     [
-     "Becoming.falls_not_recurring",
-     "Becoming.Web.dissipation_arising_not_recurring"
+     "Becoming.Web.dissipation_arising_not_recurring",
+     "Becoming.falls_not_recurring"
     ]
    ],
    "proof_use_status": "confirmed_reverse_only"
@@ -46120,8 +46121,8 @@
    "interface": true,
    "proof_use_matches": [
     [
-     "Becoming.Flow.Balances.on",
-     "Becoming.Flow.Balances.withheld"
+     "Becoming.Flow.Balances.withheld",
+     "Becoming.Flow.Balances.on"
     ]
    ],
    "proof_use_status": "confirmed_reverse_only"
@@ -48380,8 +48381,8 @@
    "type": "formal-reuse",
    "proof_use_matches": [
     [
-     "Becoming.WitnessRefinementRuns.copied_witnesses_same",
-     "Becoming.WitnessRefinementRuns.doubled_roster_same"
+     "Becoming.WitnessRefinementRuns.doubled_roster_same",
+     "Becoming.WitnessRefinementRuns.copied_witnesses_same"
     ]
    ],
    "proof_use_status": "confirmed_reverse_only"
@@ -48402,16 +48403,16 @@
    "type": "formal-reuse",
    "proof_use_matches": [
     [
-     "Becoming.Copying.copying_iff",
-     "Becoming.Copying.doubling_iff"
+     "Becoming.Copying.doubling_iff",
+     "Becoming.Copying.copying_iff"
     ],
     [
-     "Becoming.Copying.copying_runs",
-     "Becoming.Copying.doubling_runs"
+     "Becoming.Copying.doubling_runs",
+     "Becoming.Copying.copying_runs"
     ],
     [
-     "Becoming.Copying.requiredBy_add",
-     "Becoming.Copying.required_add"
+     "Becoming.Copying.required_add",
+     "Becoming.Copying.requiredBy_add"
     ]
    ],
    "proof_use_status": "confirmed_reverse_only"
@@ -49387,24 +49388,24 @@
    "interface": true,
    "proof_use_matches": [
     [
-     "Becoming.Law.orbit_add",
-     "Becoming.RegimeMargin.Adjusted.orbit_bound"
+     "Becoming.RegimeMargin.Adjusted.orbit_bound",
+     "Becoming.Law.orbit_add"
     ],
     [
-     "Becoming.sub_eq_zero_of_le",
-     "Becoming.RegimeMargin.Adjusted.step_below"
+     "Becoming.RegimeMargin.Adjusted.step_below",
+     "Becoming.sub_eq_zero_of_le"
     ],
     [
-     "Becoming.Naturals.sub_sub",
-     "Becoming.RegimeMargin.Peaked.atMost"
+     "Becoming.RegimeMargin.Peaked.atMost",
+     "Becoming.Naturals.sub_sub"
     ],
     [
-     "Becoming.add_sub_of_le",
-     "Becoming.RegimeMargin.rises_by_draw"
+     "Becoming.RegimeMargin.rises_by_draw",
+     "Becoming.add_sub_of_le"
     ],
     [
-     "Becoming.add_sub_of_le",
-     "Becoming.RegimeMargin.step_falls_by"
+     "Becoming.RegimeMargin.step_falls_by",
+     "Becoming.add_sub_of_le"
     ]
    ],
    "proof_use_status": "confirmed_reverse_only"
@@ -50170,8 +50171,8 @@
    "interface": true,
    "proof_use_matches": [
     [
-     "Becoming.Dependence.determined_dichotomy",
-     "Becoming.Dependence.differenceOnlyTogether_iff"
+     "Becoming.Dependence.differenceOnlyTogether_iff",
+     "Becoming.Dependence.determined_dichotomy"
     ]
    ],
    "proof_use_status": "confirmed_reverse_only"
@@ -50794,8 +50795,8 @@
    "interface": true,
    "proof_use_matches": [
     [
-     "Becoming.CrossSituational.resolves_iff",
-     "Becoming.Courses.run_resolves_iff"
+     "Becoming.Courses.run_resolves_iff",
+     "Becoming.CrossSituational.resolves_iff"
     ]
    ],
    "proof_use_status": "confirmed_reverse_only"
@@ -51836,20 +51837,20 @@
    "interface": true,
    "proof_use_matches": [
     [
-     "Becoming.total_le",
-     "Becoming.Flow.renewers_over_on"
+     "Becoming.Flow.renewers_over_on",
+     "Becoming.total_le"
     ],
     [
-     "Becoming.total_mul",
-     "Becoming.Flow.renewers_over_on"
+     "Becoming.Flow.renewers_over_on",
+     "Becoming.total_mul"
     ],
     [
-     "Becoming.total_ones",
-     "Becoming.length_le_of_sub"
+     "Becoming.length_le_of_sub",
+     "Becoming.total_ones"
     ],
     [
-     "Becoming.total_add",
-     "Becoming.total_swap"
+     "Becoming.total_swap",
+     "Becoming.total_add"
     ]
    ],
    "proof_use_status": "confirmed_reverse_only"
@@ -51941,12 +51942,12 @@
    "interface": true,
    "proof_use_matches": [
     [
-     "Becoming.ceasings_of_iff",
-     "Becoming.World.withoutIdle_counts"
+     "Becoming.World.withoutIdle_counts",
+     "Becoming.ceasings_of_iff"
     ],
     [
-     "Becoming.comings_of_iff",
-     "Becoming.World.withoutIdle_counts"
+     "Becoming.World.withoutIdle_counts",
+     "Becoming.comings_of_iff"
     ]
    ],
    "proof_use_status": "confirmed_reverse_only"
@@ -53049,8 +53050,8 @@
    "interface": true,
    "proof_use_matches": [
     [
-     "Becoming.Courses.completes_units_iff",
-     "Becoming.Courses.copy_built_iff"
+     "Becoming.Courses.copy_built_iff",
+     "Becoming.Courses.completes_units_iff"
     ]
    ],
    "proof_use_status": "confirmed_reverse_only"
@@ -53430,8 +53431,8 @@
    "interface": true,
    "proof_use_matches": [
     [
-     "Becoming.carries_law_iff",
-     "Becoming.adaptive_state_carries_iff"
+     "Becoming.adaptive_state_carries_iff",
+     "Becoming.carries_law_iff"
     ]
    ],
    "proof_use_status": "confirmed_reverse_only"
@@ -53576,20 +53577,20 @@
    "interface": true,
    "proof_use_matches": [
     [
-     "Becoming.Flow.Balances.rise_given",
-     "Becoming.Flow.Balances.renewedBy"
+     "Becoming.Flow.Balances.renewedBy",
+     "Becoming.Flow.Balances.rise_given"
     ],
     [
-     "Becoming.total_pos",
-     "Becoming.Flow.Balances.renewedBy"
+     "Becoming.Flow.Balances.renewedBy",
+     "Becoming.total_pos"
     ],
     [
-     "Becoming.total_pos",
-     "Becoming.Flow.BalancesOn.arises_given"
+     "Becoming.Flow.BalancesOn.arises_given",
+     "Becoming.total_pos"
     ],
     [
-     "Becoming.Web.Embodied.arises_given",
-     "Becoming.Web.Embodied.arises_from_embodied"
+     "Becoming.Web.Embodied.arises_from_embodied",
+     "Becoming.Web.Embodied.arises_given"
     ]
    ],
    "proof_use_status": "confirmed_reverse_only"
@@ -53963,24 +53964,24 @@
    "interface": true,
    "proof_use_matches": [
     [
-     "Becoming.Web.widens_iff_every_weighting",
-     "Becoming.Web.widens_iff_every_of_class"
+     "Becoming.Web.widens_iff_every_of_class",
+     "Becoming.Web.widens_iff_every_weighting"
     ],
     [
-     "Becoming.Weighting.widens_iff_every_positive",
-     "Becoming.Web.widens_iff_every_of_class"
+     "Becoming.Web.widens_iff_every_of_class",
+     "Becoming.Weighting.widens_iff_every_positive"
     ],
     [
-     "Becoming.Weighting.widens_iff_every_positive",
-     "Becoming.Weighting.grammar_widens_iff_every_positive"
+     "Becoming.Weighting.grammar_widens_iff_every_positive",
+     "Becoming.Weighting.widens_iff_every_positive"
     ],
     [
-     "Becoming.Weighting.exceeds_or_includes",
-     "Becoming.Weighting.increasing_lexical"
+     "Becoming.Weighting.increasing_lexical",
+     "Becoming.Weighting.exceeds_or_includes"
     ],
     [
-     "Becoming.Weighting.prior_lt_of_widens",
-     "Becoming.Weighting.increasing_prior"
+     "Becoming.Weighting.increasing_prior",
+     "Becoming.Weighting.prior_lt_of_widens"
     ]
    ],
    "proof_use_status": "confirmed_reverse_only"
@@ -54210,20 +54211,20 @@
    "type": "formal-reuse",
    "proof_use_matches": [
     [
-     "Becoming.Cuts.attached_link_separates",
-     "Becoming.Cuts.joined_bypass_iff"
+     "Becoming.Cuts.joined_bypass_iff",
+     "Becoming.Cuts.attached_link_separates"
     ],
     [
-     "Becoming.Cuts.attached_link_separates",
-     "Becoming.Flow.GrownBy.cond_ne"
+     "Becoming.Flow.GrownBy.cond_ne",
+     "Becoming.Cuts.attached_link_separates"
     ],
     [
-     "Becoming.Cuts.joined_cut_unchanged_iff",
-     "Becoming.Flow.GrownBy.cut_unchanged_iff"
+     "Becoming.Flow.GrownBy.cut_unchanged_iff",
+     "Becoming.Cuts.joined_cut_unchanged_iff"
     ],
     [
-     "Becoming.Flow.GrownBy.condition_needed",
-     "Becoming.Flow.GrownBy.every_condition_needed"
+     "Becoming.Flow.GrownBy.every_condition_needed",
+     "Becoming.Flow.GrownBy.condition_needed"
     ]
    ],
    "proof_use_status": "confirmed_reverse_only"
@@ -55285,16 +55286,16 @@
    "interface": true,
    "proof_use_matches": [
     [
-     "Becoming.le_of_add_le_add_right",
-     "Becoming.Flow.Balances.family_le_iff"
+     "Becoming.Flow.Balances.family_le_iff",
+     "Becoming.le_of_add_le_add_right"
     ],
     [
-     "Becoming.le_of_add_le_add_right",
-     "Becoming.Optimum.Drain.kept_takes_slack"
+     "Becoming.Optimum.Drain.kept_takes_slack",
+     "Becoming.le_of_add_le_add_right"
     ],
     [
-     "Becoming.Naturals.sub_add_cancel",
-     "Becoming.Optimum.Drain.split_shared"
+     "Becoming.Optimum.Drain.split_shared",
+     "Becoming.Naturals.sub_add_cancel"
     ]
    ],
    "proof_use_status": "confirmed_reverse_only"
@@ -56419,8 +56420,8 @@
    "interface": true,
    "proof_use_matches": [
     [
-     "Becoming.mem_cons_cases",
-     "Becoming.Lasting.list_throughout_not_not"
+     "Becoming.Lasting.list_throughout_not_not",
+     "Becoming.mem_cons_cases"
     ]
    ],
    "proof_use_status": "confirmed_reverse_only"
@@ -57129,8 +57130,8 @@
    "interface": true,
    "proof_use_matches": [
     [
-     "Becoming.Joining.lifts_iff",
-     "Becoming.Joining.common_structure"
+     "Becoming.Joining.common_structure",
+     "Becoming.Joining.lifts_iff"
     ]
    ],
    "proof_use_status": "confirmed_reverse_only"
@@ -57451,12 +57452,12 @@
    "interface": true,
    "proof_use_matches": [
     [
-     "Becoming.le_of_add_le_add_right",
-     "Becoming.Flow.Balances.family_le_iff"
+     "Becoming.Flow.Balances.family_le_iff",
+     "Becoming.le_of_add_le_add_right"
     ],
     [
-     "Becoming.le_of_add_le_add_right",
-     "Becoming.Optimum.Drain.kept_takes_slack"
+     "Becoming.Optimum.Drain.kept_takes_slack",
+     "Becoming.le_of_add_le_add_right"
     ]
    ],
    "proof_use_status": "confirmed_reverse_only"
@@ -58340,12 +58341,12 @@
    "type": "formal-reuse",
    "proof_use_matches": [
     [
-     "Becoming.price",
-     "Becoming.Flow.selection_within"
+     "Becoming.Flow.selection_within",
+     "Becoming.price"
     ],
     [
-     "Becoming.price",
-     "Becoming.Flow.selection_within_at"
+     "Becoming.Flow.selection_within_at",
+     "Becoming.price"
     ]
    ],
    "proof_use_status": "confirmed_reverse_only"
@@ -58361,8 +58362,8 @@
    "type": "formal-reuse",
    "proof_use_matches": [
     [
-     "Becoming.Copying.lineage_all_iff",
-     "Becoming.Courses.lineage_course_iff"
+     "Becoming.Courses.lineage_course_iff",
+     "Becoming.Copying.lineage_all_iff"
     ]
    ],
    "proof_use_status": "confirmed_reverse_only"
@@ -58570,8 +58571,8 @@
    "type": "formal-reuse",
    "proof_use_matches": [
     [
-     "Becoming.Passing.conserving",
-     "Becoming.Passing.history_without_arrow"
+     "Becoming.Passing.history_without_arrow",
+     "Becoming.Passing.conserving"
     ]
    ],
    "proof_use_status": "confirmed_reverse_only"
@@ -58592,20 +58593,20 @@
    "type": "formal-reuse",
    "proof_use_matches": [
     [
-     "Becoming.Flow.DissipatesBy.of_each",
-     "Becoming.Asymptote.dissipativeBy"
+     "Becoming.Asymptote.dissipativeBy",
+     "Becoming.Flow.DissipatesBy.of_each"
     ],
     [
-     "Becoming.Flow.Balances.taking_not_recurring",
-     "Becoming.Asymptote.not_balanced"
+     "Becoming.Asymptote.not_balanced",
+     "Becoming.Flow.Balances.taking_not_recurring"
     ],
     [
-     "Becoming.Flow.DissipatesBy.of_each",
-     "Becoming.Emission.dissipativeBy"
+     "Becoming.Emission.dissipativeBy",
+     "Becoming.Flow.DissipatesBy.of_each"
     ],
     [
-     "Becoming.Flow.DissipatesBy.of_each",
-     "Becoming.Geometric.dissipativeBy"
+     "Becoming.Geometric.dissipativeBy",
+     "Becoming.Flow.DissipatesBy.of_each"
     ]
    ],
    "proof_use_status": "confirmed_reverse_only"
@@ -58864,12 +58865,12 @@
    "interface": true,
    "proof_use_matches": [
     [
-     "Becoming.invariant_iff_closedUnder",
-     "Becoming.Invariant.reach"
+     "Becoming.Invariant.reach",
+     "Becoming.invariant_iff_closedUnder"
     ],
     [
-     "Becoming.reach_iff_withinClosure",
-     "Becoming.Invariant.reach"
+     "Becoming.Invariant.reach",
+     "Becoming.reach_iff_withinClosure"
     ]
    ],
    "proof_use_status": "confirmed_reverse_only"
@@ -59205,8 +59206,8 @@
    "interface": true,
    "proof_use_matches": [
     [
-     "Becoming.World.rests_unrefuted",
-     "Becoming.World.sample_rests_unrefuted"
+     "Becoming.World.sample_rests_unrefuted",
+     "Becoming.World.rests_unrefuted"
     ]
    ],
    "proof_use_status": "confirmed_reverse_only"
@@ -62649,20 +62650,20 @@
    "interface": true,
    "proof_use_matches": [
     [
-     "Becoming.Weights.sum_congr",
-     "Becoming.Courses.loop_courses_double"
+     "Becoming.Courses.loop_courses_double",
+     "Becoming.Weights.sum_congr"
     ],
     [
-     "Becoming.Weights.sum_courses",
-     "Becoming.Courses.loop_courses_double"
+     "Becoming.Courses.loop_courses_double",
+     "Becoming.Weights.sum_courses"
     ],
     [
-     "Becoming.add_mul_split",
-     "Becoming.pair_assoc"
+     "Becoming.pair_assoc",
+     "Becoming.add_mul_split"
     ],
     [
-     "Becoming.add_mul_split",
-     "Becoming.pair_spread_right"
+     "Becoming.pair_spread_right",
+     "Becoming.add_mul_split"
     ]
    ],
    "proof_use_status": "confirmed_reverse_only"
@@ -62910,12 +62911,12 @@
    "interface": true,
    "proof_use_matches": [
     [
-     "Becoming.le_of_add_le_add_right",
-     "Becoming.Flow.Balances.family_le_iff"
+     "Becoming.Flow.Balances.family_le_iff",
+     "Becoming.le_of_add_le_add_right"
     ],
     [
-     "Becoming.le_of_add_le_add_right",
-     "Becoming.Optimum.Drain.kept_takes_slack"
+     "Becoming.Optimum.Drain.kept_takes_slack",
+     "Becoming.le_of_add_le_add_right"
     ]
    ],
    "proof_use_status": "confirmed_reverse_only"
@@ -62981,24 +62982,24 @@
    "interface": true,
    "proof_use_matches": [
     [
-     "Becoming.Flow.Balances.on",
-     "Becoming.Flow.Balances.accumulates"
+     "Becoming.Flow.Balances.accumulates",
+     "Becoming.Flow.Balances.on"
     ],
     [
-     "Becoming.Flow.Balances.on",
-     "Becoming.Flow.Balances.renewers_over"
+     "Becoming.Flow.Balances.renewers_over",
+     "Becoming.Flow.Balances.on"
     ],
     [
-     "Becoming.Flow.Balances.on",
-     "Becoming.Flow.Balances.replenished_over"
+     "Becoming.Flow.Balances.replenished_over",
+     "Becoming.Flow.Balances.on"
     ],
     [
-     "Becoming.Flow.Balances.on",
-     "Becoming.Flow.More.renewers_unbounded"
+     "Becoming.Flow.More.renewers_unbounded",
+     "Becoming.Flow.Balances.on"
     ],
     [
-     "Becoming.Flow.Balances.on",
-     "Becoming.Flow.More.replenishment_unbounded"
+     "Becoming.Flow.More.replenishment_unbounded",
+     "Becoming.Flow.Balances.on"
     ]
    ],
    "proof_use_status": "confirmed_reverse_only"
@@ -66492,24 +66493,24 @@
    "interface": true,
    "proof_use_matches": [
     [
-     "Becoming.World.arising_iff_ceasing",
-     "Becoming.World.drawdown_world"
+     "Becoming.World.drawdown_world",
+     "Becoming.World.arising_iff_ceasing"
     ],
     [
-     "Becoming.World.arising_iff_ceasing",
-     "Becoming.World.living_crosses_ceasing"
+     "Becoming.World.living_crosses_ceasing",
+     "Becoming.World.arising_iff_ceasing"
     ],
     [
-     "Becoming.World.arising_iff_ceasing",
-     "Becoming.World.selfDrawing_world"
+     "Becoming.World.selfDrawing_world",
+     "Becoming.World.arising_iff_ceasing"
     ],
     [
-     "Becoming.World.arising_iff_ceasing",
-     "Becoming.World.separate"
+     "Becoming.World.separate",
+     "Becoming.World.arising_iff_ceasing"
     ],
     [
-     "Becoming.World.arising_iff_ceasing",
-     "Becoming.World.shuttle_world"
+     "Becoming.World.shuttle_world",
+     "Becoming.World.arising_iff_ceasing"
     ]
    ],
    "proof_use_status": "confirmed_reverse_only"
@@ -69214,20 +69215,20 @@
    "interface": true,
    "proof_use_matches": [
     [
-     "Becoming.Flow.Balances.on",
-     "Becoming.Flow.renewing_recurs"
+     "Becoming.Flow.renewing_recurs",
+     "Becoming.Flow.Balances.on"
     ],
     [
-     "Becoming.Flow.Balances.on",
-     "Becoming.Flow.replenishment_recurs"
+     "Becoming.Flow.replenishment_recurs",
+     "Becoming.Flow.Balances.on"
     ],
     [
-     "Becoming.Flow.Balances.on",
-     "Becoming.Flow.uptake_needs_replenishment"
+     "Becoming.Flow.uptake_needs_replenishment",
+     "Becoming.Flow.Balances.on"
     ],
     [
-     "Becoming.total_pos_of_mem",
-     "Becoming.Flow.uptake_pos"
+     "Becoming.Flow.uptake_pos",
+     "Becoming.total_pos_of_mem"
     ]
    ],
    "proof_use_status": "confirmed_reverse_only"
@@ -69769,8 +69770,8 @@
    "type": "formal-reuse",
    "proof_use_matches": [
     [
-     "Becoming.Flow.returning_pool_covers",
-     "Becoming.Flow.returning_pool_covers_either"
+     "Becoming.Flow.returning_pool_covers_either",
+     "Becoming.Flow.returning_pool_covers"
     ]
    ],
    "proof_use_status": "confirmed_reverse_only"
@@ -72234,12 +72235,12 @@
    "type": "formal-reuse",
    "proof_use_matches": [
     [
-     "Becoming.Web.reaches_onward",
-     "Becoming.Web.generation_renews_late"
+     "Becoming.Web.generation_renews_late",
+     "Becoming.Web.reaches_onward"
     ],
     [
-     "Becoming.Web.reaches_onward",
-     "Becoming.Web.keeping_of_carried_on"
+     "Becoming.Web.keeping_of_carried_on",
+     "Becoming.Web.reaches_onward"
     ]
    ],
    "proof_use_status": "confirmed_reverse_only"
@@ -72250,24 +72251,24 @@
    "type": "formal-reuse",
    "proof_use_matches": [
     [
-     "Becoming.Amounts.rests_unrefuted",
-     "Becoming.Amounts.rests"
+     "Becoming.Amounts.rests",
+     "Becoming.Amounts.rests_unrefuted"
     ],
     [
-     "Becoming.Branching.Lossless.comes_back",
-     "Becoming.Branching.Lossless.recurs"
+     "Becoming.Branching.Lossless.recurs",
+     "Becoming.Branching.Lossless.comes_back"
     ],
     [
-     "Becoming.Amounts.rests_unrefuted",
-     "Becoming.Flow.change_stops_unrefuted"
+     "Becoming.Flow.change_stops_unrefuted",
+     "Becoming.Amounts.rests_unrefuted"
     ],
     [
-     "Becoming.Law.Lossless.returns",
-     "Becoming.Law.Lossless.regains"
+     "Becoming.Law.Lossless.regains",
+     "Becoming.Law.Lossless.returns"
     ],
     [
-     "Becoming.Law.orbit_mul",
-     "Becoming.Law.Lossless.regains"
+     "Becoming.Law.Lossless.regains",
+     "Becoming.Law.orbit_mul"
     ]
    ],
    "proof_use_status": "confirmed_reverse_only"
@@ -72322,24 +72323,24 @@
    "type": "formal-reuse",
    "proof_use_matches": [
     [
-     "Becoming.goAlikeUnder_iff_alike",
-     "Becoming.GoAlike.runs_agree"
+     "Becoming.GoAlike.runs_agree",
+     "Becoming.goAlikeUnder_iff_alike"
     ],
     [
-     "Becoming.«同行之历»",
-     "Becoming.GoAlike.runs_agree"
+     "Becoming.GoAlike.runs_agree",
+     "Becoming.«同行之历»"
     ],
     [
-     "Becoming.factors_image",
-     "Becoming.Run.not_fixesThrough_of_goAlike"
+     "Becoming.Run.not_fixesThrough_of_goAlike",
+     "Becoming.factors_image"
     ],
     [
-     "Becoming.image_determined_iff",
-     "Becoming.Run.not_fixesThrough_of_goAlike"
+     "Becoming.Run.not_fixesThrough_of_goAlike",
+     "Becoming.image_determined_iff"
     ],
     [
-     "Becoming.factors_image",
-     "Becoming.carries_law_iff"
+     "Becoming.carries_law_iff",
+     "Becoming.factors_image"
     ]
    ],
    "proof_use_status": "confirmed_reverse_only"
@@ -72378,16 +72379,16 @@
    "type": "formal-reuse",
    "proof_use_matches": [
     [
-     "Becoming.Amounts.rests_unrefuted",
-     "Becoming.Amounts.noEndlessFall_of_fallsAtLeast"
+     "Becoming.Amounts.noEndlessFall_of_fallsAtLeast",
+     "Becoming.Amounts.rests_unrefuted"
     ],
     [
-     "Becoming.mem_cons_cases",
-     "Becoming.Amounts.totalOf_single"
+     "Becoming.Amounts.totalOf_single",
+     "Becoming.mem_cons_cases"
     ],
     [
-     "Becoming.mem_cons_cases",
-     "Becoming.Pass.census"
+     "Becoming.Pass.census",
+     "Becoming.mem_cons_cases"
     ]
    ],
    "proof_use_status": "confirmed_reverse_only"
@@ -72398,16 +72399,16 @@
    "type": "formal-reuse",
    "proof_use_matches": [
     [
-     "Becoming.Learning.goAlike_iff_lumped",
-     "Becoming.ClosedCapture.constant_iff_unread"
+     "Becoming.ClosedCapture.constant_iff_unread",
+     "Becoming.Learning.goAlike_iff_lumped"
     ],
     [
-     "Becoming.constant_of_goAlike",
-     "Becoming.goAlike_iff_constant"
+     "Becoming.goAlike_iff_constant",
+     "Becoming.constant_of_goAlike"
     ],
     [
-     "Becoming.goAlike_of_constant",
-     "Becoming.goAlike_iff_constant"
+     "Becoming.goAlike_iff_constant",
+     "Becoming.goAlike_of_constant"
     ]
    ],
    "proof_use_status": "confirmed_reverse_only"
@@ -72418,8 +72419,8 @@
    "type": "formal-reuse",
    "proof_use_matches": [
     [
-     "Becoming.withinClosure_iff_reached",
-     "Becoming.ownClosure_unrestricted_iff_noOutside"
+     "Becoming.ownClosure_unrestricted_iff_noOutside",
+     "Becoming.withinClosure_iff_reached"
     ]
    ],
    "proof_use_status": "confirmed_reverse_only"
@@ -72458,24 +72459,24 @@
    "type": "formal-reuse",
    "proof_use_matches": [
     [
-     "Becoming.WithinClosure.of_rel",
-     "Becoming.Chain.third_related"
+     "Becoming.Chain.third_related",
+     "Becoming.WithinClosure.of_rel"
     ],
     [
-     "Becoming.WithinClosure.trans",
-     "Becoming.Chain.third_related"
+     "Becoming.Chain.third_related",
+     "Becoming.WithinClosure.trans"
     ],
     [
-     "Becoming.WithinClosure.refl",
-     "Becoming.Divided.selfAscribed_not_invariant"
+     "Becoming.Divided.selfAscribed_not_invariant",
+     "Becoming.WithinClosure.refl"
     ],
     [
-     "Becoming.WithinClosure.refl",
-     "Becoming.Divided.withinSome_both"
+     "Becoming.Divided.withinSome_both",
+     "Becoming.WithinClosure.refl"
     ],
     [
-     "Becoming.mem_cons_cases",
-     "Becoming.Weighting.exceeds_or_includes"
+     "Becoming.Weighting.exceeds_or_includes",
+     "Becoming.mem_cons_cases"
     ]
    ],
    "proof_use_status": "confirmed_reverse_only"
@@ -73836,16 +73837,16 @@
    "interface": true,
    "proof_use_matches": [
     [
-     "Becoming.Law.orbit_shift",
-     "Becoming.Law.Returns.undo"
+     "Becoming.Law.Returns.undo",
+     "Becoming.Law.orbit_shift"
     ],
     [
-     "Becoming.Law.orbit_shift",
-     "Becoming.Law.merged_stays"
+     "Becoming.Law.merged_stays",
+     "Becoming.Law.orbit_shift"
     ],
     [
-     "Becoming.Law.orbit_shift",
-     "Becoming.Law.returns_iff"
+     "Becoming.Law.returns_iff",
+     "Becoming.Law.orbit_shift"
     ]
    ],
    "proof_use_status": "confirmed_reverse_only"
@@ -75271,12 +75272,12 @@
    "interface": true,
    "proof_use_matches": [
     [
-     "Becoming.Flow.excess_of_takesAll",
-     "Becoming.Flow.full_taking_ends"
+     "Becoming.Flow.full_taking_ends",
+     "Becoming.Flow.excess_of_takesAll"
     ],
     [
-     "Becoming.Flow.excess_of_takesAll",
-     "Becoming.Flow.full_taking_ends_at"
+     "Becoming.Flow.full_taking_ends_at",
+     "Becoming.Flow.excess_of_takesAll"
     ]
    ],
    "proof_use_status": "confirmed_reverse_only"
@@ -81884,8 +81885,8 @@
    "type": "formal-reuse",
    "proof_use_matches": [
     [
-     "Becoming.«各续无外则同一中心»",
-     "Becoming.«续无外则同一中心»"
+     "Becoming.«续无外则同一中心»",
+     "Becoming.«各续无外则同一中心»"
     ]
    ],
    "proof_use_status": "confirmed_reverse_only"
@@ -83033,8 +83034,8 @@
    "interface": true,
    "proof_use_matches": [
     [
-     "Becoming.Flow.lineOf_carries",
-     "Becoming.ReadingsPersist.Habitat.lineA_carries"
+     "Becoming.ReadingsPersist.Habitat.lineA_carries",
+     "Becoming.Flow.lineOf_carries"
     ]
    ],
    "proof_use_status": "confirmed_reverse_only"
@@ -85054,8 +85055,8 @@
    "interface": true,
    "proof_use_matches": [
     [
-     "Becoming.ownClosure_unrestricted_iff",
-     "Becoming.ownClosure_unrestricted_iff_noOutside"
+     "Becoming.ownClosure_unrestricted_iff_noOutside",
+     "Becoming.ownClosure_unrestricted_iff"
     ]
    ],
    "proof_use_status": "confirmed_reverse_only"
