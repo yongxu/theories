@@ -15,7 +15,7 @@ The fidelity result (FC1) favours the classical code on these two texts: the 經
 <a id="questions-and-actions"></a>
 ## 同一件事，两种问法 · Which judgments survive translation?
 
-AI-written local experiment, 26 November 2026. [Ren's question](../../sources/15-codex-theory-conversations/2026-11-26-a-public-map-across-languages.md).
+AI-written local experiment, 26 November 2026. [Ren's question](../../sources/15-codex-theory-conversations/2026-11-26-a-public-map-across-languages.md) · [双语结果及其前提 / Registered result and premises](../../theories/becoming/results/records/common-responses-across-question-languages.md).
 
 两套表述可以用不同的词、不同的编码，甚至有不同数量的问题。先约定双方讨论哪些情形、有哪些行动，以及在每个情形中哪些行动可接受。若两边都能正确回答各自的问题，而且在所有答案相同的情形给出同一编码，再给出双向逐情形保留答案的翻译，同一套应对方案就在两边都成立或都不成立。一套方案在每个情形至少允许一个行动，也可以保留多个选择。证明允许几个同义问法译成同一个。哪个生活情形符合这套约定，仍可由读者提出异议。[形式陈述](PresentationResponse.lean)
 
@@ -34,7 +34,11 @@ The existing three-rafter model specifies activity at each step. Its conclusion 
 
 **生活经验怎样改题 · A case from the project.** 一次会话只给出「先看形式」与「改做数据」两个按钮。Ren 用自由文本答 “i think it is reasonable to do both”。如果按这两个互斥按钮来登记，这个回答没有位置。改为分别询问两项要不要做，就能把当事人实际给出的第三种回答保留下来。Here the proposed revision changes what a reply can express. The free-text channel is how the unrepresented answer reached the project. [Original exchange](../../sources/15-codex-theory-conversations/2026-11-20-read-first-a-part-of-the-map.md)
 
-从仓库根目录重跑。The command compiles the two study modules with the repository's pinned Lean, checks every authored declaration's axiom report, compares the stated links with Lean's compiled proof terms, and checks the six inventory judgments and counterexample pairs against the published replies.
+**同答之后发现的歧义 · A challenge after the probe.** 英文 B 报屋上装有几根椽。中文 B 的「现场」也可以包括拆下后留在院里的旧椽。若全数留下，四次检查时装在屋上的数量是 3、2、3、3，场地内的总数是 3、3、4、6。对于「屋上还有原椽吗」，第三、四次的安装数相同而正确答案相反。场地总数却能在这四次检查里区别所有需要相反答案的情形。两位读者都通过了原题，这一对读法仍有真实的形式差别。后续题面若要表达英文的意思，可写「当时装在屋上的椽一共有几根」。The yard scenario was supplied after both replies. It exposes an ambiguity in the original Chinese wording and a four-inspection counterexample to treating the two readings as interchangeable. Both first responses and the frozen prompts are preserved. [Four-inspection model](WholeReading.lean)
+
+**各自能回答，能否共同回答？ · When readings only partly overlap.** A rule that works for one observer and a rule that works for another may offer different acts. For the same admissibility requirement, a single response relation works for both exactly when each starting situation has an act acceptable everywhere reachable by finitely many steps that either observer treats alike. 在四格模型里，一人只能看到行，另一人只能看到列。任务允许如实报出自己看到的是哪一位及其值。两人各有正确的办法，但从任何格先沿同行、再沿同列即可到达四格，任何固定的报告总会在其中一格错。再告诉看列的人「行和列的值是否相同」，他就能推回行值，两人于是可以用同一套报告。这里明确给出了传递什么信息足以使共同判断成为可能。[判据、反例与修复](OverlappingReadings.lean)
+
+从仓库根目录重跑。The command checks the study declarations with the repository's pinned Lean, compares the stated links with its compiled proof terms, and verifies the source-bound [formal receipt](public-links-verification.json). Separately, the script enumerates the four inspections and checks the six coded cells and counterexample pairs for each reader. We compared the coding with the first responses and read both occupancy answers by inspection. Readers can inspect those transcriptions and challenge our coding.
 
 ```sh
 python3 -B experiments/wenli-reading-transfer/check_public_links.py

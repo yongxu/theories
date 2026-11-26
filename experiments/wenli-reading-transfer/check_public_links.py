@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Replay the public-map links with the repository's Lean checker and proof printer. AI-written."""
-import json
+import argparse
 from itertools import combinations
+import json
 from pathlib import Path
 import shutil
 import subprocess
@@ -14,10 +15,11 @@ sys.dont_write_bytecode = True
 sys.path.insert(0, str(ROOT))
 from tools.research import proof_uses
 
-EXPERIMENT = ("PresentationResponse", "WholeReading")
-CORE = ("Becoming.CommonResponse", "Becoming.Presentations", "Becoming.Wholes")
+EXPERIMENT = ("PresentationResponse", "WholeReading", "OverlappingReadings")
+CORE = ("Becoming.CommonResponse", "Becoming.GrammarLaws", "Becoming.Presentations", "Becoming.Wholes")
 P = "Becoming.PresentationResponse."
 W = "Becoming.WholeReading."
+O = "Becoming.OverlappingReadings."
 
 # The direct uses asserted in the study's account. A proof refactor can change this
 # evidence even when all statements still hold. The printer reads compiled terms.
@@ -28,12 +30,21 @@ LINKS = {
     P + "refinement_iff_preserves_feasible_responses": ["Becoming.«映应共应当且仅当同读同应»"],
     P + "second_question_changes_available_response": ["Becoming.Presentations.first_summary_cannot_answer_both"],
     P + "exact_reduced_common_response": ["Becoming.Presentations.reduced_presentations_same_kernel"],
+    "Becoming.Presentations.reduced_presentations_same_kernel": ["Becoming.Presentations.reduced_exact_kernel"],
     W + "common_answer_iff": ["Becoming.«共应当且仅当所闭之承遍»"],
     W + "grade_answers_intact": [W + "common_answer_iff", "Becoming.Web.Grade.eq_length_iff"],
+    W + "OnSiteProbe.storage_changes_answerability": [W + "common_answer_iff"],
     W + "rafters_distinguish_readings": [W + "grade_answers_intact", "Becoming.Rafters.taken"],
     W + "RafterCounts.standing_grade": ["Becoming.Rafters.taken"],
     W + "RafterCounts.standing_and_missing_share_response": [
         W + "rafters_distinguish_readings", P + "exact_reduced_common_response"],
+    O + "shared_iff_union": ["Becoming.«共应之细»"],
+    O + "shared_response_iff_paths": [O + "shared_iff_union", "Becoming.«共应当且仅当所闭之承遍»",
+                                     "Becoming.«所闭当且仅当有迭»"],
+    O + "Grid.separately_feasible": ["Becoming.«依读而应则共应»"],
+    O + "Grid.two_steps": [],
+    O + "Grid.no_shared_response": [O + "shared_response_iff_paths", O + "Grid.two_steps"],
+    O + "Grid.publishing_comparison_restores_shared": [O + "Grid.separately_feasible", "Becoming.«共应之细»"],
 }
 
 
@@ -60,27 +71,48 @@ def replay(tree):
         raise ValueError(f"Scratch build did not pass cleanly: {report}")
 
     checker = proof_uses.checker(ROOT)
+    audited_modules = []
     for module in EXPERIMENT:
         declarations = checker.declarations(selected[module].read_bytes())
+        audited_modules.append({"module": module, "declarations": declarations})
         names = {d["name"] for d in declarations if d["kind"] == "theorem"}
         audit = report["audits"][module]
-        if (not names or names.difference(LINKS) or audit["with_axioms"] or
+        if (not names or audit["with_axioms"] or
                 audit["declarations"] != len(declarations) or audit["theorems"] != len(names)):
             raise ValueError(f"Check the theorem list and axiom report for {module}: {audit}")
         print(f"{module}: {len(names)} theorems; {len(declarations)} declarations with empty axiom reports")
 
     command, _, _ = checker.resolve_lean()
+    version = subprocess.check_output(command + ["--version"], cwd=package, text=True)
+    pin = (package / "lean-toolchain").read_text().strip()
+    if not version.startswith(f"Lean (version {pin.rsplit(':v', 1)[-1]},"):
+        raise ValueError(f"Expected {pin}, received {version.strip()}")
     output = proof_uses.run_printer(checker, command, tree, sources)
     rows, notes = proof_uses.parse_output(output, selected)
     if notes:
         raise ValueError(f"Unexpected proof printer diagnostics: {notes}")
     uses = {row["name"]: row["uses"] for group in rows.values() for row in group}
     for consumer, producers in LINKS.items():
+        if consumer not in uses:
+            raise ValueError(f"Proof printer did not find {consumer}")
         for producer in producers:
             if producer not in uses.get(consumer, ()):
                 raise ValueError(f"Direct proof use missing: {consumer} -> {producer}")
             print(f"{consumer} -> {producer}")
     print(f"Verified {sum(map(len, LINKS.values()))} direct proof uses.")
+    # scratch_build has copied the exact inputs beside their compiled outputs.
+    build = tree / ".build"
+    compiled = sorted(path for path in build.rglob("*.olean") if path.stem != stub)
+    return {
+        "status": "passed",
+        "scope": "Authored study declarations and selected direct uses in their compiled proof terms.",
+        "toolchain": pin,
+        "source_sha256": {".".join(path.relative_to(build).with_suffix("").parts):
+                          proof_uses.digest(path.with_suffix(".lean").read_bytes()) for path in compiled},
+        "audits": {module: report["audits"][module] for module in EXPERIMENT},
+        "modules": audited_modules,
+        "direct_proof_uses": LINKS,
+    }
 
 
 def check_inventory():
@@ -108,9 +140,18 @@ def check_inventory():
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--write-receipt", action="store_true", help="refresh the source-bound formal receipt")
+    args = parser.parse_args()
     try:
         with tempfile.TemporaryDirectory(prefix="public-map-links-") as scratch:
-            replay(Path(scratch))
+            result = replay(Path(scratch))
+        receipt = HERE / "public-links-verification.json"
+        if args.write_receipt:
+            payload = json.dumps(result, ensure_ascii=False, indent=2) + "\n"
+            proof_uses.replace_bytes(receipt, payload.encode("utf-8"))
+        elif result != json.loads(receipt.read_text(encoding="utf-8")):
+            raise ValueError("Formal result differs from the recorded receipt. Inspect the changed inputs and proof uses.")
         check_inventory()
     except (OSError, ValueError, KeyError, proof_uses.Refused) as error:
         sys.exit(str(error))

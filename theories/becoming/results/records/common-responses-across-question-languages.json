@@ -1,0 +1,284 @@
+{
+  "schema_version": 2,
+  "id": "common-responses-across-question-languages",
+  "title": {
+    "en": "Common responses across question languages",
+    "zh": "不同问题语言中的共应"
+  },
+  "kind": "theorem",
+  "status": "recorded-checked",
+  "family": "F02",
+  "reviewed_at_utc": "2026-11-26T05:17:34+00:00",
+  "statement": {
+    "en": "Exact, reduced descriptions support the same responses when translations preserve every answer in both directions. Two readings admit a shared response exactly when, from each start, some act is admissible at every endpoint reached by any finite sequence of steps of either reading.",
+    "zh": "若双向翻译在所有情形下都保留每个问题的答案，精确且约简的两种描述就支持相同的共应。两种读法能共用一个应答关系，当且仅当对每个起点，都有一个行动在从该点沿两种读法任意走有限步所能到达的所有终点均可接受。"
+  },
+  "laws": [
+    {
+      "en": "For one question family, exact, reduced encodings identify the same pairs of situations and support the same response relation. Adding questions preserves each old response if the old encoding is reduced, the new one is exact, and every old answer is preserved. Translation in both directions gives equivalence, even with synonymous questions.",
+      "zh": "对于同一组问题，精确且约简的编码把相同的情形对视为相同，因而支持同一应答关系。旧编码约简、新编码精确且保留每个旧问题的答案时，增加问题保留每个旧共应。双向保留答案就得到等价，两种语言可以有不同数目的同义问题。",
+      "declarations": [
+        "Becoming.PresentationResponse.exact_reduced_common_response",
+        "Becoming.PresentationResponse.extending_questions_preserves_common_response",
+        "Becoming.PresentationResponse.translated_questions_share_common_response",
+        "Becoming.PresentationResponse.synonymous_questions_share_common_response"
+      ]
+    },
+    {
+      "en": "A finer reading preserves every old distinction exactly when it preserves the existence of a common response for every requirement whose acts are the old codes. Asking for the old code itself suffices to test the converse. In the two-bit example, reading only the first bit makes it impossible to report the second.",
+      "zh": "一种读法保留旧读法作出的每个区分，当且仅当对于每个以旧编码作为行动的要求，只要旧读法容许共应，新读法也容许。反向只需考察要求报出旧编码的情形。在两位的例子中，只读第一位就无法保证报对第二位。",
+      "declarations": [
+        "Becoming.PresentationResponse.refinement_iff_preserves_feasible_responses",
+        "Becoming.PresentationResponse.second_question_changes_available_response"
+      ]
+    },
+    {
+      "en": "A common yes/no report exists exactly when truth is decided at every situation and agrees on every related pair. If a whole is active exactly while every listed part is active and part activity is decided at each step, the number of active parts supports a correct report of whether the whole is active.",
+      "zh": "每种情形都能判定所问命题、且被读法关联的任意两种情形真值一致，恰是能作出共同的是非报告的条件。若整体恰在所列各部分都活跃时活跃，且每一步都能判定各部分是否活跃，则活跃部分的个数足以正确报告整体是否活跃。",
+      "declarations": [
+        "Becoming.WholeReading.common_answer_iff",
+        "Becoming.WholeReading.grade_answers_intact"
+      ]
+    },
+    {
+      "en": "On the same three-rafter history, one response relation reports intactness correctly under either the standing count or the missing count. Reporting only whether any rafter remains merges the initial step with the next, when the answers differ.",
+      "zh": "在同一段三椽房屋的历程中，无论数还在的椽还是数已拆的椽，同一应答关系都能正确报告房屋是否完整。只报告是否还有椽，会把初始一步和下一步合在一起，而两步的正确答案相反。",
+      "declarations": [
+        "Becoming.WholeReading.rafters_distinguish_readings",
+        "Becoming.WholeReading.RafterCounts.standing_grade",
+        "Becoming.WholeReading.RafterCounts.standing_and_missing_share_response"
+      ]
+    },
+    {
+      "en": "In a separate four-inspection model, every removed original stays on site and replacements are installed. Counting installed rafters merges the first and fourth inspections, where opposite answers are required about whether an original is still installed. Counting all rafters on site separates the answers throughout these four inspections.",
+      "zh": "另设四次查验，拆下的原椽都留在现场，并装上替换椽。按已安装的椽数，第一次与第四次查验相同，但对是否仍有原椽装着须给出相反答案。数现场所有椽，在这四次查验中都足以回答该问题。",
+      "declarations": [
+        "Becoming.WholeReading.OnSiteProbe.storage_changes_answerability"
+      ]
+    },
+    {
+      "en": "One response relation works through both readings exactly when it works through their union. Such a response exists exactly when, at every starting situation, some one act meets the requirement at every endpoint of every finite path that follows steps of either reading.",
+      "zh": "同一应答关系能用于两种读法，恰当它能用于这两种关系的并。这样的应答存在，恰当从每种起始情形都有一个行动，在沿两种读法中的任一种逐步前行所能到达的每条有限路径的终点都可接受。",
+      "declarations": [
+        "Becoming.OverlappingReadings.shared_iff_union",
+        "Becoming.OverlappingReadings.shared_response_iff_paths"
+      ]
+    },
+    {
+      "en": "On a two-by-two grid, a report names a coordinate and gives its value. Reading the row or reading the column each permits a correct report. Two steps, one preserving the row and one the column, can reach any cell, so the two readings share no response. Giving the column reader the extra bit saying whether the coordinates agree restores the row report for both.",
+      "zh": "在二乘二的格子上，报告须指明一个坐标并报准它的值。只读行或只读列，各自都能作出正确报告。保持行走一步、再保持列走一步，就可到达任何格子，因此两种读法没有共同的应答关系。让读列的一方多读一位，知道行列坐标是否相等，两方就能共用报行的应答。",
+      "declarations": [
+        "Becoming.OverlappingReadings.Grid.separately_feasible",
+        "Becoming.OverlappingReadings.Grid.two_steps",
+        "Becoming.OverlappingReadings.Grid.no_shared_response",
+        "Becoming.OverlappingReadings.Grid.publishing_comparison_restores_shared"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "en": "Both languages refer to the same situations. Exactness means the code answers every specified question correctly. Reduction means situations with the same answers receive the same code. In each direction, the translation preserves the answer at every situation.",
+      "zh": "两种语言谈论同一组情形。精确指编码正确回答每个指定的问题。约简指所有答案都相同的情形得到同一编码。每个方向的翻译都须在每种情形下保留所译问题的答案。"
+    },
+    {
+      "en": "The admissibility of each act at each situation is given. A common response offers at least one admissible act everywhere and preserves each offer along the reading relation. For the house, the requirement is to answer whether all listed parts are active.",
+      "zh": "哪些行动在何种情形下可接受，是给定的。共应在每种情形至少提供一个可接受的行动，并沿读法所关联的情形保留每个已提供的行动。房屋例要求回答所列各部分是否都活跃。"
+    },
+    {
+      "en": "The shared-response criterion takes two directed relations on the same situations and one admissibility requirement for both. Paths may have length zero, so the chosen act must also be admissible at the start.",
+      "zh": "共用应答的判据取同一组情形上的两个有向关系，两者使用同一行动可接受条件。路径可以是零步，所以选出的行动在起始情形也须可接受。"
+    }
+  ],
+  "does_not_show": [
+    {
+      "kind": "correspondence",
+      "en": "Whether people agree on the questions, admissible acts, meaning of an expression or parts of an actual whole requires evidence from those cases.",
+      "zh": "人们是否就问题、可接受的行动、某种表达的意义或实际整体由哪些部分组成达成一致，须从相应案例取得证据。"
+    }
+  ],
+  "counterexamples": [
+    {
+      "path": "experiments/wenli-reading-transfer/WholeReading.lean",
+      "detail": {
+        "en": "At steps zero and one a rafter remains. The whole house is active only at the first of those two steps.",
+        "zh": "第零步和第一步都还有椽，房屋这个整体在这两步中仅于第零步活跃。"
+      }
+    },
+    {
+      "path": "experiments/wenli-reading-transfer/OverlappingReadings.lean",
+      "detail": {
+        "en": "The row reader can report the first bit and the column reader the second. From (false, false) both that cell and (true, true) are reachable, and no single tagged bit report is correct at both ends.",
+        "zh": "读行的人能报第一位，读列的人能报第二位。从（假，假）可到达它自身及（真，真），没有一份注明坐标的报告能在这两个终点都正确。"
+      }
+    }
+  ],
+  "standard_boundaries": [
+    "formal-not-empirical"
+  ],
+  "validation_scope": {
+    "en": "The local Lean replay binds the three experiment sources and their import closure by hash, audits every declaration in the three modules for axioms, and checks the listed direct theorem uses in compiled proofs.",
+    "zh": "本地 Lean 重放以散列绑定三个实验模块及其导入闭包，核对三个模块中所有声明的公理，并从编译后的证明核对所列定理之间的直接使用。"
+  },
+  "next_delta": {
+    "en": "Test whether independent readers of two real formulations recover the same questions, admissibility requirement and distinguishing pair.",
+    "zh": "检验独立读者从两种实际表述中能否恢复相同的问题、行动可接受的条件，以及能区分两种读法的一对情形。"
+  },
+  "correspondence": {
+    "en": "The Lean languages are types of questions with explicit answer predicates. A reader proposing that this fits two human descriptions supplies the situations, questions, translations and response requirement.",
+    "zh": "Lean 中的语言是带有明确答案谓词的问题类型。将两种人类描述读成这一结构的人，需要给出情形、问题、翻译和应答要求。"
+  },
+  "canonical_source": "experiments/wenli-reading-transfer/PresentationResponse.lean",
+  "aliases": [
+    "Becoming.PresentationResponse.translated_questions_share_common_response",
+    "Becoming.WholeReading.RafterCounts.standing_and_missing_share_response",
+    "Becoming.OverlappingReadings.shared_response_iff_paths"
+  ],
+  "dependencies": [
+    {
+      "id": "functional-joining-common-structure",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "The record’s reduced_exact_kernel is used by reduced_presentations_same_kernel, which exact_reduced_common_response uses.",
+        "zh": "该记录的 reduced_exact_kernel 被 reduced_presentations_same_kernel 使用，后者被 exact_reduced_common_response 使用。"
+      },
+      "interface": {
+        "output": {
+          "en": "Equal codes exactly match equal answers.",
+          "zh": "编码相同恰好对应答案相同。"
+        },
+        "input": {
+          "en": "The two encodings identify exactly the same pairs of situations.",
+          "zh": "两种编码把相同的情形对视为相同。"
+        },
+        "conditions": {
+          "en": "Both encodings are exact and reduced for the same questions.",
+          "zh": "两种编码对于同一组问题都精确且约简。"
+        },
+        "evidence": "experiments/wenli-reading-transfer/PresentationResponse.lean"
+      }
+    },
+    {
+      "id": "a-response-common-over-a-reading",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "extending_questions_preserves_common_response uses 共应之细. The yes/no criterion common_answer_iff uses 共应当且仅当所闭之承遍.",
+        "zh": "extending_questions_preserves_common_response 使用「共应之细」。是非判据 common_answer_iff 使用「共应当且仅当所闭之承遍」。"
+      },
+      "interface": {
+        "output": {
+          "en": "A common response stays available when its reading is refined.",
+          "zh": "细化读法保留原有的共应。"
+        },
+        "input": {
+          "en": "Preserving every old answer makes equality of new codes imply equality of old codes.",
+          "zh": "保留每个旧问题的答案，使新编码相同蕴含旧编码相同。"
+        },
+        "conditions": {
+          "en": "The same admissible acts and the same response relation are used on both sides.",
+          "zh": "两侧都使用相同的行动可接受条件和相同的应答关系。"
+        },
+        "evidence": "experiments/wenli-reading-transfer/PresentationResponse.lean"
+      }
+    },
+    {
+      "id": "a-whole-of-every-part",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "grade_answers_intact uses Web.Grade.eq_length_iff. rafters_distinguish_readings uses Rafters.taken for the conflicting pair.",
+        "zh": "grade_answers_intact 使用 Web.Grade.eq_length_iff。rafters_distinguish_readings 使用 Rafters.taken 给出正确答案相反的两步。"
+      },
+      "interface": {
+        "output": {
+          "en": "Full grade means every listed part is active. The rafter history supplies the first two steps.",
+          "zh": "等级达到列表长度意味着所列各部分都活跃。三椽历程给出最初两步。"
+        },
+        "input": {
+          "en": "Equal grades agree on whether the whole is active. The observation that some part remains fails this test.",
+          "zh": "等级相同的两步在整体是否活跃上给出同一答案。只读是否还有部分留下，在三椽例中通不过这个检验。"
+        },
+        "conditions": {
+          "en": "The whole requires all listed parts, whose activity is decided at every step.",
+          "zh": "整体要求所列各部分都活跃，且各部分的活跃性在每一步都可判定。"
+        },
+        "evidence": "experiments/wenli-reading-transfer/WholeReading.lean"
+      }
+    }
+  ],
+  "related": [],
+  "references": [
+    {
+      "path": "experiments/wenli-reading-transfer/PresentationResponse.lean",
+      "role": "proof",
+      "declarations": [
+        "Becoming.PresentationResponse.exact_reduced_common_response",
+        "Becoming.PresentationResponse.extending_questions_preserves_common_response",
+        "Becoming.PresentationResponse.translated_questions_share_common_response",
+        "Becoming.PresentationResponse.synonymous_questions_share_common_response",
+        "Becoming.PresentationResponse.refinement_iff_preserves_feasible_responses",
+        "Becoming.PresentationResponse.second_question_changes_available_response"
+      ],
+      "sha256": "cb50ff23f5581d43c911b3604b33719861fb69e4ea2e3175cb7b6808188d7d54"
+    },
+    {
+      "path": "experiments/wenli-reading-transfer/WholeReading.lean",
+      "role": "proof",
+      "declarations": [
+        "Becoming.WholeReading.common_answer_iff",
+        "Becoming.WholeReading.grade_answers_intact",
+        "Becoming.WholeReading.rafters_distinguish_readings",
+        "Becoming.WholeReading.RafterCounts.standing_grade",
+        "Becoming.WholeReading.RafterCounts.standing_and_missing_share_response",
+        "Becoming.WholeReading.OnSiteProbe.storage_changes_answerability"
+      ],
+      "sha256": "db86c041f40bfb4bfa05f4ce41dbf62f0ebb849bc27c2378bbba3798159c4432"
+    },
+    {
+      "path": "experiments/wenli-reading-transfer/OverlappingReadings.lean",
+      "role": "proof",
+      "declarations": [
+        "Becoming.OverlappingReadings.shared_iff_union",
+        "Becoming.OverlappingReadings.shared_response_iff_paths",
+        "Becoming.OverlappingReadings.Grid.separately_feasible",
+        "Becoming.OverlappingReadings.Grid.two_steps",
+        "Becoming.OverlappingReadings.Grid.no_shared_response",
+        "Becoming.OverlappingReadings.Grid.publishing_comparison_restores_shared"
+      ],
+      "sha256": "21b020dd578ef4bf39074d60eb3ddd11006694dbffe11959bead57c2aa1f17d1"
+    },
+    {
+      "path": "experiments/wenli-reading-transfer/public-links-verification.json",
+      "role": "receipt",
+      "declarations": [],
+      "sha256": "8c52c1e241f312faa2b942cf31890d8d28e1fb18a8059c68b686674785d72917"
+    }
+  ],
+  "proof_bindings": [
+    {
+      "source": "experiments/wenli-reading-transfer/PresentationResponse.lean",
+      "receipt": "experiments/wenli-reading-transfer/public-links-verification.json",
+      "sha256_pointer": "/source_sha256/PresentationResponse",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/wenli-reading-transfer/WholeReading.lean",
+      "receipt": "experiments/wenli-reading-transfer/public-links-verification.json",
+      "sha256_pointer": "/source_sha256/WholeReading",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/wenli-reading-transfer/OverlappingReadings.lean",
+      "receipt": "experiments/wenli-reading-transfer/public-links-verification.json",
+      "sha256_pointer": "/source_sha256/OverlappingReadings",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    }
+  ],
+  "history": [
+    {
+      "en": "26 November 2026. AI-written record joining the reading-transfer proofs to their supporting results. The wording probe led to the separate four-inspection storage example.",
+      "zh": "2026 年 11 月 26 日。此记录由 AI 撰写，将阅读迁移证明与它们所用的既有结果相连。对两种措辞的检验引出了另设的四次查验与存放原椽之例。"
+    }
+  ]
+}

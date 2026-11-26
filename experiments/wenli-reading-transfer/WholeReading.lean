@@ -127,4 +127,52 @@ theorem standing_and_missing_share_response :
 
 end RafterCounts
 
+namespace OnSiteProbe
+
+/-! A hypothetical extension made after the wording probe. Its four inspections add installed
+replacements and keep every removed original on site. These are assumptions of this example;
+the two-stage `Rafters.web` above supplies neither replacement nor storage facts. -/
+
+inductive Inspection where
+  | first | second | third | fourth
+
+def originalsInstalled : Inspection → Nat
+  | .first => 3
+  | .second => 2
+  | .third => 2
+  | .fourth => 0
+
+def replacementsInstalled : Inspection → Nat
+  | .first | .second => 0
+  | .third => 1
+  | .fourth => 3
+
+def installed (s : Inspection) : Nat := originalsInstalled s + replacementsInstalled s
+
+/-- All three originals are physically present, including those taken out and stored. -/
+def onSite (s : Inspection) : Nat := 3 + replacementsInstalled s
+
+/-- At the second inspection the installed count is two and the on-site count is three.
+Only the on-site count can always answer whether an original is still installed in this
+four-inspection model. -/
+theorem storage_changes_answerability :
+    installed .second ≠ onSite .second ∧
+    (¬ ∃ J, «共应» (fun s t => installed s = installed t)
+      (Correct (fun s => 0 < originalsInstalled s)) J) ∧
+    (∃ J, «共应» (fun s t => onSite s = onSite t)
+      (Correct (fun s => 0 < originalsInstalled s)) J) := by
+  refine ⟨by decide, ?_, ?_⟩
+  · intro common
+    have agree := ((common_answer_iff _ _).mp common).2
+    have original := (agree .first .fourth rfl).mp (by decide)
+    exact (Nat.lt_irrefl 0) original
+  · apply (common_answer_iff _ _).mpr
+    have underSix (s : Inspection) : 0 < originalsInstalled s ↔ onSite s < 6 := by
+      cases s <;> decide
+    refine ⟨fun s => ?_, fun s t same => ?_⟩
+    · exact Decidable.em _
+    · exact (underSix s).trans (same ▸ (underSix t).symm)
+
+end OnSiteProbe
+
 end Becoming.WholeReading
