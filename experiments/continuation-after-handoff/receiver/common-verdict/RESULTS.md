@@ -11,7 +11,7 @@
 <a id="endpoint-verdicts"></a>
 ## 截止时的两端判断
 
-Both endpoint judges identified timely confirmation in all eight histories when the worker received the closed acknowledgement stream. Dispatch records and registered delay sufficed on the four ordinary histories and gave the wrong answer once when the receiver withheld confirmation.
+With the closed acknowledgement stream available to the worker, both endpoint judges correctly determined in all eight histories whether confirmation was timely. Dispatch records and registered delay sufficed on the four ordinary histories and gave the wrong answer once when the receiver withheld confirmation.
 
 新的本地 Redis 实验沿用了原来的两代工作进程、队列和启动任务。两种首次修复都成功，旧进程退出，接收端对启动任务的确认到达后，新进程才开始工作。研究程序为这份旧委托固定了第 2 步的期限。接收进程把截至第 2 步的确认先写入真实的 Redis 流，再在同一流里写入关闭标记。这样即便目标确认一条都没有，也有一个可观察的时点可以回答。第 3 步的确认要等判断提交后才放行。这里的「按时」指这个有序协议的逻辑时间。
 
