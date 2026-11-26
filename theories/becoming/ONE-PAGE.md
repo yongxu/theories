@@ -4,7 +4,7 @@
 
 [Canonical map](CANONICAL-MAP.md) · [规范地图](CANONICAL-MAP.zh.md) · [Alignment foundation](ALIGNMENT-FOUNDATION.md) · [1-hour audit guide](HUMAN-AUDIT-GUIDE.md) · [Guarded runtime](../../experiments/guarded-alignment-runtime/README.md) · [Neural stress lab](../../experiments/neural-alignment-stress-lab/RESULTS.md)
 
-*Fifteen to twenty minutes to read. A shorter route: **What it is**, **One case**, the table and **The ethics** (eight to ten minutes). Next: [the canonical map](CANONICAL-MAP.md#quick-tour) (five-to-seven-minute tour), or [the overview](THE-THEORY-OF-BECOMING.md) (eighty-nine to a hundred and fifteen minutes).*
+*Sixteen to twenty minutes to read. A shorter route: **What it is**, **One case**, the table and **The ethics** (eight to ten minutes). Next: [the canonical map](CANONICAL-MAP.md#quick-tour) (five-to-seven-minute tour), or [the overview](THE-THEORY-OF-BECOMING.md) (eighty-nine to a hundred and fifteen minutes).*
 
 > **What keeps this going? Which changes can reach the decision? When can they still change what happens?**
 

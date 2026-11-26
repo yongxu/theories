@@ -50757,5 +50757,75 @@
   "takes_unbound": {
    "card-natural-number-amounts": "commitment"
   }
+ },
+ "QuantumOperatorLayer.luders_nondisturb_iff_commute": {
+  "family": "H",
+  "source": "source text",
+  "binders": [
+   {
+    "position": 6,
+    "name": "hP",
+    "type": "IsOrthoProjFamily P",
+    "premises": [
+     "qol-finite-type1-posdef"
+    ]
+   },
+   {
+    "position": 8,
+    "name": "hB",
+    "type": "IsHermitian B",
+    "premises": [
+     "qol-finite-type1-posdef"
+    ]
+   }
+  ],
+  "takes_unbound": {}
+ },
+ "QuantumOperatorLayer.typeI_center_eq_span_centralProj": {
+  "family": "H",
+  "source": "source text",
+  "binders": [],
+  "takes_unbound": {
+   "qol-finite-type1-posdef": "definition"
+  }
+ },
+ "QuantumOperatorLayer.bell_local_marginals_blind_and_global_orthogonal": {
+  "family": "H",
+  "source": "source text",
+  "binders": [],
+  "takes_unbound": {
+   "qol-finite-type1-posdef": "definition"
+  }
+ },
+ "QuantumOperatorLayer.barnum_knill_petz_bound": {
+  "family": "H",
+  "source": "source text",
+  "binders": [
+   {
+    "position": 15,
+    "name": "wσ",
+    "type": "PosSpectralWitness σ.mat",
+    "premises": [
+     "qol-finite-type1-posdef"
+    ]
+   },
+   {
+    "position": 16,
+    "name": "wτ",
+    "type": "PosSpectralWitness (Φ.apply σ.mat)",
+    "premises": [
+     "qol-finite-type1-posdef"
+    ]
+   }
+  ],
+  "takes_unbound": {}
+ },
+ "QuantumOperatorLayer.three_layer_operator_synthesis": {
+  "family": "H",
+  "source": "source text",
+  "binders": [],
+  "takes_unbound": {
+   "qol-finite-type1-posdef": "definition"
+  }
  }
 }

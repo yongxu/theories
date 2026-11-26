@@ -2,7 +2,7 @@
 
 [Home](../../README.md) · [中文](CANONICAL-MAP.zh.md) · [One page](ONE-PAGE.md) · [Alignment Foundation](ALIGNMENT-FOUNDATION.md) · [Human Audit Guide](HUMAN-AUDIT-GUIDE.md) · [Atlas](results/atlas/ATLAS.md) · [Premise Families](results/atlas/PREMISE-FAMILIES.md) · [Results](../../RESULTS.md)
 
-*AI-written synthesis and single authoritative receipt ledger (synced to core receipt `becoming-checks/20261125T134442.125070Z`, under [AGENTS.md](../../AGENTS.md)). Twenty-two to twenty-nine minutes to read; for a **five-to-seven-minute quick tour**, jump to [Failures First, Live Ledger & Connected Result](#quick-tour).*
+*AI-written synthesis and single authoritative receipt ledger (synced to core receipt `becoming-checks/20261125T134442.125070Z`, under [AGENTS.md](../../AGENTS.md)). Twenty-three to thirty minutes to read; for a **five-to-seven-minute quick tour**, jump to [Failures First, Live Ledger & Connected Result](#quick-tour).*
 
 ---
 
