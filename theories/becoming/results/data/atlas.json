@@ -216191,10 +216191,10 @@
   "about": "What Lean prints of the proof terms of the theorems of one core run, written by tools/research/proof_uses.py (AI-written tool, 22 November 2026). One file a module, one line a theorem declared in it, sorted by name; a private theorem has a line under the name Lean prints. `uses` lists the theorems declared in a module of this core run that occur in the proof term: a use between proofs as written, the proof of one theorem naming another, and no more than that. One call: what a used theorem's own proof uses is on that theorem's line, where it has one. The declarations under a theorem's own name are followed to any depth and what they use is counted as the theorem's: Lean's auxiliary declarations (matchers, abstracted proofs), and a theorem a person named under another theorem's name, which has a line of its own too and is not listed among the uses of the theorem it is named under. No other definition is followed, so a use that passes through a definition's body does not show. The theorems Lean generates that the printer knows by the form of their names (equation lemmas, injectivity lemmas, abstracted proofs under a definition, and any name with a part beginning `_`, such as an abstracted proof under another theorem that Lean reuses) have no line; such a name among a theorem's uses is a name with no line, and `uses_without_row` counts the distinct names of that kind. What Lean holds as a theorem and the printer does not know by its name has a line like any other: the `brecOn` of an inductive proposition, the `ofNat_ctorIdx` of an enumeration, and each field of a structure that is a proposition. Such a field's line has no uses, and a proof that takes the field from a structure it is given lists the field among its uses, though what it uses there is an assumption the structure carries and not a proved theorem. Theorems of Lean files outside the core run have no line and are in no list. Generated: edit nothing here and merge nothing by hand; rerun the tool after a core run.",
   "format": 1,
   "printer_sha256": "0fc888421a6cee8283a8e74f7622eeb0e9fb96a77bbeaee4cfb2cb9d5b4d48a6",
-  "toolchain": "leanprover/lean4:v4.29.1",
+  "toolchain": "leanprover/lean4:v4.30.0-rc2",
   "printed_from": {
-   "commit": "5b62e5ffffbce99b666d2eeba9161530f3a91033",
-   "core_run": "20261125T164925.655117Z"
+   "commit": "1b27f378190ea75c8f715c05ceb86309fa2b39a7",
+   "core_run": "20261126T162208.664749Z"
   },
   "core_sources_sha256": "0bb82e505ef01dfed55dd04f6780a3cccb5d08feb7e1e9c08ea93183a805a654",
   "counts": {

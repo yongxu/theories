@@ -453,7 +453,7 @@ def checkEntry (e : Entry) : MetaM Json := do
           let wBad := (namesOf env w).filter (!admitted env ·)
           unless wBad.isEmpty do fail s!"the witness {w} names constants the name test does not admit: {show_ wBad}"
         else fail s!"the fit {h.fit} names {w}, neither admitted nor a witness of the form's module"
-    match fit.value? with
+    match fit.value? (allowOpaque := true) with
     | some (.lam n t b bi) =>
       let applied ← withLocalDecl n bi t fun x => pure (appliesWith (b.instantiate1 x) e.form x)
       unless applied do fail s!"the fit {h.fit} does not apply the form to its hypothesis"
@@ -487,7 +487,7 @@ def checkEntry (e : Entry) : MetaM Json := do
   | _, _ => fail s!"the certificate {e.certificate} is not @{e.row} = @{e.recovery}"
   -- 8. The recovery.
   let recovery ← getConstInfo e.recovery
-  match recovery.value? with
+  match recovery.value? (allowOpaque := true) with
   | some v =>
     unless (body v).getAppFn.constName? == some e.form do
       fail s!"the recovery {e.recovery} is not, under its binders, the form applied"
