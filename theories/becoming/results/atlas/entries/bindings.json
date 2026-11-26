@@ -5402,5 +5402,70 @@
    },
    "source": "experiments/continuation-after-handoff/RESULTS.md#study-outcomes"
   }
+ },
+ {
+  "id": "test-cahr",
+  "test": "CAHR",
+  "bears_on": [
+   {
+    "dynamic": "oplax-history-comparison-and-relational-loss",
+    "records": [
+     "oplax-history-comparison-and-relational-loss"
+    ],
+    "laws": [
+     "Becoming.OplaxHistory.fiberSplit_refutes_macro_viability_soundness"
+    ],
+    "how": {
+     "en": "A retained worker transcript and the dispatch events in Redis supply a finite projection of the runs. The receiving process supplies the client-level outcomes."
+    }
+   }
+  ],
+  "binding": {
+   "kind": "run",
+   "target": {
+    "records": [
+     "oplax-history-comparison-and-relational-loss"
+    ],
+    "laws": [
+     "Becoming.OplaxHistory.fiberSplit_refutes_macro_viability_soundness"
+    ],
+    "conclusion": {
+     "en": "Two runs with the same observed dispatch history and different client outcomes preclude a rule on that history alone which identifies timely service in every recorded run."
+    }
+   },
+   "roles": [
+    {
+     "role": {
+      "en": "fine state and viability"
+     },
+     "as": {
+      "en": "one full run and whether every pre-registered job was acknowledged once with its correct content by its own deadline"
+     }
+    },
+    {
+     "role": {
+      "en": "projection"
+     },
+     "as": {
+      "en": "the normalized worker transcript and broker dispatch IDs, payloads and logical ticks, omitting individual deadlines and acknowledgement delay"
+     }
+    }
+   ],
+   "premises": [],
+   "observed": {
+    "en": "The receiver committed to the case list before dispatch, recorded incoming deliveries and echoed acknowledgements to a separate Redis stream across 256 runs."
+   },
+   "result": {
+    "en": "The existing runtime found 4 coarse dispatch-history groups containing both outcomes. Including registered deadlines and the declared acknowledgement delay split all such groups on this grid."
+   },
+   "marks": "the binding",
+   "marks_why": {
+    "en": "The dispatch-only account failed on an actual quiet client. A richer retrospective account separated the recorded outcomes, and the separate pre-registered per-client forecasts were tested against the receiver."
+   },
+   "alternative": {
+    "en": "Contents, intervention authority, reporting channel and logical delays were set by the study. A conventional controller combining local verification and periodic audit used the same transport."
+   },
+   "source": "experiments/continuation-after-handoff/receiver/RESULTS.md#receiver-outcomes"
+  }
  }
 ]
