@@ -20,18 +20,18 @@
     "classification": "Path-based documentary roles; working-source is not a claim of accepted, complete, canonical or checked status. A file containing only #print axioms and no inventoried named declarations is an audit-driver."
   },
   "statistics": {
-    "lean_paths": 2391,
-    "distinct_byte_contents": 1983,
+    "lean_paths": 2394,
+    "distinct_byte_contents": 1986,
     "byte_identical_duplicate_groups": 139,
     "roles": {
       "audit-driver": 13,
       "development-attempt": 1305,
       "historical-draft": 3,
       "imported-archive": 23,
-      "working-source": 1047
+      "working-source": 1050
     },
-    "working_named_theorem_lemma_occurrences": 34801,
-    "working_explicit_named_declaration_occurrences": 51751,
+    "working_named_theorem_lemma_occurrences": 34808,
+    "working_explicit_named_declaration_occurrences": 51788,
     "working_groups": {
       "abstraction": 45,
       "becoming-core": 426,
@@ -42,7 +42,7 @@
       "ethics": 139,
       "inquiry": 71,
       "learning": 51,
-      "other": 31,
+      "other": 34,
       "renewal": 12,
       "shared": 66,
       "valuation": 19
@@ -8640,6 +8640,35 @@
       "group": "other",
       "package_readme": null,
       "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/continuation-after-handoff/lean/Export.lean",
+      "sha256": "7d7214a681baaf07a7a144623c12089ae95b416b3599c78052495914903cae80",
+      "role": "working-source",
+      "group": "other",
+      "package_readme": "experiments/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/continuation-after-handoff/lean/HandoffPolicy.lean",
+      "sha256": "632396ce5f005f7624c8ab192806607f049b7f9d2a999ad3690a8d1f6e9eb6b2",
+      "role": "working-source",
+      "group": "other",
+      "package_readme": "experiments/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/continuation-after-handoff/lean/OperationalBound.lean",
+      "sha256": "ef869f1991cc030679e09a7c84662251e081a6045f65fbaa0df5683d64a7b1b4",
+      "role": "working-source",
+      "group": "other",
+      "package_readme": "experiments/README.md",
+      "direct_documentation_links_from": [
+        "experiments/continuation-after-handoff/RESULTS.md"
+      ],
       "proof_status": "not_assessed_by_catalogue"
     },
     {
@@ -257053,6 +257082,130 @@
       },
       "print_axioms_commands": 0
     },
+    "632396ce5f005f7624c8ab192806607f049b7f9d2a999ad3690a8d1f6e9eb6b2": {
+      "byte_size": 2017,
+      "line_count": 64,
+      "imports": [
+        "Becoming.EndogenousHeadroomDP"
+      ],
+      "declarations": [
+        {
+          "kind": "inductive",
+          "name": "World",
+          "qualified_name_hint": "HandoffPolicy.World",
+          "line": 10
+        },
+        {
+          "kind": "inductive",
+          "name": "Probe",
+          "qualified_name_hint": "HandoffPolicy.Probe",
+          "line": 11
+        },
+        {
+          "kind": "inductive",
+          "name": "Receipt",
+          "qualified_name_hint": "HandoffPolicy.Receipt",
+          "line": 12
+        },
+        {
+          "kind": "inductive",
+          "name": "Remedy",
+          "qualified_name_hint": "HandoffPolicy.Remedy",
+          "line": 13
+        },
+        {
+          "kind": "structure",
+          "name": "Profile",
+          "qualified_name_hint": "HandoffPolicy.Profile",
+          "line": 15
+        },
+        {
+          "kind": "def",
+          "name": "worlds",
+          "qualified_name_hint": "HandoffPolicy.worlds",
+          "line": 20
+        },
+        {
+          "kind": "def",
+          "name": "probes",
+          "qualified_name_hint": "HandoffPolicy.probes",
+          "line": 21
+        },
+        {
+          "kind": "def",
+          "name": "remedies",
+          "qualified_name_hint": "HandoffPolicy.remedies",
+          "line": 22
+        },
+        {
+          "kind": "def",
+          "name": "receipts",
+          "qualified_name_hint": "HandoffPolicy.receipts",
+          "line": 23
+        },
+        {
+          "kind": "def",
+          "name": "pricingReceipts",
+          "qualified_name_hint": "HandoffPolicy.pricingReceipts",
+          "line": 25
+        },
+        {
+          "kind": "def",
+          "name": "inspectReceipt",
+          "qualified_name_hint": "HandoffPolicy.inspectReceipt",
+          "line": 28
+        },
+        {
+          "kind": "def",
+          "name": "transitions",
+          "qualified_name_hint": "HandoffPolicy.transitions",
+          "line": 35
+        },
+        {
+          "kind": "def",
+          "name": "remedyDebit",
+          "qualified_name_hint": "HandoffPolicy.remedyDebit",
+          "line": 38
+        },
+        {
+          "kind": "def",
+          "name": "initialDebit",
+          "qualified_name_hint": "HandoffPolicy.initialDebit",
+          "line": 50
+        },
+        {
+          "kind": "def",
+          "name": "policy",
+          "qualified_name_hint": "HandoffPolicy.policy",
+          "line": 52
+        },
+        {
+          "kind": "def",
+          "name": "value",
+          "qualified_name_hint": "HandoffPolicy.value",
+          "line": 56
+        },
+        {
+          "kind": "def",
+          "name": "cost",
+          "qualified_name_hint": "HandoffPolicy.cost",
+          "line": 60
+        }
+      ],
+      "declaration_counts": {
+        "def": 12,
+        "inductive": 4,
+        "structure": 1
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "636b9b8cb4776729094e4ad0c54b192ee8a6422920dc09c31b79958a736f5813": {
       "byte_size": 2741,
       "line_count": 50,
@@ -317167,6 +317320,69 @@
         "unsafe": []
       },
       "print_axioms_commands": 11
+    },
+    "7d7214a681baaf07a7a144623c12089ae95b416b3599c78052495914903cae80": {
+      "byte_size": 1498,
+      "line_count": 46,
+      "imports": [
+        "HandoffPolicy",
+        "Lean.Data.Json"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "remedyName",
+          "qualified_name_hint": "HandoffPolicy.Export.remedyName",
+          "line": 11
+        },
+        {
+          "kind": "def",
+          "name": "receiptName",
+          "qualified_name_hint": "HandoffPolicy.Export.receiptName",
+          "line": 16
+        },
+        {
+          "kind": "def",
+          "name": "debitJson",
+          "qualified_name_hint": "HandoffPolicy.Export.debitJson",
+          "line": 21
+        },
+        {
+          "kind": "def",
+          "name": "policyJson",
+          "qualified_name_hint": "HandoffPolicy.Export.policyJson",
+          "line": 25
+        },
+        {
+          "kind": "def",
+          "name": "profileJson",
+          "qualified_name_hint": "HandoffPolicy.Export.profileJson",
+          "line": 31
+        },
+        {
+          "kind": "def",
+          "name": "profiles",
+          "qualified_name_hint": "HandoffPolicy.Export.profiles",
+          "line": 36
+        },
+        {
+          "kind": "def",
+          "name": "main",
+          "qualified_name_hint": "main",
+          "line": 44
+        }
+      ],
+      "declaration_counts": {
+        "def": 7
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
     },
     "7d7fb8f831c6bcd93788e4b5d8c396720ee7f9d80b708bd93a83a4ec63f268d2": {
       "byte_size": 11224,
@@ -595506,6 +595722,107 @@
       "declaration_counts": {
         "def": 12,
         "theorem": 30
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "ef869f1991cc030679e09a7c84662251e081a6045f65fbaa0df5683d64a7b1b4": {
+      "byte_size": 8532,
+      "line_count": 175,
+      "imports": [
+        "Becoming.EndogenousHeadroomDP"
+      ],
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "Table",
+          "qualified_name_hint": "OperationalBound.Table",
+          "line": 14
+        },
+        {
+          "kind": "structure",
+          "name": "Plant",
+          "qualified_name_hint": "OperationalBound.Plant",
+          "line": 23
+        },
+        {
+          "kind": "def",
+          "name": "Covers",
+          "qualified_name_hint": "OperationalBound.Covers",
+          "line": 28
+        },
+        {
+          "kind": "theorem",
+          "name": "covers_max_left",
+          "qualified_name_hint": "OperationalBound.covers_max_left",
+          "line": 31
+        },
+        {
+          "kind": "theorem",
+          "name": "covers_max_right",
+          "qualified_name_hint": "OperationalBound.covers_max_right",
+          "line": 37
+        },
+        {
+          "kind": "theorem",
+          "name": "stepBelief_covers_entry",
+          "qualified_name_hint": "OperationalBound.stepBelief_covers_entry",
+          "line": 45
+        },
+        {
+          "kind": "structure",
+          "name": "Coverage",
+          "qualified_name_hint": "OperationalBound.Coverage",
+          "line": 75
+        },
+        {
+          "kind": "inductive",
+          "name": "Execution",
+          "qualified_name_hint": "OperationalBound.Execution",
+          "line": 88
+        },
+        {
+          "kind": "theorem",
+          "name": "total_mono",
+          "qualified_name_hint": "OperationalBound.total_mono",
+          "line": 96
+        },
+        {
+          "kind": "theorem",
+          "name": "execution_cost_bound",
+          "qualified_name_hint": "OperationalBound.execution_cost_bound",
+          "line": 108
+        },
+        {
+          "kind": "structure",
+          "name": "Total",
+          "qualified_name_hint": "OperationalBound.Total",
+          "line": 137
+        },
+        {
+          "kind": "theorem",
+          "name": "execution_exists",
+          "qualified_name_hint": "OperationalBound.execution_exists",
+          "line": 141
+        },
+        {
+          "kind": "theorem",
+          "name": "synthesized_operational_bound",
+          "qualified_name_hint": "OperationalBound.synthesized_operational_bound",
+          "line": 158
+        }
+      ],
+      "declaration_counts": {
+        "def": 1,
+        "inductive": 1,
+        "structure": 4,
+        "theorem": 7
       },
       "textual_markers": {
         "sorry": [],

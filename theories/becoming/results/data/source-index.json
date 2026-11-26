@@ -2093,6 +2093,7 @@
         "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/four-open-frontiers-astra-2026-11-25/p3_shadow_online_transfer/RESULTS.md",
         "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/four-open-frontiers-astra-2026-11-25/p4_transferred_concern/RESULTS.md",
         "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/frontiers-convergence-2026-11-25/f1-affected-party-verification/RESULTS.md",
+        "experiments/continuation-after-handoff/RESULTS.md",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenEndedComposition.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReachableRanges.lean",
         "experiments/shared-renewal-capability/regulation/retention/formation/selectors/updaters/prediction/recipient-correction/transmission/renewal/README.md",
@@ -2804,6 +2805,20 @@
         "theories/becoming/chapters/08-METHOD.md",
         "theories/becoming/review/ALIGNMENT-ADDENDUM-2026-11.md",
         "theories/becoming/review/ALIGNMENT.md"
+      ]
+    },
+    "experiments/continuation-after-handoff/RESULTS.md": {
+      "title": "第一次修复成功以后，接手者还来得及做什么？",
+      "local_links": [
+        "experiments/continuation-after-handoff/PROTOCOL.md",
+        "experiments/continuation-after-handoff/evidence/manifest.json",
+        "experiments/continuation-after-handoff/evidence/path-audit.json",
+        "experiments/continuation-after-handoff/evidence/scores.json",
+        "experiments/continuation-after-handoff/evidence/verdicts.json",
+        "experiments/continuation-after-handoff/lean-receipt.json",
+        "experiments/continuation-after-handoff/lean/OperationalBound.lean",
+        "experiments/continuation-after-handoff/policies.json",
+        "experiments/continuation-after-handoff/pre-registration.sha256"
       ]
     },
     "experiments/critical-mass-located/DESIGN.md": {

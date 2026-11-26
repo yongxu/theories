@@ -252,6 +252,12 @@
       "en": "All pre-registered thresholds passed (all_pre_registered_passed = True; max_eigval_err = 7.954e-11, 0/80 latch mismatches), with mixed BBP point-estimate RMSE across aspect ratios: at low gamma = 1/16 (Regime A) G2D_BBP RMSE (0.0215) was slightly higher than G2D (0.0194; max probability shift <= 0.0045, no SE computed on the RMSE difference), whereas at high gamma = 1/4 (Regime C) G2D_BBP cut RMSE ~50% (0.0171 -> 0.0087, >12x vs G1D).",
       "name": "第四波 B3 轨：Householder–QR–Woodbury–LDL 精确性与 BBP 端点标度",
       "gloss": "全部预登记阈值通过（all_pre_registered_passed = True；max_eigval_err = 7.954e-11，0/80 锁存失配），而 BBP 修正的点估计 RMSE 随高宽比呈混合表现：低 gamma = 1/16（A 区）下 G2D_BBP 的 RMSE（0.0215）略高于 G2D（0.0194，概率差不超过 0.0045，未计算 RMSE 差值的标准误）；高 gamma = 1/4（C 区）下 G2D_BBP 将 RMSE 降低约 50%（0.0171 -> 0.0087，优于 G1D 逾 12 倍）。"
+    },
+    "CAH": {
+      "en_name": "Two corrections across a worker handoff",
+      "en": "On the journal and mixed SQLite queues, the model agreed with exhaustive client-level feasibility in all 32 honest strata. The same certificate missed an urgent deadline in 12 honest SQLite runs. The conventional dispatcher covered every jointly feasible case.",
+      "name": "工作进程交接前后的两次纠正",
+      "gloss": "日志队列与 SQLite 混合队列的 32 组按实执行、回执齐全的条件中，模型对能否按时完成全部委托的判断都与穷举一致。在另设紧急期限的 SQLite 队列中，有 12 次正常执行取得了同样的保证，却错过紧急委托的期限。常规调度器覆盖了所有能同时应对两种隐藏处境的条件。"
     }
   }
 }

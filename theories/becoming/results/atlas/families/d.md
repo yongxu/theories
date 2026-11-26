@@ -418,7 +418,7 @@ The account's dynamics (attractors, locks, drains, absorptions, cycles, closures
 - **Transitions.** None.
 - **Tests.**
   - [experiments/formations-that-read/fresh](../../../../../experiments/formations-that-read/fresh): None, frozen
-- **Tests bound to it.** [TR4, TR5](../BINDINGS.md#test-tr4-tr5) (no result)
+- **Tests bound to it.** [TR4, TR5](../BINDINGS.md#test-tr4-tr5) (no result), [CAH](../BINDINGS.md#test-cah) (the binding)
 - **Open.**
   - Which policy exists in the history form: the condition is exact for a given policy, and its existence is a choice of acts along the histories it generates. ([a-reading-kept-by-its-update.md#does-not-show--未表明](../../records/a-reading-kept-by-its-update.md#does-not-show--未表明))
   - Optimal or simplest regulation, or that a good regulator must be a model of what it regulates (Conant and Ashby 1970): a safety composition and its exact condition are proved. ([a-reading-kept-by-its-update.md#does-not-show--未表明](../../records/a-reading-kept-by-its-update.md#does-not-show--未表明))

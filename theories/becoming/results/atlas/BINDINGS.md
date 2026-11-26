@@ -30,7 +30,7 @@ The atlas's views: [the atlas](ATLAS.md) · [the premise ledger](PREMISES.md) ·
 | [What holding an act for a reading is worth: a listing that fixes the sign and never meets the stop](families/d.md#a-stop-passed-by-a-listing-that-fixes-the-sign) | [TR8, TR-RR](#test-tr8-tr-rr) (not-run; no result) |
 | [A prediction read by what it predicts](families/d.md#a-prediction-read-by-what-it-predicts) | [TR6](#test-tr6) (not-run; no result) |
 | [Runaway, and the distance to the break that does not couple in](families/d.md#a-break-read-only-by-threshold) | [IN1 (round 1)](#test-in1-round-1) (mixed; the binding), [EW2](#test-ew2) (not-rejected; nothing failed), [EW3](#test-ew3) (not-rejected; nothing failed), [EW4](#test-ew4) (not-rejected; nothing failed), [IN2](#test-in2) (dropped; no result) |
-| [A reading kept by its update, and the reading its own history carries](families/d.md#a-reading-kept-by-its-update) | [TR4, TR5](#test-tr4-tr5) (not-run; no result) |
+| [A reading kept by its update, and the reading its own history carries](families/d.md#a-reading-kept-by-its-update) | [TR4, TR5](#test-tr4-tr5) (not-run; no result), [CAH](#test-cah) (mixed; the binding) |
 | [What training installs](families/d.md#what-training-installs) | [CG1](#test-cg1) (mixed; the binding), [CG2](#test-cg2) (mixed; the binding), [EM1](#test-em1) (mixed; the binding), [TR2A](#test-tr2a) (no-verdict; nothing failed), [TR2 (Stage B)](#test-tr2-stage-b) (not-run; no result), [LCA](#test-lca) (mixed; the binding), [IN2](#test-in2) (dropped; no result) |
 | [What a commuting law keeps apart, and what a learner's symmetry fixes](families/d.md#what-a-commuting-law-keeps-apart) | [LA4 (Stage A)](#test-la4-stage-a) (partly-passed; nothing failed), [LA4 (Stage B)](#test-la4-stage-b) (held; no result) |
 | [A cascade at the histories reached, and readers reading readers](families/d.md#a-cascade-at-the-histories-reached) | [TR3](#test-tr3) (not-run; no result) |
@@ -1301,6 +1301,25 @@ The atlas's views: [the atlas](ATLAS.md) · [the premise ledger](PREMISES.md) ·
 - **Where it marks.** nothing failed: Deterministic finite protocol benchmarks matched the pigeonhole bound and showed 0 false alarms / 0 misses on the 12-probe global predicate across 40,320 permutations, while endogenous alarm + 21-query repair empirically achieved 0.9601 vs. global preventive 0.9681 on 40 online shift streams (no pre-registered equivalence rule; local 3-query repair reached only 0.7747).
 - **Another explanation.** Exact finite discrete-slot protocol without observation noise; noisy channels require statistical sequential alarms with non-zero false-alarm/delay tradeoffs.
 - **Read from.** [RESULTS.md#part-b4-5-communication-order--protocol-benchmarks-fixturesprotocol_8slotjson](../../../../experiments/evidence-replay/RESULTS.md#part-b4-5-communication-order--protocol-benchmarks-fixturesprotocol_8slotjson)
+
+<a id="test-cah"></a>
+## CAH: Two corrections across a worker handoff
+
+- **Outcome.** mixed: On the journal and mixed SQLite queues, the model agreed with exhaustive client-level feasibility in all 32 honest strata. The same certificate missed an urgent deadline in 12 honest SQLite runs. The conventional dispatcher covered every jointly feasible case. ([its README](../../../../experiments/continuation-after-handoff/RESULTS.md))
+- **Bears on.**
+  - [A reading kept by its update, and the reading its own history carries](families/d.md#a-reading-kept-by-its-update), through [when-to-inquire-and-when-to-respond](../records/when-to-inquire-and-when-to-respond.md) and `Becoming.GuardHorizon.uniform_policy_iff_fiber_feasible`: Two hidden queue lanes share a public handoff state. Exhaustive replay asks whether a single policy can complete every client obligation in both lanes using only its actual inspection receipt.
+- **Kind.** model.
+- **Reads.** A common timely response under the finite handoff interface depends on which lane distinctions the successor can obtain, the routes it may execute and the deadlines of all outstanding obligations. ([when-to-inquire-and-when-to-respond](../records/when-to-inquire-and-when-to-respond.md), `Becoming.GuardHorizon.uniform_policy_iff_fiber_feasible`)
+- **Roles.**
+  - compatible situations: the two hidden lanes for the same witness permission, B grant and remaining budget
+  - response using the available reading: one irrevocable dispatch, optionally preceded by one paid inspection, with completion scored from the client outbox
+- **Premises of the identification.**
+  - [Viability.ChoiceOver](PREMISES.md#keeping-choiceover): met. Three direct plans and all 27 contingent maps from the three possible inspection receipts to the three dispatches were enumerated. Each physical action path was replayed in each lane.
+- **Observed.** The two backend implementations ran 768 policy episodes and 1,152 physical path replays. Client deadlines were scored per job across predecessor retirement.
+- **Result.** On the journal and mixed SQLite queues, the model agreed with exhaustive client-level feasibility in all 32 honest strata. The same certificate missed an urgent deadline in 12 honest SQLite runs. The conventional dispatcher covered every jointly feasible case.
+- **Where it marks.** the binding: The three public fields gave the correct feasibility classification for the ordinary client deadlines. Tightening an individual deadline defeated the proposed transfer to the urgent workload.
+- **Another explanation.** A conventional receipt-based dispatcher with the same access also covered the jointly feasible cases. The finite transition model, injected faults, logical action times and exact service requirements were supplied.
+- **Read from.** [RESULTS.md#study-outcomes](../../../../experiments/continuation-after-handoff/RESULTS.md#study-outcomes)
 
 [Home](../../../../README.md) · [中文](../../../../README.zh.md) · **Read** · [One page](../../ONE-PAGE.md) · [The theory](../../THE-THEORY-OF-BECOMING.md) · [Chapters](../../chapters/README.md) · [Uses](../../USES.md) · **Check** · [Tests](../../../../TESTS.md) · [Results](../../../../RESULTS.md) · [Proofs](../../../../MAP.md#check-the-proofs-yourself) · [Open questions](../../../../OPEN-QUESTIONS.md) · [Reviewers](../../review/README.md) · **See** · [Atlas](ATLAS.md) · [Graph](../THEORY-GRAPH.md) · [Connections](CROSSWALK.md) · [How it grew](../../../LINEAGE.md) · [Glossary](../../../../GLOSSARY.md) · [Where everything is](../../../../MAP.md)
 
