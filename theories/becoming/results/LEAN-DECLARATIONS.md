@@ -24,7 +24,7 @@ Theorems and lemmas are individually listed; definitions and type declarations s
 | [Concern and shared activity](lean-declarations/concern.md) | 15 | 246 |
 | [Organizational formation through revisable evaluation](lean-declarations/shared.md) | 66 | 1,480 |
 | [Generative core and relational structure](lean-declarations/core.md) | 149 | 2,072 |
-| [Other formal studies](lean-declarations/other.md) | 37 | 928 |
+| [Other formal studies](lean-declarations/other.md) | 40 | 936 |
 
 <a id="按名称查找--find-by-name"></a>
 ## Find by name
@@ -785,6 +785,7 @@ rg -n 'theorem_name' theories/becoming/results/lean-declarations/
 | [Quantum.lean](lean-declarations/becoming-core-part-6.md#module-ba93c076fc78) | Becoming pure core |
 | [Ranking.lean](lean-declarations/becoming-core-part-6.md#module-fbc6f2c56a91) | Becoming pure core |
 | [ReachableRanges.lean](lean-declarations/becoming-core-part-6.md#module-2ede4c2bfdff) | Becoming pure core |
+| [ReachableReadings.lean](lean-declarations/other.md#module-62f85deba748) | Other formal studies |
 | [ReachedCascade.lean](lean-declarations/becoming-core-part-6.md#module-7feb5981d198) | Becoming pure core |
 | [ReachedInquiryComposition.lean](lean-declarations/inquiry.md#module-c8393ae20838) | Attainable inquiry, contact and process laws |
 | [ReadInTime.lean](lean-declarations/becoming-core-part-6.md#module-ecee224bb970) | Becoming pure core |
@@ -1051,6 +1052,8 @@ rg -n 'theorem_name' theories/becoming/results/lean-declarations/
 | [TreeSearch.lean](lean-declarations/becoming-core-part-8.md#module-6bf957852720) | Becoming pure core |
 | [TuningCorrespondence.lean](lean-declarations/learning.md#module-1745ec53c5aa) | Learning, prediction and dynamics |
 | [TurningInTime.lean](lean-declarations/becoming-core-part-8.md#module-67ec2a714a5d) | Becoming pure core |
+| [TwoRoundGrid.lean](lean-declarations/other.md#module-143ecd3aed3c) | Other formal studies |
+| [TwoRoundResponse.lean](lean-declarations/other.md#module-3f7ba2898947) | Other formal studies |
 | [TypedRenewal.lean](lean-declarations/shared.md#module-04366373329a) | Organizational formation through revisable evaluation |
 | [TypedTruth.lean](lean-declarations/abstraction.md#module-77505a9c5a3f) | Abstraction, applicability and constitution |
 | [TypicalRuns.lean](lean-declarations/becoming-core-part-8.md#module-25f5b6fea4d4) | Becoming pure core |

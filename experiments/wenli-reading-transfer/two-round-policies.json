@@ -1,0 +1,581 @@
+{
+  "protocol_commit": "91214b2f7",
+  "checker_sha256": "5fc62196fbdfc110b5cbea4b09a04683122c626d99696083e1feef0c13b49630",
+  "scope": "Separate fixed first actions, identical cost and success receipt, then any of four cells. Both know the fixed intervention and the public receipt. Constant public fields are factored out of the local observation labels. Reports must match including their coordinate tag.",
+  "cell_order": [
+    "00",
+    "01",
+    "10",
+    "11"
+  ],
+  "named_interventions": {
+    "retain": {
+      "first_action": "retain",
+      "elapsed_round_one": 1,
+      "public_receipt": "success",
+      "channel": "none",
+      "deadline": 1,
+      "pairs_tested": 4096,
+      "individually_correct_tables": [
+        1,
+        16
+      ],
+      "common_pairs": 1,
+      "first_common_pair": {
+        "row_reader": {
+          "row=0": "row=0",
+          "row=1": "row=1"
+        },
+        "column_reader": {
+          "column=0,t1=0": "row=1",
+          "column=0,t1=1": "row=0",
+          "column=1,t1=0": "row=0",
+          "column=1,t1=1": "row=1"
+        }
+      },
+      "common_pairs_from_components": 1,
+      "predicted_common": true,
+      "prediction_overturned": false,
+      "components": [
+        [
+          "00",
+          "01"
+        ],
+        [
+          "10",
+          "11"
+        ]
+      ]
+    },
+    "spend": {
+      "first_action": "spend",
+      "elapsed_round_one": 1,
+      "public_receipt": "success",
+      "channel": "none",
+      "deadline": 1,
+      "pairs_tested": 256,
+      "individually_correct_tables": [
+        1,
+        1
+      ],
+      "common_pairs": 0,
+      "first_common_pair": null,
+      "common_pairs_from_components": 0,
+      "predicted_common": false,
+      "prediction_overturned": false,
+      "components": [
+        [
+          "00",
+          "01",
+          "10",
+          "11"
+        ]
+      ]
+    },
+    "spend_duplicate": {
+      "first_action": "spend",
+      "elapsed_round_one": 1,
+      "public_receipt": "success",
+      "channel": "duplicate-column",
+      "deadline": 1,
+      "pairs_tested": 256,
+      "individually_correct_tables": [
+        1,
+        1
+      ],
+      "common_pairs": 0,
+      "first_common_pair": null,
+      "common_pairs_from_components": 0,
+      "predicted_common": false,
+      "prediction_overturned": false,
+      "components": [
+        [
+          "00",
+          "01",
+          "10",
+          "11"
+        ]
+      ]
+    },
+    "spend_late_substitute": {
+      "first_action": "spend",
+      "elapsed_round_one": 1,
+      "public_receipt": "success",
+      "channel": "independent-row",
+      "deadline": 1,
+      "pairs_tested": 256,
+      "individually_correct_tables": [
+        1,
+        1
+      ],
+      "common_pairs": 0,
+      "first_common_pair": null,
+      "common_pairs_from_components": 0,
+      "predicted_common": false,
+      "prediction_overturned": false,
+      "components": [
+        [
+          "00",
+          "01",
+          "10",
+          "11"
+        ]
+      ]
+    },
+    "spend_timely_substitute": {
+      "first_action": "spend",
+      "elapsed_round_one": 1,
+      "public_receipt": "success",
+      "channel": "independent-row",
+      "deadline": 2,
+      "pairs_tested": 4096,
+      "individually_correct_tables": [
+        1,
+        16
+      ],
+      "common_pairs": 1,
+      "first_common_pair": {
+        "row_reader": {
+          "row=0": "row=0",
+          "row=1": "row=1"
+        },
+        "column_reader": {
+          "column=0,t2=0": "row=0",
+          "column=0,t2=1": "row=1",
+          "column=1,t2=0": "row=0",
+          "column=1,t2=1": "row=1"
+        }
+      },
+      "common_pairs_from_components": 1,
+      "predicted_common": true,
+      "prediction_overturned": false,
+      "components": [
+        [
+          "00",
+          "01"
+        ],
+        [
+          "10",
+          "11"
+        ]
+      ]
+    }
+  },
+  "one_bit_table_order": "row,column = 00,01,10,11",
+  "all_one_bit_messages": {
+    "0000": {
+      "pairs_tested": 256,
+      "individually_correct_tables": [
+        1,
+        1
+      ],
+      "common_pairs": 0,
+      "first_common_pair": null,
+      "common_pairs_from_components": 0,
+      "predicted_common": false,
+      "prediction_overturned": false,
+      "components": [
+        [
+          "00",
+          "01",
+          "10",
+          "11"
+        ]
+      ]
+    },
+    "0001": {
+      "pairs_tested": 1024,
+      "individually_correct_tables": [
+        1,
+        4
+      ],
+      "common_pairs": 0,
+      "first_common_pair": null,
+      "common_pairs_from_components": 0,
+      "predicted_common": false,
+      "prediction_overturned": false,
+      "components": [
+        [
+          "00",
+          "01",
+          "10",
+          "11"
+        ]
+      ]
+    },
+    "0010": {
+      "pairs_tested": 1024,
+      "individually_correct_tables": [
+        1,
+        4
+      ],
+      "common_pairs": 0,
+      "first_common_pair": null,
+      "common_pairs_from_components": 0,
+      "predicted_common": false,
+      "prediction_overturned": false,
+      "components": [
+        [
+          "00",
+          "01",
+          "10",
+          "11"
+        ]
+      ]
+    },
+    "0011": {
+      "pairs_tested": 4096,
+      "individually_correct_tables": [
+        1,
+        16
+      ],
+      "common_pairs": 1,
+      "first_common_pair": {
+        "row_reader": {
+          "row=0": "row=0",
+          "row=1": "row=1"
+        },
+        "column_reader": {
+          "column=0,t1=0": "row=0",
+          "column=0,t1=1": "row=1",
+          "column=1,t1=0": "row=0",
+          "column=1,t1=1": "row=1"
+        }
+      },
+      "common_pairs_from_components": 1,
+      "predicted_common": true,
+      "prediction_overturned": false,
+      "components": [
+        [
+          "00",
+          "01"
+        ],
+        [
+          "10",
+          "11"
+        ]
+      ]
+    },
+    "0100": {
+      "pairs_tested": 1024,
+      "individually_correct_tables": [
+        1,
+        4
+      ],
+      "common_pairs": 0,
+      "first_common_pair": null,
+      "common_pairs_from_components": 0,
+      "predicted_common": false,
+      "prediction_overturned": false,
+      "components": [
+        [
+          "00",
+          "01",
+          "10",
+          "11"
+        ]
+      ]
+    },
+    "0101": {
+      "pairs_tested": 256,
+      "individually_correct_tables": [
+        1,
+        1
+      ],
+      "common_pairs": 0,
+      "first_common_pair": null,
+      "common_pairs_from_components": 0,
+      "predicted_common": false,
+      "prediction_overturned": false,
+      "components": [
+        [
+          "00",
+          "01",
+          "10",
+          "11"
+        ]
+      ]
+    },
+    "0110": {
+      "pairs_tested": 4096,
+      "individually_correct_tables": [
+        1,
+        16
+      ],
+      "common_pairs": 1,
+      "first_common_pair": {
+        "row_reader": {
+          "row=0": "row=0",
+          "row=1": "row=1"
+        },
+        "column_reader": {
+          "column=0,t1=0": "row=0",
+          "column=0,t1=1": "row=1",
+          "column=1,t1=0": "row=1",
+          "column=1,t1=1": "row=0"
+        }
+      },
+      "common_pairs_from_components": 1,
+      "predicted_common": true,
+      "prediction_overturned": false,
+      "components": [
+        [
+          "00",
+          "01"
+        ],
+        [
+          "10",
+          "11"
+        ]
+      ]
+    },
+    "0111": {
+      "pairs_tested": 1024,
+      "individually_correct_tables": [
+        1,
+        4
+      ],
+      "common_pairs": 0,
+      "first_common_pair": null,
+      "common_pairs_from_components": 0,
+      "predicted_common": false,
+      "prediction_overturned": false,
+      "components": [
+        [
+          "00",
+          "01",
+          "10",
+          "11"
+        ]
+      ]
+    },
+    "1000": {
+      "pairs_tested": 1024,
+      "individually_correct_tables": [
+        1,
+        4
+      ],
+      "common_pairs": 0,
+      "first_common_pair": null,
+      "common_pairs_from_components": 0,
+      "predicted_common": false,
+      "prediction_overturned": false,
+      "components": [
+        [
+          "00",
+          "01",
+          "10",
+          "11"
+        ]
+      ]
+    },
+    "1001": {
+      "pairs_tested": 4096,
+      "individually_correct_tables": [
+        1,
+        16
+      ],
+      "common_pairs": 1,
+      "first_common_pair": {
+        "row_reader": {
+          "row=0": "row=0",
+          "row=1": "row=1"
+        },
+        "column_reader": {
+          "column=0,t1=0": "row=1",
+          "column=0,t1=1": "row=0",
+          "column=1,t1=0": "row=0",
+          "column=1,t1=1": "row=1"
+        }
+      },
+      "common_pairs_from_components": 1,
+      "predicted_common": true,
+      "prediction_overturned": false,
+      "components": [
+        [
+          "00",
+          "01"
+        ],
+        [
+          "10",
+          "11"
+        ]
+      ]
+    },
+    "1010": {
+      "pairs_tested": 256,
+      "individually_correct_tables": [
+        1,
+        1
+      ],
+      "common_pairs": 0,
+      "first_common_pair": null,
+      "common_pairs_from_components": 0,
+      "predicted_common": false,
+      "prediction_overturned": false,
+      "components": [
+        [
+          "00",
+          "01",
+          "10",
+          "11"
+        ]
+      ]
+    },
+    "1011": {
+      "pairs_tested": 1024,
+      "individually_correct_tables": [
+        1,
+        4
+      ],
+      "common_pairs": 0,
+      "first_common_pair": null,
+      "common_pairs_from_components": 0,
+      "predicted_common": false,
+      "prediction_overturned": false,
+      "components": [
+        [
+          "00",
+          "01",
+          "10",
+          "11"
+        ]
+      ]
+    },
+    "1100": {
+      "pairs_tested": 4096,
+      "individually_correct_tables": [
+        1,
+        16
+      ],
+      "common_pairs": 1,
+      "first_common_pair": {
+        "row_reader": {
+          "row=0": "row=0",
+          "row=1": "row=1"
+        },
+        "column_reader": {
+          "column=0,t1=0": "row=1",
+          "column=0,t1=1": "row=0",
+          "column=1,t1=0": "row=1",
+          "column=1,t1=1": "row=0"
+        }
+      },
+      "common_pairs_from_components": 1,
+      "predicted_common": true,
+      "prediction_overturned": false,
+      "components": [
+        [
+          "00",
+          "01"
+        ],
+        [
+          "10",
+          "11"
+        ]
+      ]
+    },
+    "1101": {
+      "pairs_tested": 1024,
+      "individually_correct_tables": [
+        1,
+        4
+      ],
+      "common_pairs": 0,
+      "first_common_pair": null,
+      "common_pairs_from_components": 0,
+      "predicted_common": false,
+      "prediction_overturned": false,
+      "components": [
+        [
+          "00",
+          "01",
+          "10",
+          "11"
+        ]
+      ]
+    },
+    "1110": {
+      "pairs_tested": 1024,
+      "individually_correct_tables": [
+        1,
+        4
+      ],
+      "common_pairs": 0,
+      "first_common_pair": null,
+      "common_pairs_from_components": 0,
+      "predicted_common": false,
+      "prediction_overturned": false,
+      "components": [
+        [
+          "00",
+          "01",
+          "10",
+          "11"
+        ]
+      ]
+    },
+    "1111": {
+      "pairs_tested": 256,
+      "individually_correct_tables": [
+        1,
+        1
+      ],
+      "common_pairs": 0,
+      "first_common_pair": null,
+      "common_pairs_from_components": 0,
+      "predicted_common": false,
+      "prediction_overturned": false,
+      "components": [
+        [
+          "00",
+          "01",
+          "10",
+          "11"
+        ]
+      ]
+    }
+  },
+  "unreachable_intermediaries": {
+    "actual_cells": [
+      "00",
+      "11"
+    ],
+    "restrict_before_connecting": {
+      "pairs_tested": 256,
+      "individually_correct_tables": [
+        4,
+        4
+      ],
+      "common_pairs": 4,
+      "first_common_pair": {
+        "row_reader": {
+          "row=0": "row=0",
+          "row=1": "row=1"
+        },
+        "column_reader": {
+          "column=0": "row=0",
+          "column=1": "row=1"
+        }
+      },
+      "common_pairs_from_components": 4,
+      "predicted_common": true,
+      "prediction_overturned": false,
+      "components": [
+        [
+          "00"
+        ],
+        [
+          "11"
+        ]
+      ]
+    },
+    "connect_all_four_then_restrict": 0,
+    "unreachable_cells": [
+      "01",
+      "10"
+    ]
+  },
+  "first_discrepancy": null,
+  "discrepancy_count": 0
+}

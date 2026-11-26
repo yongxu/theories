@@ -48,14 +48,15 @@ LINKS = {
 }
 
 
-def replay(tree):
+def replay(tree, *, experiment=EXPERIMENT, core=CORE, links=LINKS, local_imports=()):
+    """Audit the study modules and print named uses, including those in local imports."""
     package = ROOT / proof_uses.PACKAGE
     selected = {}
-    for module in EXPERIMENT:
+    for module in (*experiment, *local_imports):
         filename = module + ".lean"
         selected[module] = tree / filename
         shutil.copyfile(HERE / filename, selected[module])
-    for module in CORE:
+    for module in core:
         selected[module] = package.joinpath(*module.split(".")).with_suffix(".lean")
     sources = {"source_sha256": {name: proof_uses.digest(path.read_bytes())
                                  for name, path in selected.items()}}
@@ -63,7 +64,7 @@ def replay(tree):
     (tree / (stub + ".lean")).write_text(proof_uses.stub_text(sources), encoding="utf-8")
 
     done = subprocess.run([sys.executable, "-B", str(package / "scratch_build.py"),
-                           str(tree), *EXPERIMENT, stub], capture_output=True, text=True)
+                           str(tree), *experiment, stub], capture_output=True, text=True)
     if done.returncode:
         raise ValueError(done.stderr + done.stdout)
     report = json.loads(done.stdout)
@@ -72,7 +73,7 @@ def replay(tree):
 
     checker = proof_uses.checker(ROOT)
     audited_modules = []
-    for module in EXPERIMENT:
+    for module in experiment:
         declarations = checker.declarations(selected[module].read_bytes())
         audited_modules.append({"module": module, "declarations": declarations})
         names = {d["name"] for d in declarations if d["kind"] == "theorem"}
@@ -92,14 +93,14 @@ def replay(tree):
     if notes:
         raise ValueError(f"Unexpected proof printer diagnostics: {notes}")
     uses = {row["name"]: row["uses"] for group in rows.values() for row in group}
-    for consumer, producers in LINKS.items():
+    for consumer, producers in links.items():
         if consumer not in uses:
             raise ValueError(f"Proof printer did not find {consumer}")
         for producer in producers:
             if producer not in uses.get(consumer, ()):
                 raise ValueError(f"Direct proof use missing: {consumer} -> {producer}")
             print(f"{consumer} -> {producer}")
-    print(f"Verified {sum(map(len, LINKS.values()))} direct proof uses.")
+    print(f"Verified {sum(map(len, links.values()))} direct proof uses.")
     # scratch_build has copied the exact inputs beside their compiled outputs.
     build = tree / ".build"
     compiled = sorted(path for path in build.rglob("*.olean") if path.stem != stub)
@@ -109,9 +110,9 @@ def replay(tree):
         "toolchain": pin,
         "source_sha256": {".".join(path.relative_to(build).with_suffix("").parts):
                           proof_uses.digest(path.with_suffix(".lean").read_bytes()) for path in compiled},
-        "audits": {module: report["audits"][module] for module in EXPERIMENT},
+        "audits": {module: report["audits"][module] for module in experiment},
         "modules": audited_modules,
-        "direct_proof_uses": LINKS,
+        "direct_proof_uses": links,
     }
 
 
@@ -139,19 +140,23 @@ def check_inventory():
     print("Four-inspection inventory: both coded replies agree on all six cells; each negative has a valid pair.")
 
 
-if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description=__doc__)
+def run_study(description, receipt, *, check_cases=None, **replay_options):
+    parser = argparse.ArgumentParser(description=description)
     parser.add_argument("--write-receipt", action="store_true", help="refresh the source-bound formal receipt")
     args = parser.parse_args()
     try:
         with tempfile.TemporaryDirectory(prefix="public-map-links-") as scratch:
-            result = replay(Path(scratch))
-        receipt = HERE / "public-links-verification.json"
+            result = replay(Path(scratch), **replay_options)
         if args.write_receipt:
             payload = json.dumps(result, ensure_ascii=False, indent=2) + "\n"
             proof_uses.replace_bytes(receipt, payload.encode("utf-8"))
         elif result != json.loads(receipt.read_text(encoding="utf-8")):
             raise ValueError("Formal result differs from the recorded receipt. Inspect the changed inputs and proof uses.")
-        check_inventory()
+        if check_cases is not None:
+            check_cases()
     except (OSError, ValueError, KeyError, proof_uses.Refused) as error:
         sys.exit(str(error))
+
+
+if __name__ == "__main__":
+    run_study(__doc__, HERE / "public-links-verification.json", check_cases=check_inventory)

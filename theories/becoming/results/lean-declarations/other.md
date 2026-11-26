@@ -2129,6 +2129,91 @@ Imports: `Becoming.Presentations`, `Becoming.CommonResponse`
 
 </details>
 
+<a id="module-62f85deba748"></a>
+
+<details>
+<summary>ReachableReadings.lean — 10 explicit declarations</summary>
+
+[Source](../../../../experiments/wenli-reading-transfer/ReachableReadings.lean) · [Package notes](../../../../experiments/wenli-reading-transfer/README.md)
+
+`experiments/wenli-reading-transfer/ReachableReadings.lean`
+
+Imports: `TwoRoundResponse`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [Becoming.ReachableReadings.common_report_on_histories](../../../../experiments/wenli-reading-transfer/ReachableReadings.lean#L39) | 39 |
+| [Becoming.ReachableReadings.paths_after_restriction](../../../../experiments/wenli-reading-transfer/ReachableReadings.lean#L51) | 51 |
+| [Becoming.ReachableReadings.paths_before_restriction_fail](../../../../experiments/wenli-reading-transfer/ReachableReadings.lean#L67) | 67 |
+
+Definitions and types:
+
+- `inductive` [Becoming.ReachableReadings.State](../../../../experiments/wenli-reading-transfer/ReachableReadings.lean#L16) (L16)
+- `def` [Becoming.ReachableReadings.firstRead](../../../../experiments/wenli-reading-transfer/ReachableReadings.lean#L19) (L19)
+- `def` [Becoming.ReachableReadings.secondRead](../../../../experiments/wenli-reading-transfer/ReachableReadings.lean#L23) (L23)
+- `def` [Becoming.ReachableReadings.process](../../../../experiments/wenli-reading-transfer/ReachableReadings.lean#L27) (L27)
+- `abbrev` [Becoming.ReachableReadings.H](../../../../experiments/wenli-reading-transfer/ReachableReadings.lean#L30) (L30)
+- `def` [Becoming.ReachableReadings.alike](../../../../experiments/wenli-reading-transfer/ReachableReadings.lean#L33) (L33)
+- `def` [Becoming.ReachableReadings.correct](../../../../experiments/wenli-reading-transfer/ReachableReadings.lean#L35) (L35)
+
+</details>
+
+<a id="module-143ecd3aed3c"></a>
+
+<details>
+<summary>TwoRoundGrid.lean — 14 explicit declarations</summary>
+
+[Source](../../../../experiments/wenli-reading-transfer/TwoRoundGrid.lean) · [Package notes](../../../../experiments/wenli-reading-transfer/README.md)
+
+`experiments/wenli-reading-transfer/TwoRoundGrid.lean`
+
+Imports: `TwoRoundResponse`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [Becoming.TwoRoundGrid.separately_feasible](../../../../experiments/wenli-reading-transfer/TwoRoundGrid.lean#L46) | 46 |
+| [Becoming.TwoRoundGrid.shared_iff_separates](../../../../experiments/wenli-reading-transfer/TwoRoundGrid.lean#L58) | 58 |
+| [Becoming.TwoRoundGrid.intervention_verdicts](../../../../experiments/wenli-reading-transfer/TwoRoundGrid.lean#L117) | 117 |
+
+Definitions and types:
+
+- `inductive` [Becoming.TwoRoundGrid.First](../../../../experiments/wenli-reading-transfer/TwoRoundGrid.lean#L15) (L15)
+- `def` [Becoming.TwoRoundGrid.plant](../../../../experiments/wenli-reading-transfer/TwoRoundGrid.lean#L20) (L20)
+- `def` [Becoming.TwoRoundGrid.initial](../../../../experiments/wenli-reading-transfer/TwoRoundGrid.lean#L23) (L23)
+- `def` [Becoming.TwoRoundGrid.choose](../../../../experiments/wenli-reading-transfer/TwoRoundGrid.lean#L25) (L25)
+- `abbrev` [Becoming.TwoRoundGrid.Run](../../../../experiments/wenli-reading-transfer/TwoRoundGrid.lean#L27) (L27)
+- `def` [Becoming.TwoRoundGrid.reach](../../../../experiments/wenli-reading-transfer/TwoRoundGrid.lean#L29) (L29)
+- `def` [Becoming.TwoRoundGrid.sameRow](../../../../experiments/wenli-reading-transfer/TwoRoundGrid.lean#L31) (L31)
+- `def` [Becoming.TwoRoundGrid.sameColumn](../../../../experiments/wenli-reading-transfer/TwoRoundGrid.lean#L33) (L33)
+- `def` [Becoming.TwoRoundGrid.Works](../../../../experiments/wenli-reading-transfer/TwoRoundGrid.lean#L38) (L38)
+- `inductive` [Becoming.TwoRoundGrid.Substitute](../../../../experiments/wenli-reading-transfer/TwoRoundGrid.lean#L102) (L102)
+- `def` [Becoming.TwoRoundGrid.delivered](../../../../experiments/wenli-reading-transfer/TwoRoundGrid.lean#L108) (L108)
+
+</details>
+
+<a id="module-3f7ba2898947"></a>
+
+<details>
+<summary>TwoRoundResponse.lean — 4 explicit declarations</summary>
+
+[Source](../../../../experiments/wenli-reading-transfer/TwoRoundResponse.lean) · [Package notes](../../../../experiments/wenli-reading-transfer/README.md)
+
+`experiments/wenli-reading-transfer/TwoRoundResponse.lean`
+
+Imports: `OverlappingReadings`, `Becoming.GuardHorizon`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [Becoming.TwoRoundResponse.fixed_response_iff_paths](../../../../experiments/wenli-reading-transfer/TwoRoundResponse.lean#L38) | 38 |
+| [Becoming.TwoRoundResponse.guarded_two_rounds_viable](../../../../experiments/wenli-reading-transfer/TwoRoundResponse.lean#L59) | 59 |
+
+Definitions and types:
+
+- `structure` [Becoming.TwoRoundResponse.History](../../../../experiments/wenli-reading-transfer/TwoRoundResponse.lean#L21) (L21)
+- `def` [Becoming.TwoRoundResponse.guarded](../../../../experiments/wenli-reading-transfer/TwoRoundResponse.lean#L29) (L29)
+
+</details>
+
 <a id="module-89f448de7125"></a>
 
 <details>

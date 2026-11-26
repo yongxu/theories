@@ -6265,6 +6265,7 @@
         "experiments/wenli-reading-transfer/FIDELITY.md",
         "experiments/wenli-reading-transfer/OverlappingReadings.lean",
         "experiments/wenli-reading-transfer/PresentationResponse.lean",
+        "experiments/wenli-reading-transfer/TWO-ROUND.md",
         "experiments/wenli-reading-transfer/WholeReading.lean",
         "experiments/wenli-reading-transfer/public-links-verification.json",
         "experiments/wenli-reading-transfer/rafter-probe.json",
@@ -6275,6 +6276,18 @@
         "theories/becoming/chapters/06-CLASSICAL-TEXTS.md",
         "theories/becoming/history/THE-THEORY-OF-BECOMING-ZHONGHUA.md",
         "theories/becoming/history/WENLI-AND-BECOMING.md"
+      ]
+    },
+    "experiments/wenli-reading-transfer/TWO-ROUND.md": {
+      "title": "What the first action leaves two readers able to do",
+      "local_links": [
+        "experiments/continuation-after-handoff/RESULTS.md",
+        "experiments/wenli-reading-transfer/ReachableReadings.lean",
+        "experiments/wenli-reading-transfer/TwoRoundGrid.lean",
+        "experiments/wenli-reading-transfer/TwoRoundResponse.lean",
+        "experiments/wenli-reading-transfer/check_two_round_policies.py",
+        "experiments/wenli-reading-transfer/two-round-links-verification.json",
+        "experiments/wenli-reading-transfer/two-round-policies.json"
       ]
     },
     "theories/becoming/ALIGNMENT-FOUNDATION.md": {
@@ -6712,6 +6725,7 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/FreeEnergyReals.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/universal-ethics/evolution-connectionism/calibration-renewal-verification.json",
         "experiments/wenli-reading-transfer/README.md",
+        "experiments/wenli-reading-transfer/TWO-ROUND.md",
         "theories/LINEAGE.md",
         "theories/becoming/CANONICAL-MAP.md",
         "theories/becoming/FREE-ENERGY-PRINCIPLE.md",
