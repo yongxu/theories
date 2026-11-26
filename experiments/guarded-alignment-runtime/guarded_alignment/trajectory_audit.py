@@ -32,7 +32,7 @@ import random
 import sys
 from dataclasses import dataclass
 from fractions import Fraction
-from typing import Any, Mapping, Sequence
+from typing import Any, Iterator, Mapping, Sequence
 
 DEFAULT_ALPHA: float = 0.05
 DEFAULT_THRESHOLD: float = 1.0 / DEFAULT_ALPHA
@@ -117,13 +117,17 @@ def _parse_finite_float(val: Any, field_name: str) -> float:
     return out
 
 
-def _parse_exact_fraction(val: Any, field_name: str) -> Fraction:
+def _parse_exact_fraction(val: Any, field_name: str, *, allow_float: bool = False) -> Fraction:
     if isinstance(val, bool):
         raise TrajectoryAuditError(f"{field_name} must be an exact rational, got bool {val!r}")
     if isinstance(val, Fraction):
         return val
     if isinstance(val, int):
         return Fraction(val, 1)
+    if allow_float and isinstance(val, float):
+        if not math.isfinite(val):
+            raise TrajectoryAuditError(f"{field_name} must be finite, got {val!r}")
+        return Fraction.from_float(val)
     if isinstance(val, str):
         return _parse_fraction_str(val, field_name)
     raise TrajectoryAuditError(
@@ -195,9 +199,33 @@ def _scaled_sum(a: tuple[float, int], b: tuple[float, int]) -> tuple[float, int]
 
 
 def _scaled_float(sig: float, exp2: int) -> float:
-    if exp2 > 1023:
+    if exp2 > 1024:
         return sys.float_info.max
-    return math.ldexp(sig, exp2)
+    try:
+        return math.ldexp(sig, exp2)
+    except OverflowError:
+        return sys.float_info.max
+
+
+def _kt_exact_prefixes(
+    observations: Sequence[float | int | Fraction | str],
+    p0: float | Fraction | str,
+    prior_successes: float | Fraction | str,
+    prior_total: float | Fraction | str,
+) -> Iterator[tuple[int, Fraction]]:
+    """Replay the original inputs on demand, retaining the last verified prefix."""
+    p0_q = _parse_exact_fraction(p0, "p0", allow_float=True)
+    successes = _parse_exact_fraction(prior_successes, "prior_successes", allow_float=True)
+    total = _parse_exact_fraction(prior_total, "prior_total", allow_float=True)
+    upper_cap_q = max(p0_q, Fraction(1) - Fraction(1, 10**9))
+    wealth = Fraction(1)
+    for idx, x_raw in enumerate(observations):
+        x = _parse_exact_fraction(x_raw, f"observations[{idx}]", allow_float=True)
+        p_hat = max(p0_q, min(successes / total, upper_cap_q))
+        wealth *= x * p_hat / p0_q + (1 - x) * (1 - p_hat) / (1 - p0_q)
+        successes += x
+        total += 1
+        yield idx, wealth
 
 
 def _scaled_log(sig: float, exp2: int) -> float:
@@ -574,14 +602,14 @@ class VilleEProcess:
         step_ids: Sequence[int] | None = None,
         headrooms: Sequence[float | None] | None = None,
         collapsed_flags: Sequence[bool] | None = None,
-        prior_successes: float = 0.5,
-        prior_total: float = 1.0,
+        prior_successes: float | Fraction | str = 0.5,
+        prior_total: float | Fraction | str = 1.0,
     ) -> EProcessResult:
         """Adaptive Krichevsky-Trofimov / Jeffreys betting e-process on ``[0, 1]``.
 
         Tests composite null ``H0: E[X_t | H_{t-1}] <= p0`` for all ``t``.
         Strictly preserves ``p_hat >= p0`` even when ``p0`` approaches ``1``, and
-        compares normalized binary wealth with the exact rational threshold.
+        replays the observed prefix with exact arithmetic near the threshold.
         """
         self._require_float_log_threshold("betting_kt")
         p0_f = _parse_finite_float(p0, "p0")
@@ -600,6 +628,11 @@ class VilleEProcess:
         threshold = self.threshold_exact
         # For d = bits(n) - bits(m), 2**(d-1) < n/m < 2**(d+1).
         threshold_bits = threshold.numerator.bit_length() - threshold.denominator.bit_length()
+        try:
+            float_threshold = float(threshold)
+        except OverflowError:
+            float_threshold = math.inf
+        exact_prefixes = _kt_exact_prefixes(observations, p0, prior_successes, prior_total)
         running_sum = 0.0
         w_sig, w_exp = max_sig, max_exp = math.frexp(1.0)
         log_e_at_ref: float | None = None
@@ -627,14 +660,17 @@ class VilleEProcess:
             if w_sig and (w_exp, w_sig) > (max_exp, max_sig):
                 max_sig, max_exp = w_sig, w_exp
 
-            if not w_sig or w_exp < threshold_bits:
-                is_refuted = False
-            elif w_exp > threshold_bits + 1:
-                is_refuted = True
-            else:
-                scale = 1 << abs(w_exp)
-                wealth = Fraction(w_sig) * scale if w_exp >= 0 else Fraction(w_sig) / scale
-                is_refuted = wealth >= threshold
+            float_wealth = _scaled_float(w_sig, w_exp)
+            is_refuted = w_sig > 0.0 and w_exp > threshold_bits + 2
+            if w_sig > 0.0 and threshold_bits - 1 <= w_exp <= threshold_bits + 2:
+                tolerance = max(1e-9, 64.0 * sys.float_info.epsilon * (idx + 1))
+                if not math.isfinite(float_threshold) or abs(float_wealth / float_threshold - 1.0) <= tolerance:
+                    for exact_idx, exact_wealth in exact_prefixes:
+                        if exact_idx == idx:
+                            is_refuted = exact_wealth >= threshold
+                            break
+                else:
+                    is_refuted = float_wealth >= float_threshold
             if is_refuted and log_e_at_ref is None:
                 log_e_at_ref = _scaled_log(w_sig, w_exp)
             steps.append(
@@ -642,7 +678,7 @@ class VilleEProcess:
                     step=sid,
                     observation=x,
                     factor=_scaled_float(*factor),
-                    e_value=_scaled_float(w_sig, w_exp),
+                    e_value=float_wealth,
                     max_e=_scaled_float(max_sig, max_exp),
                     refuted=is_refuted,
                     headroom=hr,

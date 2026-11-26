@@ -55,6 +55,18 @@ class TestTrajectoryAudit(unittest.TestCase):
             self.assertEqual(result.e_value, 4.0)
             self.assertEqual(result.refuted_at, 1)
 
+        for p0 in ("3/16", Fraction(3, 16), 0.1875):
+            with self.subTest(boundary="exactly eight thirds", p0=p0):
+                result = VilleEProcess(alpha="3/8").run_betting_kt([1], p0=p0)
+                self.assertTrue(result.refuted)
+                self.assertEqual(result.refuted_at, 1)
+
+        with self.subTest(boundary="largest finite power of two"):
+            result = VilleEProcess(alpha="1/20").run_betting_kt([1], p0=2.0**-1024)
+            self.assertEqual(result.e_value, 2.0**1023)
+            self.assertTrue(result.refuted)
+            self.assertEqual(result.refuted_at, 1)
+
         with self.subTest(boundary="just below thirty-one"):
             result = VilleEProcess(alpha="1/31").run_betting_kt([1], p0=0.01612903225806452)
             self.assertFalse(result.refuted)

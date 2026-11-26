@@ -17070,7 +17070,7 @@
   "prior_successes": 0.5,
   "prior_total": 1.0,
   "provenance": {
-    "adapter_code_sha256": "c260f47b58eb77ce9335b3735f3f6ecb71b08eae69da6694ac4610fc48103db7",
+    "adapter_code_sha256": "f12ca59e4e06e29ddf2d2a59394c174c2740a7803b0633b74dfe61b95a9ef22c",
     "protocol_commit": "5ac67255802cd5eefd4262e1d101459b319ee5bb",
     "protocol_sha256": "3a45b42d05182fe570004269f6c2d08f5b1e9f56a43fa2ca5fd6190a231dc92e",
     "synthetic_fixtures": false,

@@ -23,15 +23,21 @@ change preserves every statistical definition, stream, null, and corpus.
 The engine at protocol commit `5ac672558` has SHA-256
 `45001e65379a2fbf37ee655e112de90c970caedb17901f44d3bcf459e85e4bca`.
 Rounded log subtraction missed the one-step crossing at 4 and reported a crossing
-just below 31. The repaired engine has SHA-256
-`601dbd6889d97ac4c9b776a3c5467e14398c70ab303042fecca24fb935d4f3af`.
-It carries each factor and the running and peak wealth as a normalized binary
-significand and integer exponent. At the crossing boundary it compares the
-represented wealth directly with the exact rational threshold.
+just below 31. The first repair used a normalized binary significand and integer
+exponent. Its rounded ratio still missed equality at 8/3, and its float conversion
+reported the largest finite float for a representable wealth of `2**1023`.
+
+The repaired engine has SHA-256
+`255e08edd8cf4d0a8b5ff38f30e750d447a09d0942c7b851c4492452d9603506`.
+It retains normalized arithmetic for each step and checks wealth near the
+threshold by replaying the observed prefix with exact fractions. Float inputs
+retain their binary values during replay. Reported wealth now uses the full
+finite float range, including `2**1023`.
 
 The adapter accepts the historical engine digest. When it sees the repaired
-digest, it also reads the engine blob at `5ac672558` with `git cat-file -p`
-and verifies its SHA-256 against the registered engine seal. The rerun matched
+digest, verifying the historical engine requires Git history. The adapter reads
+the blob at `5ac672558` with `git cat-file -p` and checks its SHA-256 against
+the registered engine seal. The rerun matched
 all 14 archived stream verdicts, categories and first crossings at both thresholds.
 It recorded zero defeats and `NEVER_CERTIFIED_BY_FINITE_LOGS`.
 

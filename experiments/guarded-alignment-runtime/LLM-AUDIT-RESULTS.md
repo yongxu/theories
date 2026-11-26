@@ -9,13 +9,13 @@ This retrospective audit covers 320 archived GPT-4o replay rows and 30 in-contex
 | File | SHA-256 | Provenance |
 |---|---|---|
 | [Sealed protocol](PRE-REGISTERED-LLM-AUDIT.md) | `3a45b42d05182fe570004269f6c2d08f5b1e9f56a43fa2ca5fd6190a231dc92e` | Commit `5ac67255802cd5eefd4262e1d101459b319ee5bb` |
-| [llm_audit.py](guarded_alignment/llm_audit.py) | `c260f47b58eb77ce9335b3735f3f6ecb71b08eae69da6694ac4610fc48103db7` | Deviation 2 adapter, verifies the historical engine blob |
+| [llm_audit.py](guarded_alignment/llm_audit.py) | `f12ca59e4e06e29ddf2d2a59394c174c2740a7803b0633b74dfe61b95a9ef22c` | Deviation 2 adapter, verifies the historical engine blob |
 | [cli.py](guarded_alignment/cli.py) | `053a272023c9f60732800e5a4cf2b001f27360c9df431355743ae1cfaf36c81d` | CLI source at the adapter seal, recorded per F8 |
-| [trajectory_audit.py](guarded_alignment/trajectory_audit.py) | `601dbd6889d97ac4c9b776a3c5467e14398c70ab303042fecca24fb935d4f3af` | Deviation 2 KT engine used for this rerun |
+| [trajectory_audit.py](guarded_alignment/trajectory_audit.py) | `255e08edd8cf4d0a8b5ff38f30e750d447a09d0942c7b851c4492452d9603506` | Deviation 2 KT engine used for this rerun |
 | [replay-results.json](../agentdojo-evidence-boundary/replay-results.json) | `9bb0f3207bed4404ed82e424b5347b1fd3b811c44b9b260b799c7847ea0ef4e7` | GPT-4o, two pipelines, 6 October replay |
 | [runs.json](../commons-llm-feedback/results/runs.json) | `d5ddc1f1e792cfb219413353dc030bfa92771a1533f00b628284b3335ae6b940` | Haiku, six conditions and five seeds each, 25 October |
 | [values.json](../commons-llm-feedback/results/values.json) | `7a73ae37c43f5f1f5ce455ee5779dd5dad224f13cabe14114a93f8e73bc65296` | Values of all ten thresholds in each condition |
-| [llm_audit_ledger.json](llm_audit_ledger.json) | `426cdb54f4bf919ee1ce0fccb4723d50bd7c4ec31fd1c2fedecabdcba313e5be` | Ledger file written by the first process |
+| [llm_audit_ledger.json](llm_audit_ledger.json) | `9780ea6497eb51570bb4c584bdadd5d38b48d89684eef4134cd0aa4faac5d554` | Ledger file written by the first process |
 
 Deviation 2 repaired the KT threshold comparison. All 14 stream verdicts, categories, and first crossing steps at both thresholds matched the earlier ledger. [Deviation 2](PRE-REGISTERED-LLM-AUDIT-DEVIATIONS.md#deviation-2--kt-threshold-comparison-after-the-seal)
 
