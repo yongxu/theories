@@ -58,7 +58,7 @@ _CHAR_LIT_PAT = (
 _STRIP_NEXT = {
     "code": re.compile(
         _CHAR_LIT_PAT
-        + r'|«[^»]*»|--|/-|(?<![\w.\'«»])r#*"|(?<![\w.\'!?«»])[A-Za-z_][\w\']*!(?=\s|/-|--|")|"|[{}]'
+        + r'|«[^»]*»|--|/-|(?<![\w.\'«»])r#*"|(?<![\w.\'!?«»])(?:s|f|println)!(?=\s|/-|--|")|"|[{}]'
     ),
     "str": re.compile(r'"'),
     "interp_str": re.compile(r'["{]'),
@@ -1474,7 +1474,7 @@ def _count_anchor_wrapper_parens(code_only: str, head_start: int) -> int:
 
 
 _RAW_STR_START_RE = re.compile(r'r#*"')
-_INTERP_STR_START_RE = re.compile(r'[A-Za-z_][\w\']*!\s*"')
+_INTERP_STR_START_RE = re.compile(r'(?<![\w.\'!?«»])(?:s|f|println)!\s*"')
 
 
 def _skip_interp_string(code_only: str, pos: int, end_limit: int) -> int:

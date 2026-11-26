@@ -2298,6 +2298,72 @@ class FoundationFreezeVerifierTest(unittest.TestCase):
             self.assertFalse(rep_ax["base_invariants_ok"])
             self.assertGreaterEqual(rep_ax["tier_a_core"]["nonempty_authored_axioms_count"], 1)
 
+    def test_r21_bang_function_call_with_brace_string_not_interp(self) -> None:
+        """Ordinary `!`-suffixed calls (`echo! \"{\"`, `m! \"{\"`, `xs! \"{\"`) stay regular strings."""
+        with tempfile.TemporaryDirectory(prefix="freeze-r21-bangfn-") as tmp:
+            root = Path(tmp)
+            spec = _build_synthetic_repo(root, post_surgery_clean=True)
+            ms_path = root / spec["flagship_lean_files"][0]
+            ms_orig = ms_path.read_text(encoding="utf-8")
+            verif_path = root / spec["paths"]["core_verification"]
+            verif_orig = json.loads(verif_path.read_text(encoding="utf-8"))
+            for name, helper, expr in (
+                (
+                    "fwEchoBang",
+                    'private def echo! (s : String) : String := s\n',
+                    'K6EthicsFirewallProp (echo! "{") () (D := Unit) (fun _ => True)',
+                ),
+                (
+                    "fwNestXsBang",
+                    'private def xs! (s : String) : String := s\n',
+                    'K6EthicsFirewallProp s! "{xs! "{"}" () (D := Unit) (fun _ => True)',
+                ),
+            ):
+                ms_bad = ms_orig.replace(
+                    "\nend Becoming.MasterSpine",
+                    f"\n{helper}def {name} : Prop := {expr}\nend Becoming.MasterSpine",
+                )
+                _write_text(ms_path, ms_bad)
+                verif = copy.deepcopy(verif_orig)
+                verif["source_sha256"]["Becoming.MasterSpine"] = _sha256(ms_bad)
+                for me in verif["modules"]:
+                    if me["module"] == "Becoming.MasterSpine":
+                        me["declarations"] = [d for d in me["declarations"] if not d["name"].startswith("Becoming.MasterSpine.fw")]
+                        me["declarations"].append({"kind": "def", "name": f"Becoming.MasterSpine.{name}"})
+                        me["axiom_dependencies"][f"Becoming.MasterSpine.{name}"] = []
+                _write_json(verif_path, verif)
+                rep = cff.evaluate_freeze(root, strict_post_surgery=True)
+                self.assertFalse(rep["ok"], name)
+                self.assertEqual(rep["flagship_scan"]["hollow_firewall_hits_total"], 1, name)
+
+            _write_text(ms_path, ms_orig)
+            seam_path = root / spec["flagship_lean_files"][1]
+            seam_orig = seam_path.read_text(encoding="utf-8")
+            for fn_name, ax_name, thm_name in (
+                ("echo!", "hidden!", "published"),
+                ("m!", "hiddenM!", "publishedM"),
+            ):
+                seam_bad = seam_orig.replace(
+                    "\nend Becoming.SeamLoop",
+                    f'\nprivate def {fn_name} (s : String) : String := s\n'
+                    f'private def label_{thm_name} : String := {fn_name} "{{"\n'
+                    f'set_option autoImplicit false in private axiom {ax_name} : False\n'
+                    f'theorem {thm_name} : False := {ax_name}\n'
+                    "end Becoming.SeamLoop",
+                )
+                _write_text(seam_path, seam_bad)
+                verif_ax = copy.deepcopy(verif_orig)
+                verif_ax["source_sha256"]["Becoming.SeamLoop"] = _sha256(seam_bad)
+                for me in verif_ax["modules"]:
+                    if me["module"] == "Becoming.SeamLoop":
+                        me["declarations"].append({"kind": "theorem", "name": f"Becoming.SeamLoop.{thm_name}"})
+                        me["axiom_dependencies"][f"Becoming.SeamLoop.{thm_name}"] = []
+                        me["theorems"] += 1
+                _write_json(verif_path, verif_ax)
+                rep_ax = cff.evaluate_freeze(root, strict_post_surgery=False)
+                self.assertFalse(rep_ax["base_invariants_ok"], fn_name)
+                self.assertGreaterEqual(rep_ax["tier_a_core"]["nonempty_authored_axioms_count"], 1, fn_name)
+
 
 if __name__ == "__main__":
     unittest.main()
