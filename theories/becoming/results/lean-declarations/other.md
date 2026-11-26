@@ -2076,6 +2076,93 @@ Definitions and types:
 
 </details>
 
+<a id="module-29dac842fe77"></a>
+
+<details>
+<summary>OverlappingReadings.lean — 12 explicit declarations</summary>
+
+[Source](../../../../experiments/wenli-reading-transfer/OverlappingReadings.lean) · [Package notes](../../../../experiments/wenli-reading-transfer/README.md)
+
+`experiments/wenli-reading-transfer/OverlappingReadings.lean`
+
+Imports: `Becoming.CommonResponse`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [Becoming.OverlappingReadings.shared_iff_union](../../../../experiments/wenli-reading-transfer/OverlappingReadings.lean#L16) | 16 |
+| [Becoming.OverlappingReadings.shared_response_iff_paths](../../../../experiments/wenli-reading-transfer/OverlappingReadings.lean#L26) | 26 |
+| [Becoming.OverlappingReadings.Grid.separately_feasible](../../../../experiments/wenli-reading-transfer/OverlappingReadings.lean#L56) | 56 |
+| [Becoming.OverlappingReadings.Grid.two_steps](../../../../experiments/wenli-reading-transfer/OverlappingReadings.lean#L62) | 62 |
+| [Becoming.OverlappingReadings.Grid.no_shared_response](../../../../experiments/wenli-reading-transfer/OverlappingReadings.lean#L65) | 65 |
+| [Becoming.OverlappingReadings.Grid.publishing_comparison_restores_shared](../../../../experiments/wenli-reading-transfer/OverlappingReadings.lean#L78) | 78 |
+
+Definitions and types:
+
+- `abbrev` [Becoming.OverlappingReadings.Grid.Cell](../../../../experiments/wenli-reading-transfer/OverlappingReadings.lean#L45) (L45)
+- `abbrev` [Becoming.OverlappingReadings.Grid.Report](../../../../experiments/wenli-reading-transfer/OverlappingReadings.lean#L46) (L46)
+- `def` [Becoming.OverlappingReadings.Grid.row](../../../../experiments/wenli-reading-transfer/OverlappingReadings.lean#L48) (L48)
+- `def` [Becoming.OverlappingReadings.Grid.column](../../../../experiments/wenli-reading-transfer/OverlappingReadings.lean#L49) (L49)
+- `def` [Becoming.OverlappingReadings.Grid.correct](../../../../experiments/wenli-reading-transfer/OverlappingReadings.lean#L52) (L52)
+- `def` [Becoming.OverlappingReadings.Grid.columnWithComparison](../../../../experiments/wenli-reading-transfer/OverlappingReadings.lean#L75) (L75)
+
+</details>
+
+<a id="module-880fd2ec309f"></a>
+
+<details>
+<summary>PresentationResponse.lean — 6 explicit declarations</summary>
+
+[Source](../../../../experiments/wenli-reading-transfer/PresentationResponse.lean) · [Package notes](../../../../experiments/wenli-reading-transfer/README.md)
+
+`experiments/wenli-reading-transfer/PresentationResponse.lean`
+
+Imports: `Becoming.Presentations`, `Becoming.CommonResponse`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [Becoming.PresentationResponse.exact_reduced_common_response](../../../../experiments/wenli-reading-transfer/PresentationResponse.lean#L26) | 26 |
+| [Becoming.PresentationResponse.extending_questions_preserves_common_response](../../../../experiments/wenli-reading-transfer/PresentationResponse.lean#L37) | 37 |
+| [Becoming.PresentationResponse.translated_questions_share_common_response](../../../../experiments/wenli-reading-transfer/PresentationResponse.lean#L52) | 52 |
+| [Becoming.PresentationResponse.synonymous_questions_share_common_response](../../../../experiments/wenli-reading-transfer/PresentationResponse.lean#L69) | 69 |
+| [Becoming.PresentationResponse.refinement_iff_preserves_feasible_responses](../../../../experiments/wenli-reading-transfer/PresentationResponse.lean#L93) | 93 |
+| [Becoming.PresentationResponse.second_question_changes_available_response](../../../../experiments/wenli-reading-transfer/PresentationResponse.lean#L108) | 108 |
+
+</details>
+
+<a id="module-89f448de7125"></a>
+
+<details>
+<summary>WholeReading.lean — 15 explicit declarations</summary>
+
+[Source](../../../../experiments/wenli-reading-transfer/WholeReading.lean) · [Package notes](../../../../experiments/wenli-reading-transfer/README.md)
+
+`experiments/wenli-reading-transfer/WholeReading.lean`
+
+Imports: `Becoming.Wholes`, `Becoming.CommonResponse`, `PresentationResponse`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [Becoming.WholeReading.common_answer_iff](../../../../experiments/wenli-reading-transfer/WholeReading.lean#L23) | 23 |
+| [Becoming.WholeReading.grade_answers_intact](../../../../experiments/wenli-reading-transfer/WholeReading.lean#L57) | 57 |
+| [Becoming.WholeReading.rafters_distinguish_readings](../../../../experiments/wenli-reading-transfer/WholeReading.lean#L75) | 75 |
+| [Becoming.WholeReading.RafterCounts.standing_grade](../../../../experiments/wenli-reading-transfer/WholeReading.lean#L98) | 98 |
+| [Becoming.WholeReading.RafterCounts.standing_and_missing_share_response](../../../../experiments/wenli-reading-transfer/WholeReading.lean#L105) | 105 |
+| [Becoming.WholeReading.OnSiteProbe.storage_changes_answerability](../../../../experiments/wenli-reading-transfer/WholeReading.lean#L158) | 158 |
+
+Definitions and types:
+
+- `def` [Becoming.WholeReading.Correct](../../../../experiments/wenli-reading-transfer/WholeReading.lean#L17) (L17)
+- `def` [Becoming.WholeReading.SameGrade](../../../../experiments/wenli-reading-transfer/WholeReading.lean#L52) (L52)
+- `def` [Becoming.WholeReading.RafterCounts.standing](../../../../experiments/wenli-reading-transfer/WholeReading.lean#L92) (L92)
+- `def` [Becoming.WholeReading.RafterCounts.missing](../../../../experiments/wenli-reading-transfer/WholeReading.lean#L95) (L95)
+- `inductive` [Becoming.WholeReading.OnSiteProbe.Inspection](../../../../experiments/wenli-reading-transfer/WholeReading.lean#L136) (L136)
+- `def` [Becoming.WholeReading.OnSiteProbe.originalsInstalled](../../../../experiments/wenli-reading-transfer/WholeReading.lean#L139) (L139)
+- `def` [Becoming.WholeReading.OnSiteProbe.replacementsInstalled](../../../../experiments/wenli-reading-transfer/WholeReading.lean#L145) (L145)
+- `def` [Becoming.WholeReading.OnSiteProbe.installed](../../../../experiments/wenli-reading-transfer/WholeReading.lean#L150) (L150)
+- `def` [Becoming.WholeReading.OnSiteProbe.onSite](../../../../experiments/wenli-reading-transfer/WholeReading.lean#L153) (L153)
+
+</details>
+
 <a id="module-9c753b6e9d67"></a>
 
 <details>

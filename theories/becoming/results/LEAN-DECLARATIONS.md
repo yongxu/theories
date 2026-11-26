@@ -24,7 +24,7 @@ Theorems and lemmas are individually listed; definitions and type declarations s
 | [Concern and shared activity](lean-declarations/concern.md) | 15 | 246 |
 | [Organizational formation through revisable evaluation](lean-declarations/shared.md) | 66 | 1,480 |
 | [Generative core and relational structure](lean-declarations/core.md) | 149 | 2,072 |
-| [Other formal studies](lean-declarations/other.md) | 34 | 910 |
+| [Other formal studies](lean-declarations/other.md) | 37 | 928 |
 
 <a id="按名称查找--find-by-name"></a>
 ## Find by name
@@ -678,6 +678,7 @@ rg -n 'theorem_name' theories/becoming/results/lean-declarations/
 | [OrganizedScaleLoop.lean](lean-declarations/learning.md#module-fa24e61409c5) | Learning, prediction and dynamics |
 | [OutcomeContinuation.lean](lean-declarations/core.md#module-c48ee824a0b3) | Generative core and relational structure |
 | [OverExchange.lean](lean-declarations/becoming-core-part-5.md#module-958bcd7f9971) | Becoming pure core |
+| [OverlappingReadings.lean](lean-declarations/other.md#module-29dac842fe77) | Other formal studies |
 | [OwnClass.lean](lean-declarations/becoming-core-part-5.md#module-ba36a94fd1ca) | Becoming pure core |
 | [OwnWidening.lean](lean-declarations/becoming-core-part-5.md#module-4cd46e389136) | Becoming pure core |
 | [Pace.lean](lean-declarations/becoming-core-part-5.md#module-f1acf0f3e260) | Becoming pure core |
@@ -757,6 +758,7 @@ rg -n 'theorem_name' theories/becoming/results/lean-declarations/
 | [PremisesTogether.lean](lean-declarations/becoming-core-part-6.md#module-1194c1b73544) | Becoming pure core |
 | [PreparationCorrespondence.lean](lean-declarations/ethics-part-1.md#module-eec9d88a220d) | The ethics and the generative direction |
 | [Presence.lean](lean-declarations/becoming-core-part-6.md#module-f832ab565d73) | Becoming pure core |
+| [PresentationResponse.lean](lean-declarations/other.md#module-880fd2ec309f) | Other formal studies |
 | [Presentations.lean](lean-declarations/becoming-core-part-6.md#module-d9c1534690a0) | Becoming pure core |
 | [PretrainingEvidence.lean](lean-declarations/shared.md#module-c09aabdc4749) | Organizational formation through revisable evaluation |
 | [ProcessRepresentation.lean](lean-declarations/becoming-core-part-6.md#module-649ffce719ee) | Becoming pure core |
@@ -1088,6 +1090,7 @@ rg -n 'theorem_name' theories/becoming/results/lean-declarations/
 | [WholePortContinuation.lean](lean-declarations/inquiry.md#module-8eff53ffc111) | Attainable inquiry, contact and process laws |
 | [WholePracticalRestriction.lean](lean-declarations/ethics-part-1.md#module-4271de674110) | The ethics and the generative direction |
 | [WholeQualityNaturalism.lean](lean-declarations/core.md#module-b4942b7409e4) | Generative core and relational structure |
+| [WholeReading.lean](lean-declarations/other.md#module-89f448de7125) | Other formal studies |
 | [WholeTheoryDischarge.lean](lean-declarations/inquiry.md#module-ca1aed5ff8a7) | Attainable inquiry, contact and process laws |
 | [Wholes.lean](lean-declarations/becoming-core-part-8.md#module-708cbc7816ed) | Becoming pure core |
 | [WideningOnTheMap.lean](lean-declarations/becoming-core-part-8.md#module-4c62d912982c) | Becoming pure core |

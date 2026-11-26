@@ -20,18 +20,18 @@
     "classification": "Path-based documentary roles; working-source is not a claim of accepted, complete, canonical or checked status. A file containing only #print axioms and no inventoried named declarations is an audit-driver."
   },
   "statistics": {
-    "lean_paths": 2394,
-    "distinct_byte_contents": 1986,
+    "lean_paths": 2397,
+    "distinct_byte_contents": 1989,
     "byte_identical_duplicate_groups": 139,
     "roles": {
       "audit-driver": 13,
       "development-attempt": 1305,
       "historical-draft": 3,
       "imported-archive": 23,
-      "working-source": 1050
+      "working-source": 1053
     },
-    "working_named_theorem_lemma_occurrences": 34808,
-    "working_explicit_named_declaration_occurrences": 51788,
+    "working_named_theorem_lemma_occurrences": 34826,
+    "working_explicit_named_declaration_occurrences": 51821,
     "working_groups": {
       "abstraction": 45,
       "becoming-core": 426,
@@ -42,7 +42,7 @@
       "ethics": 139,
       "inquiry": 71,
       "learning": 51,
-      "other": 34,
+      "other": 37,
       "renewal": 12,
       "shared": 66,
       "valuation": 19
@@ -16580,6 +16580,7 @@
         "_process/research/2026-10-05-generative-foundation-review/root-foundation/BECOMING-RENEWAL-READING.zh.md",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/README.md",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/README.zh.md",
+        "experiments/wenli-reading-transfer/README.md",
         "theories/becoming/history/ARGUMENTS-M-Z-2026-10-08.md",
         "theories/becoming/history/THE-THEORY-OF-BECOMING-2026-10-20.md",
         "theories/becoming/history/THE-THEORY-OF-BECOMING-2026-10-20.zh.md",
@@ -27107,6 +27108,40 @@
       "package_readme": "experiments/valuation-development/lean/perspectival/README.md",
       "direct_documentation_links_from": [
         "experiments/valuation-development/lean/perspectival/README.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/wenli-reading-transfer/OverlappingReadings.lean",
+      "sha256": "21b020dd578ef4bf39074d60eb3ddd11006694dbffe11959bead57c2aa1f17d1",
+      "role": "working-source",
+      "group": "other",
+      "package_readme": "experiments/wenli-reading-transfer/README.md",
+      "direct_documentation_links_from": [
+        "experiments/wenli-reading-transfer/README.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/wenli-reading-transfer/PresentationResponse.lean",
+      "sha256": "cb50ff23f5581d43c911b3604b33719861fb69e4ea2e3175cb7b6808188d7d54",
+      "role": "working-source",
+      "group": "other",
+      "package_readme": "experiments/wenli-reading-transfer/README.md",
+      "direct_documentation_links_from": [
+        "RESULTS.md",
+        "experiments/wenli-reading-transfer/README.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/wenli-reading-transfer/WholeReading.lean",
+      "sha256": "db86c041f40bfb4bfa05f4ce41dbf62f0ebb849bc27c2378bbba3798159c4432",
+      "role": "working-source",
+      "group": "other",
+      "package_readme": "experiments/wenli-reading-transfer/README.md",
+      "direct_documentation_links_from": [
+        "experiments/wenli-reading-transfer/README.md"
       ],
       "proof_status": "not_assessed_by_catalogue"
     },
@@ -104448,6 +104483,100 @@
         "def": 44,
         "inductive": 1,
         "theorem": 37
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "21b020dd578ef4bf39074d60eb3ddd11006694dbffe11959bead57c2aa1f17d1": {
+      "byte_size": 4216,
+      "line_count": 90,
+      "imports": [
+        "Becoming.CommonResponse"
+      ],
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "shared_iff_union",
+          "qualified_name_hint": "Becoming.OverlappingReadings.shared_iff_union",
+          "line": 16
+        },
+        {
+          "kind": "theorem",
+          "name": "shared_response_iff_paths",
+          "qualified_name_hint": "Becoming.OverlappingReadings.shared_response_iff_paths",
+          "line": 26
+        },
+        {
+          "kind": "abbrev",
+          "name": "Cell",
+          "qualified_name_hint": "Becoming.OverlappingReadings.Grid.Cell",
+          "line": 45
+        },
+        {
+          "kind": "abbrev",
+          "name": "Report",
+          "qualified_name_hint": "Becoming.OverlappingReadings.Grid.Report",
+          "line": 46
+        },
+        {
+          "kind": "def",
+          "name": "row",
+          "qualified_name_hint": "Becoming.OverlappingReadings.Grid.row",
+          "line": 48
+        },
+        {
+          "kind": "def",
+          "name": "column",
+          "qualified_name_hint": "Becoming.OverlappingReadings.Grid.column",
+          "line": 49
+        },
+        {
+          "kind": "def",
+          "name": "correct",
+          "qualified_name_hint": "Becoming.OverlappingReadings.Grid.correct",
+          "line": 52
+        },
+        {
+          "kind": "theorem",
+          "name": "separately_feasible",
+          "qualified_name_hint": "Becoming.OverlappingReadings.Grid.separately_feasible",
+          "line": 56
+        },
+        {
+          "kind": "theorem",
+          "name": "two_steps",
+          "qualified_name_hint": "Becoming.OverlappingReadings.Grid.two_steps",
+          "line": 62
+        },
+        {
+          "kind": "theorem",
+          "name": "no_shared_response",
+          "qualified_name_hint": "Becoming.OverlappingReadings.Grid.no_shared_response",
+          "line": 65
+        },
+        {
+          "kind": "def",
+          "name": "columnWithComparison",
+          "qualified_name_hint": "Becoming.OverlappingReadings.Grid.columnWithComparison",
+          "line": 75
+        },
+        {
+          "kind": "theorem",
+          "name": "publishing_comparison_restores_shared",
+          "qualified_name_hint": "Becoming.OverlappingReadings.Grid.publishing_comparison_restores_shared",
+          "line": 78
+        }
+      ],
+      "declaration_counts": {
+        "abbrev": 2,
+        "def": 4,
+        "theorem": 6
       },
       "textual_markers": {
         "sorry": [],
@@ -507857,6 +507986,63 @@
       },
       "print_axioms_commands": 25
     },
+    "cb50ff23f5581d43c911b3604b33719861fb69e4ea2e3175cb7b6808188d7d54": {
+      "byte_size": 6726,
+      "line_count": 119,
+      "imports": [
+        "Becoming.Presentations",
+        "Becoming.CommonResponse"
+      ],
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "exact_reduced_common_response",
+          "qualified_name_hint": "Becoming.PresentationResponse.exact_reduced_common_response",
+          "line": 26
+        },
+        {
+          "kind": "theorem",
+          "name": "extending_questions_preserves_common_response",
+          "qualified_name_hint": "Becoming.PresentationResponse.extending_questions_preserves_common_response",
+          "line": 37
+        },
+        {
+          "kind": "theorem",
+          "name": "translated_questions_share_common_response",
+          "qualified_name_hint": "Becoming.PresentationResponse.translated_questions_share_common_response",
+          "line": 52
+        },
+        {
+          "kind": "theorem",
+          "name": "synonymous_questions_share_common_response",
+          "qualified_name_hint": "Becoming.PresentationResponse.synonymous_questions_share_common_response",
+          "line": 69
+        },
+        {
+          "kind": "theorem",
+          "name": "refinement_iff_preserves_feasible_responses",
+          "qualified_name_hint": "Becoming.PresentationResponse.refinement_iff_preserves_feasible_responses",
+          "line": 93
+        },
+        {
+          "kind": "theorem",
+          "name": "second_question_changes_available_response",
+          "qualified_name_hint": "Becoming.PresentationResponse.second_question_changes_available_response",
+          "line": 108
+        }
+      ],
+      "declaration_counts": {
+        "theorem": 6
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "cb845b7bea4c99793d0d1bd983604ce0802305933da8256f92449185ff775624": {
       "byte_size": 10888,
       "line_count": 153,
@@ -543343,6 +543529,120 @@
         "unsafe": []
       },
       "print_axioms_commands": 39
+    },
+    "db86c041f40bfb4bfa05f4ce41dbf62f0ebb849bc27c2378bbba3798159c4432": {
+      "byte_size": 8460,
+      "line_count": 178,
+      "imports": [
+        "Becoming.Wholes",
+        "Becoming.CommonResponse",
+        "PresentationResponse"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "Correct",
+          "qualified_name_hint": "Becoming.WholeReading.Correct",
+          "line": 17
+        },
+        {
+          "kind": "theorem",
+          "name": "common_answer_iff",
+          "qualified_name_hint": "Becoming.WholeReading.common_answer_iff",
+          "line": 23
+        },
+        {
+          "kind": "def",
+          "name": "SameGrade",
+          "qualified_name_hint": "Becoming.WholeReading.SameGrade",
+          "line": 52
+        },
+        {
+          "kind": "theorem",
+          "name": "grade_answers_intact",
+          "qualified_name_hint": "Becoming.WholeReading.grade_answers_intact",
+          "line": 57
+        },
+        {
+          "kind": "theorem",
+          "name": "rafters_distinguish_readings",
+          "qualified_name_hint": "Becoming.WholeReading.rafters_distinguish_readings",
+          "line": 75
+        },
+        {
+          "kind": "def",
+          "name": "standing",
+          "qualified_name_hint": "Becoming.WholeReading.RafterCounts.standing",
+          "line": 92
+        },
+        {
+          "kind": "def",
+          "name": "missing",
+          "qualified_name_hint": "Becoming.WholeReading.RafterCounts.missing",
+          "line": 95
+        },
+        {
+          "kind": "theorem",
+          "name": "standing_grade",
+          "qualified_name_hint": "Becoming.WholeReading.RafterCounts.standing_grade",
+          "line": 98
+        },
+        {
+          "kind": "theorem",
+          "name": "standing_and_missing_share_response",
+          "qualified_name_hint": "Becoming.WholeReading.RafterCounts.standing_and_missing_share_response",
+          "line": 105
+        },
+        {
+          "kind": "inductive",
+          "name": "Inspection",
+          "qualified_name_hint": "Becoming.WholeReading.OnSiteProbe.Inspection",
+          "line": 136
+        },
+        {
+          "kind": "def",
+          "name": "originalsInstalled",
+          "qualified_name_hint": "Becoming.WholeReading.OnSiteProbe.originalsInstalled",
+          "line": 139
+        },
+        {
+          "kind": "def",
+          "name": "replacementsInstalled",
+          "qualified_name_hint": "Becoming.WholeReading.OnSiteProbe.replacementsInstalled",
+          "line": 145
+        },
+        {
+          "kind": "def",
+          "name": "installed",
+          "qualified_name_hint": "Becoming.WholeReading.OnSiteProbe.installed",
+          "line": 150
+        },
+        {
+          "kind": "def",
+          "name": "onSite",
+          "qualified_name_hint": "Becoming.WholeReading.OnSiteProbe.onSite",
+          "line": 153
+        },
+        {
+          "kind": "theorem",
+          "name": "storage_changes_answerability",
+          "qualified_name_hint": "Becoming.WholeReading.OnSiteProbe.storage_changes_answerability",
+          "line": 158
+        }
+      ],
+      "declaration_counts": {
+        "def": 8,
+        "inductive": 1,
+        "theorem": 6
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
     },
     "db8787fc52cca2c16c2a82ee85d11ce4293b482042ce360bc092991214f3898c": {
       "byte_size": 20534,
