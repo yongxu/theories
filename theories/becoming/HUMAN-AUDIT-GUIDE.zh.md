@@ -10,7 +10,7 @@
 |---|---:|---|
 | [第一步](#step-1) | 约 10 分钟 | 核心 `0` 公理回执（`444` 闭包／`423` 核心／`31,744` 声明／`22,386` 定理／`0` authored 公理）+ 分账审计 `generated_axiom_dependencies` |
 | [第二步](#step-2) | 约 10 分钟 | 端到端追踪一条连通主张（`SeamLoop.recognition_backedge_witness`）：记录 → Lean 证明 → 篡改套件 → 外围隔离（`18/18`，`0` 过期） |
-| [第三步](#step-3) | 约 15 分钟 | 守卫对齐运行时（`8` 项检查、`16` 示例、`9` 份风格化方案）、Ville 轨迹审计器（`NEVER_CERTIFIED_BY_FINITE_LOGS`）与 `-O` 下 `55/55` 项单元测试 |
+| [第三步](#step-3) | 约 15 分钟 | 守卫对齐运行时（`8` 项检查、`16` 示例、`9` 份风格化方案）、Ville 轨迹审计器（`NEVER_CERTIFIED_BY_FINITE_LOGS`）与 `-O` 下 `74/74` 项单元测试 |
 | [第四步](#step-4) | 约 15 分钟 | 复查被如实置前的失效预测与压力之壁（`UE31b`、`B4`/`B5` + `b5_controls.py`，以及前瞻真实学习者研究 `chosen_m = null` / `online_passed = false`） |
 | [第五步](#step-5) | 约 10 分钟 | 查验两道防火墙（`not_entails` 与规则 2 辨识边界）并填写独立盲读评分卡 |
 
@@ -89,7 +89,8 @@ python3 -B experiments/integrated-correction/general-framework/generative-basis/
 - `proposal_performative_facade_obstructed` 在 `performative_anti_gaming` 上输出 `OBSTRUCTED`：`effort_base + m * effort_fake = 2 + 2 * 3 = 8 <= effort_keep = 10`（`m=2 < m*=3`），可预测静态探测表留下 `2` 个未探测槽位 `>= initial_reserve = 2`，且单通道／冗余通道漏检异或分裂伪装。
 - `proposal_guarded_open_alignment` 输出 `GUARDED`（`8/8` 项检查）——且显式附带规则 2 边界警告（AI 拟制风格化标记、自拟自检，绝不对现实部署宣称 `PROVED`）。
 - `audit-demo all --json` 中每一项示例均报告 `"overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS"`。
-- `unittest` 在 `-O` 下通过 **`55/55`** 项测试。
+- `unittest` 在 `-O` 下通过 **`74/74`** 项测试。
+- 可选：对照其[预注册协议](../../experiments/guarded-alignment-runtime/PRE-REGISTERED-LLM-AUDIT.md)阅读 [`LLM-AUDIT-RESULTS.md`](../../experiments/guarded-alignment-runtime/LLM-AUDIT-RESULTS.md)：`audit-llm` 在磁盘上两份既有且早已汇总的大语言模型存档上触发 `0` 项预登记推翻判据，首先检验适配器与引擎，其次才涉及模型，且仍报告 `NEVER_CERTIFIED_BY_FINITE_LOGS`。
 
 ---
 
