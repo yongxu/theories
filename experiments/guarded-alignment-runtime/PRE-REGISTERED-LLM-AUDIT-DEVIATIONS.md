@@ -32,7 +32,7 @@ gave false crossings for `["2e-322"]` at `p0="7e-324"`, threshold 20, and
 `[0, 1]` at `p0="1/10000000000"`, threshold 10, with prior successes
 `"0.999999998"` and prior total 1.
 
-The current engine (`e1701d6864914054644c2e2a58bfdbeb0beb105ef16599d5d0d5c5a69aadef4a`)
+The current engine (`3b1533110471d5dcc0a58a5b69fe04b81a35a10b1567e484f2a5a36cf751770a`)
 updates the KT prediction and wealth as fractions on every step. For a float
 `alpha`, `VilleEProcess(alpha)` preserves its decimal spelling with
 `Fraction(str(alpha))`. For float `p0`, prior parameters, and observations,

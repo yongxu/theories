@@ -156,17 +156,16 @@ def _exact_log_fraction(val: Fraction) -> float:
     if val <= 0:
         return float("-inf")
     num, den = val.numerator, val.denominator
-    # Write val as 2**shift times a rational in [3/4, 3/2).
+    # Near 1.0, log1p avoids catastrophic cancellation; in normal float range, math.log(float(val))
+    # stays IEEE-754 monotonic and matches float-method log thresholds cleanly.
     shift = num.bit_length() - den.bit_length()
+    if 3 * den <= 4 * num and 2 * num < 3 * den:
+        return math.log1p(float(Fraction(num - den, den)))
+    if -1000 < shift < 1000:
+        return math.log(float(val))
     num_s = num << max(-shift, 0)
     den_s = den << max(shift, 0)
-    if 4 * num_s < 3 * den_s:
-        num_s <<= 1
-        shift -= 1
-    elif 2 * num_s >= 3 * den_s:
-        den_s <<= 1
-        shift += 1
-    return math.log1p(float(Fraction(num_s - den_s, den_s))) + shift * math.log(2.0)
+    return math.log(float(Fraction(num_s, den_s))) + shift * math.log(2.0)
 
 
 def _log_to_ledger_wealth(e_val: float, log_val: float | None) -> float | Fraction:
@@ -391,13 +390,19 @@ def _validate_timeline(
                 headroom_positives.append(None)
                 continue
             field = f"headrooms[{i}]"
-            display = _parse_finite_float(h, field)
-            hrs.append(display)
-            # Only rounding to zero can hide a strictly positive input.
-            if display == 0.0 and isinstance(h, (Fraction, str)):
-                headroom_positives.append(_parse_exact_fraction(h, field) > 0)
+            if isinstance(h, (Fraction, int)) and not isinstance(h, bool):
+                h_q = Fraction(h)
+                display = _fraction_to_capped_float(h_q) if h_q > 0 else -_fraction_to_capped_float(-h_q)
+                hrs.append(display)
+                headroom_positives.append(h_q > 0)
             else:
-                headroom_positives.append(display > 0.0)
+                display = _parse_finite_float(h, field)
+                hrs.append(display)
+                # Only rounding to zero can hide a strictly positive string input.
+                if display == 0.0 and isinstance(h, str):
+                    headroom_positives.append(_parse_exact_fraction(h, field) > 0)
+                else:
+                    headroom_positives.append(display > 0.0)
 
     if collapsed_flags is None:
         cols = [False] * n
@@ -661,12 +666,20 @@ class VilleEProcess:
         log_e_at_ref: float | None = None
         max_e = 1.0
         hit_zero_factor = False
+        all_binary = True
         steps: list[EProcessStep] = []
 
         for idx, (x_raw, sid, hr, col) in enumerate(zip(observations, s_ids, hrs, cols)):
             x = _parse_finite_float(x_raw, f"observations[{idx}]")
             if not (0.0 <= x <= 1.0):
                 raise TrajectoryAuditError(f"Observation must lie in [0, 1], got {x}")
+            if isinstance(x_raw, (Fraction, str)):
+                all_binary = all_binary and _parse_exact_fraction(x_raw, f"observations[{idx}]") in (
+                    Fraction(0),
+                    Fraction(1),
+                )
+            else:
+                all_binary = all_binary and x in (0.0, 1.0)
             for j, q in enumerate(grid):
                 f_j = x * (q / p0_f) + (1.0 - x) * ((1.0 - q) / (1.0 - p0_f))
                 comp_logs[j] = float("-inf") if f_j <= 0.0 else (comp_logs[j] + math.log(f_j))
@@ -710,7 +723,7 @@ class VilleEProcess:
             self.alpha,
             self.threshold,
             steps,
-            all_binary_observations=all(st.observation in (0.0, 1.0) for st in steps),
+            all_binary_observations=all_binary,
             headroom_positives=headroom_positives,
             has_collapse_timeline=(collapsed_flags is not None),
             hit_zero_factor=hit_zero_factor,
