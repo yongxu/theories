@@ -18,6 +18,14 @@ For the second D6 process, omit `'--write'` and compare its JSON output
 byte for byte with the first. Both processes retain `-B -O -I`. The import
 change preserves every statistical definition, stream, null, and corpus.
 
+## §9.3 code fixes included in the seal
+
+Commit `aae50009f` sealed these fixes before execution.
+
+- **F1.** `llm_audit.py` requires clean pairs to agree and excludes them from streams #10 and #11.
+- **F3.** `category()` uses the engine's `result['refuted']` for the `1/20` boundary.
+- **F6.** `cli.py` catches `TrajectoryAuditError` from `format_llm_audit_text` and returns exit code 2.
+
 ## Operational clarifications from the §9.3 review
 
 - **F4.** A range or played-choice violation withholds `ARCH_L_CHOICE_RANGE`.

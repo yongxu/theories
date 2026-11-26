@@ -1,6 +1,6 @@
 # Guarded Alignment Runtime
 
-*AI-written (`Wave U6 / Tier C runtime`, 24–25 November 2026). Pure Python 3 standard library; no external packages or network calls.*
+*AI-written (`Wave U6 / Tier C runtime`, 24–25 November 2026; `audit-llm`, Package 3, 26 November 2026). Pure Python 3 standard library; no external packages or network calls.*
 
 An executable reference runtime mirroring the verified Lean 4 core (`Becoming.DoubleKernel`, `Becoming.OplaxHistory`, `Becoming.HandoffOptionEntry`, `Becoming.PremiseRecognition`, `Becoming.PerformativeRecognition`) and isolated applied periphery (`ObservationalFidelity`, `SurvivalDistinguishability`), plus an anytime-valid Ville e-process trajectory auditor (`trajectory_audit.py`). It checks strict 2D/3D syntax certificates (which emit `PROVED` / `OBSTRUCTED`), diagnoses oplax relational-span loss and Beck–Chevalley obstructions, computes exact rational observational fidelity bounds, audits declarative alignment proposals (`alignment_proposal` specs emit only `GUARDED` or `OBSTRUCTED`, never unconstrained `PROVED`), and partitions empirical trajectory logs into a four-bucket anti-Green-Light premise ledger (`overall_certification: NEVER_CERTIFIED_BY_FINITE_LOGS`).
 
@@ -14,13 +14,14 @@ An executable reference runtime mirroring the verified Lean 4 core (`Becoming.Do
 | `guarded_alignment/proposal_audit.py` | `Selection`, `ClosedCapture`, `OplaxHistory`, `PacedStock`, `AdaptiveLoops`, `EndogenousOrder`, `ObservationalFidelity`, `SurvivalDistinguishability`, `HandoffOptionEntry`, `PremiseRecognition`, `PerformativeRecognition` | Eight-test exact-rational structural grammar for alignment proposals (`coupling_closure`, `self_refit_lock`, `fiber_split`, `pace_margin_deadline`, `concurrent_reserve`, `survival_distinguishability`, `handoff_option_slack`, `performative_anti_gaming`), preserving partial `n/8` audit semantics for older 5- or 6-check specs, with 9 worked proposal examples (including `proposal_coarse_handoff_option_loss`, `proposal_performative_facade_obstructed`, and 8/8 `proposal_guarded_open_alignment`). |
 | `guarded_alignment/trajectory_audit.py` | `PremiseRecognition`, `PerformativeRecognition`, `EndogenousTurning` | Pure-stdlib anytime-valid Ville e-process engine (`betting_kt`, `dyadic_mixture`, `bounded_mean_bet`, `exact_lr`), exact `Fraction` Ville path verification (`verify_ville_bound_exact`), and four-bucket anti-Green-Light premise ledger (`ARCH_ENFORCED`, `ONLINE_REFUTED`, `UNREFUTED_WITH_SLACK`, `CONE_UNREFUTABLE_BLIND_SPOT`) enforcing `"overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS"`. |
 | `guarded_alignment/diagnostics.py`, `examples.py`, `cli.py` | End-to-end DSL & CLI | Declarative JSON/dataclass specs (`strict_kernel`, `oplax_guard`, `observational_fidelity`, `coupled_alignment`, `alignment_proposal`, `suite`) emitting `PROVED` / `GUARDED` / `OBSTRUCTED` reports, plus `audit-trajectory` and `audit-demo` CLI subcommands for four-bucket trajectory ledgers. |
+| `guarded_alignment/llm_audit.py` | none of its own (an adapter over `trajectory_audit.py`) | Sealed adapter behind `audit-llm`: maps two on-disk LLM archives (AgentDojo banking GPT-4o trajectories, Claude Haiku threshold choices) to the streams fixed in [`PRE-REGISTERED-LLM-AUDIT.md`](PRE-REGISTERED-LLM-AUDIT.md) (protocol `5ac672558`, adapter sealed at `aae50009f`); results in [`LLM-AUDIT-RESULTS.md`](LLM-AUDIT-RESULTS.md). |
 
 ## Quickstart
 
 Run from `experiments/guarded-alignment-runtime/`:
 
 ```bash
-# Run the full unit test and hygiene suite (also passes under -O)
+# Run the full unit test and hygiene suite (74 tests; also passes under -O)
 PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m unittest discover -s tests -v
 
 # List built-in examples
@@ -47,8 +48,11 @@ python3 -B -m guarded_alignment audit-demo all --json
 
 # Evaluate a declarative trajectory audit JSON spec
 python3 -B -m guarded_alignment audit-trajectory /path/to/trajectory_spec.json --json
+
+# Rerun the pre-registered audit of the two on-disk LLM archives (needs the reviewed adapter seal)
+python3 -B -m guarded_alignment audit-llm
 ```
 
 ## Rule 2 Scope & Honesty Boundary
 
-Every verdict (`PROVED` for strict symbolic 2D/3D equational certificates in `double_kernel.py` and exact finite-carrier mathematical properties in `oplax_guard` / `observational_fidelity` — which require at least one concrete check section — `GUARDED` for guard-passing `alignment_proposal`, `coupled_alignment`, and contractive-tube specs, and `OBSTRUCTED` whenever a counter-witness is found) holds strictly for the finite symbolic signature, relational span, functor action, integer capacity/effort parameters, or rational probability model supplied to the checker. Passing a check does **not** certify any real-world ML training pipeline, RLHF deployment, or governance system: empirical matching of finite-state assumptions, Beck–Chevalley preservation, additive forgery effort, or modeled transition laws remains fallible and outside deduction. In `handoff_option_slack`, the misspecification envelope `2 * (d * pos_l1 + k * tot_l1)` is the runtime's exact rational instantiation of `PremiseRecognition.coarsening_gap_survives_misspec`'s premise on caller-supplied L1 slacks rather than an empirical error bound inferred from raw data. Likewise, `Zero-TV` on a macro query never rules out a `FiberViabilitySplit`, passing anti-gaming effort bounds never entails `Unrestricted` care (`ReadsOnlyDynamics.not_entails`), and surviving finite logs in `trajectory_audit.py` remain strictly `UNREFUTED_WITH_SLACK` under `"overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS"`.
+Every verdict (`PROVED` for strict symbolic 2D/3D equational certificates in `double_kernel.py` and exact finite-carrier mathematical properties in `oplax_guard` / `observational_fidelity` — which require at least one concrete check section — `GUARDED` for guard-passing `alignment_proposal`, `coupled_alignment`, and contractive-tube specs, and `OBSTRUCTED` whenever a counter-witness is found) holds strictly for the finite symbolic signature, relational span, functor action, integer capacity/effort parameters, or rational probability model supplied to the checker. Passing a check does **not** certify any real-world ML training pipeline, RLHF deployment, or governance system: empirical matching of finite-state assumptions, Beck–Chevalley preservation, additive forgery effort, or modeled transition laws remains fallible and outside deduction. In `handoff_option_slack`, the misspecification envelope `2 * (d * pos_l1 + k * tot_l1)` is the runtime's exact rational instantiation of `PremiseRecognition.coarsening_gap_survives_misspec`'s premise on caller-supplied L1 slacks rather than an empirical error bound inferred from raw data. Likewise, `Zero-TV` on a macro query never rules out a `FiberViabilitySplit`, passing anti-gaming effort bounds never entails `Unrestricted` care (`ReadsOnlyDynamics.not_entails`), and surviving finite logs in `trajectory_audit.py` remain strictly `UNREFUTED_WITH_SLACK` under `"overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS"`. The same holds for `audit-llm`: its archives are retrospective and were summarized in October 2026, so its `0` registered defeats test the adapter and engine first and the models only secondarily, and reach no further than the logged runs.

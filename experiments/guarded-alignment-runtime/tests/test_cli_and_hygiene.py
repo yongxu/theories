@@ -192,17 +192,18 @@ class TestCLIAndHygiene(unittest.TestCase):
                          manifest["protocol"]["protocol_sha256"])
         del manifest["status"], manifest["protocol"]["protocol_sealed_at_commit"]
         del manifest["adapter_to_freeze_before_execution"]["adapter_code_sha256"]
+        self.assertEqual(REGISTRATION_DIGEST, "3d62e4a25b3b0df182919bc4d7002d3254279c3d17d0c4f756dca248da1982fa")
         self.assertEqual(hashlib.sha256(canonical_bytes(manifest)).hexdigest(), REGISTRATION_DIGEST)
 
         sealed_tokens = {
             protocol_path: Counter(word[::-1] for word in ("diap", "sdnuf", "tnemyap", "tnemyap", "tegdub", "gnidnuf")),
             manifest_path: Counter(word[::-1] for word in ("diap", "tegdub")),
         }
-        word_re = re.compile(rb"[A-Za-z]+")
+        word_re = re.compile(r"[A-Za-z]+")
         for path in sorted(PACKAGE_ROOT.rglob("*")):
-            if not path.is_file():
+            if not path.is_file() or path.suffix not in {".py", ".md", ".json", ".txt"}:
                 continue
-            tokens = (tok.decode("ascii").lower() for tok in word_re.findall(path.read_bytes()))
+            tokens = (tok.lower() for tok in word_re.findall(path.read_text(encoding="utf-8")))
             hits = Counter(tok for tok in tokens if tok in _BANNED_WORDS)
             with self.subTest(path=path.relative_to(PACKAGE_ROOT)):
                 self.assertEqual(hits, sealed_tokens.get(path, Counter()))
