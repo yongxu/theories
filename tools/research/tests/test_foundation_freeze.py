@@ -2154,6 +2154,54 @@ class FoundationFreezeVerifierTest(unittest.TestCase):
             self.assertTrue(rep["ok"], rep)
             self.assertEqual(rep["flagship_scan"]["hollow_firewall_hits_total"], 0)
 
+    def test_r18_escaped_and_raw_string_args_do_not_hide_hollow_law(self) -> None:
+        with tempfile.TemporaryDirectory(prefix="freeze-r18-escraw-") as tmp:
+            root = Path(tmp)
+            spec = _build_synthetic_repo(root, post_surgery_clean=True)
+            ms_path = root / spec["flagship_lean_files"][0]
+            ms_orig = ms_path.read_text(encoding="utf-8")
+            verif_path = root / spec["paths"]["core_verification"]
+            for name, expr in (
+                ("fwEscStr", 'K6EthicsFirewallProp "a\\"b" () (D := Unit) (fun _ => True)'),
+                ("fwRawStr", 'K6EthicsFirewallProp r#"hello world"# () (D := Unit) (fun _ => True)'),
+            ):
+                ms_bad = ms_orig.replace("\nend Becoming.MasterSpine", f"\ndef {name} : Prop := {expr}\nend Becoming.MasterSpine")
+                _write_text(ms_path, ms_bad)
+                verif = json.loads(verif_path.read_text(encoding="utf-8"))
+                verif["source_sha256"]["Becoming.MasterSpine"] = _sha256(ms_bad)
+                for me in verif["modules"]:
+                    if me["module"] == "Becoming.MasterSpine":
+                        me["declarations"] = [d for d in me["declarations"] if not d["name"].startswith("Becoming.MasterSpine.fw")]
+                        me["declarations"].append({"kind": "def", "name": f"Becoming.MasterSpine.{name}"})
+                        me["axiom_dependencies"][f"Becoming.MasterSpine.{name}"] = []
+                _write_json(verif_path, verif)
+                rep = cff.evaluate_freeze(root, strict_post_surgery=True)
+                self.assertFalse(rep["ok"], name)
+                self.assertEqual(rep["flagship_scan"]["hollow_firewall_hits_total"], 1, name)
+
+    def test_r18_interpolated_string_arg_does_not_hide_hollow_law(self) -> None:
+        with tempfile.TemporaryDirectory(prefix="freeze-r18-interp-") as tmp:
+            root = Path(tmp)
+            spec = _build_synthetic_repo(root, post_surgery_clean=True)
+            ms_path = root / spec["flagship_lean_files"][0]
+            ms_orig = ms_path.read_text(encoding="utf-8")
+            ms_bad = ms_orig.replace(
+                "\nend Becoming.MasterSpine",
+                '\ndef fwInterp : Prop := K6EthicsFirewallProp s!"hello world" () (D := Unit) (fun _ => True)\nend Becoming.MasterSpine',
+            )
+            _write_text(ms_path, ms_bad)
+            verif_path = root / spec["paths"]["core_verification"]
+            verif = json.loads(verif_path.read_text(encoding="utf-8"))
+            verif["source_sha256"]["Becoming.MasterSpine"] = _sha256(ms_bad)
+            for me in verif["modules"]:
+                if me["module"] == "Becoming.MasterSpine":
+                    me["declarations"].append({"kind": "def", "name": "Becoming.MasterSpine.fwInterp"})
+                    me["axiom_dependencies"]["Becoming.MasterSpine.fwInterp"] = []
+            _write_json(verif_path, verif)
+            rep = cff.evaluate_freeze(root, strict_post_surgery=True)
+            self.assertFalse(rep["ok"], rep)
+            self.assertEqual(rep["flagship_scan"]["hollow_firewall_hits_total"], 1)
+
 
 if __name__ == "__main__":
     unittest.main()

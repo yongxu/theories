@@ -226,8 +226,9 @@ def strip_lean_comments(src: str) -> str:
             out.append(_blank_preserve_newlines(src[i : pos + 2]))
             i = pos + 2
         elif in_str:
-            out.append(_blank_preserve_newlines(src[i:pos]) + '"')
-            if not _is_escaped_quote(src, pos):
+            escaped = _is_escaped_quote(src, pos)
+            out.append(_blank_preserve_newlines(src[i:pos]) + (" " if escaped else '"'))
+            if not escaped:
                 in_str = False
             i = pos + 1
         elif mark.startswith("'"):
@@ -1425,6 +1426,9 @@ def _count_anchor_wrapper_parens(code_only: str, head_start: int) -> int:
     return open_count
 
 
+_RAW_STR_START_RE = re.compile(r'r#*"')
+
+
 def _iter_anchor_call_arg_spans(
     code_only: str,
     start: int,
@@ -1501,6 +1505,13 @@ def _iter_anchor_call_arg_spans(
                     pos += 1
                     break
                 pos += 1
+            args.append((arg_start, pos))
+        elif (raw_m := _RAW_STR_START_RE.match(code_only, pos)) is not None:
+            arg_start = pos
+            num_hashes = len(raw_m.group(0)) - 2
+            term = '"' + "#" * num_hashes
+            raw_end = code_only.find(term, raw_m.end(), end_limit)
+            pos = raw_end + len(term) if raw_end >= 0 else end_limit
             args.append((arg_start, pos))
         elif ch in _CALL_OPEN_DELIMS:
             arg_start = pos
@@ -1618,6 +1629,10 @@ def _iter_anchor_call_arg_spans(
                 c = code_only[pos]
                 if c == "«":
                     pos = _skip_guillemet(code_only, pos, end_limit)
+                    continue
+                if c == '"':
+                    close_q = code_only.find('"', pos + 1, end_limit)
+                    pos = close_q + 1 if close_q >= 0 else end_limit
                     continue
                 if c.isspace() or c in _CALL_OPEN_DELIMS or c in _CALL_CLOSE_DELIMS or c == "$":
                     break
