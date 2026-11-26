@@ -487,6 +487,7 @@
         "experiments/source-check/RESULTS.md",
         "experiments/wenli-reading-transfer/CONTROLLED-ENGLISH-RESULTS.md",
         "experiments/wenli-reading-transfer/FIDELITY-RESULTS.md",
+        "experiments/wenli-reading-transfer/PresentationResponse.lean",
         "theories/LINEAGE.md",
         "theories/becoming/ONE-PAGE.md",
         "theories/becoming/THE-THEORY-OF-BECOMING.md",
@@ -6207,6 +6208,29 @@
         "experiments/valuation-development/lean/perspectival/Audit.lean",
         "experiments/valuation-development/lean/perspectival/TrajectoryFidelity.lean",
         "experiments/valuation-development/lean/perspectival/verification-output.txt"
+      ]
+    },
+    "experiments/wenli-reading-transfer/README.md": {
+      "title": "Reading transfer: does a classical relational code help a reader reconstruct structure? (WL)",
+      "local_links": [
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Wholes.lean",
+        "experiments/wenli-reading-transfer/CONTROLLED-ENGLISH-RESULTS.md",
+        "experiments/wenli-reading-transfer/CONTROLLED-ENGLISH.md",
+        "experiments/wenli-reading-transfer/DESIGN-H2.md",
+        "experiments/wenli-reading-transfer/FIDELITY-RESULTS.md",
+        "experiments/wenli-reading-transfer/FIDELITY.md",
+        "experiments/wenli-reading-transfer/OverlappingReadings.lean",
+        "experiments/wenli-reading-transfer/PresentationResponse.lean",
+        "experiments/wenli-reading-transfer/WholeReading.lean",
+        "experiments/wenli-reading-transfer/public-links-verification.json",
+        "experiments/wenli-reading-transfer/rafter-probe.json",
+        "sources/15-codex-theory-conversations/2026-11-20-read-first-a-part-of-the-map.md",
+        "sources/15-codex-theory-conversations/2026-11-26-a-public-map-across-languages.md",
+        "sources/wenli-shengsheng-v0.4/research/README.md",
+        "sources/wenli-shengsheng-v0.4/research/references/01_文理生生_以古文为基的最小概念文法_研究总计划_v0.1.md",
+        "theories/becoming/chapters/06-CLASSICAL-TEXTS.md",
+        "theories/becoming/history/THE-THEORY-OF-BECOMING-ZHONGHUA.md",
+        "theories/becoming/history/WENLI-AND-BECOMING.md"
       ]
     },
     "theories/becoming/ALIGNMENT-FOUNDATION.md": {
