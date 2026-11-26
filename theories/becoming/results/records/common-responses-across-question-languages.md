@@ -50,6 +50,7 @@
 - Whether people agree on the questions, admissible acts, meaning of an expression or parts of an actual whole requires evidence from those cases.
 - Two-step physical viability bounds the stated horizon. The finite four-cell test fixes both observers, their common task, observations and deadline.
 - The general criterion gives a possibly multivalued response relation. Deterministic local rules are constructed and compared on the specified finite grid.
+- The Redis judges test timely acknowledgement of one commitment against a supplied target and logical deadline. The full handoff contract also checks once-only acknowledgement and the assigned generation.
 - **Counterexample:** At steps zero and one a rafter remains. The whole house is active only at the first of those two steps. [source](../../../../experiments/wenli-reading-transfer/WholeReading.lean)
 - **Counterexample:** The row reader can report the first bit and the column reader the second. From (false, false) both that cell and (true, true) are reachable, and no single tagged bit report is correct at both ends. [source](../../../../experiments/wenli-reading-transfer/OverlappingReadings.lean)
 - **Counterexample:** A common report distinguishes the two actual successors. An ambient observation path passes through an unreachable middle state and would falsely rule it out. [source](../../../../experiments/wenli-reading-transfer/ReachableReadings.lean)
@@ -59,7 +60,7 @@
 <a id="evidence--证据"></a>
 ## Evidence
 
-Local Lean receipts bind the six study modules and their import closures by hash, audit their declarations for axioms and check named direct proof uses. A separate enumeration of deterministic local policies checks all five specified interventions and all sixteen one-bit messages on four cells. Keeping, spending, duplicating, receiving the late substitute and extending the deadline yield respectively 1, 0, 0, 0 and 1 successful policy pairs. Four of the sixteen messages support agreement.
+Lean receipts hash six modules and their import closures and audit axioms and direct proof uses. On four cells, keeping, spending, duplicating, a late substitute and extending its deadline yield 1, 0, 0, 0 and 1 successful deterministic policy pairs. Four of sixteen one-bit messages support agreement. Of 256 archived Redis histories, 148 meet the target and 15 of 32 worker reads admit opposite answers at closure. One of eight fresh histories met the target. Both judges were correct in 8 with timely acknowledgements, 7 with dispatch evidence, and 5 each with baseline, duplicate or late input.
 
 Canonical source: [PresentationResponse.lean](../../../../experiments/wenli-reading-transfer/PresentationResponse.lean)
 
@@ -73,7 +74,7 @@ Ask independent participants to recover the same questions and distinguishing ca
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-The Lean languages are types of questions with explicit answer predicates. A reader proposing that this fits two human descriptions supplies the situations, questions, translations and response requirement. A separate file-journal and SQLite handoff study executed repairs before a single successor controller served clients. Its mixed and urgent SQLite runs can share the public record and still differ on a client's deadline. Applying the two-reader theorem to such a case would require the observations and task of a second, independently situated decision maker.
+The Lean languages are types of questions with explicit answer predicates. Applying this to two human descriptions requires situations, questions, translations and a response requirement. In the separate file-journal and SQLite study, a single successor served clients after repair. Its mixed and urgent SQLite runs can share a public record and differ on a client's deadline. In a Redis handoff, two software judges had to answer from their own inputs whether the receiver acknowledged a silent client's registered ID and payload at least once by its due tick. The worker-side judge used the departed successor's interaction log. Identical worker inputs with opposite outcomes rule out every correct local rule on those histories. When the worker-side judge could read the receiver's matching acknowledgements through an observable close, both judges answered correctly in all eight fresh histories. Dispatch records and a declared delay sufficed in the four ordinary histories. Withholding a scheduled acknowledgement left the same dispatch evidence and changed the answer.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -107,6 +108,8 @@ The Lean languages are types of questions with explicit answer predicates. A rea
 | receipt | [two-round-policies.json](../../../../experiments/wenli-reading-transfer/two-round-policies.json) | — |
 | review | [TWO-ROUND.md](../../../../experiments/wenli-reading-transfer/TWO-ROUND.md) | — |
 | integration | [RESULTS.md](../../../../experiments/continuation-after-handoff/RESULTS.md) | — |
+| integration | [RESULTS.md](../../../../experiments/continuation-after-handoff/receiver/common-verdict/RESULTS.md) | — |
+| receipt | [manifest.json](../../../../experiments/continuation-after-handoff/receiver/common-verdict/evidence/manifest.json) | — |
 
 Aliases: `Becoming.PresentationResponse.translated_questions_share_common_response`, `Becoming.WholeReading.RafterCounts.standing_and_missing_share_response`, `Becoming.OverlappingReadings.shared_response_iff_paths`
 
@@ -115,7 +118,8 @@ Aliases: `Becoming.PresentationResponse.translated_questions_share_common_respon
 
 - 26 November 2026. AI-written record joining the reading-transfer proofs to their supporting results. The wording probe led to the separate four-inspection storage example.
 - AI-written extension after the prospective two-round protocol. The new proofs connect common response to actual successor histories and two-step physical viability. The separate finite-policy and handoff evidence have distinct tasks. The original wording probe and formal receipt remain as recorded.
+- 26 November 2026. AI-written addition for two software interfaces. A frozen protocol separated retrospective scoring of 256 handoffs at closure from eight fresh histories with two separate verdicts at a logical deadline. Withholding an acknowledgement exposed a limit of the dispatch-based substitute that had succeeded on the archive.
 
 </details>
 
-Documentary review UTC: `2026-11-26T08:09:13+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-26T08:53:32+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

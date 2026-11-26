@@ -27284,6 +27284,7 @@
       "group": "other",
       "package_readme": "experiments/wenli-reading-transfer/README.md",
       "direct_documentation_links_from": [
+        "experiments/continuation-after-handoff/receiver/common-verdict/RESULTS.md",
         "experiments/wenli-reading-transfer/README.md"
       ],
       "proof_status": "not_assessed_by_catalogue"

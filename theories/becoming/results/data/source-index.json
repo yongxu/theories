@@ -2842,6 +2842,22 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenEndedComposition.lean"
       ]
     },
+    "experiments/continuation-after-handoff/receiver/common-verdict/RESULTS.md": {
+      "title": "一项旧委托是否按时得到确认，两端各自知道吗？",
+      "local_links": [
+        "experiments/continuation-after-handoff/receiver/common-verdict/PROTOCOL.md",
+        "experiments/continuation-after-handoff/receiver/common-verdict/archive-result.json",
+        "experiments/continuation-after-handoff/receiver/common-verdict/archive.py",
+        "experiments/continuation-after-handoff/receiver/common-verdict/endpoint.py",
+        "experiments/continuation-after-handoff/receiver/common-verdict/evidence/live-score.json",
+        "experiments/continuation-after-handoff/receiver/common-verdict/evidence/live.jsonl.gz",
+        "experiments/continuation-after-handoff/receiver/common-verdict/evidence/manifest.json",
+        "experiments/continuation-after-handoff/receiver/common-verdict/readers.py",
+        "experiments/continuation-after-handoff/receiver/common-verdict/run_live.py",
+        "experiments/wenli-reading-transfer/TWO-ROUND.md",
+        "experiments/wenli-reading-transfer/WholeReading.lean"
+      ]
+    },
     "experiments/critical-mass-located/DESIGN.md": {
       "title": "CMT: the critical mass located before the adoption data (design)",
       "local_links": [
