@@ -31,7 +31,7 @@ The map lives in five stores built apart. `tools/research/atlas_index.py` reads 
 | Live theorem records the atlas's dynamics do not cite | 119 of 576 |
 | Nodes of the theory graph that are a dynamic, exit, transition, test, premise or correspondence | 0 of 3,374 |
 | `formal-reuse` edges in the theory graph (non-Lean-verified record links) | 1,469 of 7,689 |
-| Live hypotheses, and their distinct wordings | 1,413, 1,334 |
+| Live hypotheses, and their distinct wordings | 1,415, 1,336 |
 
 ## Exits and transitions
 
@@ -615,7 +615,7 @@ Where a folder holds several tests, a join through it cannot tell which: 10 fold
 | WL-B123 | mixed | [real-learner-b1-b2-b3](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/dual-track-waves-2026-11-24/real-learner-b1-b2-b3/RESULTS.md) | 0 | 3 | 0 |
 | W4-B3 | passed | [wave4-b3-b4](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/dual-track-waves-2026-11-24/wave4-b3-b4/RESULTS.md) | 1 | 0 | 0 |
 | ER-8SLOT | no-verdict | [evidence-replay](../../../../experiments/evidence-replay/README.md) | 1 | 0 | 0 |
-| CAH | mixed | [continuation-after-handoff](../../../../experiments/continuation-after-handoff/RESULTS.md) | 2 | 0 | 0 |
+| CAH | mixed | [continuation-after-handoff](../../../../experiments/continuation-after-handoff/RESULTS.md) | 3 | 0 | 0 |
 | CAHR | mixed | [receiver](../../../../experiments/continuation-after-handoff/receiver/RESULTS.md) | 1 | 0 | 0 |
 
 **Test links in the atlas that match no row:** [encounter-selection-and-revision](families/d.md#encounter-selection-and-revision) → `experiments/integrated-correction/general-framework/generative-basis/inquiry-correspondence/contingent-learning`.
@@ -648,7 +648,7 @@ The theory graph has 3,374 nodes (1,724 text, 606 result, 560 section, 440 modul
 
 ## Declarations
 
-The core run lists 31,744 declarations. The atlas's dynamics name 4,000, of which 3,466 are in the core run's list and the rest in the periphery (the atlas render checks that each is declared in a live Lean file). Of the 4,115 times a dynamic names a declaration, 18 name one that none of the dynamic's own records lists, so the declaration joins the dynamic to no record; 398 of the declarations named are listed by more than one record. The records list 27,264 declarations, 24,706 of them by the core run's name. The Lean catalogue (`lean-index.json`) is loaded in the index the command writes and not read here: the same render writes it later, so a page reading it would lag a render.
+The core run lists 31,744 declarations. The atlas's dynamics name 4,000, of which 3,466 are in the core run's list and the rest in the periphery (the atlas render checks that each is declared in a live Lean file). Of the 4,115 times a dynamic names a declaration, 18 name one that none of the dynamic's own records lists, so the declaration joins the dynamic to no record; 398 of the declarations named are listed by more than one record. The records list 27,272 declarations, 24,706 of them by the core run's name. The Lean catalogue (`lean-index.json`) is loaded in the index the command writes and not read here: the same render writes it later, so a page reading it would lag a render.
 
 ## Ambiguous joins
 
@@ -719,7 +719,7 @@ Where two rows share a folder (LA4's two stages, IN1's two rounds), only an id c
 
 ## Pilot: premise ids
 
-K3's 17 premises (`COVERAGE.json`) were the one place premises were data until step 2 of the next phase made premises entries of their own ([the premise ledger](PREMISES.md)), seeded from them and from 08's card; this pilot is still measured, at each render, on K3's patterns. For each, a proposed id, the live record hypotheses that name it in words and those its Lean pattern matches, the dynamics that quote such a hypothesis, and how many of its witnesses the core run lists. A hypothesis is text, so a match is a candidate join, not a reading of it. 455 of the 1,413 live hypotheses match some premise, and 96 match more than one.
+K3's 17 premises (`COVERAGE.json`) were the one place premises were data until step 2 of the next phase made premises entries of their own ([the premise ledger](PREMISES.md)), seeded from them and from 08's card; this pilot is still measured, at each render, on K3's patterns. For each, a proposed id, the live record hypotheses that name it in words and those its Lean pattern matches, the dynamics that quote such a hypothesis, and how many of its witnesses the core run lists. A hypothesis is text, so a match is a candidate join, not a reading of it. 455 of the 1,415 live hypotheses match some premise, and 96 match more than one.
 
 | Premise | Proposed id | Hypotheses naming it (records) | Matching its pattern (records) | Dynamics quoting one | Witnesses in the core |
 |---|---|---:|---:|---:|---:|

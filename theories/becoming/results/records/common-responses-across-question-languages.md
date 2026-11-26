@@ -5,7 +5,7 @@
 
 `common-responses-across-question-languages` · **recorded-checked** · theorem · F02 · [record](common-responses-across-question-languages.json) · [register](../../../../RESULTS.md)
 
-> Exact, reduced descriptions support the same responses when translations preserve every answer in both directions. Two readings admit a shared response exactly when, from each start, some act is admissible at every endpoint reached by any finite sequence of steps of either reading.
+> Exact reduced descriptions carry the same responses under answer-preserving translations both ways. For a supplied first response, a shared next response exists exactly when each possible successor history has an act admissible at every endpoint of its finite paths under either next reading.
 
 <a id="laws--规律"></a>
 ## Laws
@@ -24,6 +24,16 @@
    - *Shared laws, by Lean dependency:* not measured: none of its declarations is in the spine run the measure reads.
 7. On a two-by-two grid, a report names a coordinate and gives its value. Reading the row or reading the column each permits a correct report. Two steps, one preserving the row and one the column, can reach any cell, so the two readings share no response. Giving the column reader the extra bit saying whether the coordinates agree restores the row report for both. (`Becoming.OverlappingReadings.Grid.separately_feasible`, `Becoming.OverlappingReadings.Grid.two_steps`, `Becoming.OverlappingReadings.Grid.no_shared_response`, `Becoming.OverlappingReadings.Grid.publishing_comparison_restores_shared`)
    - *Shared laws, by Lean dependency:* not measured: none of its declarations is in the spine run the measure reads.
+8. A supplied first response works for both current readings and admits a common next response exactly when it offers an act at each source, every offer is an enabled guarded move, each offer is preserved by either current reading, and each actual history has a next act acceptable at all endpoints of finite paths under either next reading. (`Becoming.TwoRoundResponse.fixed_response_iff_paths`)
+   - *Shared laws, by Lean dependency:* not measured: none of its declarations is in the spine run the measure reads.
+9. If the offered first moves and the common next moves are both enabled, start within the guard and keep every physical successor within it, each declared starting state is viable for two process steps. (`Becoming.TwoRoundResponse.guarded_two_rounds_viable`)
+   - *Shared laws, by Lean dependency:* not measured: none of its declarations is in the spine run the measure reads.
+10. Restricting the two readings to actual successor histories before taking paths can preserve a common report. In the three-state example both readers distinguish the two possible outcomes. A path joining them through an impossible middle state would require the same report to give opposite answers. (`Becoming.ReachableReadings.common_report_on_histories`, `Becoming.ReachableReadings.paths_after_restriction`, `Becoming.ReachableReadings.paths_before_restriction_fail`)
+    - *Shared laws, by Lean dependency:* not measured: none of its declarations is in the spine run the measure reads.
+11. In a four-cell model the first move fixes the record available and can reach every cell. Both readers can separately report a coordinate correctly. A common response works exactly when the message delivered to the column reader distinguishes the two possible rows at each fixed column. This criterion permits any type of message. (`Becoming.TwoRoundGrid.separately_feasible`, `Becoming.TwoRoundGrid.shared_iff_separates`)
+    - *Shared laws, by Lean dependency:* not measured: none of its declarations is in the spine run the measure reads.
+12. In that model the retained comparison bit arrives at time one and lets both readers report the row. If the first move removes it, the readers lack a common response at deadline one with no message, a duplicate column bit, or an independent row bit arriving at time two. The same independent bit permits a common response at deadline two. (`Becoming.TwoRoundGrid.intervention_verdicts`)
+    - *Shared laws, by Lean dependency:* not measured: none of its declarations is in the spine run the measure reads.
 
 <a id="conditions--条件"></a>
 ## Conditions
@@ -31,34 +41,39 @@
 - Both languages refer to the same situations. Exactness means the code answers every specified question correctly. Reduction means situations with the same answers receive the same code. In each direction, the translation preserves the answer at every situation.
 - The admissibility of each act at each situation is given. A common response offers at least one admissible act everywhere and preserves each offer along the reading relation. For the house, the requirement is to answer whether all listed parts are active.
 - The shared-response criterion takes two directed relations on the same situations and one admissibility requirement for both. Paths may have length zero, so the chosen act must also be admissible at the start.
+- Each declared source maps to a physical state. A successor history records that source, an act the supplied response permits there and a successor the process can produce. Future readings may retain or forget the source and act. Steps along a reading compare histories and do not advance physical time.
+- In the grid test either first action costs one and produces the same success receipt before the hidden cell is drawn. All four cells are possible. Readers know the intervention, follow deterministic local rules with no further communication and must give the same correct coordinate tag and bit in every cell by the stated deadline.
 
 <a id="does-not-show--未表明"></a>
 ## Does not show
 
 - Whether people agree on the questions, admissible acts, meaning of an expression or parts of an actual whole requires evidence from those cases.
+- Two-step physical viability bounds the stated horizon. The finite four-cell test fixes both observers, their common task, observations and deadline.
+- The general criterion gives a possibly multivalued response relation. Deterministic local rules are constructed and compared on the specified finite grid.
 - **Counterexample:** At steps zero and one a rafter remains. The whole house is active only at the first of those two steps. [source](../../../../experiments/wenli-reading-transfer/WholeReading.lean)
 - **Counterexample:** The row reader can report the first bit and the column reader the second. From (false, false) both that cell and (true, true) are reachable, and no single tagged bit report is correct at both ends. [source](../../../../experiments/wenli-reading-transfer/OverlappingReadings.lean)
+- **Counterexample:** A common report distinguishes the two actual successors. An ambient observation path passes through an unreachable middle state and would falsely rule it out. [source](../../../../experiments/wenli-reading-transfer/ReachableReadings.lean)
 
 **Standard boundaries:** A law of the formal model; its correspondence to actual systems is a separate obligation.
 
 <a id="evidence--证据"></a>
 ## Evidence
 
-The local Lean replay binds the three experiment sources and their import closure by hash, audits every declaration in the three modules for axioms, and checks the listed direct theorem uses in compiled proofs.
+Local Lean receipts bind the six study modules and their import closures by hash, audit their declarations for axioms and check named direct proof uses. A separate enumeration of deterministic local policies checks all five specified interventions and all sixteen one-bit messages on four cells. Keeping, spending, duplicating, receiving the late substitute and extending the deadline yield respectively 1, 0, 0, 0 and 1 successful policy pairs. Four of the sixteen messages support agreement.
 
 Canonical source: [PresentationResponse.lean](../../../../experiments/wenli-reading-transfer/PresentationResponse.lean)
 
 <a id="next--下一步"></a>
 ## Next
 
-Test whether independent readers of two real formulations recover the same questions, admissibility requirement and distinguishing pair.
+Ask independent participants to recover the same questions and distinguishing case from two formulations, then identify which observations each can still obtain after an actual first action and by whose deadline.
 
 <details><summary>Correspondence, dependencies, sources and history</summary>
 
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-The Lean languages are types of questions with explicit answer predicates. A reader proposing that this fits two human descriptions supplies the situations, questions, translations and response requirement.
+The Lean languages are types of questions with explicit answer predicates. A reader proposing that this fits two human descriptions supplies the situations, questions, translations and response requirement. A separate file-journal and SQLite handoff study executed repairs before a single successor controller served clients. Its mixed and urgent SQLite runs can share the public record and still differ on a client's deadline. Applying the two-reader theorem to such a case would require the observations and task of a second, independently situated decision maker.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -67,7 +82,7 @@ The Lean languages are types of questions with explicit answer predicates. A rea
   - Output: Equal codes exactly match equal answers.
   - Input: The two encodings identify exactly the same pairs of situations.
   - Preserved conditions: Both encodings are exact and reduced for the same questions. [PresentationResponse.lean](../../../../experiments/wenli-reading-transfer/PresentationResponse.lean)
-- **formal-reuse**: [a-response-common-over-a-reading](a-response-common-over-a-reading.md). extending_questions_preserves_common_response uses 共应之细. The yes/no criterion common_answer_iff uses 共应当且仅当所闭之承遍.
+- **formal-reuse**: [a-response-common-over-a-reading](a-response-common-over-a-reading.md). Common responses survive refinement by 共应之细, used for question extension and the restricted histories. common_report_on_histories also uses 依读而应则共应. common_answer_iff uses 共应当且仅当所闭之承遍.
   - Output: A common response stays available when its reading is refined.
   - Input: Preserving every old answer makes equality of new codes imply equality of old codes.
   - Preserved conditions: The same admissible acts and the same response relation are used on both sides. [PresentationResponse.lean](../../../../experiments/wenli-reading-transfer/PresentationResponse.lean)
@@ -85,6 +100,13 @@ The Lean languages are types of questions with explicit answer predicates. A rea
 | proof | [WholeReading.lean](../../../../experiments/wenli-reading-transfer/WholeReading.lean) | `Becoming.WholeReading.common_answer_iff`, `Becoming.WholeReading.grade_answers_intact`, `Becoming.WholeReading.rafters_distinguish_readings`, `Becoming.WholeReading.RafterCounts.standing_grade`, `Becoming.WholeReading.RafterCounts.standing_and_missing_share_response`, `Becoming.WholeReading.OnSiteProbe.storage_changes_answerability` |
 | proof | [OverlappingReadings.lean](../../../../experiments/wenli-reading-transfer/OverlappingReadings.lean) | `Becoming.OverlappingReadings.shared_iff_union`, `Becoming.OverlappingReadings.shared_response_iff_paths`, `Becoming.OverlappingReadings.Grid.separately_feasible`, `Becoming.OverlappingReadings.Grid.two_steps`, `Becoming.OverlappingReadings.Grid.no_shared_response`, `Becoming.OverlappingReadings.Grid.publishing_comparison_restores_shared` |
 | receipt | [public-links-verification.json](../../../../experiments/wenli-reading-transfer/public-links-verification.json) | — |
+| proof | [TwoRoundResponse.lean](../../../../experiments/wenli-reading-transfer/TwoRoundResponse.lean) | `Becoming.TwoRoundResponse.fixed_response_iff_paths`, `Becoming.TwoRoundResponse.guarded_two_rounds_viable` |
+| proof | [ReachableReadings.lean](../../../../experiments/wenli-reading-transfer/ReachableReadings.lean) | `Becoming.ReachableReadings.common_report_on_histories`, `Becoming.ReachableReadings.paths_after_restriction`, `Becoming.ReachableReadings.paths_before_restriction_fail` |
+| proof | [TwoRoundGrid.lean](../../../../experiments/wenli-reading-transfer/TwoRoundGrid.lean) | `Becoming.TwoRoundGrid.separately_feasible`, `Becoming.TwoRoundGrid.shared_iff_separates`, `Becoming.TwoRoundGrid.intervention_verdicts` |
+| receipt | [two-round-links-verification.json](../../../../experiments/wenli-reading-transfer/two-round-links-verification.json) | — |
+| receipt | [two-round-policies.json](../../../../experiments/wenli-reading-transfer/two-round-policies.json) | — |
+| review | [TWO-ROUND.md](../../../../experiments/wenli-reading-transfer/TWO-ROUND.md) | — |
+| integration | [RESULTS.md](../../../../experiments/continuation-after-handoff/RESULTS.md) | — |
 
 Aliases: `Becoming.PresentationResponse.translated_questions_share_common_response`, `Becoming.WholeReading.RafterCounts.standing_and_missing_share_response`, `Becoming.OverlappingReadings.shared_response_iff_paths`
 
@@ -92,7 +114,8 @@ Aliases: `Becoming.PresentationResponse.translated_questions_share_common_respon
 ### History
 
 - 26 November 2026. AI-written record joining the reading-transfer proofs to their supporting results. The wording probe led to the separate four-inspection storage example.
+- AI-written extension after the prospective two-round protocol. The new proofs connect common response to actual successor histories and two-step physical viability. The separate finite-policy and handoff evidence have distinct tasks. The original wording probe and formal receipt remain as recorded.
 
 </details>
 
-Documentary review UTC: `2026-11-26T05:17:34+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-26T08:09:13+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

@@ -58,9 +58,9 @@
   ]
  },
  "counts": {
-  "laws": 4596,
+  "laws": 4601,
   "no_declarations": 9,
-  "outside": 440,
+  "outside": 445,
   "grammar": 1187,
   "balance, represented": 644,
   "anchor, not reached": 102,
@@ -10438,6 +10438,57 @@
      "Becoming.OverlappingReadings.Grid.two_steps",
      "Becoming.OverlappingReadings.Grid.no_shared_response",
      "Becoming.OverlappingReadings.Grid.publishing_comparison_restores_shared"
+    ]
+   },
+   {
+    "law": 8,
+    "declarations": [
+     "Becoming.TwoRoundResponse.fixed_response_iff_paths"
+    ],
+    "outside": [
+     "Becoming.TwoRoundResponse.fixed_response_iff_paths"
+    ]
+   },
+   {
+    "law": 9,
+    "declarations": [
+     "Becoming.TwoRoundResponse.guarded_two_rounds_viable"
+    ],
+    "outside": [
+     "Becoming.TwoRoundResponse.guarded_two_rounds_viable"
+    ]
+   },
+   {
+    "law": 10,
+    "declarations": [
+     "Becoming.ReachableReadings.common_report_on_histories",
+     "Becoming.ReachableReadings.paths_after_restriction",
+     "Becoming.ReachableReadings.paths_before_restriction_fail"
+    ],
+    "outside": [
+     "Becoming.ReachableReadings.common_report_on_histories",
+     "Becoming.ReachableReadings.paths_after_restriction",
+     "Becoming.ReachableReadings.paths_before_restriction_fail"
+    ]
+   },
+   {
+    "law": 11,
+    "declarations": [
+     "Becoming.TwoRoundGrid.separately_feasible",
+     "Becoming.TwoRoundGrid.shared_iff_separates"
+    ],
+    "outside": [
+     "Becoming.TwoRoundGrid.separately_feasible",
+     "Becoming.TwoRoundGrid.shared_iff_separates"
+    ]
+   },
+   {
+    "law": 12,
+    "declarations": [
+     "Becoming.TwoRoundGrid.intervention_verdicts"
+    ],
+    "outside": [
+     "Becoming.TwoRoundGrid.intervention_verdicts"
     ]
    }
   ],
