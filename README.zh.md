@@ -18,7 +18,7 @@
 
 **四项贡献，各锚定一处：**
 
-1. **无需守护者的账簿（[规范地图](theories/becoming/CANONICAL-MAP.zh.md#quick-tour)）：** `444` 个 Lean `v4.29.1` 闭包模块（`423` 核心、`22,386` 定理、`0` 非空 authored 核心公理）、`18` 隔离外围模块（`16` Mathlib + `2` 非 Mathlib）、[605 项已登记结果](RESULTS.md)中 574 项，及 `239` 种动态。单项重述既有结果（[已知结果](theories/becoming/chapters/08-METHOD.md#known-results)），贡献在于以精确前提与反模型（`SharpnessSuite`）收归人人可核验的账簿。
+1. **无需守护者的账簿（[规范地图](theories/becoming/CANONICAL-MAP.zh.md#quick-tour)）：** `444` 个 Lean `v4.29.1` 闭包模块（`423` 核心、`22,386` 定理、`0` 非空 authored 核心公理）、`18` 隔离外围模块（`16` Mathlib + `2` 非 Mathlib）、[606 项已登记结果](RESULTS.md)中 575 项，及 `239` 种动态。单项重述既有结果（[已知结果](theories/becoming/chapters/08-METHOD.md#known-results)），贡献在于以精确前提与反模型（`SharpnessSuite`）收归人人可核验的账簿。
 2. **看清隐蔽崩塌（[一页](theories/becoming/ONE-PAGE.zh.md)，约 15–20 分钟）：** 四种模式——同显藏异途（纤维分裂）、观察赛流失余裕（节律—余裕时钟）、双互补证人方可捕的隐患（异或准入），以及有限通过日志永不证成永恒前提。
 3. **面向 AI 对齐（[对齐基础](theories/becoming/ALIGNMENT-FOUNDATION.zh.md)）：** 超越固定价值，转向[这样一种对齐：人与 AI 赖以延续的，始终及时地对他们怎样一同选择造成差别；塑造他们怎样选择，也不成为他们为之而选的](GOALS.md#generative-alignment)——配 `8` 项诊断与 Ville 审计器（[守卫运行时](experiments/guarded-alignment-runtime/README.md)，`-O` 下 `55` 项测试，风格化规约，非日志认证）及先报失效压力壁。
 4. **面向共同生活中的锁定（[为何重要与共同生活中的锁定](theories/becoming/USES.zh.md#why-this-matters)）：** 五种已核验机制（闭合捕获对联合过耗、表演性合规、因果锥下游盲区与余裕、贪婪筛选对互补准入、静态配额对可撤回交接），仅作可错辨认（[规则 2](AGENTS.md#what-to-work-on)），不对具名机构作裁断。生灭变化之外没有应当；在至少有一立场与一形成下，任何可满足纯动力学律都不蕴涵无外关切（`not_entails`），生生伦理与[智慧对照表](theories/becoming/results/atlas/CROSSWALK.zh.md)与动力学并立。

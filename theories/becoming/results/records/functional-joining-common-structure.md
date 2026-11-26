@@ -62,7 +62,7 @@ Fragments, joining and its questions interpret relations within the same activit
 - related, not a proved adapter: [guarded-program-question-recovery](guarded-program-question-recovery.md). New continuation in the same study; formal reuse is specified separately, without a proved adapter inferred from this relation.
 - related, not a proved adapter: [residual-continuation-correspondence](residual-continuation-correspondence.md). New continuation in the same study; formal reuse is specified separately, without a proved adapter inferred from this relation.
 
-**Used by:** [wisdom-root](wisdom-root.md) (interpretive)
+**Used by:** [common-responses-across-question-languages](common-responses-across-question-languages.md) · [wisdom-root](wisdom-root.md) (interpretive)
 
 <a id="sources--来源"></a>
 ### Sources

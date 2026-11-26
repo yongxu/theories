@@ -58,9 +58,9 @@
   ]
  },
  "counts": {
-  "laws": 4589,
+  "laws": 4596,
   "no_declarations": 9,
-  "outside": 433,
+  "outside": 440,
   "grammar": 1187,
   "balance, represented": 644,
   "anchor, not reached": 102,
@@ -10352,6 +10352,93 @@
     ],
     "grammar": false,
     "dependence": "balance, represented"
+   }
+  ],
+  "common-responses-across-question-languages": [
+   {
+    "law": 1,
+    "declarations": [
+     "Becoming.PresentationResponse.exact_reduced_common_response",
+     "Becoming.PresentationResponse.extending_questions_preserves_common_response",
+     "Becoming.PresentationResponse.translated_questions_share_common_response",
+     "Becoming.PresentationResponse.synonymous_questions_share_common_response"
+    ],
+    "outside": [
+     "Becoming.PresentationResponse.exact_reduced_common_response",
+     "Becoming.PresentationResponse.extending_questions_preserves_common_response",
+     "Becoming.PresentationResponse.translated_questions_share_common_response",
+     "Becoming.PresentationResponse.synonymous_questions_share_common_response"
+    ]
+   },
+   {
+    "law": 2,
+    "declarations": [
+     "Becoming.PresentationResponse.refinement_iff_preserves_feasible_responses",
+     "Becoming.PresentationResponse.second_question_changes_available_response"
+    ],
+    "outside": [
+     "Becoming.PresentationResponse.refinement_iff_preserves_feasible_responses",
+     "Becoming.PresentationResponse.second_question_changes_available_response"
+    ]
+   },
+   {
+    "law": 3,
+    "declarations": [
+     "Becoming.WholeReading.common_answer_iff",
+     "Becoming.WholeReading.grade_answers_intact"
+    ],
+    "outside": [
+     "Becoming.WholeReading.common_answer_iff",
+     "Becoming.WholeReading.grade_answers_intact"
+    ]
+   },
+   {
+    "law": 4,
+    "declarations": [
+     "Becoming.WholeReading.rafters_distinguish_readings",
+     "Becoming.WholeReading.RafterCounts.standing_grade",
+     "Becoming.WholeReading.RafterCounts.standing_and_missing_share_response"
+    ],
+    "outside": [
+     "Becoming.WholeReading.rafters_distinguish_readings",
+     "Becoming.WholeReading.RafterCounts.standing_grade",
+     "Becoming.WholeReading.RafterCounts.standing_and_missing_share_response"
+    ]
+   },
+   {
+    "law": 5,
+    "declarations": [
+     "Becoming.WholeReading.OnSiteProbe.storage_changes_answerability"
+    ],
+    "outside": [
+     "Becoming.WholeReading.OnSiteProbe.storage_changes_answerability"
+    ]
+   },
+   {
+    "law": 6,
+    "declarations": [
+     "Becoming.OverlappingReadings.shared_iff_union",
+     "Becoming.OverlappingReadings.shared_response_iff_paths"
+    ],
+    "outside": [
+     "Becoming.OverlappingReadings.shared_iff_union",
+     "Becoming.OverlappingReadings.shared_response_iff_paths"
+    ]
+   },
+   {
+    "law": 7,
+    "declarations": [
+     "Becoming.OverlappingReadings.Grid.separately_feasible",
+     "Becoming.OverlappingReadings.Grid.two_steps",
+     "Becoming.OverlappingReadings.Grid.no_shared_response",
+     "Becoming.OverlappingReadings.Grid.publishing_comparison_restores_shared"
+    ],
+    "outside": [
+     "Becoming.OverlappingReadings.Grid.separately_feasible",
+     "Becoming.OverlappingReadings.Grid.two_steps",
+     "Becoming.OverlappingReadings.Grid.no_shared_response",
+     "Becoming.OverlappingReadings.Grid.publishing_comparison_restores_shared"
+    ]
    }
   ],
   "comparing-two-courses-on-what-they-admit": [
