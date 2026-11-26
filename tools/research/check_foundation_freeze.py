@@ -56,8 +56,12 @@ _CHAR_LIT_PAT = (
     r"(?<![\w.!?»])'(?:\\(?:x[0-9a-fA-F]{2}|u[0-9a-fA-F]{4}|U[0-9a-fA-F]{8}|[^\n])|[^'\\\n])'"
 )
 _STRIP_NEXT = {
-    "code": re.compile(_CHAR_LIT_PAT + r'|«[^»]*»|--|/-|(?<![\w.\'«»])r#*"|"'),
-    "string": re.compile(r"\""),
+    "code": re.compile(
+        _CHAR_LIT_PAT
+        + r'|«[^»]*»|--|/-|(?<![\w.\'«»])r#*"|(?<![\w.\'!?«»])[A-Za-z_][\w\']*!"|"|[{}]'
+    ),
+    "str": re.compile(r'"'),
+    "interp_str": re.compile(r'["{]'),
     "comment": re.compile(r"/-|-/"),
 }
 
@@ -207,17 +211,23 @@ def _is_escaped_quote(src: str, pos: int) -> bool:
 
 
 def strip_lean_comments(src: str) -> str:
-    """Blank Lean comments (`--`, nested `/- ... -/`), raw strings `r#*\"...\"#*`, and quoted string interiors."""
+    """Blank Lean comments (`--`, nested `/- ... -/`), raw/regular/interpolated strings, and char interiors."""
     out: list[str] = []
     i = 0
     n = len(src)
     depth = 0
-    in_str = False
+    stack: list[list[Any]] = []
     while i < n:
-        state = "comment" if depth else ("string" if in_str else "code")
+        if depth:
+            state = "comment"
+        elif stack and stack[-1][0] in ("str", "interp_str"):
+            state = str(stack[-1][0])
+        else:
+            state = "code"
         match = _STRIP_NEXT[state].search(src, i)
         if match is None:
-            out.append(_blank_preserve_newlines(src[i:]) if (depth or in_str) else src[i:])
+            in_text = bool(depth or (stack and stack[-1][0] in ("str", "interp_str")))
+            out.append(_blank_preserve_newlines(src[i:]) if in_text else src[i:])
             break
         pos = match.start()
         mark = match.group()
@@ -225,11 +235,22 @@ def strip_lean_comments(src: str) -> str:
             depth += 1 if mark == "/-" else -1
             out.append(_blank_preserve_newlines(src[i : pos + 2]))
             i = pos + 2
-        elif in_str:
+        elif state == "str":
             escaped = _is_escaped_quote(src, pos)
             out.append(_blank_preserve_newlines(src[i:pos]) + (" " if escaped else '"'))
             if not escaped:
-                in_str = False
+                stack.pop()
+            i = pos + 1
+        elif state == "interp_str":
+            escaped = _is_escaped_quote(src, pos)
+            if escaped:
+                out.append(_blank_preserve_newlines(src[i:pos]) + " ")
+            elif mark == "{":
+                out.append(_blank_preserve_newlines(src[i:pos]) + "{")
+                stack.append(["interp_expr", 0])
+            else:
+                out.append(_blank_preserve_newlines(src[i:pos]) + '"')
+                stack.pop()
             i = pos + 1
         elif mark.startswith("'"):
             out.append(src[i:pos] + "'" + "_" * (len(mark) - 2) + "'")
@@ -250,9 +271,26 @@ def strip_lean_comments(src: str) -> str:
                 + term
             )
             i = raw_end + len(term)
+        elif mark.endswith('!"'):
+            out.append(src[i : match.end()])
+            stack.append(["interp_str"])
+            i = match.end()
         elif mark == '"':
             if not _is_escaped_quote(src, pos) and not (pos > 0 and src[pos - 1] == "'"):
-                in_str = True
+                stack.append(["str"])
+            out.append(src[i : pos + 1])
+            i = pos + 1
+        elif mark == "{":
+            if stack and stack[-1][0] == "interp_expr":
+                stack[-1][1] += 1
+            out.append(src[i : pos + 1])
+            i = pos + 1
+        elif mark == "}":
+            if stack and stack[-1][0] == "interp_expr":
+                if stack[-1][1] == 0:
+                    stack.pop()
+                else:
+                    stack[-1][1] -= 1
             out.append(src[i : pos + 1])
             i = pos + 1
         elif mark == "/-":
@@ -1427,6 +1465,51 @@ def _count_anchor_wrapper_parens(code_only: str, head_start: int) -> int:
 
 
 _RAW_STR_START_RE = re.compile(r'r#*"')
+_INTERP_STR_START_RE = re.compile(r'[A-Za-z_][\w\']*!"')
+
+
+def _skip_interp_string(code_only: str, pos: int, end_limit: int) -> int:
+    """Advance past an interpolated string body `..."` supporting nested `{ ... }` expressions."""
+    istack: list[list[Any]] = [["interp_str"]]
+    while pos < end_limit and istack:
+        top = istack[-1]
+        c = code_only[pos]
+        if top[0] == "interp_str":
+            if c == "{" and not _is_escaped_quote(code_only, pos):
+                istack.append(["interp_expr", 0])
+            elif c == '"' and not _is_escaped_quote(code_only, pos):
+                istack.pop()
+            pos += 1
+        else:
+            if c == "«":
+                pos = _skip_guillemet(code_only, pos, end_limit)
+            elif (raw_m := _RAW_STR_START_RE.match(code_only, pos)) is not None:
+                num_hashes = len(raw_m.group(0)) - 2
+                term = '"' + "#" * num_hashes
+                raw_end = code_only.find(term, raw_m.end(), end_limit)
+                pos = raw_end + len(term) if raw_end >= 0 else end_limit
+            elif (im := _INTERP_STR_START_RE.match(code_only, pos)) is not None:
+                istack.append(["interp_str"])
+                pos = im.end()
+            elif c == '"':
+                pos += 1
+                while pos < end_limit:
+                    if code_only[pos] == '"' and not _is_escaped_quote(code_only, pos):
+                        pos += 1
+                        break
+                    pos += 1
+            elif c == "{":
+                top[1] += 1
+                pos += 1
+            elif c == "}":
+                if top[1] == 0:
+                    istack.pop()
+                else:
+                    top[1] -= 1
+                pos += 1
+            else:
+                pos += 1
+    return pos
 
 
 def _iter_anchor_call_arg_spans(
@@ -1512,6 +1595,10 @@ def _iter_anchor_call_arg_spans(
             term = '"' + "#" * num_hashes
             raw_end = code_only.find(term, raw_m.end(), end_limit)
             pos = raw_end + len(term) if raw_end >= 0 else end_limit
+            args.append((arg_start, pos))
+        elif (interp_m := _INTERP_STR_START_RE.match(code_only, pos)) is not None:
+            arg_start = pos
+            pos = _skip_interp_string(code_only, interp_m.end(), end_limit)
             args.append((arg_start, pos))
         elif ch in _CALL_OPEN_DELIMS:
             arg_start = pos
