@@ -678,7 +678,8 @@ def plan(cb, receipt, stub):
                       f'receipt hashed, e.g. {changed[:3]}: run check_becoming.py first')
     command, binary, _ = cb.resolve_lean()
     try:
-        context = [cb.audit_support.TOOLCHAIN, cb.audit_support.digest(binary.read_bytes())]
+        tc = getattr(cb, 'TOOLCHAIN', cb.audit_support.TOOLCHAIN)
+        context = [tc, cb.audit_support.digest(binary.read_bytes())]
     except OSError as error:
         raise Refused(f'the checker\'s Lean binary cannot be read: {error}')
     keys = cb.module_keys(context, sources, order)
@@ -767,9 +768,10 @@ def run(root=ROOT, build_all=False, max_steps=MAX_STEPS):
 
     commit = of_the_receipt_and_a_commit()
     cb = checker(root)
-    if receipt.get('toolchain') != cb.audit_support.TOOLCHAIN:
+    tc = getattr(cb, 'TOOLCHAIN', cb.audit_support.TOOLCHAIN)
+    if receipt.get('toolchain') != tc:
         raise Refused(f'the receipt\'s toolchain is {receipt.get("toolchain")!r} and the checker\'s is '
-                      f'{cb.audit_support.TOOLCHAIN!r}')
+                      f'{tc!r}')
     tree = root / TREE
     tree.mkdir(parents=True, exist_ok=True)
     with open(tree / '.lock', 'a') as lock:

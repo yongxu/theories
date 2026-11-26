@@ -1,0 +1,137 @@
+name = "becoming-workspace"
+version = "1.0.0"
+defaultTargets = ["BecomingKernel", "Becoming"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "ea11ccc0c5c7c4c562742e918fe2e0b2814a58aa"
+
+# --- Core Foundation Modules ---
+
+[[lean_lib]]
+name = "GenerativeCore"
+srcDir = "."
+roots = ["GenerativeCore", "Depletion"]
+
+[[lean_lib]]
+name = "RelationalRenewal"
+srcDir = "deeper"
+roots = ["RelationalRenewal"]
+
+[[lean_lib]]
+name = "InquirySufficiency"
+srcDir = "inquiry-root/sufficiency"
+roots = ["InquirySufficiency"]
+
+[[lean_lib]]
+name = "ScientificInquiryNecessity"
+srcDir = "inquiry-root"
+roots = ["ScientificInquiryNecessity"]
+
+[[lean_lib]]
+name = "SupportNecessity"
+srcDir = "conditional"
+roots = ["SupportNecessity"]
+
+# --- L0 Kernel & L1 Discrete Relational Spine ---
+
+[[lean_lib]]
+name = "BecomingKernel"
+srcDir = "becoming"
+roots = ["Becoming.World", "Becoming.RelSpan", "Becoming.CoreHelpers", "Becoming.Viability"]
+
+[[lean_lib]]
+name = "Becoming"
+srcDir = "becoming"
+roots = ["Becoming"]
+
+# --- L2 Continuous & Stochastic Theory (Mathlib) ---
+
+[[lean_lib]]
+name = "FiniteProbKrylov"
+srcDir = "finite-prob-krylov"
+roots = ["FiniteProbKrylov"]
+
+[[lean_lib]]
+name = "AlignmentReals"
+srcDir = "alignment-reals"
+roots = ["AlignmentReals"]
+
+[[lean_lib]]
+name = "RegimeReals"
+srcDir = "regime"
+roots = ["RegimeReals"]
+
+[[lean_lib]]
+name = "BecomingReals"
+srcDir = "becoming-reals"
+roots = ["BecomingReals"]
+
+[[lean_lib]]
+name = "ObservationalFidelity"
+srcDir = "observational-fidelity"
+roots = ["ObservationalFidelity"]
+
+[[lean_lib]]
+name = "SurvivalDistinguishability"
+srcDir = "survival-distinguishability"
+roots = ["SurvivalDistinguishability"]
+
+[[lean_lib]]
+name = "QuantitativeTransfer"
+srcDir = "quantitative-transfer"
+roots = ["QuantitativeTransfer"]
+
+[[lean_lib]]
+name = "InterfaceBits"
+srcDir = "interface-bits"
+roots = ["InterfaceBits"]
+
+[[lean_lib]]
+name = "MovingFeatureCone"
+srcDir = "moving-feature-cone"
+roots = ["MovingFeatureCone"]
+
+# --- Domain Bridges (Mathlib) ---
+
+[[lean_lib]]
+name = "FreeEnergy"
+srcDir = "free-energy"
+roots = ["FreeEnergyReals", "ExpectedFreeEnergyReals", "CellsUnderNoise", "LinearBlankets"]
+
+[[lean_lib]]
+name = "EntropyProduction"
+srcDir = "physics"
+roots = ["EntropyProduction"]
+
+[[lean_lib]]
+name = "Representation"
+srcDir = "representation"
+roots = ["Representation"]
+
+[[lean_lib]]
+name = "SlowingDown"
+srcDir = "warning"
+roots = ["SlowingDown"]
+
+# --- Legacy Pre-Spine Bridges (No Mathlib) ---
+
+[[lean_lib]]
+name = "FallibleInquiry"
+srcDir = "becoming"
+roots = ["Becoming.FallibleInquiry"]
+
+[[lean_lib]]
+name = "RenewalBridge"
+srcDir = "conditional/renewal"
+roots = [
+  "RenewalBasics",
+  "RenewalAccounting",
+  "RenewalSufficiency",
+  "RenewalClosure",
+  "RenewalLink",
+  "RenewalCharacterization",
+  "RenewalConfigurations",
+  "RenewalBridge",
+]

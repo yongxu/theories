@@ -246,7 +246,7 @@ SPEC = {
             'Four-tier verification stack supporting the three cooperating layers of Becoming: '
             'Tier A 0-axiom relational core (444 closure, 423 core modules, 31,655 decls, 22,334 thms, 0 axioms) '
             'from one relational root through 5 shared laws and 6 alignment pillars to AlignmentSpine, MasterSpine, SeamLoop, and SharpnessSuite; '
-            'Tier B isolated 18-module periphery (16 Mathlib v4.30.0-rc2 + 2 non-Mathlib v4.29.1, 0 stale) centered on FiniteProbKrylov '
+            'Tier B layered 18-module extensions (9 L2-continuous + 7 domain bridges + 2 legacy bridges, unified v4.30.0-rc2, 0 stale) centered on FiniteProbKrylov '
             'plus 0-axiom standalone tracks (BecomingSpec 26 targets, EncounterEntry 35 thms, RelSpanEncounterAdapter 7 thms) and Mathlib-backed ConsequenceDuality tracks; '
             'Rule 2 model-to-world gap; '
             'Tier C stylised 8-test runtime (AI-authored hand-set flags) + anytime-valid trajectory auditor (39 tests) and empirical/stress walls with failures first '
@@ -255,7 +255,7 @@ SPEC = {
             'Tier D Layer 3 ethics of 生生, 1,183 wisdom crosswalk entries, and human cold-read boundary.'
         ),
         'subtitle': 'Four verification tiers supporting 3 layers: (1) Coupled adaptive alignment · (2) 0-axiom ledger & 18-mod periphery · (3) 生生 ethics & wisdom',
-        'metrics_1': '444 closure (423 core) · 31,655 decls · 22,334 thms · 0 axioms (v4.29.1, run 20261125T073030.514409Z) · 605 results (574 checked)',
+        'metrics_1': '444 closure (423 core, 13 L0 kernel) · 31,655 decls · 22,334 thms · 0 axioms (v4.30.0-rc2) · 605 results (574 checked)',
         'metrics_2': '18 periphery (16 Mathlib + 2 non-Mathlib, 0 stale) · 227 dynamics (8 families) · 66 bound tests · 4 situations · 1,183 crosswalk',
         'l1a_head': 'TIER A  ·  0-AXIOM RELATIONAL CORE (Supports Layers 1 & 2 · Init-only, 0 sorry, no Mathlib)',
         'root_title': 'One Relational Root: Condition (缘) · Class (类) · Continuation (续)',
@@ -292,7 +292,7 @@ SPEC = {
             ('SurvivalDistinguishability', 'All mode words <= |S|-1'),
             ('QuantitativeTransfer', 'Rank-1 drift, panel SD, seq Gauss'),
             ('AlignmentReals & Wave 4', 'BecomingReals, InterfaceBits, Cone'),
-            ('RenewalBridge & FallibleInquiry', '2 non-Mathlib bridges (v4.29.1)'),
+            ('RenewalBridge & FallibleInquiry', '2 legacy bridges (v4.30.0-rc2, no Mathlib)'),
         ],
         'standalone_title': 'Standalone Checked Tracks',
         'standalone_lines': [
@@ -352,14 +352,14 @@ SPEC = {
             '支撑生灭变化之论三协同层的四重核验层级图：'
             '层级 A 为零公理关系核心（444 闭包、423 核心模块、31,655 声明、22,334 定理、0 公理），'
             '由单一关系之根经五条共律与六大结构支柱汇入 AlignmentSpine、MasterSpine、SeamLoop 与 SharpnessSuite；'
-            '层级 B 为隔离的 18 模块外围（16 个 Mathlib v4.30.0-rc2 + 2 个非 Mathlib v4.29.1，0 过期），'
+            '层级 B 为分层 18 模块扩展（9 连续概率 + 7 领域桥 + 2 遗留桥，统一 v4.30.0-rc2，0 过期），'
             '锚定共享基叶 FiniteProbKrylov，并列零公理独立轨 BecomingSpec（26 目标）、EncounterEntry（35 定理）与 RelSpanEncounterAdapter（7 定理）及 Mathlib 支撑的对偶轨；'
             '规则二（Rule 2）识别边界；层级 C 为拟制 8 项守卫对齐运行时（AI 拟制手设旗标自评）+ 任意时刻有效轨迹审计器（39 单测）与失败先报的经验/压力壁垒'
             '（66 绑定检验中 4 败 20 混 5 过 37 其他、B4 25–50% 崩溃、B5 4/11 预测失败、Wave 2 B1/B2 边界、Wave 4 BBP 对照、16/16 证据重放）；'
             '虚线深红 not_entails 防火墙（在至少一立场与一形成前提下，无只读动力学可满足律对一切意义蕴涵 Unrestricted）；层级 D 为第 3 层“生生”伦理、1,183 条智慧对照表与待人工冷读边界。'
         ),
         'subtitle': '四重核验层级支撑三协同层：(1) 耦合自适应对齐 · (2) 零公理台账与 18 外围模块 · (3) 智慧与“生生”伦理',
-        'metrics_1': '核心：444 闭包（423 核心）· 31,655 声明 · 22,334 定理 · 0 公理（v4.29.1，回执 20261125T073030.514409Z）· 605 登记（574 已核）',
+        'metrics_1': '核心：444 闭包（423 核心，13 L0 核）· 31,655 声明 · 22,334 定理 · 0 公理（v4.30.0-rc2）· 605 登记（574 已核）',
         'metrics_2': '18 外围（16 Mathlib + 2 非 Mathlib，0 过期）· 227 条动态（8 族）· 66 项绑定检验 · 4 情境 · 1,183 条智慧对照',
         'l1a_head': '层级 A  ·  零公理关系核心（支撑第 1–2 层 · 仅引入 Init，0 sorry，不含 Mathlib）',
         'root_title': '单一关系之根：缘（条件）· 类（同）· 续（延续）',
@@ -396,7 +396,7 @@ SPEC = {
             ('SurvivalDistinguishability', '长度 <= |S|-1 之全部模态词'),
             ('QuantitativeTransfer', '秩1漂移、面板SD、序列高斯'),
             ('AlignmentReals 与 Wave 4', 'BecomingReals、InterfaceBits、锥'),
-            ('RenewalBridge & FallibleInquiry', '2 非 Mathlib 桥（v4.29.1）'),
+            ('RenewalBridge & FallibleInquiry', '2 遗留桥（v4.30.0-rc2，无 Mathlib）'),
         ],
         'standalone_title': '独立核验轨',
         'standalone_lines': [
@@ -459,13 +459,14 @@ def build_svg(lang: str) -> str:
     ln, pm, rt, at, rc = m['lean'], m['periphery'], m['runtime'], m['atlas'], m['records']
     s = dict(SPEC[lang])
     if lang == 'en':
+        kmods = ln.get('kernel_modules') or '13'
         s['metrics_1'] = (
-            f"{ln['closure_modules']} closure ({ln['core_modules']} core) · "
+            f"{ln['closure_modules']} closure ({ln['core_modules']} core, {kmods} L0 kernel) · "
             f"{ln['declarations']} decls · {ln['theorems']} thms · {ln['axioms']} axioms "
             f"({ln['toolchain']}, run {ln['receipt']}) · {rc['registered']} results ({rc['checked']} checked)"
         )
         s['metrics_2'] = (
-            f"{pm['total']} periphery ({pm['mathlib']} Mathlib + {pm['non_mathlib']} non-Mathlib, 0 stale) · "
+            f"{pm['total']} extensions ({pm.get('l2_continuous', 9)} L2-cont + {pm.get('bridges_domain', 7)} domain + {pm.get('bridges_legacy', 2)} legacy, 0 stale) · "
             f"{at['dynamics']} dynamics ({at['families']} families) · {at['bindings']} bound tests · "
             f"{at['situations']} situations · {at['crosswalk']} crosswalk"
         )
@@ -475,13 +476,14 @@ def build_svg(lang: str) -> str:
             f"(stdlib only, zero scripts, zero external URLs). Live receipt {ln['receipt']}."
         )
     else:
+        kmods = ln.get('kernel_modules') or '13'
         s['metrics_1'] = (
-            f"核心：{ln['closure_modules']} 闭包（{ln['core_modules']} 核心）· "
+            f"核心：{ln['closure_modules']} 闭包（{ln['core_modules']} 核心，{kmods} L0 核）· "
             f"{ln['declarations']} 声明 · {ln['theorems']} 定理 · {ln['axioms']} 公理"
             f"（{ln['toolchain']}，回执 {ln['receipt']}）· {rc['registered']} 登记（{rc['checked']} 已核）"
         )
         s['metrics_2'] = (
-            f"{pm['total']} 外围（{pm['mathlib']} Mathlib + {pm['non_mathlib']} 非 Mathlib，0 过期）· "
+            f"{pm['total']} 扩展（{pm.get('l2_continuous', 9)} 连续 + {pm.get('bridges_domain', 7)} 领域桥 + {pm.get('bridges_legacy', 2)} 遗留桥，0 过期）· "
             f"{at['dynamics']} 条动态（{at['families']} 族）· {at['bindings']} 项绑定检验 · "
             f"{at['situations']} 情境 · {at['crosswalk']} 条智慧对照"
         )

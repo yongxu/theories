@@ -49,9 +49,11 @@ def lean_metrics(root: Path = ROOT) -> dict[str, str]:
     run_id = retained.split('/')[-1] if retained else ''
     toolchain = str(v.get('toolchain') or '')
     short_tc = toolchain.split(':')[-1] if ':' in toolchain else toolchain
+    kernel_mods = v.get('kernel_modules') or []
     return {
         'closure_modules': str(closure),
         'core_modules': str(core),
+        'kernel_modules': str(len(kernel_mods)),
         'foundation_modules': str(foundation),
         'instance_modules': str(instance),
         'application_modules': str(application),
@@ -75,10 +77,19 @@ def periphery_metrics(root: Path = ROOT) -> dict[str, str]:
     mods = m.get('modules') or []
     mathlib = sum(1 for x in mods if x.get('mathlib') is True)
     non_mathlib = len(mods) - mathlib
+    l2_continuous = sum(1 for x in mods if x.get('layer') == 'L2-continuous')
+    bridges_domain = sum(1 for x in mods if x.get('layer') == 'bridges-domain')
+    bridges_legacy = sum(1 for x in mods if x.get('layer') == 'bridges-legacy')
+    tc = str(m.get('toolchain') or '')
+    short_tc = tc.split(':')[-1] if ':' in tc else tc
     return {
         'total': str(len(mods)),
         'mathlib': str(mathlib),
         'non_mathlib': str(non_mathlib),
+        'l2_continuous': str(l2_continuous),
+        'bridges_domain': str(bridges_domain),
+        'bridges_legacy': str(bridges_legacy),
+        'toolchain': short_tc,
     }
 
 

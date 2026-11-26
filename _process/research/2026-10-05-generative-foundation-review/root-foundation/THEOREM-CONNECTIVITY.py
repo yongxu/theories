@@ -148,8 +148,9 @@ def dump_constants():
     covered = dumped | set(imports_of(SPINE_DIR / 'Becoming.lean'))
     assert set(cb.SPINE) <= covered, ('the dump does not import every spine module', set(cb.SPINE) - covered)
     sources = {name: index[name][0].read_bytes() for name in order}
-    binary = Path.home() / '.elan/toolchains/leanprover--lean4---v4.29.1/bin/lean'
-    context = [cb.audit_support.TOOLCHAIN, cb.audit_support.digest(binary.read_bytes())]
+    tc = getattr(cb, 'TOOLCHAIN', cb.audit_support.TOOLCHAIN)
+    binary = getattr(cb, 'DEFAULT_LEAN', Path.home() / '.elan/toolchains/leanprover--lean4---v4.30.0-rc2/bin/lean')
+    context = [tc, cb.audit_support.digest(binary.read_bytes())]
     keys = cb.module_keys(context, sources, order)
     with tempfile.TemporaryDirectory(prefix='theorem-connectivity-') as scratch:
         work = Path(scratch)
@@ -168,7 +169,7 @@ def dump_constants():
         (work / DUMP.name).write_text(dump.replace('import Lean\n', 'import Lean\n' + joins, 1))
         out = work / 'dump.jsonl'
         env = {**os.environ, 'LEAN_PATH': str(work), 'THEOREM_CONNECTIVITY_OUT': str(out)}
-        lean = [str(Path.home() / '.elan/bin/lean'), '+' + cb.audit_support.TOOLCHAIN]
+        lean = [str(Path.home() / '.elan/bin/lean'), '+' + tc]
         p = subprocess.run(lean + [DUMP.name], cwd=work, env=env, text=True,
                            stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=cb.TIMEOUT)
         assert p.returncode == 0 and not re.search(r'\berror:', p.stdout), p.stdout

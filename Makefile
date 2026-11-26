@@ -1,4 +1,4 @@
-.PHONY: research-check research-check-strict research-render research-find research-test research-imports research-links research-secrets lean-check lean-check-periphery lean-check-all lean-check-stale gate gate-plan gate-push
+.PHONY: research-check research-check-strict research-render research-find research-test research-imports research-links research-secrets lean-check lean-check-periphery lean-check-all lean-check-stale lean-lake-kernel lean-lake-build gate gate-plan gate-push
 export QUERY
 
 lean-check:
@@ -11,6 +11,12 @@ lean-check-all: lean-check lean-check-periphery
 
 lean-check-stale:
 	python3 -B experiments/integrated-correction/general-framework/generative-basis/lean/check_periphery.py --check-stale
+
+lean-lake-kernel:
+	cd experiments/integrated-correction/general-framework/generative-basis/lean && lake build BecomingKernel
+
+lean-lake-build:
+	cd experiments/integrated-correction/general-framework/generative-basis/lean && lake build
 
 research-check:
 	python3 -B tools/research/research.py secrets

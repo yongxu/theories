@@ -40,6 +40,8 @@ def _sha256(text: str) -> str:
 
 
 def _mod_to_rel_path(mod_name: str) -> str:
+    if mod_name == "GenerativeCore":
+        return "GenerativeCore.lean"
     return "becoming/" + mod_name.replace(".", "/") + ".lean"
 
 
@@ -77,7 +79,11 @@ def _build_synthetic_repo(root: Path, *, post_surgery_clean: bool = True) -> dic
 
     bar1 = next(b for b in spec["freeze_bar"] if b["id"] == "bar_1_six_seam_loop")
     bar2 = next(b for b in spec["freeze_bar"] if b["id"] == "bar_2_subtraction_honesty_surgery")
-    req_core = list(bar1["required_core_modules"])
+    bar3 = next(b for b in spec["freeze_bar"] if b["id"] == "bar_3_three_tier_contracts")
+    tier_a_cfg = bar3.get("tier_a") or {}
+    expected_tc = tier_a_cfg.get("expected_toolchain", "leanprover/lean4:v4.30.0-rc2")
+    req_kernel = list(tier_a_cfg.get("required_kernel_modules") or [])
+    req_core = list(dict.fromkeys(list(bar1["required_core_modules"]) + req_kernel))
 
     rel_to_mod: dict[str, str] = {}
     for mod in req_core:
@@ -138,10 +144,11 @@ def _build_synthetic_repo(root: Path, *, post_surgery_clean: bool = True) -> dic
     market_names = {} if post_surgery_clean else {"Becoming.Coverage.charge": ["charge"]}
     verif = {
         "status": "passed",
-        "utc": "20261125T131745.089463Z",
-        "toolchain": "leanprover/lean4:v4.29.1",
-        "retained_run": "becoming-checks/20261125T131745.089463Z",
+        "utc": "20261126T160016.852947Z",
+        "toolchain": expected_tc,
+        "retained_run": "becoming-checks/20261126T160016.852947Z",
         "core_compiles_from_prelude": True,
+        "kernel_modules": sorted(req_kernel),
         "core_modules": req_core,
         "core_closure": req_core,
         "source_paths": source_paths,
@@ -157,18 +164,34 @@ def _build_synthetic_repo(root: Path, *, post_surgery_clean: bool = True) -> dic
     _write_text(root / producer_rel, f"CORE = {json.dumps(req_core)}\n")
 
     lean_root = (root / spec["paths"]["periphery_manifest"]).parent
+    _write_text(lean_root / "lean-toolchain", expected_tc + "\n")
+    _write_text(lean_root / "becoming/lean-toolchain", expected_tc + "\n")
+    _write_text(lean_root / "lakefile.toml", 'name = "becoming-workspace"\n')
+    _write_json(lean_root / "lake-manifest.json", {"version": "1.1.0", "packages": []})
+    _write_json(
+        lean_root / "lean-architecture.json",
+        {
+            "schema_version": 1,
+            "toolchain": expected_tc,
+            "kernel_modules": sorted(req_kernel),
+        },
+    )
+
     periph_entries = []
     for i in range(18):
         mod = f"PeriphMod{i:02d}"
         src_rel = f"periph_{i:02d}/{mod}.lean"
         rec_rel = f"periph_{i:02d}/{mod.lower()}-verification.json"
+        layer = "L2-continuous" if i < 9 else ("bridges-domain" if i < 16 else "bridges-legacy")
+        pkg = "BecomingMath" if i < 9 else ("BecomingBridges" if i < 16 else "BecomingLegacyBridges")
         src_body = f"-- {mod}\ntheorem ok_{i} : True := trivial\n"
         _write_text(lean_root / src_rel, src_body)
         _write_json(
             lean_root / rec_rel,
             {
                 "status": "passed",
-                "utc": "20261125T132101.151017Z",
+                "utc": "20261126T161000.000000Z",
+                "toolchain": expected_tc,
                 "bridge_module": mod,
                 "modules": [{"module": mod}],
                 "source_paths": {mod: src_rel},
@@ -179,7 +202,9 @@ def _build_synthetic_repo(root: Path, *, post_surgery_clean: bool = True) -> dic
             {
                 "module": mod,
                 "region": "knowing",
-                "toolchain": "leanprover/lean4:v4.30.0-rc2" if i < 16 else "leanprover/lean4:v4.29.1",
+                "layer": layer,
+                "package": pkg,
+                "toolchain": expected_tc,
                 "mathlib": i < 16,
                 "source": src_rel,
                 "receipt": rec_rel,
@@ -187,7 +212,10 @@ def _build_synthetic_repo(root: Path, *, post_surgery_clean: bool = True) -> dic
                 "record": f"rec-{i:02d}",
             }
         )
-    _write_json(root / spec["paths"]["periphery_manifest"], {"version": 1, "modules": periph_entries})
+    _write_json(
+        root / spec["paths"]["periphery_manifest"],
+        {"version": 2, "toolchain": expected_tc, "modules": periph_entries},
+    )
 
     _write_json(
         root / spec["paths"]["coverage_json"],
@@ -425,7 +453,8 @@ class FoundationFreezeVerifierTest(unittest.TestCase):
                 lean_root / rec18,
                 {
                     "status": "passed",
-                    "utc": "20261125T132101.151017Z",
+                    "utc": "20261126T161000.000000Z",
+                    "toolchain": "leanprover/lean4:v4.30.0-rc2",
                     "bridge_module": "PeriphMod18",
                     "modules": [{"module": "PeriphMod18"}],
                     "source_paths": {"PeriphMod18": src18},
@@ -436,6 +465,8 @@ class FoundationFreezeVerifierTest(unittest.TestCase):
                 {
                     "module": "PeriphMod18",
                     "region": "knowing",
+                    "layer": "L2-continuous",
+                    "package": "BecomingMath",
                     "toolchain": "leanprover/lean4:v4.30.0-rc2",
                     "mathlib": True,
                     "source": src18,
@@ -2429,6 +2460,55 @@ class FoundationFreezeVerifierTest(unittest.TestCase):
                 rep_ax = cff.evaluate_freeze(root, strict_post_surgery=False)
                 self.assertFalse(rep_ax["base_invariants_ok"], fn_name)
                 self.assertGreaterEqual(rep_ax["tier_a_core"]["nonempty_authored_axioms_count"], 1, fn_name)
+
+    def test_tamper_split_toolchain_layer_counts_lake_and_kernel_rejected(self) -> None:
+        with tempfile.TemporaryDirectory(prefix="freeze-arch-tamper-") as tmp:
+            root = Path(tmp)
+            spec = _build_synthetic_repo(root, post_surgery_clean=True)
+            manifest_path = root / spec["paths"]["periphery_manifest"]
+            lean_root = manifest_path.parent
+            orig_manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+
+            # 1. Split-toolchain drift on a periphery manifest entry
+            split_m = copy.deepcopy(orig_manifest)
+            split_m["modules"][17]["toolchain"] = "leanprover/lean4:v4.29.1"
+            _write_json(manifest_path, split_m)
+            rep_split = cff.evaluate_freeze(root, strict_post_surgery=False)
+            self.assertFalse(rep_split["base_invariants_ok"])
+            self.assertTrue(any("toolchain" in e for e in rep_split["base_errors"]))
+
+            # 2. Wrong layer distribution (10 L2-continuous, 6 bridges-domain)
+            wrong_layer = copy.deepcopy(orig_manifest)
+            wrong_layer["modules"][9]["layer"] = "L2-continuous"
+            _write_json(manifest_path, wrong_layer)
+            rep_layer = cff.evaluate_freeze(root, strict_post_surgery=False)
+            self.assertFalse(rep_layer["base_invariants_ok"])
+            self.assertTrue(any("layer counts" in e for e in rep_layer["base_errors"]))
+            _write_json(manifest_path, orig_manifest)
+
+            # 3. Missing lakefile.toml
+            lake_path = lean_root / "lakefile.toml"
+            lake_orig = lake_path.read_text(encoding="utf-8")
+            lake_path.unlink()
+            rep_lake = cff.evaluate_freeze(root, strict_post_surgery=False)
+            self.assertFalse(rep_lake["base_invariants_ok"])
+            self.assertTrue(any("lakefile" in e for e in rep_lake["base_errors"]))
+            _write_text(lake_path, lake_orig)
+
+            # 4. Non-closed L0 kernel (kernel module importing downstream L1 module)
+            world_path = lean_root / "becoming/Becoming/World.lean"
+            world_orig = world_path.read_text(encoding="utf-8")
+            world_bad = "import Becoming.MasterSpine\n" + world_orig
+            _write_text(world_path, world_bad)
+            verif_path = root / spec["paths"]["core_verification"]
+            verif_orig = json.loads(verif_path.read_text(encoding="utf-8"))
+            verif_bad = copy.deepcopy(verif_orig)
+            verif_bad["source_sha256"]["Becoming.World"] = _sha256(world_bad)
+            _write_json(verif_path, verif_bad)
+            rep_kern = cff.evaluate_freeze(root, strict_post_surgery=False)
+            self.assertFalse(rep_kern["base_invariants_ok"])
+            self.assertFalse(rep_kern["tier_a_core"]["kernel_closed"])
+            self.assertTrue(any("L0 kernel" in e for e in rep_kern["base_errors"]))
 
 
 if __name__ == "__main__":

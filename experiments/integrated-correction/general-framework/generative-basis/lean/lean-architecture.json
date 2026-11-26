@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "toolchain": "leanprover/lean4:v4.30.0-rc2",
+  "mathlib_revision": "ea11ccc0c5c7c4c562742e918fe2e0b2814a58aa",
+  "lakefile": "lakefile.toml",
+  "lake_manifest": "lake-manifest.json",
+  "manifest": "periphery-manifest.json",
+  "core_receipt": "becoming/becoming-verification.json",
+  "kernel_modules": [
+    "Becoming.CommonResponse",
+    "Becoming.CoreHelpers",
+    "Becoming.Frame",
+    "Becoming.Grammar",
+    "Becoming.GrammarLaws",
+    "Becoming.GrammarMap",
+    "Becoming.PredicateIteration",
+    "Becoming.Prelude",
+    "Becoming.RelSpan",
+    "Becoming.Viability",
+    "Becoming.Witnesses",
+    "Becoming.World",
+    "GenerativeCore"
+  ],
+  "layers": {
+    "L0-kernel": {
+      "package": "BecomingKernel",
+      "lake_libs": ["GenerativeCore", "BecomingKernel"],
+      "mathlib": false,
+      "axiom_policy": "zero-axiom",
+      "freeze_policy": "frozen-interface",
+      "description": "Closed 13-module Init-only kernel (Grammar, World, Frame, RelSpan, Viability) auditable independently of downstream L1 spine modules.",
+      "module_count": 13
+    },
+    "L1-discrete": {
+      "package": "Becoming",
+      "lake_libs": ["GenerativeCore", "RelationalRenewal", "InquirySufficiency", "Becoming"],
+      "mathlib": false,
+      "axiom_policy": "zero-axiom",
+      "freeze_policy": "frozen-v1-spine",
+      "description": "Full 0-axiom Init-only discrete relational spine and instance/application ring (444 closure modules, 423 core).",
+      "closure_count": 444,
+      "core_count": 423
+    },
+    "L2-continuous": {
+      "package": "BecomingMath",
+      "lake_libs": [
+        "FiniteProbKrylov",
+        "AlignmentReals",
+        "RegimeReals",
+        "BecomingReals",
+        "ObservationalFidelity",
+        "SurvivalDistinguishability",
+        "QuantitativeTransfer",
+        "InterfaceBits",
+        "MovingFeatureCone"
+      ],
+      "mathlib": true,
+      "axiom_policy": "standard-mathlib",
+      "freeze_policy": "additive-extension",
+      "description": "Core continuous, probabilistic, Krylov, transfer, and spectral extensions of the theory over Mathlib.",
+      "modules": [
+        "AlignmentReals",
+        "RegimeReals",
+        "BecomingReals",
+        "FiniteProbKrylov",
+        "ObservationalFidelity",
+        "SurvivalDistinguishability",
+        "QuantitativeTransfer",
+        "InterfaceBits",
+        "MovingFeatureCone"
+      ]
+    },
+    "L3-operator": {
+      "package": "BecomingQuantum",
+      "lake_libs": [],
+      "mathlib": true,
+      "axiom_policy": "standard-mathlib",
+      "freeze_policy": "reserved-extension",
+      "description": "Reserved Lake layer for non-commutative operator algebra and quantum channel extensions.",
+      "modules": []
+    },
+    "bridges-domain": {
+      "package": "BecomingBridges",
+      "lake_libs": ["FreeEnergy", "EntropyProduction", "Representation", "SlowingDown"],
+      "mathlib": true,
+      "axiom_policy": "standard-mathlib",
+      "freeze_policy": "additive-bridge",
+      "description": "Applied domain translations (free energy, linear blankets, entropy production, frequency representation, slowing down).",
+      "modules": [
+        "FreeEnergyReals",
+        "ExpectedFreeEnergyReals",
+        "CellsUnderNoise",
+        "LinearBlankets",
+        "EntropyProduction",
+        "Representation",
+        "SlowingDown"
+      ]
+    },
+    "bridges-legacy": {
+      "package": "BecomingLegacyBridges",
+      "lake_libs": ["ScientificInquiryNecessity", "SupportNecessity", "FallibleInquiry", "RenewalBridge"],
+      "mathlib": false,
+      "axiom_policy": "constructive-or-zero-axiom",
+      "freeze_policy": "frozen-compatibility",
+      "description": "Compatibility bridges tying pre-spine October modules into the current Becoming spine.",
+      "modules": [
+        "Becoming.FallibleInquiry",
+        "RenewalBridge"
+      ]
+    }
+  }
+}

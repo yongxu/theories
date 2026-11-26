@@ -64,7 +64,8 @@ def main():
     sources = {name: index[name][0].read_bytes() for name in order}
     # The checker's Lean: `LEAN`, `elan which lean` in the package folder, or the default path.
     command, binary, _ = cb.resolve_lean()
-    context = [cb.audit_support.TOOLCHAIN, cb.audit_support.digest(binary.read_bytes())]
+    tc = getattr(cb, "TOOLCHAIN", cb.audit_support.TOOLCHAIN)
+    context = [tc, cb.audit_support.digest(binary.read_bytes())]
     keys = cb.module_keys(context, sources, order)
     build = tree / ".build"
     origin = {"utc": datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S.%fZ"),

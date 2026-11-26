@@ -5,11 +5,14 @@
   "authorship": "AI-written",
   "created_utc": "2026-11-25",
   "baseline_commit": "9a8adf4ec",
-  "core_receipt_utc": "20261125T164925.655117Z",
+  "core_receipt_utc": "20261126T160016.852947Z",
   "paths": {
     "charter_markdown": "_process/FOUNDATION-FREEZE-v1.md",
     "core_verification": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
     "periphery_manifest": "experiments/integrated-correction/general-framework/generative-basis/lean/periphery-manifest.json",
+    "lean_architecture": "experiments/integrated-correction/general-framework/generative-basis/lean/lean-architecture.json",
+    "lakefile": "experiments/integrated-correction/general-framework/generative-basis/lean/lakefile.toml",
+    "lean_toolchain": "experiments/integrated-correction/general-framework/generative-basis/lean/lean-toolchain",
     "coverage_json": "theories/becoming/results/completion/COVERAGE.json",
     "completion_md": "theories/becoming/results/completion/COMPLETION.md",
     "method_chapter": "theories/becoming/chapters/08-METHOD.md",
@@ -131,14 +134,35 @@
         "require_status_passed": true,
         "require_core_compiles_from_prelude": true,
         "max_nonempty_authored_axioms": 0,
-        "expected_toolchain": "leanprover/lean4:v4.29.1",
+        "expected_toolchain": "leanprover/lean4:v4.30.0-rc2",
+        "required_kernel_modules": [
+          "Becoming.CommonResponse",
+          "Becoming.CoreHelpers",
+          "Becoming.Frame",
+          "Becoming.Grammar",
+          "Becoming.GrammarLaws",
+          "Becoming.GrammarMap",
+          "Becoming.PredicateIteration",
+          "Becoming.Prelude",
+          "Becoming.RelSpan",
+          "Becoming.Viability",
+          "Becoming.Witnesses",
+          "Becoming.World",
+          "GenerativeCore"
+        ],
         "producer_script": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/check_becoming.py"
       },
       "tier_b": {
         "expected_entries": 18,
         "max_stale_entries": 0,
         "expected_mathlib_entries": 16,
-        "expected_non_mathlib_entries": 2
+        "expected_non_mathlib_entries": 2,
+        "require_unified_toolchain": true,
+        "expected_layers": {
+          "L2-continuous": 9,
+          "bridges-domain": 7,
+          "bridges-legacy": 2
+        }
       },
       "tier_c": {
         "runtime_dir": "experiments/guarded-alignment-runtime",

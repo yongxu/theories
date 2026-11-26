@@ -582,9 +582,10 @@ def lean_check(query, modules):
         index = cb.module_index()
         order = cb.closure(index)
         sources = {name: index[name][0].read_bytes() for name in order}
-        binary = getattr(cb, 'DEFAULT_LEAN', Path.home() / '.elan/toolchains/leanprover--lean4---v4.29.1/bin/lean')
-        keys = cb.module_keys([cb.audit_support.TOOLCHAIN, cb.audit_support.digest(Path(binary).read_bytes())], sources, order)
-        info = {'toolchain': cb.audit_support.TOOLCHAIN,
+        tc = getattr(cb, 'TOOLCHAIN', cb.audit_support.TOOLCHAIN)
+        binary = getattr(cb, 'DEFAULT_LEAN', Path.home() / '.elan/toolchains/leanprover--lean4---v4.30.0-rc2/bin/lean')
+        keys = cb.module_keys([tc, cb.audit_support.digest(Path(binary).read_bytes())], sources, order)
+        info = {'toolchain': tc,
                 'modules_sha256': hashlib.sha256(json.dumps(keys, sort_keys=True).encode()).hexdigest(),
                 'check_sha256': hashlib.sha256(CHECK.read_bytes()).hexdigest()}
     except Exception as e:  # a missing binary, source or checker: the entries it would check are unverified with this
@@ -602,7 +603,7 @@ def lean_check(query, modules):
             return None, {**info, 'ran': False, 'reason': 'not in the cache for the current sources: ' + ', '.join(missing[:5])}
         imports = list(dict.fromkeys(['Becoming', *getattr(cb, 'PERIPHERY_JOINS', []), *(m for m in modules if m in order)]))
         try:
-            out = run_check(work, imports, query, [str(Path.home() / '.elan/bin/lean'), '+' + cb.audit_support.TOOLCHAIN], cb.TIMEOUT)
+            out = run_check(work, imports, query, [str(Path.home() / '.elan/bin/lean'), '+' + tc], cb.TIMEOUT)
         except subprocess.TimeoutExpired:
             return None, {**info, 'ran': False, 'reason': f'Lean timed out after {cb.TIMEOUT} s'}
         except (RuntimeError, OSError, subprocess.SubprocessError, ValueError) as e:

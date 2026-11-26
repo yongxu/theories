@@ -735,10 +735,16 @@ def check_tier_a_core(
     if tier_a_cfg.get("require_core_compiles_from_prelude", True) and prelude_ok is not True:
         base_errors.append(f"Tier A core_compiles_from_prelude is {prelude_ok!r}, expected True")
 
-    expected_toolchain = tier_a_cfg.get("expected_toolchain", "leanprover/lean4:v4.29.1")
+    expected_toolchain = tier_a_cfg.get("expected_toolchain", "leanprover/lean4:v4.30.0-rc2")
     toolchain = data.get("toolchain")
     if expected_toolchain and toolchain != expected_toolchain:
         base_errors.append(f"Tier A toolchain is {toolchain!r}, expected {expected_toolchain!r}")
+
+    req_kernel = tier_a_cfg.get("required_kernel_modules") or []
+    receipt_kernel = data.get("kernel_modules")
+    if req_kernel:
+        if not isinstance(receipt_kernel, list) or sorted(str(x) for x in receipt_kernel) != sorted(str(x) for x in req_kernel):
+            base_errors.append("Tier A becoming-verification.json kernel_modules != required_kernel_modules")
 
     core_modules = data.get("core_modules")
     if not isinstance(core_modules, list) or not core_modules:
@@ -878,6 +884,23 @@ def check_tier_a_core(
         stripped_cache,
     )
 
+    kernel_closed = True
+    if req_kernel:
+        req_kernel_set = {str(m) for m in req_kernel}
+        live_kernel_closure = _compute_live_import_closure(
+            lean_root,
+            req_kernel_set,
+            source_paths if isinstance(source_paths, dict) else None,
+            byte_sha_cache,
+            stripped_cache,
+        )
+        if live_kernel_closure != req_kernel_set:
+            kernel_closed = False
+            extra_k = sorted(live_kernel_closure - req_kernel_set)
+            base_errors.append(
+                f"Tier A L0 kernel is not closed under imports (extra={extra_k[:5]})"
+            )
+
     if closure_set != live_bfs_closure:
         missing_bfs = sorted(live_bfs_closure - closure_set)
         extra_bfs = sorted(closure_set - live_bfs_closure)
@@ -977,6 +1000,8 @@ def check_tier_a_core(
         "toolchain": toolchain,
         "retained_run": data.get("retained_run"),
         "core_compiles_from_prelude": prelude_ok,
+        "kernel_module_count": len(receipt_kernel) if isinstance(receipt_kernel, list) else 0,
+        "kernel_closed": kernel_closed,
         "core_module_count": len(core_set),
         "producer_core_count": len(producer_core_set) if producer_core_set is not None else None,
         "closure_module_count": len(closure_set),
@@ -1020,11 +1045,20 @@ def check_tier_b_periphery(
         }
 
     bar3 = _find_bar(spec, "bar_3_three_tier_contracts")
+    tier_a_cfg = bar3.get("tier_a") if isinstance(bar3.get("tier_a"), dict) else {}
     tier_b_cfg = bar3.get("tier_b") if isinstance(bar3.get("tier_b"), dict) else {}
     expected_exact = int(tier_b_cfg.get("expected_entries", tier_b_cfg.get("expected_min_entries", 18)))
     max_stale = int(tier_b_cfg.get("max_stale_entries", 0))
     expected_mathlib = tier_b_cfg.get("expected_mathlib_entries", 16)
     expected_non_mathlib = tier_b_cfg.get("expected_non_mathlib_entries", 2)
+    require_unified_tc = bool(tier_b_cfg.get("require_unified_toolchain", False))
+    expected_tc = tier_a_cfg.get("expected_toolchain", "leanprover/lean4:v4.30.0-rc2")
+    expected_layers = tier_b_cfg.get("expected_layers") if isinstance(tier_b_cfg.get("expected_layers"), dict) else None
+
+    if require_unified_tc and data.get("toolchain") != expected_tc:
+        base_errors.append(
+            f"Tier B periphery-manifest.json toolchain is {data.get('toolchain')!r}, expected {expected_tc!r}"
+        )
 
     entries = data.get("modules")
     if not isinstance(entries, list):
@@ -1050,6 +1084,7 @@ def check_tier_b_periphery(
     seen_receipts: set[str] = set()
     mathlib_count = 0
     non_mathlib_count = 0
+    layer_counts: dict[str, int] = {}
 
     for entry in entries:
         if not isinstance(entry, dict):
@@ -1071,6 +1106,18 @@ def check_tier_b_periphery(
             non_mathlib_count += 1
         else:
             base_errors.append(f"Tier B periphery manifest module {mod_name} missing boolean 'mathlib' flag")
+
+        layer_name = entry.get("layer")
+        if isinstance(layer_name, str) and layer_name:
+            layer_counts[layer_name] = layer_counts.get(layer_name, 0) + 1
+        elif expected_layers is not None:
+            base_errors.append(f"Tier B periphery manifest module {mod_name} missing 'layer' string")
+
+        entry_tc = entry.get("toolchain")
+        if require_unified_tc and entry_tc != expected_tc:
+            base_errors.append(
+                f"Tier B periphery manifest module {mod_name} toolchain is {entry_tc!r}, expected {expected_tc!r}"
+            )
 
         receipt_rel = entry.get("receipt")
         own_rel = entry.get("source")
@@ -1109,6 +1156,8 @@ def check_tier_b_periphery(
                     utc = rdata.get("utc")
                     if status != "passed":
                         problems.append(f"status={status!r}")
+                    if require_unified_tc and rdata.get("toolchain") != expected_tc:
+                        problems.append(f"receipt toolchain={rdata.get('toolchain')!r} != {expected_tc!r}")
                     if rdata.get("bridge_module") != mod_name:
                         problems.append(
                             f"receipt bridge_module={rdata.get('bridge_module')!r} != {mod_name!r}"
@@ -1177,6 +1226,13 @@ def check_tier_b_periphery(
             f"Tier B periphery has {len(stale_modules)} stale/failing module(s): {stale_modules}"
         )
 
+    if expected_layers is not None:
+        exp_norm = {str(k): int(v) for k, v in expected_layers.items()}
+        if layer_counts != exp_norm:
+            base_errors.append(
+                f"Tier B layer counts {layer_counts} != expected {exp_norm}"
+            )
+
     return {
         "path": manifest_rel,
         "present": True,
@@ -1185,10 +1241,66 @@ def check_tier_b_periphery(
         "duplicate_modules": duplicate_modules,
         "mathlib_count": mathlib_count,
         "non_mathlib_count": non_mathlib_count,
+        "layer_counts": layer_counts,
         "stale_count": len(stale_modules),
         "stale": stale_modules,
         "modules": audits,
     }
+
+
+def check_lake_workspace(
+    repo_root: Path,
+    spec: dict[str, Any],
+    base_errors: list[str],
+) -> dict[str, Any]:
+    """Validate unified single-toolchain Lake workspace and lean-architecture.json."""
+    paths_cfg = spec.get("paths") if isinstance(spec.get("paths"), dict) else {}
+    bar3 = _find_bar(spec, "bar_3_three_tier_contracts")
+    tier_a_cfg = bar3.get("tier_a") if isinstance(bar3.get("tier_a"), dict) else {}
+    expected_tc = tier_a_cfg.get("expected_toolchain", "leanprover/lean4:v4.30.0-rc2")
+
+    tc_rel = paths_cfg.get("lean_toolchain")
+    lake_rel = paths_cfg.get("lakefile")
+    arch_rel = paths_cfg.get("lean_architecture")
+    if not (tc_rel or lake_rel or arch_rel):
+        return {"checked": False}
+
+    present: dict[str, bool] = {}
+    for key, rel in (("lean_toolchain", tc_rel), ("lakefile", lake_rel), ("lean_architecture", arch_rel)):
+        if isinstance(rel, str) and rel:
+            p = repo_root / rel
+            present[key] = p.is_file()
+            if not p.is_file():
+                base_errors.append(f"Lake workspace missing {key}: {rel}")
+
+    if isinstance(tc_rel, str) and tc_rel and (repo_root / tc_rel).is_file():
+        tc_val = (repo_root / tc_rel).read_text(encoding="utf-8").strip()
+        if tc_val != expected_tc:
+            base_errors.append(f"Workspace lean-toolchain is {tc_val!r}, expected {expected_tc!r}")
+        becoming_tc = (repo_root / tc_rel).parent / "becoming/lean-toolchain"
+        if becoming_tc.is_file():
+            b_val = becoming_tc.read_text(encoding="utf-8").strip()
+            if b_val != expected_tc:
+                base_errors.append(f"becoming/lean-toolchain is {b_val!r}, expected {expected_tc!r}")
+        lake_manifest = (repo_root / tc_rel).parent / "lake-manifest.json"
+        present["lake_manifest"] = lake_manifest.is_file()
+        if not lake_manifest.is_file():
+            base_errors.append(f"Lake workspace missing lake-manifest.json beside {tc_rel}")
+
+    if isinstance(arch_rel, str) and arch_rel and (repo_root / arch_rel).is_file():
+        arch = _load_json(repo_root / arch_rel, "lean-architecture.json", base_errors)
+        if isinstance(arch, dict):
+            if arch.get("toolchain") != expected_tc:
+                base_errors.append(
+                    f"lean-architecture.json toolchain is {arch.get('toolchain')!r}, expected {expected_tc!r}"
+                )
+            req_k = tier_a_cfg.get("required_kernel_modules")
+            if isinstance(req_k, list) and req_k:
+                arch_k = arch.get("kernel_modules")
+                if not isinstance(arch_k, list) or sorted(str(x) for x in arch_k) != sorted(str(x) for x in req_k):
+                    base_errors.append("lean-architecture.json kernel_modules != required_kernel_modules")
+
+    return {"checked": True, "present": present, "expected_toolchain": expected_tc}
 
 
 def check_tier_c_paths(
@@ -2297,6 +2409,7 @@ def evaluate_freeze(
     open_frontier_report = check_spec_and_open_frontier(repo_root, spec, base_errors)
     tier_a_report, decls_by_module = check_tier_a_core(repo_root, spec, base_errors, post_surgery_gaps)
     tier_b_report = check_tier_b_periphery(repo_root, spec, base_errors)
+    lake_report = check_lake_workspace(repo_root, spec, base_errors)
     tier_c_report = check_tier_c_paths(repo_root, spec, base_errors)
     completion_report = check_completion(repo_root, spec, base_errors)
     flagship_report = scan_flagship_lean_files(
@@ -2317,6 +2430,7 @@ def evaluate_freeze(
         "post_surgery_gaps": post_surgery_gaps,
         "tier_a_core": tier_a_report,
         "tier_b_periphery": tier_b_report,
+        "lake_workspace": lake_report,
         "tier_c": tier_c_report,
         "completion": completion_report,
         "open_frontier": open_frontier_report,

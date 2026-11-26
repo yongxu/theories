@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
-"""Unified manifest driver and staleness auditor for active Becoming periphery Lean modules.
+"""Unified manifest driver, layer auditor, and staleness checker for active Becoming modules.
 
 Reads `periphery-manifest.json` beside this script. Supports:
-  --all           Run every periphery checker listed in the manifest sequentially.
+  --all           Run every active module checker listed in the manifest sequentially.
   --module NAME   Run only the named module(s) (repeatable).
+  --layer LAYER   Run only modules in the named layer (L2-continuous, bridges-domain, bridges-legacy).
   --stale-only    Run only modules whose receipt is missing, non-passed, or stale on any source/dep.
-  --check-stale   Read-only audit of all manifest receipts against live file SHA-256 digests;
-                  exits 0 iff every active periphery receipt is `passed` with 0 stale sources/deps.
+  --check-stale   Read-only audit of all manifest receipts against live file SHA-256 digests and
+                  unified workspace toolchain; exits 0 iff every active receipt is `passed` with 0 stale.
 """
 from __future__ import annotations
 
@@ -21,17 +22,28 @@ import sys
 sys.dont_write_bytecode = True
 LEAN_ROOT = Path(__file__).resolve().parent
 MANIFEST = LEAN_ROOT / "periphery-manifest.json"
+TOOLCHAIN_FILE = LEAN_ROOT / "lean-toolchain"
 
 
 def sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def audit_entry(entry: dict) -> dict:
+def expected_workspace_toolchain(manifest: dict) -> str | None:
+    if TOOLCHAIN_FILE.is_file():
+        return TOOLCHAIN_FILE.read_text(encoding="utf-8").strip()
+    tc = manifest.get("toolchain")
+    return tc if isinstance(tc, str) and tc else None
+
+
+def audit_entry(entry: dict, workspace_toolchain: str | None = None) -> dict:
     receipt_path = LEAN_ROOT / entry["receipt"]
     problems = []
     status = None
     utc = None
+    entry_tc = entry.get("toolchain")
+    if workspace_toolchain and entry_tc != workspace_toolchain:
+        problems.append(f"manifest toolchain {entry_tc!r} != workspace {workspace_toolchain!r}")
     if not receipt_path.is_file():
         problems.append("missing receipt")
     else:
@@ -40,6 +52,9 @@ def audit_entry(entry: dict) -> dict:
         utc = data.get("utc")
         if status != "passed":
             problems.append(f"status={status!r}")
+        receipt_tc = data.get("toolchain")
+        if entry_tc and receipt_tc != entry_tc:
+            problems.append(f"receipt toolchain {receipt_tc!r} != manifest {entry_tc!r}")
         expected_hashes = data.get("source_sha256") or {}
         source_paths = data.get("source_paths") or {}
         own_rel = entry["source"]
@@ -54,6 +69,9 @@ def audit_entry(entry: dict) -> dict:
                 problems.append(f"stale {kind}: {rel}")
     return {
         "module": entry["module"],
+        "layer": entry.get("layer"),
+        "package": entry.get("package"),
+        "toolchain": entry_tc,
         "receipt": entry["receipt"],
         "status": status,
         "utc": utc,
@@ -62,11 +80,20 @@ def audit_entry(entry: dict) -> dict:
     }
 
 
+def layer_counts(entries: list[dict]) -> dict[str, int]:
+    counts: dict[str, int] = {}
+    for e in entries:
+        layer = e.get("layer") or "unclassified"
+        counts[layer] = counts.get(layer, 0) + 1
+    return counts
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--all", action="store_true", help="Run all active periphery checkers")
     mode.add_argument("--module", action="append", default=[], help="Run named periphery module(s)")
+    mode.add_argument("--layer", action="append", default=[], help="Run modules in named layer(s)")
     mode.add_argument("--stale-only", action="store_true", help="Run only stale/missing checkers")
     mode.add_argument("--check-stale", action="store_true", help="Read-only audit of all receipts")
     args = parser.parse_args()
@@ -74,11 +101,20 @@ def main() -> int:
     manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
     entries = manifest["modules"]
     by_name = {e["module"]: e for e in entries}
+    known_layers = sorted({e.get("layer") for e in entries if e.get("layer")})
+    ws_tc = expected_workspace_toolchain(manifest)
 
     if args.check_stale:
-        audits = [audit_entry(e) for e in entries]
+        audits = [audit_entry(e, ws_tc) for e in entries]
         stale = [a["module"] for a in audits if a["stale"]]
-        print(json.dumps({"total": len(audits), "stale_count": len(stale), "stale": stale, "modules": audits}, indent=2))
+        print(json.dumps({
+            "toolchain": ws_tc,
+            "total": len(audits),
+            "layers": layer_counts(entries),
+            "stale_count": len(stale),
+            "stale": stale,
+            "modules": audits,
+        }, indent=2))
         return 0 if not stale else 1
 
     if args.all:
@@ -89,8 +125,15 @@ def main() -> int:
             print(json.dumps({"error": f"Unknown periphery module(s): {unknown}", "known": list(by_name)}), file=sys.stderr)
             return 2
         targets = [by_name[m] for m in args.module]
+    elif args.layer:
+        unknown_layers = [l for l in args.layer if l not in known_layers]
+        if unknown_layers:
+            print(json.dumps({"error": f"Unknown layer(s): {unknown_layers}", "known": known_layers}), file=sys.stderr)
+            return 2
+        wanted = set(args.layer)
+        targets = [e for e in entries if e.get("layer") in wanted]
     else:
-        targets = [e for e in entries if audit_entry(e)["stale"]]
+        targets = [e for e in entries if audit_entry(e, ws_tc)["stale"]]
 
     results = []
     failed = []
@@ -101,14 +144,21 @@ def main() -> int:
                               stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
         last_line = proc.stdout.strip().splitlines()[-1] if proc.stdout.strip() else ""
         ok = proc.returncode == 0
-        results.append({"module": e["module"], "checker": e["checker"], "returncode": proc.returncode, "output": last_line})
+        results.append({
+            "module": e["module"],
+            "layer": e.get("layer"),
+            "checker": e["checker"],
+            "returncode": proc.returncode,
+            "output": last_line,
+        })
         if not ok:
             failed.append(e["module"])
             print(proc.stdout, file=sys.stderr)
 
-    post_audits = [audit_entry(e) for e in entries]
+    post_audits = [audit_entry(e, ws_tc) for e in entries]
     stale_after = [a["module"] for a in post_audits if a["stale"]]
     print(json.dumps({
+        "toolchain": ws_tc,
         "ran": [r["module"] for r in results],
         "failed": failed,
         "stale_after_count": len(stale_after),

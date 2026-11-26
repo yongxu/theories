@@ -93,6 +93,22 @@ import check as audit_support  # noqa: E402
 # The foundation the core builds on: three modules, checked with the core and not counted in it, in
 # no layer (08 §3).
 FOUNDATION = ["GenerativeCore", "InquirySufficiency", "RelationalRenewal"]
+# L0 closed relational kernel (13 Init-only modules: Grammar, World, Frame, RelSpan, Viability).
+KERNEL = [
+    "GenerativeCore",
+    "Becoming.Prelude",
+    "Becoming.CoreHelpers",
+    "Becoming.Grammar",
+    "Becoming.GrammarMap",
+    "Becoming.GrammarLaws",
+    "Becoming.Frame",
+    "Becoming.World",
+    "Becoming.Witnesses",
+    "Becoming.CommonResponse",
+    "Becoming.PredicateIteration",
+    "Becoming.RelSpan",
+    "Becoming.Viability",
+]
 # The core: the root `Becoming` and its three layers. L0 is the base, `Becoming.World` (the one
 # unfolding's records, a world being a run of the frame) with every module of the package it
 # imports; then L1 and L2. With the foundation's `import Std` removed, the core compiles from the
@@ -4183,11 +4199,18 @@ ARCHIVE = re.compile(r"(-checks|-runs|-history|-development|verification.*)$"
 
 def module_index():
     index = {}
-    for path in LEAN_ROOT.rglob("*.lean"):
-        if any(ARCHIVE.search(part) for part in path.relative_to(LEAN_ROOT).parts[:-1]):
-            continue
-        name = ".".join(path.relative_to(HERE).with_suffix("").parts) if HERE in path.parents else path.stem
-        index.setdefault(name, []).append(path)
+    for root, dirs, files in os.walk(LEAN_ROOT):
+        root_path = Path(root)
+        dirs[:] = sorted(
+            d for d in dirs
+            if not d.startswith(".") and d != "__pycache__" and not ARCHIVE.search(d)
+        )
+        for fname in sorted(files):
+            if not fname.endswith(".lean"):
+                continue
+            path = root_path / fname
+            name = ".".join(path.relative_to(HERE).with_suffix("").parts) if HERE in path.parents else path.stem
+            index.setdefault(name, []).append(path)
     return index
 
 
@@ -4676,19 +4699,33 @@ def passed_receipts(exclude=(RECEIPT, RETAINED)):
     and run folders left out: by default this checker's own."""
     exclude = [Path(p).resolve() for p in exclude]
     receipts = []
-    for path in LEAN_ROOT.rglob("*.json"):
-        resolved = path.resolve()
-        if any(resolved == p or p in resolved.parents for p in exclude):
-            continue
-        text = path.read_text(errors="replace")
-        if '"passed"' not in text:
-            continue
-        try:
-            data = json.loads(text)
-        except ValueError:
-            continue
-        if isinstance(data, dict) and (data.get("status") == "passed" or data.get("passed") is True):
-            receipts.append((str(path.relative_to(LEAN_ROOT)), data))
+    for root, dirs, files in os.walk(LEAN_ROOT):
+        root_path = Path(root)
+        kept_dirs = []
+        for d in sorted(dirs):
+            if d in {".lake", ".git", "__pycache__"} or d.startswith("."):
+                continue
+            resolved_dir = (root_path / d).resolve()
+            if any(resolved_dir == p or p in resolved_dir.parents for p in exclude):
+                continue
+            kept_dirs.append(d)
+        dirs[:] = kept_dirs
+        for fname in sorted(files):
+            if not fname.endswith(".json"):
+                continue
+            path = root_path / fname
+            resolved = path.resolve()
+            if any(resolved == p or p in resolved.parents for p in exclude):
+                continue
+            text = path.read_text(errors="replace")
+            if '"passed"' not in text:
+                continue
+            try:
+                data = json.loads(text)
+            except ValueError:
+                continue
+            if isinstance(data, dict) and (data.get("status") == "passed" or data.get("passed") is True):
+                receipts.append((str(path.relative_to(LEAN_ROOT)), data))
     return receipts
 
 
@@ -4784,13 +4821,16 @@ def receipts_for(name, path, digest, receipts):
 
 # The Lean binary: `LEAN` if set; else `elan which lean` run in this folder, whose
 # `lean-toolchain` names the toolchain; else elan's default toolchain path.
-DEFAULT_LEAN = Path.home() / ".elan/toolchains/leanprover--lean4---v4.29.1/bin/lean"
+_TC_FILE = LEAN_ROOT / "lean-toolchain"
+TOOLCHAIN = _TC_FILE.read_text(encoding="utf-8").strip() if _TC_FILE.is_file() else "leanprover/lean4:v4.30.0-rc2"
+_TC_DIR = TOOLCHAIN.replace("/", "--").replace(":", "---")
+DEFAULT_LEAN = Path.home() / ".elan/toolchains" / _TC_DIR / "bin/lean"
 
 
 def resolve_lean(folder=HERE, toolchain=None, default=DEFAULT_LEAN):
     """The command that runs Lean, the binary it runs and how it was found. The binary's
     sha256, not its path, enters the step keys, so each way finds the same cached steps."""
-    toolchain = toolchain or audit_support.TOOLCHAIN
+    toolchain = toolchain or TOOLCHAIN
     given = os.environ.get("LEAN")
     if given:
         binary = Path(given).expanduser().resolve()
@@ -5004,9 +5044,10 @@ def main():
     for name, data in copied.items():
         (retained / name).write_bytes(data)
     receipt = {
-        "status": "checking", "utc": stamp, "toolchain": audit_support.TOOLCHAIN,
+        "status": "checking", "utc": stamp, "toolchain": TOOLCHAIN,
         "retained_run": shown(retained),
         "spine_modules": SPINE,
+        "kernel_modules": sorted(KERNEL),
         "core_modules": CORE, "foundation_modules": FOUNDATION, "bridge_modules": BRIDGE,
         "instance_modules": INSTANCES, "application_modules": APPLICATIONS,
         "periphery_join_modules": PERIPHERY_JOINS,
@@ -5025,6 +5066,8 @@ def main():
     steps = receipt["lean_steps"] = {"cache": str(CACHE), "fresh": FRESH, "ran": [], "reused": {}, "keys": {},
                                      "seconds": {}}
     try:
+        kernel_closure = closure(index, KERNEL)
+        assert sorted(kernel_closure) == sorted(KERNEL), ("L0 kernel imports outside KERNEL", kernel_closure)
         assert sorted(core_closure) == sorted(PURE), ("core imports outside the core", core_closure)
         assert not set(CORE) & set(RING) and len(set(RING)) == len(RING), ("ring lists overlap", sorted(set(CORE) & set(RING)))
         assert not ring_direction(index), ("import against the ring's direction", ring_direction(index))
@@ -5063,7 +5106,7 @@ def main():
         command, binary, found_by = resolve_lean()
         receipt["lean_binary_sha256"] = audit_support.digest(binary.read_bytes())
         receipt["lean_resolution"] = found_by
-        context = [audit_support.TOOLCHAIN, receipt["lean_binary_sha256"]]
+        context = [TOOLCHAIN, receipt["lean_binary_sha256"]]
         keys = module_keys(context, sources, order)
         origin = {"utc": stamp, "retained": str(retained)}
         records = []
@@ -5087,7 +5130,7 @@ def main():
 
             started = time.perf_counter()
             receipt["lean_version"] = run(Step("version", [], ["--version"], "version.log", "", None, [], None, None)).strip()
-            assert "version 4.29.1" in receipt["lean_version"]
+            assert f"version {TOOLCHAIN.split(':')[-1].lstrip('v')}" in receipt["lean_version"]
             # Constants Lean generates are not source declarations; audit them as well, and the
             # bridge's own constants by the same driver: its imports may use axioms.
             extra = [("environment", "EnvironmentAudit.lean", ENVIRONMENT_AUDIT.format(

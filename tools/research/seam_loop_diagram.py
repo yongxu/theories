@@ -299,7 +299,7 @@ SPEC = {
         'title': 'Cross-Seam Unification Loop — Becoming.SeamLoop (0 Axioms)',
         'subtitle': 'Five checked bridges on one indistinguishability bus, joined to the same-plant 6-unit closed-loop witness',
         'desc': (
-            'Two-part diagram of Becoming.SeamLoop (0 axioms, Lean v4.29.1): '
+            'Two-part diagram of Becoming.SeamLoop (0 axioms, Lean v4.30.0-rc2): '
             'Top half shows the common indistinguishability bus agree_refutes_factorizing_cert connecting five checked bridges: '
             '(1) one-way causal cone blocking upstream monitors given a premise-satisfying comparison run; '
             '(2) residual detection triggering gated epoch upgrade via RelSpan.mapTrace at step 2 vs silent breach at step 7; '
@@ -407,7 +407,7 @@ SPEC = {
         'title': '跨缝统一闭环 —— Becoming.SeamLoop（0 公理）',
         'subtitle': '一条不可区分总线串联五座核验桥梁，并接同厂 6 单位储备闭环见证',
         'desc': (
-            'Becoming.SeamLoop（0 公理，Lean v4.29.1）双层结构图：'
+            'Becoming.SeamLoop（0 公理，Lean v4.30.0-rc2）双层结构图：'
             '上半部分展示公共不可区分总线 agree_refutes_factorizing_cert 连接的五座核验桥梁：'
             '(1) 给定合规对照轨，单向因果锥阻塞任意可靠上游监视器；'
             '(2) 残差检测经 RelSpan.mapTrace 触发门控跨代升级（t=2 触发对静默 t=7 破底）；'
