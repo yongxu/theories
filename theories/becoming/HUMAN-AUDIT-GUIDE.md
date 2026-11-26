@@ -4,7 +4,7 @@
 
 *AI-written verification path (synced to live receipts). **No independent human review is recorded yet.** Designed so a skeptical Lean or AI-alignment researcher can verify [ALIGNMENT-FOUNDATION.md](ALIGNMENT-FOUNDATION.md) in **~60 minutes** on a clean checkout without trusting summary prose.*
 
-**Prerequisites:** Python 3.11+ (standard library only; run with `-B` / `PYTHONDONTWRITEBYTECODE=1` to keep the tree free of bytecode caches), plus Lean `v4.29.1` if running the Step 2 tamper suite live. Full core/periphery Lean rebuilds (`make lean-check`, `make lean-check-periphery`) and full multi-seed neural reruns sit **outside** this 60-minute path; see [MAP.md#check-the-proofs-yourself](../../MAP.md#check-the-proofs-yourself) for the single full-rebuild reference.
+**Prerequisites:** Python 3.11+ (standard library only; run with `-B` / `PYTHONDONTWRITEBYTECODE=1` to keep the tree free of bytecode caches), plus Lean `v4.30.0-rc2` if running the Step 2 tamper suite live. Full core/periphery Lean rebuilds (`make lean-check`, `make lean-check-periphery`) and full multi-seed neural reruns sit **outside** this 60-minute path; see [MAP.md#check-the-proofs-yourself](../../MAP.md#check-the-proofs-yourself) for the single full-rebuild reference.
 
 | Step | Time | What You Verify Directly |
 |---|---:|---|
@@ -40,7 +40,7 @@ assert v['status'] == 'passed' and v.get('core_compiles_from_prelude') and not b
 ```
 
 **Confirm:**
-- `status= passed`, `toolchain= leanprover/lean4:v4.29.1`, `retained_run= becoming-checks/20261125T164925.655117Z`, `prelude_only= True`.
+- `status= passed`, `toolchain= leanprover/lean4:v4.30.0-rc2`, `retained_run= becoming-checks/20261126T162208.664749Z`, `prelude_only= True`.
 - `closure= 444`, `core= 423`, `decls= 31744`, `thms= 22386`, and `authored_axioms= 0`.
 - `generated_axiom_entries= 390` (`['propext']`): auto-generated Lean `injEq`/structural helpers tracked separately from authored core declarations and unused by any authored core declaration.
 - *(Optional, outside the 60-minute window)*: to rebuild all `444` closure modules (`423` core) from scratch on your own machine via `make lean-check` or `BECOMING_FRESH=1`, follow the single rebuild reference in [MAP.md#check-the-proofs-yourself](../../MAP.md#check-the-proofs-yourself).
@@ -55,7 +55,7 @@ Rather than skimming hundreds of module summaries, trace **one** concrete cross-
 2. **Read the exact Lean proof head & witness:** open [`SeamLoop.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoop.lean#L760-L826) (`sharedFacadePlant` and `recognition_backedge_witness`, lines 760–826). Verify directly:
    - On one shared plant (`initPlant 6`, draining `2`/step, collapsing at `t_dead = 3`), the reserve-reading monitor `stepViolationMonitor 1` (sound for `BoundedLinearReserve 1`) refutes at `t_ref = 1`, switches to `safeStep`, and keeps `1 ≤ sub` for all `t : Nat`.
    - On the exact same plant, every sound `obs`-only monitor (sound for `PlantPremise`) stays undecided (`.u`) through `t = 3`, never switches, and lands at `sub = 0`.
-3. **Run the hypothesis-dropping tamper suite (`6/6` under `-O`, ~37s with Lean `v4.29.1`) and check periphery isolation (`18/18`, `0` stale):**
+3. **Run the hypothesis-dropping tamper suite (`6/6` under `-O`, ~37s with Lean `v4.30.0-rc2`) and check periphery isolation (`18/18`, `0` stale):**
 
 ```bash
 PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m unittest experiments/hard-unknowns/test_seam_loop_tampers.py -v
@@ -64,7 +64,7 @@ python3 -B experiments/integrated-correction/general-framework/generative-basis/
 
 **Confirm:**
 - All `6` tests in [`test_seam_loop_tampers.py`](../../experiments/hard-unknowns/test_seam_loop_tampers.py) pass — confirming clean `0`-axiom baseline compilation and verifying that mutating `SeamLoop.lean` (including claiming the blind `obs`-only closed-loop plant survives at `t = 3`, or injecting `sorry`) is rejected.
-- `check_periphery.py --check-stale` reports `"total": 18, "stale_count": 0` across all `16` Mathlib `v4.30.0-rc2` modules and `2` non-Mathlib `v4.29.1` modules in [`periphery-manifest.json`](../../experiments/integrated-correction/general-framework/generative-basis/lean/periphery-manifest.json).
+- `check_periphery.py --check-stale` reports `"total": 18, "stale_count": 0` across all `16` Mathlib `v4.30.0-rc2` modules (`9` `L2-continuous` + `7` `bridges-domain`) and `2` non-Mathlib `v4.30.0-rc2` modules (`bridges-legacy`) in [`periphery-manifest.json`](../../experiments/integrated-correction/general-framework/generative-basis/lean/periphery-manifest.json).
 
 ---
 

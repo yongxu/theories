@@ -241,7 +241,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-fidelity/check_observational_fidelity.py",
       "role": "integration",
-      "sha256": "9b21402db09e6e5dd94b272c8ce71643c271f02ad0ebf81e8b155a2b703ca578"
+      "sha256": "fa92ec3659d139409ae44279b232f2b6516168626005444d45c0cd57aef8822f"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-fidelity/observational-fidelity-checks/20261124T085020.963689Z/verification.json",

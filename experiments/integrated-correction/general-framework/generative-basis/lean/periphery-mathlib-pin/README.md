@@ -1,7 +1,7 @@
 <a id="外围-mathlib-版本固定--pin-of-the-peripherys-mathlib"></a>
 # Pin of the periphery's Mathlib
 
-The periphery checkers that use Mathlib (for example [`check_correction_inquiry.py`](../universal-ethics/generative-capacity/check_correction_inquiry.py)) do not build Mathlib inside this repository; they use a Lake project outside it: the environment variable `SYSTEMS_MATHLIB_PROJECT`, by default `~/repos/生生不息`, with toolchain `leanprover/lean4:v4.30.0-rc2`. The core and the bridge ([`../becoming/`](../becoming/README.md)) do not depend on it: they use only Lean 4.29.1's prelude and `Std`.
+The active periphery checkers and unified Lake workspace (`../lakefile.toml`, `../lake-manifest.json`, `../lean-toolchain`) now use `leanprover/lean4:v4.30.0-rc2` with Mathlib `ea11ccc0c5c7c4c562742e918fe2e0b2814a58aa` resolved in-repo under `../.lake/packages/` (falling back to `SYSTEMS_MATHLIB_PROJECT`, historically `~/repos/生生不息`, when external packages are supplied). Both the `0`-axiom core ([`../becoming/`](../becoming/README.md)) and all periphery/bridge layers now compile on unified `leanprover/lean4:v4.30.0-rc2`; the core (`L0-kernel` and `L1-discrete`) still compiles strictly from Lean's prelude without Mathlib.
 
 This folder keeps two small files of that project, byte for byte, only so that the Mathlib revision is pinned in the repository; nothing else of that project is copied.
 

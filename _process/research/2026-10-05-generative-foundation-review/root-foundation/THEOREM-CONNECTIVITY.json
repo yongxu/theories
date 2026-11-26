@@ -1,10 +1,10 @@
 {
- "commit": "5b62e5ffffbce99b666d2eeba9161530f3a91033",
+ "commit": "1b27f378190ea75c8f715c05ceb86309fa2b39a7",
  "sources_match_commit": true,
- "core_receipt_at_commit": "20261125T164925.655117Z",
- "lean": "Lean (version 4.29.1, arm64-apple-darwin24.6.0, commit f72c35b3f637c8c6571d353742168ab66cc22c00, Release)",
+ "core_receipt_at_commit": "20261126T162208.664749Z",
+ "lean": "Lean (version 4.30.0-rc2, arm64-apple-darwin24.6.0, commit 3dc1a088b6d2d8eafe25a7cd7ec7b58d731bd7cc, Release)",
  "tracked_modules": 444,
- "constants": 70153,
+ "constants": 73351,
  "spine_theorems": 22312,
  "base": {
   "Process family": [
@@ -37,8 +37,8 @@
   "apart: prelude-only statement": 230
  },
  "apart": 3842,
- "apart_general_structure_by_design": 1453,
- "apart_otherwise": 2389,
+ "apart_general_structure_by_design": 1377,
+ "apart_otherwise": 2465,
  "pure_forwarders": {
   "spine theorems that are pure forwarders": 214,
   "of them on the base": 98,

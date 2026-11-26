@@ -2,7 +2,7 @@
 
 [首页](../../README.zh.md) · [English](CANONICAL-MAP.md) · [一页](ONE-PAGE.zh.md) · [对齐基础](ALIGNMENT-FOUNDATION.zh.md) · [人工审计指南](HUMAN-AUDIT-GUIDE.zh.md) · [动态图集（英文）](results/atlas/ATLAS.md) · [前提族谱](results/atlas/PREMISE-FAMILIES.md) · [结果总表](../../RESULTS.md)
 
-*AI 撰写的综合总览与单一权威回执总账（依 [AGENTS.md](../../AGENTS.md)，同步至核心回执 `becoming-checks/20261125T164925.655117Z`；义以[英文版](CANONICAL-MAP.md)及各单条权威记录为准）。全页约 25–32 分钟读完；若需 **6–7 分钟快速导览**，请直跳[失败先报、实时总账与连通结果](#quick-tour)。*
+*AI 撰写的综合总览与单一权威回执总账（依 [AGENTS.md](../../AGENTS.md)，同步至核心回执 `becoming-checks/20261126T162208.664749Z`；义以[英文版](CANONICAL-MAP.md)及各单条权威记录为准）。全页约 25–32 分钟读完；若需 **6–7 分钟快速导览**，请直跳[失败先报、实时总账与连通结果](#quick-tour)。*
 
 ---
 
@@ -31,12 +31,12 @@
 
 ![生灭变化之论核验层级与认知边界图](results/architecture.zh.svg)
 
-*由 `python3 -B tools/research/architecture_map.py` 确定性生成（回执 `20261125T164925.655117Z`；仅用 Python 标准库）。*
+*由 `python3 -B tools/research/architecture_map.py` 确定性生成（回执 `20261126T162208.664749Z`；仅用 Python 标准库）。*
 
 | 存储 / 检查闸 | 实时已核状态（已同步至 `main`） | 权威来源 |
 |---|---|---|
-| **核心 Lean 主干（层级 A）** | `444` 个核心闭包模块（`423` 核心、`3` 根基、`11` 实例、`7` 应用）；`31,744` 条撰写声明；`22,386` 条定理；`0` 条非空撰写公理（自动生成的结构辅助声明另行审计于 `generated_axiom_dependencies`）；`core_compiles_from_prelude: true`（`leanprover/lean4:v4.29.1`，回执 `becoming-checks/20261125T164925.655117Z`） | [RESULTS.md](../../RESULTS.md)、[对齐基础](ALIGNMENT-FOUNDATION.zh.md) |
-| **已核外围模块（层级 B）** | `18/18` 个新鲜模块（`stale_count: 0`）：`16` 个 Mathlib `v4.30.0-rc2`（`ea11ccc`）模块（`FiniteProbKrylov`、`ObservationalFidelity`、`SurvivalDistinguishability`、`QuantitativeTransfer` 第 1–9 部分、`BecomingReals`、`InterfaceBits`、`MovingFeatureCone`）+ `2` 个非 Mathlib `v4.29.1` 模块（`Becoming.FallibleInquiry`、`RenewalBridge`） | [periphery-manifest.json](../../experiments/integrated-correction/general-framework/generative-basis/lean/periphery-manifest.json) |
+| **核心 Lean 主干（层级 A）** | `444` 个核心闭包模块（`423` 核心、`13` 个 `L0-kernel`、`3` 根基、`11` 实例、`7` 应用）；`31,744` 条撰写声明；`22,386` 条定理；`0` 条非空撰写公理（自动生成的结构辅助声明另行审计于 `generated_axiom_dependencies`）；`core_compiles_from_prelude: true`（`leanprover/lean4:v4.30.0-rc2`，回执 `becoming-checks/20261126T162208.664749Z`） | [RESULTS.md](../../RESULTS.md)、[对齐基础](ALIGNMENT-FOUNDATION.zh.md) |
+| **已核外围模块（层级 B）** | `18/18` 个基于统一 `leanprover/lean4:v4.30.0-rc2` 的新鲜模块（`stale_count: 0`，经 [`lakefile.toml`](../../experiments/integrated-correction/general-framework/generative-basis/lean/lakefile.toml) 与 [`lean-architecture.json`](../../experiments/integrated-correction/general-framework/generative-basis/lean/lean-architecture.json) 分层）：`16` 个 Mathlib `v4.30.0-rc2`（`ea11ccc`）模块（`9` 项 `L2-continuous` + `7` 项 `bridges-domain`：`FiniteProbKrylov`、`ObservationalFidelity`、`SurvivalDistinguishability`、`QuantitativeTransfer` 第 1–9 部分、`BecomingReals`、`InterfaceBits`、`MovingFeatureCone` 及领域桥接）+ `2` 个非 Mathlib `v4.30.0-rc2`（`bridges-legacy`：`Becoming.FallibleInquiry`、`RenewalBridge`） | [periphery-manifest.json](../../experiments/integrated-correction/general-framework/generative-basis/lean/periphery-manifest.json) |
 | **独立核验支线（层级 B）** | **零公理：** `BecomingSpec`（`26` 个目标）、`EncounterEntry`（`91` 声明 / `35` 定理）、`RelSpanEncounterAdapter`（`13` 声明 / `7` 定理，未用结构引理 `ExitOcc.mk.injEq` 依赖 `[propext]`）。**Mathlib：** `ConsequenceDuality` + `DualityBridges` + `DualityLifting` + `TrackBKrylovBridge`（`Classical.choice`、`Quot.sound`、`propext`） | [WAVE3-HANDOFF.md](../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/parallel-wave-2026-11-24/WAVE3-HANDOFF.md) |
 | **形式登记表与图集** | `607` 条记录（`576` `recorded-checked`、`20` `reviewed-scoped`、`3` `open`、`7` `superseded`、`1` `withdrawn`）；`239` 条动态分属 `8` 族（与从全部 `239/239` 条动态抽取的 `1,775` 条经 Lean 核验前提条目区分计量）；`474` 条出口（`457` 有律支撑、`17` 无律、`117` 连向动态、`357` 连向文本）；`105/110` 条过渡具名 `between` | [RESULTS.md](../../RESULTS.md)、[ATLAS.md](results/atlas/ATLAS.md)、[PREMISES.md](results/atlas/PREMISES.md)、[JOINS.md](results/atlas/JOINS.md) |
 | **运行时、检验与情境（层级 C）** | `8` 项拟制提案规格（`16` 个示例，其中 `9` 个 `alignment_proposal` 凭手设旗标自评）+ Ville `trajectory_audit.py`（`-O` 下 `74` 项单元测试，`overall_certification: NEVER_CERTIFIED_BY_FINITE_LOGS`）、对磁盘上既有 GPT-4o 与 Haiku 存档的预注册回溯式 [`audit-llm`](../../experiments/guarded-alignment-runtime/LLM-AUDIT-RESULTS.md)（触发 `0` 项预登记推翻判据；主要检验适配器与引擎）、`recognition-auditor`（`14` 项测试）、篡改套件（`4/4`+`6/6`+`6/6`+`6/6`）；`77` 项检验中 `68` 项绑定至动态（`77` 行：`4` 败 · `24` 混 · `7` 过 · `42` 其他；含 `36` 项具名论题行）；`4` 个受检情境；`K1–K7` 完备性审计（`17` 行、`0` 发现） | [守卫对齐运行时](../../experiments/guarded-alignment-runtime/README.md)、[TESTS.zh.md](../../TESTS.zh.md)、[SITUATIONS.md](results/atlas/SITUATIONS.md)、[COMPLETION.md](results/completion/COMPLETION.md) |

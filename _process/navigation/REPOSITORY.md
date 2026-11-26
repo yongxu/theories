@@ -7,7 +7,7 @@ The [map](../../MAP.md) says where to start and what each top-level directory ho
 
 ### Running the checks
 
-You need Python 3.9 or later (standard library only), git, and ripgrep for the strict check and for rendering. The Lean core check also needs [elan](https://github.com/leanprover/elan) with the toolchain pinned in [`lean-toolchain`](../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/lean-toolchain) (Lean `v4.29.1`; the core needs no Mathlib). Periphery reals/probability modules use Lean `v4.30.0-rc2` with Mathlib.
+You need Python 3.9 or later (standard library only), git, and ripgrep for the strict check and for rendering. The Lean core and periphery checks also need [elan](https://github.com/leanprover/elan) with the unified toolchain pinned in [`lean-toolchain`](../../experiments/integrated-correction/general-framework/generative-basis/lean/lean-toolchain) (Lean `v4.30.0-rc2`; the `L0-kernel` and `L1-discrete` spine need no Mathlib, while `L2-continuous` and `bridges-domain` use the Lake workspace [`lakefile.toml`](../../experiments/integrated-correction/general-framework/generative-basis/lean/lakefile.toml) with Mathlib).
 
 - `make research-test` runs the unit tests of the shared repository tools.
 - `make research-check` checks records, evidence bindings, preservation hashes and generated pages (`make research-check-strict` also checks directory indexes).

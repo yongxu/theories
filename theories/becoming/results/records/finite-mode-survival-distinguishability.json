@@ -164,7 +164,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/survival-distinguishability/check_survival_distinguishability.py",
       "role": "integration",
-      "sha256": "3bb483919550684ff95531dadce73bf75e40677a73779ae3aa87b53c2ae77c52"
+      "sha256": "c51c5350bc929cc18212971b19489e5ca37fbe36dc573a2faf6e461875770ada"
     },
     {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/dual-track-b1-b2-2026-11-24/PREDICTIONS.md",

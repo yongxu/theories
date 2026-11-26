@@ -48,7 +48,7 @@ Personal and third-party material (private chats, memories and conversations wit
 
 The Lean package `Becoming` is in [`experiments/integrated-correction/general-framework/generative-basis/lean/becoming/`](experiments/integrated-correction/general-framework/generative-basis/lean/becoming/README.md). Its core imports nothing outside itself, and every source declaration of the core has an empty axiom report: no `propext`, `Quot.sound` or `Classical.choice` (the only generated constants that depend on an axiom are constructor injectivity lemmas, on `propext`, which no source declaration uses). The core check needs Lean and Python 3 (standard library only), not Mathlib.
 
-1. Install [elan](https://github.com/leanprover/elan), then the toolchain: `elan toolchain install leanprover/lean4:v4.29.1`.
+1. Install [elan](https://github.com/leanprover/elan), then the unified toolchain: `elan toolchain install leanprover/lean4:v4.30.0-rc2`.
 2. From the repository root, with no cache and the receipt written outside the repository:
 
    ```bash
@@ -59,13 +59,14 @@ The Lean package `Becoming` is in [`experiments/integrated-correction/general-fr
 
 A fresh run compiles more than a thousand Lean steps and takes a while; `BECOMING_JOBS` sets how many run at once. Without `BECOMING_OUT` the checker writes its receipt into the repository.
 
-To check core + active periphery (`periphery-manifest.json`, requiring Lean `4.29.1`, `4.30.0-rc2`, and the Mathlib project pinned under `experiments/integrated-correction/general-framework/generative-basis/lean/periphery-mathlib-pin/`):
+To check core + active periphery (`lean-architecture.json` + `periphery-manifest.json`, all unified on Lean `4.30.0-rc2` via `experiments/integrated-correction/general-framework/generative-basis/lean/lakefile.toml` and `lake-manifest.json`, with local package cache seeded from `periphery-mathlib-pin/`):
 
 ```bash
 make lean-check            # pure core + ring (check_becoming.py)
-make lean-check-periphery  # all 18 verified periphery modules (16 Mathlib + 2 non-Mathlib; check_periphery.py --all)
+make lean-check-periphery  # all 18 verified periphery modules (9 L2-continuous + 7 bridges-domain + 2 bridges-legacy; check_periphery.py --all)
 make lean-check-all        # both core and active periphery
 make lean-check-stale      # read-only staleness audit of periphery receipts
+make lean-lake-kernel      # idiomatic Lake build of the closed 13-module L0-kernel
 ```
 
 [Verify it yourself](experiments/integrated-correction/general-framework/generative-basis/lean/becoming/README.md#自行验证--verify-it-yourself) gives the details, and what a passing run does not show (whether the premises hold, whether the readings fit, whether the representation fits the world).

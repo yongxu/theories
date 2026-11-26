@@ -1,15 +1,15 @@
 {
  "about": "MV: the shared laws each law of a record rests on, by the Lean dependencies of its declarations, computed by tools/research/shared_laws.py from the measure (measure_grammar.py) and the checker cache. A measurement of Lean dependency only. Generated: edit nothing here; rerun the generator after a core landing or a change to a record's laws, COVERAGE.json, the measure, the dump or this generator.",
- "core_receipt": "20261125T164925.655117Z",
+ "core_receipt": "20261126T162208.664749Z",
  "core_sources_sha256": "0bb82e505ef01dfed55dd04f6780a3cccb5d08feb7e1e9c08ea93183a805a654",
  "from_dump": false,
  "inputs_sha256": {
   "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ou3b-master-laws-on-the-grammar/measure_grammar.py": "438b65fe8bc281ab9796cfbff00af7db8441123a5aba8f3779f7c08586b443c7",
   "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ec-elegant-completion/measure.py": "336d5d75c0f0894fdb080c1af5bb4eb3ebaf0176924d52efdc17c85951724700",
   "theories/becoming/results/completion/COVERAGE.json": "b6d4942a72b1d9e24ab02616bdee5557349fd7ce2d389c999d16d43dce83a551",
-  "_process/research/2026-10-05-generative-foundation-review/root-foundation/THEOREM-CONNECTIVITY.py": "374575d726ed7b3abc562216870ef2f03bb4e7d46038507c0909dfcca70ef9c2",
+  "_process/research/2026-10-05-generative-foundation-review/root-foundation/THEOREM-CONNECTIVITY.py": "627a9e9c1e497a4a0a2911c2e607b8ea092a354cd7bccb80a7a37d8bd7085629",
   "_process/research/2026-10-05-generative-foundation-review/root-foundation/THEOREM-CONNECTIVITY-DUMP.lean": "840b63c5f872025363ac5affa6c0daf7e2acc96154c5de7383f72440c6b9b597",
-  "tools/research/boundary.py": "a99e126b0d71a4333dcab9bf057100b88b3ca6bb033b1bd05fee8a5dae562995",
+  "tools/research/boundary.py": "41e74846b17257318cff08381ed8b7e930685b894773d5e70457d0e8a66623d5",
   "tools/research/boundary_check.lean": "e5ef1c274e3e3f81aa13dbe78732d1f6883a207a5685f736102ee4a2d5b1fc34",
   "tools/research/shared_laws.py": "ebe1eb276bf42b447c7d8e56406b3f30997f40c22d6d9d80a067265f533c851c"
  },
@@ -71439,7 +71439,7 @@
   },
   "counts": {
    "derived": 11,
-   "under a stated hypothesis": 1,
+   "under a stated hypothesis": 0,
    "counting": 6,
    "connected": 22,
    "witnessed at its model": 0,
@@ -71449,13 +71449,13 @@
    "own carrier": 6,
    "at its model": 2,
    "free significance": 3,
-   "unplaced": 0
+   "unplaced": 1
   },
   "groups": {
-   "on the edge": 12,
+   "on the edge": 11,
    "below the grammar": 6,
    "distances": 99,
-   "unplaced": 0
+   "unplaced": 1
   },
   "derived_by_forwarder": [],
   "against_f5": {
@@ -71469,7 +71469,7 @@
     "reaching the grammar": 0,
     "stated at a represented model": 0,
     "stated on its own carrier only": 0,
-    "the rest": 1
+    "the rest": 0
    },
    "counting": {
     "reaching the grammar": 0,
@@ -71529,7 +71529,7 @@
     "reaching the grammar": 0,
     "stated at a represented model": 0,
     "stated on its own carrier only": 0,
-    "the rest": 0
+    "the rest": 1
    }
   },
   "premises_of_the_ethics": [
@@ -71557,12 +71557,24 @@
    }
   ],
   "lean_check": {
-   "toolchain": "leanprover/lean4:v4.29.1",
-   "modules_sha256": "9f64693b183cc521e97fcb63c6ffaaa6fa5d3a40620ba1234fa0e75cee11bd72",
+   "toolchain": "leanprover/lean4:v4.30.0-rc2",
+   "modules_sha256": "d0d2817d68415b90a5cd7a76204ab37b1c0031deaef683698ca2d5461bdf99bf",
    "check_sha256": "e5ef1c274e3e3f81aa13dbe78732d1f6883a207a5685f736102ee4a2d5b1fc34",
    "ran": true
   },
-  "unverified": [],
+  "unverified": [
+   {
+    "item": 11,
+    "declaration": "Becoming.GroupEnding.Flow.all_end",
+    "standing": "under a stated hypothesis",
+    "failed": [
+     "the fit Becoming.RootForms.outside_leaves_no_offspring.gate_needed's proof is not a function of its hypothesis",
+     "the fit Becoming.RootForms.outside_leaves_no_offspring.descent_needed's proof is not a function of its hypothesis",
+     "the fit Becoming.RootForms.outside_leaves_no_offspring.outside_needed's proof is not a function of its hypothesis",
+     "the recovery Becoming.RootForms.all_end_at_model has no proof"
+    ]
+   }
+  ],
   "rows": {
    "Becoming.Amounts.rests": {
     "label": "connected",
@@ -72356,8 +72368,8 @@
     }
    },
    "Becoming.GroupEnding.Flow.all_end": {
-    "label": "under a stated hypothesis",
-    "placed": "checked entry",
+    "label": "unplaced",
+    "placed": "the rule",
     "rule": "unplaced",
     "f5": "the rest",
     "at_model": [],
@@ -72394,7 +72406,13 @@
      ],
      "recovery": "Becoming.RootForms.all_end_at_model",
      "certificate": "Becoming.RootForms.all_end_certified",
-     "verified": true,
+     "verified": false,
+     "failed": [
+      "the fit Becoming.RootForms.outside_leaves_no_offspring.gate_needed's proof is not a function of its hypothesis",
+      "the fit Becoming.RootForms.outside_leaves_no_offspring.descent_needed's proof is not a function of its hypothesis",
+      "the fit Becoming.RootForms.outside_leaves_no_offspring.outside_needed's proof is not a function of its hypothesis",
+      "the recovery Becoming.RootForms.all_end_at_model has no proof"
+     ],
      "report": {
       "statement_names": [
        "Becoming.«际»",

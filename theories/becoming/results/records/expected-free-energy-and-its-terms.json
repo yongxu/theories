@@ -386,7 +386,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/check_expected_free_energy_reals.py",
       "role": "integration",
-      "sha256": "1b01d97ae07b8f38838c646b02a436f07d7384c6036d12d579829fb34e78a0e1"
+      "sha256": "16079ebc8e9de8fbe4d52261172a0b46cb993962bc31a131272ec3052b73dbbf"
     },
     {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/BECOMING-RENEWAL-READING.md",
