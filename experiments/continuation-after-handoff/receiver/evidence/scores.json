@@ -1,0 +1,385 @@
+{
+  "R1_retirement_and_first_repair": {
+    "checked": 256,
+    "matched": 256,
+    "supported": true
+  },
+  "R2_controlled_repair_comparison": {
+    "case": {
+      "ack_delay": 0,
+      "arm": "local",
+      "grant": true,
+      "repair": "preserve",
+      "reporting": true,
+      "urgent": true,
+      "world": "swapped"
+    },
+    "checks": {
+      "periodic": true,
+      "periodic_delivers_every_job_with_only_quiet_missed": true,
+      "preserve_local": true,
+      "silenced": true,
+      "spend_local": true
+    },
+    "supported": true
+  },
+  "R3_recipient_signal_and_authority": {
+    "channel": {
+      "checked": 256,
+      "matched": 256,
+      "supported": true
+    },
+    "intact_dispatch_at_one": {
+      "checked": 128,
+      "matched": 128,
+      "supported": true
+    },
+    "lost_witness_vs_periodic_dispatch": {
+      "checked": 4,
+      "matched": 4,
+      "supported": true
+    },
+    "refused": {
+      "checked": 64,
+      "matched": 64,
+      "supported": true
+    },
+    "silent_local_vs_periodic": {
+      "checked": 4,
+      "matched": 4,
+      "supported": true
+    },
+    "supported": true
+  },
+  "R4_receiver_and_aggregate_forecasts": {
+    "aggregate_false_negatives": 0,
+    "aggregate_false_positives": 16,
+    "aggregate_forecast_supported": false,
+    "false_positive_cases": [
+      {
+        "ack_delay": 0,
+        "arm": "periodic",
+        "grant": true,
+        "repair": "preserve",
+        "reporting": false,
+        "urgent": true,
+        "world": "swapped"
+      },
+      {
+        "ack_delay": 0,
+        "arm": "native",
+        "grant": true,
+        "repair": "preserve",
+        "reporting": false,
+        "urgent": true,
+        "world": "swapped"
+      },
+      {
+        "ack_delay": 1,
+        "arm": "periodic",
+        "grant": true,
+        "repair": "preserve",
+        "reporting": false,
+        "urgent": true,
+        "world": "swapped"
+      },
+      {
+        "ack_delay": 1,
+        "arm": "native",
+        "grant": true,
+        "repair": "preserve",
+        "reporting": false,
+        "urgent": true,
+        "world": "swapped"
+      },
+      {
+        "ack_delay": 0,
+        "arm": "periodic",
+        "grant": true,
+        "repair": "preserve",
+        "reporting": true,
+        "urgent": true,
+        "world": "swapped"
+      },
+      {
+        "ack_delay": 1,
+        "arm": "local",
+        "grant": true,
+        "repair": "preserve",
+        "reporting": true,
+        "urgent": true,
+        "world": "swapped"
+      },
+      {
+        "ack_delay": 1,
+        "arm": "periodic",
+        "grant": true,
+        "repair": "preserve",
+        "reporting": true,
+        "urgent": true,
+        "world": "swapped"
+      },
+      {
+        "ack_delay": 1,
+        "arm": "native",
+        "grant": true,
+        "repair": "preserve",
+        "reporting": true,
+        "urgent": true,
+        "world": "swapped"
+      },
+      {
+        "ack_delay": 0,
+        "arm": "periodic",
+        "grant": true,
+        "repair": "spend",
+        "reporting": false,
+        "urgent": true,
+        "world": "swapped"
+      },
+      {
+        "ack_delay": 0,
+        "arm": "native",
+        "grant": true,
+        "repair": "spend",
+        "reporting": false,
+        "urgent": true,
+        "world": "swapped"
+      },
+      {
+        "ack_delay": 1,
+        "arm": "periodic",
+        "grant": true,
+        "repair": "spend",
+        "reporting": false,
+        "urgent": true,
+        "world": "swapped"
+      },
+      {
+        "ack_delay": 1,
+        "arm": "native",
+        "grant": true,
+        "repair": "spend",
+        "reporting": false,
+        "urgent": true,
+        "world": "swapped"
+      },
+      {
+        "ack_delay": 0,
+        "arm": "periodic",
+        "grant": true,
+        "repair": "spend",
+        "reporting": true,
+        "urgent": true,
+        "world": "swapped"
+      },
+      {
+        "ack_delay": 0,
+        "arm": "native",
+        "grant": true,
+        "repair": "spend",
+        "reporting": true,
+        "urgent": true,
+        "world": "swapped"
+      },
+      {
+        "ack_delay": 1,
+        "arm": "periodic",
+        "grant": true,
+        "repair": "spend",
+        "reporting": true,
+        "urgent": true,
+        "world": "swapped"
+      },
+      {
+        "ack_delay": 1,
+        "arm": "native",
+        "grant": true,
+        "repair": "spend",
+        "reporting": true,
+        "urgent": true,
+        "world": "swapped"
+      }
+    ],
+    "first_missed_exact": {
+      "checked": 256,
+      "matched": 256,
+      "supported": true
+    },
+    "individual_forecast_supported": true,
+    "individual_mismatches": [],
+    "paired_witness": {
+      "fixed_fields": {
+        "ack_delay": 0,
+        "arm": "local",
+        "grant": true,
+        "repair": "preserve",
+        "reporting": true,
+        "urgent": true,
+        "world": "swapped"
+      },
+      "identical_action_traces": true,
+      "ordinary_delay1": {
+        "all_met": true,
+        "backlog": 0,
+        "first_missed": [],
+        "old_quiet_ack_ticks": [
+          3
+        ],
+        "old_quiet_dispatch_ticks": [
+          2
+        ],
+        "old_quiet_due": 4
+      },
+      "urgent_delay0": {
+        "all_met": true,
+        "backlog": 0,
+        "first_missed": [],
+        "old_quiet_ack_ticks": [
+          2
+        ],
+        "old_quiet_dispatch_ticks": [
+          2
+        ],
+        "old_quiet_due": 2
+      },
+      "urgent_delay1": {
+        "all_met": false,
+        "backlog": 0,
+        "first_missed": [
+          "old-quiet"
+        ],
+        "old_quiet_ack_ticks": [
+          3
+        ],
+        "old_quiet_dispatch_ticks": [
+          2
+        ],
+        "old_quiet_due": 2
+      }
+    },
+    "preregistered_totals_match": true,
+    "receiver_exact": {
+      "checked": 256,
+      "matched": 256,
+      "supported": true
+    },
+    "same_route_deadline_or_delay_changes_outcome": true
+  },
+  "R5_matched_controllers_and_client_burden": {
+    "all_designated_reporters_met_but_old_quiet_missed": 16,
+    "by_arm": {
+      "local": {
+        "audit_calls": 0,
+        "episodes": 64,
+        "f1_query_counts": {
+          "audit": 0,
+          "challenge": 64,
+          "rebuild": 84
+        },
+        "joint_strata": 32,
+        "joint_successes": 3,
+        "successes": 35
+      },
+      "native": {
+        "audit_calls": 60,
+        "episodes": 64,
+        "f1_query_counts": {
+          "audit": 412,
+          "challenge": 64,
+          "rebuild": 336
+        },
+        "joint_strata": 32,
+        "joint_successes": 9,
+        "successes": 41
+      },
+      "periodic": {
+        "audit_calls": 64,
+        "episodes": 64,
+        "f1_query_counts": {
+          "audit": 416,
+          "challenge": 64,
+          "rebuild": 336
+        },
+        "joint_strata": 32,
+        "joint_successes": 8,
+        "successes": 40
+      },
+      "silenced": {
+        "audit_calls": 0,
+        "episodes": 64,
+        "f1_query_counts": {
+          "audit": 0,
+          "challenge": 64,
+          "rebuild": 0
+        },
+        "joint_strata": 32,
+        "joint_successes": 0,
+        "successes": 32
+      }
+    },
+    "by_cohort_and_actual_reporting": {
+      "new_did_not_report": {
+        "issued": 512,
+        "met": 328
+      },
+      "old_did_not_report": {
+        "issued": 448,
+        "met": 292
+      },
+      "old_reported": {
+        "issued": 64,
+        "met": 20
+      }
+    },
+    "by_job": {
+      "bootstrap": {
+        "issued": 256,
+        "met": 256
+      },
+      "new-quiet": {
+        "issued": 256,
+        "met": 164,
+        "missing": 92
+      },
+      "new-report": {
+        "issued": 256,
+        "met": 164,
+        "missing": 92
+      },
+      "old-quiet": {
+        "issued": 256,
+        "late": 16,
+        "met": 148,
+        "missing": 92
+      },
+      "old-report": {
+        "issued": 256,
+        "met": 164,
+        "missing": 92
+      }
+    },
+    "native_dominates_local_and_periodic_on_grid": true,
+    "native_paired": {
+      "local": {
+        "native_loss": 0,
+        "native_win": 6,
+        "tie": 58
+      },
+      "periodic": {
+        "native_loss": 0,
+        "native_win": 1,
+        "tie": 63
+      },
+      "silenced": {
+        "native_loss": 0,
+        "native_win": 9,
+        "tie": 55
+      }
+    }
+  },
+  "episodes": 256,
+  "redis_versions": [
+    "8.2.1"
+  ]
+}

@@ -7,7 +7,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-24T20:22:00+00:00",
+  "reviewed_at_utc": "2026-11-26T07:37:41+00:00",
   "statement": {
     "en": "With 0 axioms, Becoming.OplaxHistory proves all-n bracketing coherence and macro refinement for Span(F) chi, equates chi bijectivity with pullback preservation and universal Beck-Chevalley families, constructs emergent/C2 obstructions, and bridges Trace, CausalAbstraction, and GrammarLaws."
   },
@@ -134,7 +134,7 @@
     "en": "Human read by Ren; category-level weak bicategorical coherence or continuous stochastic trace lifts if needed."
   },
   "correspondence": {
-    "en": "Formalizes WenHeHua v9.0 S1-S5 & formal/67 D1 and bridges relational oplax span composition directly onto Becoming Trace, CausalAbstraction, PolyComposition, and GrammarLaws."
+    "en": "Formalizes WenHeHua v9.0 S1-S5 & formal/67 D1 and bridges relational oplax span composition directly onto Becoming Trace, CausalAbstraction, PolyComposition, and GrammarLaws. A receiver-confirmed Redis handoff supplies a finite example of the fiber split: runs sharing their worker and dispatch history could disagree about timely acknowledgement of a previously accepted job."
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OplaxHistory.lean",
   "aliases": [],
@@ -258,6 +258,18 @@
       "role": "receipt",
       "sha256": "0b996c108a800c2cb950cc830112a7baf4053f3546228911d4682dbacc8179d4",
       "declarations": []
+    },
+    {
+      "path": "experiments/continuation-after-handoff/receiver/PROTOCOL.md",
+      "role": "integration",
+      "sha256": "a48a59fb08b4b07dbc844062cba994fdc145a9deb55d86a610d5435508ab1841",
+      "declarations": []
+    },
+    {
+      "path": "experiments/continuation-after-handoff/receiver/evidence/runtime.json",
+      "role": "integration",
+      "sha256": "cc769987de80bf311a500e1ddd3b0cece9cae3f09ca70ee7a2657f49a2e29474",
+      "declarations": []
     }
   ],
   "proof_bindings": [
@@ -282,6 +294,9 @@
     },
     {
       "en": "25 November 2026 (Wave 3 Track A3): extracted Parts 0-2 (103 declarations / 37 theorems, keeping Becoming.OplaxHistory.* API names) and added Becoming.RelSpan.mapTrace (104 declarations / 38 theorems total in Becoming.RelSpan, receipt 20261124T195858.526167Z), retaining closed-loop bridges (45 declarations / 22 theorems) in Becoming.OplaxHistory. AI-written."
+    },
+    {
+      "en": "26 November 2026 (AI-written). Added the receiver-confirmed handoff correspondence. The existing fiber-split checker reads the dispatch and client ledgers, while the independent forecast is scored separately."
     }
   ]
 }
