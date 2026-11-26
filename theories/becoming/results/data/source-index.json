@@ -2819,7 +2819,8 @@
         "experiments/continuation-after-handoff/lean-receipt.json",
         "experiments/continuation-after-handoff/lean/OperationalBound.lean",
         "experiments/continuation-after-handoff/policies.json",
-        "experiments/continuation-after-handoff/pre-registration.sha256"
+        "experiments/continuation-after-handoff/pre-registration.sha256",
+        "experiments/continuation-after-handoff/receiver/RESULTS.md"
       ]
     },
     "experiments/critical-mass-located/DESIGN.md": {

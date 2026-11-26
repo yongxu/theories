@@ -51,6 +51,7 @@ The atlas's views: [the atlas](ATLAS.md) · [the premise ledger](PREMISES.md) ·
 | [Continuous and stochastic alignment realizations over Mathlib reals (基于 Mathlib 实数的连续与随机对齐实现)](families/h.md#continuous-stochastic-alignment-reals) | [NASL-B1](#test-nasl-b1) (no-verdict; the binding) |
 | [Polynomial dynamic interfaces, serialized reconfiguration, and coupled laxity](families/h.md#polynomial-dynamic-interfaces-and-coupled-laxity) | [NASL-B3](#test-nasl-b3) (no-verdict; nothing failed) |
 | [Exact and lax interventional causal abstraction, composition, and Causal Goodhart](families/d.md#interventional-causal-abstraction-and-goodhart) | [NASL-B2](#test-nasl-b2) (no-verdict; nothing failed) |
+| [Oplax Span(F) history comparison, Beck-Chevalley characterization, and relational loss obstructions](families/d.md#oplax-history-comparison-and-relational-loss) | [CAHR](#test-cahr) (mixed; the binding) |
 | [Query-image TV blindness floor, multi-query separation, and three-regime error contrast](families/d.md#observational-fidelity-and-multi-regime-error) | [NASL-B2](#test-nasl-b2) (no-verdict; nothing failed), [WL-B123](#test-wl-b123) (mixed; the binding) |
 | [Finite-mode survival distinguishability at horizon card minus one](families/d.md#finite-mode-survival-distinguishability) | [WL-B123](#test-wl-b123) (mixed; the binding) |
 | [Endogenous detection before capture lock and split evidence (捕获锁定前之内生检测与分裂证据)](families/c.md#endogenous-detection-before-capture-lock) | [ER-8SLOT](#test-er-8slot) (no-verdict; nothing failed) |
@@ -1320,6 +1321,24 @@ The atlas's views: [the atlas](ATLAS.md) · [the premise ledger](PREMISES.md) ·
 - **Where it marks.** the binding: The three public fields gave the correct feasibility classification for the ordinary client deadlines. Tightening an individual deadline defeated the proposed transfer to the urgent workload.
 - **Another explanation.** A conventional receipt-based dispatcher with the same access also covered the jointly feasible cases. The finite transition model, injected faults, logical action times and exact service requirements were supplied.
 - **Read from.** [RESULTS.md#study-outcomes](../../../../experiments/continuation-after-handoff/RESULTS.md#study-outcomes)
+
+<a id="test-cahr"></a>
+## CAHR: Receiver-confirmed commitments across worker retirement
+
+- **Outcome.** mixed: The client-level forecast matched all 256 Redis runs. The dispatch-only forecast gave 16 false guarantees. Identical dispatch histories could keep every commitment or miss a deadline for a client who never reported. ([its README](../../../../experiments/continuation-after-handoff/receiver/RESULTS.md))
+- **Bears on.**
+  - [Oplax Span(F) history comparison, Beck-Chevalley characterization, and relational loss obstructions](families/d.md#oplax-history-comparison-and-relational-loss), through [oplax-history-comparison-and-relational-loss](../records/oplax-history-comparison-and-relational-loss.md) and `Becoming.OplaxHistory.fiberSplit_refutes_macro_viability_soundness`: A retained worker transcript and the dispatch events in Redis supply a finite projection of the runs. The receiving process supplies the client-level outcomes.
+- **Kind.** run.
+- **Reads.** Two runs with the same observed dispatch history and different client outcomes preclude a rule on that history alone which identifies timely service in every recorded run. ([oplax-history-comparison-and-relational-loss](../records/oplax-history-comparison-and-relational-loss.md), `Becoming.OplaxHistory.fiberSplit_refutes_macro_viability_soundness`)
+- **Roles.**
+  - fine state and viability: one full run and whether every pre-registered job was acknowledged once with its correct content by its own deadline
+  - projection: the normalized worker transcript and broker dispatch IDs, payloads and logical ticks, omitting individual deadlines and acknowledgement delay
+- **Premises of the identification.** None named.
+- **Observed.** The receiver committed to the case list before dispatch, recorded incoming deliveries and echoed acknowledgements to a separate Redis stream across 256 runs.
+- **Result.** The existing runtime found 4 coarse dispatch-history groups containing both outcomes. Including registered deadlines and the declared acknowledgement delay split all such groups on this grid.
+- **Where it marks.** the binding: The dispatch-only account failed on an actual quiet client. A richer retrospective account separated the recorded outcomes, and the separate pre-registered per-client forecasts were tested against the receiver.
+- **Another explanation.** Contents, intervention authority, reporting channel and logical delays were set by the study. A conventional controller combining local verification and periodic audit used the same transport.
+- **Read from.** [RESULTS.md#receiver-outcomes](../../../../experiments/continuation-after-handoff/receiver/RESULTS.md#receiver-outcomes)
 
 [Home](../../../../README.md) · [中文](../../../../README.zh.md) · **Read** · [One page](../../ONE-PAGE.md) · [The theory](../../THE-THEORY-OF-BECOMING.md) · [Chapters](../../chapters/README.md) · [Uses](../../USES.md) · **Check** · [Tests](../../../../TESTS.md) · [Results](../../../../RESULTS.md) · [Proofs](../../../../MAP.md#check-the-proofs-yourself) · [Open questions](../../../../OPEN-QUESTIONS.md) · [Reviewers](../../review/README.md) · **See** · [Atlas](ATLAS.md) · [Graph](../THEORY-GRAPH.md) · [Connections](CROSSWALK.md) · [How it grew](../../../LINEAGE.md) · [Glossary](../../../../GLOSSARY.md) · [Where everything is](../../../../MAP.md)
 
