@@ -4332,8 +4332,8 @@
    "title_zh": "交接后仍须兑现的承诺",
    "status": "recorded-checked",
    "kind": "theorem",
-   "region": "unassigned",
-   "base": "",
+   "region": "collective",
+   "base": "frame",
    "page": "theories/becoming/results/records/outstanding-commitments-through-handoff.md"
   },
   {
