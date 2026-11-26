@@ -2,6 +2,8 @@
 
 [首页](../../README.zh.md) · [English](CANONICAL-MAP.md) · [一页](ONE-PAGE.zh.md) · [对齐基础](ALIGNMENT-FOUNDATION.zh.md) · [人工审计指南](HUMAN-AUDIT-GUIDE.zh.md) · [动态图集（英文）](results/atlas/ATLAS.md) · [前提族谱](results/atlas/PREMISE-FAMILIES.md) · [结果总表](../../RESULTS.md)
 
+*本版落后于英文版：它依 2026 年 11 月 26 日的[英文版](CANONICAL-MAP.md)译出，英文版此后有改动，本版尚未随之修订；有出入处，以英文版为准。*
+
 *AI 撰写的综合总览与单一权威回执总账（依 [AGENTS.md](../../AGENTS.md)，同步至核心回执 `becoming-checks/20261125T164925.655117Z`；义以[英文版](CANONICAL-MAP.md)及各单条权威记录为准）。全页约 25–32 分钟读完；若需 **6–7 分钟快速导览**，请直跳[失败先报、实时总账与连通结果](#quick-tour)。*
 
 ---
