@@ -58,9 +58,9 @@
   ]
  },
  "counts": {
-  "laws": 4601,
+  "laws": 4609,
   "no_declarations": 9,
-  "outside": 445,
+  "outside": 453,
   "grammar": 1187,
   "balance, represented": 644,
   "anchor, not reached": 102,
@@ -38349,6 +38349,104 @@
     ],
     "grammar": false,
     "dependence": "balance, represented"
+   }
+  ],
+  "outstanding-commitments-through-handoff": [
+   {
+    "law": 1,
+    "declarations": [
+     "OwedEpoch.timely_at_past_due"
+    ],
+    "outside": [
+     "OwedEpoch.timely_at_past_due"
+    ]
+   },
+   {
+    "law": 2,
+    "declarations": [
+     "OwedSchedule.good_of_slots",
+     "OwedResponse.good_of_cover",
+     "OwedResponse.uniform_of_envelopes"
+    ],
+    "outside": [
+     "OwedSchedule.good_of_slots",
+     "OwedResponse.good_of_cover",
+     "OwedResponse.uniform_of_envelopes"
+    ]
+   },
+   {
+    "law": 3,
+    "declarations": [
+     "OwedEpoch.owed_or_received_of_reach",
+     "OwedEpoch.reachable_joint_continuation"
+    ],
+    "outside": [
+     "OwedEpoch.owed_or_received_of_reach",
+     "OwedEpoch.reachable_joint_continuation"
+    ]
+   },
+   {
+    "law": 4,
+    "declarations": [
+     "OwedAdmission.guard_and_suffix_obligations",
+     "OwedAdmission.erasing_upgrade_rejected",
+     "OwedAdmission.realized_handoff"
+    ],
+    "outside": [
+     "OwedAdmission.guard_and_suffix_obligations",
+     "OwedAdmission.erasing_upgrade_rejected",
+     "OwedAdmission.realized_handoff"
+    ]
+   },
+   {
+    "law": 5,
+    "declarations": [
+     "OwedEpoch.guarded_receipts_of_service",
+     "OwedDispatch.dispatch_prefix",
+     "OwedDispatch.reachable_dispatch_receipts"
+    ],
+    "outside": [
+     "OwedEpoch.guarded_receipts_of_service",
+     "OwedDispatch.dispatch_prefix",
+     "OwedDispatch.reachable_dispatch_receipts"
+    ]
+   },
+   {
+    "law": 6,
+    "declarations": [
+     "OwedExamples.individually_timely_but_not_joint",
+     "OwedExamples.jointly_timely_staggered",
+     "OwedExamples.statewise_joint_but_no_common_order"
+    ],
+    "outside": [
+     "OwedExamples.individually_timely_but_not_joint",
+     "OwedExamples.jointly_timely_staggered",
+     "OwedExamples.statewise_joint_but_no_common_order"
+    ]
+   },
+   {
+    "law": 7,
+    "declarations": [
+     "OwedUpgrade.sensor_change_with_two_pending",
+     "OwedRealization.delivered_after_handoff",
+     "OwedRealization.dispatch_after_handoff"
+    ],
+    "outside": [
+     "OwedUpgrade.sensor_change_with_two_pending",
+     "OwedRealization.delivered_after_handoff",
+     "OwedRealization.dispatch_after_handoff"
+    ]
+   },
+   {
+    "law": 8,
+    "declarations": [
+     "OwedCommandBoundary.outcomes",
+     "OwedCommandBoundary.extra_draw_refutes_effects"
+    ],
+    "outside": [
+     "OwedCommandBoundary.outcomes",
+     "OwedCommandBoundary.extra_draw_refutes_effects"
+    ]
    }
   ],
   "own-count-misses-joint-excess": [
