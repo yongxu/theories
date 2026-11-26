@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1280" width="1200" height="1280" role="img" aria-labelledby="arch-title arch-desc" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif">
 <title id="arch-title">生灭变化之论——核验层级（A–D）与认知边界</title>
-<desc id="arch-desc">支撑生灭变化之论三协同层的四重核验层级图：层级 A 为零公理关系核心（444 闭包、423 核心模块、31,655 声明、22,334 定理、0 公理），由单一关系之根经五条共律与六大结构支柱汇入 AlignmentSpine、MasterSpine、SeamLoop 与 SharpnessSuite；层级 B 为隔离的 18 模块外围（16 个 Mathlib v4.30.0-rc2 + 2 个非 Mathlib v4.29.1，0 过期），锚定共享基叶 FiniteProbKrylov，并列零公理独立轨 BecomingSpec（26 目标）、EncounterEntry（35 定理）与 RelSpanEncounterAdapter（7 定理）及 Mathlib 支撑的对偶轨；规则二（Rule 2）识别边界；层级 C 为拟制 8 项守卫对齐运行时（AI 拟制手设旗标自评）+ 任意时刻有效轨迹审计器（39 单测）与失败先报的经验/压力壁垒（66 绑定检验中 4 败 20 混 5 过 37 其他、B4 25–50% 崩溃、B5 4/11 预测失败、Wave 2 B1/B2 边界、Wave 4 BBP 对照、16/16 证据重放）；虚线深红 not_entails 防火墙（在至少一立场与一形成前提下，无只读动力学可满足律对一切意义蕴涵 Unrestricted）；层级 D 为第 3 层“生生”伦理、1,183 条智慧对照表与待人工冷读边界。</desc>
+<desc id="arch-desc">支撑生灭变化之论三协同层的四重核验层级图：层级 A 为零公理关系核心（444 闭包、423 核心模块、31,655 声明、22,334 定理、0 公理），由单一关系之根经五条共律与六大结构支柱汇入 AlignmentSpine、MasterSpine、SeamLoop 与 SharpnessSuite；层级 B 为隔离的 19 模块外围（17 个 Mathlib v4.30.0-rc2 + 2 个非 Mathlib v4.29.1，0 过期），将语义从关系与经典概率扩展至非对易算子代数 QuantumOperatorLayer，锚定共享基叶 FiniteProbKrylov，并列零公理独立轨 BecomingSpec（26 目标）、EncounterEntry（35 定理）与 RelSpanEncounterAdapter（7 定理）及 Mathlib 支撑的对偶轨；规则二（Rule 2）识别边界；层级 C 为拟制 8 项守卫对齐运行时（AI 拟制手设旗标自评）+ 任意时刻有效轨迹审计器（39 单测）与失败先报的经验/压力壁垒（66 绑定检验中 4 败 20 混 5 过 37 其他、B4 25–50% 崩溃、B5 4/11 预测失败、Wave 2 B1/B2 边界、Wave 4 BBP 对照、16/16 证据重放）；虚线深红 not_entails 防火墙（在至少一立场与一形成前提下，无只读动力学可满足律对一切意义蕴涵 Unrestricted）；层级 D 为第 3 层“生生”伦理、1,183 条智慧对照表与待人工冷读边界。</desc>
 <defs>
 <marker id="arrow-ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#1c1917"/></marker>
 <marker id="arrow-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#57534e"/></marker>
@@ -8,10 +8,10 @@
 </defs>
 <rect x="0.5" y="0.5" width="1199" height="1279" rx="10" fill="#fcfcfb" stroke="#d6d3d1"/>
 <text x="24" y="36" font-size="20.5" font-weight="bold" text-anchor="start" fill="#1c1917">生灭变化之论——核验层级（A–D）与认知边界</text>
-<text x="24" y="58" font-size="12" text-anchor="start" fill="#57534e">四重核验层级支撑三协同层：(1) 耦合自适应对齐 · (2) 零公理台账与 18 外围模块 · (3) 智慧与“生生”伦理</text>
+<text x="24" y="58" font-size="12" text-anchor="start" fill="#57534e">四重核验层级支撑三协同层与三层语义（关系 -&gt; 经典概率 -&gt; 非对易算子代数 QuantumOperatorLayer）</text>
 <rect x="24" y="72" width="1152" height="48" rx="6" fill="#f5f3ef" stroke="#d6d3d1" stroke-width="1"/>
-<text x="600" y="92" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#1c1917">核心：444 闭包（423 核心）· 31,744 声明 · 22,386 定理 · 0 公理（v4.29.1，回执 20261125T164925.655117Z）· 605 登记（574 已核）</text>
-<text x="600" y="111" font-size="11.2" text-anchor="middle" fill="#57534e">18 外围（16 Mathlib + 2 非 Mathlib，0 过期）· 239 条动态（8 族）· 74 项绑定检验 · 4 情境 · 1,183 条智慧对照</text>
+<text x="600" y="92" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#1c1917">核心：444 闭包（423 核心）· 31,744 声明 · 22,386 定理 · 0 公理（v4.29.1，回执 20261125T164925.655117Z）· 608 登记（577 已核）</text>
+<text x="600" y="111" font-size="11.2" text-anchor="middle" fill="#57534e">19 外围（17 Mathlib + 2 非 Mathlib，0 过期）· 240 条动态（8 族）· 77 项绑定检验 · 4 情境 · 1,183 条智慧对照</text>
 <rect x="24" y="134" width="1152" height="414" rx="8" fill="#f5f3ef" stroke="#d6d3d1" stroke-width="1.2"/>
 <text x="38" y="155" font-size="12.2" font-weight="bold" text-anchor="start" fill="#1c1917">层级 A  ·  零公理关系核心（支撑第 1–2 层 · 仅引入 Init，0 sorry，不含 Mathlib）</text>
 <rect x="220" y="166" width="760" height="46" rx="6" fill="#ffffff" stroke="#1c1917" stroke-width="1.5"/>
@@ -67,7 +67,7 @@
 <line x1="380" y1="548" x2="380" y2="572" stroke="#57534e" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#arrow-muted)"/>
 <text x="394" y="564" font-size="10.8" text-anchor="start" fill="#57534e">仅向下游单向引入 —— 零公理核心保持严格隔离</text>
 <rect x="24" y="574" width="1152" height="190" rx="8" fill="#ffffff" stroke="#a8a29e" stroke-width="1.3" stroke-dasharray="6 4"/>
-<text x="38" y="595" font-size="12.2" font-weight="bold" text-anchor="start" fill="#1c1917">层级 B  ·  孤立的 18 模块外围（16 Mathlib + 2 非 Mathlib，0 过期）与独立核验轨</text>
+<text x="38" y="595" font-size="12.2" font-weight="bold" text-anchor="start" fill="#1c1917">层级 B  ·  孤立的 19 模块外围（17 Mathlib + 2 非 Mathlib，0 过期）与独立核验轨</text>
 <rect x="38" y="604" width="720" height="148" rx="6" fill="#f5f5f4" stroke="#d6d3d1" stroke-width="1"/>
 <rect x="48" y="612" width="700" height="42" rx="5" fill="#ffffff" stroke="#1c1917" stroke-width="1.2"/>
 <text x="398" y="628" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#1c1917">共享 Mathlib 基叶：FiniteProbKrylov（v4.30.0-rc2）</text>
@@ -81,12 +81,15 @@
 <rect x="520" y="661" width="228" height="38" rx="4" fill="#ffffff" stroke="#57534e" stroke-width="0.9"/>
 <text x="634" y="676" font-size="10.6" font-weight="bold" text-anchor="middle" fill="#1c1917">QuantitativeTransfer</text>
 <text x="634" y="692" font-size="10.5" text-anchor="middle" fill="#57534e">秩1漂移、面板SD、序列高斯</text>
-<rect x="48" y="706" width="346" height="38" rx="4" fill="#ffffff" stroke="#57534e" stroke-width="0.9"/>
-<text x="221" y="721" font-size="10.6" font-weight="bold" text-anchor="middle" fill="#1c1917">AlignmentReals 与 Wave 4</text>
-<text x="221" y="737" font-size="10.5" text-anchor="middle" fill="#57534e">BecomingReals、InterfaceBits、锥</text>
-<rect x="402" y="706" width="346" height="38" rx="4" fill="#ffffff" stroke="#57534e" stroke-width="0.9"/>
-<text x="575" y="721" font-size="10.6" font-weight="bold" text-anchor="middle" fill="#1c1917">RenewalBridge &amp; FallibleInquiry</text>
-<text x="575" y="737" font-size="10.5" text-anchor="middle" fill="#57534e">2 非 Mathlib 桥（v4.29.1）</text>
+<rect x="48" y="706" width="228" height="38" rx="4" fill="#ffffff" stroke="#57534e" stroke-width="0.9"/>
+<text x="162" y="721" font-size="10.6" font-weight="bold" text-anchor="middle" fill="#1c1917">AlignmentReals 与 Wave 4</text>
+<text x="162" y="737" font-size="10.5" text-anchor="middle" fill="#57534e">BecomingReals、InterfaceBits、锥</text>
+<rect x="284" y="706" width="228" height="38" rx="4" fill="#ffffff" stroke="#57534e" stroke-width="0.9"/>
+<text x="398" y="721" font-size="10.6" font-weight="bold" text-anchor="middle" fill="#1c1917">QuantumOperatorLayer (#19)</text>
+<text x="398" y="737" font-size="10.5" text-anchor="middle" fill="#57534e">Type I Z(A)、不相容、Bell、Petz</text>
+<rect x="520" y="706" width="228" height="38" rx="4" fill="#ffffff" stroke="#57534e" stroke-width="0.9"/>
+<text x="634" y="721" font-size="10.6" font-weight="bold" text-anchor="middle" fill="#1c1917">RenewalBridge &amp; Fallible</text>
+<text x="634" y="737" font-size="10.5" text-anchor="middle" fill="#57534e">2 非 Mathlib 桥（v4.29.1）</text>
 <rect x="770" y="604" width="392" height="148" rx="6" fill="#f5f5f4" stroke="#d6d3d1" stroke-width="1"/>
 <text x="782" y="626" font-size="11.5" font-weight="bold" text-anchor="start" fill="#1c1917">独立核验轨</text>
 <text x="782" y="648" font-size="10.5" text-anchor="start" fill="#57534e">零公理：BecomingSpec (26) / 适配器 (7)</text>

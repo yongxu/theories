@@ -1,0 +1,376 @@
+{
+  "schema_version": 2,
+  "id": "quantum-operator-layer-three-layer-architecture",
+  "title": {
+    "en": "Non-commutative operator algebras, subalgebra edge modes, Bell blindness, and Petz recovery"
+  },
+  "kind": "theorem",
+  "status": "recorded-checked",
+  "family": "F01",
+  "reviewed_at_utc": "2026-11-26T15:30:00+00:00",
+  "statement": {
+    "en": "Over Mathlib v4.30.0-rc2 (Tier B #19), QuantumOperatorLayer lifts Becoming to finite-dimensional Type I matrix subalgebras and CPTP channels while recovering ObservationalFidelity, OpenComposition, OplaxHistory, and PacedStock under commutative subalgebras."
+  },
+  "laws": [
+    {
+      "en": "Capability 1 (IncompatibleObservations): Pauli (X, Z) admit no unrestricted 2x2 PSD joint POVM (pauli_xz_no_joint_povm), non-selective Luders channels preserve expectations of B across all states iff every P_k commutes with B (luders_nondisturb_iff_commute, witnessed by pauli_luders_disturbs_x), Robertson uncertainty holds for all Hermitian pairs (robertson_uncertainty, attained on Pauli X/Y), and commuting projection families yield a joint ObservationalFidelity.FinDist (commuting_observables_joint_dist, contrasting with classical_vs_quantum_incompatibility_contrast).",
+      "declarations": [
+        "QuantumOperatorLayer.pauli_xz_noncommuting",
+        "QuantumOperatorLayer.noncommuting_no_common_diagonalization",
+        "QuantumOperatorLayer.pauli_xz_no_joint_povm",
+        "QuantumOperatorLayer.ludersChannel",
+        "QuantumOperatorLayer.luders_preserves_measured",
+        "QuantumOperatorLayer.luders_nondisturb_iff_commute",
+        "QuantumOperatorLayer.noncommuting_luders_disturbs",
+        "QuantumOperatorLayer.pauli_luders_disturbs_x",
+        "QuantumOperatorLayer.robertson_uncertainty",
+        "QuantumOperatorLayer.pauli_xy_robertson_attained",
+        "QuantumOperatorLayer.commuting_observables_joint_dist",
+        "QuantumOperatorLayer.classical_vs_quantum_incompatibility_contrast"
+      ]
+    },
+    {
+      "en": "Capability 2 (SubalgebraBoundary): On a finite-dimensional Type I block decomposition, the commutant equals the dual sector algebra (typeI_commutant_eq), the double commutant recovers the subalgebra (typeI_double_commutant), the center Z(A) = A cap A' is spanned by orthogonal central projections of dimension |Lambda| (typeI_center_eq_span_centralProj, center_finrank_eq), CPTP conditional expectations induce the shared boundary distribution edgeLaw and glue OpenComposition.OpenComponents endogenously (composedSubalgebraComponent), commutant-local drains remain blind to A while draining A' \\ Z(A) (commutant_drain_blind_to_local), and widening the subalgebra restores visibility (widening_subalgebra_heals_blindness).",
+      "declarations": [
+        "QuantumOperatorLayer.localSubalgebra",
+        "QuantumOperatorLayer.commutantSubalgebra",
+        "QuantumOperatorLayer.centerAlgebra",
+        "QuantumOperatorLayer.typeI_commutant_eq",
+        "QuantumOperatorLayer.typeI_double_commutant",
+        "QuantumOperatorLayer.typeI_center_eq_span_centralProj",
+        "QuantumOperatorLayer.center_finrank_eq",
+        "QuantumOperatorLayer.condExpChannel",
+        "QuantumOperatorLayer.condExp_is_cptp_projection",
+        "QuantumOperatorLayer.edgeLaw",
+        "QuantumOperatorLayer.inducedLocalComponent",
+        "QuantumOperatorLayer.inducedCommutantComponent",
+        "QuantumOperatorLayer.composedSubalgebraComponent",
+        "QuantumOperatorLayer.commutant_drain_blind_to_local",
+        "QuantumOperatorLayer.widening_subalgebra_heals_blindness"
+      ]
+    },
+    {
+      "en": "Capability 3 (BellBlindness): Bell states Phi+ and Phi- share identical I_2/2 local subsystem marginals and identical Z x Z computational-basis marginals while remaining globally orthogonal with trace distance 1 (bell_local_marginals_blind_and_global_orthogonal); all local hidden-variable and separable bipartite states satisfy |CHSH| <= 2 (lhv_chsh_le_two, isSeparable_chsh_le_two), whereas Bell states attain 2*sqrt(2) > 2 (bell_chsh_eq_two_sqrt_two, bell_not_separable), separating three-layer universal blindness laws from commutative-only laws (three_layer_blindness_separation).",
+      "declarations": [
+        "QuantumOperatorLayer.bell_local_marginals_blind_and_global_orthogonal",
+        "QuantumOperatorLayer.bell_compBasis_contrasts_joint_marginal",
+        "QuantumOperatorLayer.lhv_chsh_le_two",
+        "QuantumOperatorLayer.separable_chsh_le_two",
+        "QuantumOperatorLayer.IsSeparable",
+        "QuantumOperatorLayer.isSeparable_chsh_le_two",
+        "QuantumOperatorLayer.bell_chsh_eq_two_sqrt_two",
+        "QuantumOperatorLayer.bell_not_separable",
+        "QuantumOperatorLayer.bellPhiMinus_not_separable",
+        "QuantumOperatorLayer.three_layer_blindness_separation"
+      ]
+    },
+    {
+      "en": "Capability 4 (PetzRecovery, Propositions 4A-4D): The Petz transpose channel petzChannel is CPTP (petz_is_cptp), fixes the reference state (petz_fixes_reference), recovers unitary channels and subalgebra conditional expectations identically (petz_unitary_exact_recovery, petz_condExp_exact_recovery), satisfies the Barnum-Knill entanglement-fidelity inequality F_e(R_Petz o Phi) >= F_e(R o Phi)^2 with strict suboptimality witnessed on bit-flip (barnum_knill_petz_bound, barnum_knill_strict_suboptimality_witness), obeys quantum chi^2_1 data processing and trace-norm headroom bounds (chi2_data_processing, traceNorm_sq_le_chi2, continuous_chi2_headroom_margin), and specializes classically to Bayes-Petz Pinsker recovery and KL-zero reversibility (classical_pinsker, classical_bayes_petz_recovery_bound, kl_zero_exact_reversibility, kl_loss_margin_transfer, oplax_paced_petz_summary).",
+      "declarations": [
+        "QuantumOperatorLayer.petzChannel",
+        "QuantumOperatorLayer.petz_is_cptp",
+        "QuantumOperatorLayer.petz_fixes_reference",
+        "QuantumOperatorLayer.petz_unitary_exact_recovery",
+        "QuantumOperatorLayer.petz_condExp_exact_recovery",
+        "QuantumOperatorLayer.petz_ampDamp_nonrecovery_witness",
+        "QuantumOperatorLayer.barnum_knill_petz_bound",
+        "QuantumOperatorLayer.barnum_knill_strict_suboptimality_witness",
+        "QuantumOperatorLayer.chi2Divergence",
+        "QuantumOperatorLayer.chi2_data_processing",
+        "QuantumOperatorLayer.traceNorm_sq_le_chi2",
+        "QuantumOperatorLayer.continuous_chi2_headroom_margin",
+        "QuantumOperatorLayer.classical_pinsker",
+        "QuantumOperatorLayer.classical_bayes_petz_recovery_bound",
+        "QuantumOperatorLayer.kl_zero_exact_reversibility",
+        "QuantumOperatorLayer.kl_loss_margin_transfer",
+        "QuantumOperatorLayer.oplax_paced_petz_summary"
+      ]
+    },
+    {
+      "en": "Commutative Degeneration Bridges & Three-Layer Synthesis (QuantumCommutativeBridge): Under diagonal/commutative subalgebras, quantum trace distance equals ObservationalFidelity.tvDist (diagState_traceDist_eq_tvDist), quantum chi^2_1 equals Pearson chi^2 (diagState_chi2_eq_pearson), kernelToKraus pushes forward identically to ObservationalFidelity.pushKernel, petzChannel reduces to classical bayesRecover (petz_specializes_to_bayes, petz_specializes_to_bayes_any), diagonal states are separable and obey |CHSH| <= 2 (diagonal_state_obeys_chsh_two), unit-sector subalgebras collapse to classical edgeLaw OpenComponents (commutative_subalgebra_induced_openComponent), and three_layer_operator_synthesis joins Layer 1 (OpenComposition, OplaxHistory, PacedStock), Layer 2 (ObservationalFidelity), and Layer 3 (QuantumOperatorLayer).",
+      "declarations": [
+        "QuantumOperatorLayer.diagState",
+        "QuantumOperatorLayer.diagState_traceDist_eq_tvDist",
+        "QuantumOperatorLayer.diagState_chi2_eq_pearson",
+        "QuantumOperatorLayer.kernelToKraus",
+        "QuantumOperatorLayer.kernelToKraus_apply_diag",
+        "QuantumOperatorLayer.petz_specializes_to_bayes",
+        "QuantumOperatorLayer.petz_specializes_to_bayes_any",
+        "QuantumOperatorLayer.diagonal_state_obeys_chsh_two",
+        "QuantumOperatorLayer.commutative_subalgebra_induced_openComponent",
+        "QuantumOperatorLayer.three_layer_operator_synthesis"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "en": "Lean v4.30.0-rc2 Mathlib periphery package (#19, pinned to Mathlib ea11ccc0c5c7c4c562742e918fe2e0b2814a58aa) using standard axioms [Classical.choice, Quot.sound, propext] across 7 modules (500 declarations, 371 theorems), downstream of frozen Tier A (Becoming.OpenComposition, Becoming.OplaxHistory, Becoming.PacedStock) and Tier B ObservationalFidelity."
+    },
+    {
+      "en": "Finite-dimensional Hilbert/matrix spaces (M_n(C) and direct sums of Type I sectors), finite Kraus families satisfying sum K_k^dagger K_k = 1, and strictly positive reference/target density matrices (IsPosDef) where Petz inverse square roots or chi^2_1 inverses appear."
+    }
+  ],
+  "does_not_show": [
+    {
+      "kind": "scope",
+      "en": "Stage 1 Paper Attack honestly refuted sub-claim 4.0a: naive non-commutative Pinsker-Petz (0.5 * ||rho - R_Petz(Phi(rho))||_1^2 <= D(rho||sigma) - D(Phi(rho)||Phi(sigma))) fails on a 2x2 Z-dephasing witness (0.379793 > 0.357628, gap +0.022164), verified in verify_countermodels.py and diagnose_quantum_channel.py."
+    },
+    {
+      "kind": "scope",
+      "en": "Sub-claim 4.0b (JRS rotated Petz universal recovery and general matrix-logarithm Umegaki data processing) is explicitly deferred pending upstream Mathlib continuous-functional-calculus / Lieb concavity support; no infinite-dimensional Type II/III von Neumann factors, curved-spacetime unbounded operators, or real-time Lorentzian path integrals are formalized."
+    },
+    {
+      "kind": "correspondence",
+      "en": "Non-commutative operator bounds characterize structural possibilities under CPTP channels and subalgebras; classical neural networks and social/governance systems run on classical substrates and still require empirical Rule 2 validation rather than quantum analogies."
+    }
+  ],
+  "counterexamples": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean",
+      "detail": {
+        "en": "pauli_xz_no_joint_povm, pauli_luders_disturbs_x, and pauli_xy_robertson_attained witness intrinsic non-commuting incompatibility and Luders disturbance on unrestricted 2x2 PSD matrices."
+      }
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean",
+      "detail": {
+        "en": "commutant_drain_blind_to_local witnesses an A'-local drain hidden from all A-local observables in an 8x8 2-sector Type I algebra, healed by widening_subalgebra_heals_blindness."
+      }
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean",
+      "detail": {
+        "en": "bell_local_marginals_blind_and_global_orthogonal and bell_chsh_eq_two_sqrt_two (2*sqrt(2) > 2) witness entanglement blindness beyond separable/LHV bounds."
+      }
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PetzRecovery.lean",
+      "detail": {
+        "en": "petz_ampDamp_nonrecovery_witness and barnum_knill_strict_suboptimality_witness (coupled with Z-dephasing 4.0a refutation in verify_countermodels.py) bound Petz recovery sharpness."
+      }
+    }
+  ],
+  "standard_boundaries": [
+    "no-ethical-premise-core-axiom-free",
+    "no-evaluation",
+    "discrete-steps",
+    "formal-not-empirical",
+    "names-provisional",
+    "omission-not-refutation"
+  ],
+  "validation_scope": {
+    "en": "AI-written (26 November 2026); two-stage Paper Attack + parallel Lean 4.30.0-rc2 formalization across 7 modules (500 declarations, 371 theorems, 0 sorry/admit, standard axioms [Classical.choice, Quot.sound, propext], receipt quantum-operator-layer-checks/20261126T152956.795759Z), verified under -B -O with verify_countermodels.py, diagnose_quantum_channel.py, NonVacuityProbe/adversarial checks, and post-victory audit; isolated from frozen Tier A core. No independent human review recorded yet."
+  },
+  "next_delta": {
+    "en": "Human read by Ren; revisit JRS rotated Petz / Umegaki DPI (4.0b) once upstream Mathlib lands continuous functional calculus / Lieb concavity."
+  },
+  "correspondence": {
+    "en": "Extends the Theory of Becoming formal map from two semantic layers (deterministic Tier A relations and classical ObservationalFidelity probability) to three via finite-dimensional Type I von Neumann subalgebras, endogenous edge-mode centers (cf. arXiv:2611.34924 finite causal-diamond algebras), Bell/CHSH non-locality, and Petz recovery."
+  },
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer.lean",
+  "aliases": [
+    "QuantumOperatorLayer.three_layer_operator_synthesis",
+    "QuantumOperatorLayer.pauli_xz_no_joint_povm",
+    "QuantumOperatorLayer.typeI_center_eq_span_centralProj",
+    "QuantumOperatorLayer.three_layer_blindness_separation",
+    "QuantumOperatorLayer.barnum_knill_petz_bound",
+    "QuantumOperatorLayer.diagState_traceDist_eq_tvDist",
+    "QuantumOperatorLayer.petz_specializes_to_bayes_any"
+  ],
+  "dependencies": [
+    {
+      "id": "observational-fidelity-and-multi-regime-error",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Imports ObservationalFidelity.FinDist, FinKernel, tvDist, pushKernel, per_query_not_implies_joint_marginal, zero_tv_does_not_prevent_fiber_viability_split, and viability_risk_transfer_bound into commutative degeneration bridges and three-layer synthesis."
+      }
+    },
+    {
+      "id": "open-interface-composition-and-replacement",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Imports Becoming.OpenComposition (OpenComponent, compose) into SubalgebraBoundary.composedSubalgebraComponent and QuantumCommutativeBridge.commutative_subalgebra_induced_openComponent."
+      }
+    },
+    {
+      "id": "oplax-history-comparison-and-relational-loss",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Imports Becoming.OplaxHistory (C2CoupledAlignmentWitness) into BellBlindness.three_layer_blindness_separation and QuantumCommutativeBridge.three_layer_operator_synthesis."
+      }
+    },
+    {
+      "id": "paced-stock-and-cadence-margin-sandwich",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Imports Becoming.PacedStock (slack_certifies_fine_kernel) into PetzRecovery.oplax_paced_petz_summary and QuantumCommutativeBridge.three_layer_operator_synthesis."
+      }
+    }
+  ],
+  "related": [],
+  "references": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer.lean",
+      "role": "proof",
+      "declarations": [],
+      "sha256": "db812d61670d8feda7a608bf891746d7295dff9451d88a5746849bc3e0c54ec0"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean",
+      "role": "proof",
+      "declarations": [
+        "QuantumOperatorLayer.IsHermitian",
+        "QuantumOperatorLayer.IsUnitary",
+        "QuantumOperatorLayer.IsOrthoProjFamily",
+        "QuantumOperatorLayer.IsPosSemidef",
+        "QuantumOperatorLayer.IsPosDef",
+        "QuantumOperatorLayer.DensityState",
+        "QuantumOperatorLayer.SpectralWitness",
+        "QuantumOperatorLayer.PosSpectralWitness",
+        "QuantumOperatorLayer.KrausChannel",
+        "QuantumOperatorLayer.traceNormSplit",
+        "QuantumOperatorLayer.traceDist"
+      ],
+      "sha256": "7bc7383f7e744dc158aeea343433a35b11fe049b3412ef58108fe6ff48468746"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean",
+      "role": "proof",
+      "declarations": [
+        "QuantumOperatorLayer.pauli_xz_noncommuting",
+        "QuantumOperatorLayer.noncommuting_no_common_diagonalization",
+        "QuantumOperatorLayer.pauli_xz_no_joint_povm",
+        "QuantumOperatorLayer.ludersChannel",
+        "QuantumOperatorLayer.luders_preserves_measured",
+        "QuantumOperatorLayer.luders_nondisturb_iff_commute",
+        "QuantumOperatorLayer.noncommuting_luders_disturbs",
+        "QuantumOperatorLayer.pauli_luders_disturbs_x",
+        "QuantumOperatorLayer.robertson_uncertainty",
+        "QuantumOperatorLayer.pauli_xy_robertson_attained",
+        "QuantumOperatorLayer.commuting_observables_joint_dist",
+        "QuantumOperatorLayer.classical_vs_quantum_incompatibility_contrast"
+      ],
+      "sha256": "64a32b86903d53c7e0cdffc1548829b6867e8b99fede7dbb7b59f24b0b21f8b3"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean",
+      "role": "proof",
+      "declarations": [
+        "QuantumOperatorLayer.localSubalgebra",
+        "QuantumOperatorLayer.commutantSubalgebra",
+        "QuantumOperatorLayer.centerAlgebra",
+        "QuantumOperatorLayer.typeI_commutant_eq",
+        "QuantumOperatorLayer.typeI_double_commutant",
+        "QuantumOperatorLayer.typeI_center_eq_span_centralProj",
+        "QuantumOperatorLayer.center_finrank_eq",
+        "QuantumOperatorLayer.condExpChannel",
+        "QuantumOperatorLayer.condExp_is_cptp_projection",
+        "QuantumOperatorLayer.edgeLaw",
+        "QuantumOperatorLayer.inducedLocalComponent",
+        "QuantumOperatorLayer.inducedCommutantComponent",
+        "QuantumOperatorLayer.composedSubalgebraComponent",
+        "QuantumOperatorLayer.commutant_drain_blind_to_local",
+        "QuantumOperatorLayer.widening_subalgebra_heals_blindness"
+      ],
+      "sha256": "082ee51e6a78610bd1f487728cd375e3f280c3c51f3a66a0471069b2517340f6"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean",
+      "role": "proof",
+      "declarations": [
+        "QuantumOperatorLayer.bell_local_marginals_blind_and_global_orthogonal",
+        "QuantumOperatorLayer.bell_compBasis_contrasts_joint_marginal",
+        "QuantumOperatorLayer.lhv_chsh_le_two",
+        "QuantumOperatorLayer.separable_chsh_le_two",
+        "QuantumOperatorLayer.IsSeparable",
+        "QuantumOperatorLayer.isSeparable_chsh_le_two",
+        "QuantumOperatorLayer.bell_chsh_eq_two_sqrt_two",
+        "QuantumOperatorLayer.bell_not_separable",
+        "QuantumOperatorLayer.bellPhiMinus_not_separable",
+        "QuantumOperatorLayer.three_layer_blindness_separation"
+      ],
+      "sha256": "b8f2a6cf12a56963f8ed2bfe303f35ee1e1708ba70735fe495a8fd7b6e35902c"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PetzRecovery.lean",
+      "role": "proof",
+      "declarations": [
+        "QuantumOperatorLayer.petzChannel",
+        "QuantumOperatorLayer.petz_is_cptp",
+        "QuantumOperatorLayer.petz_fixes_reference",
+        "QuantumOperatorLayer.petz_unitary_exact_recovery",
+        "QuantumOperatorLayer.petz_condExp_exact_recovery",
+        "QuantumOperatorLayer.petz_ampDamp_nonrecovery_witness",
+        "QuantumOperatorLayer.barnum_knill_petz_bound",
+        "QuantumOperatorLayer.barnum_knill_strict_suboptimality_witness",
+        "QuantumOperatorLayer.chi2Divergence",
+        "QuantumOperatorLayer.chi2_data_processing",
+        "QuantumOperatorLayer.traceNorm_sq_le_chi2",
+        "QuantumOperatorLayer.continuous_chi2_headroom_margin",
+        "QuantumOperatorLayer.classical_pinsker",
+        "QuantumOperatorLayer.classical_bayes_petz_recovery_bound",
+        "QuantumOperatorLayer.kl_zero_exact_reversibility",
+        "QuantumOperatorLayer.kl_loss_margin_transfer",
+        "QuantumOperatorLayer.oplax_paced_petz_summary"
+      ],
+      "sha256": "ff715c095eaa0365cb5d45c758a8846a18a67cad3aa955e4c5a97e6fba308179"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumCommutativeBridge.lean",
+      "role": "proof",
+      "declarations": [
+        "QuantumOperatorLayer.diagState",
+        "QuantumOperatorLayer.diagState_traceDist_eq_tvDist",
+        "QuantumOperatorLayer.diagState_chi2_eq_pearson",
+        "QuantumOperatorLayer.kernelToKraus",
+        "QuantumOperatorLayer.kernelToKraus_apply_diag",
+        "QuantumOperatorLayer.petz_specializes_to_bayes",
+        "QuantumOperatorLayer.petz_specializes_to_bayes_any",
+        "QuantumOperatorLayer.diagonal_state_obeys_chsh_two",
+        "QuantumOperatorLayer.commutative_subalgebra_induced_openComponent",
+        "QuantumOperatorLayer.three_layer_operator_synthesis"
+      ],
+      "sha256": "6e1e6822399e3cf447c3a34dc2173f63a0e9505372995b57800fea7696eb883a"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/check_quantum_operator_layer.py",
+      "role": "integration",
+      "sha256": "0efae1ca637e792f54ff85749b0f0394179f3dda653d6c6f2ceec75747453527"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/verify_countermodels.py",
+      "role": "provenance",
+      "sha256": "9d2387aa20cb1b9322aefd5bc33f4da17e9a82aca20b5260e43f8ed96c9c53e8"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/diagnose_quantum_channel.py",
+      "role": "provenance",
+      "sha256": "1550b141ad8937a2851c459148a73cf7735362a631860cfe420d550d3d2aa00f"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/PAPER-ATTACK.md",
+      "role": "review",
+      "sha256": "58e089fcc0809767133616d04f7a87360c328d3ad76006e3318327290adf9c73"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/quantum-operator-layer-checks/20261126T152956.795759Z/verification.json",
+      "role": "receipt",
+      "sha256": "d1052899c47a016642321b2727d985e3f77f76ffd05ccf2b6ed3a21f23057bdf",
+      "declarations": []
+    }
+  ],
+  "proof_bindings": [
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/quantum-operator-layer-checks/20261126T152956.795759Z/verification.json",
+      "sha256_pointer": "/source_sha256/QuantumOperatorLayer",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    }
+  ],
+  "history": [
+    {
+      "en": "26 November 2026 (v2 Three-Semantic-Layer Architecture): added Tier B #19 QuantumOperatorLayer (Mathlib v4.30.0-rc2, 7 modules, 500 declarations / 371 theorems, receipt 20261126T152956.795759Z) formalizing incompatible observations, endogenous subalgebra edge modes, Bell/CHSH three-layer separation, Petz recovery (4A-4D, with honest Z-dephasing refutation of 4.0a and deferral of 4.0b), and commutative degeneration bridges onto ObservationalFidelity, Becoming.OpenComposition, Becoming.OplaxHistory, and Becoming.PacedStock, paired with verify_countermodels.py and diagnose_quantum_channel.py. AI-written."
+    }
+  ]
+}

@@ -1,11 +1,12 @@
 {
   "status": "passed",
-  "utc": "20261126T141755.249731Z",
+  "utc": "20261126T152956.795759Z",
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
   "mathlib_revision": "ea11ccc0c5c7c4c562742e918fe2e0b2814a58aa",
   "python_optimize": true,
-  "retained_run": "quantum-operator-layer-checks/20261126T141755.249731Z",
+  "retained_run": "quantum-operator-layer-checks/20261126T152956.795759Z",
   "target_module": "QuantumOperatorLayer",
+  "bridge_module": "QuantumOperatorLayer",
   "layer3_modules": [
     "QuantumOperatorLayer.QuantumOperatorBase",
     "QuantumOperatorLayer.IncompatibleObservables",
@@ -667,7 +668,7 @@
     "QuantumOperatorLayer": "db812d61670d8feda7a608bf891746d7295dff9451d88a5746849bc3e0c54ec0"
   },
   "checker_sha256": {
-    "check_quantum_operator_layer.py": "7c4e0481f58805a3c6b47492651c0911162bfc5cd38254ad3e9b5d517aacea94",
+    "check_quantum_operator_layer.py": "0efae1ca637e792f54ff85749b0f0394179f3dda653d6c6f2ceec75747453527",
     "check_becoming.py": "e3741a162f67074a790fd7c1bb6493c846775c003c0e513c542a000379c0a1d5"
   },
   "source_commit": {
@@ -49835,7 +49836,7 @@
     "QuantumOperatorLayer.QuantumOperatorBase.lean": "7bc7383f7e744dc158aeea343433a35b11fe049b3412ef58108fe6ff48468746",
     "QuantumOperatorLayer.SubalgebraBoundary.lean": "082ee51e6a78610bd1f487728cd375e3f280c3c51f3a66a0471069b2517340f6",
     "QuantumOperatorLayer.lean": "db812d61670d8feda7a608bf891746d7295dff9451d88a5746849bc3e0c54ec0",
-    "check_quantum_operator_layer.py": "7c4e0481f58805a3c6b47492651c0911162bfc5cd38254ad3e9b5d517aacea94",
+    "check_quantum_operator_layer.py": "0efae1ca637e792f54ff85749b0f0394179f3dda653d6c6f2ceec75747453527",
     "countermodels.log": "4779b91d821151073e5e301123b7dbbae3ea807edabb1b3db995f7c35c26e0da",
     "version.log": "6b38d6160c0223bc189f88caad3d56588b06ca7af2b81d19cb4dbcef5024f387"
   }

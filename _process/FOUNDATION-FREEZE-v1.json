@@ -135,9 +135,9 @@
         "producer_script": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/check_becoming.py"
       },
       "tier_b": {
-        "expected_entries": 18,
+        "expected_entries": 19,
         "max_stale_entries": 0,
-        "expected_mathlib_entries": 16,
+        "expected_mathlib_entries": 17,
         "expected_non_mathlib_entries": 2
       },
       "tier_c": {
