@@ -167,6 +167,123 @@ def name_words(full: str):
     ]
 
 
+def _load_cgv():
+    import sys as _sys
+    if str(HERE) not in _sys.path:
+        _sys.path.insert(0, str(HERE))
+    import check_generative_viability as cgv  # noqa: E402
+    return cgv
+
+
+def _assert_l1_env_zero_axioms(
+    tc: unittest.TestCase,
+    run_lean,
+    module_name: str,
+    lean_file: Path,
+    source: str,
+    tmp_path: Path,
+    expected_inj_eq: int,
+) -> None:
+    _, named, _ = scan_declarations(source)
+    pkg_dir = tmp_path / "GenerativeViability"
+    pkg_dir.mkdir(exist_ok=True)
+    rel_mod = module_name.split(".")[-1]
+    olean = pkg_dir / f"{rel_mod}.olean"
+    comp = run_lean(["-o", str(olean), str(lean_file)], extra_lean_path=tmp_path)
+    tc.assertEqual(comp.returncode, 0, comp.stdout + comp.stderr)
+    tc.assertEqual(comp.stdout.strip(), "", comp.stdout)
+    tc.assertEqual(comp.stderr.strip(), "", comp.stderr)
+
+    allowed_inj_eq = sorted(
+        f"{full}.mk.injEq"
+        for kind, full in named
+        if kind in ("structure", "inductive")
+    )
+    allowed_inj_eq_lean = ", ".join(f"`{n}" for n in allowed_inj_eq)
+    env_probe_src = (
+        "import Lean\n"
+        f"import {module_name}\n"
+        "open Lean in\n"
+        "#eval show MetaM Unit from do\n"
+        "  let env ← getEnv\n"
+        f"  let some modIdx := env.getModuleIdx? `{module_name}\n"
+        f"    | throwError \"{module_name} module missing\"\n"
+        f"  let allowedInjEq : List Name := [{allowed_inj_eq_lean}]\n"
+        "  let mut total : Nat := 0\n"
+        "  let mut injEqSeen : Nat := 0\n"
+        "  let mut congrSeen : Nat := 0\n"
+        "  let mut nonempty : List String := []\n"
+        "  for (n, _) in env.constants.toList do\n"
+        "    if env.getModuleIdxFor? n == some modIdx then\n"
+        "      total := total + 1\n"
+        "      let s := n.toString\n"
+        "      if s.endsWith \".congr_simp\" then\n"
+        "        congrSeen := congrSeen + 1\n"
+        "      let axioms ← Lean.collectAxioms n\n"
+        "      let isRegisteredInjEq := allowedInjEq.contains n\n"
+        "      if isRegisteredInjEq then\n"
+        "        injEqSeen := injEqSeen + 1\n"
+        "        if axioms.toList != [`propext] then\n"
+        "          throwError s!\"unexpected axioms on registered injEq {n}: {axioms.toList}\"\n"
+        "      else\n"
+        "        if !axioms.isEmpty then\n"
+        "          nonempty := nonempty.concat s!\"{s}:{axioms.toList}\"\n"
+        "      if !isRegisteredInjEq && !n.isInternal && !Lean.isPrivateName n && !s.contains \"._\" then\n"
+        "        IO.println s!\"CONST:{s}\"\n"
+        "  IO.println s!\"INJEQ:{injEqSeen}\"\n"
+        "  IO.println s!\"CONGR:{congrSeen}\"\n"
+        "  IO.println s!\"NONEMPTY:{nonempty}\"\n"
+        "  IO.println s!\"TOTAL:{total}\"\n"
+    )
+    probe_name = f"EnvProbe_{rel_mod}.lean"
+    env_probe_file = tmp_path / probe_name
+    env_probe_file.write_text(env_probe_src, encoding="utf-8")
+    probe_res = run_lean([str(env_probe_file)], extra_lean_path=tmp_path)
+    tc.assertEqual(probe_res.returncode, 0, probe_res.stdout + probe_res.stderr)
+    tc.assertEqual(probe_res.stderr.strip(), "")
+
+    env_consts = []
+    total_checked = 0
+    inj_eq_seen = -1
+    congr_seen = -1
+    nonempty_line = ""
+    for ln in probe_res.stdout.splitlines():
+        if ln.startswith("CONST:"):
+            env_consts.append(ln[len("CONST:"):].strip())
+        elif ln.startswith("INJEQ:"):
+            inj_eq_seen = int(ln[len("INJEQ:"):].strip())
+        elif ln.startswith("CONGR:"):
+            congr_seen = int(ln[len("CONGR:"):].strip())
+        elif ln.startswith("NONEMPTY:"):
+            nonempty_line = ln.strip()
+        elif ln.startswith("TOTAL:"):
+            total_checked = int(ln[len("TOTAL:"):].strip())
+    tc.assertEqual(inj_eq_seen, expected_inj_eq)
+    tc.assertEqual(congr_seen, 0, f"{module_name} had .congr_simp constants: {congr_seen}")
+    tc.assertEqual(nonempty_line, "NONEMPTY:[]", f"{module_name} non-empty axioms: {nonempty_line}")
+    tc.assertGreaterEqual(total_checked, len(named))
+    parsed_names = [full for _, full in named]
+    tc.assertTrue(
+        set(parsed_names).issubset(set(env_consts)),
+        f"Parsed declarations missing from env: {set(parsed_names) - set(env_consts)}",
+    )
+
+    all_targets = sorted(set(parsed_names) | set(env_consts))
+    audit_src = f"import {module_name}\n" + "\n".join(
+        f"#print axioms {name}" for name in all_targets
+    ) + "\n"
+    audit_file = tmp_path / f"Audit_{rel_mod}.lean"
+    audit_file.write_text(audit_src, encoding="utf-8")
+    audit_res = run_lean([str(audit_file)], extra_lean_path=tmp_path)
+    tc.assertEqual(audit_res.returncode, 0, audit_res.stdout + audit_res.stderr)
+    tc.assertEqual(audit_res.stderr.strip(), "")
+
+    lines = [ln for ln in audit_res.stdout.splitlines() if ln.strip()]
+    tc.assertEqual(len(lines), len(all_targets))
+    bad = [ln for ln in lines if "does not depend on any axioms" not in ln]
+    tc.assertEqual(bad, [], f"Non-empty axiom declarations in {module_name}: {bad}")
+
+
 class TestGenerativeViabilityCore(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
@@ -231,89 +348,16 @@ class TestGenerativeViabilityCore(unittest.TestCase):
         self.assertGreaterEqual(len(named), 100)
 
     def test_zero_axioms_every_declaration(self) -> None:
-        _, named, _ = scan_declarations(self.source)
         with tempfile.TemporaryDirectory() as tmp:
-            tmp_path = Path(tmp)
-            (tmp_path / "GenerativeViability").mkdir()
-            olean = tmp_path / "GenerativeViability" / "Core.olean"
-            comp = self._run_lean(["-o", str(olean), str(CORE_PATH)], extra_lean_path=tmp_path)
-            self.assertEqual(comp.returncode, 0, comp.stdout + comp.stderr)
-
-            allowed_inj_eq = sorted(
-                f"{full}.mk.injEq"
-                for kind, full in named
-                if kind in ("structure", "inductive")
+            _assert_l1_env_zero_axioms(
+                self,
+                self._run_lean,
+                "GenerativeViability.Core",
+                CORE_PATH,
+                self.source,
+                Path(tmp),
+                expected_inj_eq=7,
             )
-            allowed_inj_eq_lean = ", ".join(f"`{n}" for n in allowed_inj_eq)
-            # Query Lean's compiled environment for ALL constants defined in GenerativeViability.Core
-            # (catches any declaration form including `set_option ... in` or auxiliary constants).
-            env_probe_src = (
-                "import Lean\n"
-                "import GenerativeViability.Core\n"
-                "open Lean in\n"
-                "#eval show MetaM Unit from do\n"
-                "  let env ← getEnv\n"
-                "  let some modIdx := env.getModuleIdx? `GenerativeViability.Core\n"
-                "    | throwError \"GenerativeViability.Core module missing\"\n"
-                f"  let allowedInjEq : List Name := [{allowed_inj_eq_lean}]\n"
-                "  let mut total : Nat := 0\n"
-                "  let mut injEqSeen : Nat := 0\n"
-                "  for (n, _) in env.constants.toList do\n"
-                "    if env.getModuleIdxFor? n == some modIdx then\n"
-                "      total := total + 1\n"
-                "      let s := n.toString\n"
-                "      let axioms ← Lean.collectAxioms n\n"
-                "      let isRegisteredInjEq := allowedInjEq.contains n\n"
-                "      if isRegisteredInjEq then\n"
-                "        injEqSeen := injEqSeen + 1\n"
-                "        if axioms.toList != [`propext] then\n"
-                "          throwError s!\"unexpected axioms on registered injEq {n}: {axioms.toList}\"\n"
-                "      else\n"
-                "        if !axioms.isEmpty then\n"
-                "          throwError s!\"non-empty axioms on {n}: {axioms.toList}\"\n"
-                "      if !isRegisteredInjEq && !n.isInternal && !Lean.isPrivateName n && !s.contains \"._\" then\n"
-                "        IO.println s!\"CONST:{s}\"\n"
-                "  IO.println s!\"INJEQ:{injEqSeen}\"\n"
-                "  IO.println s!\"TOTAL:{total}\"\n"
-            )
-            env_probe_file = tmp_path / "EnvProbe.lean"
-            env_probe_file.write_text(env_probe_src, encoding="utf-8")
-            probe_res = self._run_lean([str(env_probe_file)], extra_lean_path=tmp_path)
-            self.assertEqual(probe_res.returncode, 0, probe_res.stdout + probe_res.stderr)
-            self.assertEqual(probe_res.stderr.strip(), "")
-
-            env_consts = []
-            total_checked = 0
-            inj_eq_seen = -1
-            for ln in probe_res.stdout.splitlines():
-                if ln.startswith("CONST:"):
-                    env_consts.append(ln[len("CONST:"):].strip())
-                elif ln.startswith("INJEQ:"):
-                    inj_eq_seen = int(ln[len("INJEQ:"):].strip())
-                elif ln.startswith("TOTAL:"):
-                    total_checked = int(ln[len("TOTAL:"):].strip())
-            self.assertEqual(inj_eq_seen, 7)
-            self.assertGreaterEqual(total_checked, len(named))
-            parsed_names = [full for _, full in named]
-            self.assertTrue(
-                set(parsed_names).issubset(set(env_consts)),
-                f"Parsed declarations missing from env: {set(parsed_names) - set(env_consts)}",
-            )
-
-            all_targets = sorted(set(parsed_names) | set(env_consts))
-            audit_src = "import GenerativeViability.Core\n" + "\n".join(
-                f"#print axioms {name}" for name in all_targets
-            ) + "\n"
-            audit_file = tmp_path / "Audit.lean"
-            audit_file.write_text(audit_src, encoding="utf-8")
-            audit_res = self._run_lean([str(audit_file)], extra_lean_path=tmp_path)
-            self.assertEqual(audit_res.returncode, 0, audit_res.stdout + audit_res.stderr)
-            self.assertEqual(audit_res.stderr.strip(), "")
-
-            lines = [ln for ln in audit_res.stdout.splitlines() if ln.strip()]
-            self.assertEqual(len(lines), len(all_targets))
-            bad = [ln for ln in lines if "does not depend on any axioms" not in ln]
-            self.assertEqual(bad, [], f"Non-empty axiom declarations: {bad}")
 
     def test_tamper_drop_floor_from_refine_admissible_fails(self) -> None:
         old = "extAdd (.fin (floor + p.probeDraw))"
@@ -468,6 +512,65 @@ class TestGenerativeViabilityCore(unittest.TestCase):
                 f"Expected proof failure in refined_macro_kernel_certifies_viability, got:\n{combined_out}",
             )
 
+    def test_tamper_gap4c_drop_hIncompat_from_universal_tension_fails(self) -> None:
+        old = (
+            "(hIncompat : ∃ y₁ y₂ : X, O₀.obs y₁ = O₀.obs y₂ ∧\n"
+            "      ∀ a : Act, ¬ (acceptable y₁ a ∧ acceptable y₂ a))"
+        )
+        new = "(_hIncompat : True)"
+        self.assertEqual(self.source.count(old), 2)
+        res = self._compile_mutated(self.source.replace(old, new, 1))
+        self.assertNotEqual(res.returncode, 0, "Dropping hIncompat must break universal_tension_split_opens_correction")
+
+    def test_tamper_gap4c_drop_hPostPolicy_from_universal_tension_fails(self) -> None:
+        old = "(hPostPolicy : ∃ π : Nat → Act, ∀ s : X, acceptable s (π ((splitBy O₀ p).obs s)))"
+        new = "(_hPostPolicy : True)"
+        self.assertEqual(self.source.count(old), 1)
+        res = self._compile_mutated(self.source.replace(old, new, 1))
+        self.assertNotEqual(res.returncode, 0, "Dropping hPostPolicy must break universal_tension_split_opens_correction")
+
+    def test_core_gap4c_universal_instantiation_probe(self) -> None:
+        probe_src = (
+            "import GenerativeViability.Core\n"
+            "open GenerativeViability Becoming\n"
+            "def probePlant : Plant Nat Bool where\n"
+            "  next n _ := n % 2\n"
+            "  stepDraw n b := if (n % 2 == 0) == b then 0 else 3\n"
+            "  renewal _ _ := 1\n"
+            "  infeasible _ _ := false\n"
+            "  floor := 1\n"
+            "def probeO0 : Partition Nat := ⟨fun _ => 0, 1⟩\n"
+            "def probeP : Probe Nat := ⟨fun n => n % 2, 1⟩\n"
+            "def probeAccept (n : Nat) (b : Bool) : Prop := (n % 2 == 0) = b\n"
+            "example :\n"
+            "    let st₀ := initClosedState probeO0 0 5\n"
+            "    let st₁ := closedLoopStep probePlant [0, 1] [false, true] (fun _ => 0) [probeP] false st₀\n"
+            "    st₁.O = splitBy probeO0 probeP ∧\n"
+            "    classCount [0, 1] probeO0 < classCount [0, 1] st₁.O ∧\n"
+            "    OpenedCorrection.OpensAlong\n"
+            "      (closedLoopProcess probePlant [0, 1] [false, true] (fun _ => 0) [probeP] false)\n"
+            "      (fun st s => st.O.obs s) probeAccept (fun st _ => probePlant.floor ≤ st.res) st₀ st₁ := by\n"
+            "  have hAdm : RefineAdmissible (compatible [0, 1] probeO0 (initClosedState probeO0 0 5).hist)\n"
+            "      [false, true] probePlant.stepDebit (fun _ => 0) probePlant.floor probeO0 5 probeP :=\n"
+            "    (refineAdmissibleBool_true_iff _ _ _ _ _ _ _ _).mp rfl\n"
+            "  have h := universal_tension_split_opens_correction probePlant [0, 1] [false, true]\n"
+            "    (fun _ => 0) probeO0 [probeP] false 0 5 probeP probeAccept (.head _) (by decide) (.head _)\n"
+            "    hAdm (fun q hq _ => ListTests.mem_singleton_iff.mp hq)\n"
+            "    ⟨0, 1, rfl, fun a ⟨ha1, ha2⟩ => by\n"
+            "      dsimp [probeAccept] at ha1 ha2\n"
+            "      cases a <;> simp_all⟩\n"
+            "    ⟨fun o => Nat.beq o (pairCode 0 0), fun s => by\n"
+            "      dsimp [probeAccept, splitBy, probeO0, probeP]\n"
+            "      have hm : s % 2 = 0 ∨ s % 2 = 1 := Nat.mod_two_eq_zero_or_one s\n"
+            "      rcases hm with hs | hs <;> simp [hs] <;> decide⟩\n"
+            "  exact ⟨h.1, h.2.1, h.2.2.2⟩\n"
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp) / "Gap4cProbe.lean"
+            p.write_text(probe_src, encoding="utf-8")
+            res = self._run_lean([str(p)])
+            self.assertEqual(res.returncode, 0, res.stdout + res.stderr)
+
 
 class TestCognitiveFlowAndBridges(unittest.TestCase):
     @classmethod
@@ -497,9 +600,12 @@ class TestCognitiveFlowAndBridges(unittest.TestCase):
     def tearDownClass(cls) -> None:
         cls._tmpdir.cleanup()
 
-    def _run_lean(self, args):
+    def _run_lean(self, args, extra_lean_path=None):
         env = os.environ.copy()
-        env["LEAN_PATH"] = f"{self.tmp_path}:{BECOMING_OLEAN_ROOT}"
+        paths = [str(self.tmp_path), str(BECOMING_OLEAN_ROOT)]
+        if extra_lean_path is not None:
+            paths.insert(0, str(extra_lean_path))
+        env["LEAN_PATH"] = ":".join(paths)
         return subprocess.run(
             [str(self.lean_bin), *args],
             capture_output=True,
@@ -507,6 +613,27 @@ class TestCognitiveFlowAndBridges(unittest.TestCase):
             env=env,
             timeout=90,
         )
+
+    def _run_lean_with_mathlib(self, args, extra_lean_paths=None):
+        cgv = _load_cgv()
+        mpaths = cgv.mathlib_path()
+        env = os.environ.copy()
+        paths = [str(p) for p in (extra_lean_paths or [])] + [str(BECOMING_OLEAN_ROOT)] + [str(p) for p in mpaths]
+        env["LEAN_PATH"] = ":".join(paths)
+        return subprocess.run(
+            [str(self.lean_bin), *args],
+            capture_output=True,
+            text=True,
+            env=env,
+            timeout=240,
+        )
+
+    def _ensure_cog_olean(self) -> Path:
+        cog_olean = self.tmp_path / "GenerativeViability" / "CognitiveFlow.olean"
+        if not cog_olean.exists():
+            comp = self._run_lean(["-o", str(cog_olean), str(self.cog_path)])
+            self.assertEqual(comp.returncode, 0, comp.stdout + comp.stderr)
+        return cog_olean
 
     def _compile_mutated_cog(self, mutated_src: str) -> subprocess.CompletedProcess:
         with tempfile.TemporaryDirectory() as sub:
@@ -517,9 +644,7 @@ class TestCognitiveFlowAndBridges(unittest.TestCase):
     def test_cognitive_flow_hygiene_and_zero_axioms(self) -> None:
         user_prefix = "/" + "Users/"
         self.assertNotIn(user_prefix, self.cog_source)
-        self.assertNotIn(user_prefix, self.bridge_source)
         self.assertIn("AI-written", self.cog_source)
-        self.assertIn("AI-written", self.bridge_source)
 
         code, named, unnamed = scan_declarations(self.cog_source)
         self.assertEqual(unnamed, [])
@@ -535,35 +660,163 @@ class TestCognitiveFlowAndBridges(unittest.TestCase):
                 f"Unexpected import in CognitiveFlow: {mod}",
             )
 
-        for label, src in [("CognitiveFlow", self.cog_source), ("CognitiveBridges", self.bridge_source)]:
-            _, decls, un = scan_declarations(src)
-            self.assertEqual(un, [], label)
-            hits = {
-                full: sorted(set(name_words(full)) & MARKET_WORDS)
-                for _, full in decls
-                if set(name_words(full)) & MARKET_WORDS
+        hits = {
+            full: sorted(set(name_words(full)) & MARKET_WORDS)
+            for _, full in named
+            if set(name_words(full)) & MARKET_WORDS
+        }
+        self.assertEqual(hits, {}, f"CognitiveFlow MARKET_WORDS: {hits}")
+
+        _assert_l1_env_zero_axioms(
+            self,
+            self._run_lean,
+            "GenerativeViability.CognitiveFlow",
+            self.cog_path,
+            self.cog_source,
+            self.tmp_path,
+            expected_inj_eq=7,
+        )
+
+    def test_cognitive_bridges_hygiene_and_standard_axioms(self) -> None:
+        cgv = _load_cgv()
+        mpaths = cgv.mathlib_path()
+        user_prefix = "/" + "Users/"
+        self.assertNotIn(user_prefix, self.bridge_source)
+        self.assertIn("AI-written", self.bridge_source)
+
+        code, named, unnamed = scan_declarations(self.bridge_source)
+        self.assertEqual(unnamed, [], f"Unnamed instances in CognitiveBridges: {unnamed}")
+        self.assertEqual(FORBIDDEN_CODE_RE.findall(code), [])
+        self.assertIsNone(
+            re.search(r"(?m)^[ \t]*(?:open|set_option|variable|universe|include|omit)\b[^\n]*?\bin[ \t]*\n", code),
+            "Multi-line open ... in before declaration breaks check_generative_viability",
+        )
+        self.assertIsNone(re.search(r"\blet\s+rec\b", code), "let rec forbidden in CognitiveBridges")
+        self.assertGreaterEqual(len(named), 4)
+
+        hits = {
+            full: sorted(set(name_words(full)) & MARKET_WORDS)
+            for _, full in named
+            if set(name_words(full)) & MARKET_WORDS
+        }
+        self.assertEqual(hits, {}, f"CognitiveBridges MARKET_WORDS: {hits}")
+
+        imports = re.findall(r"^import\s+(.+)$", code, re.M)
+        self.assertGreater(len(imports), 0)
+        for imp in imports:
+            mod = imp.strip()
+            self.assertFalse(
+                any(mod == bad or mod.startswith(bad) for bad in cgv.FORBIDDEN_UNBUILT_MATHLIB),
+                f"Forbidden unbuilt Mathlib import in CognitiveBridges: {mod}",
+            )
+            if mod.startswith("Mathlib"):
+                rel = mod.replace(".", "/") + ".olean"
+                self.assertTrue(
+                    any((base / rel).is_file() for base in mpaths),
+                    f"Mathlib .olean not prebuilt: {mod}",
+                )
+
+        with tempfile.TemporaryDirectory() as btmp:
+            bridge_tmp = Path(btmp)
+            pkg_dir = bridge_tmp / "GenerativeViability"
+            pkg_dir.mkdir()
+            for sibling in (
+                "Core.olean",
+                "CognitiveFlow.olean",
+                "ContinuousFEPBridge.olean",
+                "DynamicSubalgebraBoundary.olean",
+            ):
+                src_olean = BECOMING_OLEAN_ROOT / "GenerativeViability" / sibling
+                self.assertTrue(src_olean.exists(), f"Missing prebuilt sibling {src_olean}")
+                shutil.copy2(src_olean, pkg_dir / sibling)
+            bridge_olean = pkg_dir / "CognitiveBridges.olean"
+            comp = self._run_lean_with_mathlib(
+                ["-o", str(bridge_olean), str(self.bridge_path)],
+                extra_lean_paths=[bridge_tmp],
+            )
+            self.assertEqual(comp.returncode, 0, comp.stdout + comp.stderr)
+            self.assertEqual(comp.stdout.strip(), "", comp.stdout)
+            self.assertEqual(comp.stderr.strip(), "", comp.stderr)
+
+            probe_src = (
+                "import Lean\n"
+                "import GenerativeViability.CognitiveBridges\n"
+                "open Lean in\n"
+                "#eval show MetaM Unit from do\n"
+                "  let env ← getEnv\n"
+                "  let some modIdx := env.getModuleIdx? `GenerativeViability.CognitiveBridges\n"
+                "    | throwError \"GenerativeViability.CognitiveBridges module missing\"\n"
+                "  let stdAxioms : List Name := [`propext, `Classical.choice, `Quot.sound]\n"
+                "  let mut total : Nat := 0\n"
+                "  let mut badAxioms : List String := []\n"
+                "  for (n, _) in env.constants.toList do\n"
+                "    if env.getModuleIdxFor? n == some modIdx then\n"
+                "      total := total + 1\n"
+                "      let s := n.toString\n"
+                "      let axioms ← Lean.collectAxioms n\n"
+                "      if !axioms.toList.all (fun a => stdAxioms.contains a) then\n"
+                "        badAxioms := badAxioms.concat s!\"{s}:{axioms.toList}\"\n"
+                "      if !n.isInternal && !Lean.isPrivateName n && !s.contains \"._\" then\n"
+                "        IO.println s!\"CONST:{s}\"\n"
+                "      IO.println s!\"ANYCONST:{s}\"\n"
+                "  IO.println s!\"BADAXIOMS:{badAxioms}\"\n"
+                "  IO.println s!\"TOTAL:{total}\"\n"
+            )
+            probe_file = bridge_tmp / "BridgeEnvProbe.lean"
+            probe_file.write_text(probe_src, encoding="utf-8")
+            probe_res = self._run_lean_with_mathlib([str(probe_file)], extra_lean_paths=[bridge_tmp])
+            self.assertEqual(probe_res.returncode, 0, probe_res.stdout + probe_res.stderr)
+            self.assertEqual(probe_res.stderr.strip(), "")
+
+            env_consts = []
+            any_consts = []
+            bad_axioms_line = ""
+            total_checked = 0
+            for ln in probe_res.stdout.splitlines():
+                if ln.startswith("CONST:"):
+                    env_consts.append(ln[len("CONST:"):].strip())
+                elif ln.startswith("ANYCONST:"):
+                    any_consts.append(ln[len("ANYCONST:"):].strip())
+                elif ln.startswith("BADAXIOMS:"):
+                    bad_axioms_line = ln.strip()
+                elif ln.startswith("TOTAL:"):
+                    total_checked = int(ln[len("TOTAL:"):].strip())
+
+            self.assertEqual(bad_axioms_line, "BADAXIOMS:[]", bad_axioms_line)
+            self.assertGreaterEqual(total_checked, len(named))
+            all_market_hits = {
+                cname: sorted(set(name_words(cname)) & MARKET_WORDS)
+                for cname in any_consts
+                if set(name_words(cname)) & MARKET_WORDS
             }
-            self.assertEqual(hits, {}, f"{label} MARKET_WORDS: {hits}")
+            self.assertEqual(all_market_hits, {}, f"MARKET_WORDS in CognitiveBridges env: {all_market_hits}")
+            parsed_names = [full for _, full in named]
+            self.assertTrue(
+                set(parsed_names).issubset(set(env_consts)),
+                f"Parsed declarations missing from CognitiveBridges env: {set(parsed_names) - set(env_consts)}",
+            )
 
-        cog_olean = self.tmp_path / "GenerativeViability" / "CognitiveFlow.olean"
-        comp = self._run_lean(["-o", str(cog_olean), str(self.cog_path)])
-        self.assertEqual(comp.returncode, 0, comp.stdout + comp.stderr)
-        self.assertEqual(comp.stdout.strip(), "")
-        self.assertEqual(comp.stderr.strip(), "")
-
-        parsed_names = [full for _, full in named]
-        audit_src = "import GenerativeViability.CognitiveFlow\n" + "\n".join(
-            f"#print axioms {name}" for name in parsed_names
-        ) + "\n"
-        audit_file = self.tmp_path / "CogAudit.lean"
-        audit_file.write_text(audit_src, encoding="utf-8")
-        audit_res = self._run_lean([str(audit_file)])
-        self.assertEqual(audit_res.returncode, 0, audit_res.stdout + audit_res.stderr)
-        bad = [
-            ln for ln in audit_res.stdout.splitlines()
-            if ln.strip() and "does not depend on any axioms" not in ln
-        ]
-        self.assertEqual(bad, [], f"Non-empty axioms in CognitiveFlow: {bad}")
+            all_targets = sorted(set(parsed_names) | set(env_consts))
+            audit_src = "import GenerativeViability.CognitiveBridges\n" + "\n".join(
+                f"#print axioms {name}" for name in all_targets
+            ) + "\n"
+            audit_file = bridge_tmp / "BridgeAxiomAudit.lean"
+            audit_file.write_text(audit_src, encoding="utf-8")
+            audit_res = self._run_lean_with_mathlib([str(audit_file)], extra_lean_paths=[bridge_tmp])
+            self.assertEqual(audit_res.returncode, 0, audit_res.stdout + audit_res.stderr)
+            self.assertEqual(audit_res.stderr.strip(), "")
+            self.assertNotIn("sorryAx", audit_res.stdout)
+            allowed_std = {"propext", "Classical.choice", "Quot.sound"}
+            for dname in all_targets:
+                if f"'{dname}' does not depend on any axioms" in audit_res.stdout:
+                    continue
+                m = re.search(
+                    r"'" + re.escape(dname) + r"' depends on axioms:\s*\[([^\]]*)\]",
+                    audit_res.stdout,
+                )
+                self.assertIsNotNone(m, f"Missing/unexpected #print axioms for {dname}:\n{audit_res.stdout}")
+                axs = {a.strip() for a in m.group(1).split(",") if a.strip()}
+                self.assertTrue(axs <= allowed_std, f"Disallowed axiom on {dname}: {axs}")
 
     def test_tamper_drop_dHold_lt_dFast_fails(self) -> None:
         old = "(hHoldLt : fp.dHold < fp.dFast)"
@@ -627,6 +880,312 @@ class TestCognitiveFlowAndBridges(unittest.TestCase):
         self.assertEqual(self.cog_source.count(old), 1)
         res = self._compile_mutated_cog(self.cog_source.replace(old, new, 1))
         self.assertNotEqual(res.returncode, 0, "Dropping K-step crossing must fail autonomous post-withdrawal freedom")
+
+    def test_tamper_gap1_drop_hWindow_from_hold_buys_reading_fails(self) -> None:
+        old = "(hWindow : probes.length ≤ fp.lag - 1)"
+        new = "(_hWindow : True)"
+        self.assertEqual(self.cog_source.count(old), 1)
+        res = self._compile_mutated_cog(self.cog_source.replace(old, new, 1))
+        self.assertNotEqual(res.returncode, 0, "Dropping hWindow must fail inhibitory_hold_buys_reading_and_avoids_debit")
+
+    def test_tamper_gap1_drop_hHeadroom_from_hold_buys_reading_fails(self) -> None:
+        old = "(hHeadroom : fp.floor + (holdPhaseDraw fp + probeChainDraw probes) ≤ res₀)"
+        new = "(_hHeadroom : True)"
+        self.assertEqual(self.cog_source.count(old), 1)
+        res = self._compile_mutated_cog(self.cog_source.replace(old, new, 1))
+        self.assertNotEqual(res.returncode, 0, "Dropping hHeadroom must fail inhibitory_hold_buys_reading_and_avoids_debit")
+
+    def test_tamper_gap1_drop_hModel_from_hold_buys_reading_fails(self) -> None:
+        old = "(hModel : m.listed = xs)"
+        new = "(_hModel : True)"
+        self.assertEqual(self.cog_source.count(old), 1)
+        res = self._compile_mutated_cog(self.cog_source.replace(old, new, 1))
+        self.assertNotEqual(res.returncode, 0, "Dropping hModel must fail HeldForReading coupling")
+
+    def test_tamper_gap2_drop_drift_drain_from_bidirectional_coupling_fails(self) -> None:
+        old = (
+            "p.renewal < totalMetabolicDraw (p.cs.map p.streamOf) + p.driftPenalty c →\n"
+            "      ∀ (T m : Nat),\n"
+            "        ReadingSchedule.Unread s (some c) T ((p.grace c - 1) + m) →"
+        )
+        new = "True →\n      ∀ (T m : Nat),\n        True →"
+        self.assertEqual(self.cog_source.count(old), 1)
+        res = self._compile_mutated_cog(self.cog_source.replace(old, new, 1))
+        self.assertNotEqual(res.returncode, 0, "Dropping Unread drift hypothesis must fail Direction A2")
+
+    def test_tamper_gap2_drop_warn_threshold_from_pool_cap_fails(self) -> None:
+        old = "(∀ (res : Nat) (q : X → Nat) (P : Nat),\n      res ≤ p.floor + p.warnMargin →"
+        new = "(∀ (res : Nat) (q : X → Nat) (P : Nat),\n      True →"
+        self.assertEqual(self.cog_source.count(old), 1)
+        res = self._compile_mutated_cog(self.cog_source.replace(old, new, 1))
+        self.assertNotEqual(res.returncode, 0, "Dropping res ≤ floor + warnMargin must fail Direction B1")
+
+    def test_tamper_gap2_drop_metab_ge_from_b2_crash_fails(self) -> None:
+        old = "(p.renewal ≤ totalMetabolicDraw (p.cs.map p.streamOf) →"
+        new = "(True →"
+        self.assertEqual(self.cog_source.count(old), 1)
+        res = self._compile_mutated_cog(self.cog_source.replace(old, new, 1))
+        self.assertNotEqual(res.returncode, 0, "Dropping renewal ≤ metabDraw must fail Direction B2")
+
+    def test_tamper_gap3_drop_hBreak_from_scale_disturbance_fails(self) -> None:
+        old = "(hBreak : ¬ spec.scale.le (spec.scale.add spec.floor (spec.scale.add (scaleHoldTotalDraw spec) excess)) res₀) :"
+        new = "(_hBreak : True) :"
+        self.assertEqual(self.cog_source.count(old), 1)
+        res = self._compile_mutated_cog(self.cog_source.replace(old, new, 1))
+        self.assertNotEqual(res.returncode, 0, "Dropping hBreak must fail scale_disturbance_breaks_headroom")
+
+    def test_tamper_gap3_drop_hConsumeRev_from_scale_disturbance_fails(self) -> None:
+        old = (
+            "(hConsumeRev : ∀ r b d : V,\n"
+            "      spec_alt.scale.le spec_alt.floor b →\n"
+            "      spec_alt.scale.le b (spec_alt.stepRes r spec_alt.scale.zero d) →\n"
+            "      spec_alt.scale.le (spec_alt.scale.add b d) r)"
+        )
+        new = "(_hConsumeRev : True)"
+        self.assertEqual(self.cog_source.count(old), 1)
+        res = self._compile_mutated_cog(self.cog_source.replace(old, new, 1))
+        self.assertNotEqual(res.returncode, 0, "Dropping hConsumeRev must fail scale_disturbance_breaks_headroom")
+
+    def test_tamper_gap4b_drop_hCov_from_diagonal_tower_fails(self) -> None:
+        old = (
+            "(hCov : ∀ n k, k < n →\n"
+            "      ∃ idx, idx ∈ rep n ∧ ∀ x, read idx x = Diagonal.gap (fun b => !b) (Diagonal.unfolding k) x)"
+        )
+        new = "(_hCov : True)"
+        self.assertEqual(self.cog_source.count(old), 1)
+        res = self._compile_mutated_cog(self.cog_source.replace(old, new, 1))
+        self.assertNotEqual(res.returncode, 0, "Dropping covering hypothesis must fail metacognitive_diagonal_tower_breaches_cone")
+
+    def test_gap1_2_3_4_l1_metam_coupling_probes(self) -> None:
+        self._ensure_cog_olean()
+        probe_src = (
+            "import Lean\n"
+            "import GenerativeViability.CognitiveFlow\n"
+            "open Lean\n"
+            "example : GenerativeViability.FlowParams = Becoming.PacedStock.ThreePhaseParams := rfl\n"
+            "example : GenerativeViability.FlowState = Becoming.PacedStock.ThreePhaseState := rfl\n"
+            "example : GenerativeViability.flowProcess = Becoming.PacedStock.threePhaseProcess := rfl\n"
+            "example : GenerativeViability.flowOrbit = Becoming.PacedStock.threePhaseOrbit := rfl\n"
+            "example : GenerativeViability.inhibitoryHoldStep = (fun fp => Becoming.PacedStock.threePhaseStep fp true) := rfl\n"
+            "example : GenerativeViability.gatedSteerStep = (fun fp => Becoming.PacedStock.threePhaseStep fp false) := rfl\n"
+            "example : (GenerativeViability.natEcologySpec 1 4 3 1 (by decide)).scale =\n"
+            "    Becoming.Viability.natOrderedScale := rfl\n"
+            "example : (GenerativeViability.natFlowSpec GenerativeViability.witnessFlowParams 0 0 0).scale =\n"
+            "    Becoming.Viability.natOrderedScale := rfl\n"
+            "def collectLocal (env : Environment) (roots : List Name) : NameSet := Id.run do\n"
+            "  let mut visited : NameSet := {}\n"
+            "  let mut queue : List Name := roots\n"
+            "  let mut fuel : Nat := 8000\n"
+            "  while !queue.isEmpty && fuel > 0 do\n"
+            "    fuel := fuel - 1\n"
+            "    match queue with\n"
+            "    | [] => break\n"
+            "    | n :: rest =>\n"
+            "      queue := rest\n"
+            "      if visited.contains n then continue\n"
+            "      visited := visited.insert n\n"
+            "      let s := n.toString\n"
+            "      if s.startsWith \"GenerativeViability.\" || s.startsWith \"Becoming.\" then\n"
+            "        if let some ci := env.constants.find? n then\n"
+            "          for u in ci.type.getUsedConstants do\n"
+            "            if !visited.contains u then queue := u :: queue\n"
+            "          let val? := match ci with\n"
+            "            | .thmInfo v => some v.value\n"
+            "            | .defnInfo v => some v.value\n"
+            "            | _ => none\n"
+            "          if let some v := val? then\n"
+            "            for u in v.getUsedConstants do\n"
+            "              if !visited.contains u then queue := u :: queue\n"
+            "  return visited\n"
+            "#eval show MetaM Unit from do\n"
+            "  let env ← getEnv\n"
+            "  let some g1 := env.constants.find? `GenerativeViability.inhibitory_hold_buys_reading_and_avoids_debit\n"
+            "    | throwError \"missing gap1 theorem\"\n"
+            "  let g1Type := g1.type.getUsedConstants\n"
+            "  for req in [`GenerativeViability.FlowParams, `GenerativeViability.holdInquiryProcess,\n"
+            "      `GenerativeViability.fiberHeadroom, `GenerativeViability.Refines,\n"
+            "      `Becoming.HeldForReading.shortfall, `Becoming.HeldForReading.byRule,\n"
+            "      `Becoming.Viability.Kernel] do\n"
+            "    if !g1Type.contains req then throwError s!\"Gap 1 type missing {req}\"\n"
+            "  let some g2 := env.constants.find? `GenerativeViability.bidirectional_material_attentional_coupling\n"
+            "    | throwError \"missing gap2 theorem\"\n"
+            "  let g2Type := g2.type.getUsedConstants\n"
+            "  for req in [`GenerativeViability.CoupledEcologyParams, `GenerativeViability.coupledEcologyOrbit,\n"
+            "      `GenerativeViability.coupledEcologyProcess, `GenerativeViability.totalUnhandledDrift,\n"
+            "      `GenerativeViability.attnWindowOf, `GenerativeViability.poolCapOf,\n"
+            "      `Becoming.ReadingSchedule.Within, `Becoming.ReadingSchedule.Unread,\n"
+            "      `Becoming.ReadingSchedule.PoolWithin] do\n"
+            "    if !g2Type.contains req then throwError s!\"Gap 2 type missing {req}\"\n"
+            "  let ecoUsed := collectLocal env [`GenerativeViability.nat_ecology_via_ordered_spec]\n"
+            "  for req in [`GenerativeViability.scale_ecology_viable_kernel, `GenerativeViability.scale_ecology_overload_breaches] do\n"
+            "    if !ecoUsed.contains req then throwError s!\"nat_ecology_via_ordered_spec missing {req}\"\n"
+            "  let flowUsed := collectLocal env [`GenerativeViability.nat_flow_via_ordered_spec]\n"
+            "  if !flowUsed.contains `GenerativeViability.scale_inhibitory_hold_widens_headroom then\n"
+            "    throwError \"nat_flow_via_ordered_spec missing scale_inhibitory_hold_widens_headroom\"\n"
+            "  let diagUsed := collectLocal env [`GenerativeViability.metacognitive_diagonal_tower_breaches_cone]\n"
+            "  for req in [`Becoming.PacedStock.diagonal_covering_draw_ge,\n"
+            "      `Becoming.Diagonal.unfolding_unfolds, `Becoming.Diagonal.flip_moves] do\n"
+            "    if !diagUsed.contains req then throwError s!\"Gap 4b missing {req}\"\n"
+            "  let some g4b := env.constants.find? `GenerativeViability.metacognitive_diagonal_tower_breaches_cone\n"
+            "    | throwError \"missing gap4b theorem\"\n"
+            "  for bad in g4b.type.getUsedConstants do\n"
+            "    if bad.toString.contains \"metaTowerDraw\" then throwError s!\"Exogenous {bad} in gap4b type\"\n"
+        )
+        probe_file = self.tmp_path / "FlowSemanticsProbe.lean"
+        probe_file.write_text(probe_src, encoding="utf-8")
+        res = self._run_lean([str(probe_file)])
+        self.assertEqual(res.returncode, 0, res.stdout + res.stderr)
+
+    def test_cognitive_bridges_semantic_probes_and_tampers(self) -> None:
+        with tempfile.TemporaryDirectory() as btmp:
+            bridge_tmp = Path(btmp)
+            probe_src = (
+                "import Lean\n"
+                "import GenerativeViability.CognitiveBridges\n"
+                "open Lean\n"
+                "example : (GenerativeViability.l2EcologySpec 1 4 3 1).scale = UniversalKernel.realOrderedScale := rfl\n"
+                "example : (GenerativeViability.l2FlowSpec 1 3 3 1 1 1 1 0 0 0\n"
+                "    (by norm_num) (by norm_num) (by norm_num) le_rfl le_rfl le_rfl).scale =\n"
+                "    UniversalKernel.realOrderedScale := rfl\n"
+                "example : (∑ ω : Fin 2 → Bool, GenerativeViability.bernoulliProb 2 (9 / 20 : ℝ) ω) = 1 :=\n"
+                "  GenerativeViability.sum_bernoulliProb_eq_one 2 (9 / 20)\n"
+                "example : (1 : ℝ) + GenerativeViability.hazardHoldDraw_1tick 2 3 1 1 ≤ 6 := by\n"
+                "  unfold GenerativeViability.hazardHoldDraw_1tick; norm_num\n"
+                "def collectBridge (env : Environment) (roots : List Name) : NameSet := Id.run do\n"
+                "  let mut visited : NameSet := {}\n"
+                "  let mut queue : List Name := roots\n"
+                "  let mut fuel : Nat := 12000\n"
+                "  while !queue.isEmpty && fuel > 0 do\n"
+                "    fuel := fuel - 1\n"
+                "    match queue with\n"
+                "    | [] => break\n"
+                "    | n :: rest =>\n"
+                "      queue := rest\n"
+                "      if visited.contains n then continue\n"
+                "      visited := visited.insert n\n"
+                "      let s := n.toString\n"
+                "      if s.startsWith \"GenerativeViability.\" || s.startsWith \"Becoming.\" ||\n"
+                "         s.startsWith \"QuantumOperatorLayer.\" || s.startsWith \"UniversalKernel.\" then\n"
+                "        if let some ci := env.constants.find? n then\n"
+                "          for u in ci.type.getUsedConstants do\n"
+                "            if !visited.contains u then queue := u :: queue\n"
+                "          let val? := match ci with\n"
+                "            | .thmInfo v => some v.value\n"
+                "            | .defnInfo v => some v.value\n"
+                "            | _ => none\n"
+                "          if let some v := val? then\n"
+                "            for u in v.getUsedConstants do\n"
+                "              if !visited.contains u then queue := u :: queue\n"
+                "  return visited\n"
+                "#eval show MetaM Unit from do\n"
+                "  let env ← getEnv\n"
+                "  let some modIdx := env.getModuleIdx? `GenerativeViability.CognitiveBridges\n"
+                "    | throwError \"missing CognitiveBridges module\"\n"
+                "  let mut ecoRealCount : Nat := 0\n"
+                "  let mut flowRealCount : Nat := 0\n"
+                "  for (n, ci) in env.constants.toList do\n"
+                "    if env.getModuleIdxFor? n == some modIdx then\n"
+                "      let used := ci.type.getUsedConstants\n"
+                "      if used.contains `GenerativeViability.OrderedEcologySpec && used.contains `Real then\n"
+                "        ecoRealCount := ecoRealCount + 1\n"
+                "      if used.contains `GenerativeViability.OrderedFlowSpec && used.contains `Real then\n"
+                "        flowRealCount := flowRealCount + 1\n"
+                "  if ecoRealCount == 0 then throwError \"No OrderedEcologySpec Real in CognitiveBridges\"\n"
+                "  if flowRealCount == 0 then throwError \"No OrderedFlowSpec Real in CognitiveBridges\"\n"
+                "  let l2Used := collectBridge env [`GenerativeViability.l2_fep_coarse_blindness_vs_refined_flow_viability,\n"
+                "    `GenerativeViability.l2_parametric_ecology_and_fep_flow_bridge]\n"
+                "  for req in [`UniversalKernel.realOrderedScale,\n"
+                "      `GenerativeViability.scale_ecology_viable_kernel,\n"
+                "      `GenerativeViability.scale_ecology_overload_breaches,\n"
+                "      `GenerativeViability.scale_inhibitory_hold_widens_headroom,\n"
+                "      `GenerativeViability.scale_disturbance_breaks_headroom] do\n"
+                "    if !l2Used.contains req then throwError s!\"L2 bridge missing {req}\"\n"
+                "  for thm in [`GenerativeViability.l3_introspection_disturbance_vs_commuting_widening,\n"
+                "      `GenerativeViability.l3_parametric_commuting_vs_pauli_wall,\n"
+                "      `GenerativeViability.material_cognitive_metacognitive_periodic_table] do\n"
+                "    let used := collectBridge env [thm]\n"
+                "    for req in [`QuantumOperatorLayer.luders_nondisturb_iff_commute,\n"
+                "        `GenerativeViability.maxDisturbDraw_eq_zero_of_commute,\n"
+                "        `GenerativeViability.incompatible_probe_raises_l3_burden,\n"
+                "        `QuantumOperatorLayer.pauli_xz_no_joint_povm,\n"
+                "        `GenerativeViability.scale_inhibitory_hold_widens_headroom,\n"
+                "        `GenerativeViability.scale_disturbance_breaks_headroom,\n"
+                "        `UniversalKernel.realOrderedScale] do\n"
+                "      if !used.contains req then throwError s!\"{thm} missing {req}\"\n"
+                "  let some bernCi := env.constants.find? `GenerativeViability.bernoulliProb\n"
+                "    | throwError \"missing bernoulliProb\"\n"
+                "  let bernConsts := bernCi.type.getUsedConstants\n"
+                "  for req in [`Fin, `Bool, `Real] do\n"
+                "    if !bernConsts.contains req then throwError s!\"bernoulliProb type missing {req}\"\n"
+                "  let cf2Used := collectBridge env [`GenerativeViability.cf2_precision_agility_tradeoff_l2,\n"
+                "    `GenerativeViability.cf2_calibration_iff_alignment]\n"
+                "  for req in [`GenerativeViability.bernoulliProb,\n"
+                "      `GenerativeViability.bernoulliProb_nonneg,\n"
+                "      `GenerativeViability.sum_bernoulliProb_eq_one,\n"
+                "      `GenerativeViability.hazardHoldDraw_2tick,\n"
+                "      `GenerativeViability.l2_stochastic_hold_precision_calibration_iff] do\n"
+                "    if !cf2Used.contains req then throwError s!\"Gap 5 missing {req}\"\n"
+            )
+            probe_file = bridge_tmp / "BridgeSemanticsProbe.lean"
+            probe_file.write_text(probe_src, encoding="utf-8")
+            probe_res = self._run_lean_with_mathlib([str(probe_file)], extra_lean_paths=[bridge_tmp])
+            self.assertEqual(probe_res.returncode, 0, probe_res.stdout + probe_res.stderr)
+
+            neg_snippets = [
+                (
+                    "NegConsumeRev.lean",
+                    "import GenerativeViability.CognitiveBridges\n"
+                    "open GenerativeViability\n"
+                    "theorem bad_consumeRev (spec spec_alt : OrderedFlowSpec ℝ)\n"
+                    "    (hSc : spec_alt.scale = spec.scale) (hFl : spec_alt.floor = spec.floor)\n"
+                    "    (hLg : spec_alt.lag = spec.lag) (hDf : spec_alt.dFast = spec.dFast)\n"
+                    "    (hDh : spec_alt.dHold = spec.dHold) (hDg : spec_alt.dGate = spec.dGate)\n"
+                    "    (hIa : spec_alt.iterAdd = spec.iterAdd)\n"
+                    "    (hObs : spec.scale.le (spec.scale.add (scaleTotalObsTerm spec) 1) (scaleTotalObsTerm spec_alt))\n"
+                    "    (hBreak : ¬ spec.scale.le (spec.scale.add spec.floor (spec.scale.add (scaleHoldTotalDraw spec) 1)) 7) :\n"
+                    "    ¬ Viability.Kernel (scaleFlowProcess (scaleHoldStep spec_alt))\n"
+                    "      (fun st => spec_alt.scale.le spec_alt.floor st.res) ⟨f3_0, spec_alt.lag, 7⟩ :=\n"
+                    "  (scale_disturbance_breaks_headroom spec spec_alt 7 1 (by decide)\n"
+                    "    hSc hFl hLg hDf hDh hDg hIa hObs (fun _ _ _ _ _ => trivial) hBreak).2.2\n",
+                    "Trivial hConsumeRev must fail scale_disturbance_breaks_headroom",
+                ),
+                (
+                    "NegBernoulliRange.lean",
+                    "import GenerativeViability.CognitiveBridges\n"
+                    "example : ∀ ω : Fin 2 → Bool, 0 ≤ GenerativeViability.bernoulliProb 2 (-1 / 2 : ℝ) ω := by\n"
+                    "  intro ω; exact GenerativeViability.bernoulliProb_nonneg 2 (-1 / 2) (by norm_num) (by norm_num) ω\n",
+                    "Negative p = -1/2 must fail bernoulliProb_nonneg",
+                ),
+                (
+                    "NegBernoulliSumTwo.lean",
+                    "import GenerativeViability.CognitiveBridges\n"
+                    "example : (∑ ω : Fin 2 → Bool, GenerativeViability.bernoulliProb 2 (9 / 20 : ℝ) ω) = 2 := by\n"
+                    "  rw [GenerativeViability.sum_bernoulliProb_eq_one]; norm_num\n",
+                    "PMF sum equal to 2 must fail",
+                ),
+                (
+                    "NegLag2Burst.lean",
+                    "import GenerativeViability.CognitiveBridges\n"
+                    "example : (1 : ℝ) + GenerativeViability.hazardHoldDraw_2tick 2 3 1 1 ≤ 6 := by\n"
+                    "  unfold GenerativeViability.hazardHoldDraw_2tick; norm_num\n",
+                    "lag = 2 2-tick burst at res0 = 6 must fail",
+                ),
+            ]
+            for fname, src, msg in neg_snippets:
+                nf = bridge_tmp / fname
+                nf.write_text(src, encoding="utf-8")
+                nres = self._run_lean_with_mathlib([str(nf)], extra_lean_paths=[bridge_tmp])
+                self.assertNotEqual(nres.returncode, 0, msg)
+
+            # Mutated-copy tamper check on CognitiveBridges.lean lag = 2 burst wall:
+            old_wall = "(6 : ℝ) < 1 + hazardHoldDraw_2tick 2 3 1 1"
+            new_wall = "1 + hazardHoldDraw_2tick 2 3 1 1 ≤ (6 : ℝ)"
+            self.assertEqual(self.bridge_source.count(old_wall), 2)
+            mutated_bridge = self.bridge_source.replace(old_wall, new_wall, 1)
+            mut_file = bridge_tmp / "CognitiveBridgesMut.lean"
+            mut_file.write_text(mutated_bridge, encoding="utf-8")
+            mut_res = self._run_lean_with_mathlib([str(mut_file)], extra_lean_paths=[bridge_tmp])
+            self.assertNotEqual(mut_res.returncode, 0, "Falsifying lag = 2 burst wall in CognitiveBridges must fail")
 
 
 if __name__ == "__main__":
