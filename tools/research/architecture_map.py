@@ -293,7 +293,7 @@ SPEC = {
             ('QuantitativeTransfer', 'Rank-1 drift, panel SD, seq Gauss'),
             ('AlignmentReals & Wave 4', 'BecomingReals, InterfaceBits, Cone'),
             ('QuantumOperatorLayer (#19)', 'L3-operator Type I Z(A), Bell, Petz'),
-            ('RenewalBridge & FallibleInquiry', '2 legacy bridges (v4.30.0-rc2, no Mathlib)'),
+            ('RenewalBridge & Fallible', '2 legacy bridges (v4.30.0-rc2)'),
         ],
         'standalone_title': 'Standalone Checked Tracks',
         'standalone_lines': [
@@ -398,7 +398,7 @@ SPEC = {
             ('QuantitativeTransfer', '秩1漂移、面板SD、序列高斯'),
             ('AlignmentReals 与 Wave 4', 'BecomingReals、InterfaceBits、锥'),
             ('QuantumOperatorLayer (#19)', 'L3 非对易 Type I Z(A)、Bell、Petz'),
-            ('RenewalBridge & FallibleInquiry', '2 遗留桥（v4.30.0-rc2，无 Mathlib）'),
+            ('RenewalBridge & Fallible', '2 遗留桥（v4.30.0-rc2）'),
         ],
         'standalone_title': '独立核验轨',
         'standalone_lines': [
