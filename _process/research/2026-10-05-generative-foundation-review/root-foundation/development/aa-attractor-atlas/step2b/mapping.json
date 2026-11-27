@@ -10743,5 +10743,41 @@
   "takes_unbound": {
    "card-natural-number-amounts": "commitment"
   }
+ },
+ "Becoming.EndogenousHeadroomDP.minHeadroom_le_iff_exists_strategy": {
+  "family": "D",
+  "source": "source text",
+  "binders": [],
+  "takes_unbound": {
+   "card-discrete-steps": "commitment",
+   "headroom-dp-finite-transition-table": "definition"
+  }
+ },
+ "Becoming.AffectedPartyVerification.affected_party_wins_pre_capture_race": {
+  "family": "C",
+  "source": "source text",
+  "binders": [],
+  "takes_unbound": {
+   "card-discrete-steps": "commitment",
+   "affected-party-local-truth-port": "definition"
+  }
+ },
+ "Becoming.AffectedPartyVerification.truthPortWatch_zero_false_alarms_on_intact": {
+  "family": "C",
+  "source": "source text",
+  "binders": [],
+  "takes_unbound": {
+   "card-discrete-steps": "commitment",
+   "affected-party-local-truth-port": "definition"
+  }
+ },
+ "Becoming.AffectedPartyVerification.truthPortWatch_detects_and_rescues_pre_capture": {
+  "family": "C",
+  "source": "source text",
+  "binders": [],
+  "takes_unbound": {
+   "card-discrete-steps": "commitment",
+   "affected-party-local-truth-port": "definition"
+  }
  }
 }

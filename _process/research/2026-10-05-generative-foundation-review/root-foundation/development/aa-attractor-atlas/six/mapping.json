@@ -50827,5 +50827,86 @@
   "takes_unbound": {
    "qol-finite-type1-posdef": "definition"
   }
+ },
+ "Becoming.SeamLoopSwitchoverBridge.detected_upgrade_preserves_switchover_kernel_on_run": {
+  "family": "H",
+  "source": "source text",
+  "binders": [],
+  "takes_unbound": {
+   "card-discrete-steps": "commitment",
+   "seamloop-switchover-run-projection": "definition"
+  }
+ },
+ "Becoming.SeamLoopSwitchoverBridge.detected_upgrade_zero_draw_recovers_epoch": {
+  "family": "H",
+  "source": "source text",
+  "binders": [],
+  "takes_unbound": {
+   "card-discrete-steps": "commitment",
+   "seamloop-switchover-run-projection": "definition"
+  }
+ },
+ "Becoming.PulseSiteCapDiscovery.pulse_delta_eq_one_iff_route_eq": {
+  "family": "H",
+  "source": "source text",
+  "binders": [],
+  "takes_unbound": {
+   "card-discrete-steps": "commitment",
+   "pulse-discovery-stable-routing": "definition"
+  }
+ },
+ "Becoming.PulseSiteCapDiscovery.assignValid_iff_scheduleExecutes": {
+  "family": "H",
+  "source": "source text",
+  "binders": [],
+  "takes_unbound": {
+   "card-discrete-steps": "commitment",
+   "pulse-discovery-stable-routing": "definition"
+  }
+ },
+ "Becoming.DynamicSiteCapDiscovery.reprobe_refresh_recovers_after_precommit_rewire": {
+  "family": "H",
+  "source": "source text",
+  "binders": [],
+  "takes_unbound": {
+   "card-discrete-steps": "commitment",
+   "dynamic-discovery-lease-and-interval": "definition"
+  }
+ },
+ "Becoming.DynamicSiteCapDiscovery.jointLoadProbe_true_iff_multiResourceAdmits": {
+  "family": "H",
+  "source": "source text",
+  "binders": [],
+  "takes_unbound": {
+   "card-discrete-steps": "commitment",
+   "dynamic-discovery-lease-and-interval": "definition"
+  }
+ },
+ "Becoming.DynamicSiteCapDiscovery.minimax_iff_uniform_switchover_gate": {
+  "family": "H",
+  "source": "source text",
+  "binders": [],
+  "takes_unbound": {
+   "card-discrete-steps": "commitment",
+   "dynamic-discovery-lease-and-interval": "definition"
+  }
+ },
+ "Becoming.DownstreamConcernAndMediatedReturn.full_chain_strictly_best_iff": {
+  "family": "B",
+  "source": "source text",
+  "binders": [],
+  "takes_unbound": {
+   "card-discrete-steps": "commitment",
+   "downstream-chain-ordered-upkeep": "definition"
+  }
+ },
+ "Becoming.DownstreamConcernAndMediatedReturn.mediated_chain_viable_of_le_two_h": {
+  "family": "B",
+  "source": "source text",
+  "binders": [],
+  "takes_unbound": {
+   "card-discrete-steps": "commitment",
+   "downstream-chain-ordered-upkeep": "definition"
+  }
  }
 }

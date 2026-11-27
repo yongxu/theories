@@ -2,8 +2,6 @@
 
 [English](ALIGNMENT-FOUNDATION.md) · [首页](../../README.zh.md) · **对齐基础** · [人工审计指南](HUMAN-AUDIT-GUIDE.zh.md) · [规范地图](CANONICAL-MAP.zh.md) · [一页](ONE-PAGE.zh.md) · [成果登记（英文）](../../RESULTS.md) · [检验](../../TESTS.zh.md) · [审查包](review/README.zh.md)
 
-*本版落后于英文版：它依 2026 年 11 月 27 日的[英文版](ALIGNMENT-FOUNDATION.md)译出，英文版此后有改动，本版尚未随之修订；有出入处，以英文版为准。*
-
 *AI 撰写的公开入口文档（与现行核验回执同步；开头边界、失效之壁与诊断表阅读约 ≤ 10 分钟）。本文尚无独立人工审查记录。义以[英文版](ALIGNMENT-FOUNDATION.md)为准。本文不作任何推送、许可、对外联络或按次计费运行（[AGENTS.md](../../AGENTS.md) 规则 7）。可运行的 60 分钟审计路径见 [HUMAN-AUDIT-GUIDE.zh.md](HUMAN-AUDIT-GUIDE.zh.md)；全仓单一权威总账见 [CANONICAL-MAP.zh.md](CANONICAL-MAP.zh.md)（[英文总账](CANONICAL-MAP.md#live-repository-ledger)）。*
 
 > **边界先行——为何本工作不宣称自己是“唯一对齐方案（`"THE alignment"`）”：** 本工作不宣称给出唯一、完备或普遍适用的 AI 对齐解答。如[本项目方向页](../../_process/DIRECTION.md)所述，经机器核验的 Lean 核心只证明*相对于明示模型前提*成立的结构规律，而把现实中的训练过程或社会—技术制度对应到这些前提上始终是可错的辨识（[规则 2](../../AGENTS.md#what-to-work-on)）。另作为一条已证的元伦理边界，在至少有一个立场与一个形成（`p : Pos`、`f : F`）的前提下，任何只读取动力学且可满足的律都不蕴涵对一切意义指派都成立的无约束延续条件（`not_entails`）。最后，本地神经网络压力测试在梯度噪声、滞后与混叠下也会击穿形式模型中的名义余裕。
