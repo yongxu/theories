@@ -343,7 +343,7 @@ theorem trace_end {s t : State} {es : List (Option Sound)} (path : Trace recepti
 
 /-- **Reception has a trace along every list of slots**, ending at the exposure to them. -/
 theorem expose_trace (es : List (Option Sound)) (s : State) : Trace reception s es (expose es s) :=
-  (Assurance.trace_ofMap_iff _).mpr (expose_eq_foldl es s).symm
+  (Assurance.trace_ofMap_iff _).mpr (expose_eq_foldl es s)
 
 /-- What holds at the exposure to a list of slots holds where every trace along them ends. -/
 theorem along {s : State} {es : List (Option Sound)} {Q : State → Prop} (holds : Q (expose es s)) :

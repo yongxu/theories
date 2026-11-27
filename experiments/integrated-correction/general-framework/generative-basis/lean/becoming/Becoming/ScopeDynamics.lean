@@ -450,8 +450,6 @@ def wideSub : SubstratePool where
   x₀ := 9
   fromNothing := gEx_fromNothing
 
-theorem narrowSub_zero : narrowSub.level 0 = 9 := rfl
-theorem narrowSub_one : narrowSub.level 1 = 5 := rfl
 theorem narrowSub_two_plus : ∀ t, narrowSub.level (t + 2) = 0
   | 0 => rfl
   | t + 1 => by
@@ -554,8 +552,6 @@ def linGen : SelectionTerm.Generations LineageNode where
       | .m1 => []
     | _ + 1 => []
   amount _ _ := 1
-
-theorem linGen_one : linGen.family 1 = [.m1] := rfl
 
 theorem lin_balances : linFlow.Balances linWeb := fun t c => by
   cases t with
@@ -1417,7 +1413,6 @@ theorem witnessGateOpen_iff : ∀ t,
          (Withholding.Chain.step (Withholding.Chain.here PoolGateNode.cert) GateWaits.certToDef)
          (Nat.succ_le_succ (Nat.zero_le t)))⟩
 
-theorem witness_substrate_zero : recSubstrate gEx 12 5 2 witnessGateOpen 0 = 12 := rfl
 theorem witness_substrate_succ :
     ∀ t, recSubstrate gEx 12 5 2 witnessGateOpen (t + 1) = 9
   | 0 => rfl
@@ -1564,21 +1559,6 @@ def poolAt13 : ReciprocalPoolSystem PoolForm Unit PoolCap PoolGateNode where
   cap := poolCap
   T_cap := 0
   macro_of_safe safe := poolWeb_transformsViably safe witness13_substrate_le_13
-
-theorem assumeGuarantee_at_13 :
-    AdaptiveLoops.jointInv [()]
-      (fun _ => reciprocalLoopCert 5 2 1 (by decide))
-      (fun _ => 0) (fun _ => 8) (fun _ => 13, fun _ => 1) ∧
-    Viability.Kernel
-      (AdaptiveLoops.jointProcess [()] (fun _ => reciprocalOpenLoop 5 2)
-        (fun _ => reciprocalLoopCert 5 2 1 (by decide))
-        (reciprocalObs (8 + (1 + 1) * 5))
-        reciprocalChannel (fun _ e => gEx (e ())) (fun _ _ => 0) (fun _ => True))
-      (AdaptiveLoops.jointGuard [()] (fun _ => reciprocalOpenLoop 5 2)
-        (fun _ => reciprocalLoopCert 5 2 1 (by decide))
-        (fun _ => 8))
-      (fun _ => 13, fun _ => 1) :=
-  reciprocalGate_of_assumeGuarantee poolAt13 gEx_mono (by decide) (by decide)
 
 end ReciprocalStabilityWitness
 

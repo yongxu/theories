@@ -1050,19 +1050,6 @@ abbrev wayActiveWeb {U R : Type} (need : U → Nat) (kids : R → U → List U)
     (fun t => (WayUnderARule.course need kids next giving use s t).2)
     (fun t => WayUnderARule.Goes need (WayUnderARule.course need kids next giving use s t)) m
 
-theorem lineActiveWeb_dependent {U : Type} {need : U → Nat} {kids : U → List U}
-    {giving : Nat → Nat} {use : U → Nat} {s : List U × Nat} {m : Nat}
-    (atLeast : ∀ t u, u ∈ (LineOnAStock.course need kids giving use s t).1 → m ≤ need u) :
-    (lineActiveWeb need kids giving use s m).Dependent :=
-  activeUnitWeb_dependent fun t ⟨u, mu, le⟩ => Nat.le_trans (atLeast t u mu) le
-
-theorem wayActiveWeb_dependent {U R : Type} {need : U → Nat} {kids : R → U → List U}
-    {next : List U → R → R} {giving : Nat → Nat} {use : U → Nat} {s : (List U × R) × Nat}
-    {m : Nat}
-    (atLeast : ∀ t u, u ∈ (WayUnderARule.course need kids next giving use s t).1.1 → m ≤ need u) :
-    (wayActiveWeb need kids next giving use s m).Dependent :=
-  activeUnitWeb_dependent fun t ⟨u, mu, le⟩ => Nat.le_trans (atLeast t u mu) le
-
 theorem gated_one_of_fromNothing {giving : Nat → Nat} (nothing : RegimeMargin.FromNothing giving) :
     RegimeMargin.Gated giving 1
   | 0, _ => nothing
@@ -1206,22 +1193,6 @@ theorem line_family_excess_ends {U : Type} {need : U → Nat} {kids : U → List
     (fun act _ _ => match act with | ⟨u, mu, le⟩ => Nat.le_trans (atLeast u mu) le)
     (.head []) trivial (Nat.le_refl m)
 
-theorem line_family_excess_ends_one {U : Type} {need : U → Nat} {kids : U → List U}
-    {giving : Nat → Nat} {use : U → Nat} {s : List U × Nat} {T n k : Nat}
-    (nothing : RegimeMargin.FromNothing giving)
-    (needs : LineOnAStock.Needing need kids s.1)
-    (within : ∀ t, T ≤ t → t < T + (n + k) →
-      LineOnAStock.taken use (LineOnAStock.course need kids giving use s t).1 ≤
-        (LineOnAStock.course need kids giving use s t).2)
-    (excess : ∀ j, j < n →
-      giving ((LineOnAStock.course need kids giving use s (T + j)).2 -
-        LineOnAStock.taken use (LineOnAStock.course need kids giving use s (T + j)).1) <
-        LineOnAStock.taken use (LineOnAStock.course need kids giving use s (T + j)).1)
-    (start : (LineOnAStock.course need kids giving use s T).2 < n + 1) :
-    ¬ LineOnAStock.Goes need (LineOnAStock.course need kids giving use s (T + n + k)) :=
-  line_family_excess_ends (gated_one_of_fromNothing nothing) within excess start
-    fun u mu => needs (T + n + k) u (LineOnAStock.mem_generation s (T + n + k) u mu)
-
 theorem line_excess_terminates_goes {U : Type} {need : U → Nat} {kids : U → List U}
     {giving : Nat → Nat} {use : U → Nat} {s : List U × Nat} {T n : Nat}
     (nothing : RegimeMargin.FromNothing giving)
@@ -1309,23 +1280,6 @@ theorem way_family_excess_ends {U R : Type} {need : U → Nat} {kids : R → U �
     (fun act _ _ => match act with | ⟨u, mu, le⟩ => Nat.le_trans (atLeast u mu) le)
     (.head []) trivial (Nat.le_refl m)
 
-theorem way_family_excess_ends_one {U R : Type} {need : U → Nat} {kids : R → U → List U}
-    {next : List U → R → R} {giving : Nat → Nat} {use : U → Nat} {s : (List U × R) × Nat}
-    {T n k : Nat}
-    (nothing : RegimeMargin.FromNothing giving)
-    (needs : WayUnderARule.Needing need kids s.1.1)
-    (within : ∀ t, T ≤ t → t < T + (n + k) →
-      LineOnAStock.taken use (WayUnderARule.course need kids next giving use s t).1.1 ≤
-        (WayUnderARule.course need kids next giving use s t).2)
-    (excess : ∀ j, j < n →
-      giving ((WayUnderARule.course need kids next giving use s (T + j)).2 -
-        LineOnAStock.taken use (WayUnderARule.course need kids next giving use s (T + j)).1.1) <
-        LineOnAStock.taken use (WayUnderARule.course need kids next giving use s (T + j)).1.1)
-    (start : (WayUnderARule.course need kids next giving use s T).2 < n + 1) :
-    ¬ WayUnderARule.Goes need (WayUnderARule.course need kids next giving use s (T + n + k)) :=
-  way_family_excess_ends (gated_one_of_fromNothing nothing) within excess start
-    fun u mu => needs (T + n + k) u (WayUnderARule.reachUnit_course (T + n + k) mu)
-
 theorem way_excess_terminates_goes {U R : Type} {need : U → Nat} {kids : R → U → List U}
     {next : List U → R → R} {giving : Nat → Nat} {use : U → Nat} {s : (List U × R) × Nat}
     {T n : Nat}
@@ -1381,19 +1335,6 @@ theorem way_excess_terminates_goes {U R : Type} {need : U → Nat} {kids : R →
 
 def FirstOverdraw (takeFn levelFn : Nat → Nat) (tStar : Nat) : Prop :=
   levelFn tStar < takeFn tStar ∧ ∀ t, t < tStar → takeFn t ≤ levelFn t
-
-theorem exists_firstOverdraw {takeFn levelFn : Nat → Nat}
-    (hit : ∃ t, levelFn t < takeFn t) :
-    ∃ tStar, FirstOverdraw takeFn levelFn tStar := by
-  rcases hit with ⟨t, ht⟩
-  have hDec : ∀ k, (∀ j, j ≤ k → takeFn j ≤ levelFn j) ∨
-      ∃ m, m ≤ k ∧ levelFn m < takeFn m ∧ ∀ j, j < m → takeFn j ≤ levelFn j :=
-    first_of_decided (P := fun j => takeFn j ≤ levelFn j)
-      (Q := fun j => levelFn j < takeFn j)
-      (fun j => (Nat.lt_or_ge (levelFn j) (takeFn j)).elim Or.inr Or.inl)
-  rcases hDec t with allLe | ⟨tStar, _, hLt, hBefore⟩
-  · exact absurd (allLe t (Nat.le_refl t)) (Nat.not_le_of_gt ht)
-  · exact ⟨tStar, hLt, hBefore⟩
 
 theorem unit_balancesOn_iff_le {levelFn takeFn giving : Nat → Nat} {t : Nat}
     (step_eq : levelFn (t + 1) = RegimeMargin.step giving (takeFn t) (levelFn t)) :
@@ -1467,31 +1408,6 @@ theorem line_overdraw_separation {U : Type} {need : U → Nat} {kids : U → Lis
   have hSep := unit_overdraw_separation (giving := giving) (fun _ => rfl) first
   ⟨hSep.1, hSep.2.1, hSep.2.2.2.1, hSep.2.2.2.2.1, hSep.2.2.2.2.2⟩
 
-theorem way_overdraw_separation {U R : Type} {need : U → Nat} {kids : R → U → List U}
-    {next : List U → R → R} {giving : Nat → Nat} {use : U → Nat} {s : (List U × R) × Nat}
-    {tStar : Nat}
-    (first : FirstOverdraw
-      (fun t => LineOnAStock.taken use (WayUnderARule.course need kids next giving use s t).1.1)
-      (fun t => (WayUnderARule.course need kids next giving use s t).2) tStar) :
-    (∀ t, t < tStar →
-      (StockFlowBridge.wayFlow need kids next giving use s).BalancesOn
-        (StockFlowBridge.wayWeb need kids next giving use s) [()] t) ∧
-    (WayUnderARule.course need kids next giving use s (tStar + 1)).2 = giving 0 ∧
-    (WayUnderARule.course need kids next giving use s tStar).2 +
-        (StockFlowBridge.wayFlow need kids next giving use s).given tStar () <
-      (WayUnderARule.course need kids next giving use s (tStar + 1)).2 +
-        (StockFlowBridge.wayFlow need kids next giving use s).taken tStar () ∧
-    ¬ (StockFlowBridge.wayFlow need kids next giving use s).BalancesOn
-        (StockFlowBridge.wayWeb need kids next giving use s) [()] tStar ∧
-    ¬ (StockFlowBridge.wayFlow need kids next giving use s).Balances
-        (StockFlowBridge.wayWeb need kids next giving use s) :=
-  have hSep := unit_overdraw_separation (giving := giving) (fun _ => rfl) first
-  ⟨hSep.1, hSep.2.1, hSep.2.2.2.1, hSep.2.2.2.2.1, hSep.2.2.2.2.2⟩
-
-/- Concrete verified counter-model certifying why global `Flow.Balances` breaks at `t* = 1`:
-- `t = 0`: `level 0 = 4`, `taken 0 = 3 ≤ 4`, `level 1 = (4 - 3) + 1 = 2`, `BalancesOn [()] 0` holds.
-- `t* = 1`: `level 1 = 2 < 3 = taken 1` (`FirstOverdraw`), `level 2 = 0`, `BalancesOn [()] 1` fails
-  (`2 + 0 = 2 < 3 = 0 + 3`), `¬ Goes` at `t = 2`, and `¬ lineFlow.Balances lineWeb`. -/
 namespace OverdrawSeparationWitness
 
 def need (_ : Unit) : Nat := 1
@@ -1900,19 +1816,6 @@ def sigmaOdd : Nat → Nat
   | 0 => 0
   | j + 1 => 2 * j + 1
 
-theorem sigmaOdd_strict : Becoming.Strict sigmaOdd
-  | 0 => Nat.zero_lt_one
-  | j + 1 => by
-    show 2 * j + 1 < 2 * (j + 1) + 1
-    rw [Nat.mul_succ]
-    exact Nat.lt_of_lt_of_le (Nat.lt_succ_self (2 * j + 1)) (Nat.le_add_right _ 1)
-
-theorem flick_eq_true_odd : ∀ j, Strobe.flick (2 * j + 1) = true :=
-  fun j => Strobe.flick_odd j
-
-theorem flick_eq_false_even : ∀ j, Strobe.flick (2 * j) = false :=
-  fun j => Strobe.flick_even j
-
 theorem mod2_cases (t : Nat) : (∃ j, t = Strobe.twice j) ∨ (∃ j, t = Strobe.twice j + 1) := by
   induction t with
   | zero => exact Or.inl ⟨0, rfl⟩
@@ -2102,52 +2005,6 @@ theorem cadence_erases_timely_recovery {A U R : Type}
   rw [Nat.zero_add] at hTLe
   exact ⟨hFineGoes, T, hTLe, fun hG => hNotGoes ((hCoarseEq T hTLe).2 ▸ hG)⟩
 
-/-- **Strobe schedule erases window (`strobe_schedule_erases_window`).**
-Against a condition with margin `(1 + ℓ) * d ≤ m < (2 + ℓ) * d`, reading at every step
-keeps the condition (`ReadingSchedule.Keeps`), while reading only on `Strobe.twice` (missing odd
-steps where `other ≠ name c`) fails `Within _ _ 1` and therefore fails `Keeps`. -/
-theorem strobe_schedule_erases_window {X C : Type} [DecidableEq X] [DecidableEq C]
-    {name : C → X} {c : C} {other : X} (ne : other ≠ name c)
-    {ℓ d m : Nat} (fits : (1 + ℓ) * d ≤ m) (exceeds : m < (2 + ℓ) * d) :
-    let s_fine : Nat → X := fun _ => name c
-    let s_coarse : Nat → X := fun t => if Strobe.flick t then other else name c
-    ReadingSchedule.Keeps s_fine name c ℓ d m ∧
-    ¬ ReadingSchedule.Keeps s_coarse name c ℓ d m ∧
-    (∀ t, s_coarse t = name c ↔ ∃ s, t = Strobe.twice s) := by
-  let s_fine : Nat → X := fun _ => name c
-  let s_coarse : Nat → X := fun t => if Strobe.flick t then other else name c
-  have hFineWithin : ReadingSchedule.Within s_fine (name c) 1 :=
-    fun _ => ⟨0, Nat.zero_lt_one, rfl⟩
-  have hFineKeeps : ReadingSchedule.Keeps s_fine name c ℓ d m :=
-    ReadingSchedule.keeps_of_within hFineWithin fits
-  have hCoarseNotWithin : ¬ ReadingSchedule.Within s_coarse (name c) 1 := fun hWithin => by
-    rcases hWithin 1 with ⟨j, hj, hRead⟩
-    have hj0 : j = 0 := Nat.eq_zero_of_le_zero (Nat.le_of_lt_succ hj)
-    rw [hj0, Nat.add_zero] at hRead
-    have hFlick1 : Strobe.flick 1 = true := Strobe.flick_odd 0
-    dsimp only [s_coarse] at hRead
-    rw [hFlick1] at hRead
-    exact ne hRead
-  have hCoarseNotKeeps : ¬ ReadingSchedule.Keeps s_coarse name c ℓ d m := fun hKeeps =>
-    hCoarseNotWithin ((ReadingSchedule.keeps_iff_within (X := X) (C := C) fits exceeds).mp hKeeps)
-  have hReadAtTwice : ∀ t, s_coarse t = name c ↔ ∃ s, t = Strobe.twice s := fun t => by
-    dsimp only [s_coarse]
-    refine ⟨fun h => ?_, fun ⟨s, eq⟩ => ?_⟩
-    · cases hf : Strobe.flick t with
-      | true => rw [hf] at h; exact absurd h ne
-      | false =>
-        have hb : (!Strobe.flick t) = true := by rw [hf]; rfl
-        exact strobe_readsAt t |>.mp hb
-    · rw [eq, Strobe.flick_even s]; rfl
-  exact ⟨hFineKeeps, hCoarseNotKeeps, hReadAtTwice⟩
-
-/- **Concrete verified 6-step witness (`CadenceErasureWitness`).**
-From identical start `((false, ([.agg], 7)), false)`:
-- Fine reading (`readsFine _ := true`) detects `b_1 = true` at `t = 1`, switches to `.safe` by
-  `t = 3`, stabilizes at `x = 4`, and keeps `LineOnAStock.Goes` for ALL `t : Nat`.
-- Coarse strobe reading (`readsCoarse t := !Strobe.flick t`) satisfies `ReadsAt Strobe.twice` and
-  `ReadAtSpanEnd sigmaOdd`, misses every odd step `b_{2j+1} = true`, drains `7 → 6 → 5 → 4 → 3
-  → 2 → 0`, and hits `¬ LineOnAStock.Goes` at exact step `t = 6`. -/
 namespace CadenceErasureWitness
 
 inductive UnitKind where
@@ -2677,39 +2534,6 @@ theorem sampled_deadline_impossibility_at {A U R : Type}
       (PacedStock.pacedCourse fA need kids giving use h reads c₀ (T + M)).1.2.2 (T + M)
       (Nat.le_refl _) xEnd
   · exact ⟨T + k, noK⟩
-
-/-- **Unconditional `δ = 1` impossibility (`sampled_deadline_impossibility_lag1`).**
-For EVERY rule update `h` (even omniscient at `σ 1`), one post-sample step (`δ = 1`) still draws
-under `w_L` built at `L - 1`, collapsing whenever `x₀ < (H_min + y₂) + (H_bad - Y) * (L + 1)`. -/
-theorem sampled_deadline_impossibility_lag1 {A U R : Type}
-    {fA : A → R → A} {need : U → Nat} {kids : R → U → List U}
-    {giving : Nat → Nat} {use : U → Nat}
-    {Y H_bad H_min y₂ L : Nat} {r_bad : R} {a₀ : A} {w₀ : List U} {x₀ : Nat}
-    (nothing : RegimeMargin.FromNothing giving)
-    (most : RegimeMargin.AtMost giving Y)
-    (yLtH : Y < H_bad)
-    (hLe : H_bad ≤ H_min + y₂)
-    (short2 : RegimeMargin.Short giving H_min y₂)
-    (needsPos : ∀ u, 0 < need u ∧ need u ≤ H_min + y₂)
-    (lower : PacedStock.LowerDrawWhileMet H_bad need kids giving use r_bad w₀ x₀ (L + 1))
-    (floorDraw : ∀ w, w ≠ [] → H_min ≤ LineOnAStock.taken use w)
-    (underThreshold : x₀ < (H_min + y₂) + (H_bad - Y) * (L + 1)) :
-    ∀ (σ : Nat → Nat) (reads : Nat → Bool) (h : PacedStock.StockState A U → R → R),
-      σ 0 = 0 → σ 1 = L → Becoming.Strict σ → PacedStock.ReadAtSpanEnd σ reads →
-      let c₀ : PacedStock.StockState A U × R := ((a₀, (w₀, x₀)), r_bad)
-      ((∀ t, t < L + 1 →
-          LineOnAStock.Goes need (PacedStock.pacedCourse fA need kids giving use h reads c₀ t).1.2) →
-        (PacedStock.pacedCourse fA need kids giving use h reads c₀ (L + 1)).1.2.2 < H_min + y₂) ∧
-      ∃ t, ¬ LineOnAStock.Goes need (PacedStock.pacedCourse fA need kids giving use h reads c₀ t).1.2 := by
-  intro σ reads h σ0 σ1 strict cadence
-  have hAt := sampled_deadline_impossibility_at (fA := fA) (c₀ := ((a₀, (w₀, x₀)), r_bad))
-    (T := 0) (M := L + 1) nothing most yLtH hLe short2
-    needsPos floorDraw
-    (lagDraw_one_of_lower (fA := fA) (a₀ := a₀) σ σ0 σ1 strict reads cadence lower h)
-    (by show x₀ < (H_min + y₂) + (H_bad - Y) * (L + 1); exact underThreshold)
-  refine ⟨fun hG => ?_, hAt.2⟩
-  rw [← Nat.zero_add (L + 1)]
-  exact hAt.1 fun t _ ht => by rw [Nat.zero_add] at ht; exact hG t ht
 
 /-- **Part C3a (`sampled_deadline_impossibility`).**
 Bundles:

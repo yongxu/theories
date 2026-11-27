@@ -145,12 +145,6 @@ theorem sum_eq_next_size_on {α : Type} {G : SelectionTerm.Generations α} {t : 
     G.sum t = G.size (t + 1) :=
   (total_congr_on byNumAt).trans (G.born_eq t)
 
-/-- Helper: global `ByNumber` equates `G.sum t` directly to `G.size (t + 1)`. -/
-theorem sum_eq_next_size_of_byNumber {α : Type} {G : SelectionTerm.Generations α}
-    (byNum : Reproduction.Generations.ByNumber G) (t : Nat) :
-    G.sum t = G.size (t + 1) :=
-  Reproduction.Generations.ByNumber.sum_eq byNum t
-
 /-- **Finite-Horizon Derived Reproduction Surplus from Selection.**
 Scoped strictly to steps `t < K` with `T < K`: from initial replacement `G.size 0 ≤ G.size 1`,
 `ByNumber`, support-topped amounts, and exact transmission up to `K`, together with a moved mean
@@ -598,18 +592,6 @@ theorem multiSiteFlow_given_site (st : Nat → (Ext → Nat) × S) (env : Nat �
         (multiSiteDrawAt C envDraw st env t) (st t).1) :=
   (Nat.zero_add _).trans ((Nat.zero_add _).trans (Nat.add_zero _))
 
-theorem multiSiteFlow_taken_nonSite (st : Nat → (Ext → Nat) × S) (env : Nat → Env) (t : Nat) :
-    (multiSiteFlow C G envDraw st env).taken t .component = 0 ∧
-    (multiSiteFlow C G envDraw st env).taken t .environment = 0 ∧
-    (multiSiteFlow C G envDraw st env).taken t .renewer = 0 :=
-  ⟨rfl, rfl, rfl⟩
-
-theorem multiSiteFlow_given_nonSite (st : Nat → (Ext → Nat) × S) (env : Nat → Env) (t : Nat) :
-    (multiSiteFlow C G envDraw st env).given t .component = 0 ∧
-    (multiSiteFlow C G envDraw st env).given t .environment = 0 ∧
-    (multiSiteFlow C G envDraw st env).given t .renewer = 0 :=
-  ⟨rfl, rfl, rfl⟩
-
 /-- **Pointwise Multi-Site Conservation Iff Pre-Overdraw.** -/
 theorem multiSite_balance_site_iff {st : Nat → (Ext → Nat) × S} {env : Nat → Env} {dist : Nat → Dist}
     (step_eq : ∀ t, st (t + 1) = OpenComposition.closedStep C obs channel G envDraw (st t) (env t, dist t))
@@ -1020,26 +1002,11 @@ inductive Locus where
 def giving (rem : Nat) : Nat :=
   if Nat.ble 2 rem && Nat.ble rem 13 then 1 else 0
 
-theorem giving_from_nothing : RegimeMargin.FromNothing giving := rfl
-
 theorem giving_cap (rem : Nat) : giving rem ≤ 1 := by
   unfold giving
   cases Nat.ble 2 rem && Nat.ble rem 13
   · exact Nat.zero_le 1
   · exact Nat.le_refl 1
-
-theorem giving_keeps : RegimeMargin.Keeps giving 0 14 := by
-  intro x hx
-  change x - 0 + giving (x - 0) ≤ 14
-  rw [Nat.sub_zero]
-  match Nat.decEq x 14 with
-  | isTrue h14 =>
-    rw [h14]
-    exact Nat.le_refl 14
-  | isFalse hne =>
-    have hle13 : x ≤ 13 :=
-      Nat.le_of_lt_succ (Nat.lt_of_le_of_ne hx hne)
-    exact Nat.le_trans (Nat.add_le_add_left (giving_cap x) x) (Nat.succ_le_succ hle13)
 
 /-- Surplus pool stock trajectory: `13 → 12 → 9 → 1 → 0 → 0 ...`. -/
 def surplusPoolLevel : Nat → Nat
@@ -1409,7 +1376,6 @@ theorem surplus_dependent : surplusWeb.Dependent := by
         exact Nat.le_refl 1
       | _ + 4 => exact False.elim hReq
 
-theorem surplus_family_0 : surplusGen.family 0 = [.member 0 0, .member 0 1] := rfl
 theorem surplus_family_1 : surplusGen.family 1 = [.member 1 0, .member 1 1] := rfl
 theorem surplus_family_2 : surplusGen.family 2 = [.member 2 0, .member 2 1, .member 2 2, .member 2 3] := rfl
 theorem surplus_family_3 : surplusGen.family 3 =

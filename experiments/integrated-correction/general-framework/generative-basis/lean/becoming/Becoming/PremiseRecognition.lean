@@ -1,7 +1,5 @@
-import Becoming.Prelude
 import Becoming.CoreHelpers
 import Becoming.MultiScaleViability
-import Becoming.PolyComposition
 import Becoming.Undecided
 import Becoming.OplaxHistory
 import Becoming.Clearing
@@ -75,12 +73,12 @@ theorem distNat_le_iff (a b d : Nat) : distNat a b ≤ d ↔ a ≤ b + d ∧ b �
 theorem distNat_add_le_of_le {a₁ a₂ b₁ b₂ da db : Nat}
     (ha : distNat a₁ a₂ ≤ da) (hb : distNat b₁ b₂ ≤ db) :
     distNat (a₁ + b₁) (a₂ + b₂) ≤ da + db :=
-  Nat.le_trans (PolyComposition.distNat_add_le a₁ a₂ b₁ b₂) (Nat.add_le_add ha hb)
+  Nat.le_trans (Becoming.distNat_add_le a₁ a₂ b₁ b₂) (Nat.add_le_add ha hb)
 
 theorem distNat_sub_le_of_le {a₁ a₂ b₁ b₂ da db : Nat}
     (ha : distNat a₁ a₂ ≤ da) (hb : distNat b₁ b₂ ≤ db) :
     distNat (a₁ - b₁) (a₂ - b₂) ≤ da + db :=
-  Nat.le_trans (PolyComposition.distNat_sub_le a₁ a₂ b₁ b₂) (Nat.add_le_add ha hb)
+  Nat.le_trans (Becoming.distNat_sub_le a₁ a₂ b₁ b₂) (Nat.add_le_add ha hb)
 
 theorem distNat_mul_left_le (c : Nat) {a b d : Nat} (h : distNat a b ≤ d) :
     distNat (c * a) (c * b) ≤ c * d := by
@@ -1275,34 +1273,6 @@ theorem conePlantRun_premise_of_zero (upStream : Nat → Nat) {R₀ drainMax : N
     (downSeq R₀ drainMax (fun _ => 0) t).1 - (downSeq R₀ drainMax (fun _ => 0) (t + 1)).1 ≤ drainMax
   rw [hconst t, hconst (t + 1), sub_eq_zero_of_le (Nat.le_refl R₀)]
   exact ⟨hR, rfl, Nat.zero_le drainMax⟩
-
-theorem conePlantRun_premise_of_rate (upStream : Nat → Nat) {R₀ drainMax : Nat} (d : Nat → Nat)
-    (hpos : ∀ t, 0 < (downSeq R₀ drainMax d t).1) (hd : ∀ t, d t ≤ drainMax) :
-    conePlantPremise drainMax (conePlantRun upStream R₀ drainMax d) := by
-  intro t
-  have hb : (downSeq R₀ drainMax d t).1 - (downSeq R₀ drainMax d (t + 1)).1 ≤ drainMax := by
-    show (downSeq R₀ drainMax d t).1 - ((downSeq R₀ drainMax d t).1 - d t) ≤ drainMax
-    match Nat.le_total (d t) (downSeq R₀ drainMax d t).1 with
-    | .inl le =>
-      rw [sub_sub_self_of_le le]
-      exact hd t
-    | .inr ge =>
-      rw [sub_eq_zero_of_le ge, Nat.sub_zero]
-      exact Nat.le_trans ge (hd t)
-  have hbreach : (downSeq R₀ drainMax d t).2 = false := by
-    cases t with
-    | zero => rfl
-    | succ k =>
-      show Nat.blt drainMax ((downSeq R₀ drainMax d k).1 - ((downSeq R₀ drainMax d k).1 - d k)) = false
-      refine CoreHelpers.natBlt_false_iff.mpr ?_
-      match Nat.le_total (d k) (downSeq R₀ drainMax d k).1 with
-      | .inl le =>
-        rw [sub_sub_self_of_le le]
-        exact hd k
-      | .inr ge =>
-        rw [sub_eq_zero_of_le ge, Nat.sub_zero]
-        exact Nat.le_trans ge (hd k)
-  exact ⟨hpos t, hbreach, hb⟩
 
 /-- Explicit `OplaxHistory.FiberViabilitySplit` on `conePlantUpObs` between viable and silently
 draining coupled plants (`R₀ = drainMax + 2`, step drain `drainMax + 1` leaves `1` headroom at `t=1`

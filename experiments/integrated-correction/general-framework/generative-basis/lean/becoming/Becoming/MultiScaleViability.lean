@@ -49,6 +49,17 @@ theorem distNat_tri (x y z : Nat) : distNat x z ≤ distNat x y + distNat y z :=
     (Nat.add_le_add (CoreHelpers.sub_le_add_sub_nat x y z) (CoreHelpers.sub_le_add_sub_nat z y x))
     (Nat.le_of_eq (Naturals.add_regroup (x - y) (y - z) (z - y) (y - x)))
 
+theorem distNat_add_le (a b c d : Nat) : distNat (a + c) (b + d) ≤ distNat a b + distNat c d :=
+  Nat.le_trans
+    (Nat.add_le_add (CoreHelpers.sub_add_le_add_sub_nat a b c d) (CoreHelpers.sub_add_le_add_sub_nat b a d c))
+    (Nat.le_of_eq (Nat.add_add_add_comm (a - b) (c - d) (b - a) (d - c)))
+
+theorem distNat_sub_le (a b c d : Nat) : distNat (a - c) (b - d) ≤ distNat a b + distNat c d :=
+  Nat.le_trans
+    (Nat.add_le_add (CoreHelpers.sub_sub_le_add_sub_nat a b c d) (CoreHelpers.sub_sub_le_add_sub_nat b a d c))
+    (Nat.le_of_eq ((Nat.add_add_add_comm (a - b) (d - c) (b - a) (c - d)).trans
+      (congrArg (distNat a b + ·) (Nat.add_comm (d - c) (c - d)))))
+
 theorem distNat_add_one (x y : Nat) : distNat (x + 1) y ≤ distNat x y + 1 :=
   Nat.le_trans (distNat_tri (x + 1) x y) (by
     have step : distNat (x + 1) x = 1 := by
@@ -93,6 +104,41 @@ def SlackDist.drop : SlackDist Nat where
   tri x y z :=
     Nat.le_trans (CoreHelpers.sub_le_add_sub_nat z y x)
       (Nat.add_comm (z - y) (y - x) ▸ Nat.le_refl _)
+
+/-- Canonical `0`-axiom embedding of `SlackDist Q` into `Viability.QuasiDist Viability.natOrderedScale Q`. -/
+def SlackDist.toQuasiDist {Q : Type u} (M : SlackDist Q) :
+    Viability.QuasiDist Viability.natOrderedScale Q where
+  d := M.d
+  refl := M.refl
+  tri := M.tri
+
+/-- Inverse `0`-axiom view of a `Nat`-valued `Viability.QuasiDist` as a `SlackDist`. -/
+def SlackDist.ofQuasiDist {Q : Type u}
+    (M : Viability.QuasiDist Viability.natOrderedScale Q) : SlackDist Q where
+  d := M.d
+  refl := M.refl
+  tri := M.tri
+
+/-- Lift any deterministic 1-step contraction around `ref` over `SlackDist S` into `L0`
+`Viability.ScaleTube Viability.natOrderedScale`, certifying `Viability.Kernel` via `ScaleTube`. -/
+def SlackDist.toScaleTube {S : Type u} (M : SlackDist S)
+    (step ref : S → S) (viable : S → Prop) (gain : Nat → Nat) (ε radius : Nat)
+    (gain_mono : ∀ {r₁ r₂}, r₁ ≤ r₂ → gain r₁ ≤ gain r₂)
+    (absorb : gain radius + ε ≤ radius)
+    (step_contract : ∀ s, M.d (step s) (ref (step s)) ≤ gain (M.d s (ref s)) + ε)
+    (tube_sound : ∀ s, M.d s (ref s) ≤ radius → viable s) :
+    Viability.ScaleTube Viability.natOrderedScale S where
+  metric := M.toQuasiDist
+  step := step
+  ref := ref
+  viable := viable
+  gain := gain
+  ε := ε
+  radius := radius
+  gain_mono := gain_mono
+  radius_closed := absorb
+  step_contract := step_contract
+  tube_sound := tube_sound
 
 /-! ## Strict-sampling and trace-splitting helpers -/
 

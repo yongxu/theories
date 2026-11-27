@@ -1,11 +1,9 @@
-import Becoming.Prelude
 import Becoming.CoreHelpers
 import Becoming.OplaxHistory
 import Becoming.Viability
 import Becoming.EndogenousDetectionRace
-import Becoming.ScopeDynamics
+import Becoming.Significance
 import Becoming.Clearing
-import Becoming.Standpoints
 import Becoming.PremiseRecognition
 
 /-!
@@ -975,13 +973,13 @@ theorem cfgWitness10_2_3_met : AntiGamingThresholdMet cfgWitness10_2_3 :=
   ⟨Nat.succ_le_succ (Nat.succ_le_succ (Nat.zero_le 8)), Nat.succ_pos 2, Nat.le_refl 3⟩
 
 /-- **Part 4c — Metaethical Firewall (`performative_recognition_metaethical_firewall`):**
-Joining `ScopeDynamics.scopeLaw_cannot_entail_unrestricted`, `ScopeDynamics.scopeLaw_admits_rival`,
+Joining `dynamicsLaw_cannot_entail_unrestricted`, `dynamicsLaw_admits_rival`,
 and `Clearing.center_not_derived`: formal anti-gaming effort-ratio inequalities and multi-port checks
 bound strategic equilibrium incentives among self-concerned players, yet NEVER entail `Unrestricted sig`
 or bridge one-way dependence to unconditional care. -/
 theorem performative_recognition_metaethical_firewall {Pos F D : Type}
     (p : Pos) (f : F) (AntiGamingLaw : D → Prop) {d : D} (holds : AntiGamingLaw d)
-    (sig : Pos → Nat → F → Prop) {region : Pos → F → Prop} (outside : ∃ p' f', ¬ region p' f') :
+    (_sig : Pos → Nat → F → Prop) {region : Pos → F → Prop} (outside : ∃ p' f', ¬ region p' f') :
     AntiGamingThresholdMet cfgWitness10_2_3 ∧
     cfgWitness10_2_3.effortKeep < cfgWitness10_2_3.effortBase + cfgWitness10_2_3.ports * cfgWitness10_2_3.effortFake ∧
     ¬ (∀ cfg' : AntiGamingConfig, ∀ sig' : Pos → Nat → F → Prop,
@@ -1001,9 +999,9 @@ theorem performative_recognition_metaethical_firewall {Pos F D : Type}
      ¬ Within (fun i => Clearing.own i.1 i.2.1) Clearing.valuation.transmits) :=
   ⟨cfgWitness10_2_3_met,
    effort_ratio_witness_10_2_3.2.2.2.2.2.1,
-   ScopeDynamics.scopeLaw_cannot_entail_unrestricted AntiGamingThresholdMet p f cfgWitness10_2_3_met,
-   ScopeDynamics.scopeLaw_cannot_entail_unrestricted AntiGamingLaw p f holds,
-   ScopeDynamics.scopeLaw_admits_rival AntiGamingLaw holds sig outside,
+   fun entails => dynamicsLaw_not_entails (fun d' hd sig' => entails d' sig' hd) p f cfgWitness10_2_3_met,
+   fun entails => dynamicsLaw_not_entails (fun d' hd sig' => entails d' sig' hd) p f holds,
+   dynamicsLaw_admits_rival holds outside,
    Clearing.center_not_derived⟩
 
 end PerformativeRecognition

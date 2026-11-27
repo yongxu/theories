@@ -202,7 +202,18 @@ section SameRunUpgrade
 
 open OpenEndedComposition PremiseRecognition
 
-/-- Inversion of an upgrade step in `OpenEndedComposition.epochProcess`. -/
+/-- Inversion of an upgrade step in `OpenEndedComposition.switchoverEpochProcess`. -/
+theorem switchoverStep_upgrade_inv {Epoch Site Env : Type}
+    {F : EpochFamily Epoch Site Env} {AllowUpgrade : Epoch → Epoch → Prop}
+    {switchDraw : Epoch → Epoch → Site → Nat} {anchored : Bool}
+    {st st' : F.State} {e' : Epoch} {p' : Σ m, F.S e' m}
+    (h : (switchoverEpochProcess F AllowUpgrade switchDraw anchored).step st (.upgrade e' p') st') :
+    st' = (switchoverReserve switchDraw st.2.1 e' st.1, ⟨e', p'⟩) ∧
+      SwitchoverHandoffGate F AllowUpgrade switchDraw anchored st.1 st.2.1 e' p' := by
+  cases h with
+  | upgrade _ _ _ _ _ gate => exact ⟨rfl, gate⟩
+
+/-- Inversion of an upgrade step in `OpenEndedComposition.epochProcess` (`switchDraw = 0`). -/
 theorem epochStep_upgrade_inv {Epoch Site Env : Type}
     {F : EpochFamily Epoch Site Env} {AllowUpgrade : Epoch → Epoch → Prop} {anchored : Bool}
     {st st' : F.State} {e' : Epoch} {p' : Σ m, F.S e' m}
@@ -211,10 +222,83 @@ theorem epochStep_upgrade_inv {Epoch Site Env : Type}
   cases h with
   | upgrade _ _ _ _ _ gate => exact ⟨rfl, gate⟩
 
+/-- Transport a `Trace` across zero-draw `switchoverEpochProcess` ↔ `epochProcess`. -/
+theorem trace_zeroSwitchDraw_iff_epoch {Epoch Site Env : Type}
+    {F : EpochFamily Epoch Site Env} {AllowUpgrade : Epoch → Epoch → Prop} {anchored : Bool}
+    {s₀ s₁ : F.State} {acts : List (EpochAct F)} :
+    Trace (switchoverEpochProcess F AllowUpgrade (fun _ _ _ => 0) anchored) s₀ acts s₁ ↔
+      Trace (epochProcess F AllowUpgrade anchored) s₀ acts s₁ := by
+  refine ⟨fun htr => ?_, fun htr => ?_⟩
+  · induction htr with
+    | nil s => exact Trace.nil s
+    | cons h _ ih =>
+      exact Trace.cons ((zeroSwitchDraw_step_iff_epochStep F AllowUpgrade anchored _ _ _).mp h) ih
+  · induction htr with
+    | nil s => exact Trace.nil s
+    | cons h _ ih =>
+      exact Trace.cons ((zeroSwitchDraw_step_iff_epochStep F AllowUpgrade anchored _ _ _).mpr h) ih
+
+/-- Transport `Reach` across zero-draw `switchoverEpochProcess` ↔ `epochProcess`. -/
+theorem reach_zeroSwitchDraw_iff_epoch {Epoch Site Env : Type}
+    {F : EpochFamily Epoch Site Env} {AllowUpgrade : Epoch → Epoch → Prop} {anchored : Bool}
+    {s₀ s₁ : F.State} :
+    Reach (switchoverEpochProcess F AllowUpgrade (fun _ _ _ => 0) anchored) s₀ s₁ ↔
+      Reach (epochProcess F AllowUpgrade anchored) s₀ s₁ :=
+  ⟨fun ⟨as, htr⟩ => ⟨as, trace_zeroSwitchDraw_iff_epoch.mp htr⟩,
+   fun ⟨as, htr⟩ => ⟨as, trace_zeroSwitchDraw_iff_epoch.mpr htr⟩⟩
+
+/-- **Proved-Once Switchover Same-Run Upgrade Bridge (`detected_upgrade_preserves_switchover_kernel_on_run`):**
+Transports an actual controller run `r : Run Ctrl` into `switchoverClosedProcess` via `RelSpan.mapTrace`:
+a timely detected upgrade executing through `SwitchoverHandoffGate` at `t_det` deducts `switchDraw` on
+the actual run, enters `Viability.Kernel` for `epochClosedGuard F e_next` at `t_det + 1`, and preserves
+target floors and `AnchorStep` for all `t ≥ t_det + 1`. -/
+theorem detected_upgrade_preserves_switchover_kernel_on_run
+    {S A Obs Epoch Site Env : Type} {Ctrl : Process S A} (r : Run Ctrl)
+    (F : EpochFamily Epoch Site Env) (AllowUpgrade : Epoch → Epoch → Prop)
+    (switchDraw : Epoch → Epoch → Site → Nat)
+    (G_rises : ∀ site, RegimeMargin.Coupled.Indexed.Rises RegimeMargin.Drawn.whole (F.G site))
+    (π : S → F.State) (φ : A → EpochAct F)
+    (hStep : ∀ x a y, Ctrl.step x a y →
+      (switchoverClosedProcess F AllowUpgrade switchDraw).step (π x) (φ a) (π y))
+    (obs : S → Obs) (detect : List Obs → Bool)
+    (t_det : Nat) (e_next : Epoch) (p_next : Σ m, F.S e_next m)
+    (hFired : detect (tracePrefix (upStreamOf obs r.state) t_det) = true)
+    (hTrigger : detect (tracePrefix (upStreamOf obs r.state) t_det) = true →
+      φ (r.act t_det) = .upgrade e_next p_next) :
+    Trace (switchoverClosedProcess F AllowUpgrade switchDraw)
+      (π (r.state 0)) ((r.window 0 t_det).map φ) (π (r.state t_det)) ∧
+    F.AnchorStep (π (r.state t_det)).2.1 e_next ∧
+    Viability.Kernel (switchoverClosedProcess F AllowUpgrade switchDraw)
+      (epochClosedGuard F e_next) (π (r.state (t_det + 1))) ∧
+    (∀ k : Nat, Trace (switchoverClosedProcess F AllowUpgrade switchDraw)
+      (π (r.state (t_det + 1))) ((r.window (t_det + 1) k).map φ) (π (r.state (t_det + 1 + k)))) ∧
+    (∀ t : Nat, t_det + 1 ≤ t →
+      epochClosedGuard F e_next (π (r.state t)) ∧ F.AnchorStep e_next (π (r.state t)).2.1) := by
+  have hPreTrace : Trace (switchoverClosedProcess F AllowUpgrade switchDraw)
+      (π (r.state 0)) ((r.window 0 t_det).map φ) (π (r.state t_det)) := by
+    have h0 := RelSpan.mapTrace (r.window_trace t_det 0) hStep
+    rw [Nat.zero_add] at h0; exact h0
+  obtain ⟨hNextEq, gate⟩ := switchoverStep_upgrade_inv ((hTrigger hFired) ▸ hStep _ _ _ (r.step t_det))
+  have hPostTrace : ∀ k : Nat, Trace (switchoverClosedProcess F AllowUpgrade switchDraw)
+      (π (r.state (t_det + 1))) ((r.window (t_det + 1) k).map φ) (π (r.state (t_det + 1 + k))) :=
+    fun k => RelSpan.mapTrace (r.window_trace k (t_det + 1)) hStep
+  have hKern0 := switchoverChain_viability_kernel_on_K F AllowUpgrade switchDraw e_next p_next
+    (switchoverReserve switchDraw (π (r.state t_det)).2.1 e_next (π (r.state t_det)).1)
+    G_rises gate.cert gate.in_K gate.headroom_after
+  have hKern : Viability.Kernel (switchoverClosedProcess F AllowUpgrade switchDraw)
+      (epochClosedGuard F e_next) (π (r.state (t_det + 1))) := hNextEq.symm ▸ hKern0
+  refine ⟨hPreTrace, gate.anchor rfl, hKern, hPostTrace, fun t ht => ?_⟩
+  obtain ⟨k, hk⟩ := le_dest ht
+  have hReach : Reach (switchoverClosedProcess F AllowUpgrade switchDraw)
+      (π (r.state (t_det + 1))) (π (r.state t)) :=
+    ⟨(r.window (t_det + 1) k).map φ, hk ▸ hPostTrace k⟩
+  exact ⟨hKern _ hReach,
+    switchoverChain_anchor_never_weakened F AllowUpgrade switchDraw e_next p_next
+      (switchoverReserve switchDraw (π (r.state t_det)).2.1 e_next (π (r.state t_det)).1)
+      G_rises gate.cert gate.in_K gate.headroom_after _ (hNextEq ▸ hReach)⟩
+
 /-- **Seam 2 → Seam 3 Same-Run Bridge (`detected_upgrade_preserves_epoch_kernel_on_run`):**
-Transports an actual controller run `r : Run Ctrl` into `epochClosedProcess` via `RelSpan.mapTrace`:
-a timely detected upgrade executing through `EpochHandoffGate` at `t_det` enters `Viability.Kernel`
-for `epochClosedGuard F e_next` and preserves target floors and `AnchorStep` for all `t ≥ t_det + 1`. -/
+Zero-draw (`switchDraw = 0`) specialization of `detected_upgrade_preserves_switchover_kernel_on_run`. -/
 theorem detected_upgrade_preserves_epoch_kernel_on_run
     {S A Obs Epoch Site Env : Type} {Ctrl : Process S A} (r : Run Ctrl)
     (F : EpochFamily Epoch Site Env) (AllowUpgrade : Epoch → Epoch → Prop)
@@ -233,25 +317,12 @@ theorem detected_upgrade_preserves_epoch_kernel_on_run
       (π (r.state (t_det + 1))) ((r.window (t_det + 1) k).map φ) (π (r.state (t_det + 1 + k)))) ∧
     (∀ t : Nat, t_det + 1 ≤ t →
       epochClosedGuard F e_next (π (r.state t)) ∧ F.AnchorStep e_next (π (r.state t)).2.1) := by
-  have hPreTrace : Trace (epochClosedProcess F AllowUpgrade)
-      (π (r.state 0)) ((r.window 0 t_det).map φ) (π (r.state t_det)) := by
-    have h0 := RelSpan.mapTrace (r.window_trace t_det 0) hStep
-    rw [Nat.zero_add] at h0; exact h0
-  obtain ⟨hNextEq, gate⟩ := epochStep_upgrade_inv ((hTrigger hFired) ▸ hStep _ _ _ (r.step t_det))
-  have hPostTrace : ∀ k : Nat, Trace (epochClosedProcess F AllowUpgrade)
-      (π (r.state (t_det + 1))) ((r.window (t_det + 1) k).map φ) (π (r.state (t_det + 1 + k))) :=
-    fun k => RelSpan.mapTrace (r.window_trace k (t_det + 1)) hStep
-  have hKern0 := epochChain_viability_kernel_on_K F AllowUpgrade e_next p_next (π (r.state t_det)).1
-    G_rises gate.cert gate.in_K gate.headroom
-  have hKern : Viability.Kernel (epochClosedProcess F AllowUpgrade)
-      (epochClosedGuard F e_next) (π (r.state (t_det + 1))) := hNextEq.symm ▸ hKern0
-  refine ⟨hPreTrace, gate.anchor rfl, hKern, hPostTrace, fun t ht => ?_⟩
-  obtain ⟨k, hk⟩ := le_dest ht
-  have hReach : Reach (epochClosedProcess F AllowUpgrade) (π (r.state (t_det + 1))) (π (r.state t)) :=
-    ⟨(r.window (t_det + 1) k).map φ, hk ▸ hPostTrace k⟩
-  exact ⟨hKern _ hReach,
-    epochChain_anchor_never_weakened F AllowUpgrade e_next p_next (π (r.state t_det)).1
-      G_rises gate.cert gate.in_K gate.headroom _ (hNextEq ▸ hReach)⟩
+  have hSw := detected_upgrade_preserves_switchover_kernel_on_run r F AllowUpgrade (fun _ _ _ => 0)
+    G_rises π φ (fun x a y h => (zeroSwitchDraw_step_iff_epochStep F AllowUpgrade true _ _ _).mpr (hStep x a y h))
+    obs detect t_det e_next p_next hFired hTrigger
+  exact ⟨trace_zeroSwitchDraw_iff_epoch.mp hSw.1, hSw.2.1,
+    fun st hr => hSw.2.2.1 st (reach_zeroSwitchDraw_iff_epoch.mpr hr),
+    fun k => trace_zeroSwitchDraw_iff_epoch.mp (hSw.2.2.2.1 k), hSw.2.2.2.2⟩
 
 /-- Helper: `steps 0 (t + 2) = steps 0 (t + 1) ++ [t + 1]`, giving `tracePrefix f (t + 1) = tracePrefix f t ++ [f (t + 1)]`. -/
 theorem steps_append_last : ∀ s n : Nat, steps s (n + 1) = steps s n ++ [s + n]

@@ -799,9 +799,174 @@ def countdownContract (preCap postCap maxSilence maxLag init : Nat) {Obs : Type}
   InterfaceContract.ofLoopCertificate
     (countdownCert preCap postCap maxSilence maxLag init emitAlarm warnObs post_le init_le emits)
 
-/-! ## Part 3: Closing onto Coupled Substrates & Conditional Double-Category Interchange -/
+/-! ## Part 3: `Signal`-Polymorphic `OpenPortSystem`, Closing onto Coupled Substrates, & Interchange -/
 
-/-- Closed step parameterized by an arbitrary alarm rule `alarmOf : S → Obs → Env → Bool`. -/
+/-- `Signal`-polymorphic open adaptive system generalizing `OpenComponent` (`Signal = Bool`) to
+arbitrary coordination/encounter signal types `Signal` (`0` axioms). -/
+structure OpenPortSystem (S Obs Signal Dist Int Ext : Type) where
+  next : S → Obs × Signal → Dist → S
+  drawInt : S → Int → Nat
+  drawExt : S → Ext → Nat
+  emitSignal : S → Obs → Signal
+  silenceLoad : S → Nat
+  favours : S → Prop
+
+/-- Disturbed transition process of a `Signal`-polymorphic `OpenPortSystem`. -/
+def OpenPortSystem.process {S Obs Signal Dist Int Ext : Type}
+    (C : OpenPortSystem S Obs Signal Dist Int Ext) (tol : Obs × Signal → Dist → Prop) :
+    Process S ((Obs × Signal) × Dist) :=
+  Viability.disturbed (fun s m => C.next s m.1 m.2) (fun m => tol m.1 m.2)
+
+/-- `Signal`-polymorphic assume-guarantee port contract parameterized by an active-signal predicate
+`active : Signal → Prop` (`active := (· = true)` recovers `InterfaceContract`). -/
+structure PortContract {S Obs Signal Dist Int Ext : Type}
+    (C : OpenPortSystem S Obs Signal Dist Int Ext) (active : Signal → Prop) (init : S) where
+  tol : Obs × Signal → Dist → Prop
+  warnObs : Obs → Prop
+  preCapInt : Int → Nat
+  preCapExt : Ext → Nat
+  postAllowanceInt : Int → Nat
+  postAllowanceExt : Ext → Nat
+  maxSilence : Nat
+  maxLag : Nat
+  K : S → Prop
+  eta : S → Nat
+  init_in : K init
+  cert : Viability.Certificate (C.process tol)
+    (fun s => (∀ j, C.drawInt s j ≤ preCapInt j) ∧
+              (∀ k, C.drawExt s k ≤ preCapExt k) ∧
+              C.silenceLoad s ≤ maxSilence ∧
+              (eta s = 0 → ¬ C.favours s ∧
+                (∀ j, C.drawInt s j ≤ postAllowanceInt j) ∧
+                (∀ k, C.drawExt s k ≤ postAllowanceExt k))) K
+  eta_bound : ∀ s, K s → eta s ≤ maxLag
+  emits_on_warn : ∀ s obs, K s → warnObs obs → active (C.emitSignal s obs)
+  eta_signal_step : ∀ s obs sig dist, active sig → tol (obs, sig) dist → K s → 0 < eta s →
+    eta (C.next s (obs, sig) dist) < eta s
+  eta_signal_zero : ∀ s obs sig dist, active sig → tol (obs, sig) dist → K s → eta s = 0 →
+    eta (C.next s (obs, sig) dist) = 0
+
+/-- Canonical `Signal = Bool` embedding of `OpenComponent` into `OpenPortSystem`. -/
+def OpenComponent.toPortSystem {S Obs Dist Int Ext : Type}
+    (C : OpenComponent S Obs Dist Int Ext) : OpenPortSystem S Obs Bool Dist Int Ext where
+  next := C.next
+  drawInt := C.drawInt
+  drawExt := C.drawExt
+  emitSignal := C.emitAlarm
+  silenceLoad := C.silenceLoad
+  favours := C.favours
+
+/-- Canonical `Signal = Bool` (`active b := b = true`) embedding of `InterfaceContract` into `PortContract`. -/
+def InterfaceContract.toPortContract {S Obs Dist Int Ext : Type}
+    {C : OpenComponent S Obs Dist Int Ext} {init : S}
+    (c : InterfaceContract C init) :
+    PortContract C.toPortSystem (fun b => b = true) init where
+  tol := c.tol
+  warnObs := c.warnObs
+  preCapInt := c.preCapInt
+  preCapExt := c.preCapExt
+  postAllowanceInt := c.postBudgetInt
+  postAllowanceExt := c.postBudgetExt
+  maxSilence := c.maxSilence
+  maxLag := c.maxLag
+  K := c.K
+  eta := c.eta
+  init_in := c.init_in
+  cert := c.cert
+  eta_bound := c.eta_bound
+  emits_on_warn := c.emits_on_warn
+  eta_signal_step s obs sig dist hAct hTol hK hPos := by
+    subst hAct; exact c.eta_alarm_step s obs dist hTol hK hPos
+  eta_signal_zero s obs sig dist hAct hTol hK hZero := by
+    subst hAct; exact c.eta_alarm_zero s obs dist hTol hK hZero
+
+/-- Closed step of a `Signal`-polymorphic `OpenPortSystem` under coordination rule `signalOf`. -/
+def portClosedStepWith {S Obs Signal Dist Int Ext Env : Type}
+    (C : OpenPortSystem S Obs Signal Dist Int Ext)
+    (obs : (Ext → Nat) → Obs)
+    (signalOf : S → Obs → Env → Signal)
+    (G : Ext → (Ext → Nat) → Nat)
+    (envDraw : Env → Ext → Nat)
+    (st : (Ext → Nat) × S)
+    (m : Env × Dist) :
+    (Ext → Nat) × S :=
+  let o := obs st.1
+  let sig := signalOf st.2 o m.1
+  let H := fun k => C.drawExt st.2 k + envDraw m.1 k
+  (RegimeMargin.Coupled.Indexed.step RegimeMargin.Drawn.whole G H st.1,
+   C.next st.2 (o, sig) m.2)
+
+def portClosedAdm {S Obs Signal Dist Int Ext Env : Type}
+    {C : OpenPortSystem S Obs Signal Dist Int Ext} {active : Signal → Prop} {init : S}
+    (c : PortContract C active init) (jointAdm : Env → Prop) (m : Env × Dist) : Prop :=
+  jointAdm m.1 ∧ ∀ os, c.tol os m.2
+
+def portClosedGuard {S Obs Signal Dist Int Ext : Type}
+    (C : OpenPortSystem S Obs Signal Dist Int Ext) {active : Signal → Prop} {init : S}
+    (c : PortContract C active init) (x_crit : Ext → Nat) (st : (Ext → Nat) × S) : Prop :=
+  (∀ k, x_crit k ≤ st.1 k) ∧
+  (∀ j, C.drawInt st.2 j ≤ c.preCapInt j) ∧
+  (∀ k, C.drawExt st.2 k ≤ c.preCapExt k) ∧
+  C.silenceLoad st.2 ≤ c.maxSilence ∧
+  (c.eta st.2 = 0 → ¬ C.favours st.2 ∧
+    (∀ j, C.drawInt st.2 j ≤ c.postAllowanceInt j) ∧
+    (∀ k, C.drawExt st.2 k ≤ c.postAllowanceExt k))
+
+def portClosedInv {S Obs Signal Dist Int Ext : Type}
+    {C : OpenPortSystem S Obs Signal Dist Int Ext} {active : Signal → Prop} {init : S}
+    (c : PortContract C active init) (envCap x_crit : Ext → Nat) (st : (Ext → Nat) × S) : Prop :=
+  c.K st.2 ∧ ∀ k, x_crit k + c.eta st.2 * (c.preCapExt k + envCap k) ≤ st.1 k
+
+/-- **Proved-Once `Signal`-Polymorphic Closed Viability (`port_close_contract_with_viable`):**
+Closing any `OpenPortSystem` carrying a `PortContract` onto a coupled boundary substrate with an
+arbitrary signal-delivery rule `signalOf` certifies permanent `Viability.Certificate` (`0` axioms). -/
+theorem port_close_contract_with_viable {S Obs Signal Dist Int Ext Env : Type}
+    (C : OpenPortSystem S Obs Signal Dist Int Ext) {active : Signal → Prop} {init : S}
+    (c : PortContract C active init)
+    (obs : (Ext → Nat) → Obs)
+    (signalOf : S → Obs → Env → Signal)
+    (G : Ext → (Ext → Nat) → Nat)
+    (envDraw : Env → Ext → Nat) (envCap : Ext → Nat) (jointAdm : Env → Prop)
+    (env_within : ∀ env, jointAdm env → ∀ k, envDraw env k ≤ envCap k)
+    (x_crit warnLevel H_safe x₀ : Ext → Nat)
+    (obs_detects : ∀ x k, x k < warnLevel k → c.warnObs (obs x))
+    (signal_fires : ∀ s o env, jointAdm env → c.K s → c.warnObs o → active (signalOf s o env))
+    (G_rises : ∀ k, RegimeMargin.Coupled.Indexed.Rises RegimeMargin.Drawn.whole (G k))
+    (post_viable : ∀ k, x_crit k ≤
+      RegimeMargin.Coupled.Indexed.step RegimeMargin.Drawn.whole G H_safe x_crit k)
+    (post_allowance : ∀ k, c.postAllowanceExt k + envCap k ≤ H_safe k)
+    (warn_margin : ∀ k, x_crit k + (c.maxLag + 1) * (c.preCapExt k + envCap k) ≤ warnLevel k)
+    (init_margin : ∀ k, x_crit k + c.eta init * (c.preCapExt k + envCap k) ≤ x₀ k) :
+    portClosedInv c envCap x_crit (x₀, init) ∧
+    Viability.Certificate
+      (Viability.disturbed (portClosedStepWith C obs signalOf G envDraw) (portClosedAdm c jointAdm))
+      (portClosedGuard C c x_crit) (portClosedInv c envCap x_crit) := by
+  refine ⟨⟨c.init_in, init_margin⟩, Viability.certificate_disturbed_iff.mpr ⟨?_, ?_⟩⟩
+  · intro st ⟨hK, margin⟩
+    exact ⟨fun k => Nat.le_trans (Nat.le_add_right _ _) (margin k), c.cert.within st.2 hK⟩
+  · intro st m adm ⟨hK, margin⟩
+    obtain ⟨x, s⟩ := st
+    obtain ⟨env, dist⟩ := m
+    obtain ⟨envOk, tolOk⟩ := adm
+    let o := obs x
+    let sig := signalOf s o env
+    let H := fun k => C.drawExt s k + envDraw env k
+    let s' := C.next s (o, sig) dist
+    have wS := c.cert.within s hK
+    have hK' : c.K s' := c.cert.closed s ((o, sig), dist) s' ⟨tolOk (o, sig), rfl⟩ hK
+    have H_le_pre : ∀ k, H k ≤ c.preCapExt k + envCap k := fun k =>
+      Nat.add_le_add (wS.2.1 k) (env_within env envOk k)
+    refine ⟨hK', fun k => ?_⟩
+    refine substrate_margin_step G_rises H_le_pre (c.eta_bound s' hK') post_viable warn_margin margin k ?_
+    intro below
+    have sigAct : active sig := signal_fires s o env envOk hK (obs_detects x k below)
+    refine ⟨fun h0 => ?_, fun pos => ?_⟩
+    · exact ⟨c.eta_signal_zero s o sig dist sigAct (tolOk (o, sig)) hK h0, fun k' =>
+        Nat.le_trans (Nat.add_le_add ((wS.2.2.2 h0).2.2 k') (env_within env envOk k')) (post_allowance k')⟩
+    · exact c.eta_signal_step s o sig dist sigAct (tolOk (o, sig)) hK pos
+
+/-- Closed step parameterized by an arbitrary alarm rule `alarmOf : S → Obs → Env → Bool`
+(definitionally `portClosedStepWith C.toPortSystem obs alarmOf G envDraw st m`). -/
 def closedStepWith {S Obs Dist Int Ext Env : Type}
     (C : OpenComponent S Obs Dist Int Ext)
     (obs : (Ext → Nat) → Obs)
@@ -869,7 +1034,8 @@ def closedInv {S Obs Dist Int Ext : Type}
   c.K st.2 ∧ ∀ k, x_crit k + c.eta st.2 * (c.preCapExt k + envCap k) ≤ st.1 k
 
 /-- Closing any `OpenComponent` carrying an `InterfaceContract` onto a coupled boundary substrate
-with an arbitrary alarm-firing rule `alarmOf` certifies permanent `Viability.Certificate`. -/
+with an arbitrary alarm-firing rule `alarmOf` certifies permanent `Viability.Certificate`
+(`Signal := Bool` corollary of `port_close_contract_with_viable`). -/
 theorem close_contract_with_viable {S Obs Dist Int Ext Env : Type}
     (C : OpenComponent S Obs Dist Int Ext) {init : S}
     (c : InterfaceContract C init)
@@ -889,36 +1055,10 @@ theorem close_contract_with_viable {S Obs Dist Int Ext Env : Type}
     (init_margin : ∀ k, x_crit k + c.eta init * (c.preCapExt k + envCap k) ≤ x₀ k) :
     closedInv c envCap x_crit (x₀, init) ∧
     Viability.Certificate (Viability.disturbed (closedStepWith C obs alarmOf G envDraw) (closedAdm c jointAdm))
-      (closedGuard C c x_crit) (closedInv c envCap x_crit) := by
-  refine ⟨⟨c.init_in, init_margin⟩, Viability.certificate_disturbed_iff.mpr ⟨?_, ?_⟩⟩
-  · intro st ⟨hK, margin⟩
-    exact ⟨fun k => Nat.le_trans (Nat.le_add_right _ _) (margin k), c.cert.within st.2 hK⟩
-  · intro st m adm ⟨hK, margin⟩
-    obtain ⟨x, s⟩ := st
-    obtain ⟨env, dist⟩ := m
-    obtain ⟨envOk, tolOk⟩ := adm
-    let o := obs x
-    let al := alarmOf s o env
-    let H := fun k => C.drawExt s k + envDraw env k
-    let s' := C.next s (o, al) dist
-    have wS := c.cert.within s hK
-    have hK' : c.K s' := c.cert.closed s ((o, al), dist) s' ⟨tolOk (o, al), rfl⟩ hK
-    have H_le_pre : ∀ k, H k ≤ c.preCapExt k + envCap k := fun k =>
-      Nat.add_le_add (wS.2.1 k) (env_within env envOk k)
-    refine ⟨hK', fun k => ?_⟩
-    refine substrate_margin_step G_rises H_le_pre (c.eta_bound s' hK') post_viable warn_margin margin k ?_
-    intro below
-    have alTrue : al = true := alarm_fires s o env envOk hK (obs_detects x k below)
-    refine ⟨fun h0 => ?_, fun pos => ?_⟩
-    · have hEta0' : c.eta s' = 0 := by
-        show c.eta (C.next s (o, al) dist) = 0
-        rw [alTrue]
-        exact c.eta_alarm_zero s o dist (tolOk (o, true)) hK h0
-      exact ⟨hEta0', fun k' =>
-        Nat.le_trans (Nat.add_le_add ((wS.2.2.2 h0).2.2 k') (env_within env envOk k')) (post_budget k')⟩
-    · show c.eta (C.next s (o, al) dist) + 1 ≤ c.eta s
-      rw [alTrue]
-      exact c.eta_alarm_step s o dist (tolOk (o, true)) hK pos
+      (closedGuard C c x_crit) (closedInv c envCap x_crit) :=
+  port_close_contract_with_viable C.toPortSystem c.toPortContract obs alarmOf G envDraw envCap
+    jointAdm env_within x_crit warnLevel H_safe x₀ obs_detects alarm_fires G_rises post_viable
+    post_budget warn_margin init_margin
 
 /-- Closing any `OpenComponent` carrying an `InterfaceContract` onto a coupled boundary substrate
 certifies permanent `Viability.Certificate` and `Viability.Kernel` above `x_crit`. -/

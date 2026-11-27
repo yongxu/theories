@@ -17,7 +17,6 @@ zero `private` declarations, zero `lemma`s, zero `class`es, zero unnamed `instan
 and zero forbidden economic vocabulary.
 -/
 
-import Becoming.MasterSpine
 import Becoming.EndogenousOrder
 import Becoming.OplaxHistory
 import Becoming.DoubleKernel
@@ -71,28 +70,10 @@ def obsAt {S : Type} (W : StrainWorld) (L : UnguidedLoop S Nat EmergenceAct)
   let a := L.act st.2
   W.sense (W.stepStock st.1 a) a
 
-theorem closedOrbit_succ_snd {S : Type} (W : StrainWorld) (L : UnguidedLoop S Nat EmergenceAct)
-    (x₀ t : Nat) :
-    (closedOrbit W L x₀ (t + 1)).2 = L.update (closedOrbit W L x₀ t).2 (obsAt W L x₀ t) :=
-  rfl
-
-theorem closedOrbit_succ_fst {S : Type} (W : StrainWorld) (L : UnguidedLoop S Nat EmergenceAct)
-    (x₀ t : Nat) :
-    (closedOrbit W L x₀ (t + 1)).1 =
-      W.stepStock (closedOrbit W L x₀ t).1 (L.act (closedOrbit W L x₀ t).2) :=
-  rfl
-
 /-- `Process` wrapper for `closedLoopStep` to interface directly with `Viability.Kernel` and `OplaxHistory`. -/
 def loopProcess {S : Type} (W : StrainWorld) (L : UnguidedLoop S Nat EmergenceAct) :
     Process (Nat × S) Unit :=
   Assurance.ofMap (fun st _ => closedLoopStep W L st)
-
-/-- Canonical `Run` of `loopProcess W L` starting from `(x₀, L.init)`. -/
-def loopRun {S : Type} (W : StrainWorld) (L : UnguidedLoop S Nat EmergenceAct) (x₀ : Nat) :
-    Run (loopProcess W L) where
-  state t := closedOrbit W L x₀ t
-  act _ := ()
-  step _ := rfl
 
 /-- Substrate viability guard requiring `W.xCrit ≤ x`. -/
 def viableStockGuard {S : Type} (W : StrainWorld) (st : Nat × S) : Prop :=
@@ -281,23 +262,6 @@ theorem zero_probe_endo_exo_indistinguishable {S : Type} (L : UnguidedLoop S Nat
       rw [← ih.1, hActE, hExtStep, hExtSense]
     exact ⟨hStEq, congrArg (fun p => L.act p.2) hStEq⟩
 
-/-- **Impossibility 2b — Separation Strictly Requires Counterfactual Perturbation (Drop P2):**
-NO `UnguidedLoop` can choose `.safe` at step `T` in `W_endo` while keeping `.extract` at step `T`
-in `W_exo` unless it has ALREADY executed `.safe` at some earlier step `k < T`. -/
-theorem separation_requires_safe_perturbation {S : Type} (L : UnguidedLoop S Nat EmergenceAct)
-    (W_endo W_exo : StrainWorld) (x₀ T : Nat)
-    (hExtStep : ∀ x, W_endo.stepStock x .extract = W_exo.stepStock x .extract)
-    (hExtSense : ∀ x, W_endo.sense x .extract = W_exo.sense x .extract)
-    (hSafeEndo : L.act (closedOrbit W_endo L x₀ T).2 = .safe)
-    (hExtExo : L.act (closedOrbit W_exo L x₀ T).2 = .extract) :
-    ¬ (∀ k, k < T → L.act (closedOrbit W_endo L x₀ k).2 = .extract) := by
-  intro hAllExt
-  have hSame := (zero_probe_endo_exo_indistinguishable L W_endo W_exo x₀
-    hExtStep hExtSense T hAllExt).2
-  have hContra : EmergenceAct.safe = EmergenceAct.extract :=
-    hSafeEndo.symm.trans (hSame.trans hExtExo)
-  exact EmergenceAct.noConfusion hContra
-
 /-! ## Section 3: Concrete Strain Worlds, 1-Probe Insufficiency, & Drop P3 Universal Overshoot -/
 
 def drawOfAct : EmergenceAct → Nat
@@ -398,25 +362,6 @@ theorem worlds_strictly_greedy_everywhere (x : Nat) :
     exact Nat.add_lt_add_left (by decide : 3 < 4) _
   · show minNat x 7 + 1 < minNat x 7 + 4
     exact Nat.add_lt_add_left (by decide : 1 < 4) _
-
-theorem wEndo_wExo_agree_on_extract (x : Nat) :
-    wEndo.stepStock x .extract = wExo.stepStock x .extract ∧
-    wEndo.sense x .extract = wExo.sense x .extract ∧
-    wEndo.stepStock x .extract = wExoShift.stepStock x .extract ∧
-    wEndo.sense x .extract = wExoShift.sense x .extract :=
-  ⟨rfl, rfl, rfl, rfl⟩
-
-theorem wEndo_safe_preserves_stock {x : Nat} (hge : 6 ≤ x) :
-    wEndo.stepStock x .safe = x := by
-  dsimp only [wEndo, drawOfAct, endoRenew]
-  have hNotLt : Nat.blt x 6 = false :=
-    ListTests.false_iff_not.mpr (fun h => Nat.not_le_of_gt (CoreHelpers.natBlt_true_iff.mp h) hge)
-  rw [hNotLt]
-  show (if false = true then 0 else (x - 1) + (if 5 ≤ x - 1 then 1 else 0)) = x
-  rw [if_neg Bool.false_ne_true]
-  have h5 : 5 ≤ x - 1 := Naturals.le_sub_of_add_le hge
-  rw [if_pos h5]
-  exact Naturals.sub_add_cancel (Nat.le_trans (by decide : 1 ≤ 6) hge)
 
 /-- **1-Step Probe Universal Insufficiency (`one_probe_universal_insufficiency`):**
 For EVERY `S` and EVERY `L : UnguidedLoop S Nat EmergenceAct` that plays `.extract` at `t = 0, 1`
@@ -541,11 +486,6 @@ inductive EmergenceItem : Type where
 
 def emergenceItems : List EmergenceItem :=
   [.immYield, .sustainedContinuation, .downstreamDependent]
-
-def mem_emergenceItems : ∀ x : EmergenceItem, x ∈ emergenceItems
-  | .immYield => .head _
-  | .sustainedContinuation => .tail _ (.head _)
-  | .downstreamDependent => .tail _ (.tail _ (.head _))
 
 /-- Extractive course profile: keeps immediate output, forfeits sustained continuation and downstream. -/
 def cExt : EmergenceItem → Bool
@@ -762,11 +702,6 @@ def endoPostPos : EmergenceItem → Nat
   | .sustainedContinuation => 2
   | .downstreamDependent => 0
 
-def endoResolvedState : LearnerState where
-  phase := .resolved
-  pos := endoPostPos
-  ownHat := worldOwnEndo
-
 theorem endoResolved_pos_eq : ∀ i, (closedOrbit wEndo emergentLoop 14 4).2.pos i = endoPostPos i
   | .immYield => rfl
   | .sustainedContinuation => rfl
@@ -777,10 +712,6 @@ theorem endoResolved_ownHat_eq :
   | .immYield => rfl
   | .sustainedContinuation => rfl
   | .downstreamDependent => rfl
-
-theorem selectByOrder_endoPost : selectByOrder endoPostPos = .safe := rfl
-
-theorem selectByOrder_initPos : selectByOrder emergenceInitPos = .extract := rfl
 
 theorem wEndo_orbit_stabilizes :
     ∀ k : Nat,
@@ -1367,97 +1298,6 @@ theorem chiChainProof_commutes_chiConstFlat (S : OplaxHistory.SpanFunctor)
         exact h1.trans ((S.map_congr (fun _ => rfl) u).trans h2)
       exact ih.trans (congrArg (OplaxHistory.chiConstFlat S H (n + 1)).map hSnd.symm)
 
-/-- Operational closed-loop process of any `A : MasterSpine.WholeArchitecture`. -/
-def wholeOpClosedProcess
-    {Θ Probe Outcome Env I₁ S₁ A₁ Dist₁ I₂ S₂ A₂ Dist₂ ObsL Site ExtHide
-     ModeR S_r Obs_r Dist_r Int_r QX BX QA BA QB BB QCausal X_evo X_bad Pos_ord Act F_cr C_cr : Type}
-    (A : MasterSpine.WholeArchitecture Θ Probe Outcome Env
-      I₁ S₁ A₁ Dist₁ I₂ S₂ A₂ Dist₂ ObsL Site ExtHide
-      ModeR S_r Obs_r Dist_r Int_r QX BX QA BA QB BB QCausal X_evo X_bad Pos_ord Act F_cr C_cr) :=
-  OpenComposition.closedProcess A.compOp A.cOp
-    (A.W.opObs A.θ_true) A.channel (A.W.G A.θ_true) (A.W.envDraw A.θ_true) A.W.jointAdm
-
-/-- Constructive `ExactCausalAbs` extracted directly from `A.causal_goAlike` onto `CausalImage`
-(zero `Classical.choice` extraction from `∃ D`!). -/
-def wholeArchitectureExactAbs
-    {Θ Probe Outcome Env I₁ S₁ A₁ Dist₁ I₂ S₂ A₂ Dist₂ ObsL Site ExtHide
-     ModeR S_r Obs_r Dist_r Int_r QX BX QA BA QB BB QCausal X_evo X_bad Pos_ord Act F_cr C_cr : Type}
-    (A : MasterSpine.WholeArchitecture Θ Probe Outcome Env
-      I₁ S₁ A₁ Dist₁ I₂ S₂ A₂ Dist₂ ObsL Site ExtHide
-      ModeR S_r Obs_r Dist_r Int_r QX BX QA BA QB BB QCausal X_evo X_bad Pos_ord Act F_cr C_cr) :
-    ExactCausalAbs
-      (CausalSystem.ofOpenComponent A.compOp A.cOp.tol)
-      (CausalImage (CausalSystem.ofOpenComponent A.compOp A.cOp.tol) A.π_causal A.ω_causal)
-      A.π_causal id A.ω_causal :=
-  ⟨rfl, fun i s _ s' step => ⟨i, s, s', rfl, rfl, step, rfl⟩⟩
-
-/-- **Top-Level Unification Bridge Part 1 (`wholeArchitecture_oplax_guarded_bridge`):**
-For EVERY `A : MasterSpine.WholeArchitecture` and EVERY horizon `n : Nat`:
-1. `A.rOp` constructively inhabits `(OplaxHistory.constFlatSpan (processStepSpan (wholeOpClosedProcess A)) n).W`
-   via `runToFlatSpanFrom A.rOp 0 n`, with EVERY trajectory endpoint certified inside `Viability.Kernel`
-   and multi-site `ReadOffExchange`;
-2. `posChainFlatSpanBij` identifies `(n + 1)`-step `DoubleKernel.GuardedExpr` chains on `A` with
-   `OplaxHistory.constFlatSpan`, and for every `SpanFunctor` `S`, `chiChainProof` yields a
-   forward `GuardedProof` commuting with `OplaxHistory.chiConstFlat` (inverse Beck–Chevalley
-   upgrades require explicit seam guards as in `chiChainInvProof`, not supplied here);
-3. `wholeArchitectureExactAbs A` projects `n`-step open-component pullback chains cleanly via
-   `OplaxHistory.exactAbsChainMap` while satisfying `«像定后当且仅当同行»` (`span_step_grammar_lumping`)
-   on every input `i`! -/
-theorem wholeArchitecture_oplax_guarded_bridge
-    {Θ Probe Outcome Env I₁ S₁ A₁ Dist₁ I₂ S₂ A₂ Dist₂ ObsL Site ExtHide
-     ModeR S_r Obs_r Dist_r Int_r QX BX QA BA QB BB QCausal X_evo X_bad Pos_ord Act F_cr C_cr : Type}
-    (A : MasterSpine.WholeArchitecture Θ Probe Outcome Env
-      I₁ S₁ A₁ Dist₁ I₂ S₂ A₂ Dist₂ ObsL Site ExtHide
-      ModeR S_r Obs_r Dist_r Int_r QX BX QA BA QB BB QCausal X_evo X_bad Pos_ord Act F_cr C_cr)
-    (n : Nat) :
-    let P := wholeOpClosedProcess A
-    let H := OplaxHistory.processStepSpan P
-    let wTraj := runToFlatSpanFrom A.rOp 0 n
-    -- (1) Constructive pullback-chain witness with Kernel & ReadOffExchange
-    ((OplaxHistory.constFlatSpan H n).left wTraj.1 = A.rOp.state 0 ∧
-     (OplaxHistory.constFlatSpan H n).right wTraj.1 = A.rOp.state n ∧
-     Viability.Kernel P (OpenComposition.closedGuard A.compOp A.cOp A.x_crit) (A.rOp.state 0) ∧
-     OpenComposition.closedGuard A.compOp A.cOp A.x_crit (A.rOp.state n) ∧
-     (EvolutionaryDrawdown.multiSiteWorld A.compOp (A.W.G A.θ_true) (A.W.envDraw A.θ_true)
-        A.rOp.state (fun t => (A.rOp.act t).1)).ReadOffExchange) ∧
-    -- (2) Forward `GuardedProof` `chiChainProof` & `chiConstFlat` commutation + witness bijection
-    (OplaxHistory.IsBijective (posChainFlatSpanBij (.atom H) n).toFun ∧
-     ∀ (S : OplaxHistory.SpanFunctor)
-       (u : S.obj (DoubleKernel.evalGuardedExpr (seqChainPos (.atom H) n)).W),
-       (posChainToFlatSpan (.assemble S (.atom H)) n).map
-         ((DoubleKernel.evalGuardedProof (chiChainProof S (.atom H) n)).map u) =
-       (OplaxHistory.chiConstFlat S H (n + 1)).map
-         (S.map (posChainToFlatSpan (.atom H) n).map u)) ∧
-    -- (3) Constructive ExactCausalAbs pullback-chain projection & Grammar lumping equivalence
-    (∀ (i : Option (ObsL × Obs_r) × Option Bool)
-       (x : (OplaxHistory.constFlatSpan
-         (OplaxHistory.processStepSpan ((CausalSystem.ofOpenComponent A.compOp A.cOp.tol).proc i)) n).W),
-       (OplaxHistory.constFlatSpan
-         (OplaxHistory.processStepSpan
-           ((CausalImage (CausalSystem.ofOpenComponent A.compOp A.cOp.tol) A.π_causal A.ω_causal).proc
-             (A.ω_causal i))) n).right
-         (OplaxHistory.exactAbsChainMap (wholeArchitectureExactAbs A) i n x) =
-       A.π_causal ((OplaxHistory.constFlatSpan
-         (OplaxHistory.processStepSpan ((CausalSystem.ofOpenComponent A.compOp A.cOp.tol).proc i)) n).right x)) ∧
-    (∀ (i : Option (ObsL × Obs_r) × Option Bool),
-       «定后» («像» A.π_causal
-         (fun s s' => ∃ a, ((CausalSystem.ofOpenComponent A.compOp A.cOp.tol).proc i).step s a s')) ↔
-       «同行» (fun s s' => ∃ a, ((CausalSystem.ofOpenComponent A.compOp A.cOp.tol).proc i).step s a s')
-         (fun s s' => A.π_causal s = A.π_causal s')) := by
-  intro P H wTraj
-  have hWhole := MasterSpine.whole_architecture_viable_and_coupled A
-  have hZeroAdd : 0 + n = n := Nat.zero_add n
-  have hRight : (OplaxHistory.constFlatSpan H n).right wTraj.1 = A.rOp.state n :=
-    wTraj.2.2.trans (congrArg A.rOp.state hZeroAdd)
-  have hGuardN : OpenComposition.closedGuard A.compOp A.cOp A.x_crit (A.rOp.state n) :=
-    Viability.Kernel.run A.rOp A.rOp_kernel n
-  exact ⟨⟨wTraj.2.1, hRight, A.rOp_kernel, hGuardN, hWhole.2.2.1.2.1⟩,
-    ⟨OplaxHistory.isBijective_of_bij (posChainFlatSpanBij (.atom H) n),
-     fun S u => chiChainProof_commutes_chiConstFlat S H n u⟩,
-    fun i x => (OplaxHistory.exactAbsChainMap_endpoints (wholeArchitectureExactAbs A) i n x).2,
-    fun i => OplaxHistory.span_step_grammar_lumping
-      ((CausalSystem.ofOpenComponent A.compOp A.cOp.tol).proc i) A.π_causal⟩
-
 /-- **Endpoint-Preservation Bridge via `DoubleKernel.guarded_oplax_sound` (`runToFlatSpanFrom_guarded_oplax_sound`):**
 for any run `r` starting in `Viability.Kernel P guard`, transporting segment `[k, k + (n + 1)]`
 through `flatSpanToPosChain` and the forward derivation `chiChainProof S (.atom (processStepSpan P)) n`
@@ -1483,83 +1323,18 @@ theorem runToFlatSpanFrom_guarded_oplax_sound {X A : Type} {P : Process X A} {gu
   refine ⟨hEnd.trans (hNat.trans (congrArg (fun x => OplaxHistory.prodUnitToF S X (x, tag))
     (hFlat.trans tr.2.2))), Viability.Kernel.run r hKern (k + (n + 1))⟩
 
-/-- Coarse projection on `wholeOpClosedProcess witnessArchitecture` keeping BOTH the full sensory
-observation `(obsL, obsR)` AND the entire composite internal/hidden/scope state `st.2`! -/
-def witnessSensoryInternalProj
-    (st : (Unit → Nat) × MasterSpine.WholeBecomingWitness.WOpS) :
-    (Bool × Bool) × MasterSpine.WholeBecomingWitness.WOpS :=
-  (MasterSpine.WholeBecomingWitness.witnessArchitecture.W.opObs true st.1, st.2)
-
-/-- **Top-Level Unification Bridge Part 2 (`witnessArchitecture_sensory_fiber_split`):**
-Directly on `MasterSpine.WholeBecomingWitness.witnessArchitecture`:
-Let `u₁ = witnessArchitecture.rOp.state 0` (`x = 21`) and `u₂ = (fun _ => 8, u₁.2)` (`x = 8`).
-1. BOTH `u₁` and `u₂` satisfy `OpenComposition.closedGuard` at `t = 0` (`8 ≤ 21` and `8 ≤ 8`, with
-   identical internal state `u₁.2`);
-2. `witnessSensoryInternalProj u₁ = witnessSensoryInternalProj u₂` holds definitionally (`rfl`:
-   both emit warning `(true, true)` under binary threshold `< 22` and share exact state `u₁.2`!);
-3. `u₁` stays in `Viability.Kernel` forever (`witnessArchitecture.rOp_kernel`), whereas `u₂` drops
-   `8 → 3 < 8` in 1 valid step `((), (((), ()), ()))` (`¬ Viability.Kernel`), establishing
-   `OplaxHistory.FiberViabilitySplit` and refuting macro soundness of any threshold-observation +
-   internal-state safety predicate via `OplaxHistory.fiberSplit_refutes_macro_viability_soundness`! -/
-theorem witnessArchitecture_sensory_fiber_split :
-    let A := MasterSpine.WholeBecomingWitness.witnessArchitecture
-    let P := wholeOpClosedProcess A
-    let G := OpenComposition.closedGuard A.compOp A.cOp A.x_crit
-    let u₁ := A.rOp.state 0
-    let u₂ : (Unit → Nat) × MasterSpine.WholeBecomingWitness.WOpS := (fun _ => 8, u₁.2)
-    G u₁ ∧ G u₂ ∧
-    witnessSensoryInternalProj u₁ = witnessSensoryInternalProj u₂ ∧
-    OplaxHistory.FiberViabilitySplit witnessSensoryInternalProj (Viability.Kernel P G) ∧
-    (∀ Kq : ((Bool × Bool) × MasterSpine.WholeBecomingWitness.WOpS) → Prop,
-      ¬ ((∀ st, Viability.Kernel P G st → Kq (witnessSensoryInternalProj st)) ∧
-         (∀ st, Kq (witnessSensoryInternalProj st) → Viability.Kernel P G st))) := by
-  intro A P G u₁ u₂
-  have hKern1 : Viability.Kernel P G u₁ := A.rOp_kernel
-  have hG1 : G u₁ := hKern1 u₁ ⟨[], .nil u₁⟩
-  have hG2 : G u₂ := ⟨fun _ => Nat.le_refl 8, hG1.2⟩
-  have hOpInv := MasterSpine.postProbeRun_opInvariants A.W A.spec A.θ_true A.channel
-    A.initOp A.fallbackDistOp A.x_crit A.r_full A.phaseInv A.invAll A.postIsOpTheta
-  have hInitEq : u₁.2 = MasterSpine.WholeBecomingWitness.wInitOp := hOpInv.1
-  have hNotKern2 : ¬ Viability.Kernel P G u₂ := by
-    intro hK2
-    let act0 : Unit × ((Unit × Unit) × Unit) := ((), (((), ()), ()))
-    let u₂Next := OpenComposition.closedStep A.compOp (A.W.opObs A.θ_true)
-      A.channel (A.W.G A.θ_true) (A.W.envDraw A.θ_true) u₂ act0
-    have hAdm : OpenComposition.closedAdm A.cOp A.W.jointAdm act0 :=
-      ⟨trivial, fun _ => ⟨trivial, trivial⟩⟩
-    have hStep : P.step u₂ act0 u₂Next := ⟨hAdm, rfl⟩
-    have hR : Reach P u₂ u₂Next := ⟨[act0], .cons hStep (.nil _)⟩
-    have hGN : G u₂Next := hK2 u₂Next hR
-    have hGe8 : 8 ≤ u₂Next.1 () := hGN.1 ()
-    have hDrawEq : A.compOp.drawExt u₂.2 () = 4 := by
-      show A.compOp.drawExt u₁.2 () = 4
-      rw [hInitEq]
-      rfl
-    have hCalc : ∀ d : Nat, d = 4 → (8 - (d + 1)) + (if 4 ≤ 8 - (d + 1) then 3 else 0) = 3 :=
-      fun d hd => by subst hd; rfl
-    have hNext3 : u₂Next.1 () = 3 := hCalc (A.compOp.drawExt u₂.2 ()) hDrawEq
-    rw [hNext3] at hGe8
-    exact absurd hGe8 (by decide)
-  have hSplit : OplaxHistory.FiberViabilitySplit witnessSensoryInternalProj
-      (Viability.Kernel P G) :=
-    ⟨u₁, u₂, rfl, hKern1, hNotKern2⟩
-  exact ⟨hG1, hG2, rfl, hSplit,
-    fun Kq => OplaxHistory.fiberSplit_refutes_macro_viability_soundness hSplit Kq⟩
-
 /-- **Master Synthesis (`item12_endogenous_emergence_and_oplax_master_bridge`):**
 Combines:
 1. Constructive Endogenous Emergence Sufficiency (`endogenous_emergence_sufficiency` + `emergentLoop_separates_exo`),
 2. Universal 3-Way Premise Sharpness over ALL `UnguidedLoop`s (`silent_cliff_universal_collapse`,
-   `separation_requires_safe_perturbation`, `one_probe_universal_insufficiency`, `thin_strain_band_universal_collapse`),
-3. Grammar Lumping & Dynamic `FiberViabilitySplit` on BOTH pre-split perception and
-   `MasterSpine.WholeBecomingWitness.witnessArchitecture`,
-4. Positive-chain witness bijection `posChainFlatSpanBij` on `witnessArchitecture` (`n`-horizon;
-   the full run/commutation/causal bridge lives in `wholeArchitecture_oplax_guarded_bridge` and
-   `runToFlatSpanFrom_guarded_oplax_sound`),
-5. Dual Metaethical Firewalls (`emergent_order_firewall` at `learnedByFour` &
-   `MasterSpine.wholeArchitecture_cannot_entail_unrestricted` at `WholeArchitectureViableProp`). -/
+   `one_probe_universal_insufficiency`, `thin_strain_band_universal_collapse`),
+3. Grammar Lumping & Dynamic `FiberViabilitySplit` on pre-split perception (`emergent_grammar_lumping_and_fiber_split`),
+4. Positive-chain witness bijection `posChainFlatSpanBij` and `chiChainProof_commutes_chiConstFlat`
+   on `loopProcess wEndo emergentLoop` (`WholeArchitecture` guarded-oplax lifting lives upward in
+   `Becoming.MasterSpine.wholeArchitecture_oplax_guarded_bridge`),
+5. Unconditional `not_entails` firewall at `learnedByFour` (`emergent_order_firewall`). -/
 theorem item12_endogenous_emergence_and_oplax_master_bridge {Pos F : Type} (p : Pos) (f : F)
-    ( n : Nat ) :
+    (n : Nat) :
     -- (1) Sufficiency & exogenous separation
     (Viability.Kernel (loopProcess wEndo emergentLoop) (viableStockGuard wEndo) (14, emergentLoop.init) ∧
      (∀ t, 4 ≤ t →
@@ -1571,29 +1346,17 @@ theorem item12_endogenous_emergence_and_oplax_master_bridge {Pos F : Type} (p : 
     (¬ Viability.Kernel (loopProcess wCliff emergentLoop) (viableStockGuard wCliff) (14, emergentLoop.init) ∧
      ¬ Viability.Kernel (loopProcess wThinStrain emergentLoop) (viableStockGuard wThinStrain) (13, emergentLoop.init) ∧
      (closedOrbit wEndo emergentLoop 14 3).2 = (closedOrbit wExoShift emergentLoop 14 3).2) ∧
-    -- (3) Pre-split & WholeArchitecture dynamic FiberViabilitySplits
-    (OplaxHistory.FiberViabilitySplit projInternal
-       (Viability.Kernel (loopProcess wEndo emergentLoop) (viableStockGuard wEndo)) ∧
-     OplaxHistory.FiberViabilitySplit witnessSensoryInternalProj
-       (Viability.Kernel
-         (wholeOpClosedProcess MasterSpine.WholeBecomingWitness.witnessArchitecture)
-         (OpenComposition.closedGuard
-           MasterSpine.WholeBecomingWitness.witnessArchitecture.compOp
-           MasterSpine.WholeBecomingWitness.witnessArchitecture.cOp
-           MasterSpine.WholeBecomingWitness.witnessArchitecture.x_crit))) ∧
-    -- (4) Guarded-Oplax chain bijection on `witnessArchitecture`
+    -- (3) Pre-split dynamic FiberViabilitySplit
+    OplaxHistory.FiberViabilitySplit projInternal
+      (Viability.Kernel (loopProcess wEndo emergentLoop) (viableStockGuard wEndo)) ∧
+    -- (4) Guarded-Oplax chain bijection on `loopProcess wEndo emergentLoop`
     OplaxHistory.IsBijective
       (posChainFlatSpanBij
-        (.atom (OplaxHistory.processStepSpan
-          (wholeOpClosedProcess MasterSpine.WholeBecomingWitness.witnessArchitecture))) n).toFun ∧
-    -- (5) Unconditional `not_entails` firewalls on the actual proved laws:
-    -- `learnedByFour` (holding of `witnessEmergentSystem`) and `WholeArchitectureViableProp`
-    -- (holding of `MasterSpine.WholeBecomingWitness.witnessArchitecture`)
+        (.atom (OplaxHistory.processStepSpan (loopProcess wEndo emergentLoop))) n).toFun ∧
+    -- (5) Unconditional `not_entails` firewall on `learnedByFour`
     ((∀ t, (emergenceUpdater worldOwnEndo).posAt (endogFeedback wEndo 14) t .downstreamDependent = 0) ∧
      ¬ (∀ (sys' : EmergentOrderSystem) (sig : Pos → Nat → F → Prop),
-         learnedByFour sys' → Unrestricted sig) ∧
-     ¬ (∀ (B : MasterSpine.WholeBecomingWitness.WitnessArchitecture) (sig : Pos → Nat → F → Prop),
-         MasterSpine.WholeArchitectureViableProp B → Unrestricted sig)) := by
+         learnedByFour sys' → Unrestricted sig)) := by
   have hSuff := endogenous_emergence_sufficiency
   have hExo := emergentLoop_separates_exo
   have hCliff := silent_cliff_universal_collapse emergentLoop wCliff
@@ -1619,18 +1382,14 @@ theorem item12_endogenous_emergence_and_oplax_master_bridge {Pos F : Type} (p : 
       | m + 4 => exact absurd ht (Nat.not_lt_of_ge (Nat.le_add_left 4 m)))
   have hOneProbe := one_probe_universal_insufficiency emergentLoop rfl rfl rfl
   have hGram := emergent_grammar_lumping_and_fiber_split
-  have hWitSplit := witnessArchitecture_sensory_fiber_split
-  have hBridge := wholeArchitecture_oplax_guarded_bridge
-    MasterSpine.WholeBecomingWitness.witnessArchitecture n
   have hFire := emergent_order_firewall p f learnedByFour
     (witnessEmergentSystem.convergedOwn 4 (Nat.le_refl 4)).2.2
   exact ⟨⟨hSuff.2.2.2, fun t ht => ⟨(hSuff.2.2.1 t ht).2.1, (hSuff.2.2.1 t ht).2.2.2.1⟩, hExo.2.2.2.2.2.2.2⟩,
     ⟨hCliff.2.2, hThin.2.2.2, hOneProbe.2.2.2.2.2.2.1⟩,
-    ⟨hGram.2.2.2.1, hWitSplit.2.2.2.1⟩,
-    hBridge.2.1.1,
-    ⟨hFire.1, hFire.2.2.2.2.2,
-     MasterSpine.wholeArchitecture_cannot_entail_unrestricted
-       MasterSpine.WholeBecomingWitness.witnessArchitecture p f⟩⟩
+    hGram.2.2.2.1,
+    OplaxHistory.isBijective_of_bij (posChainFlatSpanBij
+      (.atom (OplaxHistory.processStepSpan (loopProcess wEndo emergentLoop))) n),
+    ⟨hFire.1, hFire.2.2.2.2.2⟩⟩
 
 end EndogenousEmergence
 

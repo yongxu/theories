@@ -305,6 +305,44 @@ def run_l2_l3_tamper_tests(build_dir: Path, base_lp: str) -> None:
             print(f"[PASS] {name} rejected by Lean (exit={res.returncode})")
 
 
+def run_rule9_periodic_table_join_check(build_dir: Path, base_lp: str) -> None:
+    snippet = build_dir / "PeriodicTableRule9Check.lean"
+    snippet.write_text(
+        """import Lean
+import ScaleIrreducibility.PeriodicTable
+
+open Lean in
+#eval show MetaM Unit from do
+  let env ← getEnv
+  let pt := `Becoming.ScaleIrreducibility.PeriodicTable.scale_irreducibility_periodic_table
+  let op := `Becoming.ScaleIrreducibility.OperatorBoundary.l3_simultaneous_readout_break
+  let checks : List (Name × Name) := [
+    (op, `UniversalKernel.l3_pauli_not_joint_povm_compatible),
+    (op, `UniversalKernel.l3_pauliZ_not_nondisturbing),
+    (pt, `UniversalKernel.ContractiveTube.certifies_kernel),
+    (pt, `UniversalKernel.l2_classical_universal_broadcastable),
+    (pt, `UniversalKernel.l3_full_quantum_violates_bell_local),
+    (pt, `UniversalKernel.l3_no_universal_quantum_cloning),
+    (pt, `UniversalKernel.l3_separable_bell_local)
+  ]
+  for (caller, callee) in checks do
+    let some info := env.find? caller
+      | throwError "missing caller {caller}"
+    let used := info.getUsedConstantsAsSet
+    unless used.contains callee do
+      throwError "Rule 9 violation: {caller} does not reference {callee}"
+  IO.println "PERIODIC_TABLE_RULE9_OK"
+""",
+        encoding="utf-8",
+    )
+    res = run_lake_lean([str(snippet)], build_dir, base_lp)
+    if res.returncode != 0 or "PERIODIC_TABLE_RULE9_OK" not in res.stdout:
+        raise RuntimeError(
+            f"Periodic Table Rule 9 join check failed:\n{res.stdout}\n{res.stderr}"
+        )
+    print("[PASS] Unified Periodic Table Rule 9 downward dependencies verified.")
+
+
 def main() -> int:
     base_lp = get_base_lean_path()
     with tempfile.TemporaryDirectory() as build_tmp:
@@ -327,6 +365,7 @@ def main() -> int:
                     f"[PASS] Clean L2/L3 module {mod_name}: {au['theorems']} theorems, "
                     f"{au['declarations']} declarations, axioms_used={used}"
                 )
+            run_rule9_periodic_table_join_check(build_dir, base_lp)
             run_core_tamper_tests()
             run_l2_l3_tamper_tests(build_dir, base_lp)
         finally:

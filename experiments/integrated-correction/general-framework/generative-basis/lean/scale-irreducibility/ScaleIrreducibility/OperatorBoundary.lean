@@ -1,7 +1,6 @@
 import ScaleIrreducibility.ContinuousMargin
-import QuantumOperatorLayer.IncompatibleObservables
+import UniversalKernel.PeriodicTable
 import QuantumOperatorLayer.SubalgebraBoundary
-import QuantumOperatorLayer.BellBlindness
 import QuantumOperatorLayer.QuantumCommutativeBridge
 
 /-!
@@ -127,8 +126,8 @@ theorem quantum_mixed_state_hedges_half_and_capped :
 /-! ## Section 2: `L2 → L3` Break 1 — Simultaneous Context Readout Breaks -/
 
 /-- `L2 → L3` Break 1: Classical commuting readouts admit exact joint distributions and ideal
-non-disturbing Lüders channels, whereas non-commuting Pauli `(Z, X)` admits no joint POVM and
-strictly disturbs `pauliX` on `|+⟩⟨+|`. -/
+non-disturbing Lüders channels, whereas non-commuting Pauli `(Z, X)` violates
+`UniversalKernel.JointPOVMCompatiblePair` and `UniversalKernel.ProjectiveNonDisturbing`. -/
 theorem l3_simultaneous_readout_break :
     (∀ {V O₁ O₂ : Type} [Fintype V] [DecidableEq V] [Fintype O₁] [DecidableEq O₁]
         [Fintype O₂] [DecidableEq O₂] (q₁ : V → O₁) (q₂ : V → O₂) (μ : FinDist V),
@@ -141,16 +140,14 @@ theorem l3_simultaneous_readout_break :
       (ludersChannel (classicalProj q₁) (classicalProj_isOrthoProjFamily q₁)).apply
         (diagDensity μ).mat = (diagDensity μ).mat) ∧
     (comm pauliX pauliZ ≠ 0 ∧
-      (¬ ∃ G : Bool × Bool → Matrix (Fin 2) (Fin 2) ℂ,
-        (∀ ab, IsPosSemidef (G ab)) ∧
-        G (true, true) + G (true, false) = projZ0 ∧
-        G (false, true) + G (false, false) = projZ1 ∧
-        G (true, true) + G (false, true) = projXPlus ∧
-        G (true, false) + G (false, false) = projXMinus) ∧
+      ¬ UniversalKernel.JointPOVMCompatiblePair projZ0 projZ1 projXPlus projXMinus ∧
+      ¬ UniversalKernel.ProjectiveNonDisturbing pauliZProj pauliZProj_isOrthoProjFamily ∧
       (pauliX * plusState.mat).trace = 1 ∧
       (pauliX * (ludersChannel pauliZProj pauliZProj_isOrthoProjFamily).apply plusState.mat).trace = 0) :=
   ⟨fun q₁ q₂ μ => classical_vs_quantum_incompatibility_contrast.1 q₁ q₂ μ,
-   pauli_xz_noncommuting, pauli_xz_no_joint_povm,
+   pauli_xz_noncommuting,
+   UniversalKernel.l3_pauli_not_joint_povm_compatible,
+   UniversalKernel.l3_pauliZ_not_nondisturbing,
    pauli_luders_disturbs_x.1, pauli_luders_disturbs_x.2.1⟩
 
 /-! ## Section 3: `L2 → L3` Break 2 — Entangled Scale-Lift Defeats Local + Classical-Basis Summaries -/

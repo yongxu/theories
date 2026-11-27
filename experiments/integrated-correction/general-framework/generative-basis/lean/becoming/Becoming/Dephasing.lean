@@ -248,7 +248,7 @@ def operations (S : Type) : Process S (S → S) := Assurance.ofMap fun s g => g 
 /-- **A course of operations reaches exactly the configuration the operations give in order.** -/
 theorem operations_trace_iff {S : Type} {s t : S} {gs : List (S → S)} :
     Trace (operations S) s gs t ↔ t = gs.foldl (fun x g => g x) s :=
-  Assurance.trace_ofMap_iff (fun s g => g s)
+  Assurance.trace_ofMap_iff (fun (s : S) (g : S → S) => g s)
 
 /-- **The two orders of X and Z end at configurations that are negatives of each other.** -/
 theorem orders_negate {v w w' : Vec} (first : Trace (operations Vec) v [xGate, zGate] w)
