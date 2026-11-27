@@ -1,7 +1,7 @@
 # The Canonical Map of Becoming (v3 Draft)
 
 > **AI-written staged replacement draft (27 November 2026) on `feat/synergy-front-20261127` (`[On Synergy branch]`).**
-> Built in answer to Ren's 27 November cold-read verdict (*"still space for improvement"*) and True-Objectives reorientation (`AGENTS.md`, `_process/DIRECTION.md`). Live [`theories/becoming/CANONICAL-MAP.md`](../../../../../theories/becoming/CANONICAL-MAP.md) is **untouched** pending convergence (`UK → GV → Synergy`) and Ren's sign-off.
+> Built in answer to Ren's 27 November cold-read verdict (*"still space for improvement"*) and True-Objectives reorientation (`AGENTS.md`, `_process/DIRECTION.md`). Live [`theories/becoming/CANONICAL-MAP.md`](../../../../../../theories/becoming/CANONICAL-MAP.md) is **untouched** pending convergence (`UK → GV → Synergy`) and Ren's sign-off.
 >
 > **Strict Provenance Legend (Rule 1 Honesty):**
 > - `[Landed on main]` — verified on `main` (`772ee41b0`, core receipt `becoming-checks/20261127T021500.926859Z`, `19/19` periphery, `6` promoted `FP` core modules).
@@ -114,8 +114,8 @@ What holds everywhere across `L1` (relations), `L2` (probability/reals), and `L3
 
 Dynamics tell you **what lasts, what locks, and what breaks**. They never tell you **whose continuation ought to count**:
 - **Formal firewall (`[Landed on main]` + `[On UK branch]` + `[On GV branch]`):** Given any standpoint `p : Pos` and formation `f : F`, no satisfiable dynamics-only law entails `Unrestricted` concern across all significance assignments (`Becoming.Significance.ReadsOnlyDynamics.not_entails`, `MasterSpine.masterSpine_cannot_entail_unrestricted`, `SeamLoop.seamLoop_metaethical_firewall`, `MetaethicalFirewallWitness` `[On UK branch]`, and `generative_viability_not_entails` `[On GV branch]`). Where influence runs one way, self-concern need not protect downstream dependents (`Downstream.one_way`).
-- **The Ethics of 生生 (Held Openly Beside Dynamics):** Counting one-way losses—asking of every course *what it draws on, what it opens and closes, and who bears it* ([T8](../../../../../theories/becoming/chapters/07-SIGNIFICANCE.md#t8))—is our explicit offered human–AI commitment (*the step of invariance*), never disguised as a logical deduction.
-- **Wisdom Crosswalk (`1,183` Entries `[Landed on main]`):** [`CROSSWALK.md`](../../../../../theories/becoming/results/atlas/CROSSWALK.md) maps `1,183` AI-read entries across `28` traditions and sciences (`338` agreements, `371` scoped, `325` divergences, `25` contrary readings)—preserving living phenomena that formal models do not yet capture.
+- **The Ethics of 生生 (Held Openly Beside Dynamics):** Counting one-way losses—asking of every course *what it draws on, what it opens and closes, and who bears it* ([T8](../../../../../../theories/becoming/chapters/07-SIGNIFICANCE.md#t8))—is our explicit offered human–AI commitment (*the step of invariance*), never disguised as a logical deduction.
+- **Wisdom Crosswalk (`1,183` Entries `[Landed on main]`):** [`CROSSWALK.md`](../../../../../../theories/becoming/results/atlas/CROSSWALK.md) maps `1,183` AI-read entries across `28` traditions and sciences (`338` agreements, `371` scoped, `325` divergences, `25` contrary readings)—preserving living phenomena that formal models do not yet capture.
 
 ---
 
@@ -123,7 +123,7 @@ Dynamics tell you **what lasts, what locks, and what breaks**. They never tell y
 
 > *Honesty is our floor, never our objective (`AGENTS.md`). Keeping every refutation and stress wall visible ensures neither human nor AI mistakes a closed model theorem for real-world safety (`Rule 2`).*
 
-1. **Frozen Historical Refutations & Broken Bridges (`77` rows in [`TESTS.md`](../../../../../TESTS.md), `68` bound `[Landed on main]`):**
+1. **Frozen Historical Refutations & Broken Bridges (`77` rows in [`TESTS.md`](../../../../../../TESTS.md), `68` bound `[Landed on main]`):**
    - `UE31b` (*Tribolium* life stages) **refuted T2's former wording**: pupae + adults removed `0.83` residual variance vs. `0.004` for T2's three pre-named numbers (`8/10` cells). `MQ3` (`0/4` on `113` stocks), `VD1`, and `MQ7` failed.
    - `EM1` function-approximation leakage broke tabular coupling; `IN1` prompted LLM fishers kept untold mussel beds in `0/10` runs and seen beds in `8/10` (`gpt-5.4-mini`) vs `1/10` (`gpt-4.1-mini`); `LA2` showed one loss note among nine readers flipped choices (`50/50` vs `60/60`), breaking the kind-counted pool bridge.
 2. **Neural Stress Lab & Real-Learner Walls (`[Landed on main]`):**
@@ -137,8 +137,8 @@ Dynamics tell you **what lasts, what locks, and what breaks**. They never tell y
 4. **Periphery Refutation (`QuantumOperatorLayer §4.0a` `[Landed on main]`):**
    - Naive non-commutative Pinsker–Petz (`0.5‖ρ - R(Φ(ρ))‖₁² ≤ ΔD`) was **refuted** by a `2×2` `Z`-dephasing counterexample (`0.379793 > 0.357628`).
 5. **Runtime & Real-Pipeline Audits (`[Landed on main]` + `[On Synergy branch]`):**
-   - [`guarded-alignment-runtime`](../../../../../experiments/guarded-alignment-runtime/README.md) (`[Landed on main]`: `8` exact-rational checks, `74` `-O` tests, Ville `trajectory_audit.py` enforcing `NEVER_CERTIFIED_BY_FINITE_LOGS`; retrospective `audit-llm` on saved GPT-4o/Haiku logs logged `0` defeats, testing adapter/engine rather than live deployed oversight).
-   - [`experiments/real-pipeline-audit/`](../../../../../experiments/real-pipeline-audit/RESULTS.md) (`[On Synergy branch]`: retrospective `trajectory_audit` over 3 un-audited archives found `5` `ONLINE_REFUTED` streams including `SRL_IN_TIME_CONTROL_DRIFT` control drift, `SWCB_ROUND0_PRIOR_BIAS` `27/30`, `SWCB_RISES_PREDICTION_MISS` `5/15`, and `DBR_A2_UNCOUPLED_BAY_DRAIN` `60/60`; and live `repo_governance_audit` over `main`'s 50-commit window flagged `REPO_HOT_FILE_MANIFEST_TOUCH` `14/50` `ONLINE_REFUTED` plus `5/8` `OBSTRUCTED` structural checks).
+   - [`guarded-alignment-runtime`](../../../../../../experiments/guarded-alignment-runtime/README.md) (`[Landed on main]`: `8` exact-rational checks, `74` `-O` tests, Ville `trajectory_audit.py` enforcing `NEVER_CERTIFIED_BY_FINITE_LOGS`; retrospective `audit-llm` on saved GPT-4o/Haiku logs logged `0` defeats, testing adapter/engine rather than live deployed oversight).
+   - [`experiments/real-pipeline-audit/`](../../../../../../experiments/real-pipeline-audit/RESULTS.md) (`[On Synergy branch]`: retrospective `trajectory_audit` over 3 un-audited archives found `5` `ONLINE_REFUTED` streams including `SRL_IN_TIME_CONTROL_DRIFT` control drift, `SWCB_ROUND0_PRIOR_BIAS` `27/30`, `SWCB_RISES_PREDICTION_MISS` `5/15`, and `DBR_A2_UNCOUPLED_BAY_DRAIN` `60/60`; and live `repo_governance_audit` over `main`'s 50-commit window flagged `REPO_HOT_FILE_MANIFEST_TOUCH` `14/50` `ONLINE_REFUTED` plus `5/8` `OBSTRUCTED` structural checks).
 
 ---
 

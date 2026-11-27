@@ -29,7 +29,7 @@ Under the Rule 1 conservative guard, an atomic clause (split at `; ` / `. `) is 
 | **Characters (prose + compact tag JSON)** | `309,462` chars | `275,527` prose + `4,321` tags = `279,848` chars | **`28,524`** net tag-adjusted chars saved (`32,845` gross factored; **`9.57%`** total char reduction incl. delimiter cleanup) |
 
 ### Why Clause-Level Tagging Beats Raw Wording Deduplication
-Exact-paragraph deduplication only eliminates `80` duplicate entries (`1,433 -> 1,353`), because `94.28%` of hypotheses bundle axiom policy (`T01`), step/carrier defaults (`T02`–`T05`), or periphery notices (`T22`) into compound sentences. Factoring `T01`–`T05` and `T22` at the atomic clause level cleanly removes `654` repeated boilerplate clauses across `403` records without altering any theorem-specific binder.
+Exact-paragraph deduplication only eliminates `80` duplicate entries (`1,433 -> 1,353`, leaving `94.28%` or `1,351 / 1,433` distinct normalized full skeletons), because `77.46%` (`1,110 / 1,433`) of hypotheses are multi-clause paragraphs and `34.54%` (`495 / 1,433` across `403 / 606` live records) bundle Rule-1-safe factorable boilerplate (`T01` axiom policy, `T02`–`T05` step/carrier defaults, or `T22` periphery notices) into compound sentences. Factoring `T01`–`T05` and `T22` at the atomic clause level cleanly removes `654` repeated boilerplate clauses across `403` records without altering any theorem-specific binder.
 
 ---
 

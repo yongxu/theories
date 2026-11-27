@@ -2,13 +2,13 @@
 
 [首页](../../README.zh.md) · [English](CANONICAL-MAP.md) · [一页](ONE-PAGE.zh.md) · [对齐基础](ALIGNMENT-FOUNDATION.zh.md) · [人工审计指南](HUMAN-AUDIT-GUIDE.zh.md) · [动态图集（英文）](results/atlas/ATLAS.md) · [前提族谱](results/atlas/PREMISE-FAMILIES.md) · [结果总表](../../RESULTS.md)
 
-*AI 撰写的综合总览与单一权威回执总账（2026 年 11 月 27 日 v3 版，依 [AGENTS.md](../../AGENTS.md) 与 [_process/DIRECTION.md](../../_process/DIRECTION.md) 同步至核心回执 `becoming-checks/20261127T021500.926859Z`；义以[英文版](CANONICAL-MAP.md)及各单条权威记录为准；直跳 [§1 三分钟导览](#quick-tour)）。英文版约 21–27 分钟读完。*
+*AI 撰写的综合总览与单一权威回执总账（2026 年 11 月 27 日 v3 版，依 [AGENTS.md](../../AGENTS.md) 与 [_process/DIRECTION.md](../../_process/DIRECTION.md) 同步至核心回执 `becoming-checks/20261127T021500.926859Z`；义以[英文版](CANONICAL-MAP.md)及各单条权威记录为准；直跳 [§1 三分钟导览](#quick-tour)）。英文版约 22–28 分钟读完。*
 
 > **来源与分支诚实标示（规则一，`[On Synergy branch]` `feat/synergy-front-20261127`）：**
 > - `[Landed on main]` —— 已于 `main` 分支核验落地（`772ee41b0`，核心回执 `becoming-checks/20261127T021500.926859Z`，外围 `19/19`，核心提升 `6` 项 `FP` 模块）。
 > - `[On UK branch]` —— 暂驻 `feat/universal-kernel-unification-20261127` 分支（`576f71f4c`：`Tier 0a` `Becoming.Frame` 与 `13→11` `L0-kernel`、`Tier 0b` `UniversalKernel` `#20`、四层元素周期表）。
 > - `[On GV branch]` —— 暂驻 `feat/generative-viability-core-20261127` 分支（`GenerativeViability` `4` 模块 / `124` 条定理跨 `L1/L2/L3` + `840` 回合生成式存续实验）。
-> - `[On Synergy branch]` —— 本 v3 规范地图与两项协同工作：[`real-pipeline-audit`](../../experiments/real-pipeline-audit/RESULTS.md)（3 份既有档案与 50 提交治理窗口回溯审计，`7/7` `-O` 测试）及 [`FLAGSHIP-SPINE-SPEC.json`](../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/flagship-spine-compression-2026-11-27/FLAGSHIP-SPINE-SPEC.json)（旗舰脊柱机器规格、`1,433` 假设聚类，`8/8` `-O` 测试）。
+> - `[On Synergy branch]` —— 本 v3 规范地图、已落定的目标分流（`0` 项 `unmarked`），以及两项协同工作：[`real-pipeline-audit`](../../experiments/real-pipeline-audit/RESULTS.md)（Phase 1 既有档案与 50 提交治理审计，`7/7` `-O` 测试；Phase 2 [`PHASE2-RESULTS.md`](../../experiments/real-pipeline-audit/PHASE2-RESULTS.md) 实时 SQLite WAL 队列前瞻基准，`6/6` `-O` 测试）及 [`FLAGSHIP-SPINE-SPEC.json`](../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/flagship-spine-compression-2026-11-27/FLAGSHIP-SPINE-SPEC.json)（旗舰脊柱机器规格、`1,433` 假设聚类与 [`PREMISE-NORMALIZATION-PLAN.md`](../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/flagship-spine-compression-2026-11-27/PREMISE-NORMALIZATION-PLAN.md)，`12/12` `-O` 测试）。
 
 ---
 
@@ -74,7 +74,7 @@ $$\text{floor} + V_O(b) + \mathrm{ifaceDraw}(O) \le \text{reserve}$$
 | **L1 支柱 C——组合与终脊（`7`）** | `OpenComposition`（`39`）、`OpenEndedComposition`（`123`）、`HandoffOptionEntry`（`49`）、`OplaxHistory`（`22`）、`DoubleKernel`（`36`）、`SeamLoop`（`24`）、`MasterSpine`（`63`） | `OpenComponent` 隐藏/组合、世代交接门、可撤回余裕门控、oplax/Beck–Chevalley 阻塞、`SeamLoop` 与 `MasterSpine`（[记录](results/records/whole-becoming-master-spine.md)）。 | `[Landed on main]` |
 | **L1 支柱 D——伦理防火墙（`1`）** | `Becoming.Significance`（`33`） | `ReadsOnlyDynamics`、`admits_rival` 与 `ReadsOnlyDynamics.not_entails`，将动力学与无限制关切严格分隔。 | `[Landed on main]` |
 | **L2 经典随机与连续（`3`）** | `ObservationalFidelity`（`70`）、`SurvivalDistinguishability`（`16`）、`QuantitativeTransfer`（`83`） | 零 TV 纤维分裂、Dobrushin 收缩管、`\|S\| - 1` Krylov 界、Youden/高斯壁与 `1 - γ` 评判池上限。 | `[Landed on main]` |
-| **L3 算子代数（`1`，`7` 文件）** | `#19 QuantumOperatorLayer`（`371` 定理） | I 型 CPTP 信道、`Z(A) = A ∩ A'` 边缘模、Bell/CHSH `2√2`、`pauli_xz_no_joint_povm` 与 Petz 恢复（显式保留 `§4.0a` Z-退相干反驳；[记录](results/records/quantum-operator-layer-three-layer-architecture.md)）。 | `[Landed on main]` |
+| **L3 算子代数（`1`，`7` 文件）** | `#19 QuantumOperatorLayer`（`371` 定理） | I 型 CPTP 信道、`Z(A) = A ∩ A'` 边缘模、Bell/CHSH `2√2`、`pauli_xz_no_joint_povm` 与 Petz 恢复（[记录](results/records/quantum-operator-layer-three-layer-architecture.md)）。 | `[Landed on main]` |
 | **建设性核心（`L1`/`L2`/`L3` 桥）** | `#21 GenerativeViability`（`4` 文件，`124` 定理：`Core` `75`、`ContinuousFEPBridge` `20`、`DynamicSubalgebraBoundary` `29`） | 回执驱动精细化 `R`、边界三明治 `O*`、互补汇集 `⊗` 与共享储备门控、逐点 `τ = 0`/`1` FEP 桥及 Lüders 扰动 `ifaceDraw`。 | `[On GV branch]` |
 
 **拓展账簿（其余 `425` 个 `Becoming.*` 模块 + `15` 个外围模块）：** 包含 `248` 脊柱闭包内的 `226` 个支撑引理模块、`160` 个独立领域/标定与 `FP` 建设性叶模块（`EndogenousHeadroomDP`、`PulseSiteCapDiscovery`、`AffectedPartyVerification`、`DynamicSiteCapDiscovery`、`DownstreamConcernAndMediatedReturn`、`SeamLoopSwitchoverBridge`、`PolyComposition`、`CausalConeDownstream`）、`20` 个 `G1` 规则九减法候选（Wave 1 已落地/部分完成 `4` 项，`UK` 合入后 Wave 2/3 排期 `16` 项）、`18` 个 `instance`/`application` 与 `1` 个历史叶模块（`Becoming.FallibleInquiry`）、`15` 个拓展外围模块（`11,317` 行、`593` 定理：含 `FiniteProbKrylov`、`InterfaceBits`、`MovingFeatureCone`、`FreeEnergyReals` 等）及 `4` 条独立核验支线。依工作板规则九（*向底层泛化而非旁生新支*），Wave 2 压缩将在不删失科学史的前提下把冗余 `G1` 叶折叠到旗舰脊柱之下。
@@ -133,7 +133,7 @@ $$\text{floor} + V_O(b) + \mathrm{ifaceDraw}(O) \le \text{reserve}$$
 4. **外围反驳（`QuantumOperatorLayer §4.0a` `[Landed on main]`）：** 朴素非对易 Pinsker–Petz（`0.5‖ρ - R(Φ(ρ))‖₁² ≤ ΔD`）已被 `2×2` `Z`-退相干反例证伪（`0.379793 > 0.357628`）。
 5. **运行时与真实管线审计（`[Landed on main]` + `[On Synergy branch]`）：**
    - [`guarded-alignment-runtime`](../../experiments/guarded-alignment-runtime/README.md)（`[Landed on main]`）：`8` 项精确有理数检查、`74` 项 `-O` 测试、Ville `trajectory_audit.py`（`NEVER_CERTIFIED_BY_FINITE_LOGS`）；GPT-4o/Haiku 既有存档回溯 `audit-llm` 录得 `0` 推翻（[`LLM-AUDIT-RESULTS.md`](../../experiments/guarded-alignment-runtime/LLM-AUDIT-RESULTS.md)）。
-   - [`experiments/real-pipeline-audit/`](../../experiments/real-pipeline-audit/RESULTS.md)（`[On Synergy branch]`）：对 3 份未审计既有档案的回溯审计检出 `5` 条 `ONLINE_REFUTED` 流（`SRL_IN_TIME_CONTROL_DRIFT`、`SWCB_ROUND0_PRIOR_BIAS` `27/30`、`SWCB_RISES_PREDICTION_MISS` `5/15`、`DBR_A2_UNCOUPLED_BAY_DRAIN` `60/60`）；对 `main` 近 50 提交窗口的实时 `repo_governance_audit` 标出 `REPO_HOT_FILE_MANIFEST_TOUCH` `14/50` `ONLINE_REFUTED` 及 `5/8` 项 `OBSTRUCTED` 结构检查。
+   - [`experiments/real-pipeline-audit/`](../../experiments/real-pipeline-audit/RESULTS.md)（`[On Synergy branch]`）：Phase 1 对 3 份未审计既有档案的回溯审计检出 `5` 条 `ONLINE_REFUTED` 流（`SRL_IN_TIME_CONTROL_DRIFT`、`SWCB_ROUND0_PRIOR_BIAS` `27/30`、`SWCB_RISES_PREDICTION_MISS` `5/15`、`DBR_A2_UNCOUPLED_BAY_DRAIN` `60/60`），`repo_governance_audit` 标出 `REPO_HOT_FILE_MANIFEST_TOUCH` `14/50` 及 `5/8` 项 `OBSTRUCTED` 检查；Phase 2（[`PHASE2-RESULTS.md`](../../experiments/real-pipeline-audit/PHASE2-RESULTS.md)，`40` 个留出种子 `40001..40040`）录得 `Serialized-Reciprocal-Gate` 在 `R1`/`R2` 为 `0/40` 崩塌（对 `Naive-Stale-Read` `40/40`），**却在 Regime 3 次节律偷袭脉冲下 `40/40` 全数崩塌**（`PacedStock` 壁）。
 
 ---
 
@@ -148,9 +148,9 @@ $$\text{floor} + V_O(b) + \mathrm{ifaceDraw}(O) \le \text{reserve}$$
 | **图集、记录与智慧对照表** | `614` 条记录（`583` `recorded-checked`、`20` `reviewed-scoped`、`3` `open`、`7` `superseded`、`1` `withdrawn`）；`246` 条动态（`1,782` 前提条目）；`77` 项检验（`68` 项绑定）；`1,183` 条智慧条目分 `28` 组；`2026-11-23` 冻结快照归档于 [history/results-map-2026-11-23/](history/results-map-2026-11-23/README.md) | `[Landed on main]`（[ATLAS.md](results/atlas/ATLAS.md)、[PREMISES.md](results/atlas/PREMISES.md)、[JOINS.md](results/atlas/JOINS.md)、[COMPLETION.md](results/completion/COMPLETION.md)、[对照表](results/atlas/CROSSWALK.zh.md)、[results/map/README.md](results/map/README.md)） |
 
 **接下来三条活跃前沿：**
-1. **将 `UK → GV → Synergy` 汇合合入 `main`**，并执行 Wave 2 规则九压缩（`115` 叶模块、`1,433` 假设的 `1,353` 种措辞、`3` 项拓展 `K3` 发现）。
-2. **前瞻真实管线验证（目标二）：** 把 `real-pipeline-audit`（[`FREEZE-SPEC.json`](../../experiments/real-pipeline-audit/FREEZE-SPEC.json)）从既有存档扩展到实时前瞻监督/训练运行与 `GenerativeViability` 智能体。
-3. **独立人工冷读与治理收尾（目标三/四）：** 落定 `15` 项历史 `unmarked` 目标（[`GOALS-TRIAGE-DECISION-SHEET.md`](../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/convergence-and-exposition-2026-11-27/GOALS-TRIAGE-DECISION-SHEET.md)）并记录独立人工审读（依规则七严格留存本地，待 Ren 授权后再论公开）。
+1. **将 `UK → GV → Synergy` 汇合合入 `main`**，并执行 Wave 2 规则九压缩（`115` 叶模块、`1,433` 假设的 `1,353` 种措辞、试运行分解 `654` 条样板从句、`3` 项拓展 `K3` 发现）。
+2. **前瞻真实管线验证（目标二）：** 把 `real-pipeline-audit`（[`FREEZE-SPEC.json`](../../experiments/real-pipeline-audit/FREEZE-SPEC.json) 与 [`FREEZE-SPEC-PHASE2.json`](../../experiments/real-pipeline-audit/FREEZE-SPEC-PHASE2.json)）从既有存档与 SQLite WAL 队列进一步扩展到真实 ML 监督/训练管线与 `GenerativeViability` 智能体。
+3. **独立人工冷读与余项收尾（目标三/四）：** 历史 `15` 项 `unmarked` 目标已完成分流（`2` 项 `active`、`5` 项 `completed`、`9` 项 `closed`、`0` 项 `unmarked` `[On Synergy branch]`），接下来记录独立人工冷读审读并妥善处分其余 `2` 条非活跃 `open` 记录（依规则七严格留存本地，待 Ren 授权后再论公开）。
 
 <a id="44-open-decisions-waiting-on-ren"></a>
 工作队列与可运行审计入口见 [`_process/DIRECTION.md`](../../_process/DIRECTION.md)、[`_process/BECOMING-WORKBOARD.md`](../../_process/BECOMING-WORKBOARD.md)、[对齐基础](ALIGNMENT-FOUNDATION.zh.md)与[人工审计指南](HUMAN-AUDIT-GUIDE.zh.md)。

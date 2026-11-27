@@ -47,7 +47,7 @@ Four-bucket counts (`primary_hypotheses_ledger`): `ARCH_ENFORCED: 1`, `ONLINE_RE
 | `P2-H2` | `R2` / `Serialized-Reciprocal-Gate` | `UNREFUTED_WITH_SLACK` | 40 | `1/10` | `0/40` (`0.0`) | `21875/52488` (`~0.417`) | `1` | `—` | `False` |
 | `P2-H3` | `R3` / `Serialized-Reciprocal-Gate` | `ONLINE_REFUTED` | 40 | `1/10` | `40/40` (`1.0`) | `~8.89e38` | `~8.89e38` | `40002` | `True` |
 
-*(Note: for `P2-H2`, the exact `margin_to_flip` recorded in `phase2_results.json` is `0/40 events (Wilson 95% upper 0.0876); current e_value=21875/52488, max_e=1 < 20 (needs >= 48x forward wealth growth from current e_value)`.)*
+*(Note: for `P2-H2`, the exact `margin_to_flip` recorded in `phase2_results.json` is `0/40 events (Wilson 95% upper 0.0876); current e_value=21875/52488, max_e=1 < 20 (needs >= 47.99x forward wealth growth from current e_value)`.)*
 
 ### 3.2 Full Six-Arm Bonferroni Check (`family_size = 6`, Bonferroni `alpha = 1/120`, threshold `120`)
 

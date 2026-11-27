@@ -1,6 +1,6 @@
 # Synergy Convergence Playbook (`UK → GV → Synergy → Single Render`)
 
-*AI-written merge-train playbook (27 November 2026) on branch `feat/synergy-front-20261127` (`[On Synergy branch]`), prepared for Merge Integrator session `6221b989` under [AGENTS.md](../../../../../AGENTS.md) Rules 4–7 and [`_process/BECOMING-WORKBOARD.md`](../../../../../_process/BECOMING-WORKBOARD.md) Rule 5. Strictly local (`Rule 7`).*
+*AI-written merge-train playbook (27 November 2026) on branch `feat/synergy-front-20261127` (`[On Synergy branch]`), prepared for Merge Integrator session `6221b989` under [AGENTS.md](../../../../../../AGENTS.md) Rules 4–7 and [`_process/BECOMING-WORKBOARD.md`](../../../../../../_process/BECOMING-WORKBOARD.md) Rule 5. Strictly local (`Rule 7`).*
 
 ---
 
