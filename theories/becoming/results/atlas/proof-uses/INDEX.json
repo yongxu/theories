@@ -4,10 +4,10 @@
  "printer_sha256": "0fc888421a6cee8283a8e74f7622eeb0e9fb96a77bbeaee4cfb2cb9d5b4d48a6",
  "toolchain": "leanprover/lean4:v4.30.0-rc2",
  "printed_from": {
-  "commit": "3585fa8eea4e27da4a0f53e49888ae4b32b096b0",
-  "core_run": "20261127T021500.926859Z"
+  "commit": "07c636dbda19a536544396d4ce482ae462c2a5ff",
+  "core_run": "20261127T093122.781211Z"
  },
- "core_sources_sha256": "bf181ff99e05bf7843532d47e54e589e6c1d32a99799855e0e51141f50076595",
+ "core_sources_sha256": "cb87f716475f9705b5b5d9cac1c0484869bc524170b2406d02559f473f1a0015",
  "modules": {
   "Becoming": {
    "source_sha256": "19b92269103f299e6a61e5c6f38343af25339a5a8e642ceeec51771a4bf952ed",
@@ -514,8 +514,8 @@
    "theorems": 23
   },
   "Becoming.Frame": {
-   "source_sha256": "587cbe0f1adb0ceffa160d6b268afcc07cbc8bcd5ffa8e3b7538132823418466",
-   "theorems": 34
+   "source_sha256": "3465906719281bd52bad5485981ec668d0064b1fd453fcf2c668b3eea796195d",
+   "theorems": 38
   },
   "Becoming.FreeEnergyCounting": {
    "source_sha256": "0e73703e239e2bb2a11d256b13aefe9fc2c3eb06f3be7f3041fddc8aefcf2f77",
@@ -1482,7 +1482,7 @@
    "theorems": 16
   },
   "Becoming.SeamLoop": {
-   "source_sha256": "d12d5ff0e80f9ad04fe967dc767566aacde2c23b0103b69960d86fbb2c75cb49",
+   "source_sha256": "c01858ced269763b219090b2f014ba023157d3c69a5579446aa4f7911e760859",
    "theorems": 24
   },
   "Becoming.SeamLoopSwitchoverBridge": {
@@ -1730,7 +1730,7 @@
    "theorems": 89
   },
   "Becoming.Viability": {
-   "source_sha256": "1487ee72b7f744f8f803c73497dbac7dded69c6de76767575326ed0d3a6679e2",
+   "source_sha256": "b63befd994afaa4c66c01cc408d56b21f7de408e9ae6912fbb8cb19a01657833",
    "theorems": 29
   },
   "Becoming.WayOfUnits": {
@@ -1786,7 +1786,7 @@
    "theorems": 23
   },
   "Becoming.Witnesses": {
-   "source_sha256": "a9be4cf09e2d1a6a60fd88ed7a72c3799f7919e981a7e1894f4ec48b8637d6db",
+   "source_sha256": "fcc5995b301cfa4c318ce67b51a78fec33edbee85c20140fcd8cfa6d4952022a",
    "theorems": 0
   },
   "Becoming.World": {
@@ -1812,7 +1812,7 @@
  },
  "counts": {
   "modules": 450,
-  "theorems": 23402,
+  "theorems": 23406,
   "uses_without_row": 63
  }
 }

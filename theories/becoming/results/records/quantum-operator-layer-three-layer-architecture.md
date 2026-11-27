@@ -67,6 +67,8 @@ Extends the Theory of Becoming formal map from two semantic layers (deterministi
 - **formal-reuse**: [oplax-history-comparison-and-relational-loss](oplax-history-comparison-and-relational-loss.md). Imports Becoming.OplaxHistory (C2CoupledAlignmentWitness) into BellBlindness.three_layer_blindness_separation and QuantumCommutativeBridge.three_layer_operator_synthesis.
 - **formal-reuse**: [paced-stock-and-cadence-margin-sandwich](paced-stock-and-cadence-margin-sandwich.md). Imports Becoming.PacedStock (slack_certifies_fine_kernel) into PetzRecovery.oplax_paced_petz_summary and QuantumCommutativeBridge.three_layer_operator_synthesis.
 
+**Used by:** [universal-process-kernel-and-periodic-table](universal-process-kernel-and-periodic-table.md)
+
 <a id="sources--来源"></a>
 ### Sources
 

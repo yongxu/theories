@@ -216,7 +216,7 @@
 <text x="506" y="1425.6" font-size="14" text-anchor="start" fill="#1c1917">records assign the kind; the registry checks that</text>
 <text x="506" y="1443.6" font-size="14" text-anchor="start" fill="#1c1917">an interface has its fields and cites a file among</text>
 <text x="506" y="1461.6" font-size="14" text-anchor="start" fill="#1c1917">the record’s hashed references (on 891 of all</text>
-<text x="506" y="1479.6" font-size="14" text-anchor="start" fill="#1c1917">1,485 such edges; each cites a Lean file); nothing</text>
+<text x="506" y="1479.6" font-size="14" text-anchor="start" fill="#1c1917">1,488 such edges; each cites a Lean file); nothing</text>
 <text x="506" y="1497.6" font-size="14" text-anchor="start" fill="#1c1917">checks that the Lean there uses the cited result.</text>
 <line x1="470" y1="1514.6" x2="496" y2="1514.6" stroke="#1c1917" stroke-width="3.2" marker-end="url(#back)"/>
 <text x="506" y="1519.6" font-size="14" text-anchor="start" fill="#1c1917">The same, darker where an earlier chapter’s</text>

@@ -169,6 +169,7 @@ Ren, 12 October 2026, on law and history as one unfolding read two ways: “yes,
 | receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261110T150330.459906Z/verification.json) | — |
 | receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261110T172100.128611Z/verification.json) | — |
 | receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261123T234229.023849Z/verification.json) | — |
+| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T093122.781211Z/verification.json) | — |
 
 Aliases: `where a move is formed`, `动作在哪里形成`, `whose move it is`, `动作是谁的`, `acting and undergoing as one move`, `行与受是同一动作的两面`, `no move from outside the whole`, `无需从整体之外供给`
 

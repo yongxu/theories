@@ -159,7 +159,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoop.lean",
       "role": "proof",
-      "sha256": "d12d5ff0e80f9ad04fe967dc767566aacde2c23b0103b69960d86fbb2c75cb49",
+      "sha256": "c01858ced269763b219090b2f014ba023157d3c69a5579446aa4f7911e760859",
       "declarations": [
         "Becoming.SeamLoop.MonitorControlledPlant",
         "Becoming.SeamLoop.agree_refutes_factorizing_cert",
@@ -192,12 +192,18 @@
       "path": "experiments/hard-unknowns/test_seam_loop_tampers.py",
       "role": "integration",
       "sha256": "832808589081d441aecda0792d7f3dbb30ab81e0b292c84536802c0d86a2529e"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T093122.781211Z/verification.json",
+      "role": "receipt",
+      "sha256": "b9443e24cc199d95e0eb12a1f04f08f2d4a3bc5dca61ad4003c7b741e8c4b8c4",
+      "declarations": []
     }
   ],
   "proof_bindings": [
     {
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoop.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261125T073030.514409Z/verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T093122.781211Z/verification.json",
       "sha256_pointer": "/source_sha256/Becoming.SeamLoop",
       "success_pointer": "/status",
       "success_value": "passed"

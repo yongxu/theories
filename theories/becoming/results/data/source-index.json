@@ -407,6 +407,7 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/universal-ethics/generative-capacity/RecoverableControl.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/universal-ethics/generative-capacity/RenewingFormation.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/universal-ethics/generative-capacity/TemporalInspection.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/universal-kernel/UniversalKernel.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/warning/SlowingDown.lean",
         "experiments/market-generativity/formal/FiniteSupportObstruction.lean",
         "experiments/market-generativity/formal/MarketGenerativity.lean",
@@ -6307,6 +6308,8 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/check_quantum_operator_layer.py",
         "experiments/integrated-correction/general-framework/generative-basis/lean/survival-distinguishability/SurvivalDistinguishability.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/universal-kernel/UniversalKernel.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/universal-kernel/check_universal_kernel.py",
         "experiments/neural-alignment-stress-lab/RESULTS.md",
         "theories/becoming/ALIGNMENT-FOUNDATION.zh.md",
         "theories/becoming/CANONICAL-MAP.md",
@@ -6314,7 +6317,8 @@
         "theories/becoming/ONE-PAGE.md",
         "theories/becoming/USES-EXAMPLES.md",
         "theories/becoming/chapters/08-METHOD.md",
-        "theories/becoming/review/README.md"
+        "theories/becoming/review/README.md",
+        "tools/research/tests/test_universal_kernel_tampers.py"
       ]
     },
     "theories/becoming/ALIGNMENT-FOUNDATION.zh.md": {
@@ -6359,6 +6363,7 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/periphery-manifest.json",
         "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/survival-distinguishability/SurvivalDistinguishability.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/universal-kernel/UniversalKernel.lean",
         "experiments/neural-alignment-stress-lab/RESULTS.md",
         "theories/becoming/ALIGNMENT-FOUNDATION.md",
         "theories/becoming/CANONICAL-MAP.md",
@@ -6367,7 +6372,8 @@
         "theories/becoming/ONE-PAGE.zh.md",
         "theories/becoming/USES-EXAMPLES.zh.md",
         "theories/becoming/chapters/08-METHOD.md",
-        "theories/becoming/review/README.zh.md"
+        "theories/becoming/review/README.zh.md",
+        "tools/research/tests/test_universal_kernel_tampers.py"
       ]
     },
     "theories/becoming/CANONICAL-MAP.md": {
@@ -6458,7 +6464,8 @@
         "theories/becoming/HUMAN-AUDIT-GUIDE.zh.md",
         "theories/becoming/ONE-PAGE.md",
         "theories/becoming/chapters/08-METHOD.md",
-        "theories/becoming/review/README.md"
+        "theories/becoming/review/README.md",
+        "tools/research/tests/test_universal_kernel_tampers.py"
       ]
     },
     "theories/becoming/HUMAN-AUDIT-GUIDE.zh.md": {
@@ -6488,7 +6495,8 @@
         "theories/becoming/HUMAN-AUDIT-GUIDE.md",
         "theories/becoming/ONE-PAGE.zh.md",
         "theories/becoming/chapters/08-METHOD.md",
-        "theories/becoming/review/README.zh.md"
+        "theories/becoming/review/README.zh.md",
+        "tools/research/tests/test_universal_kernel_tampers.py"
       ]
     },
     "theories/becoming/ONE-PAGE.md": {
@@ -7010,7 +7018,7 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Tail.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/README.md",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261031T125855.282103Z/README.md",
-        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T021500.926859Z/verification.json",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T093122.781211Z/verification.json",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/check_becoming.py",
         "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/GeneratedContraction.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/GeneratedPaths.lean",

@@ -17,7 +17,7 @@ This group's 432 modules are listed on 8 parts of about equal size, the largest 
 |---|---|---:|
 | [Part 1 of 8](../lean-declarations/becoming-core-part-1.md) | 61, from GenerativeCore.lean to ContinuedClasses.lean | 2,486 |
 | [Part 2 of 8](../lean-declarations/becoming-core-part-2.md) | 51, from ContinuingRevision.lean to ExchangePremises.lean | 2,596 |
-| [Part 3 of 8](../lean-declarations/becoming-core-part-3.md) | 59, from Exclusion.lean to Imbalance.lean | 2,860 |
+| [Part 3 of 8](../lean-declarations/becoming-core-part-3.md) | 59, from Exclusion.lean to Imbalance.lean | 2,864 |
 | [Part 4 of 8](../lean-declarations/becoming-core-part-4.md) | 59, from InAmounts.lean to MapInstances.lean | 2,915 |
 | [Part 5 of 8](../lean-declarations/becoming-core-part-5.md) | 38, from MapRegions.lean to PersistingChoices.lean | 2,616 |
 | [Part 6 of 8](../lean-declarations/becoming-core-part-6.md) | 49, from PolyComposition.lean to RelSpan.lean | 2,640 |
@@ -151,7 +151,7 @@ This group's 432 modules are listed on 8 parts of about equal size, the largest 
 | <a id="module-55adace3d90c"></a>[FormedLoops.lean](../lean-declarations/becoming-core-part-3.md#module-55adace3d90c) | part 3 | 7 |
 | <a id="module-e7f9a14d0de5"></a>[Founding.lean](../lean-declarations/becoming-core-part-3.md#module-e7f9a14d0de5) | part 3 | 42 |
 | <a id="module-a5c04e9c349b"></a>[Fragments.lean](../lean-declarations/becoming-core-part-3.md#module-a5c04e9c349b) | part 3 | 23 |
-| <a id="module-4aeb3fe7fb22"></a>[Frame.lean](../lean-declarations/becoming-core-part-3.md#module-4aeb3fe7fb22) | part 3 | 33 |
+| <a id="module-4aeb3fe7fb22"></a>[Frame.lean](../lean-declarations/becoming-core-part-3.md#module-4aeb3fe7fb22) | part 3 | 37 |
 | <a id="module-c51c7dba8102"></a>[FreeEnergyCounting.lean](../lean-declarations/becoming-core-part-3.md#module-c51c7dba8102) | part 3 | 53 |
 | <a id="module-e34947eb31a2"></a>[FreeEnergyGuarantees.lean](../lean-declarations/becoming-core-part-3.md#module-e34947eb31a2) | part 3 | 67 |
 | <a id="module-c700e68ef3a2"></a>[Frequency.lean](../lean-declarations/becoming-core-part-3.md#module-c700e68ef3a2) | part 3 | 108 |

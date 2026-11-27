@@ -1,4 +1,4 @@
-{"name": "Becoming.SeamLoop.agree_refutes_factorizing_cert", "uses": []}
+{"name": "Becoming.SeamLoop.agree_refutes_factorizing_cert", "uses": ["Becoming.agree_refutes_factorizing_cert"]}
 {"name": "Becoming.SeamLoop.ascendingFamily_gate_iff_le", "uses": ["Becoming.Naturals.le_of_add_le_add_left", "Becoming.OpenEndedComposition.EpochHandoffGate.headroom", "Becoming.OpenEndedComposition.UnboundedAscendingEpochsWitness.cert", "Becoming.OpenEndedComposition.UnboundedAscendingEpochsWitness.total"]}
 {"name": "Becoming.SeamLoop.causalCone_blocks_upstream_monitor", "uses": ["Becoming.CausalConeDownstream.universal_causal_cone_invariance", "Becoming.PremiseRecognition.no_green_light_from_agreement"]}
 {"name": "Becoming.SeamLoop.causalCone_upstream_monitor_witness", "uses": ["Becoming.PremiseRecognition.archEnforced_constFalse_sound", "Becoming.SeamLoop.causalCone_blocks_upstream_monitor"]}

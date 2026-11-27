@@ -66,7 +66,7 @@ Reading (AI-written): links five cross-seam bridges (common indistinguishability
 - **formal-reuse**: [performative-and-goodharted-recognition](performative-and-goodharted-recognition.md). Runs closed-loop early-refutation vs observation-only monitors on PerformativeRecognition.PlantState and joins performative_recognition_metaethical_firewall.
 - **formal-reuse**: [becoming-finite-horizon](becoming-finite-horizon.md). Factors LabelledRoles.Renewable.prefix_does_not_decide through agree_refutes_factorizing_cert.
 
-**Used by:** [seam-loop-switchover-bridge](seam-loop-switchover-bridge.md)
+**Used by:** [seam-loop-switchover-bridge](seam-loop-switchover-bridge.md) · [universal-process-kernel-and-periodic-table](universal-process-kernel-and-periodic-table.md)
 
 <a id="sources--来源"></a>
 ### Sources
@@ -76,6 +76,7 @@ Reading (AI-written): links five cross-seam bridges (common indistinguishability
 | proof | [SeamLoop.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoop.lean) | `Becoming.SeamLoop.MonitorControlledPlant`, `Becoming.SeamLoop.agree_refutes_factorizing_cert`, `Becoming.SeamLoop.ascendingFamily_gate_iff_le`, `Becoming.SeamLoop.causalCone_blocks_upstream_monitor`, `Becoming.SeamLoop.causalCone_upstream_monitor_witness`, `Becoming.SeamLoop.detectCtrlOrbit_hist`, `Becoming.SeamLoop.detected_upgrade_execution_witness`, `Becoming.SeamLoop.detected_upgrade_preserves_epoch_kernel_on_run`, `Becoming.SeamLoop.epochStep_upgrade_inv`, `Becoming.SeamLoop.epochSummary_fine_vs_coarse_witness`, `Becoming.SeamLoop.epochSummary_slack_or_fiberSplit`, `Becoming.SeamLoop.fiberSplit_via_agree_bus`, `Becoming.SeamLoop.monitorControlledOrbit_before_refute`, `Becoming.SeamLoop.monitorControlledOrbit_post_safe`, `Becoming.SeamLoop.premiseMonitor_via_agree_bus`, `Becoming.SeamLoop.recognition_backedge_early_saves_vs_late_collapses`, `Becoming.SeamLoop.recognition_backedge_witness`, `Becoming.SeamLoop.renewable_reading_via_agree_bus`, `Becoming.SeamLoop.seamLoop_metaethical_firewall` |
 | receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261125T073030.514409Z/verification.json) | — |
 | integration | [test_seam_loop_tampers.py](../../../../experiments/hard-unknowns/test_seam_loop_tampers.py) | — |
+| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T093122.781211Z/verification.json) | — |
 
 Aliases: `Becoming.SeamLoop.agree_refutes_factorizing_cert`, `Becoming.SeamLoop.detected_upgrade_preserves_epoch_kernel_on_run`, `Becoming.SeamLoop.recognition_backedge_early_saves_vs_late_collapses`
 

@@ -1982,6 +1982,23 @@ Definitions and types:
 
 </details>
 
+<a id="module-358de28cc28b"></a>
+
+<details>
+<summary>UniversalKernel.lean — 1 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/universal-kernel/UniversalKernel.lean) · [Theory](../../ALIGNMENT-FOUNDATION.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/universal-kernel/UniversalKernel.lean`
+
+Imports: `UniversalKernel.Base`, `UniversalKernel.UniversalLaws`, `UniversalKernel.PeriodicTable`, `UniversalKernel.Instances`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [UniversalKernel.universal_kernel_periodic_table_synthesis](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/universal-kernel/UniversalKernel.lean#L25) | 25 |
+
+</details>
+
 <a id="module-c24e6fba1313"></a>
 
 <details>

@@ -100,6 +100,7 @@ An account of social viability Ren brought on 19 October 2026 lists eight constr
 | receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261121T133506.986317Z/verification.json) | — |
 | receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261121T212524.793950Z/verification.json) | — |
 | receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261123T234229.023849Z/verification.json) | — |
+| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T093122.781211Z/verification.json) | — |
 
 Aliases: `conditions kept together`, `共同保持的条件`, `keeping a part is not renewal`, `Becoming.Viability.ChoicePoint.no_rule_decides_joint`, `Becoming.Renewable.kept_part_not_renewal`, `viability is not a product (reading)`
 

@@ -1,7 +1,7 @@
 {
  "about": "MV: the shared laws each law of a record rests on, by the Lean dependencies of its declarations, computed by tools/research/shared_laws.py from the measure (measure_grammar.py) and the checker cache. A measurement of Lean dependency only. Generated: edit nothing here; rerun the generator after a core landing or a change to a record's laws, COVERAGE.json, the measure, the dump or this generator.",
- "core_receipt": "20261127T021500.926859Z",
- "core_sources_sha256": "bf181ff99e05bf7843532d47e54e589e6c1d32a99799855e0e51141f50076595",
+ "core_receipt": "20261127T093122.781211Z",
+ "core_sources_sha256": "cb87f716475f9705b5b5d9cac1c0484869bc524170b2406d02559f473f1a0015",
  "from_dump": false,
  "inputs_sha256": {
   "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ou3b-master-laws-on-the-grammar/measure_grammar.py": "438b65fe8bc281ab9796cfbff00af7db8441123a5aba8f3779f7c08586b443c7",
@@ -58,13 +58,13 @@
   ]
  },
  "counts": {
-  "laws": 4629,
+  "laws": 4633,
   "no_declarations": 9,
-  "outside": 458,
+  "outside": 461,
   "grammar": 1192,
   "balance, represented": 644,
   "anchor, not reached": 103,
-  "no shared law": 2223,
+  "no shared law": 2224,
   "vocabulary_only": 106,
   "closure": 668,
   "balance": 938,
@@ -60850,6 +60850,146 @@
     "dependence": "grammar"
    }
   ],
+  "universal-process-kernel-and-periodic-table": [
+   {
+    "law": 1,
+    "declarations": [
+     "Becoming.singleProcess",
+     "Becoming.Respects",
+     "Becoming.factorizing_cert_iff_respects",
+     "Becoming.agree_refutes_factorizing_cert",
+     "Becoming.widening_heals_iff",
+     "Becoming.widening_heals_pair_breaks_agree",
+     "Becoming.SeamLoop.agree_refutes_factorizing_cert"
+    ],
+    "shared_laws": [],
+    "grammar": false,
+    "dependence": "no shared law"
+   },
+   {
+    "law": 2,
+    "declarations": [
+     "UniversalKernel.detProcess",
+     "UniversalKernel.AdmissibleMap",
+     "UniversalKernel.Distinguishability",
+     "UniversalKernel.IsNonExpansiveDPI",
+     "UniversalKernel.IsContractiveMap",
+     "UniversalKernel.ContractiveTube",
+     "UniversalKernel.MetaethicalFirewallWitness",
+     "UniversalKernel.dpi_id",
+     "UniversalKernel.dpi_comp",
+     "UniversalKernel.dpi_iter",
+     "UniversalKernel.contractive_iter",
+     "UniversalKernel.ContractiveTube.tubeSet",
+     "UniversalKernel.ContractiveTube.toViabilityInvariant",
+     "UniversalKernel.ContractiveTube.toViabilityCertificate",
+     "UniversalKernel.ContractiveTube.certifies_kernel",
+     "UniversalKernel.LocalSubalgebraAgree",
+     "UniversalKernel.quantumExpectGuard",
+     "UniversalKernel.WidenedSubalgebraAgree",
+     "UniversalKernel.l3_commutant_drain_viability_split",
+     "UniversalKernel.l3_commutant_widening_heals",
+     "UniversalKernel.metaethical_firewall_universal"
+    ],
+    "outside": [
+     "UniversalKernel.detProcess",
+     "UniversalKernel.AdmissibleMap",
+     "UniversalKernel.Distinguishability",
+     "UniversalKernel.IsNonExpansiveDPI",
+     "UniversalKernel.IsContractiveMap",
+     "UniversalKernel.ContractiveTube",
+     "UniversalKernel.MetaethicalFirewallWitness",
+     "UniversalKernel.dpi_id",
+     "UniversalKernel.dpi_comp",
+     "UniversalKernel.dpi_iter",
+     "UniversalKernel.contractive_iter",
+     "UniversalKernel.ContractiveTube.tubeSet",
+     "UniversalKernel.ContractiveTube.toViabilityInvariant",
+     "UniversalKernel.ContractiveTube.toViabilityCertificate",
+     "UniversalKernel.ContractiveTube.certifies_kernel",
+     "UniversalKernel.LocalSubalgebraAgree",
+     "UniversalKernel.quantumExpectGuard",
+     "UniversalKernel.WidenedSubalgebraAgree",
+     "UniversalKernel.l3_commutant_drain_viability_split",
+     "UniversalKernel.l3_commutant_widening_heals",
+     "UniversalKernel.metaethical_firewall_universal"
+    ]
+   },
+   {
+    "law": 3,
+    "declarations": [
+     "UniversalKernel.JointPOVMCompatiblePair",
+     "UniversalKernel.l3_commuting_joint_compatible",
+     "UniversalKernel.l3_pauli_not_joint_povm_compatible",
+     "UniversalKernel.ProjectiveNonDisturbing",
+     "UniversalKernel.l3_nondisturb_iff_commutes",
+     "UniversalKernel.l3_pauliZ_not_nondisturbing",
+     "UniversalKernel.UniversalBellLocality",
+     "UniversalKernel.l2_lhv_bell_local",
+     "UniversalKernel.l2_diagonal_bell_local",
+     "UniversalKernel.l3_separable_bell_local",
+     "UniversalKernel.l3_full_quantum_violates_bell_local",
+     "UniversalKernel.UniversalBroadcastable",
+     "UniversalKernel.classicalDiagBroadcast",
+     "UniversalKernel.l2_classical_universal_broadcastable",
+     "UniversalKernel.l3_no_universal_quantum_cloning"
+    ],
+    "outside": [
+     "UniversalKernel.JointPOVMCompatiblePair",
+     "UniversalKernel.l3_commuting_joint_compatible",
+     "UniversalKernel.l3_pauli_not_joint_povm_compatible",
+     "UniversalKernel.ProjectiveNonDisturbing",
+     "UniversalKernel.l3_nondisturb_iff_commutes",
+     "UniversalKernel.l3_pauliZ_not_nondisturbing",
+     "UniversalKernel.UniversalBellLocality",
+     "UniversalKernel.l2_lhv_bell_local",
+     "UniversalKernel.l2_diagonal_bell_local",
+     "UniversalKernel.l3_separable_bell_local",
+     "UniversalKernel.l3_full_quantum_violates_bell_local",
+     "UniversalKernel.UniversalBroadcastable",
+     "UniversalKernel.classicalDiagBroadcast",
+     "UniversalKernel.l2_classical_universal_broadcastable",
+     "UniversalKernel.l3_no_universal_quantum_cloning"
+    ]
+   },
+   {
+    "law": 4,
+    "declarations": [
+     "UniversalKernel.discreteDistinguishability",
+     "UniversalKernel.l1_discrete_map_trivial_dpi",
+     "UniversalKernel.l1InvariantTube",
+     "UniversalKernel.l1_seamloop_factorizing_via_frame",
+     "UniversalKernel.l2FinDistMetric",
+     "UniversalKernel.l2FinKernelMap",
+     "UniversalKernel.l2_kernel_tv_dpi_from_quantum",
+     "UniversalKernel.metricLaxContractiveTube",
+     "UniversalKernel.l3DensityMetric",
+     "UniversalKernel.l3KrausMap",
+     "UniversalKernel.l3_kraus_obeys_dpi",
+     "UniversalKernel.mixDensity",
+     "UniversalKernel.l3_mixDensity_contractive",
+     "UniversalKernel.l3MixDensityContractiveTube",
+     "UniversalKernel.universal_kernel_periodic_table_synthesis"
+    ],
+    "outside": [
+     "UniversalKernel.discreteDistinguishability",
+     "UniversalKernel.l1_discrete_map_trivial_dpi",
+     "UniversalKernel.l1InvariantTube",
+     "UniversalKernel.l1_seamloop_factorizing_via_frame",
+     "UniversalKernel.l2FinDistMetric",
+     "UniversalKernel.l2FinKernelMap",
+     "UniversalKernel.l2_kernel_tv_dpi_from_quantum",
+     "UniversalKernel.metricLaxContractiveTube",
+     "UniversalKernel.l3DensityMetric",
+     "UniversalKernel.l3KrausMap",
+     "UniversalKernel.l3_kraus_obeys_dpi",
+     "UniversalKernel.mixDensity",
+     "UniversalKernel.l3_mixDensity_contractive",
+     "UniversalKernel.l3MixDensityContractiveTube",
+     "UniversalKernel.universal_kernel_periodic_table_synthesis"
+    ]
+   }
+  ],
   "valuing-what-is-left-at-any-worth": [
    {
     "law": 1,
@@ -71935,7 +72075,7 @@
   ],
   "lean_check": {
    "toolchain": "leanprover/lean4:v4.30.0-rc2",
-   "modules_sha256": "735254a0b2c7cf291bf697846ebd72c2e87ec42e35e80ab712ee5f975c880f06",
+   "modules_sha256": "60da7fdd082e4b8cb6e574a00d60b7c4114c434941e1d98bef1b4129bba159d7",
    "check_sha256": "2774f8e65f4bc3a34f6816fb469eff2975e1ef96f19edd6ad58717e7c4c9472f",
    "ran": true
   },

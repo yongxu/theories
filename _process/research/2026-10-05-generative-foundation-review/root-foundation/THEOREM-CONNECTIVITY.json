@@ -1,11 +1,11 @@
 {
- "commit": "3585fa8eea4e27da4a0f53e49888ae4b32b096b0",
+ "commit": "07c636dbda19a536544396d4ce482ae462c2a5ff",
  "sources_match_commit": true,
- "core_receipt_at_commit": "20261127T021500.926859Z",
+ "core_receipt_at_commit": "20261127T093122.781211Z",
  "lean": "Lean (version 4.30.0-rc2, arm64-apple-darwin24.6.0, commit 3dc1a088b6d2d8eafe25a7cd7ec7b58d731bd7cc, Release)",
  "tracked_modules": 450,
- "constants": 74401,
- "spine_theorems": 22469,
+ "constants": 74408,
+ "spine_theorems": 22473,
  "base": {
   "Process family": [
    "Generative.Process",
@@ -31,16 +31,16 @@
   "statement on World/Flow/Web": 5077,
   "statement on the base only through a law of its own module": 346,
   "proof through a base family": 346,
-  "used by a theorem on the base": 7080,
+  "used by a theorem on the base": 7081,
   "instance on the base recorded": 158,
-  "apart: own vocabulary": 3736,
+  "apart: own vocabulary": 3739,
   "apart: prelude-only statement": 233
  },
- "apart": 3969,
- "apart_general_structure_by_design": 1368,
+ "apart": 3972,
+ "apart_general_structure_by_design": 1371,
  "apart_otherwise": 2601,
  "pure_forwarders": {
-  "spine theorems that are pure forwarders": 219,
+  "spine theorems that are pure forwarders": 221,
   "of them on the base": 98,
   "their targets, by class": {
    "statement on World/Flow/Web": 20,
@@ -80,11 +80,11 @@
   "Becoming.TurningInTime": 1,
   "Becoming.AdaptiveLoops": 1
  },
- "apart_used_by_nothing": 1962,
- "apart_roots": 1962,
+ "apart_used_by_nothing": 1964,
+ "apart_roots": 1964,
  "apart_roots_by_category": {
   "model-witness": 930,
-  "general-structure": 735,
+  "general-structure": 737,
   "support": 201,
   "calibration": 28,
   "restates": 14,
@@ -770,6 +770,10 @@
    6,
    6
   ],
+  "Becoming.Frame": [
+   6,
+   37
+  ],
   "Becoming.Weighted": [
    6,
    38
@@ -909,10 +913,6 @@
   "Becoming.OpenEndedComposition": [
    4,
    123
-  ],
-  "Becoming.Frame": [
-   3,
-   33
   ],
   "Becoming.Entropy": [
    3,
@@ -1214,17 +1214,17 @@
  "rings": {
   "core": {
    "modules": 429,
-   "theorems": 21397,
-   "apart": 3616,
+   "theorems": 21401,
+   "apart": 3619,
    "classes": {
     "statement on both families": 1216,
     "statement on Process/Frame/Run/Trace": 4006,
     "statement on World/Flow/Web": 5052,
     "statement on the base only through a law of its own module": 300,
     "proof through a base family": 335,
-    "used by a theorem on the base": 6714,
+    "used by a theorem on the base": 6715,
     "instance on the base recorded": 158,
-    "apart: own vocabulary": 3401,
+    "apart: own vocabulary": 3404,
     "apart: prelude-only statement": 215
    }
   },
@@ -1262,7 +1262,7 @@
   }
  },
  "components": {
-  "count": 144,
+  "count": 145,
   "theorems_outside_the_main_component": [
    "Becoming.CoreHelpers.bool_or_false_left",
    "Becoming.Dispatch.add_three_assoc",
@@ -1343,7 +1343,10 @@
    "Becoming.Weighted.Reinforcing.oneSidedWeight_pos",
    "Becoming.Weighting.AnotherReads.reading_falls",
    "Becoming.ceases_at_a_step",
+   "Becoming.factorizing_cert_iff_respects",
    "Becoming.length_snoc",
+   "Becoming.widening_heals_iff",
+   "Becoming.widening_heals_pair_breaks_agree",
    "Becoming.«二值之相待»",
    "Becoming.«必或不当当且仅当弱排中»",
    "Becoming.«无相而非亦无相之例»",
@@ -1393,7 +1396,7 @@
   "statement on World/Flow/Web": 163,
   "statement on the base only through a law of its own module": 6,
   "proof through a base family": 9,
-  "used by a theorem on the base": 28,
+  "used by a theorem on the base": 29,
   "instance on the base recorded": 1,
   "apart: own vocabulary": 45
  },
@@ -3450,6 +3453,10 @@
   "Becoming.Invariant.reach": "statement on Process/Frame/Run/Trace",
   "Becoming.Invariant.run": "statement on Process/Frame/Run/Trace",
   "Becoming.Novel.mono": "statement on Process/Frame/Run/Trace",
+  "Becoming.factorizing_cert_iff_respects": "apart: own vocabulary",
+  "Becoming.agree_refutes_factorizing_cert": "used by a theorem on the base",
+  "Becoming.widening_heals_iff": "apart: own vocabulary",
+  "Becoming.widening_heals_pair_breaks_agree": "apart: own vocabulary",
   "Becoming.Trace.determined_end": "statement on Process/Frame/Run/Trace",
   "Becoming.Assurance.ofMap_determined": "statement on Process/Frame/Run/Trace",
   "Becoming.Assurance.ofPartial_determined": "statement on Process/Frame/Run/Trace",

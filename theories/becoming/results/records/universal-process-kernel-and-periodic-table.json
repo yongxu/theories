@@ -93,7 +93,7 @@
   ],
   "hypotheses": [
     {
-      "en": "Tier 0a (Becoming.Frame) is 0-axiom Init-only inside BecomingKernel (11 modules, receipt becoming-checks/20261127T014801.947152Z). Tier 0b (UniversalKernel, Tier B #20, package BecomingUniversal, layer L0-universal) compiles under unified Lean v4.30.0-rc2 + Mathlib ea11ccc0c5c7c4c562742e918fe2e0b2814a58aa using standard axioms [Classical.choice, Quot.sound, propext] across 5 modules (34 theorems, 69 declarations)."
+      "en": "Tier 0a (Becoming.Frame) is 0-axiom Init-only inside BecomingKernel (11 modules, receipt becoming-checks/20261127T093122.781211Z). Tier 0b (UniversalKernel, Tier B #20, package BecomingUniversal, layer L0-universal) compiles under unified Lean v4.30.0-rc2 + Mathlib ea11ccc0c5c7c4c562742e918fe2e0b2814a58aa using standard axioms [Classical.choice, Quot.sound, propext] across 5 modules (34 theorems, 69 declarations)."
     },
     {
       "en": "ContractiveTube requires bounded one-step contraction relative to reference (0 <= alpha < 1, 0 <= eps, alpha * radius + eps <= radius) and tube soundness into viable; L3 commutant-drain split assumes finite Type I sector multiplicity (j0 != j1)."
@@ -142,7 +142,7 @@
     "omission-not-refutation"
   ],
   "validation_scope": {
-    "en": "AI-written (27 November 2026); Phase B cross-model critiques resolved + Phase C1 L0 cleanup (13 -> 11 modules) + Phase C2 UniversalKernel verified under Lean 4.30.0-rc2 (34 theorems, 69 declarations, 0 sorry/admit, standard axioms [Classical.choice, Quot.sound, propext], receipt universal-kernel-checks/20261127T023541.915974Z) + test_universal_kernel_tampers.py (5/5 -O) + test_foundation_freeze.py (75/75 -O). No independent human review recorded yet."
+    "en": "AI-written (27 November 2026); Phase B cross-model critiques resolved + Phase C1 L0 cleanup (13 -> 11 modules) + Phase C2 UniversalKernel verified under Lean 4.30.0-rc2 (34 theorems, 69 declarations, 0 sorry/admit, standard axioms [Classical.choice, Quot.sound, propext], receipt universal-kernel-checks/20261127T110110.273610Z) + test_universal_kernel_tampers.py (5/5 -O) + test_foundation_freeze.py (75/75 -O). No independent human review recorded yet."
   },
   "next_delta": {
     "en": "Independent cold read by Ren across CANONICAL-MAP.md, Periodic Table, and 5-domain Rule-2 map; extend Tier +2/+3 contractive/cadence lifts if new empirical cracks in empirical-closed-loop or neural-alignment-stress-lab require them."
@@ -300,12 +300,12 @@
     {
       "path": "tools/research/tests/test_universal_kernel_tampers.py",
       "role": "provenance",
-      "sha256": "fbdcdd4efadd690d2f3fdc00f7b9afabfadd14b687a20c369d79ac63d3033640"
+      "sha256": "a5d16bffaacc2c9c6e5950a9f11c002880d42bb6981daad51337c9cd027ab0a3"
     },
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/universal-kernel/universal-kernel-checks/20261127T023541.915974Z/verification.json",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/universal-kernel/universal-kernel-checks/20261127T110110.273610Z/verification.json",
       "role": "receipt",
-      "sha256": "85db2e3f688158d078b4e28b1a01c80277cc687897946374c6fc8f787b11cccd",
+      "sha256": "000d41092a31bb30eca994ebc8574b340c7a6bb55b628c9bbad5fbb9683bce4a",
       "declarations": []
     }
   ],

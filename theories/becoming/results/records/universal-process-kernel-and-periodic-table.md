@@ -22,7 +22,7 @@
 <a id="conditions--条件"></a>
 ## Conditions
 
-- Tier 0a (Becoming.Frame) is 0-axiom Init-only inside BecomingKernel (11 modules, receipt becoming-checks/20261127T014801.947152Z). Tier 0b (UniversalKernel, Tier B #20, package BecomingUniversal, layer L0-universal) compiles under unified Lean v4.30.0-rc2 + Mathlib ea11ccc0c5c7c4c562742e918fe2e0b2814a58aa using standard axioms [Classical.choice, Quot.sound, propext] across 5 modules (34 theorems, 69 declarations).
+- Tier 0a (Becoming.Frame) is 0-axiom Init-only inside BecomingKernel (11 modules, receipt becoming-checks/20261127T093122.781211Z). Tier 0b (UniversalKernel, Tier B #20, package BecomingUniversal, layer L0-universal) compiles under unified Lean v4.30.0-rc2 + Mathlib ea11ccc0c5c7c4c562742e918fe2e0b2814a58aa using standard axioms [Classical.choice, Quot.sound, propext] across 5 modules (34 theorems, 69 declarations).
 - ContractiveTube requires bounded one-step contraction relative to reference (0 <= alpha < 1, 0 <= eps, alpha * radius + eps <= radius) and tube soundness into viable; L3 commutant-drain split assumes finite Type I sector multiplicity (j0 != j1).
 
 <a id="does-not-show--未表明"></a>
@@ -40,7 +40,7 @@
 <a id="evidence--证据"></a>
 ## Evidence
 
-AI-written (27 November 2026); Phase B cross-model critiques resolved + Phase C1 L0 cleanup (13 -> 11 modules) + Phase C2 UniversalKernel verified under Lean 4.30.0-rc2 (34 theorems, 69 declarations, 0 sorry/admit, standard axioms [Classical.choice, Quot.sound, propext], receipt universal-kernel-checks/20261127T023541.915974Z) + test_universal_kernel_tampers.py (5/5 -O) + test_foundation_freeze.py (75/75 -O). No independent human review recorded yet.
+AI-written (27 November 2026); Phase B cross-model critiques resolved + Phase C1 L0 cleanup (13 -> 11 modules) + Phase C2 UniversalKernel verified under Lean 4.30.0-rc2 (34 theorems, 69 declarations, 0 sorry/admit, standard axioms [Classical.choice, Quot.sound, propext], receipt universal-kernel-checks/20261127T110110.273610Z) + test_universal_kernel_tampers.py (5/5 -O) + test_foundation_freeze.py (75/75 -O). No independent human review recorded yet.
 
 Canonical source: [UniversalKernel.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/universal-kernel/UniversalKernel.lean)
 
@@ -77,14 +77,14 @@ Unifies Becoming across Tier 0a (0-axiom Becoming.Frame), Tier 0b (UniversalKern
 | proof | [SeamLoop.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoop.lean) | `Becoming.SeamLoop.agree_refutes_factorizing_cert` |
 | integration | [check_universal_kernel.py](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/universal-kernel/check_universal_kernel.py) | — |
 | provenance | [test_universal_kernel_tampers.py](../../../../tools/research/tests/test_universal_kernel_tampers.py) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/universal-kernel/universal-kernel-checks/20261127T023541.915974Z/verification.json) | — |
+| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/universal-kernel/universal-kernel-checks/20261127T110110.273610Z/verification.json) | — |
 
 Aliases: `UniversalKernel.universal_kernel_periodic_table_synthesis`, `Becoming.agree_refutes_factorizing_cert`, `UniversalKernel.ContractiveTube.certifies_kernel`, `UniversalKernel.l3_commutant_drain_viability_split`, `UniversalKernel.l2_kernel_tv_dpi_from_quantum`, `UniversalKernel.metaethical_firewall_universal`, `UniversalKernel.l3_no_universal_quantum_cloning`
 
 <a id="history--沿革"></a>
 ### History
 
-- 27 November 2026 (Phase C1 + C2 Universal Kernel Unification): split Tier 0 strictly into Init-only 0-axiom Tier 0a (Becoming.Frame, reducing L0 BecomingKernel from 13 to 11 modules) and Mathlib v4.30.0-rc2 Tier 0b (UniversalKernel, Tier B #20, 5 modules, 34 theorems, 69 declarations, receipt 20261127T023541.915974Z), separated four Tier +1 classicality predicates, proved downward TV-DPI from L3 and commutant-drain split via Tier 0a, and added Rule-2-bounded 5-domain public map. AI-written.
+- 27 November 2026 (Phase C1 + C2 Universal Kernel Unification): split Tier 0 strictly into Init-only 0-axiom Tier 0a (Becoming.Frame, reducing L0 BecomingKernel from 13 to 11 modules) and Mathlib v4.30.0-rc2 Tier 0b (UniversalKernel, Tier B #20, 5 modules, 34 theorems, 69 declarations, receipt 20261127T110110.273610Z), separated four Tier +1 classicality predicates, proved downward TV-DPI from L3 and commutant-drain split via Tier 0a, and added Rule-2-bounded 5-domain public map. AI-written.
 
 </details>
 
