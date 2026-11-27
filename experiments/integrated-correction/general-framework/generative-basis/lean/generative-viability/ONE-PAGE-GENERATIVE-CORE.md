@@ -1,6 +1,6 @@
 # The Open Viability–Refinement Principle (One-Page Constructive Core)
 
-*AI-written verified specification (27 November 2026) on branch `feat/generative-viability-core-20261127`, under [AGENTS.md](../../../../../../AGENTS.md) and [08-METHOD.md](../../../../../../theories/becoming/chapters/08-METHOD.md). Frozen Tier A `Becoming/*.lean` modules are untouched; all `GenerativeViability` theorems tagged `[Proved: ...]` below are verified in Lean `4.30.0-rc2`; see `generative-viability-verification.json`.*
+*AI-written verified specification (27 November 2026) on branch `feat/cognitive-flow-10-10-20261127`, under [AGENTS.md](../../../../../../AGENTS.md) and [08-METHOD.md](../../../../../../theories/becoming/chapters/08-METHOD.md). Milestone M1 generalized downward into Tier A `Becoming/PacedStock.lean` (`ThreePhasePlant`, `diagonal_covering_stock_le`, `75` thms / `132` decls) and `Becoming/SeamLoop.lean` (`ThreePhaseBridge`, `28` thms / `46` decls), verified in `becoming-verification.json` (`20261127T195148.966717Z`); `GenerativeViability` (`292` thms / `567` decls, all `[Proved: ...]` tags below) is verified in `generative-viability-verification.json` (`Lean v4.30.0-rc2`).*
 
 ---
 

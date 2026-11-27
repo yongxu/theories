@@ -55,6 +55,13 @@
         "Becoming.SeamLoop.recognition_backedge_witness",
         "Becoming.SeamLoop.seamLoop_metaethical_firewall"
       ]
+    },
+    {
+      "en": "MonitorControlledPlant specializes PacedStock's three-phase cadence model via monitorToThreePhaseState (monitorPlant_specializes_threePhase), separating early-hold persistence from observation-only collapse on sharedFacadePlant (monitorPlant_early_hold_vs_blind_collapse).",
+      "declarations": [
+        "Becoming.SeamLoop.monitorPlant_specializes_threePhase",
+        "Becoming.SeamLoop.monitorPlant_early_hold_vs_blind_collapse"
+      ]
     }
   ],
   "hypotheses": [
@@ -96,7 +103,7 @@
     "omission-not-refutation"
   ],
   "validation_scope": {
-    "en": "AI-written; verified inside the 0-axiom Init-only core closure with Lean 4.29.1 (becoming-checks/20261125T073030.514409Z): 24 theorems, 39 declarations, 0 nonempty axioms, 0 warnings. Cross-checked by negative Lean tamper suite test_seam_loop_tampers.py. Unread by humans."
+    "en": "AI-written; verified inside the 0-axiom Init-only core closure with Lean v4.30.0-rc2 (becoming-checks/20261127T195148.966717Z): 28 theorems, 46 declarations, 0 nonempty axioms, 0 warnings, including monitorPlant_specializes_threePhase and monitorPlant_early_hold_vs_blind_collapse. Cross-checked by test_seam_loop_tampers.py. Unread by humans."
   },
   "next_delta": {
     "en": "Human read by Ren; test closed-loop recognition-to-upgrade coupling against stochastic and learned controllers in the applied periphery."
