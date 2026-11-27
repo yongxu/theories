@@ -4,7 +4,7 @@ AI-written benchmark harness (27 November 2026) for Stage 3 empirical
 evaluation in `experiments/generative-viability-lab/`.
 
 Verifies SHA-256 integrity of `FREEZE-SPEC.json`, `sim_core.py`, and
-`run_benchmark.py` before running held-out seeds `3001..3040` across Regimes 1-5,
+`run_benchmark.py` before running held-out seeds `4001..4040` across Regimes 1-5,
 then emits `results.json` with exact per-regime metrics, paired sign-test
 p-values, and hypothesis verdicts H1-H5.
 """
@@ -46,15 +46,15 @@ def build_freeze_spec_dict() -> Dict[str, Any]:
     regimes = sc.build_default_regimes()
     spec: Dict[str, Any] = {
         "benchmark_name": "generative-viability-lab",
-        "protocol_version": "2.1.0",
+        "protocol_version": "2.2.0",
         "note": (
-            "AI-written pre-registered freeze manifest (protocol v2.1.0) locked BEFORE running "
-            "held-out seeds 3001..3040. FixedO0-ActiveInference uses fixed coarse ontology O_0 "
+            "AI-written pre-registered freeze manifest (protocol v2.2.0) locked BEFORE running "
+            "held-out seeds 4001..4040. FixedO0-ActiveInference uses fixed coarse ontology O_0 "
             "with Bayesian latent inference; no structure-learning active-inference baseline was "
             "run. Regime 5 clean counterfactual holds obs_noise_std fixed at 0.55 and toggles "
             "only stealth drain and partner mimicry."
         ),
-        "heldout_seeds": list(range(3001, 3041)),
+        "heldout_seeds": list(range(4001, 4041)),
         "architectures": list(sc.ARCHITECTURES),
         "regime_4_ablation_architectures": ["OpenViability-J-Solo"],
         "regimes": {

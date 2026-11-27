@@ -103,8 +103,8 @@ class GenerativeViabilityLabTests(unittest.TestCase):
         before_bytes = spec_path.read_bytes()
         spec = rb.verify_freeze_integrity(spec_path, base_dir=ROOT)
 
-        self.assertEqual(spec["protocol_version"], "2.1.0")
-        self.assertEqual(spec["heldout_seeds"], list(range(3001, 3041)))
+        self.assertEqual(spec["protocol_version"], "2.2.0")
+        self.assertEqual(spec["heldout_seeds"], list(range(4001, 4041)))
         self.assertIn("FixedO0-ActiveInference", spec["architectures"])
         self.assertNotIn("FEP-ActiveInference", spec["architectures"])
 
@@ -116,7 +116,7 @@ class GenerativeViabilityLabTests(unittest.TestCase):
         if results_path.exists():
             res = json.loads(results_path.read_text(encoding="utf-8"))
             self.assertEqual(res["freeze_payload_sha256"], spec["freeze_payload_sha256"])
-            self.assertEqual(res["heldout_seed_range"], [3001, 3040])
+            self.assertEqual(res["heldout_seed_range"], [4001, 4040])
 
     def test_tamper_detection_in_tempdir(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
@@ -332,7 +332,8 @@ class GenerativeViabilityLabTests(unittest.TestCase):
             agent.partner_c_hist.append(1.70)
             agent.partner_d_hist.append(1.45)
 
-        # Even with net-surplus reciprocal partner (c2 >= d2 + coord_draw), dropping below floor disengages
+        # Even with net-surplus reciprocal partner (c2 >= d2 + coord_draw), dropping below floor
+        # or below pre-inflow floor + min_action + iface + coord disengages
         low_obs = sc.TickObservation(
             tick=6,
             coarse_label=0,
@@ -347,6 +348,126 @@ class GenerativeViabilityLabTests(unittest.TestCase):
         _, _, coal = agent.select_action_and_adapt(low_obs)
         self.assertFalse(coal)
         self.assertFalse(agent.coalition_active)
+
+    def test_net_surplus_coalition_enforces_pre_inflow_action_and_coord_headroom(self) -> None:
+        cfg = sc.build_default_regimes()["regime_4_complementary_coalition"]
+        agent = sc.OpenViabilityJAgent(
+            sc.public_spec_from_config(cfg),
+            random.Random(102),
+            allow_coalition=True,
+        )
+        agent.active_features = ["f_alias"]
+        agent.coalition_active = True
+        agent.coalition_verified = True
+        sig_c = agent._sig()
+        agent.max_draw[(sig_c, (0, 0, 0), 2)] = 0.85
+        for t in range(6):
+            agent.res_obs_history.append(12.0)
+            agent.net_flow_history.append(0.0)
+            agent.recent_net_drains.append(0.85)
+            agent.partner_c_hist.append(1.70)
+            agent.partner_d_hist.append(1.45)
+
+        # Even with net-surplus partner (partner_net_draw = 0.0), pre-renewal draw needs
+        # floor(4.0) + min_act(0.85) + cur_iface(0.28) + coord_draw(0.25) = 5.38 > res_lb(~4.787).
+        agent.lag_est = 0
+        agent.noise_margin_est = 0.0
+        tight_obs = sc.TickObservation(
+            tick=25,
+            coarse_label=0,
+            candidate_features=sc.ALL_PROBE_FEATURES,
+            raw_features={f: 0 for f in sc.ALL_PROBE_FEATURES},
+            res_obs=4.787,
+            partner_present=True,
+            partner_c_obs=1.70,
+            partner_d_obs=1.45,
+            partner_witness_bit=0,
+        )
+        _, _, coal = agent.select_action_and_adapt(tight_obs)
+        self.assertFalse(coal)
+        self.assertFalse(agent.coalition_active)
+
+    def test_unequal_action_coverage_gives_no_spurious_coalition_gain(self) -> None:
+        cfg = sc.build_default_regimes()["regime_4_complementary_coalition"]
+        agent = sc.OpenViabilityJAgent(
+            sc.public_spec_from_config(cfg),
+            random.Random(103),
+            allow_coalition=True,
+        )
+        agent.active_features = ["f_alias", "f_local_w"]
+        agent.coalition_active = True
+        sig_c = agent._sig()
+        # Identical true draw rows [1.0, 1.0, 2.95] on wit=0 and wit=1, but unequal action coverage:
+        # action 0 observed only on wit=0, action 1 observed only on wit=1, action 2 on both.
+        # Common-action evaluation must NOT produce spurious gain -> returns None.
+        agent.max_draw[(sig_c, (0, 0, 0, 0), 0)] = 1.0
+        agent.max_draw[(sig_c, (0, 0, 0, 0), 2)] = 2.95
+        agent.max_draw[(sig_c, (0, 0, 0, 1), 1)] = 1.0
+        agent.max_draw[(sig_c, (0, 0, 0, 1), 2)] = 2.95
+        self.assertIsNone(agent._evaluate_coalition_delta_v())
+
+        # Adding shared action 0 across both gives 0.0 (never negative)
+        agent.max_draw[(sig_c, (0, 0, 0, 1), 0)] = 1.0
+        dv = agent._evaluate_coalition_delta_v()
+        self.assertIsNotNone(dv)
+        self.assertGreaterEqual(dv, 0.0)
+        self.assertAlmostEqual(dv, 0.0, places=9)
+
+    def test_opaque_feature_name_bijection_invariance_dev_seeds(self) -> None:
+        cfg = sc.build_default_regimes()["regime_2_distractor_stream"]
+        fwd_map = {
+            f: f"id_{idx}" for idx, f in enumerate(sc.ALL_PROBE_FEATURES)
+        }
+        rev_map = {
+            f: f"id_{len(sc.ALL_PROBE_FEATURES) - 1 - idx}"
+            for idx, f in enumerate(sc.ALL_PROBE_FEATURES)
+        }
+
+        def run_renamed(seed: int, rmap: dict[str, str]):
+            derived = sc.derive_seed(cfg.regime_id, seed)
+            env_rng = random.Random(derived)
+            agent_rng = random.Random(derived ^ 0x9E3779B97F4A7C15)
+            order = list(sc.ALL_PROBE_FEATURES)
+            random.Random(derived ^ 0x517CC1B727220A95).shuffle(order)
+            env = sc.MultiSiteSubstrate(cfg, env_rng, candidate_features=tuple(order))
+            agent = sc.OpenViabilityJAgent(
+                sc.public_spec_from_config(cfg), agent_rng, allow_coalition=True
+            )
+            inv_map = {v: k for k, v in rmap.items()}
+            acts = []
+            for _ in range(cfg.horizon):
+                orig_obs = env.observe(agent.coalition_active)
+                renamed_obs = sc.TickObservation(
+                    tick=orig_obs.tick,
+                    coarse_label=orig_obs.coarse_label,
+                    candidate_features=tuple(rmap[f] for f in orig_obs.candidate_features),
+                    raw_features={rmap[k]: v for k, v in orig_obs.raw_features.items()},
+                    res_obs=orig_obs.res_obs,
+                    partner_present=orig_obs.partner_present,
+                    partner_c_obs=orig_obs.partner_c_obs,
+                    partner_d_obs=orig_obs.partner_d_obs,
+                    partner_witness_bit=orig_obs.partner_witness_bit,
+                )
+                act, probe_d, coal = agent.select_action_and_adapt(renamed_obs)
+                orig_active = [inv_map[f] for f in agent.active_features]
+                rec = env.step(
+                    action=act,
+                    probe_draw=probe_d,
+                    iface_draw_val=agent.current_iface_draw(),
+                    coalition_active=coal,
+                    active_features=orig_active,
+                    obs_for_fiber=orig_obs,
+                )
+                agent.observe_outcome(renamed_obs, rec.agent_outcome)
+                acts.append(act)
+                if rec.agent_outcome.collapsed:
+                    break
+            return (not env.collapsed, round(env.res, 6), acts)
+
+        for s in range(1, 21):
+            base = run_renamed(s, {f: f for f in sc.ALL_PROBE_FEATURES})
+            self.assertEqual(base, run_renamed(s, fwd_map), msg=f"seed {s} fwd mismatch")
+            self.assertEqual(base, run_renamed(s, rev_map), msg=f"seed {s} rev mismatch")
 
     def test_regime5_counterfactual_causality_dev_seeds(self) -> None:
         r5_on = sc.build_default_regimes()["regime_5_stealth_mimicry_wall"]

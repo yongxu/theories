@@ -1075,14 +1075,34 @@ class OpenViabilityJAgent(BaseAdaptiveAgent):
             return None, 2.0, False
 
         top_cands = [f for f, sc in scores.items() if sc >= best_score - 1e-6]
+        best_rank = min((-round(scores[f], 10), -evidence_counts[f]) for f in top_cands)
+        best_tier = [
+            f
+            for f in top_cands
+            if (-round(scores[f], 10), -evidence_counts[f]) == best_rank
+        ]
         min_ev = 2 if (self.coalition_active and len(self.active_features) >= 1 and len(top_cands) == 1) else 4
-        if (len(top_cands) > 1 and max(evidence_counts[f] for f in top_cands) < 5) or (
-            max(evidence_counts[f] for f in top_cands) < min_ev
+        if (
+            (len(best_tier) > 1 and max(evidence_counts[f] for f in best_tier) < 5)
+            or (len(best_tier) > 1 and len(screen_src) < 10)
+            or (len(top_cands) > 1 and max(evidence_counts[f] for f in top_cands) < 5)
+            or (max(evidence_counts[f] for f in top_cands) < min_ev)
         ):
-            # Wait for a unique, adequately supported empirical winner rather than breaking ties by list order
+            # Wait for empirical separation rather than breaking early ties arbitrarily
             return None, 2.0, True
 
-        chosen = min(top_cands, key=lambda f: (-round(scores[f], 10), -evidence_counts[f], f))
+        # Name-agnostic and list-order-invariant tie-breaking by observed binary stream digest
+        sig_by_feat = {
+            f: bytes(raw_f[f] for _, raw_f, _, _, _ in screen_src)
+            for f in best_tier
+        }
+        if len(best_tier) > 1 and len(set(sig_by_feat.values())) < len(best_tier):
+            return None, 2.0, True
+
+        chosen = min(
+            best_tier,
+            key=lambda f: hashlib.sha256(sig_by_feat[f]).digest(),
+        )
         return chosen, est_v_after[chosen], False
 
     def _maybe_finish_feature_trial(self, obs: TickObservation) -> None:
@@ -1297,15 +1317,14 @@ class OpenViabilityJAgent(BaseAdaptiveAgent):
         for wb_map in by_no_wit.values():
             if not wb_map[0] or not wb_map[1]:
                 continue
-            common_acts = set(wb_map[0].keys()) & set(wb_map[1].keys())
+            common_acts = sorted(set(wb_map[0].keys()) & set(wb_map[1].keys()))
             if not common_acts:
                 continue
-            v0_vals = list(wb_map[0].values())
-            v1_vals = list(wb_map[1].values())
-            b0 = min(v0_vals)
-            b1 = min(v1_vals)
-            s0 = b0 <= 1.6 or len(v0_vals) == len(ACTIONS)
-            s1 = b1 <= 1.6 or len(v1_vals) == len(ACTIONS)
+            # Evaluate BOTH split-witness branches and pooled comparator over the exact same common_acts
+            b0 = min(wb_map[0][a] for a in common_acts)
+            b1 = min(wb_map[1][a] for a in common_acts)
+            s0 = b0 <= 1.6 or len(common_acts) == len(ACTIONS)
+            s1 = b1 <= 1.6 or len(common_acts) == len(ACTIONS)
             if s0 and s1:
                 v_col = min(max(wb_map[0][a], wb_map[1][a]) for a in common_acts)
                 no_wit_worsts.append(v_col)
@@ -1332,19 +1351,35 @@ class OpenViabilityJAgent(BaseAdaptiveAgent):
             reciprocal_ok = self._check_partner_reciprocal(obs)
             partner_net_draw = max(0.0, self.public.coord_draw + obs.partner_d_obs - obs.partner_c_obs)
             sig_c = self._sig()
+            cur_k_gate = self.ontology_key(obs)
+            cur_k_draws = [
+                self.max_draw[(sig_c, cur_k_gate, a)]
+                for a in ACTIONS
+                if (sig_c, cur_k_gate, a) in self.max_draw
+            ]
             c_classes = [
                 min(self.max_draw[(sig_c, k, a)] for a in ACTIONS if (sig_c, k, a) in self.max_draw)
                 for k in {k2 for (s2, k2, _) in self.max_draw if s2 == sig_c}
             ]
             v_coal_gate = min(c_classes) if (self.coalition_active and c_classes) else v_glob
-            if partner_net_draw == 0.0:
-                # Net-surplus reciprocal partner (c2 >= d2 + coord_draw): still require
-                # pre-renewal headroom above floor + interface upkeep on every tick.
-                headroom_ok = self.public.floor + cur_iface <= res_lb
-            elif self.coalition_active and reciprocal_ok:
-                headroom_ok = self.public.floor + cur_iface + partner_net_draw <= res_lb
+            if len(cur_k_draws) == len(ACTIONS):
+                pre_inflow_act_lb = min(cur_k_draws)
+            elif cur_k_draws:
+                pre_inflow_act_lb = min(min(cur_k_draws), v_coal_gate)
             else:
-                headroom_ok = (
+                pre_inflow_act_lb = v_coal_gate
+            # Pre-renewal floor check deducts step action + cur_iface + gross coord_draw BEFORE partner inflow arrives.
+            pre_inflow_ok = (
+                self.public.floor + pre_inflow_act_lb + cur_iface + self.public.coord_draw <= res_lb
+            )
+            if partner_net_draw == 0.0:
+                headroom_ok = pre_inflow_ok
+            elif self.coalition_active and reciprocal_ok:
+                headroom_ok = pre_inflow_ok and (
+                    self.public.floor + pre_inflow_act_lb + cur_iface + partner_net_draw <= res_lb
+                )
+            else:
+                headroom_ok = pre_inflow_ok and (
                     self.public.floor + v_coal_gate + cur_iface + partner_net_draw <= res_lb
                 )
             if self.coalition_active:
@@ -1480,7 +1515,28 @@ class OpenViabilityJAgent(BaseAdaptiveAgent):
         tried = [a for a in ACTIONS if self.visit_count.get((sig, key, a), 0) > 0]
         untried = [a for a in ACTIONS if self.visit_count.get((sig, key, a), 0) == 0]
         known_safe = any(self._d_hat(key, a) <= 1.5 for a in tried)
+        cross_check: List[int] = []
         if (
+            known_safe
+            and untried
+            and self.coalition_active
+            and not self.coalition_verified
+            and self.trial_feature is None
+            and len(self.active_features) >= 2
+            and len(key) >= 2
+            and res_lb >= self.public.floor + 8.0 + self.current_iface_draw() + self.public.coord_draw + probe_draw
+            and self._evaluate_coalition_delta_v() is None
+        ):
+            sibling_key = key[:-1] + (1 - key[-1],)
+            cross_check = [
+                a
+                for a in untried
+                if self.visit_count.get((sig, sibling_key, a), 0) > 0
+                and self.max_draw.get((sig, sibling_key, a), 99.0) <= 1.6
+            ]
+        if cross_check:
+            action = cross_check[0]
+        elif (
             not known_safe
             and untried
             and res_lb >= self.public.floor + 2.8 + self.current_iface_draw() + probe_draw
