@@ -1202,7 +1202,7 @@ Definitions and types:
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer.lean`
 
-Imports: `QuantumOperatorLayer.QuantumOperatorBase`, `QuantumOperatorLayer.IncompatibleObservables`, `QuantumOperatorLayer.SubalgebraBoundary`, `QuantumOperatorLayer.BellBlindness`, `QuantumOperatorLayer.PetzRecovery`, `QuantumOperatorLayer.QuantumCommutativeBridge`
+Imports: `QuantumOperatorLayer.QuantumOperatorBase`, `QuantumOperatorLayer.IncompatibleObservables`, `QuantumOperatorLayer.SubalgebraBoundary`, `QuantumOperatorLayer.BellBlindness`, `QuantumOperatorLayer.PetzRecovery`, `QuantumOperatorLayer.QuantumCommutativeBridge`, `QuantumOperatorLayer.EvaluativeFirewallBridge`
 
 No explicit theorem/lemma scanned; this may be an import, audit or definition module.
 
@@ -1300,6 +1300,44 @@ Definitions and types:
 - `def` [QuantumOperatorLayer.chshB₀](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean#L667) (L667)
 - `def` [QuantumOperatorLayer.chshB₁](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean#L671) (L671)
 - `def` [QuantumOperatorLayer.bellChshOp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean#L675) (L675)
+
+</details>
+
+<a id="module-d8c1de58a4a5"></a>
+
+<details>
+<summary>EvaluativeFirewallBridge.lean — 19 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/EvaluativeFirewallBridge.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/EvaluativeFirewallBridge.lean`
+
+Imports: `QuantumOperatorLayer.BellBlindness`, `QuantumOperatorLayer.IncompatibleObservables`, `Becoming.EvaluativeIndependence`, `ObservationalFidelity`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [QuantumOperatorLayer.geometric_tail_bound_of_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/EvaluativeFirewallBridge.lean#L57) | 57 |
+| [QuantumOperatorLayer.real_geometric_positive_yet_arbitrarily_myopic](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/EvaluativeFirewallBridge.lean#L84) | 84 |
+| [QuantumOperatorLayer.exp_half_tail_sum](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/EvaluativeFirewallBridge.lean#L112) | 112 |
+| [QuantumOperatorLayer.real_exponential_discounting_positive_yet_myopic](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/EvaluativeFirewallBridge.lean#L128) | 128 |
+| [QuantumOperatorLayer.real_stochastic_expected_vs_floor_reversal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/EvaluativeFirewallBridge.lean#L161) | 161 |
+| [QuantumOperatorLayer.classical_zero_tv_coupled_value_blind](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/EvaluativeFirewallBridge.lean#L232) | 232 |
+| [QuantumOperatorLayer.quantum_local_marginal_coupled_value_blind](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/EvaluativeFirewallBridge.lean#L300) | 300 |
+| [QuantumOperatorLayer.quantum_local_marginal_stationary_coupled_value_blind](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/EvaluativeFirewallBridge.lean#L344) | 344 |
+| [QuantumOperatorLayer.quantum_local_marginal_cannot_split_bell_action](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/EvaluativeFirewallBridge.lean#L373) | 373 |
+| [QuantumOperatorLayer.ket0_satisfies_physicalQubitLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/EvaluativeFirewallBridge.lean#L399) | 399 |
+| [QuantumOperatorLayer.quantum_incompatible_povm_and_evaluative_firewall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/EvaluativeFirewallBridge.lean#L413) | 413 |
+| [QuantumOperatorLayer.three_layer_evaluative_independence_synthesis](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/EvaluativeFirewallBridge.lean#L461) | 461 |
+
+Definitions and types:
+
+- `def` [QuantumOperatorLayer.RealPositiveWeight](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/EvaluativeFirewallBridge.lean#L49) (L49)
+- `def` [QuantumOperatorLayer.RealWindowDominated](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/EvaluativeFirewallBridge.lean#L53) (L53)
+- `def` [QuantumOperatorLayer.finDistExpected](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/EvaluativeFirewallBridge.lean#L146) (L146)
+- `def` [QuantumOperatorLayer.finDistFloor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/EvaluativeFirewallBridge.lean#L153) (L153)
+- `def` [QuantumOperatorLayer.classicalC2MacroSystem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/EvaluativeFirewallBridge.lean#L215) (L215)
+- `def` [QuantumOperatorLayer.quantumLocalMarginalSystem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/EvaluativeFirewallBridge.lean#L282) (L282)
+- `def` [QuantumOperatorLayer.PhysicalQubitLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/EvaluativeFirewallBridge.lean#L396) (L396)
 
 </details>
 

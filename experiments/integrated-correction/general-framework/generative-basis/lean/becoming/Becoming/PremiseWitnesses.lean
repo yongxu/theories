@@ -1,6 +1,7 @@
 import Becoming.GrammarCases
 import Becoming.Lifting
 import Becoming.EventualWideningInstances
+import Becoming.EvaluativeIndependence
 
 /-!
 # Premises met and failed: the condition on the root, C and L
@@ -156,7 +157,7 @@ variable {S A C : Type}
 not change with the order: `ReadsOnlyDynamics`' pattern, with the order in the place of the
 significance. -/
 def ReadsNoOrder {D : Type} (law : D → (S → S → Prop) → Prop) : Prop :=
-  ∀ d better better', law d better → law d better'
+  EvaluativeIndependence.Independent law
 
 /-- **A statement reading no order fails, for every order, at a datum where it entails C on a frame
 with an extension.** Let a statement read no order, and at a datum `d` entail C (`Comparison`) on a frame
@@ -167,7 +168,9 @@ theorem ReadsNoOrder.not_entails {D : Type} {law : D → (S → S → Prop) → 
     (entails : ∀ better, law d better → Comparison frame living better)
     {s t : S} (extension : Extension frame living s t)
     {better : S → S → Prop} : ¬ law d better :=
-  fun holds => entails _ (reads d better (fun _ _ => False) holds) s t extension
+  EvaluativeIndependence.Independent.not_entails (D := Unit) (law := fun _ => law d)
+    (fun _ => reads d) (fun _ => entails) (v₀ := fun _ _ => False)
+    (fun cmp => cmp s t extension) (d := ())
 
 end Frames
 

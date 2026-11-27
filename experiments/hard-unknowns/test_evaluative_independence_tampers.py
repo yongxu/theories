@@ -1,0 +1,417 @@
+#!/usr/bin/env python3
+"""Negative semantic tamper suite for Evaluative Independence (Tier A & Tier B, AI-written, 27 Nov 2026)."""
+
+from pathlib import Path
+import json
+import os
+import re
+import subprocess
+import sys
+import tempfile
+import unittest
+
+HERE = Path(__file__).resolve().parent
+REPO_ROOT = HERE.parent.parent
+BECOMING_ROOT = (
+    REPO_ROOT
+    / "experiments"
+    / "integrated-correction"
+    / "general-framework"
+    / "generative-basis"
+    / "lean"
+    / "becoming"
+)
+CLEAN_SRC = BECOMING_ROOT / "Becoming" / "EvaluativeIndependence.lean"
+BRIDGE_SRC = BECOMING_ROOT / "Becoming" / "EvaluativeBridge.lean"
+QOL_ROOT = (
+    REPO_ROOT
+    / "experiments"
+    / "integrated-correction"
+    / "general-framework"
+    / "generative-basis"
+    / "lean"
+)
+QOL_BRIDGE_SRC = (
+    QOL_ROOT
+    / "quantum-operator-layer"
+    / "QuantumOperatorLayer"
+    / "EvaluativeFirewallBridge.lean"
+)
+SCRATCH_BUILD = BECOMING_ROOT / "scratch_build.py"
+
+MOD_IND = "Becoming.EvaluativeIndependence"
+MOD_BRIDGE = "Becoming.EvaluativeBridge"
+
+FORBIDDEN_TOKENS_RE = re.compile(r"\b(sorry|admit|native_decide|axiom)\b")
+QOL_HYGIENE_RE = re.compile(r"\b(private|lemma|class)\b|^\s*instance\b(?!\s+[A-Za-z_])", re.MULTILINE)
+BANNED_MARKET_WORDS_RE = re.compile(
+    r"(cost|budget|price|spent|paid|charge|credit|fund)", re.IGNORECASE
+)
+
+
+def _strip_lean_comments(source: str) -> str:
+    """Remove Lean block comments (including nested /- ... -/) and -- line comments."""
+    out: list[str] = []
+    i = 0
+    n = len(source)
+    depth = 0
+    in_string = False
+    while i < n:
+        ch = source[i]
+        nxt = source[i + 1] if i + 1 < n else ""
+        if depth > 0:
+            if ch == "/" and nxt == "-":
+                depth += 1
+                i += 2
+            elif ch == "-" and nxt == "/":
+                depth -= 1
+                i += 2
+            else:
+                if ch == "\n":
+                    out.append("\n")
+                i += 1
+        elif in_string:
+            out.append(ch)
+            if ch == "\\" and i + 1 < n:
+                out.append(nxt)
+                i += 2
+            else:
+                if ch == '"':
+                    in_string = False
+                i += 1
+        else:
+            if ch == "/" and nxt == "-":
+                depth = 1
+                i += 2
+            elif ch == "-" and nxt == "-":
+                while i < n and source[i] != "\n":
+                    i += 1
+            else:
+                if ch == '"':
+                    in_string = True
+                out.append(ch)
+                i += 1
+    return "".join(out)
+
+
+def _parse_scratch_json(stdout: str) -> dict | None:
+    """Parse JSON report from scratch_build stdout, tolerating brace-bearing log prefixes."""
+    stripped = stdout.strip()
+    if not stripped:
+        return None
+    try:
+        obj = json.loads(stripped)
+        return obj if isinstance(obj, dict) else None
+    except json.JSONDecodeError:
+        pass
+    decoder = json.JSONDecoder()
+    lines = stripped.splitlines(keepends=True)
+    for idx, line in enumerate(lines):
+        if line.lstrip().startswith("{"):
+            offset = sum(len(l) for l in lines[:idx])
+            brace_pos = stripped.find("{", offset)
+            if brace_pos != -1:
+                try:
+                    obj, end = decoder.raw_decode(stripped, brace_pos)
+                    if isinstance(obj, dict) and not stripped[end:].strip():
+                        return obj
+                except json.JSONDecodeError:
+                    continue
+    return None
+
+
+def run_tampered_source(
+    mutated_text: str,
+    *,
+    mod_name: str = MOD_IND,
+    rel_path: str = "Becoming/EvaluativeIndependence.lean",
+    optimize: bool = True,
+) -> tuple[int, str, dict | None]:
+    """Compile a mutated Becoming module in an isolated temp tree via scratch_build.py."""
+    with tempfile.TemporaryDirectory(prefix="eval_ind_tamper_") as tmp:
+        tree = Path(tmp)
+        mod_path = tree / rel_path
+        mod_path.parent.mkdir(parents=True, exist_ok=True)
+        mod_path.write_text(mutated_text, encoding="utf-8")
+        env = dict(os.environ)
+        env["PYTHONDONTWRITEBYTECODE"] = "1"
+        env.setdefault("BECOMING_JOBS", "2")
+        cmd = [sys.executable, "-B"]
+        if optimize:
+            cmd.append("-O")
+        else:
+            env.pop("PYTHONOPTIMIZE", None)
+        cmd.extend([str(SCRATCH_BUILD), str(tree), mod_name])
+        proc = subprocess.run(
+            cmd,
+            cwd=str(REPO_ROOT),
+            env=env,
+            capture_output=True,
+            text=True,
+            timeout=300,
+        )
+        parsed = _parse_scratch_json(proc.stdout)
+        return proc.returncode, proc.stdout + "\n" + proc.stderr, parsed
+
+
+def run_tampered_qol_bridge(mutated_text: str) -> tuple[int, str]:
+    """Typecheck a mutated copy of EvaluativeFirewallBridge.lean via `lake env lean`."""
+    with tempfile.NamedTemporaryFile(
+        mode="w",
+        suffix=".lean",
+        prefix="eval_qol_tamper_",
+        dir=str(QOL_BRIDGE_SRC.parent),
+        encoding="utf-8",
+        delete=True,
+    ) as tf:
+        tf.write(mutated_text)
+        tf.flush()
+        proc = subprocess.run(
+            ["lake", "env", "lean", tf.name],
+            cwd=str(QOL_ROOT),
+            capture_output=True,
+            text=True,
+            timeout=300,
+        )
+        return proc.returncode, proc.stdout + "\n" + proc.stderr
+
+
+class TestEvaluativeIndependenceTampers(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls) -> None:
+        for path in (CLEAN_SRC, BRIDGE_SRC, QOL_BRIDGE_SRC, SCRATCH_BUILD):
+            if not path.is_file():
+                raise AssertionError(f"Missing required file: {path}")
+        cls.base_text = CLEAN_SRC.read_text(encoding="utf-8")
+        cls.bridge_text = BRIDGE_SRC.read_text(encoding="utf-8")
+        cls.qol_text = QOL_BRIDGE_SRC.read_text(encoding="utf-8")
+
+    def _assert_lean_compile_failed(
+        self,
+        rc: int,
+        out: str,
+        parsed: dict | None,
+        label: str,
+        mod_name: str = MOD_IND,
+    ) -> None:
+        self.assertNotEqual(rc, 0, f"{label} unexpectedly passed:\n{out}")
+        self.assertIsNotNone(parsed, f"{label} did not emit JSON failure report:\n{out}")
+        self.assertIn(
+            parsed.get("failed"),
+            (mod_name, f"{mod_name}.PreludeOnly"),
+            f"{label} failed unexpectedly outside {mod_name}:\n{out}",
+        )
+        out_low = out.lower()
+        self.assertNotIn(
+            "unknown identifier",
+            out_low,
+            f"{label} failed on unknown identifier instead of a semantic/type error:\n{out}",
+        )
+        self.assertNotIn(
+            "unknownidentifier",
+            out_low,
+            f"{label} failed on unknownIdentifier diagnostic instead of a semantic/type error:\n{out}",
+        )
+
+    def test_0_clean_baselines_zero_axioms(self) -> None:
+        """EvaluativeIndependence and EvaluativeBridge must both compile cleanly with zero axioms."""
+        for label, text, mod_name, rel_path in (
+            ("EvaluativeIndependence", self.base_text, MOD_IND, "Becoming/EvaluativeIndependence.lean"),
+            ("EvaluativeBridge", self.bridge_text, MOD_BRIDGE, "Becoming/EvaluativeBridge.lean"),
+        ):
+            rc, out, parsed = run_tampered_source(
+                text, mod_name=mod_name, rel_path=rel_path, optimize=True
+            )
+            self.assertEqual(rc, 0, f"{label} clean baseline failed:\n{out}")
+            self.assertIsNotNone(parsed, f"{label} did not emit JSON report:\n{out}")
+            self.assertEqual(parsed.get("unclean"), [], f"{label} had unclean steps:\n{out}")
+            with_axioms = parsed.get("audits", {}).get(mod_name, {}).get("with_axioms")
+            self.assertEqual(with_axioms, {}, f"{label} reported axioms: {with_axioms}\n{out}")
+
+    def test_0b_forbidden_tokens_hygiene_and_market_names_absent(self) -> None:
+        """All three new Lean files must have zero forbidden tokens, market words, or QOL bans."""
+        for label, text in (
+            ("EvaluativeIndependence.lean", self.base_text),
+            ("EvaluativeBridge.lean", self.bridge_text),
+            ("EvaluativeFirewallBridge.lean", self.qol_text),
+        ):
+            code_only = _strip_lean_comments(text)
+            forbidden = FORBIDDEN_TOKENS_RE.findall(code_only)
+            self.assertEqual(forbidden, [], f"{label} had forbidden tokens: {forbidden}")
+            market_hits = BANNED_MARKET_WORDS_RE.findall(code_only)
+            self.assertEqual(market_hits, [], f"{label} had banned market words: {market_hits}")
+        qol_code = _strip_lean_comments(self.qol_text)
+        qol_bans = QOL_HYGIENE_RE.findall(qol_code)
+        self.assertEqual(qol_bans, [], f"EvaluativeFirewallBridge.lean violated QOL bans: {qol_bans}")
+
+    def test_tamper_1_flip_counterparameter_in_not_entails(self) -> None:
+        """Tampering `¬ Target v₀` to `Target v₀` in `Independent.not_entails` fails."""
+        target = "    {v₀ : V} (fails : ¬ Target v₀) {d : D} {v : V} :"
+        replacement = "    {v₀ : V} (fails : Target v₀) {d : D} {v : V} :"
+        self.assertIn(target, self.base_text)
+        mutated = self.base_text.replace(target, replacement, 1)
+        rc, out, parsed = run_tampered_source(mutated)
+        self._assert_lean_compile_failed(
+            rc, out, parsed, "Flipping (fails : ¬ Target v₀) to (fails : Target v₀) in Independent.not_entails"
+        )
+
+    def test_tamper_2_drop_independent_hypothesis_in_not_entails(self) -> None:
+        """Replacing `(ind : Independent law)` with `(ind : True)` in `Independent.not_entails` fails."""
+        target = "theorem Independent.not_entails {D : Type u} {V : Type v} {law : D → V → Prop}\n    (ind : Independent law) {Target : V → Prop}"
+        replacement = "theorem Independent.not_entails {D : Type u} {V : Type v} {law : D → V → Prop}\n    (ind : True) {Target : V → Prop}"
+        self.assertIn(target, self.base_text)
+        mutated = self.base_text.replace(target, replacement, 1)
+        rc, out, parsed = run_tampered_source(mutated)
+        self._assert_lean_compile_failed(
+            rc, out, parsed, "Replacing (ind : Independent law) with (ind : True) in Independent.not_entails"
+        )
+
+    def test_tamper_3_claim_myopic_window_is_non_window_myopic(self) -> None:
+        """Flipping `¬ NonWindowMyopic w T N K` to `NonWindowMyopic w T N K` fails."""
+        target = "      ¬ NonWindowMyopic w T N K := by"
+        replacement = "      NonWindowMyopic w T N K := by"
+        self.assertIn(target, self.base_text)
+        mutated = self.base_text.replace(target, replacement, 1)
+        rc, out, parsed = run_tampered_source(mutated)
+        self._assert_lean_compile_failed(
+            rc, out, parsed, "Flipping ¬ NonWindowMyopic to NonWindowMyopic in positive_everywhere_yet_arbitrarily_myopic"
+        )
+
+    def test_tamper_4_reverse_leximin_in_mixed_aggregation(self) -> None:
+        """Changing `LeximinBetter courseB courseA` to `LeximinBetter courseA courseB` fails."""
+        target = "      LeximinBetter courseB courseA ∧"
+        replacement = "      LeximinBetter courseA courseB ∧"
+        self.assertIn(target, self.base_text)
+        mutated = self.base_text.replace(target, replacement, 1)
+        rc, out, parsed = run_tampered_source(mutated)
+        self._assert_lean_compile_failed(
+            rc, out, parsed, "Reversing LeximinBetter courseB courseA in mixed_aggregation_reversal_witness"
+        )
+
+    def test_tamper_5_reverse_floor_better_in_stochastic_risk(self) -> None:
+        """Changing `FloorBetter safeLottery riskyLottery` to `FloorBetter riskyLottery safeLottery` fails."""
+        target = "      FloorBetter safeLottery riskyLottery ∧"
+        replacement = "      FloorBetter riskyLottery safeLottery ∧"
+        self.assertIn(target, self.base_text)
+        mutated = self.base_text.replace(target, replacement, 1)
+        rc, out, parsed = run_tampered_source(mutated)
+        self._assert_lean_compile_failed(
+            rc, out, parsed, "Reversing FloorBetter safeLottery riskyLottery in stochastic_risk_attitude_reversal"
+        )
+
+    def test_tamper_6_weaken_strict_outlay_positivity(self) -> None:
+        """Weakening `(hOutlay : 0 < m.careOutlay)` to `(hOutlay : 0 ≤ m.careOutlay)` fails."""
+        target = "    (hOutlay : 0 < m.careOutlay) (hNoRet : m.mediatedReturn = 0) :"
+        replacement = "    (hOutlay : 0 ≤ m.careOutlay) (hNoRet : m.mediatedReturn = 0) :"
+        self.assertIn(target, self.base_text)
+        mutated = self.base_text.replace(target, replacement, 1)
+        rc, out, parsed = run_tampered_source(mutated)
+        self._assert_lean_compile_failed(
+            rc, out, parsed, "Weakening 0 < m.careOutlay to 0 ≤ m.careOutlay in unreturned_outlay_selected_out"
+        )
+
+    def test_tamper_7_collapse_horizon_vs_affected_veto_incomparability(self) -> None:
+        """Dropping negation on `ScopeLe (rungHorizon ...) (rungAffectedVeto ...)` fails."""
+        target = (
+            "      (¬ ScopeLe (rungHorizon ladderRel ladderCenter 1)\n"
+            "          (rungAffectedVeto ladderRel ladderCenter ladderAffected)) ∧"
+        )
+        replacement = (
+            "      (ScopeLe (rungHorizon ladderRel ladderCenter 1)\n"
+            "          (rungAffectedVeto ladderRel ladderCenter ladderAffected)) ∧"
+        )
+        self.assertIn(target, self.base_text)
+        mutated = self.base_text.replace(target, replacement, 1)
+        rc, out, parsed = run_tampered_source(mutated)
+        self._assert_lean_compile_failed(
+            rc, out, parsed, "Dropping negation on ScopeLe rungHorizon rungAffectedVeto in scope_ladder_strict_separations"
+        )
+
+    def test_tamper_8_weaken_hobs_in_coupled_orbit_invariant(self) -> None:
+        """Weakening `(hObs : ∀ s₁ s₂, R s₁ s₂ → sys₁.obs s₁ = sys₂.obs s₂)` to `(hObs : True)` fails."""
+        target = "    (hObs : ∀ s₁ s₂, R s₁ s₂ → sys₁.obs s₁ = sys₂.obs s₂)"
+        replacement = "    (hObs : True)"
+        self.assertIn(target, self.base_text)
+        mutated = self.base_text.replace(target, replacement, 1)
+        rc, out, parsed = run_tampered_source(mutated)
+        self._assert_lean_compile_failed(
+            rc, out, parsed, "Weakening hObs to True in coupled_orbit_invariant_beyond_obs"
+        )
+
+    def test_tamper_9_inject_sorry_caught_by_scanner_and_audit(self) -> None:
+        """Injecting `sorry` into `Independent.cannot_entail` is caught by pre-compile scan and `-O` audit."""
+        target = (
+            "theorem Independent.cannot_entail {D : Type u} {V : Type v} {law : D → V → Prop}\n"
+            "    (ind : Independent law) {Target : V → Prop}\n"
+            "    {d : D} {v : V} (holds : law d v) {v₀ : V} (fails : ¬ Target v₀) :\n"
+            "    ¬ (∀ d' v', law d' v' → Target v') :=\n"
+            "  fun entails => ind.not_entails entails fails holds"
+        )
+        replacement = (
+            "theorem Independent.cannot_entail {D : Type u} {V : Type v} {law : D → V → Prop}\n"
+            "    (ind : Independent law) {Target : V → Prop}\n"
+            "    {d : D} {v : V} (holds : law d v) {v₀ : V} (fails : ¬ Target v₀) :\n"
+            "    ¬ (∀ d' v', law d' v' → Target v') :=\n"
+            "  sorry"
+        )
+        self.assertIn(target, self.base_text)
+        mutated = self.base_text.replace(target, replacement, 1)
+
+        rc_scan, out_scan, _ = run_tampered_source(mutated, optimize=False)
+        self.assertNotEqual(rc_scan, 0, f"Pre-compile scanner failed to reject sorry:\n{out_scan}")
+        self.assertIn("Proof escape in source", out_scan)
+
+        rc_audit, out_audit, parsed = run_tampered_source(mutated, optimize=True)
+        if parsed is None:
+            self.fail(f"Expected JSON report from scratch_build.py -O:\n{out_audit}")
+        self.assertEqual(rc_audit, 0, f"Expected audit JSON report on sorry under -O:\n{out_audit}")
+        unclean = parsed.get("unclean")
+        self.assertIsInstance(unclean, list, f"Expected list for unclean:\n{out_audit}")
+        self.assertIn(MOD_IND, unclean, f"Injected sorry not flagged in unclean:\n{out_audit}")
+        with_axioms = parsed.get("audits", {}).get(MOD_IND, {}).get("with_axioms", {})
+        decl = f"{MOD_IND}.Independent.cannot_entail"
+        decl_axioms = with_axioms.get(decl)
+        self.assertIsInstance(
+            decl_axioms, list, f"Expected list of axioms for {decl}:\n{out_audit}"
+        )
+        self.assertIn("sorryAx", decl_axioms, f"Injected sorry did not flag sorryAx on {decl}:\n{out_audit}")
+
+    def test_tamper_10_bridge_flip_web_affected_retains(self) -> None:
+        """Flipping `¬ W.Retains sig p l_with l_without` to `W.Retains` in `EvaluativeBridge` fails."""
+        target = "      ¬ W.Retains sig p l_with l_without ∧"
+        replacement = "      W.Retains sig p l_with l_without ∧"
+        self.assertIn(target, self.bridge_text)
+        mutated = self.bridge_text.replace(target, replacement, 1)
+        rc, out, parsed = run_tampered_source(
+            mutated,
+            mod_name=MOD_BRIDGE,
+            rel_path="Becoming/EvaluativeBridge.lean",
+            optimize=True,
+        )
+        self._assert_lean_compile_failed(
+            rc,
+            out,
+            parsed,
+            "Flipping ¬ W.Retains to W.Retains in webAffectedVeto_rejects_any_loss",
+            mod_name=MOD_BRIDGE,
+        )
+
+    def test_tamper_11_qol_flip_qubit_firewall(self) -> None:
+        """Flipping `¬ ∀ ... PhysicalQubitLaw ρ → ∀ c ρ', qsig c ρ'` to positive fails `lake env lean`."""
+        target = (
+            "    (¬ ∀ (ρ : DensityState (Fin 2)) (qsig : Bool → DensityState (Fin 2) → Prop),\n"
+            "        PhysicalQubitLaw ρ → ∀ c ρ', qsig c ρ') ∧"
+        )
+        replacement = (
+            "    (∀ (ρ : DensityState (Fin 2)) (qsig : Bool → DensityState (Fin 2) → Prop),\n"
+            "        PhysicalQubitLaw ρ → ∀ c ρ', qsig c ρ') ∧"
+        )
+        self.assertIn(target, self.qol_text)
+        mutated = self.qol_text.replace(target, replacement, 1)
+        rc, out = run_tampered_qol_bridge(mutated)
+        self.assertNotEqual(rc, 0, f"Flipping qubit firewall unexpectedly passed:\n{out}")
+        self.assertNotIn("unknown identifier", out.lower(), f"Failed on unknown identifier:\n{out}")
+
+
+if __name__ == "__main__":
+    unittest.main()

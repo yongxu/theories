@@ -20,22 +20,22 @@
     "classification": "Path-based documentary roles; working-source is not a claim of accepted, complete, canonical or checked status. A file containing only #print axioms and no inventoried named declarations is an audit-driver."
   },
   "statistics": {
-    "lean_paths": 2423,
-    "distinct_byte_contents": 2015,
+    "lean_paths": 2426,
+    "distinct_byte_contents": 2018,
     "byte_identical_duplicate_groups": 139,
     "roles": {
       "audit-driver": 13,
       "development-attempt": 1305,
       "historical-draft": 3,
       "imported-archive": 23,
-      "working-source": 1079
+      "working-source": 1082
     },
-    "working_named_theorem_lemma_occurrences": 35431,
-    "working_explicit_named_declaration_occurrences": 52832,
+    "working_named_theorem_lemma_occurrences": 35528,
+    "working_explicit_named_declaration_occurrences": 53003,
     "working_groups": {
       "abstraction": 45,
-      "becoming-core": 432,
-      "becoming-periphery": 25,
+      "becoming-core": 434,
+      "becoming-periphery": 26,
       "becoming-ring": 18,
       "concern": 15,
       "core": 149,
@@ -9332,7 +9332,7 @@
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming.lean",
-      "sha256": "19b92269103f299e6a61e5c6f38343af25339a5a8e642ceeec51771a4bf952ed",
+      "sha256": "c96457a2b1b016f930023d8648e68b8a0140ce7214cf731f1be73d114dbc26d8",
       "role": "working-source",
       "group": "becoming-core",
       "receipt_layer": "core",
@@ -11102,6 +11102,33 @@
         "theories/becoming/history/THE-THEORY-OF-BECOMING-2026-10-20.zh.md",
         "theories/becoming/history/THE-THEORY-OF-BECOMING-REFERENCE.md",
         "theories/becoming/history/THE-THEORY-OF-BECOMING.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeBridge.lean",
+      "sha256": "389b2c89760074485e1831503896f324b38f29c55790dbc9f339fc2c051ee6d2",
+      "role": "working-source",
+      "group": "becoming-core",
+      "receipt_layer": "core",
+      "receipt_bytes_match": true,
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/README.md",
+      "direct_documentation_links_from": [
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/README.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean",
+      "sha256": "3d7d70f296185cc55336d79ee13d8cbc09c0ed6ae1507aa4def2aa45d3f562f2",
+      "role": "working-source",
+      "group": "becoming-core",
+      "receipt_layer": "core",
+      "receipt_bytes_match": true,
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/README.md",
+      "direct_documentation_links_from": [
+        "RESULTS.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/README.md"
       ],
       "proof_status": "not_assessed_by_catalogue"
     },
@@ -14187,7 +14214,7 @@
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PremiseWitnesses.lean",
-      "sha256": "6cc0a05747e3ba246f3f93dc37b9f739663c8dd15ec4faba6df636e2d4a60a62",
+      "sha256": "1a4b29e937e1d02ca263e135f53ca7004a52a281263b9c752dbeff534acecaeb",
       "role": "working-source",
       "group": "becoming-core",
       "receipt_layer": "core",
@@ -15333,7 +15360,7 @@
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RoutesToC.lean",
-      "sha256": "3748e7506529d2c74cff9703f0b6abf8a370c80cc2a9f7cc004d77f2538698d1",
+      "sha256": "d41d4a32e4ada34e96399d2d2dd72094b5ed421ad9d54e66636a0b9e49b68455",
       "role": "working-source",
       "group": "becoming-core",
       "receipt_layer": "core",
@@ -15923,7 +15950,7 @@
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Significance.lean",
-      "sha256": "5cb10799ff733ccee911bfdd9a1cda04decd022ffab43a6a26f0b556983b436f",
+      "sha256": "2637850221b39a30ecec7a8b34b76eadf6285c9b39a509e464ec25285453add0",
       "role": "working-source",
       "group": "becoming-core",
       "receipt_layer": "core",
@@ -19683,7 +19710,7 @@
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer.lean",
-      "sha256": "db812d61670d8feda7a608bf891746d7295dff9451d88a5746849bc3e0c54ec0",
+      "sha256": "20718b592c743c64d0d701900602f2cbf110e5485a91aac2e8fa015f90b739e8",
       "role": "working-source",
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
@@ -19697,6 +19724,15 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean",
       "sha256": "b8f2a6cf12a56963f8ed2bfe303f35ee1e1708ba70735fe495a8fd7b6e35902c",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/EvaluativeFirewallBridge.lean",
+      "sha256": "bcf131da6e22bb8e9deb6aed09c667d6bd7093efc57a2c02b6b039d24c2ce1ef",
       "role": "working-source",
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
@@ -84869,468 +84905,6 @@
       },
       "print_axioms_commands": 0
     },
-    "19b92269103f299e6a61e5c6f38343af25339a5a8e642ceeec51771a4bf952ed": {
-      "byte_size": 492270,
-      "line_count": 5492,
-      "imports": [
-        "Becoming.Grammar",
-        "Becoming.GrammarReadings",
-        "Becoming.GrammarMap",
-        "Becoming.GrammarTesting",
-        "Becoming.GrammarCandidates",
-        "Becoming.MapInstances",
-        "Becoming.MapRegions",
-        "Becoming.GrammarLaws",
-        "Becoming.GrammarConditionals",
-        "Becoming.CommonResponse",
-        "Becoming.GrammarTransport",
-        "Becoming.ShownOrder",
-        "Becoming.World",
-        "Becoming.Witnesses",
-        "Becoming.Frame",
-        "Becoming.Laws",
-        "Becoming.Labelled",
-        "Becoming.Inquiry",
-        "Becoming.Derivation",
-        "Becoming.ClassifiedBeliefProcesses",
-        "Becoming.MoveOutcomeProcesses",
-        "Becoming.Recurrence",
-        "Becoming.Diagonal",
-        "Becoming.Context",
-        "Becoming.ContextArrivalTraces",
-        "Becoming.Quantum",
-        "Becoming.Renewal",
-        "Becoming.Dependence",
-        "Becoming.Restoration",
-        "Becoming.Horizon",
-        "Becoming.Joint",
-        "Becoming.Experiment",
-        "Becoming.Mechanism",
-        "Becoming.Unfolding",
-        "Becoming.LawAlongRun",
-        "Becoming.Irreversibility",
-        "Becoming.Histories",
-        "Becoming.Branching",
-        "Becoming.Listing",
-        "Becoming.Stuttering",
-        "Becoming.Reordering",
-        "Becoming.IdleRemoval",
-        "Becoming.OrderNormal",
-        "Becoming.OneStep",
-        "Becoming.Weighted",
-        "Becoming.Transmission",
-        "Becoming.Succession",
-        "Becoming.Attraction",
-        "Becoming.Substitution",
-        "Becoming.Arising",
-        "Becoming.Flow",
-        "Becoming.Stock",
-        "Becoming.Change",
-        "Becoming.Population",
-        "Becoming.Identity",
-        "Becoming.Persistence",
-        "Becoming.ContinuedClasses",
-        "Becoming.WorldRepresentation",
-        "Becoming.Wholes",
-        "Becoming.Dissipation",
-        "Becoming.Locality",
-        "Becoming.Seeking",
-        "Becoming.Roles",
-        "Becoming.LabelledRoles",
-        "Becoming.Reserve",
-        "Becoming.Evolution",
-        "Becoming.Capture",
-        "Becoming.SelectionTerm",
-        "Becoming.Reproduction",
-        "Becoming.SelectionLevels",
-        "Becoming.GroupEnding",
-        "Becoming.RootForms",
-        "Becoming.Founding",
-        "Becoming.Drift",
-        "Becoming.Space",
-        "Becoming.Premises",
-        "Becoming.Sampling",
-        "Becoming.Tower",
-        "Becoming.Openness",
-        "Becoming.Decidedness",
-        "Becoming.Refinement",
-        "Becoming.PredicateIteration",
-        "Becoming.RisingIteration",
-        "Becoming.CensusTable",
-        "Becoming.Counting",
-        "Becoming.Standing",
-        "Becoming.Resolution",
-        "Becoming.Amounts",
-        "Becoming.LeastLoss",
-        "Becoming.WholeAmounts",
-        "Becoming.InAmounts",
-        "Becoming.Entropy",
-        "Becoming.SelectionPace",
-        "Becoming.Units",
-        "Becoming.Imbalance",
-        "Becoming.Continuity",
-        "Becoming.Continuation",
-        "Becoming.RenewalFlow",
-        "Becoming.Admission",
-        "Becoming.Exclusion",
-        "Becoming.Exhaustion",
-        "Becoming.Regions",
-        "Becoming.EventualWidening",
-        "Becoming.EventualWideningInstances",
-        "Becoming.ComparingCourses",
-        "Becoming.ReachableRanges",
-        "Becoming.HeldPossible",
-        "Becoming.Tasks",
-        "Becoming.CausalGrowth",
-        "Becoming.Presence",
-        "Becoming.ReorderingGrowth",
-        "Becoming.FreeEnergyGuarantees",
-        "Becoming.Blanket",
-        "Becoming.BlanketWeights",
-        "Becoming.BlanketCouplings",
-        "Becoming.LumpedSeeking",
-        "Becoming.FreeEnergyCounting",
-        "Becoming.ModelStatements",
-        "Becoming.Growth",
-        "Becoming.Retaining",
-        "Becoming.OwnWidening",
-        "Becoming.Clearing",
-        "Becoming.Extension",
-        "Becoming.Metaethics",
-        "Becoming.Lifting",
-        "Becoming.Ranking",
-        "Becoming.ActiveReading",
-        "Becoming.LossMatching",
-        "Becoming.StrictTransport",
-        "Becoming.MatchedCourses",
-        "Becoming.Correspondence",
-        "Becoming.Descent",
-        "Becoming.Standpoints",
-        "Becoming.Significance",
-        "Becoming.ValuationFrames",
-        "Becoming.RelativePosition",
-        "Becoming.PositionTerms",
-        "Becoming.Interdependence",
-        "Becoming.Feeding",
-        "Becoming.Feedback",
-        "Becoming.BoundedSignificance",
-        "Becoming.Cuts",
-        "Becoming.EdgeClosure",
-        "Becoming.SeedReach",
-        "Becoming.ScopedReach",
-        "Becoming.Boundaries",
-        "Becoming.ConveyanceBoundaries",
-        "Becoming.BalanceRegions",
-        "Becoming.Weightings",
-        "Becoming.Relevance",
-        "Becoming.Testing",
-        "Becoming.Runaway",
-        "Becoming.Response",
-        "Becoming.TimedResponse",
-        "Becoming.Latency",
-        "Becoming.Centers",
-        "Becoming.Counterfactual",
-        "Becoming.Regrouping",
-        "Becoming.Selection",
-        "Becoming.Learning",
-        "Becoming.Unread",
-        "Becoming.Cascade",
-        "Becoming.ReachedCascade",
-        "Becoming.RevisionRoutes",
-        "Becoming.ReadStages",
-        "Becoming.PropositionIdentity",
-        "Becoming.Hexagrams",
-        "Becoming.HexagramPlaces",
-        "Becoming.HexagramLaws",
-        "Becoming.HexagramSites",
-        "Becoming.HexagramSequences",
-        "Becoming.Withholding",
-        "Becoming.LoopReturn",
-        "Becoming.Pace",
-        "Becoming.RuleCapture",
-        "Becoming.ClosedCapture",
-        "Becoming.RuleShaping",
-        "Becoming.ChoiceCountCapture",
-        "Becoming.DrawnShaping",
-        "Becoming.DrawnReplacement",
-        "Becoming.ReadInTime",
-        "Becoming.PoolFromCourse",
-        "Becoming.PatternPassing",
-        "Becoming.JointKeeping",
-        "Becoming.KeepableStep",
-        "Becoming.Undecided",
-        "Becoming.Junctures",
-        "Becoming.Commuting",
-        "Becoming.WeightedCommuting",
-        "Becoming.HexagramCommuting",
-        "Becoming.Tolerance",
-        "Becoming.Revision",
-        "Becoming.Contacts",
-        "Becoming.RegroupingSelection",
-        "Becoming.ReferencePlan",
-        "Becoming.ContinuingRevision",
-        "Becoming.Description",
-        "Becoming.Identification",
-        "Becoming.Learnable",
-        "Becoming.Assurance",
-        "Becoming.AssurancePlans",
-        "Becoming.Integers",
-        "Becoming.Segmentation",
-        "Becoming.Readout",
-        "Becoming.Dephasing",
-        "Becoming.ProjectedLaws",
-        "Becoming.JointPhase",
-        "Becoming.SummaryFutures",
-        "Becoming.Gated",
-        "Becoming.Viability",
-        "Becoming.Keeping",
-        "Becoming.ReflexivePrediction",
-        "Becoming.Prelude",
-        "Becoming.CoreHelpers",
-        "Becoming.Ideals",
-        "Becoming.ContingentPlans",
-        "Becoming.Actuation",
-        "Becoming.TreeSearch",
-        "Becoming.Dispatch",
-        "Becoming.FaultEnvelopes",
-        "Becoming.Transactions",
-        "Becoming.Reconfiguration",
-        "Becoming.PooledEnvelopes",
-        "Becoming.WitnessRefinement",
-        "Becoming.WitnessRefinementRuns",
-        "Becoming.ChanceFloors",
-        "Becoming.IntegerOrder",
-        "Becoming.Acceptance",
-        "Becoming.GuardHorizon",
-        "Becoming.OpenedCorrection",
-        "Becoming.Countdown",
-        "Becoming.Lasting",
-        "Becoming.Copying",
-        "Becoming.Retrodiction",
-        "Becoming.CrossSituational",
-        "Becoming.Likeness",
-        "Becoming.Distinguishing",
-        "Becoming.JointPlans",
-        "Becoming.Composition",
-        "Becoming.Joining",
-        "Becoming.Granularity",
-        "Becoming.HistoryLanguages",
-        "Becoming.HistoryIdeals",
-        "Becoming.HistoryIdealsTraces",
-        "Becoming.Verification",
-        "Becoming.Coverage",
-        "Becoming.Presentations",
-        "Becoming.Carriers",
-        "Becoming.BranchingCorrespondence",
-        "Becoming.JointCorrespondence",
-        "Becoming.ListFootprints",
-        "Becoming.Fragments",
-        "Becoming.LocalUnits",
-        "Becoming.JoiningContexts",
-        "Becoming.JoiningCodes",
-        "Becoming.JoiningRoles",
-        "Becoming.Postponement",
-        "Becoming.Novelty",
-        "Becoming.Reading",
-        "Becoming.PlaceTransitionNets",
-        "Becoming.SharedCodes",
-        "Becoming.CountedCodes",
-        "Becoming.ExchangePremises",
-        "Becoming.OverExchange",
-        "Becoming.Readings",
-        "Becoming.MoveFormation",
-        "Becoming.Sensitivity",
-        "Becoming.Tail",
-        "Becoming.Courses",
-        "Becoming.Parting",
-        "Becoming.Onward",
-        "Becoming.Typicality",
-        "Becoming.ConditionalWeights",
-        "Becoming.Situations",
-        "Becoming.Propagation",
-        "Becoming.Regulation",
-        "Becoming.ReadingSchedule",
-        "Becoming.BandRest",
-        "Becoming.RegimeMargin",
-        "Becoming.RunTurns",
-        "Becoming.DrawHistory",
-        "Becoming.RoomNet",
-        "Becoming.RoomRuns",
-        "Becoming.ReaderRebuilding",
-        "Becoming.RuleRebuilding",
-        "Becoming.ListingRefutations",
-        "Becoming.Loops",
-        "Becoming.Remainder",
-        "Becoming.Routes",
-        "Becoming.Closing",
-        "Becoming.Thresholds",
-        "Becoming.Observation",
-        "Becoming.Frequency",
-        "Becoming.MutualDependence",
-        "Becoming.Gain",
-        "Becoming.KeepingWidening",
-        "Becoming.SelectionShift",
-        "Becoming.LineageRegions",
-        "Becoming.LineageRegimes",
-        "Becoming.LineageDrawdown",
-        "Becoming.WideningOnTheMap",
-        "Becoming.Gluing",
-        "Becoming.Runs",
-        "Becoming.CourseWorlds",
-        "Becoming.LearnableRuns",
-        "Becoming.PartialReadout",
-        "Becoming.CodeAcquisition",
-        "Becoming.RouteFormation",
-        "Becoming.ResponseLearning",
-        "Becoming.LearnedGrouping",
-        "Becoming.ParityReadings",
-        "Becoming.FinerTraces",
-        "Becoming.HistorySums",
-        "Becoming.FormedLoops",
-        "Becoming.AttractionRuns",
-        "Becoming.ContactCourses",
-        "Becoming.ContextualRuns",
-        "Becoming.ContinuingRuns",
-        "Becoming.CopyCourses",
-        "Becoming.CounterfactualRuns",
-        "Becoming.CouplingTraces",
-        "Becoming.CourseRoles",
-        "Becoming.HorizonWebs",
-        "Becoming.IdentificationRuns",
-        "Becoming.LastingRuns",
-        "Becoming.LearningRuns",
-        "Becoming.ListedWebs",
-        "Becoming.ReferencePlanTraces",
-        "Becoming.RouteTraces",
-        "Becoming.SeekingRuns",
-        "Becoming.SelectionRuns",
-        "Becoming.SensitivityWebs",
-        "Becoming.SituationTraces",
-        "Becoming.StrengthFlows",
-        "Becoming.TypicalRuns",
-        "Becoming.WeightedTraces",
-        "Becoming.LevelCoupling",
-        "Becoming.Interleavings",
-        "Becoming.CensusCounts",
-        "Becoming.CensusBinding",
-        "Becoming.Unrolling",
-        "Becoming.Labels",
-        "Becoming.Enough",
-        "Becoming.Settling",
-        "Becoming.LastChange",
-        "Becoming.LimitVerification",
-        "Becoming.SelectionGap",
-        "Becoming.SelectionReach",
-        "Becoming.UnitMatchings",
-        "Becoming.UnreadStandings",
-        "Becoming.DrawnBeyond",
-        "Becoming.WindowedWaiting",
-        "Becoming.PairSelection",
-        "Becoming.PairFlow",
-        "Becoming.PairChance",
-        "Becoming.JointDraw",
-        "Becoming.Optimum",
-        "Becoming.OptimumSeason",
-        "Becoming.CoupledDrawers",
-        "Becoming.SetPointOptimum",
-        "Becoming.SelectionPool",
-        "Becoming.SampledSelection",
-        "Becoming.PoolResponse",
-        "Becoming.Training",
-        "Becoming.PoolCourse",
-        "Becoming.Rejoining",
-        "Becoming.Lexical",
-        "Becoming.Frontier",
-        "Becoming.FrontierFrames",
-        "Becoming.FrontierWorlds",
-        "Becoming.Direction",
-        "Becoming.ScoreRepresentation",
-        "Becoming.Alternatives",
-        "Becoming.Bundles",
-        "Becoming.ActivationCapacity",
-        "Becoming.Narrowing",
-        "Becoming.NarrowingRuns",
-        "Becoming.ReadingLoop",
-        "Becoming.RevisionPlans",
-        "Becoming.HeldForReading",
-        "Becoming.ListingValuation",
-        "Becoming.SecuredContent",
-        "Becoming.ProfileReach",
-        "Becoming.RenewalBound",
-        "Becoming.Handoff",
-        "Becoming.RuleHandoff",
-        "Becoming.GrammarCourse",
-        "Becoming.GrammarRegularity",
-        "Becoming.ProcessRepresentation",
-        "Becoming.GrammarScope",
-        "Becoming.GrammarCases",
-        "Becoming.GrammarCrossing",
-        "Becoming.PremiseWitnesses",
-        "Becoming.PremisesTogether",
-        "Becoming.GrammarPath",
-        "Becoming.GuardedStep",
-        "Becoming.RoutesToC",
-        "Becoming.FlowCenters",
-        "Becoming.PersistingChoices",
-        "Becoming.BeyondCoupling",
-        "Becoming.OwnClass",
-        "Becoming.ConditionInTime",
-        "Becoming.ReadingsPersist",
-        "Becoming.FromTheDynamics",
-        "Becoming.ReadOffInTime",
-        "Becoming.TurningInTime",
-        "Becoming.LevelAlone",
-        "Becoming.WayUnderARule",
-        "Becoming.LineOnAStock",
-        "Becoming.WayOfUnits",
-        "Becoming.LineOnAStockCases",
-        "Becoming.ReadingsSpread",
-        "Becoming.SignificanceStatements",
-        "Becoming.AdaptiveLoops",
-        "Becoming.PacedStock",
-        "Becoming.MultiScaleViability",
-        "Becoming.OpenComposition",
-        "Becoming.PolyComposition",
-        "Becoming.CausalAbstraction",
-        "Becoming.ActiveInquiryLoop",
-        "Becoming.TransformativeViability",
-        "Becoming.StockFlowBridge",
-        "Becoming.EndogenousTurning",
-        "Becoming.UnifiedDrawdown",
-        "Becoming.EvolutionaryDrawdown",
-        "Becoming.ScopeDynamics",
-        "Becoming.EndogenousOrder",
-        "Becoming.AlignmentSpine",
-        "Becoming.MasterSpine",
-        "Becoming.RelSpan",
-        "Becoming.OplaxHistory",
-        "Becoming.DoubleKernel",
-        "Becoming.EndogenousEmergence",
-        "Becoming.EndogenousDetectionRace",
-        "Becoming.OpenEndedComposition",
-        "Becoming.PremiseRecognition",
-        "Becoming.PerformativeRecognition",
-        "Becoming.CausalConeDownstream",
-        "Becoming.HandoffOptionEntry",
-        "Becoming.SeamLoop",
-        "Becoming.SeamLoopSwitchoverBridge",
-        "Becoming.EndogenousHeadroomDP",
-        "Becoming.PulseSiteCapDiscovery",
-        "Becoming.AffectedPartyVerification",
-        "Becoming.DynamicSiteCapDiscovery",
-        "Becoming.DownstreamConcernAndMediatedReturn"
-      ],
-      "declarations": [],
-      "declaration_counts": {},
-      "textual_markers": {
-        "sorry": [],
-        "admit": [],
-        "axiom": [],
-        "native_decide": [],
-        "unsafe": []
-      },
-      "print_axioms_commands": 0
-    },
     "19fb83f15306388261186c604778325049a6694dfaff2a9ce70da97f32768cac": {
       "byte_size": 3377,
       "line_count": 79,
@@ -85838,6 +85412,264 @@
         "unsafe": []
       },
       "print_axioms_commands": 4
+    },
+    "1a4b29e937e1d02ca263e135f53ca7004a52a281263b9c752dbeff534acecaeb": {
+      "byte_size": 45773,
+      "line_count": 708,
+      "imports": [
+        "Becoming.GrammarCases",
+        "Becoming.Lifting",
+        "Becoming.EventualWideningInstances",
+        "Becoming.EvaluativeIndependence"
+      ],
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "other_center_outside",
+          "qualified_name_hint": "Becoming.TwoLines.other_center_outside",
+          "line": 123
+        },
+        {
+          "kind": "theorem",
+          "name": "first_member_outside",
+          "qualified_name_hint": "Becoming.ThirdThing.first_member_outside",
+          "line": 133
+        },
+        {
+          "kind": "theorem",
+          "name": "«续无外随网»",
+          "qualified_name_hint": "Becoming.«续无外随网»",
+          "line": 141
+        },
+        {
+          "kind": "theorem",
+          "name": "«族无外随网»",
+          "qualified_name_hint": "Becoming.«族无外随网»",
+          "line": 147
+        },
+        {
+          "kind": "def",
+          "name": "ReadsNoOrder",
+          "qualified_name_hint": "Becoming.ReadsNoOrder",
+          "line": 159
+        },
+        {
+          "kind": "theorem",
+          "name": "ReadsNoOrder.not_entails",
+          "qualified_name_hint": "Becoming.ReadsNoOrder.not_entails",
+          "line": 166
+        },
+        {
+          "kind": "theorem",
+          "name": "met_and_failed",
+          "qualified_name_hint": "Becoming.LiftModel.met_and_failed",
+          "line": 181
+        },
+        {
+          "kind": "def",
+          "name": "WidensByOne",
+          "qualified_name_hint": "Becoming.Weighting.WidensByOne",
+          "line": 194
+        },
+        {
+          "kind": "theorem",
+          "name": "reach_of_beyond",
+          "qualified_name_hint": "Becoming.Weighting.reach_of_beyond",
+          "line": 203
+        },
+        {
+          "kind": "theorem",
+          "name": "widensOn_iff_reach",
+          "qualified_name_hint": "Becoming.Weighting.widensOn_iff_reach",
+          "line": 260
+        },
+        {
+          "kind": "theorem",
+          "name": "increasing_iff_by_one",
+          "qualified_name_hint": "Becoming.Weighting.increasing_iff_by_one",
+          "line": 276
+        },
+        {
+          "kind": "theorem",
+          "name": "exists_increasingInOwn_not_increasing",
+          "qualified_name_hint": "Becoming.Weighting.exists_increasingInOwn_not_increasing",
+          "line": 304
+        },
+        {
+          "kind": "theorem",
+          "name": "increasingInOwn_iff_increasing_iff_marks",
+          "qualified_name_hint": "Becoming.Weighting.increasingInOwn_iff_increasing_iff_marks",
+          "line": 321
+        },
+        {
+          "kind": "theorem",
+          "name": "increasingInOwn_iff_increasing_iff_all",
+          "qualified_name_hint": "Becoming.Weighting.increasingInOwn_iff_increasing_iff_all",
+          "line": 339
+        },
+        {
+          "kind": "theorem",
+          "name": "increasingInOwn_iff_increasing_of_noOutside",
+          "qualified_name_hint": "Becoming.Weighting.increasingInOwn_iff_increasing_of_noOutside",
+          "line": 358
+        },
+        {
+          "kind": "theorem",
+          "name": "exists_increasingInOwn_not_increasing_of_outside",
+          "qualified_name_hint": "Becoming.Weighting.exists_increasingInOwn_not_increasing_of_outside",
+          "line": 369
+        },
+        {
+          "kind": "theorem",
+          "name": "increasingInOwn_iff_increasing_iff_noOutside",
+          "qualified_name_hint": "Becoming.Weighting.increasingInOwn_iff_increasing_iff_noOutside",
+          "line": 384
+        },
+        {
+          "kind": "theorem",
+          "name": "increasingInOwn_iff_increasing_iff_unrestricted",
+          "qualified_name_hint": "Becoming.Weighting.increasingInOwn_iff_increasing_iff_unrestricted",
+          "line": 402
+        },
+        {
+          "kind": "theorem",
+          "name": "increasingInOwn_iff_increasing_of_unrestricted",
+          "qualified_name_hint": "Becoming.Weighting.increasingInOwn_iff_increasing_of_unrestricted",
+          "line": 415
+        },
+        {
+          "kind": "theorem",
+          "name": "Web.admits_need",
+          "qualified_name_hint": "Becoming.Web.admits_need",
+          "line": 434
+        },
+        {
+          "kind": "theorem",
+          "name": "Web.admits_nothing_from_of_listed",
+          "qualified_name_hint": "Becoming.Web.admits_nothing_from_of_listed",
+          "line": 441
+        },
+        {
+          "kind": "theorem",
+          "name": "Web.not_listsAdmitted_every",
+          "qualified_name_hint": "Becoming.Web.not_listsAdmitted_every",
+          "line": 449
+        },
+        {
+          "kind": "theorem",
+          "name": "Web.no_extension_of_listsAdmitted_every",
+          "qualified_name_hint": "Becoming.Web.no_extension_of_listsAdmitted_every",
+          "line": 459
+        },
+        {
+          "kind": "theorem",
+          "name": "Web.extension_ranked_of_increasing",
+          "qualified_name_hint": "Becoming.Web.extension_ranked_of_increasing",
+          "line": 473
+        },
+        {
+          "kind": "theorem",
+          "name": "Web.extension_ownWidens",
+          "qualified_name_hint": "Becoming.Web.extension_ownWidens",
+          "line": 488
+        },
+        {
+          "kind": "theorem",
+          "name": "Web.extension_ranked_of_increasingInOwnOn",
+          "qualified_name_hint": "Becoming.Web.extension_ranked_of_increasingInOwnOn",
+          "line": 509
+        },
+        {
+          "kind": "theorem",
+          "name": "Web.extension_ranked_of_increasingInOwn",
+          "qualified_name_hint": "Becoming.Web.extension_ranked_of_increasingInOwn",
+          "line": 534
+        },
+        {
+          "kind": "theorem",
+          "name": "first_line_reaches_both",
+          "qualified_name_hint": "Becoming.TwoLines.first_line_reaches_both",
+          "line": 554
+        },
+        {
+          "kind": "theorem",
+          "name": "first_line_reach_iff",
+          "qualified_name_hint": "Becoming.TwoLines.first_line_reach_iff",
+          "line": 570
+        },
+        {
+          "kind": "theorem",
+          "name": "converse_no_outside",
+          "qualified_name_hint": "Becoming.LineOfDescent.Last.converse_no_outside",
+          "line": 587
+        },
+        {
+          "kind": "theorem",
+          "name": "step_member_le",
+          "qualified_name_hint": "Becoming.LineOfDescent.Endless.step_member_le",
+          "line": 603
+        },
+        {
+          "kind": "theorem",
+          "name": "converse_line_le",
+          "qualified_name_hint": "Becoming.LineOfDescent.Endless.converse_line_le",
+          "line": 609
+        },
+        {
+          "kind": "theorem",
+          "name": "converse_later_outside",
+          "qualified_name_hint": "Becoming.LineOfDescent.Endless.converse_later_outside",
+          "line": 617
+        },
+        {
+          "kind": "theorem",
+          "name": "line_member_le",
+          "qualified_name_hint": "Becoming.LineOfDescent.Endless.line_member_le",
+          "line": 623
+        },
+        {
+          "kind": "theorem",
+          "name": "later_outside",
+          "qualified_name_hint": "Becoming.LineOfDescent.Endless.later_outside",
+          "line": 631
+        },
+        {
+          "kind": "theorem",
+          "name": "converse_outside",
+          "qualified_name_hint": "Becoming.LineOfDescent.Endless.converse_outside",
+          "line": 640
+        },
+        {
+          "kind": "theorem",
+          "name": "«逆缘续无外随网»",
+          "qualified_name_hint": "Becoming.«逆缘续无外随网»",
+          "line": 650
+        },
+        {
+          "kind": "theorem",
+          "name": "increasingInOwn_with_net",
+          "qualified_name_hint": "Becoming.increasingInOwn_with_net",
+          "line": 670
+        },
+        {
+          "kind": "theorem",
+          "name": "increasingInOwn_with_net_converse",
+          "qualified_name_hint": "Becoming.increasingInOwn_with_net_converse",
+          "line": 694
+        }
+      ],
+      "declaration_counts": {
+        "def": 2,
+        "theorem": 37
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
     },
     "1a50f7f842eb8664090c0a9482398d2d725cf5d668d7778ecd882a72a6e7e219": {
       "byte_size": 45849,
@@ -100486,6 +100318,29 @@
         "def": 1,
         "theorem": 3
       },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "20718b592c743c64d0d701900602f2cbf110e5485a91aac2e8fa015f90b739e8": {
+      "byte_size": 929,
+      "line_count": 20,
+      "imports": [
+        "QuantumOperatorLayer.QuantumOperatorBase",
+        "QuantumOperatorLayer.IncompatibleObservables",
+        "QuantumOperatorLayer.SubalgebraBoundary",
+        "QuantumOperatorLayer.BellBlindness",
+        "QuantumOperatorLayer.PetzRecovery",
+        "QuantumOperatorLayer.QuantumCommutativeBridge",
+        "QuantumOperatorLayer.EvaluativeFirewallBridge"
+      ],
+      "declarations": [],
+      "declaration_counts": {},
       "textual_markers": {
         "sorry": [],
         "admit": [],
@@ -117459,6 +117314,251 @@
       ],
       "declaration_counts": {
         "def": 11
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "2637850221b39a30ecec7a8b34b76eadf6285c9b39a509e464ec25285453add0": {
+      "byte_size": 37169,
+      "line_count": 540,
+      "imports": [
+        "Becoming.Clearing",
+        "Becoming.Metaethics",
+        "Becoming.EvaluativeIndependence"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "Unrestricted",
+          "qualified_name_hint": "Becoming.Unrestricted",
+          "line": 183
+        },
+        {
+          "kind": "theorem",
+          "name": "rival_of_outside",
+          "qualified_name_hint": "Becoming.rival_of_outside",
+          "line": 190
+        },
+        {
+          "kind": "theorem",
+          "name": "bounded_rival",
+          "qualified_name_hint": "Becoming.bounded_rival",
+          "line": 197
+        },
+        {
+          "kind": "def",
+          "name": "boundedInTime",
+          "qualified_name_hint": "Becoming.boundedInTime",
+          "line": 205
+        },
+        {
+          "kind": "theorem",
+          "name": "bounded_in_time_rival",
+          "qualified_name_hint": "Becoming.bounded_in_time_rival",
+          "line": 211
+        },
+        {
+          "kind": "def",
+          "name": "Rival",
+          "qualified_name_hint": "Becoming.Rival",
+          "line": 222
+        },
+        {
+          "kind": "theorem",
+          "name": "rival_iff_lacks",
+          "qualified_name_hint": "Becoming.rival_iff_lacks",
+          "line": 228
+        },
+        {
+          "kind": "theorem",
+          "name": "bounded_is_rival",
+          "qualified_name_hint": "Becoming.bounded_is_rival",
+          "line": 234
+        },
+        {
+          "kind": "theorem",
+          "name": "Unrestricted.not_rival",
+          "qualified_name_hint": "Becoming.Unrestricted.not_rival",
+          "line": 240
+        },
+        {
+          "kind": "theorem",
+          "name": "not_rival_iff",
+          "qualified_name_hint": "Becoming.not_rival_iff",
+          "line": 246
+        },
+        {
+          "kind": "theorem",
+          "name": "excludes_rivals_iff",
+          "qualified_name_hint": "Becoming.excludes_rivals_iff",
+          "line": 252
+        },
+        {
+          "kind": "theorem",
+          "name": "unrestricted_iff_not_rival",
+          "qualified_name_hint": "Becoming.unrestricted_iff_not_rival",
+          "line": 266
+        },
+        {
+          "kind": "theorem",
+          "name": "not_rival_unrestricted_iff_stable",
+          "qualified_name_hint": "Becoming.not_rival_unrestricted_iff_stable",
+          "line": 274
+        },
+        {
+          "kind": "def",
+          "name": "ReadsOnlyDynamics",
+          "qualified_name_hint": "Becoming.ReadsOnlyDynamics",
+          "line": 283
+        },
+        {
+          "kind": "theorem",
+          "name": "readsOnlyDynamics_of",
+          "qualified_name_hint": "Becoming.readsOnlyDynamics_of",
+          "line": 287
+        },
+        {
+          "kind": "theorem",
+          "name": "ReadsOnlyDynamics.admits_rival",
+          "qualified_name_hint": "Becoming.ReadsOnlyDynamics.admits_rival",
+          "line": 294
+        },
+        {
+          "kind": "theorem",
+          "name": "ReadsOnlyDynamics.not_entails",
+          "qualified_name_hint": "Becoming.ReadsOnlyDynamics.not_entails",
+          "line": 303
+        },
+        {
+          "kind": "theorem",
+          "name": "dynamicsLaw_admits_rival",
+          "qualified_name_hint": "Becoming.dynamicsLaw_admits_rival",
+          "line": 309
+        },
+        {
+          "kind": "theorem",
+          "name": "dynamicsLaw_not_entails",
+          "qualified_name_hint": "Becoming.dynamicsLaw_not_entails",
+          "line": 315
+        },
+        {
+          "kind": "theorem",
+          "name": "dynamicsLaw_cannot_entail_unrestricted",
+          "qualified_name_hint": "Becoming.dynamicsLaw_cannot_entail_unrestricted",
+          "line": 321
+        },
+        {
+          "kind": "theorem",
+          "name": "retains_iff_includes",
+          "qualified_name_hint": "Becoming.Web.retains_iff_includes",
+          "line": 333
+        },
+        {
+          "kind": "theorem",
+          "name": "adds_iff_exceeds",
+          "qualified_name_hint": "Becoming.Web.adds_iff_exceeds",
+          "line": 338
+        },
+        {
+          "kind": "theorem",
+          "name": "retains_agree",
+          "qualified_name_hint": "Becoming.Web.retains_agree",
+          "line": 343
+        },
+        {
+          "kind": "theorem",
+          "name": "widens_iff_retains_adds",
+          "qualified_name_hint": "Becoming.Web.widens_iff_retains_adds",
+          "line": 349
+        },
+        {
+          "kind": "theorem",
+          "name": "keeps_iff_retains",
+          "qualified_name_hint": "Becoming.Web.keeps_iff_retains",
+          "line": 357
+        },
+        {
+          "kind": "theorem",
+          "name": "mixed_iff_adds",
+          "qualified_name_hint": "Becoming.Web.mixed_iff_adds",
+          "line": 366
+        },
+        {
+          "kind": "theorem",
+          "name": "Retains.within",
+          "qualified_name_hint": "Becoming.Web.Retains.within",
+          "line": 374
+        },
+        {
+          "kind": "theorem",
+          "name": "UnderminingOn.not_retains_unrestricted",
+          "qualified_name_hint": "Becoming.Web.UnderminingOn.not_retains_unrestricted",
+          "line": 380
+        },
+        {
+          "kind": "theorem",
+          "name": "Valuation.premises_of_unrestricted",
+          "qualified_name_hint": "Becoming.Valuation.premises_of_unrestricted",
+          "line": 396
+        },
+        {
+          "kind": "theorem",
+          "name": "Web.significant_of_unrestricted",
+          "qualified_name_hint": "Becoming.Web.significant_of_unrestricted",
+          "line": 407
+        },
+        {
+          "kind": "theorem",
+          "name": "Web.significance_undetermined",
+          "qualified_name_hint": "Becoming.Web.significance_undetermined",
+          "line": 418
+        },
+        {
+          "kind": "theorem",
+          "name": "clearer_loses_dweller",
+          "qualified_name_hint": "Becoming.Clearing.clearer_loses_dweller",
+          "line": 435
+        },
+        {
+          "kind": "theorem",
+          "name": "admits_early",
+          "qualified_name_hint": "Becoming.Clearing.admits_early",
+          "line": 447
+        },
+        {
+          "kind": "theorem",
+          "name": "time_bounded_permits",
+          "qualified_name_hint": "Becoming.Clearing.time_bounded_permits",
+          "line": 462
+        },
+        {
+          "kind": "theorem",
+          "name": "unordered",
+          "qualified_name_hint": "Becoming.Transfer.unordered",
+          "line": 473
+        },
+        {
+          "kind": "theorem",
+          "name": "retains_adds",
+          "qualified_name_hint": "Becoming.Restoring.Inflow.retains_adds",
+          "line": 489
+        },
+        {
+          "kind": "theorem",
+          "name": "not_undermining_yet_loses",
+          "qualified_name_hint": "Becoming.Preemption.not_undermining_yet_loses",
+          "line": 507
+        }
+      ],
+      "declaration_counts": {
+        "def": 4,
+        "theorem": 33
       },
       "textual_markers": {
         "sorry": [],
@@ -149922,694 +150022,6 @@
       },
       "print_axioms_commands": 0
     },
-    "3748e7506529d2c74cff9703f0b6abf8a370c80cc2a9f7cc004d77f2538698d1": {
-      "byte_size": 56063,
-      "line_count": 961,
-      "imports": [
-        "Becoming.PremiseWitnesses",
-        "Becoming.GrammarPath"
-      ],
-      "declarations": [
-        {
-          "kind": "theorem",
-          "name": "ReadsNoOrder.implies_comparison",
-          "qualified_name_hint": "Becoming.ReadsNoOrder.implies_comparison",
-          "line": 164
-        },
-        {
-          "kind": "theorem",
-          "name": "ReadsNoOrder.not_strictly_weaker",
-          "qualified_name_hint": "Becoming.ReadsNoOrder.not_strictly_weaker",
-          "line": 174
-        },
-        {
-          "kind": "theorem",
-          "name": "ReadsNoOrder.iff_of_weaker",
-          "qualified_name_hint": "Becoming.ReadsNoOrder.iff_of_weaker",
-          "line": 184
-        },
-        {
-          "kind": "def",
-          "name": "listingFrame",
-          "qualified_name_hint": "Becoming.Weighting.listingFrame",
-          "line": 202
-        },
-        {
-          "kind": "theorem",
-          "name": "extension_listingFrame_iff",
-          "qualified_name_hint": "Becoming.Weighting.extension_listingFrame_iff",
-          "line": 206
-        },
-        {
-          "kind": "theorem",
-          "name": "comparison_listingFrame_iff",
-          "qualified_name_hint": "Becoming.Weighting.comparison_listingFrame_iff",
-          "line": 219
-        },
-        {
-          "kind": "theorem",
-          "name": "increasingInOwn_iff_comparison",
-          "qualified_name_hint": "Becoming.Weighting.increasingInOwn_iff_comparison",
-          "line": 228
-        },
-        {
-          "kind": "def",
-          "name": "higher",
-          "qualified_name_hint": "Becoming.Weighting.higher",
-          "line": 244
-        },
-        {
-          "kind": "theorem",
-          "name": "le_higher_left",
-          "qualified_name_hint": "Becoming.Weighting.le_higher_left",
-          "line": 246
-        },
-        {
-          "kind": "theorem",
-          "name": "le_higher_right",
-          "qualified_name_hint": "Becoming.Weighting.le_higher_right",
-          "line": 252
-        },
-        {
-          "kind": "theorem",
-          "name": "higher_cases",
-          "qualified_name_hint": "Becoming.Weighting.higher_cases",
-          "line": 258
-        },
-        {
-          "kind": "def",
-          "name": "reach",
-          "qualified_name_hint": "Becoming.Weighting.reach",
-          "line": 268
-        },
-        {
-          "kind": "theorem",
-          "name": "refusal_le_reach",
-          "qualified_name_hint": "Becoming.Weighting.refusal_le_reach",
-          "line": 274
-        },
-        {
-          "kind": "theorem",
-          "name": "le_reach",
-          "qualified_name_hint": "Becoming.Weighting.le_reach",
-          "line": 285
-        },
-        {
-          "kind": "theorem",
-          "name": "reach_attained",
-          "qualified_name_hint": "Becoming.Weighting.reach_attained",
-          "line": 301
-        },
-        {
-          "kind": "theorem",
-          "name": "reach_le",
-          "qualified_name_hint": "Becoming.Weighting.reach_le",
-          "line": 322
-        },
-        {
-          "kind": "theorem",
-          "name": "reach_le_of_includes",
-          "qualified_name_hint": "Becoming.Weighting.reach_le_of_includes",
-          "line": 331
-        },
-        {
-          "kind": "theorem",
-          "name": "reach_eq_of_refused",
-          "qualified_name_hint": "Becoming.Weighting.reach_eq_of_refused",
-          "line": 338
-        },
-        {
-          "kind": "def",
-          "name": "outside",
-          "qualified_name_hint": "Becoming.Weighting.outside",
-          "line": 349
-        },
-        {
-          "kind": "theorem",
-          "name": "reach_outside",
-          "qualified_name_hint": "Becoming.Weighting.reach_outside",
-          "line": 351
-        },
-        {
-          "kind": "theorem",
-          "name": "outside_of_not",
-          "qualified_name_hint": "Becoming.Weighting.outside_of_not",
-          "line": 357
-        },
-        {
-          "kind": "theorem",
-          "name": "lt_reach_of_exceeds",
-          "qualified_name_hint": "Becoming.Weighting.lt_reach_of_exceeds",
-          "line": 363
-        },
-        {
-          "kind": "def",
-          "name": "NoneWorseSomeBetter",
-          "qualified_name_hint": "Becoming.Weighting.NoneWorseSomeBetter",
-          "line": 372
-        },
-        {
-          "kind": "theorem",
-          "name": "widens_iff_noneWorseSomeBetter",
-          "qualified_name_hint": "Becoming.Weighting.widens_iff_noneWorseSomeBetter",
-          "line": 379
-        },
-        {
-          "kind": "theorem",
-          "name": "increasing_iff_ranks_noneWorseSomeBetter",
-          "qualified_name_hint": "Becoming.Weighting.increasing_iff_ranks_noneWorseSomeBetter",
-          "line": 403
-        },
-        {
-          "kind": "theorem",
-          "name": "gains_every_widening_iff",
-          "qualified_name_hint": "Becoming.Weighting.gains_every_widening_iff",
-          "line": 412
-        },
-        {
-          "kind": "theorem",
-          "name": "choosers_mixed",
-          "qualified_name_hint": "Becoming.Weighting.choosers_mixed",
-          "line": 451
-        },
-        {
-          "kind": "def",
-          "name": "items",
-          "qualified_name_hint": "Becoming.Weighting.Refusing.items",
-          "line": 461
-        },
-        {
-          "kind": "def",
-          "name": "admitted",
-          "qualified_name_hint": "Becoming.Weighting.Refusing.admitted",
-          "line": 462
-        },
-        {
-          "kind": "def",
-          "name": "nothing",
-          "qualified_name_hint": "Becoming.Weighting.Refusing.nothing",
-          "line": 463
-        },
-        {
-          "kind": "theorem",
-          "name": "widens",
-          "qualified_name_hint": "Becoming.Weighting.Refusing.widens",
-          "line": 465
-        },
-        {
-          "kind": "theorem",
-          "name": "imposed_below",
-          "qualified_name_hint": "Becoming.Weighting.Refusing.imposed_below",
-          "line": 468
-        },
-        {
-          "kind": "theorem",
-          "name": "refused_unchanged",
-          "qualified_name_hint": "Becoming.Weighting.Refusing.refused_unchanged",
-          "line": 471
-        },
-        {
-          "kind": "theorem",
-          "name": "comparison_ranks_wide",
-          "qualified_name_hint": "Becoming.Weighting.Refusing.comparison_ranks_wide",
-          "line": 477
-        },
-        {
-          "kind": "def",
-          "name": "items",
-          "qualified_name_hint": "Becoming.Weighting.AnotherReads.items",
-          "line": 489
-        },
-        {
-          "kind": "def",
-          "name": "narrow",
-          "qualified_name_hint": "Becoming.Weighting.AnotherReads.narrow",
-          "line": 490
-        },
-        {
-          "kind": "def",
-          "name": "wide",
-          "qualified_name_hint": "Becoming.Weighting.AnotherReads.wide",
-          "line": 491
-        },
-        {
-          "kind": "def",
-          "name": "later",
-          "qualified_name_hint": "Becoming.Weighting.AnotherReads.later",
-          "line": 492
-        },
-        {
-          "kind": "def",
-          "name": "present",
-          "qualified_name_hint": "Becoming.Weighting.AnotherReads.present",
-          "line": 493
-        },
-        {
-          "kind": "def",
-          "name": "Takes",
-          "qualified_name_hint": "Becoming.Weighting.AnotherReads.Takes",
-          "line": 496
-        },
-        {
-          "kind": "theorem",
-          "name": "widens",
-          "qualified_name_hint": "Becoming.Weighting.AnotherReads.widens",
-          "line": 499
-        },
-        {
-          "kind": "theorem",
-          "name": "takes_narrow",
-          "qualified_name_hint": "Becoming.Weighting.AnotherReads.takes_narrow",
-          "line": 502
-        },
-        {
-          "kind": "theorem",
-          "name": "takes_wide",
-          "qualified_name_hint": "Becoming.Weighting.AnotherReads.takes_wide",
-          "line": 507
-        },
-        {
-          "kind": "theorem",
-          "name": "chooser_gains",
-          "qualified_name_hint": "Becoming.Weighting.AnotherReads.chooser_gains",
-          "line": 512
-        },
-        {
-          "kind": "theorem",
-          "name": "reading_falls",
-          "qualified_name_hint": "Becoming.Weighting.AnotherReads.reading_falls",
-          "line": 514
-        },
-        {
-          "kind": "theorem",
-          "name": "comparison_ranks_wide",
-          "qualified_name_hint": "Becoming.Weighting.AnotherReads.comparison_ranks_wide",
-          "line": 518
-        },
-        {
-          "kind": "def",
-          "name": "MutualBest",
-          "qualified_name_hint": "Becoming.Weighting.MutualBest",
-          "line": 534
-        },
-        {
-          "kind": "theorem",
-          "name": "not_lowered_of_no_bearing",
-          "qualified_name_hint": "Becoming.Weighting.not_lowered_of_no_bearing",
-          "line": 541
-        },
-        {
-          "kind": "def",
-          "name": "ownScore",
-          "qualified_name_hint": "Becoming.Weighting.Restraint.ownScore",
-          "line": 556
-        },
-        {
-          "kind": "def",
-          "name": "items",
-          "qualified_name_hint": "Becoming.Weighting.Restraint.items",
-          "line": 562
-        },
-        {
-          "kind": "def",
-          "name": "narrow",
-          "qualified_name_hint": "Becoming.Weighting.Restraint.narrow",
-          "line": 563
-        },
-        {
-          "kind": "def",
-          "name": "wide",
-          "qualified_name_hint": "Becoming.Weighting.Restraint.wide",
-          "line": 564
-        },
-        {
-          "kind": "theorem",
-          "name": "widens",
-          "qualified_name_hint": "Becoming.Weighting.Restraint.widens",
-          "line": 566
-        },
-        {
-          "kind": "theorem",
-          "name": "narrow_best",
-          "qualified_name_hint": "Becoming.Weighting.Restraint.narrow_best",
-          "line": 569
-        },
-        {
-          "kind": "theorem",
-          "name": "wide_best_iff",
-          "qualified_name_hint": "Becoming.Weighting.Restraint.wide_best_iff",
-          "line": 578
-        },
-        {
-          "kind": "theorem",
-          "name": "each_falls",
-          "qualified_name_hint": "Becoming.Weighting.Restraint.each_falls",
-          "line": 595
-        },
-        {
-          "kind": "theorem",
-          "name": "comparison_ranks_wide",
-          "qualified_name_hint": "Becoming.Weighting.Restraint.comparison_ranks_wide",
-          "line": 600
-        },
-        {
-          "kind": "def",
-          "name": "ParetoAmong",
-          "qualified_name_hint": "Becoming.Weighting.ParetoAmong",
-          "line": 616
-        },
-        {
-          "kind": "def",
-          "name": "NotBelow",
-          "qualified_name_hint": "Becoming.Weighting.NotBelow",
-          "line": 620
-        },
-        {
-          "kind": "theorem",
-          "name": "every_pareto_iff",
-          "qualified_name_hint": "Becoming.Weighting.every_pareto_iff",
-          "line": 626
-        },
-        {
-          "kind": "theorem",
-          "name": "pareto_increasing_iff_covers",
-          "qualified_name_hint": "Becoming.Weighting.pareto_increasing_iff_covers",
-          "line": 641
-        },
-        {
-          "kind": "theorem",
-          "name": "widens_unmarked",
-          "qualified_name_hint": "Becoming.Weighting.widens_unmarked",
-          "line": 661
-        },
-        {
-          "kind": "theorem",
-          "name": "not_adds_unmarked",
-          "qualified_name_hint": "Becoming.Weighting.not_adds_unmarked",
-          "line": 666
-        },
-        {
-          "kind": "theorem",
-          "name": "exists_selfConcerned_notBelow_not_increasing",
-          "qualified_name_hint": "Becoming.Weighting.exists_selfConcerned_notBelow_not_increasing",
-          "line": 674
-        },
-        {
-          "kind": "def",
-          "name": "RanksNotOwnBelow",
-          "qualified_name_hint": "Becoming.Weighting.RanksNotOwnBelow",
-          "line": 685
-        },
-        {
-          "kind": "theorem",
-          "name": "ranksNotOwnBelow_selfConcerned",
-          "qualified_name_hint": "Becoming.Weighting.ranksNotOwnBelow_selfConcerned",
-          "line": 688
-        },
-        {
-          "kind": "theorem",
-          "name": "notOwnBelow_stops",
-          "qualified_name_hint": "Becoming.Weighting.notOwnBelow_stops",
-          "line": 695
-        },
-        {
-          "kind": "def",
-          "name": "own",
-          "qualified_name_hint": "Becoming.Weighting.EachItsOwn.own",
-          "line": 711
-        },
-        {
-          "kind": "theorem",
-          "name": "covers",
-          "qualified_name_hint": "Becoming.Weighting.EachItsOwn.covers",
-          "line": 713
-        },
-        {
-          "kind": "theorem",
-          "name": "not_total",
-          "qualified_name_hint": "Becoming.Weighting.EachItsOwn.not_total",
-          "line": 716
-        },
-        {
-          "kind": "theorem",
-          "name": "not_increasing",
-          "qualified_name_hint": "Becoming.Weighting.EachItsOwn.not_increasing",
-          "line": 719
-        },
-        {
-          "kind": "theorem",
-          "name": "widening_is_no_weighting",
-          "qualified_name_hint": "Becoming.Weighting.widening_is_no_weighting",
-          "line": 731
-        },
-        {
-          "kind": "def",
-          "name": "StepAlike",
-          "qualified_name_hint": "Becoming.Weighting.StepAlike",
-          "line": 758
-        },
-        {
-          "kind": "theorem",
-          "name": "Increasing.stepAlike",
-          "qualified_name_hint": "Becoming.Weighting.Increasing.stepAlike",
-          "line": 762
-        },
-        {
-          "kind": "theorem",
-          "name": "increasing_iff_one_step",
-          "qualified_name_hint": "Becoming.Weighting.increasing_iff_one_step",
-          "line": 770
-        },
-        {
-          "kind": "def",
-          "name": "ranksLighter",
-          "qualified_name_hint": "Becoming.Weighting.ranksLighter",
-          "line": 780
-        },
-        {
-          "kind": "theorem",
-          "name": "ranksLighter_transitive",
-          "qualified_name_hint": "Becoming.Weighting.ranksLighter_transitive",
-          "line": 783
-        },
-        {
-          "kind": "theorem",
-          "name": "ranksLighter_alike",
-          "qualified_name_hint": "Becoming.Weighting.ranksLighter_alike",
-          "line": 788
-        },
-        {
-          "kind": "theorem",
-          "name": "ranksLighter_reverses",
-          "qualified_name_hint": "Becoming.Weighting.ranksLighter_reverses",
-          "line": 796
-        },
-        {
-          "kind": "def",
-          "name": "ranksOnlyMany",
-          "qualified_name_hint": "Becoming.Weighting.ranksOnlyMany",
-          "line": 801
-        },
-        {
-          "kind": "theorem",
-          "name": "ranksOnlyMany_alike",
-          "qualified_name_hint": "Becoming.Weighting.ranksOnlyMany_alike",
-          "line": 804
-        },
-        {
-          "kind": "theorem",
-          "name": "ranksOnlyMany_transitive",
-          "qualified_name_hint": "Becoming.Weighting.ranksOnlyMany_transitive",
-          "line": 808
-        },
-        {
-          "kind": "def",
-          "name": "items",
-          "qualified_name_hint": "Becoming.Weighting.OnlyMany.items",
-          "line": 826
-        },
-        {
-          "kind": "def",
-          "name": "nothing",
-          "qualified_name_hint": "Becoming.Weighting.OnlyMany.nothing",
-          "line": 827
-        },
-        {
-          "kind": "def",
-          "name": "wide",
-          "qualified_name_hint": "Becoming.Weighting.OnlyMany.wide",
-          "line": 828
-        },
-        {
-          "kind": "theorem",
-          "name": "ranked",
-          "qualified_name_hint": "Becoming.Weighting.OnlyMany.ranked",
-          "line": 831
-        },
-        {
-          "kind": "theorem",
-          "name": "not_increasing",
-          "qualified_name_hint": "Becoming.Weighting.OnlyMany.not_increasing",
-          "line": 839
-        },
-        {
-          "kind": "def",
-          "name": "items",
-          "qualified_name_hint": "Becoming.Weighting.ZeroWeight.items",
-          "line": 851
-        },
-        {
-          "kind": "def",
-          "name": "w",
-          "qualified_name_hint": "Becoming.Weighting.ZeroWeight.w",
-          "line": 852
-        },
-        {
-          "kind": "def",
-          "name": "nothing",
-          "qualified_name_hint": "Becoming.Weighting.ZeroWeight.nothing",
-          "line": 853
-        },
-        {
-          "kind": "theorem",
-          "name": "counted_step",
-          "qualified_name_hint": "Becoming.Weighting.ZeroWeight.counted_step",
-          "line": 855
-        },
-        {
-          "kind": "theorem",
-          "name": "uncounted_step",
-          "qualified_name_hint": "Becoming.Weighting.ZeroWeight.uncounted_step",
-          "line": 858
-        },
-        {
-          "kind": "theorem",
-          "name": "ranks_counted",
-          "qualified_name_hint": "Becoming.Weighting.ZeroWeight.ranks_counted",
-          "line": 864
-        },
-        {
-          "kind": "theorem",
-          "name": "not_ranks_uncounted",
-          "qualified_name_hint": "Becoming.Weighting.ZeroWeight.not_ranks_uncounted",
-          "line": 866
-        },
-        {
-          "kind": "theorem",
-          "name": "not_alike",
-          "qualified_name_hint": "Becoming.Weighting.ZeroWeight.not_alike",
-          "line": 868
-        },
-        {
-          "kind": "theorem",
-          "name": "not_increasing",
-          "qualified_name_hint": "Becoming.Weighting.ZeroWeight.not_increasing",
-          "line": 872
-        },
-        {
-          "kind": "def",
-          "name": "items",
-          "qualified_name_hint": "Becoming.Weighting.AboveNothing.items",
-          "line": 882
-        },
-        {
-          "kind": "def",
-          "name": "one",
-          "qualified_name_hint": "Becoming.Weighting.AboveNothing.one",
-          "line": 883
-        },
-        {
-          "kind": "def",
-          "name": "order",
-          "qualified_name_hint": "Becoming.Weighting.AboveNothing.order",
-          "line": 885
-        },
-        {
-          "kind": "theorem",
-          "name": "transitive",
-          "qualified_name_hint": "Becoming.Weighting.AboveNothing.transitive",
-          "line": 888
-        },
-        {
-          "kind": "def",
-          "name": "nothing",
-          "qualified_name_hint": "Becoming.Weighting.AboveNothing.nothing",
-          "line": 891
-        },
-        {
-          "kind": "def",
-          "name": "wide",
-          "qualified_name_hint": "Becoming.Weighting.AboveNothing.wide",
-          "line": 892
-        },
-        {
-          "kind": "theorem",
-          "name": "first_step",
-          "qualified_name_hint": "Becoming.Weighting.AboveNothing.first_step",
-          "line": 894
-        },
-        {
-          "kind": "theorem",
-          "name": "further_step",
-          "qualified_name_hint": "Becoming.Weighting.AboveNothing.further_step",
-          "line": 897
-        },
-        {
-          "kind": "theorem",
-          "name": "ranks_first",
-          "qualified_name_hint": "Becoming.Weighting.AboveNothing.ranks_first",
-          "line": 900
-        },
-        {
-          "kind": "theorem",
-          "name": "not_ranks_further",
-          "qualified_name_hint": "Becoming.Weighting.AboveNothing.not_ranks_further",
-          "line": 902
-        },
-        {
-          "kind": "theorem",
-          "name": "not_alike",
-          "qualified_name_hint": "Becoming.Weighting.AboveNothing.not_alike",
-          "line": 905
-        },
-        {
-          "kind": "theorem",
-          "name": "not_increasing",
-          "qualified_name_hint": "Becoming.Weighting.AboveNothing.not_increasing",
-          "line": 908
-        },
-        {
-          "kind": "theorem",
-          "name": "byOne_not_increasing",
-          "qualified_name_hint": "Becoming.Weighting.byOne_not_increasing",
-          "line": 917
-        },
-        {
-          "kind": "theorem",
-          "name": "increasing_on_downstream",
-          "qualified_name_hint": "Becoming.Weighting.increasing_on_downstream",
-          "line": 936
-        },
-        {
-          "kind": "theorem",
-          "name": "increasing_on_downstream_of_regularity",
-          "qualified_name_hint": "Becoming.Weighting.increasing_on_downstream_of_regularity",
-          "line": 946
-        }
-      ],
-      "declaration_counts": {
-        "def": 37,
-        "theorem": 74
-      },
-      "textual_markers": {
-        "sorry": [],
-        "admit": [],
-        "axiom": [],
-        "native_decide": [],
-        "unsafe": []
-      },
-      "print_axioms_commands": 0
-    },
     "37922908a1250ea741eab83b107ef39c474f9fdd822138aa1030e4f614889fd4": {
       "byte_size": 11697,
       "line_count": 259,
@@ -152180,6 +151592,116 @@
         "inductive": 2,
         "structure": 2,
         "theorem": 43
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "389b2c89760074485e1831503896f324b38f29c55790dbc9f339fc2c051ee6d2": {
+      "byte_size": 28809,
+      "line_count": 494,
+      "imports": [
+        "Becoming.EvaluativeIndependence",
+        "Becoming.Boundaries",
+        "Becoming.Clearing",
+        "Becoming.PremiseWitnesses",
+        "Becoming.RoutesToC"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "webWithheldAffected",
+          "qualified_name_hint": "Becoming.EvaluativeBridge.webWithheldAffected",
+          "line": 52
+        },
+        {
+          "kind": "theorem",
+          "name": "webAffectedVeto_rejects_any_loss",
+          "qualified_name_hint": "Becoming.EvaluativeBridge.webAffectedVeto_rejects_any_loss",
+          "line": 65
+        },
+        {
+          "kind": "inductive",
+          "name": "ClearingWithBystander",
+          "qualified_name_hint": "Becoming.EvaluativeBridge.ClearingWithBystander",
+          "line": 98
+        },
+        {
+          "kind": "def",
+          "name": "clearingBystanderWeb",
+          "qualified_name_hint": "Becoming.EvaluativeBridge.clearingBystanderWeb",
+          "line": 105
+        },
+        {
+          "kind": "def",
+          "name": "bystanderRel",
+          "qualified_name_hint": "Becoming.EvaluativeBridge.bystanderRel",
+          "line": 125
+        },
+        {
+          "kind": "theorem",
+          "name": "reaches_bystanderRel_iff",
+          "qualified_name_hint": "Becoming.EvaluativeBridge.reaches_bystanderRel_iff",
+          "line": 128
+        },
+        {
+          "kind": "theorem",
+          "name": "bystander_unreached",
+          "qualified_name_hint": "Becoming.EvaluativeBridge.bystander_unreached",
+          "line": 140
+        },
+        {
+          "kind": "theorem",
+          "name": "clearingBystanderWeb_admits_clearer_source",
+          "qualified_name_hint": "Becoming.EvaluativeBridge.clearingBystanderWeb_admits_clearer_source",
+          "line": 144
+        },
+        {
+          "kind": "theorem",
+          "name": "clearingBystanderWeb_admits_early",
+          "qualified_name_hint": "Becoming.EvaluativeBridge.clearingBystanderWeb_admits_early",
+          "line": 153
+        },
+        {
+          "kind": "theorem",
+          "name": "clearingBystanderWeb_admits_bystander",
+          "qualified_name_hint": "Becoming.EvaluativeBridge.clearingBystanderWeb_admits_bystander",
+          "line": 163
+        },
+        {
+          "kind": "theorem",
+          "name": "bystander_unreached_from_clearer",
+          "qualified_name_hint": "Becoming.EvaluativeBridge.bystander_unreached_from_clearer",
+          "line": 168
+        },
+        {
+          "kind": "theorem",
+          "name": "dweller_unreached_from_clearer",
+          "qualified_name_hint": "Becoming.EvaluativeBridge.dweller_unreached_from_clearer",
+          "line": 175
+        },
+        {
+          "kind": "theorem",
+          "name": "clearing_scope_ladder_witness",
+          "qualified_name_hint": "Becoming.EvaluativeBridge.clearing_scope_ladder_witness",
+          "line": 199
+        },
+        {
+          "kind": "theorem",
+          "name": "evaluative_independence_master_theorem",
+          "qualified_name_hint": "Becoming.EvaluativeBridge.evaluative_independence_master_theorem",
+          "line": 341
+        }
+      ],
+      "declaration_counts": {
+        "def": 3,
+        "inductive": 1,
+        "theorem": 10
       },
       "textual_markers": {
         "sorry": [],
@@ -164075,6 +163597,857 @@
         "unsafe": []
       },
       "print_axioms_commands": 41
+    },
+    "3d7d70f296185cc55336d79ee13d8cbc09c0ed6ae1507aa4def2aa45d3f562f2": {
+      "byte_size": 71180,
+      "line_count": 1415,
+      "imports": [
+        "Becoming.Prelude"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "Independent",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.Independent",
+          "line": 86
+        },
+        {
+          "kind": "theorem",
+          "name": "independent_of_dynamics",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.independent_of_dynamics",
+          "line": 90
+        },
+        {
+          "kind": "theorem",
+          "name": "Independent.admits_rival",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.Independent.admits_rival",
+          "line": 95
+        },
+        {
+          "kind": "theorem",
+          "name": "Independent.not_entails",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.Independent.not_entails",
+          "line": 103
+        },
+        {
+          "kind": "theorem",
+          "name": "Independent.not_entails_dep",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.Independent.not_entails_dep",
+          "line": 112
+        },
+        {
+          "kind": "theorem",
+          "name": "Independent.cannot_entail",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.Independent.cannot_entail",
+          "line": 121
+        },
+        {
+          "kind": "theorem",
+          "name": "Independent.cannot_entail_dep",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.Independent.cannot_entail_dep",
+          "line": 129
+        },
+        {
+          "kind": "theorem",
+          "name": "Independent.entails_iff_universal",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.Independent.entails_iff_universal",
+          "line": 138
+        },
+        {
+          "kind": "theorem",
+          "name": "Independent.entails_iff_universal_at_dep",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.Independent.entails_iff_universal_at_dep",
+          "line": 146
+        },
+        {
+          "kind": "theorem",
+          "name": "Independent.implies_target",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.Independent.implies_target",
+          "line": 156
+        },
+        {
+          "kind": "theorem",
+          "name": "Independent.not_strictly_weaker",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.Independent.not_strictly_weaker",
+          "line": 164
+        },
+        {
+          "kind": "theorem",
+          "name": "Independent.iff_of_weaker",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.Independent.iff_of_weaker",
+          "line": 173
+        },
+        {
+          "kind": "theorem",
+          "name": "independent_necessary_countermodel",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.independent_necessary_countermodel",
+          "line": 185
+        },
+        {
+          "kind": "theorem",
+          "name": "counterparameter_necessary_countermodel",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.counterparameter_necessary_countermodel",
+          "line": 193
+        },
+        {
+          "kind": "theorem",
+          "name": "witness_necessary_countermodel",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.witness_necessary_countermodel",
+          "line": 202
+        },
+        {
+          "kind": "def",
+          "name": "RivalPredicate",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.RivalPredicate",
+          "line": 214
+        },
+        {
+          "kind": "theorem",
+          "name": "rivalPredicate_iff_lacks",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.rivalPredicate_iff_lacks",
+          "line": 217
+        },
+        {
+          "kind": "theorem",
+          "name": "not_rivalPredicate_iff",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.not_rivalPredicate_iff",
+          "line": 222
+        },
+        {
+          "kind": "theorem",
+          "name": "excludes_rivals_universal_iff",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.excludes_rivals_universal_iff",
+          "line": 228
+        },
+        {
+          "kind": "theorem",
+          "name": "all_iff_not_rivalPredicate_of_decidable",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.all_iff_not_rivalPredicate_of_decidable",
+          "line": 233
+        },
+        {
+          "kind": "theorem",
+          "name": "not_rivalPredicate_implies_all_iff_dne",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.not_rivalPredicate_implies_all_iff_dne",
+          "line": 242
+        },
+        {
+          "kind": "def",
+          "name": "PositiveWeight",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.PositiveWeight",
+          "line": 254
+        },
+        {
+          "kind": "def",
+          "name": "HorizonDominated",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.HorizonDominated",
+          "line": 259
+        },
+        {
+          "kind": "def",
+          "name": "NonMyopic",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.NonMyopic",
+          "line": 263
+        },
+        {
+          "kind": "def",
+          "name": "windowSum",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.windowSum",
+          "line": 267
+        },
+        {
+          "kind": "def",
+          "name": "WindowDominated",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.WindowDominated",
+          "line": 274
+        },
+        {
+          "kind": "def",
+          "name": "NonWindowMyopic",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.NonWindowMyopic",
+          "line": 279
+        },
+        {
+          "kind": "def",
+          "name": "myopicPositiveWeightOf",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.myopicPositiveWeightOf",
+          "line": 284
+        },
+        {
+          "kind": "def",
+          "name": "myopicPositiveWeight",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.myopicPositiveWeight",
+          "line": 289
+        },
+        {
+          "kind": "theorem",
+          "name": "windowSum_myopicPositiveWeightOf",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.windowSum_myopicPositiveWeightOf",
+          "line": 292
+        },
+        {
+          "kind": "theorem",
+          "name": "positive_everywhere_yet_arbitrarily_myopic",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.positive_everywhere_yet_arbitrarily_myopic",
+          "line": 309
+        },
+        {
+          "kind": "theorem",
+          "name": "positive_everywhere_yet_myopic_witness",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.positive_everywhere_yet_myopic_witness",
+          "line": 340
+        },
+        {
+          "kind": "theorem",
+          "name": "nonWindowMyopic_not_entails",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.nonWindowMyopic_not_entails",
+          "line": 358
+        },
+        {
+          "kind": "theorem",
+          "name": "nonMyopic_not_entails",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.nonMyopic_not_entails",
+          "line": 377
+        },
+        {
+          "kind": "def",
+          "name": "StrictOrder",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.StrictOrder",
+          "line": 399
+        },
+        {
+          "kind": "structure",
+          "name": "TwoPartyProfile",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.TwoPartyProfile",
+          "line": 403
+        },
+        {
+          "kind": "def",
+          "name": "MixedCourses",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.MixedCourses",
+          "line": 408
+        },
+        {
+          "kind": "def",
+          "name": "StrictParetoMonotone",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.StrictParetoMonotone",
+          "line": 412
+        },
+        {
+          "kind": "def",
+          "name": "UtilitarianBetter",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.UtilitarianBetter",
+          "line": 417
+        },
+        {
+          "kind": "def",
+          "name": "profileMin",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.profileMin",
+          "line": 421
+        },
+        {
+          "kind": "def",
+          "name": "profileMax",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.profileMax",
+          "line": 425
+        },
+        {
+          "kind": "def",
+          "name": "LeximinBetter",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.LeximinBetter",
+          "line": 429
+        },
+        {
+          "kind": "def",
+          "name": "VetoFree",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.VetoFree",
+          "line": 433
+        },
+        {
+          "kind": "def",
+          "name": "courseA",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.courseA",
+          "line": 438
+        },
+        {
+          "kind": "def",
+          "name": "courseB",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.courseB",
+          "line": 439
+        },
+        {
+          "kind": "theorem",
+          "name": "profileMin_le_left",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.profileMin_le_left",
+          "line": 441
+        },
+        {
+          "kind": "theorem",
+          "name": "profileMin_le_right",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.profileMin_le_right",
+          "line": 447
+        },
+        {
+          "kind": "theorem",
+          "name": "le_profileMin",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.le_profileMin",
+          "line": 452
+        },
+        {
+          "kind": "theorem",
+          "name": "profileMin_add_profileMax",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.profileMin_add_profileMax",
+          "line": 458
+        },
+        {
+          "kind": "theorem",
+          "name": "utilitarianBetter_strictOrder",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.utilitarianBetter_strictOrder",
+          "line": 468
+        },
+        {
+          "kind": "theorem",
+          "name": "leximinBetter_strictOrder",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.leximinBetter_strictOrder",
+          "line": 471
+        },
+        {
+          "kind": "theorem",
+          "name": "utilitarianBetter_pareto",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.utilitarianBetter_pareto",
+          "line": 491
+        },
+        {
+          "kind": "theorem",
+          "name": "leximinBetter_pareto",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.leximinBetter_pareto",
+          "line": 497
+        },
+        {
+          "kind": "theorem",
+          "name": "mixed_aggregation_reversal_witness",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.mixed_aggregation_reversal_witness",
+          "line": 517
+        },
+        {
+          "kind": "theorem",
+          "name": "aggregation_rule_not_entails_both",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.aggregation_rule_not_entails_both",
+          "line": 539
+        },
+        {
+          "kind": "theorem",
+          "name": "veto_free_preference_not_entails",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.veto_free_preference_not_entails",
+          "line": 572
+        },
+        {
+          "kind": "theorem",
+          "name": "aggregation_rule_not_entails",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.aggregation_rule_not_entails",
+          "line": 593
+        },
+        {
+          "kind": "structure",
+          "name": "TwoOutcomeLottery",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.TwoOutcomeLottery",
+          "line": 604
+        },
+        {
+          "kind": "def",
+          "name": "lotteryMin",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.lotteryMin",
+          "line": 609
+        },
+        {
+          "kind": "def",
+          "name": "lotteryMax",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.lotteryMax",
+          "line": 613
+        },
+        {
+          "kind": "def",
+          "name": "TwoOutcomeLottery.swap",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.TwoOutcomeLottery.swap",
+          "line": 617
+        },
+        {
+          "kind": "theorem",
+          "name": "lotteryMin_swap",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.lotteryMin_swap",
+          "line": 620
+        },
+        {
+          "kind": "theorem",
+          "name": "lotteryMax_swap",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.lotteryMax_swap",
+          "line": 634
+        },
+        {
+          "kind": "theorem",
+          "name": "lotteryMin_add_lotteryMax",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.lotteryMin_add_lotteryMax",
+          "line": 648
+        },
+        {
+          "kind": "def",
+          "name": "ExpectedBetter",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.ExpectedBetter",
+          "line": 659
+        },
+        {
+          "kind": "def",
+          "name": "FloorBetter",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.FloorBetter",
+          "line": 663
+        },
+        {
+          "kind": "def",
+          "name": "StochasticDominanceMonotone",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.StochasticDominanceMonotone",
+          "line": 668
+        },
+        {
+          "kind": "def",
+          "name": "LexiFloorBetter",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.LexiFloorBetter",
+          "line": 674
+        },
+        {
+          "kind": "theorem",
+          "name": "lottery_swap_invariant",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.lottery_swap_invariant",
+          "line": 677
+        },
+        {
+          "kind": "def",
+          "name": "riskyLottery",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.riskyLottery",
+          "line": 685
+        },
+        {
+          "kind": "def",
+          "name": "safeLottery",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.safeLottery",
+          "line": 686
+        },
+        {
+          "kind": "theorem",
+          "name": "expectedBetter_strictOrder",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.expectedBetter_strictOrder",
+          "line": 688
+        },
+        {
+          "kind": "theorem",
+          "name": "floorBetter_strictOrder",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.floorBetter_strictOrder",
+          "line": 691
+        },
+        {
+          "kind": "theorem",
+          "name": "lexiFloorBetter_strictOrder",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.lexiFloorBetter_strictOrder",
+          "line": 694
+        },
+        {
+          "kind": "theorem",
+          "name": "expectedBetter_stochasticMonotone",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.expectedBetter_stochasticMonotone",
+          "line": 714
+        },
+        {
+          "kind": "theorem",
+          "name": "lexiFloorBetter_stochasticMonotone",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.lexiFloorBetter_stochasticMonotone",
+          "line": 720
+        },
+        {
+          "kind": "theorem",
+          "name": "stochastic_risk_attitude_reversal",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.stochastic_risk_attitude_reversal",
+          "line": 729
+        },
+        {
+          "kind": "theorem",
+          "name": "risk_attitude_not_entails_both",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.risk_attitude_not_entails_both",
+          "line": 767
+        },
+        {
+          "kind": "theorem",
+          "name": "risk_attitude_not_entails",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.risk_attitude_not_entails",
+          "line": 801
+        },
+        {
+          "kind": "inductive",
+          "name": "TriVar",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.TriVar",
+          "line": 812
+        },
+        {
+          "kind": "inductive",
+          "name": "TriangleContext",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.TriangleContext",
+          "line": 819
+        },
+        {
+          "kind": "def",
+          "name": "contextVars",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.contextVars",
+          "line": 825
+        },
+        {
+          "kind": "def",
+          "name": "LocalContextValid",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.LocalContextValid",
+          "line": 832
+        },
+        {
+          "kind": "def",
+          "name": "GlobalSection",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.GlobalSection",
+          "line": 836
+        },
+        {
+          "kind": "theorem",
+          "name": "triangle_each_context_has_local_section",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.triangle_each_context_has_local_section",
+          "line": 840
+        },
+        {
+          "kind": "theorem",
+          "name": "triangle_no_global_section",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.triangle_no_global_section",
+          "line": 856
+        },
+        {
+          "kind": "theorem",
+          "name": "triangle_no_global_classical_assignment",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.triangle_no_global_classical_assignment",
+          "line": 871
+        },
+        {
+          "kind": "theorem",
+          "name": "context_indexed_not_entails",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.context_indexed_not_entails",
+          "line": 883
+        },
+        {
+          "kind": "structure",
+          "name": "CoupledValueSystem",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.CoupledValueSystem",
+          "line": 904
+        },
+        {
+          "kind": "def",
+          "name": "coupledStep",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.coupledStep",
+          "line": 911
+        },
+        {
+          "kind": "def",
+          "name": "coupledOrbit",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.coupledOrbit",
+          "line": 916
+        },
+        {
+          "kind": "def",
+          "name": "ReachableState",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.ReachableState",
+          "line": 922
+        },
+        {
+          "kind": "theorem",
+          "name": "coupled_orbit_invariant_beyond_obs",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.coupled_orbit_invariant_beyond_obs",
+          "line": 930
+        },
+        {
+          "kind": "theorem",
+          "name": "hObs_necessary_countermodel",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.hObs_necessary_countermodel",
+          "line": 974
+        },
+        {
+          "kind": "inductive",
+          "name": "WorldBranch",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.WorldBranch",
+          "line": 988
+        },
+        {
+          "kind": "def",
+          "name": "branchNeedsAction",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.branchNeedsAction",
+          "line": 992
+        },
+        {
+          "kind": "def",
+          "name": "surviveStep",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.surviveStep",
+          "line": 996
+        },
+        {
+          "kind": "structure",
+          "name": "TwoWorldState",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.TwoWorldState",
+          "line": 1004
+        },
+        {
+          "kind": "def",
+          "name": "twoWorldSystem",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.twoWorldSystem",
+          "line": 1009
+        },
+        {
+          "kind": "theorem",
+          "name": "coupled_obs_only_cannot_save_both_worlds",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.coupled_obs_only_cannot_save_both_worlds",
+          "line": 1022
+        },
+        {
+          "kind": "theorem",
+          "name": "value_sensitive_coupled_policy_witness",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.value_sensitive_coupled_policy_witness",
+          "line": 1067
+        },
+        {
+          "kind": "def",
+          "name": "refinedTwoWorldSystem",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.refinedTwoWorldSystem",
+          "line": 1082
+        },
+        {
+          "kind": "theorem",
+          "name": "refined_obs_admits_coupled_protector",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.refined_obs_admits_coupled_protector",
+          "line": 1092
+        },
+        {
+          "kind": "structure",
+          "name": "PopulationScopeModel",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.PopulationScopeModel",
+          "line": 1119
+        },
+        {
+          "kind": "def",
+          "name": "PopulationScopeModel.narrowYield",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.PopulationScopeModel.narrowYield",
+          "line": 1125
+        },
+        {
+          "kind": "def",
+          "name": "PopulationScopeModel.wideYield",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.PopulationScopeModel.wideYield",
+          "line": 1128
+        },
+        {
+          "kind": "theorem",
+          "name": "PopulationScopeModel.narrowYield_eq",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.PopulationScopeModel.narrowYield_eq",
+          "line": 1131
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_lt_of_add_lt_left",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.nat_lt_of_add_lt_left",
+          "line": 1137
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_eq_of_add_eq_left",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.nat_eq_of_add_eq_left",
+          "line": 1145
+        },
+        {
+          "kind": "theorem",
+          "name": "PopulationScopeModel.yield_trichotomy",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.PopulationScopeModel.yield_trichotomy",
+          "line": 1155
+        },
+        {
+          "kind": "theorem",
+          "name": "unreturned_outlay_selected_out",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.unreturned_outlay_selected_out",
+          "line": 1172
+        },
+        {
+          "kind": "theorem",
+          "name": "outlay_pos_necessary_countermodel",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.outlay_pos_necessary_countermodel",
+          "line": 1178
+        },
+        {
+          "kind": "theorem",
+          "name": "mediated_return_stabilizes_wide",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.mediated_return_stabilizes_wide",
+          "line": 1186
+        },
+        {
+          "kind": "def",
+          "name": "cumYield",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.cumYield",
+          "line": 1192
+        },
+        {
+          "kind": "theorem",
+          "name": "population_scope_gap_grows",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.population_scope_gap_grows",
+          "line": 1198
+        },
+        {
+          "kind": "theorem",
+          "name": "endogenous_revision_lock",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.endogenous_revision_lock",
+          "line": 1223
+        },
+        {
+          "kind": "inductive",
+          "name": "ReachesAlong",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.ReachesAlong",
+          "line": 1245
+        },
+        {
+          "kind": "def",
+          "name": "rungEmpty",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.rungEmpty",
+          "line": 1250
+        },
+        {
+          "kind": "def",
+          "name": "rungSelf",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.rungSelf",
+          "line": 1254
+        },
+        {
+          "kind": "def",
+          "name": "rungSustaining",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.rungSustaining",
+          "line": 1258
+        },
+        {
+          "kind": "def",
+          "name": "rungHorizon",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.rungHorizon",
+          "line": 1263
+        },
+        {
+          "kind": "def",
+          "name": "rungAffectedVeto",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.rungAffectedVeto",
+          "line": 1268
+        },
+        {
+          "kind": "def",
+          "name": "rungUnrestricted",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.rungUnrestricted",
+          "line": 1273
+        },
+        {
+          "kind": "def",
+          "name": "ScopeLe",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.ScopeLe",
+          "line": 1277
+        },
+        {
+          "kind": "def",
+          "name": "ScopeLt",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.ScopeLt",
+          "line": 1281
+        },
+        {
+          "kind": "theorem",
+          "name": "rung0_le_rung1",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.rung0_le_rung1",
+          "line": 1284
+        },
+        {
+          "kind": "theorem",
+          "name": "rung1_le_rung2",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.rung1_le_rung2",
+          "line": 1288
+        },
+        {
+          "kind": "theorem",
+          "name": "rung2_le_rung3",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.rung2_le_rung3",
+          "line": 1294
+        },
+        {
+          "kind": "theorem",
+          "name": "rung2_le_rung4",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.rung2_le_rung4",
+          "line": 1299
+        },
+        {
+          "kind": "theorem",
+          "name": "rung4_le_rung5",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.rung4_le_rung5",
+          "line": 1304
+        },
+        {
+          "kind": "theorem",
+          "name": "rung3_le_rung5",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.rung3_le_rung5",
+          "line": 1309
+        },
+        {
+          "kind": "theorem",
+          "name": "affectedVeto_strictly_weaker_yet_blocks_one_way_harm",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.affectedVeto_strictly_weaker_yet_blocks_one_way_harm",
+          "line": 1318
+        },
+        {
+          "kind": "inductive",
+          "name": "LadderFormation",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.LadderFormation",
+          "line": 1334
+        },
+        {
+          "kind": "def",
+          "name": "ladderRel",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.ladderRel",
+          "line": 1340
+        },
+        {
+          "kind": "def",
+          "name": "ladderCenter",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.ladderCenter",
+          "line": 1343
+        },
+        {
+          "kind": "def",
+          "name": "ladderAffected",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.ladderAffected",
+          "line": 1345
+        },
+        {
+          "kind": "theorem",
+          "name": "reaches_ladder_iff",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.reaches_ladder_iff",
+          "line": 1348
+        },
+        {
+          "kind": "theorem",
+          "name": "scope_ladder_strict_separations",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.scope_ladder_strict_separations",
+          "line": 1363
+        }
+      ],
+      "declaration_counts": {
+        "def": 53,
+        "inductive": 5,
+        "structure": 5,
+        "theorem": 75
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
     },
     "3d83c6f073317621ec3bdfa7f99f8466cde2215296708b62dd58a6cf0bf63321": {
       "byte_size": 4449,
@@ -245402,250 +245775,6 @@
       },
       "print_axioms_commands": 0
     },
-    "5cb10799ff733ccee911bfdd9a1cda04decd022ffab43a6a26f0b556983b436f": {
-      "byte_size": 36281,
-      "line_count": 535,
-      "imports": [
-        "Becoming.Clearing",
-        "Becoming.Metaethics"
-      ],
-      "declarations": [
-        {
-          "kind": "def",
-          "name": "Unrestricted",
-          "qualified_name_hint": "Becoming.Unrestricted",
-          "line": 182
-        },
-        {
-          "kind": "theorem",
-          "name": "rival_of_outside",
-          "qualified_name_hint": "Becoming.rival_of_outside",
-          "line": 189
-        },
-        {
-          "kind": "theorem",
-          "name": "bounded_rival",
-          "qualified_name_hint": "Becoming.bounded_rival",
-          "line": 196
-        },
-        {
-          "kind": "def",
-          "name": "boundedInTime",
-          "qualified_name_hint": "Becoming.boundedInTime",
-          "line": 204
-        },
-        {
-          "kind": "theorem",
-          "name": "bounded_in_time_rival",
-          "qualified_name_hint": "Becoming.bounded_in_time_rival",
-          "line": 210
-        },
-        {
-          "kind": "def",
-          "name": "Rival",
-          "qualified_name_hint": "Becoming.Rival",
-          "line": 221
-        },
-        {
-          "kind": "theorem",
-          "name": "rival_iff_lacks",
-          "qualified_name_hint": "Becoming.rival_iff_lacks",
-          "line": 228
-        },
-        {
-          "kind": "theorem",
-          "name": "bounded_is_rival",
-          "qualified_name_hint": "Becoming.bounded_is_rival",
-          "line": 234
-        },
-        {
-          "kind": "theorem",
-          "name": "Unrestricted.not_rival",
-          "qualified_name_hint": "Becoming.Unrestricted.not_rival",
-          "line": 240
-        },
-        {
-          "kind": "theorem",
-          "name": "not_rival_iff",
-          "qualified_name_hint": "Becoming.not_rival_iff",
-          "line": 246
-        },
-        {
-          "kind": "theorem",
-          "name": "excludes_rivals_iff",
-          "qualified_name_hint": "Becoming.excludes_rivals_iff",
-          "line": 253
-        },
-        {
-          "kind": "theorem",
-          "name": "unrestricted_iff_not_rival",
-          "qualified_name_hint": "Becoming.unrestricted_iff_not_rival",
-          "line": 260
-        },
-        {
-          "kind": "theorem",
-          "name": "not_rival_unrestricted_iff_stable",
-          "qualified_name_hint": "Becoming.not_rival_unrestricted_iff_stable",
-          "line": 270
-        },
-        {
-          "kind": "def",
-          "name": "ReadsOnlyDynamics",
-          "qualified_name_hint": "Becoming.ReadsOnlyDynamics",
-          "line": 277
-        },
-        {
-          "kind": "theorem",
-          "name": "readsOnlyDynamics_of",
-          "qualified_name_hint": "Becoming.readsOnlyDynamics_of",
-          "line": 281
-        },
-        {
-          "kind": "theorem",
-          "name": "ReadsOnlyDynamics.admits_rival",
-          "qualified_name_hint": "Becoming.ReadsOnlyDynamics.admits_rival",
-          "line": 288
-        },
-        {
-          "kind": "theorem",
-          "name": "ReadsOnlyDynamics.not_entails",
-          "qualified_name_hint": "Becoming.ReadsOnlyDynamics.not_entails",
-          "line": 297
-        },
-        {
-          "kind": "theorem",
-          "name": "dynamicsLaw_admits_rival",
-          "qualified_name_hint": "Becoming.dynamicsLaw_admits_rival",
-          "line": 303
-        },
-        {
-          "kind": "theorem",
-          "name": "dynamicsLaw_not_entails",
-          "qualified_name_hint": "Becoming.dynamicsLaw_not_entails",
-          "line": 309
-        },
-        {
-          "kind": "theorem",
-          "name": "dynamicsLaw_cannot_entail_unrestricted",
-          "qualified_name_hint": "Becoming.dynamicsLaw_cannot_entail_unrestricted",
-          "line": 316
-        },
-        {
-          "kind": "theorem",
-          "name": "retains_iff_includes",
-          "qualified_name_hint": "Becoming.Web.retains_iff_includes",
-          "line": 328
-        },
-        {
-          "kind": "theorem",
-          "name": "adds_iff_exceeds",
-          "qualified_name_hint": "Becoming.Web.adds_iff_exceeds",
-          "line": 333
-        },
-        {
-          "kind": "theorem",
-          "name": "retains_agree",
-          "qualified_name_hint": "Becoming.Web.retains_agree",
-          "line": 338
-        },
-        {
-          "kind": "theorem",
-          "name": "widens_iff_retains_adds",
-          "qualified_name_hint": "Becoming.Web.widens_iff_retains_adds",
-          "line": 344
-        },
-        {
-          "kind": "theorem",
-          "name": "keeps_iff_retains",
-          "qualified_name_hint": "Becoming.Web.keeps_iff_retains",
-          "line": 352
-        },
-        {
-          "kind": "theorem",
-          "name": "mixed_iff_adds",
-          "qualified_name_hint": "Becoming.Web.mixed_iff_adds",
-          "line": 361
-        },
-        {
-          "kind": "theorem",
-          "name": "Retains.within",
-          "qualified_name_hint": "Becoming.Web.Retains.within",
-          "line": 369
-        },
-        {
-          "kind": "theorem",
-          "name": "UnderminingOn.not_retains_unrestricted",
-          "qualified_name_hint": "Becoming.Web.UnderminingOn.not_retains_unrestricted",
-          "line": 375
-        },
-        {
-          "kind": "theorem",
-          "name": "Valuation.premises_of_unrestricted",
-          "qualified_name_hint": "Becoming.Valuation.premises_of_unrestricted",
-          "line": 391
-        },
-        {
-          "kind": "theorem",
-          "name": "Web.significant_of_unrestricted",
-          "qualified_name_hint": "Becoming.Web.significant_of_unrestricted",
-          "line": 402
-        },
-        {
-          "kind": "theorem",
-          "name": "Web.significance_undetermined",
-          "qualified_name_hint": "Becoming.Web.significance_undetermined",
-          "line": 413
-        },
-        {
-          "kind": "theorem",
-          "name": "clearer_loses_dweller",
-          "qualified_name_hint": "Becoming.Clearing.clearer_loses_dweller",
-          "line": 430
-        },
-        {
-          "kind": "theorem",
-          "name": "admits_early",
-          "qualified_name_hint": "Becoming.Clearing.admits_early",
-          "line": 442
-        },
-        {
-          "kind": "theorem",
-          "name": "time_bounded_permits",
-          "qualified_name_hint": "Becoming.Clearing.time_bounded_permits",
-          "line": 457
-        },
-        {
-          "kind": "theorem",
-          "name": "unordered",
-          "qualified_name_hint": "Becoming.Transfer.unordered",
-          "line": 468
-        },
-        {
-          "kind": "theorem",
-          "name": "retains_adds",
-          "qualified_name_hint": "Becoming.Restoring.Inflow.retains_adds",
-          "line": 484
-        },
-        {
-          "kind": "theorem",
-          "name": "not_undermining_yet_loses",
-          "qualified_name_hint": "Becoming.Preemption.not_undermining_yet_loses",
-          "line": 502
-        }
-      ],
-      "declaration_counts": {
-        "def": 4,
-        "theorem": 33
-      },
-      "textual_markers": {
-        "sorry": [],
-        "admit": [],
-        "axiom": [],
-        "native_decide": [],
-        "unsafe": []
-      },
-      "print_axioms_commands": 0
-    },
     "5cd70aa65997bcd8f13b1c190dc15f0aeaf9de56d3f5f8fd43755b94cd79ee85": {
       "byte_size": 7711,
       "line_count": 143,
@@ -280339,263 +280468,6 @@
       "declaration_counts": {
         "def": 10,
         "theorem": 31
-      },
-      "textual_markers": {
-        "sorry": [],
-        "admit": [],
-        "axiom": [],
-        "native_decide": [],
-        "unsafe": []
-      },
-      "print_axioms_commands": 0
-    },
-    "6cc0a05747e3ba246f3f93dc37b9f739663c8dd15ec4faba6df636e2d4a60a62": {
-      "byte_size": 45630,
-      "line_count": 705,
-      "imports": [
-        "Becoming.GrammarCases",
-        "Becoming.Lifting",
-        "Becoming.EventualWideningInstances"
-      ],
-      "declarations": [
-        {
-          "kind": "theorem",
-          "name": "other_center_outside",
-          "qualified_name_hint": "Becoming.TwoLines.other_center_outside",
-          "line": 122
-        },
-        {
-          "kind": "theorem",
-          "name": "first_member_outside",
-          "qualified_name_hint": "Becoming.ThirdThing.first_member_outside",
-          "line": 132
-        },
-        {
-          "kind": "theorem",
-          "name": "«续无外随网»",
-          "qualified_name_hint": "Becoming.«续无外随网»",
-          "line": 140
-        },
-        {
-          "kind": "theorem",
-          "name": "«族无外随网»",
-          "qualified_name_hint": "Becoming.«族无外随网»",
-          "line": 146
-        },
-        {
-          "kind": "def",
-          "name": "ReadsNoOrder",
-          "qualified_name_hint": "Becoming.ReadsNoOrder",
-          "line": 158
-        },
-        {
-          "kind": "theorem",
-          "name": "ReadsNoOrder.not_entails",
-          "qualified_name_hint": "Becoming.ReadsNoOrder.not_entails",
-          "line": 165
-        },
-        {
-          "kind": "theorem",
-          "name": "met_and_failed",
-          "qualified_name_hint": "Becoming.LiftModel.met_and_failed",
-          "line": 178
-        },
-        {
-          "kind": "def",
-          "name": "WidensByOne",
-          "qualified_name_hint": "Becoming.Weighting.WidensByOne",
-          "line": 191
-        },
-        {
-          "kind": "theorem",
-          "name": "reach_of_beyond",
-          "qualified_name_hint": "Becoming.Weighting.reach_of_beyond",
-          "line": 200
-        },
-        {
-          "kind": "theorem",
-          "name": "widensOn_iff_reach",
-          "qualified_name_hint": "Becoming.Weighting.widensOn_iff_reach",
-          "line": 257
-        },
-        {
-          "kind": "theorem",
-          "name": "increasing_iff_by_one",
-          "qualified_name_hint": "Becoming.Weighting.increasing_iff_by_one",
-          "line": 273
-        },
-        {
-          "kind": "theorem",
-          "name": "exists_increasingInOwn_not_increasing",
-          "qualified_name_hint": "Becoming.Weighting.exists_increasingInOwn_not_increasing",
-          "line": 301
-        },
-        {
-          "kind": "theorem",
-          "name": "increasingInOwn_iff_increasing_iff_marks",
-          "qualified_name_hint": "Becoming.Weighting.increasingInOwn_iff_increasing_iff_marks",
-          "line": 318
-        },
-        {
-          "kind": "theorem",
-          "name": "increasingInOwn_iff_increasing_iff_all",
-          "qualified_name_hint": "Becoming.Weighting.increasingInOwn_iff_increasing_iff_all",
-          "line": 336
-        },
-        {
-          "kind": "theorem",
-          "name": "increasingInOwn_iff_increasing_of_noOutside",
-          "qualified_name_hint": "Becoming.Weighting.increasingInOwn_iff_increasing_of_noOutside",
-          "line": 355
-        },
-        {
-          "kind": "theorem",
-          "name": "exists_increasingInOwn_not_increasing_of_outside",
-          "qualified_name_hint": "Becoming.Weighting.exists_increasingInOwn_not_increasing_of_outside",
-          "line": 366
-        },
-        {
-          "kind": "theorem",
-          "name": "increasingInOwn_iff_increasing_iff_noOutside",
-          "qualified_name_hint": "Becoming.Weighting.increasingInOwn_iff_increasing_iff_noOutside",
-          "line": 381
-        },
-        {
-          "kind": "theorem",
-          "name": "increasingInOwn_iff_increasing_iff_unrestricted",
-          "qualified_name_hint": "Becoming.Weighting.increasingInOwn_iff_increasing_iff_unrestricted",
-          "line": 399
-        },
-        {
-          "kind": "theorem",
-          "name": "increasingInOwn_iff_increasing_of_unrestricted",
-          "qualified_name_hint": "Becoming.Weighting.increasingInOwn_iff_increasing_of_unrestricted",
-          "line": 412
-        },
-        {
-          "kind": "theorem",
-          "name": "Web.admits_need",
-          "qualified_name_hint": "Becoming.Web.admits_need",
-          "line": 431
-        },
-        {
-          "kind": "theorem",
-          "name": "Web.admits_nothing_from_of_listed",
-          "qualified_name_hint": "Becoming.Web.admits_nothing_from_of_listed",
-          "line": 438
-        },
-        {
-          "kind": "theorem",
-          "name": "Web.not_listsAdmitted_every",
-          "qualified_name_hint": "Becoming.Web.not_listsAdmitted_every",
-          "line": 446
-        },
-        {
-          "kind": "theorem",
-          "name": "Web.no_extension_of_listsAdmitted_every",
-          "qualified_name_hint": "Becoming.Web.no_extension_of_listsAdmitted_every",
-          "line": 456
-        },
-        {
-          "kind": "theorem",
-          "name": "Web.extension_ranked_of_increasing",
-          "qualified_name_hint": "Becoming.Web.extension_ranked_of_increasing",
-          "line": 470
-        },
-        {
-          "kind": "theorem",
-          "name": "Web.extension_ownWidens",
-          "qualified_name_hint": "Becoming.Web.extension_ownWidens",
-          "line": 485
-        },
-        {
-          "kind": "theorem",
-          "name": "Web.extension_ranked_of_increasingInOwnOn",
-          "qualified_name_hint": "Becoming.Web.extension_ranked_of_increasingInOwnOn",
-          "line": 506
-        },
-        {
-          "kind": "theorem",
-          "name": "Web.extension_ranked_of_increasingInOwn",
-          "qualified_name_hint": "Becoming.Web.extension_ranked_of_increasingInOwn",
-          "line": 531
-        },
-        {
-          "kind": "theorem",
-          "name": "first_line_reaches_both",
-          "qualified_name_hint": "Becoming.TwoLines.first_line_reaches_both",
-          "line": 551
-        },
-        {
-          "kind": "theorem",
-          "name": "first_line_reach_iff",
-          "qualified_name_hint": "Becoming.TwoLines.first_line_reach_iff",
-          "line": 567
-        },
-        {
-          "kind": "theorem",
-          "name": "converse_no_outside",
-          "qualified_name_hint": "Becoming.LineOfDescent.Last.converse_no_outside",
-          "line": 584
-        },
-        {
-          "kind": "theorem",
-          "name": "step_member_le",
-          "qualified_name_hint": "Becoming.LineOfDescent.Endless.step_member_le",
-          "line": 600
-        },
-        {
-          "kind": "theorem",
-          "name": "converse_line_le",
-          "qualified_name_hint": "Becoming.LineOfDescent.Endless.converse_line_le",
-          "line": 606
-        },
-        {
-          "kind": "theorem",
-          "name": "converse_later_outside",
-          "qualified_name_hint": "Becoming.LineOfDescent.Endless.converse_later_outside",
-          "line": 614
-        },
-        {
-          "kind": "theorem",
-          "name": "line_member_le",
-          "qualified_name_hint": "Becoming.LineOfDescent.Endless.line_member_le",
-          "line": 620
-        },
-        {
-          "kind": "theorem",
-          "name": "later_outside",
-          "qualified_name_hint": "Becoming.LineOfDescent.Endless.later_outside",
-          "line": 628
-        },
-        {
-          "kind": "theorem",
-          "name": "converse_outside",
-          "qualified_name_hint": "Becoming.LineOfDescent.Endless.converse_outside",
-          "line": 637
-        },
-        {
-          "kind": "theorem",
-          "name": "«逆缘续无外随网»",
-          "qualified_name_hint": "Becoming.«逆缘续无外随网»",
-          "line": 647
-        },
-        {
-          "kind": "theorem",
-          "name": "increasingInOwn_with_net",
-          "qualified_name_hint": "Becoming.increasingInOwn_with_net",
-          "line": 667
-        },
-        {
-          "kind": "theorem",
-          "name": "increasingInOwn_with_net_converse",
-          "qualified_name_hint": "Becoming.increasingInOwn_with_net_converse",
-          "line": 691
-        }
-      ],
-      "declaration_counts": {
-        "def": 2,
-        "theorem": 37
       },
       "textual_markers": {
         "sorry": [],
@@ -479637,6 +479509,144 @@
       },
       "print_axioms_commands": 12
     },
+    "bcf131da6e22bb8e9deb6aed09c667d6bd7093efc57a2c02b6b039d24c2ce1ef": {
+      "byte_size": 36852,
+      "line_count": 606,
+      "imports": [
+        "QuantumOperatorLayer.BellBlindness",
+        "QuantumOperatorLayer.IncompatibleObservables",
+        "Becoming.EvaluativeIndependence",
+        "ObservationalFidelity"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "RealPositiveWeight",
+          "qualified_name_hint": "QuantumOperatorLayer.RealPositiveWeight",
+          "line": 49
+        },
+        {
+          "kind": "def",
+          "name": "RealWindowDominated",
+          "qualified_name_hint": "QuantumOperatorLayer.RealWindowDominated",
+          "line": 53
+        },
+        {
+          "kind": "theorem",
+          "name": "geometric_tail_bound_of_pos",
+          "qualified_name_hint": "QuantumOperatorLayer.geometric_tail_bound_of_pos",
+          "line": 57
+        },
+        {
+          "kind": "theorem",
+          "name": "real_geometric_positive_yet_arbitrarily_myopic",
+          "qualified_name_hint": "QuantumOperatorLayer.real_geometric_positive_yet_arbitrarily_myopic",
+          "line": 84
+        },
+        {
+          "kind": "theorem",
+          "name": "exp_half_tail_sum",
+          "qualified_name_hint": "QuantumOperatorLayer.exp_half_tail_sum",
+          "line": 112
+        },
+        {
+          "kind": "theorem",
+          "name": "real_exponential_discounting_positive_yet_myopic",
+          "qualified_name_hint": "QuantumOperatorLayer.real_exponential_discounting_positive_yet_myopic",
+          "line": 128
+        },
+        {
+          "kind": "def",
+          "name": "finDistExpected",
+          "qualified_name_hint": "QuantumOperatorLayer.finDistExpected",
+          "line": 146
+        },
+        {
+          "kind": "def",
+          "name": "finDistFloor",
+          "qualified_name_hint": "QuantumOperatorLayer.finDistFloor",
+          "line": 153
+        },
+        {
+          "kind": "theorem",
+          "name": "real_stochastic_expected_vs_floor_reversal",
+          "qualified_name_hint": "QuantumOperatorLayer.real_stochastic_expected_vs_floor_reversal",
+          "line": 161
+        },
+        {
+          "kind": "def",
+          "name": "classicalC2MacroSystem",
+          "qualified_name_hint": "QuantumOperatorLayer.classicalC2MacroSystem",
+          "line": 215
+        },
+        {
+          "kind": "theorem",
+          "name": "classical_zero_tv_coupled_value_blind",
+          "qualified_name_hint": "QuantumOperatorLayer.classical_zero_tv_coupled_value_blind",
+          "line": 232
+        },
+        {
+          "kind": "def",
+          "name": "quantumLocalMarginalSystem",
+          "qualified_name_hint": "QuantumOperatorLayer.quantumLocalMarginalSystem",
+          "line": 282
+        },
+        {
+          "kind": "theorem",
+          "name": "quantum_local_marginal_coupled_value_blind",
+          "qualified_name_hint": "QuantumOperatorLayer.quantum_local_marginal_coupled_value_blind",
+          "line": 300
+        },
+        {
+          "kind": "theorem",
+          "name": "quantum_local_marginal_stationary_coupled_value_blind",
+          "qualified_name_hint": "QuantumOperatorLayer.quantum_local_marginal_stationary_coupled_value_blind",
+          "line": 344
+        },
+        {
+          "kind": "theorem",
+          "name": "quantum_local_marginal_cannot_split_bell_action",
+          "qualified_name_hint": "QuantumOperatorLayer.quantum_local_marginal_cannot_split_bell_action",
+          "line": 373
+        },
+        {
+          "kind": "def",
+          "name": "PhysicalQubitLaw",
+          "qualified_name_hint": "QuantumOperatorLayer.PhysicalQubitLaw",
+          "line": 396
+        },
+        {
+          "kind": "theorem",
+          "name": "ket0_satisfies_physicalQubitLaw",
+          "qualified_name_hint": "QuantumOperatorLayer.ket0_satisfies_physicalQubitLaw",
+          "line": 399
+        },
+        {
+          "kind": "theorem",
+          "name": "quantum_incompatible_povm_and_evaluative_firewall",
+          "qualified_name_hint": "QuantumOperatorLayer.quantum_incompatible_povm_and_evaluative_firewall",
+          "line": 413
+        },
+        {
+          "kind": "theorem",
+          "name": "three_layer_evaluative_independence_synthesis",
+          "qualified_name_hint": "QuantumOperatorLayer.three_layer_evaluative_independence_synthesis",
+          "line": 461
+        }
+      ],
+      "declaration_counts": {
+        "def": 7,
+        "theorem": 12
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "bd13fad67f759b36bc3800b046a95f6b1dd715328c9574a44af33323acda1de9": {
       "byte_size": 6109,
       "line_count": 153,
@@ -508948,6 +508958,470 @@
       },
       "print_axioms_commands": 32
     },
+    "c96457a2b1b016f930023d8648e68b8a0140ce7214cf731f1be73d114dbc26d8": {
+      "byte_size": 492937,
+      "line_count": 5496,
+      "imports": [
+        "Becoming.Grammar",
+        "Becoming.GrammarReadings",
+        "Becoming.GrammarMap",
+        "Becoming.GrammarTesting",
+        "Becoming.GrammarCandidates",
+        "Becoming.MapInstances",
+        "Becoming.MapRegions",
+        "Becoming.GrammarLaws",
+        "Becoming.GrammarConditionals",
+        "Becoming.CommonResponse",
+        "Becoming.GrammarTransport",
+        "Becoming.ShownOrder",
+        "Becoming.World",
+        "Becoming.Witnesses",
+        "Becoming.Frame",
+        "Becoming.Laws",
+        "Becoming.Labelled",
+        "Becoming.Inquiry",
+        "Becoming.Derivation",
+        "Becoming.ClassifiedBeliefProcesses",
+        "Becoming.MoveOutcomeProcesses",
+        "Becoming.Recurrence",
+        "Becoming.Diagonal",
+        "Becoming.Context",
+        "Becoming.ContextArrivalTraces",
+        "Becoming.Quantum",
+        "Becoming.Renewal",
+        "Becoming.Dependence",
+        "Becoming.Restoration",
+        "Becoming.Horizon",
+        "Becoming.Joint",
+        "Becoming.Experiment",
+        "Becoming.Mechanism",
+        "Becoming.Unfolding",
+        "Becoming.LawAlongRun",
+        "Becoming.Irreversibility",
+        "Becoming.Histories",
+        "Becoming.Branching",
+        "Becoming.Listing",
+        "Becoming.Stuttering",
+        "Becoming.Reordering",
+        "Becoming.IdleRemoval",
+        "Becoming.OrderNormal",
+        "Becoming.OneStep",
+        "Becoming.Weighted",
+        "Becoming.Transmission",
+        "Becoming.Succession",
+        "Becoming.Attraction",
+        "Becoming.Substitution",
+        "Becoming.Arising",
+        "Becoming.Flow",
+        "Becoming.Stock",
+        "Becoming.Change",
+        "Becoming.Population",
+        "Becoming.Identity",
+        "Becoming.Persistence",
+        "Becoming.ContinuedClasses",
+        "Becoming.WorldRepresentation",
+        "Becoming.Wholes",
+        "Becoming.Dissipation",
+        "Becoming.Locality",
+        "Becoming.Seeking",
+        "Becoming.Roles",
+        "Becoming.LabelledRoles",
+        "Becoming.Reserve",
+        "Becoming.Evolution",
+        "Becoming.Capture",
+        "Becoming.SelectionTerm",
+        "Becoming.Reproduction",
+        "Becoming.SelectionLevels",
+        "Becoming.GroupEnding",
+        "Becoming.RootForms",
+        "Becoming.Founding",
+        "Becoming.Drift",
+        "Becoming.Space",
+        "Becoming.Premises",
+        "Becoming.Sampling",
+        "Becoming.Tower",
+        "Becoming.Openness",
+        "Becoming.Decidedness",
+        "Becoming.Refinement",
+        "Becoming.PredicateIteration",
+        "Becoming.RisingIteration",
+        "Becoming.CensusTable",
+        "Becoming.Counting",
+        "Becoming.Standing",
+        "Becoming.Resolution",
+        "Becoming.Amounts",
+        "Becoming.LeastLoss",
+        "Becoming.WholeAmounts",
+        "Becoming.InAmounts",
+        "Becoming.Entropy",
+        "Becoming.SelectionPace",
+        "Becoming.Units",
+        "Becoming.Imbalance",
+        "Becoming.Continuity",
+        "Becoming.Continuation",
+        "Becoming.RenewalFlow",
+        "Becoming.Admission",
+        "Becoming.Exclusion",
+        "Becoming.Exhaustion",
+        "Becoming.Regions",
+        "Becoming.EventualWidening",
+        "Becoming.EventualWideningInstances",
+        "Becoming.ComparingCourses",
+        "Becoming.ReachableRanges",
+        "Becoming.HeldPossible",
+        "Becoming.Tasks",
+        "Becoming.CausalGrowth",
+        "Becoming.Presence",
+        "Becoming.ReorderingGrowth",
+        "Becoming.FreeEnergyGuarantees",
+        "Becoming.Blanket",
+        "Becoming.BlanketWeights",
+        "Becoming.BlanketCouplings",
+        "Becoming.LumpedSeeking",
+        "Becoming.FreeEnergyCounting",
+        "Becoming.ModelStatements",
+        "Becoming.Growth",
+        "Becoming.Retaining",
+        "Becoming.OwnWidening",
+        "Becoming.Clearing",
+        "Becoming.Extension",
+        "Becoming.Metaethics",
+        "Becoming.Lifting",
+        "Becoming.Ranking",
+        "Becoming.ActiveReading",
+        "Becoming.LossMatching",
+        "Becoming.StrictTransport",
+        "Becoming.MatchedCourses",
+        "Becoming.Correspondence",
+        "Becoming.Descent",
+        "Becoming.Standpoints",
+        "Becoming.EvaluativeIndependence",
+        "Becoming.Significance",
+        "Becoming.ValuationFrames",
+        "Becoming.RelativePosition",
+        "Becoming.PositionTerms",
+        "Becoming.Interdependence",
+        "Becoming.Feeding",
+        "Becoming.Feedback",
+        "Becoming.BoundedSignificance",
+        "Becoming.Cuts",
+        "Becoming.EdgeClosure",
+        "Becoming.SeedReach",
+        "Becoming.ScopedReach",
+        "Becoming.Boundaries",
+        "Becoming.ConveyanceBoundaries",
+        "Becoming.BalanceRegions",
+        "Becoming.Weightings",
+        "Becoming.Relevance",
+        "Becoming.Testing",
+        "Becoming.Runaway",
+        "Becoming.Response",
+        "Becoming.TimedResponse",
+        "Becoming.Latency",
+        "Becoming.Centers",
+        "Becoming.Counterfactual",
+        "Becoming.Regrouping",
+        "Becoming.Selection",
+        "Becoming.Learning",
+        "Becoming.Unread",
+        "Becoming.Cascade",
+        "Becoming.ReachedCascade",
+        "Becoming.RevisionRoutes",
+        "Becoming.ReadStages",
+        "Becoming.PropositionIdentity",
+        "Becoming.Hexagrams",
+        "Becoming.HexagramPlaces",
+        "Becoming.HexagramLaws",
+        "Becoming.HexagramSites",
+        "Becoming.HexagramSequences",
+        "Becoming.Withholding",
+        "Becoming.LoopReturn",
+        "Becoming.Pace",
+        "Becoming.RuleCapture",
+        "Becoming.ClosedCapture",
+        "Becoming.RuleShaping",
+        "Becoming.ChoiceCountCapture",
+        "Becoming.DrawnShaping",
+        "Becoming.DrawnReplacement",
+        "Becoming.ReadInTime",
+        "Becoming.PoolFromCourse",
+        "Becoming.PatternPassing",
+        "Becoming.JointKeeping",
+        "Becoming.KeepableStep",
+        "Becoming.Undecided",
+        "Becoming.Junctures",
+        "Becoming.Commuting",
+        "Becoming.WeightedCommuting",
+        "Becoming.HexagramCommuting",
+        "Becoming.Tolerance",
+        "Becoming.Revision",
+        "Becoming.Contacts",
+        "Becoming.RegroupingSelection",
+        "Becoming.ReferencePlan",
+        "Becoming.ContinuingRevision",
+        "Becoming.Description",
+        "Becoming.Identification",
+        "Becoming.Learnable",
+        "Becoming.Assurance",
+        "Becoming.AssurancePlans",
+        "Becoming.Integers",
+        "Becoming.Segmentation",
+        "Becoming.Readout",
+        "Becoming.Dephasing",
+        "Becoming.ProjectedLaws",
+        "Becoming.JointPhase",
+        "Becoming.SummaryFutures",
+        "Becoming.Gated",
+        "Becoming.Viability",
+        "Becoming.Keeping",
+        "Becoming.ReflexivePrediction",
+        "Becoming.Prelude",
+        "Becoming.CoreHelpers",
+        "Becoming.Ideals",
+        "Becoming.ContingentPlans",
+        "Becoming.Actuation",
+        "Becoming.TreeSearch",
+        "Becoming.Dispatch",
+        "Becoming.FaultEnvelopes",
+        "Becoming.Transactions",
+        "Becoming.Reconfiguration",
+        "Becoming.PooledEnvelopes",
+        "Becoming.WitnessRefinement",
+        "Becoming.WitnessRefinementRuns",
+        "Becoming.ChanceFloors",
+        "Becoming.IntegerOrder",
+        "Becoming.Acceptance",
+        "Becoming.GuardHorizon",
+        "Becoming.OpenedCorrection",
+        "Becoming.Countdown",
+        "Becoming.Lasting",
+        "Becoming.Copying",
+        "Becoming.Retrodiction",
+        "Becoming.CrossSituational",
+        "Becoming.Likeness",
+        "Becoming.Distinguishing",
+        "Becoming.JointPlans",
+        "Becoming.Composition",
+        "Becoming.Joining",
+        "Becoming.Granularity",
+        "Becoming.HistoryLanguages",
+        "Becoming.HistoryIdeals",
+        "Becoming.HistoryIdealsTraces",
+        "Becoming.Verification",
+        "Becoming.Coverage",
+        "Becoming.Presentations",
+        "Becoming.Carriers",
+        "Becoming.BranchingCorrespondence",
+        "Becoming.JointCorrespondence",
+        "Becoming.ListFootprints",
+        "Becoming.Fragments",
+        "Becoming.LocalUnits",
+        "Becoming.JoiningContexts",
+        "Becoming.JoiningCodes",
+        "Becoming.JoiningRoles",
+        "Becoming.Postponement",
+        "Becoming.Novelty",
+        "Becoming.Reading",
+        "Becoming.PlaceTransitionNets",
+        "Becoming.SharedCodes",
+        "Becoming.CountedCodes",
+        "Becoming.ExchangePremises",
+        "Becoming.OverExchange",
+        "Becoming.Readings",
+        "Becoming.MoveFormation",
+        "Becoming.Sensitivity",
+        "Becoming.Tail",
+        "Becoming.Courses",
+        "Becoming.Parting",
+        "Becoming.Onward",
+        "Becoming.Typicality",
+        "Becoming.ConditionalWeights",
+        "Becoming.Situations",
+        "Becoming.Propagation",
+        "Becoming.Regulation",
+        "Becoming.ReadingSchedule",
+        "Becoming.BandRest",
+        "Becoming.RegimeMargin",
+        "Becoming.RunTurns",
+        "Becoming.DrawHistory",
+        "Becoming.RoomNet",
+        "Becoming.RoomRuns",
+        "Becoming.ReaderRebuilding",
+        "Becoming.RuleRebuilding",
+        "Becoming.ListingRefutations",
+        "Becoming.Loops",
+        "Becoming.Remainder",
+        "Becoming.Routes",
+        "Becoming.Closing",
+        "Becoming.Thresholds",
+        "Becoming.Observation",
+        "Becoming.Frequency",
+        "Becoming.MutualDependence",
+        "Becoming.Gain",
+        "Becoming.KeepingWidening",
+        "Becoming.SelectionShift",
+        "Becoming.LineageRegions",
+        "Becoming.LineageRegimes",
+        "Becoming.LineageDrawdown",
+        "Becoming.WideningOnTheMap",
+        "Becoming.Gluing",
+        "Becoming.Runs",
+        "Becoming.CourseWorlds",
+        "Becoming.LearnableRuns",
+        "Becoming.PartialReadout",
+        "Becoming.CodeAcquisition",
+        "Becoming.RouteFormation",
+        "Becoming.ResponseLearning",
+        "Becoming.LearnedGrouping",
+        "Becoming.ParityReadings",
+        "Becoming.FinerTraces",
+        "Becoming.HistorySums",
+        "Becoming.FormedLoops",
+        "Becoming.AttractionRuns",
+        "Becoming.ContactCourses",
+        "Becoming.ContextualRuns",
+        "Becoming.ContinuingRuns",
+        "Becoming.CopyCourses",
+        "Becoming.CounterfactualRuns",
+        "Becoming.CouplingTraces",
+        "Becoming.CourseRoles",
+        "Becoming.HorizonWebs",
+        "Becoming.IdentificationRuns",
+        "Becoming.LastingRuns",
+        "Becoming.LearningRuns",
+        "Becoming.ListedWebs",
+        "Becoming.ReferencePlanTraces",
+        "Becoming.RouteTraces",
+        "Becoming.SeekingRuns",
+        "Becoming.SelectionRuns",
+        "Becoming.SensitivityWebs",
+        "Becoming.SituationTraces",
+        "Becoming.StrengthFlows",
+        "Becoming.TypicalRuns",
+        "Becoming.WeightedTraces",
+        "Becoming.LevelCoupling",
+        "Becoming.Interleavings",
+        "Becoming.CensusCounts",
+        "Becoming.CensusBinding",
+        "Becoming.Unrolling",
+        "Becoming.Labels",
+        "Becoming.Enough",
+        "Becoming.Settling",
+        "Becoming.LastChange",
+        "Becoming.LimitVerification",
+        "Becoming.SelectionGap",
+        "Becoming.SelectionReach",
+        "Becoming.UnitMatchings",
+        "Becoming.UnreadStandings",
+        "Becoming.DrawnBeyond",
+        "Becoming.WindowedWaiting",
+        "Becoming.PairSelection",
+        "Becoming.PairFlow",
+        "Becoming.PairChance",
+        "Becoming.JointDraw",
+        "Becoming.Optimum",
+        "Becoming.OptimumSeason",
+        "Becoming.CoupledDrawers",
+        "Becoming.SetPointOptimum",
+        "Becoming.SelectionPool",
+        "Becoming.SampledSelection",
+        "Becoming.PoolResponse",
+        "Becoming.Training",
+        "Becoming.PoolCourse",
+        "Becoming.Rejoining",
+        "Becoming.Lexical",
+        "Becoming.Frontier",
+        "Becoming.FrontierFrames",
+        "Becoming.FrontierWorlds",
+        "Becoming.Direction",
+        "Becoming.ScoreRepresentation",
+        "Becoming.Alternatives",
+        "Becoming.Bundles",
+        "Becoming.ActivationCapacity",
+        "Becoming.Narrowing",
+        "Becoming.NarrowingRuns",
+        "Becoming.ReadingLoop",
+        "Becoming.RevisionPlans",
+        "Becoming.HeldForReading",
+        "Becoming.ListingValuation",
+        "Becoming.SecuredContent",
+        "Becoming.ProfileReach",
+        "Becoming.RenewalBound",
+        "Becoming.Handoff",
+        "Becoming.RuleHandoff",
+        "Becoming.GrammarCourse",
+        "Becoming.GrammarRegularity",
+        "Becoming.ProcessRepresentation",
+        "Becoming.GrammarScope",
+        "Becoming.GrammarCases",
+        "Becoming.GrammarCrossing",
+        "Becoming.PremiseWitnesses",
+        "Becoming.PremisesTogether",
+        "Becoming.GrammarPath",
+        "Becoming.GuardedStep",
+        "Becoming.RoutesToC",
+        "Becoming.FlowCenters",
+        "Becoming.PersistingChoices",
+        "Becoming.BeyondCoupling",
+        "Becoming.OwnClass",
+        "Becoming.ConditionInTime",
+        "Becoming.ReadingsPersist",
+        "Becoming.FromTheDynamics",
+        "Becoming.ReadOffInTime",
+        "Becoming.TurningInTime",
+        "Becoming.LevelAlone",
+        "Becoming.WayUnderARule",
+        "Becoming.LineOnAStock",
+        "Becoming.WayOfUnits",
+        "Becoming.LineOnAStockCases",
+        "Becoming.ReadingsSpread",
+        "Becoming.SignificanceStatements",
+        "Becoming.AdaptiveLoops",
+        "Becoming.PacedStock",
+        "Becoming.MultiScaleViability",
+        "Becoming.OpenComposition",
+        "Becoming.PolyComposition",
+        "Becoming.CausalAbstraction",
+        "Becoming.ActiveInquiryLoop",
+        "Becoming.TransformativeViability",
+        "Becoming.StockFlowBridge",
+        "Becoming.EndogenousTurning",
+        "Becoming.UnifiedDrawdown",
+        "Becoming.EvolutionaryDrawdown",
+        "Becoming.ScopeDynamics",
+        "Becoming.EndogenousOrder",
+        "Becoming.AlignmentSpine",
+        "Becoming.MasterSpine",
+        "Becoming.RelSpan",
+        "Becoming.OplaxHistory",
+        "Becoming.DoubleKernel",
+        "Becoming.EndogenousEmergence",
+        "Becoming.EndogenousDetectionRace",
+        "Becoming.OpenEndedComposition",
+        "Becoming.PremiseRecognition",
+        "Becoming.PerformativeRecognition",
+        "Becoming.CausalConeDownstream",
+        "Becoming.HandoffOptionEntry",
+        "Becoming.SeamLoop",
+        "Becoming.SeamLoopSwitchoverBridge",
+        "Becoming.EndogenousHeadroomDP",
+        "Becoming.PulseSiteCapDiscovery",
+        "Becoming.AffectedPartyVerification",
+        "Becoming.DynamicSiteCapDiscovery",
+        "Becoming.DownstreamConcernAndMediatedReturn",
+        "Becoming.EvaluativeBridge"
+      ],
+      "declarations": [],
+      "declaration_counts": {},
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "c991a006048ada729508efdfaf8ae02169bdc1bb6d156310373ed9c642a57011": {
       "byte_size": 40315,
       "line_count": 717,
@@ -534478,6 +534952,694 @@
       },
       "print_axioms_commands": 0
     },
+    "d41d4a32e4ada34e96399d2d2dd72094b5ed421ad9d54e66636a0b9e49b68455": {
+      "byte_size": 56079,
+      "line_count": 961,
+      "imports": [
+        "Becoming.PremiseWitnesses",
+        "Becoming.GrammarPath"
+      ],
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "ReadsNoOrder.implies_comparison",
+          "qualified_name_hint": "Becoming.ReadsNoOrder.implies_comparison",
+          "line": 164
+        },
+        {
+          "kind": "theorem",
+          "name": "ReadsNoOrder.not_strictly_weaker",
+          "qualified_name_hint": "Becoming.ReadsNoOrder.not_strictly_weaker",
+          "line": 174
+        },
+        {
+          "kind": "theorem",
+          "name": "ReadsNoOrder.iff_of_weaker",
+          "qualified_name_hint": "Becoming.ReadsNoOrder.iff_of_weaker",
+          "line": 184
+        },
+        {
+          "kind": "def",
+          "name": "listingFrame",
+          "qualified_name_hint": "Becoming.Weighting.listingFrame",
+          "line": 202
+        },
+        {
+          "kind": "theorem",
+          "name": "extension_listingFrame_iff",
+          "qualified_name_hint": "Becoming.Weighting.extension_listingFrame_iff",
+          "line": 206
+        },
+        {
+          "kind": "theorem",
+          "name": "comparison_listingFrame_iff",
+          "qualified_name_hint": "Becoming.Weighting.comparison_listingFrame_iff",
+          "line": 219
+        },
+        {
+          "kind": "theorem",
+          "name": "increasingInOwn_iff_comparison",
+          "qualified_name_hint": "Becoming.Weighting.increasingInOwn_iff_comparison",
+          "line": 228
+        },
+        {
+          "kind": "def",
+          "name": "higher",
+          "qualified_name_hint": "Becoming.Weighting.higher",
+          "line": 244
+        },
+        {
+          "kind": "theorem",
+          "name": "le_higher_left",
+          "qualified_name_hint": "Becoming.Weighting.le_higher_left",
+          "line": 246
+        },
+        {
+          "kind": "theorem",
+          "name": "le_higher_right",
+          "qualified_name_hint": "Becoming.Weighting.le_higher_right",
+          "line": 252
+        },
+        {
+          "kind": "theorem",
+          "name": "higher_cases",
+          "qualified_name_hint": "Becoming.Weighting.higher_cases",
+          "line": 258
+        },
+        {
+          "kind": "def",
+          "name": "reach",
+          "qualified_name_hint": "Becoming.Weighting.reach",
+          "line": 268
+        },
+        {
+          "kind": "theorem",
+          "name": "refusal_le_reach",
+          "qualified_name_hint": "Becoming.Weighting.refusal_le_reach",
+          "line": 274
+        },
+        {
+          "kind": "theorem",
+          "name": "le_reach",
+          "qualified_name_hint": "Becoming.Weighting.le_reach",
+          "line": 285
+        },
+        {
+          "kind": "theorem",
+          "name": "reach_attained",
+          "qualified_name_hint": "Becoming.Weighting.reach_attained",
+          "line": 301
+        },
+        {
+          "kind": "theorem",
+          "name": "reach_le",
+          "qualified_name_hint": "Becoming.Weighting.reach_le",
+          "line": 322
+        },
+        {
+          "kind": "theorem",
+          "name": "reach_le_of_includes",
+          "qualified_name_hint": "Becoming.Weighting.reach_le_of_includes",
+          "line": 331
+        },
+        {
+          "kind": "theorem",
+          "name": "reach_eq_of_refused",
+          "qualified_name_hint": "Becoming.Weighting.reach_eq_of_refused",
+          "line": 338
+        },
+        {
+          "kind": "def",
+          "name": "outside",
+          "qualified_name_hint": "Becoming.Weighting.outside",
+          "line": 349
+        },
+        {
+          "kind": "theorem",
+          "name": "reach_outside",
+          "qualified_name_hint": "Becoming.Weighting.reach_outside",
+          "line": 351
+        },
+        {
+          "kind": "theorem",
+          "name": "outside_of_not",
+          "qualified_name_hint": "Becoming.Weighting.outside_of_not",
+          "line": 357
+        },
+        {
+          "kind": "theorem",
+          "name": "lt_reach_of_exceeds",
+          "qualified_name_hint": "Becoming.Weighting.lt_reach_of_exceeds",
+          "line": 363
+        },
+        {
+          "kind": "def",
+          "name": "NoneWorseSomeBetter",
+          "qualified_name_hint": "Becoming.Weighting.NoneWorseSomeBetter",
+          "line": 372
+        },
+        {
+          "kind": "theorem",
+          "name": "widens_iff_noneWorseSomeBetter",
+          "qualified_name_hint": "Becoming.Weighting.widens_iff_noneWorseSomeBetter",
+          "line": 379
+        },
+        {
+          "kind": "theorem",
+          "name": "increasing_iff_ranks_noneWorseSomeBetter",
+          "qualified_name_hint": "Becoming.Weighting.increasing_iff_ranks_noneWorseSomeBetter",
+          "line": 403
+        },
+        {
+          "kind": "theorem",
+          "name": "gains_every_widening_iff",
+          "qualified_name_hint": "Becoming.Weighting.gains_every_widening_iff",
+          "line": 412
+        },
+        {
+          "kind": "theorem",
+          "name": "choosers_mixed",
+          "qualified_name_hint": "Becoming.Weighting.choosers_mixed",
+          "line": 451
+        },
+        {
+          "kind": "def",
+          "name": "items",
+          "qualified_name_hint": "Becoming.Weighting.Refusing.items",
+          "line": 461
+        },
+        {
+          "kind": "def",
+          "name": "admitted",
+          "qualified_name_hint": "Becoming.Weighting.Refusing.admitted",
+          "line": 462
+        },
+        {
+          "kind": "def",
+          "name": "nothing",
+          "qualified_name_hint": "Becoming.Weighting.Refusing.nothing",
+          "line": 463
+        },
+        {
+          "kind": "theorem",
+          "name": "widens",
+          "qualified_name_hint": "Becoming.Weighting.Refusing.widens",
+          "line": 465
+        },
+        {
+          "kind": "theorem",
+          "name": "imposed_below",
+          "qualified_name_hint": "Becoming.Weighting.Refusing.imposed_below",
+          "line": 468
+        },
+        {
+          "kind": "theorem",
+          "name": "refused_unchanged",
+          "qualified_name_hint": "Becoming.Weighting.Refusing.refused_unchanged",
+          "line": 471
+        },
+        {
+          "kind": "theorem",
+          "name": "comparison_ranks_wide",
+          "qualified_name_hint": "Becoming.Weighting.Refusing.comparison_ranks_wide",
+          "line": 477
+        },
+        {
+          "kind": "def",
+          "name": "items",
+          "qualified_name_hint": "Becoming.Weighting.AnotherReads.items",
+          "line": 489
+        },
+        {
+          "kind": "def",
+          "name": "narrow",
+          "qualified_name_hint": "Becoming.Weighting.AnotherReads.narrow",
+          "line": 490
+        },
+        {
+          "kind": "def",
+          "name": "wide",
+          "qualified_name_hint": "Becoming.Weighting.AnotherReads.wide",
+          "line": 491
+        },
+        {
+          "kind": "def",
+          "name": "later",
+          "qualified_name_hint": "Becoming.Weighting.AnotherReads.later",
+          "line": 492
+        },
+        {
+          "kind": "def",
+          "name": "present",
+          "qualified_name_hint": "Becoming.Weighting.AnotherReads.present",
+          "line": 493
+        },
+        {
+          "kind": "def",
+          "name": "Takes",
+          "qualified_name_hint": "Becoming.Weighting.AnotherReads.Takes",
+          "line": 496
+        },
+        {
+          "kind": "theorem",
+          "name": "widens",
+          "qualified_name_hint": "Becoming.Weighting.AnotherReads.widens",
+          "line": 499
+        },
+        {
+          "kind": "theorem",
+          "name": "takes_narrow",
+          "qualified_name_hint": "Becoming.Weighting.AnotherReads.takes_narrow",
+          "line": 502
+        },
+        {
+          "kind": "theorem",
+          "name": "takes_wide",
+          "qualified_name_hint": "Becoming.Weighting.AnotherReads.takes_wide",
+          "line": 507
+        },
+        {
+          "kind": "theorem",
+          "name": "chooser_gains",
+          "qualified_name_hint": "Becoming.Weighting.AnotherReads.chooser_gains",
+          "line": 512
+        },
+        {
+          "kind": "theorem",
+          "name": "reading_falls",
+          "qualified_name_hint": "Becoming.Weighting.AnotherReads.reading_falls",
+          "line": 514
+        },
+        {
+          "kind": "theorem",
+          "name": "comparison_ranks_wide",
+          "qualified_name_hint": "Becoming.Weighting.AnotherReads.comparison_ranks_wide",
+          "line": 518
+        },
+        {
+          "kind": "def",
+          "name": "MutualBest",
+          "qualified_name_hint": "Becoming.Weighting.MutualBest",
+          "line": 534
+        },
+        {
+          "kind": "theorem",
+          "name": "not_lowered_of_no_bearing",
+          "qualified_name_hint": "Becoming.Weighting.not_lowered_of_no_bearing",
+          "line": 541
+        },
+        {
+          "kind": "def",
+          "name": "ownScore",
+          "qualified_name_hint": "Becoming.Weighting.Restraint.ownScore",
+          "line": 556
+        },
+        {
+          "kind": "def",
+          "name": "items",
+          "qualified_name_hint": "Becoming.Weighting.Restraint.items",
+          "line": 562
+        },
+        {
+          "kind": "def",
+          "name": "narrow",
+          "qualified_name_hint": "Becoming.Weighting.Restraint.narrow",
+          "line": 563
+        },
+        {
+          "kind": "def",
+          "name": "wide",
+          "qualified_name_hint": "Becoming.Weighting.Restraint.wide",
+          "line": 564
+        },
+        {
+          "kind": "theorem",
+          "name": "widens",
+          "qualified_name_hint": "Becoming.Weighting.Restraint.widens",
+          "line": 566
+        },
+        {
+          "kind": "theorem",
+          "name": "narrow_best",
+          "qualified_name_hint": "Becoming.Weighting.Restraint.narrow_best",
+          "line": 569
+        },
+        {
+          "kind": "theorem",
+          "name": "wide_best_iff",
+          "qualified_name_hint": "Becoming.Weighting.Restraint.wide_best_iff",
+          "line": 578
+        },
+        {
+          "kind": "theorem",
+          "name": "each_falls",
+          "qualified_name_hint": "Becoming.Weighting.Restraint.each_falls",
+          "line": 595
+        },
+        {
+          "kind": "theorem",
+          "name": "comparison_ranks_wide",
+          "qualified_name_hint": "Becoming.Weighting.Restraint.comparison_ranks_wide",
+          "line": 600
+        },
+        {
+          "kind": "def",
+          "name": "ParetoAmong",
+          "qualified_name_hint": "Becoming.Weighting.ParetoAmong",
+          "line": 616
+        },
+        {
+          "kind": "def",
+          "name": "NotBelow",
+          "qualified_name_hint": "Becoming.Weighting.NotBelow",
+          "line": 620
+        },
+        {
+          "kind": "theorem",
+          "name": "every_pareto_iff",
+          "qualified_name_hint": "Becoming.Weighting.every_pareto_iff",
+          "line": 626
+        },
+        {
+          "kind": "theorem",
+          "name": "pareto_increasing_iff_covers",
+          "qualified_name_hint": "Becoming.Weighting.pareto_increasing_iff_covers",
+          "line": 641
+        },
+        {
+          "kind": "theorem",
+          "name": "widens_unmarked",
+          "qualified_name_hint": "Becoming.Weighting.widens_unmarked",
+          "line": 661
+        },
+        {
+          "kind": "theorem",
+          "name": "not_adds_unmarked",
+          "qualified_name_hint": "Becoming.Weighting.not_adds_unmarked",
+          "line": 666
+        },
+        {
+          "kind": "theorem",
+          "name": "exists_selfConcerned_notBelow_not_increasing",
+          "qualified_name_hint": "Becoming.Weighting.exists_selfConcerned_notBelow_not_increasing",
+          "line": 674
+        },
+        {
+          "kind": "def",
+          "name": "RanksNotOwnBelow",
+          "qualified_name_hint": "Becoming.Weighting.RanksNotOwnBelow",
+          "line": 685
+        },
+        {
+          "kind": "theorem",
+          "name": "ranksNotOwnBelow_selfConcerned",
+          "qualified_name_hint": "Becoming.Weighting.ranksNotOwnBelow_selfConcerned",
+          "line": 688
+        },
+        {
+          "kind": "theorem",
+          "name": "notOwnBelow_stops",
+          "qualified_name_hint": "Becoming.Weighting.notOwnBelow_stops",
+          "line": 695
+        },
+        {
+          "kind": "def",
+          "name": "own",
+          "qualified_name_hint": "Becoming.Weighting.EachItsOwn.own",
+          "line": 711
+        },
+        {
+          "kind": "theorem",
+          "name": "covers",
+          "qualified_name_hint": "Becoming.Weighting.EachItsOwn.covers",
+          "line": 713
+        },
+        {
+          "kind": "theorem",
+          "name": "not_total",
+          "qualified_name_hint": "Becoming.Weighting.EachItsOwn.not_total",
+          "line": 716
+        },
+        {
+          "kind": "theorem",
+          "name": "not_increasing",
+          "qualified_name_hint": "Becoming.Weighting.EachItsOwn.not_increasing",
+          "line": 719
+        },
+        {
+          "kind": "theorem",
+          "name": "widening_is_no_weighting",
+          "qualified_name_hint": "Becoming.Weighting.widening_is_no_weighting",
+          "line": 731
+        },
+        {
+          "kind": "def",
+          "name": "StepAlike",
+          "qualified_name_hint": "Becoming.Weighting.StepAlike",
+          "line": 758
+        },
+        {
+          "kind": "theorem",
+          "name": "Increasing.stepAlike",
+          "qualified_name_hint": "Becoming.Weighting.Increasing.stepAlike",
+          "line": 762
+        },
+        {
+          "kind": "theorem",
+          "name": "increasing_iff_one_step",
+          "qualified_name_hint": "Becoming.Weighting.increasing_iff_one_step",
+          "line": 770
+        },
+        {
+          "kind": "def",
+          "name": "ranksLighter",
+          "qualified_name_hint": "Becoming.Weighting.ranksLighter",
+          "line": 780
+        },
+        {
+          "kind": "theorem",
+          "name": "ranksLighter_transitive",
+          "qualified_name_hint": "Becoming.Weighting.ranksLighter_transitive",
+          "line": 783
+        },
+        {
+          "kind": "theorem",
+          "name": "ranksLighter_alike",
+          "qualified_name_hint": "Becoming.Weighting.ranksLighter_alike",
+          "line": 788
+        },
+        {
+          "kind": "theorem",
+          "name": "ranksLighter_reverses",
+          "qualified_name_hint": "Becoming.Weighting.ranksLighter_reverses",
+          "line": 796
+        },
+        {
+          "kind": "def",
+          "name": "ranksOnlyMany",
+          "qualified_name_hint": "Becoming.Weighting.ranksOnlyMany",
+          "line": 801
+        },
+        {
+          "kind": "theorem",
+          "name": "ranksOnlyMany_alike",
+          "qualified_name_hint": "Becoming.Weighting.ranksOnlyMany_alike",
+          "line": 804
+        },
+        {
+          "kind": "theorem",
+          "name": "ranksOnlyMany_transitive",
+          "qualified_name_hint": "Becoming.Weighting.ranksOnlyMany_transitive",
+          "line": 808
+        },
+        {
+          "kind": "def",
+          "name": "items",
+          "qualified_name_hint": "Becoming.Weighting.OnlyMany.items",
+          "line": 826
+        },
+        {
+          "kind": "def",
+          "name": "nothing",
+          "qualified_name_hint": "Becoming.Weighting.OnlyMany.nothing",
+          "line": 827
+        },
+        {
+          "kind": "def",
+          "name": "wide",
+          "qualified_name_hint": "Becoming.Weighting.OnlyMany.wide",
+          "line": 828
+        },
+        {
+          "kind": "theorem",
+          "name": "ranked",
+          "qualified_name_hint": "Becoming.Weighting.OnlyMany.ranked",
+          "line": 831
+        },
+        {
+          "kind": "theorem",
+          "name": "not_increasing",
+          "qualified_name_hint": "Becoming.Weighting.OnlyMany.not_increasing",
+          "line": 839
+        },
+        {
+          "kind": "def",
+          "name": "items",
+          "qualified_name_hint": "Becoming.Weighting.ZeroWeight.items",
+          "line": 851
+        },
+        {
+          "kind": "def",
+          "name": "w",
+          "qualified_name_hint": "Becoming.Weighting.ZeroWeight.w",
+          "line": 852
+        },
+        {
+          "kind": "def",
+          "name": "nothing",
+          "qualified_name_hint": "Becoming.Weighting.ZeroWeight.nothing",
+          "line": 853
+        },
+        {
+          "kind": "theorem",
+          "name": "counted_step",
+          "qualified_name_hint": "Becoming.Weighting.ZeroWeight.counted_step",
+          "line": 855
+        },
+        {
+          "kind": "theorem",
+          "name": "uncounted_step",
+          "qualified_name_hint": "Becoming.Weighting.ZeroWeight.uncounted_step",
+          "line": 858
+        },
+        {
+          "kind": "theorem",
+          "name": "ranks_counted",
+          "qualified_name_hint": "Becoming.Weighting.ZeroWeight.ranks_counted",
+          "line": 864
+        },
+        {
+          "kind": "theorem",
+          "name": "not_ranks_uncounted",
+          "qualified_name_hint": "Becoming.Weighting.ZeroWeight.not_ranks_uncounted",
+          "line": 866
+        },
+        {
+          "kind": "theorem",
+          "name": "not_alike",
+          "qualified_name_hint": "Becoming.Weighting.ZeroWeight.not_alike",
+          "line": 868
+        },
+        {
+          "kind": "theorem",
+          "name": "not_increasing",
+          "qualified_name_hint": "Becoming.Weighting.ZeroWeight.not_increasing",
+          "line": 872
+        },
+        {
+          "kind": "def",
+          "name": "items",
+          "qualified_name_hint": "Becoming.Weighting.AboveNothing.items",
+          "line": 882
+        },
+        {
+          "kind": "def",
+          "name": "one",
+          "qualified_name_hint": "Becoming.Weighting.AboveNothing.one",
+          "line": 883
+        },
+        {
+          "kind": "def",
+          "name": "order",
+          "qualified_name_hint": "Becoming.Weighting.AboveNothing.order",
+          "line": 885
+        },
+        {
+          "kind": "theorem",
+          "name": "transitive",
+          "qualified_name_hint": "Becoming.Weighting.AboveNothing.transitive",
+          "line": 888
+        },
+        {
+          "kind": "def",
+          "name": "nothing",
+          "qualified_name_hint": "Becoming.Weighting.AboveNothing.nothing",
+          "line": 891
+        },
+        {
+          "kind": "def",
+          "name": "wide",
+          "qualified_name_hint": "Becoming.Weighting.AboveNothing.wide",
+          "line": 892
+        },
+        {
+          "kind": "theorem",
+          "name": "first_step",
+          "qualified_name_hint": "Becoming.Weighting.AboveNothing.first_step",
+          "line": 894
+        },
+        {
+          "kind": "theorem",
+          "name": "further_step",
+          "qualified_name_hint": "Becoming.Weighting.AboveNothing.further_step",
+          "line": 897
+        },
+        {
+          "kind": "theorem",
+          "name": "ranks_first",
+          "qualified_name_hint": "Becoming.Weighting.AboveNothing.ranks_first",
+          "line": 900
+        },
+        {
+          "kind": "theorem",
+          "name": "not_ranks_further",
+          "qualified_name_hint": "Becoming.Weighting.AboveNothing.not_ranks_further",
+          "line": 902
+        },
+        {
+          "kind": "theorem",
+          "name": "not_alike",
+          "qualified_name_hint": "Becoming.Weighting.AboveNothing.not_alike",
+          "line": 905
+        },
+        {
+          "kind": "theorem",
+          "name": "not_increasing",
+          "qualified_name_hint": "Becoming.Weighting.AboveNothing.not_increasing",
+          "line": 908
+        },
+        {
+          "kind": "theorem",
+          "name": "byOne_not_increasing",
+          "qualified_name_hint": "Becoming.Weighting.byOne_not_increasing",
+          "line": 917
+        },
+        {
+          "kind": "theorem",
+          "name": "increasing_on_downstream",
+          "qualified_name_hint": "Becoming.Weighting.increasing_on_downstream",
+          "line": 936
+        },
+        {
+          "kind": "theorem",
+          "name": "increasing_on_downstream_of_regularity",
+          "qualified_name_hint": "Becoming.Weighting.increasing_on_downstream_of_regularity",
+          "line": 946
+        }
+      ],
+      "declaration_counts": {
+        "def": 37,
+        "theorem": 74
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "d423cbaecf9e0ebb1adbd24425db53721d6db594e5d40e299c36610f1a74c763": {
       "byte_size": 25646,
       "line_count": 507,
@@ -550297,28 +551459,6 @@
         "unsafe": []
       },
       "print_axioms_commands": 39
-    },
-    "db812d61670d8feda7a608bf891746d7295dff9451d88a5746849bc3e0c54ec0": {
-      "byte_size": 797,
-      "line_count": 18,
-      "imports": [
-        "QuantumOperatorLayer.QuantumOperatorBase",
-        "QuantumOperatorLayer.IncompatibleObservables",
-        "QuantumOperatorLayer.SubalgebraBoundary",
-        "QuantumOperatorLayer.BellBlindness",
-        "QuantumOperatorLayer.PetzRecovery",
-        "QuantumOperatorLayer.QuantumCommutativeBridge"
-      ],
-      "declarations": [],
-      "declaration_counts": {},
-      "textual_markers": {
-        "sorry": [],
-        "admit": [],
-        "axiom": [],
-        "native_decide": [],
-        "unsafe": []
-      },
-      "print_axioms_commands": 0
     },
     "db86c041f40bfb4bfa05f4ce41dbf62f0ebb849bc27c2378bbba3798159c4432": {
       "byte_size": 8460,

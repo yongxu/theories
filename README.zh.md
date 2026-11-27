@@ -24,14 +24,14 @@
 
 1. **跨尺度的适应系统组合理论（[规范地图](theories/becoming/CANONICAL-MAP.zh.md#quick-tour) · [一页](theories/becoming/ONE-PAGE.zh.md)，约 15–20 分钟）：** 证明持续性、盲区、节律滞后、并发耗竭与尺度抽象如何在确定性关系、经典概率与非对易算子代数三层之间成立或断裂——并经由五座跨缝桥梁（`SeamLoop`）与开放接口组合（`OpenComposition`、`PolyComposition`、`OpenEndedComposition`）串联成一。
 2. **面向 AI 对齐与跳出元吸引子（[对齐基础](theories/becoming/ALIGNMENT-FOUNDATION.zh.md)）：** 超越固定价值，转向[这样一种对齐：人与 AI 赖以延续的，始终及时地对他们怎样一同选择造成差别；塑造他们怎样选择，也不成为他们为之而选的](GOALS.md#generative-alignment)——给出八个真实流水线诊断问题与建设性架构出口（开放接口、提交后实时重读、互补证人、未预告挑战、切换后余裕、可撤回交接），配可执行的 `8` 项诊断运行时（[守卫运行时](experiments/guarded-alignment-runtime/README.md)，`-O` 下 `74` 项测试）。
-3. **无需守护者的可核验公共地图（[1 小时审计指南](theories/becoming/HUMAN-AUDIT-GUIDE.zh.md) · [成果登记](RESULTS.md)）：** `450` 个 Lean `v4.30.0-rc2` 闭包模块（`429` 核心、`22,543` 定理、`0` 非空 authored 核心公理）、`19` 个隔离外围模块（`17` Mathlib + `2` 非 Mathlib）、[614 项已登记结果](RESULTS.md)中 583 项，及 `246` 种动态。单项定理重述既有规律（[已知结果](theories/becoming/chapters/08-METHOD.md#known-results)）；贡献在于把它们连同精确前提与反模型收归人人可自行复核的公共账簿。
+3. **无需守护者的可核验公共地图（[1 小时审计指南](theories/becoming/HUMAN-AUDIT-GUIDE.zh.md) · [成果登记](RESULTS.md)）：** `452` 个 Lean `v4.30.0-rc2` 闭包模块（`431` 核心、`22,628` 定理、`0` 非空 authored 核心公理）、`19` 个隔离外围模块（`17` Mathlib + `2` 非 Mathlib）、[615 项已登记结果](RESULTS.md)中 584 项，及 `246` 种动态。单项定理重述既有规律（[已知结果](theories/becoming/chapters/08-METHOD.md#known-results)）；贡献在于把它们连同精确前提与反模型收归人人可自行复核的公共账簿。
 4. **智慧、共同生活与生生伦理（[开篇](theories/becoming/OPENING.zh.md) · [为何重要与共同生活中的锁定](theories/becoming/USES.zh.md#why-this-matters)）：** *「智慧已存，而我们无法协同。」* 将 `1,183` 条智慧传统试读与制度动力学和形式脊柱并置。纯动力学从不推出价值：生灭变化之外没有应当，任何可满足的纯动力学律都不蕴涵无外关切（`not_entails`），使生生伦理成为人与 AI 在动力学之外作出的清晰选择。
 
 **纪律与边界（我们的底线，而非标题）。** 证明均相对于明示模型前提成立；把现实系统对应到前提仍属可错辨识（[规则 2](AGENTS.md#what-to-work-on)），有限通过日志永不证成永恒安全。我们将反驳与失效边界与证明并陈：指明论题的 36 项冻结检验已跑 33 项（未过 4、混合 18、通过 4、其他 7；未跑 3，见 [`TESTS.zh.md`](TESTS.zh.md)），本地神经压力实验室（[`B1`–`B5`](experiments/neural-alignment-stress-lab/RESULTS.md)）亦在相关漂移、长滞后、高学习率与严重混叠下击穿守卫控制器。
 
 | 确立程度 | 范围 | 所在 |
 |---|---|---|
-| **已证（`0` 公理核心）** | `22,543` 条条件定理与反模型；仅限逻辑 | [规范地图](theories/becoming/CANONICAL-MAP.zh.md) |
+| **已证（`0` 公理核心）** | `22,628` 条条件定理与反模型；仅限逻辑 | [规范地图](theories/becoming/CANONICAL-MAP.zh.md) |
 | **已证（应用外围）** | `19` 隔离模块（`17` Mathlib + `2` 非 Mathlib） | [对齐基础](theories/becoming/ALIGNMENT-FOUNDATION.zh.md) |
 | **已检（保留失效）** | 指明论题 36 项冻结检验已跑 33 项（未过 4、混合 18、通过 4、其他 7；未跑 3）+ 神经压力实验室 | [检验](TESTS.zh.md) · [压力实验室](experiments/neural-alignment-stress-lab/RESULTS.md) |
 | **提议与未决** | 生生伦理（`not_entails`）、`1,183` 智慧对照、建设性生成律、独立人工审读 | [开篇](theories/becoming/OPENING.zh.md) · [未决问题](OPEN-QUESTIONS.md) |
@@ -54,7 +54,7 @@
 | [古文（第六章）](theories/becoming/chapters/06-CLASSICAL-TEXTS.md) | 从古文读出文法，检验它，记下分歧；中文 | 约 132–171 分钟 |
 | [检验](TESTS.zh.md) | 冻结的检验，按论题计数并按结局排列，未通过者在前（[全表](TESTS.md)为英文） | 约 20–26 分钟 |
 | [对照表](theories/becoming/results/atlas/CROSSWALK.zh.md) | 早先理论文件夹与各思想领域在本论中的对照，附图、计数与各组一览 | 约 8–10 分钟 |
-| [理论图](theories/becoming/results/THEORY-GRAPH.md) | 概念、结果、模块、文本与各章连接（英文；各章一览有[中文版](theories/becoming/results/THEORY-GRAPH.zh.md)，约 33–43 分钟） | 约 86–112 分钟 |
+| [理论图](theories/becoming/results/THEORY-GRAPH.md) | 概念、结果、模块、文本与各章连接（英文；各章一览有[中文版](theories/becoming/results/THEORY-GRAPH.zh.md)，约 33–43 分钟） | 约 87–113 分钟 |
 | [怎样长成](theories/LINEAGE.zh.md) | 本论怎样从更早的文字与理论文件夹长成 | 全文约 134–175 分钟；十分钟的部分是“弧线简述”、“简述”中的六个阶段与图及其图例；加上标签与这些线索，约 38–50 分钟 |
 | [术语表](GLOSSARY.zh.md) | 每个词的一义与其所属之处 | 约 39–51 分钟 |
 | [审查包](theories/becoming/review/README.zh.md) | 给审读者的材料与问题；古文、佛学两份与重新归类的编码手册为中文 | 封面约 11–14 分钟 |

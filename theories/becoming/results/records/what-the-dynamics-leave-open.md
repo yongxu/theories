@@ -54,7 +54,7 @@ Hume's is–ought gap, stated for the represented dynamics: no statement about t
 - **formal-reuse**: [rivals-bounded-in-time](rivals-bounded-in-time.md). ReadsOnlyDynamics.admits_rival uses bounded_rival for the rival it admits; rival_iff_lacks has rival_of_outside as its case.
 - related, not a proved adapter: [continuation-condition-yields-living-significance](continuation-condition-yields-living-significance.md). Web.significance_undetermined evaluates two constant significances on a web; this record states the non-entailment for every statement reading only the dynamics.
 
-**Used by:** [route-b-joined](route-b-joined.md) (interpretive) · [route-b-universal-form-closed](route-b-universal-form-closed.md) · [whole-becoming-master-spine](whole-becoming-master-spine.md)
+**Used by:** [evaluative-independence-universal](evaluative-independence-universal.md) · [route-b-joined](route-b-joined.md) (interpretive) · [route-b-universal-form-closed](route-b-universal-form-closed.md) · [whole-becoming-master-spine](whole-becoming-master-spine.md)
 
 <a id="sources--来源"></a>
 ### Sources
@@ -70,6 +70,8 @@ Hume's is–ought gap, stated for the represented dynamics: no statement about t
 | receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261110T150330.459906Z/verification.json) | — |
 | receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261110T172100.128611Z/verification.json) | — |
 | receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261123T234229.023849Z/verification.json) | — |
+| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T100043.651380Z/verification.json) | — |
+| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T121821.910420Z/verification.json) | — |
 
 Aliases: `Becoming.ReadsOnlyDynamics`, `Becoming.readsOnlyDynamics_of`, `Becoming.ReadsOnlyDynamics.admits_rival`, `Becoming.ReadsOnlyDynamics.not_entails`, `Becoming.Rival`, `Becoming.rival_iff_lacks`, `Becoming.bounded_is_rival`, `Becoming.Unrestricted.not_rival`, `Becoming.not_rival_iff`, `Becoming.excludes_rivals_iff`, `Becoming.unrestricted_iff_not_rival`, `Becoming.not_rival_unrestricted_iff_stable`
 

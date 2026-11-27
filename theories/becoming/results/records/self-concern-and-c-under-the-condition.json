@@ -215,7 +215,7 @@
         "Becoming.increasingInOwn_with_net_converse",
         "Becoming.LineOfDescent.Endless.later_outside"
       ],
-      "sha256": "6cc0a05747e3ba246f3f93dc37b9f739663c8dd15ec4faba6df636e2d4a60a62"
+      "sha256": "1a4b29e937e1d02ca263e135f53ca7004a52a281263b9c752dbeff534acecaeb"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261101T000137.132110Z/verification.json",
@@ -288,12 +288,24 @@
       "role": "receipt",
       "sha256": "aa798fc3144ba175082c607a566aace673c91ded39bb64b58585d6af4c45a564",
       "declarations": []
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T100043.651380Z/verification.json",
+      "role": "receipt",
+      "sha256": "e2ad01693a9d4a946ea625ffbbcd071d182ae8535261ec39f02da52c20c923a5",
+      "declarations": []
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T121821.910420Z/verification.json",
+      "role": "receipt",
+      "sha256": "102d5b947acb2ce2d61bcd578dc5945228bb37b4fafd5a8ec3f882b7dd0b731c",
+      "declarations": []
     }
   ],
   "proof_bindings": [
     {
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PremiseWitnesses.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261110T172100.128611Z/verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T121821.910420Z/verification.json",
       "sha256_pointer": "/source_sha256/Becoming.PremiseWitnesses",
       "success_pointer": "/status",
       "success_value": "passed"

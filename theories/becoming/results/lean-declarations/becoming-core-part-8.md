@@ -11,6 +11,48 @@ Theorems and lemmas are individually listed; definitions and type declarations s
 
 ## Becoming pure core, part 8 of 8
 
+<a id="module-c5c02f33d020"></a>
+
+<details>
+<summary>SituationTraces.lean — 23 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SituationTraces.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/README.md) · Core receipt: core layer, bytes as checked
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SituationTraces.lean`
+
+Imports: `Becoming.FinerTraces`, `Becoming.TypicalRuns`, `Becoming.Resolution`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [Becoming.SituationTraces.distinct_map](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SituationTraces.lean#L59) | 59 |
+| [Becoming.SituationTraces.distinct_joinMap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SituationTraces.lean#L71) | 71 |
+| [Becoming.SituationTraces.distinct_upto](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SituationTraces.lean#L83) | 83 |
+| [Becoming.SituationTraces.occ_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SituationTraces.lean#L88) | 88 |
+| [Becoming.SituationTraces.distinct_of_occ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SituationTraces.lean#L93) | 93 |
+| [Becoming.SituationTraces.distinct_openSteps](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SituationTraces.lean#L113) | 113 |
+| [Becoming.SituationTraces.distinct_finerSteps](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SituationTraces.lean#L119) | 119 |
+| [Becoming.SituationTraces.distinct_finer](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SituationTraces.lean#L132) | 132 |
+| [Becoming.SituationTraces.finer_traces](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SituationTraces.lean#L158) | 158 |
+| [Becoming.SituationTraces.finer_twoTraces](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SituationTraces.lean#L173) | 173 |
+| [Becoming.SituationTraces.traces_count](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SituationTraces.lean#L182) | 182 |
+| [Becoming.SituationTraces.course_traces](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SituationTraces.lean#L186) | 186 |
+| [Becoming.SituationTraces.traces_typical](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SituationTraces.lean#L195) | 195 |
+| [Becoming.SituationTraces.event_traces_count](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SituationTraces.lean#L210) | 210 |
+| [Becoming.SituationTraces.event_traces_typical](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SituationTraces.lean#L216) | 216 |
+| [Becoming.SituationTraces.event_traces_concentrated](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SituationTraces.lean#L227) | 227 |
+| [Becoming.SituationTraces.course_traces_listed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SituationTraces.lean#L247) | 247 |
+| [Becoming.SituationTraces.signed_traces](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SituationTraces.lean#L270) | 270 |
+| [Becoming.SituationTraces.cancels_traces](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SituationTraces.lean#L283) | 283 |
+| [Becoming.SituationTraces.cancels_counts](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SituationTraces.lean#L291) | 291 |
+
+Definitions and types:
+
+- `def` [Becoming.SituationTraces.FinerTrace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SituationTraces.lean#L146) (L146)
+- `def` [Becoming.SituationTraces.Traces](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SituationTraces.lean#L152) (L152)
+- `def` [Becoming.SituationTraces.TwoTraces](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SituationTraces.lean#L169) (L169)
+
+</details>
+
 <a id="module-dadafeb9c9af"></a>
 
 <details>

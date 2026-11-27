@@ -131,6 +131,7 @@ import Becoming.MatchedCourses
 import Becoming.Correspondence
 import Becoming.Descent
 import Becoming.Standpoints
+import Becoming.EvaluativeIndependence
 import Becoming.Significance
 import Becoming.ValuationFrames
 import Becoming.RelativePosition
@@ -444,6 +445,7 @@ import Becoming.PulseSiteCapDiscovery
 import Becoming.AffectedPartyVerification
 import Becoming.DynamicSiteCapDiscovery
 import Becoming.DownstreamConcernAndMediatedReturn
+import Becoming.EvaluativeBridge
 
 /-!
 # The Theory of Becoming: the formal core
@@ -2035,6 +2037,7 @@ tagged instance or application.
   neutrality as the continuation condition is the AI's reading of Ren's proposal of 10 October 2026,
   adopted on Ren's delegation of 15 October 2026. Living significance is no longer an axiom: Ren folded it on 11
   October 2026.
+* `Becoming.EvaluativeIndependence` (L1): AI-written; 0-axiom universal parameter independence (`Independent`, `RivalPredicate`), graded/myopic, mixed-Pareto, stochastic-risk, and context firewalls, endogenous `CoupledValueSystem` invariance and return vs. outlay selection, and the 6-rung `ScopeLadder`.
 * `Becoming.Significance` (L2): the continuation condition, the condition of chapter §6.15 (a hypothesis
   where a theorem takes it; Ren folded what was Part II into the theory without axiom as that conditional
   section on 16 October 2026).
@@ -5463,6 +5466,7 @@ tagged instance or application.
 * `Becoming.AffectedPartyVerification` (L2): AI-written; 0-axiom affected-party pre-capture local verification race (`affected_party_wins_pre_capture_race`, two-sided deadline, `verifyCount` multi-site repair) and bounded truth-port false-alarm vs. multi-reporter fallback boundary.
 * `Becoming.DynamicSiteCapDiscovery` (L2): AI-written; 0-axiom post-probe `LeaseWindow` pre-commit reprobe (`reprobe_refresh_recovers_after_precommit_rewire` vs. TOCTOU wall), hidden shared-cap 3-way probing (`jointLoadProbe`), and minimax interval `SwitchoverHandoffGate` discharge.
 * `Becoming.DownstreamConcernAndMediatedReturn` (L2): AI-written; 0-axiom `08 §12` item 12 chain-context regularization (`full_chain_strictly_best_iff`, `actionCrossover_iff`, subsuming `TransferredConcernChain` Part 1 under Rule 4 / Board Rule 9), tripartite `not_entails` separation, and `L`-hop mediated return vs. one-way drain indifference.
+* `Becoming.EvaluativeBridge` (L2): AI-written; 0-axiom `EvaluativeIndependence` spine bridge (`readsOnlyDynamics_eq_independent`, `readsNoOrder_eq_independent`), `ClearingWithBystander` 5-rung ladder witness (`clearing_scope_ladder_witness`), and `evaluative_independence_master_theorem`.
 * `Becoming.LastingRuns` (L1): lasting and reaching on runs and courses.
 * `Becoming.LearningRuns` (L1): what a run's registered record fixes and what a learner reaching it
   does.

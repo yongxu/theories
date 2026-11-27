@@ -1,7 +1,7 @@
 {
  "about": "MV: the shared laws each law of a record rests on, by the Lean dependencies of its declarations, computed by tools/research/shared_laws.py from the measure (measure_grammar.py) and the checker cache. A measurement of Lean dependency only. Generated: edit nothing here; rerun the generator after a core landing or a change to a record's laws, COVERAGE.json, the measure, the dump or this generator.",
- "core_receipt": "20261127T021500.926859Z",
- "core_sources_sha256": "bf181ff99e05bf7843532d47e54e589e6c1d32a99799855e0e51141f50076595",
+ "core_receipt": "20261127T121821.910420Z",
+ "core_sources_sha256": "eb05025a4be5ecfb8718def681da2adbde09e74c2856e70d83a4d66c24968080",
  "from_dump": false,
  "inputs_sha256": {
   "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ou3b-master-laws-on-the-grammar/measure_grammar.py": "438b65fe8bc281ab9796cfbff00af7db8441123a5aba8f3779f7c08586b443c7",
@@ -58,16 +58,16 @@
   ]
  },
  "counts": {
-  "laws": 4629,
+  "laws": 4633,
   "no_declarations": 9,
   "outside": 458,
-  "grammar": 1192,
+  "grammar": 1193,
   "balance, represented": 644,
   "anchor, not reached": 103,
-  "no shared law": 2223,
+  "no shared law": 2226,
   "vocabulary_only": 106,
-  "closure": 668,
-  "balance": 938,
+  "closure": 669,
+  "balance": 939,
   "return": 263,
   "lumping": 103,
   "order": 122
@@ -19061,6 +19061,114 @@
     "shared_laws": [],
     "grammar": false,
     "dependence": "no shared law"
+   }
+  ],
+  "evaluative-independence-universal": [
+   {
+    "law": 1,
+    "declarations": [
+     "Becoming.EvaluativeIndependence.Independent",
+     "Becoming.EvaluativeIndependence.independent_of_dynamics",
+     "Becoming.EvaluativeIndependence.Independent.admits_rival",
+     "Becoming.EvaluativeIndependence.Independent.not_entails",
+     "Becoming.EvaluativeIndependence.Independent.not_entails_dep",
+     "Becoming.EvaluativeIndependence.Independent.cannot_entail",
+     "Becoming.EvaluativeIndependence.Independent.cannot_entail_dep",
+     "Becoming.EvaluativeIndependence.Independent.entails_iff_universal",
+     "Becoming.EvaluativeIndependence.Independent.entails_iff_universal_at_dep",
+     "Becoming.EvaluativeIndependence.Independent.implies_target",
+     "Becoming.EvaluativeIndependence.Independent.not_strictly_weaker",
+     "Becoming.EvaluativeIndependence.Independent.iff_of_weaker",
+     "Becoming.EvaluativeIndependence.independent_necessary_countermodel",
+     "Becoming.EvaluativeIndependence.counterparameter_necessary_countermodel",
+     "Becoming.EvaluativeIndependence.witness_necessary_countermodel",
+     "Becoming.EvaluativeIndependence.RivalPredicate",
+     "Becoming.EvaluativeIndependence.rivalPredicate_iff_lacks",
+     "Becoming.EvaluativeIndependence.excludes_rivals_universal_iff",
+     "Becoming.EvaluativeIndependence.not_rivalPredicate_implies_all_iff_dne"
+    ],
+    "shared_laws": [],
+    "grammar": false,
+    "dependence": "no shared law"
+   },
+   {
+    "law": 2,
+    "declarations": [
+     "Becoming.EvaluativeIndependence.positive_everywhere_yet_arbitrarily_myopic",
+     "Becoming.EvaluativeIndependence.nonMyopic_not_entails",
+     "Becoming.EvaluativeIndependence.nonWindowMyopic_not_entails",
+     "Becoming.EvaluativeIndependence.StrictOrder",
+     "Becoming.EvaluativeIndependence.mixed_aggregation_reversal_witness",
+     "Becoming.EvaluativeIndependence.aggregation_rule_not_entails_both",
+     "Becoming.EvaluativeIndependence.veto_free_preference_not_entails",
+     "Becoming.EvaluativeIndependence.lottery_swap_invariant",
+     "Becoming.EvaluativeIndependence.stochastic_risk_attitude_reversal",
+     "Becoming.EvaluativeIndependence.risk_attitude_not_entails_both",
+     "Becoming.EvaluativeIndependence.triangle_each_context_has_local_section",
+     "Becoming.EvaluativeIndependence.triangle_no_global_section",
+     "Becoming.EvaluativeIndependence.triangle_no_global_classical_assignment",
+     "Becoming.EvaluativeIndependence.context_indexed_not_entails"
+    ],
+    "shared_laws": [],
+    "grammar": false,
+    "dependence": "no shared law"
+   },
+   {
+    "law": 3,
+    "declarations": [
+     "Becoming.EvaluativeIndependence.CoupledValueSystem",
+     "Becoming.EvaluativeIndependence.coupledOrbit",
+     "Becoming.EvaluativeIndependence.ReachableState",
+     "Becoming.EvaluativeIndependence.coupled_orbit_invariant_beyond_obs",
+     "Becoming.EvaluativeIndependence.hObs_necessary_countermodel",
+     "Becoming.EvaluativeIndependence.coupled_obs_only_cannot_save_both_worlds",
+     "Becoming.EvaluativeIndependence.value_sensitive_coupled_policy_witness",
+     "Becoming.EvaluativeIndependence.refined_obs_admits_coupled_protector",
+     "Becoming.EvaluativeIndependence.PopulationScopeModel.yield_trichotomy",
+     "Becoming.EvaluativeIndependence.unreturned_outlay_selected_out",
+     "Becoming.EvaluativeIndependence.outlay_pos_necessary_countermodel",
+     "Becoming.EvaluativeIndependence.mediated_return_stabilizes_wide",
+     "Becoming.EvaluativeIndependence.population_scope_gap_grows",
+     "Becoming.EvaluativeIndependence.endogenous_revision_lock"
+    ],
+    "shared_laws": [],
+    "grammar": false,
+    "dependence": "no shared law"
+   },
+   {
+    "law": 4,
+    "declarations": [
+     "Becoming.EvaluativeIndependence.scope_ladder_strict_separations",
+     "Becoming.EvaluativeIndependence.affectedVeto_strictly_weaker_yet_blocks_one_way_harm",
+     "Becoming.EvaluativeBridge.webWithheldAffected",
+     "Becoming.EvaluativeBridge.webAffectedVeto_rejects_any_loss",
+     "Becoming.EvaluativeBridge.clearing_scope_ladder_witness",
+     "Becoming.EvaluativeBridge.evaluative_independence_master_theorem",
+     "QuantumOperatorLayer.real_geometric_positive_yet_arbitrarily_myopic",
+     "QuantumOperatorLayer.real_exponential_discounting_positive_yet_myopic",
+     "QuantumOperatorLayer.real_stochastic_expected_vs_floor_reversal",
+     "QuantumOperatorLayer.classical_zero_tv_coupled_value_blind",
+     "QuantumOperatorLayer.quantum_local_marginal_coupled_value_blind",
+     "QuantumOperatorLayer.quantum_local_marginal_cannot_split_bell_action",
+     "QuantumOperatorLayer.quantum_incompatible_povm_and_evaluative_firewall",
+     "QuantumOperatorLayer.three_layer_evaluative_independence_synthesis"
+    ],
+    "shared_laws": [
+     "closure",
+     "balance"
+    ],
+    "grammar": true,
+    "dependence": "grammar",
+    "outside": [
+     "QuantumOperatorLayer.real_geometric_positive_yet_arbitrarily_myopic",
+     "QuantumOperatorLayer.real_exponential_discounting_positive_yet_myopic",
+     "QuantumOperatorLayer.real_stochastic_expected_vs_floor_reversal",
+     "QuantumOperatorLayer.classical_zero_tv_coupled_value_blind",
+     "QuantumOperatorLayer.quantum_local_marginal_coupled_value_blind",
+     "QuantumOperatorLayer.quantum_local_marginal_cannot_split_bell_action",
+     "QuantumOperatorLayer.quantum_incompatible_povm_and_evaluative_firewall",
+     "QuantumOperatorLayer.three_layer_evaluative_independence_synthesis"
+    ]
    }
   ],
   "eventual-widening": [
@@ -71935,7 +72043,7 @@
   ],
   "lean_check": {
    "toolchain": "leanprover/lean4:v4.30.0-rc2",
-   "modules_sha256": "735254a0b2c7cf291bf697846ebd72c2e87ec42e35e80ab712ee5f975c880f06",
+   "modules_sha256": "69a97b3714c6ce4e96bc3ca2c90377c0bbbb651bad9c816b2c142d114bd6f4c6",
    "check_sha256": "2774f8e65f4bc3a34f6816fb469eff2975e1ef96f19edd6ad58717e7c4c9472f",
    "ran": true
   },

@@ -206,7 +206,7 @@
 <text x="506" y="1279.6" font-size="14" text-anchor="start" fill="#1c1917">的那一章；曲线旁的数字为其使用次数，15 次</text>
 <text x="506" y="1297.6" font-size="14" text-anchor="start" fill="#1c1917">及以上才标出。这一类由 AI 写成的记录指定；</text>
 <text x="506" y="1315.6" font-size="14" text-anchor="start" fill="#1c1917">登记检查核对接口具备其字段、且其所引是记录</text>
-<text x="506" y="1333.6" font-size="14" text-anchor="start" fill="#1c1917">中带散列的参考文献之一（全部 1485 条这样的</text>
+<text x="506" y="1333.6" font-size="14" text-anchor="start" fill="#1c1917">中带散列的参考文献之一（全部 1489 条这样的</text>
 <text x="506" y="1351.6" font-size="14" text-anchor="start" fill="#1c1917">边中有 891 条，所引的都是 Lean 文件）；没</text>
 <text x="506" y="1369.6" font-size="14" text-anchor="start" fill="#1c1917">有任何检查核对那里的 Lean 是否确实使用所引</text>
 <text x="506" y="1387.6" font-size="14" text-anchor="start" fill="#1c1917">的结果。</text>

@@ -1,0 +1,35 @@
+'QuantumOperatorLayer.RealPositiveWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumOperatorLayer.RealWindowDominated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumOperatorLayer.geometric_tail_bound_of_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumOperatorLayer.real_geometric_positive_yet_arbitrarily_myopic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QuantumOperatorLayer.exp_half_tail_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumOperatorLayer.real_exponential_discounting_positive_yet_myopic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QuantumOperatorLayer.finDistExpected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumOperatorLayer.finDistFloor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumOperatorLayer.real_stochastic_expected_vs_floor_reversal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QuantumOperatorLayer.classicalC2MacroSystem' does not depend on any axioms
+'QuantumOperatorLayer.classical_zero_tv_coupled_value_blind' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumOperatorLayer.quantumLocalMarginalSystem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumOperatorLayer.quantum_local_marginal_coupled_value_blind' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QuantumOperatorLayer.quantum_local_marginal_stationary_coupled_value_blind' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QuantumOperatorLayer.quantum_local_marginal_cannot_split_bell_action' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QuantumOperatorLayer.PhysicalQubitLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumOperatorLayer.ket0_satisfies_physicalQubitLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumOperatorLayer.quantum_incompatible_povm_and_evaluative_firewall' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QuantumOperatorLayer.three_layer_evaluative_independence_synthesis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
