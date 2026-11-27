@@ -48353,5 +48353,120 @@
         ]
       }
     ]
+  },
+  {
+    "id": "material-cognitive-flow-and-metacognition",
+    "name": {
+      "en": "Material-cognitive flow, inhibitory steering, and meta-cognition across L1, L2, and L3"
+    },
+    "family": "D",
+    "mechanism": {
+      "en": "Separates shared metabolic reserve exhaustion from attentional pinwheel bottlenecks while deriving graded interoceptive salience without panic lock; proves count-sensitized habit hijacks solo focus whereas bounded external co-regulation crosses the threshold and withdraws cleanly into autonomous selection; proves post-hoc narratives crash whereas precision-calibrated inhibitory hold (dHold < dFast, allowance-capped or two-tick confirmed) widens steerable reserve across L1 and L2; and synthesizes behavioral and XOR interaction concepts without pre-wired probe banks alongside L2 FEP/Dobrushin tubes and L3 Luders introspection."
+    },
+    "records": [
+      "material-cognitive-flow-and-metacognition"
+    ],
+    "declarations": [
+      "GenerativeViability.concurrent_thoughts_metabolic_overload_breaches",
+      "GenerativeViability.attentional_pinwheel_blocks_abundant_substrate",
+      "GenerativeViability.constructive_inner_ecology_viable",
+      "GenerativeViability.interoceptive_salience_preempts_silent_breach",
+      "GenerativeViability.unbounded_salience_panic_vs_graded_triage",
+      "GenerativeViability.sensitized_habit_hijacks_attention_and_starves_rival",
+      "GenerativeViability.dyadic_coregulation_scaffolds_and_withdraws_cleanly",
+      "GenerativeViability.epiphenomenal_narrative_trajectory_equivalence_and_crash",
+      "GenerativeViability.direct_flow_steering_viable_iff_headroom",
+      "GenerativeViability.inhibitory_hold_strictly_widens_steerable_headroom",
+      "GenerativeViability.chronic_false_alarms_exhaust_rescue_headroom",
+      "GenerativeViability.calibrated_hold_cap_and_two_tick_confirm_rescue",
+      "GenerativeViability.inhibitory_hold_joins_heldForReading",
+      "GenerativeViability.metacognitive_diagonal_tower_breaches_cone",
+      "GenerativeViability.self_sealing_metacog_worsens_burden_and_opens_nothing",
+      "GenerativeViability.flow_tension_metacog_births_concept_and_opens_correction",
+      "GenerativeViability.endogenous_residual_synthesis_splits_without_probe_bank",
+      "GenerativeViability.interaction_synthesis_escapes_xor_stall_and_opens_correction",
+      "GenerativeViability.cognitiveFlow_evaluative_firewall",
+      "GenerativeViability.l2_fep_coarse_blindness_vs_refined_flow_viability",
+      "GenerativeViability.l2_stochastic_hold_precision_calibration_iff",
+      "GenerativeViability.l3_introspection_disturbance_vs_commuting_widening",
+      "GenerativeViability.material_cognitive_metacognitive_periodic_table"
+    ],
+    "base": "any type",
+    "hypotheses": [
+      {
+        "record": "material-cognitive-flow-and-metacognition",
+        "index": 1
+      },
+      {
+        "record": "material-cognitive-flow-and-metacognition",
+        "index": 2
+      }
+    ],
+    "forbids": {
+      "en": "Inferring cognitive window schedulability from metabolic abundance alone, treating non-gating post-hoc narratives as trajectory-altering causes, opening corrections via self-sealing meta-partitions without executability gain, or deriving unrestricted concern from meta-cognitive viability."
+    },
+    "exits": [],
+    "transitions": [],
+    "tests": [],
+    "open": [
+      {
+        "en": "Precision-agility lag tradeoff on ultra-short lag = 2 bursts, high-LR neural representation thrashing (experiments/cognitive-flow-lab/RESULTS.md), biological neurochemistry of subcortical affects, rich perceptual binding, and phenomenal consciousness / subjective qualia remain outside functional proof.",
+        "source": "theories/becoming/chapters/03-KNOWING.md#open"
+      }
+    ],
+    "valence": "none asserted",
+    "beyond": {
+      "en": "Zero-axiom L1 CognitiveFlow + Mathlib L2/L3 CognitiveBridges inside Tier B #21 GenerativeViability."
+    },
+    "sources": [
+      "theories/becoming/chapters/03-KNOWING.md#r-material-cognitive-flow-and-metacognition"
+    ],
+    "standing_without_record": null,
+    "premises": [
+      {
+        "law": "GenerativeViability.inhibitory_hold_strictly_widens_steerable_headroom",
+        "takes": [
+          "card-discrete-steps",
+          "cf-inhibitory-hold-and-tension-refinement"
+        ]
+      },
+      {
+        "law": "GenerativeViability.calibrated_hold_cap_and_two_tick_confirm_rescue",
+        "takes": [
+          "card-discrete-steps",
+          "cf-inhibitory-hold-and-tension-refinement"
+        ]
+      },
+      {
+        "law": "GenerativeViability.endogenous_residual_synthesis_splits_without_probe_bank",
+        "takes": [
+          "card-discrete-steps",
+          "gv-inductive-renew-safe-and-monotone-iface",
+          "cf-inhibitory-hold-and-tension-refinement"
+        ]
+      },
+      {
+        "law": "GenerativeViability.dyadic_coregulation_scaffolds_and_withdraws_cleanly",
+        "takes": [
+          "card-discrete-steps",
+          "cf-inhibitory-hold-and-tension-refinement"
+        ]
+      },
+      {
+        "law": "GenerativeViability.flow_tension_metacog_births_concept_and_opens_correction",
+        "takes": [
+          "card-discrete-steps",
+          "gv-inductive-renew-safe-and-monotone-iface",
+          "cf-inhibitory-hold-and-tension-refinement"
+        ]
+      },
+      {
+        "law": "GenerativeViability.material_cognitive_metacognitive_periodic_table",
+        "takes": [
+          "card-discrete-steps",
+          "cf-inhibitory-hold-and-tension-refinement"
+        ]
+      }
+    ]
   }
 ]

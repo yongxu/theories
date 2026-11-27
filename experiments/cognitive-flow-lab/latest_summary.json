@@ -1,0 +1,60 @@
+{
+  "suite": "cognitive-flow-lab",
+  "version": "2.0.0",
+  "python_optimize": true,
+  "CF1_inner_ecology": {
+    "n_seeds": 40,
+    "pinwheel_2_3_7_metabolic_survival": 1.0,
+    "pinwheel_2_3_7_attentional_viability": 0.0,
+    "dyadic_2_4_4_joint_viability": 1.0,
+    "sensitized_habit_rival_starvation_rate": 1.0,
+    "posterior_two_step_unlock_rate": 1.0
+  },
+  "CF2_flow_steering": {
+    "n_seeds": 40,
+    "clean_rescue_epiphenomenal_survival": 0.0,
+    "clean_rescue_direct_steer_survival": 0.0,
+    "clean_rescue_inhibitory_hold_survival": 1.0,
+    "chronic_false_alarm_hold_survival": 0.15,
+    "chronic_false_alarm_target": 0.7,
+    "chronic_false_alarm_verdict": "DEFEATED_BOUNDARY_WALL",
+    "allowance_capped_hold_survival": 1.0,
+    "two_tick_confirm_hold_survival": 0.725,
+    "rapid_burst_lag2_confirm_survival": 0.0,
+    "rapid_burst_lag2_verdict": "DEFEATED_RAPID_BURST_WALL"
+  },
+  "CF3_metacognition": {
+    "n_seeds": 40,
+    "coarse_fixed_survival": 0.5,
+    "self_sealing_metacog_survival": 0.5,
+    "unbounded_diagonal_tower_survival": 0.0,
+    "tension_split_metacog_survival": 1.0,
+    "xor_greedy_1probe_escape_rate": 0.0,
+    "xor_2probe_dp_escape_rate": 1.0
+  },
+  "CF4_interoceptive_salience": {
+    "n_seeds": 40,
+    "exogenous_routine_silent_stock_survival": 0.0,
+    "graded_interoceptive_triage_survival": 1.0,
+    "ungraded_panic_cascade_window_viability": 0.0
+  },
+  "CF5_feature_synthesis_and_neural_mlp": {
+    "n_seeds": 40,
+    "endogenous_residual_synthesis_separates": true,
+    "composite_interaction_xor_escapes": true,
+    "linear_readout_xor_survival": 0.225,
+    "linear_readout_mean_xor_accuracy": 0.113,
+    "gated_mlp_xor_survival": 1.0,
+    "gated_mlp_mean_xor_accuracy": 1.0,
+    "thrashing_high_lr_mlp_survival": 0.125,
+    "thrashing_high_lr_verdict": "DEFEATED_NEURAL_THRASHING_WALL"
+  },
+  "CF6_dyadic_coregulation": {
+    "n_seeds": 40,
+    "solo_k0_post_withdrawal_freedom": 0.0,
+    "premature_k1_post_withdrawal_freedom": 0.0,
+    "calibrated_k2_post_withdrawal_freedom": 1.0,
+    "unguarded_parasitic_coreg_survival": 0.0,
+    "strict_non_drain_gated_coreg_survival": 1.0
+  }
+}

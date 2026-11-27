@@ -1,0 +1,17 @@
+import MovingFeatureCone
+#check @Becoming.MovingFeatureCone.ep_implies_fp
+#check @Becoming.MovingFeatureCone.eig2x2Top_char_eq
+#check @Becoming.MovingFeatureCone.eig2x2Top_ge_diag
+#check @Becoming.MovingFeatureCone.eig2x2_cone_tau_iff
+#check @Becoming.MovingFeatureCone.eig2x2_latch3_iff_cone
+#check @Becoming.MovingFeatureCone.top_cone_iff
+#check @Becoming.MovingFeatureCone.schur_block_reduction
+#check @Becoming.MovingFeatureCone.schur_woodbury_qr_reduction
+#check @Becoming.MovingFeatureCone.schur_effective_latch3_iff_cone
+#check @Becoming.MovingFeatureCone.schur_perturbation_cone_stability
+#check @Becoming.MovingFeatureCone.fp_sandwich
+#check @Becoming.MovingFeatureCone.intra_boundary_or_osc
+#check @Becoming.MovingFeatureCone.feature_delay_headroom
+#check @Becoming.MovingFeatureCone.feature_delay_extra_headroom
+#check @Becoming.MovingFeatureCone.feature_delay_linear_fa_collapse
+#check @Becoming.MovingFeatureCone.two_stage_rotation_relapse

@@ -43,12 +43,17 @@ import check_becoming as core  # noqa: E402
 
 TARGET = "GenerativeViability"
 CORE_MODULE = "GenerativeViability.Core"
+COGNITIVE_CORE_MODULE = "GenerativeViability.CognitiveFlow"
 L2_MODULE = "GenerativeViability.ContinuousFEPBridge"
 L3_MODULE = "GenerativeViability.DynamicSubalgebraBoundary"
+COGNITIVE_BRIDGE_MODULE = "GenerativeViability.CognitiveBridges"
+L1_ZERO_AXIOM_MODULES = {CORE_MODULE, COGNITIVE_CORE_MODULE}
 PACKAGE_MODULES = [
     CORE_MODULE,
+    COGNITIVE_CORE_MODULE,
     L2_MODULE,
     L3_MODULE,
+    COGNITIVE_BRIDGE_MODULE,
     TARGET,
 ]
 QUANTUM_MODULES = [
@@ -472,8 +477,8 @@ def check_mathlib_whitelist(sources: dict[str, bytes], mpaths: list[Path]) -> di
     used: dict[str, list[str]] = {}
     for mod in PACKAGE_MODULES:
         m_imports = [imp for imp in imports_of_bytes(sources[mod]) if imp.split(".")[0] in EXTERNAL]
-        if mod == CORE_MODULE:
-            require(not m_imports, (mod, "L1 Core must have zero external/Mathlib imports", m_imports))
+        if mod in L1_ZERO_AXIOM_MODULES:
+            require(not m_imports, (mod, "L1 Core/CognitiveFlow must have zero external/Mathlib imports", m_imports))
         for imp in m_imports:
             require(
                 not any(imp == bad or imp.startswith(bad) for bad in FORBIDDEN_UNBUILT_MATHLIB),
@@ -735,15 +740,17 @@ def main(argv: list[str] | None = None) -> None:
         module_records = []
         layer_map = {
             CORE_MODULE: "layer1-core",
+            COGNITIVE_CORE_MODULE: "layer1-cognitive-flow",
             L2_MODULE: "layer2-fep-bridge",
             L3_MODULE: "layer3-subalgebra-boundary",
+            COGNITIVE_BRIDGE_MODULE: "layer2-3-cognitive-bridges",
             TARGET: "root-reexport",
         }
         env_audit_out = outputs["env_audit"]
         for mod in PACKAGE_MODULES:
             registry = registries[mod]
             dependencies: dict[str, list[str]] = {}
-            allowed = set() if mod == CORE_MODULE else STANDARD_AXIOMS
+            allowed = set() if mod in L1_ZERO_AXIOM_MODULES else STANDARD_AXIOMS
             env_summary = audit_environment(env_audit_out, registry, mod, allowed)
             if mod in audited_mods:
                 output = outputs["audit " + mod]

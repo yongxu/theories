@@ -1,0 +1,21 @@
+@Generative.trace_reserve_bound : ∀ {State : Type u_1} {Action : Type u_2} {P : Generative.Process State Action}
+  (reserve : State → Nat),
+  (∀ (s : State) (a : Action) (t : State), P.step s a t → reserve t < reserve s) →
+    ∀ {s t : State} {as : List Action}, Generative.Trace P s as t → as.length + reserve t ≤ reserve s
+@Generative.trace_length_bound : ∀ {State : Type u_1} {Action : Type u_2} {P : Generative.Process State Action}
+  (reserve : State → Nat),
+  (∀ (s : State) (a : Action) (t : State), P.step s a t → reserve t < reserve s) →
+    ∀ {s t : State} {as : List Action}, Generative.Trace P s as t → as.length ≤ reserve s
+@Generative.no_nonempty_cycle_under_depletion : ∀ {State : Type u_1} {Action : Type u_2}
+  {P : Generative.Process State Action} (reserve : State → Nat),
+  (∀ (s : State) (a : Action) (t : State), P.step s a t → reserve t < reserve s) →
+    ∀ {s : State} {as : List Action}, Generative.Trace P s as s → as ≠ [] → False
+@Generative.infinite_execution_contradicts_depletion : ∀ {State : Type u_1} {Action : Type u_2}
+  {P : Generative.Process State Action} (reserve : State → Nat),
+  (∀ (s : State) (a : Action) (t : State), P.step s a t → reserve t < reserve s) →
+    ∀ (states : Nat → State) (actions : Nat → Action),
+      (∀ (n : Nat), P.step (states n) (actions n) (states (n + 1))) → False
+@Generative.no_infinite_execution_under_depletion : ∀ {State : Type u_1} {Action : Type u_2}
+  {P : Generative.Process State Action} (reserve : State → Nat),
+  (∀ (s : State) (a : Action) (t : State), P.step s a t → reserve t < reserve s) →
+    ¬∃ states actions, ∀ (n : Nat), P.step (states n) (actions n) (states (n + 1))
