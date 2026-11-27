@@ -70,11 +70,8 @@ theorem agree_refutes_factorizing_cert {U : Type} {Agree : U → U → Prop} {Pr
 /-- Specialization of `agree_refutes_factorizing_cert` to `OplaxHistory.FiberViabilitySplit`. -/
 theorem fiberSplit_via_agree_bus {U V : Type} {chiMap : U → V} {K : U → Prop}
     (hSplit : OplaxHistory.FiberViabilitySplit chiMap K) (Kq : V → Prop) :
-    ¬ ((∀ u, K u → Kq (chiMap u)) ∧ (∀ u, Kq (chiMap u) → K u)) := by
-  obtain ⟨u₁, u₂, heq, hk₁, hnk₂⟩ := hSplit
-  exact (agree_refutes_factorizing_cert (Agree := fun x y => chiMap x = chiMap y)
-    heq hk₁ hnk₂ (fun u => Kq (chiMap u))
-    (fun _ _ h hq => by dsimp only at h hq ⊢; rw [← h]; exact hq)).2.2
+    ¬ ((∀ u, K u → Kq (chiMap u)) ∧ (∀ u, Kq (chiMap u) → K u)) :=
+  OplaxHistory.fiberSplit_refutes_macro_viability_soundness hSplit Kq
 
 /-- Specialization of `agree_refutes_factorizing_cert` to `PremiseRecognition.PremiseMonitor`. -/
 theorem premiseMonitor_via_agree_bus {S Obs : Type}
@@ -848,7 +845,8 @@ theorem seamLoop_metaethical_firewall {Pos F D : Type} (p : Pos) (f : F)
         PerformativeRecognition.AntiGamingThresholdMet cfg' → Unrestricted sig') ∧
     (Clearing.valuation.Held ∧ ¬ Clearing.valuation.Significant ∧
       Clearing.valuation.living (.dweller, 0) ∧ ¬ Clearing.valuation.sig .clearer (.dweller, 0)) := by
-  have hMaster := MasterSpine.masterSpine_cannot_entail_unrestricted SeamLaw p f holds
+  have hMaster : ¬ (∀ d' (sig' : Pos → Nat → F → Prop), SeamLaw d' → Unrestricted sig') :=
+    fun entails => dynamicsLaw_cannot_entail_unrestricted holds p f (fun d' h sig' => entails d' sig' h)
   have hCone := CausalConeDownstream.causal_cone_metaethical_firewall p f SeamLaw holds
   have hPerf := PerformativeRecognition.performative_recognition_metaethical_firewall
     p f SeamLaw holds sig outside

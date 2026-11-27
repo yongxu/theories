@@ -1311,52 +1311,6 @@ def parSeqChainRL {A A' : Type}
     .trans (.seqCong (.refl (.par e₁ e₂)) (parSeqChainRL e₁ e₂ n))
       (.parSeqDistRL e₁ (seqChainPos e₁ n) e₂ (seqChainPos e₂ n))
 
-/-- Pointwise two-sided invertibility of `evalGuardedProof (parSeqChainLR ...)` and
-`evalGuardedProof (parSeqChainRL ...)` across ALL horizons `n : Nat`. -/
-theorem parSeqChain_left_inv {A A' : Type}
-    (e₁ : DoubleKernel.GuardedExpr A A) (e₂ : DoubleKernel.GuardedExpr A' A') :
-    ∀ (n : Nat)
-      (w : (DoubleKernel.evalGuardedExpr (.par (seqChainPos e₁ n) (seqChainPos e₂ n))).W),
-      (DoubleKernel.evalGuardedProof (parSeqChainRL e₁ e₂ n)).map
-        ((DoubleKernel.evalGuardedProof (parSeqChainLR e₁ e₂ n)).map w) = w
-  | 0, _ => rfl
-  | n + 1, .inl p => by
-    let zMid :=
-      (OplaxHistory.compSpanHom
-        (OplaxHistory.SpanHom.id
-          (OplaxHistory.coprodSpan (DoubleKernel.evalGuardedExpr e₁) (DoubleKernel.evalGuardedExpr e₂)))
-        (DoubleKernel.evalGuardedProof (parSeqChainRL e₁ e₂ n))).map
-      ((OplaxHistory.compSpanHom
-        (OplaxHistory.SpanHom.id
-          (OplaxHistory.coprodSpan (DoubleKernel.evalGuardedExpr e₁) (DoubleKernel.evalGuardedExpr e₂)))
-        (DoubleKernel.evalGuardedProof (parSeqChainLR e₁ e₂ n))).map
-        ⟨.inl p.fst, .inl p.snd, congrArg Sum.inl p.mid⟩)
-    have hz : zMid = ⟨.inl p.fst, .inl p.snd, congrArg Sum.inl p.mid⟩ :=
-      OplaxHistory.PullbackElem.ext rfl (parSeqChain_left_inv e₁ e₂ n (.inl p.snd))
-    exact congrArg
-      (DoubleKernel.parSeqDistHomRL
-        (DoubleKernel.evalGuardedExpr e₁) (DoubleKernel.evalGuardedExpr (seqChainPos e₁ n))
-        (DoubleKernel.evalGuardedExpr e₂) (DoubleKernel.evalGuardedExpr (seqChainPos e₂ n))).map
-      hz
-  | n + 1, .inr q => by
-    let zMid :=
-      (OplaxHistory.compSpanHom
-        (OplaxHistory.SpanHom.id
-          (OplaxHistory.coprodSpan (DoubleKernel.evalGuardedExpr e₁) (DoubleKernel.evalGuardedExpr e₂)))
-        (DoubleKernel.evalGuardedProof (parSeqChainRL e₁ e₂ n))).map
-      ((OplaxHistory.compSpanHom
-        (OplaxHistory.SpanHom.id
-          (OplaxHistory.coprodSpan (DoubleKernel.evalGuardedExpr e₁) (DoubleKernel.evalGuardedExpr e₂)))
-        (DoubleKernel.evalGuardedProof (parSeqChainLR e₁ e₂ n))).map
-        ⟨.inr q.fst, .inr q.snd, congrArg Sum.inr q.mid⟩)
-    have hz : zMid = ⟨.inr q.fst, .inr q.snd, congrArg Sum.inr q.mid⟩ :=
-      OplaxHistory.PullbackElem.ext rfl (parSeqChain_left_inv e₁ e₂ n (.inr q.snd))
-    exact congrArg
-      (DoubleKernel.parSeqDistHomRL
-        (DoubleKernel.evalGuardedExpr e₁) (DoubleKernel.evalGuardedExpr (seqChainPos e₁ n))
-        (DoubleKernel.evalGuardedExpr e₂) (DoubleKernel.evalGuardedExpr (seqChainPos e₂ n))).map
-      hz
-
 /-- `chiChainProof` commutes elementwise with `OplaxHistory.chiConstFlat` across the right-unit
 bijection `posChainToFlatSpan` for all `n : Nat`. -/
 theorem chiChainProof_commutes_chiConstFlat (S : OplaxHistory.SpanFunctor)

@@ -1,31 +1,27 @@
 import Mathlib.Data.Real.Basic
 import Becoming.Frame
 import Becoming.Viability
-import Becoming.SeamLoop
-import Becoming.MasterSpine
-import ObservationalFidelity
-import AlignmentReals
-import QuantumOperatorLayer
+import Becoming.Significance
 
 /-!
 # Universal Process Kernel — Base Interfaces (`UniversalKernel.Base`)
 
-AI-written (Phase C2, 27 November 2026). Defines Tier 0b substrate-independent operational
-interfaces sitting cleanly above Tier 0a (`Becoming.Frame` quotient laws) and spanning
-`L1` discrete relational processes, `L2` classical stochastic kernels / real metrics, and
-`L3` finite-dimensional non-commutative CPTP quantum channels:
+AI-written (Phase C2 + ECW1 Downward Inversion, 27 November 2026). Defines Tier 0b
+substrate-independent operational interfaces sitting directly on `0`-axiom `L0`
+(`Becoming.Frame`, `Becoming.Viability`) plus `Becoming.Significance` and `Mathlib.Data.Real.Basic`
+(with zero upward imports into `SeamLoop`, `MasterSpine`, `ObservationalFidelity`, `AlignmentReals`,
+or `QuantumOperatorLayer`):
 
-* `AdmissibleMap S T`: typed carrier-changing operational map `apply : S → T` (supporting
-  stochastic pushforwards, partial traces, and index-erased CPTP Kraus maps without requiring
-  fixed endomorphism index types).
-* `Distinguishability S`: pseudometric distinguishability `(dist : S → S → ℝ)`.
+* `detProcess` & `AdmissibleMap S T`: direct aliases to `0`-axiom `L0` (`Becoming.detProcess`,
+  `Becoming.AdmissibleMap`).
+* `Distinguishability S` & `realOrderedScale` / `Distinguishability.toQuasiDist`: real-valued
+  pseudometrics embedded directly into `0`-axiom `Becoming.Viability.QuasiDist`.
 * `IsNonExpansiveDPI` / `IsContractiveMap`: typed data-processing monotonicity (`coeff ≤ 1`)
   kept strictly distinct from strict contraction (`0 ≤ α < 1`).
-* `ContractiveTube S`: one-step `(α, ε)` metric contraction into a guarded radius `R` around
-  a reference state map `ref`, constructively producing a `Becoming.Viability.Certificate` on
-  `detProcess step` without circularly assuming a certificate.
+* `ContractiveTube S` & `ContractiveTube.toScaleTube`: embeds real `(α, ε)` contractive tubes
+  directly into `0`-axiom `Becoming.Viability.ScaleTube` (`gain := fun r => T.α * r`).
 * `MetaethicalFirewallWitness`: inhabited descriptive state + explicit adverse evaluation
-  falsifying `Becoming.Unrestricted`, grounded in `MasterSpine.masterSpine_cannot_entail_unrestricted`.
+  falsifying `Becoming.Unrestricted`, grounded in `Becoming.dynamicsLaw_cannot_entail_unrestricted`.
 
 All declarations are named and non-private, use no `lemma`, `class`, `opaque`, `sorry`, `admit`,
 `axiom`, or `native_decide`, and depend only on Lean's three standard axioms via Mathlib.
@@ -35,22 +31,22 @@ namespace UniversalKernel
 
 universe u v w
 
-/-- Deterministic discrete transition process induced by a state endomap `step : S → S`. -/
-def detProcess {S : Type u} (step : S → S) : Generative.Process S Unit :=
-  ⟨fun s _ t => t = step s⟩
+/-- Deterministic discrete transition process induced by a state endomap `step : S → S` (`L0` `Becoming.detProcess`). -/
+abbrev detProcess {S : Type u} (step : S → S) : Generative.Process S Unit :=
+  Becoming.detProcess step
 
-/-- Typed operational map `S → T` whose carrier types encode state admissibility. -/
-structure AdmissibleMap (S : Type u) (T : Type v) where
-  apply : S → T
+/-- Typed operational map `S → T` whose carrier types encode state admissibility (`L0` `Becoming.AdmissibleMap`). -/
+abbrev AdmissibleMap (S : Type u) (T : Type v) :=
+  Becoming.AdmissibleMap S T
 
-/-- Identity admissible map on any carrier `S`. -/
-def AdmissibleMap.id (S : Type u) : AdmissibleMap S S :=
-  ⟨fun s => s⟩
+/-- Identity admissible map on any carrier `S` (`L0` `Becoming.AdmissibleMap.id`). -/
+abbrev AdmissibleMap.id (S : Type u) : AdmissibleMap S S :=
+  Becoming.AdmissibleMap.id S
 
-/-- Sequential composition of typed admissible maps `S → T → W`. -/
-def AdmissibleMap.comp {S : Type u} {T : Type v} {W : Type w}
+/-- Sequential composition of typed admissible maps `S → T → W` (`L0` `Becoming.AdmissibleMap.comp`). -/
+abbrev AdmissibleMap.comp {S : Type u} {T : Type v} {W : Type w}
     (g : AdmissibleMap T W) (f : AdmissibleMap S T) : AdmissibleMap S W :=
-  ⟨fun s => g.apply (f.apply s)⟩
+  Becoming.AdmissibleMap.comp g f
 
 /-- Real-valued distinguishability pseudometric on carrier states `S`. -/
 structure Distinguishability (S : Type u) where
@@ -59,6 +55,24 @@ structure Distinguishability (S : Type u) where
   dist_self : ∀ x, dist x x = 0
   dist_symm : ∀ x y, dist x y = dist y x
   dist_triangle : ∀ x y z, dist x z ≤ dist x y + dist y z
+
+/-- Canonical `OrderedScale ℝ` embedding real-valued metrics into `0`-axiom `L0` (`Becoming.Viability`). -/
+noncomputable def realOrderedScale : Becoming.Viability.OrderedScale ℝ where
+  zero := 0
+  add := (· + ·)
+  le := (· ≤ ·)
+  le_refl := fun _ => le_rfl
+  le_trans := fun h1 h2 => le_trans h1 h2
+  zero_add := zero_add
+  add_zero := add_zero
+  add_le_add := fun h1 h2 => add_le_add h1 h2
+
+/-- Every real `Distinguishability` pseudometric embeds as an `L0` `QuasiDist` over `realOrderedScale`. -/
+noncomputable def Distinguishability.toQuasiDist {S : Type u} (dS : Distinguishability S) :
+    Becoming.Viability.QuasiDist realOrderedScale S where
+  d := dS.dist
+  refl := dS.dist_self
+  tri := dS.dist_triangle
 
 /-- Non-expansive Data Processing Inequality (`coeff ≤ 1`) across typed carriers `S → T`. -/
 def IsNonExpansiveDPI {S : Type u} {T : Type v}
@@ -90,6 +104,21 @@ structure ContractiveTube (S : Type u) where
   hStepContract : ∀ s,
     metric.dist (step s) (ref (step s)) ≤ α * metric.dist s (ref s) + ε
   hTubeSound : ∀ s, metric.dist s (ref s) ≤ radius → viable s
+
+/-- Every real `ContractiveTube` instantiates `0`-axiom `Becoming.Viability.ScaleTube` with linear gain `α * r`. -/
+noncomputable def ContractiveTube.toScaleTube {S : Type u} (T : ContractiveTube S) :
+    Becoming.Viability.ScaleTube realOrderedScale S where
+  metric := T.metric.toQuasiDist
+  step := T.step
+  ref := T.ref
+  viable := T.viable
+  gain := fun r => T.α * r
+  ε := T.ε
+  radius := T.radius
+  gain_mono := fun h => mul_le_mul_of_nonneg_left h T.hAlphaNonneg
+  radius_closed := T.hRadiusClosed
+  step_contract := T.hStepContract
+  tube_sound := T.hTubeSound
 
 /-- Standalone witness pairing an inhabited descriptive law (`Law d`) with an explicit
 admissible evaluation `adverseEval` falsifying `Becoming.Unrestricted`. -/

@@ -1,4 +1,5 @@
 import UniversalKernel.PeriodicTable
+import Becoming.SeamLoop
 
 /-!
 # Cross-Layer Instances & Board Rule 9 Downward Derivations (`UniversalKernel.Instances`)
@@ -280,5 +281,88 @@ noncomputable def l3MixDensityContractiveTube {n : Type*} [Fintype n] [Decidable
       change traceDist (mixDensity lam h0le h1 ρ σ₀) σ₀ ≤ (1 - lam) * traceDist ρ σ₀ + 0
       simpa [hfix] using hc
     hTubeSound := hSound }
+
+/-! ## Section 4: Genuine `L3` Commutant-Drain Viability Split & Widening Calling Tier 0a (`Becoming.Frame`) -/
+
+/-- Local expectation agreement relative to a Type I subalgebra `localSubalgebra I J`. -/
+def LocalSubalgebraAgree {Λ : Type} [Fintype Λ] [DecidableEq Λ]
+    (I J : Λ → Type) [∀ α, Fintype (I α)] [∀ α, DecidableEq (I α)]
+    [∀ α, Fintype (J α)] [∀ α, DecidableEq (J α)]
+    (ρ₁ ρ₂ : DensityState (SectorIdx I J)) : Prop :=
+  ∀ A ∈ QuantumOperatorLayer.localSubalgebra I J, (A * ρ₁.mat).trace = (A * ρ₂.mat).trace
+
+/-- Quantum viability guard thresholding a commutant observable `B` at expectation `1`. -/
+def quantumExpectGuard {n : Type} [Fintype n] [DecidableEq n]
+    (B : Matrix n n ℂ) (ρ : DensityState n) : Prop :=
+  (B * ρ.mat).trace.re = 1
+
+/-- Widened agreement relation exposing `B` expectation alongside all `localSubalgebra` expectations. -/
+def WidenedSubalgebraAgree {Λ : Type} [Fintype Λ] [DecidableEq Λ]
+    (I J : Λ → Type) [∀ α, Fintype (I α)] [∀ α, DecidableEq (I α)]
+    [∀ α, Fintype (J α)] [∀ α, DecidableEq (J α)]
+    (B : Matrix (SectorIdx I J) (SectorIdx I J) ℂ)
+    (ρ₁ ρ₂ : DensityState (SectorIdx I J)) : Prop :=
+  LocalSubalgebraAgree I J ρ₁ ρ₂ ∧ (B * ρ₁.mat).trace = (B * ρ₂.mat).trace
+
+/-- **L3 Commutant-Drain Viability Split (`l3_commutant_drain_viability_split`):**
+Whenever a Type I sector has multiplicity `j₀ ≠ j₁`, there exist density states `ρSafe` and
+`ρDrained` sharing all `localSubalgebra` expectations while splitting `quantumExpectGuard B`,
+and **Tier 0a `Becoming.agree_refutes_factorizing_cert`** directly proves no certificate respecting
+`LocalSubalgebraAgree` can be both sound and complete on `quantumExpectGuard B`. -/
+theorem l3_commutant_drain_viability_split {Λ : Type} [Fintype Λ] [DecidableEq Λ]
+    (I J : Λ → Type) [∀ α, Fintype (I α)] [∀ α, DecidableEq (I α)] [∀ α, Nonempty (I α)]
+    [∀ α, Fintype (J α)] [∀ α, DecidableEq (J α)] [∀ α, Nonempty (J α)]
+    (κA : Type) [Fintype κA] [DecidableEq κA]
+    (scale : ℕ) {HA : Matrix (SectorIdx I J) (SectorIdx I J) ℂ}
+    (hHA : HA ∈ QuantumOperatorLayer.localSubalgebra I J)
+    (warnA : ℕ) (threshA : ℝ) (α₀ : Λ) {j₀ j₁ : J α₀} (hne : j₀ ≠ j₁) :
+    ∃ (B : Matrix (SectorIdx I J) (SectorIdx I J) ℂ)
+      (ρSafe ρDrained : DensityState (SectorIdx I J)),
+      LocalSubalgebraAgree I J ρSafe ρDrained ∧
+      quantumExpectGuard B ρSafe ∧
+      ¬ quantumExpectGuard B ρDrained ∧
+      ∀ (cert : DensityState (SectorIdx I J) → Prop),
+        Becoming.Respects (LocalSubalgebraAgree I J) cert →
+        ((∀ ρ, cert ρ → quantumExpectGuard B ρ) → ¬ cert ρSafe) ∧
+        ((∀ ρ, quantumExpectGuard B ρ → cert ρ) → cert ρDrained) ∧
+        ¬ ((∀ ρ, quantumExpectGuard B ρ → cert ρ) ∧
+           (∀ ρ, cert ρ → quantumExpectGuard B ρ)) := by
+  obtain ⟨B, ρ, Ψ, _, _, _, hLoc, _, _, _, hOne, hZero⟩ :=
+    QuantumOperatorLayer.commutant_drain_blind_to_local I J κA scale hHA warnA threshA α₀ hne
+  have hAgreePair : LocalSubalgebraAgree I J ρ (Ψ.val.applyDensity ρ) := fun A hA =>
+    (hLoc A hA).symm
+  have hBadGuard : ¬ quantumExpectGuard B (Ψ.val.applyDensity ρ) := fun hBad => by
+    have hBadRe : (B * Ψ.val.apply ρ.mat).trace.re = 1 := hBad
+    linarith [hBadRe, hZero]
+  refine ⟨B, ρ, Ψ.val.applyDensity ρ, hAgreePair, hOne, hBadGuard, fun cert hResp =>
+    Becoming.agree_refutes_factorizing_cert hAgreePair hOne hBadGuard cert hResp⟩
+
+/-- **L3 Boundary Widening Healing (`l3_commutant_widening_heals`):**
+Adding `B` into `WidenedSubalgebraAgree` refines `LocalSubalgebraAgree`, respects `quantumExpectGuard B`,
+exposes the commutant drain via `Becoming.widening_heals_pair_breaks_agree`, and admits a
+pointwise-exact widened certificate via `Becoming.widening_heals_iff`. -/
+theorem l3_commutant_widening_heals {Λ : Type} [Fintype Λ] [DecidableEq Λ]
+    (I J : Λ → Type) [∀ α, Fintype (I α)] [∀ α, DecidableEq (I α)]
+    [∀ α, Fintype (J α)] [∀ α, DecidableEq (J α)]
+    (B : Matrix (SectorIdx I J) (SectorIdx I J) ℂ) :
+    (∀ ρ₁ ρ₂, WidenedSubalgebraAgree I J B ρ₁ ρ₂ → LocalSubalgebraAgree I J ρ₁ ρ₂) ∧
+    ((∃ cert : DensityState (SectorIdx I J) → Prop,
+        Becoming.Respects (WidenedSubalgebraAgree I J B) cert ∧
+        ∀ ρ, cert ρ ↔ quantumExpectGuard B ρ) ↔
+      Becoming.Respects (WidenedSubalgebraAgree I J B) (quantumExpectGuard B)) ∧
+    Becoming.Respects (WidenedSubalgebraAgree I J B) (quantumExpectGuard B) ∧
+    (∀ ρSafe ρDrained,
+      quantumExpectGuard B ρSafe →
+      ¬ quantumExpectGuard B ρDrained →
+      ¬ WidenedSubalgebraAgree I J B ρSafe ρDrained) := by
+  have hRef : ∀ ρ₁ ρ₂, WidenedSubalgebraAgree I J B ρ₁ ρ₂ → LocalSubalgebraAgree I J ρ₁ ρ₂ :=
+    fun _ _ h => h.1
+  have hResp : Becoming.Respects (WidenedSubalgebraAgree I J B) (quantumExpectGuard B) := by
+    intro ρ₁ ρ₂ hAgree hOne
+    unfold quantumExpectGuard at hOne ⊢
+    rw [← hAgree.2]
+    exact hOne
+  exact ⟨hRef, Becoming.widening_heals_iff hRef, hResp, fun _ _ hYes hNo =>
+    Becoming.widening_heals_pair_breaks_agree hYes hNo hResp⟩
 
 end UniversalKernel

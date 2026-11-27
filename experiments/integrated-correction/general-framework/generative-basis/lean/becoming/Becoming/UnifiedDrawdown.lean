@@ -853,17 +853,6 @@ theorem heldPair_as_parametric_instance :
     · exact hBase.2.2.1 .first (.head _)
     · exact hBase.2.2.1 .second (.tail _ (.head _))
 
-/-- Helper: construct `Web.FirstApart` directly from a monitor member `mon` that first differs
-at `T_warn`. -/
-theorem firstApart_of_monitor {F C : Type} {W : Web F C} {group : F → Prop}
-    {l_drain l_safe : Nat → C → Nat} {mon : F} {T_warn : Nat}
-    (monMem : group mon)
-    (diffAt : ¬ (W.Admits (l_drain T_warn) T_warn mon ↔ W.Admits (l_safe T_warn) T_warn mon))
-    (alikeBefore : ∀ g, group g → ∀ t, t < T_warn →
-      (W.Admits (l_drain t) t g ↔ W.Admits (l_safe t) t g)) :
-    W.FirstApart group l_drain l_safe T_warn :=
-  ⟨⟨mon, monMem, diffAt⟩, alikeBefore⟩
-
 /-- **Part A3 (`pooled_detects_before_collapse`).**
 Cleanly splits:
 1. Unpooled failure (`too_late_of_alike` & `separates_all_iff`): under unpooled `obs`, neither

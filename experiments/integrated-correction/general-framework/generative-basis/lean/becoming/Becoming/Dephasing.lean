@@ -246,13 +246,9 @@ theorem coherent_control_embedding : controlDensity (withBlank ⟨-1, 1⟩) = co
 def operations (S : Type) : Process S (S → S) := Assurance.ofMap fun s g => g s
 
 /-- **A course of operations reaches exactly the configuration the operations give in order.** -/
-theorem operations_trace_iff {S : Type} :
-    ∀ {s t : S} {gs : List (S → S)}, Trace (operations S) s gs t ↔ t = gs.foldl (fun x g => g x) s
-  | _, _, [] => ⟨fun path => (trace_nil_iff.mp path).symm, fun same => trace_nil_iff.mpr same.symm⟩
-  | _, _, _ :: _ => ⟨fun path => match trace_cons_iff.mp path with
-      | ⟨_, step, rest⟩ => (operations_trace_iff.mp rest).trans
-          (congrArg (fun x => List.foldl (fun (y : S) (g : S → S) => g y) x _) step),
-    fun same => .cons rfl (operations_trace_iff.mpr same)⟩
+theorem operations_trace_iff {S : Type} {s t : S} {gs : List (S → S)} :
+    Trace (operations S) s gs t ↔ t = gs.foldl (fun x g => g x) s :=
+  Assurance.trace_ofMap_iff (fun s g => g s)
 
 /-- **The two orders of X and Z end at configurations that are negatives of each other.** -/
 theorem orders_negate {v w w' : Vec} (first : Trace (operations Vec) v [xGate, zGate] w)

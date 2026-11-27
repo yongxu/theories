@@ -1300,12 +1300,10 @@ theorem runs_decoder_iff_of_section {π : S → K} {f : S → V} (sec : K → S)
    fun lumped => match (decodes_iff_of_section sec back).mpr lumped with
     | ⟨g, decodes⟩ => ⟨g, fun r n => decodes (r.state n)⟩⟩
 
-/-- A course of a law of change ends where its moves, taken in turn, take the start. -/
-theorem trace_foldl {f : S → A → S} :
-    ∀ {s t : S} {plan : List A}, Trace (ofMap f) s plan t → t = plan.foldl f s
-  | _, _, [], .nil _ => rfl
-  | _, _, _ :: rest, .cons moved tail =>
-    (trace_foldl tail).trans (congrArg (fun y => rest.foldl f y) moved)
+/-- A course of a law of change ends where its moves, taken in turn, take the start (`Assurance.trace_ofMap_iff`). -/
+theorem trace_foldl {f : S → A → S} {s t : S} {plan : List A} (path : Trace (ofMap f) s plan t) :
+    t = plan.foldl f s :=
+  (Assurance.trace_ofMap_iff f).mp path
 
 /-- **The reduced law carries every course.** Where a reduced law commutes with every move, what
 the reduction keeps at the end of a course of the law is the reduced law's fold of the course's

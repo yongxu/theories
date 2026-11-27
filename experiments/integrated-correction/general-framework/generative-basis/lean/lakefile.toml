@@ -42,6 +42,27 @@ srcDir = "becoming"
 roots = ["Becoming.RelSpan", "Becoming.CoreHelpers", "Becoming.Viability"]
 
 [[lean_lib]]
+name = "BecomingSpine"
+srcDir = "becoming"
+roots = [
+  "Becoming.World",
+  "Becoming.Selection",
+  "Becoming.Optimum",
+  "Becoming.ClosedCapture",
+  "Becoming.UnifiedDrawdown",
+  "Becoming.PacedStock",
+  "Becoming.OpenComposition",
+  "Becoming.OpenEndedComposition",
+  "Becoming.HandoffOptionEntry",
+  "Becoming.PremiseRecognition",
+  "Becoming.PerformativeRecognition",
+  "Becoming.EndogenousDetectionRace",
+  "Becoming.OplaxHistory",
+  "Becoming.SeamLoop",
+  "Becoming.EvaluativeIndependence",
+]
+
+[[lean_lib]]
 name = "Becoming"
 srcDir = "becoming"
 roots = ["Becoming"]

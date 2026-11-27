@@ -45,7 +45,7 @@ namespace Becoming
 
 open Generative
 
-universe u v
+universe u v w
 
 namespace Viability
 
@@ -340,6 +340,112 @@ theorem guarded_never_fails_iff {f : S → A → S} {adm : A → Prop} {guard : 
           ∀ n, guardedHistory f guard s d n = some (history f s d n)) ↔
         ∀ d : Nat → A, (∀ n, adm (d n)) → ∀ n, guard (history f s d n)).trans
     (never_leaves_iff_certificate h₀)
+
+/-! ## Carrier-Polymorphic Ordered Scales, Quasi-Metrics, DPI & Contractive Tubes (`L0`) -/
+
+universe z
+
+/-- Preordered additive scale (`0` axioms; instantiated by `Nat` in `L0` and `ℝ`/`NNReal` in `L2/L3`). -/
+structure OrderedScale (V : Type u) where
+  zero : V
+  add : V → V → V
+  le : V → V → Prop
+  le_refl : ∀ a, le a a
+  le_trans : ∀ {a b c : V}, le a b → le b c → le a c
+  zero_add : ∀ a, add zero a = a
+  add_zero : ∀ a, add a zero = a
+  add_le_add : ∀ {a b c d : V}, le a b → le c d → le (add a c) (add b d)
+
+/-- Canonical `Nat` ordered scale in `0`-axiom `L0`. -/
+def natOrderedScale : OrderedScale Nat where
+  zero := 0
+  add := Nat.add
+  le := Nat.le
+  le_refl := Nat.le_refl
+  le_trans := @Nat.le_trans
+  zero_add := Nat.zero_add
+  add_zero := Nat.add_zero
+  add_le_add := @Nat.add_le_add
+
+/-- Directed quasi-pseudometric over `OrderedScale V` (omits symmetry so asymmetric drawdown
+`SlackDist.drop` and symmetric `tvDist` / `traceDist` share one `L0` structure). -/
+structure QuasiDist {V : Type u} (M : OrderedScale V) (S : Type v) where
+  d : S → S → V
+  refl : ∀ x, d x x = M.zero
+  tri : ∀ x y z, M.le (d x z) (M.add (d x y) (d y z))
+
+/-- Non-expansive Data Processing Inequality (`coeff ≤ 1`) over any `OrderedScale`. -/
+def IsScaleDPI {V : Type u} {M : OrderedScale V} {S : Type v} {T : Type w}
+    (dS : QuasiDist M S) (dT : QuasiDist M T) (f : AdmissibleMap S T) : Prop :=
+  ∀ x y, M.le (dT.d (f.apply x) (f.apply y)) (dS.d x y)
+
+/-- Tail-recursive `n`-step self-map iteration (`Init`-only; definitionally equal to `Nat.iterate`). -/
+def iterMap {S : Type u} (g : S → S) : Nat → S → S
+  | 0, x => x
+  | n + 1, x => iterMap g n (g x)
+
+/-- Identity maps obey non-expansive DPI on every `QuasiDist`. -/
+theorem dpi_scale_id {V : Type u} {M : OrderedScale V} {S : Type v} (dS : QuasiDist M S) :
+    IsScaleDPI dS dS (AdmissibleMap.id S) :=
+  fun x y => M.le_refl (dS.d x y)
+
+/-- Composition of non-expansive DPI maps preserves non-expansive DPI across typed carriers. -/
+theorem dpi_scale_comp {V : Type u} {M : OrderedScale V} {S : Type v} {T : Type w} {W : Type z}
+    {dS : QuasiDist M S} {dT : QuasiDist M T} {dW : QuasiDist M W}
+    {g : AdmissibleMap T W} {f : AdmissibleMap S T}
+    (hg : IsScaleDPI dT dW g) (hf : IsScaleDPI dS dT f) :
+    IsScaleDPI dS dW (g.comp f) :=
+  fun x y => M.le_trans (hg (f.apply x) (f.apply y)) (hf x y)
+
+/-- `n`-step iteration of a non-expansive self-map preserves non-expansiveness. -/
+theorem dpi_scale_iter {V : Type u} {M : OrderedScale V} {S : Type v}
+    {dS : QuasiDist M S} {f : AdmissibleMap S S} (hf : IsScaleDPI dS dS f) :
+    ∀ (n : Nat) (x y : S), M.le (dS.d (iterMap f.apply n x) (iterMap f.apply n y)) (dS.d x y)
+  | 0, x, y => M.le_refl (dS.d x y)
+  | n + 1, x, y => M.le_trans (dpi_scale_iter hf n (f.apply x) (f.apply y)) (hf x y)
+
+/-- Carrier-polymorphic contractive/absorbing tube around `ref : S → S` with monotone gain `gain`
+and excursion `ε` satisfying `M.le (M.add (gain radius) ε) radius` (`0` axioms). -/
+structure ScaleTube {V : Type u} (M : OrderedScale V) (S : Type v) where
+  metric : QuasiDist M S
+  step : S → S
+  ref : S → S
+  viable : S → Prop
+  gain : V → V
+  ε : V
+  radius : V
+  gain_mono : ∀ {r₁ r₂ : V}, M.le r₁ r₂ → M.le (gain r₁) (gain r₂)
+  radius_closed : M.le (M.add (gain radius) ε) radius
+  step_contract : ∀ s, M.le (metric.d (step s) (ref (step s))) (M.add (gain (metric.d s (ref s))) ε)
+  tube_sound : ∀ s, M.le (metric.d s (ref s)) radius → viable s
+
+/-- Closed tube band `{s | d(s, ref s) ≤ radius}` of a `ScaleTube`. -/
+def ScaleTube.tubeSet {V : Type u} {M : OrderedScale V} {S : Type v}
+    (T : ScaleTube M S) (s : S) : Prop :=
+  M.le (T.metric.d s (T.ref s)) T.radius
+
+/-- **Proved-Once `L0` Tube Invariance (`ScaleTube.toViabilityInvariant`):**
+The tube band is an inductive `Frame.Invariant` of `detProcess T.step` (`0` axioms). -/
+theorem ScaleTube.toViabilityInvariant {V : Type u} {M : OrderedScale V} {S : Type v}
+    (T : ScaleTube M S) :
+    Invariant (detProcess T.step) T.tubeSet :=
+  fun s _ _ hstep hs => by
+    subst hstep
+    exact M.le_trans (T.step_contract s)
+      (M.le_trans (M.add_le_add (T.gain_mono hs) (M.le_refl T.ε)) T.radius_closed)
+
+/-- **Proved-Once `L0` Tube Certificate (`ScaleTube.toViabilityCertificate`):**
+Constructive `Viability.Certificate` built directly from `ScaleTube` (`0` axioms). -/
+theorem ScaleTube.toViabilityCertificate {V : Type u} {M : OrderedScale V} {S : Type v}
+    (T : ScaleTube M S) :
+    Certificate (detProcess T.step) T.viable T.tubeSet :=
+  ⟨T.tube_sound, T.toViabilityInvariant⟩
+
+/-- Every state in `T.tubeSet` belongs to the eternal `Viability.Kernel` of `detProcess T.step`. -/
+theorem ScaleTube.certifies_kernel {V : Type u} {M : OrderedScale V} {S : Type v}
+    (T : ScaleTube M S) {s : S} (hs : T.tubeSet s) :
+    Kernel (detProcess T.step) T.viable s :=
+  (T.toViabilityCertificate).kernel hs
 
 end Viability
 

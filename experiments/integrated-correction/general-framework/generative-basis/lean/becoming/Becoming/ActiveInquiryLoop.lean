@@ -59,6 +59,8 @@ open Generative
 
 namespace ActiveInquiryLoop
 
+open CoreHelpers (sub_lt_of_lt_add)
+
 /-! ## Part 0: Shared `L1` Variable-Draw & Margin Helpers -/
 
 /-- When `H ≤ probeTot` and `x_crit + (rem + 1) * probeTot + postSpan ≤ x`,
@@ -84,15 +86,6 @@ theorem explore_margin_step
     Naturals.le_sub_of_add_le (Nat.add_comm _ probeTot ▸ rearranged)
   exact Nat.le_trans subProbe
     (Nat.le_trans (Naturals.sub_antitone x hH) (Nat.le_add_right (x - H) g_val))
-
-theorem sub_lt_of_lt_add {x H d y : Nat} (hHd : H ≤ d) (hdx : d ≤ x) (hlt : x < H + y) :
-    x - d < y := by
-  have hHs : H ≤ x := Nat.le_trans hHd hdx
-  have hSum : H + (x - H) = x := Naturals.add_sub_of_le hHs
-  have hltSum : H + (x - H) < H + y := by rw [hSum]; exact hlt
-  have hlt1 : H + (x - H).succ ≤ H + y := (Nat.add_succ H (x - H)).symm ▸ hltSum
-  have h1 : x - H < y := Naturals.le_of_add_le_add_left hlt1
-  exact Nat.lt_of_le_of_lt (Naturals.sub_antitone x hHd) h1
 
 /-- Step-indexed variable-draw dichotomy over finite horizon `n`:
 either the level drops below `b` within `m ≤ n`, or it stays at or above `b` through `m` and

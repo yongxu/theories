@@ -1,4 +1,6 @@
 import UniversalKernel.UniversalLaws
+import ObservationalFidelity
+import QuantumOperatorLayer
 
 /-!
 # Periodic Table — Tier +1 Classical/Commutative Separation (`UniversalKernel.PeriodicTable`)

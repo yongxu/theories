@@ -25,14 +25,17 @@
       ]
     },
     {
-      "en": "Tier 0b Universal Laws (UniversalKernel.Base & UniversalKernel.UniversalLaws): Typed operational maps AdmissibleMap S T and distinguishability pseudometrics satisfy identity, compositional, iterative non-expansive DPI (dpi_id, dpi_comp, dpi_iter), and strict alpha-contractive scaling (contractive_iter); ContractiveTube constructively builds Becoming.Viability.Certificate (detProcess T.step) T.viable T.tubeSet without assuming an external certificate (ContractiveTube.toViabilityInvariant, ContractiveTube.toViabilityCertificate, ContractiveTube.certifies_kernel); L3 Type I subalgebra commutant-drain splits LocalSubalgebraAgree on quantumExpectGuard B and directly calls Becoming.agree_refutes_factorizing_cert and Becoming.widening_heals_iff (l3_commutant_drain_viability_split, l3_commutant_widening_heals); standalone MetaethicalFirewallWitness pairs an inhabited descriptive law with an adverse evaluation via MasterSpine.masterSpine_cannot_entail_unrestricted (metaethical_firewall_universal).",
+      "en": "Tier 0b Universal Laws (UniversalKernel.Base & UniversalKernel.UniversalLaws, downward-inverted onto L0 Becoming.Viability & Becoming.Significance): Typed operational maps AdmissibleMap S T and distinguishability pseudometrics embed via realOrderedScale / Distinguishability.toQuasiDist into 0-axiom L0, deriving identity, compositional, and iterative non-expansive DPI (dpi_id, dpi_comp, dpi_iter) as 1-line corollaries of Becoming.Viability alongside strict alpha-contractive scaling (contractive_iter); ContractiveTube embeds via ContractiveTube.toScaleTube into 0-axiom Becoming.Viability.ScaleTube to constructively build Becoming.Viability.Certificate (detProcess T.step) T.viable T.tubeSet (ContractiveTube.toViabilityInvariant, ContractiveTube.toViabilityCertificate, ContractiveTube.certifies_kernel); standalone MetaethicalFirewallWitness pairs an inhabited descriptive law with an adverse evaluation via Becoming.dynamicsLaw_cannot_entail_unrestricted (metaethical_firewall_universal).",
       "declarations": [
         "UniversalKernel.detProcess",
         "UniversalKernel.AdmissibleMap",
         "UniversalKernel.Distinguishability",
+        "UniversalKernel.realOrderedScale",
+        "UniversalKernel.Distinguishability.toQuasiDist",
         "UniversalKernel.IsNonExpansiveDPI",
         "UniversalKernel.IsContractiveMap",
         "UniversalKernel.ContractiveTube",
+        "UniversalKernel.ContractiveTube.toScaleTube",
         "UniversalKernel.MetaethicalFirewallWitness",
         "UniversalKernel.dpi_id",
         "UniversalKernel.dpi_comp",
@@ -42,11 +45,6 @@
         "UniversalKernel.ContractiveTube.toViabilityInvariant",
         "UniversalKernel.ContractiveTube.toViabilityCertificate",
         "UniversalKernel.ContractiveTube.certifies_kernel",
-        "UniversalKernel.LocalSubalgebraAgree",
-        "UniversalKernel.quantumExpectGuard",
-        "UniversalKernel.WidenedSubalgebraAgree",
-        "UniversalKernel.l3_commutant_drain_viability_split",
-        "UniversalKernel.l3_commutant_widening_heals",
         "UniversalKernel.metaethical_firewall_universal"
       ]
     },
@@ -71,7 +69,7 @@
       ]
     },
     {
-      "en": "Cross-Layer Instances, Downward TV-DPI Derivation & Root Synthesis (UniversalKernel.Instances & UniversalKernel): Embeds L1 via trivial discrete {0,1} metric and SeamLoop downward bridge (discreteDistinguishability, l1_discrete_map_trivial_dpi, l1InvariantTube, l1_seamloop_factorizing_via_frame); proves classical finite-kernel TV data processing downward from QuantumOperatorLayer.traceDist_data_processing via diagState_traceDist_eq_tvDist and kernelToKraus_applyDensity_diag (l2_kernel_tv_dpi_from_quantum); builds generic metric contraction tubes (metricLaxContractiveTube); establishes non-expansive DPI for all CPTP KrausChannels (l3_kraus_obeys_dpi) and strict (1 - lam) contractive viability tubes for depolarizing replacer maps mixDensity (l3_mixDensity_contractive, l3MixDensityContractiveTube); and unifies all components in universal_kernel_periodic_table_synthesis.",
+      "en": "Cross-Layer Instances, Downward TV-DPI Derivation, L3 Commutant-Drain Split & Root Synthesis (UniversalKernel.Instances & UniversalKernel): Embeds L1 via trivial discrete {0,1} metric and SeamLoop downward bridge (discreteDistinguishability, l1_discrete_map_trivial_dpi, l1InvariantTube, l1_seamloop_factorizing_via_frame); proves classical finite-kernel TV data processing downward from QuantumOperatorLayer.traceDist_data_processing via diagState_traceDist_eq_tvDist and kernelToKraus_applyDensity_diag (l2_kernel_tv_dpi_from_quantum); builds generic metric contraction tubes (metricLaxContractiveTube); establishes non-expansive DPI for all CPTP KrausChannels (l3_kraus_obeys_dpi), strict (1 - lam) contractive viability tubes for depolarizing replacer maps mixDensity (l3_mixDensity_contractive, l3MixDensityContractiveTube), and L3 Type I subalgebra commutant-drain splits and widening calling Tier 0a Becoming.Frame (LocalSubalgebraAgree, quantumExpectGuard, WidenedSubalgebraAgree, l3_commutant_drain_viability_split, l3_commutant_widening_heals); and unifies all components in universal_kernel_periodic_table_synthesis.",
       "declarations": [
         "UniversalKernel.discreteDistinguishability",
         "UniversalKernel.l1_discrete_map_trivial_dpi",
@@ -87,6 +85,11 @@
         "UniversalKernel.mixDensity",
         "UniversalKernel.l3_mixDensity_contractive",
         "UniversalKernel.l3MixDensityContractiveTube",
+        "UniversalKernel.LocalSubalgebraAgree",
+        "UniversalKernel.quantumExpectGuard",
+        "UniversalKernel.WidenedSubalgebraAgree",
+        "UniversalKernel.l3_commutant_drain_viability_split",
+        "UniversalKernel.l3_commutant_widening_heals",
         "UniversalKernel.universal_kernel_periodic_table_synthesis"
       ]
     }
@@ -110,7 +113,7 @@
     },
     {
       "kind": "scope",
-      "en": "MetaethicalFirewallWitness proves via MasterSpine.masterSpine_cannot_entail_unrestricted that inhabited descriptive dynamics leave Becoming.Unrestricted unentailed across arbitrary evaluations; Daoist/classical 生生 / 道可道 connections remain explicit interpretive readings rather than proved equivalences."
+      "en": "MetaethicalFirewallWitness proves via Becoming.dynamicsLaw_cannot_entail_unrestricted that inhabited descriptive dynamics leave Becoming.Unrestricted unentailed across arbitrary evaluations; Daoist/classical 生生 / 道可道 connections remain explicit interpretive readings rather than proved equivalences."
     }
   ],
   "counterexamples": [
@@ -121,7 +124,7 @@
       }
     },
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/universal-kernel/UniversalKernel/UniversalLaws.lean",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/universal-kernel/UniversalKernel/Instances.lean",
       "detail": {
         "en": "l3_commutant_drain_viability_split witnesses a Type I commutant-local drain invisible to all localSubalgebra observables, directly calling Tier 0a Becoming.agree_refutes_factorizing_cert."
       }
@@ -200,9 +203,12 @@
         "UniversalKernel.detProcess",
         "UniversalKernel.AdmissibleMap",
         "UniversalKernel.Distinguishability",
+        "UniversalKernel.realOrderedScale",
+        "UniversalKernel.Distinguishability.toQuasiDist",
         "UniversalKernel.IsNonExpansiveDPI",
         "UniversalKernel.IsContractiveMap",
         "UniversalKernel.ContractiveTube",
+        "UniversalKernel.ContractiveTube.toScaleTube",
         "UniversalKernel.MetaethicalFirewallWitness"
       ],
       "sha256": "e352130fbdfabfc1f71e783bb82d913064daf94538a0a55253e79aba9f1b1d66"
@@ -219,11 +225,6 @@
         "UniversalKernel.ContractiveTube.toViabilityInvariant",
         "UniversalKernel.ContractiveTube.toViabilityCertificate",
         "UniversalKernel.ContractiveTube.certifies_kernel",
-        "UniversalKernel.LocalSubalgebraAgree",
-        "UniversalKernel.quantumExpectGuard",
-        "UniversalKernel.WidenedSubalgebraAgree",
-        "UniversalKernel.l3_commutant_drain_viability_split",
-        "UniversalKernel.l3_commutant_widening_heals",
         "UniversalKernel.metaethical_firewall_universal"
       ],
       "sha256": "8fcda0a6125ca8ba8554c9c8e3715a7bf15c8ca8685e57c98fad777d89b66c9a"
@@ -267,7 +268,12 @@
         "UniversalKernel.l3_kraus_obeys_dpi",
         "UniversalKernel.mixDensity",
         "UniversalKernel.l3_mixDensity_contractive",
-        "UniversalKernel.l3MixDensityContractiveTube"
+        "UniversalKernel.l3MixDensityContractiveTube",
+        "UniversalKernel.LocalSubalgebraAgree",
+        "UniversalKernel.quantumExpectGuard",
+        "UniversalKernel.WidenedSubalgebraAgree",
+        "UniversalKernel.l3_commutant_drain_viability_split",
+        "UniversalKernel.l3_commutant_widening_heals"
       ],
       "sha256": "9f207eac4a51e85f3c2d93ba1298e6e35e0bcb064ed0e510067d2e129de6b843"
     },

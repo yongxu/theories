@@ -40,6 +40,7 @@ All declarations compile from Lean's prelude alone with empty axiom reports (`0`
 namespace Becoming.PolyComposition
 
 open Generative
+open CoreHelpers (div_mono_nat sub_add_le_add_sub_nat sub_sub_le_add_sub_nat)
 
 /-! ## Part 0: Shared Zero-Axiom Helpers -/
 
@@ -48,11 +49,6 @@ def sumPortDraws {α : Type} : List α → (α → Nat) → Nat
   | [], _ => 0
   | [a], f => f a
   | a :: b :: rest, f => f a + sumPortDraws (b :: rest) f
-
-theorem sumPortDraws_cons {α : Type} (a : α) (f : α → Nat) :
-    ∀ rest : List α, sumPortDraws (a :: rest) f = f a + sumPortDraws rest f
-  | [] => (Nat.add_zero (f a)).symm
-  | _ :: _ => rfl
 
 theorem sumPortDraws_le {α : Type} {f g : α → Nat} :
     ∀ {ports : List α}, (∀ a, a ∈ ports → f a ≤ g a) →
@@ -77,79 +73,10 @@ theorem sumPortDraws_append {α : Type} (f : α → Nat) :
     (congrArg (f a + ·) (sumPortDraws_append f (b :: rest) ys)).trans
       (Nat.add_assoc (f a) (sumPortDraws (b :: rest) f) (sumPortDraws ys f)).symm
 
-theorem le_sumPortDraws_of_mem {α : Type} {a : α} (f : α → Nat) :
-    ∀ {ports : List α}, a ∈ ports → f a ≤ sumPortDraws ports f
-  | [], mem => absurd mem ListTests.not_mem_nil
-  | [_], .head _ => Nat.le_refl _
-  | [_], .tail _ mem => absurd mem ListTests.not_mem_nil
-  | _ :: _ :: _, .head _ => Nat.le_add_right _ _
-  | x :: _ :: _, .tail _ mem =>
-    Nat.le_trans (le_sumPortDraws_of_mem f mem) (Nat.le_add_left _ (f x))
-
-/-- Left distributivity of `Nat` multiplication without `propext`. -/
-theorem mul_add_nat (a : Nat) : ∀ b c : Nat, a * (b + c) = a * b + a * c
-  | _, 0 => rfl
-  | b, c + 1 =>
-    (Nat.mul_succ a (b + c)).trans
-      ((congrArg (· + a) (mul_add_nat a b c)).trans
-        ((Nat.add_assoc (a * b) (a * c) a).trans
-          (congrArg (a * b + ·) (Nat.mul_succ a c).symm)))
-
-/-- Monotonicity of Euclidean division on `Nat` without `propext`. -/
-theorem div_mono_nat {a b : Nat} (hle : a ≤ b) : ∀ k : Nat, a / k ≤ b / k
-  | 0 => by
-    change a.div 0 ≤ b.div 0
-    rw [Nat.div.eq_1 a 0, Nat.div.eq_1 b 0,
-        CoreHelpers.dite_neg' (Nat.lt_irrefl 0), CoreHelpers.dite_neg' (Nat.lt_irrefl 0)]
-    exact Nat.le_refl 0
-  | k + 1 => by
-    have hk : 0 < k + 1 := Nat.succ_pos k
-    have da := CoreHelpers.div_mod_decomp hk a
-    have db := CoreHelpers.div_mod_decomp hk b
-    cases Nat.lt_or_ge (b / (k + 1)) (a / (k + 1)) with
-    | inr ge => exact ge
-    | inl lt =>
-      have hsucc : b / (k + 1) + 1 ≤ a / (k + 1) := lt
-      have hmul : (b / (k + 1)) * (k + 1) + (k + 1) ≤ (a / (k + 1)) * (k + 1) := by
-        rw [← Nat.succ_mul]
-        exact Nat.mul_le_mul_right (k + 1) hsucc
-      have hlt : b < a := by
-        calc b = (b / (k + 1)) * (k + 1) + b % (k + 1) := db.1
-          _ < (b / (k + 1)) * (k + 1) + (k + 1) := Nat.add_lt_add_left db.2 _
-          _ ≤ (a / (k + 1)) * (k + 1) := hmul
-          _ ≤ (a / (k + 1)) * (k + 1) + a % (k + 1) := Nat.le_add_right _ _
-          _ = a := da.1.symm
-      exact absurd hle (Nat.not_le_of_gt hlt)
-
-theorem sub_add_le_add_sub_nat (a b c d : Nat) : (a + c) - (b + d) ≤ (a - b) + (c - d) := by
-  have ha : a ≤ (a - b) + b := CoreHelpers.le_sub_add_nat a b
-  have hc : c ≤ (c - d) + d := CoreHelpers.le_sub_add_nat c d
-  have hac : a + c ≤ ((a - b) + (c - d)) + (b + d) :=
-    Nat.le_trans (Nat.add_le_add ha hc)
-      (Nat.le_of_eq (Nat.add_add_add_comm (a - b) b (c - d) d))
-  exact Naturals.sub_le_of_le_add (Nat.add_comm ((a - b) + (c - d)) (b + d) ▸ hac)
-
 theorem distNat_add_le (a b c d : Nat) : distNat (a + c) (b + d) ≤ distNat a b + distNat c d :=
   Nat.le_trans
     (Nat.add_le_add (sub_add_le_add_sub_nat a b c d) (sub_add_le_add_sub_nat b a d c))
     (Nat.le_of_eq (Nat.add_add_add_comm (a - b) (c - d) (b - a) (d - c)))
-
-theorem sub_sub_le_add_sub_nat (a b c d : Nat) : (a - c) - (b - d) ≤ (a - b) + (d - c) := by
-  have h1 : a ≤ (a - b) + b := CoreHelpers.le_sub_add_nat a b
-  have h2 : b ≤ (b - d) + d := CoreHelpers.le_sub_add_nat b d
-  have h3 : d ≤ (d - c) + c := CoreHelpers.le_sub_add_nat d c
-  have h4 : a ≤ (a - b) + ((b - d) + ((d - c) + c)) :=
-    Nat.le_trans h1 (Nat.add_le_add_left (Nat.le_trans h2 (Nat.add_le_add_left h3 (b - d))) (a - b))
-  have h5 : a ≤ ((a - b) + (d - c)) + (c + (b - d)) := by
-    refine Nat.le_trans h4 (Nat.le_of_eq ?_)
-    calc (a - b) + ((b - d) + ((d - c) + c))
-        = (a - b) + (((b - d) + (d - c)) + c) := congrArg ((a - b) + ·) (Nat.add_assoc _ _ _).symm
-      _ = (a - b) + (((d - c) + (b - d)) + c) := congrArg (fun x => (a - b) + (x + c)) (Nat.add_comm _ _)
-      _ = (a - b) + ((d - c) + ((b - d) + c)) := congrArg ((a - b) + ·) (Nat.add_assoc _ _ _)
-      _ = ((a - b) + (d - c)) + ((b - d) + c) := (Nat.add_assoc _ _ _).symm
-      _ = ((a - b) + (d - c)) + (c + (b - d)) := congrArg (((a - b) + (d - c)) + ·) (Nat.add_comm _ _)
-  rw [Naturals.sub_sub a c (b - d)]
-  exact Naturals.sub_le_of_le_add (Nat.add_comm ((a - b) + (d - c)) (c + (b - d)) ▸ h5)
 
 theorem distNat_sub_le (a b c d : Nat) : distNat (a - c) (b - d) ≤ distNat a b + distNat c d := by
   have h1 := sub_sub_le_add_sub_nat a b c d
@@ -642,35 +569,6 @@ theorem ofOpenComponent_trace_iff {S Obs Dist Int Ext Env : Type}
         | cons x xs ih => exact congrArg (x :: ·) ih)
     exact hmap ▸ h1⟩
 
-def ofOpenComponent_run_to_poly {S Obs Dist Int Ext Env : Type}
-    {C : OpenComposition.OpenComponent S Obs Dist Int Ext} {init : S}
-    {c : OpenComposition.InterfaceContract C init}
-    {obs : (Ext → Nat) → Obs} {channel : Bool → Nat → Env → Bool}
-    {G : Ext → (Ext → Nat) → Nat} {envDraw : Env → Ext → Nat} {jointAdm : Env → Prop}
-    (r : Run (OpenComposition.closedProcess C c obs channel G envDraw jointAdm)) :
-    Run (polyClosedProcess (PolyComponent.ofOpenComponent C) (fun _ k => [k])
-      (PolyContract.ofInterfaceContract c) (fun _ => obs) channel G envDraw jointAdm) where
-  state n := ofOpenState (r.state n)
-  act n := ((r.act n).1, ⟨(), (r.act n).2⟩)
-  step n :=
-    (ofOpenComponent_closedProcess_step_iff C c obs channel G envDraw jointAdm
-      (ofOpenState (r.state n)) (ofOpenState (r.state (n + 1)))
-      ((r.act n).1, ⟨(), (r.act n).2⟩)).mpr (r.step n)
-
-def ofOpenComponent_run_from_poly {S Obs Dist Int Ext Env : Type}
-    {C : OpenComposition.OpenComponent S Obs Dist Int Ext} {init : S}
-    {c : OpenComposition.InterfaceContract C init}
-    {obs : (Ext → Nat) → Obs} {channel : Bool → Nat → Env → Bool}
-    {G : Ext → (Ext → Nat) → Nat} {envDraw : Env → Ext → Nat} {jointAdm : Env → Prop}
-    (r : Run (polyClosedProcess (PolyComponent.ofOpenComponent C) (fun _ k => [k])
-      (PolyContract.ofInterfaceContract c) (fun _ => obs) channel G envDraw jointAdm)) :
-    Run (OpenComposition.closedProcess C c obs channel G envDraw jointAdm) where
-  state n := toOpenState (r.state n)
-  act n := ((r.act n).1, (r.act n).2.2)
-  step n :=
-    (ofOpenComponent_closedProcess_step_iff C c obs channel G envDraw jointAdm
-      (r.state n) (r.state (n + 1)) (r.act n)).mp (r.step n)
-
 theorem ofOpenComponent_guard_iff {S Obs Dist Int Ext : Type}
     (C : OpenComposition.OpenComponent S Obs Dist Int Ext) {init : S}
     (c : OpenComposition.InterfaceContract C init)
@@ -742,24 +640,6 @@ def composeRoute {Mode₁ Mode₂ : Type} {Ext₁ : Mode₁ → Type} {Ext₂ : 
     (route₂ : (m₂ : Mode₂) → Site → List (Ext₂ m₂))
     (m : Mode₁ × Mode₂) (site : Site) : List (Sum (Ext₁ m.1) (Ext₂ m.2)) :=
   (route₁ m.1 site).map Sum.inl ++ (route₂ m.2 site).map Sum.inr
-
-theorem polySiteDraw_compose
-    {Mode₁ Mode₂ : Type}
-    {S₁ Obs₁ Dist₁ Int₁ Ext₁ : Mode₁ → Type}
-    {S₂ Obs₂ Dist₂ Int₂ Ext₂ : Mode₂ → Type}
-    {Site : Type}
-    (A : PolyComponent Mode₁ S₁ Obs₁ Dist₁ Int₁ Ext₁)
-    (B : PolyComponent Mode₂ S₂ Obs₂ Dist₂ Int₂ Ext₂)
-    (route₁ : (m₁ : Mode₁) → Site → List (Ext₁ m₁))
-    (route₂ : (m₂ : Mode₂) → Site → List (Ext₂ m₂))
-    (m : Mode₁ × Mode₂) (s : S₁ m.1 × S₂ m.2) (site : Site) :
-    polySiteDraw (A.compose B) (composeRoute route₁ route₂) ⟨m, s⟩ site =
-      polySiteDraw A route₁ ⟨m.1, s.1⟩ site + polySiteDraw B route₂ ⟨m.2, s.2⟩ site := by
-  unfold polySiteDraw composeRoute
-  rw [sumPortDraws_append]
-  rw [sumPortDraws_map Sum.inl (fun k => (A.compose B).drawExt ⟨m, s⟩ k)]
-  rw [sumPortDraws_map Sum.inr (fun k => (A.compose B).drawExt ⟨m, s⟩ k)]
-  rfl
 
 /-- Horizontal composition of `PolyContract`s on `PolyComponent.compose`. -/
 def PolyContract.compose

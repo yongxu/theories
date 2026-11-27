@@ -279,14 +279,16 @@ def FiberViabilitySplit {U V : Type} (chiMap : U → V) (K : U → Prop) : Prop 
   ∃ u₁ u₂ : U, chiMap u₁ = chiMap u₂ ∧ K u₁ ∧ ¬ K u₂
 
 /-- Any macro viability predicate `Kq : V → Prop` over a `FiberViabilitySplit` either misses the
-viable history `u₁` (`¬ (K u₁ → Kq (chi u₁))`) or certifies the collapsing one `u₂` (`¬ (Kq (chi u₂) → K u₂)`). -/
+viable history `u₁` (`¬ (K u₁ → Kq (chi u₁))`) or certifies the collapsing one `u₂` (`¬ (Kq (chi u₂) → K u₂)`).
+Derived downward from Tier 0a `Becoming.agree_refutes_factorizing_cert` (`Becoming.Frame`). -/
 theorem fiberSplit_refutes_macro_viability_soundness {U V : Type}
     {chiMap : U → V} {K : U → Prop}
     (hsplit : FiberViabilitySplit chiMap K) (Kq : V → Prop) :
-    ¬ ((∀ u, K u → Kq (chiMap u)) ∧ (∀ u, Kq (chiMap u) → K u)) := by
-  intro ⟨hcomp, hsound⟩
-  obtain ⟨u₁, u₂, heq, hk1, hnk2⟩ := hsplit
-  exact hnk2 (hsound u₂ (heq ▸ hcomp u₁ hk1))
+    ¬ ((∀ u, K u → Kq (chiMap u)) ∧ (∀ u, Kq (chiMap u) → K u)) :=
+  match hsplit with
+  | ⟨_, _, heq, hk1, hnk2⟩ =>
+    (agree_refutes_factorizing_cert (Agree := fun x y => chiMap x = chiMap y)
+      heq hk1 hnk2 (fun u => Kq (chiMap u)) (fun _ _ h hq => Eq.subst (motive := Kq) h hq)).2.2
 
 /- **Coupled 2-Agent `C₂` Alignment Witness (`C2CoupledAlignmentWitness`):**
 Two boolean agents share a substrate stock `z : Nat` (`State := (Bool × Bool) × Nat`).

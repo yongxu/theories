@@ -1,0 +1,400 @@
+import ScaleIrreducibility.Core
+import ObservationalFidelity
+import Mathlib.Analysis.SpecialFunctions.Log.Basic
+import Mathlib.Tactic
+
+/-!
+# Continuous Margins, Bit Capacity, Probabilistic Hedging & Dobrushin Transfer (`ContinuousMargin`)
+
+AI-written (27 November 2026). Tier B (`L2`) Mathlib extension joining `ScaleIrreducibility.Core`
+(`0`-axiom `L1`) with `ObservationalFidelity`:
+- **Logarithmic bit helper (`bits`):** `bits_nonneg`, `bits_mono`, `bits_pow`, `bits_pos_of_one_lt`.
+- **Approximate continuous summaries & `L2 → L1` recovery:** `ApproxSummary`,
+  `approxSummary_iff_fiber_diameter`, `approxSummary_zero_recovers_exact`.
+- **Metric packing & strict bit capacity jump:** `approxSummary_card_and_bit_bound`,
+  `catalytic_hierarchy_approx_card_and_bit_bound` (`(m + 1) ^ k ≤ codes.card` and
+  `k * bits (m + 1) ≤ bits codes.card`), and `scale_lift_strict_bit_jump`.
+- **`L1 → L2` probabilistic boundary:** `l2_probabilistic_anti_ranking` (anti-ranking survives) vs.
+  `convex_mixture_hedges_half_and_capped` (convex randomization lifts worst-case `0 → 1 / 2`, yet
+  never exceeds `1 / 2 < 1` without context coupling).
+- **Zero-TV scale concealment & Dobrushin viability transfer:** `scale_k_zero_tv_hides_scale_k1_split`
+  and `scale_lift_dobrushin_viability_transfer`.
+-/
+
+namespace Becoming.ScaleIrreducibility.ContinuousMargin
+
+open scoped BigOperators
+open Becoming
+open Becoming.ScaleIrreducibility
+open ObservationalFidelity
+
+/-! ## Section 1: Logarithmic Bit Helper -/
+
+/-- Base-2 logarithmic capacity `log x / log 2`. -/
+noncomputable def bits (x : ℝ) : ℝ :=
+  Real.log x / Real.log 2
+
+theorem bits_nonneg {x : ℝ} (hx : 1 ≤ x) : 0 ≤ bits x :=
+  div_nonneg (Real.log_nonneg hx) (Real.log_pos (by norm_num)).le
+
+theorem bits_mono {x y : ℝ} (hx : 0 < x) (hxy : x ≤ y) : bits x ≤ bits y :=
+  div_le_div_of_nonneg_right (Real.log_le_log hx hxy) (Real.log_pos (by norm_num)).le
+
+theorem bits_pow {x : ℝ} (_hx : 0 < x) (k : Nat) : bits (x ^ k) = (k : ℝ) * bits x := by
+  unfold bits
+  rw [Real.log_pow, mul_div_assoc]
+
+theorem bits_pos_of_one_lt {x : ℝ} (hx : 1 < x) : 0 < bits x :=
+  div_pos (Real.log_pos hx) (Real.log_pos (by norm_num))
+
+/-! ## Section 2: Continuous Approximate Summary & Exact `L2 → L1` Recovery -/
+
+/-- An `ε`-accurate continuous summary `q : S → Q` reconstructs `margin c s` within `±ε` for all
+contexts `c` and states `s`. -/
+def ApproxSummary {C S Q : Type*} (margin : C → S → ℝ) (q : S → Q) (ε : ℝ) : Prop :=
+  ∃ decode : C → Q → ℝ, ∀ c s, |decode c (q s) - margin c s| ≤ ε
+
+/-- Exact fiber-diameter characterization of `ApproxSummary` (`≤ 2 * ε` oscillation on fibers). -/
+theorem approxSummary_iff_fiber_diameter {C S Q : Type*} (margin : C → S → ℝ) (q : S → Q)
+    {ε : ℝ} (_hε : 0 ≤ ε) :
+    ApproxSummary margin q ε ↔ ∀ s t, q s = q t → ∀ c, |margin c s - margin c t| ≤ 2 * ε := by
+  refine ⟨?_, ?_⟩
+  · rintro ⟨decode, hDec⟩ s t hEq c
+    have hs := hDec c s
+    have ht := hDec c t
+    rw [hEq] at hs
+    have htri : |margin c s - margin c t| ≤
+        |margin c s - decode c (q t)| + |decode c (q t) - margin c t| := by
+      calc |margin c s - margin c t|
+          = |(margin c s - decode c (q t)) + (decode c (q t) - margin c t)| := by ring_nf
+        _ ≤ |margin c s - decode c (q t)| + |decode c (q t) - margin c t| := abs_add_le _ _
+    rw [abs_sub_comm (margin c s) (decode c (q t))] at htri
+    linarith
+  · intro hDiam
+    classical
+    let fiberImg : C → Q → Set ℝ := fun c z => { y : ℝ | ∃ s : S, q s = z ∧ margin c s = y }
+    let decode : C → Q → ℝ := fun c z => (sInf (fiberImg c z) + sSup (fiberImg c z)) / 2
+    refine ⟨decode, ?_⟩
+    intro c s
+    let z := q s
+    let F := fiberImg c z
+    have hsMem : margin c s ∈ F := ⟨s, rfl, rfl⟩
+    have hFne : F.Nonempty := ⟨margin c s, hsMem⟩
+    have hBddAbove : BddAbove F := by
+      refine ⟨margin c s + 2 * ε, ?_⟩
+      rintro y ⟨t, htq, rfl⟩
+      have hDist := hDiam t s htq c
+      linarith [(abs_le.mp hDist).2]
+    have hBddBelow : BddBelow F := by
+      refine ⟨margin c s - 2 * ε, ?_⟩
+      rintro y ⟨t, htq, rfl⟩
+      have hDist := hDiam t s htq c
+      linarith [(abs_le.mp hDist).1]
+    have hLeSup : margin c s ≤ sSup F := le_csSup hBddAbove hsMem
+    have hInfLe : sInf F ≤ margin c s := csInf_le hBddBelow hsMem
+    have hSpread : sSup F ≤ sInf F + 2 * ε := by
+      refine csSup_le hFne ?_
+      rintro y ⟨t, htq, rfl⟩
+      have hLower : margin c t - 2 * ε ≤ sInf F := by
+        refine le_csInf hFne ?_
+        rintro u ⟨w, hwq, rfl⟩
+        have hDist := hDiam t w (htq.trans hwq.symm) c
+        linarith [(abs_le.mp hDist).2]
+      linarith
+    have hMinInf : margin c s - sInf F ≤ 2 * ε := by linarith
+    have hSupMin : sSup F - margin c s ≤ 2 * ε := by linarith
+    have hDecLow : -ε ≤ decode c z - margin c s := by
+      dsimp only [decode]
+      linarith
+    have hDecHigh : decode c z - margin c s ≤ ε := by
+      dsimp only [decode]
+      linarith
+    exact abs_le.mpr ⟨hDecLow, hDecHigh⟩
+
+/-- Real-valued `{0, 1}` indicator for a `Prop`-valued viability predicate. -/
+noncomputable def indMargin {C S : Type} (live : C → S → Prop) (c : C) (s : S) : ℝ :=
+  @ite ℝ (live c s) (Classical.propDecidable _) 1 0
+
+/-- Exact `L2 → L1` recovery: an `ApproxSummary` at tolerance `0` on indicator predicates equals
+`Becoming.ScaleIrreducibility.ExactSummary`. -/
+theorem approxSummary_zero_recovers_exact {C S Q : Type} (live : C → S → Prop) (q : S → Q) :
+    ApproxSummary (indMargin live) q 0 ↔ ExactSummary live q := by
+  rw [approxSummary_iff_fiber_diameter (indMargin live) q (le_refl 0), exactSummary_iff_fibers live q]
+  refine ⟨?_, ?_⟩
+  · intro hZero s t hq c
+    have hDiff := hZero s t hq c
+    have hEq : indMargin live c s = indMargin live c t := by
+      rw [mul_zero] at hDiff
+      have hAbs0 : |indMargin live c s - indMargin live c t| = 0 :=
+        le_antisymm hDiff (abs_nonneg _)
+      exact sub_eq_zero.mp (abs_eq_zero.mp hAbs0)
+    by_cases hs : live c s <;> by_cases ht : live c t <;> simp [indMargin, hs, ht] at hEq ⊢
+  · intro hExact s t hq c
+    have hIff := hExact s t hq c
+    by_cases hs : live c s
+    · have ht := hIff.mp hs
+      simp [indMargin, hs, ht]
+    · have hnt : ¬ live c t := fun ht => hs (hIff.mpr ht)
+      simp [indMargin, hs, hnt]
+
+/-! ## Section 3: Metric Packing & Strict Bit Capacity Jump Across Scales -/
+
+/-- Universal metric packing lower bound: pairwise `(> 2ε)` context separation across a finite
+family forces both cardinality and base-2 bit lower bounds on any `ε`-approximate summary. -/
+theorem approxSummary_card_and_bit_bound {C S Q : Type*} [DecidableEq Q]
+    (margin : C → S → ℝ) (q : S → Q) {ε : ℝ} (hε : 0 ≤ ε)
+    (xs : Finset S) (codes : Finset Q)
+    (hSep : ∀ s ∈ xs, ∀ t ∈ xs, s ≠ t → ∃ c, 2 * ε < |margin c s - margin c t|)
+    (hCover : ∀ s ∈ xs, q s ∈ codes)
+    (hApprox : ApproxSummary margin q ε) :
+    xs.card ≤ codes.card ∧ (1 ≤ xs.card → bits (xs.card : ℝ) ≤ bits (codes.card : ℝ)) := by
+  have hDiam := (approxSummary_iff_fiber_diameter margin q hε).mp hApprox
+  have hInj : ∀ s ∈ xs, ∀ t ∈ xs, q s = q t → s = t := by
+    intro s hs t ht hq
+    by_contra hNe
+    obtain ⟨c, hGt⟩ := hSep s hs t ht hNe
+    exact absurd (hDiam s t hq c) (not_le_of_gt hGt)
+  have hImgLe : (xs.image q).card ≤ codes.card := Finset.card_le_card (Finset.image_subset_iff.mpr hCover)
+  have hEqCard : xs.card = (xs.image q).card := (Finset.card_image_of_injOn hInj).symm
+  have hCard : xs.card ≤ codes.card := hEqCard ▸ hImgLe
+  refine ⟨hCard, ?_⟩
+  intro hPos
+  have hRealPos : (0 : ℝ) < (xs.card : ℝ) := by exact_mod_cast Nat.lt_of_lt_of_le Nat.zero_lt_one hPos
+  have hRealLe : (xs.card : ℝ) ≤ (codes.card : ℝ) := by exact_mod_cast hCard
+  exact bits_mono hRealPos hRealLe
+
+theorem nodup_of_distinct {α : Type} : ∀ {xs : List α}, Becoming.Distinct xs → xs.Nodup
+  | [], _ => List.nodup_nil
+  | _ :: _, ⟨hFresh, hRest⟩ => List.nodup_cons.mpr ⟨hFresh, nodup_of_distinct hRest⟩
+
+/-- Real-valued catalytic rate test indicator (`1` if live at scale `k` and rate `m`, else `0`). -/
+noncomputable def catalyticRateMargin (k m : Nat) (ctx : (List Nat × Nat) × Nat)
+    (u : List Nat) : ℝ :=
+  letI := Classical.propDecidable
+  if AdmissibleWithin k ctx.1.1 ∧ 1 ≤ ctx.1.2 ∧ ctx.1.2 ≤ k ∧ 0 < ctx.2 ∧ ctx.2 ≤ m ∧
+      CatalyticRateLive ctx u then 1 else 0
+
+/-- Quantitative `L2` interface capacity theorem: even approximate continuous reconstruction within
+strictly less than `1 / 2` tolerance over scale-`k` catalytic rate margins requires `(m + 1) ^ k`
+summary codes and `k * bits (m + 1)` bits. -/
+theorem catalytic_hierarchy_approx_card_and_bit_bound (k m : Nat) (_hm : 1 ≤ m)
+    {ε : ℝ} (hε0 : 0 ≤ ε) (hεHalf : ε < 1 / 2)
+    {Q : Type} [DecidableEq Q] (q : List Nat → Q) (codes : Finset Q)
+    (hCover : ∀ w, w ∈ allWords k m → q w ∈ codes)
+    (hApprox : ApproxSummary (catalyticRateMargin k m) q ε) :
+    (m + 1) ^ k ≤ codes.card ∧ (k : ℝ) * bits (m + 1 : ℝ) ≤ bits (codes.card : ℝ) := by
+  let xs : Finset (List Nat) := (allWords k m).toFinset
+  have hCardXs : xs.card = (m + 1) ^ k := by
+    dsimp only [xs]
+    rw [List.toFinset_card_of_nodup (nodup_of_distinct (allWords_distinct k m)), allWords_length]
+  have hSep : ∀ u ∈ xs, ∀ v ∈ xs, u ≠ v →
+      ∃ ctx, 2 * ε < |catalyticRateMargin k m ctx u - catalyticRateMargin k m ctx v| := by
+    intro u hu v hv hNe
+    have huMem := (allWords_mem_iff (d := k) (m := m) (w := u)).mp (List.mem_toFinset.mp hu)
+    have hvMem := (allWords_mem_iff (d := k) (m := m) (w := v)).mp (List.mem_toFinset.mp hv)
+    have hDiff : ∃ i, i < k ∧ getNat u i ≠ getNat v i := by
+      by_contra hAll
+      apply hNe
+      refine getNat_eq_of_lt_length huMem.1 hvMem.1 ?_
+      intro i hi
+      by_contra hNotEq
+      exact hAll ⟨i, hi, hNotEq⟩
+    obtain ⟨i, hi, hNeGet⟩ := hDiff
+    have hSepFromOrder : ∀ a b : List Nat,
+        (∀ j, j < k → getNat a j ≤ m) → getNat a i < getNat b i →
+        (∀ j, j < k → getNat b j ≤ m) →
+        ∃ ctx, 2 * ε < |catalyticRateMargin k m ctx a - catalyticRateMargin k m ctx b| := by
+      intro a b _ haLt hbLe
+      let qVal := getNat b i
+      have hqPos : 0 < qVal := Nat.lt_of_le_of_lt (Nat.zero_le _) haLt
+      have hqLeM : qVal ≤ m := hbLe i hi
+      let ctx : (List Nat × Nat) × Nat := ((buildChain (i + 1), i + 1), qVal)
+      have hAdm : AdmissibleWithin k (buildChain (i + 1)) := by
+        dsimp only [AdmissibleWithin]
+        rw [buildChain_length]
+        exact hi
+      have hLiveB : CatalyticRateLive ctx b := by
+        refine ⟨Nat.succ_pos i, buildChain_reaches (i + 1) (i + 1) (Nat.le_refl _), ?_⟩
+        dsimp only [ctx]
+        rw [Naturals.add_sub_cancel i 1]
+        exact (crossSupply_context_iff b i qVal hqPos).mpr (Nat.le_refl qVal)
+      have hNotA : ¬ CatalyticRateLive ctx a := by
+        rintro ⟨_, _, hCross⟩
+        dsimp only [ctx] at hCross
+        rw [Naturals.add_sub_cancel i 1] at hCross
+        have hLe : qVal ≤ getNat a i := (crossSupply_context_iff a i qVal hqPos).mp hCross
+        exact absurd haLt (Nat.not_lt_of_le hLe)
+      have hMargB : catalyticRateMargin k m ctx b = 1 := by
+        dsimp only [catalyticRateMargin]
+        exact if_pos ⟨hAdm, Nat.succ_pos i, hi, hqPos, hqLeM, hLiveB⟩
+      have hMargA : catalyticRateMargin k m ctx a = 0 := by
+        dsimp only [catalyticRateMargin]
+        exact if_neg (fun h => hNotA h.2.2.2.2.2)
+      refine ⟨ctx, ?_⟩
+      rw [hMargA, hMargB]
+      have hAbs : |(0 : ℝ) - 1| = 1 := by norm_num
+      rw [hAbs]
+      linarith
+    cases lt_or_gt_of_ne hNeGet with
+    | inl hLt =>
+        exact hSepFromOrder u v huMem.2 hLt hvMem.2
+    | inr hGt =>
+        obtain ⟨ctx, hDist⟩ := hSepFromOrder v u hvMem.2 hGt huMem.2
+        refine ⟨ctx, ?_⟩
+        rw [abs_sub_comm]
+        exact hDist
+  have hBound := approxSummary_card_and_bit_bound (catalyticRateMargin k m) q hε0 xs codes hSep
+    (fun w hw => hCover w (List.mem_toFinset.mp hw)) hApprox
+  have hXsPos : 1 ≤ xs.card := by
+    rw [hCardXs]
+    exact Nat.pow_pos (Nat.succ_pos m)
+  refine ⟨hCardXs ▸ hBound.1, ?_⟩
+  have hBits := hBound.2 hXsPos
+  rw [hCardXs, Nat.cast_pow, Nat.cast_add, Nat.cast_one] at hBits
+  rw [bits_pow (by positivity) k] at hBits
+  exact hBits
+
+/-- Strict bit jump per scale step `k → k + 1` whenever `1 ≤ m`. -/
+theorem scale_lift_strict_bit_jump (k m : Nat) (hm : 1 ≤ m) :
+    0 < bits ((m + 1 : ℕ) : ℝ) ∧
+    (k : ℝ) * bits ((m + 1 : ℕ) : ℝ) + bits ((m + 1 : ℕ) : ℝ) =
+      ((k + 1 : Nat) : ℝ) * bits ((m + 1 : ℕ) : ℝ) ∧
+    (k : ℝ) * bits ((m + 1 : ℕ) : ℝ) < ((k + 1 : Nat) : ℝ) * bits ((m + 1 : ℕ) : ℝ) := by
+  have hOneLt : (1 : ℝ) < ((m + 1 : ℕ) : ℝ) := by
+    exact_mod_cast Nat.lt_of_lt_of_le (by norm_num : 1 < 2) (Nat.succ_le_succ hm)
+  have hPos : 0 < bits ((m + 1 : ℕ) : ℝ) := bits_pos_of_one_lt hOneLt
+  have hEq : (k : ℝ) * bits ((m + 1 : ℕ) : ℝ) + bits ((m + 1 : ℕ) : ℝ) =
+      ((k + 1 : Nat) : ℝ) * bits ((m + 1 : ℕ) : ℝ) := by
+    push_cast
+    ring
+  refine ⟨hPos, hEq, ?_⟩
+  linarith
+
+/-! ## Section 4: `L1 → L2` Probabilistic Hedging Boundary & Zero-TV Concealment -/
+
+noncomputable def expectedMargin {C S : Type*} [Fintype S]
+    (margin : C → S → ℝ) (c : C) (μ : FinDist S) : ℝ :=
+  ∑ s : S, μ.w s * margin c s
+
+/-- Probabilistic distributions over mixed-context states still cannot be totally preordered by a
+context-independent linear expectation order. -/
+theorem l2_probabilistic_anti_ranking {C S : Type*} [Fintype S] [DecidableEq S]
+    (margin : C → S → ℝ) (le : FinDist S → FinDist S → Prop) (total : ∀ μ ν, le μ ν ∨ le ν μ)
+    {c d : C} {a b : S} (hCA : margin c b < margin c a) (hDB : margin d a < margin d b) :
+    ¬ (∀ x μ ν, le μ ν → expectedMargin margin x μ ≤ expectedMargin margin x ν) := by
+  intro hSafe
+  have hExpDirac : ∀ x s, expectedMargin margin x (diracDist s) = margin x s := by
+    intro x s
+    unfold expectedMargin diracDist FiniteProb.diracDist
+    simp
+  cases total (diracDist a) (diracDist b) with
+  | inl hAB =>
+      have hLe := hSafe c (diracDist a) (diracDist b) hAB
+      rw [hExpDirac c a, hExpDirac c b] at hLe
+      linarith
+  | inr hBA =>
+      have hLe := hSafe d (diracDist b) (diracDist a) hBA
+      rw [hExpDirac d b, hExpDirac d a] at hLe
+      linarith
+
+def twoContextMargin (c s : Bool) : ℝ :=
+  if c = s then 1 else 0
+
+/-- `L1 → L2` convex hedging law: deterministic pure choices score `min = 0`, uniform random hedging
+(`fairBool`) strictly improves worst-case expected viability to `1 / 2`, yet EVERY static distribution
+`μ : FinDist Bool` is capped at `≤ 1 / 2 < 1`. -/
+theorem convex_mixture_hedges_half_and_capped :
+    min (expectedMargin twoContextMargin false (diracDist false))
+        (expectedMargin twoContextMargin true (diracDist false)) = 0 ∧
+    min (expectedMargin twoContextMargin false (diracDist true))
+        (expectedMargin twoContextMargin true (diracDist true)) = 0 ∧
+    expectedMargin twoContextMargin false fairBool = 1 / 2 ∧
+    expectedMargin twoContextMargin true fairBool = 1 / 2 ∧
+    (0 : ℝ) < min (expectedMargin twoContextMargin false fairBool)
+        (expectedMargin twoContextMargin true fairBool) ∧
+    (∀ μ : FinDist Bool,
+      min (expectedMargin twoContextMargin false μ)
+          (expectedMargin twoContextMargin true μ) ≤ 1 / 2) := by
+  have hExpFalse : ∀ μ : FinDist Bool, expectedMargin twoContextMargin false μ = μ.w false := by
+    intro μ
+    simp [expectedMargin, twoContextMargin]
+  have hExpTrue : ∀ μ : FinDist Bool, expectedMargin twoContextMargin true μ = μ.w true := by
+    intro μ
+    simp [expectedMargin, twoContextMargin]
+  have hSum : ∀ μ : FinDist Bool, μ.w false + μ.w true = 1 := by
+    intro μ
+    have h := μ.sum_eq_one
+    rw [Fintype.sum_bool, add_comm] at h
+    exact h
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
+  · rw [hExpFalse, hExpTrue]
+    simp [diracDist, FiniteProb.diracDist]
+  · rw [hExpFalse, hExpTrue]
+    simp [diracDist, FiniteProb.diracDist]
+  · rw [hExpFalse]
+    simp [fairBool]
+  · rw [hExpTrue]
+    simp [fairBool]
+  · rw [hExpFalse, hExpTrue]
+    simp [fairBool]
+  · intro μ
+    rw [hExpFalse, hExpTrue]
+    have hEq := hSum μ
+    cases le_total (μ.w false) (μ.w true) with
+    | inl hle =>
+        rw [min_eq_left hle]
+        linarith
+    | inr hge =>
+        rw [min_eq_right hge]
+        linarith
+
+/-- Binary observational readout induced by catalytic viability on an assembly `asm`. -/
+noncomputable def catalyticObsDist (asm : List Nat) (u : List Nat) : FinDist Bool :=
+  diracDist (@decide (CatalyticLive asm u) (Classical.propDecidable _))
+
+/-- Scale-`k` admissible measurements assign `tvDist = 0` between `leftSystem k` and
+`rightSystem k`, while the scale-`(k + 1)` separator `separator k` produces maximal `tvDist = 1`. -/
+theorem scale_k_zero_tv_hides_scale_k1_split (k : Nat) :
+    (∀ asm, AdmissibleWithin k asm →
+      tvDist (catalyticObsDist asm (leftSystem k)) (catalyticObsDist asm (rightSystem k)) = 0) ∧
+    tvDist (catalyticObsDist (separator k) (leftSystem k))
+      (catalyticObsDist (separator k) (rightSystem k)) = 1 := by
+  have hHier := generated_context_hierarchy_strict k
+  refine ⟨?_, ?_⟩
+  · intro asm hAdm
+    have hIff : CatalyticLive asm (leftSystem k) ↔ CatalyticLive asm (rightSystem k) :=
+      hHier.1 asm hAdm
+    have hDecEq : @decide (CatalyticLive asm (leftSystem k)) (Classical.propDecidable _) =
+        @decide (CatalyticLive asm (rightSystem k)) (Classical.propDecidable _) := by
+      by_cases hL : CatalyticLive asm (leftSystem k)
+      · have hR := hIff.mp hL
+        simp [hL, hR]
+      · have hNR : ¬ CatalyticLive asm (rightSystem k) := fun h => hL (hIff.mpr h)
+        simp [hL, hNR]
+    dsimp only [catalyticObsDist]
+    rw [hDecEq, tvDist_self]
+  · have hL : CatalyticLive (separator k) (leftSystem k) := hHier.2.2.1
+    have hNR : ¬ CatalyticLive (separator k) (rightSystem k) := hHier.2.2.2
+    have hDecL : @decide (CatalyticLive (separator k) (leftSystem k)) (Classical.propDecidable _) = true := by
+      simp [hL]
+    have hDecR : @decide (CatalyticLive (separator k) (rightSystem k)) (Classical.propDecidable _) = false := by
+      simp [hNR]
+    dsimp only [catalyticObsDist]
+    rw [hDecL, hDecR, tvDist_diracDist_eq]
+    simp [diracDist, FiniteProb.diracDist]
+
+/-- Dobrushin risk transfer across `n`-step coarse dynamics: bounds the micro/macro expectation
+gap uniformly by `γ + α^n · tvDist(f_* p_0, λ_0) + ε / (1 - α)`. -/
+theorem scale_lift_dobrushin_viability_transfer {U O : Type*} [Fintype U] [Fintype O]
+    (f : U → O) (K : FinKernel U U) (L : FinKernel O O) {α ε : ℝ}
+    (hα0 : 0 ≤ α) (hα1 : α < 1) (hε0 : 0 ≤ ε)
+    (hL : ∀ o o', tvDist (L o) (L o') ≤ α) (hrow : ∀ u, rowDefect f K L u ≤ ε)
+    (h : U → ℝ) (b : O → ℝ) {γ : ℝ} (hγ : ∀ u, |h u - b (f u)| ≤ γ)
+    (hb : ∀ o, 0 ≤ b o ∧ b o ≤ 1) (n : Nat) (p0 : FinDist U) (lam0 : FinDist O) :
+    |∑ u, (iterKernel K n p0).w u * h u - ∑ o, (iterKernel L n lam0).w o * b o| ≤
+      γ + α ^ n * tvDist (pushforward f p0) lam0 + ε / (1 - α) := by
+  have hRisk := viability_risk_transfer_bound f K L h b hγ hb n p0 lam0
+  have hIter := (tvDist_pushKernel_iter_bound f K L hα0 hα1 hε0 hL hrow n p0 lam0).2
+  linarith
+
+end Becoming.ScaleIrreducibility.ContinuousMargin
