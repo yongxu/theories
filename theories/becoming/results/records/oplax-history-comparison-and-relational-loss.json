@@ -203,7 +203,7 @@
         "Becoming.OplaxHistory.C2RelativeLossWitness.c2_n_step_collapse",
         "Becoming.RelSpan.mapTrace"
       ],
-      "sha256": "74bd894a6643db9a9bce9489b90bbf555f5277b6e76bfd0c53238a86782c34ce"
+      "sha256": "bd978abc56c2af1e1faaaf2d0e3bc9aafc4d69de6b33eff13827fcf8e1279e00"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OplaxHistory.lean",
@@ -234,7 +234,7 @@
         "Becoming.OplaxHistory.inhabitedOptionFunctor",
         "Becoming.OplaxHistory.inhabitedOptionFunctor_chi_not_surjective"
       ],
-      "sha256": "f06a28846e2a4eaa208c73303d9247da2a0a41d3b9f5645c940f8df3098e58c3"
+      "sha256": "17e7b6acfd3643c84e4a2197080a7982eabc674727d5a64270b1ec012deacae0"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261124T083850.553338Z/verification.json",
@@ -270,19 +270,25 @@
       "role": "integration",
       "sha256": "cc769987de80bf311a500e1ddd3b0cece9cae3f09ca70ee7a2657f49a2e29474",
       "declarations": []
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T155643.471411Z/verification.json",
+      "role": "receipt",
+      "sha256": "9181dc647c396b87d2aaaab0a352f44515cf36c8f11d47d1f96e4fc455a79c93",
+      "declarations": []
     }
   ],
   "proof_bindings": [
     {
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RelSpan.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261124T195858.526167Z/verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T155643.471411Z/verification.json",
       "sha256_pointer": "/source_sha256/Becoming.RelSpan",
       "success_pointer": "/status",
       "success_value": "passed"
     },
     {
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OplaxHistory.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261124T195858.526167Z/verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T155643.471411Z/verification.json",
       "sha256_pointer": "/source_sha256/Becoming.OplaxHistory",
       "success_pointer": "/status",
       "success_value": "passed"

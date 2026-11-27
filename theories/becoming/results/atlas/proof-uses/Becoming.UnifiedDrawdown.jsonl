@@ -63,7 +63,6 @@
 {"name": "Becoming.UnifiedDrawdown.cyclicCourse_openCourse", "uses": ["Becoming.CoreHelpers.natBlt_false_iff", "Becoming.Optimum.Holding.logistic_valued", "Becoming.UnifiedDrawdown.cyclePair_spec"]}
 {"name": "Becoming.UnifiedDrawdown.dec_all_or_exists", "uses": []}
 {"name": "Becoming.UnifiedDrawdown.exists_firstOverdraw", "uses": ["Becoming.first_of_decided"]}
-{"name": "Becoming.UnifiedDrawdown.firstApart_of_monitor", "uses": []}
 {"name": "Becoming.UnifiedDrawdown.flick_eq_false_even", "uses": ["Becoming.Strobe.flick_even"]}
 {"name": "Becoming.UnifiedDrawdown.flick_eq_true_odd", "uses": ["Becoming.Strobe.flick_odd"]}
 {"name": "Becoming.UnifiedDrawdown.gated_one_of_fromNothing", "uses": []}

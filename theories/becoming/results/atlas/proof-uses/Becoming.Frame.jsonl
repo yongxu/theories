@@ -2,6 +2,12 @@
 {"name": "Becoming.Invariant.run", "uses": ["Becoming.Run.step"]}
 {"name": "Becoming.Invariant.trace", "uses": []}
 {"name": "Becoming.Novel.mono", "uses": []}
+{"name": "Becoming.ParamIndependent.admits_rival", "uses": []}
+{"name": "Becoming.ParamIndependent.cannot_entail", "uses": ["Becoming.ParamIndependent.not_entails"]}
+{"name": "Becoming.ParamIndependent.cannot_entail_dep", "uses": ["Becoming.ParamIndependent.not_entails_dep"]}
+{"name": "Becoming.ParamIndependent.entails_iff_universal", "uses": []}
+{"name": "Becoming.ParamIndependent.not_entails", "uses": []}
+{"name": "Becoming.ParamIndependent.not_entails_dep", "uses": []}
 {"name": "Becoming.Reach.lift", "uses": ["Generative.trace_lift"]}
 {"name": "Becoming.Reach.map", "uses": ["Generative.trace_map"]}
 {"name": "Becoming.Reach.of_step", "uses": []}
@@ -25,9 +31,12 @@
 {"name": "Becoming.closedUnder_withinClosure", "uses": ["Becoming.«所闭之闭»"]}
 {"name": "Becoming.closedUnder_withinClosureOf", "uses": ["Becoming.WithinClosure.of_rel", "Becoming.WithinClosure.trans"]}
 {"name": "Becoming.closure_iff_certified", "uses": ["Becoming.«所闭之证»"]}
+{"name": "Becoming.contextEq_is_grammar_class", "uses": []}
+{"name": "Becoming.exactSummary_iff_fibers", "uses": []}
 {"name": "Becoming.factorizing_cert_iff_respects", "uses": []}
 {"name": "Becoming.invariant_iff_closedUnder", "uses": []}
 {"name": "Becoming.not_within_of_closed", "uses": ["Becoming.«闭而外则不所闭»"]}
+{"name": "Becoming.paramIndependent_of_dynamics", "uses": []}
 {"name": "Becoming.reach_iff_withinClosure", "uses": ["Becoming.Reach.of_step", "Becoming.Reach.refl", "Becoming.Reach.trans", "Becoming.withinClosure_of_trace"]}
 {"name": "Becoming.returnsAlong_of_whole", "uses": []}
 {"name": "Becoming.widening_heals_iff", "uses": ["Becoming.factorizing_cert_iff_respects"]}

@@ -167,11 +167,6 @@
       "category": "support",
       "reason": "List-sum arithmetic monotonicity helper for sumDraws."
     },
-    "Becoming.AdaptiveLoops.valueEq_true_iff": {
-      "module": "Becoming.AdaptiveLoops",
-      "category": "support",
-      "reason": "Boolean equality helper for ReadingLoop.Untested.Value."
-    },
     "Becoming.AffectedPartyVerification.affected_party_race_two_sided": {
       "module": "Becoming.AffectedPartyVerification",
       "category": "general-structure",
@@ -1137,6 +1132,11 @@
       "category": "support",
       "reason": "Prelude-only boolean identity: (false || b) = b."
     },
+    "Becoming.CoreHelpers.mul_add_nat": {
+      "module": "Becoming.CoreHelpers",
+      "category": "support",
+      "reason": "0-axiom Nat left-distributivity helper promoted into Becoming.CoreHelpers during ECW1 compression"
+    },
     "Becoming.CoreHelpers.natMax_add_max_le": {
       "module": "Becoming.CoreHelpers",
       "category": "support",
@@ -1306,16 +1306,6 @@
       "module": "Becoming.DoubleKernel",
       "category": "general-structure",
       "reason": "General syntax theorem for Double3Sig: 3D equality certificates between identity 3-cells are conservative over 2D EqCert."
-    },
-    "Becoming.DoubleKernel.evalCell3Term_compH3_compat": {
-      "module": "Becoming.DoubleKernel",
-      "category": "general-structure",
-      "reason": "General evaluation theorem: horizontal 3-cell composition preserves endpoints under any StrictTripleCat interpretation."
-    },
-    "Becoming.DoubleKernel.evalCell3Term_compV3_compat": {
-      "module": "Becoming.DoubleKernel",
-      "category": "general-structure",
-      "reason": "General evaluation theorem: vertical 3-cell composition preserves endpoints under any StrictTripleCat interpretation."
     },
     "Becoming.DoubleKernel.finite_non_invertible_chiStep_witness": {
       "module": "Becoming.DoubleKernel",
@@ -1822,11 +1812,6 @@
       "category": "support",
       "reason": "One-line definitional unpacking of closedOrbit loop-state update at t + 1."
     },
-    "Becoming.EndogenousEmergence.parSeqChain_left_inv": {
-      "module": "Becoming.EndogenousEmergence",
-      "category": "general-structure",
-      "reason": "General algebraic inverse law for parallel-sequential GuardedProof chains over arbitrary types."
-    },
     "Becoming.EndogenousEmergence.selectByOrder_endoPost": {
       "module": "Becoming.EndogenousEmergence",
       "category": "model-witness",
@@ -1897,20 +1882,15 @@
       "category": "general-structure",
       "reason": "General equivalence between symmetric PureNash and Weighting.MutualBest over any action type."
     },
-    "Becoming.EndogenousOrder.total_downFrom_eq_of_cutoff": {
-      "module": "Becoming.EndogenousOrder",
-      "category": "support",
-      "reason": "Arithmetic sum helper computing total over downFrom H with an admission cutoff T <= H."
-    },
     "Becoming.EndogenousTurning.OpenCompositionBridge.ReconfigWitness.upgradedModel_B_task": {
       "module": "Becoming.EndogenousTurning",
       "category": "model-witness",
       "reason": "Witness calculation: upgradedModel.B_task equals 23."
     },
-    "Becoming.EndogenousTurning.ServiceTaskModel.ext_preferred_from_B_task_of_mod_ne": {
+    "Becoming.EndogenousTurning.ServiceTaskModel.ext_preferred_above": {
       "module": "Becoming.EndogenousTurning",
-      "category": "general-structure",
-      "reason": "General arithmetic law on ServiceTaskModel: above B_task with nonzero remainder, extractive action is strictly task-preferred."
+      "category": "model-witness",
+      "reason": "a fact about the constructed ServiceTaskModel witness: external preference rank above threshold (exposed as apart root after removing unused ext_preferred_from_B_task_of_mod_ne)"
     },
     "Becoming.EndogenousTurning.ServiceTaskModel.safe_not_preferred_from_B_task": {
       "module": "Becoming.EndogenousTurning",
@@ -2596,11 +2576,6 @@
       "module": "Becoming.HandoffOptionEntry",
       "category": "model-witness",
       "reason": "Concrete B=30 separation witness contrasting 4-bit (M=16) positive handoff loss against 5-bit lossless encoding."
-    },
-    "Becoming.HandoffOptionEntry.sqAbsDiff_zero_iff": {
-      "module": "Becoming.HandoffOptionEntry",
-      "category": "support",
-      "reason": "Natural-number arithmetic helper: squared absolute difference is 0 iff a = b."
     },
     "Becoming.HandoffOptionEntry.xor_complementary_pair_and_redundant_control": {
       "module": "Becoming.HandoffOptionEntry",
@@ -4477,16 +4452,6 @@
       "category": "general-structure",
       "reason": "General categorical law contrasting coproduct preservation of a SumPreservingFunctor against time-oplaxity of chi."
     },
-    "Becoming.OplaxHistory.eqRec_inj": {
-      "module": "Becoming.RelSpan",
-      "category": "support",
-      "reason": "Prelude-only transport injectivity helper for Eq.rec."
-    },
-    "Becoming.OplaxHistory.eqRec_symm_cancel": {
-      "module": "Becoming.RelSpan",
-      "category": "support",
-      "reason": "Prelude-only transport cancellation helper for h and h.symm."
-    },
     "Becoming.OplaxHistory.flatSpan_proj_unique": {
       "module": "Becoming.RelSpan",
       "category": "general-structure",
@@ -4882,6 +4847,26 @@
       "category": "general-structure",
       "reason": "with one error a pair, selection raises the window pairs' share strictly exactly where a received step weighs more, and lowers it strictly exactly where it weighs less, a wrapper of the assorted laws: a law of the carrier counts after shaping for any natural factors, a corollary of RuleShaping's laws with the count of steps cancelled, with no world; the pair runs of PairSelection supply its counts (EL4b)"
     },
+    "Becoming.ParamIndependent.admits_rival": {
+      "module": "Becoming.Frame",
+      "category": "general-structure",
+      "reason": "L0 parameter-independence law on any configuration and parameter types: a projection-only law admits rival parameterizations (instantiated across evaluative firewall theorems)"
+    },
+    "Becoming.ParamIndependent.cannot_entail": {
+      "module": "Becoming.Frame",
+      "category": "general-structure",
+      "reason": "L0 parameter-independence non-entailment law on any types: a parameter-independent law cannot entail a non-universal parameter property"
+    },
+    "Becoming.ParamIndependent.cannot_entail_dep": {
+      "module": "Becoming.Frame",
+      "category": "general-structure",
+      "reason": "L0 dependent parameter-independence non-entailment law on any types: a parameter-independent law cannot entail a state-dependent parameter property with a counter-witness"
+    },
+    "Becoming.ParamIndependent.entails_iff_universal": {
+      "module": "Becoming.Frame",
+      "category": "general-structure",
+      "reason": "L0 parameter-independence characterization on any types: a parameter-independent law entails a parameter property on an inhabited configuration iff that property holds for all parameter values"
+    },
     "Becoming.ParitySystem.glues_iff": {
       "module": "Becoming.Gluing",
       "category": "restates",
@@ -4962,11 +4947,6 @@
       "category": "general-structure",
       "reason": "General join lifting EndogenousDetectionRace split-evidence blindness to arbitrary UnguidedLoop auditors."
     },
-    "Becoming.PerformativeRecognition.unprobedCount_eq_total_steps": {
-      "module": "Becoming.PerformativeRecognition",
-      "category": "support",
-      "reason": "Arithmetic sum helper equating unprobedCount with total over steps 0 H."
-    },
     "Becoming.PersistingChoices.Forgoing.keeping_above_drain": {
       "module": "Becoming.PersistingChoices",
       "category": "model-witness",
@@ -5002,16 +4982,6 @@
       "category": "model-witness",
       "reason": "Witness helper showing the disturbance fiber in SelfBlindingDichotomyWitness is a singleton."
     },
-    "Becoming.PolyComposition.le_sumPortDraws_of_mem": {
-      "module": "Becoming.PolyComposition",
-      "category": "support",
-      "reason": "List-sum arithmetic helper: member draw is at most sumPortDraws."
-    },
-    "Becoming.PolyComposition.mul_add_nat": {
-      "module": "Becoming.PolyComposition",
-      "category": "support",
-      "reason": "Prelude-only natural-number distributivity helper: a * (b + c) = a * b + a * c."
-    },
     "Becoming.PolyComposition.ofOpenComponent_closedStep_eq": {
       "module": "Becoming.PolyComposition",
       "category": "support",
@@ -5022,20 +4992,20 @@
       "category": "support",
       "reason": "Definitional round-trip identity for ofOpenState ∘ toOpenState."
     },
-    "Becoming.PolyComposition.polySiteDraw_compose": {
-      "module": "Becoming.PolyComposition",
-      "category": "general-structure",
-      "reason": "General additivity law for port-draw totals under PolyComponent composition."
-    },
     "Becoming.PolyComposition.poly_poolRead_absent_invariant": {
       "module": "Becoming.PolyComposition",
       "category": "general-structure",
       "reason": "General invariance law: under ReadsThroughPresent, absent mode observations leave PolyComponent pool readings unchanged."
     },
-    "Becoming.PolyComposition.sumPortDraws_cons": {
+    "Becoming.PolyComposition.sumPortDraws_append": {
       "module": "Becoming.PolyComposition",
       "category": "support",
-      "reason": "One-line definitional unfolding of sumPortDraws on list cons."
+      "reason": "list-append additivity lemma for PolyComposition port-draw sums"
+    },
+    "Becoming.PolyComposition.sumPortDraws_map": {
+      "module": "Becoming.PolyComposition",
+      "category": "support",
+      "reason": "list-map unfolding lemma for PolyComposition port-draw sums"
     },
     "Becoming.PoolFromCourse.borne_by_others_favours_iff": {
       "module": "Becoming.PoolFromCourse",
@@ -7832,6 +7802,21 @@
       "category": "general-structure",
       "reason": "a law of every valuation or rule on any claims; the base supplies no reading of living, own or significance (the theory states them as conditions, chapter §6.15), so an instance on a world's relata would only fix the type"
     },
+    "Becoming.Viability.dpi_scale_comp": {
+      "module": "Becoming.Viability",
+      "category": "general-structure",
+      "reason": "L0 carrier-polymorphic OrderedScale/QuasiDist composition data-processing inequality (instantiated by UniversalKernel.dpi_comp)"
+    },
+    "Becoming.Viability.dpi_scale_id": {
+      "module": "Becoming.Viability",
+      "category": "general-structure",
+      "reason": "L0 carrier-polymorphic OrderedScale/QuasiDist identity data-processing inequality (instantiated by UniversalKernel.dpi_id)"
+    },
+    "Becoming.Viability.dpi_scale_iter": {
+      "module": "Becoming.Viability",
+      "category": "general-structure",
+      "reason": "L0 carrier-polymorphic OrderedScale/QuasiDist iterated data-processing inequality (instantiated by UniversalKernel.dpi_iter)"
+    },
     "Becoming.Viability.guardedStep_none": {
       "module": "Becoming.Viability",
       "category": "support",
@@ -8422,6 +8407,11 @@
       "category": "support",
       "reason": "Two numeric counts of configurations computed by rfl (4 and 6); no law of any web."
     },
+    "Becoming.contextEq_is_grammar_class": {
+      "module": "Becoming.Frame",
+      "category": "general-structure",
+      "reason": "L0 context-equivalence / grammar-class identity on any context-state relation (instantiated by ScaleIrreducibility.Core)"
+    },
     "Becoming.continues_in_core_iff_buqiong": {
       "module": "Becoming.Change",
       "category": "general-structure",
@@ -8466,6 +8456,11 @@
       "module": "Becoming.Description",
       "category": "model-witness",
       "reason": "A fact about Specker's three-box context model of Becoming.Context (with its non-root evenBoxes_glued, even_third, flipIf_self): parity on the boxes is glued from its pairs and not determined by them; the run-side form of the same relation, a whole no two parts hold, is joined as IdentificationRuns.parity_whole_not_in_pairs."
+    },
+    "Becoming.exactSummary_iff_fibers": {
+      "module": "Becoming.Frame",
+      "category": "general-structure",
+      "reason": "L0 0-axiom existential summary-fiber equivalence on any context-state relation (instantiated by ScaleIrreducibility.Core)"
     },
     "Becoming.excludes_rivals_iff": {
       "module": "Becoming.Significance",
@@ -8541,6 +8536,11 @@
       "module": "Becoming.Testing",
       "category": "support",
       "reason": "Unfolds the definition of the own-standing gauge (ownStanding g c is c = g): a stock other than g is not g; the web laws using the gauge are stated in Testing itself."
+    },
+    "Becoming.paramIndependent_of_dynamics": {
+      "module": "Becoming.Frame",
+      "category": "general-structure",
+      "reason": "L0 constructor showing any predicate factoring solely through a dynamics projection is ParamIndependent"
     },
     "Becoming.persists_by_grammar": {
       "module": "Becoming.Change",

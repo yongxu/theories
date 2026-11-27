@@ -323,7 +323,7 @@
         "Becoming.PolyComposition.CoupledSmallGainWitness.coupled_small_gain_viable",
         "Becoming.PolyComposition.CoupledSmallGainWitness.small_gain_violation_contrast"
       ],
-      "sha256": "555aec8dc64dcac28b44c9675d4885a570d98464e36d7b6ba496e24e84e4f36c"
+      "sha256": "ecdfdcb02951f58b07b07a2410475ee53c60d2d12fdf384b92ad18ca73cde39b"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261124T014702.078186Z/verification.json",
@@ -341,12 +341,18 @@
       "role": "receipt",
       "sha256": "0b996c108a800c2cb950cc830112a7baf4053f3546228911d4682dbacc8179d4",
       "declarations": []
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T155643.471411Z/verification.json",
+      "role": "receipt",
+      "sha256": "9181dc647c396b87d2aaaab0a352f44515cf36c8f11d47d1f96e4fc455a79c93",
+      "declarations": []
     }
   ],
   "proof_bindings": [
     {
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PolyComposition.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261124T195858.526167Z/verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T155643.471411Z/verification.json",
       "sha256_pointer": "/source_sha256/Becoming.PolyComposition",
       "success_pointer": "/status",
       "success_value": "passed"

@@ -182,7 +182,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Dephasing.lean",
       "role": "proof",
-      "sha256": "bbe73ccc7ac9c57e78554b8c0c576c39480348221f11a8b333310a36343990d7",
+      "sha256": "250e32e0a5cf4d8b69a9af4fe91b3b978be6fca90e6c57f0159fc45a585c3161",
       "declarations": [
         "Becoming.Dephasing.preparation_from_blank",
         "Becoming.Dephasing.switched_density",
@@ -269,7 +269,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Courses.lean",
       "role": "proof",
-      "sha256": "54d460a5cbe77fc48f02ea591901b4b7de94424e7e7bb2a88d22841d6bd7e806",
+      "sha256": "095a431203ce96992a9e532a117adfea686abc3e203d90eef87afa4262f405d5",
       "declarations": [
         "Becoming.Courses.runs_no_restore",
         "Becoming.Courses.reducedRun"
@@ -352,6 +352,12 @@
       "role": "receipt",
       "sha256": "dac80f65775ddd4cadc4f15f5eb5a29a9f0d246bf62cb7617bf0082401271366",
       "declarations": []
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T155643.471411Z/verification.json",
+      "role": "receipt",
+      "sha256": "9181dc647c396b87d2aaaab0a352f44515cf36c8f11d47d1f96e4fc455a79c93",
+      "declarations": []
     }
   ],
   "proof_bindings": [
@@ -364,14 +370,14 @@
     },
     {
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Courses.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261106T132906.779148Z/verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T155643.471411Z/verification.json",
       "sha256_pointer": "/source_sha256/Becoming.Courses",
       "success_pointer": "/status",
       "success_value": "passed"
     },
     {
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Dephasing.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261019T181519.226999Z/verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T155643.471411Z/verification.json",
       "sha256_pointer": "/source_sha256/Becoming.Dephasing",
       "success_pointer": "/status",
       "success_value": "passed"

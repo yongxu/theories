@@ -9,10 +9,10 @@
       "legacy_periphery_in_Becoming_dir": 1
     },
     "group_lines": {
-      "G1_downward_compression_candidates": 18453,
+      "G1_downward_compression_candidates": 18451,
       "G2_standalone_or_domain_core_outside_spine_closure": 92739,
-      "L0_L1_supporting_core_in_spine_closure": 213339,
-      "application_modules": 2699,
+      "L0_L1_supporting_core_in_spine_closure": 213162,
+      "application_modules": 2697,
       "instance_modules": 10502,
       "legacy_periphery_in_Becoming_dir": 516
     },
@@ -46,7 +46,7 @@
           "bv_layer": "core",
           "in_spine_union": false,
           "is_leaf": false,
-          "lines": 453,
+          "lines": 449,
           "module": "Becoming.Dephasing",
           "theorems": 63
         },
@@ -78,9 +78,9 @@
           "bv_layer": "core",
           "in_spine_union": false,
           "is_leaf": true,
-          "lines": 485,
+          "lines": 488,
           "module": "Becoming.LearnedGrouping",
-          "theorems": 41
+          "theorems": 42
         },
         {
           "bv_layer": "core",
@@ -134,7 +134,7 @@
           "bv_layer": "core",
           "in_spine_union": false,
           "is_leaf": false,
-          "lines": 768,
+          "lines": 767,
           "module": "Becoming.RouteFormation",
           "theorems": 67
         },
@@ -1482,9 +1482,9 @@
           "bv_layer": "core",
           "in_spine_union": true,
           "is_leaf": false,
-          "lines": 3200,
+          "lines": 3193,
           "module": "Becoming.ActiveInquiryLoop",
-          "theorems": 62
+          "theorems": 61
         },
         {
           "bv_layer": "core",
@@ -1530,7 +1530,7 @@
           "bv_layer": "core",
           "in_spine_union": true,
           "is_leaf": false,
-          "lines": 195,
+          "lines": 191,
           "module": "Becoming.Assurance",
           "theorems": 16
         },
@@ -1754,9 +1754,9 @@
           "bv_layer": "core",
           "in_spine_union": true,
           "is_leaf": false,
-          "lines": 456,
+          "lines": 528,
           "module": "Becoming.CoreHelpers",
-          "theorems": 51
+          "theorems": 56
         },
         {
           "bv_layer": "core",
@@ -1794,7 +1794,7 @@
           "bv_layer": "core",
           "in_spine_union": true,
           "is_leaf": false,
-          "lines": 1330,
+          "lines": 1328,
           "module": "Becoming.Courses",
           "theorems": 91
         },
@@ -1882,25 +1882,25 @@
           "bv_layer": "core",
           "in_spine_union": true,
           "is_leaf": false,
-          "lines": 1684,
+          "lines": 1638,
           "module": "Becoming.EndogenousEmergence",
-          "theorems": 43
+          "theorems": 42
         },
         {
           "bv_layer": "core",
           "in_spine_union": true,
           "is_leaf": false,
-          "lines": 3788,
+          "lines": 3774,
           "module": "Becoming.EndogenousOrder",
-          "theorems": 125
+          "theorems": 124
         },
         {
           "bv_layer": "core",
           "in_spine_union": true,
           "is_leaf": false,
-          "lines": 2597,
+          "lines": 2533,
           "module": "Becoming.EndogenousTurning",
-          "theorems": 65
+          "theorems": 64
         },
         {
           "bv_layer": "core",
@@ -2394,9 +2394,9 @@
           "bv_layer": "core",
           "in_spine_union": true,
           "is_leaf": false,
-          "lines": 132,
+          "lines": 144,
           "module": "Becoming.Laws",
-          "theorems": 6
+          "theorems": 8
         },
         {
           "bv_layer": "core",
@@ -2650,9 +2650,9 @@
           "bv_layer": "core",
           "in_spine_union": true,
           "is_leaf": false,
-          "lines": 4757,
+          "lines": 4637,
           "module": "Becoming.PolyComposition",
-          "theorems": 88
+          "theorems": 81
         },
         {
           "bv_layer": "core",
@@ -2706,7 +2706,7 @@
           "bv_layer": "core",
           "in_spine_union": true,
           "is_leaf": false,
-          "lines": 292,
+          "lines": 288,
           "module": "Becoming.ProjectedLaws",
           "theorems": 28
         },
@@ -3324,7 +3324,7 @@
           "bv_layer": "application",
           "in_spine_union": false,
           "is_leaf": true,
-          "lines": 631,
+          "lines": 629,
           "module": "Becoming.ResponseLearning",
           "theorems": 62
         },
@@ -3447,7 +3447,7 @@
       ]
     },
     "remaining_becoming_count": 427,
-    "remaining_becoming_lines": 338248,
+    "remaining_becoming_lines": 338067,
     "remaining_periphery_count": 15,
     "remaining_periphery_modules": [
       {
@@ -3469,7 +3469,7 @@
         "layer": "L2-continuous",
         "module": "AlignmentReals",
         "package": "BecomingMath",
-        "receipt_utc": "20261127T123715.570117Z",
+        "receipt_utc": "20261127T160155.682861Z",
         "role": "core-math-extension",
         "source_path": "alignment-reals/AlignmentReals.lean",
         "status": "passed",
@@ -3488,7 +3488,7 @@
         "layer": "bridges-legacy",
         "module": "Becoming.FallibleInquiry",
         "package": "BecomingLegacyBridges",
-        "receipt_utc": "20261127T100919.587457Z",
+        "receipt_utc": "20261127T161813.253088Z",
         "role": "legacy-bridge",
         "source_path": "becoming/Becoming/FallibleInquiry.lean",
         "status": "passed",
@@ -3513,7 +3513,7 @@
         "layer": "L2-continuous",
         "module": "BecomingReals",
         "package": "BecomingMath",
-        "receipt_utc": "20261127T124028.623437Z",
+        "receipt_utc": "20261127T161928.054313Z",
         "role": "core-math-extension",
         "source_path": "becoming-reals/BecomingReals.lean",
         "status": "passed",
@@ -3532,7 +3532,7 @@
         "layer": "bridges-domain",
         "module": "CellsUnderNoise",
         "package": "BecomingBridges",
-        "receipt_utc": "20261127T094056.700743Z",
+        "receipt_utc": "20261127T160816.587779Z",
         "role": "domain-bridge",
         "source_path": "free-energy/CellsUnderNoise.lean",
         "status": "passed",
@@ -3551,7 +3551,7 @@
         "layer": "bridges-domain",
         "module": "EntropyProduction",
         "package": "BecomingBridges",
-        "receipt_utc": "20261127T094541.233680Z",
+        "receipt_utc": "20261127T161155.724161Z",
         "role": "domain-bridge",
         "source_path": "physics/EntropyProduction.lean",
         "status": "passed",
@@ -3568,7 +3568,7 @@
         "layer": "bridges-domain",
         "module": "ExpectedFreeEnergyReals",
         "package": "BecomingBridges",
-        "receipt_utc": "20261127T093940.443440Z",
+        "receipt_utc": "20261127T160656.386765Z",
         "role": "domain-bridge",
         "source_path": "free-energy/ExpectedFreeEnergyReals.lean",
         "status": "passed",
@@ -3606,7 +3606,7 @@
         "layer": "bridges-domain",
         "module": "FreeEnergyReals",
         "package": "BecomingBridges",
-        "receipt_utc": "20261127T093804.448885Z",
+        "receipt_utc": "20261127T160526.326154Z",
         "role": "domain-bridge",
         "source_path": "free-energy/FreeEnergyReals.lean",
         "status": "passed",
@@ -3625,7 +3625,7 @@
         "layer": "L2-continuous",
         "module": "InterfaceBits",
         "package": "BecomingMath",
-        "receipt_utc": "20261126T172535.935615Z",
+        "receipt_utc": "20261127T162824.455213Z",
         "role": "core-math-extension",
         "source_path": "interface-bits/InterfaceBits.lean",
         "status": "passed",
@@ -3643,7 +3643,7 @@
         "layer": "bridges-domain",
         "module": "LinearBlankets",
         "package": "BecomingBridges",
-        "receipt_utc": "20261127T094214.650958Z",
+        "receipt_utc": "20261127T160954.766164Z",
         "role": "domain-bridge",
         "source_path": "free-energy/LinearBlankets.lean",
         "status": "passed",
@@ -3662,7 +3662,7 @@
         "layer": "L2-continuous",
         "module": "MovingFeatureCone",
         "package": "BecomingMath",
-        "receipt_utc": "20261127T124609.401915Z",
+        "receipt_utc": "20261127T162952.704949Z",
         "role": "core-math-extension",
         "source_path": "moving-feature-cone/MovingFeatureCone.lean",
         "status": "passed",
@@ -3681,7 +3681,7 @@
         "layer": "L2-continuous",
         "module": "RegimeReals",
         "package": "BecomingMath",
-        "receipt_utc": "20261127T094722.389969Z",
+        "receipt_utc": "20261127T161324.721675Z",
         "role": "core-math-extension",
         "source_path": "regime/RegimeReals.lean",
         "status": "passed",
@@ -3698,7 +3698,7 @@
         "layer": "bridges-legacy",
         "module": "RenewalBridge",
         "package": "BecomingLegacyBridges",
-        "receipt_utc": "20261127T102404.576903Z",
+        "receipt_utc": "20261127T162224.852127Z",
         "role": "legacy-bridge",
         "source_path": "conditional/renewal/RenewalBridge.lean",
         "status": "passed",
@@ -3720,7 +3720,7 @@
         "layer": "bridges-domain",
         "module": "Representation",
         "package": "BecomingBridges",
-        "receipt_utc": "20261127T095027.458731Z",
+        "receipt_utc": "20261127T161454.545151Z",
         "role": "domain-bridge",
         "source_path": "representation/Representation.lean",
         "status": "passed",
@@ -3743,7 +3743,7 @@
         "layer": "bridges-domain",
         "module": "SlowingDown",
         "package": "BecomingBridges",
-        "receipt_utc": "20261127T100040.963200Z",
+        "receipt_utc": "20261127T161628.215961Z",
         "role": "domain-bridge",
         "source_path": "warning/SlowingDown.lean",
         "status": "passed",
@@ -3754,9 +3754,9 @@
   "flagship_spine": {
     "modules": [
       {
-        "direct_declarations": 50,
-        "direct_lines": 353,
-        "direct_theorems": 37,
+        "direct_declarations": 67,
+        "direct_lines": 463,
+        "direct_theorems": 46,
         "in_degree_becoming": 23,
         "layer": "L0-kernel",
         "module": "Becoming.Frame",
@@ -3796,9 +3796,9 @@
         "transitive_becoming_closure_count": 4
       },
       {
-        "direct_declarations": 35,
-        "direct_lines": 346,
-        "direct_theorems": 27,
+        "direct_declarations": 48,
+        "direct_lines": 452,
+        "direct_theorems": 33,
         "in_degree_becoming": 8,
         "layer": "L0-kernel",
         "module": "Becoming.Viability",
@@ -3824,9 +3824,9 @@
         "transitive_becoming_closure_count": 6
       },
       {
-        "direct_declarations": 104,
-        "direct_lines": 1051,
-        "direct_theorems": 38,
+        "direct_declarations": 102,
+        "direct_lines": 1039,
+        "direct_theorems": 36,
         "in_degree_becoming": 3,
         "layer": "L0-kernel",
         "module": "Becoming.RelSpan",
@@ -3866,9 +3866,9 @@
         "transitive_becoming_closure_count": 91
       },
       {
-        "direct_declarations": 160,
-        "direct_lines": 3368,
-        "direct_theorems": 105,
+        "direct_declarations": 159,
+        "direct_lines": 3357,
+        "direct_theorems": 104,
         "in_degree_becoming": 2,
         "layer": "L1-discrete",
         "module": "Becoming.UnifiedDrawdown",
@@ -3894,9 +3894,9 @@
         "transitive_becoming_closure_count": 161
       },
       {
-        "direct_declarations": 123,
-        "direct_lines": 1317,
-        "direct_theorems": 60,
+        "direct_declarations": 122,
+        "direct_lines": 1305,
+        "direct_theorems": 59,
         "in_degree_becoming": 3,
         "layer": "L1-discrete",
         "module": "Becoming.AdaptiveLoops",
@@ -3922,9 +3922,9 @@
         "transitive_becoming_closure_count": 133
       },
       {
-        "direct_declarations": 77,
-        "direct_lines": 1023,
-        "direct_theorems": 33,
+        "direct_declarations": 76,
+        "direct_lines": 1011,
+        "direct_theorems": 32,
         "in_degree_becoming": 1,
         "layer": "L1-discrete",
         "module": "Becoming.PerformativeRecognition",
@@ -3978,9 +3978,9 @@
         "transitive_becoming_closure_count": 159
       },
       {
-        "direct_declarations": 79,
-        "direct_lines": 1915,
-        "direct_theorems": 49,
+        "direct_declarations": 78,
+        "direct_lines": 1891,
+        "direct_theorems": 48,
         "in_degree_becoming": 1,
         "layer": "L1-discrete",
         "module": "Becoming.HandoffOptionEntry",
@@ -3993,7 +3993,7 @@
       },
       {
         "direct_declarations": 45,
-        "direct_lines": 785,
+        "direct_lines": 787,
         "direct_theorems": 22,
         "in_degree_becoming": 6,
         "layer": "L1-discrete",
@@ -4006,9 +4006,9 @@
         "transitive_becoming_closure_count": 124
       },
       {
-        "direct_declarations": 71,
-        "direct_lines": 1829,
-        "direct_theorems": 36,
+        "direct_declarations": 69,
+        "direct_lines": 1811,
+        "direct_theorems": 34,
         "in_degree_becoming": 1,
         "layer": "L1-discrete",
         "module": "Becoming.DoubleKernel",
@@ -4021,7 +4021,7 @@
       },
       {
         "direct_declarations": 39,
-        "direct_lines": 862,
+        "direct_lines": 860,
         "direct_theorems": 24,
         "in_degree_becoming": 1,
         "layer": "L1-discrete",
@@ -4139,13 +4139,13 @@
       {
         "becoming_direct_seeds": [
           "Becoming.Frame",
-          "Becoming.MasterSpine",
           "Becoming.SeamLoop",
+          "Becoming.Significance",
           "Becoming.Viability"
         ],
-        "direct_declarations": 69,
-        "direct_lines": 987,
-        "direct_theorems": 34,
+        "direct_declarations": 73,
+        "direct_lines": 1013,
+        "direct_theorems": 35,
         "layer": "L0-universal",
         "module": "UniversalKernel",
         "periphery_manifest_number": 20,
@@ -4165,20 +4165,25 @@
       },
       {
         "becoming_direct_seeds": [
+          "Becoming.ChoiceCountCapture",
           "Becoming.CoreHelpers",
+          "Becoming.Diagonal",
           "Becoming.DynamicSiteCapDiscovery",
           "Becoming.EndogenousHeadroomDP",
+          "Becoming.EvaluativeIndependence",
           "Becoming.HandoffOptionEntry",
           "Becoming.HeldForReading",
           "Becoming.OpenComposition",
+          "Becoming.OpenedCorrection",
           "Becoming.ProjectedLaws",
           "Becoming.PulseSiteCapDiscovery",
+          "Becoming.ReadingSchedule",
           "Becoming.Significance",
           "Becoming.Viability"
         ],
-        "direct_declarations": 256,
-        "direct_lines": 4404,
-        "direct_theorems": 132,
+        "direct_declarations": 361,
+        "direct_lines": 6204,
+        "direct_theorems": 182,
         "layer": "L1-L3-constructive",
         "module": "GenerativeViability",
         "periphery_manifest_number": 21,
@@ -4193,23 +4198,23 @@
           "GenerativeViability.DynamicSubalgebraBoundary",
           "GenerativeViability"
         ],
-        "transitive_becoming_closure_count": 249
+        "transitive_becoming_closure_count": 253
       }
     ],
     "summary": {
-      "core_direct_lines": 36855,
-      "core_direct_lines_pct_of_becoming": 9.83,
-      "core_direct_theorems": 1399,
+      "core_direct_lines": 36982,
+      "core_direct_lines_pct_of_becoming": 9.86,
+      "core_direct_theorems": 1406,
       "core_transitive_closure_union": 249,
-      "gv_theorems": 132,
+      "gv_theorems": 182,
       "landed_core_modules": 22,
       "landed_periphery_modules": 6,
       "landed_total_modules": 28,
       "pending_peer_umbrellas": 0,
-      "periphery_direct_lines": 19547,
-      "periphery_direct_theorems": 718,
+      "periphery_direct_lines": 21373,
+      "periphery_direct_theorems": 769,
       "total_spine_entries_with_pending": 28,
-      "uk_theorems": 34
+      "uk_theorems": 35
     }
   },
   "generated_by": "analyze_spine_and_hypotheses.py",
@@ -4220,7 +4225,7 @@
     "bv_core_modules_count": 431,
     "bv_foundation_modules_count": 3,
     "bv_instance_modules_count": 11,
-    "bv_total_theorems": 22632,
+    "bv_total_theorems": 22636,
     "closure_AlignmentSpine": 205,
     "closure_MasterSpine": 235,
     "closure_SeamLoop": 249,
@@ -4237,10 +4242,10 @@
       {
         "bv_layer": "core",
         "in_degree_becoming": 23,
-        "lines": 353,
+        "lines": 463,
         "module": "Becoming.Frame",
         "out_degree_becoming": 2,
-        "theorems": 37
+        "theorems": 46
       },
       {
         "bv_layer": "core",
@@ -4253,10 +4258,10 @@
       {
         "bv_layer": "core",
         "in_degree_becoming": 21,
-        "lines": 456,
+        "lines": 528,
         "module": "Becoming.CoreHelpers",
         "out_degree_becoming": 1,
-        "theorems": 51
+        "theorems": 56
       },
       {
         "bv_layer": "core",
@@ -4381,10 +4386,10 @@
       {
         "bv_layer": "core",
         "in_degree_becoming": 8,
-        "lines": 507,
-        "module": "Becoming.Unfolding",
-        "out_degree_becoming": 3,
-        "theorems": 31
+        "lines": 452,
+        "module": "Becoming.Viability",
+        "out_degree_becoming": 2,
+        "theorems": 33
       }
     ],
     "leaf_count": 116,
@@ -4399,7 +4404,7 @@
       "Becoming.Segmentation"
     ],
     "total_becoming_files": 449,
-    "total_becoming_lines": 375103
+    "total_becoming_lines": 375049
   },
   "leaf_and_k3_audit": {
     "completion_audit": {
@@ -4762,7 +4767,7 @@
         "est_net_saving_lines": "15-25 (combined)",
         "in_degree_becoming": 1,
         "is_leaf": false,
-        "lines": 453,
+        "lines": 449,
         "module": "Becoming.Dephasing",
         "target": "ProjectedLaws.trace_iff",
         "theorems": 63,
@@ -4772,17 +4777,17 @@
         "est_net_saving_lines": "combined above",
         "in_degree_becoming": 0,
         "is_leaf": true,
-        "lines": 485,
+        "lines": 488,
         "module": "Becoming.LearnedGrouping",
         "target": "ProjectedLaws.trace_iff",
-        "theorems": 41,
+        "theorems": 42,
         "wave": "Wave 2 (post-UK)"
       },
       {
         "est_net_saving_lines": "combined above",
         "in_degree_becoming": 2,
         "is_leaf": false,
-        "lines": 768,
+        "lines": 767,
         "module": "Becoming.RouteFormation",
         "target": "ProjectedLaws.trace_iff",
         "theorems": 67,
@@ -5403,9 +5408,9 @@
         "g1_target": "ProjectedLaws.trace_iff",
         "in_spine_union": false,
         "is_flagship_spine": false,
-        "lines": 485,
+        "lines": 488,
         "module": "Becoming.LearnedGrouping",
-        "theorems": 41
+        "theorems": 42
       },
       {
         "bv_layer": "core",
@@ -5743,7 +5748,7 @@
         "g1_target": null,
         "in_spine_union": false,
         "is_flagship_spine": false,
-        "lines": 631,
+        "lines": 629,
         "module": "Becoming.ResponseLearning",
         "theorems": 62
       },
@@ -6036,12 +6041,12 @@
       "balance, represented": 644,
       "closure": 669,
       "grammar": 1193,
-      "laws": 4640,
+      "laws": 4644,
       "lumping": 103,
       "no shared law": 2227,
       "no_declarations": 9,
       "order": 122,
-      "outside": 464,
+      "outside": 468,
       "return": 263,
       "vocabulary_only": 106
     }
@@ -6049,7 +6054,7 @@
   "schema_version": 1,
   "worktree_baseline": {
     "core_receipt_status": "passed",
-    "core_receipt_utc": "20261127T123436.147575Z",
+    "core_receipt_utc": "20261127T155643.471411Z",
     "lean_architecture_layers": [
       "L0-kernel",
       "L1-discrete",
@@ -6060,10 +6065,10 @@
       "bridges-legacy",
       "L1-L3-constructive"
     ],
-    "theorem_connectivity_apart_count": 4006,
+    "theorem_connectivity_apart_count": 4005,
     "theorem_connectivity_apart_roots": 1989,
-    "theorem_connectivity_commit": "1c04372a071d0b07173090e537c02407d477dce5",
-    "theorem_connectivity_spine_theorems": 22558,
+    "theorem_connectivity_commit": "2a9dec41be58627c4a970c6d25d2d4e2acd093f6",
+    "theorem_connectivity_spine_theorems": 22562,
     "toolchain": "leanprover/lean4:v4.30.0-rc2"
   }
 }

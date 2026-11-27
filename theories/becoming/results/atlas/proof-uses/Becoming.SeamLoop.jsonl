@@ -8,7 +8,7 @@
 {"name": "Becoming.SeamLoop.epochStep_upgrade_inv", "uses": []}
 {"name": "Becoming.SeamLoop.epochSummary_fine_vs_coarse_witness", "uses": ["Becoming.CoreHelpers.natBle_true_iff", "Becoming.PremiseRecognition.handoffLoss_natBle_eq", "Becoming.PremiseRecognition.slack_handoff_tight", "Becoming.SeamLoop.ascendingFamily_gate_iff_le", "Becoming.SeamLoop.epochSummary_slack_or_fiberSplit"]}
 {"name": "Becoming.SeamLoop.epochSummary_slack_or_fiberSplit", "uses": ["Becoming.CoreHelpers.div_mod_decomp", "Becoming.CoreHelpers.natBeq_true_iff", "Becoming.CoreHelpers.natBle_false_iff", "Becoming.CoreHelpers.natBle_true_iff", "Becoming.HandoffOptionEntry.handoff_encoder_fiberViabilitySplit", "Becoming.HandoffOptionEntry.handoff_spaced_collision", "Becoming.ListTests.false_iff_not", "Becoming.PremiseRecognition.slack_handoff_loss_of_safe", "Becoming.SeamLoop.fiberSplit_via_agree_bus", "Becoming.SupportGated.sub_pos_of_lt"]}
-{"name": "Becoming.SeamLoop.fiberSplit_via_agree_bus", "uses": ["Becoming.SeamLoop.agree_refutes_factorizing_cert"]}
+{"name": "Becoming.SeamLoop.fiberSplit_via_agree_bus", "uses": ["Becoming.OplaxHistory.fiberSplit_refutes_macro_viability_soundness"]}
 {"name": "Becoming.SeamLoop.list_map_append", "uses": []}
 {"name": "Becoming.SeamLoop.monitorControlledOrbit_before_refute", "uses": ["Becoming.SeamLoop.tracePrefix_succ"]}
 {"name": "Becoming.SeamLoop.monitorControlledOrbit_post_safe", "uses": []}
@@ -17,7 +17,7 @@
 {"name": "Becoming.SeamLoop.recognition_backedge_witness", "uses": ["Becoming.CoreHelpers.ite_pos'", "Becoming.PerformativeRecognition.goodharted_premise_satisfaction_impossibility", "Becoming.PerformativeRecognition.honestSched_state", "Becoming.PremiseRecognition.stepViolationMonitor_sound", "Becoming.SeamLoop.recognition_backedge_early_saves_vs_late_collapses"]}
 {"name": "Becoming.SeamLoop.renewable_reading_via_agree_bus", "uses": ["Becoming.Renewable.prefix_does_not_decide", "Becoming.SeamLoop.agree_refutes_factorizing_cert", "Becoming.Web.renewing_not_consuming"]}
 {"name": "Becoming.SeamLoop.residualOrbit_post", "uses": ["Becoming.SeamLoop.xSaved_vals"]}
-{"name": "Becoming.SeamLoop.seamLoop_metaethical_firewall", "uses": ["Becoming.CausalConeDownstream.causal_cone_metaethical_firewall", "Becoming.MasterSpine.masterSpine_cannot_entail_unrestricted", "Becoming.PerformativeRecognition.performative_recognition_metaethical_firewall"]}
+{"name": "Becoming.SeamLoop.seamLoop_metaethical_firewall", "uses": ["Becoming.CausalConeDownstream.causal_cone_metaethical_firewall", "Becoming.PerformativeRecognition.performative_recognition_metaethical_firewall", "Becoming.dynamicsLaw_cannot_entail_unrestricted"]}
 {"name": "Becoming.SeamLoop.steps_append_last", "uses": []}
 {"name": "Becoming.SeamLoop.tracePrefix_succ", "uses": ["Becoming.SeamLoop.list_map_append", "Becoming.SeamLoop.steps_append_last"]}
 {"name": "Becoming.SeamLoop.xSaved_step", "uses": ["Becoming.SeamLoop.xSaved_vals"]}

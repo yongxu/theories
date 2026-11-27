@@ -211,7 +211,7 @@
         "Becoming.UnifiedDrawdown.unifiedDrawdown_not_entails",
         "Becoming.UnifiedDrawdown.witnessed_dynamics_not_entails"
       ],
-      "sha256": "5b015c2cfe6e9ef517f0d4a098d04e731747e7cf1e5b35b22156f8d57a668c90"
+      "sha256": "c80854314b0d333ee0efbbd847828d5d3246a248eef5125f8f827ec5daa7d96a"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261123T181227.411285Z/verification.json",
@@ -240,12 +240,18 @@
       "role": "receipt",
       "sha256": "5f70887e6d990b520f09aa2d75b26c47a4d93882f62e9ba0cec99200503bac14",
       "declarations": []
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T155643.471411Z/verification.json",
+      "role": "receipt",
+      "sha256": "9181dc647c396b87d2aaaab0a352f44515cf36c8f11d47d1f96e4fc455a79c93",
+      "declarations": []
     }
   ],
   "proof_bindings": [
     {
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/UnifiedDrawdown.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261124T131113.069112Z/verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T155643.471411Z/verification.json",
       "sha256_pointer": "/source_sha256/Becoming.UnifiedDrawdown",
       "success_pointer": "/status",
       "success_value": "passed"

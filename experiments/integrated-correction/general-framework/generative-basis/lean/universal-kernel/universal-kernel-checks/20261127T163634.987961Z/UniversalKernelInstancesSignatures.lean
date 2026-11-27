@@ -1,0 +1,9 @@
+import UniversalKernel.Instances
+#check @UniversalKernel.l1_discrete_map_trivial_dpi
+#check @UniversalKernel.l1_seamloop_factorizing_via_frame
+#check @UniversalKernel.l2_kernel_tv_dpi_from_quantum
+#check @UniversalKernel.l3_kraus_obeys_dpi
+#check @UniversalKernel.traceNormSplit_real_smul_le
+#check @UniversalKernel.l3_mixDensity_contractive
+#check @UniversalKernel.l3_commutant_drain_viability_split
+#check @UniversalKernel.l3_commutant_widening_heals

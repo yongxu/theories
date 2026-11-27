@@ -353,7 +353,7 @@
   "A": 33,
   "B": 32,
   "C": 23,
-  "D": 43,
+  "D": 44,
   "E": 10,
   "F": 24,
   "G": 18,
@@ -67013,13 +67013,6 @@
       ]
      },
      {
-      "used": "Becoming.MasterSpine.masterSpine_cannot_entail_unrestricted",
-      "dynamic": "six-seam-alignment-loop",
-      "in": [
-       "Becoming.SeamLoop.seamLoop_metaethical_firewall"
-      ]
-     },
-     {
       "used": "Becoming.MasterSpine.wholeArchitecture_cannot_entail_unrestricted",
       "dynamic": "endogenous-detection-before-capture-lock",
       "in": [
@@ -67590,6 +67583,13 @@
       "in": [
        "Becoming.OplaxHistory.causalGoodhart_chi_non_surjective"
       ]
+     },
+     {
+      "dynamic": "universal-process-kernel-and-periodic-table",
+      "used": "Becoming.agree_refutes_factorizing_cert",
+      "in": [
+       "Becoming.OplaxHistory.fiberSplit_refutes_macro_viability_soundness"
+      ]
      }
     ],
     "chains": [
@@ -67660,6 +67660,13 @@
       "in": [
        "Becoming.PerformativeRecognition.goodharted_premise_satisfaction_impossibility",
        "Becoming.PerformativeRecognition.goodharted_witness_R2_T2"
+      ]
+     },
+     {
+      "used": "Becoming.OplaxHistory.fiberSplit_refutes_macro_viability_soundness",
+      "dynamic": "six-seam-alignment-loop",
+      "in": [
+       "Becoming.SeamLoop.fiberSplit_via_agree_bus"
       ]
      },
      {
@@ -71568,10 +71575,10 @@
     "read": 18,
     "uses": [
      {
-      "dynamic": "whole-becoming-master-spine",
-      "used": "Becoming.MasterSpine.masterSpine_cannot_entail_unrestricted",
+      "dynamic": "oplax-history-comparison-and-relational-loss",
+      "used": "Becoming.OplaxHistory.fiberSplit_refutes_macro_viability_soundness",
       "in": [
-       "Becoming.SeamLoop.seamLoop_metaethical_firewall"
+       "Becoming.SeamLoop.fiberSplit_via_agree_bus"
       ]
      },
      {
@@ -71667,7 +71674,19 @@
       ]
      }
     ],
-    "chains": [],
+    "chains": [
+     {
+      "dynamics": [
+       "evaluative-independence-universal"
+      ],
+      "chain": [
+       "Becoming.SeamLoop.seamLoop_metaethical_firewall",
+       "Becoming.dynamicsLaw_cannot_entail_unrestricted",
+       "Becoming.EvaluativeIndependence.Independent.cannot_entail",
+       "Becoming.EvaluativeIndependence.Independent.not_entails"
+      ]
+     }
+    ],
     "used_by": [],
     "shared": [
      {
@@ -74827,7 +74846,15 @@
     "read": 3,
     "uses": [],
     "chains": [],
-    "used_by": [],
+    "used_by": [
+     {
+      "used": "Becoming.agree_refutes_factorizing_cert",
+      "dynamic": "oplax-history-comparison-and-relational-loss",
+      "in": [
+       "Becoming.OplaxHistory.fiberSplit_refutes_macro_viability_soundness"
+      ]
+     }
+    ],
     "shared": [
      {
       "theorem": "Becoming.SeamLoop.agree_refutes_factorizing_cert",
@@ -74901,7 +74928,7 @@
      "record": "generative-viability-core",
      "index": 1,
      "text": {
-      "en": "Lean v4.30.0-rc2 Tier B #21 package (132 theorems / 256 declarations across 3 source submodules + root re-export): Core has 0 axioms (7 compiler-generated structure .mk.injEq constants on propext unused by source declarations); ContinuousFEPBridge and DynamicSubalgebraBoundary import prebuilt Mathlib ea11ccc0c5c7c4c562742e918fe2e0b2814a58aa with standard axioms [Classical.choice, Quot.sound, propext]."
+      "en": "Lean v4.30.0-rc2 Tier B #21 package (182 theorems / 361 declarations across 5 source submodules + root re-export): Core and CognitiveFlow have 0 axioms (compiler-generated structure .mk.injEq constants on propext unused by source declarations); ContinuousFEPBridge, DynamicSubalgebraBoundary, and CognitiveBridges import prebuilt Mathlib ea11ccc0c5c7c4c562742e918fe2e0b2814a58aa with standard axioms [Classical.choice, Quot.sound, propext]."
      }
     },
     {
@@ -75073,6 +75100,174 @@
      "receipt_declarations_not_theorems": [],
      "not_in_the_receipt_as_written": [
       "QuantumOperatorLayer.three_layer_evaluative_independence_synthesis"
+     ]
+    },
+    "no_row": {
+     "in_modules_behind": [],
+     "other": []
+    }
+   }
+  },
+  {
+   "id": "material-cognitive-flow-and-metacognition",
+   "name": {
+    "en": "Material-cognitive flow, inhibitory steering, and meta-cognition across L1, L2, and L3"
+   },
+   "family": "D",
+   "mechanism": {
+    "en": "Separates shared metabolic reserve exhaustion from attentional pinwheel bottlenecks while deriving graded interoceptive salience without panic lock; proves count-sensitized habit hijacks solo focus whereas bounded external co-regulation crosses the threshold and withdraws cleanly into autonomous selection; proves post-hoc narratives crash whereas precision-calibrated inhibitory hold (dHold < dFast, allowance-capped or two-tick confirmed) widens steerable reserve across L1 and L2; and synthesizes behavioral and XOR interaction concepts without pre-wired probe banks alongside L2 FEP/Dobrushin tubes and L3 Luders introspection."
+   },
+   "records": [
+    "material-cognitive-flow-and-metacognition"
+   ],
+   "standing": [
+    {
+     "record": "material-cognitive-flow-and-metacognition",
+     "status": "recorded-checked",
+     "kind": "theorem"
+    }
+   ],
+   "declarations": [
+    "GenerativeViability.concurrent_thoughts_metabolic_overload_breaches",
+    "GenerativeViability.attentional_pinwheel_blocks_abundant_substrate",
+    "GenerativeViability.constructive_inner_ecology_viable",
+    "GenerativeViability.interoceptive_salience_preempts_silent_breach",
+    "GenerativeViability.unbounded_salience_panic_vs_graded_triage",
+    "GenerativeViability.sensitized_habit_hijacks_attention_and_starves_rival",
+    "GenerativeViability.dyadic_coregulation_scaffolds_and_withdraws_cleanly",
+    "GenerativeViability.epiphenomenal_narrative_trajectory_equivalence_and_crash",
+    "GenerativeViability.direct_flow_steering_viable_iff_headroom",
+    "GenerativeViability.inhibitory_hold_strictly_widens_steerable_headroom",
+    "GenerativeViability.chronic_false_alarms_exhaust_rescue_headroom",
+    "GenerativeViability.calibrated_hold_cap_and_two_tick_confirm_rescue",
+    "GenerativeViability.inhibitory_hold_joins_heldForReading",
+    "GenerativeViability.metacognitive_diagonal_tower_breaches_cone",
+    "GenerativeViability.self_sealing_metacog_worsens_burden_and_opens_nothing",
+    "GenerativeViability.flow_tension_metacog_births_concept_and_opens_correction",
+    "GenerativeViability.endogenous_residual_synthesis_splits_without_probe_bank",
+    "GenerativeViability.interaction_synthesis_escapes_xor_stall_and_opens_correction",
+    "GenerativeViability.cognitiveFlow_evaluative_firewall",
+    "GenerativeViability.l2_fep_coarse_blindness_vs_refined_flow_viability",
+    "GenerativeViability.l2_stochastic_hold_precision_calibration_iff",
+    "GenerativeViability.l3_introspection_disturbance_vs_commuting_widening",
+    "GenerativeViability.material_cognitive_metacognitive_periodic_table"
+   ],
+   "base": "any type",
+   "hypotheses": [
+    {
+     "record": "material-cognitive-flow-and-metacognition",
+     "index": 1,
+     "text": {
+      "en": "GenerativeViability.CognitiveFlow imports Init, Becoming, and GenerativeViability.Core only, with strictly zero axioms on every source declaration and compiler helper; GenerativeViability.CognitiveBridges imports prebuilt Mathlib ea11ccc0c5c7c4c562742e918fe2e0b2814a58aa under Lean v4.30.0-rc2 with standard axioms [Classical.choice, Quot.sound, propext]."
+     }
+    },
+    {
+     "record": "material-cognitive-flow-and-metacognition",
+     "index": 2,
+     "text": {
+      "en": "Discrete steps, natural-number reserves/draws/windows in L1, positive floor (0 < floor) and post-redirect sustainability (dSafe <= renewSafe) for exact iff flow-steering characterizations, finite-support probability distributions and real-valued expected draw margins in L2, and finite-dimensional Type I matrix subalgebras in L3."
+     }
+    }
+   ],
+   "forbids": {
+    "en": "Inferring cognitive window schedulability from metabolic abundance alone, treating non-gating post-hoc narratives as trajectory-altering causes, opening corrections via self-sealing meta-partitions without executability gain, or deriving unrestricted concern from meta-cognitive viability."
+   },
+   "exits": [],
+   "transitions": [],
+   "tests": [],
+   "open": [
+    {
+     "en": "Precision-agility lag tradeoff on ultra-short lag = 2 bursts, high-LR neural representation thrashing (experiments/cognitive-flow-lab/RESULTS.md), biological neurochemistry of subcortical affects, rich perceptual binding, and phenomenal consciousness / subjective qualia remain outside functional proof.",
+     "source": "theories/becoming/chapters/03-KNOWING.md#open"
+    }
+   ],
+   "valence": "none asserted",
+   "beyond": {
+    "en": "Zero-axiom L1 CognitiveFlow + Mathlib L2/L3 CognitiveBridges inside Tier B #21 GenerativeViability."
+   },
+   "sources": [
+    "theories/becoming/chapters/03-KNOWING.md#r-material-cognitive-flow-and-metacognition"
+   ],
+   "standing_without_record": null,
+   "premises": [
+    {
+     "law": "GenerativeViability.inhibitory_hold_strictly_widens_steerable_headroom",
+     "takes": [
+      "card-discrete-steps",
+      "cf-inhibitory-hold-and-tension-refinement"
+     ]
+    },
+    {
+     "law": "GenerativeViability.calibrated_hold_cap_and_two_tick_confirm_rescue",
+     "takes": [
+      "card-discrete-steps",
+      "cf-inhibitory-hold-and-tension-refinement"
+     ]
+    },
+    {
+     "law": "GenerativeViability.endogenous_residual_synthesis_splits_without_probe_bank",
+     "takes": [
+      "card-discrete-steps",
+      "gv-inductive-renew-safe-and-monotone-iface",
+      "cf-inhibitory-hold-and-tension-refinement"
+     ]
+    },
+    {
+     "law": "GenerativeViability.dyadic_coregulation_scaffolds_and_withdraws_cleanly",
+     "takes": [
+      "card-discrete-steps",
+      "cf-inhibitory-hold-and-tension-refinement"
+     ]
+    },
+    {
+     "law": "GenerativeViability.flow_tension_metacog_births_concept_and_opens_correction",
+     "takes": [
+      "card-discrete-steps",
+      "gv-inductive-renew-safe-and-monotone-iface",
+      "cf-inhibitory-hold-and-tension-refinement"
+     ]
+    },
+    {
+     "law": "GenerativeViability.material_cognitive_metacognitive_periodic_table",
+     "takes": [
+      "card-discrete-steps",
+      "cf-inhibitory-hold-and-tension-refinement"
+     ]
+    }
+   ],
+   "uses_between_proofs": {
+    "read": 0,
+    "uses": [],
+    "chains": [],
+    "used_by": [],
+    "shared": [],
+    "not_read": {
+     "theorems_of_the_receipt_without_row": [],
+     "receipt_declarations_not_theorems": [],
+     "not_in_the_receipt_as_written": [
+      "GenerativeViability.concurrent_thoughts_metabolic_overload_breaches",
+      "GenerativeViability.attentional_pinwheel_blocks_abundant_substrate",
+      "GenerativeViability.constructive_inner_ecology_viable",
+      "GenerativeViability.interoceptive_salience_preempts_silent_breach",
+      "GenerativeViability.unbounded_salience_panic_vs_graded_triage",
+      "GenerativeViability.sensitized_habit_hijacks_attention_and_starves_rival",
+      "GenerativeViability.dyadic_coregulation_scaffolds_and_withdraws_cleanly",
+      "GenerativeViability.epiphenomenal_narrative_trajectory_equivalence_and_crash",
+      "GenerativeViability.direct_flow_steering_viable_iff_headroom",
+      "GenerativeViability.inhibitory_hold_strictly_widens_steerable_headroom",
+      "GenerativeViability.chronic_false_alarms_exhaust_rescue_headroom",
+      "GenerativeViability.calibrated_hold_cap_and_two_tick_confirm_rescue",
+      "GenerativeViability.inhibitory_hold_joins_heldForReading",
+      "GenerativeViability.metacognitive_diagonal_tower_breaches_cone",
+      "GenerativeViability.self_sealing_metacog_worsens_burden_and_opens_nothing",
+      "GenerativeViability.flow_tension_metacog_births_concept_and_opens_correction",
+      "GenerativeViability.endogenous_residual_synthesis_splits_without_probe_bank",
+      "GenerativeViability.interaction_synthesis_escapes_xor_stall_and_opens_correction",
+      "GenerativeViability.cognitiveFlow_evaluative_firewall",
+      "GenerativeViability.l2_fep_coarse_blindness_vs_refined_flow_viability",
+      "GenerativeViability.l2_stochastic_hold_precision_calibration_iff",
+      "GenerativeViability.l3_introspection_disturbance_vs_commuting_widening",
+      "GenerativeViability.material_cognitive_metacognitive_periodic_table"
      ]
     },
     "no_row": {
@@ -113476,7 +113671,7 @@
    "seeded_from": [
     "Lean"
    ],
-   "page": "theories/becoming/results/atlas/premises/b.md"
+   "page": "theories/becoming/results/atlas/PREMISES.md"
   },
   {
    "id": "eval-ind-parameter-independent-and-counter-witness",
@@ -113498,6 +113693,36 @@
     "Lean"
    ],
    "page": "theories/becoming/results/atlas/premises/h.md"
+  },
+  {
+   "id": "cf-inhibitory-hold-and-tension-refinement",
+   "name": {
+    "en": "positive viability floor, multi-step reflective lag (2 <= lag), low-draw inhibitory hold (dHold < dFast), and post-redirect sustainability (dSafe <= renewSafe)"
+   },
+   "statement": {
+    "en": "inhibitory_hold_strictly_widens_steerable_headroom and calibrated_hold_cap_and_two_tick_confirm_rescue assume 0 < floor, 2 <= lag, dHold < dFast, dSafe <= renewSafe, and bounded or non-adjacent pre-hazard false alarms; endogenous_residual_synthesis_splits_without_probe_bank assumes post-step transition or draw divergence; dyadic_coregulation_scaffolds_and_withdraws_cleanly assumes K-step crossing kc * carrier < ko * (other + K) and solo-sustainable shared pool d1 <= Y."
+   },
+   "kind": "hypothesis of a law",
+   "lean": [
+    "GenerativeViability.inhibitory_hold_strictly_widens_steerable_headroom",
+    "GenerativeViability.calibrated_hold_cap_and_two_tick_confirm_rescue",
+    "GenerativeViability.endogenous_residual_synthesis_splits_without_probe_bank",
+    "GenerativeViability.dyadic_coregulation_scaffolds_and_withdraws_cleanly",
+    "GenerativeViability.flow_tension_metacog_births_concept_and_opens_correction",
+    "GenerativeViability.material_cognitive_metacognitive_periodic_table"
+   ],
+   "holds_in": [
+    "GenerativeViability.genuineCognitiveFlowLaw_inhabited"
+   ],
+   "fails_in": [
+    "GenerativeViability.epiphenomenal_narrative_trajectory_equivalence_and_crash",
+    "GenerativeViability.chronic_false_alarms_exhaust_rescue_headroom"
+   ],
+   "home": "theories/becoming/results/records/material-cognitive-flow-and-metacognition.md#conditions--条件",
+   "seeded_from": [
+    "Lean"
+   ],
+   "page": "theories/becoming/results/atlas/premises/d.md"
   }
  ],
  "bindings": [
@@ -218041,18 +218266,18 @@
   "printer_sha256": "0fc888421a6cee8283a8e74f7622eeb0e9fb96a77bbeaee4cfb2cb9d5b4d48a6",
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
   "printed_from": {
-   "commit": "1c04372a071d0b07173090e537c02407d477dce5",
-   "core_run": "20261127T123436.147575Z"
+   "commit": "2a9dec41be58627c4a970c6d25d2d4e2acd093f6",
+   "core_run": "20261127T155643.471411Z"
   },
-  "core_sources_sha256": "f64d8ab068b575b4a39d60628616fbb48f6cd946584adc109397afabbfa18216",
+  "core_sources_sha256": "b95e57d1efe80823b5f73a956896fb948b06e3029dbd1b53e32ded75c925421f",
   "counts": {
    "modules": 452,
-   "theorems": 23493,
+   "theorems": 23508,
    "uses_without_row": 64
   },
   "counted": {
    "modules": 452,
-   "theorems": 23493,
+   "theorems": 23508,
    "uses_without_row": 64
   },
   "binds_receipt": true,

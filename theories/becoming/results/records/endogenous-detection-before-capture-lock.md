@@ -89,6 +89,7 @@ Observation-only emergence coupled to ClosedCapture turning windows and distribu
 | receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261125T134442.125070Z/verification.json) | — |
 | integration | [test_endogenous_discovery_tampers.py](../../../../experiments/hard-unknowns/test_endogenous_discovery_tampers.py) | — |
 | review | [PAPER-ATTACK.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/endogenous-discovery-2026-11-25/PAPER-ATTACK.md) | — |
+| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T155643.471411Z/verification.json) | — |
 
 Aliases: —
 

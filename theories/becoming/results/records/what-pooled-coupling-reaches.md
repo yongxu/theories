@@ -130,6 +130,7 @@ The chapter's section 7.4, restated by M1 on 18 October 2026, read "alignment fo
 | receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261106T214533.564191Z/verification.json) | — |
 | receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261109T164551.067705Z/verification.json) | — |
 | receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T123436.147575Z/verification.json) | — |
+| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T155643.471411Z/verification.json) | — |
 
 Aliases: `what pooled coupling reaches`, `合起来的耦合及于什么`, `the gap for a pool's act`, `一组之动作的缺口`, `pooling closes the gap`, `合起来合上缺口`, `difference is what a pool adds`, `差别是一组所加的`
 

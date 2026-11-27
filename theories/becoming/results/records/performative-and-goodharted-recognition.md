@@ -73,6 +73,7 @@ Reading (AI-written): formalizes Goodharted premise compliance when an audited s
 | receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261125T073030.514409Z/verification.json) | — |
 | review | [RULE2-RECOGNITION-NOTE.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/rule2-recognition-2026-11-25/RULE2-RECOGNITION-NOTE.md) | — |
 | integration | [test_rule2_recognition_tampers.py](../../../../experiments/hard-unknowns/test_rule2_recognition_tampers.py) | — |
+| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T155643.471411Z/verification.json) | — |
 
 Aliases: `Becoming.PerformativeRecognition.goodharted_premise_satisfaction_impossibility`, `Becoming.PerformativeRecognition.private_challenge_catches_facade_before_collapse`, `Becoming.PerformativeRecognition.anti_gaming_port_threshold_iff`
 

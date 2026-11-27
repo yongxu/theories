@@ -1,0 +1,2 @@
+import UniversalKernel
+#print axioms UniversalKernel.universal_kernel_periodic_table_synthesis

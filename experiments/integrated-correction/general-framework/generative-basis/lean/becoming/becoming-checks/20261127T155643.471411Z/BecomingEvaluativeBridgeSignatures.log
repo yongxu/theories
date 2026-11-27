@@ -1,0 +1,219 @@
+@Becoming.EvaluativeBridge.webAffectedVeto_rejects_any_loss : ∀ {Pos F C : Type} (W : Becoming.Web F C)
+  (rel : F → F → Prop) (center : Pos → F) (p : Pos) (l_with l_without : Nat → C → Nat),
+  (∃ t f, W.Admits (l_without t) t f ∧ ¬W.Admits (l_with t) t f) →
+    have sig :=
+      Becoming.EvaluativeIndependence.rungAffectedVeto rel center
+        (Becoming.EvaluativeBridge.webWithheldAffected W l_with l_without);
+    W.Adds sig p l_without l_with ∧
+      ¬W.Retains sig p l_with l_without ∧
+        ((∃ q t₀ b, ¬Becoming.EvaluativeIndependence.ReachesAlong rel (center q) b ∧ W.Admits (l_with t₀) t₀ b) →
+          Becoming.EvaluativeIndependence.ScopeLt sig Becoming.EvaluativeIndependence.rungUnrestricted ∧
+            ¬Becoming.Unrestricted sig)
+@Becoming.EvaluativeBridge.reaches_bystanderRel_iff : ∀ {f : Becoming.EvaluativeBridge.ClearingWithBystander},
+  Becoming.EvaluativeIndependence.ReachesAlong Becoming.EvaluativeBridge.bystanderRel
+      Becoming.EvaluativeBridge.ClearingWithBystander.clearer f ↔
+    f = Becoming.EvaluativeBridge.ClearingWithBystander.clearer ∨
+      f = Becoming.EvaluativeBridge.ClearingWithBystander.source
+Becoming.EvaluativeBridge.bystander_unreached : ∀ (f : Becoming.EvaluativeBridge.ClearingWithBystander),
+  Becoming.EvaluativeIndependence.ReachesAlong Becoming.EvaluativeBridge.bystanderRel
+      Becoming.EvaluativeBridge.ClearingWithBystander.clearer f →
+    f = Becoming.EvaluativeBridge.ClearingWithBystander.clearer ∨
+      f = Becoming.EvaluativeBridge.ClearingWithBystander.source
+Becoming.EvaluativeBridge.clearingBystanderWeb_admits_clearer_source : ∀ (t : Nat),
+  Becoming.EvaluativeBridge.clearingBystanderWeb.Admits (Becoming.EvaluativeBridge.clearingBystanderWeb.level t) t
+      Becoming.EvaluativeBridge.ClearingWithBystander.clearer ∧
+    Becoming.EvaluativeBridge.clearingBystanderWeb.Admits (Becoming.EvaluativeBridge.clearingBystanderWeb.level t) t
+      Becoming.EvaluativeBridge.ClearingWithBystander.source
+Becoming.EvaluativeBridge.clearingBystanderWeb_admits_early : ∀ (t : Nat),
+  t ≤ 1 →
+    ∀ (f : Becoming.EvaluativeBridge.ClearingWithBystander),
+      Becoming.EvaluativeBridge.clearingBystanderWeb.Admits (Becoming.EvaluativeBridge.clearingBystanderWeb.level t) t f
+Becoming.EvaluativeBridge.clearingBystanderWeb_admits_bystander : ∀ (t : Nat),
+  Becoming.EvaluativeBridge.clearingBystanderWeb.Admits (Becoming.EvaluativeBridge.clearingBystanderWeb.level t) t
+    Becoming.EvaluativeBridge.ClearingWithBystander.bystander
+Becoming.EvaluativeBridge.bystander_unreached_from_clearer : ¬Becoming.EvaluativeIndependence.ReachesAlong
+    Becoming.EvaluativeBridge.bystanderRel Becoming.EvaluativeBridge.ClearingWithBystander.clearer
+    Becoming.EvaluativeBridge.ClearingWithBystander.bystander
+Becoming.EvaluativeBridge.dweller_unreached_from_clearer : ¬Becoming.EvaluativeIndependence.ReachesAlong
+    Becoming.EvaluativeBridge.bystanderRel Becoming.EvaluativeBridge.ClearingWithBystander.clearer
+    Becoming.EvaluativeBridge.ClearingWithBystander.dweller
+@Becoming.EvaluativeBridge.clearing_scope_ladder_witness : ∀ {l : Nat → Becoming.Clearing.Place → Nat},
+  Becoming.Clearing.flow.WithheldLevels Becoming.Clearing.clearerPart Becoming.Clearing.web l →
+    have r0 := Becoming.EvaluativeIndependence.rungEmpty;
+    have r1 := Becoming.EvaluativeIndependence.rungSelf id;
+    have r2 := Becoming.EvaluativeIndependence.rungSustaining Becoming.EvaluativeBridge.bystanderRel id;
+    have r3 := Becoming.EvaluativeIndependence.rungHorizon Becoming.EvaluativeBridge.bystanderRel id 1;
+    have r4 :=
+      Becoming.EvaluativeIndependence.rungAffectedVeto Becoming.EvaluativeBridge.bystanderRel id
+        (Becoming.EvaluativeBridge.webWithheldAffected Becoming.EvaluativeBridge.clearingBystanderWeb
+          Becoming.EvaluativeBridge.clearingBystanderWeb.level l);
+    have r5 := Becoming.EvaluativeIndependence.rungUnrestricted;
+    (Becoming.EvaluativeBridge.clearingBystanderWeb.Retains r0 Becoming.EvaluativeBridge.ClearingWithBystander.clearer
+          Becoming.EvaluativeBridge.clearingBystanderWeb.level l ∧
+        Becoming.EvaluativeBridge.clearingBystanderWeb.Retains r1
+            Becoming.EvaluativeBridge.ClearingWithBystander.clearer Becoming.EvaluativeBridge.clearingBystanderWeb.level
+            l ∧
+          Becoming.EvaluativeBridge.clearingBystanderWeb.Retains r2
+              Becoming.EvaluativeBridge.ClearingWithBystander.clearer
+              Becoming.EvaluativeBridge.clearingBystanderWeb.level l ∧
+            Becoming.EvaluativeBridge.clearingBystanderWeb.Retains r3
+                Becoming.EvaluativeBridge.ClearingWithBystander.clearer
+                Becoming.EvaluativeBridge.clearingBystanderWeb.level l ∧
+              Becoming.Clearing.web.Retains (Becoming.bounded Becoming.Clearing.dependenceRegion)
+                  Becoming.Clearing.Formation.clearer Becoming.Clearing.web.level l ∧
+                Becoming.Clearing.web.Retains (Becoming.boundedInTime 1) Becoming.Clearing.Formation.clearer
+                  Becoming.Clearing.web.level l) ∧
+      (Becoming.EvaluativeBridge.clearingBystanderWeb.Adds r4 Becoming.EvaluativeBridge.ClearingWithBystander.clearer l
+            Becoming.EvaluativeBridge.clearingBystanderWeb.level ∧
+          ¬Becoming.EvaluativeBridge.clearingBystanderWeb.Retains r4
+                Becoming.EvaluativeBridge.ClearingWithBystander.clearer
+                Becoming.EvaluativeBridge.clearingBystanderWeb.level l ∧
+            Becoming.EvaluativeIndependence.ScopeLt r4 r5 ∧ ¬Becoming.Unrestricted r4) ∧
+        (∀ (rel : Becoming.Clearing.Formation → Becoming.Clearing.Formation → Prop)
+            (center : Becoming.Clearing.Formation → Becoming.Clearing.Formation)
+            (sig : Becoming.Clearing.Formation → Nat → Becoming.Clearing.Formation → Prop),
+            (∀ (g : Becoming.Clearing.Formation), ∃ q, Becoming.WithinClosure rel (center q) g) →
+              (∀ (p : Becoming.Clearing.Formation),
+                  Becoming.SubTrue (Becoming.Boundary rel (center p)) (Becoming.SignificantWithin sig p)) →
+                Becoming.StandpointInvariant sig →
+                  Becoming.Unrestricted sig ∧
+                    ¬Becoming.Clearing.web.Retains sig Becoming.Clearing.Formation.clearer Becoming.Clearing.web.level
+                          l ∧
+                      Becoming.EvaluativeBridge.clearingBystanderWeb.Adds r5
+                          Becoming.EvaluativeBridge.ClearingWithBystander.clearer l
+                          Becoming.EvaluativeBridge.clearingBystanderWeb.level ∧
+                        ¬Becoming.EvaluativeBridge.clearingBystanderWeb.Retains r5
+                            Becoming.EvaluativeBridge.ClearingWithBystander.clearer
+                            Becoming.EvaluativeBridge.clearingBystanderWeb.level l) ∧
+          Becoming.EvaluativeIndependence.ScopeLt r0 r1 ∧
+            Becoming.EvaluativeIndependence.ScopeLt r1 r2 ∧
+              Becoming.EvaluativeIndependence.ScopeLt r2 r3 ∧
+                Becoming.EvaluativeIndependence.ScopeLt r2 r4 ∧
+                  Becoming.EvaluativeIndependence.ScopeLt r3 r5 ∧
+                    Becoming.EvaluativeIndependence.ScopeLt r4 r5 ∧
+                      ¬Becoming.EvaluativeIndependence.ScopeLe r3 r4 ∧ ¬Becoming.EvaluativeIndependence.ScopeLe r4 r3
+Becoming.EvaluativeBridge.evaluative_independence_master_theorem : (((∀
+        (dw :
+          Becoming.Flow Becoming.Clearing.Formation Becoming.Clearing.Place ×
+            Becoming.Web Becoming.Clearing.Formation Becoming.Clearing.Place)
+        (sig : Becoming.Clearing.Formation → Nat → Becoming.Clearing.Formation → Prop),
+        dw.fst.Balances dw.snd → Becoming.Unrestricted sig) ↔
+      ∀ (sig : Becoming.Clearing.Formation → Nat → Becoming.Clearing.Formation → Prop), Becoming.Unrestricted sig) ∧
+    ¬∀
+        (dw :
+          Becoming.Flow Becoming.Clearing.Formation Becoming.Clearing.Place ×
+            Becoming.Web Becoming.Clearing.Formation Becoming.Clearing.Place),
+        dw.fst.Balances dw.snd →
+          ∀ (sig : Becoming.Clearing.Formation → Nat → Becoming.Clearing.Formation → Prop), Becoming.Unrestricted sig) ∧
+  (∀ (T N K : Nat),
+      have w := Becoming.EvaluativeIndependence.myopicPositiveWeightOf (K * (N + 1) + 1);
+      Becoming.EvaluativeIndependence.PositiveWeight w ∧
+        Becoming.EvaluativeIndependence.HorizonDominated w T K ∧
+          Becoming.EvaluativeIndependence.WindowDominated w T N K ∧
+            ¬Becoming.EvaluativeIndependence.NonWindowMyopic w T N K) ∧
+    (Becoming.EvaluativeIndependence.MixedCourses Becoming.EvaluativeIndependence.courseA
+          Becoming.EvaluativeIndependence.courseB ∧
+        Becoming.EvaluativeIndependence.StrictOrder Becoming.EvaluativeIndependence.UtilitarianBetter ∧
+          Becoming.EvaluativeIndependence.StrictOrder Becoming.EvaluativeIndependence.LeximinBetter ∧
+            Becoming.EvaluativeIndependence.StrictParetoMonotone Becoming.EvaluativeIndependence.UtilitarianBetter ∧
+              Becoming.EvaluativeIndependence.StrictParetoMonotone Becoming.EvaluativeIndependence.LeximinBetter ∧
+                Becoming.EvaluativeIndependence.UtilitarianBetter Becoming.EvaluativeIndependence.courseA
+                    Becoming.EvaluativeIndependence.courseB ∧
+                  Becoming.EvaluativeIndependence.LeximinBetter Becoming.EvaluativeIndependence.courseB
+                      Becoming.EvaluativeIndependence.courseA ∧
+                    Becoming.EvaluativeIndependence.VetoFree Becoming.EvaluativeIndependence.courseB ∧
+                      ¬Becoming.EvaluativeIndependence.VetoFree Becoming.EvaluativeIndependence.courseA) ∧
+      (Becoming.EvaluativeIndependence.StrictOrder Becoming.EvaluativeIndependence.ExpectedBetter ∧
+          Becoming.EvaluativeIndependence.StrictOrder Becoming.EvaluativeIndependence.LexiFloorBetter ∧
+            Becoming.EvaluativeIndependence.StochasticDominanceMonotone Becoming.EvaluativeIndependence.ExpectedBetter ∧
+              Becoming.EvaluativeIndependence.StochasticDominanceMonotone
+                  Becoming.EvaluativeIndependence.LexiFloorBetter ∧
+                Becoming.EvaluativeIndependence.ExpectedBetter Becoming.EvaluativeIndependence.riskyLottery
+                    Becoming.EvaluativeIndependence.safeLottery ∧
+                  Becoming.EvaluativeIndependence.FloorBetter Becoming.EvaluativeIndependence.safeLottery
+                      Becoming.EvaluativeIndependence.riskyLottery ∧
+                    Becoming.EvaluativeIndependence.LexiFloorBetter Becoming.EvaluativeIndependence.safeLottery
+                        Becoming.EvaluativeIndependence.riskyLottery ∧
+                      ¬Becoming.EvaluativeIndependence.FloorBetter Becoming.EvaluativeIndependence.riskyLottery
+                            Becoming.EvaluativeIndependence.safeLottery ∧
+                        ¬Becoming.EvaluativeIndependence.ExpectedBetter Becoming.EvaluativeIndependence.safeLottery
+                            Becoming.EvaluativeIndependence.riskyLottery) ∧
+        ((∀ (c : Becoming.EvaluativeIndependence.TriangleContext),
+              ∃ assign, Becoming.EvaluativeIndependence.LocalContextValid c assign) ∧
+            ¬∃ g, Becoming.EvaluativeIndependence.GlobalSection g) ∧
+          ((∀ {V : Type} (v₀ : V) (policy : Nat → V → Bool) (upd : V → Nat → V),
+                have initA :=
+                  { upstream := 0, downstream := 1, branch := Becoming.EvaluativeIndependence.WorldBranch.worldA };
+                have initB :=
+                  { upstream := 0, downstream := 1, branch := Becoming.EvaluativeIndependence.WorldBranch.worldB };
+                (∀ (t : Nat),
+                    (Becoming.EvaluativeIndependence.coupledOrbit
+                              (Becoming.EvaluativeIndependence.twoWorldSystem policy upd) initA v₀ t).fst.upstream =
+                        (Becoming.EvaluativeIndependence.coupledOrbit
+                              (Becoming.EvaluativeIndependence.twoWorldSystem policy upd) initB v₀ t).fst.upstream ∧
+                      (Becoming.EvaluativeIndependence.coupledOrbit
+                            (Becoming.EvaluativeIndependence.twoWorldSystem policy upd) initA v₀ t).snd =
+                        (Becoming.EvaluativeIndependence.coupledOrbit
+                            (Becoming.EvaluativeIndependence.twoWorldSystem policy upd) initB v₀ t).snd) ∧
+                  ¬((Becoming.EvaluativeIndependence.coupledOrbit
+                              (Becoming.EvaluativeIndependence.twoWorldSystem policy upd) initA v₀ 1).fst.downstream =
+                        1 ∧
+                      (Becoming.EvaluativeIndependence.coupledOrbit
+                              (Becoming.EvaluativeIndependence.twoWorldSystem policy upd) initB v₀ 1).fst.downstream =
+                        1)) ∧
+              ∀ (t : Nat),
+                (Becoming.EvaluativeIndependence.coupledOrbit Becoming.EvaluativeIndependence.refinedTwoWorldSystem
+                          { upstream := 0, downstream := 1,
+                            branch := Becoming.EvaluativeIndependence.WorldBranch.worldA }
+                          true t).fst.downstream =
+                    1 ∧
+                  (Becoming.EvaluativeIndependence.coupledOrbit Becoming.EvaluativeIndependence.refinedTwoWorldSystem
+                          { upstream := 0, downstream := 1,
+                            branch := Becoming.EvaluativeIndependence.WorldBranch.worldB }
+                          false t).fst.downstream =
+                    1) ∧
+            ((∀ (m : Becoming.EvaluativeIndependence.PopulationScopeModel),
+                  (m.wideYield < m.narrowYield ↔ m.mediatedReturn < m.careOutlay) ∧
+                    (m.narrowYield < m.wideYield ↔ m.careOutlay < m.mediatedReturn)) ∧
+                ∀ (m : Becoming.EvaluativeIndependence.PopulationScopeModel),
+                  m.mediatedReturn < m.careOutlay →
+                    ∀ (t : Nat),
+                      Becoming.EvaluativeIndependence.cumYield m.wideYield t + t ≤
+                        Becoming.EvaluativeIndependence.cumYield m.narrowYield t) ∧
+              Becoming.EvaluativeIndependence.ScopeLt Becoming.EvaluativeIndependence.rungEmpty
+                  (Becoming.EvaluativeIndependence.rungSelf Becoming.EvaluativeIndependence.ladderCenter) ∧
+                Becoming.EvaluativeIndependence.ScopeLt
+                    (Becoming.EvaluativeIndependence.rungSelf Becoming.EvaluativeIndependence.ladderCenter)
+                    (Becoming.EvaluativeIndependence.rungSustaining Becoming.EvaluativeIndependence.ladderRel
+                      Becoming.EvaluativeIndependence.ladderCenter) ∧
+                  Becoming.EvaluativeIndependence.ScopeLt
+                      (Becoming.EvaluativeIndependence.rungSustaining Becoming.EvaluativeIndependence.ladderRel
+                        Becoming.EvaluativeIndependence.ladderCenter)
+                      (Becoming.EvaluativeIndependence.rungHorizon Becoming.EvaluativeIndependence.ladderRel
+                        Becoming.EvaluativeIndependence.ladderCenter 1) ∧
+                    Becoming.EvaluativeIndependence.ScopeLt
+                        (Becoming.EvaluativeIndependence.rungSustaining Becoming.EvaluativeIndependence.ladderRel
+                          Becoming.EvaluativeIndependence.ladderCenter)
+                        (Becoming.EvaluativeIndependence.rungAffectedVeto Becoming.EvaluativeIndependence.ladderRel
+                          Becoming.EvaluativeIndependence.ladderCenter Becoming.EvaluativeIndependence.ladderAffected) ∧
+                      Becoming.EvaluativeIndependence.ScopeLt
+                          (Becoming.EvaluativeIndependence.rungHorizon Becoming.EvaluativeIndependence.ladderRel
+                            Becoming.EvaluativeIndependence.ladderCenter 1)
+                          Becoming.EvaluativeIndependence.rungUnrestricted ∧
+                        Becoming.EvaluativeIndependence.ScopeLt
+                            (Becoming.EvaluativeIndependence.rungAffectedVeto Becoming.EvaluativeIndependence.ladderRel
+                              Becoming.EvaluativeIndependence.ladderCenter
+                              Becoming.EvaluativeIndependence.ladderAffected)
+                            Becoming.EvaluativeIndependence.rungUnrestricted ∧
+                          ¬Becoming.EvaluativeIndependence.ScopeLe
+                                (Becoming.EvaluativeIndependence.rungHorizon Becoming.EvaluativeIndependence.ladderRel
+                                  Becoming.EvaluativeIndependence.ladderCenter 1)
+                                (Becoming.EvaluativeIndependence.rungAffectedVeto
+                                  Becoming.EvaluativeIndependence.ladderRel Becoming.EvaluativeIndependence.ladderCenter
+                                  Becoming.EvaluativeIndependence.ladderAffected) ∧
+                            ¬Becoming.EvaluativeIndependence.ScopeLe
+                                (Becoming.EvaluativeIndependence.rungAffectedVeto
+                                  Becoming.EvaluativeIndependence.ladderRel Becoming.EvaluativeIndependence.ladderCenter
+                                  Becoming.EvaluativeIndependence.ladderAffected)
+                                (Becoming.EvaluativeIndependence.rungHorizon Becoming.EvaluativeIndependence.ladderRel
+                                  Becoming.EvaluativeIndependence.ladderCenter 1)

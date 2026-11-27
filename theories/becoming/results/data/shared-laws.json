@@ -1,7 +1,7 @@
 {
  "about": "MV: the shared laws each law of a record rests on, by the Lean dependencies of its declarations, computed by tools/research/shared_laws.py from the measure (measure_grammar.py) and the checker cache. A measurement of Lean dependency only. Generated: edit nothing here; rerun the generator after a core landing or a change to a record's laws, COVERAGE.json, the measure, the dump or this generator.",
- "core_receipt": "20261127T123436.147575Z",
- "core_sources_sha256": "f64d8ab068b575b4a39d60628616fbb48f6cd946584adc109397afabbfa18216",
+ "core_receipt": "20261127T155643.471411Z",
+ "core_sources_sha256": "b95e57d1efe80823b5f73a956896fb948b06e3029dbd1b53e32ded75c925421f",
  "from_dump": false,
  "inputs_sha256": {
   "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ou3b-master-laws-on-the-grammar/measure_grammar.py": "438b65fe8bc281ab9796cfbff00af7db8441123a5aba8f3779f7c08586b443c7",
@@ -58,9 +58,9 @@
   ]
  },
  "counts": {
-  "laws": 4640,
+  "laws": 4644,
   "no_declarations": 9,
-  "outside": 464,
+  "outside": 468,
   "grammar": 1193,
   "balance, represented": 644,
   "anchor, not reached": 103,
@@ -35036,6 +35036,88 @@
     "dependence": "grammar"
    }
   ],
+  "material-cognitive-flow-and-metacognition": [
+   {
+    "law": 1,
+    "declarations": [
+     "GenerativeViability.concurrent_thoughts_metabolic_overload_breaches",
+     "GenerativeViability.concurrent_thought_overload_witness",
+     "GenerativeViability.attentional_pinwheel_blocks_abundant_substrate",
+     "GenerativeViability.constructive_inner_ecology_viable",
+     "GenerativeViability.interoceptive_salience_preempts_silent_breach",
+     "GenerativeViability.unbounded_salience_panic_vs_graded_triage",
+     "GenerativeViability.sensitized_habit_hijacks_attention_and_starves_rival",
+     "GenerativeViability.desensitized_habit_releases_attention_to_rival",
+     "GenerativeViability.dyadic_coregulation_scaffolds_and_withdraws_cleanly"
+    ],
+    "outside": [
+     "GenerativeViability.concurrent_thoughts_metabolic_overload_breaches",
+     "GenerativeViability.concurrent_thought_overload_witness",
+     "GenerativeViability.attentional_pinwheel_blocks_abundant_substrate",
+     "GenerativeViability.constructive_inner_ecology_viable",
+     "GenerativeViability.interoceptive_salience_preempts_silent_breach",
+     "GenerativeViability.unbounded_salience_panic_vs_graded_triage",
+     "GenerativeViability.sensitized_habit_hijacks_attention_and_starves_rival",
+     "GenerativeViability.desensitized_habit_releases_attention_to_rival",
+     "GenerativeViability.dyadic_coregulation_scaffolds_and_withdraws_cleanly"
+    ]
+   },
+   {
+    "law": 2,
+    "declarations": [
+     "GenerativeViability.epiphenomenal_narrative_trajectory_equivalence_and_crash",
+     "GenerativeViability.direct_flow_steering_viable_iff_headroom",
+     "GenerativeViability.inhibitory_hold_strictly_widens_steerable_headroom",
+     "GenerativeViability.inhibitory_hold_joins_heldForReading",
+     "GenerativeViability.chronic_false_alarms_exhaust_rescue_headroom",
+     "GenerativeViability.calibrated_hold_cap_and_two_tick_confirm_rescue"
+    ],
+    "outside": [
+     "GenerativeViability.epiphenomenal_narrative_trajectory_equivalence_and_crash",
+     "GenerativeViability.direct_flow_steering_viable_iff_headroom",
+     "GenerativeViability.inhibitory_hold_strictly_widens_steerable_headroom",
+     "GenerativeViability.inhibitory_hold_joins_heldForReading",
+     "GenerativeViability.chronic_false_alarms_exhaust_rescue_headroom",
+     "GenerativeViability.calibrated_hold_cap_and_two_tick_confirm_rescue"
+    ]
+   },
+   {
+    "law": 3,
+    "declarations": [
+     "GenerativeViability.metacognitive_diagonal_tower_breaches_cone",
+     "GenerativeViability.self_sealing_metacog_worsens_burden_and_opens_nothing",
+     "GenerativeViability.flow_tension_metacog_births_concept_and_opens_correction",
+     "GenerativeViability.endogenous_residual_synthesis_splits_without_probe_bank",
+     "GenerativeViability.interaction_synthesis_escapes_xor_stall_and_opens_correction",
+     "GenerativeViability.genuineCognitiveFlowLaw_inhabited",
+     "GenerativeViability.cognitiveFlow_evaluative_firewall"
+    ],
+    "outside": [
+     "GenerativeViability.metacognitive_diagonal_tower_breaches_cone",
+     "GenerativeViability.self_sealing_metacog_worsens_burden_and_opens_nothing",
+     "GenerativeViability.flow_tension_metacog_births_concept_and_opens_correction",
+     "GenerativeViability.endogenous_residual_synthesis_splits_without_probe_bank",
+     "GenerativeViability.interaction_synthesis_escapes_xor_stall_and_opens_correction",
+     "GenerativeViability.genuineCognitiveFlowLaw_inhabited",
+     "GenerativeViability.cognitiveFlow_evaluative_firewall"
+    ]
+   },
+   {
+    "law": 4,
+    "declarations": [
+     "GenerativeViability.l2_fep_coarse_blindness_vs_refined_flow_viability",
+     "GenerativeViability.l2_stochastic_hold_precision_calibration_iff",
+     "GenerativeViability.l3_introspection_disturbance_vs_commuting_widening",
+     "GenerativeViability.material_cognitive_metacognitive_periodic_table"
+    ],
+    "outside": [
+     "GenerativeViability.l2_fep_coarse_blindness_vs_refined_flow_viability",
+     "GenerativeViability.l2_stochastic_hold_precision_calibration_iff",
+     "GenerativeViability.l3_introspection_disturbance_vs_commuting_widening",
+     "GenerativeViability.material_cognitive_metacognitive_periodic_table"
+    ]
+   }
+  ],
   "material-preparation-output": [
    {
     "law": 1,
@@ -61063,9 +61145,12 @@
      "UniversalKernel.detProcess",
      "UniversalKernel.AdmissibleMap",
      "UniversalKernel.Distinguishability",
+     "UniversalKernel.realOrderedScale",
+     "UniversalKernel.Distinguishability.toQuasiDist",
      "UniversalKernel.IsNonExpansiveDPI",
      "UniversalKernel.IsContractiveMap",
      "UniversalKernel.ContractiveTube",
+     "UniversalKernel.ContractiveTube.toScaleTube",
      "UniversalKernel.MetaethicalFirewallWitness",
      "UniversalKernel.dpi_id",
      "UniversalKernel.dpi_comp",
@@ -61075,20 +61160,18 @@
      "UniversalKernel.ContractiveTube.toViabilityInvariant",
      "UniversalKernel.ContractiveTube.toViabilityCertificate",
      "UniversalKernel.ContractiveTube.certifies_kernel",
-     "UniversalKernel.LocalSubalgebraAgree",
-     "UniversalKernel.quantumExpectGuard",
-     "UniversalKernel.WidenedSubalgebraAgree",
-     "UniversalKernel.l3_commutant_drain_viability_split",
-     "UniversalKernel.l3_commutant_widening_heals",
      "UniversalKernel.metaethical_firewall_universal"
     ],
     "outside": [
      "UniversalKernel.detProcess",
      "UniversalKernel.AdmissibleMap",
      "UniversalKernel.Distinguishability",
+     "UniversalKernel.realOrderedScale",
+     "UniversalKernel.Distinguishability.toQuasiDist",
      "UniversalKernel.IsNonExpansiveDPI",
      "UniversalKernel.IsContractiveMap",
      "UniversalKernel.ContractiveTube",
+     "UniversalKernel.ContractiveTube.toScaleTube",
      "UniversalKernel.MetaethicalFirewallWitness",
      "UniversalKernel.dpi_id",
      "UniversalKernel.dpi_comp",
@@ -61098,11 +61181,6 @@
      "UniversalKernel.ContractiveTube.toViabilityInvariant",
      "UniversalKernel.ContractiveTube.toViabilityCertificate",
      "UniversalKernel.ContractiveTube.certifies_kernel",
-     "UniversalKernel.LocalSubalgebraAgree",
-     "UniversalKernel.quantumExpectGuard",
-     "UniversalKernel.WidenedSubalgebraAgree",
-     "UniversalKernel.l3_commutant_drain_viability_split",
-     "UniversalKernel.l3_commutant_widening_heals",
      "UniversalKernel.metaethical_firewall_universal"
     ]
    },
@@ -61160,6 +61238,11 @@
      "UniversalKernel.mixDensity",
      "UniversalKernel.l3_mixDensity_contractive",
      "UniversalKernel.l3MixDensityContractiveTube",
+     "UniversalKernel.LocalSubalgebraAgree",
+     "UniversalKernel.quantumExpectGuard",
+     "UniversalKernel.WidenedSubalgebraAgree",
+     "UniversalKernel.l3_commutant_drain_viability_split",
+     "UniversalKernel.l3_commutant_widening_heals",
      "UniversalKernel.universal_kernel_periodic_table_synthesis"
     ],
     "outside": [
@@ -61177,6 +61260,11 @@
      "UniversalKernel.mixDensity",
      "UniversalKernel.l3_mixDensity_contractive",
      "UniversalKernel.l3MixDensityContractiveTube",
+     "UniversalKernel.LocalSubalgebraAgree",
+     "UniversalKernel.quantumExpectGuard",
+     "UniversalKernel.WidenedSubalgebraAgree",
+     "UniversalKernel.l3_commutant_drain_viability_split",
+     "UniversalKernel.l3_commutant_widening_heals",
      "UniversalKernel.universal_kernel_periodic_table_synthesis"
     ]
    }
@@ -72266,7 +72354,7 @@
   ],
   "lean_check": {
    "toolchain": "leanprover/lean4:v4.30.0-rc2",
-   "modules_sha256": "587e4eedb839d49081053f1fa336f619a6795e548de7934429809acb3c31818a",
+   "modules_sha256": "8d879a7a89b2f00ba6653c7a812e25b7fe2067e688b1bc9ec9d554302a94be44",
    "check_sha256": "2774f8e65f4bc3a34f6816fb469eff2975e1ef96f19edd6ad58717e7c4c9472f",
    "ran": true
   },

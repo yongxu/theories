@@ -57,4 +57,3 @@
 {"name": "Becoming.AdaptiveLoops.uncoordinated_drain_perfect", "uses": ["Becoming.Optimum.Coupled.AtOnce.Shores.drain_perfect"]}
 {"name": "Becoming.AdaptiveLoops.unread_adaptive_joint_collapse", "uses": ["Becoming.AdaptiveLoops.unread_orbit_le", "Becoming.ClosedCapture.unread_course", "Becoming.Law.orbit_add", "Becoming.RegimeMargin.ends_below", "Becoming.RegimeMargin.falls_within"]}
 {"name": "Becoming.AdaptiveLoops.unread_orbit_le", "uses": ["Becoming.AdaptiveLoops.paced_fast_succ_local", "Becoming.Naturals.sub_antitone", "Becoming.RegimeMargin.step_mono"]}
-{"name": "Becoming.AdaptiveLoops.valueEq_true_iff", "uses": []}

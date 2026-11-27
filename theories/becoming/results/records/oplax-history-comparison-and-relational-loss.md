@@ -78,6 +78,7 @@ Formalizes WenHeHua v9.0 S1-S5 & formal/67 D1 and bridges relational oplax span 
 | receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261124T195858.526167Z/verification.json) | — |
 | integration | [PROTOCOL.md](../../../../experiments/continuation-after-handoff/receiver/PROTOCOL.md) | — |
 | integration | [runtime.json](../../../../experiments/continuation-after-handoff/receiver/evidence/runtime.json) | — |
+| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T155643.471411Z/verification.json) | — |
 
 Aliases: —
 

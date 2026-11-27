@@ -78,6 +78,7 @@ Reading (AI-written): formalizes how preferences/weights update endogenously fro
 | receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261124T040228.916780Z/verification.json) | — |
 | review | [NOTE.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/lean-unification-u4-2026-11-24/NOTE.md) | — |
 | receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261125T134442.125070Z/verification.json) | — |
+| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T155643.471411Z/verification.json) | — |
 
 Aliases: `Becoming.EndogenousOrder.adaptive_order_converges_increasingInOwn`, `Becoming.EndogenousOrder.online_off_support_reversal`, `Becoming.EndogenousOrder.uncoupled_blindness_firewall`, `Becoming.EndogenousOrder.macroAdmits_restores_comparability`, `Becoming.EndogenousOrder.timely_modeSwitch_viability_kernel`, `Becoming.EndogenousOrder.modeSwitch_enables_assorted_persistence`, `Becoming.EndogenousOrder.course_menu_widening_nash_obstruction`, `Becoming.EndogenousOrder.reciprocal_gate_restores_viable_nash`, `Becoming.EndogenousOrder.endogenousOrder_cannot_entail_unrestricted`
 

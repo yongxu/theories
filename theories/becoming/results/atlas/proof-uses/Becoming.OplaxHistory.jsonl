@@ -12,7 +12,7 @@
 {"name": "Becoming.OplaxHistory.exactAbsChainMap_endpoints", "uses": []}
 {"name": "Becoming.OplaxHistory.exactCausal_lifts_implies_chain_lift", "uses": ["Becoming.OplaxHistory.ProcessStepWitness.ext", "Becoming.OplaxHistory.ProcessStepWitness.step", "Becoming.OplaxHistory.PullbackElem.ext", "Becoming.OplaxHistory.PullbackElem.mid"]}
 {"name": "Becoming.OplaxHistory.exactCausal_lifts_implies_chi_surjective", "uses": ["Becoming.OplaxHistory.exactCausal_lifts_implies_chain_lift"]}
-{"name": "Becoming.OplaxHistory.fiberSplit_refutes_macro_viability_soundness", "uses": []}
+{"name": "Becoming.OplaxHistory.fiberSplit_refutes_macro_viability_soundness", "uses": ["Becoming.agree_refutes_factorizing_cert"]}
 {"name": "Becoming.OplaxHistory.flatSpanToTrace", "uses": ["Becoming.OplaxHistory.ProcessStepWitness.step", "Becoming.OplaxHistory.PullbackElem.mid"]}
 {"name": "Becoming.OplaxHistory.guarded_interchange_upgrades_iff_bc", "uses": ["Becoming.OplaxHistory.chi_bijective_iff_bc_all", "Becoming.OplaxHistory.chi_bijective_iff_pullback"]}
 {"name": "Becoming.OplaxHistory.inhabitedOptionFunctor_chi_not_surjective", "uses": ["Becoming.OplaxHistory.PullbackElem.mid"]}

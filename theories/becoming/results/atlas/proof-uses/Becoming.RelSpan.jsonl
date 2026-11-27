@@ -40,8 +40,6 @@
 {"name": "Becoming.OplaxHistory.chi_right", "uses": ["Becoming.OplaxHistory.SpanHom.right_eq"]}
 {"name": "Becoming.OplaxHistory.chi_unit_left", "uses": []}
 {"name": "Becoming.OplaxHistory.chi_unit_right", "uses": []}
-{"name": "Becoming.OplaxHistory.eqRec_inj", "uses": []}
-{"name": "Becoming.OplaxHistory.eqRec_symm_cancel", "uses": []}
 {"name": "Becoming.OplaxHistory.evalPartition_proj_unique", "uses": ["Becoming.OplaxHistory.PullbackElem.ext", "Becoming.OplaxHistory.PullbackElem.mid"]}
 {"name": "Becoming.OplaxHistory.flatSpan_proj_unique", "uses": ["Becoming.OplaxHistory.PullbackElem.ext", "Becoming.OplaxHistory.PullbackElem.mid", "Becoming.OplaxHistory.stepCast_inj"]}
 {"name": "Becoming.OplaxHistory.isBijective_of_bij", "uses": ["Becoming.OplaxHistory.Bij.left_inv", "Becoming.OplaxHistory.Bij.right_inv"]}

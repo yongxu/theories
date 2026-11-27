@@ -179,7 +179,6 @@
 {"name": "Becoming.EndogenousOrder.timely_modeSwitch_viability_kernel", "uses": ["Becoming.CoreHelpers.natBlt_true_iff", "Becoming.EndogenousOrder.scopeAdmit_sound", "Becoming.PolyComposition.anchored_selfMod_viable"]}
 {"name": "Becoming.EndogenousOrder.total_downFrom_add", "uses": []}
 {"name": "Becoming.EndogenousOrder.total_downFrom_const", "uses": []}
-{"name": "Becoming.EndogenousOrder.total_downFrom_eq_of_cutoff", "uses": ["Becoming.EndogenousOrder.total_downFrom_const", "Becoming.EndogenousOrder.total_downFrom_le_of_after", "Becoming.EndogenousOrder.total_downFrom_mono", "Becoming.le_of_mem_downFrom", "Becoming.total_congr_on"]}
 {"name": "Becoming.EndogenousOrder.total_downFrom_le_of_after", "uses": ["Becoming.EndogenousOrder.cond_const_le", "Becoming.EndogenousOrder.total_downFrom_const", "Becoming.total_le"]}
 {"name": "Becoming.EndogenousOrder.total_downFrom_mono", "uses": ["Becoming.EndogenousOrder.total_downFrom_add", "Becoming.le_dest"]}
 {"name": "Becoming.EndogenousOrder.unassorted_myopic_trap", "uses": ["Becoming.EndogenousOrder.falls_iff_kept", "Becoming.ScopeDynamics.narrow_lineage_ends_together", "Becoming.ScopeDynamics.narrow_substrate_exhausts"]}

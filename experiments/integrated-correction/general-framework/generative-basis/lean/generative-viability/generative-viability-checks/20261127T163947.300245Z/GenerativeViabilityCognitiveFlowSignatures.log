@@ -1,0 +1,366 @@
+GenerativeViability.ThoughtStream : Type
+GenerativeViability.totalMetabolicDraw : List GenerativeViability.ThoughtStream → Nat
+GenerativeViability.innerMetabolicStep : Nat → Nat → Nat → Nat
+GenerativeViability.innerMetabolicOrbit : Nat → Nat → Nat → Nat → Nat
+GenerativeViability.innerMetabolicOrbit_eq_sharedOrbitUncond : ∀ (floor res₀ renewal draw t : Nat),
+  GenerativeViability.innerMetabolicOrbit res₀ renewal draw t =
+    GenerativeViability.sharedOrbitUncond { floor := floor, R₀ := res₀, Y := renewal, d₁ := draw, d₂ := 0, c₂ := 0 } t
+GenerativeViability.innerMetabolic_viable_of_within_renewal : ∀ (floor res₀ renewal draw : Nat),
+  floor ≤ res₀ →
+    draw ≤ renewal →
+      Becoming.Viability.Kernel
+          (GenerativeViability.SharedPoolProcess (GenerativeViability.innerMetabolicStep renewal draw))
+          (fun r => res₀ ≤ r ∧ floor ≤ r) res₀ ∧
+        ∀ (t : Nat),
+          res₀ ≤ GenerativeViability.innerMetabolicOrbit res₀ renewal draw t ∧
+            floor ≤ GenerativeViability.innerMetabolicOrbit res₀ renewal draw t
+GenerativeViability.concurrent_thoughts_metabolic_overload_breaches : ∀
+  (streams : List GenerativeViability.ThoughtStream) (floor res₀ renewal : Nat),
+  0 < floor →
+    floor ≤ res₀ →
+      (∀ (s : GenerativeViability.ThoughtStream), s ∈ streams → s.metabolicDraw ≤ renewal) →
+        renewal < GenerativeViability.totalMetabolicDraw streams →
+          (∀ (s : GenerativeViability.ThoughtStream),
+              s ∈ streams →
+                ∀ (t : Nat), floor ≤ GenerativeViability.innerMetabolicOrbit res₀ renewal s.metabolicDraw t) ∧
+            ∃ t,
+              t ≤ (res₀ - floor) / (GenerativeViability.totalMetabolicDraw streams - renewal) + 1 ∧
+                GenerativeViability.innerMetabolicOrbit res₀ renewal (GenerativeViability.totalMetabolicDraw streams)
+                    t <
+                  floor
+GenerativeViability.concurrent_thought_overload_witness : have s₁ :=
+  { metabolicDraw := 2, driftPerStep := 1, errorMargin := 4, attnWindow := 2 };
+have s₂ := { metabolicDraw := 2, driftPerStep := 1, errorMargin := 4, attnWindow := 2 };
+s₁.metabolicDraw ≤ 3 ∧
+  s₂.metabolicDraw ≤ 3 ∧
+    (∀ (t : Nat), 2 ≤ GenerativeViability.innerMetabolicOrbit 5 3 s₁.metabolicDraw t) ∧
+      GenerativeViability.innerMetabolicOrbit 5 3 (GenerativeViability.totalMetabolicDraw [s₁, s₂]) 4 = 1 ∧
+        GenerativeViability.innerMetabolicOrbit 5 3 (GenerativeViability.totalMetabolicDraw [s₁, s₂]) 4 < 2
+@GenerativeViability.attentional_pinwheel_blocks_abundant_substrate : ∀ {X : Type} {x y z : X},
+  x ≠ y →
+    z ≠ y →
+      x ≠ z →
+        ∀ (M : Nat),
+          7 ≤ M →
+            ∀ (floor res₀ renewal draw : Nat),
+              floor ≤ res₀ →
+                draw ≤ renewal →
+                  (Becoming.Viability.Kernel
+                        (GenerativeViability.SharedPoolProcess (GenerativeViability.innerMetabolicStep renewal draw))
+                        (fun r => res₀ ≤ r ∧ floor ≤ r) res₀ ∧
+                      ∀ (t : Nat), floor ≤ GenerativeViability.innerMetabolicOrbit res₀ renewal draw t) ∧
+                    3 * M + 2 * M + 6 < 6 * M ∧
+                      ∀ (s : Nat → X),
+                        ¬(Becoming.ReadingSchedule.Within s x 2 ∧
+                            Becoming.ReadingSchedule.Within s y 3 ∧ Becoming.ReadingSchedule.Within s z M)
+@GenerativeViability.constructive_inner_ecology_viable : ∀ {X : Type} [DecidableEq X] (cs : List X)
+  (streamOf : X → GenerativeViability.ThoughtStream) (q : X → Nat) (D lag floor res₀ renewal : Nat),
+  floor ≤ res₀ →
+    (Becoming.total cs fun c => (streamOf c).metabolicDraw) ≤ renewal →
+      (∀ (c : X), c ∈ cs → 0 < (streamOf c).attnWindow) →
+        (∀ (c : X), c ∈ cs → 2 ^ (D + 1) ≤ q c * (streamOf c).attnWindow) →
+          Becoming.total cs q ≤ 2 ^ D →
+            (∀ (c : X),
+                c ∈ cs → ((streamOf c).attnWindow + lag) * (streamOf c).driftPerStep ≤ (streamOf c).errorMargin) →
+              Becoming.Viability.Kernel
+                  (GenerativeViability.SharedPoolProcess
+                    (GenerativeViability.innerMetabolicStep renewal
+                      (Becoming.total cs fun c => (streamOf c).metabolicDraw)))
+                  (fun r => res₀ ≤ r ∧ floor ≤ r) res₀ ∧
+                ∃ s,
+                  (∀ (c : X), c ∈ cs → Becoming.ReadingSchedule.Within s (some c) (streamOf c).attnWindow) ∧
+                    ∀ (c : X),
+                      c ∈ cs →
+                        Becoming.ReadingSchedule.Keeps s some c lag (streamOf c).driftPerStep (streamOf c).errorMargin
+GenerativeViability.habitFocus : Nat →
+  (κo : Nat) → 0 < κo → Becoming.RuleCapture.CarrierCounts → (Nat → Bool) → Nat → Bool
+@GenerativeViability.sensitized_habit_hijacks_attention_and_starves_rival : ∀ {κc κo : Nat} (pos : 0 < κo)
+  {x : Becoming.RuleCapture.CarrierCounts},
+  κo * x.other ≤ κc * x.carrier →
+    ∀ (reads : Nat → Bool),
+      (∀ (t : Nat), GenerativeViability.habitFocus κc κo pos x reads t = true) ∧
+        Becoming.ReadingSchedule.Within (GenerativeViability.habitFocus κc κo pos x reads) true 1 ∧
+          (∀ (T k : Nat),
+              Becoming.ReadingSchedule.Unread (GenerativeViability.habitFocus κc κo pos x reads) false T k) ∧
+            (∀ (a : Nat), ¬Becoming.ReadingSchedule.Within (GenerativeViability.habitFocus κc κo pos x reads) false a) ∧
+              ∀ {fB : Becoming.RuleCapture.CarrierCounts × Nat → Becoming.RuleCapture.CarrierCounts → Nat},
+                Becoming.ClosedCapture.Accrues fB →
+                  ∀ (b t : Nat),
+                    b + t ≤
+                      (Becoming.Pace.paced (Becoming.ClosedCapture.join Becoming.ChoiceCountCapture.choose fB)
+                            (Becoming.ClosedCapture.joinRead (Becoming.ChoiceCountCapture.weighted κc κo pos)) reads
+                            ((x, b), Becoming.ChoiceCountCapture.weighted κc κo pos x x) t).fst.snd
+@GenerativeViability.desensitized_habit_releases_attention_to_rival : ∀ {κc κo : Nat} (pos : 0 < κo)
+  {x : Becoming.RuleCapture.CarrierCounts},
+  κc * x.carrier < κo * x.other →
+    ∀ (reads : Nat → Bool),
+      (∀ (t : Nat), GenerativeViability.habitFocus κc κo pos x reads t = false) ∧
+        Becoming.ReadingSchedule.Within (GenerativeViability.habitFocus κc κo pos x reads) false 1 ∧
+          ∀ (s : Nat) (y : Becoming.RuleCapture.CarrierCounts),
+            0 < s →
+              0 < y.carrier →
+                κc < κo →
+                  ∀ (n : Nat),
+                    (Becoming.Law.orbit (fun z => z.select (Becoming.ChoiceCountCapture.byScore κc κo s pos)) y
+                            (n + 1)).carrier *
+                        (Becoming.Law.orbit (fun z => z.select (Becoming.ChoiceCountCapture.byScore κc κo s pos)) y
+                            n).other <
+                      (Becoming.Law.orbit (fun z => z.select (Becoming.ChoiceCountCapture.byScore κc κo s pos)) y
+                            n).carrier *
+                        (Becoming.Law.orbit (fun z => z.select (Becoming.ChoiceCountCapture.byScore κc κo s pos)) y
+                            (n + 1)).other
+GenerativeViability.FlowParams : Type
+GenerativeViability.FlowState : Type
+GenerativeViability.flowProcess : (GenerativeViability.FlowState → GenerativeViability.FlowState) →
+  Generative.Process GenerativeViability.FlowState Unit
+GenerativeViability.flowOrbit : (GenerativeViability.FlowState → GenerativeViability.FlowState) →
+  GenerativeViability.FlowState → Nat → GenerativeViability.FlowState
+GenerativeViability.flowOrbit_shift : ∀ (step : GenerativeViability.FlowState → GenerativeViability.FlowState)
+  (s₀ : GenerativeViability.FlowState) (t : Nat),
+  GenerativeViability.flowOrbit step s₀ (t + 1) = GenerativeViability.flowOrbit step (step s₀) t
+GenerativeViability.kernel_flowOrbit : ∀ (step : GenerativeViability.FlowState → GenerativeViability.FlowState)
+  (guard : GenerativeViability.FlowState → Prop) (t : Nat) (s₀ : GenerativeViability.FlowState),
+  Becoming.Viability.Kernel (GenerativeViability.flowProcess step) guard s₀ →
+    guard (GenerativeViability.flowOrbit step s₀ t)
+GenerativeViability.sub_sub_eq : ∀ (a b c : Nat), a - b - c = a - (b + c)
+@GenerativeViability.add_le_of_pos_le_sub : ∀ {floor d res : Nat}, 0 < floor → floor ≤ res - d → floor + d ≤ res
+GenerativeViability.initFlowState : GenerativeViability.FlowParams → Nat → GenerativeViability.FlowState
+GenerativeViability.reflexGrooveStep : GenerativeViability.FlowParams →
+  GenerativeViability.FlowState → GenerativeViability.FlowState
+GenerativeViability.epiphenomenalNarrativeStep : GenerativeViability.FlowParams →
+  GenerativeViability.FlowState → GenerativeViability.FlowState
+GenerativeViability.reflexGrooveOrbit : GenerativeViability.FlowParams → Nat → Nat → GenerativeViability.FlowState
+GenerativeViability.epiphenomenalNarrativeOrbit : GenerativeViability.FlowParams →
+  Nat → Nat → GenerativeViability.FlowState
+GenerativeViability.reflex_and_epiphenomenal_closed_form : ∀ (fp : GenerativeViability.FlowParams) (res₀ t : Nat),
+  (GenerativeViability.reflexGrooveOrbit fp res₀ t).mode = GenerativeViability.f3_0 ∧
+    (GenerativeViability.reflexGrooveOrbit fp res₀ t).res = res₀ - t * fp.dFast ∧
+      (GenerativeViability.epiphenomenalNarrativeOrbit fp res₀ t).mode = GenerativeViability.f3_0 ∧
+        (GenerativeViability.epiphenomenalNarrativeOrbit fp res₀ t).narr = t ∧
+          (GenerativeViability.epiphenomenalNarrativeOrbit fp res₀ t).res = res₀ - t * fp.dFast
+GenerativeViability.epiphenomenal_narrative_trajectory_equivalence_and_crash : ∀ (fp : GenerativeViability.FlowParams)
+  (res₀ : Nat),
+  (∀ (t : Nat),
+      (GenerativeViability.epiphenomenalNarrativeOrbit fp res₀ t).mode =
+          (GenerativeViability.reflexGrooveOrbit fp res₀ t).mode ∧
+        (GenerativeViability.epiphenomenalNarrativeOrbit fp res₀ t).res =
+            (GenerativeViability.reflexGrooveOrbit fp res₀ t).res ∧
+          (GenerativeViability.epiphenomenalNarrativeOrbit fp res₀ t).narr = t) ∧
+    (0 < fp.floor →
+      0 < fp.dFast →
+        (GenerativeViability.epiphenomenalNarrativeOrbit fp res₀ (res₀ + 1)).res = 0 ∧
+          (GenerativeViability.epiphenomenalNarrativeOrbit fp res₀ (res₀ + 1)).res < fp.floor ∧
+            ¬Becoming.Viability.Kernel
+                (GenerativeViability.flowProcess (GenerativeViability.epiphenomenalNarrativeStep fp))
+                (fun st => fp.floor ≤ st.res) (GenerativeViability.initFlowState fp res₀))
+GenerativeViability.gatedSteerStep : GenerativeViability.FlowParams →
+  GenerativeViability.FlowState → GenerativeViability.FlowState
+GenerativeViability.gatedSteerOrbit : GenerativeViability.FlowParams → Nat → Nat → GenerativeViability.FlowState
+GenerativeViability.steerRequired : GenerativeViability.FlowParams → GenerativeViability.FlowState → Nat
+GenerativeViability.steerInv : GenerativeViability.FlowParams → GenerativeViability.FlowState → Prop
+GenerativeViability.steerInv_certificate : ∀ (fp : GenerativeViability.FlowParams),
+  fp.dSafe ≤ fp.renewSafe →
+    Becoming.Viability.Certificate (GenerativeViability.flowProcess (GenerativeViability.gatedSteerStep fp))
+      (fun st => fp.floor ≤ st.res) (GenerativeViability.steerInv fp)
+GenerativeViability.flowOrbit_gatedSteer_at_lag : ∀ (fp : GenerativeViability.FlowParams) (k narr res : Nat),
+  (GenerativeViability.flowOrbit (GenerativeViability.gatedSteerStep fp)
+          { mode := GenerativeViability.f3_0, remLag := k + 1, narr := narr, res := res } (k + 1)).res =
+      res - ((k + 1) * fp.dFast + fp.dGate) ∧
+    (GenerativeViability.flowOrbit (GenerativeViability.gatedSteerStep fp)
+          { mode := GenerativeViability.f3_0, remLag := k + 1, narr := narr, res := res } (k + 1)).mode =
+      GenerativeViability.f3_2
+GenerativeViability.direct_flow_steering_viable_iff_headroom : ∀ (fp : GenerativeViability.FlowParams) (res₀ : Nat),
+  0 < fp.floor →
+    1 ≤ fp.lag →
+      fp.dSafe ≤ fp.renewSafe →
+        (Becoming.Viability.Kernel (GenerativeViability.flowProcess (GenerativeViability.gatedSteerStep fp))
+              (fun st => fp.floor ≤ st.res) (GenerativeViability.initFlowState fp res₀) ↔
+            fp.floor + (fp.lag * fp.dFast + fp.dGate) ≤ res₀) ∧
+          ((∀ (t : Nat), fp.floor ≤ (GenerativeViability.gatedSteerOrbit fp res₀ t).res) ↔
+            fp.floor + (fp.lag * fp.dFast + fp.dGate) ≤ res₀)
+GenerativeViability.inhibitoryHoldStep : GenerativeViability.FlowParams →
+  GenerativeViability.FlowState → GenerativeViability.FlowState
+GenerativeViability.inhibitoryHoldOrbit : GenerativeViability.FlowParams → Nat → Nat → GenerativeViability.FlowState
+GenerativeViability.holdRequired : GenerativeViability.FlowParams → GenerativeViability.FlowState → Nat
+GenerativeViability.holdInv : GenerativeViability.FlowParams → GenerativeViability.FlowState → Prop
+GenerativeViability.holdInv_certificate : ∀ (fp : GenerativeViability.FlowParams),
+  fp.dSafe ≤ fp.renewSafe →
+    Becoming.Viability.Certificate (GenerativeViability.flowProcess (GenerativeViability.inhibitoryHoldStep fp))
+      (fun st => fp.floor ≤ st.res) (GenerativeViability.holdInv fp)
+GenerativeViability.flowOrbit_holdPhase_at_lag : ∀ (fp : GenerativeViability.FlowParams) (k narr res : Nat),
+  (GenerativeViability.flowOrbit (GenerativeViability.inhibitoryHoldStep fp)
+          { mode := GenerativeViability.f3_1, remLag := k + 1, narr := narr, res := res } (k + 1)).res =
+      res - ((k + 1) * fp.dHold + fp.dGate) ∧
+    (GenerativeViability.flowOrbit (GenerativeViability.inhibitoryHoldStep fp)
+          { mode := GenerativeViability.f3_1, remLag := k + 1, narr := narr, res := res } (k + 1)).mode =
+      GenerativeViability.f3_2
+GenerativeViability.inhibitory_hold_strictly_widens_steerable_headroom : ∀ (fp : GenerativeViability.FlowParams)
+  (res₀ : Nat),
+  0 < fp.floor →
+    2 ≤ fp.lag →
+      fp.dHold < fp.dFast →
+        fp.dSafe ≤ fp.renewSafe →
+          ((Becoming.Viability.Kernel (GenerativeViability.flowProcess (GenerativeViability.inhibitoryHoldStep fp))
+                  (fun st => fp.floor ≤ st.res) (GenerativeViability.initFlowState fp res₀) ↔
+                fp.floor + (fp.dFast + ((fp.lag - 1) * fp.dHold + fp.dGate)) ≤ res₀) ∧
+              ((∀ (t : Nat), fp.floor ≤ (GenerativeViability.inhibitoryHoldOrbit fp res₀ t).res) ↔
+                fp.floor + (fp.dFast + ((fp.lag - 1) * fp.dHold + fp.dGate)) ≤ res₀)) ∧
+            fp.dFast + ((fp.lag - 1) * fp.dHold + fp.dGate) < fp.lag * fp.dFast + fp.dGate ∧
+              have resCrit := fp.floor + (fp.dFast + ((fp.lag - 1) * fp.dHold + fp.dGate));
+              Becoming.Viability.Kernel (GenerativeViability.flowProcess (GenerativeViability.inhibitoryHoldStep fp))
+                  (fun st => fp.floor ≤ st.res) (GenerativeViability.initFlowState fp resCrit) ∧
+                (∀ (t : Nat), fp.floor ≤ (GenerativeViability.inhibitoryHoldOrbit fp resCrit t).res) ∧
+                  (GenerativeViability.gatedSteerOrbit fp resCrit fp.lag).res < fp.floor ∧
+                    ¬Becoming.Viability.Kernel (GenerativeViability.flowProcess (GenerativeViability.gatedSteerStep fp))
+                        (fun st => fp.floor ≤ st.res) (GenerativeViability.initFlowState fp resCrit)
+@GenerativeViability.inhibitory_hold_joins_heldForReading : ∀ {X : Type} (m : Becoming.HeldForReading.Model X)
+  (gain loss : X → Nat) (O O' : GenerativeViability.Partition X),
+  GenerativeViability.Refines m.listed O' O →
+    (m.committed (Becoming.HeldForReading.shifted gain loss) Becoming.HeldForReading.Move.go <
+            m.after (Becoming.HeldForReading.shifted gain loss) (Becoming.HeldForReading.byReading gain loss) ∧
+          m.committed (Becoming.HeldForReading.shifted gain loss) Becoming.HeldForReading.Move.off <
+            m.after (Becoming.HeldForReading.shifted gain loss) (Becoming.HeldForReading.byReading gain loss) ↔
+        (∃ c, c ∈ m.listed ∧ 0 < m.weight c ∧ gain c < loss c) ∧ ∃ c, c ∈ m.listed ∧ 0 < m.weight c ∧ loss c < gain c) ∧
+      (Becoming.HeldForReading.shortfall m gain loss fun c =>
+          Becoming.HeldForReading.leastThrough m gain loss O'.obs (O'.obs c)) ≤
+        Becoming.HeldForReading.shortfall m gain loss fun c =>
+          Becoming.HeldForReading.leastThrough m gain loss O.obs (O.obs c)
+GenerativeViability.metacognitive_diagonal_tower_breaches_cone : ∀ (metaTowerDraw : Nat → Nat) (stepMetaDraw : Nat),
+  0 < stepMetaDraw →
+    (∀ (n : Nat), n * stepMetaDraw ≤ metaTowerDraw n) →
+      ∀ (floor R_max L : Nat) (stock : Nat → Nat → Bool),
+        ((∀ (n : Nat),
+              ¬Becoming.Diagonal.Says Eq (Becoming.Diagonal.unfolding n)
+                  (Becoming.Diagonal.gap (fun b => !b) (Becoming.Diagonal.unfolding n))) ∧
+            (∀ (n k : Nat),
+                ¬∀ (g : Nat → Bool),
+                    Becoming.Diagonal.Says Eq (Becoming.Diagonal.unfolding (n + 1 + k)) g →
+                      Becoming.Diagonal.Says Eq (Becoming.Diagonal.unfolding n) g) ∧
+              ¬∀ (n : Nat),
+                  ∃ i,
+                    i < L ∧
+                      ∀ (x : Nat), stock i x = Becoming.Diagonal.gap (fun b => !b) (Becoming.Diagonal.unfolding n) x) ∧
+          (∃ n, R_max < floor + metaTowerDraw n) ∧
+            GenerativeViability.classCount GenerativeViability.xs3 GenerativeViability.c1OCoarse <
+                GenerativeViability.classCount GenerativeViability.xs3 GenerativeViability.c1OStar ∧
+              GenerativeViability.classCount GenerativeViability.xs3 GenerativeViability.c1OStar <
+                  GenerativeViability.classCount GenerativeViability.xs3 GenerativeViability.c1OFine ∧
+                Becoming.EndogenousHeadroomDP.extAdd (Becoming.EndogenousHeadroomDP.ExtNat.fin 1)
+                    (GenerativeViability.worstTotalBurden GenerativeViability.xs3 GenerativeViability.acts2
+                      GenerativeViability.c1Debit GenerativeViability.c1Iface GenerativeViability.c1OStar) =
+                  Becoming.EndogenousHeadroomDP.ExtNat.fin 3
+@GenerativeViability.self_sealing_metacog_worsens_burden_and_opens_nothing : ∀ {X Act Z B S : Type} (xs : List X)
+  (acts : List Act) (stepDebit : X → Act → Becoming.EndogenousHeadroomDP.ExtNat)
+  (ifaceDraw : GenerativeViability.Partition X → Nat) (metaOverhead : Nat)
+  (O_obj O_meta : GenerativeViability.Partition X),
+  GenerativeViability.Refines xs O_obj O_meta →
+    ∀ {x : X},
+      x ∈ xs →
+        ∀ (P : Generative.Process Z B) (reading : Z → S → Nat) (acceptable : S → Act → Prop)
+          (executable : Z → Act → Prop) {z z' : Z} (forget : Nat → Nat),
+          (∀ (s : S), forget (reading z s) = reading z' s) →
+            (∀ (a : Act), executable z' a → executable z a) →
+              GenerativeViability.fiberHeadroom xs acts stepDebit (GenerativeViability.prodOnt O_obj O_meta)
+                    ((GenerativeViability.prodOnt O_obj O_meta).obs x) =
+                  GenerativeViability.fiberHeadroom xs acts stepDebit O_obj (O_obj.obs x) ∧
+                (∀ (v₁ : Nat),
+                    GenerativeViability.fiberHeadroom xs acts stepDebit O_obj (O_obj.obs x) =
+                        Becoming.EndogenousHeadroomDP.ExtNat.fin v₁ →
+                      0 < metaOverhead →
+                        GenerativeViability.ExtLt
+                          (GenerativeViability.totalBurden xs acts stepDebit ifaceDraw O_obj (O_obj.obs x))
+                          (GenerativeViability.totalBurden xs acts stepDebit (fun x => ifaceDraw O_obj + metaOverhead)
+                            (GenerativeViability.prodOnt O_obj O_meta)
+                            ((GenerativeViability.prodOnt O_obj O_meta).obs x))) ∧
+                  ¬Becoming.OpenedCorrection.OpensAlong P reading acceptable executable z z'
+GenerativeViability.cogXs : List Bool
+GenerativeViability.cogActs : List Bool
+GenerativeViability.cogTensionPlant : GenerativeViability.Plant Bool Bool
+GenerativeViability.cogO₀ : GenerativeViability.Partition Bool
+GenerativeViability.cogProbe : GenerativeViability.Probe Bool
+GenerativeViability.cogOFine : GenerativeViability.Partition Bool
+GenerativeViability.cogIface : GenerativeViability.Partition Bool → Nat
+GenerativeViability.cogReading : GenerativeViability.ClosedState Bool → Bool → Nat
+GenerativeViability.cogAcceptable : Bool → Bool → Prop
+GenerativeViability.cogExecutable : GenerativeViability.ClosedState Bool → Bool → Prop
+GenerativeViability.cogInv : GenerativeViability.ClosedState Bool → Prop
+GenerativeViability.cog_probe_some_at_0 : ∀ (r : Nat),
+  3 ≤ r →
+    GenerativeViability.selectProbe GenerativeViability.cogXs GenerativeViability.cogActs
+        GenerativeViability.cogTensionPlant.stepDebit GenerativeViability.cogIface
+        GenerativeViability.cogTensionPlant.floor GenerativeViability.cogO₀ [GenerativeViability.cogProbe]
+        [{ obsClass := 0, obsRes := r, probeRead := none }] =
+      some (0, GenerativeViability.cogProbe)
+GenerativeViability.cog_probe_none_at_fine : ∀ (w : Bool) (r : Nat) (tail : GenerativeViability.ReceiptHistory),
+  GenerativeViability.selectProbe GenerativeViability.cogXs GenerativeViability.cogActs
+      GenerativeViability.cogTensionPlant.stepDebit GenerativeViability.cogIface
+      GenerativeViability.cogTensionPlant.floor GenerativeViability.cogOFine [GenerativeViability.cogProbe]
+      ({ obsClass := GenerativeViability.cogOFine.obs w, obsRes := r, probeRead := none } :: tail) =
+    none
+GenerativeViability.cogInv_inductive : GenerativeViability.InductiveRenewSafe GenerativeViability.cogTensionPlant
+  GenerativeViability.cogXs GenerativeViability.cogActs GenerativeViability.cogIface [GenerativeViability.cogProbe]
+  false GenerativeViability.cogInv
+GenerativeViability.flow_tension_metacog_births_concept_and_opens_correction : have st₀ :=
+  GenerativeViability.initClosedState GenerativeViability.cogO₀ false 5;
+have st₁ :=
+  GenerativeViability.closedLoopStep GenerativeViability.cogTensionPlant GenerativeViability.cogXs
+    GenerativeViability.cogActs GenerativeViability.cogIface [GenerativeViability.cogProbe] false st₀;
+(∃ p,
+    p ∈ [GenerativeViability.cogProbe] ∧
+      GenerativeViability.CandidateSplitProposal GenerativeViability.cogO₀ p false true ∧
+        GenerativeViability.classCount GenerativeViability.cogXs GenerativeViability.cogO₀ <
+          GenerativeViability.classCount GenerativeViability.cogXs
+            (GenerativeViability.splitBy GenerativeViability.cogO₀ p)) ∧
+  Becoming.OpenedCorrection.OpensAlong
+      (GenerativeViability.closedLoopProcess GenerativeViability.cogTensionPlant GenerativeViability.cogXs
+        GenerativeViability.cogActs GenerativeViability.cogIface [GenerativeViability.cogProbe] false)
+      GenerativeViability.cogReading GenerativeViability.cogAcceptable GenerativeViability.cogExecutable st₀ st₁ ∧
+    ∀ (w₀ : Bool),
+      Becoming.Viability.Kernel
+        (GenerativeViability.closedLoopProcess GenerativeViability.cogTensionPlant GenerativeViability.cogXs
+          GenerativeViability.cogActs GenerativeViability.cogIface [GenerativeViability.cogProbe] false)
+        (fun st => GenerativeViability.cogTensionPlant.floor ≤ st.res)
+        (GenerativeViability.initClosedState GenerativeViability.cogO₀ w₀ 5)
+GenerativeViability.witnessFlowParams : GenerativeViability.FlowParams
+GenerativeViability.GenuineCognitiveFlowLaw : GenerativeViability.FlowParams → Nat → Prop
+GenerativeViability.genuineCognitiveFlowLaw_inhabited : GenerativeViability.GenuineCognitiveFlowLaw
+  GenerativeViability.witnessFlowParams 7
+@GenerativeViability.cognitiveFlow_evaluative_firewall : ∀ {F Pos : Type} (p : Pos) (f : F) (region : Pos → F → Prop),
+  (∃ p' f', ¬region p' f') →
+    ∀ (T N K : Nat),
+      (GenerativeViability.GenuineCognitiveFlowLaw GenerativeViability.witnessFlowParams 7 ∧
+          Becoming.Rival (Becoming.bounded region) ∧ ¬Becoming.Unrestricted (Becoming.bounded region)) ∧
+        (¬∀ (pr : GenerativeViability.FlowParams × Nat),
+              GenerativeViability.GenuineCognitiveFlowLaw pr.fst pr.snd →
+                ∀ (sig : Pos → Nat → F → Prop), Becoming.Unrestricted sig) ∧
+          (¬∀ (pr : GenerativeViability.FlowParams × Nat) (w : Pos → Nat → F → Nat),
+                GenerativeViability.GenuineCognitiveFlowLaw pr.fst pr.snd →
+                  Becoming.EvaluativeIndependence.PositiveWeight w →
+                    Becoming.EvaluativeIndependence.NonWindowMyopic w T N K) ∧
+            (¬∀ (pr : GenerativeViability.FlowParams × Nat)
+                  (ord :
+                    Becoming.EvaluativeIndependence.TwoPartyProfile →
+                      Becoming.EvaluativeIndependence.TwoPartyProfile → Prop),
+                  GenerativeViability.GenuineCognitiveFlowLaw pr.fst pr.snd →
+                    Becoming.EvaluativeIndependence.StrictOrder ord →
+                      Becoming.EvaluativeIndependence.StrictParetoMonotone ord →
+                        ∀ (a b : Becoming.EvaluativeIndependence.TwoPartyProfile),
+                          Becoming.EvaluativeIndependence.VetoFree b →
+                            ¬Becoming.EvaluativeIndependence.VetoFree a → ord b a) ∧
+              (¬∀ (pr : GenerativeViability.FlowParams × Nat)
+                    (pref :
+                      Becoming.EvaluativeIndependence.TwoOutcomeLottery →
+                        Becoming.EvaluativeIndependence.TwoOutcomeLottery → Prop),
+                    GenerativeViability.GenuineCognitiveFlowLaw pr.fst pr.snd →
+                      Becoming.EvaluativeIndependence.StrictOrder pref →
+                        Becoming.EvaluativeIndependence.StochasticDominanceMonotone pref →
+                          pref Becoming.EvaluativeIndependence.riskyLottery
+                            Becoming.EvaluativeIndependence.safeLottery) ∧
+                ¬∀ (pr : GenerativeViability.FlowParams × Nat)
+                    (pref :
+                      Becoming.EvaluativeIndependence.TwoOutcomeLottery →
+                        Becoming.EvaluativeIndependence.TwoOutcomeLottery → Prop),
+                    GenerativeViability.GenuineCognitiveFlowLaw pr.fst pr.snd →
+                      Becoming.EvaluativeIndependence.StrictOrder pref →
+                        Becoming.EvaluativeIndependence.StochasticDominanceMonotone pref →
+                          pref Becoming.EvaluativeIndependence.safeLottery Becoming.EvaluativeIndependence.riskyLottery

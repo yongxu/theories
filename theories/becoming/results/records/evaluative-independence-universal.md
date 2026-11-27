@@ -61,6 +61,8 @@ Generalizes Hume's is-ought separation across free evaluative parameters, graded
 - **formal-reuse**: [what-would-give-c](what-would-give-c.md). Refactors ReadsNoOrder help-irrelevance theorems below EvaluativeIndependence.Independent.{implies_target, not_strictly_weaker, iff_of_weaker}.
 - **formal-reuse**: [quantum-operator-layer-three-layer-architecture](quantum-operator-layer-three-layer-architecture.md). Reuses BellBlindness, IncompatibleObservables, and ObservationalFidelity in QuantumOperatorLayer.EvaluativeFirewallBridge.
 
+**Used by:** [material-cognitive-flow-and-metacognition](material-cognitive-flow-and-metacognition.md)
+
 <a id="sources--来源"></a>
 ### Sources
 

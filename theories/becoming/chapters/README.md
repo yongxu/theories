@@ -14,7 +14,7 @@ In reading order; the numbering is for reading, not an order of proof.
 |---|---|---|---|---|
 | 1 | [The root: continuation relative to a class](01-ROOT.md) | The root: relation, condition, class, continuation, core | 86 | 181–235 minutes |
 | 2 | [Generation, keeping and degeneration](02-MAP.md) | The map: generation, keeping, degeneration, orders, capture and the lock | 102 | 239–311 minutes |
-| 3 | [Knowing, learning and testing](03-KNOWING.md) | Knowing and testing | 111 | 242–315 minutes |
+| 3 | [Knowing, learning and testing](03-KNOWING.md) | Knowing and testing | 112 | 250–324 minutes |
 | 4 | [Life and evolution](04-LIFE.md) | Life and evolution | 46 | 117–152 minutes |
 | 5 | [Joint activity and selection](05-COLLECTIVES.md) | Collectives and selection | 75 | 186–242 minutes |
 | 6 | [古文：读出、检验与分歧 (the classical texts: what they read out, how it is tested and where they diverge; in Chinese)](06-CLASSICAL-TEXTS.md) | The classical texts | 16 | 132–171 minutes |

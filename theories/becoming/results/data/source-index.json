@@ -368,6 +368,7 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/FreeEnergyReals.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/CognitiveFlow.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/history/becoming/Becoming/LawThroughChangingCoupling.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/history/becoming/Becoming/LawThroughCoupling.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/inquiry-root/AcquiredBinding.lean",
@@ -4561,6 +4562,15 @@
         "sources/15-codex-theory-conversations/2026-10-06-ethical-naturalism-arguments.md"
       ]
     },
+    "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/README.md": {
+      "title": "Scale Irreducibility & Constructive Recursive Hierarchy (`ScaleIrreducibility`)",
+      "local_links": [
+        "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/ContinuousMargin.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/OperatorBoundary.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/PeriodicTable.lean"
+      ]
+    },
     "experiments/integrated-correction/general-framework/generative-basis/lean/systems-complexity/CHAOS-LEAN-NOTES.md": {
       "title": "Finite-state boundary and a positive symbolic chaos witness",
       "local_links": [
@@ -5706,6 +5716,13 @@
         "theories/becoming/chapters/02-MAP.md",
         "theories/becoming/chapters/07-SIGNIFICANCE.md",
         "theories/becoming/chapters/08-METHOD.md"
+      ]
+    },
+    "experiments/shared-encounter/README.md": {
+      "title": "The Shared Encounter: Can Two Different Perspectives Create New Capacity for Both—and Turn in Time?",
+      "local_links": [
+        "THEWAY.md",
+        "experiments/shared-encounter/lean/Becoming/SharedEncounter.lean"
       ]
     },
     "experiments/shared-renewal-capability/formal/README.md": {
@@ -7044,7 +7061,7 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Tail.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/README.md",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261031T125855.282103Z/README.md",
-        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T123436.147575Z/verification.json",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T155643.471411Z/verification.json",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/check_becoming.py",
         "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/GeneratedContraction.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/GeneratedPaths.lean",
