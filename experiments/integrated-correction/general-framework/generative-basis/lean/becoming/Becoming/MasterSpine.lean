@@ -12,6 +12,7 @@ import Becoming.CausalAbstraction
 import Becoming.ActiveInquiryLoop
 import Becoming.EvolutionaryDrawdown
 import Becoming.EndogenousOrder
+import Becoming.EndogenousEmergence
 import Becoming.Direction
 import Becoming.GrammarLaws
 import Becoming.GrammarMap
@@ -3947,6 +3948,144 @@ theorem witness_holds_master_theorem {Pos F : Type} (p : Pos) (f : F)
     EndogenousOrder.endogenousOrder_cannot_entail_unrestricted EndoLaw p f hEndo⟩⟩
 
 end WholeBecomingWitness
+
+/-! ## Section 6: Guarded-Oplax & Endogenous Emergence Top-Level Bridge -/
+
+section GuardedOplaxBridge
+
+open EndogenousEmergence
+
+/-- Operational closed-loop process of any `A : WholeArchitecture`. -/
+def wholeOpClosedProcess
+    {Θ Probe Outcome Env I₁ S₁ A₁ Dist₁ I₂ S₂ A₂ Dist₂ ObsL Site ExtHide
+     ModeR S_r Obs_r Dist_r Int_r QX BX QA BA QB BB QCausal X_evo X_bad Pos_ord Act F_cr C_cr : Type}
+    (A : WholeArchitecture Θ Probe Outcome Env
+      I₁ S₁ A₁ Dist₁ I₂ S₂ A₂ Dist₂ ObsL Site ExtHide
+      ModeR S_r Obs_r Dist_r Int_r QX BX QA BA QB BB QCausal X_evo X_bad Pos_ord Act F_cr C_cr) :=
+  OpenComposition.closedProcess A.compOp A.cOp
+    (A.W.opObs A.θ_true) A.channel (A.W.G A.θ_true) (A.W.envDraw A.θ_true) A.W.jointAdm
+
+/-- Constructive `ExactCausalAbs` extracted directly from `A.causal_goAlike` onto `CausalImage`. -/
+def wholeArchitectureExactAbs
+    {Θ Probe Outcome Env I₁ S₁ A₁ Dist₁ I₂ S₂ A₂ Dist₂ ObsL Site ExtHide
+     ModeR S_r Obs_r Dist_r Int_r QX BX QA BA QB BB QCausal X_evo X_bad Pos_ord Act F_cr C_cr : Type}
+    (A : WholeArchitecture Θ Probe Outcome Env
+      I₁ S₁ A₁ Dist₁ I₂ S₂ A₂ Dist₂ ObsL Site ExtHide
+      ModeR S_r Obs_r Dist_r Int_r QX BX QA BA QB BB QCausal X_evo X_bad Pos_ord Act F_cr C_cr) :
+    ExactCausalAbs
+      (CausalSystem.ofOpenComponent A.compOp A.cOp.tol)
+      (CausalImage (CausalSystem.ofOpenComponent A.compOp A.cOp.tol) A.π_causal A.ω_causal)
+      A.π_causal id A.ω_causal :=
+  ⟨rfl, fun i s _ s' step => ⟨i, s, s', rfl, rfl, step, rfl⟩⟩
+
+/-- **Top-Level Guarded-Oplax Bridge (`wholeArchitecture_oplax_guarded_bridge`):**
+Lifted upward from `EndogenousEmergence` into `MasterSpine` so `EndogenousEmergence` and
+`BecomingSpine` remain strictly downward (`0` `MasterSpine` / `AlignmentSpine` import). -/
+theorem wholeArchitecture_oplax_guarded_bridge
+    {Θ Probe Outcome Env I₁ S₁ A₁ Dist₁ I₂ S₂ A₂ Dist₂ ObsL Site ExtHide
+     ModeR S_r Obs_r Dist_r Int_r QX BX QA BA QB BB QCausal X_evo X_bad Pos_ord Act F_cr C_cr : Type}
+    (A : WholeArchitecture Θ Probe Outcome Env
+      I₁ S₁ A₁ Dist₁ I₂ S₂ A₂ Dist₂ ObsL Site ExtHide
+      ModeR S_r Obs_r Dist_r Int_r QX BX QA BA QB BB QCausal X_evo X_bad Pos_ord Act F_cr C_cr)
+    (n : Nat) :
+    let P := wholeOpClosedProcess A
+    let H := OplaxHistory.processStepSpan P
+    let wTraj := runToFlatSpanFrom A.rOp 0 n
+    ((OplaxHistory.constFlatSpan H n).left wTraj.1 = A.rOp.state 0 ∧
+     (OplaxHistory.constFlatSpan H n).right wTraj.1 = A.rOp.state n ∧
+     Viability.Kernel P (OpenComposition.closedGuard A.compOp A.cOp A.x_crit) (A.rOp.state 0) ∧
+     OpenComposition.closedGuard A.compOp A.cOp A.x_crit (A.rOp.state n) ∧
+     (EvolutionaryDrawdown.multiSiteWorld A.compOp (A.W.G A.θ_true) (A.W.envDraw A.θ_true)
+        A.rOp.state (fun t => (A.rOp.act t).1)).ReadOffExchange) ∧
+    (OplaxHistory.IsBijective (posChainFlatSpanBij (.atom H) n).toFun ∧
+     ∀ (S : OplaxHistory.SpanFunctor)
+       (u : S.obj (DoubleKernel.evalGuardedExpr (seqChainPos (.atom H) n)).W),
+       (posChainToFlatSpan (.assemble S (.atom H)) n).map
+         ((DoubleKernel.evalGuardedProof (chiChainProof S (.atom H) n)).map u) =
+       (OplaxHistory.chiConstFlat S H (n + 1)).map
+         (S.map (posChainToFlatSpan (.atom H) n).map u)) ∧
+    (∀ (i : Option (ObsL × Obs_r) × Option Bool)
+       (x : (OplaxHistory.constFlatSpan
+         (OplaxHistory.processStepSpan ((CausalSystem.ofOpenComponent A.compOp A.cOp.tol).proc i)) n).W),
+       (OplaxHistory.constFlatSpan
+         (OplaxHistory.processStepSpan
+           ((CausalImage (CausalSystem.ofOpenComponent A.compOp A.cOp.tol) A.π_causal A.ω_causal).proc
+             (A.ω_causal i))) n).right
+         (OplaxHistory.exactAbsChainMap (wholeArchitectureExactAbs A) i n x) =
+       A.π_causal ((OplaxHistory.constFlatSpan
+         (OplaxHistory.processStepSpan ((CausalSystem.ofOpenComponent A.compOp A.cOp.tol).proc i)) n).right x)) ∧
+    (∀ (i : Option (ObsL × Obs_r) × Option Bool),
+       «定后» («像» A.π_causal
+         (fun s s' => ∃ a, ((CausalSystem.ofOpenComponent A.compOp A.cOp.tol).proc i).step s a s')) ↔
+       «同行» (fun s s' => ∃ a, ((CausalSystem.ofOpenComponent A.compOp A.cOp.tol).proc i).step s a s')
+         (fun s s' => A.π_causal s = A.π_causal s')) := by
+  intro P H wTraj
+  have hWhole := whole_architecture_viable_and_coupled A
+  have hZeroAdd : 0 + n = n := Nat.zero_add n
+  have hRight : (OplaxHistory.constFlatSpan H n).right wTraj.1 = A.rOp.state n :=
+    wTraj.2.2.trans (congrArg A.rOp.state hZeroAdd)
+  have hGuardN : OpenComposition.closedGuard A.compOp A.cOp A.x_crit (A.rOp.state n) :=
+    Viability.Kernel.run A.rOp A.rOp_kernel n
+  exact ⟨⟨wTraj.2.1, hRight, A.rOp_kernel, hGuardN, hWhole.2.2.1.2.1⟩,
+    ⟨OplaxHistory.isBijective_of_bij (posChainFlatSpanBij (.atom H) n),
+     fun S u => chiChainProof_commutes_chiConstFlat S H n u⟩,
+    fun i x => (OplaxHistory.exactAbsChainMap_endpoints (wholeArchitectureExactAbs A) i n x).2,
+    fun i => OplaxHistory.span_step_grammar_lumping
+      ((CausalSystem.ofOpenComponent A.compOp A.cOp.tol).proc i) A.π_causal⟩
+
+/-- Coarse projection on `wholeOpClosedProcess witnessArchitecture` keeping sensory observations and internal state. -/
+def witnessSensoryInternalProj
+    (st : (Unit → Nat) × WholeBecomingWitness.WOpS) :
+    (Bool × Bool) × WholeBecomingWitness.WOpS :=
+  (WholeBecomingWitness.witnessArchitecture.W.opObs true st.1, st.2)
+
+/-- **Witness Sensory Fiber Split (`witnessArchitecture_sensory_fiber_split`):** -/
+theorem witnessArchitecture_sensory_fiber_split :
+    let A := WholeBecomingWitness.witnessArchitecture
+    let P := wholeOpClosedProcess A
+    let G := OpenComposition.closedGuard A.compOp A.cOp A.x_crit
+    let u₁ := A.rOp.state 0
+    let u₂ : (Unit → Nat) × WholeBecomingWitness.WOpS := (fun _ => 8, u₁.2)
+    G u₁ ∧ G u₂ ∧
+    witnessSensoryInternalProj u₁ = witnessSensoryInternalProj u₂ ∧
+    OplaxHistory.FiberViabilitySplit witnessSensoryInternalProj (Viability.Kernel P G) ∧
+    (∀ Kq : ((Bool × Bool) × WholeBecomingWitness.WOpS) → Prop,
+      ¬ ((∀ st, Viability.Kernel P G st → Kq (witnessSensoryInternalProj st)) ∧
+         (∀ st, Kq (witnessSensoryInternalProj st) → Viability.Kernel P G st))) := by
+  intro A P G u₁ u₂
+  have hKern1 : Viability.Kernel P G u₁ := A.rOp_kernel
+  have hG1 : G u₁ := hKern1 u₁ ⟨[], .nil u₁⟩
+  have hG2 : G u₂ := ⟨fun _ => Nat.le_refl 8, hG1.2⟩
+  have hOpInv := postProbeRun_opInvariants A.W A.spec A.θ_true A.channel
+    A.initOp A.fallbackDistOp A.x_crit A.r_full A.phaseInv A.invAll A.postIsOpTheta
+  have hInitEq : u₁.2 = WholeBecomingWitness.wInitOp := hOpInv.1
+  have hNotKern2 : ¬ Viability.Kernel P G u₂ := by
+    intro hK2
+    let act0 : Unit × ((Unit × Unit) × Unit) := ((), (((), ()), ()))
+    let u₂Next := OpenComposition.closedStep A.compOp (A.W.opObs A.θ_true)
+      A.channel (A.W.G A.θ_true) (A.W.envDraw A.θ_true) u₂ act0
+    have hAdm : OpenComposition.closedAdm A.cOp A.W.jointAdm act0 :=
+      ⟨trivial, fun _ => ⟨trivial, trivial⟩⟩
+    have hStep : P.step u₂ act0 u₂Next := ⟨hAdm, rfl⟩
+    have hR : Reach P u₂ u₂Next := ⟨[act0], .cons hStep (.nil _)⟩
+    have hGN : G u₂Next := hK2 u₂Next hR
+    have hGe8 : 8 ≤ u₂Next.1 () := hGN.1 ()
+    have hDrawEq : A.compOp.drawExt u₂.2 () = 4 := by
+      show A.compOp.drawExt u₁.2 () = 4
+      rw [hInitEq]
+      rfl
+    have hCalc : ∀ d : Nat, d = 4 → (8 - (d + 1)) + (if 4 ≤ 8 - (d + 1) then 3 else 0) = 3 :=
+      fun d hd => by subst hd; rfl
+    have hNext3 : u₂Next.1 () = 3 := hCalc (A.compOp.drawExt u₂.2 ()) hDrawEq
+    rw [hNext3] at hGe8
+    exact absurd hGe8 (by decide)
+  have hSplit : OplaxHistory.FiberViabilitySplit witnessSensoryInternalProj
+      (Viability.Kernel P G) :=
+    ⟨u₁, u₂, rfl, hKern1, hNotKern2⟩
+  exact ⟨hG1, hG2, rfl, hSplit,
+    fun Kq => OplaxHistory.fiberSplit_refutes_macro_viability_soundness hSplit Kq⟩
+
+end GuardedOplaxBridge
 
 end MasterSpine
 

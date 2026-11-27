@@ -1,7 +1,6 @@
 import ScaleIrreducibility.ContinuousMargin
-import QuantumOperatorLayer.IncompatibleObservables
+import UniversalKernel.PeriodicTable
 import QuantumOperatorLayer.SubalgebraBoundary
-import QuantumOperatorLayer.BellBlindness
 import QuantumOperatorLayer.QuantumCommutativeBridge
 
 /-!
@@ -39,19 +38,19 @@ noncomputable def qMargin {C n : Type*} [Fintype n] [DecidableEq n]
   (E c * ρ.mat).trace.re
 
 theorem quantum_approxSummary_iff_fiber_diameter {C Q n : Type*} [Fintype n] [DecidableEq n]
-    (E : C → Matrix n n ℂ) (q : DensityState n → Q) {ε : ℝ} (hε : 0 ≤ ε) :
+    (E : C → Matrix n n ℂ) (q : DensityState n → Q) (ε : ℝ) :
     ApproxSummary (qMargin E) q ε ↔
       ∀ ρ σ, q ρ = q σ → ∀ c, |qMargin E c ρ - qMargin E c σ| ≤ 2 * ε :=
-  approxSummary_iff_fiber_diameter (qMargin E) q hε
+  approxSummary_iff_fiber_diameter (qMargin E) q ε
 
 theorem quantum_approxSummary_card_and_bit_bound {C Q n : Type*} [Fintype n] [DecidableEq n]
-    [DecidableEq Q] (E : C → Matrix n n ℂ) (q : DensityState n → Q) {ε : ℝ} (hε : 0 ≤ ε)
+    [DecidableEq Q] (E : C → Matrix n n ℂ) (q : DensityState n → Q) (ε : ℝ)
     (xs : Finset (DensityState n)) (codes : Finset Q)
     (hSep : ∀ ρ ∈ xs, ∀ σ ∈ xs, ρ ≠ σ → ∃ c, 2 * ε < |qMargin E c ρ - qMargin E c σ|)
     (hCover : ∀ ρ ∈ xs, q ρ ∈ codes)
     (hApprox : ApproxSummary (qMargin E) q ε) :
     xs.card ≤ codes.card ∧ (1 ≤ xs.card → bits (xs.card : ℝ) ≤ bits (codes.card : ℝ)) :=
-  approxSummary_card_and_bit_bound (qMargin E) q hε xs codes hSep hCover hApprox
+  approxSummary_card_and_bit_bound (qMargin E) q ε xs codes hSep hCover hApprox
 
 /-- Non-commuting `|0⟩` and `|+⟩` witness `L3` anti-ranking across `(Z0, X+)`. -/
 theorem quantum_noncommuting_anti_ranking (le : DensityState (Fin 2) → DensityState (Fin 2) → Prop)
@@ -127,8 +126,8 @@ theorem quantum_mixed_state_hedges_half_and_capped :
 /-! ## Section 2: `L2 → L3` Break 1 — Simultaneous Context Readout Breaks -/
 
 /-- `L2 → L3` Break 1: Classical commuting readouts admit exact joint distributions and ideal
-non-disturbing Lüders channels, whereas non-commuting Pauli `(Z, X)` admits no joint POVM and
-strictly disturbs `pauliX` on `|+⟩⟨+|`. -/
+non-disturbing Lüders channels, whereas non-commuting Pauli `(Z, X)` violates
+`UniversalKernel.JointPOVMCompatiblePair` and `UniversalKernel.ProjectiveNonDisturbing`. -/
 theorem l3_simultaneous_readout_break :
     (∀ {V O₁ O₂ : Type} [Fintype V] [DecidableEq V] [Fintype O₁] [DecidableEq O₁]
         [Fintype O₂] [DecidableEq O₂] (q₁ : V → O₁) (q₂ : V → O₂) (μ : FinDist V),
@@ -141,16 +140,14 @@ theorem l3_simultaneous_readout_break :
       (ludersChannel (classicalProj q₁) (classicalProj_isOrthoProjFamily q₁)).apply
         (diagDensity μ).mat = (diagDensity μ).mat) ∧
     (comm pauliX pauliZ ≠ 0 ∧
-      (¬ ∃ G : Bool × Bool → Matrix (Fin 2) (Fin 2) ℂ,
-        (∀ ab, IsPosSemidef (G ab)) ∧
-        G (true, true) + G (true, false) = projZ0 ∧
-        G (false, true) + G (false, false) = projZ1 ∧
-        G (true, true) + G (false, true) = projXPlus ∧
-        G (true, false) + G (false, false) = projXMinus) ∧
+      ¬ UniversalKernel.JointPOVMCompatiblePair projZ0 projZ1 projXPlus projXMinus ∧
+      ¬ UniversalKernel.ProjectiveNonDisturbing pauliZProj pauliZProj_isOrthoProjFamily ∧
       (pauliX * plusState.mat).trace = 1 ∧
       (pauliX * (ludersChannel pauliZProj pauliZProj_isOrthoProjFamily).apply plusState.mat).trace = 0) :=
   ⟨fun q₁ q₂ μ => classical_vs_quantum_incompatibility_contrast.1 q₁ q₂ μ,
-   pauli_xz_noncommuting, pauli_xz_no_joint_povm,
+   pauli_xz_noncommuting,
+   UniversalKernel.l3_pauli_not_joint_povm_compatible,
+   UniversalKernel.l3_pauliZ_not_nondisturbing,
    pauli_luders_disturbs_x.1, pauli_luders_disturbs_x.2.1⟩
 
 /-! ## Section 3: `L2 → L3` Break 2 — Entangled Scale-Lift Defeats Local + Classical-Basis Summaries -/
@@ -173,7 +170,7 @@ theorem localAndBasisSummary_bell_eq :
 
 /-- No `ε`-approximate summary with `ε < 1` factoring through `localAndBasisSummary` can track
 the global `X ⊗ X` correlation across `|Φ+⟩` and `|Φ-⟩` (`|1 - (-1)| = 2`). -/
-theorem l3_local_and_basis_summary_fails {ε : ℝ} (hε0 : 0 ≤ ε) (hε1 : ε < 1) :
+theorem l3_local_and_basis_summary_fails {ε : ℝ} (hε1 : ε < 1) :
     ¬ ApproxSummary (fun (_ : Unit) (ρ : DensityState (Fin 2 × Fin 2)) =>
         qMargin (fun _ : Unit => bellPauliX ⊗ₖ bellPauliX) () ρ)
       localAndBasisSummary ε := by
@@ -181,7 +178,7 @@ theorem l3_local_and_basis_summary_fails {ε : ℝ} (hε0 : 0 ≤ ε) (hε1 : ε
   have hDiam := (approxSummary_iff_fiber_diameter
     (fun (_ : Unit) (ρ : DensityState (Fin 2 × Fin 2)) =>
       qMargin (fun _ : Unit => bellPauliX ⊗ₖ bellPauliX) () ρ)
-    localAndBasisSummary hε0).mp hApprox
+    localAndBasisSummary ε).mp hApprox
     bellPhiPlus bellPhiMinus localAndBasisSummary_bell_eq ()
   have hPlus : qMargin (fun _ : Unit => bellPauliX ⊗ₖ bellPauliX) () bellPhiPlus = 1 := by
     dsimp only [qMargin]
@@ -209,26 +206,39 @@ theorem l3_entangled_scale_lift_strict_separation :
     (2 : ℝ) < (bellPhiPlus.mat * bellChshOp).trace.re ∧
     ¬ IsSeparable bellPhiPlus :=
   ⟨localAndBasisSummary_bell_eq, bell_traceDist_eq_one,
-   fun hε0 hε1 => l3_local_and_basis_summary_fails hε0 hε1,
+   fun _ hε1 => l3_local_and_basis_summary_fails hε1,
    bell_chsh_eq_two_sqrt_two.1, bell_chsh_eq_two_sqrt_two.2, bell_not_separable⟩
 
 /-! ## Section 4: `L2 → L3` Break 3 — Type I Edge-Mode Scale-Lift & Commutant Blindness -/
 
-/-- Type I edge-mode center dimension scales exponentially (`(m + 1) ^ k → (m + 1) ^ (k + 1)`)
-and strictly jumps at every scale `k → k + 1` whenever `1 ≤ m`. -/
+/-- Non-commutative Type I edge-mode center dimension scales exponentially
+`(m + 1) ^ k → (m + 1) ^ (k + 1)` with genuine `Fin 2` local & commutant factors (`I = J = Fin 2`),
+strictly jumps whenever `1 ≤ m`, and exhibits a commutant drain strictly outside `localSubalgebra`
+that boundary widening adjoins. -/
 theorem l3_subalgebra_center_scale_jump (k m : Nat) (hm : 1 ≤ m) :
-    Module.finrank ℂ (centerAlgebra (Λ := Fin ((m + 1) ^ k)) (fun _ => Unit) (fun _ => Unit)) =
+    Module.finrank ℂ
+        (centerAlgebra (Λ := Fin ((m + 1) ^ k)) (fun _ => Fin 2) (fun _ => Fin 2)) =
       (m + 1) ^ k ∧
-    Module.finrank ℂ (centerAlgebra (Λ := Fin ((m + 1) ^ (k + 1))) (fun _ => Unit) (fun _ => Unit)) =
+    Module.finrank ℂ
+        (centerAlgebra (Λ := Fin ((m + 1) ^ (k + 1))) (fun _ => Fin 2) (fun _ => Fin 2)) =
       (m + 1) ^ (k + 1) ∧
-    Module.finrank ℂ (centerAlgebra (Λ := Fin ((m + 1) ^ k)) (fun _ => Unit) (fun _ => Unit)) <
-      Module.finrank ℂ (centerAlgebra (Λ := Fin ((m + 1) ^ (k + 1))) (fun _ => Unit) (fun _ => Unit)) := by
+    Module.finrank ℂ
+        (centerAlgebra (Λ := Fin ((m + 1) ^ k)) (fun _ => Fin 2) (fun _ => Fin 2)) <
+      Module.finrank ℂ
+        (centerAlgebra (Λ := Fin ((m + 1) ^ (k + 1))) (fun _ => Fin 2) (fun _ => Fin 2)) ∧
+    (let α₀ : Fin ((m + 1) ^ k) := ⟨0, Nat.pow_pos (Nat.succ_pos m)⟩
+     let I : Fin ((m + 1) ^ k) → Type := fun _ => Fin 2
+     let J : Fin ((m + 1) ^ k) → Type := fun _ => Fin 2
+     let B := drainWitnessOp I J α₀ (0 : Fin 2) (1 : Fin 2)
+     B ∈ commutantSubalgebra I J ∧
+     B ∉ localSubalgebra I J ∧
+     B ∈ (localSubalgebra I J ⊔ StarAlgebra.adjoin ℂ ({B} : Set _))) := by
   have hK : Module.finrank ℂ
-      (centerAlgebra (Λ := Fin ((m + 1) ^ k)) (fun _ => Unit) (fun _ => Unit)) =
+      (centerAlgebra (Λ := Fin ((m + 1) ^ k)) (fun _ => Fin 2) (fun _ => Fin 2)) =
       (m + 1) ^ k := by
     rw [center_finrank_eq, Fintype.card_fin]
   have hK1 : Module.finrank ℂ
-      (centerAlgebra (Λ := Fin ((m + 1) ^ (k + 1))) (fun _ => Unit) (fun _ => Unit)) =
+      (centerAlgebra (Λ := Fin ((m + 1) ^ (k + 1))) (fun _ => Fin 2) (fun _ => Fin 2)) =
       (m + 1) ^ (k + 1) := by
     rw [center_finrank_eq, Fintype.card_fin]
   have hPowPos : 0 < (m + 1) ^ k := Nat.pow_pos (Nat.succ_pos m)
@@ -237,12 +247,25 @@ theorem l3_subalgebra_center_scale_jump (k m : Nat) (hm : 1 ≤ m) :
     rw [Nat.pow_succ]
     calc (m + 1) ^ k = (m + 1) ^ k * 1 := (Nat.mul_one _).symm
       _ < (m + 1) ^ k * (m + 1) := Nat.mul_lt_mul_of_pos_left hOneLtM hPowPos
-  refine ⟨hK, hK1, ?_⟩
-  rw [hK, hK1]
-  exact hPowLt
+  refine ⟨hK, hK1, ?_, ?_⟩
+  · rw [hK, hK1]
+    exact hPowLt
+  · refine ⟨drainWitnessOp_mem_commutant _ _ _ _ _, ?_,
+      StarSubalgebra.mem_sup_right (StarAlgebra.self_mem_adjoin_singleton ℂ _)⟩
+    intro hLoc
+    let α₀ : Fin ((m + 1) ^ k) := ⟨0, hPowPos⟩
+    let I : Fin ((m + 1) ^ k) → Type := fun _ => Fin 2
+    let J : Fin ((m + 1) ^ k) → Type := fun _ => Fin 2
+    have hZero := hLoc.2.1 α₀ (0 : Fin 2) (0 : Fin 2) (0 : Fin 2) (1 : Fin 2) Fin.zero_ne_one
+    have hOne : drainWitnessOp I J α₀ (0 : Fin 2) (1 : Fin 2)
+        ⟨α₀, ((0 : Fin 2), (0 : Fin 2))⟩ ⟨α₀, ((0 : Fin 2), (1 : Fin 2))⟩ = 1 := by
+      simp [drainWitnessOp, commutantElem_apply_same]
+    rw [hOne] at hZero
+    exact one_ne_zero hZero
 
-/-- Type I commutant drains remain invisible to local algebra `A` until boundary widening adjoins
-the witness operator to `A`, expelling the drain from `A₂'` and restoring alarm detection. -/
+/-- Type I commutant drains remain invisible to local algebra `A` until boundary widening (`1 ≤ scale`)
+adjoins `B` to `A`, expelling the drain from `A₂'` and restoring selective alarm detection (`false` on
+healthy `ρ`, `true` on drained `safeState`). -/
 theorem l3_commutant_blindness_and_widening :
     (∀ {Λ : Type} [Fintype Λ] [DecidableEq Λ]
         (I J : Λ → Type) [∀ α, Fintype (I α)] [∀ α, DecidableEq (I α)] [∀ α, Nonempty (I α)]
@@ -259,7 +282,7 @@ theorem l3_commutant_blindness_and_widening :
         (I J : Λ → Type) [∀ α, Fintype (I α)] [∀ α, DecidableEq (I α)] [∀ α, Nonempty (I α)]
         [∀ α, Fintype (J α)] [∀ α, DecidableEq (J α)] [∀ α, Nonempty (J α)]
         (κA κA' : Type) [Fintype κA] [DecidableEq κA] [Fintype κA'] [DecidableEq κA']
-        (scale : ℕ) (α₀ : Λ) {j₀ j₁ : J α₀} (hne : j₀ ≠ j₁),
+        (scale : ℕ), 1 ≤ scale → ∀ (α₀ : Λ) {j₀ j₁ : J α₀} (hne : j₀ ≠ j₁),
       let B := drainWitnessOp I J α₀ j₀ j₁
       let A₂ := localSubalgebra I J ⊔ StarAlgebra.adjoin ℂ ({B} : Set _)
       let Ψ := commutantPinchChannel I J
@@ -268,8 +291,10 @@ theorem l3_commutant_blindness_and_widening :
       localSubalgebra I J ≤ A₂ ∧
       B ∈ A₂ ∧
       Ψ.val.kraus ⟨α₀, j₀⟩ ∉ StarSubalgebra.centralizer ℂ (A₂ : Set _) ∧
-      (widenedLocalComponent I J κA scale B safeState).emitAlarm (Ψ.val.applyDensity ρ, 0)
-        ((widenedLocalComponent I J κA scale B safeState).drawInt (Ψ.val.applyDensity ρ, 0)) = true) := by
+      (widenedLocalComponent I J κA scale B safeState).emitAlarm (ρ, 0)
+        ((widenedLocalComponent I J κA scale B safeState).drawInt (ρ, 0)) = false ∧
+      (widenedLocalComponent I J κA scale B safeState).emitAlarm (safeState, 0)
+        ((widenedLocalComponent I J κA scale B safeState).drawInt (safeState, 0)) = true) := by
   refine ⟨?_, ?_⟩
   · intro Λ _ _ I J _ _ _ _ _ _ κA _ _ HA hHA α₀ j₀ j₁ hne
     obtain ⟨B, ρ, Ψ, hHerm, hMem, hNotCtr, hPres, _, _, _, hB1, hB0⟩ :=
@@ -281,10 +306,80 @@ theorem l3_commutant_blindness_and_widening :
       rw [hB0, hB1] at hRe
       norm_num at hRe
     exact ⟨B, ρ, Ψ, hHerm, hMem, hNotCtr, hDiff, hPres HA hHA⟩
-  · intro Λ _ _ I J _ _ _ _ _ _ κA κA' _ _ _ _ scale α₀ j₀ j₁ hne
+  · intro Λ _ _ I J _ _ _ _ _ _ κA κA' _ _ _ _ scale hScale α₀ j₀ j₁ hne
     have hW := (widening_subalgebra_heals_blindness I J κA κA' scale 0 α₀ hne).2
-    dsimp only at hW ⊢
-    exact ⟨hW.1, hW.2.1, hW.2.2.2.1, hW.2.2.2.2.1⟩
+    have hB1 : (drainWitnessOp I J α₀ j₀ j₁ * (drainWitnessState I J α₀ hne).mat).trace.re = 1 := by
+      let i₀ := Classical.arbitrary (I α₀)
+      have hne_p : (⟨α₀, (i₀, j₀)⟩ : SectorIdx I J) ≠ ⟨α₀, (i₀, j₁)⟩ := by
+        intro h
+        have hp := eq_of_heq (Sigma.mk.injEq _ _ _ _ |>.mp h).2
+        exact hne (congrArg Prod.snd hp)
+      have htr : (drainWitnessOp I J α₀ j₀ j₁ * (drainWitnessState I J α₀ hne).mat).trace = 1 := by
+        rw [drainWitnessState, DensityState.pure_mul_trace]
+        simp only [dotProduct, Matrix.mulVec]
+        have hsplit : ∀ f : SectorIdx I J → ℂ,
+            (∀ p, p ≠ ⟨α₀, (i₀, j₀)⟩ → p ≠ ⟨α₀, (i₀, j₁)⟩ → f p = 0) →
+            ∑ p : SectorIdx I J, f p = f ⟨α₀, (i₀, j₀)⟩ + f ⟨α₀, (i₀, j₁)⟩ := by
+          intro f hf
+          rw [← Finset.add_sum_erase Finset.univ f (Finset.mem_univ ⟨α₀, (i₀, j₀)⟩)]
+          have hp1 : (⟨α₀, (i₀, j₁)⟩ : SectorIdx I J) ∈
+              Finset.univ.erase ⟨α₀, (i₀, j₀)⟩ :=
+            Finset.mem_erase.mpr ⟨hne_p.symm, Finset.mem_univ _⟩
+          rw [← Finset.add_sum_erase _ f hp1]
+          have hz : ∑ p ∈ (Finset.univ.erase ⟨α₀, (i₀, j₀)⟩).erase ⟨α₀, (i₀, j₁)⟩, f p = 0 := by
+            refine Finset.sum_eq_zero fun p hp => ?_
+            exact hf p (Finset.mem_erase.mp (Finset.mem_erase.mp hp).2).1 (Finset.mem_erase.mp hp).1
+          rw [hz, add_zero]
+        have houter : (∑ p : SectorIdx I J,
+            star (if p = ⟨α₀, (i₀, j₀)⟩ ∨ p = ⟨α₀, (i₀, j₁)⟩
+              then ((1 / Real.sqrt 2 : ℝ) : ℂ) else 0) *
+              ∑ q : SectorIdx I J, drainWitnessOp I J α₀ j₀ j₁ p q *
+                (if q = ⟨α₀, (i₀, j₀)⟩ ∨ q = ⟨α₀, (i₀, j₁)⟩
+                  then ((1 / Real.sqrt 2 : ℝ) : ℂ) else 0)) =
+            ((1 / Real.sqrt 2 : ℝ) : ℂ) * ((1 / Real.sqrt 2 : ℝ) : ℂ) +
+              ((1 / Real.sqrt 2 : ℝ) : ℂ) * ((1 / Real.sqrt 2 : ℝ) : ℂ) := by
+          rw [hsplit]
+          · have hinner0 : (∑ q : SectorIdx I J, drainWitnessOp I J α₀ j₀ j₁ ⟨α₀, (i₀, j₀)⟩ q *
+                (if q = ⟨α₀, (i₀, j₀)⟩ ∨ q = ⟨α₀, (i₀, j₁)⟩
+                  then ((1 / Real.sqrt 2 : ℝ) : ℂ) else 0)) =
+                ((1 / Real.sqrt 2 : ℝ) : ℂ) := by
+              rw [hsplit]
+              · simp [drainWitnessOp, commutantElem_apply_same, hne, hne.symm]
+              · intro q hq0 hq1; simp [hq0, hq1]
+            have hinner1 : (∑ q : SectorIdx I J, drainWitnessOp I J α₀ j₀ j₁ ⟨α₀, (i₀, j₁)⟩ q *
+                (if q = ⟨α₀, (i₀, j₀)⟩ ∨ q = ⟨α₀, (i₀, j₁)⟩
+                  then ((1 / Real.sqrt 2 : ℝ) : ℂ) else 0)) =
+                ((1 / Real.sqrt 2 : ℝ) : ℂ) := by
+              rw [hsplit]
+              · simp [drainWitnessOp, commutantElem_apply_same, hne, hne.symm]
+              · intro q hq0 hq1; simp [hq0, hq1]
+            simp only [true_or, or_true, ↓reduceIte, Complex.star_def, Complex.conj_ofReal]
+            rw [hinner0, hinner1]
+          · intro p hp0 hp1; simp [hp0, hp1]
+        change (∑ p : SectorIdx I J,
+            star (if p = ⟨α₀, (i₀, j₀)⟩ ∨ p = ⟨α₀, (i₀, j₁)⟩
+              then ((1 / Real.sqrt 2 : ℝ) : ℂ) else 0) *
+              ∑ q : SectorIdx I J, drainWitnessOp I J α₀ j₀ j₁ p q *
+                (if q = ⟨α₀, (i₀, j₀)⟩ ∨ q = ⟨α₀, (i₀, j₁)⟩
+                  then ((1 / Real.sqrt 2 : ℝ) : ℂ) else 0)) = 1
+        rw [houter, ← Complex.ofReal_mul, one_div_mul_one_div, Real.mul_self_sqrt (by norm_num)]
+        norm_num
+      rw [htr]; simp
+    dsimp only at hW hB1 ⊢
+    have hHealthy : (widenedLocalComponent I J κA scale (drainWitnessOp I J α₀ j₀ j₁)
+        ((commutantPinchChannel I J).val.applyDensity (drainWitnessState I J α₀ hne))).emitAlarm
+        (drainWitnessState I J α₀ hne, 0)
+        ((widenedLocalComponent I J κA scale (drainWitnessOp I J α₀ j₀ j₁)
+          ((commutantPinchChannel I J).val.applyDensity (drainWitnessState I J α₀ hne))).drawInt
+          (drainWitnessState I J α₀ hne, 0)) = false := by
+      simp only [widenedLocalComponent]
+      change decide (Nat.floor ((scale : ℝ) *
+          |(drainWitnessOp I J α₀ j₀ j₁ * (drainWitnessState I J α₀ hne).mat).trace.re|) = 0) =
+        false
+      rw [hB1]
+      norm_num
+      exact Nat.ne_of_gt (Nat.lt_of_lt_of_le Nat.zero_lt_one hScale)
+    exact ⟨hW.1, hW.2.1, hW.2.2.2.1, hHealthy, hW.2.2.2.2.1⟩
 
 /-! ## Section 5: Exact `L3 → L2` Classical Commutative Recovery -/
 

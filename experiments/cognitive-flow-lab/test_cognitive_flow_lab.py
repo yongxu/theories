@@ -19,6 +19,7 @@ class TestCognitiveFlowLab(unittest.TestCase):
         user_prefix = "/" + "Users/"
         self.assertNotIn(user_prefix, Path(__file__).read_text(encoding="utf-8"))
         self.assertNotIn(user_prefix, (HERE / "run_cognitive_flow_lab.py").read_text(encoding="utf-8"))
+        self.assertNotIn(user_prefix, (HERE / "prospective_runtime_controller.py").read_text(encoding="utf-8"))
 
     def test_cf1_orthogonality_and_sensitization(self) -> None:
         cf1 = lab.run_cf1_inner_ecology()
@@ -72,6 +73,51 @@ class TestCognitiveFlowLab(unittest.TestCase):
         self.assertEqual(cf6["calibrated_k2_post_withdrawal_freedom"], 1.0)
         self.assertEqual(cf6["unguarded_parasitic_coreg_survival"], 0.0)
         self.assertEqual(cf6["strict_non_drain_gated_coreg_survival"], 1.0)
+
+    def test_cf7_skill_compilation_and_ossification(self) -> None:
+        cf7 = lab.run_cf7_skill_compilation_and_ossification()
+        self.assertEqual(cf7["uncompiled_deliberation_survival"], 0.0)
+        self.assertEqual(cf7["ossified_compiled_survival"], 0.0)
+        self.assertEqual(cf7["tripwire_compiled_survival"], 1.0)
+        self.assertEqual(cf7["over_outlay_compile_verdict"], "DEFEATED_COMPILE_OUTLAY_WALL")
+
+    def test_cf8_guardian_free_mutual_coregulation(self) -> None:
+        cf8 = lab.run_cf8_guardian_free_mutual_coregulation()
+        self.assertEqual(cf8["echo_chamber_aligned_blindness_freedom"], 0.0)
+        self.assertEqual(cf8["unscaffolded_complementary_joint_freedom"], 0.0)
+        self.assertEqual(cf8["bootstrapped_complementary_joint_freedom"], 1.0)
+
+    def test_cf9_delayed_trajectory_and_lr_sandwich(self) -> None:
+        cf9 = lab.run_cf9_delayed_trajectory_and_lr_sandwich()
+        self.assertEqual(cf9["one_step_residual_delayed_trap_survival"], 0.0)
+        self.assertEqual(cf9["two_step_trajectory_delayed_trap_survival"], 1.0)
+        self.assertEqual(cf9["tight_reserve_two_step_probe_survival"], 0.0)
+        self.assertLess(cf9["tiny_lr_0_01_mlp_survival"], 0.50)
+        self.assertGreaterEqual(cf9["interior_lr_1_60_mlp_survival"], 0.85)
+        self.assertLess(cf9["oversized_lr_14_0_mlp_survival"], 0.50)
+
+    def test_cf10_prospective_sqlite_wal_and_ast_controller(self) -> None:
+        cf10 = lab.run_cf10_prospective_sqlite_ast_controller()
+        self.assertEqual(cf10["unpaused_groove_survival"], 0.0)
+        self.assertEqual(cf10["flat_majority_3verifier_survival"], 0.0)
+        self.assertEqual(cf10["monoculture_twin_verifier_survival"], 0.0)
+        self.assertGreaterEqual(cf10["complementary_cognitive_controller_survival"], 0.90)
+        self.assertEqual(cf10["complementary_controller_corrupt_commits"], 0)
+        self.assertGreaterEqual(cf10["complementary_controller_mean_fast_hits"], 3.0)
+        self.assertLess(cf10["excess_diameter_5hop_survival"], 0.30)
+        self.assertEqual(cf10["excess_diameter_5hop_verdict"], "DEFEATED_DIAMETER_LAG_WALL")
+
+    def test_cf11_imagination_delusion_and_option_synthesis(self) -> None:
+        cf11 = lab.run_cf11_imagination_delusion_and_option_synthesis()
+        self.assertEqual(cf11["myopic_no_imagination_survival"], 0.0)
+        self.assertEqual(cf11["delusional_unanchored_dreamer_survival"], 0.0)
+        self.assertEqual(cf11["over_horizon_h6_dreamer_survival"], 0.0)
+        self.assertEqual(cf11["over_horizon_h6_verdict"], "DEFEATED_HALLUCINATION_HORIZON_WALL")
+        self.assertEqual(cf11["anchored_bounded_imagination_survival"], 1.0)
+        self.assertEqual(cf11["fixed_primitive_menu_perfect_obs_survival"], 0.0)
+        self.assertEqual(cf11["synthesized_macro_option_survival"], 1.0)
+        self.assertEqual(cf11["depleted_valley_option_survival"], 0.0)
+        self.assertEqual(cf11["depleted_valley_option_verdict"], "DEFEATED_VALLEY_HEADROOM_WALL")
 
     def test_full_suite_deterministic_reproducibility(self) -> None:
         r1 = lab.run_all()

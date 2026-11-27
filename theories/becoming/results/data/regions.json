@@ -3090,6 +3090,11 @@
       "region": "knowing",
       "base": "periphery",
       "note": "GenerativeViability CognitiveFlow & CognitiveBridges (#21): 0-axiom L1 inner ecology, calibrated inhibitory hold, concept synthesis, co-regulation, and L2/L3 bridges"
+    },
+    "scale-irreducibility-hierarchy": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "ScaleIrreducibility (#22): 0-authored-axiom L1 contextual anti-ranking (k >= 2), constructive k -> k+1 scale-lift hierarchy, greedy oOpt drain blockage, (m+1)^k & bits(m+1) capacity across L1-L3, and Periodic Table"
     }
   },
   "modules": {
@@ -5437,6 +5442,7 @@
       "region": "knowing",
       "base": "periphery",
       "note": "v4.30.0-rc2 periphery #21 (L1-L3 constructive core): 0-axiom Core open viability-refinement cone, L2 ContinuousFEPBridge, and L3 DynamicSubalgebraBoundary"
-    }
+    },
+    "ScaleIrreducibility": "knowing"
   }
 }

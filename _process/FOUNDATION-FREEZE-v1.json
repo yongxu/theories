@@ -5,7 +5,7 @@
   "authorship": "AI-written",
   "created_utc": "2026-11-25",
   "baseline_commit": "772ee41b0",
-  "core_receipt_utc": "20261127T155643.471411Z",
+  "core_receipt_utc": "20261127T123436.147575Z",
   "paths": {
     "charter_markdown": "_process/FOUNDATION-FREEZE-v1.md",
     "core_verification": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
@@ -155,17 +155,17 @@
           "GenerativeCore"
         ],
         "producer_script": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/check_becoming.py",
-        "expected_core_receipt_utc": "20261127T155643.471411Z"
+        "expected_core_receipt_utc": "20261127T123436.147575Z"
       },
       "tier_b": {
-        "expected_entries": 21,
+        "expected_entries": 22,
         "max_stale_entries": 0,
-        "expected_mathlib_entries": 19,
+        "expected_mathlib_entries": 20,
         "expected_non_mathlib_entries": 2,
         "require_unified_toolchain": true,
         "expected_layers": {
           "L0-universal": 1,
-          "L1-L3-constructive": 1,
+          "L1-L3-constructive": 2,
           "L2-continuous": 9,
           "L3-operator": 1,
           "bridges-domain": 7,
@@ -185,7 +185,8 @@
           "experiments/hard-unknowns/test_endogenous_discovery_tampers.py",
           "tools/research/tests/test_universal_kernel_tampers.py",
           "experiments/hard-unknowns/test_evaluative_independence_tampers.py",
-          "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/test_generative_viability_tampers.py"
+          "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/test_generative_viability_tampers.py",
+          "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/test_scale_irreducibility_tampers.py"
         ]
       }
     },

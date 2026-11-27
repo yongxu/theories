@@ -1683,10 +1683,10 @@ theorem causal_cone_metaethical_firewall {Pos F D : Type} (p : Pos) (f : F)
      ¬ Unrestricted (bounded (Pos := Clearing.Formation) downstreamExcludedRegion)) ∧
     (Clearing.valuation.Held ∧ ¬ Clearing.valuation.Significant) ∧
     ¬ (∀ (d' : D) (sig : Pos → Nat → F → Prop), Law d' → Unrestricted sig) := by
-  have hAdm := ScopeDynamics.scopeLaw_admits_rival Law hHolds
-    (fun (_ : Clearing.Formation) (_ : Nat) (_ : ConeSite) => True)
+  have hAdm := dynamicsLaw_admits_rival hHolds
     (region := downstreamExcludedRegion) ⟨.clearer, .downstream, fun h => h⟩
-  have hNotEnt := ScopeDynamics.scopeLaw_cannot_entail_unrestricted Law p f hHolds
+  have hNotEnt : ¬ (∀ (d' : D) (sig : Pos → Nat → F → Prop), Law d' → Unrestricted sig) :=
+    fun entails => dynamicsLaw_not_entails (fun d' hd sig => entails d' sig hd) p f hHolds
   exact ⟨⟨hAdm.2.1, hAdm.2.2⟩,
     ⟨Clearing.center_not_derived.1, Clearing.center_not_derived.2.2.2.2.2.2.1⟩,
     hNotEnt⟩

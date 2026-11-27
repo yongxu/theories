@@ -74,17 +74,10 @@ theorem sumPortDraws_append {α : Type} (f : α → Nat) :
       (Nat.add_assoc (f a) (sumPortDraws (b :: rest) f) (sumPortDraws ys f)).symm
 
 theorem distNat_add_le (a b c d : Nat) : distNat (a + c) (b + d) ≤ distNat a b + distNat c d :=
-  Nat.le_trans
-    (Nat.add_le_add (sub_add_le_add_sub_nat a b c d) (sub_add_le_add_sub_nat b a d c))
-    (Nat.le_of_eq (Nat.add_add_add_comm (a - b) (c - d) (b - a) (d - c)))
+  Becoming.distNat_add_le a b c d
 
-theorem distNat_sub_le (a b c d : Nat) : distNat (a - c) (b - d) ≤ distNat a b + distNat c d := by
-  have h1 := sub_sub_le_add_sub_nat a b c d
-  have h2 := sub_sub_le_add_sub_nat b a d c
-  refine Nat.le_trans (Nat.add_le_add h1 h2) (Nat.le_of_eq ?_)
-  calc ((a - b) + (d - c)) + ((b - a) + (c - d))
-      = ((a - b) + (b - a)) + ((d - c) + (c - d)) := Nat.add_add_add_comm _ _ _ _
-    _ = distNat a b + distNat c d := congrArg (distNat a b + ·) (Nat.add_comm _ _)
+theorem distNat_sub_le (a b c d : Nat) : distNat (a - c) (b - d) ≤ distNat a b + distNat c d :=
+  Becoming.distNat_sub_le a b c d
 
 theorem const_add_sub (c a b : Nat) : (c + a) - (c + b) = a - b := by
   induction c with
@@ -458,10 +451,6 @@ def ofOpenState {S Ext : Type} (st : (Ext → Nat) × S) : (Ext → Nat) × (Σ 
 
 def toOpenState {S Ext : Type} (st : (Ext → Nat) × (Σ _ : Unit, S)) : (Ext → Nat) × S :=
   (st.1, st.2.2)
-
-theorem ofOpenState_toOpenState {S Ext : Type} :
-    ∀ st : (Ext → Nat) × (Σ _ : Unit, S), ofOpenState (toOpenState st) = st
-  | (_, ⟨(), _⟩) => rfl
 
 theorem ofOpenComponent_closedStep_eq {S Obs Dist Int Ext Env : Type}
     (C : OpenComposition.OpenComponent S Obs Dist Int Ext)
@@ -2302,10 +2291,6 @@ theorem unanchoredOrbit_succ_selfBlind (t : Nat) :
     rw [ih, Pace.paced_succ]
     rfl
 
-theorem sbDist_eq_unit (m : SBMode) (d : sbDist m) :
-    d = (match m with | .base => () | .selfBlind => () | .selfWiden => ()) := by
-  cases m <;> cases d <;> rfl
-
 theorem unanchoredOrbit_step_x (t : Nat) :
     (unanchoredOrbit (t + 1)).1 () =
       (unanchoredOrbit t).1 () - 2 + G_sb () (fun _ => (unanchoredOrbit t).1 () - 2) := by
@@ -3034,8 +3019,6 @@ def w₀ : Reconfiguration.Managed :=
 
 def slack : Nat := 11
 def candidate : Reconfiguration.Arrangement := Reconfiguration.repaired4
-
-theorem candidate_load_eq : Reconfiguration.responseLoad candidate 0 = slack := rfl
 
 def reqA : PolyReconfigProposal SideMode sideS :=
   ⟨Transactions.request, true, 1, 0, candidate, ⟨.active, ()⟩⟩

@@ -450,8 +450,6 @@ def wideSub : SubstratePool where
   x₀ := 9
   fromNothing := gEx_fromNothing
 
-theorem narrowSub_zero : narrowSub.level 0 = 9 := rfl
-theorem narrowSub_one : narrowSub.level 1 = 5 := rfl
 theorem narrowSub_two_plus : ∀ t, narrowSub.level (t + 2) = 0
   | 0 => rfl
   | t + 1 => by
@@ -554,8 +552,6 @@ def linGen : SelectionTerm.Generations LineageNode where
       | .m1 => []
     | _ + 1 => []
   amount _ _ := 1
-
-theorem linGen_one : linGen.family 1 = [.m1] := rfl
 
 theorem lin_balances : linFlow.Balances linWeb := fun t c => by
   cases t with
@@ -1417,7 +1413,6 @@ theorem witnessGateOpen_iff : ∀ t,
          (Withholding.Chain.step (Withholding.Chain.here PoolGateNode.cert) GateWaits.certToDef)
          (Nat.succ_le_succ (Nat.zero_le t)))⟩
 
-theorem witness_substrate_zero : recSubstrate gEx 12 5 2 witnessGateOpen 0 = 12 := rfl
 theorem witness_substrate_succ :
     ∀ t, recSubstrate gEx 12 5 2 witnessGateOpen (t + 1) = 9
   | 0 => rfl

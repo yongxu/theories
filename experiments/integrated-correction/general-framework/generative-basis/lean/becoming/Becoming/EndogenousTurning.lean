@@ -1755,10 +1755,6 @@ def lateModel : ServiceTaskModel TurnPolicy where
   upkeep_lt := by decide
   ext_viable_at_full := by decide
 
-theorem timelyModel_B_task : timelyModel.B_task = 22 := rfl
-
-theorem lateModel_B_task : lateModel.B_task = 8 := rfl
-
 def timelySys : EndogenousSystem (Bool × Nat) Nat :=
   EndogenousSystem.ofServiceTask timelyModel wGivingCap 20
 
@@ -2129,8 +2125,6 @@ def upgradedModel : ServiceTaskModel TurningWitness.TurnPolicy where
   demand_lt := by decide
   upkeep_lt := by decide
   ext_viable_at_full := by decide
-
-theorem upgradedModel_B_task : upgradedModel.B_task = 23 := rfl
 
 def leftPartner := taskPartnerComponent TurningWitness.timelyModel 20
 

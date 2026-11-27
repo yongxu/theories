@@ -4,16 +4,16 @@
 
 ---
 
-## Architecture & Verified Counts (`82` Theorems / `125` Declarations)
+## Architecture & Verified Counts (`102` Theorems / `150` Declarations)
 
 | Layer | Module | Theorems | Declarations | Axiom Policy |
 |---|---|---|---|---|
-| **L1** | [`ScaleIrreducibility/Core.lean`](ScaleIrreducibility/Core.lean) | `56` | `90` | `0` axioms (`with_axioms={}`) |
+| **L1** | [`ScaleIrreducibility/Core.lean`](ScaleIrreducibility/Core.lean) | `76` | `115` | `0` authored axioms (`8` compiler `*.mk.injEq` lemmas on `propext`) |
 | **L2** | [`ScaleIrreducibility/ContinuousMargin.lean`](ScaleIrreducibility/ContinuousMargin.lean) | `14` | `21` | Mathlib standard (`Classical.choice`, `Quot.sound`, `propext`), `0` `sorryAx` |
 | **L3** | [`ScaleIrreducibility/OperatorBoundary.lean`](ScaleIrreducibility/OperatorBoundary.lean) | `11` | `13` | Mathlib standard (`Classical.choice`, `Quot.sound`, `propext`), `0` `sorryAx` |
 | **L1–L3** | [`ScaleIrreducibility/PeriodicTable.lean`](ScaleIrreducibility/PeriodicTable.lean) | `1` | `1` | Mathlib standard (`Classical.choice`, `Quot.sound`, `propext`), `0` `sorryAx` |
 
-Zero compiler warnings, zero `sorry`/`admit`/`axiom`/`native_decide`/`private`/`lemma`/`class`/unnamed `instance`, and zero forbidden market words (`cost`, `price`, `pay`, `spend`, `profit`, `fee`, `budget`) in declaration names.
+Root re-export: [`ScaleIrreducibility.lean`](ScaleIrreducibility.lean) (`0` declarations, kernel-audited). Zero compiler warnings, zero `sorry`/`admit`/`axiom`/`native_decide`/`private`/`lemma`/`class`/unnamed `instance`, and zero forbidden market words (`check_becoming.MARKET_WORDS`) in declaration or environment constant names. Canonical verification receipt: [`scale-irreducibility-verification.json`](scale-irreducibility-verification.json).
 
 ---
 
@@ -24,9 +24,9 @@ Earlier critiques established exact boundaries where naïve claims fail:
 - Identical components *can* rescue each other when pooling conserved resources (`symmetric_harvest_pooling_rescues`).
 - Static convex randomization *can* improve worst-case survival from `0` to `1 / 2` (`convex_mixture_hedges_half_and_capped`, `quantum_mixed_state_hedges_half_and_capped`), yet hits a hard `≤ 1 / 2 < 1` ceiling without context coupling.
 
-The sharper unified law holds across all three substrates:
+The sharper unified law holds across all three substrates (stated with exact theorem premises):
 
-> **A fixed family of causal, resource-accounted mechanisms constructively generates new sustainable capabilities as assembly depth grows (`k → k + 1`); those generated capabilities create realizable continuation tests that defeat every fixed total ranking and force a provably growing minimum interface capacity `(m + 1)^k → (m + 1)^(k+1)` (`k * bits (m + 1) → (k + 1) * bits (m + 1)` bits even within `ε < 1 / 2` continuous reconstruction, matching Type I edge-mode algebra dimension `(m + 1)^k → (m + 1)^(k+1)`)—while greedy `Optimum.Room` optimization on scale-`k` yield drains the startup reserve needed for scale `k + 1`.**
+> **A fixed family of causal, resource-accounted mechanisms constructively generates new sustainable capabilities as assembly depth grows (`k → k + 1`); for every `k ≥ 2`, realizable `CatalyticRateLive` continuation tests defeat every fixed total preorder (`catalyticRate_anti_ranking`), and in the `m`-capped rate family (`∀ i < k, u[i] ≤ m`), they force a provably growing minimum interface capacity `(m + 1)^k → (m + 1)^(k+1)` (`k * bits (m + 1) → (k + 1) * bits (m + 1)` bits even under `ε < 1 / 2` continuous reconstruction), alongside a Type I edge-mode center jump from `Fin ((m + 1)^k)` to `Fin ((m + 1)^(k+1))` sectors and selective healthy/drained alarm restoration under local widening (`OperatorBoundary`). Meanwhile, `Optimum.Room` optimization of greedy scale-`k` export `oOpt` leaves `oOpt true = 0`—forcing a static `k + 1` blockage at `separator k` (`greedy_scale_k_drain_blocks_lift`), whereas any headroom-preserving allocation `1 ≤ oAlt true` satisfies `CatalyticRateLive` there (leaving eligible headroom as an open design requirement).**
 
 ---
 
@@ -36,16 +36,22 @@ Master synthesis theorem: `Becoming.ScaleIrreducibility.PeriodicTable.scale_irre
 
 | Regime | What Holds / Changes | Verified Theorems |
 |---|---|---|
-| **I. Universal Across `L1`, `L2`, `L3`** | Contextual anti-ranking (`monotone_scalar_collapse`, `l2_probabilistic_anti_ranking`, `quantum_noncommuting_anti_ranking`); exact & `ε < 1/2` metric interface bounds `(m+1)^k` and `k * bits(m+1)`; constructive scale-lift `k → k+1` (`generated_context_hierarchy_strict`); greedy `Optimum.Room` drain blocks lift (`greedy_scale_k_drain_blocks_lift`); `not_entails` firewall (`scaleIrreducibility_not_entails`) | `Core`, `ContinuousMargin`, `OperatorBoundary`, `PeriodicTable` |
+| **I. Universal Across `L1`, `L2`, `L3`** | Contextual anti-ranking (`monotone_scalar_collapse`, `catalyticRate_anti_ranking` for `k ≥ 2`, `l2_probabilistic_anti_ranking`, `quantum_noncommuting_anti_ranking`); exact & `ε < 1/2` metric interface bounds `(m+1)^k` and `k * bits(m+1)` on `m`-capped profiles (`clampWord`); constructive scale-lift `k → k+1` (`generated_context_hierarchy_strict`); static `greedy_scale_k_drain_blocks_lift` obstruction (`oOpt true = 0` vs `1 ≤ oAlt true`); `not_entails` firewall (`scaleIrreducibility_not_entails`) | `Core`, `ContinuousMargin`, `OperatorBoundary`, `PeriodicTable` |
 | **II. `L1 → L2` Continuous & Probabilistic Shifts** | Deterministic `0` vs. convex hedge `1/2` capped at `≤ 1/2 < 1` (`convex_mixture_hedges_half_and_capped`); `tvDist = 0` at scale `k` concealing `tvDist = 1` split at `k+1` (`scale_k_zero_tv_hides_scale_k1_split`); Dobrushin iterated risk transfer (`scale_lift_dobrushin_viability_transfer`) | `ContinuousMargin` |
-| **III. `L2 → L3` Non-Commutative Operator Breaks** | Incompatible `(Z, X)` breaks joint POVM & causes Lüders disturbance (`l3_simultaneous_readout_break`); Bell `|Φ+⟩`/`|Φ-⟩` match identically under local marginals + `Z ⊗ Z` classical joint distribution (`localAndBasisSummary`) yet defeat every `ε < 1` local+basis summary on `X ⊗ X` (`l3_local_and_basis_summary_fails`) and violate CHSH `≤ 2` at `2√2` (`l3_entangled_scale_lift_strict_separation`); Type I center dimension jumps `(m+1)^k → (m+1)^(k+1)` while `A` stays blind to `A'` drains until subalgebra widening heals blindness (`l3_subalgebra_center_scale_jump`, `l3_commutant_blindness_and_widening`) | `OperatorBoundary` |
+| **III. `L2 → L3` Non-Commutative Operator Breaks** | Incompatible `(Z, X)` breaks joint POVM & causes Lüders disturbance (`l3_simultaneous_readout_break`); Bell `|Φ+⟩`/`|Φ-⟩` match identically under local marginals + `Z ⊗ Z` classical joint distribution (`localAndBasisSummary`) yet defeat every `ε < 1` local+basis summary on `X ⊗ X` (`l3_local_and_basis_summary_fails`), and `bellPhiPlus` violates CHSH `≤ 2` at `2√2` while forbidding separability (`l3_entangled_scale_lift_strict_separation`); Type I center dimension jumps `(m+1)^k → (m+1)^(k+1)` across `Fin 2` sector algebras (`l3_subalgebra_center_scale_jump`) while `A` stays blind to `A'` drains until subalgebra widening (`1 ≤ scale`) heals blindness with `emitAlarm = false` on healthy `ρ` vs `emitAlarm = true` on drained `safeState` (`l3_commutant_blindness_and_widening`—note `L3` proves sector-dimension separation and local widening contrast, not a cross-depth catalytic lifting functor) | `OperatorBoundary` |
 | **IV. Exact Downward Recovery** | At `ε = 0`, `ApproxSummary (indMargin live) q 0 ↔ ExactSummary live q` recovers `L1`; diagonal `L3` states recover `traceDist = tvDist` and CHSH `≤ 2`, and `I = J = Unit` collapses `A = A'` (`l3_commutative_recovers_l2`) | `ContinuousMargin`, `OperatorBoundary` |
 
 ---
 
 ## Replay & Verification (`14/14` Negative Tampers)
 
-Replay (strictly local, zero edits to existing repository files; verifies `Core` via `scratch_build.py`, compiles and axiom-audits `ContinuousMargin`, `OperatorBoundary`, and `PeriodicTable`, rejects tampers `T1`–`T14` across all 4 files, and cleans all temporary `.olean` / `.build` artifacts):
+Canonical from-source Tier-B verifier + kernel audit + 14 negative tampers (all builds in isolated temporary directories; writes `scale-irreducibility-verification.json` & retained logs under `scale-irreducibility-checks/`):
+
+```sh
+python3 -B -O experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/check_scale_irreducibility.py --with-tampers
+```
+
+Standalone tamper suite (strictly zero receipt writes or `.build` mutation):
 
 ```sh
 python3 -B -O experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/test_scale_irreducibility_tampers.py

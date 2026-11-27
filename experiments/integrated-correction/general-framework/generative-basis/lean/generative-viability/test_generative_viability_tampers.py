@@ -628,6 +628,48 @@ class TestCognitiveFlowAndBridges(unittest.TestCase):
         res = self._compile_mutated_cog(self.cog_source.replace(old, new, 1))
         self.assertNotEqual(res.returncode, 0, "Dropping K-step crossing must fail autonomous post-withdrawal freedom")
 
+    def test_tamper_drop_tripwire_balance_from_skill_compilation_fails(self) -> None:
+        old = "(hTripwireBal : compiledUpkeep + tripwireUpkeep ≤ renewal)"
+        new = "(_hTripwireBal : True)"
+        self.assertEqual(self.cog_source.count(old), 1)
+        res = self._compile_mutated_cog(self.cog_source.replace(old, new, 1))
+        self.assertNotEqual(res.returncode, 0, "Dropping tripwire balance must fail arbitrary-horizon shift survival")
+
+    def test_tamper_drop_peer_uncaptured_from_mutual_coregulation_fails(self) -> None:
+        old = "(hB1Free : κc * xB1.carrier < κo * xB1.other)"
+        new = "(_hB1Free : True)"
+        self.assertEqual(self.cog_source.count(old), 1)
+        res = self._compile_mutated_cog(self.cog_source.replace(old, new, 1))
+        self.assertNotEqual(res.returncode, 0, "Dropping peer uncaptured margin must fail mutual bootstrap unlock")
+
+    def test_tamper_drop_traj_divergence_from_multi_step_synthesis_fails(self) -> None:
+        old = "(hTrajDiv : trajectorySignature P O₀ word x₁ ≠ trajectorySignature P O₀ word x₂)"
+        new = "(_hTrajDiv : True)"
+        self.assertEqual(self.cog_source.count(old), 1)
+        res = self._compile_mutated_cog(self.cog_source.replace(old, new, 1))
+        self.assertNotEqual(res.returncode, 0, "Dropping k-step trajectory divergence must fail multi-step synthesis")
+
+    def test_tamper_drop_edge_from_network_wisdom_propagation_fails(self) -> None:
+        old = "(hEdge : u ∈ adj v)"
+        new = "(_hEdge : True)"
+        self.assertEqual(self.cog_source.count(old), 1)
+        res = self._compile_mutated_cog(self.cog_source.replace(old, new, 1))
+        self.assertNotEqual(res.returncode, 0, "Dropping graph trust edge must fail multi-hop network unlock")
+
+    def test_tamper_drop_model_error_from_imagination_transfer_fails(self) -> None:
+        old = "(hModelErr : ModelErrorOnPlan P Phat εDraw εRen plan x)"
+        new = "(_hModelErr : True)"
+        self.assertEqual(self.cog_source.count(old), 1)
+        res = self._compile_mutated_cog(self.cog_source.replace(old, new, 1))
+        self.assertNotEqual(res.returncode, 0, "Dropping ModelErrorOnPlan must fail offline imagination transfer")
+
+    def test_tamper_drop_macro_renewal_from_option_synthesis_fails(self) -> None:
+        old = "(hMacroRenew : ∀ r : Nat, r₀ ≤ r → r ≤ planFinalReserve P ω x₀ r)"
+        new = "(_hMacroRenew : True)"
+        self.assertEqual(self.cog_source.count(old), 1)
+        res = self._compile_mutated_cog(self.cog_source.replace(old, new, 1))
+        self.assertNotEqual(res.returncode, 0, "Dropping macro-option renewal must fail option Viability.Kernel")
+
 
 if __name__ == "__main__":
     unittest.main()

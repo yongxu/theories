@@ -48288,6 +48288,73 @@
     ]
   },
   {
+    "id": "scale-irreducibility-hierarchy",
+    "name": {
+      "en": "Scale irreducibility, contextual anti-ranking (k >= 2), and constructive recursive scale-lift hierarchy across L1-L3"
+    },
+    "family": "B",
+    "mechanism": {
+      "en": "Unifies causal cross-supply catalytic chains with constructive k -> k+1 capability lifts (generated_context_hierarchy_strict), proving total preorder collapse for k >= 2 (catalyticRate_anti_ranking), sharp m-capped (m+1)^k / k*bits(m+1) capacity jumps (including continuous epsilon < 1/2 reconstruction in L2 and Type I sector center dimension jumps in L3), static Optimum.Room scale-0 drain blockage (greedy_scale_k_drain_blocks_lift), bilateral withdrawal cascades, symmetric pooling rescue, and the 4-regime Periodic Table."
+    },
+    "records": [
+      "scale-irreducibility-hierarchy"
+    ],
+    "declarations": [
+      "Becoming.ScaleIrreducibility.generated_context_hierarchy_strict",
+      "Becoming.ScaleIrreducibility.catalyticRate_anti_ranking",
+      "Becoming.ScaleIrreducibility.crossSupply_exact_summary_sharp_bound",
+      "Becoming.ScaleIrreducibility.greedy_scale_k_drain_blocks_lift",
+      "Becoming.ScaleIrreducibility.crossSupply_withdrawal_kills_both",
+      "Becoming.ScaleIrreducibility.symmetric_harvest_pooling_rescues",
+      "Becoming.ScaleIrreducibility.ContinuousMargin.catalytic_hierarchy_approx_card_and_bit_bound",
+      "Becoming.ScaleIrreducibility.ContinuousMargin.scale_lift_dobrushin_viability_transfer",
+      "Becoming.ScaleIrreducibility.OperatorBoundary.l3_entangled_scale_lift_strict_separation",
+      "Becoming.ScaleIrreducibility.OperatorBoundary.l3_subalgebra_center_scale_jump",
+      "Becoming.ScaleIrreducibility.OperatorBoundary.l3_commutant_blindness_and_widening",
+      "Becoming.ScaleIrreducibility.PeriodicTable.scale_irreducibility_periodic_table",
+      "Becoming.ScaleIrreducibility.scaleIrreducibility_not_entails"
+    ],
+    "forbids": {
+      "en": "Claiming rank-preserving reduction at k >= 2, claiming finite (m+1)^k capacity without m-capping, asserting that oOpt = 0 entails eligible headroom oAlt exists dynamically, treating L3 sector-dimension separation as a cross-depth lifting functor, or deriving Unrestricted from dynamics."
+    },
+    "exits": [],
+    "transitions": [],
+    "tests": [],
+    "open": [
+      {
+        "en": "Pre-registered scale-irreducibility-lab (v1.0.0, seeds 6001..6040) supports H3 symmetric pooling rescue (1.000 vs 0.000 withdrawal) while honestly keeping H1, H2 (tight k*mu > S_ext inflow ceiling), and H4 (heavy aliasing + stealth drain wall) DEFEATED at 0.000.",
+        "source": "experiments/scale-irreducibility-lab/RESULTS.md#failures-and-stress-walls-first"
+      }
+    ],
+    "valence": "none asserted",
+    "beyond": {
+      "en": "Tier B #22 constructive core package unifying general scale irreducibility (#1) and recursive scale-lift hierarchy (#2) across L1 zero-authored-axiom Core, L2 Mathlib ContinuousMargin, L3 OperatorBoundary, and PeriodicTable."
+    },
+    "sources": [
+      "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/README.md#what-this-proves-together-uniting-1-and-2"
+    ],
+    "standing_without_record": null,
+    "premises": [
+      {
+        "law": "Becoming.ScaleIrreducibility.generated_context_hierarchy_strict",
+        "takes": [
+          "card-discrete-steps"
+        ]
+      }
+    ],
+    "base": "any type",
+    "hypotheses": [
+      {
+        "record": "scale-irreducibility-hierarchy",
+        "index": 1
+      },
+      {
+        "record": "scale-irreducibility-hierarchy",
+        "index": 2
+      }
+    ]
+  },
+  {
     "id": "evaluative-independence-universal",
     "name": {
       "en": "Universal evaluative independence, coupled value dynamics, and the six-rung scope poset"
@@ -48361,7 +48428,7 @@
     },
     "family": "D",
     "mechanism": {
-      "en": "Separates shared metabolic reserve exhaustion from attentional pinwheel bottlenecks while deriving graded interoceptive salience without panic lock; proves count-sensitized habit hijacks solo focus whereas bounded external co-regulation crosses the threshold and withdraws cleanly into autonomous selection; proves post-hoc narratives crash whereas precision-calibrated inhibitory hold (dHold < dFast, allowance-capped or two-tick confirmed) widens steerable reserve across L1 and L2; and synthesizes behavioral and XOR interaction concepts without pre-wired probe banks alongside L2 FEP/Dobrushin tubes and L3 Luders introspection."
+      "en": "Closes the full material-cognitive cycle (groove -> calibrated hold -> concept birth -> offline imagination vs. delusion & macro-option synthesis -> tripwire-guarded skill compilation) and 2-peer to N-agent network co-regulation across L1, L2, and L3: separates metabolic exhaustion from attentional pinwheel bottlenecks via graded interoceptive triage; proves aligned peer blind spots and undifferentiated majority count-pooling lock onto habit even when wisdom exists on every domain, whereas domain-scoped multi-hop co-regulation propagates uncaptured sensitivity into autonomous freedom within network diameter-headroom bounds; proves bounded-error offline world-model transfer vs. self-consistent hallucination and macro-option synthesis rescuing perfect-observation primitive deadlocks; amortizes slow deliberation into fast compiled skill while preventing post-shift ossification; and synthesizes 1-step, k-step delayed-trajectory, and XOR concepts inside L2 FEP/plasticity/horizon bounds and L3 Luders introspection."
     },
     "records": [
       "material-cognitive-flow-and-metacognition"
@@ -48374,20 +48441,31 @@
       "GenerativeViability.unbounded_salience_panic_vs_graded_triage",
       "GenerativeViability.sensitized_habit_hijacks_attention_and_starves_rival",
       "GenerativeViability.dyadic_coregulation_scaffolds_and_withdraws_cleanly",
+      "GenerativeViability.guardian_free_mutual_coregulation_echo_vs_bootstrap",
+      "GenerativeViability.distributed_wisdom_majority_locks_while_scoped_network_propagates",
       "GenerativeViability.epiphenomenal_narrative_trajectory_equivalence_and_crash",
       "GenerativeViability.direct_flow_steering_viable_iff_headroom",
       "GenerativeViability.inhibitory_hold_strictly_widens_steerable_headroom",
       "GenerativeViability.chronic_false_alarms_exhaust_rescue_headroom",
       "GenerativeViability.calibrated_hold_cap_and_two_tick_confirm_rescue",
+      "GenerativeViability.skill_compilation_amortizes_deliberation_and_tripwire_prevents_ossification",
       "GenerativeViability.inhibitory_hold_joins_heldForReading",
       "GenerativeViability.metacognitive_diagonal_tower_breaches_cone",
       "GenerativeViability.self_sealing_metacog_worsens_burden_and_opens_nothing",
       "GenerativeViability.flow_tension_metacog_births_concept_and_opens_correction",
       "GenerativeViability.endogenous_residual_synthesis_splits_without_probe_bank",
+      "GenerativeViability.multi_step_trajectory_synthesis_resolves_delayed_trap",
       "GenerativeViability.interaction_synthesis_escapes_xor_stall_and_opens_correction",
+      "GenerativeViability.offline_imagination_safe_transfer",
+      "GenerativeViability.imagination_transfer_creative_leap_and_delusion_wall",
+      "GenerativeViability.option_synthesis_certifies_macro_viability_kernel",
+      "GenerativeViability.macro_option_synthesis_rescues_perfect_observation_deadlock",
       "GenerativeViability.cognitiveFlow_evaluative_firewall",
       "GenerativeViability.l2_fep_coarse_blindness_vs_refined_flow_viability",
       "GenerativeViability.l2_stochastic_hold_precision_calibration_iff",
+      "GenerativeViability.l2_plasticity_learning_rate_viability_sandwich",
+      "GenerativeViability.l2_network_propagation_diameter_headroom_iff",
+      "GenerativeViability.l2_imagination_horizon_error_compounding_iff",
       "GenerativeViability.l3_introspection_disturbance_vs_commuting_widening",
       "GenerativeViability.material_cognitive_metacognitive_periodic_table"
     ],

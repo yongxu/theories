@@ -1,0 +1,10 @@
+'UniversalKernel.dpi_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniversalKernel.dpi_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniversalKernel.iterMap_eq_iterate' does not depend on any axioms
+'UniversalKernel.dpi_iter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniversalKernel.contractive_iter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniversalKernel.ContractiveTube.tubeSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniversalKernel.ContractiveTube.toViabilityInvariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniversalKernel.ContractiveTube.toViabilityCertificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniversalKernel.ContractiveTube.certifies_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniversalKernel.metaethical_firewall_universal' does not depend on any axioms

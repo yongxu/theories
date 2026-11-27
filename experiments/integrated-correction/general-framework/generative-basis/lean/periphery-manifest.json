@@ -298,6 +298,20 @@
       "receipt": "generative-viability/generative-viability-verification.json",
       "checker": "generative-viability/check_generative_viability.py",
       "record": "generative-viability-core"
+    },
+    {
+      "module": "ScaleIrreducibility",
+      "region": "knowing",
+      "layer": "L1-L3-constructive",
+      "package": "BecomingConstructive",
+      "role": "scale-irreducibility-hierarchy",
+      "axiom_policy": "standard-mathlib",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": true,
+      "source": "scale-irreducibility/ScaleIrreducibility.lean",
+      "receipt": "scale-irreducibility/scale-irreducibility-verification.json",
+      "checker": "scale-irreducibility/check_scale_irreducibility.py",
+      "record": "scale-irreducibility-hierarchy"
     }
   ]
 }

@@ -897,20 +897,103 @@ def epochClosedGuard (F : EpochFamily Epoch Site Env) (e₀ : Epoch) (st : F.Sta
 def epochInv (F : EpochFamily Epoch Site Env) (st : F.State) : Prop :=
   F.Cert st.2.1 ∧ (F.c st.2.1).K st.2.2 ∧ F.Headroom st.2.1 st.2.2 st.1
 
-/-- **Certificate of the current-floor guard**, with or without the anchor clause. -/
-theorem epochInv_certificate (F : EpochFamily Epoch Site Env)
+/-- Remaining substrate reserve after an upgrade's switchover draw `switchDraw e e' site`. -/
+def switchoverReserve {Epoch Site : Type} (switchDraw : Epoch → Epoch → Site → Nat)
+    (e e' : Epoch) (x : Site → Nat) (site : Site) : Nat :=
+  x site - switchDraw e e' site
+
+/-- **The switchover handoff gate** for a non-atomic upgrade `(x, e, p) → (x', e', p')` where
+`x' = switchoverReserve switchDraw e e' x` (reduces definitionally to `EpochHandoffGate` at
+`switchDraw = 0`). -/
+structure SwitchoverHandoffGate (F : EpochFamily Epoch Site Env)
+    (AllowUpgrade : Epoch → Epoch → Prop) (switchDraw : Epoch → Epoch → Site → Nat)
+    (anchored : Bool) (x : Site → Nat) (e e' : Epoch) (p' : Σ m, F.S e' m) : Prop where
+  allow : AllowUpgrade e e'
+  anchor : anchored = true → F.AnchorStep e e'
+  cert : F.Cert e'
+  total : F.Total e'
+  in_K : (F.c e').K p'
+  headroom_after : F.Headroom e' p' (switchoverReserve switchDraw e e' x)
+
+/-- Steps of the epoch process with non-atomic switchover reserve draw. -/
+inductive SwitchoverEpochStep (F : EpochFamily Epoch Site Env)
+    (AllowUpgrade : Epoch → Epoch → Prop) (switchDraw : Epoch → Epoch → Site → Nat)
+    (anchored : Bool) : F.State → EpochAct F → F.State → Prop where
+  | intra (x : Site → Nat) (e : Epoch) (m : F.Mode e) (s : F.S e m) (env : Env) (d : F.Dist e m)
+      (adm : F.jointAdm e env) (tol : ∀ ob, (F.c e).tol m ob d) :
+      SwitchoverEpochStep F AllowUpgrade switchDraw anchored (x, ⟨e, ⟨m, s⟩⟩) (.intra env e m d)
+        ((polyClosedStep (F.C e) (F.route e) (F.obs e) (F.channel e) F.G F.envDraw
+            (x, ⟨m, s⟩) (env, d)).1,
+         ⟨e, (polyClosedStep (F.C e) (F.route e) (F.obs e) (F.channel e) F.G F.envDraw
+            (x, ⟨m, s⟩) (env, d)).2⟩)
+  | upgrade (x : Site → Nat) (e : Epoch) (p : Σ m, F.S e m) (e' : Epoch) (p' : Σ m, F.S e' m)
+      (gate : SwitchoverHandoffGate F AllowUpgrade switchDraw anchored x e e' p') :
+      SwitchoverEpochStep F AllowUpgrade switchDraw anchored (x, ⟨e, p⟩) (.upgrade e' p')
+        (switchoverReserve switchDraw e e' x, ⟨e', p'⟩)
+
+/-- The switchover epoch process; `anchored = false` drops only the gate's anchor clause. -/
+def switchoverEpochProcess (F : EpochFamily Epoch Site Env)
+    (AllowUpgrade : Epoch → Epoch → Prop) (switchDraw : Epoch → Epoch → Site → Nat)
+    (anchored : Bool) : Process F.State (EpochAct F) where
+  step := SwitchoverEpochStep F AllowUpgrade switchDraw anchored
+
+/-- The anchored switchover epoch process. -/
+abbrev switchoverClosedProcess (F : EpochFamily Epoch Site Env)
+    (AllowUpgrade : Epoch → Epoch → Prop) (switchDraw : Epoch → Epoch → Site → Nat) :=
+  switchoverEpochProcess F AllowUpgrade switchDraw true
+
+/-- **Exact gate reduction at zero switchover draw.** -/
+theorem zeroSwitchDraw_gate_iff_epochHandoffGate (F : EpochFamily Epoch Site Env)
+    (AllowUpgrade : Epoch → Epoch → Prop) (anchored : Bool) (x : Site → Nat)
+    (e e' : Epoch) (p' : Σ m, F.S e' m) :
+    SwitchoverHandoffGate F AllowUpgrade (fun _ _ _ => 0) anchored x e e' p' ↔
+      EpochHandoffGate F AllowUpgrade anchored x e e' p' :=
+  ⟨fun g => ⟨g.allow, g.anchor, g.cert, g.total, g.in_K, g.headroom_after⟩,
+   fun g => ⟨g.allow, g.anchor, g.cert, g.total, g.in_K, g.headroom⟩⟩
+
+/-- **Exact step reduction at zero switchover draw.** -/
+theorem zeroSwitchDraw_step_iff_epochStep (F : EpochFamily Epoch Site Env)
     (AllowUpgrade : Epoch → Epoch → Prop) (anchored : Bool)
+    (st : F.State) (act : EpochAct F) (st' : F.State) :
+    (switchoverEpochProcess F AllowUpgrade (fun _ _ _ => 0) anchored).step st act st' ↔
+      (epochProcess F AllowUpgrade anchored).step st act st' := by
+  refine ⟨fun hstep => ?_, fun hstep => ?_⟩
+  · cases hstep with
+    | intra x e m s env d adm tol => exact EpochStep.intra x e m s env d adm tol
+    | upgrade x e p e' p' gate =>
+      exact EpochStep.upgrade x e p e' p'
+        ((zeroSwitchDraw_gate_iff_epochHandoffGate F AllowUpgrade anchored x e e' p').mp gate)
+  · cases hstep with
+    | intra x e m s env d adm tol => exact SwitchoverEpochStep.intra x e m s env d adm tol
+    | upgrade x e p e' p' gate =>
+      exact SwitchoverEpochStep.upgrade x e p e' p'
+        ((zeroSwitchDraw_gate_iff_epochHandoffGate F AllowUpgrade anchored x e e' p').mpr gate)
+
+theorem reach_zeroSwitchDraw_of_epoch (F : EpochFamily Epoch Site Env)
+    (AllowUpgrade : Epoch → Epoch → Prop) (anchored : Bool) {s₀ s₁ : F.State}
+    (hreach : Reach (epochProcess F AllowUpgrade anchored) s₀ s₁) :
+    Reach (switchoverEpochProcess F AllowUpgrade (fun _ _ _ => 0) anchored) s₀ s₁ := by
+  obtain ⟨as, htr⟩ := hreach
+  refine ⟨as, ?_⟩
+  induction htr with
+  | nil s => exact .nil s
+  | cons h _ ih =>
+    exact .cons ((zeroSwitchDraw_step_iff_epochStep F AllowUpgrade anchored _ _ _).mpr h) ih
+
+/-- **Proved-Once Switchover Certificate (`switchoverInv_certificate`):**
+Certifies the current-floor guard under arbitrary `switchDraw`, with or without the anchor clause. -/
+theorem switchoverInv_certificate (F : EpochFamily Epoch Site Env)
+    (AllowUpgrade : Epoch → Epoch → Prop) (switchDraw : Epoch → Epoch → Site → Nat)
+    (anchored : Bool)
     (G_rises : ∀ site, RegimeMargin.Coupled.Indexed.Rises RegimeMargin.Drawn.whole (F.G site)) :
-    Viability.Certificate (epochProcess F AllowUpgrade anchored) (epochCurrentGuard F)
-      (epochInv F) := by
+    Viability.Certificate (switchoverEpochProcess F AllowUpgrade switchDraw anchored)
+      (epochCurrentGuard F) (epochInv F) := by
   refine ⟨?_, ?_⟩
-  · intro st hInv
-    obtain ⟨x, ⟨e, p⟩⟩ := st
-    obtain ⟨_, hK, hMargin⟩ := hInv
-    exact ⟨effCrit_le_of_margin hMargin, (F.c e).cert.within p hK⟩
+  · intro st ⟨_, hK, hMargin⟩
+    exact ⟨effCrit_le_of_margin hMargin, (F.c st.2.1).cert.within st.2.2 hK⟩
   · intro st act st' hstep hInv
     cases hstep with
-    | upgrade x e p e' p' gate => exact ⟨gate.cert, gate.in_K, gate.headroom⟩
+    | upgrade _ _ _ _ _ gate => exact ⟨gate.cert, gate.in_K, gate.headroom_after⟩
     | intra x e m s env d envOk tolOk =>
       obtain ⟨hCert, hK, hMargin⟩ := hInv
       let o := F.obs e m x
@@ -930,14 +1013,13 @@ theorem epochInv_certificate (F : EpochFamily Epoch Site Env)
         (Nat.le_trans ((F.c e).eta_bound p' hK') (hCert.lag_bound p'.1 p'.2 hK'))
         hCert.post_viable hCert.warn_margin hMargin site hs ?_
       intro below
-      have hWarn : (F.c e).warnObs m o := hCert.obs_detects m s x site hK hs below
-      have hEmit : (F.C e).emitAlarm m s o = true := (F.c e).emits_on_warn m s o hK hWarn
-      have hLoad : (F.C e).silenceLoad ⟨m, s⟩ ≤ F.maxSilenceEnv e :=
-        Nat.le_trans wS.2.2.1 (hCert.silence_bound m s hK)
+      have hEmit : (F.C e).emitAlarm m s o = true :=
+        (F.c e).emits_on_warn m s o hK (hCert.obs_detects m s x site hK hs below)
       have alTrue : al = true := by
         show F.channel e ((F.C e).emitAlarm m s o) ((F.C e).silenceLoad ⟨m, s⟩) env = true
         rw [hEmit]
-        exact hCert.channel_fires ((F.C e).silenceLoad ⟨m, s⟩) env envOk hLoad
+        exact hCert.channel_fires ((F.C e).silenceLoad ⟨m, s⟩) env envOk
+          (Nat.le_trans wS.2.2.1 (hCert.silence_bound m s hK))
       refine ⟨fun h0 => ?_, fun pos => ?_⟩
       · have hEta0' : (F.c e).eta p' = 0 := by
           show (F.c e).eta ((F.C e).next ⟨m, s⟩ (o, al) d) = 0
@@ -954,32 +1036,120 @@ theorem epochInv_certificate (F : EpochFamily Epoch Site Env)
         rw [alTrue]
         exact (F.c e).eta_alarm_step m s o d (tolOk (o, true)) hK pos
 
-/-- **Anchored certificate.** With the anchor clause, the invariant also keeps
-`AnchorStep e₀ e`, and so the original floor. -/
-theorem epochChain_certificate (F : EpochFamily Epoch Site Env)
-    (AllowUpgrade : Epoch → Epoch → Prop) (e₀ : Epoch)
+/-- **Anchored switchover certificate.** Keeps `epochClosedGuard F e₀` and `AnchorStep e₀ e`. -/
+theorem switchoverChain_certificate (F : EpochFamily Epoch Site Env)
+    (AllowUpgrade : Epoch → Epoch → Prop) (switchDraw : Epoch → Epoch → Site → Nat)
+    (e₀ : Epoch)
     (G_rises : ∀ site, RegimeMargin.Coupled.Indexed.Rises RegimeMargin.Drawn.whole (F.G site)) :
-    Viability.Certificate (epochClosedProcess F AllowUpgrade) (epochClosedGuard F e₀)
-      (fun st => epochInv F st ∧ F.AnchorStep e₀ st.2.1) := by
-  have core := epochInv_certificate F AllowUpgrade true G_rises
+    Viability.Certificate (switchoverClosedProcess F AllowUpgrade switchDraw)
+      (epochClosedGuard F e₀) (fun st => epochInv F st ∧ F.AnchorStep e₀ st.2.1) := by
+  have core := switchoverInv_certificate F AllowUpgrade switchDraw true G_rises
   refine ⟨fun st ⟨hInv, hAnch⟩ => ?_, fun st act st' hstep ⟨hInv, hAnch⟩ => ?_⟩
   · have hCur := core.within st hInv
     exact ⟨fun site => Nat.le_trans (hAnch.crit_le site) (hCur.1 site), hCur⟩
   · refine ⟨core.closed st act st' hstep hInv, ?_⟩
     cases hstep with
     | intra => exact hAnch
-    | upgrade x e p e' p' gate => exact EpochFamily.AnchorStep.trans hAnch (gate.anchor rfl)
+    | upgrade _ _ _ _ _ gate => exact EpochFamily.AnchorStep.trans hAnch (gate.anchor rfl)
 
-/-- **Epoch-chain viability (`_on_K`).** From a certified epoch `e₀`, a state `p₀` in its `K` and
-lag margin at `x₀`, no run of the anchored process leaves the original floor, the current floor
-or the current runtime guard, through any upgrades `AllowUpgrade` permits, in any order. -/
+/-- **Switchover epoch-chain viability (`_on_K`).** -/
+theorem switchoverChain_viability_kernel_on_K (F : EpochFamily Epoch Site Env)
+    (AllowUpgrade : Epoch → Epoch → Prop) (switchDraw : Epoch → Epoch → Site → Nat)
+    (e₀ : Epoch) (p₀ : Σ m, F.S e₀ m) (x₀ : Site → Nat)
+    (G_rises : ∀ site, RegimeMargin.Coupled.Indexed.Rises RegimeMargin.Drawn.whole (F.G site))
+    (cert₀ : F.Cert e₀) (in_K₀ : (F.c e₀).K p₀) (margin₀ : F.Headroom e₀ p₀ x₀) :
+    Viability.Kernel (switchoverClosedProcess F AllowUpgrade switchDraw)
+      (epochClosedGuard F e₀) (x₀, ⟨e₀, p₀⟩) :=
+  (switchoverChain_certificate F AllowUpgrade switchDraw e₀ G_rises).kernel
+    ⟨⟨cert₀, in_K₀, margin₀⟩, EpochFamily.AnchorStep.refl F e₀⟩
+
+/-- **Switchover epoch-chain viability** from the initial state of `e₀`. -/
+theorem switchoverChain_viability_kernel (F : EpochFamily Epoch Site Env)
+    (AllowUpgrade : Epoch → Epoch → Prop) (switchDraw : Epoch → Epoch → Site → Nat)
+    (e₀ : Epoch) (x₀ : Site → Nat)
+    (G_rises : ∀ site, RegimeMargin.Coupled.Indexed.Rises RegimeMargin.Drawn.whole (F.G site))
+    (cert₀ : F.Cert e₀) (margin₀ : F.Headroom e₀ (F.init e₀) x₀) :
+    Viability.Kernel (switchoverClosedProcess F AllowUpgrade switchDraw)
+      (epochClosedGuard F e₀) (x₀, ⟨e₀, F.init e₀⟩) :=
+  switchoverChain_viability_kernel_on_K F AllowUpgrade switchDraw e₀ (F.init e₀) x₀ G_rises
+    cert₀ (F.c e₀).init_in margin₀
+
+/-- **The anchor is never weakened** under switchover reserve draws. -/
+theorem switchoverChain_anchor_never_weakened (F : EpochFamily Epoch Site Env)
+    (AllowUpgrade : Epoch → Epoch → Prop) (switchDraw : Epoch → Epoch → Site → Nat)
+    (e₀ : Epoch) (p₀ : Σ m, F.S e₀ m) (x₀ : Site → Nat)
+    (G_rises : ∀ site, RegimeMargin.Coupled.Indexed.Rises RegimeMargin.Drawn.whole (F.G site))
+    (cert₀ : F.Cert e₀) (in_K₀ : (F.c e₀).K p₀) (margin₀ : F.Headroom e₀ p₀ x₀)
+    (st : F.State)
+    (reach : Reach (switchoverClosedProcess F AllowUpgrade switchDraw) (x₀, ⟨e₀, p₀⟩) st) :
+    F.AnchorStep e₀ st.2.1 :=
+  ((switchoverChain_certificate F AllowUpgrade switchDraw e₀ G_rises).closed.reach reach
+    ⟨⟨cert₀, in_K₀, margin₀⟩, EpochFamily.AnchorStep.refl F e₀⟩).2
+
+/-- **No deadlock** under switchover reserve draws, with or without the anchor clause. -/
+theorem switchoverChain_nonDeadlock (F : EpochFamily Epoch Site Env)
+    (AllowUpgrade : Epoch → Epoch → Prop) (switchDraw : Epoch → Epoch → Site → Nat)
+    (anchored : Bool) (e₀ : Epoch) (p₀ : Σ m, F.S e₀ m) (x₀ : Site → Nat)
+    (total₀ : F.Total e₀) (in_K₀ : (F.c e₀).K p₀) (st : F.State)
+    (reach : Reach (switchoverEpochProcess F AllowUpgrade switchDraw anchored) (x₀, ⟨e₀, p₀⟩) st) :
+    ∃ a st', (switchoverEpochProcess F AllowUpgrade switchDraw anchored).step st a st' := by
+  have inv : Invariant (switchoverEpochProcess F AllowUpgrade switchDraw anchored)
+      (fun st : F.State => (F.c st.2.1).K st.2.2 ∧ F.Total st.2.1) := by
+    intro st act st' hstep ⟨hK, hT⟩
+    cases hstep with
+    | upgrade _ _ _ _ _ gate => exact ⟨gate.in_K, gate.total⟩
+    | intra x e m s env d _ tolOk =>
+      exact ⟨(F.c e).cert.closed ⟨m, s⟩ ⟨m, ((F.obs e m x, _), d)⟩ _ ⟨rfl, tolOk _, rfl⟩ hK, hT⟩
+  obtain ⟨hK, hT⟩ := inv.reach reach ⟨in_K₀, total₀⟩
+  obtain ⟨x, ⟨e, ⟨m, s⟩⟩⟩ := st
+  obtain ⟨env, hAdm⟩ := hT.env_nonempty
+  obtain ⟨d, hd⟩ := hT.dist_total ⟨m, s⟩ hK
+  exact ⟨_, _, SwitchoverEpochStep.intra x e m s env d hAdm hd⟩
+
+/-- **Post-switchover margin refusal.** -/
+theorem switchover_gate_rejects_insufficient_margin (F : EpochFamily Epoch Site Env)
+    (AllowUpgrade : Epoch → Epoch → Prop) (switchDraw : Epoch → Epoch → Site → Nat)
+    (anchored : Bool) {x : Site → Nat} {e e' : Epoch}
+    {p : Σ m, F.S e m} {p' : Σ m, F.S e' m} {st' : F.State} {site : Site}
+    (inScope : F.scope e' site = true)
+    (below : switchoverReserve switchDraw e e' x site <
+      F.x_crit e' site + (F.c e').eta p' * (F.sitePreCap e' site + F.envCap e' site)) :
+    ¬ (switchoverEpochProcess F AllowUpgrade switchDraw anchored).step
+      (x, ⟨e, p⟩) (.upgrade e' p') st' := by
+  intro hstep
+  cases hstep with
+  | upgrade _ _ _ _ _ gate =>
+    exact Nat.not_le_of_gt below (gate.headroom_after site inScope)
+
+/-- **Certificate of the current-floor guard** (`switchDraw = 0` specialization of `switchoverInv_certificate`). -/
+theorem epochInv_certificate (F : EpochFamily Epoch Site Env)
+    (AllowUpgrade : Epoch → Epoch → Prop) (anchored : Bool)
+    (G_rises : ∀ site, RegimeMargin.Coupled.Indexed.Rises RegimeMargin.Drawn.whole (F.G site)) :
+    Viability.Certificate (epochProcess F AllowUpgrade anchored) (epochCurrentGuard F)
+      (epochInv F) :=
+  let cSw := switchoverInv_certificate F AllowUpgrade (fun _ _ _ => 0) anchored G_rises
+  ⟨cSw.within, fun st act st' hstep =>
+    cSw.closed st act st' ((zeroSwitchDraw_step_iff_epochStep F AllowUpgrade anchored st act st').mpr hstep)⟩
+
+/-- **Anchored certificate** (`switchDraw = 0` specialization of `switchoverChain_certificate`). -/
+theorem epochChain_certificate (F : EpochFamily Epoch Site Env)
+    (AllowUpgrade : Epoch → Epoch → Prop) (e₀ : Epoch)
+    (G_rises : ∀ site, RegimeMargin.Coupled.Indexed.Rises RegimeMargin.Drawn.whole (F.G site)) :
+    Viability.Certificate (epochClosedProcess F AllowUpgrade) (epochClosedGuard F e₀)
+      (fun st => epochInv F st ∧ F.AnchorStep e₀ st.2.1) :=
+  let cSw := switchoverChain_certificate F AllowUpgrade (fun _ _ _ => 0) e₀ G_rises
+  ⟨cSw.within, fun st act st' hstep =>
+    cSw.closed st act st' ((zeroSwitchDraw_step_iff_epochStep F AllowUpgrade true st act st').mpr hstep)⟩
+
+/-- **Epoch-chain viability (`_on_K`)** (`switchDraw = 0` corollary of `switchoverChain_viability_kernel_on_K`). -/
 theorem epochChain_viability_kernel_on_K (F : EpochFamily Epoch Site Env)
     (AllowUpgrade : Epoch → Epoch → Prop) (e₀ : Epoch) (p₀ : Σ m, F.S e₀ m) (x₀ : Site → Nat)
     (G_rises : ∀ site, RegimeMargin.Coupled.Indexed.Rises RegimeMargin.Drawn.whole (F.G site))
     (cert₀ : F.Cert e₀) (in_K₀ : (F.c e₀).K p₀) (margin₀ : F.Headroom e₀ p₀ x₀) :
     Viability.Kernel (epochClosedProcess F AllowUpgrade) (epochClosedGuard F e₀) (x₀, ⟨e₀, p₀⟩) :=
-  (epochChain_certificate F AllowUpgrade e₀ G_rises).kernel
-    ⟨⟨cert₀, in_K₀, margin₀⟩, EpochFamily.AnchorStep.refl F e₀⟩
+  fun st hreach =>
+    switchoverChain_viability_kernel_on_K F AllowUpgrade (fun _ _ _ => 0) e₀ p₀ x₀ G_rises
+      cert₀ in_K₀ margin₀ st (reach_zeroSwitchDraw_of_epoch F AllowUpgrade true hreach)
 
 /-- **Epoch-chain viability** from the initial state of `e₀`. -/
 theorem epochChain_viability_kernel (F : EpochFamily Epoch Site Env)
@@ -991,50 +1161,36 @@ theorem epochChain_viability_kernel (F : EpochFamily Epoch Site Env)
   epochChain_viability_kernel_on_K F AllowUpgrade e₀ (F.init e₀) x₀ G_rises cert₀
     (F.c e₀).init_in margin₀
 
-/-- **The anchor is never weakened.** Every state the anchored process reaches is in an epoch
-related to `e₀` by `AnchorStep`: scope, floors, environment bound and admissible environments of
-`e₀` are all kept. -/
+/-- **The anchor is never weakened** (`switchDraw = 0` corollary of `switchoverChain_anchor_never_weakened`). -/
 theorem epochChain_anchor_never_weakened (F : EpochFamily Epoch Site Env)
     (AllowUpgrade : Epoch → Epoch → Prop) (e₀ : Epoch) (p₀ : Σ m, F.S e₀ m) (x₀ : Site → Nat)
     (G_rises : ∀ site, RegimeMargin.Coupled.Indexed.Rises RegimeMargin.Drawn.whole (F.G site))
     (cert₀ : F.Cert e₀) (in_K₀ : (F.c e₀).K p₀) (margin₀ : F.Headroom e₀ p₀ x₀)
     (st : F.State) (reach : Reach (epochClosedProcess F AllowUpgrade) (x₀, ⟨e₀, p₀⟩) st) :
     F.AnchorStep e₀ st.2.1 :=
-  ((epochChain_certificate F AllowUpgrade e₀ G_rises).closed.reach reach
-    ⟨⟨cert₀, in_K₀, margin₀⟩, EpochFamily.AnchorStep.refl F e₀⟩).2
+  switchoverChain_anchor_never_weakened F AllowUpgrade (fun _ _ _ => 0) e₀ p₀ x₀ G_rises
+    cert₀ in_K₀ margin₀ st (reach_zeroSwitchDraw_of_epoch F AllowUpgrade true reach)
 
-/-- **No deadlock.** From a total epoch `e₀` and `p₀` in its `K`, every reachable state has a
-successor (with or without the anchor clause): the gate admits only total epochs. -/
+/-- **No deadlock** (`switchDraw = 0` corollary of `switchoverChain_nonDeadlock`). -/
 theorem epochChain_nonDeadlock (F : EpochFamily Epoch Site Env)
     (AllowUpgrade : Epoch → Epoch → Prop) (anchored : Bool) (e₀ : Epoch) (p₀ : Σ m, F.S e₀ m)
     (x₀ : Site → Nat) (total₀ : F.Total e₀) (in_K₀ : (F.c e₀).K p₀) (st : F.State)
     (reach : Reach (epochProcess F AllowUpgrade anchored) (x₀, ⟨e₀, p₀⟩) st) :
     ∃ a st', (epochProcess F AllowUpgrade anchored).step st a st' := by
-  have inv : Invariant (epochProcess F AllowUpgrade anchored)
-      (fun st : F.State => (F.c st.2.1).K st.2.2 ∧ F.Total st.2.1) := by
-    intro st act st' hstep ⟨hK, hT⟩
-    cases hstep with
-    | upgrade x e p e' p' gate => exact ⟨gate.in_K, gate.total⟩
-    | intra x e m s env d _ tolOk =>
-      exact ⟨(F.c e).cert.closed ⟨m, s⟩ ⟨m, ((F.obs e m x, _), d)⟩ _ ⟨rfl, tolOk _, rfl⟩ hK, hT⟩
-  obtain ⟨hK, hT⟩ := inv.reach reach ⟨in_K₀, total₀⟩
-  obtain ⟨x, ⟨e, ⟨m, s⟩⟩⟩ := st
-  obtain ⟨env, hAdm⟩ := hT.env_nonempty
-  obtain ⟨d, hd⟩ := hT.dist_total ⟨m, s⟩ hK
-  exact ⟨_, _, EpochStep.intra x e m s env d hAdm hd⟩
+  obtain ⟨a, st', hSw⟩ := switchoverChain_nonDeadlock F AllowUpgrade (fun _ _ _ => 0) anchored
+    e₀ p₀ x₀ total₀ in_K₀ st (reach_zeroSwitchDraw_of_epoch F AllowUpgrade anchored reach)
+  exact ⟨a, st', (zeroSwitchDraw_step_iff_epochStep F AllowUpgrade anchored st a st').mp hSw⟩
 
-/-- **Infeasible entry is refused.** No upgrade to `e'` is a step where the reserve at some site
-in scope of `e'` is already below that site's floor in `e'`. -/
+/-- **Infeasible entry is refused** (`switchDraw = 0` corollary of `switchover_gate_rejects_insufficient_margin`). -/
 theorem gate_rejects_infeasible_entry (F : EpochFamily Epoch Site Env)
     (AllowUpgrade : Epoch → Epoch → Prop) (anchored : Bool) {x : Site → Nat} {e e' : Epoch}
     {p : Σ m, F.S e m} {p' : Σ m, F.S e' m} {st' : F.State} {site : Site}
     (inScope : F.scope e' site = true) (below : x site < F.x_crit e' site) :
-    ¬ (epochProcess F AllowUpgrade anchored).step (x, ⟨e, p⟩) (.upgrade e' p') st' := by
-  intro hstep
-  cases hstep with
-  | upgrade _ _ _ _ _ gate =>
-    exact Nat.not_le_of_gt below
-      (Nat.le_trans (Nat.le_add_right _ _) (gate.headroom site inScope))
+    ¬ (epochProcess F AllowUpgrade anchored).step (x, ⟨e, p⟩) (.upgrade e' p') st' :=
+  fun hstep =>
+    switchover_gate_rejects_insufficient_margin F AllowUpgrade (fun _ _ _ => 0) anchored inScope
+      (Nat.lt_of_lt_of_le below (Nat.le_add_right _ _))
+      ((zeroSwitchDraw_step_iff_epochStep F AllowUpgrade anchored _ _ _).mpr hstep)
 
 /-! ## Part 3: Exact single-epoch reductions and separations -/
 
@@ -2168,194 +2324,7 @@ theorem jointBool_no_local_gate_admits_solo_and_matches_joint_gate
 
 end SimultaneousUpgradeObstruction
 
-/-! ## Part 6: Switchover-time reserve draw and endogenous unmodelled-site discovery -/
-
-/-! ### Part 6a: Non-atomic switchover-time substrate draw (`SwitchoverHandoffGate`) -/
-
-/-- Remaining substrate reserve after an upgrade's switchover draw `switchDraw e e' site`. -/
-def switchoverReserve {Epoch Site : Type} (switchDraw : Epoch → Epoch → Site → Nat)
-    (e e' : Epoch) (x : Site → Nat) (site : Site) : Nat :=
-  x site - switchDraw e e' site
-
-/-- **The switchover handoff gate** for a non-atomic upgrade `(x, e, p) → (x', e', p')` where
-`x' = switchoverReserve switchDraw e e' x`: permitted, anchored when `anchored = true`, the target
-epoch certified and total, `p'` inside `K e'`, and live lag margin for `p'` at the post-switchover
-reserve `switchoverReserve switchDraw e e' x`. -/
-structure SwitchoverHandoffGate (F : EpochFamily Epoch Site Env)
-    (AllowUpgrade : Epoch → Epoch → Prop) (switchDraw : Epoch → Epoch → Site → Nat)
-    (anchored : Bool) (x : Site → Nat) (e e' : Epoch) (p' : Σ m, F.S e' m) : Prop where
-  allow : AllowUpgrade e e'
-  anchor : anchored = true → F.AnchorStep e e'
-  cert : F.Cert e'
-  total : F.Total e'
-  in_K : (F.c e').K p'
-  headroom_after : F.Headroom e' p' (switchoverReserve switchDraw e e' x)
-
-/-- Steps of the epoch process with non-atomic switchover reserve draw. -/
-inductive SwitchoverEpochStep (F : EpochFamily Epoch Site Env)
-    (AllowUpgrade : Epoch → Epoch → Prop) (switchDraw : Epoch → Epoch → Site → Nat)
-    (anchored : Bool) : F.State → EpochAct F → F.State → Prop where
-  | intra (x : Site → Nat) (e : Epoch) (m : F.Mode e) (s : F.S e m) (env : Env) (d : F.Dist e m)
-      (adm : F.jointAdm e env) (tol : ∀ ob, (F.c e).tol m ob d) :
-      SwitchoverEpochStep F AllowUpgrade switchDraw anchored (x, ⟨e, ⟨m, s⟩⟩) (.intra env e m d)
-        ((polyClosedStep (F.C e) (F.route e) (F.obs e) (F.channel e) F.G F.envDraw
-            (x, ⟨m, s⟩) (env, d)).1,
-         ⟨e, (polyClosedStep (F.C e) (F.route e) (F.obs e) (F.channel e) F.G F.envDraw
-            (x, ⟨m, s⟩) (env, d)).2⟩)
-  | upgrade (x : Site → Nat) (e : Epoch) (p : Σ m, F.S e m) (e' : Epoch) (p' : Σ m, F.S e' m)
-      (gate : SwitchoverHandoffGate F AllowUpgrade switchDraw anchored x e e' p') :
-      SwitchoverEpochStep F AllowUpgrade switchDraw anchored (x, ⟨e, p⟩) (.upgrade e' p')
-        (switchoverReserve switchDraw e e' x, ⟨e', p'⟩)
-
-/-- The switchover epoch process; `anchored = false` drops only the gate's anchor clause. -/
-def switchoverEpochProcess (F : EpochFamily Epoch Site Env)
-    (AllowUpgrade : Epoch → Epoch → Prop) (switchDraw : Epoch → Epoch → Site → Nat)
-    (anchored : Bool) : Process F.State (EpochAct F) where
-  step := SwitchoverEpochStep F AllowUpgrade switchDraw anchored
-
-/-- The anchored switchover epoch process. -/
-abbrev switchoverClosedProcess (F : EpochFamily Epoch Site Env)
-    (AllowUpgrade : Epoch → Epoch → Prop) (switchDraw : Epoch → Epoch → Site → Nat) :=
-  switchoverEpochProcess F AllowUpgrade switchDraw true
-
-/-- **Certificate of the current-floor guard under switchover draw**, with or without anchor. -/
-theorem switchoverInv_certificate (F : EpochFamily Epoch Site Env)
-    (AllowUpgrade : Epoch → Epoch → Prop) (switchDraw : Epoch → Epoch → Site → Nat)
-    (anchored : Bool)
-    (G_rises : ∀ site, RegimeMargin.Coupled.Indexed.Rises RegimeMargin.Drawn.whole (F.G site)) :
-    Viability.Certificate (switchoverEpochProcess F AllowUpgrade switchDraw anchored)
-      (epochCurrentGuard F) (epochInv F) := by
-  have core := epochInv_certificate F AllowUpgrade anchored G_rises
-  refine ⟨core.within, fun st act st' hstep hInv => ?_⟩
-  cases hstep with
-  | upgrade x e p e' p' gate => exact ⟨gate.cert, gate.in_K, gate.headroom_after⟩
-  | intra x e m s env d envOk tolOk =>
-    exact core.closed _ _ _ (EpochStep.intra x e m s env d envOk tolOk) hInv
-
-/-- **Anchored switchover certificate.** Keeps `epochClosedGuard F e₀` and `AnchorStep e₀ e`. -/
-theorem switchoverChain_certificate (F : EpochFamily Epoch Site Env)
-    (AllowUpgrade : Epoch → Epoch → Prop) (switchDraw : Epoch → Epoch → Site → Nat)
-    (e₀ : Epoch)
-    (G_rises : ∀ site, RegimeMargin.Coupled.Indexed.Rises RegimeMargin.Drawn.whole (F.G site)) :
-    Viability.Certificate (switchoverClosedProcess F AllowUpgrade switchDraw)
-      (epochClosedGuard F e₀) (fun st => epochInv F st ∧ F.AnchorStep e₀ st.2.1) := by
-  have core := switchoverInv_certificate F AllowUpgrade switchDraw true G_rises
-  refine ⟨fun st ⟨hInv, hAnch⟩ => ?_, fun st act st' hstep ⟨hInv, hAnch⟩ => ?_⟩
-  · have hCur := core.within st hInv
-    exact ⟨fun site => Nat.le_trans (hAnch.crit_le site) (hCur.1 site), hCur⟩
-  · refine ⟨core.closed st act st' hstep hInv, ?_⟩
-    cases hstep with
-    | intra => exact hAnch
-    | upgrade x e p e' p' gate => exact EpochFamily.AnchorStep.trans hAnch (gate.anchor rfl)
-
-/-- **Switchover epoch-chain viability (`_on_K`).** -/
-theorem switchoverChain_viability_kernel_on_K (F : EpochFamily Epoch Site Env)
-    (AllowUpgrade : Epoch → Epoch → Prop) (switchDraw : Epoch → Epoch → Site → Nat)
-    (e₀ : Epoch) (p₀ : Σ m, F.S e₀ m) (x₀ : Site → Nat)
-    (G_rises : ∀ site, RegimeMargin.Coupled.Indexed.Rises RegimeMargin.Drawn.whole (F.G site))
-    (cert₀ : F.Cert e₀) (in_K₀ : (F.c e₀).K p₀) (margin₀ : F.Headroom e₀ p₀ x₀) :
-    Viability.Kernel (switchoverClosedProcess F AllowUpgrade switchDraw)
-      (epochClosedGuard F e₀) (x₀, ⟨e₀, p₀⟩) :=
-  (switchoverChain_certificate F AllowUpgrade switchDraw e₀ G_rises).kernel
-    ⟨⟨cert₀, in_K₀, margin₀⟩, EpochFamily.AnchorStep.refl F e₀⟩
-
-/-- **Switchover epoch-chain viability** from the initial state of `e₀`. -/
-theorem switchoverChain_viability_kernel (F : EpochFamily Epoch Site Env)
-    (AllowUpgrade : Epoch → Epoch → Prop) (switchDraw : Epoch → Epoch → Site → Nat)
-    (e₀ : Epoch) (x₀ : Site → Nat)
-    (G_rises : ∀ site, RegimeMargin.Coupled.Indexed.Rises RegimeMargin.Drawn.whole (F.G site))
-    (cert₀ : F.Cert e₀) (margin₀ : F.Headroom e₀ (F.init e₀) x₀) :
-    Viability.Kernel (switchoverClosedProcess F AllowUpgrade switchDraw)
-      (epochClosedGuard F e₀) (x₀, ⟨e₀, F.init e₀⟩) :=
-  switchoverChain_viability_kernel_on_K F AllowUpgrade switchDraw e₀ (F.init e₀) x₀ G_rises
-    cert₀ (F.c e₀).init_in margin₀
-
-/-- **The anchor is never weakened** under switchover reserve draws. -/
-theorem switchoverChain_anchor_never_weakened (F : EpochFamily Epoch Site Env)
-    (AllowUpgrade : Epoch → Epoch → Prop) (switchDraw : Epoch → Epoch → Site → Nat)
-    (e₀ : Epoch) (p₀ : Σ m, F.S e₀ m) (x₀ : Site → Nat)
-    (G_rises : ∀ site, RegimeMargin.Coupled.Indexed.Rises RegimeMargin.Drawn.whole (F.G site))
-    (cert₀ : F.Cert e₀) (in_K₀ : (F.c e₀).K p₀) (margin₀ : F.Headroom e₀ p₀ x₀)
-    (st : F.State)
-    (reach : Reach (switchoverClosedProcess F AllowUpgrade switchDraw) (x₀, ⟨e₀, p₀⟩) st) :
-    F.AnchorStep e₀ st.2.1 :=
-  ((switchoverChain_certificate F AllowUpgrade switchDraw e₀ G_rises).closed.reach reach
-    ⟨⟨cert₀, in_K₀, margin₀⟩, EpochFamily.AnchorStep.refl F e₀⟩).2
-
-/-- **No deadlock** under switchover reserve draws, with or without the anchor clause. -/
-theorem switchoverChain_nonDeadlock (F : EpochFamily Epoch Site Env)
-    (AllowUpgrade : Epoch → Epoch → Prop) (switchDraw : Epoch → Epoch → Site → Nat)
-    (anchored : Bool) (e₀ : Epoch) (p₀ : Σ m, F.S e₀ m) (x₀ : Site → Nat)
-    (total₀ : F.Total e₀) (in_K₀ : (F.c e₀).K p₀) (st : F.State)
-    (reach : Reach (switchoverEpochProcess F AllowUpgrade switchDraw anchored) (x₀, ⟨e₀, p₀⟩) st) :
-    ∃ a st', (switchoverEpochProcess F AllowUpgrade switchDraw anchored).step st a st' := by
-  have inv : Invariant (switchoverEpochProcess F AllowUpgrade switchDraw anchored)
-      (fun st : F.State => (F.c st.2.1).K st.2.2 ∧ F.Total st.2.1) := by
-    intro st act st' hstep ⟨hK, hT⟩
-    cases hstep with
-    | upgrade x e p e' p' gate => exact ⟨gate.in_K, gate.total⟩
-    | intra x e m s env d _ tolOk =>
-      exact ⟨(F.c e).cert.closed ⟨m, s⟩ ⟨m, ((F.obs e m x, _), d)⟩ _ ⟨rfl, tolOk _, rfl⟩ hK, hT⟩
-  obtain ⟨hK, hT⟩ := inv.reach reach ⟨in_K₀, total₀⟩
-  obtain ⟨x, ⟨e, ⟨m, s⟩⟩⟩ := st
-  obtain ⟨env, hAdm⟩ := hT.env_nonempty
-  obtain ⟨d, hd⟩ := hT.dist_total ⟨m, s⟩ hK
-  exact ⟨_, _, SwitchoverEpochStep.intra x e m s env d hAdm hd⟩
-
-/-- **Post-switchover margin refusal.** No upgrade to `e'` is a step when the post-switchover
-reserve at some in-scope site falls short of `e'`'s floor plus lag margin. -/
-theorem switchover_gate_rejects_insufficient_margin (F : EpochFamily Epoch Site Env)
-    (AllowUpgrade : Epoch → Epoch → Prop) (switchDraw : Epoch → Epoch → Site → Nat)
-    (anchored : Bool) {x : Site → Nat} {e e' : Epoch}
-    {p : Σ m, F.S e m} {p' : Σ m, F.S e' m} {st' : F.State} {site : Site}
-    (inScope : F.scope e' site = true)
-    (below : switchoverReserve switchDraw e e' x site <
-      F.x_crit e' site + (F.c e').eta p' * (F.sitePreCap e' site + F.envCap e' site)) :
-    ¬ (switchoverEpochProcess F AllowUpgrade switchDraw anchored).step
-      (x, ⟨e, p⟩) (.upgrade e' p') st' := by
-  intro hstep
-  cases hstep with
-  | upgrade _ _ _ _ _ gate =>
-    exact Nat.not_le_of_gt below (gate.headroom_after site inScope)
-
-/-- **Exact gate reduction at zero switchover draw.** -/
-theorem zeroSwitchDraw_gate_iff_epochHandoffGate (F : EpochFamily Epoch Site Env)
-    (AllowUpgrade : Epoch → Epoch → Prop) (anchored : Bool) (x : Site → Nat)
-    (e e' : Epoch) (p' : Σ m, F.S e' m) :
-    SwitchoverHandoffGate F AllowUpgrade (fun _ _ _ => 0) anchored x e e' p' ↔
-      EpochHandoffGate F AllowUpgrade anchored x e e' p' :=
-  ⟨fun g =>
-    { allow := g.allow
-      anchor := g.anchor
-      cert := g.cert
-      total := g.total
-      in_K := g.in_K
-      headroom := g.headroom_after },
-   fun g =>
-    { allow := g.allow
-      anchor := g.anchor
-      cert := g.cert
-      total := g.total
-      in_K := g.in_K
-      headroom_after := g.headroom }⟩
-
-/-- **Exact step reduction at zero switchover draw.** -/
-theorem zeroSwitchDraw_step_iff_epochStep (F : EpochFamily Epoch Site Env)
-    (AllowUpgrade : Epoch → Epoch → Prop) (anchored : Bool)
-    (st : F.State) (act : EpochAct F) (st' : F.State) :
-    (switchoverEpochProcess F AllowUpgrade (fun _ _ _ => 0) anchored).step st act st' ↔
-      (epochProcess F AllowUpgrade anchored).step st act st' := by
-  refine ⟨fun hstep => ?_, fun hstep => ?_⟩
-  · cases hstep with
-    | intra x e m s env d adm tol => exact EpochStep.intra x e m s env d adm tol
-    | upgrade x e p e' p' gate =>
-      exact EpochStep.upgrade x e p e' p'
-        ((zeroSwitchDraw_gate_iff_epochHandoffGate F AllowUpgrade anchored x e e' p').mp gate)
-  · cases hstep with
-    | intra x e m s env d adm tol => exact SwitchoverEpochStep.intra x e m s env d adm tol
-    | upgrade x e p e' p' gate =>
-      exact SwitchoverEpochStep.upgrade x e p e' p'
-        ((zeroSwitchDraw_gate_iff_epochHandoffGate F AllowUpgrade anchored x e e' p').mpr gate)
+/-! ## Part 6: Switchover-time reserve draw witness and endogenous unmodelled-site discovery -/
 
 namespace SwitchoverDrawWitness
 
@@ -2582,17 +2551,6 @@ theorem xDrain_reach : ∀ t,
       (x₀, ⟨false, ⟨(), (1 : Nat)⟩⟩) (xDrain t, ⟨false, ⟨(), (1 : Nat)⟩⟩)
   | 0 => Reach.refl _ _
   | t + 1 => Reach.trans (xDrain_reach t) (Reach.of_step (xDrain_step t))
-
-theorem xDrain_orbit_values :
-    xDrain 0 .sOld = 7 ∧ xDrain 0 .sNew = 9 ∧
-    xDrain 1 .sOld = 7 ∧ xDrain 1 .sNew = 8 ∧
-    xDrain 2 .sOld = 7 ∧ xDrain 2 .sNew = 7 ∧
-    xDrain 3 .sOld = 7 ∧ xDrain 3 .sNew = 6 ∧
-    xDrain 4 .sOld = 7 ∧ xDrain 4 .sNew = 5 ∧
-    xDrain 5 .sOld = 7 ∧ xDrain 5 .sNew = 4 ∧
-    xDrain 6 .sOld = 7 ∧ xDrain 6 .sNew = 3 ∧
-    xDrain 7 .sOld = 7 ∧ xDrain 7 .sNew = 1 :=
-  ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
 
 /-- Extra scalar state readout (`Site2 → Nat`, outside `family.obs`) with saturation plateau `8`,
 dropping before `crit = 3`. -/

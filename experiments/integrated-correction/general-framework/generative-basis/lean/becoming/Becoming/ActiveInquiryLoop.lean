@@ -1122,8 +1122,6 @@ def xCrit : Unit → Nat := fun _ => 6
 def warnLvl : Unit → Nat := fun _ => 12
 def hSafe (θ : Bool) : Unit → Nat := fun _ => if θ then 3 else 2
 def xStart20 : Unit → Nat := fun _ => 20
-def xStart9 : Unit → Nat := fun _ => 9
-
 theorem probe_identifies_both (θ : Bool) :
     ∀ xs : Nat → Unit → Nat,
       (∀ t, t < spec.horizon → ∀ site, xCrit site ≤ xs t site) →
@@ -2463,14 +2461,6 @@ namespace ThresholdBlindnessWitness
 
 def gThresh (_ : Unit) (e : Unit → Nat) : Nat := if 5 ≤ e () then 1 else 0
 
-theorem gThresh_rises :
-    ∀ site : Unit, RegimeMargin.Coupled.Indexed.Rises RegimeMargin.Drawn.whole (gThresh site) := by
-  intro _ e₁ e₂ hbelow
-  dsimp only [gThresh]
-  cases Nat.decLe 5 (e₁ ()) with
-  | isTrue h => rw [if_pos h, if_pos (Nat.le_trans h (hbelow ()))]; exact Nat.le_refl 1
-  | isFalse h => rw [if_neg h]; exact Nat.zero_le _
-
 theorem gThresh_dep :
     RegimeMargin.Coupled.Indexed.DependsOn RegimeMargin.Drawn.whole gThresh () () := by
   intro e he
@@ -2487,7 +2477,6 @@ def threshContract : OpenComposition.InterfaceContract threshComp 1 :=
 
 def channel (em : Bool) (_ : Nat) (_ : Unit) : Bool := em
 def xCrit : Unit → Nat := fun _ => 4
-def warnSafe : Unit → Nat := fun _ => 10
 def hSafe : Unit → Nat := fun _ => 1
 def xStart : Unit → Nat := fun _ => 11
 
@@ -3188,6 +3177,4 @@ end SparseRelayBreachWitness
 end ActiveInquiryLoop
 
 end Becoming
-
-
 

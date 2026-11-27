@@ -40,23 +40,22 @@ theorem bits_nonneg {x : ℝ} (hx : 1 ≤ x) : 0 ≤ bits x :=
 theorem bits_mono {x y : ℝ} (hx : 0 < x) (hxy : x ≤ y) : bits x ≤ bits y :=
   div_le_div_of_nonneg_right (Real.log_le_log hx hxy) (Real.log_pos (by norm_num)).le
 
-theorem bits_pow {x : ℝ} (_hx : 0 < x) (k : Nat) : bits (x ^ k) = (k : ℝ) * bits x := by
+theorem bits_pow {x : ℝ} (k : Nat) : bits (x ^ k) = (k : ℝ) * bits x := by
   unfold bits
   rw [Real.log_pow, mul_div_assoc]
 
 theorem bits_pos_of_one_lt {x : ℝ} (hx : 1 < x) : 0 < bits x :=
   div_pos (Real.log_pos hx) (Real.log_pos (by norm_num))
 
-/-! ## Section 2: Continuous Approximate Summary & Exact `L2 → L1` Recovery -/
+/-! ## Section 2: Real-Valued Approximate Summary & Exact `L2 → L1` Recovery -/
 
-/-- An `ε`-accurate continuous summary `q : S → Q` reconstructs `margin c s` within `±ε` for all
-contexts `c` and states `s`. -/
+/-- A real-valued `ε`-approximate summary `q : S → Q` reconstructs `margin c s` within `±ε`
+pointwise across contexts `c` and states `s` (no topological continuity hypothesis on `q`). -/
 def ApproxSummary {C S Q : Type*} (margin : C → S → ℝ) (q : S → Q) (ε : ℝ) : Prop :=
   ∃ decode : C → Q → ℝ, ∀ c s, |decode c (q s) - margin c s| ≤ ε
 
 /-- Exact fiber-diameter characterization of `ApproxSummary` (`≤ 2 * ε` oscillation on fibers). -/
-theorem approxSummary_iff_fiber_diameter {C S Q : Type*} (margin : C → S → ℝ) (q : S → Q)
-    {ε : ℝ} (_hε : 0 ≤ ε) :
+theorem approxSummary_iff_fiber_diameter {C S Q : Type*} (margin : C → S → ℝ) (q : S → Q) (ε : ℝ) :
     ApproxSummary margin q ε ↔ ∀ s t, q s = q t → ∀ c, |margin c s - margin c t| ≤ 2 * ε := by
   refine ⟨?_, ?_⟩
   · rintro ⟨decode, hDec⟩ s t hEq c
@@ -119,7 +118,7 @@ noncomputable def indMargin {C S : Type} (live : C → S → Prop) (c : C) (s : 
 `Becoming.ScaleIrreducibility.ExactSummary`. -/
 theorem approxSummary_zero_recovers_exact {C S Q : Type} (live : C → S → Prop) (q : S → Q) :
     ApproxSummary (indMargin live) q 0 ↔ ExactSummary live q := by
-  rw [approxSummary_iff_fiber_diameter (indMargin live) q (le_refl 0), exactSummary_iff_fibers live q]
+  rw [approxSummary_iff_fiber_diameter (indMargin live) q 0, exactSummary_iff_fibers live q]
   refine ⟨?_, ?_⟩
   · intro hZero s t hq c
     have hDiff := hZero s t hq c
@@ -142,13 +141,13 @@ theorem approxSummary_zero_recovers_exact {C S Q : Type} (live : C → S → Pro
 /-- Universal metric packing lower bound: pairwise `(> 2ε)` context separation across a finite
 family forces both cardinality and base-2 bit lower bounds on any `ε`-approximate summary. -/
 theorem approxSummary_card_and_bit_bound {C S Q : Type*} [DecidableEq Q]
-    (margin : C → S → ℝ) (q : S → Q) {ε : ℝ} (hε : 0 ≤ ε)
+    (margin : C → S → ℝ) (q : S → Q) (ε : ℝ)
     (xs : Finset S) (codes : Finset Q)
     (hSep : ∀ s ∈ xs, ∀ t ∈ xs, s ≠ t → ∃ c, 2 * ε < |margin c s - margin c t|)
     (hCover : ∀ s ∈ xs, q s ∈ codes)
     (hApprox : ApproxSummary margin q ε) :
     xs.card ≤ codes.card ∧ (1 ≤ xs.card → bits (xs.card : ℝ) ≤ bits (codes.card : ℝ)) := by
-  have hDiam := (approxSummary_iff_fiber_diameter margin q hε).mp hApprox
+  have hDiam := (approxSummary_iff_fiber_diameter margin q ε).mp hApprox
   have hInj : ∀ s ∈ xs, ∀ t ∈ xs, q s = q t → s = t := by
     intro s hs t ht hq
     by_contra hNe
@@ -167,18 +166,18 @@ theorem nodup_of_distinct {α : Type} : ∀ {xs : List α}, Becoming.Distinct xs
   | [], _ => List.nodup_nil
   | _ :: _, ⟨hFresh, hRest⟩ => List.nodup_cons.mpr ⟨hFresh, nodup_of_distinct hRest⟩
 
-/-- Real-valued catalytic rate test indicator (`1` if live at scale `k` and rate `m`, else `0`). -/
+/-- `{0, 1}` indicator for a scale-`k`, rate-`m` catalytic test (`CatalyticRateLive`). -/
 noncomputable def catalyticRateMargin (k m : Nat) (ctx : (List Nat × Nat) × Nat)
     (u : List Nat) : ℝ :=
   letI := Classical.propDecidable
   if AdmissibleWithin k ctx.1.1 ∧ 1 ≤ ctx.1.2 ∧ ctx.1.2 ≤ k ∧ 0 < ctx.2 ∧ ctx.2 ≤ m ∧
       CatalyticRateLive ctx u then 1 else 0
 
-/-- Quantitative `L2` interface capacity theorem: even approximate continuous reconstruction within
-strictly less than `1 / 2` tolerance over scale-`k` catalytic rate margins requires `(m + 1) ^ k`
-summary codes and `k * bits (m + 1)` bits. -/
-theorem catalytic_hierarchy_approx_card_and_bit_bound (k m : Nat) (_hm : 1 ≤ m)
-    {ε : ℝ} (hε0 : 0 ≤ ε) (hεHalf : ε < 1 / 2)
+/-- Quantitative `L2` interface capacity theorem: even pointwise `ε`-approximate reconstruction
+within `< 1 / 2` over `{0, 1}` scale-`k` catalytic rate indicators requires `(m + 1) ^ k` codes
+and `k * bits (m + 1)` bits. -/
+theorem catalytic_hierarchy_approx_card_and_bit_bound (k m : Nat)
+    {ε : ℝ} (hεHalf : ε < 1 / 2)
     {Q : Type} [DecidableEq Q] (q : List Nat → Q) (codes : Finset Q)
     (hCover : ∀ w, w ∈ allWords k m → q w ∈ codes)
     (hApprox : ApproxSummary (catalyticRateMargin k m) q ε) :
@@ -243,7 +242,7 @@ theorem catalytic_hierarchy_approx_card_and_bit_bound (k m : Nat) (_hm : 1 ≤ m
         refine ⟨ctx, ?_⟩
         rw [abs_sub_comm]
         exact hDist
-  have hBound := approxSummary_card_and_bit_bound (catalyticRateMargin k m) q hε0 xs codes hSep
+  have hBound := approxSummary_card_and_bit_bound (catalyticRateMargin k m) q ε xs codes hSep
     (fun w hw => hCover w (List.mem_toFinset.mp hw)) hApprox
   have hXsPos : 1 ≤ xs.card := by
     rw [hCardXs]
@@ -251,7 +250,7 @@ theorem catalytic_hierarchy_approx_card_and_bit_bound (k m : Nat) (_hm : 1 ≤ m
   refine ⟨hCardXs ▸ hBound.1, ?_⟩
   have hBits := hBound.2 hXsPos
   rw [hCardXs, Nat.cast_pow, Nat.cast_add, Nat.cast_one] at hBits
-  rw [bits_pow (by positivity) k] at hBits
+  rw [bits_pow k] at hBits
   exact hBits
 
 /-- Strict bit jump per scale step `k → k + 1` whenever `1 ≤ m`. -/
@@ -348,36 +347,40 @@ theorem convex_mixture_hedges_half_and_capped :
         rw [min_eq_right hge]
         linarith
 
-/-- Binary observational readout induced by catalytic viability on an assembly `asm`. -/
-noncomputable def catalyticObsDist (asm : List Nat) (u : List Nat) : FinDist Bool :=
-  diracDist (@decide (CatalyticLive asm u) (Classical.propDecidable _))
+/-- Binary observational readout induced by the unified `CatalyticRateLive` test. -/
+noncomputable def catalyticObsDist (ctx : (List Nat × Nat) × Nat) (u : List Nat) : FinDist Bool :=
+  diracDist (@decide (CatalyticRateLive ctx u) (Classical.propDecidable _))
 
-/-- Scale-`k` admissible measurements assign `tvDist = 0` between `leftSystem k` and
+/-- Scale-`k` admissible rate contexts assign `tvDist = 0` between `leftSystem k` and
 `rightSystem k`, while the scale-`(k + 1)` separator `separator k` produces maximal `tvDist = 1`. -/
 theorem scale_k_zero_tv_hides_scale_k1_split (k : Nat) :
-    (∀ asm, AdmissibleWithin k asm →
-      tvDist (catalyticObsDist asm (leftSystem k)) (catalyticObsDist asm (rightSystem k)) = 0) ∧
-    tvDist (catalyticObsDist (separator k) (leftSystem k))
-      (catalyticObsDist (separator k) (rightSystem k)) = 1 := by
+    (∀ ctx, RateContextWithin k ctx →
+      tvDist (catalyticObsDist ctx (leftSystem k)) (catalyticObsDist ctx (rightSystem k)) = 0) ∧
+    tvDist (catalyticObsDist ((separator k, k + 1), 1) (leftSystem k))
+      (catalyticObsDist ((separator k, k + 1), 1) (rightSystem k)) = 1 := by
   have hHier := generated_context_hierarchy_strict k
   refine ⟨?_, ?_⟩
-  · intro asm hAdm
-    have hIff : CatalyticLive asm (leftSystem k) ↔ CatalyticLive asm (rightSystem k) :=
-      hHier.1 asm hAdm
-    have hDecEq : @decide (CatalyticLive asm (leftSystem k)) (Classical.propDecidable _) =
-        @decide (CatalyticLive asm (rightSystem k)) (Classical.propDecidable _) := by
-      by_cases hL : CatalyticLive asm (leftSystem k)
+  · intro ctx hAdm
+    have hIff : CatalyticRateLive ctx (leftSystem k) ↔ CatalyticRateLive ctx (rightSystem k) :=
+      hHier.1 ctx hAdm
+    have hDecEq : @decide (CatalyticRateLive ctx (leftSystem k)) (Classical.propDecidable _) =
+        @decide (CatalyticRateLive ctx (rightSystem k)) (Classical.propDecidable _) := by
+      by_cases hL : CatalyticRateLive ctx (leftSystem k)
       · have hR := hIff.mp hL
         simp [hL, hR]
-      · have hNR : ¬ CatalyticLive asm (rightSystem k) := fun h => hL (hIff.mpr h)
+      · have hNR : ¬ CatalyticRateLive ctx (rightSystem k) := fun h => hL (hIff.mpr h)
         simp [hL, hNR]
     dsimp only [catalyticObsDist]
     rw [hDecEq, tvDist_self]
-  · have hL : CatalyticLive (separator k) (leftSystem k) := hHier.2.2.1
-    have hNR : ¬ CatalyticLive (separator k) (rightSystem k) := hHier.2.2.2
-    have hDecL : @decide (CatalyticLive (separator k) (leftSystem k)) (Classical.propDecidable _) = true := by
+  · have hL : CatalyticRateLive ((separator k, k + 1), 1) (leftSystem k) := hHier.2.2.1
+    have hNR : ¬ CatalyticRateLive ((separator k, k + 1), 1) (rightSystem k) := hHier.2.2.2
+    have hDecL :
+        @decide (CatalyticRateLive ((separator k, k + 1), 1) (leftSystem k))
+          (Classical.propDecidable _) = true := by
       simp [hL]
-    have hDecR : @decide (CatalyticLive (separator k) (rightSystem k)) (Classical.propDecidable _) = false := by
+    have hDecR :
+        @decide (CatalyticRateLive ((separator k, k + 1), 1) (rightSystem k))
+          (Classical.propDecidable _) = false := by
       simp [hNR]
     dsimp only [catalyticObsDist]
     rw [hDecL, hDecR, tvDist_diracDist_eq]

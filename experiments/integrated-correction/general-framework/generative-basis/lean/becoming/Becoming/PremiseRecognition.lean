@@ -1,7 +1,5 @@
-import Becoming.Prelude
 import Becoming.CoreHelpers
 import Becoming.MultiScaleViability
-import Becoming.PolyComposition
 import Becoming.Undecided
 import Becoming.OplaxHistory
 import Becoming.Clearing
@@ -75,12 +73,12 @@ theorem distNat_le_iff (a b d : Nat) : distNat a b ≤ d ↔ a ≤ b + d ∧ b �
 theorem distNat_add_le_of_le {a₁ a₂ b₁ b₂ da db : Nat}
     (ha : distNat a₁ a₂ ≤ da) (hb : distNat b₁ b₂ ≤ db) :
     distNat (a₁ + b₁) (a₂ + b₂) ≤ da + db :=
-  Nat.le_trans (PolyComposition.distNat_add_le a₁ a₂ b₁ b₂) (Nat.add_le_add ha hb)
+  Nat.le_trans (Becoming.distNat_add_le a₁ a₂ b₁ b₂) (Nat.add_le_add ha hb)
 
 theorem distNat_sub_le_of_le {a₁ a₂ b₁ b₂ da db : Nat}
     (ha : distNat a₁ a₂ ≤ da) (hb : distNat b₁ b₂ ≤ db) :
     distNat (a₁ - b₁) (a₂ - b₂) ≤ da + db :=
-  Nat.le_trans (PolyComposition.distNat_sub_le a₁ a₂ b₁ b₂) (Nat.add_le_add ha hb)
+  Nat.le_trans (Becoming.distNat_sub_le a₁ a₂ b₁ b₂) (Nat.add_le_add ha hb)
 
 theorem distNat_mul_left_le (c : Nat) {a b d : Nat} (h : distNat a b ≤ d) :
     distNat (c * a) (c * b) ≤ c * d := by

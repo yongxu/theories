@@ -118,8 +118,8 @@ this module states what holds under the condition.
   has significance it holds (`Web.significance_undetermined`, which evaluates these two constant
   significances). A statement reading only the dynamics (`ReadsOnlyDynamics`: its truth does not
   change with the significance) holds of a dynamics with every significance alike, so it excludes
-  no rival (`ReadsOnlyDynamics.admits_rival`), and where there is a standpoint and a formation none
-  entails the continuation condition (`ReadsOnlyDynamics.not_entails`). That every law stated on
+  no rival (`ReadsOnlyDynamics.admits_rival`), and where there is a standpoint and a formation no
+  satisfiable such statement entails the continuation condition (`ReadsOnlyDynamics.not_entails`). That every law stated on
   `World`, `Web` or `Flow` reads only the dynamics is a fact about the representation, since
   significance is not a field of them (`readsOnlyDynamics_of` states what that gives), not a
   theorem here. This does not show that the continuation condition is needed.
@@ -311,7 +311,8 @@ theorem dynamicsLaw_admits_rival {D : Type} {law : D → Prop}
     law d ∧ Rival (bounded region) ∧ ¬ Unrestricted (bounded region) :=
   ⟨((EvaluativeIndependence.independent_of_dynamics (V := Pos → Nat → F → Prop) law).admits_rival (Target := Unrestricted) (v := fun _ _ _ => True) holds (bounded_rival.2 outside)).1, bounded_is_rival outside, bounded_rival.2 outside⟩
 
-/-- Canonical wrapper: no dynamics-only law entails the continuation condition. -/
+/-- Canonical wrapper: over an inhabited standpoint and formation (`p : Pos`, `f : F`), no
+    satisfiable dynamics-only law entails the continuation condition. -/
 theorem dynamicsLaw_not_entails {D : Type} {law : D → Prop}
     (entails : ∀ d, law d → ∀ sig : Pos → Nat → F → Prop, Unrestricted sig)
     (p : Pos) (f : F) {d : D} : ¬ law d :=

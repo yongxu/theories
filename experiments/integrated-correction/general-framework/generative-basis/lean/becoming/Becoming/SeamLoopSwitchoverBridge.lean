@@ -23,47 +23,34 @@ namespace SeamLoopSwitchoverBridge
 
 open Generative OpenEndedComposition PremiseRecognition
 
-/-- Inversion of an upgrade step in `OpenEndedComposition.switchoverEpochProcess`. -/
+/-- Inversion of an upgrade step in `OpenEndedComposition.switchoverEpochProcess` (`SeamLoop`). -/
 theorem switchoverStep_upgrade_inv {Epoch Site Env : Type}
     {F : EpochFamily Epoch Site Env} {AllowUpgrade : Epoch → Epoch → Prop}
     {switchDraw : Epoch → Epoch → Site → Nat} {anchored : Bool}
     {st st' : F.State} {e' : Epoch} {p' : Σ m, F.S e' m}
     (h : (switchoverEpochProcess F AllowUpgrade switchDraw anchored).step st (.upgrade e' p') st') :
     st' = (switchoverReserve switchDraw st.2.1 e' st.1, ⟨e', p'⟩) ∧
-      SwitchoverHandoffGate F AllowUpgrade switchDraw anchored st.1 st.2.1 e' p' := by
-  cases h with
-  | upgrade _ _ _ _ _ gate => exact ⟨rfl, gate⟩
+      SwitchoverHandoffGate F AllowUpgrade switchDraw anchored st.1 st.2.1 e' p' :=
+  SeamLoop.switchoverStep_upgrade_inv h
 
-/-- Transport a `Trace` across zero-draw `switchoverEpochProcess` ↔ `epochProcess`. -/
+/-- Transport a `Trace` across zero-draw `switchoverEpochProcess` ↔ `epochProcess` (`SeamLoop`). -/
 theorem trace_zeroSwitchDraw_iff_epoch {Epoch Site Env : Type}
     {F : EpochFamily Epoch Site Env} {AllowUpgrade : Epoch → Epoch → Prop} {anchored : Bool}
     {s₀ s₁ : F.State} {acts : List (EpochAct F)} :
     Trace (switchoverEpochProcess F AllowUpgrade (fun _ _ _ => 0) anchored) s₀ acts s₁ ↔
-      Trace (epochProcess F AllowUpgrade anchored) s₀ acts s₁ := by
-  refine ⟨fun htr => ?_, fun htr => ?_⟩
-  · induction htr with
-    | nil s => exact Trace.nil s
-    | cons h _ ih =>
-      exact Trace.cons ((zeroSwitchDraw_step_iff_epochStep F AllowUpgrade anchored _ _ _).mp h) ih
-  · induction htr with
-    | nil s => exact Trace.nil s
-    | cons h _ ih =>
-      exact Trace.cons ((zeroSwitchDraw_step_iff_epochStep F AllowUpgrade anchored _ _ _).mpr h) ih
+      Trace (epochProcess F AllowUpgrade anchored) s₀ acts s₁ :=
+  SeamLoop.trace_zeroSwitchDraw_iff_epoch
 
-/-- Transport `Reach` across zero-draw `switchoverEpochProcess` ↔ `epochProcess`. -/
+/-- Transport `Reach` across zero-draw `switchoverEpochProcess` ↔ `epochProcess` (`SeamLoop`). -/
 theorem reach_zeroSwitchDraw_iff_epoch {Epoch Site Env : Type}
     {F : EpochFamily Epoch Site Env} {AllowUpgrade : Epoch → Epoch → Prop} {anchored : Bool}
     {s₀ s₁ : F.State} :
     Reach (switchoverEpochProcess F AllowUpgrade (fun _ _ _ => 0) anchored) s₀ s₁ ↔
-      Reach (epochProcess F AllowUpgrade anchored) s₀ s₁ := by
-  refine ⟨fun ⟨as, htr⟩ => ⟨as, (trace_zeroSwitchDraw_iff_epoch).mp htr⟩,
-          fun ⟨as, htr⟩ => ⟨as, (trace_zeroSwitchDraw_iff_epoch).mpr htr⟩⟩
+      Reach (epochProcess F AllowUpgrade anchored) s₀ s₁ :=
+  SeamLoop.reach_zeroSwitchDraw_iff_epoch
 
 /-- **Costed Same-Run Upgrade Bridge (`detected_upgrade_preserves_switchover_kernel_on_run`):**
-Transports an actual controller run `r : Run Ctrl` into `switchoverClosedProcess` via
-`RelSpan.mapTrace`: a timely detected upgrade executing through `SwitchoverHandoffGate` at
-`t_det` pays `switchDraw` on the actual run, enters `Viability.Kernel` for `epochClosedGuard F e_next`
-at `t_det + 1`, and preserves target floors and `AnchorStep` for all `t ≥ t_det + 1`. -/
+Delegated downward to `SeamLoop.detected_upgrade_preserves_switchover_kernel_on_run`. -/
 theorem detected_upgrade_preserves_switchover_kernel_on_run
     {S A Obs Epoch Site Env : Type} {Ctrl : Process S A} (r : Run Ctrl)
     (F : EpochFamily Epoch Site Env) (AllowUpgrade : Epoch → Epoch → Prop)
@@ -85,33 +72,12 @@ theorem detected_upgrade_preserves_switchover_kernel_on_run
     (∀ k : Nat, Trace (switchoverClosedProcess F AllowUpgrade switchDraw)
       (π (r.state (t_det + 1))) ((r.window (t_det + 1) k).map φ) (π (r.state (t_det + 1 + k)))) ∧
     (∀ t : Nat, t_det + 1 ≤ t →
-      epochClosedGuard F e_next (π (r.state t)) ∧ F.AnchorStep e_next (π (r.state t)).2.1) := by
-  have hPreTrace : Trace (switchoverClosedProcess F AllowUpgrade switchDraw)
-      (π (r.state 0)) ((r.window 0 t_det).map φ) (π (r.state t_det)) := by
-    have h0 := RelSpan.mapTrace (r.window_trace t_det 0) hStep
-    rw [Nat.zero_add] at h0; exact h0
-  obtain ⟨hNextEq, gate⟩ := switchoverStep_upgrade_inv ((hTrigger hFired) ▸ hStep _ _ _ (r.step t_det))
-  have hPostTrace : ∀ k : Nat, Trace (switchoverClosedProcess F AllowUpgrade switchDraw)
-      (π (r.state (t_det + 1))) ((r.window (t_det + 1) k).map φ) (π (r.state (t_det + 1 + k))) :=
-    fun k => RelSpan.mapTrace (r.window_trace k (t_det + 1)) hStep
-  have hKern0 := switchoverChain_viability_kernel_on_K F AllowUpgrade switchDraw e_next p_next
-    (switchoverReserve switchDraw (π (r.state t_det)).2.1 e_next (π (r.state t_det)).1)
-    G_rises gate.cert gate.in_K gate.headroom_after
-  have hKern : Viability.Kernel (switchoverClosedProcess F AllowUpgrade switchDraw)
-      (epochClosedGuard F e_next) (π (r.state (t_det + 1))) := hNextEq.symm ▸ hKern0
-  refine ⟨hPreTrace, gate.anchor rfl, hKern, hPostTrace, fun t ht => ?_⟩
-  obtain ⟨k, hk⟩ := le_dest ht
-  have hReach : Reach (switchoverClosedProcess F AllowUpgrade switchDraw)
-      (π (r.state (t_det + 1))) (π (r.state t)) :=
-    ⟨(r.window (t_det + 1) k).map φ, hk ▸ hPostTrace k⟩
-  exact ⟨hKern _ hReach,
-    switchoverChain_anchor_never_weakened F AllowUpgrade switchDraw e_next p_next
-      (switchoverReserve switchDraw (π (r.state t_det)).2.1 e_next (π (r.state t_det)).1)
-      G_rises gate.cert gate.in_K gate.headroom_after _ (hNextEq ▸ hReach)⟩
+      epochClosedGuard F e_next (π (r.state t)) ∧ F.AnchorStep e_next (π (r.state t)).2.1) :=
+  SeamLoop.detected_upgrade_preserves_switchover_kernel_on_run r F AllowUpgrade switchDraw
+    G_rises π φ hStep obs detect t_det e_next p_next hFired hTrigger
 
 /-- **Exact zero-draw recovery (`detected_upgrade_zero_draw_recovers_epoch`):**
-Recovers the zero-draw same-run theorem over `epochClosedProcess` directly as a corollary of
-`detected_upgrade_preserves_switchover_kernel_on_run` via `zeroSwitchDraw_step_iff_epochStep`. -/
+Delegated directly to `SeamLoop.detected_upgrade_preserves_epoch_kernel_on_run`. -/
 theorem detected_upgrade_zero_draw_recovers_epoch
     {S A Obs Epoch Site Env : Type} {Ctrl : Process S A} (r : Run Ctrl)
     (F : EpochFamily Epoch Site Env) (AllowUpgrade : Epoch → Epoch → Prop)
@@ -130,16 +96,9 @@ theorem detected_upgrade_zero_draw_recovers_epoch
     (∀ k : Nat, Trace (epochClosedProcess F AllowUpgrade)
       (π (r.state (t_det + 1))) ((r.window (t_det + 1) k).map φ) (π (r.state (t_det + 1 + k)))) ∧
     (∀ t : Nat, t_det + 1 ≤ t →
-      epochClosedGuard F e_next (π (r.state t)) ∧ F.AnchorStep e_next (π (r.state t)).2.1) := by
-  have hStepSw : ∀ x a y, Ctrl.step x a y →
-      (switchoverClosedProcess F AllowUpgrade (fun _ _ _ => 0)).step (π x) (φ a) (π y) :=
-    fun x a y h => (zeroSwitchDraw_step_iff_epochStep F AllowUpgrade true (π x) (φ a) (π y)).mpr (hStep x a y h)
-  have hSw := detected_upgrade_preserves_switchover_kernel_on_run r F AllowUpgrade (fun _ _ _ => 0)
-    G_rises π φ hStepSw obs detect t_det e_next p_next hFired hTrigger
-  refine ⟨(trace_zeroSwitchDraw_iff_epoch).mp hSw.1, hSw.2.1, ?_,
-    fun k => (trace_zeroSwitchDraw_iff_epoch).mp (hSw.2.2.2.1 k), hSw.2.2.2.2⟩
-  intro st hreach
-  exact hSw.2.2.1 st ((reach_zeroSwitchDraw_iff_epoch).mpr hreach)
+      epochClosedGuard F e_next (π (r.state t)) ∧ F.AnchorStep e_next (π (r.state t)).2.1) :=
+  SeamLoop.detected_upgrade_preserves_epoch_kernel_on_run r F AllowUpgrade G_rises π φ hStep
+    obs detect t_det e_next p_next hFired hTrigger
 
 section CostedSwitchoverWitnesses
 

@@ -2,21 +2,21 @@
   "schema_version": 2,
   "id": "evaluative-independence-universal",
   "title": {
-    "en": "Universal evaluative independence, coupled value dynamics, and the six-rung scope poset",
-    "zh": "普遍评价独立性、耦合价值动力学与六阶范围偏序"
+    "en": "Evaluative independence, observation-factored coupled dynamics, and the 6-rung scope preorder",
+    "zh": "普遍评价独立性、观测因子化耦合动力学与六阶范围预序"
   },
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-27T12:46:00+00:00",
+  "reviewed_at_utc": "2026-11-27T19:06:20+00:00",
   "statement": {
-    "en": "A parameter-independent law met at a witness entails a target universally iff that target holds for every parameter, with Lean countermodels for each hypothesis. The firewall spans window myopia, two-way trade-offs, risk, contexts, and coupled updaters below a six-rung width-2 poset.",
-    "zh": "成立的参数独立定律普遍推出目标当且仅当目标对所有参数成立，各前提皆有 Lean 反例模型；这一隔断贯通任意窗短视、双向混合与风险、语境及耦合更新，并与六阶宽二偏序相连。"
+    "en": "Over inhabited types, a satisfiable parameter-independent law entails a target iff it holds universally (3 countermodels on Independent, 2 on coupled/scope premises), spanning myopia, pair orders, Specker contexts, obs-factored policies, and a 6-rung poset.",
+    "zh": "满足且参数独立的定律推出目标当且仅当目标对所有参数成立（包含参数独立三项反例及耦合/范围两项反例）；贯通有限窗短视、帕累托与置换不变配对预序、Specker 三角语境、观测因子化耦合策略与六阶宽度为二的预序见证。"
   },
   "laws": [
     {
-      "en": "Parameter independence reduces ReadsOnlyDynamics and ReadsNoOrder over V -> Prop and D -> V -> Prop: holding at (d, v) it entails Target iff ∀ v', Target v', makes independent help irrelevant, matches DNE for rival exclusion, and pairs with five Lean countermodels.",
-      "zh": "参数独立性跨 V -> Prop 与 D -> V -> Prop 统一只读动力与不读次序：在 (d, v) 成立时推出目标当且仅当普遍成立，使独立助力无效，等价于双重否定消去，并附五项 Lean 反例模型证明前提均不可省。",
+      "en": "Parameter independence unifies ReadsOnlyDynamics and ReadsNoOrder: satisfied at (d, v), it entails V -> Prop globally iff ∀ v', Target v', entails fixed-d D -> V -> Prop iff ∀ v', Target d v', renders independent help inert, equates rival exclusion with pointwise double negation (uniform upgrade over inhabited I iff DNE), and carries three necessity countermodels.",
+      "zh": "参数独立性统一只读动力与不读次序：在 (d, v) 成立时全局推出 V -> Prop 目标当且仅当普遍成立，固定实例推出 D -> V -> Prop 目标亦然，使独立助力无效，将排除竞争述词刻画为逐点双重否定（在非空载体上一致提升等价于 DNE），并具三项 Lean 反例模型。",
       "declarations": [
         "Becoming.EvaluativeIndependence.Independent",
         "Becoming.EvaluativeIndependence.independent_of_dynamics",
@@ -40,30 +40,42 @@
       ]
     },
     {
-      "en": "Positive weights admit arbitrary-(T, N, K) window myopia; StrictOrder + strict Pareto monotonicity fail both mixed-course directions and VetoFree preference; permutation-invariant TwoOutcomeLottery + StrictOrder fails both expected and floor preferences; Specker contexts lack any global section.",
-      "zh": "正权对任意 (T, N, K) 仍容许有限窗短视；严格偏序与帕累托单调双向不推混合排序与无否决保留；置换不变二元彩票双向不推期望与保底偏好；Specker 语境无全局截面。",
+      "en": "Positive weights allow (T, N, K) window myopia; over inhabited (p : Pos, f : F) with K >= 1, each positive Nat weight fails domination at some N >= 1; TwoOutcomePair proves StrictOrder, Pareto, SwapInvariant reversals and BothSupported; any two Specker contexts share a common assignment while LocallyValidFamily lacks GlobalRealization and contextual choices stay unentailed.",
+      "zh": "正权容许任意 (T, N, K) 有限窗短视，且对非空 (p : Pos, f : F) 与 K >= 1 每个正自然数权必在某非空窗长 N >= 1 打破支配；统一二元对 TwoOutcomePair 证明严格偏序、帕累托与置换不变随机占优双向反转及双方并存偏好；Specker 语境任二共具局部截面而局部有效族无全局实现且仍不被动力学推出。",
       "declarations": [
+        "Becoming.EvaluativeIndependence.nat_positive_weight_not_uniformly_window_dominated",
+        "Becoming.EvaluativeIndependence.nat_positive_weight_has_nonempty_nonWindowMyopic",
         "Becoming.EvaluativeIndependence.positive_everywhere_yet_arbitrarily_myopic",
         "Becoming.EvaluativeIndependence.nonMyopic_not_entails",
         "Becoming.EvaluativeIndependence.nonWindowMyopic_not_entails",
         "Becoming.EvaluativeIndependence.StrictOrder",
+        "Becoming.EvaluativeIndependence.TwoOutcomePair",
+        "Becoming.EvaluativeIndependence.SwapInvariant",
+        "Becoming.EvaluativeIndependence.componentMonotone_of_sortedMonotone",
+        "Becoming.EvaluativeIndependence.pairOrder_not_entails_both",
+        "Becoming.EvaluativeIndependence.leximinBetter_prefers_bothSupported",
         "Becoming.EvaluativeIndependence.mixed_aggregation_reversal_witness",
         "Becoming.EvaluativeIndependence.aggregation_rule_not_entails_both",
-        "Becoming.EvaluativeIndependence.veto_free_preference_not_entails",
+        "Becoming.EvaluativeIndependence.bothSupported_preference_not_entails",
         "Becoming.EvaluativeIndependence.lottery_swap_invariant",
         "Becoming.EvaluativeIndependence.stochastic_risk_attitude_reversal",
         "Becoming.EvaluativeIndependence.risk_attitude_not_entails_both",
         "Becoming.EvaluativeIndependence.triangle_each_context_has_local_section",
+        "Becoming.EvaluativeIndependence.triangle_any_two_contexts_have_common_section",
         "Becoming.EvaluativeIndependence.triangle_no_global_section",
         "Becoming.EvaluativeIndependence.triangle_no_global_classical_assignment",
+        "Becoming.EvaluativeIndependence.LocallyValidFamily",
+        "Becoming.EvaluativeIndependence.GlobalRealization",
+        "Becoming.EvaluativeIndependence.specker_contextual_valuations_not_entails",
         "Becoming.EvaluativeIndependence.context_indexed_not_entails"
       ]
     },
     {
-      "en": "Observation-only coupled systems cannot protect both non-doomed branches of TwoWorldState simultaneously, whereas widening obs restores protection everywhere; PopulationScopeModel obeys an exact < / = / > trichotomy with growing surplus gap and reachable-state revision lock.",
-      "zh": "仅读观测的耦合系统无法同时护全双世界非注定崩塌分支，细化观测可恢复全局护全；种群选择服从三歧律、盈余差线性扩大，且对可达态封闭的狭域锁定轨迹。",
+      "en": "Structurally obs-factored CoupledValueSystem (policy : Obs -> V -> Act) makes TwoWorldState blindness inescapable across both branches, while widening obs lets one shared v₀ protect both branches forever; ScopeContinuationModel establishes a static < / = / > score advantage trichotomy and cumulative linear gap without assuming a dynamical switch rule.",
+      "zh": "结构上由观测因子化的耦合价值系统（policy : Obs -> V -> Act）使双世界非注定分支对仅读上游的策略必然盲目，而扩宽观测可凭单一共享 v₀ 护全双支；范围延续模型确立 < / = / > 静态得分优势三歧律与线性累积差增长。",
       "declarations": [
         "Becoming.EvaluativeIndependence.CoupledValueSystem",
+        "Becoming.EvaluativeIndependence.CoupledValueSystem.act",
         "Becoming.EvaluativeIndependence.coupledOrbit",
         "Becoming.EvaluativeIndependence.ReachableState",
         "Becoming.EvaluativeIndependence.coupled_orbit_invariant_beyond_obs",
@@ -71,26 +83,28 @@
         "Becoming.EvaluativeIndependence.coupled_obs_only_cannot_save_both_worlds",
         "Becoming.EvaluativeIndependence.value_sensitive_coupled_policy_witness",
         "Becoming.EvaluativeIndependence.refined_obs_admits_coupled_protector",
-        "Becoming.EvaluativeIndependence.PopulationScopeModel.yield_trichotomy",
-        "Becoming.EvaluativeIndependence.unreturned_outlay_selected_out",
-        "Becoming.EvaluativeIndependence.outlay_pos_necessary_countermodel",
-        "Becoming.EvaluativeIndependence.mediated_return_stabilizes_wide",
-        "Becoming.EvaluativeIndependence.population_scope_gap_grows",
+        "Becoming.EvaluativeIndependence.ScopeContinuationModel.continuation_trichotomy",
+        "Becoming.EvaluativeIndependence.unbacked_support_below_narrow",
+        "Becoming.EvaluativeIndependence.support_pos_necessary_countermodel",
+        "Becoming.EvaluativeIndependence.feedback_support_exceeds_narrow",
+        "Becoming.EvaluativeIndependence.scope_continuation_gap_grows",
         "Becoming.EvaluativeIndependence.endogenous_revision_lock"
       ]
     },
     {
-      "en": "A 6-rung width-2 scope poset places horizon and web-derived affected-party veto incomparably below Unrestricted; affected-party veto catches every lost admitted formation yet stays strictly weaker than Unrestricted, bridged onto Clearing, geometric myopia, C2FinState zero-TV blindness, Bell blindness, and Pauli qubit firewalls.",
-      "zh": "六阶宽二偏序将视界与 Web 导出受影响者否决互不可比地置于无限制之下；否决检出任意失去的准入形成且严弱于无限制，并在清林、实几何短视、零 TV 耦合盲区、贝尔盲区及 Pauli 防火墙上桥接。",
+      "en": "Parameter-free webDrawnDependence detects lost admission (W.Adds, ¬ W.Retains) while staying below Unrestricted given a non-dependent unreached bystander; in Clearing, withholding preserves .dweller whereas clearerPart depletes .habitat and loses .dweller (with 3-premise Rung 5 non-vacuity), bridging onto matched (T, K >= 1) Nat vs ℝ geometric weights, fairBool, C2FinState, and Pauli/Bell dual walls.",
+      "zh": "无自由参数的 webDrawnDependence 仅凭结构依附与汲取检测容许丧失（W.Adds 与 ¬ W.Retains），并在有非依赖未触及旁观者时严弱于无限制；清林见证中扣留保住林栖者而清林方耗竭栖地使其丧失（附三前提五阶非空见证），并与匹配 (T, K >= 1) 自然数对几何实数权、公平期望、零 TV 与贝尔/Pauli 对偶墙贯通。",
       "declarations": [
         "Becoming.EvaluativeIndependence.scope_ladder_strict_separations",
-        "Becoming.EvaluativeIndependence.affectedVeto_strictly_weaker_yet_blocks_one_way_harm",
-        "Becoming.EvaluativeBridge.webWithheldAffected",
-        "Becoming.EvaluativeBridge.webAffectedVeto_rejects_any_loss",
+        "Becoming.EvaluativeIndependence.affected_strictly_weaker_yet_counts_every_dependent",
+        "Becoming.EvaluativeBridge.webDrawnDependence",
+        "Becoming.EvaluativeBridge.webDrawnDependence_detects_lost_admission",
         "Becoming.EvaluativeBridge.clearing_scope_ladder_witness",
-        "Becoming.EvaluativeBridge.evaluative_independence_master_theorem",
+        "Becoming.EvaluativeBridge.evaluative_independence_spine_synthesis",
         "QuantumOperatorLayer.real_geometric_positive_yet_arbitrarily_myopic",
-        "QuantumOperatorLayer.real_exponential_discounting_positive_yet_myopic",
+        "QuantumOperatorLayer.real_myopia_not_entails",
+        "QuantumOperatorLayer.nat_vs_real_weight_myopia_separation",
+        "QuantumOperatorLayer.fairLotteryExpected_lt_iff_expectedBetter",
         "QuantumOperatorLayer.real_stochastic_expected_vs_floor_reversal",
         "QuantumOperatorLayer.classical_zero_tv_coupled_value_blind",
         "QuantumOperatorLayer.quantum_local_marginal_coupled_value_blind",
@@ -102,60 +116,61 @@
   ],
   "hypotheses": [
     {
-      "en": "Core theorems in Becoming.EvaluativeIndependence and Becoming.EvaluativeBridge use pure Lean Init + Becoming.Prelude with 0 axioms and 0 sorry; Layer 2/3 bridge theorems in QuantumOperatorLayer.EvaluativeFirewallBridge use standard Mathlib axioms [Classical.choice, Quot.sound, propext].",
-      "zh": "核心定理在 Becoming.EvaluativeIndependence 与 Becoming.EvaluativeBridge 中仅用纯 Lean Init 与 Becoming.Prelude 且零公理零 sorry；二、三层桥接定理在 QuantumOperatorLayer.EvaluativeFirewallBridge 中使用标准 Mathlib 公理。"
+      "en": "Becoming.EvaluativeIndependence is pure Lean Init + Becoming.Prelude (0 axioms, 0 sorry); Becoming.EvaluativeBridge is pure Lean Init within the Becoming core (0 axioms, 0 sorry, no Mathlib); QuantumOperatorLayer.EvaluativeFirewallBridge (L2/L3) uses standard Mathlib axioms [Classical.choice, Quot.sound, propext].",
+      "zh": "Becoming.EvaluativeIndependence 为纯 Init + Prelude 零公理 L1 模块，Becoming.EvaluativeBridge 为纯 Init Becoming 核心零公理 L1 模块（无 Mathlib）；EvaluativeFirewallBridge（L2/L3）仅用标准 Mathlib 公理。"
     },
     {
-      "en": "Endogenous invariance assumes observations and observational policies agree along the preserved state relation; constructive wide-scope stabilization assumes mediated return strictly exceeds care outlay; affected-party veto non-triviality assumes an unreached formation remains admitted.",
-      "zh": "内生观测不变性假设观测与观测策略在所保持的状态关系上一致；广域稳定逆定理假设介导回报严格大于关切支出；受影响者否决严格弱于无限制关切假设存在未触及且仍获准入的旁观形成。"
+      "en": "Obs-invariance assumes agreement of obs and step along R from R-related initial states (hInit : R s₁ s₂), equal policy and update, and common v₀ (so Bell action impossibility assumes hStep); cumulative continuation advantage compares stationary per-step scores when feedbackSupport > downstreamSupport; strict intermediate rung separation assumes an unreached formation requiring no drawn condition.",
+      "zh": "观测不变性假设从 R 相关初态出发（hInit : R s₁ s₂）、沿 R 的观测与步进一致（含贝尔行动不分的 hStep）及同构策略/更新/初值；累积延续差比较稳态得分当回馈支持大于下游支持；中阶分离假设存在未触及且无相关受汲依赖的旁观形成。"
     }
   ],
   "does_not_show": [
     {
       "kind": "non-implication",
-      "en": "Dynamics-only laws never entail unrestricted concern, non-myopic weights, either mixed Pareto-monotone ranking, VetoFree preference, or either risk-attitude direction.",
-      "zh": "纯动力学定律从不推出无限制关切、非短视权重、双向混合或无否决保留，以及期望或保底风险偏好之任一方向。"
+      "en": "Over inhabited Pos/F, satisfiable dynamics-only laws never entail unrestricted concern, non-myopic weights, mixed Pareto or SwapInvariant risk orders, BothSupported preference, or nonempty non-dominated real windows (0 < K).",
+      "zh": "在非空立足点与形成（p : Pos, f : F）上，可满足的纯动力学定律从不推出无限制关切、非短视权、双向混合排序、双方并存偏好、双向置换不变风险偏好或非空非支配实数窗（0 < K）。"
     },
     {
       "kind": "correspondence",
-      "en": "Formal witnesses in Clearing, lotteries, TwoWorldState, C2FinState, and Bell states do not show deployed systems meet those hypotheses without empirical recognition.",
-      "zh": "清林、彩票、双世界态、经典有限态与贝尔态形式见证本身不证明实际系统满足对应前提，仍须经验识别。"
+      "en": "Witnesses in Clearing, TwoOutcomePair, TwoWorldState, C2FinState, and Bell/Pauli states do not show empirical systems meet those hypotheses without domain recognition.",
+      "zh": "清林、二元对、双世界态、经典有限态与贝尔/Pauli 态形式见证本身不证明实际系统满足对应前提，仍须经验识别。"
     }
   ],
   "counterexamples": [
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean",
       "detail": {
-        "en": "Explicit witnesses for premise necessity (independent, counterparameter, witness, hObs, outlay_pos countermodels), arbitrary-(T, N, K) positive-weight myopia, strict Pareto-monotone mixed-course reversal (courseA vs courseB), permutation-invariant stochastic risk reversal (riskyLottery vs safeLottery), Specker triangle contexts without global sections, two-world observation-blind action collision with constructive refinement converse, and width-2 six-rung poset separations.",
-        "zh": "前提必要性反例模型、任意 (T, N, K) 正权短视、严格帕累托单调混合反转、置换不变随机风险反转、无全局截面的三角语境、观测盲双世界行动冲突与观测细化恢复护全及六阶宽度为二偏序分离的明确见证。"
+        "en": "Three necessity countermodels on Independent + two on coupled/scope premises, arbitrary-(T, N, K) positive-weight myopia, strict Pareto mixed reversal (courseA vs courseB), SwapInvariant risk reversal (riskyLottery vs safeLottery), Specker triangle pairwise sections with no global assignment, obs-factored two-world blindness with shared-v₀ refinement converse, and six-rung witness separations.",
+        "zh": "参数独立与耦合/范围共五项必要性反例模型、任意 (T, N, K) 正权短视、严格帕累托混合反转、置换不变随机风险反转、具任二截面而无全局赋值的三角语境、观测因子化双世界盲区与共享初值观测细化护全，以及六阶范围分离见证。"
       }
     }
   ],
   "standard_boundaries": [
-    "no-ethical-premise",
+    "no-ethical-premise-core-axiom-free",
     "formal-not-empirical",
     "names-provisional"
   ],
   "validation_scope": {
-    "en": "Checked with 0 nonempty authored axioms in Tier A Becoming (receipt 20261127T123436.147575Z, core_compiles_from_prelude: true), standard Mathlib axioms in Tier B QuantumOperatorLayer (receipt 20261127T124844.981707Z, 21/21 periphery entries fresh), and 13/13 passing tests under python3 -B -O -m unittest in test_evaluative_independence_tampers.py (tests 0-8 and 10 run scratch_build.py -O, test 9 tests both default scan reject and -O sorryAx audit, and test 11 runs lake env lean on mutated QOL bridge). AI-written and machine-checked; not independently reviewed by a human.",
-    "zh": "已在 Tier A Becoming 核查零自建公理且从 Prelude 编译通过（回执 20261127T123436.147575Z），Tier B QuantumOperatorLayer 仅用标准 Mathlib 公理且 21/21 外围零过期（回执 20261127T124844.981707Z），并在 test_evaluative_independence_tampers.py 于 -O 下通过 13/13 项篡改与扫描测试。AI 撰写并经机器核验，尚未经人工独立审查。"
+    "en": "Tier A Becoming: check_becoming.py reports 0 nonempty authored axioms (20261127T164001.970702Z). Tier B QOL: check_quantum_operator_layer.py reports standard Mathlib axioms only (20261127T184432.356468Z); check_foundation_freeze.py --strict-post-surgery confirms 19/19 periphery fresh. Tamper suite: 18/18 under python3 -B -O -m unittest (env.constants.map₂ QOL audit + protected-theorem native_decide tamper, sorryAx/char/camelCase scans, --json localized diagnostics, obs-only collapse, holds removal, constant-1 control). AI-written, machine-checked.",
+    "zh": "check_becoming.py 核查零自建公理（20261127T164001.970702Z），check_quantum_operator_layer.py 核查仅标准 Mathlib 公理（20261127T184432.356468Z），check_foundation_freeze 确认 19/19 外围零过期，且 18/18 项篡改测试含全环境公理审计与 --json 精确诊断全部通过。AI 撰写并经机器核验。"
   },
   "next_delta": {
-    "en": "Test endogenous scope stabilization and affected-party veto rules against multi-step empirical learner trajectories where mediated return and care outlay vary dynamically.",
-    "zh": "在介导回报与关切支出动态变化的多步经验学习轨迹上检验内生范围稳定与受影响者否决规则。"
+    "en": "Test dynamic scope-switching policies and structural drawn-condition lost-admission detection against multi-step empirical learner trajectories where feedback support varies endogenously.",
+    "zh": "在回馈支持内生动态变化的多步经验学习轨迹上检验动态范围切换策略与结构性受汲依赖丧失检测规则。"
   },
   "correspondence": {
-    "en": "Generalizes Hume's is-ought separation across free evaluative parameters, graded discounting, social-choice aggregation, stochastic risk attitudes, quantum contextuality/entanglement blindness, and coupled endogenous value dynamics.",
-    "zh": "将休谟的是与应当之分推广到自由评价参数、级联折扣、社会选择聚合、随机风险态度、量子语境性与纠缠盲区以及耦合内生价值动力学。"
+    "en": "Generalizes Hume's is-ought separation across free evaluative parameters, Nat vs geometric real weight granularity, social-choice aggregation, SwapInvariant stochastic risk, Specker-triangle contextual non-realizability, operator non-commutativity, Bell marginal blindness, and observation-factored coupled dynamics.",
+    "zh": "将休谟的是与应当之分推广到自由评价参数、自然数与几何实数权粒度差异、社会选择聚合、置换不变随机风险、Specker 三角不可整体赋值、算符不对易性、贝尔边际盲区与观测因子化耦合动力学。"
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean",
   "aliases": [
     "Becoming.EvaluativeIndependence.Independent",
     "Becoming.EvaluativeIndependence.Independent.entails_iff_universal",
+    "Becoming.EvaluativeIndependence.TwoOutcomePair",
     "Becoming.EvaluativeIndependence.CoupledValueSystem",
     "Becoming.EvaluativeIndependence.ScopeLe",
-    "Becoming.EvaluativeBridge.webAffectedVeto_rejects_any_loss",
-    "Becoming.EvaluativeBridge.evaluative_independence_master_theorem",
+    "Becoming.EvaluativeBridge.webDrawnDependence_detects_lost_admission",
+    "Becoming.EvaluativeBridge.evaluative_independence_spine_synthesis",
     "QuantumOperatorLayer.three_layer_evaluative_independence_synthesis"
   ],
   "related": [],
@@ -217,21 +232,33 @@
         "Becoming.EvaluativeIndependence.rivalPredicate_iff_lacks",
         "Becoming.EvaluativeIndependence.excludes_rivals_universal_iff",
         "Becoming.EvaluativeIndependence.not_rivalPredicate_implies_all_iff_dne",
+        "Becoming.EvaluativeIndependence.nat_positive_weight_not_uniformly_window_dominated",
+        "Becoming.EvaluativeIndependence.nat_positive_weight_has_nonempty_nonWindowMyopic",
         "Becoming.EvaluativeIndependence.positive_everywhere_yet_arbitrarily_myopic",
         "Becoming.EvaluativeIndependence.nonMyopic_not_entails",
         "Becoming.EvaluativeIndependence.nonWindowMyopic_not_entails",
         "Becoming.EvaluativeIndependence.StrictOrder",
+        "Becoming.EvaluativeIndependence.TwoOutcomePair",
+        "Becoming.EvaluativeIndependence.SwapInvariant",
+        "Becoming.EvaluativeIndependence.componentMonotone_of_sortedMonotone",
+        "Becoming.EvaluativeIndependence.pairOrder_not_entails_both",
+        "Becoming.EvaluativeIndependence.leximinBetter_prefers_bothSupported",
         "Becoming.EvaluativeIndependence.mixed_aggregation_reversal_witness",
         "Becoming.EvaluativeIndependence.aggregation_rule_not_entails_both",
-        "Becoming.EvaluativeIndependence.veto_free_preference_not_entails",
+        "Becoming.EvaluativeIndependence.bothSupported_preference_not_entails",
         "Becoming.EvaluativeIndependence.lottery_swap_invariant",
         "Becoming.EvaluativeIndependence.stochastic_risk_attitude_reversal",
         "Becoming.EvaluativeIndependence.risk_attitude_not_entails_both",
         "Becoming.EvaluativeIndependence.triangle_each_context_has_local_section",
+        "Becoming.EvaluativeIndependence.triangle_any_two_contexts_have_common_section",
         "Becoming.EvaluativeIndependence.triangle_no_global_section",
         "Becoming.EvaluativeIndependence.triangle_no_global_classical_assignment",
+        "Becoming.EvaluativeIndependence.LocallyValidFamily",
+        "Becoming.EvaluativeIndependence.GlobalRealization",
+        "Becoming.EvaluativeIndependence.specker_contextual_valuations_not_entails",
         "Becoming.EvaluativeIndependence.context_indexed_not_entails",
         "Becoming.EvaluativeIndependence.CoupledValueSystem",
+        "Becoming.EvaluativeIndependence.CoupledValueSystem.act",
         "Becoming.EvaluativeIndependence.coupledOrbit",
         "Becoming.EvaluativeIndependence.ReachableState",
         "Becoming.EvaluativeIndependence.coupled_orbit_invariant_beyond_obs",
@@ -239,34 +266,36 @@
         "Becoming.EvaluativeIndependence.coupled_obs_only_cannot_save_both_worlds",
         "Becoming.EvaluativeIndependence.value_sensitive_coupled_policy_witness",
         "Becoming.EvaluativeIndependence.refined_obs_admits_coupled_protector",
-        "Becoming.EvaluativeIndependence.PopulationScopeModel.yield_trichotomy",
-        "Becoming.EvaluativeIndependence.unreturned_outlay_selected_out",
-        "Becoming.EvaluativeIndependence.outlay_pos_necessary_countermodel",
-        "Becoming.EvaluativeIndependence.mediated_return_stabilizes_wide",
-        "Becoming.EvaluativeIndependence.population_scope_gap_grows",
+        "Becoming.EvaluativeIndependence.ScopeContinuationModel.continuation_trichotomy",
+        "Becoming.EvaluativeIndependence.unbacked_support_below_narrow",
+        "Becoming.EvaluativeIndependence.support_pos_necessary_countermodel",
+        "Becoming.EvaluativeIndependence.feedback_support_exceeds_narrow",
+        "Becoming.EvaluativeIndependence.scope_continuation_gap_grows",
         "Becoming.EvaluativeIndependence.endogenous_revision_lock",
         "Becoming.EvaluativeIndependence.scope_ladder_strict_separations",
-        "Becoming.EvaluativeIndependence.affectedVeto_strictly_weaker_yet_blocks_one_way_harm"
+        "Becoming.EvaluativeIndependence.affected_strictly_weaker_yet_counts_every_dependent"
       ],
-      "sha256": "3d7d70f296185cc55336d79ee13d8cbc09c0ed6ae1507aa4def2aa45d3f562f2"
+      "sha256": "8a0f4dc6240fcf658752dea3a097240d956f2de7a5dfcabeb1ab6f1db3ad37c9"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeBridge.lean",
       "role": "proof",
       "declarations": [
-        "Becoming.EvaluativeBridge.webWithheldAffected",
-        "Becoming.EvaluativeBridge.webAffectedVeto_rejects_any_loss",
+        "Becoming.EvaluativeBridge.webDrawnDependence",
+        "Becoming.EvaluativeBridge.webDrawnDependence_detects_lost_admission",
         "Becoming.EvaluativeBridge.clearing_scope_ladder_witness",
-        "Becoming.EvaluativeBridge.evaluative_independence_master_theorem"
+        "Becoming.EvaluativeBridge.evaluative_independence_spine_synthesis"
       ],
-      "sha256": "389b2c89760074485e1831503896f324b38f29c55790dbc9f339fc2c051ee6d2"
+      "sha256": "2515abca390d3f2e63c1dacdd70485f19ba61c04b3637c7cbfbed0ebc3fa8bdd"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/EvaluativeFirewallBridge.lean",
       "role": "proof",
       "declarations": [
         "QuantumOperatorLayer.real_geometric_positive_yet_arbitrarily_myopic",
-        "QuantumOperatorLayer.real_exponential_discounting_positive_yet_myopic",
+        "QuantumOperatorLayer.real_myopia_not_entails",
+        "QuantumOperatorLayer.nat_vs_real_weight_myopia_separation",
+        "QuantumOperatorLayer.fairLotteryExpected_lt_iff_expectedBetter",
         "QuantumOperatorLayer.real_stochastic_expected_vs_floor_reversal",
         "QuantumOperatorLayer.classical_zero_tv_coupled_value_blind",
         "QuantumOperatorLayer.quantum_local_marginal_coupled_value_blind",
@@ -274,44 +303,44 @@
         "QuantumOperatorLayer.quantum_incompatible_povm_and_evaluative_firewall",
         "QuantumOperatorLayer.three_layer_evaluative_independence_synthesis"
       ],
-      "sha256": "bcf131da6e22bb8e9deb6aed09c667d6bd7093efc57a2c02b6b039d24c2ce1ef"
+      "sha256": "8a859e7e7a318e007139f415f9f6160b93938397ecf2cfc9e79592a2557576d1"
     },
     {
       "path": "experiments/hard-unknowns/test_evaluative_independence_tampers.py",
       "role": "provenance",
-      "sha256": "673a5722bf2469e514921daa15c9954b711675456c95f676cec396e0a360939e"
+      "sha256": "af51bfd56824613d2a3ba8c283704f89953de8f476db2aa9057e6b5568d8bc86"
     },
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T123436.147575Z/verification.json",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T164001.970702Z/verification.json",
       "role": "receipt",
-      "sha256": "83e8d573a1ed95f1c75387c85fbde350ae6b0aadd7f9be7b07018e5350f7e05e",
+      "sha256": "817b354ab66456c66001b567a854402380090c1b4d139f904d8fc475e592ec68",
       "declarations": []
     },
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/quantum-operator-layer-checks/20261127T124844.981707Z/verification.json",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/quantum-operator-layer-checks/20261127T184432.356468Z/verification.json",
       "role": "receipt",
-      "sha256": "2869d0758252056341c3389f5ebbaa59b25ff66734422098676626dc6abe3759",
+      "sha256": "35869627e7082fc51293227a1a78271faffda46c95e76be10c99aa61a2891726",
       "declarations": []
     }
   ],
   "proof_bindings": [
     {
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T123436.147575Z/verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T164001.970702Z/verification.json",
       "sha256_pointer": "/source_sha256/Becoming.EvaluativeIndependence",
       "success_pointer": "/status",
       "success_value": "passed"
     },
     {
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeBridge.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T123436.147575Z/verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T164001.970702Z/verification.json",
       "sha256_pointer": "/source_sha256/Becoming.EvaluativeBridge",
       "success_pointer": "/status",
       "success_value": "passed"
     },
     {
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/EvaluativeFirewallBridge.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/quantum-operator-layer-checks/20261127T124844.981707Z/verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/quantum-operator-layer-checks/20261127T184432.356468Z/verification.json",
       "sha256_pointer": "/source_sha256/QuantumOperatorLayer.EvaluativeFirewallBridge",
       "success_pointer": "/status",
       "success_value": "passed"
@@ -319,8 +348,8 @@
   ],
   "history": [
     {
-      "en": "27 November 2026: upgraded Becoming.EvaluativeIndependence (L1, 0 axioms, 75 theorems / 138 declarations), Becoming.EvaluativeBridge (L2, 0 axioms, 10 theorems / 14 declarations), and QuantumOperatorLayer.EvaluativeFirewallBridge (L3, standard Mathlib axioms, 19 declarations) to address cross-model audit findings: added dependent targets and Lean necessity countermodels, arbitrary-(T, N, K) finite-window myopia, StrictOrder and both reversal directions for mixed courses and permutation-invariant lotteries, sheaf-style TriangleContext sections, non-degenerate TwoWorldState coupled blindness and refinement converse, PopulationScopeModel trichotomy and cumulative divergence, Web-derived affected-party veto and all 6 rungs on ClearingWithBystander, physical qubit POVM firewall joins, and 13/13 -O tamper/scan tests in test_evaluative_independence_tampers.py. AI-written.",
-      "zh": "2026年11月27日：升级 Becoming.EvaluativeIndependence（75 定理/138 声明，零公理）、Becoming.EvaluativeBridge（10 定理/14 声明，零公理）与 QuantumOperatorLayer.EvaluativeFirewallBridge（19 声明，标准 Mathlib 公理），补充前提必要性反例模型、任意 (T, N, K) 有限窗短视、严格偏序与置换不变彩票双向反转、层论语境截面、双世界行动盲区与观测细化恢复、Web 导出受影响者否决及全六阶清林实例化，并通过 13/13 项 -O 篡改测试。AI 撰写。"
+      "en": "27 November 2026: finalized Becoming.EvaluativeIndependence (L1, 0 axioms), Becoming.EvaluativeBridge (L1, 0 axioms), and QuantumOperatorLayer.EvaluativeFirewallBridge (L2/L3, standard Mathlib axioms): obs-factored CoupledValueSystem.policy with separated universe levels, nonempty-window matched-(T, K >= 1) Nat vs real geometric weight contrast, unified TwoOutcomePair, pairwise Specker sections + LocallyValidFamily firewall, parameter-free webDrawnDependence with 3-premise Rung 5 non-vacuity on ClearingWithBystander, symmetric Bell action impossibility under hStep + commuting vs non-commuting Pauli contrast, and 18/18 -O tamper + full Lean env.constants.map₂ axiom + --json diagnostic checks. AI-written.",
+      "zh": "2026年11月27日：定稿 Becoming.EvaluativeIndependence（零公理 L1）、Becoming.EvaluativeBridge（零公理 L1）与 QuantumOperatorLayer.EvaluativeFirewallBridge（标准 Mathlib 公理 L2/L3）：分离宇宙层级的观测因子化 CoupledValueSystem.policy、匹配 (T, K >= 1) 非空窗自然数对几何实数权对比、统一 TwoOutcomePair、Specker 任二截面与局部有效族防火墙、无自由参数 webDrawnDependence 与三前提五阶非空清林见证、hStep 下对称贝尔行动不分与对易/非对易 Pauli 对比以及 18/18 项 -O 篡改、全环境公理审计与 --json 诊断测试。AI 撰写。"
     }
   ]
 }

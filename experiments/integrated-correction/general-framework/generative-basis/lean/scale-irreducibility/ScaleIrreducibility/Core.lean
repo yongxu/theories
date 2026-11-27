@@ -24,15 +24,18 @@ Fuses **General Irreducibility** (`#1`) and **Constructive Resource-Accounted Re
    (exposure conservation) and `twoCoupler_dead_partner_exposes` (no corpse shielding), paired with
    the explicit boundary `symmetric_harvest_pooling_rescues` (showing why component-type difference
    is NOT needed for symmetric resource pooling).
-4. **Causal resource-accounted crossfeeding engine:** `crossSupply_solo_exhausts`,
-   `crossSupply_context_iff` (debit-before-credit causal scheduling), `crossSupply_dominance_iff_pointwise`,
-   `crossSupply_anti_ranking`, sharp exponential interface bound `(m + 1) ^ d`
-   (`crossSupply_exact_summary_sharp_bound`), `crossSupply_withdrawal_kills_both`, and
+4. **Causal resource-accounted cross-supply engine:** `crossSupply_solo_exhausts`,
+   `crossSupply_context_iff` (draw-before-replenishment scheduling), `crossSupply_dominance_iff_pointwise`,
+   `crossSupply_anti_ranking`, sharp exponential interface bound `(m + 1) ^ d` with globally
+   finite `clampWord` attainment (`crossSupply_exact_summary_sharp_bound`), derived two-stage
+   withdrawal cascade (`crossSupply_withdrawal_kills_both`, non-vacuously inhabited), and
    `rigid_info_empty_intersection_fails`.
-5. **Constructive recursive catalytic hierarchy:** `chain_allowance_reach_bound`,
-   `catalytic_chain_causally_live`, `generated_context_hierarchy_strict`,
+5. **Constructive recursive catalytic hierarchy:** `chain_depth_reach_bound`,
+   `catalytic_chain_causally_live`, unified `CatalyticRateLive` hierarchy
+   (`generated_context_hierarchy_strict` + `catalyticRate_anti_ranking`),
    `catalytic_hierarchy_exponential_interface_bound`, `dissipation_depth_ceiling`, and
-   `greedy_scale_k_drain_blocks_lift` (via `Becoming.Optimum.least_of_room`).
+   `greedy_scale_k_drain_blocks_lift` (via `Becoming.Optimum.least_of_room`, directly
+   blocking `separator k` on `scaleProfile k`).
 6. **Metaethical firewall (`not_entails`):** `scaleIrreducibility_not_entails` via
    `Becoming.SeamLoop.seamLoop_metaethical_firewall`.
 -/
@@ -44,6 +47,62 @@ namespace ScaleIrreducibility
 open Generative
 
 /-! ## Part 0: Constructive `0`-Axiom Arithmetic & List Helpers -/
+
+theorem natBle_true_to_le : ∀ {a b : Nat}, Nat.ble a b = true → a ≤ b
+  | 0, _, _ => Nat.zero_le _
+  | Nat.succ _, 0, h => Bool.noConfusion h
+  | Nat.succ a, Nat.succ b, h => Nat.succ_le_succ (@natBle_true_to_le a b h)
+
+theorem le_to_natBle_true : ∀ {a b : Nat}, a ≤ b → Nat.ble a b = true
+  | 0, _, _ => rfl
+  | Nat.succ _, 0, h => absurd h (Nat.not_succ_le_zero _)
+  | Nat.succ a, Nat.succ b, h => @le_to_natBle_true a b (Nat.le_of_succ_le_succ h)
+
+theorem nat_add_one_sub_of_le : ∀ {t T0 : Nat}, T0 ≤ t → t + 1 - T0 = (t - T0) + 1
+  | _, 0, _ => rfl
+  | 0, Nat.succ _, h => absurd h (Nat.not_succ_le_zero _)
+  | Nat.succ t, Nat.succ T0, h =>
+      (Nat.succ_sub_succ (t + 1) T0).trans
+        ((nat_add_one_sub_of_le (Nat.le_of_succ_le_succ h)).trans
+          (congrArg (· + 1) (Nat.succ_sub_succ t T0).symm))
+
+theorem nat_sub_add_eq_sub_sub : ∀ (a c b : Nat), a - (b + c) = a - b - c
+  | a, _, 0 => (Nat.zero_add _).symm ▸ (Nat.sub_zero a).symm ▸ rfl
+  | 0, c, Nat.succ _ => (Nat.zero_sub _).trans ((Nat.zero_sub _).symm ▸ (Nat.zero_sub c).symm)
+  | Nat.succ a, c, Nat.succ b =>
+      (Nat.succ_add b c).symm ▸ (Nat.succ_sub_succ a (b + c)).symm ▸
+        (Nat.succ_sub_succ a b).symm ▸ nat_sub_add_eq_sub_sub a c b
+
+theorem nat_sub_mono_left : ∀ {a b c : Nat}, a ≤ b → a - c ≤ b - c
+  | _, _, 0, h => h
+  | 0, _, c + 1, _ => (Nat.zero_sub (c + 1)).symm ▸ Nat.zero_le _
+  | a + 1, b + 1, c + 1, h =>
+      (Nat.succ_sub_succ a c).symm ▸ (Nat.succ_sub_succ b c).symm ▸
+        nat_sub_mono_left (Nat.le_of_succ_le_succ h)
+
+theorem nat_sub_anti_right : ∀ {x a b : Nat}, a ≤ b → x - b ≤ x - a
+  | _, 0, _, _ => Nat.sub_le _ _
+  | 0, a + 1, b + 1, _ =>
+      (Nat.zero_sub (b + 1)).symm ▸ (Nat.zero_sub (a + 1)).symm ▸ Nat.le_refl 0
+  | x + 1, a + 1, b + 1, h =>
+      (Nat.succ_sub_succ x b).symm ▸ (Nat.succ_sub_succ x a).symm ▸
+        nat_sub_anti_right (Nat.le_of_succ_le_succ h)
+
+theorem nat_le_sub_of_add_le : ∀ {a b c : Nat}, a + b ≤ c → a ≤ c - b
+  | _, 0, _, h => h
+  | _, _ + 1, 0, h => absurd h (Nat.not_succ_le_zero _)
+  | a, b + 1, c + 1, h =>
+      let step : a + b + 1 ≤ c + 1 := (Nat.add_assoc a b 1).symm ▸ h
+      let subLe : a + b ≤ c := Nat.le_of_succ_le_succ step
+      (Nat.succ_sub_succ c b).symm ▸ nat_le_sub_of_add_le subLe
+
+theorem nat_sub_lt_of_lt_add : ∀ {a b c : Nat}, 0 < b → a < b + c → a - c < b
+  | _, _, 0, _, h => h
+  | 0, b' + 1, c' + 1, _, _ => (Nat.zero_sub (c' + 1)).symm ▸ Nat.zero_lt_succ b'
+  | a' + 1, b' + 1, c' + 1, hb, h =>
+      let step : a' + 1 < ((b' + 1) + c') + 1 := (Nat.add_assoc (b' + 1) c' 1).symm ▸ h
+      let subLt : a' < (b' + 1) + c' := Nat.lt_of_succ_lt_succ step
+      (Nat.succ_sub_succ a' c').symm ▸ nat_sub_lt_of_lt_add hb subLt
 
 def sumList {α : Type} (xs : List α) (f : α → Nat) : Nat :=
   match xs with
@@ -114,23 +173,41 @@ theorem kernel_projects_of_adversaryLift {X W A B : Type}
   rw [← hProj]
   exact guardReflect w' (hKern w' hWReach)
 
-abbrev ContextEq {C S : Type} (live : C → S → Prop) (s t : S) : Prop :=
-  _root_.Becoming.ContextEq live s t
+def ContextEq {C S : Type} (live : C → S → Prop) (s t : S) : Prop :=
+  ∀ c, live c s ↔ live c t
 
-abbrev ContextDominates {C S : Type} (live : C → S → Prop) (s t : S) : Prop :=
-  _root_.Becoming.ContextDominates live s t
+def ContextDominates {C S : Type} (live : C → S → Prop) (s t : S) : Prop :=
+  ∀ c, live c s → live c t
 
-abbrev ExactSummary {C S Q : Type} (live : C → S → Prop) (q : S → Q) : Prop :=
-  _root_.Becoming.ExactSummary live q
+def ExactSummary {C S Q : Type} (live : C → S → Prop) (q : S → Q) : Prop :=
+  ∃ decode : C → Q → Prop, ∀ c s, decode c (q s) ↔ live c s
 
 theorem contextEq_is_grammar_class {C S : Type} (live : C → S → Prop) :
     «类» (ContextEq live) :=
-  _root_.Becoming.contextEq_is_grammar_class live
+  { refl := fun _ _ => ⟨fun h => h, fun h => h⟩
+    symm := fun h c => ⟨fun hc => (h c).mpr hc, fun hc => (h c).mp hc⟩
+    trans := fun h1 h2 c => ⟨fun hc => (h2 c).mp ((h1 c).mp hc), fun hc => (h1 c).mpr ((h2 c).mpr hc)⟩ }
 
-/-- Pointwise exactness theorem (`0` axioms, delegated downward to `Becoming.Frame`). -/
+/-- Pointwise exactness theorem (`0` axioms, no `propext`, `funext`, or `Quot`). -/
 theorem exactSummary_iff_fibers {C S Q : Type} (live : C → S → Prop) (q : S → Q) :
-    ExactSummary live q ↔ ∀ s t, q s = q t → ContextEq live s t :=
-  _root_.Becoming.exactSummary_iff_fibers live q
+    ExactSummary live q ↔ ∀ s t, q s = q t → ContextEq live s t := by
+  refine ⟨?_, ?_⟩
+  · rintro ⟨decode, hDec⟩ s t hEq c
+    refine ⟨fun hs => ?_, fun ht => ?_⟩
+    · have h1 := (hDec c s).mpr hs
+      rw [hEq] at h1
+      exact (hDec c t).mp h1
+    · have h1 := (hDec c t).mpr ht
+      rw [← hEq] at h1
+      exact (hDec c s).mp h1
+  · intro hFib
+    refine ⟨fun c z => ∃ s, q s = z ∧ live c s, ?_⟩
+    intro c s
+    refine ⟨?_, ?_⟩
+    · rintro ⟨s', hEq, hLive⟩
+      exact (hFib s' s hEq c).mp hLive
+    · intro hs
+      exact ⟨s, rfl, hs⟩
 
 theorem nonExact_gives_fiberSplit {C S Q : Type} (live : C → S → Prop) (q : S → Q)
     {s t : S} {c : C} (hEq : q s = q t) (hs : live c s) (hnt : ¬ live c t) :
@@ -138,7 +215,7 @@ theorem nonExact_gives_fiberSplit {C S Q : Type} (live : C → S → Prop) (q : 
     ∀ cert : S → Prop, (∀ x y, q x = q y → cert x → cert y) →
       ¬ ((∀ x, live c x → cert x) ∧ (∀ x, cert x → live c x)) :=
   ⟨⟨s, t, hEq, hs, hnt⟩,
-   fun cert hResp => (_root_.Becoming.agree_refutes_factorizing_cert (PropU := live c) hEq hs hnt cert hResp).2.2⟩
+   fun cert hResp => (SeamLoop.agree_refutes_factorizing_cert (PropU := live c) hEq hs hnt cert hResp).2.2⟩
 
 /-! ## Part 2: General Irreducibility & Anti-Ranking Fortress -/
 
@@ -428,7 +505,7 @@ theorem finite_code_complementarity_wall {α : Type} (Viab : α → α → Prop)
     dsimp only [fCert] at hx ⊢
     rw [← hxy]
     exact hx
-  have hBus := _root_.Becoming.agree_refutes_factorizing_cert
+  have hBus := SeamLoop.agree_refutes_factorizing_cert
     (Agree := fun x y => J x = J y) (PropU := fun k => Viab (L i) (L k))
     hEqJ.symm hVia hNot fCert hResp
   exact hBus.2.2 ⟨fun k hk => hComp i k hk, fun k hk => hSound i k hk⟩
@@ -461,27 +538,39 @@ theorem mem_zipWith_of_mem_left {α β γ : Type} (f : α → β → γ) :
           let ⟨x', hx'⟩ := mem_zipWith_of_mem_left f (Nat.succ.inj hLen) htl
           ⟨x', .tail _ hx'⟩
 
-/-- Exposure conservation kills every `m`-fold monoculture (`1 ≤ m`) when a single intolerant
-channel is exposed to shock `e0`. -/
+/-- Exposure conservation restricted to nonempty lists kills every `m`-fold monoculture (`1 ≤ m`)
+when a single intolerant channel is exposed to shock `e0`. -/
 theorem conservative_mfold_clone_impossible {E : Type} (A : OpenSys E)
     (stress : E → Nat → Nat) (c : Nat)
     (hIntol : ∀ s e, 1 ≤ stress e c → ¬ A.guard (A.next s e))
     {e0 : E} (hAdm : A.adm e0) (hShock : 1 ≤ stress e0 c)
     (route : E → List A.S → List E)
     (hLen : ∀ e ss, (route e ss).length = ss.length)
-    (hCons : ∀ e ss, stress e c ≤ sumList (route e ss) (fun e' => stress e' c))
-    {ss : List A.S} (_hNonempty : 1 ≤ ss.length) :
+    (hCons : ∀ e ss, 1 ≤ ss.length → stress e c ≤ sumList (route e ss) (fun e' => stress e' c))
+    {ss : List A.S} (hNonempty : 1 ≤ ss.length) :
     ¬ Viability.Kernel (Viability.disturbed (mfoldStep A route) A.adm) (allGuard A) ss := by
   intro hKern
   have hLen0 : ss.length = (route e0 ss).length := (hLen e0 ss).symm
   have hSumPos : 1 ≤ sumList (route e0 ss) (fun e' => stress e' c) :=
-    Nat.le_trans hShock (hCons e0 ss)
+    Nat.le_trans hShock (hCons e0 ss hNonempty)
   obtain ⟨e', hMemE, hStress⟩ := exists_pos_of_pos_sumList hSumPos
   obtain ⟨s, hMemNext⟩ := mem_zipWith_of_mem_left A.next hLen0 hMemE
   have hReach : Reach (Viability.disturbed (mfoldStep A route) A.adm) ss (mfoldStep A route ss e0) :=
     Reach.of_step (a := e0) ⟨hAdm, rfl⟩
   have hGuardNext : A.guard (A.next s e') := hKern (mfoldStep A route ss e0) hReach _ hMemNext
   exact hIntol s e' hStress hGuardNext
+
+/-- Non-vacuity witness for `conservative_mfold_clone_impossible`: broadcast routing
+`fun e ss => ss.map (fun _ => e)` preserves length and satisfies nonempty stress conservation. -/
+theorem conservative_mfold_route_inhabited {E : Type} (A : OpenSys E) (stress : E → Nat → Nat) (c : Nat) :
+    let route : E → List A.S → List E := fun e ss => ss.map (fun _ => e)
+    (∀ e ss, (route e ss).length = ss.length) ∧
+    (∀ e ss, 1 ≤ ss.length → stress e c ≤ sumList (route e ss) (fun e' => stress e' c)) := by
+  refine ⟨fun e ss => length_map _ ss, ?_⟩
+  intro e ss hNe
+  cases ss with
+  | nil => exact absurd hNe (Nat.not_succ_le_zero 0)
+  | cons _ _ => exact Nat.le_add_right (stress e c) _
 
 /-- Two-component coupler with exposure conservation and No Corpse Shielding (fixing Catch 1). -/
 structure TwoCoupler (E : Type) (A B : OpenSys E) (stress : E → Nat → Nat) where
@@ -498,11 +587,13 @@ theorem twoCoupler_dead_partner_exposes {E : Type} {A B : OpenSys E}
     1 ≤ stress (Φ.toA e sA sB) c :=
   Nat.le_trans hShock (Φ.noCorpseA e sA sB c hDeadB)
 
-/-- Explicit boundary (Astra counterexample): identical consumers CAN rescue each other via
-symmetric resource pooling without component-type asymmetry. -/
+/-- Explicit boundary (Astra counterexample): identical solo consumers exhaust under clamped
+draining dynamics (non-vacuously inhabited for every `r0`), whereas identical consumers CAN rescue
+each other via symmetric resource pooling without component-type asymmetry. -/
 theorem symmetric_harvest_pooling_rescues :
-    (∀ r0 : Nat, ∃ t : Nat, ∀ r : Nat → Nat, r 0 = r0 →
-      (∀ k, r (k + 1) + 1 = r k) → ¬ (1 ≤ r t)) ∧
+    (∀ r0 : Nat, ∃ r : Nat → Nat, r 0 = r0 ∧ ∀ k, r (k + 1) = r k - 1) ∧
+    (∀ r0 : Nat, ∀ r : Nat → Nat, r 0 = r0 →
+      (∀ k, r (k + 1) = r k - 1) → r r0 = 0 ∧ ¬ (1 ≤ r r0)) ∧
     (∃ r1 r2 : Nat → Nat, r1 0 = 1 ∧ r2 0 = 1 ∧
       ∀ (h : Nat → Bool) (t : Nat),
         let h1 := fun k => if h k then 2 else 0
@@ -510,24 +601,19 @@ theorem symmetric_harvest_pooling_rescues :
         1 ≤ r1 t ∧ 1 ≤ r2 t ∧
         r1 (t + 1) + 1 = r1 t + (h1 t + h2 t) / 2 ∧
         r2 (t + 1) + 1 = r2 t + (h1 t + h2 t) / 2) := by
-  refine ⟨?_, ?_⟩
+  refine ⟨?_, ?_, ?_⟩
   · intro r0
-    refine ⟨r0, ?_⟩
-    intro r hr0 hStep hAlive
-    have hInv : ∀ k, r k + k = r0 := by
+    exact ⟨fun k => r0 - k, Nat.sub_zero r0, fun _ => rfl⟩
+  · intro r0 r hr0 hStep
+    have hInv : ∀ k, r k = r0 - k := by
       intro k
       induction k with
       | zero => exact hr0
-      | succ k ih =>
-          have hS : r (k + 1) + 1 = r k := hStep k
-          calc r (k + 1) + (k + 1) = (r (k + 1) + k) + 1 := (Nat.add_assoc _ k 1).symm
-            _ = (r (k + 1) + 1) + k := Nat.add_right_comm _ k 1
-            _ = r k + k := congrArg (· + k) hS
-            _ = r0 := ih
-    have hEq := hInv r0
-    have hLe : r r0 + r0 ≤ r0 := Nat.le_of_eq hEq
-    have hPos : r0 + 1 ≤ r r0 + r0 := Nat.add_comm 1 r0 ▸ Nat.add_le_add_right hAlive r0
-    exact Nat.not_lt_of_le (Nat.le_trans hPos hLe) (Nat.lt_succ_self r0)
+      | succ k ih => rw [hStep k, ih]; rfl
+    have hZ : r r0 = 0 := by rw [hInv r0, Nat.sub_self]
+    refine ⟨hZ, fun h1 => ?_⟩
+    have hBad : 1 ≤ 0 := hZ ▸ h1
+    exact Nat.not_succ_le_zero 0 hBad
   · refine ⟨fun _ => 1, fun _ => 1, rfl, rfl, ?_⟩
     intro h t
     refine ⟨Nat.le_refl 1, Nat.le_refl 1, ?_, ?_⟩ <;>
@@ -627,8 +713,8 @@ theorem allWords_mem_iff : ∀ {d m : Nat} {w : List Nat},
             have hv : v ∈ rangeList (m + 1) := mem_rangeList_iff.mpr (Nat.lt_succ_of_le hvLe)
             exact mem_flatMap_iff.mpr ⟨v, hv, ListTests.mem_map_iff.mpr ⟨tl, htl, rfl⟩⟩⟩
 
-/-- Causal debit-before-credit crossfeeding run (`1` unit of `b` per round for A, `q` units of `a_i`
-per round for B). -/
+/-- Causal draw-before-replenishment cross-supply run (`1` unit of `b` per round for A, `q` units
+of `a_i` per round for B). -/
 structure CrossSupplyRun (u : List Nat) (i q : Nat) where
   rA_b : Nat → Nat
   rB_a : Nat → Nat
@@ -692,7 +778,7 @@ theorem crossSupply_solo_exhausts :
       Nat.add_comm 1 (run.rB_a 0) ▸ Nat.add_le_add_right hQ (run.rB_a 0)
     exact Nat.not_lt_of_le (Nat.le_trans hPos hLe) (Nat.lt_succ_self (run.rB_a 0))
 
-/-- Exact crossfeeding theorem: mutual causal viability holds iff `q ≤ getNat u i`. -/
+/-- Exact cross-supply theorem: mutual causal viability holds iff `q ≤ getNat u i`. -/
 theorem crossSupply_context_iff (u : List Nat) (i q : Nat) (hq : 0 < q) :
     CrossSupplyLive (i, q) u ↔ q ≤ getNat u i := by
   refine ⟨?_, ?_⟩
@@ -790,16 +876,76 @@ theorem getNat_eq_of_lt_length : ∀ {u v : List Nat} {d : Nat},
           (fun i hi => hEq (i + 1) (Nat.succ_lt_succ hi))
       rw [hHead, hTail]
 
-/-- Sharp exponential interface bound `(m + 1) ^ d`: lower bound AND constructive attainment. -/
-theorem crossSupply_exact_summary_sharp_bound (d m : Nat) (_hm : 1 ≤ m) :
+def natMin (a b : Nat) : Nat :=
+  match Nat.ble a b with
+  | true => a
+  | false => b
+
+theorem natMin_le_right (a b : Nat) : natMin a b ≤ b := by
+  dsimp only [natMin]
+  cases h : Nat.ble a b with
+  | true => exact natBle_true_to_le h
+  | false => exact Nat.le_refl b
+
+theorem natMin_le_left (a b : Nat) : natMin a b ≤ a := by
+  dsimp only [natMin]
+  cases h : Nat.ble a b with
+  | true => exact Nat.le_refl a
+  | false =>
+      cases Nat.lt_or_ge b a with
+      | inl hLt => exact Nat.le_of_lt hLt
+      | inr hGe =>
+          have hTrue : Nat.ble a b = true := le_to_natBle_true hGe
+          rw [h] at hTrue
+          exact Bool.noConfusion hTrue
+
+theorem natMin_eq_left_of_le {a b : Nat} (h : a ≤ b) : natMin a b = a := by
+  dsimp only [natMin]
+  have hTrue : Nat.ble a b = true := le_to_natBle_true h
+  rw [hTrue]
+
+def clampWordFrom (start : Nat) : Nat → Nat → List Nat → List Nat
+  | 0, _, _ => []
+  | d + 1, m, u => natMin (getNat u start) m :: clampWordFrom (start + 1) d m u
+
+/-- Globally finite summary encoder projecting ANY list `u` into `allWords d m` of cardinality
+`(m + 1) ^ d`. -/
+def clampWord (d m : Nat) (u : List Nat) : List Nat :=
+  clampWordFrom 0 d m u
+
+theorem clampWordFrom_length (start : Nat) : ∀ d m : Nat, ∀ u : List Nat,
+    (clampWordFrom start d m u).length = d
+  | 0, _, _ => rfl
+  | d + 1, m, u => congrArg Nat.succ (clampWordFrom_length (start + 1) d m u)
+
+theorem getNat_clampWordFrom : ∀ (d start m i : Nat) (u : List Nat), i < d →
+    getNat (clampWordFrom start d m u) i = natMin (getNat u (start + i)) m
+  | 0, _, _, _, _, hi => absurd hi (Nat.not_lt_zero _)
+  | _ + 1, start, m, 0, u, _ =>
+      (Nat.add_zero start).symm ▸ rfl
+  | d + 1, start, m, i + 1, u, hi => by
+      have hRec := getNat_clampWordFrom d (start + 1) m i u (Nat.lt_of_succ_lt_succ hi)
+      have hAssoc : start + 1 + i = start + (i + 1) := Nat.add_right_comm start 1 i
+      exact hRec.trans (congrArg (fun idx => natMin (getNat u idx) m) hAssoc)
+
+theorem clampWord_mem_allWords (d m : Nat) (u : List Nat) : clampWord d m u ∈ allWords d m := by
+  apply (allWords_mem_iff (d := d) (m := m) (w := clampWord d m u)).mpr
+  refine ⟨clampWordFrom_length 0 d m u, ?_⟩
+  intro i hi
+  rw [clampWord, getNat_clampWordFrom d 0 m i u hi]
+  exact natMin_le_right _ m
+
+/-- Sharp exponential interface bound `(m + 1) ^ d`: lower bound AND globally finite constructive
+attainment via `clampWord d m`. -/
+theorem crossSupply_exact_summary_sharp_bound (d m : Nat) :
     (∀ {Q : Type} (q : List Nat → Q) (codes : List Q),
       (∀ w, w ∈ allWords d m → q w ∈ codes) →
       ExactSummary (fun (ctx : Nat × Nat) (u : List Nat) =>
         ctx.1 < d ∧ 0 < ctx.2 ∧ ctx.2 ≤ m ∧ CrossSupplyLive ctx u) q →
       (m + 1) ^ d ≤ codes.length) ∧
     (ExactSummary (fun (ctx : Nat × Nat) (u : List Nat) =>
-        ctx.1 < d ∧ 0 < ctx.2 ∧ ctx.2 ≤ m ∧ CrossSupplyLive ctx u) (fun u => u) ∧
-      (∀ w, w ∈ allWords d m → w ∈ allWords d m) ∧
+        ctx.1 < d ∧ 0 < ctx.2 ∧ ctx.2 ≤ m ∧ CrossSupplyLive ctx u) (clampWord d m) ∧
+      (∀ u : List Nat, clampWord d m u ∈ allWords d m) ∧
       (allWords d m).length = (m + 1) ^ d) := by
   let liveD : Nat × Nat → List Nat → Prop := fun ctx u =>
     ctx.1 < d ∧ 0 < ctx.2 ∧ ctx.2 ≤ m ∧ CrossSupplyLive ctx u
@@ -845,82 +991,144 @@ theorem crossSupply_exact_summary_sharp_bound (d m : Nat) (_hm : 1 ≤ m) :
         (hDistCtx (allWords_distinct d m) (fun _ hw => hw)) hCover hExact
     rw [allWords_length d m] at hLen
     exact hLen
-  · refine ⟨⟨fun ctx u => liveD ctx u, fun _ _ => ⟨fun h => h, fun h => h⟩⟩,
-      fun _ hw => hw, allWords_length d m⟩
+  · refine ⟨⟨fun ctx z => liveD ctx z, ?_⟩, clampWord_mem_allWords d m, allWords_length d m⟩
+    intro ctx u
+    dsimp only [liveD]
+    refine ⟨?_, ?_⟩
+    · rintro ⟨hi, hqPos, hqLe, hLiveZ⟩
+      refine ⟨hi, hqPos, hqLe, (crossSupply_context_iff u ctx.1 ctx.2 hqPos).mpr ?_⟩
+      have hLeClamp : ctx.2 ≤ getNat (clampWord d m u) ctx.1 :=
+        (crossSupply_context_iff (clampWord d m u) ctx.1 ctx.2 hqPos).mp hLiveZ
+      rw [clampWord, getNat_clampWordFrom d 0 m ctx.1 u hi, Nat.zero_add] at hLeClamp
+      exact Nat.le_trans hLeClamp (natMin_le_left _ m)
+    · rintro ⟨hi, hqPos, hqLe, hLiveU⟩
+      refine ⟨hi, hqPos, hqLe, (crossSupply_context_iff (clampWord d m u) ctx.1 ctx.2 hqPos).mpr ?_⟩
+      have hLeU : ctx.2 ≤ getNat u ctx.1 := (crossSupply_context_iff u ctx.1 ctx.2 hqPos).mp hLiveU
+      rw [clampWord, getNat_clampWordFrom d 0 m ctx.1 u hi, Nat.zero_add]
+      dsimp only [natMin]
+      cases hCmp : Nat.ble (getNat u ctx.1) m with
+      | true => exact hLeU
+      | false => exact hqLe
 
-/-- Causal pathology corollary: withdrawing export stops partner `B_{i, q}` in finite time,
-halting return `sendB`, which then drains the withdrawer `A` after another finite interval. -/
-theorem crossSupply_withdrawal_kills_both (q T0 rB0 rA0 : Nat) (hq : 0 < q)
+theorem sat_drain_bound (f g : Nat → Nat) (q T0 r0 : Nat) (hq : 1 ≤ q)
+    (hDyn : ∀ t, f (t + 1) = f t + g t - q) (hZ : ∀ t, T0 ≤ t → g t = 0) (hf0 : f T0 = r0) :
+    ∀ d, f (T0 + d) ≤ r0 - d := by
+  intro d
+  induction d with
+  | zero => exact hf0 ▸ Nat.le_refl r0
+  | succ d ih =>
+      have hG0 : g (T0 + d) = 0 := hZ (T0 + d) (Nat.le_add_right T0 d)
+      have hStep : f (T0 + (d + 1)) = f (T0 + d) - q := by
+        have hD := hDyn (T0 + d)
+        rw [hG0, Nat.add_zero] at hD
+        exact hD
+      calc f (T0 + (d + 1)) = f (T0 + d) - q := hStep
+        _ ≤ f (T0 + d) - 1 := nat_sub_anti_right hq
+        _ ≤ (r0 - d) - 1 := nat_sub_mono_left ih
+        _ = r0 - (d + 1) := rfl
+
+theorem sat_drain_hits_zero_forever (f g : Nat → Nat) (q T0 r0 : Nat) (hq : 1 ≤ q)
+    (hDyn : ∀ t, f (t + 1) = f t + g t - q) (hZ : ∀ t, T0 ≤ t → g t = 0) (hf0 : f T0 = r0) :
+    ∀ t, T0 + r0 ≤ t → f t = 0 := by
+  intro t ht
+  have hSum : T0 + (r0 + (t - (T0 + r0))) = t :=
+    (Nat.add_assoc T0 r0 (t - (T0 + r0))).symm ▸ add_sub_of_le ht
+  have hBnd := sat_drain_bound f g q T0 r0 hq hDyn hZ hf0 (r0 + (t - (T0 + r0)))
+  have hZero : r0 - (r0 + (t - (T0 + r0))) = 0 :=
+    Nat.le_antisymm (Nat.le_trans (nat_sub_anti_right (Nat.le_add_right r0 _))
+      (Nat.le_of_eq (Nat.sub_self r0))) (Nat.zero_le _)
+  rw [hSum] at hBnd
+  exact Nat.le_antisymm (hZero ▸ hBnd) (Nat.zero_le _)
+
+/-- Causal two-stage withdrawal cascade under clamped saturating dynamics: withdrawing export
+`sendA` forces partner `B` to zero by `T0 + rB0`, which via `hStopB` cuts `sendB` permanently,
+which in turn drains withdrawer `A` to zero at a finite time `tA ≥ T0 + rB0`. -/
+theorem crossSupply_withdrawal_kills_both (q T0 rB0 : Nat) (hq : 0 < q)
     (rA_b rB_a sendA sendB : Nat → Nat)
-    (hBalB : ∀ t, rB_a (t + 1) + q = rB_a t + sendA t)
-    (hBalA : ∀ t, rA_b (t + 1) + 1 = rA_b t + sendB t)
+    (hDynB : ∀ t, rB_a (t + 1) = rB_a t + sendA t - q)
+    (hDynA : ∀ t, rA_b (t + 1) = rA_b t + sendB t - 1)
     (hWithdrawn : ∀ t, T0 ≤ t → sendA t = 0)
-    (_hNoAltB : ∀ t, rB_a t < q → sendB t = 0)
+    (hStopB : ∀ t, rB_a t < q → sendB t = 0)
     (hrB0 : rB_a T0 = rB0) :
-    (∃ tB, T0 ≤ tB ∧ rB_a tB < q) ∧
-    (∀ T1, T0 ≤ T1 → (∀ t, T1 ≤ t → sendB t = 0) → rA_b T1 = rA0 →
-      ∃ tA, T1 ≤ tA ∧ ¬ (1 ≤ rA_b tA)) := by
-  refine ⟨?_, ?_⟩
-  · refine ⟨T0 + rB0, Nat.le_add_right T0 rB0, ?_⟩
-    have hInvB : ∀ d, rB_a (T0 + d) + d * q = rB0 := by
-      intro d
-      induction d with
-      | zero =>
-          rw [Nat.add_zero, Nat.zero_mul, Nat.add_zero]
-          exact hrB0
-      | succ d ih =>
-          have hS0 : sendA (T0 + d) = 0 := hWithdrawn (T0 + d) (Nat.le_add_right T0 d)
-          have hStep : rB_a (T0 + (d + 1)) + q = rB_a (T0 + d) := by
-            have hb := hBalB (T0 + d)
-            rw [hS0, Nat.add_zero] at hb
-            exact hb
-          calc rB_a (T0 + (d + 1)) + (d + 1) * q
-              = rB_a (T0 + (d + 1)) + (d * q + q) :=
-                  congrArg (rB_a (T0 + (d + 1)) + ·) (Nat.succ_mul d q)
-            _ = (rB_a (T0 + (d + 1)) + d * q) + q := (Nat.add_assoc _ (d * q) q).symm
-            _ = (rB_a (T0 + (d + 1)) + q) + d * q := Nat.add_right_comm _ (d * q) q
-            _ = rB_a (T0 + d) + d * q := congrArg (· + d * q) hStep
-            _ = rB0 := ih
-    have hEq := hInvB rB0
-    have hMul : rB0 ≤ rB0 * q := by
-      calc rB0 = rB0 * 1 := (Nat.mul_one _).symm
-        _ ≤ rB0 * q := Nat.mul_le_mul_left _ hq
-    cases Nat.lt_or_ge (rB_a (T0 + rB0)) q with
-    | inl hLt => exact hLt
-    | inr hGe =>
-        cases rB0 with
-        | zero =>
-            rw [Nat.zero_mul, Nat.add_zero] at hEq
-            have h0 : rB_a T0 = 0 := hEq
-            exact absurd (h0 ▸ hGe) (Nat.not_le_of_gt hq)
-        | succ rB0' =>
-            have hPos : (rB0' + 1) + 1 ≤ rB_a (T0 + (rB0' + 1)) + (rB0' + 1) * q :=
-              Nat.add_comm 1 (rB0' + 1) ▸ Nat.add_le_add (Nat.le_trans hq hGe) hMul
-            exact absurd (Nat.le_trans hPos (Nat.le_of_eq hEq)) (Nat.not_lt_of_le (Nat.le_refl _))
-  · intro T1 _ hZeroB hrA1
-    refine ⟨T1 + rA0, Nat.le_add_right T1 rA0, ?_⟩
-    have hInvA : ∀ d, rA_b (T1 + d) + d = rA0 := by
-      intro d
-      induction d with
-      | zero =>
-          rw [Nat.add_zero, Nat.add_zero]
-          exact hrA1
-      | succ d ih =>
-          have hS0 : sendB (T1 + d) = 0 := hZeroB (T1 + d) (Nat.le_add_right T1 d)
-          have hStep : rA_b (T1 + (d + 1)) + 1 = rA_b (T1 + d) := by
-            have hb := hBalA (T1 + d)
-            rw [hS0, Nat.add_zero] at hb
-            exact hb
-          calc rA_b (T1 + (d + 1)) + (d + 1)
-              = (rA_b (T1 + (d + 1)) + d) + 1 := (Nat.add_assoc _ d 1).symm
-            _ = (rA_b (T1 + (d + 1)) + 1) + d := Nat.add_right_comm _ d 1
-            _ = rA_b (T1 + d) + d := congrArg (· + d) hStep
-            _ = rA0 := ih
-    intro hAlive
-    have hLe : rA_b (T1 + rA0) + rA0 ≤ rA0 := Nat.le_of_eq (hInvA rA0)
-    have hPos : rA0 + 1 ≤ rA_b (T1 + rA0) + rA0 :=
-      Nat.add_comm 1 rA0 ▸ Nat.add_le_add_right hAlive rA0
-    exact Nat.not_lt_of_le (Nat.le_trans hPos hLe) (Nat.lt_succ_self rA0)
+    (∀ t, T0 + rB0 ≤ t → rB_a t = 0 ∧ rB_a t < q ∧ sendB t = 0) ∧
+    (∃ tA, T0 + rB0 ≤ tA ∧ rA_b tA = 0 ∧ ¬ (1 ≤ rA_b tA)) := by
+  have hBZero : ∀ t, T0 + rB0 ≤ t → rB_a t = 0 :=
+    sat_drain_hits_zero_forever rB_a sendA q T0 rB0 hq hDynB hWithdrawn hrB0
+  have hBCascade : ∀ t, T0 + rB0 ≤ t → rB_a t = 0 ∧ rB_a t < q ∧ sendB t = 0 := by
+    intro t ht
+    have hZ := hBZero t ht
+    have hLt : rB_a t < q := hZ ▸ hq
+    exact ⟨hZ, hLt, hStopB t hLt⟩
+  refine ⟨hBCascade, ?_⟩
+  let T1 := T0 + rB0
+  let rA1 := rA_b T1
+  refine ⟨T1 + rA1, Nat.le_add_right T1 rA1, ?_⟩
+  have hAZ := sat_drain_hits_zero_forever rA_b sendB 1 T1 rA1 (Nat.le_refl 1) hDynA
+    (fun t ht => (hBCascade t ht).2.2) rfl (T1 + rA1) (Nat.le_refl (T1 + rA1))
+  refine ⟨hAZ, fun h1 => ?_⟩
+  have hBad : 1 ≤ 0 := hAZ ▸ h1
+  exact Nat.not_succ_le_zero 0 hBad
+
+def simClampTraj (r0 : Nat) (step : Nat → Nat → Nat) : Nat → Nat
+  | 0 => r0
+  | t + 1 => step t (simClampTraj r0 step t)
+
+/-- Non-vacuity witness for `crossSupply_withdrawal_kills_both`: explicitly inhabits
+`(rA_b, rB_a, sendA, sendB)` satisfying every hypothesis of `crossSupply_withdrawal_kills_both`
+for arbitrary positive `q`, cutoff time `T0`, and initial reserves `(rB0, rA0)`. -/
+theorem crossSupply_withdrawal_witness_inhabited (q T0 rB0 rA0 : Nat) :
+    ∃ rA_b rB_a sendA sendB : Nat → Nat,
+      (∀ t, rB_a (t + 1) = rB_a t + sendA t - q) ∧
+      (∀ t, rA_b (t + 1) = rA_b t + sendB t - 1) ∧
+      (∀ t, T0 ≤ t → sendA t = 0) ∧
+      (∀ t, rB_a t < q → sendB t = 0) ∧
+      rB_a T0 = rB0 ∧ rA_b 0 = rA0 := by
+  let rB_a : Nat → Nat := fun t => match Nat.ble (t + 1) T0 with | true => rB0 | false => rB0 - (t - T0) * q
+  let sendA : Nat → Nat := fun t => match Nat.ble (t + 1) T0 with | true => q | false => 0
+  let sendB : Nat → Nat := fun t => match Nat.ble (rB_a t + 1) q with | true => 0 | false => 1
+  let rA_b : Nat → Nat := simClampTraj rA0 (fun t cur => cur + sendB t - 1)
+  refine ⟨rA_b, rB_a, sendA, sendB, ?_, fun _ => rfl, ?_, ?_, ?_, rfl⟩
+  · intro t
+    dsimp only [rB_a, sendA]
+    cases h1 : Nat.ble (t + 1 + 1) T0 with
+    | true =>
+        have ht1 : t + 1 ≤ T0 := Nat.le_trans (Nat.le_succ _) (natBle_true_to_le h1)
+        have hTrue1 : Nat.ble (t + 1) T0 = true := le_to_natBle_true ht1
+        rw [hTrue1]
+        exact (Naturals.add_sub_cancel rB0 q).symm
+    | false =>
+        cases h0 : Nat.ble (t + 1) T0 with
+        | true =>
+            have hLe : t + 1 ≤ T0 := natBle_true_to_le h0
+            have hNotSucc : ¬ (t + 1 + 1 ≤ T0) := fun h => by
+              have hFalse := h1
+              rw [le_to_natBle_true h] at hFalse
+              exact Bool.noConfusion hFalse
+            have hT0Eq : t + 1 = T0 := Nat.le_antisymm hLe (Nat.not_lt.mp fun hLt => hNotSucc hLt)
+            rw [hT0Eq, Nat.sub_self, Nat.zero_mul, Nat.sub_zero]
+            exact (Naturals.add_sub_cancel rB0 q).symm
+        | false =>
+            have hGt : T0 < t + 1 := Nat.lt_of_not_ge (fun h => by
+              have hb := le_to_natBle_true h
+              rw [h0] at hb
+              exact Bool.noConfusion hb)
+            have hGe : T0 ≤ t := Nat.le_of_lt_succ hGt
+            have hSub : t + 1 - T0 = (t - T0) + 1 := nat_add_one_sub_of_le hGe
+            dsimp only
+            rw [hSub, Nat.succ_mul, nat_sub_add_eq_sub_sub, Nat.add_zero]
+  · intro t ht
+    dsimp only [sendA]
+    cases h : Nat.ble (t + 1) T0 with
+    | false => rfl
+    | true => exact absurd (natBle_true_to_le h) (Nat.not_le_of_gt (Nat.lt_succ_of_le ht))
+  · intro t ht
+    dsimp only [sendB]
+    have hBle : Nat.ble (rB_a t + 1) q = true := le_to_natBle_true ht
+    rw [hBle]
+  · dsimp only [rB_a]
+    cases h : Nat.ble (T0 + 1) T0 with
+    | false => rw [Nat.sub_self, Nat.zero_mul, Nat.sub_zero]
+    | true => exact absurd (natBle_true_to_le h) (Nat.not_le_of_gt (Nat.lt_succ_self T0))
 
 /-- Information-class obstruction: no single controller action works across an unresolved
 information class `B` whose safe-action intersection is empty. -/
@@ -970,12 +1178,12 @@ theorem evalStages_append (steps1 steps2 : List Nat) (avail : Nat → Prop) :
       exact ih (fun x => avail x ∨ (avail s ∧ x = s + 1)) t
 
 /-- Any causal assembly of `≤ k` primitive `+1` converters reaches at most stage `k`. -/
-theorem chain_allowance_reach_bound (steps : List Nat) (k : Nat) (hAllow : steps.length ≤ k) :
+theorem chain_depth_reach_bound (steps : List Nat) (k : Nat) (hDepth : steps.length ≤ k) :
     ∀ s, evalStages (fun x => x = 0) steps s → s ≤ k := by
   intro s hs
   have hBnd := evalStages_reach_bound steps (fun x => x = 0) 0 (fun t ht => ht ▸ Nat.le_refl 0) s hs
   rw [Nat.zero_add] at hBnd
-  exact Nat.le_trans hBnd hAllow
+  exact Nat.le_trans hBnd hDepth
 
 def buildChain : Nat → List Nat
   | 0 => []
@@ -1006,8 +1214,9 @@ theorem buildChain_reaches : ∀ k j : Nat, j ≤ k →
       | inr hLt =>
           exact .inl (ih j (Nat.le_of_lt_succ hLt))
 
-/-- Explicit causal debit-before-credit flow run along a `k`-stage catalytic ladder with
-per-converter dissipation upkeep `μ` drawn from raw stage-`0` external supply `S_ext`. -/
+/-- Explicit causal draw-before-replenishment flow run along a `k`-stage catalytic ladder with
+per-converter dissipation upkeep `μ` drawn from raw stage-`0` external supply `S_ext`
+(and active terminal outflow `q` at all `k ≥ 0`). -/
 structure CatalyticFlowRun (k q S_ext μ : Nat) where
   r : Nat → Nat → Nat
   send : Nat → Nat → Nat
@@ -1016,7 +1225,8 @@ structure CatalyticFlowRun (k q S_ext μ : Nat) where
     (∀ j, j ≤ k → q ≤ r j t) ∧
     (k * μ + inflow0 t ≤ S_ext) ∧
     (∀ j, j < k → send j t ≤ r j t) ∧
-    (r 0 (t + 1) + send 0 t = r 0 t + inflow0 t) ∧
+    (k = 0 → r 0 (t + 1) + q = r 0 t + inflow0 t) ∧
+    (0 < k → r 0 (t + 1) + send 0 t = r 0 t + inflow0 t) ∧
     (∀ j, j + 1 < k → r (j + 1) (t + 1) + send (j + 1) t = r (j + 1) t + send j t) ∧
     (0 < k → r k (t + 1) + q = r k t + send (k - 1) t)
 
@@ -1027,7 +1237,56 @@ theorem catalytic_chain_causally_live (k q S_ext μ : Nat) (hSupply : k * μ + q
             inflow0 := fun _ => q
             stepOk := fun _ =>
               ⟨fun _ _ => Nat.le_refl q, hSupply, fun _ _ => Nat.le_refl q,
-               rfl, fun _ _ => rfl, fun _ => rfl⟩ }⟩
+               fun _ => rfl, fun _ => rfl, fun _ _ => rfl, fun _ => rfl⟩ }⟩
+
+theorem catalytic_flow_zero_depth_supply_bound {q S_ext μ : Nat}
+    (hRun : Nonempty (CatalyticFlowRun 0 q S_ext μ)) :
+    q ≤ S_ext := by
+  obtain ⟨run⟩ := hRun
+  cases Nat.lt_or_ge S_ext q with
+  | inr hGe => exact hGe
+  | inl hLt =>
+      have hδ : 1 ≤ q - S_ext := SupportGated.sub_pos_of_lt hLt
+      have hInv : ∀ t, run.r 0 t + t * (q - S_ext) ≤ run.r 0 0 := by
+        intro t
+        induction t with
+        | zero =>
+            rw [Nat.zero_mul, Nat.add_zero]
+            exact Nat.le_refl _
+        | succ t ih =>
+            have hStep := run.stepOk t
+            have hIn : run.inflow0 t ≤ S_ext := by
+              have hS := hStep.2.1
+              rw [Nat.zero_mul, Nat.zero_add] at hS
+              exact hS
+            have hAdd : run.inflow0 t + (q - S_ext) ≤ q :=
+              Nat.le_trans (Nat.add_le_add_right hIn (q - S_ext))
+                (Nat.le_of_eq (add_sub_of_le (Nat.le_of_lt hLt)))
+            have hBal : run.r 0 (t + 1) + q = run.r 0 t + run.inflow0 t := hStep.2.2.2.1 rfl
+            have hSum1 : run.r 0 (t + 1) + q + (q - S_ext) ≤ run.r 0 t + q := by
+              rw [hBal, Nat.add_assoc]
+              exact Nat.add_le_add_left hAdd (run.r 0 t)
+            have hDrop : run.r 0 (t + 1) + (q - S_ext) ≤ run.r 0 t :=
+              le_of_add_le_add_right q (Nat.add_right_comm (run.r 0 (t + 1)) (q - S_ext) q ▸ hSum1)
+            calc run.r 0 (t + 1) + (t + 1) * (q - S_ext)
+                = run.r 0 (t + 1) + (t * (q - S_ext) + (q - S_ext)) :=
+                    congrArg (run.r 0 (t + 1) + ·) (Nat.succ_mul t (q - S_ext))
+              _ = (run.r 0 (t + 1) + t * (q - S_ext)) + (q - S_ext) :=
+                  (Nat.add_assoc _ (t * (q - S_ext)) (q - S_ext)).symm
+              _ = (run.r 0 (t + 1) + (q - S_ext)) + t * (q - S_ext) :=
+                  Nat.add_right_comm _ (t * (q - S_ext)) (q - S_ext)
+              _ ≤ run.r 0 t + t * (q - S_ext) := Nat.add_le_add_right hDrop (t * (q - S_ext))
+              _ ≤ run.r 0 0 := ih
+      have hMul : run.r 0 0 ≤ run.r 0 0 * (q - S_ext) := by
+        calc run.r 0 0 = run.r 0 0 * 1 := (Nat.mul_one _).symm
+          _ ≤ run.r 0 0 * (q - S_ext) := Nat.mul_le_mul_left _ hδ
+      have hLe : run.r 0 (run.r 0 0) + run.r 0 0 ≤ run.r 0 0 :=
+        Nat.le_trans (Nat.add_le_add_left hMul _) (hInv (run.r 0 0))
+      have hQ : 1 ≤ run.r 0 (run.r 0 0) :=
+        Nat.le_trans (Nat.lt_of_le_of_lt (Nat.zero_le _) hLt) ((run.stepOk (run.r 0 0)).1 0 (Nat.le_refl 0))
+      have hPos : run.r 0 0 + 1 ≤ run.r 0 (run.r 0 0) + run.r 0 0 :=
+        Nat.add_comm 1 (run.r 0 0) ▸ Nat.add_le_add_right hQ (run.r 0 0)
+      exact absurd (Nat.le_trans hPos hLe) (Nat.not_lt_of_le (Nat.le_refl _))
 
 theorem dissipation_depth_ceiling (k q S_ext μ : Nat)
     (hRun : Nonempty (CatalyticFlowRun k q S_ext μ)) :
@@ -1037,8 +1296,16 @@ theorem dissipation_depth_ceiling (k q S_ext μ : Nat)
 
 def AdmissibleWithin (k : Nat) (asm : List Nat) : Prop := asm.length ≤ k
 
-def CatalyticLive (asm : List Nat) (u : List Nat) : Prop :=
-  ∃ s, 1 ≤ s ∧ evalStages (fun x => x = 0) asm s ∧ 1 ≤ getNat u (s - 1)
+/-- Unified parametric catalytic rate test (`CatalyticRateLive ((asm, s), q) u`) combining
+assembly `asm` reaching stage `s` (`1 ≤ s`) with cross-supply throughput `q` at stage `s - 1`. -/
+def CatalyticRateLive (ctx : (List Nat × Nat) × Nat) (u : List Nat) : Prop :=
+  let asm := ctx.1.1
+  let s := ctx.1.2
+  let q := ctx.2
+  1 ≤ s ∧ evalStages (fun x => x = 0) asm s ∧ CrossSupplyLive (s - 1, q) u
+
+def RateContextWithin (k : Nat) (ctx : (List Nat × Nat) × Nat) : Prop :=
+  AdmissibleWithin k ctx.1.1 ∧ 0 < ctx.2
 
 def ContextEqWithin {C S : Type} (adm : C → Prop) (live : C → S → Prop) (s t : S) : Prop :=
   ∀ c, adm c → (live c s ↔ live c t)
@@ -1070,60 +1337,85 @@ def leftSystem (k : Nat) : List Nat := replicateZero k ++ [1]
 def rightSystem (k : Nat) : List Nat := replicateZero (k + 1)
 def separator (k : Nat) : List Nat := buildChain (k + 1)
 
-/-- **Crown Jewel (`generated_context_hierarchy_strict`):** Constructive resource-accounted
-hierarchy strictly separating context class `k` from `k + 1` at every scale `k : Nat`. -/
+/-- **Crown Jewel (`generated_context_hierarchy_strict`):** Unified `CatalyticRateLive` hierarchy
+strictly separating scale class `k` from `k + 1` at every depth `k : Nat`. -/
 theorem generated_context_hierarchy_strict (k : Nat) :
-    ContextEqWithin (AdmissibleWithin k) CatalyticLive (leftSystem k) (rightSystem k) ∧
-    AdmissibleWithin (k + 1) (separator k) ∧
-    CatalyticLive (separator k) (leftSystem k) ∧
-    ¬ CatalyticLive (separator k) (rightSystem k) := by
+    ContextEqWithin (RateContextWithin k) CatalyticRateLive (leftSystem k) (rightSystem k) ∧
+    RateContextWithin (k + 1) ((separator k, k + 1), 1) ∧
+    CatalyticRateLive ((separator k, k + 1), 1) (leftSystem k) ∧
+    ¬ CatalyticRateLive ((separator k, k + 1), 1) (rightSystem k) := by
   refine ⟨?_, ?_, ?_, ?_⟩
-  · intro asm hAdm
-    have hMatch : ∀ s, 1 ≤ s → s ≤ k →
-        getNat (leftSystem k) (s - 1) = getNat (rightSystem k) (s - 1) := by
-      intro s hs1 hsk
+  · intro ⟨⟨asm, s⟩, q⟩ ⟨hAdm, hqPos⟩
+    have hMatch : ∀ s', 1 ≤ s' → s' ≤ k →
+        getNat (leftSystem k) (s' - 1) = getNat (rightSystem k) (s' - 1) := by
+      intro s' hs1 hsk
       have hkPos : 0 < k := Nat.lt_of_lt_of_le (Nat.succ_pos 0) (Nat.le_trans hs1 hsk)
-      have hLt : s - 1 < (replicateZero k).length := by
+      have hLt : s' - 1 < (replicateZero k).length := by
         rw [replicateZero_length k]
-        exact CoreHelpers.sub_lt_of_lt_add (Nat.le_refl 1) hs1
-          (Nat.add_comm 1 k ▸ Nat.lt_of_le_of_lt hsk (Nat.lt_succ_self k))
+        exact nat_sub_lt_of_lt_add hkPos (Nat.lt_of_le_of_lt hsk (Nat.lt_succ_self k))
       dsimp only [leftSystem, rightSystem]
       rw [getNat_append_left (replicateZero k) [1] hLt, getNat_replicateZero, getNat_replicateZero]
     refine ⟨?_, ?_⟩
-    · rintro ⟨s, hs1, hEv, hGet⟩
-      have hsk := chain_allowance_reach_bound asm k hAdm s hEv
-      refine ⟨s, hs1, hEv, ?_⟩
-      rw [← hMatch s hs1 hsk]
-      exact hGet
-    · rintro ⟨s, hs1, hEv, hGet⟩
-      have hsk := chain_allowance_reach_bound asm k hAdm s hEv
-      refine ⟨s, hs1, hEv, ?_⟩
-      rw [hMatch s hs1 hsk]
-      exact hGet
-  · dsimp only [AdmissibleWithin, separator]
+    · rintro ⟨hs1, hEv, hCross⟩
+      have hsk := chain_depth_reach_bound asm k hAdm s hEv
+      have hQ : q ≤ getNat (leftSystem k) (s - 1) :=
+        (crossSupply_context_iff (leftSystem k) (s - 1) q hqPos).mp hCross
+      rw [hMatch s hs1 hsk] at hQ
+      exact ⟨hs1, hEv, (crossSupply_context_iff (rightSystem k) (s - 1) q hqPos).mpr hQ⟩
+    · rintro ⟨hs1, hEv, hCross⟩
+      have hsk := chain_depth_reach_bound asm k hAdm s hEv
+      have hQ : q ≤ getNat (rightSystem k) (s - 1) :=
+        (crossSupply_context_iff (rightSystem k) (s - 1) q hqPos).mp hCross
+      rw [← hMatch s hs1 hsk] at hQ
+      exact ⟨hs1, hEv, (crossSupply_context_iff (leftSystem k) (s - 1) q hqPos).mpr hQ⟩
+  · dsimp only [RateContextWithin, AdmissibleWithin, separator]
     rw [buildChain_length (k + 1)]
-    exact Nat.le_refl (k + 1)
-  · refine ⟨k + 1, Nat.succ_pos k, buildChain_reaches (k + 1) (k + 1) (Nat.le_refl (k + 1)), ?_⟩
-    dsimp only [leftSystem]
+    exact ⟨Nat.le_refl (k + 1), Nat.succ_pos 0⟩
+  · refine ⟨Nat.succ_pos k, buildChain_reaches (k + 1) (k + 1) (Nat.le_refl (k + 1)), ?_⟩
     have hEqIdx : (k + 1) - 1 = (replicateZero k).length := by
       rw [replicateZero_length k]
       exact Naturals.add_sub_cancel k 1
+    refine (crossSupply_context_iff (leftSystem k) ((k + 1) - 1) 1 (Nat.succ_pos 0)).mpr ?_
+    dsimp only [leftSystem]
     rw [hEqIdx, getNat_append_exact]
     exact Nat.le_refl 1
-  · rintro ⟨s, _, _, hGet⟩
-    dsimp only [rightSystem] at hGet
-    rw [getNat_replicateZero] at hGet
-    exact Nat.not_succ_le_zero 0 hGet
+  · rintro ⟨_, _, hCross⟩
+    have hQ := (crossSupply_context_iff (rightSystem k) ((k + 1) - 1) 1 (Nat.succ_pos 0)).mp hCross
+    dsimp only [rightSystem] at hQ
+    rw [getNat_replicateZero] at hQ
+    exact Nat.not_succ_le_zero 0 hQ
 
-/-- Parametric catalytic rate test (`RateLive (i, q) u`) combining depth `i + 1` chain reachability
-with crossfeed throughput `q`, yielding exact exponential lower bound `(m + 1) ^ k`. -/
-def CatalyticRateLive (ctx : (List Nat × Nat) × Nat) (u : List Nat) : Prop :=
-  let asm := ctx.1.1
-  let s := ctx.1.2
-  let q := ctx.2
-  1 ≤ s ∧ evalStages (fun x => x = 0) asm s ∧ CrossSupplyLive (s - 1, q) u
+/-- Anti-ranking directly inside the SAME `CatalyticRateLive` hierarchy once `2 ≤ k`: no total
+preorder respects `CatalyticRateLive` across `RateContextWithin k`. -/
+theorem catalyticRate_anti_ranking (k : Nat) (hk : 2 ≤ k)
+    (le : List Nat → List Nat → Prop) (total : ∀ u v, le u v ∨ le v u) :
+    ¬ SafeOrder (fun ctx u => RateContextWithin k ctx ∧ CatalyticRateLive ctx u) le := by
+  let a : List Nat := [1, 0]
+  let b : List Nat := [0, 1]
+  let ctx1 : (List Nat × Nat) × Nat := ((buildChain 1, 1), 1)
+  let ctx2 : (List Nat × Nat) × Nat := ((buildChain 2, 2), 1)
+  have hAdm1 : RateContextWithin k ctx1 := by
+    dsimp only [RateContextWithin, AdmissibleWithin, ctx1]
+    rw [buildChain_length 1]
+    exact ⟨Nat.le_trans (Nat.le_succ 1) hk, Nat.succ_pos 0⟩
+  have hAdm2 : RateContextWithin k ctx2 := by
+    dsimp only [RateContextWithin, AdmissibleWithin, ctx2]
+    rw [buildChain_length 2]
+    exact ⟨hk, Nat.succ_pos 0⟩
+  have hCA : RateContextWithin k ctx1 ∧ CatalyticRateLive ctx1 a :=
+    ⟨hAdm1, Nat.succ_pos 0, buildChain_reaches 1 1 (Nat.le_refl 1),
+      (crossSupply_context_iff a 0 1 (Nat.succ_pos 0)).mpr (Nat.le_refl 1)⟩
+  have hCnB : ¬ (RateContextWithin k ctx1 ∧ CatalyticRateLive ctx1 b) := fun h =>
+    Nat.not_succ_le_zero 0 ((crossSupply_context_iff b 0 1 (Nat.succ_pos 0)).mp h.2.2.2)
+  have hDB : RateContextWithin k ctx2 ∧ CatalyticRateLive ctx2 b :=
+    ⟨hAdm2, Nat.succ_pos 1, buildChain_reaches 2 2 (Nat.le_refl 2),
+      (crossSupply_context_iff b 1 1 (Nat.succ_pos 0)).mpr (Nat.le_refl 1)⟩
+  have hDnA : ¬ (RateContextWithin k ctx2 ∧ CatalyticRateLive ctx2 a) := fun h =>
+    Nat.not_succ_le_zero 0 ((crossSupply_context_iff a 1 1 (Nat.succ_pos 0)).mp h.2.2.2)
+  exact crossed_contexts_no_total_safe
+    (fun ctx u => RateContextWithin k ctx ∧ CatalyticRateLive ctx u) le total hCA hCnB hDB hDnA
 
-theorem catalytic_hierarchy_exponential_interface_bound (k m : Nat) (hm : 1 ≤ m) :
+theorem catalytic_hierarchy_exponential_interface_bound (k m : Nat) :
     ∀ {Q : Type} (q : List Nat → Q) (codes : List Q),
       (∀ w, w ∈ allWords k m → q w ∈ codes) →
       ExactSummary (fun (ctx : (List Nat × Nat) × Nat) (u : List Nat) =>
@@ -1162,12 +1454,18 @@ theorem catalytic_hierarchy_exponential_interface_bound (k m : Nat) (hm : 1 ≤ 
       refine ⟨Nat.succ_pos c.1, buildChain_reaches (c.1 + 1) (c.1 + 1) (Nat.le_refl _), ?_⟩
       rw [hSub]
       exact hCross
-  exact (crossSupply_exact_summary_sharp_bound k m hm).1 q codes hCover hExactD
+  exact (crossSupply_exact_summary_sharp_bound k m).1 q codes hCover hExactD
+
+/-- Maps a `Bool → Nat` allocation to its scale-`k` capability profile with `o true` placed at the
+scale-`(k + 1)` separator stage `k`. -/
+def scaleProfile (k : Nat) (o : Bool → Nat) : List Nat :=
+  replicateZero k ++ [o true]
 
 /-- Direct join to `Becoming.Optimum.least_of_room`: any optimizer of a scale-`k` rising order
-with `Room` over an uncoupled scale-`(k + 1)` niche reserve (`true`) drives `o true = 0`,
-falling below the causal startup reserve `1` needed for `separator k`. -/
-theorem greedy_scale_k_drain_blocks_lift
+with `Room` over an uncoupled scale-`(k + 1)` niche reserve (`true`) drives `oOpt true = 0`,
+directly killing `CatalyticRateLive` on `separator k` for EVERY `q > 0`, whereas any reserve-keeping
+allocation `oAlt` (`1 ≤ oAlt true`) sustains `separator k`. -/
+theorem greedy_scale_k_drain_blocks_lift (k : Nat)
     {better : (Bool → Nat) → (Bool → Nat) → Prop}
     {eligible : (Bool → Nat) → Prop}
     (hRising : Optimum.Rising [false] better)
@@ -1175,19 +1473,38 @@ theorem greedy_scale_k_drain_blocks_lift
     {o0 oOpt : Bool → Nat}
     (hBaseEligible : eligible o0) (hBaseZero : o0 true = 0)
     (hOpt : Requirement.Frontier eligible better oOpt) :
-    oOpt true = 0 ∧ oOpt true < 1 := by
+    oOpt true = 0 ∧
+    (∀ q, 0 < q → ¬ CatalyticRateLive ((separator k, k + 1), q) (scaleProfile k oOpt)) ∧
+    (∀ oAlt : Bool → Nat, 1 ≤ oAlt true →
+      CatalyticRateLive ((separator k, k + 1), 1) (scaleProfile k oAlt)) := by
   have hLeast := Optimum.least_of_room hRising hRoom hOpt
   have hLe0 : oOpt true ≤ o0 true := hLeast true (.head []) o0 hBaseEligible
   have hEq0 : oOpt true = 0 := Nat.le_antisymm (hBaseZero ▸ hLe0) (Nat.zero_le _)
-  exact ⟨hEq0, hEq0 ▸ Nat.succ_pos 0⟩
+  have hEqIdx : (k + 1) - 1 = (replicateZero k).length := by
+    rw [replicateZero_length k]
+    exact Naturals.add_sub_cancel k 1
+  refine ⟨hEq0, ?_, ?_⟩
+  · rintro q hq ⟨_, _, hCross⟩
+    have hLe := (crossSupply_context_iff (scaleProfile k oOpt) ((k + 1) - 1) q hq).mp hCross
+    dsimp only [scaleProfile] at hLe
+    rw [hEqIdx, getNat_append_exact] at hLe
+    change q ≤ oOpt true at hLe
+    rw [hEq0] at hLe
+    exact Nat.not_lt_of_le hLe hq
+  · intro oAlt hReserve
+    refine ⟨Nat.succ_pos k, buildChain_reaches (k + 1) (k + 1) (Nat.le_refl (k + 1)), ?_⟩
+    refine (crossSupply_context_iff (scaleProfile k oAlt) ((k + 1) - 1) 1 (Nat.succ_pos 0)).mpr ?_
+    dsimp only [scaleProfile]
+    rw [hEqIdx, getNat_append_exact]
+    exact hReserve
 
 /-! ## Part 6: Metaethical Firewall (`not_entails`) -/
 
 def ScaleLiftHierarchyLaw (k : Nat) : Prop :=
-  ContextEqWithin (AdmissibleWithin k) CatalyticLive (leftSystem k) (rightSystem k) ∧
-  AdmissibleWithin (k + 1) (separator k) ∧
-  CatalyticLive (separator k) (leftSystem k) ∧
-  ¬ CatalyticLive (separator k) (rightSystem k)
+  ContextEqWithin (RateContextWithin k) CatalyticRateLive (leftSystem k) (rightSystem k) ∧
+  RateContextWithin (k + 1) ((separator k, k + 1), 1) ∧
+  CatalyticRateLive ((separator k, k + 1), 1) (leftSystem k) ∧
+  ¬ CatalyticRateLive ((separator k, k + 1), 1) (rightSystem k)
 
 theorem scaleLiftHierarchyLaw_holds (k : Nat) : ScaleLiftHierarchyLaw k :=
   generated_context_hierarchy_strict k

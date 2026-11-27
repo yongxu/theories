@@ -144,14 +144,16 @@
     "L1-L3-constructive": {
       "package": "BecomingConstructive",
       "lake_libs": [
-        "GenerativeViability"
+        "GenerativeViability",
+        "ScaleIrreducibility"
       ],
       "mathlib": true,
       "axiom_policy": "zero-axiom-core-plus-standard-mathlib-bridges",
       "freeze_policy": "additive-extension",
-      "description": "Compact constructive generative core (GenerativeViability, 3 submodules + root, 132 theorems): 0-axiom L1 open viability-refinement cone, L2 variational free-energy specialization, and L3 dynamic Type I subalgebra boundary with Luders disturbance.",
+      "description": "Constructive generative & scale-irreducibility cores: GenerativeViability (3 submodules + root, 132 theorems: 0-axiom L1 open viability-refinement cone, L2 variational FEP specialization, L3 dynamic Type I subalgebra boundary) and ScaleIrreducibility (4 submodules + root, 102 theorems / 150 declarations: 0-authored-axiom L1 Core 76 thms, L2 continuous m-capped (m+1)^k margin & bits capacity + Dobrushin transfer, L3 Type I center jump & local widening contrast, PeriodicTable).",
       "modules": [
-        "GenerativeViability"
+        "GenerativeViability",
+        "ScaleIrreducibility"
       ]
     }
   }

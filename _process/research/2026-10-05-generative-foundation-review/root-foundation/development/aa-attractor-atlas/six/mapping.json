@@ -50959,5 +50959,13 @@
     "takes_unbound": {
       "eval-ind-parameter-independent-and-counter-witness": "definition"
     }
+  },
+  "Becoming.ScaleIrreducibility.generated_context_hierarchy_strict": {
+    "family": "B",
+    "source": "source text",
+    "binders": [],
+    "takes_unbound": {
+      "card-discrete-steps": "commitment"
+    }
   }
 }
