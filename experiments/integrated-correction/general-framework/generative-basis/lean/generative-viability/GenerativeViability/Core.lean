@@ -8,6 +8,7 @@ import Becoming.DynamicSiteCapDiscovery
 import Becoming.Significance
 import Becoming.ProjectedLaws
 import Becoming.HeldForReading
+import Becoming.OpenedCorrection
 
 /-!
 # Generative Viability Core (`GenerativeViability.Core`)
@@ -954,6 +955,255 @@ theorem closedLoop_equal_probe_residual_triggers_split {X Act : Type}
       exact hProbeAgree idx p' hSel)).2
   exact ⟨hAgree, empirical_residual_triggers_split_proposal P xs acts ifaceDraw probes fallback
     O₀ b₀ res₀ hx₁ hx₂ hDiffObsRes hProbeBank⟩
+
+def synthesizeResidualProbe {X Act : Type} (P : Plant X Act) (O : Partition X)
+    (a : Act) (probeDraw : Nat) : Probe X :=
+  ⟨fun x => pairCode (O.obs (P.next x a)) (P.stepDraw x a), probeDraw⟩
+
+theorem synthesizeResidualProbe_separates {X Act : Type}
+    (P : Plant X Act) (xs : List X) (O₀ : Partition X) (a : Act) (probeDraw : Nat)
+    {x₁ x₂ : X} (hx₁ : x₁ ∈ xs) (hx₂ : x₂ ∈ xs)
+    (hSameObs : O₀.obs x₁ = O₀.obs x₂)
+    (hBehavDiv : O₀.obs (P.next x₁ a) ≠ O₀.obs (P.next x₂ a) ∨
+      P.stepDraw x₁ a ≠ P.stepDraw x₂ a) :
+    let p := synthesizeResidualProbe P O₀ a probeDraw
+    CandidateSplitProposal O₀ p x₁ x₂ ∧
+    classCount xs O₀ < classCount xs (splitBy O₀ p) := by
+  let p := synthesizeResidualProbe P O₀ a probeDraw
+  have hSep : p.read x₁ ≠ p.read x₂ := by
+    intro hEq
+    obtain ⟨hN, hD⟩ := pairCode_inj hEq
+    exact hBehavDiv.elim (fun h => h hN) (fun h => h hD)
+  have hDiffO : (splitBy O₀ p).obs x₁ ≠ (splitBy O₀ p).obs x₂ :=
+    fun hEq => hSep (pairCode_inj hEq).2
+  exact ⟨⟨hSameObs, hSep⟩,
+    classCount_lt_of_refines_split (splitBy_refines xs O₀ p) hx₁ hx₂ hSameObs hDiffO⟩
+
+theorem selectProbe_some_of_mem_unique {X Act : Type}
+    (xs : List X) (acts : List Act) (stepDebit : X → Act → ExtNat)
+    (ifaceDraw : Partition X → Nat) (floor : Nat) (O : Partition X)
+    (probes : List (Probe X)) (hist : ReceiptHistory) (p : Probe X)
+    (hpMem : p ∈ probes)
+    (hAdm : RefineAdmissible (compatible xs O hist) acts stepDebit ifaceDraw floor O (resLB hist) p)
+    (hFirst : ∀ q, q ∈ probes →
+      RefineAdmissible (compatible xs O hist) acts stepDebit ifaceDraw floor O (resLB hist) q →
+      q = p) :
+    ∃ idx : Nat, selectProbe xs acts stepDebit ifaceDraw floor O probes hist = some (idx, p) := by
+  unfold selectProbe
+  cases hSel : selectProbeAux (compatible xs O hist) acts stepDebit ifaceDraw floor O (resLB hist) 0 probes with
+  | none =>
+    exact absurd hAdm
+      (selectProbeAux_none (compatible xs O hist) acts stepDebit ifaceDraw floor O (resLB hist) 0 probes
+        hSel p hpMem)
+  | some ip =>
+    obtain ⟨idx, q⟩ := ip
+    have hSub := selectProbeAux_some (compatible xs O hist) acts stepDebit ifaceDraw floor O (resLB hist)
+      0 probes hSel
+    have hEq : q = p := hFirst q hSub.1 hSub.2
+    subst hEq
+    exact ⟨idx, rfl⟩
+
+theorem universal_tension_split_opens_correction {X Act : Type}
+    (P : Plant X Act) (xs : List X) (acts : List Act)
+    (ifaceDraw : Partition X → Nat) (O₀ : Partition X)
+    (probes : List (Probe X)) (fallback : Act)
+    (x₀ : X) (res₀ : Nat) (p : Probe X)
+    (acceptable : X → Act → Prop)
+    (hx₀ : x₀ ∈ xs) (hActs : acts ≠ [])
+    (hpMem : p ∈ probes)
+    (hAdm : RefineAdmissible (compatible xs O₀ (initClosedState O₀ x₀ res₀).hist)
+      acts P.stepDebit ifaceDraw P.floor O₀ res₀ p)
+    (hFirst : ∀ q, q ∈ probes →
+      RefineAdmissible (compatible xs O₀ (initClosedState O₀ x₀ res₀).hist)
+        acts P.stepDebit ifaceDraw P.floor O₀ res₀ q → q = p)
+    (hIncompat : ∃ y₁ y₂ : X, O₀.obs y₁ = O₀.obs y₂ ∧
+      ∀ a : Act, ¬ (acceptable y₁ a ∧ acceptable y₂ a))
+    (hPostPolicy : ∃ π : Nat → Act, ∀ s : X, acceptable s (π ((splitBy O₀ p).obs s))) :
+    let st₀ := initClosedState O₀ x₀ res₀
+    let st₁ := closedLoopStep P xs acts ifaceDraw probes fallback st₀
+    st₁.O = splitBy O₀ p ∧
+    classCount xs O₀ < classCount xs st₁.O ∧
+    P.floor ≤ st₁.res ∧
+    OpenedCorrection.OpensAlong
+      (closedLoopProcess P xs acts ifaceDraw probes fallback)
+      (fun st s => st.O.obs s) acceptable (fun st _ => P.floor ≤ st.res) st₀ st₁ := by
+  let st₀ := initClosedState O₀ x₀ res₀
+  let st₁ := closedLoopStep P xs acts ifaceDraw probes fallback st₀
+  obtain ⟨idx, hSel⟩ := selectProbe_some_of_mem_unique xs acts P.stepDebit ifaceDraw P.floor O₀
+    probes st₀.hist p hpMem hAdm hFirst
+  have hO1 : st₁.O = splitBy O₀ p := by
+    change (closedLoopStep P xs acts ifaceDraw probes fallback st₀).O = splitBy O₀ p
+    unfold closedLoopStep
+    dsimp only [st₀, initClosedState] at hSel ⊢
+    rw [hSel]
+  have hClass : classCount xs O₀ < classCount xs st₁.O := by
+    rw [hO1]
+    exact classCount_splitBy_gt_of_dom xs O₀ p (O₀.obs x₀) hAdm.1
+  let O' := splitBy O₀ p
+  let dom := compatible xs O₀ st₀.hist
+  let a := selectAction xs acts P.stepDebit O' (O'.obs x₀) fallback
+  have hx₀Dom : x₀ ∈ dom := mem_fiber_iff.mpr ⟨hx₀, rfl⟩
+  have hFiberHeadEq : fiberHeadroom dom acts P.stepDebit O' (O'.obs x₀) =
+      fiberHeadroom xs acts P.stepDebit O' (O'.obs x₀) := by
+    apply extLe_antisymm
+    · rw [fiberHeadroom_eq_foldExtMin, fiberHeadroom_eq_foldExtMin]
+      refine foldExtMin_mono_on fun act _ =>
+        foldExtMax_le_of_all (fin_zero_le_foldExtMax _ _) fun y hy => ?_
+      obtain ⟨hyDom, hyObs⟩ := mem_fiber_iff.mp hy
+      exact le_foldExtMax_of_mem (f := fun y => P.stepDebit y act)
+        (mem_fiber_iff.mpr ⟨(mem_fiber_iff.mp hyDom).1, hyObs⟩)
+    · rw [fiberHeadroom_eq_foldExtMin, fiberHeadroom_eq_foldExtMin]
+      refine foldExtMin_mono_on fun act _ =>
+        foldExtMax_le_of_all (fin_zero_le_foldExtMax _ _) fun y hy => ?_
+      obtain ⟨hyXs, hyObs⟩ := mem_fiber_iff.mp hy
+      have hyObs0 : O₀.obs y = O₀.obs x₀ := splitBy_refines xs O₀ p y hyXs x₀ hx₀ hyObs
+      exact le_foldExtMax_of_mem (f := fun y => P.stepDebit y act)
+        (mem_fiber_iff.mpr ⟨mem_fiber_iff.mpr ⟨hyXs, hyObs0⟩, hyObs⟩)
+  have hStepDebitLe : ExtLe (P.stepDebit x₀ a) (fiberHeadroom xs acts P.stepDebit O' (O'.obs x₀)) := by
+    have hPick : ExtLe (foldExtMax (fiber xs O' (O'.obs x₀)) (fun y => P.stepDebit y a))
+        (fiberHeadroom xs acts P.stepDebit O' (O'.obs x₀)) := by
+      rw [fiberHeadroom_eq_foldExtMin]
+      exact pickMin_le (fun act => foldExtMax (fiber xs O' (O'.obs x₀)) (fun y => P.stepDebit y act))
+        fallback hActs
+    exact extLe_trans (le_foldExtMax_of_mem (f := fun y => P.stepDebit y a)
+      (mem_fiber_iff.mpr ⟨hx₀, rfl⟩)) hPick
+  have hBurdenLe : ExtLe (extAdd (P.stepDebit x₀ a) (.fin (ifaceDraw O')))
+      (worstTotalBurden dom acts P.stepDebit ifaceDraw O') := by
+    have hTb : ExtLe (extAdd (P.stepDebit x₀ a) (.fin (ifaceDraw O')))
+        (totalBurden dom acts P.stepDebit ifaceDraw O' (O'.obs x₀)) := by
+      unfold totalBurden
+      rw [hFiberHeadEq]
+      exact extAdd_mono hStepDebitLe (extLe_refl _)
+    exact extLe_trans hTb
+      (le_foldExtMax_of_mem (f := fun y => totalBurden dom acts P.stepDebit ifaceDraw O' (O'.obs y))
+        hx₀Dom)
+  have hTotalExtLe : ExtLe (extAdd (.fin (P.floor + p.probeDraw))
+      (extAdd (P.stepDebit x₀ a) (.fin (ifaceDraw O')))) (.fin res₀) :=
+    extLe_trans (extAdd_mono (extLe_refl _) hBurdenLe) hAdm.2.2
+  have hPre :
+      let pOpt := selectProbe xs acts P.stepDebit ifaceDraw P.floor st₀.O probes st₀.hist
+      let O_sel := match pOpt with | none => st₀.O | some (_, p) => splitBy st₀.O p
+      let b' := match pOpt with
+        | none => latestObsClass st₀.hist
+        | some (_, p) => pairCode (latestObsClass st₀.hist) (p.read st₀.x)
+      let a_sel := selectAction xs acts P.stepDebit O_sel b' fallback
+      P.infeasible st₀.x a_sel = false ∧
+      P.floor + P.stepDraw st₀.x a_sel + ifaceDraw O_sel + probeDebitOf pOpt ≤ st₀.res := by
+    dsimp only
+    change let pOpt := selectProbe xs acts P.stepDebit ifaceDraw P.floor O₀ probes st₀.hist
+      let O_sel := match pOpt with | none => O₀ | some (_, p) => splitBy O₀ p
+      let b' := match pOpt with
+        | none => latestObsClass st₀.hist
+        | some (_, p) => pairCode (latestObsClass st₀.hist) (p.read x₀)
+      let a_sel := selectAction xs acts P.stepDebit O_sel b' fallback
+      P.infeasible x₀ a_sel = false ∧
+      P.floor + P.stepDraw x₀ a_sel + ifaceDraw O_sel + probeDebitOf pOpt ≤ res₀
+    rw [hSel]
+    dsimp only [probeDebitOf, latestObsClass]
+    have hInf : P.infeasible x₀ a = false := by
+      cases hB : P.infeasible x₀ a with
+      | false => rfl
+      | true =>
+        have hSD : P.stepDebit x₀ a = .inf := by
+          unfold Plant.stepDebit
+          rw [hB, if_pos rfl]
+        rw [hSD, extAdd_inf_left] at hTotalExtLe
+        exact Bool.noConfusion hTotalExtLe
+    have hSD : P.stepDebit x₀ a = .fin (P.stepDraw x₀ a) := by
+      unfold Plant.stepDebit
+      rw [hInf, if_neg (fun ht => Bool.noConfusion ht)]
+    rw [hSD] at hTotalExtLe
+    have hNat : P.floor + p.probeDraw + (P.stepDraw x₀ a + ifaceDraw O') ≤ res₀ :=
+      (CoreHelpers.natBle_true_iff _ _).mp hTotalExtLe
+    have hNat' : P.floor + P.stepDraw x₀ a + ifaceDraw O' + p.probeDraw ≤ res₀ := by
+      have hEq : P.floor + p.probeDraw + (P.stepDraw x₀ a + ifaceDraw O') =
+          P.floor + P.stepDraw x₀ a + ifaceDraw O' + p.probeDraw := by
+        rw [Nat.add_assoc P.floor p.probeDraw _,
+            Nat.add_comm p.probeDraw (P.stepDraw x₀ a + ifaceDraw O'),
+            ← Nat.add_assoc P.floor (P.stepDraw x₀ a + ifaceDraw O') p.probeDraw,
+            ← Nat.add_assoc P.floor (P.stepDraw x₀ a) (ifaceDraw O')]
+      exact hEq ▸ hNat
+    exact ⟨hInf, hNat'⟩
+  have hFloor : P.floor ≤ st₁.res :=
+    preSafe_implies_postStep_floor P xs acts ifaceDraw probes fallback st₀ hPre
+  have hUncorr : ¬ OpenedCorrection.Correctable
+      (fun st s => st.O.obs s) acceptable (fun st _ => P.floor ≤ st.res) st₀ := by
+    intro ⟨π, hFits⟩
+    obtain ⟨y₁, y₂, hSame, hNo⟩ := hIncompat
+    have h1 := (hFits y₁).1
+    have h2 : acceptable y₂ (π (O₀.obs y₁)) := by
+      have hObs2 := (hFits y₂).1
+      change acceptable y₂ (π (O₀.obs y₂)) at hObs2
+      rw [← hSame] at hObs2
+      exact hObs2
+    exact hNo (π (O₀.obs y₁)) ⟨h1, h2⟩
+  have hCorr : OpenedCorrection.Correctable
+      (fun st s => st.O.obs s) acceptable (fun st _ => P.floor ≤ st.res) st₁ := by
+    obtain ⟨π, hπ⟩ := hPostPolicy
+    refine ⟨π, fun s => ⟨?_, hFloor⟩⟩
+    change acceptable s (π (st₁.O.obs s))
+    rw [hO1]
+    exact hπ s
+  have hTrace : Generative.Trace
+      (closedLoopProcess P xs acts ifaceDraw probes fallback) st₀ [()] st₁ :=
+    .cons ⟨trivial, rfl⟩ (.nil st₁)
+  exact ⟨hO1, hClass, hFloor, ⟨[()], hTrace⟩, hUncorr, hCorr⟩
+
+theorem universal_residual_synthesis_opens_correction {X Act : Type}
+    (P : Plant X Act) (xs : List X) (acts : List Act)
+    (ifaceDraw : Partition X → Nat) (O₀ : Partition X)
+    (a_synth : Act) (probeDraw : Nat) (fallback : Act)
+    (x₀ : X) (res₀ : Nat) {x₁ x₂ : X}
+    (acceptable : X → Act → Prop)
+    (hx₀ : x₀ ∈ xs) (hActs : acts ≠ [])
+    (hx₁ : x₁ ∈ compatible xs O₀ (initClosedState O₀ x₀ res₀).hist)
+    (hx₂ : x₂ ∈ compatible xs O₀ (initClosedState O₀ x₀ res₀).hist)
+    (hBehavDiv : O₀.obs (P.next x₁ a_synth) ≠ O₀.obs (P.next x₂ a_synth) ∨
+      P.stepDraw x₁ a_synth ≠ P.stepDraw x₂ a_synth)
+    (hBurdenLt :
+      let p := synthesizeResidualProbe P O₀ a_synth probeDraw
+      let dom := compatible xs O₀ (initClosedState O₀ x₀ res₀).hist
+      ExtLt (worstTotalBurden dom acts P.stepDebit ifaceDraw (splitBy O₀ p))
+            (worstTotalBurden dom acts P.stepDebit ifaceDraw O₀))
+    (hResLe :
+      let p := synthesizeResidualProbe P O₀ a_synth probeDraw
+      let dom := compatible xs O₀ (initClosedState O₀ x₀ res₀).hist
+      ExtLe (extAdd (.fin (P.floor + probeDraw))
+                    (worstTotalBurden dom acts P.stepDebit ifaceDraw (splitBy O₀ p)))
+            (.fin res₀))
+    (hIncompat : ∃ y₁ y₂ : X, O₀.obs y₁ = O₀.obs y₂ ∧
+      ∀ a : Act, ¬ (acceptable y₁ a ∧ acceptable y₂ a))
+    (hPostPolicy :
+      let p := synthesizeResidualProbe P O₀ a_synth probeDraw
+      ∃ π : Nat → Act, ∀ s : X, acceptable s (π ((splitBy O₀ p).obs s))) :
+    let p := synthesizeResidualProbe P O₀ a_synth probeDraw
+    let st₀ := initClosedState O₀ x₀ res₀
+    let st₁ := closedLoopStep P xs acts ifaceDraw [p] fallback st₀
+    CandidateSplitProposal O₀ p x₁ x₂ ∧
+    classCount xs O₀ < classCount xs (splitBy O₀ p) ∧
+    RefineAdmissible (compatible xs O₀ st₀.hist) acts P.stepDebit ifaceDraw P.floor O₀ res₀ p ∧
+    st₁.O = splitBy O₀ p ∧
+    P.floor ≤ st₁.res ∧
+    OpenedCorrection.OpensAlong
+      (closedLoopProcess P xs acts ifaceDraw [p] fallback)
+      (fun st s => st.O.obs s) acceptable (fun st _ => P.floor ≤ st.res) st₀ st₁ := by
+  let p := synthesizeResidualProbe P O₀ a_synth probeDraw
+  let st₀ := initClosedState O₀ x₀ res₀
+  let dom := compatible xs O₀ st₀.hist
+  have hx₁Xs : x₁ ∈ xs := (mem_fiber_iff.mp hx₁).1
+  have hx₂Xs : x₂ ∈ xs := (mem_fiber_iff.mp hx₂).1
+  have hSameObs : O₀.obs x₁ = O₀.obs x₂ :=
+    (mem_fiber_iff.mp hx₁).2.trans (mem_fiber_iff.mp hx₂).2.symm
+  have hSepXs := synthesizeResidualProbe_separates P xs O₀ a_synth probeDraw
+    hx₁Xs hx₂Xs hSameObs hBehavDiv
+  have hSepDom := synthesizeResidualProbe_separates P dom O₀ a_synth probeDraw
+    hx₁ hx₂ hSameObs hBehavDiv
+  have hAdm : RefineAdmissible dom acts P.stepDebit ifaceDraw P.floor O₀ res₀ p :=
+    ⟨hSepDom.2, hBurdenLt, hResLe⟩
+  have hOpen := universal_tension_split_opens_correction P xs acts ifaceDraw O₀ [p] fallback
+    x₀ res₀ p acceptable hx₀ hActs (.head []) hAdm
+    (fun q hq _ => ListTests.mem_singleton_iff.mp hq) hIncompat hPostPolicy
+  exact ⟨hSepXs.1, hSepXs.2, hAdm, hOpen.1, hOpen.2.2.1, hOpen.2.2.2⟩
 
 /-! ### XOR Greedy Single-Probe Stall & `k = 2` Multi-Probe DP Resolution -/
 
