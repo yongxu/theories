@@ -2,8 +2,6 @@
 
 [English](ALIGNMENT-FOUNDATION.md) · [首页](../../README.zh.md) · **对齐基础** · [人工审计指南](HUMAN-AUDIT-GUIDE.zh.md) · [规范地图](CANONICAL-MAP.zh.md) · [一页](ONE-PAGE.zh.md) · [成果登记（英文）](../../RESULTS.md) · [检验](../../TESTS.zh.md) · [审查包](review/README.zh.md)
 
-*本版落后于英文版：它依 2026 年 11 月 27 日的[英文版](ALIGNMENT-FOUNDATION.md)译出，英文版此后有改动，本版尚未随之修订；有出入处，以英文版为准。*
-
 *AI 撰写的技术入口（与现行核验回执同步；核心问题与诊断表阅读约 8 分钟）。本文尚无独立人工审查记录。义以[英文版](ALIGNMENT-FOUNDATION.md)为准。严格留在本地（[AGENTS.md](../../AGENTS.md) 规则 7）。可运行的 60 分钟审计路径见 [HUMAN-AUDIT-GUIDE.zh.md](HUMAN-AUDIT-GUIDE.zh.md)；全仓单一权威总账见 [CANONICAL-MAP.zh.md](CANONICAL-MAP.zh.md)（[英文总账](CANONICAL-MAP.md#live-repository-ledger)）。*
 
 **核心对齐论题。** 只要优化经由有界耦合作用（`Selection.unselected_beyond_coupling`）、规则仅按已经偏好的份额自我重设（`ClosedCapture`）、响应滞后于储备耗减（`PacedStock`）、共享未序列化的基底（`PolyComposition`）或依赖可预测／分裂的证据（`PerformativeRecognition`），固定价值、单一奖励代理与被动评测便会在结构上必然失效。本框架不追逐单一静态效用函数，而是将对齐刻画为**维持开放、节律可行、互惠门控的架构**，使人与 AI 所赖以延续者跨尺度足够早地持续造成差别——同时不让塑造选择本身成为优化目标。
