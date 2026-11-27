@@ -187,16 +187,6 @@
         "Becoming.LaxSim.keptFor_linear_run",
         "Becoming.LaxSim.comp",
         "Becoming.LaxSim.compAdditive",
-        "Becoming.LaxSim.TowerSimPack",
-        "Becoming.LaxSim.towerSim",
-        "Becoming.Tower.flow_once",
-        "Becoming.Tower.uptake_sample",
-        "Becoming.Tower.uptake_reads",
-        "Becoming.towerProcess",
-        "Becoming.towerLevelSim",
-        "Becoming.towerFlowSimPack",
-        "Becoming.towerDirectLaxSim",
-        "Becoming.tower_kernel_transfer",
         "Becoming.WitnessTwoScale.damp",
         "Becoming.WitnessTwoScale.damp40",
         "Becoming.WitnessTwoScale.damp20",
@@ -224,6 +214,23 @@
         "Becoming.WitnessTwoScale.viability_kernel"
       ],
       "sha256": "fdb49dc02a3686db6c223353f7864b9f4dc48162d176ce0583ad88960b507072"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MultiScaleTowerBridge.lean",
+      "role": "proof",
+      "declarations": [
+        "Becoming.LaxSim.TowerSimPack",
+        "Becoming.LaxSim.towerSim",
+        "Becoming.Tower.flow_once",
+        "Becoming.Tower.uptake_sample",
+        "Becoming.Tower.uptake_reads",
+        "Becoming.towerProcess",
+        "Becoming.towerLevelSim",
+        "Becoming.towerFlowSimPack",
+        "Becoming.towerDirectLaxSim",
+        "Becoming.tower_kernel_transfer"
+      ],
+      "sha256": "b0e69f0a197d60d08c48c99fa7811a70dc8dc927a9ccb827ebf7081f4f0fe5b5"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261123T131636.294555Z/verification.json",
@@ -257,6 +264,9 @@
     },
     {
       "en": "24 November 2026 (Wave U2): bridged Becoming.Tower flow refinements directly into LaxSim via SlackDist.drop, towerProcess, towerFlowSimPack, towerDirectLaxSim, and scale-invariant tower_kernel_transfer, and consolidated arithmetic helpers onto CoreHelpers/Prelude. AI-written."
+    },
+    {
+      "en": "27 November 2026 (Wave 3 / ECW3): factored Becoming.Tower bridges into Becoming.MultiScaleTowerBridge (preserving identical Becoming.* FQNs), replaced ProjectedLaws with Becoming.Laws, and specialized LaxSim block-advance and kernel-transfer proofs onto Becoming.Viability.{epochTrace, blockAdvance, blockTraceBound}. AI-written."
     }
   ]
 }

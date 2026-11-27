@@ -299,11 +299,25 @@
         "Becoming.EndogenousEmergence.emergent_order_firewall",
         "Becoming.EndogenousEmergence.endogenous_emergence_sufficiency",
         "Becoming.EndogenousEmergence.item12_endogenous_emergence_and_oplax_master_bridge",
-        "Becoming.EndogenousEmergence.wholeArchitecture_oplax_guarded_bridge",
+        "Becoming.EndogenousEmergence.runToFlatSpanFrom_guarded_oplax_sound"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/StrainWorldCore.lean",
+      "role": "proof",
+      "sha256": "12b24b19bc5e40d6e16fdf9ae7ac37363cc3014bba53904e1fff01745b463fe6",
+      "declarations": [
         "Becoming.EndogenousEmergence.one_probe_universal_insufficiency",
         "Becoming.EndogenousEmergence.silent_cliff_universal_collapse",
-        "Becoming.EndogenousEmergence.thin_strain_band_universal_collapse",
-        "Becoming.EndogenousEmergence.runToFlatSpanFrom_guarded_oplax_sound"
+        "Becoming.EndogenousEmergence.thin_strain_band_universal_collapse"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean",
+      "role": "proof",
+      "sha256": "11888570e2bb9e3da8855eb8813e94bc5758e8fe3ff416fbd887a16745fb52ee",
+      "declarations": [
+        "Becoming.MasterSpine.wholeArchitecture_oplax_guarded_bridge"
       ]
     },
     {

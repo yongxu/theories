@@ -3,7 +3,7 @@ import Becoming.HandoffOptionEntry
 import Becoming.CausalConeDownstream
 import Becoming.PremiseRecognition
 import Becoming.PerformativeRecognition
-import Becoming.LabelledRoles
+import Becoming.Horizon
 
 /-!
 # Cross-Seam Unification Loop (`Becoming.SeamLoop`)
@@ -227,16 +227,11 @@ theorem trace_zeroSwitchDraw_iff_epoch {Epoch Site Env : Type}
     {F : EpochFamily Epoch Site Env} {AllowUpgrade : Epoch → Epoch → Prop} {anchored : Bool}
     {s₀ s₁ : F.State} {acts : List (EpochAct F)} :
     Trace (switchoverEpochProcess F AllowUpgrade (fun _ _ _ => 0) anchored) s₀ acts s₁ ↔
-      Trace (epochProcess F AllowUpgrade anchored) s₀ acts s₁ := by
-  refine ⟨fun htr => ?_, fun htr => ?_⟩
-  · induction htr with
-    | nil s => exact Trace.nil s
-    | cons h _ ih =>
-      exact Trace.cons ((zeroSwitchDraw_step_iff_epochStep F AllowUpgrade anchored _ _ _).mp h) ih
-  · induction htr with
-    | nil s => exact Trace.nil s
-    | cons h _ ih =>
-      exact Trace.cons ((zeroSwitchDraw_step_iff_epochStep F AllowUpgrade anchored _ _ _).mpr h) ih
+      Trace (epochProcess F AllowUpgrade anchored) s₀ acts s₁ :=
+  ⟨Generative.trace_map (f := id) fun _ _ _ h =>
+      (zeroSwitchDraw_step_iff_epochStep F AllowUpgrade anchored _ _ _).mp h,
+   Generative.trace_map (f := id) fun _ _ _ h =>
+      (zeroSwitchDraw_step_iff_epochStep F AllowUpgrade anchored _ _ _).mpr h⟩
 
 /-- Transport `Reach` across zero-draw `switchoverEpochProcess` ↔ `epochProcess`. -/
 theorem reach_zeroSwitchDraw_iff_epoch {Epoch Site Env : Type}

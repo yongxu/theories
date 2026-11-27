@@ -2,7 +2,6 @@ import Becoming.CoreHelpers
 import Becoming.MultiScaleViability
 import Becoming.Undecided
 import Becoming.OplaxHistory
-import Becoming.Clearing
 import Becoming.Standpoints
 
 /-!
@@ -208,29 +207,34 @@ theorem cond_total_push {α : Type} (b : Bool) (f : α → Nat) (xs : List α) :
   | true => rfl
   | false => (total_zero xs).symm
 
-theorem cond_and_swap {O Z : Type} (eqO : O → O → Bool) (eqO_true : ∀ a b, eqO a b = true ↔ a = b)
-    (g : O → Z) (eqZ : Z → Z → Bool) (o₀ o : O) (z : Z) (q : Bool) (m : Nat) :
-    cond (eqO o₀ o) (cond (eqZ (g o₀) z && q) m 0) 0 =
-      cond (eqZ (g o) z) (cond (eqO o₀ o && q) m 0) 0 := by
-  cases ho : eqO o₀ o with
-  | true =>
-    have heq : o₀ = o := (eqO_true o₀ o).mp ho
-    rw [heq]
-    cases eqZ (g o) z <;> cases q <;> rfl
-  | false =>
-    cases eqZ (g o) z <;> cases q <;> rfl
-
 theorem cond_swap_tot {O Z : Type} (eqO : O → O → Bool) (eqO_true : ∀ a b, eqO a b = true ↔ a = b)
     (g : O → Z) (eqZ : Z → Z → Bool) (o₀ o : O) (z : Z) (m : Nat) :
     cond (eqO o₀ o) (cond (eqZ (g o₀) z) m 0) 0 =
       cond (eqZ (g o) z) (cond (eqO o₀ o) m 0) 0 := by
   cases ho : eqO o₀ o with
-  | true =>
-    have heq : o₀ = o := (eqO_true o₀ o).mp ho
-    rw [heq]
-    cases eqZ (g o) z <;> rfl
-  | false =>
-    cases eqZ (g o) z <;> rfl
+  | true => rw [(eqO_true o₀ o).mp ho]; cases eqZ (g o) z <;> rfl
+  | false => cases eqZ (g o) z <;> rfl
+
+theorem cond_and_swap {O Z : Type} (eqO : O → O → Bool) (eqO_true : ∀ a b, eqO a b = true ↔ a = b)
+    (g : O → Z) (eqZ : Z → Z → Bool) (o₀ o : O) (z : Z) (q : Bool) (m : Nat) :
+    cond (eqO o₀ o) (cond (eqZ (g o₀) z && q) m 0) 0 =
+      cond (eqZ (g o) z) (cond (eqO o₀ o && q) m 0) 0 := by
+  cases ho : eqO o₀ o with
+  | true => rw [(eqO_true o₀ o).mp ho]; cases eqZ (g o) z <;> cases q <;> rfl
+  | false => cases eqZ (g o) z <;> cases q <;> rfl
+
+theorem weightedMass_coarse_decomp {W O Z : Type} (ws : List (W × Nat)) (obs : W → O) (g : O → Z)
+    (wt : W × Nat → Nat) (eqO : O → O → Bool) (eqO_true : ∀ a b, eqO a b = true ↔ a = b)
+    (eqZ : Z → Z → Bool) {obsVals : List O} (dObs : Distinct obsVals)
+    (coversObs : ∀ e, e ∈ ws → obs e.1 ∈ obsVals) (z : Z) :
+    total ws (fun e => cond (eqZ (g (obs e.1)) z) (wt e) 0) =
+      total obsVals (fun o => cond (eqZ (g o) z) (total ws fun e => cond (eqO (obs e.1) o) (wt e) 0) 0) :=
+  (total_congr_on fun e mem => (total_single_eqBool eqO eqO_true dObs (coversObs e mem)).symm).trans
+    ((total_congr_on fun e _ => total_congr_on fun o _ =>
+      cond_swap_tot eqO eqO_true g eqZ (obs e.1) o z (wt e)).trans
+      ((total_swap (fun (e : W × Nat) (o : O) =>
+        cond (eqZ (g o) z) (cond (eqO (obs e.1) o) (wt e) 0) 0) obsVals ws).trans
+        (total_congr_on fun o _ => (cond_total_push (eqZ (g o) z) _ ws).symm)))
 
 theorem posMass_coarse_decomp {W O Z : Type} (ws : List (W × Nat)) (obs : W → O) (g : O → Z)
     (qPred : W → Bool) (eqO : O → O → Bool) (eqO_true : ∀ a b, eqO a b = true ↔ a = b)
@@ -238,41 +242,21 @@ theorem posMass_coarse_decomp {W O Z : Type} (ws : List (W × Nat)) (obs : W →
     (coversObs : ∀ e, e ∈ ws → obs e.1 ∈ obsVals) (z : Z) :
     posMass ws (fun w => g (obs w)) qPred eqZ z =
       total obsVals (fun o => cond (eqZ (g o) z) (posMass ws obs qPred eqO o) 0) := by
-  unfold posMass
-  have h1 : total ws (fun e => cond (eqZ (g (obs e.1)) z && qPred e.1) e.2 0) =
-      total ws (fun e => total obsVals fun o => cond (eqO (obs e.1) o) (cond (eqZ (g (obs e.1)) z && qPred e.1) e.2 0) 0) :=
-    total_congr_on fun e mem => (total_single_eqBool eqO eqO_true dObs (coversObs e mem)).symm
-  have h2 : total ws (fun e => total obsVals fun o => cond (eqO (obs e.1) o) (cond (eqZ (g (obs e.1)) z && qPred e.1) e.2 0) 0) =
-      total ws (fun e => total obsVals fun o => cond (eqZ (g o) z) (cond (eqO (obs e.1) o && qPred e.1) e.2 0) 0) :=
-    total_congr_on fun e _ => total_congr_on fun o _ =>
-      cond_and_swap eqO eqO_true g eqZ (obs e.1) o z (qPred e.1) e.2
-  have h3 := total_swap (fun (e : W × Nat) (o : O) =>
-    cond (eqZ (g o) z) (cond (eqO (obs e.1) o && qPred e.1) e.2 0) 0) obsVals ws
-  have h4 : total obsVals (fun o => total ws fun e => cond (eqZ (g o) z) (cond (eqO (obs e.1) o && qPred e.1) e.2 0) 0) =
-      total obsVals (fun o => cond (eqZ (g o) z) (total ws fun e => cond (eqO (obs e.1) o && qPred e.1) e.2 0) 0) :=
-    total_congr_on fun o _ => (cond_total_push (eqZ (g o) z) _ ws).symm
-  exact h1.trans (h2.trans (h3.trans h4))
+  have hcond : ∀ (b q : Bool) (m : Nat), cond (b && q) m 0 = cond b (cond q m 0) 0 :=
+    fun b q m => by cases b <;> cases q <;> rfl
+  exact (total_congr_on fun e _ => hcond _ _ _).trans
+    ((weightedMass_coarse_decomp ws obs g (fun e => cond (qPred e.1) e.2 0)
+        eqO eqO_true eqZ dObs coversObs z).trans
+      (total_congr_on fun o _ => congrArg (fun k => cond (eqZ (g o) z) k 0)
+        (total_congr_on fun e _ => (hcond _ _ _).symm)))
 
 theorem totMass_coarse_decomp {W O Z : Type} (ws : List (W × Nat)) (obs : W → O) (g : O → Z)
     (eqO : O → O → Bool) (eqO_true : ∀ a b, eqO a b = true ↔ a = b)
     (eqZ : Z → Z → Bool) {obsVals : List O} (dObs : Distinct obsVals)
     (coversObs : ∀ e, e ∈ ws → obs e.1 ∈ obsVals) (z : Z) :
     totMass ws (fun w => g (obs w)) eqZ z =
-      total obsVals (fun o => cond (eqZ (g o) z) (totMass ws obs eqO o) 0) := by
-  unfold totMass
-  have h1 : total ws (fun e => cond (eqZ (g (obs e.1)) z) e.2 0) =
-      total ws (fun e => total obsVals fun o => cond (eqO (obs e.1) o) (cond (eqZ (g (obs e.1)) z) e.2 0) 0) :=
-    total_congr_on fun e mem => (total_single_eqBool eqO eqO_true dObs (coversObs e mem)).symm
-  have h2 : total ws (fun e => total obsVals fun o => cond (eqO (obs e.1) o) (cond (eqZ (g (obs e.1)) z) e.2 0) 0) =
-      total ws (fun e => total obsVals fun o => cond (eqZ (g o) z) (cond (eqO (obs e.1) o) e.2 0) 0) :=
-    total_congr_on fun e _ => total_congr_on fun o _ =>
-      cond_swap_tot eqO eqO_true g eqZ (obs e.1) o z e.2
-  have h3 := total_swap (fun (e : W × Nat) (o : O) =>
-    cond (eqZ (g o) z) (cond (eqO (obs e.1) o) e.2 0) 0) obsVals ws
-  have h4 : total obsVals (fun o => total ws fun e => cond (eqZ (g o) z) (cond (eqO (obs e.1) o) e.2 0) 0) =
-      total obsVals (fun o => cond (eqZ (g o) z) (total ws fun e => cond (eqO (obs e.1) o) e.2 0) 0) :=
-    total_congr_on fun o _ => (cond_total_push (eqZ (g o) z) _ ws).symm
-  exact h1.trans (h2.trans (h3.trans h4))
+      total obsVals (fun o => cond (eqZ (g o) z) (totMass ws obs eqO o) 0) :=
+  weightedMass_coarse_decomp ws obs g Prod.snd eqO eqO_true eqZ dObs coversObs z
 
 theorem distNat_cond_zero (b : Bool) (x y : Nat) :
     distNat (cond b x 0) (cond b y 0) = cond b (distNat x y) 0 := by
@@ -298,57 +282,28 @@ theorem coarsened_distNat_sum_le {W O Z : Type}
     total zVals (fun z => distNat (totMass ws₁ (fun w => g (obs w)) eqZ z)
         (totMass ws₂ (fun w => g (obs w)) eqZ z)) ≤
       total obsVals (fun o => distNat (totMass ws₁ obs eqO o) (totMass ws₂ obs eqO o)) := by
-  constructor
-  · have hpoint : ∀ z, distNat (posMass ws₁ (fun w => g (obs w)) qPred eqZ z)
-        (posMass ws₂ (fun w => g (obs w)) qPred eqZ z) ≤
-        total obsVals (fun o => cond (eqZ (g o) z)
-          (distNat (posMass ws₁ obs qPred eqO o) (posMass ws₂ obs qPred eqO o)) 0) := by
-      intro z
-      rw [posMass_coarse_decomp ws₁ obs g qPred eqO eqO_true eqZ dObs cov₁ z,
-          posMass_coarse_decomp ws₂ obs g qPred eqO eqO_true eqZ dObs cov₂ z]
-      have htot := distNat_total_le_total_distNat
-        (fun o => cond (eqZ (g o) z) (posMass ws₁ obs qPred eqO o) 0)
-        (fun o => cond (eqZ (g o) z) (posMass ws₂ obs qPred eqO o) 0) obsVals
-      have hcongr : total obsVals (fun o =>
-            distNat (cond (eqZ (g o) z) (posMass ws₁ obs qPred eqO o) 0)
-              (cond (eqZ (g o) z) (posMass ws₂ obs qPred eqO o) 0)) =
-          total obsVals (fun o => cond (eqZ (g o) z)
-            (distNat (posMass ws₁ obs qPred eqO o) (posMass ws₂ obs qPred eqO o)) 0) :=
-        total_congr_on fun o _ => distNat_cond_zero (eqZ (g o) z) _ _
-      exact Nat.le_trans htot (Nat.le_of_eq hcongr)
-    have hsum := total_le zVals fun z _ => hpoint z
-    have hswap := total_swap (fun z o => cond (eqZ (g o) z)
-      (distNat (posMass ws₁ obs qPred eqO o) (posMass ws₂ obs qPred eqO o)) 0) obsVals zVals
-    have hcollapse : total obsVals (fun o => total zVals fun z => cond (eqZ (g o) z)
-          (distNat (posMass ws₁ obs qPred eqO o) (posMass ws₂ obs qPred eqO o)) 0) =
-        total obsVals (fun o => distNat (posMass ws₁ obs qPred eqO o) (posMass ws₂ obs qPred eqO o)) :=
-      total_congr_on fun o mem => total_single_eqBool eqZ eqZ_true dZ (covZ o mem)
-    exact Nat.le_trans hsum (Nat.le_of_eq (hswap.trans hcollapse))
-  · have hpoint : ∀ z, distNat (totMass ws₁ (fun w => g (obs w)) eqZ z)
-        (totMass ws₂ (fun w => g (obs w)) eqZ z) ≤
-        total obsVals (fun o => cond (eqZ (g o) z)
-          (distNat (totMass ws₁ obs eqO o) (totMass ws₂ obs eqO o)) 0) := by
-      intro z
-      rw [totMass_coarse_decomp ws₁ obs g eqO eqO_true eqZ dObs cov₁ z,
-          totMass_coarse_decomp ws₂ obs g eqO eqO_true eqZ dObs cov₂ z]
-      have htot := distNat_total_le_total_distNat
-        (fun o => cond (eqZ (g o) z) (totMass ws₁ obs eqO o) 0)
-        (fun o => cond (eqZ (g o) z) (totMass ws₂ obs eqO o) 0) obsVals
-      have hcongr : total obsVals (fun o =>
-            distNat (cond (eqZ (g o) z) (totMass ws₁ obs eqO o) 0)
-              (cond (eqZ (g o) z) (totMass ws₂ obs eqO o) 0)) =
-          total obsVals (fun o => cond (eqZ (g o) z)
-            (distNat (totMass ws₁ obs eqO o) (totMass ws₂ obs eqO o)) 0) :=
-        total_congr_on fun o _ => distNat_cond_zero (eqZ (g o) z) _ _
-      exact Nat.le_trans htot (Nat.le_of_eq hcongr)
-    have hsum := total_le zVals fun z _ => hpoint z
-    have hswap := total_swap (fun z o => cond (eqZ (g o) z)
-      (distNat (totMass ws₁ obs eqO o) (totMass ws₂ obs eqO o)) 0) obsVals zVals
-    have hcollapse : total obsVals (fun o => total zVals fun z => cond (eqZ (g o) z)
-          (distNat (totMass ws₁ obs eqO o) (totMass ws₂ obs eqO o)) 0) =
-        total obsVals (fun o => distNat (totMass ws₁ obs eqO o) (totMass ws₂ obs eqO o)) :=
-      total_congr_on fun o mem => total_single_eqBool eqZ eqZ_true dZ (covZ o mem)
-    exact Nat.le_trans hsum (Nat.le_of_eq (hswap.trans hcollapse))
+  have hcontract : ∀ (m₁ m₂ : O → Nat) (c₁ c₂ : Z → Nat),
+      (∀ z, c₁ z = total obsVals (fun o => cond (eqZ (g o) z) (m₁ o) 0)) →
+      (∀ z, c₂ z = total obsVals (fun o => cond (eqZ (g o) z) (m₂ o) 0)) →
+      total zVals (fun z => distNat (c₁ z) (c₂ z)) ≤ total obsVals (fun o => distNat (m₁ o) (m₂ o)) := by
+    intro m₁ m₂ c₁ c₂ hc₁ hc₂
+    have hpoint : ∀ z, distNat (c₁ z) (c₂ z) ≤
+        total obsVals (fun o => cond (eqZ (g o) z) (distNat (m₁ o) (m₂ o)) 0) := fun z => by
+      rw [hc₁ z, hc₂ z]
+      exact Nat.le_trans
+        (distNat_total_le_total_distNat (fun o => cond (eqZ (g o) z) (m₁ o) 0)
+          (fun o => cond (eqZ (g o) z) (m₂ o) 0) obsVals)
+        (Nat.le_of_eq (total_congr_on fun o _ => distNat_cond_zero (eqZ (g o) z) _ _))
+    exact Nat.le_trans (total_le zVals fun z _ => hpoint z)
+      (Nat.le_of_eq ((total_swap (fun z o => cond (eqZ (g o) z) (distNat (m₁ o) (m₂ o)) 0)
+          obsVals zVals).trans
+        (total_congr_on fun o mem => total_single_eqBool eqZ eqZ_true dZ (covZ o mem))))
+  exact ⟨hcontract _ _ _ _
+      (posMass_coarse_decomp ws₁ obs g qPred eqO eqO_true eqZ dObs cov₁)
+      (posMass_coarse_decomp ws₂ obs g qPred eqO eqO_true eqZ dObs cov₂),
+    hcontract _ _ _ _
+      (totMass_coarse_decomp ws₁ obs g eqO eqO_true eqZ dObs cov₁)
+      (totMass_coarse_decomp ws₂ obs g eqO eqO_true eqZ dObs cov₂)⟩
 
 /-- **Coarsening Gap Survival (`coarsening_gap_survives_misspec`):**
 If the empirical fine-vs-coarse option-value gap `empFine - empCoarse` strictly exceeds
@@ -1106,17 +1061,8 @@ theorem hasStepDropAbove_true_of_drop (drainMax : Nat) (tr : Nat → Nat) :
       exact CoreHelpers.bool_or_true_right _
 
 theorem linearReserve_bounded_of_rate {R₀ drainMax : Nat} {d : Nat → Nat}
-    (hd : ∀ t, d t ≤ drainMax) : BoundedLinearReserve drainMax (linearReserve R₀ d) := by
-  intro t
-  refine ⟨Nat.sub_le (linearReserve R₀ d t) (d t), ?_⟩
-  show linearReserve R₀ d t - (linearReserve R₀ d t - d t) ≤ drainMax
-  match Nat.le_total (d t) (linearReserve R₀ d t) with
-  | .inl le =>
-    rw [sub_sub_self_of_le le]
-    exact hd t
-  | .inr ge =>
-    rw [sub_eq_zero_of_le ge, Nat.sub_zero]
-    exact Nat.le_trans ge (hd t)
+    (hd : ∀ t, d t ≤ drainMax) : BoundedLinearReserve drainMax (linearReserve R₀ d) :=
+  fun t => ⟨Nat.sub_le _ _, Nat.le_trans (CoreHelpers.spent_le_draw _ _) (hd t)⟩
 
 /-- **Class 2 (`finitelyRefutableEarly_linear_reserve`):**
 Whenever post-breach headroom satisfies `1 ≤ h` (`d t + h ≤ linearReserve R₀ d t`) and
@@ -1253,54 +1199,24 @@ def conePlantPremise (drainMax : Nat) (tr : Nat → ConePlantState) : Prop :=
   ∀ t, 0 < (tr t).downReserve ∧ (tr t).downBreach = false ∧
     (tr t).downReserve - (tr (t + 1)).downReserve ≤ drainMax
 
-theorem conePlantRun_premise_of_zero (upStream : Nat → Nat) {R₀ drainMax : Nat} (hR : 0 < R₀) :
-    conePlantPremise drainMax (conePlantRun upStream R₀ drainMax (fun _ => 0)) := by
-  have hconst : ∀ t, downSeq R₀ drainMax (fun _ => 0) t = (R₀, false) := by
-    intro t
-    induction t with
-    | zero => rfl
-    | succ t ih =>
-      show ((downSeq R₀ drainMax (fun _ => 0) t).1 - 0,
-        Nat.blt drainMax ((downSeq R₀ drainMax (fun _ => 0) t).1 -
-          ((downSeq R₀ drainMax (fun _ => 0) t).1 - 0))) = (R₀, false)
-      rw [ih]
-      change (R₀ - 0, Nat.blt drainMax (R₀ - (R₀ - 0))) = (R₀, false)
-      rw [Nat.sub_zero, sub_eq_zero_of_le (Nat.le_refl R₀),
-        CoreHelpers.natBlt_false_iff.mpr (Nat.zero_le drainMax)]
-  intro t
-  show 0 < (downSeq R₀ drainMax (fun _ => 0) t).1 ∧
-    (downSeq R₀ drainMax (fun _ => 0) t).2 = false ∧
-    (downSeq R₀ drainMax (fun _ => 0) t).1 - (downSeq R₀ drainMax (fun _ => 0) (t + 1)).1 ≤ drainMax
-  rw [hconst t, hconst (t + 1), sub_eq_zero_of_le (Nat.le_refl R₀)]
-  exact ⟨hR, rfl, Nat.zero_le drainMax⟩
-
 theorem conePlantRun_premise_of_rate (upStream : Nat → Nat) {R₀ drainMax : Nat} (d : Nat → Nat)
     (hpos : ∀ t, 0 < (downSeq R₀ drainMax d t).1) (hd : ∀ t, d t ≤ drainMax) :
-    conePlantPremise drainMax (conePlantRun upStream R₀ drainMax d) := by
-  intro t
-  have hb : (downSeq R₀ drainMax d t).1 - (downSeq R₀ drainMax d (t + 1)).1 ≤ drainMax := by
-    show (downSeq R₀ drainMax d t).1 - ((downSeq R₀ drainMax d t).1 - d t) ≤ drainMax
-    match Nat.le_total (d t) (downSeq R₀ drainMax d t).1 with
-    | .inl le =>
-      rw [sub_sub_self_of_le le]
-      exact hd t
-    | .inr ge =>
-      rw [sub_eq_zero_of_le ge, Nat.sub_zero]
-      exact Nat.le_trans ge (hd t)
-  have hbreach : (downSeq R₀ drainMax d t).2 = false := by
-    cases t with
-    | zero => rfl
-    | succ k =>
-      show Nat.blt drainMax ((downSeq R₀ drainMax d k).1 - ((downSeq R₀ drainMax d k).1 - d k)) = false
-      refine CoreHelpers.natBlt_false_iff.mpr ?_
-      match Nat.le_total (d k) (downSeq R₀ drainMax d k).1 with
-      | .inl le =>
-        rw [sub_sub_self_of_le le]
-        exact hd k
-      | .inr ge =>
-        rw [sub_eq_zero_of_le ge, Nat.sub_zero]
-        exact Nat.le_trans ge (hd k)
-  exact ⟨hpos t, hbreach, hb⟩
+    conePlantPremise drainMax (conePlantRun upStream R₀ drainMax d) :=
+  fun t =>
+    ⟨hpos t,
+     match t with
+     | 0 => rfl
+     | k + 1 => CoreHelpers.natBlt_false_iff.mpr (Nat.le_trans (CoreHelpers.spent_le_draw _ _) (hd k)),
+     Nat.le_trans (CoreHelpers.spent_le_draw _ _) (hd t)⟩
+
+theorem conePlantRun_premise_of_zero (upStream : Nat → Nat) {R₀ drainMax : Nat} (hR : 0 < R₀) :
+    conePlantPremise drainMax (conePlantRun upStream R₀ drainMax (fun _ => 0)) :=
+  conePlantRun_premise_of_rate upStream (fun _ => 0)
+    (fun t => by
+      have hconst : ∀ s, (downSeq R₀ drainMax (fun _ => 0) s).1 = R₀ := fun s => by
+        induction s with | zero => rfl | succ s ih => exact (Nat.sub_zero _).trans ih
+      exact (hconst t).symm ▸ hR)
+    (fun _ => Nat.zero_le drainMax)
 
 /-- Explicit `OplaxHistory.FiberViabilitySplit` on `conePlantUpObs` between viable and silently
 draining coupled plants (`R₀ = drainMax + 2`, step drain `drainMax + 1` leaves `1` headroom at `t=1`

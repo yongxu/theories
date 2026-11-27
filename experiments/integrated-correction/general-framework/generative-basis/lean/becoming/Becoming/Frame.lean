@@ -460,4 +460,96 @@ theorem ParamIndependent.entails_iff_universal {D : Type u} {V : Type v} {law : 
   ⟨fun entails v' => entails d v' (ind d v v' holds),
    fun univ _ v' _ => univ v'⟩
 
+/-! ## Observation-Prefix Lockstep & Constructive Complementary Resolution (`L0`, `0` Axioms) -/
+
+/-- Iterative state update driven by an observation stream `o : Nat → O`. -/
+def obsStreamState {S : Type u} {O : Type v} (init : S) (upd : S → O → S) (o : Nat → O) : Nat → S
+  | 0 => init
+  | t + 1 => upd (obsStreamState init upd o t) (o t)
+
+/-- **Universal Moore/Mealy Observation-Prefix Lockstep (`obs_prefix_lockstep`):**
+Any two streams agreeing on `[0, T)` induce identical controller states at `T` (`0` axioms). -/
+theorem obs_prefix_lockstep {S : Type u} {O : Type v} (init : S) (upd : S → O → S)
+    (o₁ o₂ : Nat → O) :
+    ∀ (T : Nat), (∀ t, t < T → o₁ t = o₂ t) →
+      obsStreamState init upd o₁ T = obsStreamState init upd o₂ T
+  | 0, _ => rfl
+  | T + 1, hEq =>
+    have ih := obs_prefix_lockstep init upd o₁ o₂ T (fun t ht => hEq t (Nat.lt_trans ht (Nat.lt_succ_self T)))
+    (congrArg (fun s => upd s (o₁ T)) ih).trans (congrArg (upd (obsStreamState init upd o₂ T)) (hEq T (Nat.lt_succ_self T)))
+
+/-- Policy `pol : X → Act` respects an equivalence-free indistinguishability relation `Agree`
+(`和非同` Wall #6: `Agree` need not be transitive or symmetric). -/
+def PolicyRespects {X : Type u} {Act : Type w} (Agree : X → X → Prop) (pol : X → Act) : Prop :=
+  ∀ x y, Agree x y → pol x = pol y
+
+/-- Refining `Agree` with a typed signal `sig : X → Sig` (`Sig` need not be `Bool`). -/
+def RefinedAgree {X : Type u} {Sig : Type v} (Agree : X → X → Prop) (sig : X → Sig) (x y : X) : Prop :=
+  Agree x y ∧ sig x = sig y
+
+/-- **Unresolved-Fiber Joint-Action Obstruction (`unresolved_fiber_forces_joint_action`):**
+If `Agree x₁ x₂` and no single action is safe on both `x₁` and `x₂`, no `Agree`-respecting policy
+succeeds on both (`0` axioms). -/
+theorem unresolved_fiber_forces_joint_action {X : Type u} {Act : Type w}
+    {Agree : X → X → Prop} {Safe : X → Act → Prop} {x₁ x₂ : X}
+    (hAgree : Agree x₁ x₂) (hDisjoint : ∀ a, ¬ (Safe x₁ a ∧ Safe x₂ a))
+    (pol : X → Act) (hResp : PolicyRespects Agree pol) :
+    ¬ (Safe x₁ (pol x₁) ∧ Safe x₂ (pol x₂)) :=
+  fun ⟨hs1, hs2⟩ => hDisjoint (pol x₁) ⟨hs1, (hResp x₁ x₂ hAgree) ▸ hs2⟩
+
+/-- **Universal Redundancy / Clone Wall (`aligned_signal_preserves_policies_iff`, `同` vs `和`):**
+Any signal `sig` that is already invariant across `Agree`-pairs leaves the space of admissible
+policies strictly unchanged (`0` axioms). -/
+theorem aligned_signal_preserves_policies_iff {X : Type u} {Sig : Type v} {Act : Type w}
+    {Agree : X → X → Prop} {sig : X → Sig} (hAligned : PolicyRespects Agree sig) (pol : X → Act) :
+    PolicyRespects (RefinedAgree Agree sig) pol ↔ PolicyRespects Agree pol :=
+  ⟨fun h x y hxy => h x y ⟨hxy, hAligned x y hxy⟩, fun h x y ⟨hxy, _⟩ => h x y hxy⟩
+
+/-- **Constructive Complementary Resolution & Headroom Sandwich (`complementary_resolution_headroom_sandwich`, `相异而相成`):**
+When `Agree x₁ x₂` forces every `Agree`-respecting policy to overdraw `res` against `floor > 0` on
+`x₁` or `x₂`, a complementary signal (`sig x₁ ≠ sig x₂`) with acquisition debit `sigDraw` strictly
+opens `floor`-viability on `{x₁, x₂}` for any refined-observation-respecting policy `polFine`
+(`PolicyRespects (RefinedAgree Agree sig) polFine`) whenever
+`floor + sigDraw + draw xᵢ (polFine xᵢ) ≤ res` (`0` axioms). -/
+theorem complementary_resolution_headroom_sandwich {X : Type u} {Sig : Type v} {Act : Type w}
+    {Agree : X → X → Prop} {draw : X → Act → Nat}
+    {x₁ x₂ : X} {floor res sigDraw : Nat}
+    (hFloorPos : 0 < floor)
+    (hAgree : Agree x₁ x₂)
+    (hCoarseBreach : ∀ a, res < floor + draw x₁ a ∨ res < floor + draw x₂ a)
+    (sig : X → Sig)
+    (hSep : sig x₁ ≠ sig x₂)
+    (polFine : X → Act)
+    (hFineResp : PolicyRespects (RefinedAgree Agree sig) polFine)
+    (hHeadroom₁ : floor + sigDraw + draw x₁ (polFine x₁) ≤ res)
+    (hHeadroom₂ : floor + sigDraw + draw x₂ (polFine x₂) ≤ res) :
+    ¬ RefinedAgree Agree sig x₁ x₂ ∧
+    PolicyRespects (RefinedAgree Agree sig) polFine ∧
+    (∀ pol : X → Act, PolicyRespects Agree pol →
+      res - draw x₁ (pol x₁) < floor ∨ res - draw x₂ (pol x₂) < floor) ∧
+    (floor ≤ (res - sigDraw) - draw x₁ (polFine x₁) ∧
+     floor ≤ (res - sigDraw) - draw x₂ (polFine x₂)) := by
+  have add_le_of_sub : ∀ {d : Nat}, floor ≤ res - d → floor + d ≤ res := fun {d} hle =>
+    match Nat.lt_or_ge res d with
+    | .inl hlt =>
+      have hz : res - d = 0 := sub_eq_zero_of_le (Nat.le_of_lt hlt)
+      have hpos : 0 < res - d := Nat.lt_of_lt_of_le hFloorPos hle
+      absurd (hz ▸ hpos) (Nat.lt_irrefl 0)
+    | .inr hge => (Naturals.sub_add_cancel hge) ▸ Nat.add_le_add_right hle d
+  refine ⟨fun hRef => hSep hRef.2, hFineResp, fun pol hResp => ?_, ?_, ?_⟩
+  · cases hCoarseBreach (pol x₁) with
+    | inl hlt1 =>
+      exact .inl (Nat.lt_of_not_ge fun hge => Nat.not_le_of_lt hlt1 (add_le_of_sub hge))
+    | inr hlt2 =>
+      have hlt2' : res < floor + draw x₂ (pol x₂) := (hResp x₁ x₂ hAgree) ▸ hlt2
+      exact .inr (Nat.lt_of_not_ge fun hge => Nat.not_le_of_lt hlt2' (add_le_of_sub hge))
+  · have h1 : (sigDraw + draw x₁ (polFine x₁)) + floor ≤ res :=
+      (Nat.add_comm floor (sigDraw + draw x₁ (polFine x₁))) ▸
+        ((Nat.add_assoc floor sigDraw (draw x₁ (polFine x₁))) ▸ hHeadroom₁)
+    exact (Naturals.sub_sub res sigDraw (draw x₁ (polFine x₁))).symm ▸ Naturals.le_sub_of_add_le h1
+  · have h1 : (sigDraw + draw x₂ (polFine x₂)) + floor ≤ res :=
+      (Nat.add_comm floor (sigDraw + draw x₂ (polFine x₂))) ▸
+        ((Nat.add_assoc floor sigDraw (draw x₂ (polFine x₂))) ▸ hHeadroom₂)
+    exact (Naturals.sub_sub res sigDraw (draw x₂ (polFine x₂))).symm ▸ Naturals.le_sub_of_add_le h1
+
 end Becoming

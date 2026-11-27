@@ -141,4 +141,55 @@ theorem goAlikeUnder_iff_alike {P : Process S A} {π : S → K} {E : K → K →
   ⟨fun alike a => «同行之逐点».mpr fun s s' e u u' step step' => alike s s' a u u' e step step',
    fun alike s s' a u u' e step step' => «同行之逐点».mp (alike a) s s' e u u' step step'⟩
 
+/-! ## Pure-Law Lumping & Commuting Projections (`Becoming.ProjectedLaws` Core, `0` Axioms) -/
+
+namespace ProjectedLaws
+
+universe z
+
+/-- The projection of each step is the reduced step of the projection. -/
+def Commuting {S : Type u} {Q : Type v} {A : Type z}
+    (next : S → A → S) (reduced : Q → A → Q) (p : S → Q) : Prop :=
+  ∀ s a, p (next s a) = reduced (p s) a
+
+/-- Configurations with one projection have successors with one projection. -/
+def FibreConsistent {S : Type u} {Q : Type v} {A : Type z}
+    (next : S → A → S) (p : S → Q) : Prop :=
+  ∀ s t, p s = p t → ∀ a, p (next s a) = p (next t a)
+
+/-- A step of the law: its course is the fold of the law (`Assurance.trace_ofMap_iff`). -/
+theorem trace_iff {S : Type u} {A : Type z}
+    {next : S → A → S} {s t : S} {word : List A} :
+    Trace (Assurance.ofMap next) s word t ↔ t = word.foldl next s :=
+  Assurance.trace_ofMap_iff next
+
+/-- **The fibres of a projection are consistent exactly where configurations alike under it go
+alike.** -/
+theorem fibre_iff_goAlike {S : Type u} {Q : Type v} {A : Type z}
+    {next : S → A → S} {p : S → Q} :
+    FibreConsistent next p ↔ GoAlike (Assurance.ofMap next) p :=
+  ⟨fun consistent s s' a _ _ same step step' =>
+      (congrArg p step).trans ((consistent s s' same a).trans (congrArg p step').symm),
+   fun alike s s' same a => alike s s' a (next s a) (next s' a) same rfl rfl⟩
+
+/-- **Given an explicit section, a reduced law exists exactly where the fibres are consistent.**
+The section is a representative of each summary, supplied; no choice is used. -/
+theorem reduced_law_exists_iff {S : Type u} {Q : Type v} {A : Type z}
+    (next : S → A → S) (p : S → Q) (sectionMap : Q → S)
+    (back : ∀ q, p (sectionMap q) = q) :
+    (∃ reduced : Q → A → Q, Commuting next reduced p) ↔ FibreConsistent next p :=
+  ⟨fun ⟨reduced, commutes⟩ s t same a =>
+      (commutes s a).trans ((congrArg (fun q => reduced q a) same).trans (commutes t a).symm),
+   fun consistent => ⟨fun q a => p (next (sectionMap q) a), fun s a =>
+      consistent s (sectionMap (p s)) (back (p s)).symm a⟩⟩
+
+/-- **Commuting projections compose.** -/
+theorem commuting_composes {S : Type u} {Q : Type v} {R : Type w} {A : Type z}
+    {next : S → A → S} {middle : Q → A → Q} {last : R → A → R}
+    {p : S → Q} {q : Q → R} (hp : Commuting next middle p) (hq : Commuting middle last q) :
+    Commuting next last (fun s => q (p s)) :=
+  fun s a => (congrArg q (hp s a)).trans (hq (p s) a)
+
+end ProjectedLaws
+
 end Becoming

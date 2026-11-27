@@ -4,6 +4,7 @@ import FiniteProbKrylov
 import AlignmentReals
 import BecomingReals
 import Becoming.OplaxHistory
+import Becoming.OplaxHistoryBridges
 
 /-!
 # Observational Fidelity, Multi-Query Separation, & Three-Regime Error Contrast (`ObservationalFidelity`)

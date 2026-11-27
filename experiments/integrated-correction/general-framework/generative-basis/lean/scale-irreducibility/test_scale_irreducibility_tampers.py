@@ -58,11 +58,29 @@ def get_base_lean_path() -> str:
     return res.stdout.strip()
 
 
+_LEAN_BIN_CACHE: str | None = None
+
+
+def get_lean_bin() -> str:
+    global _LEAN_BIN_CACHE
+    if _LEAN_BIN_CACHE is None:
+        res = subprocess.run(
+            ["lake", "env", "which", "lean"],
+            cwd=str(LEAN_WS),
+            capture_output=True,
+            text=True,
+        )
+        if res.returncode != 0:
+            raise RuntimeError(f"lake env which lean failed:\n{res.stderr}\n{res.stdout}")
+        _LEAN_BIN_CACHE = res.stdout.strip()
+    return _LEAN_BIN_CACHE
+
+
 def run_lake_lean(args: list[str], extra_lean_path: Path, base_lp: str) -> subprocess.CompletedProcess[str]:
     env = os.environ.copy()
     env["LEAN_PATH"] = f"{extra_lean_path}:{base_lp}"
     return subprocess.run(
-        ["lake", "env", "lean", *args],
+        [get_lean_bin(), *args],
         cwd=str(LEAN_WS),
         env=env,
         capture_output=True,
@@ -175,7 +193,7 @@ def check_clean_builds_and_hygiene(build_dir: Path, base_lp: str) -> dict[str, d
     (build_dir / "ScaleIrreducibility").mkdir(parents=True, exist_ok=True)
     for mod_name, path in MODULES:
         olean = build_dir / (mod_name.replace(".", "/") + ".olean")
-        res = run_lake_lean(["-o", str(olean), str(path)], build_dir, base_lp)
+        res = run_lake_lean(["-R", str(PACKAGE_DIR), "-o", str(olean), str(path)], build_dir, base_lp)
         combined = (res.stdout + "\n" + res.stderr).strip()
         if res.returncode != 0 or combined:
             raise RuntimeError(
@@ -343,6 +361,117 @@ open Lean in
     print("[PASS] Unified Periodic Table Rule 9 downward dependencies verified.")
 
 
+def check_learned_interface(build_dir: Path, base_lp: str) -> dict:
+    li_path = PKG_SRC_DIR / "LearnedInterface.lean"
+    src = li_path.read_text(encoding="utf-8")
+    scan_source_hygiene("ScaleIrreducibility.LearnedInterface", src)
+
+    lake_olean_root = LEAN_WS / ".lake" / "build" / "lib" / "lean"
+    li_dir = build_dir / "learned_interface_overlay"
+    (li_dir / "ScaleIrreducibility").mkdir(parents=True, exist_ok=True)
+    for olean in (build_dir / "ScaleIrreducibility").glob("*.olean"):
+        target = li_dir / "ScaleIrreducibility" / olean.name
+        if not target.exists():
+            target.symlink_to(olean)
+
+    # Always compile fresh GenerativeViability.Core and Becoming.SharedEncounter into li_dir
+    # so stale cached .olean files cannot mask source changes.
+    (li_dir / "GenerativeViability").mkdir(parents=True, exist_ok=True)
+    res = run_lake_lean(
+        [
+            "-R",
+            str(LEAN_WS / "generative-viability"),
+            "-o",
+            str(li_dir / "GenerativeViability" / "Core.olean"),
+            str(LEAN_WS / "generative-viability" / "GenerativeViability" / "Core.lean"),
+        ],
+        li_dir,
+        base_lp,
+    )
+    if res.returncode != 0:
+        raise RuntimeError(f"GenerativeViability.Core build failed:\n{res.stdout}\n{res.stderr}")
+
+    se_src = ROOT / "experiments" / "shared-encounter" / "lean" / "Becoming" / "SharedEncounter.lean"
+    se_tmp = build_dir / "shared_encounter_only"
+    (se_tmp / "Becoming").mkdir(parents=True, exist_ok=True)
+    res = run_lake_lean(
+        [
+            "-R",
+            str(se_src.parent.parent),
+            "-o",
+            str(se_tmp / "Becoming" / "SharedEncounter.olean"),
+            str(se_src),
+        ],
+        li_dir,
+        base_lp,
+    )
+    if res.returncode != 0:
+        raise RuntimeError(f"Becoming.SharedEncounter build failed:\n{res.stdout}\n{res.stderr}")
+    (li_dir / "Becoming").mkdir(parents=True, exist_ok=True)
+    for olean in (lake_olean_root / "Becoming").glob("*.olean"):
+        if olean.name == "SharedEncounter.olean":
+            continue
+        target = li_dir / "Becoming" / olean.name
+        if not target.exists():
+            target.symlink_to(olean)
+    shutil.copy2(se_tmp / "Becoming" / "SharedEncounter.olean", li_dir / "Becoming" / "SharedEncounter.olean")
+
+    li_olean = li_dir / "ScaleIrreducibility" / "LearnedInterface.olean"
+    res = run_lake_lean(["-R", str(PACKAGE_DIR), "-o", str(li_olean), str(li_path)], li_dir, base_lp)
+    combined = (res.stdout + "\n" + res.stderr).strip()
+    if res.returncode != 0 or combined:
+        raise RuntimeError(
+            f"Clean build for ScaleIrreducibility.LearnedInterface failed or emitted output:\n{combined}"
+        )
+
+    audit = audit_module_axioms("ScaleIrreducibility.LearnedInterface", src, li_dir, base_lp)
+    if audit["with_axioms"]:
+        raise RuntimeError(f"ScaleIrreducibility.LearnedInterface must have 0 axioms; found: {audit['with_axioms']}")
+
+    snippet = li_dir / "LearnedInterfaceRule9Check.lean"
+    snippet.write_text(
+        """import Lean
+import ScaleIrreducibility.LearnedInterface
+
+open Lean in
+#eval show MetaM Unit from do
+  let env ← getEnv
+  let checks : List (Name × Name) := [
+    (`Becoming.ScaleIrreducibility.LearnedInterface.exact_learned_interface,
+     `Becoming.ScaleIrreducibility.exactSummary_card_lower_bound),
+    (`Becoming.ScaleIrreducibility.LearnedInterface.exact_after_probe,
+     `Becoming.exactSummary_iff_fibers),
+    (`Becoming.ScaleIrreducibility.LearnedInterface.cleanCalib_iff_zero_xorDebit,
+     `GenerativeViability.xorDebit),
+    (`Becoming.ScaleIrreducibility.LearnedInterface.mutual_encounter_zero_xorDebit_creates_both_capacities,
+     `Becoming.SharedEncounter.mutual_encounter_creates_both_capacities),
+    (`Becoming.ScaleIrreducibility.LearnedInterface.xor_probe_refinement_exact_interface,
+     `Becoming.ScaleIrreducibility.LearnedInterface.exact_after_probe),
+    (`Becoming.ScaleIrreducibility.LearnedInterface.xor_probe_refinement_exact_interface,
+     `Becoming.ScaleIrreducibility.LearnedInterface.exact_learned_interface)
+  ]
+  for (caller, callee) in checks do
+    let some info := env.find? caller
+      | throwError "missing caller {caller}"
+    let used := info.getUsedConstantsAsSet
+    unless used.contains callee do
+      throwError "Rule 9 violation: {caller} does not reference {callee}"
+  IO.println "LEARNED_INTERFACE_RULE9_OK"
+""",
+        encoding="utf-8",
+    )
+    join_res = run_lake_lean([str(snippet)], li_dir, base_lp)
+    if join_res.returncode != 0 or "LEARNED_INTERFACE_RULE9_OK" not in join_res.stdout:
+        raise RuntimeError(
+            f"LearnedInterface Rule 9 join check failed:\n{join_res.stdout}\n{join_res.stderr}"
+        )
+    print(
+        f"[PASS] Clean 0-axiom LearnedInterface join: {audit['theorems']} theorems, "
+        f"{audit['declarations']} declarations, with_axioms={audit['with_axioms']}"
+    )
+    return audit
+
+
 def main() -> int:
     base_lp = get_base_lean_path()
     with tempfile.TemporaryDirectory() as build_tmp:
@@ -365,6 +494,7 @@ def main() -> int:
                     f"[PASS] Clean L2/L3 module {mod_name}: {au['theorems']} theorems, "
                     f"{au['declarations']} declarations, axioms_used={used}"
                 )
+            check_learned_interface(build_dir, base_lp)
             run_rule9_periodic_table_join_check(build_dir, base_lp)
             run_core_tamper_tests()
             run_l2_l3_tamper_tests(build_dir, base_lp)
@@ -372,7 +502,7 @@ def main() -> int:
             pkg_build = PACKAGE_DIR / ".build"
             if pkg_build.exists():
                 shutil.rmtree(pkg_build)
-    print("[PASS] All 14 negative tampers rejected; all artifacts cleaned.")
+    print("[PASS] All 14 negative tampers + LearnedInterface verified; all artifacts cleaned.")
     return 0
 
 

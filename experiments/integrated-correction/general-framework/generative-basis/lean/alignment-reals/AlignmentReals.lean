@@ -994,6 +994,11 @@ noncomputable def metricSlack (α ε : ℝ) : ℕ → ℝ → ℝ
   | 0, r => r
   | m + 1, r => metricSlack α ε m (α * r + ε)
 
+theorem metricSlack_eq_iterMap (α ε : ℝ) :
+    ∀ m r, metricSlack α ε m r = Becoming.Viability.iterMap (fun x => α * x + ε) m r
+  | 0, _ => rfl
+  | m + 1, r => metricSlack_eq_iterMap α ε m (α * r + ε)
+
 theorem metricSlack_nonneg {α ε : ℝ} (hα : 0 ≤ α) (hε : 0 ≤ ε) :
     ∀ m r, 0 ≤ r → 0 ≤ metricSlack α ε m r
   | 0, _, hr => hr
@@ -1038,12 +1043,8 @@ theorem MetricLaxSim.epoch_trace {S : Type u} {A : Type v} {Q : Type w} {B : Typ
     {P : Generative.Process S A} {R : Generative.Process Q B}
     {π : S → Q} {σ : ℕ → ℕ} [PseudoMetricSpace Q] (sim : MetricLaxSim P R π σ) :
     ∀ {t₀ : ℕ} {s : S} {w : List A} {u : S},
-      sim.Epoch t₀ s → Generative.Trace P s w u → sim.Epoch (t₀ + w.length) u
-  | _, _, [], _, ep, .nil _ => ep
-  | t₀, s, _ :: rest, u, ep, .cons step tr => by
-    have ep' := sim.epoch_step t₀ s _ _ ep step
-    rw [show t₀ + (_ :: rest).length = (t₀ + 1) + rest.length by simp; omega]
-    exact MetricLaxSim.epoch_trace sim ep' tr
+      sim.Epoch t₀ s → Generative.Trace P s w u → sim.Epoch (t₀ + w.length) u :=
+  Becoming.Viability.epochTrace (fun ep step => sim.epoch_step _ _ _ _ ep step)
 
 /-- Advance `m` blocks in `MetricLaxSim` starting from block index `j₀` with initial radius `r`. -/
 theorem MetricLaxSim.advance_blocks {S : Type u} {A : Type v} {Q : Type w} {B : Type z}
@@ -1059,38 +1060,18 @@ theorem MetricLaxSim.advance_blocks {S : Type u} {A : Type v} {Q : Type w} {B : 
         Generative.Trace P u w_rem t ∧
         sim.Epoch (σ (j₀ + m)) u ∧
         sim.EpochQ (j₀ + m) q_m ∧
-        dist (π u) q_m ≤ metricSlack sim.α sim.ε m r
-  | 0, j₀, s, q, _, w, t, _, epS, epQ, d_le, _, tr =>
-    ⟨s, w, [], q, by simp, rfl, .nil q, tr, epS, epQ, d_le⟩
-  | m + 1, j₀, s, q, r, w, t, hr, epS, epQ, d_le, len_ge, tr => by
-    have h_j0_le_j1 : σ j₀ ≤ σ (j₀ + 1) := _root_.Nat.le_of_lt (sim.strict j₀)
-    have h_j1_le_jm : σ (j₀ + 1) ≤ σ (j₀ + (m + 1)) :=
-      Becoming.strict_mono_le sim.strict (_root_.Nat.succ_le_succ (_root_.Nat.le_add_right j₀ m))
-    have h_j0_le_jm : σ j₀ ≤ σ (j₀ + (m + 1)) := _root_.Nat.le_trans h_j0_le_j1 h_j1_le_jm
-    have step_le_block : σ (j₀ + 1) - σ j₀ ≤ σ (j₀ + (m + 1)) - σ j₀ := by omega
-    obtain ⟨w₁, w₂, s₁, len₁, sum_len, tr₁, tr₂⟩ :=
-      Becoming.trace_split (σ (j₀ + 1) - σ j₀) (_root_.Nat.le_trans step_le_block len_ge) tr
-    obtain ⟨b, q₁, stepQ, epQ₁, d_le₁⟩ := sim.sim_block j₀ s q r w₁ s₁ hr epS epQ d_le len₁ tr₁
-    have epS₁ : sim.Epoch (σ (j₀ + 1)) s₁ := by
-      have htrace := MetricLaxSim.epoch_trace sim epS tr₁
-      have heq : σ j₀ + w₁.length = σ (j₀ + 1) := by
-        rw [len₁]
-        exact _root_.Nat.add_sub_of_le h_j0_le_j1
-      exact heq ▸ htrace
-    have eq_idx : (j₀ + 1) + m = j₀ + (m + 1) := _root_.Nat.add_right_comm j₀ 1 m
-    have block_split :
-        (σ (j₀ + 1) - σ j₀) + (σ ((j₀ + 1) + m) - σ (j₀ + 1)) = σ (j₀ + (m + 1)) - σ j₀ := by
-      rw [eq_idx]
-      omega
-    have rem_ge : σ ((j₀ + 1) + m) - σ (j₀ + 1) ≤ w₂.length := by
-      omega
-    have hr' : 0 ≤ sim.α * r + sim.ε := add_nonneg (mul_nonneg sim.α_nonneg hr) sim.ε_nonneg
-    obtain ⟨u, w_rem, wR, q_m, rem_eq, rlen, trR, tr_rem, epU, epQm, d_m⟩ :=
-      MetricLaxSim.advance_blocks sim m (j₀ + 1) hr' epS₁ epQ₁ d_le₁ rem_ge tr₂
-    have total_rem : w_rem.length + (σ (j₀ + (m + 1)) - σ j₀) = w.length := by
-      omega
-    exact ⟨u, w_rem, b :: wR, q_m, total_rem, congrArg Nat.succ rlen, .cons stepQ trR, tr_rem,
-      eq_idx ▸ epU, eq_idx ▸ epQm, d_m⟩
+        dist (π u) q_m ≤ metricSlack sim.α sim.ε m r :=
+  fun m j₀ _ _ _ _ _ _ epS epQ d_le len_ge tr =>
+    match Becoming.Viability.blockAdvance
+        (near := fun s q r => dist (π s) q ≤ r) (gain := fun x => sim.α * x + sim.ε)
+        (Becoming.strict_mono_le sim.strict)
+        (fun ep step => sim.epoch_step _ _ _ _ ep step)
+        (fun k s q r w u ep epQ hNear hlen tr =>
+          sim.sim_block k s q r w u (dist_nonneg.trans hNear) ep epQ hNear hlen tr)
+        m j₀ epS epQ d_le len_ge tr with
+    | ⟨u, w_rem, wR, q_m, hrem, hwR, trR, trP, epU, epQm, hd⟩ =>
+      ⟨u, w_rem, wR, q_m, hrem, hwR, trR, trP, epU, epQm,
+        (metricSlack_eq_iterMap sim.α sim.ε m _).symm ▸ hd⟩
 
 /-- **Theorem 3A (`metric_laxSim_contraction_tube`).**
 Under a `MetricLaxSim`, any coarse `Becoming.Viability.Certificate R guardQ K` holding `q₀` at
@@ -1118,6 +1099,7 @@ theorem metric_laxSim_contraction_tube {S : Type u} {A : Type v} {Q : Type w} {B
         dist (π t) q_k ≤ sim.β * (sim.α ^ k * d₀ + sim.ε / (1 - sim.α)) + sim.η ∧
         dist (π t) q_k ≤ sim.β * max d₀ (sim.ε / (1 - sim.α)) + sim.η) ∧
       Becoming.Viability.Kernel P guardS s₀ := by
+  let _ := hd₀
   have tube : ∀ {t : S} {w : List A}, Generative.Trace P s₀ w t →
       ∃ (k : ℕ) (q_k : Q) (wR : List B),
         wR.length = k ∧
@@ -1126,31 +1108,26 @@ theorem metric_laxSim_contraction_tube {S : Type u} {A : Type v} {Q : Type w} {B
         dist (π t) q_k ≤ sim.β * (sim.α ^ k * d₀ + sim.ε / (1 - sim.α)) + sim.η ∧
         dist (π t) q_k ≤ sim.β * max d₀ (sim.ε / (1 - sim.α)) + sim.η := by
     intro t w tr
-    obtain ⟨k, hk_le, hk_lt⟩ := Becoming.block_of_strict sim.strict (_root_.Nat.le_add_right (σ 0) w.length)
-    have h0k : σ 0 ≤ σ k := Becoming.strict_mono_le sim.strict (_root_.Nat.zero_le k)
-    have hlen : σ (0 + k) - σ 0 ≤ w.length := by
-      rw [_root_.Nat.zero_add]
-      omega
-    obtain ⟨u, w_rem, wR, q_k, rem_eq, wR_len, trR, tr_rem, epU, epQk, d_k⟩ :=
-      MetricLaxSim.advance_blocks sim k 0 hd₀ epoch₀ epochQ₀ dist₀ hlen tr
-    rw [_root_.Nat.zero_add] at rem_eq epU epQk
-    have h_rem_lt : w_rem.length < σ (k + 1) - σ k := by omega
-    have hslack_nonneg : 0 ≤ metricSlack sim.α sim.ε k d₀ :=
-      metricSlack_nonneg sim.α_nonneg sim.ε_nonneg k d₀ hd₀
-    have d_ex := sim.excursion k u q_k (metricSlack sim.α sim.ε k d₀) w_rem t
-      hslack_nonneg epU epQk d_k h_rem_lt tr_rem
+    obtain ⟨k, q_k, wR, wR_len, hk_le, hk_lt, _, trR, d_ex⟩ :=
+      Becoming.Viability.blockTraceBound
+        (near := fun s q r => dist (π s) q ≤ r) (gain := fun x => sim.α * x + sim.ε)
+        (after := fun u q r => dist (π u) q ≤ sim.β * r + sim.η)
+        (Becoming.strict_mono_le sim.strict)
+        (fun n => Becoming.block_of_strict sim.strict (_root_.Nat.le_add_right (σ 0) n))
+        (fun ep step => sim.epoch_step _ _ _ _ ep step)
+        (fun k s q r w u ep epQ hNear hlen tr =>
+          sim.sim_block k s q r w u (dist_nonneg.trans hNear) ep epQ hNear hlen tr)
+        (fun k s q r w u ep epQ hNear hlt tr =>
+          sim.excursion k s q r w u (dist_nonneg.trans hNear) ep epQ hNear hlt tr)
+        epoch₀ epochQ₀ dist₀ tr
+    rw [← metricSlack_eq_iterMap] at d_ex
     have hβ_nonneg : 0 ≤ sim.β := le_trans (by norm_num) sim.β_ge_one
-    have h_decay : dist (π t) q_k ≤ sim.β * (sim.α ^ k * d₀ + sim.ε / (1 - sim.α)) + sim.η := by
-      have hm := mul_le_mul_of_nonneg_left (metricSlack_le sim.α_nonneg sim.α_lt_one sim.ε_nonneg k d₀)
-        hβ_nonneg
-      linarith
-    have h_unif : dist (π t) q_k ≤ sim.β * max d₀ (sim.ε / (1 - sim.α)) + sim.η := by
-      have hm := mul_le_mul_of_nonneg_left
-        (metricSlack_le_max sim.α_nonneg sim.α_lt_one sim.ε_nonneg k d₀) hβ_nonneg
-      linarith
     have hK : K q_k := cert.closed.reach ⟨wR, trR⟩ init
-    have hgQ : guardQ q_k := cert.within q_k hK
-    exact ⟨k, q_k, wR, wR_len, hk_le, hk_lt, trR, hK, hgQ, h_decay, h_unif⟩
+    exact ⟨k, q_k, wR, wR_len, hk_le, hk_lt, trR, hK, cert.within q_k hK,
+      d_ex.trans (add_le_add_left (mul_le_mul_of_nonneg_left
+        (metricSlack_le sim.α_nonneg sim.α_lt_one sim.ε_nonneg k d₀) hβ_nonneg) _),
+      d_ex.trans (add_le_add_left (mul_le_mul_of_nonneg_left
+        (metricSlack_le_max sim.α_nonneg sim.α_lt_one sim.ε_nonneg k d₀) hβ_nonneg) _)⟩
   refine ⟨tube, fun t ⟨w, tr⟩ => ?_⟩
   obtain ⟨_, q_k, _, _, _, _, _, _, hgQ, _, h_unif⟩ := tube tr
   exact margin q_k t hgQ h_unif

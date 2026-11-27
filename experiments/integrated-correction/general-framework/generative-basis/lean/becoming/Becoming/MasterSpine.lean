@@ -13,6 +13,7 @@ import Becoming.ActiveInquiryLoop
 import Becoming.EvolutionaryDrawdown
 import Becoming.EndogenousOrder
 import Becoming.EndogenousEmergence
+import Becoming.OplaxHistoryBridges
 import Becoming.Direction
 import Becoming.GrammarLaws
 import Becoming.GrammarMap

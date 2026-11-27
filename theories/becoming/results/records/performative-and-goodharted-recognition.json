@@ -78,7 +78,13 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PerformativeRecognition.lean",
       "detail": {
-        "en": "goodharted_witness_R2_T2 and static_probe_schedule_witness_R2_H4 exhibit collapsing facades passing every horizon or scheduled check, and split_facade_beats_single_and_redundant_auditors exhibits split facades defeating all single and redundant auditors."
+        "en": "goodharted_witness_R2_T2 and static_probe_schedule_witness_R2_H4 exhibit collapsing facades passing every horizon or scheduled check."
+      }
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RecognitionRaceBridges.lean",
+      "detail": {
+        "en": "split_facade_beats_single_and_redundant_auditors exhibits split facades defeating all single and redundant auditors (keeping Becoming.PerformativeRecognition.* namespace)."
       }
     }
   ],
@@ -155,10 +161,17 @@
         "Becoming.PerformativeRecognition.obsPrefix_eq_of_agree",
         "Becoming.PerformativeRecognition.performative_recognition_metaethical_firewall",
         "Becoming.PerformativeRecognition.private_challenge_catches_facade_before_collapse",
-        "Becoming.PerformativeRecognition.split_facade_beats_single_and_redundant_auditors",
-        "Becoming.PerformativeRecognition.split_facade_endogenous_detection_join",
         "Becoming.PerformativeRecognition.static_probe_schedule_gamed",
         "Becoming.PerformativeRecognition.static_probe_schedule_witness_R2_H4"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RecognitionRaceBridges.lean",
+      "role": "proof",
+      "sha256": "921909ad338f1b4f220a80fb9f55af224e18f3222e897dc509d72bf337947402",
+      "declarations": [
+        "Becoming.PerformativeRecognition.split_facade_beats_single_and_redundant_auditors",
+        "Becoming.PerformativeRecognition.split_facade_endogenous_detection_join"
       ]
     },
     {
@@ -190,6 +203,9 @@
   "history": [
     {
       "en": "25 November 2026 (Wave III Core Convergence): registered promoted core module Becoming.PerformativeRecognition (33 theorems, 77 declarations, 0 axioms, core receipt becoming-checks/20261125T073030.514409Z, RULE2-RECOGNITION-NOTE.md, and 6/6 tamper suite). AI-written."
+    },
+    {
+      "en": "27 November 2026 (ECW3): lifted split-facade EndogenousDetectionRace bridge declarations into Becoming/RecognitionRaceBridges.lean under namespace Becoming.PerformativeRecognition, severing PerformativeRecognition -> EndogenousDetectionRace. AI-written."
     }
   ]
 }

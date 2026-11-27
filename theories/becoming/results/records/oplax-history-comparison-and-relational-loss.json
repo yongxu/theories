@@ -115,7 +115,13 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OplaxHistory.lean",
       "detail": {
-        "en": "inhabitedOptionFunctor_chi_not_surjective, causalGoodhart_chi_non_surjective, and C2CoupledAlignmentWitness.c2_coupled_no_macro_soundness."
+        "en": "inhabitedOptionFunctor_chi_not_surjective and C2CoupledAlignmentWitness.c2_coupled_no_macro_soundness."
+      }
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OplaxHistoryBridges.lean",
+      "detail": {
+        "en": "causalGoodhart_chi_non_surjective (keeping Becoming.OplaxHistory.* namespace name)."
       }
     }
   ],
@@ -211,9 +217,6 @@
       "declarations": [
         "Becoming.OplaxHistory.ProcessStepWitness.ext",
         "Becoming.OplaxHistory.trace_equiv_flatChain",
-        "Becoming.OplaxHistory.exactCausal_lifts_implies_chain_lift",
-        "Becoming.OplaxHistory.exactCausal_lifts_implies_chi_surjective",
-        "Becoming.OplaxHistory.causalGoodhart_chi_non_surjective",
         "Becoming.OplaxHistory.FiberViabilitySplit",
         "Becoming.OplaxHistory.fiberSplit_refutes_macro_viability_soundness",
         "Becoming.OplaxHistory.C2CoupledAlignmentWitness.uInPhase_kernel",
@@ -223,7 +226,6 @@
         "Becoming.OplaxHistory.coprod_pullback_iso",
         "Becoming.OplaxHistory.coprod_strong_vs_time_oplax",
         "Becoming.OplaxHistory.guarded_interchange_upgrades_iff_bc",
-        "Becoming.OplaxHistory.reserve_disjoint_vs_serial_reconfig",
         "Becoming.OplaxHistory.span_step_grammar_lumping",
         "Becoming.OplaxHistory.FinPres",
         "Becoming.OplaxHistory.sumPreserving_empty_isEmpty",
@@ -235,6 +237,17 @@
         "Becoming.OplaxHistory.inhabitedOptionFunctor_chi_not_surjective"
       ],
       "sha256": "f06a28846e2a4eaa208c73303d9247da2a0a41d3b9f5645c940f8df3098e58c3"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OplaxHistoryBridges.lean",
+      "role": "proof",
+      "declarations": [
+        "Becoming.OplaxHistory.exactCausal_lifts_implies_chain_lift",
+        "Becoming.OplaxHistory.exactCausal_lifts_implies_chi_surjective",
+        "Becoming.OplaxHistory.causalGoodhart_chi_non_surjective",
+        "Becoming.OplaxHistory.reserve_disjoint_vs_serial_reconfig"
+      ],
+      "sha256": "c94f5c768a54a0479f1f41a797142dd93ab75a8fc1edffb0807080dc8fa19424"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261124T083850.553338Z/verification.json",
@@ -297,6 +310,9 @@
     },
     {
       "en": "26 November 2026 (AI-written). Added the receiver-confirmed handoff correspondence. The existing fiber-split checker reads the dispatch and client ledgers, while the independent forecast is scored separately."
+    },
+    {
+      "en": "27 November 2026 (Wave 3 / ECW3): factored CausalAbstraction and PolyComposition bridges into Becoming.OplaxHistoryBridges (preserving identical Becoming.OplaxHistory.* FQNs), dropping OpenComposition, CausalAbstraction, and PolyComposition imports from Becoming.OplaxHistory. AI-written."
     }
   ]
 }

@@ -446,6 +446,16 @@ import Becoming.AffectedPartyVerification
 import Becoming.DynamicSiteCapDiscovery
 import Becoming.DownstreamConcernAndMediatedReturn
 import Becoming.EvaluativeBridge
+import Becoming.MultiScaleTowerBridge
+import Becoming.OplaxHistoryBridges
+import Becoming.PolyCompositionCore
+import Becoming.OpenEndedTransformBridge
+import Becoming.UnifiedDrawdownBridges
+import Becoming.RecognitionRaceBridges
+import Becoming.StrainWorldConeBridge
+import Becoming.DownstreamFirewall
+import Becoming.CausalConeScopeBridge
+import Becoming.StrainWorldCore
 
 /-!
 # The Theory of Becoming: the formal core

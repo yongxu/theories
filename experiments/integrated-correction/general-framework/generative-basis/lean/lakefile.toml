@@ -143,7 +143,13 @@ roots = [
   "ScaleIrreducibility.ContinuousMargin",
   "ScaleIrreducibility.OperatorBoundary",
   "ScaleIrreducibility.PeriodicTable",
+  "ScaleIrreducibility.LearnedInterface",
 ]
+
+[[lean_lib]]
+name = "SharedEncounter"
+srcDir = "../../../../shared-encounter/lean"
+roots = ["Becoming.SharedEncounter"]
 
 # --- Domain Bridges (Mathlib) ---
 

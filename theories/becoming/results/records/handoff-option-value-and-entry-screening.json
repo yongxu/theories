@@ -75,7 +75,13 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean",
       "detail": {
-        "en": "zeta_8_3_witness separates zero coarsening loss at threshold 1/2 from positive loss at 3/4, and xor_complementary_pair_and_redundant_control separates zero singleton and redundant-pair screening gain from positive complementary-pair gain."
+        "en": "zeta_8_3_witness separates zero coarsening loss at threshold 1/2 from positive loss at 3/4."
+      }
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RecognitionRaceBridges.lean",
+      "detail": {
+        "en": "xor_complementary_pair_and_redundant_control separates zero singleton and redundant-pair screening gain from positive complementary-pair gain (keeping Becoming.HandoffOptionEntry.* namespace)."
       }
     }
   ],
@@ -160,10 +166,17 @@
         "Becoming.HandoffOptionEntry.safe_triples_count_30_eq_5456",
         "Becoming.HandoffOptionEntry.scalar_30_4bit_vs_5bit",
         "Becoming.HandoffOptionEntry.static_quota_triples_le_1331",
+        "Becoming.HandoffOptionEntry.zeta_8_3_witness"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RecognitionRaceBridges.lean",
+      "role": "proof",
+      "sha256": "921909ad338f1b4f220a80fb9f55af224e18f3222e897dc509d72bf337947402",
+      "declarations": [
         "Becoming.HandoffOptionEntry.xor_complementary_pair_and_redundant_control",
         "Becoming.HandoffOptionEntry.xor_operational_deadline_separation",
-        "Becoming.HandoffOptionEntry.xor_viable_kernel",
-        "Becoming.HandoffOptionEntry.zeta_8_3_witness"
+        "Becoming.HandoffOptionEntry.xor_viable_kernel"
       ]
     },
     {
@@ -195,6 +208,9 @@
   "history": [
     {
       "en": "25 November 2026 (Wave III Core Convergence): registered promoted core module Becoming.HandoffOptionEntry (49 theorems, 79 declarations, 0 axioms, core receipt becoming-checks/20261125T073030.514409Z, CONE-HANDOFF-NOTE.md, and 6/6 tamper suite). AI-written."
+    },
+    {
+      "en": "27 November 2026 (ECW3): lifted XOR EndogenousDetectionRace bridge declarations into Becoming/RecognitionRaceBridges.lean under namespace Becoming.HandoffOptionEntry, severing HandoffOptionEntry -> EndogenousDetectionRace. AI-written."
     }
   ]
 }

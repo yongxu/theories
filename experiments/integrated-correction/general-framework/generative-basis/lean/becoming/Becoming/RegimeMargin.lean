@@ -1,7 +1,4 @@
 import Becoming.Recurrence
-import Becoming.Lasting
-import Becoming.LastChange
-import Becoming.Optimum
 import Becoming.BandRest
 
 /-!
@@ -1214,8 +1211,8 @@ theorem rests_falling {A : Nat → Nat → Nat} {H : Nat} {p : Nat × Nat} (rise
     | succ n ih => exact ⟨Nat.le_trans (down n).1 ih.1, Nat.le_trans (down n).2 ih.2⟩
   exact LastChange.still_within (q := fun v : Nat × Nat => p.1 + p.2 - (v.1 + v.2)) (B := p.1 + p.2)
     (p.1 + p.2) p (Nat.le_add_right _ _)
-    (fun n => ⟨Optimum.sub_le_sub_left_of_le (Nat.add_le_add (down n).1 (down n).2) _,
-      fun apart => Requirement.Formation.sub_lt_sub_of_lt
+    (fun n => ⟨Naturals.sub_antitone _ (Nat.add_le_add (down n).1 (down n).2),
+      fun apart => CoreHelpers.sub_lt_sub_of_lt
         (sum_lt_of_below (down n) fun same => apart same.symm)
         (Nat.add_le_add (to_start n).1 (to_start n).2)⟩)
     (fun n => Nat.sub_le _ _)
@@ -1262,7 +1259,7 @@ theorem unordered_falls {H x r a : Nat} (le : r ≤ x) (notUp : ¬ (x ≤ x - H 
           Nat.le_trans (Nat.add_le_add_left (Nat.le_of_lt short) _) (Nat.le_of_eq back)
         have rose : r < a := (Nat.lt_or_ge r a).elim id fun ge => absurd ⟨lowered, ge⟩ notDown
         have closer : H - a < H - r :=
-          Requirement.Formation.sub_lt_sub_of_lt rose (Nat.le_of_lt short)
+          CoreHelpers.sub_lt_sub_of_lt rose (Nat.le_of_lt short)
         exact if up : H ≤ x - H + a then by
           rw [if_pos up, sub_eq_zero_of_le (Nat.le_of_lt short),
             sub_eq_zero_of_le (Nat.le_of_lt (Nat.lt_trans rose short)), Nat.zero_add, Nat.zero_add]
@@ -2898,7 +2895,7 @@ theorem zero_from_window {f : Nat → Nat} {i p L : Nat} (period : ∀ t, i ≤ 
         have back : L + (m - p) + p = L + m :=
           (Nat.add_assoc L (m - p) p).trans (congrArg (L + ·) (Naturals.sub_add_cancel pm))
         have fewer : m - p ≤ fuel :=
-          Nat.le_trans (Optimum.sub_le_sub_left_of_le pos m) (Nat.sub_le_sub_right le 1)
+          Nat.le_trans (Naturals.sub_antitone m pos) (Nat.sub_le_sub_right le 1)
         (congrArg f back).symm.trans
           ((period (L + (m - p)) (Nat.le_trans start (Nat.le_add_right L _))).symm.trans
             (zero_from_window period pos start short window fuel (m - p) fewer)))

@@ -170,14 +170,8 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/UnifiedDrawdown.lean",
       "role": "proof",
       "declarations": [
-        "Becoming.UnifiedDrawdown.parametric_local_accounts_depletion",
-        "Becoming.UnifiedDrawdown.heldPair_as_parametric_instance",
         "Becoming.UnifiedDrawdown.pooled_detects_before_collapse",
         "Becoming.UnifiedDrawdown.RestraintAgentSpec",
-        "Becoming.UnifiedDrawdown.restraintLoop",
-        "Becoming.UnifiedDrawdown.restraintCert",
-        "Becoming.UnifiedDrawdown.pooled_restraint_restores_viability",
-        "Becoming.UnifiedDrawdown.restraint_adapter_restores_viability",
         "Becoming.UnifiedDrawdown.OpenCompositionBridge.restraintComponent",
         "Becoming.UnifiedDrawdown.OpenCompositionBridge.fleetComponent",
         "Becoming.UnifiedDrawdown.OpenCompositionBridge.fleetContract",
@@ -209,9 +203,22 @@
         "Becoming.UnifiedDrawdown.SpineHooks.temporalAliasingSummary",
         "Becoming.UnifiedDrawdown.unifiedDrawdown_readsOnlyDynamics",
         "Becoming.UnifiedDrawdown.unifiedDrawdown_not_entails",
-        "Becoming.UnifiedDrawdown.witnessed_dynamics_not_entails"
+        "Becoming.UnifiedDrawdown.witnessed_dynamics_not_entails",
+        "Becoming.UnifiedDrawdown.restraintLoop",
+        "Becoming.UnifiedDrawdown.restraintCert"
       ],
       "sha256": "5b015c2cfe6e9ef517f0d4a098d04e731747e7cf1e5b35b22156f8d57a668c90"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/UnifiedDrawdownBridges.lean",
+      "role": "proof",
+      "declarations": [
+        "Becoming.UnifiedDrawdown.parametric_local_accounts_depletion",
+        "Becoming.UnifiedDrawdown.heldPair_as_parametric_instance",
+        "Becoming.UnifiedDrawdown.pooled_restraint_restores_viability",
+        "Becoming.UnifiedDrawdown.restraint_adapter_restores_viability"
+      ],
+      "sha256": "7408c6c9c8e64ed268613420489d706870ce4ddff978ec39ecc897a61823926d"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261123T181227.411285Z/verification.json",

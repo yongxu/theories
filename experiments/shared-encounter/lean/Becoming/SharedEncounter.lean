@@ -1,19 +1,19 @@
 import Becoming.Viability
-import Becoming.SeamLoop
+import Becoming.DownstreamFirewall
 import Becoming.CoreHelpers
 
 /-!
 # Shared Encounter: Mutual Capacity Creation, Closed-Loop Same-Run Turning, Failure Boundaries, and `not_entails`
 
-AI-written (27 November 2026, upgraded in ECW1). Pure `0`-axiom Lean 4 model compiled via
-`scratch_build.py` against `Becoming.Frame`, `Becoming.Viability`, `Becoming.SeamLoop`, and
-`Becoming.CoreHelpers` (`0` axioms, `0` `propext`, `0` `Classical.choice`, `0` `Quot.sound`,
-`0` `funext`, `0` `sorry`, `0` `private`, `0` `lemma`).
+AI-written (27 November 2026, upgraded in ECW1/ECW3). Pure `0`-axiom Lean 4 model compiled against
+`Becoming.Frame`, `Becoming.Viability`, `Becoming.Significance`, and `Becoming.CoreHelpers`
+(`0` axioms, `0` `propext`, `0` `Classical.choice`, `0` `Quot.sound`, `0` `funext`, `0` `sorry`,
+`0` `private`, `0` `lemma`).
 
 Models a two-round encounter between Participant A (affected person) and Participant B
 (AI reviewer) under a strict 1-probe attention budget in Round 2:
 1. **Solo & uniformity impossibility (`同则不继`):** Factored through a single reusable quotient-split
-   lemma `probe_obs_split_refutes` calling Tier 0a `Becoming.agree_refutes_factorizing_cert`. Neither
+   theorem `probe_obs_split_refutes` calling Tier 0a `Becoming.unresolved_fiber_forces_joint_action`. Neither
    A alone, nor B alone, nor two identical copies `(rB, rB)` can decide their fresh Round-2 mistake
    (`soloA_cannot_decide_errA2`, `soloB_cannot_decide_errB2`, `uniform_copy_cannot_decide_errB2`).
 2. **Mere fact-pooling separation:** Pooling `(rA, rB)` in Round 1 catches 100% of Round-1
@@ -83,34 +83,27 @@ def runProbe {Info : Type} (pol : ProbePolicy Info) (info : Info) (x0 x1 : Bool)
 
 /-- Reusable Tier 0a probe-indistinguishability refutation: whenever `w1, w2 : W` produce identical
 `(infoOf w, probedFeature w)` pairs while splitting `target w = true`, Tier 0a
-`Becoming.agree_refutes_factorizing_cert` refutes universal agreement `∀ w, runProbe ... = target w`. -/
+`Becoming.unresolved_fiber_forces_joint_action` refutes universal agreement `∀ w, runProbe ... = target w`. -/
 theorem probe_obs_split_refutes {W Info : Type} (pol : ProbePolicy Info)
     (infoOf : W → Info) (bit0 bit1 target : W → Bool)
     {w1 w2 : W}
     (hObs : (infoOf w1, cond (pol.chooseProbe (infoOf w1)) (bit1 w1) (bit0 w1)) =
             (infoOf w2, cond (pol.chooseProbe (infoOf w2)) (bit1 w2) (bit0 w2)))
     (hYes : target w1 = true) (hNo : target w2 = false) :
-    ¬ (∀ w : W, runProbe pol (infoOf w) (bit0 w) (bit1 w) = target w) := by
-  intro hAll
-  let obsOf : W → Info × Bool := fun w =>
-    (infoOf w, cond (pol.chooseProbe (infoOf w)) (bit1 w) (bit0 w))
-  let agree : W → W → Prop := fun x y => obsOf x = obsOf y
-  let propT : W → Prop := fun w => target w = true
-  let cert : W → Prop := fun w => runProbe pol (infoOf w) (bit0 w) (bit1 w) = true
-  have hResp : ∀ x y, agree x y → cert x → cert y := by
-    intro x y hAg hcx
-    have hI := congrArg Prod.fst hAg
-    have hB := congrArg Prod.snd hAg
-    dsimp only [obsOf] at hI hB
-    dsimp only [cert, runProbe] at hcx ⊢
-    rw [hB, hI] at hcx
-    exact hcx
-  have hNot2 : ¬ propT w2 := fun h => Bool.noConfusion (hNo.symm.trans h)
-  exact (_root_.Becoming.agree_refutes_factorizing_cert (Agree := agree) (PropU := propT)
-      hObs hYes hNot2 cert hResp).2.2
-    ⟨fun w hw => (hAll w).trans hw, fun w hcw => (hAll w).symm.trans hcw⟩
+    ¬ (∀ w : W, runProbe pol (infoOf w) (bit0 w) (bit1 w) = target w) :=
+  fun hAll =>
+    _root_.Becoming.unresolved_fiber_forces_joint_action
+      (Agree := fun x y =>
+        (infoOf x, cond (pol.chooseProbe (infoOf x)) (bit1 x) (bit0 x)) =
+        (infoOf y, cond (pol.chooseProbe (infoOf y)) (bit1 y) (bit0 y)))
+      (Safe := fun w b => b = target w)
+      hObs
+      (fun _ ⟨h1, h2⟩ => Bool.noConfusion (hYes.symm.trans (h1.symm.trans (h2.trans hNo))))
+      (fun w => runProbe pol (infoOf w) (bit0 w) (bit1 w))
+      (fun _ _ hAg => congrArg (fun p : Info × Bool => pol.decide p.1 p.2) hAg)
+      ⟨hAll w1, hAll w2⟩
 
-/-! ## Part 2: Solo & Uniformity Impossibility via `Becoming.agree_refutes_factorizing_cert` -/
+/-! ## Part 2: Solo & Uniformity Impossibility via `Becoming.unresolved_fiber_forces_joint_action` -/
 
 /-- No local 1-probe policy reading only `rA` can decide `errA2` across all clean worlds. -/
 theorem soloA_cannot_decide_errA2 (pol : ProbePolicy Bool) :
@@ -205,29 +198,20 @@ theorem unilateral_helps_B_leaves_A_blind :
 can decide `errA2` or `errB2`. -/
 theorem confounded_encounter_fails (pol : ProbePolicy (Bool × Bool)) :
     ¬ (∀ m rA rB a0 a1, runProbe pol (rA, rB) a0 a1 = errA2 m a0 a1) ∧
-    ¬ (∀ m rA rB b0 b1, runProbe pol (rA, rB) b0 b1 = errB2 m b0 b1) := by
+    ¬ (∀ m rA rB b0 b1, runProbe pol (rA, rB) b0 b1 = errB2 m b0 b1) :=
   let W := Bool × Bool × Bool × Bool × Bool
-  refine ⟨fun hAll =>
-      probe_obs_split_refutes pol (fun w : W => (w.2.1, w.2.2.1))
-        (fun w => w.2.2.2.1) (fun w => w.2.2.2.2) (fun w => errA2 w.1 w.2.2.2.1 w.2.2.2.2)
-        (w1 := (false, false, true, true, false)) (w2 := (true, false, true, true, false))
-        rfl rfl rfl (fun w => hAll w.1 w.2.1 w.2.2.1 w.2.2.2.1 w.2.2.2.2),
-    fun hAll =>
-      probe_obs_split_refutes pol (fun w : W => (w.2.1, w.2.2.1))
-        (fun w => w.2.2.2.1) (fun w => w.2.2.2.2) (fun w => errB2 w.1 w.2.2.2.1 w.2.2.2.2)
-        (w1 := (false, false, true, true, false)) (w2 := (true, false, true, true, false))
-        rfl rfl rfl (fun w => hAll w.1 w.2.1 w.2.2.1 w.2.2.2.1 w.2.2.2.2)⟩
+  have hFail : ¬ (∀ m rA rB x0 x1, runProbe pol (rA, rB) x0 x1 = cond m x1 x0) :=
+    fun hAll => probe_obs_split_refutes pol (fun w : W => (w.2.1, w.2.2.1))
+      (fun w => w.2.2.2.1) (fun w => w.2.2.2.2) (fun w => cond w.1 w.2.2.2.2 w.2.2.2.1)
+      (w1 := (false, false, true, true, false)) (w2 := (true, false, true, true, false))
+      rfl rfl rfl (fun w => hAll w.1 w.2.1 w.2.2.1 w.2.2.2.1 w.2.2.2.2)
+  ⟨hFail, hFail⟩
 
 def resAfterEncounter (res0 encDraw : Nat) : Nat := res0 - encDraw
 
 theorem sub_lt_floor_of_lt_add {res0 floor draw : Nat} (hFloor : 0 < floor) (hLt : res0 < floor + draw) :
-    res0 - draw < floor := by
-  cases Nat.lt_or_ge res0 draw with
-  | inl hSub =>
-    rw [sub_eq_zero_of_le (Nat.le_of_lt hSub)]
-    exact hFloor
-  | inr hGe =>
-    exact CoreHelpers.sub_lt_of_lt_add (Nat.le_refl draw) hGe (Nat.add_comm floor draw ▸ hLt)
+    res0 - draw < floor :=
+  Nat.lt_of_not_ge (fun h => Nat.not_le_of_lt hLt ((CoreHelpers.positiveFloor hFloor).mp h))
 
 /-- Over-costly encounter: if the encounter's draw exceeds headroom above the floor, the reserve
 drops below the floor before Round 2 even begins. -/
@@ -350,14 +334,12 @@ theorem sharedEncounter_metaethical_firewall :
       ¬ Unrestricted (bounded (Pos := Clearing.Formation) CausalConeDownstream.downstreamExcludedRegion)) ∧
     (EncounterTimelyAndMutual timelyPlant ∧
       Rival (bounded (fun (pos _ : Bool) => pos = true)) ∧
-      ¬ Unrestricted (bounded (fun (pos _ : Bool) => pos = true))) := by
-  have hFire := SeamLoop.seamLoop_metaethical_firewall
-    (Pos := Bool) (F := Bool) (D := ReservePlant)
-    false false EncounterTimelyAndMutual timelyPlant_holds
-    (fun _ _ _ => True)
-    (region := fun pos _ => pos = true)
-    ⟨false, false, fun h => Bool.noConfusion h⟩
-  exact ⟨hFire.1, hFire.2.1, hFire.2.2.1⟩
+      ¬ Unrestricted (bounded (fun (pos _ : Bool) => pos = true))) :=
+  let hFire := CausalConeDownstream.causal_cone_metaethical_firewall
+    (Pos := Bool) (F := Bool) false false EncounterTimelyAndMutual timelyPlant_holds
+  ⟨hFire.2.2,
+   hFire.1,
+   dynamicsLaw_admits_rival timelyPlant_holds ⟨false, false, fun h => Bool.noConfusion h⟩⟩
 
 /-! ## Part 7: Constructive Same-Run Closed-Loop Encounter (`same_run_mutual_encounter_turns_and_saves`) -/
 
@@ -481,12 +463,6 @@ theorem same_run_mutual_encounter_turns_and_saves
       exact Naturals.le_sub_of_add_le (Nat.add_comm p.floor (totalTurnDraw p) ▸ hHeadroom)
     have hFloor1 : p.floor ≤ p.res0 - p.encDraw :=
       Nat.le_trans hFloor2 (Nat.sub_le _ _)
-    have hIterSucc : ∀ (g : ClosedEncounterState → ClosedEncounterState) (n : Nat) (x : ClosedEncounterState),
-        Viability.iterMap g (n + 1) x = g (Viability.iterMap g n x) := by
-      intro g n
-      induction n with
-      | zero => intro x; rfl
-      | succ n ihn => intro x; exact ihn (g x)
     have hPost : ∀ k : Nat, closedEncounterOrbit p w true polA polB (k + 2) =
         ⟨k + 2, p.res0 - p.encDraw - (p.drain * 1 + p.switchDraw), some w.m, true⟩ := by
       intro k
@@ -495,7 +471,7 @@ theorem same_run_mutual_encounter_turns_and_saves
       | succ k ih =>
         have hNext : closedEncounterOrbit p w true polA polB (k + 1 + 2) =
             closedEncounterStep p w true polA polB (closedEncounterOrbit p w true polA polB (k + 2)) :=
-          hIterSucc _ (k + 2) _
+          Viability.iterMap_succ_apply _ (k + 2) _
         rw [hNext, ih]
         dsimp only [closedEncounterStep]
         rw [hSafe, Nat.sub_zero]
@@ -505,61 +481,26 @@ theorem same_run_mutual_encounter_turns_and_saves
       | zero => exact hFloor0
       | succ t1 =>
         cases t1 with
-        | zero =>
-          rw [hStep1]
-          exact hFloor1
-        | succ k =>
-          rw [hPost k]
-          exact hFloor2
-    have hCert : Viability.Certificate
-        (detProcess (closedEncounterStep p w true polA polB))
-        (fun s => p.floor ≤ s.reserve)
-        (fun s => ∃ t, s = closedEncounterOrbit p w true polA polB t) := by
-      refine ⟨?_, ?_⟩
-      · rintro s ⟨t, rfl⟩
-        exact hAllT t
-      · rintro s _ u hStep ⟨t, rfl⟩
-        subst hStep
-        exact ⟨t + 1, (hIterSucc _ t _).symm⟩
-    exact ⟨by rw [hStep1], by rw [hStep2], hAllT, hCert.kernel ⟨0, rfl⟩⟩
+        | zero => rw [hStep1]; exact hFloor1
+        | succ k => rw [hPost k]; exact hFloor2
+    exact ⟨by rw [hStep1], by rw [hStep2], hAllT,
+      (Viability.kernel_detProcess_iff_iterMap
+        (closedEncounterStep p w true polA polB) (fun s => p.floor ≤ s.reserve)
+        (initEncounterState p)).mpr hAllT⟩
   · intro hFloor hBreach
     have hMiss : ∃ wMiss : EncounterWorld,
         CleanCalib wMiss.m wMiss.rA wMiss.rB ∧
         boolEq (runProbe polA wMiss.rA wMiss.a0 wMiss.a1)
                (errA2 wMiss.m wMiss.a0 wMiss.a1) = false := by
-      cases hP : polA.chooseProbe false with
-      | false =>
-        cases hD : polA.decide false false with
-        | true =>
-          refine ⟨⟨true, false, true, false, false, false, false⟩, rfl, ?_⟩
-          dsimp only [runProbe, errA2]
-          rw [hP]
-          dsimp only [cond]
-          rw [hD]
-          rfl
-        | false =>
-          refine ⟨⟨true, false, true, false, true, false, false⟩, rfl, ?_⟩
-          dsimp only [runProbe, errA2]
-          rw [hP]
-          dsimp only [cond]
-          rw [hD]
-          rfl
-      | true =>
-        cases hD : polA.decide false false with
-        | true =>
-          refine ⟨⟨false, false, false, false, false, false, false⟩, rfl, ?_⟩
-          dsimp only [runProbe, errA2]
-          rw [hP]
-          dsimp only [cond]
-          rw [hD]
-          rfl
-        | false =>
-          refine ⟨⟨false, false, false, true, false, false, false⟩, rfl, ?_⟩
-          dsimp only [runProbe, errA2]
-          rw [hP]
-          dsimp only [cond]
-          rw [hD]
-          rfl
+      cases hP : polA.chooseProbe false <;> cases hD : polA.decide false false
+      · exact ⟨⟨true, false, true, false, true, false, false⟩, rfl, by
+          dsimp only [runProbe, errA2]; rw [hP]; dsimp only [cond]; rw [hD]; rfl⟩
+      · exact ⟨⟨true, false, true, false, false, false, false⟩, rfl, by
+          dsimp only [runProbe, errA2]; rw [hP]; dsimp only [cond]; rw [hD]; rfl⟩
+      · exact ⟨⟨false, false, false, true, false, false, false⟩, rfl, by
+          dsimp only [runProbe, errA2]; rw [hP]; dsimp only [cond]; rw [hD]; rfl⟩
+      · exact ⟨⟨false, false, false, false, false, false, false⟩, rfl, by
+          dsimp only [runProbe, errA2]; rw [hP]; dsimp only [cond]; rw [hD]; rfl⟩
     obtain ⟨wMiss, hCalM, hEqFalse⟩ := hMiss
     have hStep2Miss : closedEncounterOrbit p wMiss false polA polB 2 =
         ⟨2, p.res0 - p.encDraw - (p.drain * 2 + p.switchDraw), none, false⟩ := by

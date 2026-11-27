@@ -3,6 +3,7 @@ import Becoming.GrammarRegularity
 import Becoming.OwnClass
 import Becoming.PoolFromCourse
 import Becoming.ReadOffInTime
+import Becoming.Optimum
 
 /-!
 # Turning in time: a line that ends where the net ends, or while the net goes on

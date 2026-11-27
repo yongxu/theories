@@ -1,6 +1,5 @@
 import Becoming.TurningInTime
 import Becoming.SelectionTerm
-import Becoming.ReadingsPersist
 import Becoming.RuleCapture
 
 /-!

@@ -3,8 +3,6 @@ import Becoming.Sampling
 import Becoming.Granularity
 import Becoming.Viability
 import Becoming.JointKeeping
-import Becoming.RegimeMargin
-import Becoming.TurningInTime
 import Becoming.LineOnAStock
 import Becoming.MultiScaleViability
 import Becoming.CoreHelpers

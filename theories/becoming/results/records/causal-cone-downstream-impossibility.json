@@ -178,8 +178,6 @@
         "Becoming.CausalConeDownstream.buffered_flip_feasible_single",
         "Becoming.CausalConeDownstream.buffered_flip_universal_impossibility",
         "Becoming.CausalConeDownstream.buffered_latency_iff_le_two_h",
-        "Becoming.CausalConeDownstream.causal_cone_metaethical_firewall",
-        "Becoming.CausalConeDownstream.commons_downstream_coupling",
         "Becoming.CausalConeDownstream.coneOrbit_proj_eq_upOrbit",
         "Becoming.CausalConeDownstream.cone_eternal_fiberViabilitySplit",
         "Becoming.CausalConeDownstream.cone_exactCausalAbs",
@@ -190,11 +188,8 @@
         "Becoming.CausalConeDownstream.constant_probe_impossible_of_gt_h",
         "Becoming.CausalConeDownstream.delayed_latency_impossible_of_gt_two_h",
         "Becoming.CausalConeDownstream.delayed_latency_viable_of_le_two_h",
-        "Becoming.CausalConeDownstream.embedUnguided_roundTrip",
-        "Becoming.CausalConeDownstream.extractUnguided_roundTrip",
         "Becoming.CausalConeDownstream.horizon_yield_reversal",
         "Becoming.CausalConeDownstream.mediated_gate_captured_reduces_to_cone",
-        "Becoming.CausalConeDownstream.mediated_gate_joins_reciprocal_stability",
         "Becoming.CausalConeDownstream.mediated_gate_obs_learner_saves_both",
         "Becoming.CausalConeDownstream.mediated_gate_upstream_forces_downstream",
         "Becoming.CausalConeDownstream.openComponent_buffered_flip_impossibility",
@@ -205,15 +200,41 @@
         "Becoming.CausalConeDownstream.role_revealed_exploits_with_higher_yield",
         "Becoming.CausalConeDownstream.role_uncertain_iff_both",
         "Becoming.CausalConeDownstream.role_uniform_policy_exists",
-        "Becoming.CausalConeDownstream.strainWorld_coneOrbit_eq_closedOrbit",
-        "Becoming.CausalConeDownstream.strainWorld_upOrbit_eq_closedOrbit",
-        "Becoming.CausalConeDownstream.uncoordCommonsWitness_downstream_collapses",
         "Becoming.CausalConeDownstream.universal_causal_cone_invariance",
         "Becoming.CausalConeDownstream.witness_indiff_collapses_both",
         "Becoming.CausalConeDownstream.witness_port_care_saves_both",
         "Becoming.CausalConeDownstream.witness_port_indiff_separation",
         "Becoming.CausalConeDownstream.witness_port_silenced_reduces_to_cone",
         "Becoming.CausalConeDownstream.witness_streams_identical"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DownstreamFirewall.lean",
+      "role": "proof",
+      "sha256": "8540deaa73e523fd522a438f39b3e8078116e2aaa3257a6eda2e09eff7fa3ea1",
+      "declarations": [
+        "Becoming.CausalConeDownstream.causal_cone_metaethical_firewall"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CausalConeScopeBridge.lean",
+      "role": "proof",
+      "sha256": "1325aee164f42de45d551eea4129f16e633816cf65d4a73557bcf8e2c08a9419",
+      "declarations": [
+        "Becoming.CausalConeDownstream.commons_downstream_coupling",
+        "Becoming.CausalConeDownstream.mediated_gate_joins_reciprocal_stability",
+        "Becoming.CausalConeDownstream.uncoordCommonsWitness_downstream_collapses"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/StrainWorldConeBridge.lean",
+      "role": "proof",
+      "sha256": "d9be5b91385de50ef3cd6a334b7bde2bd969b197676b4be759f83549cb1814eb",
+      "declarations": [
+        "Becoming.CausalConeDownstream.embedUnguided_roundTrip",
+        "Becoming.CausalConeDownstream.extractUnguided_roundTrip",
+        "Becoming.CausalConeDownstream.strainWorld_coneOrbit_eq_closedOrbit",
+        "Becoming.CausalConeDownstream.strainWorld_upOrbit_eq_closedOrbit"
       ]
     },
     {
@@ -245,6 +266,9 @@
   "history": [
     {
       "en": "25 November 2026 (Wave III Core Convergence): registered promoted core module Becoming.CausalConeDownstream (60 theorems, 113 declarations, 0 axioms, core receipt becoming-checks/20261125T073030.514409Z, CONE-HANDOFF-NOTE.md, and 6/6 tamper suite). AI-written."
+    },
+    {
+      "en": "27 November 2026 (ECW3): lifted EndogenousEmergence StrainWorld/UnguidedLoop adapters into Becoming/StrainWorldConeBridge.lean under namespace Becoming.CausalConeDownstream, severing CausalConeDownstream -> EndogenousEmergence. AI-written."
     }
   ]
 }

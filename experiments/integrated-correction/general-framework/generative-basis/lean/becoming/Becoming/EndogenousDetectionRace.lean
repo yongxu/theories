@@ -1,7 +1,6 @@
-import Becoming.EndogenousEmergence
+import Becoming.StrainWorldConeBridge
 import Becoming.ClosedCapture
 import Becoming.PacedStock
-import Becoming.CausalConeDownstream
 
 /-!
 # Endogenous detection before capture lock, split evidence, and world-free stationary-contradiction watch
@@ -1340,10 +1339,9 @@ theorem race_in_time :
     | k + 5 => by rw [Nat.add_comm k 5]; exact (hTurn k).2
   have hOrb : ∀ t, (w1Race t).1.2 = closedOrbit wEndo emergentLoop 14 t := fun t =>
     emergentRace_eq_closedOrbit_before wEndo 20 _ _ t (fun k _ => hAdm k)
-  have hSuff := endogenous_emergence_sufficiency
   refine ⟨hReg, hTurn, hOrb, fun t => ?_, fun t ht => ?_⟩
   · rw [hOrb t]; exact wEndo_orbit_above_crit t
-  · rw [hOrb t]; exact ⟨(hSuff.2.2.1 t ht).2.2.2.1, (hSuff.2.2.1 t ht).2.2.2.2⟩
+  · rw [hOrb t]; exact wEndo_orbit_safe_from_4 t ht
 
 /-- **Witness W2 (`race_late_after_registration`):** one carrier, twelve others, `wEndo`, reading every
 step. The probe runs and the learner registers from `τ = 4`, yet carriers already outnumber others at
@@ -1997,10 +1995,9 @@ def retag (d θ : Nat → Bool) : Nat → Bool := fun t => mask (θ t) (d t)
 /-- Open witness exchange: one bit from each agent, combined by `mask`. -/
 def exchange (a b : Bool) : Bool := mask a b
 
-/-- Feeding an external observation stream into a Moore loop (`s₀ = L.init`). -/
-def feed {S Obs Act : Type} (L : UnguidedLoop S Obs Act) (obs : Nat → Obs) : Nat → S
-  | 0 => L.init
-  | t + 1 => L.update (feed L obs t) (obs t)
+/-- Feeding an external observation stream into a Moore loop (`Frame.obsStreamState`). -/
+def feed {S Obs Act : Type} (L : UnguidedLoop S Obs Act) (obs : Nat → Obs) : Nat → S :=
+  obsStreamState L.init L.update obs
 
 /-- Feeding a finite prefix list of observations from starting state `s`. -/
 def feedList {S Obs Act : Type} (L : UnguidedLoop S Obs Act) : S → List Obs → S
@@ -2046,14 +2043,11 @@ def countTags : Nat → (List Bool → Bool) → Nat
   | 0, F => cond (F []) 1 0
   | T + 1, F => countTags T (fun θ => F (false :: θ)) + countTags T (fun θ => F (true :: θ))
 
-/-- **B1 (`feed_lockstep`):** streams agreeing before `T` induce equal states at `T`. -/
+/-- **B1 (`feed_lockstep`):** streams agreeing before `T` induce equal states at `T`
+(`Frame.obs_prefix_lockstep`). -/
 theorem feed_lockstep {S Obs Act : Type} (L : UnguidedLoop S Obs Act) (obs₁ obs₂ : Nat → Obs) :
-    ∀ T, (∀ k, k < T → obs₁ k = obs₂ k) → feed L obs₁ T = feed L obs₂ T
-  | 0, _ => rfl
-  | T + 1, h => by
-    have ih := feed_lockstep L obs₁ obs₂ T (fun k hk => h k (Nat.lt_succ_of_lt hk))
-    show L.update (feed L obs₁ T) (obs₁ T) = L.update (feed L obs₂ T) (obs₂ T)
-    rw [ih, h T (Nat.lt_succ_self T)]
+    ∀ T, (∀ k, k < T → obs₁ k = obs₂ k) → feed L obs₁ T = feed L obs₂ T :=
+  obs_prefix_lockstep L.init L.update obs₁ obs₂
 
 /-- **B2a (`retag_symmetry`):** `retag d` is an involution (`retag d (retag d θ) t = θ t`), and
 `viewB dD θ t = viewB dS (fun k => mask (retag dD θ k) (dS k)) t`. -/
@@ -2766,11 +2760,6 @@ open CausalConeDownstream
 
 /-! ### Part C.1: Generic `UpstreamLaw` loop orbit, replay lockstep (Rule 9), and intact-world lower bound -/
 
-/-- Closed-loop orbit of an `UnguidedLoop` in any `CausalConeDownstream.UpstreamLaw`. -/
-abbrev loopOrbit {U S Obs Act : Type} (Lw : UpstreamLaw U Obs Act) (L : UnguidedLoop S Obs Act)
-    (u₀ : U) : Nat → U × S :=
-  upOrbit Lw (embedUnguided L) (fun _ => ()) u₀
-
 /-- Action chosen at step `t` along `loopOrbit Lw L u₀`. -/
 def loopAct {U S Obs Act : Type} (Lw : UpstreamLaw U Obs Act) (L : UnguidedLoop S Obs Act)
     (u₀ : U) (t : Nat) : Act :=
@@ -2803,12 +2792,6 @@ theorem lawfulEq_false {α : Type} {same : α → α → Bool} (hSame : LawfulEq
 
 theorem cond_same {α : Type} (b : Bool) (a : α) : cond b a a = a := by
   cases b <;> rfl
-
-/-- Exact bridge from `loopOrbit (upstreamOfStrain W)` to `EndogenousEmergence.closedOrbit`. -/
-theorem loopOrbit_strainWorld {S : Type} (W : StrainWorld)
-    (L : UnguidedLoop S Nat EmergenceAct) (x₀ : Nat) (t : Nat) :
-    loopOrbit (upstreamOfStrain W) L x₀ t = closedOrbit W L x₀ t :=
-  strainWorld_upOrbit_eq_closedOrbit W L x₀ t
 
 /-- Replay identity: the internal state of `loopOrbit` equals Part B's `feed` on its return stream. -/
 theorem loopOrbit_replay {U S Obs Act : Type} (Lw : UpstreamLaw U Obs Act)
@@ -2979,13 +2962,9 @@ theorem watch_flag_mono (hK : LawfulEq sameK) (u : U) (t : Nat) (c : K)
 
 theorem watch_flag_le (hK : LawfulEq sameK) (u : U) {t₁ t₂ : Nat} (hle : t₁ ≤ t₂) (c : K)
     (hf : (loopOrbit Lw (watch L key sameK sameO respond) u t₁).2.flagged c = true) :
-    (loopOrbit Lw (watch L key sameK sameO respond) u t₂).2.flagged c = true := by
-  obtain ⟨k, hk⟩ := le_dest hle
-  subst hk
-  clear hle
-  induction k with
-  | zero => exact hf
-  | succ k ih => exact watch_flag_mono Lw L key sameK sameO respond hK u (t₁ + k) c ih
+    (loopOrbit Lw (watch L key sameK sameO respond) u t₂).2.flagged c = true :=
+  Nat.le.rec (motive := fun t _ => (loopOrbit Lw (watch L key sameK sameO respond) u t).2.flagged c = true)
+    hf (fun _ ih => watch_flag_mono Lw L key sameK sameO respond hK u _ c ih) hle
 
 /-- Public `alarm` never clears once latched (for any `respond`). -/
 theorem watch_alarm_mono (u : U) (t : Nat)
@@ -2996,13 +2975,9 @@ theorem watch_alarm_mono (u : U) (t : Nat)
 
 theorem watch_alarm_le (u : U) {t₁ t₂ : Nat} (hle : t₁ ≤ t₂)
     (ha : (loopOrbit Lw (watch L key sameK sameO respond) u t₁).2.alarm = true) :
-    (loopOrbit Lw (watch L key sameK sameO respond) u t₂).2.alarm = true := by
-  obtain ⟨k, hk⟩ := le_dest hle
-  subst hk
-  clear hle
-  induction k with
-  | zero => exact ha
-  | succ k ih => exact watch_alarm_mono Lw L key sameK sameO respond u (t₁ + k) ih
+    (loopOrbit Lw (watch L key sameK sameO respond) u t₂).2.alarm = true :=
+  Nat.le.rec (motive := fun t _ => (loopOrbit Lw (watch L key sameK sameO respond) u t).2.alarm = true)
+    ha (fun _ ih => watch_alarm_mono Lw L key sameK sameO respond u _ ih) hle
 
 /-- Any flagged contact class implies the public `alarm` bit is latched (for any `respond`). -/
 theorem watch_alarm_of_flag (u : U) :

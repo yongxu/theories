@@ -1,9 +1,6 @@
-import Becoming.EndogenousEmergence
-import Becoming.ScopeDynamics
-import Becoming.OpenComposition
 import Becoming.CausalAbstraction
 import Becoming.OplaxHistory
-import Becoming.Significance
+import Becoming.DownstreamFirewall
 import Becoming.CoreHelpers
 
 /-!
@@ -17,10 +14,10 @@ Pure `Init` + Becoming core closure: zero axioms (0 `propext`, 0 `Classical.choi
 
 ## What this module formalizes
 1. **Part 1 — Generalized Adaptive Mechanisms & Shared-Input Causal-Cone Noninterference:**
-   - `AdaptiveMech S Obs Act Dist` cleanly embeds `EndogenousEmergence.UnguidedLoop` at `Dist = Unit`
-     with pointwise round-trip laws (no `funext`).
-   - `UpstreamLaw` + `ConeExtension` + `coneOrbit` match `EndogenousEmergence.closedOrbit` pointwise
-     under post-step observation `obs u a u' := W.sense u' a`.
+   - `AdaptiveMech S Obs Act Dist` packages disturbed adaptive loops (`EndogenousEmergence`
+     `UnguidedLoop` / `StrainWorld` adapters live in `Becoming.StrainWorldConeBridge`).
+   - `UpstreamLaw` + `ConeExtension` + `coneOrbit` separate one-way downstream dynamics from the
+     upstream transition and observation law.
    - `coneOrbit_proj_eq_upOrbit` and `universal_causal_cone_invariance` prove across ALL internal
      carriers `S`, ALL mechanisms `M`, ALL downstream state types `D₁, D₂`, and prefix-matched
      open-loop disturbance streams `δ` that `(u_t, s_t, act s_t, obs_t)` is completely invariant.
@@ -112,34 +109,6 @@ structure AdaptiveMech (S Obs Act Dist : Type) : Type where
   act : S → Act
   update : S → Obs → Dist → S
 
-/-- Lossless embedding of `EndogenousEmergence.UnguidedLoop` at `Dist = Unit`. -/
-def embedUnguided {S Obs Act : Type} (L : EndogenousEmergence.UnguidedLoop S Obs Act) :
-    AdaptiveMech S Obs Act Unit where
-  init := L.init
-  act := L.act
-  update s y _ := L.update s y
-
-/-- Inverse extraction from `AdaptiveMech S Obs Act Unit` back to `UnguidedLoop`. -/
-def extractUnguided {S Obs Act : Type} (M : AdaptiveMech S Obs Act Unit) :
-    EndogenousEmergence.UnguidedLoop S Obs Act where
-  init := M.init
-  act := M.act
-  update s y := M.update s y ()
-
-theorem embedUnguided_roundTrip {S Obs Act : Type}
-    (L : EndogenousEmergence.UnguidedLoop S Obs Act) :
-    (extractUnguided (embedUnguided L)).init = L.init ∧
-    (∀ s, (extractUnguided (embedUnguided L)).act s = L.act s) ∧
-    (∀ s y, (extractUnguided (embedUnguided L)).update s y = L.update s y) :=
-  ⟨rfl, fun _ => rfl, fun _ _ => rfl⟩
-
-theorem extractUnguided_roundTrip {S Obs Act : Type}
-    (M : AdaptiveMech S Obs Act Unit) :
-    (embedUnguided (extractUnguided M)).init = M.init ∧
-    (∀ s, (embedUnguided (extractUnguided M)).act s = M.act s) ∧
-    (∀ s y (d : Unit), (embedUnguided (extractUnguided M)).update s y d = M.update s y d) :=
-  ⟨rfl, fun _ => rfl, fun _ _ d => by cases d; rfl⟩
-
 /-- Upstream world law independent of any downstream dependent state. -/
 structure UpstreamLaw (U Obs Act : Type) : Type where
   stepU : U → Act → U
@@ -188,27 +157,6 @@ def coneOrbit {U D Obs Act S Dist : Type} {L : UpstreamLaw U Obs Act}
   | 0 => { u := u₀, d := d₀, s := M.init }
   | t + 1 => coneStep E M (coneOrbit E M δ u₀ d₀ t) (δ t)
 
-/-- Lift an `EndogenousEmergence.StrainWorld` to `UpstreamLaw`, observing NEW stock `u'`. -/
-def upstreamOfStrain (W : EndogenousEmergence.StrainWorld) :
-    UpstreamLaw Nat Nat EndogenousEmergence.EmergenceAct where
-  stepU := W.stepStock
-  obs _ a u' := W.sense u' a
-
-theorem strainWorld_upOrbit_eq_closedOrbit {S : Type}
-    (W : EndogenousEmergence.StrainWorld)
-    (L : EndogenousEmergence.UnguidedLoop S Nat EndogenousEmergence.EmergenceAct)
-    (x₀ : Nat) :
-    ∀ t : Nat,
-      upOrbit (upstreamOfStrain W) (embedUnguided L) (fun _ => ()) x₀ t =
-        EndogenousEmergence.closedOrbit W L x₀ t
-  | 0 => rfl
-  | t + 1 => by
-    show upStep (upstreamOfStrain W) (embedUnguided L)
-        (upOrbit (upstreamOfStrain W) (embedUnguided L) (fun _ => ()) x₀ t) () =
-      EndogenousEmergence.closedLoopStep W L (EndogenousEmergence.closedOrbit W L x₀ t)
-    rw [strainWorld_upOrbit_eq_closedOrbit W L x₀ t]
-    rfl
-
 /-- **Shared-Input Causal-Cone Projection (`coneOrbit_proj_eq_upOrbit`):**
 Under any disturbance prefix agreement (`∀ k < t, δ₁ k = δ₂ k`), `(coneOrbit ... t).u` and `.s`
 equal the `D`-free `upOrbit` step for step. -/
@@ -234,17 +182,6 @@ theorem coneOrbit_proj_eq_upOrbit {U D Obs Act S Dist : Type} {L : UpstreamLaw U
           (L.obs (upOrbit L M δ₂ u₀ t).1 (M.act (upOrbit L M δ₂ u₀ t).2)
             (L.stepU (upOrbit L M δ₂ u₀ t).1 (M.act (upOrbit L M δ₂ u₀ t).2))) (δ₂ t))
     rw [hu, hs, hδ]
-
-theorem strainWorld_coneOrbit_eq_closedOrbit {D S : Type}
-    (W : EndogenousEmergence.StrainWorld)
-    (E : ConeExtension (upstreamOfStrain W) D)
-    (L : EndogenousEmergence.UnguidedLoop S Nat EndogenousEmergence.EmergenceAct)
-    (x₀ : Nat) (d₀ : D) (t : Nat) :
-    ((coneOrbit E (embedUnguided L) (fun _ => ()) x₀ d₀ t).u,
-     (coneOrbit E (embedUnguided L) (fun _ => ()) x₀ d₀ t).s) =
-      EndogenousEmergence.closedOrbit W L x₀ t :=
-  (coneOrbit_proj_eq_upOrbit E (embedUnguided L) (fun _ => ()) (fun _ => ()) x₀ d₀ t
-    (fun _ _ => rfl)).trans (strainWorld_upOrbit_eq_closedOrbit W L x₀ t)
 
 /-- **Universal Causal-Cone Noninterference (`universal_causal_cone_invariance`):**
 Across ANY two extensions `E₁ : ConeExtension L D₁` and `E₂ : ConeExtension L D₂`, ANY `S`, ANY
@@ -1121,40 +1058,6 @@ theorem cone_fiberSplit_concrete_witness (Kq : Nat × Nat → Prop) :
   exact hS ⟨fun st hk => h1 st (Viability.Kernel.mono (fun _ h => h.2) hk),
     fun st hk => Viability.Kernel.mono (fun _ h => ⟨trivial, h⟩) (h2 st hk)⟩
 
-/-- **Commons Coupled Downstream Extinction (`commons_downstream_coupling`):**
-Joins `ScopeDynamics.uncoordinated_myopic_invasion` with any coupled downstream guard `guardD` that
-fails whenever the shared substrate hits `0`, instantiated cleanly on `UncoordCommonsWitness`. -/
-theorem commons_downstream_coupling {F C K D : Type}
-    (U : ScopeDynamics.UncoordinatedCommons F C K)
-    (dDep : Nat → D) (guardD : D → Prop)
-    (hInit : guardD (dDep 0))
-    (hCouple : ∀ t, U.substrate t = 0 → ¬ guardD (dDep t)) :
-    guardD (dDep 0) ∧
-    (∀ t, U.PreCollapse t → U.coopYield t < U.invYield t) ∧
-    (∀ t, (∀ s, s ≤ t → U.PreCollapse s) → U.cumCoop (t + 1) < U.cumInv (t + 1)) ∧
-    (∃ T_end, ∀ t, T_end ≤ t →
-      U.substrate t = 0 ∧
-      ¬ guardD (dDep t) ∧
-      ∀ k, ¬ U.W_coop.MacroAdmits U.cap (U.W_coop.level t) t k) := by
-  have hInv := ScopeDynamics.uncoordinated_myopic_invasion U
-  obtain ⟨T_end, hEnd⟩ := hInv.2.2
-  exact ⟨hInit, hInv.1, hInv.2.1, ⟨T_end, fun t ht =>
-    let he := hEnd t ht
-    ⟨he.1, hCouple t he.1, he.2.2.2.2⟩⟩⟩
-
-theorem uncoordCommonsWitness_downstream_collapses :
-    (1 ≤ ScopeDynamics.UncoordCommonsWitness.commons.substrate 0) ∧
-    (ScopeDynamics.UncoordCommonsWitness.commons.coopYield 0 <
-      ScopeDynamics.UncoordCommonsWitness.commons.invYield 0) ∧
-    (ScopeDynamics.UncoordCommonsWitness.commons.cumCoop 3 <
-      ScopeDynamics.UncoordCommonsWitness.commons.cumInv 3) ∧
-    (∀ t, 3 ≤ t → ScopeDynamics.UncoordCommonsWitness.commons.substrate t = 0 ∧
-      ¬ (1 ≤ ScopeDynamics.UncoordCommonsWitness.commons.substrate t)) := by
-  have hW := ScopeDynamics.UncoordCommonsWitness.witness_holds
-  refine ⟨by decide, hW.1, hW.2.2.2.1, fun t ht => ?_⟩
-  have hz := (hW.2.2.2.2.1 t ht).1
-  exact ⟨hz, fun h => by rw [hz] at h; exact Nat.not_succ_le_zero 0 h⟩
-
 /-- Clamped stock step with baseline renewal (`if x = 0 then 0 else 4`). -/
 def clampedStockStep (want x : Nat) : Nat :=
   let drawn := CoreHelpers.natMin x want
@@ -1430,16 +1333,6 @@ theorem mediated_gate_captured_reduces_to_cone {S Dist : Type}
        (∀ t, 1 ≤ (coneOrbit (bufferedExtension capturedMedLaw false) M δ 2 2 t).d)) :=
   (buffered_flip_universal_impossibility capturedMedLaw M δ 2 1).2
 
-/-- Explicit join to `ScopeDynamics.reciprocal_coupling_stabilizes_scope`. -/
-theorem mediated_gate_joins_reciprocal_stability :
-    (∀ t, 1 ≤ t → ¬ (Law.run (Withholding.waitsAll ScopeDynamics.ReciprocalStabilityWitness.GateWaits)
-        ScopeDynamics.ReciprocalStabilityWitness.gateInit).state t
-        ScopeDynamics.ReciprocalStabilityWitness.PoolGateNode.defPool) ∧
-    (∀ t, ScopeDynamics.ReciprocalStabilityWitness.pool.S_safe ≤
-        ScopeDynamics.ReciprocalStabilityWitness.pool.substrate t) :=
-  let h := ScopeDynamics.reciprocal_coupling_stabilizes_scope ScopeDynamics.ReciprocalStabilityWitness.pool
-  ⟨h.1, h.2.1⟩
-
 /-! ### Mechanism 3 — Protected Verified Witness Port & Upstream-Indifference Countermodels -/
 
 /-- Upstream law with an open verified witness port after `t = 0` (`none` thereafter so two
@@ -1661,35 +1554,8 @@ theorem witness_port_silenced_reduces_to_cone {S Dist : Type}
        (∀ t, 1 ≤ (coneOrbit (bufferedExtension silencedWitnessLaw false) M δ 0 2 t).d)) :=
   (buffered_flip_universal_impossibility silencedWitnessLaw M δ 0 1).2
 
-/-! ### Metaethical Firewall (`not_entails` + `Rival` + `Clearing.center_not_derived`) -/
-
-inductive ConeSite where
-  | upstream
-  | downstream
-
-def downstreamExcludedRegion (_ : Clearing.Formation) : ConeSite → Prop
-  | .upstream => True
-  | .downstream => False
-
-/-- **Metaethical Firewall (`causal_cone_metaethical_firewall`):**
-Any causal-cone law over upstream dynamics (satisfied, e.g., by `careWitnessMech` keeping
-`1 ≤ d_t` or any upstream viability predicate) admits rival bounded significance excluding
-`.downstream` forever (`Rival (bounded downstreamExcludedRegion)`), pairs with
-`Clearing.center_not_derived`, and NEVER entails `Unrestricted sig`
-(`ScopeDynamics.scopeLaw_cannot_entail_unrestricted`). -/
-theorem causal_cone_metaethical_firewall {Pos F D : Type} (p : Pos) (f : F)
-    (Law : D → Prop) {d : D} (hHolds : Law d) :
-    (Rival (bounded (Pos := Clearing.Formation) downstreamExcludedRegion) ∧
-     ¬ Unrestricted (bounded (Pos := Clearing.Formation) downstreamExcludedRegion)) ∧
-    (Clearing.valuation.Held ∧ ¬ Clearing.valuation.Significant) ∧
-    ¬ (∀ (d' : D) (sig : Pos → Nat → F → Prop), Law d' → Unrestricted sig) := by
-  have hAdm := dynamicsLaw_admits_rival hHolds
-    (region := downstreamExcludedRegion) ⟨.clearer, .downstream, fun h => h⟩
-  have hNotEnt : ¬ (∀ (d' : D) (sig : Pos → Nat → F → Prop), Law d' → Unrestricted sig) :=
-    fun entails => dynamicsLaw_not_entails (fun d' hd sig => entails d' sig hd) p f hHolds
-  exact ⟨⟨hAdm.2.1, hAdm.2.2⟩,
-    ⟨Clearing.center_not_derived.1, Clearing.center_not_derived.2.2.2.2.2.2.1⟩,
-    hNotEnt⟩
+/-! Metaethical firewall (`ConeSite`, `downstreamExcludedRegion`,
+`causal_cone_metaethical_firewall`) is provided via `Becoming.DownstreamFirewall`. -/
 
 end CausalConeDownstream
 

@@ -250,17 +250,39 @@ theorem joint_keeps (balances : L.Balances W) {t : Nat} {c : C}
   joint_keeps_at (balances.on [c] t) within
 
 /-- With balance on a family across the step, a step at which the family's uptake exceeds its
-replenishment lowers the family's stock by at least one: joint excess of the family read as
-one. -/
-theorem family_excess_lowers_at {t : Nat} {ds : List C} (balances : L.BalancesOn W ds t)
-    (excess : L.replenishment ds t < L.uptake ds t) : W.stock ds (t + 1) + 1 ≤ W.stock ds t :=
+replenishment by at least `d` lowers the family's stock by at least `d`. -/
+theorem deficit_lowers_at {ds : List C} {t d : Nat} (balances : L.BalancesOn W ds t)
+    (deficit : L.replenishment ds t + d ≤ L.uptake ds t) :
+    W.stock ds (t + 1) + d ≤ W.stock ds t :=
   le_of_add_le_add_right (L.replenishment ds t)
     (Nat.le_trans
-      (Nat.le_of_eq ((Nat.add_assoc _ 1 _).trans
-        (congrArg (W.stock ds (t + 1) + ·) (Nat.add_comm 1 (L.replenishment ds t)))))
-      (Nat.le_trans
-        (Nat.add_le_add_left (show L.replenishment ds t + 1 ≤ L.uptake ds t from excess) _)
+      (Nat.le_of_eq ((Nat.add_assoc (W.stock ds (t + 1)) d (L.replenishment ds t)).trans
+        (congrArg (W.stock ds (t + 1) + ·) (Nat.add_comm d (L.replenishment ds t)))))
+      (Nat.le_trans (Nat.add_le_add_left deficit (W.stock ds (t + 1)))
         (Nat.le_of_eq balances.over)))
+
+/-- With balance on a family across each of the `n` steps, `n` consecutive steps of deficit `d`
+lower the family's stock by at least `n * d`. -/
+theorem deficit_bounded_prefix {ds : List C} {T d : Nat} :
+    ∀ n, (∀ k, k < n → L.BalancesOn W ds (T + k)) →
+      (∀ k, k < n → L.replenishment ds (T + k) + d ≤ L.uptake ds (T + k)) →
+      W.stock ds (T + n) + n * d ≤ W.stock ds T
+  | 0, _, _ => by
+    rw [Nat.zero_mul, Nat.add_zero, Nat.add_zero]
+    exact Nat.le_refl _
+  | n + 1, balances, deficit => by
+    have stepAt := deficit_lowers_at (balances n (Nat.lt_succ_self n)) (deficit n (Nat.lt_succ_self n))
+    have earlier := deficit_bounded_prefix n (fun k lt => balances k (Nat.lt_succ_of_lt lt))
+      (fun k lt => deficit k (Nat.lt_succ_of_lt lt))
+    rw [Nat.succ_mul, Nat.add_comm (n * d) d, ← Nat.add_assoc, ← Nat.add_assoc T n 1]
+    exact Nat.le_trans (Nat.add_le_add_right stepAt (n * d)) earlier
+
+/-- With balance on a family across the step, a step at which the family's uptake exceeds its
+replenishment lowers the family's stock by at least one: joint excess of the family read as
+one (`deficit_lowers_at` at `d = 1`). -/
+theorem family_excess_lowers_at {t : Nat} {ds : List C} (balances : L.BalancesOn W ds t)
+    (excess : L.replenishment ds t < L.uptake ds t) : W.stock ds (t + 1) + 1 ≤ W.stock ds t :=
+  deficit_lowers_at balances excess
 
 /-- With balance at the condition across the step, a step of joint excess lowers the level
 by at least one: the family of one condition. -/
@@ -274,19 +296,14 @@ theorem excess_lowers (balances : L.Balances W) {t : Nat} {c : C}
   excess_lowers_at (balances.on [c] t) excess
 
 /-- With balance on a family across each of the `n` steps, `n` consecutive steps of excess of
-the family's uptake over its replenishment lower its stock by at least `n`. -/
-theorem family_excess_bounded_at {ds : List C} {T : Nat} :
-    ∀ n, (∀ k, k < n → L.BalancesOn W ds (T + k)) →
-      (∀ k, k < n → L.replenishment ds (T + k) < L.uptake ds (T + k)) →
-      W.stock ds (T + n) + n ≤ W.stock ds T
-  | 0, _, _ => Nat.le_refl _
-  | n + 1, balances, excess =>
-    Nat.le_trans (Nat.le_of_eq (Nat.add_right_comm (W.stock ds (T + n + 1)) n 1))
-      (Nat.le_trans
-        (Nat.add_le_add_right (family_excess_lowers_at (balances n (Nat.lt_succ_self n))
-          (excess n (Nat.lt_succ_self n))) n)
-        (family_excess_bounded_at n (fun k below => balances k (Nat.lt_succ_of_lt below))
-          fun k below => excess k (Nat.lt_succ_of_lt below)))
+the family's uptake over its replenishment lower its stock by at least `n`
+(`deficit_bounded_prefix` at `d = 1`). -/
+theorem family_excess_bounded_at {ds : List C} {T : Nat} (n : Nat)
+    (balances : ∀ k, k < n → L.BalancesOn W ds (T + k))
+    (excess : ∀ k, k < n → L.replenishment ds (T + k) < L.uptake ds (T + k)) :
+    W.stock ds (T + n) + n ≤ W.stock ds T :=
+  Eq.subst (motive := fun k => W.stock ds (T + n) + k ≤ W.stock ds T) (Nat.mul_one n)
+    (deficit_bounded_prefix (d := 1) n balances excess)
 
 /-- Excess of a family cannot last: over `n` consecutive steps of excess of the family's
 uptake over its replenishment from `T`, its stock falls by at least `n`. -/

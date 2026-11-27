@@ -118,25 +118,20 @@ theorem innerMetabolic_viable_of_within_renewal (floor res₀ renewal draw : Nat
       (fun r => res₀ ≤ r ∧ floor ≤ r) res₀ ∧
     (∀ t : Nat, res₀ ≤ innerMetabolicOrbit res₀ renewal draw t ∧
       floor ≤ innerMetabolicOrbit res₀ renewal draw t) := by
-  have hMono : ∀ r : Nat, res₀ ≤ r → res₀ ≤ innerMetabolicStep renewal draw r := fun r hr =>
-    Naturals.le_sub_of_add_le (Nat.add_comm res₀ draw ▸ Nat.add_le_add hr hBal)
-  have hCert : Viability.Certificate
-      (SharedPoolProcess (innerMetabolicStep renewal draw))
-      (fun r => res₀ ≤ r ∧ floor ≤ r) (fun r => res₀ ≤ r ∧ floor ≤ r) :=
-    Viability.certificate_disturbed_iff.mpr
-      ⟨fun _ h => h, fun r _ _ ⟨hr, _⟩ =>
-        let hNext := hMono r hr
-        ⟨hNext, Nat.le_trans hInit hNext⟩⟩
-  have hOrb : ∀ t : Nat,
-      res₀ ≤ innerMetabolicOrbit res₀ renewal draw t ∧
-      floor ≤ innerMetabolicOrbit res₀ renewal draw t := by
+  have hEqStep : ∀ r, strictNonDrainPoolStep floor renewal draw 0 0 r = innerMetabolicStep renewal draw r :=
+    fun r => by unfold strictNonDrainPoolStep innerMetabolicStep; cases strictNonDrainGate r floor renewal draw 0 0 <;> rfl
+  have hStrict := strictNonDrainGate_rejects_net_drain ⟨floor, res₀, renewal, draw, 0, 0⟩ hInit hBal
+  have hEqOrb : ∀ t, innerMetabolicOrbit res₀ renewal draw t =
+      strictNonDrainOrbit ⟨floor, res₀, renewal, draw, 0, 0⟩ t := by
     intro t
     induction t with
-    | zero => exact ⟨Nat.le_refl _, hInit⟩
-    | succ t ih =>
-      have hNext := hMono (innerMetabolicOrbit res₀ renewal draw t) ih.1
-      exact ⟨hNext, Nat.le_trans hInit hNext⟩
-  exact ⟨hCert.kernel ⟨Nat.le_refl _, hInit⟩, hOrb⟩
+    | zero => rfl
+    | succ t ih => exact (congrArg (innerMetabolicStep renewal draw) ih).trans (hEqStep _).symm
+  exact ⟨fun t hR => hStrict.2.2.1 t
+      (Reach.map (P := SharedPoolProcess (innerMetabolicStep renewal draw))
+        (Q := SharedPoolProcess (strictNonDrainPoolStep floor renewal draw 0 0)) (f := id)
+        (fun r _ _ ⟨_, hr'⟩ => ⟨trivial, hr'.trans (hEqStep r).symm⟩) hR),
+    fun t => hEqOrb t ▸ hStrict.2.2.2 t⟩
 
 theorem concurrent_thoughts_metabolic_overload_breaches
     (streams : List ThoughtStream) (floor res₀ renewal : Nat)
@@ -289,20 +284,47 @@ theorem kernel_flowOrbit (step : FlowState → FlowState) (guard : FlowState →
     exact kernel_flowOrbit step guard t (step s₀)
       ((Viability.kernel_step_iff.mp hK).2 () (step s₀) ⟨trivial, rfl⟩)
 
-theorem sub_sub_eq (a b : Nat) : ∀ c : Nat, (a - b) - c = a - (b + c)
-  | 0 => rfl
-  | c + 1 => congrArg Nat.pred (sub_sub_eq a b c)
+theorem sub_sub_eq (a b c : Nat) : (a - b) - c = a - (b + c) :=
+  Naturals.sub_sub a b c
 
 theorem add_le_of_pos_le_sub {floor d res : Nat} (hPos : 0 < floor) (hLe : floor ≤ res - d) :
-    floor + d ≤ res := by
-  cases Nat.lt_or_ge res d with
-  | inl hLt =>
-    have hZero : res - d = 0 := sub_eq_zero_of_le (Nat.le_of_lt hLt)
-    rw [hZero] at hLe
-    exact absurd (Nat.lt_of_lt_of_le hPos hLe) (Nat.lt_irrefl 0)
-  | inr hGe =>
-    have hAdd := Nat.add_le_add_right hLe d
-    rwa [Naturals.sub_add_cancel hGe] at hAdd
+    floor + d ≤ res :=
+  (CoreHelpers.positiveFloor hPos).mp hLe
+
+theorem flowOrbit_phase_at_lag (step : FlowState → FlowState) (mMode : Fin 3) (dStep dGate : Nat)
+    (hOne : ∀ narr res, step ⟨mMode, 1, narr, res⟩ = ⟨f3_2, 0, narr + 1, res - (dStep + dGate)⟩)
+    (hStep : ∀ m narr res, step ⟨mMode, m + 2, narr, res⟩ = ⟨mMode, m + 1, narr + 1, res - dStep⟩) :
+    ∀ (k narr res : Nat),
+      (flowOrbit step ⟨mMode, k + 1, narr, res⟩ (k + 1)).res = res - ((k + 1) * dStep + dGate) ∧
+      (flowOrbit step ⟨mMode, k + 1, narr, res⟩ (k + 1)).mode = f3_2
+  | 0, narr, res => by
+    show (step ⟨mMode, 1, narr, res⟩).res = res - (1 * dStep + dGate) ∧
+      (step ⟨mMode, 1, narr, res⟩).mode = f3_2
+    rw [hOne, Nat.one_mul]
+    exact ⟨rfl, rfl⟩
+  | m + 1, narr, res => by
+    rw [flowOrbit_shift, hStep]
+    obtain ⟨hRes, hMode⟩ := flowOrbit_phase_at_lag step mMode dStep dGate hOne hStep m (narr + 1) (res - dStep)
+    refine ⟨?_, hMode⟩
+    rw [hRes, Naturals.sub_sub, Nat.succ_mul (m + 1) dStep,
+        Nat.add_comm ((m + 1) * dStep) dStep, Nat.add_assoc]
+
+theorem flow_viable_iff_headroom (step : FlowState → FlowState) (Inv : FlowState → Prop)
+    (floor res₀ req tLag : Nat) (s₀ : FlowState)
+    (hFloor : 0 < floor)
+    (hCert : Viability.Certificate (flowProcess step) (fun st => floor ≤ st.res) Inv)
+    (hInit : floor + req ≤ res₀ → Inv s₀)
+    (hAtLag : (flowOrbit step s₀ tLag).res = res₀ - req) :
+    (Viability.Kernel (flowProcess step) (fun st => floor ≤ st.res) s₀ ↔ floor + req ≤ res₀) ∧
+    ((∀ t : Nat, floor ≤ (flowOrbit step s₀ t).res) ↔ floor + req ≤ res₀) := by
+  have hFromOrb : (∀ t : Nat, floor ≤ (flowOrbit step s₀ t).res) → floor + req ≤ res₀ :=
+    fun hAll => add_le_of_pos_le_sub hFloor (hAtLag ▸ hAll tLag)
+  have hToK : floor + req ≤ res₀ → Viability.Kernel (flowProcess step) (fun st => floor ≤ st.res) s₀ :=
+    fun hHead => hCert.kernel (hInit hHead)
+  have hKToOrb : Viability.Kernel (flowProcess step) (fun st => floor ≤ st.res) s₀ →
+      ∀ t : Nat, floor ≤ (flowOrbit step s₀ t).res :=
+    fun hK t => kernel_flowOrbit step (fun st => floor ≤ st.res) t s₀ hK
+  exact ⟨⟨fun hK => hFromOrb (hKToOrb hK), hToK⟩, ⟨hFromOrb, fun hH => hKToOrb (hToK hH)⟩⟩
 
 def initFlowState (fp : FlowParams) (res₀ : Nat) : FlowState :=
   ⟨f3_0, fp.lag, 0, res₀⟩
@@ -434,23 +456,9 @@ theorem flowOrbit_gatedSteer_at_lag (fp : FlowParams) :
     ∀ (k narr res : Nat),
       (flowOrbit (gatedSteerStep fp) ⟨f3_0, k + 1, narr, res⟩ (k + 1)).res =
         res - ((k + 1) * fp.dFast + fp.dGate) ∧
-      (flowOrbit (gatedSteerStep fp) ⟨f3_0, k + 1, narr, res⟩ (k + 1)).mode = f3_2
-  | 0, narr, res => by
-    show (gatedSteerStep fp ⟨f3_0, 1, narr, res⟩).res = res - (1 * fp.dFast + fp.dGate) ∧
-      (gatedSteerStep fp ⟨f3_0, 1, narr, res⟩).mode = f3_2
-    rw [Nat.one_mul]
-    exact ⟨rfl, rfl⟩
-  | m + 1, narr, res => by
-    rw [flowOrbit_shift]
-    change (flowOrbit (gatedSteerStep fp) ⟨f3_0, m + 1, narr + 1, res - fp.dFast⟩ (m + 1)).res =
-        res - ((m + 2) * fp.dFast + fp.dGate) ∧
-      (flowOrbit (gatedSteerStep fp) ⟨f3_0, m + 1, narr + 1, res - fp.dFast⟩ (m + 1)).mode = f3_2
-    obtain ⟨hRes, hMode⟩ := flowOrbit_gatedSteer_at_lag fp m (narr + 1) (res - fp.dFast)
-    refine ⟨?_, hMode⟩
-    rw [hRes, sub_sub_eq]
-    have hEq : fp.dFast + ((m + 1) * fp.dFast + fp.dGate) = (m + 2) * fp.dFast + fp.dGate := by
-      rw [Nat.succ_mul (m + 1) fp.dFast, Nat.add_comm ((m + 1) * fp.dFast) fp.dFast, Nat.add_assoc]
-    rw [hEq]
+      (flowOrbit (gatedSteerStep fp) ⟨f3_0, k + 1, narr, res⟩ (k + 1)).mode = f3_2 :=
+  flowOrbit_phase_at_lag (gatedSteerStep fp) f3_0 fp.dFast fp.dGate
+    (fun _ _ => rfl) (fun _ _ _ => rfl)
 
 theorem direct_flow_steering_viable_iff_headroom
     (fp : FlowParams) (res₀ : Nat)
@@ -462,35 +470,13 @@ theorem direct_flow_steering_viable_iff_headroom
       fp.floor + (fp.lag * fp.dFast + fp.dGate) ≤ res₀) := by
   obtain ⟨k, hk⟩ := le_dest hLag
   have hLagEq : fp.lag = k + 1 := hk.trans (Nat.add_comm 1 k)
-  have hInitInv : fp.floor + (fp.lag * fp.dFast + fp.dGate) ≤ res₀ →
-      steerInv fp (initFlowState fp res₀) := by
-    intro hHead
-    unfold steerInv initFlowState steerRequired
-    dsimp only [f3_0]
-    rw [hLagEq] at hHead ⊢
-    exact hHead
-  have hAtLag : (gatedSteerOrbit fp res₀ fp.lag).res =
-      res₀ - (fp.lag * fp.dFast + fp.dGate) := by
-    unfold gatedSteerOrbit initFlowState
-    rw [hLagEq]
-    exact (flowOrbit_gatedSteer_at_lag fp k 0 res₀).1
-  have hFromOrb : (∀ t : Nat, fp.floor ≤ (gatedSteerOrbit fp res₀ t).res) →
-      fp.floor + (fp.lag * fp.dFast + fp.dGate) ≤ res₀ := by
-    intro hAll
-    have hL := hAll fp.lag
-    rw [hAtLag] at hL
-    exact add_le_of_pos_le_sub hFloor hL
-  have hToKernel : fp.floor + (fp.lag * fp.dFast + fp.dGate) ≤ res₀ →
-      Viability.Kernel (flowProcess (gatedSteerStep fp))
-        (fun st => fp.floor ≤ st.res) (initFlowState fp res₀) :=
-    fun hHead => (steerInv_certificate fp hSafe).kernel (hInitInv hHead)
-  have hKernelToOrb : Viability.Kernel (flowProcess (gatedSteerStep fp))
-        (fun st => fp.floor ≤ st.res) (initFlowState fp res₀) →
-      ∀ t : Nat, fp.floor ≤ (gatedSteerOrbit fp res₀ t).res :=
-    fun hK t => kernel_flowOrbit (gatedSteerStep fp) (fun st => fp.floor ≤ st.res) t
-      (initFlowState fp res₀) hK
-  exact ⟨⟨fun hK => hFromOrb (hKernelToOrb hK), hToKernel⟩,
-    ⟨hFromOrb, fun hHead => hKernelToOrb (hToKernel hHead)⟩⟩
+  exact flow_viable_iff_headroom (gatedSteerStep fp) (steerInv fp)
+    fp.floor res₀ (fp.lag * fp.dFast + fp.dGate) fp.lag (initFlowState fp res₀)
+    hFloor (steerInv_certificate fp hSafe)
+    (fun hHead => by
+      unfold steerInv initFlowState steerRequired; dsimp only [f3_0]
+      rw [hLagEq] at hHead ⊢; exact hHead)
+    (by unfold initFlowState; rw [hLagEq]; exact (flowOrbit_gatedSteer_at_lag fp k 0 res₀).1)
 
 def inhibitoryHoldStep (fp : FlowParams) (st : FlowState) : FlowState :=
   match st.mode.val with
@@ -583,23 +569,9 @@ theorem flowOrbit_holdPhase_at_lag (fp : FlowParams) :
     ∀ (k narr res : Nat),
       (flowOrbit (inhibitoryHoldStep fp) ⟨f3_1, k + 1, narr, res⟩ (k + 1)).res =
         res - ((k + 1) * fp.dHold + fp.dGate) ∧
-      (flowOrbit (inhibitoryHoldStep fp) ⟨f3_1, k + 1, narr, res⟩ (k + 1)).mode = f3_2
-  | 0, narr, res => by
-    show (inhibitoryHoldStep fp ⟨f3_1, 1, narr, res⟩).res = res - (1 * fp.dHold + fp.dGate) ∧
-      (inhibitoryHoldStep fp ⟨f3_1, 1, narr, res⟩).mode = f3_2
-    rw [Nat.one_mul]
-    exact ⟨rfl, rfl⟩
-  | m + 1, narr, res => by
-    rw [flowOrbit_shift]
-    change (flowOrbit (inhibitoryHoldStep fp) ⟨f3_1, m + 1, narr + 1, res - fp.dHold⟩ (m + 1)).res =
-        res - ((m + 2) * fp.dHold + fp.dGate) ∧
-      (flowOrbit (inhibitoryHoldStep fp) ⟨f3_1, m + 1, narr + 1, res - fp.dHold⟩ (m + 1)).mode = f3_2
-    obtain ⟨hRes, hMode⟩ := flowOrbit_holdPhase_at_lag fp m (narr + 1) (res - fp.dHold)
-    refine ⟨?_, hMode⟩
-    rw [hRes, sub_sub_eq]
-    have hEq : fp.dHold + ((m + 1) * fp.dHold + fp.dGate) = (m + 2) * fp.dHold + fp.dGate := by
-      rw [Nat.succ_mul (m + 1) fp.dHold, Nat.add_comm ((m + 1) * fp.dHold) fp.dHold, Nat.add_assoc]
-    rw [hEq]
+      (flowOrbit (inhibitoryHoldStep fp) ⟨f3_1, k + 1, narr, res⟩ (k + 1)).mode = f3_2 :=
+  flowOrbit_phase_at_lag (inhibitoryHoldStep fp) f3_1 fp.dHold fp.dGate
+    (fun _ _ => rfl) (fun _ _ _ => rfl)
 
 theorem inhibitory_hold_strictly_widens_steerable_headroom
     (fp : FlowParams) (res₀ : Nat)
@@ -620,48 +592,24 @@ theorem inhibitory_hold_strictly_widens_steerable_headroom
          (fun st => fp.floor ≤ st.res) (initFlowState fp resCrit)) := by
   obtain ⟨m, hm⟩ := le_dest hLag
   have hLagEq : fp.lag = m + 2 := hm.trans (Nat.add_comm 2 m)
-  have hLagSub : fp.lag - 1 = m + 1 := by
-    rw [hLagEq]
-    rfl
+  have hLagSub : fp.lag - 1 = m + 1 := by rw [hLagEq]; rfl
   have hIffOf : ∀ r₀ : Nat,
       (Viability.Kernel (flowProcess (inhibitoryHoldStep fp))
         (fun st => fp.floor ≤ st.res) (initFlowState fp r₀) ↔
         fp.floor + (fp.dFast + ((fp.lag - 1) * fp.dHold + fp.dGate)) ≤ r₀) ∧
       ((∀ t : Nat, fp.floor ≤ (inhibitoryHoldOrbit fp r₀ t).res) ↔
-        fp.floor + (fp.dFast + ((fp.lag - 1) * fp.dHold + fp.dGate)) ≤ r₀) := by
-    intro r₀
-    have hInitInv : fp.floor + (fp.dFast + ((fp.lag - 1) * fp.dHold + fp.dGate)) ≤ r₀ →
-        holdInv fp (initFlowState fp r₀) := by
-      intro hHead
-      unfold holdInv initFlowState holdRequired
-      dsimp only [f3_0]
-      rw [hLagSub] at hHead
-      rw [hLagEq]
-      exact hHead
-    have hAtLag : (inhibitoryHoldOrbit fp r₀ fp.lag).res =
-        r₀ - (fp.dFast + ((fp.lag - 1) * fp.dHold + fp.dGate)) := by
-      unfold inhibitoryHoldOrbit initFlowState
-      rw [hLagSub, hLagEq, flowOrbit_shift]
-      change (flowOrbit (inhibitoryHoldStep fp) ⟨f3_1, m + 1, 1, r₀ - fp.dFast⟩ (m + 1)).res =
-        r₀ - (fp.dFast + ((m + 1) * fp.dHold + fp.dGate))
-      rw [(flowOrbit_holdPhase_at_lag fp m 1 (r₀ - fp.dFast)).1, sub_sub_eq]
-    have hFromOrb : (∀ t : Nat, fp.floor ≤ (inhibitoryHoldOrbit fp r₀ t).res) →
-        fp.floor + (fp.dFast + ((fp.lag - 1) * fp.dHold + fp.dGate)) ≤ r₀ := by
-      intro hAll
-      have hL := hAll fp.lag
-      rw [hAtLag] at hL
-      exact add_le_of_pos_le_sub hFloor hL
-    have hToKernel : fp.floor + (fp.dFast + ((fp.lag - 1) * fp.dHold + fp.dGate)) ≤ r₀ →
-        Viability.Kernel (flowProcess (inhibitoryHoldStep fp))
-          (fun st => fp.floor ≤ st.res) (initFlowState fp r₀) :=
-      fun hHead => (holdInv_certificate fp hSafe).kernel (hInitInv hHead)
-    have hKernelToOrb : Viability.Kernel (flowProcess (inhibitoryHoldStep fp))
-          (fun st => fp.floor ≤ st.res) (initFlowState fp r₀) →
-        ∀ t : Nat, fp.floor ≤ (inhibitoryHoldOrbit fp r₀ t).res :=
-      fun hK t => kernel_flowOrbit (inhibitoryHoldStep fp) (fun st => fp.floor ≤ st.res) t
-        (initFlowState fp r₀) hK
-    exact ⟨⟨fun hK => hFromOrb (hKernelToOrb hK), hToKernel⟩,
-      ⟨hFromOrb, fun hHead => hKernelToOrb (hToKernel hHead)⟩⟩
+        fp.floor + (fp.dFast + ((fp.lag - 1) * fp.dHold + fp.dGate)) ≤ r₀) := fun r₀ =>
+    flow_viable_iff_headroom (inhibitoryHoldStep fp) (holdInv fp)
+      fp.floor r₀ (fp.dFast + ((fp.lag - 1) * fp.dHold + fp.dGate)) fp.lag (initFlowState fp r₀)
+      hFloor (holdInv_certificate fp hSafe)
+      (fun hHead => by
+        unfold holdInv initFlowState holdRequired; dsimp only [f3_0]
+        rw [hLagSub] at hHead; rw [hLagEq]; exact hHead)
+      (by
+        unfold initFlowState; rw [hLagSub, hLagEq, flowOrbit_shift]
+        change (flowOrbit (inhibitoryHoldStep fp) ⟨f3_1, m + 1, 1, r₀ - fp.dFast⟩ (m + 1)).res =
+          r₀ - (fp.dFast + ((m + 1) * fp.dHold + fp.dGate))
+        rw [(flowOrbit_holdPhase_at_lag fp m 1 (r₀ - fp.dFast)).1, sub_sub_eq])
   have hSaving : fp.dFast + ((fp.lag - 1) * fp.dHold + fp.dGate) <
       fp.lag * fp.dFast + fp.dGate := by
     rw [hLagSub, hLagEq]
@@ -1296,26 +1244,19 @@ theorem unbounded_salience_panic_vs_graded_triage (M : Nat) (hLarge : 7 ≤ M) :
         (∀ c, c ∈ xs3 → ReadingSchedule.Within s (some c) (streamClean c).attnWindow) ∧
         (∀ c, c ∈ xs3 →
           ReadingSchedule.Keeps s some c 1 (streamClean c).driftPerStep (streamClean c).errorMargin)
+    have hAll3 : ∀ P : Fin 3 → Prop, P f3_0 → P f3_1 → P f3_2 → ∀ c, c ∈ xs3 → P c := by
+      intro P h0 h1 h2 c hc
+      rcases ListTests.mem_cons_iff.mp hc with rfl | hc1
+      · exact h0
+      · rcases ListTests.mem_cons_iff.mp hc1 with rfl | hc2
+        · exact h1
+        · rw [ListTests.mem_singleton_iff.mp hc2]; exact h2
     refine constructive_inner_ecology_viable xs3 streamClean q 2 1 2 6 4
-      (by decide) (by decide) ?_ ?_ (by decide) ?_
-    · intro c hc
-      rcases ListTests.mem_cons_iff.mp hc with rfl | hc1
-      · decide
-      · rcases ListTests.mem_cons_iff.mp hc1 with rfl | hc2
-        · decide
-        · rw [ListTests.mem_singleton_iff.mp hc2]; decide
-    · intro c hc
-      rcases ListTests.mem_cons_iff.mp hc with rfl | hc1
-      · decide
-      · rcases ListTests.mem_cons_iff.mp hc1 with rfl | hc2
-        · decide
-        · rw [ListTests.mem_singleton_iff.mp hc2]; decide
-    · intro c hc
-      rcases ListTests.mem_cons_iff.mp hc with rfl | hc1
-      · decide
-      · rcases ListTests.mem_cons_iff.mp hc1 with rfl | hc2
-        · decide
-        · rw [ListTests.mem_singleton_iff.mp hc2]; decide
+      (by decide) (by decide)
+      (hAll3 _ (by decide) (by decide) (by decide))
+      (hAll3 _ (by decide) (by decide) (by decide))
+      (by decide)
+      (hAll3 _ (by decide) (by decide) (by decide))
 
 /-! ## 6. Frontier 3 — Constructive Feature Synthesis Beyond Pre-Wired Probe Banks -/
 
@@ -1539,25 +1480,20 @@ theorem dyadic_coregulation_scaffolds_and_withdraws_cleanly
       (ChoiceCountCapture.counted_locks_down (pos := pos) (x := scaffoldCounts x K)
         hCrossed reads u).1
   have hGate := strictNonDrainGate_rejects_net_drain sp hInit hSolo
-  have hW0 : ∀ u : Nat, coregFocus 1 2 Nat.two_pos deepLockedCounts 0 reads u = true := by
-    intro u
-    rw [← Nat.zero_add u]
-    unfold coregFocus
-    rw [coregTrajectory_after_withdrawal]
+  have hLockW : ∀ K_s : Nat, 2 * (1 + K_s) ≤ 1 * 5 →
+      ∀ u : Nat, coregFocus 1 2 Nat.two_pos deepLockedCounts K_s reads (K_s + u) = true := by
+    intro K_s hLe u
+    unfold coregFocus; rw [coregTrajectory_after_withdrawal]
     exact (CoreHelpers.natBle_true_iff _ _).mpr
       (ChoiceCountCapture.counted_locks (pos := Nat.two_pos)
-        (x := scaffoldCounts deepLockedCounts 0) (show 2 * 1 ≤ 1 * 5 by decide) reads u).1.1
-  have hW1 : ∀ u : Nat, coregFocus 1 2 Nat.two_pos deepLockedCounts 1 reads (1 + u) = true := by
-    intro u
-    unfold coregFocus
-    rw [coregTrajectory_after_withdrawal]
-    exact (CoreHelpers.natBle_true_iff _ _).mpr
-      (ChoiceCountCapture.counted_locks (pos := Nat.two_pos)
-        (x := scaffoldCounts deepLockedCounts 1) (show 2 * 2 ≤ 1 * 5 by decide) reads u).1.1
+        (x := scaffoldCounts deepLockedCounts K_s) hLe reads u).1.1
+  have hW0 : ∀ u : Nat, coregFocus 1 2 Nat.two_pos deepLockedCounts 0 reads u = true :=
+    fun u => Nat.zero_add u ▸ hLockW 0 (by decide) u
+  have hW1 : ∀ u : Nat, coregFocus 1 2 Nat.two_pos deepLockedCounts 1 reads (1 + u) = true :=
+    hLockW 1 (by decide)
   have hW2 : ∀ u : Nat, coregFocus 1 2 Nat.two_pos deepLockedCounts 2 reads (2 + u) = false := by
     intro u
-    unfold coregFocus
-    rw [coregTrajectory_after_withdrawal]
+    unfold coregFocus; rw [coregTrajectory_after_withdrawal]
     exact (CoreHelpers.natBle_false_iff _ _).mpr
       (ChoiceCountCapture.counted_locks_down (pos := Nat.two_pos)
         (x := scaffoldCounts deepLockedCounts 2) (show 1 * 5 < 2 * 3 by decide) reads u).1
