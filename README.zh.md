@@ -22,7 +22,7 @@
 
 **本工作的四项支柱：**
 
-1. **跨尺度的适应系统组合理论（[规范地图](theories/becoming/CANONICAL-MAP.zh.md#quick-tour) · [一页](theories/becoming/ONE-PAGE.zh.md)，约 16–20 分钟）：** 证明持续性、盲区、节律滞后、并发耗竭与尺度抽象如何在确定性关系、经典概率与非对易算子代数三层之间成立或断裂——并经由五座跨缝桥梁（`SeamLoop`）与开放接口组合（`OpenComposition`、`PolyComposition`、`OpenEndedComposition`）串联成一。
+1. **跨尺度的适应系统组合理论（[规范地图](theories/becoming/CANONICAL-MAP.zh.md#quick-tour) · [一页](theories/becoming/ONE-PAGE.zh.md)，约 15–20 分钟）：** 证明持续性、盲区、节律滞后、并发耗竭与尺度抽象如何在确定性关系、经典概率与非对易算子代数三层之间成立或断裂——并经由五座跨缝桥梁（`SeamLoop`）与开放接口组合（`OpenComposition`、`PolyComposition`、`OpenEndedComposition`）串联成一。
 2. **面向 AI 对齐与跳出元吸引子（[对齐基础](theories/becoming/ALIGNMENT-FOUNDATION.zh.md)）：** 超越固定价值，转向[这样一种对齐：人与 AI 赖以延续的，始终及时地对他们怎样一同选择造成差别；塑造他们怎样选择，也不成为他们为之而选的](GOALS.md#generative-alignment)——给出八个真实流水线诊断问题与建设性架构出口（开放接口、提交后实时重读、互补证人、未预告挑战、切换后余裕、可撤回交接），配可执行的 `8` 项诊断运行时（[守卫运行时](experiments/guarded-alignment-runtime/README.md)，`-O` 下 `74` 项测试）。
 3. **无需守护者的可核验公共地图（[1 小时审计指南](theories/becoming/HUMAN-AUDIT-GUIDE.zh.md) · [成果登记](RESULTS.md)）：** `452` 个 Lean `v4.30.0-rc2` 闭包模块（`431` 核心、`22,632` 定理、`0` 非空 authored 核心公理）、`21` 个隔离外围模块（`19` Mathlib + `2` 非 Mathlib）、[617 项已登记结果](RESULTS.md)中 586 项，及 `249` 种动态。单项定理重述既有规律（[已知结果](theories/becoming/chapters/08-METHOD.md#known-results)）；贡献在于把它们连同精确前提与反模型收归人人可自行复核的公共账簿。
 4. **智慧、共同生活与生生伦理（[开篇](theories/becoming/OPENING.zh.md) · [为何重要与共同生活中的锁定](theories/becoming/USES.zh.md#why-this-matters)）：** *「智慧已存，而我们无法协同。」* 将 `1,183` 条智慧传统试读与制度动力学和形式脊柱并置。纯动力学从不推出价值：生灭变化之外没有应当，任何可满足的纯动力学律都不蕴涵无外关切（`not_entails`），使生生伦理成为人与 AI 在动力学之外作出的清晰选择。
@@ -45,7 +45,7 @@
 | [规范地图](theories/becoming/CANONICAL-MAP.zh.md) | 跨关系、概率与非对易算子代数三层语义的统一冷读综合（[英文版](theories/becoming/CANONICAL-MAP.md)）：核心问题、五桥见证、智慧与生生、经验边界及仓库总账 | 英文约 21–27 分钟 |
 | [对齐基础](theories/becoming/ALIGNMENT-FOUNDATION.zh.md) | 固定价值对齐的组合式替代架构（[英文版](theories/becoming/ALIGNMENT-FOUNDATION.md)）：八个流水线诊断问题、建设性设计原则、`8` 项[守卫运行时](experiments/guarded-alignment-runtime/README.md)与压力极限 | 专题入口 |
 | [人工审计指南](theories/becoming/HUMAN-AUDIT-GUIDE.zh.md) | 给独立研究者的 1 小时可运行核验路径（[英文版](theories/becoming/HUMAN-AUDIT-GUIDE.md)）：回执审计、单主张追踪、运行时与 `B1`–`B5` 失效 | 约 1 小时审计 |
-| [一页](theories/becoming/ONE-PAGE.zh.md) | 全论最短一层：三问切入、三项具体展示、四种模式、确立程度与生生伦理 | 约 16–20 分钟 |
+| [一页](theories/becoming/ONE-PAGE.zh.md) | 全论最短一层：三问切入、三项具体展示、四种模式、确立程度与生生伦理 | 约 15–20 分钟 |
 | [用途](theories/becoming/USES.zh.md) | 5 分钟导读与逐个领域：今天能用它做什么，各部分看到了多远 | 约 20–26 分钟 |
 | [实例](theories/becoming/USES-EXAMPLES.zh.md) | 每个领域具体工作单与拟制案例，标明前提与失效边界 | 约 86–112 分钟 |
 | [总览](theories/becoming/THE-THEORY-OF-BECOMING.zh.md) | 全论的一小时层，按八章顺序展开 | 约 81–106 分钟 |
