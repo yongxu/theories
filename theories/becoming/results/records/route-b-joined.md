@@ -109,6 +109,7 @@ Reading (the AI's): persisting's filter, keeping above ending, is the self-prese
 | receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T121821.910420Z/verification.json) | — |
 | receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T134836.047345Z/verification.json) | — |
 | receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T143515.222473Z/verification.json) | — |
+| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T154024.071030Z/verification.json) | — |
 
 Aliases: `route (b) joined`, `路线 (b) 合观`, `Becoming.Flow.returning_downstream_iff_mutuallyDependent`, `Becoming.ChoiceOccasions.selfConcerned_above_iff_reach`, `Becoming.FromTheDynamics.Alternating.joined`
 

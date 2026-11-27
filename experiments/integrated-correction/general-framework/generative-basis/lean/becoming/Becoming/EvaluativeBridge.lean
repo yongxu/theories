@@ -39,16 +39,21 @@ AI-written (27 November 2026). `L1`, `0`-axiom, `0`-`sorry`, pure-`Init` bridge 
        explicit **non-vacuity witness** showing those three antecedents are jointly satisfiable on both.
    - Proves strict inclusions and `rung3` vs `rung4` incomparability directly on `ClearingWithBystander`.
 3. **Selected L1 Spine Synthesis (`evaluative_independence_spine_synthesis`):**
-   - Exact 1-to-1 conjunction including every regime's `not_entails` firewall:
+   - Synthesizes selected results pairing non-entailment firewalls and witnesses across regimes:
      1) `Independent.entails_iff_universal` + `dynamicsLaw_cannot_entail_unrestricted` on `Clearing.balances`,
-     2) `nat_positive_weight_not_uniformly_window_dominated` + `nat_positive_weight_has_nonempty_nonWindowMyopic` +
-        `nonWindowMyopic_not_entails` + `nonMyopic_not_entails`,
-     3) mixed-course reversals + `aggregation_rule_not_entails_both` + `leximinBetter_prefers_bothSupported` +
-        `bothSupported_preference_not_entails`,
+     2) arbitrary-`(T, N, K)` window myopia (`positive_everywhere_yet_arbitrarily_myopic`),
+        `nat_positive_weight_not_uniformly_window_dominated`,
+        `nat_positive_weight_has_nonempty_nonWindowMyopic` (`1 ≤ K`), `nonWindowMyopic_not_entails`,
+        and `nonMyopic_not_entails`,
+     3) mixed-course reversals + `aggregation_rule_not_entails_both` +
+        `leximinBetter_prefers_bothSupported` + `bothSupported_preference_not_entails`,
      4) `SwapInvariant` stochastic risk reversals + `risk_attitude_not_entails_both`,
-     5) Specker `TriangleContext` local sections vs. no global assignment + `context_indexed_not_entails`,
-     6) two-world obs-only blindness (`coupled_obs_only_cannot_save_both_worlds`) + shared-`v₀`
-        refinement converse (`refined_obs_admits_coupled_protector`),
+     5) Specker `TriangleContext` local sections (`triangle_each_context_has_local_section`),
+        pairwise common sections (`triangle_any_two_contexts_have_common_section`), no global assignment
+        (`triangle_no_global_section`), `specker_contextual_valuations_not_entails`, and
+        `context_indexed_not_entails`,
+     6) two-world obs-only blindness (`coupled_obs_only_cannot_save_both_worlds` selecting `upstream`,
+        `v_t`, and collision) + downstream survival conclusions of `refined_obs_admits_coupled_protector`,
      7) 3-way `ScopeContinuationModel.continuation_trichotomy` (`<`, `=`, `>`) + two-sided
         `scope_continuation_gap_grows`, and
      8) six-rung `LadderFormation` separations (`scope_ladder_strict_separations`).
@@ -379,19 +384,19 @@ theorem clearing_scope_ladder_witness {l : Nat → Clearing.Place → Nat}
 /-! ## Section 3: Selected L1 Spine Synthesis -/
 
 /-- **Selected L1 Spine Synthesis (`evaluative_independence_spine_synthesis`):**
-Exact 1-to-1 synthesis of the `L1` evaluative-independence core, pairing witnesses with their
-non-entailment theorems across every regime:
+Synthesizes selected `L1` results pairing witnesses and non-entailment firewalls across regimes:
 1. `Independent.entails_iff_universal` + `dynamicsLaw_cannot_entail_unrestricted` on `Clearing.balances`,
 2. arbitrary-`(T, N, K)` window myopia (`positive_everywhere_yet_arbitrarily_myopic`),
-   `nat_positive_weight_not_uniformly_window_dominated` + `nat_positive_weight_has_nonempty_nonWindowMyopic`
-   for `1 ≤ K`, AND `nonWindowMyopic_not_entails` + `nonMyopic_not_entails`,
-3. mixed-course reversals (`mixed_aggregation_reversal_witness`) + `aggregation_rule_not_entails_both`
-   + `leximinBetter_prefers_bothSupported` + `bothSupported_preference_not_entails`,
-4. `SwapInvariant` stochastic risk reversals (`stochastic_risk_attitude_reversal`) +
-   `risk_attitude_not_entails_both`,
-5. Specker `TriangleContext` local sections vs. no global assignment + `context_indexed_not_entails`,
-6. non-degenerate two-world obs-only blindness (`coupled_obs_only_cannot_save_both_worlds`) +
-   shared-`v₀` refinement converse (`refined_obs_admits_coupled_protector`),
+   `nat_positive_weight_not_uniformly_window_dominated`,
+   `nat_positive_weight_has_nonempty_nonWindowMyopic` for `1 ≤ K`, `nonWindowMyopic_not_entails`, and
+   `nonMyopic_not_entails`,
+3. mixed-course reversals + `aggregation_rule_not_entails_both` +
+   `leximinBetter_prefers_bothSupported` + `bothSupported_preference_not_entails`,
+4. `SwapInvariant` stochastic risk reversals + `risk_attitude_not_entails_both`,
+5. Specker `TriangleContext` local sections, pairwise common sections, no global assignment,
+   `specker_contextual_valuations_not_entails`, and `context_indexed_not_entails`,
+6. two-world obs-only blindness (upstream/value orbit agreement and simultaneous collapse) +
+   downstream survival conclusions of `refined_obs_admits_coupled_protector`,
 7. 3-way `ScopeContinuationModel.continuation_trichotomy` (`<`, `=`, `>`) + two-sided
    `scope_continuation_gap_grows`, and
 8. six-rung `LadderFormation` separations (`scope_ladder_strict_separations`). -/
@@ -414,6 +419,10 @@ theorem evaluative_independence_spine_synthesis :
           (w : Clearing.Formation → Nat → Clearing.Formation → Nat),
         EvaluativeIndependence.PositiveWeight w →
         ¬ EvaluativeIndependence.WindowDominated w T (w p 0 f + 1) K) ∧
+      (∀ (_p _f : Clearing.Formation) (T K : Nat) (_ : 1 ≤ K)
+          (w : Clearing.Formation → Nat → Clearing.Formation → Nat),
+        EvaluativeIndependence.PositiveWeight w →
+        ∃ N : Nat, 1 ≤ N ∧ EvaluativeIndependence.NonWindowMyopic w T N K) ∧
       (∀ {D : Type} (law : D → Prop) {d : D} (T N K : Nat), law d →
         (¬ ∀ d' (w : Clearing.Formation → Nat → Clearing.Formation → Nat),
             law d' → EvaluativeIndependence.PositiveWeight w →
@@ -484,8 +493,22 @@ theorem evaluative_independence_spine_synthesis :
     ((∀ c : EvaluativeIndependence.TriangleContext,
         ∃ assign : EvaluativeIndependence.TriVar → Bool,
           EvaluativeIndependence.LocalContextValid c assign) ∧
+      (∀ c₁ c₂ : EvaluativeIndependence.TriangleContext,
+        ∃ assign : EvaluativeIndependence.TriVar → Bool,
+          EvaluativeIndependence.LocalContextValid c₁ assign ∧
+            EvaluativeIndependence.LocalContextValid c₂ assign) ∧
       (¬ ∃ g : EvaluativeIndependence.TriVar → Bool,
         EvaluativeIndependence.GlobalSection g) ∧
+      (∀ {D : Type} (law : D → Prop) {d : D}, law d →
+        (∃ fam, EvaluativeIndependence.LocallyValidFamily fam) ∧
+        (∀ fam, EvaluativeIndependence.LocallyValidFamily fam →
+          ¬ EvaluativeIndependence.GlobalRealization fam) ∧
+        ¬ (∀ d' (fam : EvaluativeIndependence.TriangleContext →
+              EvaluativeIndependence.TriVar → Bool),
+            law d' → EvaluativeIndependence.LocallyValidFamily fam → fam .c01 .v0 = true) ∧
+        ¬ (∀ d' (fam : EvaluativeIndependence.TriangleContext →
+              EvaluativeIndependence.TriVar → Bool),
+            law d' → EvaluativeIndependence.LocallyValidFamily fam → fam .c01 .v0 = false)) ∧
       (∀ {D : Type} (law : D → Prop) {d : D}, law d →
         ¬ (∀ d' (csig : EvaluativeIndependence.TriangleContext → Nat → Clearing.Formation → Prop),
             law d' → ∀ c t f, csig c t f))) ∧
@@ -587,6 +610,8 @@ theorem evaluative_independence_spine_synthesis :
       ⟨h.1, h.2.1, h.2.2.1, h.2.2.2.2⟩,
      fun p f T K hK _ hpos =>
       EvaluativeIndependence.nat_positive_weight_not_uniformly_window_dominated p f T K hK hpos,
+     fun p f T K hK _ hpos =>
+      EvaluativeIndependence.nat_positive_weight_has_nonempty_nonWindowMyopic p f T K hK hpos,
      fun {_} _ {_} T N K holds =>
       ⟨EvaluativeIndependence.nonWindowMyopic_not_entails holds T N K,
        EvaluativeIndependence.nonMyopic_not_entails holds T K⟩⟩,
@@ -598,7 +623,9 @@ theorem evaluative_independence_spine_synthesis :
     ⟨EvaluativeIndependence.stochastic_risk_attitude_reversal,
      fun {_} _ {_} holds => EvaluativeIndependence.risk_attitude_not_entails_both holds⟩,
     ⟨EvaluativeIndependence.triangle_each_context_has_local_section,
+     EvaluativeIndependence.triangle_any_two_contexts_have_common_section,
      EvaluativeIndependence.triangle_no_global_section,
+     fun {_} _ {_} holds => EvaluativeIndependence.specker_contextual_valuations_not_entails holds,
      fun {_} _ {_} holds => EvaluativeIndependence.context_indexed_not_entails holds Clearing.Formation.source⟩,
     ⟨fun v₀ pol upd =>
       let h := EvaluativeIndependence.coupled_obs_only_cannot_save_both_worlds v₀ pol upd

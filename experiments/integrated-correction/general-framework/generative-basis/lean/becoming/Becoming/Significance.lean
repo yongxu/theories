@@ -118,8 +118,8 @@ this module states what holds under the condition.
   has significance it holds (`Web.significance_undetermined`, which evaluates these two constant
   significances). A statement reading only the dynamics (`ReadsOnlyDynamics`: its truth does not
   change with the significance) holds of a dynamics with every significance alike, so it excludes
-  no rival (`ReadsOnlyDynamics.admits_rival`), and where there is a standpoint and a formation none
-  entails the continuation condition (`ReadsOnlyDynamics.not_entails`). That every law stated on
+  no rival (`ReadsOnlyDynamics.admits_rival`), and where there is a standpoint and a formation no
+  satisfiable such statement entails the continuation condition (`ReadsOnlyDynamics.not_entails`). That every law stated on
   `World`, `Web` or `Flow` reads only the dynamics is a fact about the representation, since
   significance is not a field of them (`readsOnlyDynamics_of` states what that gives), not a
   theorem here. This does not show that the continuation condition is needed.

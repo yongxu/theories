@@ -10,15 +10,17 @@ AI-written (27 November 2026). Joins Layer 1 (`Becoming.EvaluativeIndependence`)
 Layer 2 (`ObservationalFidelity` and `ℝ`-valued discounting/risk rules), and Layer 3
 (`QuantumOperatorLayer.BellBlindness` and `QuantumOperatorLayer.IncompatibleObservables`):
 
-1. **Real Geometric Myopia & `Nat` vs. Summable-`ℝ` Weight Contrast (`RealPositiveWeight`, `RealWindowDominated`):**
+1. **Real Geometric Myopia & `Nat`-vs.-`ℝ` Weight Granularity Contrast (`RealPositiveWeight`, `RealWindowDominated`):**
    - `real_geometric_positive_yet_arbitrarily_myopic`: for ANY horizon `T : Nat` and real
      multiplier `K > 0`, geometric weights `w t := (1 / (K + 2)) ^ t` satisfy `RealPositiveWeight`
-     on `ℝ` and `RealWindowDominated w T N K` for EVERY finite window length `N`.
-   - `real_myopia_not_entails`: no satisfiable dynamics-only law entails even the existence of a
-     SINGLE nonempty non-dominated real window `∃ N, 1 ≤ N ∧ RealNonWindowMyopic w T N K`.
-   - `nat_vs_real_weight_myopia_separation`: matched `(T, K)` with `1 ≤ K` Periodic-Table
-     contrast between `Nat`-valued weights (`1 ≤ w` granularity forces some `1 ≤ N` to break
-     domination) and summable-`ℝ` weights (where one geometric weighting dominates all `1 ≤ N`).
+     on `ℝ` and `RealWindowDominated w T N K` for EVERY finite window length `N` (with explicit
+     finite tail bound `(1 - r ^ N) / (K + 1) < 1 / (K + 1)`).
+   - `real_myopia_not_entails`: over positive real weights, no satisfiable dynamics-only law entails
+     `∃ N, 1 ≤ N ∧ RealNonWindowMyopic w T N K`.
+   - `nat_vs_real_weight_myopia_separation`: matched `(T, K)` with `1 ≤ K` weight-granularity
+     contrast between `Nat`-valued weights on `Pos → Nat → F → Nat` (`1 ≤ w` forces some `1 ≤ N` to
+     break domination) and real geometric weights `(1 / (K + 2)) ^ t` on `Nat → ℝ` (where one
+     geometric weighting dominates every `1 ≤ N`).
 2. **Real Fair-Coin Stochastic Risk Reversal & Zero-TV Coupled Blindness (`fairLotteryExpected`, `fairLotteryFloor`):**
    - `fairLotteryExpected_lt_iff_expectedBetter`: bridges `ObservationalFidelity.fairBool` expectation
      directly onto `Becoming.EvaluativeIndependence.ExpectedBetter` (`<` iff `<`).
@@ -43,8 +45,8 @@ Layer 2 (`ObservationalFidelity` and `ℝ`-valued discounting/risk rules), and L
      3) **What stays invariant (`Independent`):** `law` entails any target over quantum
         context-indexed valuations `qsig : Bool → DensityState (Fin 2) → Prop` iff `Target` holds
         universally, and leaves unrestricted quantum continuation `(∀ c ρ', qsig c ρ')` unentailed.
-5. **Cross-Layer Synthesis of Selected Results (`three_layer_evaluative_independence_synthesis`):**
-   - Exact 1-to-1 synthesis of selected results across `L1`, `L2`, and `L3`.
+5. **Selected Cross-Layer Synthesis (`three_layer_evaluative_independence_synthesis`):**
+   - Selected conjunction across `L1`, `L2`, and `L3` (explicitly noting projected sub-conclusions).
 -/
 
 namespace QuantumOperatorLayer
@@ -135,8 +137,8 @@ theorem real_geometric_positive_yet_arbitrarily_myopic (T : Nat) (K : ℝ) (hK :
   have hEq : K * (1 / (K + 1)) = K / (K + 1) := by ring
   linarith
 
-/-- No satisfiable dynamics-only law entails even the existence of SOME nonempty (`1 ≤ N`)
-    non-dominated real window past `T`, even over everywhere-positive real weightings. -/
+/-- Over everywhere-positive real weightings, no satisfiable dynamics-only law entails
+    `∃ N : Nat, 1 ≤ N ∧ RealNonWindowMyopic w T N K`. -/
 theorem real_myopia_not_entails {D : Type} {law : D → Prop} {d : D} (holds : law d)
     (T : Nat) (K : ℝ) (hK : 0 < K) :
     ¬ (∀ d' (w : Nat → ℝ),
@@ -158,12 +160,12 @@ theorem real_myopia_not_entails {D : Type} {law : D → Prop} {d : D} (holds : l
     (v := fun t => (1 / (K + 2)) ^ t)
     holds fails (fun d' w h => entails d' w h)
 
-/-- **`Nat`-Weight vs. Summable-`ℝ`-Weight Periodic-Table Contrast (Matched `(T, K)`):**
+/-- **`Nat`-Weight vs. Real-Geometric-Weight Granularity Contrast (Matched `(T, K)`):**
     For matched `(T, K)` with `1 ≤ K` (and inhabited `p : Pos`, `f : F`):
-    - With `Nat`-valued positive weights (`1 ≤ w` granularity), EVERY positive weighting has some
-      nonempty future window `1 ≤ N` defeating `WindowDominated w T N K`;
-    - With summable-`ℝ` positive weights, ONE single geometric weighting satisfies
-      `RealWindowDominated w T N K` for EVERY nonempty window `1 ≤ N`. -/
+    - Over `Nat`-valued positive weights on `Pos → Nat → F → Nat` (`1 ≤ w` step-size granularity),
+      EVERY positive weighting admits some `1 ≤ N` defeating `WindowDominated w T N K`;
+    - Over `ℝ`-valued weights on `Nat → ℝ`, ONE geometric weighting `(1 / ((K : ℝ) + 2)) ^ t`
+      satisfies `RealPositiveWeight` and `RealWindowDominated w T N (K : ℝ)` for EVERY `1 ≤ N`. -/
 theorem nat_vs_real_weight_myopia_separation {Pos F : Type} (p : Pos) (f : F)
     (T K : Nat) (hK : 1 ≤ K) :
     (∀ w : Pos → Nat → F → Nat,
@@ -498,10 +500,10 @@ theorem quantum_incompatible_povm_and_evaluative_firewall
       (d := ρ₀) (v := fun _ _ => True) holds
       (v₀ := fun _ _ => False) (fun hall => hall true ρ₀)⟩
 
-/-! ## Section 3: Cross-Layer Synthesis of Selected `L1` / `L2` / `L3` Results -/
+/-! ## Section 3: Selected Cross-Layer Synthesis (`L1` / `L2` / `L3`) -/
 
-/-- **Cross-Layer Synthesis of Selected `L1` / `L2` / `L3` Results:**
-    Exact 1-to-1 conjunction of the following selected cross-layer theorems:
+/-- **Selected Cross-Layer Evaluative Independence Synthesis (`L1` / `L2` / `L3`):**
+    Selected cross-layer synthesis combining:
     - **Layer 1 (`L1`):**
       1) `Independent.entails_iff_universal`,
       2) `nonWindowMyopic_not_entails`,
@@ -509,17 +511,17 @@ theorem quantum_incompatible_povm_and_evaluative_firewall
       4) `risk_attitude_not_entails_both`,
       5) `affected_strictly_weaker_yet_counts_every_dependent`, and
       6) `ScopeContinuationModel.continuation_trichotomy`.
-    - **Layer 2 (`L2` & `Nat` vs. `ℝ` weight contrast):**
-      1) `nat_vs_real_weight_myopia_separation` on matched `(T, K)` with `1 ≤ K` and `1 ≤ N`,
-      2) nonempty-window `real_myopia_not_entails`,
+    - **Layer 2 (`L2` & `Nat` vs. `ℝ` weight granularity):**
+      1) `nat_vs_real_weight_myopia_separation` on matched `(T, K)` (`1 ≤ K`, `1 ≤ N`),
+      2) `real_myopia_not_entails` for `∃ N, 1 ≤ N ∧ RealNonWindowMyopic w T N K`,
       3) `classical_zero_tv_coupled_value_blind` (`tvDist = 0` + `FiberViabilitySplit` + coupled
          `C2FinState` orbit blindness), and
-      4) `real_stochastic_expected_vs_floor_reversal` (numeric `5` vs `3` expectations, `<->` bridge
-         to `ExpectedBetter`, and both `SwapInvariant` non-entailment directions).
+      4) numerical `5` vs `3` expectations, `<->` bridge to `ExpectedBetter`, and both
+         `SwapInvariant` risk non-entailment directions from `real_stochastic_expected_vs_floor_reversal`.
     - **Layer 3 (`L3`):**
-      1) `quantum_local_marginal_coupled_value_blind` + `quantum_local_marginal_cannot_split_bell_action`
-         despite `traceDist = 1` and Bell orthogonality,
-      2) full `quantum_incompatible_povm_and_evaluative_firewall` (non-commuting Pauli no-joint-POVM +
+      1) value- and action-trajectory conclusions of `quantum_local_marginal_coupled_value_blind` +
+         `quantum_local_marginal_cannot_split_bell_action` despite `traceDist = 1` and orthogonality,
+      2) `quantum_incompatible_povm_and_evaluative_firewall` (non-commuting Pauli no-joint-POVM +
          Lüders disturbance, commuting classical joint-Born / non-disturbance, qubit `Independent`
          biconditional, and unrestricted continuation unentailed), and
       3) `¬ IsSeparable bellPhiPlus`. -/

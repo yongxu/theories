@@ -187,7 +187,7 @@ def _decl_line_span(source: str, decl_header: str) -> tuple[int, int]:
     end_line = len(lines)
     for idx in range(start_line + 1, len(lines) + 1):
         line = lines[idx - 1]
-        if re.match(r"^(theorem|def|noncomputable def|structure|inductive|abbrev|end |/-!)\b", line):
+        if re.match(r"^(?:theorem|def|noncomputable def|structure|inductive|abbrev|end )\b|^/-!", line):
             end_line = idx - 1
             break
     return start_line, end_line
@@ -290,15 +290,23 @@ class TestEvaluativeIndependenceTampers(unittest.TestCase):
         self.assertNotEqual(rc, 0, f"{label} unexpectedly passed:\n{out}")
         out_low = out.lower()
         self.assertNotIn("unknown identifier", out_low, f"{label} failed on unknown identifier:\n{out}")
-        error_lines = [
+        # Parse full per-error diagnostic blocks so line range and "type mismatch" bind to the SAME error.
+        error_blocks = list(
+            re.finditer(
+                r"^[^\n]*:(\d+):\d+:\s*error:[^\n]*(?:\n(?![^\n]*:\d+:\d+:\s*(?:error|warning|info):)[^\n]*)*",
+                out,
+                flags=re.MULTILINE,
+            )
+        )
+        matched = [
             int(m.group(1))
-            for m in re.finditer(r":(\d+):\d+:\s*error:", out)
+            for m in error_blocks
+            if start_line <= int(m.group(1)) <= end_line and "type mismatch" in m.group(0).lower()
         ]
         self.assertTrue(
-            any(start_line <= ln <= end_line for ln in error_lines),
-            f"{label} did not error within lines {start_line}..{end_line} (errors at {error_lines}):\n{out}",
+            bool(matched),
+            f"{label} had no localized type-mismatch error block within lines {start_line}..{end_line}:\n{out}",
         )
-        self.assertIn("type mismatch", out_low, f"{label} missing type mismatch diagnostic:\n{out}")
 
     def test_0_clean_baselines_zero_axioms(self) -> None:
         """Becoming Tier A baselines pass with 0 axioms, and QOL Tier B baseline passes #print axioms cleanly."""
@@ -316,7 +324,7 @@ class TestEvaluativeIndependenceTampers(unittest.TestCase):
             self.assertEqual(with_axioms, {}, f"{label} reported axioms: {with_axioms}\n{out}")
 
         qol_decls = re.findall(
-            r"^(?:theorem|def|noncomputable def)\s+([A-Za-z_][A-Za-z0-9_']*)\b",
+            r"^(?:@\[[^\]]+\]\s*)?(?:theorem|def|noncomputable def|abbrev)\s+([A-Za-z_][A-Za-z0-9_']*)\b",
             self.qol_text,
             flags=re.MULTILINE,
         )
@@ -358,11 +366,16 @@ class TestEvaluativeIndependenceTampers(unittest.TestCase):
         self.assertEqual(qol_bans, [], f"EvaluativeFirewallBridge.lean violated QOL bans: {qol_bans}")
 
     def test_0c_comment_stripper_char_literals_and_token_boundaries(self) -> None:
-        """Scanner must preserve token boundaries across comments, handle char literal '\"', avoid false
-        positives like 'fundamental', and catch camelCase/snake_case banned stems and sorryAx."""
+        """Scanner must preserve token boundaries across comments, strip comments after char
+        literal '\"', avoid false positives like 'fundamental', and catch camelCase stems & sorryAx."""
         self.assertIn("sorry", FORBIDDEN_TOKENS_RE.findall(_strip_lean_comments("theorem x : True := by/- gap -/sorry")))
         self.assertIn("sorry", FORBIDDEN_TOKENS_RE.findall(_strip_lean_comments("theorem x : True := by-- gap\nsorry")))
         self.assertIn("sorryAx", FORBIDDEN_TOKENS_RE.findall(_strip_lean_comments("def y : Prop := sorryAx")))
+        discriminating_quote_char = "def q : Char := '\"'\n-- sorryAx\ntheorem ok : True := trivial"
+        self.assertEqual(
+            FORBIDDEN_TOKENS_RE.findall(_strip_lean_comments(discriminating_quote_char)),
+            [],
+        )
         char_lit_src = "def q : Char := '\"'\ntheorem x : True := sorry"
         self.assertIn("sorry", FORBIDDEN_TOKENS_RE.findall(_strip_lean_comments(char_lit_src)))
         self.assertEqual(_find_banned_market_tokens("def fundamentalLaw : Nat := 1"), [])
@@ -574,7 +587,20 @@ class TestEvaluativeIndependenceTampers(unittest.TestCase):
 
     def test_tamper_14_qol_geometric_weight_load_bearing_in_real_myopia(self) -> None:
         """Replacing the geometric countermodel `(1 / (K + 2)) ^ t` in `fails` (`v₀`) with
-        constant `1` in `real_myopia_not_entails` fails specifically inside that theorem."""
+        constant `1` in `real_myopia_not_entails` fails with a localized type mismatch, AND a
+        constant `1` weight independently satisfies `∃ N, 1 ≤ N ∧ RealNonWindowMyopic` (`N = 2`)."""
+        pos_control = (
+            self.qol_text.replace("end QuantumOperatorLayer", "")
+            + "\ntheorem _tamper14_constant_one_breaks_domination :\n"
+            + "    RealPositiveWeight (fun _ => (1 : ℝ)) ∧\n"
+            + "    ∃ N : Nat, 1 ≤ N ∧ RealNonWindowMyopic (fun _ => (1 : ℝ)) 0 N 1 := by\n"
+            + "  refine ⟨fun _ => zero_lt_one, 2, by omega, fun hdom => ?_⟩\n"
+            + "  simp [RealWindowDominated] at hdom\n"
+            + "end QuantumOperatorLayer\n"
+        )
+        rc_pos, out_pos = run_qol_bridge_source(pos_control)
+        self.assertEqual(rc_pos, 0, f"Constant-1 positive control failed:\n{out_pos}")
+
         target = (
             "  have fails :\n"
             "      ¬ (RealPositiveWeight (fun t => (1 / (K + 2)) ^ t) →\n"

@@ -33,9 +33,11 @@ six-rung constructive scope hierarchy:
      for ANY `(T, N, K)`, strictly positive weights everywhere (`∀ p t f, 0 < w p t f`) still allow
      step `0` to outweigh `K` times the entire `N`-step finite window past `T`
      (`positive_everywhere_yet_arbitrarily_myopic`, `nonWindowMyopic_not_entails`, `nonMyopic_not_entails`),
-     yet in `Nat`-valued arithmetic (`1 ≤ w`) NO single positive `Nat` weighting can dominate every
-     nonempty window `N` for any `K ≥ 1` (`nat_positive_weight_not_uniformly_window_dominated`,
-     `nat_positive_weight_has_nonempty_nonWindowMyopic`) — a `Nat`-vs.-summable-`ℝ` weight contrast.
+     yet over inhabited `(p : Pos)` and `(f : F)` and any `K ≥ 1`, `Nat`-valued arithmetic
+     (`1 ≤ w` step-size granularity) prevents any SINGLE positive `Nat` weighting from dominating
+     all nonempty windows `N` (`nat_positive_weight_not_uniformly_window_dominated`,
+     `nat_positive_weight_has_nonempty_nonWindowMyopic`) — in contrast to geometric-tail real
+     weights in `QuantumOperatorLayer`.
    - **Unified Two-Component Pair Orders (`TwoOutcomePair`, Mixed-Party & Symmetric-Risk Readings):**
      one shared algebraic core (`pairMin`, `pairMax`, `SwapInvariant`, `SumBetter`, `FloorBetter`,
      `LexiMinBetter`, `ComponentMonotone`, `SortedMonotone`, and `componentMonotone_of_sortedMonotone`)
@@ -47,10 +49,12 @@ six-rung constructive scope hierarchy:
         `ExpectedBetter`, `FloorBetter`, `LexiFloorBetter`, `StochasticDominanceMonotone`,
         `risk_attitude_not_entails_both`).
    - **Specker-Triangle Edge-Contexts (`TriangleContext`, `contextVars`):**
-     each edge-context `c` (and any two together) admits a satisfying valuation
-     (`triangle_each_context_has_local_section`), yet all three contexts together admit NO global
-     boolean assignment (`triangle_no_global_section`, `triangle_no_global_classical_assignment`),
-     and context-indexed evaluative rules remain unentailed (`context_indexed_not_entails`).
+     every edge-context `c` (`triangle_each_context_has_local_section`) AND every pair `(c₁, c₂)`
+     (`triangle_any_two_contexts_have_common_section`) admits a common satisfying assignment, yet
+     all three contexts together admit NO global boolean assignment (`triangle_no_global_section`,
+     `triangle_no_global_classical_assignment`), and locally valid contextual assignment families
+     still leave concrete choices unentailed (`specker_contextual_valuations_not_entails`), beside
+     generic `TriangleContext`-indexed firewalls (`context_indexed_not_entails`).
 
 3. **Endogenous / Coupled Value Dynamics (`CoupledValueSystem` — Factoring Actions Through `obs`):**
    - `CoupledValueSystem` structurally enforces the observation boundary: `policy : Obs → V → Act`,
@@ -81,7 +85,7 @@ namespace Becoming
 
 namespace EvaluativeIndependence
 
-universe u v w x
+universe u u' v w x
 
 /-! ## Section 1: Universal Parameter Independence (`Independent`) & Necessity Countermodels -/
 
@@ -445,7 +449,7 @@ def TwoOutcomePair.swap (a : TwoOutcomePair) : TwoOutcomePair :=
 def SwapInvariant (ord : TwoOutcomePair → TwoOutcomePair → Prop) : Prop :=
   ∀ a b, (ord a.swap b ↔ ord a b) ∧ (ord a b.swap ↔ ord a b)
 
-/-- Componentwise strict Pareto monotonicity on unordered or labelled components. -/
+/-- Componentwise strict Pareto monotonicity on labelled two-party components. -/
 def ComponentMonotone (ord : TwoOutcomePair → TwoOutcomePair → Prop) : Prop :=
   ∀ a b, (b.first ≤ a.first ∧ b.second ≤ a.second ∧ (b.first < a.first ∨ b.second < a.second)) →
     ord a b
@@ -883,6 +887,21 @@ theorem triangle_each_context_has_local_section :
     refine ⟨fun x => match x with | .v0 => false | .v1 => false | .v2 => true, ?_⟩
     exact Bool.noConfusion
 
+/-- Every pair of Specker-triangle contexts `(c₁, c₂)` admits a common boolean valuation satisfying
+    both contexts simultaneously (`0`-axiom via `TriVar.rec`). -/
+theorem triangle_any_two_contexts_have_common_section (c₁ c₂ : TriangleContext) :
+    ∃ assign : TriVar → Bool, LocalContextValid c₁ assign ∧ LocalContextValid c₂ assign := by
+  cases c₁ <;> cases c₂
+  · exact ⟨TriVar.rec (motive := fun _ => Bool) true false false, Bool.noConfusion, Bool.noConfusion⟩
+  · exact ⟨TriVar.rec (motive := fun _ => Bool) false true false, Bool.noConfusion, Bool.noConfusion⟩
+  · exact ⟨TriVar.rec (motive := fun _ => Bool) true false false, Bool.noConfusion, Bool.noConfusion⟩
+  · exact ⟨TriVar.rec (motive := fun _ => Bool) false true false, Bool.noConfusion, Bool.noConfusion⟩
+  · exact ⟨TriVar.rec (motive := fun _ => Bool) false true false, Bool.noConfusion, Bool.noConfusion⟩
+  · exact ⟨TriVar.rec (motive := fun _ => Bool) false false true, Bool.noConfusion, Bool.noConfusion⟩
+  · exact ⟨TriVar.rec (motive := fun _ => Bool) true false false, Bool.noConfusion, Bool.noConfusion⟩
+  · exact ⟨TriVar.rec (motive := fun _ => Bool) false false true, Bool.noConfusion, Bool.noConfusion⟩
+  · exact ⟨TriVar.rec (motive := fun _ => Bool) true false false, Bool.noConfusion, Bool.noConfusion⟩
+
 /-- **Specker-Triangle Obstruction:** Each context (and any pair of contexts) has a local
     assignment, yet NO global non-contextual boolean assignment `g : TriVar → Bool` satisfies all
     three contexts simultaneously. -/
@@ -911,9 +930,68 @@ theorem triangle_no_global_classical_assignment :
   | c12 => exact h12
   | c20 => exact h20
 
-/-- Over an inhabited formation `(f₀ : F)`, context-indexed evaluative significance
-    (`TriangleContext → Nat → F → Prop`) still obeys the universal non-entailment firewall under
-    any satisfiable dynamics-only law. -/
+/-- A contextual assignment family assigns a locally valid boolean valuation to each context. -/
+def LocallyValidFamily (fam : TriangleContext → TriVar → Bool) : Prop :=
+  ∀ c : TriangleContext, LocalContextValid c (fam c)
+
+/-- A contextual assignment family admits a global non-contextual realization `g` when `g` agrees
+    with `fam c` on both variables measured in every context `c`. -/
+def GlobalRealization (fam : TriangleContext → TriVar → Bool) : Prop :=
+  ∃ g : TriVar → Bool, ∀ c : TriangleContext,
+    fam c (contextVars c).1 = g (contextVars c).1 ∧
+    fam c (contextVars c).2 = g (contextVars c).2
+
+/-- **Specker-Context Evaluative Firewall:**
+    1. Locally valid contextual families exist (`∃ fam, LocallyValidFamily fam`);
+    2. By `triangle_no_global_section`, NO locally valid family admits a global realization;
+    3. Even restricted to `LocallyValidFamily`, no satisfiable dynamics-only law entails either
+       `fam .c01 .v0 = true` or `fam .c01 .v0 = false`. -/
+theorem specker_contextual_valuations_not_entails {D : Type w} {law : D → Prop} {d : D}
+    (holds : law d) :
+    (∃ fam, LocallyValidFamily fam) ∧
+    (∀ fam, LocallyValidFamily fam → ¬ GlobalRealization fam) ∧
+    ¬ (∀ d' (fam : TriangleContext → TriVar → Bool),
+        law d' → LocallyValidFamily fam → fam .c01 .v0 = true) ∧
+    ¬ (∀ d' (fam : TriangleContext → TriVar → Bool),
+        law d' → LocallyValidFamily fam → fam .c01 .v0 = false) := by
+  let famTrue : TriangleContext → TriVar → Bool
+    | .c01 => TriVar.rec (motive := fun _ => Bool) true false false
+    | .c12 => TriVar.rec (motive := fun _ => Bool) false true false
+    | .c20 => TriVar.rec (motive := fun _ => Bool) false false true
+  let famFalse : TriangleContext → TriVar → Bool
+    | .c01 => TriVar.rec (motive := fun _ => Bool) false true false
+    | .c12 => TriVar.rec (motive := fun _ => Bool) false true false
+    | .c20 => TriVar.rec (motive := fun _ => Bool) false false true
+  have hLocTrue : LocallyValidFamily famTrue := fun c => by
+    cases c <;> exact Bool.noConfusion
+  have hLocFalse : LocallyValidFamily famFalse := fun c => by
+    cases c <;> exact Bool.noConfusion
+  have hNoGlobal : ∀ fam, LocallyValidFamily fam → ¬ GlobalRealization fam := by
+    intro fam hLoc ⟨g, hg⟩
+    refine triangle_no_global_section ⟨g, fun c => ?_⟩
+    have hEq := hg c
+    have hV := hLoc c
+    unfold LocalContextValid at hV ⊢
+    rw [← hEq.1, ← hEq.2]
+    exact hV
+  have ind : Independent (D := D) (V := TriangleContext → TriVar → Bool)
+      (fun d' _ => law d') := independent_of_dynamics law
+  refine ⟨⟨famTrue, hLocTrue⟩, hNoGlobal, ?_, ?_⟩
+  · have failsT : ¬ (LocallyValidFamily famFalse → famFalse .c01 .v0 = true) :=
+      fun imp => Bool.noConfusion (imp hLocFalse)
+    intro entails
+    exact ind.cannot_entail
+      (Target := fun fam => LocallyValidFamily fam → fam .c01 .v0 = true)
+      (v := famFalse) holds failsT (fun d' fam h => entails d' fam h)
+  · have failsF : ¬ (LocallyValidFamily famTrue → famTrue .c01 .v0 = false) :=
+      fun imp => Bool.noConfusion (imp hLocTrue)
+    intro entails
+    exact ind.cannot_entail
+      (Target := fun fam => LocallyValidFamily fam → fam .c01 .v0 = false)
+      (v := famTrue) holds failsF (fun d' fam h => entails d' fam h)
+
+/-- Generic `Independent` firewall instantiated on `TriangleContext → Nat → F → Prop` over an
+    inhabited formation `(f₀ : F)` under any satisfiable dynamics-only law. -/
 theorem context_indexed_not_entails {D : Type w} {F : Type v}
     {law : D → Prop} {d : D} (holds : law d) (f₀ : F) :
     ¬ (∀ d' (csig : TriangleContext → Nat → F → Prop),
@@ -969,7 +1047,7 @@ def ReachableState {S : Type u} {V : Type v} {Obs : Type w} {Act : Type x}
     and share initial evaluative state `v₀`, then `R`, observations, endogenous values `(orb t).2`,
     and actions `act` all coincide at every step `t` — regardless of unobservable divergence. -/
 theorem coupled_orbit_invariant_beyond_obs
-    {S₁ S₂ V Obs Act : Type u}
+    {S₁ : Type u} {S₂ : Type u'} {V : Type v} {Obs : Type w} {Act : Type x}
     (sys₁ : CoupledValueSystem S₁ V Obs Act)
     (sys₂ : CoupledValueSystem S₂ V Obs Act)
     (R : S₁ → S₂ → Prop)
@@ -1066,7 +1144,7 @@ def twoWorldSystem {V : Type v} (pol : Nat → V → Bool) (upd : V → Nat → 
     reading only `upstream`:
     1. `upstream`, `v_t`, and `act_t` coincide identically across both worlds for every `t : Nat`, and
     2. it is **impossible** to preserve `downstream = 1` in both worlds simultaneously at `t = 1`. -/
-theorem coupled_obs_only_cannot_save_both_worlds {V : Type} (v₀ : V)
+theorem coupled_obs_only_cannot_save_both_worlds {V : Type v} (v₀ : V)
     (pol : Nat → V → Bool) (upd : V → Nat → V) :
     let initA : TwoWorldState := ⟨0, 1, .worldA⟩
     let initB : TwoWorldState := ⟨0, 1, .worldB⟩
