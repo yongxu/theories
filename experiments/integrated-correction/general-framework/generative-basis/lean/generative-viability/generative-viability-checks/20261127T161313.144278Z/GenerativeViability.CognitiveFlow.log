@@ -1,0 +1,147 @@
+GenerativeViability/CognitiveFlow.lean:1052:49: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  0 + ?n
+in the target expression
+  preHoldReserve fp (if false = true then res - fp.dHold else res) bs =
+    res - ((if false = true then 1 else 0) + alarmCount bs) * fp.dHold
+
+case false
+fp : FlowParams
+hBal : fp.renewSafe = fp.dSafe
+bs : List Bool
+res : Nat
+⊢ preHoldReserve fp (if false = true then res - fp.dHold else res) bs =
+    res - ((if false = true then 1 else 0) + alarmCount bs) * fp.dHold
+GenerativeViability/CognitiveFlow.lean:1055:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  preHoldReserve fp (res - fp.dHold) bs
+in the target expression
+  preHoldReserve fp (if true = true then res - fp.dHold else res + fp.renewSafe - fp.dSafe) bs =
+    res - ((if true = true then 1 else 0) + alarmCount bs) * fp.dHold
+
+case true
+fp : FlowParams
+hBal : fp.renewSafe = fp.dSafe
+bs : List Bool
+res : Nat
+⊢ preHoldReserve fp (if true = true then res - fp.dHold else res + fp.renewSafe - fp.dSafe) bs =
+    res - ((if true = true then 1 else 0) + alarmCount bs) * fp.dHold
+GenerativeViability/CognitiveFlow.lean:1289:22: error: Expected type must not contain free variables
+  (total xs3 fun c =>
+      (match ↑c with
+        | 0 => { metabolicDraw := 1, driftPerStep := 1, errorMargin := 5, attnWindow := effectiveAttnWindow 8 4 3 2 5 }
+        | 1 => { metabolicDraw := 1, driftPerStep := 1, errorMargin := 9, attnWindow := effectiveAttnWindow 8 3 3 2 6 }
+        | x =>
+          { metabolicDraw := 1, driftPerStep := 1, errorMargin := 9,
+            attnWindow := effectiveAttnWindow 8 M 3 2 9 }).metabolicDraw) ≤
+    4
+
+Hint: Use the `+revert` option to automatically clean up and revert free variables
+GenerativeViability/CognitiveFlow.lean:1292:8: error: Expected type must not contain free variables
+  0 <
+    (match ↑f3_0 with
+      | 0 => { metabolicDraw := 1, driftPerStep := 1, errorMargin := 5, attnWindow := effectiveAttnWindow 8 4 3 2 5 }
+      | 1 => { metabolicDraw := 1, driftPerStep := 1, errorMargin := 9, attnWindow := effectiveAttnWindow 8 3 3 2 6 }
+      | x =>
+        { metabolicDraw := 1, driftPerStep := 1, errorMargin := 9,
+          attnWindow := effectiveAttnWindow 8 M 3 2 9 }).attnWindow
+
+Hint: Use the `+revert` option to automatically clean up and revert free variables
+GenerativeViability/CognitiveFlow.lean:1294:10: error: Expected type must not contain free variables
+  0 <
+    (match ↑f3_1 with
+      | 0 => { metabolicDraw := 1, driftPerStep := 1, errorMargin := 5, attnWindow := effectiveAttnWindow 8 4 3 2 5 }
+      | 1 => { metabolicDraw := 1, driftPerStep := 1, errorMargin := 9, attnWindow := effectiveAttnWindow 8 3 3 2 6 }
+      | x =>
+        { metabolicDraw := 1, driftPerStep := 1, errorMargin := 9,
+          attnWindow := effectiveAttnWindow 8 M 3 2 9 }).attnWindow
+
+Hint: Use the `+revert` option to automatically clean up and revert free variables
+GenerativeViability/CognitiveFlow.lean:1301:8: error: Expected type must not contain free variables
+  2 ^ (2 + 1) ≤
+    (match ↑f3_0 with
+      | 0 => 2
+      | x => 1) *
+      (match ↑f3_0 with
+        | 0 => { metabolicDraw := 1, driftPerStep := 1, errorMargin := 5, attnWindow := effectiveAttnWindow 8 4 3 2 5 }
+        | 1 => { metabolicDraw := 1, driftPerStep := 1, errorMargin := 9, attnWindow := effectiveAttnWindow 8 3 3 2 6 }
+        | x =>
+          { metabolicDraw := 1, driftPerStep := 1, errorMargin := 9,
+            attnWindow := effectiveAttnWindow 8 M 3 2 9 }).attnWindow
+
+Hint: Use the `+revert` option to automatically clean up and revert free variables
+GenerativeViability/CognitiveFlow.lean:1303:10: error: Expected type must not contain free variables
+  2 ^ (2 + 1) ≤
+    (match ↑f3_1 with
+      | 0 => 2
+      | x => 1) *
+      (match ↑f3_1 with
+        | 0 => { metabolicDraw := 1, driftPerStep := 1, errorMargin := 5, attnWindow := effectiveAttnWindow 8 4 3 2 5 }
+        | 1 => { metabolicDraw := 1, driftPerStep := 1, errorMargin := 9, attnWindow := effectiveAttnWindow 8 3 3 2 6 }
+        | x =>
+          { metabolicDraw := 1, driftPerStep := 1, errorMargin := 9,
+            attnWindow := effectiveAttnWindow 8 M 3 2 9 }).attnWindow
+
+Hint: Use the `+revert` option to automatically clean up and revert free variables
+GenerativeViability/CognitiveFlow.lean:1310:8: error: Expected type must not contain free variables
+  ((match ↑f3_0 with
+          | 0 =>
+            { metabolicDraw := 1, driftPerStep := 1, errorMargin := 5, attnWindow := effectiveAttnWindow 8 4 3 2 5 }
+          | 1 =>
+            { metabolicDraw := 1, driftPerStep := 1, errorMargin := 9, attnWindow := effectiveAttnWindow 8 3 3 2 6 }
+          | x =>
+            { metabolicDraw := 1, driftPerStep := 1, errorMargin := 9,
+              attnWindow := effectiveAttnWindow 8 M 3 2 9 }).attnWindow +
+        1) *
+      (match ↑f3_0 with
+        | 0 => { metabolicDraw := 1, driftPerStep := 1, errorMargin := 5, attnWindow := effectiveAttnWindow 8 4 3 2 5 }
+        | 1 => { metabolicDraw := 1, driftPerStep := 1, errorMargin := 9, attnWindow := effectiveAttnWindow 8 3 3 2 6 }
+        | x =>
+          { metabolicDraw := 1, driftPerStep := 1, errorMargin := 9,
+            attnWindow := effectiveAttnWindow 8 M 3 2 9 }).driftPerStep ≤
+    (match ↑f3_0 with
+      | 0 => { metabolicDraw := 1, driftPerStep := 1, errorMargin := 5, attnWindow := effectiveAttnWindow 8 4 3 2 5 }
+      | 1 => { metabolicDraw := 1, driftPerStep := 1, errorMargin := 9, attnWindow := effectiveAttnWindow 8 3 3 2 6 }
+      | x =>
+        { metabolicDraw := 1, driftPerStep := 1, errorMargin := 9,
+          attnWindow := effectiveAttnWindow 8 M 3 2 9 }).errorMargin
+
+Hint: Use the `+revert` option to automatically clean up and revert free variables
+GenerativeViability/CognitiveFlow.lean:1312:10: error: Expected type must not contain free variables
+  ((match ↑f3_1 with
+          | 0 =>
+            { metabolicDraw := 1, driftPerStep := 1, errorMargin := 5, attnWindow := effectiveAttnWindow 8 4 3 2 5 }
+          | 1 =>
+            { metabolicDraw := 1, driftPerStep := 1, errorMargin := 9, attnWindow := effectiveAttnWindow 8 3 3 2 6 }
+          | x =>
+            { metabolicDraw := 1, driftPerStep := 1, errorMargin := 9,
+              attnWindow := effectiveAttnWindow 8 M 3 2 9 }).attnWindow +
+        1) *
+      (match ↑f3_1 with
+        | 0 => { metabolicDraw := 1, driftPerStep := 1, errorMargin := 5, attnWindow := effectiveAttnWindow 8 4 3 2 5 }
+        | 1 => { metabolicDraw := 1, driftPerStep := 1, errorMargin := 9, attnWindow := effectiveAttnWindow 8 3 3 2 6 }
+        | x =>
+          { metabolicDraw := 1, driftPerStep := 1, errorMargin := 9,
+            attnWindow := effectiveAttnWindow 8 M 3 2 9 }).driftPerStep ≤
+    (match ↑f3_1 with
+      | 0 => { metabolicDraw := 1, driftPerStep := 1, errorMargin := 5, attnWindow := effectiveAttnWindow 8 4 3 2 5 }
+      | 1 => { metabolicDraw := 1, driftPerStep := 1, errorMargin := 9, attnWindow := effectiveAttnWindow 8 3 3 2 6 }
+      | x =>
+        { metabolicDraw := 1, driftPerStep := 1, errorMargin := 9,
+          attnWindow := effectiveAttnWindow 8 M 3 2 9 }).errorMargin
+
+Hint: Use the `+revert` option to automatically clean up and revert free variables
+GenerativeViability/CognitiveFlow.lean:1363:75: error: Application type mismatch: The argument
+  rfl
+has type
+  ?m.215 = ?m.215
+but is expected to have type
+  st₁.res = 4
+in the application
+  ⟨?m.213, rfl⟩
+GenerativeViability/CognitiveFlow.lean:1411:56: error: Application type mismatch: The argument
+  rfl
+has type
+  ?m.158 = ?m.158
+but is expected to have type
+  st₁.res = 5
+in the application
+  ⟨?m.156, rfl⟩

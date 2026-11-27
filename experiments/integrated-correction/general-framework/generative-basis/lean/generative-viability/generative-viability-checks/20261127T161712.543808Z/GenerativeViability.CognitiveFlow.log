@@ -1,0 +1,284 @@
+GenerativeViability/CognitiveFlow.lean:1256:61: warning: unused variable `hLarge`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+GenerativeViability/CognitiveFlow.lean:1266:9: warning: unused variable `q`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+GenerativeViability/CognitiveFlow.lean:1433:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  selectProbe xsXor actsXor xorPlant.stepDebit ifaceZeroXor 1 oConstXor [pXorJoint]
+    [{ obsClass := 0, obsRes := 5, probeRead := none }]
+in the target expression
+  (match
+          selectProbe xsXor actsXor xorPlant.stepDebit ifaceZeroXor xorPlant.floor oConstXor [pXorJoint]
+            [{ obsClass := 0, obsRes := 5, probeRead := none }] with
+        | some (idx, p) =>
+          {
+            x :=
+              xorPlant.next (false, false)
+                (selectAction xsXor actsXor xorPlant.stepDebit (splitBy oConstXor p)
+                  (pairCode 0 (p.read (false, false))) false),
+            res :=
+              stepReserve 5
+                (p.probeDraw +
+                    xorPlant.stepDraw (false, false)
+                      (selectAction xsXor actsXor xorPlant.stepDebit (splitBy oConstXor p)
+                        (pairCode 0 (p.read (false, false))) false) +
+                  ifaceZeroXor (splitBy oConstXor p))
+                (xorPlant.renewal (false, false)
+                  (selectAction xsXor actsXor xorPlant.stepDebit (splitBy oConstXor p)
+                    (pairCode 0 (p.read (false, false))) false)),
+            O := splitBy oConstXor p,
+            hist :=
+              [{
+                  obsClass :=
+                    (splitBy oConstXor p).obs
+                      (xorPlant.next (false, false)
+                        (selectAction xsXor actsXor xorPlant.stepDebit (splitBy oConstXor p)
+                          (pairCode 0 (p.read (false, false))) false)),
+                  obsRes :=
+                    stepReserve 5
+                      (p.probeDraw +
+                          xorPlant.stepDraw (false, false)
+                            (selectAction xsXor actsXor xorPlant.stepDebit (splitBy oConstXor p)
+                              (pairCode 0 (p.read (false, false))) false) +
+                        ifaceZeroXor (splitBy oConstXor p))
+                      (xorPlant.renewal (false, false)
+                        (selectAction xsXor actsXor xorPlant.stepDebit (splitBy oConstXor p)
+                          (pairCode 0 (p.read (false, false))) false)),
+                  probeRead := none },
+                { obsClass := pairCode 0 (p.read (false, false)), obsRes := 5 - p.probeDraw,
+                  probeRead := some (idx, p.read (false, false)) },
+                { obsClass := 0, obsRes := 5, probeRead := none }],
+            splitsTaken := 0 + 1 }
+        | none =>
+          { x := xorPlant.next (false, false) (selectAction xsXor actsXor xorPlant.stepDebit oConstXor 0 false),
+            res :=
+              stepReserve 5
+                (xorPlant.stepDraw (false, false) (selectAction xsXor actsXor xorPlant.stepDebit oConstXor 0 false) +
+                  ifaceZeroXor oConstXor)
+                (xorPlant.renewal (false, false) (selectAction xsXor actsXor xorPlant.stepDebit oConstXor 0 false)),
+            O := oConstXor,
+            hist :=
+              [{
+                  obsClass :=
+                    oConstXor.obs
+                      (xorPlant.next (false, false) (selectAction xsXor actsXor xorPlant.stepDebit oConstXor 0 false)),
+                  obsRes :=
+                    stepReserve 5
+                      (xorPlant.stepDraw (false, false)
+                          (selectAction xsXor actsXor xorPlant.stepDebit oConstXor 0 false) +
+                        ifaceZeroXor oConstXor)
+                      (xorPlant.renewal (false, false)
+                        (selectAction xsXor actsXor xorPlant.stepDebit oConstXor 0 false)),
+                  probeRead := none },
+                { obsClass := 0, obsRes := 5, probeRead := none }],
+            splitsTaken := 0 }).O =
+      oXorFine ∧
+    (match
+          selectProbe xsXor actsXor xorPlant.stepDebit ifaceZeroXor xorPlant.floor oConstXor [pXorJoint]
+            [{ obsClass := 0, obsRes := 5, probeRead := none }] with
+        | some (idx, p) =>
+          {
+            x :=
+              xorPlant.next (false, false)
+                (selectAction xsXor actsXor xorPlant.stepDebit (splitBy oConstXor p)
+                  (pairCode 0 (p.read (false, false))) false),
+            res :=
+              stepReserve 5
+                (p.probeDraw +
+                    xorPlant.stepDraw (false, false)
+                      (selectAction xsXor actsXor xorPlant.stepDebit (splitBy oConstXor p)
+                        (pairCode 0 (p.read (false, false))) false) +
+                  ifaceZeroXor (splitBy oConstXor p))
+                (xorPlant.renewal (false, false)
+                  (selectAction xsXor actsXor xorPlant.stepDebit (splitBy oConstXor p)
+                    (pairCode 0 (p.read (false, false))) false)),
+            O := splitBy oConstXor p,
+            hist :=
+              [{
+                  obsClass :=
+                    (splitBy oConstXor p).obs
+                      (xorPlant.next (false, false)
+                        (selectAction xsXor actsXor xorPlant.stepDebit (splitBy oConstXor p)
+                          (pairCode 0 (p.read (false, false))) false)),
+                  obsRes :=
+                    stepReserve 5
+                      (p.probeDraw +
+                          xorPlant.stepDraw (false, false)
+                            (selectAction xsXor actsXor xorPlant.stepDebit (splitBy oConstXor p)
+                              (pairCode 0 (p.read (false, false))) false) +
+                        ifaceZeroXor (splitBy oConstXor p))
+                      (xorPlant.renewal (false, false)
+                        (selectAction xsXor actsXor xorPlant.stepDebit (splitBy oConstXor p)
+                          (pairCode 0 (p.read (false, false))) false)),
+                  probeRead := none },
+                { obsClass := pairCode 0 (p.read (false, false)), obsRes := 5 - p.probeDraw,
+                  probeRead := some (idx, p.read (false, false)) },
+                { obsClass := 0, obsRes := 5, probeRead := none }],
+            splitsTaken := 0 + 1 }
+        | none =>
+          { x := xorPlant.next (false, false) (selectAction xsXor actsXor xorPlant.stepDebit oConstXor 0 false),
+            res :=
+              stepReserve 5
+                (xorPlant.stepDraw (false, false) (selectAction xsXor actsXor xorPlant.stepDebit oConstXor 0 false) +
+                  ifaceZeroXor oConstXor)
+                (xorPlant.renewal (false, false) (selectAction xsXor actsXor xorPlant.stepDebit oConstXor 0 false)),
+            O := oConstXor,
+            hist :=
+              [{
+                  obsClass :=
+                    oConstXor.obs
+                      (xorPlant.next (false, false) (selectAction xsXor actsXor xorPlant.stepDebit oConstXor 0 false)),
+                  obsRes :=
+                    stepReserve 5
+                      (xorPlant.stepDraw (false, false)
+                          (selectAction xsXor actsXor xorPlant.stepDebit oConstXor 0 false) +
+                        ifaceZeroXor oConstXor)
+                      (xorPlant.renewal (false, false)
+                        (selectAction xsXor actsXor xorPlant.stepDebit oConstXor 0 false)),
+                  probeRead := none },
+                { obsClass := 0, obsRes := 5, probeRead := none }],
+            splitsTaken := 0 }).res =
+      5
+
+st₀ : ClosedState (Bool × Bool) := initClosedState oConstXor (false, false) 5
+st₁ : ClosedState (Bool × Bool) := closedLoopStep xorPlant xsXor actsXor ifaceZeroXor [pXorJoint] false st₀
+hAdm : RefineAdmissible xsXor actsXor xorPlant.stepDebit ifaceZeroXor 1 oConstXor 5 pXorJoint
+hUncorr : ¬OpenedCorrection.Correctable xorReading xorAcceptable xorExecutable st₀
+hObs0 : oConstXor.obs (false, false) = 0
+hSel :
+  selectProbe xsXor actsXor xorPlant.stepDebit ifaceZeroXor 1 oConstXor [pXorJoint]
+      [{ obsClass := 0, obsRes := 5, probeRead := none }] =
+    some (0, pXorJoint)
+⊢ (match
+          selectProbe xsXor actsXor xorPlant.stepDebit ifaceZeroXor xorPlant.floor oConstXor [pXorJoint]
+            [{ obsClass := 0, obsRes := 5, probeRead := none }] with
+        | some (idx, p) =>
+          {
+            x :=
+              xorPlant.next (false, false)
+                (selectAction xsXor actsXor xorPlant.stepDebit (splitBy oConstXor p)
+                  (pairCode 0 (p.read (false, false))) false),
+            res :=
+              stepReserve 5
+                (p.probeDraw +
+                    xorPlant.stepDraw (false, false)
+                      (selectAction xsXor actsXor xorPlant.stepDebit (splitBy oConstXor p)
+                        (pairCode 0 (p.read (false, false))) false) +
+                  ifaceZeroXor (splitBy oConstXor p))
+                (xorPlant.renewal (false, false)
+                  (selectAction xsXor actsXor xorPlant.stepDebit (splitBy oConstXor p)
+                    (pairCode 0 (p.read (false, false))) false)),
+            O := splitBy oConstXor p,
+            hist :=
+              [{
+                  obsClass :=
+                    (splitBy oConstXor p).obs
+                      (xorPlant.next (false, false)
+                        (selectAction xsXor actsXor xorPlant.stepDebit (splitBy oConstXor p)
+                          (pairCode 0 (p.read (false, false))) false)),
+                  obsRes :=
+                    stepReserve 5
+                      (p.probeDraw +
+                          xorPlant.stepDraw (false, false)
+                            (selectAction xsXor actsXor xorPlant.stepDebit (splitBy oConstXor p)
+                              (pairCode 0 (p.read (false, false))) false) +
+                        ifaceZeroXor (splitBy oConstXor p))
+                      (xorPlant.renewal (false, false)
+                        (selectAction xsXor actsXor xorPlant.stepDebit (splitBy oConstXor p)
+                          (pairCode 0 (p.read (false, false))) false)),
+                  probeRead := none },
+                { obsClass := pairCode 0 (p.read (false, false)), obsRes := 5 - p.probeDraw,
+                  probeRead := some (idx, p.read (false, false)) },
+                { obsClass := 0, obsRes := 5, probeRead := none }],
+            splitsTaken := 0 + 1 }
+        | none =>
+          { x := xorPlant.next (false, false) (selectAction xsXor actsXor xorPlant.stepDebit oConstXor 0 false),
+            res :=
+              stepReserve 5
+                (xorPlant.stepDraw (false, false) (selectAction xsXor actsXor xorPlant.stepDebit oConstXor 0 false) +
+                  ifaceZeroXor oConstXor)
+                (xorPlant.renewal (false, false) (selectAction xsXor actsXor xorPlant.stepDebit oConstXor 0 false)),
+            O := oConstXor,
+            hist :=
+              [{
+                  obsClass :=
+                    oConstXor.obs
+                      (xorPlant.next (false, false) (selectAction xsXor actsXor xorPlant.stepDebit oConstXor 0 false)),
+                  obsRes :=
+                    stepReserve 5
+                      (xorPlant.stepDraw (false, false)
+                          (selectAction xsXor actsXor xorPlant.stepDebit oConstXor 0 false) +
+                        ifaceZeroXor oConstXor)
+                      (xorPlant.renewal (false, false)
+                        (selectAction xsXor actsXor xorPlant.stepDebit oConstXor 0 false)),
+                  probeRead := none },
+                { obsClass := 0, obsRes := 5, probeRead := none }],
+            splitsTaken := 0 }).O =
+      oXorFine ∧
+    (match
+          selectProbe xsXor actsXor xorPlant.stepDebit ifaceZeroXor xorPlant.floor oConstXor [pXorJoint]
+            [{ obsClass := 0, obsRes := 5, probeRead := none }] with
+        | some (idx, p) =>
+          {
+            x :=
+              xorPlant.next (false, false)
+                (selectAction xsXor actsXor xorPlant.stepDebit (splitBy oConstXor p)
+                  (pairCode 0 (p.read (false, false))) false),
+            res :=
+              stepReserve 5
+                (p.probeDraw +
+                    xorPlant.stepDraw (false, false)
+                      (selectAction xsXor actsXor xorPlant.stepDebit (splitBy oConstXor p)
+                        (pairCode 0 (p.read (false, false))) false) +
+                  ifaceZeroXor (splitBy oConstXor p))
+                (xorPlant.renewal (false, false)
+                  (selectAction xsXor actsXor xorPlant.stepDebit (splitBy oConstXor p)
+                    (pairCode 0 (p.read (false, false))) false)),
+            O := splitBy oConstXor p,
+            hist :=
+              [{
+                  obsClass :=
+                    (splitBy oConstXor p).obs
+                      (xorPlant.next (false, false)
+                        (selectAction xsXor actsXor xorPlant.stepDebit (splitBy oConstXor p)
+                          (pairCode 0 (p.read (false, false))) false)),
+                  obsRes :=
+                    stepReserve 5
+                      (p.probeDraw +
+                          xorPlant.stepDraw (false, false)
+                            (selectAction xsXor actsXor xorPlant.stepDebit (splitBy oConstXor p)
+                              (pairCode 0 (p.read (false, false))) false) +
+                        ifaceZeroXor (splitBy oConstXor p))
+                      (xorPlant.renewal (false, false)
+                        (selectAction xsXor actsXor xorPlant.stepDebit (splitBy oConstXor p)
+                          (pairCode 0 (p.read (false, false))) false)),
+                  probeRead := none },
+                { obsClass := pairCode 0 (p.read (false, false)), obsRes := 5 - p.probeDraw,
+                  probeRead := some (idx, p.read (false, false)) },
+                { obsClass := 0, obsRes := 5, probeRead := none }],
+            splitsTaken := 0 + 1 }
+        | none =>
+          { x := xorPlant.next (false, false) (selectAction xsXor actsXor xorPlant.stepDebit oConstXor 0 false),
+            res :=
+              stepReserve 5
+                (xorPlant.stepDraw (false, false) (selectAction xsXor actsXor xorPlant.stepDebit oConstXor 0 false) +
+                  ifaceZeroXor oConstXor)
+                (xorPlant.renewal (false, false) (selectAction xsXor actsXor xorPlant.stepDebit oConstXor 0 false)),
+            O := oConstXor,
+            hist :=
+              [{
+                  obsClass :=
+                    oConstXor.obs
+                      (xorPlant.next (false, false) (selectAction xsXor actsXor xorPlant.stepDebit oConstXor 0 false)),
+                  obsRes :=
+                    stepReserve 5
+                      (xorPlant.stepDraw (false, false)
+                          (selectAction xsXor actsXor xorPlant.stepDebit oConstXor 0 false) +
+                        ifaceZeroXor oConstXor)
+                      (xorPlant.renewal (false, false)
+                        (selectAction xsXor actsXor xorPlant.stepDebit oConstXor 0 false)),
+                  probeRead := none },
+                { obsClass := 0, obsRes := 5, probeRead := none }],
+            splitsTaken := 0 }).res =
+      5
