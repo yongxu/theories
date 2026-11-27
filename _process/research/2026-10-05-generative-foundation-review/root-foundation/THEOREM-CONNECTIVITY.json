@@ -1,7 +1,7 @@
 {
- "commit": "68084bfde1615c0eec50cf14033a16ccd1da6b51",
+ "commit": "b471e77806bbe7a5f637152a38c656b7978283bd",
  "sources_match_commit": true,
- "core_receipt_at_commit": "20261127T154024.071030Z",
+ "core_receipt_at_commit": "20261127T164001.970702Z",
  "lean": "Lean (version 4.30.0-rc2, arm64-apple-darwin24.6.0, commit 3dc1a088b6d2d8eafe25a7cd7ec7b58d731bd7cc, Release)",
  "tracked_modules": 452,
  "constants": 74818,
