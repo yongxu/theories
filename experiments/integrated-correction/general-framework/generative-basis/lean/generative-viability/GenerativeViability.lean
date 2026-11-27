@@ -1,8 +1,10 @@
 import GenerativeViability.Core
 import GenerativeViability.CognitiveFlow
+import GenerativeViability.LoveField
 import GenerativeViability.ContinuousFEPBridge
 import GenerativeViability.DynamicSubalgebraBoundary
 import GenerativeViability.CognitiveBridges
+import GenerativeViability.LoveFieldBridges
 
 /-!
 # Generative Viability (`GenerativeViability`)

@@ -1,0 +1,121 @@
+GenerativeViability.l2_stochastic_care_field_capacity_iff : ∀ (sAct pVuln dVuln pPred dPred : ℝ),
+  have netSurplus := (1 - pVuln - pPred) * sAct - (pVuln * dVuln + pPred * dPred);
+  netSurplus = sAct - (pVuln * (sAct + dVuln) + pPred * (sAct + dPred)) ∧
+    (0 ≤ netSurplus ↔ pVuln * (sAct + dVuln) + pPred * (sAct + dPred) ≤ sAct) ∧
+      (pPred = 0 → 0 < sAct + dVuln → (0 ≤ netSurplus ↔ pVuln ≤ sAct / (sAct + dVuln))) ∧
+        (0 < pPred → 0 < sAct + dPred → netSurplus < (1 - pVuln) * sAct - pVuln * dVuln) ∧
+          0 < (1 - 1 / 4 - 0) * 1 - (1 / 4 * 2 + 0 * 3) ∧
+            (1 - 1 / 4 - 1 / 10) * 1 - (1 / 4 * 2 + 1 / 10 * 3) < 0 ∧ (1 - 2 / 5 - 0) * 1 - (2 / 5 * 2 + 0 * 3) < 0
+@GenerativeViability.l2_assimilation_coarse_defect_vs_plural_refinement : ∀ {U Act : Type} (S : Finset U)
+  (q π lik : U → ℝ) (ifaceDraw : GenerativeViability.Partition U → ℕ) (O : GenerativeViability.Partition U) (a : Act)
+  (floorR resR : ℝ),
+  (∀ u ∈ S, 0 < π u) →
+    (∀ u ∈ S, 0 ≤ lik u) →
+      (∀ u ∈ S, lik u = 0 → q u = 0) →
+        (∀ u ∈ S, 0 ≤ q u) →
+          ∑ u ∈ S, q u = 1 →
+            (have loss := fun u x => -Real.log (lik u);
+              have p := fun u => π u * lik u;
+              have cO := ↑(ifaceDraw O);
+              GenerativeViability.l2Burden S q π loss ifaceDraw O a 1 = Becoming.FreeEnergy.freeEnergy S q p + cO ∧
+                (floorR + GenerativeViability.l2Burden S q π loss ifaceDraw O a 1 ≤ resR ↔
+                  Becoming.FreeEnergy.divergence S q (Becoming.FreeEnergy.posterior S p) ≤
+                    resR - floorR - cO + Real.log (∑ u ∈ S, p u))) ∧
+              (∀ (M : ObservationalFidelity.FinKernel (Fin 2) (Fin 2)) (α : ℝ),
+                  0 ≤ α →
+                    ∃ u,
+                      1 / 8 ≤
+                          ObservationalFidelity.rowDefect GenerativeViability.coarseProj32
+                            GenerativeViability.refinedMicroKernel M u ∧
+                        (1 - α) * (1 / 10) <
+                          ObservationalFidelity.rowDefect GenerativeViability.coarseProj32
+                            GenerativeViability.refinedMicroKernel M u) ∧
+                (∀ (u : Fin 3),
+                    ObservationalFidelity.rowDefect id GenerativeViability.refinedMicroKernel
+                        GenerativeViability.refinedMicroKernel u =
+                      0) ∧
+                  (∀ (w₀ : Bool),
+                      Becoming.Viability.Kernel
+                        (GenerativeViability.closedLoopProcess GenerativeViability.twoWorldPlant
+                          GenerativeViability.twoWorldXs GenerativeViability.twoWorldActs
+                          GenerativeViability.twoWorldIface [GenerativeViability.twoWorldProbe] false)
+                        (fun st => GenerativeViability.twoWorldPlant.floor ≤ st.res)
+                        (GenerativeViability.initClosedState GenerativeViability.twoWorldO₀ w₀ 6)) ∧
+                    GenerativeViability.GenuineLoveFieldLaw GenerativeViability.witnessLoveFieldParams
+@GenerativeViability.l3_intrusive_definition_disturbs_other_vs_commuting_care : ∀ {Rem : Type}
+  (A_probe : StarSubalgebra ℂ (Matrix (Fin 2) (Fin 2) ℂ)) (resp : Bool → Rem)
+  (states2 : List (QuantumOperatorLayer.DensityState (Fin 2)))
+  (remDebit2 : QuantumOperatorLayer.DensityState (Fin 2) → Rem → ℕ)
+  (compat2 : List (QuantumOperatorLayer.DensityState (Fin 2))),
+  QuantumOperatorLayer.plusState ∈ compat2 →
+    ∀ (scale : ℕ),
+      0 < scale →
+        (GenerativeViability.maxDisturbDraw QuantumOperatorLayer.pauliZProj
+                QuantumOperatorLayer.pauliZProj_isOrthoProjFamily QuantumOperatorLayer.pauliZ compat2 scale =
+              0 ∧
+            scale ≤
+                GenerativeViability.maxDisturbDraw QuantumOperatorLayer.pauliZProj
+                  QuantumOperatorLayer.pauliZProj_isOrthoProjFamily QuantumOperatorLayer.pauliX compat2 scale ∧
+              GenerativeViability.ExtLt
+                (GenerativeViability.projMeasTotalBurden A_probe QuantumOperatorLayer.pauliZProj
+                  QuantumOperatorLayer.pauliZProj_isOrthoProjFamily resp states2 remDebit2 QuantumOperatorLayer.pauliZ
+                  compat2 scale)
+                (GenerativeViability.projMeasTotalBurden A_probe QuantumOperatorLayer.pauliZProj
+                  QuantumOperatorLayer.pauliZProj_isOrthoProjFamily resp states2 remDebit2 QuantumOperatorLayer.pauliX
+                  compat2 scale)) ∧
+          let I := fun x => Unit;
+          let J := fun x => Bool;
+          have A₀ := QuantumOperatorLayer.localSubalgebra I J;
+          have B := QuantumOperatorLayer.drainWitnessOp I J () false true;
+          have A₁ := A₀ ⊔ StarAlgebra.adjoin ℂ {B};
+          have rhoP := QuantumOperatorLayer.drainWitnessState I J () ⋯;
+          have rhoM := GenerativeViability.drainMinusState I J () ⋯;
+          have stQ := [rhoP, rhoM];
+          have remQ := GenerativeViability.witnessRemDebit I J () false true 4;
+          let P₀ := QuantumOperatorLayer.centralProj I J;
+          have hP₀ := ⋯;
+          let P₁ := GenerativeViability.witnessProjFamily I J () false true;
+          have hP₁ := ⋯;
+          GenerativeViability.subalgebraHeadroom (↑A₀) stQ [false, true] remQ =
+              Becoming.EndogenousHeadroomDP.ExtNat.fin 4 ∧
+            GenerativeViability.subalgebraHeadroom (↑A₁) stQ [false, true] remQ =
+                Becoming.EndogenousHeadroomDP.ExtNat.fin 0 ∧
+              GenerativeViability.ExtLt
+                (GenerativeViability.projMeasTotalBurden A₁ P₁ hP₁ (fun b => !b) stQ remQ B stQ 1)
+                (GenerativeViability.projMeasTotalBurden A₀ P₀ hP₀ (fun x => false) stQ remQ B stQ 1)
+GenerativeViability.love_field_cross_layer_periodic_table : ∀ (A_probe : StarSubalgebra ℂ (Matrix (Fin 2) (Fin 2) ℂ)),
+  (GenerativeViability.GenuineLoveFieldLaw GenerativeViability.witnessLoveFieldParams ∧
+      (∀ (period give : ℕ), 0 < period → ¬(period * 2 ≤ give ∧ give ≤ period * 1)) ∧
+        GenerativeViability.strictNonDrainGate 4 2 5 2 2 0 = false ∧
+          GenerativeViability.careFieldGate 4 2 5 2 2 2 0 true = true ∧
+            GenerativeViability.careFieldGate 4 2 5 2 2 2 0 false = false) ∧
+    (GenerativeViability.fiberHeadroom GenerativeViability.xsXor GenerativeViability.actsXor
+            GenerativeViability.xorDebit
+            (GenerativeViability.prodOnt GenerativeViability.xorPartnerA GenerativeViability.xorPartnerA)
+            ((GenerativeViability.prodOnt GenerativeViability.xorPartnerA GenerativeViability.xorPartnerA).obs
+              (false, false)) =
+          Becoming.EndogenousHeadroomDP.ExtNat.fin 4 ∧
+        GenerativeViability.fiberHeadroom GenerativeViability.xsXor GenerativeViability.actsXor
+              GenerativeViability.xorDebit
+              (GenerativeViability.prodOnt GenerativeViability.xorPartnerA GenerativeViability.xorPartnerB)
+              ((GenerativeViability.prodOnt GenerativeViability.xorPartnerA GenerativeViability.xorPartnerB).obs
+                (false, false)) =
+            Becoming.EndogenousHeadroomDP.ExtNat.fin 0 ∧
+          Becoming.HandoffOptionEntry.safeTriplesCube 30 = 5456) ∧
+      ((0 < (1 - 1 / 4 - 0) * 1 - (1 / 4 * 2 + 0 * 3) ∧
+            (1 - 1 / 4 - 1 / 10) * 1 - (1 / 4 * 2 + 1 / 10 * 3) < 0 ∧ (1 - 2 / 5 - 0) * 1 - (2 / 5 * 2 + 0 * 3) < 0) ∧
+          (∀ (M : ObservationalFidelity.FinKernel (Fin 2) (Fin 2)) (α : ℝ),
+              0 ≤ α →
+                ∃ u,
+                  1 / 8 ≤
+                    ObservationalFidelity.rowDefect GenerativeViability.coarseProj32
+                      GenerativeViability.refinedMicroKernel M u) ∧
+            GenerativeViability.ExtLt
+              (GenerativeViability.projMeasTotalBurden A_probe QuantumOperatorLayer.pauliZProj
+                QuantumOperatorLayer.pauliZProj_isOrthoProjFamily (fun b => b) [QuantumOperatorLayer.plusState]
+                (fun x x_1 => 0) QuantumOperatorLayer.pauliZ [QuantumOperatorLayer.plusState] 1)
+              (GenerativeViability.projMeasTotalBurden A_probe QuantumOperatorLayer.pauliZProj
+                QuantumOperatorLayer.pauliZProj_isOrthoProjFamily (fun b => b) [QuantumOperatorLayer.plusState]
+                (fun x x_1 => 0) QuantumOperatorLayer.pauliX [QuantumOperatorLayer.plusState] 1)) ∧
+        ¬∀ (lp : GenerativeViability.LoveFieldWitnessParams),
+            GenerativeViability.GenuineLoveFieldLaw lp → ∀ (sig : Unit → ℕ → Unit → Prop), Becoming.Unrestricted sig

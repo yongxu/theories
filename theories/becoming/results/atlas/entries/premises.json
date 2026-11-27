@@ -36658,5 +36658,35 @@
     "seeded_from": [
       "Lean"
     ]
+  },
+  {
+    "id": "lf-two-sided-care-cone-and-symmetric-field-gate",
+    "name": {
+      "en": "positive viability floors, duty-cycle care cone (P * dB <= give <= P * sA), enabling autonomy (drawB <= soloRenewEnab), and collective surplus covering verified vulnerability (dBase + vulnCap <= Y)"
+    },
+    "statement": {
+      "en": "duty_cycle_care_cone_viable_and_rescues assumes 0 < period, drawA <= renewA, renewB <= drawB, initial headroom, and P * (drawB - renewB) <= give <= P * (renewA - drawA); possessive_vs_enabling_coupled_reserve_fiber_split assumes soloRenewPoss < drawB <= soloRenewEnab; symmetric_careFieldGate_admits_vulnerability_and_blocks_predation assumes floor <= R0, dBase + vulnCap <= Y, and careOutlay < mediatedReturn; l2_stochastic_care_field_capacity_iff assumes real-valued rates sAct, pVuln, dVuln, pPred, dPred."
+    },
+    "kind": "hypothesis of a law",
+    "lean": [
+      "GenerativeViability.duty_cycle_care_cone_viable_and_rescues",
+      "GenerativeViability.possessive_vs_enabling_coupled_reserve_fiber_split",
+      "GenerativeViability.assimilation_collapses_while_plurality_survives",
+      "GenerativeViability.indispensability_trap_vs_self_effacing_handoff",
+      "GenerativeViability.symmetric_careFieldGate_admits_vulnerability_and_blocks_predation",
+      "GenerativeViability.l2_stochastic_care_field_capacity_iff",
+      "GenerativeViability.love_field_cross_layer_periodic_table"
+    ],
+    "holds_in": [
+      "GenerativeViability.genuineLoveFieldLaw_inhabited"
+    ],
+    "fails_in": [
+      "GenerativeViability.martyrdom_overgiving_crashes_giver_and_dependent",
+      "GenerativeViability.unguarded_field_predator_drain_wall"
+    ],
+    "home": "theories/becoming/results/records/non-possessive-generative-coupling-and-love-field.md#conditions--条件",
+    "seeded_from": [
+      "Lean"
+    ]
   }
 ]

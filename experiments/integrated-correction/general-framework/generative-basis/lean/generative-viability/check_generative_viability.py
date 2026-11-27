@@ -3,12 +3,16 @@
 
 AI-written (Stage 2B, 27 November 2026) on branch `feat/generative-viability-core-20261127`.
 
-Compiles and audits all four modules of `GenerativeViability`:
+Compiles and audits all modules of `GenerativeViability`:
 - `GenerativeViability.Core` (`L1`: `Init` + frozen `Becoming.*`, zero Mathlib imports, strictly 0 axioms)
+- `GenerativeViability.CognitiveFlow` (`L1`: zero Mathlib imports, strictly 0 axioms)
+- `GenerativeViability.LoveField` (`L1`: zero Mathlib imports, strictly 0 axioms)
 - `GenerativeViability.ContinuousFEPBridge` (`L2`: Mathlib + `ObservationalFidelity` +
   `FreeEnergyReals` + `ExpectedFreeEnergyReals`, axioms within `{propext, Classical.choice, Quot.sound}`)
 - `GenerativeViability.DynamicSubalgebraBoundary` (`L3`: Mathlib + `QuantumOperatorLayer.*`,
   axioms within `{propext, Classical.choice, Quot.sound}`)
+- `GenerativeViability.CognitiveBridges` (`L2`/`L3` bridge leaf, axioms within `{propext, Classical.choice, Quot.sound}`)
+- `GenerativeViability.LoveFieldBridges` (`L2`/`L3` bridge leaf, axioms within `{propext, Classical.choice, Quot.sound}`)
 - `GenerativeViability` (root re-export)
 
 Strictly `-O`-safe (zero `assert` statements; all checks use runtime `require(...)`).
@@ -44,16 +48,20 @@ import check_becoming as core  # noqa: E402
 TARGET = "GenerativeViability"
 CORE_MODULE = "GenerativeViability.Core"
 COGNITIVE_CORE_MODULE = "GenerativeViability.CognitiveFlow"
+LOVE_FIELD_CORE_MODULE = "GenerativeViability.LoveField"
 L2_MODULE = "GenerativeViability.ContinuousFEPBridge"
 L3_MODULE = "GenerativeViability.DynamicSubalgebraBoundary"
 COGNITIVE_BRIDGE_MODULE = "GenerativeViability.CognitiveBridges"
-L1_ZERO_AXIOM_MODULES = {CORE_MODULE, COGNITIVE_CORE_MODULE}
+LOVE_FIELD_BRIDGE_MODULE = "GenerativeViability.LoveFieldBridges"
+L1_ZERO_AXIOM_MODULES = {CORE_MODULE, COGNITIVE_CORE_MODULE, LOVE_FIELD_CORE_MODULE}
 PACKAGE_MODULES = [
     CORE_MODULE,
     COGNITIVE_CORE_MODULE,
+    LOVE_FIELD_CORE_MODULE,
     L2_MODULE,
     L3_MODULE,
     COGNITIVE_BRIDGE_MODULE,
+    LOVE_FIELD_BRIDGE_MODULE,
     TARGET,
 ]
 QUANTUM_MODULES = [
@@ -741,9 +749,11 @@ def main(argv: list[str] | None = None) -> None:
         layer_map = {
             CORE_MODULE: "layer1-core",
             COGNITIVE_CORE_MODULE: "layer1-cognitive-flow",
+            LOVE_FIELD_CORE_MODULE: "layer1-love-field",
             L2_MODULE: "layer2-fep-bridge",
             L3_MODULE: "layer3-subalgebra-boundary",
             COGNITIVE_BRIDGE_MODULE: "layer2-3-cognitive-bridges",
+            LOVE_FIELD_BRIDGE_MODULE: "layer2-3-love-field-bridges",
             TARGET: "root-reexport",
         }
         env_audit_out = outputs["env_audit"]

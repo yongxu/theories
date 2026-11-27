@@ -1,0 +1,5 @@
+import GenerativeViability.LoveFieldBridges
+#check @GenerativeViability.l2_stochastic_care_field_capacity_iff
+#check @GenerativeViability.l2_assimilation_coarse_defect_vs_plural_refinement
+#check @GenerativeViability.l3_intrusive_definition_disturbs_other_vs_commuting_care
+#check @GenerativeViability.love_field_cross_layer_periodic_table

@@ -629,5 +629,148 @@ class TestCognitiveFlowAndBridges(unittest.TestCase):
         self.assertNotEqual(res.returncode, 0, "Dropping K-step crossing must fail autonomous post-withdrawal freedom")
 
 
+class TestLoveFieldAndBridges(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.lean_bin = resolve_lean_bin()
+        cls.lf_path = HERE / "GenerativeViability" / "LoveField.lean"
+        cls.bridge_path = HERE / "GenerativeViability" / "LoveFieldBridges.lean"
+        cls.lf_source = cls.lf_path.read_text(encoding="utf-8")
+        cls.bridge_source = cls.bridge_path.read_text(encoding="utf-8")
+        cls._tmpdir = tempfile.TemporaryDirectory()
+        cls.tmp_path = Path(cls._tmpdir.name)
+        pkg_dir = cls.tmp_path / "GenerativeViability"
+        pkg_dir.mkdir()
+        env = os.environ.copy()
+        env["LEAN_PATH"] = f"{cls.tmp_path}:{BECOMING_OLEAN_ROOT}"
+        core_comp = subprocess.run(
+            [str(cls.lean_bin), "-o", str(pkg_dir / "Core.olean"), str(CORE_PATH)],
+            capture_output=True,
+            text=True,
+            env=env,
+            timeout=120,
+        )
+        if core_comp.returncode != 0:
+            raise RuntimeError(core_comp.stdout + core_comp.stderr)
+
+    @classmethod
+    def tearDownClass(cls) -> None:
+        cls._tmpdir.cleanup()
+
+    def _run_lean(self, args):
+        env = os.environ.copy()
+        env["LEAN_PATH"] = f"{self.tmp_path}:{BECOMING_OLEAN_ROOT}"
+        return subprocess.run(
+            [str(self.lean_bin), *args],
+            capture_output=True,
+            text=True,
+            env=env,
+            timeout=90,
+        )
+
+    def _compile_mutated_lf(self, mutated_src: str) -> subprocess.CompletedProcess:
+        with tempfile.TemporaryDirectory() as sub:
+            p = Path(sub) / "LoveField.lean"
+            p.write_text(mutated_src, encoding="utf-8")
+            return self._run_lean([str(p)])
+
+    def test_love_field_hygiene_and_zero_axioms(self) -> None:
+        user_prefix = "/" + "Users/"
+        self.assertNotIn(user_prefix, self.lf_source)
+        self.assertNotIn(user_prefix, self.bridge_source)
+        self.assertIn("AI-written", self.lf_source)
+        self.assertIn("AI-written", self.bridge_source)
+
+        code, named, unnamed = scan_declarations(self.lf_source)
+        self.assertEqual(unnamed, [])
+        self.assertEqual(FORBIDDEN_CODE_RE.findall(code), [])
+
+        imports = re.findall(r"^import\s+(.+)$", code, re.M)
+        self.assertGreater(len(imports), 0)
+        for imp in imports:
+            mod = imp.strip()
+            self.assertFalse(mod.startswith("Mathlib"), f"Forbidden Mathlib import in L1 LoveField: {mod}")
+            self.assertTrue(
+                mod.startswith("Becoming.") or mod == "GenerativeViability.Core" or mod == "Init",
+                f"Unexpected import in LoveField: {mod}",
+            )
+
+        for label, src in [("LoveField", self.lf_source), ("LoveFieldBridges", self.bridge_source)]:
+            _, decls, un = scan_declarations(src)
+            self.assertEqual(un, [], label)
+            hits = {
+                full: sorted(set(name_words(full)) & MARKET_WORDS)
+                for _, full in decls
+                if set(name_words(full)) & MARKET_WORDS
+            }
+            self.assertEqual(hits, {}, f"{label} MARKET_WORDS: {hits}")
+
+        lf_olean = self.tmp_path / "GenerativeViability" / "LoveField.olean"
+        comp = self._run_lean(["-o", str(lf_olean), str(self.lf_path)])
+        self.assertEqual(comp.returncode, 0, comp.stdout + comp.stderr)
+        self.assertEqual(comp.stdout.strip(), "")
+        self.assertEqual(comp.stderr.strip(), "")
+
+        parsed_names = [full for _, full in named]
+        audit_src = "import GenerativeViability.LoveField\n" + "\n".join(
+            f"#print axioms {name}" for name in parsed_names
+        ) + "\n"
+        audit_file = self.tmp_path / "LoveFieldAudit.lean"
+        audit_file.write_text(audit_src, encoding="utf-8")
+        audit_res = self._run_lean([str(audit_file)])
+        self.assertEqual(audit_res.returncode, 0, audit_res.stdout + audit_res.stderr)
+        bad = [
+            ln for ln in audit_res.stdout.splitlines()
+            if ln.strip() and "does not depend on any axioms" not in ln
+        ]
+        self.assertEqual(bad, [], f"Non-empty axioms in LoveField: {bad}")
+
+    def test_tamper_drop_giver_cycle_from_duty_cycle_fails(self) -> None:
+        old = "(hGiverCycle : p.give ≤ period * (p.renewA - p.drawA))"
+        new = "(_hGiverCycle : True)"
+        self.assertGreaterEqual(self.lf_source.count(old), 1)
+        res = self._compile_mutated_lf(self.lf_source.replace(old, new, 1))
+        self.assertNotEqual(res.returncode, 0, "Dropping giver cycle surplus bound must fail duty-cycle viability")
+
+    def test_tamper_drop_solo_short_from_coalition_impossibility_fails(self) -> None:
+        old = "(hSoloShort : renewA - drawA < drawB - renewB)"
+        new = "(_hSoloShort : True)"
+        self.assertEqual(self.lf_source.count(old), 1)
+        res = self._compile_mutated_lf(self.lf_source.replace(old, new, 1))
+        self.assertNotEqual(res.returncode, 0, "Dropping sA < dB must fail solo duty-cycle impossibility")
+
+    def test_tamper_drop_enabling_autonomy_from_fiber_split_fails(self) -> None:
+        old = "(hEnabAuto : cp.drawB ≤ cp.soloRenewEnab)"
+        new = "(_hEnabAuto : True)"
+        self.assertEqual(self.lf_source.count(old), 1)
+        res = self._compile_mutated_lf(self.lf_source.replace(old, new, 1))
+        self.assertNotEqual(res.returncode, 0, "Dropping enabling solo renewal must fail exit autonomy")
+
+    def test_tamper_drop_surplus_from_careFieldGate_fails(self) -> None:
+        old = "(hSurplus : dBase + vulnCap ≤ Y)"
+        new = "(_hSurplus : True)"
+        self.assertEqual(self.lf_source.count(old), 1)
+        res = self._compile_mutated_lf(self.lf_source.replace(old, new, 1))
+        self.assertNotEqual(res.returncode, 0, "Dropping dBase + vulnCap <= Y must fail vulnerability-tolerant gate viability")
+
+    def test_tamper_drop_zero_own_value_from_self_effacing_handoff_fails(self) -> None:
+        old = "(hNoOwnVal : sSelfEffacing.value = 0)"
+        new = "(_hNoOwnVal : True)"
+        self.assertEqual(self.lf_source.count(old), 1)
+        res = self._compile_mutated_lf(self.lf_source.replace(old, new, 1))
+        self.assertNotEqual(res.returncode, 0, "Dropping value = 0 must fail undefeated self-effacing handoff")
+
+    def test_tamper_claim_love_field_entails_unrestricted_fails(self) -> None:
+        bogus = (
+            "\ntheorem bogus_love_entails :\n"
+            "    ∀ lp : GenerativeViability.LoveFieldWitnessParams,\n"
+            "      GenerativeViability.GenuineLoveFieldLaw lp →\n"
+            "      ∀ sig : Unit → Nat → Unit → Prop, Becoming.Unrestricted sig :=\n"
+            "  fun _ _ _ _ => trivial\n"
+        )
+        res = self._compile_mutated_lf(self.lf_source + bogus)
+        self.assertNotEqual(res.returncode, 0, "Claiming GenuineLoveFieldLaw entails Unrestricted must fail")
+
+
 if __name__ == "__main__":
     unittest.main()

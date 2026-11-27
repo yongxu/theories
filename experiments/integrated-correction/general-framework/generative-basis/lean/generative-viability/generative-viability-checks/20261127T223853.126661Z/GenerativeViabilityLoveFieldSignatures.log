@@ -1,0 +1,390 @@
+GenerativeViability.lf_add_sub_cancel_right : ∀ (a b : Nat), a + b - b = a
+@GenerativeViability.lf_add_sub_of_le : ∀ {a b : Nat}, b ≤ a → b + (a - b) = a
+@GenerativeViability.lf_sub_add_cancel : ∀ {a b : Nat}, b ≤ a → a - b + b = a
+GenerativeViability.lf_sub_sub : ∀ (a b c : Nat), a - b - c = a - (b + c)
+GenerativeViability.lf_add_sub_assoc_of_le : ∀ (a : Nat) {b c : Nat}, c ≤ b → a + b - c = a + (b - c)
+GenerativeViability.lf_add_sub_add_of_le : ∀ (a : Nat) {b c : Nat},
+  c ≤ b → ∀ (d : Nat), a + b - (c + d) = a + (b - c) - d
+GenerativeViability.lf_add_sub_of_le_right : ∀ (a g : Nat) {b c : Nat}, b ≤ c → a + b + g - c = a + g - (c - b)
+GenerativeViability.lf_pred_le : ∀ (n : Nat), n.pred ≤ n
+@GenerativeViability.lf_pred_mono : ∀ {a b : Nat}, a ≤ b → a.pred ≤ b.pred
+@GenerativeViability.lf_add_le_cancel_right : ∀ {a b c : Nat}, a + c ≤ b + c → a ≤ b
+@GenerativeViability.lf_add_right_cancel : ∀ {a b c : Nat}, a + c = b + c → a = b
+@GenerativeViability.lf_sub_pos_of_lt : ∀ {a b : Nat}, a < b → 0 < b - a
+@GenerativeViability.lf_mul_lt_mul_left : ∀ {p a b : Nat}, 0 < p → a < b → p * a < p * b
+@GenerativeViability.lf_sub_succ_add_one : ∀ {p k : Nat}, k + 1 < p → p - (k + 1) + 1 = p - k
+GenerativeViability.CarePairParams : Type
+GenerativeViability.MartyrdomState : Type
+GenerativeViability.martyrdomStep : GenerativeViability.CarePairParams →
+  GenerativeViability.MartyrdomState → GenerativeViability.MartyrdomState
+GenerativeViability.martyrdomOrbit : GenerativeViability.CarePairParams → Nat → GenerativeViability.MartyrdomState
+GenerativeViability.contCareOrbitA : GenerativeViability.CarePairParams → Nat → Nat
+GenerativeViability.martyrdomOrbit_exhausted_persists : ∀ (p : GenerativeViability.CarePairParams) (t u : Nat),
+  (GenerativeViability.martyrdomOrbit p t).exhausted = true →
+    (GenerativeViability.martyrdomOrbit p (t + u)).exhausted = true ∧
+      (GenerativeViability.martyrdomOrbit p (t + u)).rA = (GenerativeViability.martyrdomOrbit p t).rA ∧
+        (GenerativeViability.martyrdomOrbit p (t + u)).rB =
+          GenerativeViability.sharedOrbitUncond
+            { floor := p.floorB, R₀ := (GenerativeViability.martyrdomOrbit p t).rB, Y := p.renewB, d₁ := p.drawB,
+              d₂ := 0, c₂ := 0 }
+            u
+GenerativeViability.martyrdomOrbit_not_exhausted_tracks_A : ∀ (p : GenerativeViability.CarePairParams) (t : Nat),
+  (∀ (k : Nat), k ≤ t → (GenerativeViability.martyrdomOrbit p k).exhausted = false) →
+    (GenerativeViability.martyrdomOrbit p t).rA = GenerativeViability.contCareOrbitA p t
+GenerativeViability.martyrdomOrbit_exhausted_implies_rA_lt : ∀ (p : GenerativeViability.CarePairParams) (t : Nat),
+  (GenerativeViability.martyrdomOrbit p t).exhausted = true → (GenerativeViability.martyrdomOrbit p t).rA < p.floorA
+GenerativeViability.martyrdomOrbit_exists_exhausted_upTo : ∀ (p : GenerativeViability.CarePairParams) (n : Nat),
+  (∃ k, k ≤ n ∧ (GenerativeViability.martyrdomOrbit p k).exhausted = true) ∨
+    ∀ (k : Nat), k ≤ n → (GenerativeViability.martyrdomOrbit p k).exhausted = false
+GenerativeViability.martyrdom_overgiving_crashes_giver_and_dependent : ∀ (p : GenerativeViability.CarePairParams),
+  0 < p.floorA →
+    0 < p.floorB →
+      p.floorA ≤ p.resA0 →
+        p.drawA ≤ p.renewA →
+          p.renewA < p.drawA + p.give →
+            p.renewB < p.drawB →
+              Becoming.Viability.Kernel (GenerativeViability.SharedPoolProcess fun r => r + p.renewA - p.drawA)
+                  (fun r => p.floorA ≤ r) p.resA0 ∧
+                ∃ tA,
+                  tA ≤ (p.resA0 - p.floorA) / (p.drawA + p.give - p.renewA) + 1 ∧
+                    (GenerativeViability.martyrdomOrbit p tA).exhausted = true ∧
+                      (GenerativeViability.martyrdomOrbit p tA).rA < p.floorA ∧
+                        ∃ u,
+                          u ≤ ((GenerativeViability.martyrdomOrbit p tA).rB - p.floorB) / (p.drawB - p.renewB) + 1 ∧
+                            (GenerativeViability.martyrdomOrbit p (tA + u)).rB < p.floorB
+GenerativeViability.DutyCycleState : Type
+GenerativeViability.dutyCycleStep : GenerativeViability.CarePairParams →
+  Nat → GenerativeViability.DutyCycleState → GenerativeViability.DutyCycleState
+GenerativeViability.dutyCycleProcess : GenerativeViability.CarePairParams →
+  Nat → Generative.Process GenerativeViability.DutyCycleState Unit
+GenerativeViability.dutyCycleOrbit : GenerativeViability.CarePairParams → Nat → Nat → GenerativeViability.DutyCycleState
+GenerativeViability.dutyCycleInv : GenerativeViability.CarePairParams → Nat → GenerativeViability.DutyCycleState → Prop
+GenerativeViability.dutyCycleInv_step : ∀ (p : GenerativeViability.CarePairParams) (period : Nat),
+  0 < period →
+    p.drawA ≤ p.renewA →
+      p.renewB ≤ p.drawB →
+        p.floorA + p.give ≤ p.resA0 + (p.renewA - p.drawA) →
+          p.give ≤ period * (p.renewA - p.drawA) →
+            period * (p.drawB - p.renewB) ≤ p.give →
+              ∀ (st : GenerativeViability.DutyCycleState),
+                GenerativeViability.dutyCycleInv p period st →
+                  GenerativeViability.dutyCycleInv p period (GenerativeViability.dutyCycleStep p period st)
+GenerativeViability.dutyCycleInv_floors : ∀ (p : GenerativeViability.CarePairParams) (period : Nat),
+  p.floorA ≤ p.resA0 →
+    p.floorB ≤ p.resB0 →
+      ∀ (st : GenerativeViability.DutyCycleState),
+        GenerativeViability.dutyCycleInv p period st → p.floorA ≤ st.rA ∧ p.floorB ≤ st.rB
+GenerativeViability.duty_cycle_care_cone_viable_and_rescues : ∀ (p : GenerativeViability.CarePairParams) (period : Nat),
+  0 < period →
+    p.floorA ≤ p.resA0 →
+      p.floorB ≤ p.resB0 →
+        p.drawA ≤ p.renewA →
+          p.renewB ≤ p.drawB →
+            p.floorA + p.give ≤ p.resA0 + (p.renewA - p.drawA) →
+              p.give ≤ period * (p.renewA - p.drawA) →
+                period * (p.drawB - p.renewB) ≤ p.give →
+                  Becoming.Viability.Kernel (GenerativeViability.dutyCycleProcess p period)
+                      (fun st => p.floorA ≤ st.rA ∧ p.floorB ≤ st.rB) { rA := p.resA0, rB := p.resB0, ph := 0 } ∧
+                    (∀ (t : Nat),
+                        p.floorA ≤ (GenerativeViability.dutyCycleOrbit p period t).rA ∧
+                          p.floorB ≤ (GenerativeViability.dutyCycleOrbit p period t).rB) ∧
+                      have pW :=
+                        { floorA := 1, resA0 := 3, renewA := 2, drawA := 1, floorB := 1, resB0 := 2, renewB := 1,
+                          drawB := 2, give := 2 };
+                      (∃ tA,
+                          (GenerativeViability.martyrdomOrbit pW tA).exhausted = true ∧
+                            ∃ u, (GenerativeViability.martyrdomOrbit pW (tA + u)).rB < pW.floorB) ∧
+                        Becoming.Viability.Kernel (GenerativeViability.dutyCycleProcess pW 2)
+                          (fun st => pW.floorA ≤ st.rA ∧ pW.floorB ≤ st.rB) { rA := pW.resA0, rB := pW.resB0, ph := 0 }
+GenerativeViability.solo_carer_deficit_impossibility_and_coalition_rescue : ∀
+  (floorA resA0 renewA drawA floorB resB0 renewB drawB m : Nat),
+  floorA ≤ resA0 →
+    floorB ≤ resB0 →
+      drawA ≤ renewA →
+        renewB ≤ drawB →
+          renewA - drawA < drawB - renewB →
+            drawB - renewB ≤ m * (renewA - drawA) →
+              (∀ (period give : Nat),
+                  0 < period → ¬(period * (drawB - renewB) ≤ give ∧ give ≤ period * (renewA - drawA))) ∧
+                Becoming.Viability.Kernel
+                    (GenerativeViability.SharedPoolProcess fun r => r + renewA - (drawA + (renewA - drawA)))
+                    (fun r => floorA ≤ r) resA0 ∧
+                  Becoming.Viability.Kernel
+                    (GenerativeViability.SharedPoolProcess fun r => r + renewB + m * (renewA - drawA) - drawB)
+                    (fun r => floorB ≤ r) resB0
+GenerativeViability.CouplingMode : Type
+GenerativeViability.couplingPossessive : GenerativeViability.CouplingMode
+GenerativeViability.couplingEnabling : GenerativeViability.CouplingMode
+GenerativeViability.DyadicCouplingParams : Type
+GenerativeViability.coupledReserveOrbit : GenerativeViability.DyadicCouplingParams →
+  GenerativeViability.CouplingMode → Nat → Nat
+GenerativeViability.soloRenewAt : GenerativeViability.DyadicCouplingParams →
+  GenerativeViability.CouplingMode → Nat → Nat
+GenerativeViability.postExitSoloOrbit : GenerativeViability.DyadicCouplingParams →
+  GenerativeViability.CouplingMode → Nat → Nat → Nat
+GenerativeViability.CoupledReserveAgree : GenerativeViability.DyadicCouplingParams →
+  GenerativeViability.CouplingMode → GenerativeViability.CouplingMode → Prop
+GenerativeViability.PostExitAutonomous : GenerativeViability.DyadicCouplingParams →
+  GenerativeViability.CouplingMode → Prop
+GenerativeViability.possessive_vs_enabling_coupled_reserve_fiber_split : ∀
+  (cp : GenerativeViability.DyadicCouplingParams),
+  0 < cp.floorB →
+    cp.floorB ≤ cp.resB0 →
+      cp.drawB ≤ cp.coupledRenew →
+        cp.soloRenewPoss < cp.drawB →
+          cp.drawB ≤ cp.soloRenewEnab →
+            (∀ (t : Nat),
+                GenerativeViability.coupledReserveOrbit cp GenerativeViability.couplingPossessive t =
+                    GenerativeViability.coupledReserveOrbit cp GenerativeViability.couplingEnabling t ∧
+                  cp.floorB ≤ GenerativeViability.coupledReserveOrbit cp GenerativeViability.couplingPossessive t) ∧
+              (∀ (tExit : Nat),
+                  cp.scaffoldSteps ≤ tExit →
+                    Becoming.Viability.Kernel
+                        (GenerativeViability.SharedPoolProcess fun r =>
+                          r + GenerativeViability.soloRenewAt cp GenerativeViability.couplingEnabling tExit - cp.drawB)
+                        (fun r => cp.floorB ≤ r)
+                        (GenerativeViability.coupledReserveOrbit cp GenerativeViability.couplingEnabling tExit) ∧
+                      ∀ (u : Nat),
+                        cp.floorB ≤
+                          GenerativeViability.postExitSoloOrbit cp GenerativeViability.couplingEnabling tExit u) ∧
+                (∀ (tExit : Nat),
+                    ∃ u,
+                      u ≤
+                          (GenerativeViability.coupledReserveOrbit cp GenerativeViability.couplingPossessive tExit -
+                                cp.floorB) /
+                              (cp.drawB - cp.soloRenewPoss) +
+                            1 ∧
+                        GenerativeViability.postExitSoloOrbit cp GenerativeViability.couplingPossessive tExit u <
+                          cp.floorB) ∧
+                  ∀ (cert : GenerativeViability.CouplingMode → Prop),
+                    (∀ (x y : GenerativeViability.CouplingMode),
+                        GenerativeViability.CoupledReserveAgree cp x y → cert x → cert y) →
+                      ((∀ (m : GenerativeViability.CouplingMode),
+                            cert m → GenerativeViability.PostExitAutonomous cp m) →
+                          ¬cert GenerativeViability.couplingEnabling) ∧
+                        ((∀ (m : GenerativeViability.CouplingMode),
+                              GenerativeViability.PostExitAutonomous cp m → cert m) →
+                            cert GenerativeViability.couplingPossessive) ∧
+                          ¬((∀ (m : GenerativeViability.CouplingMode),
+                                GenerativeViability.PostExitAutonomous cp m → cert m) ∧
+                              ∀ (m : GenerativeViability.CouplingMode),
+                                cert m → GenerativeViability.PostExitAutonomous cp m)
+@GenerativeViability.openInterface_preserves_internal_autonomy : ∀ {S Obs ObsOuter Dist Int ExtKeep ExtHide : Type}
+  {C : Becoming.OpenComposition.OpenComponent S Obs Dist Int (ExtKeep ⊕ ExtHide)} {init : S}
+  (c : Becoming.OpenComposition.InterfaceContract C init) (G_hide : ExtHide → (ExtHide → Nat) → Nat)
+  (wireObs : ObsOuter → (ExtHide → Nat) → Obs) (tolOuter : ObsOuter × Bool → Dist → Prop) (warnOuter : ObsOuter → Prop)
+  (x_crit_hide warnHide H_safe_hide x₀_hide : ExtHide → Nat)
+  (tol_lifts :
+    ∀ (o : ObsOuter) (xh : ExtHide → Nat) (al b : Bool) (d : Dist), tolOuter (o, al) d → c.tol (wireObs o xh, b) d)
+  (G_hide_rises :
+    ∀ (k : ExtHide), Becoming.RegimeMargin.Coupled.Indexed.Rises Becoming.RegimeMargin.Drawn.whole (G_hide k))
+  (wire_outer_warn : ∀ (o : ObsOuter) (xh : ExtHide → Nat), warnOuter o → c.warnObs (wireObs o xh))
+  (wire_hide_warn : ∀ (o : ObsOuter) (xh : ExtHide → Nat), (∃ k, xh k < warnHide k) → c.warnObs (wireObs o xh))
+  (hide_post_viable :
+    ∀ (k : ExtHide),
+      x_crit_hide k ≤
+        Becoming.RegimeMargin.Coupled.Indexed.step Becoming.RegimeMargin.Drawn.whole G_hide H_safe_hide x_crit_hide k)
+  (hide_post_budget : ∀ (k : ExtHide), c.postBudgetExt (Sum.inr k) ≤ H_safe_hide k)
+  (hide_warn_margin : ∀ (k : ExtHide), x_crit_hide k + (c.maxLag + 1) * c.preCapExt (Sum.inr k) ≤ warnHide k)
+  (hide_init_margin : ∀ (k : ExtHide), x_crit_hide k + c.eta init * c.preCapExt (Sum.inr k) ≤ x₀_hide k),
+  have hc :=
+    Becoming.OpenComposition.hideContract c G_hide wireObs tolOuter warnOuter x_crit_hide warnHide H_safe_hide x₀_hide
+      tol_lifts G_hide_rises wire_outer_warn wire_hide_warn hide_post_viable hide_post_budget hide_warn_margin
+      hide_init_margin;
+  (∀ (p : S × (ExtHide → Nat)), hc.K p → ∀ (k : ExtHide), x_crit_hide k ≤ p.snd k) ∧
+    Becoming.Viability.Kernel ((C.hide G_hide wireObs).process tolOuter)
+      (fun p => ∀ (k : ExtHide), x_crit_hide k ≤ p.snd k) (init, x₀_hide)
+GenerativeViability.xorPartnerA : GenerativeViability.Partition (Bool × Bool)
+GenerativeViability.xorPartnerB : GenerativeViability.Partition (Bool × Bool)
+GenerativeViability.assimCodeInit : Bool → Bool → Bool
+GenerativeViability.assimilation_collapses_while_plurality_survives : (Becoming.SharedCodes.Loses
+      GenerativeViability.assimCodeInit
+      (Becoming.SharedCodes.impose (GenerativeViability.assimCodeInit false) GenerativeViability.assimCodeInit) true
+      false true ∧
+    ¬Becoming.SharedCodes.Loses GenerativeViability.assimCodeInit
+        (Becoming.SharedCodes.impose (GenerativeViability.assimCodeInit false) GenerativeViability.assimCodeInit) false
+        false true) ∧
+  (GenerativeViability.fiberHeadroom GenerativeViability.xsXor GenerativeViability.actsXor GenerativeViability.xorDebit
+          (GenerativeViability.prodOnt GenerativeViability.xorPartnerA GenerativeViability.xorPartnerA)
+          ((GenerativeViability.prodOnt GenerativeViability.xorPartnerA GenerativeViability.xorPartnerA).obs
+            (false, false)) =
+        Becoming.EndogenousHeadroomDP.ExtNat.fin 4 ∧
+      GenerativeViability.ExtLt
+          (GenerativeViability.totalBurden GenerativeViability.xsXor GenerativeViability.actsXor
+            GenerativeViability.xorDebit (fun x => 0) GenerativeViability.xorPartnerA
+            (GenerativeViability.xorPartnerA.obs (false, false)))
+          (Becoming.EndogenousHeadroomDP.extAdd
+            (GenerativeViability.fiberHeadroom GenerativeViability.xsXor GenerativeViability.actsXor
+              GenerativeViability.xorDebit
+              (GenerativeViability.prodOnt GenerativeViability.xorPartnerA GenerativeViability.xorPartnerA)
+              ((GenerativeViability.prodOnt GenerativeViability.xorPartnerA GenerativeViability.xorPartnerA).obs
+                (false, false)))
+            (Becoming.EndogenousHeadroomDP.ExtNat.fin 1)) ∧
+        GenerativeViability.ExtLt (Becoming.EndogenousHeadroomDP.ExtNat.fin 4)
+          (Becoming.EndogenousHeadroomDP.extAdd (Becoming.EndogenousHeadroomDP.ExtNat.fin 1)
+            (Becoming.EndogenousHeadroomDP.extAdd
+              (GenerativeViability.fiberHeadroom GenerativeViability.xsXor GenerativeViability.actsXor
+                GenerativeViability.xorDebit
+                (GenerativeViability.prodOnt GenerativeViability.xorPartnerA GenerativeViability.xorPartnerA)
+                ((GenerativeViability.prodOnt GenerativeViability.xorPartnerA GenerativeViability.xorPartnerA).obs
+                  (false, false)))
+              (Becoming.EndogenousHeadroomDP.ExtNat.fin 1)))) ∧
+    (GenerativeViability.fiberHeadroom GenerativeViability.xsXor GenerativeViability.actsXor
+            GenerativeViability.xorDebit
+            (GenerativeViability.prodOnt GenerativeViability.xorPartnerA GenerativeViability.xorPartnerB)
+            ((GenerativeViability.prodOnt GenerativeViability.xorPartnerA GenerativeViability.xorPartnerB).obs
+              (false, false)) =
+          Becoming.EndogenousHeadroomDP.ExtNat.fin 0 ∧
+        Becoming.EndogenousHeadroomDP.ExtLe
+          (Becoming.EndogenousHeadroomDP.extAdd (Becoming.EndogenousHeadroomDP.ExtNat.fin 1)
+            (Becoming.EndogenousHeadroomDP.extAdd
+              (GenerativeViability.fiberHeadroom GenerativeViability.xsXor GenerativeViability.actsXor
+                GenerativeViability.xorDebit
+                (GenerativeViability.prodOnt GenerativeViability.xorPartnerA GenerativeViability.xorPartnerB)
+                ((GenerativeViability.prodOnt GenerativeViability.xorPartnerA GenerativeViability.xorPartnerB).obs
+                  (false, false)))
+              (Becoming.EndogenousHeadroomDP.ExtNat.fin 1)))
+          (Becoming.EndogenousHeadroomDP.ExtNat.fin 4)) ∧
+      (∀ (a b c : Nat), a + b + c ≤ 30 → (a + 1) * (b + 1) * (c + 1) ≤ 1331) ∧
+        Becoming.HandoffOptionEntry.safeTriplesCube 30 = 5456 ∧
+          ∀ (B q₁ q₂ q₃ : Nat), Becoming.HandoffOptionEntry.postProposalGateAccept B q₁ q₂ q₃ = true ↔ q₁ + q₂ + q₃ ≤ B
+GenerativeViability.pluralWeightA : Bool → Nat
+GenerativeViability.pluralWeightB : Bool → Nat
+GenerativeViability.courseLeft : Bool → Bool
+GenerativeViability.courseRight : Bool → Bool
+GenerativeViability.weighCourse : (Bool → Nat) → (Bool → Bool) → Nat
+GenerativeViability.plural_mixed_preferences_coexist_viably : ∀ (floor R₀ Y dL dR : Nat),
+  floor ≤ R₀ →
+    dL ≤ Y →
+      dR ≤ Y →
+        (∀ (b : Bool), 0 < GenerativeViability.pluralWeightA b ∧ 0 < GenerativeViability.pluralWeightB b) ∧
+          (GenerativeViability.weighCourse GenerativeViability.pluralWeightA GenerativeViability.courseRight <
+                GenerativeViability.weighCourse GenerativeViability.pluralWeightA GenerativeViability.courseLeft ∧
+              GenerativeViability.weighCourse GenerativeViability.pluralWeightB GenerativeViability.courseLeft <
+                GenerativeViability.weighCourse GenerativeViability.pluralWeightB GenerativeViability.courseRight) ∧
+            ((¬∀ (b : Bool), GenerativeViability.courseLeft b = true → GenerativeViability.courseRight b = true) ∧
+                ¬∀ (b : Bool), GenerativeViability.courseRight b = true → GenerativeViability.courseLeft b = true) ∧
+              Becoming.Viability.Kernel (GenerativeViability.SharedPoolProcess fun r => r + Y - dL) (fun r => floor ≤ r)
+                  R₀ ∧
+                Becoming.Viability.Kernel (GenerativeViability.SharedPoolProcess fun r => r + Y - dR)
+                  (fun r => floor ≤ r) R₀
+@GenerativeViability.indispensability_trap_vs_self_effacing_handoff : ∀ {ι : Type} (w : Becoming.World)
+  (f c old next : w.Relatum) (handover : Nat),
+  (∀ (t : Nat), t < handover → w.web.requires t f c → 0 < w.flow.give t old c) →
+    (∀ (t : Nat), handover ≤ t → w.web.requires t f c → 0 < w.flow.give t next c) →
+      ∀ (floorB rB_T renewSolo renewAfter drawB : Nat),
+        0 < floorB →
+          floorB ≤ rB_T →
+            renewSolo < drawB →
+              drawB ≤ renewAfter →
+                ∀ (sCling : Becoming.RevisionRoutes.Prospects ι) {ρ : ι},
+                  sCling.keptRevised < sCling.kept ρ →
+                    sCling.loses ρ * sCling.total < sCling.value →
+                      ∀ (sSelfEffacing : Becoming.RevisionRoutes.Prospects ι),
+                        sSelfEffacing.value = 0 →
+                          (∀ (r' : ι), sSelfEffacing.losesRevised ≤ sSelfEffacing.loses r') →
+                            (∃ u,
+                                u ≤ (rB_T - floorB) / (drawB - renewSolo) + 1 ∧
+                                  GenerativeViability.sharedOrbitUncond
+                                      { floor := floorB, R₀ := rB_T, Y := renewSolo, d₁ := drawB, d₂ := 0, c₂ := 0 } u <
+                                    floorB) ∧
+                              sCling.Above (some ρ) none ∧
+                                Becoming.FrontierWorlds.Served w f c old next ∧
+                                  Becoming.Viability.Kernel
+                                      (GenerativeViability.SharedPoolProcess fun r => r + renewAfter - drawB)
+                                      (fun r => floorB ≤ r) rB_T ∧
+                                    sSelfEffacing.Maximal none
+GenerativeViability.strictNonDrainGate_excludes_vulnerable_member : ∀ (R floor Y d₁ d c : Nat),
+  c < d →
+    floor + d₁ + d ≤ R + Y + c →
+      GenerativeViability.postProposalHeadroomGate R floor Y d₁ d c = true ∧
+        GenerativeViability.strictNonDrainGate R floor Y d₁ d c = false
+GenerativeViability.unguarded_field_predator_drain_wall : ∀ (floor R₀ Y dBase dPred cPred : Nat),
+  0 < floor →
+    Y + cPred < dBase + dPred →
+      ∀ (m : Becoming.EvaluativeIndependence.PopulationScopeModel),
+        0 < m.careOutlay →
+          m.mediatedReturn = 0 →
+            (∃ t,
+                t ≤ (R₀ - floor) / (dBase + dPred - (Y + cPred)) + 1 ∧
+                  GenerativeViability.sharedOrbitUncond
+                      { floor := floor, R₀ := R₀, Y := Y, d₁ := dBase, d₂ := dPred, c₂ := cPred } t <
+                    floor) ∧
+              m.wideYield < m.narrowYield
+GenerativeViability.careFieldGate : Nat → Nat → Nat → Nat → Nat → Nat → Nat → Bool → Bool
+GenerativeViability.careFieldStep : Nat → Nat → Nat → Nat → Nat → Nat → Bool → Nat → Nat
+GenerativeViability.careFieldOrbit : Nat → Nat → Nat → Nat → Nat → Nat → Nat → Bool → Nat → Nat
+GenerativeViability.symmetric_careFieldGate_admits_vulnerability_and_blocks_predation : ∀
+  (floor R₀ Y dBase vulnCap d c : Nat) (isVuln : Bool),
+  floor ≤ R₀ →
+    dBase + vulnCap ≤ Y →
+      ∀ (m : Becoming.EvaluativeIndependence.PopulationScopeModel),
+        m.careOutlay < m.mediatedReturn →
+          (∀ (R : Nat),
+              GenerativeViability.careFieldGate R floor Y dBase vulnCap d c isVuln = true ↔
+                floor + dBase + d ≤ R + Y + c ∧ if isVuln = true then d ≤ c + vulnCap else d ≤ c) ∧
+            (isVuln = true →
+                d ≤ c + vulnCap →
+                  ∀ (R : Nat), R₀ ≤ R → GenerativeViability.careFieldGate R floor Y dBase vulnCap d c true = true) ∧
+              (isVuln = false →
+                  c < d →
+                    ∀ (R : Nat),
+                      GenerativeViability.careFieldGate R floor Y dBase vulnCap d c false = false ∧
+                        GenerativeViability.careFieldStep floor Y dBase vulnCap d c false R = R + Y - dBase) ∧
+                (isVuln = true →
+                    c + vulnCap < d →
+                      ∀ (R : Nat), GenerativeViability.careFieldGate R floor Y dBase vulnCap d c true = false) ∧
+                  Becoming.Viability.Kernel
+                      (GenerativeViability.SharedPoolProcess
+                        (GenerativeViability.careFieldStep floor Y dBase vulnCap d c isVuln))
+                      (fun R => R₀ ≤ R ∧ floor ≤ R) R₀ ∧
+                    (∀ (t : Nat),
+                        R₀ ≤ GenerativeViability.careFieldOrbit floor R₀ Y dBase vulnCap d c isVuln t ∧
+                          floor ≤ GenerativeViability.careFieldOrbit floor R₀ Y dBase vulnCap d c isVuln t) ∧
+                      m.narrowYield < m.wideYield ∧
+                        ∀ (t : Nat),
+                          Becoming.EvaluativeIndependence.cumYield m.narrowYield t + t ≤
+                            Becoming.EvaluativeIndependence.cumYield m.wideYield t
+GenerativeViability.LoveFieldWitnessParams : Type
+GenerativeViability.witnessLoveFieldParams : GenerativeViability.LoveFieldWitnessParams
+GenerativeViability.GenuineLoveFieldLaw : GenerativeViability.LoveFieldWitnessParams → Prop
+GenerativeViability.genuineLoveFieldLaw_inhabited : GenerativeViability.GenuineLoveFieldLaw
+  GenerativeViability.witnessLoveFieldParams
+@GenerativeViability.loveField_evaluative_firewall : ∀ {F Pos : Type} (p : Pos) (f : F) (region : Pos → F → Prop),
+  (∃ p' f', ¬region p' f') →
+    ∀ (T N K : Nat),
+      (GenerativeViability.GenuineLoveFieldLaw GenerativeViability.witnessLoveFieldParams ∧
+          Becoming.Rival (Becoming.bounded region) ∧ ¬Becoming.Unrestricted (Becoming.bounded region)) ∧
+        (¬∀ (lp : GenerativeViability.LoveFieldWitnessParams),
+              GenerativeViability.GenuineLoveFieldLaw lp → ∀ (sig : Pos → Nat → F → Prop), Becoming.Unrestricted sig) ∧
+          (¬∀ (lp : GenerativeViability.LoveFieldWitnessParams) (w : Pos → Nat → F → Nat),
+                GenerativeViability.GenuineLoveFieldLaw lp →
+                  Becoming.EvaluativeIndependence.PositiveWeight w →
+                    Becoming.EvaluativeIndependence.NonWindowMyopic w T N K) ∧
+            (¬∀ (lp : GenerativeViability.LoveFieldWitnessParams)
+                  (ord :
+                    Becoming.EvaluativeIndependence.TwoPartyProfile →
+                      Becoming.EvaluativeIndependence.TwoPartyProfile → Prop),
+                  GenerativeViability.GenuineLoveFieldLaw lp →
+                    Becoming.EvaluativeIndependence.StrictOrder ord →
+                      Becoming.EvaluativeIndependence.StrictParetoMonotone ord →
+                        ∀ (a b : Becoming.EvaluativeIndependence.TwoPartyProfile),
+                          Becoming.EvaluativeIndependence.VetoFree b →
+                            ¬Becoming.EvaluativeIndependence.VetoFree a → ord b a) ∧
+              (¬∀ (lp : GenerativeViability.LoveFieldWitnessParams)
+                    (pref :
+                      Becoming.EvaluativeIndependence.TwoOutcomeLottery →
+                        Becoming.EvaluativeIndependence.TwoOutcomeLottery → Prop),
+                    GenerativeViability.GenuineLoveFieldLaw lp →
+                      Becoming.EvaluativeIndependence.StrictOrder pref →
+                        Becoming.EvaluativeIndependence.StochasticDominanceMonotone pref →
+                          pref Becoming.EvaluativeIndependence.riskyLottery
+                            Becoming.EvaluativeIndependence.safeLottery) ∧
+                ¬∀ (lp : GenerativeViability.LoveFieldWitnessParams)
+                    (pref :
+                      Becoming.EvaluativeIndependence.TwoOutcomeLottery →
+                        Becoming.EvaluativeIndependence.TwoOutcomeLottery → Prop),
+                    GenerativeViability.GenuineLoveFieldLaw lp →
+                      Becoming.EvaluativeIndependence.StrictOrder pref →
+                        Becoming.EvaluativeIndependence.StochasticDominanceMonotone pref →
+                          pref Becoming.EvaluativeIndependence.safeLottery Becoming.EvaluativeIndependence.riskyLottery
