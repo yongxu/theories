@@ -106,7 +106,7 @@ class FeaturedResultsTests(unittest.TestCase):
         with patch.object(navigation, 'read', side_effect=read), patch.object(navigation, 'goals', return_value=[]):
             views = navigation.render_views(records)
         root = views['README.md']
-        self.assertTrue(root.startswith('# The Theory of Becoming\n'))
+        self.assertTrue(root.startswith('# Wisdom\n'))
         self.assertLess(root.index('#### second claim'), root.index('#### first claim'))
         self.assertLess(root.index('first scoped summary'), root.index('## Research and repository'))
         self.assertIn('second scoped summary', root)
@@ -269,7 +269,7 @@ class OpeningTests(unittest.TestCase):
                 patch.object(navigation, 'readme_opening', return_value='## Truth exists\n\nOpening body.\n\n### Notes\n\n1. A note.'):
             views = navigation.render_views([result('first')])
         root = views['README.md']
-        self.assertTrue(root.startswith('# The Theory of Becoming\n'))
+        self.assertTrue(root.startswith('# Wisdom\n'))
         self.assertLess(root.index('[Home]'), root.index('> Ongoing work.'))
         screen, lead = 'A unified, machine-checked theory of how complex adaptive systems', "The map's laws are checked in Lean"
         self.assertLess(root.index('> Ongoing work.'), root.index(screen))

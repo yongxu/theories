@@ -14,7 +14,7 @@
   "readme_opening": null,
   "standard_boundaries": "theories/becoming/results/data/standard-boundaries.json",
   "record_snapshots": "_process/architecture/history",
-  "readme_status": "Active Lean-first research repository: mapping wisdom (daoli) into a checkable public map—a compositional theory of becoming, AI alignment, and shared ground across scales.",
+  "readme_status": "Mapping wisdom (道理) into a checkable common ground—a Lean-checked theory of becoming, AI alignment, and shared life across scales.",
   "readme_first_screen": "_process/navigation/README-FIRST-SCREEN.md",
   "readme_lead": "_process/navigation/README-LEAD.md",
   "readme_repository": "_process/navigation/REPOSITORY.md",
@@ -217,8 +217,8 @@
   "site": {
     "note": "The reader's site (tools/publishing/build_site.py): pages is the allow-list, nothing else is published; a path the push screen keeps private, or under sources/, is refused. nav and ways_in are AI-written navigation and name only pages listed here. The Pages job (.github/workflows/pages.yml) runs only when dispatched; enabling Pages is Ren's. With site.map on, the connection map is written as connections.html by connection_map's site mode. A card's time says what it is of; its fields are computed by the builder (card_time). chapters get contents and previous and next links. rewrites change the site's text only: two experiment READMEs print a local path and review receipts bind their hash, so they are redacted at build; words true only off the site are dropped there; the Chinese crosswalk, a generated page, is given a link to the map under its title; the chapters' index keeps its table of the eight chapters and drops, through its closing line on rerunning the render, the key to the files' statuses and the lists of files and of chapters moved to history, which its page in the repository keeps, the build failing where those words change or a section comes among them; chapter 06, in Chinese, is given one English line under its title. title_zh and description_zh name and describe the work on pages in Chinese. The opening's card times the text README's first screen times as {{time:opening}} ({body}), so the two agree.",
     "repository": "yongxu/theories",
-    "title": "The Theory of Becoming",
-    "title_zh": "生灭变化之论",
+    "title": "Wisdom",
+    "title_zh": "道理",
     "description": "Mapping 道理 / wisdom into a checkable common ground: a Lean-first machine-checked compositional theory of how complex adaptive systems form, persist, evolve, and coordinate across scales within one relational unfolding—uniting AI alignment architecture, a 0-axiom core with an isolated 22-module applied periphery (UniversalKernel, GenerativeViability, ScaleIrreducibility, classical probability, and QuantumOperatorLayer), and wisdom and the ethics of 生生 held beside dynamics via not_entails.",
     "description_zh": "把本来就在那里的道理（wisdom）测绘成跨语言、跨范式、人机可共同核验的公共地图：以 Lean 4 形式化证明为核心的耦合适应系统组合理论，涵盖 AI 对齐架构设计、零公理关系核心与横跨“关系→经典概率→有限维非对易算子代数”的 22 个隔离外围模块（含 UniversalKernel、GenerativeViability、ScaleIrreducibility 与 QuantumOperatorLayer），以及经 not_entails 防火墙与动力学并立的智慧与生生伦理。",
     "pages": [

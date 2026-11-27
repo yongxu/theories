@@ -1,4 +1,4 @@
-# The Canonical Map of Becoming
+# The Canonical Map of Wisdom
 
 [Home](../../README.md) · [中文](CANONICAL-MAP.zh.md) · [One page](ONE-PAGE.md) · [Alignment Foundation](ALIGNMENT-FOUNDATION.md) · [Human Audit Guide](HUMAN-AUDIT-GUIDE.md) · [Atlas](results/atlas/ATLAS.md) · [Premise Families](results/atlas/PREMISE-FAMILIES.md) · [Results](../../RESULTS.md)
 
