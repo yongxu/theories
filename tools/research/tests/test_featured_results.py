@@ -271,7 +271,7 @@ class OpeningTests(unittest.TestCase):
         root = views['README.md']
         self.assertTrue(root.startswith('# The Theory of Becoming\n'))
         self.assertLess(root.index('[Home]'), root.index('> Ongoing work.'))
-        screen, lead = 'A machine-checked map of how goings-on form', "The map's laws are checked in Lean"
+        screen, lead = 'A unified, machine-checked theory of how complex adaptive systems', "The map's laws are checked in Lean"
         self.assertLess(root.index('> Ongoing work.'), root.index(screen))
         self.assertLess(root.index(screen), root.index('## Truth exists'))
         # the ways in stand between the screen and the rule above the opening
@@ -386,14 +386,16 @@ class FirstScreenTests(unittest.TestCase):
         self.assertNotIn('\n#', '\n' + screen)
         for required in (
             'Lean 4 proofs as its core',
-            'Alignment theory of coupled adaptive systems',
-            'Lean 4 premise-and-countermodel ledger',
-            'Wisdom and ethics of 生生 beside dynamics',
+            'compositional theory of adaptive systems across scales',
+            'AI alignment and escaping the meta-attractor',
+            'checkable public map with no guardian',
+            'Wisdom, shared life, and the ethics of 生生',
             'not_entails',
             'There is no should beyond becoming',
             '08-METHOD.md#known-results',
             'Rule 2',
-            'b5_controls.py',
+            'TESTS.md',
+            'neural-alignment-stress-lab/RESULTS.md',
         ):
             self.assertIn(required, screen)
         self.assertIn(agents_aim(), screen)

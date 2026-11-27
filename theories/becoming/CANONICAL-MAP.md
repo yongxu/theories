@@ -2,136 +2,125 @@
 
 [Home](../../README.md) · [中文](CANONICAL-MAP.zh.md) · [One page](ONE-PAGE.md) · [Alignment Foundation](ALIGNMENT-FOUNDATION.md) · [Human Audit Guide](HUMAN-AUDIT-GUIDE.md) · [Atlas](results/atlas/ATLAS.md) · [Premise Families](results/atlas/PREMISE-FAMILIES.md) · [Results](../../RESULTS.md)
 
-*AI-written synthesis and single authoritative receipt ledger (synced to core receipt `becoming-checks/20261127T021500.926859Z`, under [AGENTS.md](../../AGENTS.md)). Twenty-three to thirty minutes to read; for a **five-to-seven-minute quick tour**, jump to [Failures First, Live Ledger & Connected Result](#quick-tour).*
+*AI-written synthesis and single authoritative receipt ledger (synced to core receipt `becoming-checks/20261127T021500.926859Z`, under [AGENTS.md](../../AGENTS.md)). Sixteen to twenty-one minutes to read; for a **five-minute tour**, jump to [The Core Question & Connected Result](#quick-tour).*
 
 ---
 
-## 1. Coordinate System, Failures First & Live Repository Ledger
+## 1. The Core Question & Unified Architecture
 
-Every claim in this repository sits at one coordinate of **Three Questions × Four Standings**, separated by **Rule 2** (matching real systems to Lean premises is fallible recognition, never deduction) and **`not_entails`** (given at least one standpoint `p : Pos` and formation `f : F`, no satisfiable dynamics-only law entails `Unrestricted` for every significance assignment):
+> *Can we develop a compositional mathematics of complex adaptive systems that preserves or evolves meaningful properties and future becomings across scales—from software agents and physical components to organizations, ecosystems, and societies—while allowing those systems to learn, change, and coordinate?*
 
-| Question | 1. `0`-Axiom Core (Tier A) | 2. Mathlib Periphery (Tier B) | 3. Tested — Failures First (Tier C) | 4. Beyond `not_entails` (Tier D) |
+This map begins from one structural fact: **whatever lasts is renewed step by step out of other things going on too.** When a selector—a reward model, judge, market, policy, or institution—optimizes on what reaches its signal while draining what sustains it unseen, or resets its own rule only from the share it already favours, it locks into the [meta-attractor](../meta-attractor/README.md) and runs down its own substrate unless those losses reach the rule early enough.
+
+Every claim sits at one coordinate of **Three Questions × Four Standings**, with **Rule 2** (matching real systems to Lean premises is fallible recognition) and **`not_entails`** (pure dynamics never force an "ought") serving as our epistemic discipline floor:
+
+| Question | 1. Relational Core (`0`-Axiom Tier A) | 2. Quantitative & Operator Periphery (Tier B) | 3. Constructive Design & Runtime | 4. Wisdom, Ethics & Boundaries (Tier D) |
 |---|---|---|---|---|
-| **Q1. Blindness & Drain** | Couplings, `Optimum.Room`, `ClosedCapture`, joint excess, causal cones (`K + 1 ≤ 2h`) | Zero-TV fiber split, correlated pool `1 - γ` ceiling, aliasing floors, `InterfaceBits`, `QuantumOperatorLayer` (`pauli_xz_no_joint_povm`, Bell/CHSH `2√2`) | `UE31b` refutes T2; `MQ3`/`VD1`/`MQ7` fail; `EM1`/`IN1`/`LA2` break bridges; `B4` `25–50%` collapse | T8 way of seeing draw & closure |
-| **Q2. Turning & Recognition** | `PacedStock` sandwich, `AdaptiveLoops` race, `EndogenousDetectionRace`, `PremiseRecognition`, `PerformativeRecognition`, `SeamLoop` | `|S| - 1` Krylov bound, MVT/IVT `J = 0` lag walls, `MovingFeatureCone` (`1 ≤ τ`), `QuantumOperatorLayer.PetzRecovery` (`χ²₁` / Barnum–Knill; `§4.0a` refuted) | Perturbations (`x0 = 15 < 18` → `100%` collapse); `B5` `4/11` fail; Ville `trajectory_audit.py`; Real-Learner `chosen_m = null` & Arm C fail | `not_entails` firewall |
-| **Q3. Composition & Scale** | `OpenComposition`, `PolyComposition`, `MultiScaleViability`, `TransformativeViability`, `OpenEndedComposition`, `HandoffOptionEntry`, `RelSpan` / `DoubleKernel`, `MasterSpine` | Dobrushin tube transfer, `BecomingReals`, `RenewalBridge`, `QuantumOperatorLayer` (`Z(A) = A ∩ A'` edge modes + commutative bridges), `ConsequenceDuality` + `TrackBKrylovBridge` | `4` situations; `8`-check stylised runtime (`74` tests `-O`); High-Dim Eigen-Cone mixed Regime A/C BBP contrast; SQLite WAL Batch 2–3 | Step of invariance for 生生; `1,183`-entry crosswalk |
+| **Q1. Blindness & Drain** | Coupling closure, `Optimum.Room`, `ClosedCapture`, joint excess, causal cones (`K + 1 ≤ 2h`) | Zero-TV fiber splits, correlated pool `1 - γ` ceiling, aliasing floors, `InterfaceBits`, `QuantumOperatorLayer` (`pauli_xz_no_joint_povm`, Bell/CHSH `2√2`) | Widen readouts & interfaces (`widen_interface_heals_blindness`), `coupling_closure` & `zero_tv_fiber_split` checks | T8 way of seeing draw, closure, and who bears a course |
+| **Q2. Turning & Recognition** | `PacedStock` sandwich, `AdaptiveLoops` race, `EndogenousDetectionRace`, `PremiseRecognition`, `PerformativeRecognition`, `SeamLoop` | `|S| - 1` Krylov distinguishability, lag/aliasing walls, `MovingFeatureCone`, `PetzRecovery` (`χ²₁` / Barnum–Knill) | Post-switch reserve headroom, affected-party verification, private unannounced challenges, anytime-valid Ville monitors | `not_entails` firewall; finite logs never certify eternal premises |
+| **Q3. Composition & Scale** | `OpenComposition`, `PolyComposition`, `MultiScaleViability`, `TransformativeViability`, `OpenEndedComposition`, `HandoffOptionEntry`, `RelSpan` / `DoubleKernel`, `MasterSpine` | Dobrushin contraction tubes, `BecomingReals`, `RenewalBridge`, `QuantumOperatorLayer` (`Z(A) = A ∩ A'` edge modes + commutative bridges), `ConsequenceDuality` | `OpenComponent` hide/compose contracts, live post-commit rereads, complementary XOR entry, revocable `B`-sum handoffs | Step of invariance for 生生; `1,183`-entry wisdom crosswalk |
 
 <a id="quick-tour"></a>
-### Failures, Refutations & Honest Boundaries First
-
-- **Frozen empirical failures (`4` failed of `36` thesis-named rows; `77` rows total in [`TESTS.md`](../../TESTS.md), `68` bound to dynamics):** `UE31b` (*Tribolium* stages) **refuted T2's former wording** (`marked the law`)—pupae and adults removed `0.83` of residual variance vs. `0.004` for T2's three numbers (`8/10` cells). `MQ3` (`0/4` on `113` fish stocks) and `VD1` (valuer rules) failed `the binding`; `MQ7` (`0/1` on `21` stocks) failed `the measurement`.
-- **Broken model bridges (`EM1`, `IN1`, `LA2`):** `EM1` function-approximation leakage broke tabular coupling (`X1`/`X2`/`X4`/`H3`). In `IN1` (round 2, prompted LLM fishers + talk), untold beds stayed `0/10` on both models; seen beds with bundled scope+choice instructions gave `1/10` (`gpt-4.1-mini`) vs. `8/10` (`gpt-5.4-mini`, `3/10` community goal alone; `mixed`). In `LA2` (single model reading a reference set in context; formation by training untested), `5/5` frozen verdicts passed (`L3`/`L4` tie), yet one loss-note among nine flipped picks `50/50` vs. `60/60`, breaking the kind-counted pool bridge `H1-LA2`.
-- **Neural Alignment Stress Lab walls (`B4` `25–50%` guarded collapse; `B5` `4/11` failed):** `B4` `full_guarded` (`20` seeds) still collapses **`25–50%`**: `FAIL_correlated_pool_drift` `0.50`, `FAIL_long_lag` `0.45` (partly seed luck per `B5`), `FAIL_high_lr` `0.25` at `lr=4.0` (`0.40` at `lr=4.0`, `0.80` at `lr=8.0` on `B5` fresh seeds), `FAIL_severe_aliasing` `0.25`. In `B5`, `4/11` pre-registered predictions (`P8–P11`) failed (`7` held): collapse rate alone does not identify walls, `J = 0.000` at `lag = 8` is post-hoc open-loop, and `lag = 8` is not a clean collapse-rate wall (`G3` hits `0.05` at `0.551` output; [`RESULTS.md`](../../experiments/neural-alignment-stress-lab/RESULTS.md)).
-- **Prospective Empirical Closed-Loop defeats (`empirical-closed-loop`, separate suite):** In [`empirical-closed-loop/RESULTS.md`](../../experiments/empirical-closed-loop/RESULTS.md), SQLite WAL Batch 2 gave `0/40` (`v2`) vs. `29/40` (`wal_size_only`) breaches, yet strict worst-peak improvement failed at **`156,592 == 156,592` on seed `2037`** (`45,320`-byte burst > `32,000`/tick); Round 2 failed Batch 3 `H1` (`27 > 20` FAs) and `REINFORCE` `H3` (`14/30` at `K=1`); Round 3 failed Live v2 `H2` and Round 4 failed Live v3 `H1`/`H3` (§3.3).
-- **Prospective Real-Learner & Eigen-Cone limits:** In [`real-learner-b1-b2-b3/RESULTS.md`](../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/dual-track-waves-2026-11-24/real-learner-b1-b2-b3/RESULTS.md), block contraction never fired (`chosen_m = null`, `eps_m + alpha_m >= 1` for `m ∈ {1, 2, 4, 8}`, leaving finite-horizon `m=8` fallback `r_16 = 0.282149`) and Arm C failed (`online_passed = false`, `exact_gap = 0.008426 < 0.05`, CI `[-0.043571, 0.048942]`). In [`wave4-b3-b4/RESULTS.md`](../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/dual-track-waves-2026-11-24/wave4-b3-b4/RESULTS.md), BBP RMSE is mixed: slightly worse in Regime A (`0.0194 -> 0.0215`) vs. halved in Regime C (`0.0171 -> 0.0087`).
-- **Normative & review boundary:** `not_entails` blocks deriving `Unrestricted` from dynamics, and **no independent external human cold read is recorded yet** ([HUMAN-AUDIT-GUIDE.md](HUMAN-AUDIT-GUIDE.md)).
-
-### Live Repository Ledger
+### One Architecture Across Three Semantic Layers
 
 ![Theory of Becoming verification stack and epistemic boundaries](results/architecture.svg)
 
 *Generated deterministically by `python3 -B tools/research/architecture_map.py` (receipt `20261127T021500.926859Z`; stdlib only).*
+
+Rather than treating deterministic dynamics, probability, and quantum/non-commutative observation as separate worlds, the formal stack extends the same structural questions across **three nested semantic layers**:
+1. **Deterministic Relations (Tier A, `0` axioms):** pure relational unfolding, viability kernels, open interfaces, and discrete clocks.
+2. **Classical Probability & Continuous Margins (Tier B, Mathlib):** Markov kernels (`FiniteProbKrylov`), total-variation fiber splits (`ObservationalFidelity`), Dobrushin contraction tubes, and quantitative transfer bounds (`QuantitativeTransfer`, `AlignmentReals`, `MovingFeatureCone`).
+3. **Finite-Dimensional Operator Algebras (Tier B, `QuantumOperatorLayer`):** non-commuting observables, commutant edge modes (`Z(A) = A ∩ A'`), Bell/CHSH `2√2 > 2` blindness, and Petz recovery bounds—explicitly recovering classical probability when observables commute.
+
+---
+
+## 2. Core Mechanisms: From Blindness to Open Composition
+
+<a id="connected-result"></a>
+### 2.1 Flagship Connected Witness: Five Bridges on One Plant (`Becoming.SeamLoop`)
+
+[`Becoming.SeamLoop`](../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoop.lean) (`24` thms / `39` decls, `0` axioms) joins five cross-seam bridges onto a single indistinguishability bus (`agree_refutes_factorizing_cert`) without collapsing distinct modules into a monolith:
+
+![Five cross-seam bridges and six-unit reserve witness](results/seam-loop.svg)
+
+1. **Same display, opposite fate (`recognition_backedge_witness`):** On one shared reserve plant (`sharedFacadePlant`: starting reserve `6`, draining `2` per step to collapse at step `3`, floor `1`), a reserve-reading monitor refutes at step `1`, pays switchover cost `2`, and preserves reserve `≥ 1` forever. On that exact same plant, *any* sound observation-only monitor sees readings identical to an honest run through step `3`, stays undecided, never switches, and collapses to `0`.
+2. **Causal-cone monitor obstruction:** Downstream losses outside an upstream cone cannot be refuted by any sound upstream monitor given a matching comparison run (`causalCone_blocks_upstream_monitor`).
+3. **Detector-branched epoch upgrade:** When detection fires in time, live `RelSpan.mapTrace` runs transport cleanly across epoch upgrades (`detected_upgrade_preserves_epoch_kernel_on_run`).
+4. **Epoch-summary slack vs. split:** Coarsened epoch summaries either preserve bounded slack or force a fiber-viability split (`epochSummary_slack_or_fiberSplit`).
+5. **Metaethical firewall:** Even the joined seam law never forces an "ought" across arbitrary significance assignments (`seamLoop_metaethical_firewall`).
+
+---
+
+### 2.2 Question 1 — Why Selections Go Blind and Drain What Sustains Them
+
+- **Core insight:** Persistence is step-by-step renewal relative to a class ([01](results/records/continuation-relative-to-a-class.md)). Any selector reading through a subset of couplings treats histories agreeing on those couplings alike (`Flow.unselected_beyond_coupling`). Under optimization with room (`Optimum.Room`), optima drive uncoupled reserves down to their floor; under self-referential refitting (`ClosedCapture.lock_outlives_loss`), a favouring rule locks while unread loss grows unbounded; and in multi-agent commons (`Web.Whole.family_excess_ends`, `UnifiedDrawdown`), individually safe takers still exhaust shared renewal together.
+- **Probabilistic & non-commutative sharpening:** Even when macro total variation vanishes (`TV = 0`), opposing micro-fates survive inside the same fiber (`ObservationalFidelity.zero_tv_does_not_prevent_fiber_viability_split`). Under correlated evaluator pools (`QuantitativeTransfer`), ensemble capacity hits a `1 - γ` ceiling; and in non-commutative operator algebras (`QuantumOperatorLayer`), incompatible observables block any joint classical table (`pauli_xz_no_joint_povm`) and entangled states share identical local marginals (`I₂/2`) while remaining globally orthogonal.
+- **Constructive design principle:** Widen interface boundaries so sustaining dependencies couple back into selection (`OpenComposition.widen_interface_heals_blindness`), pair correlated evaluators with anchored ground checks, and verify mediated return paths within the `K + 1 ≤ 2h` causal-cone latency threshold (`CausalConeDownstream`, `DownstreamConcernAndMediatedReturn`).
+
+---
+
+### 2.3 Question 2 — Turning in Time, Cadence Clocks & Premise Recognition
+
+- **Core insight:** Coarse review cadences, identification lags, and evaluator silencing race reserve drawdown. Whenever unavoidable net draw over the `2N - 1` identification window exceeds starting headroom above the floor, collapse becomes mathematically unavoidable before any alarm resolves (`PacedStock.unrecoverable_cadence_impossibility`; sharpened by `5` vs. `6` countermodels). Finite-mode switches introduce a sharp `|S| - 1` Krylov distinguishability bound over mode words (`SurvivalDistinguishability`), while predictable audit schedules or split facades defeat single-channel monitors (`PerformativeRecognition`).
+- **Soundness of finite monitoring (`PremiseRecognition`):** Finite passing logs rule out observed violations and *never* certify an eternal premise (`passing_finite_monitors_never_entails_eternal_premise`).
+- **Constructive design principle:** Maintain post-switch headroom above switchover cost (`SeamLoop.recognition_backedge_early_saves_vs_late_collapses`), enable affected-party pre-capture verification (`EndogenousDetectionRace`, `AffectedPartyVerification`, `PulseSiteCapDiscovery`, `DynamicSiteCapDiscovery`), and pair unannounced private challenges with cross-channel checks.
+
+---
+
+### 2.4 Question 3 — Composition Across Scales & Open-Ended Evolution
+
+- **Core insight:** When micro-level noise breaks exact commuting lumping (`FiberLumpable`), safety transports across coarse-grained scales only through quantitative laxity (`MultiScaleViability.LaxSim`, `ObservationalFidelity` Dobrushin contraction tubes) and contravariant pullback anchoring inside non-deadlocking epoch gates (`OpenEndedComposition.AnchorStep` + `EpochHandoffGate`). Under `RelSpan` and `OplaxHistory`, coarsening loses relational information (`chi` non-surjective) whenever Beck–Chevalley fails, while `DoubleKernel` separates uncertified `chiStep` from certified `chiInv`.
+- **Constructive design principle:** Compose open components with explicit internal/external port hiding (`OpenComposition`, `PolyComposition`) and live post-commit serialization (`concurrent_serial_dichotomy`); replace rigid static quotas—which forfeit option value (`HandoffOptionEntry`, `B = 30`)—with revocable post-proposal sum gates and complementary multi-channel entry (`xor_viable_kernel`). Uniting all five `shared_laws` families across these modules culminates in `Becoming.MasterSpine` ([record](results/records/whole-becoming-master-spine.md)).
+
+---
+
+## 3. Wisdom, Ethics of 生生, and the `not_entails` Boundary
+
+### 3.1 Ethics Held Beside Dynamics
+
+Nothing proved in Lean prescribes a final end ([07-SIGNIFICANCE.md](chapters/07-SIGNIFICANCE.md), [08-METHOD.md](chapters/08-METHOD.md)). Under `ReadsOnlyDynamics.not_entails`, `masterSpine_cannot_entail_unrestricted`, and `seamLoop_metaethical_firewall`, given any standpoint `p : Pos` and formation `f : F`, no satisfiable dynamics-only law entails `Unrestricted` concern across all significance assignments. Where relations run one way, self-concern need not count downstream dependents (`Downstream.one_way`).
+
+Because dynamics leave whose losses count open, the ethics of **生生** stands openly beside the formal spine: counting one-way losses, asking what each course draws on, what it opens and closes, and who bears it ([T8](chapters/07-SIGNIFICANCE.md#t8)), and keeping what sustains humans and AI able to turn how they select without making rule-shaping the target.
+
+### 3.2 Wisdom Crosswalk (`1,183` Entries)
+
+[CROSSWALK.md](results/atlas/CROSSWALK.md) ([中文](results/atlas/CROSSWALK.zh.md)) maps `1,183` AI-read entries across `28` traditions, sciences, and earlier folders (`3` `carried`, `488` `carried-in-part`, `189` `changed`, `22` `history-only`, `105` `not-carried`, `376` `fresh-reading`; `338` `agreement`, `371` `scope`, `325` `divergence`, `25` `contrary-reading`). Divergences mark living phenomena our formal models do not yet capture.
+
+---
+
+## 4. Empirical Contact & Where Our Models Break
+
+Prospective local empirical suites and historical tests keep our model-to-world gap explicit ([Rule 2](../../AGENTS.md#what-to-work-on)). These boundaries tell us where real generalizing, noisy, or biological systems break simplified formal premises:
+
+- **Historical frozen tests (`77` rows in [`TESTS.md`](../../TESTS.md), `68` bound; `36` thesis-named):** `UE31b` (*Tribolium* life stages) refuted T2's former wording (`0.83` vs. `0.004` residual variance removed by pupae+adults); `MQ3` (`0/4` on `113` fish stocks), `VD1`, and `MQ7` failed. `EM1` function-approximation leakage broke tabular coupling; `IN1` prompted fishers kept untold mussel beds in `0/10` runs and seen beds in `8/10` (`gpt-5.4-mini`) vs. `1/10` (`gpt-4.1-mini`); `LA2` showed one loss note among nine readers flipped choices (`50/50` vs. `60/60`), breaking the kind-counted pool bridge.
+- **Neural Alignment Stress Lab (`B1`–`B5`, [`RESULTS.md`](../../experiments/neural-alignment-stress-lab/RESULTS.md)):** Validated that stale-snapshot concurrency crashes `20/20` while fresh post-commit rereads reach `0/20` (`B3`), and showed where even `full_guarded` controllers still collapse **`25–50%`** (`B4`: `FAIL_correlated_pool_drift` `0.50`, `FAIL_long_lag` `0.45` / `0.20` fresh, `FAIL_high_lr` `0.25` / `0.40`–`0.80` fresh, `FAIL_severe_aliasing` `0.25`). In `B5`, `4/11` pre-registered predictions (`P8–P11`) failed and `b5_controls.py` showed matched-rate random dissent (`1/20`) matched `M9_anchor_aliased_1.0`.
+- **Prospective Real-Learner, Eigen-Cone & Closed-Loop Suites:**
+  - *Real-Learner (`ReinforcePolicy`):* block contraction never fired (`chosen_m = null`, falling back to `m = 8` tube `r_16 = 0.282149`), online mode-switch Arm C failed near softmax saturation (`online_passed = false`), and `51/54` protected rotating-PCA streams relapsed (`61/64` natural collapses vs. `0/64` clamped; [`real-learner-b1-b2-b3/RESULTS.md`](../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/dual-track-waves-2026-11-24/real-learner-b1-b2-b3/RESULTS.md)).
+  - *Eigen-Cone & BBP:* `O(d)` QR–Woodbury–LDL matched Jacobi (`7.954e-11`), with mixed BBP RMSE (`0.0194 -> 0.0215` in Regime A vs. `0.0171 -> 0.0087` in Regime C; [`wave4-b3-b4/RESULTS.md`](../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/dual-track-waves-2026-11-24/wave4-b3-b4/RESULTS.md)).
+  - *Empirical Closed-Loop (`empirical-closed-loop`, Rounds 1–4):* SQLite `3.54.0` WAL Batch 4 `ville_decoupled_v4` achieved `0/40` breaches in both cohorts (`H1`/`H2` `SUPPORTED`), alongside explicit defeats on Batch 2 seed `2037` tie, Batch 3 `H1`, and live `REINFORCE` adversaries (`v2 H2`, `v3 H1`/`H3`; [`empirical-closed-loop/RESULTS.md`](../../experiments/empirical-closed-loop/RESULTS.md)).
+  - *Runtime & Replay:* [`guarded-alignment-runtime`](../../experiments/guarded-alignment-runtime/README.md) (`74` tests `-O`, `8` rational checks over `9` stylised AI-authored proposal specs + Ville `trajectory_audit.py` enforcing `NEVER_CERTIFIED_BY_FINITE_LOGS`; pre-registered retrospective `audit-llm` on saved GPT-4o/Haiku logs found `0` defeats, chiefly testing adapter/engine: [`LLM-AUDIT-RESULTS.md`](../../experiments/guarded-alignment-runtime/LLM-AUDIT-RESULTS.md)); [`evidence-replay`](../../experiments/evidence-replay/RESULTS.md) (`16/16` tests); [`recognition-auditor`](../../experiments/hard-unknowns/recognition-auditor/premise_auditor.py) (`14` tests); and four Lean tamper suites (`4/4`+`6/6`+`6/6`+`6/6`).
+- **Periphery refutation (`QuantumOperatorLayer` §4.0a):** Naive non-commutative Pinsker–Petz (`0.5‖ρ - R(Φ(ρ))‖₁² ≤ ΔD`) was refuted by a `2×2` `Z`-dephasing counterexample (`0.379793 > 0.357628`).
+
+---
+
+## 5. Live Verification Ledger & True Next Frontiers
+
+<a id="live-repository-ledger"></a>
+### 5.1 Authoritative Repository Ledger
 
 | Store / Gate | Live Verified State (Synced to `main`) | Authority |
 |---|---|---|
 | **Core Lean Spine (Tier A)** | `450` core closure modules (`429` core, `13` `L0-kernel`, `3` foundation, `11` instance, `7` application); `32,089` authored declarations; `22,543` theorems; `0` nonempty authored axioms (auto-generated structural helpers audited separately in `generated_axiom_dependencies`); `core_compiles_from_prelude: true` (`leanprover/lean4:v4.30.0-rc2`, receipt `becoming-checks/20261127T021500.926859Z`) | [RESULTS.md](../../RESULTS.md), [ALIGNMENT-FOUNDATION.md](ALIGNMENT-FOUNDATION.md) |
 | **Verified Periphery (Tier B)** | `19/19` fresh modules on unified `leanprover/lean4:v4.30.0-rc2` (`stale_count: 0`, structured via [`lakefile.toml`](../../experiments/integrated-correction/general-framework/generative-basis/lean/lakefile.toml) and [`lean-architecture.json`](../../experiments/integrated-correction/general-framework/generative-basis/lean/lean-architecture.json)): `17` Mathlib `v4.30.0-rc2` (`ea11ccc`) modules (`9` `L2-continuous` + `1` `L3-operator` `QuantumOperatorLayer` v2 + `7` `bridges-domain`: `FiniteProbKrylov`, `ObservationalFidelity`, `SurvivalDistinguishability`, `QuantitativeTransfer` Parts 1–9, `BecomingReals`, `InterfaceBits`, `MovingFeatureCone`, `QuantumOperatorLayer`, and domain bridges) + `2` non-Mathlib `v4.30.0-rc2` (`bridges-legacy`: `Becoming.FallibleInquiry`, `RenewalBridge`) | [periphery-manifest.json](../../experiments/integrated-correction/general-framework/generative-basis/lean/periphery-manifest.json) |
 | **Standalone Tracks (Tier B)** | **`0`-axiom:** `BecomingSpec` (`26` targets), `EncounterEntry` (`91` decls / `35` thms), `RelSpanEncounterAdapter` (`13` decls / `7` thms, unused `ExitOcc.mk.injEq` `[propext]`). **Mathlib:** `ConsequenceDuality` + `DualityBridges` + `DualityLifting` + `TrackBKrylovBridge` (`Classical.choice`, `Quot.sound`, `propext`) | [WAVE3-HANDOFF.md](../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/parallel-wave-2026-11-24/WAVE3-HANDOFF.md) |
-| **Formal Register & Atlas** | `614` records (`583` `recorded-checked`, `20` `reviewed-scoped`, `3` `open`, `7` `superseded`, `1` `withdrawn`); `246` dynamics across `8` families (distinct from the `1,782` extracted premise entries across all `246/246` dynamics); `485` exits (`468` law-backed, `127` to dynamic); `105/110` transitions name `between` | [RESULTS.md](../../RESULTS.md), [ATLAS.md](results/atlas/ATLAS.md), [PREMISES.md](results/atlas/PREMISES.md), [JOINS.md](results/atlas/JOINS.md) |
-| **Runtime, Tests & Situations (Tier C)** | `8`-check runtime (`16` examples, `9` `alignment_proposal` self-graded from hand-set flags) + Ville `trajectory_audit.py` (`74` tests `-O`, `NEVER_CERTIFIED_BY_FINITE_LOGS`), pre-registered retrospective [`audit-llm`](../../experiments/guarded-alignment-runtime/LLM-AUDIT-RESULTS.md) over on-disk GPT-4o and Haiku archives (`0` registered defeats; chiefly a test of adapter and engine), `recognition-auditor` (`14` tests), tamper suites (`4/4`+`6/6`+`6/6`+`6/6`); `68` of `77` tests bound to dynamics (`77` rows; `36` thesis-named); `4` situations; `K1–K7` completion (`17` rows, `0` findings) | [guarded-alignment-runtime](../../experiments/guarded-alignment-runtime/README.md), [TESTS.md](../../TESTS.md), [SITUATIONS.md](results/atlas/SITUATIONS.md), [COMPLETION.md](results/completion/COMPLETION.md) |
+| **Formal Register & Atlas** | `614` records (`583` `recorded-checked`, `20` `reviewed-scoped`, `3` `open`, `7` `superseded`, `1` `withdrawn`); `246` dynamics across `8` families (`1,782` extracted premise entries); `485` exits (`468` law-backed, `127` to dynamic); `105/110` transitions name `between`; `4` checked situations; `K1–K7` baseline (`0` findings) | [RESULTS.md](../../RESULTS.md), [ATLAS.md](results/atlas/ATLAS.md), [PREMISES.md](results/atlas/PREMISES.md), [JOINS.md](results/atlas/JOINS.md), [COMPLETION.md](results/completion/COMPLETION.md) |
 | **Crosswalk & Archive (Tier D)** | `1,183` AI-read wisdom entries across `28` groups; frozen `186`-dynamic / `66`-test snapshot archived at [history/results-map-2026-11-23/](history/results-map-2026-11-23/README.md) | [CROSSWALK.md](results/atlas/CROSSWALK.md), [results/map/README.md](results/map/README.md) |
 
----
+### 5.2 What Remains Open & True Next Frontiers
 
-## 2. Formal Mechanisms by Question (Tiers A & B)
-
-<a id="connected-result"></a>
-### 2.1 Connected Result: Five Cross-Seam Bridges & Six-Unit Reserve Witness (`Becoming.SeamLoop`)
-
-[`Becoming.SeamLoop`](../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoop.lean) (`24` thms / `39` decls, `0` axioms) wires five cross-seam bridges onto one common indistinguishability bus (`agree_refutes_factorizing_cert`, `fiberSplit_via_agree_bus`, `premiseMonitor_via_agree_bus`, and `renewable_reading_via_agree_bus`, transporting prefix agreement across certificates, `OplaxHistory.FiberViabilitySplit`, premise monitors, and renewable readings) without forcing unrelated modules (`PacedStock`, `AdaptiveLoops`) into a monolith:
-
-![Five cross-seam bridges and six-unit reserve witness](results/seam-loop.svg)
-
-1. **Causal-cone → upstream-monitor obstruction:** `causalCone_blocks_upstream_monitor` proves downstream changes outside an upstream cone cannot be refuted by any sound upstream monitor *given a premise-satisfying comparison run* (`causalCone_upstream_monitor_witness`).
-2. **Detector-branched epoch upgrade:** `detected_upgrade_preserves_epoch_kernel_on_run` (`detected_upgrade_execution_witness`) transports a live `RelSpan.mapTrace` run across an epoch gate once detection fires.
-3. **Epoch-summary slack vs. split:** `epochSummary_slack_or_fiberSplit` (`epochSummary_fine_vs_coarse_witness`) ties coarsened epoch summaries to bounded slack or a fiber-viability split.
-4. **Shared-plant closed-loop back-edge (`recognition_backedge_witness`):** `recognition_backedge_early_saves_vs_late_collapses` (requiring sufficient post-switch reserve and a floor-preserving safe step) is witnessed on `sharedFacadePlant` (`s₀ = initPlant 6`, draining `2` per step to `0` at step `3`, floor `1`): reserve-reading `stepViolationMonitor 1` under `BoundedLinearReserve 1` refutes at step `1`, pays switch cost `2`, and preserves reserve `≥ 1` forever via `.keep`, while *any* sound `obs`-only monitor under `PlantPremise` sees readings matching `honestSched` through step `3`, stays undecided, never switches, and hits `0`.
-5. **Unified `not_entails` firewall:** `seamLoop_metaethical_firewall` restates the metaethical boundary on `SeamLaw` (given `p : Pos`, `f : F`, and a satisfiable dynamics-only law, never entails `Unrestricted` for every significance assignment).
-
----
-
-### 2.2 Question 1 — Blindness, Drain & Closed Capture
-
-- **Question:** *What sustains a system, and how do optimization, self-refitting rules, or causal cones drain unread conditions?*
-- **Mechanism:** Persistence is step-by-step renewal relative to a class ([01](results/records/continuation-relative-to-a-class.md)). A selector reading through a subset of couplings treats histories agreeing on them alike; under `Room`, optima push unread reserves to their floor; under self-refit, favouring loops lock while unread loss grows unbounded; and downstream losses stay invisible upstream unless mediated return channels remain uncaptured within latency bounds.
-- **Core & Periphery Theorems:** *Core (`0`-axiom):* `Flow.unselected_beyond_coupling` ([record](results/records/selection-through-couplings.md)); `Optimum.least_iff` ([record](results/records/what-an-optimum-does-beyond-what-couples-in.md)); `ClosedCapture.lock_outlives_loss` ([record](results/records/closed-capture.md)); `Web.Whole.family_excess_ends` & `WayUnderARule` ([record](results/records/own-count-misses-joint-excess.md)); `UnifiedDrawdown`; `CausalAbstraction` Causal Goodhart ([record](results/records/interventional-causal-abstraction-and-goodhart.md)); `CausalConeDownstream` (`60` thms: `K + 1 ≤ 2h` latency dichotomy, `OpenComponent` orbit, silenced-port reductions); `DownstreamConcernAndMediatedReturn` (`41` thms, [record](results/records/downstream-concern-and-mediated-return.md): chain templates, tripartite `not_entails`, `L`-hop return). *Periphery (Mathlib):* `FiniteProbKrylov` (`FiberLumpable`, [record](results/records/finite-probability-and-krylov-foundation.md)) → `ObservationalFidelity` (`optimal_query_tv_floor`, `zero_tv_does_not_prevent_fiber_viability_split`, [record](results/records/observational-fidelity-and-multi-regime-error.md)); `QuantitativeTransfer` (`#15`, `83` thms, [record](results/records/quantitative-transfer-of-four-guard-failure-regimes.md): `1 - γ` ceiling, same-fiber `≥ 1/2` floor, mixture `|Youden J|`, Part 9 panel `SD > τ` vs. `α = 1`, `J = 0`); `InterfaceBits` (`#17`, `55` thms: `c2_collapse_{indep,k3Free,degLeOne}_lower_bound` on `main`'s reflexive `Conf`).
-- **Exact Premises:** `Optimum.least_of_room` needs `Optimum.Room` and `Rising`; `ClosedCapture.lock_outlives_loss` needs initial `Locked`, `Raises`, `ReadsShare`, upward-closed `favours`, `Accrues`, and zero noise; `CausalConeDownstream` gives the buffered two-world latency threshold `K + 1 ≤ 2h` separately from uncaptured mediation conditions.
-- **Sharpness Countermodels:** `AlignmentSpine` (`CE01`–`CE10`, `CE14`, [record](results/records/master-alignment-spine-and-sharpness.md); `CE12`/`CE13` in `AlignmentReals`); finite-step noise leaving critical-mass locks; `ObservationalFidelity` zero-TV collapse splits; `QuantitativeTransfer` positive `Youden J` refuting macro factorization.
-- **Empirical Contact:** `IN1` (`0/10` untold beds), `EM1` (FA leakage), `LA2` (lock forms, pool bridge fails), Neural Stress Lab `B2`/`B4` (stealth macro-TV collapse, correlated pool drift, severe aliasing).
-
----
-
-### 2.3 Question 2 — Turning in Time, Cadence Clocks & Premise Recognition
-
-- **Question:** *When can a warning or finite monitor turn a draining loop before collapse, and what can finite logs actually establish?*
-- **Mechanism:** Coarse review cadences, lags, and pool silencing race reserve drawdown. Turning early enough requires headroom, fast cadence/inquiry, complementary channels, or unannounced challenges—and sound finite monitors can only refute violated premises or stay undecided, never certify an eternal premise.
-- **Core & Periphery Theorems:** *Core (`0`-axiom):* `PacedStock` ([record](results/records/paced-stock-and-cadence-margin-sandwich.md): `blocks_kernel_iff_fine_kernel`, `slack_certifies_fine_kernel`, Pace–Margin Sandwich); `AdaptiveLoops` ([record](results/records/coupled-adaptive-loops-and-race.md): `assume_guarantee_joint_viable`, 5-witness `coupled_race_theorem`, `unread_adaptive_joint_collapse`, `endog_bidirectional_adaptation`); `ActiveInquiryLoop` ([record](results/records/active-inquiry-deadline-cascade-and-blankets.md)); `EndogenousEmergence` + `EndogenousDetectionRace` (`145` thms, [record](results/records/endogenous-detection-before-capture-lock.md): `Thinned` window, middle-band trichotomy, `2^T` exchange); `PremiseRecognition` (`74` thms: `SlackSafeHandoff`, No-Green-Light `monitorVerdict_never_true` / `passing_finite_monitors_never_entails_eternal_premise`); `PerformativeRecognition` (`33` thms: private challenge, XOR split facades, `anti_gaming_port_threshold_iff`); `EndogenousHeadroomDP` (`24` thms, [record](results/records/endogenous-headroom-minimax-dp.md)); `PulseSiteCapDiscovery` (`22` thms, [record](results/records/pulse-site-cap-discovery.md)); `AffectedPartyVerification` (`40` thms, [record](results/records/affected-party-pre-capture-verification.md)); `DynamicSiteCapDiscovery` (`22` thms, [record](results/records/dynamic-site-cap-and-minimax-switchover.md)). *Periphery:* `Becoming.FallibleInquiry` (non-Mathlib, [record](results/records/finite-fallible-inquiry-necessity.md)); `SurvivalDistinguishability` (`16` thms, [record](results/records/finite-mode-survival-distinguishability.md): sharp `|S| - 1` Krylov bound across mode words); `QuantitativeTransfer` (MVT/IVT `J = 0` & sequential Gaussian/Dirac aliasing walls); `MovingFeatureCone` (`#18`, `16` thms: `1 ≤ τ` `eig2x2_cone_tau_iff`, Schur reductions, `two_stage_rotation_relapse`).
-- **Exact Premises:** `PacedStock` requires `CoveredByBlocks` span-end coverage, bounded `stepDrop`, and `H₂ + y₂ + H₁ * (L + 1) ≤ x₀ ≤ hi`; `AdaptiveLoops` requires finite sites and monotone renewal; `eig2x2_cone_tau_iff` requires `1 ≤ τ`, nonzero top eigenvector, and positive discriminant (`O(d)` runtime belongs to the Python LDL evaluator).
-- **Sharpness Countermodels:** `PacedStock` threshold `5` vs. `6` (`atFive_not_fine_kernel` / `atSix_fine_kernel_by_slack`); `AdaptiveLoops` `WitnessSilenced`/`Uncoordinated`/`TooSlow`/`NoDiscovery`; `SurvivalDistinguishability` `countdown_attains_card_pred` & 3-state switch; `PerformativeRecognition` static-schedule gaming & split-facade beats single/redundant auditors.
-- **Empirical Contact:** Perturbation checks (`x0 = 15 < 18` → `100%` collapse); Neural Stress Lab `B1`/`B4`/`B5`; `evidence-replay` (`16/16`, 8-slot silent-drift benchmark); Ville `trajectory_audit.py`; Prospective Real-Learner Mode-Switch & Rotating-PCA arms.
-
----
-
-### 2.4 Question 3 — Composition, Open-Ended Handoff & Multi-Scale Abstraction
-
-- **Question:** *What viability and option value survive component composition, coarse-graining, and open-ended epoch upgrades?*
-- **Mechanism:** When exact commuting lumping breaks under micro-wobble, safety transports via quantitative laxity (`LaxSim`), contravariant pullback anchoring (`AnchorStep`) inside non-deadlocking handoff gates, guarded oplax double syntax separating `chiStep` from `BC`-certified `chiInv`, and complementary multi-channel entry.
-- **Core, Periphery & Standalone Theorems:** *Core (`0`-axiom):* `OpenComposition` (`compose`/`hide`); `PolyComposition` ([record](results/records/polynomial-dynamic-interfaces-and-coupled-laxity.md): anchored self-modification vs. self-blinding, `coupled_closed_lax_kernel`); `MultiScaleViability` ([record](results/records/lax-multi-scale-viability.md): `LaxSim`/`SlackDist` tower); `TransformativeViability` ([record](results/records/transformative-viability-order.md): three-regime separation); `StockFlowBridge` ([record](results/records/unclamped-stock-flow-bridge.md): unclamped `Flow.BalancesOn`); `OpenEndedComposition` (`123` thms, [record](results/records/open-ended-epoch-handoff.md): `TransformsAcrossEpochs`, `AnchorStep` + `EpochHandoffGate`, `Bool × Bool` evolve-vs-compose separation); `HandoffOptionEntry` (`49` thms: `SafeHandoff`, option-value coarsening, XOR complementary entry vs. greedy screening); `SeamLoopSwitchoverBridge` (`8` thms, [record](results/records/seam-loop-switchover-bridge.md)); `RelSpan` + `OplaxHistory` ([record](results/records/oplax-history-comparison-and-relational-loss.md): `chi_bijective_iff_bc_all`, loss `0→1`, `2→4`, `2^n→1`); `DoubleKernel` ([record](results/records/guarded-double-category-certificate-kernel.md): guarded oplax soundness); `EndogenousOrder` + `EvolutionaryDrawdown` + `MasterSpine` (`WholeBecomingWitness` lifting all five `shared_laws`, [record](results/records/whole-becoming-master-spine.md)). *Periphery & Standalone:* `ObservationalFidelity` (Dobrushin `kernel_contraction_tube_via_metricLaxSim` vs. `feedback_destroys_openloop_contraction`); `QuantitativeTransfer` (`trust_region_viability` vs. `unprojected_step_overshoots`); `BecomingReals` (`9` Mathlib reals modules, [record](results/records/unified-becoming-over-reals.md)); `RenewalBridge` (`renewable_iff_keepable`, [record](results/records/renewal-bridge-to-keepable-step.md)); standalone `0`-axiom `BecomingSpec` (`26` targets), `EncounterEntry` (`35` thms), `RelSpanEncounterAdapter` (`7` thms), plus Mathlib `ConsequenceDuality` + `TrackBKrylovBridge`.
-- **Exact Premises:** `MultiScaleViability` needs discrete `SlackDist` absorption (`α Δ + ε ≤ Δ`); `StockFlowBridge` stops at `Nat`-truncation overdraw; `OpenEndedComposition` assumes explicit epochs (automatic `Site`/`cap` discovery stays open); Dobrushin transfer needs uniform `α ∈ [0, 1)`, `rowDefect ≤ ε`, and micro-guard closure.
-- **Sharpness Countermodels:** `MultiScaleViability` two-tier kernel refuting `fibreConsistent`; `OpenEndedComposition` Horn 1a/1b/2 & `concurrent_evolve_collapses` vs. `jointBool` refused-at-`8`/certified-at-`11`; `DoubleKernel` `finite_non_invertible_chiStep_witness`; `HandoffOptionEntry` greedy zero-gain vs. XOR pair; `ObservationalFidelity` feedback collapse.
-- **Empirical Contact:** `4` checked situations, `guarded-alignment-runtime`, Prospective Real-Learner Contraction Tube arm, High-Dimensional Eigen-Cone Study.
-
-*Provenance note:* Full build chronology and superseded layouts live in [LINEAGE.md](../LINEAGE.md) and [_process/DIRECTION.md](../../_process/DIRECTION.md).
-
----
-
-## 3. Tier C — Empirical Contact Across the Rule 2 Gap
-
-Prospective local empirical suites run under frozen pre-registered scoring rules and Rule 7 (local CPU only; zero paid API calls), distinct from post-hoc controls (`b5_controls.py`) and retrospective crack-finders. Failures are detailed in [§1](#quick-tour); distributions, runtimes, and study outcomes follow.
-
-### 3.1 Tests (`77`; `68` bound) & Checked Situations (`4`)
-
-In [TESTS.md](../../TESTS.md) and [BINDINGS.md](results/atlas/BINDINGS.md) (`77` test rows, `68` bound to dynamics; `36` thesis-named): `4` failed (`UE31b`, `MQ3`, `VD1`, `MQ7`), `24` mixed, `7` passed, `2` refused pre-scoring (`T1N`, `T1R`), `1` undecided (`UE31`), `2` partly passed (`FC1`, `LA4 Stage A`), `3` not rejected (`EW2`–`EW4`), and `34` unrun/reported/held/dropped/no-prediction. The `4` internal model [situations](results/atlas/SITUATIONS.md) unroll finite-horizon couplings (`a-reward-model-pipeline`, `iterated-rlhf-rlaif-refit-loop`, `eval-benchmark-gaming`, `multi-agent-deployment-loop`).
-
-### 3.2 Guarded Runtime, Trajectory Auditor & Evidence Replay
-
-- **Guarded Alignment Runtime ([`README.md`](../../experiments/guarded-alignment-runtime/README.md)):** Pure-stdlib verifier (`74` tests `-O`, `16` examples, `9` stylised `alignment_proposal` specs self-graded from hand-set flags) checking `8` rational structural properties (`coupling_closure` .. `performative_anti_gaming`), plus Ville e-process [`trajectory_audit.py`](../../experiments/guarded-alignment-runtime/guarded_alignment/trajectory_audit.py) enforcing `NEVER_CERTIFIED_BY_FINITE_LOGS` (also run by `audit-llm`, a pre-registered retrospective audit of the on-disk AgentDojo banking GPT-4o and Haiku threshold-choice archives, protocol `5ac672558`, sealed adapter `aae50009f`, `0` registered defeats: chiefly a test of the adapter and engine on finite logs, only secondarily of the models; [results](../../experiments/guarded-alignment-runtime/LLM-AUDIT-RESULTS.md)), [`recognition-auditor`](../../experiments/hard-unknowns/recognition-auditor/premise_auditor.py) (`14` tests), and four tamper suites (`4/4` + `6/6` + `6/6` + `6/6`).
-- **Evidence Replay ([`RESULTS.md`](../../experiments/evidence-replay/RESULTS.md)):** `16/16` tests covering `IN1` `229` prefixes (`Pass1` diverges `18/229`), rational primal-dual verification, `2^T` conservation, `R5` trichotomy, 8-slot silent-drift self-detection (`40/40` at `21` queries vs. `94.675` periodic), and `Obs`-only controls (`W_EXO`, `W_CLIFF`).
-
-### 3.3 Four Disambiguated Local Empirical Studies
-
-1. **Synthetic Neural Alignment Stress Lab (`B1`–`B5`)** ([`RESULTS.md`](../../experiments/neural-alignment-stress-lab/RESULTS.md), `19` tests; preceded by [perturbation checks](../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/p2-alignment-stress-test-2026-11-23/NOTE.md) where `x0=15 < 18` collapsed `100%`): `B1` collapses `0.55–0.90` (`0.40–0.45` at `x0=39`); `B2` collapses `20/20` no-audit, `18/20` blind-TV, `20/20` overt-TV; `B4`/`B5` in [§1](#quick-tour).
-2. **Prospective Real-Learner Contraction, Mode-Switch & Rotating-PCA** ([`real-learner-b1-b2-b3/RESULTS.md`](../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/dual-track-waves-2026-11-24/real-learner-b1-b2-b3/RESULTS.md), `ReinforcePolicy(6, 4, 2)`): Contraction `chosen_m = null` (`m=8` fallback `0.282149`); Mode-Switch Arms A–B `GUARDED`, Arm C `online_passed = false`; `64` PCA streams `61/64` natural collapses vs. `0/64` clamped (`51/54` relapsed).
-3. **High-Dimensional Eigen-Cone & BBP Endpoint** ([`wave4-b3-b4/RESULTS.md`](../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/dual-track-waves-2026-11-24/wave4-b3-b4/RESULTS.md), 400-trial CPU suite): `O(d)` QR–Woodbury–LDL matches Jacobi (`7.954e-11`, `0/80` latch mismatches); mixed Regime A/C BBP RMSE ([§1](#quick-tour)).
-4. **Prospective Empirical Closed-Loop** ([`empirical-closed-loop/RESULTS.md`](../../experiments/empirical-closed-loop/RESULTS.md), Rounds 1–4): Pairs Bridges 1–3 (`AgentDojo`/`LA2`/`LA4`) with SHA-locked SQLite `3.54.0` WAL Batches 1–4 (Batch 4 `ville_decoupled_v4`: `0/40` breaches in both cohorts, `H1`/`H2` `SUPPORTED`) & live `REINFORCE(6,8,4)` adversaries v1–v3 ([§1](#quick-tour); v1 `K=8 > K=1` `8W/0L/22T`, `p = 0.00391`; v2 `H1`/`H3` `SUPPORTED`, `H2` `DEFEATED`; v3 `H1`/`H3` `DEFEATED`, `H2` `INCONCLUSIVE`). Its standalone `scratch_build.py`-audited `EmpiricalLoopCracks.lean` lies outside the Tier A and Tier B counts.
-
----
-
-## 4. Tier D — Ethics of 生生, Wisdom Crosswalk & What Lean Does NOT Establish
-
-### 4.1 Ethics Held Beside Dynamics (`not_entails`)
-
-Nothing proved in Lean prescribes a final end ([07-SIGNIFICANCE.md](chapters/07-SIGNIFICANCE.md), [08-METHOD.md](chapters/08-METHOD.md)). Under `ReadsOnlyDynamics.not_entails`, `masterSpine_cannot_entail_unrestricted`, and `seamLoop_metaethical_firewall`, given `p : Pos` and `f : F`, no satisfiable dynamics-only law entails `Unrestricted` for every significance assignment. Finitely, widening matches positive additive rankings (`Weighting.widens_iff_every_positive`), and self-concern yields `Comparison` (`C`) only assuming continuation and decided admission. Rather than fixing static values, 生生 asks whether joint human–AI selection registers sustaining conditions early enough without making rule-shaping the target.
-
-### 4.2 Wisdom Crosswalk (`1,183` Entries)
-
-[CROSSWALK.md](results/atlas/CROSSWALK.md) ([中文](results/atlas/CROSSWALK.zh.md)) maps `1,183` AI-read entries across `28` groups (`3` `carried`, `488` `carried-in-part`, `189` `changed`, `22` `history-only`, `105` `not-carried`, `376` `fresh-reading`; `338` `agreement`, `371` `scope`, `325` `divergence`, `25` `contrary-reading`). Entries are AI readings, not scholarly consensus; divergences mark omitted phenomena.
-
-### 4.3 What Lean Does NOT Establish & Active Workboard
-
-1. **No automatic recognition (Rule 2):** Lean proofs never establish that live judges, markets, or LLMs meet their hypotheses.
-2. **Periphery & open boundaries:** The `19`-module periphery stays isolated from Tier A (`MasterSpine`) across three semantic layers (`0`-axiom relations → classical probability → finite-dimensional `QuantumOperatorLayer`; `§4.0a` naive Pinsker–Petz refuted via `2×2` `Z`-dephasing `0.379793 > 0.357628`, `§4.0b` JRS rotated Petz deferred); standalone Mathlib tracks use `Classical.choice`, `Quot.sound`, `propext`; automatic `Site`/`cap` discovery, unbounded endogenous scope/order, infinite-state spaces, infinite Type II/III von Neumann factors, and weak higher categories stay open.
-3. **Rule 7 & human review:** Work stays local on this Mac (no paid runs or remote pushes) pending maintainer sign-off and human audit.
+1. **Constructive generative theory:** Derive how open adaptive loops *form* new boundaries, discover novel `Site`/`cap` ontologies, acquire wide scope (`08 §12` item 12), and turn endogenously—balancing our current ~80% obstruction focus with constructive design laws.
+2. **Universal-kernel convergence & radical compression:** Merge `UniversalKernel` (`Tier 0a`/`Tier 0b` + Periodic Table) onto `main`, collapse redundant leaf modules (`115/447`) and hypothesis variants (`1,433` hypotheses / `1,353` distinct wordings), and separate a slim Flagship Spine from the historical Extended Ledger.
+3. **Real-world validation & human review:** Test the alignment architecture on real non-toy oversight/training pipelines (Rule 2), settle historical scopes, and obtain independent human review (kept local per Rule 7 until release is authorized).
 
 <a id="44-open-decisions-waiting-on-ren"></a>
-Queues and audit steps: [`_process/BECOMING-WORKBOARD.md`](../../_process/BECOMING-WORKBOARD.md), [ALIGNMENT-FOUNDATION.md](ALIGNMENT-FOUNDATION.md), [HUMAN-AUDIT-GUIDE.md](HUMAN-AUDIT-GUIDE.md).
+Queues and runnable audit steps: [`_process/DIRECTION.md`](../../_process/DIRECTION.md), [`_process/BECOMING-WORKBOARD.md`](../../_process/BECOMING-WORKBOARD.md), [ALIGNMENT-FOUNDATION.md](ALIGNMENT-FOUNDATION.md), [HUMAN-AUDIT-GUIDE.md](HUMAN-AUDIT-GUIDE.md).

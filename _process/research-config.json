@@ -14,7 +14,7 @@
   "readme_opening": null,
   "standard_boundaries": "theories/becoming/results/data/standard-boundaries.json",
   "record_snapshots": "_process/architecture/history",
-  "readme_status": "Active Lean-first research repository: a machine-checked premise ledger and failure-first stress suite, evolving as proofs and tests revise the map.",
+  "readme_status": "Active Lean-first research repository: a compositional theory of becoming, AI alignment, and a checkable public map across scales.",
   "readme_first_screen": "_process/navigation/README-FIRST-SCREEN.md",
   "readme_lead": "_process/navigation/README-LEAD.md",
   "readme_repository": "_process/navigation/REPOSITORY.md",
@@ -222,8 +222,8 @@
     "repository": "yongxu/theories",
     "title": "The Theory of Becoming",
     "title_zh": "生灭变化之论",
-    "description": "A Lean-first machine-checked map of how goings-on form, persist, adapt, and end within one relational unfolding, organized in three cooperating layers: coupled adaptive alignment theory, a 0-axiom relational core with an isolated 19-module applied periphery spanning relations, classical probability, and finite-dimensional non-commutative operator algebras, and wisdom and the ethics of 生生 held beside dynamics via not_entails; empirical and stress tests are reported failures first.",
-    "description_zh": "一张以 Lean 4 形式化证明为核心、可在机器上独立核验的生灭变化地图，按三层协同架构展开：耦合适应系统对齐理论、零公理关系核心与横跨“关系→经典概率→有限维非对易算子代数”的 19 个隔离外围模块，以及经 not_entails 防火墙与动力学并立的智慧与生生伦理；经验与压力检验一律先报失效。",
+    "description": "A Lean-first machine-checked compositional theory of how complex adaptive systems form, persist, evolve, and coordinate across scales within one relational unfolding—uniting AI alignment architecture, a 0-axiom core with an isolated 19-module applied periphery (relations, classical probability, and QuantumOperatorLayer), and wisdom and the ethics of 生生 held beside dynamics via not_entails.",
+    "description_zh": "一部以 Lean 4 形式化证明为核心、横跨尺度的耦合适应系统组合理论：刻画过程如何形成、持续、演化与协同，涵盖 AI 对齐架构设计、零公理关系核心与横跨“关系→经典概率→有限维非对易算子代数”的 19 个隔离外围模块，以及经 not_entails 防火墙与动力学并立的智慧与生生伦理。",
     "pages": [
       "README.zh.md",
       "MAP.md",
@@ -484,7 +484,7 @@
         "path": "theories/becoming/ALIGNMENT-FOUNDATION.md",
         "zh": "theories/becoming/ALIGNMENT-FOUNDATION.zh.md",
         "label": "Alignment foundation",
-        "text": "The three-layer convergence joining the 0-axiom core, 17+2 periphery (relations, classical probability, and QuantumOperatorLayer), stylised runtime, and failure-first stress and real-learner bounds.",
+        "text": "Compositional architectural alternative to fixed-value alignment: eight pipeline questions, constructive design principles, 0-axiom core + 17+2 periphery, executable runtime, and stress-lab limits.",
         "group": "Read"
       },
       {
@@ -562,7 +562,7 @@
         "zh": "theories/becoming/CANONICAL-MAP.zh.md",
         "label": "The canonical map",
         "group": "See",
-        "text": "One cold-read synthesis joining the 0-axiom core, 17+2 periphery (relations, classical probability, and non-commutative QuantumOperatorLayer), 66 registered tests (57 bound to dynamics; failures first), stylised runtime, stress lab, real-learner bounds, and wisdom/ethics boundaries."
+        "text": "Unified cold-read synthesis across relations, classical probability, and non-commutative operator algebras (17+2 periphery): flagship SeamLoop mechanisms, wisdom and 生生, 77 tests (68 bound), and live repository ledger."
       },
       {
         "path": "theories/becoming/results/atlas/PREMISE-FAMILIES.md",
