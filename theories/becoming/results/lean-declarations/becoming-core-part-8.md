@@ -11,6 +11,27 @@ Theorems and lemmas are individually listed; definitions and type declarations s
 
 ## Becoming pure core, part 8 of 8
 
+<a id="module-35300d43c3ed"></a>
+
+<details>
+<summary>SignificanceStatements.lean — 5 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SignificanceStatements.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/README.md) · Core receipt: core layer, bytes as checked
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SignificanceStatements.lean`
+
+Imports: `Becoming.Relevance`, `Becoming.Extension`, `Becoming.GrammarScope`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [Becoming.SignificanceStatements.noOutside_iff_paths_livingSignificance](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SignificanceStatements.lean#L56) | 56 |
+| [Becoming.SignificanceStatements.paths_extension_iff_grammar](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SignificanceStatements.lean#L66) | 66 |
+| [Becoming.SignificanceStatements.paths_comparison_grammar](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SignificanceStatements.lean#L74) | 74 |
+| [Becoming.SignificanceStatements.widens_iff_retains_adds_root](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SignificanceStatements.lean#L84) | 84 |
+| [Becoming.SignificanceStatements.paths_one_object_root](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SignificanceStatements.lean#L97) | 97 |
+
+</details>
+
 <a id="module-c5c02f33d020"></a>
 
 <details>

@@ -660,7 +660,7 @@ The theory graph has 3,392 nodes (1,724 text, 615 result, 561 section, 448 modul
 
 ## Declarations
 
-The core run lists 32,246 declarations. The atlas's dynamics name 4,082, of which 3,528 are in the core run's list and the rest in the periphery (the atlas render checks that each is declared in a live Lean file). Of the 4,197 times a dynamic names a declaration, 18 name one that none of the dynamic's own records lists, so the declaration joins the dynamic to no record; 398 of the declarations named are listed by more than one record. The records list 27,501 declarations, 24,829 of them by the core run's name. The Lean catalogue (`lean-index.json`) is loaded in the index the command writes and not read here: the same render writes it later, so a page reading it would lag a render.
+The core run lists 32,263 declarations. The atlas's dynamics name 4,082, of which 3,528 are in the core run's list and the rest in the periphery (the atlas render checks that each is declared in a live Lean file). Of the 4,197 times a dynamic names a declaration, 18 name one that none of the dynamic's own records lists, so the declaration joins the dynamic to no record; 398 of the declarations named are listed by more than one record. The records list 27,505 declarations, 24,834 of them by the core run's name. The Lean catalogue (`lean-index.json`) is loaded in the index the command writes and not read here: the same render writes it later, so a page reading it would lag a render.
 
 ## Ambiguous joins
 

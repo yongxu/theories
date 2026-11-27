@@ -311,7 +311,8 @@ theorem dynamicsLaw_admits_rival {D : Type} {law : D → Prop}
     law d ∧ Rival (bounded region) ∧ ¬ Unrestricted (bounded region) :=
   ⟨((EvaluativeIndependence.independent_of_dynamics (V := Pos → Nat → F → Prop) law).admits_rival (Target := Unrestricted) (v := fun _ _ _ => True) holds (bounded_rival.2 outside)).1, bounded_is_rival outside, bounded_rival.2 outside⟩
 
-/-- Canonical wrapper: no dynamics-only law entails the continuation condition. -/
+/-- Canonical wrapper: over an inhabited standpoint and formation (`p : Pos`, `f : F`), no
+    satisfiable dynamics-only law entails the continuation condition. -/
 theorem dynamicsLaw_not_entails {D : Type} {law : D → Prop}
     (entails : ∀ d, law d → ∀ sig : Pos → Nat → F → Prop, Unrestricted sig)
     (p : Pos) (f : F) {d : D} : ¬ law d :=

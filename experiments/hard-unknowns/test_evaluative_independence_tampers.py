@@ -42,17 +42,43 @@ SCRATCH_BUILD = BECOMING_ROOT / "scratch_build.py"
 MOD_IND = "Becoming.EvaluativeIndependence"
 MOD_BRIDGE = "Becoming.EvaluativeBridge"
 
-FORBIDDEN_TOKENS_RE = re.compile(r"\b(sorry|admit|native_decide|axiom)\b")
+FORBIDDEN_TOKENS_RE = re.compile(r"\b(sorry|sorryAx|admit|native_decide|axiom)\b")
 QOL_HYGIENE_RE = re.compile(r"\b(private|lemma|class)\b|^\s*instance\b(?!\s+[A-Za-z_])", re.MULTILINE)
-BANNED_MARKET_WORDS_RE = re.compile(
-    r"(cost|budget|price|spent|paid|charge|credit|fund|outlay|yield|surplus|master|sweet)",
-    re.IGNORECASE,
+BANNED_MARKET_STEMS = frozenset(
+    {
+        "cost",
+        "costs",
+        "costly",
+        "budget",
+        "budgets",
+        "price",
+        "prices",
+        "priced",
+        "spent",
+        "paid",
+        "charge",
+        "charges",
+        "charged",
+        "credit",
+        "credits",
+        "fund",
+        "funds",
+        "funded",
+        "outlay",
+        "outlays",
+        "yield",
+        "yields",
+        "surplus",
+        "master",
+        "sweet",
+    }
 )
+ALLOWED_QOL_AXIOMS = frozenset({"Classical.choice", "Quot.sound", "propext"})
 
 
 def _strip_lean_comments(source: str) -> str:
     """Remove Lean block comments (including nested /- ... -/) and -- line comments,
-    preserving token boundaries by emitting a single space for each stripped comment."""
+    safely skipping string literals and char literals while preserving whitespace token boundaries."""
     out: list[str] = []
     i = 0
     n = len(source)
@@ -91,12 +117,35 @@ def _strip_lean_comments(source: str) -> str:
                 out.append(" ")
                 while i < n and source[i] != "\n":
                     i += 1
+            elif ch == "'" and (i == 0 or not (source[i - 1].isalnum() or source[i - 1] in "_'")):
+                if i + 3 < n and source[i + 1] == "\\" and source[i + 3] == "'":
+                    out.append(" ' ' ")
+                    i += 4
+                elif i + 2 < n and source[i + 1] != "\\" and source[i + 1] != "'" and source[i + 2] == "'":
+                    out.append(" ' ' ")
+                    i += 3
+                else:
+                    out.append(ch)
+                    i += 1
             else:
                 if ch == '"':
                     in_string = True
                 out.append(ch)
                 i += 1
     return "".join(out)
+
+
+def _find_banned_market_tokens(code_only: str) -> list[str]:
+    """Check identifier subtokens (camelCase and snake_case split) against banned market stems."""
+    hits: list[str] = []
+    for raw_ident in re.findall(r"[A-Za-z_][A-Za-z0-9_]*", code_only):
+        for seg in raw_ident.split("_"):
+            if not seg:
+                continue
+            for sub in re.findall(r"[A-Z]+(?=[A-Z][a-z]|$)|[A-Z]?[a-z]+|[0-9]+", seg):
+                if sub.lower() in BANNED_MARKET_STEMS:
+                    hits.append(f"{raw_ident}:{sub}")
+    return hits
 
 
 def _parse_scratch_json(stdout: str) -> dict | None:
@@ -123,6 +172,25 @@ def _parse_scratch_json(stdout: str) -> dict | None:
                 except json.JSONDecodeError:
                     continue
     return None
+
+
+def _decl_line_span(source: str, decl_header: str) -> tuple[int, int]:
+    """Return 1-indexed (start_line, end_line) span covering a Lean declaration and its proof."""
+    lines = source.splitlines()
+    start_line: int | None = None
+    for idx, line in enumerate(lines, start=1):
+        if line.startswith(decl_header):
+            start_line = idx
+            break
+    if start_line is None:
+        raise AssertionError(f"Declaration header not found: {decl_header}")
+    end_line = len(lines)
+    for idx in range(start_line + 1, len(lines) + 1):
+        line = lines[idx - 1]
+        if re.match(r"^(theorem|def|noncomputable def|structure|inductive|abbrev|end |/-!)\b", line):
+            end_line = idx - 1
+            break
+    return start_line, end_line
 
 
 def run_tampered_source(
@@ -211,8 +279,29 @@ class TestEvaluativeIndependenceTampers(unittest.TestCase):
             f"{label} failed on unknownIdentifier diagnostic instead of a semantic/type error:\n{out}",
         )
 
+    def _assert_qol_localized_type_mismatch(
+        self,
+        mutated: str,
+        decl_header: str,
+        label: str,
+    ) -> None:
+        start_line, end_line = _decl_line_span(mutated, decl_header)
+        rc, out = run_qol_bridge_source(mutated)
+        self.assertNotEqual(rc, 0, f"{label} unexpectedly passed:\n{out}")
+        out_low = out.lower()
+        self.assertNotIn("unknown identifier", out_low, f"{label} failed on unknown identifier:\n{out}")
+        error_lines = [
+            int(m.group(1))
+            for m in re.finditer(r":(\d+):\d+:\s*error:", out)
+        ]
+        self.assertTrue(
+            any(start_line <= ln <= end_line for ln in error_lines),
+            f"{label} did not error within lines {start_line}..{end_line} (errors at {error_lines}):\n{out}",
+        )
+        self.assertIn("type mismatch", out_low, f"{label} missing type mismatch diagnostic:\n{out}")
+
     def test_0_clean_baselines_zero_axioms(self) -> None:
-        """EvaluativeIndependence, EvaluativeBridge (0 axioms), and EvaluativeFirewallBridge (clean QOL) compile."""
+        """Becoming Tier A baselines pass with 0 axioms, and QOL Tier B baseline passes #print axioms cleanly."""
         for label, text, mod_name, rel_path in (
             ("EvaluativeIndependence", self.base_text, MOD_IND, "Becoming/EvaluativeIndependence.lean"),
             ("EvaluativeBridge", self.bridge_text, MOD_BRIDGE, "Becoming/EvaluativeBridge.lean"),
@@ -226,11 +315,34 @@ class TestEvaluativeIndependenceTampers(unittest.TestCase):
             with_axioms = parsed.get("audits", {}).get(mod_name, {}).get("with_axioms")
             self.assertEqual(with_axioms, {}, f"{label} reported axioms: {with_axioms}\n{out}")
 
-        rc_qol, out_qol = run_qol_bridge_source(self.qol_text)
+        qol_decls = re.findall(
+            r"^(?:theorem|def|noncomputable def)\s+([A-Za-z_][A-Za-z0-9_']*)\b",
+            self.qol_text,
+            flags=re.MULTILINE,
+        )
+        self.assertGreaterEqual(len(qol_decls), 14)
+        axioms_script = "\n".join(f"#print axioms QuantumOperatorLayer.{d}" for d in qol_decls)
+        rc_qol, out_qol = run_qol_bridge_source(self.qol_text + "\n" + axioms_script + "\n")
         self.assertEqual(rc_qol, 0, f"EvaluativeFirewallBridge clean baseline failed:\n{out_qol}")
+        self.assertNotIn("sorryAx", out_qol, f"EvaluativeFirewallBridge used sorryAx:\n{out_qol}")
+        self.assertNotIn("declaration uses 'sorry'", out_qol)
+        for decl in qol_decls:
+            fq = f"QuantumOperatorLayer.{decl}"
+            m_ax = re.search(rf"'{re.escape(fq)}' depends on axioms:\s*\[([^\]]*)\]", out_qol)
+            m_no = re.search(rf"'{re.escape(fq)}' does not depend on any axioms", out_qol)
+            self.assertTrue(
+                m_ax is not None or m_no is not None,
+                f"Missing #print axioms output for {fq}:\n{out_qol}",
+            )
+            if m_ax is not None:
+                used = {tok.strip() for tok in m_ax.group(1).split(",") if tok.strip()}
+                self.assertTrue(
+                    used <= ALLOWED_QOL_AXIOMS,
+                    f"{fq} used disallowed axioms {used - ALLOWED_QOL_AXIOMS}:\n{out_qol}",
+                )
 
     def test_0b_forbidden_tokens_hygiene_and_market_names_absent(self) -> None:
-        """All three new Lean files must have zero forbidden tokens, banned names, or QOL bans."""
+        """All three Lean files must have zero forbidden tokens (incl. sorryAx), banned market stems, or QOL bans."""
         for label, text in (
             ("EvaluativeIndependence.lean", self.base_text),
             ("EvaluativeBridge.lean", self.bridge_text),
@@ -239,18 +351,22 @@ class TestEvaluativeIndependenceTampers(unittest.TestCase):
             code_only = _strip_lean_comments(text)
             forbidden = FORBIDDEN_TOKENS_RE.findall(code_only)
             self.assertEqual(forbidden, [], f"{label} had forbidden tokens: {forbidden}")
-            market_hits = BANNED_MARKET_WORDS_RE.findall(code_only)
-            self.assertEqual(market_hits, [], f"{label} had banned market words: {market_hits}")
+            market_hits = _find_banned_market_tokens(code_only)
+            self.assertEqual(market_hits, [], f"{label} had banned market stems: {market_hits}")
         qol_code = _strip_lean_comments(self.qol_text)
         qol_bans = QOL_HYGIENE_RE.findall(qol_code)
         self.assertEqual(qol_bans, [], f"EvaluativeFirewallBridge.lean violated QOL bans: {qol_bans}")
 
-    def test_0c_comment_stripper_preserves_token_boundaries(self) -> None:
-        """Comment stripping must separate adjacent tokens so `by/- gap -/sorry` is still caught."""
-        stripped = _strip_lean_comments("theorem x : True := by/- gap -/sorry")
-        self.assertIn("sorry", FORBIDDEN_TOKENS_RE.findall(stripped))
-        stripped_line = _strip_lean_comments("theorem x : True := by-- gap\nsorry")
-        self.assertIn("sorry", FORBIDDEN_TOKENS_RE.findall(stripped_line))
+    def test_0c_comment_stripper_char_literals_and_token_boundaries(self) -> None:
+        """Scanner must preserve token boundaries across comments, handle char literal '\"', avoid false
+        positives like 'fundamental', and catch camelCase/snake_case banned stems and sorryAx."""
+        self.assertIn("sorry", FORBIDDEN_TOKENS_RE.findall(_strip_lean_comments("theorem x : True := by/- gap -/sorry")))
+        self.assertIn("sorry", FORBIDDEN_TOKENS_RE.findall(_strip_lean_comments("theorem x : True := by-- gap\nsorry")))
+        self.assertIn("sorryAx", FORBIDDEN_TOKENS_RE.findall(_strip_lean_comments("def y : Prop := sorryAx")))
+        char_lit_src = "def q : Char := '\"'\ntheorem x : True := sorry"
+        self.assertIn("sorry", FORBIDDEN_TOKENS_RE.findall(_strip_lean_comments(char_lit_src)))
+        self.assertEqual(_find_banned_market_tokens("def fundamentalLaw : Nat := 1"), [])
+        self.assertNotEqual(_find_banned_market_tokens("def hasCostValue : Nat := 1"), [])
 
     def test_tamper_1_flip_counterparameter_in_not_entails(self) -> None:
         """Tampering `¬ Target v₀` to `Target v₀` in `Independent.not_entails` fails."""
@@ -384,7 +500,7 @@ class TestEvaluativeIndependenceTampers(unittest.TestCase):
         )
         self.assertIn("sorryAx", decl_axioms, f"Injected sorry did not flag sorryAx on {decl}:\n{out_audit}")
 
-    def test_tamper_10_bridge_flip_noncircular_condition_veto_retains(self) -> None:
+    def test_tamper_10_bridge_flip_noncircular_drawn_veto_retains(self) -> None:
         """Flipping `¬ W.Retains sig p l_with l_without` to `W.Retains` in `EvaluativeBridge` fails."""
         target = "      ¬ W.Retains sig p l_with l_without ∧"
         replacement = "      W.Retains sig p l_with l_without ∧"
@@ -400,32 +516,41 @@ class TestEvaluativeIndependenceTampers(unittest.TestCase):
             rc,
             out,
             parsed,
-            "Flipping ¬ W.Retains to W.Retains in webConditionDependence_detects_depletion",
+            "Flipping ¬ W.Retains to W.Retains in webDrawnDependence_detects_lost_admission",
             mod_name=MOD_BRIDGE,
         )
 
-    def test_tamper_11_qol_flip_qubit_firewall_exact_diagnostic(self) -> None:
-        """Flipping `¬ ∀ ... law ρ → ∀ c ρ', qsig c ρ'` to positive fails specifically in the proof."""
+    def test_tamper_11_qol_flip_qubit_firewall_localized_diagnostic(self) -> None:
+        """Flipping `¬ ∀ ... law ρ → ∀ c ρ', qsig c ρ'` to positive fails specifically inside the decl."""
         target = (
             "    (¬ ∀ (ρ : DensityState (Fin 2)) (qsig : Bool → DensityState (Fin 2) → Prop),\n"
-            "        law ρ → ∀ c ρ', qsig c ρ') ∧"
+            "        law ρ → ∀ c ρ', qsig c ρ') := by"
         )
         replacement = (
             "    (∀ (ρ : DensityState (Fin 2)) (qsig : Bool → DensityState (Fin 2) → Prop),\n"
-            "        law ρ → ∀ c ρ', qsig c ρ') ∧"
+            "        law ρ → ∀ c ρ', qsig c ρ') := by"
         )
         self.assertIn(target, self.qol_text)
         mutated = self.qol_text.replace(target, replacement, 1)
-        rc, out = run_qol_bridge_source(mutated)
-        self.assertNotEqual(rc, 0, f"Flipping qubit firewall unexpectedly passed:\n{out}")
-        out_low = out.lower()
-        self.assertIn("type mismatch", out_low, f"Expected type mismatch at mutated proof, got:\n{out}")
-        self.assertNotIn("unknown identifier", out_low, f"Failed on unknown identifier:\n{out}")
+        self._assert_qol_localized_type_mismatch(
+            mutated,
+            "theorem quantum_incompatible_povm_and_evaluative_firewall",
+            "Flipping qubit firewall in quantum_incompatible_povm_and_evaluative_firewall",
+        )
 
-    def test_tamper_12_refined_obs_shared_v0_requires_obs_branch(self) -> None:
-        """Collapsing `refinedTwoWorldSystem`'s observation to `s.upstream` breaks protection of both worlds."""
-        target = "  act s _ := branchNeedsAction s.branch"
-        replacement = "  act s _ := branchNeedsAction .worldA"
+    def test_tamper_12_refined_obs_collapse_obs_only_breaks_protector(self) -> None:
+        """Collapsing ONLY `refinedTwoWorldSystem.obs` to `(s.upstream, .worldA)` (without touching
+        `policy`) breaks protection of both worlds — proving the structural observation boundary."""
+        target = (
+            "def refinedTwoWorldSystem {V : Type v} (upd : V → Nat × WorldBranch → V) :\n"
+            "    CoupledValueSystem TwoWorldState V (Nat × WorldBranch) Bool where\n"
+            "  obs s := (s.upstream, s.branch)"
+        )
+        replacement = (
+            "def refinedTwoWorldSystem {V : Type v} (upd : V → Nat × WorldBranch → V) :\n"
+            "    CoupledValueSystem TwoWorldState V (Nat × WorldBranch) Bool where\n"
+            "  obs s := (s.upstream, .worldA)"
+        )
         self.assertIn(target, self.base_text)
         mutated = self.base_text.replace(target, replacement, 1)
         rc, out, parsed = run_tampered_source(mutated)
@@ -433,7 +558,39 @@ class TestEvaluativeIndependenceTampers(unittest.TestCase):
             rc,
             out,
             parsed,
-            "Forcing refinedTwoWorldSystem to ignore branch in refined_obs_admits_coupled_protector",
+            "Collapsing ONLY refinedTwoWorldSystem.obs to (s.upstream, .worldA)",
+        )
+
+    def test_tamper_13_drop_holding_witness_in_entails_iff_universal(self) -> None:
+        """Dropping `(holds : law d v)` in `Independent.entails_iff_universal` fails."""
+        target = "    (ind : Independent law) {Target : V → Prop} {d : D} {v : V} (holds : law d v) :"
+        replacement = "    (ind : Independent law) {Target : V → Prop} {d : D} {v : V} (holds : True) :"
+        self.assertIn(target, self.base_text)
+        mutated = self.base_text.replace(target, replacement, 1)
+        rc, out, parsed = run_tampered_source(mutated)
+        self._assert_lean_compile_failed(
+            rc, out, parsed, "Dropping (holds : law d v) in Independent.entails_iff_universal"
+        )
+
+    def test_tamper_14_qol_geometric_weight_load_bearing_in_real_myopia(self) -> None:
+        """Replacing the geometric countermodel `(1 / (K + 2)) ^ t` in `fails` (`v₀`) with
+        constant `1` in `real_myopia_not_entails` fails specifically inside that theorem."""
+        target = (
+            "  have fails :\n"
+            "      ¬ (RealPositiveWeight (fun t => (1 / (K + 2)) ^ t) →\n"
+            "          ∃ N : Nat, 1 ≤ N ∧ RealNonWindowMyopic (fun t => (1 / (K + 2)) ^ t) T N K) := by"
+        )
+        replacement = (
+            "  have fails :\n"
+            "      ¬ (RealPositiveWeight (fun _ => (1 : ℝ)) →\n"
+            "          ∃ N : Nat, 1 ≤ N ∧ RealNonWindowMyopic (fun _ => (1 : ℝ)) T N K) := by"
+        )
+        self.assertIn(target, self.qol_text)
+        mutated = self.qol_text.replace(target, replacement, 1)
+        self._assert_qol_localized_type_mismatch(
+            mutated,
+            "theorem real_myopia_not_entails",
+            "Replacing geometric countermodel v₀ with constant 1 in real_myopia_not_entails",
         )
 
 

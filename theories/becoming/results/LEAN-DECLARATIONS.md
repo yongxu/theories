@@ -12,9 +12,9 @@ Theorems and lemmas are individually listed; definitions and type declarations s
 
 | Topic | Entries | theorem/lemma occurrences |
 |---|---:|---:|
-| [Becoming pure core](lean-declarations/becoming-core.md) | 434 | 21,739 |
+| [Becoming pure core](lean-declarations/becoming-core.md) | 434 | 21,749 |
 | [Becoming instances and applications](lean-declarations/becoming-ring.md) | 18 | 1,072 |
-| [Becoming active periphery](lean-declarations/becoming-periphery.md) | 26 | 1,143 |
+| [Becoming active periphery](lean-declarations/becoming-periphery.md) | 26 | 1,141 |
 | [The ethics and the generative direction](lean-declarations/ethics.md) | 139 | 2,533 |
 | [Valuation development and liangzhi](lean-declarations/valuation.md) | 19 | 202 |
 | [Attainable inquiry, contact and process laws](lean-declarations/inquiry.md) | 71 | 1,864 |
@@ -1010,7 +1010,7 @@ rg -n 'theorem_name' theories/becoming/results/lean-declarations/
 | [ShrinkingGain.lean](lean-declarations/learning.md#module-59ffcfa61113) | Learning, prediction and dynamics |
 | [SignatureTruth.lean](lean-declarations/abstraction.md#module-aacdf65172d8) | Abstraction, applicability and constitution |
 | [Significance.lean](lean-declarations/becoming-core-part-7.md#module-892ef63d2e69) | Becoming pure core |
-| [SignificanceStatements.lean](lean-declarations/becoming-core-part-7.md#module-35300d43c3ed) | Becoming pure core |
+| [SignificanceStatements.lean](lean-declarations/becoming-core-part-8.md#module-35300d43c3ed) | Becoming pure core |
 | [SituatedContinuation.lean](lean-declarations/ethics-part-1.md#module-4199e2843e06) | The ethics and the generative direction |
 | [SituatedKitchen.lean](lean-declarations/ethics-part-2.md#module-60d7e6c8c57d) | The ethics and the generative direction |
 | [SituatedPractice.lean](lean-declarations/concern.md#module-618b534f95cf) | Concern and shared activity |

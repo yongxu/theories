@@ -11,89 +11,95 @@ AI-written (27 November 2026). `L1`, `0`-axiom, `0`-`sorry`, pure-`Init` bridge 
 `Becoming.EvaluativeIndependence` to the spine's `Significance`, `PremiseWitnesses`, `RoutesToC`,
 `Boundaries`, and `Clearing` modules:
 
-1. **Structural Contested-Condition Veto (`webConditionDependence`, `webConditionDependence_detects_depletion`):**
-   - For ANY `Web F C` and condition `c : C`, `webConditionDependence W c` marks `(t, f)` whenever `f`
-     structurally requires `c` (`W.requires t f c`) — **without reading the compared course pair
-     `(l_with, l_without)`** (non-circular!).
-   - Proves for EVERY `Web`: whenever `l_without` admits some `f` requiring `c` that `l_with` fails
-     to admit, `rungAffected rel center (webConditionDependence W c)` detects the loss (`W.Adds` and
-     `¬ W.Retains`). Whenever an unreached formation `b` does not require `c`, `rungAffected` stays
-     strictly weaker than `rungUnrestricted` (`ScopeLt ... rungUnrestricted ∧ ¬ Unrestricted`).
+1. **Parameter-Free Structural Drawn-Condition Dependence (`webDrawnDependence`, `webDrawnDependence_detects_lost_admission`):**
+   - For ANY `Web F C` and center map `center : Pos → F`, `webDrawnDependence W center p t f` marks
+     `(p, t, f)` whenever there exists a condition `c : C` both drawn by `center p` at step `t`
+     (`W.draws t (center p) c`) and required by `f` at step `t` (`W.requires t f c`) — **without
+     reading the compared course pair `(l_with, l_without)` AND without an analyst choosing `c`**.
+   - Generic theorem: whenever `l_without` admits some `f` requiring a condition `c` drawn by
+     `center p` that `l_with` fails to admit, `rungAffected rel center (webDrawnDependence W center)`
+     detects that lost admission (`W.Adds` and `¬ W.Retains`). (This detects lost admission on a
+     coupled formation, not why admission failed.) Whenever an unreached formation `b` requires no
+     condition drawn by `center q` at `t₀`, `rungAffected` stays strictly weaker than `rungUnrestricted`.
 2. **Full Six-Rung Scope Witness on `ClearingWithBystander` (`clearing_scope_ladder_witness`):**
-   - Direction in `Clearing`: **withholding** `Clearing.clearerPart` via `l` *preserves* `.dweller`,
-     while **including** `Clearing.clearerPart` (`Clearing.web.level`) depletes `.habitat` and
-     loses `.dweller` from step `2` on.
+   - Concrete causality in `Clearing`: **withholding** `Clearing.clearerPart` via `l` *preserves*
+     `.dweller`, while **including** `Clearing.clearerPart` (`Clearing.web.level`) depletes
+     `.habitat` and loses `.dweller` from step `2` on.
    - Instantiates ALL six actual `EvaluativeIndependence.rung*` definitions directly on
      `ClearingWithBystander` and `clearingBystanderWeb`:
      - Rungs 0–3 (`rungEmpty`, `rungSelf id`, `rungSustaining bystanderRel id`,
        `rungHorizon bystanderRel id 1`): all retain from `.clearer`'s standpoint (missing `.dweller`).
-     - Rung 4 (`rungAffected bystanderRel id (webConditionDependence clearingBystanderWeb Clearing.Place.habitat)`):
-       structurally derived from `.habitat`-dependence alone (no reference to `l`), yet detects and
-       rejects the loss of `.dweller`, while remaining `ScopeLt ... rungUnrestricted` and
-       `¬ Unrestricted` because `.bystander` does not require `.habitat` and is unreached.
-     - Rung 5 (`StandpointInvariant` + center covering + sub-true presupposition): yields `Unrestricted`
-       via `unrestricted_of_standpointInvariant` on both `Clearing.Formation` and `ClearingWithBystander`,
-       and detects the loss of `.dweller` on both webs.
+     - Rung 4 (`rungAffected bystanderRel id (webDrawnDependence clearingBystanderWeb id)`): derived
+       structurally with zero free parameter `c` (`.clearer` draws `.habitat`, `.dweller` requires
+       `.habitat`, `.bystander` requires no condition), detects `.dweller` loss, and remains
+       `ScopeLt ... rungUnrestricted` and `¬ Unrestricted`.
+     - Rung 5 (`unrestricted_of_standpointInvariant` under **all three** hypotheses — center covering,
+       boundary sub-true presupposition, and `StandpointInvariant`): yields `Unrestricted` and
+       detects `.dweller` loss on both `Clearing.Formation` and `ClearingWithBystander`, plus an
+       explicit **non-vacuity witness** showing those three antecedents are jointly satisfiable on both.
    - Proves strict inclusions and `rung3` vs `rung4` incomparability directly on `ClearingWithBystander`.
-3. **Spine Synthesis (`evaluative_independence_spine_synthesis`):**
-   - Exact 1-to-1 conjunction of:
+3. **Selected L1 Spine Synthesis (`evaluative_independence_spine_synthesis`):**
+   - Exact 1-to-1 conjunction including every regime's `not_entails` firewall:
      1) `Independent.entails_iff_universal` + `dynamicsLaw_cannot_entail_unrestricted` on `Clearing.balances`,
-     2) arbitrary-`(T, N, K)` window myopia + `nat_positive_weight_not_uniformly_window_dominated`,
-     3) mixed-course `StrictOrder` + `StrictParetoMonotone` reversals + `BothSupported` converse/non-entailment,
-     4) permutation-invariant + `SwapInvariant` stochastic risk reversals,
-     5) Specker `TriangleContext` local-consistency vs. global-assignment obstruction,
-     6) non-degenerate two-world blindness (`coupled_obs_only_cannot_save_both_worlds`) + shared-`v₀`
+     2) `nat_positive_weight_not_uniformly_window_dominated` + `nat_positive_weight_has_nonempty_nonWindowMyopic` +
+        `nonWindowMyopic_not_entails` + `nonMyopic_not_entails`,
+     3) mixed-course reversals + `aggregation_rule_not_entails_both` + `leximinBetter_prefers_bothSupported` +
+        `bothSupported_preference_not_entails`,
+     4) `SwapInvariant` stochastic risk reversals + `risk_attitude_not_entails_both`,
+     5) Specker `TriangleContext` local sections vs. no global assignment + `context_indexed_not_entails`,
+     6) two-world obs-only blindness (`coupled_obs_only_cannot_save_both_worlds`) + shared-`v₀`
         refinement converse (`refined_obs_admits_coupled_protector`),
-     7) full 3-way `ScopeContinuationModel.continuation_trichotomy` (`<`, `=`, `>`) + both directions of
+     7) 3-way `ScopeContinuationModel.continuation_trichotomy` (`<`, `=`, `>`) + two-sided
         `scope_continuation_gap_grows`, and
-     8) six-rung `LadderFormation` separations.
+     8) six-rung `LadderFormation` separations (`scope_ladder_strict_separations`).
 -/
 
 namespace Becoming
 
 namespace EvaluativeBridge
 
-/-! ## Section 1: Structural Contested-Condition Veto Theorem (Non-Circular) -/
+/-! ## Section 1: Parameter-Free Structural Drawn-Condition Dependence (Non-Circular) -/
 
-/-- Structural condition-dependence predicate derived solely from `Web.requires`:
-    marks `(t, f)` whenever formation `f` requires condition `c` at step `t`, with zero reference
-    to any compared course pair `(l_with, l_without)`. -/
-def webConditionDependence {Pos F C : Type} (W : Web F C) (c : C) :
-    Pos → Nat → F → Prop :=
-  fun _ t f => W.requires t f c
+/-- Structural condition-dependence predicate derived solely from `Web.draws` and `Web.requires`:
+    marks `(p, t, f)` whenever formation `f` at step `t` requires some condition `c` drawn by
+    `center p` at step `t` — zero free parameter `c` and zero reference to compared courses. -/
+def webDrawnDependence {Pos F C : Type}
+    (W : Web F C) (center : Pos → F) : Pos → Nat → F → Prop :=
+  fun p t f => ∃ c : C, W.draws t (center p) c ∧ W.requires t f c
 
-/-- **Universal Non-Circular Contested-Condition Veto Theorem:**
-    For EVERY `Web F C`, relation `rel`, center map `center`, condition `c`, standpoint `p`, and
-    course pair `(l_with, l_without)`:
-    1. If `l_without` admits some `f` requiring `c` at step `t` that `l_with` fails to admit, then
-       `rungAffected rel center (webConditionDependence W c)` detects the loss (`W.Adds` and
-       `¬ W.Retains`).
-    2. If any formation `b` is unreached from `center q` and does not require `c` at some `t₀`, then
-       `rungAffected` stays strictly weaker than `rungUnrestricted` (`ScopeLt` and `¬ Unrestricted`). -/
-theorem webConditionDependence_detects_depletion {Pos F C : Type} (W : Web F C)
-    (rel : F → F → Prop) (center : Pos → F) (c : C) (p : Pos)
+/-- **Universal Structural Lost-Admission Detection Theorem:**
+    For EVERY `Web F C`, relation `rel`, center map `center`, standpoint `p`, and course pair
+    `(l_with, l_without)`:
+    1. If `l_without` admits some `f` requiring a condition `c` drawn by `center p` at step `t`
+       that `l_with` fails to admit, then `rungAffected rel center (webDrawnDependence W center)`
+       detects that lost admission (`W.Adds` and `¬ W.Retains`).
+    2. If any formation `b` is unreached from `center q` and requires no condition drawn by
+       `center q` at `t₀`, `rungAffected` stays strictly weaker than `rungUnrestricted`. -/
+theorem webDrawnDependence_detects_lost_admission {Pos F C : Type}
+    (W : Web F C) (rel : F → F → Prop) (center : Pos → F) (p : Pos)
     (l_with l_without : Nat → C → Nat)
-    (hLoss : ∃ t f, W.requires t f c ∧ W.Admits (l_without t) t f ∧ ¬ W.Admits (l_with t) t f) :
-    let sig := EvaluativeIndependence.rungAffected rel center (webConditionDependence W c)
+    (hLoss : ∃ t f c, W.draws t (center p) c ∧ W.requires t f c ∧
+      W.Admits (l_without t) t f ∧ ¬ W.Admits (l_with t) t f) :
+    let sig := EvaluativeIndependence.rungAffected rel center (webDrawnDependence W center)
     W.Adds sig p l_without l_with ∧
       ¬ W.Retains sig p l_with l_without ∧
       ((∃ q t₀ b, ¬ EvaluativeIndependence.ReachesAlong rel (center q) b ∧
-          ¬ W.requires t₀ b c) →
+          ¬ ∃ c, W.draws t₀ (center q) c ∧ W.requires t₀ b c) →
         EvaluativeIndependence.ScopeLt sig EvaluativeIndependence.rungUnrestricted ∧
           ¬ Unrestricted sig) := by
   intro sig
-  rcases hLoss with ⟨t, f, hReq, hAdm, hNotAdm⟩
+  rcases hLoss with ⟨t, f, c, hDraw, hReq, hAdm, hNotAdm⟩
   have hAdds : W.Adds sig p l_without l_with :=
-    ⟨t, f, Or.inr hReq, hAdm, hNotAdm⟩
+    ⟨t, f, Or.inr ⟨c, hDraw, hReq⟩, hAdm, hNotAdm⟩
   have hNotRet : ¬ W.Retains sig p l_with l_without :=
     fun retains => retains.not_added hAdds
-  refine ⟨hAdds, hNotRet, fun ⟨q, t₀, b, hNotReach, hNotReq⟩ => ?_⟩
+  refine ⟨hAdds, hNotRet, fun ⟨q, t₀, b, hNotReach, hNotDrawnReq⟩ => ?_⟩
   have hSep := EvaluativeIndependence.affected_strictly_weaker_yet_counts_every_dependent
-    rel center (webConditionDependence W c) ⟨q, t₀, b, hNotReach, hNotReq⟩
+    rel center (webDrawnDependence W center) ⟨q, t₀, b, hNotReach, hNotDrawnReq⟩
   refine ⟨hSep.1, fun hunr => ?_⟩
   cases hunr (q, t₀, b) with
   | inl hr => exact hNotReach hr
-  | inr hreq => exact hNotReq hreq
+  | inr hdep => exact hNotDrawnReq hdep
 
 /-! ## Section 2: `ClearingWithBystander` and the Full Six-Rung Scope Poset Witness -/
 
@@ -173,18 +179,20 @@ theorem dweller_unreached_from_clearer :
   | inl hc => exact ClearingWithBystander.noConfusion hc
   | inr hs => exact ClearingWithBystander.noConfusion hs
 
-/-- **Clearing Full Six-Rung Scope Witness (Non-Circular Contested-Condition Veto):**
+/-- **Clearing Full Six-Rung Scope Witness (Parameter-Free Structural Veto):**
     `l` is `WithheldLevels clearerPart Clearing.web l` (withholding `clearerPart` *preserves*
     `.dweller`, while `Clearing.web.level` including `clearerPart` depletes `.habitat` and loses
     `.dweller` from step `2` on). Instantiates ALL SIX actual rungs (`rungEmpty`..`rungUnrestricted`)
     on `ClearingWithBystander`:
     - **Rungs 0–3:** all retain from `.clearer` on `clearingBystanderWeb` (missing `.dweller` at `t = 2`).
-    - **Rung 4:** `rungAffected bystanderRel id (webConditionDependence clearingBystanderWeb .habitat)`
-      (derived structurally from `requires`, zero reference to `l`), detects the loss of `.dweller`,
-      while staying strictly weaker than `rungUnrestricted` because `.bystander` is unreached and does
-      not require `.habitat`.
-    - **Rung 5:** universal `StandpointInvariant` → `Unrestricted` detects the loss of `.dweller`
-      on BOTH `Clearing.Formation` and `ClearingWithBystander`.
+    - **Rung 4:** `rungAffected bystanderRel id (webDrawnDependence clearingBystanderWeb id)`
+      (derived structurally with NO free condition parameter and NO reference to `l`), detects lost
+      admission of `.dweller` while staying strictly weaker than `rungUnrestricted` because
+      `.bystander` is unreached and requires no condition.
+    - **Rung 5:** under **all three** hypotheses (center covering, boundary sub-true presupposition,
+      and `StandpointInvariant`), `unrestricted_of_standpointInvariant` yields `Unrestricted` and
+      detects the loss of `.dweller` on BOTH `Clearing.Formation` and `ClearingWithBystander`, together
+      with an explicit non-vacuity witness showing the three antecedents are jointly satisfiable on both.
     - **Exact Strict Separations:** `r0 < r1 < r2 < r3 < r5`, `r2 < r4 < r5`, and `r3` vs `r4`
       incomparable on `ClearingWithBystander`. -/
 theorem clearing_scope_ladder_witness {l : Nat → Clearing.Place → Nat}
@@ -195,7 +203,7 @@ theorem clearing_scope_ladder_witness {l : Nat → Clearing.Place → Nat}
     let r2 := EvaluativeIndependence.rungSustaining bystanderRel (Pos := ClearingWithBystander) id
     let r3 := EvaluativeIndependence.rungHorizon bystanderRel (Pos := ClearingWithBystander) id 1
     let r4 := EvaluativeIndependence.rungAffected bystanderRel (Pos := ClearingWithBystander) id
-      (webConditionDependence clearingBystanderWeb Clearing.Place.habitat)
+      (webDrawnDependence clearingBystanderWeb id)
     let r5 := EvaluativeIndependence.rungUnrestricted
       (Pos := ClearingWithBystander) (F := ClearingWithBystander)
     -- Rungs 0..3 all retain from .clearer (including original Clearing Rung 2/3)
@@ -205,12 +213,12 @@ theorem clearing_scope_ladder_witness {l : Nat → Clearing.Place → Nat}
       clearingBystanderWeb.Retains r3 .clearer clearingBystanderWeb.level l ∧
       Clearing.web.Retains (bounded Clearing.dependenceRegion) .clearer Clearing.web.level l ∧
       Clearing.web.Retains (boundedInTime 1) Clearing.Formation.clearer Clearing.web.level l) ∧
-    -- Rung 4 (non-circular habitat-dependence veto) detects loss on clearingBystanderWeb yet stays strictly weaker than r5
+    -- Rung 4 (parameter-free webDrawnDependence veto) detects .dweller loss yet stays strictly weaker than r5
     (clearingBystanderWeb.Adds r4 .clearer l clearingBystanderWeb.level ∧
       ¬ clearingBystanderWeb.Retains r4 .clearer clearingBystanderWeb.level l ∧
       EvaluativeIndependence.ScopeLt r4 r5 ∧
       ¬ Unrestricted r4) ∧
-    -- Rung 5 (StandpointInvariant -> Unrestricted) lifted cleanly onto both Clearing.Formation and ClearingWithBystander
+    -- Rung 5 (3-premise StandpointInvariant -> Unrestricted) on both Clearing.Formation and ClearingWithBystander + non-vacuity witness
     ((∀ (rel : Clearing.Formation → Clearing.Formation → Prop)
         (center : Clearing.Formation → Clearing.Formation)
         (sig : Clearing.Formation → Nat → Clearing.Formation → Prop),
@@ -227,7 +235,19 @@ theorem clearing_scope_ladder_witness {l : Nat → Clearing.Place → Nat}
         StandpointInvariant sig →
         Unrestricted sig ∧
           clearingBystanderWeb.Adds sig .clearer l clearingBystanderWeb.level ∧
-          ¬ clearingBystanderWeb.Retains sig .clearer clearingBystanderWeb.level l)) ∧
+          ¬ clearingBystanderWeb.Retains sig .clearer clearingBystanderWeb.level l) ∧
+      ((∃ (rel : Clearing.Formation → Clearing.Formation → Prop)
+          (center : Clearing.Formation → Clearing.Formation)
+          (sig : Clearing.Formation → Nat → Clearing.Formation → Prop),
+          (∀ g, ∃ q, WithinClosure rel (center q) g) ∧
+          (∀ p, SubTrue (Boundary rel (center p)) (SignificantWithin sig p)) ∧
+          StandpointInvariant sig) ∧
+        (∃ (rel : ClearingWithBystander → ClearingWithBystander → Prop)
+          (center : ClearingWithBystander → ClearingWithBystander)
+          (sig : ClearingWithBystander → Nat → ClearingWithBystander → Prop),
+          (∀ g, ∃ q, WithinClosure rel (center q) g) ∧
+          (∀ p, SubTrue (Boundary rel (center p)) (SignificantWithin sig p)) ∧
+          StandpointInvariant sig))) ∧
     -- Exact width-2 strict separations on the ClearingWithBystander rungs themselves
     (EvaluativeIndependence.ScopeLt r0 r1 ∧
       EvaluativeIndependence.ScopeLt r1 r2 ∧
@@ -264,15 +284,17 @@ theorem clearing_scope_ladder_witness {l : Nat → Clearing.Place → Nat}
     cases hhor with
     | inl hreach => exact hRet2 t f hreach (hAdmWithout t f)
     | inr hle => exact clearingBystanderWeb_admits_early t hle f
+  have hClearerDrawHab : clearingBystanderWeb.draws 2 .clearer .habitat := trivial
   have hDwellerReq : clearingBystanderWeb.requires 2 .dweller .habitat := trivial
   have hDwellerLoss : clearingBystanderWeb.Admits (l 2) 2 .dweller ∧
       ¬ clearingBystanderWeb.Admits (clearingBystanderWeb.level 2) 2 .dweller :=
     ⟨Clearing.admitted_without without 2, Clearing.unsupported_with 0⟩
-  have hVeto := webConditionDependence_detects_depletion clearingBystanderWeb bystanderRel id
-    Clearing.Place.habitat .clearer clearingBystanderWeb.level l
-    ⟨2, .dweller, hDwellerReq, hDwellerLoss.1, hDwellerLoss.2⟩
-  have hByNotReq : ∀ t, ¬ clearingBystanderWeb.requires t .bystander .habitat :=
-    fun _ no => nomatch no
+  have hVeto := webDrawnDependence_detects_lost_admission clearingBystanderWeb bystanderRel id
+    .clearer clearingBystanderWeb.level l
+    ⟨2, .dweller, .habitat, hClearerDrawHab, hDwellerReq, hDwellerLoss.1, hDwellerLoss.2⟩
+  have hByNotReq : ∀ t, ¬ ∃ c, clearingBystanderWeb.draws t (id .clearer) c ∧
+      clearingBystanderWeb.requires t .bystander c :=
+    fun _ ⟨_, _, no⟩ => nomatch no
   have hStrictWitness := hVeto.2.2
     ⟨.clearer, 2, .bystander, bystander_unreached_from_clearer, hByNotReq 2⟩
   have hR5Clearing : ∀ (rel : Clearing.Formation → Clearing.Formation → Prop)
@@ -299,6 +321,28 @@ theorem clearing_scope_ladder_witness {l : Nat → Clearing.Place → Nat}
     have hadds : clearingBystanderWeb.Adds sig .clearer l clearingBystanderWeb.level :=
       ⟨2, .dweller, hunr (.clearer, 2, .dweller), hDwellerLoss.1, hDwellerLoss.2⟩
     exact ⟨hunr, hadds, fun ret => ret.not_added hadds⟩
+  have hR5SatClearing :
+      ∃ (rel : Clearing.Formation → Clearing.Formation → Prop)
+        (center : Clearing.Formation → Clearing.Formation)
+        (sig : Clearing.Formation → Nat → Clearing.Formation → Prop),
+        (∀ g, ∃ q, WithinClosure rel (center q) g) ∧
+        (∀ p, SubTrue (Boundary rel (center p)) (SignificantWithin sig p)) ∧
+        StandpointInvariant sig :=
+    ⟨fun _ _ => False, id, EvaluativeIndependence.rungUnrestricted,
+      fun g => ⟨g, WithinClosure.refl g⟩,
+      fun p => ⟨fun _ => True, Boundary.whole p, fun _ _ _ => trivial⟩,
+      fun _ _ _ _ _ => trivial⟩
+  have hR5SatBystander :
+      ∃ (rel : ClearingWithBystander → ClearingWithBystander → Prop)
+        (center : ClearingWithBystander → ClearingWithBystander)
+        (sig : ClearingWithBystander → Nat → ClearingWithBystander → Prop),
+        (∀ g, ∃ q, WithinClosure rel (center q) g) ∧
+        (∀ p, SubTrue (Boundary rel (center p)) (SignificantWithin sig p)) ∧
+        StandpointInvariant sig :=
+    ⟨fun _ _ => False, id, EvaluativeIndependence.rungUnrestricted,
+      fun g => ⟨g, WithinClosure.refl g⟩,
+      fun p => ⟨fun _ => True, Boundary.whole p, fun _ _ _ => trivial⟩,
+      fun _ _ _ _ _ => trivial⟩
   have h01 : EvaluativeIndependence.ScopeLt r0 r1 :=
     ⟨EvaluativeIndependence.rung0_le_rung1 _, .clearer, 0, .clearer, rfl, fun h => nomatch h⟩
   have h12 : EvaluativeIndependence.ScopeLt r1 r2 :=
@@ -309,7 +353,7 @@ theorem clearing_scope_ladder_witness {l : Nat → Clearing.Place → Nat}
       Or.inr (Nat.zero_le 1), bystander_unreached_from_clearer⟩
   have h24 : EvaluativeIndependence.ScopeLt r2 r4 :=
     ⟨EvaluativeIndependence.rung2_le_rung4 _ _ _, .clearer, 2, .dweller,
-      Or.inr hDwellerReq, dweller_unreached_from_clearer⟩
+      Or.inr ⟨.habitat, hClearerDrawHab, hDwellerReq⟩, dweller_unreached_from_clearer⟩
   have h35 : EvaluativeIndependence.ScopeLt r3 r5 := by
     refine ⟨EvaluativeIndependence.rung3_le_rung5 _ _ _, .clearer, 2, .bystander, trivial, fun h => ?_⟩
     cases h with
@@ -320,32 +364,37 @@ theorem clearing_scope_ladder_witness {l : Nat → Clearing.Place → Nat}
     have h := hle .clearer 0 .bystander (Or.inr (Nat.zero_le 1))
     cases h with
     | inl hr => exact bystander_unreached_from_clearer hr
-    | inr hreq => exact hByNotReq 0 hreq
+    | inr hdep => exact hByNotReq 0 hdep
   have hNotLe43 : ¬ EvaluativeIndependence.ScopeLe r4 r3 := by
     intro hle
-    have h := hle .clearer 2 .dweller (Or.inr hDwellerReq)
+    have h := hle .clearer 2 .dweller (Or.inr ⟨.habitat, hClearerDrawHab, hDwellerReq⟩)
     cases h with
     | inl hr => exact dweller_unreached_from_clearer hr
     | inr hle2 => exact Nat.not_succ_le_self 1 hle2
   exact ⟨⟨hRet0, hRet1, hRet2, hRet3, hDisagree.1, hTime.1⟩,
     ⟨hVeto.1, hVeto.2.1, hStrictWitness.1, hStrictWitness.2⟩,
-    ⟨hR5Clearing, hR5Bystander⟩,
+    ⟨hR5Clearing, hR5Bystander, ⟨hR5SatClearing, hR5SatBystander⟩⟩,
     ⟨h01, h12, h23, h24, h35, hStrictWitness.1, hNotLe34, hNotLe43⟩⟩
 
-/-! ## Section 3: Spine Synthesis -/
+/-! ## Section 3: Selected L1 Spine Synthesis -/
 
-/-- **Evaluative Independence Spine Synthesis (`L1`):**
-Exact 1-to-1 synthesis of:
+/-- **Selected L1 Spine Synthesis (`evaluative_independence_spine_synthesis`):**
+Exact 1-to-1 synthesis of the `L1` evaluative-independence core, pairing witnesses with their
+non-entailment theorems across every regime:
 1. `Independent.entails_iff_universal` + `dynamicsLaw_cannot_entail_unrestricted` on `Clearing.balances`,
-2. arbitrary-`(T, N, K)` window myopia under `PositiveWeight` + `nat_positive_weight_not_uniformly_window_dominated`,
-3. mixed-course `StrictOrder` + `StrictParetoMonotone` reversals + `BothSupported` properties,
-4. permutation-invariant + `SwapInvariant` stochastic risk reversals,
-5. Specker `TriangleContext` local edge-consistency vs. global-assignment obstruction,
-6. non-degenerate two-world coupled blindness (`coupled_obs_only_cannot_save_both_worlds`) +
+2. arbitrary-`(T, N, K)` window myopia (`positive_everywhere_yet_arbitrarily_myopic`),
+   `nat_positive_weight_not_uniformly_window_dominated` + `nat_positive_weight_has_nonempty_nonWindowMyopic`
+   for `1 ≤ K`, AND `nonWindowMyopic_not_entails` + `nonMyopic_not_entails`,
+3. mixed-course reversals (`mixed_aggregation_reversal_witness`) + `aggregation_rule_not_entails_both`
+   + `leximinBetter_prefers_bothSupported` + `bothSupported_preference_not_entails`,
+4. `SwapInvariant` stochastic risk reversals (`stochastic_risk_attitude_reversal`) +
+   `risk_attitude_not_entails_both`,
+5. Specker `TriangleContext` local sections vs. no global assignment + `context_indexed_not_entails`,
+6. non-degenerate two-world obs-only blindness (`coupled_obs_only_cannot_save_both_worlds`) +
    shared-`v₀` refinement converse (`refined_obs_admits_coupled_protector`),
-7. full 3-way `ScopeContinuationModel.continuation_trichotomy` (`<`, `=`, `>`) + both directions of
+7. 3-way `ScopeContinuationModel.continuation_trichotomy` (`<`, `=`, `>`) + two-sided
    `scope_continuation_gap_grows`, and
-8. the six-rung `LadderFormation` separations. -/
+8. six-rung `LadderFormation` separations (`scope_ladder_strict_separations`). -/
 theorem evaluative_independence_spine_synthesis :
     (((∀ (dw : Flow Clearing.Formation Clearing.Place × Web Clearing.Formation Clearing.Place)
         (sig : Clearing.Formation → Nat → Clearing.Formation → Prop),
@@ -361,11 +410,18 @@ theorem evaluative_independence_spine_synthesis :
           EvaluativeIndependence.HorizonDominated w T K ∧
           EvaluativeIndependence.WindowDominated w T N K ∧
           ¬ EvaluativeIndependence.NonWindowMyopic w T N K) ∧
-      (∀ (p f : Clearing.Formation) (T : Nat)
+      (∀ (p f : Clearing.Formation) (T K : Nat) (_ : 1 ≤ K)
           (w : Clearing.Formation → Nat → Clearing.Formation → Nat),
         EvaluativeIndependence.PositiveWeight w →
-        ¬ EvaluativeIndependence.WindowDominated w T (w p 0 f + 1) 1)) ∧
-    (EvaluativeIndependence.MixedCourses
+        ¬ EvaluativeIndependence.WindowDominated w T (w p 0 f + 1) K) ∧
+      (∀ {D : Type} (law : D → Prop) {d : D} (T N K : Nat), law d →
+        (¬ ∀ d' (w : Clearing.Formation → Nat → Clearing.Formation → Nat),
+            law d' → EvaluativeIndependence.PositiveWeight w →
+            EvaluativeIndependence.NonWindowMyopic w T N K) ∧
+        (¬ ∀ d' (w : Clearing.Formation → Nat → Clearing.Formation → Nat),
+            law d' → EvaluativeIndependence.PositiveWeight w →
+            EvaluativeIndependence.NonMyopic w T K))) ∧
+    ((EvaluativeIndependence.MixedCourses
         EvaluativeIndependence.courseA EvaluativeIndependence.courseB ∧
       EvaluativeIndependence.StrictOrder EvaluativeIndependence.UtilitarianBetter ∧
       EvaluativeIndependence.StrictOrder EvaluativeIndependence.LeximinBetter ∧
@@ -374,10 +430,29 @@ theorem evaluative_independence_spine_synthesis :
       EvaluativeIndependence.UtilitarianBetter
         EvaluativeIndependence.courseA EvaluativeIndependence.courseB ∧
       EvaluativeIndependence.LeximinBetter
-        EvaluativeIndependence.courseB EvaluativeIndependence.courseA ∧
-      (EvaluativeIndependence.BothSupported EvaluativeIndependence.courseB ∧
-        ¬ EvaluativeIndependence.BothSupported EvaluativeIndependence.courseA)) ∧
-    (EvaluativeIndependence.StrictOrder EvaluativeIndependence.ExpectedBetter ∧
+        EvaluativeIndependence.courseB EvaluativeIndependence.courseA) ∧
+      (∀ {D : Type} (law : D → Prop) {d : D}, law d →
+        ¬ (∀ d' (ord : EvaluativeIndependence.TwoPartyProfile →
+              EvaluativeIndependence.TwoPartyProfile → Prop),
+            law d' → EvaluativeIndependence.StrictOrder ord →
+            EvaluativeIndependence.StrictParetoMonotone ord →
+            ord EvaluativeIndependence.courseA EvaluativeIndependence.courseB) ∧
+        ¬ (∀ d' (ord : EvaluativeIndependence.TwoPartyProfile →
+              EvaluativeIndependence.TwoPartyProfile → Prop),
+            law d' → EvaluativeIndependence.StrictOrder ord →
+            EvaluativeIndependence.StrictParetoMonotone ord →
+            ord EvaluativeIndependence.courseB EvaluativeIndependence.courseA)) ∧
+      ((∀ a b, EvaluativeIndependence.BothSupported b →
+          ¬ EvaluativeIndependence.BothSupported a →
+          EvaluativeIndependence.LeximinBetter b a) ∧
+        ∀ {D : Type} (law : D → Prop) {d : D}, law d →
+          ¬ (∀ d' (ord : EvaluativeIndependence.TwoPartyProfile →
+                EvaluativeIndependence.TwoPartyProfile → Prop),
+              law d' → EvaluativeIndependence.StrictOrder ord →
+              EvaluativeIndependence.StrictParetoMonotone ord →
+              ∀ a b, EvaluativeIndependence.BothSupported b →
+                ¬ EvaluativeIndependence.BothSupported a → ord b a))) ∧
+    ((EvaluativeIndependence.StrictOrder EvaluativeIndependence.ExpectedBetter ∧
       EvaluativeIndependence.StrictOrder EvaluativeIndependence.LexiFloorBetter ∧
       EvaluativeIndependence.SwapInvariant EvaluativeIndependence.ExpectedBetter ∧
       EvaluativeIndependence.SwapInvariant EvaluativeIndependence.LexiFloorBetter ∧
@@ -393,27 +468,43 @@ theorem evaluative_independence_spine_synthesis :
         EvaluativeIndependence.riskyLottery EvaluativeIndependence.safeLottery ∧
       ¬ EvaluativeIndependence.ExpectedBetter
         EvaluativeIndependence.safeLottery EvaluativeIndependence.riskyLottery) ∧
+      (∀ {D : Type} (law : D → Prop) {d : D}, law d →
+        ¬ (∀ d' (pref : EvaluativeIndependence.TwoOutcomeLottery →
+              EvaluativeIndependence.TwoOutcomeLottery → Prop),
+            law d' → EvaluativeIndependence.StrictOrder pref →
+            EvaluativeIndependence.SwapInvariant pref →
+            EvaluativeIndependence.StochasticDominanceMonotone pref →
+            pref EvaluativeIndependence.riskyLottery EvaluativeIndependence.safeLottery) ∧
+        ¬ (∀ d' (pref : EvaluativeIndependence.TwoOutcomeLottery →
+              EvaluativeIndependence.TwoOutcomeLottery → Prop),
+            law d' → EvaluativeIndependence.StrictOrder pref →
+            EvaluativeIndependence.SwapInvariant pref →
+            EvaluativeIndependence.StochasticDominanceMonotone pref →
+            pref EvaluativeIndependence.safeLottery EvaluativeIndependence.riskyLottery))) ∧
     ((∀ c : EvaluativeIndependence.TriangleContext,
         ∃ assign : EvaluativeIndependence.TriVar → Bool,
           EvaluativeIndependence.LocalContextValid c assign) ∧
-      ¬ ∃ g : EvaluativeIndependence.TriVar → Bool,
+      (¬ ∃ g : EvaluativeIndependence.TriVar → Bool,
         EvaluativeIndependence.GlobalSection g) ∧
-    ((∀ {V : Type} (v₀ : V) (policy : Nat → V → Bool) (upd : V → Nat → V),
+      (∀ {D : Type} (law : D → Prop) {d : D}, law d →
+        ¬ (∀ d' (csig : EvaluativeIndependence.TriangleContext → Nat → Clearing.Formation → Prop),
+            law d' → ∀ c t f, csig c t f))) ∧
+    ((∀ {V : Type} (v₀ : V) (pol : Nat → V → Bool) (upd : V → Nat → V),
       let initA : EvaluativeIndependence.TwoWorldState := ⟨0, 1, .worldA⟩
       let initB : EvaluativeIndependence.TwoWorldState := ⟨0, 1, .worldB⟩
       (∀ t,
         (EvaluativeIndependence.coupledOrbit
-          (EvaluativeIndependence.twoWorldSystem policy upd) initA v₀ t).1.upstream =
+          (EvaluativeIndependence.twoWorldSystem pol upd) initA v₀ t).1.upstream =
         (EvaluativeIndependence.coupledOrbit
-          (EvaluativeIndependence.twoWorldSystem policy upd) initB v₀ t).1.upstream ∧
+          (EvaluativeIndependence.twoWorldSystem pol upd) initB v₀ t).1.upstream ∧
         (EvaluativeIndependence.coupledOrbit
-          (EvaluativeIndependence.twoWorldSystem policy upd) initA v₀ t).2 =
+          (EvaluativeIndependence.twoWorldSystem pol upd) initA v₀ t).2 =
         (EvaluativeIndependence.coupledOrbit
-          (EvaluativeIndependence.twoWorldSystem policy upd) initB v₀ t).2) ∧
+          (EvaluativeIndependence.twoWorldSystem pol upd) initB v₀ t).2) ∧
       ¬ ((EvaluativeIndependence.coupledOrbit
-            (EvaluativeIndependence.twoWorldSystem policy upd) initA v₀ 1).1.downstream = 1 ∧
+            (EvaluativeIndependence.twoWorldSystem pol upd) initA v₀ 1).1.downstream = 1 ∧
          (EvaluativeIndependence.coupledOrbit
-            (EvaluativeIndependence.twoWorldSystem policy upd) initB v₀ 1).1.downstream = 1)) ∧
+            (EvaluativeIndependence.twoWorldSystem pol upd) initB v₀ 1).1.downstream = 1)) ∧
       (∀ {V : Type} (v₀ : V) (upd : V → Nat × EvaluativeIndependence.WorldBranch → V) (t : Nat),
         (EvaluativeIndependence.coupledOrbit
           (EvaluativeIndependence.refinedTwoWorldSystem upd) ⟨0, 1, .worldA⟩ v₀ t).1.downstream = 1 ∧
@@ -488,19 +579,29 @@ theorem evaluative_independence_spine_synthesis :
       dw.1.Balances dw.2)
     (d := (Clearing.flow, Clearing.web))
     Clearing.balances Clearing.Formation.clearer Clearing.Formation.dweller
+  have hMix := EvaluativeIndependence.mixed_aggregation_reversal_witness
   refine ⟨⟨hIff, hNot⟩,
     ⟨fun T N K =>
       let h := EvaluativeIndependence.positive_everywhere_yet_arbitrarily_myopic
         (Pos := Clearing.Formation) (F := Clearing.Formation) T N K
       ⟨h.1, h.2.1, h.2.2.1, h.2.2.2.2⟩,
-     fun p f T _ hpos =>
-      EvaluativeIndependence.nat_positive_weight_not_uniformly_window_dominated p f T hpos⟩,
-    EvaluativeIndependence.mixed_aggregation_reversal_witness,
-    EvaluativeIndependence.stochastic_risk_attitude_reversal,
+     fun p f T K hK _ hpos =>
+      EvaluativeIndependence.nat_positive_weight_not_uniformly_window_dominated p f T K hK hpos,
+     fun {_} _ {_} T N K holds =>
+      ⟨EvaluativeIndependence.nonWindowMyopic_not_entails holds T N K,
+       EvaluativeIndependence.nonMyopic_not_entails holds T K⟩⟩,
+    ⟨⟨hMix.1, hMix.2.1, hMix.2.2.1, hMix.2.2.2.1, hMix.2.2.2.2.1,
+        hMix.2.2.2.2.2.1, hMix.2.2.2.2.2.2.1⟩,
+     fun {_} _ {_} holds => EvaluativeIndependence.aggregation_rule_not_entails_both holds,
+     ⟨fun a b hb ha => EvaluativeIndependence.leximinBetter_prefers_bothSupported a b hb ha,
+      fun {_} _ {_} holds => (EvaluativeIndependence.bothSupported_preference_not_entails holds).2⟩⟩,
+    ⟨EvaluativeIndependence.stochastic_risk_attitude_reversal,
+     fun {_} _ {_} holds => EvaluativeIndependence.risk_attitude_not_entails_both holds⟩,
     ⟨EvaluativeIndependence.triangle_each_context_has_local_section,
-     EvaluativeIndependence.triangle_no_global_section⟩,
-    ⟨fun v₀ policy upd =>
-      let h := EvaluativeIndependence.coupled_obs_only_cannot_save_both_worlds v₀ policy upd
+     EvaluativeIndependence.triangle_no_global_section,
+     fun {_} _ {_} holds => EvaluativeIndependence.context_indexed_not_entails holds Clearing.Formation.source⟩,
+    ⟨fun v₀ pol upd =>
+      let h := EvaluativeIndependence.coupled_obs_only_cannot_save_both_worlds v₀ pol upd
       ⟨fun t => ⟨(h.1 t).1, (h.1 t).2.1⟩, h.2⟩,
      fun v₀ upd t =>
       let h := EvaluativeIndependence.refined_obs_admits_coupled_protector v₀ upd t

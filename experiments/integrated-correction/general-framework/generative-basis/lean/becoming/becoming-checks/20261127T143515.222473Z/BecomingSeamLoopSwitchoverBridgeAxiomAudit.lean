@@ -1,0 +1,17 @@
+import Becoming.SeamLoopSwitchoverBridge
+#print axioms Becoming.SeamLoopSwitchoverBridge.switchoverStep_upgrade_inv
+#print axioms Becoming.SeamLoopSwitchoverBridge.trace_zeroSwitchDraw_iff_epoch
+#print axioms Becoming.SeamLoopSwitchoverBridge.reach_zeroSwitchDraw_iff_epoch
+#print axioms Becoming.SeamLoopSwitchoverBridge.detected_upgrade_preserves_switchover_kernel_on_run
+#print axioms Becoming.SeamLoopSwitchoverBridge.detected_upgrade_zero_draw_recovers_epoch
+#print axioms Becoming.SeamLoopSwitchoverBridge.BFamily
+#print axioms Becoming.SeamLoopSwitchoverBridge.switchover_reserve7_refused_despite_detect
+#print axioms Becoming.SeamLoopSwitchoverBridge.R12State
+#print axioms Becoming.SeamLoopSwitchoverBridge.r12Detect
+#print axioms Becoming.SeamLoopSwitchoverBridge.r12Act
+#print axioms Becoming.SeamLoopSwitchoverBridge.r12Step
+#print axioms Becoming.SeamLoopSwitchoverBridge.r12Orbit
+#print axioms Becoming.SeamLoopSwitchoverBridge.r12Orbit_post_epoch
+#print axioms Becoming.SeamLoopSwitchoverBridge.r12CtrlProc
+#print axioms Becoming.SeamLoopSwitchoverBridge.r12Run
+#print axioms Becoming.SeamLoopSwitchoverBridge.switchover_reserve12_admitted_on_run

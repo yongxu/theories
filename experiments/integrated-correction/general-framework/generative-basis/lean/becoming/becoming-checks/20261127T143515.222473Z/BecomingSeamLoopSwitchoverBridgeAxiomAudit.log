@@ -1,0 +1,16 @@
+'Becoming.SeamLoopSwitchoverBridge.switchoverStep_upgrade_inv' does not depend on any axioms
+'Becoming.SeamLoopSwitchoverBridge.trace_zeroSwitchDraw_iff_epoch' does not depend on any axioms
+'Becoming.SeamLoopSwitchoverBridge.reach_zeroSwitchDraw_iff_epoch' does not depend on any axioms
+'Becoming.SeamLoopSwitchoverBridge.detected_upgrade_preserves_switchover_kernel_on_run' does not depend on any axioms
+'Becoming.SeamLoopSwitchoverBridge.detected_upgrade_zero_draw_recovers_epoch' does not depend on any axioms
+'Becoming.SeamLoopSwitchoverBridge.BFamily' does not depend on any axioms
+'Becoming.SeamLoopSwitchoverBridge.switchover_reserve7_refused_despite_detect' does not depend on any axioms
+'Becoming.SeamLoopSwitchoverBridge.R12State' does not depend on any axioms
+'Becoming.SeamLoopSwitchoverBridge.r12Detect' does not depend on any axioms
+'Becoming.SeamLoopSwitchoverBridge.r12Act' does not depend on any axioms
+'Becoming.SeamLoopSwitchoverBridge.r12Step' does not depend on any axioms
+'Becoming.SeamLoopSwitchoverBridge.r12Orbit' does not depend on any axioms
+'Becoming.SeamLoopSwitchoverBridge.r12Orbit_post_epoch' does not depend on any axioms
+'Becoming.SeamLoopSwitchoverBridge.r12CtrlProc' does not depend on any axioms
+'Becoming.SeamLoopSwitchoverBridge.r12Run' does not depend on any axioms
+'Becoming.SeamLoopSwitchoverBridge.switchover_reserve12_admitted_on_run' does not depend on any axioms
