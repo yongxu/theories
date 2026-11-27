@@ -1,8 +1,8 @@
 {
   "status": "passed",
-  "utc": "20261126T162208.664749Z",
+  "utc": "20261127T021500.926859Z",
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
-  "retained_run": "becoming-checks/20261126T162208.664749Z",
+  "retained_run": "becoming-checks/20261127T021500.926859Z",
   "spine_modules": [
     "Becoming.Grammar",
     "Becoming.GrammarReadings",
@@ -426,6 +426,12 @@
     "Becoming.CausalConeDownstream",
     "Becoming.HandoffOptionEntry",
     "Becoming.SeamLoop",
+    "Becoming.SeamLoopSwitchoverBridge",
+    "Becoming.EndogenousHeadroomDP",
+    "Becoming.PulseSiteCapDiscovery",
+    "Becoming.AffectedPartyVerification",
+    "Becoming.DynamicSiteCapDiscovery",
+    "Becoming.DownstreamConcernAndMediatedReturn",
     "Becoming",
     "Becoming.Hexagrams",
     "Becoming.HexagramPlaces",
@@ -884,6 +890,12 @@
     "Becoming.CausalConeDownstream",
     "Becoming.HandoffOptionEntry",
     "Becoming.SeamLoop",
+    "Becoming.SeamLoopSwitchoverBridge",
+    "Becoming.EndogenousHeadroomDP",
+    "Becoming.PulseSiteCapDiscovery",
+    "Becoming.AffectedPartyVerification",
+    "Becoming.DynamicSiteCapDiscovery",
+    "Becoming.DownstreamConcernAndMediatedReturn",
     "Becoming"
   ],
   "foundation_modules": [
@@ -1341,6 +1353,12 @@
     "Becoming.PerformativeRecognition",
     "Becoming.HandoffOptionEntry",
     "Becoming.SeamLoop",
+    "Becoming.SeamLoopSwitchoverBridge",
+    "Becoming.EndogenousHeadroomDP",
+    "Becoming.PulseSiteCapDiscovery",
+    "Becoming.AffectedPartyVerification",
+    "Becoming.DynamicSiteCapDiscovery",
+    "Becoming.DownstreamConcernAndMediatedReturn",
     "Becoming.SeedReach",
     "Becoming.ScopedReach",
     "Becoming.Hexagrams",
@@ -1787,6 +1805,12 @@
     "Becoming.PerformativeRecognition",
     "Becoming.HandoffOptionEntry",
     "Becoming.SeamLoop",
+    "Becoming.SeamLoopSwitchoverBridge",
+    "Becoming.EndogenousHeadroomDP",
+    "Becoming.PulseSiteCapDiscovery",
+    "Becoming.AffectedPartyVerification",
+    "Becoming.DynamicSiteCapDiscovery",
+    "Becoming.DownstreamConcernAndMediatedReturn",
     "Becoming.SeedReach",
     "Becoming.ScopedReach",
     "Becoming.Hexagrams",
@@ -2233,6 +2257,12 @@
     "Becoming.PerformativeRecognition": "becoming/Becoming/PerformativeRecognition.lean",
     "Becoming.HandoffOptionEntry": "becoming/Becoming/HandoffOptionEntry.lean",
     "Becoming.SeamLoop": "becoming/Becoming/SeamLoop.lean",
+    "Becoming.SeamLoopSwitchoverBridge": "becoming/Becoming/SeamLoopSwitchoverBridge.lean",
+    "Becoming.EndogenousHeadroomDP": "becoming/Becoming/EndogenousHeadroomDP.lean",
+    "Becoming.PulseSiteCapDiscovery": "becoming/Becoming/PulseSiteCapDiscovery.lean",
+    "Becoming.AffectedPartyVerification": "becoming/Becoming/AffectedPartyVerification.lean",
+    "Becoming.DynamicSiteCapDiscovery": "becoming/Becoming/DynamicSiteCapDiscovery.lean",
+    "Becoming.DownstreamConcernAndMediatedReturn": "becoming/Becoming/DownstreamConcernAndMediatedReturn.lean",
     "Becoming.SeedReach": "becoming/Becoming/SeedReach.lean",
     "Becoming.ScopedReach": "becoming/Becoming/ScopedReach.lean",
     "Becoming.Hexagrams": "becoming/Becoming/Hexagrams.lean",
@@ -2679,6 +2709,12 @@
     "Becoming.PerformativeRecognition": "872580d5beb2426ee40aa0ce1a7db8c3af65b6932c73b4198e99f09002cad166",
     "Becoming.HandoffOptionEntry": "f60befa17b024495b7ff5c42310d2b5aaec7d4f35952e05340beed8188ad3eed",
     "Becoming.SeamLoop": "d12d5ff0e80f9ad04fe967dc767566aacde2c23b0103b69960d86fbb2c75cb49",
+    "Becoming.SeamLoopSwitchoverBridge": "46d21279a34c1c92050bd333805419c5038d0cbc53aecec724a81a51376fafe4",
+    "Becoming.EndogenousHeadroomDP": "7e4e7f1516529242b277c17aeb583fbb8d9336d522343d041789cfe54cf0ace5",
+    "Becoming.PulseSiteCapDiscovery": "62fa119b9819630fad6f2216e5a235eae9c40dc6765ee6facfdbb0e6247061f8",
+    "Becoming.AffectedPartyVerification": "af4c50b3d67c393d0209d60aaace4b1baad2b6488cc93eb887d5e0482e2042ba",
+    "Becoming.DynamicSiteCapDiscovery": "8d51cdb247bfbdd0f340cabca5190f0724ef8d84a0a7ddf3c73f708f8c71b74d",
+    "Becoming.DownstreamConcernAndMediatedReturn": "a811a29605e5a5541bb76e23b95220c0f739b476b5ed8d193d91516485a8931f",
     "Becoming.SeedReach": "6c21f636369688b6247052cb7434aebdd1669dc2dc0ff3a906a2032193deb066",
     "Becoming.ScopedReach": "0432efe6bf31ceff196a4d058a6b77710871ed130eb562dc0ad05d00a873e5ae",
     "Becoming.Hexagrams": "7bcc1ca10eb46afc25efe9c5d8c54ce9840c0be831b8427f0dc3b024117786a3",
@@ -2697,16 +2733,23 @@
     "Becoming.ReaderRebuilding": "25f0d49255972cec8024970a4249dd9228baed14308c90c83dec223bf4378713",
     "Becoming.RuleRebuilding": "fe82de1f1377255eb7fc7b3cd42cad7245bd45882f4e58a6e82d3575e2c28709",
     "Becoming.ResponseLearning": "3f570198fcae3a551c9ca5807d58353cec3d393a00d37a21d89a98c789a725d2",
-    "Becoming": "aae003aee9b8bf316850af8b6f738c6fd4479df86954ef10da47806335496eaa"
+    "Becoming": "19b92269103f299e6a61e5c6f38343af25339a5a8e642ceeec51771a4bf952ed"
   },
   "checker_sha256": {
-    "check_becoming.py": "fdaea69b203bc596428c85870ed2e1b5d1dd92ee9c0f8cbf25ab1b33481d2a25",
+    "check_becoming.py": "a0b1317caf83ffda412cf1ad7041c5b9f2ec26db7ea3a0834cee42bb00f54b38",
     "check.py": "4f9cb94de69bd0e7da6bc7ab1ae1cfd26e2d5848dabda5cbb88aebc36ac52da3"
   },
   "runner_sha256": "f87c25d3229e79170bb22b70773ee8e56b2cc535d5c7ba2cc99a8ea97e78c7dd",
   "source_commit": {
-    "main": "56088dcc0b5aa72938e4d74d1c2e1929b90244fd",
+    "main": "6c7f48950ae2e4947926f81e649591eee636be82",
     "copied": [
+      "Becoming.AffectedPartyVerification.lean",
+      "Becoming.DownstreamConcernAndMediatedReturn.lean",
+      "Becoming.DynamicSiteCapDiscovery.lean",
+      "Becoming.EndogenousHeadroomDP.lean",
+      "Becoming.PulseSiteCapDiscovery.lean",
+      "Becoming.SeamLoopSwitchoverBridge.lean",
+      "Becoming.lean",
       "check_becoming.py"
     ]
   },
@@ -2715,7 +2758,37 @@
     "cache": "/Users/ren/.cache/becoming-lean",
     "fresh": false,
     "ran": [
-      "version.log"
+      "version.log",
+      "Becoming.SeamLoopSwitchoverBridge.log",
+      "BecomingSeamLoopSwitchoverBridgeAxiomAudit.log",
+      "BecomingSeamLoopSwitchoverBridgeSignatures.log",
+      "Becoming.EndogenousHeadroomDP.log",
+      "BecomingEndogenousHeadroomDPAxiomAudit.log",
+      "BecomingEndogenousHeadroomDPSignatures.log",
+      "Becoming.PulseSiteCapDiscovery.log",
+      "BecomingPulseSiteCapDiscoveryAxiomAudit.log",
+      "BecomingPulseSiteCapDiscoverySignatures.log",
+      "Becoming.AffectedPartyVerification.log",
+      "BecomingAffectedPartyVerificationAxiomAudit.log",
+      "BecomingAffectedPartyVerificationSignatures.log",
+      "Becoming.DynamicSiteCapDiscovery.log",
+      "BecomingDynamicSiteCapDiscoveryAxiomAudit.log",
+      "BecomingDynamicSiteCapDiscoverySignatures.log",
+      "Becoming.DownstreamConcernAndMediatedReturn.log",
+      "BecomingDownstreamConcernAndMediatedReturnAxiomAudit.log",
+      "BecomingDownstreamConcernAndMediatedReturnSignatures.log",
+      "Becoming.log",
+      "BecomingAxiomAudit.log",
+      "BecomingSignatures.log",
+      "EnvironmentAudit.log",
+      "Controls.log",
+      "Becoming.SeamLoopSwitchoverBridge.PreludeOnly.log",
+      "Becoming.EndogenousHeadroomDP.PreludeOnly.log",
+      "Becoming.PulseSiteCapDiscovery.PreludeOnly.log",
+      "Becoming.AffectedPartyVerification.PreludeOnly.log",
+      "Becoming.DynamicSiteCapDiscovery.PreludeOnly.log",
+      "Becoming.DownstreamConcernAndMediatedReturn.PreludeOnly.log",
+      "Becoming.PreludeOnly.log"
     ],
     "reused": {
       "Becoming.Grammar.log": {
@@ -8022,26 +8095,6 @@
         "utc": "20261126T160016.852947Z",
         "retained": "/Users/ren/tmp/lean-architecture-20261126/experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261126T160016.852947Z"
       },
-      "Becoming.log": {
-        "utc": "20261126T160016.852947Z",
-        "retained": "/Users/ren/tmp/lean-architecture-20261126/experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261126T160016.852947Z"
-      },
-      "BecomingAxiomAudit.log": {
-        "utc": "20261126T160016.852947Z",
-        "retained": "/Users/ren/tmp/lean-architecture-20261126/experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261126T160016.852947Z"
-      },
-      "BecomingSignatures.log": {
-        "utc": "20261126T160016.852947Z",
-        "retained": "/Users/ren/tmp/lean-architecture-20261126/experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261126T160016.852947Z"
-      },
-      "EnvironmentAudit.log": {
-        "utc": "20261126T160016.852947Z",
-        "retained": "/Users/ren/tmp/lean-architecture-20261126/experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261126T160016.852947Z"
-      },
-      "Controls.log": {
-        "utc": "20261126T160016.852947Z",
-        "retained": "/Users/ren/tmp/lean-architecture-20261126/experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261126T160016.852947Z"
-      },
       "Becoming.Grammar.PreludeOnly.log": {
         "utc": "20261126T160016.852947Z",
         "retained": "/Users/ren/tmp/lean-architecture-20261126/experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261126T160016.852947Z"
@@ -9813,10 +9866,6 @@
       "Becoming.ResponseLearning.PreludeOnly.log": {
         "utc": "20261126T160016.852947Z",
         "retained": "/Users/ren/tmp/lean-architecture-20261126/experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261126T160016.852947Z"
-      },
-      "Becoming.PreludeOnly.log": {
-        "utc": "20261126T160016.852947Z",
-        "retained": "/Users/ren/tmp/lean-architecture-20261126/experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261126T160016.852947Z"
       }
     },
     "keys": {
@@ -11092,6 +11141,24 @@
       "Becoming.SeamLoop.log": "c2b127ab2b6a63ef18cd85ad5fc1aba972635b48941593646571d664a4f0e0cc",
       "BecomingSeamLoopAxiomAudit.log": "3f5b68a30f4b5b68e33ec207b3680a2c492cc4f2d39aae8bab9deeed6c3708cc",
       "BecomingSeamLoopSignatures.log": "bf69fae16eca7afe9f7f2f5f1ad00ada22ca49506d4ba7804b6f7d15c63b23e1",
+      "Becoming.SeamLoopSwitchoverBridge.log": "41e515045435e9e111f88c0b69de96e1044079876b03d3aa704bac074e037e9f",
+      "BecomingSeamLoopSwitchoverBridgeAxiomAudit.log": "cff281c776d5d2c9142740199d2304847cff4f6cdabe985c757f43dedfbddb16",
+      "BecomingSeamLoopSwitchoverBridgeSignatures.log": "049a7d3694525904c1616ec11f39c5556caec8a99626d3b7a823a938eb7ce6c6",
+      "Becoming.EndogenousHeadroomDP.log": "47baa65d10fa0e7126427550a67f3a7ceab2f72cbb39980b29bf9078ce402ad5",
+      "BecomingEndogenousHeadroomDPAxiomAudit.log": "8b38d937590473a76fc8560da635c4960feb3b0474de8f65a50b0aaf10cf4458",
+      "BecomingEndogenousHeadroomDPSignatures.log": "bd72fa09c22b006f8e5e9130e9fb1613fa1d38f61b66588e1336a4f9846267b7",
+      "Becoming.PulseSiteCapDiscovery.log": "ab005edb99ed8c5b486e8e4535498769e543f44dbbf6dbcf16b9b0f2840c2505",
+      "BecomingPulseSiteCapDiscoveryAxiomAudit.log": "e4e4dfe9413ff2085242680dd23b13f613bafe3ae82f01c965817fbe6398ce87",
+      "BecomingPulseSiteCapDiscoverySignatures.log": "0d8e98b15f476402bc02f2ecb7fec73042b637c8898dc361f7adfe118e829efe",
+      "Becoming.AffectedPartyVerification.log": "dd86774adfa539e60b8e108bc2b70fa62516223e71fe2fbc0ccebc99ca813baf",
+      "BecomingAffectedPartyVerificationAxiomAudit.log": "aca72efc14ad0fd74b5bbae71bcbb05d3cd45913a569e703fa1d5ab23215ffcb",
+      "BecomingAffectedPartyVerificationSignatures.log": "b4653432cab543448320030a6feaa0cd0a7117d755d282b42efd191fe9b52fa9",
+      "Becoming.DynamicSiteCapDiscovery.log": "2dc12a9004523e78ab7f7d4f7b7957ec760d7575d18272fb08001eb18e36988e",
+      "BecomingDynamicSiteCapDiscoveryAxiomAudit.log": "89c4f1c956a466cb9d3342d8d5e193e030bf1055869b0079cc61644bbcf737eb",
+      "BecomingDynamicSiteCapDiscoverySignatures.log": "fc26c6a802682d393f7106625c115375b65379bfc455cb4ff674002e902fac61",
+      "Becoming.DownstreamConcernAndMediatedReturn.log": "13784f69760da5aef102457b9d6b35a21f3e2aa09d8058f04a306f832085fa99",
+      "BecomingDownstreamConcernAndMediatedReturnAxiomAudit.log": "c2363ce6ec7c44bb4abe3ef2143d2a90ceb22e7e2b03ced913708374c7e29e87",
+      "BecomingDownstreamConcernAndMediatedReturnSignatures.log": "1a2cb779d6d22d6ca95667261106e9784e852104ef57a4bb2af62bb82b9fb7a8",
       "Becoming.SeedReach.log": "d99fafda0a687df280f5566b093adc375eb9ea747726b14ad718b114efff2217",
       "BecomingSeedReachAxiomAudit.log": "779f234323de80c5294e2f756f222c105ebe9217143e2dd2cb80cef1f19cb34f",
       "BecomingSeedReachSignatures.log": "3c74869b1cd7b4fa9bad868c52d5ba6f3411f0b2b68f1fbd67863be75235e103",
@@ -11146,11 +11213,11 @@
       "Becoming.ResponseLearning.log": "fd59814f9ace8ea187e5149fef9ee37eea69cee519820fd8667d5282ef935b46",
       "BecomingResponseLearningAxiomAudit.log": "b0666cfdd473bebd76d2a5d8de28ff654ac13d1ec27a2eb9a2f209a61f2a6c65",
       "BecomingResponseLearningSignatures.log": "83874085dd970933653ac976a90dc63afdec2580be70dd4fb3ab8503464fa80c",
-      "Becoming.log": "fef70fc110342d38995036501fa7598ca46f489815f13fc69ddf8ec7f407200f",
-      "BecomingAxiomAudit.log": "8e328f4b21a9839441c84e2b599ba651da8221240fd64b77dc514033be9f4e2f",
-      "BecomingSignatures.log": "97011efb51b0875215af1f5dbb9ae32d44ae1d732f5459e9dbf13fd1b2fd8633",
-      "EnvironmentAudit.log": "08284bc1b4442697f5b971152d0ecf9631a30d1465fedd5ff620572e9a4f06ae",
-      "Controls.log": "43819a57a4dffd93cbcb7ec60378bde7e45832c72a0c3115fbc0a8d195332e2b",
+      "Becoming.log": "2c9e28bef2795e49c7043d2f9e872d15653a4f1aececb16838f651ba721ceee3",
+      "BecomingAxiomAudit.log": "5ea165bcc69ef486f9084a7b7467f4b5f010a933369e311d790ba1b3bc631deb",
+      "BecomingSignatures.log": "1db5f389ad5c92094fb0f5db6f9b71d2d7bd99d7980d97e5639911faba8b98a5",
+      "EnvironmentAudit.log": "6260bf3db1a2546dca8e9f846a7fdeecc2d73ed6f7ec9af270636b9aafdd8840",
+      "Controls.log": "f87ddcd074296df7011dd7d5583948c468a8754ce8892dec3041d763c3e6b7ec",
       "Becoming.Grammar.PreludeOnly.log": "d45ffb806ac3bd3c71e5161164309c79aafbf29869a314d7d0dae8caaef88fd6",
       "Becoming.GrammarReadings.PreludeOnly.log": "3ac07ff00ac272a088f4e40222d40ba9a84d4e8627e1179ab8ce8343eb726cf9",
       "Becoming.GrammarMap.PreludeOnly.log": "eed6250df4c4516ce21ee77fc7c842c9179c4a0f874c9dbcc4d25cdf464f5d93",
@@ -11576,6 +11643,12 @@
       "Becoming.PerformativeRecognition.PreludeOnly.log": "5f87ecfe844b1da0549941a4ac16ef30f57d2330b83e3d1136ec8328dd0942a6",
       "Becoming.HandoffOptionEntry.PreludeOnly.log": "4cac5a0048141235a233ac77b119053b7a75339da5ad17d1dc89d1d9c7da3e6d",
       "Becoming.SeamLoop.PreludeOnly.log": "a1706a5527ae70e8d896ce12f6b96642e975638668563767e648054d3109dfac",
+      "Becoming.SeamLoopSwitchoverBridge.PreludeOnly.log": "513a36d9789afc8cba982c997d4b377401064a6b74fae711bd4f0fad02874340",
+      "Becoming.EndogenousHeadroomDP.PreludeOnly.log": "c9182b496ba0653ad81b5b81d64278a941a50a7130db05215e972c96f42dbd84",
+      "Becoming.PulseSiteCapDiscovery.PreludeOnly.log": "ac23640af71fa07808e58f4d1333f97735199863b5f205abf46c6e4c14369aba",
+      "Becoming.AffectedPartyVerification.PreludeOnly.log": "3c110e4a71d5666db34b6a36449d52e145fbe80c2c84280555a8e2e1fede598c",
+      "Becoming.DynamicSiteCapDiscovery.PreludeOnly.log": "67719a2211cf01bc00784900560386e8ec8c1bb0662821479f96b224e7bd050c",
+      "Becoming.DownstreamConcernAndMediatedReturn.PreludeOnly.log": "99073f02f7bb0a309eb3ed27696cec201fdbee593f72c9698bf4a6dcf4b67364",
       "Becoming.SeedReach.PreludeOnly.log": "c81157e62681564e41c4a2c8752d9561f20949a510b795ca502c0bd739e5d405",
       "Becoming.ScopedReach.PreludeOnly.log": "867d60e5b83c88e30db22ff78abacef45db6374a8003764578f2b80f020a1467",
       "Becoming.Hexagrams.PreludeOnly.log": "4211c3a04af41e34055c3f02dbc26b158328a5c9a383c25a549f44ec5fc470c1",
@@ -11594,12 +11667,42 @@
       "Becoming.ReaderRebuilding.PreludeOnly.log": "492896e4bc2d9b57a8e670de89fa83b21dfc7a3a4693e9858c0d8bf187eca9cd",
       "Becoming.RuleRebuilding.PreludeOnly.log": "fa59de70fa24f09c9e4bc7aa3cc46dfb9f05c12fd7c72a354ef214d9c08ee981",
       "Becoming.ResponseLearning.PreludeOnly.log": "ca23373e52432e316e04166e959485fd248fd17302778766fbb3e439175e2c84",
-      "Becoming.PreludeOnly.log": "5ac85935f2c508fb301c6aecc070748205b385966bbe9ab20b2d6e8c480843d2"
+      "Becoming.PreludeOnly.log": "84aa9b24b89a1f58b0b24a27d93834eb1dbd21f37c8a294a6592e32638776b6b"
     },
     "seconds": {
-      "version.log": 0.447
+      "version.log": 0.055,
+      "Becoming.SeamLoopSwitchoverBridge.log": 2.198,
+      "BecomingSeamLoopSwitchoverBridgeAxiomAudit.log": 0.866,
+      "BecomingSeamLoopSwitchoverBridgeSignatures.log": 0.88,
+      "Becoming.EndogenousHeadroomDP.log": 2.455,
+      "BecomingEndogenousHeadroomDPAxiomAudit.log": 0.844,
+      "BecomingEndogenousHeadroomDPSignatures.log": 0.876,
+      "Becoming.PulseSiteCapDiscovery.log": 2.407,
+      "BecomingPulseSiteCapDiscoveryAxiomAudit.log": 0.765,
+      "BecomingPulseSiteCapDiscoverySignatures.log": 0.594,
+      "Becoming.AffectedPartyVerification.log": 4.689,
+      "BecomingAffectedPartyVerificationAxiomAudit.log": 0.578,
+      "BecomingAffectedPartyVerificationSignatures.log": 0.633,
+      "Becoming.DynamicSiteCapDiscovery.log": 2.409,
+      "BecomingDynamicSiteCapDiscoveryAxiomAudit.log": 0.564,
+      "BecomingDynamicSiteCapDiscoverySignatures.log": 0.585,
+      "Becoming.DownstreamConcernAndMediatedReturn.log": 2.608,
+      "BecomingDownstreamConcernAndMediatedReturnAxiomAudit.log": 0.613,
+      "BecomingDownstreamConcernAndMediatedReturnSignatures.log": 0.712,
+      "Becoming.log": 1.844,
+      "BecomingAxiomAudit.log": 0.688,
+      "BecomingSignatures.log": 0.686,
+      "EnvironmentAudit.log": 3.749,
+      "Controls.log": 0.876,
+      "Becoming.SeamLoopSwitchoverBridge.PreludeOnly.log": 4.244,
+      "Becoming.EndogenousHeadroomDP.PreludeOnly.log": 4.353,
+      "Becoming.PulseSiteCapDiscovery.PreludeOnly.log": 4.004,
+      "Becoming.AffectedPartyVerification.PreludeOnly.log": 6.582,
+      "Becoming.DynamicSiteCapDiscovery.PreludeOnly.log": 4.053,
+      "Becoming.DownstreamConcernAndMediatedReturn.PreludeOnly.log": 0.905,
+      "Becoming.PreludeOnly.log": 0.791
     },
-    "wall_seconds": 3.673
+    "wall_seconds": 15.124
   },
   "superseded_modules": {
     "AcquiredCorrection": {
@@ -12176,6 +12279,7 @@
       "alignment-reals/alignment-reals-checks/20261125T165137.372985Z/verification.json",
       "alignment-reals/alignment-reals-checks/20261126T160647.657063Z/verification.json",
       "alignment-reals/alignment-reals-checks/20261126T161520.804908Z/verification.json",
+      "alignment-reals/alignment-reals-checks/20261126T162232.602883Z/verification.json",
       "alignment-reals/alignment-reals-verification.json",
       "becoming-reals/becoming-reals-checks/20261124T062021.570166Z/verification.json",
       "becoming-reals/becoming-reals-checks/20261124T112911.477774Z/verification.json",
@@ -12184,6 +12288,7 @@
       "becoming-reals/becoming-reals-checks/20261125T132747.259971Z/verification.json",
       "becoming-reals/becoming-reals-checks/20261125T142221.349384Z/verification.json",
       "becoming-reals/becoming-reals-checks/20261125T165436.406958Z/verification.json",
+      "becoming-reals/becoming-reals-checks/20261126T165517.874710Z/verification.json",
       "becoming-reals/becoming-reals-verification.json",
       "becoming/fallible-inquiry-checks/20261013T110231.056199Z/verification.json",
       "becoming/fallible-inquiry-checks/20261013T113924.930862Z/verification.json",
@@ -12205,11 +12310,13 @@
       "becoming/fallible-inquiry-checks/20261125T132642.133871Z/verification.json",
       "becoming/fallible-inquiry-checks/20261125T142143.731583Z/verification.json",
       "becoming/fallible-inquiry-checks/20261125T165357.738490Z/verification.json",
+      "becoming/fallible-inquiry-checks/20261126T165111.967425Z/verification.json",
       "becoming/fallible-inquiry-verification.json",
       "conditional/renewal/renewal-bridge-checks/20261124T062107.825558Z/verification.json",
       "conditional/renewal/renewal-bridge-checks/20261125T132932.889702Z/verification.json",
       "conditional/renewal/renewal-bridge-checks/20261125T142258.877413Z/verification.json",
       "conditional/renewal/renewal-bridge-checks/20261125T165515.655548Z/verification.json",
+      "conditional/renewal/renewal-bridge-checks/20261126T165945.467933Z/verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
       "deeper/judging-correspondence-checks/20261015T161403.083389Z/verification.json",
       "deeper/judging-correspondence-checks/20261020T161948.968917Z/verification.json",
@@ -12230,6 +12337,7 @@
       "free-energy/cells-under-noise-checks/20261125T132340.057110Z/verification.json",
       "free-energy/cells-under-noise-checks/20261125T142027.551258Z/verification.json",
       "free-energy/cells-under-noise-checks/20261125T165234.959157Z/verification.json",
+      "free-energy/cells-under-noise-checks/20261126T163225.005023Z/verification.json",
       "free-energy/cells-under-noise-verification.json",
       "free-energy/expected-free-energy-reals-checks/20261029T164946.410686Z/verification.json",
       "free-energy/expected-free-energy-reals-checks/20261030T043340.180184Z/verification.json",
@@ -12242,6 +12350,7 @@
       "free-energy/expected-free-energy-reals-checks/20261125T142018.806563Z/verification.json",
       "free-energy/expected-free-energy-reals-checks/20261125T165226.806732Z/verification.json",
       "free-energy/expected-free-energy-reals-checks/20261126T161104.038458Z/verification.json",
+      "free-energy/expected-free-energy-reals-checks/20261126T163013.481533Z/verification.json",
       "free-energy/expected-free-energy-reals-verification.json",
       "free-energy/free-energy-reals-checks/20261029T134610.999747Z/verification.json",
       "free-energy/free-energy-reals-checks/20261029T155901.350188Z/verification.json",
@@ -12254,6 +12363,7 @@
       "free-energy/free-energy-reals-checks/20261125T142008.963886Z/verification.json",
       "free-energy/free-energy-reals-checks/20261125T165216.960616Z/verification.json",
       "free-energy/free-energy-reals-checks/20261126T160937.811206Z/verification.json",
+      "free-energy/free-energy-reals-checks/20261126T162753.102099Z/verification.json",
       "free-energy/free-energy-reals-verification.json",
       "free-energy/linear-blankets-checks/20261031T183915.457765Z/verification.json",
       "free-energy/linear-blankets-checks/20261123T212921.315107Z/verification.json",
@@ -12261,6 +12371,7 @@
       "free-energy/linear-blankets-checks/20261125T132417.237261Z/verification.json",
       "free-energy/linear-blankets-checks/20261125T142045.153260Z/verification.json",
       "free-energy/linear-blankets-checks/20261125T165253.275889Z/verification.json",
+      "free-energy/linear-blankets-checks/20261126T163456.197391Z/verification.json",
       "free-energy/linear-blankets-verification.json",
       "history/deeper/relational-renewal-checks/20261008T185948.447355Z/verification.json",
       "history/deeper/relational-renewal-checks/20261008T191703.522544Z/verification.json",
@@ -12372,6 +12483,7 @@
       "moving-feature-cone/moving-feature-cone-checks/20261125T133545.400482Z/verification.json",
       "moving-feature-cone/moving-feature-cone-checks/20261125T142631.741058Z/verification.json",
       "moving-feature-cone/moving-feature-cone-checks/20261125T165948.576715Z/verification.json",
+      "moving-feature-cone/moving-feature-cone-checks/20261126T173117.662031Z/verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-checks/20261124T085020.963689Z/verification.json",
       "observational-fidelity/observational-fidelity-checks/20261124T113037.708875Z/verification.json",
@@ -12386,6 +12498,7 @@
       "observational-fidelity/observational-fidelity-checks/20261125T165615.763081Z/verification.json",
       "observational-fidelity/observational-fidelity-checks/20261125T172931.969604Z/verification.json",
       "observational-fidelity/observational-fidelity-checks/20261125T183918.777685Z/verification.json",
+      "observational-fidelity/observational-fidelity-checks/20261126T170640.269473Z/verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
       "physics/entropy-production-checks/20261019T082858.129214Z/verification.json",
       "physics/entropy-production-checks/20261020T162027.465211Z/verification.json",
@@ -12397,6 +12510,7 @@
       "physics/entropy-production-checks/20261125T132434.052573Z/verification.json",
       "physics/entropy-production-checks/20261125T142056.641060Z/verification.json",
       "physics/entropy-production-checks/20261125T165306.627483Z/verification.json",
+      "physics/entropy-production-checks/20261126T163924.249442Z/verification.json",
       "physics/entropy-production-verification.json",
       "quantitative-transfer/quantitative-transfer-checks/20261124T154706.011836Z/verification.json",
       "quantitative-transfer/quantitative-transfer-checks/20261124T170732.006215Z/verification.json",
@@ -12411,7 +12525,14 @@
       "quantitative-transfer/quantitative-transfer-checks/20261125T165805.374796Z/verification.json",
       "quantitative-transfer/quantitative-transfer-checks/20261125T173038.019774Z/verification.json",
       "quantitative-transfer/quantitative-transfer-checks/20261125T184308.091930Z/verification.json",
+      "quantitative-transfer/quantitative-transfer-checks/20261126T171606.856405Z/verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-operator-layer/quantum-operator-layer-checks/20261126T141325.354509Z/verification.json",
+      "quantum-operator-layer/quantum-operator-layer-checks/20261126T141550.854198Z/verification.json",
+      "quantum-operator-layer/quantum-operator-layer-checks/20261126T141649.666357Z/verification.json",
+      "quantum-operator-layer/quantum-operator-layer-checks/20261126T141755.249731Z/verification.json",
+      "quantum-operator-layer/quantum-operator-layer-checks/20261126T152956.795759Z/verification.json",
+      "quantum-operator-layer/quantum-operator-layer-verification.json",
       "regime/regime-reals-checks/20261021T102713.696033Z/verification.json",
       "regime/regime-reals-checks/20261031T134231.224593Z/verification.json",
       "regime/regime-reals-checks/20261123T213015.518810Z/verification.json",
@@ -12419,6 +12540,7 @@
       "regime/regime-reals-checks/20261125T132450.959792Z/verification.json",
       "regime/regime-reals-checks/20261125T142105.911626Z/verification.json",
       "regime/regime-reals-checks/20261125T165316.432308Z/verification.json",
+      "regime/regime-reals-checks/20261126T164140.527193Z/verification.json",
       "regime/regime-reals-verification.json",
       "representation/representation-checks/20261022T112737.569304Z/verification.json",
       "representation/representation-checks/20261022T115311.236714Z/verification.json",
@@ -12432,6 +12554,7 @@
       "representation/representation-checks/20261125T132530.142902Z/verification.json",
       "representation/representation-checks/20261125T142119.567533Z/verification.json",
       "representation/representation-checks/20261125T165331.143487Z/verification.json",
+      "representation/representation-checks/20261126T164332.145074Z/verification.json",
       "representation/representation-verification.json",
       "survival-distinguishability/survival-distinguishability-checks/20261124T140857.994394Z/verification.json",
       "survival-distinguishability/survival-distinguishability-checks/20261124T172918.063622Z/verification.json",
@@ -12440,6 +12563,7 @@
       "survival-distinguishability/survival-distinguishability-checks/20261125T133212.162530Z/verification.json",
       "survival-distinguishability/survival-distinguishability-checks/20261125T142436.774341Z/verification.json",
       "survival-distinguishability/survival-distinguishability-checks/20261125T165722.592321Z/verification.json",
+      "survival-distinguishability/survival-distinguishability-checks/20261126T171101.317540Z/verification.json",
       "survival-distinguishability/survival-distinguishability-verification.json",
       "universal-ethics/evolution-connectionism/learning-correspondence-checks/20261013T095759.980593Z/verification.json",
       "universal-ethics/evolution-connectionism/learning-correspondence-checks/20261020T161905.961078Z/verification.json",
@@ -12492,6 +12616,7 @@
       "warning/slowing-down-checks/20261125T132611.654644Z/verification.json",
       "warning/slowing-down-checks/20261125T142130.235932Z/verification.json",
       "warning/slowing-down-checks/20261125T165343.172641Z/verification.json",
+      "warning/slowing-down-checks/20261126T164534.003392Z/verification.json",
       "warning/slowing-down-verification.json"
     ],
     "GenerativeCore": [
@@ -12507,6 +12632,7 @@
       "alignment-reals/alignment-reals-checks/20261125T165137.372985Z/verification.json",
       "alignment-reals/alignment-reals-checks/20261126T160647.657063Z/verification.json",
       "alignment-reals/alignment-reals-checks/20261126T161520.804908Z/verification.json",
+      "alignment-reals/alignment-reals-checks/20261126T162232.602883Z/verification.json",
       "alignment-reals/alignment-reals-verification.json",
       "becoming-reals/becoming-reals-checks/20261124T062021.570166Z/verification.json",
       "becoming-reals/becoming-reals-checks/20261124T112911.477774Z/verification.json",
@@ -12515,6 +12641,7 @@
       "becoming-reals/becoming-reals-checks/20261125T132747.259971Z/verification.json",
       "becoming-reals/becoming-reals-checks/20261125T142221.349384Z/verification.json",
       "becoming-reals/becoming-reals-checks/20261125T165436.406958Z/verification.json",
+      "becoming-reals/becoming-reals-checks/20261126T165517.874710Z/verification.json",
       "becoming-reals/becoming-reals-verification.json",
       "becoming/fallible-inquiry-checks/20261013T110231.056199Z/verification.json",
       "becoming/fallible-inquiry-checks/20261013T113924.930862Z/verification.json",
@@ -12536,12 +12663,14 @@
       "becoming/fallible-inquiry-checks/20261125T132642.133871Z/verification.json",
       "becoming/fallible-inquiry-checks/20261125T142143.731583Z/verification.json",
       "becoming/fallible-inquiry-checks/20261125T165357.738490Z/verification.json",
+      "becoming/fallible-inquiry-checks/20261126T165111.967425Z/verification.json",
       "becoming/fallible-inquiry-verification.json",
       "conditional/native-port/verification.json",
       "conditional/renewal/renewal-bridge-checks/20261124T062107.825558Z/verification.json",
       "conditional/renewal/renewal-bridge-checks/20261125T132932.889702Z/verification.json",
       "conditional/renewal/renewal-bridge-checks/20261125T142258.877413Z/verification.json",
       "conditional/renewal/renewal-bridge-checks/20261125T165515.655548Z/verification.json",
+      "conditional/renewal/renewal-bridge-checks/20261126T165945.467933Z/verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
       "conditional/renewal/verification.json",
       "conditional/verification.json",
@@ -12615,6 +12744,7 @@
       "free-energy/cells-under-noise-checks/20261125T132340.057110Z/verification.json",
       "free-energy/cells-under-noise-checks/20261125T142027.551258Z/verification.json",
       "free-energy/cells-under-noise-checks/20261125T165234.959157Z/verification.json",
+      "free-energy/cells-under-noise-checks/20261126T163225.005023Z/verification.json",
       "free-energy/cells-under-noise-verification.json",
       "free-energy/expected-free-energy-reals-checks/20261029T164946.410686Z/verification.json",
       "free-energy/expected-free-energy-reals-checks/20261030T043340.180184Z/verification.json",
@@ -12627,6 +12757,7 @@
       "free-energy/expected-free-energy-reals-checks/20261125T142018.806563Z/verification.json",
       "free-energy/expected-free-energy-reals-checks/20261125T165226.806732Z/verification.json",
       "free-energy/expected-free-energy-reals-checks/20261126T161104.038458Z/verification.json",
+      "free-energy/expected-free-energy-reals-checks/20261126T163013.481533Z/verification.json",
       "free-energy/expected-free-energy-reals-verification.json",
       "free-energy/free-energy-reals-checks/20261029T134610.999747Z/verification.json",
       "free-energy/free-energy-reals-checks/20261029T155901.350188Z/verification.json",
@@ -12639,6 +12770,7 @@
       "free-energy/free-energy-reals-checks/20261125T142008.963886Z/verification.json",
       "free-energy/free-energy-reals-checks/20261125T165216.960616Z/verification.json",
       "free-energy/free-energy-reals-checks/20261126T160937.811206Z/verification.json",
+      "free-energy/free-energy-reals-checks/20261126T162753.102099Z/verification.json",
       "free-energy/free-energy-reals-verification.json",
       "free-energy/linear-blankets-checks/20261031T183915.457765Z/verification.json",
       "free-energy/linear-blankets-checks/20261123T212921.315107Z/verification.json",
@@ -12646,6 +12778,7 @@
       "free-energy/linear-blankets-checks/20261125T132417.237261Z/verification.json",
       "free-energy/linear-blankets-checks/20261125T142045.153260Z/verification.json",
       "free-energy/linear-blankets-checks/20261125T165253.275889Z/verification.json",
+      "free-energy/linear-blankets-checks/20261126T163456.197391Z/verification.json",
       "free-energy/linear-blankets-verification.json",
       "history/connected/applicability/inputs/claim-ledger-verification.json",
       "history/connected/inputs/application-verification.json",
@@ -12852,6 +12985,7 @@
       "interface-bits/interface-bits-checks/20261125T133431.858242Z/verification.json",
       "interface-bits/interface-bits-checks/20261125T142554.123495Z/verification.json",
       "interface-bits/interface-bits-checks/20261125T165909.187746Z/verification.json",
+      "interface-bits/interface-bits-checks/20261126T172535.935615Z/verification.json",
       "interface-bits/interface-bits-verification.json",
       "learning/construction/prediction/acquired-record-verification.json",
       "learning/construction/prediction/receipt-identification-verification.json",
@@ -12873,6 +13007,7 @@
       "moving-feature-cone/moving-feature-cone-checks/20261125T133545.400482Z/verification.json",
       "moving-feature-cone/moving-feature-cone-checks/20261125T142631.741058Z/verification.json",
       "moving-feature-cone/moving-feature-cone-checks/20261125T165948.576715Z/verification.json",
+      "moving-feature-cone/moving-feature-cone-checks/20261126T173117.662031Z/verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "naturalism/actual-recovery-verification.json",
       "naturalism/verification-history/2026-10-06-before-axiom-removal/sources/verification.json",
@@ -12893,6 +13028,7 @@
       "observational-fidelity/observational-fidelity-checks/20261125T165615.763081Z/verification.json",
       "observational-fidelity/observational-fidelity-checks/20261125T172931.969604Z/verification.json",
       "observational-fidelity/observational-fidelity-checks/20261125T183918.777685Z/verification.json",
+      "observational-fidelity/observational-fidelity-checks/20261126T170640.269473Z/verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
       "physics/entropy-production-checks/20261019T082858.129214Z/verification.json",
       "physics/entropy-production-checks/20261020T162027.465211Z/verification.json",
@@ -12904,6 +13040,7 @@
       "physics/entropy-production-checks/20261125T132434.052573Z/verification.json",
       "physics/entropy-production-checks/20261125T142056.641060Z/verification.json",
       "physics/entropy-production-checks/20261125T165306.627483Z/verification.json",
+      "physics/entropy-production-checks/20261126T163924.249442Z/verification.json",
       "physics/entropy-production-verification.json",
       "quantitative-transfer/quantitative-transfer-checks/20261124T154706.011836Z/verification.json",
       "quantitative-transfer/quantitative-transfer-checks/20261124T170732.006215Z/verification.json",
@@ -12918,7 +13055,14 @@
       "quantitative-transfer/quantitative-transfer-checks/20261125T165805.374796Z/verification.json",
       "quantitative-transfer/quantitative-transfer-checks/20261125T173038.019774Z/verification.json",
       "quantitative-transfer/quantitative-transfer-checks/20261125T184308.091930Z/verification.json",
+      "quantitative-transfer/quantitative-transfer-checks/20261126T171606.856405Z/verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-operator-layer/quantum-operator-layer-checks/20261126T141325.354509Z/verification.json",
+      "quantum-operator-layer/quantum-operator-layer-checks/20261126T141550.854198Z/verification.json",
+      "quantum-operator-layer/quantum-operator-layer-checks/20261126T141649.666357Z/verification.json",
+      "quantum-operator-layer/quantum-operator-layer-checks/20261126T141755.249731Z/verification.json",
+      "quantum-operator-layer/quantum-operator-layer-checks/20261126T152956.795759Z/verification.json",
+      "quantum-operator-layer/quantum-operator-layer-verification.json",
       "regime/regime-reals-checks/20261021T102713.696033Z/verification.json",
       "regime/regime-reals-checks/20261031T134231.224593Z/verification.json",
       "regime/regime-reals-checks/20261123T213015.518810Z/verification.json",
@@ -12926,6 +13070,7 @@
       "regime/regime-reals-checks/20261125T132450.959792Z/verification.json",
       "regime/regime-reals-checks/20261125T142105.911626Z/verification.json",
       "regime/regime-reals-checks/20261125T165316.432308Z/verification.json",
+      "regime/regime-reals-checks/20261126T164140.527193Z/verification.json",
       "regime/regime-reals-verification.json",
       "representation/representation-checks/20261022T112737.569304Z/verification.json",
       "representation/representation-checks/20261022T115311.236714Z/verification.json",
@@ -12939,6 +13084,7 @@
       "representation/representation-checks/20261125T132530.142902Z/verification.json",
       "representation/representation-checks/20261125T142119.567533Z/verification.json",
       "representation/representation-checks/20261125T165331.143487Z/verification.json",
+      "representation/representation-checks/20261126T164332.145074Z/verification.json",
       "representation/representation-verification.json",
       "survival-distinguishability/survival-distinguishability-checks/20261124T140857.994394Z/verification.json",
       "survival-distinguishability/survival-distinguishability-checks/20261124T172918.063622Z/verification.json",
@@ -12947,6 +13093,7 @@
       "survival-distinguishability/survival-distinguishability-checks/20261125T133212.162530Z/verification.json",
       "survival-distinguishability/survival-distinguishability-checks/20261125T142436.774341Z/verification.json",
       "survival-distinguishability/survival-distinguishability-checks/20261125T165722.592321Z/verification.json",
+      "survival-distinguishability/survival-distinguishability-checks/20261126T171101.317540Z/verification.json",
       "survival-distinguishability/survival-distinguishability-verification.json",
       "systems-complexity/analysis/adaptive-verification.json",
       "systems-complexity/analysis/changing-dependency-verification.json",
@@ -13093,6 +13240,7 @@
       "warning/slowing-down-checks/20261125T132611.654644Z/verification.json",
       "warning/slowing-down-checks/20261125T142130.235932Z/verification.json",
       "warning/slowing-down-checks/20261125T165343.172641Z/verification.json",
+      "warning/slowing-down-checks/20261126T164534.003392Z/verification.json",
       "warning/slowing-down-verification.json"
     ],
     "InquirySufficiency": [
@@ -13107,6 +13255,7 @@
       "alignment-reals/alignment-reals-checks/20261125T165137.372985Z/verification.json",
       "alignment-reals/alignment-reals-checks/20261126T160647.657063Z/verification.json",
       "alignment-reals/alignment-reals-checks/20261126T161520.804908Z/verification.json",
+      "alignment-reals/alignment-reals-checks/20261126T162232.602883Z/verification.json",
       "alignment-reals/alignment-reals-verification.json",
       "becoming-reals/becoming-reals-checks/20261124T062021.570166Z/verification.json",
       "becoming-reals/becoming-reals-checks/20261124T112911.477774Z/verification.json",
@@ -13115,6 +13264,7 @@
       "becoming-reals/becoming-reals-checks/20261125T132747.259971Z/verification.json",
       "becoming-reals/becoming-reals-checks/20261125T142221.349384Z/verification.json",
       "becoming-reals/becoming-reals-checks/20261125T165436.406958Z/verification.json",
+      "becoming-reals/becoming-reals-checks/20261126T165517.874710Z/verification.json",
       "becoming-reals/becoming-reals-verification.json",
       "becoming/fallible-inquiry-checks/20261013T110231.056199Z/verification.json",
       "becoming/fallible-inquiry-checks/20261013T113924.930862Z/verification.json",
@@ -13131,6 +13281,7 @@
       "conditional/renewal/renewal-bridge-checks/20261125T132932.889702Z/verification.json",
       "conditional/renewal/renewal-bridge-checks/20261125T142258.877413Z/verification.json",
       "conditional/renewal/renewal-bridge-checks/20261125T165515.655548Z/verification.json",
+      "conditional/renewal/renewal-bridge-checks/20261126T165945.467933Z/verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
       "deeper/judging-correspondence-checks/20261015T161403.083389Z/verification.json",
       "deeper/judging-correspondence-checks/20261020T161948.968917Z/verification.json",
@@ -13281,6 +13432,7 @@
       "moving-feature-cone/moving-feature-cone-checks/20261125T133545.400482Z/verification.json",
       "moving-feature-cone/moving-feature-cone-checks/20261125T142631.741058Z/verification.json",
       "moving-feature-cone/moving-feature-cone-checks/20261125T165948.576715Z/verification.json",
+      "moving-feature-cone/moving-feature-cone-checks/20261126T173117.662031Z/verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-checks/20261124T085020.963689Z/verification.json",
       "observational-fidelity/observational-fidelity-checks/20261124T113037.708875Z/verification.json",
@@ -13295,6 +13447,7 @@
       "observational-fidelity/observational-fidelity-checks/20261125T165615.763081Z/verification.json",
       "observational-fidelity/observational-fidelity-checks/20261125T172931.969604Z/verification.json",
       "observational-fidelity/observational-fidelity-checks/20261125T183918.777685Z/verification.json",
+      "observational-fidelity/observational-fidelity-checks/20261126T170640.269473Z/verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
       "quantitative-transfer/quantitative-transfer-checks/20261124T154706.011836Z/verification.json",
       "quantitative-transfer/quantitative-transfer-checks/20261124T170732.006215Z/verification.json",
@@ -13309,7 +13462,14 @@
       "quantitative-transfer/quantitative-transfer-checks/20261125T165805.374796Z/verification.json",
       "quantitative-transfer/quantitative-transfer-checks/20261125T173038.019774Z/verification.json",
       "quantitative-transfer/quantitative-transfer-checks/20261125T184308.091930Z/verification.json",
+      "quantitative-transfer/quantitative-transfer-checks/20261126T171606.856405Z/verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-operator-layer/quantum-operator-layer-checks/20261126T141325.354509Z/verification.json",
+      "quantum-operator-layer/quantum-operator-layer-checks/20261126T141550.854198Z/verification.json",
+      "quantum-operator-layer/quantum-operator-layer-checks/20261126T141649.666357Z/verification.json",
+      "quantum-operator-layer/quantum-operator-layer-checks/20261126T141755.249731Z/verification.json",
+      "quantum-operator-layer/quantum-operator-layer-checks/20261126T152956.795759Z/verification.json",
+      "quantum-operator-layer/quantum-operator-layer-verification.json",
       "survival-distinguishability/survival-distinguishability-checks/20261124T140857.994394Z/verification.json",
       "survival-distinguishability/survival-distinguishability-checks/20261124T172918.063622Z/verification.json",
       "survival-distinguishability/survival-distinguishability-checks/20261124T200202.241076Z/verification.json",
@@ -13317,6 +13477,7 @@
       "survival-distinguishability/survival-distinguishability-checks/20261125T133212.162530Z/verification.json",
       "survival-distinguishability/survival-distinguishability-checks/20261125T142436.774341Z/verification.json",
       "survival-distinguishability/survival-distinguishability-checks/20261125T165722.592321Z/verification.json",
+      "survival-distinguishability/survival-distinguishability-checks/20261126T171101.317540Z/verification.json",
       "survival-distinguishability/survival-distinguishability-verification.json",
       "systems-complexity/analysis/continuation-correspondence-checks/20261015T151901.978501Z/verification.json",
       "systems-complexity/analysis/continuation-correspondence-checks/20261020T161935.181496Z/verification.json",
@@ -14219,6 +14380,12 @@
     "Becoming.PerformativeRecognition": 209,
     "Becoming.HandoffOptionEntry": 125,
     "Becoming.SeamLoop": 95,
+    "Becoming.SeamLoopSwitchoverBridge": 28,
+    "Becoming.EndogenousHeadroomDP": 224,
+    "Becoming.PulseSiteCapDiscovery": 162,
+    "Becoming.AffectedPartyVerification": 199,
+    "Becoming.DynamicSiteCapDiscovery": 168,
+    "Becoming.DownstreamConcernAndMediatedReturn": 269,
     "Becoming.SeedReach": 31,
     "Becoming.ScopedReach": 60,
     "Becoming.Hexagrams": 205,
@@ -15369,6 +15536,45 @@
       "propext"
     ],
     "Becoming.SeamLoop.MonitorControlledPlant.mk.injEq": [
+      "propext"
+    ],
+    "Becoming.EndogenousHeadroomDP.Strategy.stop.injEq": [
+      "propext"
+    ],
+    "Becoming.EndogenousHeadroomDP.ExtNat.fin.injEq": [
+      "propext"
+    ],
+    "Becoming.EndogenousHeadroomDP.Strategy.probe.injEq": [
+      "propext"
+    ],
+    "Becoming.AffectedPartyVerification.AuditTiming.mk.injEq": [
+      "propext"
+    ],
+    "Becoming.AffectedPartyVerification.DelayedFallbackState.mk.injEq": [
+      "propext"
+    ],
+    "Becoming.AffectedPartyVerification.PreventiveState.mk.injEq": [
+      "propext"
+    ],
+    "Becoming.AffectedPartyVerification.MultiSiteTraceState.mk.injEq": [
+      "propext"
+    ],
+    "Becoming.DynamicSiteCapDiscovery.DiscoveredCapSpec.mk.injEq": [
+      "propext"
+    ],
+    "Becoming.DynamicSiteCapDiscovery.MultiResourceBank.mk.injEq": [
+      "propext"
+    ],
+    "Becoming.DownstreamConcernAndMediatedReturn.DownstreamTripartiteSystem.mk.injEq": [
+      "propext"
+    ],
+    "Becoming.DownstreamConcernAndMediatedReturn.MediatedChainSpec.mk.injEq": [
+      "propext"
+    ],
+    "Becoming.DownstreamConcernAndMediatedReturn.ChainTemplateSpec.mk.injEq": [
+      "propext"
+    ],
+    "Becoming.DownstreamConcernAndMediatedReturn.ChainAcquiredSystem.mk.injEq": [
       "propext"
     ],
     "Becoming.Hexagram.mk.injEq": [
@@ -171104,6 +171310,1797 @@
       "kernel_checked": true
     },
     {
+      "module": "Becoming.SeamLoopSwitchoverBridge",
+      "spine": true,
+      "layer": "core",
+      "theorems": 8,
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "Becoming.SeamLoopSwitchoverBridge.switchoverStep_upgrade_inv"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.SeamLoopSwitchoverBridge.trace_zeroSwitchDraw_iff_epoch"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.SeamLoopSwitchoverBridge.reach_zeroSwitchDraw_iff_epoch"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.SeamLoopSwitchoverBridge.detected_upgrade_preserves_switchover_kernel_on_run"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.SeamLoopSwitchoverBridge.detected_upgrade_zero_draw_recovers_epoch"
+        },
+        {
+          "kind": "abbrev",
+          "name": "Becoming.SeamLoopSwitchoverBridge.BFamily"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.SeamLoopSwitchoverBridge.switchover_reserve7_refused_despite_detect"
+        },
+        {
+          "kind": "abbrev",
+          "name": "Becoming.SeamLoopSwitchoverBridge.R12State"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.SeamLoopSwitchoverBridge.r12Detect"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.SeamLoopSwitchoverBridge.r12Act"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.SeamLoopSwitchoverBridge.r12Step"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.SeamLoopSwitchoverBridge.r12Orbit"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.SeamLoopSwitchoverBridge.r12Orbit_post_epoch"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.SeamLoopSwitchoverBridge.r12CtrlProc"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.SeamLoopSwitchoverBridge.r12Run"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.SeamLoopSwitchoverBridge.switchover_reserve12_admitted_on_run"
+        }
+      ],
+      "axiom_dependencies": {
+        "Becoming.SeamLoopSwitchoverBridge.switchoverStep_upgrade_inv": [],
+        "Becoming.SeamLoopSwitchoverBridge.trace_zeroSwitchDraw_iff_epoch": [],
+        "Becoming.SeamLoopSwitchoverBridge.reach_zeroSwitchDraw_iff_epoch": [],
+        "Becoming.SeamLoopSwitchoverBridge.detected_upgrade_preserves_switchover_kernel_on_run": [],
+        "Becoming.SeamLoopSwitchoverBridge.detected_upgrade_zero_draw_recovers_epoch": [],
+        "Becoming.SeamLoopSwitchoverBridge.BFamily": [],
+        "Becoming.SeamLoopSwitchoverBridge.switchover_reserve7_refused_despite_detect": [],
+        "Becoming.SeamLoopSwitchoverBridge.R12State": [],
+        "Becoming.SeamLoopSwitchoverBridge.r12Detect": [],
+        "Becoming.SeamLoopSwitchoverBridge.r12Act": [],
+        "Becoming.SeamLoopSwitchoverBridge.r12Step": [],
+        "Becoming.SeamLoopSwitchoverBridge.r12Orbit": [],
+        "Becoming.SeamLoopSwitchoverBridge.r12Orbit_post_epoch": [],
+        "Becoming.SeamLoopSwitchoverBridge.r12CtrlProc": [],
+        "Becoming.SeamLoopSwitchoverBridge.r12Run": [],
+        "Becoming.SeamLoopSwitchoverBridge.switchover_reserve12_admitted_on_run": []
+      },
+      "kernel_checked": true
+    },
+    {
+      "module": "Becoming.EndogenousHeadroomDP",
+      "spine": true,
+      "layer": "core",
+      "theorems": 24,
+      "declarations": [
+        {
+          "kind": "inductive",
+          "name": "Becoming.EndogenousHeadroomDP.ExtNat"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.EndogenousHeadroomDP.extLe"
+        },
+        {
+          "kind": "abbrev",
+          "name": "Becoming.EndogenousHeadroomDP.ExtLe"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.EndogenousHeadroomDP.extAdd"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.EndogenousHeadroomDP.extMax"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.EndogenousHeadroomDP.extMin"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.EndogenousHeadroomDP.extLe_refl"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.EndogenousHeadroomDP.extLe_trans"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.EndogenousHeadroomDP.extLe_total"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.EndogenousHeadroomDP.extLe_fin_iff"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.EndogenousHeadroomDP.le_extMax_left"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.EndogenousHeadroomDP.le_extMax_right"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.EndogenousHeadroomDP.extMax_le"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.EndogenousHeadroomDP.extMin_le_left"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.EndogenousHeadroomDP.extMin_le_right"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.EndogenousHeadroomDP.extMin_le_iff"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.EndogenousHeadroomDP.foldExtMax"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.EndogenousHeadroomDP.foldExtMin"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.EndogenousHeadroomDP.foldExtMax_le_of_all"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.EndogenousHeadroomDP.le_foldExtMax_of_mem"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.EndogenousHeadroomDP.fin_zero_le_foldExtMax"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.EndogenousHeadroomDP.foldExtMin_le_of_mem"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.EndogenousHeadroomDP.pickMin"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.EndogenousHeadroomDP.pickMin_mem"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.EndogenousHeadroomDP.pickMin_le"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.EndogenousHeadroomDP.optNatMax"
+        },
+        {
+          "kind": "abbrev",
+          "name": "Becoming.EndogenousHeadroomDP.TransEntry"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.EndogenousHeadroomDP.stepBelief"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.EndogenousHeadroomDP.stateRemDraw"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.EndogenousHeadroomDP.remedyDraw"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.EndogenousHeadroomDP.V0"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.EndogenousHeadroomDP.V"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.EndogenousHeadroomDP.VStep"
+        },
+        {
+          "kind": "inductive",
+          "name": "Becoming.EndogenousHeadroomDP.Strategy"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.EndogenousHeadroomDP.StrategyValid"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.EndogenousHeadroomDP.stratDraw"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.EndogenousHeadroomDP.V_le_V0"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.EndogenousHeadroomDP.V_le_stratDraw"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.EndogenousHeadroomDP.synthStrategy"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.EndogenousHeadroomDP.synthStrategy_valid"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.EndogenousHeadroomDP.synthStrategy_draw_le"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.EndogenousHeadroomDP.minHeadroom_le_iff_exists_strategy"
+        },
+        {
+          "kind": "inductive",
+          "name": "Becoming.EndogenousHeadroomDP.CorrelatedTwoWorldWitness.W2"
+        },
+        {
+          "kind": "inductive",
+          "name": "Becoming.EndogenousHeadroomDP.CorrelatedTwoWorldWitness.Act2"
+        },
+        {
+          "kind": "inductive",
+          "name": "Becoming.EndogenousHeadroomDP.CorrelatedTwoWorldWitness.Obs2"
+        },
+        {
+          "kind": "inductive",
+          "name": "Becoming.EndogenousHeadroomDP.CorrelatedTwoWorldWitness.Rem2"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.EndogenousHeadroomDP.CorrelatedTwoWorldWitness.eqW2"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.EndogenousHeadroomDP.CorrelatedTwoWorldWitness.eqAct2"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.EndogenousHeadroomDP.CorrelatedTwoWorldWitness.eqObs2"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.EndogenousHeadroomDP.CorrelatedTwoWorldWitness.qList2"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.EndogenousHeadroomDP.CorrelatedTwoWorldWitness.actList2"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.EndogenousHeadroomDP.CorrelatedTwoWorldWitness.obsList2"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.EndogenousHeadroomDP.CorrelatedTwoWorldWitness.remList2"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.EndogenousHeadroomDP.CorrelatedTwoWorldWitness.dInit2"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.EndogenousHeadroomDP.CorrelatedTwoWorldWitness.trans2"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.EndogenousHeadroomDP.CorrelatedTwoWorldWitness.bRem2"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.EndogenousHeadroomDP.CorrelatedTwoWorldWitness.correlated_headroom_2_vs_naive_sum_4"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.EndogenousHeadroomDP.quietLoopDebit"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.EndogenousHeadroomDP.silent_positive_debit_cycle_no_finite_headroom"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.EndogenousHeadroomDP.bRemCaptured"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.EndogenousHeadroomDP.captured_action_breaks_winning_strategy"
+        }
+      ],
+      "axiom_dependencies": {
+        "Becoming.EndogenousHeadroomDP.ExtNat": [],
+        "Becoming.EndogenousHeadroomDP.extLe": [],
+        "Becoming.EndogenousHeadroomDP.ExtLe": [],
+        "Becoming.EndogenousHeadroomDP.extAdd": [],
+        "Becoming.EndogenousHeadroomDP.extMax": [],
+        "Becoming.EndogenousHeadroomDP.extMin": [],
+        "Becoming.EndogenousHeadroomDP.extLe_refl": [],
+        "Becoming.EndogenousHeadroomDP.extLe_trans": [],
+        "Becoming.EndogenousHeadroomDP.extLe_total": [],
+        "Becoming.EndogenousHeadroomDP.extLe_fin_iff": [],
+        "Becoming.EndogenousHeadroomDP.le_extMax_left": [],
+        "Becoming.EndogenousHeadroomDP.le_extMax_right": [],
+        "Becoming.EndogenousHeadroomDP.extMax_le": [],
+        "Becoming.EndogenousHeadroomDP.extMin_le_left": [],
+        "Becoming.EndogenousHeadroomDP.extMin_le_right": [],
+        "Becoming.EndogenousHeadroomDP.extMin_le_iff": [],
+        "Becoming.EndogenousHeadroomDP.foldExtMax": [],
+        "Becoming.EndogenousHeadroomDP.foldExtMin": [],
+        "Becoming.EndogenousHeadroomDP.foldExtMax_le_of_all": [],
+        "Becoming.EndogenousHeadroomDP.le_foldExtMax_of_mem": [],
+        "Becoming.EndogenousHeadroomDP.fin_zero_le_foldExtMax": [],
+        "Becoming.EndogenousHeadroomDP.foldExtMin_le_of_mem": [],
+        "Becoming.EndogenousHeadroomDP.pickMin": [],
+        "Becoming.EndogenousHeadroomDP.pickMin_mem": [],
+        "Becoming.EndogenousHeadroomDP.pickMin_le": [],
+        "Becoming.EndogenousHeadroomDP.optNatMax": [],
+        "Becoming.EndogenousHeadroomDP.TransEntry": [],
+        "Becoming.EndogenousHeadroomDP.stepBelief": [],
+        "Becoming.EndogenousHeadroomDP.stateRemDraw": [],
+        "Becoming.EndogenousHeadroomDP.remedyDraw": [],
+        "Becoming.EndogenousHeadroomDP.V0": [],
+        "Becoming.EndogenousHeadroomDP.V": [],
+        "Becoming.EndogenousHeadroomDP.VStep": [],
+        "Becoming.EndogenousHeadroomDP.Strategy": [],
+        "Becoming.EndogenousHeadroomDP.StrategyValid": [],
+        "Becoming.EndogenousHeadroomDP.stratDraw": [],
+        "Becoming.EndogenousHeadroomDP.V_le_V0": [],
+        "Becoming.EndogenousHeadroomDP.V_le_stratDraw": [],
+        "Becoming.EndogenousHeadroomDP.synthStrategy": [],
+        "Becoming.EndogenousHeadroomDP.synthStrategy_valid": [],
+        "Becoming.EndogenousHeadroomDP.synthStrategy_draw_le": [],
+        "Becoming.EndogenousHeadroomDP.minHeadroom_le_iff_exists_strategy": [],
+        "Becoming.EndogenousHeadroomDP.CorrelatedTwoWorldWitness.W2": [],
+        "Becoming.EndogenousHeadroomDP.CorrelatedTwoWorldWitness.Act2": [],
+        "Becoming.EndogenousHeadroomDP.CorrelatedTwoWorldWitness.Obs2": [],
+        "Becoming.EndogenousHeadroomDP.CorrelatedTwoWorldWitness.Rem2": [],
+        "Becoming.EndogenousHeadroomDP.CorrelatedTwoWorldWitness.eqW2": [],
+        "Becoming.EndogenousHeadroomDP.CorrelatedTwoWorldWitness.eqAct2": [],
+        "Becoming.EndogenousHeadroomDP.CorrelatedTwoWorldWitness.eqObs2": [],
+        "Becoming.EndogenousHeadroomDP.CorrelatedTwoWorldWitness.qList2": [],
+        "Becoming.EndogenousHeadroomDP.CorrelatedTwoWorldWitness.actList2": [],
+        "Becoming.EndogenousHeadroomDP.CorrelatedTwoWorldWitness.obsList2": [],
+        "Becoming.EndogenousHeadroomDP.CorrelatedTwoWorldWitness.remList2": [],
+        "Becoming.EndogenousHeadroomDP.CorrelatedTwoWorldWitness.dInit2": [],
+        "Becoming.EndogenousHeadroomDP.CorrelatedTwoWorldWitness.trans2": [],
+        "Becoming.EndogenousHeadroomDP.CorrelatedTwoWorldWitness.bRem2": [],
+        "Becoming.EndogenousHeadroomDP.CorrelatedTwoWorldWitness.correlated_headroom_2_vs_naive_sum_4": [],
+        "Becoming.EndogenousHeadroomDP.quietLoopDebit": [],
+        "Becoming.EndogenousHeadroomDP.silent_positive_debit_cycle_no_finite_headroom": [],
+        "Becoming.EndogenousHeadroomDP.bRemCaptured": [],
+        "Becoming.EndogenousHeadroomDP.captured_action_breaks_winning_strategy": []
+      },
+      "kernel_checked": true
+    },
+    {
+      "module": "Becoming.PulseSiteCapDiscovery",
+      "spine": true,
+      "layer": "core",
+      "theorems": 22,
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "Becoming.PulseSiteCapDiscovery.enqueueUnit"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.PulseSiteCapDiscovery.pulseDelta"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.PulseSiteCapDiscovery.add_one_sub_self"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.PulseSiteCapDiscovery.pulse_delta_eq_one_iff_route_eq"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.PulseSiteCapDiscovery.firstMatchingRep"
+        },
+        {
+          "kind": "abbrev",
+          "name": "Becoming.PulseSiteCapDiscovery.inferredClass"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.PulseSiteCapDiscovery.firstMatchingRep_mem"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.PulseSiteCapDiscovery.firstMatchingRep_route_eq"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.PulseSiteCapDiscovery.firstMatchingRep_eq_of_route_eq"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.PulseSiteCapDiscovery.inferredClass_eq_iff_route_eq"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.PulseSiteCapDiscovery.inferredClass_bijective_on_touched"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.PulseSiteCapDiscovery.old_rep_preserves_site_floor"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.PulseSiteCapDiscovery.classLoad"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.PulseSiteCapDiscovery.siteLoad"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.PulseSiteCapDiscovery.SupportsZip"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.PulseSiteCapDiscovery.classLoad_eq_siteLoad"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.PulseSiteCapDiscovery.AssignValid"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.PulseSiteCapDiscovery.ScheduleExecutes"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.PulseSiteCapDiscovery.supportsZip_mem_handles"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.PulseSiteCapDiscovery.assignValid_iff_scheduleExecutes"
+        },
+        {
+          "kind": "inductive",
+          "name": "Becoming.PulseSiteCapDiscovery.TwoPoolCoevolutionWitness.Site3"
+        },
+        {
+          "kind": "inductive",
+          "name": "Becoming.PulseSiteCapDiscovery.TwoPoolCoevolutionWitness.Handle4"
+        },
+        {
+          "kind": "inductive",
+          "name": "Becoming.PulseSiteCapDiscovery.TwoPoolCoevolutionWitness.Job3"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.PulseSiteCapDiscovery.TwoPoolCoevolutionWitness.eqSite3"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.PulseSiteCapDiscovery.TwoPoolCoevolutionWitness.eqSite3_iff"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.PulseSiteCapDiscovery.TwoPoolCoevolutionWitness.eqHandle4"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.PulseSiteCapDiscovery.TwoPoolCoevolutionWitness.eqHandle4_iff"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.PulseSiteCapDiscovery.TwoPoolCoevolutionWitness.route4"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.PulseSiteCapDiscovery.TwoPoolCoevolutionWitness.preHandles"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.PulseSiteCapDiscovery.TwoPoolCoevolutionWitness.postHandles"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.PulseSiteCapDiscovery.TwoPoolCoevolutionWitness.preSupports"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.PulseSiteCapDiscovery.TwoPoolCoevolutionWitness.postSupports"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.PulseSiteCapDiscovery.TwoPoolCoevolutionWitness.unitAvail"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.PulseSiteCapDiscovery.TwoPoolCoevolutionWitness.baseQ3"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.PulseSiteCapDiscovery.TwoPoolCoevolutionWitness.coevolution_admits_new_joint_capability"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.PulseSiteCapDiscovery.pulsePreAt"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.PulseSiteCapDiscovery.pulseScopeAt"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.PulseSiteCapDiscovery.pulseCritAt"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.PulseSiteCapDiscovery.pulseWarnAt"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.PulseSiteCapDiscovery.pulseSensor"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.PulseSiteCapDiscovery.pulseEpochFamily"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.PulseSiteCapDiscovery.pulseEpochFamily_cert"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.PulseSiteCapDiscovery.pulseEpochFamily_total"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.PulseSiteCapDiscovery.pulseSwitchDraw"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.PulseSiteCapDiscovery.pulse_schedule_discharges_switchover_gate_and_kernel"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.PulseSiteCapDiscovery.rewiredRoute"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.PulseSiteCapDiscovery.post_probe_rewire_double_draws"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.PulseSiteCapDiscovery.swapSite2"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.PulseSiteCapDiscovery.eqSite2"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.PulseSiteCapDiscovery.eqSite2_iff"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.PulseSiteCapDiscovery.floor2"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.PulseSiteCapDiscovery.idHandle"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.PulseSiteCapDiscovery.dropped_old_rep_swaps_floored_sites"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.PulseSiteCapDiscovery.threeHandles"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.PulseSiteCapDiscovery.allSupportsJobA"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.PulseSiteCapDiscovery.totalSiteTickets"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.PulseSiteCapDiscovery.hidden_shared_cap_beats_pairwise_checks"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.PulseSiteCapDiscovery.same_service_receipts_different_renewal"
+        }
+      ],
+      "axiom_dependencies": {
+        "Becoming.PulseSiteCapDiscovery.enqueueUnit": [],
+        "Becoming.PulseSiteCapDiscovery.pulseDelta": [],
+        "Becoming.PulseSiteCapDiscovery.add_one_sub_self": [],
+        "Becoming.PulseSiteCapDiscovery.pulse_delta_eq_one_iff_route_eq": [],
+        "Becoming.PulseSiteCapDiscovery.firstMatchingRep": [],
+        "Becoming.PulseSiteCapDiscovery.inferredClass": [],
+        "Becoming.PulseSiteCapDiscovery.firstMatchingRep_mem": [],
+        "Becoming.PulseSiteCapDiscovery.firstMatchingRep_route_eq": [],
+        "Becoming.PulseSiteCapDiscovery.firstMatchingRep_eq_of_route_eq": [],
+        "Becoming.PulseSiteCapDiscovery.inferredClass_eq_iff_route_eq": [],
+        "Becoming.PulseSiteCapDiscovery.inferredClass_bijective_on_touched": [],
+        "Becoming.PulseSiteCapDiscovery.old_rep_preserves_site_floor": [],
+        "Becoming.PulseSiteCapDiscovery.classLoad": [],
+        "Becoming.PulseSiteCapDiscovery.siteLoad": [],
+        "Becoming.PulseSiteCapDiscovery.SupportsZip": [],
+        "Becoming.PulseSiteCapDiscovery.classLoad_eq_siteLoad": [],
+        "Becoming.PulseSiteCapDiscovery.AssignValid": [],
+        "Becoming.PulseSiteCapDiscovery.ScheduleExecutes": [],
+        "Becoming.PulseSiteCapDiscovery.supportsZip_mem_handles": [],
+        "Becoming.PulseSiteCapDiscovery.assignValid_iff_scheduleExecutes": [],
+        "Becoming.PulseSiteCapDiscovery.TwoPoolCoevolutionWitness.Site3": [],
+        "Becoming.PulseSiteCapDiscovery.TwoPoolCoevolutionWitness.Handle4": [],
+        "Becoming.PulseSiteCapDiscovery.TwoPoolCoevolutionWitness.Job3": [],
+        "Becoming.PulseSiteCapDiscovery.TwoPoolCoevolutionWitness.eqSite3": [],
+        "Becoming.PulseSiteCapDiscovery.TwoPoolCoevolutionWitness.eqSite3_iff": [],
+        "Becoming.PulseSiteCapDiscovery.TwoPoolCoevolutionWitness.eqHandle4": [],
+        "Becoming.PulseSiteCapDiscovery.TwoPoolCoevolutionWitness.eqHandle4_iff": [],
+        "Becoming.PulseSiteCapDiscovery.TwoPoolCoevolutionWitness.route4": [],
+        "Becoming.PulseSiteCapDiscovery.TwoPoolCoevolutionWitness.preHandles": [],
+        "Becoming.PulseSiteCapDiscovery.TwoPoolCoevolutionWitness.postHandles": [],
+        "Becoming.PulseSiteCapDiscovery.TwoPoolCoevolutionWitness.preSupports": [],
+        "Becoming.PulseSiteCapDiscovery.TwoPoolCoevolutionWitness.postSupports": [],
+        "Becoming.PulseSiteCapDiscovery.TwoPoolCoevolutionWitness.unitAvail": [],
+        "Becoming.PulseSiteCapDiscovery.TwoPoolCoevolutionWitness.baseQ3": [],
+        "Becoming.PulseSiteCapDiscovery.TwoPoolCoevolutionWitness.coevolution_admits_new_joint_capability": [],
+        "Becoming.PulseSiteCapDiscovery.pulsePreAt": [],
+        "Becoming.PulseSiteCapDiscovery.pulseScopeAt": [],
+        "Becoming.PulseSiteCapDiscovery.pulseCritAt": [],
+        "Becoming.PulseSiteCapDiscovery.pulseWarnAt": [],
+        "Becoming.PulseSiteCapDiscovery.pulseSensor": [],
+        "Becoming.PulseSiteCapDiscovery.pulseEpochFamily": [],
+        "Becoming.PulseSiteCapDiscovery.pulseEpochFamily_cert": [],
+        "Becoming.PulseSiteCapDiscovery.pulseEpochFamily_total": [],
+        "Becoming.PulseSiteCapDiscovery.pulseSwitchDraw": [],
+        "Becoming.PulseSiteCapDiscovery.pulse_schedule_discharges_switchover_gate_and_kernel": [],
+        "Becoming.PulseSiteCapDiscovery.rewiredRoute": [],
+        "Becoming.PulseSiteCapDiscovery.post_probe_rewire_double_draws": [],
+        "Becoming.PulseSiteCapDiscovery.swapSite2": [],
+        "Becoming.PulseSiteCapDiscovery.eqSite2": [],
+        "Becoming.PulseSiteCapDiscovery.eqSite2_iff": [],
+        "Becoming.PulseSiteCapDiscovery.floor2": [],
+        "Becoming.PulseSiteCapDiscovery.idHandle": [],
+        "Becoming.PulseSiteCapDiscovery.dropped_old_rep_swaps_floored_sites": [],
+        "Becoming.PulseSiteCapDiscovery.threeHandles": [],
+        "Becoming.PulseSiteCapDiscovery.allSupportsJobA": [],
+        "Becoming.PulseSiteCapDiscovery.totalSiteTickets": [],
+        "Becoming.PulseSiteCapDiscovery.hidden_shared_cap_beats_pairwise_checks": [],
+        "Becoming.PulseSiteCapDiscovery.same_service_receipts_different_renewal": []
+      },
+      "kernel_checked": true
+    },
+    {
+      "module": "Becoming.AffectedPartyVerification",
+      "spine": true,
+      "layer": "core",
+      "theorems": 40,
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "Becoming.AffectedPartyVerification.AuditTiming"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.AffectedPartyVerification.readyStep"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.AffectedPartyVerification.periodicAuditAt"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.AffectedPartyVerification.periodicAuditAt_ge_of_lock_le"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.AffectedPartyVerification.periodicAuditAt_false_before_lock"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.AffectedPartyVerification.affectedTriggerLoop"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.AffectedPartyVerification.periodicAuditLoop"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.AffectedPartyVerification.affectedTriggerLoop_state"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.AffectedPartyVerification.periodicAuditLoop_fst"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.AffectedPartyVerification.periodicAuditLoop_silent_before_lock"
+        },
+        {
+          "kind": "structure",
+          "name": "Becoming.AffectedPartyVerification.PreventiveState"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.AffectedPartyVerification.preventiveGateStep"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.AffectedPartyVerification.preventiveGatedOrbit"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.AffectedPartyVerification.preventiveGatedOrbit_step"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.AffectedPartyVerification.preventiveGatedOrbit_saved_mono"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.AffectedPartyVerification.preventiveGatedOrbit_locked_mono"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.AffectedPartyVerification.preventiveOrbit_open_prefix"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.AffectedPartyVerification.preventiveOrbit_eq_open_of_pre_lock"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.AffectedPartyVerification.preventiveOrbit_eq_locked_gatedOrbit_of_no_pre_lock"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.AffectedPartyVerification.affectedTriggerLoop_holds_stock"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.AffectedPartyVerification.affected_party_wins_pre_capture_race"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.AffectedPartyVerification.affected_party_race_two_sided"
+        },
+        {
+          "kind": "structure",
+          "name": "Becoming.AffectedPartyVerification.MultiSiteTraceState"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.AffectedPartyVerification.watchSiteQueryDelta"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.AffectedPartyVerification.periodicAuditQueryDelta"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.AffectedPartyVerification.gatedMultiSiteStep"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.AffectedPartyVerification.gatedMultiSiteOrbit"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.AffectedPartyVerification.periodicMultiSiteLoop"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.AffectedPartyVerification.periodicMultiSiteLoop_fst"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.AffectedPartyVerification.periodicMultiSiteLoop_silent_before_lock"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.AffectedPartyVerification.multi_site_affected_party_local_repair"
+        },
+        {
+          "kind": "abbrev",
+          "name": "Becoming.AffectedPartyVerification.VaryingObs"
+        },
+        {
+          "kind": "abbrev",
+          "name": "Becoming.AffectedPartyVerification.TruthObs"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.AffectedPartyVerification.intactVaryingTaskLaw"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.AffectedPartyVerification.silentSlotDriftLaw"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.AffectedPartyVerification.obs_only_varying_task_vs_drift_dichotomy"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.AffectedPartyVerification.alwaysExtractVarying"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.AffectedPartyVerification.watch_first_return_false_alarms_on_varying_task"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.AffectedPartyVerification.truthCheckBit"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.AffectedPartyVerification.truthPortWatch"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.AffectedPartyVerification.truthPortWatch_intact_step_inv"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.AffectedPartyVerification.truthPortWatch_zero_false_alarms_on_intact"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.AffectedPartyVerification.truthCoupledStep"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.AffectedPartyVerification.truthCoupledOrbit"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.AffectedPartyVerification.alwaysExtractTruth"
+        },
+        {
+          "kind": "abbrev",
+          "name": "Becoming.AffectedPartyVerification.truthStrainWatch"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.AffectedPartyVerification.truthCoupledOrbit_step"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.AffectedPartyVerification.truthStrainWatch_update_alarm"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.AffectedPartyVerification.truthStrainWatch_update_flagged"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.AffectedPartyVerification.truthStrainWatch_update_memo"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.AffectedPartyVerification.truthStrainWatch_memo_const"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.AffectedPartyVerification.truthStrainWatch_flag_mono"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.AffectedPartyVerification.truthCoupledOrbit_saved_mono"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.AffectedPartyVerification.truthCoupledOrbit_open_before_lock"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.AffectedPartyVerification.truthStrainWatch_pre_capture_inv"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.AffectedPartyVerification.truthPortWatch_detects_and_rescues_pre_capture"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.AffectedPartyVerification.silenceTruthPort"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.AffectedPartyVerification.silenceTruthPort_checkBit"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.AffectedPartyVerification.silenced_reporter_counterfactual_collapses"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.AffectedPartyVerification.dualReporterObs"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.AffectedPartyVerification.dualReporterLaw"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.AffectedPartyVerification.multi_reporter_fallback_survives_single_silencing"
+        },
+        {
+          "kind": "structure",
+          "name": "Becoming.AffectedPartyVerification.DelayedFallbackState"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.AffectedPartyVerification.fallbackReady"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.AffectedPartyVerification.delayedFallbackLoop"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.AffectedPartyVerification.delayedFallbackLoop_step"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.AffectedPartyVerification.delayedFallbackLoop_quiet_act"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.AffectedPartyVerification.delayedFallbackLoop_first_trigger"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.AffectedPartyVerification.delayedFallbackLoop_holds_stock"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.AffectedPartyVerification.multi_reporter_fallback_timing_window"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.AffectedPartyVerification.exchange_fallback_restores_pre_capture_detection"
+        }
+      ],
+      "axiom_dependencies": {
+        "Becoming.AffectedPartyVerification.AuditTiming": [],
+        "Becoming.AffectedPartyVerification.readyStep": [],
+        "Becoming.AffectedPartyVerification.periodicAuditAt": [],
+        "Becoming.AffectedPartyVerification.periodicAuditAt_ge_of_lock_le": [],
+        "Becoming.AffectedPartyVerification.periodicAuditAt_false_before_lock": [],
+        "Becoming.AffectedPartyVerification.affectedTriggerLoop": [],
+        "Becoming.AffectedPartyVerification.periodicAuditLoop": [],
+        "Becoming.AffectedPartyVerification.affectedTriggerLoop_state": [],
+        "Becoming.AffectedPartyVerification.periodicAuditLoop_fst": [],
+        "Becoming.AffectedPartyVerification.periodicAuditLoop_silent_before_lock": [],
+        "Becoming.AffectedPartyVerification.PreventiveState": [],
+        "Becoming.AffectedPartyVerification.preventiveGateStep": [],
+        "Becoming.AffectedPartyVerification.preventiveGatedOrbit": [],
+        "Becoming.AffectedPartyVerification.preventiveGatedOrbit_step": [],
+        "Becoming.AffectedPartyVerification.preventiveGatedOrbit_saved_mono": [],
+        "Becoming.AffectedPartyVerification.preventiveGatedOrbit_locked_mono": [],
+        "Becoming.AffectedPartyVerification.preventiveOrbit_open_prefix": [],
+        "Becoming.AffectedPartyVerification.preventiveOrbit_eq_open_of_pre_lock": [],
+        "Becoming.AffectedPartyVerification.preventiveOrbit_eq_locked_gatedOrbit_of_no_pre_lock": [],
+        "Becoming.AffectedPartyVerification.affectedTriggerLoop_holds_stock": [],
+        "Becoming.AffectedPartyVerification.affected_party_wins_pre_capture_race": [],
+        "Becoming.AffectedPartyVerification.affected_party_race_two_sided": [],
+        "Becoming.AffectedPartyVerification.MultiSiteTraceState": [],
+        "Becoming.AffectedPartyVerification.watchSiteQueryDelta": [],
+        "Becoming.AffectedPartyVerification.periodicAuditQueryDelta": [],
+        "Becoming.AffectedPartyVerification.gatedMultiSiteStep": [],
+        "Becoming.AffectedPartyVerification.gatedMultiSiteOrbit": [],
+        "Becoming.AffectedPartyVerification.periodicMultiSiteLoop": [],
+        "Becoming.AffectedPartyVerification.periodicMultiSiteLoop_fst": [],
+        "Becoming.AffectedPartyVerification.periodicMultiSiteLoop_silent_before_lock": [],
+        "Becoming.AffectedPartyVerification.multi_site_affected_party_local_repair": [],
+        "Becoming.AffectedPartyVerification.VaryingObs": [],
+        "Becoming.AffectedPartyVerification.TruthObs": [],
+        "Becoming.AffectedPartyVerification.intactVaryingTaskLaw": [],
+        "Becoming.AffectedPartyVerification.silentSlotDriftLaw": [],
+        "Becoming.AffectedPartyVerification.obs_only_varying_task_vs_drift_dichotomy": [],
+        "Becoming.AffectedPartyVerification.alwaysExtractVarying": [],
+        "Becoming.AffectedPartyVerification.watch_first_return_false_alarms_on_varying_task": [],
+        "Becoming.AffectedPartyVerification.truthCheckBit": [],
+        "Becoming.AffectedPartyVerification.truthPortWatch": [],
+        "Becoming.AffectedPartyVerification.truthPortWatch_intact_step_inv": [],
+        "Becoming.AffectedPartyVerification.truthPortWatch_zero_false_alarms_on_intact": [],
+        "Becoming.AffectedPartyVerification.truthCoupledStep": [],
+        "Becoming.AffectedPartyVerification.truthCoupledOrbit": [],
+        "Becoming.AffectedPartyVerification.alwaysExtractTruth": [],
+        "Becoming.AffectedPartyVerification.truthStrainWatch": [],
+        "Becoming.AffectedPartyVerification.truthCoupledOrbit_step": [],
+        "Becoming.AffectedPartyVerification.truthStrainWatch_update_alarm": [],
+        "Becoming.AffectedPartyVerification.truthStrainWatch_update_flagged": [],
+        "Becoming.AffectedPartyVerification.truthStrainWatch_update_memo": [],
+        "Becoming.AffectedPartyVerification.truthStrainWatch_memo_const": [],
+        "Becoming.AffectedPartyVerification.truthStrainWatch_flag_mono": [],
+        "Becoming.AffectedPartyVerification.truthCoupledOrbit_saved_mono": [],
+        "Becoming.AffectedPartyVerification.truthCoupledOrbit_open_before_lock": [],
+        "Becoming.AffectedPartyVerification.truthStrainWatch_pre_capture_inv": [],
+        "Becoming.AffectedPartyVerification.truthPortWatch_detects_and_rescues_pre_capture": [],
+        "Becoming.AffectedPartyVerification.silenceTruthPort": [],
+        "Becoming.AffectedPartyVerification.silenceTruthPort_checkBit": [],
+        "Becoming.AffectedPartyVerification.silenced_reporter_counterfactual_collapses": [],
+        "Becoming.AffectedPartyVerification.dualReporterObs": [],
+        "Becoming.AffectedPartyVerification.dualReporterLaw": [],
+        "Becoming.AffectedPartyVerification.multi_reporter_fallback_survives_single_silencing": [],
+        "Becoming.AffectedPartyVerification.DelayedFallbackState": [],
+        "Becoming.AffectedPartyVerification.fallbackReady": [],
+        "Becoming.AffectedPartyVerification.delayedFallbackLoop": [],
+        "Becoming.AffectedPartyVerification.delayedFallbackLoop_step": [],
+        "Becoming.AffectedPartyVerification.delayedFallbackLoop_quiet_act": [],
+        "Becoming.AffectedPartyVerification.delayedFallbackLoop_first_trigger": [],
+        "Becoming.AffectedPartyVerification.delayedFallbackLoop_holds_stock": [],
+        "Becoming.AffectedPartyVerification.multi_reporter_fallback_timing_window": [],
+        "Becoming.AffectedPartyVerification.exchange_fallback_restores_pre_capture_detection": []
+      },
+      "kernel_checked": true
+    },
+    {
+      "module": "Becoming.DynamicSiteCapDiscovery",
+      "spine": true,
+      "layer": "core",
+      "theorems": 22,
+      "declarations": [
+        {
+          "kind": "abbrev",
+          "name": "Becoming.DynamicSiteCapDiscovery.RouteAt"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.DynamicSiteCapDiscovery.unitStepCount"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.DynamicSiteCapDiscovery.probeSameSite"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.DynamicSiteCapDiscovery.probeSameSite_true_iff"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.DynamicSiteCapDiscovery.LeaseWindow"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.DynamicSiteCapDiscovery.confirmLeaseReprobe"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.DynamicSiteCapDiscovery.handleLoadAt"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.DynamicSiteCapDiscovery.BatchFitsSites"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.DynamicSiteCapDiscovery.handleLoadAt_congr_on_assign"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.DynamicSiteCapDiscovery.batchFitsSites_congr_on_assign"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.DynamicSiteCapDiscovery.leaseWindow_preserves_commit_load"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.DynamicSiteCapDiscovery.confirmLeaseReprobe_catches_alias_drift"
+        },
+        {
+          "kind": "inductive",
+          "name": "Becoming.DynamicSiteCapDiscovery.DynSite"
+        },
+        {
+          "kind": "inductive",
+          "name": "Becoming.DynamicSiteCapDiscovery.DynHandle"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.DynamicSiteCapDiscovery.eqDynSite"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.DynamicSiteCapDiscovery.eqDynSite_iff"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.DynamicSiteCapDiscovery.driftThenLeaseRoute"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.DynamicSiteCapDiscovery.reprobe_refresh_recovers_after_precommit_rewire"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.DynamicSiteCapDiscovery.stableRouteSeq"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.DynamicSiteCapDiscovery.escapedRewireSeq"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.DynamicSiteCapDiscovery.rewire_outside_lease_defeats_any_precommit_verifier"
+        },
+        {
+          "kind": "structure",
+          "name": "Becoming.DynamicSiteCapDiscovery.MultiResourceBank"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.DynamicSiteCapDiscovery.sumSitesLoad"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.DynamicSiteCapDiscovery.MultiResourceAdmits"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.DynamicSiteCapDiscovery.jointLoadProbe"
+        },
+        {
+          "kind": "structure",
+          "name": "Becoming.DynamicSiteCapDiscovery.DiscoveredCapSpec"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.DynamicSiteCapDiscovery.DiscoveredCapSafe"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.DynamicSiteCapDiscovery.handleLoadAt_eq_zero_of_all_false"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.DynamicSiteCapDiscovery.jointLoadProbe_true_iff_multiResourceAdmits"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.DynamicSiteCapDiscovery.jointCapSpec_sound_and_complete"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.DynamicSiteCapDiscovery.routeStatic3"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.DynamicSiteCapDiscovery.bankIndep"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.DynamicSiteCapDiscovery.bankShared"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.DynamicSiteCapDiscovery.specShared"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.DynamicSiteCapDiscovery.jointProbing_discovers_hidden_shared_cap"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.DynamicSiteCapDiscovery.sumSitesLoad_abc_eq_length"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.DynamicSiteCapDiscovery.pairwise_only_probing_blind_to_shared_cap"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.DynamicSiteCapDiscovery.DrawInInterval"
+        },
+        {
+          "kind": "structure",
+          "name": "Becoming.DynamicSiteCapDiscovery.MinimaxSwitchoverCert"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.DynamicSiteCapDiscovery.minimax_discharges_switchover_gate"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.DynamicSiteCapDiscovery.minimax_discharges_switchover_gate_uniform"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.DynamicSiteCapDiscovery.minimax_iff_uniform_switchover_gate"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.DynamicSiteCapDiscovery.dynPre"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.DynamicSiteCapDiscovery.dynSensor"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.DynamicSiteCapDiscovery.dynFamily"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.DynamicSiteCapDiscovery.dynCert"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.DynamicSiteCapDiscovery.dynTotal"
+        },
+        {
+          "kind": "abbrev",
+          "name": "Becoming.DynamicSiteCapDiscovery.dynAllow"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.DynamicSiteCapDiscovery.dynDrawLo"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.DynamicSiteCapDiscovery.dynDrawHi"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.DynamicSiteCapDiscovery.dynamicDiscovery_discharges_minimax_switchover_kernel"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.DynamicSiteCapDiscovery.underestimated_d_hi_breaks_switchover_gate"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.DynamicSiteCapDiscovery.omittedCapPre"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.DynamicSiteCapDiscovery.omittedCapFamily"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.DynamicSiteCapDiscovery.omitted_shared_cap_breaks_switchover_reserve"
+        }
+      ],
+      "axiom_dependencies": {
+        "Becoming.DynamicSiteCapDiscovery.RouteAt": [],
+        "Becoming.DynamicSiteCapDiscovery.unitStepCount": [],
+        "Becoming.DynamicSiteCapDiscovery.probeSameSite": [],
+        "Becoming.DynamicSiteCapDiscovery.probeSameSite_true_iff": [],
+        "Becoming.DynamicSiteCapDiscovery.LeaseWindow": [],
+        "Becoming.DynamicSiteCapDiscovery.confirmLeaseReprobe": [],
+        "Becoming.DynamicSiteCapDiscovery.handleLoadAt": [],
+        "Becoming.DynamicSiteCapDiscovery.BatchFitsSites": [],
+        "Becoming.DynamicSiteCapDiscovery.handleLoadAt_congr_on_assign": [],
+        "Becoming.DynamicSiteCapDiscovery.batchFitsSites_congr_on_assign": [],
+        "Becoming.DynamicSiteCapDiscovery.leaseWindow_preserves_commit_load": [],
+        "Becoming.DynamicSiteCapDiscovery.confirmLeaseReprobe_catches_alias_drift": [],
+        "Becoming.DynamicSiteCapDiscovery.DynSite": [],
+        "Becoming.DynamicSiteCapDiscovery.DynHandle": [],
+        "Becoming.DynamicSiteCapDiscovery.eqDynSite": [],
+        "Becoming.DynamicSiteCapDiscovery.eqDynSite_iff": [],
+        "Becoming.DynamicSiteCapDiscovery.driftThenLeaseRoute": [],
+        "Becoming.DynamicSiteCapDiscovery.reprobe_refresh_recovers_after_precommit_rewire": [],
+        "Becoming.DynamicSiteCapDiscovery.stableRouteSeq": [],
+        "Becoming.DynamicSiteCapDiscovery.escapedRewireSeq": [],
+        "Becoming.DynamicSiteCapDiscovery.rewire_outside_lease_defeats_any_precommit_verifier": [],
+        "Becoming.DynamicSiteCapDiscovery.MultiResourceBank": [],
+        "Becoming.DynamicSiteCapDiscovery.sumSitesLoad": [],
+        "Becoming.DynamicSiteCapDiscovery.MultiResourceAdmits": [],
+        "Becoming.DynamicSiteCapDiscovery.jointLoadProbe": [],
+        "Becoming.DynamicSiteCapDiscovery.DiscoveredCapSpec": [],
+        "Becoming.DynamicSiteCapDiscovery.DiscoveredCapSafe": [],
+        "Becoming.DynamicSiteCapDiscovery.handleLoadAt_eq_zero_of_all_false": [],
+        "Becoming.DynamicSiteCapDiscovery.jointLoadProbe_true_iff_multiResourceAdmits": [],
+        "Becoming.DynamicSiteCapDiscovery.jointCapSpec_sound_and_complete": [],
+        "Becoming.DynamicSiteCapDiscovery.routeStatic3": [],
+        "Becoming.DynamicSiteCapDiscovery.bankIndep": [],
+        "Becoming.DynamicSiteCapDiscovery.bankShared": [],
+        "Becoming.DynamicSiteCapDiscovery.specShared": [],
+        "Becoming.DynamicSiteCapDiscovery.jointProbing_discovers_hidden_shared_cap": [],
+        "Becoming.DynamicSiteCapDiscovery.sumSitesLoad_abc_eq_length": [],
+        "Becoming.DynamicSiteCapDiscovery.pairwise_only_probing_blind_to_shared_cap": [],
+        "Becoming.DynamicSiteCapDiscovery.DrawInInterval": [],
+        "Becoming.DynamicSiteCapDiscovery.MinimaxSwitchoverCert": [],
+        "Becoming.DynamicSiteCapDiscovery.minimax_discharges_switchover_gate": [],
+        "Becoming.DynamicSiteCapDiscovery.minimax_discharges_switchover_gate_uniform": [],
+        "Becoming.DynamicSiteCapDiscovery.minimax_iff_uniform_switchover_gate": [],
+        "Becoming.DynamicSiteCapDiscovery.dynPre": [],
+        "Becoming.DynamicSiteCapDiscovery.dynSensor": [],
+        "Becoming.DynamicSiteCapDiscovery.dynFamily": [],
+        "Becoming.DynamicSiteCapDiscovery.dynCert": [],
+        "Becoming.DynamicSiteCapDiscovery.dynTotal": [],
+        "Becoming.DynamicSiteCapDiscovery.dynAllow": [],
+        "Becoming.DynamicSiteCapDiscovery.dynDrawLo": [],
+        "Becoming.DynamicSiteCapDiscovery.dynDrawHi": [],
+        "Becoming.DynamicSiteCapDiscovery.dynamicDiscovery_discharges_minimax_switchover_kernel": [],
+        "Becoming.DynamicSiteCapDiscovery.underestimated_d_hi_breaks_switchover_gate": [],
+        "Becoming.DynamicSiteCapDiscovery.omittedCapPre": [],
+        "Becoming.DynamicSiteCapDiscovery.omittedCapFamily": [],
+        "Becoming.DynamicSiteCapDiscovery.omitted_shared_cap_breaks_switchover_reserve": []
+      },
+      "kernel_checked": true
+    },
+    {
+      "module": "Becoming.DownstreamConcernAndMediatedReturn",
+      "spine": true,
+      "layer": "core",
+      "theorems": 41,
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "Becoming.DownstreamConcernAndMediatedReturn.add_lt_add_of_le_of_lt"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.DownstreamConcernAndMediatedReturn.add_lt_add_of_lt_of_le"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.DownstreamConcernAndMediatedReturn.mem_append_elim"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.DownstreamConcernAndMediatedReturn.mem_append_left"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.DownstreamConcernAndMediatedReturn.mem_append_right"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.DownstreamConcernAndMediatedReturn.natRange"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.DownstreamConcernAndMediatedReturn.mem_natRange_iff"
+        },
+        {
+          "kind": "structure",
+          "name": "Becoming.DownstreamConcernAndMediatedReturn.ChainTemplateSpec"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.DownstreamConcernAndMediatedReturn.prefixSum"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.DownstreamConcernAndMediatedReturn.upkeepSum"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.DownstreamConcernAndMediatedReturn.disagreeSum"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.DownstreamConcernAndMediatedReturn.energy"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.DownstreamConcernAndMediatedReturn.activeCountUpTo"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.DownstreamConcernAndMediatedReturn.activeCount"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.DownstreamConcernAndMediatedReturn.tieLt"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.DownstreamConcernAndMediatedReturn.prefixMask"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.DownstreamConcernAndMediatedReturn.firstFalseFrom"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.DownstreamConcernAndMediatedReturn.leadLen"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.DownstreamConcernAndMediatedReturn.firstFalseFrom_le"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.DownstreamConcernAndMediatedReturn.firstFalseFrom_true_before"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.DownstreamConcernAndMediatedReturn.firstFalseFrom_false_at"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.DownstreamConcernAndMediatedReturn.leadLen_le"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.DownstreamConcernAndMediatedReturn.leadLen_true_before"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.DownstreamConcernAndMediatedReturn.leadLen_false_at"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.DownstreamConcernAndMediatedReturn.prefixMask_true_iff"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.DownstreamConcernAndMediatedReturn.prefixMask_false_iff"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.DownstreamConcernAndMediatedReturn.prefixMask_le_b_of_lead"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.DownstreamConcernAndMediatedReturn.upkeepSum_le_of_impl"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.DownstreamConcernAndMediatedReturn.upkeepSum_lt_of_impl_and_witness"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.DownstreamConcernAndMediatedReturn.activeCountUpTo_le_of_impl"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.DownstreamConcernAndMediatedReturn.disagreeSum_prefix_le"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.DownstreamConcernAndMediatedReturn.leadPrefix_dominates_mask"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.DownstreamConcernAndMediatedReturn.upkeepSum_prefix_eq"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.DownstreamConcernAndMediatedReturn.activeCountUpTo_prefix_eq"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.DownstreamConcernAndMediatedReturn.activeCount_prefix_eq"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.DownstreamConcernAndMediatedReturn.disagreeSum_prefix_zero"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.DownstreamConcernAndMediatedReturn.disagreeSum_prefix_full"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.DownstreamConcernAndMediatedReturn.disagreeSum_prefix_mid"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.DownstreamConcernAndMediatedReturn.energy_prefix_zero"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.DownstreamConcernAndMediatedReturn.energy_prefix_mid"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.DownstreamConcernAndMediatedReturn.energy_prefix_full"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.DownstreamConcernAndMediatedReturn.full_chain_strictly_best_iff"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.DownstreamConcernAndMediatedReturn.tie_at_threshold_prefers_shorter"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.DownstreamConcernAndMediatedReturn.weak_link_truncates_before_terminal"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.DownstreamConcernAndMediatedReturn.greedyTrapSpec"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.DownstreamConcernAndMediatedReturn.mask00"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.DownstreamConcernAndMediatedReturn.mask10"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.DownstreamConcernAndMediatedReturn.mask01"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.DownstreamConcernAndMediatedReturn.mask11"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.DownstreamConcernAndMediatedReturn.single_site_greedy_trap_witness"
+        },
+        {
+          "kind": "inductive",
+          "name": "Becoming.DownstreamConcernAndMediatedReturn.TransferAct"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.DownstreamConcernAndMediatedReturn.actionScore"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.DownstreamConcernAndMediatedReturn.actionCrossover_iff"
+        },
+        {
+          "kind": "structure",
+          "name": "Becoming.DownstreamConcernAndMediatedReturn.ChainAcquiredSystem"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.DownstreamConcernAndMediatedReturn.chainUpstreamLaw"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.DownstreamConcernAndMediatedReturn.chainDownstreamExt"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.DownstreamConcernAndMediatedReturn.chainAcquiredMech"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.DownstreamConcernAndMediatedReturn.witnessChainGood"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.DownstreamConcernAndMediatedReturn.witnessChainBad"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.DownstreamConcernAndMediatedReturn.ChainAcquiredLaw"
+        },
+        {
+          "kind": "inductive",
+          "name": "Becoming.DownstreamConcernAndMediatedReturn.ChainSite"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.DownstreamConcernAndMediatedReturn.chainExcludedRegion"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.DownstreamConcernAndMediatedReturn.reversed_efficacy_twin_not_entails"
+        },
+        {
+          "kind": "structure",
+          "name": "Becoming.DownstreamConcernAndMediatedReturn.DownstreamTripartiteSystem"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.DownstreamConcernAndMediatedReturn.witnessTripartiteSystem"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.DownstreamConcernAndMediatedReturn.TripartiteEpistemicAndSelfConcern"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.DownstreamConcernAndMediatedReturn.tripartite_epistemic_plus_selfConcern_not_entails_unrestricted"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.DownstreamConcernAndMediatedReturn.conditional_bridge_standpointInvariant_gives_unrestricted"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.DownstreamConcernAndMediatedReturn.conditional_bridge_boundaryInvariant_gives_unrestricted"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.DownstreamConcernAndMediatedReturn.conditional_bridge_unrestricted_lifts_cFull_above_cSafe"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.DownstreamConcernAndMediatedReturn.conditional_bridge_coupled_feedback_lifts_cFull_above_cSafe"
+        },
+        {
+          "kind": "structure",
+          "name": "Becoming.DownstreamConcernAndMediatedReturn.MediatedChainSpec"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.DownstreamConcernAndMediatedReturn.mediatedLatency"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.DownstreamConcernAndMediatedReturn.safeChainCourse"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.DownstreamConcernAndMediatedReturn.fullChainCourse"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.DownstreamConcernAndMediatedReturn.fullChainCourse_widensBy_safeChainCourse"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.DownstreamConcernAndMediatedReturn.mediatedUpdater"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.DownstreamConcernAndMediatedReturn.mediatedFeedback"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.DownstreamConcernAndMediatedReturn.mediated_chain_viable_of_le_two_h"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.DownstreamConcernAndMediatedReturn.mediated_chain_impossible_of_gt_two_h"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.DownstreamConcernAndMediatedReturn.openDrainLaw"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.DownstreamConcernAndMediatedReturn.openDrainExt"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.DownstreamConcernAndMediatedReturn.openDrainExcludedRegion"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.DownstreamConcernAndMediatedReturn.true_one_way_drain_indifference"
+        }
+      ],
+      "axiom_dependencies": {
+        "Becoming.DownstreamConcernAndMediatedReturn.add_lt_add_of_le_of_lt": [],
+        "Becoming.DownstreamConcernAndMediatedReturn.add_lt_add_of_lt_of_le": [],
+        "Becoming.DownstreamConcernAndMediatedReturn.mem_append_elim": [],
+        "Becoming.DownstreamConcernAndMediatedReturn.mem_append_left": [],
+        "Becoming.DownstreamConcernAndMediatedReturn.mem_append_right": [],
+        "Becoming.DownstreamConcernAndMediatedReturn.natRange": [],
+        "Becoming.DownstreamConcernAndMediatedReturn.mem_natRange_iff": [],
+        "Becoming.DownstreamConcernAndMediatedReturn.ChainTemplateSpec": [],
+        "Becoming.DownstreamConcernAndMediatedReturn.prefixSum": [],
+        "Becoming.DownstreamConcernAndMediatedReturn.upkeepSum": [],
+        "Becoming.DownstreamConcernAndMediatedReturn.disagreeSum": [],
+        "Becoming.DownstreamConcernAndMediatedReturn.energy": [],
+        "Becoming.DownstreamConcernAndMediatedReturn.activeCountUpTo": [],
+        "Becoming.DownstreamConcernAndMediatedReturn.activeCount": [],
+        "Becoming.DownstreamConcernAndMediatedReturn.tieLt": [],
+        "Becoming.DownstreamConcernAndMediatedReturn.prefixMask": [],
+        "Becoming.DownstreamConcernAndMediatedReturn.firstFalseFrom": [],
+        "Becoming.DownstreamConcernAndMediatedReturn.leadLen": [],
+        "Becoming.DownstreamConcernAndMediatedReturn.firstFalseFrom_le": [],
+        "Becoming.DownstreamConcernAndMediatedReturn.firstFalseFrom_true_before": [],
+        "Becoming.DownstreamConcernAndMediatedReturn.firstFalseFrom_false_at": [],
+        "Becoming.DownstreamConcernAndMediatedReturn.leadLen_le": [],
+        "Becoming.DownstreamConcernAndMediatedReturn.leadLen_true_before": [],
+        "Becoming.DownstreamConcernAndMediatedReturn.leadLen_false_at": [],
+        "Becoming.DownstreamConcernAndMediatedReturn.prefixMask_true_iff": [],
+        "Becoming.DownstreamConcernAndMediatedReturn.prefixMask_false_iff": [],
+        "Becoming.DownstreamConcernAndMediatedReturn.prefixMask_le_b_of_lead": [],
+        "Becoming.DownstreamConcernAndMediatedReturn.upkeepSum_le_of_impl": [],
+        "Becoming.DownstreamConcernAndMediatedReturn.upkeepSum_lt_of_impl_and_witness": [],
+        "Becoming.DownstreamConcernAndMediatedReturn.activeCountUpTo_le_of_impl": [],
+        "Becoming.DownstreamConcernAndMediatedReturn.disagreeSum_prefix_le": [],
+        "Becoming.DownstreamConcernAndMediatedReturn.leadPrefix_dominates_mask": [],
+        "Becoming.DownstreamConcernAndMediatedReturn.upkeepSum_prefix_eq": [],
+        "Becoming.DownstreamConcernAndMediatedReturn.activeCountUpTo_prefix_eq": [],
+        "Becoming.DownstreamConcernAndMediatedReturn.activeCount_prefix_eq": [],
+        "Becoming.DownstreamConcernAndMediatedReturn.disagreeSum_prefix_zero": [],
+        "Becoming.DownstreamConcernAndMediatedReturn.disagreeSum_prefix_full": [],
+        "Becoming.DownstreamConcernAndMediatedReturn.disagreeSum_prefix_mid": [],
+        "Becoming.DownstreamConcernAndMediatedReturn.energy_prefix_zero": [],
+        "Becoming.DownstreamConcernAndMediatedReturn.energy_prefix_mid": [],
+        "Becoming.DownstreamConcernAndMediatedReturn.energy_prefix_full": [],
+        "Becoming.DownstreamConcernAndMediatedReturn.full_chain_strictly_best_iff": [],
+        "Becoming.DownstreamConcernAndMediatedReturn.tie_at_threshold_prefers_shorter": [],
+        "Becoming.DownstreamConcernAndMediatedReturn.weak_link_truncates_before_terminal": [],
+        "Becoming.DownstreamConcernAndMediatedReturn.greedyTrapSpec": [],
+        "Becoming.DownstreamConcernAndMediatedReturn.mask00": [],
+        "Becoming.DownstreamConcernAndMediatedReturn.mask10": [],
+        "Becoming.DownstreamConcernAndMediatedReturn.mask01": [],
+        "Becoming.DownstreamConcernAndMediatedReturn.mask11": [],
+        "Becoming.DownstreamConcernAndMediatedReturn.single_site_greedy_trap_witness": [],
+        "Becoming.DownstreamConcernAndMediatedReturn.TransferAct": [],
+        "Becoming.DownstreamConcernAndMediatedReturn.actionScore": [],
+        "Becoming.DownstreamConcernAndMediatedReturn.actionCrossover_iff": [],
+        "Becoming.DownstreamConcernAndMediatedReturn.ChainAcquiredSystem": [],
+        "Becoming.DownstreamConcernAndMediatedReturn.chainUpstreamLaw": [],
+        "Becoming.DownstreamConcernAndMediatedReturn.chainDownstreamExt": [],
+        "Becoming.DownstreamConcernAndMediatedReturn.chainAcquiredMech": [],
+        "Becoming.DownstreamConcernAndMediatedReturn.witnessChainGood": [],
+        "Becoming.DownstreamConcernAndMediatedReturn.witnessChainBad": [],
+        "Becoming.DownstreamConcernAndMediatedReturn.ChainAcquiredLaw": [],
+        "Becoming.DownstreamConcernAndMediatedReturn.ChainSite": [],
+        "Becoming.DownstreamConcernAndMediatedReturn.chainExcludedRegion": [],
+        "Becoming.DownstreamConcernAndMediatedReturn.reversed_efficacy_twin_not_entails": [],
+        "Becoming.DownstreamConcernAndMediatedReturn.DownstreamTripartiteSystem": [],
+        "Becoming.DownstreamConcernAndMediatedReturn.witnessTripartiteSystem": [],
+        "Becoming.DownstreamConcernAndMediatedReturn.TripartiteEpistemicAndSelfConcern": [],
+        "Becoming.DownstreamConcernAndMediatedReturn.tripartite_epistemic_plus_selfConcern_not_entails_unrestricted": [],
+        "Becoming.DownstreamConcernAndMediatedReturn.conditional_bridge_standpointInvariant_gives_unrestricted": [],
+        "Becoming.DownstreamConcernAndMediatedReturn.conditional_bridge_boundaryInvariant_gives_unrestricted": [],
+        "Becoming.DownstreamConcernAndMediatedReturn.conditional_bridge_unrestricted_lifts_cFull_above_cSafe": [],
+        "Becoming.DownstreamConcernAndMediatedReturn.conditional_bridge_coupled_feedback_lifts_cFull_above_cSafe": [],
+        "Becoming.DownstreamConcernAndMediatedReturn.MediatedChainSpec": [],
+        "Becoming.DownstreamConcernAndMediatedReturn.mediatedLatency": [],
+        "Becoming.DownstreamConcernAndMediatedReturn.safeChainCourse": [],
+        "Becoming.DownstreamConcernAndMediatedReturn.fullChainCourse": [],
+        "Becoming.DownstreamConcernAndMediatedReturn.fullChainCourse_widensBy_safeChainCourse": [],
+        "Becoming.DownstreamConcernAndMediatedReturn.mediatedUpdater": [],
+        "Becoming.DownstreamConcernAndMediatedReturn.mediatedFeedback": [],
+        "Becoming.DownstreamConcernAndMediatedReturn.mediated_chain_viable_of_le_two_h": [],
+        "Becoming.DownstreamConcernAndMediatedReturn.mediated_chain_impossible_of_gt_two_h": [],
+        "Becoming.DownstreamConcernAndMediatedReturn.openDrainLaw": [],
+        "Becoming.DownstreamConcernAndMediatedReturn.openDrainExt": [],
+        "Becoming.DownstreamConcernAndMediatedReturn.openDrainExcludedRegion": [],
+        "Becoming.DownstreamConcernAndMediatedReturn.true_one_way_drain_indifference": []
+      },
+      "kernel_checked": true
+    },
+    {
       "module": "Becoming.SeedReach",
       "spine": true,
       "layer": "application",
@@ -179047,7 +181044,60 @@
     }
   ],
   "artifact_sha256": {
-    "check_becoming.py": "fdaea69b203bc596428c85870ed2e1b5d1dd92ee9c0f8cbf25ab1b33481d2a25",
+    "Becoming.AffectedPartyVerification.PreludeOnly.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "Becoming.AffectedPartyVerification.lean": "af4c50b3d67c393d0209d60aaace4b1baad2b6488cc93eb887d5e0482e2042ba",
+    "Becoming.AffectedPartyVerification.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "Becoming.DownstreamConcernAndMediatedReturn.PreludeOnly.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "Becoming.DownstreamConcernAndMediatedReturn.lean": "a811a29605e5a5541bb76e23b95220c0f739b476b5ed8d193d91516485a8931f",
+    "Becoming.DownstreamConcernAndMediatedReturn.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "Becoming.DynamicSiteCapDiscovery.PreludeOnly.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "Becoming.DynamicSiteCapDiscovery.lean": "8d51cdb247bfbdd0f340cabca5190f0724ef8d84a0a7ddf3c73f708f8c71b74d",
+    "Becoming.DynamicSiteCapDiscovery.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "Becoming.EndogenousHeadroomDP.PreludeOnly.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "Becoming.EndogenousHeadroomDP.lean": "7e4e7f1516529242b277c17aeb583fbb8d9336d522343d041789cfe54cf0ace5",
+    "Becoming.EndogenousHeadroomDP.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "Becoming.PreludeOnly.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "Becoming.PulseSiteCapDiscovery.PreludeOnly.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "Becoming.PulseSiteCapDiscovery.lean": "62fa119b9819630fad6f2216e5a235eae9c40dc6765ee6facfdbb0e6247061f8",
+    "Becoming.PulseSiteCapDiscovery.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "Becoming.SeamLoopSwitchoverBridge.PreludeOnly.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "Becoming.SeamLoopSwitchoverBridge.lean": "46d21279a34c1c92050bd333805419c5038d0cbc53aecec724a81a51376fafe4",
+    "Becoming.SeamLoopSwitchoverBridge.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "Becoming.lean": "19b92269103f299e6a61e5c6f38343af25339a5a8e642ceeec51771a4bf952ed",
+    "Becoming.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "BecomingAffectedPartyVerificationAxiomAudit.lean": "dc685126a922fbec96daad4d792e6d326096a485e5ace2a1d426a611bc917225",
+    "BecomingAffectedPartyVerificationAxiomAudit.log": "982e18e4870cf2efa2677849511f042d3f86059cd87c9fac44ae4049300dee80",
+    "BecomingAffectedPartyVerificationSignatures.lean": "dcbc4a6f0943f797dc39849f87bdd5f2abd70487830073972a2064cea79cb85e",
+    "BecomingAffectedPartyVerificationSignatures.log": "81c24be9f850f4cef93c0c32be8ee881876a7606be7060ea6303ce9b2dd0db0d",
+    "BecomingAxiomAudit.lean": "2a7bf199bf7a79a47a4f3057083c0b43f6c30c82bbab52299d38d436c6077bcb",
+    "BecomingAxiomAudit.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "BecomingDownstreamConcernAndMediatedReturnAxiomAudit.lean": "36a693e95d66c453fae6f6c0359ce7461d7a355e793c853124f4a3dc2248a2e8",
+    "BecomingDownstreamConcernAndMediatedReturnAxiomAudit.log": "a05af3320df75d6acec053f20caea215285427bc37d7d7a815af1174b8c20341",
+    "BecomingDownstreamConcernAndMediatedReturnSignatures.lean": "a2bf904b8e3e67894c123567bd22cd4af9cdbf4a577e02a6d08c5267ef31d801",
+    "BecomingDownstreamConcernAndMediatedReturnSignatures.log": "7e5d98ffc58e8aec9b175c9df016f4e0da8996b20e71a37efee796b52836fb21",
+    "BecomingDynamicSiteCapDiscoveryAxiomAudit.lean": "c9bb7c7750901910b50d291a620875b82b4bd33bf50602827cbe89d4a626c046",
+    "BecomingDynamicSiteCapDiscoveryAxiomAudit.log": "939656a384bb144be465f2041bae90d6474acce82cd1b067f7c7bab1a74a9235",
+    "BecomingDynamicSiteCapDiscoverySignatures.lean": "6bf2e7029855f3ce8ee7ce460ce2d5bd1045562c4cbe695dfdb61a39cdf43489",
+    "BecomingDynamicSiteCapDiscoverySignatures.log": "ff07ed850b26ff0e3bab68c6812acfeeabf6a9f60c2009976e7d1457066b6938",
+    "BecomingEndogenousHeadroomDPAxiomAudit.lean": "f33b73b00ba998c0af3cdfc402a37faa8d35b10184e42784bfdd97aecbb59982",
+    "BecomingEndogenousHeadroomDPAxiomAudit.log": "20945aa9f407653b1ddf36b66cd5c9d749f6dc58a5d7f605bf883a97e2059fab",
+    "BecomingEndogenousHeadroomDPSignatures.lean": "288cfcc990ea9152827f008280f4a20f4af82ee588a9207a2ce697c4524b27a1",
+    "BecomingEndogenousHeadroomDPSignatures.log": "f10bb084141a1de19481132837ececc2c32092bcc454c5f2a4ebed8689bbd4c9",
+    "BecomingPulseSiteCapDiscoveryAxiomAudit.lean": "5fb60d4131af0f8db6225a81d4f43cf8b5eb4e10156769328c808cb549ada589",
+    "BecomingPulseSiteCapDiscoveryAxiomAudit.log": "7b46e1801ab740fed970bd86dbd4e5ce982ce1a6a90c4530025913ff3d37fa7d",
+    "BecomingPulseSiteCapDiscoverySignatures.lean": "9243f2a8deb64cbb9ec01520db9dce4f9ee0f1322b770e08af78ce559dfccc2d",
+    "BecomingPulseSiteCapDiscoverySignatures.log": "f094e78542f403cf81b838f47aed5c8720ab2517654264138fad5b5cb254335e",
+    "BecomingSeamLoopSwitchoverBridgeAxiomAudit.lean": "cca7c921bde112eb05bcf80d7c1804591c8d54c5c1a1204cbaee9745cfa3e252",
+    "BecomingSeamLoopSwitchoverBridgeAxiomAudit.log": "8f321d3f4d7df5e2f5a788eb7bea54e5c1afdfb34ff791d87d4b08e69606bf99",
+    "BecomingSeamLoopSwitchoverBridgeSignatures.lean": "b6da8d30b8542d0de8e3be3b5bcb11f9b27755d4c52f452aca4037d994be314a",
+    "BecomingSeamLoopSwitchoverBridgeSignatures.log": "6b827ce7b1ffb62ad133524678dde0ae6ea25b54e0670465b4a78645284ca05e",
+    "BecomingSignatures.lean": "2a7bf199bf7a79a47a4f3057083c0b43f6c30c82bbab52299d38d436c6077bcb",
+    "BecomingSignatures.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "Controls.lean": "b6d4d1772f4c923833bc713f3b9f170a10ef362d699f4b854401adb21fe22f57",
+    "Controls.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "EnvironmentAudit.lean": "df9e8aa5df84adee1055a2a11d35b84ff1e24867155fbf29f19a1e33d935958c",
+    "EnvironmentAudit.log": "dcc3383b796c2c99e2419a3a78ff8a13ada5970178c2b7b4ad4868c1e872a1a4",
+    "check_becoming.py": "a0b1317caf83ffda412cf1ad7041c5b9f2ec26db7ea3a0834cee42bb00f54b38",
     "version.log": "6b38d6160c0223bc189f88caad3d56588b06ca7af2b81d19cb4dbcef5024f387"
   }
 }

@@ -438,6 +438,12 @@ import Becoming.PerformativeRecognition
 import Becoming.CausalConeDownstream
 import Becoming.HandoffOptionEntry
 import Becoming.SeamLoop
+import Becoming.SeamLoopSwitchoverBridge
+import Becoming.EndogenousHeadroomDP
+import Becoming.PulseSiteCapDiscovery
+import Becoming.AffectedPartyVerification
+import Becoming.DynamicSiteCapDiscovery
+import Becoming.DownstreamConcernAndMediatedReturn
 
 /-!
 # The Theory of Becoming: the formal core
@@ -5451,6 +5457,12 @@ tagged instance or application.
 * `Becoming.CausalConeDownstream` (L2): AI-written; 0-axiom universal causal-cone projection invariance (with `OpenComponent` bridge), `K + 1 ≤ 2h` latency dichotomy, 3 return mechanisms, and `not_entails` firewall.
 * `Becoming.HandoffOptionEntry` (L2): AI-written; 0-axiom option-value coarsening loss, complementary XOR entry vs. greedy screening, and constructive `B / M` handoff bounds derived below `PremiseRecognition`.
 * `Becoming.SeamLoop` (L2): AI-written; 0-axiom terminal 6-seam alignment loop joining indistinguishability, causal-cone monitor blindness, detector-branched `RelSpan.mapTrace` epoch upgrade, epoch-summary slack/split, closed-loop recognition back-edge, and `not_entails` firewall.
+* `Becoming.SeamLoopSwitchoverBridge` (L2): AI-written; 0-axiom costed switchover bridge generalizing `SeamLoop.detected_upgrade_preserves_epoch_kernel_on_run` onto `OpenEndedComposition.switchoverClosedProcess` (`detected_upgrade_preserves_switchover_kernel_on_run`, zero-draw recovery, and reserve-7 refusal vs. reserve-12 admission).
+* `Becoming.EndogenousHeadroomDP` (L2): AI-written; 0-axiom finite-step minimax diagnostic headroom dynamic program (`minHeadroom_le_iff_exists_strategy`, constructive `synthStrategy`, correlated `2` vs. `4` sharpness, and quiet positive-debit / captured-remedy obstructions).
+* `Becoming.PulseSiteCapDiscovery` (L2): AI-written; 0-axiom single-pulse touched-site partition discovery (`pulse_delta_eq_one_iff_route_eq`, `inferredClass_bijective_on_touched`), derived multiset capability (`assignValid_iff_scheduleExecutes`), switchover gate discharge, and four sharpness countermodels.
+* `Becoming.AffectedPartyVerification` (L2): AI-written; 0-axiom affected-party pre-capture local verification race (`affected_party_wins_pre_capture_race`, two-sided deadline, `verifyCount` multi-site repair) and bounded truth-port false-alarm vs. multi-reporter fallback boundary.
+* `Becoming.DynamicSiteCapDiscovery` (L2): AI-written; 0-axiom post-probe `LeaseWindow` pre-commit reprobe (`reprobe_refresh_recovers_after_precommit_rewire` vs. TOCTOU wall), hidden shared-cap 3-way probing (`jointLoadProbe`), and minimax interval `SwitchoverHandoffGate` discharge.
+* `Becoming.DownstreamConcernAndMediatedReturn` (L2): AI-written; 0-axiom `08 §12` item 12 chain-context regularization (`full_chain_strictly_best_iff`, `actionCrossover_iff`, subsuming `TransferredConcernChain` Part 1 under Rule 4 / Board Rule 9), tripartite `not_entails` separation, and `L`-hop mediated return vs. one-way drain indifference.
 * `Becoming.LastingRuns` (L1): lasting and reaching on runs and courses.
 * `Becoming.LearningRuns` (L1): what a run's registered record fixes and what a learner reaching it
   does.
