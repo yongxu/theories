@@ -1,0 +1,9 @@
+import Becoming.EvaluativeBridge
+#check @Becoming.EvaluativeBridge.webConditionDependence_detects_depletion
+#check @Becoming.EvaluativeBridge.reaches_bystanderRel_iff
+#check @Becoming.EvaluativeBridge.clearingBystanderWeb_admits_clearer_source
+#check @Becoming.EvaluativeBridge.clearingBystanderWeb_admits_early
+#check @Becoming.EvaluativeBridge.bystander_unreached_from_clearer
+#check @Becoming.EvaluativeBridge.dweller_unreached_from_clearer
+#check @Becoming.EvaluativeBridge.clearing_scope_ladder_witness
+#check @Becoming.EvaluativeBridge.evaluative_independence_spine_synthesis

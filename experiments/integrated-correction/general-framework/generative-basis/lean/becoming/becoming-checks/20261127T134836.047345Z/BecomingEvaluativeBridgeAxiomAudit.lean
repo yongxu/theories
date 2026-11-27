@@ -1,0 +1,13 @@
+import Becoming.EvaluativeBridge
+#print axioms Becoming.EvaluativeBridge.webConditionDependence
+#print axioms Becoming.EvaluativeBridge.webConditionDependence_detects_depletion
+#print axioms Becoming.EvaluativeBridge.ClearingWithBystander
+#print axioms Becoming.EvaluativeBridge.clearingBystanderWeb
+#print axioms Becoming.EvaluativeBridge.bystanderRel
+#print axioms Becoming.EvaluativeBridge.reaches_bystanderRel_iff
+#print axioms Becoming.EvaluativeBridge.clearingBystanderWeb_admits_clearer_source
+#print axioms Becoming.EvaluativeBridge.clearingBystanderWeb_admits_early
+#print axioms Becoming.EvaluativeBridge.bystander_unreached_from_clearer
+#print axioms Becoming.EvaluativeBridge.dweller_unreached_from_clearer
+#print axioms Becoming.EvaluativeBridge.clearing_scope_ladder_witness
+#print axioms Becoming.EvaluativeBridge.evaluative_independence_spine_synthesis

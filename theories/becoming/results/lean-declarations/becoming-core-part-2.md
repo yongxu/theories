@@ -4238,7 +4238,7 @@ Definitions and types:
 <a id="module-3abac462201f"></a>
 
 <details>
-<summary>EvaluativeBridge.lean — 14 explicit declarations</summary>
+<summary>EvaluativeBridge.lean — 12 explicit declarations</summary>
 
 [Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeBridge.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/README.md) · Core receipt: core layer, bytes as checked
 
@@ -4248,30 +4248,28 @@ Imports: `Becoming.EvaluativeIndependence`, `Becoming.Boundaries`, `Becoming.Cle
 
 | Theorem or lemma | Line |
 |---|---:|
-| [Becoming.EvaluativeBridge.webAffectedVeto_rejects_any_loss](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeBridge.lean#L65) | 65 |
-| [Becoming.EvaluativeBridge.reaches_bystanderRel_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeBridge.lean#L128) | 128 |
-| [Becoming.EvaluativeBridge.bystander_unreached](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeBridge.lean#L140) | 140 |
-| [Becoming.EvaluativeBridge.clearingBystanderWeb_admits_clearer_source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeBridge.lean#L144) | 144 |
-| [Becoming.EvaluativeBridge.clearingBystanderWeb_admits_early](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeBridge.lean#L153) | 153 |
-| [Becoming.EvaluativeBridge.clearingBystanderWeb_admits_bystander](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeBridge.lean#L163) | 163 |
-| [Becoming.EvaluativeBridge.bystander_unreached_from_clearer](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeBridge.lean#L168) | 168 |
-| [Becoming.EvaluativeBridge.dweller_unreached_from_clearer](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeBridge.lean#L175) | 175 |
-| [Becoming.EvaluativeBridge.clearing_scope_ladder_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeBridge.lean#L199) | 199 |
-| [Becoming.EvaluativeBridge.evaluative_independence_master_theorem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeBridge.lean#L341) | 341 |
+| [Becoming.EvaluativeBridge.webConditionDependence_detects_depletion](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeBridge.lean#L73) | 73 |
+| [Becoming.EvaluativeBridge.reaches_bystanderRel_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeBridge.lean#L131) | 131 |
+| [Becoming.EvaluativeBridge.clearingBystanderWeb_admits_clearer_source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeBridge.lean#L143) | 143 |
+| [Becoming.EvaluativeBridge.clearingBystanderWeb_admits_early](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeBridge.lean#L152) | 152 |
+| [Becoming.EvaluativeBridge.bystander_unreached_from_clearer](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeBridge.lean#L162) | 162 |
+| [Becoming.EvaluativeBridge.dweller_unreached_from_clearer](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeBridge.lean#L169) | 169 |
+| [Becoming.EvaluativeBridge.clearing_scope_ladder_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeBridge.lean#L190) | 190 |
+| [Becoming.EvaluativeBridge.evaluative_independence_spine_synthesis](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeBridge.lean#L349) | 349 |
 
 Definitions and types:
 
-- `def` [Becoming.EvaluativeBridge.webWithheldAffected](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeBridge.lean#L52) (L52)
-- `inductive` [Becoming.EvaluativeBridge.ClearingWithBystander](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeBridge.lean#L98) (L98)
-- `def` [Becoming.EvaluativeBridge.clearingBystanderWeb](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeBridge.lean#L105) (L105)
-- `def` [Becoming.EvaluativeBridge.bystanderRel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeBridge.lean#L125) (L125)
+- `def` [Becoming.EvaluativeBridge.webConditionDependence](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeBridge.lean#L61) (L61)
+- `inductive` [Becoming.EvaluativeBridge.ClearingWithBystander](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeBridge.lean#L101) (L101)
+- `def` [Becoming.EvaluativeBridge.clearingBystanderWeb](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeBridge.lean#L108) (L108)
+- `def` [Becoming.EvaluativeBridge.bystanderRel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeBridge.lean#L128) (L128)
 
 </details>
 
 <a id="module-b06e1942e043"></a>
 
 <details>
-<summary>EvaluativeIndependence.lean — 138 explicit declarations</summary>
+<summary>EvaluativeIndependence.lean — 145 explicit declarations</summary>
 
 [Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/README.md) · Core receipt: core layer, bytes as checked
 
@@ -4281,147 +4279,154 @@ Imports: `Becoming.Prelude`
 
 | Theorem or lemma | Line |
 |---|---:|
-| [Becoming.EvaluativeIndependence.independent_of_dynamics](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L90) | 90 |
-| [Becoming.EvaluativeIndependence.Independent.admits_rival](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L95) | 95 |
-| [Becoming.EvaluativeIndependence.Independent.not_entails](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L103) | 103 |
-| [Becoming.EvaluativeIndependence.Independent.not_entails_dep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L112) | 112 |
-| [Becoming.EvaluativeIndependence.Independent.cannot_entail](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L121) | 121 |
-| [Becoming.EvaluativeIndependence.Independent.cannot_entail_dep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L129) | 129 |
-| [Becoming.EvaluativeIndependence.Independent.entails_iff_universal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L138) | 138 |
-| [Becoming.EvaluativeIndependence.Independent.entails_iff_universal_at_dep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L146) | 146 |
-| [Becoming.EvaluativeIndependence.Independent.implies_target](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L156) | 156 |
-| [Becoming.EvaluativeIndependence.Independent.not_strictly_weaker](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L164) | 164 |
-| [Becoming.EvaluativeIndependence.Independent.iff_of_weaker](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L173) | 173 |
-| [Becoming.EvaluativeIndependence.independent_necessary_countermodel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L185) | 185 |
-| [Becoming.EvaluativeIndependence.counterparameter_necessary_countermodel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L193) | 193 |
-| [Becoming.EvaluativeIndependence.witness_necessary_countermodel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L202) | 202 |
-| [Becoming.EvaluativeIndependence.rivalPredicate_iff_lacks](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L217) | 217 |
-| [Becoming.EvaluativeIndependence.not_rivalPredicate_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L222) | 222 |
-| [Becoming.EvaluativeIndependence.excludes_rivals_universal_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L228) | 228 |
-| [Becoming.EvaluativeIndependence.all_iff_not_rivalPredicate_of_decidable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L233) | 233 |
-| [Becoming.EvaluativeIndependence.not_rivalPredicate_implies_all_iff_dne](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L242) | 242 |
-| [Becoming.EvaluativeIndependence.windowSum_myopicPositiveWeightOf](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L292) | 292 |
-| [Becoming.EvaluativeIndependence.positive_everywhere_yet_arbitrarily_myopic](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L309) | 309 |
-| [Becoming.EvaluativeIndependence.positive_everywhere_yet_myopic_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L340) | 340 |
-| [Becoming.EvaluativeIndependence.nonWindowMyopic_not_entails](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L358) | 358 |
-| [Becoming.EvaluativeIndependence.nonMyopic_not_entails](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L377) | 377 |
-| [Becoming.EvaluativeIndependence.profileMin_le_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L441) | 441 |
-| [Becoming.EvaluativeIndependence.profileMin_le_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L447) | 447 |
-| [Becoming.EvaluativeIndependence.le_profileMin](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L452) | 452 |
-| [Becoming.EvaluativeIndependence.profileMin_add_profileMax](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L458) | 458 |
-| [Becoming.EvaluativeIndependence.utilitarianBetter_strictOrder](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L468) | 468 |
-| [Becoming.EvaluativeIndependence.leximinBetter_strictOrder](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L471) | 471 |
-| [Becoming.EvaluativeIndependence.utilitarianBetter_pareto](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L491) | 491 |
-| [Becoming.EvaluativeIndependence.leximinBetter_pareto](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L497) | 497 |
-| [Becoming.EvaluativeIndependence.mixed_aggregation_reversal_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L517) | 517 |
-| [Becoming.EvaluativeIndependence.aggregation_rule_not_entails_both](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L539) | 539 |
-| [Becoming.EvaluativeIndependence.veto_free_preference_not_entails](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L572) | 572 |
-| [Becoming.EvaluativeIndependence.aggregation_rule_not_entails](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L593) | 593 |
-| [Becoming.EvaluativeIndependence.lotteryMin_swap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L620) | 620 |
-| [Becoming.EvaluativeIndependence.lotteryMax_swap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L634) | 634 |
-| [Becoming.EvaluativeIndependence.lotteryMin_add_lotteryMax](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L648) | 648 |
-| [Becoming.EvaluativeIndependence.lottery_swap_invariant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L677) | 677 |
-| [Becoming.EvaluativeIndependence.expectedBetter_strictOrder](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L688) | 688 |
-| [Becoming.EvaluativeIndependence.floorBetter_strictOrder](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L691) | 691 |
-| [Becoming.EvaluativeIndependence.lexiFloorBetter_strictOrder](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L694) | 694 |
-| [Becoming.EvaluativeIndependence.expectedBetter_stochasticMonotone](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L714) | 714 |
-| [Becoming.EvaluativeIndependence.lexiFloorBetter_stochasticMonotone](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L720) | 720 |
-| [Becoming.EvaluativeIndependence.stochastic_risk_attitude_reversal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L729) | 729 |
-| [Becoming.EvaluativeIndependence.risk_attitude_not_entails_both](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L767) | 767 |
-| [Becoming.EvaluativeIndependence.risk_attitude_not_entails](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L801) | 801 |
-| [Becoming.EvaluativeIndependence.triangle_each_context_has_local_section](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L840) | 840 |
-| [Becoming.EvaluativeIndependence.triangle_no_global_section](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L856) | 856 |
-| [Becoming.EvaluativeIndependence.triangle_no_global_classical_assignment](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L871) | 871 |
-| [Becoming.EvaluativeIndependence.context_indexed_not_entails](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L883) | 883 |
-| [Becoming.EvaluativeIndependence.coupled_orbit_invariant_beyond_obs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L930) | 930 |
-| [Becoming.EvaluativeIndependence.hObs_necessary_countermodel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L974) | 974 |
-| [Becoming.EvaluativeIndependence.coupled_obs_only_cannot_save_both_worlds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L1022) | 1022 |
-| [Becoming.EvaluativeIndependence.value_sensitive_coupled_policy_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L1067) | 1067 |
-| [Becoming.EvaluativeIndependence.refined_obs_admits_coupled_protector](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L1092) | 1092 |
-| [Becoming.EvaluativeIndependence.PopulationScopeModel.narrowYield_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L1131) | 1131 |
-| [Becoming.EvaluativeIndependence.nat_lt_of_add_lt_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L1137) | 1137 |
-| [Becoming.EvaluativeIndependence.nat_eq_of_add_eq_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L1145) | 1145 |
-| [Becoming.EvaluativeIndependence.PopulationScopeModel.yield_trichotomy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L1155) | 1155 |
-| [Becoming.EvaluativeIndependence.unreturned_outlay_selected_out](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L1172) | 1172 |
-| [Becoming.EvaluativeIndependence.outlay_pos_necessary_countermodel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L1178) | 1178 |
-| [Becoming.EvaluativeIndependence.mediated_return_stabilizes_wide](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L1186) | 1186 |
-| [Becoming.EvaluativeIndependence.population_scope_gap_grows](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L1198) | 1198 |
-| [Becoming.EvaluativeIndependence.endogenous_revision_lock](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L1223) | 1223 |
-| [Becoming.EvaluativeIndependence.rung0_le_rung1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L1284) | 1284 |
-| [Becoming.EvaluativeIndependence.rung1_le_rung2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L1288) | 1288 |
-| [Becoming.EvaluativeIndependence.rung2_le_rung3](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L1294) | 1294 |
-| [Becoming.EvaluativeIndependence.rung2_le_rung4](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L1299) | 1299 |
-| [Becoming.EvaluativeIndependence.rung4_le_rung5](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L1304) | 1304 |
-| [Becoming.EvaluativeIndependence.rung3_le_rung5](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L1309) | 1309 |
-| [Becoming.EvaluativeIndependence.affectedVeto_strictly_weaker_yet_blocks_one_way_harm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L1318) | 1318 |
-| [Becoming.EvaluativeIndependence.reaches_ladder_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L1348) | 1348 |
-| [Becoming.EvaluativeIndependence.scope_ladder_strict_separations](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L1363) | 1363 |
+| [Becoming.EvaluativeIndependence.independent_of_dynamics](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L91) | 91 |
+| [Becoming.EvaluativeIndependence.Independent.admits_rival](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L96) | 96 |
+| [Becoming.EvaluativeIndependence.Independent.not_entails](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L104) | 104 |
+| [Becoming.EvaluativeIndependence.Independent.not_entails_dep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L113) | 113 |
+| [Becoming.EvaluativeIndependence.Independent.cannot_entail](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L122) | 122 |
+| [Becoming.EvaluativeIndependence.Independent.cannot_entail_dep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L130) | 130 |
+| [Becoming.EvaluativeIndependence.Independent.entails_iff_universal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L139) | 139 |
+| [Becoming.EvaluativeIndependence.Independent.entails_iff_universal_at_dep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L147) | 147 |
+| [Becoming.EvaluativeIndependence.Independent.implies_target](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L157) | 157 |
+| [Becoming.EvaluativeIndependence.Independent.not_strictly_weaker](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L165) | 165 |
+| [Becoming.EvaluativeIndependence.Independent.iff_of_weaker](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L174) | 174 |
+| [Becoming.EvaluativeIndependence.independent_necessary_countermodel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L186) | 186 |
+| [Becoming.EvaluativeIndependence.counterparameter_necessary_countermodel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L194) | 194 |
+| [Becoming.EvaluativeIndependence.witness_necessary_countermodel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L203) | 203 |
+| [Becoming.EvaluativeIndependence.rivalPredicate_iff_lacks](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L218) | 218 |
+| [Becoming.EvaluativeIndependence.not_rivalPredicate_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L223) | 223 |
+| [Becoming.EvaluativeIndependence.excludes_rivals_universal_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L229) | 229 |
+| [Becoming.EvaluativeIndependence.all_iff_not_rivalPredicate_of_decidable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L234) | 234 |
+| [Becoming.EvaluativeIndependence.not_rivalPredicate_implies_all_iff_dne](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L243) | 243 |
+| [Becoming.EvaluativeIndependence.windowSum_ge_len_of_positive](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L293) | 293 |
+| [Becoming.EvaluativeIndependence.nat_positive_weight_not_uniformly_window_dominated](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L306) | 306 |
+| [Becoming.EvaluativeIndependence.windowSum_myopicPositiveWeightOf](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L316) | 316 |
+| [Becoming.EvaluativeIndependence.positive_everywhere_yet_arbitrarily_myopic](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L333) | 333 |
+| [Becoming.EvaluativeIndependence.positive_everywhere_yet_myopic_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L364) | 364 |
+| [Becoming.EvaluativeIndependence.nonWindowMyopic_not_entails](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L382) | 382 |
+| [Becoming.EvaluativeIndependence.nonMyopic_not_entails](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L401) | 401 |
+| [Becoming.EvaluativeIndependence.profileMin_le_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L465) | 465 |
+| [Becoming.EvaluativeIndependence.profileMin_le_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L471) | 471 |
+| [Becoming.EvaluativeIndependence.le_profileMin](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L476) | 476 |
+| [Becoming.EvaluativeIndependence.profileMin_add_profileMax](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L482) | 482 |
+| [Becoming.EvaluativeIndependence.utilitarianBetter_strictOrder](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L492) | 492 |
+| [Becoming.EvaluativeIndependence.leximinBetter_strictOrder](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L495) | 495 |
+| [Becoming.EvaluativeIndependence.utilitarianBetter_pareto](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L515) | 515 |
+| [Becoming.EvaluativeIndependence.leximinBetter_pareto](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L521) | 521 |
+| [Becoming.EvaluativeIndependence.leximinBetter_prefers_bothSupported](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L540) | 540 |
+| [Becoming.EvaluativeIndependence.mixed_aggregation_reversal_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L558) | 558 |
+| [Becoming.EvaluativeIndependence.aggregation_rule_not_entails_both](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L580) | 580 |
+| [Becoming.EvaluativeIndependence.bothSupported_preference_not_entails](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L615) | 615 |
+| [Becoming.EvaluativeIndependence.aggregation_rule_not_entails](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L638) | 638 |
+| [Becoming.EvaluativeIndependence.lotteryMin_swap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L670) | 670 |
+| [Becoming.EvaluativeIndependence.lotteryMax_swap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L682) | 682 |
+| [Becoming.EvaluativeIndependence.lotteryMin_add_lotteryMax](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L694) | 694 |
+| [Becoming.EvaluativeIndependence.expectedBetter_swapInvariant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L723) | 723 |
+| [Becoming.EvaluativeIndependence.floorBetter_swapInvariant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L729) | 729 |
+| [Becoming.EvaluativeIndependence.lexiFloorBetter_swapInvariant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L735) | 735 |
+| [Becoming.EvaluativeIndependence.lottery_swap_invariant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L741) | 741 |
+| [Becoming.EvaluativeIndependence.expectedBetter_strictOrder](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L755) | 755 |
+| [Becoming.EvaluativeIndependence.floorBetter_strictOrder](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L758) | 758 |
+| [Becoming.EvaluativeIndependence.lexiFloorBetter_strictOrder](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L761) | 761 |
+| [Becoming.EvaluativeIndependence.expectedBetter_stochasticMonotone](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L781) | 781 |
+| [Becoming.EvaluativeIndependence.lexiFloorBetter_stochasticMonotone](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L787) | 787 |
+| [Becoming.EvaluativeIndependence.stochastic_risk_attitude_reversal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L796) | 796 |
+| [Becoming.EvaluativeIndependence.risk_attitude_not_entails_both](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L837) | 837 |
+| [Becoming.EvaluativeIndependence.risk_attitude_not_entails](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L873) | 873 |
+| [Becoming.EvaluativeIndependence.triangle_each_context_has_local_section](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L912) | 912 |
+| [Becoming.EvaluativeIndependence.triangle_no_global_section](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L928) | 928 |
+| [Becoming.EvaluativeIndependence.triangle_no_global_classical_assignment](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L943) | 943 |
+| [Becoming.EvaluativeIndependence.context_indexed_not_entails](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L955) | 955 |
+| [Becoming.EvaluativeIndependence.coupled_orbit_invariant_beyond_obs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L1002) | 1002 |
+| [Becoming.EvaluativeIndependence.hObs_necessary_countermodel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L1047) | 1047 |
+| [Becoming.EvaluativeIndependence.coupled_obs_only_cannot_save_both_worlds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L1097) | 1097 |
+| [Becoming.EvaluativeIndependence.value_sensitive_coupled_policy_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L1143) | 1143 |
+| [Becoming.EvaluativeIndependence.refined_obs_admits_coupled_protector](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L1171) | 1171 |
+| [Becoming.EvaluativeIndependence.ScopeContinuationModel.narrowContinuation_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L1211) | 1211 |
+| [Becoming.EvaluativeIndependence.nat_lt_of_add_lt_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L1217) | 1217 |
+| [Becoming.EvaluativeIndependence.nat_eq_of_add_eq_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L1225) | 1225 |
+| [Becoming.EvaluativeIndependence.ScopeContinuationModel.continuation_trichotomy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L1235) | 1235 |
+| [Becoming.EvaluativeIndependence.unbacked_support_below_narrow](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L1252) | 1252 |
+| [Becoming.EvaluativeIndependence.support_pos_necessary_countermodel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L1258) | 1258 |
+| [Becoming.EvaluativeIndependence.feedback_support_exceeds_narrow](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L1266) | 1266 |
+| [Becoming.EvaluativeIndependence.scope_continuation_gap_grows](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L1278) | 1278 |
+| [Becoming.EvaluativeIndependence.endogenous_revision_lock](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L1310) | 1310 |
+| [Becoming.EvaluativeIndependence.rung0_le_rung1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L1372) | 1372 |
+| [Becoming.EvaluativeIndependence.rung1_le_rung2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L1376) | 1376 |
+| [Becoming.EvaluativeIndependence.rung2_le_rung3](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L1382) | 1382 |
+| [Becoming.EvaluativeIndependence.rung2_le_rung4](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L1387) | 1387 |
+| [Becoming.EvaluativeIndependence.rung4_le_rung5](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L1392) | 1392 |
+| [Becoming.EvaluativeIndependence.rung3_le_rung5](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L1397) | 1397 |
+| [Becoming.EvaluativeIndependence.affected_strictly_weaker_yet_counts_every_dependent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L1406) | 1406 |
+| [Becoming.EvaluativeIndependence.reaches_ladder_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L1435) | 1435 |
+| [Becoming.EvaluativeIndependence.scope_ladder_strict_separations](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L1450) | 1450 |
 
 Definitions and types:
 
-- `def` [Becoming.EvaluativeIndependence.Independent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L86) (L86)
-- `def` [Becoming.EvaluativeIndependence.RivalPredicate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L214) (L214)
-- `def` [Becoming.EvaluativeIndependence.PositiveWeight](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L254) (L254)
-- `def` [Becoming.EvaluativeIndependence.HorizonDominated](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L259) (L259)
-- `def` [Becoming.EvaluativeIndependence.NonMyopic](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L263) (L263)
-- `def` [Becoming.EvaluativeIndependence.windowSum](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L267) (L267)
-- `def` [Becoming.EvaluativeIndependence.WindowDominated](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L274) (L274)
-- `def` [Becoming.EvaluativeIndependence.NonWindowMyopic](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L279) (L279)
-- `def` [Becoming.EvaluativeIndependence.myopicPositiveWeightOf](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L284) (L284)
-- `def` [Becoming.EvaluativeIndependence.myopicPositiveWeight](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L289) (L289)
-- `def` [Becoming.EvaluativeIndependence.StrictOrder](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L399) (L399)
-- `structure` [Becoming.EvaluativeIndependence.TwoPartyProfile](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L403) (L403)
-- `def` [Becoming.EvaluativeIndependence.MixedCourses](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L408) (L408)
-- `def` [Becoming.EvaluativeIndependence.StrictParetoMonotone](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L412) (L412)
-- `def` [Becoming.EvaluativeIndependence.UtilitarianBetter](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L417) (L417)
-- `def` [Becoming.EvaluativeIndependence.profileMin](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L421) (L421)
-- `def` [Becoming.EvaluativeIndependence.profileMax](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L425) (L425)
-- `def` [Becoming.EvaluativeIndependence.LeximinBetter](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L429) (L429)
-- `def` [Becoming.EvaluativeIndependence.VetoFree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L433) (L433)
-- `def` [Becoming.EvaluativeIndependence.courseA](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L438) (L438)
-- `def` [Becoming.EvaluativeIndependence.courseB](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L439) (L439)
-- `structure` [Becoming.EvaluativeIndependence.TwoOutcomeLottery](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L604) (L604)
-- `def` [Becoming.EvaluativeIndependence.lotteryMin](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L609) (L609)
-- `def` [Becoming.EvaluativeIndependence.lotteryMax](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L613) (L613)
-- `def` [Becoming.EvaluativeIndependence.TwoOutcomeLottery.swap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L617) (L617)
-- `def` [Becoming.EvaluativeIndependence.ExpectedBetter](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L659) (L659)
-- `def` [Becoming.EvaluativeIndependence.FloorBetter](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L663) (L663)
-- `def` [Becoming.EvaluativeIndependence.StochasticDominanceMonotone](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L668) (L668)
-- `def` [Becoming.EvaluativeIndependence.LexiFloorBetter](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L674) (L674)
-- `def` [Becoming.EvaluativeIndependence.riskyLottery](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L685) (L685)
-- `def` [Becoming.EvaluativeIndependence.safeLottery](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L686) (L686)
-- `inductive` [Becoming.EvaluativeIndependence.TriVar](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L812) (L812)
-- `inductive` [Becoming.EvaluativeIndependence.TriangleContext](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L819) (L819)
-- `def` [Becoming.EvaluativeIndependence.contextVars](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L825) (L825)
-- `def` [Becoming.EvaluativeIndependence.LocalContextValid](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L832) (L832)
-- `def` [Becoming.EvaluativeIndependence.GlobalSection](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L836) (L836)
-- `structure` [Becoming.EvaluativeIndependence.CoupledValueSystem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L904) (L904)
-- `def` [Becoming.EvaluativeIndependence.coupledStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L911) (L911)
-- `def` [Becoming.EvaluativeIndependence.coupledOrbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L916) (L916)
-- `def` [Becoming.EvaluativeIndependence.ReachableState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L922) (L922)
-- `inductive` [Becoming.EvaluativeIndependence.WorldBranch](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L988) (L988)
-- `def` [Becoming.EvaluativeIndependence.branchNeedsAction](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L992) (L992)
-- `def` [Becoming.EvaluativeIndependence.surviveStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L996) (L996)
-- `structure` [Becoming.EvaluativeIndependence.TwoWorldState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L1004) (L1004)
-- `def` [Becoming.EvaluativeIndependence.twoWorldSystem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L1009) (L1009)
-- `def` [Becoming.EvaluativeIndependence.refinedTwoWorldSystem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L1082) (L1082)
-- `structure` [Becoming.EvaluativeIndependence.PopulationScopeModel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L1119) (L1119)
-- `def` [Becoming.EvaluativeIndependence.PopulationScopeModel.narrowYield](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L1125) (L1125)
-- `def` [Becoming.EvaluativeIndependence.PopulationScopeModel.wideYield](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L1128) (L1128)
-- `def` [Becoming.EvaluativeIndependence.cumYield](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L1192) (L1192)
-- `inductive` [Becoming.EvaluativeIndependence.ReachesAlong](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L1245) (L1245)
-- `def` [Becoming.EvaluativeIndependence.rungEmpty](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L1250) (L1250)
-- `def` [Becoming.EvaluativeIndependence.rungSelf](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L1254) (L1254)
-- `def` [Becoming.EvaluativeIndependence.rungSustaining](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L1258) (L1258)
-- `def` [Becoming.EvaluativeIndependence.rungHorizon](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L1263) (L1263)
-- `def` [Becoming.EvaluativeIndependence.rungAffectedVeto](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L1268) (L1268)
-- `def` [Becoming.EvaluativeIndependence.rungUnrestricted](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L1273) (L1273)
-- `def` [Becoming.EvaluativeIndependence.ScopeLe](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L1277) (L1277)
-- `def` [Becoming.EvaluativeIndependence.ScopeLt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L1281) (L1281)
-- `inductive` [Becoming.EvaluativeIndependence.LadderFormation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L1334) (L1334)
-- `def` [Becoming.EvaluativeIndependence.ladderRel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L1340) (L1340)
-- `def` [Becoming.EvaluativeIndependence.ladderCenter](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L1343) (L1343)
-- `def` [Becoming.EvaluativeIndependence.ladderAffected](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L1345) (L1345)
+- `def` [Becoming.EvaluativeIndependence.Independent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L87) (L87)
+- `def` [Becoming.EvaluativeIndependence.RivalPredicate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L215) (L215)
+- `def` [Becoming.EvaluativeIndependence.PositiveWeight](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L255) (L255)
+- `def` [Becoming.EvaluativeIndependence.HorizonDominated](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L260) (L260)
+- `def` [Becoming.EvaluativeIndependence.NonMyopic](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L264) (L264)
+- `def` [Becoming.EvaluativeIndependence.windowSum](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L268) (L268)
+- `def` [Becoming.EvaluativeIndependence.WindowDominated](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L275) (L275)
+- `def` [Becoming.EvaluativeIndependence.NonWindowMyopic](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L280) (L280)
+- `def` [Becoming.EvaluativeIndependence.myopicPositiveWeightOf](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L285) (L285)
+- `def` [Becoming.EvaluativeIndependence.myopicPositiveWeight](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L290) (L290)
+- `def` [Becoming.EvaluativeIndependence.StrictOrder](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L423) (L423)
+- `structure` [Becoming.EvaluativeIndependence.TwoPartyProfile](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L427) (L427)
+- `def` [Becoming.EvaluativeIndependence.MixedCourses](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L432) (L432)
+- `def` [Becoming.EvaluativeIndependence.StrictParetoMonotone](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L436) (L436)
+- `def` [Becoming.EvaluativeIndependence.UtilitarianBetter](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L441) (L441)
+- `def` [Becoming.EvaluativeIndependence.profileMin](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L445) (L445)
+- `def` [Becoming.EvaluativeIndependence.profileMax](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L449) (L449)
+- `def` [Becoming.EvaluativeIndependence.LeximinBetter](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L453) (L453)
+- `def` [Becoming.EvaluativeIndependence.BothSupported](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L457) (L457)
+- `def` [Becoming.EvaluativeIndependence.courseA](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L462) (L462)
+- `def` [Becoming.EvaluativeIndependence.courseB](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L463) (L463)
+- `structure` [Becoming.EvaluativeIndependence.TwoOutcomeLottery](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L649) (L649)
+- `def` [Becoming.EvaluativeIndependence.lotteryMin](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L654) (L654)
+- `def` [Becoming.EvaluativeIndependence.lotteryMax](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L658) (L658)
+- `def` [Becoming.EvaluativeIndependence.TwoOutcomeLottery.swap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L662) (L662)
+- `def` [Becoming.EvaluativeIndependence.SwapInvariant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L667) (L667)
+- `def` [Becoming.EvaluativeIndependence.ExpectedBetter](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L705) (L705)
+- `def` [Becoming.EvaluativeIndependence.FloorBetter](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L709) (L709)
+- `def` [Becoming.EvaluativeIndependence.StochasticDominanceMonotone](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L714) (L714)
+- `def` [Becoming.EvaluativeIndependence.LexiFloorBetter](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L720) (L720)
+- `def` [Becoming.EvaluativeIndependence.riskyLottery](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L752) (L752)
+- `def` [Becoming.EvaluativeIndependence.safeLottery](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L753) (L753)
+- `inductive` [Becoming.EvaluativeIndependence.TriVar](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L884) (L884)
+- `inductive` [Becoming.EvaluativeIndependence.TriangleContext](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L891) (L891)
+- `def` [Becoming.EvaluativeIndependence.contextVars](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L897) (L897)
+- `def` [Becoming.EvaluativeIndependence.LocalContextValid](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L904) (L904)
+- `def` [Becoming.EvaluativeIndependence.GlobalSection](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L908) (L908)
+- `structure` [Becoming.EvaluativeIndependence.CoupledValueSystem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L976) (L976)
+- `def` [Becoming.EvaluativeIndependence.coupledStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L983) (L983)
+- `def` [Becoming.EvaluativeIndependence.coupledOrbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L988) (L988)
+- `def` [Becoming.EvaluativeIndependence.ReachableState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L994) (L994)
+- `inductive` [Becoming.EvaluativeIndependence.WorldBranch](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L1063) (L1063)
+- `def` [Becoming.EvaluativeIndependence.branchNeedsAction](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L1067) (L1067)
+- `def` [Becoming.EvaluativeIndependence.surviveStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L1071) (L1071)
+- `structure` [Becoming.EvaluativeIndependence.TwoWorldState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L1079) (L1079)
+- `def` [Becoming.EvaluativeIndependence.twoWorldSystem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L1084) (L1084)
+- `def` [Becoming.EvaluativeIndependence.refinedTwoWorldSystem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L1159) (L1159)
+- `structure` [Becoming.EvaluativeIndependence.ScopeContinuationModel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L1199) (L1199)
+- `def` [Becoming.EvaluativeIndependence.ScopeContinuationModel.narrowContinuation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L1205) (L1205)
+- `def` [Becoming.EvaluativeIndependence.ScopeContinuationModel.wideContinuation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L1208) (L1208)
+- `def` [Becoming.EvaluativeIndependence.cumContinuation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L1272) (L1272)
+- `inductive` [Becoming.EvaluativeIndependence.ReachesAlong](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L1332) (L1332)
+- `def` [Becoming.EvaluativeIndependence.rungEmpty](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L1337) (L1337)
+- `def` [Becoming.EvaluativeIndependence.rungSelf](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L1341) (L1341)
+- `def` [Becoming.EvaluativeIndependence.rungSustaining](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L1345) (L1345)
+- `def` [Becoming.EvaluativeIndependence.rungHorizon](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L1350) (L1350)
+- `def` [Becoming.EvaluativeIndependence.rungAffected](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L1355) (L1355)
+- `def` [Becoming.EvaluativeIndependence.rungUnrestricted](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L1360) (L1360)
+- `def` [Becoming.EvaluativeIndependence.ScopeLe](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L1365) (L1365)
+- `def` [Becoming.EvaluativeIndependence.ScopeLt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L1369) (L1369)
+- `inductive` [Becoming.EvaluativeIndependence.LadderFormation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L1421) (L1421)
+- `def` [Becoming.EvaluativeIndependence.ladderRel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L1427) (L1427)
+- `def` [Becoming.EvaluativeIndependence.ladderCenter](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L1430) (L1430)
+- `def` [Becoming.EvaluativeIndependence.ladderAffected](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean#L1432) (L1432)
 
 </details>
 

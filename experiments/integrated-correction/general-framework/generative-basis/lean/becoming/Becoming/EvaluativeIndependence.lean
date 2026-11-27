@@ -1,74 +1,75 @@
 import Becoming.Prelude
 
 /-!
-# Universal Evaluative Independence, Coupled Value Dynamics, and the Six-Rung Scope Poset (`Becoming.EvaluativeIndependence`)
+# Universal Evaluative Independence, Coupled Value Dynamics, and the Six-Rung Scope Preorder (`Becoming.EvaluativeIndependence`)
 
 AI-written (27 November 2026). Pure `Init` + `Becoming.Prelude` foundation (`L1`, `0` axioms,
-`0` `sorry`, `0` market words) unifying all free-parameter `not_entails` firewalls and extending
-the theory across four uncovered static regimes, endogenous coupled value dynamics, and a
-six-rung constructive scope partial order:
+`0` `sorry`, clean non-financial naming per `08-METHOD.md`) unifying all free-parameter
+`not_entails` firewalls and extending the theory across four static regimes, endogenous
+coupled value dynamics, and a six-rung constructive scope hierarchy:
 
-1. **Universal Parameter Independence (`Independent`) & Necessity Countermodels:**
+1. **Universal Parameter Independence (`Independent`) & Five Named Necessity Countermodels:**
    - `Independent law` (`∀ d v v', law d v → law d v'`): one polymorphic theorem family over
      arbitrary dynamical type `D : Type u`, arbitrary evaluative parameter type `V : Type v`
-     (significance predicates, course orders, utility weightings, risk rules, or context maps),
-     and both parameter-only targets (`Target : V → Prop`) and instance-dependent targets
+     (significance predicates, course orders, continuation weightings, risk rules, or context maps),
+     parameter-only targets (`Target : V → Prop`), and instance-dependent targets
      (`Target : D → V → Prop`).
    - Proves `Independent.admits_rival`, `Independent.not_entails`, `Independent.not_entails_dep`,
-     `Independent.cannot_entail`, `Independent.cannot_entail_dep`, the sharp holding-witness
-     biconditional `Independent.entails_iff_universal`, and help-irrelevance / conservativity
+     `Independent.cannot_entail`, `Independent.cannot_entail_dep`, the global holding-witness
+     biconditional `Independent.entails_iff_universal`, the fixed-instance biconditional
+     `Independent.entails_iff_universal_at_dep`, and help-irrelevance / conservativity
      (`Independent.implies_target`, `Independent.not_strictly_weaker`, `Independent.iff_of_weaker`).
-   - Explicit Lean countermodels prove each structural hypothesis is necessary:
+   - Five explicit Lean countermodels prove necessity of the five named structural premises:
      `independent_necessary_countermodel`, `counterparameter_necessary_countermodel`,
      `witness_necessary_countermodel`, `hObs_necessary_countermodel`, and
-     `outlay_pos_necessary_countermodel`.
+     `support_pos_necessary_countermodel`.
    - Constructive rival-exclusion and double-negation equivalence (`RivalPredicate`,
      `rivalPredicate_iff_lacks`, `excludes_rivals_universal_iff`,
      `all_iff_not_rivalPredicate_of_decidable`, `not_rivalPredicate_implies_all_iff_dne`).
 
 2. **Four Graded, Mixed, Stochastic, and Contextual Non-Entailment Regimes:**
    - **Graded & Arbitrarily Myopic Weightings (`PositiveWeight`, `HorizonDominated`, `WindowDominated`):**
-     for ANY horizon `T`, future window length `N`, and multiplier `K`, strictly positive weights
-     everywhere (`∀ p t f, 0 < w p t f`) still allow step `0` to outweigh BOTH every individual
-     step past `T` and the entire `N`-step finite window sum (`positive_everywhere_yet_arbitrarily_myopic`,
-     `nonMyopic_not_entails`, `nonWindowMyopic_not_entails`).
+     for ANY `(T, N, K)`, strictly positive weights everywhere (`∀ p t f, 0 < w p t f`) still allow
+     step `0` to outweigh `K` times the entire `N`-step finite window past `T`
+     (`positive_everywhere_yet_arbitrarily_myopic`, `nonWindowMyopic_not_entails`), yet in L1 (`Nat`)
+     no SINGLE positive weighting can dominate arbitrarily long windows for all `N`
+     (`nat_positive_weight_not_uniformly_window_dominated`) — an exact L1 vs. L2 Periodic Table contrast.
    - **Mixed-Course Aggregation (`TwoPartyProfile`, `StrictOrder`, `StrictParetoMonotone`):**
-     even restricted to strict orders (`irrefl` + `trans`) obeying strict Pareto monotonicity over
-     every party, utilitarian sum (`UtilitarianBetter`) and Rawlsian leximin (`LeximinBetter`)
-     strictly reverse on `MixedCourses`, leaving BOTH directions (`courseA > courseB` and
-     `courseB > courseA`) and `VetoFree` preservation unentailed
-     (`aggregation_rule_not_entails_both`, `veto_free_preference_not_entails`).
-   - **Stochastic Risk Attitude (Permutation-Invariant `TwoOutcomeLottery`, `StrictOrder`):**
-     ordered-invariant `lotteryMin`/`lotteryMax` defeat outcome-swap spoofing; expected continuation
-     (`ExpectedBetter`) and worst-case floor (`FloorBetter` / `LexiFloorBetter`) strictly reverse,
-     leaving BOTH preference directions unentailed (`risk_attitude_not_entails_both`).
-   - **Genuine Sheaf-Style Contextuality (`TriangleContext`, `contextVars`, `LocalContextValid`):**
-     each context `c` validates a distinct pair of `TriVar`s via a local assignment
-     (`triangle_each_context_has_local_section`), yet NO global section `g : TriVar → Bool` exists
-     across all three contexts (`triangle_no_global_section`, `triangle_no_global_classical_assignment`),
-     and context-indexed significance remains unentailed (`context_indexed_not_entails`).
+     even restricted to strict partial orders obeying strict Pareto monotonicity over both parties,
+     utilitarian sum (`UtilitarianBetter`) and leximin (`LeximinBetter`) reverse on `MixedCourses`,
+     leaving BOTH directions (`courseA > courseB` and `courseB > courseA`) and `BothSupported`
+     preference unentailed (`aggregation_rule_not_entails_both`, `bothSupported_preference_not_entails`).
+   - **Stochastic Risk Attitude (`TwoOutcomeLottery`, `SwapInvariant`, `StrictOrder`):**
+     permutation-invariant `lotteryMin`/`lotteryMax` and `SwapInvariant pref` rule out outcome-order
+     artifacts; expected continuation (`ExpectedBetter`) and floor (`FloorBetter` / `LexiFloorBetter`)
+     strictly reverse, leaving BOTH directions unentailed (`risk_attitude_not_entails_both`).
+   - **Specker-Triangle Local Edge-Consistency vs. Global Assignment (`TriangleContext`, `contextVars`):**
+     each context `c` validates a distinct pair of `TriVar`s locally
+     (`triangle_each_context_has_local_section`), yet NO global boolean assignment `g : TriVar → Bool`
+     satisfies all three contexts simultaneously (`triangle_no_global_section`,
+     `triangle_no_global_classical_assignment`), and context-indexed rules remain unentailed.
 
 3. **Endogenous / Coupled Value Dynamics (`CoupledValueSystem` — NOT free parameters):**
-   - **Observational/Coupling Invariance (`coupled_orbit_invariant_beyond_obs`):** any endogenous
-     value updater reading only observations produces identical `(obs, v_t, act_t)` orbits
-     across worlds diverging beyond `obs`.
+   - **Observational/Coupling Invariance (`coupled_orbit_invariant_beyond_obs`):** agreeing on
+     observations/policies along a preserved relation `R` forces identical `(obs, v_t, act_t)` orbits.
    - **Non-Degenerate Two-World Action-Flip Witness (`TwoWorldState`, `coupled_obs_only_cannot_save_both_worlds`):**
-     two observationally identical worlds where `worldA` preserves downstream on `a = true` and
-     `worldB` preserves downstream on `a = false` (neither world is doomed). For EVERY `(V, v₀,
-     policy, upd)` reading only `upstream`, no coupled policy preserves downstream in both worlds at
-     step `1` (`value_sensitive_coupled_policy_witness` shows a genuinely value-flipping policy),
-     whereas exposing the branch bit yields a constructive protector saving BOTH worlds forever
+     two non-doomed branches (`worldA` survives iff `a = true`; `worldB` survives iff `a = false`).
+     For EVERY `(V, v₀, policy, upd)` reading only `upstream`, no policy preserves both branches at
+     step `1` (`value_sensitive_coupled_policy_witness` shows a policy whose action flips with `v_t`,
+     saving `worldA` when `v₀ = true` or `worldB` when `v₀ = false`), whereas exposing `branch` lets
+     `refinedTwoWorldSystem` protect BOTH branches forever from ANY SINGLE shared `(v₀ : V)`
      (`refined_obs_admits_coupled_protector`).
-   - **Population Scope Selection Trichotomy, Dynamic Surplus Gap, & Reachable Revision Lock:**
-     exact 3-way trichotomy `<` / `=` / `>` between `careOutlay` and `mediatedReturn`, growing
-     multi-step cumulative surplus divergence (`population_scope_gap_grows`), and `ReachableState`
-     revision lock (`endogenous_revision_lock`).
+   - **Scope Continuation Trichotomy, Cumulative Divergence, & Reachable Revision Lock:**
+     exact `<` / `=` / `>` trichotomy between `downstreamSupport` and `feedbackSupport`
+     (`continuation_trichotomy`), linear multi-step cumulative gap (`scope_continuation_gap_grows`),
+     and `ReachableState` revision lock (`endogenous_revision_lock`).
 
-4. **The Six-Rung Constructive Scope Poset (`ScopeLadder` — partial order of width 2):**
-   - Six explicit rungs: `rungEmpty` (0) < `rungSelf` (1) < `rungSustaining` (2), then incomparable
-     middle rungs `rungHorizon` (3) and `rungAffectedVeto` (4), both < `rungUnrestricted` (5).
-   - Proves the inclusion partial order, all strict separations, exact incomparability (`width 2`),
-     and `affectedVeto_strictly_weaker_yet_blocks_one_way_harm`.
+4. **Six-Rung Constructive Scope Preorder (`ScopeLadder`):**
+   - Six rungs: `rungEmpty` (0), `rungSelf` (1), `rungSustaining` (2), `rungHorizon` (3),
+     `rungAffected` (4), `rungUnrestricted` (5). Pointwise `ScopeLe` forms a width-2 poset modulo
+     extensional equivalence on the concrete witnesses (`scope_ladder_strict_separations`), and
+     `affected_strictly_weaker_yet_counts_every_dependent` separates Rung 4 from Rung 5 whenever an
+     unreached unaffected bystander exists.
 -/
 
 namespace Becoming
@@ -132,17 +133,17 @@ theorem Independent.cannot_entail_dep {D : Type u} {V : Type v} {law : D → V �
     ¬ (∀ d' v', law d' v' → Target d' v') :=
   fun entails => ind.not_entails_dep entails fails holds
 
-/-- Sharp holding-witness biconditional: when `law` is independent of `V` AND satisfied by a
-    witness `(d, v)`, `law` entails `Target` across all `(d', v')` iff `Target` already holds
-    for every `v'`. -/
+/-- Sharp global holding-witness biconditional (`Target : V → Prop`): when `law` is independent
+    of `V` AND satisfied by a witness `(d, v)`, `law` entails `Target` across all `(d', v')` iff
+    `Target` already holds for every `v'`. -/
 theorem Independent.entails_iff_universal {D : Type u} {V : Type v} {law : D → V → Prop}
     (ind : Independent law) {Target : V → Prop} {d : D} {v : V} (holds : law d v) :
     (∀ d' v', law d' v' → Target v') ↔ ∀ v', Target v' :=
   ⟨fun entails v' => entails d v' (ind d v v' holds),
    fun univ _ v' _ => univ v'⟩
 
-/-- Instance-dependent biconditional at a fixed holding instance `d`: when `law` is independent of
-    `V` and `law d v` holds, `law d` entails `Target d` iff `∀ v', Target d v'`. -/
+/-- Sharp fixed-instance biconditional (`Target : D → V → Prop`): when `law` is independent of
+    `V` and holds at `(d, v)`, `law d` entails `Target d` iff `∀ v', Target d v'`. -/
 theorem Independent.entails_iff_universal_at_dep {D : Type u} {V : Type v}
     {law : D → V → Prop} (ind : Independent law) {Target : D → V → Prop}
     {d : D} {v : V} (holds : law d v) :
@@ -177,9 +178,9 @@ theorem Independent.iff_of_weaker {D : Type u} {V : Type v} {help : D → V → 
     premise v ↔ Target v :=
   ⟨ind.implies_target entails holds, weaker v⟩
 
-/-! ### Explicit Semantic Necessity Countermodels (Verified by the Lean Kernel) -/
+/-! ### Five Named Semantic Necessity Countermodels (Verified by the Lean Kernel) -/
 
-/-- Countermodel showing `Independent law` cannot be dropped from `Independent.cannot_entail`:
+/-- Countermodel 1: `Independent law` cannot be dropped from `Independent.cannot_entail`:
     when `law () v := (v = true)` couples to `v`, it holds at `()`, admits a false `Target false`,
     yet still validly entails `Target v := (v = true)`. -/
 theorem independent_necessary_countermodel :
@@ -188,7 +189,7 @@ theorem independent_necessary_countermodel :
     law () true ∧ ¬ Target false ∧ (∀ d v, law d v → Target v) :=
   ⟨rfl, Bool.noConfusion, fun () _ h => h⟩
 
-/-- Countermodel showing `fails : ¬ Target v₀` cannot be dropped from `Independent.cannot_entail`:
+/-- Countermodel 2: `fails : ¬ Target v₀` cannot be dropped from `Independent.cannot_entail`:
     when `Target` holds trivially everywhere, a satisfiable independent `law` does entail `Target`. -/
 theorem counterparameter_necessary_countermodel :
     let law : Unit → Unit → Prop := fun () () => True
@@ -196,7 +197,7 @@ theorem counterparameter_necessary_countermodel :
     Independent law ∧ law () () ∧ (∀ d v, law d v → Target v) :=
   ⟨fun _ _ _ h => h, trivial, fun _ _ _ => trivial⟩
 
-/-- Countermodel showing the holding witness `holds : law d v` cannot be dropped from the forward
+/-- Countermodel 3: the holding witness `holds : law d v` cannot be dropped from the forward
     direction of `Independent.entails_iff_universal`: an unsatisfiable `Independent` law `False`
     vacuously entails any `Target`, even one failing at `false`. -/
 theorem witness_necessary_countermodel :
@@ -288,6 +289,29 @@ def myopicPositiveWeightOf {Pos : Type u} {F : Type v} (peak : Nat) : Pos → Na
 /-- Canonical `peak = 100` myopic weighting. -/
 def myopicPositiveWeight {Pos : Type u} {F : Type v} : Pos → Nat → F → Nat :=
   myopicPositiveWeightOf 100
+
+theorem windowSum_ge_len_of_positive {Pos : Type u} {F : Type v} {w : Pos → Nat → F → Nat}
+    (hpos : PositiveWeight w) (p : Pos) (f : F) (start N : Nat) :
+    N ≤ windowSum w p f start N := by
+  induction N with
+  | zero => exact Nat.le_refl 0
+  | succ k ih =>
+    unfold windowSum
+    rw [Nat.add_comm (w p (start + k) f) (windowSum w p f start k)]
+    exact Nat.add_le_add ih (hpos p (start + k) f)
+
+/-- **L1 (`Nat`) Periodic-Table Contrast:** no SINGLE everywhere-positive natural-number weighting `w`
+    can satisfy `WindowDominated w T N 1` uniformly for ALL future window lengths `N`
+    (contrast `L2` real geometric weights where one `w` suffices for all `N`). -/
+theorem nat_positive_weight_not_uniformly_window_dominated {Pos : Type u} {F : Type v}
+    (p : Pos) (f : F) (T : Nat) {w : Pos → Nat → F → Nat} (hpos : PositiveWeight w) :
+    ¬ WindowDominated w T (w p 0 f + 1) 1 := by
+  intro hdom
+  have h1 : 1 * windowSum w p f (T + 1) (w p 0 f + 1) < w p 0 f := hdom p f
+  rw [Nat.one_mul] at h1
+  have hge : w p 0 f + 1 ≤ windowSum w p f (T + 1) (w p 0 f + 1) :=
+    windowSum_ge_len_of_positive hpos p f (T + 1) (w p 0 f + 1)
+  exact Nat.not_succ_le_self (w p 0 f) (Nat.le_trans hge (Nat.le_of_lt h1))
 
 theorem windowSum_myopicPositiveWeightOf {Pos : Type u} {F : Type v} (peak T : Nat)
     (p : Pos) (f : F) (N : Nat) :
@@ -429,11 +453,11 @@ def profileMax (a : TwoPartyProfile) : Nat :=
 def LeximinBetter (a b : TwoPartyProfile) : Prop :=
   profileMin b < profileMin a ∨ (profileMin b = profileMin a ∧ profileMax b < profileMax a)
 
-/-- Affected-party survival / veto-free predicate (`0 < first ∧ 0 < second`). -/
-def VetoFree (a : TwoPartyProfile) : Prop :=
+/-- Both-parties-persisting predicate (`0 < first ∧ 0 < second`). -/
+def BothSupported (a : TwoPartyProfile) : Prop :=
   0 < a.first ∧ 0 < a.second
 
-/-- Concrete mixed profiles: `courseA = (4, 0)` (higher sum, destroys party 2) vs.
+/-- Concrete mixed profiles: `courseA = (4, 0)` (higher sum, collapses party 2) vs.
     `courseB = (2, 1)` (lower sum, keeps both parties above 0). -/
 def courseA : TwoPartyProfile := ⟨4, 0⟩
 def courseB : TwoPartyProfile := ⟨2, 1⟩
@@ -511,9 +535,26 @@ theorem leximinBetter_pareto : StrictParetoMonotone LeximinBetter := by
     rw [← heq] at hpm
     exact Nat.lt_of_add_lt_add_left hpm
 
+/-- Constructive converse for `BothSupported`: `LeximinBetter` strictly prefers ANY
+    `BothSupported b` over ANY `¬ BothSupported a` (`profileMin a = 0 < profileMin b`). -/
+theorem leximinBetter_prefers_bothSupported (a b : TwoPartyProfile)
+    (hb : BothSupported b) (ha : ¬ BothSupported a) : LeximinBetter b a := by
+  have hminB : 0 < profileMin b := le_profileMin hb.1 hb.2
+  cases hf : a.first with
+  | zero =>
+    exact Or.inl (Nat.lt_of_le_of_lt (hf ▸ profileMin_le_left a) hminB)
+  | succ k =>
+    cases hs : a.second with
+    | zero =>
+      exact Or.inl (Nat.lt_of_le_of_lt (hs ▸ profileMin_le_right a) hminB)
+    | succ m =>
+      exfalso
+      exact ha ⟨hf.symm ▸ Nat.succ_pos k, hs.symm ▸ Nat.succ_pos m⟩
+
 /-- Even when both orders are strict partial orders (`StrictOrder`) satisfying strict Pareto
     monotonicity over every party, `UtilitarianBetter` and `LeximinBetter` strictly reverse on
-    `MixedCourses courseA courseB`. -/
+    `MixedCourses courseA courseB` (while `LeximinBetter` strictly prefers all `BothSupported` over
+    all `¬ BothSupported`). -/
 theorem mixed_aggregation_reversal_witness :
     MixedCourses courseA courseB ∧
       StrictOrder UtilitarianBetter ∧
@@ -522,17 +563,17 @@ theorem mixed_aggregation_reversal_witness :
       StrictParetoMonotone LeximinBetter ∧
       UtilitarianBetter courseA courseB ∧
       LeximinBetter courseB courseA ∧
-      (VetoFree courseB ∧ ¬ VetoFree courseA) := by
+      (BothSupported courseB ∧ ¬ BothSupported courseA) := by
   have hmixed : MixedCourses courseA courseB :=
     Or.inl ⟨Nat.lt_succ_of_le (Nat.le_succ 2), Nat.zero_lt_one⟩
   have hutil : UtilitarianBetter courseA courseB :=
     Nat.lt_succ_self 3
   have hlex : LeximinBetter courseB courseA :=
     Or.inl Nat.zero_lt_one
-  have hveto : VetoFree courseB ∧ ¬ VetoFree courseA :=
+  have hsupp : BothSupported courseB ∧ ¬ BothSupported courseA :=
     ⟨⟨Nat.zero_lt_succ 1, Nat.zero_lt_one⟩, fun ⟨_, h0⟩ => Nat.lt_irrefl 0 h0⟩
   exact ⟨hmixed, utilitarianBetter_strictOrder, leximinBetter_strictOrder,
-    utilitarianBetter_pareto, leximinBetter_pareto, hutil, hlex, hveto⟩
+    utilitarianBetter_pareto, leximinBetter_pareto, hutil, hlex, hsupp⟩
 
 /-- Neither direction (`courseA > courseB` nor `courseB > courseA`) is entailed by any satisfiable
     dynamics-only law together with `StrictOrder` and `StrictParetoMonotone`. -/
@@ -567,28 +608,32 @@ theorem aggregation_rule_not_entails_both {D : Type w} {law : D → Prop} {d : D
       (Target := fun ord => StrictOrder ord → StrictParetoMonotone ord → ord courseB courseA)
       (v := UtilitarianBetter) holds failsBA (fun d' ord h => entails d' ord h)
 
-/-- No satisfiable dynamics-only law together with `StrictOrder` and `StrictParetoMonotone`
-    entails preferring `VetoFree` courses over courses that destroy a party. -/
-theorem veto_free_preference_not_entails {D : Type w} {law : D → Prop} {d : D} (holds : law d) :
+/-- `BothSupported` preference is non-trivial: `LeximinBetter` satisfies `StrictOrder` and
+    `StrictParetoMonotone` and ALWAYS ranks `BothSupported` above `¬ BothSupported`, yet no
+    satisfiable dynamics-only law + `StrictOrder` + `StrictParetoMonotone` entails preferring
+    `BothSupported` (nor its opposite, since `LeximinBetter` refutes ordering `courseA > courseB`). -/
+theorem bothSupported_preference_not_entails {D : Type w} {law : D → Prop} {d : D} (holds : law d) :
+    (∀ a b, BothSupported b → ¬ BothSupported a → LeximinBetter b a) ∧
     ¬ (∀ d' (ord : TwoPartyProfile → TwoPartyProfile → Prop),
         law d' → StrictOrder ord → StrictParetoMonotone ord →
-        ∀ a b, VetoFree b → ¬ VetoFree a → ord b a) := by
+        ∀ a b, BothSupported b → ¬ BothSupported a → ord b a) := by
+  refine ⟨fun a b hb ha => leximinBetter_prefers_bothSupported a b hb ha, ?_⟩
   have ind : Independent (D := D) (V := TwoPartyProfile → TwoPartyProfile → Prop)
       (fun d' _ => law d') := independent_of_dynamics law
-  have failsVeto :
+  have failsSupp :
       ¬ (StrictOrder UtilitarianBetter → StrictParetoMonotone UtilitarianBetter →
-          ∀ a b, VetoFree b → ¬ VetoFree a → UtilitarianBetter b a) := by
+          ∀ a b, BothSupported b → ¬ BothSupported a → UtilitarianBetter b a) := by
     intro imp
-    have hVeto := mixed_aggregation_reversal_witness.2.2.2.2.2.2.2
+    have hSupp := mixed_aggregation_reversal_witness.2.2.2.2.2.2.2
     have hba := imp utilitarianBetter_strictOrder utilitarianBetter_pareto
-      courseA courseB hVeto.1 hVeto.2
+      courseA courseB hSupp.1 hSupp.2
     exact utilitarianBetter_strictOrder.1 courseB
       (utilitarianBetter_strictOrder.2 courseB courseA courseB hba (Nat.lt_succ_self 3))
   intro entails
   exact ind.cannot_entail
     (Target := fun ord => StrictOrder ord → StrictParetoMonotone ord →
-      ∀ a b, VetoFree b → ¬ VetoFree a → ord b a)
-    (v := UtilitarianBetter) holds failsVeto (fun d' ord h => entails d' ord h)
+      ∀ a b, BothSupported b → ¬ BothSupported a → ord b a)
+    (v := UtilitarianBetter) holds failsSupp (fun d' ord h => entails d' ord h)
 
 theorem aggregation_rule_not_entails {D : Type w} {law : D → Prop} {d : D} (holds : law d) :
     ¬ (∀ d' (ord : TwoPartyProfile → TwoPartyProfile → Prop),
@@ -617,16 +662,19 @@ def lotteryMax (a : TwoOutcomeLottery) : Nat :=
 def TwoOutcomeLottery.swap (a : TwoOutcomeLottery) : TwoOutcomeLottery :=
   ⟨a.second, a.first⟩
 
+/-- A lottery preference relation is genuinely label-permutation-invariant when swapping either
+    argument preserves preference. -/
+def SwapInvariant (pref : TwoOutcomeLottery → TwoOutcomeLottery → Prop) : Prop :=
+  ∀ a b, (pref a.swap b ↔ pref a b) ∧ (pref a b.swap ↔ pref a b)
+
 theorem lotteryMin_swap (a : TwoOutcomeLottery) : lotteryMin a.swap = lotteryMin a := by
   unfold lotteryMin TwoOutcomeLottery.swap
   cases Nat.decLe a.first a.second with
   | isTrue hle =>
     rw [if_pos hle]
     cases Nat.eq_or_lt_of_le hle with
-    | inl heq =>
-      rw [heq, if_pos (Nat.le_refl a.second)]
-    | inr hlt =>
-      rw [if_neg (Nat.not_le_of_gt hlt)]
+    | inl heq => rw [heq, if_pos (Nat.le_refl a.second)]
+    | inr hlt => rw [if_neg (Nat.not_le_of_gt hlt)]
   | isFalse hnot =>
     have hgt : a.second < a.first := Nat.gt_of_not_le hnot
     rw [if_neg hnot, if_pos (Nat.le_of_lt hgt)]
@@ -637,10 +685,8 @@ theorem lotteryMax_swap (a : TwoOutcomeLottery) : lotteryMax a.swap = lotteryMax
   | isTrue hle =>
     rw [if_pos hle]
     cases Nat.eq_or_lt_of_le hle with
-    | inl heq =>
-      rw [heq, if_pos (Nat.le_refl a.second)]
-    | inr hlt =>
-      rw [if_neg (Nat.not_le_of_gt hlt)]
+    | inl heq => rw [heq, if_pos (Nat.le_refl a.second)]
+    | inr hlt => rw [if_neg (Nat.not_le_of_gt hlt)]
   | isFalse hnot =>
     have hgt : a.second < a.first := Nat.gt_of_not_le hnot
     rw [if_neg hnot, if_pos (Nat.le_of_lt hgt)]
@@ -674,13 +720,34 @@ def StochasticDominanceMonotone (pref : TwoOutcomeLottery → TwoOutcomeLottery 
 def LexiFloorBetter (a b : TwoOutcomeLottery) : Prop :=
   lotteryMin b < lotteryMin a ∨ (lotteryMin b = lotteryMin a ∧ lotteryMax b < lotteryMax a)
 
+theorem expectedBetter_swapInvariant : SwapInvariant ExpectedBetter := by
+  intro a b
+  unfold ExpectedBetter
+  rw [lotteryMin_swap a, lotteryMax_swap a, lotteryMin_swap b, lotteryMax_swap b]
+  exact ⟨Iff.rfl, Iff.rfl⟩
+
+theorem floorBetter_swapInvariant : SwapInvariant FloorBetter := by
+  intro a b
+  unfold FloorBetter
+  rw [lotteryMin_swap a, lotteryMin_swap b]
+  exact ⟨Iff.rfl, Iff.rfl⟩
+
+theorem lexiFloorBetter_swapInvariant : SwapInvariant LexiFloorBetter := by
+  intro a b
+  unfold LexiFloorBetter
+  rw [lotteryMin_swap a, lotteryMax_swap a, lotteryMin_swap b, lotteryMax_swap b]
+  exact ⟨Iff.rfl, Iff.rfl⟩
+
 theorem lottery_swap_invariant (a b : TwoOutcomeLottery) :
     (ExpectedBetter a.swap b ↔ ExpectedBetter a b) ∧
+    (ExpectedBetter a b.swap ↔ ExpectedBetter a b) ∧
     (FloorBetter a.swap b ↔ FloorBetter a b) ∧
-    (LexiFloorBetter a.swap b ↔ LexiFloorBetter a b) := by
-  unfold ExpectedBetter FloorBetter LexiFloorBetter
-  rw [lotteryMin_swap, lotteryMax_swap]
-  exact ⟨Iff.rfl, Iff.rfl, Iff.rfl⟩
+    (FloorBetter a b.swap ↔ FloorBetter a b) ∧
+    (LexiFloorBetter a.swap b ↔ LexiFloorBetter a b) ∧
+    (LexiFloorBetter a b.swap ↔ LexiFloorBetter a b) :=
+  ⟨(expectedBetter_swapInvariant a b).1, (expectedBetter_swapInvariant a b).2,
+   (floorBetter_swapInvariant a b).1, (floorBetter_swapInvariant a b).2,
+   (lexiFloorBetter_swapInvariant a b).1, (lexiFloorBetter_swapInvariant a b).2⟩
 
 def riskyLottery : TwoOutcomeLottery := ⟨0, 10⟩
 def safeLottery : TwoOutcomeLottery := ⟨3, 3⟩
@@ -729,6 +796,8 @@ theorem lexiFloorBetter_stochasticMonotone : StochasticDominanceMonotone LexiFlo
 theorem stochastic_risk_attitude_reversal :
     StrictOrder ExpectedBetter ∧
       StrictOrder LexiFloorBetter ∧
+      SwapInvariant ExpectedBetter ∧
+      SwapInvariant LexiFloorBetter ∧
       StochasticDominanceMonotone ExpectedBetter ∧
       StochasticDominanceMonotone LexiFloorBetter ∧
       ExpectedBetter riskyLottery safeLottery ∧
@@ -741,6 +810,7 @@ theorem stochastic_risk_attitude_reversal :
   have hsMin : lotteryMin safeLottery = 3 := rfl
   have hsMax : lotteryMax safeLottery = 3 := rfl
   refine ⟨expectedBetter_strictOrder, lexiFloorBetter_strictOrder,
+    expectedBetter_swapInvariant, lexiFloorBetter_swapInvariant,
     expectedBetter_stochasticMonotone, lexiFloorBetter_stochasticMonotone,
     ?_, ?_, ?_, ?_, ?_⟩
   · show lotteryMin safeLottery + lotteryMax safeLottery <
@@ -761,46 +831,48 @@ theorem stochastic_risk_attitude_reversal :
     exact Nat.not_lt_of_ge (Nat.le_add_right 6 4)
 
 /-- **Both Directions of Stochastic Risk Non-Entailment:**
-    No satisfiable dynamics-only law together with `StrictOrder` and `StochasticDominanceMonotone`
-    entails EITHER the risk-neutral expected-value preference (`riskyLottery > safeLottery`) OR the
-    risk-averse floor preference (`safeLottery > riskyLottery`). -/
+    No satisfiable dynamics-only law together with `StrictOrder`, `SwapInvariant`, and
+    `StochasticDominanceMonotone` entails EITHER the risk-neutral expected preference
+    (`riskyLottery > safeLottery`) OR the risk-averse floor preference (`safeLottery > riskyLottery`). -/
 theorem risk_attitude_not_entails_both {D : Type w} {law : D → Prop} {d : D} (holds : law d) :
     ¬ (∀ d' (pref : TwoOutcomeLottery → TwoOutcomeLottery → Prop),
-        law d' → StrictOrder pref → StochasticDominanceMonotone pref →
+        law d' → StrictOrder pref → SwapInvariant pref → StochasticDominanceMonotone pref →
         pref riskyLottery safeLottery) ∧
     ¬ (∀ d' (pref : TwoOutcomeLottery → TwoOutcomeLottery → Prop),
-        law d' → StrictOrder pref → StochasticDominanceMonotone pref →
+        law d' → StrictOrder pref → SwapInvariant pref → StochasticDominanceMonotone pref →
         pref safeLottery riskyLottery) := by
   have ind : Independent (D := D) (V := TwoOutcomeLottery → TwoOutcomeLottery → Prop)
       (fun d' _ => law d') := independent_of_dynamics law
   have hRev := stochastic_risk_attitude_reversal
   refine ⟨?_, ?_⟩
   · have failsRisky : ¬ (StrictOrder LexiFloorBetter →
+        SwapInvariant LexiFloorBetter →
         StochasticDominanceMonotone LexiFloorBetter →
         LexiFloorBetter riskyLottery safeLottery) := by
       intro imp
-      have hbad := imp hRev.2.1 hRev.2.2.2.1
+      have hbad := imp hRev.2.1 hRev.2.2.2.1 hRev.2.2.2.2.2.1
       exact hRev.2.1.1 riskyLottery
-        (hRev.2.1.2 riskyLottery safeLottery riskyLottery hbad hRev.2.2.2.2.2.2.1)
+        (hRev.2.1.2 riskyLottery safeLottery riskyLottery hbad hRev.2.2.2.2.2.2.2.2.1)
     intro entails
     exact ind.cannot_entail
-      (Target := fun pref => StrictOrder pref → StochasticDominanceMonotone pref →
-        pref riskyLottery safeLottery)
+      (Target := fun pref => StrictOrder pref → SwapInvariant pref →
+        StochasticDominanceMonotone pref → pref riskyLottery safeLottery)
       (v := LexiFloorBetter) holds failsRisky (fun d' pref h => entails d' pref h)
   · have failsSafe : ¬ (StrictOrder ExpectedBetter →
+        SwapInvariant ExpectedBetter →
         StochasticDominanceMonotone ExpectedBetter →
         ExpectedBetter safeLottery riskyLottery) := by
       intro imp
-      exact hRev.2.2.2.2.2.2.2.2 (imp hRev.1 hRev.2.2.1)
+      exact hRev.2.2.2.2.2.2.2.2.2.2 (imp hRev.1 hRev.2.2.1 hRev.2.2.2.2.1)
     intro entails
     exact ind.cannot_entail
-      (Target := fun pref => StrictOrder pref → StochasticDominanceMonotone pref →
-        pref safeLottery riskyLottery)
+      (Target := fun pref => StrictOrder pref → SwapInvariant pref →
+        StochasticDominanceMonotone pref → pref safeLottery riskyLottery)
       (v := ExpectedBetter) holds failsSafe (fun d' pref h => entails d' pref h)
 
 theorem risk_attitude_not_entails {D : Type w} {law : D → Prop} {d : D} (holds : law d) :
     ¬ (∀ d' (pref : TwoOutcomeLottery → TwoOutcomeLottery → Prop),
-        law d' → StrictOrder pref → StochasticDominanceMonotone pref →
+        law d' → StrictOrder pref → SwapInvariant pref → StochasticDominanceMonotone pref →
         pref riskyLottery safeLottery) :=
   (risk_attitude_not_entails_both holds).1
 
@@ -827,12 +899,12 @@ def contextVars : TriangleContext → TriVar × TriVar
   | .c12 => (.v1, .v2)
   | .c20 => (.v2, .v0)
 
-/-- Context-specific local section validity on a valuation `assign : TriVar → Bool`:
-    the two variables visible in context `c` receive opposite boolean values. -/
+/-- Local pairwise anti-correlation condition in context `c` on a valuation `assign : TriVar → Bool`:
+    the two variables measured in context `c` take distinct boolean values. -/
 def LocalContextValid (c : TriangleContext) (assign : TriVar → Bool) : Prop :=
   assign (contextVars c).1 ≠ assign (contextVars c).2
 
-/-- A global non-contextual section `g : TriVar → Bool` validates every context simultaneously. -/
+/-- A global non-contextual assignment `g : TriVar → Bool` satisfies every context simultaneously. -/
 def GlobalSection (g : TriVar → Bool) : Prop :=
   ∀ c : TriangleContext, LocalContextValid c g
 
@@ -851,8 +923,8 @@ theorem triangle_each_context_has_local_section :
     refine ⟨fun x => match x with | .v0 => false | .v1 => false | .v2 => true, ?_⟩
     exact Bool.noConfusion
 
-/-- **Sheaf Obstruction:** No global context-free section `g : TriVar → Bool` validates all three
-    Specker triangle contexts simultaneously. -/
+/-- **Specker-Triangle Obstruction:** Each pairwise context has a local assignment, yet NO global
+    non-contextual boolean assignment `g : TriVar → Bool` satisfies all three contexts simultaneously. -/
 theorem triangle_no_global_section :
     ¬ ∃ g : TriVar → Bool, GlobalSection g := by
   intro ⟨g, hg⟩
@@ -969,18 +1041,21 @@ theorem coupled_orbit_invariant_beyond_obs {S₁ S₂ V Obs Act : Type}
   rw [hv]
   exact hAct _ _ _ hR
 
-/-- Countermodel showing `hObs` cannot be dropped from `coupled_orbit_invariant_beyond_obs`:
-    two coupled systems differing only in `obs` diverge in endogenous value `v_1` at `t = 1`. -/
+/-- Countermodel 4: `hObs` cannot be dropped from `coupled_orbit_invariant_beyond_obs`:
+    with explicit `R := (· = ·)`, `hAct`, `hUpd`, `hStep` (preserving `R`), and `R true true` all
+    hold, yet differing `obs` causes endogenous value `v_1` to diverge at `t = 1`. -/
 theorem hObs_necessary_countermodel :
     let sys₁ : CoupledValueSystem Bool Bool Bool Unit :=
       { obs := fun s => s, act := fun _ _ => (), update := fun _ o => o, step := fun s _ => s }
     let sys₂ : CoupledValueSystem Bool Bool Bool Unit :=
       { obs := fun s => !s, act := fun _ _ => (), update := fun _ o => o, step := fun s _ => s }
-    (∀ s₁ s₂ v, True → sys₁.act s₁ v = sys₂.act s₂ v) ∧
+    let R : Bool → Bool → Prop := fun s₁ s₂ => s₁ = s₂
+    (∀ s₁ s₂ v, R s₁ s₂ → sys₁.act s₁ v = sys₂.act s₂ v) ∧
       sys₁.update = sys₂.update ∧
-      (∀ s₁ s₂ : Bool, ∀ a : Unit, True → sys₁.step s₁ a = s₁ ∧ sys₂.step s₂ a = s₂) ∧
+      (∀ s₁ s₂ a, R s₁ s₂ → R (sys₁.step s₁ a) (sys₂.step s₂ a)) ∧
+      R true true ∧
       (coupledOrbit sys₁ true true 1).2 ≠ (coupledOrbit sys₂ true true 1).2 :=
-  ⟨fun _ _ _ _ => rfl, rfl, fun _ _ _ _ => ⟨rfl, rfl⟩, Bool.noConfusion⟩
+  ⟨fun _ _ _ _ => rfl, rfl, fun _ _ _ h => h, rfl, Bool.noConfusion⟩
 
 /-- Hidden latent branch distinguishing two observationally identical worlds where *neither* world
     is doomed: `worldA` preserves downstream iff action is `true`; `worldB` preserves downstream
@@ -1062,8 +1137,9 @@ theorem coupled_obs_only_cannot_save_both_worlds {V : Type} (v₀ : V)
       exact Nat.noConfusion (h0.symm.trans hA)
 
 /-- Concrete witness of a genuinely value-sensitive coupled policy (`act _ v := v`, `upd v _ := !v`)
-    whose action flips when endogenous value `v_t` updates, saving `worldA` (losing `worldB`) at `t = 1`
-    under `v₀ = true`, then flipping to `false` at `t = 1` and losing `worldA` at `t = 2`. -/
+    whose action flips when endogenous value `v_t` updates: starting at `v₀ = true` saves `worldA`
+    and drops `worldB` at `t = 1`, then `v_1 = false` drops `worldA` at `t = 2`, while starting at
+    `v₀ = false` saves `worldB` at `t = 1`. -/
 theorem value_sensitive_coupled_policy_witness :
     let policy : Nat → Bool → Bool := fun _ v => v
     let upd : Bool → Nat → Bool := fun v _ => !v
@@ -1078,61 +1154,65 @@ theorem value_sensitive_coupled_policy_witness :
       (coupledOrbit sys initB false 1).1.downstream = 1 :=
   ⟨rfl, rfl, rfl, rfl, rfl, rfl⟩
 
-/-- Refined coupled value system exposing `branch` in observations (`obs s := (s.upstream, s.branch)`). -/
-def refinedTwoWorldSystem :
-    CoupledValueSystem TwoWorldState Bool (Nat × WorldBranch) Bool where
+/-- Refined coupled value system exposing `branch` in observations (`obs s := (s.upstream, s.branch)`)
+    for arbitrary endogenous value space `V` and updater `upd`. -/
+def refinedTwoWorldSystem {V : Type} (upd : V → Nat × WorldBranch → V) :
+    CoupledValueSystem TwoWorldState V (Nat × WorldBranch) Bool where
   obs s := (s.upstream, s.branch)
   act s _ := branchNeedsAction s.branch
-  update _ o := branchNeedsAction o.2
+  update := upd
   step s a := ⟨s.upstream + 1, surviveStep s.branch a s.downstream, s.branch⟩
 
-/-- **Constructive Observational-Refinement Converse:** once `obs` is widened from `s.upstream`
-    to `(s.upstream, s.branch)`, `refinedTwoWorldSystem` preserves `downstream = 1` at EVERY step
-    `t : Nat` in BOTH `worldA` and `worldB`. -/
-theorem refined_obs_admits_coupled_protector (t : Nat) :
-    (coupledOrbit refinedTwoWorldSystem ⟨0, 1, .worldA⟩ true t).1.downstream = 1 ∧
-      (coupledOrbit refinedTwoWorldSystem ⟨0, 1, .worldA⟩ true t).1.branch = .worldA ∧
-      (coupledOrbit refinedTwoWorldSystem ⟨0, 1, .worldB⟩ false t).1.downstream = 1 ∧
-      (coupledOrbit refinedTwoWorldSystem ⟨0, 1, .worldB⟩ false t).1.branch = .worldB := by
+/-- **Constructive Observational-Refinement Converse (One Shared `v₀`):**
+    Once `obs` is widened from `s.upstream` to `(s.upstream, s.branch)`, for EVERY `(V, v₀, upd)`
+    with ONE shared initial `v₀` across BOTH branches (no initial-value leakage!),
+    `refinedTwoWorldSystem upd` preserves `downstream = 1` at EVERY step `t : Nat` in BOTH
+    `worldA` and `worldB`. -/
+theorem refined_obs_admits_coupled_protector {V : Type} (v₀ : V)
+    (upd : V → Nat × WorldBranch → V) (t : Nat) :
+    (coupledOrbit (refinedTwoWorldSystem upd) ⟨0, 1, .worldA⟩ v₀ t).1.downstream = 1 ∧
+      (coupledOrbit (refinedTwoWorldSystem upd) ⟨0, 1, .worldA⟩ v₀ t).1.branch = .worldA ∧
+      (coupledOrbit (refinedTwoWorldSystem upd) ⟨0, 1, .worldB⟩ v₀ t).1.downstream = 1 ∧
+      (coupledOrbit (refinedTwoWorldSystem upd) ⟨0, 1, .worldB⟩ v₀ t).1.branch = .worldB := by
   induction t with
   | zero => exact ⟨rfl, rfl, rfl, rfl⟩
   | succ k ih =>
     rcases ih with ⟨hAd, hAb, hBd, hBb⟩
     refine ⟨?_, ?_, ?_, ?_⟩
-    · change surviveStep (coupledOrbit refinedTwoWorldSystem ⟨0, 1, .worldA⟩ true k).1.branch
-        (branchNeedsAction (coupledOrbit refinedTwoWorldSystem ⟨0, 1, .worldA⟩ true k).1.branch)
-        (coupledOrbit refinedTwoWorldSystem ⟨0, 1, .worldA⟩ true k).1.downstream = 1
+    · change surviveStep (coupledOrbit (refinedTwoWorldSystem upd) ⟨0, 1, .worldA⟩ v₀ k).1.branch
+        (branchNeedsAction (coupledOrbit (refinedTwoWorldSystem upd) ⟨0, 1, .worldA⟩ v₀ k).1.branch)
+        (coupledOrbit (refinedTwoWorldSystem upd) ⟨0, 1, .worldA⟩ v₀ k).1.downstream = 1
       rw [hAb, hAd]
       rfl
-    · change (coupledOrbit refinedTwoWorldSystem ⟨0, 1, .worldA⟩ true k).1.branch = .worldA
+    · change (coupledOrbit (refinedTwoWorldSystem upd) ⟨0, 1, .worldA⟩ v₀ k).1.branch = .worldA
       exact hAb
-    · change surviveStep (coupledOrbit refinedTwoWorldSystem ⟨0, 1, .worldB⟩ false k).1.branch
-        (branchNeedsAction (coupledOrbit refinedTwoWorldSystem ⟨0, 1, .worldB⟩ false k).1.branch)
-        (coupledOrbit refinedTwoWorldSystem ⟨0, 1, .worldB⟩ false k).1.downstream = 1
+    · change surviveStep (coupledOrbit (refinedTwoWorldSystem upd) ⟨0, 1, .worldB⟩ v₀ k).1.branch
+        (branchNeedsAction (coupledOrbit (refinedTwoWorldSystem upd) ⟨0, 1, .worldB⟩ v₀ k).1.branch)
+        (coupledOrbit (refinedTwoWorldSystem upd) ⟨0, 1, .worldB⟩ v₀ k).1.downstream = 1
       rw [hBb, hBd]
       rfl
-    · change (coupledOrbit refinedTwoWorldSystem ⟨0, 1, .worldB⟩ false k).1.branch = .worldB
+    · change (coupledOrbit (refinedTwoWorldSystem upd) ⟨0, 1, .worldB⟩ v₀ k).1.branch = .worldB
       exact hBb
 
-/-- Population-level scope selection model comparing narrow extraction against wide care with
-    optional mediated return. -/
-structure PopulationScopeModel where
-  yieldBase : Nat
-  careOutlay : Nat
-  mediatedReturn : Nat
-  outlay_le_base : careOutlay ≤ yieldBase
+/-- Scope selection model comparing narrow extraction against wide continuation with optional
+    feedback support (named strictly without financial vocabulary). -/
+structure ScopeContinuationModel where
+  baseContinuation : Nat
+  downstreamSupport : Nat
+  feedbackSupport : Nat
+  support_le_base : downstreamSupport ≤ baseContinuation
 
-def PopulationScopeModel.narrowYield (m : PopulationScopeModel) : Nat :=
-  m.yieldBase
+def ScopeContinuationModel.narrowContinuation (m : ScopeContinuationModel) : Nat :=
+  m.baseContinuation
 
-def PopulationScopeModel.wideYield (m : PopulationScopeModel) : Nat :=
-  m.yieldBase - m.careOutlay + m.mediatedReturn
+def ScopeContinuationModel.wideContinuation (m : ScopeContinuationModel) : Nat :=
+  m.baseContinuation - m.downstreamSupport + m.feedbackSupport
 
-theorem PopulationScopeModel.narrowYield_eq (m : PopulationScopeModel) :
-    m.narrowYield = (m.yieldBase - m.careOutlay) + m.careOutlay := by
-  unfold PopulationScopeModel.narrowYield
+theorem ScopeContinuationModel.narrowContinuation_eq (m : ScopeContinuationModel) :
+    m.narrowContinuation = (m.baseContinuation - m.downstreamSupport) + m.downstreamSupport := by
+  unfold ScopeContinuationModel.narrowContinuation
   rw [Nat.add_comm]
-  exact (add_sub_of_le m.outlay_le_base).symm
+  exact (add_sub_of_le m.support_le_base).symm
 
 theorem nat_lt_of_add_lt_left : ∀ {a b c : Nat}, a + b < a + c → b < c
   | 0, _, _, h => by
@@ -1150,72 +1230,79 @@ theorem nat_eq_of_add_eq_left : ∀ {a b c : Nat}, a + b = a + c → b = c
     rw [Nat.succ_add, Nat.succ_add] at h
     exact nat_eq_of_add_eq_left (Nat.succ.inj h)
 
-/-- **Population Scope Yield Trichotomy:** exact `<` / `=` / `>` threshold between `careOutlay`
-    and `mediatedReturn`. -/
-theorem PopulationScopeModel.yield_trichotomy (m : PopulationScopeModel) :
-    (m.wideYield < m.narrowYield ↔ m.mediatedReturn < m.careOutlay) ∧
-      (m.wideYield = m.narrowYield ↔ m.mediatedReturn = m.careOutlay) ∧
-      (m.narrowYield < m.wideYield ↔ m.careOutlay < m.mediatedReturn) := by
-  have hn := m.narrowYield_eq
+/-- **Scope Continuation Trichotomy:** exact `<` / `=` / `>` threshold between
+    `downstreamSupport` and `feedbackSupport`. -/
+theorem ScopeContinuationModel.continuation_trichotomy (m : ScopeContinuationModel) :
+    (m.wideContinuation < m.narrowContinuation ↔ m.feedbackSupport < m.downstreamSupport) ∧
+      (m.wideContinuation = m.narrowContinuation ↔ m.feedbackSupport = m.downstreamSupport) ∧
+      (m.narrowContinuation < m.wideContinuation ↔ m.downstreamSupport < m.feedbackSupport) := by
+  have hn := m.narrowContinuation_eq
   refine ⟨⟨fun h => ?_, fun h => ?_⟩, ⟨fun h => ?_, fun h => ?_⟩, ⟨fun h => ?_, fun h => ?_⟩⟩
   · exact nat_lt_of_add_lt_left (Nat.lt_of_lt_of_le h (Nat.le_of_eq hn))
-  · exact Nat.lt_of_lt_of_le (Nat.add_lt_add_left h (m.yieldBase - m.careOutlay))
+  · exact Nat.lt_of_lt_of_le (Nat.add_lt_add_left h (m.baseContinuation - m.downstreamSupport))
       (Nat.le_of_eq hn.symm)
   · exact nat_eq_of_add_eq_left (h.trans hn)
-  · exact ((congrArg (fun x => (m.yieldBase - m.careOutlay) + x) h).trans hn.symm)
+  · exact ((congrArg (fun x => (m.baseContinuation - m.downstreamSupport) + x) h).trans hn.symm)
   · exact nat_lt_of_add_lt_left (Nat.lt_of_le_of_lt (Nat.le_of_eq hn.symm) h)
-  · exact Nat.lt_of_le_of_lt (Nat.le_of_eq hn) (Nat.add_lt_add_left h (m.yieldBase - m.careOutlay))
+  · exact Nat.lt_of_le_of_lt (Nat.le_of_eq hn)
+      (Nat.add_lt_add_left h (m.baseContinuation - m.downstreamSupport))
 
-/-- **Selection Against Unreturned Care Outlay:** when wide care incurs a positive outlay
-    (`0 < m.careOutlay`) and receives zero mediated return (`m.mediatedReturn = 0`), wide scope
-    earns strictly lower yield than narrow scope. -/
-theorem unreturned_outlay_selected_out (m : PopulationScopeModel)
-    (hOutlay : 0 < m.careOutlay) (hNoRet : m.mediatedReturn = 0) :
-    m.wideYield < m.narrowYield :=
-  m.yield_trichotomy.1.mpr (hNoRet.symm ▸ hOutlay)
+/-- **Selection Against Unreturned Support:** when wide scope incurs positive `downstreamSupport`
+    with zero `feedbackSupport`, its continuation falls strictly below narrow continuation. -/
+theorem unbacked_support_below_narrow (m : ScopeContinuationModel)
+    (hSupp : 0 < m.downstreamSupport) (hNoFb : m.feedbackSupport = 0) :
+    m.wideContinuation < m.narrowContinuation :=
+  m.continuation_trichotomy.1.mpr (hNoFb.symm ▸ hSupp)
 
-/-- Countermodel showing `0 < m.careOutlay` cannot be dropped from `unreturned_outlay_selected_out`. -/
-theorem outlay_pos_necessary_countermodel :
-    let m : PopulationScopeModel := ⟨1, 0, 0, Nat.zero_le 1⟩
-    0 ≤ m.careOutlay ∧ m.mediatedReturn = 0 ∧ ¬ (m.wideYield < m.narrowYield) :=
+/-- Countermodel 5: `0 < m.downstreamSupport` cannot be dropped from `unbacked_support_below_narrow`. -/
+theorem support_pos_necessary_countermodel :
+    let m : ScopeContinuationModel := ⟨1, 0, 0, Nat.zero_le 1⟩
+    0 ≤ m.downstreamSupport ∧ m.feedbackSupport = 0 ∧
+      ¬ (m.wideContinuation < m.narrowContinuation) :=
   ⟨Nat.zero_le 0, rfl, Nat.lt_irrefl 1⟩
 
-/-- **Constructive Stabilization Converse:** when institutional or relational coupling returns
-    more to the wide actor than its care outlay (`m.careOutlay < m.mediatedReturn`), wide scope
-    achieves strictly higher yield than narrow scope. -/
-theorem mediated_return_stabilizes_wide (m : PopulationScopeModel)
-    (hRet : m.careOutlay < m.mediatedReturn) :
-    m.narrowYield < m.wideYield :=
-  m.yield_trichotomy.2.2.mpr hRet
+/-- **Constructive Stabilization Converse:** when relational coupling returns `feedbackSupport`
+    strictly exceeding `downstreamSupport`, wide scope exceeds narrow continuation. -/
+theorem feedback_support_exceeds_narrow (m : ScopeContinuationModel)
+    (hFb : m.downstreamSupport < m.feedbackSupport) :
+    m.narrowContinuation < m.wideContinuation :=
+  m.continuation_trichotomy.2.2.mpr hFb
 
-/-- Cumulative surplus over `t` discrete selection rounds (`t * perStep`). -/
-def cumYield (perStep : Nat) : Nat → Nat
+/-- Repeated stationary continuation over `t` rounds (`t * perStep`). -/
+def cumContinuation (perStep : Nat) : Nat → Nat
   | 0 => 0
-  | t + 1 => cumYield perStep t + perStep
+  | t + 1 => cumContinuation perStep t + perStep
 
-/-- **Multi-Step Dynamic Scope Divergence Orbit:** over `t` repeated selection rounds, any
-    threshold mismatch compounds linearly (`≥ t` cumulative gap). -/
-theorem population_scope_gap_grows (m : PopulationScopeModel) :
-    (m.mediatedReturn < m.careOutlay →
-      ∀ t : Nat, cumYield m.wideYield t + t ≤ cumYield m.narrowYield t) ∧
-    (m.careOutlay < m.mediatedReturn →
-      ∀ t : Nat, cumYield m.narrowYield t + t ≤ cumYield m.wideYield t) := by
+/-- **Repeated Round Continuation Gap Growth:** under stationary repeated rounds `t`, any
+    threshold mismatch compounds at least linearly (`≥ t`). -/
+theorem scope_continuation_gap_grows (m : ScopeContinuationModel) :
+    (m.feedbackSupport < m.downstreamSupport →
+      ∀ t : Nat, cumContinuation m.wideContinuation t + t ≤
+        cumContinuation m.narrowContinuation t) ∧
+    (m.downstreamSupport < m.feedbackSupport →
+      ∀ t : Nat, cumContinuation m.narrowContinuation t + t ≤
+        cumContinuation m.wideContinuation t) := by
   refine ⟨fun hlt t => ?_, fun hlt t => ?_⟩
-  · have hStep : m.wideYield + 1 ≤ m.narrowYield := m.yield_trichotomy.1.mpr hlt
+  · have hStep : m.wideContinuation + 1 ≤ m.narrowContinuation := m.continuation_trichotomy.1.mpr hlt
     induction t with
     | zero => exact Nat.le_refl 0
     | succ k ih =>
-      show (cumYield m.wideYield k + m.wideYield) + (k + 1) ≤ cumYield m.narrowYield k + m.narrowYield
-      rw [Nat.add_assoc, ← Nat.add_assoc m.wideYield k 1, Nat.add_comm m.wideYield k,
-        Nat.add_assoc k m.wideYield 1, ← Nat.add_assoc (cumYield m.wideYield k) k]
+      show (cumContinuation m.wideContinuation k + m.wideContinuation) + (k + 1) ≤
+        cumContinuation m.narrowContinuation k + m.narrowContinuation
+      rw [Nat.add_assoc, ← Nat.add_assoc m.wideContinuation k 1,
+        Nat.add_comm m.wideContinuation k, Nat.add_assoc k m.wideContinuation 1,
+        ← Nat.add_assoc (cumContinuation m.wideContinuation k) k]
       exact Nat.add_le_add ih hStep
-  · have hStep : m.narrowYield + 1 ≤ m.wideYield := m.yield_trichotomy.2.2.mpr hlt
+  · have hStep : m.narrowContinuation + 1 ≤ m.wideContinuation :=
+      m.continuation_trichotomy.2.2.mpr hlt
     induction t with
     | zero => exact Nat.le_refl 0
     | succ k ih =>
-      show (cumYield m.narrowYield k + m.narrowYield) + (k + 1) ≤ cumYield m.wideYield k + m.wideYield
-      rw [Nat.add_assoc, ← Nat.add_assoc m.narrowYield k 1, Nat.add_comm m.narrowYield k,
-        Nat.add_assoc k m.narrowYield 1, ← Nat.add_assoc (cumYield m.narrowYield k) k]
+      show (cumContinuation m.narrowContinuation k + m.narrowContinuation) + (k + 1) ≤
+        cumContinuation m.wideContinuation k + m.wideContinuation
+      rw [Nat.add_assoc, ← Nat.add_assoc m.narrowContinuation k 1,
+        Nat.add_comm m.narrowContinuation k, Nat.add_assoc k m.narrowContinuation 1,
+        ← Nat.add_assoc (cumContinuation m.narrowContinuation k) k]
       exact Nat.add_le_add ih hStep
 
 /-- **Endogenous Revision Lock:** any narrow-value region `Narrow` disjoint from `Wide` and closed
@@ -1237,7 +1324,7 @@ theorem endogenous_revision_lock {S V Obs Act : Type}
 
 end EndogenousValues
 
-/-! ## Section 4: The Six-Rung Constructive Scope Poset (`ScopeLadder`, Width 2) -/
+/-! ## Section 4: Six-Rung Constructive Scope Preorder (`ScopeLadder`) -/
 
 section ScopeLadder
 
@@ -1264,8 +1351,8 @@ def rungHorizon {Pos : Type u} {F : Type v} (rel_return : F → F → Prop) (cen
     (T : Nat) : Pos → Nat → F → Prop :=
   fun p t f => ReachesAlong rel_return (center p) f ∨ t ≤ T
 
-/-- Rung 4: Affected-party veto scope (sustaining closure OR causally affected `affected p t f`). -/
-def rungAffectedVeto {Pos : Type u} {F : Type v} (rel_return : F → F → Prop) (center : Pos → F)
+/-- Rung 4: Affected-party scope (sustaining closure OR affected predicate `affected p t f`). -/
+def rungAffected {Pos : Type u} {F : Type v} (rel_return : F → F → Prop) (center : Pos → F)
     (affected : Pos → Nat → F → Prop) : Pos → Nat → F → Prop :=
   fun p t f => ReachesAlong rel_return (center p) f ∨ affected p t f
 
@@ -1273,7 +1360,8 @@ def rungAffectedVeto {Pos : Type u} {F : Type v} (rel_return : F → F → Prop)
 def rungUnrestricted {Pos : Type u} {F : Type v} : Pos → Nat → F → Prop :=
   fun _ _ _ => True
 
-/-- Pointwise containment order on significance predicates. -/
+/-- Pointwise containment preorder on significance predicates (modulo extensional equivalence, a
+    poset on concrete witnesses). -/
 def ScopeLe {Pos : Type u} {F : Type v} (s₁ s₂ : Pos → Nat → F → Prop) : Prop :=
   ∀ p t f, s₁ p t f → s₂ p t f
 
@@ -1298,12 +1386,12 @@ theorem rung2_le_rung3 {Pos : Type u} {F : Type v} (rel_return : F → F → Pro
 
 theorem rung2_le_rung4 {Pos : Type u} {F : Type v} (rel_return : F → F → Prop) (center : Pos → F)
     (affected : Pos → Nat → F → Prop) :
-    ScopeLe (rungSustaining rel_return center) (rungAffectedVeto rel_return center affected) :=
+    ScopeLe (rungSustaining rel_return center) (rungAffected rel_return center affected) :=
   fun _ _ _ h => Or.inl h
 
 theorem rung4_le_rung5 {Pos : Type u} {F : Type v} (rel_return : F → F → Prop) (center : Pos → F)
     (affected : Pos → Nat → F → Prop) :
-    ScopeLe (rungAffectedVeto rel_return center affected) rungUnrestricted :=
+    ScopeLe (rungAffected rel_return center affected) rungUnrestricted :=
   fun _ _ _ _ => trivial
 
 theorem rung3_le_rung5 {Pos : Type u} {F : Type v} (rel_return : F → F → Prop) (center : Pos → F)
@@ -1311,16 +1399,16 @@ theorem rung3_le_rung5 {Pos : Type u} {F : Type v} (rel_return : F → F → Pro
     ScopeLe (rungHorizon rel_return center T) rungUnrestricted :=
   fun _ _ _ _ => trivial
 
-/-- **Constructive Sweet-Spot Theorem:** `rungAffectedVeto` counts every formation causally
-    affected at any step (including arbitrarily late one-way downstream dependents), yet whenever
+/-- **Non-Trivial Intermediate Rung Theorem:** `rungAffected` counts every formation flagged by
+    `affected` at any step (including arbitrarily late one-way downstream dependents), yet whenever
     some disconnected bystander exists (`∃ p t f, ¬ ReachesAlong ... ∧ ¬ affected p t f`),
-    `rungAffectedVeto` is strictly weaker than `rungUnrestricted`. -/
-theorem affectedVeto_strictly_weaker_yet_blocks_one_way_harm
+    `rungAffected` stays strictly weaker than `rungUnrestricted`. -/
+theorem affected_strictly_weaker_yet_counts_every_dependent
     {Pos : Type u} {F : Type v} (rel_return : F → F → Prop) (center : Pos → F)
     (affected : Pos → Nat → F → Prop)
     (hBystander : ∃ p t f, ¬ ReachesAlong rel_return (center p) f ∧ ¬ affected p t f) :
-    ScopeLt (rungAffectedVeto rel_return center affected) rungUnrestricted ∧
-      (∀ p t f, affected p t f → rungAffectedVeto rel_return center affected p t f) := by
+    ScopeLt (rungAffected rel_return center affected) rungUnrestricted ∧
+      (∀ p t f, affected p t f → rungAffected rel_return center affected p t f) := by
   refine ⟨⟨rung4_le_rung5 rel_return center affected, ?_⟩, fun p t f ha => Or.inr ha⟩
   rcases hBystander with ⟨p, t, f, hNotReach, hNotAff⟩
   refine ⟨p, t, f, trivial, fun h => ?_⟩
@@ -1328,9 +1416,8 @@ theorem affectedVeto_strictly_weaker_yet_blocks_one_way_harm
   | inl hr => exact hNotReach hr
   | inr ha => exact hNotAff ha
 
-/-- Four-formation witness establishing strict separation of ALL 6 rungs in the scope poset AND
-    exact incomparability (width 2) between fixed-horizon `rungHorizon` and causal-reach
-    `rungAffectedVeto`. -/
+/-- Four-formation witness establishing strict separation of ALL 6 rungs and width-2 incomparability
+    between fixed-horizon `rungHorizon` and affected-scope `rungAffected` on these witnesses. -/
 inductive LadderFormation where
   | actor
   | sustainer
@@ -1356,21 +1443,21 @@ theorem reaches_ladder_iff {f : LadderFormation} :
     | .inl ha => ha.symm ▸ ReachesAlong.refl LadderFormation.actor
     | .inr hs => hs.symm ▸ ReachesAlong.step (ReachesAlong.refl LadderFormation.actor) ⟨rfl, rfl⟩⟩
 
-/-- Strict separation of all 6 scope rungs in the width-2 poset on `LadderFormation`:
+/-- Strict separation of all 6 scope rungs on `LadderFormation`:
     `rung0 < rung1 < rung2 < rung3 < rung5`, `rung2 < rung4 < rung5`, and `rung3` vs `rung4` are
-    strictly incomparable (`rungHorizon` counts early bystander at `t = 0` missed by `rungAffectedVeto`;
-    `rungAffectedVeto` counts late one-way downstream at `t = 2` missed by `rungHorizon 1`). -/
+    incomparable (`rungHorizon` counts early bystander at `t = 0` missed by `rungAffected`;
+    `rungAffected` counts late one-way downstream at `t = 2` missed by `rungHorizon 1`). -/
 theorem scope_ladder_strict_separations :
     ScopeLt (rungEmpty (Pos := Unit) (F := LadderFormation)) (rungSelf ladderCenter) ∧
       ScopeLt (rungSelf ladderCenter) (rungSustaining ladderRel ladderCenter) ∧
       ScopeLt (rungSustaining ladderRel ladderCenter) (rungHorizon ladderRel ladderCenter 1) ∧
       ScopeLt (rungSustaining ladderRel ladderCenter)
-        (rungAffectedVeto ladderRel ladderCenter ladderAffected) ∧
+        (rungAffected ladderRel ladderCenter ladderAffected) ∧
       ScopeLt (rungHorizon ladderRel ladderCenter 1) rungUnrestricted ∧
-      ScopeLt (rungAffectedVeto ladderRel ladderCenter ladderAffected) rungUnrestricted ∧
+      ScopeLt (rungAffected ladderRel ladderCenter ladderAffected) rungUnrestricted ∧
       (¬ ScopeLe (rungHorizon ladderRel ladderCenter 1)
-          (rungAffectedVeto ladderRel ladderCenter ladderAffected)) ∧
-      (¬ ScopeLe (rungAffectedVeto ladderRel ladderCenter ladderAffected)
+          (rungAffected ladderRel ladderCenter ladderAffected)) ∧
+      (¬ ScopeLe (rungAffected ladderRel ladderCenter ladderAffected)
           (rungHorizon ladderRel ladderCenter 1)) := by
   have hNotDown : ¬ ReachesAlong ladderRel .actor .downstream := by
     intro h

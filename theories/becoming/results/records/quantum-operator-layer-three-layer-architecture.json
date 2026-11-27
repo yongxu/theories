@@ -359,22 +359,22 @@
       "declarations": []
     },
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/quantum-operator-layer-checks/20261127T100452.173487Z/verification.json",
-      "role": "receipt",
-      "sha256": "a078dc403ef840ae49446895c85bbe876e5149e14e2b46eb8530dff9664f8294",
-      "declarations": []
-    },
-    {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/quantum-operator-layer-checks/20261127T122805.040994Z/verification.json",
       "role": "receipt",
       "sha256": "6a7ac2b80fd29b2e49170c5cbf536bbe1b2d111f35bf0a736b022d9d77cfb111",
+      "declarations": []
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/quantum-operator-layer-checks/20261127T133615.276729Z/verification.json",
+      "role": "receipt",
+      "sha256": "b48656509bdbdf417c6911493e691be4c807c5e403f1804bdcc70aa71a7e9ee3",
       "declarations": []
     }
   ],
   "proof_bindings": [
     {
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/quantum-operator-layer-checks/20261127T122805.040994Z/verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/quantum-operator-layer-checks/20261127T133615.276729Z/verification.json",
       "sha256_pointer": "/source_sha256/QuantumOperatorLayer",
       "success_pointer": "/status",
       "success_value": "passed"

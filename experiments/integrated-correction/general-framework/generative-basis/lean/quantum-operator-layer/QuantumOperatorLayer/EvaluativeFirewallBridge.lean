@@ -10,40 +10,49 @@ AI-written (27 November 2026). Joins Layer 1 (`Becoming.EvaluativeIndependence`)
 Layer 2 (`ObservationalFidelity` and `ℝ`-valued discounting/risk rules), and Layer 3
 (`QuantumOperatorLayer.BellBlindness` and `QuantumOperatorLayer.IncompatibleObservables`):
 
-1. **Arbitrary-Factor Real Geometric Myopia (`RealPositiveWeight`, `RealWindowDominated`):**
+1. **Real Geometric Myopia & L1 vs. L2 Periodic Table Contrast (`RealPositiveWeight`, `RealWindowDominated`):**
    - `real_geometric_positive_yet_arbitrarily_myopic`: for ANY multiplier `K > 0`, geometric weights
-     `w t := (1 / (K + 2)) ^ t` are strictly positive on `ℝ` for every `t : Nat`, yet weight `1` at
-     `t = 0` strictly outweighs `K * ∑_{k = 0}^{N - 1} w (k + 1)` for every finite window `N`.
-   - `real_exponential_discounting_positive_yet_myopic`: `K = 1` specialization at rate `1 / 2`
-     from `t = 2` onward (`∑ k < N, (1 / 2) ^ (k + 2) < 1 / 2`).
-2. **Real Stochastic Risk Reversal & Zero-TV Coupled Blindness (`finDistExpected`, `finDistFloor`):**
-   - `real_stochastic_expected_vs_floor_reversal`: bridges `ObservationalFidelity.fairBool` directly onto
-     permutation-invariant `TwoOutcomeLottery`, proves `5` vs `3` real expectations and `0 < 3` floors,
-     and establishes BOTH non-entailment directions (`risk_attitude_not_entails_both`) even under
-     `StrictOrder` and `StochasticDominanceMonotone`.
+     `w t := (1 / (K + 2)) ^ t` satisfy `RealPositiveWeight` on `ℝ` and `RealWindowDominated w 0 N K`
+     for EVERY finite window length `N`.
+   - `real_exponential_discounting_positive_yet_myopic`: separate rate-`1 / 2` geometric witness from
+     `t = 2` onward (`T = 1`, `K = 1`) proving both `RealWindowDominated ... 1 N 1` and the exact
+     `∑ k < N, (1 / 2) ^ (k + 2) < 1 / 2` tail bound.
+   - `real_myopia_not_entails` & `l1_nat_vs_l2_real_myopia_separation`: machine-checked Periodic
+     Table contrast between `L1` (`Nat`, where no single positive weighting dominates all `N`) and
+     `L2` (`ℝ`, where a single positive geometric weighting dominates all `N` for any `K > 0`), plus
+     non-entailment of uniform non-myopia from satisfiable dynamics laws.
+2. **Real Fair-Coin Stochastic Risk Reversal & Zero-TV Coupled Blindness (`fairLotteryExpected`, `fairLotteryFloor`):**
+   - `fairLotteryExpected_lt_iff_expectedBetter`: bridges `ObservationalFidelity.fairBool` expectation
+     directly onto `Becoming.EvaluativeIndependence.ExpectedBetter` (`<` iff `<`).
+   - `real_stochastic_expected_vs_floor_reversal`: computes `5` vs `3` real expectations and `0 < 3`
+     floors on `riskyLottery` vs `safeLottery` and establishes BOTH non-entailment directions under
+     `StrictOrder`, `SwapInvariant`, and `StochasticDominanceMonotone`.
    - `classical_zero_tv_coupled_value_blind`: instantiates `CoupledValueSystem` on `C2FinState` with
-     macro projection `obs := c2FinProj`, proving `tvDist = 0` and `FiberViabilitySplit c2FinProj c2FinViable`
-     coexist with identical endogenous value/action trajectories from `c2FinInPhase` and `c2FinAntiPhase`.
+     `obs := c2FinProj`, proving `tvDist = 0` and `FiberViabilitySplit` coexist with identical
+     coupled value/action trajectories from `c2FinInPhase` and `c2FinAntiPhase`.
 3. **Quantum Local-Marginal Coupled Blindness (`quantum_local_marginal_coupled_value_blind`):**
    - Instantiates `CoupledValueSystem` on `DensityState (Fin 2 × Fin 2)` with `obs ρ := partialTraceB ρ.mat`,
-     proving trajectory blindness and `quantum_local_marginal_cannot_split_bell_action` (impossible to
-     emit opposite `Bool` actions on `bellPhiPlus` vs `bellPhiMinus` at any step `t`) despite
+     proving trajectory blindness and `quantum_local_marginal_cannot_split_bell_action` despite
      `traceDist bellPhiPlus bellPhiMinus = 1` and `(bellPhiPlus.mat * bellPhiMinus.mat).trace = 0`.
-4. **Genuine Quantum POVM-to-Firewall Join (`quantum_incompatible_povm_and_evaluative_firewall`):**
-   - Joins `pauli_xz_no_joint_povm` directly with `Independent.entails_iff_universal` and
-     `Independent.cannot_entail` instantiated on physical qubit density states (`DensityState (Fin 2)`)
-     and quantum context-indexed valuations (`Bool → DensityState (Fin 2) → Prop`), showing no global
-     joint-POVM outcome distribution exists AND physical density constraints leave quantum evaluative
-     valuations unentailed.
-5. **Complete Cross-Layer Synthesis (`three_layer_evaluative_independence_synthesis`):**
-   - Unites every theorem advertised above across `L1`, `L2`, and `L3`.
+4. **Quantum Incompatible-POVM & Qubit Parameter-Independence Dual Wall (`quantum_incompatible_povm_and_evaluative_firewall`):**
+   - For ANY qubit law `law : DensityState (Fin 2) → Prop` holding at some state `ρ₀` (`holds : law ρ₀`):
+     1) **Non-commuting measurement obstruction (`pauli_xz_no_joint_povm`):** `law` cannot entail
+        the existence of a single joint PSD POVM `G : Bool × Bool → Matrix (Fin 2) (Fin 2) ℂ`
+        recovering the Pauli-`Z` (`projZ0`, `projZ1`) and Pauli-`X` (`projXPlus`, `projXMinus`)
+        projector marginals;
+     2) **Qubit parameter-independence firewall (`Independent`):** `law` entails any target over
+        quantum context-indexed valuations `qsig : Bool → DensityState (Fin 2) → Prop` iff `Target`
+        holds universally, and leaves unrestricted quantum continuation unentailed (proved at `holds`);
+     3) **Finite CSP contrast:** `TriangleContext` local pairwise assignments vs. no global assignment.
+5. **Exact Cross-Layer Synthesis (`three_layer_evaluative_independence_synthesis`):**
+   - 1-to-1 synthesis matching every stated conjunct across `L1`, `L2`, and `L3`.
 -/
 
 namespace QuantumOperatorLayer
 
 open scoped BigOperators
 
-/-! ## Section 1: Layer 2 Real Geometric Myopia, Risk-Attitude Reversal, & Zero-TV Coupled Blindness -/
+/-! ## Section 1: Layer 2 Real Geometric Myopia, L1/L2 Contrast, Risk Reversal, & Zero-TV Blindness -/
 
 /-- Every discrete time step carries strictly positive real weight. -/
 def RealPositiveWeight (w : Nat → ℝ) : Prop :=
@@ -52,6 +61,10 @@ def RealPositiveWeight (w : Nat → ℝ) : Prop :=
 /-- Step `0` outweighs `K` times the `N`-step future window starting at `T + 1`. -/
 def RealWindowDominated (w : Nat → ℝ) (T N : Nat) (K : ℝ) : Prop :=
   K * (∑ k ∈ Finset.range N, w (T + 1 + k)) < w 0
+
+/-- Non-window-myopic condition over real-valued weightings. -/
+def RealNonWindowMyopic (w : Nat → ℝ) (T N : Nat) (K : ℝ) : Prop :=
+  ¬ RealWindowDominated w T N K
 
 /-- Exact finite geometric sum formula for `(1 / (K + 2)) ^ (k + 1)`. -/
 theorem geometric_tail_bound_of_pos (K : ℝ) (hK : 0 < K) (N : Nat) :
@@ -79,8 +92,8 @@ theorem geometric_tail_bound_of_pos (K : ℝ) (hK : 0 < K) (N : Nat) :
 
 /-- **Arbitrary-Factor Real Geometric Myopia (`L2`):**
     For ANY real multiplier `K > 0`, geometric discounting at rate `r = 1 / (K + 2)` assigns
-    strictly positive real weight `r ^ t > 0` at EVERY `t : Nat`, yet for every finite future window
-    length `N`, `K * ∑_{k = 0}^{N - 1} w (1 + k) < w 0 = 1`. -/
+    strictly positive real weight `r ^ t > 0` at EVERY `t : Nat`, yet ONE single weighting satisfies
+    `RealWindowDominated w 0 N K` for EVERY finite future window length `N`. -/
 theorem real_geometric_positive_yet_arbitrarily_myopic (K : ℝ) (hK : 0 < K) :
     let w : Nat → ℝ := fun t => (1 / (K + 2)) ^ t
     RealPositiveWeight w ∧ ∀ N : Nat, RealWindowDominated w 0 N K := by
@@ -122,15 +135,21 @@ theorem exp_half_tail_sum (N : Nat) :
     rw [hpow]
     ring
 
-/-- **Real Exponential Discounting Positive Yet Myopic (`L2`):**
-    Geometric weights `(1 / 2) ^ t` satisfy `RealPositiveWeight` and `RealWindowDominated` at `T = 1`
-    and `K = 1` (`∑ k < N, (1 / 2) ^ (k + 2) < 1 / 2`). -/
+/-- **Rate-`1/2` Real Geometric Witness (`L2`):**
+    Separate rate-`1/2` geometric witness from `t = 2` onward (`T = 1`, `K = 1`) proving strict
+    positivity everywhere, `RealWindowDominated ... 1 N 1`, and `∑ k < N, (1 / 2) ^ (k + 2) < 1 / 2`. -/
 theorem real_exponential_discounting_positive_yet_myopic :
     RealPositiveWeight (fun t : Nat => ((1 : ℝ) / 2) ^ t) ∧
-    (∀ N : Nat, RealWindowDominated (fun t : Nat => ((1 : ℝ) / 2) ^ t) 1 N 1) := by
+    (∀ N : Nat, RealWindowDominated (fun t : Nat => ((1 : ℝ) / 2) ^ t) 1 N 1) ∧
+    (∀ N : Nat, ∑ k ∈ Finset.range N, ((1 : ℝ) / 2) ^ (k + 2) < (1 : ℝ) / 2) := by
   have hpos : RealPositiveWeight (fun t : Nat => ((1 : ℝ) / 2) ^ t) :=
     fun t => pow_pos (by norm_num) t
-  refine ⟨hpos, fun N => ?_⟩
+  have htail : ∀ N : Nat, ∑ k ∈ Finset.range N, ((1 : ℝ) / 2) ^ (k + 2) < (1 : ℝ) / 2 := by
+    intro N
+    rw [exp_half_tail_sum N]
+    have hN : 0 < ((1 : ℝ) / 2) ^ (N + 1) := hpos (N + 1)
+    linarith
+  refine ⟨hpos, fun N => ?_, htail⟩
   unfold RealWindowDominated
   change 1 * (∑ k ∈ Finset.range N, ((1 : ℝ) / 2) ^ (1 + 1 + k)) < ((1 : ℝ) / 2) ^ 0
   have hcomm : (∑ k ∈ Finset.range N, ((1 : ℝ) / 2) ^ (1 + 1 + k)) =
@@ -138,29 +157,87 @@ theorem real_exponential_discounting_positive_yet_myopic :
     refine Finset.sum_congr rfl fun k _ => ?_
     congr 1
     omega
-  rw [hcomm, one_mul, exp_half_tail_sum N, pow_zero]
-  have hN : 0 < ((1 : ℝ) / 2) ^ (N + 1) := hpos (N + 1)
-  linarith
+  rw [hcomm, one_mul, pow_zero]
+  exact lt_trans (htail N) (by norm_num)
 
-/-- Real-valued expectation of a symmetric `TwoOutcomeLottery` over an arbitrary `FinDist Bool`. -/
-noncomputable def finDistExpected (μ : ObservationalFidelity.FinDist Bool)
-    (a : Becoming.EvaluativeIndependence.TwoOutcomeLottery) : ℝ :=
-  ∑ b : Bool, μ.w b *
-    (if b then (Becoming.EvaluativeIndependence.lotteryMax a : ℝ)
-     else (Becoming.EvaluativeIndependence.lotteryMin a : ℝ))
+/-- No satisfiable dynamics-only law entails uniform real non-window-myopia even over everywhere-positive
+    real weightings. -/
+theorem real_myopia_not_entails {D : Type} {law : D → Prop} {d : D} (holds : law d)
+    (K : ℝ) (hK : 0 < K) :
+    ¬ (∀ d' (w : Nat → ℝ),
+        law d' → RealPositiveWeight w → ∀ N : Nat, RealNonWindowMyopic w 0 N K) := by
+  have ind : Becoming.EvaluativeIndependence.Independent (D := D) (V := Nat → ℝ)
+      (fun d' _ => law d') :=
+    Becoming.EvaluativeIndependence.independent_of_dynamics law
+  have hw := real_geometric_positive_yet_arbitrarily_myopic K hK
+  have fails :
+      ¬ (RealPositiveWeight (fun t => (1 / (K + 2)) ^ t) →
+          ∀ N : Nat, RealNonWindowMyopic (fun t => (1 / (K + 2)) ^ t) 0 N K) :=
+    fun imp => imp hw.1 0 (hw.2 0)
+  intro entails
+  exact ind.cannot_entail
+    (Target := fun w => RealPositiveWeight w → ∀ N : Nat, RealNonWindowMyopic w 0 N K)
+    (v := fun t => (1 / (K + 2)) ^ t)
+    holds fails (fun d' w h => entails d' w h)
+
+/-- **L1 (`Nat`) vs. L2 (`ℝ`) Periodic-Table Myopia Separation:**
+    In `L1` (`Nat`), NO single positive weighting `w` can dominate arbitrarily long future windows
+    for all `N` (`nat_positive_weight_not_uniformly_window_dominated`), whereas in `L2` (`ℝ`), for
+    every `K > 0`, ONE single everywhere-positive geometric weighting dominates ALL finite windows `N`. -/
+theorem l1_nat_vs_l2_real_myopia_separation {Pos F : Type} (p : Pos) (f : F) (T : Nat) :
+    (∀ w : Pos → Nat → F → Nat,
+        Becoming.EvaluativeIndependence.PositiveWeight w →
+        ¬ ∀ N : Nat, Becoming.EvaluativeIndependence.WindowDominated w T N 1) ∧
+    (∀ K : ℝ, 0 < K →
+        ∃ w : Nat → ℝ, RealPositiveWeight w ∧ ∀ N : Nat, RealWindowDominated w 0 N K) :=
+  ⟨fun w hpos hall =>
+     Becoming.EvaluativeIndependence.nat_positive_weight_not_uniformly_window_dominated
+       p f T hpos (hall (w p 0 f + 1)),
+   fun K hK => ⟨fun t => (1 / (K + 2)) ^ t, real_geometric_positive_yet_arbitrarily_myopic K hK⟩⟩
+
+/-- True `fairBool` expected continuation value `(1/2) * a.first + (1/2) * a.second`. -/
+noncomputable def fairLotteryExpected (a : Becoming.EvaluativeIndependence.TwoOutcomeLottery) : ℝ :=
+  ∑ b : Bool, ObservationalFidelity.fairBool.w b *
+    (if b then (a.second : ℝ) else (a.first : ℝ))
 
 /-- Real-valued worst-case floor of a symmetric `TwoOutcomeLottery`. -/
-def finDistFloor (a : Becoming.EvaluativeIndependence.TwoOutcomeLottery) : ℝ :=
+def fairLotteryFloor (a : Becoming.EvaluativeIndependence.TwoOutcomeLottery) : ℝ :=
   (Becoming.EvaluativeIndependence.lotteryMin a : ℝ)
 
+theorem fairLotteryExpected_eq_half_sum (a : Becoming.EvaluativeIndependence.TwoOutcomeLottery) :
+    fairLotteryExpected a = ((a.first : ℝ) + (a.second : ℝ)) / 2 := by
+  unfold fairLotteryExpected
+  simp [ObservationalFidelity.fairBool]
+  ring
+
+/-- **L2-to-L1 Risk Expectation Bridge:** comparing `fairLotteryExpected` in `ℝ` under
+    `ObservationalFidelity.fairBool` is equivalent to `Becoming.EvaluativeIndependence.ExpectedBetter`. -/
+theorem fairLotteryExpected_lt_iff_expectedBetter
+    (a b : Becoming.EvaluativeIndependence.TwoOutcomeLottery) :
+    fairLotteryExpected b < fairLotteryExpected a ↔
+      Becoming.EvaluativeIndependence.ExpectedBetter a b := by
+  rw [fairLotteryExpected_eq_half_sum a, fairLotteryExpected_eq_half_sum b]
+  unfold Becoming.EvaluativeIndependence.ExpectedBetter
+  rw [Becoming.EvaluativeIndependence.lotteryMin_add_lotteryMax a,
+    Becoming.EvaluativeIndependence.lotteryMin_add_lotteryMax b]
+  constructor
+  · intro h
+    exact_mod_cast (by linarith : (b.first : ℝ) + (b.second : ℝ) < (a.first : ℝ) + (a.second : ℝ))
+  · intro h
+    have hr : (b.first : ℝ) + (b.second : ℝ) < (a.first : ℝ) + (a.second : ℝ) := by
+      exact_mod_cast h
+    linarith
+
 /-- **Real Stochastic Expected vs. Floor Reversal (`L2`):**
-    Bridges `ObservationalFidelity.fairBool` directly onto permutation-invariant `TwoOutcomeLottery`
-    (`finDistExpected` = `5` vs `3`, `finDistFloor` = `0 < 3`) and establishes BOTH non-entailment
-    directions (`risk_attitude_not_entails_both`) even under `StrictOrder` and
+    Bridges `ObservationalFidelity.fairBool` (`fairLotteryExpected` = `5` vs `3`, equivalent to
+    `ExpectedBetter`) against `fairLotteryFloor` (`0 < 3`) on `riskyLottery` vs `safeLottery`,
+    and establishes BOTH non-entailment directions under `StrictOrder`, `SwapInvariant`, and
     `StochasticDominanceMonotone`. -/
 theorem real_stochastic_expected_vs_floor_reversal :
     (Becoming.EvaluativeIndependence.StrictOrder Becoming.EvaluativeIndependence.ExpectedBetter ∧
       Becoming.EvaluativeIndependence.StrictOrder Becoming.EvaluativeIndependence.LexiFloorBetter ∧
+      Becoming.EvaluativeIndependence.SwapInvariant Becoming.EvaluativeIndependence.ExpectedBetter ∧
+      Becoming.EvaluativeIndependence.SwapInvariant Becoming.EvaluativeIndependence.LexiFloorBetter ∧
       Becoming.EvaluativeIndependence.StochasticDominanceMonotone
         Becoming.EvaluativeIndependence.ExpectedBetter ∧
       Becoming.EvaluativeIndependence.StochasticDominanceMonotone
@@ -174,16 +251,19 @@ theorem real_stochastic_expected_vs_floor_reversal :
       Becoming.EvaluativeIndependence.LexiFloorBetter
         Becoming.EvaluativeIndependence.safeLottery
         Becoming.EvaluativeIndependence.riskyLottery) ∧
-    (finDistExpected ObservationalFidelity.fairBool Becoming.EvaluativeIndependence.riskyLottery = 5 ∧
-      finDistExpected ObservationalFidelity.fairBool Becoming.EvaluativeIndependence.safeLottery = 3 ∧
-      finDistFloor Becoming.EvaluativeIndependence.riskyLottery <
-        finDistFloor Becoming.EvaluativeIndependence.safeLottery) ∧
+    (fairLotteryExpected Becoming.EvaluativeIndependence.riskyLottery = 5 ∧
+      fairLotteryExpected Becoming.EvaluativeIndependence.safeLottery = 3 ∧
+      fairLotteryFloor Becoming.EvaluativeIndependence.riskyLottery <
+        fairLotteryFloor Becoming.EvaluativeIndependence.safeLottery ∧
+      (∀ a b, fairLotteryExpected b < fairLotteryExpected a ↔
+        Becoming.EvaluativeIndependence.ExpectedBetter a b)) ∧
     (∀ {D : Type} (law : D → Prop) {d : D},
       law d →
       ¬ (∀ d' (pref : Becoming.EvaluativeIndependence.TwoOutcomeLottery →
             Becoming.EvaluativeIndependence.TwoOutcomeLottery → Prop),
           law d' →
           Becoming.EvaluativeIndependence.StrictOrder pref →
+          Becoming.EvaluativeIndependence.SwapInvariant pref →
           Becoming.EvaluativeIndependence.StochasticDominanceMonotone pref →
           pref Becoming.EvaluativeIndependence.riskyLottery
             Becoming.EvaluativeIndependence.safeLottery) ∧
@@ -191,22 +271,20 @@ theorem real_stochastic_expected_vs_floor_reversal :
             Becoming.EvaluativeIndependence.TwoOutcomeLottery → Prop),
           law d' →
           Becoming.EvaluativeIndependence.StrictOrder pref →
+          Becoming.EvaluativeIndependence.SwapInvariant pref →
           Becoming.EvaluativeIndependence.StochasticDominanceMonotone pref →
           pref Becoming.EvaluativeIndependence.safeLottery
             Becoming.EvaluativeIndependence.riskyLottery)) := by
   have hRev := Becoming.EvaluativeIndependence.stochastic_risk_attitude_reversal
   refine ⟨⟨hRev.1, hRev.2.1, hRev.2.2.1, hRev.2.2.2.1, hRev.2.2.2.2.1, hRev.2.2.2.2.2.1,
-      hRev.2.2.2.2.2.2.1⟩, ?_,
+      hRev.2.2.2.2.2.2.1, hRev.2.2.2.2.2.2.2.1, hRev.2.2.2.2.2.2.2.2.1⟩, ?_,
     fun {_} law {_} holds => Becoming.EvaluativeIndependence.risk_attitude_not_entails_both holds⟩
-  refine ⟨?_, ?_, ?_⟩
-  · unfold finDistExpected
-    simp [ObservationalFidelity.fairBool, Becoming.EvaluativeIndependence.riskyLottery,
-      Becoming.EvaluativeIndependence.lotteryMin, Becoming.EvaluativeIndependence.lotteryMax]
-    norm_num
-  · unfold finDistExpected
-    simp [ObservationalFidelity.fairBool, Becoming.EvaluativeIndependence.safeLottery,
-      Becoming.EvaluativeIndependence.lotteryMin, Becoming.EvaluativeIndependence.lotteryMax]
-  · unfold finDistFloor
+  refine ⟨?_, ?_, ?_, fairLotteryExpected_lt_iff_expectedBetter⟩
+  · rw [fairLotteryExpected_eq_half_sum]
+    norm_num [Becoming.EvaluativeIndependence.riskyLottery]
+  · rw [fairLotteryExpected_eq_half_sum]
+    norm_num [Becoming.EvaluativeIndependence.safeLottery]
+  · unfold fairLotteryFloor
     simp [Becoming.EvaluativeIndependence.riskyLottery, Becoming.EvaluativeIndependence.safeLottery,
       Becoming.EvaluativeIndependence.lotteryMin]
 
@@ -225,10 +303,9 @@ def classicalC2MacroSystem {V Act : Type}
 
 /-- **Classical Zero-TV Coupled-Value Blindness (`L2`):**
     Instantiating `CoupledValueSystem` on `ObservationalFidelity.C2FinState` with `obs := c2FinProj`,
-    for ANY `(V, v₀, Act, policy, upd)` and `c2FinProj`-preserving step, the macro-projected Dirac
-    laws have `tvDist = 0`, `FiberViabilitySplit c2FinProj c2FinViable` holds, yet the coupled
-    endogenous value and action trajectories from `c2FinInPhase` and `c2FinAntiPhase` are identical
-    for all `t : Nat`. -/
+    for ANY `(V, v₀, Act, policy, upd)` and `c2FinProj`-preserving step, `tvDist = 0` and
+    `FiberViabilitySplit c2FinProj c2FinViable` coexist with identical coupled endogenous value
+    and action trajectories from `c2FinInPhase` and `c2FinAntiPhase` for all `t : Nat`. -/
 theorem classical_zero_tv_coupled_value_blind {V Act : Type}
     (v₀ : V)
     (policy : Bool → V → Act)
@@ -274,7 +351,7 @@ theorem classical_zero_tv_coupled_value_blind {V Act : Type}
     hInit v₀ t
   exact ⟨hInv.2.1, hInv.2.2.2⟩
 
-/-! ## Section 2: Layer 3 Quantum Local-Marginal Coupled Value Blindness & Genuine POVM Join -/
+/-! ## Section 2: Layer 3 Quantum Local-Marginal Coupled Value Blindness & Dual Quantum Wall -/
 
 /-- Endogenous coupled value system on bipartite `Fin 2 × Fin 2` density states whose
     observation is subsystem-`A` local marginal `partialTraceB ρ.mat` and whose actions and
@@ -291,12 +368,11 @@ noncomputable def quantumLocalMarginalSystem {V Act : Type}
   step := dynStep
 
 /-- **Quantum Local-Marginal Coupled-Value Blindness (`L3`):**
-    Instantiating `Becoming.EvaluativeIndependence.CoupledValueSystem` on `DensityState (Fin 2 × Fin 2)`
-    with `obs ρ := partialTraceB ρ.mat`, for ANY endogenous value type `V`, initial value `v₀`,
-    action type `Act`, local policy `policy`, update rule `upd`, and `partialTraceB`-preserving
-    transition `dynStep`, the coupled value trajectories and actions from `bellPhiPlus` and
-    `bellPhiMinus` coincide for every `t : Nat`, while globally `traceDist bellPhiPlus bellPhiMinus = 1`
-    and `(bellPhiPlus.mat * bellPhiMinus.mat).trace = 0`. -/
+    Instantiating `CoupledValueSystem` on `DensityState (Fin 2 × Fin 2)` with
+    `obs ρ := partialTraceB ρ.mat`, for ANY `(V, v₀, Act, policy, upd)` and
+    `partialTraceB`-preserving `dynStep`, the coupled value trajectories and actions from
+    `bellPhiPlus` and `bellPhiMinus` coincide for every `t : Nat`, while globally
+    `traceDist bellPhiPlus bellPhiMinus = 1` and `(bellPhiPlus.mat * bellPhiMinus.mat).trace = 0`. -/
 theorem quantum_local_marginal_coupled_value_blind {V Act : Type}
     (v₀ : V)
     (policy : Matrix (Fin 2) (Fin 2) ℂ → V → Act)
@@ -368,8 +444,7 @@ theorem quantum_local_marginal_stationary_coupled_value_blind {V Act : Type}
 
 /-- **Quantum Local-Marginal Opposite-Action Impossibility (`L3`):**
     No subsystem-`A` local coupled system can emit opposite boolean protection actions on
-    `bellPhiPlus` vs. `bellPhiMinus` at any step `t : Nat` (so any task needing opposite responses to
-    these globally orthogonal states cannot be solved locally). -/
+    `bellPhiPlus` vs. `bellPhiMinus` at any step `t : Nat`. -/
 theorem quantum_local_marginal_cannot_split_bell_action {V : Type}
     (v₀ : V)
     (policy : Matrix (Fin 2) (Fin 2) ℂ → V → Bool)
@@ -392,35 +467,28 @@ theorem quantum_local_marginal_cannot_split_bell_action {V : Type}
   rw [hPlus, hMinus] at hSame
   exact Bool.noConfusion hSame
 
-/-- Physical qubit density-operator law on `DensityState (Fin 2)`. -/
-def PhysicalQubitLaw (ρ : DensityState (Fin 2)) : Prop :=
-  IsHermitian ρ.mat ∧ IsPosSemidef ρ.mat ∧ ρ.mat.trace = 1
-
-theorem ket0_satisfies_physicalQubitLaw : PhysicalQubitLaw ket0State :=
-  ⟨ket0State.isHermitian, ket0State.psd, ket0State.trace_one⟩
-
-/-- **Quantum Incompatible POVM & Evaluative Firewall (`L3`):**
-    Genuinely joins operator-algebraic contextuality (`pauli_xz_no_joint_povm`) with
-    `Becoming.EvaluativeIndependence.Independent` instantiated directly on qubit `DensityState (Fin 2)`
-    and quantum context-indexed valuations `qsig : Bool → DensityState (Fin 2) → Prop`:
-    1. Pauli `(Z, X)` admits no global joint POVM `G : Bool × Bool → Matrix (Fin 2) (Fin 2) ℂ`.
-    2. For ANY quantum context-indexed evaluative target `Target : (Bool → DensityState (Fin 2) → Prop) → Prop`
-       that admits a counter-valuation `q₀`, `PhysicalQubitLaw` leaves `Target` universally
-       unentailed (directly instantiating `Independent.entails_iff_universal` and `Independent.cannot_entail`
-       on `ket0State`), and context-indexed quantum continuation (`∀ c ρ, qsig c ρ`) cannot be
-       derived from `PhysicalQubitLaw`.
-    3. Contrasts cleanly with the finite classical `TriangleContext` sheaf obstruction. -/
-theorem quantum_incompatible_povm_and_evaluative_firewall :
-    (¬ ∃ G : Bool × Bool → Matrix (Fin 2) (Fin 2) ℂ,
-        (∀ ab, IsPosSemidef (G ab)) ∧
-        G (true, true) + G (true, false) = projZ0 ∧
-        G (false, true) + G (false, false) = projZ1 ∧
-        G (true, true) + G (false, true) = projXPlus ∧
-        G (true, false) + G (false, false) = projXMinus) ∧
+/-- **Quantum Dual Obstruction (`L3`, Polymorphic over Any Satisfiable Qubit Law `law`):**
+    For ANY predicate `law : DensityState (Fin 2) → Prop` satisfied by some state `ρ₀` (`holds : law ρ₀`):
+    1. **POVM Marginal Obstruction (`pauli_xz_no_joint_povm`):** `law` cannot entail the existence
+       of a single joint PSD POVM `G : Bool × Bool → Matrix (Fin 2) (Fin 2) ℂ` recovering both
+       Pauli-`Z` (`projZ0`, `projZ1`) and Pauli-`X` (`projXPlus`, `projXMinus`) projector marginals;
+    2. **Evaluative Parameter Firewall (`Independent`):** `law` entails any target over quantum
+       context-indexed valuations `qsig : Bool → DensityState (Fin 2) → Prop` iff `Target` holds
+       universally, and cannot entail universal quantum continuation `(∀ c ρ', qsig c ρ')`;
+    3. **Finite CSP Contrast:** `TriangleContext` local pairwise assignments vs. no global assignment. -/
+theorem quantum_incompatible_povm_and_evaluative_firewall
+    {law : DensityState (Fin 2) → Prop} {ρ₀ : DensityState (Fin 2)} (holds : law ρ₀) :
+    (¬ ∀ ρ : DensityState (Fin 2), law ρ →
+        ∃ G : Bool × Bool → Matrix (Fin 2) (Fin 2) ℂ,
+          (∀ ab, IsPosSemidef (G ab)) ∧
+          G (true, true) + G (true, false) = projZ0 ∧
+          G (false, true) + G (false, false) = projZ1 ∧
+          G (true, true) + G (false, true) = projXPlus ∧
+          G (true, false) + G (false, false) = projXMinus) ∧
     (∀ (Target : (Bool → DensityState (Fin 2) → Prop) → Prop),
-        (∀ ρ qsig, PhysicalQubitLaw ρ → Target qsig) ↔ ∀ qsig, Target qsig) ∧
+        (∀ ρ qsig, law ρ → Target qsig) ↔ ∀ qsig, Target qsig) ∧
     (¬ ∀ (ρ : DensityState (Fin 2)) (qsig : Bool → DensityState (Fin 2) → Prop),
-        PhysicalQubitLaw ρ → ∀ c ρ', qsig c ρ') ∧
+        law ρ → ∀ c ρ', qsig c ρ') ∧
     ((∀ c : Becoming.EvaluativeIndependence.TriangleContext,
         ∃ assign : Becoming.EvaluativeIndependence.TriVar → Bool,
           Becoming.EvaluativeIndependence.LocalContextValid c assign) ∧
@@ -428,38 +496,37 @@ theorem quantum_incompatible_povm_and_evaluative_firewall :
         Becoming.EvaluativeIndependence.GlobalSection g) := by
   have ind : Becoming.EvaluativeIndependence.Independent
       (D := DensityState (Fin 2)) (V := Bool → DensityState (Fin 2) → Prop)
-      (fun ρ _ => PhysicalQubitLaw ρ) :=
-    Becoming.EvaluativeIndependence.independent_of_dynamics PhysicalQubitLaw
-  refine ⟨pauli_xz_no_joint_povm, ?_, ?_,
+      (fun ρ _ => law ρ) :=
+    Becoming.EvaluativeIndependence.independent_of_dynamics law
+  refine ⟨fun entails => pauli_xz_no_joint_povm (entails ρ₀ holds), ?_, ?_,
     Becoming.EvaluativeIndependence.triangle_each_context_has_local_section,
     Becoming.EvaluativeIndependence.triangle_no_global_section⟩
   · intro Target
-    exact ind.entails_iff_universal
-      (d := ket0State) (v := fun _ _ => True) ket0_satisfies_physicalQubitLaw
+    exact ind.entails_iff_universal (d := ρ₀) (v := fun _ _ => True) holds
   · exact ind.cannot_entail
       (Target := fun qsig : Bool → DensityState (Fin 2) → Prop => ∀ c ρ', qsig c ρ')
-      (d := ket0State) (v := fun _ _ => True)
-      ket0_satisfies_physicalQubitLaw
-      (v₀ := fun _ _ => False)
-      (fun hall => hall true ket0State)
+      (d := ρ₀) (v := fun _ _ => True) holds
+      (v₀ := fun _ _ => False) (fun hall => hall true ρ₀)
 
 /-! ## Section 3: Three-Layer Evaluative Independence Synthesis (`L1` / `L2` / `L3`) -/
 
 /-- **Three-Layer Evaluative Independence Synthesis (`L1` / `L2` / `L3`):**
-    Unites core theorems across all three formal semantic layers:
-    - **Layer 1 (`L1`):** universal parameter independence (`Independent.entails_iff_universal`),
-      arbitrary-`(T, N, K)` window-sum myopia (`nonWindowMyopic_not_entails`), both directions of
-      mixed-course aggregation (`aggregation_rule_not_entails_both`), constructive six-rung scope
-      sweet spot (`rungAffectedVeto`), and `PopulationScopeModel` yield trichotomy (`<` and `>`).
-    - **Layer 2 (`L2`):** arbitrary-factor real geometric discounting myopia
-      (`real_geometric_positive_yet_arbitrarily_myopic`), classical zero-TV + `FiberViabilitySplit`
-      coupled-value blindness on `C2FinState` (`classical_zero_tv_coupled_value_blind`), and both
-      directions of real stochastic risk-attitude non-entailment (`real_stochastic_expected_vs_floor_reversal`).
-    - **Layer 3 (`L3`):** Bell local-marginal coupled-value blindness and action equality despite
-      `traceDist = 1` and orthogonality, Pauli `(Z, X)` joint-POVM impossibility joined to qubit
-      `PhysicalQubitLaw` evaluative firewall, and Bell non-separability. -/
+    Exact 1-to-1 synthesis uniting every core theorem across all three layers:
+    - **Layer 1 (`L1`):** universal `Independent.entails_iff_universal`, arbitrary-`(T, N, K)` window
+      myopia (`nonWindowMyopic_not_entails`), both mixed-course directions
+      (`aggregation_rule_not_entails_both`), non-trivial `rungAffected` separation, and
+      `ScopeContinuationModel.continuation_trichotomy` (`<`, `=`, `>`).
+    - **Layer 2 (`L2`):** `l1_nat_vs_l2_real_myopia_separation`, `real_myopia_not_entails`,
+      `classical_zero_tv_coupled_value_blind` (both `tvDist = 0` + `FiberViabilitySplit` and
+      coupled `C2FinState` orbit blindness), and `real_stochastic_expected_vs_floor_reversal`
+      (`fairLotteryExpected` = `5` vs `3`, `<->` bridge to `ExpectedBetter`, and both `SwapInvariant`
+      non-entailment directions).
+    - **Layer 3 (`L3`):** Bell local-marginal coupled blindness and opposite-action impossibility despite
+      `traceDist = 1` and orthogonality, `quantum_incompatible_povm_and_evaluative_firewall` (for any
+      satisfiable qubit law `law`: no joint Pauli `(Z, X)` POVM, exact `Target` biconditional, and no
+      unrestricted quantum continuation), and Bell non-separability. -/
 theorem three_layer_evaluative_independence_synthesis :
-    -- Layer 1: Universal independence, arbitrary-K window myopia, mixed non-entailment, scope sweet spot, & population trichotomy
+    -- Layer 1: Universal independence, arbitrary-K window myopia, mixed non-entailment, intermediate rung, & scope trichotomy
     ((∀ {D V : Type} (law : D → V → Prop) (Target : V → Prop) {d : D} {v : V},
         Becoming.EvaluativeIndependence.Independent law → law d v →
         ((∀ d' v', law d' v' → Target v') ↔ ∀ v', Target v')) ∧
@@ -486,17 +553,24 @@ theorem three_layer_evaluative_independence_synthesis :
         (∃ p t f, ¬ Becoming.EvaluativeIndependence.ReachesAlong rel_return (center p) f ∧
           ¬ affected p t f) →
         Becoming.EvaluativeIndependence.ScopeLt
-          (Becoming.EvaluativeIndependence.rungAffectedVeto rel_return center affected)
+          (Becoming.EvaluativeIndependence.rungAffected rel_return center affected)
           Becoming.EvaluativeIndependence.rungUnrestricted ∧
         (∀ p t f, affected p t f →
-          Becoming.EvaluativeIndependence.rungAffectedVeto rel_return center affected p t f)) ∧
-      (∀ m : Becoming.EvaluativeIndependence.PopulationScopeModel,
-        (m.wideYield < m.narrowYield ↔ m.mediatedReturn < m.careOutlay) ∧
-        (m.narrowYield < m.wideYield ↔ m.careOutlay < m.mediatedReturn))) ∧
-    -- Layer 2: Arbitrary-K real geometric myopia, classical zero-TV coupled blindness, & real risk reversals
-    ((∀ K : ℝ, 0 < K →
-        RealPositiveWeight (fun t : Nat => (1 / (K + 2)) ^ t) ∧
-        ∀ N : Nat, RealWindowDominated (fun t : Nat => (1 / (K + 2)) ^ t) 0 N K) ∧
+          Becoming.EvaluativeIndependence.rungAffected rel_return center affected p t f)) ∧
+      (∀ m : Becoming.EvaluativeIndependence.ScopeContinuationModel,
+        (m.wideContinuation < m.narrowContinuation ↔ m.feedbackSupport < m.downstreamSupport) ∧
+        (m.wideContinuation = m.narrowContinuation ↔ m.feedbackSupport = m.downstreamSupport) ∧
+        (m.narrowContinuation < m.wideContinuation ↔ m.downstreamSupport < m.feedbackSupport))) ∧
+    -- Layer 2: L1/L2 myopia separation, real myopia non-entailment, classical zero-TV coupled blindness, & real risk bridge + reversals
+    ((∀ {Pos F : Type} (p : Pos) (f : F) (T : Nat),
+        (∀ w : Pos → Nat → F → Nat,
+          Becoming.EvaluativeIndependence.PositiveWeight w →
+          ¬ Becoming.EvaluativeIndependence.WindowDominated w T (w p 0 f + 1) 1) ∧
+        (∀ K : ℝ, 0 < K →
+          ∃ w : Nat → ℝ, RealPositiveWeight w ∧ ∀ N : Nat, RealWindowDominated w 0 N K)) ∧
+      (∀ {D : Type} (law : D → Prop) {d : D} (K : ℝ), law d → 0 < K →
+        ¬ (∀ d' (w : Nat → ℝ), law d' → RealPositiveWeight w →
+            ∀ N : Nat, RealNonWindowMyopic w 0 N K)) ∧
       ((ObservationalFidelity.tvDist
             (ObservationalFidelity.pushforward ObservationalFidelity.c2FinProj
               (ObservationalFidelity.diracDist ObservationalFidelity.c2FinInPhase))
@@ -533,11 +607,18 @@ theorem three_layer_evaluative_independence_synthesis :
               (Becoming.EvaluativeIndependence.coupledOrbit
                 (classicalC2MacroSystem policy upd dynStep)
                 ObservationalFidelity.c2FinAntiPhase v₀ t).2)) ∧
+      (fairLotteryExpected Becoming.EvaluativeIndependence.riskyLottery = 5 ∧
+        fairLotteryExpected Becoming.EvaluativeIndependence.safeLottery = 3 ∧
+        fairLotteryFloor Becoming.EvaluativeIndependence.riskyLottery <
+          fairLotteryFloor Becoming.EvaluativeIndependence.safeLottery ∧
+        (∀ a b, fairLotteryExpected b < fairLotteryExpected a ↔
+          Becoming.EvaluativeIndependence.ExpectedBetter a b)) ∧
       (∀ {D : Type} (law : D → Prop) {d : D}, law d →
         ¬ (∀ d' (pref : Becoming.EvaluativeIndependence.TwoOutcomeLottery →
               Becoming.EvaluativeIndependence.TwoOutcomeLottery → Prop),
             law d' →
             Becoming.EvaluativeIndependence.StrictOrder pref →
+            Becoming.EvaluativeIndependence.SwapInvariant pref →
             Becoming.EvaluativeIndependence.StochasticDominanceMonotone pref →
             pref Becoming.EvaluativeIndependence.riskyLottery
               Becoming.EvaluativeIndependence.safeLottery) ∧
@@ -545,10 +626,11 @@ theorem three_layer_evaluative_independence_synthesis :
               Becoming.EvaluativeIndependence.TwoOutcomeLottery → Prop),
             law d' →
             Becoming.EvaluativeIndependence.StrictOrder pref →
+            Becoming.EvaluativeIndependence.SwapInvariant pref →
             Becoming.EvaluativeIndependence.StochasticDominanceMonotone pref →
             pref Becoming.EvaluativeIndependence.safeLottery
               Becoming.EvaluativeIndependence.riskyLottery))) ∧
-    -- Layer 3: Bell local-marginal coupled blindness, Pauli joint-POVM & qubit firewall, Bell non-separability
+    -- Layer 3: Bell local-marginal coupled blindness & action impossibility, dual qubit POVM & firewall laws, Bell non-separability
     ((∀ {V Act : Type} (v₀ : V)
         (policy : Matrix (Fin 2) (Fin 2) ℂ → V → Act)
         (upd : V → Matrix (Fin 2) (Fin 2) ℂ → V)
@@ -570,18 +652,38 @@ theorem three_layer_evaluative_independence_synthesis :
               (quantumLocalMarginalSystem policy upd dynStep) bellPhiMinus v₀ t).1
             (Becoming.EvaluativeIndependence.coupledOrbit
               (quantumLocalMarginalSystem policy upd dynStep) bellPhiMinus v₀ t).2)) ∧
+      (∀ {V : Type} (v₀ : V)
+        (policy : Matrix (Fin 2) (Fin 2) ℂ → V → Bool)
+        (upd : V → Matrix (Fin 2) (Fin 2) ℂ → V)
+        (dynStep : DensityState (Fin 2 × Fin 2) → Bool → DensityState (Fin 2 × Fin 2)),
+        (∀ ρ₁ ρ₂ a, partialTraceB ρ₁.mat = partialTraceB ρ₂.mat →
+          partialTraceB (dynStep ρ₁ a).mat = partialTraceB (dynStep ρ₂ a).mat) →
+        ∀ t : Nat,
+          ¬ ((quantumLocalMarginalSystem policy upd dynStep).act
+                (Becoming.EvaluativeIndependence.coupledOrbit
+                  (quantumLocalMarginalSystem policy upd dynStep) bellPhiPlus v₀ t).1
+                (Becoming.EvaluativeIndependence.coupledOrbit
+                  (quantumLocalMarginalSystem policy upd dynStep) bellPhiPlus v₀ t).2 = true ∧
+             (quantumLocalMarginalSystem policy upd dynStep).act
+                (Becoming.EvaluativeIndependence.coupledOrbit
+                  (quantumLocalMarginalSystem policy upd dynStep) bellPhiMinus v₀ t).1
+                (Becoming.EvaluativeIndependence.coupledOrbit
+                  (quantumLocalMarginalSystem policy upd dynStep) bellPhiMinus v₀ t).2 = false)) ∧
       traceDist bellPhiPlus bellPhiMinus = 1 ∧
       (bellPhiPlus.mat * bellPhiMinus.mat).trace = 0 ∧
-      (¬ ∃ G : Bool × Bool → Matrix (Fin 2) (Fin 2) ℂ,
-          (∀ ab, IsPosSemidef (G ab)) ∧
-          G (true, true) + G (true, false) = projZ0 ∧
-          G (false, true) + G (false, false) = projZ1 ∧
-          G (true, true) + G (false, true) = projXPlus ∧
-          G (true, false) + G (false, false) = projXMinus) ∧
-      (¬ ∀ (ρ : DensityState (Fin 2)) (qsig : Bool → DensityState (Fin 2) → Prop),
-          PhysicalQubitLaw ρ → ∀ c ρ', qsig c ρ') ∧
+      (∀ (law : DensityState (Fin 2) → Prop) {ρ₀ : DensityState (Fin 2)}, law ρ₀ →
+        (¬ ∀ ρ : DensityState (Fin 2), law ρ →
+            ∃ G : Bool × Bool → Matrix (Fin 2) (Fin 2) ℂ,
+              (∀ ab, IsPosSemidef (G ab)) ∧
+              G (true, true) + G (true, false) = projZ0 ∧
+              G (false, true) + G (false, false) = projZ1 ∧
+              G (true, true) + G (false, true) = projXPlus ∧
+              G (true, false) + G (false, false) = projXMinus) ∧
+        (∀ (Target : (Bool → DensityState (Fin 2) → Prop) → Prop),
+            (∀ ρ qsig, law ρ → Target qsig) ↔ ∀ qsig, Target qsig) ∧
+        (¬ ∀ (ρ : DensityState (Fin 2)) (qsig : Bool → DensityState (Fin 2) → Prop),
+            law ρ → ∀ c ρ', qsig c ρ')) ∧
       ¬ IsSeparable bellPhiPlus) := by
-  have hQ := quantum_incompatible_povm_and_evaluative_firewall
   have hR := real_stochastic_expected_vs_floor_reversal
   refine ⟨⟨fun {_ _} _ _ {_ _} ind holds => ind.entails_iff_universal holds,
     fun {_ _ _} _ {_} T N K holds =>
@@ -589,18 +691,30 @@ theorem three_layer_evaluative_independence_synthesis :
     fun {_} _ {_} holds =>
       Becoming.EvaluativeIndependence.aggregation_rule_not_entails_both holds,
     fun {_ _} rel_return center affected hBy =>
-      Becoming.EvaluativeIndependence.affectedVeto_strictly_weaker_yet_blocks_one_way_harm
+      Becoming.EvaluativeIndependence.affected_strictly_weaker_yet_counts_every_dependent
         rel_return center affected hBy,
-    fun m => ⟨m.yield_trichotomy.1, m.yield_trichotomy.2.2⟩⟩,
-    ⟨real_geometric_positive_yet_arbitrarily_myopic,
+    fun m => m.continuation_trichotomy⟩,
+    ⟨fun {_ _} p f T =>
+      ⟨fun w hpos =>
+        Becoming.EvaluativeIndependence.nat_positive_weight_not_uniformly_window_dominated p f T hpos,
+       fun K hK => (l1_nat_vs_l2_real_myopia_separation p f T).2 K hK⟩,
+     fun {_} law {_} K holds hK => real_myopia_not_entails holds K hK,
      ⟨(classical_zero_tv_coupled_value_blind () (fun _ _ => ()) (fun _ _ => ())
         (fun s _ => s) (fun _ _ _ h => h)).1,
       fun {_ _} v₀ policy upd dynStep hStep =>
         (classical_zero_tv_coupled_value_blind v₀ policy upd dynStep hStep).2⟩,
+     hR.2.1,
      hR.2.2⟩,
     ⟨fun {_ _} v₀ policy upd dynStep hStep t =>
       let h := quantum_local_marginal_coupled_value_blind v₀ policy upd dynStep hStep
       ⟨(h.1 t).2.1, (h.1 t).2.2⟩,
-     bell_traceDist_eq_one, bell_trace_mul_zero, hQ.1, hQ.2.2.1, bell_not_separable⟩⟩
+     fun {_} v₀ policy upd dynStep hStep t =>
+      quantum_local_marginal_cannot_split_bell_action v₀ policy upd dynStep hStep t,
+     bell_traceDist_eq_one,
+     bell_trace_mul_zero,
+     fun law {_} holds =>
+      let hQ := quantum_incompatible_povm_and_evaluative_firewall holds
+      ⟨hQ.1, hQ.2.1, hQ.2.2.1⟩,
+     bell_not_separable⟩⟩
 
 end QuantumOperatorLayer

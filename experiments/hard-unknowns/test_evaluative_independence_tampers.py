@@ -45,12 +45,14 @@ MOD_BRIDGE = "Becoming.EvaluativeBridge"
 FORBIDDEN_TOKENS_RE = re.compile(r"\b(sorry|admit|native_decide|axiom)\b")
 QOL_HYGIENE_RE = re.compile(r"\b(private|lemma|class)\b|^\s*instance\b(?!\s+[A-Za-z_])", re.MULTILINE)
 BANNED_MARKET_WORDS_RE = re.compile(
-    r"(cost|budget|price|spent|paid|charge|credit|fund)", re.IGNORECASE
+    r"(cost|budget|price|spent|paid|charge|credit|fund|outlay|yield|surplus|master|sweet)",
+    re.IGNORECASE,
 )
 
 
 def _strip_lean_comments(source: str) -> str:
-    """Remove Lean block comments (including nested /- ... -/) and -- line comments."""
+    """Remove Lean block comments (including nested /- ... -/) and -- line comments,
+    preserving token boundaries by emitting a single space for each stripped comment."""
     out: list[str] = []
     i = 0
     n = len(source)
@@ -66,6 +68,8 @@ def _strip_lean_comments(source: str) -> str:
             elif ch == "-" and nxt == "/":
                 depth -= 1
                 i += 2
+                if depth == 0:
+                    out.append(" ")
             else:
                 if ch == "\n":
                     out.append("\n")
@@ -84,6 +88,7 @@ def _strip_lean_comments(source: str) -> str:
                 depth = 1
                 i += 2
             elif ch == "-" and nxt == "-":
+                out.append(" ")
                 while i < n and source[i] != "\n":
                     i += 1
             else:
@@ -154,20 +159,13 @@ def run_tampered_source(
         return proc.returncode, proc.stdout + "\n" + proc.stderr, parsed
 
 
-def run_tampered_qol_bridge(mutated_text: str) -> tuple[int, str]:
-    """Typecheck a mutated copy of EvaluativeFirewallBridge.lean via `lake env lean`."""
-    with tempfile.NamedTemporaryFile(
-        mode="w",
-        suffix=".lean",
-        prefix="eval_qol_tamper_",
-        dir=str(QOL_BRIDGE_SRC.parent),
-        encoding="utf-8",
-        delete=True,
-    ) as tf:
-        tf.write(mutated_text)
-        tf.flush()
+def run_qol_bridge_source(mutated_text: str) -> tuple[int, str]:
+    """Typecheck EvaluativeFirewallBridge source using a temp file outside the repo tree."""
+    with tempfile.TemporaryDirectory(prefix="eval_qol_tamper_") as tmp:
+        tmp_file = Path(tmp) / "EvaluativeFirewallBridgeTamper.lean"
+        tmp_file.write_text(mutated_text, encoding="utf-8")
         proc = subprocess.run(
-            ["lake", "env", "lean", tf.name],
+            ["lake", "env", "lean", str(tmp_file)],
             cwd=str(QOL_ROOT),
             capture_output=True,
             text=True,
@@ -214,7 +212,7 @@ class TestEvaluativeIndependenceTampers(unittest.TestCase):
         )
 
     def test_0_clean_baselines_zero_axioms(self) -> None:
-        """EvaluativeIndependence and EvaluativeBridge must both compile cleanly with zero axioms."""
+        """EvaluativeIndependence, EvaluativeBridge (0 axioms), and EvaluativeFirewallBridge (clean QOL) compile."""
         for label, text, mod_name, rel_path in (
             ("EvaluativeIndependence", self.base_text, MOD_IND, "Becoming/EvaluativeIndependence.lean"),
             ("EvaluativeBridge", self.bridge_text, MOD_BRIDGE, "Becoming/EvaluativeBridge.lean"),
@@ -228,8 +226,11 @@ class TestEvaluativeIndependenceTampers(unittest.TestCase):
             with_axioms = parsed.get("audits", {}).get(mod_name, {}).get("with_axioms")
             self.assertEqual(with_axioms, {}, f"{label} reported axioms: {with_axioms}\n{out}")
 
+        rc_qol, out_qol = run_qol_bridge_source(self.qol_text)
+        self.assertEqual(rc_qol, 0, f"EvaluativeFirewallBridge clean baseline failed:\n{out_qol}")
+
     def test_0b_forbidden_tokens_hygiene_and_market_names_absent(self) -> None:
-        """All three new Lean files must have zero forbidden tokens, market words, or QOL bans."""
+        """All three new Lean files must have zero forbidden tokens, banned names, or QOL bans."""
         for label, text in (
             ("EvaluativeIndependence.lean", self.base_text),
             ("EvaluativeBridge.lean", self.bridge_text),
@@ -243,6 +244,13 @@ class TestEvaluativeIndependenceTampers(unittest.TestCase):
         qol_code = _strip_lean_comments(self.qol_text)
         qol_bans = QOL_HYGIENE_RE.findall(qol_code)
         self.assertEqual(qol_bans, [], f"EvaluativeFirewallBridge.lean violated QOL bans: {qol_bans}")
+
+    def test_0c_comment_stripper_preserves_token_boundaries(self) -> None:
+        """Comment stripping must separate adjacent tokens so `by/- gap -/sorry` is still caught."""
+        stripped = _strip_lean_comments("theorem x : True := by/- gap -/sorry")
+        self.assertIn("sorry", FORBIDDEN_TOKENS_RE.findall(stripped))
+        stripped_line = _strip_lean_comments("theorem x : True := by-- gap\nsorry")
+        self.assertIn("sorry", FORBIDDEN_TOKENS_RE.findall(stripped_line))
 
     def test_tamper_1_flip_counterparameter_in_not_entails(self) -> None:
         """Tampering `¬ Target v₀` to `Target v₀` in `Independent.not_entails` fails."""
@@ -299,32 +307,32 @@ class TestEvaluativeIndependenceTampers(unittest.TestCase):
             rc, out, parsed, "Reversing FloorBetter safeLottery riskyLottery in stochastic_risk_attitude_reversal"
         )
 
-    def test_tamper_6_weaken_strict_outlay_positivity(self) -> None:
-        """Weakening `(hOutlay : 0 < m.careOutlay)` to `(hOutlay : 0 ≤ m.careOutlay)` fails."""
-        target = "    (hOutlay : 0 < m.careOutlay) (hNoRet : m.mediatedReturn = 0) :"
-        replacement = "    (hOutlay : 0 ≤ m.careOutlay) (hNoRet : m.mediatedReturn = 0) :"
+    def test_tamper_6_weaken_strict_support_positivity(self) -> None:
+        """Weakening `(hSupp : 0 < m.downstreamSupport)` to `(hSupp : 0 ≤ m.downstreamSupport)` fails."""
+        target = "    (hSupp : 0 < m.downstreamSupport) (hNoFb : m.feedbackSupport = 0) :"
+        replacement = "    (hSupp : 0 ≤ m.downstreamSupport) (hNoFb : m.feedbackSupport = 0) :"
         self.assertIn(target, self.base_text)
         mutated = self.base_text.replace(target, replacement, 1)
         rc, out, parsed = run_tampered_source(mutated)
         self._assert_lean_compile_failed(
-            rc, out, parsed, "Weakening 0 < m.careOutlay to 0 ≤ m.careOutlay in unreturned_outlay_selected_out"
+            rc, out, parsed, "Weakening 0 < m.downstreamSupport to 0 ≤ m.downstreamSupport in unbacked_support_below_narrow"
         )
 
-    def test_tamper_7_collapse_horizon_vs_affected_veto_incomparability(self) -> None:
-        """Dropping negation on `ScopeLe (rungHorizon ...) (rungAffectedVeto ...)` fails."""
+    def test_tamper_7_collapse_horizon_vs_affected_incomparability(self) -> None:
+        """Dropping negation on `ScopeLe (rungHorizon ...) (rungAffected ...)` fails."""
         target = (
             "      (¬ ScopeLe (rungHorizon ladderRel ladderCenter 1)\n"
-            "          (rungAffectedVeto ladderRel ladderCenter ladderAffected)) ∧"
+            "          (rungAffected ladderRel ladderCenter ladderAffected)) ∧"
         )
         replacement = (
             "      (ScopeLe (rungHorizon ladderRel ladderCenter 1)\n"
-            "          (rungAffectedVeto ladderRel ladderCenter ladderAffected)) ∧"
+            "          (rungAffected ladderRel ladderCenter ladderAffected)) ∧"
         )
         self.assertIn(target, self.base_text)
         mutated = self.base_text.replace(target, replacement, 1)
         rc, out, parsed = run_tampered_source(mutated)
         self._assert_lean_compile_failed(
-            rc, out, parsed, "Dropping negation on ScopeLe rungHorizon rungAffectedVeto in scope_ladder_strict_separations"
+            rc, out, parsed, "Dropping negation on ScopeLe rungHorizon rungAffected in scope_ladder_strict_separations"
         )
 
     def test_tamper_8_weaken_hobs_in_coupled_orbit_invariant(self) -> None:
@@ -376,7 +384,7 @@ class TestEvaluativeIndependenceTampers(unittest.TestCase):
         )
         self.assertIn("sorryAx", decl_axioms, f"Injected sorry did not flag sorryAx on {decl}:\n{out_audit}")
 
-    def test_tamper_10_bridge_flip_web_affected_retains(self) -> None:
+    def test_tamper_10_bridge_flip_noncircular_condition_veto_retains(self) -> None:
         """Flipping `¬ W.Retains sig p l_with l_without` to `W.Retains` in `EvaluativeBridge` fails."""
         target = "      ¬ W.Retains sig p l_with l_without ∧"
         replacement = "      W.Retains sig p l_with l_without ∧"
@@ -392,25 +400,41 @@ class TestEvaluativeIndependenceTampers(unittest.TestCase):
             rc,
             out,
             parsed,
-            "Flipping ¬ W.Retains to W.Retains in webAffectedVeto_rejects_any_loss",
+            "Flipping ¬ W.Retains to W.Retains in webConditionDependence_detects_depletion",
             mod_name=MOD_BRIDGE,
         )
 
-    def test_tamper_11_qol_flip_qubit_firewall(self) -> None:
-        """Flipping `¬ ∀ ... PhysicalQubitLaw ρ → ∀ c ρ', qsig c ρ'` to positive fails `lake env lean`."""
+    def test_tamper_11_qol_flip_qubit_firewall_exact_diagnostic(self) -> None:
+        """Flipping `¬ ∀ ... law ρ → ∀ c ρ', qsig c ρ'` to positive fails specifically in the proof."""
         target = (
             "    (¬ ∀ (ρ : DensityState (Fin 2)) (qsig : Bool → DensityState (Fin 2) → Prop),\n"
-            "        PhysicalQubitLaw ρ → ∀ c ρ', qsig c ρ') ∧"
+            "        law ρ → ∀ c ρ', qsig c ρ') ∧"
         )
         replacement = (
             "    (∀ (ρ : DensityState (Fin 2)) (qsig : Bool → DensityState (Fin 2) → Prop),\n"
-            "        PhysicalQubitLaw ρ → ∀ c ρ', qsig c ρ') ∧"
+            "        law ρ → ∀ c ρ', qsig c ρ') ∧"
         )
         self.assertIn(target, self.qol_text)
         mutated = self.qol_text.replace(target, replacement, 1)
-        rc, out = run_tampered_qol_bridge(mutated)
+        rc, out = run_qol_bridge_source(mutated)
         self.assertNotEqual(rc, 0, f"Flipping qubit firewall unexpectedly passed:\n{out}")
-        self.assertNotIn("unknown identifier", out.lower(), f"Failed on unknown identifier:\n{out}")
+        out_low = out.lower()
+        self.assertIn("type mismatch", out_low, f"Expected type mismatch at mutated proof, got:\n{out}")
+        self.assertNotIn("unknown identifier", out_low, f"Failed on unknown identifier:\n{out}")
+
+    def test_tamper_12_refined_obs_shared_v0_requires_obs_branch(self) -> None:
+        """Collapsing `refinedTwoWorldSystem`'s observation to `s.upstream` breaks protection of both worlds."""
+        target = "  act s _ := branchNeedsAction s.branch"
+        replacement = "  act s _ := branchNeedsAction .worldA"
+        self.assertIn(target, self.base_text)
+        mutated = self.base_text.replace(target, replacement, 1)
+        rc, out, parsed = run_tampered_source(mutated)
+        self._assert_lean_compile_failed(
+            rc,
+            out,
+            parsed,
+            "Forcing refinedTwoWorldSystem to ignore branch in refined_obs_admits_coupled_protector",
+        )
 
 
 if __name__ == "__main__":

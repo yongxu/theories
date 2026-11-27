@@ -986,7 +986,7 @@ Results (7):
 
 Results (1):
 
-- [Universal evaluative independence, coupled value dynamics, and the six-rung scope poset](records/evaluative-independence-universal.md) (recorded-checked) ·
+- [Universal evaluative independence, coupled value dynamics, and the six-rung scope preorder](records/evaluative-independence-universal.md) (recorded-checked) ·
 
 Modules (2, 0 stated on the grammar): `EvaluativeBridge`, `EvaluativeIndependence`
 
