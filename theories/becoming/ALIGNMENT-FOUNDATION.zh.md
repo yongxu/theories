@@ -4,7 +4,7 @@
 
 *AI 撰写的技术入口（与现行核验回执同步；核心问题与诊断表阅读约 8 分钟）。本文尚无独立人工审查记录。义以[英文版](ALIGNMENT-FOUNDATION.md)为准。严格留在本地（[AGENTS.md](../../AGENTS.md) 规则 7）。可运行的 60 分钟审计路径见 [HUMAN-AUDIT-GUIDE.zh.md](HUMAN-AUDIT-GUIDE.zh.md)；全仓单一权威总账见 [CANONICAL-MAP.zh.md](CANONICAL-MAP.zh.md)（[英文总账](CANONICAL-MAP.md#live-repository-ledger)）。*
 
-**核心对齐论题。** 只要优化经由有界耦合作用（`Selection.unselected_beyond_coupling`）、规则仅按已经偏好的份额自我重设（`ClosedCapture`）、响应滞后于储备耗减（`PacedStock`）、共享未序列化的基底（`PolyComposition`）或依赖可预测／分裂的证据（`PerformativeRecognition`），固定价值、单一奖励代理与被动评测便会在结构上必然失效。本框架不追逐单一静态效用函数，而是将对齐刻画为**维持开放、节律可行、互惠门控的架构**，使人与 AI 所赖以延续者跨尺度足够早地持续造成差别——同时不让塑造选择本身成为优化目标。
+**核心对齐论题。** 这条技术脊柱是更广阔的**「测绘道理／wisdom」**公共地图面向 AI 对齐的一面——把如同素数一样本来就在那里的延续、盲区、暗耗、锁死与组合不变量形式化出来，让人、各学科与 AI 拥有共同可核验的地面（[AGENTS.md](../../AGENTS.md)）。只要优化经由有界耦合作用（`Selection.unselected_beyond_coupling`）、规则仅按已经偏好的份额自我重设（`ClosedCapture`）、响应滞后于储备耗减（`PacedStock`）、共享未序列化的基底（`PolyComposition`）或依赖可预测／分裂的证据（`PerformativeRecognition`），固定价值、单一奖励代理与被动评测便会在结构上必然失效。本框架不追逐单一静态效用函数，而是将对齐刻画为**维持开放、节律可行、互惠门控的架构**，使人与 AI 所赖以延续者跨尺度足够早地持续造成差别——同时不让塑造选择本身成为优化目标。
 
 > **认知纪律（我们的底线，而非完备性宣称）：** 我们不宣称拥有「唯一对齐方案（`"THE alignment"`）」。形式定理相对于明示模型前提成立；把现实中的训练运行或制度对应到前提上始终是可错辨识（[规则 2](../../AGENTS.md#what-to-work-on)）；纯动力学从不推出价值（在存在 `p : Pos`、`f : F` 下 `not_entails`）；有限通过日志也永不证成永恒安全。
 
