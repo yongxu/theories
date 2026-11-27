@@ -2,12 +2,12 @@
 
 # The completion criterion, run
 
-The criterion K1–K7, proposed in [study §218](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/mirror/BECOMING-RENEWAL-READING/218.md#218-r25-the-twentieth-reviews-step-1-docs-now) and adopted on 20 October 2026 ([§231](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/mirror/BECOMING-RENEWAL-READING/231.md#231-the-completion-criterion-runs-r39)), run by [`completion.py`](../../../../tools/research/completion.py) on the coverage file [`COVERAGE.json`](COVERAGE.json), the core receipt `20261127T154024.071030Z` and the connectivity measure of `807e02ee7` (core receipt `20261127T143515.222473Z`). A criterion is met when it has no finding. Statements are read from the Lean source text, so a premise reached only through a definition the statement unfolds is not found.
+The criterion K1–K7, proposed in [study §218](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/mirror/BECOMING-RENEWAL-READING/218.md#218-r25-the-twentieth-reviews-step-1-docs-now) and adopted on 20 October 2026 ([§231](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/mirror/BECOMING-RENEWAL-READING/231.md#231-the-completion-criterion-runs-r39)), run by [`completion.py`](../../../../tools/research/completion.py) on the coverage file [`COVERAGE.json`](COVERAGE.json), the core receipt `20261127T154024.071030Z` and the connectivity measure of `68084bfde` (core receipt `20261127T154024.071030Z`). A criterion is met when it has no finding. Statements are read from the Lean source text, so a premise reached only through a definition the statement unfolds is not found.
 
 | | Criterion | Met | Findings |
 |---|---|---|---:|
-| K1 | Coverage | no | 1 |
-| K2 | Unity | no | 1 |
+| K1 | Coverage | yes | 0 |
+| K2 | Unity | yes | 0 |
 | K3 | Premises | yes | 0 |
 | K4 | Representation | yes | 0 |
 | K5 | Enclosure | yes | 0 |
@@ -36,13 +36,13 @@ The criterion K1–K7, proposed in [study §218](../../../../_process/research/2
 | Significance | domain | `unrestricted_iff_livingSignificance`, `Web.widens_iff_retains_adds`, `Web.paths_one_object`, `Weighting.widens_iff_every_positive` | [continuation-condition-yields-living-significance](../records/continuation-condition-yields-living-significance.md), [significance-retained-within-margin](../records/significance-retained-within-margin.md), [comparison-by-widening](../records/comparison-by-widening.md), [continuation-condition-decomposition](../records/continuation-condition-decomposition.md), [widening-as-what-every-positive-weighting-ranks](../records/widening-as-what-every-positive-weighting-ranks.md), [endogenous-order-scope-coevolution-and-nash](../records/endogenous-order-scope-coevolution-and-nash.md), [downstream-concern-and-mediated-return](../records/downstream-concern-and-mediated-return.md) | 07 §2, 07 §3, 07 §4 | proved | 2, 12 |
 | Alignment | domain | `Flow.unselected_beyond_coupling`, `Web.optimum_broken_iff`, `Optimum.optimum_beyond`, `Optimum.mutual_beyond`, `Web.course_lost_iff`, `Web.frontier_broken`, `Web.frontier_breaks_below`, `Web.frontier_keeps_stepwise`, `Web.frontier_exhausts`, `Web.frontier_rebuilds`, `Web.Next.frontier_ends_drawn_first`, `Flow.unselected_beyond_pool`, `Flow.withinCoupling_reads_iff`, `Flow.act_selected_by_pool`, `ExchangeLaw.response_not_fixed_by_coupling`, `Direction.extension_iff_widens`, `Direction.widening_selected_by_pool`, `Flow.Balances.widens_iff_others_within` | [selection-through-couplings](../records/selection-through-couplings.md), [what-an-optimum-does-beyond-what-couples-in](../records/what-an-optimum-does-beyond-what-couples-in.md), [room-read-off-the-exchange](../records/room-read-off-the-exchange.md), [several-optimizers-drain-by-their-joint-capacity](../records/several-optimizers-drain-by-their-joint-capacity.md), [re-optimizing-above-a-renewal-ends-it](../records/re-optimizing-above-a-renewal-ends-it.md), [horizon-optima-hold-the-greatest-renewal](../records/horizon-optima-hold-the-greatest-renewal.md), [keeping-forgoes-the-renewal-at-the-need](../records/keeping-forgoes-the-renewal-at-the-need.md), [a-step-coupling-keeps-at-every-horizon](../records/a-step-coupling-keeps-at-every-horizon.md), [a-weighting-faster-than-renewal-ends-the-base](../records/a-weighting-faster-than-renewal-ends-the-base.md), [optima-rebuild-a-depleted-base](../records/optima-rebuild-a-depleted-base.md), [others-drawing-first-end-the-base](../records/others-drawing-first-end-the-base.md), [the-gap-for-ones-own-act](../records/the-gap-for-ones-own-act.md), [what-pooled-coupling-reaches](../records/what-pooled-coupling-reaches.md), [what-a-pools-acts-respond-to](../records/what-a-pools-acts-respond-to.md), [reading-anothers-couplings-is-pooling](../records/reading-anothers-couplings-is-pooling.md), [alignment-direction-under-widening](../records/alignment-direction-under-widening.md), [own-widening-within-the-margin](../records/own-widening-within-the-margin.md), [alignment-approaches-under-the-selection-laws](../records/alignment-approaches-under-the-selection-laws.md), [endogenous-turning-and-clearing-margin](../records/endogenous-turning-and-clearing-margin.md), [master-alignment-spine-and-sharpness](../records/master-alignment-spine-and-sharpness.md), [whole-becoming-master-spine](../records/whole-becoming-master-spine.md), [unified-becoming-over-reals](../records/unified-becoming-over-reals.md), [oplax-history-comparison-and-relational-loss](../records/oplax-history-comparison-and-relational-loss.md), [guarded-double-category-certificate-kernel](../records/guarded-double-category-certificate-kernel.md), [observational-fidelity-and-multi-regime-error](../records/observational-fidelity-and-multi-regime-error.md), [finite-mode-survival-distinguishability](../records/finite-mode-survival-distinguishability.md), [endogenous-detection-before-capture-lock](../records/endogenous-detection-before-capture-lock.md), [open-ended-epoch-handoff](../records/open-ended-epoch-handoff.md), [quantitative-transfer-of-four-guard-failure-regimes](../records/quantitative-transfer-of-four-guard-failure-regimes.md), [causal-cone-downstream-impossibility](../records/causal-cone-downstream-impossibility.md), [handoff-option-value-and-entry-screening](../records/handoff-option-value-and-entry-screening.md), [premise-recognition-envelope-and-refutability](../records/premise-recognition-envelope-and-refutability.md), [performative-and-goodharted-recognition](../records/performative-and-goodharted-recognition.md), [six-seam-alignment-loop](../records/six-seam-alignment-loop.md), [seam-loop-switchover-bridge](../records/seam-loop-switchover-bridge.md), [endogenous-headroom-minimax-dp](../records/endogenous-headroom-minimax-dp.md), [pulse-site-cap-discovery](../records/pulse-site-cap-discovery.md), [affected-party-pre-capture-verification](../records/affected-party-pre-capture-verification.md), [dynamic-site-cap-and-minimax-switchover](../records/dynamic-site-cap-and-minimax-switchover.md), [downstream-concern-and-mediated-return](../records/downstream-concern-and-mediated-return.md) | 03 §1, 05 §7, 05 §8, 07 §6, 07 §7 | proved | 4 |
 
-## K1. Coverage: not met
+## K1. Coverage: met
 
-- connectivity measure is stale: THEOREM-CONNECTIVITY.json records core receipt '20261127T143515.222473Z', current core receipt is '20261127T154024.071030Z'
+No finding.
 
-## K2. Unity: not met
+## K2. Unity: met
 
-- connectivity measure is stale: THEOREM-CONNECTIVITY.json records core receipt '20261127T143515.222473Z', current core receipt is '20261127T154024.071030Z'
+No finding.
 
 ## K3. Premises: met
 
@@ -129,12 +129,12 @@ Resting on no shared law (39), by row:
 
 ## Alignment Spine Extension Audit (Nov 23–25 Core Modules)
 
-Audits `COVERAGE.json`'s `extension_declarations` (59 central declarations across 27 Nov 23–25 core modules) under K1–K5 checks while keeping the 117-declaration baseline rows unchanged. Passing all K1–K5: **0 of 59**; with open findings: **59**. K4 checked 0 `natural_number_laws` entries from this extension (0 means K4 tagged modelling choices only and checked no dense-form obligations).
+Audits `COVERAGE.json`'s `extension_declarations` (59 central declarations across 27 Nov 23–25 core modules) under K1–K5 checks while keeping the 117-declaration baseline rows unchanged. Passing all K1–K5: **56 of 59**; with open findings: **3**. K4 checked 0 `natural_number_laws` entries from this extension (0 means K4 tagged modelling choices only and checked no dense-form obligations).
 
 | Criterion | Met | Findings |
 |---|---|---:|
-| K1 (Coverage) | no | 1 |
-| K2 (Unity) | no | 1 |
+| K1 (Coverage) | yes | 0 |
+| K2 (Unity) | yes | 0 |
 | K3 (Premises) | no | 3 |
 | K4 (Representation) | yes | 0 |
 | K5 (Enclosure) | yes | 0 |
@@ -145,8 +145,6 @@ Supplied parameters found in extension statements: observation (10); significanc
 
 ### Open Extension Findings
 
-- **K1**: connectivity measure is stale: THEOREM-CONNECTIVITY.json records core receipt '20261127T143515.222473Z', current core receipt is '20261127T154024.071030Z'
-- **K2**: connectivity measure is stale: THEOREM-CONNECTIVITY.json records core receipt '20261127T143515.222473Z', current core receipt is '20261127T154024.071030Z'
 - **K3**: Becoming.UnifiedDrawdown.parametric_local_accounts_depletion: takes balance and lists no form over the exchange
 - **K3**: Becoming.EndogenousOrder.assorted_wide_scope_emerges: takes only active relata give and lists no form over the exchange
 - **K3**: Becoming.EvolutionaryDrawdown.derived_surplus_drawdown_collapse: takes balance, activity needing support, only active relata give and lists no form over the exchange
@@ -155,30 +153,30 @@ Supplied parameters found in extension statements: observation (10); significanc
 
 | Module | Declarations | Status |
 |---|---|---|
-| `Becoming.ActiveInquiryLoop` | `ActiveInquiryLoop.exploration_margin_sandwich_viable`, `ActiveInquiryLoop.exploration_deadline_impossibility` | stale/incomplete connectivity |
-| `Becoming.AdaptiveLoops` | `AdaptiveLoops.assume_guarantee_joint_kernel`, `AdaptiveLoops.unread_adaptive_joint_collapse` | stale/incomplete connectivity |
-| `Becoming.AlignmentSpine` | `AlignmentSpine.ComposedSpine.master_alignment_spine_viable`, `AlignmentSpine.ComposedSpine.replace_right_viable` | stale/incomplete connectivity |
-| `Becoming.CausalAbstraction` | `exactCausal_trace_exact_iff`, `laxCausal_openLoop_kernel_transfer` | stale/incomplete connectivity |
-| `Becoming.CausalConeDownstream` | `CausalConeDownstream.cone_refutes_macro_joint_viability`, `CausalConeDownstream.commons_downstream_coupling` | stale/incomplete connectivity |
-| `Becoming.DoubleKernel` | `DoubleKernel.guarded_oplax_sound` | stale/incomplete connectivity |
-| `Becoming.EndogenousDetectionRace` | `EndogenousDetectionRace.mark_kept_locks_out`, `EndogenousDetectionRace.race_in_time` | stale/incomplete connectivity |
-| `Becoming.EndogenousEmergence` | `EndogenousEmergence.endogenous_emergence_sufficiency`, `EndogenousEmergence.item12_endogenous_emergence_and_oplax_master_bridge` | stale/incomplete connectivity |
-| `Becoming.EndogenousOrder` | `EndogenousOrder.assorted_wide_scope_emerges`, `EndogenousOrder.timely_modeSwitch_viability_kernel`, `EndogenousOrder.endogenousOrder_cannot_entail_unrestricted` | stale/incomplete connectivity; open (K3: EndogenousOrder.assorted_wide_scope_emerges) |
-| `Becoming.EndogenousTurning` | `EndogenousTurning.proxy_optimum_overdraw_collapse`, `EndogenousTurning.endogenous_turning_kernel` | stale/incomplete connectivity |
-| `Becoming.EvolutionaryDrawdown` | `EvolutionaryDrawdown.derived_surplus_drawdown_collapse`, `EvolutionaryDrawdown.derived_regime_exhausts_within`, `EvolutionaryDrawdown.openComponent_hide_seals_internal_viability` | stale/incomplete connectivity; open (K3: EvolutionaryDrawdown.derived_surplus_drawdown_collapse) |
-| `Becoming.HandoffOptionEntry` | `HandoffOptionEntry.xor_viable_kernel`, `HandoffOptionEntry.xor_operational_deadline_separation` | stale/incomplete connectivity |
-| `Becoming.MasterSpine` | `MasterSpine.whole_architecture_viable_and_coupled`, `MasterSpine.full_obstruction_and_sharpness_panorama` | stale/incomplete connectivity |
-| `Becoming.MultiScaleViability` | `lax_kernel_of_certificate`, `lax_kernel_of_kernel` | stale/incomplete connectivity |
-| `Becoming.OpenComposition` | `OpenComposition.close_contract_kernel`, `OpenComposition.compose_close_interchange`, `OpenComposition.hidden_coupling_interchange_failure` | stale/incomplete connectivity |
-| `Becoming.OpenEndedComposition` | `OpenEndedComposition.constantEpoch_iff_transformsViably`, `OpenEndedComposition.unanchored_selfRevision_certifies_any_collapse` | stale/incomplete connectivity |
-| `Becoming.OplaxHistory` | `OplaxHistory.exactCausal_lifts_implies_chi_surjective`, `OplaxHistory.causalGoodhart_chi_non_surjective` | stale/incomplete connectivity |
-| `Becoming.PacedStock` | `PacedStock.slack_certifies_fine_kernel`, `PacedStock.pace_margin_feasibility_window_exact`, `PacedStock.coupled_two_rule_impossibility` | stale/incomplete connectivity |
-| `Becoming.PerformativeRecognition` | `PerformativeRecognition.goodharted_premise_satisfaction_impossibility`, `PerformativeRecognition.static_probe_schedule_gamed` | stale/incomplete connectivity |
-| `Becoming.PolyComposition` | `PolyComposition.poly_close_kernel`, `PolyComposition.ofOpenComponent_kernel_iff` | stale/incomplete connectivity |
-| `Becoming.PremiseRecognition` | `PremiseRecognition.passing_finite_monitors_never_entails_eternal_premise`, `PremiseRecognition.clearing_resource_constant_while_habitat_collapses` | stale/incomplete connectivity |
-| `Becoming.RelSpan` | `RelSpan.mapTrace` | stale/incomplete connectivity |
-| `Becoming.ScopeDynamics` | `ScopeDynamics.longHorizon_widens_weighting`, `ScopeDynamics.mutual_fate_selects_wide_scope` | stale/incomplete connectivity |
-| `Becoming.SeamLoop` | `SeamLoop.renewable_reading_via_agree_bus`, `SeamLoop.detected_upgrade_preserves_epoch_kernel_on_run`, `SeamLoop.seamLoop_metaethical_firewall` | stale/incomplete connectivity |
-| `Becoming.StockFlowBridge` | `StockFlowBridge.stockFlow_balances_iff_unitFlow_balances`, `StockFlowBridge.line_coupled_indexed_correspondence` | stale/incomplete connectivity |
-| `Becoming.TransformativeViability` | `widens_implies_transformativeViable`, `not_along_itself_of_transformsViably` | stale/incomplete connectivity |
-| `Becoming.UnifiedDrawdown` | `UnifiedDrawdown.parametric_local_accounts_depletion`, `UnifiedDrawdown.pooled_detects_before_collapse`, `UnifiedDrawdown.restraint_adapter_restores_viability`, `UnifiedDrawdown.sampled_break_concealment` | stale/incomplete connectivity; open (K3: UnifiedDrawdown.parametric_local_accounts_depletion) |
+| `Becoming.ActiveInquiryLoop` | `ActiveInquiryLoop.exploration_margin_sandwich_viable`, `ActiveInquiryLoop.exploration_deadline_impossibility` | pass |
+| `Becoming.AdaptiveLoops` | `AdaptiveLoops.assume_guarantee_joint_kernel`, `AdaptiveLoops.unread_adaptive_joint_collapse` | pass |
+| `Becoming.AlignmentSpine` | `AlignmentSpine.ComposedSpine.master_alignment_spine_viable`, `AlignmentSpine.ComposedSpine.replace_right_viable` | pass |
+| `Becoming.CausalAbstraction` | `exactCausal_trace_exact_iff`, `laxCausal_openLoop_kernel_transfer` | pass |
+| `Becoming.CausalConeDownstream` | `CausalConeDownstream.cone_refutes_macro_joint_viability`, `CausalConeDownstream.commons_downstream_coupling` | pass |
+| `Becoming.DoubleKernel` | `DoubleKernel.guarded_oplax_sound` | pass |
+| `Becoming.EndogenousDetectionRace` | `EndogenousDetectionRace.mark_kept_locks_out`, `EndogenousDetectionRace.race_in_time` | pass |
+| `Becoming.EndogenousEmergence` | `EndogenousEmergence.endogenous_emergence_sufficiency`, `EndogenousEmergence.item12_endogenous_emergence_and_oplax_master_bridge` | pass |
+| `Becoming.EndogenousOrder` | `EndogenousOrder.assorted_wide_scope_emerges`, `EndogenousOrder.timely_modeSwitch_viability_kernel`, `EndogenousOrder.endogenousOrder_cannot_entail_unrestricted` | open (K3: EndogenousOrder.assorted_wide_scope_emerges) |
+| `Becoming.EndogenousTurning` | `EndogenousTurning.proxy_optimum_overdraw_collapse`, `EndogenousTurning.endogenous_turning_kernel` | pass |
+| `Becoming.EvolutionaryDrawdown` | `EvolutionaryDrawdown.derived_surplus_drawdown_collapse`, `EvolutionaryDrawdown.derived_regime_exhausts_within`, `EvolutionaryDrawdown.openComponent_hide_seals_internal_viability` | open (K3: EvolutionaryDrawdown.derived_surplus_drawdown_collapse) |
+| `Becoming.HandoffOptionEntry` | `HandoffOptionEntry.xor_viable_kernel`, `HandoffOptionEntry.xor_operational_deadline_separation` | pass |
+| `Becoming.MasterSpine` | `MasterSpine.whole_architecture_viable_and_coupled`, `MasterSpine.full_obstruction_and_sharpness_panorama` | pass |
+| `Becoming.MultiScaleViability` | `lax_kernel_of_certificate`, `lax_kernel_of_kernel` | pass |
+| `Becoming.OpenComposition` | `OpenComposition.close_contract_kernel`, `OpenComposition.compose_close_interchange`, `OpenComposition.hidden_coupling_interchange_failure` | pass |
+| `Becoming.OpenEndedComposition` | `OpenEndedComposition.constantEpoch_iff_transformsViably`, `OpenEndedComposition.unanchored_selfRevision_certifies_any_collapse` | pass |
+| `Becoming.OplaxHistory` | `OplaxHistory.exactCausal_lifts_implies_chi_surjective`, `OplaxHistory.causalGoodhart_chi_non_surjective` | pass |
+| `Becoming.PacedStock` | `PacedStock.slack_certifies_fine_kernel`, `PacedStock.pace_margin_feasibility_window_exact`, `PacedStock.coupled_two_rule_impossibility` | pass |
+| `Becoming.PerformativeRecognition` | `PerformativeRecognition.goodharted_premise_satisfaction_impossibility`, `PerformativeRecognition.static_probe_schedule_gamed` | pass |
+| `Becoming.PolyComposition` | `PolyComposition.poly_close_kernel`, `PolyComposition.ofOpenComponent_kernel_iff` | pass |
+| `Becoming.PremiseRecognition` | `PremiseRecognition.passing_finite_monitors_never_entails_eternal_premise`, `PremiseRecognition.clearing_resource_constant_while_habitat_collapses` | pass |
+| `Becoming.RelSpan` | `RelSpan.mapTrace` | pass |
+| `Becoming.ScopeDynamics` | `ScopeDynamics.longHorizon_widens_weighting`, `ScopeDynamics.mutual_fate_selects_wide_scope` | pass |
+| `Becoming.SeamLoop` | `SeamLoop.renewable_reading_via_agree_bus`, `SeamLoop.detected_upgrade_preserves_epoch_kernel_on_run`, `SeamLoop.seamLoop_metaethical_firewall` | pass |
+| `Becoming.StockFlowBridge` | `StockFlowBridge.stockFlow_balances_iff_unitFlow_balances`, `StockFlowBridge.line_coupled_indexed_correspondence` | pass |
+| `Becoming.TransformativeViability` | `widens_implies_transformativeViable`, `not_along_itself_of_transformsViably` | pass |
+| `Becoming.UnifiedDrawdown` | `UnifiedDrawdown.parametric_local_accounts_depletion`, `UnifiedDrawdown.pooled_detects_before_collapse`, `UnifiedDrawdown.restraint_adapter_restores_viability`, `UnifiedDrawdown.sampled_break_concealment` | open (K3: UnifiedDrawdown.parametric_local_accounts_depletion) |

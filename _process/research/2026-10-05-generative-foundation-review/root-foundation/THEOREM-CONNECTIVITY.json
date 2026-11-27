@@ -1,11 +1,11 @@
 {
- "commit": "807e02ee7960a0f19789b5fe3aef6a9e7b9cdc94",
+ "commit": "68084bfde1615c0eec50cf14033a16ccd1da6b51",
  "sources_match_commit": true,
- "core_receipt_at_commit": "20261127T143515.222473Z",
+ "core_receipt_at_commit": "20261127T154024.071030Z",
  "lean": "Lean (version 4.30.0-rc2, arm64-apple-darwin24.6.0, commit 3dc1a088b6d2d8eafe25a7cd7ec7b58d731bd7cc, Release)",
  "tracked_modules": 452,
- "constants": 74813,
- "spine_theorems": 22568,
+ "constants": 74818,
+ "spine_theorems": 22570,
  "base": {
   "Process family": [
    "Generative.Process",
@@ -31,14 +31,14 @@
   "statement on World/Flow/Web": 5082,
   "statement on the base only through a law of its own module": 346,
   "proof through a base family": 346,
-  "used by a theorem on the base": 7148,
+  "used by a theorem on the base": 7151,
   "instance on the base recorded": 159,
-  "apart: own vocabulary": 3760,
+  "apart: own vocabulary": 3759,
   "apart: prelude-only statement": 234
  },
- "apart": 3994,
+ "apart": 3993,
  "apart_general_structure_by_design": 1369,
- "apart_otherwise": 2625,
+ "apart_otherwise": 2624,
  "pure_forwarders": {
   "spine theorems that are pure forwarders": 233,
   "of them on the base": 101,
@@ -80,8 +80,8 @@
   "Becoming.TurningInTime": 1,
   "Becoming.AdaptiveLoops": 1
  },
- "apart_used_by_nothing": 1982,
- "apart_roots": 1982,
+ "apart_used_by_nothing": 1981,
+ "apart_roots": 1981,
  "apart_roots_by_category": {
   "model-witness": 930,
   "general-structure": 734,
@@ -135,7 +135,6 @@
   "Becoming.EvaluativeIndependence.independent_necessary_countermodel",
   "Becoming.EvaluativeIndependence.lotteryMin_add_lotteryMax",
   "Becoming.EvaluativeIndependence.lottery_swap_invariant",
-  "Becoming.EvaluativeIndependence.nat_positive_weight_has_nonempty_nonWindowMyopic",
   "Becoming.EvaluativeIndependence.profileMin_add_profileMax",
   "Becoming.EvaluativeIndependence.support_pos_necessary_countermodel",
   "Becoming.EvaluativeIndependence.triangle_no_global_classical_assignment",
@@ -476,13 +475,13 @@
    23,
    30
   ],
-  "Becoming.EvaluativeIndependence": [
-   23,
-   91
-  ],
   "Becoming.HexagramSites": [
    23,
    96
+  ],
+  "Becoming.EvaluativeIndependence": [
+   22,
+   93
   ],
   "Becoming.GrammarTransport": [
    21,
@@ -1240,17 +1239,17 @@
  "rings": {
   "core": {
    "modules": 431,
-   "theorems": 21496,
-   "apart": 3641,
+   "theorems": 21498,
+   "apart": 3640,
    "classes": {
     "statement on both families": 1216,
     "statement on Process/Frame/Run/Trace": 4006,
     "statement on World/Flow/Web": 5057,
     "statement on the base only through a law of its own module": 300,
     "proof through a base family": 335,
-    "used by a theorem on the base": 6782,
+    "used by a theorem on the base": 6785,
     "instance on the base recorded": 159,
-    "apart: own vocabulary": 3425,
+    "apart: own vocabulary": 3424,
     "apart: prelude-only statement": 216
    }
   },
@@ -10574,7 +10573,7 @@
   "Becoming.EvaluativeIndependence.not_rivalPredicate_implies_all_iff_dne": "apart: own vocabulary",
   "Becoming.EvaluativeIndependence.windowSum_ge_len_of_positive": "used by a theorem on the base",
   "Becoming.EvaluativeIndependence.nat_positive_weight_not_uniformly_window_dominated": "used by a theorem on the base",
-  "Becoming.EvaluativeIndependence.nat_positive_weight_has_nonempty_nonWindowMyopic": "apart: own vocabulary",
+  "Becoming.EvaluativeIndependence.nat_positive_weight_has_nonempty_nonWindowMyopic": "used by a theorem on the base",
   "Becoming.EvaluativeIndependence.windowSum_myopicPositiveWeightOf": "used by a theorem on the base",
   "Becoming.EvaluativeIndependence.positive_everywhere_yet_arbitrarily_myopic": "used by a theorem on the base",
   "Becoming.EvaluativeIndependence.nonWindowMyopic_not_entails": "used by a theorem on the base",
@@ -10618,8 +10617,10 @@
   "Becoming.EvaluativeIndependence.stochastic_risk_attitude_reversal": "used by a theorem on the base",
   "Becoming.EvaluativeIndependence.risk_attitude_not_entails_both": "used by a theorem on the base",
   "Becoming.EvaluativeIndependence.triangle_each_context_has_local_section": "used by a theorem on the base",
+  "Becoming.EvaluativeIndependence.triangle_any_two_contexts_have_common_section": "used by a theorem on the base",
   "Becoming.EvaluativeIndependence.triangle_no_global_section": "used by a theorem on the base",
   "Becoming.EvaluativeIndependence.triangle_no_global_classical_assignment": "apart: own vocabulary",
+  "Becoming.EvaluativeIndependence.specker_contextual_valuations_not_entails": "used by a theorem on the base",
   "Becoming.EvaluativeIndependence.context_indexed_not_entails": "used by a theorem on the base",
   "Becoming.EvaluativeIndependence.coupled_orbit_invariant_beyond_obs": "used by a theorem on the base",
   "Becoming.EvaluativeIndependence.hObs_necessary_countermodel": "apart: own vocabulary",
