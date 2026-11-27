@@ -351,7 +351,7 @@
  },
  "counts": {
   "A": 33,
-  "B": 31,
+  "B": 32,
   "C": 23,
   "D": 43,
   "E": 10,
@@ -74640,6 +74640,118 @@
      "theorems_of_the_receipt_without_row": [],
      "receipt_declarations_not_theorems": [],
      "not_in_the_receipt_as_written": []
+    },
+    "no_row": {
+     "in_modules_behind": [],
+     "other": []
+    }
+   }
+  },
+  {
+   "id": "generative-viability-core",
+   "name": {
+    "en": "Open Viability-Refinement constructive core across L1, continuous L2 FEP bridges, and L3 subalgebras"
+   },
+   "family": "B",
+   "mechanism": {
+    "en": "Unifies partition refinement, closed-loop residual split proposal triggering, inductive viability certification, complementary witness pooling, shared-reserve revocable gates, L2 variational free-energy specialization (tau=0 minimax vs tau=1 FE + cone), and L3 dynamic Type I subalgebra widening under J(O; b) := V_O(b) + ifaceDraw(O)."
+   },
+   "records": [
+    "generative-viability-core"
+   ],
+   "standing": [
+    {
+     "record": "generative-viability-core",
+     "status": "recorded-checked",
+     "kind": "theorem"
+    }
+   ],
+   "declarations": [
+    "GenerativeViability.fiberHeadroom_mono_of_refines",
+    "GenerativeViability.noise_split_weakly_worsens_and_strict_of_fin",
+    "GenerativeViability.boundary_sweet_spot_sandwich",
+    "GenerativeViability.empirical_residual_triggers_split_proposal",
+    "GenerativeViability.inductiveRenewSafe_gives_certificate",
+    "GenerativeViability.complementary_xor_strict_gain_witness",
+    "GenerativeViability.openComponents_sharedPool_gate_bridge",
+    "GenerativeViability.refined_macro_kernel_certifies_viability",
+    "GenerativeViability.variational_burden_minimax_at_zero",
+    "GenerativeViability.variational_burden_freeEnergy_and_cone_iff",
+    "GenerativeViability.operational_widening_qubit_witness",
+    "GenerativeViability.commutative_subalgebra_reduces_to_partition",
+    "GenerativeViability.incompatible_probe_raises_l3_burden",
+    "GenerativeViability.generative_viability_not_entails"
+   ],
+   "base": "any type",
+   "hypotheses": [
+    {
+     "record": "generative-viability-core",
+     "index": 1,
+     "text": {
+      "en": "Lean v4.30.0-rc2 Tier B #20 package (132 theorems / 256 declarations across 3 source submodules + root re-export): Core has 0 axioms (7 compiler-generated structure .mk.injEq constants on propext unused by source declarations); ContinuousFEPBridge and DynamicSubalgebraBoundary import prebuilt Mathlib ea11ccc0c5c7c4c562742e918fe2e0b2814a58aa with standard axioms [Classical.choice, Quot.sound, propext]."
+     }
+    },
+    {
+     "record": "generative-viability-core",
+     "index": 2,
+     "text": {
+      "en": "Finite state/action/probe lists in L1, discrete finite-support distributions in L2 variational bridges, and finite-dimensional Type I matrix direct-sum subalgebras in L3."
+     }
+    }
+   ],
+   "forbids": {
+    "en": "Inferring strict worst-case burden drops on untried actions from finite residual triggers alone, bypassing non-commutative Luders disturbance, or deriving Unrestricted from dynamics."
+   },
+   "exits": [],
+   "transitions": [],
+   "tests": [],
+   "open": [
+    {
+     "en": "Pre-registered v2.3.0 empirical lab (5001..5040) keeps honest defeats on R3 near-floor lagged discovery (0.550 < 0.700), R5 clean counterfactual under high noise (0.675 < 0.700 vs 0.000 wall), and 1 coarse-fiber breach (seed 5029 tick 29) open for future work.",
+     "source": "experiments/generative-viability-lab/RESULTS.md#failure-first-headline-defeated-hypotheses-h3-h5-and-coarse-fiber-breach"
+    }
+   ],
+   "valence": "none asserted",
+   "beyond": {
+    "en": "Tier B #20 constructive core package joining L1 zero-axiom Core, L2 Mathlib FEP bridges, and L3 Type I dynamic subalgebra boundaries."
+   },
+   "sources": [
+    "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/ONE-PAGE-GENERATIVE-CORE.md#the-open-viabilityrefinement-principle-one-page-constructive-core"
+   ],
+   "standing_without_record": null,
+   "premises": [
+    {
+     "law": "GenerativeViability.inductiveRenewSafe_gives_certificate",
+     "takes": [
+      "card-discrete-steps"
+     ]
+    }
+   ],
+   "uses_between_proofs": {
+    "read": 0,
+    "uses": [],
+    "chains": [],
+    "used_by": [],
+    "shared": [],
+    "not_read": {
+     "theorems_of_the_receipt_without_row": [],
+     "receipt_declarations_not_theorems": [],
+     "not_in_the_receipt_as_written": [
+      "GenerativeViability.fiberHeadroom_mono_of_refines",
+      "GenerativeViability.noise_split_weakly_worsens_and_strict_of_fin",
+      "GenerativeViability.boundary_sweet_spot_sandwich",
+      "GenerativeViability.empirical_residual_triggers_split_proposal",
+      "GenerativeViability.inductiveRenewSafe_gives_certificate",
+      "GenerativeViability.complementary_xor_strict_gain_witness",
+      "GenerativeViability.openComponents_sharedPool_gate_bridge",
+      "GenerativeViability.refined_macro_kernel_certifies_viability",
+      "GenerativeViability.variational_burden_minimax_at_zero",
+      "GenerativeViability.variational_burden_freeEnergy_and_cone_iff",
+      "GenerativeViability.operational_widening_qubit_witness",
+      "GenerativeViability.commutative_subalgebra_reduces_to_partition",
+      "GenerativeViability.incompatible_probe_raises_l3_burden",
+      "GenerativeViability.generative_viability_not_entails"
+     ]
     },
     "no_row": {
      "in_modules_behind": [],

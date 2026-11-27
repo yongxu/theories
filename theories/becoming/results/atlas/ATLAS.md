@@ -12,12 +12,12 @@ The atlas's views: **the atlas** · [the premise ledger](PREMISES.md) · [the te
 
 The account's dynamics (attractors, locks, drains, absorptions, cycles, closures and kept regions), each with the records and declarations that state it. The atlas is a curated layer beside the records ([vocabulary](vocabulary.json), [entries](entries)); it creates no result and strengthens no proof. It adds nothing to how far anything has been seen: an entry shows each of its records' status and kind as the record says, never merged into one scale, and an entry with no record says whether it is argued, conjectured, a reading or open, and cites where. Hypotheses are quoted from the records by their place in the record's list, counted from 1. The atlas maps dynamics: how what one opens or closes ranks is [chapter 7's question](../../chapters/07-SIGNIFICANCE.md), where widening and narrowing are more and less future, not good and evil, so no entry marks a dynamic good or bad, and what one does to what lies beyond its couplings is under *Beyond its couplings*. The lines on uses between proofs, last in an entry's section, are no part of the curated layer: they are computed at each render from what Lean printed of its proof terms and from the declarations the entries list, and typed by no one; they too create no result.
 
-246 dynamics, by family. It is a catalogue to look things up in, not to read through: each family has a page, which opens with its index, and an entry's section there holds the rest.
+247 dynamics, by family. It is a catalogue to look things up in, not to read through: each family has a page, which opens with its index, and an entry's section there holds the rest.
 
 | Family | Dynamics |
 |---|---:|
 | [A. Absorption and ending](families/a.md) | 33 |
-| [B. Drains beyond what couples in](families/b.md) | 31 |
+| [B. Drains beyond what couples in](families/b.md) | 32 |
 | [C. Capture of the selection](families/c.md) | 23 |
 | [D. Locks of knowing](families/d.md) | 43 |
 | [E. Waiting and reciprocity](families/e.md) | 10 |
@@ -104,6 +104,7 @@ The account's dynamics (attractors, locks, drains, absorptions, cycles, closures
 | <a id="draws-on-a-shared-stock"></a><a id="draws-on-one-shared-stock-joint-fit-versus-individual-fit"></a>[Draws on one shared stock: joint fit versus individual fit](families/b.md#draws-on-a-shared-stock) | [draws-on-a-shared-stock](../records/draws-on-a-shared-stock.md) | any type | recorded-checked (theorem) | 1 | 0 |
 | <a id="equal-totals-can-hide-what-a-capacity-carries"></a><a id="organized-scale-loop-equal-totals-hiding-carried-capacity-and-withdrawal"></a>[Organized scale-loop: equal totals hiding carried capacity and withdrawal](families/b.md#equal-totals-can-hide-what-a-capacity-carries) | [equal-totals-can-hide-what-a-capacity-carries](../records/equal-totals-can-hide-what-a-capacity-carries.md) | periphery | recorded-checked (theorem) | 1 | 0 |
 | <a id="downstream-concern-and-mediated-return"></a><a id="downstream-concern-transfer-on-template-chains-tripartite-separation-and-l-hop-mediated-return"></a>[Downstream concern transfer on template chains, tripartite separation, and L-hop mediated return](families/b.md#downstream-concern-and-mediated-return) | [downstream-concern-and-mediated-return](../records/downstream-concern-and-mediated-return.md) | any type | recorded-checked (theorem) | 2 | 1 |
+| <a id="generative-viability-core"></a><a id="open-viability-refinement-constructive-core-across-l1-continuous-l2-fep-bridges-and-l3-subalgebras"></a>[Open Viability-Refinement constructive core across L1, continuous L2 FEP bridges, and L3 subalgebras](families/b.md#generative-viability-core) | [generative-viability-core](../records/generative-viability-core.md) | any type | recorded-checked (theorem) | 0 | 1 |
 
 <a id="family-c"></a>
 ## C. Capture of the selection

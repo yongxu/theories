@@ -55,7 +55,7 @@ Rather than skimming hundreds of module summaries, trace **one** concrete cross-
 2. **Read the exact Lean proof head & witness:** open [`SeamLoop.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoop.lean#L760-L826) (`sharedFacadePlant` and `recognition_backedge_witness`, lines 760–826). Verify directly:
    - On one shared plant (`initPlant 6`, draining `2`/step, collapsing at `t_dead = 3`), the reserve-reading monitor `stepViolationMonitor 1` (sound for `BoundedLinearReserve 1`) refutes at `t_ref = 1`, switches to `safeStep`, and keeps `1 ≤ sub` for all `t : Nat`.
    - On the exact same plant, every sound `obs`-only monitor (sound for `PlantPremise`) stays undecided (`.u`) through `t = 3`, never switches, and lands at `sub = 0`.
-3. **Run the hypothesis-dropping tamper suite (`6/6` under `-O`, ~37s with Lean `v4.30.0-rc2`) and check periphery isolation (`19/19`, `0` stale):**
+3. **Run the hypothesis-dropping tamper suite (`6/6` under `-O`, ~37s with Lean `v4.30.0-rc2`) and check periphery isolation (`20/20`, `0` stale):**
 
 ```bash
 PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m unittest experiments/hard-unknowns/test_seam_loop_tampers.py -v
@@ -64,7 +64,7 @@ python3 -B experiments/integrated-correction/general-framework/generative-basis/
 
 **Confirm:**
 - All `6` tests in [`test_seam_loop_tampers.py`](../../experiments/hard-unknowns/test_seam_loop_tampers.py) pass — confirming clean `0`-axiom baseline compilation and verifying that mutating `SeamLoop.lean` (including claiming the blind `obs`-only closed-loop plant survives at `t = 3`, or injecting `sorry`) is rejected.
-- `check_periphery.py --check-stale` reports `"total": 19, "stale_count": 0` across all `17` Mathlib `v4.30.0-rc2` modules (`9` `L2-continuous` + `1` `L3-operator` `QuantumOperatorLayer` + `7` `bridges-domain`) and `2` non-Mathlib `v4.30.0-rc2` modules (`bridges-legacy`) in [`periphery-manifest.json`](../../experiments/integrated-correction/general-framework/generative-basis/lean/periphery-manifest.json).
+- `check_periphery.py --check-stale` reports `"total": 20, "stale_count": 0` across all `18` Mathlib `v4.30.0-rc2` modules (`10` `L2-continuous` including [`GenerativeViability`](../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/ONE-PAGE-GENERATIVE-CORE.md) + `1` `L3-operator` `QuantumOperatorLayer` + `7` `bridges-domain`) and `2` non-Mathlib `v4.30.0-rc2` modules (`bridges-legacy`) in [`periphery-manifest.json`](../../experiments/integrated-correction/general-framework/generative-basis/lean/periphery-manifest.json).
 
 ---
 

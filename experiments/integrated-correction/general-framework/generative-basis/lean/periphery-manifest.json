@@ -270,6 +270,20 @@
       "receipt": "quantum-operator-layer/quantum-operator-layer-verification.json",
       "checker": "quantum-operator-layer/check_quantum_operator_layer.py",
       "record": "quantum-operator-layer-three-layer-architecture"
+    },
+    {
+      "module": "GenerativeViability",
+      "region": "dynamics",
+      "layer": "L2-continuous",
+      "package": "BecomingMath",
+      "role": "constructive-generative-viability-core",
+      "axiom_policy": "standard-mathlib",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": true,
+      "source": "generative-viability/GenerativeViability.lean",
+      "receipt": "generative-viability/generative-viability-verification.json",
+      "checker": "generative-viability/check_generative_viability.py",
+      "record": "generative-viability-core"
     }
   ]
 }

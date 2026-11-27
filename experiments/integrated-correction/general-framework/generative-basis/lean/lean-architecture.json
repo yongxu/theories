@@ -52,7 +52,8 @@
         "SurvivalDistinguishability",
         "QuantitativeTransfer",
         "InterfaceBits",
-        "MovingFeatureCone"
+        "MovingFeatureCone",
+        "GenerativeViability"
       ],
       "mathlib": true,
       "axiom_policy": "standard-mathlib",
@@ -67,7 +68,8 @@
         "SurvivalDistinguishability",
         "QuantitativeTransfer",
         "InterfaceBits",
-        "MovingFeatureCone"
+        "MovingFeatureCone",
+        "GenerativeViability"
       ]
     },
     "L3-operator": {

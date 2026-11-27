@@ -58,9 +58,9 @@
   ]
  },
  "counts": {
-  "laws": 4629,
+  "laws": 4632,
   "no_declarations": 9,
-  "outside": 458,
+  "outside": 461,
   "grammar": 1192,
   "balance, represented": 644,
   "anchor, not reached": 103,
@@ -24073,6 +24073,89 @@
     ],
     "grammar": true,
     "dependence": "grammar"
+   }
+  ],
+  "generative-viability-core": [
+   {
+    "law": 1,
+    "declarations": [
+     "GenerativeViability.fiberHeadroom_mono_of_refines",
+     "GenerativeViability.noise_split_weakly_worsens_and_strict_of_fin",
+     "GenerativeViability.boundary_sweet_spot_sandwich",
+     "GenerativeViability.xor_greedy_single_probe_stalls",
+     "GenerativeViability.empirical_residual_triggers_split_proposal",
+     "GenerativeViability.closedLoop_equal_probe_residual_triggers_split",
+     "GenerativeViability.inductiveRenewSafe_gives_certificate",
+     "GenerativeViability.fibreConsistent_commutes_and_headroom",
+     "GenerativeViability.prodOnt_jointFiberGain_nonneg",
+     "GenerativeViability.redundant_witness_worsens_burden",
+     "GenerativeViability.complementary_xor_strict_gain_witness",
+     "GenerativeViability.openComponents_compose_preserves_kernel",
+     "GenerativeViability.openComponents_sharedPool_gate_bridge",
+     "GenerativeViability.postProposalHeadroomGate_preserves_floor",
+     "GenerativeViability.strictNonDrainGate_rejects_net_drain",
+     "GenerativeViability.genuineGenViabilityLaw_inhabited",
+     "GenerativeViability.generative_viability_not_entails"
+    ],
+    "outside": [
+     "GenerativeViability.fiberHeadroom_mono_of_refines",
+     "GenerativeViability.noise_split_weakly_worsens_and_strict_of_fin",
+     "GenerativeViability.boundary_sweet_spot_sandwich",
+     "GenerativeViability.xor_greedy_single_probe_stalls",
+     "GenerativeViability.empirical_residual_triggers_split_proposal",
+     "GenerativeViability.closedLoop_equal_probe_residual_triggers_split",
+     "GenerativeViability.inductiveRenewSafe_gives_certificate",
+     "GenerativeViability.fibreConsistent_commutes_and_headroom",
+     "GenerativeViability.prodOnt_jointFiberGain_nonneg",
+     "GenerativeViability.redundant_witness_worsens_burden",
+     "GenerativeViability.complementary_xor_strict_gain_witness",
+     "GenerativeViability.openComponents_compose_preserves_kernel",
+     "GenerativeViability.openComponents_sharedPool_gate_bridge",
+     "GenerativeViability.postProposalHeadroomGate_preserves_floor",
+     "GenerativeViability.strictNonDrainGate_rejects_net_drain",
+     "GenerativeViability.genuineGenViabilityLaw_inhabited",
+     "GenerativeViability.generative_viability_not_entails"
+    ]
+   },
+   {
+    "law": 2,
+    "declarations": [
+     "GenerativeViability.viable_kernel_via_slack_refinement",
+     "GenerativeViability.refined_macro_kernel_certifies_viability",
+     "GenerativeViability.variational_burden_minimax_at_zero",
+     "GenerativeViability.variational_burden_freeEnergy_and_cone_iff",
+     "GenerativeViability.expectedFreeEnergy_policy_compatibility",
+     "GenerativeViability.two_world_exteroceptive_wall",
+     "GenerativeViability.phase_coupled_fixed_partition_wall"
+    ],
+    "outside": [
+     "GenerativeViability.viable_kernel_via_slack_refinement",
+     "GenerativeViability.refined_macro_kernel_certifies_viability",
+     "GenerativeViability.variational_burden_minimax_at_zero",
+     "GenerativeViability.variational_burden_freeEnergy_and_cone_iff",
+     "GenerativeViability.expectedFreeEnergy_policy_compatibility",
+     "GenerativeViability.two_world_exteroceptive_wall",
+     "GenerativeViability.phase_coupled_fixed_partition_wall"
+    ]
+   },
+   {
+    "law": 3,
+    "declarations": [
+     "GenerativeViability.subalgebraHeadroom_eq_inf_of_remedies_nil",
+     "GenerativeViability.operational_subalgebra_widening_lowers_burden",
+     "GenerativeViability.operational_widening_qubit_witness",
+     "GenerativeViability.commutative_subalgebra_reduces_to_partition",
+     "GenerativeViability.luders_disturbance_enters_ifaceDraw",
+     "GenerativeViability.incompatible_probe_raises_l3_burden"
+    ],
+    "outside": [
+     "GenerativeViability.subalgebraHeadroom_eq_inf_of_remedies_nil",
+     "GenerativeViability.operational_subalgebra_widening_lowers_burden",
+     "GenerativeViability.operational_widening_qubit_witness",
+     "GenerativeViability.commutative_subalgebra_reduces_to_partition",
+     "GenerativeViability.luders_disturbance_enters_ifaceDraw",
+     "GenerativeViability.incompatible_probe_raises_l3_burden"
+    ]
    }
   ],
   "giving-that-waits-on-giving": [

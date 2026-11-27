@@ -3070,6 +3070,11 @@
       "region": "significance",
       "base": "general",
       "note": "Becoming.DownstreamConcernAndMediatedReturn: chain-context concern acquisition, tripartite separation, and L-hop mediated return"
+    },
+    "generative-viability-core": {
+      "region": "map",
+      "base": "periphery",
+      "note": "Tier B #20 GenerativeViability: Open Viability-Refinement J(O;b) across 0-axiom L1 Core, L2 ContinuousFEPBridge, and L3 DynamicSubalgebraBoundary"
     }
   },
   "modules": {
@@ -5397,6 +5402,11 @@
       "region": "significance",
       "base": "general",
       "note": "L2 (08 §12 #12 / F5): 0-axiom chain-context concern transfer (subsuming TransferredConcernChain), tripartite not_entails, and L-hop mediated return"
+    },
+    "GenerativeViability": {
+      "region": "map",
+      "base": "periphery",
+      "note": "L2-continuous (#20): constructive Open Viability-Refinement core uniting 0-axiom Core, L2 Mathlib FEP/slack bridges, and L3 Type I dynamic subalgebras"
     }
   }
 }

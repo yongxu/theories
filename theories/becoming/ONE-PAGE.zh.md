@@ -2,6 +2,8 @@
 
 [English](ONE-PAGE.md) · [首页](../../README.zh.md) · **一页** · [用途](USES.zh.md) · [实例](USES-EXAMPLES.zh.md) · [总览](THE-THEORY-OF-BECOMING.zh.md) · [八章（英文）](chapters/README.md) · [古文（第六章）](chapters/06-CLASSICAL-TEXTS.md) · [检验](../../TESTS.zh.md) · [图集（英文）](results/atlas/ATLAS.md) · [对照表](results/atlas/CROSSWALK.zh.md) · [怎样长成](../LINEAGE.zh.md) · [术语表](../../GLOSSARY.zh.md) · [审查包](review/README.zh.md)
 
+*本版落后于英文版：它依 2026 年 11 月 27 日的[英文版](ONE-PAGE.md)译出，英文版此后有改动，本版尚未随之修订；有出入处，以英文版为准。*
+
 [规范地图](CANONICAL-MAP.zh.md) · [Canonical map](CANONICAL-MAP.md) · [对齐基础](ALIGNMENT-FOUNDATION.zh.md) · [1 小时审计指南](HUMAN-AUDIT-GUIDE.zh.md) · [守卫对齐运行时](../../experiments/guarded-alignment-runtime/README.md) · [神经对齐压力实验室](../../experiments/neural-alignment-stress-lab/RESULTS.md)
 
 *约十五至二十分钟读完。较短的读法：**它是什么**、**一个情形**、下表与**伦理**（约八至十分钟）。下一步：[规范地图](CANONICAL-MAP.zh.md#quick-tour)（约六至七分钟导览），或[总览](THE-THEORY-OF-BECOMING.zh.md)（约八十一至一百零六分钟）。*
@@ -46,7 +48,7 @@
 
 **根。** 只有一种符号：关系，读作缘（条件）。相同总是某一方面的相同，即一个*类*。一次发生作为另一次发生的缘、两者在某个类下又相同时，后者便*续*前者。在部分与样式两个粒度上，一个进程可以*生成*、*守*或*退化*。在核心结果中，少数是根的特例，更多是在证明中用到根的定理，大多数一条也不用（[08 §7](chapters/08-METHOD.md#r-one-root-to-its-edge)）。“关系性的展开只有一个”是已论证的论题：取用者与被取用者是同一个关系项的两种角色，认知者与所知同属一个[读取之环](chapters/03-KNOWING.md#the-reading-loop)（[08](chapters/08-METHOD.md#one-relational-unfolding)）。另见[理论图](results/THEORY-GRAPH.md)与[地形](results/atlas/TERRAIN.md)。
 
-**对齐与未决者。** 对齐追问：哪些不同对人与 AI 的联合选择造成差别（[07 §6](chapters/07-SIGNIFICANCE.md#alignment-without-premise)，[目标](../../GOALS.md#generative-alignment)）——要让未读损失在越过不可回返之点前仍能扭转规则（[02 §11](chapters/02-MAP.md#r-turning-in-time)）。我们向 AI 提供的方向，是在延续条件、J1–J4 以及与实际系统的对应之下提出的；其定理取 J1/J2，按各动作的结果所容纳者来比较诸动作，不使用延续条件；在该条件之下来读，所比较的每一项容纳从每一个立场看都算数（[07 §7](chapters/07-SIGNIFICANCE.md#r-alignment-direction-under-widening)）。整项纲领立于三层协同之上（[方向页](../../_process/DIRECTION.md)）：耦合适应系统的对齐动力学、与隔离的 Mathlib 外围（形式语义依次横跨确定性关系、经典概率与有限维非对易算子代数 [`QuantumOperatorLayer`](results/records/quantum-operator-layer-three-layer-architecture.md)）及运行时检查分开的零公理 Lean 核心，以及隔着 `not_entails` 与动力学并立的智慧（[第六章](chapters/06-CLASSICAL-TEXTS.md)、[对照表](results/atlas/CROSSWALK.zh.md)）与生生。
+**对齐与未决者。** 对齐追问：哪些不同对人与 AI 的联合选择造成差别（[07 §6](chapters/07-SIGNIFICANCE.md#alignment-without-premise)，[目标](../../GOALS.md#generative-alignment)）——要让未读损失在越过不可回返之点前仍能扭转规则（[02 §11](chapters/02-MAP.md#r-turning-in-time)）。我们向 AI 提供的方向，是在延续条件、J1–J4 以及与实际系统的对应之下提出的；其定理取 J1/J2，按各动作的结果所容纳者来比较诸动作，不使用延续条件；在该条件之下来读，所比较的每一项容纳从每一个立场看都算数（[07 §7](chapters/07-SIGNIFICANCE.md#r-alignment-direction-under-widening)）。整项纲领立于三层协同之上（[方向页](../../_process/DIRECTION.md)）：耦合适应系统的对齐动力学、与隔离的 Mathlib 外围（形式语义依次横跨确定性关系、经典概率〔含构造性 [`GenerativeViability`](results/records/generative-viability-core.md) 核心与[多智能体基准结果](../../experiments/generative-viability-lab/RESULTS.md)〕与有限维非对易算子代数 [`QuantumOperatorLayer`](results/records/quantum-operator-layer-three-layer-architecture.md)）及运行时检查分开的零公理 Lean 核心，以及隔着 `not_entails` 与动力学并立的智慧（[第六章](chapters/06-CLASSICAL-TEXTS.md)、[对照表](results/atlas/CROSSWALK.zh.md)）与生生。
 
 单一权威回执总账（实时零公理核心闭包、隔离外围、已登记记录，以及提案检查加 Ville `trajectory_audit.py` 运行时计数）见[规范地图](CANONICAL-MAP.zh.md)与[首页](../../README.zh.md)。全部冻结经验日志、反驳（`UE31b`、`MQ3`、`MQ7`、`VD1`）、断裂桥接（`EM1`、`IN1`、`LA2`）与神经失效壁垒（`B4` 仍有 `25–50%` 受护崩塌、`B5` `4/11` 项预测未通过）见[检验](../../TESTS.zh.md)与[神经对齐压力实验室结果](../../experiments/neural-alignment-stress-lab/RESULTS.md)。
 

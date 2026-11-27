@@ -93,6 +93,11 @@ name = "MovingFeatureCone"
 srcDir = "moving-feature-cone"
 roots = ["MovingFeatureCone"]
 
+[[lean_lib]]
+name = "GenerativeViability"
+srcDir = "generative-viability"
+roots = ["GenerativeViability"]
+
 # --- L3 Non-Commutative Operator Layer (Mathlib) ---
 
 [[lean_lib]]

@@ -20,22 +20,22 @@
     "classification": "Path-based documentary roles; working-source is not a claim of accepted, complete, canonical or checked status. A file containing only #print axioms and no inventoried named declarations is an audit-driver."
   },
   "statistics": {
-    "lean_paths": 2423,
-    "distinct_byte_contents": 2015,
+    "lean_paths": 2427,
+    "distinct_byte_contents": 2019,
     "byte_identical_duplicate_groups": 139,
     "roles": {
       "audit-driver": 13,
       "development-attempt": 1305,
       "historical-draft": 3,
       "imported-archive": 23,
-      "working-source": 1079
+      "working-source": 1083
     },
-    "working_named_theorem_lemma_occurrences": 35431,
-    "working_explicit_named_declaration_occurrences": 52832,
+    "working_named_theorem_lemma_occurrences": 35563,
+    "working_explicit_named_declaration_occurrences": 53088,
     "working_groups": {
       "abstraction": 45,
       "becoming-core": 432,
-      "becoming-periphery": 25,
+      "becoming-periphery": 29,
       "becoming-ring": 18,
       "concern": 15,
       "core": 149,
@@ -18332,6 +18332,44 @@
       "direct_documentation_links_from": [
         "RESULTS.md"
       ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability.lean",
+      "sha256": "ace43cb5331f5fc935bbe247110bdaed1bbcbb1772ad408150076fff19a12d57",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "RESULTS.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ContinuousFEPBridge.lean",
+      "sha256": "cd57ae5f668967d520800cfc6c0bc4d9931962ae297303b180017b11a9fe8a7c",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/Core.lean",
+      "sha256": "9095cd62eb21c481c00f219ea08cc2564eb993e1dbdf967f6b1156ad8c52c6fd",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/DynamicSubalgebraBoundary.lean",
+      "sha256": "ea6bac8e440f810d45c04975620d3a6ecfdd8e3888aab44bd2b4a4949e2c8aa2",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
       "proof_status": "not_assessed_by_catalogue"
     },
     {
@@ -364161,6 +364199,1076 @@
       },
       "print_axioms_commands": 30
     },
+    "9095cd62eb21c481c00f219ea08cc2564eb993e1dbdf967f6b1156ad8c52c6fd": {
+      "byte_size": 106700,
+      "line_count": 2024,
+      "imports": [
+        "Becoming.CoreHelpers",
+        "Becoming.EndogenousHeadroomDP",
+        "Becoming.Viability",
+        "Becoming.OpenComposition",
+        "Becoming.HandoffOptionEntry",
+        "Becoming.PulseSiteCapDiscovery",
+        "Becoming.DynamicSiteCapDiscovery",
+        "Becoming.Significance",
+        "Becoming.ProjectedLaws",
+        "Becoming.HeldForReading"
+      ],
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "Plant",
+          "qualified_name_hint": "GenerativeViability.Plant",
+          "line": 35
+        },
+        {
+          "kind": "def",
+          "name": "Plant.stepDebit",
+          "qualified_name_hint": "GenerativeViability.Plant.stepDebit",
+          "line": 42
+        },
+        {
+          "kind": "structure",
+          "name": "Partition",
+          "qualified_name_hint": "GenerativeViability.Partition",
+          "line": 45
+        },
+        {
+          "kind": "structure",
+          "name": "Probe",
+          "qualified_name_hint": "GenerativeViability.Probe",
+          "line": 49
+        },
+        {
+          "kind": "def",
+          "name": "extLt",
+          "qualified_name_hint": "GenerativeViability.extLt",
+          "line": 53
+        },
+        {
+          "kind": "abbrev",
+          "name": "ExtLt",
+          "qualified_name_hint": "GenerativeViability.ExtLt",
+          "line": 58
+        },
+        {
+          "kind": "theorem",
+          "name": "extLt_fin_iff",
+          "qualified_name_hint": "GenerativeViability.extLt_fin_iff",
+          "line": 60
+        },
+        {
+          "kind": "theorem",
+          "name": "extLe_antisymm",
+          "qualified_name_hint": "GenerativeViability.extLe_antisymm",
+          "line": 63
+        },
+        {
+          "kind": "theorem",
+          "name": "extLt_not_le",
+          "qualified_name_hint": "GenerativeViability.extLt_not_le",
+          "line": 72
+        },
+        {
+          "kind": "theorem",
+          "name": "extLt_of_lt_le",
+          "qualified_name_hint": "GenerativeViability.extLt_of_lt_le",
+          "line": 78
+        },
+        {
+          "kind": "theorem",
+          "name": "extLt_of_le_lt",
+          "qualified_name_hint": "GenerativeViability.extLt_of_le_lt",
+          "line": 87
+        },
+        {
+          "kind": "theorem",
+          "name": "extLe_fin_zero",
+          "qualified_name_hint": "GenerativeViability.extLe_fin_zero",
+          "line": 96
+        },
+        {
+          "kind": "theorem",
+          "name": "extAdd_fin_zero_left",
+          "qualified_name_hint": "GenerativeViability.extAdd_fin_zero_left",
+          "line": 100
+        },
+        {
+          "kind": "theorem",
+          "name": "extAdd_inf_left",
+          "qualified_name_hint": "GenerativeViability.extAdd_inf_left",
+          "line": 104
+        },
+        {
+          "kind": "theorem",
+          "name": "extAdd_mono",
+          "qualified_name_hint": "GenerativeViability.extAdd_mono",
+          "line": 108
+        },
+        {
+          "kind": "theorem",
+          "name": "extLe_add_left",
+          "qualified_name_hint": "GenerativeViability.extLe_add_left",
+          "line": 122
+        },
+        {
+          "kind": "theorem",
+          "name": "extLe_add_right",
+          "qualified_name_hint": "GenerativeViability.extLe_add_right",
+          "line": 126
+        },
+        {
+          "kind": "theorem",
+          "name": "extAdd_assoc",
+          "qualified_name_hint": "GenerativeViability.extAdd_assoc",
+          "line": 131
+        },
+        {
+          "kind": "theorem",
+          "name": "extAdd_fin_lt_right",
+          "qualified_name_hint": "GenerativeViability.extAdd_fin_lt_right",
+          "line": 138
+        },
+        {
+          "kind": "def",
+          "name": "memNat",
+          "qualified_name_hint": "GenerativeViability.memNat",
+          "line": 142
+        },
+        {
+          "kind": "theorem",
+          "name": "memNat_true_iff",
+          "qualified_name_hint": "GenerativeViability.memNat_true_iff",
+          "line": 146
+        },
+        {
+          "kind": "theorem",
+          "name": "memNat_false_iff",
+          "qualified_name_hint": "GenerativeViability.memNat_false_iff",
+          "line": 157
+        },
+        {
+          "kind": "def",
+          "name": "dedupNat",
+          "qualified_name_hint": "GenerativeViability.dedupNat",
+          "line": 160
+        },
+        {
+          "kind": "theorem",
+          "name": "mem_dedupNat_iff",
+          "qualified_name_hint": "GenerativeViability.mem_dedupNat_iff",
+          "line": 164
+        },
+        {
+          "kind": "theorem",
+          "name": "distinct_dedupNat",
+          "qualified_name_hint": "GenerativeViability.distinct_dedupNat",
+          "line": 179
+        },
+        {
+          "kind": "theorem",
+          "name": "dedupNat_length_le",
+          "qualified_name_hint": "GenerativeViability.dedupNat_length_le",
+          "line": 189
+        },
+        {
+          "kind": "def",
+          "name": "classCount",
+          "qualified_name_hint": "GenerativeViability.classCount",
+          "line": 197
+        },
+        {
+          "kind": "theorem",
+          "name": "classCount_le_length",
+          "qualified_name_hint": "GenerativeViability.classCount_le_length",
+          "line": 200
+        },
+        {
+          "kind": "def",
+          "name": "tri",
+          "qualified_name_hint": "GenerativeViability.tri",
+          "line": 204
+        },
+        {
+          "kind": "theorem",
+          "name": "prod_succ_even",
+          "qualified_name_hint": "GenerativeViability.prod_succ_even",
+          "line": 206
+        },
+        {
+          "kind": "theorem",
+          "name": "tri_twice",
+          "qualified_name_hint": "GenerativeViability.tri_twice",
+          "line": 218
+        },
+        {
+          "kind": "theorem",
+          "name": "tri_succ",
+          "qualified_name_hint": "GenerativeViability.tri_succ",
+          "line": 223
+        },
+        {
+          "kind": "theorem",
+          "name": "tri_mono",
+          "qualified_name_hint": "GenerativeViability.tri_mono",
+          "line": 239
+        },
+        {
+          "kind": "def",
+          "name": "pairCode",
+          "qualified_name_hint": "GenerativeViability.pairCode",
+          "line": 244
+        },
+        {
+          "kind": "theorem",
+          "name": "pairCode_lt_of_sum_lt",
+          "qualified_name_hint": "GenerativeViability.pairCode_lt_of_sum_lt",
+          "line": 246
+        },
+        {
+          "kind": "theorem",
+          "name": "pairCode_inj",
+          "qualified_name_hint": "GenerativeViability.pairCode_inj",
+          "line": 254
+        },
+        {
+          "kind": "def",
+          "name": "splitBy",
+          "qualified_name_hint": "GenerativeViability.splitBy",
+          "line": 271
+        },
+        {
+          "kind": "def",
+          "name": "Refines",
+          "qualified_name_hint": "GenerativeViability.Refines",
+          "line": 274
+        },
+        {
+          "kind": "def",
+          "name": "prodOnt",
+          "qualified_name_hint": "GenerativeViability.prodOnt",
+          "line": 277
+        },
+        {
+          "kind": "theorem",
+          "name": "splitBy_refines",
+          "qualified_name_hint": "GenerativeViability.splitBy_refines",
+          "line": 280
+        },
+        {
+          "kind": "theorem",
+          "name": "prodOnt_refines_left",
+          "qualified_name_hint": "GenerativeViability.prodOnt_refines_left",
+          "line": 284
+        },
+        {
+          "kind": "theorem",
+          "name": "prodOnt_refines_right",
+          "qualified_name_hint": "GenerativeViability.prodOnt_refines_right",
+          "line": 288
+        },
+        {
+          "kind": "def",
+          "name": "hasSplitWitness",
+          "qualified_name_hint": "GenerativeViability.hasSplitWitness",
+          "line": 292
+        },
+        {
+          "kind": "theorem",
+          "name": "hasSplitWitness_false_refines",
+          "qualified_name_hint": "GenerativeViability.hasSplitWitness_false_refines",
+          "line": 295
+        },
+        {
+          "kind": "theorem",
+          "name": "hasSplitWitness_true_exists",
+          "qualified_name_hint": "GenerativeViability.hasSplitWitness_true_exists",
+          "line": 307
+        },
+        {
+          "kind": "theorem",
+          "name": "classCount_le_of_refines",
+          "qualified_name_hint": "GenerativeViability.classCount_le_of_refines",
+          "line": 317
+        },
+        {
+          "kind": "theorem",
+          "name": "length_filter_erase_lt",
+          "qualified_name_hint": "GenerativeViability.length_filter_erase_lt",
+          "line": 328
+        },
+        {
+          "kind": "theorem",
+          "name": "classCount_lt_of_refines_split",
+          "qualified_name_hint": "GenerativeViability.classCount_lt_of_refines_split",
+          "line": 354
+        },
+        {
+          "kind": "theorem",
+          "name": "refines_of_classCount_eq",
+          "qualified_name_hint": "GenerativeViability.refines_of_classCount_eq",
+          "line": 387
+        },
+        {
+          "kind": "def",
+          "name": "fiber",
+          "qualified_name_hint": "GenerativeViability.fiber",
+          "line": 397
+        },
+        {
+          "kind": "theorem",
+          "name": "mem_fiber_iff",
+          "qualified_name_hint": "GenerativeViability.mem_fiber_iff",
+          "line": 400
+        },
+        {
+          "kind": "def",
+          "name": "fiberBelief",
+          "qualified_name_hint": "GenerativeViability.fiberBelief",
+          "line": 406
+        },
+        {
+          "kind": "def",
+          "name": "fiberHeadroom",
+          "qualified_name_hint": "GenerativeViability.fiberHeadroom",
+          "line": 409
+        },
+        {
+          "kind": "def",
+          "name": "totalBurden",
+          "qualified_name_hint": "GenerativeViability.totalBurden",
+          "line": 413
+        },
+        {
+          "kind": "def",
+          "name": "worstTotalBurden",
+          "qualified_name_hint": "GenerativeViability.worstTotalBurden",
+          "line": 418
+        },
+        {
+          "kind": "def",
+          "name": "FiberViable",
+          "qualified_name_hint": "GenerativeViability.FiberViable",
+          "line": 423
+        },
+        {
+          "kind": "theorem",
+          "name": "remedyDraw_fiberBelief_eq_foldExtMax_fiber",
+          "qualified_name_hint": "GenerativeViability.remedyDraw_fiberBelief_eq_foldExtMax_fiber",
+          "line": 428
+        },
+        {
+          "kind": "theorem",
+          "name": "fiberHeadroom_eq_foldExtMin",
+          "qualified_name_hint": "GenerativeViability.fiberHeadroom_eq_foldExtMin",
+          "line": 451
+        },
+        {
+          "kind": "theorem",
+          "name": "foldExtMin_mono_on",
+          "qualified_name_hint": "GenerativeViability.foldExtMin_mono_on",
+          "line": 466
+        },
+        {
+          "kind": "theorem",
+          "name": "fiberHeadroom_mono_of_subset",
+          "qualified_name_hint": "GenerativeViability.fiberHeadroom_mono_of_subset",
+          "line": 482
+        },
+        {
+          "kind": "theorem",
+          "name": "fiberHeadroom_mono_of_refines",
+          "qualified_name_hint": "GenerativeViability.fiberHeadroom_mono_of_refines",
+          "line": 493
+        },
+        {
+          "kind": "theorem",
+          "name": "noise_split_weakly_worsens_and_strict_of_fin",
+          "qualified_name_hint": "GenerativeViability.noise_split_weakly_worsens_and_strict_of_fin",
+          "line": 503
+        },
+        {
+          "kind": "def",
+          "name": "probeDebitOf",
+          "qualified_name_hint": "GenerativeViability.probeDebitOf",
+          "line": 537
+        },
+        {
+          "kind": "def",
+          "name": "stepReserve",
+          "qualified_name_hint": "GenerativeViability.stepReserve",
+          "line": 541
+        },
+        {
+          "kind": "structure",
+          "name": "ReceiptEntry",
+          "qualified_name_hint": "GenerativeViability.ReceiptEntry",
+          "line": 543
+        },
+        {
+          "kind": "abbrev",
+          "name": "ReceiptHistory",
+          "qualified_name_hint": "GenerativeViability.ReceiptHistory",
+          "line": 548
+        },
+        {
+          "kind": "def",
+          "name": "latestObsClass",
+          "qualified_name_hint": "GenerativeViability.latestObsClass",
+          "line": 550
+        },
+        {
+          "kind": "def",
+          "name": "resLB",
+          "qualified_name_hint": "GenerativeViability.resLB",
+          "line": 554
+        },
+        {
+          "kind": "structure",
+          "name": "ClosedState",
+          "qualified_name_hint": "GenerativeViability.ClosedState",
+          "line": 558
+        },
+        {
+          "kind": "def",
+          "name": "initClosedState",
+          "qualified_name_hint": "GenerativeViability.initClosedState",
+          "line": 565
+        },
+        {
+          "kind": "def",
+          "name": "compatible",
+          "qualified_name_hint": "GenerativeViability.compatible",
+          "line": 568
+        },
+        {
+          "kind": "def",
+          "name": "RefineAdmissible",
+          "qualified_name_hint": "GenerativeViability.RefineAdmissible",
+          "line": 571
+        },
+        {
+          "kind": "def",
+          "name": "refineAdmissibleBool",
+          "qualified_name_hint": "GenerativeViability.refineAdmissibleBool",
+          "line": 581
+        },
+        {
+          "kind": "theorem",
+          "name": "refineAdmissibleBool_true_iff",
+          "qualified_name_hint": "GenerativeViability.refineAdmissibleBool_true_iff",
+          "line": 591
+        },
+        {
+          "kind": "def",
+          "name": "selectProbeAux",
+          "qualified_name_hint": "GenerativeViability.selectProbeAux",
+          "line": 603
+        },
+        {
+          "kind": "def",
+          "name": "selectProbe",
+          "qualified_name_hint": "GenerativeViability.selectProbe",
+          "line": 614
+        },
+        {
+          "kind": "theorem",
+          "name": "selectProbeAux_some",
+          "qualified_name_hint": "GenerativeViability.selectProbeAux_some",
+          "line": 620
+        },
+        {
+          "kind": "theorem",
+          "name": "selectProbeAux_none",
+          "qualified_name_hint": "GenerativeViability.selectProbeAux_none",
+          "line": 641
+        },
+        {
+          "kind": "def",
+          "name": "selectAction",
+          "qualified_name_hint": "GenerativeViability.selectAction",
+          "line": 664
+        },
+        {
+          "kind": "def",
+          "name": "executedAction",
+          "qualified_name_hint": "GenerativeViability.executedAction",
+          "line": 668
+        },
+        {
+          "kind": "def",
+          "name": "closedLoopStep",
+          "qualified_name_hint": "GenerativeViability.closedLoopStep",
+          "line": 680
+        },
+        {
+          "kind": "def",
+          "name": "closedLoopProcess",
+          "qualified_name_hint": "GenerativeViability.closedLoopProcess",
+          "line": 698
+        },
+        {
+          "kind": "def",
+          "name": "closedLoopTrace",
+          "qualified_name_hint": "GenerativeViability.closedLoopTrace",
+          "line": 704
+        },
+        {
+          "kind": "def",
+          "name": "SafeConfigSet",
+          "qualified_name_hint": "GenerativeViability.SafeConfigSet",
+          "line": 711
+        },
+        {
+          "kind": "structure",
+          "name": "InductiveRenewSafe",
+          "qualified_name_hint": "GenerativeViability.InductiveRenewSafe",
+          "line": 719
+        },
+        {
+          "kind": "theorem",
+          "name": "preSafe_implies_postStep_floor",
+          "qualified_name_hint": "GenerativeViability.preSafe_implies_postStep_floor",
+          "line": 734
+        },
+        {
+          "kind": "theorem",
+          "name": "inductiveRenewSafe_gives_certificate",
+          "qualified_name_hint": "GenerativeViability.inductiveRenewSafe_gives_certificate",
+          "line": 778
+        },
+        {
+          "kind": "theorem",
+          "name": "classCount_splitBy_gt_of_dom",
+          "qualified_name_hint": "GenerativeViability.classCount_splitBy_gt_of_dom",
+          "line": 794
+        },
+        {
+          "kind": "theorem",
+          "name": "headroom_gated_refinement_bound_and_kernel",
+          "qualified_name_hint": "GenerativeViability.headroom_gated_refinement_bound_and_kernel",
+          "line": 807
+        },
+        {
+          "kind": "theorem",
+          "name": "two_runs_same_post_history_agree",
+          "qualified_name_hint": "GenerativeViability.two_runs_same_post_history_agree",
+          "line": 855
+        },
+        {
+          "kind": "def",
+          "name": "CandidateSplitProposal",
+          "qualified_name_hint": "GenerativeViability.CandidateSplitProposal",
+          "line": 885
+        },
+        {
+          "kind": "theorem",
+          "name": "empirical_residual_triggers_split_proposal",
+          "qualified_name_hint": "GenerativeViability.empirical_residual_triggers_split_proposal",
+          "line": 894
+        },
+        {
+          "kind": "theorem",
+          "name": "closedLoop_equal_probe_residual_triggers_split",
+          "qualified_name_hint": "GenerativeViability.closedLoop_equal_probe_residual_triggers_split",
+          "line": 922
+        },
+        {
+          "kind": "def",
+          "name": "xsXor",
+          "qualified_name_hint": "GenerativeViability.xsXor",
+          "line": 962
+        },
+        {
+          "kind": "def",
+          "name": "actsXor",
+          "qualified_name_hint": "GenerativeViability.actsXor",
+          "line": 965
+        },
+        {
+          "kind": "def",
+          "name": "xorDebit",
+          "qualified_name_hint": "GenerativeViability.xorDebit",
+          "line": 967
+        },
+        {
+          "kind": "def",
+          "name": "pXor1",
+          "qualified_name_hint": "GenerativeViability.pXor1",
+          "line": 970
+        },
+        {
+          "kind": "def",
+          "name": "pXor2",
+          "qualified_name_hint": "GenerativeViability.pXor2",
+          "line": 971
+        },
+        {
+          "kind": "def",
+          "name": "oConstXor",
+          "qualified_name_hint": "GenerativeViability.oConstXor",
+          "line": 972
+        },
+        {
+          "kind": "def",
+          "name": "ifaceZeroXor",
+          "qualified_name_hint": "GenerativeViability.ifaceZeroXor",
+          "line": 973
+        },
+        {
+          "kind": "def",
+          "name": "eqW4",
+          "qualified_name_hint": "GenerativeViability.eqW4",
+          "line": 975
+        },
+        {
+          "kind": "def",
+          "name": "eqBool2",
+          "qualified_name_hint": "GenerativeViability.eqBool2",
+          "line": 978
+        },
+        {
+          "kind": "def",
+          "name": "xorTrans",
+          "qualified_name_hint": "GenerativeViability.xorTrans",
+          "line": 980
+        },
+        {
+          "kind": "def",
+          "name": "xorBRem",
+          "qualified_name_hint": "GenerativeViability.xorBRem",
+          "line": 990
+        },
+        {
+          "kind": "def",
+          "name": "dInitXor",
+          "qualified_name_hint": "GenerativeViability.dInitXor",
+          "line": 992
+        },
+        {
+          "kind": "theorem",
+          "name": "xor_greedy_single_probe_stalls",
+          "qualified_name_hint": "GenerativeViability.xor_greedy_single_probe_stalls",
+          "line": 994
+        },
+        {
+          "kind": "theorem",
+          "name": "distinct_to_pairwise_ne",
+          "qualified_name_hint": "GenerativeViability.distinct_to_pairwise_ne",
+          "line": 1031
+        },
+        {
+          "kind": "def",
+          "name": "occupiedSection",
+          "qualified_name_hint": "GenerativeViability.occupiedSection",
+          "line": 1039
+        },
+        {
+          "kind": "theorem",
+          "name": "occupiedSection_mem",
+          "qualified_name_hint": "GenerativeViability.occupiedSection_mem",
+          "line": 1046
+        },
+        {
+          "kind": "theorem",
+          "name": "fibreConsistent_commutes_and_headroom",
+          "qualified_name_hint": "GenerativeViability.fibreConsistent_commutes_and_headroom",
+          "line": 1056
+        },
+        {
+          "kind": "theorem",
+          "name": "partition_leastThrough_optimal_and_monotone",
+          "qualified_name_hint": "GenerativeViability.partition_leastThrough_optimal_and_monotone",
+          "line": 1090
+        },
+        {
+          "kind": "theorem",
+          "name": "boundary_sweet_spot_sandwich",
+          "qualified_name_hint": "GenerativeViability.boundary_sweet_spot_sandwich",
+          "line": 1136
+        },
+        {
+          "kind": "theorem",
+          "name": "pickMin_partition_optimal",
+          "qualified_name_hint": "GenerativeViability.pickMin_partition_optimal",
+          "line": 1210
+        },
+        {
+          "kind": "theorem",
+          "name": "prodOnt_jointFiberGain_nonneg",
+          "qualified_name_hint": "GenerativeViability.prodOnt_jointFiberGain_nonneg",
+          "line": 1223
+        },
+        {
+          "kind": "theorem",
+          "name": "redundant_witness_worsens_burden",
+          "qualified_name_hint": "GenerativeViability.redundant_witness_worsens_burden",
+          "line": 1239
+        },
+        {
+          "kind": "theorem",
+          "name": "complementary_xor_strict_gain_witness",
+          "qualified_name_hint": "GenerativeViability.complementary_xor_strict_gain_witness",
+          "line": 1275
+        },
+        {
+          "kind": "theorem",
+          "name": "openComponents_compose_preserves_kernel",
+          "qualified_name_hint": "GenerativeViability.openComponents_compose_preserves_kernel",
+          "line": 1295
+        },
+        {
+          "kind": "def",
+          "name": "pulseProbe",
+          "qualified_name_hint": "GenerativeViability.pulseProbe",
+          "line": 1339
+        },
+        {
+          "kind": "theorem",
+          "name": "pulseProbe_separates_iff",
+          "qualified_name_hint": "GenerativeViability.pulseProbe_separates_iff",
+          "line": 1343
+        },
+        {
+          "kind": "theorem",
+          "name": "pulseProbe_admissible_on_coevolution",
+          "qualified_name_hint": "GenerativeViability.pulseProbe_admissible_on_coevolution",
+          "line": 1349
+        },
+        {
+          "kind": "def",
+          "name": "jointLoadProbeAsProbe",
+          "qualified_name_hint": "GenerativeViability.jointLoadProbeAsProbe",
+          "line": 1380
+        },
+        {
+          "kind": "theorem",
+          "name": "dynamicProbe_admissible_and_discovers_shared_cap",
+          "qualified_name_hint": "GenerativeViability.dynamicProbe_admissible_and_discovers_shared_cap",
+          "line": 1385
+        },
+        {
+          "kind": "structure",
+          "name": "SharedPoolParams",
+          "qualified_name_hint": "GenerativeViability.SharedPoolParams",
+          "line": 1428
+        },
+        {
+          "kind": "def",
+          "name": "SharedPoolProcess",
+          "qualified_name_hint": "GenerativeViability.SharedPoolProcess",
+          "line": 1436
+        },
+        {
+          "kind": "abbrev",
+          "name": "postProposalHeadroomGate",
+          "qualified_name_hint": "GenerativeViability.postProposalHeadroomGate",
+          "line": 1439
+        },
+        {
+          "kind": "def",
+          "name": "sharedOrbitUncond",
+          "qualified_name_hint": "GenerativeViability.sharedOrbitUncond",
+          "line": 1442
+        },
+        {
+          "kind": "def",
+          "name": "sharedOrbitUncond_shift",
+          "qualified_name_hint": "GenerativeViability.sharedOrbitUncond_shift",
+          "line": 1446
+        },
+        {
+          "kind": "theorem",
+          "name": "sharedPool_uncond_breaches_aux",
+          "qualified_name_hint": "GenerativeViability.sharedPool_uncond_breaches_aux",
+          "line": 1453
+        },
+        {
+          "kind": "theorem",
+          "name": "sharedPool_uncond_breaches",
+          "qualified_name_hint": "GenerativeViability.sharedPool_uncond_breaches",
+          "line": 1498
+        },
+        {
+          "kind": "def",
+          "name": "postProposalPoolStep",
+          "qualified_name_hint": "GenerativeViability.postProposalPoolStep",
+          "line": 1518
+        },
+        {
+          "kind": "def",
+          "name": "postProposalOrbit",
+          "qualified_name_hint": "GenerativeViability.postProposalOrbit",
+          "line": 1524
+        },
+        {
+          "kind": "theorem",
+          "name": "postProposalHeadroomGate_preserves_floor",
+          "qualified_name_hint": "GenerativeViability.postProposalHeadroomGate_preserves_floor",
+          "line": 1528
+        },
+        {
+          "kind": "theorem",
+          "name": "openComponents_sharedPool_gate_bridge",
+          "qualified_name_hint": "GenerativeViability.openComponents_sharedPool_gate_bridge",
+          "line": 1573
+        },
+        {
+          "kind": "def",
+          "name": "strictNonDrainGate",
+          "qualified_name_hint": "GenerativeViability.strictNonDrainGate",
+          "line": 1606
+        },
+        {
+          "kind": "def",
+          "name": "strictNonDrainPoolStep",
+          "qualified_name_hint": "GenerativeViability.strictNonDrainPoolStep",
+          "line": 1609
+        },
+        {
+          "kind": "def",
+          "name": "strictNonDrainOrbit",
+          "qualified_name_hint": "GenerativeViability.strictNonDrainOrbit",
+          "line": 1615
+        },
+        {
+          "kind": "theorem",
+          "name": "strictNonDrainGate_rejects_net_drain",
+          "qualified_name_hint": "GenerativeViability.strictNonDrainGate_rejects_net_drain",
+          "line": 1619
+        },
+        {
+          "kind": "structure",
+          "name": "GenViabilitySystem",
+          "qualified_name_hint": "GenerativeViability.GenViabilitySystem",
+          "line": 1678
+        },
+        {
+          "kind": "def",
+          "name": "GenuineGenViabilityLaw",
+          "qualified_name_hint": "GenerativeViability.GenuineGenViabilityLaw",
+          "line": 1689
+        },
+        {
+          "kind": "def",
+          "name": "f3_0",
+          "qualified_name_hint": "GenerativeViability.f3_0",
+          "line": 1707
+        },
+        {
+          "kind": "def",
+          "name": "f3_1",
+          "qualified_name_hint": "GenerativeViability.f3_1",
+          "line": 1708
+        },
+        {
+          "kind": "def",
+          "name": "f3_2",
+          "qualified_name_hint": "GenerativeViability.f3_2",
+          "line": 1709
+        },
+        {
+          "kind": "def",
+          "name": "xs3",
+          "qualified_name_hint": "GenerativeViability.xs3",
+          "line": 1711
+        },
+        {
+          "kind": "def",
+          "name": "acts2",
+          "qualified_name_hint": "GenerativeViability.acts2",
+          "line": 1712
+        },
+        {
+          "kind": "def",
+          "name": "phasePlant",
+          "qualified_name_hint": "GenerativeViability.phasePlant",
+          "line": 1714
+        },
+        {
+          "kind": "def",
+          "name": "phaseIface",
+          "qualified_name_hint": "GenerativeViability.phaseIface",
+          "line": 1734
+        },
+        {
+          "kind": "def",
+          "name": "phaseO₀",
+          "qualified_name_hint": "GenerativeViability.phaseO₀",
+          "line": 1737
+        },
+        {
+          "kind": "def",
+          "name": "phaseProbe",
+          "qualified_name_hint": "GenerativeViability.phaseProbe",
+          "line": 1740
+        },
+        {
+          "kind": "def",
+          "name": "phaseOFine",
+          "qualified_name_hint": "GenerativeViability.phaseOFine",
+          "line": 1743
+        },
+        {
+          "kind": "def",
+          "name": "phaseInv",
+          "qualified_name_hint": "GenerativeViability.phaseInv",
+          "line": 1745
+        },
+        {
+          "kind": "def",
+          "name": "phaseSys",
+          "qualified_name_hint": "GenerativeViability.phaseSys",
+          "line": 1753
+        },
+        {
+          "kind": "theorem",
+          "name": "phase_probe_none_at_0",
+          "qualified_name_hint": "GenerativeViability.phase_probe_none_at_0",
+          "line": 1764
+        },
+        {
+          "kind": "theorem",
+          "name": "phase_probe_some_at_1",
+          "qualified_name_hint": "GenerativeViability.phase_probe_some_at_1",
+          "line": 1768
+        },
+        {
+          "kind": "theorem",
+          "name": "phase_probe_none_at_fine",
+          "qualified_name_hint": "GenerativeViability.phase_probe_none_at_fine",
+          "line": 1778
+        },
+        {
+          "kind": "theorem",
+          "name": "phaseInv_inductive",
+          "qualified_name_hint": "GenerativeViability.phaseInv_inductive",
+          "line": 1783
+        },
+        {
+          "kind": "theorem",
+          "name": "genuineGenViabilityLaw_inhabited",
+          "qualified_name_hint": "GenerativeViability.genuineGenViabilityLaw_inhabited",
+          "line": 1878
+        },
+        {
+          "kind": "theorem",
+          "name": "generative_viability_not_entails",
+          "qualified_name_hint": "GenerativeViability.generative_viability_not_entails",
+          "line": 1898
+        },
+        {
+          "kind": "def",
+          "name": "f2_0",
+          "qualified_name_hint": "GenerativeViability.f2_0",
+          "line": 1914
+        },
+        {
+          "kind": "def",
+          "name": "f2_1",
+          "qualified_name_hint": "GenerativeViability.f2_1",
+          "line": 1915
+        },
+        {
+          "kind": "def",
+          "name": "xs2",
+          "qualified_name_hint": "GenerativeViability.xs2",
+          "line": 1916
+        },
+        {
+          "kind": "def",
+          "name": "c1Debit",
+          "qualified_name_hint": "GenerativeViability.c1Debit",
+          "line": 1918
+        },
+        {
+          "kind": "def",
+          "name": "c1Iface",
+          "qualified_name_hint": "GenerativeViability.c1Iface",
+          "line": 1924
+        },
+        {
+          "kind": "def",
+          "name": "c1OCoarse",
+          "qualified_name_hint": "GenerativeViability.c1OCoarse",
+          "line": 1928
+        },
+        {
+          "kind": "def",
+          "name": "c1OStar",
+          "qualified_name_hint": "GenerativeViability.c1OStar",
+          "line": 1929
+        },
+        {
+          "kind": "def",
+          "name": "c1OFine",
+          "qualified_name_hint": "GenerativeViability.c1OFine",
+          "line": 1930
+        },
+        {
+          "kind": "theorem",
+          "name": "c1_coarse_viable_fine_sandwich",
+          "qualified_name_hint": "GenerativeViability.c1_coarse_viable_fine_sandwich",
+          "line": 1932
+        },
+        {
+          "kind": "def",
+          "name": "c2Probe",
+          "qualified_name_hint": "GenerativeViability.c2Probe",
+          "line": 1987
+        },
+        {
+          "kind": "def",
+          "name": "c2O₀",
+          "qualified_name_hint": "GenerativeViability.c2O₀",
+          "line": 1988
+        },
+        {
+          "kind": "def",
+          "name": "c2Debit",
+          "qualified_name_hint": "GenerativeViability.c2Debit",
+          "line": 1989
+        },
+        {
+          "kind": "def",
+          "name": "c2Iface",
+          "qualified_name_hint": "GenerativeViability.c2Iface",
+          "line": 1993
+        },
+        {
+          "kind": "theorem",
+          "name": "c2_floor_aware_gate_separates_reserves",
+          "qualified_name_hint": "GenerativeViability.c2_floor_aware_gate_separates_reserves",
+          "line": 1995
+        },
+        {
+          "kind": "def",
+          "name": "c3Pool",
+          "qualified_name_hint": "GenerativeViability.c3Pool",
+          "line": 2001
+        },
+        {
+          "kind": "theorem",
+          "name": "c3_duplicate_vs_complementary_and_shared_pool_gates",
+          "qualified_name_hint": "GenerativeViability.c3_duplicate_vs_complementary_and_shared_pool_gates",
+          "line": 2003
+        }
+      ],
+      "declaration_counts": {
+        "abbrev": 3,
+        "def": 83,
+        "structure": 8,
+        "theorem": 79
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "90c5903cf3d1382304fa91dc3336e7a8ae20c89695ea4c9baabd9b95bd068038": {
       "byte_size": 20063,
       "line_count": 487,
@@ -431229,6 +432337,25 @@
         "inductive": 1,
         "theorem": 14
       },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "ace43cb5331f5fc935bbe247110bdaed1bbcbb1772ad408150076fff19a12d57": {
+      "byte_size": 663,
+      "line_count": 14,
+      "imports": [
+        "GenerativeViability.Core",
+        "GenerativeViability.ContinuousFEPBridge",
+        "GenerativeViability.DynamicSubalgebraBoundary"
+      ],
+      "declarations": [],
+      "declaration_counts": {},
       "textual_markers": {
         "sorry": [],
         "admit": [],
@@ -518694,6 +519821,251 @@
       },
       "print_axioms_commands": 16
     },
+    "cd57ae5f668967d520800cfc6c0bc4d9931962ae297303b180017b11a9fe8a7c": {
+      "byte_size": 44936,
+      "line_count": 824,
+      "imports": [
+        "GenerativeViability.Core",
+        "ObservationalFidelity",
+        "FreeEnergyReals",
+        "ExpectedFreeEnergyReals",
+        "Mathlib.Data.Real.Basic",
+        "Mathlib.Data.Finset.Basic",
+        "Mathlib.Algebra.BigOperators.Field",
+        "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+        "Mathlib.Tactic"
+      ],
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "viable_kernel_via_slack_refinement",
+          "qualified_name_hint": "GenerativeViability.viable_kernel_via_slack_refinement",
+          "line": 62
+        },
+        {
+          "kind": "def",
+          "name": "refinedMicroKernel",
+          "qualified_name_hint": "GenerativeViability.refinedMicroKernel",
+          "line": 84
+        },
+        {
+          "kind": "def",
+          "name": "coarseProj32",
+          "qualified_name_hint": "GenerativeViability.coarseProj32",
+          "line": 95
+        },
+        {
+          "kind": "def",
+          "name": "fairFin2Dist",
+          "qualified_name_hint": "GenerativeViability.fairFin2Dist",
+          "line": 100
+        },
+        {
+          "kind": "def",
+          "name": "coarseMacroKernel",
+          "qualified_name_hint": "GenerativeViability.coarseMacroKernel",
+          "line": 105
+        },
+        {
+          "kind": "def",
+          "name": "sharpMacroKernel",
+          "qualified_name_hint": "GenerativeViability.sharpMacroKernel",
+          "line": 108
+        },
+        {
+          "kind": "theorem",
+          "name": "refined_macro_kernel_certifies_viability",
+          "qualified_name_hint": "GenerativeViability.refined_macro_kernel_certifies_viability",
+          "line": 113
+        },
+        {
+          "kind": "def",
+          "name": "l2Burden",
+          "qualified_name_hint": "GenerativeViability.l2Burden",
+          "line": 214
+        },
+        {
+          "kind": "def",
+          "name": "IsDistOn",
+          "qualified_name_hint": "GenerativeViability.IsDistOn",
+          "line": 219
+        },
+        {
+          "kind": "theorem",
+          "name": "l2Burden_zero_eq_sum",
+          "qualified_name_hint": "GenerativeViability.l2Burden_zero_eq_sum",
+          "line": 222
+        },
+        {
+          "kind": "theorem",
+          "name": "sum_mul_le_sup_of_dist",
+          "qualified_name_hint": "GenerativeViability.sum_mul_le_sup_of_dist",
+          "line": 228
+        },
+        {
+          "kind": "theorem",
+          "name": "exists_dirac_attains_sup",
+          "qualified_name_hint": "GenerativeViability.exists_dirac_attains_sup",
+          "line": 237
+        },
+        {
+          "kind": "theorem",
+          "name": "l2ListToFinsetNonempty",
+          "qualified_name_hint": "GenerativeViability.l2ListToFinsetNonempty",
+          "line": 245
+        },
+        {
+          "kind": "theorem",
+          "name": "l2LeFoldExtMin_of_all",
+          "qualified_name_hint": "GenerativeViability.l2LeFoldExtMin_of_all",
+          "line": 251
+        },
+        {
+          "kind": "theorem",
+          "name": "l2FoldExtMax_eq_fin_sup'",
+          "qualified_name_hint": "GenerativeViability.l2FoldExtMax_eq_fin_sup'",
+          "line": 264
+        },
+        {
+          "kind": "theorem",
+          "name": "l2FoldExtMin_eq_fin_inf'",
+          "qualified_name_hint": "GenerativeViability.l2FoldExtMin_eq_fin_inf'",
+          "line": 278
+        },
+        {
+          "kind": "theorem",
+          "name": "variational_burden_minimax_at_zero",
+          "qualified_name_hint": "GenerativeViability.variational_burden_minimax_at_zero",
+          "line": 292
+        },
+        {
+          "kind": "theorem",
+          "name": "variational_burden_freeEnergy_and_cone_iff",
+          "qualified_name_hint": "GenerativeViability.variational_burden_freeEnergy_and_cone_iff",
+          "line": 386
+        },
+        {
+          "kind": "theorem",
+          "name": "expectedFreeEnergy_policy_compatibility",
+          "qualified_name_hint": "GenerativeViability.expectedFreeEnergy_policy_compatibility",
+          "line": 472
+        },
+        {
+          "kind": "def",
+          "name": "twoWorldXs",
+          "qualified_name_hint": "GenerativeViability.twoWorldXs",
+          "line": 485
+        },
+        {
+          "kind": "def",
+          "name": "twoWorldActs",
+          "qualified_name_hint": "GenerativeViability.twoWorldActs",
+          "line": 486
+        },
+        {
+          "kind": "def",
+          "name": "twoWorldPlant",
+          "qualified_name_hint": "GenerativeViability.twoWorldPlant",
+          "line": 488
+        },
+        {
+          "kind": "def",
+          "name": "twoWorldIface",
+          "qualified_name_hint": "GenerativeViability.twoWorldIface",
+          "line": 495
+        },
+        {
+          "kind": "def",
+          "name": "twoWorldO₀",
+          "qualified_name_hint": "GenerativeViability.twoWorldO₀",
+          "line": 496
+        },
+        {
+          "kind": "def",
+          "name": "twoWorldProbe",
+          "qualified_name_hint": "GenerativeViability.twoWorldProbe",
+          "line": 497
+        },
+        {
+          "kind": "def",
+          "name": "twoWorldOFine",
+          "qualified_name_hint": "GenerativeViability.twoWorldOFine",
+          "line": 498
+        },
+        {
+          "kind": "def",
+          "name": "exteroceptiveTrace",
+          "qualified_name_hint": "GenerativeViability.exteroceptiveTrace",
+          "line": 500
+        },
+        {
+          "kind": "theorem",
+          "name": "exteroceptiveTrace_step_lt",
+          "qualified_name_hint": "GenerativeViability.exteroceptiveTrace_step_lt",
+          "line": 508
+        },
+        {
+          "kind": "theorem",
+          "name": "exteroceptiveTrace_eq_six_sub",
+          "qualified_name_hint": "GenerativeViability.exteroceptiveTrace_eq_six_sub",
+          "line": 513
+        },
+        {
+          "kind": "theorem",
+          "name": "twoWorld_pigeonhole_collapse",
+          "qualified_name_hint": "GenerativeViability.twoWorld_pigeonhole_collapse",
+          "line": 534
+        },
+        {
+          "kind": "def",
+          "name": "twoWorldInv",
+          "qualified_name_hint": "GenerativeViability.twoWorldInv",
+          "line": 593
+        },
+        {
+          "kind": "theorem",
+          "name": "twoWorld_probe_some_at_0",
+          "qualified_name_hint": "GenerativeViability.twoWorld_probe_some_at_0",
+          "line": 598
+        },
+        {
+          "kind": "theorem",
+          "name": "twoWorld_probe_none_at_fine",
+          "qualified_name_hint": "GenerativeViability.twoWorld_probe_none_at_fine",
+          "line": 606
+        },
+        {
+          "kind": "theorem",
+          "name": "twoWorldInv_inductive",
+          "qualified_name_hint": "GenerativeViability.twoWorldInv_inductive",
+          "line": 611
+        },
+        {
+          "kind": "theorem",
+          "name": "two_world_exteroceptive_wall",
+          "qualified_name_hint": "GenerativeViability.two_world_exteroceptive_wall",
+          "line": 682
+        },
+        {
+          "kind": "theorem",
+          "name": "phase_coupled_fixed_partition_wall",
+          "qualified_name_hint": "GenerativeViability.phase_coupled_fixed_partition_wall",
+          "line": 790
+        }
+      ],
+      "declaration_counts": {
+        "def": 16,
+        "theorem": 20
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "cd630151f70a37b9db04dae1cbf9b659c5cf9b07e1b44e698101c29f4d2e7bde": {
       "byte_size": 63713,
       "line_count": 1200,
@@ -587023,6 +588395,317 @@
       ],
       "declarations": [],
       "declaration_counts": {},
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "ea6bac8e440f810d45c04975620d3a6ecfdd8e3888aab44bd2b4a4949e2c8aa2": {
+      "byte_size": 85069,
+      "line_count": 1542,
+      "imports": [
+        "GenerativeViability.Core",
+        "QuantumOperatorLayer.QuantumOperatorBase",
+        "QuantumOperatorLayer.IncompatibleObservables",
+        "QuantumOperatorLayer.SubalgebraBoundary",
+        "Mathlib.Algebra.Star.Subalgebra",
+        "Mathlib.LinearAlgebra.Matrix.Trace",
+        "Mathlib.Algebra.Order.Floor.Defs",
+        "Mathlib.Algebra.Order.Floor.Ring"
+      ],
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "MeasurablePOVM",
+          "qualified_name_hint": "GenerativeViability.MeasurablePOVM",
+          "line": 48
+        },
+        {
+          "kind": "def",
+          "name": "povmStateDebit",
+          "qualified_name_hint": "GenerativeViability.povmStateDebit",
+          "line": 55
+        },
+        {
+          "kind": "def",
+          "name": "povmWorstDebit",
+          "qualified_name_hint": "GenerativeViability.povmWorstDebit",
+          "line": 62
+        },
+        {
+          "kind": "def",
+          "name": "subalgebraHeadroom",
+          "qualified_name_hint": "GenerativeViability.subalgebraHeadroom",
+          "line": 68
+        },
+        {
+          "kind": "def",
+          "name": "maxDisturbDraw",
+          "qualified_name_hint": "GenerativeViability.maxDisturbDraw",
+          "line": 77
+        },
+        {
+          "kind": "def",
+          "name": "ifaceDraw_L3",
+          "qualified_name_hint": "GenerativeViability.ifaceDraw_L3",
+          "line": 84
+        },
+        {
+          "kind": "def",
+          "name": "projMeasTotalBurden",
+          "qualified_name_hint": "GenerativeViability.projMeasTotalBurden",
+          "line": 90
+        },
+        {
+          "kind": "theorem",
+          "name": "exists_pos_outcome_of_povm",
+          "qualified_name_hint": "GenerativeViability.exists_pos_outcome_of_povm",
+          "line": 101
+        },
+        {
+          "kind": "theorem",
+          "name": "le_povmStateDebit_of_pos",
+          "qualified_name_hint": "GenerativeViability.le_povmStateDebit_of_pos",
+          "line": 112
+        },
+        {
+          "kind": "theorem",
+          "name": "povmStateDebit_le_iff",
+          "qualified_name_hint": "GenerativeViability.povmStateDebit_le_iff",
+          "line": 121
+        },
+        {
+          "kind": "theorem",
+          "name": "le_povmWorstDebit_of_mem",
+          "qualified_name_hint": "GenerativeViability.le_povmWorstDebit_of_mem",
+          "line": 130
+        },
+        {
+          "kind": "theorem",
+          "name": "povmWorstDebit_le_iff",
+          "qualified_name_hint": "GenerativeViability.povmWorstDebit_le_iff",
+          "line": 138
+        },
+        {
+          "kind": "theorem",
+          "name": "subalgebraHeadroom_eq_inf_of_remedies_nil",
+          "qualified_name_hint": "GenerativeViability.subalgebraHeadroom_eq_inf_of_remedies_nil",
+          "line": 147
+        },
+        {
+          "kind": "theorem",
+          "name": "subalgebraHeadroom_le_of_witness",
+          "qualified_name_hint": "GenerativeViability.subalgebraHeadroom_le_of_witness",
+          "line": 157
+        },
+        {
+          "kind": "theorem",
+          "name": "le_subalgebraHeadroom_of_all",
+          "qualified_name_hint": "GenerativeViability.le_subalgebraHeadroom_of_all",
+          "line": 175
+        },
+        {
+          "kind": "theorem",
+          "name": "maxDisturbDraw_eq_zero_of_commute",
+          "qualified_name_hint": "GenerativeViability.maxDisturbDraw_eq_zero_of_commute",
+          "line": 204
+        },
+        {
+          "kind": "theorem",
+          "name": "luders_disturbance_enters_ifaceDraw",
+          "qualified_name_hint": "GenerativeViability.luders_disturbance_enters_ifaceDraw",
+          "line": 215
+        },
+        {
+          "kind": "theorem",
+          "name": "incompatible_probe_raises_l3_burden",
+          "qualified_name_hint": "GenerativeViability.incompatible_probe_raises_l3_burden",
+          "line": 255
+        },
+        {
+          "kind": "def",
+          "name": "drainMinusState",
+          "qualified_name_hint": "GenerativeViability.drainMinusState",
+          "line": 304
+        },
+        {
+          "kind": "theorem",
+          "name": "condExpChannel_drainWitness_eq_drainMinus",
+          "qualified_name_hint": "GenerativeViability.condExpChannel_drainWitness_eq_drainMinus",
+          "line": 343
+        },
+        {
+          "kind": "theorem",
+          "name": "localSubalgebra_indistinguishable_plus_minus",
+          "qualified_name_hint": "GenerativeViability.localSubalgebra_indistinguishable_plus_minus",
+          "line": 386
+        },
+        {
+          "kind": "theorem",
+          "name": "drainWitnessOp_sq_eq",
+          "qualified_name_hint": "GenerativeViability.drainWitnessOp_sq_eq",
+          "line": 397
+        },
+        {
+          "kind": "theorem",
+          "name": "drainWitnessOp_cube_eq",
+          "qualified_name_hint": "GenerativeViability.drainWitnessOp_cube_eq",
+          "line": 472
+        },
+        {
+          "kind": "def",
+          "name": "witnessProjPlus",
+          "qualified_name_hint": "GenerativeViability.witnessProjPlus",
+          "line": 553
+        },
+        {
+          "kind": "def",
+          "name": "witnessProjMinus",
+          "qualified_name_hint": "GenerativeViability.witnessProjMinus",
+          "line": 560
+        },
+        {
+          "kind": "theorem",
+          "name": "witnessProjPlus_isStarProjection",
+          "qualified_name_hint": "GenerativeViability.witnessProjPlus_isStarProjection",
+          "line": 566
+        },
+        {
+          "kind": "theorem",
+          "name": "witnessProjPlus_mem_widened",
+          "qualified_name_hint": "GenerativeViability.witnessProjPlus_mem_widened",
+          "line": 597
+        },
+        {
+          "kind": "theorem",
+          "name": "witnessProjMinus_mem_widened",
+          "qualified_name_hint": "GenerativeViability.witnessProjMinus_mem_widened",
+          "line": 608
+        },
+        {
+          "kind": "theorem",
+          "name": "drainWitnessOp_mul_plus_trace",
+          "qualified_name_hint": "GenerativeViability.drainWitnessOp_mul_plus_trace",
+          "line": 617
+        },
+        {
+          "kind": "theorem",
+          "name": "drainWitnessOp_mul_minus_trace",
+          "qualified_name_hint": "GenerativeViability.drainWitnessOp_mul_minus_trace",
+          "line": 723
+        },
+        {
+          "kind": "theorem",
+          "name": "drainWitnessOp_sq_mul_states_trace",
+          "qualified_name_hint": "GenerativeViability.drainWitnessOp_sq_mul_states_trace",
+          "line": 830
+        },
+        {
+          "kind": "def",
+          "name": "witnessRemDebit",
+          "qualified_name_hint": "GenerativeViability.witnessRemDebit",
+          "line": 994
+        },
+        {
+          "kind": "def",
+          "name": "witnessProjFamily",
+          "qualified_name_hint": "GenerativeViability.witnessProjFamily",
+          "line": 1005
+        },
+        {
+          "kind": "theorem",
+          "name": "witnessProjFamily_isOrthoProjFamily",
+          "qualified_name_hint": "GenerativeViability.witnessProjFamily_isOrthoProjFamily",
+          "line": 1011
+        },
+        {
+          "kind": "theorem",
+          "name": "witnessProjFamily_commutes_drainWitnessOp",
+          "qualified_name_hint": "GenerativeViability.witnessProjFamily_commutes_drainWitnessOp",
+          "line": 1036
+        },
+        {
+          "kind": "theorem",
+          "name": "operational_subalgebra_widening_lowers_burden",
+          "qualified_name_hint": "GenerativeViability.operational_subalgebra_widening_lowers_burden",
+          "line": 1052
+        },
+        {
+          "kind": "theorem",
+          "name": "operational_widening_qubit_witness",
+          "qualified_name_hint": "GenerativeViability.operational_widening_qubit_witness",
+          "line": 1178
+        },
+        {
+          "kind": "def",
+          "name": "diagPure",
+          "qualified_name_hint": "GenerativeViability.diagPure",
+          "line": 1309
+        },
+        {
+          "kind": "theorem",
+          "name": "edgeLaw_diagPure",
+          "qualified_name_hint": "GenerativeViability.edgeLaw_diagPure",
+          "line": 1325
+        },
+        {
+          "kind": "def",
+          "name": "sectorPartition",
+          "qualified_name_hint": "GenerativeViability.sectorPartition",
+          "line": 1355
+        },
+        {
+          "kind": "theorem",
+          "name": "sectorPartition_separates",
+          "qualified_name_hint": "GenerativeViability.sectorPartition_separates",
+          "line": 1358
+        },
+        {
+          "kind": "theorem",
+          "name": "l3ListToFinsetNonempty",
+          "qualified_name_hint": "GenerativeViability.l3ListToFinsetNonempty",
+          "line": 1363
+        },
+        {
+          "kind": "theorem",
+          "name": "l3LeFoldExtMin_of_all",
+          "qualified_name_hint": "GenerativeViability.l3LeFoldExtMin_of_all",
+          "line": 1369
+        },
+        {
+          "kind": "theorem",
+          "name": "l3FoldExtMax_eq_fin_sup'",
+          "qualified_name_hint": "GenerativeViability.l3FoldExtMax_eq_fin_sup'",
+          "line": 1382
+        },
+        {
+          "kind": "theorem",
+          "name": "l3FoldExtMin_eq_fin_inf'",
+          "qualified_name_hint": "GenerativeViability.l3FoldExtMin_eq_fin_inf'",
+          "line": 1396
+        },
+        {
+          "kind": "theorem",
+          "name": "fiberHeadroom_singleton_eq",
+          "qualified_name_hint": "GenerativeViability.fiberHeadroom_singleton_eq",
+          "line": 1410
+        },
+        {
+          "kind": "theorem",
+          "name": "commutative_subalgebra_reduces_to_partition",
+          "qualified_name_hint": "GenerativeViability.commutative_subalgebra_reduces_to_partition",
+          "line": 1429
+        }
+      ],
+      "declaration_counts": {
+        "def": 13,
+        "structure": 1,
+        "theorem": 33
+      },
       "textual_markers": {
         "sorry": [],
         "admit": [],
