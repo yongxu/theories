@@ -85,9 +85,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Pace.lean",
       "role": "proof",
-      "declarations": [
-        "Becoming.Pace.rule_through_pool"
-      ],
+      "declarations": [],
       "sha256": "d3c6ee771a607581a85ba0b1e20640915466b0721f31cd03a158983d815c3f89"
     },
     {
@@ -125,6 +123,14 @@
       "role": "receipt",
       "sha256": "d5900bc8b613124282a1b19105136d6be2334131768151b24783f9206f1a54e0",
       "declarations": []
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PaceCore.lean",
+      "role": "proof",
+      "declarations": [
+        "Becoming.Pace.rule_through_pool"
+      ],
+      "sha256": "4e466581f2485fb47b82a618598e64a5bc10483928f1d6d79de6e4b3745a9375"
     }
   ],
   "proof_bindings": [

@@ -1,5 +1,6 @@
 import Becoming.SelectionGap
 import Becoming.Decidedness
+import Becoming.SelectionPoolCore
 
 /-!
 # Selection pool: what selection through pooled coupling reaches
@@ -148,15 +149,6 @@ theorem separates_all_iff :
       ¬ W.AlikeThroughAll obs group l l' t :=
   ⟨fun ⟨_, through, holds, fails⟩ alike => fails ((through l l' alike).mp holds),
    separates_all⟩
-
-/-- **A member's separation is the pool's.** Where a member couples two histories apart up to `t`,
-its class, a selection through its own coupling, is a selection through the pooled coupling that
-holds at the first and fails at the second. -/
-theorem member_separates_all (member : group g) (differ : ¬ W.AlikeThroughUpTo obs g l l' t) :
-    ∃ select, W.SelectsThrough obs g t select ∧ W.SelectsThroughAll obs group t select ∧
-      select l ∧ ¬ select l' :=
-  ⟨W.ClassThrough obs g l t, class_selects, SelectsThrough.all member class_selects,
-   fun s _ => AlikeThrough.refl s, differ⟩
 
 /-- **A pool separates exactly what some member separates, the members listed and decided.**
 Where a list holds exactly the members, and whether each couples `l` and `l'` alike up to `t` is

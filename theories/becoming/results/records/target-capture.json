@@ -394,8 +394,7 @@
       "sha256": "c9008db8f0674b92bcc9ca3e408190f653ff1aae510791ff2ea2c956eb722339",
       "declarations": [
         "Becoming.SeekingRuns.captured_state_returns",
-        "Becoming.SeekingRuns.captured_rule_changes",
-        "Becoming.Law.perturbation_reabsorbed"
+        "Becoming.SeekingRuns.captured_rule_changes"
       ]
     },
     {
@@ -547,6 +546,14 @@
       "role": "receipt",
       "sha256": "edc4bd28767ae27f9f295e5bb8cf0dcfe3c35e3a1f7ec04781814d68ac5c2883",
       "declarations": []
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PaceCore.lean",
+      "role": "proof",
+      "declarations": [
+        "Becoming.Law.perturbation_reabsorbed"
+      ],
+      "sha256": "4e466581f2485fb47b82a618598e64a5bc10483928f1d6d79de6e4b3745a9375"
     }
   ],
   "proof_bindings": [

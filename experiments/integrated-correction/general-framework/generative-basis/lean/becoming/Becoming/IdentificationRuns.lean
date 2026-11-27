@@ -1,6 +1,7 @@
 import Becoming.LearningRuns
 import Becoming.Courses
 import Becoming.Gain
+import Becoming.LumpingCore
 
 /-!
 # Identification along runs: the states of a run and what a bounded prefix fixes
@@ -128,14 +129,6 @@ theorem const_identifiesAlike_iff {next : S → S} {o : S → R} (k : K) :
   ⟨fun sense s s' => alike_iff_sameFuture.mp ((sense s s').mp rfl),
    fun all s s' => ⟨fun _ => alike_iff_sameFuture.mpr (all s s'), fun _ => rfl⟩⟩
 
-/-- **The map's present value makes sense by itself exactly where it fixes its own future
-through the map.** -/
-theorem now_identifiesAlike_iff {next : S → S} {o : S → R} :
-    IdentifiesAlike (frameBy next o) o ↔ ∀ s s', o s = o s' → SameFuture next o s s' :=
-  ⟨fun sense s s' e => alike_iff_sameFuture.mp ((sense s s').mp e),
-   fun fixes s s' => ⟨fun e => alike_iff_sameFuture.mpr (fixes s s' e),
-     fun same => (alike_iff_sameFuture.mp same) 0⟩⟩
-
 /-- **Through the identity map, the configuration itself is the split that makes sense**:
 nothing alike is two. -/
 theorem whole_identifiesAlike (next : S → S) : IdentifiesAlike (frameBy next id) id :=
@@ -156,21 +149,6 @@ theorem part_identifiesAlike_iff {X : Type u} {C : Type v} {next : X × C → X 
            have e : x = x' := e
            subst e
            exact rest x c c'⟩
-
-/-- Where the map's value carries a law, it fixes its own future through the map: the grammar's
-law that going alike keeps lines of every length alike (`«同行之迭»`), at the law's process, whose
-`n` steps lead to the orbit (`steps_orbit`). -/
-theorem sameFuture_of_goAlike {next : S → S} {o : S → R} (alike : GoAlike (process next) o) :
-    ∀ s s', o s = o s' → SameFuture next o s s' :=
-  fun s s' e n => «同行之迭» (goAlikeUnder_iff_alike.mp alike ()) n e
-    (steps_orbit next n s) (steps_orbit next n s')
-
-/-- **The map's present value makes sense by itself exactly where it carries a law**: a condition
-on one step. -/
-theorem now_identifiesAlike_iff_goAlike {next : S → S} {o : S → R} :
-    IdentifiesAlike (frameBy next o) o ↔ GoAlike (process next) o :=
-  now_identifiesAlike_iff.trans
-    ⟨fun fixes => Learning.goAlike_iff_lumped.mpr fun s s' e => fixes s s' e 1, sameFuture_of_goAlike⟩
 
 /-- **The part read through the map alone makes sense exactly where the rest makes no difference
 to its next value.** -/
@@ -405,23 +383,6 @@ universe u v w
 namespace IdentificationRuns
 
 open Learning
-
-/-! ## Moments read through pointwise equal courses -/
-
-section Congr
-
-variable {O : Type u}
-
-theorem sameAhead_congr {o o' : Nat → O} (same : ∀ n, o n = o' n) {t t' : Nat}
-    (ahead : SameAhead o t t') : SameAhead o' t t' :=
-  fun n => (same (t + n)).symm.trans ((ahead n).trans (same (t' + n)))
-
-theorem statesBelow_congr {o o' : Nat → O} (same : ∀ n, o n = o' n) {N : Nat}
-    (bound : StatesBelow o N) : StatesBelow o' N :=
-  fun t => match bound t with
-    | ⟨i, lt, ahead⟩ => ⟨i, lt, sameAhead_congr same ahead⟩
-
-end Congr
 
 /-! ## Along runs of any process -/
 

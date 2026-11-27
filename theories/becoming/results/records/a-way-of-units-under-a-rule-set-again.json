@@ -244,9 +244,6 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WayUnderARule.lean",
       "role": "proof",
       "declarations": [
-        "Becoming.WayUnderARule.step",
-        "Becoming.WayUnderARule.course",
-        "Becoming.WayUnderARule.Goes",
         "Becoming.WayUnderARule.net",
         "Becoming.WayUnderARule.Tested",
         "Becoming.WayUnderARule.within_along",
@@ -302,6 +299,16 @@
       "role": "receipt",
       "sha256": "5f70887e6d990b520f09aa2d75b26c47a4d93882f62e9ba0cec99200503bac14",
       "declarations": []
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WayStepCore.lean",
+      "role": "proof",
+      "declarations": [
+        "Becoming.WayUnderARule.step",
+        "Becoming.WayUnderARule.course",
+        "Becoming.WayUnderARule.Goes"
+      ],
+      "sha256": "f6808fb0115f96e9c87ee8d2d47040cf411f2c6db1687a9b6a972207d227b195"
     }
   ],
   "proof_bindings": [

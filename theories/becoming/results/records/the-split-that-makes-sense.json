@@ -433,12 +433,9 @@
         "Becoming.Law.const_identifiesAlike_iff",
         "Becoming.Law.identifiesAlike_of_law",
         "Becoming.Law.kernel_bisimulation",
-        "Becoming.Law.now_identifiesAlike_iff",
-        "Becoming.Law.now_identifiesAlike_iff_goAlike",
         "Becoming.Law.part_identifiesAlike_iff",
         "Becoming.Law.part_identifiesAlike_iff_step",
         "Becoming.Law.sameFuture_coarsest",
-        "Becoming.Law.sameFuture_of_goAlike",
         "Becoming.Law.sameFuture_of_law",
         "Becoming.Law.whole_identifiesAlike",
         "Becoming.Motion.move_adaptive",
@@ -524,9 +521,7 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LearningRuns.lean",
       "role": "proof",
       "sha256": "7932aa5eba257c8024df99da600533633a4c685a86b6c466db17bcb763706d4d",
-      "declarations": [
-        "Becoming.Learning.goAlike_iff_lumped"
-      ]
+      "declarations": []
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261015T192014.437564Z/verification.json",
@@ -723,6 +718,17 @@
       "role": "receipt",
       "sha256": "edc4bd28767ae27f9f295e5bb8cf0dcfe3c35e3a1f7ec04781814d68ac5c2883",
       "declarations": []
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LumpingCore.lean",
+      "role": "proof",
+      "declarations": [
+        "Becoming.Law.now_identifiesAlike_iff",
+        "Becoming.Law.now_identifiesAlike_iff_goAlike",
+        "Becoming.Law.sameFuture_of_goAlike",
+        "Becoming.Learning.goAlike_iff_lumped"
+      ],
+      "sha256": "c8a10191f1725229685e77d58622fbd036429e1b50b7c4a84fdd0b1616d2dc86"
     }
   ],
   "proof_bindings": [

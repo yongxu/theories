@@ -133,44 +133,12 @@ namespace LineOnAStock
 
 variable {U : Type}
 
-/-! ## 1. The model -/
-
-/-- The way after a step at level `x`: each unit in turn leaves its kids where `x` meets its need,
-and nothing where it does not (`WayUnderARule.stepAfter`). -/
-abbrev after (need : U → Nat) (kids : U → List U) : List U → Nat → List U :=
-  WayUnderARule.stepAfter need kids
-
-/-- What a way takes: the total of its units' uses (`WayUnderARule.taken`). -/
-abbrev taken (use : U → Nat) (w : List U) : Nat := WayUnderARule.taken use w
-
-/-- The level after a step: `RegimeMargin.step` under what every unit present at the step takes
-(`WayUnderARule.stepLeft`). -/
-abbrev left (giving : Nat → Nat) (use : U → Nat) (w : List U) (x : Nat) : Nat :=
-  WayUnderARule.stepLeft giving use w x
-
-/-- Some unit of the way has its need met at the level (`WayUnderARule.stepGoes`). -/
-abbrev Goes (need : U → Nat) (s : List U × Nat) : Prop := WayUnderARule.stepGoes need s
-
-/-- The pair's step: the way after a step and the level after it (`TurningInTime.pair`). -/
-abbrev step (need : U → Nat) (kids : U → List U) (giving : Nat → Nat) (use : U → Nat) :
-    List U × Nat → List U × Nat :=
-  TurningInTime.pair (after need kids) (left giving use)
+/-! ## 1. The model (core primitives moved to `Becoming.WayStepCore`) -/
 
 /-- The net: the pair's step while some unit's need is met, and nothing where none is. -/
 def net (need : U → Nat) (kids : U → List U) (giving : Nat → Nat) (use : U → Nat) :
     «际» (List U × Nat) :=
   Law.stepWhile (Goes need) (step need kids giving use)
-
-/-- The course: the pair's orbit from `s`. -/
-abbrev course (need : U → Nat) (kids : U → List U) (giving : Nat → Nat) (use : U → Nat)
-    (s : List U × Nat) : Nat → List U × Nat :=
-  Law.orbit (step need kids giving use) s
-
-/-- The kids of every unit of a way, in order (`WayUnderARule.allKids`). -/
-abbrev allKids (kids : U → List U) : List U → List U := WayUnderARule.allKids kids
-
-/-- The `n`-th generation of a way with no level in it (`WayUnderARule.generation`). -/
-abbrev generation (kids : U → List U) : Nat → List U → List U := WayUnderARule.generation kids
 
 /-- What `S` takes of a way: the total of `use` over the units of the way with `S`. -/
 def lineTake (S : U → Prop) [DecidablePred S] (use : U → Nat) (w : List U) : Nat :=
@@ -180,25 +148,7 @@ def lineTake (S : U → Prop) [DecidablePred S] (use : U → Nat) (w : List U) :
 def lineCount (S : U → Prop) [DecidablePred S] (w : List U) : Nat :=
   total w fun u => if S u then 1 else 0
 
-/-- A configuration from which what its way takes holds (`WayUnderARule.Holds`). -/
-abbrev Holds (need use : U → Nat) (y : Nat → Nat) (s : List U × Nat) : Prop :=
-  WayUnderARule.Holds need use y s
-
-/-- The regime at a way `w` (`WayUnderARule.Regime`). -/
-abbrev Regime (giving : Nat → Nat) (use : U → Nat) (y : Nat → Nat) (hi : Nat) (w : List U) : Prop :=
-  WayUnderARule.Regime giving use y hi w
-
-/-- Every unit of every generation of `w` needs something (`WayUnderARule.stepNeeding`). -/
-abbrev Needing (need : U → Nat) (kids : U → List U) (w : List U) : Prop :=
-  WayUnderARule.stepNeeding need kids w
-
 /-! ## 2. On lists -/
-
-theorem mem_cond {a : U} {l : List U} : ∀ {b : Bool}, a ∈ cond b l [] → b = true ∧ a ∈ l :=
-  WayUnderARule.mem_cond
-
-theorem mem_cond_of {a : U} {l : List U} : ∀ {b : Bool}, b = true → a ∈ l → a ∈ cond b l [] :=
-  WayUnderARule.mem_cond_of
 
 /-- Where `x` and `x'` meet the need `n` alike, the two tests of it are the same. -/
 theorem decide_le_congr {n x x' : Nat} (same : n ≤ x ↔ n ≤ x') :
@@ -236,26 +186,6 @@ theorem line_or_none {S : U → Prop} [DecidablePred S] :
   fun w => gather_listed (D := fun u => ¬ S u) w
     (fun u mem k => (Decidable.em (S u)).elim (fun su => .inr ⟨u, mem, su⟩) k) Or.inl
 
-/-- At a level, either every unit of a way has its need met, or some unit's need is above it. -/
-theorem met_or_unmet (need : U → Nat) (z : Nat) :
-    ∀ w : List U, (∀ u, u ∈ w → need u ≤ z) ∨ ∃ u, u ∈ w ∧ z < need u :=
-  WayUnderARule.met_or_unmet need z
-
-/-- Whether some unit of a way has its need met at `x`, computed along the way. -/
-abbrev anyMet (need : U → Nat) (x : Nat) : List U → Bool := WayUnderARule.anyMet need x
-
-theorem anyMet_iff (need : U → Nat) (x : Nat) :
-    ∀ w : List U, anyMet need x w = true ↔ ∃ u, u ∈ w ∧ need u ≤ x :=
-  WayUnderARule.anyMet_iff need x
-
-/-- Whether some unit's need is met is decided (`WayUnderARule.stepGoesDecidable`). -/
-instance goesDecidable (need : U → Nat) (s : List U × Nat) : Decidable (Goes need s) :=
-  WayUnderARule.stepGoesDecidable need s
-
-/-- A list that is not empty has a member. -/
-theorem mem_of_ne_nil : ∀ {l : List U}, l ≠ [] → ∃ v, v ∈ l :=
-  WayUnderARule.mem_of_ne_nil
-
 /-- Strong induction on a number: `Identification.below_upto`. -/
 theorem strong_below {P : Nat → Prop} (step : ∀ m, (∀ m', m' < m → P m') → P m) :
     ∀ M m, m < M → P m :=
@@ -266,17 +196,6 @@ theorem strong_below {P : Nat → Prop} (step : ∀ m, (∀ m', m' < m → P m')
 section Step
 
 variable {need : U → Nat} {kids : U → List U}
-
-/-- The way after a step is `List.flatMap` of what each unit leaves. -/
-theorem after_flatMap (x : Nat) :
-    ∀ w : List U, after need kids w x = w.flatMap fun u => cond (decide (need u ≤ x)) (kids u) [] :=
-  WayUnderARule.after_flatMap x
-
-/-- **Who is in the next way.** A unit is in the way after a step at `x` exactly where it is a kid of
-a unit of the way whose need `x` meets. -/
-theorem mem_after_iff {x : Nat} {v : U} {w : List U} :
-    v ∈ after need kids w x ↔ ∃ u, u ∈ w ∧ need u ≤ x ∧ v ∈ kids u :=
-  WayUnderARule.mem_after_iff
 
 /-- **The way reads the level only through which needs it meets.** Where `x` and `x'` meet the same
 needs in `w`, the way after a step at `x` is the way after a step at `x'`. For any `need` and
@@ -306,32 +225,6 @@ theorem left_of_taken {giving : Nat → Nat} {use : U → Nat} {w₁ w₂ : List
     (same : taken use w₁ = taken use w₂) : left giving use w₁ x = left giving use w₂ x :=
   congrArg (fun t => RegimeMargin.step giving t x) same
 
-/-- Where every unit's need is met at `x`, the way after a step is all the kids. -/
-theorem after_of_met {x : Nat} :
-    ∀ {w : List U}, (∀ u, u ∈ w → need u ≤ x) → after need kids w x = allKids kids w :=
-  WayUnderARule.after_of_met
-
-/-- All the kids of a way are `List.flatMap kids` of it. -/
-theorem allKids_flatMap : ∀ w : List U, allKids kids w = w.flatMap kids :=
-  WayUnderARule.allKids_flatMap
-
-/-- A unit is among all the kids of a way exactly where it is a kid of a unit of the way. -/
-theorem mem_allKids_iff {v : U} {w : List U} : v ∈ allKids kids w ↔ ∃ u, u ∈ w ∧ v ∈ kids u :=
-  WayUnderARule.mem_allKids_iff
-
-/-- The `n`-th generation is `allKids` taken `n` times. -/
-theorem generation_orbit (w : List U) : ∀ n, generation kids n w = Law.orbit (allKids kids) w n
-  | 0 => rfl
-  | n + 1 => congrArg (allKids kids) (generation_orbit w n)
-
-/-- Where every unit has kids, every generation of a way with a member has a member. -/
-theorem generation_mem (some : ∀ u, kids u ≠ []) {v : U} {w : List U} (mv : v ∈ w) :
-    ∀ n, ∃ u, u ∈ generation kids n w
-  | 0 => ⟨v, mv⟩
-  | n + 1 => match generation_mem some mv n with
-    | ⟨u, mu⟩ => match mem_of_ne_nil (some u) with
-      | ⟨c, mc⟩ => ⟨c, mem_allKids_iff.mpr ⟨u, mu, mc⟩⟩
-
 /-- With kids needing no more than their parent (`down`), every unit of every generation of a way
 whose needs are at most `z` needs at most `z`. -/
 theorem generation_below (down : ∀ u v, v ∈ kids u → need v ≤ need u) {z : Nat} {w : List U}
@@ -348,12 +241,6 @@ theorem generation_ancestor (down : ∀ u v, v ∈ kids u → need v ≤ need u)
   | n + 1 => fun u mu => match mem_allKids_iff.mp mu with
     | ⟨q, mq, mk⟩ => match generation_ancestor down n q mq with
       | ⟨p, mp, le⟩ => ⟨p, mp, Nat.le_trans (down q u mk) le⟩
-
-/-- A unit of the way at step `k` of any course is a unit of the `k`-th generation of the start's
-way. -/
-theorem mem_generation {giving : Nat → Nat} {use : U → Nat} (s : List U × Nat) :
-    ∀ k u, u ∈ (course need kids giving use s k).1 → u ∈ generation kids k s.1 :=
-  WayUnderARule.mem_generation s
 
 end Step
 
@@ -640,11 +527,6 @@ end Line
 
 /-! ## 6. The level under a draw -/
 
-/-- A step under a draw at least the level leaves nothing, with nothing given from nothing. -/
-theorem step_zero {giving : Nat → Nat} {H x : Nat} (nothing : RegimeMargin.FromNothing giving)
-    (le : x ≤ H) : RegimeMargin.step giving H x = 0 :=
-  WayUnderARule.step_zero nothing le
-
 /-- A step under a draw `H` of which every giving falls short (`short : ∀ z, giving z < T`,
 `T ≤ H`) leaves less than the level, or what is given at nothing. No `FromNothing` is asked. -/
 theorem step_overdrawn {giving : Nat → Nat} {T H x : Nat} (short : ∀ z, giving z < T) (le : T ≤ H) :
@@ -657,15 +539,6 @@ theorem step_overdrawn {giving : Nat → Nat} {T H x : Nat} (short : ∀ z, givi
     (fun ge => .inl (Nat.lt_of_lt_of_le
       (Nat.add_lt_add_left (Nat.lt_of_lt_of_le (short (x - H)) le) (x - H))
       (Nat.le_of_eq (Naturals.sub_add_cancel ge))))
-
-/-- **Below `H + y`, a step lowers the level or leaves nothing.** With giving short of `H` below `y`
-(`short`), nothing given from nothing (`nothing`), a draw `D` at least `H` (`more`) and a level `z`
-below `H + y` (`below`): the step under `D` leaves nothing, or less than `z`. `TurningInTime.held_above`
-contraposed (`WayUnderARule.step_lowers`); `WayOfUnits.step_falls` is this. -/
-theorem step_lowers {giving : Nat → Nat} {H y D z : Nat} (short : RegimeMargin.Short giving H y)
-    (nothing : RegimeMargin.FromNothing giving) (more : H ≤ D) (below : z < H + y) :
-    RegimeMargin.step giving D z = 0 ∨ RegimeMargin.step giving D z < z :=
-  WayUnderARule.step_lowers short nothing more below
 
 /-! ## 7. Fall -/
 
@@ -888,31 +761,6 @@ theorem way_ends {hi : Nat} (nothing : RegimeMargin.FromNothing giving)
 /-- Where every unit's kids together take more than it (`grows`), every unit has kids. -/
 theorem kids_of_grows (grows : ∀ u, use u < taken use (kids u)) : ∀ u, kids u ≠ [] :=
   fun u e => Nat.not_lt_zero _ (Eq.subst (motive := fun l => use u < taken use l) e (grows u))
-
-/-- **While every need is met, the course is the course as it was under `allKids`.** Under any `need`,
-`kids`, giving and use, from any start: where at every step before `n` every unit's need is met, the
-course at step `n` is the orbit of `TurningInTime.asItWas (allKids kids)` under the same level step.
-By `after_of_met`, step by step. -/
-theorem course_asItWas {s : List U × Nat} :
-    ∀ n, (∀ j, j < n → ∀ u, u ∈ (course need kids giving use s j).1 →
-        need u ≤ (course need kids giving use s j).2) →
-      course need kids giving use s n = Law.orbit (TurningInTime.asItWas (allKids kids)
-        (fun w x => RegimeMargin.step giving (taken use w) x)) s n
-  | 0, _ => rfl
-  | n + 1, met =>
-    (congrArg (fun z => (z, left giving use (course need kids giving use s n).1
-        (course need kids giving use s n).2)) (after_of_met (met n (Nat.lt_succ_self n)))).trans
-      (congrArg (TurningInTime.asItWas (allKids kids) (fun w x => RegimeMargin.step giving (taken use w) x))
-        (course_asItWas n fun j lt => met j (Nat.lt_succ_of_lt lt)))
-
-/-- While every need is met, the way at step `n` is the `n`-th generation: `course_asItWas` with
-`TurningInTime.asItWas_way`. -/
-theorem way_while_met {w : List U} {x n : Nat}
-    (met : ∀ j, j < n → ∀ u, u ∈ (course need kids giving use (w, x) j).1 →
-      need u ≤ (course need kids giving use (w, x) j).2) :
-    (course need kids giving use (w, x) n).1 = generation kids n w :=
-  (congrArg Prod.fst (course_asItWas n met)).trans
-    ((TurningInTime.asItWas_way _ _ (w, x) n).trans (generation_orbit w n).symm)
 
 /-- Where every unit's kids together take more than it (`grows`), all the kids of a way take at
 least what the way takes and its length (`WayUnderARule.allKids_rises`). -/
@@ -1154,21 +1002,6 @@ theorem unending_iff_holds {y : Nat → Nat} {hi : Nat} {w : List U} {x : Nat}
             (WayUnderARule.tested_one_rule (fun _ g => g) w x k).mpr holds⟩⟩)
 
 /-! ## 11. On a course that goes on, what the way takes is less than the level -/
-
-/-- **On a course that goes on, what the way takes is less than the level.** With nothing given from
-nothing (`nothing`) and every unit of every generation of the start's way needing something
-(`needs`), under any `kids`: where some unit's need is met at step `n + 1`, what the way takes at step
-`n` is less than the level there. A draw at or above the level leaves nothing (`step_zero`), which
-meets no need. -/
-theorem taken_below (nothing : RegimeMargin.FromNothing giving) {s : List U × Nat}
-    (needs : Needing need kids s.1) {n : Nat}
-    (goes : Goes need (course need kids giving use s (n + 1))) :
-    taken use (course need kids giving use s n).1 < (course need kids giving use s n).2 :=
-  (Nat.lt_or_ge (taken use (course need kids giving use s n).1)
-      (course need kids giving use s n).2).elim id fun ge =>
-    match goes with
-    | ⟨u, mu, le⟩ => absurd (Nat.le_trans le (Nat.le_of_eq (step_zero nothing ge)))
-        (Nat.not_le_of_gt (needs (n + 1) u (mem_generation s (n + 1) u mu)))
 
 /-- Where the net never ends, what the way takes is less than the level at every step. With
 `nothing` and `needs`, as `taken_below`. -/

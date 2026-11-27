@@ -312,7 +312,6 @@
         "Becoming.Flow.consequence_unselected_pool",
         "Becoming.Flow.separating_member_beyond",
         "Becoming.Web.admission_separates_all",
-        "Becoming.Web.member_separates_all",
         "Becoming.Web.pool_adds",
         "Becoming.Web.pooledClass_selects",
         "Becoming.Web.pooled_iff_member",
@@ -570,6 +569,14 @@
       "role": "receipt",
       "sha256": "83e8d573a1ed95f1c75387c85fbde350ae6b0aadd7f9be7b07018e5350f7e05e",
       "declarations": []
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SelectionPoolCore.lean",
+      "role": "proof",
+      "declarations": [
+        "Becoming.Web.member_separates_all"
+      ],
+      "sha256": "a1115537807f35eb93fed6ebd3276698b28a1230987fc1fe16481aeae47872a2"
     }
   ],
   "proof_bindings": [

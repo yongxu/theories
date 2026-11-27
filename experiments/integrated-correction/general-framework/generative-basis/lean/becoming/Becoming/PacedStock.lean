@@ -3,7 +3,7 @@ import Becoming.Sampling
 import Becoming.Granularity
 import Becoming.Viability
 import Becoming.JointKeeping
-import Becoming.LineOnAStock
+import Becoming.WayStepCore
 import Becoming.MultiScaleViability
 import Becoming.CoreHelpers
 

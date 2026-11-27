@@ -555,9 +555,7 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LearningRuns.lean",
       "role": "proof",
       "sha256": "7932aa5eba257c8024df99da600533633a4c685a86b6c466db17bcb763706d4d",
-      "declarations": [
-        "Becoming.Learning.goAlike_iff_lumped"
-      ]
+      "declarations": []
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Unfolding.lean",
@@ -729,6 +727,14 @@
       "role": "receipt",
       "sha256": "edc4bd28767ae27f9f295e5bb8cf0dcfe3c35e3a1f7ec04781814d68ac5c2883",
       "declarations": []
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LumpingCore.lean",
+      "role": "proof",
+      "declarations": [
+        "Becoming.Learning.goAlike_iff_lumped"
+      ],
+      "sha256": "c8a10191f1725229685e77d58622fbd036429e1b50b7c4a84fdd0b1616d2dc86"
     }
   ],
   "proof_bindings": [

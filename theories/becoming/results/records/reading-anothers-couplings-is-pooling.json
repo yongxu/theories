@@ -242,7 +242,6 @@
         "Becoming.Web.admission_separates_all",
         "Becoming.Web.anticipates_iff",
         "Becoming.Web.anticipation_misses",
-        "Becoming.Web.member_separates_all",
         "Becoming.Web.pool_adds",
         "Becoming.Web.pooledClass_selects",
         "Becoming.Web.pooled_iff_member",
@@ -347,6 +346,14 @@
       "role": "receipt",
       "sha256": "1d84754646f4039d0950bbdb24bfa8fbd78dc9f9643cf7b9f13ae4250ac24251",
       "declarations": []
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SelectionPoolCore.lean",
+      "role": "proof",
+      "declarations": [
+        "Becoming.Web.member_separates_all"
+      ],
+      "sha256": "a1115537807f35eb93fed6ebd3276698b28a1230987fc1fe16481aeae47872a2"
     }
   ],
   "proof_bindings": [

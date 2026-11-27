@@ -834,3 +834,29 @@ def trajectory (F : X → U → E → X) (x₀ : X) (u : Nat → U) (e : Nat →
 end Inputs
 
 end Becoming
+
+/-! ## The pair step and the course as it was (moved from `Becoming.TurningInTime`) -/
+
+namespace Becoming
+namespace TurningInTime
+
+universe u
+
+variable {W : Type u}
+
+/-- One step: the way becomes `after w x` and the level `left w x`. -/
+def pair (after : W → Nat → W) (left : W → Nat → Nat) (s : W × Nat) : W × Nat :=
+  (after s.1 s.2, left s.1 s.2)
+
+/-- The step as it was: the way after a step is `alone` of the way at every level. -/
+def asItWas (alone : W → W) (left : W → Nat → Nat) : W × Nat → W × Nat :=
+  pair (fun w _ => alone w) left
+
+/-- The way of the course as it was after `n` steps is `alone` taken `n` times. -/
+theorem asItWas_way (alone : W → W) (left : W → Nat → Nat) (s : W × Nat) :
+    ∀ n, (Law.orbit (asItWas alone left) s n).1 = Law.orbit alone s.1 n
+  | 0 => rfl
+  | n + 1 => congrArg alone (asItWas_way alone left s n)
+
+end TurningInTime
+end Becoming

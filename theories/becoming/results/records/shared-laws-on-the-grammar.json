@@ -1098,9 +1098,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/IdentificationRuns.lean",
       "role": "proof",
-      "declarations": [
-        "Becoming.Law.sameFuture_of_goAlike"
-      ],
+      "declarations": [],
       "sha256": "f856ebcbc2cd8e034600f54e35f619372136e16c414c2fe14d0cc11ad495bc79"
     },
     {
@@ -1199,10 +1197,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LearningRuns.lean",
       "role": "proof",
-      "declarations": [
-        "Becoming.Learning.goAlike_iff_lumped",
-        "Becoming.Learning.lumped_iff_fixed_image"
-      ],
+      "declarations": [],
       "sha256": "7932aa5eba257c8024df99da600533633a4c685a86b6c466db17bcb763706d4d"
     },
     {
@@ -1709,6 +1704,16 @@
       "role": "receipt",
       "sha256": "83e8d573a1ed95f1c75387c85fbde350ae6b0aadd7f9be7b07018e5350f7e05e",
       "declarations": []
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LumpingCore.lean",
+      "role": "proof",
+      "declarations": [
+        "Becoming.Law.sameFuture_of_goAlike",
+        "Becoming.Learning.goAlike_iff_lumped",
+        "Becoming.Learning.lumped_iff_fixed_image"
+      ],
+      "sha256": "c8a10191f1725229685e77d58622fbd036429e1b50b7c4a84fdd0b1616d2dc86"
     }
   ],
   "proof_bindings": [

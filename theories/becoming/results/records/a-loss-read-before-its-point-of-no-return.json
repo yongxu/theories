@@ -287,18 +287,6 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadOffInTime.lean",
       "role": "proof",
       "declarations": [
-        "Becoming.Recoverable",
-        "Becoming.NoReturnAt",
-        "Becoming.Recoverable.earlier",
-        "Becoming.NoReturnAt.recoverable_iff",
-        "Becoming.NoReturnAt.unique",
-        "Becoming.NoReturnAt.parts",
-        "Becoming.noReturnAt_of_past",
-        "Becoming.Web.ReadableInTime",
-        "Becoming.Web.ReadsInTime",
-        "Becoming.Web.readableInTime_iff",
-        "Becoming.Web.ReadsInTime.readable",
-        "Becoming.Web.too_late_of_alike",
         "Becoming.Web.too_late_of_unreached",
         "Becoming.Web.too_late_within_margin",
         "Becoming.Web.too_late_of_own",
@@ -351,6 +339,25 @@
       "role": "receipt",
       "sha256": "cc541772982bef767c1de523e8973e50c7cd84b7adefb5c034d94085cc952009",
       "declarations": []
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DeadlineCore.lean",
+      "role": "proof",
+      "declarations": [
+        "Becoming.Recoverable",
+        "Becoming.NoReturnAt",
+        "Becoming.Recoverable.earlier",
+        "Becoming.NoReturnAt.recoverable_iff",
+        "Becoming.NoReturnAt.unique",
+        "Becoming.NoReturnAt.parts",
+        "Becoming.noReturnAt_of_past",
+        "Becoming.Web.ReadableInTime",
+        "Becoming.Web.ReadsInTime",
+        "Becoming.Web.readableInTime_iff",
+        "Becoming.Web.ReadsInTime.readable",
+        "Becoming.Web.too_late_of_alike"
+      ],
+      "sha256": "094efe491592961ccb3cb99a3a74334c87bdb24f85fe50156a67bd48dc97681f"
     }
   ],
   "proof_bindings": [

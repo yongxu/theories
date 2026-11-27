@@ -1,4 +1,4 @@
-import Becoming.Pace
+import Becoming.PaceCore
 import Becoming.Ideals
 import Becoming.Witnesses
 
