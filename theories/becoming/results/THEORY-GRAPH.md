@@ -6,7 +6,7 @@
 
 [中文（各章一览）](THEORY-GRAPH.zh.md) · 87–113 minutes to read in full; the terrain and the chapters at a glance, what the chapters' picture shows and the edge kinds, with their tables, in 36–47 minutes.
 
-One graph of the theory: the grammar's concepts, the results, the Lean modules, the corpus texts, the chapter sections that state results and the review dossiers, with the edges between them ([data](data/theory-graph.json); regions curated in [regions.json](data/regions.json)). 3392 nodes, 7739 edges. An edge records a dependence, a citation or a registered reading, not an agreement in meaning.
+One graph of the theory: the grammar's concepts, the results, the Lean modules, the corpus texts, the chapter sections that state results and the review dossiers, with the edges between them ([data](data/theory-graph.json); regions curated in [regions.json](data/regions.json)). 3392 nodes, 7737 edges. An edge records a dependence, a citation or a registered reading, not an agreement in meaning.
 
 > **Honesty note (machine-generated):** 0 of 3,392 nodes here are atlas entities (dynamics, exits, transitions, tests, premises or correspondences live in `atlas.json` and meet this graph through records and chapter-section anchors). The 1,489 `formal-reuse` edges come from record metadata. Matching declarations against the Lean proof-uses print gives `confirmed_direct`: 1,105, `confirmed_reverse_only`: 53, `unconfirmed_direct`: 276, `no_theorem_data`: 55. The print records direct constant references without unfolding definitions. A reverse-only witness supports the opposite direction; no direct match is not a disproof. `no_theorem_data` means at least one record has no declaration in the print.
 

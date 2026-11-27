@@ -4244,25 +4244,25 @@ Definitions and types:
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeBridge.lean`
 
-Imports: `Becoming.EvaluativeIndependence`, `Becoming.Boundaries`, `Becoming.Clearing`, `Becoming.PremiseWitnesses`, `Becoming.RoutesToC`
+Imports: `Becoming.EvaluativeIndependence`, `Becoming.Boundaries`, `Becoming.Clearing`
 
 | Theorem or lemma | Line |
 |---|---:|
-| [Becoming.EvaluativeBridge.webDrawnDependence_detects_lost_admission](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeBridge.lean#L83) | 83 |
-| [Becoming.EvaluativeBridge.reaches_bystanderRel_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeBridge.lean#L142) | 142 |
-| [Becoming.EvaluativeBridge.clearingBystanderWeb_admits_clearer_source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeBridge.lean#L154) | 154 |
-| [Becoming.EvaluativeBridge.clearingBystanderWeb_admits_early](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeBridge.lean#L163) | 163 |
-| [Becoming.EvaluativeBridge.bystander_unreached_from_clearer](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeBridge.lean#L173) | 173 |
-| [Becoming.EvaluativeBridge.dweller_unreached_from_clearer](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeBridge.lean#L180) | 180 |
-| [Becoming.EvaluativeBridge.clearing_scope_ladder_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeBridge.lean#L203) | 203 |
-| [Becoming.EvaluativeBridge.evaluative_independence_spine_synthesis](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeBridge.lean#L403) | 403 |
+| [Becoming.EvaluativeBridge.webDrawnDependence_detects_lost_admission](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeBridge.lean#L82) | 82 |
+| [Becoming.EvaluativeBridge.reaches_bystanderRel_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeBridge.lean#L141) | 141 |
+| [Becoming.EvaluativeBridge.clearingBystanderWeb_admits_clearer_source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeBridge.lean#L153) | 153 |
+| [Becoming.EvaluativeBridge.clearingBystanderWeb_admits_early](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeBridge.lean#L162) | 162 |
+| [Becoming.EvaluativeBridge.bystander_unreached_from_clearer](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeBridge.lean#L172) | 172 |
+| [Becoming.EvaluativeBridge.dweller_unreached_from_clearer](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeBridge.lean#L179) | 179 |
+| [Becoming.EvaluativeBridge.clearing_scope_ladder_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeBridge.lean#L202) | 202 |
+| [Becoming.EvaluativeBridge.evaluative_independence_spine_synthesis](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeBridge.lean#L402) | 402 |
 
 Definitions and types:
 
-- `def` [Becoming.EvaluativeBridge.webDrawnDependence](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeBridge.lean#L71) (L71)
-- `inductive` [Becoming.EvaluativeBridge.ClearingWithBystander](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeBridge.lean#L112) (L112)
-- `def` [Becoming.EvaluativeBridge.clearingBystanderWeb](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeBridge.lean#L119) (L119)
-- `def` [Becoming.EvaluativeBridge.bystanderRel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeBridge.lean#L139) (L139)
+- `def` [Becoming.EvaluativeBridge.webDrawnDependence](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeBridge.lean#L70) (L70)
+- `inductive` [Becoming.EvaluativeBridge.ClearingWithBystander](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeBridge.lean#L111) (L111)
+- `def` [Becoming.EvaluativeBridge.clearingBystanderWeb](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeBridge.lean#L118) (L118)
+- `def` [Becoming.EvaluativeBridge.bystanderRel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeBridge.lean#L138) (L138)
 
 </details>
 

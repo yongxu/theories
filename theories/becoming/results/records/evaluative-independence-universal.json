@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-27T15:56:00+00:00",
+  "reviewed_at_utc": "2026-11-27T17:08:00+00:00",
   "statement": {
     "en": "Over inhabited types, a satisfiable parameter-independent law entails a target iff it holds universally (3 countermodels on Independent, 2 on coupled/scope premises), spanning myopia, pair orders, Specker contexts, obs-factored policies, and a 6-rung poset.",
     "zh": "满足且参数独立的定律推出目标当且仅当目标对所有参数成立（包含参数独立三项反例及耦合/范围两项反例）；贯通有限窗短视、帕累托与置换不变配对预序、Specker 三角语境、观测因子化耦合策略与六阶宽度为二的预序见证。"
@@ -40,7 +40,7 @@
       ]
     },
     {
-      "en": "Positive weights allow (T, N, K) window myopia; over inhabited (p : Pos, f : F) with K >= 1, each positive Nat weight fails domination at some N >= 1; TwoOutcomePair proves StrictOrder, Pareto, SwapInvariant reversals and BothSupported; any two Specker contexts agree locally while LocallyValidFamily lacks GlobalRealization.",
+      "en": "Positive weights allow (T, N, K) window myopia; over inhabited (p : Pos, f : F) with K >= 1, each positive Nat weight fails domination at some N >= 1; TwoOutcomePair proves StrictOrder, Pareto, SwapInvariant reversals and BothSupported; any two Specker contexts share a common assignment while LocallyValidFamily lacks GlobalRealization and contextual choices stay unentailed.",
       "zh": "正权容许任意 (T, N, K) 有限窗短视，且对非空 (p : Pos, f : F) 与 K >= 1 每个正自然数权必在某非空窗长 N >= 1 打破支配；统一二元对 TwoOutcomePair 证明严格偏序、帕累托与置换不变随机占优双向反转及双方并存偏好；Specker 语境任二共具局部截面而局部有效族无全局实现且仍不被动力学推出。",
       "declarations": [
         "Becoming.EvaluativeIndependence.nat_positive_weight_not_uniformly_window_dominated",
@@ -120,15 +120,15 @@
       "zh": "Becoming.EvaluativeIndependence 与 Becoming.EvaluativeBridge 为纯 Init + Prelude 零公理 L1 模块；EvaluativeFirewallBridge（L2/L3）仅用标准 Mathlib 公理。"
     },
     {
-      "en": "Obs-invariance assumes agreement of obs and step along R plus equal policy, update, and common v₀; cumulative continuation advantage compares stationary per-step scores when feedbackSupport > downstreamSupport; strict intermediate rung separation assumes an unreached formation requiring no drawn condition.",
-      "zh": "观测不变性假设沿关系 R 的观测与步进一致及同构策略/更新/初值；累积延续差比较稳态轮次得分当回馈支持大于下游支持；中阶分离假设存在未触及且无相关受汲依赖的旁观形成。"
+      "en": "Obs-invariance assumes agreement of obs and step along R from R-related initial states (hInit : R s₁ s₂), equal policy and update, and common v₀; cumulative continuation advantage compares stationary per-step scores when feedbackSupport > downstreamSupport; strict intermediate rung separation assumes an unreached formation requiring no drawn condition.",
+      "zh": "观测不变性假设从 R 相关初始状态出发（hInit : R s₁ s₂）、沿关系 R 的观测与步进一致及同构策略/更新/初值；累积延续差比较稳态轮次得分当回馈支持大于下游支持；中阶分离假设存在未触及且无相关受汲依赖的旁观形成。"
     }
   ],
   "does_not_show": [
     {
       "kind": "non-implication",
-      "en": "Over inhabited Pos/F, satisfiable dynamics-only laws never entail unrestricted concern, non-myopic weights, either mixed Pareto or SwapInvariant risk direction, BothSupported preference, or any nonempty non-dominated real window.",
-      "zh": "在非空立足点与形成（p : Pos, f : F）上，可满足的纯动力学定律从不推出无限制关切、非短视权、双向混合排序、双方并存偏好、双向置换不变风险偏好或非空非支配实数窗。"
+      "en": "Over inhabited Pos/F, satisfiable dynamics-only laws never entail unrestricted concern, non-myopic weights, mixed Pareto or SwapInvariant risk orders, BothSupported preference, or nonempty non-dominated real windows (0 < K).",
+      "zh": "在非空立足点与形成（p : Pos, f : F）上，可满足的纯动力学定律从不推出无限制关切、非短视权、双向混合排序、双方并存偏好、双向置换不变风险偏好或非空非支配实数窗（0 < K）。"
     },
     {
       "kind": "correspondence",
@@ -151,8 +151,8 @@
     "names-provisional"
   ],
   "validation_scope": {
-    "en": "Tier A Becoming: 0 nonempty authored axioms (receipt 20261127T154024.071030Z, prelude: true; lake build Becoming 454 jobs). Tier B QOL: standard Mathlib axioms only (receipt 20261127T154244.731007Z, 19/19 periphery fresh). Tamper suite: 17/17 passing under python3 -B -O -m unittest (QOL #print axioms check, sorryAx + discriminating char-literal + camelCase stem scans, same-block localized QOL type mismatches, obs-only collapse, holds removal, and constant-1 control + geometric countermodel tamper). AI-written, machine-checked.",
-    "zh": "已在 Tier A Becoming 核查零自建公理（回执 20261127T154024.071030Z，lake build Becoming 454 作业），Tier B QuantumOperatorLayer 仅用标准 Mathlib 公理且 19/19 外围零过期（回执 20261127T154244.731007Z），并在 test_evaluative_independence_tampers.py 于 -O 下通过 17/17 项基线公理、字符字面与同块局域诊断篡改测试。AI 撰写并经机器核验。"
+    "en": "Tier A Becoming: 0 nonempty authored axioms (receipt 20261127T164001.970702Z, prelude: true; lake build Becoming 454 jobs). Tier B QOL: standard Mathlib axioms only (receipt 20261127T164520.545844Z, 19/19 periphery fresh). Tamper suite: 17/17 passing under python3 -B -O -m unittest (QOL #print axioms check, sorryAx + discriminating char-literal + camelCase stem scans, same-file/same-block localized QOL type mismatches, obs-only collapse, holds removal, and constant-1 control + geometric countermodel tamper). AI-written, machine-checked.",
+    "zh": "已在 Tier A Becoming 核查零自建公理（回执 20261127T164001.970702Z，lake build 454 作业），Tier B QOL 仅用标准 Mathlib 公理且 19/19 外围零过期（回执 20261127T164520.545844Z），并于 -O 下通过 17/17 项含公理/字符字面/同文件同块局域诊断的篡改测试。AI 撰写并经机器核验。"
   },
   "next_delta": {
     "en": "Test dynamic scope-switching policies and structural drawn-condition lost-admission detection against multi-step empirical learner trajectories where feedback support varies endogenously.",
@@ -275,7 +275,7 @@
         "Becoming.EvaluativeIndependence.scope_ladder_strict_separations",
         "Becoming.EvaluativeIndependence.affected_strictly_weaker_yet_counts_every_dependent"
       ],
-      "sha256": "8d7f05a672cdd729f045cc3c9bf5c827ee1f696d87d9fb74ed1531a8e2ee9489"
+      "sha256": "8a0f4dc6240fcf658752dea3a097240d956f2de7a5dfcabeb1ab6f1db3ad37c9"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeBridge.lean",
@@ -286,7 +286,7 @@
         "Becoming.EvaluativeBridge.clearing_scope_ladder_witness",
         "Becoming.EvaluativeBridge.evaluative_independence_spine_synthesis"
       ],
-      "sha256": "0a8ac32f9230e2ffac27393bf5537ee70c210c1108c02c4e8d840230c894f6a5"
+      "sha256": "2515abca390d3f2e63c1dacdd70485f19ba61c04b3637c7cbfbed0ebc3fa8bdd"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/EvaluativeFirewallBridge.lean",
@@ -303,44 +303,44 @@
         "QuantumOperatorLayer.quantum_incompatible_povm_and_evaluative_firewall",
         "QuantumOperatorLayer.three_layer_evaluative_independence_synthesis"
       ],
-      "sha256": "8d3a99425e6091b66cf1fc02de71337c94aed8d94df55dc102ef2dec4e98e47a"
+      "sha256": "0d86a1420536bcf7c8fd679d75525a5edcb5cd357cab0a4479550d70780e21b5"
     },
     {
       "path": "experiments/hard-unknowns/test_evaluative_independence_tampers.py",
       "role": "provenance",
-      "sha256": "39a7d48344c1b47076b542572ee52de4b5798058343f86a16e12b1d09e5f13b8"
+      "sha256": "497ad0ad5c7deab267b72403939a401e9948dd221f08c196374fe3d58fe91f59"
     },
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T154024.071030Z/verification.json",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T164001.970702Z/verification.json",
       "role": "receipt",
-      "sha256": "75a8825aef584a3ab151448a40969c93a3b88948d8a11940b32540f4fb8cfba0",
+      "sha256": "817b354ab66456c66001b567a854402380090c1b4d139f904d8fc475e592ec68",
       "declarations": []
     },
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/quantum-operator-layer-checks/20261127T154244.731007Z/verification.json",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/quantum-operator-layer-checks/20261127T164520.545844Z/verification.json",
       "role": "receipt",
-      "sha256": "1e295a4cf42abc9182346447e8b2570ff63410c6b93e599a88f4778abe66e8e0",
+      "sha256": "d44fe7520c79d207ddf968e162c8d4f5c638f9afb1d850f5b9934621258a771e",
       "declarations": []
     }
   ],
   "proof_bindings": [
     {
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T154024.071030Z/verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T164001.970702Z/verification.json",
       "sha256_pointer": "/source_sha256/Becoming.EvaluativeIndependence",
       "success_pointer": "/status",
       "success_value": "passed"
     },
     {
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeBridge.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T154024.071030Z/verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T164001.970702Z/verification.json",
       "sha256_pointer": "/source_sha256/Becoming.EvaluativeBridge",
       "success_pointer": "/status",
       "success_value": "passed"
     },
     {
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/EvaluativeFirewallBridge.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/quantum-operator-layer-checks/20261127T154244.731007Z/verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/quantum-operator-layer-checks/20261127T164520.545844Z/verification.json",
       "sha256_pointer": "/source_sha256/QuantumOperatorLayer.EvaluativeFirewallBridge",
       "success_pointer": "/status",
       "success_value": "passed"

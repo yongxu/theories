@@ -589,7 +589,7 @@ theorem three_layer_evaluative_independence_synthesis :
         (m.wideContinuation < m.narrowContinuation ↔ m.feedbackSupport < m.downstreamSupport) ∧
         (m.wideContinuation = m.narrowContinuation ↔ m.feedbackSupport = m.downstreamSupport) ∧
         (m.narrowContinuation < m.wideContinuation ↔ m.downstreamSupport < m.feedbackSupport))) ∧
-    -- Layer 2 selected theorems (Nat vs summable-ℝ myopia, real myopia non-entailment, classical zero-TV coupled blindness, & real risk bridge + reversals)
+    -- Layer 2 selected theorems (Nat vs real geometric weight myopia, real myopia non-entailment, classical zero-TV coupled blindness, & real risk bridge + reversals)
     ((∀ {Pos F : Type} (_p : Pos) (_f : F) (T K : Nat), 1 ≤ K →
         (∀ w : Pos → Nat → F → Nat,
           Becoming.EvaluativeIndependence.PositiveWeight w →

@@ -11107,7 +11107,7 @@
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeBridge.lean",
-      "sha256": "0a8ac32f9230e2ffac27393bf5537ee70c210c1108c02c4e8d840230c894f6a5",
+      "sha256": "2515abca390d3f2e63c1dacdd70485f19ba61c04b3637c7cbfbed0ebc3fa8bdd",
       "role": "working-source",
       "group": "becoming-core",
       "receipt_layer": "core",
@@ -11120,7 +11120,7 @@
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean",
-      "sha256": "8d7f05a672cdd729f045cc3c9bf5c827ee1f696d87d9fb74ed1531a8e2ee9489",
+      "sha256": "8a0f4dc6240fcf658752dea3a097240d956f2de7a5dfcabeb1ab6f1db3ad37c9",
       "role": "working-source",
       "group": "becoming-core",
       "receipt_layer": "core",
@@ -19732,7 +19732,7 @@
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/EvaluativeFirewallBridge.lean",
-      "sha256": "8d3a99425e6091b66cf1fc02de71337c94aed8d94df55dc102ef2dec4e98e47a",
+      "sha256": "0d86a1420536bcf7c8fd679d75525a5edcb5cd357cab0a4479550d70780e21b5",
       "role": "working-source",
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
@@ -48445,104 +48445,6 @@
       },
       "print_axioms_commands": 0
     },
-    "0a8ac32f9230e2ffac27393bf5537ee70c210c1108c02c4e8d840230c894f6a5": {
-      "byte_size": 40492,
-      "line_count": 642,
-      "imports": [
-        "Becoming.EvaluativeIndependence",
-        "Becoming.Boundaries",
-        "Becoming.Clearing",
-        "Becoming.PremiseWitnesses",
-        "Becoming.RoutesToC"
-      ],
-      "declarations": [
-        {
-          "kind": "def",
-          "name": "webDrawnDependence",
-          "qualified_name_hint": "Becoming.EvaluativeBridge.webDrawnDependence",
-          "line": 71
-        },
-        {
-          "kind": "theorem",
-          "name": "webDrawnDependence_detects_lost_admission",
-          "qualified_name_hint": "Becoming.EvaluativeBridge.webDrawnDependence_detects_lost_admission",
-          "line": 83
-        },
-        {
-          "kind": "inductive",
-          "name": "ClearingWithBystander",
-          "qualified_name_hint": "Becoming.EvaluativeBridge.ClearingWithBystander",
-          "line": 112
-        },
-        {
-          "kind": "def",
-          "name": "clearingBystanderWeb",
-          "qualified_name_hint": "Becoming.EvaluativeBridge.clearingBystanderWeb",
-          "line": 119
-        },
-        {
-          "kind": "def",
-          "name": "bystanderRel",
-          "qualified_name_hint": "Becoming.EvaluativeBridge.bystanderRel",
-          "line": 139
-        },
-        {
-          "kind": "theorem",
-          "name": "reaches_bystanderRel_iff",
-          "qualified_name_hint": "Becoming.EvaluativeBridge.reaches_bystanderRel_iff",
-          "line": 142
-        },
-        {
-          "kind": "theorem",
-          "name": "clearingBystanderWeb_admits_clearer_source",
-          "qualified_name_hint": "Becoming.EvaluativeBridge.clearingBystanderWeb_admits_clearer_source",
-          "line": 154
-        },
-        {
-          "kind": "theorem",
-          "name": "clearingBystanderWeb_admits_early",
-          "qualified_name_hint": "Becoming.EvaluativeBridge.clearingBystanderWeb_admits_early",
-          "line": 163
-        },
-        {
-          "kind": "theorem",
-          "name": "bystander_unreached_from_clearer",
-          "qualified_name_hint": "Becoming.EvaluativeBridge.bystander_unreached_from_clearer",
-          "line": 173
-        },
-        {
-          "kind": "theorem",
-          "name": "dweller_unreached_from_clearer",
-          "qualified_name_hint": "Becoming.EvaluativeBridge.dweller_unreached_from_clearer",
-          "line": 180
-        },
-        {
-          "kind": "theorem",
-          "name": "clearing_scope_ladder_witness",
-          "qualified_name_hint": "Becoming.EvaluativeBridge.clearing_scope_ladder_witness",
-          "line": 203
-        },
-        {
-          "kind": "theorem",
-          "name": "evaluative_independence_spine_synthesis",
-          "qualified_name_hint": "Becoming.EvaluativeBridge.evaluative_independence_spine_synthesis",
-          "line": 403
-        }
-      ],
-      "declaration_counts": {
-        "def": 3,
-        "inductive": 1,
-        "theorem": 8
-      },
-      "textual_markers": {
-        "sorry": [],
-        "admit": [],
-        "axiom": [],
-        "native_decide": [],
-        "unsafe": []
-      },
-      "print_axioms_commands": 0
-    },
     "0a8b11330918d5f7c46abecabe755fda6f8a72255a0bee54aa907b5d6f401bae": {
       "byte_size": 1336,
       "line_count": 32,
@@ -58231,6 +58133,150 @@
       "declaration_counts": {
         "def": 22,
         "theorem": 62
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "0d86a1420536bcf7c8fd679d75525a5edcb5cd357cab0a4479550d70780e21b5": {
+      "byte_size": 47403,
+      "line_count": 760,
+      "imports": [
+        "QuantumOperatorLayer.BellBlindness",
+        "QuantumOperatorLayer.IncompatibleObservables",
+        "Becoming.EvaluativeIndependence",
+        "ObservationalFidelity"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "RealPositiveWeight",
+          "qualified_name_hint": "QuantumOperatorLayer.RealPositiveWeight",
+          "line": 59
+        },
+        {
+          "kind": "def",
+          "name": "RealWindowDominated",
+          "qualified_name_hint": "QuantumOperatorLayer.RealWindowDominated",
+          "line": 63
+        },
+        {
+          "kind": "def",
+          "name": "RealNonWindowMyopic",
+          "qualified_name_hint": "QuantumOperatorLayer.RealNonWindowMyopic",
+          "line": 67
+        },
+        {
+          "kind": "theorem",
+          "name": "geometric_tail_bound_of_pos",
+          "qualified_name_hint": "QuantumOperatorLayer.geometric_tail_bound_of_pos",
+          "line": 71
+        },
+        {
+          "kind": "theorem",
+          "name": "real_geometric_positive_yet_arbitrarily_myopic",
+          "qualified_name_hint": "QuantumOperatorLayer.real_geometric_positive_yet_arbitrarily_myopic",
+          "line": 98
+        },
+        {
+          "kind": "theorem",
+          "name": "real_myopia_not_entails",
+          "qualified_name_hint": "QuantumOperatorLayer.real_myopia_not_entails",
+          "line": 142
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_vs_real_weight_myopia_separation",
+          "qualified_name_hint": "QuantumOperatorLayer.nat_vs_real_weight_myopia_separation",
+          "line": 169
+        },
+        {
+          "kind": "def",
+          "name": "fairLotteryExpected",
+          "qualified_name_hint": "QuantumOperatorLayer.fairLotteryExpected",
+          "line": 185
+        },
+        {
+          "kind": "def",
+          "name": "fairLotteryFloor",
+          "qualified_name_hint": "QuantumOperatorLayer.fairLotteryFloor",
+          "line": 190
+        },
+        {
+          "kind": "theorem",
+          "name": "fairLotteryExpected_eq_half_sum",
+          "qualified_name_hint": "QuantumOperatorLayer.fairLotteryExpected_eq_half_sum",
+          "line": 193
+        },
+        {
+          "kind": "theorem",
+          "name": "fairLotteryExpected_lt_iff_expectedBetter",
+          "qualified_name_hint": "QuantumOperatorLayer.fairLotteryExpected_lt_iff_expectedBetter",
+          "line": 201
+        },
+        {
+          "kind": "theorem",
+          "name": "real_stochastic_expected_vs_floor_reversal",
+          "qualified_name_hint": "QuantumOperatorLayer.real_stochastic_expected_vs_floor_reversal",
+          "line": 222
+        },
+        {
+          "kind": "def",
+          "name": "classicalC2MacroSystem",
+          "qualified_name_hint": "QuantumOperatorLayer.classicalC2MacroSystem",
+          "line": 279
+        },
+        {
+          "kind": "theorem",
+          "name": "classical_zero_tv_coupled_value_blind",
+          "qualified_name_hint": "QuantumOperatorLayer.classical_zero_tv_coupled_value_blind",
+          "line": 295
+        },
+        {
+          "kind": "def",
+          "name": "quantumLocalMarginalSystem",
+          "qualified_name_hint": "QuantumOperatorLayer.quantumLocalMarginalSystem",
+          "line": 343
+        },
+        {
+          "kind": "theorem",
+          "name": "quantum_local_marginal_coupled_value_blind",
+          "qualified_name_hint": "QuantumOperatorLayer.quantum_local_marginal_coupled_value_blind",
+          "line": 360
+        },
+        {
+          "kind": "theorem",
+          "name": "quantum_local_marginal_stationary_coupled_value_blind",
+          "qualified_name_hint": "QuantumOperatorLayer.quantum_local_marginal_stationary_coupled_value_blind",
+          "line": 402
+        },
+        {
+          "kind": "theorem",
+          "name": "quantum_local_marginal_cannot_split_bell_action",
+          "qualified_name_hint": "QuantumOperatorLayer.quantum_local_marginal_cannot_split_bell_action",
+          "line": 430
+        },
+        {
+          "kind": "theorem",
+          "name": "quantum_incompatible_povm_and_evaluative_firewall",
+          "qualified_name_hint": "QuantumOperatorLayer.quantum_incompatible_povm_and_evaluative_firewall",
+          "line": 464
+        },
+        {
+          "kind": "theorem",
+          "name": "three_layer_evaluative_independence_synthesis",
+          "qualified_name_hint": "QuantumOperatorLayer.three_layer_evaluative_independence_synthesis",
+          "line": 528
+        }
+      ],
+      "declaration_counts": {
+        "def": 7,
+        "theorem": 13
       },
       "textual_markers": {
         "sorry": [],
@@ -115741,6 +115787,102 @@
         "unsafe": []
       },
       "print_axioms_commands": 21
+    },
+    "2515abca390d3f2e63c1dacdd70485f19ba61c04b3637c7cbfbed0ebc3fa8bdd": {
+      "byte_size": 40577,
+      "line_count": 641,
+      "imports": [
+        "Becoming.EvaluativeIndependence",
+        "Becoming.Boundaries",
+        "Becoming.Clearing"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "webDrawnDependence",
+          "qualified_name_hint": "Becoming.EvaluativeBridge.webDrawnDependence",
+          "line": 70
+        },
+        {
+          "kind": "theorem",
+          "name": "webDrawnDependence_detects_lost_admission",
+          "qualified_name_hint": "Becoming.EvaluativeBridge.webDrawnDependence_detects_lost_admission",
+          "line": 82
+        },
+        {
+          "kind": "inductive",
+          "name": "ClearingWithBystander",
+          "qualified_name_hint": "Becoming.EvaluativeBridge.ClearingWithBystander",
+          "line": 111
+        },
+        {
+          "kind": "def",
+          "name": "clearingBystanderWeb",
+          "qualified_name_hint": "Becoming.EvaluativeBridge.clearingBystanderWeb",
+          "line": 118
+        },
+        {
+          "kind": "def",
+          "name": "bystanderRel",
+          "qualified_name_hint": "Becoming.EvaluativeBridge.bystanderRel",
+          "line": 138
+        },
+        {
+          "kind": "theorem",
+          "name": "reaches_bystanderRel_iff",
+          "qualified_name_hint": "Becoming.EvaluativeBridge.reaches_bystanderRel_iff",
+          "line": 141
+        },
+        {
+          "kind": "theorem",
+          "name": "clearingBystanderWeb_admits_clearer_source",
+          "qualified_name_hint": "Becoming.EvaluativeBridge.clearingBystanderWeb_admits_clearer_source",
+          "line": 153
+        },
+        {
+          "kind": "theorem",
+          "name": "clearingBystanderWeb_admits_early",
+          "qualified_name_hint": "Becoming.EvaluativeBridge.clearingBystanderWeb_admits_early",
+          "line": 162
+        },
+        {
+          "kind": "theorem",
+          "name": "bystander_unreached_from_clearer",
+          "qualified_name_hint": "Becoming.EvaluativeBridge.bystander_unreached_from_clearer",
+          "line": 172
+        },
+        {
+          "kind": "theorem",
+          "name": "dweller_unreached_from_clearer",
+          "qualified_name_hint": "Becoming.EvaluativeBridge.dweller_unreached_from_clearer",
+          "line": 179
+        },
+        {
+          "kind": "theorem",
+          "name": "clearing_scope_ladder_witness",
+          "qualified_name_hint": "Becoming.EvaluativeBridge.clearing_scope_ladder_witness",
+          "line": 202
+        },
+        {
+          "kind": "theorem",
+          "name": "evaluative_independence_spine_synthesis",
+          "qualified_name_hint": "Becoming.EvaluativeBridge.evaluative_independence_spine_synthesis",
+          "line": 402
+        }
+      ],
+      "declaration_counts": {
+        "def": 3,
+        "inductive": 1,
+        "theorem": 8
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
     },
     "255f452b2b56ddf928c101696b0e9bd85ef28af0daffb1096f936ec4b5f1eede": {
       "byte_size": 34973,
@@ -349377,6 +349519,1026 @@
       },
       "print_axioms_commands": 72
     },
+    "8a0f4dc6240fcf658752dea3a097240d956f2de7a5dfcabeb1ab6f1db3ad37c9": {
+      "byte_size": 81860,
+      "line_count": 1551,
+      "imports": [
+        "Becoming.Prelude"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "Independent",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.Independent",
+          "line": 96
+        },
+        {
+          "kind": "theorem",
+          "name": "independent_of_dynamics",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.independent_of_dynamics",
+          "line": 100
+        },
+        {
+          "kind": "theorem",
+          "name": "Independent.admits_rival",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.Independent.admits_rival",
+          "line": 105
+        },
+        {
+          "kind": "theorem",
+          "name": "Independent.not_entails",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.Independent.not_entails",
+          "line": 113
+        },
+        {
+          "kind": "theorem",
+          "name": "Independent.not_entails_dep",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.Independent.not_entails_dep",
+          "line": 122
+        },
+        {
+          "kind": "theorem",
+          "name": "Independent.cannot_entail",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.Independent.cannot_entail",
+          "line": 131
+        },
+        {
+          "kind": "theorem",
+          "name": "Independent.cannot_entail_dep",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.Independent.cannot_entail_dep",
+          "line": 139
+        },
+        {
+          "kind": "theorem",
+          "name": "Independent.entails_iff_universal",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.Independent.entails_iff_universal",
+          "line": 148
+        },
+        {
+          "kind": "theorem",
+          "name": "Independent.entails_iff_universal_at_dep",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.Independent.entails_iff_universal_at_dep",
+          "line": 156
+        },
+        {
+          "kind": "theorem",
+          "name": "Independent.implies_target",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.Independent.implies_target",
+          "line": 166
+        },
+        {
+          "kind": "theorem",
+          "name": "Independent.not_strictly_weaker",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.Independent.not_strictly_weaker",
+          "line": 174
+        },
+        {
+          "kind": "theorem",
+          "name": "Independent.iff_of_weaker",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.Independent.iff_of_weaker",
+          "line": 183
+        },
+        {
+          "kind": "theorem",
+          "name": "independent_necessary_countermodel",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.independent_necessary_countermodel",
+          "line": 195
+        },
+        {
+          "kind": "theorem",
+          "name": "counterparameter_necessary_countermodel",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.counterparameter_necessary_countermodel",
+          "line": 203
+        },
+        {
+          "kind": "theorem",
+          "name": "witness_necessary_countermodel",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.witness_necessary_countermodel",
+          "line": 212
+        },
+        {
+          "kind": "def",
+          "name": "RivalPredicate",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.RivalPredicate",
+          "line": 224
+        },
+        {
+          "kind": "theorem",
+          "name": "rivalPredicate_iff_lacks",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.rivalPredicate_iff_lacks",
+          "line": 227
+        },
+        {
+          "kind": "theorem",
+          "name": "not_rivalPredicate_iff",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.not_rivalPredicate_iff",
+          "line": 232
+        },
+        {
+          "kind": "theorem",
+          "name": "excludes_rivals_universal_iff",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.excludes_rivals_universal_iff",
+          "line": 238
+        },
+        {
+          "kind": "theorem",
+          "name": "all_iff_not_rivalPredicate_of_decidable",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.all_iff_not_rivalPredicate_of_decidable",
+          "line": 243
+        },
+        {
+          "kind": "theorem",
+          "name": "not_rivalPredicate_implies_all_iff_dne",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.not_rivalPredicate_implies_all_iff_dne",
+          "line": 254
+        },
+        {
+          "kind": "def",
+          "name": "PositiveWeight",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.PositiveWeight",
+          "line": 266
+        },
+        {
+          "kind": "def",
+          "name": "HorizonDominated",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.HorizonDominated",
+          "line": 271
+        },
+        {
+          "kind": "def",
+          "name": "NonMyopic",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.NonMyopic",
+          "line": 275
+        },
+        {
+          "kind": "def",
+          "name": "windowSum",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.windowSum",
+          "line": 279
+        },
+        {
+          "kind": "def",
+          "name": "WindowDominated",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.WindowDominated",
+          "line": 286
+        },
+        {
+          "kind": "def",
+          "name": "NonWindowMyopic",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.NonWindowMyopic",
+          "line": 291
+        },
+        {
+          "kind": "def",
+          "name": "myopicPositiveWeightOf",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.myopicPositiveWeightOf",
+          "line": 296
+        },
+        {
+          "kind": "theorem",
+          "name": "windowSum_ge_len_of_positive",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.windowSum_ge_len_of_positive",
+          "line": 300
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_positive_weight_not_uniformly_window_dominated",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.nat_positive_weight_not_uniformly_window_dominated",
+          "line": 315
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_positive_weight_has_nonempty_nonWindowMyopic",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.nat_positive_weight_has_nonempty_nonWindowMyopic",
+          "line": 331
+        },
+        {
+          "kind": "theorem",
+          "name": "windowSum_myopicPositiveWeightOf",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.windowSum_myopicPositiveWeightOf",
+          "line": 337
+        },
+        {
+          "kind": "theorem",
+          "name": "positive_everywhere_yet_arbitrarily_myopic",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.positive_everywhere_yet_arbitrarily_myopic",
+          "line": 354
+        },
+        {
+          "kind": "theorem",
+          "name": "nonWindowMyopic_not_entails",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.nonWindowMyopic_not_entails",
+          "line": 386
+        },
+        {
+          "kind": "theorem",
+          "name": "nonMyopic_not_entails",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.nonMyopic_not_entails",
+          "line": 405
+        },
+        {
+          "kind": "def",
+          "name": "StrictOrder",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.StrictOrder",
+          "line": 427
+        },
+        {
+          "kind": "structure",
+          "name": "TwoOutcomePair",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.TwoOutcomePair",
+          "line": 432
+        },
+        {
+          "kind": "def",
+          "name": "pairMin",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.pairMin",
+          "line": 437
+        },
+        {
+          "kind": "def",
+          "name": "pairMax",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.pairMax",
+          "line": 441
+        },
+        {
+          "kind": "def",
+          "name": "TwoOutcomePair.swap",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.TwoOutcomePair.swap",
+          "line": 445
+        },
+        {
+          "kind": "def",
+          "name": "SwapInvariant",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.SwapInvariant",
+          "line": 449
+        },
+        {
+          "kind": "def",
+          "name": "ComponentMonotone",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.ComponentMonotone",
+          "line": 453
+        },
+        {
+          "kind": "def",
+          "name": "SortedMonotone",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.SortedMonotone",
+          "line": 458
+        },
+        {
+          "kind": "def",
+          "name": "SumBetter",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.SumBetter",
+          "line": 465
+        },
+        {
+          "kind": "def",
+          "name": "FloorBetter",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.FloorBetter",
+          "line": 469
+        },
+        {
+          "kind": "def",
+          "name": "LexiMinBetter",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.LexiMinBetter",
+          "line": 473
+        },
+        {
+          "kind": "theorem",
+          "name": "pairMin_le_left",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.pairMin_le_left",
+          "line": 476
+        },
+        {
+          "kind": "theorem",
+          "name": "pairMin_le_right",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.pairMin_le_right",
+          "line": 482
+        },
+        {
+          "kind": "theorem",
+          "name": "le_pairMin",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.le_pairMin",
+          "line": 487
+        },
+        {
+          "kind": "theorem",
+          "name": "pairMax_ge_left",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.pairMax_ge_left",
+          "line": 493
+        },
+        {
+          "kind": "theorem",
+          "name": "pairMax_ge_right",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.pairMax_ge_right",
+          "line": 498
+        },
+        {
+          "kind": "theorem",
+          "name": "pairMax_le",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.pairMax_le",
+          "line": 504
+        },
+        {
+          "kind": "theorem",
+          "name": "pairMin_swap",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.pairMin_swap",
+          "line": 510
+        },
+        {
+          "kind": "theorem",
+          "name": "pairMax_swap",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.pairMax_swap",
+          "line": 522
+        },
+        {
+          "kind": "theorem",
+          "name": "pairMin_add_pairMax",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.pairMin_add_pairMax",
+          "line": 534
+        },
+        {
+          "kind": "theorem",
+          "name": "sumBetter_strictOrder",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.sumBetter_strictOrder",
+          "line": 544
+        },
+        {
+          "kind": "theorem",
+          "name": "floorBetter_strictOrder",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.floorBetter_strictOrder",
+          "line": 547
+        },
+        {
+          "kind": "theorem",
+          "name": "lexiMinBetter_strictOrder",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.lexiMinBetter_strictOrder",
+          "line": 550
+        },
+        {
+          "kind": "theorem",
+          "name": "sumBetter_swapInvariant",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.sumBetter_swapInvariant",
+          "line": 570
+        },
+        {
+          "kind": "theorem",
+          "name": "floorBetter_swapInvariant",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.floorBetter_swapInvariant",
+          "line": 576
+        },
+        {
+          "kind": "theorem",
+          "name": "lexiMinBetter_swapInvariant",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.lexiMinBetter_swapInvariant",
+          "line": 582
+        },
+        {
+          "kind": "theorem",
+          "name": "sumBetter_sortedMonotone",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.sumBetter_sortedMonotone",
+          "line": 588
+        },
+        {
+          "kind": "theorem",
+          "name": "lexiMinBetter_sortedMonotone",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.lexiMinBetter_sortedMonotone",
+          "line": 594
+        },
+        {
+          "kind": "theorem",
+          "name": "componentMonotone_of_sortedMonotone",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.componentMonotone_of_sortedMonotone",
+          "line": 604
+        },
+        {
+          "kind": "theorem",
+          "name": "pairOrder_not_entails_both",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.pairOrder_not_entails_both",
+          "line": 627
+        },
+        {
+          "kind": "abbrev",
+          "name": "TwoPartyProfile",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.TwoPartyProfile",
+          "line": 661
+        },
+        {
+          "kind": "abbrev",
+          "name": "profileMin",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.profileMin",
+          "line": 662
+        },
+        {
+          "kind": "abbrev",
+          "name": "profileMax",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.profileMax",
+          "line": 663
+        },
+        {
+          "kind": "abbrev",
+          "name": "UtilitarianBetter",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.UtilitarianBetter",
+          "line": 664
+        },
+        {
+          "kind": "abbrev",
+          "name": "LeximinBetter",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.LeximinBetter",
+          "line": 665
+        },
+        {
+          "kind": "abbrev",
+          "name": "StrictParetoMonotone",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.StrictParetoMonotone",
+          "line": 666
+        },
+        {
+          "kind": "theorem",
+          "name": "profileMin_add_profileMax",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.profileMin_add_profileMax",
+          "line": 668
+        },
+        {
+          "kind": "def",
+          "name": "MixedCourses",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.MixedCourses",
+          "line": 673
+        },
+        {
+          "kind": "def",
+          "name": "BothSupported",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.BothSupported",
+          "line": 677
+        },
+        {
+          "kind": "def",
+          "name": "courseA",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.courseA",
+          "line": 682
+        },
+        {
+          "kind": "def",
+          "name": "courseB",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.courseB",
+          "line": 683
+        },
+        {
+          "kind": "theorem",
+          "name": "utilitarianBetter_strictOrder",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.utilitarianBetter_strictOrder",
+          "line": 685
+        },
+        {
+          "kind": "theorem",
+          "name": "leximinBetter_strictOrder",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.leximinBetter_strictOrder",
+          "line": 686
+        },
+        {
+          "kind": "theorem",
+          "name": "utilitarianBetter_pareto",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.utilitarianBetter_pareto",
+          "line": 688
+        },
+        {
+          "kind": "theorem",
+          "name": "leximinBetter_pareto",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.leximinBetter_pareto",
+          "line": 691
+        },
+        {
+          "kind": "theorem",
+          "name": "leximinBetter_prefers_bothSupported",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.leximinBetter_prefers_bothSupported",
+          "line": 696
+        },
+        {
+          "kind": "theorem",
+          "name": "mixed_aggregation_reversal_witness",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.mixed_aggregation_reversal_witness",
+          "line": 711
+        },
+        {
+          "kind": "theorem",
+          "name": "aggregation_rule_not_entails_both",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.aggregation_rule_not_entails_both",
+          "line": 728
+        },
+        {
+          "kind": "theorem",
+          "name": "bothSupported_preference_not_entails",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.bothSupported_preference_not_entails",
+          "line": 744
+        },
+        {
+          "kind": "abbrev",
+          "name": "TwoOutcomeLottery",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.TwoOutcomeLottery",
+          "line": 756
+        },
+        {
+          "kind": "abbrev",
+          "name": "lotteryMin",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.lotteryMin",
+          "line": 757
+        },
+        {
+          "kind": "abbrev",
+          "name": "lotteryMax",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.lotteryMax",
+          "line": 758
+        },
+        {
+          "kind": "abbrev",
+          "name": "ExpectedBetter",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.ExpectedBetter",
+          "line": 759
+        },
+        {
+          "kind": "abbrev",
+          "name": "LexiFloorBetter",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.LexiFloorBetter",
+          "line": 760
+        },
+        {
+          "kind": "abbrev",
+          "name": "StochasticDominanceMonotone",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.StochasticDominanceMonotone",
+          "line": 761
+        },
+        {
+          "kind": "theorem",
+          "name": "lotteryMin_add_lotteryMax",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.lotteryMin_add_lotteryMax",
+          "line": 763
+        },
+        {
+          "kind": "def",
+          "name": "riskyLottery",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.riskyLottery",
+          "line": 767
+        },
+        {
+          "kind": "def",
+          "name": "safeLottery",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.safeLottery",
+          "line": 768
+        },
+        {
+          "kind": "theorem",
+          "name": "expectedBetter_strictOrder",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.expectedBetter_strictOrder",
+          "line": 770
+        },
+        {
+          "kind": "theorem",
+          "name": "lexiFloorBetter_strictOrder",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.lexiFloorBetter_strictOrder",
+          "line": 771
+        },
+        {
+          "kind": "theorem",
+          "name": "expectedBetter_swapInvariant",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.expectedBetter_swapInvariant",
+          "line": 772
+        },
+        {
+          "kind": "theorem",
+          "name": "lexiFloorBetter_swapInvariant",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.lexiFloorBetter_swapInvariant",
+          "line": 773
+        },
+        {
+          "kind": "theorem",
+          "name": "expectedBetter_stochasticMonotone",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.expectedBetter_stochasticMonotone",
+          "line": 774
+        },
+        {
+          "kind": "theorem",
+          "name": "lexiFloorBetter_stochasticMonotone",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.lexiFloorBetter_stochasticMonotone",
+          "line": 776
+        },
+        {
+          "kind": "theorem",
+          "name": "lottery_swap_invariant",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.lottery_swap_invariant",
+          "line": 779
+        },
+        {
+          "kind": "theorem",
+          "name": "stochastic_risk_attitude_reversal",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.stochastic_risk_attitude_reversal",
+          "line": 790
+        },
+        {
+          "kind": "theorem",
+          "name": "risk_attitude_not_entails_both",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.risk_attitude_not_entails_both",
+          "line": 831
+        },
+        {
+          "kind": "inductive",
+          "name": "TriVar",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.TriVar",
+          "line": 848
+        },
+        {
+          "kind": "inductive",
+          "name": "TriangleContext",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.TriangleContext",
+          "line": 855
+        },
+        {
+          "kind": "def",
+          "name": "contextVars",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.contextVars",
+          "line": 861
+        },
+        {
+          "kind": "def",
+          "name": "LocalContextValid",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.LocalContextValid",
+          "line": 868
+        },
+        {
+          "kind": "def",
+          "name": "GlobalSection",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.GlobalSection",
+          "line": 872
+        },
+        {
+          "kind": "theorem",
+          "name": "triangle_each_context_has_local_section",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.triangle_each_context_has_local_section",
+          "line": 876
+        },
+        {
+          "kind": "theorem",
+          "name": "triangle_any_two_contexts_have_common_section",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.triangle_any_two_contexts_have_common_section",
+          "line": 892
+        },
+        {
+          "kind": "theorem",
+          "name": "triangle_no_global_section",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.triangle_no_global_section",
+          "line": 908
+        },
+        {
+          "kind": "theorem",
+          "name": "triangle_no_global_classical_assignment",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.triangle_no_global_classical_assignment",
+          "line": 923
+        },
+        {
+          "kind": "def",
+          "name": "LocallyValidFamily",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.LocallyValidFamily",
+          "line": 934
+        },
+        {
+          "kind": "def",
+          "name": "GlobalRealization",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.GlobalRealization",
+          "line": 939
+        },
+        {
+          "kind": "theorem",
+          "name": "specker_contextual_valuations_not_entails",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.specker_contextual_valuations_not_entails",
+          "line": 949
+        },
+        {
+          "kind": "theorem",
+          "name": "context_indexed_not_entails",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.context_indexed_not_entails",
+          "line": 995
+        },
+        {
+          "kind": "structure",
+          "name": "CoupledValueSystem",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.CoupledValueSystem",
+          "line": 1017
+        },
+        {
+          "kind": "def",
+          "name": "CoupledValueSystem.act",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.CoupledValueSystem.act",
+          "line": 1024
+        },
+        {
+          "kind": "def",
+          "name": "coupledStep",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.coupledStep",
+          "line": 1029
+        },
+        {
+          "kind": "def",
+          "name": "coupledOrbit",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.coupledOrbit",
+          "line": 1034
+        },
+        {
+          "kind": "def",
+          "name": "ReachableState",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.ReachableState",
+          "line": 1040
+        },
+        {
+          "kind": "theorem",
+          "name": "coupled_orbit_invariant_beyond_obs",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.coupled_orbit_invariant_beyond_obs",
+          "line": 1049
+        },
+        {
+          "kind": "theorem",
+          "name": "hObs_necessary_countermodel",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.hObs_necessary_countermodel",
+          "line": 1097
+        },
+        {
+          "kind": "inductive",
+          "name": "WorldBranch",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.WorldBranch",
+          "line": 1113
+        },
+        {
+          "kind": "def",
+          "name": "branchNeedsAction",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.branchNeedsAction",
+          "line": 1117
+        },
+        {
+          "kind": "def",
+          "name": "surviveStep",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.surviveStep",
+          "line": 1121
+        },
+        {
+          "kind": "structure",
+          "name": "TwoWorldState",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.TwoWorldState",
+          "line": 1129
+        },
+        {
+          "kind": "def",
+          "name": "twoWorldSystem",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.twoWorldSystem",
+          "line": 1134
+        },
+        {
+          "kind": "theorem",
+          "name": "coupled_obs_only_cannot_save_both_worlds",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.coupled_obs_only_cannot_save_both_worlds",
+          "line": 1147
+        },
+        {
+          "kind": "theorem",
+          "name": "value_sensitive_coupled_policy_witness",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.value_sensitive_coupled_policy_witness",
+          "line": 1191
+        },
+        {
+          "kind": "def",
+          "name": "refinedTwoWorldSystem",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.refinedTwoWorldSystem",
+          "line": 1207
+        },
+        {
+          "kind": "theorem",
+          "name": "refined_obs_admits_coupled_protector",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.refined_obs_admits_coupled_protector",
+          "line": 1218
+        },
+        {
+          "kind": "structure",
+          "name": "ScopeContinuationModel",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.ScopeContinuationModel",
+          "line": 1246
+        },
+        {
+          "kind": "def",
+          "name": "ScopeContinuationModel.narrowContinuation",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.ScopeContinuationModel.narrowContinuation",
+          "line": 1252
+        },
+        {
+          "kind": "def",
+          "name": "ScopeContinuationModel.wideContinuation",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.ScopeContinuationModel.wideContinuation",
+          "line": 1255
+        },
+        {
+          "kind": "theorem",
+          "name": "ScopeContinuationModel.narrowContinuation_eq",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.ScopeContinuationModel.narrowContinuation_eq",
+          "line": 1258
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_lt_of_add_lt_left",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.nat_lt_of_add_lt_left",
+          "line": 1264
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_eq_of_add_eq_left",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.nat_eq_of_add_eq_left",
+          "line": 1272
+        },
+        {
+          "kind": "theorem",
+          "name": "ScopeContinuationModel.continuation_trichotomy",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.ScopeContinuationModel.continuation_trichotomy",
+          "line": 1282
+        },
+        {
+          "kind": "theorem",
+          "name": "unbacked_support_below_narrow",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.unbacked_support_below_narrow",
+          "line": 1299
+        },
+        {
+          "kind": "theorem",
+          "name": "support_pos_necessary_countermodel",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.support_pos_necessary_countermodel",
+          "line": 1306
+        },
+        {
+          "kind": "theorem",
+          "name": "feedback_support_exceeds_narrow",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.feedback_support_exceeds_narrow",
+          "line": 1314
+        },
+        {
+          "kind": "def",
+          "name": "cumContinuation",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.cumContinuation",
+          "line": 1320
+        },
+        {
+          "kind": "theorem",
+          "name": "scope_continuation_gap_grows",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.scope_continuation_gap_grows",
+          "line": 1326
+        },
+        {
+          "kind": "theorem",
+          "name": "endogenous_revision_lock",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.endogenous_revision_lock",
+          "line": 1359
+        },
+        {
+          "kind": "inductive",
+          "name": "ReachesAlong",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.ReachesAlong",
+          "line": 1381
+        },
+        {
+          "kind": "def",
+          "name": "rungEmpty",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.rungEmpty",
+          "line": 1386
+        },
+        {
+          "kind": "def",
+          "name": "rungSelf",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.rungSelf",
+          "line": 1390
+        },
+        {
+          "kind": "def",
+          "name": "rungSustaining",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.rungSustaining",
+          "line": 1394
+        },
+        {
+          "kind": "def",
+          "name": "rungHorizon",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.rungHorizon",
+          "line": 1399
+        },
+        {
+          "kind": "def",
+          "name": "rungAffected",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.rungAffected",
+          "line": 1404
+        },
+        {
+          "kind": "def",
+          "name": "rungUnrestricted",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.rungUnrestricted",
+          "line": 1409
+        },
+        {
+          "kind": "def",
+          "name": "ScopeLe",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.ScopeLe",
+          "line": 1414
+        },
+        {
+          "kind": "def",
+          "name": "ScopeLt",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.ScopeLt",
+          "line": 1418
+        },
+        {
+          "kind": "theorem",
+          "name": "rung0_le_rung1",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.rung0_le_rung1",
+          "line": 1421
+        },
+        {
+          "kind": "theorem",
+          "name": "rung1_le_rung2",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.rung1_le_rung2",
+          "line": 1425
+        },
+        {
+          "kind": "theorem",
+          "name": "rung2_le_rung3",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.rung2_le_rung3",
+          "line": 1431
+        },
+        {
+          "kind": "theorem",
+          "name": "rung2_le_rung4",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.rung2_le_rung4",
+          "line": 1436
+        },
+        {
+          "kind": "theorem",
+          "name": "rung4_le_rung5",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.rung4_le_rung5",
+          "line": 1441
+        },
+        {
+          "kind": "theorem",
+          "name": "rung3_le_rung5",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.rung3_le_rung5",
+          "line": 1446
+        },
+        {
+          "kind": "theorem",
+          "name": "affected_strictly_weaker_yet_counts_every_dependent",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.affected_strictly_weaker_yet_counts_every_dependent",
+          "line": 1455
+        },
+        {
+          "kind": "inductive",
+          "name": "LadderFormation",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.LadderFormation",
+          "line": 1470
+        },
+        {
+          "kind": "def",
+          "name": "ladderRel",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.ladderRel",
+          "line": 1476
+        },
+        {
+          "kind": "def",
+          "name": "ladderCenter",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.ladderCenter",
+          "line": 1479
+        },
+        {
+          "kind": "def",
+          "name": "ladderAffected",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.ladderAffected",
+          "line": 1481
+        },
+        {
+          "kind": "theorem",
+          "name": "reaches_ladder_iff",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.reaches_ladder_iff",
+          "line": 1484
+        },
+        {
+          "kind": "theorem",
+          "name": "scope_ladder_strict_separations",
+          "qualified_name_hint": "Becoming.EvaluativeIndependence.scope_ladder_strict_separations",
+          "line": 1499
+        }
+      ],
+      "declaration_counts": {
+        "abbrev": 12,
+        "def": 52,
+        "inductive": 5,
+        "structure": 4,
+        "theorem": 93
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "8a1c8e9c9d9ed0dc9ec7955424905c901747756302354b6048d2ffe56e5b3726": {
       "byte_size": 99492,
       "line_count": 1781,
@@ -357608,150 +358770,6 @@
       },
       "print_axioms_commands": 0
     },
-    "8d3a99425e6091b66cf1fc02de71337c94aed8d94df55dc102ef2dec4e98e47a": {
-      "byte_size": 47394,
-      "line_count": 760,
-      "imports": [
-        "QuantumOperatorLayer.BellBlindness",
-        "QuantumOperatorLayer.IncompatibleObservables",
-        "Becoming.EvaluativeIndependence",
-        "ObservationalFidelity"
-      ],
-      "declarations": [
-        {
-          "kind": "def",
-          "name": "RealPositiveWeight",
-          "qualified_name_hint": "QuantumOperatorLayer.RealPositiveWeight",
-          "line": 59
-        },
-        {
-          "kind": "def",
-          "name": "RealWindowDominated",
-          "qualified_name_hint": "QuantumOperatorLayer.RealWindowDominated",
-          "line": 63
-        },
-        {
-          "kind": "def",
-          "name": "RealNonWindowMyopic",
-          "qualified_name_hint": "QuantumOperatorLayer.RealNonWindowMyopic",
-          "line": 67
-        },
-        {
-          "kind": "theorem",
-          "name": "geometric_tail_bound_of_pos",
-          "qualified_name_hint": "QuantumOperatorLayer.geometric_tail_bound_of_pos",
-          "line": 71
-        },
-        {
-          "kind": "theorem",
-          "name": "real_geometric_positive_yet_arbitrarily_myopic",
-          "qualified_name_hint": "QuantumOperatorLayer.real_geometric_positive_yet_arbitrarily_myopic",
-          "line": 98
-        },
-        {
-          "kind": "theorem",
-          "name": "real_myopia_not_entails",
-          "qualified_name_hint": "QuantumOperatorLayer.real_myopia_not_entails",
-          "line": 142
-        },
-        {
-          "kind": "theorem",
-          "name": "nat_vs_real_weight_myopia_separation",
-          "qualified_name_hint": "QuantumOperatorLayer.nat_vs_real_weight_myopia_separation",
-          "line": 169
-        },
-        {
-          "kind": "def",
-          "name": "fairLotteryExpected",
-          "qualified_name_hint": "QuantumOperatorLayer.fairLotteryExpected",
-          "line": 185
-        },
-        {
-          "kind": "def",
-          "name": "fairLotteryFloor",
-          "qualified_name_hint": "QuantumOperatorLayer.fairLotteryFloor",
-          "line": 190
-        },
-        {
-          "kind": "theorem",
-          "name": "fairLotteryExpected_eq_half_sum",
-          "qualified_name_hint": "QuantumOperatorLayer.fairLotteryExpected_eq_half_sum",
-          "line": 193
-        },
-        {
-          "kind": "theorem",
-          "name": "fairLotteryExpected_lt_iff_expectedBetter",
-          "qualified_name_hint": "QuantumOperatorLayer.fairLotteryExpected_lt_iff_expectedBetter",
-          "line": 201
-        },
-        {
-          "kind": "theorem",
-          "name": "real_stochastic_expected_vs_floor_reversal",
-          "qualified_name_hint": "QuantumOperatorLayer.real_stochastic_expected_vs_floor_reversal",
-          "line": 222
-        },
-        {
-          "kind": "def",
-          "name": "classicalC2MacroSystem",
-          "qualified_name_hint": "QuantumOperatorLayer.classicalC2MacroSystem",
-          "line": 279
-        },
-        {
-          "kind": "theorem",
-          "name": "classical_zero_tv_coupled_value_blind",
-          "qualified_name_hint": "QuantumOperatorLayer.classical_zero_tv_coupled_value_blind",
-          "line": 295
-        },
-        {
-          "kind": "def",
-          "name": "quantumLocalMarginalSystem",
-          "qualified_name_hint": "QuantumOperatorLayer.quantumLocalMarginalSystem",
-          "line": 343
-        },
-        {
-          "kind": "theorem",
-          "name": "quantum_local_marginal_coupled_value_blind",
-          "qualified_name_hint": "QuantumOperatorLayer.quantum_local_marginal_coupled_value_blind",
-          "line": 360
-        },
-        {
-          "kind": "theorem",
-          "name": "quantum_local_marginal_stationary_coupled_value_blind",
-          "qualified_name_hint": "QuantumOperatorLayer.quantum_local_marginal_stationary_coupled_value_blind",
-          "line": 402
-        },
-        {
-          "kind": "theorem",
-          "name": "quantum_local_marginal_cannot_split_bell_action",
-          "qualified_name_hint": "QuantumOperatorLayer.quantum_local_marginal_cannot_split_bell_action",
-          "line": 430
-        },
-        {
-          "kind": "theorem",
-          "name": "quantum_incompatible_povm_and_evaluative_firewall",
-          "qualified_name_hint": "QuantumOperatorLayer.quantum_incompatible_povm_and_evaluative_firewall",
-          "line": 464
-        },
-        {
-          "kind": "theorem",
-          "name": "three_layer_evaluative_independence_synthesis",
-          "qualified_name_hint": "QuantumOperatorLayer.three_layer_evaluative_independence_synthesis",
-          "line": 528
-        }
-      ],
-      "declaration_counts": {
-        "def": 7,
-        "theorem": 13
-      },
-      "textual_markers": {
-        "sorry": [],
-        "admit": [],
-        "axiom": [],
-        "native_decide": [],
-        "unsafe": []
-      },
-      "print_axioms_commands": 0
-    },
     "8d3eeba8a2c035acd5bdd5f26cba6f9344f33211c5c07a6b2a8339656d907713": {
       "byte_size": 24240,
       "line_count": 434,
@@ -358908,1026 +359926,6 @@
         "def": 8,
         "structure": 1,
         "theorem": 32
-      },
-      "textual_markers": {
-        "sorry": [],
-        "admit": [],
-        "axiom": [],
-        "native_decide": [],
-        "unsafe": []
-      },
-      "print_axioms_commands": 0
-    },
-    "8d7f05a672cdd729f045cc3c9bf5c827ee1f696d87d9fb74ed1531a8e2ee9489": {
-      "byte_size": 81870,
-      "line_count": 1551,
-      "imports": [
-        "Becoming.Prelude"
-      ],
-      "declarations": [
-        {
-          "kind": "def",
-          "name": "Independent",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.Independent",
-          "line": 96
-        },
-        {
-          "kind": "theorem",
-          "name": "independent_of_dynamics",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.independent_of_dynamics",
-          "line": 100
-        },
-        {
-          "kind": "theorem",
-          "name": "Independent.admits_rival",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.Independent.admits_rival",
-          "line": 105
-        },
-        {
-          "kind": "theorem",
-          "name": "Independent.not_entails",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.Independent.not_entails",
-          "line": 113
-        },
-        {
-          "kind": "theorem",
-          "name": "Independent.not_entails_dep",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.Independent.not_entails_dep",
-          "line": 122
-        },
-        {
-          "kind": "theorem",
-          "name": "Independent.cannot_entail",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.Independent.cannot_entail",
-          "line": 131
-        },
-        {
-          "kind": "theorem",
-          "name": "Independent.cannot_entail_dep",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.Independent.cannot_entail_dep",
-          "line": 139
-        },
-        {
-          "kind": "theorem",
-          "name": "Independent.entails_iff_universal",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.Independent.entails_iff_universal",
-          "line": 148
-        },
-        {
-          "kind": "theorem",
-          "name": "Independent.entails_iff_universal_at_dep",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.Independent.entails_iff_universal_at_dep",
-          "line": 156
-        },
-        {
-          "kind": "theorem",
-          "name": "Independent.implies_target",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.Independent.implies_target",
-          "line": 166
-        },
-        {
-          "kind": "theorem",
-          "name": "Independent.not_strictly_weaker",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.Independent.not_strictly_weaker",
-          "line": 174
-        },
-        {
-          "kind": "theorem",
-          "name": "Independent.iff_of_weaker",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.Independent.iff_of_weaker",
-          "line": 183
-        },
-        {
-          "kind": "theorem",
-          "name": "independent_necessary_countermodel",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.independent_necessary_countermodel",
-          "line": 195
-        },
-        {
-          "kind": "theorem",
-          "name": "counterparameter_necessary_countermodel",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.counterparameter_necessary_countermodel",
-          "line": 203
-        },
-        {
-          "kind": "theorem",
-          "name": "witness_necessary_countermodel",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.witness_necessary_countermodel",
-          "line": 212
-        },
-        {
-          "kind": "def",
-          "name": "RivalPredicate",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.RivalPredicate",
-          "line": 224
-        },
-        {
-          "kind": "theorem",
-          "name": "rivalPredicate_iff_lacks",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.rivalPredicate_iff_lacks",
-          "line": 227
-        },
-        {
-          "kind": "theorem",
-          "name": "not_rivalPredicate_iff",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.not_rivalPredicate_iff",
-          "line": 232
-        },
-        {
-          "kind": "theorem",
-          "name": "excludes_rivals_universal_iff",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.excludes_rivals_universal_iff",
-          "line": 238
-        },
-        {
-          "kind": "theorem",
-          "name": "all_iff_not_rivalPredicate_of_decidable",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.all_iff_not_rivalPredicate_of_decidable",
-          "line": 243
-        },
-        {
-          "kind": "theorem",
-          "name": "not_rivalPredicate_implies_all_iff_dne",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.not_rivalPredicate_implies_all_iff_dne",
-          "line": 254
-        },
-        {
-          "kind": "def",
-          "name": "PositiveWeight",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.PositiveWeight",
-          "line": 266
-        },
-        {
-          "kind": "def",
-          "name": "HorizonDominated",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.HorizonDominated",
-          "line": 271
-        },
-        {
-          "kind": "def",
-          "name": "NonMyopic",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.NonMyopic",
-          "line": 275
-        },
-        {
-          "kind": "def",
-          "name": "windowSum",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.windowSum",
-          "line": 279
-        },
-        {
-          "kind": "def",
-          "name": "WindowDominated",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.WindowDominated",
-          "line": 286
-        },
-        {
-          "kind": "def",
-          "name": "NonWindowMyopic",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.NonWindowMyopic",
-          "line": 291
-        },
-        {
-          "kind": "def",
-          "name": "myopicPositiveWeightOf",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.myopicPositiveWeightOf",
-          "line": 296
-        },
-        {
-          "kind": "theorem",
-          "name": "windowSum_ge_len_of_positive",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.windowSum_ge_len_of_positive",
-          "line": 300
-        },
-        {
-          "kind": "theorem",
-          "name": "nat_positive_weight_not_uniformly_window_dominated",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.nat_positive_weight_not_uniformly_window_dominated",
-          "line": 315
-        },
-        {
-          "kind": "theorem",
-          "name": "nat_positive_weight_has_nonempty_nonWindowMyopic",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.nat_positive_weight_has_nonempty_nonWindowMyopic",
-          "line": 331
-        },
-        {
-          "kind": "theorem",
-          "name": "windowSum_myopicPositiveWeightOf",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.windowSum_myopicPositiveWeightOf",
-          "line": 337
-        },
-        {
-          "kind": "theorem",
-          "name": "positive_everywhere_yet_arbitrarily_myopic",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.positive_everywhere_yet_arbitrarily_myopic",
-          "line": 354
-        },
-        {
-          "kind": "theorem",
-          "name": "nonWindowMyopic_not_entails",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.nonWindowMyopic_not_entails",
-          "line": 386
-        },
-        {
-          "kind": "theorem",
-          "name": "nonMyopic_not_entails",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.nonMyopic_not_entails",
-          "line": 405
-        },
-        {
-          "kind": "def",
-          "name": "StrictOrder",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.StrictOrder",
-          "line": 427
-        },
-        {
-          "kind": "structure",
-          "name": "TwoOutcomePair",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.TwoOutcomePair",
-          "line": 432
-        },
-        {
-          "kind": "def",
-          "name": "pairMin",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.pairMin",
-          "line": 437
-        },
-        {
-          "kind": "def",
-          "name": "pairMax",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.pairMax",
-          "line": 441
-        },
-        {
-          "kind": "def",
-          "name": "TwoOutcomePair.swap",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.TwoOutcomePair.swap",
-          "line": 445
-        },
-        {
-          "kind": "def",
-          "name": "SwapInvariant",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.SwapInvariant",
-          "line": 449
-        },
-        {
-          "kind": "def",
-          "name": "ComponentMonotone",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.ComponentMonotone",
-          "line": 453
-        },
-        {
-          "kind": "def",
-          "name": "SortedMonotone",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.SortedMonotone",
-          "line": 458
-        },
-        {
-          "kind": "def",
-          "name": "SumBetter",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.SumBetter",
-          "line": 465
-        },
-        {
-          "kind": "def",
-          "name": "FloorBetter",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.FloorBetter",
-          "line": 469
-        },
-        {
-          "kind": "def",
-          "name": "LexiMinBetter",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.LexiMinBetter",
-          "line": 473
-        },
-        {
-          "kind": "theorem",
-          "name": "pairMin_le_left",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.pairMin_le_left",
-          "line": 476
-        },
-        {
-          "kind": "theorem",
-          "name": "pairMin_le_right",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.pairMin_le_right",
-          "line": 482
-        },
-        {
-          "kind": "theorem",
-          "name": "le_pairMin",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.le_pairMin",
-          "line": 487
-        },
-        {
-          "kind": "theorem",
-          "name": "pairMax_ge_left",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.pairMax_ge_left",
-          "line": 493
-        },
-        {
-          "kind": "theorem",
-          "name": "pairMax_ge_right",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.pairMax_ge_right",
-          "line": 498
-        },
-        {
-          "kind": "theorem",
-          "name": "pairMax_le",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.pairMax_le",
-          "line": 504
-        },
-        {
-          "kind": "theorem",
-          "name": "pairMin_swap",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.pairMin_swap",
-          "line": 510
-        },
-        {
-          "kind": "theorem",
-          "name": "pairMax_swap",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.pairMax_swap",
-          "line": 522
-        },
-        {
-          "kind": "theorem",
-          "name": "pairMin_add_pairMax",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.pairMin_add_pairMax",
-          "line": 534
-        },
-        {
-          "kind": "theorem",
-          "name": "sumBetter_strictOrder",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.sumBetter_strictOrder",
-          "line": 544
-        },
-        {
-          "kind": "theorem",
-          "name": "floorBetter_strictOrder",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.floorBetter_strictOrder",
-          "line": 547
-        },
-        {
-          "kind": "theorem",
-          "name": "lexiMinBetter_strictOrder",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.lexiMinBetter_strictOrder",
-          "line": 550
-        },
-        {
-          "kind": "theorem",
-          "name": "sumBetter_swapInvariant",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.sumBetter_swapInvariant",
-          "line": 570
-        },
-        {
-          "kind": "theorem",
-          "name": "floorBetter_swapInvariant",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.floorBetter_swapInvariant",
-          "line": 576
-        },
-        {
-          "kind": "theorem",
-          "name": "lexiMinBetter_swapInvariant",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.lexiMinBetter_swapInvariant",
-          "line": 582
-        },
-        {
-          "kind": "theorem",
-          "name": "sumBetter_sortedMonotone",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.sumBetter_sortedMonotone",
-          "line": 588
-        },
-        {
-          "kind": "theorem",
-          "name": "lexiMinBetter_sortedMonotone",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.lexiMinBetter_sortedMonotone",
-          "line": 594
-        },
-        {
-          "kind": "theorem",
-          "name": "componentMonotone_of_sortedMonotone",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.componentMonotone_of_sortedMonotone",
-          "line": 604
-        },
-        {
-          "kind": "theorem",
-          "name": "pairOrder_not_entails_both",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.pairOrder_not_entails_both",
-          "line": 627
-        },
-        {
-          "kind": "abbrev",
-          "name": "TwoPartyProfile",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.TwoPartyProfile",
-          "line": 661
-        },
-        {
-          "kind": "abbrev",
-          "name": "profileMin",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.profileMin",
-          "line": 662
-        },
-        {
-          "kind": "abbrev",
-          "name": "profileMax",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.profileMax",
-          "line": 663
-        },
-        {
-          "kind": "abbrev",
-          "name": "UtilitarianBetter",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.UtilitarianBetter",
-          "line": 664
-        },
-        {
-          "kind": "abbrev",
-          "name": "LeximinBetter",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.LeximinBetter",
-          "line": 665
-        },
-        {
-          "kind": "abbrev",
-          "name": "StrictParetoMonotone",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.StrictParetoMonotone",
-          "line": 666
-        },
-        {
-          "kind": "theorem",
-          "name": "profileMin_add_profileMax",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.profileMin_add_profileMax",
-          "line": 668
-        },
-        {
-          "kind": "def",
-          "name": "MixedCourses",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.MixedCourses",
-          "line": 673
-        },
-        {
-          "kind": "def",
-          "name": "BothSupported",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.BothSupported",
-          "line": 677
-        },
-        {
-          "kind": "def",
-          "name": "courseA",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.courseA",
-          "line": 682
-        },
-        {
-          "kind": "def",
-          "name": "courseB",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.courseB",
-          "line": 683
-        },
-        {
-          "kind": "theorem",
-          "name": "utilitarianBetter_strictOrder",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.utilitarianBetter_strictOrder",
-          "line": 685
-        },
-        {
-          "kind": "theorem",
-          "name": "leximinBetter_strictOrder",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.leximinBetter_strictOrder",
-          "line": 686
-        },
-        {
-          "kind": "theorem",
-          "name": "utilitarianBetter_pareto",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.utilitarianBetter_pareto",
-          "line": 688
-        },
-        {
-          "kind": "theorem",
-          "name": "leximinBetter_pareto",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.leximinBetter_pareto",
-          "line": 691
-        },
-        {
-          "kind": "theorem",
-          "name": "leximinBetter_prefers_bothSupported",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.leximinBetter_prefers_bothSupported",
-          "line": 696
-        },
-        {
-          "kind": "theorem",
-          "name": "mixed_aggregation_reversal_witness",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.mixed_aggregation_reversal_witness",
-          "line": 711
-        },
-        {
-          "kind": "theorem",
-          "name": "aggregation_rule_not_entails_both",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.aggregation_rule_not_entails_both",
-          "line": 728
-        },
-        {
-          "kind": "theorem",
-          "name": "bothSupported_preference_not_entails",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.bothSupported_preference_not_entails",
-          "line": 744
-        },
-        {
-          "kind": "abbrev",
-          "name": "TwoOutcomeLottery",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.TwoOutcomeLottery",
-          "line": 756
-        },
-        {
-          "kind": "abbrev",
-          "name": "lotteryMin",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.lotteryMin",
-          "line": 757
-        },
-        {
-          "kind": "abbrev",
-          "name": "lotteryMax",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.lotteryMax",
-          "line": 758
-        },
-        {
-          "kind": "abbrev",
-          "name": "ExpectedBetter",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.ExpectedBetter",
-          "line": 759
-        },
-        {
-          "kind": "abbrev",
-          "name": "LexiFloorBetter",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.LexiFloorBetter",
-          "line": 760
-        },
-        {
-          "kind": "abbrev",
-          "name": "StochasticDominanceMonotone",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.StochasticDominanceMonotone",
-          "line": 761
-        },
-        {
-          "kind": "theorem",
-          "name": "lotteryMin_add_lotteryMax",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.lotteryMin_add_lotteryMax",
-          "line": 763
-        },
-        {
-          "kind": "def",
-          "name": "riskyLottery",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.riskyLottery",
-          "line": 767
-        },
-        {
-          "kind": "def",
-          "name": "safeLottery",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.safeLottery",
-          "line": 768
-        },
-        {
-          "kind": "theorem",
-          "name": "expectedBetter_strictOrder",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.expectedBetter_strictOrder",
-          "line": 770
-        },
-        {
-          "kind": "theorem",
-          "name": "lexiFloorBetter_strictOrder",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.lexiFloorBetter_strictOrder",
-          "line": 771
-        },
-        {
-          "kind": "theorem",
-          "name": "expectedBetter_swapInvariant",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.expectedBetter_swapInvariant",
-          "line": 772
-        },
-        {
-          "kind": "theorem",
-          "name": "lexiFloorBetter_swapInvariant",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.lexiFloorBetter_swapInvariant",
-          "line": 773
-        },
-        {
-          "kind": "theorem",
-          "name": "expectedBetter_stochasticMonotone",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.expectedBetter_stochasticMonotone",
-          "line": 774
-        },
-        {
-          "kind": "theorem",
-          "name": "lexiFloorBetter_stochasticMonotone",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.lexiFloorBetter_stochasticMonotone",
-          "line": 776
-        },
-        {
-          "kind": "theorem",
-          "name": "lottery_swap_invariant",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.lottery_swap_invariant",
-          "line": 779
-        },
-        {
-          "kind": "theorem",
-          "name": "stochastic_risk_attitude_reversal",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.stochastic_risk_attitude_reversal",
-          "line": 790
-        },
-        {
-          "kind": "theorem",
-          "name": "risk_attitude_not_entails_both",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.risk_attitude_not_entails_both",
-          "line": 831
-        },
-        {
-          "kind": "inductive",
-          "name": "TriVar",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.TriVar",
-          "line": 848
-        },
-        {
-          "kind": "inductive",
-          "name": "TriangleContext",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.TriangleContext",
-          "line": 855
-        },
-        {
-          "kind": "def",
-          "name": "contextVars",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.contextVars",
-          "line": 861
-        },
-        {
-          "kind": "def",
-          "name": "LocalContextValid",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.LocalContextValid",
-          "line": 868
-        },
-        {
-          "kind": "def",
-          "name": "GlobalSection",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.GlobalSection",
-          "line": 872
-        },
-        {
-          "kind": "theorem",
-          "name": "triangle_each_context_has_local_section",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.triangle_each_context_has_local_section",
-          "line": 876
-        },
-        {
-          "kind": "theorem",
-          "name": "triangle_any_two_contexts_have_common_section",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.triangle_any_two_contexts_have_common_section",
-          "line": 892
-        },
-        {
-          "kind": "theorem",
-          "name": "triangle_no_global_section",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.triangle_no_global_section",
-          "line": 908
-        },
-        {
-          "kind": "theorem",
-          "name": "triangle_no_global_classical_assignment",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.triangle_no_global_classical_assignment",
-          "line": 923
-        },
-        {
-          "kind": "def",
-          "name": "LocallyValidFamily",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.LocallyValidFamily",
-          "line": 934
-        },
-        {
-          "kind": "def",
-          "name": "GlobalRealization",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.GlobalRealization",
-          "line": 939
-        },
-        {
-          "kind": "theorem",
-          "name": "specker_contextual_valuations_not_entails",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.specker_contextual_valuations_not_entails",
-          "line": 949
-        },
-        {
-          "kind": "theorem",
-          "name": "context_indexed_not_entails",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.context_indexed_not_entails",
-          "line": 995
-        },
-        {
-          "kind": "structure",
-          "name": "CoupledValueSystem",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.CoupledValueSystem",
-          "line": 1017
-        },
-        {
-          "kind": "def",
-          "name": "CoupledValueSystem.act",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.CoupledValueSystem.act",
-          "line": 1024
-        },
-        {
-          "kind": "def",
-          "name": "coupledStep",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.coupledStep",
-          "line": 1029
-        },
-        {
-          "kind": "def",
-          "name": "coupledOrbit",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.coupledOrbit",
-          "line": 1034
-        },
-        {
-          "kind": "def",
-          "name": "ReachableState",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.ReachableState",
-          "line": 1040
-        },
-        {
-          "kind": "theorem",
-          "name": "coupled_orbit_invariant_beyond_obs",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.coupled_orbit_invariant_beyond_obs",
-          "line": 1049
-        },
-        {
-          "kind": "theorem",
-          "name": "hObs_necessary_countermodel",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.hObs_necessary_countermodel",
-          "line": 1097
-        },
-        {
-          "kind": "inductive",
-          "name": "WorldBranch",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.WorldBranch",
-          "line": 1113
-        },
-        {
-          "kind": "def",
-          "name": "branchNeedsAction",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.branchNeedsAction",
-          "line": 1117
-        },
-        {
-          "kind": "def",
-          "name": "surviveStep",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.surviveStep",
-          "line": 1121
-        },
-        {
-          "kind": "structure",
-          "name": "TwoWorldState",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.TwoWorldState",
-          "line": 1129
-        },
-        {
-          "kind": "def",
-          "name": "twoWorldSystem",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.twoWorldSystem",
-          "line": 1134
-        },
-        {
-          "kind": "theorem",
-          "name": "coupled_obs_only_cannot_save_both_worlds",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.coupled_obs_only_cannot_save_both_worlds",
-          "line": 1147
-        },
-        {
-          "kind": "theorem",
-          "name": "value_sensitive_coupled_policy_witness",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.value_sensitive_coupled_policy_witness",
-          "line": 1191
-        },
-        {
-          "kind": "def",
-          "name": "refinedTwoWorldSystem",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.refinedTwoWorldSystem",
-          "line": 1207
-        },
-        {
-          "kind": "theorem",
-          "name": "refined_obs_admits_coupled_protector",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.refined_obs_admits_coupled_protector",
-          "line": 1218
-        },
-        {
-          "kind": "structure",
-          "name": "ScopeContinuationModel",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.ScopeContinuationModel",
-          "line": 1246
-        },
-        {
-          "kind": "def",
-          "name": "ScopeContinuationModel.narrowContinuation",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.ScopeContinuationModel.narrowContinuation",
-          "line": 1252
-        },
-        {
-          "kind": "def",
-          "name": "ScopeContinuationModel.wideContinuation",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.ScopeContinuationModel.wideContinuation",
-          "line": 1255
-        },
-        {
-          "kind": "theorem",
-          "name": "ScopeContinuationModel.narrowContinuation_eq",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.ScopeContinuationModel.narrowContinuation_eq",
-          "line": 1258
-        },
-        {
-          "kind": "theorem",
-          "name": "nat_lt_of_add_lt_left",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.nat_lt_of_add_lt_left",
-          "line": 1264
-        },
-        {
-          "kind": "theorem",
-          "name": "nat_eq_of_add_eq_left",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.nat_eq_of_add_eq_left",
-          "line": 1272
-        },
-        {
-          "kind": "theorem",
-          "name": "ScopeContinuationModel.continuation_trichotomy",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.ScopeContinuationModel.continuation_trichotomy",
-          "line": 1282
-        },
-        {
-          "kind": "theorem",
-          "name": "unbacked_support_below_narrow",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.unbacked_support_below_narrow",
-          "line": 1299
-        },
-        {
-          "kind": "theorem",
-          "name": "support_pos_necessary_countermodel",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.support_pos_necessary_countermodel",
-          "line": 1306
-        },
-        {
-          "kind": "theorem",
-          "name": "feedback_support_exceeds_narrow",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.feedback_support_exceeds_narrow",
-          "line": 1314
-        },
-        {
-          "kind": "def",
-          "name": "cumContinuation",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.cumContinuation",
-          "line": 1320
-        },
-        {
-          "kind": "theorem",
-          "name": "scope_continuation_gap_grows",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.scope_continuation_gap_grows",
-          "line": 1326
-        },
-        {
-          "kind": "theorem",
-          "name": "endogenous_revision_lock",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.endogenous_revision_lock",
-          "line": 1359
-        },
-        {
-          "kind": "inductive",
-          "name": "ReachesAlong",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.ReachesAlong",
-          "line": 1381
-        },
-        {
-          "kind": "def",
-          "name": "rungEmpty",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.rungEmpty",
-          "line": 1386
-        },
-        {
-          "kind": "def",
-          "name": "rungSelf",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.rungSelf",
-          "line": 1390
-        },
-        {
-          "kind": "def",
-          "name": "rungSustaining",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.rungSustaining",
-          "line": 1394
-        },
-        {
-          "kind": "def",
-          "name": "rungHorizon",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.rungHorizon",
-          "line": 1399
-        },
-        {
-          "kind": "def",
-          "name": "rungAffected",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.rungAffected",
-          "line": 1404
-        },
-        {
-          "kind": "def",
-          "name": "rungUnrestricted",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.rungUnrestricted",
-          "line": 1409
-        },
-        {
-          "kind": "def",
-          "name": "ScopeLe",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.ScopeLe",
-          "line": 1414
-        },
-        {
-          "kind": "def",
-          "name": "ScopeLt",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.ScopeLt",
-          "line": 1418
-        },
-        {
-          "kind": "theorem",
-          "name": "rung0_le_rung1",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.rung0_le_rung1",
-          "line": 1421
-        },
-        {
-          "kind": "theorem",
-          "name": "rung1_le_rung2",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.rung1_le_rung2",
-          "line": 1425
-        },
-        {
-          "kind": "theorem",
-          "name": "rung2_le_rung3",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.rung2_le_rung3",
-          "line": 1431
-        },
-        {
-          "kind": "theorem",
-          "name": "rung2_le_rung4",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.rung2_le_rung4",
-          "line": 1436
-        },
-        {
-          "kind": "theorem",
-          "name": "rung4_le_rung5",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.rung4_le_rung5",
-          "line": 1441
-        },
-        {
-          "kind": "theorem",
-          "name": "rung3_le_rung5",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.rung3_le_rung5",
-          "line": 1446
-        },
-        {
-          "kind": "theorem",
-          "name": "affected_strictly_weaker_yet_counts_every_dependent",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.affected_strictly_weaker_yet_counts_every_dependent",
-          "line": 1455
-        },
-        {
-          "kind": "inductive",
-          "name": "LadderFormation",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.LadderFormation",
-          "line": 1470
-        },
-        {
-          "kind": "def",
-          "name": "ladderRel",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.ladderRel",
-          "line": 1476
-        },
-        {
-          "kind": "def",
-          "name": "ladderCenter",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.ladderCenter",
-          "line": 1479
-        },
-        {
-          "kind": "def",
-          "name": "ladderAffected",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.ladderAffected",
-          "line": 1481
-        },
-        {
-          "kind": "theorem",
-          "name": "reaches_ladder_iff",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.reaches_ladder_iff",
-          "line": 1484
-        },
-        {
-          "kind": "theorem",
-          "name": "scope_ladder_strict_separations",
-          "qualified_name_hint": "Becoming.EvaluativeIndependence.scope_ladder_strict_separations",
-          "line": 1499
-        }
-      ],
-      "declaration_counts": {
-        "abbrev": 12,
-        "def": 52,
-        "inductive": 5,
-        "structure": 4,
-        "theorem": 93
       },
       "textual_markers": {
         "sorry": [],

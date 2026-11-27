@@ -1,15 +1,14 @@
 import Becoming.EvaluativeIndependence
 import Becoming.Boundaries
 import Becoming.Clearing
-import Becoming.PremiseWitnesses
-import Becoming.RoutesToC
 
 /-!
 # Evaluative Independence Spine Bridge (`Becoming.EvaluativeBridge`)
 
 AI-written (27 November 2026). `L1`, `0`-axiom, `0`-`sorry`, pure-`Init` bridge connecting
-`Becoming.EvaluativeIndependence` to the spine's `Significance`, `PremiseWitnesses`, `RoutesToC`,
-`Boundaries`, and `Clearing` modules:
+`Becoming.EvaluativeIndependence` to `Becoming.Boundaries`, `Becoming.Clearing`, and
+`Becoming.Significance` (with `PremiseWitnesses` and `RoutesToC` refactored directly in those
+modules below `EvaluativeIndependence`):
 
 1. **Parameter-Free Structural Drawn-Condition Dependence (`webDrawnDependence`, `webDrawnDependence_detects_lost_admission`):**
    - For ANY `Web F C` and center map `center : Pos → F`, `webDrawnDependence W center p t f` marks
@@ -53,7 +52,7 @@ AI-written (27 November 2026). `L1`, `0`-axiom, `0`-`sorry`, pure-`Init` bridge 
         (`triangle_no_global_section`), `specker_contextual_valuations_not_entails`, and
         `context_indexed_not_entails`,
      6) two-world obs-only blindness (`coupled_obs_only_cannot_save_both_worlds` selecting `upstream`,
-        `v_t`, and collision) + downstream survival conclusions of `refined_obs_admits_coupled_protector`,
+        `v_t`, and no common action preserving both worlds) + downstream survival conclusions of `refined_obs_admits_coupled_protector`,
      7) 3-way `ScopeContinuationModel.continuation_trichotomy` (`<`, `=`, `>`) + two-sided
         `scope_continuation_gap_grows`, and
      8) six-rung `LadderFormation` separations (`scope_ladder_strict_separations`).
@@ -395,7 +394,7 @@ Synthesizes selected `L1` results pairing witnesses and non-entailment firewalls
 4. `SwapInvariant` stochastic risk reversals + `risk_attitude_not_entails_both`,
 5. Specker `TriangleContext` local sections, pairwise common sections, no global assignment,
    `specker_contextual_valuations_not_entails`, and `context_indexed_not_entails`,
-6. two-world obs-only blindness (upstream/value orbit agreement and simultaneous collapse) +
+6. two-world obs-only blindness (upstream/value orbit agreement and no common action preserving both worlds at step `1`) +
    downstream survival conclusions of `refined_obs_admits_coupled_protector`,
 7. 3-way `ScopeContinuationModel.continuation_trichotomy` (`<`, `=`, `>`) + two-sided
    `scope_continuation_gap_grows`, and

@@ -187,7 +187,7 @@ def _decl_line_span(source: str, decl_header: str) -> tuple[int, int]:
     end_line = len(lines)
     for idx in range(start_line + 1, len(lines) + 1):
         line = lines[idx - 1]
-        if re.match(r"^(?:theorem|def|noncomputable def|structure|inductive|abbrev|end )\b|^/-!", line):
+        if re.match(r"^(?:@\[|(?:theorem|def|noncomputable def|structure|inductive|abbrev|end )\b|/-!)", line):
             end_line = idx - 1
             break
     return start_line, end_line
@@ -290,10 +290,11 @@ class TestEvaluativeIndependenceTampers(unittest.TestCase):
         self.assertNotEqual(rc, 0, f"{label} unexpectedly passed:\n{out}")
         out_low = out.lower()
         self.assertNotIn("unknown identifier", out_low, f"{label} failed on unknown identifier:\n{out}")
-        # Parse full per-error diagnostic blocks so line range and "type mismatch" bind to the SAME error.
+        # Parse full per-error diagnostic blocks for the temp file so filename, line span,
+        # and "type mismatch" all bind to the SAME compiler diagnostic.
         error_blocks = list(
             re.finditer(
-                r"^[^\n]*:(\d+):\d+:\s*error:[^\n]*(?:\n(?![^\n]*:\d+:\d+:\s*(?:error|warning|info):)[^\n]*)*",
+                r"^[^\n]*EvaluativeFirewallBridgeTamper\.lean:(\d+):\d+:\s*error:[^\n]*(?:\n(?![^\n]*:\d+:\d+:\s*(?:error|warning|info):)[^\n]*)*",
                 out,
                 flags=re.MULTILINE,
             )
@@ -324,11 +325,12 @@ class TestEvaluativeIndependenceTampers(unittest.TestCase):
             self.assertEqual(with_axioms, {}, f"{label} reported axioms: {with_axioms}\n{out}")
 
         qol_decls = re.findall(
-            r"^(?:@\[[^\]]+\]\s*)?(?:theorem|def|noncomputable def|abbrev)\s+([A-Za-z_][A-Za-z0-9_']*)\b",
+            r"^(?:@\[[^\]]+\]\s*)?(?:theorem|def|noncomputable def|abbrev)\s+([^\s:(\[{]+)",
             self.qol_text,
             flags=re.MULTILINE,
         )
         self.assertGreaterEqual(len(qol_decls), 14)
+        self.assertEqual(len(set(qol_decls)), len(qol_decls), f"Duplicate decls in QOL scan: {qol_decls}")
         axioms_script = "\n".join(f"#print axioms QuantumOperatorLayer.{d}" for d in qol_decls)
         rc_qol, out_qol = run_qol_bridge_source(self.qol_text + "\n" + axioms_script + "\n")
         self.assertEqual(rc_qol, 0, f"EvaluativeFirewallBridge clean baseline failed:\n{out_qol}")

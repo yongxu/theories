@@ -30,7 +30,7 @@ The map lives in five stores built apart. `tools/research/atlas_index.py` reads 
 | Crosswalk entries that reach a dynamic through a record | 832 of 1,183 |
 | Live theorem records the atlas's dynamics do not cite | 120 of 585 |
 | Nodes of the theory graph that are a dynamic, exit, transition, test, premise or correspondence | 0 of 3,392 |
-| `formal-reuse` edges in the theory graph (non-Lean-verified record links) | 1,489 of 7,739 |
+| `formal-reuse` edges in the theory graph (non-Lean-verified record links) | 1,489 of 7,737 |
 | Live hypotheses, and their distinct wordings | 1,435, 1,355 |
 
 ## Exits and transitions
@@ -656,7 +656,7 @@ Where a folder holds several tests, a join through it cannot tell which: 10 fold
 
 The theory graph has 3,392 nodes (1,724 text, 615 result, 561 section, 448 module, 41 concept, 3 dossier), and none of them is a dynamic, exit, transition, test, premise or correspondence: the atlas and the graph share no node. They meet only through records: 239 of 246 dynamics cite a record that is a result node of the graph, and 7 cite no record ([four-routes-of-transition](families/a.md#four-routes-of-transition), reading; [capture-reaching-the-routes-of-correction](families/c.md#capture-reaching-the-routes-of-correction), reading; [selection-for-narrowing-what-couples-in](families/c.md#selection-for-narrowing-what-couples-in), reading; [self-reproducing-selection-across-carriers](families/c.md#self-reproducing-selection-across-carriers), open; [locked-seeking](families/d.md#locked-seeking), reading; [obscuration-and-reopening](families/d.md#obscuration-and-reopening), reading; [cooperation-read-as-giving-that-waits](families/e.md#cooperation-read-as-giving-that-waits), reading).
 
-> **Honesty warning (machine-generated):** `theory-graph.json` carries 0 of 3,392 atlas nodes (atlas entities live in `atlas.json` and meet the graph through records and chapter-section anchors) and 1,489 `formal-reuse` edges (of 7,739 total edges). Those `formal-reuse` edges are non-Lean-verified record metadata links (`dependencies` fields in record JSON), not checked against Lean proof terms; for Lean-checked theorem-level connectivity and proof-use dependencies, read `THEOREM-CONNECTIVITY.json` and `theories/becoming/results/atlas/proof-uses/`.
+> **Honesty warning (machine-generated):** `theory-graph.json` carries 0 of 3,392 atlas nodes (atlas entities live in `atlas.json` and meet the graph through records and chapter-section anchors) and 1,489 `formal-reuse` edges (of 7,737 total edges). Those `formal-reuse` edges are non-Lean-verified record metadata links (`dependencies` fields in record JSON), not checked against Lean proof terms; for Lean-checked theorem-level connectivity and proof-use dependencies, read `THEOREM-CONNECTIVITY.json` and `theories/becoming/results/atlas/proof-uses/`.
 
 ## Declarations
 

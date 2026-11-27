@@ -310,7 +310,7 @@ theorem windowSum_ge_len_of_positive {Pos : Type u} {F : Type v} {w : Pos → Na
 /-- **`Nat`-Weight Obstruction (`1 ≤ w` granularity):**
     Given an inhabited `(p : Pos)` and `(f : F)`, any horizon `T`, and any multiplier `K ≥ 1`, no
     SINGLE everywhere-positive natural-number weighting `w` can dominate nonempty window
-    `N = w p 0 f + 1` past `T` (contrast summable-`ℝ` geometric weights in `QuantumOperatorLayer`
+    `N = w p 0 f + 1` past `T` (contrast real geometric weights in `QuantumOperatorLayer`
     where one `w` suffices for every `N`). -/
 theorem nat_positive_weight_not_uniformly_window_dominated {Pos : Type u} {F : Type v}
     (p : Pos) (f : F) (T K : Nat) (hK : 1 ≤ K) {w : Pos → Nat → F → Nat} (hpos : PositiveWeight w) :

@@ -5,7 +5,7 @@
   "atlas_nodes": 0,
   "total_nodes": 3392,
   "formal_reuse_edges": 1489,
-  "total_edges": 7739,
+  "total_edges": 7737,
   "formal_reuse_proof_use_counts": {
    "confirmed_direct": 1105,
    "confirmed_reverse_only": 53,
@@ -35012,16 +35012,6 @@
   {
    "from": "module:Becoming.EvaluativeBridge",
    "to": "module:Becoming.EvaluativeIndependence",
-   "type": "imports"
-  },
-  {
-   "from": "module:Becoming.EvaluativeBridge",
-   "to": "module:Becoming.PremiseWitnesses",
-   "type": "imports"
-  },
-  {
-   "from": "module:Becoming.EvaluativeBridge",
-   "to": "module:Becoming.RoutesToC",
    "type": "imports"
   },
   {
