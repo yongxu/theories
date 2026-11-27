@@ -82,6 +82,7 @@ Reading (AI-written): extends AlignmentSpine sharpness barriers CE05b (concurren
 | receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261124T014702.078186Z/verification.json) | — |
 | review | [NOTE.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/lean-unification-u3-2026-11-24/NOTE.md) | — |
 | receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261124T195858.526167Z/verification.json) | — |
+| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T155643.471411Z/verification.json) | — |
 
 Aliases: `Becoming.PolyComposition.PolyComponent`, `Becoming.PolyComposition.PolyContract`, `Becoming.PolyComposition.ofOpenComponent_kernel_iff`, `Becoming.PolyComposition.poly_close_viable`, `Becoming.PolyComposition.poly_close_kernel`, `Becoming.PolyComposition.anchoredSelfModContract`, `Becoming.PolyComposition.anchored_selfMod_viable`, `Becoming.PolyComposition.monotone_selfWidening_viable`, `Becoming.PolyComposition.SerialReconfigProcess`, `Becoming.PolyComposition.serialReconfig_viable`, `Becoming.PolyComposition.serialReconfig_kernel`, `Becoming.PolyComposition.coupled_closed_laxSim`, `Becoming.PolyComposition.coupled_closed_lax_kernel`
 

@@ -12,14 +12,14 @@ The atlas's views: **the atlas** · [the premise ledger](PREMISES.md) · [the te
 
 The account's dynamics (attractors, locks, drains, absorptions, cycles, closures and kept regions), each with the records and declarations that state it. The atlas is a curated layer beside the records ([vocabulary](vocabulary.json), [entries](entries)); it creates no result and strengthens no proof. It adds nothing to how far anything has been seen: an entry shows each of its records' status and kind as the record says, never merged into one scale, and an entry with no record says whether it is argued, conjectured, a reading or open, and cites where. Hypotheses are quoted from the records by their place in the record's list, counted from 1. The atlas maps dynamics: how what one opens or closes ranks is [chapter 7's question](../../chapters/07-SIGNIFICANCE.md), where widening and narrowing are more and less future, not good and evil, so no entry marks a dynamic good or bad, and what one does to what lies beyond its couplings is under *Beyond its couplings*. The lines on uses between proofs, last in an entry's section, are no part of the curated layer: they are computed at each render from what Lean printed of its proof terms and from the declarations the entries list, and typed by no one; they too create no result.
 
-249 dynamics, by family. It is a catalogue to look things up in, not to read through: each family has a page, which opens with its index, and an entry's section there holds the rest.
+250 dynamics, by family. It is a catalogue to look things up in, not to read through: each family has a page, which opens with its index, and an entry's section there holds the rest.
 
 | Family | Dynamics |
 |---|---:|
 | [A. Absorption and ending](families/a.md) | 33 |
 | [B. Drains beyond what couples in](families/b.md) | 32 |
 | [C. Capture of the selection](families/c.md) | 23 |
-| [D. Locks of knowing](families/d.md) | 43 |
+| [D. Locks of knowing](families/d.md) | 44 |
 | [E. Waiting and reciprocity](families/e.md) | 10 |
 | [F. Cycles and alternation](families/f.md) | 24 |
 | [G. Closure and stagnation](families/g.md) | 18 |
@@ -187,6 +187,7 @@ The account's dynamics (attractors, locks, drains, absorptions, cycles, closures
 | <a id="the-updater-line"></a><a id="the-updater-line-developmental-memory-replacement-and-drift-margins"></a>[The updater line: developmental memory, replacement, and drift margins](families/d.md#the-updater-line) | [the-updater-line](../records/the-updater-line.md) | periphery | recorded-checked (theorem) | 1 | 0 |
 | <a id="same-carrier-need-not-fix-the-response"></a><a id="same-native-carrier-developing-distinct-operational-gates-from-event-order"></a>[Same native carrier developing distinct operational gates from event order](families/d.md#same-carrier-need-not-fix-the-response) | [same-carrier-need-not-fix-the-response](../records/same-carrier-need-not-fix-the-response.md) | periphery | recorded-checked (theorem) | 1 | 0 |
 | <a id="endogenous-headroom-minimax-dp"></a><a id="exact-minimax-diagnostic-headroom-dp-and-receipt-only-strategy-synthesis"></a>[Exact minimax diagnostic headroom DP and receipt-only strategy synthesis](families/d.md#endogenous-headroom-minimax-dp) | [endogenous-headroom-minimax-dp](../records/endogenous-headroom-minimax-dp.md) | any type | recorded-checked (theorem) | 1 | 1 |
+| <a id="material-cognitive-flow-and-metacognition"></a><a id="material-cognitive-flow-inhibitory-steering-and-meta-cognition-across-l1-l2-and-l3"></a>[Material-cognitive flow, inhibitory steering, and meta-cognition across L1, L2, and L3](families/d.md#material-cognitive-flow-and-metacognition) | [material-cognitive-flow-and-metacognition](../records/material-cognitive-flow-and-metacognition.md) | any type | recorded-checked (theorem) | 0 | 1 |
 
 <a id="family-e"></a>
 ## E. Waiting and reciprocity

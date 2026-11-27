@@ -24,6 +24,6 @@
 {"name": "Becoming.ProjectedLaws.parts_only_cannot_preserve_futures", "uses": ["Becoming.ProjectedLaws.exchange_unavailable_before_formation", "Becoming.ProjectedLaws.formation_preserves_cell_values", "Generative.trace_singleton_iff"]}
 {"name": "Becoming.ProjectedLaws.reduced_law_exists_iff", "uses": []}
 {"name": "Becoming.ProjectedLaws.self_routing_fixed", "uses": []}
-{"name": "Becoming.ProjectedLaws.trace_iff", "uses": ["Generative.trace_cons_iff", "Generative.trace_nil_iff"]}
+{"name": "Becoming.ProjectedLaws.trace_iff", "uses": ["Becoming.Assurance.trace_ofMap_iff"]}
 {"name": "Becoming.ProjectedLaws.traces_compose", "uses": ["Becoming.ProjectedLaws.commuting_composes", "Becoming.ProjectedLaws.commuting_iff_traces"]}
 {"name": "Becoming.ProjectedLaws.wiring_recurrence", "uses": ["Becoming.ProjectedLaws.cross_routing_not_fixed", "Becoming.ProjectedLaws.trace_iff"]}

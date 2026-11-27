@@ -2399,6 +2399,69 @@ Definitions and types:
 
 </details>
 
+<a id="module-6e7a4e817105"></a>
+
+<details>
+<summary>SharedEncounter.lean — 44 explicit declarations</summary>
+
+[Source](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean) · [Package notes](../../../../experiments/shared-encounter/README.md)
+
+`experiments/shared-encounter/lean/Becoming/SharedEncounter.lean`
+
+Imports: `Becoming.Viability`, `Becoming.SeamLoop`, `Becoming.CoreHelpers`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [Becoming.SharedEncounter.probe_obs_split_refutes](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L87) | 87 |
+| [Becoming.SharedEncounter.soloA_cannot_decide_errA2](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L116) | 116 |
+| [Becoming.SharedEncounter.soloB_cannot_decide_errB2](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L135) | 135 |
+| [Becoming.SharedEncounter.uniform_copy_cannot_decide_errB2](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L154) | 154 |
+| [Becoming.SharedEncounter.pool_catches_err1_but_fails_round2](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L166) | 166 |
+| [Becoming.SharedEncounter.mutualPolicy_correct](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L177) | 177 |
+| [Becoming.SharedEncounter.mutual_encounter_creates_both_capacities](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L183) | 183 |
+| [Becoming.SharedEncounter.unilateral_helps_B_leaves_A_blind](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L194) | 194 |
+| [Becoming.SharedEncounter.confounded_encounter_fails](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L206) | 206 |
+| [Becoming.SharedEncounter.sub_lt_floor_of_lt_add](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L223) | 223 |
+| [Becoming.SharedEncounter.overcostly_encounter_severs_substrate](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L234) | 234 |
+| [Becoming.SharedEncounter.timely_turn_saves_vs_late_discovery_collapses](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L261) | 261 |
+| [Becoming.SharedEncounter.timely_vs_late_witness](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L288) | 288 |
+| [Becoming.SharedEncounter.mutual_timely_selfSafe_loses_dependent_vs_allSafe_keeps](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L321) | 321 |
+| [Becoming.SharedEncounter.timelyPlant_holds](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L341) | 341 |
+| [Becoming.SharedEncounter.sharedEncounter_metaethical_firewall](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L346) | 346 |
+| [Becoming.SharedEncounter.boolEq_self](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L426) | 426 |
+| [Becoming.SharedEncounter.same_run_mutual_encounter_turns_and_saves](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L441) | 441 |
+
+Definitions and types:
+
+- `def` [Becoming.SharedEncounter.xorBool](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L57) (L57)
+- `def` [Becoming.SharedEncounter.err1](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L64) (L64)
+- `def` [Becoming.SharedEncounter.CleanCalib](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L67) (L67)
+- `def` [Becoming.SharedEncounter.errA2](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L70) (L70)
+- `def` [Becoming.SharedEncounter.errB2](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L73) (L73)
+- `structure` [Becoming.SharedEncounter.ProbePolicy](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L77) (L77)
+- `def` [Becoming.SharedEncounter.runProbe](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L81) (L81)
+- `def` [Becoming.SharedEncounter.poolRound1](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L162) (L162)
+- `def` [Becoming.SharedEncounter.mutualPolicy](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L174) (L174)
+- `def` [Becoming.SharedEncounter.resAfterEncounter](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L221) (L221)
+- `structure` [Becoming.SharedEncounter.ReservePlant](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L241) (L241)
+- `def` [Becoming.SharedEncounter.totalTurnDraw](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L250) (L250)
+- `def` [Becoming.SharedEncounter.resAtSwitch](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L253) (L253)
+- `def` [Becoming.SharedEncounter.postSwitchRes](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L256) (L256)
+- `def` [Becoming.SharedEncounter.timelyPlant](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L279) (L279)
+- `def` [Becoming.SharedEncounter.latePlant](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L282) (L282)
+- `structure` [Becoming.SharedEncounter.DependentPlant](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L305) (L305)
+- `def` [Becoming.SharedEncounter.depResAfter](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L312) (L312)
+- `def` [Becoming.SharedEncounter.oneWayDependentWitness](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L315) (L315)
+- `def` [Becoming.SharedEncounter.EncounterTimelyAndMutual](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L338) (L338)
+- `structure` [Becoming.SharedEncounter.EncounterWorld](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L365) (L365)
+- `structure` [Becoming.SharedEncounter.ClosedEncounterState](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L376) (L376)
+- `def` [Becoming.SharedEncounter.initEncounterState](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L382) (L382)
+- `def` [Becoming.SharedEncounter.boolEq](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L393) (L393)
+- `def` [Becoming.SharedEncounter.closedEncounterStep](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L399) (L399)
+- `def` [Becoming.SharedEncounter.closedEncounterOrbit](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L422) (L422)
+
+</details>
+
 <a id="module-29dac842fe77"></a>
 
 <details>

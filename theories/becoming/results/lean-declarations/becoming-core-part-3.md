@@ -1169,7 +1169,7 @@ Definitions and types:
 <a id="module-4aeb3fe7fb22"></a>
 
 <details>
-<summary>Frame.lean — 50 explicit declarations</summary>
+<summary>Frame.lean — 67 explicit declarations</summary>
 
 [Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Frame.lean) · [Theory](../../history/ARGUMENTS-M-Z-2026-10-08.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/README.md) · Core receipt: core layer, bytes as checked
 
@@ -1216,6 +1216,15 @@ Imports: `Becoming.Prelude`, `Becoming.GrammarLaws`, `GenerativeCore`
 | [Becoming.agree_refutes_factorizing_cert](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Frame.lean#L327) | 327 |
 | [Becoming.widening_heals_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Frame.lean#L339) | 339 |
 | [Becoming.widening_heals_pair_breaks_agree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Frame.lean#L347) | 347 |
+| [Becoming.contextEq_is_grammar_class](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Frame.lean#L386) | 386 |
+| [Becoming.exactSummary_iff_fibers](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Frame.lean#L396) | 396 |
+| [Becoming.paramIndependent_of_dynamics](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Frame.lean#L414) | 414 |
+| [Becoming.ParamIndependent.admits_rival](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Frame.lean#L419) | 419 |
+| [Becoming.ParamIndependent.not_entails](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Frame.lean#L427) | 427 |
+| [Becoming.ParamIndependent.not_entails_dep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Frame.lean#L435) | 435 |
+| [Becoming.ParamIndependent.cannot_entail](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Frame.lean#L443) | 443 |
+| [Becoming.ParamIndependent.cannot_entail_dep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Frame.lean#L450) | 450 |
+| [Becoming.ParamIndependent.entails_iff_universal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Frame.lean#L457) | 457 |
 
 Definitions and types:
 
@@ -1232,6 +1241,14 @@ Definitions and types:
 - `def` [Becoming.Novel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Frame.lean#L296) (L296)
 - `def` [Becoming.singleProcess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Frame.lean#L307) (L307)
 - `def` [Becoming.Respects](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Frame.lean#L311) (L311)
+- `def` [Becoming.detProcess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Frame.lean#L356) (L356)
+- `structure` [Becoming.AdmissibleMap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Frame.lean#L360) (L360)
+- `def` [Becoming.AdmissibleMap.id](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Frame.lean#L364) (L364)
+- `def` [Becoming.AdmissibleMap.comp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Frame.lean#L368) (L368)
+- `def` [Becoming.ContextEq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Frame.lean#L373) (L373)
+- `def` [Becoming.ContextDominates](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Frame.lean#L377) (L377)
+- `def` [Becoming.ExactSummary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Frame.lean#L381) (L381)
+- `def` [Becoming.ParamIndependent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Frame.lean#L410) (L410)
 
 </details>
 
@@ -3722,7 +3739,7 @@ Definitions and types:
 <a id="module-13b1a16bfff6"></a>
 
 <details>
-<summary>HandoffOptionEntry.lean — 79 explicit declarations</summary>
+<summary>HandoffOptionEntry.lean — 78 explicit declarations</summary>
 
 [Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean) · [Theory](../../ALIGNMENT-FOUNDATION.md) · [Study](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/four-open-frontiers-astra-2026-11-25/ASTRA-DEEP-DIVE-CORE-WALLS.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/README.md) · Core receipt: core layer, bytes as checked
 
@@ -3740,80 +3757,79 @@ Imports: `Becoming.HeldForReading`, `Becoming.EndogenousDetectionRace`, `Becomin
 | [Becoming.HandoffOptionEntry.total_pos_diff_balance](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean#L125) | 125 |
 | [Becoming.HandoffOptionEntry.total_sub_total_eq_diff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean#L137) | 137 |
 | [Becoming.HandoffOptionEntry.sub_sub_eq_natMin](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean#L172) | 172 |
-| [Becoming.HandoffOptionEntry.sqAbsDiff_zero_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean#L185) | 185 |
-| [Becoming.HandoffOptionEntry.sqAbsDiff_add_two_mul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean#L210) | 210 |
-| [Becoming.HandoffOptionEntry.posMass_le_totMass](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean#L256) | 256 |
-| [Becoming.HandoffOptionEntry.posMass_eq_zero_of_totMass_eq_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean#L262) | 262 |
-| [Becoming.HandoffOptionEntry.total_by_cells_bool](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean#L288) | 288 |
-| [Becoming.HandoffOptionEntry.posMass_coarse_eq_fiber](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean#L301) | 301 |
-| [Becoming.HandoffOptionEntry.totMass_coarse_eq_fiber](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean#L312) | 312 |
-| [Becoming.HandoffOptionEntry.coarse_cell_loss_eq_natMin](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean#L326) | 326 |
-| [Becoming.HandoffOptionEntry.cond_decide_le_eq_natMin](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean#L367) | 367 |
-| [Becoming.HandoffOptionEntry.handoff_joins_heldForReading](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean#L379) | 379 |
-| [Becoming.HandoffOptionEntry.coarse_graining_optionValue_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean#L457) | 457 |
-| [Becoming.HandoffOptionEntry.fixed_threshold_zero_loss_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean#L475) | 475 |
-| [Becoming.HandoffOptionEntry.optionValue_eq_all_thresholds_iff_const_ratio](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean#L522) | 522 |
-| [Becoming.HandoffOptionEntry.two_mul_sum_upto_sub](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean#L673) | 673 |
-| [Becoming.HandoffOptionEntry.aligned_grid_brier_gap_identity](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean#L741) | 741 |
-| [Becoming.HandoffOptionEntry.zeta_8_3_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean#L956) | 956 |
-| [Becoming.HandoffOptionEntry.greedy_marginal_screen_zero_gain_of_cond_ratio](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean#L1004) | 1004 |
-| [Becoming.HandoffOptionEntry.allBoolPairs_pairwise](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean#L1037) | 1037 |
-| [Becoming.HandoffOptionEntry.pairUnitBool_pairwise](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean#L1059) | 1059 |
-| [Becoming.HandoffOptionEntry.unitBoolEq_true_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean#L1069) | 1069 |
-| [Becoming.HandoffOptionEntry.xor_complementary_pair_and_redundant_control](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean#L1081) | 1081 |
-| [Becoming.HandoffOptionEntry.xor_viable_kernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean#L1279) | 1279 |
-| [Becoming.HandoffOptionEntry.xor_operational_deadline_separation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean#L1300) | 1300 |
-| [Becoming.HandoffOptionEntry.handoffLoss_eq_upto](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean#L1373) | 1373 |
-| [Becoming.HandoffOptionEntry.ceil_div_sub_one_eq_div](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean#L1384) | 1384 |
-| [Becoming.HandoffOptionEntry.handoff_spaced_collision](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean#L1392) | 1392 |
-| [Becoming.HandoffOptionEntry.handoff_safety_or_loss_constructive](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean#L1419) | 1419 |
-| [Becoming.HandoffOptionEntry.handoff_safe_implies_loss_ge_div](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean#L1432) | 1432 |
-| [Becoming.HandoffOptionEntry.handoff_encoder_fiberViabilitySplit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean#L1448) | 1448 |
-| [Becoming.HandoffOptionEntry.lt_of_mem_upto](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean#L1474) | 1474 |
-| [Becoming.HandoffOptionEntry.handoff_loss_tight](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean#L1484) | 1484 |
-| [Becoming.HandoffOptionEntry.scalar_30_4bit_vs_5bit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean#L1501) | 1501 |
-| [Becoming.HandoffOptionEntry.cubic_one_var_le_5324](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean#L1520) | 1520 |
-| [Becoming.HandoffOptionEntry.static_quota_triples_le_1331](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean#L1629) | 1629 |
-| [Becoming.HandoffOptionEntry.total_upto_const_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean#L1684) | 1684 |
-| [Becoming.HandoffOptionEntry.total_triple_prod](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean#L1687) | 1687 |
-| [Becoming.HandoffOptionEntry.maxTrueBelow_spec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean#L1724) | 1724 |
-| [Becoming.HandoffOptionEntry.independent_menus_triples_le_1331](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean#L1760) | 1760 |
-| [Becoming.HandoffOptionEntry.total_upto_truncate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean#L1805) | 1805 |
-| [Becoming.HandoffOptionEntry.safe_triples_count_30_eq_5456](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean#L1821) | 1821 |
-| [Becoming.HandoffOptionEntry.post_proposal_revocable_gate_retains_all](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean#L1907) | 1907 |
+| [Becoming.HandoffOptionEntry.sqAbsDiff_add_two_mul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean#L186) | 186 |
+| [Becoming.HandoffOptionEntry.posMass_le_totMass](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean#L232) | 232 |
+| [Becoming.HandoffOptionEntry.posMass_eq_zero_of_totMass_eq_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean#L238) | 238 |
+| [Becoming.HandoffOptionEntry.total_by_cells_bool](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean#L264) | 264 |
+| [Becoming.HandoffOptionEntry.posMass_coarse_eq_fiber](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean#L277) | 277 |
+| [Becoming.HandoffOptionEntry.totMass_coarse_eq_fiber](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean#L288) | 288 |
+| [Becoming.HandoffOptionEntry.coarse_cell_loss_eq_natMin](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean#L302) | 302 |
+| [Becoming.HandoffOptionEntry.cond_decide_le_eq_natMin](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean#L343) | 343 |
+| [Becoming.HandoffOptionEntry.handoff_joins_heldForReading](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean#L355) | 355 |
+| [Becoming.HandoffOptionEntry.coarse_graining_optionValue_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean#L433) | 433 |
+| [Becoming.HandoffOptionEntry.fixed_threshold_zero_loss_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean#L451) | 451 |
+| [Becoming.HandoffOptionEntry.optionValue_eq_all_thresholds_iff_const_ratio](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean#L498) | 498 |
+| [Becoming.HandoffOptionEntry.two_mul_sum_upto_sub](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean#L649) | 649 |
+| [Becoming.HandoffOptionEntry.aligned_grid_brier_gap_identity](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean#L717) | 717 |
+| [Becoming.HandoffOptionEntry.zeta_8_3_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean#L932) | 932 |
+| [Becoming.HandoffOptionEntry.greedy_marginal_screen_zero_gain_of_cond_ratio](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean#L980) | 980 |
+| [Becoming.HandoffOptionEntry.allBoolPairs_pairwise](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean#L1013) | 1013 |
+| [Becoming.HandoffOptionEntry.pairUnitBool_pairwise](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean#L1035) | 1035 |
+| [Becoming.HandoffOptionEntry.unitBoolEq_true_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean#L1045) | 1045 |
+| [Becoming.HandoffOptionEntry.xor_complementary_pair_and_redundant_control](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean#L1057) | 1057 |
+| [Becoming.HandoffOptionEntry.xor_viable_kernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean#L1255) | 1255 |
+| [Becoming.HandoffOptionEntry.xor_operational_deadline_separation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean#L1276) | 1276 |
+| [Becoming.HandoffOptionEntry.handoffLoss_eq_upto](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean#L1349) | 1349 |
+| [Becoming.HandoffOptionEntry.ceil_div_sub_one_eq_div](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean#L1360) | 1360 |
+| [Becoming.HandoffOptionEntry.handoff_spaced_collision](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean#L1368) | 1368 |
+| [Becoming.HandoffOptionEntry.handoff_safety_or_loss_constructive](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean#L1395) | 1395 |
+| [Becoming.HandoffOptionEntry.handoff_safe_implies_loss_ge_div](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean#L1408) | 1408 |
+| [Becoming.HandoffOptionEntry.handoff_encoder_fiberViabilitySplit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean#L1424) | 1424 |
+| [Becoming.HandoffOptionEntry.lt_of_mem_upto](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean#L1450) | 1450 |
+| [Becoming.HandoffOptionEntry.handoff_loss_tight](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean#L1460) | 1460 |
+| [Becoming.HandoffOptionEntry.scalar_30_4bit_vs_5bit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean#L1477) | 1477 |
+| [Becoming.HandoffOptionEntry.cubic_one_var_le_5324](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean#L1496) | 1496 |
+| [Becoming.HandoffOptionEntry.static_quota_triples_le_1331](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean#L1605) | 1605 |
+| [Becoming.HandoffOptionEntry.total_upto_const_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean#L1660) | 1660 |
+| [Becoming.HandoffOptionEntry.total_triple_prod](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean#L1663) | 1663 |
+| [Becoming.HandoffOptionEntry.maxTrueBelow_spec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean#L1700) | 1700 |
+| [Becoming.HandoffOptionEntry.independent_menus_triples_le_1331](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean#L1736) | 1736 |
+| [Becoming.HandoffOptionEntry.total_upto_truncate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean#L1781) | 1781 |
+| [Becoming.HandoffOptionEntry.safe_triples_count_30_eq_5456](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean#L1797) | 1797 |
+| [Becoming.HandoffOptionEntry.post_proposal_revocable_gate_retains_all](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean#L1883) | 1883 |
 
 Definitions and types:
 
 - `def` [Becoming.HandoffOptionEntry.boolPairEq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean#L73) (L73)
 - `def` [Becoming.HandoffOptionEntry.decOfBoolEq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean#L90) (L90)
 - `def` [Becoming.HandoffOptionEntry.sqAbsDiff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean#L182) (L182)
-- `def` [Becoming.HandoffOptionEntry.posMass](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean#L248) (L248)
-- `def` [Becoming.HandoffOptionEntry.totMass](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean#L253) (L253)
-- `def` [Becoming.HandoffOptionEntry.optVal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean#L269) (L269)
-- `def` [Becoming.HandoffOptionEntry.cellModel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean#L274) (L274)
-- `def` [Becoming.HandoffOptionEntry.fiberGoExcess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean#L279) (L279)
-- `def` [Becoming.HandoffOptionEntry.fiberOffExcess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean#L284) (L284)
-- `def` [Becoming.HandoffOptionEntry.zetaRows](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean#L948) (L948)
-- `def` [Becoming.HandoffOptionEntry.GreedyMarginalAccepts](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean#L992) (L992)
-- `def` [Becoming.HandoffOptionEntry.xorRows](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean#L1028) (L1028)
-- `def` [Becoming.HandoffOptionEntry.xorQ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean#L1031) (L1031)
-- `def` [Becoming.HandoffOptionEntry.allBoolPairs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean#L1034) (L1034)
-- `def` [Becoming.HandoffOptionEntry.unitBoolEq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean#L1067) (L1067)
-- `inductive` [Becoming.HandoffOptionEntry.XorPhase](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean#L1238) (L1238)
-- `def` [Becoming.HandoffOptionEntry.screenView](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean#L1243) (L1243)
-- `def` [Becoming.HandoffOptionEntry.xorClosedProc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean#L1248) (L1248)
-- `def` [Becoming.HandoffOptionEntry.xorDeadlineGuard](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean#L1256) (L1256)
-- `def` [Becoming.HandoffOptionEntry.greedyScreenPassA](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean#L1261) (L1261)
-- `def` [Becoming.HandoffOptionEntry.greedyScreenPassB](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean#L1265) (L1265)
-- `def` [Becoming.HandoffOptionEntry.pairScreenPass](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean#L1269) (L1269)
-- `def` [Becoming.HandoffOptionEntry.exchangeDecodePolicy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean#L1273) (L1273)
-- `def` [Becoming.HandoffOptionEntry.handoffLoss](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean#L1368) (L1368)
-- `def` [Becoming.HandoffOptionEntry.SafeHandoff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean#L1380) (L1380)
-- `def` [Becoming.HandoffOptionEntry.menuCount](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean#L1677) (L1677)
-- `def` [Becoming.HandoffOptionEntry.maxTrueBelow](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean#L1680) (L1680)
-- `def` [Becoming.HandoffOptionEntry.safeTriplesFast](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean#L1794) (L1794)
-- `def` [Becoming.HandoffOptionEntry.safeTriplesCube](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean#L1800) (L1800)
-- `def` [Becoming.HandoffOptionEntry.postProposalGateAccept](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean#L1904) (L1904)
+- `def` [Becoming.HandoffOptionEntry.posMass](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean#L224) (L224)
+- `def` [Becoming.HandoffOptionEntry.totMass](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean#L229) (L229)
+- `def` [Becoming.HandoffOptionEntry.optVal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean#L245) (L245)
+- `def` [Becoming.HandoffOptionEntry.cellModel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean#L250) (L250)
+- `def` [Becoming.HandoffOptionEntry.fiberGoExcess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean#L255) (L255)
+- `def` [Becoming.HandoffOptionEntry.fiberOffExcess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean#L260) (L260)
+- `def` [Becoming.HandoffOptionEntry.zetaRows](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean#L924) (L924)
+- `def` [Becoming.HandoffOptionEntry.GreedyMarginalAccepts](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean#L968) (L968)
+- `def` [Becoming.HandoffOptionEntry.xorRows](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean#L1004) (L1004)
+- `def` [Becoming.HandoffOptionEntry.xorQ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean#L1007) (L1007)
+- `def` [Becoming.HandoffOptionEntry.allBoolPairs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean#L1010) (L1010)
+- `def` [Becoming.HandoffOptionEntry.unitBoolEq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean#L1043) (L1043)
+- `inductive` [Becoming.HandoffOptionEntry.XorPhase](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean#L1214) (L1214)
+- `def` [Becoming.HandoffOptionEntry.screenView](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean#L1219) (L1219)
+- `def` [Becoming.HandoffOptionEntry.xorClosedProc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean#L1224) (L1224)
+- `def` [Becoming.HandoffOptionEntry.xorDeadlineGuard](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean#L1232) (L1232)
+- `def` [Becoming.HandoffOptionEntry.greedyScreenPassA](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean#L1237) (L1237)
+- `def` [Becoming.HandoffOptionEntry.greedyScreenPassB](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean#L1241) (L1241)
+- `def` [Becoming.HandoffOptionEntry.pairScreenPass](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean#L1245) (L1245)
+- `def` [Becoming.HandoffOptionEntry.exchangeDecodePolicy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean#L1249) (L1249)
+- `def` [Becoming.HandoffOptionEntry.handoffLoss](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean#L1344) (L1344)
+- `def` [Becoming.HandoffOptionEntry.SafeHandoff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean#L1356) (L1356)
+- `def` [Becoming.HandoffOptionEntry.menuCount](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean#L1653) (L1653)
+- `def` [Becoming.HandoffOptionEntry.maxTrueBelow](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean#L1656) (L1656)
+- `def` [Becoming.HandoffOptionEntry.safeTriplesFast](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean#L1770) (L1770)
+- `def` [Becoming.HandoffOptionEntry.safeTriplesCube](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean#L1776) (L1776)
+- `def` [Becoming.HandoffOptionEntry.postProposalGateAccept](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean#L1880) (L1880)
 
 </details>
 

@@ -14,7 +14,7 @@
     },
     {
       "family": "Dependence, Support & Agency",
-      "live_hypotheses_matching": 237
+      "live_hypotheses_matching": 238
     },
     {
       "family": "Exchange & Balance Dynamics",
@@ -22,11 +22,11 @@
     },
     {
       "family": "Order & Quantitative Bounds",
-      "live_hypotheses_matching": 193
+      "live_hypotheses_matching": 194
     },
     {
       "family": "Time & Carrier Commitments",
-      "live_hypotheses_matching": 171
+      "live_hypotheses_matching": 172
     },
     {
       "family": "Selection, Capture & Rule-Shaping",
@@ -54,7 +54,7 @@
     },
     {
       "family": "Closure & Invariance",
-      "live_hypotheses_matching": 90
+      "live_hypotheses_matching": 91
     },
     {
       "family": "Evolution, Lineage & Descent",
@@ -66,7 +66,7 @@
     },
     {
       "family": "Periphery (L2 Reals & L3 Operator)",
-      "live_hypotheses_matching": 69
+      "live_hypotheses_matching": 71
     },
     {
       "family": "Pace, Cadence & Deadlines",
@@ -80,10 +80,10 @@
       "commitment of the representation": 11,
       "dynamics and correspondence": 6,
       "ethics or practice": 4,
-      "hypothesis of a law": 1748,
+      "hypothesis of a law": 1749,
       "local hypothesis": 7
     },
-    "distinct_normalized_statement_skeletons": 1766,
+    "distinct_normalized_statement_skeletons": 1767,
     "top_30_lean_namespace_heads": [
       {
         "count": 641,
@@ -206,18 +206,18 @@
         "head": "Becoming.Learning"
       }
     ],
-    "total_entries": 1785
+    "total_entries": 1786
   },
   "record_summary": {
-    "distinct_full_skeletons": 1357,
-    "distinct_live_wordings": 1359,
-    "distinct_normalized_clauses": 3103,
-    "live_hypotheses_count": 1439,
-    "live_records": 609,
-    "matched_by_top25_templates": 1338,
+    "distinct_full_skeletons": 1359,
+    "distinct_live_wordings": 1361,
+    "distinct_normalized_clauses": 3106,
+    "live_hypotheses_count": 1441,
+    "live_records": 610,
+    "matched_by_top25_templates": 1340,
     "non_live_records": 8,
-    "total_atomic_clauses": 3619,
-    "total_record_json_files": 617,
+    "total_atomic_clauses": 3622,
+    "total_record_json_files": 618,
     "unmatched_domain_specific_hypotheses": 101
   },
   "schema_version": 1,
@@ -332,7 +332,7 @@
       "label": "Arbitrary supplied carrier types & parameters",
       "lean_binder_pattern": "{S A F C : Type*} (R : Rel ...)",
       "matched_live_hypotheses": 503,
-      "matched_premises_json_entries": 279,
+      "matched_premises_json_entries": 280,
       "primary_assigned_hypotheses": 82,
       "rank": 1,
       "rule1_semantics_guard": "No hidden finiteness, decidability, or symmetry is assumed unless explicitly listed.",
@@ -406,13 +406,13 @@
     },
     {
       "canonical_prose_template": "Order & quantitative threshold premises (positivity, monotonicity, `a ≤ b` / `a < b` slack conditions).",
-      "distinct_wordings_matched": 193,
+      "distinct_wordings_matched": 194,
       "family": "Order & Quantitative Bounds",
       "id": "T25_monotone_numeric_inequalities",
       "label": "Monotonicity, positivity, and threshold inequalities",
       "lean_binder_pattern": "(hPos : 0 < x) (hLe : a ≤ b) (hMono : Monotone f)",
-      "matched_live_hypotheses": 193,
-      "matched_premises_json_entries": 817,
+      "matched_live_hypotheses": 194,
+      "matched_premises_json_entries": 818,
       "primary_assigned_hypotheses": 12,
       "rank": 5,
       "rule1_semantics_guard": "Strict (`<`) vs weak (`≤`) inequalities are load-bearing for termination and separation bounds.",
@@ -446,12 +446,12 @@
     },
     {
       "canonical_prose_template": "Activity needs support: a relatum/formation is active only where levels meet its required threshold (`Dependent`).",
-      "distinct_wordings_matched": 173,
+      "distinct_wordings_matched": 174,
       "family": "Dependence, Support & Agency",
       "id": "T07_activity_needs_support",
       "label": "Activity needing support (Dependent)",
       "lean_binder_pattern": "(hDep : World.Dependent w) or (hSup : Web.Supported ...)",
-      "matched_live_hypotheses": 173,
+      "matched_live_hypotheses": 174,
       "matched_premises_json_entries": 119,
       "primary_assigned_hypotheses": 94,
       "rank": 7,
@@ -526,14 +526,14 @@
     },
     {
       "canonical_prose_template": "Discrete steps indexed by `Nat` from `0`.",
-      "distinct_wordings_matched": 94,
+      "distinct_wordings_matched": 95,
       "family": "Time & Carrier Commitments",
       "id": "T02_discrete_steps_from_zero",
       "label": "Discrete natural-indexed steps from 0",
       "lean_binder_pattern": "(t : Nat) / (step : Nat → S → ...)",
-      "matched_live_hypotheses": 140,
+      "matched_live_hypotheses": 141,
       "matched_premises_json_entries": 7,
-      "primary_assigned_hypotheses": 103,
+      "primary_assigned_hypotheses": 104,
       "rank": 11,
       "rule1_semantics_guard": "Distinct from continuous-time trajectories (`ℝ`); preserves `Nat` induction and finite-prefix semantics.",
       "sample_records": [
@@ -632,7 +632,7 @@
       "label": "Open interface composition, handoff, and revocable gates",
       "lean_binder_pattern": "(C₁ C₂ : OpenComponent ...) (hGate : ...)",
       "matched_live_hypotheses": 96,
-      "matched_premises_json_entries": 57,
+      "matched_premises_json_entries": 58,
       "primary_assigned_hypotheses": 22,
       "rank": 16,
       "rule1_semantics_guard": "Aggregate composition theorems require explicit interface/compatibility hypotheses, not component viability alone.",
@@ -726,14 +726,14 @@
     },
     {
       "canonical_prose_template": "Mathlib `ℝ`/`ℂ` periphery: finite distributions (`FinDist`), Markov kernels (`FinKernel`), Gaussian bounds, or Type I CPTP channels (`DensityState`, `KrausChannel`).",
-      "distinct_wordings_matched": 61,
+      "distinct_wordings_matched": 63,
       "family": "Periphery (L2 Reals & L3 Operator)",
       "id": "T22_mathlib_real_prob_operator",
       "label": "Mathlib ℝ, probability, FEP, and Type I operator assumptions",
       "lean_binder_pattern": "[Fintype n] (ρ : DensityState n) (K : FinKernel U V) (Φ : KrausChannel ι m n)",
-      "matched_live_hypotheses": 69,
+      "matched_live_hypotheses": 71,
       "matched_premises_json_entries": 10,
-      "primary_assigned_hypotheses": 28,
+      "primary_assigned_hypotheses": 29,
       "rank": 21,
       "rule1_semantics_guard": "Explicitly leaves the 0-axiom Init-only core and uses `Classical.choice`/`propext`/`Quot.sound` via Mathlib.",
       "sample_records": [
@@ -786,13 +786,13 @@
     },
     {
       "canonical_prose_template": "Viability kernel / certificate: an invariant safe set closed under controlled steps above a viability floor (`Viability.Kernel`).",
-      "distinct_wordings_matched": 30,
+      "distinct_wordings_matched": 31,
       "family": "Closure & Invariance",
       "id": "T11_viability_kernel_certificate",
       "label": "Viability kernel / safe-step certificate",
       "lean_binder_pattern": "(cert : Viability.Certificate P V) or (hK : Viability.Kernel P V s)",
-      "matched_live_hypotheses": 30,
-      "matched_premises_json_entries": 43,
+      "matched_live_hypotheses": 31,
+      "matched_premises_json_entries": 44,
       "primary_assigned_hypotheses": 14,
       "rank": 24,
       "rule1_semantics_guard": "Universal `Kernel` (all runs stay safe) is strictly stronger than existential `Keepable`.",

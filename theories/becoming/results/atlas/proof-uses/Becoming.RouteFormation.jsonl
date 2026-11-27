@@ -1,7 +1,7 @@
 {"name": "Becoming.RouteFormation.accepted_transfers", "uses": ["Becoming.RouteFormation.fits_agrees", "Becoming.RouteFormation.probe_identifies_route", "Becoming.RouteFormation.programFor_operates"]}
 {"name": "Becoming.RouteFormation.assemble_stock", "uses": ["Becoming.RouteFormation.place_stock"]}
 {"name": "Becoming.RouteFormation.attempt_stock", "uses": ["Becoming.RouteFormation.assemble_stock", "Becoming.RouteFormation.discard_stock", "Becoming.RouteFormation.inspect_stock"]}
-{"name": "Becoming.RouteFormation.course_of_moves", "uses": []}
+{"name": "Becoming.RouteFormation.course_of_moves", "uses": ["Becoming.Assurance.trace_ofMap_foldl"]}
 {"name": "Becoming.RouteFormation.course_stock", "uses": ["Becoming.RouteFormation.step_stock", "Generative.Trace.brecOn"]}
 {"name": "Becoming.RouteFormation.develop_course_account", "uses": ["Becoming.RouteFormation.example_account", "Becoming.RouteFormation.trace_iff"]}
 {"name": "Becoming.RouteFormation.develop_course_collapsed", "uses": ["Becoming.RouteFormation.repertoire_forms_failing_route", "Becoming.RouteFormation.trace_iff"]}
@@ -59,7 +59,7 @@
 {"name": "Becoming.RouteFormation.step_stock", "uses": ["Becoming.RouteFormation.develop_stock", "Becoming.RouteFormation.discard_stock", "Becoming.RouteFormation.encounter_stock", "Becoming.RouteFormation.inspect_stock", "Becoming.RouteFormation.place_stock", "Becoming.RouteFormation.reconsider_stock"]}
 {"name": "Becoming.RouteFormation.sub_add_add", "uses": ["Becoming.CodeAcquisition.sub_add_of_le"]}
 {"name": "Becoming.RouteFormation.switched_third_route", "uses": []}
-{"name": "Becoming.RouteFormation.trace_iff", "uses": ["Becoming.ReducedRuns.trace_foldl", "Becoming.RouteFormation.course_of_moves"]}
+{"name": "Becoming.RouteFormation.trace_iff", "uses": ["Becoming.Assurance.trace_ofMap_iff"]}
 {"name": "Becoming.RouteFormation.training_no_route", "uses": ["Becoming.RouteFormation.interpretation_no_route"]}
 {"name": "Becoming.RouteFormation.two_socket_routes", "uses": []}
 {"name": "Becoming.RouteFormation.unobserved_keeps_wrong", "uses": []}

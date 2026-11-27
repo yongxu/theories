@@ -25,7 +25,7 @@
 {"name": "Becoming.ResponseLearning.lesson_foldl", "uses": []}
 {"name": "Becoming.ResponseLearning.lesson_interface", "uses": ["Becoming.ResponseLearning.send_interface"]}
 {"name": "Becoming.ResponseLearning.lesson_stock", "uses": ["Becoming.ResponseLearning.send_stock"]}
-{"name": "Becoming.ResponseLearning.lesson_trace", "uses": []}
+{"name": "Becoming.ResponseLearning.lesson_trace", "uses": ["Becoming.Assurance.trace_ofMap_foldl", "Becoming.ResponseLearning.lesson_foldl"]}
 {"name": "Becoming.ResponseLearning.lessons_change_program", "uses": []}
 {"name": "Becoming.ResponseLearning.limited_changes_then_stays", "uses": ["Becoming.ResponseLearning.duplicate_reconstructed"]}
 {"name": "Becoming.ResponseLearning.limited_fails_task", "uses": ["Becoming.ResponseLearning.limited_changes_then_stays"]}
@@ -59,4 +59,4 @@
 {"name": "Becoming.ResponseLearning.succession_step_keeps", "uses": ["Becoming.ResponseLearning.successor_keeps", "Becoming.Run.step"]}
 {"name": "Becoming.ResponseLearning.successor_keeps", "uses": ["Becoming.ResponseLearning.learn_through_interface", "Becoming.ResponseLearning.reconstructs_program"]}
 {"name": "Becoming.ResponseLearning.teacher_changes_evidence", "uses": []}
-{"name": "Becoming.ResponseLearning.trace_iff", "uses": ["Becoming.ReducedRuns.trace_foldl", "Becoming.ResponseLearning.lesson_foldl", "Becoming.ResponseLearning.lesson_trace"]}
+{"name": "Becoming.ResponseLearning.trace_iff", "uses": ["Becoming.Assurance.trace_ofMap_iff", "Becoming.ResponseLearning.lesson_foldl"]}

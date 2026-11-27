@@ -358,7 +358,7 @@
         "Becoming.AdaptiveLoops.EndogenousCompositeWitness.endogRun",
         "Becoming.AdaptiveLoops.EndogenousCompositeWitness.endog_bidirectional_adaptation"
       ],
-      "sha256": "d96aafd10192b91c0778c1b44f7c8d13b8941b02546753e634180ff5abd816b6"
+      "sha256": "781b67164b303779e49651d2d193c83cd0258fd8ce8d0c87378ef213ddf397b0"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261123T123041.825153Z/verification.json",
@@ -375,12 +375,18 @@
       "role": "receipt",
       "sha256": "edc4bd28767ae27f9f295e5bb8cf0dcfe3c35e3a1f7ec04781814d68ac5c2883",
       "declarations": []
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T155643.471411Z/verification.json",
+      "role": "receipt",
+      "sha256": "9181dc647c396b87d2aaaab0a352f44515cf36c8f11d47d1f96e4fc455a79c93",
+      "declarations": []
     }
   ],
   "proof_bindings": [
     {
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/AdaptiveLoops.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261123T234229.023849Z/verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T155643.471411Z/verification.json",
       "sha256_pointer": "/source_sha256/Becoming.AdaptiveLoops",
       "success_pointer": "/status",
       "success_value": "passed"

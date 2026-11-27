@@ -137,7 +137,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean",
       "role": "proof",
-      "sha256": "f60befa17b024495b7ff5c42310d2b5aaec7d4f35952e05340beed8188ad3eed",
+      "sha256": "75772e6fa84d9526dc3a9874cf82f3604ca9be9f6f9a21a703804944e81ca273",
       "declarations": [
         "Becoming.HandoffOptionEntry.GreedyMarginalAccepts",
         "Becoming.HandoffOptionEntry.SafeHandoff",
@@ -181,12 +181,18 @@
       "path": "experiments/hard-unknowns/test_cone_handoff_tampers.py",
       "role": "integration",
       "sha256": "9a338a436d9ab6637901d921ed433ce74c31c294e743c3869772d22b840c7f0e"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T155643.471411Z/verification.json",
+      "role": "receipt",
+      "sha256": "9181dc647c396b87d2aaaab0a352f44515cf36c8f11d47d1f96e4fc455a79c93",
+      "declarations": []
     }
   ],
   "proof_bindings": [
     {
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261125T073030.514409Z/verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T155643.471411Z/verification.json",
       "sha256_pointer": "/source_sha256/Becoming.HandoffOptionEntry",
       "success_pointer": "/status",
       "success_value": "passed"

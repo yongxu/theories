@@ -1,5 +1,7 @@
 {"name": "Becoming.Assurance.ofMap_determined", "uses": []}
 {"name": "Becoming.Assurance.ofPartial_determined", "uses": []}
+{"name": "Becoming.Assurance.trace_ofMap_foldl", "uses": []}
+{"name": "Becoming.Assurance.trace_ofMap_iff", "uses": ["Becoming.Assurance.ofMap_determined", "Becoming.Assurance.trace_ofMap_foldl", "Becoming.Trace.determined_end"]}
 {"name": "Becoming.Assurance.trace_ofPartial_iff", "uses": ["Becoming.ListTests.none_ne_some"]}
 {"name": "Becoming.Trace.determined_end", "uses": ["Generative.Trace.brecOn"]}
 {"name": "Becoming.determined_iff_fixed", "uses": []}

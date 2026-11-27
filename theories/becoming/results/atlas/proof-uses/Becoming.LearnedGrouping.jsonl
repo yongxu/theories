@@ -13,8 +13,9 @@
 {"name": "Becoming.LearnedGrouping.context_groups_words", "uses": ["Becoming.LearnedGrouping.context_forms_bond", "Becoming.LearnedGrouping.two_word_iff"]}
 {"name": "Becoming.LearnedGrouping.counts_agree", "uses": []}
 {"name": "Becoming.LearnedGrouping.decodes_words", "uses": ["Becoming.Segmentation.readAll_map_iff"]}
+{"name": "Becoming.LearnedGrouping.expose_eq_foldl", "uses": []}
 {"name": "Becoming.LearnedGrouping.expose_stock", "uses": ["Becoming.LearnedGrouping.receive_stock"]}
-{"name": "Becoming.LearnedGrouping.expose_trace", "uses": ["Becoming.LearnedGrouping.step_iff"]}
+{"name": "Becoming.LearnedGrouping.expose_trace", "uses": ["Becoming.Assurance.trace_ofMap_iff", "Becoming.LearnedGrouping.expose_eq_foldl"]}
 {"name": "Becoming.LearnedGrouping.gap_breaks_edge", "uses": []}
 {"name": "Becoming.LearnedGrouping.grouping_assembles", "uses": ["Becoming.LearnedGrouping.along", "Becoming.LearnedGrouping.context_assembles"]}
 {"name": "Becoming.LearnedGrouping.grouping_reaches_program", "uses": []}
@@ -37,6 +38,6 @@
 {"name": "Becoming.LearnedGrouping.still_without_support", "uses": ["Becoming.LearnedGrouping.receive_short", "Becoming.LearnedGrouping.step_iff", "Generative.Trace.brecOn"]}
 {"name": "Becoming.LearnedGrouping.support_used", "uses": ["Becoming.LearnedGrouping.along", "Becoming.LearnedGrouping.history_account"]}
 {"name": "Becoming.LearnedGrouping.total_kept", "uses": ["Becoming.LearnedGrouping.along", "Becoming.LearnedGrouping.expose_stock"]}
-{"name": "Becoming.LearnedGrouping.trace_end", "uses": ["Becoming.LearnedGrouping.step_iff", "Generative.Trace.brecOn"]}
+{"name": "Becoming.LearnedGrouping.trace_end", "uses": ["Becoming.Assurance.trace_ofMap_iff", "Becoming.LearnedGrouping.expose_eq_foldl"]}
 {"name": "Becoming.LearnedGrouping.two_word_iff", "uses": ["Becoming.LearnedGrouping.spelled", "Becoming.Segmentation.encode_iff"]}
 {"name": "Becoming.LearnedGrouping.unexposed_unparsed", "uses": []}

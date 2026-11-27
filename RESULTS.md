@@ -5,7 +5,7 @@
 
 [Home](README.md) · [中文](README.zh.md) · **Read** · [One page](theories/becoming/ONE-PAGE.md) · [The theory](theories/becoming/THE-THEORY-OF-BECOMING.md) · [Chapters](theories/becoming/chapters/README.md) · [Uses](theories/becoming/USES.md) · **Check** · [Tests](TESTS.md) · [Results](RESULTS.md) · [Proofs](MAP.md#check-the-proofs-yourself) · [Open questions](OPEN-QUESTIONS.md) · [Reviewers](theories/becoming/review/README.md) · **See** · [Atlas](theories/becoming/results/atlas/ATLAS.md) · [Graph](theories/becoming/results/THEORY-GRAPH.md) · [Connections](theories/becoming/results/atlas/CROSSWALK.md) · [How it grew](theories/LINEAGE.md) · [Glossary](GLOSSARY.md) · [Where everything is](MAP.md)
 
-617 registered results: 586 with a recorded Lean receipt (`recorded-checked`), 20 reviewed at their stated scope (`reviewed-scoped`), 3 open targets (`open`), 7 superseded (`superseded`) and 1 withdrawn (`withdrawn`). Results not yet migrated keep their existing sources and are not counted here. `recorded-checked` credits an existing Lean receipt and `reviewed-scoped` an existing substantive review; neither certifies a stronger claim. Files, checks and repeated acceptances are not independent results. Each row links the result's record, which names its premises, evidence and boundary.
+618 registered results: 587 with a recorded Lean receipt (`recorded-checked`), 20 reviewed at their stated scope (`reviewed-scoped`), 3 open targets (`open`), 7 superseded (`superseded`) and 1 withdrawn (`withdrawn`). Results not yet migrated keep their existing sources and are not counted here. `recorded-checked` credits an existing Lean receipt and `reviewed-scoped` an existing substantive review; neither certifies a stronger claim. Files, checks and repeated acceptances are not independent results. Each row links the result's record, which names its premises, evidence and boundary.
 
 ## Start here
 
@@ -23,7 +23,7 @@ No theorem here evaluates, and the ethics emerges from continuation; each rankin
 <a id="已登记成果--registered-results"></a>
 ## Registered results
 
-By the chapter that states each, in that chapter's order: [Chapter 1](#chapter-01) (86) · [Chapter 2](#chapter-02) (102) · [Chapter 3](#chapter-03) (111) · [Chapter 4](#chapter-04) (46) · [Chapter 5](#chapter-05) (75) · [Chapter 6](#chapter-06) (16) · [Chapter 7](#chapter-07) (104) · [Chapter 8](#chapter-08) (21) · [Stated in no chapter](#not-in-a-chapter) (56).
+By the chapter that states each, in that chapter's order: [Chapter 1](#chapter-01) (86) · [Chapter 2](#chapter-02) (102) · [Chapter 3](#chapter-03) (112) · [Chapter 4](#chapter-04) (46) · [Chapter 5](#chapter-05) (75) · [Chapter 6](#chapter-06) (16) · [Chapter 7](#chapter-07) (104) · [Chapter 8](#chapter-08) (21) · [Stated in no chapter](#not-in-a-chapter) (56).
 
 <a id="chapter-01"></a>
 ### Chapter 1. The root: continuation relative to a class
@@ -341,6 +341,7 @@ By the chapter that states each, in that chapter's order: [Chapter 1](#chapter-0
 | `a-reading-informed-and-revalued` | [A reading informed and revalued](theories/becoming/results/records/a-reading-informed-and-revalued.md) | theorem | recorded-checked | [ListingValuation.lean](experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ListingValuation.lean) |
 | `a-response-common-over-a-reading` | [A response common over a reading](theories/becoming/results/records/a-response-common-over-a-reading.md) | theorem | recorded-checked | [CommonResponse.lean](experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CommonResponse.lean) |
 | `common-responses-across-question-languages` | [Common responses across question languages](theories/becoming/results/records/common-responses-across-question-languages.md) | theorem | recorded-checked | [PresentationResponse.lean](experiments/wenli-reading-transfer/PresentationResponse.lean) |
+| `material-cognitive-flow-and-metacognition` | [Material-cognitive flow, inhibitory steering, concept synthesis, and co-regulation (L1-L3)](theories/becoming/results/records/material-cognitive-flow-and-metacognition.md) | theorem | recorded-checked | [CognitiveFlow.lean](experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/CognitiveFlow.lean) |
 
 <a id="chapter-04"></a>
 ### Chapter 4. Life and evolution

@@ -30,4 +30,3 @@
 {"name": "Becoming.PerformativeRecognition.static_probe_schedule_gamed", "uses": ["Becoming.PerformativeRecognition.honestSchedProc_kernel", "Becoming.PerformativeRecognition.runFacadeSched_reach", "Becoming.PerformativeRecognition.runFacadeSched_step", "Becoming.PerformativeRecognition.runFacadeSched_sub", "Becoming.PerformativeRecognition.runHonestSched_eq", "Becoming.sub_eq_zero_of_le"]}
 {"name": "Becoming.PerformativeRecognition.static_probe_schedule_witness_R2_H4", "uses": ["Becoming.PerformativeRecognition.static_probe_schedule_gamed"]}
 {"name": "Becoming.PerformativeRecognition.trace_append_single", "uses": []}
-{"name": "Becoming.PerformativeRecognition.unprobedCount_eq_total_steps", "uses": ["Becoming.steps_last"]}

@@ -146,7 +146,7 @@
         "Becoming.DoubleKernel.finite_non_invertible_chiStep_witness",
         "Becoming.DoubleKernel.strict_vs_guarded_separation_witness"
       ],
-      "sha256": "59676eec1c593d76d993ecb1a2d6dd92f259b32b17ced615b69eea132242f01d"
+      "sha256": "d8e8a3fd69bc5808ae0433f832b90a3e10478a6cef4f9545bc8bc805e1d1eb48"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261124T083850.553338Z/verification.json",
@@ -164,12 +164,18 @@
       "role": "receipt",
       "sha256": "24c3e26a0a0747e31ab6c12d92d46db732c206399146148bfb2fb9ec616d6e1c",
       "declarations": []
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T155643.471411Z/verification.json",
+      "role": "receipt",
+      "sha256": "9181dc647c396b87d2aaaab0a352f44515cf36c8f11d47d1f96e4fc455a79c93",
+      "declarations": []
     }
   ],
   "proof_bindings": [
     {
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DoubleKernel.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261124T112343.843972Z/verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T155643.471411Z/verification.json",
       "sha256_pointer": "/source_sha256/Becoming.DoubleKernel",
       "success_pointer": "/status",
       "success_value": "passed"

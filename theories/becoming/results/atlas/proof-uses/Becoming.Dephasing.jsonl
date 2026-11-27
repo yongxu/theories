@@ -27,7 +27,7 @@
 {"name": "Becoming.Dephasing.no_restore_along", "uses": ["Becoming.Dephasing.prepared_ne_coherent", "Becoming.Dephasing.runs_meet"]}
 {"name": "Becoming.Dephasing.no_uniform_dephase_inverse", "uses": ["Becoming.Dephasing.dephase_merges_preparations", "Becoming.Readout.no_restore"]}
 {"name": "Becoming.Dephasing.not_lossless", "uses": ["Becoming.Branching.Merges.not_lossless", "Becoming.Branching.law_lossless_iff", "Becoming.Dephasing.merges"]}
-{"name": "Becoming.Dephasing.operations_trace_iff", "uses": ["Generative.trace_cons_iff", "Generative.trace_nil_iff"]}
+{"name": "Becoming.Dephasing.operations_trace_iff", "uses": ["Becoming.Assurance.trace_ofMap_iff"]}
 {"name": "Becoming.Dephasing.orders_negate", "uses": ["Becoming.Dephasing.operations_trace_iff", "Becoming.Dephasing.xz_anticommute"]}
 {"name": "Becoming.Dephasing.plus_kept_iff", "uses": ["Becoming.Dephasing.dephase_keeps_response_iff", "Becoming.Dephasing.settles"]}
 {"name": "Becoming.Dephasing.plus_minus_along", "uses": ["Becoming.Dephasing.mass_along", "Becoming.Dephasing.response_mass_conserved"]}

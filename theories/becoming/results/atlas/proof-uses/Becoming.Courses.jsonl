@@ -85,7 +85,7 @@
 {"name": "Becoming.ReducedRuns.course_reduced", "uses": ["Becoming.Readout.foldl_semiconj", "Becoming.ReducedRuns.trace_foldl"]}
 {"name": "Becoming.ReducedRuns.run_reduced", "uses": ["Becoming.ReducedRuns.course_reduced", "Becoming.Run.window_trace"]}
 {"name": "Becoming.ReducedRuns.runs_decoder_iff_of_section", "uses": ["Becoming.Readout.decodes_iff_of_section"]}
-{"name": "Becoming.ReducedRuns.trace_foldl", "uses": ["Generative.Trace.brecOn"]}
+{"name": "Becoming.ReducedRuns.trace_foldl", "uses": ["Becoming.Assurance.trace_ofMap_iff"]}
 {"name": "Becoming.RetrodictionRuns.runs_agreed_reading_actual", "uses": ["Becoming.Retrodiction.agreed_reading_actual"]}
 {"name": "Becoming.RetrodictionRuns.runs_change_unlocated", "uses": ["Becoming.Retrodiction.change_unlocated"]}
 {"name": "Becoming.RetrodictionRuns.runs_fits_iff_same", "uses": ["Becoming.Retrodiction.fits_iff_same"]}

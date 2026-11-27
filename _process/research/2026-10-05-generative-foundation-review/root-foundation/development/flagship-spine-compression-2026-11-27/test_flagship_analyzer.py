@@ -51,7 +51,7 @@ class TestFlagshipAnalyzer(unittest.TestCase):
     def test_import_graph_metrics_match_worktree(self) -> None:
         igm = self.spine_spec["import_graph_metrics"]
         self.assertEqual(igm["total_becoming_files"], 449)
-        self.assertEqual(igm["total_becoming_lines"], 375103)
+        self.assertEqual(igm["total_becoming_lines"], 375049)
         self.assertEqual(igm["leaf_count"], 116)
         self.assertEqual(igm["closure_MasterSpine"], 235)
         self.assertEqual(igm["closure_AlignmentSpine"], 205)
@@ -59,7 +59,7 @@ class TestFlagshipAnalyzer(unittest.TestCase):
         self.assertEqual(igm["closure_union_Master_Align_Seam"], 249)
         self.assertEqual(igm["outside_spine_union_count"], 200)
         self.assertEqual(igm["bv_core_closure_count"], 452)
-        self.assertEqual(igm["bv_total_theorems"], 22632)
+        self.assertEqual(igm["bv_total_theorems"], 22636)
 
     def test_flagship_spine_modules_exist_and_pending_tags_explicit(self) -> None:
         modules = self.spine_spec["flagship_spine"]["modules"]
@@ -105,11 +105,11 @@ class TestFlagshipAnalyzer(unittest.TestCase):
         self.assertEqual(by_name["Becoming.Frame"]["status"], "landed-on-main")
         self.assertEqual(by_name["UniversalKernel"]["status"], "landed-on-main")
         self.assertEqual(by_name["UniversalKernel"]["periphery_manifest_number"], 20)
-        self.assertEqual(by_name["UniversalKernel"]["direct_theorems"], 34)
+        self.assertEqual(by_name["UniversalKernel"]["direct_theorems"], 35)
 
         self.assertEqual(by_name["GenerativeViability"]["status"], "landed-on-main")
         self.assertEqual(by_name["GenerativeViability"]["periphery_manifest_number"], 21)
-        self.assertEqual(by_name["GenerativeViability"]["direct_theorems"], 132)
+        self.assertEqual(by_name["GenerativeViability"]["direct_theorems"], 182)
 
     def test_extended_ledger_accounts_for_all_remaining_modules(self) -> None:
         ext = self.spine_spec["extended_ledger"]
@@ -135,17 +135,17 @@ class TestFlagshipAnalyzer(unittest.TestCase):
 
     def test_hypothesis_counts_match_joins_and_premises_json(self) -> None:
         rs = self.hyp_clusters["record_summary"]
-        self.assertEqual(rs["total_record_json_files"], 617)
-        self.assertEqual(rs["live_records"], 609)
-        self.assertEqual(rs["live_hypotheses_count"], 1439)
-        self.assertEqual(rs["distinct_live_wordings"], 1359)
+        self.assertEqual(rs["total_record_json_files"], 618)
+        self.assertEqual(rs["live_records"], 610)
+        self.assertEqual(rs["live_hypotheses_count"], 1441)
+        self.assertEqual(rs["distinct_live_wordings"], 1361)
         self.assertEqual(len(self.hyp_clusters["top_25_templates"]), 25)
 
         premises_raw = json.loads(
             (analyzer.WORKTREE_ROOT / "theories/becoming/results/atlas/entries/premises.json").read_text(encoding="utf-8")
         )
         self.assertEqual(self.hyp_clusters["premises_json_summary"]["total_entries"], len(premises_raw))
-        self.assertEqual(self.hyp_clusters["premises_json_summary"]["total_entries"], 1785)
+        self.assertEqual(self.hyp_clusters["premises_json_summary"]["total_entries"], 1786)
 
     def test_ast_hygiene_no_side_effects_in_assert_and_no_forbidden_imports(self) -> None:
         for py_file in (HERE / "analyze_spine_and_hypotheses.py", HERE / "test_flagship_analyzer.py"):

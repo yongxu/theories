@@ -7,7 +7,7 @@
 {"name": "Becoming.Assurance.Branch.two_ne_zero", "uses": []}
 {"name": "Becoming.Assurance.completes_iff_of_determined", "uses": ["Becoming.Assurance.completes_of_runs", "Becoming.Assurance.runs_of_completes"]}
 {"name": "Becoming.Assurance.completes_iff_runs", "uses": ["Becoming.Assurance.completes_of_runs", "Becoming.Assurance.runs_of_completes", "Becoming.Assurance.safeTrace_free"]}
-{"name": "Becoming.Assurance.completes_ofMap_iff", "uses": []}
+{"name": "Becoming.Assurance.completes_ofMap_iff", "uses": ["Becoming.Assurance.completes_iff_runs", "Becoming.Assurance.ofMap_determined", "Becoming.Assurance.trace_ofMap_foldl", "Becoming.Assurance.trace_ofMap_iff"]}
 {"name": "Becoming.Assurance.completes_ofMap_single", "uses": ["Becoming.Assurance.completes_ofMap_iff"]}
 {"name": "Becoming.Assurance.completes_ofPartial_iff", "uses": ["Becoming.Assurance.completes_iff_runs", "Becoming.Assurance.ofPartial_determined", "Becoming.Assurance.runs_of_completes", "Becoming.Assurance.trace_ofPartial_iff"]}
 {"name": "Becoming.Assurance.completes_of_runs", "uses": ["Becoming.Assurance.safeTrace_head"]}
