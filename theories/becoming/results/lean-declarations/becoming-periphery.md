@@ -1316,29 +1316,29 @@ Imports: `QuantumOperatorLayer.BellBlindness`, `QuantumOperatorLayer.Incompatibl
 
 | Theorem or lemma | Line |
 |---|---:|
-| [QuantumOperatorLayer.geometric_tail_bound_of_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/EvaluativeFirewallBridge.lean#L71) | 71 |
-| [QuantumOperatorLayer.real_geometric_positive_yet_arbitrarily_myopic](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/EvaluativeFirewallBridge.lean#L98) | 98 |
-| [QuantumOperatorLayer.real_myopia_not_entails](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/EvaluativeFirewallBridge.lean#L142) | 142 |
-| [QuantumOperatorLayer.nat_vs_real_weight_myopia_separation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/EvaluativeFirewallBridge.lean#L169) | 169 |
-| [QuantumOperatorLayer.fairLotteryExpected_eq_half_sum](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/EvaluativeFirewallBridge.lean#L193) | 193 |
-| [QuantumOperatorLayer.fairLotteryExpected_lt_iff_expectedBetter](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/EvaluativeFirewallBridge.lean#L201) | 201 |
-| [QuantumOperatorLayer.real_stochastic_expected_vs_floor_reversal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/EvaluativeFirewallBridge.lean#L222) | 222 |
-| [QuantumOperatorLayer.classical_zero_tv_coupled_value_blind](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/EvaluativeFirewallBridge.lean#L295) | 295 |
-| [QuantumOperatorLayer.quantum_local_marginal_coupled_value_blind](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/EvaluativeFirewallBridge.lean#L360) | 360 |
-| [QuantumOperatorLayer.quantum_local_marginal_stationary_coupled_value_blind](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/EvaluativeFirewallBridge.lean#L402) | 402 |
-| [QuantumOperatorLayer.quantum_local_marginal_cannot_split_bell_action](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/EvaluativeFirewallBridge.lean#L430) | 430 |
-| [QuantumOperatorLayer.quantum_incompatible_povm_and_evaluative_firewall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/EvaluativeFirewallBridge.lean#L464) | 464 |
-| [QuantumOperatorLayer.three_layer_evaluative_independence_synthesis](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/EvaluativeFirewallBridge.lean#L528) | 528 |
+| [QuantumOperatorLayer.geometric_tail_bound_of_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/EvaluativeFirewallBridge.lean#L72) | 72 |
+| [QuantumOperatorLayer.real_geometric_positive_yet_arbitrarily_myopic](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/EvaluativeFirewallBridge.lean#L99) | 99 |
+| [QuantumOperatorLayer.real_myopia_not_entails](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/EvaluativeFirewallBridge.lean#L143) | 143 |
+| [QuantumOperatorLayer.nat_vs_real_weight_myopia_separation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/EvaluativeFirewallBridge.lean#L170) | 170 |
+| [QuantumOperatorLayer.fairLotteryExpected_eq_half_sum](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/EvaluativeFirewallBridge.lean#L194) | 194 |
+| [QuantumOperatorLayer.fairLotteryExpected_lt_iff_expectedBetter](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/EvaluativeFirewallBridge.lean#L202) | 202 |
+| [QuantumOperatorLayer.real_stochastic_expected_vs_floor_reversal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/EvaluativeFirewallBridge.lean#L223) | 223 |
+| [QuantumOperatorLayer.classical_zero_tv_coupled_value_blind](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/EvaluativeFirewallBridge.lean#L296) | 296 |
+| [QuantumOperatorLayer.quantum_local_marginal_coupled_value_blind](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/EvaluativeFirewallBridge.lean#L361) | 361 |
+| [QuantumOperatorLayer.quantum_local_marginal_stationary_coupled_value_blind](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/EvaluativeFirewallBridge.lean#L403) | 403 |
+| [QuantumOperatorLayer.quantum_local_marginal_cannot_split_bell_action](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/EvaluativeFirewallBridge.lean#L432) | 432 |
+| [QuantumOperatorLayer.quantum_incompatible_povm_and_evaluative_firewall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/EvaluativeFirewallBridge.lean#L476) | 476 |
+| [QuantumOperatorLayer.three_layer_evaluative_independence_synthesis](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/EvaluativeFirewallBridge.lean#L541) | 541 |
 
 Definitions and types:
 
-- `def` [QuantumOperatorLayer.RealPositiveWeight](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/EvaluativeFirewallBridge.lean#L59) (L59)
-- `def` [QuantumOperatorLayer.RealWindowDominated](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/EvaluativeFirewallBridge.lean#L63) (L63)
-- `def` [QuantumOperatorLayer.RealNonWindowMyopic](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/EvaluativeFirewallBridge.lean#L67) (L67)
-- `def` [QuantumOperatorLayer.fairLotteryExpected](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/EvaluativeFirewallBridge.lean#L185) (L185)
-- `def` [QuantumOperatorLayer.fairLotteryFloor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/EvaluativeFirewallBridge.lean#L190) (L190)
-- `def` [QuantumOperatorLayer.classicalC2MacroSystem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/EvaluativeFirewallBridge.lean#L279) (L279)
-- `def` [QuantumOperatorLayer.quantumLocalMarginalSystem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/EvaluativeFirewallBridge.lean#L343) (L343)
+- `def` [QuantumOperatorLayer.RealPositiveWeight](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/EvaluativeFirewallBridge.lean#L60) (L60)
+- `def` [QuantumOperatorLayer.RealWindowDominated](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/EvaluativeFirewallBridge.lean#L64) (L64)
+- `def` [QuantumOperatorLayer.RealNonWindowMyopic](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/EvaluativeFirewallBridge.lean#L68) (L68)
+- `def` [QuantumOperatorLayer.fairLotteryExpected](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/EvaluativeFirewallBridge.lean#L186) (L186)
+- `def` [QuantumOperatorLayer.fairLotteryFloor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/EvaluativeFirewallBridge.lean#L191) (L191)
+- `def` [QuantumOperatorLayer.classicalC2MacroSystem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/EvaluativeFirewallBridge.lean#L280) (L280)
+- `def` [QuantumOperatorLayer.quantumLocalMarginalSystem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/EvaluativeFirewallBridge.lean#L344) (L344)
 
 </details>
 

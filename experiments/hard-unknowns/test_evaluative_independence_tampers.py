@@ -227,8 +227,9 @@ def run_tampered_source(
         return proc.returncode, proc.stdout + "\n" + proc.stderr, parsed
 
 
-def run_qol_bridge_source(mutated_text: str) -> tuple[int, str]:
-    """Typecheck EvaluativeFirewallBridge source using a temp file outside the repo tree."""
+def run_qol_bridge_source_with_path(mutated_text: str) -> tuple[int, str, str]:
+    """Typecheck EvaluativeFirewallBridge source using a temp file outside the repo tree,
+    returning `(returncode, combined_output, exact_temp_file_path)`."""
     with tempfile.TemporaryDirectory(prefix="eval_qol_tamper_") as tmp:
         tmp_file = Path(tmp) / "EvaluativeFirewallBridgeTamper.lean"
         tmp_file.write_text(mutated_text, encoding="utf-8")
@@ -239,7 +240,54 @@ def run_qol_bridge_source(mutated_text: str) -> tuple[int, str]:
             text=True,
             timeout=300,
         )
-        return proc.returncode, proc.stdout + "\n" + proc.stderr
+        return proc.returncode, proc.stdout + "\n" + proc.stderr, str(tmp_file)
+
+
+def run_qol_bridge_source(mutated_text: str) -> tuple[int, str]:
+    """Typecheck EvaluativeFirewallBridge source using a temp file outside the repo tree."""
+    rc, out, _ = run_qol_bridge_source_with_path(mutated_text)
+    return rc, out
+
+
+def _has_localized_qol_type_mismatch(
+    out: str, expected_path: str, start_line: int, end_line: int
+) -> bool:
+    """Return True iff `out` has a Lean error block for the exact `expected_path` inside
+    `[start_line, end_line]` mentioning `type mismatch`, handling both uncoded and coded headers."""
+    diag_hdr = r"(?:error|warning|info)(?:\([^)\n]*\))?:"
+    pattern = (
+        rf"^{re.escape(expected_path)}:(\d+):\d+:\s*error(?:\([^)\n]*\))?:[^\n]*"
+        rf"(?:\n(?![^\n]+:\d+:\d+:\s*{diag_hdr})[^\n]*)*"
+    )
+    for m in re.finditer(pattern, out, flags=re.MULTILINE):
+        line_no = int(m.group(1))
+        if start_line <= line_no <= end_line and "type mismatch" in m.group(0).lower():
+            return True
+    return False
+
+
+def run_qol_env_axiom_audit(source: str, *, min_checked: int = 20) -> tuple[int, str]:
+    """Audit EVERY constant in `env.constants.map₂` (public, protected, private, auxiliary) via
+    `Lean.collectAxioms`, failing on any axiom outside `[propext, Classical.choice, Quot.sound]`."""
+    audit_tail = f"""
+section __AxiomAudit
+open Lean Elab Command in
+#eval show CommandElabM Unit from do
+  let env ← getEnv
+  let mut checked := 0
+  for (n, _) in env.constants.map₂ do
+    let axioms ← Lean.collectAxioms n
+    checked := checked + 1
+    let bad := axioms.filter fun a => a != ``propext && a != ``Classical.choice && a != ``Quot.sound
+    if !bad.isEmpty then
+      throwError s!"DISALLOWED_AXIOMS {{n}}: {{bad.toList}}"
+  if checked < {min_checked} then
+    throwError s!"TOO_FEW_CHECKED {{checked}}"
+  IO.println s!"QOL_ENV_AUDIT_OK count={{checked}}"
+end __AxiomAudit
+"""
+    audited_src = "import Lean.Elab.Command\nimport Lean.Util.CollectAxioms\n" + source + "\n" + audit_tail
+    return run_qol_bridge_source(audited_src)
 
 
 class TestEvaluativeIndependenceTampers(unittest.TestCase):
@@ -286,31 +334,17 @@ class TestEvaluativeIndependenceTampers(unittest.TestCase):
         label: str,
     ) -> None:
         start_line, end_line = _decl_line_span(mutated, decl_header)
-        rc, out = run_qol_bridge_source(mutated)
+        rc, out, exact_path = run_qol_bridge_source_with_path(mutated)
         self.assertNotEqual(rc, 0, f"{label} unexpectedly passed:\n{out}")
         out_low = out.lower()
         self.assertNotIn("unknown identifier", out_low, f"{label} failed on unknown identifier:\n{out}")
-        # Parse full per-error diagnostic blocks for the temp file so filename, line span,
-        # and "type mismatch" all bind to the SAME compiler diagnostic.
-        error_blocks = list(
-            re.finditer(
-                r"^[^\n]*EvaluativeFirewallBridgeTamper\.lean:(\d+):\d+:\s*error:[^\n]*(?:\n(?![^\n]*:\d+:\d+:\s*(?:error|warning|info):)[^\n]*)*",
-                out,
-                flags=re.MULTILINE,
-            )
-        )
-        matched = [
-            int(m.group(1))
-            for m in error_blocks
-            if start_line <= int(m.group(1)) <= end_line and "type mismatch" in m.group(0).lower()
-        ]
         self.assertTrue(
-            bool(matched),
-            f"{label} had no localized type-mismatch error block within lines {start_line}..{end_line}:\n{out}",
+            _has_localized_qol_type_mismatch(out, exact_path, start_line, end_line),
+            f"{label} had no exact-path localized type-mismatch error block within lines {start_line}..{end_line} for {exact_path}:\n{out}",
         )
 
     def test_0_clean_baselines_zero_axioms(self) -> None:
-        """Becoming Tier A baselines pass with 0 axioms, and QOL Tier B baseline passes #print axioms cleanly."""
+        """Becoming Tier A baselines pass with 0 axioms, and QOL Tier B passes full Lean env axiom audit."""
         for label, text, mod_name, rel_path in (
             ("EvaluativeIndependence", self.base_text, MOD_IND, "Becoming/EvaluativeIndependence.lean"),
             ("EvaluativeBridge", self.bridge_text, MOD_BRIDGE, "Becoming/EvaluativeBridge.lean"),
@@ -324,32 +358,13 @@ class TestEvaluativeIndependenceTampers(unittest.TestCase):
             with_axioms = parsed.get("audits", {}).get(mod_name, {}).get("with_axioms")
             self.assertEqual(with_axioms, {}, f"{label} reported axioms: {with_axioms}\n{out}")
 
-        qol_decls = re.findall(
-            r"^(?:@\[[^\]]+\]\s*)?(?:theorem|def|noncomputable def|abbrev)\s+([^\s:(\[{]+)",
-            self.qol_text,
-            flags=re.MULTILINE,
-        )
-        self.assertGreaterEqual(len(qol_decls), 14)
-        self.assertEqual(len(set(qol_decls)), len(qol_decls), f"Duplicate decls in QOL scan: {qol_decls}")
-        axioms_script = "\n".join(f"#print axioms QuantumOperatorLayer.{d}" for d in qol_decls)
-        rc_qol, out_qol = run_qol_bridge_source(self.qol_text + "\n" + axioms_script + "\n")
-        self.assertEqual(rc_qol, 0, f"EvaluativeFirewallBridge clean baseline failed:\n{out_qol}")
+        rc_qol, out_qol = run_qol_env_axiom_audit(self.qol_text, min_checked=20)
+        self.assertEqual(rc_qol, 0, f"EvaluativeFirewallBridge env axiom audit failed:\n{out_qol}")
         self.assertNotIn("sorryAx", out_qol, f"EvaluativeFirewallBridge used sorryAx:\n{out_qol}")
         self.assertNotIn("declaration uses 'sorry'", out_qol)
-        for decl in qol_decls:
-            fq = f"QuantumOperatorLayer.{decl}"
-            m_ax = re.search(rf"'{re.escape(fq)}' depends on axioms:\s*\[([^\]]*)\]", out_qol)
-            m_no = re.search(rf"'{re.escape(fq)}' does not depend on any axioms", out_qol)
-            self.assertTrue(
-                m_ax is not None or m_no is not None,
-                f"Missing #print axioms output for {fq}:\n{out_qol}",
-            )
-            if m_ax is not None:
-                used = {tok.strip() for tok in m_ax.group(1).split(",") if tok.strip()}
-                self.assertTrue(
-                    used <= ALLOWED_QOL_AXIOMS,
-                    f"{fq} used disallowed axioms {used - ALLOWED_QOL_AXIOMS}:\n{out_qol}",
-                )
+        m_ok = re.search(r"QOL_ENV_AUDIT_OK count=(\d+)", out_qol)
+        self.assertIsNotNone(m_ok, f"Missing QOL_ENV_AUDIT_OK confirmation:\n{out_qol}")
+        self.assertGreaterEqual(int(m_ok.group(1)), 20)
 
     def test_0b_forbidden_tokens_hygiene_and_market_names_absent(self) -> None:
         """All three Lean files must have zero forbidden tokens (incl. sorryAx), banned market stems, or QOL bans."""
@@ -382,6 +397,24 @@ class TestEvaluativeIndependenceTampers(unittest.TestCase):
         self.assertIn("sorry", FORBIDDEN_TOKENS_RE.findall(_strip_lean_comments(char_lit_src)))
         self.assertEqual(_find_banned_market_tokens("def fundamentalLaw : Nat := 1"), [])
         self.assertNotEqual(_find_banned_market_tokens("def hasCostValue : Nat := 1"), [])
+        exact = "/tmp/eval_qol_tamper_x/EvaluativeFirewallBridgeTamper.lean"
+        lookalike = "/tmp/eval_qol_tamper_x/OtherEvaluativeFirewallBridgeTamper.lean"
+        self.assertFalse(
+            _has_localized_qol_type_mismatch(f"{lookalike}:10:0: error: type mismatch\n", exact, 1, 20)
+        )
+        self.assertTrue(
+            _has_localized_qol_type_mismatch(
+                f"{exact}:10:0: error(lean.typeMismatch): Type mismatch\n", exact, 1, 20
+            )
+        )
+        self.assertFalse(
+            _has_localized_qol_type_mismatch(
+                f"{exact}:10:0: error(lean.synthInstance): failed\n{exact}:99:0: error(lean.typeMismatch): Type mismatch\n",
+                exact,
+                1,
+                20,
+            )
+        )
 
     def test_tamper_1_flip_counterparameter_in_not_entails(self) -> None:
         """Tampering `¬ Target v₀` to `Target v₀` in `Independent.not_entails` fails."""
@@ -620,6 +653,20 @@ class TestEvaluativeIndependenceTampers(unittest.TestCase):
             "theorem real_myopia_not_entails",
             "Replacing geometric countermodel v₀ with constant 1 in real_myopia_not_entails",
         )
+
+    def test_tamper_15_protected_theorem_native_decide_caught_by_qol_env_audit(self) -> None:
+        """Injecting a `protected theorem` proven by `native_decide` is caught by `run_qol_env_axiom_audit`."""
+        anchor = "end QuantumOperatorLayer"
+        self.assertIn(anchor, self.qol_text)
+        mutated = self.qol_text.replace(
+            anchor,
+            "protected theorem __tamper_protected_trust : 1 + 1 = 2 := by native_decide\n\nend QuantumOperatorLayer",
+            1,
+        )
+        rc, out = run_qol_env_axiom_audit(mutated, min_checked=20)
+        self.assertNotEqual(rc, 0, f"QOL env axiom audit missed protected theorem with native_decide:\n{out}")
+        self.assertIn("DISALLOWED_AXIOMS", out, f"Expected DISALLOWED_AXIOMS diagnostic:\n{out}")
+        self.assertIn("__tamper_protected_trust", out, f"Expected offending decl name in diagnostic:\n{out}")
 
 
 if __name__ == "__main__":

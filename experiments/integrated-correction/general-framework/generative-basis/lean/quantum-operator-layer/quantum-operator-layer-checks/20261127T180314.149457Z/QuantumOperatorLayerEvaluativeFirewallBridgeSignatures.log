@@ -1,0 +1,503 @@
+QuantumOperatorLayer.geometric_tail_bound_of_pos : ∀ (K : ℝ),
+  0 < K →
+    ∀ (N : ℕ),
+      have r := 1 / (K + 2);
+      ∑ k ∈ Finset.range N, r ^ (k + 1) = (1 - r ^ N) / (K + 1)
+QuantumOperatorLayer.real_geometric_positive_yet_arbitrarily_myopic : ∀ (T : ℕ) (K : ℝ),
+  0 < K →
+    have w := fun t => (1 / (K + 2)) ^ t;
+    QuantumOperatorLayer.RealPositiveWeight w ∧ ∀ (N : ℕ), QuantumOperatorLayer.RealWindowDominated w T N K
+@QuantumOperatorLayer.real_myopia_not_entails : ∀ {D : Type} {law : D → Prop} {d : D},
+  law d →
+    ∀ (T : ℕ) (K : ℝ),
+      0 < K →
+        ¬∀ (d' : D) (w : ℕ → ℝ),
+            law d' →
+              QuantumOperatorLayer.RealPositiveWeight w → ∃ N, 1 ≤ N ∧ QuantumOperatorLayer.RealNonWindowMyopic w T N K
+@QuantumOperatorLayer.nat_vs_real_weight_myopia_separation : ∀ {Pos F : Type} (p : Pos) (f : F) (T K : ℕ),
+  1 ≤ K →
+    (∀ (w : Pos → ℕ → F → ℕ),
+        Becoming.EvaluativeIndependence.PositiveWeight w →
+          ∃ N, 1 ≤ N ∧ Becoming.EvaluativeIndependence.NonWindowMyopic w T N K) ∧
+      ∃ w,
+        QuantumOperatorLayer.RealPositiveWeight w ∧ ∀ (N : ℕ), 1 ≤ N → QuantumOperatorLayer.RealWindowDominated w T N ↑K
+QuantumOperatorLayer.fairLotteryExpected_eq_half_sum : ∀ (a : Becoming.EvaluativeIndependence.TwoOutcomeLottery),
+  QuantumOperatorLayer.fairLotteryExpected a = (↑a.first + ↑a.second) / 2
+QuantumOperatorLayer.fairLotteryExpected_lt_iff_expectedBetter : ∀
+  (a b : Becoming.EvaluativeIndependence.TwoOutcomeLottery),
+  QuantumOperatorLayer.fairLotteryExpected b < QuantumOperatorLayer.fairLotteryExpected a ↔
+    Becoming.EvaluativeIndependence.ExpectedBetter a b
+QuantumOperatorLayer.real_stochastic_expected_vs_floor_reversal : (Becoming.EvaluativeIndependence.StrictOrder
+      Becoming.EvaluativeIndependence.ExpectedBetter ∧
+    Becoming.EvaluativeIndependence.StrictOrder Becoming.EvaluativeIndependence.LexiFloorBetter ∧
+      Becoming.EvaluativeIndependence.SwapInvariant Becoming.EvaluativeIndependence.ExpectedBetter ∧
+        Becoming.EvaluativeIndependence.SwapInvariant Becoming.EvaluativeIndependence.LexiFloorBetter ∧
+          Becoming.EvaluativeIndependence.StochasticDominanceMonotone Becoming.EvaluativeIndependence.ExpectedBetter ∧
+            Becoming.EvaluativeIndependence.StochasticDominanceMonotone
+                Becoming.EvaluativeIndependence.LexiFloorBetter ∧
+              Becoming.EvaluativeIndependence.ExpectedBetter Becoming.EvaluativeIndependence.riskyLottery
+                  Becoming.EvaluativeIndependence.safeLottery ∧
+                Becoming.EvaluativeIndependence.FloorBetter Becoming.EvaluativeIndependence.safeLottery
+                    Becoming.EvaluativeIndependence.riskyLottery ∧
+                  Becoming.EvaluativeIndependence.LexiFloorBetter Becoming.EvaluativeIndependence.safeLottery
+                    Becoming.EvaluativeIndependence.riskyLottery) ∧
+  (QuantumOperatorLayer.fairLotteryExpected Becoming.EvaluativeIndependence.riskyLottery = 5 ∧
+      QuantumOperatorLayer.fairLotteryExpected Becoming.EvaluativeIndependence.safeLottery = 3 ∧
+        QuantumOperatorLayer.fairLotteryFloor Becoming.EvaluativeIndependence.riskyLottery <
+            QuantumOperatorLayer.fairLotteryFloor Becoming.EvaluativeIndependence.safeLottery ∧
+          ∀ (a b : Becoming.EvaluativeIndependence.TwoOutcomeLottery),
+            QuantumOperatorLayer.fairLotteryExpected b < QuantumOperatorLayer.fairLotteryExpected a ↔
+              Becoming.EvaluativeIndependence.ExpectedBetter a b) ∧
+    ∀ {D : Type} (law : D → Prop) {d : D},
+      law d →
+        (¬∀ (d' : D)
+              (pref :
+                Becoming.EvaluativeIndependence.TwoOutcomeLottery →
+                  Becoming.EvaluativeIndependence.TwoOutcomeLottery → Prop),
+              law d' →
+                Becoming.EvaluativeIndependence.StrictOrder pref →
+                  Becoming.EvaluativeIndependence.SwapInvariant pref →
+                    Becoming.EvaluativeIndependence.StochasticDominanceMonotone pref →
+                      pref Becoming.EvaluativeIndependence.riskyLottery Becoming.EvaluativeIndependence.safeLottery) ∧
+          ¬∀ (d' : D)
+              (pref :
+                Becoming.EvaluativeIndependence.TwoOutcomeLottery →
+                  Becoming.EvaluativeIndependence.TwoOutcomeLottery → Prop),
+              law d' →
+                Becoming.EvaluativeIndependence.StrictOrder pref →
+                  Becoming.EvaluativeIndependence.SwapInvariant pref →
+                    Becoming.EvaluativeIndependence.StochasticDominanceMonotone pref →
+                      pref Becoming.EvaluativeIndependence.safeLottery Becoming.EvaluativeIndependence.riskyLottery
+@QuantumOperatorLayer.classical_zero_tv_coupled_value_blind : ∀ {V Act : Type} (v₀ : V) (pol : Bool → V → Act)
+  (upd : V → Bool → V) (dynStep : ObservationalFidelity.C2FinState → Act → ObservationalFidelity.C2FinState),
+  (∀ (s₁ s₂ : ObservationalFidelity.C2FinState) (a : Act),
+      ObservationalFidelity.c2FinProj s₁ = ObservationalFidelity.c2FinProj s₂ →
+        ObservationalFidelity.c2FinProj (dynStep s₁ a) = ObservationalFidelity.c2FinProj (dynStep s₂ a)) →
+    (ObservationalFidelity.tvDist
+            (ObservationalFidelity.pushforward ObservationalFidelity.c2FinProj
+              (ObservationalFidelity.diracDist ObservationalFidelity.c2FinInPhase))
+            (ObservationalFidelity.pushforward ObservationalFidelity.c2FinProj
+              (ObservationalFidelity.diracDist ObservationalFidelity.c2FinAntiPhase)) =
+          0 ∧
+        Becoming.OplaxHistory.FiberViabilitySplit ObservationalFidelity.c2FinProj ObservationalFidelity.c2FinViable) ∧
+      ∀ (t : ℕ),
+        (Becoming.EvaluativeIndependence.coupledOrbit (QuantumOperatorLayer.classicalC2MacroSystem pol upd dynStep)
+                ObservationalFidelity.c2FinInPhase v₀ t).2 =
+            (Becoming.EvaluativeIndependence.coupledOrbit (QuantumOperatorLayer.classicalC2MacroSystem pol upd dynStep)
+                ObservationalFidelity.c2FinAntiPhase v₀ t).2 ∧
+          (QuantumOperatorLayer.classicalC2MacroSystem pol upd dynStep).act
+              (Becoming.EvaluativeIndependence.coupledOrbit
+                  (QuantumOperatorLayer.classicalC2MacroSystem pol upd dynStep) ObservationalFidelity.c2FinInPhase v₀
+                  t).1
+              (Becoming.EvaluativeIndependence.coupledOrbit
+                  (QuantumOperatorLayer.classicalC2MacroSystem pol upd dynStep) ObservationalFidelity.c2FinInPhase v₀
+                  t).2 =
+            (QuantumOperatorLayer.classicalC2MacroSystem pol upd dynStep).act
+              (Becoming.EvaluativeIndependence.coupledOrbit
+                  (QuantumOperatorLayer.classicalC2MacroSystem pol upd dynStep) ObservationalFidelity.c2FinAntiPhase v₀
+                  t).1
+              (Becoming.EvaluativeIndependence.coupledOrbit
+                  (QuantumOperatorLayer.classicalC2MacroSystem pol upd dynStep) ObservationalFidelity.c2FinAntiPhase v₀
+                  t).2
+@QuantumOperatorLayer.quantum_local_marginal_coupled_value_blind : ∀ {V Act : Type} (v₀ : V)
+  (pol : Matrix (Fin 2) (Fin 2) ℂ → V → Act) (upd : V → Matrix (Fin 2) (Fin 2) ℂ → V)
+  (dynStep :
+    QuantumOperatorLayer.DensityState (Fin 2 × Fin 2) → Act → QuantumOperatorLayer.DensityState (Fin 2 × Fin 2)),
+  (∀ (ρ₁ ρ₂ : QuantumOperatorLayer.DensityState (Fin 2 × Fin 2)) (a : Act),
+      QuantumOperatorLayer.partialTraceB ρ₁.mat = QuantumOperatorLayer.partialTraceB ρ₂.mat →
+        QuantumOperatorLayer.partialTraceB (dynStep ρ₁ a).mat = QuantumOperatorLayer.partialTraceB (dynStep ρ₂ a).mat) →
+    (∀ (t : ℕ),
+        QuantumOperatorLayer.partialTraceB
+              (Becoming.EvaluativeIndependence.coupledOrbit
+                    (QuantumOperatorLayer.quantumLocalMarginalSystem pol upd dynStep) QuantumOperatorLayer.bellPhiPlus
+                    v₀ t).1.mat =
+            QuantumOperatorLayer.partialTraceB
+              (Becoming.EvaluativeIndependence.coupledOrbit
+                    (QuantumOperatorLayer.quantumLocalMarginalSystem pol upd dynStep) QuantumOperatorLayer.bellPhiMinus
+                    v₀ t).1.mat ∧
+          (Becoming.EvaluativeIndependence.coupledOrbit
+                  (QuantumOperatorLayer.quantumLocalMarginalSystem pol upd dynStep) QuantumOperatorLayer.bellPhiPlus v₀
+                  t).2 =
+              (Becoming.EvaluativeIndependence.coupledOrbit
+                  (QuantumOperatorLayer.quantumLocalMarginalSystem pol upd dynStep) QuantumOperatorLayer.bellPhiMinus v₀
+                  t).2 ∧
+            (QuantumOperatorLayer.quantumLocalMarginalSystem pol upd dynStep).act
+                (Becoming.EvaluativeIndependence.coupledOrbit
+                    (QuantumOperatorLayer.quantumLocalMarginalSystem pol upd dynStep) QuantumOperatorLayer.bellPhiPlus
+                    v₀ t).1
+                (Becoming.EvaluativeIndependence.coupledOrbit
+                    (QuantumOperatorLayer.quantumLocalMarginalSystem pol upd dynStep) QuantumOperatorLayer.bellPhiPlus
+                    v₀ t).2 =
+              (QuantumOperatorLayer.quantumLocalMarginalSystem pol upd dynStep).act
+                (Becoming.EvaluativeIndependence.coupledOrbit
+                    (QuantumOperatorLayer.quantumLocalMarginalSystem pol upd dynStep) QuantumOperatorLayer.bellPhiMinus
+                    v₀ t).1
+                (Becoming.EvaluativeIndependence.coupledOrbit
+                    (QuantumOperatorLayer.quantumLocalMarginalSystem pol upd dynStep) QuantumOperatorLayer.bellPhiMinus
+                    v₀ t).2) ∧
+      QuantumOperatorLayer.traceDist QuantumOperatorLayer.bellPhiPlus QuantumOperatorLayer.bellPhiMinus = 1 ∧
+        (QuantumOperatorLayer.bellPhiPlus.mat * QuantumOperatorLayer.bellPhiMinus.mat).trace = 0
+@QuantumOperatorLayer.quantum_local_marginal_stationary_coupled_value_blind : ∀ {V Act : Type} (v₀ : V)
+  (pol : Matrix (Fin 2) (Fin 2) ℂ → V → Act) (upd : V → Matrix (Fin 2) (Fin 2) ℂ → V),
+  (∀ (t : ℕ),
+      (Becoming.EvaluativeIndependence.coupledOrbit
+              (QuantumOperatorLayer.quantumLocalMarginalSystem pol upd fun ρ x => ρ) QuantumOperatorLayer.bellPhiPlus v₀
+              t).2 =
+          (Becoming.EvaluativeIndependence.coupledOrbit
+              (QuantumOperatorLayer.quantumLocalMarginalSystem pol upd fun ρ x => ρ) QuantumOperatorLayer.bellPhiMinus
+              v₀ t).2 ∧
+        (QuantumOperatorLayer.quantumLocalMarginalSystem pol upd fun ρ x => ρ).act
+            (Becoming.EvaluativeIndependence.coupledOrbit
+                (QuantumOperatorLayer.quantumLocalMarginalSystem pol upd fun ρ x => ρ) QuantumOperatorLayer.bellPhiPlus
+                v₀ t).1
+            (Becoming.EvaluativeIndependence.coupledOrbit
+                (QuantumOperatorLayer.quantumLocalMarginalSystem pol upd fun ρ x => ρ) QuantumOperatorLayer.bellPhiPlus
+                v₀ t).2 =
+          (QuantumOperatorLayer.quantumLocalMarginalSystem pol upd fun ρ x => ρ).act
+            (Becoming.EvaluativeIndependence.coupledOrbit
+                (QuantumOperatorLayer.quantumLocalMarginalSystem pol upd fun ρ x => ρ) QuantumOperatorLayer.bellPhiMinus
+                v₀ t).1
+            (Becoming.EvaluativeIndependence.coupledOrbit
+                (QuantumOperatorLayer.quantumLocalMarginalSystem pol upd fun ρ x => ρ) QuantumOperatorLayer.bellPhiMinus
+                v₀ t).2) ∧
+    QuantumOperatorLayer.traceDist QuantumOperatorLayer.bellPhiPlus QuantumOperatorLayer.bellPhiMinus = 1 ∧
+      (QuantumOperatorLayer.bellPhiPlus.mat * QuantumOperatorLayer.bellPhiMinus.mat).trace = 0
+@QuantumOperatorLayer.quantum_local_marginal_cannot_split_bell_action : ∀ {V : Type} (v₀ : V)
+  (pol : Matrix (Fin 2) (Fin 2) ℂ → V → Bool) (upd : V → Matrix (Fin 2) (Fin 2) ℂ → V)
+  (dynStep :
+    QuantumOperatorLayer.DensityState (Fin 2 × Fin 2) → Bool → QuantumOperatorLayer.DensityState (Fin 2 × Fin 2)),
+  (∀ (ρ₁ ρ₂ : QuantumOperatorLayer.DensityState (Fin 2 × Fin 2)) (a : Bool),
+      QuantumOperatorLayer.partialTraceB ρ₁.mat = QuantumOperatorLayer.partialTraceB ρ₂.mat →
+        QuantumOperatorLayer.partialTraceB (dynStep ρ₁ a).mat = QuantumOperatorLayer.partialTraceB (dynStep ρ₂ a).mat) →
+    ∀ (t : ℕ),
+      ¬((QuantumOperatorLayer.quantumLocalMarginalSystem pol upd dynStep).act
+                (Becoming.EvaluativeIndependence.coupledOrbit
+                    (QuantumOperatorLayer.quantumLocalMarginalSystem pol upd dynStep) QuantumOperatorLayer.bellPhiPlus
+                    v₀ t).1
+                (Becoming.EvaluativeIndependence.coupledOrbit
+                    (QuantumOperatorLayer.quantumLocalMarginalSystem pol upd dynStep) QuantumOperatorLayer.bellPhiPlus
+                    v₀ t).2 =
+              true ∧
+            (QuantumOperatorLayer.quantumLocalMarginalSystem pol upd dynStep).act
+                (Becoming.EvaluativeIndependence.coupledOrbit
+                    (QuantumOperatorLayer.quantumLocalMarginalSystem pol upd dynStep) QuantumOperatorLayer.bellPhiMinus
+                    v₀ t).1
+                (Becoming.EvaluativeIndependence.coupledOrbit
+                    (QuantumOperatorLayer.quantumLocalMarginalSystem pol upd dynStep) QuantumOperatorLayer.bellPhiMinus
+                    v₀ t).2 =
+              false ∨
+          (QuantumOperatorLayer.quantumLocalMarginalSystem pol upd dynStep).act
+                (Becoming.EvaluativeIndependence.coupledOrbit
+                    (QuantumOperatorLayer.quantumLocalMarginalSystem pol upd dynStep) QuantumOperatorLayer.bellPhiPlus
+                    v₀ t).1
+                (Becoming.EvaluativeIndependence.coupledOrbit
+                    (QuantumOperatorLayer.quantumLocalMarginalSystem pol upd dynStep) QuantumOperatorLayer.bellPhiPlus
+                    v₀ t).2 =
+              false ∧
+            (QuantumOperatorLayer.quantumLocalMarginalSystem pol upd dynStep).act
+                (Becoming.EvaluativeIndependence.coupledOrbit
+                    (QuantumOperatorLayer.quantumLocalMarginalSystem pol upd dynStep) QuantumOperatorLayer.bellPhiMinus
+                    v₀ t).1
+                (Becoming.EvaluativeIndependence.coupledOrbit
+                    (QuantumOperatorLayer.quantumLocalMarginalSystem pol upd dynStep) QuantumOperatorLayer.bellPhiMinus
+                    v₀ t).2 =
+              true)
+@QuantumOperatorLayer.quantum_incompatible_povm_and_evaluative_firewall : ∀
+  {law : QuantumOperatorLayer.DensityState (Fin 2) → Prop} {ρ₀ : QuantumOperatorLayer.DensityState (Fin 2)},
+  law ρ₀ →
+    ((¬∀ (ρ : QuantumOperatorLayer.DensityState (Fin 2)),
+            law ρ →
+              ∃ G,
+                (∀ (ab : Bool × Bool), QuantumOperatorLayer.IsPosSemidef (G ab)) ∧
+                  G (true, true) + G (true, false) = QuantumOperatorLayer.projZ0 ∧
+                    G (false, true) + G (false, false) = QuantumOperatorLayer.projZ1 ∧
+                      G (true, true) + G (false, true) = QuantumOperatorLayer.projXPlus ∧
+                        G (true, false) + G (false, false) = QuantumOperatorLayer.projXMinus) ∧
+        (QuantumOperatorLayer.pauliX * QuantumOperatorLayer.plusState.mat).trace = 1 ∧
+          (QuantumOperatorLayer.pauliX *
+                (QuantumOperatorLayer.ludersChannel QuantumOperatorLayer.pauliZProj
+                      QuantumOperatorLayer.pauliZProj_isOrthoProjFamily).apply
+                  QuantumOperatorLayer.plusState.mat).trace =
+            0) ∧
+      (∀ {V O₁ O₂ : Type} [inst : Fintype V] [inst_1 : DecidableEq V] [inst_2 : Fintype O₁] [inst_3 : DecidableEq O₁]
+          [inst_4 : Fintype O₂] [inst_5 : DecidableEq O₂] (q₁ : V → O₁) (q₂ : V → O₂)
+          (μ : ObservationalFidelity.FinDist V),
+          (∀ (o₁ : O₁) (o₂ : O₂),
+              QuantumOperatorLayer.classicalProj q₁ o₁ * QuantumOperatorLayer.classicalProj q₂ o₂ =
+                QuantumOperatorLayer.classicalProj q₂ o₂ * QuantumOperatorLayer.classicalProj q₁ o₁) ∧
+            QuantumOperatorLayer.commutingJointDist (QuantumOperatorLayer.classicalProj q₁) ⋯
+                  (QuantumOperatorLayer.classicalProj q₂) ⋯ ⋯ (QuantumOperatorLayer.diagDensity μ) =
+                ObservationalFidelity.pushforward (fun v => (q₁ v, q₂ v)) μ ∧
+              (QuantumOperatorLayer.ludersChannel (QuantumOperatorLayer.classicalProj q₁) ⋯).apply
+                  (QuantumOperatorLayer.diagDensity μ).mat =
+                (QuantumOperatorLayer.diagDensity μ).mat) ∧
+        (∀ (Target : (Bool → QuantumOperatorLayer.DensityState (Fin 2) → Prop) → Prop),
+            (∀ (ρ : QuantumOperatorLayer.DensityState (Fin 2))
+                (qsig : Bool → QuantumOperatorLayer.DensityState (Fin 2) → Prop), law ρ → Target qsig) ↔
+              ∀ (qsig : Bool → QuantumOperatorLayer.DensityState (Fin 2) → Prop), Target qsig) ∧
+          ¬∀ (ρ : QuantumOperatorLayer.DensityState (Fin 2))
+              (qsig : Bool → QuantumOperatorLayer.DensityState (Fin 2) → Prop),
+              law ρ → ∀ (c : Bool) (ρ' : QuantumOperatorLayer.DensityState (Fin 2)), qsig c ρ'
+QuantumOperatorLayer.three_layer_evaluative_independence_synthesis : ((∀ {D V : Type} (law : D → V → Prop)
+      (Target : V → Prop) {d : D} {v : V},
+      Becoming.EvaluativeIndependence.Independent law →
+        law d v → ((∀ (d' : D) (v' : V), law d' v' → Target v') ↔ ∀ (v' : V), Target v')) ∧
+    (∀ {D Pos F : Type} (law : D → Prop) {d : D} (T N K : ℕ),
+        law d →
+          ¬∀ (d' : D) (w : Pos → ℕ → F → ℕ),
+              law d' →
+                Becoming.EvaluativeIndependence.PositiveWeight w →
+                  Becoming.EvaluativeIndependence.NonWindowMyopic w T N K) ∧
+      ((∀ {D : Type} (law : D → Prop) {d : D},
+            law d →
+              (¬∀ (d' : D)
+                    (ord :
+                      Becoming.EvaluativeIndependence.TwoPartyProfile →
+                        Becoming.EvaluativeIndependence.TwoPartyProfile → Prop),
+                    law d' →
+                      Becoming.EvaluativeIndependence.StrictOrder ord →
+                        Becoming.EvaluativeIndependence.StrictParetoMonotone ord →
+                          ord Becoming.EvaluativeIndependence.courseA Becoming.EvaluativeIndependence.courseB) ∧
+                ¬∀ (d' : D)
+                    (ord :
+                      Becoming.EvaluativeIndependence.TwoPartyProfile →
+                        Becoming.EvaluativeIndependence.TwoPartyProfile → Prop),
+                    law d' →
+                      Becoming.EvaluativeIndependence.StrictOrder ord →
+                        Becoming.EvaluativeIndependence.StrictParetoMonotone ord →
+                          ord Becoming.EvaluativeIndependence.courseB Becoming.EvaluativeIndependence.courseA) ∧
+          ∀ {D : Type} (law : D → Prop) {d : D},
+            law d →
+              (∀ (a b : Becoming.EvaluativeIndependence.TwoPartyProfile),
+                  Becoming.EvaluativeIndependence.BothSupported b →
+                    ¬Becoming.EvaluativeIndependence.BothSupported a →
+                      Becoming.EvaluativeIndependence.LeximinBetter b a) ∧
+                ¬∀ (d' : D)
+                    (ord :
+                      Becoming.EvaluativeIndependence.TwoPartyProfile →
+                        Becoming.EvaluativeIndependence.TwoPartyProfile → Prop),
+                    law d' →
+                      Becoming.EvaluativeIndependence.StrictOrder ord →
+                        Becoming.EvaluativeIndependence.StrictParetoMonotone ord →
+                          ∀ (a b : Becoming.EvaluativeIndependence.TwoPartyProfile),
+                            Becoming.EvaluativeIndependence.BothSupported b →
+                              ¬Becoming.EvaluativeIndependence.BothSupported a → ord b a) ∧
+        (∀ {D : Type} (law : D → Prop) {d : D},
+            law d →
+              (¬∀ (d' : D)
+                    (pref :
+                      Becoming.EvaluativeIndependence.TwoOutcomeLottery →
+                        Becoming.EvaluativeIndependence.TwoOutcomeLottery → Prop),
+                    law d' →
+                      Becoming.EvaluativeIndependence.StrictOrder pref →
+                        Becoming.EvaluativeIndependence.SwapInvariant pref →
+                          Becoming.EvaluativeIndependence.StochasticDominanceMonotone pref →
+                            pref Becoming.EvaluativeIndependence.riskyLottery
+                              Becoming.EvaluativeIndependence.safeLottery) ∧
+                ¬∀ (d' : D)
+                    (pref :
+                      Becoming.EvaluativeIndependence.TwoOutcomeLottery →
+                        Becoming.EvaluativeIndependence.TwoOutcomeLottery → Prop),
+                    law d' →
+                      Becoming.EvaluativeIndependence.StrictOrder pref →
+                        Becoming.EvaluativeIndependence.SwapInvariant pref →
+                          Becoming.EvaluativeIndependence.StochasticDominanceMonotone pref →
+                            pref Becoming.EvaluativeIndependence.safeLottery
+                              Becoming.EvaluativeIndependence.riskyLottery) ∧
+          (∀ {Pos F : Type} (rel_return : F → F → Prop) (center : Pos → F) (affected : Pos → ℕ → F → Prop),
+              (∃ p t f, ¬Becoming.EvaluativeIndependence.ReachesAlong rel_return (center p) f ∧ ¬affected p t f) →
+                Becoming.EvaluativeIndependence.ScopeLt
+                    (Becoming.EvaluativeIndependence.rungAffected rel_return center affected)
+                    Becoming.EvaluativeIndependence.rungUnrestricted ∧
+                  ∀ (p : Pos) (t : ℕ) (f : F),
+                    affected p t f → Becoming.EvaluativeIndependence.rungAffected rel_return center affected p t f) ∧
+            ∀ (m : Becoming.EvaluativeIndependence.ScopeContinuationModel),
+              (m.wideContinuation < m.narrowContinuation ↔ m.feedbackSupport < m.downstreamSupport) ∧
+                (m.wideContinuation = m.narrowContinuation ↔ m.feedbackSupport = m.downstreamSupport) ∧
+                  (m.narrowContinuation < m.wideContinuation ↔ m.downstreamSupport < m.feedbackSupport)) ∧
+  ((∀ {Pos F : Type} (_p : Pos) (_f : F) (T K : ℕ),
+        1 ≤ K →
+          (∀ (w : Pos → ℕ → F → ℕ),
+              Becoming.EvaluativeIndependence.PositiveWeight w →
+                ∃ N, 1 ≤ N ∧ Becoming.EvaluativeIndependence.NonWindowMyopic w T N K) ∧
+            ∃ w,
+              QuantumOperatorLayer.RealPositiveWeight w ∧
+                ∀ (N : ℕ), 1 ≤ N → QuantumOperatorLayer.RealWindowDominated w T N ↑K) ∧
+      (∀ {D : Type} (law : D → Prop) {d : D} (T : ℕ) (K : ℝ),
+          law d →
+            0 < K →
+              ¬∀ (d' : D) (w : ℕ → ℝ),
+                  law d' →
+                    QuantumOperatorLayer.RealPositiveWeight w →
+                      ∃ N, 1 ≤ N ∧ QuantumOperatorLayer.RealNonWindowMyopic w T N K) ∧
+        ((ObservationalFidelity.tvDist
+                  (ObservationalFidelity.pushforward ObservationalFidelity.c2FinProj
+                    (ObservationalFidelity.diracDist ObservationalFidelity.c2FinInPhase))
+                  (ObservationalFidelity.pushforward ObservationalFidelity.c2FinProj
+                    (ObservationalFidelity.diracDist ObservationalFidelity.c2FinAntiPhase)) =
+                0 ∧
+              Becoming.OplaxHistory.FiberViabilitySplit ObservationalFidelity.c2FinProj
+                ObservationalFidelity.c2FinViable) ∧
+            ∀ {V Act : Type} (v₀ : V) (pol : Bool → V → Act) (upd : V → Bool → V)
+              (dynStep : ObservationalFidelity.C2FinState → Act → ObservationalFidelity.C2FinState),
+              (∀ (s₁ s₂ : ObservationalFidelity.C2FinState) (a : Act),
+                  ObservationalFidelity.c2FinProj s₁ = ObservationalFidelity.c2FinProj s₂ →
+                    ObservationalFidelity.c2FinProj (dynStep s₁ a) = ObservationalFidelity.c2FinProj (dynStep s₂ a)) →
+                ∀ (t : ℕ),
+                  (Becoming.EvaluativeIndependence.coupledOrbit
+                          (QuantumOperatorLayer.classicalC2MacroSystem pol upd dynStep)
+                          ObservationalFidelity.c2FinInPhase v₀ t).2 =
+                      (Becoming.EvaluativeIndependence.coupledOrbit
+                          (QuantumOperatorLayer.classicalC2MacroSystem pol upd dynStep)
+                          ObservationalFidelity.c2FinAntiPhase v₀ t).2 ∧
+                    (QuantumOperatorLayer.classicalC2MacroSystem pol upd dynStep).act
+                        (Becoming.EvaluativeIndependence.coupledOrbit
+                            (QuantumOperatorLayer.classicalC2MacroSystem pol upd dynStep)
+                            ObservationalFidelity.c2FinInPhase v₀ t).1
+                        (Becoming.EvaluativeIndependence.coupledOrbit
+                            (QuantumOperatorLayer.classicalC2MacroSystem pol upd dynStep)
+                            ObservationalFidelity.c2FinInPhase v₀ t).2 =
+                      (QuantumOperatorLayer.classicalC2MacroSystem pol upd dynStep).act
+                        (Becoming.EvaluativeIndependence.coupledOrbit
+                            (QuantumOperatorLayer.classicalC2MacroSystem pol upd dynStep)
+                            ObservationalFidelity.c2FinAntiPhase v₀ t).1
+                        (Becoming.EvaluativeIndependence.coupledOrbit
+                            (QuantumOperatorLayer.classicalC2MacroSystem pol upd dynStep)
+                            ObservationalFidelity.c2FinAntiPhase v₀ t).2) ∧
+          (QuantumOperatorLayer.fairLotteryExpected Becoming.EvaluativeIndependence.riskyLottery = 5 ∧
+              QuantumOperatorLayer.fairLotteryExpected Becoming.EvaluativeIndependence.safeLottery = 3 ∧
+                QuantumOperatorLayer.fairLotteryFloor Becoming.EvaluativeIndependence.riskyLottery <
+                    QuantumOperatorLayer.fairLotteryFloor Becoming.EvaluativeIndependence.safeLottery ∧
+                  ∀ (a b : Becoming.EvaluativeIndependence.TwoOutcomeLottery),
+                    QuantumOperatorLayer.fairLotteryExpected b < QuantumOperatorLayer.fairLotteryExpected a ↔
+                      Becoming.EvaluativeIndependence.ExpectedBetter a b) ∧
+            ∀ {D : Type} (law : D → Prop) {d : D},
+              law d →
+                (¬∀ (d' : D)
+                      (pref :
+                        Becoming.EvaluativeIndependence.TwoOutcomeLottery →
+                          Becoming.EvaluativeIndependence.TwoOutcomeLottery → Prop),
+                      law d' →
+                        Becoming.EvaluativeIndependence.StrictOrder pref →
+                          Becoming.EvaluativeIndependence.SwapInvariant pref →
+                            Becoming.EvaluativeIndependence.StochasticDominanceMonotone pref →
+                              pref Becoming.EvaluativeIndependence.riskyLottery
+                                Becoming.EvaluativeIndependence.safeLottery) ∧
+                  ¬∀ (d' : D)
+                      (pref :
+                        Becoming.EvaluativeIndependence.TwoOutcomeLottery →
+                          Becoming.EvaluativeIndependence.TwoOutcomeLottery → Prop),
+                      law d' →
+                        Becoming.EvaluativeIndependence.StrictOrder pref →
+                          Becoming.EvaluativeIndependence.SwapInvariant pref →
+                            Becoming.EvaluativeIndependence.StochasticDominanceMonotone pref →
+                              pref Becoming.EvaluativeIndependence.safeLottery
+                                Becoming.EvaluativeIndependence.riskyLottery) ∧
+    (∀ {V Act : Type} (v₀ : V) (pol : Matrix (Fin 2) (Fin 2) ℂ → V → Act) (upd : V → Matrix (Fin 2) (Fin 2) ℂ → V)
+        (dynStep :
+          QuantumOperatorLayer.DensityState (Fin 2 × Fin 2) → Act → QuantumOperatorLayer.DensityState (Fin 2 × Fin 2)),
+        (∀ (ρ₁ ρ₂ : QuantumOperatorLayer.DensityState (Fin 2 × Fin 2)) (a : Act),
+            QuantumOperatorLayer.partialTraceB ρ₁.mat = QuantumOperatorLayer.partialTraceB ρ₂.mat →
+              QuantumOperatorLayer.partialTraceB (dynStep ρ₁ a).mat =
+                QuantumOperatorLayer.partialTraceB (dynStep ρ₂ a).mat) →
+          ∀ (t : ℕ),
+            (Becoming.EvaluativeIndependence.coupledOrbit
+                    (QuantumOperatorLayer.quantumLocalMarginalSystem pol upd dynStep) QuantumOperatorLayer.bellPhiPlus
+                    v₀ t).2 =
+                (Becoming.EvaluativeIndependence.coupledOrbit
+                    (QuantumOperatorLayer.quantumLocalMarginalSystem pol upd dynStep) QuantumOperatorLayer.bellPhiMinus
+                    v₀ t).2 ∧
+              (QuantumOperatorLayer.quantumLocalMarginalSystem pol upd dynStep).act
+                  (Becoming.EvaluativeIndependence.coupledOrbit
+                      (QuantumOperatorLayer.quantumLocalMarginalSystem pol upd dynStep) QuantumOperatorLayer.bellPhiPlus
+                      v₀ t).1
+                  (Becoming.EvaluativeIndependence.coupledOrbit
+                      (QuantumOperatorLayer.quantumLocalMarginalSystem pol upd dynStep) QuantumOperatorLayer.bellPhiPlus
+                      v₀ t).2 =
+                (QuantumOperatorLayer.quantumLocalMarginalSystem pol upd dynStep).act
+                  (Becoming.EvaluativeIndependence.coupledOrbit
+                      (QuantumOperatorLayer.quantumLocalMarginalSystem pol upd dynStep)
+                      QuantumOperatorLayer.bellPhiMinus v₀ t).1
+                  (Becoming.EvaluativeIndependence.coupledOrbit
+                      (QuantumOperatorLayer.quantumLocalMarginalSystem pol upd dynStep)
+                      QuantumOperatorLayer.bellPhiMinus v₀ t).2) ∧
+      (∀ {V : Type} (v₀ : V) (pol : Matrix (Fin 2) (Fin 2) ℂ → V → Bool) (upd : V → Matrix (Fin 2) (Fin 2) ℂ → V)
+          (dynStep :
+            QuantumOperatorLayer.DensityState (Fin 2 × Fin 2) →
+              Bool → QuantumOperatorLayer.DensityState (Fin 2 × Fin 2)),
+          (∀ (ρ₁ ρ₂ : QuantumOperatorLayer.DensityState (Fin 2 × Fin 2)) (a : Bool),
+              QuantumOperatorLayer.partialTraceB ρ₁.mat = QuantumOperatorLayer.partialTraceB ρ₂.mat →
+                QuantumOperatorLayer.partialTraceB (dynStep ρ₁ a).mat =
+                  QuantumOperatorLayer.partialTraceB (dynStep ρ₂ a).mat) →
+            ∀ (t : ℕ),
+              ¬((QuantumOperatorLayer.quantumLocalMarginalSystem pol upd dynStep).act
+                        (Becoming.EvaluativeIndependence.coupledOrbit
+                            (QuantumOperatorLayer.quantumLocalMarginalSystem pol upd dynStep)
+                            QuantumOperatorLayer.bellPhiPlus v₀ t).1
+                        (Becoming.EvaluativeIndependence.coupledOrbit
+                            (QuantumOperatorLayer.quantumLocalMarginalSystem pol upd dynStep)
+                            QuantumOperatorLayer.bellPhiPlus v₀ t).2 =
+                      true ∧
+                    (QuantumOperatorLayer.quantumLocalMarginalSystem pol upd dynStep).act
+                        (Becoming.EvaluativeIndependence.coupledOrbit
+                            (QuantumOperatorLayer.quantumLocalMarginalSystem pol upd dynStep)
+                            QuantumOperatorLayer.bellPhiMinus v₀ t).1
+                        (Becoming.EvaluativeIndependence.coupledOrbit
+                            (QuantumOperatorLayer.quantumLocalMarginalSystem pol upd dynStep)
+                            QuantumOperatorLayer.bellPhiMinus v₀ t).2 =
+                      false ∨
+                  (QuantumOperatorLayer.quantumLocalMarginalSystem pol upd dynStep).act
+                        (Becoming.EvaluativeIndependence.coupledOrbit
+                            (QuantumOperatorLayer.quantumLocalMarginalSystem pol upd dynStep)
+                            QuantumOperatorLayer.bellPhiPlus v₀ t).1
+                        (Becoming.EvaluativeIndependence.coupledOrbit
+                            (QuantumOperatorLayer.quantumLocalMarginalSystem pol upd dynStep)
+                            QuantumOperatorLayer.bellPhiPlus v₀ t).2 =
+                      false ∧
+                    (QuantumOperatorLayer.quantumLocalMarginalSystem pol upd dynStep).act
+                        (Becoming.EvaluativeIndependence.coupledOrbit
+                            (QuantumOperatorLayer.quantumLocalMarginalSystem pol upd dynStep)
+                            QuantumOperatorLayer.bellPhiMinus v₀ t).1
+                        (Becoming.EvaluativeIndependence.coupledOrbit
+                            (QuantumOperatorLayer.quantumLocalMarginalSystem pol upd dynStep)
+                            QuantumOperatorLayer.bellPhiMinus v₀ t).2 =
+                      true)) ∧
+        QuantumOperatorLayer.traceDist QuantumOperatorLayer.bellPhiPlus QuantumOperatorLayer.bellPhiMinus = 1 ∧
+          (QuantumOperatorLayer.bellPhiPlus.mat * QuantumOperatorLayer.bellPhiMinus.mat).trace = 0 ∧
+            (∀ (law : QuantumOperatorLayer.DensityState (Fin 2) → Prop)
+                {ρ₀ : QuantumOperatorLayer.DensityState (Fin 2)},
+                law ρ₀ →
+                  ((¬∀ (ρ : QuantumOperatorLayer.DensityState (Fin 2)),
+                          law ρ →
+                            ∃ G,
+                              (∀ (ab : Bool × Bool), QuantumOperatorLayer.IsPosSemidef (G ab)) ∧
+                                G (true, true) + G (true, false) = QuantumOperatorLayer.projZ0 ∧
+                                  G (false, true) + G (false, false) = QuantumOperatorLayer.projZ1 ∧
+                                    G (true, true) + G (false, true) = QuantumOperatorLayer.projXPlus ∧
+                                      G (true, false) + G (false, false) = QuantumOperatorLayer.projXMinus) ∧
+                      (QuantumOperatorLayer.pauliX * QuantumOperatorLayer.plusState.mat).trace = 1 ∧
+                        (QuantumOperatorLayer.pauliX *
+                              (QuantumOperatorLayer.ludersChannel QuantumOperatorLayer.pauliZProj
+                                    QuantumOperatorLayer.pauliZProj_isOrthoProjFamily).apply
+                                QuantumOperatorLayer.plusState.mat).trace =
+                          0) ∧
+                    (∀ {V O₁ O₂ : Type} [inst : Fintype V] [inst_1 : DecidableEq V] [inst_2 : Fintype O₁]
+                        [inst_3 : DecidableEq O₁] [inst_4 : Fintype O₂] [inst_5 : DecidableEq O₂] (q₁ : V → O₁)
+                        (q₂ : V → O₂) (μ : ObservationalFidelity.FinDist V),
+                        (∀ (o₁ : O₁) (o₂ : O₂),
+                            QuantumOperatorLayer.classicalProj q₁ o₁ * QuantumOperatorLayer.classicalProj q₂ o₂ =
+                              QuantumOperatorLayer.classicalProj q₂ o₂ * QuantumOperatorLayer.classicalProj q₁ o₁) ∧
+                          QuantumOperatorLayer.commutingJointDist (QuantumOperatorLayer.classicalProj q₁) ⋯
+                                (QuantumOperatorLayer.classicalProj q₂) ⋯ ⋯ (QuantumOperatorLayer.diagDensity μ) =
+                              ObservationalFidelity.pushforward (fun v => (q₁ v, q₂ v)) μ ∧
+                            (QuantumOperatorLayer.ludersChannel (QuantumOperatorLayer.classicalProj q₁) ⋯).apply
+                                (QuantumOperatorLayer.diagDensity μ).mat =
+                              (QuantumOperatorLayer.diagDensity μ).mat) ∧
+                      (∀ (Target : (Bool → QuantumOperatorLayer.DensityState (Fin 2) → Prop) → Prop),
+                          (∀ (ρ : QuantumOperatorLayer.DensityState (Fin 2))
+                              (qsig : Bool → QuantumOperatorLayer.DensityState (Fin 2) → Prop), law ρ → Target qsig) ↔
+                            ∀ (qsig : Bool → QuantumOperatorLayer.DensityState (Fin 2) → Prop), Target qsig) ∧
+                        ¬∀ (ρ : QuantumOperatorLayer.DensityState (Fin 2))
+                            (qsig : Bool → QuantumOperatorLayer.DensityState (Fin 2) → Prop),
+                            law ρ → ∀ (c : Bool) (ρ' : QuantumOperatorLayer.DensityState (Fin 2)), qsig c ρ') ∧
+              ¬QuantumOperatorLayer.IsSeparable QuantumOperatorLayer.bellPhiPlus

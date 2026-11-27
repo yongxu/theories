@@ -771,7 +771,7 @@
     "theories/becoming/results/atlas/terrain.svg": "c6716692b1bd169ddd8b7db90473646df79f3f546ff3463e7e122898fdf26b21",
     "theories/becoming/results/completion/COMPLETION.md": "b0ff004cae8fd903cd3fbb6bd9ce1b80a3e5445e02a40242610ded3a285dedac",
     "theories/becoming/results/data/atlas.json": "4b5e2f0fcb1a97f5ae02ec336590f86d8e858366ba6278ec5c55f4b1a0fdae7a",
-    "theories/becoming/results/data/lean-index.json": "61debbc37fdaa1b6a5a2540eadbc816e3d90cf383b45c6801d8f9a1d068ca1fc",
+    "theories/becoming/results/data/lean-index.json": "af990fc604641a0eb85212dae1421f12dc6b9677eb8a3565f5b7260ec8dc6bcb",
     "theories/becoming/results/data/source-index.json": "860b61cf4074b4d8082a9405d288dbf71ecb35664d1ab1f013c374cb2bb45ea8",
     "theories/becoming/results/data/theory-graph.json": "002edaa66457c455c0f912155776a5e78535f041fffeacf9ae2154787a29db24",
     "theories/becoming/results/lean-declarations/abstraction.md": "ba340581b509801e9301d53c97d5e60bf167b138e558da4a411e45a95600ae00",
@@ -1432,7 +1432,7 @@
     "theories/becoming/results/records/endogenous-turning-and-clearing-margin.md": "e96f90203876b69f313feb3e333df03d548a622d1fb2e14c4a0c1b9c4885d8ff",
     "theories/becoming/results/records/unified-drawdown-overdraw-and-aliasing.md": "3efb9846b5b029c76a4b128362f91b1afe57bc3fa5f7f12773c525c2d3bd92cc",
     "theories/becoming/results/records/master-alignment-spine-and-sharpness.md": "d30807f2671f76b89c880303b4f48a750c4d7f68616486c5221c859ed226699a",
-    "theories/becoming/results/lean-declarations/becoming-periphery.md": "0c78bf011c070ad20fcb689bf347801ee88750cce514aa2e1c840159863be8d8",
+    "theories/becoming/results/lean-declarations/becoming-periphery.md": "0382b3d36c786e83822b033b84a06d7af81e7f00a7b925b99a7e3c48df95151e",
     "theories/becoming/results/records/interventional-causal-abstraction-and-goodhart.md": "38c27d37c178caba7f42f57ba4eaca70dbf2966bd212992eed0f9e5320c21549",
     "theories/becoming/results/records/polynomial-dynamic-interfaces-and-coupled-laxity.md": "bfb19745449b9d3edcd624622195782fefa87637562c6cd3400b2e0eb70bfbbd",
     "theories/becoming/results/records/active-inquiry-deadline-cascade-and-blankets.md": "fda2325ffd6396d1448262a74b07f2e534de0396af9af8e03a6bafa7b0c602c9",
@@ -1466,6 +1466,6 @@
     "theories/becoming/results/records/endogenous-headroom-minimax-dp.md": "578b0b92ee9f7bea5efb1eaf2666541ab781dd287d9bb27000f605cc5ef5cf94",
     "theories/becoming/results/records/pulse-site-cap-discovery.md": "ca7c159f2770ec0fd10b412669e3623c06eac75ddbdcd689042dbe02e6604fb0",
     "theories/becoming/results/records/seam-loop-switchover-bridge.md": "124110bda83253a9ff00ae74cafac867e322eea952aa096fff5bf86e001f097c",
-    "theories/becoming/results/records/evaluative-independence-universal.md": "be21c18f9da4364fc9edf9fddfe2ade9fdc2ab2530102eec281e2a60c596d6d5"
+    "theories/becoming/results/records/evaluative-independence-universal.md": "beded69b69b382f7e86369b5ccaca467d6e51d2de8ead2efd1f63fbc8363ef1c"
   }
 }

@@ -22,8 +22,8 @@
 <a id="conditions--条件"></a>
 ## Conditions
 
-- Becoming.EvaluativeIndependence and Becoming.EvaluativeBridge are L1 modules in pure Lean Init + Becoming.Prelude with 0 axioms and 0 sorry; QuantumOperatorLayer.EvaluativeFirewallBridge (L2/L3) uses standard Mathlib axioms [Classical.choice, Quot.sound, propext].
-- Obs-invariance assumes agreement of obs and step along R from R-related initial states (hInit : R s₁ s₂), equal policy and update, and common v₀; cumulative continuation advantage compares stationary per-step scores when feedbackSupport > downstreamSupport; strict intermediate rung separation assumes an unreached formation requiring no drawn condition.
+- Becoming.EvaluativeIndependence is pure Lean Init + Becoming.Prelude (0 axioms, 0 sorry); Becoming.EvaluativeBridge is pure Lean Init within the Becoming core (0 axioms, 0 sorry, no Mathlib); QuantumOperatorLayer.EvaluativeFirewallBridge (L2/L3) uses standard Mathlib axioms [Classical.choice, Quot.sound, propext].
+- Obs-invariance assumes agreement of obs and step along R from R-related initial states (hInit : R s₁ s₂), equal policy and update, and common v₀ (so Bell action impossibility assumes hStep); cumulative continuation advantage compares stationary per-step scores when feedbackSupport > downstreamSupport; strict intermediate rung separation assumes an unreached formation requiring no drawn condition.
 
 <a id="does-not-show--未表明"></a>
 ## Does not show
@@ -37,7 +37,7 @@
 <a id="evidence--证据"></a>
 ## Evidence
 
-Tier A Becoming: 0 nonempty authored axioms (receipt 20261127T164001.970702Z, prelude: true; lake build Becoming 454 jobs). Tier B QOL: standard Mathlib axioms only (receipt 20261127T164520.545844Z, 19/19 periphery fresh). Tamper suite: 17/17 passing under python3 -B -O -m unittest (QOL #print axioms check, sorryAx + discriminating char-literal + camelCase stem scans, same-file/same-block localized QOL type mismatches, obs-only collapse, holds removal, and constant-1 control + geometric countermodel tamper). AI-written, machine-checked.
+Tier A Becoming: 0 nonempty authored axioms (receipt 20261127T164001.970702Z, prelude: true; lake build Becoming 454 jobs). Tier B QOL: standard Mathlib axioms only (receipt 20261127T180314.149457Z, 19/19 periphery fresh). Tamper suite: 18/18 passing under python3 -B -O -m unittest (full Lean env.constants.map₂ QOL axiom audit + protected-theorem native_decide tamper, sorryAx + char-literal + camelCase scans, exact-path coded localized QOL type mismatches, obs-only collapse, holds removal, and constant-1 control). AI-written, machine-checked.
 
 Canonical source: [EvaluativeIndependence.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean)
 
@@ -71,14 +71,14 @@ Generalizes Hume's is-ought separation across free evaluative parameters, Nat vs
 | proof | [EvaluativeFirewallBridge.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/EvaluativeFirewallBridge.lean) | `QuantumOperatorLayer.real_geometric_positive_yet_arbitrarily_myopic`, `QuantumOperatorLayer.real_myopia_not_entails`, `QuantumOperatorLayer.nat_vs_real_weight_myopia_separation`, `QuantumOperatorLayer.fairLotteryExpected_lt_iff_expectedBetter`, `QuantumOperatorLayer.real_stochastic_expected_vs_floor_reversal`, `QuantumOperatorLayer.classical_zero_tv_coupled_value_blind`, `QuantumOperatorLayer.quantum_local_marginal_coupled_value_blind`, `QuantumOperatorLayer.quantum_local_marginal_cannot_split_bell_action`, `QuantumOperatorLayer.quantum_incompatible_povm_and_evaluative_firewall`, `QuantumOperatorLayer.three_layer_evaluative_independence_synthesis` |
 | provenance | [test_evaluative_independence_tampers.py](../../../../experiments/hard-unknowns/test_evaluative_independence_tampers.py) | — |
 | receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T164001.970702Z/verification.json) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/quantum-operator-layer-checks/20261127T164520.545844Z/verification.json) | — |
+| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/quantum-operator-layer-checks/20261127T180314.149457Z/verification.json) | — |
 
 Aliases: `Becoming.EvaluativeIndependence.Independent`, `Becoming.EvaluativeIndependence.Independent.entails_iff_universal`, `Becoming.EvaluativeIndependence.TwoOutcomePair`, `Becoming.EvaluativeIndependence.CoupledValueSystem`, `Becoming.EvaluativeIndependence.ScopeLe`, `Becoming.EvaluativeBridge.webDrawnDependence_detects_lost_admission`, `Becoming.EvaluativeBridge.evaluative_independence_spine_synthesis`, `QuantumOperatorLayer.three_layer_evaluative_independence_synthesis`
 
 <a id="history--沿革"></a>
 ### History
 
-- 27 November 2026: finalized Becoming.EvaluativeIndependence (L1, 0 axioms), Becoming.EvaluativeBridge (L1, 0 axioms), and QuantumOperatorLayer.EvaluativeFirewallBridge (L2/L3, standard Mathlib axioms): obs-factored CoupledValueSystem.policy with separated universe levels, nonempty-window matched-(T, K >= 1) Nat vs real geometric weight contrast, unified TwoOutcomePair, pairwise Specker sections + LocallyValidFamily firewall, parameter-free webDrawnDependence with 3-premise Rung 5 non-vacuity on ClearingWithBystander, commuting classical vs non-commuting Pauli contrast, and 17/17 -O tamper + QOL #print axioms checks. AI-written.
+- 27 November 2026: finalized Becoming.EvaluativeIndependence (L1, 0 axioms), Becoming.EvaluativeBridge (L1, 0 axioms), and QuantumOperatorLayer.EvaluativeFirewallBridge (L2/L3, standard Mathlib axioms): obs-factored CoupledValueSystem.policy with separated universe levels, nonempty-window matched-(T, K >= 1) Nat vs real geometric weight contrast, unified TwoOutcomePair, pairwise Specker sections + LocallyValidFamily firewall, parameter-free webDrawnDependence with 3-premise Rung 5 non-vacuity on ClearingWithBystander, symmetric Bell action impossibility under hStep + commuting vs non-commuting Pauli contrast, and 18/18 -O tamper + full Lean env.constants.map₂ axiom checks. AI-written.
 
 </details>
 

@@ -33,9 +33,10 @@ Layer 2 (`ObservationalFidelity` and `ℝ`-valued discounting/risk rules), and L
      `c2FinAntiPhase`.
 3. **Quantum Local-Marginal Coupled Blindness (`quantum_local_marginal_coupled_value_blind`):**
    - Instantiates `CoupledValueSystem` (structurally factored through `obs ρ := partialTraceB ρ.mat`)
-     on `DensityState (Fin 2 × Fin 2)`, proving trajectory blindness and
-     `quantum_local_marginal_cannot_split_bell_action` despite `traceDist bellPhiPlus bellPhiMinus = 1`
-     and `(bellPhiPlus.mat * bellPhiMinus.mat).trace = 0`.
+     on `DensityState (Fin 2 × Fin 2)`. Under `hStep` (`dynStep` preserving `partialTraceB` equality
+     under common actions), proves trajectory blindness and `quantum_local_marginal_cannot_split_bell_action`
+     (neither opposite boolean split `(true, false)` nor `(false, true)` occurs at any step `t`)
+     despite `traceDist bellPhiPlus bellPhiMinus = 1` and `(bellPhiPlus.mat * bellPhiMinus.mat).trace = 0`.
 4. **Quantum Incompatible-POVM vs. Commuting Classical Contrast & Qubit Firewall (`quantum_incompatible_povm_and_evaluative_firewall`):**
    - For ANY qubit law `law : DensityState (Fin 2) → Prop` satisfied at some state `ρ₀` (`holds : law ρ₀`):
      1) **What breaks under non-commutation:** unrestricted Pauli `(Z, X)` admit no joint PSD POVM
@@ -425,8 +426,9 @@ theorem quantum_local_marginal_stationary_coupled_value_blind {V Act : Type}
   exact ⟨fun t => ⟨(h.1 t).2.1, (h.1 t).2.2⟩, h.2.1, h.2.2⟩
 
 /-- **Quantum Local-Marginal Opposite-Action Impossibility (`L3`):**
-    No subsystem-`A` local coupled system can emit opposite boolean protection actions on
-    `bellPhiPlus` vs. `bellPhiMinus` at any step `t : Nat`. -/
+    No subsystem-`A` local coupled system whose dynamics `dynStep` preserves `partialTraceB` equality
+    under common actions (`hStep`) can emit opposite boolean protection actions—either
+    `(true, false)` or `(false, true)`—on `bellPhiPlus` vs. `bellPhiMinus` at any step `t : Nat`. -/
 theorem quantum_local_marginal_cannot_split_bell_action {V : Type}
     (v₀ : V)
     (pol : Matrix (Fin 2) (Fin 2) ℂ → V → Bool)
@@ -434,7 +436,7 @@ theorem quantum_local_marginal_cannot_split_bell_action {V : Type}
     (dynStep : DensityState (Fin 2 × Fin 2) → Bool → DensityState (Fin 2 × Fin 2))
     (hStep : ∀ ρ₁ ρ₂ a, partialTraceB ρ₁.mat = partialTraceB ρ₂.mat →
       partialTraceB (dynStep ρ₁ a).mat = partialTraceB (dynStep ρ₂ a).mat) (t : Nat) :
-    ¬ ((quantumLocalMarginalSystem pol upd dynStep).act
+    ¬ (((quantumLocalMarginalSystem pol upd dynStep).act
           (Becoming.EvaluativeIndependence.coupledOrbit
             (quantumLocalMarginalSystem pol upd dynStep) bellPhiPlus v₀ t).1
           (Becoming.EvaluativeIndependence.coupledOrbit
@@ -443,11 +445,21 @@ theorem quantum_local_marginal_cannot_split_bell_action {V : Type}
           (Becoming.EvaluativeIndependence.coupledOrbit
             (quantumLocalMarginalSystem pol upd dynStep) bellPhiMinus v₀ t).1
           (Becoming.EvaluativeIndependence.coupledOrbit
-            (quantumLocalMarginalSystem pol upd dynStep) bellPhiMinus v₀ t).2 = false) := by
-  intro ⟨hPlus, hMinus⟩
+            (quantumLocalMarginalSystem pol upd dynStep) bellPhiMinus v₀ t).2 = false) ∨
+      ((quantumLocalMarginalSystem pol upd dynStep).act
+          (Becoming.EvaluativeIndependence.coupledOrbit
+            (quantumLocalMarginalSystem pol upd dynStep) bellPhiPlus v₀ t).1
+          (Becoming.EvaluativeIndependence.coupledOrbit
+            (quantumLocalMarginalSystem pol upd dynStep) bellPhiPlus v₀ t).2 = false ∧
+       (quantumLocalMarginalSystem pol upd dynStep).act
+          (Becoming.EvaluativeIndependence.coupledOrbit
+            (quantumLocalMarginalSystem pol upd dynStep) bellPhiMinus v₀ t).1
+          (Becoming.EvaluativeIndependence.coupledOrbit
+            (quantumLocalMarginalSystem pol upd dynStep) bellPhiMinus v₀ t).2 = true)) := by
+  intro hSplit
   have hSame := ((quantum_local_marginal_coupled_value_blind v₀ pol upd dynStep hStep).1 t).2.2
-  rw [hPlus, hMinus] at hSame
-  exact Bool.noConfusion hSame
+  rcases hSplit with ⟨hPlus, hMinus⟩ | ⟨hPlus, hMinus⟩ <;> rw [hPlus, hMinus] at hSame <;>
+    exact Bool.noConfusion hSame
 
 /-- **Commuting vs. Non-Commuting Measurement Contrast & Qubit Parameter-Independence Firewall (`L3`):**
     Unites what changes under operator non-commutation with what stays invariant for any satisfiable
@@ -520,7 +532,8 @@ theorem quantum_incompatible_povm_and_evaluative_firewall
          `SwapInvariant` risk non-entailment directions from `real_stochastic_expected_vs_floor_reversal`.
     - **Layer 3 (`L3`):**
       1) value- and action-trajectory conclusions of `quantum_local_marginal_coupled_value_blind` +
-         `quantum_local_marginal_cannot_split_bell_action` despite `traceDist = 1` and orthogonality,
+         symmetric `quantum_local_marginal_cannot_split_bell_action` (both under marginal-preserving
+         dynamics `hStep`) despite `traceDist = 1` and orthogonality,
       2) `quantum_incompatible_povm_and_evaluative_firewall` (non-commuting Pauli no-joint-POVM +
          Lüders disturbance, commuting classical joint-Born / non-disturbance, qubit `Independent`
          biconditional, and unrestricted continuation unentailed), and
@@ -687,7 +700,7 @@ theorem three_layer_evaluative_independence_synthesis :
         (∀ ρ₁ ρ₂ a, partialTraceB ρ₁.mat = partialTraceB ρ₂.mat →
           partialTraceB (dynStep ρ₁ a).mat = partialTraceB (dynStep ρ₂ a).mat) →
         ∀ t : Nat,
-          ¬ ((quantumLocalMarginalSystem pol upd dynStep).act
+          ¬ (((quantumLocalMarginalSystem pol upd dynStep).act
                 (Becoming.EvaluativeIndependence.coupledOrbit
                   (quantumLocalMarginalSystem pol upd dynStep) bellPhiPlus v₀ t).1
                 (Becoming.EvaluativeIndependence.coupledOrbit
@@ -696,7 +709,17 @@ theorem three_layer_evaluative_independence_synthesis :
                 (Becoming.EvaluativeIndependence.coupledOrbit
                   (quantumLocalMarginalSystem pol upd dynStep) bellPhiMinus v₀ t).1
                 (Becoming.EvaluativeIndependence.coupledOrbit
-                  (quantumLocalMarginalSystem pol upd dynStep) bellPhiMinus v₀ t).2 = false)) ∧
+                  (quantumLocalMarginalSystem pol upd dynStep) bellPhiMinus v₀ t).2 = false) ∨
+            ((quantumLocalMarginalSystem pol upd dynStep).act
+                (Becoming.EvaluativeIndependence.coupledOrbit
+                  (quantumLocalMarginalSystem pol upd dynStep) bellPhiPlus v₀ t).1
+                (Becoming.EvaluativeIndependence.coupledOrbit
+                  (quantumLocalMarginalSystem pol upd dynStep) bellPhiPlus v₀ t).2 = false ∧
+             (quantumLocalMarginalSystem pol upd dynStep).act
+                (Becoming.EvaluativeIndependence.coupledOrbit
+                  (quantumLocalMarginalSystem pol upd dynStep) bellPhiMinus v₀ t).1
+                (Becoming.EvaluativeIndependence.coupledOrbit
+                  (quantumLocalMarginalSystem pol upd dynStep) bellPhiMinus v₀ t).2 = true))) ∧
       traceDist bellPhiPlus bellPhiMinus = 1 ∧
       (bellPhiPlus.mat * bellPhiMinus.mat).trace = 0 ∧
       (∀ (law : DensityState (Fin 2) → Prop) {ρ₀ : DensityState (Fin 2)}, law ρ₀ →
