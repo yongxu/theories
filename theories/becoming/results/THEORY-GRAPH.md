@@ -4,7 +4,7 @@
 
 [Home](../../../README.md) · [中文](../../../README.zh.md) · **Read** · [One page](../ONE-PAGE.md) · [The theory](../THE-THEORY-OF-BECOMING.md) · [Chapters](../chapters/README.md) · [Uses](../USES.md) · **Check** · [Tests](../../../TESTS.md) · [Results](../../../RESULTS.md) · [Proofs](../../../MAP.md#check-the-proofs-yourself) · [Open questions](../../../OPEN-QUESTIONS.md) · [Reviewers](../review/README.md) · **See** · [Atlas](atlas/ATLAS.md) · [Graph](THEORY-GRAPH.md) · [Connections](atlas/CROSSWALK.md) · [How it grew](../../LINEAGE.md) · [Glossary](../../../GLOSSARY.md) · [Where everything is](../../../MAP.md)
 
-[中文（各章一览）](THEORY-GRAPH.zh.md) · 87–113 minutes to read in full; the terrain and the chapters at a glance, what the chapters' picture shows and the edge kinds, with their tables, in 36–47 minutes.
+[中文（各章一览）](THEORY-GRAPH.zh.md) · 87–113 minutes to read in full; the terrain and the chapters at a glance, what the chapters' picture shows and the edge kinds, with their tables, in 36–46 minutes.
 
 One graph of the theory: the grammar's concepts, the results, the Lean modules, the corpus texts, the chapter sections that state results and the review dossiers, with the edges between them ([data](data/theory-graph.json); regions curated in [regions.json](data/regions.json)). 3396 nodes, 7754 edges. An edge records a dependence, a citation or a registered reading, not an agreement in meaning.
 
@@ -18,7 +18,7 @@ Two pictures, the dynamics first: [the terrain](atlas/TERRAIN.md) shows the dyna
 
 ## The chapters at a glance
 
-**How to read it.** Each circle is a chapter, sized by its results, on a ring around the grammar at the centre; a spoke's width gives the share, and the count beside its chapter the number, of the chapter's core modules that state their theorems on the grammar. A solid curve from one chapter to another counts the uses of the other's results recorded as formal-reuse, the kind [RESULT-WORKFLOW](../../../_process/RESULT-WORKFLOW.md) keeps for verified inferences, here assigned by the AI-written records with no check against the Lean; dashed and dotted curves between chapters are other dependences, and a darker curve is an earlier chapter's results using a later one's, the chapters being numbered for reading. About a tenth of the 117 central declarations are read as cases of grammar theorems or of a root form: 11 [derived](../../../GLOSSARY.md#derived), cases of grammar theorems, and 1, a root form at one step, under a stated hypothesis; the rest are counting theorems, below the grammar (6), or stand at a [named distance](../../../GLOSSARY.md#named-distance), each with its reason named (99). Of the 650 uses between chapters, 354 go into the root and the map, and 275 run backward. Under the places, a strip gives the five shared laws: the central rows resting on each and, hatched, those whose compiled type or value reaches the grammar ([their table](#the-five-shared-laws)). The three boxes are what ranking results take as hypotheses, each where its theorem takes it, drawn as hypotheses and not as premises of the ethics: the continuation condition held de se, which says whose losses count and ranks nothing; self-concern, a property of an order over courses; and C (`Comparison`), a requirement on an order. No law in the account evaluates: there is no should beyond becoming and no good and evil set over it; right and wrong form within it, in people and AI, and its ethics emerges from continuation, from a life going on through what sustains it ([07 §4](../chapters/07-SIGNIFICANCE.md#scope-and-order) says how, how far that has been seen, and what is open); what is offered, for life, 生生, AI within it, is counting the losses that never come back to whoever causes them, with a way of seeing what each course draws on, what it opens and closes, and who bears it ([T8](../chapters/07-SIGNIFICANCE.md#t8)). The badges T1 to T8 are the theses at the chapters that state them, coloured by how their frozen tests came out, each in its row's words in the table below.
+**How to read it.** Each circle is a chapter, sized by its results, on a ring around the grammar at the centre; a spoke's width gives the share, and the count beside its chapter the number, of the chapter's core modules that state their theorems on the grammar. A solid curve from one chapter to another counts the uses of the other's results recorded as formal-reuse, the kind [RESULT-WORKFLOW](../../../_process/RESULT-WORKFLOW.md) keeps for verified inferences, here assigned by the AI-written records with no check against the Lean; dashed and dotted curves between chapters are other dependences, and a darker curve is an earlier chapter's results using a later one's, the chapters being numbered for reading. About a tenth of the 117 central declarations are read as cases of grammar theorems or of a root form: 11 [derived](../../../GLOSSARY.md#derived), cases of grammar theorems, and 1, a root form at one step, under a stated hypothesis; the rest are counting theorems, below the grammar (6), or stand at a [named distance](../../../GLOSSARY.md#named-distance), each with its reason named (99). Of the 651 uses between chapters, 354 go into the root and the map, and 276 run backward. Under the places, a strip gives the five shared laws: the central rows resting on each and, hatched, those whose compiled type or value reaches the grammar ([their table](#the-five-shared-laws)). The three boxes are what ranking results take as hypotheses, each where its theorem takes it, drawn as hypotheses and not as premises of the ethics: the continuation condition held de se, which says whose losses count and ranks nothing; self-concern, a property of an order over courses; and C (`Comparison`), a requirement on an order. No law in the account evaluates: there is no should beyond becoming and no good and evil set over it; right and wrong form within it, in people and AI, and its ethics emerges from continuation, from a life going on through what sustains it ([07 §4](../chapters/07-SIGNIFICANCE.md#scope-and-order) says how, how far that has been seen, and what is open); what is offered, for life, 生生, AI within it, is counting the losses that never come back to whoever causes them, with a way of seeing what each course draws on, what it opens and closes, and who bears it ([T8](../chapters/07-SIGNIFICANCE.md#t8)). The badges T1 to T8 are the theses at the chapters that state them, coloured by how their frozen tests came out, each in its row's words in the table below.
 
 ![The eight chapters and their recorded uses of one another: circles sized by their results, solid curves counting formal-reuse uses between chapters' results and dashed and dotted ones other dependences, the five shared laws under the places, the continuation condition, self-concern and C coming into chapter 7 as hypotheses, and T1 to T8 at their homes coloured by test outcome](spine.svg)
 
@@ -95,20 +95,19 @@ A region's results are the records whose home section is in its chapter, so the 
 |---|---:|---:|---:|---:|
 | The root: relation, condition, class, continuation, core | 31 | 86 | 74 | 0 |
 | The map: generation, keeping, degeneration, orders, capture and the lock | 5 | 129 | 107 | 0 |
-| Knowing and testing | 0 | 130 | 100 | 0 |
+| Knowing and testing | 0 | 131 | 100 | 0 |
 | Life and evolution | 0 | 46 | 24 | 0 |
 | Collectives and selection | 0 | 75 | 29 | 0 |
 | The classical texts | 5 | 16 | 10 | 1724 |
 | Significance and alignment | 0 | 107 | 75 | 0 |
 | Method and the formal core | 0 | 21 | 29 | 0 |
 | To retire | 0 | 7 | 0 | 0 |
-| Not yet assigned | 0 | 1 | 0 | 0 |
 
 <a id="the-spine-what-it-shows-and-does-not-show"></a>
 
 ## What the picture shows and does not show
 
-**What it shows.** Each circle is a chapter's region, its area proportional to the results the region holds; the centre is the grammar (41 concepts). A solid curve from one chapter to another counts uses of the second's results by the first's under `formal-reuse`, which [RESULT-WORKFLOW](../../../_process/RESULT-WORKFLOW.md) keeps for "a verified inference using the cited result": the records, made with AI ("Made with AI, proofs included", [the one page](../ONE-PAGE.md)), assign the kind, the registry checks that an interface has its fields and cites a file among the record's hashed references (on 891 of all 1,500 such edges; each cites a Lean file), and nothing checks that the Lean there uses the cited result. Darker curves are an earlier chapter's results using a later one's: 8 of the 19 pairs drawn, the largest the root to the map with 60. Dashed curves between chapters are `interpretive`, kept for "an argument dependency", and dotted ones `application`; `related`, which RESULT-WORKFLOW keeps for analogy, is not drawn (1,514 edges). Not drawn as formal-reuse curves: 23 pairs with fewer than 10 formal-reuse uses (120 uses), 2 of them drawn as a dotted application curve; not drawn as dashed curves: 15 interpretive pairs with fewer than 3 (18 edges); and the counts of curves under 15 uses are not written. The list under "Edge kinds between chapters" has every pair with an edge. Beside a circle, "within" counts formal-reuse between results of the same chapter; interpretive edges within a chapter are on the diagonal of the interpretive table. A spoke's width, and the "k of m modules on the grammar" beside its chapter, count the region's core modules that state their theorems on the grammar, as the region lists below say. Results in To retire, Not yet assigned (38 edges touch them) are in that list only. The continuation condition, self-concern and C come into chapter 7 as hypotheses where a ranking result takes them: "a proof claim states the hypotheses its theorem takes: where a result ranks courses, the continuation condition, self-concern or `Comparison` (C), as its theorem takes them" ([07](../chapters/07-SIGNIFICANCE.md)). T1 to T8 stand at their homes, coloured by test outcome; their words, chosen from their rows in [08 §9](../chapters/08-METHOD.md#theses), saying first how far each has been seen, are in the theses table above.
+**What it shows.** Each circle is a chapter's region, its area proportional to the results the region holds; the centre is the grammar (41 concepts). A solid curve from one chapter to another counts uses of the second's results by the first's under `formal-reuse`, which [RESULT-WORKFLOW](../../../_process/RESULT-WORKFLOW.md) keeps for "a verified inference using the cited result": the records, made with AI ("Made with AI, proofs included", [the one page](../ONE-PAGE.md)), assign the kind, the registry checks that an interface has its fields and cites a file among the record's hashed references (on 891 of all 1,500 such edges; each cites a Lean file), and nothing checks that the Lean there uses the cited result. Darker curves are an earlier chapter's results using a later one's: 8 of the 19 pairs drawn, the largest the root to the map with 60. Dashed curves between chapters are `interpretive`, kept for "an argument dependency", and dotted ones `application`; `related`, which RESULT-WORKFLOW keeps for analogy, is not drawn (1,514 edges). Not drawn as formal-reuse curves: 23 pairs with fewer than 10 formal-reuse uses (120 uses), 2 of them drawn as a dotted application curve; not drawn as dashed curves: 15 interpretive pairs with fewer than 3 (18 edges); and the counts of curves under 15 uses are not written. The list under "Edge kinds between chapters" has every pair with an edge. Beside a circle, "within" counts formal-reuse between results of the same chapter; interpretive edges within a chapter are on the diagonal of the interpretive table. A spoke's width, and the "k of m modules on the grammar" beside its chapter, count the region's core modules that state their theorems on the grammar, as the region lists below say. Results in To retire (33 edges touch them) are in that list only. The continuation condition, self-concern and C come into chapter 7 as hypotheses where a ranking result takes them: "a proof claim states the hypotheses its theorem takes: where a result ranks courses, the continuation condition, self-concern or `Comparison` (C), as its theorem takes them" ([07](../chapters/07-SIGNIFICANCE.md)). T1 to T8 stand at their homes, coloured by test outcome; their words, chosen from their rows in [08 §9](../chapters/08-METHOD.md#theses), saying first how far each has been seen, are in the theses table above.
 
 **What it does not show.** An edge records a dependence, a citation or a registered reading, not an agreement in meaning, as this page begins. Nor does a curve say how far a chapter's results reach the grammar, which 08 §7 counts two ways. "Each of the 117 distinct central declarations is placed once against the edge of one root. Eleven are derived, each a case of grammar theorems, through bridges checked in Lean as equivalences and support the review reads where a row has them"; "One, `GroupEnding.Flow.all_end`, is under a stated hypothesis"; "Six are counting, below the grammar. The other 99 stand at a named distance, each with its reason: 22 connected, reaching grammar theorems without being declared a case of one" ([08 §7](../chapters/08-METHOD.md#r-one-root-to-its-edge)). And "The connectivity measure counts, at each landing, the shared laws that a central declaration's compiled type or value reaches"; "Counted once each, the 117 distinct declarations fall four ways: 45 reach the grammar; 30 rest on balance, which the grammar represents both ways and cannot state without amounts, so they are no gap" ([08 §7](../chapters/08-METHOD.md#shared-laws-and-connectivity)). Reaching the grammar is that dependence of a declaration's compiled type or value; being derived is a place, a declaration read as a case of grammar laws through bridges checked in Lean as equivalences and support the review reads where a row has them. So 45 and 11 count different things, and the curves draw neither. Nor does a spoke: it counts modules that state their laws on the grammar, not results that reach it.
 
@@ -124,7 +123,7 @@ First, one table per kind among the eight chapters: a row is the chapter whose r
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | 01 Root | 137 | 60 | 26 | 10 | 6 | 1 | 9 | 7 |
 | 02 Map | 63 | 233 | 37 | 14 | 16 | · | 35 | 4 |
-| 03 Knowing and testing | 45 | 41 | 139 | · | 7 | 1 | 14 | 2 |
+| 03 Knowing and testing | 45 | 41 | 141 | · | 7 | 1 | 15 | 2 |
 | 04 Life and evolution | 6 | 14 | 2 | 54 | 6 | · | 6 | · |
 | 05 Collectives and selection | 11 | 17 | 14 | 6 | 81 | · | 9 | · |
 | 06 Classical texts | 11 | 5 | 9 | · | · | 14 | · | · |
@@ -163,14 +162,14 @@ First, one table per kind among the eight chapters: a row is the chapter whose r
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | 01 Root | 104 | 29 | 21 | 6 | 2 | 4 | 6 | 30 |
 | 02 Map | 28 | 164 | 23 | 11 | 17 | 18 | 32 | 13 |
-| 03 Knowing and testing | 15 | 32 | 187 | 6 | 3 | 4 | 12 | 8 |
+| 03 Knowing and testing | 15 | 32 | 189 | 6 | 3 | 4 | 12 | 8 |
 | 04 Life and evolution | 8 | 12 | 3 | 79 | 5 | 4 | 3 | 3 |
 | 05 Collectives and selection | 2 | 21 | 10 | 2 | 115 | 10 | 17 | 1 |
 | 06 Classical texts | 4 | 19 | 9 | 4 | 11 | 18 | 3 | · |
 | 07 Significance and alignment | 7 | 40 | 21 | 8 | 15 | 3 | 200 | 3 |
 | 08 Method and the formal core | 20 | 8 | 11 | 2 | 1 | · | 10 | 6 |
 
-Then every pair with an edge, To retire, Not yet assigned included:
+Then every pair with an edge, To retire included:
 
 | Edges from results of | to results of | formal-reuse | interpretive | application | related |
 |---|---|---:|---:|---:|---:|
@@ -194,14 +193,13 @@ Then every pair with an edge, To retire, Not yet assigned included:
 | The map | To retire | 0 | 0 | 0 | 1 |
 | Knowing and testing | The root | 45 | 5 | 0 | 15 |
 | Knowing and testing | The map | 41 | 3 | 0 | 32 |
-| Knowing and testing | Knowing and testing | 139 | 43 | 0 | 187 |
+| Knowing and testing | Knowing and testing | 141 | 43 | 0 | 189 |
 | Knowing and testing | Life and evolution | 0 | 1 | 0 | 6 |
 | Knowing and testing | Collectives and selection | 7 | 0 | 0 | 3 |
 | Knowing and testing | The classical texts | 1 | 0 | 0 | 4 |
-| Knowing and testing | Significance and alignment | 14 | 7 | 0 | 12 |
+| Knowing and testing | Significance and alignment | 15 | 7 | 0 | 12 |
 | Knowing and testing | Method and the formal core | 2 | 0 | 0 | 8 |
 | Knowing and testing | To retire | 0 | 0 | 0 | 2 |
-| Knowing and testing | Not yet assigned | 0 | 0 | 0 | 1 |
 | Life and evolution | The root | 6 | 0 | 0 | 8 |
 | Life and evolution | The map | 14 | 0 | 0 | 12 |
 | Life and evolution | Knowing and testing | 2 | 2 | 0 | 3 |
@@ -250,8 +248,6 @@ Then every pair with an edge, To retire, Not yet assigned included:
 | To retire | Collectives and selection | 2 | 0 | 0 | 1 |
 | To retire | Significance and alignment | 0 | 0 | 0 | 1 |
 | To retire | To retire | 4 | 0 | 0 | 4 |
-| Not yet assigned | Knowing and testing | 2 | 0 | 0 | 1 |
-| Not yet assigned | Significance and alignment | 1 | 0 | 0 | 0 |
 
 ## How far the corpus has been read
 
@@ -531,7 +527,7 @@ Modules (107, 27 stated on the grammar): `AdaptiveLoops`, `Admission`, `Alignmen
 
 ## Knowing and testing
 
-Results (130):
+Results (131):
 
 - [A family of readings within what it reads](records/readings-within-what-they-read.md) (recorded-checked)
 - [A formation's couplings as its blanket, and when a blanket constrains](records/a-formations-couplings-as-its-blanket.md) (recorded-checked)
@@ -592,6 +588,7 @@ Results (130):
 - [Later source learning binds retained records](records/retrospective-source-binding.md) (recorded-checked)
 - [Learning a rule by narrowing: safe and greatest answers](records/learning-a-rule-by-narrowing.md) (recorded-checked)
 - [Learning through a map is tracking in the limit](records/learning-through-a-map-is-tracking-in-the-limit.md) (recorded-checked) ◆
+- [Material-cognitive flow, inhibitory steering, concept synthesis, and co-regulation (L1-L3)](records/material-cognitive-flow-and-metacognition.md) (recorded-checked)
 - [Moving-feature cone characterization, Schur reduction, and delay headroom](records/moving-feature-cone-and-delay-headroom.md) (recorded-checked) ·
 - [Necessary information conditions for fallible scientific discrimination](records/finite-fallible-inquiry-necessity.md) (recorded-checked)
 - [Necessary relational foundation of scientific inquiry](records/scientific-inquiry-foundation.md) (open)
@@ -983,13 +980,6 @@ Results (7):
 - [Drawers in turn within capacities](records/drawers-in-turn-within-capacities.md) (superseded) ·
 - [Five-condition acceptance of the conditional foundation](records/conditional-foundation-assessment.md) (superseded) ·
 - [Revision comes to drawing everything](records/revision-comes-to-drawing-everything.md) (superseded) ·
-
-
-## Not yet assigned
-
-Results (1):
-
-- [Material-cognitive flow, inhibitory steering, concept synthesis, and co-regulation (L1-L3)](records/material-cognitive-flow-and-metacognition.md) (recorded-checked)
 
 
 ## Not yet on the root
