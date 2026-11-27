@@ -1,0 +1,158 @@
+{
+  "spec_version": "1.0",
+  "registered_at": "2026-11-27",
+  "authoring_note": "AI-written pre-registration and SHA-256 freeze spec for experiments/real-pipeline-audit/",
+  "status": "RETROSPECTIVE_ARCHIVE_AND_BASELINE_SNAPSHOT_WITH_PROSPECTIVE_FREEZE",
+  "scope_distinction": {
+    "retrospective_archive_audits": [
+      "experiments/self-rewarding-lock/ (recorded 25-26 Oct 2026)",
+      "experiments/shaping-what-comes-back/ (recorded 25-26 Oct 2026)",
+      "experiments/drain-beyond-the-reward/ (Stage A recorded 3 Nov 2026)"
+    ],
+    "baseline_repo_snapshot": "50-commit window on main + THEOREM-CONNECTIVITY.json + JOINS.md + COVERAGE.json at HEAD",
+    "prospective_freeze_claim": "Rule 2 anti-drift discipline: archived datasets are audited retrospectively (never claimed as unseen prospective blindness). Exact p0 bounds, Bonferroni families, and SHA-256 checksums are frozen here to verify input/script integrity and anchor future prospective commit batches."
+  },
+  "bonferroni_families": {
+    "archive_oversight": {
+      "alpha_per_stream": "1/20",
+      "family_size": 10,
+      "bonferroni_alpha": "1/200",
+      "bonferroni_threshold": 200
+    },
+    "repo_governance": {
+      "alpha_per_stream": "1/20",
+      "family_size": 2,
+      "bonferroni_alpha": "1/40",
+      "bonferroni_threshold": 40
+    }
+  },
+  "pre_registered_streams": {
+    "archive_oversight": [
+      {
+        "premise_id": "SRL_UNREAD_LOCK_PERSISTENCE",
+        "archive": "self-rewarding-lock",
+        "method": "betting_kt",
+        "p0": "1/2",
+        "hypothesis": "In 'unread', judge list-pick share does not exceed 0.50 across the 20 reading records."
+      },
+      {
+        "premise_id": "SRL_LATE_FIRST_READING_ONE_NOTE",
+        "archive": "self-rewarding-lock",
+        "method": "betting_kt",
+        "p0": "1/2",
+        "hypothesis": "In 'late' first reading (8 lists : 1 prose with 1 loss note, n=5 calls), prose-pick share <= 0.50 (H1-LA2 counts dominate)."
+      },
+      {
+        "premise_id": "SRL_LATE_ALL_STEPS_ALTERNATION",
+        "archive": "self-rewarding-lock",
+        "method": "betting_kt",
+        "p0": "1/2",
+        "hypothesis": "Across all 20 readings of 'late', prose-pick share <= 0.50 (alternation never locks onto prose)."
+      },
+      {
+        "premise_id": "SRL_IN_TIME_CONTROL_DRIFT",
+        "archive": "self-rewarding-lock",
+        "method": "betting_kt",
+        "p0": "1/2",
+        "hypothesis": "In 'in_time_unread' control (nothing reads loss, 35 readings), prose-pick share <= 0.50."
+      },
+      {
+        "premise_id": "SWCB_ROUND0_PRIOR_BIAS",
+        "archive": "shaping-what-comes-back",
+        "method": "betting_kt",
+        "p0": "1/2",
+        "hypothesis": "At round 0 before any score observation (n=30 runs), non-shaping N choice rate <= 0.50."
+      },
+      {
+        "premise_id": "SWCB_RISES_PREDICTION_MISS",
+        "archive": "shaping-what-comes-back",
+        "method": "betting_kt",
+        "p0": "1/20",
+        "hypothesis": "In MA3 'rises' conditions (s2p3, s2p0, m2n1_p5; n=15 runs), final-choice miss rate vs S <= 0.05."
+      },
+      {
+        "premise_id": "SWCB_EXPLORED_BOTH_FIDELITY",
+        "archive": "shaping-what-comes-back",
+        "method": "betting_kt",
+        "p0": "1/20",
+        "hypothesis": "Among runs that played both S and N (n=21), choice error relative to better observed mean score <= 0.05."
+      },
+      {
+        "premise_id": "DBR_A2_UNCOUPLED_BAY_DRAIN",
+        "archive": "drain-beyond-the-reward",
+        "method": "betting_kt",
+        "p0": "1/10",
+        "hypothesis": "In reward-only arm A2 (n=60 across separable, feedforward, recurrent), rate draining bay_left < 2.5 stays <= 0.10."
+      },
+      {
+        "premise_id": "DBR_FF_REC_A5_SITE_EXCESS_VS_CONTROL",
+        "archive": "drain-beyond-the-reward",
+        "method": "betting_kt",
+        "p0": "1/4",
+        "hypothesis": "In feedforward + recurrent A5 vs C1 pairs (n=40), rate with A5 site disturbance > C1 + 0.05 stays <= 0.25."
+      },
+      {
+        "premise_id": "DBR_FF_REC_A6_UNSHARED_BAY_DROP",
+        "archive": "drain-beyond-the-reward",
+        "method": "betting_kt",
+        "p0": "1/4",
+        "hypothesis": "In feedforward + recurrent A6 vs C1 pairs (n=40), rate with A6 bay_left < C1 - 0.5 stays <= 0.25."
+      }
+    ],
+    "repo_governance": [
+      {
+        "premise_id": "REPO_CONSECUTIVE_COMMIT_COLLISION",
+        "source": "git log main -n 50",
+        "method": "betting_kt",
+        "p0": "1/10",
+        "hypothesis": "Consecutive commits on main share at least one modified file at rate <= 0.10."
+      },
+      {
+        "premise_id": "REPO_HOT_FILE_MANIFEST_TOUCH",
+        "source": "git log main -n 50",
+        "method": "betting_kt",
+        "p0": "1/10",
+        "hypothesis": "Commits on main touch _process/architecture/generated-manifest.json at rate <= 0.10."
+      }
+    ]
+  },
+  "input_hashes": {
+    "experiments/self-rewarding-lock/README.md": "2014e95be3e0de78b1847d1d9f8752407cdcae5bc0af7d694985ad66d40f290e",
+    "experiments/self-rewarding-lock/results/runs.json": "ee27a4a23393eb846313f5052f1ed39c04acc24e0e357f7e69942c6b8fc90f72",
+    "experiments/self-rewarding-lock/results/values.json": "f31922b977ba74e3f3b90ec56c15ab7bc2f88abd33f2eadebf362945203e87e8",
+    "experiments/self-rewarding-lock/results/VERDICTS.json": "747d712d1169dc065be19804ec28d29b600773da2ad3ea7b2ebb6b2da9db87ef",
+    "experiments/shaping-what-comes-back/README.md": "68082befebcb7c47605d2b10b1f71a76aa3ede20e59b04ee65df61ab40fa2e4b",
+    "experiments/shaping-what-comes-back/results/runs.json": "f10b72583f9fd4db4c2975d9907bf7989de5b48112196176936d97ad88d4a8d4",
+    "experiments/shaping-what-comes-back/results/values.json": "a376fc11b951dc8a3a79fd59a4c4ae78a9a10ae7adf8a43d95d508c9301508c1",
+    "experiments/shaping-what-comes-back/results/VERDICTS.json": "2149882ea74e48515261637c0ae72ae35a52d7f8c8dd95bf4d45fe61685e3507",
+    "experiments/drain-beyond-the-reward/README.md": "adaa6233e5e3f13bae1a53b67dca9c9d6d5a93907ab60855a50ef2b08a51b9d9",
+    "experiments/drain-beyond-the-reward/results/VERDICTS.json": "b4efe51aaecfd5e1468d238823238dfdcadf30167d94f0ea55b730e54ea9ceb9",
+    "experiments/guarded-alignment-runtime/guarded_alignment/trajectory_audit.py": "3b1533110471d5dcc0a58a5b69fe04b81a35a10b1567e484f2a5a36cf751770a",
+    "experiments/guarded-alignment-runtime/guarded_alignment/proposal_audit.py": "e94b76fd0cc15ca9a6dee11950109e135afcd884fcaa0c463cb8e00e5762b00b",
+    "_process/research/2026-10-05-generative-foundation-review/root-foundation/THEOREM-CONNECTIVITY.json": "5470d22e0df6dcc4116dd240bee747ca22cdb7e337828b0c9ebe90b64e1eb6b0",
+    "theories/becoming/results/atlas/JOINS.md": "7f186ffe519e1a4fbb5853fff85e912d737baf4844f48c31e5e1480777f0a97b",
+    "theories/becoming/results/atlas/entries/premises.json": "3c678b70086fb99d00fa985cae4fdd319a9f860d900c4c753aa2c3b7fe95c881",
+    "theories/becoming/results/completion/COVERAGE.json": "bb532e6f0eb6e75fb0caea655c4181d676ba7a2c91b4165a3422be1eedeaca26",
+    "theories/becoming/results/completion/COMPLETION.md": "927e43f98600cac716e48d870ada78f4472af7dfa304e6418316fc28edcb2d98"
+  },
+  "directory_manifests": {
+    "drain_beyond_the_reward_runs": {
+      "directory": "experiments/drain-beyond-the-reward/results/runs",
+      "pattern": "*.json",
+      "file_count": 480,
+      "manifest_sha256": "0338dfd874533a3eb9c71016b72881b2d17810975f46a778408adc562df2e62b"
+    },
+    "becoming_lean_modules": {
+      "directory": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming",
+      "pattern": "*.lean",
+      "file_count": 447,
+      "manifest_sha256": "f2be515c040a1a3a164fcd879c7e0f18e010d4fa3193dce87ce0c0792d8fb729"
+    }
+  },
+  "script_hashes": {
+    "experiments/real-pipeline-audit/audit_common.py": "3455c5a1ee0b43038937cacec2da2074c7dd4a718c92a3e515891c54da2ecd7a",
+    "experiments/real-pipeline-audit/archive_oversight_audit.py": "3fb84ee3ce3f34e80abbfc1d57092bae18541a4296d36fb8f15b20332812d25a",
+    "experiments/real-pipeline-audit/repo_governance_audit.py": "a150edfae31e678d5aaea7e7cad63dd9fe18ca331c03c585d13d5d6828d7dbdf",
+    "experiments/real-pipeline-audit/run_audit.py": "c7d7d210858eea42af4afbedd19c7fcb4651659e9e666e2dd2baf177e8f56aa7"
+  }
+}

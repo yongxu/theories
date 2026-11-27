@@ -1,0 +1,1077 @@
+{
+  "canonical_families": [
+    {
+      "family": "Process & Run Structure",
+      "live_hypotheses_matching": 675
+    },
+    {
+      "family": "Decidability & Finiteness",
+      "live_hypotheses_matching": 327
+    },
+    {
+      "family": "Foundations & Axiom Policy",
+      "live_hypotheses_matching": 286
+    },
+    {
+      "family": "Dependence, Support & Agency",
+      "live_hypotheses_matching": 235
+    },
+    {
+      "family": "Exchange & Balance Dynamics",
+      "live_hypotheses_matching": 202
+    },
+    {
+      "family": "Order & Quantitative Bounds",
+      "live_hypotheses_matching": 192
+    },
+    {
+      "family": "Time & Carrier Commitments",
+      "live_hypotheses_matching": 171
+    },
+    {
+      "family": "Selection, Capture & Rule-Shaping",
+      "live_hypotheses_matching": 168
+    },
+    {
+      "family": "Regime Margins & Stock Drawdown",
+      "live_hypotheses_matching": 145
+    },
+    {
+      "family": "Witnesses & Countermodels",
+      "live_hypotheses_matching": 118
+    },
+    {
+      "family": "Learning, Inquiry & Codes",
+      "live_hypotheses_matching": 110
+    },
+    {
+      "family": "Observation, Quotient & Lumping",
+      "live_hypotheses_matching": 104
+    },
+    {
+      "family": "Composition, Interfaces & Handoffs",
+      "live_hypotheses_matching": 96
+    },
+    {
+      "family": "Closure & Invariance",
+      "live_hypotheses_matching": 90
+    },
+    {
+      "family": "Evolution, Lineage & Descent",
+      "live_hypotheses_matching": 88
+    },
+    {
+      "family": "Metaethics & Scope Boundary",
+      "live_hypotheses_matching": 88
+    },
+    {
+      "family": "Periphery (L2 Reals & L3 Operator)",
+      "live_hypotheses_matching": 66
+    },
+    {
+      "family": "Pace, Cadence & Deadlines",
+      "live_hypotheses_matching": 46
+    }
+  ],
+  "generated_by": "analyze_spine_and_hypotheses.py",
+  "premises_json_summary": {
+    "by_kind": {
+      "World premise": 9,
+      "commitment of the representation": 11,
+      "dynamics and correspondence": 6,
+      "ethics or practice": 4,
+      "hypothesis of a law": 1745,
+      "local hypothesis": 7
+    },
+    "distinct_normalized_statement_skeletons": 1763,
+    "top_30_lean_namespace_heads": [
+      {
+        "count": 641,
+        "head": "Becoming.Web"
+      },
+      {
+        "count": 562,
+        "head": "Becoming.Optimum"
+      },
+      {
+        "count": 488,
+        "head": "Becoming.Flow"
+      },
+      {
+        "count": 111,
+        "head": "Becoming.RegimeMargin"
+      },
+      {
+        "count": 74,
+        "head": "Becoming.World"
+      },
+      {
+        "count": 56,
+        "head": "Becoming.RuleRebuilding"
+      },
+      {
+        "count": 54,
+        "head": "Becoming.ClosedCapture"
+      },
+      {
+        "count": 53,
+        "head": "Becoming.ReadInTime"
+      },
+      {
+        "count": 40,
+        "head": "Becoming.Amounts"
+      },
+      {
+        "count": 40,
+        "head": "Becoming.TurningInTime"
+      },
+      {
+        "count": 39,
+        "head": "Becoming.CountedCodes"
+      },
+      {
+        "count": 36,
+        "head": "Becoming.RuleShaping"
+      },
+      {
+        "count": 35,
+        "head": "Becoming.ReadingLoop"
+      },
+      {
+        "count": 35,
+        "head": "Becoming.GroupEnding"
+      },
+      {
+        "count": 35,
+        "head": "Becoming.Tolerance"
+      },
+      {
+        "count": 34,
+        "head": "Becoming.PairFlow"
+      },
+      {
+        "count": 33,
+        "head": "Becoming.PoolFromCourse"
+      },
+      {
+        "count": 33,
+        "head": "Becoming.Regulation"
+      },
+      {
+        "count": 32,
+        "head": "Becoming.Saturation"
+      },
+      {
+        "count": 32,
+        "head": "Becoming.LineOnAStock"
+      },
+      {
+        "count": 30,
+        "head": "Becoming.Law"
+      },
+      {
+        "count": 29,
+        "head": "Becoming.Run"
+      },
+      {
+        "count": 29,
+        "head": "Becoming.SlowingDown"
+      },
+      {
+        "count": 28,
+        "head": "Becoming.Drift"
+      },
+      {
+        "count": 28,
+        "head": "Becoming.LineageRegimes"
+      },
+      {
+        "count": 28,
+        "head": "Becoming.PairSelection"
+      },
+      {
+        "count": 27,
+        "head": "Becoming.SharedCodes"
+      },
+      {
+        "count": 24,
+        "head": "Becoming.DrawnShaping"
+      },
+      {
+        "count": 23,
+        "head": "Becoming.ChoiceCountCapture"
+      },
+      {
+        "count": 23,
+        "head": "Becoming.Learning"
+      }
+    ],
+    "total_entries": 1782
+  },
+  "record_summary": {
+    "distinct_full_skeletons": 1351,
+    "distinct_live_wordings": 1353,
+    "distinct_normalized_clauses": 3091,
+    "live_hypotheses_count": 1433,
+    "live_records": 606,
+    "matched_by_top25_templates": 1332,
+    "non_live_records": 8,
+    "total_atomic_clauses": 3607,
+    "total_record_json_files": 614,
+    "unmatched_domain_specific_hypotheses": 101
+  },
+  "schema_version": 1,
+  "top_25_repeated_exact_wordings": [
+    {
+      "count": 20,
+      "wording": "Discrete steps, counted from step 0; natural-number levels, needs and amounts."
+    },
+    {
+      "count": 14,
+      "wording": "Discrete steps."
+    },
+    {
+      "count": 10,
+      "wording": "Discrete steps, natural-number amounts."
+    },
+    {
+      "count": 9,
+      "wording": "Periphery: Mathlib reals."
+    },
+    {
+      "count": 6,
+      "wording": "A part is a decided family (part : F → Bool)."
+    },
+    {
+      "count": 5,
+      "wording": "Balance (Flow.Balances)."
+    },
+    {
+      "count": 4,
+      "wording": "Whole-number amounts."
+    },
+    {
+      "count": 4,
+      "wording": "Discrete steps, whole-number amounts."
+    },
+    {
+      "count": 3,
+      "wording": "Comparisons with and without a part use withheld levels (Flow.WithheldLevels): the levels with the part withheld and the rest of the exchange unchanged, a choice of the representation; a comparison of two flows is given the second flow."
+    },
+    {
+      "count": 3,
+      "wording": "The continuation condition: Unrestricted sig, that from every standpoint the continuation of anything has significance at every step (boundary neutrality over the index (p, t, f)). It is a hypothesis of the theorems and is not proved here; reading “for anything, its continuation into the future has significance” as Unrestricted is an AI reading (D16)."
+    },
+    {
+      "count": 3,
+      "wording": "The market model's quantities and parameters are rational numbers, with histories indexed by natural times from 0."
+    },
+    {
+      "count": 2,
+      "wording": "For the web laws, a dependence at need m at every step, met at the start."
+    },
+    {
+      "count": 2,
+      "wording": "Which formation optimizes, by which order, capacity and horizon, the renewal law and the coupling are supplied; the core asserts no course of any actual optimizer."
+    },
+    {
+      "count": 2,
+      "wording": "Which formation optimizes, by which order, weighting, capacity and horizon, and the renewal law are supplied; the core asserts no course of any actual optimizer."
+    },
+    {
+      "count": 2,
+      "wording": "Plans are finite binary nestings."
+    },
+    {
+      "count": 2,
+      "wording": "Covering (every formation within some admissible boundary of every self), the presupposition sub-true at every standpoint, and boundary-invariance are hypotheses, not Lean axioms; along a relation the admissible boundaries are every region holding the center that is closed under the relation, the whole included, and that admissibility is a substantive choice."
+    },
+    {
+      "count": 2,
+      "wording": "Pointwise, with no function extensionality."
+    },
+    {
+      "count": 2,
+      "wording": "Balance is assumed only on the conditions coupled in, at each step (Flow.BalancesOn, singleton families, needing no finiteness); global balance gives it through Flow.Balances.on."
+    },
+    {
+      "count": 2,
+      "wording": "Decidable equality of conditions (DecidableEq) is used only to split cases on conditions, and no classical reasoning is used."
+    },
+    {
+      "count": 2,
+      "wording": "Zero-axiom Lean Init core over Becoming.OpenEndedComposition and Becoming.CoreHelpers."
+    },
+    {
+      "count": 2,
+      "wording": "Closures, influence, sharing and reach are at the level of formations: the exchange and the dependence each hold at some step, not necessarily the same one, in any temporal order; the comparison theorems use Flow.ReachesBefore, which is ordered in time."
+    },
+    {
+      "count": 1,
+      "wording": "Any types of worlds, couplings and acts; members indexed by the natural numbers, each reading the whole list of acts before it, as in readers reading readers."
+    },
+    {
+      "count": 1,
+      "wording": "From member k on, k included, every member gives one act for the two couplings compared at the list of acts one of the two worlds gives it, not at the other's (for the selection, every member acts alike whatever its coupling at the histories every world reaches); k is fixed, the same for every world."
+    },
+    {
+      "count": 1,
+      "wording": "No axiom. The codes, the hearings and the rule of adoption are given; every other premise is named where it is used: hearings closed for a group; hearings that take the form heard; two forms that differ; a list of every formation; a rule reading codes alike after a renaming; a law keeping an exchange and a renaming; a renaming moving every form at the sense; records written to offer exactly what was resolved; decided equality of formations and senses where an order is stepped back through."
+    },
+    {
+      "count": 1,
+      "wording": "For the course of forms: the premises of CrossSituational.reads_every_iff (grouping recovers the words of every encoded sequence, a repertoire without repeats, decided equality of meanings)."
+    }
+  ],
+  "top_25_templates": [
+    {
+      "canonical_prose_template": "Generic polymorphic carriers and supplied parameters (`Type u`, `Rel`, `Family`, `Situation`) with no unstated structural axioms.",
+      "distinct_wordings_matched": 490,
+      "family": "Process & Run Structure",
+      "id": "T24_supplied_parameters_and_carriers",
+      "label": "Arbitrary supplied carrier types & parameters",
+      "lean_binder_pattern": "{S A F C : Type*} (R : Rel ...)",
+      "matched_live_hypotheses": 502,
+      "matched_premises_json_entries": 277,
+      "primary_assigned_hypotheses": 82,
+      "rank": 1,
+      "rule1_semantics_guard": "No hidden finiteness, decidability, or symmetry is assumed unless explicitly listed.",
+      "sample_records": [
+        "a-cascade-at-the-histories-reached",
+        "a-code-formed-between-formations",
+        "a-code-held-as-counts",
+        "a-commuting-learner-drives-no-unread-choice",
+        "a-coupling-saturated-by-what-it-has-carried"
+      ]
+    },
+    {
+      "canonical_prose_template": "Zero-axiom Lean Init-only core (no `propext`, `Classical.choice`, `Quot.sound`, or `funext` unless explicitly noted).",
+      "distinct_wordings_matched": 283,
+      "family": "Foundations & Axiom Policy",
+      "id": "T01_zero_axiom_init_core",
+      "label": "Zero-axiom Lean Init-only core",
+      "lean_binder_pattern": "(empty axiom audit report; `#print axioms` = [])",
+      "matched_live_hypotheses": 286,
+      "matched_premises_json_entries": 2,
+      "primary_assigned_hypotheses": 286,
+      "rank": 2,
+      "rule1_semantics_guard": "Preserves exact Lean axiom-freedom; never claim axiom-freedom when Mathlib `ℝ` or `Classical` is imported.",
+      "sample_records": [
+        "a-code-formed-between-formations",
+        "a-code-held-as-counts",
+        "a-commuting-learner-drives-no-unread-choice",
+        "a-formations-couplings-as-its-blanket",
+        "a-formations-own-course"
+      ]
+    },
+    {
+      "canonical_prose_template": "Process transition structure (`Process S A`, `Run P`, `Trace P`, or deterministic `next` step map).",
+      "distinct_wordings_matched": 266,
+      "family": "Process & Run Structure",
+      "id": "T23_determined_process_and_runs",
+      "label": "Process / determined transition law and runs",
+      "lean_binder_pattern": "(P : Process S A) (r : Run P) or (next : S → A → S)",
+      "matched_live_hypotheses": 268,
+      "matched_premises_json_entries": 291,
+      "primary_assigned_hypotheses": 47,
+      "rank": 3,
+      "rule1_semantics_guard": "Distinguish nondeterministic relational `Process` from deterministic `next` function.",
+      "sample_records": [
+        "a-cascade-at-the-histories-reached",
+        "a-code-formed-between-formations",
+        "a-code-held-as-counts",
+        "a-commuting-learner-drives-no-unread-choice",
+        "a-formations-couplings-as-its-blanket"
+      ]
+    },
+    {
+      "canonical_prose_template": "Finite carrier or active subset given as an explicit duplicate-free list (`Distinct` / `List` / `Fintype`).",
+      "distinct_wordings_matched": 200,
+      "family": "Decidability & Finiteness",
+      "id": "T05_finite_listed_distinct",
+      "label": "Finite listed domain without repetition",
+      "lean_binder_pattern": "(cs : List F) (hDistinct : Distinct cs) or [Fintype α]",
+      "matched_live_hypotheses": 200,
+      "matched_premises_json_entries": 87,
+      "primary_assigned_hypotheses": 84,
+      "rank": 4,
+      "rule1_semantics_guard": "Preserves list-vs-Prop distinction (`Distinct` list vs abstract `Fintype`).",
+      "sample_records": [
+        "a-commuting-learner-drives-no-unread-choice",
+        "a-formations-couplings-as-its-blanket",
+        "a-formations-own-course",
+        "a-narrow-reading-in-a-commons",
+        "a-pool-read-by-its-majority"
+      ]
+    },
+    {
+      "canonical_prose_template": "Order & quantitative threshold premises (positivity, monotonicity, `a ≤ b` / `a < b` slack conditions).",
+      "distinct_wordings_matched": 192,
+      "family": "Order & Quantitative Bounds",
+      "id": "T25_monotone_numeric_inequalities",
+      "label": "Monotonicity, positivity, and threshold inequalities",
+      "lean_binder_pattern": "(hPos : 0 < x) (hLe : a ≤ b) (hMono : Monotone f)",
+      "matched_live_hypotheses": 192,
+      "matched_premises_json_entries": 814,
+      "primary_assigned_hypotheses": 12,
+      "rank": 5,
+      "rule1_semantics_guard": "Strict (`<`) vs weak (`≤`) inequalities are load-bearing for termination and separation bounds.",
+      "sample_records": [
+        "a-code-held-as-counts",
+        "a-formations-own-course",
+        "a-line-alive-after-a-window",
+        "a-line-on-a-stock",
+        "a-pool-read-off-the-course"
+      ]
+    },
+    {
+      "canonical_prose_template": "Constructive decidability (`Decidable` / `DecidableEq` / `Bool` indicator) for the specified carrier or predicate.",
+      "distinct_wordings_matched": 183,
+      "family": "Decidability & Finiteness",
+      "id": "T04_decidable_equality_predicates",
+      "label": "Decidable equality / predicate instances",
+      "lean_binder_pattern": "[DecidableEq α] [DecidablePred P] or (part : α → Bool)",
+      "matched_live_hypotheses": 189,
+      "matched_premises_json_entries": 12,
+      "primary_assigned_hypotheses": 117,
+      "rank": 6,
+      "rule1_semantics_guard": "Retains constructive `Decidable` binders without smuggling `Classical.propDecidable`.",
+      "sample_records": [
+        "a-code-formed-between-formations",
+        "a-formations-own-course",
+        "a-pair-tolerates-only-within-a-window",
+        "a-reading-informed-and-revalued",
+        "a-rise-past-the-inflow-is-drawn-from-beyond"
+      ]
+    },
+    {
+      "canonical_prose_template": "Activity needs support: a relatum/formation is active only where levels meet its required threshold (`Dependent`).",
+      "distinct_wordings_matched": 171,
+      "family": "Dependence, Support & Agency",
+      "id": "T07_activity_needs_support",
+      "label": "Activity needing support (Dependent)",
+      "lean_binder_pattern": "(hDep : World.Dependent w) or (hSup : Web.Supported ...)",
+      "matched_live_hypotheses": 171,
+      "matched_premises_json_entries": 119,
+      "primary_assigned_hypotheses": 93,
+      "rank": 7,
+      "rule1_semantics_guard": "Keeps exact direction (`active → supported`) vs `Embodied` (`supported ↔ active` / condition ↔ active).",
+      "sample_records": [
+        "a-line-alive-after-a-window",
+        "a-line-on-a-stock",
+        "a-need-with-a-cap",
+        "acquired-binding-compositional-use",
+        "active-inquiry-deadline-cascade-and-blankets"
+      ]
+    },
+    {
+      "canonical_prose_template": "Selection / optimization reads only what couples into the objective or share weighting over a specified horizon.",
+      "distinct_wordings_matched": 153,
+      "family": "Selection, Capture & Rule-Shaping",
+      "id": "T13_selection_blind_beyond_coupling",
+      "label": "Selection blind beyond coupling / optimum horizon",
+      "lean_binder_pattern": "(hCoupled : ...) (order : ...) (w : Weighting ...)",
+      "matched_live_hypotheses": 156,
+      "matched_premises_json_entries": 336,
+      "primary_assigned_hypotheses": 53,
+      "rank": 8,
+      "rule1_semantics_guard": "Keeps explicit whether coupling is static, step-local, or pooled across agents.",
+      "sample_records": [
+        "a-cascade-at-the-histories-reached",
+        "a-coupling-saturated-by-what-it-has-carried",
+        "a-formations-couplings-as-its-blanket",
+        "a-formations-own-course",
+        "a-law-through-a-projection-along-one-run"
+      ]
+    },
+    {
+      "canonical_prose_template": "Balance: every level change across a step equals total given minus total taken (`Flow.Balances` / `World.Balanced`).",
+      "distinct_wordings_matched": 140,
+      "family": "Exchange & Balance Dynamics",
+      "id": "T06_world_balance_accounting",
+      "label": "Stepwise and stretch balance (Flow.Balances / World.Balanced)",
+      "lean_binder_pattern": "(hBal : Flow.Balances ...) or (hBal : World.Balanced w)",
+      "matched_live_hypotheses": 145,
+      "matched_premises_json_entries": 90,
+      "primary_assigned_hypotheses": 71,
+      "rank": 9,
+      "rule1_semantics_guard": "Distinguish global `Balances` from local `BalancesOn` (singleton or coupled conditions only).",
+      "sample_records": [
+        "a-formations-couplings-as-its-blanket",
+        "a-line-alive-after-a-window",
+        "a-loss-read-before-its-point-of-no-return",
+        "a-need-with-a-cap",
+        "a-rise-past-the-inflow-is-drawn-from-beyond"
+      ]
+    },
+    {
+      "canonical_prose_template": "Regime margin & stock constraints (`FromNothing`, `Keeps`, `Short`, `Meets`, reserve headroom ≥ floor).",
+      "distinct_wordings_matched": 145,
+      "family": "Regime Margins & Stock Drawdown",
+      "id": "T16_regime_margin_headroom_drawdown",
+      "label": "Regime margin, stock cap, and headroom bounds",
+      "lean_binder_pattern": "(hFrom0 : FromNothing ...) (hKeeps : Keeps ...) (hMargin : ...)",
+      "matched_live_hypotheses": 145,
+      "matched_premises_json_entries": 179,
+      "primary_assigned_hypotheses": 50,
+      "rank": 10,
+      "rule1_semantics_guard": "Distinguish bounded-cap (`hi`) laws from uncapped (`taken_below`) laws.",
+      "sample_records": [
+        "a-coupling-saturated-by-what-it-has-carried",
+        "a-line-on-a-stock",
+        "a-loss-read-before-its-point-of-no-return",
+        "a-narrowing-above-its-widening",
+        "a-reading-of-the-level-alone"
+      ]
+    },
+    {
+      "canonical_prose_template": "Discrete steps indexed by `Nat` from `0`.",
+      "distinct_wordings_matched": 94,
+      "family": "Time & Carrier Commitments",
+      "id": "T02_discrete_steps_from_zero",
+      "label": "Discrete natural-indexed steps from 0",
+      "lean_binder_pattern": "(t : Nat) / (step : Nat → S → ...)",
+      "matched_live_hypotheses": 140,
+      "matched_premises_json_entries": 7,
+      "primary_assigned_hypotheses": 103,
+      "rank": 11,
+      "rule1_semantics_guard": "Distinct from continuous-time trajectories (`ℝ`); preserves `Nat` induction and finite-prefix semantics.",
+      "sample_records": [
+        "a-code-held-as-counts",
+        "a-commuting-learner-drives-no-unread-choice",
+        "a-coupling-saturated-by-what-it-has-carried",
+        "a-formations-couplings-as-its-blanket",
+        "a-formations-own-course"
+      ]
+    },
+    {
+      "canonical_prose_template": "Concrete finite witness / countermodel construction exhibiting separation on a named finite plant.",
+      "distinct_wordings_matched": 118,
+      "family": "Witnesses & Countermodels",
+      "id": "T21_concrete_witness_countermodel",
+      "label": "Explicit finite witness / counterexample construction",
+      "lean_binder_pattern": "(concrete `def` on `Bool` / `Fin k` / small inductive carrier)",
+      "matched_live_hypotheses": 118,
+      "matched_premises_json_entries": 12,
+      "primary_assigned_hypotheses": 34,
+      "rank": 12,
+      "rule1_semantics_guard": "Rule 2: a finite witness proves existential possibility/refutation of a universal claim, not universal necessity.",
+      "sample_records": [
+        "a-commuting-learner-drives-no-unread-choice",
+        "a-law-through-a-projection-along-one-run",
+        "a-loss-read-before-its-point-of-no-return",
+        "a-reading-informed-and-revalued",
+        "a-response-common-over-a-reading"
+      ]
+    },
+    {
+      "canonical_prose_template": "Learning & inquiry: finite-prefix testing, probe admission, refutation-based elimination, or code adoption from hearings.",
+      "distinct_wordings_matched": 110,
+      "family": "Learning, Inquiry & Codes",
+      "id": "T20_learning_inquiry_refutation",
+      "label": "Active inquiry, refutation, and code/language learning",
+      "lean_binder_pattern": "(probe : ...) (hist : List ...) (hSound : ...)",
+      "matched_live_hypotheses": 110,
+      "matched_premises_json_entries": 57,
+      "primary_assigned_hypotheses": 38,
+      "rank": 13,
+      "rule1_semantics_guard": "Preserves exact epistemic access (probe/history visibility vs hidden state).",
+      "sample_records": [
+        "a-code-held-as-counts",
+        "a-history-read-off-its-finite-stretches",
+        "a-pool-that-recruits-through-itself",
+        "a-prediction-read-by-what-it-predicts",
+        "active-inquiry-deadline-cascade-and-blankets"
+      ]
+    },
+    {
+      "canonical_prose_template": "Observation / quotient readout: monitor or lumped part depends only on equivalence/agreement classes (`Respects Agree`, `GoAlikeUnder`).",
+      "distinct_wordings_matched": 104,
+      "family": "Observation, Quotient & Lumping",
+      "id": "T12_quotient_observation_agreement",
+      "label": "Observation quotient / readout agreement (Respects / GoAlike)",
+      "lean_binder_pattern": "(Agree : U → U → Prop) (hResp : Respects Agree cert) or (hGo : GoAlikeUnder ...)",
+      "matched_live_hypotheses": 104,
+      "matched_premises_json_entries": 112,
+      "primary_assigned_hypotheses": 37,
+      "rank": 14,
+      "rule1_semantics_guard": "Preserves equivalence-free `Respects` vs full equivalence relation requirements.",
+      "sample_records": [
+        "a-cascade-at-the-histories-reached",
+        "a-code-formed-between-formations",
+        "a-formations-couplings-as-its-blanket",
+        "a-law-through-a-projection-along-one-run",
+        "a-reading-informed-and-revalued"
+      ]
+    },
+    {
+      "canonical_prose_template": "Only active relata/formations give (`Acting`) and take (`Taking`) across a step.",
+      "distinct_wordings_matched": 98,
+      "family": "Dependence, Support & Agency",
+      "id": "T08_only_active_give_take",
+      "label": "Only active relata give or take (Acting / Taking)",
+      "lean_binder_pattern": "(hAct : Flow.Acting ...) (hTake : Flow.Taking ...)",
+      "matched_live_hypotheses": 98,
+      "matched_premises_json_entries": 45,
+      "primary_assigned_hypotheses": 17,
+      "rank": 15,
+      "rule1_semantics_guard": "Do not merge `Acting` and `Taking` unless the theorem uses both.",
+      "sample_records": [
+        "a-coupling-saturated-by-what-it-has-carried",
+        "a-line-alive-after-a-window",
+        "a-line-on-a-stock",
+        "alignment-direction-under-widening",
+        "balance-from-the-first-law"
+      ]
+    },
+    {
+      "canonical_prose_template": "Compositional contract / epoch handoff (`OpenComponent`, `composeContract`, revocable post-proposal gate, or shared pool).",
+      "distinct_wordings_matched": 96,
+      "family": "Composition, Interfaces & Handoffs",
+      "id": "T17_open_composition_interface_handoff",
+      "label": "Open interface composition, handoff, and revocable gates",
+      "lean_binder_pattern": "(C₁ C₂ : OpenComponent ...) (hGate : ...)",
+      "matched_live_hypotheses": 96,
+      "matched_premises_json_entries": 56,
+      "primary_assigned_hypotheses": 22,
+      "rank": 16,
+      "rule1_semantics_guard": "Aggregate composition theorems require explicit interface/compatibility hypotheses, not component viability alone.",
+      "sample_records": [
+        "a-line-alive-after-a-window",
+        "a-pool-that-recruits-through-itself",
+        "acquired-revision-of-pending-task",
+        "active-inquiry-deadline-cascade-and-blankets",
+        "alignment-approaches-under-the-selection-laws"
+      ]
+    },
+    {
+      "canonical_prose_template": "Exchange relation / `ReadOffExchange` (with optional `withRest` closing the environment as one relatum).",
+      "distinct_wordings_matched": 91,
+      "family": "Exchange & Balance Dynamics",
+      "id": "T09_supplied_exchange_law",
+      "label": "Supplied exchange law / ReadOffExchange",
+      "lean_binder_pattern": "(E : ExchangeLaw ...) or (hROE : World.ReadOffExchange ...)",
+      "matched_live_hypotheses": 94,
+      "matched_premises_json_entries": 42,
+      "primary_assigned_hypotheses": 30,
+      "rank": 17,
+      "rule1_semantics_guard": "Preserves heterogeneous vs homogeneous `Flow` scope (critical for the 3 open K3 findings).",
+      "sample_records": [
+        "a-code-formed-between-formations",
+        "a-code-held-as-counts",
+        "a-formations-couplings-as-its-blanket",
+        "a-swap-symmetric-assignment-singles-out-none",
+        "affected-party-pre-capture-verification"
+      ]
+    },
+    {
+      "canonical_prose_template": "Natural-number (`Nat`) levels, needs, and exchange amounts (least positive unit `1`, saturating subtraction).",
+      "distinct_wordings_matched": 55,
+      "family": "Time & Carrier Commitments",
+      "id": "T03_nat_amounts_levels",
+      "label": "Natural-number amounts, levels, and needs",
+      "lean_binder_pattern": "(level need take give : ... → Nat)",
+      "matched_live_hypotheses": 89,
+      "matched_premises_json_entries": 1,
+      "primary_assigned_hypotheses": 21,
+      "rank": 18,
+      "rule1_semantics_guard": "Saturating `Nat` subtraction (`a - b = 0` for `a ≤ b`) is load-bearing; cannot be swapped for `ℤ`/`ℝ` silently.",
+      "sample_records": [
+        "a-commuting-learner-drives-no-unread-choice",
+        "a-coupling-saturated-by-what-it-has-carried",
+        "a-formations-couplings-as-its-blanket",
+        "a-line-on-a-stock",
+        "a-need-with-a-cap"
+      ]
+    },
+    {
+      "canonical_prose_template": "Lineage & descent: parent-to-offspring lists (`kids`), generation indexing, or group-structured reproduction.",
+      "distinct_wordings_matched": 88,
+      "family": "Evolution, Lineage & Descent",
+      "id": "T18_evolution_lineage_offspring",
+      "label": "Lineage descent, offspring counts, and group structure",
+      "lean_binder_pattern": "(kids : ...) (hDesc : Flow.Descent ...) (hRep : ...)",
+      "matched_live_hypotheses": 88,
+      "matched_premises_json_entries": 97,
+      "primary_assigned_hypotheses": 14,
+      "rank": 19,
+      "rule1_semantics_guard": "Preserves closed-lineage vs open-recruitment assumptions.",
+      "sample_records": [
+        "a-line-alive-after-a-window",
+        "a-line-on-a-stock",
+        "a-narrow-reading-in-a-commons",
+        "a-selected-template-need-not-raise-structure",
+        "a-way-of-units-under-a-rule-set-again"
+      ]
+    },
+    {
+      "canonical_prose_template": "Metaethical firewall & widening: `Significance`, `Unrestricted sig` (continuation condition), and `ReadsOnlyDynamics.not_entails`.",
+      "distinct_wordings_matched": 85,
+      "family": "Metaethics & Scope Boundary",
+      "id": "T19_metaethics_continuation_firewall",
+      "label": "Continuation condition, significance, and not_entails firewall",
+      "lean_binder_pattern": "(sig : Pos → Nat → F → Prop) (hDyn : ReadsOnlyDynamics law)",
+      "matched_live_hypotheses": 88,
+      "matched_premises_json_entries": 17,
+      "primary_assigned_hypotheses": 33,
+      "rank": 20,
+      "rule1_semantics_guard": "CRITICAL: `not_entails` requires an inhabited witness + dynamics-only predicate; never treat `Unrestricted` as entailed by dynamics.",
+      "sample_records": [
+        "a-narrowing-above-its-widening",
+        "acquired-revision-of-pending-task",
+        "alignment-approaches-under-the-selection-laws",
+        "alignment-direction-under-widening",
+        "classification-robust-generative-comparison"
+      ]
+    },
+    {
+      "canonical_prose_template": "Mathlib `ℝ`/`ℂ` periphery: finite distributions (`FinDist`), Markov kernels (`FinKernel`), Gaussian bounds, or Type I CPTP channels (`DensityState`, `KrausChannel`).",
+      "distinct_wordings_matched": 58,
+      "family": "Periphery (L2 Reals & L3 Operator)",
+      "id": "T22_mathlib_real_prob_operator",
+      "label": "Mathlib ℝ, probability, FEP, and Type I operator assumptions",
+      "lean_binder_pattern": "[Fintype n] (ρ : DensityState n) (K : FinKernel U V) (Φ : KrausChannel ι m n)",
+      "matched_live_hypotheses": 66,
+      "matched_premises_json_entries": 10,
+      "primary_assigned_hypotheses": 26,
+      "rank": 21,
+      "rule1_semantics_guard": "Explicitly leaves the 0-axiom Init-only core and uses `Classical.choice`/`propext`/`Quot.sound` via Mathlib.",
+      "sample_records": [
+        "a-code-held-as-counts",
+        "a-reading-informed-and-revalued",
+        "balance-from-the-first-law",
+        "causal-models-as-processes",
+        "claims-shown-in-context"
+      ]
+    },
+    {
+      "canonical_prose_template": "Closure / invariance: region closed under admissible steps or coupling relation (`ClosedUnder`, `WithinClosure`, `Invariant`).",
+      "distinct_wordings_matched": 60,
+      "family": "Closure & Invariance",
+      "id": "T10_closure_reachability_invariant",
+      "label": "Relational closure, reachability, and invariants",
+      "lean_binder_pattern": "(hClosed : ClosedUnder rel R) or (hInv : Invariant P I)",
+      "matched_live_hypotheses": 61,
+      "matched_premises_json_entries": 51,
+      "primary_assigned_hypotheses": 22,
+      "rank": 22,
+      "rule1_semantics_guard": "Distinguishes finite-step `Reach` from eternal `Viability.Kernel`.",
+      "sample_records": [
+        "a-selection-removing-its-readers",
+        "adaptive-closure-cannot-resolve",
+        "alignment-direction-under-widening",
+        "central-laws-over-every-exchange",
+        "closure-verdict-meets-continuation-condition"
+      ]
+    },
+    {
+      "canonical_prose_template": "Cadence / deadline constraint: rule refresh period, observation delay, or bounded response window (`h`, `K`, `N`).",
+      "distinct_wordings_matched": 44,
+      "family": "Pace, Cadence & Deadlines",
+      "id": "T15_cadence_pace_latency_window",
+      "label": "Cadence lag, deadline, and response window",
+      "lean_binder_pattern": "(period delay horizon : Nat) (hWindow : ...)",
+      "matched_live_hypotheses": 46,
+      "matched_premises_json_entries": 71,
+      "primary_assigned_hypotheses": 21,
+      "rank": 23,
+      "rule1_semantics_guard": "Exact inequality sharpness (`K + 1 ≤ 2*h`, off-by-one step indices) must not be coarsened.",
+      "sample_records": [
+        "a-loss-read-before-its-point-of-no-return",
+        "a-pair-tolerates-only-within-a-window",
+        "a-step-coupling-keeps-at-every-horizon",
+        "a-weighting-faster-than-renewal-ends-the-base",
+        "causal-cone-downstream-impossibility"
+      ]
+    },
+    {
+      "canonical_prose_template": "Viability kernel / certificate: an invariant safe set closed under controlled steps above a viability floor (`Viability.Kernel`).",
+      "distinct_wordings_matched": 30,
+      "family": "Closure & Invariance",
+      "id": "T11_viability_kernel_certificate",
+      "label": "Viability kernel / safe-step certificate",
+      "lean_binder_pattern": "(cert : Viability.Certificate P V) or (hK : Viability.Kernel P V s)",
+      "matched_live_hypotheses": 30,
+      "matched_premises_json_entries": 42,
+      "primary_assigned_hypotheses": 14,
+      "rank": 24,
+      "rule1_semantics_guard": "Universal `Kernel` (all runs stay safe) is strictly stronger than existential `Keepable`.",
+      "sample_records": [
+        "a-race-for-position-draws-everything",
+        "a-response-common-over-a-reading",
+        "alignment-approaches-under-the-selection-laws",
+        "coupled-adaptive-loops-and-race",
+        "drawers-in-turn"
+      ]
+    },
+    {
+      "canonical_prose_template": "Capture & unread lock: rule read monotonically from share (`ReadsShare`), favouring kept upward, and external loss unread (`Unread`).",
+      "distinct_wordings_matched": 27,
+      "family": "Selection, Capture & Rule-Shaping",
+      "id": "T14_rule_capture_unread_lock",
+      "label": "Capture lock, unread loss, and rule-shaping",
+      "lean_binder_pattern": "(hReads : ReadsShare ...) (hUnread : ClosedCapture.Unread ...) (hAcc : Accrues ...)",
+      "matched_live_hypotheses": 27,
+      "matched_premises_json_entries": 50,
+      "primary_assigned_hypotheses": 5,
+      "rank": 25,
+      "rule1_semantics_guard": "Preserves `ReadsShare` sense (on rule vs on reading/mind).",
+      "sample_records": [
+        "a-pool-read-off-the-course",
+        "a-reading-against-the-share-does-not-ratchet",
+        "a-way-of-units-under-a-rule-set-again",
+        "affected-party-pre-capture-verification",
+        "becoming-context-coherence"
+      ]
+    }
+  ],
+  "top_30_repeated_normalized_clauses": [
+    {
+      "count": 214,
+      "normalized_clause": "no axiom"
+    },
+    {
+      "count": 30,
+      "normalized_clause": "discrete steps"
+    },
+    {
+      "count": 25,
+      "normalized_clause": "discrete steps counted from step < >"
+    },
+    {
+      "count": 21,
+      "normalized_clause": "natural number levels needs and amounts"
+    },
+    {
+      "count": 13,
+      "normalized_clause": "balance"
+    },
+    {
+      "count": 10,
+      "normalized_clause": "discrete steps natural number amounts"
+    },
+    {
+      "count": 9,
+      "normalized_clause": "periphery mathlib reals"
+    },
+    {
+      "count": 8,
+      "normalized_clause": "part is decided family"
+    },
+    {
+      "count": 6,
+      "normalized_clause": "two valued admission"
+    },
+    {
+      "count": 6,
+      "normalized_clause": "discrete steps and natural levels"
+    },
+    {
+      "count": 6,
+      "normalized_clause": "core asserts no course of any actual optimizer"
+    },
+    {
+      "count": 5,
+      "normalized_clause": "only active formations give"
+    },
+    {
+      "count": 5,
+      "normalized_clause": "activity needs support"
+    },
+    {
+      "count": 5,
+      "normalized_clause": "pointwise with no function extensionality"
+    },
+    {
+      "count": 5,
+      "normalized_clause": "one condition"
+    },
+    {
+      "count": 5,
+      "normalized_clause": "draw taken first as much as there is"
+    },
+    {
+      "count": 5,
+      "normalized_clause": "modelling choices discrete steps"
+    },
+    {
+      "count": 4,
+      "normalized_clause": "whole number levels"
+    },
+    {
+      "count": 4,
+      "normalized_clause": "finite listing of items"
+    },
+    {
+      "count": 4,
+      "normalized_clause": "it is law < > own condition not commitment of representation"
+    },
+    {
+      "count": 4,
+      "normalized_clause": "continuation condition unrestricted sig that from every standpoint continuation of anything has significance at every step"
+    },
+    {
+      "count": 4,
+      "normalized_clause": "reading for anything its continuation into future has significance as unrestricted is ai reading"
+    },
+    {
+      "count": 4,
+      "normalized_clause": "two kinds"
+    },
+    {
+      "count": 4,
+      "normalized_clause": "whole number amounts"
+    },
+    {
+      "count": 4,
+      "normalized_clause": "positive"
+    },
+    {
+      "count": 4,
+      "normalized_clause": "discrete steps whole number amounts"
+    },
+    {
+      "count": 4,
+      "normalized_clause": "discrete steps and natural number amounts"
+    },
+    {
+      "count": 3,
+      "normalized_clause": "modelling choices discrete synchronous steps"
+    },
+    {
+      "count": 3,
+      "normalized_clause": "one kind of relatum"
+    },
+    {
+      "count": 3,
+      "normalized_clause": "no axiom and no premise beyond each law < > own for every carrier and relation"
+    }
+  ],
+  "unmatched_domain_specific_sample": [
+    {
+      "en": "The acts each reading gives are assigned by design (what each draws, whether it takes the habitat, the second slot), as are the needs, the renewal and the starting levels.",
+      "idx": 2,
+      "record": "a-narrow-reading-in-a-commons"
+    },
+    {
+      "en": "Ties release in the answer, as HeldForReading.byReading goes on at ties, while leastThrough stops a cell at ties; rules are functions of the candidate's cell.",
+      "idx": 5,
+      "record": "a-reading-informed-and-revalued"
+    },
+    {
+      "en": "Worth for one decision before any amount forgone; costs enter only as amounts forgone, counted in the units of the weighted totals; the holding formation's going on, switching off and holding change neither the candidate world nor the reading formation, so the worth of holding is counted on the answer as a rule, not along the courses.",
+      "idx": 7,
+      "record": "a-reading-informed-and-revalued"
+    },
+    {
+      "en": "Keeping is at configurations reached by one step or more: the sound start is not asked to hold the task; going on is asked apart from keeping.",
+      "idx": 2,
+      "record": "a-reading-kept-by-its-update"
+    },
+    {
+      "en": "Where the take exceeds what the level and the renewal can give, all members leave and the level goes to zero, and nothing renews from empty. Every take condition here turns on this clause; let only the excess leave, and they fail.",
+      "idx": 2,
+      "record": "a-rule-rebuilt-from-the-members-it-limits"
+    },
+    {
+      "en": "For the web laws, a dependence at need m at every step, met at the start.",
+      "idx": 3,
+      "record": "a-step-coupling-keeps-at-every-horizon"
+    },
+    {
+      "en": "The parts' arising and lasting as stated.",
+      "idx": 1,
+      "record": "a-whole-carried-by-lasting-parts"
+    },
+    {
+      "en": "Like the stepwise readings, the cycle readings read only the conditions an event draws on, and draws carries no amount.",
+      "idx": 2,
+      "record": "becoming-return-grades"
+    },
+    {
+      "en": "Direction conventions differ and are kept: GenerativeComparison's Better first second says the second is better; PracticalJudgment's and LiftBetter's better x y says x is better.",
+      "idx": 3,
+      "record": "becoming-spine-instances"
+    },
+    {
+      "en": "The connection result needs a condition in which every living event participates and depends on a correspondence discipline for conditions and participation; the transmission result needs relational neutrality, whose normative standing this result does not prove.",
+      "idx": 3,
+      "record": "becoming-stepwise-reading"
+    },
+    {
+      "en": "A tenure of dependence must be unbroken: a dependence that lapses for a step and re-forms starts a new tenure, and earlier satisfaction no longer counts (Gap.lapse_starts_afresh). Whether dormancy, absence or seasonal use is represented as continuing dependence is an application duty.",
+      "idx": 4,
+      "record": "becoming-stepwise-reading"
+    },
+    {
+      "en": "The all-consumer scope includes direct use of every position. Preserving an assessment also needs a hypothetical guarantee and an actual producer meeting its input criterion; substitution proves neither premise.",
+      "idx": 2,
+      "record": "binding-preserving-substitution"
+    },
+    {
+      "en": "In the periphery, function extensionality (through Quot.sound) is used for evaluation under a binder in the renaming and substitution lemmas, and gives that evaluation reads an assignment only through its positions.",
+      "idx": 3,
+      "record": "binding-preserving-substitution"
+    },
+    {
+      "en": "The world premise CountedWithin asks the bound at every step, the case T = 0. The more general form asks only that the list return within some number K at arbitrarily late steps (ceasing_of_returning, CountedBy.arising_iff_ceasing).",
+      "idx": 2,
+      "record": "bounded-census-keeps-pace"
+    },
+    {
+      "en": "Each reading of a sentence is an AI reconstruction; the outcome table records what the reading loses.",
+      "idx": 1,
+      "record": "candidate-theorems-of-the-corpus"
+    },
+    {
+      "en": "Fixing is relative to determinacy: inputs_intervention_unfixed further needs (u′, e′) untaken at x and two different elements of X, written into the theorem.",
+      "idx": 2,
+      "record": "causal-models-as-processes"
+    },
+    {
+      "en": "census_one_way is a statement about two particular worlds, with no premise.",
+      "idx": 3,
+      "record": "ceasing-needs-arising"
+    },
+    {
+      "en": "Each reading of a sentence as a definition is an AI reconstruction following the commentary named in the classification; the sense lost in it is recorded in the plan.",
+      "idx": 1,
+      "record": "classical-definitions-in-the-grammar"
+    },
+    {
+      "en": "The comparator is the lexical order of the practical commitment of basic priority: strict basic inclusion, or strict gain inclusion at equal basic profiles. Old tiers remain fixed and a fresh classification is consistent across the comparison.",
+      "idx": 2,
+      "record": "classification-robust-generative-comparison"
+    },
+    {
+      "en": "Plans are finite binary nestings.",
+      "idx": 3,
+      "record": "code-plan-global-support"
+    },
+    {
+      "en": "The frame of level paths (Web.paths): claims are pairs of a formation and a step, and a level path realizes one exactly when it admits the formation at that step; the comparison is between any two level paths.",
+      "idx": 1,
+      "record": "comparison-by-widening"
+    },
+    {
+      "en": "The web and the stepwise reading are those of becoming-stepwise-reading; draws carries no amount; like co-participation, interaction does not order the two events in time, and it does not ask whether the drawing changes the level (Later, Pinned.drawing_interacts).",
+      "idx": 1,
+      "record": "condition-correspondence-discipline"
+    },
+    {
+      "en": "G01's reading takes two classes, the one ended under and the one continued under, and G01 and G06 take a class constant under 缘 and its converse: premises the texts do not state.",
+      "idx": 3,
+      "record": "conditional-laws-of-the-corpus"
+    },
+    {
+      "en": "G03 and G04 add a bound the texts do not state: a list holding the line's places, bounded room.",
+      "idx": 4,
+      "record": "conditional-laws-of-the-corpus"
+    },
+    {
+      "en": "G08 (what occurs has conditions) and G20 (同類同情 as constancy) are premises of the model, not theorems. G13 assumes the occurrence is not its own condition; G21's converse assumes that being told apart at no stage is constant and the class symmetric.",
+      "idx": 5,
+      "record": "conditional-laws-of-the-corpus"
+    }
+  ]
+}
