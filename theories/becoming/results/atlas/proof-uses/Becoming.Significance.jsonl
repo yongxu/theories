@@ -2,8 +2,8 @@
 {"name": "Becoming.Clearing.clearer_loses_dweller", "uses": ["Becoming.Clearing.admitted_all_without", "Becoming.Clearing.admitted_without", "Becoming.Clearing.dependent", "Becoming.Clearing.unsupported_with", "Becoming.Web.Retains.not_added"]}
 {"name": "Becoming.Clearing.time_bounded_permits", "uses": ["Becoming.Clearing.admits_early", "Becoming.Clearing.clearer_loses_dweller"]}
 {"name": "Becoming.Preemption.not_undermining_yet_loses", "uses": ["Becoming.Flow.Balances.opens_nothing", "Becoming.Flow.WithheldLevels.unique", "Becoming.Preemption.withheld", "Becoming.Web.Retains.not_added"]}
-{"name": "Becoming.ReadsOnlyDynamics.admits_rival", "uses": ["Becoming.bounded_is_rival", "Becoming.bounded_rival"]}
-{"name": "Becoming.ReadsOnlyDynamics.not_entails", "uses": []}
+{"name": "Becoming.ReadsOnlyDynamics.admits_rival", "uses": ["Becoming.EvaluativeIndependence.Independent.admits_rival", "Becoming.bounded_is_rival", "Becoming.bounded_rival"]}
+{"name": "Becoming.ReadsOnlyDynamics.not_entails", "uses": ["Becoming.EvaluativeIndependence.Independent.not_entails"]}
 {"name": "Becoming.Restoring.Inflow.retains_adds", "uses": ["Becoming.Restoring.Inflow.widens", "Becoming.Web.Includes.retains", "Becoming.Web.adds_iff_exceeds"]}
 {"name": "Becoming.Transfer.unordered", "uses": ["Becoming.Transfer.mixed", "Becoming.Web.Retains.not_added", "Becoming.Web.adds_iff_exceeds"]}
 {"name": "Becoming.Unrestricted.not_rival", "uses": ["Becoming.rival_iff_lacks"]}
@@ -21,13 +21,13 @@
 {"name": "Becoming.bounded_in_time_rival", "uses": ["Becoming.rival_of_outside"]}
 {"name": "Becoming.bounded_is_rival", "uses": ["Becoming.rival_iff_lacks"]}
 {"name": "Becoming.bounded_rival", "uses": ["Becoming.rival_of_outside"]}
-{"name": "Becoming.dynamicsLaw_admits_rival", "uses": ["Becoming.ReadsOnlyDynamics.admits_rival", "Becoming.readsOnlyDynamics_of"]}
-{"name": "Becoming.dynamicsLaw_cannot_entail_unrestricted", "uses": ["Becoming.dynamicsLaw_not_entails"]}
-{"name": "Becoming.dynamicsLaw_not_entails", "uses": ["Becoming.ReadsOnlyDynamics.not_entails", "Becoming.readsOnlyDynamics_of"]}
-{"name": "Becoming.excludes_rivals_iff", "uses": ["Becoming.not_rival_iff"]}
-{"name": "Becoming.not_rival_iff", "uses": ["Becoming.rival_iff_lacks"]}
-{"name": "Becoming.not_rival_unrestricted_iff_stable", "uses": ["Becoming.not_rival_iff"]}
-{"name": "Becoming.readsOnlyDynamics_of", "uses": []}
-{"name": "Becoming.rival_iff_lacks", "uses": []}
+{"name": "Becoming.dynamicsLaw_admits_rival", "uses": ["Becoming.EvaluativeIndependence.Independent.admits_rival", "Becoming.EvaluativeIndependence.independent_of_dynamics", "Becoming.bounded_is_rival", "Becoming.bounded_rival"]}
+{"name": "Becoming.dynamicsLaw_cannot_entail_unrestricted", "uses": ["Becoming.EvaluativeIndependence.Independent.cannot_entail", "Becoming.EvaluativeIndependence.independent_of_dynamics"]}
+{"name": "Becoming.dynamicsLaw_not_entails", "uses": ["Becoming.EvaluativeIndependence.Independent.not_entails", "Becoming.EvaluativeIndependence.independent_of_dynamics"]}
+{"name": "Becoming.excludes_rivals_iff", "uses": ["Becoming.EvaluativeIndependence.excludes_rivals_universal_iff"]}
+{"name": "Becoming.not_rival_iff", "uses": ["Becoming.EvaluativeIndependence.not_rivalPredicate_iff"]}
+{"name": "Becoming.not_rival_unrestricted_iff_stable", "uses": ["Becoming.EvaluativeIndependence.not_rivalPredicate_implies_all_iff_dne"]}
+{"name": "Becoming.readsOnlyDynamics_of", "uses": ["Becoming.EvaluativeIndependence.independent_of_dynamics"]}
+{"name": "Becoming.rival_iff_lacks", "uses": ["Becoming.EvaluativeIndependence.rivalPredicate_iff_lacks"]}
 {"name": "Becoming.rival_of_outside", "uses": []}
-{"name": "Becoming.unrestricted_iff_not_rival", "uses": ["Becoming.Unrestricted.not_rival", "Becoming.not_rival_iff"]}
+{"name": "Becoming.unrestricted_iff_not_rival", "uses": ["Becoming.EvaluativeIndependence.all_iff_not_rivalPredicate_of_decidable"]}

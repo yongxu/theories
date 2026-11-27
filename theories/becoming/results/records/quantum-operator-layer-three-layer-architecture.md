@@ -67,6 +67,8 @@ Extends the Theory of Becoming formal map from two semantic layers (deterministi
 - **formal-reuse**: [oplax-history-comparison-and-relational-loss](oplax-history-comparison-and-relational-loss.md). Imports Becoming.OplaxHistory (C2CoupledAlignmentWitness) into BellBlindness.three_layer_blindness_separation and QuantumCommutativeBridge.three_layer_operator_synthesis.
 - **formal-reuse**: [paced-stock-and-cadence-margin-sandwich](paced-stock-and-cadence-margin-sandwich.md). Imports Becoming.PacedStock (slack_certifies_fine_kernel) into PetzRecovery.oplax_paced_petz_summary and QuantumCommutativeBridge.three_layer_operator_synthesis.
 
+**Used by:** [evaluative-independence-universal](evaluative-independence-universal.md) · [generative-viability-core](generative-viability-core.md) · [universal-process-kernel-and-periodic-table](universal-process-kernel-and-periodic-table.md)
+
 <a id="sources--来源"></a>
 ### Sources
 
@@ -84,6 +86,7 @@ Extends the Theory of Becoming formal map from two semantic layers (deterministi
 | provenance | [diagnose_quantum_channel.py](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/diagnose_quantum_channel.py) | — |
 | review | [PAPER-ATTACK.md](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/PAPER-ATTACK.md) | — |
 | receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/quantum-operator-layer-checks/20261126T152956.795759Z/verification.json) | — |
+| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/quantum-operator-layer-checks/20261127T124844.981707Z/verification.json) | — |
 
 Aliases: `QuantumOperatorLayer.three_layer_operator_synthesis`, `QuantumOperatorLayer.pauli_xz_no_joint_povm`, `QuantumOperatorLayer.typeI_center_eq_span_centralProj`, `QuantumOperatorLayer.three_layer_blindness_separation`, `QuantumOperatorLayer.barnum_knill_petz_bound`, `QuantumOperatorLayer.diagState_traceDist_eq_tvDist`, `QuantumOperatorLayer.petz_specializes_to_bayes_any`
 

@@ -351,13 +351,13 @@
  },
  "counts": {
   "A": 33,
-  "B": 31,
+  "B": 32,
   "C": 23,
   "D": 43,
   "E": 10,
   "F": 24,
   "G": 18,
-  "H": 64
+  "H": 66
  },
  "dynamics": [
   {
@@ -62520,13 +62520,13 @@
      },
      {
       "dynamics": [
-       "dynamical-scope-and-reciprocal-stability"
+       "evaluative-independence-universal"
       ],
       "chain": [
        "Becoming.UnifiedDrawdown.witnessed_dynamics_not_entails",
        "Becoming.UnifiedDrawdown.unifiedDrawdown_not_entails",
        "Becoming.dynamicsLaw_not_entails",
-       "Becoming.ReadsOnlyDynamics.not_entails"
+       "Becoming.EvaluativeIndependence.Independent.not_entails"
       ]
      }
     ],
@@ -62683,6 +62683,13 @@
       "used": "Becoming.OpenComposition.replace_left_viable",
       "in": [
        "Becoming.ScopeDynamics.OpenCompositionBridge.reciprocal_defector_replace_viable"
+      ]
+     },
+     {
+      "dynamic": "evaluative-independence-universal",
+      "used": "Becoming.EvaluativeIndependence.Independent.not_entails",
+      "in": [
+       "Becoming.ReadsOnlyDynamics.not_entails"
       ]
      }
     ],
@@ -63618,25 +63625,24 @@
      },
      {
       "dynamics": [
-       "dynamical-scope-and-reciprocal-stability"
+       "evaluative-independence-universal"
       ],
       "chain": [
        "Becoming.AlignmentSpine.AlignmentDichotomy.alignmentSpine_cannot_entail_unrestricted",
        "Becoming.AlignmentSpine.AlignmentDichotomy.alignmentSpine_not_entails",
        "Becoming.dynamicsLaw_not_entails",
-       "Becoming.ReadsOnlyDynamics.not_entails"
+       "Becoming.EvaluativeIndependence.Independent.not_entails"
       ]
      },
      {
       "dynamics": [
-       "dynamical-scope-and-reciprocal-stability"
+       "evaluative-independence-universal"
       ],
       "chain": [
        "Becoming.AlignmentSpine.AlignmentDichotomy.master_alignment_dichotomy",
        "Becoming.AlignmentSpine.AlignmentDichotomy.epistemic_scope_metaethical_boundary",
-       "Becoming.UnifiedDrawdown.unifiedDrawdown_not_entails",
-       "Becoming.dynamicsLaw_not_entails",
-       "Becoming.ReadsOnlyDynamics.not_entails"
+       "Becoming.ReadsNoOrder.not_entails",
+       "Becoming.EvaluativeIndependence.Independent.not_entails"
       ]
      }
     ],
@@ -66985,6 +66991,16 @@
        "Becoming.MasterSpine.whole_architecture_viable_and_coupled",
        "Becoming.EndogenousOrder.CourseMenuGateCase.restoration",
        "Becoming.EndogenousOrder.reciprocal_gate_restores_viable_nash"
+      ]
+     },
+     {
+      "dynamics": [
+       "evaluative-independence-universal"
+      ],
+      "chain": [
+       "Becoming.MasterSpine.k6_ethics_chain_and_firewall",
+       "Becoming.ReadsNoOrder.not_entails",
+       "Becoming.EvaluativeIndependence.Independent.not_entails"
       ]
      }
     ],
@@ -71653,7 +71669,14 @@
     ],
     "chains": [],
     "used_by": [],
-    "shared": [],
+    "shared": [
+     {
+      "theorem": "Becoming.SeamLoop.agree_refutes_factorizing_cert",
+      "also_under": [
+       "universal-process-kernel-and-periodic-table"
+      ]
+     }
+    ],
     "not_read": {
      "theorems_of_the_receipt_without_row": [],
      "receipt_declarations_not_theorems": [
@@ -74640,6 +74663,417 @@
      "theorems_of_the_receipt_without_row": [],
      "receipt_declarations_not_theorems": [],
      "not_in_the_receipt_as_written": []
+    },
+    "no_row": {
+     "in_modules_behind": [],
+     "other": []
+    }
+   }
+  },
+  {
+   "id": "universal-process-kernel-and-periodic-table",
+   "name": {
+    "en": "Two-tier universal process kernel, 4-tier periodic table, and Rule-2-bounded cross-language map"
+   },
+   "family": "H",
+   "mechanism": {
+    "en": "AI-written entry from verified record (Tier 0a Becoming.Frame 0-axiom Init-only + Tier 0b Mathlib Tier B #20 UniversalKernel). Proves non-expansive DPI, contractive-tube viability certificates, L3 commutant-drain viability splits calling Becoming.Frame downward, downward L2 TV-DPI from quantum trace-distance DPI, standalone MetaethicalFirewallWitness via MasterSpine, and four separated Tier +1 classicality predicates."
+   },
+   "records": [
+    "universal-process-kernel-and-periodic-table"
+   ],
+   "standing": [
+    {
+     "record": "universal-process-kernel-and-periodic-table",
+     "status": "recorded-checked",
+     "kind": "theorem"
+    }
+   ],
+   "declarations": [
+    "Becoming.agree_refutes_factorizing_cert",
+    "Becoming.widening_heals_iff",
+    "Becoming.SeamLoop.agree_refutes_factorizing_cert",
+    "UniversalKernel.dpi_iter",
+    "UniversalKernel.ContractiveTube.certifies_kernel",
+    "UniversalKernel.l3_commutant_drain_viability_split",
+    "UniversalKernel.l3_commutant_widening_heals",
+    "UniversalKernel.metaethical_firewall_universal",
+    "UniversalKernel.l3_pauli_not_joint_povm_compatible",
+    "UniversalKernel.l3_pauliZ_not_nondisturbing",
+    "UniversalKernel.l3_full_quantum_violates_bell_local",
+    "UniversalKernel.l3_no_universal_quantum_cloning",
+    "UniversalKernel.l2_kernel_tv_dpi_from_quantum",
+    "UniversalKernel.l3_mixDensity_contractive",
+    "UniversalKernel.universal_kernel_periodic_table_synthesis"
+   ],
+   "base": "periphery",
+   "hypotheses": [
+    {
+     "record": "universal-process-kernel-and-periodic-table",
+     "index": 1,
+     "text": {
+      "en": "Tier 0a (Becoming.Frame) is 0-axiom Init-only inside BecomingKernel (11 modules, receipt becoming-checks/20261127T123436.147575Z). Tier 0b (UniversalKernel, Tier B #20, package BecomingUniversal, layer L0-universal) compiles under unified Lean v4.30.0-rc2 + Mathlib ea11ccc0c5c7c4c562742e918fe2e0b2814a58aa using standard axioms [Classical.choice, Quot.sound, propext] across 5 modules (34 theorems, 69 declarations)."
+     }
+    },
+    {
+     "record": "universal-process-kernel-and-periodic-table",
+     "index": 2,
+     "text": {
+      "en": "ContractiveTube requires bounded one-step contraction relative to reference (0 <= alpha < 1, 0 <= eps, alpha * radius + eps <= radius) and tube soundness into viable; L3 commutant-drain split assumes finite Type I sector multiplicity (j0 != j1)."
+     }
+    }
+   ],
+   "forbids": {
+    "en": "Claiming nontrivial quantitative DPI content from L1 discrete {0,1} embeddings, conflating the four Tier +1 classicality predicates via disjunction, deriving ContractiveTube without alpha < 1 contraction (unitaries/identities only obey alpha = 1 DPI), or treating the Rule-2 5-domain public map or Daoist/classical reading as Lean-proved correspondence."
+   },
+   "exits": [
+    {
+     "to": "quantum-operator-layer-three-layer-architecture",
+     "law": "UniversalKernel.l3_commutant_drain_viability_split",
+     "edge": {
+      "en": "L3 Type I commutant drains call Tier 0a Becoming.agree_refutes_factorizing_cert directly, while four separated Tier +1 predicates mark non-commutative failure boundaries."
+     },
+     "strength": "exact",
+     "records": [
+      "universal-process-kernel-and-periodic-table"
+     ],
+     "source": "theories/becoming/results/records/universal-process-kernel-and-periodic-table.md#laws--规律",
+     "standing": [
+      {
+       "record": "universal-process-kernel-and-periodic-table",
+       "status": "recorded-checked",
+       "kind": "theorem"
+      }
+     ]
+    },
+    {
+     "to": "observational-fidelity-and-multi-regime-error",
+     "law": "UniversalKernel.l2_kernel_tv_dpi_from_quantum",
+     "edge": {
+      "en": "Finite-kernel classical total-variation DPI is derived downward from QuantumOperatorLayer.traceDist_data_processing."
+     },
+     "strength": "exact",
+     "records": [
+      "universal-process-kernel-and-periodic-table"
+     ],
+     "source": "theories/becoming/results/records/universal-process-kernel-and-periodic-table.md#laws--规律",
+     "standing": [
+      {
+       "record": "universal-process-kernel-and-periodic-table",
+       "status": "recorded-checked",
+       "kind": "theorem"
+      }
+     ]
+    },
+    {
+     "to": "six-seam-alignment-loop",
+     "law": "Becoming.SeamLoop.agree_refutes_factorizing_cert",
+     "edge": {
+      "en": "SeamLoop quotient blindness invokes Tier 0a Becoming.Frame directly, while detaching Becoming.World and Becoming.Witnesses from BecomingKernel (13 -> 11 modules)."
+     },
+     "strength": "exact",
+     "records": [
+      "universal-process-kernel-and-periodic-table"
+     ],
+     "source": "theories/becoming/results/records/universal-process-kernel-and-periodic-table.md#laws--规律",
+     "standing": [
+      {
+       "record": "universal-process-kernel-and-periodic-table",
+       "status": "recorded-checked",
+       "kind": "theorem"
+      }
+     ]
+    }
+   ],
+   "transitions": [],
+   "tests": [],
+   "open": [
+    {
+     "en": "Independent cold read of CANONICAL-MAP.md, Periodic Table, and 5-domain Rule-2 map; quantitative lifts under any concrete empirical crack remain open.",
+     "source": "theories/becoming/results/records/universal-process-kernel-and-periodic-table.md#does-not-show--未表明"
+    }
+   ],
+   "valence": "none asserted",
+   "beyond": {
+    "en": "Two-tier cross-substrate kernel unification across Tier 0a (0-axiom Init-only Becoming.Frame) and Tier 0b (Mathlib UniversalKernel) plus 4-tier Periodic Table."
+   },
+   "sources": [
+    "theories/becoming/results/records/universal-process-kernel-and-periodic-table.md#laws--规律"
+   ],
+   "standing_without_record": null,
+   "premises": [
+    {
+     "law": "UniversalKernel.ContractiveTube.certifies_kernel",
+     "takes": [
+      "uk-tier0b-typed-metric-and-contractive-tube"
+     ]
+    },
+    {
+     "law": "UniversalKernel.l3_commutant_drain_viability_split",
+     "takes": [
+      "uk-tier0b-typed-metric-and-contractive-tube",
+      "qol-finite-type1-posdef"
+     ]
+    },
+    {
+     "law": "UniversalKernel.universal_kernel_periodic_table_synthesis",
+     "takes": [
+      "uk-tier0b-typed-metric-and-contractive-tube",
+      "qol-finite-type1-posdef"
+     ]
+    }
+   ],
+   "uses_between_proofs": {
+    "read": 3,
+    "uses": [],
+    "chains": [],
+    "used_by": [],
+    "shared": [
+     {
+      "theorem": "Becoming.SeamLoop.agree_refutes_factorizing_cert",
+      "also_under": [
+       "six-seam-alignment-loop"
+      ]
+     }
+    ],
+    "not_read": {
+     "theorems_of_the_receipt_without_row": [],
+     "receipt_declarations_not_theorems": [],
+     "not_in_the_receipt_as_written": [
+      "UniversalKernel.dpi_iter",
+      "UniversalKernel.ContractiveTube.certifies_kernel",
+      "UniversalKernel.l3_commutant_drain_viability_split",
+      "UniversalKernel.l3_commutant_widening_heals",
+      "UniversalKernel.metaethical_firewall_universal",
+      "UniversalKernel.l3_pauli_not_joint_povm_compatible",
+      "UniversalKernel.l3_pauliZ_not_nondisturbing",
+      "UniversalKernel.l3_full_quantum_violates_bell_local",
+      "UniversalKernel.l3_no_universal_quantum_cloning",
+      "UniversalKernel.l2_kernel_tv_dpi_from_quantum",
+      "UniversalKernel.l3_mixDensity_contractive",
+      "UniversalKernel.universal_kernel_periodic_table_synthesis"
+     ]
+    },
+    "no_row": {
+     "in_modules_behind": [],
+     "other": []
+    }
+   }
+  },
+  {
+   "id": "generative-viability-core",
+   "name": {
+    "en": "Open Viability-Refinement constructive core across L1, continuous L2 FEP bridges, and L3 subalgebras"
+   },
+   "family": "B",
+   "mechanism": {
+    "en": "Unifies partition refinement, closed-loop residual split proposal triggering, inductive viability certification, complementary witness pooling, shared-reserve revocable gates, L2 variational free-energy specialization (tau=0 minimax vs tau=1 FE + cone), and L3 dynamic Type I subalgebra widening under J(O; b) := V_O(b) + ifaceDraw(O)."
+   },
+   "records": [
+    "generative-viability-core"
+   ],
+   "standing": [
+    {
+     "record": "generative-viability-core",
+     "status": "recorded-checked",
+     "kind": "theorem"
+    }
+   ],
+   "declarations": [
+    "GenerativeViability.fiberHeadroom_mono_of_refines",
+    "GenerativeViability.noise_split_weakly_worsens_and_strict_of_fin",
+    "GenerativeViability.boundary_sweet_spot_sandwich",
+    "GenerativeViability.empirical_residual_triggers_split_proposal",
+    "GenerativeViability.inductiveRenewSafe_gives_certificate",
+    "GenerativeViability.complementary_xor_strict_gain_witness",
+    "GenerativeViability.openComponents_sharedPool_gate_bridge",
+    "GenerativeViability.refined_macro_kernel_certifies_viability",
+    "GenerativeViability.variational_burden_minimax_at_zero",
+    "GenerativeViability.variational_burden_freeEnergy_and_cone_iff",
+    "GenerativeViability.operational_widening_qubit_witness",
+    "GenerativeViability.commutative_subalgebra_reduces_to_partition",
+    "GenerativeViability.incompatible_probe_raises_l3_burden",
+    "GenerativeViability.generative_viability_not_entails"
+   ],
+   "base": "any type",
+   "hypotheses": [
+    {
+     "record": "generative-viability-core",
+     "index": 1,
+     "text": {
+      "en": "Lean v4.30.0-rc2 Tier B #21 package (132 theorems / 256 declarations across 3 source submodules + root re-export): Core has 0 axioms (7 compiler-generated structure .mk.injEq constants on propext unused by source declarations); ContinuousFEPBridge and DynamicSubalgebraBoundary import prebuilt Mathlib ea11ccc0c5c7c4c562742e918fe2e0b2814a58aa with standard axioms [Classical.choice, Quot.sound, propext]."
+     }
+    },
+    {
+     "record": "generative-viability-core",
+     "index": 2,
+     "text": {
+      "en": "Finite state/action/probe lists in L1, discrete finite-support distributions in L2 variational bridges, and finite-dimensional Type I matrix direct-sum subalgebras in L3."
+     }
+    }
+   ],
+   "forbids": {
+    "en": "Inferring strict worst-case burden drops on untried actions from finite residual triggers alone, bypassing non-commutative Luders disturbance, or deriving Unrestricted from dynamics."
+   },
+   "exits": [],
+   "transitions": [],
+   "tests": [],
+   "open": [
+    {
+     "en": "Pre-registered v2.3.0 empirical lab (5001..5040) keeps honest defeats on R3 near-floor lagged discovery (0.550 < 0.700), R5 clean counterfactual under high noise (0.675 < 0.700 vs 0.000 wall), and 1 coarse-fiber breach (seed 5029 tick 29) open for future work.",
+     "source": "experiments/generative-viability-lab/RESULTS.md#failure-first-headline-defeated-hypotheses-h3-h5-and-coarse-fiber-breach"
+    }
+   ],
+   "valence": "none asserted",
+   "beyond": {
+    "en": "Tier B #21 constructive core package joining L1 zero-axiom Core, L2 Mathlib FEP bridges, and L3 Type I dynamic subalgebra boundaries."
+   },
+   "sources": [
+    "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/ONE-PAGE-GENERATIVE-CORE.md#the-open-viabilityrefinement-principle-one-page-constructive-core"
+   ],
+   "standing_without_record": null,
+   "premises": [
+    {
+     "law": "GenerativeViability.inductiveRenewSafe_gives_certificate",
+     "takes": [
+      "card-discrete-steps",
+      "gv-inductive-renew-safe-and-monotone-iface"
+     ]
+    }
+   ],
+   "uses_between_proofs": {
+    "read": 0,
+    "uses": [],
+    "chains": [],
+    "used_by": [],
+    "shared": [],
+    "not_read": {
+     "theorems_of_the_receipt_without_row": [],
+     "receipt_declarations_not_theorems": [],
+     "not_in_the_receipt_as_written": [
+      "GenerativeViability.fiberHeadroom_mono_of_refines",
+      "GenerativeViability.noise_split_weakly_worsens_and_strict_of_fin",
+      "GenerativeViability.boundary_sweet_spot_sandwich",
+      "GenerativeViability.empirical_residual_triggers_split_proposal",
+      "GenerativeViability.inductiveRenewSafe_gives_certificate",
+      "GenerativeViability.complementary_xor_strict_gain_witness",
+      "GenerativeViability.openComponents_sharedPool_gate_bridge",
+      "GenerativeViability.refined_macro_kernel_certifies_viability",
+      "GenerativeViability.variational_burden_minimax_at_zero",
+      "GenerativeViability.variational_burden_freeEnergy_and_cone_iff",
+      "GenerativeViability.operational_widening_qubit_witness",
+      "GenerativeViability.commutative_subalgebra_reduces_to_partition",
+      "GenerativeViability.incompatible_probe_raises_l3_burden",
+      "GenerativeViability.generative_viability_not_entails"
+     ]
+    },
+    "no_row": {
+     "in_modules_behind": [],
+     "other": []
+    }
+   }
+  },
+  {
+   "id": "evaluative-independence-universal",
+   "name": {
+    "en": "Universal evaluative independence, coupled value dynamics, and the six-rung scope poset"
+   },
+   "family": "H",
+   "mechanism": {
+    "en": "Any parameter-independent law entails a target across all evaluative instances iff the target already holds for every parameter; positive myopic discounting, Pareto-monotone mixed trade-offs, stochastic risk reversal, cyclic contexts, and observation-blind coupled value updaters keep evaluative parameters non-entailed while a six-rung constructive scope poset separates affected-party veto from unrestricted concern."
+   },
+   "records": [
+    "evaluative-independence-universal"
+   ],
+   "standing": [
+    {
+     "record": "evaluative-independence-universal",
+     "status": "recorded-checked",
+     "kind": "theorem"
+    }
+   ],
+   "declarations": [
+    "Becoming.EvaluativeIndependence.Independent.not_entails",
+    "Becoming.EvaluativeIndependence.Independent.entails_iff_universal",
+    "Becoming.EvaluativeIndependence.coupled_orbit_invariant_beyond_obs",
+    "Becoming.EvaluativeIndependence.mediated_return_stabilizes_wide",
+    "Becoming.EvaluativeIndependence.scope_ladder_strict_separations",
+    "Becoming.EvaluativeBridge.evaluative_independence_master_theorem",
+    "QuantumOperatorLayer.three_layer_evaluative_independence_synthesis"
+   ],
+   "base": "any type",
+   "hypotheses": [
+    {
+     "record": "evaluative-independence-universal",
+     "index": 1,
+     "text": {
+      "en": "Core theorems in Becoming.EvaluativeIndependence and Becoming.EvaluativeBridge use pure Lean Init + Becoming.Prelude with 0 axioms and 0 sorry; Layer 2/3 bridge theorems in QuantumOperatorLayer.EvaluativeFirewallBridge use standard Mathlib axioms [Classical.choice, Quot.sound, propext].",
+      "zh": "核心定理在 Becoming.EvaluativeIndependence 与 Becoming.EvaluativeBridge 中仅用纯 Lean Init 与 Becoming.Prelude 且零公理零 sorry；二、三层桥接定理在 QuantumOperatorLayer.EvaluativeFirewallBridge 中使用标准 Mathlib 公理。"
+     }
+    },
+    {
+     "record": "evaluative-independence-universal",
+     "index": 2,
+     "text": {
+      "en": "Endogenous invariance assumes observations and observational policies agree along the preserved state relation; constructive wide-scope stabilization assumes mediated return strictly exceeds care outlay; affected-party veto non-triviality assumes an unreached formation remains admitted.",
+      "zh": "内生观测不变性假设观测与观测策略在所保持的状态关系上一致；广域稳定逆定理假设介导回报严格大于关切支出；受影响者否决严格弱于无限制关切假设存在未触及且仍获准入的旁观形成。"
+     }
+    }
+   ],
+   "forbids": {
+    "en": "Deriving unrestricted concern, non-myopic discounting, a unique Pareto-monotone mixed aggregation rule, or risk-averse stochastic preference from parameter-independent dynamics alone."
+   },
+   "exits": [],
+   "transitions": [],
+   "tests": [],
+   "open": [
+    {
+     "en": "Empirical testing of dynamic mediated-return and affected-party veto rules on multi-step learner trajectories remains open.",
+     "source": "theories/becoming/results/records/evaluative-independence-universal.md#does-not-show--未表明"
+    }
+   ],
+   "valence": "none asserted",
+   "beyond": {
+    "en": "Zero-axiom L1 EvaluativeIndependence + EvaluativeBridge refactored below Significance, PremiseWitnesses, and RoutesToC, joined into L2/L3 QuantumOperatorLayer.EvaluativeFirewallBridge."
+   },
+   "sources": [
+    "theories/becoming/results/records/evaluative-independence-universal.md#laws--规律"
+   ],
+   "standing_without_record": null,
+   "premises": [
+    {
+     "law": "Becoming.EvaluativeIndependence.Independent.entails_iff_universal",
+     "takes": [
+      "eval-ind-parameter-independent-and-counter-witness"
+     ]
+    },
+    {
+     "law": "Becoming.EvaluativeIndependence.Independent.not_entails",
+     "takes": [
+      "eval-ind-parameter-independent-and-counter-witness"
+     ]
+    }
+   ],
+   "uses_between_proofs": {
+    "read": 6,
+    "uses": [],
+    "chains": [],
+    "used_by": [
+     {
+      "used": "Becoming.EvaluativeIndependence.Independent.not_entails",
+      "dynamic": "dynamical-scope-and-reciprocal-stability",
+      "in": [
+       "Becoming.ReadsOnlyDynamics.not_entails"
+      ]
+     }
+    ],
+    "shared": [],
+    "not_read": {
+     "theorems_of_the_receipt_without_row": [],
+     "receipt_declarations_not_theorems": [],
+     "not_in_the_receipt_as_written": [
+      "QuantumOperatorLayer.three_layer_evaluative_independence_synthesis"
+     ]
     },
     "no_row": {
      "in_modules_behind": [],
@@ -113001,6 +113435,69 @@
     "Lean"
    ],
    "page": "theories/becoming/results/atlas/premises/b.md"
+  },
+  {
+   "id": "uk-tier0b-typed-metric-and-contractive-tube",
+   "name": {
+    "en": "typed distinguishable carrier metric, one-step contraction alpha < 1 into guarded radius R, and finite Type I multiplicity"
+   },
+   "statement": {
+    "en": "ContractiveTube assumes a pseudometric Distinguishability S, contraction factor 0 <= alpha < 1, excursion 0 <= eps with alpha * radius + eps <= radius, and band soundness into viable; l3_commutant_drain_viability_split additionally assumes finite Type I sector multiplicity j0 != j1."
+   },
+   "kind": "hypothesis of a law",
+   "lean": [
+    "UniversalKernel.ContractiveTube.certifies_kernel",
+    "UniversalKernel.l3_commutant_drain_viability_split",
+    "UniversalKernel.universal_kernel_periodic_table_synthesis"
+   ],
+   "holds_in": [],
+   "fails_in": [],
+   "home": "theories/becoming/results/records/universal-process-kernel-and-periodic-table.md#conditions--条件",
+   "seeded_from": [
+    "Lean"
+   ],
+   "page": "theories/becoming/results/atlas/premises/h.md"
+  },
+  {
+   "id": "gv-inductive-renew-safe-and-monotone-iface",
+   "name": {
+    "en": "pre-renewal reserve debit within reserve minus floor, monotone partition interface draw, and accurate reserve lower bound"
+   },
+   "statement": {
+    "en": "InductiveRenewSafe assumes floor + V_O(b) + ifaceDraw(O) <= reserve before step renewal, monotone partition interface draw, and sound reserve lower-bound readings."
+   },
+   "kind": "hypothesis of a law",
+   "lean": [
+    "GenerativeViability.inductiveRenewSafe_gives_certificate"
+   ],
+   "holds_in": [],
+   "fails_in": [],
+   "home": "theories/becoming/results/records/generative-viability-core.md#conditions--条件",
+   "seeded_from": [
+    "Lean"
+   ],
+   "page": "theories/becoming/results/atlas/premises/b.md"
+  },
+  {
+   "id": "eval-ind-parameter-independent-and-counter-witness",
+   "name": {
+    "en": "parameter-independent law (forall d v v', law d v -> law d v'), holding dynamical witness, and counter-parameter"
+   },
+   "statement": {
+    "en": "EvaluativeIndependence.Independent assumes law d v -> law d v' across evaluative parameters, an inhabited holding dynamical instance d0, and a counter-parameter lacking the universal target."
+   },
+   "kind": "hypothesis of a law",
+   "lean": [
+    "Becoming.EvaluativeIndependence.Independent.entails_iff_universal",
+    "Becoming.EvaluativeIndependence.Independent.not_entails"
+   ],
+   "holds_in": [],
+   "fails_in": [],
+   "home": "theories/becoming/results/records/evaluative-independence-universal.md#conditions--条件",
+   "seeded_from": [
+    "Lean"
+   ],
+   "page": "theories/becoming/results/atlas/premises/h.md"
   }
  ],
  "bindings": [
@@ -217544,19 +218041,19 @@
   "printer_sha256": "0fc888421a6cee8283a8e74f7622eeb0e9fb96a77bbeaee4cfb2cb9d5b4d48a6",
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
   "printed_from": {
-   "commit": "3585fa8eea4e27da4a0f53e49888ae4b32b096b0",
-   "core_run": "20261127T021500.926859Z"
+   "commit": "1c04372a071d0b07173090e537c02407d477dce5",
+   "core_run": "20261127T123436.147575Z"
   },
-  "core_sources_sha256": "bf181ff99e05bf7843532d47e54e589e6c1d32a99799855e0e51141f50076595",
+  "core_sources_sha256": "f64d8ab068b575b4a39d60628616fbb48f6cd946584adc109397afabbfa18216",
   "counts": {
-   "modules": 450,
-   "theorems": 23402,
-   "uses_without_row": 63
+   "modules": 452,
+   "theorems": 23493,
+   "uses_without_row": 64
   },
   "counted": {
-   "modules": 450,
-   "theorems": 23402,
-   "uses_without_row": 63
+   "modules": 452,
+   "theorems": 23493,
+   "uses_without_row": 64
   },
   "binds_receipt": true,
   "modules_behind": []

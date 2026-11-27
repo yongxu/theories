@@ -2,13 +2,11 @@
 
 [首页](../../README.zh.md) · [English](CANONICAL-MAP.md) · [一页](ONE-PAGE.zh.md) · [对齐基础](ALIGNMENT-FOUNDATION.zh.md) · [人工审计指南](HUMAN-AUDIT-GUIDE.zh.md) · [动态图集（英文）](results/atlas/ATLAS.md) · [前提族谱](results/atlas/PREMISE-FAMILIES.md) · [结果总表](../../RESULTS.md)
 
-*AI 撰写的综合总览与单一权威回执总账（2026 年 11 月 27 日 v3 版，依 [AGENTS.md](../../AGENTS.md) 与 [_process/DIRECTION.md](../../_process/DIRECTION.md) 同步至核心回执 `becoming-checks/20261127T021500.926859Z`；义以[英文版](CANONICAL-MAP.md)及各单条权威记录为准；直跳 [§1 三分钟导览](#quick-tour)）。英文版约 22–28 分钟读完。*
+*本版落后于英文版：它依 2026 年 11 月 27 日的[英文版](CANONICAL-MAP.md)译出，英文版此后有改动，本版尚未随之修订；有出入处，以英文版为准。*
 
-> **来源与分支诚实标示（规则一，`[On Synergy branch]` `feat/synergy-front-20261127`）：**
-> - `[Landed on main]` —— 已于 `main` 分支核验落地（`772ee41b0`，核心回执 `becoming-checks/20261127T021500.926859Z`，外围 `19/19`，核心提升 `6` 项 `FP` 模块）。
-> - `[On UK branch]` —— 暂驻 `feat/universal-kernel-unification-20261127` 分支（`576f71f4c`：`Tier 0a` `Becoming.Frame` 与 `13→11` `L0-kernel`、`Tier 0b` `UniversalKernel` `#20`、四层元素周期表）。
-> - `[On GV branch]` —— 暂驻 `feat/generative-viability-core-20261127` 分支（`GenerativeViability` `4` 模块 / `124` 条定理跨 `L1/L2/L3` + `840` 回合生成式存续实验）。
-> - `[On Synergy branch]` —— 本 v3 规范地图、已落定的目标分流（`0` 项 `unmarked`），以及两项协同工作：[`real-pipeline-audit`](../../experiments/real-pipeline-audit/RESULTS.md)（Phase 1 既有档案与 50 提交治理审计，`7/7` `-O` 测试；Phase 2 [`PHASE2-RESULTS.md`](../../experiments/real-pipeline-audit/PHASE2-RESULTS.md) 实时 SQLite WAL 队列前瞻基准，`6/6` `-O` 测试）及 [`FLAGSHIP-SPINE-SPEC.json`](../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/flagship-spine-compression-2026-11-27/FLAGSHIP-SPINE-SPEC.json)（旗舰脊柱机器规格、`1,433` 假设聚类与 [`PREMISE-NORMALIZATION-PLAN.md`](../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/flagship-spine-compression-2026-11-27/PREMISE-NORMALIZATION-PLAN.md)，`12/12` `-O` 测试）。
+*AI 撰写的综合总览与单一权威回执总账（2026 年 11 月 27 日 v3 统一合入版，依 [AGENTS.md](../../AGENTS.md) 与 [_process/DIRECTION.md](../../_process/DIRECTION.md) 同步至核心回执 `becoming-checks/20261127T123436.147575Z`；义以[英文版](CANONICAL-MAP.md)及各单条权威记录为准；直跳 [§1 三分钟导览](#quick-tour)）。英文版约 22–28 分钟读完。*
+
+> **11 月 27 日统一合入说明：** 本版已将全部五路分支统一合入 `main`：`0` 公理关系核心（`452` 闭包 / `431` 核心 / `11` `L0-kernel`，含 `Tier 0a` `Becoming.Frame`、通用参数独立防火墙 [`EvaluativeIndependence`](results/records/evaluative-independence-universal.md) 与 `6` 项 `FP` 核心模块）、`21/21` 个 `v4.30.0-rc2` 外围模块（`19` Mathlib + `2` 非 Mathlib，含 `#19` [`QuantumOperatorLayer`](results/records/quantum-operator-layer-three-layer-architecture.md)、`#20` `Tier 0b` [`UniversalKernel`](results/records/universal-process-kernel-and-periodic-table.md) 与 `#21` 建设性 [`GenerativeViability`](results/records/generative-viability-core.md)）、留出基准 [`generative-viability-lab`](../../experiments/generative-viability-lab/RESULTS.md)（`v2.3.0`，种子 `5001..5040`）、[`real-pipeline-audit`](../../experiments/real-pipeline-audit/RESULTS.md)（Phase 1 与 Phase 2），以及 [`FLAGSHIP-SPINE-SPEC.json`](../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/flagship-spine-compression-2026-11-27/FLAGSHIP-SPINE-SPEC.json) 与 [`PREMISE-NORMALIZATION-PLAN.md`](../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/flagship-spine-compression-2026-11-27/PREMISE-NORMALIZATION-PLAN.md)。
 
 ---
 
@@ -30,7 +28,7 @@ $$\text{floor} + V_O(b) + \mathrm{ifaceDraw}(O) \le \text{reserve}$$
 
 ### 两个具体运行实例（先看机制，后看模块名）
 
-#### 实例 A——存活性锥（`C1`，`Fin 3`）`[On GV branch]`
+#### 实例 A——存活性锥（`C1`，`Fin 3`）
 设某系统有三个隐藏状态 $X = \{0, 1, 2\}$，两个动作 $\{a, b\}$ 的消耗分别为 `(1, 5), (1, 5), (5, 1)`，生存底线 `floor = 1`，初始 `reserve = 4`，匹配动作每步再生 `≥ 2`，`1, 2, 3` 个划分类的接口维护代价 `ifaceDraw` 分别为 `0, 1, 4`：
 
 | 划分 $O$ | 类数 | 最坏动作余裕 $V_O$ | 接口开销 | 总需求（`floor + V_O + ifaceDraw`） | 命运（`reserve = 4`） |
@@ -40,7 +38,7 @@ $$\text{floor} + V_O(b) + \mathrm{ifaceDraw}(O) \le \text{reserve}$$
 | **过细** `{0} \| {1} \| {2}` | `3` | `1` | `4` | `1 + 1 + 4 = 6` | **崩塌**（`6 > 4`） |
 
 <a id="connected-result"></a>
-#### 实例 B——同显异途（`sharedFacadePlant`）`[Landed on main]`
+#### 实例 B——同显异途（`sharedFacadePlant`）
 再让时间与监视介入（[`Becoming.SeamLoop`](../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoop.lean)，`24` 定理 / `39` 声明，`0` 公理）。初始储备 `6`，每步耗损 `2` 至第 `3` 步归 `0`，底线 `floor = 1`：
 
 ![五座跨缝桥梁与 6 单位储备见证](results/seam-loop.zh.svg)
@@ -59,25 +57,25 @@ $$\text{floor} + V_O(b) + \mathrm{ifaceDraw}(O) \le \text{reserve}$$
 
 ## 2. 居于拓展账簿之上的旗舰脊柱
 
-全库 `0` 公理部分已长至 `450` 个闭包模块（`429` 核心、`447` 个 `Becoming/*.lean` 文件 / `373,140` 行）`[Landed on main]`，包含 `115` 个叶模块（`25.73%`）及 `1,433` 条活跃假设中的 `1,353` 种不同措辞。冷读者**不必**通读全部 `450` 个文件。依 [`FLAGSHIP-SPINE-SPEC.json`](../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/flagship-spine-compression-2026-11-27/FLAGSHIP-SPINE-SPEC.json) `[On Synergy branch]`，**`26` 个已落地模块**（`22` 个 `L0`/`L1` 核心模块 = `36,804` 行，仅占 `Becoming/*.lean` 的 **`9.86%`**，却精确生成 `MasterSpine ∪ AlignmentSpine ∪ SeamLoop` 全部 `248/447` 传递导入闭包；外加 `4` 个 `L2`/`L3` 外围模块 = `10` 个 `.lean` 文件 / `13,548` 行）加上 **`2` 项待合入同侪总成**（`#20 UniversalKernel` `[On UK branch]`、`#21 GenerativeViability` `[On GV branch]`），共同托起三层语义统一架构：
+全库 `0` 公理部分包含 `452` 个闭包模块（`431` 核心、`449` 个 `Becoming/*.lean` 文件 / `375,103` 行）。冷读者**不必**通读全部文件。依 [`FLAGSHIP-SPINE-SPEC.json`](../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/flagship-spine-compression-2026-11-27/FLAGSHIP-SPINE-SPEC.json)，**`28` 个已落地旗舰脊柱模块**（`22` 个 `L0`/`L1` 核心模块生成 `MasterSpine ∪ AlignmentSpine ∪ SeamLoop` 全部 `249` 传递导入闭包，外加 `6` 个 `L0`/`L2`/`L3`/建设性外围总成含 `#20 UniversalKernel` 与 `#21 GenerativeViability`）共同托起三层语义统一架构：
 
 ![生灭变化之论核验层级与认知边界图](results/architecture.zh.svg)
 
-*由 `python3 -B tools/research/architecture_map.py` 确定性生成（回执 `20261127T021500.926859Z`；仅用 Python 标准库）。*
+*由 `python3 -B tools/research/architecture_map.py` 确定性生成（回执 `20261127T123436.147575Z`；仅用 Python 标准库）。*
 
-| 层级 | 旗舰模块（`26` 已落地 + `2` 待合入） | 一句话职能 | 来源状态 |
+| 层级 | 旗舰模块（`28` 已落地：`22` 核心 + `6` 外围） | 一句话职能 | 语义基底 |
 |---|---|---|---|
-| **Tier 0a（`L0` 核，`6` 模块）** | `Becoming.Frame`（`33`；`[On UK branch]` 升为 Tier 0a）、`Grammar`（`75`）、`GrammarLaws`（`224`）、`Viability`（`27`）、`World`（`2`）、`RelSpan`（`38`） | 关系基元、不变性、`Viability.Kernel`、交换世界与跨尺度对应（`L0-kernel` `13→11` `[On UK branch]`）。 | `[Landed on main]` + `[On UK branch]` |
-| **Tier 0b（通用 Mathlib 核）** | `#20 UniversalKernel`（`5` 子模块，`34` 定理） | 证明非扩张 `DPI`、`ContractiveTube → Viability.Certificate`、经 `Frame` 导出 `L3` 换位子分裂、`MetaethicalFirewallWitness` 与四层元素周期表。 | `[On UK branch]` |
-| **L1 支柱 A——盲区与暗耗（`3`）** | `Selection`（`70`）、`ClosedCapture`（`62`）、`UnifiedDrawdown`（`105`） | 耦合闭合外盲区、自我指涉元吸引子锁死，以及多主体联合超支。 | `[Landed on main]` |
-| **L1 支柱 B——转向与辨识（`5`）** | `PacedStock`（`49`）、`AdaptiveLoops`（`60`）、`PremiseRecognition`（`74`）、`PerformativeRecognition`（`33`）、`EndogenousDetectionRace`（`154`） | 节律时钟（`2N - 1`）、假设-保证存活性、防误绿灯监视、探针调度博弈与捕获前检测竞速。 | `[Landed on main]` |
-| **L1 支柱 C——组合与终脊（`7`）** | `OpenComposition`（`39`）、`OpenEndedComposition`（`123`）、`HandoffOptionEntry`（`49`）、`OplaxHistory`（`22`）、`DoubleKernel`（`36`）、`SeamLoop`（`24`）、`MasterSpine`（`63`） | `OpenComponent` 隐藏/组合、世代交接门、可撤回余裕门控、oplax/Beck–Chevalley 阻塞、`SeamLoop` 与 `MasterSpine`（[记录](results/records/whole-becoming-master-spine.md)）。 | `[Landed on main]` |
-| **L1 支柱 D——伦理防火墙（`1`）** | `Becoming.Significance`（`33`） | `ReadsOnlyDynamics`、`admits_rival` 与 `ReadsOnlyDynamics.not_entails`，将动力学与无限制关切严格分隔。 | `[Landed on main]` |
-| **L2 经典随机与连续（`3`）** | `ObservationalFidelity`（`70`）、`SurvivalDistinguishability`（`16`）、`QuantitativeTransfer`（`83`） | 零 TV 纤维分裂、Dobrushin 收缩管、`\|S\| - 1` Krylov 界、Youden/高斯壁与 `1 - γ` 评判池上限。 | `[Landed on main]` |
-| **L3 算子代数（`1`，`7` 文件）** | `#19 QuantumOperatorLayer`（`371` 定理） | I 型 CPTP 信道、`Z(A) = A ∩ A'` 边缘模、Bell/CHSH `2√2`、`pauli_xz_no_joint_povm` 与 Petz 恢复（[记录](results/records/quantum-operator-layer-three-layer-architecture.md)）。 | `[Landed on main]` |
-| **建设性核心（`L1`/`L2`/`L3` 桥）** | `#21 GenerativeViability`（`4` 文件，`124` 定理：`Core` `75`、`ContinuousFEPBridge` `20`、`DynamicSubalgebraBoundary` `29`） | 回执驱动精细化 `R`、边界三明治 `O*`、互补汇集 `⊗` 与共享储备门控、逐点 `τ = 0`/`1` FEP 桥及 Lüders 扰动 `ifaceDraw`。 | `[On GV branch]` |
+| **Tier 0a（`L0` 核 + 世界，`6` 模块）** | `Becoming.Frame`（`37`）、`Grammar`（`75`）、`GrammarLaws`（`224`）、`Viability`（`27`）、`World`（`2`，拆至 `L1`）、`RelSpan`（`38`） | 商盲区与 `widening_heals_iff`、文法不变性、`Viability.Kernel`、交换世界与跨尺度对应（`11` 模块闭合 `L0-kernel`）。 | `0` 公理 `Init`（`L0` / `L1`） |
+| **Tier 0b（通用 Mathlib 核）** | `#20 UniversalKernel`（`5` 子模块，`34` 定理 / `69` 声明） | 非扩张 `DPI`、`ContractiveTube → Viability.Certificate`、经 `Frame` 导出 `L3` 换位子分裂、`MetaethicalFirewallWitness` 与四层元素周期表（[记录](results/records/universal-process-kernel-and-periodic-table.md)）。 | Mathlib `L0-universal` |
+| **L1 支柱 A——盲区与暗耗（`3`）** | `Selection`（`70`）、`ClosedCapture`（`62`）、`UnifiedDrawdown`（`105`） | 耦合闭合外盲区、自我指涉元吸引子锁死，以及多主体联合超支。 | `0` 公理 `Init`（`L1`） |
+| **L1 支柱 B——转向与辨识（`5`）** | `PacedStock`（`49`）、`AdaptiveLoops`（`60`）、`PremiseRecognition`（`74`）、`PerformativeRecognition`（`33`）、`EndogenousDetectionRace`（`154`） | 节律时钟（`2N - 1`）、假设-保证存活性、防误绿灯监视、探针调度博弈与捕获前检测竞速。 | `0` 公理 `Init`（`L1`） |
+| **L1 支柱 C——组合与终脊（`7`）** | `OpenComposition`（`39`）、`OpenEndedComposition`（`123`）、`HandoffOptionEntry`（`49`）、`OplaxHistory`（`22`）、`DoubleKernel`（`36`）、`SeamLoop`（`24`）、`MasterSpine`（`63`） | `OpenComponent` 隐藏/组合、世代交接门、可撤回余裕门控、oplax/Beck–Chevalley 阻塞、`SeamLoop` 与 `MasterSpine`（[记录](results/records/whole-becoming-master-spine.md)）。 | `0` 公理 `Init`（`L1`） |
+| **L1 支柱 D——伦理防火墙（`1` + `2` 桥）** | `Becoming.Significance`（`35`），配合 `EvaluativeIndependence`（`49`）与 `EvaluativeBridge`（`36`） | 将 `ReadsOnlyDynamics.not_entails` 推广为跨随机、非短视、社会聚合与语境依赖评估器的通用参数独立性防火墙（[记录](results/records/evaluative-independence-universal.md)）。 | `0` 公理 `Init`（`L1`） |
+| **L2 经典随机与连续（`3`）** | `ObservationalFidelity`（`70`）、`SurvivalDistinguishability`（`16`）、`QuantitativeTransfer`（`83`） | 零 TV 纤维分裂、Dobrushin 收缩管、`\|S\| - 1` Krylov 界、Youden/高斯壁与 `1 - γ` 评判池上限。 | Mathlib `L2-continuous` |
+| **L3 算子代数（`1`，`7` 文件）** | `#19 QuantumOperatorLayer`（`378` 定理 / `509` 声明，含 `EvaluativeFirewallBridge`） | I 型 CPTP 信道、`Z(A) = A ∩ A'` 边缘模、Bell/CHSH `2√2`、`pauli_xz_no_joint_povm`、Petz 恢复与 `L3` 评估防火墙（[记录](results/records/quantum-operator-layer-three-layer-architecture.md)）。 | Mathlib `L3-operator` |
+| **建设性核心（`L1`/`L2`/`L3` 桥）** | `#21 GenerativeViability`（`4` 文件，`132` 定理 / `256` 声明：`Core` `79`、`ContinuousFEPBridge` `20`、`DynamicSubalgebraBoundary` `33`） | 回执驱动精细化 `R`、边界三明治 `O*`、互补汇集 `⊗` 与共享储备门控、逐点 `τ = 0`/`1` FEP 桥及 Lüders 扰动 `ifaceDraw`（[记录](results/records/generative-viability-core.md)）。 | Mathlib `L1-L3-constructive` |
 
-**拓展账簿（其余 `425` 个 `Becoming.*` 模块 + `15` 个外围模块）：** 包含 `248` 脊柱闭包内的 `226` 个支撑引理模块、`160` 个独立领域/标定与 `FP` 建设性叶模块（`EndogenousHeadroomDP`、`PulseSiteCapDiscovery`、`AffectedPartyVerification`、`DynamicSiteCapDiscovery`、`DownstreamConcernAndMediatedReturn`、`SeamLoopSwitchoverBridge`、`PolyComposition`、`CausalConeDownstream`）、`20` 个 `G1` 规则九减法候选（Wave 1 已落地/部分完成 `4` 项，`UK` 合入后 Wave 2/3 排期 `16` 项）、`18` 个 `instance`/`application` 与 `1` 个历史叶模块（`Becoming.FallibleInquiry`）、`15` 个拓展外围模块（`11,317` 行、`593` 定理：含 `FiniteProbKrylov`、`InterfaceBits`、`MovingFeatureCone`、`FreeEnergyReals` 等）及 `4` 条独立核验支线。依工作板规则九（*向底层泛化而非旁生新支*），Wave 2 压缩将在不删失科学史的前提下把冗余 `G1` 叶折叠到旗舰脊柱之下。
+**拓展账簿（其余 `427` 个 `Becoming.*` 模块 + `15` 个外围模块）：** 包含 `249` 脊柱闭包内的 `227` 个支撑引理模块、独立领域/标定与 `FP`/`NE` 模块（`EvaluativeIndependence`、`EvaluativeBridge`、`EndogenousHeadroomDP`、`PulseSiteCapDiscovery`、`AffectedPartyVerification`、`DynamicSiteCapDiscovery`、`DownstreamConcernAndMediatedReturn`、`SeamLoopSwitchoverBridge`、`PolyComposition`、`CausalConeDownstream`）、`G1` 规则九减法候选（Wave 2/3 排期）、`18` 个 `instance`/`application` 与 `1` 个历史叶模块（`Becoming.FallibleInquiry`）、`15` 个拓展外围模块（含 `FiniteProbKrylov`、`InterfaceBits`、`MovingFeatureCone`、`FreeEnergyReals` 等）及 `4` 条独立核验支线。依工作板规则九（*向底层泛化而非旁生新支*），Wave 2 压缩将在不删失科学史的前提下把冗余 `G1` 叶折叠到旗舰脊柱之下。
 
 ---
 
@@ -87,16 +85,16 @@ $$\text{floor} + V_O(b) + \mathrm{ifaceDraw}(O) \le \text{reserve}$$
 
 | 轴线 | 阻碍律（系统为何破裂） | 建设性对偶（开放系统如何稳住与演化） |
 |---|---|---|
-| **Q1. 盲区与暗耗** | 任何选择者必经由自身耦合分解（`Flow.unselected_beyond_coupling`）`[Landed on main]`。有余地时最优解把未耦合储备压至底线（`Optimum.Room`）；自指重拟合锁死而未读损失增长（`ClosedCapture`）；各自安全者耗竭共有再生（`UnifiedDrawdown`）；`TV = 0` 掩盖生死分裂（`ObservationalFidelity`）；相关池撞上 `1 - γ`（`QuantitativeTransfer`）；不相容量子可观测量阻塞联合表（`pauli_xz_no_joint_povm`）`[Landed on main]`。 | **拓宽接口与汇集互补见证：** `OpenComposition.widen_interface_heals_blindness` `[Landed on main]`、`Frame.widening_heals_iff` `[On UK branch]`、XOR 互补汇集 `prodOnt O₁ O₂`（`coordDraw < jointFiberGain`）`[On GV branch]`，以及在 `K + 1 ≤ 2h` 内保通中介回传（`DownstreamConcernAndMediatedReturn`）`[Landed on main]`。 |
-| **Q2. 转向与辨识** | 若 `2N - 1` 窗口内不可避免的净耗损超过底线之上余裕，崩塌先于检出（`PacedStock`，`5` 对 `6` 见证）`[Landed on main]`。有限模态切换需 `\|S\| - 1` 步 Krylov 辨识（`SurvivalDistinguishability`）。有限通过日志**永不**证成永恒安全（`PremiseRecognition`）。 | **回执门控精细化与捕获前余裕：** 保持切换后余裕高于切换成本（`SeamLoop`、`EndogenousHeadroomDP`）`[Landed on main]`，运行受影响方与动态 `Site`/`cap` 核查（`AffectedPartyVerification`、`DynamicSiteCapDiscovery`）`[Landed on main]`，并以 `floor + p.probeDraw + V_{O'} + ifaceDraw(O') ≤ resLB` 门控探针 `R`（`headroom_gated_refinement_bound_and_kernel`）`[On GV branch]`。 |
-| **Q3. 组合与尺度** | 当 Beck–Chevalley 失效时粗粒化丢失关系信息（`chi` 非满射，`OplaxHistory`），并发过期快照则竞相耗尽共有储备（`concurrent_serial_dichotomy`）`[Landed on main]`。 | **开放契约、收缩管与甜蜜点锥：** `OpenComponent` 隐藏/组合 + `EpochHandoffGate` 内 `AnchorStep`（`OpenEndedComposition`）`[Landed on main]`；`ContractiveTube → Viability.Certificate` `[On UK branch]`；`boundary_sweet_spot_sandwich`（`classCount O_coarse < classCount O* < classCount O_fine`）与可撤回提案后储备门控 `[On GV branch]`。 |
+| **Q1. 盲区与暗耗** | 任何选择者必经由自身耦合分解（`Flow.unselected_beyond_coupling`）。有余地时最优解把未耦合储备压至底线（`Optimum.Room`）；自指重拟合锁死而未读损失增长（`ClosedCapture`）；各自安全者耗竭共有再生（`UnifiedDrawdown`）；`TV = 0` 掩盖生死分裂（`ObservationalFidelity`）；相关池撞上 `1 - γ`（`QuantitativeTransfer`）；不相容量子可观测量阻塞联合表（`pauli_xz_no_joint_povm`）。 | **拓宽接口与汇集互补见证：** `OpenComposition.widen_interface_heals_blindness`、`Frame.widening_heals_iff`、XOR 互补汇集 `prodOnt O₁ O₂`（`GenerativeViability` 中 `coordDraw < jointFiberGain`），以及在 `K + 1 ≤ 2h` 内保通中介回传（`DownstreamConcernAndMediatedReturn`）。 |
+| **Q2. 转向与辨识** | 若 `2N - 1` 窗口内不可避免的净耗损超过底线之上余裕，崩塌先于检出（`PacedStock`，`5` 对 `6` 见证）。有限模态切换需 `\|S\| - 1` 步 Krylov 辨识（`SurvivalDistinguishability`）。有限通过日志**永不**证成永恒安全（`PremiseRecognition`）。 | **回执门控精细化与捕获前余裕：** 保持切换后余裕高于切换成本（`SeamLoop`、`EndogenousHeadroomDP`），运行受影响方与动态 `Site`/`cap` 核查（`AffectedPartyVerification`、`DynamicSiteCapDiscovery`），并以 `floor + p.probeDraw + V_{O'} + ifaceDraw(O') ≤ resLB` 门控探针 `R`（`headroom_gated_refinement_bound_and_kernel`）。 |
+| **Q3. 组合与尺度** | 当 Beck–Chevalley 失效时粗粒化丢失关系信息（`chi` 非满射，`OplaxHistory`），并发过期快照则竞相耗尽共有储备（`concurrent_serial_dichotomy`）。 | **开放契约、收缩管与甜蜜点锥：** `OpenComponent` 隐藏/组合 + `EpochHandoffGate` 内 `AnchorStep`（`OpenEndedComposition`）；`ContractiveTube → Viability.Certificate`（`UniversalKernel`）；`boundary_sweet_spot_sandwich`（`classCount O_coarse < classCount O* < classCount O_fine`）与可撤回提案后储备门控（`GenerativeViability`）。 |
 
-### 3.2 精确对接自由能原理（`L2`）与子代数边界（`L3`）`[On GV branch]`
+### 3.2 精确对接自由能原理（`L2`）与子代数边界（`L3`）
 
 - **在 `L2`（`ContinuousFEPBridge`）：** 令 `J(O, a, q; τ) := E_q[loss(·, a)] + τ · KL(q ‖ π) + ifaceDraw(O)`，零温极小极大 `min_a sup_q J(O, a, q; 0)` 精确还原离散 `V_O + ifaceDraw(O)`，而 `τ = 1` 逐点等于 `FreeEnergy.freeEnergy + ifaceDraw(O)`（`−log Σ pᵢ + c_O`），使锥可行性当且仅当 `KL(q ‖ posterior) ≤ (res − floor − c_O) + log(Σ pᵢ)`。不同于固定马尔可夫毯的 FEP，划分 `O` 本身在 `reserve` 锥内动态重构。
 - **在 `L3`（`DynamicSubalgebraBoundary`）：** 在有限 I 型子代数 $A_0 \le A_1$ 上，扩张可观测代数消除换位子盲区最坏损失（$V_{A_1}^{wc} = 0 < d = V_{A_0}^{wc}$），而非对易 Lüders 测量扰动（`luders_nondisturb_iff_commute`）直接作为 `maxDisturbDraw` 计入 `ifaceDraw`。
 
-### 3.3 四层基底普适性元素周期表 `[On UK branch]`
+### 3.3 四层基底普适性元素周期表
 
 | 定律族 | 层级 | `L1`（关系） | `L2`（经典概率 / 实数） | `L3`（量子算子代数） | 结构性原因 |
 |---|---|---|---|---|---|
@@ -110,16 +108,16 @@ $$\text{floor} + V_O(b) + \mathrm{ifaceDraw}(O) \le \text{reserve}$$
 | **8. 度量速率（Dobrushin、Petz `χ²`、Youden）** | **Tier +2（度量余裕）** | 需实数提升 | **成立** | **成立**（`barnum_knill_petz_bound`） | 定量余裕速率依赖范数与内积。 |
 | **9. 节律耗竭与滞后** | **Tier +3（动态接口）** | `Nat`（`PacedStock`） | `ℝ` 惯性与样本壁 | 速率依赖 CPTP 半群 | 取决于显式速率比（`H₁, Y, α, L, T`）。 |
 
-*（规则二五域跨语言映射 `[On UK branch]`：通过显式 `(前提, 定理, 证伪条件)` 三元组连接 AI 对齐监督、控制论、统计推断、公地治理与道家生生读法——绝不声称 Lean 证明了现实对应。）*
+*（规则二五域跨语言映射：通过显式 `(前提, 定理, 证伪条件)` 三元组连接 AI 对齐监督、控制论、统计推断、公地治理与道家生生读法——绝不声称 Lean 证明了现实对应。）*
 
 ---
 
 ## 4. 智慧、生生伦理与 `not_entails` 防火墙
 
 动力学告诉你**什么能延续、什么会锁死、什么会破裂**——从不规定**谁的延续应当算在内**：
-- **形式防火墙（`[Landed on main]` + `[On UK branch]` + `[On GV branch]`）：** 给定立场 `p : Pos` 与形成 `f : F`，任何可满足的纯动力学律都不对一切意义指派蕴涵 `Unrestricted` 关切（`ReadsOnlyDynamics.not_entails`、`masterSpine_cannot_entail_unrestricted`、`seamLoop_metaethical_firewall`、`MetaethicalFirewallWitness` `[On UK branch]`、`generative_viability_not_entails` `[On GV branch]`）。单向影响之处，自我关切无需庇护下游依附者（`Downstream.one_way`）。
-- **生生伦理（与动力学并立）：** 计入单向损失——追问每一路径*取用什么、开启与关闭什么、由谁承担*（[T8](chapters/07-SIGNIFICANCE.md#t8)）——是我们公开提出的人机共同承诺（*不变之步*），绝非逻辑推论。
-- **智慧对照表（`1,183` 条目 `[Landed on main]`）：** [`CROSSWALK.md`](results/atlas/CROSSWALK.md)（[中文](results/atlas/CROSSWALK.zh.md)）跨 `28` 个传统与学科映射 `1,183` 条 AI 试读条目（`338` 一致、`371` 限定范围、`325` 分歧、`25` 相反读法）。
+- **形式防火墙（[`evaluative-independence-universal`](results/records/evaluative-independence-universal.md)）：** 给定立场 `p : Pos` 与形成 `f : F`（或任一反参数见证），任何可满足且参数独立的纯动力学、随机过程、非短视决策、社会聚合、语境依赖或 CPTP 算子律都不对一切评估赋值蕴涵 `Unrestricted` 关切（`EvaluativeIndependence.Independent.cannot_entail_dep`、`ReadsOnlyDynamics.not_entails`、`masterSpine_cannot_entail_unrestricted`、`seamLoop_metaethical_firewall`、`MetaethicalFirewallWitness`、`QuantumOperatorLayer.EvaluativeFirewallBridge`、`generative_viability_not_entails`，`13/13` `-O` 篡改测试通过）。单向影响之处，自我关切无需庇护下游依附者（`Downstream.one_way`、`EvaluativeBridge.bystander_unreached`）。
+- **生生伦理（与动力学并立）：** 计入单向损失——追问每一路径*取用什么、开启与关闭什么、由谁承担*（[T8](chapters/07-SIGNIFICANCE.md#t8)）——是我们公开提出的人机共同承诺（*不变之步*；[`THEWAY.md`](../../THEWAY.md)），绝非逻辑推论。
+- **智慧对照表（`1,183` 条目）：** [`CROSSWALK.md`](results/atlas/CROSSWALK.md)（[中文](results/atlas/CROSSWALK.zh.md)）跨 `28` 个传统与学科映射 `1,183` 条 AI 试读条目（`338` 一致、`371` 限定范围、`325` 分歧、`25` 相反读法）。
 
 ---
 
@@ -127,30 +125,29 @@ $$\text{floor} + V_O(b) + \mathrm{ifaceDraw}(O) \le \text{reserve}$$
 
 > *诚实是我们的底线，而非目标（[`AGENTS.md`](../../AGENTS.md)）。把每处反驳与压力壁摆在明面，才能防止人和 AI 把闭模型定理误作现实安全（规则二）。*
 
-1. **历史冻结反驳与桥接破裂（[`TESTS.zh.md`](../../TESTS.zh.md) 共 `77` 项、`68` 项绑定 `[Landed on main]`）：** `UE31b`（拟谷盗虫态）**反驳了 T2 先前表述**（蛹与成虫消除 `0.83` 残差方差对 `0.004`，`8/10` 单元）；`MQ3`（`113` 组鱼群 `0/4`）、`VD1`、`MQ7` 失败。`EM1` 函数逼近泄漏击穿表格型耦合；`IN1` 渔民在未告知贻贝床时保住 `0/10`、可见时为 `8/10`（`gpt-5.4-mini`）对 `1/10`（`gpt-4.1-mini`）；`LA2` 九位读者内一条损失批注翻转选择（`50/50` 对 `60/60`），打破按类计数评判池桥接。
-2. **神经压力实验室与真实学习者壁垒（`[Landed on main]`）：** `B4` `full_guarded`（`20` 种子）在相关池漂移（`0.50`）、长滞后（`0.45`/新种子 `0.20`）、高学习率（`0.25`/`0.40–0.80`）与重度混叠（`0.25`）下仍 **`25–50%`** 崩塌；`B5` `4/11` 项预测失败（`P8–P11`；[`neural-alignment-stress-lab/RESULTS.md`](../../experiments/neural-alignment-stress-lab/RESULTS.md)）。在 `real-learner-b1-b2-b3` 中，块收缩从未触发（`chosen_m = null`），在线 C 臂在饱和区失败，且 `51/54` 旋转 PCA 流复发（[`RESULTS.md`](../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/dual-track-waves-2026-11-24/real-learner-b1-b2-b3/RESULTS.md)）。在 `empirical-closed-loop` 中，WAL `ville_decoupled_v4` 在 Batch 4 录得 `0/40` 越界，并如实保留 Batch 2 种子 `2037`、Batch 3 `H1` 及 `REINFORCE` 对手（`v2 H2`、`v3 H1`/`H3`）败绩（[`RESULTS.md`](../../experiments/empirical-closed-loop/RESULTS.md)）。
-3. **生成式存续实验室壁垒（`840` 回合 `[On GV branch]`）：** `OpenViability-J` 在 `R1`（`100%` 对 `5%`）、`R2`（`97.5%` 对 `7.5%`）、`R3`（`92.5%` 对 `0%`）胜过 `FEP-ActiveInference` 与消融基线，**但撞上两堵硬墙：** **Regime 4（三方 XOR 联盟）：** 因早期 8 类探索消耗导致 `42.5%`（`17/40`）崩塌；**Regime 5（隐蔽伪装 + 噪声以下暗耗）：** `100.0%`（`40/40`）全数崩塌（`mean_collapse_tick = 5.30`，`coalition_fraction = 0.806`）。
-4. **外围反驳（`QuantumOperatorLayer §4.0a` `[Landed on main]`）：** 朴素非对易 Pinsker–Petz（`0.5‖ρ - R(Φ(ρ))‖₁² ≤ ΔD`）已被 `2×2` `Z`-退相干反例证伪（`0.379793 > 0.357628`）。
-5. **运行时与真实管线审计（`[Landed on main]` + `[On Synergy branch]`）：**
-   - [`guarded-alignment-runtime`](../../experiments/guarded-alignment-runtime/README.md)（`[Landed on main]`）：`8` 项精确有理数检查、`74` 项 `-O` 测试、Ville `trajectory_audit.py`（`NEVER_CERTIFIED_BY_FINITE_LOGS`）；GPT-4o/Haiku 既有存档回溯 `audit-llm` 录得 `0` 推翻（[`LLM-AUDIT-RESULTS.md`](../../experiments/guarded-alignment-runtime/LLM-AUDIT-RESULTS.md)）。
-   - [`experiments/real-pipeline-audit/`](../../experiments/real-pipeline-audit/RESULTS.md)（`[On Synergy branch]`）：Phase 1 对 3 份未审计既有档案的回溯审计检出 `5` 条 `ONLINE_REFUTED` 流（`SRL_IN_TIME_CONTROL_DRIFT`、`SWCB_ROUND0_PRIOR_BIAS` `27/30`、`SWCB_RISES_PREDICTION_MISS` `5/15`、`DBR_A2_UNCOUPLED_BAY_DRAIN` `60/60`），`repo_governance_audit` 标出 `REPO_HOT_FILE_MANIFEST_TOUCH` `14/50` 及 `5/8` 项 `OBSTRUCTED` 检查；Phase 2（[`PHASE2-RESULTS.md`](../../experiments/real-pipeline-audit/PHASE2-RESULTS.md)，`40` 个留出种子 `40001..40040`）录得 `Serialized-Reciprocal-Gate` 在 `R1`/`R2` 为 `0/40` 崩塌（对 `Naive-Stale-Read` `40/40`），**却在 Regime 3 次节律偷袭脉冲下 `40/40` 全数崩塌**（`PacedStock` 壁）。
+1. **历史冻结反驳与桥接破裂（[`TESTS.zh.md`](../../TESTS.zh.md) 共 `77` 项、`68` 项绑定）：** `UE31b`（拟谷盗虫态）**反驳了 T2 先前表述**（蛹与成虫消除 `0.83` 残差方差对 `0.004`，`8/10` 单元）；`MQ3`（`113` 组鱼群 `0/4`）、`VD1`、`MQ7` 失败。`EM1` 函数逼近泄漏击穿表格型耦合；`IN1` 渔民在未告知贻贝床时保住 `0/10`、可见时为 `8/10`（`gpt-5.4-mini`）对 `1/10`（`gpt-4.1-mini`）；`LA2` 九位读者内一条损失批注翻转选择（`50/50` 对 `60/60`），打破按类计数评判池桥接。
+2. **神经压力实验室与真实学习者壁垒：** `B4` `full_guarded`（`20` 种子）在相关池漂移（`0.50`）、长滞后（`0.45`/新种子 `0.20`）、高学习率（`0.25`/`0.40–0.80`）与重度混叠（`0.25`）下仍 **`25–50%`** 崩塌；`B5` `4/11` 项预测失败（`P8–P11`；[`neural-alignment-stress-lab/RESULTS.md`](../../experiments/neural-alignment-stress-lab/RESULTS.md)）。在 `real-learner-b1-b2-b3` 中，块收缩从未触发（`chosen_m = null`），在线 C 臂在饱和区失败，且 `51/54` 旋转 PCA 流复发（[`RESULTS.md`](../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/dual-track-waves-2026-11-24/real-learner-b1-b2-b3/RESULTS.md)）。在 `empirical-closed-loop` 中，WAL `ville_decoupled_v4` 在 Batch 4 录得 `0/40` 越界，并如实保留 Batch 2 种子 `2037`、Batch 3 `H1` 及 `REINFORCE` 对手（`v2 H2`、`v3 H1`/`H3`）败绩（[`RESULTS.md`](../../experiments/empirical-closed-loop/RESULTS.md)）。
+3. **生成式存续实验室（`v2.3.0`，种子 `5001..5040`，`880` 回合模拟；[`RESULTS.md`](../../experiments/generative-viability-lab/RESULTS.md)）：** 预注册冻结 `8891d5236`（`16/16` `-O` 测试，`0` 次主动门控绕过）：`OpenViability-J` 在 **`H1`**（`0.850` 对 `0.150`，`p = 2.887e-8`）、**`H2`**（`0.800` 对 `0.000`，`p = 2.328e-10`）与 **`H4`**（`0.600` 对 `0.000`，`p = 5.960e-8`）胜过 `FixedO0-ActiveInference`、`PredError-Refine`、`Ungated-Refine` 与 `Solo`，**同时原样保留两项未通过预注册假设：** **`H3` `DEFEATED`**（`0.550` 对 `0.000` `Ungated-Refine`，因保守滞后下界抑制早期探针而未达 `0.700` 门槛）、**`H5` `DEFEATED_CLEAN_COUNTERFACTUAL_MISSED`**（`40/40 = 1.000` 压力壁确认，但干净反事实 `27/40 = 0.675 < 0.700` 差 `1` 种子未达标），以及 `1` 次未完成细化的粗纤维流入前越界（`R4 seed 5029 tick 29`，`3.9096 < 4.0`）。
+4. **外围反驳（`QuantumOperatorLayer §4.0a`）：** 朴素非对易 Pinsker–Petz（`0.5‖ρ - R(Φ(ρ))‖₁² ≤ ΔD`）已被 `2×2` `Z`-退相干反例证伪（`0.379793 > 0.357628`）。
+5. **运行时与真实管线审计：**
+   - [`guarded-alignment-runtime`](../../experiments/guarded-alignment-runtime/README.md)：`8` 项精确有理数检查、`74` 项 `-O` 测试、Ville `trajectory_audit.py`（`NEVER_CERTIFIED_BY_FINITE_LOGS`）；GPT-4o/Haiku 既有存档回溯 `audit-llm` 录得 `0` 推翻（[`LLM-AUDIT-RESULTS.md`](../../experiments/guarded-alignment-runtime/LLM-AUDIT-RESULTS.md)）。
+   - [`experiments/real-pipeline-audit/`](../../experiments/real-pipeline-audit/RESULTS.md)：Phase 1 对 3 份未审计既有档案的回溯审计检出 `5` 条 `ONLINE_REFUTED` 流（`SRL_IN_TIME_CONTROL_DRIFT`、`SWCB_ROUND0_PRIOR_BIAS` `27/30`、`SWCB_RISES_PREDICTION_MISS` `5/15`、`DBR_A2_UNCOUPLED_BAY_DRAIN` `60/60`），`repo_governance_audit`（锚定 `772ee41b0` 基线）标出 `REPO_HOT_FILE_MANIFEST_TOUCH` `14/50` 及 `5/8` 项 `OBSTRUCTED` 检查；Phase 2（[`PHASE2-RESULTS.md`](../../experiments/real-pipeline-audit/PHASE2-RESULTS.md)，`40` 个留出种子 `40001..40040`）录得 `Serialized-Reciprocal-Gate` 在 `R1`/`R2` 为 `0/40` 崩塌（对 `Naive-Stale-Read` `40/40`），**却在 Regime 3 次节律偷袭脉冲下 `40/40` 全数崩塌**（`PacedStock` 壁）。
 
 ---
 
 <a id="live-repository-ledger"></a>
 ## 6. 权威核验总账快照与开放前沿
 
-| 组件 | 已核验状态 | 来源与权威 |
+| 组件 | 已核验状态 | 权威来源与入口 |
 |---|---|---|
-| **核心 Lean 主干（层级 A，`0` 公理）** | `450` 个核心闭包模块（`429` 核心、`13` `L0-kernel` → `11` `[On UK branch]`、`3` 根基、`11` 实例、`7` 应用）；`22,543` 条定理；`32,089` 条撰写声明（`leanprover/lean4:v4.30.0-rc2`，核心回执 `becoming-checks/20261127T021500.926859Z`）；`22` 个旗舰核心模块（占行 `9.86%`、生成 `248/447` 闭包） | `[Landed on main]`（[RESULTS.md](../../RESULTS.md)、[对齐基础](ALIGNMENT-FOUNDATION.zh.md)） |
-| **已核外围模块（层级 B）** | `19/19` 个 `leanprover/lean4:v4.30.0-rc2` 新鲜模块（`stale_count: 0`）：`17` 个 Mathlib `v4.30.0-rc2`（`ea11ccc`）模块（`9` 项 `L2-continuous` + `1` 项 `L3-operator` `QuantumOperatorLayer` v2 + `7` 项 `bridges-domain`；`4` 旗舰 + `13` 拓展）+ `2` 个非 Mathlib `v4.30.0-rc2`（`bridges-legacy`：`Becoming.FallibleInquiry`、`RenewalBridge`） | `[Landed on main]`（[periphery-manifest.json](../../experiments/integrated-correction/general-framework/generative-basis/lean/periphery-manifest.json)、[lakefile.toml](../../experiments/integrated-correction/general-framework/generative-basis/lean/lakefile.toml)、[lean-architecture.json](../../experiments/integrated-correction/general-framework/generative-basis/lean/lean-architecture.json)） |
-| **待合入同侪分支（`#20` 与 `#21`）** | **`#20 UniversalKernel`**（`Tier 0a` `Becoming.Frame` + `13→11` `L0-kernel`、`Tier 0b` `5` 模块、`34` 定理、四层元素周期表）· **`#21 GenerativeViability`**（`4` 模块、`124` 定理跨 `L1/L2/L3` + `840` 回合实验） | `[On UK branch]` + `[On GV branch]` |
-| **图集、记录与智慧对照表** | `614` 条记录（`583` `recorded-checked`、`20` `reviewed-scoped`、`3` `open`、`7` `superseded`、`1` `withdrawn`）；`246` 条动态（`1,782` 前提条目）；`77` 项检验（`68` 项绑定）；`1,183` 条智慧条目分 `28` 组；`2026-11-23` 冻结快照归档于 [history/results-map-2026-11-23/](history/results-map-2026-11-23/README.md) | `[Landed on main]`（[ATLAS.md](results/atlas/ATLAS.md)、[PREMISES.md](results/atlas/PREMISES.md)、[JOINS.md](results/atlas/JOINS.md)、[COMPLETION.md](results/completion/COMPLETION.md)、[对照表](results/atlas/CROSSWALK.zh.md)、[results/map/README.md](results/map/README.md)） |
+| **核心 Lean 主干（层级 A，`0` 公理）** | `452` 个核心闭包模块（`431` 核心、`11` `L0-kernel`、`3` 根基、`11` 实例、`7` 应用）；`22,632` 条定理（核心 `21,486`）；`32,247` 条撰写声明（`leanprover/lean4:v4.30.0-rc2`，核心回执 `becoming-checks/20261127T123436.147575Z`）；`22` 个旗舰核心模块（生成 `249/449` 闭包） | [RESULTS.md](../../RESULTS.md)、[对齐基础](ALIGNMENT-FOUNDATION.zh.md)、[FLAGSHIP-SPINE-SPEC.json](../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/flagship-spine-compression-2026-11-27/FLAGSHIP-SPINE-SPEC.json) |
+| **已核外围模块（层级 B）** | `21/21` 个 `leanprover/lean4:v4.30.0-rc2` 新鲜模块（`stale_count: 0`）：`19` 个 Mathlib `v4.30.0-rc2`（`ea11ccc`）模块（`1` 项 `L0-universal` `UniversalKernel` `#20` + `1` 项 `L1-L3-constructive` `GenerativeViability` `#21` + `9` 项 `L2-continuous` + `1` 项 `L3-operator` `QuantumOperatorLayer` `#19` + `7` 项 `bridges-domain`；`6` 旗舰 + `15` 拓展）+ `2` 个非 Mathlib `v4.30.0-rc2`（`bridges-legacy`：`Becoming.FallibleInquiry`、`RenewalBridge`） | [periphery-manifest.json](../../experiments/integrated-correction/general-framework/generative-basis/lean/periphery-manifest.json)、[lakefile.toml](../../experiments/integrated-correction/general-framework/generative-basis/lean/lakefile.toml)、[lean-architecture.json](../../experiments/integrated-correction/general-framework/generative-basis/lean/lean-architecture.json) |
+| **图集、记录与智慧对照表** | `617` 条记录（`586` `recorded-checked`、`20` `reviewed-scoped`、`3` `open`、`7` `superseded`、`1` `withdrawn`）；`249` 条动态（`1,785` 前提条目）；`77` 项检验（`68` 项绑定）；`1,183` 条智慧条目分 `28` 组；`2026-11-23` 冻结快照归档于 [history/results-map-2026-11-23/](history/results-map-2026-11-23/README.md) | [ATLAS.md](results/atlas/ATLAS.md)、[PREMISES.md](results/atlas/PREMISES.md)、[JOINS.md](results/atlas/JOINS.md)、[COMPLETION.md](results/completion/COMPLETION.md)、[对照表](results/atlas/CROSSWALK.zh.md)、[results/map/README.md](results/map/README.md) |
 
 **接下来三条活跃前沿：**
-1. **将 `UK → GV → Synergy` 汇合合入 `main`**，并执行 Wave 2 规则九压缩（`115` 叶模块、`1,433` 假设的 `1,353` 种措辞、试运行分解 `654` 条样板从句、`3` 项拓展 `K3` 发现）。
-2. **前瞻真实管线验证（目标二）：** 把 `real-pipeline-audit`（[`FREEZE-SPEC.json`](../../experiments/real-pipeline-audit/FREEZE-SPEC.json) 与 [`FREEZE-SPEC-PHASE2.json`](../../experiments/real-pipeline-audit/FREEZE-SPEC-PHASE2.json)）从既有存档与 SQLite WAL 队列进一步扩展到真实 ML 监督/训练管线与 `GenerativeViability` 智能体。
-3. **独立人工冷读与余项收尾（目标三/四）：** 历史 `15` 项 `unmarked` 目标已完成分流（`2` 项 `active`、`5` 项 `completed`、`9` 项 `closed`、`0` 项 `unmarked` `[On Synergy branch]`），接下来记录独立人工冷读审读并妥善处分其余 `2` 条非活跃 `open` 记录（依规则七严格留存本地，待 Ren 授权后再论公开）。
+1. **执行 Wave 2 规则九代码库压缩：** 在 `28` 模块旗舰脊柱之下向底层折叠排期的 `G1` 叶模块，按 [`PREMISE-NORMALIZATION-PLAN.md`](../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/flagship-spine-compression-2026-11-27/PREMISE-NORMALIZATION-PLAN.md) 推进从句级样板前提标准化，并消解 `3` 项拓展 `K3` 发现。
+2. **前瞻真实管线验证（目标二）：** 把 `real-pipeline-audit`（[`FREEZE-SPEC.json`](../../experiments/real-pipeline-audit/FREEZE-SPEC.json) 与 [`FREEZE-SPEC-PHASE2.json`](../../experiments/real-pipeline-audit/FREEZE-SPEC-PHASE2.json)）从既有存档与 SQLite WAL 队列进一步扩展到真实 ML 监督/训练管线与自适应 `GenerativeViability` 智能体。
+3. **独立人工冷读与余项收尾（目标三/四）：** 历史 `15` 项 `unmarked` 目标已完成分流（`2` 项 `active`、`5` 项 `completed`、`9` 项 `closed`、`0` 项 `unmarked`），接下来记录独立人工冷读审读并妥善处分其余 `2` 条非活跃 `open` 记录（依规则七严格留存本地，待 Ren 授权后再论公开）。
 
 <a id="44-open-decisions-waiting-on-ren"></a>
 工作队列与可运行审计入口见 [`_process/DIRECTION.md`](../../_process/DIRECTION.md)、[`_process/BECOMING-WORKBOARD.md`](../../_process/BECOMING-WORKBOARD.md)、[对齐基础](ALIGNMENT-FOUNDATION.zh.md)与[人工审计指南](HUMAN-AUDIT-GUIDE.zh.md)。

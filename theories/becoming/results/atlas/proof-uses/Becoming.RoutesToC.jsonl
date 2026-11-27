@@ -1,6 +1,6 @@
-{"name": "Becoming.ReadsNoOrder.iff_of_weaker", "uses": ["Becoming.ReadsNoOrder.implies_comparison"]}
-{"name": "Becoming.ReadsNoOrder.implies_comparison", "uses": []}
-{"name": "Becoming.ReadsNoOrder.not_strictly_weaker", "uses": ["Becoming.ReadsNoOrder.implies_comparison"]}
+{"name": "Becoming.ReadsNoOrder.iff_of_weaker", "uses": ["Becoming.EvaluativeIndependence.Independent.iff_of_weaker"]}
+{"name": "Becoming.ReadsNoOrder.implies_comparison", "uses": ["Becoming.EvaluativeIndependence.Independent.implies_target"]}
+{"name": "Becoming.ReadsNoOrder.not_strictly_weaker", "uses": ["Becoming.EvaluativeIndependence.Independent.not_strictly_weaker"]}
 {"name": "Becoming.Weighting.AboveNothing.first_step", "uses": []}
 {"name": "Becoming.Weighting.AboveNothing.further_step", "uses": []}
 {"name": "Becoming.Weighting.AboveNothing.not_alike", "uses": ["Becoming.Weighting.AboveNothing.first_step", "Becoming.Weighting.AboveNothing.further_step", "Becoming.Weighting.AboveNothing.not_ranks_further", "Becoming.Weighting.AboveNothing.ranks_first"]}

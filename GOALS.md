@@ -7,99 +7,13 @@
 
 Directions preserve authorization and scope; completion status is obtained from linked result records where migrated. A goal belonging to another session is not silently assigned to the current session. Each scope has a state: `active`, `completed`, `closed` or `unmarked`. A scope is `unmarked` until Ren marks it; only a scope whose record states its completion was marked `completed` when states were introduced (17 October 2026). A state revokes no authorization.
 
-## Scopes not yet marked by Ren
-
-<a id="chinese-sources-and-becoming"></a>
-<a id="中国思想与生成之论--the-chinese-sources-and-the-theory-of-becoming"></a>
-### The Chinese sources and the Theory of Becoming
-
-**State:** `unmarked` · **Scope:** The relational ontology of Chinese thought read against the Theory of Becoming: the 易 and 易传, the 道家, the 儒家, the script (止戈为武 among it) and other lines, mapped passage by passage onto the formal spine and integrated where the map finds a law the spine lacks. Requested by Ren on 19 October 2026 and shown in the README at his request the same day. The thesis that these lines continue one relational ontology is tested, not assumed. Extended on 21 October 2026, at his request of 19 October, to every complete judgment of 《中华思想脉络》 v1.0 and to a 中华 edition of the theory written in classical names. Extended on 22 October 2026, at his request of that day, to 文理生生 (a classical-Chinese concept grammar built apart from the 中华本), with the epistemology of 文 at the centre and 文 named the course.
-
-Tie each passage, quoted verbatim from a preserved text, to checked declarations and records as agreement, exact scope or divergence; state where each tradition's universal forms need a scope and where it diverges; prove in the pure core the laws the passages point at and the spine lacks, or show them false.
-
-**Premises:** Begin with one relational unfolding. A passage counts as relational when it reads the relation first and lets the terms differentiate within it, not from a prior ground, a nature or value fixed before relations, a will or single centre, or a contest or rank. The readings are the AI's (decision D54) and keep their labels; agreement means the spine has a law of that structure, not that the text's authors meant it.
-
-**Completion criterion:** The passage map verifies (verify_ro.py) and every gap it lists is proved in the pure core, shown false, or kept open with its statement. Completing the map does not show that one relational ontology is the doctrine of every line, or that agreement confirms either side.
-
-[2026-10-19-relational-ontology-of-chinese-thought](sources/15-codex-theory-conversations/2026-10-19-relational-ontology-of-chinese-thought.md) · [2026-10-19-chinese-sources-in-readme](sources/15-codex-theory-conversations/2026-10-19-chinese-sources-in-readme.md) · [2026-10-19-the-changes-on-the-spine](sources/15-codex-theory-conversations/2026-10-19-the-changes-on-the-spine.md) · [CHINESE-SOURCES-AND-BECOMING](theories/becoming/history/CHINESE-SOURCES-AND-BECOMING.md) · [2026-10-19-zhonghua-edition](sources/15-codex-theory-conversations/2026-10-19-zhonghua-edition.md) · [CIVILIZATION-THOUGHT-AND-BECOMING](theories/becoming/history/CIVILIZATION-THOUGHT-AND-BECOMING.md) · [THE-THEORY-OF-BECOMING-ZHONGHUA](theories/becoming/history/THE-THEORY-OF-BECOMING-ZHONGHUA.md) · [2026-10-22-wenli-epistemology-centre](sources/15-codex-theory-conversations/2026-10-22-wenli-epistemology-centre.md) · [WENLI-AND-BECOMING](theories/becoming/history/WENLI-AND-BECOMING.md)
-
-**README overview:** Mapping the relational thread in Chinese thought onto the spine
-
-248 passages of nine parts of Chinese thought (the 易传, the 老子 with its commentaries and excavated witnesses, the 儒家, the script with 止戈为武, 庄子 and 玄学, 墨辩 and 名家, 兵家 and 法家, Buddhist lines) are quoted verbatim from hash-bound texts and tied to checked laws of the spine: 91 agree, 98 hold within an exact scope, 59 diverge. Agreement means the spine has a law of the same structure, often only under premises the reading states, not that a passage is true as it says or that its authors meant the law. The relational start holds in every line and is a leading thread, not a property of every system; their universal forms mostly need a scope; four non-relational overlays (a prior ground, a fixed nature, a single centre, contest and rank) recur, each answered inside its own tradition. The script is relational as a system of readings, not in the shapes of its graphs. Most gaps the map found are proved in the core: the arrangements of the 傳 (`Becoming.HexagramSequences`), a code formed between formations (约定俗成, `Becoming.SharedCodes`), capture through the rule (二柄, 据有余而制不足; `Becoming.RuleCapture`) and two-sided regulation of a level and regulation that reads the level late (中和, 宽猛相济; `Becoming.Regulation`) have landed, and the four earlier Chinese chapters (in history since 23 October 2026) keep only what the map and the spine do not carry. The map was then extended to every one of the 5,673 complete judgments of 《中华思想脉络》 v1.0 (庄, 墨, 名辩, 兵 and 法 with 儒, 道, 佛 and the 易): 3,514 bear on a structure of the theory and each lies in one place in the cluster it was flagged for, in 1,300 checked entries; agreements and exact scopes are 81% of the judgments mapped, divergences 19%, 13% in pre-Qin texts. From those texts and the drafting 449 classical names were fixed, one per concept, 242 of the 248 quoted names witnessed before 秦, and the theory as it stood on 22 October 2026 (the book dated 21 October) was stated in them in the 中华本《变化论》, with 經, 說 and 證 for each law (in history since 23 October 2026, its laws now stated by the eight chapters, its 經 and each 篇's closing correspondences with the classical texts only in it). 文理生生, a classical-Chinese concept grammar built apart from the 中华本, was then compared with it: 88 of the 117 characters both judge agree (independence partial: the same corpus, both AI-written). 文 was named the course, a run's states read through a map step by step (`Becoming.Parting.course`), and the epistemology of 文 was tied link by link to checked laws, each with its scope (a correspondence, not a confirmation; whether classical Chinese is the best expression is untested).
-
-**Next:** Review by people, the line's last step: the classifications, mappings, readings, names and the choices made in the censuses are all AI's, and no person's review of them is recorded. Two gaps stay open: the Hall-type existence condition for division across several conditions (分), of which a sufficient condition is proved, and a law grading by the least closure level from a centre, with whether that order is the same from every standpoint (亲亲之杀; the full reading of 《中华思想脉络》 marks it a note of scope, and there is no law yet). Tolerance compared across laws (柔弱者生之徒) is proved on both sides proposed (showing only that more tolerance gives no less, not that it is better), and every gap the full reading named is answered by a law or marked a note of scope. Also open, among others in chapter 6's Open: whether the readings agree with what the texts meant in their time; the 181 later candidates, untested; what change 穷 → 变 → 通 speaks of; and whether the corpus gives pairing and power.
-
-[a-code-formed-between-formations](theories/becoming/results/records/a-code-formed-between-formations.md): `recorded-checked`
-
-[capture-through-the-rule](theories/becoming/results/records/capture-through-the-rule.md): `recorded-checked`
-
-[chinese-sources-on-the-spine](theories/becoming/results/records/chinese-sources-on-the-spine.md): `reviewed-scoped`
-
-[civilization-thought-on-the-spine](theories/becoming/results/records/civilization-thought-on-the-spine.md): `reviewed-scoped`
-
-[fixed-places-and-sole-lines](theories/becoming/results/records/fixed-places-and-sole-lines.md): `recorded-checked`
-
-[hexagram-arrangements-and-laws](theories/becoming/results/records/hexagram-arrangements-and-laws.md): `recorded-checked`
-
-[hexagram-world-laws](theories/becoming/results/records/hexagram-world-laws.md): `recorded-checked`
-
-[hexagrams-on-the-spine](theories/becoming/results/records/hexagrams-on-the-spine.md): `recorded-checked`
-
-[place-relations-in-context](theories/becoming/results/records/place-relations-in-context.md): `recorded-checked`
-
-[two-sided-regulation-and-late-reading](theories/becoming/results/records/two-sided-regulation-and-late-reading.md): `recorded-checked`
-
-[wenli-on-the-spine](theories/becoming/results/records/wenli-on-the-spine.md): `reviewed-scoped`
-
-<a id="cognition-learning-evolution"></a>
-<a id="认知学习与演化心理的相连解释--connected-explanation-of-cognition-learning-and-evolutionary-psychology"></a>
-### Connected explanation of cognition, learning and evolutionary psychology
-
-**State:** `unmarked` · **Scope:** This session's independently authorized full cognitive objective; the current continuation connects learning to selection across scales.
-
-Complete the connected explanation of cognition, learning and evolutionary psychology, including how formation, retention and use change organization and its learning, evaluation and continuation through actual consequences.
-
-**Premises:** Begin with one relational unfolding; disclose operation, updating, transmission, support and correspondence conditions. Multilevel selection presupposes neither one reward, a fixed hierarchy nor inevitable favorable direction. Keep the separate normative scope of the conditional alignment route.
-
-**Completion criterion:** Retain the ten full-explanation obligations in the existing cognition chapter. Completing a conditional connection or rejecting an unsupported universal inference does not complete the whole objective; completed mechanisms are not reopened. The current connection requires affirmative mechanism, actual formal checks, primary-source correspondence and substantive counterreview.
-
-[2026-10-08-cognition-learning-evolution-goal](sources/15-codex-theory-conversations/2026-10-08-cognition-learning-evolution-goal.md) · [2026-10-09-learning-recursive-selection](sources/15-codex-theory-conversations/2026-10-09-learning-recursive-selection.md) · [COGNITION-LEARNING-AND-EVOLUTION](theories/becoming/history/COGNITION-LEARNING-AND-EVOLUTION.md)
-
-[acquired-binding-compositional-use](theories/becoming/results/records/acquired-binding-compositional-use.md): `recorded-checked`
-
-[enacted-scene-binding](theories/becoming/results/records/enacted-scene-binding.md): `recorded-checked`
-
-[encounter-control-and-retention](theories/becoming/results/records/encounter-control-and-retention.md): `reviewed-scoped`
-
-[encounter-selection-and-revision](theories/becoming/results/records/encounter-selection-and-revision.md): `recorded-checked`
-
-[historical-source-binding](theories/becoming/results/records/historical-source-binding.md): `recorded-checked`
-
-[learned-procedure-transmission](theories/becoming/results/records/learned-procedure-transmission.md): `recorded-checked`
-
-[naming-attention-coverage](theories/becoming/results/records/naming-attention-coverage.md): `reviewed-scoped`
-
-[retrospective-source-binding](theories/becoming/results/records/retrospective-source-binding.md): `recorded-checked`
-
-<a id="collective-problems"></a>
-<a id="共同问题与可修订目的--common-problems-and-revisable-purposes"></a>
-### Common problems and revisable purposes
-
-**State:** `unmarked` · **Scope:** The collective-alignment session’s reminder, also a methodological constraint when relevant studies choose their questions.
-
-Investigate how shared activity identifies and addresses problems while revising problem statements, ends and organization.
-
-**Premises:** Do not presume opposed interests, bargaining leverage, who wins more or fixed shared utility; retain actual conflicts.
-
-**Completion criterion:** Reuse completed mechanisms and identify the new connection in forming and responding to common problems.
-
-[2026-10-08-collective-destructive-attractors](sources/15-codex-theory-conversations/2026-10-08-collective-destructive-attractors.md#common-problem-solving-and-awareness) · [COLLECTIVE-DESTRUCTIVE-ATTRACTORS](theories/meta-attractor/COLLECTIVE-DESTRUCTIVE-ATTRACTORS.md#common-problems-and-revisable-purposes)
+## Active scopes
 
 <a id="generative-alignment"></a>
 <a id="生成性对齐--generative-alignment"></a>
 ### Generative alignment
 
-**State:** `unmarked` · **Scope:** A current primary direction for relevant research; other independent authorizations remain valid.
+**State:** `active` · **Scope:** A current primary direction for relevant research; other independent authorizations remain valid.
 
 From this map we want to design an alignment in which what sustains humans and AI keeps making a difference, early enough, to how they select together, and in which shaping how they select does not become what they select for. Read on the map, it asks two things. Where shaping the rule (how they select) rises by what comes back to those who shape it, alone or through the groups they are in, something other than their share still makes a difference to the rule, so that a loss that makes no difference to their share can turn it. And a lock, once formed, gives way early enough: something other than the share comes to make a difference to the rule before the loss passes its point of no return. Where both fail, the meta-attractor has closed and holds. Each has laws proved on models under named premises; none is shown of an actual joint selection. Within this, connect across intelligences how right and wrong form within becoming, the evaluation of ends, and the formation of concern and wisdom.
 
@@ -107,7 +21,7 @@ From this map we want to design an alignment in which what sustains humans and A
 
 **Completion criterion:** Reuse completed direction and practical judgment results; subsequent studies must identify the specific missing connection.
 
-[2026-10-08-generative-alignment-priority](sources/15-codex-theory-conversations/2026-10-08-generative-alignment-priority.md) · [ALIGNMENT-AND-GOVERNANCE](theories/becoming/history/ALIGNMENT-AND-GOVERNANCE.md#current-generative-alignment-priority) · [2026-10-08-readme-research-progress-and-push](sources/15-codex-theory-conversations/2026-10-08-readme-research-progress-and-push.md) · [2026-10-24-alignment-of-the-joint-selection](sources/15-codex-theory-conversations/2026-10-24-alignment-of-the-joint-selection.md) · [2026-10-24-alignment-community-objective](sources/15-codex-theory-conversations/2026-10-24-alignment-community-objective.md) · [2026-11-24-aim-three-honest-alignment-claims](sources/15-codex-theory-conversations/2026-11-24-aim-three-honest-alignment-claims.md) · [2026-11-25-fix-defects-and-align-docs-to-direction](sources/15-codex-theory-conversations/2026-11-25-fix-defects-and-align-docs-to-direction.md)
+[2026-10-08-generative-alignment-priority](sources/15-codex-theory-conversations/2026-10-08-generative-alignment-priority.md) · [ALIGNMENT-AND-GOVERNANCE](theories/becoming/history/ALIGNMENT-AND-GOVERNANCE.md#current-generative-alignment-priority) · [2026-10-08-readme-research-progress-and-push](sources/15-codex-theory-conversations/2026-10-08-readme-research-progress-and-push.md) · [2026-10-24-alignment-of-the-joint-selection](sources/15-codex-theory-conversations/2026-10-24-alignment-of-the-joint-selection.md) · [2026-10-24-alignment-community-objective](sources/15-codex-theory-conversations/2026-10-24-alignment-community-objective.md) · [2026-11-24-aim-three-honest-alignment-claims](sources/15-codex-theory-conversations/2026-11-24-aim-three-honest-alignment-claims.md) · [2026-11-25-fix-defects-and-align-docs-to-direction](sources/15-codex-theory-conversations/2026-11-25-fix-defects-and-align-docs-to-direction.md) · [2026-11-27-synergy-goals-and-map-v3-signoff](sources/15-codex-theory-conversations/2026-11-27-synergy-goals-and-map-v3-signoff.md)
 
 **README overview:** Advancing AI alignment
 
@@ -163,111 +77,11 @@ The goal is an alignment that keeps the joint selection, humans and AI selecting
 
 [widening-as-what-every-positive-weighting-ranks](theories/becoming/results/records/widening-as-what-every-positive-weighting-ranks.md): `recorded-checked`
 
-<a id="generative-foundation"></a>
-<a id="生成基础与持续研究--generative-foundation-and-continuity"></a>
-### Generative foundation and continuity
-
-**State:** `unmarked` · **Scope:** Continuing project research scope; individual tasks retain their authorized completion standards.
-
-Explain organization, significance, regulation, learning, selector revision, concern and wisdom within one unfolding.
-
-**Premises:** Monist relational method; expose supplied local inputs without defining universal favorable direction into the target.
-
-**Completion criterion:** Conditional completion, universality, assumption-free grounding and exclusive necessity retain distinct scopes, assessed against the governing grounding criteria.
-
-[2026-10-06-unified-generativity-goal-and-continuity](sources/15-codex-theory-conversations/2026-10-06-unified-generativity-goal-and-continuity.md) · [2026-10-06-approved-derivation-path](sources/15-codex-theory-conversations/2026-10-06-approved-derivation-path.md) · [GENERATIVE-GROUNDING](theories/becoming/history/GENERATIVE-GROUNDING.md)
-
-[conditional-foundation-assessment](theories/becoming/results/records/conditional-foundation-assessment.md): `superseded`
-
-<a id="generative-relation-change-session"></a>
-<a id="生成关系怎样变化本会话目标--how-generative-relations-change-session-objective"></a>
-### How generative relations change: session objective
-
-**State:** `unmarked` · **Scope:** Complete how generative relations change, within the Theory of Becoming and keeping the distinct scopes of the wisdom work and the conditional alignment route.
-
-Explain how relationships within one unfolding form, persist, transform, degenerate and dissolve, and how these occurrences change the actual conditions of further activity.
-
-**Premises:** Begin with the monist relational method; do not assume change is good, and retain real losses and cessation. Reuse completed mechanisms and distinguish formal premises, operative laws, correspondence and normative commitments.
-
-**Completion criterion:** Connect explanations of actual formation, continuing effects and loss while disclosing unestablished universal inferences. An event bound or finite example alone does not complete the full scope. Do not reduce the strong zero-substantive-axiom hypothesis to absence of ethical axioms.
-
-[2026-10-09-generative-relation-change-goal](sources/15-codex-theory-conversations/2026-10-09-generative-relation-change-goal.md) · [THEORY-OF-BECOMING](theories/becoming/history/THEORY-OF-BECOMING.md)
-
-[effective-capacity-and-eventual-reachability](theories/becoming/results/records/effective-capacity-and-eventual-reachability.md): `recorded-checked`
-
-<a id="liangzhi-evolution"></a>
-<a id="良知的生成演化--generative-evolution-of-liangzhi"></a>
-### Generative evolution of Liangzhi
-
-**State:** `unmarked` · **Scope:** Relevant Liangzhi, developmental and social-formation research; independent goals remain valid.
-
-Explain how formed discrimination identifies, calibrates and revises living and dependency relations.
-
-**Premises:** Distinguish transmission, development, motivation and ethical validity; reuse completed mechanisms and general responsibility principles.
-
-**Completion criterion:** Advance the unresolved discrimination connection without reopening completed transmission, development, handoff or responsibility principles.
-
-[2026-10-07-liangzhi-generative-evolution](sources/15-codex-theory-conversations/2026-10-07-liangzhi-generative-evolution.md) · [LIANGZHI-EVOLUTION](theories/becoming/history/LIANGZHI-EVOLUTION.md)
-
-<a id="meta-attractor-integration-session"></a>
-<a id="元吸引子的完整理论整合--complete-theoretical-integration-of-meta-attractors"></a>
-### Complete theoretical integration of meta-attractors
-
-**State:** `unmarked` · **Scope:** This conversation’s meta-attractor inquiry, historical reconciliation, common organization, differentiated regulation and continuing revision.
-
-Complete the authorized theoretical integration and required validation, then commit this task’s changes to main.
-
-**Premises:** One relational unfolding; disclose instance premises, failures and empirical correspondence. Normativity belongs to the same theory without taking over independently scoped sessions.
-
-**Completion criterion:** Audit the adopted definition, older mathematics, formation, differentiated regulation, consequence-driven construction/candidate revision, actual use, supported continuation and diagnostic boundaries. Reuse completed mechanisms and check new proofs in Lean. Neither more cataloguing nor a finite demonstration substitutes for full integration; unconditional self-certification, arbitrary physical invention and every empirical application are not added as consequences of the definition. Commit verified owned changes after completion, protecting concurrent work.
-
-[2026-10-08-meta-attractor-generative-integration](sources/15-codex-theory-conversations/2026-10-08-meta-attractor-generative-integration.md) · [2026-10-13-meta-attractor-completion-and-main](sources/15-codex-theory-conversations/2026-10-13-meta-attractor-completion-and-main.md) · [META-ATTRACTOR-RECONCILIATION](_process/research/2026-10-05-generative-foundation-review/root-foundation/META-ATTRACTOR-RECONCILIATION.md)
-
-[consequence-revised-reference-plan](theories/becoming/results/records/consequence-revised-reference-plan.md): `recorded-checked`
-
-[recurring-reference-revision](theories/becoming/results/records/recurring-reference-revision.md): `recorded-checked`
-
-[selection-through-couplings](theories/becoming/results/records/selection-through-couplings.md): `recorded-checked`
-
-[selection-when-the-lumping-changes](theories/becoming/results/records/selection-when-the-lumping-changes.md): `recorded-checked`
-
-<a id="normative-grounding"></a>
-<a id="普遍规范根据的持续方向--continuing-normative-grounding-direction"></a>
-### Continuing normative grounding direction
-
-**State:** `unmarked` · **Scope:** Retain the 7 October priority; the 8 October explicit-axiom correction takes precedence for its specified task.
-
-Investigate how whole generativity and actual realization carry ethical significance and support practical reasons and constraints.
-
-**Premises:** Distinguish warrant, recognition, motivation and actual compliance; do not redefine living as only what has already been independently valued.
-
-**Completion criterion:** Preserving a supplied objective does not replace ethical warrant; credit completed inferences of the conditional alignment route and specify the new connection.
-
-[2026-10-07-normative-grounding-first-priority](sources/15-codex-theory-conversations/2026-10-07-normative-grounding-first-priority.md) · [2026-10-07-shengsheng-ethical-direction](sources/15-codex-theory-conversations/2026-10-07-shengsheng-ethical-direction.md) · [UNIFIED-ETHICAL-GROUNDING](theories/becoming/history/UNIFIED-ETHICAL-GROUNDING.md)
-
-<a id="scientific-inquiry-session"></a>
-<a id="科学探究基础会话--scientific-inquiry-foundation-session"></a>
-### Scientific inquiry foundation session
-
-**State:** `unmarked` · **Scope:** Ren directs this session to continue testing scientific foundations, retaining full-core necessity as a revisable strong hypothesis; other sessions are not automatically assigned here.
-
-From independently stated scientific achievements and actual relationships within one unfolding, test which core commitments are indispensable, which condition a particular representation or explanatory task, and whether necessity extends to the full core; do not predetermine a positive verdict or define adequacy as accepting the core.
-
-**Premises:** Under the 13 October correction, full-theory necessity is a hypothesis to test, not a proof premise. Reuse completed local theorems and counterexamples; distinguish scientific status, correctness, task adequacy, necessity and ethical universality.
-
-**Completion criterion:** Complete an independent correspondence and necessity assessment within an explicit scientific scope; allow evidence to support full-core necessity, necessity of only part of the core, or revision of a commitment. Local results, weak descriptions omitting relationships, and absence of proof alone establish neither whole-target completion nor failure.
-
-[2026-10-08-knowledge-content-continuation](sources/15-codex-theory-conversations/2026-10-08-knowledge-content-continuation.md) · [SCIENTIFIC-PHILOSOPHY](theories/becoming/history/SCIENTIFIC-PHILOSOPHY.md) · [2026-10-13-scientific-foundation-as-testable-hypothesis](sources/15-codex-theory-conversations/2026-10-13-scientific-foundation-as-testable-hypothesis.md)
-
-[finite-fallible-inquiry-necessity](theories/becoming/results/records/finite-fallible-inquiry-necessity.md): `recorded-checked`
-
-[scientific-inquiry-foundation](theories/becoming/results/records/scientific-inquiry-foundation.md): `open`
-
 <a id="theory-of-becoming"></a>
 <a id="生成变化之论目标如方向页所述--theory-of-becoming--the-aim-as-the-direction-page-tells-it"></a>
 ### Theory of Becoming — the aim, as the direction page tells it
 
-**State:** `unmarked` · **Scope:** The aim of the continuing work on the Theory of Becoming, adjusted on 20 November 2026 toward the direction of 14 to 20 November and its map, after Ren's words of that day: one map of how things come to be, go on, change and end. The direction page (`_process/DIRECTION.md`) is where the aim is told and changed; this record points to it. The wording of this record's title, scope, objective and overview is AI-written. Ren was shown the objective in English on 20 November 2026 and answered, by a reply button labelled "Yes, land it", that it be landed; the rest he has not read. Completed results and the scopes of independently authorized tasks are kept. The wording before this change, written from his words of 8 October and changed until 11 November, is in this file's history in git (as it stood at commit `70f4829b3`).
+**State:** `active` · **Scope:** The aim of the continuing work on the Theory of Becoming, adjusted on 20 November 2026 toward the direction of 14 to 20 November and its map, after Ren's words of that day: one map of how things come to be, go on, change and end. The direction page (`_process/DIRECTION.md`) is where the aim is told and changed; this record points to it. The wording of this record's title, scope, objective and overview is AI-written. Ren was shown the objective in English on 20 November 2026 and answered, by a reply button labelled "Yes, land it", that it be landed; the rest he has not read. Completed results and the scopes of independently authorized tasks are kept. The wording before this change, written from his words of 8 October and changed until 11 November, is in this file's history in git (as it stood at commit `70f4829b3`).
 
 One map of how things come to be, go on, change and end, whole enough that a person, a society or an AI can find its own course on it, joined and simple, its core proved in Lean, each piece holding under its stated conditions. What is wanted on it, how far we are from it, and what is tried next are told on the direction page under "Where we are heading" and "What we are trying next". The map is drawn from inside what it maps: that an actual situation meets a theorem's premises, no proof gives (`AGENTS.md`, rule 2). It can become the next single measure; what can prevent that is that a case, a failed test or a reader who disagrees can still turn it. October's objective, as this record worded it until 20 November 2026, is adjusted to this. What was reached under it is kept as results, and its open items stay on their records and rows.
 
@@ -275,7 +89,7 @@ One map of how things come to be, go on, change and end, whole enough that a per
 
 **Completion criterion:** This record gives no criterion of completion for the adjusted aim. What follows was written for October's objective and is kept as written; the criterion K1–K7 still runs, as a check on that earlier target. Reuse completed conditional mechanisms and identify the exact remaining foundational inference. Assess zero normative axioms and zero added substantive axioms separately; neither outcome inclusion, an empty Lean axiom report nor hidden hypotheses establishes the stronger target. Explain actual possibilities and constraints, expose remaining dependencies, and preserve substantive counterexamples. This priority authorization does not certify a new result or universal completion. Establish the whole claim at its stated scope; do not substitute universal generativity for the whole or treat a mode’s absence as its refutation. Completeness is checked by the completion criterion K1–K7 (coverage, unity, premises, representation, enclosure, the ethics chain, the open register; study section 218), adopted 20 October 2026 with Ren's approval; it runs (tools/research/completion.py, report theories/becoming/results/completion/COMPLETION.md, R39), and while a criterion is unmet the chapter claims completeness only in the qualified sense it states.
 
-[2026-11-20-the-aim-toward-the-direction](sources/15-codex-theory-conversations/2026-11-20-the-aim-toward-the-direction.md) · [2026-10-08-theory-of-becoming-priority](sources/15-codex-theory-conversations/2026-10-08-theory-of-becoming-priority.md) · [NONDUAL-METHOD](theories/becoming/history/NONDUAL-METHOD.md) · [GENERATIVE-GROUNDING](theories/becoming/history/GENERATIVE-GROUNDING.md) · [THE-THEORY-OF-EVOLUTION](theories/becoming/history/THE-THEORY-OF-EVOLUTION.md) · [2026-10-09-theory-of-becoming-continuation](sources/15-codex-theory-conversations/2026-10-09-theory-of-becoming-continuation.md) · [BECOMING-FOUNDATION](theories/becoming/history/BECOMING-FOUNDATION.md) · [2026-10-09-becoming-whole-generative-manifold](sources/15-codex-theory-conversations/2026-10-09-becoming-whole-generative-manifold.md) · [2026-10-09-renewing-consuming-without-axioms](sources/15-codex-theory-conversations/2026-10-09-renewing-consuming-without-axioms.md) · [2026-10-09-one-theory-unification](sources/15-codex-theory-conversations/2026-10-09-one-theory-unification.md) · [2026-10-09-complete-theory-of-becoming](sources/15-codex-theory-conversations/2026-10-09-complete-theory-of-becoming.md) · [2026-10-11-zero-premise-laws](sources/15-codex-theory-conversations/2026-10-11-zero-premise-laws.md) · [2026-10-11-fold-g0](sources/15-codex-theory-conversations/2026-10-11-fold-g0.md) · [2026-10-11-part-ii-into-part-i](sources/15-codex-theory-conversations/2026-10-11-part-ii-into-part-i.md) · [2026-10-11-generative-space-no-axiom](sources/15-codex-theory-conversations/2026-10-11-generative-space-no-axiom.md) · [2026-10-16-fold-part-ii](sources/15-codex-theory-conversations/2026-10-16-fold-part-ii.md) · [2026-10-20-fix-all-twentieth-review](sources/15-codex-theory-conversations/2026-10-20-fix-all-twentieth-review.md) · [2026-10-25-unified-explanation-of-reality](sources/15-codex-theory-conversations/2026-10-25-unified-explanation-of-reality.md)
+[2026-11-20-the-aim-toward-the-direction](sources/15-codex-theory-conversations/2026-11-20-the-aim-toward-the-direction.md) · [2026-10-08-theory-of-becoming-priority](sources/15-codex-theory-conversations/2026-10-08-theory-of-becoming-priority.md) · [NONDUAL-METHOD](theories/becoming/history/NONDUAL-METHOD.md) · [GENERATIVE-GROUNDING](theories/becoming/history/GENERATIVE-GROUNDING.md) · [THE-THEORY-OF-EVOLUTION](theories/becoming/history/THE-THEORY-OF-EVOLUTION.md) · [2026-10-09-theory-of-becoming-continuation](sources/15-codex-theory-conversations/2026-10-09-theory-of-becoming-continuation.md) · [BECOMING-FOUNDATION](theories/becoming/history/BECOMING-FOUNDATION.md) · [2026-10-09-becoming-whole-generative-manifold](sources/15-codex-theory-conversations/2026-10-09-becoming-whole-generative-manifold.md) · [2026-10-09-renewing-consuming-without-axioms](sources/15-codex-theory-conversations/2026-10-09-renewing-consuming-without-axioms.md) · [2026-10-09-one-theory-unification](sources/15-codex-theory-conversations/2026-10-09-one-theory-unification.md) · [2026-10-09-complete-theory-of-becoming](sources/15-codex-theory-conversations/2026-10-09-complete-theory-of-becoming.md) · [2026-10-11-zero-premise-laws](sources/15-codex-theory-conversations/2026-10-11-zero-premise-laws.md) · [2026-10-11-fold-g0](sources/15-codex-theory-conversations/2026-10-11-fold-g0.md) · [2026-10-11-part-ii-into-part-i](sources/15-codex-theory-conversations/2026-10-11-part-ii-into-part-i.md) · [2026-10-11-generative-space-no-axiom](sources/15-codex-theory-conversations/2026-10-11-generative-space-no-axiom.md) · [2026-10-16-fold-part-ii](sources/15-codex-theory-conversations/2026-10-16-fold-part-ii.md) · [2026-10-20-fix-all-twentieth-review](sources/15-codex-theory-conversations/2026-10-20-fix-all-twentieth-review.md) · [2026-10-25-unified-explanation-of-reality](sources/15-codex-theory-conversations/2026-10-25-unified-explanation-of-reality.md) · [2026-11-27-synergy-goals-and-map-v3-signoff](sources/15-codex-theory-conversations/2026-11-27-synergy-goals-and-map-v3-signoff.md)
 
 **README overview:** The aim: one map, as the direction page tells it
 
@@ -301,11 +115,125 @@ One map of how things come to be, go on, change and end, whole enough to find on
 
 [theory-of-becoming-foundation](theories/becoming/results/records/theory-of-becoming-foundation.md): `open`
 
+## Completed scopes
+
+<a id="chinese-sources-and-becoming"></a>
+<a id="中国思想与生成之论--the-chinese-sources-and-the-theory-of-becoming"></a>
+### The Chinese sources and the Theory of Becoming
+
+**State:** `completed` · **Scope:** The relational ontology of Chinese thought read against the Theory of Becoming: the 易 and 易传, the 道家, the 儒家, the script (止戈为武 among it) and other lines, mapped passage by passage onto the formal spine and integrated where the map finds a law the spine lacks. Requested by Ren on 19 October 2026 and shown in the README at his request the same day. The thesis that these lines continue one relational ontology is tested, not assumed. Extended on 21 October 2026, at his request of 19 October, to every complete judgment of 《中华思想脉络》 v1.0 and to a 中华 edition of the theory written in classical names. Extended on 22 October 2026, at his request of that day, to 文理生生 (a classical-Chinese concept grammar built apart from the 中华本), with the epistemology of 文 at the centre and 文 named the course.
+
+Tie each passage, quoted verbatim from a preserved text, to checked declarations and records as agreement, exact scope or divergence; state where each tradition's universal forms need a scope and where it diverges; prove in the pure core the laws the passages point at and the spine lacks, or show them false.
+
+**Premises:** Begin with one relational unfolding. A passage counts as relational when it reads the relation first and lets the terms differentiate within it, not from a prior ground, a nature or value fixed before relations, a will or single centre, or a contest or rank. The readings are the AI's (decision D54) and keep their labels; agreement means the spine has a law of that structure, not that the text's authors meant it.
+
+**Completion criterion:** The passage map verifies (verify_ro.py) and every gap it lists is proved in the pure core, shown false, or kept open with its statement. Completing the map does not show that one relational ontology is the doctrine of every line, or that agreement confirms either side.
+
+[2026-10-19-relational-ontology-of-chinese-thought](sources/15-codex-theory-conversations/2026-10-19-relational-ontology-of-chinese-thought.md) · [2026-10-19-chinese-sources-in-readme](sources/15-codex-theory-conversations/2026-10-19-chinese-sources-in-readme.md) · [2026-10-19-the-changes-on-the-spine](sources/15-codex-theory-conversations/2026-10-19-the-changes-on-the-spine.md) · [CHINESE-SOURCES-AND-BECOMING](theories/becoming/history/CHINESE-SOURCES-AND-BECOMING.md) · [2026-10-19-zhonghua-edition](sources/15-codex-theory-conversations/2026-10-19-zhonghua-edition.md) · [CIVILIZATION-THOUGHT-AND-BECOMING](theories/becoming/history/CIVILIZATION-THOUGHT-AND-BECOMING.md) · [THE-THEORY-OF-BECOMING-ZHONGHUA](theories/becoming/history/THE-THEORY-OF-BECOMING-ZHONGHUA.md) · [2026-10-22-wenli-epistemology-centre](sources/15-codex-theory-conversations/2026-10-22-wenli-epistemology-centre.md) · [WENLI-AND-BECOMING](theories/becoming/history/WENLI-AND-BECOMING.md) · [2026-11-27-synergy-goals-and-map-v3-signoff](sources/15-codex-theory-conversations/2026-11-27-synergy-goals-and-map-v3-signoff.md)
+
+**README overview:** Mapping the relational thread in Chinese thought onto the spine
+
+248 passages of nine parts of Chinese thought (the 易传, the 老子 with its commentaries and excavated witnesses, the 儒家, the script with 止戈为武, 庄子 and 玄学, 墨辩 and 名家, 兵家 and 法家, Buddhist lines) are quoted verbatim from hash-bound texts and tied to checked laws of the spine: 91 agree, 98 hold within an exact scope, 59 diverge. Agreement means the spine has a law of the same structure, often only under premises the reading states, not that a passage is true as it says or that its authors meant the law. The relational start holds in every line and is a leading thread, not a property of every system; their universal forms mostly need a scope; four non-relational overlays (a prior ground, a fixed nature, a single centre, contest and rank) recur, each answered inside its own tradition. The script is relational as a system of readings, not in the shapes of its graphs. Most gaps the map found are proved in the core: the arrangements of the 傳 (`Becoming.HexagramSequences`), a code formed between formations (约定俗成, `Becoming.SharedCodes`), capture through the rule (二柄, 据有余而制不足; `Becoming.RuleCapture`) and two-sided regulation of a level and regulation that reads the level late (中和, 宽猛相济; `Becoming.Regulation`) have landed, and the four earlier Chinese chapters (in history since 23 October 2026) keep only what the map and the spine do not carry. The map was then extended to every one of the 5,673 complete judgments of 《中华思想脉络》 v1.0 (庄, 墨, 名辩, 兵 and 法 with 儒, 道, 佛 and the 易): 3,514 bear on a structure of the theory and each lies in one place in the cluster it was flagged for, in 1,300 checked entries; agreements and exact scopes are 81% of the judgments mapped, divergences 19%, 13% in pre-Qin texts. From those texts and the drafting 449 classical names were fixed, one per concept, 242 of the 248 quoted names witnessed before 秦, and the theory as it stood on 22 October 2026 (the book dated 21 October) was stated in them in the 中华本《变化论》, with 經, 說 and 證 for each law (in history since 23 October 2026, its laws now stated by the eight chapters, its 經 and each 篇's closing correspondences with the classical texts only in it). 文理生生, a classical-Chinese concept grammar built apart from the 中华本, was then compared with it: 88 of the 117 characters both judge agree (independence partial: the same corpus, both AI-written). 文 was named the course, a run's states read through a map step by step (`Becoming.Parting.course`), and the epistemology of 文 was tied link by link to checked laws, each with its scope (a correspondence, not a confirmation; whether classical Chinese is the best expression is untested).
+
+**Next:** Review by people, the line's last step: the classifications, mappings, readings, names and the choices made in the censuses are all AI's, and no person's review of them is recorded. Two gaps stay open: the Hall-type existence condition for division across several conditions (分), of which a sufficient condition is proved, and a law grading by the least closure level from a centre, with whether that order is the same from every standpoint (亲亲之杀; the full reading of 《中华思想脉络》 marks it a note of scope, and there is no law yet). Tolerance compared across laws (柔弱者生之徒) is proved on both sides proposed (showing only that more tolerance gives no less, not that it is better), and every gap the full reading named is answered by a law or marked a note of scope. Also open, among others in chapter 6's Open: whether the readings agree with what the texts meant in their time; the 181 later candidates, untested; what change 穷 → 变 → 通 speaks of; and whether the corpus gives pairing and power.
+
+[a-code-formed-between-formations](theories/becoming/results/records/a-code-formed-between-formations.md): `recorded-checked`
+
+[capture-through-the-rule](theories/becoming/results/records/capture-through-the-rule.md): `recorded-checked`
+
+[chinese-sources-on-the-spine](theories/becoming/results/records/chinese-sources-on-the-spine.md): `reviewed-scoped`
+
+[civilization-thought-on-the-spine](theories/becoming/results/records/civilization-thought-on-the-spine.md): `reviewed-scoped`
+
+[fixed-places-and-sole-lines](theories/becoming/results/records/fixed-places-and-sole-lines.md): `recorded-checked`
+
+[hexagram-arrangements-and-laws](theories/becoming/results/records/hexagram-arrangements-and-laws.md): `recorded-checked`
+
+[hexagram-world-laws](theories/becoming/results/records/hexagram-world-laws.md): `recorded-checked`
+
+[hexagrams-on-the-spine](theories/becoming/results/records/hexagrams-on-the-spine.md): `recorded-checked`
+
+[place-relations-in-context](theories/becoming/results/records/place-relations-in-context.md): `recorded-checked`
+
+[two-sided-regulation-and-late-reading](theories/becoming/results/records/two-sided-regulation-and-late-reading.md): `recorded-checked`
+
+[wenli-on-the-spine](theories/becoming/results/records/wenli-on-the-spine.md): `reviewed-scoped`
+
+<a id="cognition-learning-evolution"></a>
+<a id="认知学习与演化心理的相连解释--connected-explanation-of-cognition-learning-and-evolutionary-psychology"></a>
+### Connected explanation of cognition, learning and evolutionary psychology
+
+**State:** `completed` · **Scope:** This session's independently authorized full cognitive objective; the current continuation connects learning to selection across scales.
+
+Complete the connected explanation of cognition, learning and evolutionary psychology, including how formation, retention and use change organization and its learning, evaluation and continuation through actual consequences.
+
+**Premises:** Begin with one relational unfolding; disclose operation, updating, transmission, support and correspondence conditions. Multilevel selection presupposes neither one reward, a fixed hierarchy nor inevitable favorable direction. Keep the separate normative scope of the conditional alignment route.
+
+**Completion criterion:** Retain the ten full-explanation obligations in the existing cognition chapter. Completing a conditional connection or rejecting an unsupported universal inference does not complete the whole objective; completed mechanisms are not reopened. The current connection requires affirmative mechanism, actual formal checks, primary-source correspondence and substantive counterreview.
+
+[2026-10-08-cognition-learning-evolution-goal](sources/15-codex-theory-conversations/2026-10-08-cognition-learning-evolution-goal.md) · [2026-10-09-learning-recursive-selection](sources/15-codex-theory-conversations/2026-10-09-learning-recursive-selection.md) · [COGNITION-LEARNING-AND-EVOLUTION](theories/becoming/history/COGNITION-LEARNING-AND-EVOLUTION.md) · [2026-11-27-synergy-goals-and-map-v3-signoff](sources/15-codex-theory-conversations/2026-11-27-synergy-goals-and-map-v3-signoff.md)
+
+[acquired-binding-compositional-use](theories/becoming/results/records/acquired-binding-compositional-use.md): `recorded-checked`
+
+[enacted-scene-binding](theories/becoming/results/records/enacted-scene-binding.md): `recorded-checked`
+
+[encounter-control-and-retention](theories/becoming/results/records/encounter-control-and-retention.md): `reviewed-scoped`
+
+[encounter-selection-and-revision](theories/becoming/results/records/encounter-selection-and-revision.md): `recorded-checked`
+
+[historical-source-binding](theories/becoming/results/records/historical-source-binding.md): `recorded-checked`
+
+[learned-procedure-transmission](theories/becoming/results/records/learned-procedure-transmission.md): `recorded-checked`
+
+[naming-attention-coverage](theories/becoming/results/records/naming-attention-coverage.md): `reviewed-scoped`
+
+[retrospective-source-binding](theories/becoming/results/records/retrospective-source-binding.md): `recorded-checked`
+
+<a id="explicit-axiom-route"></a>
+<a id="已完成的条件对齐路线--completed-conditional-alignment-route"></a>
+### Completed conditional alignment route
+
+**State:** `completed` · **Scope:** Applies to the 8 October alignment grounding and direction task, without imposing completion gates on other sessions.
+
+Reuse practical judgment and the alignment direction under living significance and explicit comparison, responsibility and choice commitments.
+
+**Premises:** Do not require an axiom-free proof of the normative starting point; additional commitments must not be hidden in definitions.
+
+**Completion criterion:** Completion follows linked result records and existing independent review; actual deployment and stronger targets remain separate.
+
+[2026-10-08-alignment-grounding-axiom-correction](sources/15-codex-theory-conversations/2026-10-08-alignment-grounding-axiom-correction.md) · [PRACTICAL-JUDGMENT](theories/becoming/history/PRACTICAL-JUDGMENT.md) · [ALIGNMENT-DIRECTION](theories/becoming/history/ALIGNMENT-DIRECTION.md)
+
+[alignment-direction-under-widening](theories/becoming/results/records/alignment-direction-under-widening.md): `reviewed-scoped`
+
+[practical-judgment-under-living-significance](theories/becoming/results/records/practical-judgment-under-living-significance.md): `reviewed-scoped`
+
+<a id="meta-attractor-integration-session"></a>
+<a id="元吸引子的完整理论整合--complete-theoretical-integration-of-meta-attractors"></a>
+### Complete theoretical integration of meta-attractors
+
+**State:** `completed` · **Scope:** This conversation’s meta-attractor inquiry, historical reconciliation, common organization, differentiated regulation and continuing revision.
+
+Complete the authorized theoretical integration and required validation, then commit this task’s changes to main.
+
+**Premises:** One relational unfolding; disclose instance premises, failures and empirical correspondence. Normativity belongs to the same theory without taking over independently scoped sessions.
+
+**Completion criterion:** Audit the adopted definition, older mathematics, formation, differentiated regulation, consequence-driven construction/candidate revision, actual use, supported continuation and diagnostic boundaries. Reuse completed mechanisms and check new proofs in Lean. Neither more cataloguing nor a finite demonstration substitutes for full integration; unconditional self-certification, arbitrary physical invention and every empirical application are not added as consequences of the definition. Commit verified owned changes after completion, protecting concurrent work.
+
+[2026-10-08-meta-attractor-generative-integration](sources/15-codex-theory-conversations/2026-10-08-meta-attractor-generative-integration.md) · [2026-10-13-meta-attractor-completion-and-main](sources/15-codex-theory-conversations/2026-10-13-meta-attractor-completion-and-main.md) · [META-ATTRACTOR-RECONCILIATION](_process/research/2026-10-05-generative-foundation-review/root-foundation/META-ATTRACTOR-RECONCILIATION.md) · [2026-11-27-synergy-goals-and-map-v3-signoff](sources/15-codex-theory-conversations/2026-11-27-synergy-goals-and-map-v3-signoff.md)
+
+[consequence-revised-reference-plan](theories/becoming/results/records/consequence-revised-reference-plan.md): `recorded-checked`
+
+[recurring-reference-revision](theories/becoming/results/records/recurring-reference-revision.md): `recorded-checked`
+
+[selection-through-couplings](theories/becoming/results/records/selection-through-couplings.md): `recorded-checked`
+
+[selection-when-the-lumping-changes](theories/becoming/results/records/selection-when-the-lumping-changes.md): `recorded-checked`
+
 <a id="theory-of-evolution"></a>
 <a id="演化理论--the-theory-of-evolution"></a>
 ### The Theory of Evolution
 
-**State:** `unmarked` · **Scope:** The separately authorized evolutionary-theory programme, shown in the shared README; its theoretical focus does not displace other sessions. Its cases of organizing variation are social and organizational systems, explained as differentiation and feedback within one system and its subsystems, without independently constituted entities connected afterward; its laws of selection are stated on the Becoming spine and read any listed generations.
+**State:** `completed` · **Scope:** The separately authorized evolutionary-theory programme, shown in the shared README; its theoretical focus does not displace other sessions. Its cases of organizing variation are social and organizational systems, explained as differentiation and feedback within one system and its subsystems, without independently constituted entities connected afterward; its laws of selection are stated on the Becoming spine and read any listed generations.
 
 Establish a generative theory of evolution with a connected account of organization, transmission, reconstruction, development and changing selection, and demonstrate its explanatory and comparative strength.
 
@@ -313,7 +241,7 @@ Establish a generative theory of evolution with a connected account of organizat
 
 **Completion criterion:** The full evolutionary and comparative claim remains active. Credit completed local derivations at their stated scope and complete the remaining organizing-variation and selection connections. Keep the broader empirical programme separate from the current theoretical comparison.
 
-[2026-10-08-the-theory-of-evolution-goal](sources/15-codex-theory-conversations/2026-10-08-the-theory-of-evolution-goal.md) · [2026-10-08-evolution-theoretical-focus](sources/15-codex-theory-conversations/2026-10-08-evolution-theoretical-focus.md) · [THE-THEORY-OF-EVOLUTION](theories/becoming/history/THE-THEORY-OF-EVOLUTION.md#current-theoretical-focus) · [2026-10-08-readme-research-progress-and-push](sources/15-codex-theory-conversations/2026-10-08-readme-research-progress-and-push.md) · [2026-10-08-social-organizational-evolution](sources/15-codex-theory-conversations/2026-10-08-social-organizational-evolution.md) · [2026-10-09-systems-subsystems-evolution](sources/15-codex-theory-conversations/2026-10-09-systems-subsystems-evolution.md)
+[2026-10-08-the-theory-of-evolution-goal](sources/15-codex-theory-conversations/2026-10-08-the-theory-of-evolution-goal.md) · [2026-10-08-evolution-theoretical-focus](sources/15-codex-theory-conversations/2026-10-08-evolution-theoretical-focus.md) · [THE-THEORY-OF-EVOLUTION](theories/becoming/history/THE-THEORY-OF-EVOLUTION.md#current-theoretical-focus) · [2026-10-08-readme-research-progress-and-push](sources/15-codex-theory-conversations/2026-10-08-readme-research-progress-and-push.md) · [2026-10-08-social-organizational-evolution](sources/15-codex-theory-conversations/2026-10-08-social-organizational-evolution.md) · [2026-10-09-systems-subsystems-evolution](sources/15-codex-theory-conversations/2026-10-09-systems-subsystems-evolution.md) · [2026-11-27-synergy-goals-and-map-v3-signoff](sources/15-codex-theory-conversations/2026-11-27-synergy-goals-and-map-v3-signoff.md)
 
 **README overview:** Investigating The Theory of Evolution
 
@@ -329,11 +257,105 @@ The laws of selection now stand on the Becoming spine with the flow: Price's equ
 
 [recurrent-chain-assembly](theories/becoming/results/records/recurrent-chain-assembly.md): `recorded-checked`
 
+## Closed scopes
+
+<a id="collective-problems"></a>
+<a id="共同问题与可修订目的--common-problems-and-revisable-purposes"></a>
+### Common problems and revisable purposes
+
+**State:** `closed` · **Scope:** The collective-alignment session’s reminder, also a methodological constraint when relevant studies choose their questions. Closed on 27 November 2026 (Ren's sign-off) as superseded by the Four True Objectives (`AGENTS.md` / `_process/DIRECTION.md`).
+
+Investigate how shared activity identifies and addresses problems while revising problem statements, ends and organization.
+
+**Premises:** Do not presume opposed interests, bargaining leverage, who wins more or fixed shared utility; retain actual conflicts.
+
+**Completion criterion:** Reuse completed mechanisms and identify the new connection in forming and responding to common problems.
+
+[2026-10-08-collective-destructive-attractors](sources/15-codex-theory-conversations/2026-10-08-collective-destructive-attractors.md#common-problem-solving-and-awareness) · [COLLECTIVE-DESTRUCTIVE-ATTRACTORS](theories/meta-attractor/COLLECTIVE-DESTRUCTIVE-ATTRACTORS.md#common-problems-and-revisable-purposes) · [2026-11-27-synergy-goals-and-map-v3-signoff](sources/15-codex-theory-conversations/2026-11-27-synergy-goals-and-map-v3-signoff.md)
+
+<a id="generative-foundation"></a>
+<a id="生成基础与持续研究--generative-foundation-and-continuity"></a>
+### Generative foundation and continuity
+
+**State:** `closed` · **Scope:** Continuing project research scope; individual tasks retain their authorized completion standards. Closed on 27 November 2026 (Ren's sign-off) as superseded by the Four True Objectives (`AGENTS.md` / `_process/DIRECTION.md`).
+
+Explain organization, significance, regulation, learning, selector revision, concern and wisdom within one unfolding.
+
+**Premises:** Monist relational method; expose supplied local inputs without defining universal favorable direction into the target.
+
+**Completion criterion:** Conditional completion, universality, assumption-free grounding and exclusive necessity retain distinct scopes, assessed against the governing grounding criteria.
+
+[2026-10-06-unified-generativity-goal-and-continuity](sources/15-codex-theory-conversations/2026-10-06-unified-generativity-goal-and-continuity.md) · [2026-10-06-approved-derivation-path](sources/15-codex-theory-conversations/2026-10-06-approved-derivation-path.md) · [GENERATIVE-GROUNDING](theories/becoming/history/GENERATIVE-GROUNDING.md) · [2026-11-27-synergy-goals-and-map-v3-signoff](sources/15-codex-theory-conversations/2026-11-27-synergy-goals-and-map-v3-signoff.md)
+
+[conditional-foundation-assessment](theories/becoming/results/records/conditional-foundation-assessment.md): `superseded`
+
+<a id="generative-relation-change-session"></a>
+<a id="生成关系怎样变化本会话目标--how-generative-relations-change-session-objective"></a>
+### How generative relations change: session objective
+
+**State:** `closed` · **Scope:** Complete how generative relations change, within the Theory of Becoming and keeping the distinct scopes of the wisdom work and the conditional alignment route. Closed on 27 November 2026 (Ren's sign-off) as superseded by the Four True Objectives (`AGENTS.md` / `_process/DIRECTION.md`).
+
+Explain how relationships within one unfolding form, persist, transform, degenerate and dissolve, and how these occurrences change the actual conditions of further activity.
+
+**Premises:** Begin with the monist relational method; do not assume change is good, and retain real losses and cessation. Reuse completed mechanisms and distinguish formal premises, operative laws, correspondence and normative commitments.
+
+**Completion criterion:** Connect explanations of actual formation, continuing effects and loss while disclosing unestablished universal inferences. An event bound or finite example alone does not complete the full scope. Do not reduce the strong zero-substantive-axiom hypothesis to absence of ethical axioms.
+
+[2026-10-09-generative-relation-change-goal](sources/15-codex-theory-conversations/2026-10-09-generative-relation-change-goal.md) · [THEORY-OF-BECOMING](theories/becoming/history/THEORY-OF-BECOMING.md) · [2026-11-27-synergy-goals-and-map-v3-signoff](sources/15-codex-theory-conversations/2026-11-27-synergy-goals-and-map-v3-signoff.md)
+
+[effective-capacity-and-eventual-reachability](theories/becoming/results/records/effective-capacity-and-eventual-reachability.md): `recorded-checked`
+
+<a id="liangzhi-evolution"></a>
+<a id="良知的生成演化--generative-evolution-of-liangzhi"></a>
+### Generative evolution of Liangzhi
+
+**State:** `closed` · **Scope:** Relevant Liangzhi, developmental and social-formation research; independent goals remain valid. Closed on 27 November 2026 (Ren's sign-off) as superseded by the Four True Objectives (`AGENTS.md` / `_process/DIRECTION.md`).
+
+Explain how formed discrimination identifies, calibrates and revises living and dependency relations.
+
+**Premises:** Distinguish transmission, development, motivation and ethical validity; reuse completed mechanisms and general responsibility principles.
+
+**Completion criterion:** Advance the unresolved discrimination connection without reopening completed transmission, development, handoff or responsibility principles.
+
+[2026-10-07-liangzhi-generative-evolution](sources/15-codex-theory-conversations/2026-10-07-liangzhi-generative-evolution.md) · [LIANGZHI-EVOLUTION](theories/becoming/history/LIANGZHI-EVOLUTION.md) · [2026-11-27-synergy-goals-and-map-v3-signoff](sources/15-codex-theory-conversations/2026-11-27-synergy-goals-and-map-v3-signoff.md)
+
+<a id="normative-grounding"></a>
+<a id="普遍规范根据的持续方向--continuing-normative-grounding-direction"></a>
+### Continuing normative grounding direction
+
+**State:** `closed` · **Scope:** Retain the 7 October priority; the 8 October explicit-axiom correction takes precedence for its specified task. Closed on 27 November 2026 (Ren's sign-off) as superseded by the Four True Objectives (`AGENTS.md` / `_process/DIRECTION.md`).
+
+Investigate how whole generativity and actual realization carry ethical significance and support practical reasons and constraints.
+
+**Premises:** Distinguish warrant, recognition, motivation and actual compliance; do not redefine living as only what has already been independently valued.
+
+**Completion criterion:** Preserving a supplied objective does not replace ethical warrant; credit completed inferences of the conditional alignment route and specify the new connection.
+
+[2026-10-07-normative-grounding-first-priority](sources/15-codex-theory-conversations/2026-10-07-normative-grounding-first-priority.md) · [2026-10-07-shengsheng-ethical-direction](sources/15-codex-theory-conversations/2026-10-07-shengsheng-ethical-direction.md) · [UNIFIED-ETHICAL-GROUNDING](theories/becoming/history/UNIFIED-ETHICAL-GROUNDING.md) · [2026-11-27-synergy-goals-and-map-v3-signoff](sources/15-codex-theory-conversations/2026-11-27-synergy-goals-and-map-v3-signoff.md)
+
+<a id="scientific-inquiry-session"></a>
+<a id="科学探究基础会话--scientific-inquiry-foundation-session"></a>
+### Scientific inquiry foundation session
+
+**State:** `closed` · **Scope:** Ren directs this session to continue testing scientific foundations, retaining full-core necessity as a revisable strong hypothesis; other sessions are not automatically assigned here. Closed on 27 November 2026 (Ren's sign-off) as superseded by the Four True Objectives (`AGENTS.md` / `_process/DIRECTION.md`).
+
+From independently stated scientific achievements and actual relationships within one unfolding, test which core commitments are indispensable, which condition a particular representation or explanatory task, and whether necessity extends to the full core; do not predetermine a positive verdict or define adequacy as accepting the core.
+
+**Premises:** Under the 13 October correction, full-theory necessity is a hypothesis to test, not a proof premise. Reuse completed local theorems and counterexamples; distinguish scientific status, correctness, task adequacy, necessity and ethical universality.
+
+**Completion criterion:** Complete an independent correspondence and necessity assessment within an explicit scientific scope; allow evidence to support full-core necessity, necessity of only part of the core, or revision of a commitment. Local results, weak descriptions omitting relationships, and absence of proof alone establish neither whole-target completion nor failure.
+
+[2026-10-08-knowledge-content-continuation](sources/15-codex-theory-conversations/2026-10-08-knowledge-content-continuation.md) · [SCIENTIFIC-PHILOSOPHY](theories/becoming/history/SCIENTIFIC-PHILOSOPHY.md) · [2026-10-13-scientific-foundation-as-testable-hypothesis](sources/15-codex-theory-conversations/2026-10-13-scientific-foundation-as-testable-hypothesis.md) · [2026-11-27-synergy-goals-and-map-v3-signoff](sources/15-codex-theory-conversations/2026-11-27-synergy-goals-and-map-v3-signoff.md)
+
+[finite-fallible-inquiry-necessity](theories/becoming/results/records/finite-fallible-inquiry-necessity.md): `recorded-checked`
+
+[scientific-inquiry-foundation](theories/becoming/results/records/scientific-inquiry-foundation.md): `open`
+
 <a id="universal-intelligence-session"></a>
 <a id="生命之伦理及在其中形成的一切智能--the-ethics-for-life-and-every-intelligence-formed-within-it"></a>
 ### The ethics for life, and every intelligence formed within it
 
-**State:** `unmarked` · **Scope:** The original universal-intelligence session and explicitly authorized continuations; not automatically every repository task’s objective.
+**State:** `closed` · **Scope:** The original universal-intelligence session and explicitly authorized continuations; not automatically every repository task’s objective. Closed on 27 November 2026 (Ren's sign-off) as superseded by the Four True Objectives (`AGENTS.md` / `_process/DIRECTION.md`).
 
 State the ethics as life's: its laws proved, each on its stated base, its stance life's own and said to be so, reaching every intelligence whose own line runs through life (chapter 7 §4.6, under P1–P4), with no claim to bind every possible mind. The ethics seeks no authority outside becoming (chapter 7). The work is part of the Theory of Becoming (chapter 7, significance, comparison and practical judgment); the public README leads with established conclusions and their scoped evidence.
 
@@ -341,7 +363,7 @@ State the ethics as life's: its laws proved, each on its stated base, its stance
 
 **Completion criterion:** A local generative theorem, preservation of supplied value or bounded comparison does not complete the universal target. Assess the current finite positive principle under its explicit premises; do not add a complete ranking, losslessness of every consequence or inevitable compliance as its completion gate.
 
-[2026-10-07-universal-intelligence-session-goal](sources/15-codex-theory-conversations/2026-10-07-universal-intelligence-session-goal.md) · [UNIFIED-ETHICAL-GROUNDING](theories/becoming/history/UNIFIED-ETHICAL-GROUNDING.md#session-target-universal-meta-ethics-of-all-intelligence) · [2026-10-08-positive-generative-direction](sources/15-codex-theory-conversations/2026-10-08-positive-generative-direction.md) · [2026-10-08-universal-metaethics-name-and-readme](sources/15-codex-theory-conversations/2026-10-08-universal-metaethics-name-and-readme.md) · [2026-10-08-readme-research-progress-and-push](sources/15-codex-theory-conversations/2026-10-08-readme-research-progress-and-push.md) · [2026-10-09-theory-of-becoming-name](sources/15-codex-theory-conversations/2026-10-09-theory-of-becoming-name.md) · [2026-10-09-monist-evaluator-grounding](sources/15-codex-theory-conversations/2026-10-09-monist-evaluator-grounding.md) · [2026-10-09-one-theory-unification](sources/15-codex-theory-conversations/2026-10-09-one-theory-unification.md) · [2026-10-30-no-absolute-good-the-way-for-life](sources/15-codex-theory-conversations/2026-10-30-no-absolute-good-the-way-for-life.md) · [2026-10-30-goal-the-ethics-for-life-approved](sources/15-codex-theory-conversations/2026-10-30-goal-the-ethics-for-life-approved.md) · [2026-10-30-goal-laws-on-their-bases-approved](sources/15-codex-theory-conversations/2026-10-30-goal-laws-on-their-bases-approved.md)
+[2026-10-07-universal-intelligence-session-goal](sources/15-codex-theory-conversations/2026-10-07-universal-intelligence-session-goal.md) · [UNIFIED-ETHICAL-GROUNDING](theories/becoming/history/UNIFIED-ETHICAL-GROUNDING.md#session-target-universal-meta-ethics-of-all-intelligence) · [2026-10-08-positive-generative-direction](sources/15-codex-theory-conversations/2026-10-08-positive-generative-direction.md) · [2026-10-08-universal-metaethics-name-and-readme](sources/15-codex-theory-conversations/2026-10-08-universal-metaethics-name-and-readme.md) · [2026-10-08-readme-research-progress-and-push](sources/15-codex-theory-conversations/2026-10-08-readme-research-progress-and-push.md) · [2026-10-09-theory-of-becoming-name](sources/15-codex-theory-conversations/2026-10-09-theory-of-becoming-name.md) · [2026-10-09-monist-evaluator-grounding](sources/15-codex-theory-conversations/2026-10-09-monist-evaluator-grounding.md) · [2026-10-09-one-theory-unification](sources/15-codex-theory-conversations/2026-10-09-one-theory-unification.md) · [2026-10-30-no-absolute-good-the-way-for-life](sources/15-codex-theory-conversations/2026-10-30-no-absolute-good-the-way-for-life.md) · [2026-10-30-goal-the-ethics-for-life-approved](sources/15-codex-theory-conversations/2026-10-30-goal-the-ethics-for-life-approved.md) · [2026-10-30-goal-laws-on-their-bases-approved](sources/15-codex-theory-conversations/2026-10-30-goal-laws-on-their-bases-approved.md) · [2026-11-27-synergy-goals-and-map-v3-signoff](sources/15-codex-theory-conversations/2026-11-27-synergy-goals-and-map-v3-signoff.md)
 
 **README overview:** Developing significance, comparison and practical judgment
 
@@ -367,7 +389,7 @@ We are developing chapter 7's significance and comparison into the ethics for li
 <a id="慧根会话的构成与形成目标--constitution-and-formation-of-wisdom"></a>
 ### Constitution and formation of wisdom
 
-**State:** `unmarked` · **Scope:** Ren’s explicitly authorized wisdom-root inquiry and its continuations; not a requirement for catalogue maintenance.
+**State:** `closed` · **Scope:** Ren’s explicitly authorized wisdom-root inquiry and its continuations; not a requirement for catalogue maintenance. Closed on 27 November 2026 (Ren's sign-off) as superseded by the Four True Objectives (`AGENTS.md` / `_process/DIRECTION.md`).
 
 Complete the necessary relations between the core and all wisdom under discussion, establish their indispensability and the foundational status of the whole core, then commit the completed work to main.
 
@@ -375,7 +397,7 @@ Complete the necessary relations between the core and all wisdom under discussio
 
 **Completion criterion:** Require a substantive evidence audit of necessity across the full intended scope and the foundational status of the whole core, not local applications, representability or metadata checks. Reuse completed results and disclose premises; after completion commit this task’s verified changes to main while protecting concurrent work. Earlier formation work retains its scope; full sufficiency and premise-free metalogic are not added as current gates.
 
-[2026-10-08-wisdom-paper-direction](sources/15-codex-theory-conversations/2026-10-08-wisdom-paper-direction.md) · [CORE-CONSTRAINT-AND-WISDOM](_process/research/2026-10-05-generative-foundation-review/root-foundation/CORE-CONSTRAINT-AND-WISDOM.md) · [2026-10-13-wisdom-necessity-completion-and-main](sources/15-codex-theory-conversations/2026-10-13-wisdom-necessity-completion-and-main.md) · [2026-10-13-wisdom-within-one-theory](sources/15-codex-theory-conversations/2026-10-13-wisdom-within-one-theory.md)
+[2026-10-08-wisdom-paper-direction](sources/15-codex-theory-conversations/2026-10-08-wisdom-paper-direction.md) · [CORE-CONSTRAINT-AND-WISDOM](_process/research/2026-10-05-generative-foundation-review/root-foundation/CORE-CONSTRAINT-AND-WISDOM.md) · [2026-10-13-wisdom-necessity-completion-and-main](sources/15-codex-theory-conversations/2026-10-13-wisdom-necessity-completion-and-main.md) · [2026-10-13-wisdom-within-one-theory](sources/15-codex-theory-conversations/2026-10-13-wisdom-within-one-theory.md) · [2026-11-27-synergy-goals-and-map-v3-signoff](sources/15-codex-theory-conversations/2026-11-27-synergy-goals-and-map-v3-signoff.md)
 
 [wisdom-root](theories/becoming/results/records/wisdom-root.md): `open`
 
@@ -383,7 +405,7 @@ Complete the necessary relations between the core and all wisdom under discussio
 <a id="生命的实践判断立于最少的前提--practical-judgment-for-life-on-the-fewest-premises"></a>
 ### Practical judgment for life, on the fewest premises
 
-**State:** `unmarked` · **Scope:** A later, separately authorized line of work; it does not revoke completed work on the conditional alignment route.
+**State:** `closed` · **Scope:** A later, separately authorized line of work; it does not revoke completed work on the conditional alignment route. Closed on 27 November 2026 (Ren's sign-off) as superseded by the Four True Objectives (`AGENTS.md` / `_process/DIRECTION.md`).
 
 Explain practical judgment as life's (chapter 7, T8: 生生, the continuation of life, as what we offer, a way of seeing and not a verdict): how far choices of repair, opening, restriction and ending follow from life's own stance and from the theory's laws, each law on its stated base. The stance starts from what acting presupposes (chapter 7 §4.6, P1); wherever §4.6's path carries it further, the path's premises P2–P4 are named with it. The courses chosen among are read on the map of generation, keeping and degeneration (chapter 2): what each draws on and from what renewal, what it opens and closes, what ends and what goes on, and who bears it (chapter 7, T8); where a judgment compares two courses it names the comparison it uses; widening, one course keeping all another keeps and letting more form, is one relation between two courses (chapter 7 §4.4). The account runs through living, understanding, purposes, evaluation and response differentiating within one activity, without presupposing separate facts, values and agents plus an external connection. Name every premise a judgment uses, among them the continuation condition (whose losses count), self-concern and C (`Comparison`) where a theorem takes them, and the readings, the lifting and the commitments of chapter 7 §5. Derive from the map and the stance as many as can be derived, and state what each of the rest needs: beyond §4.6's path the condition needs the step of invariance, which neither the presupposition nor the represented dynamics supplies (`bounded_rival`), and self-concern is a hypothesis whose forming is not shown: where relations of being affected close, a self-concerned order already ranks every widening on a finite listing above what it widens, proved on models (chapter 7 §4 gives the scope; chapter 8 §12, item 12, the open target). There is no should beyond becoming and no good and evil set over it: right and wrong form within it, and the ethics emerges from continuation and seeks no authority outside becoming (chapter 7).
 
@@ -391,7 +413,7 @@ Explain practical judgment as life's (chapter 7, T8: 生生, the continuation of
 
 **Completion criterion:** Judge the work by this objective: a judgment counts as explained when every premise it uses is named and is derived, argued or left open with what it needs; local proofs cannot substitute for the central result.
 
-[2026-10-08-zero-axiom-practical-judgment](sources/15-codex-theory-conversations/2026-10-08-zero-axiom-practical-judgment.md) · [ZERO-AXIOM-PRACTICAL-JUDGMENT](theories/becoming/history/ZERO-AXIOM-PRACTICAL-JUDGMENT.md) · [2026-10-13-universal-normative-grounding-focus](sources/15-codex-theory-conversations/2026-10-13-universal-normative-grounding-focus.md) · [2026-10-13-nondual-normative-grounding-correction](sources/15-codex-theory-conversations/2026-10-13-nondual-normative-grounding-correction.md) · [2026-10-13-one-theory-normativity-meta-attractor](sources/15-codex-theory-conversations/2026-10-13-one-theory-normativity-meta-attractor.md) · [2026-10-30-no-absolute-good-the-way-for-life](sources/15-codex-theory-conversations/2026-10-30-no-absolute-good-the-way-for-life.md) · [2026-10-30-goal-practical-judgment-for-life-approved](sources/15-codex-theory-conversations/2026-10-30-goal-practical-judgment-for-life-approved.md)
+[2026-10-08-zero-axiom-practical-judgment](sources/15-codex-theory-conversations/2026-10-08-zero-axiom-practical-judgment.md) · [ZERO-AXIOM-PRACTICAL-JUDGMENT](theories/becoming/history/ZERO-AXIOM-PRACTICAL-JUDGMENT.md) · [2026-10-13-universal-normative-grounding-focus](sources/15-codex-theory-conversations/2026-10-13-universal-normative-grounding-focus.md) · [2026-10-13-nondual-normative-grounding-correction](sources/15-codex-theory-conversations/2026-10-13-nondual-normative-grounding-correction.md) · [2026-10-13-one-theory-normativity-meta-attractor](sources/15-codex-theory-conversations/2026-10-13-one-theory-normativity-meta-attractor.md) · [2026-10-30-no-absolute-good-the-way-for-life](sources/15-codex-theory-conversations/2026-10-30-no-absolute-good-the-way-for-life.md) · [2026-10-30-goal-practical-judgment-for-life-approved](sources/15-codex-theory-conversations/2026-10-30-goal-practical-judgment-for-life-approved.md) · [2026-11-27-synergy-goals-and-map-v3-signoff](sources/15-codex-theory-conversations/2026-11-27-synergy-goals-and-map-v3-signoff.md)
 
 [classification-robust-generative-comparison](theories/becoming/results/records/classification-robust-generative-comparison.md): `recorded-checked`
 
@@ -400,26 +422,6 @@ Explain practical judgment as life's (chapter 7, T8: 生生, the continuation of
 [practical-judgment-under-living-significance](theories/becoming/results/records/practical-judgment-under-living-significance.md): `reviewed-scoped`
 
 [universal-practical-warrant](theories/becoming/results/records/universal-practical-warrant.md): `withdrawn`
-
-## Completed scopes
-
-<a id="explicit-axiom-route"></a>
-<a id="已完成的条件对齐路线--completed-conditional-alignment-route"></a>
-### Completed conditional alignment route
-
-**State:** `completed` · **Scope:** Applies to the 8 October alignment grounding and direction task, without imposing completion gates on other sessions.
-
-Reuse practical judgment and the alignment direction under living significance and explicit comparison, responsibility and choice commitments.
-
-**Premises:** Do not require an axiom-free proof of the normative starting point; additional commitments must not be hidden in definitions.
-
-**Completion criterion:** Completion follows linked result records and existing independent review; actual deployment and stronger targets remain separate.
-
-[2026-10-08-alignment-grounding-axiom-correction](sources/15-codex-theory-conversations/2026-10-08-alignment-grounding-axiom-correction.md) · [PRACTICAL-JUDGMENT](theories/becoming/history/PRACTICAL-JUDGMENT.md) · [ALIGNMENT-DIRECTION](theories/becoming/history/ALIGNMENT-DIRECTION.md)
-
-[alignment-direction-under-widening](theories/becoming/results/records/alignment-direction-under-widening.md): `reviewed-scoped`
-
-[practical-judgment-under-living-significance](theories/becoming/results/records/practical-judgment-under-living-significance.md): `reviewed-scoped`
 
 <a id="discovery-and-evidence--检索与证据"></a>
 ## Discovery and evidence

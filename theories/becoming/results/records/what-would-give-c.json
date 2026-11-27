@@ -523,7 +523,7 @@
         "Becoming.Weighting.widening_is_no_weighting",
         "Becoming.Weighting.widens_iff_noneWorseSomeBetter"
       ],
-      "sha256": "3748e7506529d2c74cff9703f0b6abf8a370c80cc2a9f7cc004d77f2538698d1"
+      "sha256": "d41d4a32e4ada34e96399d2d2dd72094b5ed421ad9d54e66636a0b9e49b68455"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261106T133849.128013Z/verification.json",
@@ -553,7 +553,7 @@
     {
       "path": "theories/becoming/chapters/08-METHOD.md",
       "role": "statement",
-      "sha256": "8fbfe874b1e01af108b8cb011006b436e1eac7dc56c801c2906a0671cab2398b"
+      "sha256": "3278794e03546aa0e1df8dc0257a63fd67605c83b9fa59b565913eebf952d5ec"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261110T144413.928617Z/verification.json",
@@ -578,12 +578,18 @@
       "role": "receipt",
       "sha256": "be52879ee9ddf9bf4d8aa1029907691e6bdd9985599710ab9af8caeb9b384814",
       "declarations": []
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T123436.147575Z/verification.json",
+      "role": "receipt",
+      "sha256": "83e8d573a1ed95f1c75387c85fbde350ae6b0aadd7f9be7b07018e5350f7e05e",
+      "declarations": []
     }
   ],
   "proof_bindings": [
     {
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RoutesToC.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261125T131745.089463Z/verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T123436.147575Z/verification.json",
       "sha256_pointer": "/source_sha256/Becoming.RoutesToC",
       "success_pointer": "/status",
       "success_value": "passed"

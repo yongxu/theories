@@ -6,7 +6,7 @@
 {"name": "Becoming.LineOfDescent.Endless.line_member_le", "uses": ["Becoming.LineOfDescent.Endless.step_member_le"]}
 {"name": "Becoming.LineOfDescent.Endless.step_member_le", "uses": []}
 {"name": "Becoming.LineOfDescent.Last.converse_no_outside", "uses": []}
-{"name": "Becoming.ReadsNoOrder.not_entails", "uses": []}
+{"name": "Becoming.ReadsNoOrder.not_entails", "uses": ["Becoming.EvaluativeIndependence.Independent.not_entails"]}
 {"name": "Becoming.ThirdThing.first_member_outside", "uses": ["Becoming.ThirdThing.fixed_class"]}
 {"name": "Becoming.TwoLines.first_line_reach_iff", "uses": ["Becoming.TwoLines.first_line_reaches_both", "Becoming.TwoLines.line_in_family"]}
 {"name": "Becoming.TwoLines.first_line_reaches_both", "uses": ["Becoming.«相续之续»"]}

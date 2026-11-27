@@ -219,8 +219,8 @@
     "repository": "yongxu/theories",
     "title": "The Theory of Becoming",
     "title_zh": "生灭变化之论",
-    "description": "A Lean-first machine-checked compositional theory of how complex adaptive systems form, persist, evolve, and coordinate across scales within one relational unfolding—uniting AI alignment architecture, a 0-axiom core with an isolated 19-module applied periphery (relations, classical probability, and QuantumOperatorLayer), and wisdom and the ethics of 生生 held beside dynamics via not_entails.",
-    "description_zh": "一部以 Lean 4 形式化证明为核心、横跨尺度的耦合适应系统组合理论：刻画过程如何形成、持续、演化与协同，涵盖 AI 对齐架构设计、零公理关系核心与横跨“关系→经典概率→有限维非对易算子代数”的 19 个隔离外围模块，以及经 not_entails 防火墙与动力学并立的智慧与生生伦理。",
+    "description": "A Lean-first machine-checked compositional theory of how complex adaptive systems form, persist, evolve, and coordinate across scales within one relational unfolding—uniting AI alignment architecture, a 0-axiom core with an isolated 21-module applied periphery (UniversalKernel, GenerativeViability, classical probability, and QuantumOperatorLayer), and wisdom and the ethics of 生生 held beside dynamics via not_entails.",
+    "description_zh": "一部以 Lean 4 形式化证明为核心、横跨尺度的耦合适应系统组合理论：刻画过程如何形成、持续、演化与协同，涵盖 AI 对齐架构设计、零公理关系核心与横跨“关系→经典概率→有限维非对易算子代数”的 21 个隔离外围模块（含 UniversalKernel、GenerativeViability 与 QuantumOperatorLayer），以及经 not_entails 防火墙与动力学并立的智慧与生生伦理。",
     "pages": [
       "README.zh.md",
       "MAP.md",
@@ -481,7 +481,7 @@
         "path": "theories/becoming/ALIGNMENT-FOUNDATION.md",
         "zh": "theories/becoming/ALIGNMENT-FOUNDATION.zh.md",
         "label": "Alignment foundation",
-        "text": "Compositional architectural alternative to fixed-value alignment: eight pipeline questions, constructive design principles, 0-axiom core + 17+2 periphery, executable runtime, and stress-lab limits.",
+        "text": "Compositional architectural alternative to fixed-value alignment: eight pipeline questions, constructive design principles, 0-axiom core + 19+2 periphery, executable runtime, and stress-lab limits.",
         "group": "Read"
       },
       {
@@ -551,7 +551,7 @@
         "path": "theories/becoming/HUMAN-AUDIT-GUIDE.md",
         "zh": "theories/becoming/HUMAN-AUDIT-GUIDE.zh.md",
         "label": "Human audit guide",
-        "text": "One-hour independent verification guide covering retained core hashes, the 17+2 periphery, stylised runtime checks, and failure-first empirical bounds.",
+        "text": "One-hour independent verification guide covering retained core hashes, the 19+2 periphery, stylised runtime checks, and failure-first empirical bounds.",
         "group": "Check"
       },
       {
@@ -559,7 +559,7 @@
         "zh": "theories/becoming/CANONICAL-MAP.zh.md",
         "label": "The canonical map",
         "group": "See",
-        "text": "Unified cold-read synthesis across relations, classical probability, and non-commutative operator algebras (17+2 periphery): flagship SeamLoop mechanisms, wisdom and 生生, 77 tests (68 bound), and live repository ledger."
+        "text": "Unified cold-read synthesis across relations, classical probability, and non-commutative operator algebras (19+2 periphery): flagship SeamLoop mechanisms, wisdom and 生生, 77 tests (68 bound), and live repository ledger."
       },
       {
         "path": "theories/becoming/results/atlas/PREMISE-FAMILIES.md",

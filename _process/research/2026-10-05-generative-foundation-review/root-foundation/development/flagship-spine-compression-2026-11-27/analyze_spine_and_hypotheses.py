@@ -29,14 +29,13 @@ OUT_HYP_JSON = TARGET_DIR / "hypothesis_clusters.json"
 
 NOT_LIVE_RECORD_STATUSES = ("superseded", "withdrawn")
 
-# Core Flagship Spine modules (22 landed Becoming.* modules + 4 landed L2/L3 periphery = 26 landed)
-# Plus 2 pending peer-session umbrellas (#20 UniversalKernel [pending-UK], #21 GenerativeViability [pending-GV]).
+# Core Flagship Spine modules (22 landed Becoming.* modules + 6 landed periphery umbrellas = 28 landed).
 CORE_FLAGSHIP_SPECS: list[dict[str, str]] = [
-    {"module": "Becoming.Frame", "layer": "L0-kernel", "pillar": "L0 Kernel (Quotient & Runs)", "status": "landed-on-main (upgraded pending-UK Tier 0a)", "role": "Frame, Run, ClosedUnder/WithinClosure, Invariant; pending-UK adds Tier 0a Respects, singleProcess, agree_refutes_factorizing_cert, widening_heals_iff"},
+    {"module": "Becoming.Frame", "layer": "L0-kernel", "pillar": "L0 Kernel (Quotient & Runs)", "status": "landed-on-main", "role": "Tier 0a Frame, Run, ClosedUnder/WithinClosure, Invariant, Respects, singleProcess, agree_refutes_factorizing_cert, widening_heals_iff"},
     {"module": "Becoming.Grammar", "layer": "L0-kernel", "pillar": "L0 Kernel (Grammar)", "status": "landed-on-main", "role": "Init-only relational grammar primitives (edges, closure, arising/ceasing/persisting)"},
     {"module": "Becoming.GrammarLaws", "layer": "L0-kernel", "pillar": "L0 Kernel (Grammar Laws)", "status": "landed-on-main", "role": "Universal closure, persistence, and regularity laws on the grammar"},
     {"module": "Becoming.Viability", "layer": "L0-kernel", "pillar": "L0 Kernel (Viability)", "status": "landed-on-main", "role": "Viability.Kernel, Viability.Certificate, and eternal step-safety invariance"},
-    {"module": "Becoming.World", "layer": "L0-kernel (L1 on UK)", "pillar": "L0 Kernel / World Interface", "status": "landed-on-main (detached to L1 on pending-UK)", "role": "Exchange world structure, tying premises (Balanced, Dependent, Acting, Taking), ReadOffExchange"},
+    {"module": "Becoming.World", "layer": "L1-discrete", "pillar": "World Interface", "status": "landed-on-main", "role": "Exchange world structure, tying premises (Balanced, Dependent, Acting, Taking), ReadOffExchange (detached from L0-kernel to L1)"},
     {"module": "Becoming.RelSpan", "layer": "L0-kernel", "pillar": "L0 Kernel (Relational Spans)", "status": "landed-on-main", "role": "Relational spans, mapTrace, and cross-scale correspondence substrate"},
     {"module": "Becoming.Selection", "layer": "L1-discrete", "pillar": "Blindness & Drain", "status": "landed-on-main", "role": "Selection blind beyond coupling closure and pooled selection laws"},
     {"module": "Becoming.ClosedCapture", "layer": "L1-discrete", "pillar": "Blindness & Drain", "status": "landed-on-main", "role": "Meta-attractor lock-in under unread loss and self-reinforcing rules"},
@@ -53,57 +52,19 @@ CORE_FLAGSHIP_SPECS: list[dict[str, str]] = [
     {"module": "Becoming.DoubleKernel", "layer": "L1-discrete", "pillar": "Composition & Scale", "status": "landed-on-main", "role": "Guarded double-category certificate kernel and endpoint preservation"},
     {"module": "Becoming.SeamLoop", "layer": "L1-discrete", "pillar": "Composition & Scale (Terminal)", "status": "landed-on-main", "role": "Six-seam alignment loop integrating indistinguishability, detection, handoffs, and firewall"},
     {"module": "Becoming.MasterSpine", "layer": "L1-discrete", "pillar": "Composition & Scale (Terminal)", "status": "landed-on-main", "role": "Unified zero-axiom L1 master synthesis and WholeArchitecture architecture"},
-    {"module": "Becoming.Significance", "layer": "L1-discrete", "pillar": "Ethics Boundary", "status": "landed-on-main", "role": "Defines ReadsOnlyDynamics, admits_rival, and not_entails metaethical firewall"},
+    {"module": "Becoming.Significance", "layer": "L1-discrete", "pillar": "Ethics Boundary", "status": "landed-on-main", "role": "Defines ReadsOnlyDynamics, admits_rival, and not_entails metaethical firewall (generalized via EvaluativeIndependence)"},
 ]
 
 PERIPHERY_FLAGSHIP_SPECS: list[dict[str, str]] = [
     {"module": "ObservationalFidelity", "layer": "L2-continuous", "pillar": "L2 Continuous / FEP / Transfer", "status": "landed-on-main", "role": "TV-distance DPI, Dobrushin contraction, MetricLaxSim tube transfer"},
     {"module": "SurvivalDistinguishability", "layer": "L2-continuous", "pillar": "L2 Continuous / FEP / Transfer", "status": "landed-on-main", "role": "n-1 Krylov horizon distinguishability over finite-mode survival"},
     {"module": "QuantitativeTransfer", "layer": "L2-continuous", "pillar": "L2 Continuous / FEP / Transfer", "status": "landed-on-main", "role": "Youden J <= TV, sequential Gaussian sample-vs-lag walls, and panel variance floor"},
-    {"module": "QuantumOperatorLayer", "layer": "L3-operator", "pillar": "L3 Non-Commutative Operator", "status": "landed-on-main", "role": "Finite-dim Type I operator algebra, CPTP DPI, commutant drain, and Petz recovery"},
+    {"module": "QuantumOperatorLayer", "layer": "L3-operator", "pillar": "L3 Non-Commutative Operator", "status": "landed-on-main", "role": "Finite-dim Type I operator algebra, CPTP DPI, commutant drain, Petz recovery, and EvaluativeFirewallBridge"},
+    {"module": "UniversalKernel", "layer": "L0-universal", "pillar": "Universal Kernel & Periodic Table", "status": "landed-on-main", "role": "Substrate-universal DPI, ContractiveTube.certifies_kernel, Tier 0a L3 commutant-drain split, standalone MetaethicalFirewallWitness, and 4 separated Tier +1 classicality predicates"},
+    {"module": "GenerativeViability", "layer": "L1-L3-constructive", "pillar": "Constructive Viability & Refinement Core", "status": "landed-on-main", "role": "Receipt-driven partition refinement R, endogenous boundary sandwich, witness pooling & shared-reserve gates, L2 FEP/KL cone bridge, and L3 subalgebra widening"},
 ]
 
-# Pinned read-only peer-session snapshots (verified from feat/universal-kernel-unification-20261127
-# and /Users/ren/theories/.../generative-viability-verification.json on 2026-11-27).
-PENDING_PEER_SPECS: list[dict[str, Any]] = [
-    {
-        "spine_number": 20,
-        "module": "UniversalKernel",
-        "layer": "L0-universal",
-        "pillar": "Universal Kernel & Periodic Table",
-        "status": "pending-UK",
-        "source_branch": "feat/universal-kernel-unification-20261127",
-        "receipt_utc": "20261127T023541.915974Z",
-        "direct_theorems": 34,
-        "direct_declarations": 69,
-        "submodules": [
-            {"module": "UniversalKernel.Base", "theorems": 0, "declarations": 9},
-            {"module": "UniversalKernel.UniversalLaws", "theorems": 10, "declarations": 14},
-            {"module": "UniversalKernel.PeriodicTable", "theorems": 17, "declarations": 30},
-            {"module": "UniversalKernel.Instances", "theorems": 6, "declarations": 15},
-            {"module": "UniversalKernel", "theorems": 1, "declarations": 1},
-        ],
-        "role": "Substrate-universal DPI, ContractiveTube.certifies_kernel, Tier 0a L3 commutant-drain split, standalone MetaethicalFirewallWitness, and 4 separated Tier +1 classicality predicates",
-    },
-    {
-        "spine_number": 21,
-        "module": "GenerativeViability",
-        "layer": "L1/L2/L3-constructive",
-        "pillar": "Constructive Viability & Refinement Core",
-        "status": "pending-GV",
-        "source_branch": "feat/generative-viability-core-20261127",
-        "receipt_utc": "20261127T084405.661671Z",
-        "direct_theorems": 124,
-        "direct_declarations": 244,
-        "submodules": [
-            {"module": "GenerativeViability.Core", "theorems": 75, "declarations": 168},
-            {"module": "GenerativeViability.ContinuousFEPBridge", "theorems": 20, "declarations": 35},
-            {"module": "GenerativeViability.DynamicSubalgebraBoundary", "theorems": 29, "declarations": 41},
-            {"module": "GenerativeViability", "theorems": 0, "declarations": 0},
-        ],
-        "role": "Receipt-driven partition refinement R, endogenous boundary sandwich, witness pooling & shared-reserve gates, L2 FEP/KL cone bridge, and L3 subalgebra widening",
-    },
-]
+PENDING_PEER_SPECS: list[dict[str, Any]] = []
 
 # Wave 1 G1 items verified against AUDIT-AND-BLUEPRINT.md (2026-11-25) & Wave 2/3 targets
 G1_TARGETS: dict[str, dict[str, Any]] = {
@@ -555,8 +516,13 @@ def build_data(worktree: Path) -> tuple[dict[str, Any], dict[str, Any]]:
         rec_path = lean_dir / entry["receipt"]
         rec = _read_json(rec_path) if rec_path.is_file() else {}
         src_lines = len(_read_text(src_path).splitlines()) if src_path.is_file() else 0
-        if mod == "QuantumOperatorLayer":
-            sub_dir = lean_dir / "quantum-operator-layer/QuantumOperatorLayer"
+        sub_dirs = {
+            "QuantumOperatorLayer": "quantum-operator-layer/QuantumOperatorLayer",
+            "UniversalKernel": "universal-kernel/UniversalKernel",
+            "GenerativeViability": "generative-viability/GenerativeViability",
+        }
+        if mod in sub_dirs:
+            sub_dir = lean_dir / sub_dirs[mod]
             for sf in sorted(sub_dir.glob("*.lean")):
                 src_lines += len(_read_text(sf).splitlines())
         thms = sum(x.get("theorems", 0) for x in rec.get("modules", []))
@@ -607,10 +573,15 @@ def build_data(worktree: Path) -> tuple[dict[str, Any], dict[str, Any]]:
     for offset, spec in enumerate(PERIPHERY_FLAGSHIP_SPECS):
         mod = spec["module"]
         pm_info = periphery_meta[mod]
-        # Compute Becoming.* closure imported by periphery module (direct Becoming.* imports + submodules if QuantumOperatorLayer)
+        # Compute Becoming.* closure imported by periphery module (direct Becoming.* imports + submodules)
         becoming_seeds = [imp for imp in pm_info["imports"] if imp in all_mods]
-        if mod == "QuantumOperatorLayer":
-            sub_dir = lean_dir / "quantum-operator-layer/QuantumOperatorLayer"
+        periph_subdirs = {
+            "QuantumOperatorLayer": "quantum-operator-layer/QuantumOperatorLayer",
+            "UniversalKernel": "universal-kernel/UniversalKernel",
+            "GenerativeViability": "generative-viability/GenerativeViability",
+        }
+        if mod in periph_subdirs:
+            sub_dir = lean_dir / periph_subdirs[mod]
             for sf in sorted(sub_dir.glob("*.lean")):
                 for line in _read_text(sf).splitlines():
                     s = line.strip()
@@ -642,6 +613,24 @@ def build_data(worktree: Path) -> tuple[dict[str, Any], dict[str, Any]]:
                 "QuantumOperatorLayer.BellBlindness",
                 "QuantumOperatorLayer.PetzRecovery",
                 "QuantumOperatorLayer.QuantumCommutativeBridge",
+                "QuantumOperatorLayer.EvaluativeFirewallBridge",
+            ]
+        elif mod == "UniversalKernel":
+            entry_obj["periphery_manifest_number"] = 20
+            entry_obj["submodules"] = [
+                "UniversalKernel.Base",
+                "UniversalKernel.UniversalLaws",
+                "UniversalKernel.PeriodicTable",
+                "UniversalKernel.Instances",
+                "UniversalKernel",
+            ]
+        elif mod == "GenerativeViability":
+            entry_obj["periphery_manifest_number"] = 21
+            entry_obj["submodules"] = [
+                "GenerativeViability.Core",
+                "GenerativeViability.ContinuousFEPBridge",
+                "GenerativeViability.DynamicSubalgebraBoundary",
+                "GenerativeViability",
             ]
         flagship_entries.append(entry_obj)
 
@@ -766,8 +755,8 @@ def build_data(worktree: Path) -> tuple[dict[str, Any], dict[str, Any]]:
                 "core_transitive_closure_union": len(flagship_core_closure_union),
                 "periphery_direct_lines": sum(periphery_meta[s["module"]]["direct_lines_including_submodules"] for s in PERIPHERY_FLAGSHIP_SPECS),
                 "periphery_direct_theorems": sum(periphery_meta[s["module"]]["theorems"] for s in PERIPHERY_FLAGSHIP_SPECS),
-                "pending_uk_theorems": 34,
-                "pending_gv_theorems": 124,
+                "uk_theorems": periphery_meta["UniversalKernel"]["theorems"],
+                "gv_theorems": periphery_meta["GenerativeViability"]["theorems"],
             },
             "modules": flagship_entries,
         },

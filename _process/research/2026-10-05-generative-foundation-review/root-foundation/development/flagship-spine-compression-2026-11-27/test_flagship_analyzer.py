@@ -50,16 +50,16 @@ class TestFlagshipAnalyzer(unittest.TestCase):
 
     def test_import_graph_metrics_match_worktree(self) -> None:
         igm = self.spine_spec["import_graph_metrics"]
-        self.assertEqual(igm["total_becoming_files"], 447)
-        self.assertEqual(igm["total_becoming_lines"], 373140)
-        self.assertEqual(igm["leaf_count"], 115)
-        self.assertEqual(igm["closure_MasterSpine"], 234)
-        self.assertEqual(igm["closure_AlignmentSpine"], 204)
-        self.assertEqual(igm["closure_SeamLoop"], 248)
-        self.assertEqual(igm["closure_union_Master_Align_Seam"], 248)
-        self.assertEqual(igm["outside_spine_union_count"], 199)
-        self.assertEqual(igm["bv_core_closure_count"], 450)
-        self.assertEqual(igm["bv_total_theorems"], 22543)
+        self.assertEqual(igm["total_becoming_files"], 449)
+        self.assertEqual(igm["total_becoming_lines"], 375103)
+        self.assertEqual(igm["leaf_count"], 116)
+        self.assertEqual(igm["closure_MasterSpine"], 235)
+        self.assertEqual(igm["closure_AlignmentSpine"], 205)
+        self.assertEqual(igm["closure_SeamLoop"], 249)
+        self.assertEqual(igm["closure_union_Master_Align_Seam"], 249)
+        self.assertEqual(igm["outside_spine_union_count"], 200)
+        self.assertEqual(igm["bv_core_closure_count"], 452)
+        self.assertEqual(igm["bv_total_theorems"], 22632)
 
     def test_flagship_spine_modules_exist_and_pending_tags_explicit(self) -> None:
         modules = self.spine_spec["flagship_spine"]["modules"]
@@ -92,6 +92,8 @@ class TestFlagshipAnalyzer(unittest.TestCase):
             "SurvivalDistinguishability",
             "QuantitativeTransfer",
             "QuantumOperatorLayer",
+            "UniversalKernel",
+            "GenerativeViability",
         ]
         lean_dir = analyzer.WORKTREE_ROOT / "experiments/integrated-correction/general-framework/generative-basis/lean"
         for name in required_landed:
@@ -99,29 +101,27 @@ class TestFlagshipAnalyzer(unittest.TestCase):
             src = lean_dir / by_name[name]["source_path"]
             self.assertTrue(src.is_file(), f"Missing source file for {name}: {src}")
 
-        # Explicit pending tags for UK (#20) and GV (#21) and Tier 0a Frame
-        self.assertIn("pending-UK", by_name["Becoming.Frame"]["status"])
-        self.assertIn("UniversalKernel", by_name)
-        self.assertEqual(by_name["UniversalKernel"]["status"], "pending-UK")
-        self.assertEqual(by_name["UniversalKernel"]["spine_number"], 20)
+        # Unified 27-Nov merge train landed UK (#20) and GV (#21) alongside Tier 0a Frame
+        self.assertEqual(by_name["Becoming.Frame"]["status"], "landed-on-main")
+        self.assertEqual(by_name["UniversalKernel"]["status"], "landed-on-main")
+        self.assertEqual(by_name["UniversalKernel"]["periphery_manifest_number"], 20)
         self.assertEqual(by_name["UniversalKernel"]["direct_theorems"], 34)
 
-        self.assertIn("GenerativeViability", by_name)
-        self.assertEqual(by_name["GenerativeViability"]["status"], "pending-GV")
-        self.assertEqual(by_name["GenerativeViability"]["spine_number"], 21)
-        self.assertEqual(by_name["GenerativeViability"]["direct_theorems"], 124)
+        self.assertEqual(by_name["GenerativeViability"]["status"], "landed-on-main")
+        self.assertEqual(by_name["GenerativeViability"]["periphery_manifest_number"], 21)
+        self.assertEqual(by_name["GenerativeViability"]["direct_theorems"], 132)
 
     def test_extended_ledger_accounts_for_all_remaining_modules(self) -> None:
         ext = self.spine_spec["extended_ledger"]
         summary = self.spine_spec["flagship_spine"]["summary"]
-        self.assertEqual(summary["landed_core_modules"] + ext["remaining_becoming_count"], 447)
-        self.assertEqual(summary["landed_periphery_modules"] + ext["remaining_periphery_count"], 19)
+        self.assertEqual(summary["landed_core_modules"] + ext["remaining_becoming_count"], 449)
+        self.assertEqual(summary["landed_periphery_modules"] + ext["remaining_periphery_count"], 21)
         self.assertEqual(sum(ext["group_counts"].values()), ext["remaining_becoming_count"])
 
     def test_leaf_and_k3_and_zero_of_five_exact_counts(self) -> None:
         audit = self.spine_spec["leaf_and_k3_audit"]
-        self.assertEqual(audit["leaf_count"], 115)
-        self.assertEqual(len(audit["leaves"]), 115)
+        self.assertEqual(audit["leaf_count"], 116)
+        self.assertEqual(len(audit["leaves"]), 116)
         comp = audit["completion_audit"]
         self.assertEqual(comp["central_shared_law_covered"], 87)
         self.assertEqual(comp["central_shared_law_total"], 126)
@@ -135,17 +135,17 @@ class TestFlagshipAnalyzer(unittest.TestCase):
 
     def test_hypothesis_counts_match_joins_and_premises_json(self) -> None:
         rs = self.hyp_clusters["record_summary"]
-        self.assertEqual(rs["total_record_json_files"], 614)
-        self.assertEqual(rs["live_records"], 606)
-        self.assertEqual(rs["live_hypotheses_count"], 1433)
-        self.assertEqual(rs["distinct_live_wordings"], 1353)
+        self.assertEqual(rs["total_record_json_files"], 617)
+        self.assertEqual(rs["live_records"], 609)
+        self.assertEqual(rs["live_hypotheses_count"], 1439)
+        self.assertEqual(rs["distinct_live_wordings"], 1359)
         self.assertEqual(len(self.hyp_clusters["top_25_templates"]), 25)
 
         premises_raw = json.loads(
             (analyzer.WORKTREE_ROOT / "theories/becoming/results/atlas/entries/premises.json").read_text(encoding="utf-8")
         )
         self.assertEqual(self.hyp_clusters["premises_json_summary"]["total_entries"], len(premises_raw))
-        self.assertEqual(self.hyp_clusters["premises_json_summary"]["total_entries"], 1782)
+        self.assertEqual(self.hyp_clusters["premises_json_summary"]["total_entries"], 1785)
 
     def test_ast_hygiene_no_side_effects_in_assert_and_no_forbidden_imports(self) -> None:
         for py_file in (HERE / "analyze_spine_and_hypotheses.py", HERE / "test_flagship_analyzer.py"):

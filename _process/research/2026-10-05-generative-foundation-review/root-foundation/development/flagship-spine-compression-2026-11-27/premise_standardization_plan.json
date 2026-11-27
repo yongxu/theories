@@ -2,7 +2,7 @@
   "all_25_template_hit_counts": [
     {
       "family": "Foundations & Axiom Policy",
-      "live_hypotheses_matched": 286,
+      "live_hypotheses_matched": 288,
       "tag": "T01",
       "template_id": "T01_zero_axiom_init_core"
     },
@@ -26,7 +26,7 @@
     },
     {
       "family": "Decidability & Finiteness",
-      "live_hypotheses_matched": 200,
+      "live_hypotheses_matched": 201,
       "tag": "T05",
       "template_id": "T05_finite_listed_distinct"
     },
@@ -38,7 +38,7 @@
     },
     {
       "family": "Dependence, Support & Agency",
-      "live_hypotheses_matched": 171,
+      "live_hypotheses_matched": 173,
       "tag": "T07",
       "template_id": "T07_activity_needs_support"
     },
@@ -68,7 +68,7 @@
     },
     {
       "family": "Observation, Quotient & Lumping",
-      "live_hypotheses_matched": 104,
+      "live_hypotheses_matched": 105,
       "tag": "T12",
       "template_id": "T12_quotient_observation_agreement"
     },
@@ -116,7 +116,7 @@
     },
     {
       "family": "Learning, Inquiry & Codes",
-      "live_hypotheses_matched": 110,
+      "live_hypotheses_matched": 111,
       "tag": "T20",
       "template_id": "T20_learning_inquiry_refutation"
     },
@@ -128,7 +128,7 @@
     },
     {
       "family": "Periphery (L2 Reals & L3 Operator)",
-      "live_hypotheses_matched": 66,
+      "live_hypotheses_matched": 69,
       "tag": "T22",
       "template_id": "T22_mathlib_real_prob_operator"
     },
@@ -140,13 +140,13 @@
     },
     {
       "family": "Process & Run Structure",
-      "live_hypotheses_matched": 502,
+      "live_hypotheses_matched": 503,
       "tag": "T24",
       "template_id": "T24_supplied_parameters_and_carriers"
     },
     {
       "family": "Order & Quantitative Bounds",
-      "live_hypotheses_matched": 192,
+      "live_hypotheses_matched": 193,
       "tag": "T25",
       "template_id": "T25_monotone_numeric_inequalities"
     }
@@ -154,11 +154,11 @@
   "boilerplate_tag_breakdown": [
     {
       "canonical_prose": "Zero-axiom Lean Init-only core (no `propext`, `Classical.choice`, `Quot.sound`, or `funext` unless explicitly noted).",
-      "factored_clauses": 252,
-      "gross_chars_factored": 5386,
+      "factored_clauses": 254,
+      "gross_chars_factored": 5605,
       "label": "Zero-axiom Lean Init-only core",
       "lean_binder_pattern": "(empty axiom audit report; `#print axioms` = [])",
-      "records_using_tag": 244,
+      "records_using_tag": 246,
       "rule1_guard": "Preserves exact Lean axiom-freedom; never claim axiom-freedom when Mathlib `ℝ` or `Classical` is imported.",
       "tag": "T01",
       "template_id": "T01_zero_axiom_init_core"
@@ -198,22 +198,22 @@
     },
     {
       "canonical_prose": "Finite carrier or active subset given as an explicit duplicate-free list (`Distinct` / `List` / `Fintype`).",
-      "factored_clauses": 106,
-      "gross_chars_factored": 9877,
+      "factored_clauses": 107,
+      "gross_chars_factored": 9955,
       "label": "Finite listed domain without repetition",
       "lean_binder_pattern": "(cs : List F) (hDistinct : Distinct cs) or [Fintype α]",
-      "records_using_tag": 81,
+      "records_using_tag": 82,
       "rule1_guard": "Preserves list-vs-Prop distinction (`Distinct` list vs abstract `Fintype`).",
       "tag": "T05",
       "template_id": "T05_finite_listed_distinct"
     },
     {
       "canonical_prose": "Mathlib `ℝ`/`ℂ` periphery: finite distributions (`FinDist`), Markov kernels (`FinKernel`), Gaussian bounds, or Type I CPTP channels (`DensityState`, `KrausChannel`).",
-      "factored_clauses": 42,
-      "gross_chars_factored": 3406,
+      "factored_clauses": 45,
+      "gross_chars_factored": 4011,
       "label": "Mathlib ℝ, probability, FEP, and Type I operator assumptions",
       "lean_binder_pattern": "[Fintype n] (ρ : DensityState n) (K : FinKernel U V) (Φ : KrausChannel ι m n)",
-      "records_using_tag": 34,
+      "records_using_tag": 37,
       "rule1_guard": "Explicitly leaves the 0-axiom Init-only core and uses `Classical.choice`/`propext`/`Quot.sound` via Mathlib.",
       "tag": "T22",
       "template_id": "T22_mathlib_real_prob_operator"
@@ -221,14 +221,14 @@
   ],
   "by_spine_tier": {
     "extended_ledger": {
-      "factored_chars": 31624,
-      "factored_clauses": 624,
-      "hypotheses": 1367,
-      "raw_chars": 295118,
-      "raw_clauses": 3465,
-      "records": 577,
-      "retained_chars": 262448,
-      "retained_clauses": 2841
+      "factored_chars": 31857,
+      "factored_clauses": 626,
+      "hypotheses": 1369,
+      "raw_chars": 295692,
+      "raw_clauses": 3470,
+      "records": 578,
+      "retained_chars": 262785,
+      "retained_clauses": 2844
     },
     "flagship_core": {
       "factored_chars": 1128,
@@ -241,14 +241,14 @@
       "retained_clauses": 102
     },
     "flagship_periphery": {
-      "factored_chars": 93,
-      "factored_clauses": 3,
-      "hypotheses": 8,
-      "raw_chars": 1713,
-      "raw_clauses": 13,
-      "records": 4,
-      "retained_chars": 1618,
-      "retained_clauses": 10
+      "factored_chars": 762,
+      "factored_clauses": 7,
+      "hypotheses": 12,
+      "raw_chars": 2949,
+      "raw_clauses": 20,
+      "records": 6,
+      "retained_chars": 2179,
+      "retained_clauses": 13
     }
   },
   "corpus_compression_summary": {
@@ -260,23 +260,23 @@
       "T05",
       "T22"
     ],
-    "clause_reduction_pct": 18.13,
-    "compact_tag_json_chars": 4321,
-    "factored_boilerplate_chars_gross": 32845,
-    "factored_boilerplate_clauses": 654,
-    "gross_boilerplate_char_share_pct": 10.61,
-    "hypotheses_fully_factored_to_tags": 109,
-    "hypotheses_with_factorable_boilerplate": 495,
-    "net_chars_saved_after_tags": 28524,
-    "net_corpus_char_reduction_pct": 9.57,
-    "raw_chars_total": 309462,
-    "raw_clauses_total": 3607,
+    "clause_reduction_pct": 18.24,
+    "compact_tag_json_chars": 4360,
+    "factored_boilerplate_chars_gross": 33747,
+    "factored_boilerplate_clauses": 660,
+    "gross_boilerplate_char_share_pct": 10.84,
+    "hypotheses_fully_factored_to_tags": 110,
+    "hypotheses_with_factorable_boilerplate": 500,
+    "net_chars_saved_after_tags": 29387,
+    "net_corpus_char_reduction_pct": 9.79,
+    "raw_chars_total": 311272,
+    "raw_clauses_total": 3619,
     "raw_wording_dedup_duplicate_hypotheses": 80,
-    "records_with_factorable_boilerplate": 403,
+    "records_with_factorable_boilerplate": 406,
     "records_without_factorable_boilerplate": 203,
-    "retained_clauses": 2953,
-    "retained_prose_chars": 275527,
-    "total_chars_after_factoring": 279848
+    "retained_clauses": 2959,
+    "retained_prose_chars": 276425,
+    "total_chars_after_factoring": 280785
   },
   "dry_run_only": true,
   "explicit_residuals": [
@@ -1093,19 +1093,19 @@
   "live_records_mutated": 0,
   "parity_verification": {
     "exact_parity_verified": true,
-    "hypothesis_clusters_distinct_wordings": 1353,
-    "hypothesis_clusters_live_hypotheses": 1433,
-    "hypothesis_clusters_matched_top25": 1332,
+    "hypothesis_clusters_distinct_wordings": 1359,
+    "hypothesis_clusters_live_hypotheses": 1439,
+    "hypothesis_clusters_matched_top25": 1338,
     "hypothesis_clusters_residuals": 101,
-    "joins_md_distinct_wordings": 1353,
-    "joins_md_live_hypotheses": 1433,
-    "measured_distinct_wordings": 1353,
-    "measured_live_hypotheses": 1433,
-    "measured_live_records": 606,
-    "measured_matched_top25": 1332,
+    "joins_md_distinct_wordings": 1359,
+    "joins_md_live_hypotheses": 1439,
+    "measured_distinct_wordings": 1359,
+    "measured_live_hypotheses": 1439,
+    "measured_live_records": 609,
+    "measured_matched_top25": 1338,
     "measured_non_live_records": 8,
     "measured_residuals": 101,
-    "measured_total_record_files": 614
+    "measured_total_record_files": 617
   },
   "per_record_plans": [
     {
@@ -16011,6 +16011,93 @@
     {
       "boilerplate_tags": [
         "T01",
+        "T22"
+      ],
+      "compact_tag_json_chars": 13,
+      "factored_boilerplate_chars": 233,
+      "factored_boilerplate_clauses_count": 2,
+      "family": "F01",
+      "hypotheses": [
+        {
+          "boilerplate_tags": [
+            "T22"
+          ],
+          "factored_boilerplate_chars": 143,
+          "factored_clauses": [
+            {
+              "chars": 143,
+              "clause": "Layer 2/3 bridge theorems in QuantumOperatorLayer.EvaluativeFirewallBridge use standard Mathlib axioms [Classical.choice, Quot.sound, propext].",
+              "tags": [
+                "T22"
+              ]
+            }
+          ],
+          "fully_factored_to_tags": false,
+          "idx": 1,
+          "is_residual": false,
+          "matched_templates": [
+            "T22"
+          ],
+          "raw_chars": 287,
+          "raw_clauses": 2,
+          "retained_chars": 142,
+          "retained_clauses": [
+            "Core theorems in Becoming.EvaluativeIndependence and Becoming.EvaluativeBridge use pure Lean Init + Becoming.Prelude with 0 axioms and 0 sorry"
+          ],
+          "retained_prose": "Core theorems in Becoming.EvaluativeIndependence and Becoming.EvaluativeBridge use pure Lean Init + Becoming.Prelude with 0 axioms and 0 sorry"
+        },
+        {
+          "boilerplate_tags": [
+            "T01"
+          ],
+          "factored_boilerplate_chars": 90,
+          "factored_clauses": [
+            {
+              "chars": 90,
+              "clause": "constructive wide-scope stabilization assumes mediated return strictly exceeds care outlay",
+              "tags": [
+                "T01"
+              ]
+            }
+          ],
+          "fully_factored_to_tags": false,
+          "idx": 2,
+          "is_residual": false,
+          "matched_templates": [
+            "T01",
+            "T12",
+            "T24"
+          ],
+          "raw_chars": 287,
+          "raw_clauses": 3,
+          "retained_chars": 195,
+          "retained_clauses": [
+            "Endogenous invariance assumes observations and observational policies agree along the preserved state relation",
+            "affected-party veto non-triviality assumes an unreached formation remains admitted."
+          ],
+          "retained_prose": "Endogenous invariance assumes observations and observational policies agree along the preserved state relation; affected-party veto non-triviality assumes an unreached formation remains admitted."
+        }
+      ],
+      "matched_templates": [
+        "T01",
+        "T12",
+        "T22",
+        "T24"
+      ],
+      "net_chars_saved_after_tags": 220,
+      "raw_chars": 574,
+      "raw_clauses_count": 5,
+      "raw_hypotheses_count": 2,
+      "record_id": "evaluative-independence-universal",
+      "residual_hypothesis_indices": [],
+      "retained_chars": 337,
+      "retained_clauses_count": 3,
+      "spine_tier": "extended_ledger",
+      "status": "recorded-checked"
+    },
+    {
+      "boilerplate_tags": [
+        "T01",
         "T02",
         "T03"
       ],
@@ -19683,6 +19770,79 @@
       "retained_chars": 1411,
       "retained_clauses_count": 14,
       "spine_tier": "extended_ledger",
+      "status": "recorded-checked"
+    },
+    {
+      "boilerplate_tags": [
+        "T22"
+      ],
+      "compact_tag_json_chars": 7,
+      "factored_boilerplate_chars": 176,
+      "factored_boilerplate_clauses_count": 1,
+      "family": "F01",
+      "hypotheses": [
+        {
+          "boilerplate_tags": [
+            "T22"
+          ],
+          "factored_boilerplate_chars": 176,
+          "factored_clauses": [
+            {
+              "chars": 176,
+              "clause": "ContinuousFEPBridge and DynamicSubalgebraBoundary import prebuilt Mathlib ea11ccc0c5c7c4c562742e918fe2e0b2814a58aa with standard axioms [Classical.choice, Quot.sound, propext].",
+              "tags": [
+                "T22"
+              ]
+            }
+          ],
+          "fully_factored_to_tags": false,
+          "idx": 1,
+          "is_residual": false,
+          "matched_templates": [
+            "T22"
+          ],
+          "raw_chars": 404,
+          "raw_clauses": 2,
+          "retained_chars": 226,
+          "retained_clauses": [
+            "Lean v4.30.0-rc2 Tier B #21 package (132 theorems / 256 declarations across 3 source submodules + root re-export): Core has 0 axioms (7 compiler-generated structure .mk.injEq constants on propext unused by source declarations)"
+          ],
+          "retained_prose": "Lean v4.30.0-rc2 Tier B #21 package (132 theorems / 256 declarations across 3 source submodules + root re-export): Core has 0 axioms (7 compiler-generated structure .mk.injEq constants on propext unused by source declarations)"
+        },
+        {
+          "boilerplate_tags": [],
+          "factored_boilerplate_chars": 0,
+          "factored_clauses": [],
+          "fully_factored_to_tags": false,
+          "idx": 2,
+          "is_residual": false,
+          "matched_templates": [
+            "T07",
+            "T20"
+          ],
+          "raw_chars": 170,
+          "raw_clauses": 1,
+          "retained_chars": 170,
+          "retained_clauses": [
+            "Finite state/action/probe lists in L1, discrete finite-support distributions in L2 variational bridges, and finite-dimensional Type I matrix direct-sum subalgebras in L3."
+          ],
+          "retained_prose": "Finite state/action/probe lists in L1, discrete finite-support distributions in L2 variational bridges, and finite-dimensional Type I matrix direct-sum subalgebras in L3."
+        }
+      ],
+      "matched_templates": [
+        "T07",
+        "T20",
+        "T22"
+      ],
+      "net_chars_saved_after_tags": 169,
+      "raw_chars": 574,
+      "raw_clauses_count": 3,
+      "raw_hypotheses_count": 2,
+      "record_id": "generative-viability-core",
+      "residual_hypothesis_indices": [],
+      "retained_chars": 396,
+      "retained_clauses_count": 2,
+      "spine_tier": "flagship_periphery",
       "status": "recorded-checked"
     },
     {
@@ -46888,6 +47048,101 @@
     },
     {
       "boilerplate_tags": [
+        "T01",
+        "T05",
+        "T22"
+      ],
+      "compact_tag_json_chars": 19,
+      "factored_boilerplate_chars": 493,
+      "factored_boilerplate_clauses_count": 3,
+      "family": "F01",
+      "hypotheses": [
+        {
+          "boilerplate_tags": [
+            "T01",
+            "T22"
+          ],
+          "factored_boilerplate_chars": 415,
+          "factored_clauses": [
+            {
+              "chars": 129,
+              "clause": "Tier 0a (Becoming.Frame) is 0-axiom Init-only inside BecomingKernel (11 modules, receipt becoming-checks/20261127T123436.147575Z)",
+              "tags": [
+                "T01"
+              ]
+            },
+            {
+              "chars": 286,
+              "clause": "Tier 0b (UniversalKernel, Tier B #20, package BecomingUniversal, layer L0-universal) compiles under unified Lean v4.30.0-rc2 + Mathlib ea11ccc0c5c7c4c562742e918fe2e0b2814a58aa using standard axioms [Classical.choice, Quot.sound, propext] across 5 modules (34 theorems, 69 declarations).",
+              "tags": [
+                "T22"
+              ]
+            }
+          ],
+          "fully_factored_to_tags": true,
+          "idx": 1,
+          "is_residual": false,
+          "matched_templates": [
+            "T01",
+            "T22"
+          ],
+          "raw_chars": 417,
+          "raw_clauses": 2,
+          "retained_chars": 0,
+          "retained_clauses": [],
+          "retained_prose": null
+        },
+        {
+          "boilerplate_tags": [
+            "T05"
+          ],
+          "factored_boilerplate_chars": 78,
+          "factored_clauses": [
+            {
+              "chars": 78,
+              "clause": "L3 commutant-drain split assumes finite Type I sector multiplicity (j0 != j1).",
+              "tags": [
+                "T05"
+              ]
+            }
+          ],
+          "fully_factored_to_tags": false,
+          "idx": 2,
+          "is_residual": false,
+          "matched_templates": [
+            "T05",
+            "T07",
+            "T25"
+          ],
+          "raw_chars": 245,
+          "raw_clauses": 2,
+          "retained_chars": 165,
+          "retained_clauses": [
+            "ContractiveTube requires bounded one-step contraction relative to reference (0 <= alpha < 1, 0 <= eps, alpha * radius + eps <= radius) and tube soundness into viable"
+          ],
+          "retained_prose": "ContractiveTube requires bounded one-step contraction relative to reference (0 <= alpha < 1, 0 <= eps, alpha * radius + eps <= radius) and tube soundness into viable"
+        }
+      ],
+      "matched_templates": [
+        "T01",
+        "T05",
+        "T07",
+        "T22",
+        "T25"
+      ],
+      "net_chars_saved_after_tags": 474,
+      "raw_chars": 662,
+      "raw_clauses_count": 4,
+      "raw_hypotheses_count": 2,
+      "record_id": "universal-process-kernel-and-periodic-table",
+      "residual_hypothesis_indices": [],
+      "retained_chars": 165,
+      "retained_clauses_count": 1,
+      "spine_tier": "flagship_periphery",
+      "status": "recorded-checked"
+    },
+    {
+      "boilerplate_tags": [
         "T02",
         "T03"
       ],
@@ -53454,6 +53709,20 @@
     },
     {
       "boilerplate_tags": [
+        "T01",
+        "T05",
+        "T22"
+      ],
+      "factored_boilerplate_chars": 493,
+      "factored_boilerplate_clauses_count": 3,
+      "net_chars_saved_after_tags": 474,
+      "raw_chars": 662,
+      "raw_clauses_count": 4,
+      "record_id": "universal-process-kernel-and-periodic-table",
+      "spine_tier": "flagship_periphery"
+    },
+    {
+      "boilerplate_tags": [
         "T04",
         "T05"
       ],
@@ -53739,20 +54008,6 @@
       "raw_chars": 636,
       "raw_clauses_count": 6,
       "record_id": "how-often-couplings-act",
-      "spine_tier": "extended_ledger"
-    },
-    {
-      "boilerplate_tags": [
-        "T02",
-        "T03",
-        "T04"
-      ],
-      "factored_boilerplate_chars": 256,
-      "factored_boilerplate_clauses_count": 3,
-      "net_chars_saved_after_tags": 237,
-      "raw_chars": 590,
-      "raw_clauses_count": 7,
-      "record_id": "four-cases-of-a-part",
       "spine_tier": "extended_ledger"
     }
   ]

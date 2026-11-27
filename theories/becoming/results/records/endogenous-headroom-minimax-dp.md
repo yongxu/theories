@@ -53,6 +53,8 @@ Reading (AI-written): quantifies exact worst-case diagnostic reserve needed befo
 
 - **formal-reuse**: [endogenous-detection-before-capture-lock](endogenous-detection-before-capture-lock.md). Builds above EndogenousDetectionRace Part C Watch contradiction and diagnostic reserve framing.
 
+**Used by:** [generative-viability-core](generative-viability-core.md)
+
 <a id="sources--来源"></a>
 ### Sources
 

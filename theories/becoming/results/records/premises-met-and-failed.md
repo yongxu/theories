@@ -69,7 +69,7 @@ Meeting and failing a premise in models is the standard way to show it independe
 - related, not a proved adapter: [one-root-to-its-edge](one-root-to-its-edge.md). The edge of one root lists apart the continuation condition and C (`Comparison`), hypotheses where a result takes them; this record gives the condition's root form and C their witnesses.
 - related, not a proved adapter: [what-the-dynamics-leave-open](what-the-dynamics-leave-open.md). The pattern of the non-entailment: ReadsOnlyDynamics.not_entails for the condition, here with the order in the place of the significance.
 
-**Used by:** [what-would-give-c](what-would-give-c.md)
+**Used by:** [evaluative-independence-universal](evaluative-independence-universal.md) · [what-would-give-c](what-would-give-c.md)
 
 <a id="sources--来源"></a>
 ### Sources
@@ -94,6 +94,7 @@ Meeting and failing a premise in models is the standard way to show it independe
 | receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261110T144413.928617Z/verification.json) | — |
 | receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261110T150330.459906Z/verification.json) | — |
 | receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261110T172100.128611Z/verification.json) | — |
+| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T123436.147575Z/verification.json) | — |
 
 Aliases: `the condition on the root varies with the net`, `根上之条件随网而变`, `C entailed by no statement reading no order where it holds`, `Becoming.«续无外随网»`, `Becoming.«族无外随网»`, `Becoming.«逆缘续无外随网»`, `Becoming.ReadsNoOrder.not_entails`, `Becoming.LiftModel.met_and_failed`, `Becoming.Weighting.widensOn_iff_reach`
 

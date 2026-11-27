@@ -143,6 +143,7 @@ Ren asked on 11 October 2026: “can we reduce is "for anything, its continuatio
 | receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261110T150330.459906Z/verification.json) | — |
 | receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261110T172100.128611Z/verification.json) | — |
 | receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261123T234229.023849Z/verification.json) | — |
+| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T123436.147575Z/verification.json) | — |
 
 Aliases: `Comparison C read as widening`, `读作扩大的比较 C`, `Becoming.Web.paths_extension_iff_widens`, `Becoming.Web.paths_comparison_widens`, `Becoming.Web.paths_one_object`
 

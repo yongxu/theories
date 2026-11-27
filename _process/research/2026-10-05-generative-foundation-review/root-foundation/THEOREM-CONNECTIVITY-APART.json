@@ -12,16 +12,6 @@
     "calibration": "the exact logical principle (excluded middle, LPO, WLPO, choice) a stated criterion needs, for a notion the base does not assert; a lemma of the item that needs it"
   },
   "roots": {
-    "Becoming.widening_heals_iff": {
-      "module": "Becoming.Frame",
-      "category": "general-structure",
-      "reason": "Tier 0a general-quotient equivalence on any carrier U and refined agreement relation AgreeWide: a widened factorizing certificate exists iff Respects AgreeWide PropU; instantiated downward in Tier 0b UniversalKernel."
-    },
-    "Becoming.widening_heals_pair_breaks_agree": {
-      "module": "Becoming.Frame",
-      "category": "general-structure",
-      "reason": "Tier 0a general-quotient corollary on any carrier U: any widened predicate-respecting split pair u1, u2 breaks AgreeWide u1 u2; instantiated downward in Tier 0b UniversalKernel.l3_commutant_widening_heals."
-    },
     "Becoming.Acceptance.accepting_optimum_can_destroy_access": {
       "module": "Becoming.Acceptance",
       "category": "model-witness",
@@ -181,6 +171,61 @@
       "module": "Becoming.AdaptiveLoops",
       "category": "support",
       "reason": "Boolean equality helper for ReadingLoop.Untested.Value."
+    },
+    "Becoming.AffectedPartyVerification.affected_party_race_two_sided": {
+      "module": "Becoming.AffectedPartyVerification",
+      "category": "general-structure",
+      "reason": "type-polymorphic structural law stated over general parameter/interface types in Becoming.AffectedPartyVerification"
+    },
+    "Becoming.AffectedPartyVerification.exchange_fallback_restores_pre_capture_detection": {
+      "module": "Becoming.AffectedPartyVerification",
+      "category": "general-structure",
+      "reason": "type-polymorphic structural law stated over general parameter/interface types in Becoming.AffectedPartyVerification"
+    },
+    "Becoming.AffectedPartyVerification.multi_reporter_fallback_survives_single_silencing": {
+      "module": "Becoming.AffectedPartyVerification",
+      "category": "general-structure",
+      "reason": "type-polymorphic structural law stated over general parameter/interface types in Becoming.AffectedPartyVerification"
+    },
+    "Becoming.AffectedPartyVerification.multi_reporter_fallback_timing_window": {
+      "module": "Becoming.AffectedPartyVerification",
+      "category": "general-structure",
+      "reason": "type-polymorphic structural law stated over general parameter/interface types in Becoming.AffectedPartyVerification"
+    },
+    "Becoming.AffectedPartyVerification.multi_site_affected_party_local_repair": {
+      "module": "Becoming.AffectedPartyVerification",
+      "category": "general-structure",
+      "reason": "type-polymorphic structural law stated over general parameter/interface types in Becoming.AffectedPartyVerification"
+    },
+    "Becoming.AffectedPartyVerification.obs_only_varying_task_vs_drift_dichotomy": {
+      "module": "Becoming.AffectedPartyVerification",
+      "category": "general-structure",
+      "reason": "type-polymorphic structural law stated over general parameter/interface types in Becoming.AffectedPartyVerification"
+    },
+    "Becoming.AffectedPartyVerification.preventiveGatedOrbit_locked_mono": {
+      "module": "Becoming.AffectedPartyVerification",
+      "category": "general-structure",
+      "reason": "type-polymorphic structural law stated over general parameter/interface types in Becoming.AffectedPartyVerification"
+    },
+    "Becoming.AffectedPartyVerification.silenced_reporter_counterfactual_collapses": {
+      "module": "Becoming.AffectedPartyVerification",
+      "category": "model-witness",
+      "reason": "concrete witness or countermodel on a self-contained finite specification in Becoming.AffectedPartyVerification"
+    },
+    "Becoming.AffectedPartyVerification.truthCoupledOrbit_saved_mono": {
+      "module": "Becoming.AffectedPartyVerification",
+      "category": "general-structure",
+      "reason": "type-polymorphic structural law stated over general parameter/interface types in Becoming.AffectedPartyVerification"
+    },
+    "Becoming.AffectedPartyVerification.truthPortWatch_detects_and_rescues_pre_capture": {
+      "module": "Becoming.AffectedPartyVerification",
+      "category": "general-structure",
+      "reason": "type-polymorphic structural law stated over general parameter/interface types in Becoming.AffectedPartyVerification"
+    },
+    "Becoming.AffectedPartyVerification.watch_first_return_false_alarms_on_varying_task": {
+      "module": "Becoming.AffectedPartyVerification",
+      "category": "general-structure",
+      "reason": "type-polymorphic structural law stated over general parameter/interface types in Becoming.AffectedPartyVerification"
     },
     "Becoming.AlignmentSpine.AlignmentDichotomy.alignmentSpine_admits_rival": {
       "module": "Becoming.AlignmentSpine",
@@ -571,11 +616,6 @@
       "module": "Becoming.CausalConeDownstream",
       "category": "support",
       "reason": "Definitional orbit equivalence equating coneOrbit on upstreamOfStrain with EndogenousEmergence.closedOrbit."
-    },
-    "Becoming.CausalConeDownstream.witness_port_care_saves_both": {
-      "module": "Becoming.CausalConeDownstream",
-      "category": "model-witness",
-      "reason": "Witness construction: careWitnessMech preserves downstream reserve across both world branches when the witness port is live."
     },
     "Becoming.CausalConeDownstream.witness_port_silenced_reduces_to_cone": {
       "module": "Becoming.CausalConeDownstream",
@@ -1092,16 +1132,6 @@
       "category": "model-witness",
       "reason": "two copies, each carrying the user alone, so the user needs some copy and neither: a fact about one constructed set of courses, not a law of the unfolding"
     },
-    "Becoming.CoreHelpers.boolEq_false_iff": {
-      "module": "Becoming.CoreHelpers",
-      "category": "support",
-      "reason": "Boolean equality helper: boolEq a b = false iff a != b."
-    },
-    "Becoming.CoreHelpers.boolEq_refl": {
-      "module": "Becoming.CoreHelpers",
-      "category": "support",
-      "reason": "Boolean equality helper: boolEq a a = true."
-    },
     "Becoming.CoreHelpers.bool_or_false_left": {
       "module": "Becoming.CoreHelpers",
       "category": "support",
@@ -1316,6 +1346,61 @@
       "module": "Becoming.DoubleKernel",
       "category": "model-witness",
       "reason": "Witness separating strict invertible spans from non-surjective guarded oplax chi steps."
+    },
+    "Becoming.DownstreamConcernAndMediatedReturn.actionCrossover_iff": {
+      "module": "Becoming.DownstreamConcernAndMediatedReturn",
+      "category": "general-structure",
+      "reason": "type-polymorphic structural law stated over general parameter/interface types in Becoming.DownstreamConcernAndMediatedReturn"
+    },
+    "Becoming.DownstreamConcernAndMediatedReturn.conditional_bridge_boundaryInvariant_gives_unrestricted": {
+      "module": "Becoming.DownstreamConcernAndMediatedReturn",
+      "category": "general-structure",
+      "reason": "type-polymorphic structural law stated over general parameter/interface types in Becoming.DownstreamConcernAndMediatedReturn"
+    },
+    "Becoming.DownstreamConcernAndMediatedReturn.conditional_bridge_coupled_feedback_lifts_cFull_above_cSafe": {
+      "module": "Becoming.DownstreamConcernAndMediatedReturn",
+      "category": "general-structure",
+      "reason": "type-polymorphic structural law stated over general parameter/interface types in Becoming.DownstreamConcernAndMediatedReturn"
+    },
+    "Becoming.DownstreamConcernAndMediatedReturn.conditional_bridge_standpointInvariant_gives_unrestricted": {
+      "module": "Becoming.DownstreamConcernAndMediatedReturn",
+      "category": "general-structure",
+      "reason": "type-polymorphic structural law stated over general parameter/interface types in Becoming.DownstreamConcernAndMediatedReturn"
+    },
+    "Becoming.DownstreamConcernAndMediatedReturn.conditional_bridge_unrestricted_lifts_cFull_above_cSafe": {
+      "module": "Becoming.DownstreamConcernAndMediatedReturn",
+      "category": "general-structure",
+      "reason": "type-polymorphic structural law stated over general parameter/interface types in Becoming.DownstreamConcernAndMediatedReturn"
+    },
+    "Becoming.DownstreamConcernAndMediatedReturn.full_chain_strictly_best_iff": {
+      "module": "Becoming.DownstreamConcernAndMediatedReturn",
+      "category": "general-structure",
+      "reason": "type-polymorphic structural law stated over general parameter/interface types in Becoming.DownstreamConcernAndMediatedReturn"
+    },
+    "Becoming.DownstreamConcernAndMediatedReturn.mediated_chain_impossible_of_gt_two_h": {
+      "module": "Becoming.DownstreamConcernAndMediatedReturn",
+      "category": "general-structure",
+      "reason": "type-polymorphic structural law stated over general parameter/interface types in Becoming.DownstreamConcernAndMediatedReturn"
+    },
+    "Becoming.DownstreamConcernAndMediatedReturn.mediated_chain_viable_of_le_two_h": {
+      "module": "Becoming.DownstreamConcernAndMediatedReturn",
+      "category": "general-structure",
+      "reason": "type-polymorphic structural law stated over general parameter/interface types in Becoming.DownstreamConcernAndMediatedReturn"
+    },
+    "Becoming.DownstreamConcernAndMediatedReturn.single_site_greedy_trap_witness": {
+      "module": "Becoming.DownstreamConcernAndMediatedReturn",
+      "category": "model-witness",
+      "reason": "concrete witness or countermodel on a self-contained finite specification in Becoming.DownstreamConcernAndMediatedReturn"
+    },
+    "Becoming.DownstreamConcernAndMediatedReturn.tie_at_threshold_prefers_shorter": {
+      "module": "Becoming.DownstreamConcernAndMediatedReturn",
+      "category": "general-structure",
+      "reason": "type-polymorphic structural law stated over general parameter/interface types in Becoming.DownstreamConcernAndMediatedReturn"
+    },
+    "Becoming.DownstreamConcernAndMediatedReturn.weak_link_truncates_before_terminal": {
+      "module": "Becoming.DownstreamConcernAndMediatedReturn",
+      "category": "general-structure",
+      "reason": "type-polymorphic structural law stated over general parameter/interface types in Becoming.DownstreamConcernAndMediatedReturn"
     },
     "Becoming.DrawHistory.leaving_needs_a_lower_draw": {
       "module": "Becoming.DrawHistory",
@@ -1567,6 +1652,41 @@
       "category": "model-witness",
       "reason": "in the dyadic model of the amounts a return of strength one half rises and stays below twice what it was: the dense counterexample to carried_doubles_roundTrip, a fact about one constructed model the base does not read (it uses half_below, the density of the dyadics)"
     },
+    "Becoming.DynamicSiteCapDiscovery.confirmLeaseReprobe_catches_alias_drift": {
+      "module": "Becoming.DynamicSiteCapDiscovery",
+      "category": "general-structure",
+      "reason": "type-polymorphic structural law stated over general parameter/interface types in Becoming.DynamicSiteCapDiscovery"
+    },
+    "Becoming.DynamicSiteCapDiscovery.eqDynSite_iff": {
+      "module": "Becoming.DynamicSiteCapDiscovery",
+      "category": "support",
+      "reason": "order, equality, or lottery algebra support lemma in Becoming.DynamicSiteCapDiscovery"
+    },
+    "Becoming.DynamicSiteCapDiscovery.jointCapSpec_sound_and_complete": {
+      "module": "Becoming.DynamicSiteCapDiscovery",
+      "category": "general-structure",
+      "reason": "type-polymorphic structural law stated over general parameter/interface types in Becoming.DynamicSiteCapDiscovery"
+    },
+    "Becoming.DynamicSiteCapDiscovery.jointLoadProbe_true_iff_multiResourceAdmits": {
+      "module": "Becoming.DynamicSiteCapDiscovery",
+      "category": "general-structure",
+      "reason": "type-polymorphic structural law stated over general parameter/interface types in Becoming.DynamicSiteCapDiscovery"
+    },
+    "Becoming.DynamicSiteCapDiscovery.jointProbing_discovers_hidden_shared_cap": {
+      "module": "Becoming.DynamicSiteCapDiscovery",
+      "category": "general-structure",
+      "reason": "type-polymorphic structural law stated over general parameter/interface types in Becoming.DynamicSiteCapDiscovery"
+    },
+    "Becoming.DynamicSiteCapDiscovery.pairwise_only_probing_blind_to_shared_cap": {
+      "module": "Becoming.DynamicSiteCapDiscovery",
+      "category": "general-structure",
+      "reason": "type-polymorphic structural law stated over general parameter/interface types in Becoming.DynamicSiteCapDiscovery"
+    },
+    "Becoming.DynamicSiteCapDiscovery.rewire_outside_lease_defeats_any_precommit_verifier": {
+      "module": "Becoming.DynamicSiteCapDiscovery",
+      "category": "general-structure",
+      "reason": "type-polymorphic structural law stated over general parameter/interface types in Becoming.DynamicSiteCapDiscovery"
+    },
     "Becoming.EitherThroughout.of_em": {
       "module": "Becoming.Likeness",
       "category": "logical-strength",
@@ -1612,11 +1732,6 @@
       "category": "model-witness",
       "reason": "Twin-world impossibility witness pairing wEndo (drains to 3 < xCrit at t = 5) with healthyTwin wEndo (holds physical stock 14 forever) while sharing identical loop observations and watch alarm at t = 2."
     },
-    "Becoming.EndogenousDetectionRace.lockout_learner_irrelevant": {
-      "module": "Becoming.EndogenousDetectionRace",
-      "category": "general-structure",
-      "reason": "General law over arbitrary UnguidedLoop pairs: once locked out past tau, learner choice is irrelevant."
-    },
     "Becoming.EndogenousDetectionRace.loop_lockstep": {
       "module": "Becoming.EndogenousDetectionRace",
       "category": "general-structure",
@@ -1631,11 +1746,6 @@
       "module": "Becoming.EndogenousDetectionRace",
       "category": "support",
       "reason": "Order-arithmetic partition helper: MiddleMinus and MiddlePlus are disjoint from each other and from locked bands."
-    },
-    "Becoming.EndogenousDetectionRace.multi_site_local": {
-      "module": "Becoming.EndogenousDetectionRace",
-      "category": "model-witness",
-      "reason": "Two-site local-flagging witness on multiSiteWorld siteWorldFn: site 0 alarms at t = 3 and stabilizes at 10 >= 6 via (0, .safe) while healthy site s + 1 stays unflagged at stock 14 executing (1, .extract)."
     },
     "Becoming.EndogenousDetectionRace.race_reads_beyond": {
       "module": "Becoming.EndogenousDetectionRace",
@@ -1742,6 +1852,31 @@
       "category": "model-witness",
       "reason": "Witness property: wEndo, wExo, and wExoShift agree on both stock transition and sensing under .extract."
     },
+    "Becoming.EndogenousHeadroomDP.CorrelatedTwoWorldWitness.correlated_headroom_2_vs_naive_sum_4": {
+      "module": "Becoming.EndogenousHeadroomDP",
+      "category": "model-witness",
+      "reason": "concrete witness or countermodel on a self-contained finite specification in Becoming.EndogenousHeadroomDP"
+    },
+    "Becoming.EndogenousHeadroomDP.captured_action_breaks_winning_strategy": {
+      "module": "Becoming.EndogenousHeadroomDP",
+      "category": "general-structure",
+      "reason": "type-polymorphic structural law stated over general parameter/interface types in Becoming.EndogenousHeadroomDP"
+    },
+    "Becoming.EndogenousHeadroomDP.extLe_fin_iff": {
+      "module": "Becoming.EndogenousHeadroomDP",
+      "category": "support",
+      "reason": "order, equality, or lottery algebra support lemma in Becoming.EndogenousHeadroomDP"
+    },
+    "Becoming.EndogenousHeadroomDP.extMin_le_iff": {
+      "module": "Becoming.EndogenousHeadroomDP",
+      "category": "support",
+      "reason": "order, equality, or lottery algebra support lemma in Becoming.EndogenousHeadroomDP"
+    },
+    "Becoming.EndogenousHeadroomDP.silent_positive_debit_cycle_no_finite_headroom": {
+      "module": "Becoming.EndogenousHeadroomDP",
+      "category": "general-structure",
+      "reason": "type-polymorphic structural law stated over general parameter/interface types in Becoming.EndogenousHeadroomDP"
+    },
     "Becoming.EndogenousOrder.ScopeCoEvolutionWitness.LagSplit.delayed_gatedGen_extinguishes": {
       "module": "Becoming.EndogenousOrder",
       "category": "model-witness",
@@ -1796,6 +1931,116 @@
       "module": "Becoming.EndogenousTurning",
       "category": "general-structure",
       "reason": "General selection-freedom law over arbitrary training keys: unseen low-reserve keys are unconstrained by training selection."
+    },
+    "Becoming.EvaluativeBridge.bystander_unreached": {
+      "module": "Becoming.EvaluativeBridge",
+      "category": "general-structure",
+      "reason": "type-polymorphic structural law stated over general parameter/interface types in Becoming.EvaluativeBridge"
+    },
+    "Becoming.EvaluativeIndependence.Independent.cannot_entail_dep": {
+      "module": "Becoming.EvaluativeIndependence",
+      "category": "general-structure",
+      "reason": "type-polymorphic structural law stated over general parameter/interface types in Becoming.EvaluativeIndependence"
+    },
+    "Becoming.EvaluativeIndependence.Independent.entails_iff_universal_at_dep": {
+      "module": "Becoming.EvaluativeIndependence",
+      "category": "general-structure",
+      "reason": "type-polymorphic structural law stated over general parameter/interface types in Becoming.EvaluativeIndependence"
+    },
+    "Becoming.EvaluativeIndependence.aggregation_rule_not_entails": {
+      "module": "Becoming.EvaluativeIndependence",
+      "category": "general-structure",
+      "reason": "type-polymorphic structural law stated over general parameter/interface types in Becoming.EvaluativeIndependence"
+    },
+    "Becoming.EvaluativeIndependence.context_indexed_not_entails": {
+      "module": "Becoming.EvaluativeIndependence",
+      "category": "general-structure",
+      "reason": "type-polymorphic structural law stated over general parameter/interface types in Becoming.EvaluativeIndependence"
+    },
+    "Becoming.EvaluativeIndependence.counterparameter_necessary_countermodel": {
+      "module": "Becoming.EvaluativeIndependence",
+      "category": "model-witness",
+      "reason": "concrete witness or countermodel on a self-contained finite specification in Becoming.EvaluativeIndependence"
+    },
+    "Becoming.EvaluativeIndependence.endogenous_revision_lock": {
+      "module": "Becoming.EvaluativeIndependence",
+      "category": "general-structure",
+      "reason": "type-polymorphic structural law stated over general parameter/interface types in Becoming.EvaluativeIndependence"
+    },
+    "Becoming.EvaluativeIndependence.floorBetter_strictOrder": {
+      "module": "Becoming.EvaluativeIndependence",
+      "category": "support",
+      "reason": "order, equality, or lottery algebra support lemma in Becoming.EvaluativeIndependence"
+    },
+    "Becoming.EvaluativeIndependence.hObs_necessary_countermodel": {
+      "module": "Becoming.EvaluativeIndependence",
+      "category": "model-witness",
+      "reason": "concrete witness or countermodel on a self-contained finite specification in Becoming.EvaluativeIndependence"
+    },
+    "Becoming.EvaluativeIndependence.independent_necessary_countermodel": {
+      "module": "Becoming.EvaluativeIndependence",
+      "category": "model-witness",
+      "reason": "concrete witness or countermodel on a self-contained finite specification in Becoming.EvaluativeIndependence"
+    },
+    "Becoming.EvaluativeIndependence.lotteryMin_add_lotteryMax": {
+      "module": "Becoming.EvaluativeIndependence",
+      "category": "support",
+      "reason": "order, equality, or lottery algebra support lemma in Becoming.EvaluativeIndependence"
+    },
+    "Becoming.EvaluativeIndependence.lottery_swap_invariant": {
+      "module": "Becoming.EvaluativeIndependence",
+      "category": "support",
+      "reason": "order, equality, or lottery algebra support lemma in Becoming.EvaluativeIndependence"
+    },
+    "Becoming.EvaluativeIndependence.mediated_return_stabilizes_wide": {
+      "module": "Becoming.EvaluativeIndependence",
+      "category": "general-structure",
+      "reason": "type-polymorphic structural law stated over general parameter/interface types in Becoming.EvaluativeIndependence"
+    },
+    "Becoming.EvaluativeIndependence.nonMyopic_not_entails": {
+      "module": "Becoming.EvaluativeIndependence",
+      "category": "general-structure",
+      "reason": "type-polymorphic structural law stated over general parameter/interface types in Becoming.EvaluativeIndependence"
+    },
+    "Becoming.EvaluativeIndependence.nonWindowMyopic_not_entails": {
+      "module": "Becoming.EvaluativeIndependence",
+      "category": "general-structure",
+      "reason": "type-polymorphic structural law stated over general parameter/interface types in Becoming.EvaluativeIndependence"
+    },
+    "Becoming.EvaluativeIndependence.outlay_pos_necessary_countermodel": {
+      "module": "Becoming.EvaluativeIndependence",
+      "category": "model-witness",
+      "reason": "concrete witness or countermodel on a self-contained finite specification in Becoming.EvaluativeIndependence"
+    },
+    "Becoming.EvaluativeIndependence.risk_attitude_not_entails": {
+      "module": "Becoming.EvaluativeIndependence",
+      "category": "general-structure",
+      "reason": "type-polymorphic structural law stated over general parameter/interface types in Becoming.EvaluativeIndependence"
+    },
+    "Becoming.EvaluativeIndependence.triangle_no_global_classical_assignment": {
+      "module": "Becoming.EvaluativeIndependence",
+      "category": "model-witness",
+      "reason": "concrete witness or countermodel on a self-contained finite specification in Becoming.EvaluativeIndependence"
+    },
+    "Becoming.EvaluativeIndependence.unreturned_outlay_selected_out": {
+      "module": "Becoming.EvaluativeIndependence",
+      "category": "general-structure",
+      "reason": "type-polymorphic structural law stated over general parameter/interface types in Becoming.EvaluativeIndependence"
+    },
+    "Becoming.EvaluativeIndependence.value_sensitive_coupled_policy_witness": {
+      "module": "Becoming.EvaluativeIndependence",
+      "category": "model-witness",
+      "reason": "concrete witness or countermodel on a self-contained finite specification in Becoming.EvaluativeIndependence"
+    },
+    "Becoming.EvaluativeIndependence.veto_free_preference_not_entails": {
+      "module": "Becoming.EvaluativeIndependence",
+      "category": "general-structure",
+      "reason": "type-polymorphic structural law stated over general parameter/interface types in Becoming.EvaluativeIndependence"
+    },
+    "Becoming.EvaluativeIndependence.witness_necessary_countermodel": {
+      "module": "Becoming.EvaluativeIndependence",
+      "category": "model-witness",
+      "reason": "concrete witness or countermodel on a self-contained finite specification in Becoming.EvaluativeIndependence"
     },
     "Becoming.EvolutionaryDrawdown.DerivedEmbodiedDrawWitness.giving_from_nothing": {
       "module": "Becoming.EvolutionaryDrawdown",
@@ -5167,6 +5412,46 @@
       "category": "model-witness",
       "reason": "PE1: about the proof language (what identifying interderivable propositions keeps and loses), not a law of the unfolding; two different self-inverse maps on Bool, showing that an equivalence of types carries content where a witness of iff does not"
     },
+    "Becoming.PulseSiteCapDiscovery.TwoPoolCoevolutionWitness.coevolution_admits_new_joint_capability": {
+      "module": "Becoming.PulseSiteCapDiscovery",
+      "category": "model-witness",
+      "reason": "concrete witness or countermodel on a self-contained finite specification in Becoming.PulseSiteCapDiscovery"
+    },
+    "Becoming.PulseSiteCapDiscovery.dropped_old_rep_swaps_floored_sites": {
+      "module": "Becoming.PulseSiteCapDiscovery",
+      "category": "general-structure",
+      "reason": "type-polymorphic structural law stated over general parameter/interface types in Becoming.PulseSiteCapDiscovery"
+    },
+    "Becoming.PulseSiteCapDiscovery.eqSite2_iff": {
+      "module": "Becoming.PulseSiteCapDiscovery",
+      "category": "support",
+      "reason": "order, equality, or lottery algebra support lemma in Becoming.PulseSiteCapDiscovery"
+    },
+    "Becoming.PulseSiteCapDiscovery.hidden_shared_cap_beats_pairwise_checks": {
+      "module": "Becoming.PulseSiteCapDiscovery",
+      "category": "general-structure",
+      "reason": "type-polymorphic structural law stated over general parameter/interface types in Becoming.PulseSiteCapDiscovery"
+    },
+    "Becoming.PulseSiteCapDiscovery.inferredClass_bijective_on_touched": {
+      "module": "Becoming.PulseSiteCapDiscovery",
+      "category": "general-structure",
+      "reason": "type-polymorphic structural law stated over general parameter/interface types in Becoming.PulseSiteCapDiscovery"
+    },
+    "Becoming.PulseSiteCapDiscovery.old_rep_preserves_site_floor": {
+      "module": "Becoming.PulseSiteCapDiscovery",
+      "category": "general-structure",
+      "reason": "type-polymorphic structural law stated over general parameter/interface types in Becoming.PulseSiteCapDiscovery"
+    },
+    "Becoming.PulseSiteCapDiscovery.post_probe_rewire_double_draws": {
+      "module": "Becoming.PulseSiteCapDiscovery",
+      "category": "general-structure",
+      "reason": "type-polymorphic structural law stated over general parameter/interface types in Becoming.PulseSiteCapDiscovery"
+    },
+    "Becoming.PulseSiteCapDiscovery.same_service_receipts_different_renewal": {
+      "module": "Becoming.PulseSiteCapDiscovery",
+      "category": "general-structure",
+      "reason": "type-polymorphic structural law stated over general parameter/interface types in Becoming.PulseSiteCapDiscovery"
+    },
     "Becoming.ReadStages.Example.best": {
       "module": "Becoming.ReadStages",
       "category": "model-witness",
@@ -5576,6 +5861,16 @@
       "module": "Becoming.ReadingsSpread",
       "category": "model-witness",
       "reason": "Witness in Revised computing initial selection concordance and revision counts."
+    },
+    "Becoming.ReadsOnlyDynamics.admits_rival": {
+      "module": "Becoming.Significance",
+      "category": "general-structure",
+      "reason": "type-polymorphic structural law stated over general parameter/interface types in Becoming.Significance"
+    },
+    "Becoming.ReadsOnlyDynamics.not_entails": {
+      "module": "Becoming.Significance",
+      "category": "general-structure",
+      "reason": "type-polymorphic structural law stated over general parameter/interface types in Becoming.Significance"
     },
     "Becoming.Reconfiguration.covered_and_not": {
       "module": "Becoming.PremisesTogether",
@@ -7522,6 +7817,11 @@
       "category": "model-witness",
       "reason": "A counterexample on Unit with an empty part relation (no joint frame, no frame of moves), showing that support at the root does not give realization; read on a joint frame it would be the immediate general fact for any frame with no parts, not a law proved through this witness."
     },
+    "Becoming.Unrestricted.not_rival": {
+      "module": "Becoming.Significance",
+      "category": "general-structure",
+      "reason": "type-polymorphic structural law stated over general parameter/interface types in Becoming.Significance"
+    },
     "Becoming.Valuation.own_transmission": {
       "module": "Becoming.Standpoints",
       "category": "general-structure",
@@ -7841,11 +8141,6 @@
       "module": "Becoming.PremiseWitnesses",
       "category": "general-structure",
       "reason": "the two coincide from every standpoint exactly where the condition held de se holds: a law of every relation on any carrier, the base supplying no reading"
-    },
-    "Becoming.Weighting.increasingInOwn_iff_increasing_of_unrestricted": {
-      "module": "Becoming.PremiseWitnesses",
-      "category": "general-structure",
-      "reason": "where the condition held de se holds the two coincide on any listing: a law of every relation on any carrier"
     },
     "Becoming.Weighting.increasing_iff_one_step": {
       "module": "Becoming.RoutesToC",
@@ -8167,11 +8462,6 @@
       "category": "support",
       "reason": "A list lemma: the constructed list of configurations within a bound has no repetition. Its helpers `distinct_downFrom` and `le_of_mem_downFrom` (apart, not roots) stay apart with it."
     },
-    "Becoming.dynamicsLaw_cannot_entail_unrestricted": {
-      "module": "Becoming.Significance",
-      "category": "general-structure",
-      "reason": "General non-entailment law: no satisfied predicate over dynamics alone entails Unrestricted for all significance assignments."
-    },
     "Becoming.evenBoxes_not_determined": {
       "module": "Becoming.Description",
       "category": "model-witness",
@@ -8226,6 +8516,11 @@
       "module": "Becoming.Composition",
       "category": "support",
       "reason": "A list lemma: List.Nodup agrees with the core's Distinct."
+    },
+    "Becoming.not_rival_iff": {
+      "module": "Becoming.Significance",
+      "category": "general-structure",
+      "reason": "type-polymorphic structural law stated over general parameter/interface types in Becoming.Significance"
     },
     "Becoming.not_rival_unrestricted_iff_stable": {
       "module": "Becoming.Significance",
@@ -8386,6 +8681,16 @@
       "module": "Becoming.Tail",
       "category": "model-witness",
       "reason": "A fact about the constructed law of a whole (one formation exchanging a number of the step-0 levels); its web form, not reading through what it is sensitive to on a free web, is joined as SensitivityWebs.wholeLaw_not_through."
+    },
+    "Becoming.widening_heals_iff": {
+      "module": "Becoming.Frame",
+      "category": "general-structure",
+      "reason": "Tier 0a general-quotient equivalence on any carrier U and refined agreement relation AgreeWide: a widened factorizing certificate exists iff Respects AgreeWide PropU; instantiated downward in Tier 0b UniversalKernel."
+    },
+    "Becoming.widening_heals_pair_breaks_agree": {
+      "module": "Becoming.Frame",
+      "category": "general-structure",
+      "reason": "Tier 0a general-quotient corollary on any carrier U: any widened predicate-respecting split pair u1, u2 breaks AgreeWide u1 u2; instantiated downward in Tier 0b UniversalKernel.l3_commutant_widening_heals."
     },
     "Becoming.withAct_self_next_projectHistList": {
       "module": "Becoming.CausalAbstraction",
@@ -9659,63 +9964,6 @@
     }
   },
   "instances": {
-    "Becoming.boundaryInvariant_iff_determinate": {
-      "base": [
-        "Becoming.Flow",
-        "Becoming.Flow.Affects",
-        "Becoming.Web"
-      ],
-      "forwarders": [
-        "Becoming.BoundaryFlows.boundaryInvariant_iff_determinate"
-      ],
-      "reason": "R32: the instance on the base that the removed pure forwarder `Becoming.BoundaryFlows.boundaryInvariant_iff_determinate` stated, applying this law to `Becoming.Flow`, `Becoming.Flow.Affects`, `Becoming.Web`"
-    },
-    "Becoming.boundaryInvariant_iff_standpointInvariant": {
-      "base": [
-        "Becoming.Flow",
-        "Becoming.Flow.Affects",
-        "Becoming.Flow.WithinReach",
-        "Becoming.Web"
-      ],
-      "forwarders": [
-        "Becoming.BoundaryFlows.boundaryInvariant_iff_standpointInvariant"
-      ],
-      "reason": "R32: the instance on the base that the removed pure forwarder `Becoming.BoundaryFlows.boundaryInvariant_iff_standpointInvariant` stated, applying this law to `Becoming.Flow`, `Becoming.Flow.Affects`, `Becoming.Flow.WithinReach`, `Becoming.Web`"
-    },
-    "Becoming.subTrue_member": {
-      "base": [
-        "Becoming.Flow",
-        "Becoming.Flow.Affects",
-        "Becoming.Web"
-      ],
-      "forwarders": [
-        "Becoming.BoundaryFlows.subTrue_member"
-      ],
-      "reason": "R32: the instance on the base that the removed pure forwarder `Becoming.BoundaryFlows.subTrue_member` stated, applying this law to `Becoming.Flow`, `Becoming.Flow.Affects`, `Becoming.Web`"
-    },
-    "Becoming.bounded_invariant_iff": {
-      "base": [
-        "Becoming.Flow.Affects",
-        "Becoming.Flow.WithinReach",
-        "Becoming.World",
-        "Becoming.World.Relatum",
-        "Becoming.World.flow",
-        "Becoming.World.web"
-      ],
-      "forwarders": [
-        "Becoming.BoundaryWorlds.bounded_invariant_iff"
-      ],
-      "reason": "R32: the instance on the base that the removed pure forwarder `Becoming.BoundaryWorlds.bounded_invariant_iff` stated, applying this law to `Becoming.Flow.Affects`, `Becoming.Flow.WithinReach`, `Becoming.World`, `Becoming.World.Relatum`, `Becoming.World.flow`, `Becoming.World.web`"
-    },
-    "Becoming.Listed.identityDecided": {
-      "base": [
-        "Becoming.Web"
-      ],
-      "forwarders": [
-        "Becoming.CensusWebs.census_identityDecided"
-      ],
-      "reason": "R32: the instance on the base that the removed pure forwarder `Becoming.CensusWebs.census_identityDecided` stated, applying this law to `Becoming.Web`"
-    },
     "Becoming.Counts.listed_over_stretch": {
       "base": [
         "Becoming.Web",
@@ -9726,78 +9974,6 @@
         "Becoming.CensusWebs.listed_over_stretch"
       ],
       "reason": "R32: the instance on the base that the removed pure forwarder `Becoming.CensusWebs.listed_over_stretch` stated, applying this law to `Becoming.Web`, `Becoming.Web.Arises`, `Becoming.Web.Ceases`"
-    },
-    "Becoming.Specker.indexed_met": {
-      "base": [
-        "Becoming.Run",
-        "Becoming.Run.state",
-        "Generative.Process"
-      ],
-      "forwarders": [
-        "Becoming.ContextualRuns.specker_in_context"
-      ],
-      "reason": "R32: the instance on the base that the removed pure forwarder `Becoming.ContextualRuns.specker_in_context` stated, applying this law to `Becoming.Run`, `Becoming.Run.state`, `Generative.Process`"
-    },
-    "Becoming.undominated_has_iff": {
-      "base": [
-        "Becoming.Extension",
-        "Becoming.Frame"
-      ],
-      "forwarders": [
-        "Becoming.Courses.extension_frontier_has_iff"
-      ],
-      "reason": "R32: the instance on the base that the removed pure forwarder `Becoming.Courses.extension_frontier_has_iff` stated, applying this law to `Becoming.Extension`, `Becoming.Frame`"
-    },
-    "Becoming.not_within_of_closed": {
-      "base": [
-        "Becoming.Flow",
-        "Becoming.Flow.Shares",
-        "Becoming.Flow.WithinSystem",
-        "Becoming.Web"
-      ],
-      "forwarders": [
-        "Becoming.Courses.not_within_system_of_closed"
-      ],
-      "reason": "R32: the instance on the base that the removed pure forwarder `Becoming.Courses.not_within_system_of_closed` stated, applying this law to `Becoming.Flow`, `Becoming.Flow.Shares`, `Becoming.Flow.WithinSystem`, `Becoming.Web`"
-    },
-    "Becoming.every_event_within_iff": {
-      "base": [
-        "Becoming.Web"
-      ],
-      "forwarders": [
-        "Becoming.Courses.selections_within_iff"
-      ],
-      "reason": "R32: the instance on the base that the removed pure forwarder `Becoming.Courses.selections_within_iff` stated, applying this law to `Becoming.Web`"
-    },
-    "Becoming.Readout.agree_iff_parts": {
-      "base": [
-        "Becoming.Web"
-      ],
-      "forwarders": [
-        "Becoming.Courses.steps_agree_iff_levels"
-      ],
-      "reason": "R32: the instance on the base that the removed pure forwarder `Becoming.Courses.steps_agree_iff_levels` stated, applying this law to `Becoming.Web`"
-    },
-    "Becoming.Readout.supplied_agree_iff_parts": {
-      "base": [
-        "Becoming.Web"
-      ],
-      "forwarders": [
-        "Becoming.Courses.supplied_agree_iff_levels"
-      ],
-      "reason": "R32: the instance on the base that the removed pure forwarder `Becoming.Courses.supplied_agree_iff_levels` stated, applying this law to `Becoming.Web`"
-    },
-    "Becoming.closure_iff_certified": {
-      "base": [
-        "Becoming.Flow",
-        "Becoming.Flow.Shares",
-        "Becoming.Flow.WithinSystem",
-        "Becoming.Web"
-      ],
-      "forwarders": [
-        "Becoming.Courses.system_iff_certified"
-      ],
-      "reason": "R32: the instance on the base that the removed pure forwarder `Becoming.Courses.system_iff_certified` stated, applying this law to `Becoming.Flow`, `Becoming.Flow.Shares`, `Becoming.Flow.WithinSystem`, `Becoming.Web`"
     },
     "Becoming.Derivation.closure_throughout_iff": {
       "base": [
@@ -9849,169 +10025,6 @@
       ],
       "reason": "R32: the instance on the base that the removed pure forwarder `Becoming.Derivation.Scope.relative` stated, applying this law to `Becoming.Scope`, `Generative.Process`"
     },
-    "Becoming.ListsOnce.length_eq": {
-      "base": [
-        "Becoming.Flow",
-        "Becoming.Flow.present"
-      ],
-      "forwarders": [
-        "Becoming.Flow.present_listsOnce_length"
-      ],
-      "reason": "R32: the instance on the base that the removed pure forwarder `Becoming.Flow.present_listsOnce_length` stated, applying this law to `Becoming.Flow`, `Becoming.Flow.present`"
-    },
-    "Becoming.Numbers.le_length": {
-      "base": [
-        "Becoming.Flow",
-        "Becoming.Flow.present"
-      ],
-      "forwarders": [
-        "Becoming.Flow.present_number_le"
-      ],
-      "reason": "R32: the instance on the base that the removed pure forwarder `Becoming.Flow.present_number_le` stated, applying this law to `Becoming.Flow`, `Becoming.Flow.present`"
-    },
-    "Becoming.Numbers.unique": {
-      "base": [
-        "Becoming.Flow",
-        "Becoming.Flow.present"
-      ],
-      "forwarders": [
-        "Becoming.Flow.present_number_unique"
-      ],
-      "reason": "R32: the instance on the base that the removed pure forwarder `Becoming.Flow.present_number_unique` stated, applying this law to `Becoming.Flow`, `Becoming.Flow.present`"
-    },
-    "Becoming.numbers_iff_decided": {
-      "base": [
-        "Becoming.Flow",
-        "Becoming.Flow.present"
-      ],
-      "forwarders": [
-        "Becoming.Flow.present_numbers_iff"
-      ],
-      "reason": "R32: the instance on the base that the removed pure forwarder `Becoming.Flow.present_numbers_iff` stated, applying this law to `Becoming.Flow`, `Becoming.Flow.present`"
-    },
-    "Becoming.numbers_iff_numbersBy_eq": {
-      "base": [
-        "Becoming.Flow",
-        "Becoming.Flow.present"
-      ],
-      "forwarders": [
-        "Becoming.Flow.present_numbers_iff_by_eq"
-      ],
-      "reason": "R32: the instance on the base that the removed pure forwarder `Becoming.Flow.present_numbers_iff_by_eq` stated, applying this law to `Becoming.Flow`, `Becoming.Flow.present`"
-    },
-    "Becoming.of_listsOnce": {
-      "base": [
-        "Becoming.Flow",
-        "Becoming.Flow.present"
-      ],
-      "forwarders": [
-        "Becoming.Flow.present_of_listsOnce"
-      ],
-      "reason": "R32: the instance on the base that the removed pure forwarder `Becoming.Flow.present_of_listsOnce` stated, applying this law to `Becoming.Flow`, `Becoming.Flow.present`"
-    },
-    "Becoming.Lexical.BasicPriority.above": {
-      "base": [
-        "Becoming.Frame",
-        "Becoming.FrontierFrames.Priority",
-        "Becoming.Lexical.Frame.Above"
-      ],
-      "forwarders": [
-        "Becoming.FrontierFrames.Priority.above"
-      ],
-      "reason": "R32: the instance on the base that the removed pure forwarder `Becoming.FrontierFrames.Priority.above` stated, applying this law to `Becoming.Frame`, `Becoming.FrontierFrames.Priority`, `Becoming.Lexical.Frame.Above`"
-    },
-    "Becoming.Lexical.classified_extremes_iff_of_decided": {
-      "base": [
-        "Becoming.Frame",
-        "Becoming.FrontierFrames.classifiedOn",
-        "Becoming.Lexical.Frame.fresh"
-      ],
-      "forwarders": [
-        "Becoming.FrontierFrames.classifiedOn_extremes_iff_of_decided"
-      ],
-      "reason": "R32: the instance on the base that the removed pure forwarder `Becoming.FrontierFrames.classifiedOn_extremes_iff_of_decided` stated, applying this law to `Becoming.Frame`, `Becoming.FrontierFrames.classifiedOn`, `Becoming.Lexical.Frame.fresh`"
-    },
-    "Becoming.Lexical.classified_none_iff": {
-      "base": [
-        "Becoming.Frame",
-        "Becoming.FrontierFrames.classifiedOn",
-        "Becoming.Lexical.Frame.fresh",
-        "Becoming.Lexical.Frame.old"
-      ],
-      "forwarders": [
-        "Becoming.FrontierFrames.classifiedOn_none_iff"
-      ],
-      "reason": "R32: the instance on the base that the removed pure forwarder `Becoming.FrontierFrames.classifiedOn_none_iff` stated, applying this law to `Becoming.Frame`, `Becoming.FrontierFrames.classifiedOn`, `Becoming.Lexical.Frame.fresh`, `Becoming.Lexical.Frame.old`"
-    },
-    "Becoming.Requirement.required_under_every_classification": {
-      "base": [
-        "Becoming.Frame",
-        "Becoming.FrontierFrames.Options",
-        "Becoming.FrontierFrames.classifiedOn",
-        "Becoming.Lexical.Frame.fresh",
-        "Becoming.Lexical.Frame.old"
-      ],
-      "forwarders": [
-        "Becoming.FrontierFrames.classifiedOn_required"
-      ],
-      "reason": "R32: the instance on the base that the removed pure forwarder `Becoming.FrontierFrames.classifiedOn_required` stated, applying this law to `Becoming.Frame`, `Becoming.FrontierFrames.Options`, `Becoming.FrontierFrames.classifiedOn`, `Becoming.Lexical.Frame.fresh`, `Becoming.Lexical.Frame.old`"
-    },
-    "Becoming.Lexical.classified_robust_iff_of_decided": {
-      "base": [
-        "Becoming.Frame",
-        "Becoming.FrontierFrames.classifiedOn",
-        "Becoming.Lexical.Frame.fresh",
-        "Becoming.Lexical.Frame.old"
-      ],
-      "forwarders": [
-        "Becoming.FrontierFrames.classifiedOn_robust_iff_of_decided"
-      ],
-      "reason": "R32: the instance on the base that the removed pure forwarder `Becoming.FrontierFrames.classifiedOn_robust_iff_of_decided` stated, applying this law to `Becoming.Frame`, `Becoming.FrontierFrames.classifiedOn`, `Becoming.Lexical.Frame.fresh`, `Becoming.Lexical.Frame.old`"
-    },
-    "Becoming.Lexical.classified_robust_iff_of_em": {
-      "base": [
-        "Becoming.Frame",
-        "Becoming.FrontierFrames.classifiedOn",
-        "Becoming.Lexical.Frame.fresh",
-        "Becoming.Lexical.Frame.old"
-      ],
-      "forwarders": [
-        "Becoming.FrontierFrames.classifiedOn_robust_iff_of_em"
-      ],
-      "reason": "R32: the instance on the base that the removed pure forwarder `Becoming.FrontierFrames.classifiedOn_robust_iff_of_em` stated, applying this law to `Becoming.Frame`, `Becoming.FrontierFrames.classifiedOn`, `Becoming.Lexical.Frame.fresh`, `Becoming.Lexical.Frame.old`"
-    },
-    "Becoming.Requirement.Required.means": {
-      "base": [
-        "Becoming.Frame",
-        "Becoming.FrontierFrames.Options"
-      ],
-      "forwarders": [
-        "Becoming.FrontierFrames.means"
-      ],
-      "reason": "R32: the instance on the base that the removed pure forwarder `Becoming.FrontierFrames.means` stated, applying this law to `Becoming.Frame`, `Becoming.FrontierFrames.Options`"
-    },
-    "Becoming.Requirement.Required.performed": {
-      "base": [
-        "Becoming.Frame",
-        "Becoming.FrontierFrames.Options"
-      ],
-      "forwarders": [
-        "Becoming.FrontierFrames.performed"
-      ],
-      "reason": "R32: the instance on the base that the removed pure forwarder `Becoming.FrontierFrames.performed` stated, applying this law to `Becoming.Frame`, `Becoming.FrontierFrames.Options`"
-    },
-    "Becoming.SameAhead.new_each": {
-      "base": [
-        "Becoming.Parting.course",
-        "Becoming.Run",
-        "Becoming.Run.state",
-        "Generative.Process"
-      ],
-      "forwarders": [
-        "Becoming.IdentificationRuns.new_each"
-      ],
-      "reason": "R32: the instance on the base that the removed pure forwarder `Becoming.IdentificationRuns.new_each` stated, applying this law to `Becoming.Parting.course`, `Becoming.Run`, `Becoming.Run.state`, `Generative.Process`"
-    },
     "Becoming.Identification.rests_of_lasso": {
       "base": [
         "Becoming.Parting.RightAt",
@@ -10060,35 +10073,6 @@
       ],
       "reason": "R32: the instance on the base that the removed pure forwarder `Becoming.IdentificationRuns.sameAhead_iff_within` stated, applying this law to `Becoming.Parting.course`, `Becoming.Run`, `Becoming.Run.state`, `Generative.Process`"
     },
-    "Becoming.separated_of_whole": {
-      "base": [
-        "Becoming.Courses.reachedFrom"
-      ],
-      "forwarders": [
-        "Becoming.IdentificationRuns.separated_of_reached"
-      ],
-      "reason": "R32: the instance on the base that the removed pure forwarder `Becoming.IdentificationRuns.separated_of_reached` stated, applying this law to `Becoming.Courses.reachedFrom`"
-    },
-    "Becoming.separation_faithful_iff": {
-      "base": [
-        "Becoming.Courses.reachedFrom"
-      ],
-      "forwarders": [
-        "Becoming.IdentificationRuns.separation_faithful_iff_reached"
-      ],
-      "reason": "R32: the instance on the base that the removed pure forwarder `Becoming.IdentificationRuns.separation_faithful_iff_reached` stated, applying this law to `Becoming.Courses.reachedFrom`"
-    },
-    "Becoming.finitely_many_states_iff_lasso": {
-      "base": [
-        "Becoming.Parting.course",
-        "Becoming.Run",
-        "Generative.Process"
-      ],
-      "forwarders": [
-        "Becoming.IdentificationRuns.states_iff_lasso"
-      ],
-      "reason": "R32: the instance on the base that the removed pure forwarder `Becoming.IdentificationRuns.states_iff_lasso` stated, applying this law to `Becoming.Parting.course`, `Becoming.Run`, `Generative.Process`"
-    },
     "Becoming.Identification.withBound_accords": {
       "base": [
         "Becoming.Parting.course",
@@ -10099,17 +10083,6 @@
         "Becoming.IdentificationRuns.withBound_accords"
       ],
       "reason": "R32: the instance on the base that the removed pure forwarder `Becoming.IdentificationRuns.withBound_accords` stated, applying this law to `Becoming.Parting.course`, `Becoming.Run`, `Generative.Process`"
-    },
-    "Becoming.Learning.lumped_right_iff": {
-      "base": [
-        "Becoming.Run",
-        "Becoming.Run.state",
-        "Generative.Process"
-      ],
-      "forwarders": [
-        "Becoming.LearningRuns.carried_right_iff"
-      ],
-      "reason": "R32: the instance on the base that the removed pure forwarder `Becoming.LearningRuns.carried_right_iff` stated, applying this law to `Becoming.Run`, `Becoming.Run.state`, `Generative.Process`"
     },
     "Becoming.Learning.determines_lumped_iff": {
       "base": [
@@ -10134,6 +10107,28 @@
       ],
       "reason": "R32: the instance on the base that the removed pure forwarder `Becoming.LearningRuns.lasso_of_right` stated, applying this law to `Becoming.Parting.RightAt`, `Becoming.Parting.course`, `Becoming.Run`, `Generative.Process`"
     },
+    "Becoming.Learning.lumped_right_iff": {
+      "base": [
+        "Becoming.Run",
+        "Becoming.Run.state",
+        "Generative.Process"
+      ],
+      "forwarders": [
+        "Becoming.LearningRuns.carried_right_iff"
+      ],
+      "reason": "R32: the instance on the base that the removed pure forwarder `Becoming.LearningRuns.carried_right_iff` stated, applying this law to `Becoming.Run`, `Becoming.Run.state`, `Generative.Process`"
+    },
+    "Becoming.Learning.lumped_world_right": {
+      "base": [
+        "Becoming.Run",
+        "Becoming.Run.state",
+        "Generative.Process"
+      ],
+      "forwarders": [
+        "Becoming.LearningRuns.world_carried_right"
+      ],
+      "reason": "R32: the instance on the base that the removed pure forwarder `Becoming.LearningRuns.world_carried_right` stated, applying this law to `Becoming.Run`, `Becoming.Run.state`, `Generative.Process`"
+    },
     "Becoming.Learning.merged_bound": {
       "base": [
         "Becoming.Parting.course",
@@ -10156,16 +10151,87 @@
       ],
       "reason": "R32: the instance on the base that the removed pure forwarder `Becoming.LearningRuns.missed_before` stated, applying this law to `Becoming.Parting.course`, `Becoming.Run`, `Generative.Process`"
     },
-    "Becoming.Learning.lumped_world_right": {
+    "Becoming.Learning.selects_not_right_of_parted": {
       "base": [
+        "Becoming.Parting.course",
         "Becoming.Run",
         "Becoming.Run.state",
         "Generative.Process"
       ],
       "forwarders": [
-        "Becoming.LearningRuns.world_carried_right"
+        "Becoming.SelectionRuns.selects_not_right_of_parted"
       ],
-      "reason": "R32: the instance on the base that the removed pure forwarder `Becoming.LearningRuns.world_carried_right` stated, applying this law to `Becoming.Run`, `Becoming.Run.state`, `Generative.Process`"
+      "reason": "R32: the instance on the base that the removed pure forwarder `Becoming.SelectionRuns.selects_not_right_of_parted` stated, applying this law to `Becoming.Parting.course`, `Becoming.Run`, `Becoming.Run.state`, `Generative.Process`"
+    },
+    "Becoming.Learning.values_not_right_of_parted": {
+      "base": [
+        "Becoming.Parting.course",
+        "Becoming.Run",
+        "Becoming.Run.state",
+        "Generative.Process"
+      ],
+      "forwarders": [
+        "Becoming.SelectionRuns.values_not_right_of_parted"
+      ],
+      "reason": "R32: the instance on the base that the removed pure forwarder `Becoming.SelectionRuns.values_not_right_of_parted` stated, applying this law to `Becoming.Parting.course`, `Becoming.Run`, `Becoming.Run.state`, `Generative.Process`"
+    },
+    "Becoming.Lexical.BasicPriority.above": {
+      "base": [
+        "Becoming.Frame",
+        "Becoming.FrontierFrames.Priority",
+        "Becoming.Lexical.Frame.Above"
+      ],
+      "forwarders": [
+        "Becoming.FrontierFrames.Priority.above"
+      ],
+      "reason": "R32: the instance on the base that the removed pure forwarder `Becoming.FrontierFrames.Priority.above` stated, applying this law to `Becoming.Frame`, `Becoming.FrontierFrames.Priority`, `Becoming.Lexical.Frame.Above`"
+    },
+    "Becoming.Lexical.classified_extremes_iff_of_decided": {
+      "base": [
+        "Becoming.Frame",
+        "Becoming.FrontierFrames.classifiedOn",
+        "Becoming.Lexical.Frame.fresh"
+      ],
+      "forwarders": [
+        "Becoming.FrontierFrames.classifiedOn_extremes_iff_of_decided"
+      ],
+      "reason": "R32: the instance on the base that the removed pure forwarder `Becoming.FrontierFrames.classifiedOn_extremes_iff_of_decided` stated, applying this law to `Becoming.Frame`, `Becoming.FrontierFrames.classifiedOn`, `Becoming.Lexical.Frame.fresh`"
+    },
+    "Becoming.Lexical.classified_none_iff": {
+      "base": [
+        "Becoming.Frame",
+        "Becoming.FrontierFrames.classifiedOn",
+        "Becoming.Lexical.Frame.fresh",
+        "Becoming.Lexical.Frame.old"
+      ],
+      "forwarders": [
+        "Becoming.FrontierFrames.classifiedOn_none_iff"
+      ],
+      "reason": "R32: the instance on the base that the removed pure forwarder `Becoming.FrontierFrames.classifiedOn_none_iff` stated, applying this law to `Becoming.Frame`, `Becoming.FrontierFrames.classifiedOn`, `Becoming.Lexical.Frame.fresh`, `Becoming.Lexical.Frame.old`"
+    },
+    "Becoming.Lexical.classified_robust_iff_of_decided": {
+      "base": [
+        "Becoming.Frame",
+        "Becoming.FrontierFrames.classifiedOn",
+        "Becoming.Lexical.Frame.fresh",
+        "Becoming.Lexical.Frame.old"
+      ],
+      "forwarders": [
+        "Becoming.FrontierFrames.classifiedOn_robust_iff_of_decided"
+      ],
+      "reason": "R32: the instance on the base that the removed pure forwarder `Becoming.FrontierFrames.classifiedOn_robust_iff_of_decided` stated, applying this law to `Becoming.Frame`, `Becoming.FrontierFrames.classifiedOn`, `Becoming.Lexical.Frame.fresh`, `Becoming.Lexical.Frame.old`"
+    },
+    "Becoming.Lexical.classified_robust_iff_of_em": {
+      "base": [
+        "Becoming.Frame",
+        "Becoming.FrontierFrames.classifiedOn",
+        "Becoming.Lexical.Frame.fresh",
+        "Becoming.Lexical.Frame.old"
+      ],
+      "forwarders": [
+        "Becoming.FrontierFrames.classifiedOn_robust_iff_of_em"
+      ],
+      "reason": "R32: the instance on the base that the removed pure forwarder `Becoming.FrontierFrames.classifiedOn_robust_iff_of_em` stated, applying this law to `Becoming.Frame`, `Becoming.FrontierFrames.classifiedOn`, `Becoming.Lexical.Frame.fresh`, `Becoming.Lexical.Frame.old`"
     },
     "Becoming.Listed.across": {
       "base": [
@@ -10181,32 +10247,6 @@
       ],
       "reason": "R32: the instance on the base that the removed pure forwarder `Becoming.ListedWebs.across` stated, applying this law to `Becoming.Web`, `Becoming.Web.Arises`, `Becoming.Web.Ceases`, `Becoming.Web.Census`, `Becoming.Web.instDecidableArises`, `Becoming.Web.instDecidableCeases`"
     },
-    "Becoming.Listed.comings_within": {
-      "base": [
-        "Becoming.Web",
-        "Becoming.Web.Arises",
-        "Becoming.Web.Ceases",
-        "Becoming.Web.Census",
-        "Becoming.Web.instDecidableArises",
-        "Becoming.Web.instDecidableCeases"
-      ],
-      "forwarders": [
-        "Becoming.ListedWebs.arisings_within"
-      ],
-      "reason": "R32: the instance on the base that the removed pure forwarder `Becoming.ListedWebs.arisings_within` stated, applying this law to `Becoming.Web`, `Becoming.Web.Arises`, `Becoming.Web.Ceases`, `Becoming.Web.Census`, `Becoming.Web.instDecidableArises`, `Becoming.Web.instDecidableCeases`"
-    },
-    "Becoming.ceasing_needs_arising": {
-      "base": [
-        "Becoming.Web",
-        "Becoming.Web.Arises",
-        "Becoming.Web.Ceases",
-        "Becoming.Web.instDecidableCeases"
-      ],
-      "forwarders": [
-        "Becoming.ListedWebs.ceasing_needs_arising"
-      ],
-      "reason": "R32: the instance on the base that the removed pure forwarder `Becoming.ListedWebs.ceasing_needs_arising` stated, applying this law to `Becoming.Web`, `Becoming.Web.Arises`, `Becoming.Web.Ceases`, `Becoming.Web.instDecidableCeases`"
-    },
     "Becoming.Listed.ceasing_of_outpacing": {
       "base": [
         "Becoming.Web",
@@ -10219,16 +10259,6 @@
         "Becoming.ListedWebs.ceasing_of_outpacing"
       ],
       "reason": "R32: the instance on the base that the removed pure forwarder `Becoming.ListedWebs.ceasing_of_outpacing` stated, applying this law to `Becoming.Web`, `Becoming.Web.Arises`, `Becoming.Web.Ceases`, `Becoming.Web.Census`, `Becoming.Web.instDecidableArises`"
-    },
-    "Becoming.ceasing_steps_found": {
-      "base": [
-        "Becoming.Web",
-        "Becoming.Web.Ceases"
-      ],
-      "forwarders": [
-        "Becoming.ListedWebs.ceasing_steps_found"
-      ],
-      "reason": "R32: the instance on the base that the removed pure forwarder `Becoming.ListedWebs.ceasing_steps_found` stated, applying this law to `Becoming.Web`, `Becoming.Web.Ceases`"
     },
     "Becoming.Listed.ceasings_within": {
       "base": [
@@ -10244,6 +10274,541 @@
       ],
       "reason": "R32: the instance on the base that the removed pure forwarder `Becoming.ListedWebs.ceasings_within` stated, applying this law to `Becoming.Web`, `Becoming.Web.Arises`, `Becoming.Web.Ceases`, `Becoming.Web.Census`, `Becoming.Web.instDecidableArises`, `Becoming.Web.instDecidableCeases`"
     },
+    "Becoming.Listed.comings_within": {
+      "base": [
+        "Becoming.Web",
+        "Becoming.Web.Arises",
+        "Becoming.Web.Ceases",
+        "Becoming.Web.Census",
+        "Becoming.Web.instDecidableArises",
+        "Becoming.Web.instDecidableCeases"
+      ],
+      "forwarders": [
+        "Becoming.ListedWebs.arisings_within"
+      ],
+      "reason": "R32: the instance on the base that the removed pure forwarder `Becoming.ListedWebs.arisings_within` stated, applying this law to `Becoming.Web`, `Becoming.Web.Arises`, `Becoming.Web.Ceases`, `Becoming.Web.Census`, `Becoming.Web.instDecidableArises`, `Becoming.Web.instDecidableCeases`"
+    },
+    "Becoming.Listed.few_of_quiet": {
+      "base": [
+        "Becoming.Web.Census",
+        "Becoming.World",
+        "Becoming.World.ArisingRecurs",
+        "Becoming.World.Relatum",
+        "Becoming.World.web"
+      ],
+      "forwarders": [
+        "Becoming.World.few_active"
+      ],
+      "reason": "R32: the instance on the base that the removed pure forwarder `Becoming.World.few_active` stated, applying this law to `Becoming.Web.Census`, `Becoming.World`, `Becoming.World.ArisingRecurs`, `Becoming.World.Relatum`, `Becoming.World.web`"
+    },
+    "Becoming.Listed.identityDecided": {
+      "base": [
+        "Becoming.Web"
+      ],
+      "forwarders": [
+        "Becoming.CensusWebs.census_identityDecided"
+      ],
+      "reason": "R32: the instance on the base that the removed pure forwarder `Becoming.CensusWebs.census_identityDecided` stated, applying this law to `Becoming.Web`"
+    },
+    "Becoming.ListsOnce.length_eq": {
+      "base": [
+        "Becoming.Flow",
+        "Becoming.Flow.present"
+      ],
+      "forwarders": [
+        "Becoming.Flow.present_listsOnce_length"
+      ],
+      "reason": "R32: the instance on the base that the removed pure forwarder `Becoming.Flow.present_listsOnce_length` stated, applying this law to `Becoming.Flow`, `Becoming.Flow.present`"
+    },
+    "Becoming.Numbers.le_length": {
+      "base": [
+        "Becoming.Flow",
+        "Becoming.Flow.present"
+      ],
+      "forwarders": [
+        "Becoming.Flow.present_number_le"
+      ],
+      "reason": "R32: the instance on the base that the removed pure forwarder `Becoming.Flow.present_number_le` stated, applying this law to `Becoming.Flow`, `Becoming.Flow.present`"
+    },
+    "Becoming.Numbers.unique": {
+      "base": [
+        "Becoming.Flow",
+        "Becoming.Flow.present"
+      ],
+      "forwarders": [
+        "Becoming.Flow.present_number_unique"
+      ],
+      "reason": "R32: the instance on the base that the removed pure forwarder `Becoming.Flow.present_number_unique` stated, applying this law to `Becoming.Flow`, `Becoming.Flow.present`"
+    },
+    "Becoming.PartialReadout.ExactWithin.lumped": {
+      "base": [
+        "Becoming.PartialReadout.Runs.featureAt",
+        "Becoming.PartialReadout.Runs.prefixBefore",
+        "Becoming.Run",
+        "Generative.Process"
+      ],
+      "forwarders": [
+        "Becoming.PartialReadout.Runs.exact_lumped"
+      ],
+      "reason": "R32: the instance on the base that the removed pure forwarder `Becoming.PartialReadout.Runs.exact_lumped` stated, applying this law to `Becoming.PartialReadout.Runs.featureAt`, `Becoming.PartialReadout.Runs.prefixBefore`, `Becoming.Run`, `Generative.Process`"
+    },
+    "Becoming.PartialReadout.ExactWithin.retained": {
+      "base": [
+        "Becoming.PartialReadout.Runs.featureAt",
+        "Becoming.PartialReadout.Runs.prefixBefore",
+        "Becoming.Run",
+        "Generative.Process"
+      ],
+      "forwarders": [
+        "Becoming.PartialReadout.Runs.retained_exact"
+      ],
+      "reason": "R32: the instance on the base that the removed pure forwarder `Becoming.PartialReadout.Runs.retained_exact` stated, applying this law to `Becoming.PartialReadout.Runs.featureAt`, `Becoming.PartialReadout.Runs.prefixBefore`, `Becoming.Run`, `Generative.Process`"
+    },
+    "Becoming.PartialReadout.ExactWithin.sound": {
+      "base": [
+        "Becoming.PartialReadout.Runs.featureAt",
+        "Becoming.PartialReadout.Runs.prefixBefore",
+        "Becoming.Run",
+        "Generative.Process"
+      ],
+      "forwarders": [
+        "Becoming.PartialReadout.Runs.exact_sound"
+      ],
+      "reason": "R32: the instance on the base that the removed pure forwarder `Becoming.PartialReadout.Runs.exact_sound` stated, applying this law to `Becoming.PartialReadout.Runs.featureAt`, `Becoming.PartialReadout.Runs.prefixBefore`, `Becoming.Run`, `Generative.Process`"
+    },
+    "Becoming.PartialReadout.SoundWithin.mono": {
+      "base": [
+        "Becoming.PartialReadout.Runs.featureAt",
+        "Becoming.PartialReadout.Runs.prefixBefore",
+        "Becoming.Run",
+        "Generative.Process"
+      ],
+      "forwarders": [
+        "Becoming.PartialReadout.Runs.sound_mono"
+      ],
+      "reason": "R32: the instance on the base that the removed pure forwarder `Becoming.PartialReadout.Runs.sound_mono` stated, applying this law to `Becoming.PartialReadout.Runs.featureAt`, `Becoming.PartialReadout.Runs.prefixBefore`, `Becoming.Run`, `Generative.Process`"
+    },
+    "Becoming.PartialReadout.SoundWithin.silent": {
+      "base": [
+        "Becoming.PartialReadout.Runs.featureAt",
+        "Becoming.PartialReadout.Runs.prefixBefore",
+        "Becoming.Run",
+        "Becoming.Run.state",
+        "Generative.Process"
+      ],
+      "forwarders": [
+        "Becoming.PartialReadout.Runs.sound_silent"
+      ],
+      "reason": "R32: the instance on the base that the removed pure forwarder `Becoming.PartialReadout.Runs.sound_silent` stated, applying this law to `Becoming.PartialReadout.Runs.featureAt`, `Becoming.PartialReadout.Runs.prefixBefore`, `Becoming.Run`, `Becoming.Run.state`, `Generative.Process`"
+    },
+    "Becoming.PartialReadout.exact_exists_iff": {
+      "base": [
+        "Becoming.PartialReadout.Runs.featureAt",
+        "Becoming.PartialReadout.Runs.prefixBefore",
+        "Becoming.Run",
+        "Generative.Process"
+      ],
+      "forwarders": [
+        "Becoming.PartialReadout.Runs.exact_exists_iff"
+      ],
+      "reason": "R32: the instance on the base that the removed pure forwarder `Becoming.PartialReadout.Runs.exact_exists_iff` stated, applying this law to `Becoming.PartialReadout.Runs.featureAt`, `Becoming.PartialReadout.Runs.prefixBefore`, `Becoming.Run`, `Generative.Process`"
+    },
+    "Becoming.Presentations.all_predicates_automatically_reduced": {
+      "base": [
+        "Becoming.Frame.realized",
+        "Becoming.PresentationFrames.everyPredicate",
+        "Generative.Process"
+      ],
+      "forwarders": [
+        "Becoming.PresentationFrames.everyPredicate_reduced"
+      ],
+      "reason": "R32: the instance on the base that the removed pure forwarder `Becoming.PresentationFrames.everyPredicate_reduced` stated, applying this law to `Becoming.Frame.realized`, `Becoming.PresentationFrames.everyPredicate`, `Generative.Process`"
+    },
+    "Becoming.Presentations.all_predicates_every_relation": {
+      "base": [
+        "Becoming.Frame.realized",
+        "Becoming.PresentationFrames.everyPredicate",
+        "Generative.Process"
+      ],
+      "forwarders": [
+        "Becoming.PresentationFrames.everyPredicate_saturated"
+      ],
+      "reason": "R32: the instance on the base that the removed pure forwarder `Becoming.PresentationFrames.everyPredicate_saturated` stated, applying this law to `Becoming.Frame.realized`, `Becoming.PresentationFrames.everyPredicate`, `Generative.Process`"
+    },
+    "Becoming.Presentations.all_predicates_force_injective": {
+      "base": [
+        "Becoming.Frame.realized",
+        "Becoming.PresentationFrames.everyPredicate",
+        "Generative.Process"
+      ],
+      "forwarders": [
+        "Becoming.PresentationFrames.everyPredicate_injective"
+      ],
+      "reason": "R32: the instance on the base that the removed pure forwarder `Becoming.PresentationFrames.everyPredicate_injective` stated, applying this law to `Becoming.Frame.realized`, `Becoming.PresentationFrames.everyPredicate`, `Generative.Process`"
+    },
+    "Becoming.Presentations.all_predicates_relation_recoverable": {
+      "base": [
+        "Becoming.Frame.realized",
+        "Becoming.PresentationFrames.everyPredicate",
+        "Generative.Process"
+      ],
+      "forwarders": [
+        "Becoming.PresentationFrames.everyPredicate_recoverable"
+      ],
+      "reason": "R32: the instance on the base that the removed pure forwarder `Becoming.PresentationFrames.everyPredicate_recoverable` stated, applying this law to `Becoming.Frame.realized`, `Becoming.PresentationFrames.everyPredicate`, `Generative.Process`"
+    },
+    "Becoming.Presentations.all_predicates_separate": {
+      "base": [
+        "Becoming.Frame.realized",
+        "Becoming.PresentationFrames.everyPredicate",
+        "Generative.Process"
+      ],
+      "forwarders": [
+        "Becoming.PresentationFrames.everyPredicate_separate"
+      ],
+      "reason": "R32: the instance on the base that the removed pure forwarder `Becoming.PresentationFrames.everyPredicate_separate` stated, applying this law to `Becoming.Frame.realized`, `Becoming.PresentationFrames.everyPredicate`, `Generative.Process`"
+    },
+    "Becoming.Presentations.all_predicates_unique_correspondence": {
+      "base": [
+        "Becoming.Frame.realized",
+        "Becoming.PresentationFrames.everyPredicate",
+        "Generative.Process"
+      ],
+      "forwarders": [
+        "Becoming.PresentationFrames.everyPredicate_correspondence"
+      ],
+      "reason": "R32: the instance on the base that the removed pure forwarder `Becoming.PresentationFrames.everyPredicate_correspondence` stated, applying this law to `Becoming.Frame.realized`, `Becoming.PresentationFrames.everyPredicate`, `Generative.Process`"
+    },
+    "Becoming.Presentations.canonical_factor": {
+      "base": [
+        "Becoming.BranchingTest.Holds",
+        "Becoming.Frame"
+      ],
+      "forwarders": [
+        "Becoming.PresentationFrames.canonical_factor"
+      ],
+      "reason": "R32: the instance on the base that the removed pure forwarder `Becoming.PresentationFrames.canonical_factor` stated, applying this law to `Becoming.BranchingTest.Holds`, `Becoming.Frame`"
+    },
+    "Becoming.Presentations.canonical_factor_answers": {
+      "base": [
+        "Becoming.BranchingTest.Holds",
+        "Becoming.Frame"
+      ],
+      "forwarders": [
+        "Becoming.PresentationFrames.canonical_factor_answers"
+      ],
+      "reason": "R32: the instance on the base that the removed pure forwarder `Becoming.PresentationFrames.canonical_factor_answers` stated, applying this law to `Becoming.BranchingTest.Holds`, `Becoming.Frame`"
+    },
+    "Becoming.Presentations.lift_exact_iff_saturated": {
+      "base": [
+        "Becoming.BranchingTest.Holds",
+        "Becoming.JointFrame",
+        "Becoming.JointFrame.joint",
+        "Becoming.JointFrame.toFrame"
+      ],
+      "forwarders": [
+        "Becoming.PresentationFrames.joint_image_iff"
+      ],
+      "reason": "R32: the instance on the base that the removed pure forwarder `Becoming.PresentationFrames.joint_image_iff` stated, applying this law to `Becoming.BranchingTest.Holds`, `Becoming.JointFrame`, `Becoming.JointFrame.joint`, `Becoming.JointFrame.toFrame`"
+    },
+    "Becoming.Presentations.reduced_presentations_same_kernel": {
+      "base": [
+        "Becoming.BranchingTest.Holds",
+        "Becoming.Frame"
+      ],
+      "forwarders": [
+        "Becoming.Presentations.Tests.kernels_same"
+      ],
+      "reason": "R32: the instance on the base that the removed pure forwarder `Becoming.Presentations.Tests.kernels_same` stated, applying this law to `Becoming.BranchingTest.Holds`, `Becoming.Frame`"
+    },
+    "Becoming.Presentations.relation_descends_iff_saturated": {
+      "base": [
+        "Becoming.BranchingTest.Holds",
+        "Becoming.JointFrame",
+        "Becoming.JointFrame.joint",
+        "Becoming.JointFrame.toFrame"
+      ],
+      "forwarders": [
+        "Becoming.PresentationFrames.joint_descends_iff"
+      ],
+      "reason": "R32: the instance on the base that the removed pure forwarder `Becoming.PresentationFrames.joint_descends_iff` stated, applying this law to `Becoming.BranchingTest.Holds`, `Becoming.JointFrame`, `Becoming.JointFrame.joint`, `Becoming.JointFrame.toFrame`"
+    },
+    "Becoming.Presentations.relational_reading_unique_on_used": {
+      "base": [
+        "Becoming.JointFrame",
+        "Becoming.JointFrame.joint"
+      ],
+      "forwarders": [
+        "Becoming.PresentationFrames.joint_reading_unique"
+      ],
+      "reason": "R32: the instance on the base that the removed pure forwarder `Becoming.PresentationFrames.joint_reading_unique` stated, applying this law to `Becoming.JointFrame`, `Becoming.JointFrame.joint`"
+    },
+    "Becoming.Presentations.relative_unique_correspondence": {
+      "base": [
+        "Becoming.BranchingTest.Holds",
+        "Becoming.Frame"
+      ],
+      "forwarders": [
+        "Becoming.PresentationFrames.correspondence"
+      ],
+      "reason": "R32: the instance on the base that the removed pure forwarder `Becoming.PresentationFrames.correspondence` stated, applying this law to `Becoming.BranchingTest.Holds`, `Becoming.Frame`"
+    },
+    "Becoming.Presentations.separating_relation_blocks_descent": {
+      "base": [
+        "Becoming.BranchingTest.Holds",
+        "Becoming.JointFrame",
+        "Becoming.JointFrame.joint",
+        "Becoming.JointFrame.toFrame",
+        "Becoming.SameBranchingTests"
+      ],
+      "forwarders": [
+        "Becoming.PresentationFrames.joint_blocked"
+      ],
+      "reason": "R32: the instance on the base that the removed pure forwarder `Becoming.PresentationFrames.joint_blocked` stated, applying this law to `Becoming.BranchingTest.Holds`, `Becoming.JointFrame`, `Becoming.JointFrame.joint`, `Becoming.JointFrame.toFrame`, `Becoming.SameBranchingTests`"
+    },
+    "Becoming.Propagation.Square.not_respondsWithin": {
+      "base": [
+        "Becoming.Flow.exchangeGap",
+        "Becoming.StrengthFlows.flowUnder"
+      ],
+      "forwarders": [
+        "Becoming.StrengthFlows.square_no_finite_strength"
+      ],
+      "reason": "R32: the instance on the base that the removed pure forwarder `Becoming.StrengthFlows.square_no_finite_strength` stated, applying this law to `Becoming.Flow.exchangeGap`, `Becoming.StrengthFlows.flowUnder`"
+    },
+    "Becoming.Readout.agree_iff_parts": {
+      "base": [
+        "Becoming.Web"
+      ],
+      "forwarders": [
+        "Becoming.Courses.steps_agree_iff_levels"
+      ],
+      "reason": "R32: the instance on the base that the removed pure forwarder `Becoming.Courses.steps_agree_iff_levels` stated, applying this law to `Becoming.Web`"
+    },
+    "Becoming.Readout.supplied_agree_iff_parts": {
+      "base": [
+        "Becoming.Web"
+      ],
+      "forwarders": [
+        "Becoming.Courses.supplied_agree_iff_levels"
+      ],
+      "reason": "R32: the instance on the base that the removed pure forwarder `Becoming.Courses.supplied_agree_iff_levels` stated, applying this law to `Becoming.Web`"
+    },
+    "Becoming.Relabel.EquivariantChoice.untied": {
+      "base": [
+        "Becoming.Parting.course",
+        "Becoming.Run",
+        "Becoming.Run.state",
+        "Generative.Process"
+      ],
+      "forwarders": [
+        "Becoming.SelectionRuns.choice_untied"
+      ],
+      "reason": "R32: the instance on the base that the removed pure forwarder `Becoming.SelectionRuns.choice_untied` stated, applying this law to `Becoming.Parting.course`, `Becoming.Run`, `Becoming.Run.state`, `Generative.Process`"
+    },
+    "Becoming.Relabel.selected_alike_iff": {
+      "base": [
+        "Becoming.Parting.course",
+        "Becoming.Run",
+        "Becoming.Run.state",
+        "Generative.Process"
+      ],
+      "forwarders": [
+        "Becoming.SelectionRuns.selected_alike_iff"
+      ],
+      "reason": "R32: the instance on the base that the removed pure forwarder `Becoming.SelectionRuns.selected_alike_iff` stated, applying this law to `Becoming.Parting.course`, `Becoming.Run`, `Becoming.Run.state`, `Generative.Process`"
+    },
+    "Becoming.Relabel.singled_iff_untied": {
+      "base": [
+        "Becoming.Parting.course",
+        "Becoming.Run",
+        "Becoming.Run.state",
+        "Generative.Process"
+      ],
+      "forwarders": [
+        "Becoming.SelectionRuns.singled_iff_untied"
+      ],
+      "reason": "R32: the instance on the base that the removed pure forwarder `Becoming.SelectionRuns.singled_iff_untied` stated, applying this law to `Becoming.Parting.course`, `Becoming.Run`, `Becoming.Run.state`, `Generative.Process`"
+    },
+    "Becoming.Relabel.valued_alike_iff": {
+      "base": [
+        "Becoming.Parting.course",
+        "Becoming.Run",
+        "Becoming.Run.state",
+        "Generative.Process"
+      ],
+      "forwarders": [
+        "Becoming.SelectionRuns.valued_alike_iff"
+      ],
+      "reason": "R32: the instance on the base that the removed pure forwarder `Becoming.SelectionRuns.valued_alike_iff` stated, applying this law to `Becoming.Parting.course`, `Becoming.Run`, `Becoming.Run.state`, `Generative.Process`"
+    },
+    "Becoming.Requirement.Required.means": {
+      "base": [
+        "Becoming.Frame",
+        "Becoming.FrontierFrames.Options"
+      ],
+      "forwarders": [
+        "Becoming.FrontierFrames.means"
+      ],
+      "reason": "R32: the instance on the base that the removed pure forwarder `Becoming.FrontierFrames.means` stated, applying this law to `Becoming.Frame`, `Becoming.FrontierFrames.Options`"
+    },
+    "Becoming.Requirement.Required.performed": {
+      "base": [
+        "Becoming.Frame",
+        "Becoming.FrontierFrames.Options"
+      ],
+      "forwarders": [
+        "Becoming.FrontierFrames.performed"
+      ],
+      "reason": "R32: the instance on the base that the removed pure forwarder `Becoming.FrontierFrames.performed` stated, applying this law to `Becoming.Frame`, `Becoming.FrontierFrames.Options`"
+    },
+    "Becoming.Requirement.required_under_every_classification": {
+      "base": [
+        "Becoming.Frame",
+        "Becoming.FrontierFrames.Options",
+        "Becoming.FrontierFrames.classifiedOn",
+        "Becoming.Lexical.Frame.fresh",
+        "Becoming.Lexical.Frame.old"
+      ],
+      "forwarders": [
+        "Becoming.FrontierFrames.classifiedOn_required"
+      ],
+      "reason": "R32: the instance on the base that the removed pure forwarder `Becoming.FrontierFrames.classifiedOn_required` stated, applying this law to `Becoming.Frame`, `Becoming.FrontierFrames.Options`, `Becoming.FrontierFrames.classifiedOn`, `Becoming.Lexical.Frame.fresh`, `Becoming.Lexical.Frame.old`"
+    },
+    "Becoming.SameAhead.new_each": {
+      "base": [
+        "Becoming.Parting.course",
+        "Becoming.Run",
+        "Becoming.Run.state",
+        "Generative.Process"
+      ],
+      "forwarders": [
+        "Becoming.IdentificationRuns.new_each"
+      ],
+      "reason": "R32: the instance on the base that the removed pure forwarder `Becoming.IdentificationRuns.new_each` stated, applying this law to `Becoming.Parting.course`, `Becoming.Run`, `Becoming.Run.state`, `Generative.Process`"
+    },
+    "Becoming.Specker.indexed_met": {
+      "base": [
+        "Becoming.Run",
+        "Becoming.Run.state",
+        "Generative.Process"
+      ],
+      "forwarders": [
+        "Becoming.ContextualRuns.specker_in_context"
+      ],
+      "reason": "R32: the instance on the base that the removed pure forwarder `Becoming.ContextualRuns.specker_in_context` stated, applying this law to `Becoming.Run`, `Becoming.Run.state`, `Generative.Process`"
+    },
+    "Becoming.StrictTransport.reason_of_strict_above": {
+      "base": [
+        "Becoming.Reach",
+        "Generative.Process"
+      ],
+      "forwarders": [
+        "Becoming.StrictTransport.reachable_reason"
+      ],
+      "reason": "R32: the instance on the base that the removed pure forwarder `Becoming.StrictTransport.reachable_reason` stated, applying this law to `Becoming.Reach`, `Generative.Process`"
+    },
+    "Becoming.boundaryInvariant_iff_determinate": {
+      "base": [
+        "Becoming.Flow",
+        "Becoming.Flow.Affects",
+        "Becoming.Web"
+      ],
+      "forwarders": [
+        "Becoming.BoundaryFlows.boundaryInvariant_iff_determinate"
+      ],
+      "reason": "R32: the instance on the base that the removed pure forwarder `Becoming.BoundaryFlows.boundaryInvariant_iff_determinate` stated, applying this law to `Becoming.Flow`, `Becoming.Flow.Affects`, `Becoming.Web`"
+    },
+    "Becoming.boundaryInvariant_iff_standpointInvariant": {
+      "base": [
+        "Becoming.Flow",
+        "Becoming.Flow.Affects",
+        "Becoming.Flow.WithinReach",
+        "Becoming.Web"
+      ],
+      "forwarders": [
+        "Becoming.BoundaryFlows.boundaryInvariant_iff_standpointInvariant"
+      ],
+      "reason": "R32: the instance on the base that the removed pure forwarder `Becoming.BoundaryFlows.boundaryInvariant_iff_standpointInvariant` stated, applying this law to `Becoming.Flow`, `Becoming.Flow.Affects`, `Becoming.Flow.WithinReach`, `Becoming.Web`"
+    },
+    "Becoming.bounded_invariant_iff": {
+      "base": [
+        "Becoming.Flow.Affects",
+        "Becoming.Flow.WithinReach",
+        "Becoming.World",
+        "Becoming.World.Relatum",
+        "Becoming.World.flow",
+        "Becoming.World.web"
+      ],
+      "forwarders": [
+        "Becoming.BoundaryWorlds.bounded_invariant_iff"
+      ],
+      "reason": "R32: the instance on the base that the removed pure forwarder `Becoming.BoundaryWorlds.bounded_invariant_iff` stated, applying this law to `Becoming.Flow.Affects`, `Becoming.Flow.WithinReach`, `Becoming.World`, `Becoming.World.Relatum`, `Becoming.World.flow`, `Becoming.World.web`"
+    },
+    "Becoming.ceases_at_a_step": {
+      "base": [
+        "Becoming.Web",
+        "Becoming.Web.Dissolves"
+      ],
+      "forwarders": [
+        "Becoming.Web.dissolves_between"
+      ],
+      "reason": "R32: the instance on the base that the removed pure forwarder `Becoming.Web.dissolves_between` stated, applying this law to `Becoming.Web`, `Becoming.Web.Dissolves`"
+    },
+    "Becoming.ceasing_needs_arising": {
+      "base": [
+        "Becoming.Web",
+        "Becoming.Web.Arises",
+        "Becoming.Web.Ceases",
+        "Becoming.Web.instDecidableCeases"
+      ],
+      "forwarders": [
+        "Becoming.ListedWebs.ceasing_needs_arising"
+      ],
+      "reason": "R32: the instance on the base that the removed pure forwarder `Becoming.ListedWebs.ceasing_needs_arising` stated, applying this law to `Becoming.Web`, `Becoming.Web.Arises`, `Becoming.Web.Ceases`, `Becoming.Web.instDecidableCeases`"
+    },
+    "Becoming.ceasing_steps_found": {
+      "base": [
+        "Becoming.Web",
+        "Becoming.Web.Ceases"
+      ],
+      "forwarders": [
+        "Becoming.ListedWebs.ceasing_steps_found"
+      ],
+      "reason": "R32: the instance on the base that the removed pure forwarder `Becoming.ListedWebs.ceasing_steps_found` stated, applying this law to `Becoming.Web`, `Becoming.Web.Ceases`"
+    },
+    "Becoming.closure_iff_certified": {
+      "base": [
+        "Becoming.Flow",
+        "Becoming.Flow.Shares",
+        "Becoming.Flow.WithinSystem",
+        "Becoming.Web"
+      ],
+      "forwarders": [
+        "Becoming.Courses.system_iff_certified"
+      ],
+      "reason": "R32: the instance on the base that the removed pure forwarder `Becoming.Courses.system_iff_certified` stated, applying this law to `Becoming.Flow`, `Becoming.Flow.Shares`, `Becoming.Flow.WithinSystem`, `Becoming.Web`"
+    },
+    "Becoming.every_event_within_iff": {
+      "base": [
+        "Becoming.Web"
+      ],
+      "forwarders": [
+        "Becoming.Courses.selections_within_iff"
+      ],
+      "reason": "R32: the instance on the base that the removed pure forwarder `Becoming.Courses.selections_within_iff` stated, applying this law to `Becoming.Web`"
+    },
+    "Becoming.finitely_many_states_iff_lasso": {
+      "base": [
+        "Becoming.Parting.course",
+        "Becoming.Run",
+        "Generative.Process"
+      ],
+      "forwarders": [
+        "Becoming.IdentificationRuns.states_iff_lasso"
+      ],
+      "reason": "R32: the instance on the base that the removed pure forwarder `Becoming.IdentificationRuns.states_iff_lasso` stated, applying this law to `Becoming.Parting.course`, `Becoming.Run`, `Generative.Process`"
+    },
     "Becoming.keep_pace": {
       "base": [
         "Becoming.Web",
@@ -10256,16 +10821,6 @@
         "Becoming.ListedWebs.keep_pace"
       ],
       "reason": "R32: the instance on the base that the removed pure forwarder `Becoming.ListedWebs.keep_pace` stated, applying this law to `Becoming.Web`, `Becoming.Web.Arises`, `Becoming.Web.Ceases`, `Becoming.Web.instDecidableArises`, `Becoming.Web.instDecidableCeases`"
-    },
-    "Becoming.persists": {
-      "base": [
-        "Becoming.Web",
-        "Becoming.Web.Ceases"
-      ],
-      "forwarders": [
-        "Becoming.ListedWebs.persists"
-      ],
-      "reason": "R32: the instance on the base that the removed pure forwarder `Becoming.ListedWebs.persists` stated, applying this law to `Becoming.Web`, `Becoming.Web.Ceases`"
     },
     "Becoming.lumped_const_iff": {
       "base": [
@@ -10302,256 +10857,6 @@
       ],
       "reason": "R32: the instance on the base that the removed pure forwarder `Becoming.MoveRuns.formed_upto_iff` stated, applying this law to `Becoming.Run`, `Becoming.Run.act`, `Becoming.Run.state`, `Generative.Process`"
     },
-    "Becoming.no_policy_upto_iff": {
-      "base": [
-        "Becoming.Run",
-        "Becoming.Run.act",
-        "Becoming.Run.state",
-        "Generative.Process"
-      ],
-      "forwarders": [
-        "Becoming.MoveRuns.no_policy_upto_iff"
-      ],
-      "reason": "R32: the instance on the base that the removed pure forwarder `Becoming.MoveRuns.no_policy_upto_iff` stated, applying this law to `Becoming.Run`, `Becoming.Run.act`, `Becoming.Run.state`, `Generative.Process`"
-    },
-    "Becoming.reading_le": {
-      "base": [
-        "Becoming.Run",
-        "Becoming.Run.act",
-        "Becoming.Run.state",
-        "Generative.Process"
-      ],
-      "forwarders": [
-        "Becoming.MoveRuns.reading_le_run"
-      ],
-      "reason": "R32: the instance on the base that the removed pure forwarder `Becoming.MoveRuns.reading_le_run` stated, applying this law to `Becoming.Run`, `Becoming.Run.act`, `Becoming.Run.state`, `Generative.Process`"
-    },
-    "Becoming.PartialReadout.exact_exists_iff": {
-      "base": [
-        "Becoming.PartialReadout.Runs.featureAt",
-        "Becoming.PartialReadout.Runs.prefixBefore",
-        "Becoming.Run",
-        "Generative.Process"
-      ],
-      "forwarders": [
-        "Becoming.PartialReadout.Runs.exact_exists_iff"
-      ],
-      "reason": "R32: the instance on the base that the removed pure forwarder `Becoming.PartialReadout.Runs.exact_exists_iff` stated, applying this law to `Becoming.PartialReadout.Runs.featureAt`, `Becoming.PartialReadout.Runs.prefixBefore`, `Becoming.Run`, `Generative.Process`"
-    },
-    "Becoming.PartialReadout.ExactWithin.lumped": {
-      "base": [
-        "Becoming.PartialReadout.Runs.featureAt",
-        "Becoming.PartialReadout.Runs.prefixBefore",
-        "Becoming.Run",
-        "Generative.Process"
-      ],
-      "forwarders": [
-        "Becoming.PartialReadout.Runs.exact_lumped"
-      ],
-      "reason": "R32: the instance on the base that the removed pure forwarder `Becoming.PartialReadout.Runs.exact_lumped` stated, applying this law to `Becoming.PartialReadout.Runs.featureAt`, `Becoming.PartialReadout.Runs.prefixBefore`, `Becoming.Run`, `Generative.Process`"
-    },
-    "Becoming.PartialReadout.ExactWithin.sound": {
-      "base": [
-        "Becoming.PartialReadout.Runs.featureAt",
-        "Becoming.PartialReadout.Runs.prefixBefore",
-        "Becoming.Run",
-        "Generative.Process"
-      ],
-      "forwarders": [
-        "Becoming.PartialReadout.Runs.exact_sound"
-      ],
-      "reason": "R32: the instance on the base that the removed pure forwarder `Becoming.PartialReadout.Runs.exact_sound` stated, applying this law to `Becoming.PartialReadout.Runs.featureAt`, `Becoming.PartialReadout.Runs.prefixBefore`, `Becoming.Run`, `Generative.Process`"
-    },
-    "Becoming.PartialReadout.ExactWithin.retained": {
-      "base": [
-        "Becoming.PartialReadout.Runs.featureAt",
-        "Becoming.PartialReadout.Runs.prefixBefore",
-        "Becoming.Run",
-        "Generative.Process"
-      ],
-      "forwarders": [
-        "Becoming.PartialReadout.Runs.retained_exact"
-      ],
-      "reason": "R32: the instance on the base that the removed pure forwarder `Becoming.PartialReadout.Runs.retained_exact` stated, applying this law to `Becoming.PartialReadout.Runs.featureAt`, `Becoming.PartialReadout.Runs.prefixBefore`, `Becoming.Run`, `Generative.Process`"
-    },
-    "Becoming.PartialReadout.SoundWithin.mono": {
-      "base": [
-        "Becoming.PartialReadout.Runs.featureAt",
-        "Becoming.PartialReadout.Runs.prefixBefore",
-        "Becoming.Run",
-        "Generative.Process"
-      ],
-      "forwarders": [
-        "Becoming.PartialReadout.Runs.sound_mono"
-      ],
-      "reason": "R32: the instance on the base that the removed pure forwarder `Becoming.PartialReadout.Runs.sound_mono` stated, applying this law to `Becoming.PartialReadout.Runs.featureAt`, `Becoming.PartialReadout.Runs.prefixBefore`, `Becoming.Run`, `Generative.Process`"
-    },
-    "Becoming.PartialReadout.SoundWithin.silent": {
-      "base": [
-        "Becoming.PartialReadout.Runs.featureAt",
-        "Becoming.PartialReadout.Runs.prefixBefore",
-        "Becoming.Run",
-        "Becoming.Run.state",
-        "Generative.Process"
-      ],
-      "forwarders": [
-        "Becoming.PartialReadout.Runs.sound_silent"
-      ],
-      "reason": "R32: the instance on the base that the removed pure forwarder `Becoming.PartialReadout.Runs.sound_silent` stated, applying this law to `Becoming.PartialReadout.Runs.featureAt`, `Becoming.PartialReadout.Runs.prefixBefore`, `Becoming.Run`, `Becoming.Run.state`, `Generative.Process`"
-    },
-    "Becoming.Presentations.canonical_factor": {
-      "base": [
-        "Becoming.BranchingTest.Holds",
-        "Becoming.Frame"
-      ],
-      "forwarders": [
-        "Becoming.PresentationFrames.canonical_factor"
-      ],
-      "reason": "R32: the instance on the base that the removed pure forwarder `Becoming.PresentationFrames.canonical_factor` stated, applying this law to `Becoming.BranchingTest.Holds`, `Becoming.Frame`"
-    },
-    "Becoming.Presentations.canonical_factor_answers": {
-      "base": [
-        "Becoming.BranchingTest.Holds",
-        "Becoming.Frame"
-      ],
-      "forwarders": [
-        "Becoming.PresentationFrames.canonical_factor_answers"
-      ],
-      "reason": "R32: the instance on the base that the removed pure forwarder `Becoming.PresentationFrames.canonical_factor_answers` stated, applying this law to `Becoming.BranchingTest.Holds`, `Becoming.Frame`"
-    },
-    "Becoming.Presentations.relative_unique_correspondence": {
-      "base": [
-        "Becoming.BranchingTest.Holds",
-        "Becoming.Frame"
-      ],
-      "forwarders": [
-        "Becoming.PresentationFrames.correspondence"
-      ],
-      "reason": "R32: the instance on the base that the removed pure forwarder `Becoming.PresentationFrames.correspondence` stated, applying this law to `Becoming.BranchingTest.Holds`, `Becoming.Frame`"
-    },
-    "Becoming.Presentations.all_predicates_unique_correspondence": {
-      "base": [
-        "Becoming.Frame.realized",
-        "Becoming.PresentationFrames.everyPredicate",
-        "Generative.Process"
-      ],
-      "forwarders": [
-        "Becoming.PresentationFrames.everyPredicate_correspondence"
-      ],
-      "reason": "R32: the instance on the base that the removed pure forwarder `Becoming.PresentationFrames.everyPredicate_correspondence` stated, applying this law to `Becoming.Frame.realized`, `Becoming.PresentationFrames.everyPredicate`, `Generative.Process`"
-    },
-    "Becoming.Presentations.all_predicates_force_injective": {
-      "base": [
-        "Becoming.Frame.realized",
-        "Becoming.PresentationFrames.everyPredicate",
-        "Generative.Process"
-      ],
-      "forwarders": [
-        "Becoming.PresentationFrames.everyPredicate_injective"
-      ],
-      "reason": "R32: the instance on the base that the removed pure forwarder `Becoming.PresentationFrames.everyPredicate_injective` stated, applying this law to `Becoming.Frame.realized`, `Becoming.PresentationFrames.everyPredicate`, `Generative.Process`"
-    },
-    "Becoming.Presentations.all_predicates_relation_recoverable": {
-      "base": [
-        "Becoming.Frame.realized",
-        "Becoming.PresentationFrames.everyPredicate",
-        "Generative.Process"
-      ],
-      "forwarders": [
-        "Becoming.PresentationFrames.everyPredicate_recoverable"
-      ],
-      "reason": "R32: the instance on the base that the removed pure forwarder `Becoming.PresentationFrames.everyPredicate_recoverable` stated, applying this law to `Becoming.Frame.realized`, `Becoming.PresentationFrames.everyPredicate`, `Generative.Process`"
-    },
-    "Becoming.Presentations.all_predicates_automatically_reduced": {
-      "base": [
-        "Becoming.Frame.realized",
-        "Becoming.PresentationFrames.everyPredicate",
-        "Generative.Process"
-      ],
-      "forwarders": [
-        "Becoming.PresentationFrames.everyPredicate_reduced"
-      ],
-      "reason": "R32: the instance on the base that the removed pure forwarder `Becoming.PresentationFrames.everyPredicate_reduced` stated, applying this law to `Becoming.Frame.realized`, `Becoming.PresentationFrames.everyPredicate`, `Generative.Process`"
-    },
-    "Becoming.Presentations.all_predicates_every_relation": {
-      "base": [
-        "Becoming.Frame.realized",
-        "Becoming.PresentationFrames.everyPredicate",
-        "Generative.Process"
-      ],
-      "forwarders": [
-        "Becoming.PresentationFrames.everyPredicate_saturated"
-      ],
-      "reason": "R32: the instance on the base that the removed pure forwarder `Becoming.PresentationFrames.everyPredicate_saturated` stated, applying this law to `Becoming.Frame.realized`, `Becoming.PresentationFrames.everyPredicate`, `Generative.Process`"
-    },
-    "Becoming.Presentations.all_predicates_separate": {
-      "base": [
-        "Becoming.Frame.realized",
-        "Becoming.PresentationFrames.everyPredicate",
-        "Generative.Process"
-      ],
-      "forwarders": [
-        "Becoming.PresentationFrames.everyPredicate_separate"
-      ],
-      "reason": "R32: the instance on the base that the removed pure forwarder `Becoming.PresentationFrames.everyPredicate_separate` stated, applying this law to `Becoming.Frame.realized`, `Becoming.PresentationFrames.everyPredicate`, `Generative.Process`"
-    },
-    "Becoming.Presentations.separating_relation_blocks_descent": {
-      "base": [
-        "Becoming.BranchingTest.Holds",
-        "Becoming.JointFrame",
-        "Becoming.JointFrame.joint",
-        "Becoming.JointFrame.toFrame",
-        "Becoming.SameBranchingTests"
-      ],
-      "forwarders": [
-        "Becoming.PresentationFrames.joint_blocked"
-      ],
-      "reason": "R32: the instance on the base that the removed pure forwarder `Becoming.PresentationFrames.joint_blocked` stated, applying this law to `Becoming.BranchingTest.Holds`, `Becoming.JointFrame`, `Becoming.JointFrame.joint`, `Becoming.JointFrame.toFrame`, `Becoming.SameBranchingTests`"
-    },
-    "Becoming.Presentations.relation_descends_iff_saturated": {
-      "base": [
-        "Becoming.BranchingTest.Holds",
-        "Becoming.JointFrame",
-        "Becoming.JointFrame.joint",
-        "Becoming.JointFrame.toFrame"
-      ],
-      "forwarders": [
-        "Becoming.PresentationFrames.joint_descends_iff"
-      ],
-      "reason": "R32: the instance on the base that the removed pure forwarder `Becoming.PresentationFrames.joint_descends_iff` stated, applying this law to `Becoming.BranchingTest.Holds`, `Becoming.JointFrame`, `Becoming.JointFrame.joint`, `Becoming.JointFrame.toFrame`"
-    },
-    "Becoming.Presentations.lift_exact_iff_saturated": {
-      "base": [
-        "Becoming.BranchingTest.Holds",
-        "Becoming.JointFrame",
-        "Becoming.JointFrame.joint",
-        "Becoming.JointFrame.toFrame"
-      ],
-      "forwarders": [
-        "Becoming.PresentationFrames.joint_image_iff"
-      ],
-      "reason": "R32: the instance on the base that the removed pure forwarder `Becoming.PresentationFrames.joint_image_iff` stated, applying this law to `Becoming.BranchingTest.Holds`, `Becoming.JointFrame`, `Becoming.JointFrame.joint`, `Becoming.JointFrame.toFrame`"
-    },
-    "Becoming.Presentations.relational_reading_unique_on_used": {
-      "base": [
-        "Becoming.JointFrame",
-        "Becoming.JointFrame.joint"
-      ],
-      "forwarders": [
-        "Becoming.PresentationFrames.joint_reading_unique"
-      ],
-      "reason": "R32: the instance on the base that the removed pure forwarder `Becoming.PresentationFrames.joint_reading_unique` stated, applying this law to `Becoming.JointFrame`, `Becoming.JointFrame.joint`"
-    },
-    "Becoming.Presentations.reduced_presentations_same_kernel": {
-      "base": [
-        "Becoming.BranchingTest.Holds",
-        "Becoming.Frame"
-      ],
-      "forwarders": [
-        "Becoming.Presentations.Tests.kernels_same"
-      ],
-      "reason": "R32: the instance on the base that the removed pure forwarder `Becoming.Presentations.Tests.kernels_same` stated, applying this law to `Becoming.BranchingTest.Holds`, `Becoming.Frame`"
-    },
     "Becoming.more_needs_open": {
       "base": [
         "Becoming.Run",
@@ -10574,120 +10879,120 @@
       ],
       "reason": "R32: the instance on the base that the removed pure forwarder `Becoming.SeekingRuns.more_new` stated, applying this law to `Becoming.Run`, `Becoming.Run.state`, `Generative.Process`"
     },
-    "Becoming.Relabel.EquivariantChoice.untied": {
+    "Becoming.no_policy_upto_iff": {
       "base": [
-        "Becoming.Parting.course",
         "Becoming.Run",
+        "Becoming.Run.act",
         "Becoming.Run.state",
         "Generative.Process"
       ],
       "forwarders": [
-        "Becoming.SelectionRuns.choice_untied"
+        "Becoming.MoveRuns.no_policy_upto_iff"
       ],
-      "reason": "R32: the instance on the base that the removed pure forwarder `Becoming.SelectionRuns.choice_untied` stated, applying this law to `Becoming.Parting.course`, `Becoming.Run`, `Becoming.Run.state`, `Generative.Process`"
+      "reason": "R32: the instance on the base that the removed pure forwarder `Becoming.MoveRuns.no_policy_upto_iff` stated, applying this law to `Becoming.Run`, `Becoming.Run.act`, `Becoming.Run.state`, `Generative.Process`"
     },
-    "Becoming.Relabel.selected_alike_iff": {
+    "Becoming.not_within_of_closed": {
       "base": [
-        "Becoming.Parting.course",
-        "Becoming.Run",
-        "Becoming.Run.state",
-        "Generative.Process"
+        "Becoming.Flow",
+        "Becoming.Flow.Shares",
+        "Becoming.Flow.WithinSystem",
+        "Becoming.Web"
       ],
       "forwarders": [
-        "Becoming.SelectionRuns.selected_alike_iff"
+        "Becoming.Courses.not_within_system_of_closed"
       ],
-      "reason": "R32: the instance on the base that the removed pure forwarder `Becoming.SelectionRuns.selected_alike_iff` stated, applying this law to `Becoming.Parting.course`, `Becoming.Run`, `Becoming.Run.state`, `Generative.Process`"
+      "reason": "R32: the instance on the base that the removed pure forwarder `Becoming.Courses.not_within_system_of_closed` stated, applying this law to `Becoming.Flow`, `Becoming.Flow.Shares`, `Becoming.Flow.WithinSystem`, `Becoming.Web`"
     },
-    "Becoming.Learning.selects_not_right_of_parted": {
+    "Becoming.numbers_iff_decided": {
       "base": [
-        "Becoming.Parting.course",
-        "Becoming.Run",
-        "Becoming.Run.state",
-        "Generative.Process"
+        "Becoming.Flow",
+        "Becoming.Flow.present"
       ],
       "forwarders": [
-        "Becoming.SelectionRuns.selects_not_right_of_parted"
+        "Becoming.Flow.present_numbers_iff"
       ],
-      "reason": "R32: the instance on the base that the removed pure forwarder `Becoming.SelectionRuns.selects_not_right_of_parted` stated, applying this law to `Becoming.Parting.course`, `Becoming.Run`, `Becoming.Run.state`, `Generative.Process`"
+      "reason": "R32: the instance on the base that the removed pure forwarder `Becoming.Flow.present_numbers_iff` stated, applying this law to `Becoming.Flow`, `Becoming.Flow.present`"
     },
-    "Becoming.Relabel.singled_iff_untied": {
+    "Becoming.numbers_iff_numbersBy_eq": {
       "base": [
-        "Becoming.Parting.course",
-        "Becoming.Run",
-        "Becoming.Run.state",
-        "Generative.Process"
+        "Becoming.Flow",
+        "Becoming.Flow.present"
       ],
       "forwarders": [
-        "Becoming.SelectionRuns.singled_iff_untied"
+        "Becoming.Flow.present_numbers_iff_by_eq"
       ],
-      "reason": "R32: the instance on the base that the removed pure forwarder `Becoming.SelectionRuns.singled_iff_untied` stated, applying this law to `Becoming.Parting.course`, `Becoming.Run`, `Becoming.Run.state`, `Generative.Process`"
+      "reason": "R32: the instance on the base that the removed pure forwarder `Becoming.Flow.present_numbers_iff_by_eq` stated, applying this law to `Becoming.Flow`, `Becoming.Flow.present`"
     },
-    "Becoming.Relabel.valued_alike_iff": {
+    "Becoming.of_listsOnce": {
       "base": [
-        "Becoming.Parting.course",
-        "Becoming.Run",
-        "Becoming.Run.state",
-        "Generative.Process"
+        "Becoming.Flow",
+        "Becoming.Flow.present"
       ],
       "forwarders": [
-        "Becoming.SelectionRuns.valued_alike_iff"
+        "Becoming.Flow.present_of_listsOnce"
       ],
-      "reason": "R32: the instance on the base that the removed pure forwarder `Becoming.SelectionRuns.valued_alike_iff` stated, applying this law to `Becoming.Parting.course`, `Becoming.Run`, `Becoming.Run.state`, `Generative.Process`"
+      "reason": "R32: the instance on the base that the removed pure forwarder `Becoming.Flow.present_of_listsOnce` stated, applying this law to `Becoming.Flow`, `Becoming.Flow.present`"
     },
-    "Becoming.Learning.values_not_right_of_parted": {
-      "base": [
-        "Becoming.Parting.course",
-        "Becoming.Run",
-        "Becoming.Run.state",
-        "Generative.Process"
-      ],
-      "forwarders": [
-        "Becoming.SelectionRuns.values_not_right_of_parted"
-      ],
-      "reason": "R32: the instance on the base that the removed pure forwarder `Becoming.SelectionRuns.values_not_right_of_parted` stated, applying this law to `Becoming.Parting.course`, `Becoming.Run`, `Becoming.Run.state`, `Generative.Process`"
-    },
-    "Becoming.Propagation.Square.not_respondsWithin": {
-      "base": [
-        "Becoming.Flow.exchangeGap",
-        "Becoming.StrengthFlows.flowUnder"
-      ],
-      "forwarders": [
-        "Becoming.StrengthFlows.square_no_finite_strength"
-      ],
-      "reason": "R32: the instance on the base that the removed pure forwarder `Becoming.StrengthFlows.square_no_finite_strength` stated, applying this law to `Becoming.Flow.exchangeGap`, `Becoming.StrengthFlows.flowUnder`"
-    },
-    "Becoming.StrictTransport.reason_of_strict_above": {
-      "base": [
-        "Becoming.Reach",
-        "Generative.Process"
-      ],
-      "forwarders": [
-        "Becoming.StrictTransport.reachable_reason"
-      ],
-      "reason": "R32: the instance on the base that the removed pure forwarder `Becoming.StrictTransport.reachable_reason` stated, applying this law to `Becoming.Reach`, `Generative.Process`"
-    },
-    "Becoming.ceases_at_a_step": {
+    "Becoming.persists": {
       "base": [
         "Becoming.Web",
-        "Becoming.Web.Dissolves"
+        "Becoming.Web.Ceases"
       ],
       "forwarders": [
-        "Becoming.Web.dissolves_between"
+        "Becoming.ListedWebs.persists"
       ],
-      "reason": "R32: the instance on the base that the removed pure forwarder `Becoming.Web.dissolves_between` stated, applying this law to `Becoming.Web`, `Becoming.Web.Dissolves`"
+      "reason": "R32: the instance on the base that the removed pure forwarder `Becoming.ListedWebs.persists` stated, applying this law to `Becoming.Web`, `Becoming.Web.Ceases`"
     },
-    "Becoming.Listed.few_of_quiet": {
+    "Becoming.reading_le": {
       "base": [
-        "Becoming.Web.Census",
-        "Becoming.World",
-        "Becoming.World.ArisingRecurs",
-        "Becoming.World.Relatum",
-        "Becoming.World.web"
+        "Becoming.Run",
+        "Becoming.Run.act",
+        "Becoming.Run.state",
+        "Generative.Process"
       ],
       "forwarders": [
-        "Becoming.World.few_active"
+        "Becoming.MoveRuns.reading_le_run"
       ],
-      "reason": "R32: the instance on the base that the removed pure forwarder `Becoming.World.few_active` stated, applying this law to `Becoming.Web.Census`, `Becoming.World`, `Becoming.World.ArisingRecurs`, `Becoming.World.Relatum`, `Becoming.World.web`"
+      "reason": "R32: the instance on the base that the removed pure forwarder `Becoming.MoveRuns.reading_le_run` stated, applying this law to `Becoming.Run`, `Becoming.Run.act`, `Becoming.Run.state`, `Generative.Process`"
+    },
+    "Becoming.separated_of_whole": {
+      "base": [
+        "Becoming.Courses.reachedFrom"
+      ],
+      "forwarders": [
+        "Becoming.IdentificationRuns.separated_of_reached"
+      ],
+      "reason": "R32: the instance on the base that the removed pure forwarder `Becoming.IdentificationRuns.separated_of_reached` stated, applying this law to `Becoming.Courses.reachedFrom`"
+    },
+    "Becoming.separation_faithful_iff": {
+      "base": [
+        "Becoming.Courses.reachedFrom"
+      ],
+      "forwarders": [
+        "Becoming.IdentificationRuns.separation_faithful_iff_reached"
+      ],
+      "reason": "R32: the instance on the base that the removed pure forwarder `Becoming.IdentificationRuns.separation_faithful_iff_reached` stated, applying this law to `Becoming.Courses.reachedFrom`"
+    },
+    "Becoming.subTrue_member": {
+      "base": [
+        "Becoming.Flow",
+        "Becoming.Flow.Affects",
+        "Becoming.Web"
+      ],
+      "forwarders": [
+        "Becoming.BoundaryFlows.subTrue_member"
+      ],
+      "reason": "R32: the instance on the base that the removed pure forwarder `Becoming.BoundaryFlows.subTrue_member` stated, applying this law to `Becoming.Flow`, `Becoming.Flow.Affects`, `Becoming.Web`"
+    },
+    "Becoming.undominated_has_iff": {
+      "base": [
+        "Becoming.Extension",
+        "Becoming.Frame"
+      ],
+      "forwarders": [
+        "Becoming.Courses.extension_frontier_has_iff"
+      ],
+      "reason": "R32: the instance on the base that the removed pure forwarder `Becoming.Courses.extension_frontier_has_iff` stated, applying this law to `Becoming.Extension`, `Becoming.Frame`"
     }
   }
 }

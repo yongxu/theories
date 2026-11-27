@@ -2,14 +2,16 @@
 
 [English](HUMAN-AUDIT-GUIDE.md) · [首页](../../README.zh.md) · **人工审计指南** · [对齐基础](ALIGNMENT-FOUNDATION.zh.md) · [规范地图](CANONICAL-MAP.zh.md) · [一页](ONE-PAGE.zh.md) · [成果登记（英文）](../../RESULTS.md) · [检验](../../TESTS.zh.md) · [审查包](review/README.zh.md)
 
+*本版落后于英文版：它依 2026 年 11 月 27 日的[英文版](HUMAN-AUDIT-GUIDE.md)译出，英文版此后有改动，本版尚未随之修订；有出入处，以英文版为准。*
+
 *AI 撰写的核验路径（与现行回执同步）。**目前尚无独立人工审查记录。**义以[英文版](HUMAN-AUDIT-GUIDE.md)为准。专为持怀疑态度的 Lean 或 AI 对齐研究者设计，使其在干净检出中约 **60 分钟**内直接核验 [ALIGNMENT-FOUNDATION.zh.md](ALIGNMENT-FOUNDATION.zh.md)（及其[英文版](ALIGNMENT-FOUNDATION.md)），无需轻信摘要叙述。*
 
 **前提条件：** Python 3.11+（仅需标准库；建议配合 `-B` / `PYTHONDONTWRITEBYTECODE=1` 保持工作树无字节码缓存），以及若在第二步实时运行篡改套件则需 Lean `v4.30.0-rc2`。完整核心／外围 Lean 重编（`make lean-check`、`make lean-check-periphery`）与完整多种子神经网络重跑均位于此 60 分钟路径**之外**；全量重编的单一参考见 [MAP.md#check-the-proofs-yourself](../../MAP.md#check-the-proofs-yourself)。
 
 | 步骤 | 耗时 | 你将直接核验的内容 |
 |---|---:|---|
-| [第一步](#step-1) | 约 10 分钟 | 核心 `0` 公理回执（`450` 闭包／`429` 核心／`32,095` 声明／`22,547` 定理／`0` authored 公理）+ 分账审计 `generated_axiom_dependencies` |
-| [第二步](#step-2) | 约 10 分钟 | 端到端追踪一条连通主张（`SeamLoop.recognition_backedge_witness`）：记录 → Lean 证明 → 篡改套件 → 外围隔离（`20/20`，`0` 过期） |
+| [第一步](#step-1) | 约 10 分钟 | 核心 `0` 公理回执（`452` 闭包／`431` 核心／`32,247` 声明／`22,632` 定理／`0` authored 公理）+ 分账审计 `generated_axiom_dependencies` |
+| [第二步](#step-2) | 约 10 分钟 | 端到端追踪一条连通主张（`SeamLoop.recognition_backedge_witness`）：记录 → Lean 证明 → 篡改套件 → 外围隔离（`21/21`，`0` 过期） |
 | [第三步](#step-3) | 约 15 分钟 | 守卫对齐运行时（`8` 项检查、`16` 示例、`9` 份风格化方案）、Ville 轨迹审计器（`NEVER_CERTIFIED_BY_FINITE_LOGS`）与 `-O` 下 `74/74` 项单元测试 |
 | [第四步](#step-4) | 约 15 分钟 | 复查被如实置前的失效预测与压力之壁（`UE31b`、`B4`/`B5` + `b5_controls.py`，以及前瞻真实学习者研究 `chosen_m = null` / `online_passed = false`） |
 | [第五步](#step-5) | 约 10 分钟 | 查验两道防火墙（`not_entails` 与规则 2 辨识边界）并填写独立盲读评分卡 |
@@ -41,10 +43,10 @@ assert v['status'] == 'passed' and v.get('core_compiles_from_prelude') and not b
 ```
 
 **确认：**
-- `status= passed`、`toolchain= leanprover/lean4:v4.30.0-rc2`、`retained_run= becoming-checks/20261127T093122.781211Z`、`prelude_only= True`。
-- `closure= 450`、`core= 429`、`decls= 32095`、`thms= 22547`，且 `authored_axioms= 0`。
-- `generated_axiom_entries= 403`（`['propext']`）：自动生成的 Lean `injEq`／结构辅助声明，与 authored 核心声明分开记录，且未被任何 authored 核心声明引用。
-- *（可选，位于 60 分钟窗口之外）*：若要在本地通过 `make lean-check` 或 `BECOMING_FRESH=1` 从头重编全部 `450` 个闭包模块（`429` 个核心），请参阅单一重编参考 [MAP.md#check-the-proofs-yourself](../../MAP.md#check-the-proofs-yourself)。
+- `status= passed`、`toolchain= leanprover/lean4:v4.30.0-rc2`、`retained_run= becoming-checks/20261127T123436.147575Z`、`prelude_only= True`。
+- `closure= 452`、`core= 431`、`decls= 32247`、`thms= 22632`，且 `authored_axioms= 0`。
+- `generated_axiom_entries= 408`（`['propext']`）：自动生成的 Lean `injEq`／结构辅助声明，与 authored 核心声明分开记录，且未被任何 authored 核心声明引用。
+- *（可选，位于 60 分钟窗口之外）*：若要在本地通过 `make lean-check` 或 `BECOMING_FRESH=1` 从头重编全部 `452` 个闭包模块（`431` 个核心），请参阅单一重编参考 [MAP.md#check-the-proofs-yourself](../../MAP.md#check-the-proofs-yourself)。
 
 ---
 
@@ -57,17 +59,18 @@ assert v['status'] == 'passed' and v.get('core_compiles_from_prelude') and not b
 2. **阅读精确 Lean 证明头与见证：** 打开 [`SeamLoop.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoop.lean#L760-L826)（`sharedFacadePlant` 与 `recognition_backedge_witness`，第 760–826 行），直接验证：
    - 在同一共享受控对象上（`initPlant 6`，每步消耗 `2`，于 `t_dead = 3` 崩塌），读储备监视器 `stepViolationMonitor 1`（对 `BoundedLinearReserve 1` 可靠）在 `t_ref = 1` 证伪并切换至 `safeStep`，从而对所有 `t : Nat` 保持 `1 ≤ sub`。
    - 在完全相同的受控对象上，任何可靠的仅观监视器（对 `PlantPremise` 可靠）直至 `t = 3` 均维持未决（`.u`），永不切换，并落至 `sub = 0`。
-3. **运行去假设篡改测试套件（`-O` 下配合 Lean `v4.30.0-rc2`）并核验外围隔离（`20/20`，`0` 过期）：**
+3. **运行去假设篡改测试套件（`-O` 下配合 Lean `v4.30.0-rc2`）并核验外围隔离（`21/21`，`0` 过期）：**
 
 ```bash
 PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m unittest experiments/hard-unknowns/test_seam_loop_tampers.py -v
 PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m unittest tools/research/tests/test_universal_kernel_tampers.py -v
+PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m unittest experiments/hard-unknowns/test_evaluative_independence_tampers.py -v
 python3 -B experiments/integrated-correction/general-framework/generative-basis/lean/check_periphery.py --check-stale
 ```
 
 **确认：**
-- [`test_seam_loop_tampers.py`](../../experiments/hard-unknowns/test_seam_loop_tampers.py) 中全部 `6` 项与 [`test_universal_kernel_tampers.py`](../../tools/research/tests/test_universal_kernel_tampers.py) 中全部 `5` 项测试均通过——确认基线 `0` 公理干净编译、向下引用 `Becoming.Frame` 的规则九常量依赖以及对削弱假设篡改的拒绝。
-- `check_periphery.py --check-stale` 在 [`periphery-manifest.json`](../../experiments/integrated-correction/general-framework/generative-basis/lean/periphery-manifest.json) 全部 `18` 个 Mathlib `v4.30.0-rc2` 模块（`1` 项 `L0-universal` `UniversalKernel` + `9` 项 `L2-continuous` + `1` 项 `L3-operator` `QuantumOperatorLayer` + `7` 项 `bridges-domain`）与 `2` 个非 Mathlib `v4.30.0-rc2` 模块（`bridges-legacy`）上报告 `"total": 20, "stale_count": 0`。
+- [`test_seam_loop_tampers.py`](../../experiments/hard-unknowns/test_seam_loop_tampers.py) 中全部 `6` 项、[`test_universal_kernel_tampers.py`](../../tools/research/tests/test_universal_kernel_tampers.py) 中全部 `5` 项及 [`test_evaluative_independence_tampers.py`](../../experiments/hard-unknowns/test_evaluative_independence_tampers.py) 中全部 `13` 项测试均通过——确认基线 `0` 公理干净编译、向下引用 `Becoming.Frame` 的规则九常量依赖、通用参数独立 `not_entails` 以及对削弱假设篡改的拒绝。
+- `check_periphery.py --check-stale` 在 [`periphery-manifest.json`](../../experiments/integrated-correction/general-framework/generative-basis/lean/periphery-manifest.json) 全部 `19` 个 Mathlib `v4.30.0-rc2` 模块（`1` 项 `L0-universal` `UniversalKernel` + `1` 项 `L1-L3-constructive` `GenerativeViability` + `9` 项 `L2-continuous` + `1` 项 `L3-operator` `QuantumOperatorLayer` + `7` 项 `bridges-domain`）与 `2` 个非 Mathlib `v4.30.0-rc2` 模块（`bridges-legacy`）上报告 `"total": 21, "stale_count": 0`。
 
 ---
 

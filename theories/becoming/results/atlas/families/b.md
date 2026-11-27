@@ -10,7 +10,7 @@ The atlas's views: [the atlas](../ATLAS.md) · [the premise ledger](../PREMISES.
 
 The account's dynamics (attractors, locks, drains, absorptions, cycles, closures and kept regions), each with the records and declarations that state it. The atlas is a curated layer beside the records ([vocabulary](../vocabulary.json), [entries](../entries)); it creates no result and strengthens no proof. It adds nothing to how far anything has been seen: an entry shows each of its records' status and kind as the record says, never merged into one scale, and an entry with no record says whether it is argued, conjectured, a reading or open, and cites where. Hypotheses are quoted from the records by their place in the record's list, counted from 1. The atlas maps dynamics: how what one opens or closes ranks is [chapter 7's question](../../../chapters/07-SIGNIFICANCE.md), where widening and narrowing are more and less future, not good and evil, so no entry marks a dynamic good or bad, and what one does to what lies beyond its couplings is under *Beyond its couplings*. The lines on uses between proofs, last in an entry's section, are no part of the curated layer: they are computed at each render from what Lean printed of its proof terms and from the declarations the entries list, and typed by no one; they too create no result.
 
-31 of the atlas's 246 dynamics. A catalogue to look things up in, not to read through: the table is its index, and an entry's section holds the rest.
+32 of the atlas's 249 dynamics. A catalogue to look things up in, not to read through: the table is its index, and an entry's section holds the rest.
 
 | Dynamic | Records | Base | How far seen | Exits | Open |
 |---|---|---|---|---:|---:|
@@ -45,6 +45,7 @@ The account's dynamics (attractors, locks, drains, absorptions, cycles, closures
 | [Draws on one shared stock: joint fit versus individual fit](#draws-on-a-shared-stock) | [draws-on-a-shared-stock](../../records/draws-on-a-shared-stock.md) | any type | recorded-checked (theorem) | 1 | 0 |
 | [Organized scale-loop: equal totals hiding carried capacity and withdrawal](#equal-totals-can-hide-what-a-capacity-carries) | [equal-totals-can-hide-what-a-capacity-carries](../../records/equal-totals-can-hide-what-a-capacity-carries.md) | periphery | recorded-checked (theorem) | 1 | 0 |
 | [Downstream concern transfer on template chains, tripartite separation, and L-hop mediated return](#downstream-concern-and-mediated-return) | [downstream-concern-and-mediated-return](../../records/downstream-concern-and-mediated-return.md) | any type | recorded-checked (theorem) | 2 | 1 |
+| [Open Viability-Refinement constructive core across L1, continuous L2 FEP bridges, and L3 subalgebras](#generative-viability-core) | [generative-viability-core](../../records/generative-viability-core.md) | any type | recorded-checked (theorem) | 0 | 1 |
 
 <a id="own-count-misses-joint-excess"></a>
 ### Own count misses joint excess
@@ -1558,5 +1559,27 @@ The account's dynamics (attractors, locks, drains, absorptions, cycles, closures
     - `Becoming.EndogenousOrder.uncoupled_blindness_firewall`, in `Becoming.DownstreamConcernAndMediatedReturn.tripartite_epistemic_plus_selfConcern_not_entails_unrestricted` and `Becoming.DownstreamConcernAndMediatedReturn.true_one_way_drain_indifference`, listed under [Endogenous order formation, scope co-evolution, course Nash obstruction, and firewall](h.md#endogenous-order-scope-coevolution-and-nash).
     - `Becoming.CausalConeDownstream.delayed_latency_impossible_of_gt_two_h`, in `Becoming.DownstreamConcernAndMediatedReturn.mediated_chain_impossible_of_gt_two_h`; `Becoming.CausalConeDownstream.delayed_latency_viable_of_le_two_h`, in `Becoming.DownstreamConcernAndMediatedReturn.mediated_chain_viable_of_le_two_h`; `Becoming.CausalConeDownstream.universal_causal_cone_invariance`, in `Becoming.DownstreamConcernAndMediatedReturn.reversed_efficacy_twin_not_entails` and `Becoming.DownstreamConcernAndMediatedReturn.true_one_way_drain_indifference`, listed under [Causal-cone downstream impossibility, latency dichotomy, and return channels](d.md#causal-cone-downstream-impossibility).
   - *Proofs elsewhere that directly use a theorem listed here.* Chains are shown where they start, not here. None found.
+
+<a id="generative-viability-core"></a>
+### Open Viability-Refinement constructive core across L1, continuous L2 FEP bridges, and L3 subalgebras
+
+- **Mechanism.** Unifies partition refinement, closed-loop residual split proposal triggering, inductive viability certification, complementary witness pooling, shared-reserve revocable gates, L2 variational free-energy specialization (tau=0 minimax vs tau=1 FE + cone), and L3 dynamic Type I subalgebra widening under J(O; b) := V_O(b) + ifaceDraw(O).
+- **Base.** any type
+- **How far seen.** [generative-viability-core](../../records/generative-viability-core.md) recorded-checked (theorem)
+- **Declarations.** `GenerativeViability.fiberHeadroom_mono_of_refines`, `GenerativeViability.noise_split_weakly_worsens_and_strict_of_fin`, `GenerativeViability.boundary_sweet_spot_sandwich`, `GenerativeViability.empirical_residual_triggers_split_proposal`, `GenerativeViability.inductiveRenewSafe_gives_certificate`, `GenerativeViability.complementary_xor_strict_gain_witness`, `GenerativeViability.openComponents_sharedPool_gate_bridge`, `GenerativeViability.refined_macro_kernel_certifies_viability`, `GenerativeViability.variational_burden_minimax_at_zero`, `GenerativeViability.variational_burden_freeEnergy_and_cone_iff`, `GenerativeViability.operational_widening_qubit_witness`, `GenerativeViability.commutative_subalgebra_reduces_to_partition`, `GenerativeViability.incompatible_probe_raises_l3_burden`, `GenerativeViability.generative_viability_not_entails`
+- **Hypotheses, quoted from the records.**
+  - [generative-viability-core](../../records/generative-viability-core.md), hypothesis 1: Lean v4.30.0-rc2 Tier B #21 package (132 theorems / 256 declarations across 3 source submodules + root re-export): Core has 0 axioms (7 compiler-generated structure .mk.injEq constants on propext unused by source declarations); ContinuousFEPBridge and DynamicSubalgebraBoundary import prebuilt Mathlib ea11ccc0c5c7c4c562742e918fe2e0b2814a58aa with standard axioms [Classical.choice, Quot.sound, propext].
+  - [generative-viability-core](../../records/generative-viability-core.md), hypothesis 2: Finite state/action/probe lists in L1, discrete finite-support distributions in L2 variational bridges, and finite-dimensional Type I matrix direct-sum subalgebras in L3.
+- **Premises, by law.** Every hypothesis its statement binds, and premises it takes another way: [how the lists are read](../PREMISES.md).
+  - `GenerativeViability.inductiveRenewSafe_gives_certificate`: [discrete steps, one shared index](../PREMISES.md#card-discrete-steps), [pre-renewal reserve debit within reserve minus floor, monotone partition interface draw, and accurate reserve lower bound](../premises/b.md#gv-inductive-renew-safe-and-monotone-iface)
+- **Forbids.** Inferring strict worst-case burden drops on untried actions from finite residual triggers alone, bypassing non-commutative Luders disturbance, or deriving Unrestricted from dynamics.
+- **Exits.** None.
+- **Transitions.** None.
+- **Tests.** None.
+- **Open.**
+  - Pre-registered v2.3.0 empirical lab (5001..5040) keeps honest defeats on R3 near-floor lagged discovery (0.550 < 0.700), R5 clean counterfactual under high noise (0.675 < 0.700 vs 0.000 wall), and 1 coarse-fiber breach (seed 5029 tick 29) open for future work. ([RESULTS.md#failure-first-headline-defeated-hypotheses-h3-h5-and-coarse-fiber-breach](../../../../../experiments/generative-viability-lab/RESULTS.md#failure-first-headline-defeated-hypotheses-h3-h5-and-coarse-fiber-breach))
+- **Beyond its couplings.** Tier B #21 constructive core package joining L1 zero-axiom Core, L2 Mathlib FEP bridges, and L3 Type I dynamic subalgebra boundaries.
+- **Sources.** [ONE-PAGE-GENERATIVE-CORE.md#the-open-viabilityrefinement-principle-one-page-constructive-core](../../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/ONE-PAGE-GENERATIVE-CORE.md#the-open-viabilityrefinement-principle-one-page-constructive-core)
+- **Uses between proofs.** Not read: this entry lists no theorem of the print, so no line can be computed for it ([what a line of this kind says, and what it does not](../TERRAIN.md#uses-between-proofs)).
 
 [The atlas](../ATLAS.md), with every family's index. Families: [A](a.md), **B**, [C](c.md), [D](d.md), [E](e.md), [F](f.md), [G](g.md), [H](h.md).

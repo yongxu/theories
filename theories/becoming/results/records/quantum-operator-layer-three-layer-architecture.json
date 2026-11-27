@@ -213,7 +213,7 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer.lean",
       "role": "proof",
       "declarations": [],
-      "sha256": "db812d61670d8feda7a608bf891746d7295dff9451d88a5746849bc3e0c54ec0"
+      "sha256": "20718b592c743c64d0d701900602f2cbf110e5485a91aac2e8fa015f90b739e8"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean",
@@ -335,7 +335,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/check_quantum_operator_layer.py",
       "role": "integration",
-      "sha256": "0efae1ca637e792f54ff85749b0f0394179f3dda653d6c6f2ceec75747453527"
+      "sha256": "16e2f24439a7b61b5de6148c1c79422632a3af722fdead5f27d4628427f05d21"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/verify_countermodels.py",
@@ -357,12 +357,18 @@
       "role": "receipt",
       "sha256": "d1052899c47a016642321b2727d985e3f77f76ffd05ccf2b6ed3a21f23057bdf",
       "declarations": []
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/quantum-operator-layer-checks/20261127T124844.981707Z/verification.json",
+      "role": "receipt",
+      "sha256": "2869d0758252056341c3389f5ebbaa59b25ff66734422098676626dc6abe3759",
+      "declarations": []
     }
   ],
   "proof_bindings": [
     {
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/quantum-operator-layer-checks/20261126T152956.795759Z/verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/quantum-operator-layer-checks/20261127T124844.981707Z/verification.json",
       "sha256_pointer": "/source_sha256/QuantumOperatorLayer",
       "success_pointer": "/status",
       "success_value": "passed"

@@ -284,9 +284,9 @@ SPEC = {
         'sharp_sub1': 'CE01–CE10, CE14, WaterTank, slackDist',
         'sharp_sub2': 'separate countermodels dropping individual safeguards',
         'bridge_note': 'downstream imports only — 0-axiom core stays isolated',
-        'l1b_head': 'TIER B  ·  20-MODULE LAYERED STACK (18 Mathlib incl. UniversalKernel + 2 legacy, 0 stale) & STANDALONE TRACKS',
-        'periph_leaf_title': 'Tier 0b UniversalKernel (#20) & Shared Leaf FiniteProbKrylov',
-        'periph_leaf_sub': 'Universal DPI · ContractiveTube -> Viability.Kernel · 4-Tier Periodic Table · FinDist / Krylov',
+        'l1b_head': 'TIER B  ·  21-MODULE LAYERED STACK (19 Mathlib incl. UniversalKernel & GenerativeViability + 2 legacy, 0 stale) & STANDALONE TRACKS',
+        'periph_leaf_title': 'Tier 0b UniversalKernel (#20), GenerativeViability (#21) & FiniteProbKrylov',
+        'periph_leaf_sub': 'Universal DPI · ContractiveTube · Open Viability Cone (L1/L2/L3) · 4-Tier Periodic Table · Krylov',
         'periph_boxes': [
             ('ObservationalFidelity', 'TV floor, Dobrushin, 0-TV split'),
             ('SurvivalDistinguishability', 'All mode words <= |S|-1'),
@@ -389,9 +389,9 @@ SPEC = {
         'sharp_sub1': 'CE01–CE10、CE14、WaterTank、slackDist',
         'sharp_sub2': '逐条拆去前提之分立具象反模型',
         'bridge_note': '仅向下游单向引入 —— 零公理核心保持严格隔离',
-        'l1b_head': '层级 B  ·  20 模块分层扩展（18 Mathlib 含通用核 UniversalKernel + 2 遗留，0 过期）与独立核验轨',
-        'periph_leaf_title': 'Tier 0b 通用过程核 UniversalKernel (#20) 与共享基叶 FiniteProbKrylov',
-        'periph_leaf_sub': '跨基底 DPI · 收缩管 -> Viability.Kernel · 四层周期表 · FinDist / Krylov',
+        'l1b_head': '层级 B  ·  21 模块分层扩展（19 Mathlib 含 UniversalKernel 与 GenerativeViability + 2 遗留，0 过期）与独立核验轨',
+        'periph_leaf_title': 'Tier 0b 通用核 UniversalKernel (#20)、建设性核 GenerativeViability (#21) 与 FiniteProbKrylov',
+        'periph_leaf_sub': '跨基底 DPI · 收缩管 · 开放存活性锥 (L1/L2/L3) · 四层周期表 · Krylov',
         'periph_boxes': [
             ('ObservationalFidelity', 'TV 下界、Dobrushin、零TV分裂'),
             ('SurvivalDistinguishability', '长度 <= |S|-1 之全部模态词'),
@@ -468,7 +468,7 @@ def build_svg(lang: str) -> str:
             f"({ln['toolchain']}, run {ln['receipt']}) · {rc['registered']} results ({rc['checked']} checked)"
         )
         s['metrics_2'] = (
-            f"{pm['total']} extensions ({pm.get('l0_universal', 1)} L0-univ + {pm.get('l2_continuous', 9)} L2 + "
+            f"{pm['total']} extensions ({pm.get('l0_universal', 1)} L0-univ + {pm.get('l1_l3_constructive', 1)} L1-L3 + {pm.get('l2_continuous', 9)} L2 + "
             f"{pm.get('l3_operator', 1)} L3 + {pm.get('bridges_domain', 7)} domain + {pm.get('bridges_legacy', 2)} legacy, 0 stale) · "
             f"{at['dynamics']} dynamics ({at['families']} families) · {at['bindings']} bound tests · "
             f"{at['situations']} situations · {at['crosswalk']} crosswalk"
@@ -486,7 +486,7 @@ def build_svg(lang: str) -> str:
             f"（{ln['toolchain']}，回执 {ln['receipt']}）· {rc['registered']} 登记（{rc['checked']} 已核）"
         )
         s['metrics_2'] = (
-            f"{pm['total']} 扩展（{pm.get('l0_universal', 1)} L0 通用 + {pm.get('l2_continuous', 9)} 连续 + "
+            f"{pm['total']} 扩展（{pm.get('l0_universal', 1)} L0 通用 + {pm.get('l1_l3_constructive', 1)} 建设性 + {pm.get('l2_continuous', 9)} 连续 + "
             f"{pm.get('l3_operator', 1)} L3 + {pm.get('bridges_domain', 7)} 领域 + {pm.get('bridges_legacy', 2)} 遗留，0 过期）· "
             f"{at['dynamics']} 条动态（{at['families']} 族）· {at['bindings']} 项绑定检验 · "
             f"{at['situations']} 情境 · {at['crosswalk']} 条智慧对照"

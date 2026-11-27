@@ -20,14 +20,18 @@
 {"name": "Becoming.WithinClosure.trans", "uses": ["Becoming.«所闭之传递»"]}
 {"name": "Becoming.WithinClosureOf.least", "uses": []}
 {"name": "Becoming.WithinClosureOf.of_member", "uses": []}
+{"name": "Becoming.agree_refutes_factorizing_cert", "uses": []}
 {"name": "Becoming.closedUnder_iff_closed", "uses": []}
 {"name": "Becoming.closedUnder_withinClosure", "uses": ["Becoming.«所闭之闭»"]}
 {"name": "Becoming.closedUnder_withinClosureOf", "uses": ["Becoming.WithinClosure.of_rel", "Becoming.WithinClosure.trans"]}
 {"name": "Becoming.closure_iff_certified", "uses": ["Becoming.«所闭之证»"]}
+{"name": "Becoming.factorizing_cert_iff_respects", "uses": []}
 {"name": "Becoming.invariant_iff_closedUnder", "uses": []}
 {"name": "Becoming.not_within_of_closed", "uses": ["Becoming.«闭而外则不所闭»"]}
 {"name": "Becoming.reach_iff_withinClosure", "uses": ["Becoming.Reach.of_step", "Becoming.Reach.refl", "Becoming.Reach.trans", "Becoming.withinClosure_of_trace"]}
 {"name": "Becoming.returnsAlong_of_whole", "uses": []}
+{"name": "Becoming.widening_heals_iff", "uses": ["Becoming.factorizing_cert_iff_respects"]}
+{"name": "Becoming.widening_heals_pair_breaks_agree", "uses": []}
 {"name": "Becoming.withinClosureOf_iff", "uses": []}
 {"name": "Becoming.withinClosureOf_single", "uses": []}
 {"name": "Becoming.withinClosure_iff_within", "uses": []}

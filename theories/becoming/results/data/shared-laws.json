@@ -1,7 +1,7 @@
 {
  "about": "MV: the shared laws each law of a record rests on, by the Lean dependencies of its declarations, computed by tools/research/shared_laws.py from the measure (measure_grammar.py) and the checker cache. A measurement of Lean dependency only. Generated: edit nothing here; rerun the generator after a core landing or a change to a record's laws, COVERAGE.json, the measure, the dump or this generator.",
- "core_receipt": "20261127T021500.926859Z",
- "core_sources_sha256": "bf181ff99e05bf7843532d47e54e589e6c1d32a99799855e0e51141f50076595",
+ "core_receipt": "20261127T123436.147575Z",
+ "core_sources_sha256": "f64d8ab068b575b4a39d60628616fbb48f6cd946584adc109397afabbfa18216",
  "from_dump": false,
  "inputs_sha256": {
   "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ou3b-master-laws-on-the-grammar/measure_grammar.py": "438b65fe8bc281ab9796cfbff00af7db8441123a5aba8f3779f7c08586b443c7",
@@ -58,16 +58,16 @@
   ]
  },
  "counts": {
-  "laws": 4629,
+  "laws": 4640,
   "no_declarations": 9,
-  "outside": 458,
-  "grammar": 1192,
+  "outside": 464,
+  "grammar": 1193,
   "balance, represented": 644,
   "anchor, not reached": 103,
-  "no shared law": 2223,
+  "no shared law": 2227,
   "vocabulary_only": 106,
-  "closure": 668,
-  "balance": 938,
+  "closure": 669,
+  "balance": 939,
   "return": 263,
   "lumping": 103,
   "order": 122
@@ -19063,6 +19063,114 @@
     "dependence": "no shared law"
    }
   ],
+  "evaluative-independence-universal": [
+   {
+    "law": 1,
+    "declarations": [
+     "Becoming.EvaluativeIndependence.Independent",
+     "Becoming.EvaluativeIndependence.independent_of_dynamics",
+     "Becoming.EvaluativeIndependence.Independent.admits_rival",
+     "Becoming.EvaluativeIndependence.Independent.not_entails",
+     "Becoming.EvaluativeIndependence.Independent.not_entails_dep",
+     "Becoming.EvaluativeIndependence.Independent.cannot_entail",
+     "Becoming.EvaluativeIndependence.Independent.cannot_entail_dep",
+     "Becoming.EvaluativeIndependence.Independent.entails_iff_universal",
+     "Becoming.EvaluativeIndependence.Independent.entails_iff_universal_at_dep",
+     "Becoming.EvaluativeIndependence.Independent.implies_target",
+     "Becoming.EvaluativeIndependence.Independent.not_strictly_weaker",
+     "Becoming.EvaluativeIndependence.Independent.iff_of_weaker",
+     "Becoming.EvaluativeIndependence.independent_necessary_countermodel",
+     "Becoming.EvaluativeIndependence.counterparameter_necessary_countermodel",
+     "Becoming.EvaluativeIndependence.witness_necessary_countermodel",
+     "Becoming.EvaluativeIndependence.RivalPredicate",
+     "Becoming.EvaluativeIndependence.rivalPredicate_iff_lacks",
+     "Becoming.EvaluativeIndependence.excludes_rivals_universal_iff",
+     "Becoming.EvaluativeIndependence.not_rivalPredicate_implies_all_iff_dne"
+    ],
+    "shared_laws": [],
+    "grammar": false,
+    "dependence": "no shared law"
+   },
+   {
+    "law": 2,
+    "declarations": [
+     "Becoming.EvaluativeIndependence.positive_everywhere_yet_arbitrarily_myopic",
+     "Becoming.EvaluativeIndependence.nonMyopic_not_entails",
+     "Becoming.EvaluativeIndependence.nonWindowMyopic_not_entails",
+     "Becoming.EvaluativeIndependence.StrictOrder",
+     "Becoming.EvaluativeIndependence.mixed_aggregation_reversal_witness",
+     "Becoming.EvaluativeIndependence.aggregation_rule_not_entails_both",
+     "Becoming.EvaluativeIndependence.veto_free_preference_not_entails",
+     "Becoming.EvaluativeIndependence.lottery_swap_invariant",
+     "Becoming.EvaluativeIndependence.stochastic_risk_attitude_reversal",
+     "Becoming.EvaluativeIndependence.risk_attitude_not_entails_both",
+     "Becoming.EvaluativeIndependence.triangle_each_context_has_local_section",
+     "Becoming.EvaluativeIndependence.triangle_no_global_section",
+     "Becoming.EvaluativeIndependence.triangle_no_global_classical_assignment",
+     "Becoming.EvaluativeIndependence.context_indexed_not_entails"
+    ],
+    "shared_laws": [],
+    "grammar": false,
+    "dependence": "no shared law"
+   },
+   {
+    "law": 3,
+    "declarations": [
+     "Becoming.EvaluativeIndependence.CoupledValueSystem",
+     "Becoming.EvaluativeIndependence.coupledOrbit",
+     "Becoming.EvaluativeIndependence.ReachableState",
+     "Becoming.EvaluativeIndependence.coupled_orbit_invariant_beyond_obs",
+     "Becoming.EvaluativeIndependence.hObs_necessary_countermodel",
+     "Becoming.EvaluativeIndependence.coupled_obs_only_cannot_save_both_worlds",
+     "Becoming.EvaluativeIndependence.value_sensitive_coupled_policy_witness",
+     "Becoming.EvaluativeIndependence.refined_obs_admits_coupled_protector",
+     "Becoming.EvaluativeIndependence.PopulationScopeModel.yield_trichotomy",
+     "Becoming.EvaluativeIndependence.unreturned_outlay_selected_out",
+     "Becoming.EvaluativeIndependence.outlay_pos_necessary_countermodel",
+     "Becoming.EvaluativeIndependence.mediated_return_stabilizes_wide",
+     "Becoming.EvaluativeIndependence.population_scope_gap_grows",
+     "Becoming.EvaluativeIndependence.endogenous_revision_lock"
+    ],
+    "shared_laws": [],
+    "grammar": false,
+    "dependence": "no shared law"
+   },
+   {
+    "law": 4,
+    "declarations": [
+     "Becoming.EvaluativeIndependence.scope_ladder_strict_separations",
+     "Becoming.EvaluativeIndependence.affectedVeto_strictly_weaker_yet_blocks_one_way_harm",
+     "Becoming.EvaluativeBridge.webWithheldAffected",
+     "Becoming.EvaluativeBridge.webAffectedVeto_rejects_any_loss",
+     "Becoming.EvaluativeBridge.clearing_scope_ladder_witness",
+     "Becoming.EvaluativeBridge.evaluative_independence_master_theorem",
+     "QuantumOperatorLayer.real_geometric_positive_yet_arbitrarily_myopic",
+     "QuantumOperatorLayer.real_exponential_discounting_positive_yet_myopic",
+     "QuantumOperatorLayer.real_stochastic_expected_vs_floor_reversal",
+     "QuantumOperatorLayer.classical_zero_tv_coupled_value_blind",
+     "QuantumOperatorLayer.quantum_local_marginal_coupled_value_blind",
+     "QuantumOperatorLayer.quantum_local_marginal_cannot_split_bell_action",
+     "QuantumOperatorLayer.quantum_incompatible_povm_and_evaluative_firewall",
+     "QuantumOperatorLayer.three_layer_evaluative_independence_synthesis"
+    ],
+    "shared_laws": [
+     "closure",
+     "balance"
+    ],
+    "grammar": true,
+    "dependence": "grammar",
+    "outside": [
+     "QuantumOperatorLayer.real_geometric_positive_yet_arbitrarily_myopic",
+     "QuantumOperatorLayer.real_exponential_discounting_positive_yet_myopic",
+     "QuantumOperatorLayer.real_stochastic_expected_vs_floor_reversal",
+     "QuantumOperatorLayer.classical_zero_tv_coupled_value_blind",
+     "QuantumOperatorLayer.quantum_local_marginal_coupled_value_blind",
+     "QuantumOperatorLayer.quantum_local_marginal_cannot_split_bell_action",
+     "QuantumOperatorLayer.quantum_incompatible_povm_and_evaluative_firewall",
+     "QuantumOperatorLayer.three_layer_evaluative_independence_synthesis"
+    ]
+   }
+  ],
   "eventual-widening": [
    {
     "law": 1,
@@ -24073,6 +24181,89 @@
     ],
     "grammar": true,
     "dependence": "grammar"
+   }
+  ],
+  "generative-viability-core": [
+   {
+    "law": 1,
+    "declarations": [
+     "GenerativeViability.fiberHeadroom_mono_of_refines",
+     "GenerativeViability.noise_split_weakly_worsens_and_strict_of_fin",
+     "GenerativeViability.boundary_sweet_spot_sandwich",
+     "GenerativeViability.xor_greedy_single_probe_stalls",
+     "GenerativeViability.empirical_residual_triggers_split_proposal",
+     "GenerativeViability.closedLoop_equal_probe_residual_triggers_split",
+     "GenerativeViability.inductiveRenewSafe_gives_certificate",
+     "GenerativeViability.fibreConsistent_commutes_and_headroom",
+     "GenerativeViability.prodOnt_jointFiberGain_nonneg",
+     "GenerativeViability.redundant_witness_worsens_burden",
+     "GenerativeViability.complementary_xor_strict_gain_witness",
+     "GenerativeViability.openComponents_compose_preserves_kernel",
+     "GenerativeViability.openComponents_sharedPool_gate_bridge",
+     "GenerativeViability.postProposalHeadroomGate_preserves_floor",
+     "GenerativeViability.strictNonDrainGate_rejects_net_drain",
+     "GenerativeViability.genuineGenViabilityLaw_inhabited",
+     "GenerativeViability.generative_viability_not_entails"
+    ],
+    "outside": [
+     "GenerativeViability.fiberHeadroom_mono_of_refines",
+     "GenerativeViability.noise_split_weakly_worsens_and_strict_of_fin",
+     "GenerativeViability.boundary_sweet_spot_sandwich",
+     "GenerativeViability.xor_greedy_single_probe_stalls",
+     "GenerativeViability.empirical_residual_triggers_split_proposal",
+     "GenerativeViability.closedLoop_equal_probe_residual_triggers_split",
+     "GenerativeViability.inductiveRenewSafe_gives_certificate",
+     "GenerativeViability.fibreConsistent_commutes_and_headroom",
+     "GenerativeViability.prodOnt_jointFiberGain_nonneg",
+     "GenerativeViability.redundant_witness_worsens_burden",
+     "GenerativeViability.complementary_xor_strict_gain_witness",
+     "GenerativeViability.openComponents_compose_preserves_kernel",
+     "GenerativeViability.openComponents_sharedPool_gate_bridge",
+     "GenerativeViability.postProposalHeadroomGate_preserves_floor",
+     "GenerativeViability.strictNonDrainGate_rejects_net_drain",
+     "GenerativeViability.genuineGenViabilityLaw_inhabited",
+     "GenerativeViability.generative_viability_not_entails"
+    ]
+   },
+   {
+    "law": 2,
+    "declarations": [
+     "GenerativeViability.viable_kernel_via_slack_refinement",
+     "GenerativeViability.refined_macro_kernel_certifies_viability",
+     "GenerativeViability.variational_burden_minimax_at_zero",
+     "GenerativeViability.variational_burden_freeEnergy_and_cone_iff",
+     "GenerativeViability.expectedFreeEnergy_policy_compatibility",
+     "GenerativeViability.two_world_exteroceptive_wall",
+     "GenerativeViability.phase_coupled_fixed_partition_wall"
+    ],
+    "outside": [
+     "GenerativeViability.viable_kernel_via_slack_refinement",
+     "GenerativeViability.refined_macro_kernel_certifies_viability",
+     "GenerativeViability.variational_burden_minimax_at_zero",
+     "GenerativeViability.variational_burden_freeEnergy_and_cone_iff",
+     "GenerativeViability.expectedFreeEnergy_policy_compatibility",
+     "GenerativeViability.two_world_exteroceptive_wall",
+     "GenerativeViability.phase_coupled_fixed_partition_wall"
+    ]
+   },
+   {
+    "law": 3,
+    "declarations": [
+     "GenerativeViability.subalgebraHeadroom_eq_inf_of_remedies_nil",
+     "GenerativeViability.operational_subalgebra_widening_lowers_burden",
+     "GenerativeViability.operational_widening_qubit_witness",
+     "GenerativeViability.commutative_subalgebra_reduces_to_partition",
+     "GenerativeViability.luders_disturbance_enters_ifaceDraw",
+     "GenerativeViability.incompatible_probe_raises_l3_burden"
+    ],
+    "outside": [
+     "GenerativeViability.subalgebraHeadroom_eq_inf_of_remedies_nil",
+     "GenerativeViability.operational_subalgebra_widening_lowers_burden",
+     "GenerativeViability.operational_widening_qubit_witness",
+     "GenerativeViability.commutative_subalgebra_reduces_to_partition",
+     "GenerativeViability.luders_disturbance_enters_ifaceDraw",
+     "GenerativeViability.incompatible_probe_raises_l3_burden"
+    ]
    }
   ],
   "giving-that-waits-on-giving": [
@@ -60850,6 +61041,146 @@
     "dependence": "grammar"
    }
   ],
+  "universal-process-kernel-and-periodic-table": [
+   {
+    "law": 1,
+    "declarations": [
+     "Becoming.singleProcess",
+     "Becoming.Respects",
+     "Becoming.factorizing_cert_iff_respects",
+     "Becoming.agree_refutes_factorizing_cert",
+     "Becoming.widening_heals_iff",
+     "Becoming.widening_heals_pair_breaks_agree",
+     "Becoming.SeamLoop.agree_refutes_factorizing_cert"
+    ],
+    "shared_laws": [],
+    "grammar": false,
+    "dependence": "no shared law"
+   },
+   {
+    "law": 2,
+    "declarations": [
+     "UniversalKernel.detProcess",
+     "UniversalKernel.AdmissibleMap",
+     "UniversalKernel.Distinguishability",
+     "UniversalKernel.IsNonExpansiveDPI",
+     "UniversalKernel.IsContractiveMap",
+     "UniversalKernel.ContractiveTube",
+     "UniversalKernel.MetaethicalFirewallWitness",
+     "UniversalKernel.dpi_id",
+     "UniversalKernel.dpi_comp",
+     "UniversalKernel.dpi_iter",
+     "UniversalKernel.contractive_iter",
+     "UniversalKernel.ContractiveTube.tubeSet",
+     "UniversalKernel.ContractiveTube.toViabilityInvariant",
+     "UniversalKernel.ContractiveTube.toViabilityCertificate",
+     "UniversalKernel.ContractiveTube.certifies_kernel",
+     "UniversalKernel.LocalSubalgebraAgree",
+     "UniversalKernel.quantumExpectGuard",
+     "UniversalKernel.WidenedSubalgebraAgree",
+     "UniversalKernel.l3_commutant_drain_viability_split",
+     "UniversalKernel.l3_commutant_widening_heals",
+     "UniversalKernel.metaethical_firewall_universal"
+    ],
+    "outside": [
+     "UniversalKernel.detProcess",
+     "UniversalKernel.AdmissibleMap",
+     "UniversalKernel.Distinguishability",
+     "UniversalKernel.IsNonExpansiveDPI",
+     "UniversalKernel.IsContractiveMap",
+     "UniversalKernel.ContractiveTube",
+     "UniversalKernel.MetaethicalFirewallWitness",
+     "UniversalKernel.dpi_id",
+     "UniversalKernel.dpi_comp",
+     "UniversalKernel.dpi_iter",
+     "UniversalKernel.contractive_iter",
+     "UniversalKernel.ContractiveTube.tubeSet",
+     "UniversalKernel.ContractiveTube.toViabilityInvariant",
+     "UniversalKernel.ContractiveTube.toViabilityCertificate",
+     "UniversalKernel.ContractiveTube.certifies_kernel",
+     "UniversalKernel.LocalSubalgebraAgree",
+     "UniversalKernel.quantumExpectGuard",
+     "UniversalKernel.WidenedSubalgebraAgree",
+     "UniversalKernel.l3_commutant_drain_viability_split",
+     "UniversalKernel.l3_commutant_widening_heals",
+     "UniversalKernel.metaethical_firewall_universal"
+    ]
+   },
+   {
+    "law": 3,
+    "declarations": [
+     "UniversalKernel.JointPOVMCompatiblePair",
+     "UniversalKernel.l3_commuting_joint_compatible",
+     "UniversalKernel.l3_pauli_not_joint_povm_compatible",
+     "UniversalKernel.ProjectiveNonDisturbing",
+     "UniversalKernel.l3_nondisturb_iff_commutes",
+     "UniversalKernel.l3_pauliZ_not_nondisturbing",
+     "UniversalKernel.UniversalBellLocality",
+     "UniversalKernel.l2_lhv_bell_local",
+     "UniversalKernel.l2_diagonal_bell_local",
+     "UniversalKernel.l3_separable_bell_local",
+     "UniversalKernel.l3_full_quantum_violates_bell_local",
+     "UniversalKernel.UniversalBroadcastable",
+     "UniversalKernel.classicalDiagBroadcast",
+     "UniversalKernel.l2_classical_universal_broadcastable",
+     "UniversalKernel.l3_no_universal_quantum_cloning"
+    ],
+    "outside": [
+     "UniversalKernel.JointPOVMCompatiblePair",
+     "UniversalKernel.l3_commuting_joint_compatible",
+     "UniversalKernel.l3_pauli_not_joint_povm_compatible",
+     "UniversalKernel.ProjectiveNonDisturbing",
+     "UniversalKernel.l3_nondisturb_iff_commutes",
+     "UniversalKernel.l3_pauliZ_not_nondisturbing",
+     "UniversalKernel.UniversalBellLocality",
+     "UniversalKernel.l2_lhv_bell_local",
+     "UniversalKernel.l2_diagonal_bell_local",
+     "UniversalKernel.l3_separable_bell_local",
+     "UniversalKernel.l3_full_quantum_violates_bell_local",
+     "UniversalKernel.UniversalBroadcastable",
+     "UniversalKernel.classicalDiagBroadcast",
+     "UniversalKernel.l2_classical_universal_broadcastable",
+     "UniversalKernel.l3_no_universal_quantum_cloning"
+    ]
+   },
+   {
+    "law": 4,
+    "declarations": [
+     "UniversalKernel.discreteDistinguishability",
+     "UniversalKernel.l1_discrete_map_trivial_dpi",
+     "UniversalKernel.l1InvariantTube",
+     "UniversalKernel.l1_seamloop_factorizing_via_frame",
+     "UniversalKernel.l2FinDistMetric",
+     "UniversalKernel.l2FinKernelMap",
+     "UniversalKernel.l2_kernel_tv_dpi_from_quantum",
+     "UniversalKernel.metricLaxContractiveTube",
+     "UniversalKernel.l3DensityMetric",
+     "UniversalKernel.l3KrausMap",
+     "UniversalKernel.l3_kraus_obeys_dpi",
+     "UniversalKernel.mixDensity",
+     "UniversalKernel.l3_mixDensity_contractive",
+     "UniversalKernel.l3MixDensityContractiveTube",
+     "UniversalKernel.universal_kernel_periodic_table_synthesis"
+    ],
+    "outside": [
+     "UniversalKernel.discreteDistinguishability",
+     "UniversalKernel.l1_discrete_map_trivial_dpi",
+     "UniversalKernel.l1InvariantTube",
+     "UniversalKernel.l1_seamloop_factorizing_via_frame",
+     "UniversalKernel.l2FinDistMetric",
+     "UniversalKernel.l2FinKernelMap",
+     "UniversalKernel.l2_kernel_tv_dpi_from_quantum",
+     "UniversalKernel.metricLaxContractiveTube",
+     "UniversalKernel.l3DensityMetric",
+     "UniversalKernel.l3KrausMap",
+     "UniversalKernel.l3_kraus_obeys_dpi",
+     "UniversalKernel.mixDensity",
+     "UniversalKernel.l3_mixDensity_contractive",
+     "UniversalKernel.l3MixDensityContractiveTube",
+     "UniversalKernel.universal_kernel_periodic_table_synthesis"
+    ]
+   }
+  ],
   "valuing-what-is-left-at-any-worth": [
    {
     "law": 1,
@@ -71935,7 +72266,7 @@
   ],
   "lean_check": {
    "toolchain": "leanprover/lean4:v4.30.0-rc2",
-   "modules_sha256": "735254a0b2c7cf291bf697846ebd72c2e87ec42e35e80ab712ee5f975c880f06",
+   "modules_sha256": "587e4eedb839d49081053f1fa336f619a6795e548de7934429809acb3c31818a",
    "check_sha256": "2774f8e65f4bc3a34f6816fb469eff2975e1ef96f19edd6ad58717e7c4c9472f",
    "ran": true
   },

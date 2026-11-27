@@ -94,7 +94,7 @@ def build_standardization_plan(worktree: Path) -> dict[str, Any]:
         if not sp:
             continue
         full_rel = lean_prefix + sp
-        if str(mod_entry.get("layer", "")).startswith(("L2-", "L3-")):
+        if str(mod_entry.get("layer", "")).startswith(("L0-universal", "L1-L3-", "L2-", "L3-")):
             periphery_sources.add(full_rel)
         else:
             flagship_sources.add(full_rel)
@@ -311,12 +311,12 @@ def build_standardization_plan(worktree: Path) -> dict[str, Any]:
     # Strict 100% parity verification against JOINS.md and hypothesis_clusters.json
     hc_rs = hyp_clusters["record_summary"]
     parity_checks = [
-        ("total_record_json_files", total_record_files, hc_rs["total_record_json_files"], 614),
-        ("live_records", live_records_count, hc_rs["live_records"], 606),
+        ("total_record_json_files", total_record_files, hc_rs["total_record_json_files"], 617),
+        ("live_records", live_records_count, hc_rs["live_records"], 609),
         ("non_live_records", non_live_records_count, hc_rs["non_live_records"], 8),
         ("live_hypotheses_count", live_hyps_total, hc_rs["live_hypotheses_count"], joins_total),
         ("distinct_live_wordings", distinct_wordings, hc_rs["distinct_live_wordings"], joins_distinct),
-        ("matched_by_top25_templates", matched_template_hyp_count, hc_rs["matched_by_top25_templates"], 1332),
+        ("matched_by_top25_templates", matched_template_hyp_count, hc_rs["matched_by_top25_templates"], 1338),
         ("unmatched_domain_specific_hypotheses", residuals_count, hc_rs["unmatched_domain_specific_hypotheses"], 101),
     ]
     for name, actual, expected_hc, expected_ref in parity_checks:
