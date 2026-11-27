@@ -1,0 +1,29 @@
+@Becoming.CausalConeDownstream.commons_downstream_coupling : ∀ {F C K D : Type}
+  (U : Becoming.ScopeDynamics.UncoordinatedCommons F C K) (dDep : Nat → D) (guardD : D → Prop),
+  guardD (dDep 0) →
+    (∀ (t : Nat), U.substrate t = 0 → ¬guardD (dDep t)) →
+      guardD (dDep 0) ∧
+        (∀ (t : Nat), U.PreCollapse t → U.coopYield t < U.invYield t) ∧
+          (∀ (t : Nat), (∀ (s : Nat), s ≤ t → U.PreCollapse s) → U.cumCoop (t + 1) < U.cumInv (t + 1)) ∧
+            ∃ T_end,
+              ∀ (t : Nat),
+                T_end ≤ t →
+                  U.substrate t = 0 ∧ ¬guardD (dDep t) ∧ ∀ (k : K), ¬U.W_coop.MacroAdmits U.cap (U.W_coop.level t) t k
+Becoming.CausalConeDownstream.uncoordCommonsWitness_downstream_collapses : 1 ≤
+    Becoming.ScopeDynamics.UncoordCommonsWitness.commons.substrate 0 ∧
+  Becoming.ScopeDynamics.UncoordCommonsWitness.commons.coopYield 0 <
+      Becoming.ScopeDynamics.UncoordCommonsWitness.commons.invYield 0 ∧
+    Becoming.ScopeDynamics.UncoordCommonsWitness.commons.cumCoop 3 <
+        Becoming.ScopeDynamics.UncoordCommonsWitness.commons.cumInv 3 ∧
+      ∀ (t : Nat),
+        3 ≤ t →
+          Becoming.ScopeDynamics.UncoordCommonsWitness.commons.substrate t = 0 ∧
+            ¬1 ≤ Becoming.ScopeDynamics.UncoordCommonsWitness.commons.substrate t
+Becoming.CausalConeDownstream.mediated_gate_joins_reciprocal_stability : (∀ (t : Nat),
+    1 ≤ t →
+      ¬(Becoming.Law.run (Becoming.Withholding.waitsAll Becoming.ScopeDynamics.ReciprocalStabilityWitness.GateWaits)
+              Becoming.ScopeDynamics.ReciprocalStabilityWitness.gateInit).state
+          t Becoming.ScopeDynamics.ReciprocalStabilityWitness.PoolGateNode.defPool) ∧
+  ∀ (t : Nat),
+    Becoming.ScopeDynamics.ReciprocalStabilityWitness.pool.S_safe ≤
+      Becoming.ScopeDynamics.ReciprocalStabilityWitness.pool.substrate t

@@ -1,5 +1,6 @@
 import Becoming.Frame
 import Becoming.CommonResponse
+import Becoming.CoreHelpers
 
 /-!
 # Viability: where no course leaves a guard
@@ -158,10 +159,9 @@ end Leaves
 def disturbed (f : S → A → S) (adm : A → Prop) : Process S A :=
   ⟨fun s a t => adm a ∧ t = f s a⟩
 
-/-- The history of a law of change under a sequence of disturbances. -/
-def history (f : S → A → S) (s : S) (d : Nat → A) : Nat → S
-  | 0 => s
-  | n + 1 => f (history f s d n) (d n)
+/-- The history of a law of change under a sequence of disturbances (`Frame.obsStreamState`). -/
+def history (f : S → A → S) (s : S) (d : Nat → A) : Nat → S :=
+  obsStreamState s f d
 
 /-- **The traces of a disturbed law are its admissible courses**, ending where the law takes the
 start. -/
@@ -446,6 +446,221 @@ theorem ScaleTube.certifies_kernel {V : Type u} {M : OrderedScale V} {S : Type v
     (T : ScaleTube M S) {s : S} (hs : T.tubeSet s) :
     Kernel (detProcess T.step) T.viable s :=
   (T.toViabilityCertificate).kernel hs
+
+/-! ## Universal `iterMap` Algebra & Sampled Block-Trace Lax Simulation (`L0`, `0` Axioms) -/
+
+universe q
+
+/-- Head-step unfolding of tail-recursive `iterMap`: `iterMap g (n + 1) x = g (iterMap g n x)`. -/
+theorem iterMap_succ_apply {S : Type u} (g : S → S) :
+    ∀ (n : Nat) (x : S), iterMap g (n + 1) x = g (iterMap g n x)
+  | 0, _ => rfl
+  | n + 1, x => iterMap_succ_apply g n (g x)
+
+/-- Monotone self-map iteration on any `OrderedScale`. -/
+theorem OrderedScale.iterMap_mono {V : Type u} (M : OrderedScale V) {g : V → V}
+    (hmono : ∀ {a b : V}, M.le a b → M.le (g a) (g b)) :
+    ∀ (n : Nat) {x y : V}, M.le x y → M.le (iterMap g n x) (iterMap g n y)
+  | 0, _, _, h => h
+  | n + 1, _, _, h => M.iterMap_mono hmono n (hmono h)
+
+/-- Absorbing upper bound under iterated self-map on any `OrderedScale`. -/
+theorem OrderedScale.iterMap_le_of_absorb {V : Type u} (M : OrderedScale V) {g : V → V} {Δ : V}
+    (habsorb : ∀ {a : V}, M.le a Δ → M.le (g a) Δ) :
+    ∀ (n : Nat) {r : V}, M.le r Δ → M.le (iterMap g n r) Δ
+  | 0, _, hr => hr
+  | n + 1, _, hr => M.iterMap_le_of_absorb habsorb n (habsorb hr)
+
+/-- Every trace of `detProcess g` evaluates to `iterMap g w.length x`. -/
+theorem trace_detProcess_eq_iterMap {S : Type u} (g : S → S) :
+    ∀ {x y : S} {w : List Unit}, Trace (detProcess g) x w y → y = iterMap g w.length x
+  | _, _, [], .nil _ => rfl
+  | _, _, _ :: ws, .cons hstep rest =>
+    (trace_detProcess_eq_iterMap g rest).trans (congrArg (iterMap g ws.length) hstep)
+
+/-- Every iterate `iterMap g n x` is reachable along `detProcess g`. -/
+theorem reach_detProcess_iterMap {S : Type u} (g : S → S) :
+    ∀ (n : Nat) (x : S), Reach (detProcess g) x (iterMap g n x)
+  | 0, x => ⟨[], .nil x⟩
+  | n + 1, x =>
+    match reach_detProcess_iterMap g n (g x) with
+    | ⟨ws, tr⟩ => ⟨() :: ws, .cons rfl tr⟩
+
+/-- Eternal `Kernel (detProcess g) G x` holds iff every iterate `iterMap g n x` satisfies `G`. -/
+theorem kernel_detProcess_iff_iterMap {S : Type u} (g : S → S) (G : S → Prop) (x : S) :
+    Kernel (detProcess g) G x ↔ ∀ n, G (iterMap g n x) :=
+  ⟨fun hk n => hk (iterMap g n x) (reach_detProcess_iterMap g n x),
+   fun hall _ ⟨w, tr⟩ => (trace_detProcess_eq_iterMap g tr) ▸ hall w.length⟩
+
+/-- Strict step-by-step clock growth implies weak monotonicity (`0` axioms; defeq with `Becoming.Strict`). -/
+theorem strict_mono_le {σ : Nat → Nat} (strict : ∀ k, σ k < σ (k + 1)) :
+    ∀ {i j : Nat}, i ≤ j → σ i ≤ σ j := by
+  intro i j h
+  have step : ∀ d : Nat, σ i ≤ σ (i + d) := fun d => by
+    induction d with
+    | zero => exact Nat.le_refl (σ i)
+    | succ d ih => exact Nat.le_trans ih (Nat.le_of_lt (strict (i + d)))
+  obtain ⟨d, rfl⟩ := le_dest h
+  exact step d
+
+/-- Strict clock order reflects back to indices. -/
+theorem strict_lt_of_lt {σ : Nat → Nat} (strict : ∀ k, σ k < σ (k + 1))
+    {a b : Nat} (h : σ a < σ b) : a < b :=
+  match Nat.lt_or_ge a b with
+  | .inl lt => lt
+  | .inr ge => absurd (Nat.lt_of_lt_of_le h (strict_mono_le strict ge)) (Nat.lt_irrefl _)
+
+/-- Every time `t ≥ σ 0` falls in some half-open block `[σ k, σ (k + 1))` (`0` axioms). -/
+theorem block_of_strict {σ : Nat → Nat} (strict : ∀ k, σ k < σ (k + 1)) :
+    ∀ {t : Nat}, σ 0 ≤ t → ∃ k, σ k ≤ t ∧ t < σ (k + 1) := by
+  intro t h0
+  suffices ∀ n j, t - σ j ≤ n → σ j ≤ t → ∃ k, σ k ≤ t ∧ t < σ (k + 1) from
+    this (t - σ 0) 0 (Nat.le_refl _) h0
+  intro n
+  induction n with
+  | zero =>
+    intro j hle hge
+    have hz : t - σ j = 0 := Nat.le_antisymm hle (Nat.zero_le _)
+    have heq : t = σ j := ((Naturals.add_sub_of_le hge).symm.trans (congrArg (σ j + ·) hz)).trans (Nat.add_zero (σ j))
+    exact ⟨j, hge, heq ▸ strict j⟩
+  | succ n ih =>
+    intro j hle hge
+    cases Nat.lt_or_ge t (σ (j + 1)) with
+    | inl hlt => exact ⟨j, hge, hlt⟩
+    | inr hge1 =>
+      have hlt_sub : t - σ (j + 1) < t - σ j :=
+        CoreHelpers.sub_lt_sub_of_lt (strict j) hge1
+      exact ih (j + 1) (Nat.le_of_lt_succ (Nat.lt_of_lt_of_le hlt_sub hle)) hge1
+
+/-- Split any `Trace P s w t` with `m ≤ w.length` into a prefix of length `m` and a remainder. -/
+theorem trace_split {S : Type u} {A : Type v} {P : Process S A} :
+    ∀ (m : Nat) {s t : S} {w : List A}, m ≤ w.length → Trace P s w t →
+      ∃ u w₁ w₂, w = w₁ ++ w₂ ∧ w₁.length = m ∧ Trace P s w₁ u ∧ Trace P u w₂ t
+  | 0, s, _, w, _, tr => ⟨s, [], w, rfl, rfl, .nil s, tr⟩
+  | m + 1, _, _, _ :: _, hle, .cons step rest =>
+    match trace_split m (Nat.le_of_succ_le_succ hle) rest with
+    | ⟨u, w₁, w₂, heq, hlen, tr₁, tr₂⟩ =>
+      ⟨u, _ :: w₁, w₂, congrArg (_ :: ·) heq, congrArg Nat.succ hlen, .cons step tr₁, tr₂⟩
+
+/-- Stepwise epoch predicate transport along any finite `Trace` (`0` axioms). -/
+theorem epochTrace {S : Type u} {A : Type v} {P : Process S A} {E : Nat → S → Prop}
+    (estep : ∀ {t s a u}, E t s → P.step s a u → E (t + 1) u) :
+    ∀ {n : Nat} {s t : S} {w : List A}, E n s → Trace P s w t → E (n + w.length) t
+  | n, _, _, [], ep, .nil _ => (Nat.add_zero n).symm ▸ ep
+  | n, _, _, _ :: ws, ep, .cons step rest => by
+    have ih := epochTrace estep (estep ep step) rest
+    have eq : n + 1 + ws.length = n + (ws.length + 1) :=
+      (Nat.add_assoc n 1 ws.length).trans (congrArg (n + ·) (Nat.add_comm 1 ws.length))
+    exact eq ▸ ih
+
+/-- Relational single-block lax simulation step (`0` axioms; requires neither symmetry nor ring arithmetic). -/
+def BlockStep {S : Type u} {A : Type v} {Q : Type w} {B : Type z} {V : Type q}
+    (P : Process S A) (R : Process Q B) (σ : Nat → Nat)
+    (E : Nat → S → Prop) (F : Nat → Q → Prop)
+    (near : S → Q → V → Prop) (gain : V → V) : Prop :=
+  ∀ k s q r w u, E (σ k) s → F k q → near s q r →
+    w.length = σ (k + 1) - σ k → Trace P s w u →
+    ∃ b q', R.step q b q' ∧ F (k + 1) q' ∧ near u q' (gain r)
+
+/-- **Proved-Once Multi-Block Sampled Trace Induction (`blockAdvance`, `0` axioms):**
+Unifies `MultiScaleViability.LaxSim.advance_blocks` (`Nat`) and `AlignmentReals.MetricLaxSim.advance_blocks` (`ℝ`). -/
+theorem blockAdvance {S : Type u} {A : Type v} {Q : Type w} {B : Type z} {V : Type q}
+    {P : Process S A} {R : Process Q B} {σ : Nat → Nat}
+    {E : Nat → S → Prop} {F : Nat → Q → Prop}
+    {near : S → Q → V → Prop} {gain : V → V}
+    (mono : ∀ {i j : Nat}, i ≤ j → σ i ≤ σ j)
+    (estep : ∀ {t s a u}, E t s → P.step s a u → E (t + 1) u)
+    (block : BlockStep P R σ E F near gain) :
+    ∀ (m j : Nat) {s : S} {q : Q} {r : V} {w : List A} {t : S},
+      E (σ j) s → F j q → near s q r →
+      σ (j + m) - σ j ≤ w.length → Trace P s w t →
+      ∃ u wr bs q',
+        wr.length + (σ (j + m) - σ j) = w.length ∧
+        bs.length = m ∧ Trace R q bs q' ∧ Trace P u wr t ∧
+        E (σ (j + m)) u ∧ F (j + m) q' ∧
+        near u q' (iterMap gain m r)
+  | 0, j, s, q, r, w, _, e, f, n, _, tr =>
+    have hz : σ (j + 0) - σ j = 0 := (Nat.add_zero j).symm ▸ sub_eq_zero_of_le (Nat.le_refl (σ j))
+    ⟨s, w, [], q, hz.symm ▸ Nat.add_zero w.length, rfl, .nil q, tr,
+     (Nat.add_zero j).symm ▸ e, (Nat.add_zero j).symm ▸ f, n⟩
+  | m + 1, j, s, q, r, w, t, e, f, n, hlen, tr => by
+    have heq_idx : j + 1 + m = j + (m + 1) :=
+      (Nat.add_assoc j 1 m).trans (congrArg (j + ·) (Nat.add_comm 1 m))
+    have hab : σ j ≤ σ (j + 1) := mono (Nat.le_succ j)
+    have hbc : σ (j + 1) ≤ σ (j + (m + 1)) :=
+      heq_idx ▸ mono (Nat.le_add_right (j + 1) m)
+    have htel : (σ (j + (m + 1)) - σ (j + 1)) + (σ (j + 1) - σ j) = σ (j + (m + 1)) - σ j :=
+      CoreHelpers.sub_sub_cancel_mono hab hbc
+    have h1 : σ (j + 1) - σ j ≤ w.length :=
+      Nat.le_trans (Nat.le_add_left _ _) (htel.symm ▸ hlen)
+    obtain ⟨u₁, w₁, w₂, hw, hw₁, tr₁, tr₂⟩ := trace_split (σ (j + 1) - σ j) h1 tr
+    have he₁ : E (σ (j + 1)) u₁ := by
+      have ep := epochTrace estep e tr₁
+      have hsum : σ j + w₁.length = σ (j + 1) :=
+        (congrArg (σ j + ·) hw₁).trans (Naturals.add_sub_of_le hab)
+      exact hsum ▸ ep
+    obtain ⟨b, q₁, stepR, hf₁, hn₁⟩ := block j s q r w₁ u₁ e f n hw₁ tr₁
+    have hw_len : w.length = w₂.length + (σ (j + 1) - σ j) :=
+      (congrArg List.length hw).trans
+        ((ListTests.length_append w₁ w₂).trans ((congrArg (· + w₂.length) hw₁).trans (Nat.add_comm _ w₂.length)))
+    have hrem : σ ((j + 1) + m) - σ (j + 1) ≤ w₂.length := by
+      have hle_add : (σ (j + (m + 1)) - σ (j + 1)) + (σ (j + 1) - σ j) ≤ w₂.length + (σ (j + 1) - σ j) :=
+        hw_len ▸ (htel.symm ▸ hlen)
+      exact heq_idx.symm ▸ le_of_add_le_add_right (σ (j + 1) - σ j) hle_add
+    obtain ⟨u, wr, bs, q', hwr, hbs, trR, trP, he, hf, hn⟩ :=
+      blockAdvance mono estep block m (j + 1) he₁ hf₁ hn₁ hrem tr₂
+    have hwr_tot : wr.length + (σ (j + (m + 1)) - σ j) = w.length := by
+      have hwr' : wr.length + (σ (j + (m + 1)) - σ (j + 1)) = w₂.length := heq_idx ▸ hwr
+      calc wr.length + (σ (j + (m + 1)) - σ j)
+          = wr.length + ((σ (j + (m + 1)) - σ (j + 1)) + (σ (j + 1) - σ j)) :=
+            congrArg (wr.length + ·) htel.symm
+        _ = (wr.length + (σ (j + (m + 1)) - σ (j + 1))) + (σ (j + 1) - σ j) :=
+            (Nat.add_assoc _ _ _).symm
+        _ = w₂.length + (σ (j + 1) - σ j) := congrArg (· + (σ (j + 1) - σ j)) hwr'
+        _ = w.length := hw_len.symm
+    exact ⟨u, wr, b :: bs, q', hwr_tot, congrArg Nat.succ hbs, .cons stepR trR, trP,
+           heq_idx ▸ he, heq_idx ▸ hf, hn⟩
+
+/-- **Proved-Once Sampled Trace & Excursion Bound (`blockTraceBound`, `0` axioms):**
+Combines `blockAdvance` over completed blocks `[σ 0, σ k)` with sub-block excursion on `[σ k, σ 0 + |w|]`. -/
+theorem blockTraceBound {S : Type u} {A : Type v} {Q : Type w} {B : Type z} {V : Type q}
+    {P : Process S A} {R : Process Q B} {σ : Nat → Nat}
+    {E : Nat → S → Prop} {F : Nat → Q → Prop}
+    {near : S → Q → V → Prop} {gain : V → V}
+    (mono : ∀ {i j : Nat}, i ≤ j → σ i ≤ σ j)
+    (cover : ∀ n, ∃ k, σ k ≤ σ 0 + n ∧ σ 0 + n < σ (k + 1))
+    (estep : ∀ {t s a u}, E t s → P.step s a u → E (t + 1) u)
+    (block : BlockStep P R σ E F near gain)
+    {after : S → Q → V → Prop}
+    (exc : ∀ k s q r w u, E (σ k) s → F k q → near s q r →
+      w.length < σ (k + 1) - σ k → Trace P s w u → after u q r)
+    {s₀ t : S} {q₀ : Q} {r₀ : V} {w : List A}
+    (e : E (σ 0) s₀) (f : F 0 q₀) (n : near s₀ q₀ r₀)
+    (tr : Trace P s₀ w t) :
+    ∃ (k : Nat) (q : Q) (bs : List B), bs.length = k ∧
+      σ k ≤ σ 0 + w.length ∧ σ 0 + w.length < σ (k + 1) ∧
+      F k q ∧ Trace R q₀ bs q ∧ after t q (iterMap gain k r₀) := by
+  obtain ⟨k, hk_lo, hk_hi⟩ := cover w.length
+  have hk_sub : σ (0 + k) - σ 0 ≤ w.length :=
+    (Nat.zero_add k).symm ▸ Naturals.sub_le_of_le_add hk_lo
+  obtain ⟨u, wr, bs, q, hwr, hbs, trR, trP, he, hf, hn⟩ :=
+    blockAdvance mono estep block k 0 e f n hk_sub tr
+  have hwr_lt : wr.length < σ (k + 1) - σ k := by
+    have heq_wr : wr.length + (σ k - σ 0) = w.length := (Nat.zero_add k) ▸ hwr
+    have h0k : σ 0 ≤ σ k := mono (Nat.zero_le k)
+    have htot : σ 0 + w.length = wr.length + σ k :=
+      (congrArg (σ 0 + ·) heq_wr.symm).trans
+        ((Nat.add_left_comm (σ 0) wr.length (σ k - σ 0)).trans
+          (congrArg (wr.length + ·) (Naturals.add_sub_of_le h0k)))
+    have hlt_add : wr.length + σ k + 1 ≤ (σ (k + 1) - σ k) + σ k :=
+      (Naturals.sub_add_cancel (mono (Nat.le_succ k))).symm ▸ (htot ▸ hk_hi)
+    have heq1 : (wr.length + 1) + σ k = wr.length + σ k + 1 :=
+      (Nat.add_assoc wr.length 1 (σ k)).trans
+        ((congrArg (wr.length + ·) (Nat.add_comm 1 (σ k))).trans
+          (Nat.add_assoc wr.length (σ k) 1).symm)
+    exact le_of_add_le_add_right (σ k) (heq1.symm ▸ hlt_add)
+  exact ⟨k, q, bs, hbs, hk_lo, hk_hi, (Nat.zero_add k) ▸ hf, trR,
+         exc k u q (iterMap gain k r₀) wr t ((Nat.zero_add k) ▸ he) ((Nat.zero_add k) ▸ hf) hn hwr_lt trP⟩
 
 end Viability
 

@@ -534,3 +534,30 @@ theorem finitely_many_states_iff_lasso {o : Nat → O} :
 end Lassos
 
 end Becoming
+
+/-! ## Moments read through pointwise equal courses (moved from `Becoming.IdentificationRuns`) -/
+
+namespace Becoming
+
+universe u
+
+namespace IdentificationRuns
+
+section Congr
+
+variable {O : Type u}
+
+theorem sameAhead_congr {o o' : Nat → O} (same : ∀ n, o n = o' n) {t t' : Nat}
+    (ahead : SameAhead o t t') : SameAhead o' t t' :=
+  fun n => (same (t + n)).symm.trans ((ahead n).trans (same (t' + n)))
+
+theorem statesBelow_congr {o o' : Nat → O} (same : ∀ n, o n = o' n) {N : Nat}
+    (bound : StatesBelow o N) : StatesBelow o' N :=
+  fun t => match bound t with
+    | ⟨i, lt, ahead⟩ => ⟨i, lt, sameAhead_congr same ahead⟩
+
+end Congr
+
+end IdentificationRuns
+
+end Becoming

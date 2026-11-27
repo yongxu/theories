@@ -1,0 +1,96 @@
+@Becoming.WayUnderARule.mem_cond : ∀ {U : Type} {a : U} {l : List U} {b : Bool},
+  (a ∈ bif b then l else []) → b = true ∧ a ∈ l
+@Becoming.WayUnderARule.mem_cond_of : ∀ {U : Type} {a : U} {l : List U} {b : Bool},
+  b = true → a ∈ l → a ∈ bif b then l else []
+@Becoming.WayUnderARule.met_or_unmet : ∀ {U : Type} (need : U → Nat) (z : Nat) (w : List U),
+  (∀ (u : U), u ∈ w → need u ≤ z) ∨ ∃ u, u ∈ w ∧ z < need u
+@Becoming.WayUnderARule.anyMet_iff : ∀ {U : Type} (need : U → Nat) (x : Nat) (w : List U),
+  Becoming.WayUnderARule.anyMet need x w = true ↔ ∃ u, u ∈ w ∧ need u ≤ x
+@Becoming.WayUnderARule.mem_of_ne_nil : ∀ {U : Type} {l : List U}, l ≠ [] → ∃ v, v ∈ l
+@Becoming.WayUnderARule.step_zero : ∀ {giving : Nat → Nat} {H x : Nat},
+  Becoming.RegimeMargin.FromNothing giving → x ≤ H → Becoming.RegimeMargin.step giving H x = 0
+@Becoming.WayUnderARule.step_lowers : ∀ {giving : Nat → Nat} {H y D z : Nat},
+  Becoming.RegimeMargin.Short giving H y →
+    Becoming.RegimeMargin.FromNothing giving →
+      H ≤ D → z < H + y → Becoming.RegimeMargin.step giving D z = 0 ∨ Becoming.RegimeMargin.step giving D z < z
+@Becoming.WayUnderARule.after_flatMap : ∀ {U : Type} {need : U → Nat} {kids : U → List U} (x : Nat) (w : List U),
+  Becoming.WayUnderARule.stepAfter need kids w x = List.flatMap (fun u => bif decide (need u ≤ x) then kids u else []) w
+@Becoming.WayUnderARule.mem_after_iff : ∀ {U : Type} {need : U → Nat} {kids : U → List U} {x : Nat} {v : U}
+  {w : List U}, v ∈ Becoming.WayUnderARule.stepAfter need kids w x ↔ ∃ u, u ∈ w ∧ need u ≤ x ∧ v ∈ kids u
+@Becoming.WayUnderARule.after_of_met : ∀ {U : Type} {need : U → Nat} {kids : U → List U} {x : Nat} {w : List U},
+  (∀ (u : U), u ∈ w → need u ≤ x) →
+    Becoming.WayUnderARule.stepAfter need kids w x = Becoming.WayUnderARule.allKids kids w
+@Becoming.WayUnderARule.allKids_flatMap : ∀ {U : Type} {kids : U → List U} (w : List U),
+  Becoming.WayUnderARule.allKids kids w = List.flatMap kids w
+@Becoming.WayUnderARule.mem_allKids_iff : ∀ {U : Type} {kids : U → List U} {v : U} {w : List U},
+  v ∈ Becoming.WayUnderARule.allKids kids w ↔ ∃ u, u ∈ w ∧ v ∈ kids u
+@Becoming.WayUnderARule.mem_generation : ∀ {U : Type} {need : U → Nat} {kids : U → List U} {giving : Nat → Nat}
+  {use : U → Nat} (s : List U × Nat) (k : Nat) (u : U),
+  u ∈
+      (Becoming.Law.orbit
+          (Becoming.TurningInTime.pair (Becoming.WayUnderARule.stepAfter need kids)
+            (Becoming.WayUnderARule.stepLeft giving use))
+          s k).fst →
+    u ∈ Becoming.WayUnderARule.generation kids k s.fst
+@Becoming.LineOnAStock.mem_cond : ∀ {U : Type} {a : U} {l : List U} {b : Bool},
+  (a ∈ bif b then l else []) → b = true ∧ a ∈ l
+@Becoming.LineOnAStock.mem_cond_of : ∀ {U : Type} {a : U} {l : List U} {b : Bool},
+  b = true → a ∈ l → a ∈ bif b then l else []
+@Becoming.LineOnAStock.met_or_unmet : ∀ {U : Type} (need : U → Nat) (z : Nat) (w : List U),
+  (∀ (u : U), u ∈ w → need u ≤ z) ∨ ∃ u, u ∈ w ∧ z < need u
+@Becoming.LineOnAStock.anyMet_iff : ∀ {U : Type} (need : U → Nat) (x : Nat) (w : List U),
+  Becoming.LineOnAStock.anyMet need x w = true ↔ ∃ u, u ∈ w ∧ need u ≤ x
+@Becoming.LineOnAStock.mem_of_ne_nil : ∀ {U : Type} {l : List U}, l ≠ [] → ∃ v, v ∈ l
+@Becoming.LineOnAStock.after_flatMap : ∀ {U : Type} {need : U → Nat} {kids : U → List U} (x : Nat) (w : List U),
+  Becoming.LineOnAStock.after need kids w x = List.flatMap (fun u => bif decide (need u ≤ x) then kids u else []) w
+@Becoming.LineOnAStock.mem_after_iff : ∀ {U : Type} {need : U → Nat} {kids : U → List U} {x : Nat} {v : U} {w : List U},
+  v ∈ Becoming.LineOnAStock.after need kids w x ↔ ∃ u, u ∈ w ∧ need u ≤ x ∧ v ∈ kids u
+@Becoming.LineOnAStock.after_of_met : ∀ {U : Type} {need : U → Nat} {kids : U → List U} {x : Nat} {w : List U},
+  (∀ (u : U), u ∈ w → need u ≤ x) → Becoming.LineOnAStock.after need kids w x = Becoming.LineOnAStock.allKids kids w
+@Becoming.LineOnAStock.allKids_flatMap : ∀ {U : Type} {kids : U → List U} (w : List U),
+  Becoming.LineOnAStock.allKids kids w = List.flatMap kids w
+@Becoming.LineOnAStock.mem_allKids_iff : ∀ {U : Type} {kids : U → List U} {v : U} {w : List U},
+  v ∈ Becoming.LineOnAStock.allKids kids w ↔ ∃ u, u ∈ w ∧ v ∈ kids u
+@Becoming.LineOnAStock.generation_orbit : ∀ {U : Type} {kids : U → List U} (w : List U) (n : Nat),
+  Becoming.LineOnAStock.generation kids n w = Becoming.Law.orbit (Becoming.LineOnAStock.allKids kids) w n
+@Becoming.LineOnAStock.generation_mem : ∀ {U : Type} {kids : U → List U},
+  (∀ (u : U), kids u ≠ []) →
+    ∀ {v : U} {w : List U}, v ∈ w → ∀ (n : Nat), ∃ u, u ∈ Becoming.LineOnAStock.generation kids n w
+@Becoming.LineOnAStock.mem_generation : ∀ {U : Type} {need : U → Nat} {kids : U → List U} {giving : Nat → Nat}
+  {use : U → Nat} (s : List U × Nat) (k : Nat) (u : U),
+  u ∈ (Becoming.LineOnAStock.course need kids giving use s k).fst → u ∈ Becoming.LineOnAStock.generation kids k s.fst
+@Becoming.LineOnAStock.step_zero : ∀ {giving : Nat → Nat} {H x : Nat},
+  Becoming.RegimeMargin.FromNothing giving → x ≤ H → Becoming.RegimeMargin.step giving H x = 0
+@Becoming.LineOnAStock.step_lowers : ∀ {giving : Nat → Nat} {H y D z : Nat},
+  Becoming.RegimeMargin.Short giving H y →
+    Becoming.RegimeMargin.FromNothing giving →
+      H ≤ D → z < H + y → Becoming.RegimeMargin.step giving D z = 0 ∨ Becoming.RegimeMargin.step giving D z < z
+@Becoming.LineOnAStock.course_asItWas : ∀ {U : Type} {need : U → Nat} {kids : U → List U} {use : U → Nat}
+  {giving : Nat → Nat} {s : List U × Nat} (n : Nat),
+  (∀ (j : Nat),
+      j < n →
+        ∀ (u : U),
+          u ∈ (Becoming.LineOnAStock.course need kids giving use s j).fst →
+            need u ≤ (Becoming.LineOnAStock.course need kids giving use s j).snd) →
+    Becoming.LineOnAStock.course need kids giving use s n =
+      Becoming.Law.orbit
+        (Becoming.TurningInTime.asItWas (Becoming.LineOnAStock.allKids kids) fun w x =>
+          Becoming.RegimeMargin.step giving (Becoming.LineOnAStock.taken use w) x)
+        s n
+@Becoming.LineOnAStock.way_while_met : ∀ {U : Type} {need : U → Nat} {kids : U → List U} {use : U → Nat}
+  {giving : Nat → Nat} {w : List U} {x n : Nat},
+  (∀ (j : Nat),
+      j < n →
+        ∀ (u : U),
+          u ∈ (Becoming.LineOnAStock.course need kids giving use (w, x) j).fst →
+            need u ≤ (Becoming.LineOnAStock.course need kids giving use (w, x) j).snd) →
+    (Becoming.LineOnAStock.course need kids giving use (w, x) n).fst = Becoming.LineOnAStock.generation kids n w
+@Becoming.LineOnAStock.taken_below : ∀ {U : Type} {need : U → Nat} {kids : U → List U} {use : U → Nat}
+  {giving : Nat → Nat},
+  Becoming.RegimeMargin.FromNothing giving →
+    ∀ {s : List U × Nat},
+      Becoming.LineOnAStock.Needing need kids s.fst →
+        ∀ {n : Nat},
+          Becoming.LineOnAStock.Goes need (Becoming.LineOnAStock.course need kids giving use s (n + 1)) →
+            Becoming.LineOnAStock.taken use (Becoming.LineOnAStock.course need kids giving use s n).fst <
+              (Becoming.LineOnAStock.course need kids giving use s n).snd

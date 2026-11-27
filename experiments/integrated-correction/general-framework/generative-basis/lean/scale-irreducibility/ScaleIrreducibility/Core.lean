@@ -1,5 +1,5 @@
 import Becoming.Viability
-import Becoming.SeamLoop
+import Becoming.DownstreamFirewall
 import Becoming.Optimum
 import Becoming.CoreHelpers
 import Becoming.Grammar
@@ -215,7 +215,7 @@ theorem nonExact_gives_fiberSplit {C S Q : Type} (live : C → S → Prop) (q : 
     ∀ cert : S → Prop, (∀ x y, q x = q y → cert x → cert y) →
       ¬ ((∀ x, live c x → cert x) ∧ (∀ x, cert x → live c x)) :=
   ⟨⟨s, t, hEq, hs, hnt⟩,
-   fun cert hResp => (SeamLoop.agree_refutes_factorizing_cert (PropU := live c) hEq hs hnt cert hResp).2.2⟩
+   fun cert hResp => (_root_.Becoming.agree_refutes_factorizing_cert (PropU := live c) hEq hs hnt cert hResp).2.2⟩
 
 /-! ## Part 2: General Irreducibility & Anti-Ranking Fortress -/
 
@@ -505,7 +505,7 @@ theorem finite_code_complementarity_wall {α : Type} (Viab : α → α → Prop)
     dsimp only [fCert] at hx ⊢
     rw [← hxy]
     exact hx
-  have hBus := SeamLoop.agree_refutes_factorizing_cert
+  have hBus := _root_.Becoming.agree_refutes_factorizing_cert
     (Agree := fun x y => J x = J y) (PropU := fun k => Viab (L i) (L k))
     hEqJ.symm hVia hNot fCert hResp
   exact hBus.2.2 ⟨fun k hk => hComp i k hk, fun k hk => hSound i k hk⟩
@@ -586,6 +586,57 @@ theorem twoCoupler_dead_partner_exposes {E : Type} {A B : OpenSys E}
     (hDeadB : ¬ B.guard sB) (hShock : 1 ≤ stress e c) :
     1 ≤ stress (Φ.toA e sA sB) c :=
   Nat.le_trans hShock (Φ.noCorpseA e sA sB c hDeadB)
+
+theorem nat_sub_le_sub_right {a b : Nat} (h : a ≤ b) : ∀ c : Nat, a - c ≤ b - c
+  | 0 => h
+  | c + 1 => by
+    have ih := nat_sub_le_sub_right h c
+    have ha : a - (c + 1) = a - c - 1 := (Naturals.sub_sub a c 1).symm
+    have hb : b - (c + 1) = b - c - 1 := (Naturals.sub_sub b c 1).symm
+    rw [ha, hb]
+    cases hx : a - c with
+    | zero => exact Nat.zero_le _
+    | succ x =>
+      cases hy : b - c with
+      | zero =>
+        rw [hx, hy] at ih
+        exact absurd ih (Nat.not_succ_le_zero x)
+      | succ y =>
+        rw [hx, hy] at ih
+        exact Nat.le_of_succ_le_succ ih
+
+/-- Additive saturating drain conservation (`0` axioms, inhabited by `r t := r₀ - t * δ`):
+any reserve sequence dropping by at least `δ > 0` each step (`r (t + 1) ≤ r t - δ`) reaches `0`
+by step `r 0`. -/
+
+theorem additive_drain_breaches_pos (r : Nat → Nat) (δ : Nat) (hδ : 0 < δ)
+    (hStep : ∀ t, r (t + 1) ≤ r t - δ) :
+    r (r 0) = 0 := by
+  have hInv : ∀ t, r t ≤ r 0 - t * δ := by
+    intro t
+    induction t with
+    | zero => rw [Nat.zero_mul]; exact Nat.le_refl _
+    | succ t ih =>
+      have h1 : r (t + 1) ≤ (r 0 - t * δ) - δ :=
+        Nat.le_trans (hStep t) (nat_sub_le_sub_right ih δ)
+      have h2 : (r 0 - t * δ) - δ = r 0 - (t + 1) * δ :=
+        (Naturals.sub_sub (r 0) (t * δ) δ).trans (congrArg (r 0 - ·) (Nat.succ_mul t δ).symm)
+      exact h2 ▸ h1
+  have hMul : r 0 ≤ r 0 * δ :=
+    Nat.le_trans (Nat.le_of_eq (Nat.mul_one (r 0)).symm) (Nat.mul_le_mul_left (r 0) hδ)
+  have hZ : r 0 - r 0 * δ = 0 := sub_eq_zero_of_le hMul
+  have hLe0 : r (r 0) ≤ 0 := Nat.le_trans (hInv (r 0)) (Nat.le_of_eq hZ)
+  cases hEq : r (r 0) with
+  | zero => rfl
+  | succ k =>
+    rw [hEq] at hLe0
+    exact absurd hLe0 (Nat.not_succ_le_zero k)
+
+/-- Non-vacuity witness for `additive_drain_breaches_pos`: `r t := r₀ - t * δ` satisfies the
+saturating drain premise for every `r₀, δ : Nat`. -/
+theorem additive_drain_breaches_pos_witness (r₀ δ : Nat) :
+    ∀ t, r₀ - (t + 1) * δ ≤ (r₀ - t * δ) - δ := fun t =>
+  Nat.le_of_eq ((congrArg (r₀ - ·) (Nat.succ_mul t δ)).trans (Naturals.sub_sub r₀ (t * δ) δ).symm)
 
 /-- Explicit boundary (Astra counterexample): identical solo consumers exhaust under clamped
 draining dynamics (non-vacuously inhabited for every `r0`), whereas identical consumers CAN rescue
@@ -1518,14 +1569,12 @@ theorem scaleIrreducibility_not_entails :
       ¬ Unrestricted (bounded (Pos := Clearing.Formation) CausalConeDownstream.downstreamExcludedRegion)) ∧
     (ScaleLiftHierarchyLaw 0 ∧
       Rival (bounded (fun (pos _ : Bool) => pos = true)) ∧
-      ¬ Unrestricted (bounded (fun (pos _ : Bool) => pos = true))) := by
-  have hFire := SeamLoop.seamLoop_metaethical_firewall
-    (Pos := Bool) (F := Bool) (D := Nat)
-    false false ScaleLiftHierarchyLaw (scaleLiftHierarchyLaw_holds 0)
-    (fun _ _ _ => True)
-    (region := fun pos _ => pos = true)
-    ⟨false, false, fun h => Bool.noConfusion h⟩
-  exact ⟨hFire.1, hFire.2.1, hFire.2.2.1⟩
+      ¬ Unrestricted (bounded (fun (pos _ : Bool) => pos = true))) :=
+  let hFire := CausalConeDownstream.causal_cone_metaethical_firewall
+    (Pos := Bool) (F := Bool) false false ScaleLiftHierarchyLaw (scaleLiftHierarchyLaw_holds 0)
+  ⟨hFire.2.2,
+   hFire.1,
+   dynamicsLaw_admits_rival (scaleLiftHierarchyLaw_holds 0) ⟨false, false, fun h => Bool.noConfusion h⟩⟩
 
 end ScaleIrreducibility
 

@@ -1,0 +1,9 @@
+ENV_CONST	Becoming.ScaleIrreducibility.LearnedInterface.exact_after_probe	[]	false	true	false
+ENV_CONST	Becoming.ScaleIrreducibility.LearnedInterface.exact_after_probe.match_1_1	[]	false	false	false
+ENV_CONST	Becoming.ScaleIrreducibility.LearnedInterface.xor_probe_refinement_exact_interface	[]	false	true	false
+ENV_CONST	Becoming.ScaleIrreducibility.LearnedInterface.xor_probe_refinement_exact_interface.match_1_1	[]	false	false	false
+ENV_CONST	Becoming.ScaleIrreducibility.LearnedInterface.cleanCalib_iff_zero_xorDebit.match_1_1	[]	false	false	false
+ENV_CONST	Becoming.ScaleIrreducibility.LearnedInterface.mutual_encounter_zero_xorDebit_creates_both_capacities	[]	false	true	false
+ENV_CONST	Becoming.ScaleIrreducibility.LearnedInterface.cleanCalib_iff_zero_xorDebit	[]	false	true	false
+ENV_CONST	Becoming.ScaleIrreducibility.LearnedInterface.exact_learned_interface	[]	false	true	false
+ENV_AUDIT_DONE COUNT=8

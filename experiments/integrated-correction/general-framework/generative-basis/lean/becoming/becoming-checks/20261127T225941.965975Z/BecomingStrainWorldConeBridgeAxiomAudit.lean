@@ -1,0 +1,10 @@
+import Becoming.StrainWorldConeBridge
+#print axioms Becoming.CausalConeDownstream.embedUnguided
+#print axioms Becoming.CausalConeDownstream.extractUnguided
+#print axioms Becoming.CausalConeDownstream.embedUnguided_roundTrip
+#print axioms Becoming.CausalConeDownstream.extractUnguided_roundTrip
+#print axioms Becoming.CausalConeDownstream.upstreamOfStrain
+#print axioms Becoming.CausalConeDownstream.strainWorld_upOrbit_eq_closedOrbit
+#print axioms Becoming.CausalConeDownstream.strainWorld_coneOrbit_eq_closedOrbit
+#print axioms Becoming.EndogenousDetectionRace.loopOrbit
+#print axioms Becoming.EndogenousDetectionRace.loopOrbit_strainWorld

@@ -1,5 +1,6 @@
 import Becoming.RegimeMargin
 import Becoming.BandRest
+import Becoming.Optimum
 import Becoming.ReadingSchedule
 
 /-!

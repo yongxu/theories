@@ -1,5 +1,6 @@
 import Becoming.RegimeMargin
 import Becoming.MultiScaleViability
+import Becoming.Laws
 import Becoming.CoreHelpers
 
 /-!
@@ -52,6 +53,94 @@ theorem indexedStep_ge_sub {ι : Type}
     x j - H j ≤ RegimeMargin.Coupled.Indexed.step RegimeMargin.Drawn.whole G H x j :=
   Nat.le_add_right _ _
 
+/-- Effective floor: `x_crit j` on in-scope sites, `0` elsewhere (`0` axioms). -/
+def effFloor {ι : Type} (inScope : ι → Bool) (x_crit : ι → Nat) (j : ι) : Nat :=
+  cond (inScope j) (x_crit j) 0
+
+theorem effFloor_of_true {ι : Type} {inScope : ι → Bool} {x_crit : ι → Nat} {j : ι}
+    (hj : inScope j = true) : effFloor inScope x_crit j = x_crit j :=
+  congrArg (fun b => cond b (x_crit j) 0) hj
+
+theorem effFloor_of_false {ι : Type} {inScope : ι → Bool} {x_crit : ι → Nat} {j : ι}
+    (hj : inScope j = false) : effFloor inScope x_crit j = 0 :=
+  congrArg (fun b => cond b (x_crit j) 0) hj
+
+theorem effFloor_le_of_margin {ι : Type} {inScope : ι → Bool} {x_crit extra x : ι → Nat}
+    (margin : ∀ j, inScope j = true → x_crit j + extra j ≤ x j) (j : ι) :
+    effFloor inScope x_crit j ≤ x j := by
+  cases hj : inScope j with
+  | false => exact Nat.le_trans (Nat.le_of_eq (effFloor_of_false hj)) (Nat.zero_le _)
+  | true =>
+    rw [effFloor_of_true hj]
+    exact Nat.le_trans (Nat.le_add_right _ _) (margin j hj)
+
+/-- **Scoped countdown-margin step (`0` axioms).** Draw bounds, warning margin, and lag margin are
+required only on in-scope sites, while post-countdown recovery is read on the full effective floor
+`effFloor inScope x_crit`. -/
+theorem scoped_substrate_margin_step {ι : Type}
+    {G : ι → (ι → Nat) → Nat}
+    (G_rises : ∀ j, RegimeMargin.Coupled.Indexed.Rises RegimeMargin.Drawn.whole (G j))
+    (inScope : ι → Bool)
+    {H preTotal H_safe x_crit warnLevel x : ι → Nat}
+    {curLag nextEta maxLag : Nat}
+    (H_le_pre : ∀ j, inScope j = true → H j ≤ preTotal j)
+    (nextEta_le_max : nextEta ≤ maxLag)
+    (post_viable : ∀ j, effFloor inScope x_crit j ≤
+      RegimeMargin.Coupled.Indexed.step RegimeMargin.Drawn.whole G H_safe
+        (effFloor inScope x_crit) j)
+    (warn_margin : ∀ j, inScope j = true → x_crit j + (maxLag + 1) * preTotal j ≤ warnLevel j)
+    (margin : ∀ j, inScope j = true → x_crit j + curLag * preTotal j ≤ x j)
+    (j : ι) (hj : inScope j = true)
+    (onWarn : x j < warnLevel j →
+      (curLag = 0 → nextEta = 0 ∧ ∀ k, H k ≤ H_safe k) ∧
+      (0 < curLag → nextEta + 1 ≤ curLag)) :
+    x_crit j + nextEta * preTotal j ≤
+      RegimeMargin.Coupled.Indexed.step RegimeMargin.Drawn.whole G H x j := by
+  cases Nat.lt_or_ge (x j) (warnLevel j) with
+  | inr aboveWarn =>
+    have lagMul : nextEta * preTotal j + preTotal j ≤ (maxLag + 1) * preTotal j := by
+      rw [add_mul_split maxLag 1 (preTotal j), Nat.one_mul]
+      exact Nat.add_le_add_right (Nat.mul_le_mul_right _ nextEta_le_max) _
+    have enough : x_crit j + nextEta * preTotal j + preTotal j ≤ x j :=
+      Nat.le_trans
+        (Nat.le_trans
+          (Nat.add_assoc (x_crit j) _ _ ▸ Nat.add_le_add_left lagMul (x_crit j))
+          (warn_margin j hj))
+        aboveWarn
+    exact Nat.le_trans (Naturals.le_sub_of_add_le (Nat.add_comm _ _ ▸ enough))
+      (Nat.le_trans (Naturals.sub_antitone (x j) (H_le_pre j hj))
+        (indexedStep_ge_sub G H x j))
+  | inl belowWarn =>
+    have hWarn := onWarn belowWarn
+    cases hCur : curLag with
+    | zero =>
+      obtain ⟨hNext0, H_le_safe⟩ := hWarn.1 hCur
+      have effAll : ∀ k, effFloor inScope x_crit k ≤ x k :=
+        effFloor_le_of_margin (extra := fun k => curLag * preTotal k) margin
+      have stepSafe : effFloor inScope x_crit j ≤
+          RegimeMargin.Coupled.Indexed.step RegimeMargin.Drawn.whole G H x j :=
+        Nat.le_trans (post_viable j)
+          (Nat.le_trans
+            (indexedStep_antitone_H G_rises H_le_safe (effFloor inScope x_crit) j)
+            (indexedStep_mono G_rises H effAll j))
+      rw [effFloor_of_true hj] at stepSafe
+      rw [hNext0, Nat.zero_mul, Nat.add_zero]
+      exact stepSafe
+    | succ pred =>
+      have nextDown : nextEta + 1 ≤ curLag := hWarn.2 (hCur ▸ Nat.succ_pos pred)
+      have mulDown : nextEta * preTotal j + preTotal j ≤ curLag * preTotal j := by
+        have expand : (nextEta + 1) * preTotal j = nextEta * preTotal j + preTotal j := by
+          rw [add_mul_split, Nat.one_mul]
+        rw [← expand]
+        exact Nat.mul_le_mul_right _ nextDown
+      have enough : x_crit j + nextEta * preTotal j + preTotal j ≤ x j :=
+        Nat.le_trans
+          (Nat.add_assoc (x_crit j) _ _ ▸ Nat.add_le_add_left mulDown (x_crit j))
+          (hCur ▸ margin j hj)
+      exact Nat.le_trans (Naturals.le_sub_of_add_le (Nat.add_comm _ _ ▸ enough))
+        (Nat.le_trans (Naturals.sub_antitone (x j) (H_le_pre j hj))
+          (indexedStep_ge_sub G H x j))
+
 theorem substrate_margin_step {ι : Type}
     {G : ι → (ι → Nat) → Nat}
     (G_rises : ∀ j, RegimeMargin.Coupled.Indexed.Rises RegimeMargin.Drawn.whole (G j))
@@ -68,53 +157,37 @@ theorem substrate_margin_step {ι : Type}
       (curLag = 0 → nextEta = 0 ∧ ∀ k, H k ≤ H_safe k) ∧
       (0 < curLag → nextEta + 1 ≤ curLag)) :
     x_crit j + nextEta * preTotal j ≤
-      RegimeMargin.Coupled.Indexed.step RegimeMargin.Drawn.whole G H x j := by
-  cases Nat.lt_or_ge (x j) (warnLevel j) with
-  | inr aboveWarn =>
-    have lagMul : nextEta * preTotal j + preTotal j ≤ (maxLag + 1) * preTotal j := by
-      rw [add_mul_split maxLag 1 (preTotal j), Nat.one_mul]
-      exact Nat.add_le_add_right (Nat.mul_le_mul_right _ nextEta_le_max) _
-    have enough : x_crit j + nextEta * preTotal j + preTotal j ≤ x j :=
-      Nat.le_trans
-        (Nat.le_trans
-          (Nat.add_assoc (x_crit j) _ _ ▸ Nat.add_le_add_left lagMul (x_crit j))
-          (warn_margin j))
-        aboveWarn
-    have subPre : x_crit j + nextEta * preTotal j ≤ x j - preTotal j :=
-      Naturals.le_sub_of_add_le (Nat.add_comm _ _ ▸ enough)
-    exact Nat.le_trans subPre
-      (Nat.le_trans (Naturals.sub_antitone (x j) (H_le_pre j))
-        (indexedStep_ge_sub G H x j))
-  | inl belowWarn =>
-    have hWarn := onWarn belowWarn
-    cases hCur : curLag with
-    | zero =>
-      obtain ⟨hNext0, H_le_safe⟩ := hWarn.1 hCur
-      have xCritLe : ∀ k, x_crit k ≤ x k := fun k =>
-        Nat.le_trans (Nat.le_add_right _ _) (margin k)
-      have stepSafe : x_crit j ≤
-          RegimeMargin.Coupled.Indexed.step RegimeMargin.Drawn.whole G H x j :=
-        Nat.le_trans (post_viable j)
-          (Nat.le_trans (indexedStep_antitone_H G_rises H_le_safe x_crit j)
-            (indexedStep_mono G_rises H xCritLe j))
-      rw [hNext0, Nat.zero_mul, Nat.add_zero]
-      exact stepSafe
-    | succ pred =>
-      have nextDown : nextEta + 1 ≤ curLag := hWarn.2 (hCur ▸ Nat.succ_pos pred)
-      have mulDown : nextEta * preTotal j + preTotal j ≤ curLag * preTotal j := by
-        have expand : nextEta * preTotal j + preTotal j = (nextEta + 1) * preTotal j := by
-          rw [add_mul_split, Nat.one_mul]
-        rw [expand]
-        exact Nat.mul_le_mul_right _ nextDown
-      have enough : x_crit j + nextEta * preTotal j + preTotal j ≤ x j :=
-        Nat.le_trans
-          (Nat.add_assoc (x_crit j) _ _ ▸ Nat.add_le_add_left mulDown (x_crit j))
-          (margin j)
-      have subPre : x_crit j + nextEta * preTotal j ≤ x j - preTotal j :=
-        Naturals.le_sub_of_add_le (Nat.add_comm _ _ ▸ enough)
-      exact Nat.le_trans subPre
-        (Nat.le_trans (Naturals.sub_antitone (x j) (H_le_pre j))
-          (indexedStep_ge_sub G H x j))
+      RegimeMargin.Coupled.Indexed.step RegimeMargin.Drawn.whole G H x j :=
+  scoped_substrate_margin_step G_rises (fun _ => true) (fun k _ => H_le_pre k) nextEta_le_max
+    post_viable (fun k _ => warn_margin k) (fun k _ => margin k) j rfl onWarn
+
+/-- **General countdown-margin closure certificate (`0` axioms).** Unifies closed-loop and
+boundary-hiding `Viability.Certificate` proofs across `OpenComposition` and `PolyComposition`. -/
+theorem closed_margin_certificate {σ Act ι : Type}
+    {P : Process σ Act} {G : ι → (ι → Nat) → Nat}
+    (G_rises : ∀ k, RegimeMargin.Coupled.Indexed.Rises RegimeMargin.Drawn.whole (G k))
+    {stock : σ → ι → Nat} {eta : σ → Nat} {Side Guard : σ → Prop}
+    {preTotal H_safe x_crit warnLevel : ι → Nat} {maxLag : Nat}
+    (post_viable : ∀ k, x_crit k ≤
+      RegimeMargin.Coupled.Indexed.step RegimeMargin.Drawn.whole G H_safe x_crit k)
+    (warn_margin : ∀ k, x_crit k + (maxLag + 1) * preTotal k ≤ warnLevel k)
+    (within : ∀ st, Side st → (∀ k, x_crit k ≤ stock st k) → Guard st)
+    (step_ok : ∀ st act st', P.step st act st' →
+      Side st → (∀ k, x_crit k + eta st * preTotal k ≤ stock st k) →
+      Side st' ∧ eta st' ≤ maxLag ∧
+      ∃ H : ι → Nat,
+        (∀ k, stock st' k = RegimeMargin.Coupled.Indexed.step RegimeMargin.Drawn.whole G H (stock st) k) ∧
+        (∀ k, H k ≤ preTotal k) ∧
+        (∀ k, stock st k < warnLevel k →
+          (eta st = 0 → eta st' = 0 ∧ ∀ j, H j ≤ H_safe j) ∧
+          (0 < eta st → eta st' + 1 ≤ eta st))) :
+    Viability.Certificate P Guard
+      (fun st => Side st ∧ ∀ k, x_crit k + eta st * preTotal k ≤ stock st k) :=
+  ⟨fun st ⟨hS, hM⟩ => within st hS (fun k => Nat.le_trans (Nat.le_add_right _ _) (hM k)),
+   fun st act st' hstep ⟨hS, hM⟩ =>
+     let ⟨hS', hEta, _, hEq, hPre, hWarn⟩ := step_ok st act st' hstep hS hM
+     ⟨hS', fun k =>
+       (hEq k).symm ▸ substrate_margin_step G_rises hPre hEta post_viable warn_margin hM k (hWarn k)⟩⟩
 
 /-! ## Part 1: Open Components, Port Split (`Int` / `Ext`), & Interface Contracts -/
 
@@ -528,51 +601,32 @@ def hideContract {S Obs ObsOuter Dist Int ExtKeep ExtHide : Type}
   K p := c.K p.1 ∧ ∀ k, x_crit_hide k + c.eta p.1 * c.preCapExt (Sum.inr k) ≤ p.2 k
   eta p := c.eta p.1
   init_in := ⟨c.init_in, hide_init_margin⟩
-  cert := Viability.certificate_disturbed_iff.mpr
-    ⟨fun p ⟨hK, _⟩ =>
+  cert := closed_margin_certificate G_hide_rises hide_post_viable hide_warn_margin
+    (fun p hK _ =>
       let w := c.cert.within p.1 hK
-      ⟨fun j => match j with
-         | .inl j₁ => w.1 j₁
-         | .inr k => w.2.1 (Sum.inr k),
-       fun k => w.2.1 (Sum.inl k),
-       w.2.2.1,
-       fun h0 =>
+      ⟨fun j => match j with | .inl j₁ => w.1 j₁ | .inr k => w.2.1 (Sum.inr k),
+       fun k => w.2.1 (Sum.inl k), w.2.2.1, fun h0 =>
          let q := w.2.2.2 h0
-         ⟨q.1,
-          fun j => match j with
-            | .inl j₁ => q.2.1 j₁
-            | .inr k => q.2.2 (Sum.inr k),
-          fun k => q.2.2 (Sum.inl k)⟩⟩,
-     fun p m adm ⟨hK, margin⟩ => by
-       obtain ⟨⟨o, al⟩, d⟩ := m
-       let obsC := wireObs o p.2
-       let alEff := al || C.emitAlarm p.1 obsC
-       let s' := C.next p.1 (obsC, alEff) d
-       have tolC : c.tol (obsC, alEff) d := tol_lifts o p.2 al alEff d adm
-       have hK' : c.K s' := c.cert.closed p.1 ((obsC, alEff), d) s' ⟨tolC, rfl⟩ hK
-       have wP := c.cert.within p.1 hK
-       refine ⟨hK', fun k => ?_⟩
-       refine substrate_margin_step G_hide_rises
-         (fun j => wP.2.1 (Sum.inr j))
-         (c.eta_bound s' hK') hide_post_viable hide_warn_margin margin k ?_
-       intro below
-       have warnC : c.warnObs obsC := wire_hide_warn o p.2 ⟨k, below⟩
-       have emitTrue : C.emitAlarm p.1 obsC = true := c.emits_on_warn p.1 obsC hK warnC
-       have alTrue : alEff = true := by
-         dsimp only [alEff]
-         rw [emitTrue]
-         exact CoreHelpers.bool_or_true_right al
-       have tolTrue : c.tol (obsC, true) d := alTrue ▸ tolC
-       refine ⟨fun h0 => ?_, fun pos => ?_⟩
-       · have hEta0' : c.eta s' = 0 := by
-           show c.eta (C.next p.1 (obsC, alEff) d) = 0
-           rw [alTrue]
-           exact c.eta_alarm_zero p.1 obsC d tolTrue hK h0
-         have hPost := wP.2.2.2 h0
-         exact ⟨hEta0', fun j => Nat.le_trans (hPost.2.2 (Sum.inr j)) (hide_post_budget j)⟩
-       · show c.eta (C.next p.1 (obsC, alEff) d) + 1 ≤ c.eta p.1
-         rw [alTrue]
-         exact c.eta_alarm_step p.1 obsC d tolTrue hK pos⟩
+         ⟨q.1, fun j => match j with | .inl j₁ => q.2.1 j₁ | .inr k => q.2.2 (Sum.inr k),
+          fun k => q.2.2 (Sum.inl k)⟩⟩)
+    (fun p ⟨⟨o, al⟩, d⟩ p' ⟨adm, heq⟩ hK _ => by
+      subst heq
+      let obsC := wireObs o p.2
+      let alEff := al || C.emitAlarm p.1 obsC
+      have tolC : c.tol (obsC, alEff) d := tol_lifts o p.2 al alEff d adm
+      have hK' : c.K (C.next p.1 (obsC, alEff) d) := c.cert.closed p.1 ((obsC, alEff), d) _ ⟨tolC, rfl⟩ hK
+      have wP := c.cert.within p.1 hK
+      refine ⟨hK', c.eta_bound _ hK', fun k => C.drawExt p.1 (Sum.inr k),
+        fun _ => rfl, fun k => wP.2.1 (Sum.inr k), fun k below => ?_⟩
+      have alTrue : alEff = true :=
+        (congrArg (al || ·) (c.emits_on_warn p.1 obsC hK (wire_hide_warn o p.2 ⟨k, below⟩))).trans
+          (CoreHelpers.bool_or_true_right al)
+      have tolTrue : c.tol (obsC, true) d := alTrue ▸ tolC
+      exact ⟨fun h0 => ⟨Eq.subst (motive := fun b => c.eta (C.next p.1 (obsC, b) d) = 0) alTrue.symm
+          (c.eta_alarm_zero p.1 obsC d tolTrue hK h0),
+        fun j => Nat.le_trans ((wP.2.2.2 h0).2.2 (Sum.inr j)) (hide_post_budget j)⟩,
+        fun pos => Eq.subst (motive := fun b => c.eta (C.next p.1 (obsC, b) d) + 1 ≤ c.eta p.1) alTrue.symm
+          (c.eta_alarm_step p.1 obsC d tolTrue hK pos)⟩)
   eta_bound p hp := c.eta_bound p.1 hp.1
   emits_on_warn p o hp w := c.emits_on_warn p.1 (wireObs o p.2) hp.1 (wire_outer_warn o p.2 w)
   eta_alarm_step p o d adm hp pos := by
@@ -940,30 +994,24 @@ theorem port_close_contract_with_viable {S Obs Signal Dist Int Ext Env : Type}
     portClosedInv c envCap x_crit (x₀, init) ∧
     Viability.Certificate
       (Viability.disturbed (portClosedStepWith C obs signalOf G envDraw) (portClosedAdm c jointAdm))
-      (portClosedGuard C c x_crit) (portClosedInv c envCap x_crit) := by
-  refine ⟨⟨c.init_in, init_margin⟩, Viability.certificate_disturbed_iff.mpr ⟨?_, ?_⟩⟩
-  · intro st ⟨hK, margin⟩
-    exact ⟨fun k => Nat.le_trans (Nat.le_add_right _ _) (margin k), c.cert.within st.2 hK⟩
-  · intro st m adm ⟨hK, margin⟩
-    obtain ⟨x, s⟩ := st
-    obtain ⟨env, dist⟩ := m
-    obtain ⟨envOk, tolOk⟩ := adm
-    let o := obs x
-    let sig := signalOf s o env
-    let H := fun k => C.drawExt s k + envDraw env k
-    let s' := C.next s (o, sig) dist
-    have wS := c.cert.within s hK
-    have hK' : c.K s' := c.cert.closed s ((o, sig), dist) s' ⟨tolOk (o, sig), rfl⟩ hK
-    have H_le_pre : ∀ k, H k ≤ c.preCapExt k + envCap k := fun k =>
-      Nat.add_le_add (wS.2.1 k) (env_within env envOk k)
-    refine ⟨hK', fun k => ?_⟩
-    refine substrate_margin_step G_rises H_le_pre (c.eta_bound s' hK') post_viable warn_margin margin k ?_
-    intro below
-    have sigAct : active sig := signal_fires s o env envOk hK (obs_detects x k below)
-    refine ⟨fun h0 => ?_, fun pos => ?_⟩
-    · exact ⟨c.eta_signal_zero s o sig dist sigAct (tolOk (o, sig)) hK h0, fun k' =>
-        Nat.le_trans (Nat.add_le_add ((wS.2.2.2 h0).2.2 k') (env_within env envOk k')) (post_allowance k')⟩
-    · exact c.eta_signal_step s o sig dist sigAct (tolOk (o, sig)) hK pos
+      (portClosedGuard C c x_crit) (portClosedInv c envCap x_crit) :=
+  ⟨⟨c.init_in, init_margin⟩,
+   closed_margin_certificate G_rises post_viable warn_margin
+     (fun st hK hStock => ⟨hStock, c.cert.within st.2 hK⟩)
+     (fun ⟨x, s⟩ ⟨env, dist⟩ st' ⟨⟨envOk, tolOk⟩, heq⟩ hK _ => by
+       subst heq
+       let o := obs x
+       let sig := signalOf s o env
+       have wS := c.cert.within s hK
+       have hK' := c.cert.closed s ((o, sig), dist) _ ⟨tolOk (o, sig), rfl⟩ hK
+       exact ⟨hK', c.eta_bound _ hK', fun k => C.drawExt s k + envDraw env k,
+         fun _ => rfl, fun k => Nat.add_le_add (wS.2.1 k) (env_within env envOk k),
+         fun k below =>
+           let sigAct := signal_fires s o env envOk hK (obs_detects x k below)
+           ⟨fun h0 => ⟨c.eta_signal_zero s o sig dist sigAct (tolOk (o, sig)) hK h0,
+             fun k' => Nat.le_trans (Nat.add_le_add ((wS.2.2.2 h0).2.2 k') (env_within env envOk k'))
+               (post_allowance k')⟩,
+            fun pos => c.eta_signal_step s o sig dist sigAct (tolOk (o, sig)) hK pos⟩⟩)⟩
 
 /-- Closed step parameterized by an arbitrary alarm rule `alarmOf : S → Obs → Env → Bool`
 (definitionally `portClosedStepWith C.toPortSystem obs alarmOf G envDraw st m`). -/

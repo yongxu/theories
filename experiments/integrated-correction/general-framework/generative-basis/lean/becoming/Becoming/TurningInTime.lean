@@ -3,6 +3,7 @@ import Becoming.GrammarRegularity
 import Becoming.OwnClass
 import Becoming.PoolFromCourse
 import Becoming.ReadOffInTime
+import Becoming.Optimum
 
 /-!
 # Turning in time: a line that ends where the net ends, or while the net goes on
@@ -342,14 +343,6 @@ variable {W : Type u}
 
 /-! ## 1. The pair and its net -/
 
-/-- One step: the way becomes `after w x` and the level `left w x`. -/
-def pair (after : W → Nat → W) (left : W → Nat → Nat) (s : W × Nat) : W × Nat :=
-  (after s.1 s.2, left s.1 s.2)
-
-/-- The step as it was: the way after a step is `alone` of the way at every level. -/
-def asItWas (alone : W → W) (left : W → Nat → Nat) : W × Nat → W × Nat :=
-  pair (fun w _ => alone w) left
-
 /-- The pair's step is `Mechanism.adaptive`'s, with the level in the place `adaptive` gives to what it
 calls the rule. -/
 theorem pair_adaptive (after : W → Nat → W) (left : W → Nat → Nat) :
@@ -486,12 +479,6 @@ theorem agrees_until_marked {marked : Nat → Prop} {alone : W → W} {after : W
       (congrArg (fun z => (z, left (Law.orbit (asItWas alone left) s n).1
           (Law.orbit (asItWas alone left) s n).2))
         (outside _ _ (before n (Nat.lt_succ_self n))))
-
-/-- The way of the course as it was after `n` steps is `alone` taken `n` times. -/
-theorem asItWas_way (alone : W → W) (left : W → Nat → Nat) (s : W × Nat) :
-    ∀ n, (Law.orbit (asItWas alone left) s n).1 = Law.orbit alone s.1 n
-  | 0 => rfl
-  | n + 1 => congrArg alone (asItWas_way alone left s n)
 
 /-- **With no marked level that meets the need, lines of `n` steps from one way at two levels reach
 one way**: `«同行之迭»`, the way's class going alike by `«至终有常局定后则同行»` from
@@ -637,14 +624,6 @@ theorem rises_from {use : W → Nat} {alone : W → W} {w : W} {n : Nat}
   | 0, _ => Nat.zero_le _
   | j + 1, le => Nat.succ_le_of_lt (Nat.lt_of_le_of_lt (rises_from rises j (Nat.le_of_succ_le le))
       (rises j (Nat.lt_of_succ_le le)))
-
-/-- **Where the step under no use keeps every level up to `hi` within `hi`, so does the step under
-any use.** With `RegimeMargin.Keeps giving 0 hi` (`keeps`), for every use `d` and every level `x` at
-most `hi` (`high`), `RegimeMargin.step giving d x` is at most `hi`: it is the step under no use from
-`x - d`, which is at most `x`. -/
-theorem kept_within {giving : Nat → Nat} {hi : Nat} (keeps : RegimeMargin.Keeps giving 0 hi)
-    (d : Nat) {x : Nat} (high : x ≤ hi) : RegimeMargin.step giving d x ≤ hi :=
-  keeps (x - d) (Nat.le_trans (Nat.sub_le x d) high)
 
 /-- Under `rising_takes_all`'s premises but `nothing`, the level of the course as it was at step `hi`
 is at most the use there: every level of that course is at most `hi` (`kept_within`, step by step),
@@ -881,32 +860,6 @@ private theorem kept_run {Kept : W → Prop} {after : W → Nat → W} {giving :
       (congrArg (fun H => RegimeMargin.step giving H
         (Law.orbit (pair after (fun w x => RegimeMargin.step giving (use w) x)) (w, x) n).2)
         (uses _ ih.1)).trans (congrArg (RegimeMargin.step giving H₂) ih.2)⟩
-
-/-- **A positive level that a step under a use of at least `H` does not lower is at or above
-`H + y`.** With nothing given from nothing (`nothing`), giving short of `H` below `y` (`short`), a use
-`U` at least `H` (`more`) and a level `c` above nothing (`pos`) that the step under `U` leaves no lower
-(`held`): `H + y ≤ c`. Below `H + y`, where `c` is below `U` the step takes all of it and nothing is
-given from nothing, so it leaves nothing, below `c`; otherwise what is left after the use is below
-`y`, giving there is short of `H`, so of `U`, and the step leaves less than `c`.
-`WayOfUnits.step_falls`, in a module that imports this one, states the same fact contraposed. -/
-theorem held_above {giving : Nat → Nat} {H y U c : Nat}
-    (nothing : RegimeMargin.FromNothing giving) (short : RegimeMargin.Short giving H y)
-    (more : H ≤ U) (pos : 0 < c) (held : c ≤ RegimeMargin.step giving U c) : H + y ≤ c :=
-  (Nat.lt_or_ge c (H + y)).elim
-    (fun below => absurd held (Nat.not_le_of_gt ((Nat.lt_or_ge c U).elim
-      (fun lt =>
-        have gone : c - U = 0 := sub_eq_zero_of_le (Nat.le_of_lt lt)
-        Nat.lt_of_le_of_lt (Nat.le_of_eq (show c - U + giving (c - U) = 0 by
-          rw [gone]
-          exact (Nat.zero_add (giving 0)).trans nothing)) pos)
-      (fun ge =>
-        have leftBelow : c - U < y := (Nat.lt_or_ge (c - U) y).elim id fun atLeast =>
-          absurd (Nat.le_trans (Nat.add_le_add more atLeast) (Nat.le_of_eq (add_sub_of_le ge)))
-            (Nat.not_le_of_gt below)
-        have less : giving (c - U) < U := Nat.lt_of_lt_of_le (short (c - U) leftBelow) more
-        Nat.lt_of_lt_of_le (Nat.add_lt_add_left less (c - U))
-          (Nat.le_of_eq (Naturals.sub_add_cancel ge))))))
-    id
 
 /-- One step of the pair keeps one of two things true of a configuration: its way of the kept kind
 and its level from `H₂ + y₂` up to `hi`, or its level from `c` up to `hi`. With the kept kind's use

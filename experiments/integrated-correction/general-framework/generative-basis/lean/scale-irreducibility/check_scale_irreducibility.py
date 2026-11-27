@@ -60,9 +60,10 @@ PACKAGE_MODULES = (
     "ScaleIrreducibility.ContinuousMargin",
     "ScaleIrreducibility.OperatorBoundary",
     "ScaleIrreducibility.PeriodicTable",
+    "ScaleIrreducibility.LearnedInterface",
     "ScaleIrreducibility",
 )
-CORE_ONLY_MODULES = frozenset({"ScaleIrreducibility.Core"})
+CORE_ONLY_MODULES = frozenset({"ScaleIrreducibility.Core", "ScaleIrreducibility.LearnedInterface"})
 TARGET_MODULE = "ScaleIrreducibility"
 BRIDGE_MODULE = "ScaleIrreducibility"
 RECEIPT_FILE = PACKAGE_DIR / "scale-irreducibility-verification.json"
@@ -176,6 +177,7 @@ def build_module_index() -> dict[str, list[Path]]:
         LEAN_ROOT / "universal-kernel",
         LEAN_ROOT / "quantum-operator-layer",
         LEAN_ROOT / "generative-viability",
+        (LEAN_ROOT.parent.parent.parent.parent / "shared-encounter" / "lean").resolve(),
         PACKAGE_DIR,
     )
     for pkg_root in package_roots:
@@ -438,7 +440,7 @@ def collect_inherited_receipts(order: list[str], paths: dict[str, Path]) -> list
         manifest = json.loads(MANIFEST_FILE.read_text(encoding="utf-8"))
         by_source = {entry["source"]: entry["receipt"] for entry in manifest.get("modules", [])}
         for mod in order:
-            rel = str(paths[mod].relative_to(LEAN_ROOT))
+            rel = os.path.relpath(paths[mod], LEAN_ROOT)
             if rel in by_source and (LEAN_ROOT / by_source[rel]).is_file():
                 found.add(by_source[rel])
     for mod in order:
@@ -489,8 +491,9 @@ def run_verification(with_tampers: bool = False) -> dict:
                 out_olean = build_dir / (mod_name.replace(".", "/") + ".olean")
                 out_olean.parent.mkdir(parents=True, exist_ok=True)
                 is_pkg = mod_name.startswith("ScaleIrreducibility")
-                run_cwd = PACKAGE_DIR if is_pkg else LEAN_ROOT
-                src_arg = (mod_name.replace(".", "/") + ".lean") if is_pkg else str(src_path)
+                mod_root = src_path.parents[len(mod_name.split(".")) - 1]
+                run_cwd = PACKAGE_DIR if is_pkg else mod_root
+                src_arg = (mod_name.replace(".", "/") + ".lean") if is_pkg else str(src_path.relative_to(mod_root))
                 t0 = time.monotonic()
                 proc = subprocess.run(
                     [*command, "-o", str(out_olean), src_arg],
@@ -609,7 +612,7 @@ def run_verification(with_tampers: bool = False) -> dict:
         "bridge_module": BRIDGE_MODULE,
         "package_modules": list(PACKAGE_MODULES),
         "compile_order": order,
-        "source_paths": {name: str(paths[name].relative_to(LEAN_ROOT)) for name in order},
+        "source_paths": {name: os.path.relpath(paths[name], LEAN_ROOT) for name in order},
         "source_sha256": pre_sha,
         "checker_sha256": sha256_file(checker_path),
         "tamper_script_sha256": sha256_file(TAMPER_SCRIPT) if TAMPER_SCRIPT.is_file() else None,

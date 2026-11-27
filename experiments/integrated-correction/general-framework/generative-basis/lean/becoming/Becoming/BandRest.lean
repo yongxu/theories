@@ -1,6 +1,6 @@
 import Becoming.Lasting
 import Becoming.LastChange
-import Becoming.Optimum
+import Becoming.CoreHelpers
 
 /-!
 # Rest on a band: a step that keeps the order there brings every run to rest
@@ -70,8 +70,8 @@ theorem rests_on_band (mono : ∀ a b, a ≤ b → b ≤ hi → g a ≤ g b) (ke
         | zero => exact Nat.le_refl x
         | succ n ih => exact Nat.le_trans (down n) ih
       have ⟨N, le, still⟩ := LastChange.still_within (q := fun v => x - v) (B := x) x x
-        (Nat.le_add_right x _) (fun n => ⟨Optimum.sub_le_sub_left_of_le (down n) x, fun apart =>
-          Requirement.Formation.sub_lt_sub_of_lt (Nat.lt_of_le_of_ne (down n) apart) (below n)⟩)
+        (Nat.le_add_right x _) (fun n => ⟨Naturals.sub_antitone x (down n), fun apart =>
+          CoreHelpers.sub_lt_sub_of_lt (Nat.lt_of_le_of_ne (down n) apart) (below n)⟩)
         (fun n => Nat.sub_le x _)
       ⟨N, Nat.le_trans le high, still⟩)
 

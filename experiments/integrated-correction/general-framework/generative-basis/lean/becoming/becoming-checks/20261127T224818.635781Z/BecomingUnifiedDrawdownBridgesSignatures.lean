@@ -1,0 +1,14 @@
+import Becoming.UnifiedDrawdownBridges
+#check @Becoming.Flow.held_excess_ends_within
+#check @Becoming.UnifiedDrawdown.mem_eraseOne_of_ne
+#check @Becoming.UnifiedDrawdown.total_eraseOne
+#check @Becoming.UnifiedDrawdown.total_map_le
+#check @Becoming.UnifiedDrawdown.total_only_eq
+#check @Becoming.UnifiedDrawdown.lookupBy_eq_of_mem
+#check @Becoming.UnifiedDrawdown.holdersOf_true_iff
+#check @Becoming.UnifiedDrawdown.holdersOf_mem
+#check @Becoming.UnifiedDrawdown.sumDraws_eq_total
+#check @Becoming.UnifiedDrawdown.parametric_local_accounts_depletion
+#check @Becoming.UnifiedDrawdown.heldPair_as_parametric_instance
+#check @Becoming.UnifiedDrawdown.pooled_restraint_restores_viability
+#check @Becoming.UnifiedDrawdown.restraint_adapter_restores_viability

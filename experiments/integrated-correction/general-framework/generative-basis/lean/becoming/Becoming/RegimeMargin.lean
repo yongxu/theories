@@ -1,7 +1,4 @@
 import Becoming.Recurrence
-import Becoming.Lasting
-import Becoming.LastChange
-import Becoming.Optimum
 import Becoming.BandRest
 
 /-!
@@ -1214,8 +1211,8 @@ theorem rests_falling {A : Nat → Nat → Nat} {H : Nat} {p : Nat × Nat} (rise
     | succ n ih => exact ⟨Nat.le_trans (down n).1 ih.1, Nat.le_trans (down n).2 ih.2⟩
   exact LastChange.still_within (q := fun v : Nat × Nat => p.1 + p.2 - (v.1 + v.2)) (B := p.1 + p.2)
     (p.1 + p.2) p (Nat.le_add_right _ _)
-    (fun n => ⟨Optimum.sub_le_sub_left_of_le (Nat.add_le_add (down n).1 (down n).2) _,
-      fun apart => Requirement.Formation.sub_lt_sub_of_lt
+    (fun n => ⟨Naturals.sub_antitone _ (Nat.add_le_add (down n).1 (down n).2),
+      fun apart => CoreHelpers.sub_lt_sub_of_lt
         (sum_lt_of_below (down n) fun same => apart same.symm)
         (Nat.add_le_add (to_start n).1 (to_start n).2)⟩)
     (fun n => Nat.sub_le _ _)
@@ -1262,7 +1259,7 @@ theorem unordered_falls {H x r a : Nat} (le : r ≤ x) (notUp : ¬ (x ≤ x - H 
           Nat.le_trans (Nat.add_le_add_left (Nat.le_of_lt short) _) (Nat.le_of_eq back)
         have rose : r < a := (Nat.lt_or_ge r a).elim id fun ge => absurd ⟨lowered, ge⟩ notDown
         have closer : H - a < H - r :=
-          Requirement.Formation.sub_lt_sub_of_lt rose (Nat.le_of_lt short)
+          CoreHelpers.sub_lt_sub_of_lt rose (Nat.le_of_lt short)
         exact if up : H ≤ x - H + a then by
           rw [if_pos up, sub_eq_zero_of_le (Nat.le_of_lt short),
             sub_eq_zero_of_le (Nat.le_of_lt (Nat.lt_trans rose short)), Nat.zero_add, Nat.zero_add]
@@ -2898,7 +2895,7 @@ theorem zero_from_window {f : Nat → Nat} {i p L : Nat} (period : ∀ t, i ≤ 
         have back : L + (m - p) + p = L + m :=
           (Nat.add_assoc L (m - p) p).trans (congrArg (L + ·) (Naturals.sub_add_cancel pm))
         have fewer : m - p ≤ fuel :=
-          Nat.le_trans (Optimum.sub_le_sub_left_of_le pos m) (Nat.sub_le_sub_right le 1)
+          Nat.le_trans (Naturals.sub_antitone m pos) (Nat.sub_le_sub_right le 1)
         (congrArg f back).symm.trans
           ((period (L + (m - p)) (Nat.le_trans start (Nat.le_add_right L _))).symm.trans
             (zero_from_window period pos start short window fuel (m - p) fewer)))
@@ -3683,4 +3680,46 @@ end Coupled
 
 end RegimeMargin
 
+end Becoming
+
+/-! ## Step bounds under arbitrary draws (moved from `Becoming.TurningInTime`) -/
+
+namespace Becoming
+namespace TurningInTime
+
+/-- **Where the step under no use keeps every level up to `hi` within `hi`, so does the step under
+any use.** With `RegimeMargin.Keeps giving 0 hi` (`keeps`), for every use `d` and every level `x` at
+most `hi` (`high`), `RegimeMargin.step giving d x` is at most `hi`: it is the step under no use from
+`x - d`, which is at most `x`. -/
+theorem kept_within {giving : Nat → Nat} {hi : Nat} (keeps : RegimeMargin.Keeps giving 0 hi)
+    (d : Nat) {x : Nat} (high : x ≤ hi) : RegimeMargin.step giving d x ≤ hi :=
+  keeps (x - d) (Nat.le_trans (Nat.sub_le x d) high)
+
+/-- **A positive level that a step under a use of at least `H` does not lower is at or above
+`H + y`.** With nothing given from nothing (`nothing`), giving short of `H` below `y` (`short`), a use
+`U` at least `H` (`more`) and a level `c` above nothing (`pos`) that the step under `U` leaves no lower
+(`held`): `H + y ≤ c`. Below `H + y`, where `c` is below `U` the step takes all of it and nothing is
+given from nothing, so it leaves nothing, below `c`; otherwise what is left after the use is below
+`y`, giving there is short of `H`, so of `U`, and the step leaves less than `c`.
+`WayOfUnits.step_falls`, in a module that imports this one, states the same fact contraposed. -/
+theorem held_above {giving : Nat → Nat} {H y U c : Nat}
+    (nothing : RegimeMargin.FromNothing giving) (short : RegimeMargin.Short giving H y)
+    (more : H ≤ U) (pos : 0 < c) (held : c ≤ RegimeMargin.step giving U c) : H + y ≤ c :=
+  (Nat.lt_or_ge c (H + y)).elim
+    (fun below => absurd held (Nat.not_le_of_gt ((Nat.lt_or_ge c U).elim
+      (fun lt =>
+        have gone : c - U = 0 := sub_eq_zero_of_le (Nat.le_of_lt lt)
+        Nat.lt_of_le_of_lt (Nat.le_of_eq (show c - U + giving (c - U) = 0 by
+          rw [gone]
+          exact (Nat.zero_add (giving 0)).trans nothing)) pos)
+      (fun ge =>
+        have leftBelow : c - U < y := (Nat.lt_or_ge (c - U) y).elim id fun atLeast =>
+          absurd (Nat.le_trans (Nat.add_le_add more atLeast) (Nat.le_of_eq (add_sub_of_le ge)))
+            (Nat.not_le_of_gt below)
+        have less : giving (c - U) < U := Nat.lt_of_lt_of_le (short (c - U) leftBelow) more
+        Nat.lt_of_lt_of_le (Nat.add_lt_add_left less (c - U))
+          (Nat.le_of_eq (Naturals.sub_add_cancel ge))))))
+    id
+
+end TurningInTime
 end Becoming

@@ -3,12 +3,15 @@
 
 AI-written (Stage 2B, 27 November 2026) on branch `feat/generative-viability-core-20261127`.
 
-Compiles and audits all four modules of `GenerativeViability`:
+Compiles and audits all eight modules of `GenerativeViability`:
 - `GenerativeViability.Core` (`L1`: `Init` + frozen `Becoming.*`, zero Mathlib imports, strictly 0 axioms)
+- `GenerativeViability.CognitiveFlow` (`L1`: `Init` + `Becoming.*` + `Core`, zero Mathlib imports, strictly 0 axioms)
 - `GenerativeViability.ContinuousFEPBridge` (`L2`: Mathlib + `ObservationalFidelity` +
   `FreeEnergyReals` + `ExpectedFreeEnergyReals`, axioms within `{propext, Classical.choice, Quot.sound}`)
 - `GenerativeViability.DynamicSubalgebraBoundary` (`L3`: Mathlib + `QuantumOperatorLayer.*`,
   axioms within `{propext, Classical.choice, Quot.sound}`)
+- `GenerativeViability.CognitiveBridges` (`L2`/`L3`: Mathlib + `UniversalKernel.Base` +
+  `ContinuousFEPBridge` + `DynamicSubalgebraBoundary`, axioms within `{propext, Classical.choice, Quot.sound}`)
 - `GenerativeViability` (root re-export)
 
 Strictly `-O`-safe (zero `assert` statements; all checks use runtime `require(...)`).
@@ -44,16 +47,20 @@ import check_becoming as core  # noqa: E402
 TARGET = "GenerativeViability"
 CORE_MODULE = "GenerativeViability.Core"
 COGNITIVE_CORE_MODULE = "GenerativeViability.CognitiveFlow"
+LOVE_FIELD_CORE_MODULE = "GenerativeViability.LoveField"
 L2_MODULE = "GenerativeViability.ContinuousFEPBridge"
 L3_MODULE = "GenerativeViability.DynamicSubalgebraBoundary"
 COGNITIVE_BRIDGE_MODULE = "GenerativeViability.CognitiveBridges"
-L1_ZERO_AXIOM_MODULES = {CORE_MODULE, COGNITIVE_CORE_MODULE}
+LOVE_FIELD_BRIDGE_MODULE = "GenerativeViability.LoveFieldBridges"
+L1_ZERO_AXIOM_MODULES = {CORE_MODULE, COGNITIVE_CORE_MODULE, LOVE_FIELD_CORE_MODULE}
 PACKAGE_MODULES = [
     CORE_MODULE,
     COGNITIVE_CORE_MODULE,
+    LOVE_FIELD_CORE_MODULE,
     L2_MODULE,
     L3_MODULE,
     COGNITIVE_BRIDGE_MODULE,
+    LOVE_FIELD_BRIDGE_MODULE,
     TARGET,
 ]
 QUANTUM_MODULES = [
@@ -65,6 +72,13 @@ QUANTUM_MODULES = [
     "QuantumOperatorLayer.QuantumCommutativeBridge",
     "QuantumOperatorLayer.EvaluativeFirewallBridge",
     "QuantumOperatorLayer",
+]
+UNIVERSAL_MODULES = [
+    "UniversalKernel.Base",
+    "UniversalKernel.UniversalLaws",
+    "UniversalKernel.PeriodicTable",
+    "UniversalKernel.Instances",
+    "UniversalKernel",
 ]
 
 RECEIPT = HERE / "generative-viability-verification.json"
@@ -90,21 +104,26 @@ FORBIDDEN_UNBUILT_MATHLIB = (
 )
 
 SCOPE = (
-    "On GenerativeViability (GenerativeViability.Core, GenerativeViability.ContinuousFEPBridge, "
-    "GenerativeViability.DynamicSubalgebraBoundary, and root GenerativeViability) under Lean v4.30.0-rc2: "
-    "(1) L1 Core (0 axioms, Init + Becoming.* only): closed-loop variational cone "
+    "On GenerativeViability (GenerativeViability.Core, GenerativeViability.CognitiveFlow, "
+    "GenerativeViability.ContinuousFEPBridge, GenerativeViability.DynamicSubalgebraBoundary, "
+    "GenerativeViability.CognitiveBridges, and root GenerativeViability) under Lean v4.30.0-rc2: "
+    "(1) L1 Core & CognitiveFlow (0 axioms, Init + Becoming.* only): closed-loop variational cone "
     "floor + V_O(b) + ifaceDraw(O) <= reserve, inductive safety -> Viability.Certificate & Kernel, "
-    "receipt-driven online refinement R, boundary sweet-spot sandwich & partition optimality, "
+    "universal tension-triggered splitBy concept birth, boundary sweet-spot sandwich & partition optimality, "
     "witness pooling, OpenComponent composition, SharedPoolProcess gates, Rule 9 bridges, "
-    "and non-hollow not_entails firewall with C1-C3 countermodels; "
-    "(2) L2 ContinuousFEPBridge (<= standard axioms): viable_kernel_via_slack_refinement & concrete "
-    "Fin 3 macro-refinement kernel contraction, dual-branch l2Burden minimax at tau=0 and "
-    "FreeEnergyReals KL-evidence equivalence at tau=1, ExpectedFreeEnergyReals compatibility, and "
-    "two-tier C4(a)/C4(b) separation (two_world_exteroceptive_wall & phase_coupled_fixed_partition_wall); "
-    "(3) L3 DynamicSubalgebraBoundary (<= standard axioms): operational POVM subalgebraHeadroom V_A^wc, "
-    "operational_subalgebra_widening_lowers_burden on (|+>, |->), commutative reduction to L1 "
-    "singleton-fiber headroom on sector-pure diagonal states diagPure, and state-independent "
-    "compatible-set Luders disturbance maxDisturbDraw in ifaceDraw_L3."
+    "coupled inhibitory hold x HeldForReading + V_O avoidance, bidirectional res <-> s attentional-material "
+    "coupling, parametric OrderedEcologySpec/OrderedFlowSpec over OrderedScale, PacedStock/SeamLoop "
+    "ThreePhasePlant specialization, Diagonal covering-stock reserve growth, Wave 2-5 cognitive flow & "
+    "skill-compilation/coregulation/imagination/option laws, and non-hollow not_entails firewall; "
+    "(2) L2 ContinuousFEPBridge & CognitiveBridges (<= standard axioms): viable_kernel_via_slack_refinement, "
+    "Fin 3 macro-refinement kernel contraction, dual-branch l2Burden minimax and FreeEnergyReals KL-evidence "
+    "equivalence, ExpectedFreeEnergyReals compatibility, parametric l2EcologySpec/l2FlowSpec over "
+    "realOrderedScale, Bernoulli Fin T_pre -> Bool CF2 precision-agility tradeoff over R, and Wave 3-5 "
+    "plasticity/network-diameter/imagination-horizon sandwiches; "
+    "(3) L3 DynamicSubalgebraBoundary & CognitiveBridges (<= standard axioms): operational POVM "
+    "subalgebraHeadroom V_A^wc, operational_subalgebra_widening_lowers_burden on (|+>, |->), commutative "
+    "reduction to L1 singleton-fiber headroom, l3FlowSpec commuting widening vs. non-commuting Pauli break "
+    "via maxDisturbDraw, and unified material_cognitive_metacognitive_periodic_table."
 )
 
 
@@ -402,12 +421,17 @@ def resolve_lean_binary() -> Path:
 
 
 def module_index() -> dict[str, list[Path]]:
-    """Combine `lean/` module index with `QuantumOperatorLayer` and `GenerativeViability` modules."""
+    """Combine `lean/` module index with `QuantumOperatorLayer`, `UniversalKernel`, and `GenerativeViability` modules."""
     index = core.module_index()
     qol_root = LEAN_ROOT / "quantum-operator-layer"
     for mod in QUANTUM_MODULES:
         path = qol_root / (mod.replace(".", "/") + ".lean")
         require(path.is_file(), ("Missing QuantumOperatorLayer module file", str(path)))
+        index[mod] = [path]
+    uk_root = LEAN_ROOT / "universal-kernel"
+    for mod in UNIVERSAL_MODULES:
+        path = uk_root / (mod.replace(".", "/") + ".lean")
+        require(path.is_file(), ("Missing UniversalKernel module file", str(path)))
         index[mod] = [path]
     for mod in PACKAGE_MODULES:
         path = HERE / (mod.replace(".", "/") + ".lean")
@@ -741,9 +765,11 @@ def main(argv: list[str] | None = None) -> None:
         layer_map = {
             CORE_MODULE: "layer1-core",
             COGNITIVE_CORE_MODULE: "layer1-cognitive-flow",
+            LOVE_FIELD_CORE_MODULE: "layer1-love-field",
             L2_MODULE: "layer2-fep-bridge",
             L3_MODULE: "layer3-subalgebra-boundary",
             COGNITIVE_BRIDGE_MODULE: "layer2-3-cognitive-bridges",
+            LOVE_FIELD_BRIDGE_MODULE: "layer2-3-love-field-bridges",
             TARGET: "root-reexport",
         }
         env_audit_out = outputs["env_audit"]

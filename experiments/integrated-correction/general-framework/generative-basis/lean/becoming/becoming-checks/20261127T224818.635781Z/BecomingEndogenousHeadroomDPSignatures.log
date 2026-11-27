@@ -1,0 +1,172 @@
+Becoming.EndogenousHeadroomDP.extLe_refl : ∀ (x : Becoming.EndogenousHeadroomDP.ExtNat),
+  Becoming.EndogenousHeadroomDP.ExtLe x x
+@Becoming.EndogenousHeadroomDP.extLe_trans : ∀ {x y z : Becoming.EndogenousHeadroomDP.ExtNat},
+  Becoming.EndogenousHeadroomDP.ExtLe x y →
+    Becoming.EndogenousHeadroomDP.ExtLe y z → Becoming.EndogenousHeadroomDP.ExtLe x z
+Becoming.EndogenousHeadroomDP.extLe_total : ∀ (x y : Becoming.EndogenousHeadroomDP.ExtNat),
+  Becoming.EndogenousHeadroomDP.ExtLe x y ∨ Becoming.EndogenousHeadroomDP.ExtLe y x
+Becoming.EndogenousHeadroomDP.extLe_fin_iff : ∀ (a b : Nat),
+  Becoming.EndogenousHeadroomDP.ExtLe (Becoming.EndogenousHeadroomDP.ExtNat.fin a)
+      (Becoming.EndogenousHeadroomDP.ExtNat.fin b) ↔
+    a ≤ b
+Becoming.EndogenousHeadroomDP.le_extMax_left : ∀ (a b : Becoming.EndogenousHeadroomDP.ExtNat),
+  Becoming.EndogenousHeadroomDP.ExtLe a (Becoming.EndogenousHeadroomDP.extMax a b)
+Becoming.EndogenousHeadroomDP.le_extMax_right : ∀ (a b : Becoming.EndogenousHeadroomDP.ExtNat),
+  Becoming.EndogenousHeadroomDP.ExtLe b (Becoming.EndogenousHeadroomDP.extMax a b)
+@Becoming.EndogenousHeadroomDP.extMax_le : ∀ {a b c : Becoming.EndogenousHeadroomDP.ExtNat},
+  Becoming.EndogenousHeadroomDP.ExtLe a c →
+    Becoming.EndogenousHeadroomDP.ExtLe b c →
+      Becoming.EndogenousHeadroomDP.ExtLe (Becoming.EndogenousHeadroomDP.extMax a b) c
+Becoming.EndogenousHeadroomDP.extMin_le_left : ∀ (a b : Becoming.EndogenousHeadroomDP.ExtNat),
+  Becoming.EndogenousHeadroomDP.ExtLe (Becoming.EndogenousHeadroomDP.extMin a b) a
+Becoming.EndogenousHeadroomDP.extMin_le_right : ∀ (a b : Becoming.EndogenousHeadroomDP.ExtNat),
+  Becoming.EndogenousHeadroomDP.ExtLe (Becoming.EndogenousHeadroomDP.extMin a b) b
+@Becoming.EndogenousHeadroomDP.extMin_le_iff : ∀ {a b c : Becoming.EndogenousHeadroomDP.ExtNat},
+  Becoming.EndogenousHeadroomDP.ExtLe (Becoming.EndogenousHeadroomDP.extMin a b) c ↔
+    Becoming.EndogenousHeadroomDP.ExtLe a c ∨ Becoming.EndogenousHeadroomDP.ExtLe b c
+@Becoming.EndogenousHeadroomDP.foldExtMax_le_of_all : ∀ {α : Type} {f : α → Becoming.EndogenousHeadroomDP.ExtNat}
+  {c : Becoming.EndogenousHeadroomDP.ExtNat},
+  Becoming.EndogenousHeadroomDP.ExtLe (Becoming.EndogenousHeadroomDP.ExtNat.fin 0) c →
+    ∀ {xs : List α},
+      (∀ (x : α), x ∈ xs → Becoming.EndogenousHeadroomDP.ExtLe (f x) c) →
+        Becoming.EndogenousHeadroomDP.ExtLe (Becoming.EndogenousHeadroomDP.foldExtMax xs f) c
+@Becoming.EndogenousHeadroomDP.le_foldExtMax_of_mem : ∀ {α : Type} {f : α → Becoming.EndogenousHeadroomDP.ExtNat}
+  {xs : List α} {x : α},
+  x ∈ xs → Becoming.EndogenousHeadroomDP.ExtLe (f x) (Becoming.EndogenousHeadroomDP.foldExtMax xs f)
+@Becoming.EndogenousHeadroomDP.fin_zero_le_foldExtMax : ∀ {α : Type} (xs : List α)
+  (f : α → Becoming.EndogenousHeadroomDP.ExtNat),
+  Becoming.EndogenousHeadroomDP.ExtLe (Becoming.EndogenousHeadroomDP.ExtNat.fin 0)
+    (Becoming.EndogenousHeadroomDP.foldExtMax xs f)
+@Becoming.EndogenousHeadroomDP.foldExtMin_le_of_mem : ∀ {α : Type} {f : α → Becoming.EndogenousHeadroomDP.ExtNat}
+  {xs : List α} {x : α},
+  x ∈ xs → Becoming.EndogenousHeadroomDP.ExtLe (Becoming.EndogenousHeadroomDP.foldExtMin xs f) (f x)
+@Becoming.EndogenousHeadroomDP.pickMin_mem : ∀ {α : Type} (f : α → Becoming.EndogenousHeadroomDP.ExtNat) (fallback : α)
+  {xs : List α}, xs ≠ [] → Becoming.EndogenousHeadroomDP.pickMin f fallback xs ∈ xs
+@Becoming.EndogenousHeadroomDP.pickMin_le : ∀ {α : Type} (f : α → Becoming.EndogenousHeadroomDP.ExtNat) (fallback : α)
+  {xs : List α},
+  xs ≠ [] →
+    Becoming.EndogenousHeadroomDP.ExtLe (f (Becoming.EndogenousHeadroomDP.pickMin f fallback xs))
+      (Becoming.EndogenousHeadroomDP.foldExtMin xs f)
+@Becoming.EndogenousHeadroomDP.V_le_V0 : ∀ {Q Act Obs Rem : Type} (acts : List Act) (obsList : List Obs)
+  (remedies : List Rem) (qs : List Q) (b_r : Rem → Q → Becoming.EndogenousHeadroomDP.ExtNat)
+  (trans : List (Becoming.EndogenousHeadroomDP.TransEntry Q Act Obs)) (eqQ : Q → Q → Bool) (eqA : Act → Act → Bool)
+  (eqO : Obs → Obs → Bool) (k : Nat) (d : Q → Option Nat),
+  Becoming.EndogenousHeadroomDP.ExtLe
+    (Becoming.EndogenousHeadroomDP.V acts obsList remedies qs b_r trans eqQ eqA eqO k d)
+    (Becoming.EndogenousHeadroomDP.V0 remedies qs b_r d)
+@Becoming.EndogenousHeadroomDP.V_le_stratDraw : ∀ {Q Act Obs Rem : Type} (acts : List Act) (obsList : List Obs)
+  (remedies : List Rem) (qs : List Q) (b_r : Rem → Q → Becoming.EndogenousHeadroomDP.ExtNat)
+  (trans : List (Becoming.EndogenousHeadroomDP.TransEntry Q Act Obs)) (eqQ : Q → Q → Bool) (eqA : Act → Act → Bool)
+  (eqO : Obs → Obs → Bool) {k : Nat} (σ : Becoming.EndogenousHeadroomDP.Strategy Act Obs Rem k) (d : Q → Option Nat),
+  Becoming.EndogenousHeadroomDP.StrategyValid acts remedies σ →
+    Becoming.EndogenousHeadroomDP.ExtLe
+      (Becoming.EndogenousHeadroomDP.V acts obsList remedies qs b_r trans eqQ eqA eqO k d)
+      (Becoming.EndogenousHeadroomDP.stratDraw obsList qs b_r trans eqQ eqA eqO σ d)
+@Becoming.EndogenousHeadroomDP.synthStrategy_valid : ∀ {Q Act Obs Rem : Type} (acts : List Act) (obsList : List Obs)
+  (remedies : List Rem) (qs : List Q) (b_r : Rem → Q → Becoming.EndogenousHeadroomDP.ExtNat)
+  (trans : List (Becoming.EndogenousHeadroomDP.TransEntry Q Act Obs)) (eqQ : Q → Q → Bool) (eqA : Act → Act → Bool)
+  (eqO : Obs → Obs → Bool) (a₀ : Act) (r₀ : Rem),
+  acts ≠ [] →
+    remedies ≠ [] →
+      ∀ (k : Nat) (d : Q → Option Nat),
+        Becoming.EndogenousHeadroomDP.StrategyValid acts remedies
+          (Becoming.EndogenousHeadroomDP.synthStrategy acts obsList remedies qs b_r trans eqQ eqA eqO a₀ r₀ k d)
+@Becoming.EndogenousHeadroomDP.synthStrategy_draw_le : ∀ {Q Act Obs Rem : Type} (acts : List Act) (obsList : List Obs)
+  (remedies : List Rem) (qs : List Q) (b_r : Rem → Q → Becoming.EndogenousHeadroomDP.ExtNat)
+  (trans : List (Becoming.EndogenousHeadroomDP.TransEntry Q Act Obs)) (eqQ : Q → Q → Bool) (eqA : Act → Act → Bool)
+  (eqO : Obs → Obs → Bool) (a₀ : Act) (r₀ : Rem),
+  acts ≠ [] →
+    remedies ≠ [] →
+      ∀ (k : Nat) (d : Q → Option Nat),
+        Becoming.EndogenousHeadroomDP.ExtLe
+          (Becoming.EndogenousHeadroomDP.stratDraw obsList qs b_r trans eqQ eqA eqO
+            (Becoming.EndogenousHeadroomDP.synthStrategy acts obsList remedies qs b_r trans eqQ eqA eqO a₀ r₀ k d) d)
+          (Becoming.EndogenousHeadroomDP.V acts obsList remedies qs b_r trans eqQ eqA eqO k d)
+@Becoming.EndogenousHeadroomDP.minHeadroom_le_iff_exists_strategy : ∀ {Q Act Obs Rem : Type} (acts : List Act)
+  (obsList : List Obs) (remedies : List Rem) (qs : List Q) (b_r : Rem → Q → Becoming.EndogenousHeadroomDP.ExtNat)
+  (trans : List (Becoming.EndogenousHeadroomDP.TransEntry Q Act Obs)) (eqQ : Q → Q → Bool) (eqA : Act → Act → Bool)
+  (eqO : Obs → Obs → Bool) (a₀ : Act) (r₀ : Rem),
+  acts ≠ [] →
+    remedies ≠ [] →
+      ∀ (k : Nat) (d : Q → Option Nat) (H : Nat),
+        Becoming.EndogenousHeadroomDP.ExtLe
+            (Becoming.EndogenousHeadroomDP.V acts obsList remedies qs b_r trans eqQ eqA eqO k d)
+            (Becoming.EndogenousHeadroomDP.ExtNat.fin H) ↔
+          ∃ σ,
+            Becoming.EndogenousHeadroomDP.StrategyValid acts remedies σ ∧
+              Becoming.EndogenousHeadroomDP.ExtLe
+                (Becoming.EndogenousHeadroomDP.stratDraw obsList qs b_r trans eqQ eqA eqO σ d)
+                (Becoming.EndogenousHeadroomDP.ExtNat.fin H)
+Becoming.EndogenousHeadroomDP.CorrelatedTwoWorldWitness.correlated_headroom_2_vs_naive_sum_4 : Becoming.EndogenousHeadroomDP.V
+      Becoming.EndogenousHeadroomDP.CorrelatedTwoWorldWitness.actList2
+      Becoming.EndogenousHeadroomDP.CorrelatedTwoWorldWitness.obsList2
+      Becoming.EndogenousHeadroomDP.CorrelatedTwoWorldWitness.remList2
+      Becoming.EndogenousHeadroomDP.CorrelatedTwoWorldWitness.qList2
+      Becoming.EndogenousHeadroomDP.CorrelatedTwoWorldWitness.bRem2
+      Becoming.EndogenousHeadroomDP.CorrelatedTwoWorldWitness.trans2
+      Becoming.EndogenousHeadroomDP.CorrelatedTwoWorldWitness.eqW2
+      Becoming.EndogenousHeadroomDP.CorrelatedTwoWorldWitness.eqAct2
+      Becoming.EndogenousHeadroomDP.CorrelatedTwoWorldWitness.eqObs2 0
+      Becoming.EndogenousHeadroomDP.CorrelatedTwoWorldWitness.dInit2 =
+    Becoming.EndogenousHeadroomDP.ExtNat.inf ∧
+  Becoming.EndogenousHeadroomDP.V Becoming.EndogenousHeadroomDP.CorrelatedTwoWorldWitness.actList2
+        Becoming.EndogenousHeadroomDP.CorrelatedTwoWorldWitness.obsList2
+        Becoming.EndogenousHeadroomDP.CorrelatedTwoWorldWitness.remList2
+        Becoming.EndogenousHeadroomDP.CorrelatedTwoWorldWitness.qList2
+        Becoming.EndogenousHeadroomDP.CorrelatedTwoWorldWitness.bRem2
+        Becoming.EndogenousHeadroomDP.CorrelatedTwoWorldWitness.trans2
+        Becoming.EndogenousHeadroomDP.CorrelatedTwoWorldWitness.eqW2
+        Becoming.EndogenousHeadroomDP.CorrelatedTwoWorldWitness.eqAct2
+        Becoming.EndogenousHeadroomDP.CorrelatedTwoWorldWitness.eqObs2 1
+        Becoming.EndogenousHeadroomDP.CorrelatedTwoWorldWitness.dInit2 =
+      Becoming.EndogenousHeadroomDP.ExtNat.fin 2 ∧
+    (∃ σ,
+        Becoming.EndogenousHeadroomDP.StrategyValid Becoming.EndogenousHeadroomDP.CorrelatedTwoWorldWitness.actList2
+            Becoming.EndogenousHeadroomDP.CorrelatedTwoWorldWitness.remList2 σ ∧
+          Becoming.EndogenousHeadroomDP.ExtLe
+            (Becoming.EndogenousHeadroomDP.stratDraw Becoming.EndogenousHeadroomDP.CorrelatedTwoWorldWitness.obsList2
+              Becoming.EndogenousHeadroomDP.CorrelatedTwoWorldWitness.qList2
+              Becoming.EndogenousHeadroomDP.CorrelatedTwoWorldWitness.bRem2
+              Becoming.EndogenousHeadroomDP.CorrelatedTwoWorldWitness.trans2
+              Becoming.EndogenousHeadroomDP.CorrelatedTwoWorldWitness.eqW2
+              Becoming.EndogenousHeadroomDP.CorrelatedTwoWorldWitness.eqAct2
+              Becoming.EndogenousHeadroomDP.CorrelatedTwoWorldWitness.eqObs2 σ
+              Becoming.EndogenousHeadroomDP.CorrelatedTwoWorldWitness.dInit2)
+            (Becoming.EndogenousHeadroomDP.ExtNat.fin 2)) ∧
+      (∀
+          (σ :
+            Becoming.EndogenousHeadroomDP.Strategy Becoming.EndogenousHeadroomDP.CorrelatedTwoWorldWitness.Act2
+              Becoming.EndogenousHeadroomDP.CorrelatedTwoWorldWitness.Obs2
+              Becoming.EndogenousHeadroomDP.CorrelatedTwoWorldWitness.Rem2 1),
+          Becoming.EndogenousHeadroomDP.StrategyValid Becoming.EndogenousHeadroomDP.CorrelatedTwoWorldWitness.actList2
+              Becoming.EndogenousHeadroomDP.CorrelatedTwoWorldWitness.remList2 σ →
+            ¬Becoming.EndogenousHeadroomDP.ExtLe
+                (Becoming.EndogenousHeadroomDP.stratDraw
+                  Becoming.EndogenousHeadroomDP.CorrelatedTwoWorldWitness.obsList2
+                  Becoming.EndogenousHeadroomDP.CorrelatedTwoWorldWitness.qList2
+                  Becoming.EndogenousHeadroomDP.CorrelatedTwoWorldWitness.bRem2
+                  Becoming.EndogenousHeadroomDP.CorrelatedTwoWorldWitness.trans2
+                  Becoming.EndogenousHeadroomDP.CorrelatedTwoWorldWitness.eqW2
+                  Becoming.EndogenousHeadroomDP.CorrelatedTwoWorldWitness.eqAct2
+                  Becoming.EndogenousHeadroomDP.CorrelatedTwoWorldWitness.eqObs2 σ
+                  Becoming.EndogenousHeadroomDP.CorrelatedTwoWorldWitness.dInit2)
+                (Becoming.EndogenousHeadroomDP.ExtNat.fin 1)) ∧
+        2 < 2 + 2
+Becoming.EndogenousHeadroomDP.silent_positive_debit_cycle_no_finite_headroom : ∀ (stepDebit : Nat),
+  1 ≤ stepDebit → ∀ (H : Nat), ∃ t, H < Becoming.EndogenousHeadroomDP.quietLoopDebit stepDebit t
+Becoming.EndogenousHeadroomDP.captured_action_breaks_winning_strategy : ∀ (H : Nat)
+  (σ :
+    Becoming.EndogenousHeadroomDP.Strategy Becoming.EndogenousHeadroomDP.CorrelatedTwoWorldWitness.Act2
+      Becoming.EndogenousHeadroomDP.CorrelatedTwoWorldWitness.Obs2
+      Becoming.EndogenousHeadroomDP.CorrelatedTwoWorldWitness.Rem2 1),
+  Becoming.EndogenousHeadroomDP.StrategyValid Becoming.EndogenousHeadroomDP.CorrelatedTwoWorldWitness.actList2
+      Becoming.EndogenousHeadroomDP.CorrelatedTwoWorldWitness.remList2 σ →
+    ¬Becoming.EndogenousHeadroomDP.ExtLe
+        (Becoming.EndogenousHeadroomDP.stratDraw Becoming.EndogenousHeadroomDP.CorrelatedTwoWorldWitness.obsList2
+          Becoming.EndogenousHeadroomDP.CorrelatedTwoWorldWitness.qList2 Becoming.EndogenousHeadroomDP.bRemCaptured
+          Becoming.EndogenousHeadroomDP.CorrelatedTwoWorldWitness.trans2
+          Becoming.EndogenousHeadroomDP.CorrelatedTwoWorldWitness.eqW2
+          Becoming.EndogenousHeadroomDP.CorrelatedTwoWorldWitness.eqAct2
+          Becoming.EndogenousHeadroomDP.CorrelatedTwoWorldWitness.eqObs2 σ
+          Becoming.EndogenousHeadroomDP.CorrelatedTwoWorldWitness.dInit2)
+        (Becoming.EndogenousHeadroomDP.ExtNat.fin H)

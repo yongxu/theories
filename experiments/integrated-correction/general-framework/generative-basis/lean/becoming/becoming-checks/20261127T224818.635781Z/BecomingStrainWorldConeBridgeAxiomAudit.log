@@ -1,0 +1,9 @@
+'Becoming.CausalConeDownstream.embedUnguided' does not depend on any axioms
+'Becoming.CausalConeDownstream.extractUnguided' does not depend on any axioms
+'Becoming.CausalConeDownstream.embedUnguided_roundTrip' does not depend on any axioms
+'Becoming.CausalConeDownstream.extractUnguided_roundTrip' does not depend on any axioms
+'Becoming.CausalConeDownstream.upstreamOfStrain' does not depend on any axioms
+'Becoming.CausalConeDownstream.strainWorld_upOrbit_eq_closedOrbit' does not depend on any axioms
+'Becoming.CausalConeDownstream.strainWorld_coneOrbit_eq_closedOrbit' does not depend on any axioms
+'Becoming.EndogenousDetectionRace.loopOrbit' does not depend on any axioms
+'Becoming.EndogenousDetectionRace.loopOrbit_strainWorld' does not depend on any axioms

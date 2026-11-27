@@ -3,11 +3,10 @@ import Becoming.Sampling
 import Becoming.Granularity
 import Becoming.Viability
 import Becoming.JointKeeping
-import Becoming.RegimeMargin
-import Becoming.TurningInTime
-import Becoming.LineOnAStock
+import Becoming.WayStepCore
 import Becoming.MultiScaleViability
 import Becoming.CoreHelpers
+import Becoming.Diagonal
 
 /-!
 # PacedStock: fine-step stock/unit dynamics under coarse rule cadences
@@ -2372,6 +2371,686 @@ theorem feas_witness :
     (upper_draw_10 0 (1, 0) 52 4) (by decide) rfl (fun _ => rfl)
 
 end SandwichWitness
+
+/-! ## Three-Phase Plant (`groove -> hold -> safe`, AI-written, 27 November 2026) -/
+
+section ThreePhasePlant
+
+def phaseGroove : Fin 3 := ⟨0, Nat.zero_lt_succ 2⟩
+def phaseHold : Fin 3 := ⟨1, Nat.succ_lt_succ (Nat.zero_lt_succ 1)⟩
+def phaseSafe : Fin 3 := ⟨2, Nat.succ_lt_succ (Nat.succ_lt_succ (Nat.zero_lt_succ 0))⟩
+
+/-- Parameters for a three-phase plant (`groove -> hold -> safe`). -/
+structure ThreePhaseParams where
+  floor : Nat
+  lag : Nat
+  dFast : Nat
+  dHold : Nat
+  dSafe : Nat
+  dGate : Nat
+  renewSafe : Nat
+
+/-- State of a three-phase plant carrying phase mode, remaining lag, narrative counter, and reserve. -/
+structure ThreePhaseState where
+  mode : Fin 3
+  remLag : Nat
+  narr : Nat
+  res : Nat
+
+/-- Three-phase plant descriptor bundling parameters and whether early inhibitory hold is enabled. -/
+structure ThreePhasePlant where
+  params : ThreePhaseParams
+  holdEnabled : Bool
+
+def initThreePhaseState (p : ThreePhaseParams) (res₀ : Nat) : ThreePhaseState :=
+  ⟨phaseGroove, p.lag, 0, res₀⟩
+
+def threePhaseProcess (step : ThreePhaseState → ThreePhaseState) :
+    Generative.Process ThreePhaseState Unit :=
+  Viability.disturbed (fun st (_ : Unit) => step st) (fun _ => True)
+
+def threePhaseOrbit (step : ThreePhaseState → ThreePhaseState) (s₀ : ThreePhaseState) :
+    Nat → ThreePhaseState
+  | 0 => s₀
+  | t + 1 => step (threePhaseOrbit step s₀ t)
+
+theorem threePhaseOrbit_shift (step : ThreePhaseState → ThreePhaseState) (s₀ : ThreePhaseState) :
+    ∀ t : Nat, threePhaseOrbit step s₀ (t + 1) = threePhaseOrbit step (step s₀) t
+  | 0 => rfl
+  | t + 1 => congrArg step (threePhaseOrbit_shift step s₀ t)
+
+theorem kernel_threePhaseOrbit (step : ThreePhaseState → ThreePhaseState)
+    (guard : ThreePhaseState → Prop) :
+    ∀ (t : Nat) (s₀ : ThreePhaseState),
+      Viability.Kernel (threePhaseProcess step) guard s₀ →
+      guard (threePhaseOrbit step s₀ t)
+  | 0, _, hK => (Viability.kernel_step_iff.mp hK).1
+  | t + 1, s₀, hK => by
+    rw [threePhaseOrbit_shift]
+    exact kernel_threePhaseOrbit step guard t (step s₀)
+      ((Viability.kernel_step_iff.mp hK).2 () (step s₀) ⟨trivial, rfl⟩)
+
+theorem threePhase_add_le_of_pos_le_sub {floor d res : Nat}
+    (hPos : 0 < floor) (hLe : floor ≤ res - d) :
+    floor + d ≤ res := by
+  cases Nat.lt_or_ge res d with
+  | inl hLt =>
+    have hZero : res - d = 0 := sub_eq_zero_of_le (Nat.le_of_lt hLt)
+    rw [hZero] at hLe
+    exact absurd (Nat.lt_of_lt_of_le hPos hLe) (Nat.lt_irrefl 0)
+  | inr hGe =>
+    have hAdd := Nat.add_le_add_right hLe d
+    rwa [Naturals.sub_add_cancel hGe] at hAdd
+
+/-- Ungated groove-only step with arbitrary narrative update `nextNarr`. -/
+def threePhaseUngatedStep (p : ThreePhaseParams) (nextNarr : ThreePhaseState → Nat)
+    (st : ThreePhaseState) : ThreePhaseState :=
+  ⟨phaseGroove, st.remLag - 1, nextNarr st, st.res - p.dFast⟩
+
+def threePhaseReflexStep (p : ThreePhaseParams) : ThreePhaseState → ThreePhaseState :=
+  threePhaseUngatedStep p (fun _ => 0)
+
+def threePhaseEpiphenomenalStep (p : ThreePhaseParams) : ThreePhaseState → ThreePhaseState :=
+  threePhaseUngatedStep p (fun st => st.narr + st.mode.val + 1)
+
+def threePhaseReflexOrbit (p : ThreePhaseParams) (res₀ : Nat) : Nat → ThreePhaseState :=
+  threePhaseOrbit (threePhaseReflexStep p) (initThreePhaseState p res₀)
+
+def threePhaseEpiphenomenalOrbit (p : ThreePhaseParams) (res₀ : Nat) : Nat → ThreePhaseState :=
+  threePhaseOrbit (threePhaseEpiphenomenalStep p) (initThreePhaseState p res₀)
+
+theorem threePhase_ungated_closed_form (p : ThreePhaseParams)
+    (nextNarr : ThreePhaseState → Nat) (res₀ : Nat) :
+    ∀ t : Nat,
+      (threePhaseOrbit (threePhaseUngatedStep p nextNarr) (initThreePhaseState p res₀) t).mode = phaseGroove ∧
+      (threePhaseOrbit (threePhaseUngatedStep p nextNarr) (initThreePhaseState p res₀) t).res =
+        res₀ - t * p.dFast
+  | 0 => by
+    rw [Nat.zero_mul, Nat.sub_zero]
+    exact ⟨rfl, rfl⟩
+  | t + 1 => by
+    obtain ⟨_, hRes⟩ := threePhase_ungated_closed_form p nextNarr res₀ t
+    have hSub : (res₀ - t * p.dFast) - p.dFast = res₀ - (t + 1) * p.dFast := by
+      rw [Naturals.sub_sub, ← Nat.succ_mul]
+    refine ⟨rfl, ?_⟩
+    show (threePhaseOrbit (threePhaseUngatedStep p nextNarr) (initThreePhaseState p res₀) t).res - p.dFast =
+      res₀ - (t + 1) * p.dFast
+    rw [hRes, hSub]
+
+theorem threePhase_epiphenomenal_narr (p : ThreePhaseParams) (res₀ : Nat) :
+    ∀ t : Nat, (threePhaseEpiphenomenalOrbit p res₀ t).narr = t
+  | 0 => rfl
+  | t + 1 => by
+    have hMode : (threePhaseEpiphenomenalOrbit p res₀ t).mode = phaseGroove :=
+      (threePhase_ungated_closed_form p (fun st => st.narr + st.mode.val + 1) res₀ t).1
+    have hNarr := threePhase_epiphenomenal_narr p res₀ t
+    show (threePhaseEpiphenomenalOrbit p res₀ t).narr +
+      (threePhaseEpiphenomenalOrbit p res₀ t).mode.val + 1 = t + 1
+    rw [hNarr, hMode]
+    rfl
+
+theorem threePhase_epiphenomenal_breaches (p : ThreePhaseParams) (res₀ : Nat) :
+    (∀ t : Nat,
+      (threePhaseEpiphenomenalOrbit p res₀ t).mode = (threePhaseReflexOrbit p res₀ t).mode ∧
+      (threePhaseEpiphenomenalOrbit p res₀ t).res = (threePhaseReflexOrbit p res₀ t).res ∧
+      (threePhaseEpiphenomenalOrbit p res₀ t).narr = t) ∧
+    (0 < p.floor → 0 < p.dFast →
+      (threePhaseEpiphenomenalOrbit p res₀ (res₀ + 1)).res = 0 ∧
+      (threePhaseEpiphenomenalOrbit p res₀ (res₀ + 1)).res < p.floor ∧
+      ¬ Viability.Kernel (threePhaseProcess (threePhaseEpiphenomenalStep p))
+          (fun st => p.floor ≤ st.res) (initThreePhaseState p res₀)) := by
+  refine ⟨fun t => ?_, fun hFloor hFast => ?_⟩
+  · obtain ⟨hRm, hRr⟩ := threePhase_ungated_closed_form p (fun _ => 0) res₀ t
+    obtain ⟨hEm, hEr⟩ := threePhase_ungated_closed_form p (fun st => st.narr + st.mode.val + 1) res₀ t
+    exact ⟨hEm.trans hRm.symm, hEr.trans hRr.symm, threePhase_epiphenomenal_narr p res₀ t⟩
+  · have hForm := (threePhase_ungated_closed_form p (fun st => st.narr + st.mode.val + 1) res₀ (res₀ + 1)).2
+    have hGe : res₀ ≤ (res₀ + 1) * p.dFast :=
+      Nat.le_trans (Nat.le_succ res₀)
+        (Nat.le_trans (Nat.le_of_eq (Nat.mul_one (res₀ + 1)).symm)
+          (Nat.mul_le_mul_left (res₀ + 1) hFast))
+    have hZero : (threePhaseEpiphenomenalOrbit p res₀ (res₀ + 1)).res = 0 := by
+      change (threePhaseOrbit (threePhaseUngatedStep p (fun st => st.narr + st.mode.val + 1))
+        (initThreePhaseState p res₀) (res₀ + 1)).res = 0
+      rw [hForm]
+      exact sub_eq_zero_of_le hGe
+    refine ⟨hZero, hZero.symm ▸ hFloor, fun hK => ?_⟩
+    have hSafe : p.floor ≤ (threePhaseEpiphenomenalOrbit p res₀ (res₀ + 1)).res :=
+      kernel_threePhaseOrbit (threePhaseEpiphenomenalStep p)
+        (fun st => p.floor ≤ st.res) (res₀ + 1) (initThreePhaseState p res₀) hK
+    rw [hZero] at hSafe
+    exact absurd (Nat.lt_of_lt_of_le hFloor hSafe) (Nat.lt_irrefl 0)
+
+/-- Unified gated transition: `holdEnabled = false` is unpaused direct steering (`groove -> safe`),
+`holdEnabled = true` is inhibitory hold (`groove -> hold -> safe`). -/
+def threePhaseStep (p : ThreePhaseParams) (holdEnabled : Bool) (st : ThreePhaseState) :
+    ThreePhaseState :=
+  match st.mode.val with
+  | 0 =>
+    match st.remLag with
+    | 0 => ⟨phaseSafe, 0, st.narr + 1, (st.res + p.renewSafe) - p.dSafe⟩
+    | 1 => ⟨phaseSafe, 0, st.narr + 1, st.res - (p.dFast + p.dGate)⟩
+    | k + 2 =>
+      match holdEnabled with
+      | false => ⟨phaseGroove, k + 1, st.narr + 1, st.res - p.dFast⟩
+      | true => ⟨phaseHold, k + 1, st.narr + 1, st.res - p.dFast⟩
+  | 1 =>
+    match holdEnabled with
+    | false => ⟨phaseSafe, 0, st.narr + 1, (st.res + p.renewSafe) - p.dSafe⟩
+    | true =>
+      match st.remLag with
+      | 0 => ⟨phaseSafe, 0, st.narr + 1, (st.res + p.renewSafe) - p.dSafe⟩
+      | 1 => ⟨phaseSafe, 0, st.narr + 1, st.res - (p.dHold + p.dGate)⟩
+      | k + 2 => ⟨phaseHold, k + 1, st.narr + 1, st.res - p.dHold⟩
+  | _ => ⟨phaseSafe, 0, st.narr + 1, (st.res + p.renewSafe) - p.dSafe⟩
+
+def threePhaseRequired (p : ThreePhaseParams) (holdEnabled : Bool) (st : ThreePhaseState) : Nat :=
+  match st.mode.val with
+  | 0 =>
+    match st.remLag with
+    | 0 => 0
+    | 1 => p.dFast + p.dGate
+    | k + 2 =>
+      match holdEnabled with
+      | false => (k + 2) * p.dFast + p.dGate
+      | true => p.dFast + ((k + 1) * p.dHold + p.dGate)
+  | 1 =>
+    match holdEnabled with
+    | false => 0
+    | true =>
+      match st.remLag with
+      | 0 => 0
+      | k + 1 => (k + 1) * p.dHold + p.dGate
+  | _ => 0
+
+def threePhaseInv (p : ThreePhaseParams) (holdEnabled : Bool) (st : ThreePhaseState) : Prop :=
+  p.floor + threePhaseRequired p holdEnabled st ≤ st.res
+
+def ThreePhasePlant.step (P : ThreePhasePlant) : ThreePhaseState → ThreePhaseState :=
+  threePhaseStep P.params P.holdEnabled
+
+def ThreePhasePlant.process (P : ThreePhasePlant) : Generative.Process ThreePhaseState Unit :=
+  threePhaseProcess P.step
+
+def ThreePhasePlant.orbit (P : ThreePhasePlant) (res₀ : Nat) : Nat → ThreePhaseState :=
+  threePhaseOrbit P.step (initThreePhaseState P.params res₀)
+
+def ThreePhasePlant.required (P : ThreePhasePlant) (st : ThreePhaseState) : Nat :=
+  threePhaseRequired P.params P.holdEnabled st
+
+def ThreePhasePlant.inv (P : ThreePhasePlant) (st : ThreePhaseState) : Prop :=
+  threePhaseInv P.params P.holdEnabled st
+
+theorem threePhaseInv_within (p : ThreePhaseParams) (holdEnabled : Bool) (st : ThreePhaseState)
+    (hInv : threePhaseInv p holdEnabled st) : p.floor ≤ st.res :=
+  Nat.le_trans (Nat.le_add_right p.floor (threePhaseRequired p holdEnabled st)) hInv
+
+theorem threePhaseInv_step (p : ThreePhaseParams) (holdEnabled : Bool)
+    (hSafe : p.dSafe ≤ p.renewSafe) (st : ThreePhaseState)
+    (hInv : threePhaseInv p holdEnabled st) :
+    threePhaseInv p holdEnabled (threePhaseStep p holdEnabled st) := by
+  rcases st with ⟨mode, remLag, narr, res⟩
+  unfold threePhaseInv threePhaseRequired at hInv
+  unfold threePhaseInv threePhaseRequired threePhaseStep
+  dsimp only at hInv ⊢
+  cases hm : mode.val with
+  | zero =>
+    rw [hm] at hInv
+    cases remLag with
+    | zero =>
+      dsimp only [threePhaseRequired, phaseSafe] at hInv ⊢
+      exact Naturals.le_sub_of_add_le (Nat.add_comm p.floor p.dSafe ▸ Nat.add_le_add hInv hSafe)
+    | succ rem1 =>
+      cases rem1 with
+      | zero =>
+        dsimp only [threePhaseRequired, phaseSafe] at hInv ⊢
+        exact Naturals.le_sub_of_add_le (Nat.add_comm p.floor _ ▸ hInv)
+      | succ k =>
+        cases holdEnabled with
+        | false =>
+          dsimp only [threePhaseRequired, phaseGroove] at hInv ⊢
+          cases k with
+          | zero =>
+            have hSplit : p.dFast + (p.floor + (p.dFast + p.dGate)) ≤ res := by
+              rw [Nat.succ_mul 1 p.dFast, Nat.one_mul,
+                  Nat.add_right_comm p.dFast p.dFast p.dGate,
+                  ← Nat.add_assoc p.floor, Nat.add_right_comm p.floor _ p.dFast,
+                  Nat.add_comm _ p.dFast, Nat.add_assoc p.dFast p.floor] at hInv
+              exact hInv
+            exact Naturals.le_sub_of_add_le hSplit
+          | succ k' =>
+            have hSplit : p.dFast + (p.floor + ((k' + 2) * p.dFast + p.dGate)) ≤ res := by
+              rw [Nat.succ_mul (k' + 2) p.dFast, Nat.add_right_comm ((k' + 2) * p.dFast) p.dFast p.dGate,
+                  ← Nat.add_assoc p.floor, Nat.add_right_comm p.floor _ p.dFast,
+                  Nat.add_comm _ p.dFast, Nat.add_assoc p.dFast p.floor] at hInv
+              exact hInv
+            exact Naturals.le_sub_of_add_le hSplit
+        | true =>
+          dsimp only [threePhaseRequired, phaseHold] at hInv ⊢
+          have hSplit : p.dFast + (p.floor + ((k + 1) * p.dHold + p.dGate)) ≤ res := by
+            rw [← Nat.add_assoc p.floor, Nat.add_comm p.floor p.dFast, Nat.add_assoc] at hInv
+            exact hInv
+          exact Naturals.le_sub_of_add_le hSplit
+  | succ m1 =>
+    cases m1 with
+    | zero =>
+      rw [hm] at hInv
+      cases holdEnabled with
+      | false =>
+        dsimp only [threePhaseRequired, phaseSafe] at hInv ⊢
+        exact Naturals.le_sub_of_add_le (Nat.add_comm p.floor p.dSafe ▸ Nat.add_le_add hInv hSafe)
+      | true =>
+        cases remLag with
+        | zero =>
+          dsimp only [threePhaseRequired, phaseSafe] at hInv ⊢
+          exact Naturals.le_sub_of_add_le (Nat.add_comm p.floor p.dSafe ▸ Nat.add_le_add hInv hSafe)
+        | succ rem1 =>
+          cases rem1 with
+          | zero =>
+            dsimp only [threePhaseRequired, phaseSafe] at hInv ⊢
+            rw [Nat.one_mul] at hInv
+            exact Naturals.le_sub_of_add_le (Nat.add_comm p.floor _ ▸ hInv)
+          | succ k =>
+            dsimp only [threePhaseRequired, phaseHold] at hInv ⊢
+            have hSplit : p.dHold + (p.floor + ((k + 1) * p.dHold + p.dGate)) ≤ res := by
+              rw [Nat.succ_mul (k + 1) p.dHold, Nat.add_right_comm ((k + 1) * p.dHold) p.dHold p.dGate,
+                  ← Nat.add_assoc p.floor, Nat.add_right_comm p.floor _ p.dHold,
+                  Nat.add_comm _ p.dHold, Nat.add_assoc p.dHold p.floor] at hInv
+              exact hInv
+            exact Naturals.le_sub_of_add_le hSplit
+    | succ m2 =>
+      rw [hm] at hInv
+      dsimp only [phaseSafe]
+      exact Naturals.le_sub_of_add_le (Nat.add_comm p.floor p.dSafe ▸ Nat.add_le_add hInv hSafe)
+
+theorem threePhaseInv_mono_res (p : ThreePhaseParams) (holdEnabled : Bool)
+    {st₁ st₂ : ThreePhaseState}
+    (hMode : st₁.mode = st₂.mode) (hLag : st₁.remLag = st₂.remLag) (hRes : st₁.res ≤ st₂.res)
+    (hInv : threePhaseInv p holdEnabled st₁) :
+    threePhaseInv p holdEnabled st₂ := by
+  rcases st₁ with ⟨m₁, l₁, n₁, r₁⟩
+  rcases st₂ with ⟨m₂, l₂, n₂, r₂⟩
+  dsimp only at hMode hLag hRes
+  subst hMode
+  subst hLag
+  exact Nat.le_trans hInv hRes
+
+theorem threePhaseInv_certificate (p : ThreePhaseParams) (holdEnabled : Bool)
+    (hSafe : p.dSafe ≤ p.renewSafe) :
+    Viability.Certificate (threePhaseProcess (threePhaseStep p holdEnabled))
+      (fun st => p.floor ≤ st.res) (threePhaseInv p holdEnabled) :=
+  Viability.certificate_disturbed_iff.mpr
+    ⟨threePhaseInv_within p holdEnabled,
+     fun st _ _ hInv => threePhaseInv_step p holdEnabled hSafe st hInv⟩
+
+theorem ThreePhasePlant.inv_certificate (P : ThreePhasePlant)
+    (hSafe : P.params.dSafe ≤ P.params.renewSafe) :
+    Viability.Certificate P.process (fun st => P.params.floor ≤ st.res) P.inv :=
+  threePhaseInv_certificate P.params P.holdEnabled hSafe
+
+/-- Sub-simulation bridge: any process over carrier `S` with an invariant `Side` and projection
+`proj : S → ThreePhaseState` matching `(mode, remLag)` and dominating `.res` inherits a
+`Viability.Certificate` directly from `ThreePhasePlant`. -/
+theorem threePhase_subsimulation_certificate
+    {S A : Type} (Proc : Generative.Process S A)
+    (p : ThreePhaseParams) (holdEnabled : Bool)
+    (Side : S → Prop) (hSideClosed : Becoming.Invariant Proc Side)
+    (proj : S → ThreePhaseState) (resOf : S → Nat)
+    (hResEq : ∀ s, (proj s).res = resOf s)
+    (hModeLag : ∀ s a s', Side s → Proc.step s a s' →
+      (proj s').mode = (threePhaseStep p holdEnabled (proj s)).mode ∧
+      (proj s').remLag = (threePhaseStep p holdEnabled (proj s)).remLag)
+    (hResDom : ∀ s a s', Side s → Proc.step s a s' →
+      (threePhaseStep p holdEnabled (proj s)).res ≤ (proj s').res)
+    (hSafe : p.dSafe ≤ p.renewSafe) :
+    Viability.Certificate Proc (fun s => p.floor ≤ resOf s)
+      (fun s => Side s ∧ threePhaseInv p holdEnabled (proj s)) where
+  within s h := by
+    rw [← hResEq s]
+    exact threePhaseInv_within p holdEnabled (proj s) h.2
+  closed s a s' hStep h := by
+    refine ⟨hSideClosed s a s' hStep h.1, ?_⟩
+    have ⟨hM, hL⟩ := hModeLag s a s' h.1 hStep
+    have hR := hResDom s a s' h.1 hStep
+    exact threePhaseInv_mono_res p holdEnabled hM.symm hL.symm hR
+      (threePhaseInv_step p holdEnabled hSafe (proj s) h.2)
+
+theorem threePhase_steer_at_lag (p : ThreePhaseParams) :
+    ∀ (k narr res : Nat),
+      (threePhaseOrbit (threePhaseStep p false) ⟨phaseGroove, k + 1, narr, res⟩ (k + 1)).res =
+        res - ((k + 1) * p.dFast + p.dGate) ∧
+      (threePhaseOrbit (threePhaseStep p false) ⟨phaseGroove, k + 1, narr, res⟩ (k + 1)).mode = phaseSafe
+  | 0, narr, res => by
+    show (threePhaseStep p false ⟨phaseGroove, 1, narr, res⟩).res = res - (1 * p.dFast + p.dGate) ∧
+      (threePhaseStep p false ⟨phaseGroove, 1, narr, res⟩).mode = phaseSafe
+    rw [Nat.one_mul]
+    exact ⟨rfl, rfl⟩
+  | m + 1, narr, res => by
+    rw [threePhaseOrbit_shift]
+    change (threePhaseOrbit (threePhaseStep p false) ⟨phaseGroove, m + 1, narr + 1, res - p.dFast⟩ (m + 1)).res =
+        res - ((m + 2) * p.dFast + p.dGate) ∧
+      (threePhaseOrbit (threePhaseStep p false) ⟨phaseGroove, m + 1, narr + 1, res - p.dFast⟩ (m + 1)).mode = phaseSafe
+    obtain ⟨hRes, hMode⟩ := threePhase_steer_at_lag p m (narr + 1) (res - p.dFast)
+    refine ⟨?_, hMode⟩
+    rw [hRes, Naturals.sub_sub]
+    have hEq : p.dFast + ((m + 1) * p.dFast + p.dGate) = (m + 2) * p.dFast + p.dGate := by
+      rw [Nat.succ_mul (m + 1) p.dFast, Nat.add_comm ((m + 1) * p.dFast) p.dFast, Nat.add_assoc]
+    rw [hEq]
+
+theorem threePhase_steer_viable_iff (p : ThreePhaseParams) (res₀ : Nat)
+    (hFloor : 0 < p.floor) (hLag : 1 ≤ p.lag) (hSafe : p.dSafe ≤ p.renewSafe) :
+    (Viability.Kernel (threePhaseProcess (threePhaseStep p false))
+      (fun st => p.floor ≤ st.res) (initThreePhaseState p res₀) ↔
+      p.floor + (p.lag * p.dFast + p.dGate) ≤ res₀) ∧
+    ((∀ t : Nat, p.floor ≤ (threePhaseOrbit (threePhaseStep p false) (initThreePhaseState p res₀) t).res) ↔
+      p.floor + (p.lag * p.dFast + p.dGate) ≤ res₀) := by
+  obtain ⟨k, hk⟩ := le_dest hLag
+  have hLagEq : p.lag = k + 1 := hk.trans (Nat.add_comm 1 k)
+  have hInitInv : p.floor + (p.lag * p.dFast + p.dGate) ≤ res₀ →
+      threePhaseInv p false (initThreePhaseState p res₀) := by
+    intro hHead
+    unfold threePhaseInv initThreePhaseState threePhaseRequired
+    dsimp only [phaseGroove]
+    rw [hLagEq] at hHead ⊢
+    cases k with
+    | zero =>
+      dsimp only
+      rw [Nat.one_mul] at hHead
+      exact hHead
+    | succ k' =>
+      exact hHead
+  have hAtLag : (threePhaseOrbit (threePhaseStep p false) (initThreePhaseState p res₀) p.lag).res =
+      res₀ - (p.lag * p.dFast + p.dGate) := by
+    unfold initThreePhaseState
+    rw [hLagEq]
+    exact (threePhase_steer_at_lag p k 0 res₀).1
+  have hFromOrb : (∀ t : Nat, p.floor ≤ (threePhaseOrbit (threePhaseStep p false) (initThreePhaseState p res₀) t).res) →
+      p.floor + (p.lag * p.dFast + p.dGate) ≤ res₀ := by
+    intro hAll
+    have hL := hAll p.lag
+    rw [hAtLag] at hL
+    exact threePhase_add_le_of_pos_le_sub hFloor hL
+  have hToKernel : p.floor + (p.lag * p.dFast + p.dGate) ≤ res₀ →
+      Viability.Kernel (threePhaseProcess (threePhaseStep p false))
+        (fun st => p.floor ≤ st.res) (initThreePhaseState p res₀) :=
+    fun hHead => (threePhaseInv_certificate p false hSafe).kernel (hInitInv hHead)
+  have hKernelToOrb : Viability.Kernel (threePhaseProcess (threePhaseStep p false))
+        (fun st => p.floor ≤ st.res) (initThreePhaseState p res₀) →
+      ∀ t : Nat, p.floor ≤ (threePhaseOrbit (threePhaseStep p false) (initThreePhaseState p res₀) t).res :=
+    fun hK t => kernel_threePhaseOrbit (threePhaseStep p false) (fun st => p.floor ≤ st.res) t
+      (initThreePhaseState p res₀) hK
+  exact ⟨⟨fun hK => hFromOrb (hKernelToOrb hK), hToKernel⟩,
+    ⟨hFromOrb, fun hHead => hKernelToOrb (hToKernel hHead)⟩⟩
+
+theorem threePhase_holdPhase_at_lag (p : ThreePhaseParams) :
+    ∀ (k narr res : Nat),
+      (threePhaseOrbit (threePhaseStep p true) ⟨phaseHold, k + 1, narr, res⟩ (k + 1)).res =
+        res - ((k + 1) * p.dHold + p.dGate) ∧
+      (threePhaseOrbit (threePhaseStep p true) ⟨phaseHold, k + 1, narr, res⟩ (k + 1)).mode = phaseSafe
+  | 0, narr, res => by
+    show (threePhaseStep p true ⟨phaseHold, 1, narr, res⟩).res = res - (1 * p.dHold + p.dGate) ∧
+      (threePhaseStep p true ⟨phaseHold, 1, narr, res⟩).mode = phaseSafe
+    rw [Nat.one_mul]
+    exact ⟨rfl, rfl⟩
+  | m + 1, narr, res => by
+    rw [threePhaseOrbit_shift]
+    change (threePhaseOrbit (threePhaseStep p true) ⟨phaseHold, m + 1, narr + 1, res - p.dHold⟩ (m + 1)).res =
+        res - ((m + 2) * p.dHold + p.dGate) ∧
+      (threePhaseOrbit (threePhaseStep p true) ⟨phaseHold, m + 1, narr + 1, res - p.dHold⟩ (m + 1)).mode = phaseSafe
+    obtain ⟨hRes, hMode⟩ := threePhase_holdPhase_at_lag p m (narr + 1) (res - p.dHold)
+    refine ⟨?_, hMode⟩
+    rw [hRes, Naturals.sub_sub]
+    have hEq : p.dHold + ((m + 1) * p.dHold + p.dGate) = (m + 2) * p.dHold + p.dGate := by
+      rw [Nat.succ_mul (m + 1) p.dHold, Nat.add_comm ((m + 1) * p.dHold) p.dHold, Nat.add_assoc]
+    rw [hEq]
+
+theorem threePhase_hold_widens_viability (p : ThreePhaseParams) (res₀ : Nat)
+    (hFloor : 0 < p.floor) (hLag : 2 ≤ p.lag)
+    (hHoldLt : p.dHold < p.dFast) (hSafe : p.dSafe ≤ p.renewSafe) :
+    ((Viability.Kernel (threePhaseProcess (threePhaseStep p true))
+        (fun st => p.floor ≤ st.res) (initThreePhaseState p res₀) ↔
+        p.floor + (p.dFast + ((p.lag - 1) * p.dHold + p.dGate)) ≤ res₀) ∧
+      ((∀ t : Nat, p.floor ≤ (threePhaseOrbit (threePhaseStep p true) (initThreePhaseState p res₀) t).res) ↔
+        p.floor + (p.dFast + ((p.lag - 1) * p.dHold + p.dGate)) ≤ res₀)) ∧
+    (p.dFast + ((p.lag - 1) * p.dHold + p.dGate) < p.lag * p.dFast + p.dGate) ∧
+    (let resCrit := p.floor + (p.dFast + ((p.lag - 1) * p.dHold + p.dGate))
+     Viability.Kernel (threePhaseProcess (threePhaseStep p true))
+       (fun st => p.floor ≤ st.res) (initThreePhaseState p resCrit) ∧
+     (∀ t : Nat, p.floor ≤ (threePhaseOrbit (threePhaseStep p true) (initThreePhaseState p resCrit) t).res) ∧
+     (threePhaseOrbit (threePhaseStep p false) (initThreePhaseState p resCrit) p.lag).res < p.floor ∧
+     ¬ Viability.Kernel (threePhaseProcess (threePhaseStep p false))
+         (fun st => p.floor ≤ st.res) (initThreePhaseState p resCrit)) := by
+  obtain ⟨m, hm⟩ := le_dest hLag
+  have hLagEq : p.lag = m + 2 := hm.trans (Nat.add_comm 2 m)
+  have hLagSub : p.lag - 1 = m + 1 := by
+    rw [hLagEq]
+    rfl
+  have hIffOf : ∀ r₀ : Nat,
+      (Viability.Kernel (threePhaseProcess (threePhaseStep p true))
+        (fun st => p.floor ≤ st.res) (initThreePhaseState p r₀) ↔
+        p.floor + (p.dFast + ((p.lag - 1) * p.dHold + p.dGate)) ≤ r₀) ∧
+      ((∀ t : Nat, p.floor ≤ (threePhaseOrbit (threePhaseStep p true) (initThreePhaseState p r₀) t).res) ↔
+        p.floor + (p.dFast + ((p.lag - 1) * p.dHold + p.dGate)) ≤ r₀) := by
+    intro r₀
+    have hInitInv : p.floor + (p.dFast + ((p.lag - 1) * p.dHold + p.dGate)) ≤ r₀ →
+        threePhaseInv p true (initThreePhaseState p r₀) := by
+      intro hHead
+      unfold threePhaseInv initThreePhaseState threePhaseRequired
+      dsimp only [phaseGroove]
+      rw [hLagSub] at hHead
+      rw [hLagEq]
+      exact hHead
+    have hAtLag : (threePhaseOrbit (threePhaseStep p true) (initThreePhaseState p r₀) p.lag).res =
+        r₀ - (p.dFast + ((p.lag - 1) * p.dHold + p.dGate)) := by
+      unfold initThreePhaseState
+      rw [hLagSub, hLagEq, threePhaseOrbit_shift]
+      change (threePhaseOrbit (threePhaseStep p true) ⟨phaseHold, m + 1, 1, r₀ - p.dFast⟩ (m + 1)).res =
+        r₀ - (p.dFast + ((m + 1) * p.dHold + p.dGate))
+      rw [(threePhase_holdPhase_at_lag p m 1 (r₀ - p.dFast)).1, Naturals.sub_sub]
+    have hFromOrb : (∀ t : Nat, p.floor ≤ (threePhaseOrbit (threePhaseStep p true) (initThreePhaseState p r₀) t).res) →
+        p.floor + (p.dFast + ((p.lag - 1) * p.dHold + p.dGate)) ≤ r₀ := by
+      intro hAll
+      have hL := hAll p.lag
+      rw [hAtLag] at hL
+      exact threePhase_add_le_of_pos_le_sub hFloor hL
+    have hToKernel : p.floor + (p.dFast + ((p.lag - 1) * p.dHold + p.dGate)) ≤ r₀ →
+        Viability.Kernel (threePhaseProcess (threePhaseStep p true))
+          (fun st => p.floor ≤ st.res) (initThreePhaseState p r₀) :=
+      fun hHead => (threePhaseInv_certificate p true hSafe).kernel (hInitInv hHead)
+    have hKernelToOrb : Viability.Kernel (threePhaseProcess (threePhaseStep p true))
+          (fun st => p.floor ≤ st.res) (initThreePhaseState p r₀) →
+        ∀ t : Nat, p.floor ≤ (threePhaseOrbit (threePhaseStep p true) (initThreePhaseState p r₀) t).res :=
+      fun hK t => kernel_threePhaseOrbit (threePhaseStep p true) (fun st => p.floor ≤ st.res) t
+        (initThreePhaseState p r₀) hK
+    exact ⟨⟨fun hK => hFromOrb (hKernelToOrb hK), hToKernel⟩,
+      ⟨hFromOrb, fun hHead => hKernelToOrb (hToKernel hHead)⟩⟩
+  have hSaving : p.dFast + ((p.lag - 1) * p.dHold + p.dGate) <
+      p.lag * p.dFast + p.dGate := by
+    rw [hLagSub, hLagEq]
+    have hMulLt : (m + 1) * p.dHold < (m + 1) * p.dFast :=
+      Naturals.mul_lt_mul_of_pos (Nat.succ_pos m) hHoldLt
+    have hAdd1 : (m + 1) * p.dHold + p.dGate < (m + 1) * p.dFast + p.dGate :=
+      Nat.add_lt_add_right hMulLt p.dGate
+    have hAdd2 : p.dFast + ((m + 1) * p.dHold + p.dGate) <
+        p.dFast + ((m + 1) * p.dFast + p.dGate) :=
+      Nat.add_lt_add_left hAdd1 p.dFast
+    have hRhs : p.dFast + ((m + 1) * p.dFast + p.dGate) = (m + 2) * p.dFast + p.dGate := by
+      rw [Nat.succ_mul (m + 1) p.dFast, Nat.add_comm ((m + 1) * p.dFast) p.dFast, Nat.add_assoc]
+    rwa [hRhs] at hAdd2
+  refine ⟨hIffOf res₀, hSaving, ?_⟩
+  let resCrit := p.floor + (p.dFast + ((p.lag - 1) * p.dHold + p.dGate))
+  have hCritHold := hIffOf resCrit
+  have hLag1 : 1 ≤ p.lag := Nat.le_trans (by decide : 1 ≤ 2) hLag
+  have hSteerIff := threePhase_steer_viable_iff p resCrit hFloor hLag1 hSafe
+  have hNotSteerHead : ¬ (p.floor + (p.lag * p.dFast + p.dGate) ≤ resCrit) :=
+    Nat.not_le_of_lt (Nat.add_lt_add_left hSaving p.floor)
+  have hNotSteerK : ¬ Viability.Kernel (threePhaseProcess (threePhaseStep p false))
+      (fun st => p.floor ≤ st.res) (initThreePhaseState p resCrit) :=
+    fun hK => hNotSteerHead (hSteerIff.1.mp hK)
+  have hCrashAtLag : (threePhaseOrbit (threePhaseStep p false) (initThreePhaseState p resCrit) p.lag).res < p.floor := by
+    cases Nat.lt_or_ge (threePhaseOrbit (threePhaseStep p false) (initThreePhaseState p resCrit) p.lag).res p.floor with
+    | inl hLt => exact hLt
+    | inr hGe =>
+      have hSteerAtLag : (threePhaseOrbit (threePhaseStep p false) (initThreePhaseState p resCrit) p.lag).res =
+          resCrit - (p.lag * p.dFast + p.dGate) := by
+        unfold initThreePhaseState
+        rw [hLagEq]
+        exact (threePhase_steer_at_lag p (m + 1) 0 resCrit).1
+      rw [hSteerAtLag] at hGe
+      exact absurd (threePhase_add_le_of_pos_le_sub hFloor hGe) hNotSteerHead
+  exact ⟨hCritHold.1.mpr (Nat.le_refl resCrit), hCritHold.2.mpr (Nat.le_refl resCrit),
+    hCrashAtLag, hNotSteerK⟩
+
+end ThreePhasePlant
+
+/-! ## Derived `Diagonal` Reserve Growth (AI-written, 27 November 2026) -/
+
+section DiagonalReserveGrowth
+
+theorem upto_lt : ∀ {n i : Nat}, i ∈ Undecided.upto n → i < n
+  | 0, _, mem => nomatch mem
+  | n + 1, _, mem => match mem_cons_cases mem with
+    | .inl eq => eq ▸ Nat.lt_succ_self n
+    | .inr mem' => Nat.lt_succ_of_lt (upto_lt mem')
+
+theorem upto_distinct : ∀ n : Nat, Distinct (Undecided.upto n)
+  | 0 => trivial
+  | n + 1 => ⟨fun mem => Nat.lt_irrefl n (upto_lt mem), upto_distinct n⟩
+
+theorem upto_length : ∀ n : Nat, (Undecided.upto n).length = n
+  | 0 => rfl
+  | n + 1 => congrArg Nat.succ (upto_length n)
+
+/-- **Derived `Diagonal` covering-stock lower bound (general `Unfolds`):**
+Any finite stock `rep : List Idx` whose readings cover the first `n` gaps (`k < n`) of an
+unfolding family `U : Diagonal.Unfolds same f φ` has length at least `n`. -/
+theorem diagonal_covering_stock_le
+    {A : Type u} {B : Type v} {Idx : Type w}
+    {same : B → B → Prop} {f : B → B} {φ : Nat → A → A → B}
+    (U : Diagonal.Unfolds same f φ) (moves : Diagonal.Moves same f)
+    (symm : ∀ b b', same b b' → same b' b)
+    (trans : ∀ b b' b'', same b b' → same b' b'' → same b b'')
+    (read : Idx → A → B) (rep : List Idx) (n : Nat)
+    (hCov : ∀ k, k < n → ∃ idx, idx ∈ rep ∧ ∀ x, same (read idx x) (Diagonal.gap f (φ k) x)) :
+    n ≤ rep.length := by
+  let S : Nat → Idx → Prop := fun k idx => ∀ x, same (read idx x) (Diagonal.gap f (φ k) x)
+  have hLen : (Undecided.upto n).length ≤ rep.length :=
+    length_le_of_matched (S := S) (upto_distinct n)
+      (fun k hk => hCov k (upto_lt hk))
+      (fun k k' idx _ _ hk hk' =>
+        match Nat.lt_or_ge k k' with
+        | .inl lt =>
+          match gap_of_lt lt with
+          | ⟨d, e⟩ =>
+            have hIdx : k + 1 + d = k' :=
+              (Nat.add_right_comm k 1 d).trans ((Nat.add_assoc k d 1).trans e.symm)
+            False.elim (U.gaps_differ moves trans k d fun x =>
+              hIdx ▸ trans _ _ _ (symm _ _ (hk x)) (hk' x))
+        | .inr ge =>
+          match Nat.lt_or_ge k' k with
+          | .inl lt' =>
+            match gap_of_lt lt' with
+            | ⟨d, e⟩ =>
+              have hIdx : k' + 1 + d = k :=
+                (Nat.add_right_comm k' 1 d).trans ((Nat.add_assoc k' d 1).trans e.symm)
+              False.elim (U.gaps_differ moves trans k' d fun x =>
+                hIdx ▸ trans _ _ _ (symm _ _ (hk' x)) (hk x))
+          | .inr ge' => Nat.le_antisymm ge' ge)
+  exact (upto_length n) ▸ hLen
+
+/-- **Canonical `Diagonal.unfolding` covering-stock lower bound.** -/
+theorem unfolding_covering_stock_le
+    {Idx : Type w} (read : Idx → Nat → Bool) (rep : List Idx) (n : Nat)
+    (hCov : ∀ k, k < n →
+      ∃ idx, idx ∈ rep ∧ ∀ x, read idx x = Diagonal.gap (fun b => !b) (Diagonal.unfolding k) x) :
+    n ≤ rep.length :=
+  diagonal_covering_stock_le Diagonal.unfolding_unfolds Diagonal.flip_moves
+    (fun _ _ e => e.symm) (fun _ _ _ e₁ e₂ => e₁.trans e₂) read rep n hCov
+
+/-- Per-entry lower bound for total reserve draw over a list of active entries. -/
+theorem total_ge_length_mul {Idx : Type} (stepDraw : Nat) (entryDraw : Idx → Nat) :
+    ∀ (rep : List Idx), (∀ idx, idx ∈ rep → stepDraw ≤ entryDraw idx) →
+      rep.length * stepDraw ≤ total rep entryDraw
+  | [], _ => Nat.le_of_eq (Nat.zero_mul stepDraw)
+  | idx :: rest, h => by
+    have hHead : stepDraw ≤ entryDraw idx := h idx (.head rest)
+    have hTail : rest.length * stepDraw ≤ total rest entryDraw :=
+      total_ge_length_mul stepDraw entryDraw rest (fun x hx => h x (.tail idx hx))
+    show (rest.length + 1) * stepDraw ≤ entryDraw idx + total rest entryDraw
+    rw [Nat.succ_mul, Nat.add_comm (rest.length * stepDraw) stepDraw]
+    exact Nat.add_le_add hHead hTail
+
+/-- **Derived `Diagonal` reserve-draw lower bound (single stock):**
+Eliminates exogenous `n * stepMetaDraw ≤ metaTowerDraw n` by deriving `n ≤ rep.length` and
+`n * stepMetaDraw ≤ rep.length * stepMetaDraw` (and `≤ total rep entryDraw`) directly from
+`Diagonal.Unfolds.gaps_differ`. -/
+theorem diagonal_covering_draw_ge
+    {A : Type u} {B : Type v} {Idx : Type}
+    {same : B → B → Prop} {f : B → B} {φ : Nat → A → A → B}
+    (U : Diagonal.Unfolds same f φ) (moves : Diagonal.Moves same f)
+    (symm : ∀ b b', same b b' → same b' b)
+    (trans : ∀ b b' b'', same b b' → same b' b'' → same b b'')
+    (read : Idx → A → B) (rep : List Idx) (n stepMetaDraw : Nat)
+    (entryDraw : Idx → Nat) (hEntry : ∀ idx, idx ∈ rep → stepMetaDraw ≤ entryDraw idx)
+    (hCov : ∀ k, k < n → ∃ idx, idx ∈ rep ∧ ∀ x, same (read idx x) (Diagonal.gap f (φ k) x)) :
+    n ≤ rep.length ∧
+      n * stepMetaDraw ≤ rep.length * stepMetaDraw ∧
+      n * stepMetaDraw ≤ total rep entryDraw :=
+  have hLen : n ≤ rep.length := diagonal_covering_stock_le U moves symm trans read rep n hCov
+  have hMul : n * stepMetaDraw ≤ rep.length * stepMetaDraw := Nat.mul_le_mul_right stepMetaDraw hLen
+  ⟨hLen, hMul, Nat.le_trans hMul (total_ge_length_mul stepMetaDraw entryDraw rep hEntry)⟩
+
+/-- **Derived `Diagonal` growing-stock ceiling breach (general `Unfolds`):**
+Any sequence of finite covering stocks `rep : Nat → List Idx` forces linear-in-`n` representation
+growth and breaches every finite ceiling `R_max` at `n = R_max + 1`. -/
+theorem diagonal_growing_stock_breaches_ceiling
+    {A : Type u} {B : Type v} {Idx : Type w}
+    {same : B → B → Prop} {f : B → B} {φ : Nat → A → A → B}
+    (U : Diagonal.Unfolds same f φ) (moves : Diagonal.Moves same f)
+    (symm : ∀ b b', same b b' → same b' b)
+    (trans : ∀ b b' b'', same b b' → same b' b'' → same b b'')
+    (read : Idx → A → B) (rep : Nat → List Idx)
+    (hCov : ∀ n k, k < n → ∃ idx, idx ∈ rep n ∧ ∀ x, same (read idx x) (Diagonal.gap f (φ k) x))
+    (stepMetaDraw floor R_max : Nat) (hPos : 0 < stepMetaDraw) :
+    (∀ n, n ≤ (rep n).length) ∧
+      (∀ n, n * stepMetaDraw ≤ (rep n).length * stepMetaDraw) ∧
+      (∃ n : Nat, R_max < floor + (rep n).length * stepMetaDraw) := by
+  have hLen : ∀ n, n ≤ (rep n).length :=
+    fun n => diagonal_covering_stock_le U moves symm trans read (rep n) n (hCov n)
+  have hMul : ∀ n, n * stepMetaDraw ≤ (rep n).length * stepMetaDraw :=
+    fun n => Nat.mul_le_mul_right stepMetaDraw (hLen n)
+  have hBreach : R_max < floor + (rep (R_max + 1)).length * stepMetaDraw := by
+    have h1 : R_max + 1 ≤ (R_max + 1) * stepMetaDraw :=
+      Nat.le_trans (Nat.le_of_eq (Nat.mul_one (R_max + 1)).symm)
+        (Nat.mul_le_mul_left (R_max + 1) hPos)
+    have h2 : R_max + 1 ≤ (rep (R_max + 1)).length * stepMetaDraw :=
+      Nat.le_trans h1 (hMul (R_max + 1))
+    exact Nat.lt_of_lt_of_le (Nat.lt_succ_self R_max) (Nat.le_trans h2 (Nat.le_add_left _ floor))
+  exact ⟨hLen, hMul, ⟨R_max + 1, hBreach⟩⟩
+
+/-- **Canonical `Diagonal.unfolding` growing-stock ceiling breach.** -/
+theorem unfolding_growing_stock_breaches_ceiling
+    {Idx : Type w} (read : Idx → Nat → Bool) (rep : Nat → List Idx)
+    (hCov : ∀ n k, k < n →
+      ∃ idx, idx ∈ rep n ∧ ∀ x, read idx x = Diagonal.gap (fun b => !b) (Diagonal.unfolding k) x)
+    (stepMetaDraw floor R_max : Nat) (hPos : 0 < stepMetaDraw) :
+    (∀ n, n ≤ (rep n).length) ∧
+      (∀ n, n * stepMetaDraw ≤ (rep n).length * stepMetaDraw) ∧
+      (∃ n : Nat, R_max < floor + (rep n).length * stepMetaDraw) :=
+  diagonal_growing_stock_breaches_ceiling Diagonal.unfolding_unfolds Diagonal.flip_moves
+    (fun _ _ e => e.symm) (fun _ _ _ e₁ e₂ => e₁.trans e₂) read rep hCov stepMetaDraw floor R_max hPos
+
+/-- Non-vacuous `Undecided.upto` witness proving `unfolding_growing_stock_breaches_ceiling` is
+inhabited (`Idx := Nat`, `rep n := Undecided.upto n`). -/
+theorem unfolding_covering_witness (stepMetaDraw floor R_max : Nat) (hPos : 0 < stepMetaDraw) :
+    (∀ n, n ≤ (Undecided.upto n).length) ∧
+      (∀ n, n * stepMetaDraw ≤ (Undecided.upto n).length * stepMetaDraw) ∧
+      (∃ n : Nat, R_max < floor + (Undecided.upto n).length * stepMetaDraw) :=
+  unfolding_growing_stock_breaches_ceiling
+    (fun k => Diagonal.gap (fun b => !b) (Diagonal.unfolding k))
+    Undecided.upto (fun _ _ hk => ⟨_, Undecided.mem_upto hk, fun _ => rfl⟩)
+    stepMetaDraw floor R_max hPos
+
+end DiagonalReserveGrowth
 
 end PacedStock
 end Becoming

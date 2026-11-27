@@ -1,4 +1,5 @@
 import Becoming.EndogenousDetectionRace
+import Becoming.StrainWorldConeBridge
 
 /-!
 # Affected-Party Pre-Capture Verification and Truth-Port Soundness Boundary

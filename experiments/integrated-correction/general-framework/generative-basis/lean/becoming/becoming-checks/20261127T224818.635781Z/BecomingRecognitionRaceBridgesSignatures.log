@@ -1,0 +1,176 @@
+Becoming.PerformativeRecognition.split_facade_beats_single_and_redundant_auditors : (∀ (w : Bool × Bool),
+    w ∈ Becoming.PerformativeRecognition.honestPairs → Becoming.EndogenousDetectionRace.exchange w.fst w.snd = false) ∧
+  (∀ (w : Bool × Bool),
+      w ∈ Becoming.PerformativeRecognition.facadePairs → Becoming.EndogenousDetectionRace.exchange w.fst w.snd = true) ∧
+    (Becoming.PerformativeRecognition.passCount (fun w => w.fst) Becoming.PerformativeRecognition.honestPairs = 1 ∧
+        Becoming.PerformativeRecognition.failCount (fun w => w.fst) Becoming.PerformativeRecognition.honestPairs = 1 ∧
+          Becoming.PerformativeRecognition.passCount (fun w => w.fst) Becoming.PerformativeRecognition.facadePairs = 1 ∧
+            Becoming.PerformativeRecognition.failCount (fun w => w.fst) Becoming.PerformativeRecognition.facadePairs =
+              1) ∧
+      (Becoming.PerformativeRecognition.passCount (fun w => w.snd) Becoming.PerformativeRecognition.honestPairs = 1 ∧
+          Becoming.PerformativeRecognition.failCount (fun w => w.snd) Becoming.PerformativeRecognition.honestPairs = 1 ∧
+            Becoming.PerformativeRecognition.passCount (fun w => w.snd) Becoming.PerformativeRecognition.facadePairs =
+                1 ∧
+              Becoming.PerformativeRecognition.failCount (fun w => w.snd) Becoming.PerformativeRecognition.facadePairs =
+                1) ∧
+        (∀ (auditA : Bool → Bool),
+            Becoming.PerformativeRecognition.passCount (fun w => auditA w.fst)
+                  Becoming.PerformativeRecognition.honestPairs =
+                Becoming.PerformativeRecognition.passCount (fun w => auditA w.fst)
+                  Becoming.PerformativeRecognition.facadePairs ∧
+              ((∀ (w : Bool × Bool), w ∈ Becoming.PerformativeRecognition.honestPairs → auditA w.fst = true) →
+                ∀ (w : Bool × Bool), w ∈ Becoming.PerformativeRecognition.facadePairs → auditA w.fst = true)) ∧
+          (∀ (auditB : Bool → Bool),
+              Becoming.PerformativeRecognition.passCount (fun w => auditB w.snd)
+                    Becoming.PerformativeRecognition.honestPairs =
+                  Becoming.PerformativeRecognition.passCount (fun w => auditB w.snd)
+                    Becoming.PerformativeRecognition.facadePairs ∧
+                ((∀ (w : Bool × Bool), w ∈ Becoming.PerformativeRecognition.honestPairs → auditB w.snd = true) →
+                  ∀ (w : Bool × Bool), w ∈ Becoming.PerformativeRecognition.facadePairs → auditB w.snd = true)) ∧
+            (∀ (auditAA : Bool × Bool → Bool),
+                Becoming.PerformativeRecognition.passCount (fun w => auditAA (w.fst, w.fst))
+                      Becoming.PerformativeRecognition.honestPairs =
+                    Becoming.PerformativeRecognition.passCount (fun w => auditAA (w.fst, w.fst))
+                      Becoming.PerformativeRecognition.facadePairs ∧
+                  ((∀ (w : Bool × Bool),
+                      w ∈ Becoming.PerformativeRecognition.honestPairs → auditAA (w.fst, w.fst) = true) →
+                    ∀ (w : Bool × Bool),
+                      w ∈ Becoming.PerformativeRecognition.facadePairs → auditAA (w.fst, w.fst) = true)) ∧
+              (∀ (w : Bool × Bool),
+                  w ∈ Becoming.PerformativeRecognition.honestPairs →
+                    Becoming.PerformativeRecognition.jointCheck w = true) ∧
+                (∀ (w : Bool × Bool),
+                    w ∈ Becoming.PerformativeRecognition.facadePairs →
+                      Becoming.PerformativeRecognition.jointCheck w = false) ∧
+                  Becoming.PerformativeRecognition.passCount Becoming.PerformativeRecognition.jointCheck
+                        Becoming.PerformativeRecognition.honestPairs =
+                      2 ∧
+                    Becoming.PerformativeRecognition.passCount Becoming.PerformativeRecognition.jointCheck
+                        Becoming.PerformativeRecognition.facadePairs =
+                      0
+@Becoming.PerformativeRecognition.split_facade_endogenous_detection_join : ∀ {S : Type}
+  (L : Becoming.EndogenousEmergence.UnguidedLoop S Bool Becoming.EndogenousEmergence.EmergenceAct) (s : S)
+  (alarm : S → Bool) (T : Nat) (θ : Nat → Bool),
+  have dSplit := fun x => true;
+  have wHonest :=
+    (Becoming.EndogenousDetectionRace.viewA θ 0,
+      Becoming.EndogenousDetectionRace.viewB Becoming.EndogenousDetectionRace.dSafe θ 0);
+  have wFacade := (Becoming.EndogenousDetectionRace.viewA θ 0, Becoming.EndogenousDetectionRace.viewB dSplit θ 0);
+  ((Becoming.EndogenousDetectionRace.countTags T fun xs =>
+        alarm (Becoming.EndogenousDetectionRace.feedList L s (Becoming.EndogenousDetectionRace.viewBList dSplit xs))) =
+      Becoming.EndogenousDetectionRace.countTags T fun xs =>
+        alarm
+          (Becoming.EndogenousDetectionRace.feedList L s
+            (Becoming.EndogenousDetectionRace.viewBList Becoming.EndogenousDetectionRace.dSafe xs))) ∧
+    wHonest ∈ Becoming.PerformativeRecognition.honestPairs ∧
+      wFacade ∈ Becoming.PerformativeRecognition.facadePairs ∧
+        Becoming.PerformativeRecognition.jointCheck wHonest = true ∧
+          Becoming.PerformativeRecognition.jointCheck wFacade = false
+Becoming.HandoffOptionEntry.allBoolPairs_pairwise : List.Pairwise (fun a b => a ≠ b)
+  Becoming.HandoffOptionEntry.allBoolPairs
+Becoming.HandoffOptionEntry.pairUnitBool_pairwise : List.Pairwise (fun a b => a ≠ b) [((), false), ((), true)]
+Becoming.HandoffOptionEntry.unitBoolEq_true_iff : ∀ (a b : Unit × Bool),
+  Becoming.HandoffOptionEntry.unitBoolEq a b = true ↔ a = b
+Becoming.HandoffOptionEntry.xor_complementary_pair_and_redundant_control : (∀ (k D : Nat),
+    0 < D →
+      k ≤ D →
+        Becoming.HandoffOptionEntry.optVal Becoming.HandoffOptionEntry.xorRows [((), false), ((), true)]
+            Becoming.HandoffOptionEntry.unitBoolEq (fun w => ((), w.fst)) Becoming.HandoffOptionEntry.xorQ k D =
+          Becoming.HandoffOptionEntry.optVal Becoming.HandoffOptionEntry.xorRows [()] Becoming.CoreHelpers.unitEq
+            (fun x => ()) Becoming.HandoffOptionEntry.xorQ k D) ∧
+  (∀ (k D : Nat),
+      0 < D →
+        k ≤ D →
+          Becoming.HandoffOptionEntry.optVal Becoming.HandoffOptionEntry.xorRows [((), false), ((), true)]
+              Becoming.HandoffOptionEntry.unitBoolEq (fun w => ((), w.snd)) Becoming.HandoffOptionEntry.xorQ k D =
+            Becoming.HandoffOptionEntry.optVal Becoming.HandoffOptionEntry.xorRows [()] Becoming.CoreHelpers.unitEq
+              (fun x => ()) Becoming.HandoffOptionEntry.xorQ k D) ∧
+    ¬Becoming.HandoffOptionEntry.GreedyMarginalAccepts Becoming.HandoffOptionEntry.xorRows [()]
+          [((), false), ((), true)] Becoming.CoreHelpers.unitEq Becoming.HandoffOptionEntry.unitBoolEq (fun x => ())
+          Prod.fst Becoming.HandoffOptionEntry.xorQ ∧
+      ¬Becoming.HandoffOptionEntry.GreedyMarginalAccepts Becoming.HandoffOptionEntry.xorRows [()]
+            [((), false), ((), true)] Becoming.CoreHelpers.unitEq Becoming.HandoffOptionEntry.unitBoolEq (fun x => ())
+            Prod.snd Becoming.HandoffOptionEntry.xorQ ∧
+        (∀ (k D : Nat),
+            k ≤ D →
+              Becoming.HandoffOptionEntry.optVal Becoming.HandoffOptionEntry.xorRows
+                    Becoming.HandoffOptionEntry.allBoolPairs Becoming.HandoffOptionEntry.boolPairEq id
+                    Becoming.HandoffOptionEntry.xorQ k D -
+                  Becoming.HandoffOptionEntry.optVal Becoming.HandoffOptionEntry.xorRows [()]
+                    Becoming.CoreHelpers.unitEq (fun x => ()) Becoming.HandoffOptionEntry.xorQ k D =
+                2 * Becoming.CoreHelpers.natMin k (D - k)) ∧
+          (∀ (k D : Nat),
+              0 < k →
+                k < D →
+                  Becoming.HandoffOptionEntry.optVal Becoming.HandoffOptionEntry.xorRows [()]
+                      Becoming.CoreHelpers.unitEq (fun x => ()) Becoming.HandoffOptionEntry.xorQ k D <
+                    Becoming.HandoffOptionEntry.optVal Becoming.HandoffOptionEntry.xorRows
+                      Becoming.HandoffOptionEntry.allBoolPairs Becoming.HandoffOptionEntry.boolPairEq id
+                      Becoming.HandoffOptionEntry.xorQ k D) ∧
+            (Becoming.total (Becoming.Undecided.upto 2) fun k =>
+                  Becoming.HandoffOptionEntry.optVal Becoming.HandoffOptionEntry.xorRows
+                      Becoming.HandoffOptionEntry.allBoolPairs Becoming.HandoffOptionEntry.boolPairEq id
+                      Becoming.HandoffOptionEntry.xorQ k 2 -
+                    Becoming.HandoffOptionEntry.optVal Becoming.HandoffOptionEntry.xorRows [()]
+                      Becoming.CoreHelpers.unitEq (fun x => ()) Becoming.HandoffOptionEntry.xorQ k 2) =
+                2 ∧
+              ∀ (k D : Nat),
+                0 < D →
+                  k ≤ D →
+                    Becoming.HandoffOptionEntry.optVal Becoming.HandoffOptionEntry.xorRows
+                        Becoming.HandoffOptionEntry.allBoolPairs Becoming.HandoffOptionEntry.boolPairEq
+                        (fun w => (w.fst, w.fst)) Becoming.HandoffOptionEntry.xorQ k D =
+                      Becoming.HandoffOptionEntry.optVal Becoming.HandoffOptionEntry.xorRows [((), false), ((), true)]
+                        Becoming.HandoffOptionEntry.unitBoolEq (fun w => ((), w.fst)) Becoming.HandoffOptionEntry.xorQ k
+                        D
+Becoming.HandoffOptionEntry.xor_viable_kernel : ∀ (admA admB : Bool) (policy : Option Bool × Option Bool → Bool)
+  (w : Bool × Bool),
+  Becoming.Viability.Kernel (Becoming.HandoffOptionEntry.xorClosedProc admA admB policy w)
+    Becoming.HandoffOptionEntry.xorDeadlineGuard Becoming.HandoffOptionEntry.XorPhase.viable
+Becoming.HandoffOptionEntry.xor_operational_deadline_separation : Becoming.HandoffOptionEntry.greedyScreenPassA =
+    false ∧
+  Becoming.HandoffOptionEntry.greedyScreenPassB = false ∧
+    Becoming.HandoffOptionEntry.pairScreenPass = true ∧
+      (∀ (policy : Option Bool × Option Bool → Bool),
+          ∃ w,
+            ¬Becoming.Viability.Kernel
+                (Becoming.HandoffOptionEntry.xorClosedProc Becoming.HandoffOptionEntry.greedyScreenPassA
+                  Becoming.HandoffOptionEntry.greedyScreenPassB policy w)
+                Becoming.HandoffOptionEntry.xorDeadlineGuard Becoming.HandoffOptionEntry.XorPhase.obs) ∧
+        (∀ (w : Bool × Bool),
+            Becoming.Viability.Kernel
+              (Becoming.HandoffOptionEntry.xorClosedProc Becoming.HandoffOptionEntry.pairScreenPass
+                Becoming.HandoffOptionEntry.pairScreenPass Becoming.HandoffOptionEntry.exchangeDecodePolicy w)
+              Becoming.HandoffOptionEntry.xorDeadlineGuard Becoming.HandoffOptionEntry.XorPhase.obs) ∧
+          (∀ (S_A S_B : Type)
+              (L_A : Becoming.EndogenousEmergence.UnguidedLoop S_A Bool Becoming.EndogenousEmergence.EmergenceAct)
+              (L_B : Becoming.EndogenousEmergence.UnguidedLoop S_B Bool Becoming.EndogenousEmergence.EmergenceAct)
+              (dD dS : Nat → Bool) (T : Nat) (alarmA : S_A → Bool) (alarmB : S_B → Bool),
+              ¬((∀ (θ : Nat → Bool),
+                      alarmA (Becoming.EndogenousDetectionRace.feed L_A (Becoming.EndogenousDetectionRace.viewA θ) T) =
+                        true) ∧
+                    ∀ (θ : Nat → Bool),
+                      alarmA (Becoming.EndogenousDetectionRace.feed L_A (Becoming.EndogenousDetectionRace.viewA θ) T) =
+                        false) ∧
+                ¬((∀ (θ : Nat → Bool),
+                      alarmB
+                          (Becoming.EndogenousDetectionRace.feed L_B (Becoming.EndogenousDetectionRace.viewB dD θ) T) =
+                        true) ∧
+                    ∀ (θ : Nat → Bool),
+                      alarmB
+                          (Becoming.EndogenousDetectionRace.feed L_B (Becoming.EndogenousDetectionRace.viewB dS θ) T) =
+                        false)) ∧
+            ∀ (dD dS : Nat → Bool),
+              dD 0 = false →
+                dD 1 = true →
+                  (∀ (t : Nat), dS t = false) →
+                    ∀ (θ : Nat → Bool) (k : Nat),
+                      (Becoming.EndogenousDetectionRace.markCourse
+                            (Becoming.EndogenousDetectionRace.feedStep Becoming.EndogenousDetectionRace.exchangeLoop
+                              fun j =>
+                              (Becoming.EndogenousDetectionRace.viewA θ j,
+                                Becoming.EndogenousDetectionRace.viewB dD θ j))
+                            (fun b => b.snd) Becoming.RuleCapture.CarrierCounts.hi Becoming.RuleCapture.Second.oneToOne
+                            Becoming.RuleCapture.CarrierCounts.lo (fun x => true)
+                            ((Becoming.EndogenousDetectionRace.s20, 0, false), Becoming.RuleCapture.CarrierCounts.hi)
+                            (3 + k)).snd.disfavours

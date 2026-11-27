@@ -140,6 +140,11 @@ name = "ScaleIrreducibility"
 srcDir = "scale-irreducibility"
 roots = ["ScaleIrreducibility"]
 
+[[lean_lib]]
+name = "SharedEncounter"
+srcDir = "../../../../shared-encounter/lean"
+roots = ["Becoming.SharedEncounter"]
+
 # --- Domain Bridges (Mathlib) ---
 
 [[lean_lib]]

@@ -888,7 +888,10 @@
       "Becoming.Flow.unselected_beyond_pool": "Becoming.World.withRest_unselected_beyond_pool",
       "Becoming.Flow.act_selected_by_pool": "Becoming.World.withRest_act_selected_by_pool",
       "Becoming.Direction.widening_selected_by_pool": "Becoming.World.withRest_widening_selected_by_pool",
-      "Becoming.World.comes_to_rest_unrefuted": "Becoming.World.withRest_comes_to_rest_unrefuted"
+      "Becoming.World.comes_to_rest_unrefuted": "Becoming.World.withRest_comes_to_rest_unrefuted",
+      "Becoming.UnifiedDrawdown.parametric_local_accounts_depletion": "Becoming.World.ReadOffExchange.parametric_local_accounts_depletion",
+      "Becoming.EndogenousOrder.assorted_wide_scope_emerges": "Becoming.World.withRest_assorted_wide_scope_emerges",
+      "Becoming.EvolutionaryDrawdown.derived_surplus_drawdown_collapse": "Becoming.World.ReadOffExchange.derived_surplus_drawdown_collapse"
     },
     "reading": {
       "name": "requirement read as response",

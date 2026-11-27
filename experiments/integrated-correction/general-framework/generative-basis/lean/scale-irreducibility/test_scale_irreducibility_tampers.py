@@ -35,6 +35,7 @@ MODULES = (
     ("ScaleIrreducibility.ContinuousMargin", PKG_SRC_DIR / "ContinuousMargin.lean"),
     ("ScaleIrreducibility.OperatorBoundary", PKG_SRC_DIR / "OperatorBoundary.lean"),
     ("ScaleIrreducibility.PeriodicTable", PKG_SRC_DIR / "PeriodicTable.lean"),
+    ("ScaleIrreducibility.LearnedInterface", PKG_SRC_DIR / "LearnedInterface.lean"),
     ("ScaleIrreducibility", PACKAGE_DIR / "ScaleIrreducibility.lean"),
 )
 STANDARD_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
@@ -116,7 +117,7 @@ def audit_module_axioms_exact(
             thms += 1
         if axs:
             with_axioms[fqn] = axs
-        if mod_name == "ScaleIrreducibility.Core":
+        if mod_name in ("ScaleIrreducibility.Core", "ScaleIrreducibility.LearnedInterface"):
             require(not axs, f"[{mod_name}] Core theorem/def {fqn} must have 0 axioms; got {axs}")
         else:
             require(set(axs).issubset(STANDARD_AXIOMS), f"[{mod_name}] Non-standard axioms in {fqn}: {axs}")
@@ -323,7 +324,8 @@ def main() -> int:
     paths = {name: index[name][0] for name in order}
     sources = {name: paths[name].read_bytes() for name in order}
 
-    prebuilt_lib = checker.resolve_mathlib_project() / ".lake/build/lib/lean"
+    local_lib = LEAN_WS / ".lake/build/lib/lean"
+    prebuilt_lib = local_lib if local_lib.is_dir() else (checker.resolve_mathlib_project() / ".lake/build/lib/lean")
     if prebuilt_lib.is_dir():
         compile_targets = [name for name in order if name.startswith("ScaleIrreducibility")]
         extra_libs = [prebuilt_lib, *ml_libs]
@@ -344,8 +346,9 @@ def main() -> int:
             out_olean = build_dir / (mod_name.replace(".", "/") + ".olean")
             out_olean.parent.mkdir(parents=True, exist_ok=True)
             is_pkg = mod_name.startswith("ScaleIrreducibility")
-            run_cwd = PACKAGE_DIR if is_pkg else LEAN_WS
-            src_arg = (mod_name.replace(".", "/") + ".lean") if is_pkg else str(paths[mod_name])
+            mod_root = paths[mod_name].parents[len(mod_name.split(".")) - 1]
+            run_cwd = PACKAGE_DIR if is_pkg else mod_root
+            src_arg = (mod_name.replace(".", "/") + ".lean") if is_pkg else str(paths[mod_name].relative_to(mod_root))
             res = subprocess.run(
                 [*command, "-o", str(out_olean), src_arg],
                 env=lean_env,

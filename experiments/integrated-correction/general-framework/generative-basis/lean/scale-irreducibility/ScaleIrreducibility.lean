@@ -2,6 +2,7 @@ import ScaleIrreducibility.Core
 import ScaleIrreducibility.ContinuousMargin
 import ScaleIrreducibility.OperatorBoundary
 import ScaleIrreducibility.PeriodicTable
+import ScaleIrreducibility.LearnedInterface
 
 /-!
 # Scale Irreducibility and Constructive Recursive Hierarchy (`ScaleIrreducibility`)

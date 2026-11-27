@@ -1,0 +1,980 @@
+GenerativeViability.Plant : Type → Type → Type
+@GenerativeViability.Plant.stepDebit : {X Act : Type} →
+  GenerativeViability.Plant X Act → X → Act → Becoming.EndogenousHeadroomDP.ExtNat
+GenerativeViability.Partition : Type → Type
+GenerativeViability.Probe : Type → Type
+GenerativeViability.extLt : Becoming.EndogenousHeadroomDP.ExtNat → Becoming.EndogenousHeadroomDP.ExtNat → Bool
+GenerativeViability.ExtLt : Becoming.EndogenousHeadroomDP.ExtNat → Becoming.EndogenousHeadroomDP.ExtNat → Prop
+GenerativeViability.extLt_fin_iff : ∀ (a b : Nat),
+  GenerativeViability.ExtLt (Becoming.EndogenousHeadroomDP.ExtNat.fin a) (Becoming.EndogenousHeadroomDP.ExtNat.fin b) ↔
+    a < b
+@GenerativeViability.extLe_antisymm : ∀ {x y : Becoming.EndogenousHeadroomDP.ExtNat},
+  Becoming.EndogenousHeadroomDP.ExtLe x y → Becoming.EndogenousHeadroomDP.ExtLe y x → x = y
+@GenerativeViability.extLt_not_le : ∀ {x y : Becoming.EndogenousHeadroomDP.ExtNat},
+  GenerativeViability.ExtLt x y → ¬Becoming.EndogenousHeadroomDP.ExtLe y x
+@GenerativeViability.extLt_of_lt_le : ∀ {x y z : Becoming.EndogenousHeadroomDP.ExtNat},
+  GenerativeViability.ExtLt x y → Becoming.EndogenousHeadroomDP.ExtLe y z → GenerativeViability.ExtLt x z
+@GenerativeViability.extLt_of_le_lt : ∀ {x y z : Becoming.EndogenousHeadroomDP.ExtNat},
+  Becoming.EndogenousHeadroomDP.ExtLe x y → GenerativeViability.ExtLt y z → GenerativeViability.ExtLt x z
+GenerativeViability.extLe_fin_zero : ∀ (x : Becoming.EndogenousHeadroomDP.ExtNat),
+  Becoming.EndogenousHeadroomDP.ExtLe (Becoming.EndogenousHeadroomDP.ExtNat.fin 0) x
+GenerativeViability.extAdd_fin_zero_left : ∀ (x : Becoming.EndogenousHeadroomDP.ExtNat),
+  Becoming.EndogenousHeadroomDP.extAdd (Becoming.EndogenousHeadroomDP.ExtNat.fin 0) x = x
+GenerativeViability.extAdd_inf_left : ∀ (x : Becoming.EndogenousHeadroomDP.ExtNat),
+  Becoming.EndogenousHeadroomDP.extAdd Becoming.EndogenousHeadroomDP.ExtNat.inf x =
+    Becoming.EndogenousHeadroomDP.ExtNat.inf
+@GenerativeViability.extAdd_mono : ∀ {a₁ a₂ b₁ b₂ : Becoming.EndogenousHeadroomDP.ExtNat},
+  Becoming.EndogenousHeadroomDP.ExtLe a₁ a₂ →
+    Becoming.EndogenousHeadroomDP.ExtLe b₁ b₂ →
+      Becoming.EndogenousHeadroomDP.ExtLe (Becoming.EndogenousHeadroomDP.extAdd a₁ b₁)
+        (Becoming.EndogenousHeadroomDP.extAdd a₂ b₂)
+GenerativeViability.extLe_add_left : ∀ (a : Nat) (x : Becoming.EndogenousHeadroomDP.ExtNat),
+  Becoming.EndogenousHeadroomDP.ExtLe (Becoming.EndogenousHeadroomDP.ExtNat.fin a)
+    (Becoming.EndogenousHeadroomDP.extAdd (Becoming.EndogenousHeadroomDP.ExtNat.fin a) x)
+GenerativeViability.extLe_add_right : ∀ (x : Becoming.EndogenousHeadroomDP.ExtNat) (b : Nat),
+  Becoming.EndogenousHeadroomDP.ExtLe x
+    (Becoming.EndogenousHeadroomDP.extAdd x (Becoming.EndogenousHeadroomDP.ExtNat.fin b))
+GenerativeViability.extAdd_assoc : ∀ (x y z : Becoming.EndogenousHeadroomDP.ExtNat),
+  Becoming.EndogenousHeadroomDP.extAdd (Becoming.EndogenousHeadroomDP.extAdd x y) z =
+    Becoming.EndogenousHeadroomDP.extAdd x (Becoming.EndogenousHeadroomDP.extAdd y z)
+GenerativeViability.extAdd_fin_lt_right : ∀ (v : Nat) {a b : Nat},
+  a < b →
+    GenerativeViability.ExtLt
+      (Becoming.EndogenousHeadroomDP.extAdd (Becoming.EndogenousHeadroomDP.ExtNat.fin v)
+        (Becoming.EndogenousHeadroomDP.ExtNat.fin a))
+      (Becoming.EndogenousHeadroomDP.extAdd (Becoming.EndogenousHeadroomDP.ExtNat.fin v)
+        (Becoming.EndogenousHeadroomDP.ExtNat.fin b))
+GenerativeViability.memNat : Nat → List Nat → Bool
+@GenerativeViability.memNat_true_iff : ∀ {x : Nat} {l : List Nat}, GenerativeViability.memNat x l = true ↔ x ∈ l
+@GenerativeViability.memNat_false_iff : ∀ {x : Nat} {l : List Nat}, GenerativeViability.memNat x l = false ↔ ¬x ∈ l
+GenerativeViability.dedupNat : List Nat → List Nat
+@GenerativeViability.mem_dedupNat_iff : ∀ {a : Nat} {l : List Nat}, a ∈ GenerativeViability.dedupNat l ↔ a ∈ l
+GenerativeViability.distinct_dedupNat : ∀ (l : List Nat), Becoming.Distinct (GenerativeViability.dedupNat l)
+GenerativeViability.dedupNat_length_le : ∀ (l : List Nat), (GenerativeViability.dedupNat l).length ≤ l.length
+@GenerativeViability.classCount : {X : Type} → List X → GenerativeViability.Partition X → Nat
+@GenerativeViability.classCount_le_length : ∀ {X : Type} (xs : List X) (O : GenerativeViability.Partition X),
+  GenerativeViability.classCount xs O ≤ xs.length
+GenerativeViability.tri : Nat → Nat
+GenerativeViability.prod_succ_even : ∀ (n : Nat), ∃ k, n * (n + 1) = k * 2
+GenerativeViability.tri_twice : ∀ (n : Nat), GenerativeViability.tri n * 2 = n * (n + 1)
+GenerativeViability.tri_succ : ∀ (n : Nat), GenerativeViability.tri (n + 1) = GenerativeViability.tri n + n + 1
+@GenerativeViability.tri_mono : ∀ {m n : Nat}, m ≤ n → GenerativeViability.tri m ≤ GenerativeViability.tri n
+GenerativeViability.pairCode : Nat → Nat → Nat
+@GenerativeViability.pairCode_lt_of_sum_lt : ∀ {a₁ b₁ a₂ b₂ : Nat},
+  a₁ + b₁ < a₂ + b₂ → GenerativeViability.pairCode a₁ b₁ < GenerativeViability.pairCode a₂ b₂
+@GenerativeViability.pairCode_inj : ∀ {a₁ b₁ a₂ b₂ : Nat},
+  GenerativeViability.pairCode a₁ b₁ = GenerativeViability.pairCode a₂ b₂ → a₁ = a₂ ∧ b₁ = b₂
+@GenerativeViability.splitBy : {X : Type} →
+  GenerativeViability.Partition X → GenerativeViability.Probe X → GenerativeViability.Partition X
+@GenerativeViability.Refines : {X : Type} →
+  List X → GenerativeViability.Partition X → GenerativeViability.Partition X → Prop
+@GenerativeViability.prodOnt : {X : Type} →
+  GenerativeViability.Partition X → GenerativeViability.Partition X → GenerativeViability.Partition X
+@GenerativeViability.splitBy_refines : ∀ {X : Type} (xs : List X) (O : GenerativeViability.Partition X)
+  (p : GenerativeViability.Probe X), GenerativeViability.Refines xs (GenerativeViability.splitBy O p) O
+@GenerativeViability.prodOnt_refines_left : ∀ {X : Type} (xs : List X) (O₁ O₂ : GenerativeViability.Partition X),
+  GenerativeViability.Refines xs (GenerativeViability.prodOnt O₁ O₂) O₁
+@GenerativeViability.prodOnt_refines_right : ∀ {X : Type} (xs : List X) (O₁ O₂ : GenerativeViability.Partition X),
+  GenerativeViability.Refines xs (GenerativeViability.prodOnt O₁ O₂) O₂
+@GenerativeViability.hasSplitWitness : {X : Type} →
+  List X → GenerativeViability.Partition X → GenerativeViability.Partition X → Bool
+@GenerativeViability.hasSplitWitness_false_refines : ∀ {X : Type} {xs : List X}
+  {O O' : GenerativeViability.Partition X},
+  GenerativeViability.hasSplitWitness xs O O' = false → GenerativeViability.Refines xs O O'
+@GenerativeViability.hasSplitWitness_true_exists : ∀ {X : Type} {xs : List X} {O O' : GenerativeViability.Partition X},
+  GenerativeViability.hasSplitWitness xs O O' = true →
+    ∃ x, x ∈ xs ∧ ∃ y, y ∈ xs ∧ O.obs x = O.obs y ∧ O'.obs x ≠ O'.obs y
+@GenerativeViability.classCount_le_of_refines : ∀ {X : Type} {xs : List X} {O' O : GenerativeViability.Partition X},
+  GenerativeViability.Refines xs O' O → GenerativeViability.classCount xs O ≤ GenerativeViability.classCount xs O'
+@GenerativeViability.length_filter_erase_lt : ∀ {l : List Nat} {c : Nat},
+  c ∈ l → (List.filter (fun d => !d.beq c) l).length + 1 ≤ l.length
+@GenerativeViability.classCount_lt_of_refines_split : ∀ {X : Type} {xs : List X}
+  {O' O : GenerativeViability.Partition X},
+  GenerativeViability.Refines xs O' O →
+    ∀ {x₁ x₂ : X},
+      x₁ ∈ xs →
+        x₂ ∈ xs →
+          O.obs x₁ = O.obs x₂ →
+            O'.obs x₁ ≠ O'.obs x₂ → GenerativeViability.classCount xs O < GenerativeViability.classCount xs O'
+@GenerativeViability.refines_of_classCount_eq : ∀ {X : Type} {xs : List X} {O' O : GenerativeViability.Partition X},
+  GenerativeViability.Refines xs O' O →
+    GenerativeViability.classCount xs O' ≤ GenerativeViability.classCount xs O → GenerativeViability.Refines xs O O'
+@GenerativeViability.fiber : {X : Type} → List X → GenerativeViability.Partition X → Nat → List X
+@GenerativeViability.mem_fiber_iff : ∀ {X : Type} {xs : List X} {O : GenerativeViability.Partition X} {b : Nat} {y : X},
+  y ∈ GenerativeViability.fiber xs O b ↔ y ∈ xs ∧ O.obs y = b
+@GenerativeViability.fiberBelief : {X : Type} → GenerativeViability.Partition X → Nat → X → Option Nat
+@GenerativeViability.fiberHeadroom : {X Act : Type} →
+  List X →
+    List Act →
+      (X → Act → Becoming.EndogenousHeadroomDP.ExtNat) →
+        GenerativeViability.Partition X → Nat → Becoming.EndogenousHeadroomDP.ExtNat
+@GenerativeViability.totalBurden : {X Act : Type} →
+  List X →
+    List Act →
+      (X → Act → Becoming.EndogenousHeadroomDP.ExtNat) →
+        (GenerativeViability.Partition X → Nat) →
+          GenerativeViability.Partition X → Nat → Becoming.EndogenousHeadroomDP.ExtNat
+@GenerativeViability.worstTotalBurden : {X Act : Type} →
+  List X →
+    List Act →
+      (X → Act → Becoming.EndogenousHeadroomDP.ExtNat) →
+        (GenerativeViability.Partition X → Nat) → GenerativeViability.Partition X → Becoming.EndogenousHeadroomDP.ExtNat
+@GenerativeViability.FiberViable : {X Act : Type} →
+  GenerativeViability.Plant X Act →
+    List X →
+      List Act → (GenerativeViability.Partition X → Nat) → (X → Nat) → GenerativeViability.Partition X → Nat → Prop
+@GenerativeViability.remedyDraw_fiberBelief_eq_foldExtMax_fiber : ∀ {X Act : Type} (xs : List X)
+  (stepDebit : X → Act → Becoming.EndogenousHeadroomDP.ExtNat) (O : GenerativeViability.Partition X) (b : Nat)
+  (a : Act),
+  Becoming.EndogenousHeadroomDP.remedyDraw xs (fun act x => stepDebit x act) a (GenerativeViability.fiberBelief O b) =
+    Becoming.EndogenousHeadroomDP.foldExtMax (GenerativeViability.fiber xs O b) fun y => stepDebit y a
+@GenerativeViability.fiberHeadroom_eq_foldExtMin : ∀ {X Act : Type} (xs : List X) (acts : List Act)
+  (stepDebit : X → Act → Becoming.EndogenousHeadroomDP.ExtNat) (O : GenerativeViability.Partition X) (b : Nat),
+  GenerativeViability.fiberHeadroom xs acts stepDebit O b =
+    Becoming.EndogenousHeadroomDP.foldExtMin acts fun a =>
+      Becoming.EndogenousHeadroomDP.foldExtMax (GenerativeViability.fiber xs O b) fun y => stepDebit y a
+@GenerativeViability.foldExtMin_mono_on : ∀ {α : Type} {f g : α → Becoming.EndogenousHeadroomDP.ExtNat} {l : List α},
+  (∀ (a : α), a ∈ l → Becoming.EndogenousHeadroomDP.ExtLe (f a) (g a)) →
+    Becoming.EndogenousHeadroomDP.ExtLe (Becoming.EndogenousHeadroomDP.foldExtMin l f)
+      (Becoming.EndogenousHeadroomDP.foldExtMin l g)
+@GenerativeViability.fiberHeadroom_mono_of_subset : ∀ {X Act : Type} (xs : List X) (acts : List Act)
+  (stepDebit : X → Act → Becoming.EndogenousHeadroomDP.ExtNat) {O O' : GenerativeViability.Partition X} {b' b : Nat},
+  (∀ (y : X), y ∈ GenerativeViability.fiber xs O' b' → y ∈ GenerativeViability.fiber xs O b) →
+    Becoming.EndogenousHeadroomDP.ExtLe (GenerativeViability.fiberHeadroom xs acts stepDebit O' b')
+      (GenerativeViability.fiberHeadroom xs acts stepDebit O b)
+@GenerativeViability.fiberHeadroom_mono_of_refines : ∀ {X Act : Type} (xs : List X) (acts : List Act)
+  (stepDebit : X → Act → Becoming.EndogenousHeadroomDP.ExtNat) (O O' : GenerativeViability.Partition X),
+  GenerativeViability.Refines xs O' O →
+    ∀ (x : X),
+      x ∈ xs →
+        Becoming.EndogenousHeadroomDP.ExtLe (GenerativeViability.fiberHeadroom xs acts stepDebit O' (O'.obs x))
+          (GenerativeViability.fiberHeadroom xs acts stepDebit O (O.obs x))
+@GenerativeViability.noise_split_weakly_worsens_and_strict_of_fin : ∀ {X Act : Type} (xs : List X) (acts : List Act)
+  (stepDebit : X → Act → Becoming.EndogenousHeadroomDP.ExtNat) (ifaceDraw : GenerativeViability.Partition X → Nat)
+  (O O' : GenerativeViability.Partition X),
+  GenerativeViability.Refines xs O' O →
+    (∀ (x : X),
+        x ∈ xs → ∀ (y : X), y ∈ xs → O.obs x = O.obs y → ∀ (a : Act), a ∈ acts → stepDebit x a = stepDebit y a) →
+      ifaceDraw O ≤ ifaceDraw O' →
+        ∀ (x : X),
+          x ∈ xs →
+            Becoming.EndogenousHeadroomDP.ExtLe
+                (GenerativeViability.totalBurden xs acts stepDebit ifaceDraw O (O.obs x))
+                (GenerativeViability.totalBurden xs acts stepDebit ifaceDraw O' (O'.obs x)) ∧
+              ∀ (v : Nat),
+                GenerativeViability.fiberHeadroom xs acts stepDebit O (O.obs x) =
+                    Becoming.EndogenousHeadroomDP.ExtNat.fin v →
+                  ifaceDraw O < ifaceDraw O' →
+                    GenerativeViability.ExtLt (GenerativeViability.totalBurden xs acts stepDebit ifaceDraw O (O.obs x))
+                      (GenerativeViability.totalBurden xs acts stepDebit ifaceDraw O' (O'.obs x))
+@GenerativeViability.probeDebitOf : {X : Type} → Option (Nat × GenerativeViability.Probe X) → Nat
+GenerativeViability.stepReserve : Nat → Nat → Nat → Nat
+GenerativeViability.ReceiptEntry : Type
+GenerativeViability.ReceiptHistory : Type
+GenerativeViability.latestObsClass : GenerativeViability.ReceiptHistory → Nat
+GenerativeViability.resLB : GenerativeViability.ReceiptHistory → Nat
+GenerativeViability.ClosedState : Type → Type
+@GenerativeViability.initClosedState : {X : Type} →
+  GenerativeViability.Partition X → X → Nat → GenerativeViability.ClosedState X
+@GenerativeViability.compatible : {X : Type} →
+  List X → GenerativeViability.Partition X → GenerativeViability.ReceiptHistory → List X
+@GenerativeViability.RefineAdmissible : {X Act : Type} →
+  List X →
+    List Act →
+      (X → Act → Becoming.EndogenousHeadroomDP.ExtNat) →
+        (GenerativeViability.Partition X → Nat) →
+          Nat → GenerativeViability.Partition X → Nat → GenerativeViability.Probe X → Prop
+@GenerativeViability.refineAdmissibleBool : {X Act : Type} →
+  List X →
+    List Act →
+      (X → Act → Becoming.EndogenousHeadroomDP.ExtNat) →
+        (GenerativeViability.Partition X → Nat) →
+          Nat → GenerativeViability.Partition X → Nat → GenerativeViability.Probe X → Bool
+@GenerativeViability.refineAdmissibleBool_true_iff : ∀ {X Act : Type} (dom : List X) (acts : List Act)
+  (stepDebit : X → Act → Becoming.EndogenousHeadroomDP.ExtNat) (ifaceDraw : GenerativeViability.Partition X → Nat)
+  (floor : Nat) (O : GenerativeViability.Partition X) (resBound : Nat) (p : GenerativeViability.Probe X),
+  GenerativeViability.refineAdmissibleBool dom acts stepDebit ifaceDraw floor O resBound p = true ↔
+    GenerativeViability.RefineAdmissible dom acts stepDebit ifaceDraw floor O resBound p
+@GenerativeViability.selectProbeAux : {X Act : Type} →
+  List X →
+    List Act →
+      (X → Act → Becoming.EndogenousHeadroomDP.ExtNat) →
+        (GenerativeViability.Partition X → Nat) →
+          Nat →
+            GenerativeViability.Partition X →
+              Nat → Nat → List (GenerativeViability.Probe X) → Option (Nat × GenerativeViability.Probe X)
+@GenerativeViability.selectProbe : {X Act : Type} →
+  List X →
+    List Act →
+      (X → Act → Becoming.EndogenousHeadroomDP.ExtNat) →
+        (GenerativeViability.Partition X → Nat) →
+          Nat →
+            GenerativeViability.Partition X →
+              List (GenerativeViability.Probe X) →
+                GenerativeViability.ReceiptHistory → Option (Nat × GenerativeViability.Probe X)
+@GenerativeViability.selectProbeAux_some : ∀ {X Act : Type} (dom : List X) (acts : List Act)
+  (stepDebit : X → Act → Becoming.EndogenousHeadroomDP.ExtNat) (ifaceDraw : GenerativeViability.Partition X → Nat)
+  (floor : Nat) (O : GenerativeViability.Partition X) (resBound idx : Nat) (probes : List (GenerativeViability.Probe X))
+  {k : Nat} {p : GenerativeViability.Probe X},
+  GenerativeViability.selectProbeAux dom acts stepDebit ifaceDraw floor O resBound idx probes = some (k, p) →
+    p ∈ probes ∧ GenerativeViability.RefineAdmissible dom acts stepDebit ifaceDraw floor O resBound p
+@GenerativeViability.selectProbeAux_none : ∀ {X Act : Type} (dom : List X) (acts : List Act)
+  (stepDebit : X → Act → Becoming.EndogenousHeadroomDP.ExtNat) (ifaceDraw : GenerativeViability.Partition X → Nat)
+  (floor : Nat) (O : GenerativeViability.Partition X) (resBound idx : Nat)
+  (probes : List (GenerativeViability.Probe X)),
+  GenerativeViability.selectProbeAux dom acts stepDebit ifaceDraw floor O resBound idx probes = none →
+    ∀ (p : GenerativeViability.Probe X),
+      p ∈ probes → ¬GenerativeViability.RefineAdmissible dom acts stepDebit ifaceDraw floor O resBound p
+@GenerativeViability.selectAction : {X Act : Type} →
+  List X →
+    List Act → (X → Act → Becoming.EndogenousHeadroomDP.ExtNat) → GenerativeViability.Partition X → Nat → Act → Act
+@GenerativeViability.executedAction : {X Act : Type} →
+  List X →
+    List Act →
+      (X → Act → Becoming.EndogenousHeadroomDP.ExtNat) →
+        (GenerativeViability.Partition X → Nat) →
+          Nat → List (GenerativeViability.Probe X) → Act → GenerativeViability.ClosedState X → Act
+@GenerativeViability.closedLoopStep : {X Act : Type} →
+  GenerativeViability.Plant X Act →
+    List X →
+      List Act →
+        (GenerativeViability.Partition X → Nat) →
+          List (GenerativeViability.Probe X) →
+            Act → GenerativeViability.ClosedState X → GenerativeViability.ClosedState X
+@GenerativeViability.closedLoopProcess : {X Act : Type} →
+  GenerativeViability.Plant X Act →
+    List X →
+      List Act →
+        (GenerativeViability.Partition X → Nat) →
+          List (GenerativeViability.Probe X) → Act → Generative.Process (GenerativeViability.ClosedState X) Unit
+@GenerativeViability.closedLoopTrace : {X Act : Type} →
+  GenerativeViability.Plant X Act →
+    List X →
+      List Act →
+        (GenerativeViability.Partition X → Nat) →
+          List (GenerativeViability.Probe X) →
+            Act → GenerativeViability.Partition X → X → Nat → Nat → GenerativeViability.ClosedState X
+@GenerativeViability.SafeConfigSet : {X Act : Type} →
+  GenerativeViability.Plant X Act →
+    List X → List Act → (GenerativeViability.Partition X → Nat) → GenerativeViability.ClosedState X → Prop
+@GenerativeViability.InductiveRenewSafe : {X Act : Type} →
+  GenerativeViability.Plant X Act →
+    List X →
+      List Act →
+        (GenerativeViability.Partition X → Nat) →
+          List (GenerativeViability.Probe X) → Act → (GenerativeViability.ClosedState X → Prop) → Prop
+@GenerativeViability.preSafe_implies_postStep_floor : ∀ {X Act : Type} (P : GenerativeViability.Plant X Act)
+  (xs : List X) (acts : List Act) (ifaceDraw : GenerativeViability.Partition X → Nat)
+  (probes : List (GenerativeViability.Probe X)) (fallback : Act) (st : GenerativeViability.ClosedState X),
+  (have pOpt := GenerativeViability.selectProbe xs acts P.stepDebit ifaceDraw P.floor st.O probes st.hist;
+    have O' :=
+      match pOpt with
+      | none => st.O
+      | some (fst, p) => GenerativeViability.splitBy st.O p;
+    have b' :=
+      match pOpt with
+      | none => GenerativeViability.latestObsClass st.hist
+      | some (fst, p) => GenerativeViability.pairCode (GenerativeViability.latestObsClass st.hist) (p.read st.x);
+    have a := GenerativeViability.selectAction xs acts P.stepDebit O' b' fallback;
+    P.infeasible st.x a = false ∧
+      P.floor + P.stepDraw st.x a + ifaceDraw O' + GenerativeViability.probeDebitOf pOpt ≤ st.res) →
+    P.floor ≤ (GenerativeViability.closedLoopStep P xs acts ifaceDraw probes fallback st).res
+@GenerativeViability.inductiveRenewSafe_gives_certificate : ∀ {X Act : Type} (P : GenerativeViability.Plant X Act)
+  (xs : List X) (acts : List Act) (ifaceDraw : GenerativeViability.Partition X → Nat)
+  (probes : List (GenerativeViability.Probe X)) (fallback : Act) (Inv : GenerativeViability.ClosedState X → Prop),
+  GenerativeViability.InductiveRenewSafe P xs acts ifaceDraw probes fallback Inv →
+    Becoming.Viability.Certificate (GenerativeViability.closedLoopProcess P xs acts ifaceDraw probes fallback)
+        (fun st => P.floor ≤ st.res) Inv ∧
+      ∀ (st : GenerativeViability.ClosedState X),
+        Inv st → P.floor ≤ (GenerativeViability.closedLoopStep P xs acts ifaceDraw probes fallback st).res
+@GenerativeViability.classCount_splitBy_gt_of_dom : ∀ {X : Type} (xs : List X) (O : GenerativeViability.Partition X)
+  (p : GenerativeViability.Probe X) (b : Nat),
+  GenerativeViability.classCount (GenerativeViability.fiber xs O b) O <
+      GenerativeViability.classCount (GenerativeViability.fiber xs O b) (GenerativeViability.splitBy O p) →
+    GenerativeViability.classCount xs O < GenerativeViability.classCount xs (GenerativeViability.splitBy O p)
+@GenerativeViability.headroom_gated_refinement_bound_and_kernel : ∀ {X Act : Type} (P : GenerativeViability.Plant X Act)
+  (xs : List X) (acts : List Act) (ifaceDraw : GenerativeViability.Partition X → Nat)
+  (probes : List (GenerativeViability.Probe X)) (O₀ : GenerativeViability.Partition X) (x₀ : X) (res₀ : Nat)
+  (fallback : Act) (Inv : GenerativeViability.ClosedState X → Prop),
+  GenerativeViability.InductiveRenewSafe P xs acts ifaceDraw probes fallback Inv →
+    Inv (GenerativeViability.initClosedState O₀ x₀ res₀) →
+      (∀ (t : Nat),
+          (GenerativeViability.closedLoopTrace P xs acts ifaceDraw probes fallback O₀ x₀ res₀ t).splitsTaken ≤
+            xs.length - GenerativeViability.classCount xs O₀) ∧
+        (∀ (t : Nat),
+            have st := GenerativeViability.closedLoopTrace P xs acts ifaceDraw probes fallback O₀ x₀ res₀ t;
+            GenerativeViability.selectProbe xs acts P.stepDebit ifaceDraw P.floor st.O probes st.hist = none →
+              ∀ (p : GenerativeViability.Probe X),
+                p ∈ probes →
+                  ¬GenerativeViability.RefineAdmissible (GenerativeViability.compatible xs st.O st.hist) acts
+                      P.stepDebit ifaceDraw P.floor st.O (GenerativeViability.resLB st.hist) p) ∧
+          Becoming.Viability.Kernel (GenerativeViability.closedLoopProcess P xs acts ifaceDraw probes fallback)
+            (fun st => P.floor ≤ st.res) (GenerativeViability.initClosedState O₀ x₀ res₀)
+@GenerativeViability.two_runs_same_post_history_agree : ∀ {X Act : Type} (xs : List X) (acts : List Act)
+  (stepDebit : X → Act → Becoming.EndogenousHeadroomDP.ExtNat) (ifaceDraw : GenerativeViability.Partition X → Nat)
+  (floor : Nat) (probes : List (GenerativeViability.Probe X)) (fallback : Act)
+  (st₁ st₂ : GenerativeViability.ClosedState X),
+  st₁.O = st₂.O →
+    st₁.hist = st₂.hist →
+      (∀ (idx : Nat) (p : GenerativeViability.Probe X),
+          GenerativeViability.selectProbe xs acts stepDebit ifaceDraw floor st₁.O probes st₁.hist = some (idx, p) →
+            p.read st₁.x = p.read st₂.x) →
+        GenerativeViability.selectProbe xs acts stepDebit ifaceDraw floor st₁.O probes st₁.hist =
+            GenerativeViability.selectProbe xs acts stepDebit ifaceDraw floor st₂.O probes st₂.hist ∧
+          GenerativeViability.executedAction xs acts stepDebit ifaceDraw floor probes fallback st₁ =
+            GenerativeViability.executedAction xs acts stepDebit ifaceDraw floor probes fallback st₂
+@GenerativeViability.CandidateSplitProposal : {X : Type} →
+  GenerativeViability.Partition X → GenerativeViability.Probe X → X → X → Prop
+@GenerativeViability.empirical_residual_triggers_split_proposal : ∀ {X Act : Type} (P : GenerativeViability.Plant X Act)
+  (xs : List X) (acts : List Act) (ifaceDraw : GenerativeViability.Partition X → Nat)
+  (probes : List (GenerativeViability.Probe X)) (fallback : Act) (O₀ : GenerativeViability.Partition X) (b₀ res₀ : Nat)
+  {x₁ x₂ : X},
+  x₁ ∈ GenerativeViability.fiber xs O₀ b₀ →
+    x₂ ∈ GenerativeViability.fiber xs O₀ b₀ →
+      (have st₁ :=
+          GenerativeViability.closedLoopStep P xs acts ifaceDraw probes fallback
+            (GenerativeViability.initClosedState O₀ x₁ res₀);
+        have st₂ :=
+          GenerativeViability.closedLoopStep P xs acts ifaceDraw probes fallback
+            (GenerativeViability.initClosedState O₀ x₂ res₀);
+        GenerativeViability.resLB st₁.hist ≠ GenerativeViability.resLB st₂.hist) →
+        (∀ (y₁ : X),
+            y₁ ∈ GenerativeViability.fiber xs O₀ b₀ →
+              ∀ (y₂ : X), y₂ ∈ GenerativeViability.fiber xs O₀ b₀ → y₁ ≠ y₂ → ∃ p, p ∈ probes ∧ p.read y₁ ≠ p.read y₂) →
+          x₁ ≠ x₂ ∧
+            ∃ p,
+              p ∈ probes ∧
+                GenerativeViability.CandidateSplitProposal O₀ p x₁ x₂ ∧
+                  GenerativeViability.classCount xs O₀ <
+                    GenerativeViability.classCount xs (GenerativeViability.splitBy O₀ p)
+@GenerativeViability.closedLoop_equal_probe_residual_triggers_split : ∀ {X Act : Type}
+  (P : GenerativeViability.Plant X Act) (xs : List X) (acts : List Act)
+  (ifaceDraw : GenerativeViability.Partition X → Nat) (probes : List (GenerativeViability.Probe X)) (fallback : Act)
+  (O₀ : GenerativeViability.Partition X) (b₀ res₀ : Nat) {x₁ x₂ : X},
+  x₁ ∈ GenerativeViability.fiber xs O₀ b₀ →
+    x₂ ∈ GenerativeViability.fiber xs O₀ b₀ →
+      (∀ (idx : Nat) (p' : GenerativeViability.Probe X),
+          GenerativeViability.selectProbe xs acts P.stepDebit ifaceDraw P.floor O₀ probes
+                [{ obsClass := b₀, obsRes := res₀, probeRead := none }] =
+              some (idx, p') →
+            p'.read x₁ = p'.read x₂) →
+        (have st₁ :=
+            GenerativeViability.closedLoopStep P xs acts ifaceDraw probes fallback
+              (GenerativeViability.initClosedState O₀ x₁ res₀);
+          have st₂ :=
+            GenerativeViability.closedLoopStep P xs acts ifaceDraw probes fallback
+              (GenerativeViability.initClosedState O₀ x₂ res₀);
+          GenerativeViability.resLB st₁.hist ≠ GenerativeViability.resLB st₂.hist) →
+          (∀ (y₁ : X),
+              y₁ ∈ GenerativeViability.fiber xs O₀ b₀ →
+                ∀ (y₂ : X),
+                  y₂ ∈ GenerativeViability.fiber xs O₀ b₀ → y₁ ≠ y₂ → ∃ p, p ∈ probes ∧ p.read y₁ ≠ p.read y₂) →
+            GenerativeViability.executedAction xs acts P.stepDebit ifaceDraw P.floor probes fallback
+                  (GenerativeViability.initClosedState O₀ x₁ res₀) =
+                GenerativeViability.executedAction xs acts P.stepDebit ifaceDraw P.floor probes fallback
+                  (GenerativeViability.initClosedState O₀ x₂ res₀) ∧
+              x₁ ≠ x₂ ∧
+                ∃ p,
+                  p ∈ probes ∧
+                    GenerativeViability.CandidateSplitProposal O₀ p x₁ x₂ ∧
+                      GenerativeViability.classCount xs O₀ <
+                        GenerativeViability.classCount xs (GenerativeViability.splitBy O₀ p)
+@GenerativeViability.synthesizeResidualProbe : {X Act : Type} →
+  GenerativeViability.Plant X Act → GenerativeViability.Partition X → Act → Nat → GenerativeViability.Probe X
+@GenerativeViability.synthesizeResidualProbe_separates : ∀ {X Act : Type} (P : GenerativeViability.Plant X Act)
+  (xs : List X) (O₀ : GenerativeViability.Partition X) (a : Act) (probeDraw : Nat) {x₁ x₂ : X},
+  x₁ ∈ xs →
+    x₂ ∈ xs →
+      O₀.obs x₁ = O₀.obs x₂ →
+        O₀.obs (P.next x₁ a) ≠ O₀.obs (P.next x₂ a) ∨ P.stepDraw x₁ a ≠ P.stepDraw x₂ a →
+          have p := GenerativeViability.synthesizeResidualProbe P O₀ a probeDraw;
+          GenerativeViability.CandidateSplitProposal O₀ p x₁ x₂ ∧
+            GenerativeViability.classCount xs O₀ < GenerativeViability.classCount xs (GenerativeViability.splitBy O₀ p)
+@GenerativeViability.selectProbe_some_of_mem_unique : ∀ {X Act : Type} (xs : List X) (acts : List Act)
+  (stepDebit : X → Act → Becoming.EndogenousHeadroomDP.ExtNat) (ifaceDraw : GenerativeViability.Partition X → Nat)
+  (floor : Nat) (O : GenerativeViability.Partition X) (probes : List (GenerativeViability.Probe X))
+  (hist : GenerativeViability.ReceiptHistory) (p : GenerativeViability.Probe X),
+  p ∈ probes →
+    GenerativeViability.RefineAdmissible (GenerativeViability.compatible xs O hist) acts stepDebit ifaceDraw floor O
+        (GenerativeViability.resLB hist) p →
+      (∀ (q : GenerativeViability.Probe X),
+          q ∈ probes →
+            GenerativeViability.RefineAdmissible (GenerativeViability.compatible xs O hist) acts stepDebit ifaceDraw
+                floor O (GenerativeViability.resLB hist) q →
+              q = p) →
+        ∃ idx, GenerativeViability.selectProbe xs acts stepDebit ifaceDraw floor O probes hist = some (idx, p)
+@GenerativeViability.universal_tension_split_opens_correction : ∀ {X Act : Type} (P : GenerativeViability.Plant X Act)
+  (xs : List X) (acts : List Act) (ifaceDraw : GenerativeViability.Partition X → Nat)
+  (O₀ : GenerativeViability.Partition X) (probes : List (GenerativeViability.Probe X)) (fallback : Act) (x₀ : X)
+  (res₀ : Nat) (p : GenerativeViability.Probe X) (acceptable : X → Act → Prop),
+  x₀ ∈ xs →
+    acts ≠ [] →
+      p ∈ probes →
+        GenerativeViability.RefineAdmissible
+            (GenerativeViability.compatible xs O₀ (GenerativeViability.initClosedState O₀ x₀ res₀).hist) acts
+            P.stepDebit ifaceDraw P.floor O₀ res₀ p →
+          (∀ (q : GenerativeViability.Probe X),
+              q ∈ probes →
+                GenerativeViability.RefineAdmissible
+                    (GenerativeViability.compatible xs O₀ (GenerativeViability.initClosedState O₀ x₀ res₀).hist) acts
+                    P.stepDebit ifaceDraw P.floor O₀ res₀ q →
+                  q = p) →
+            (∃ y₁ y₂, O₀.obs y₁ = O₀.obs y₂ ∧ ∀ (a : Act), ¬(acceptable y₁ a ∧ acceptable y₂ a)) →
+              (∃ π, ∀ (s : X), acceptable s (π ((GenerativeViability.splitBy O₀ p).obs s))) →
+                have st₀ := GenerativeViability.initClosedState O₀ x₀ res₀;
+                have st₁ := GenerativeViability.closedLoopStep P xs acts ifaceDraw probes fallback st₀;
+                st₁.O = GenerativeViability.splitBy O₀ p ∧
+                  GenerativeViability.classCount xs O₀ < GenerativeViability.classCount xs st₁.O ∧
+                    P.floor ≤ st₁.res ∧
+                      Becoming.OpenedCorrection.OpensAlong
+                        (GenerativeViability.closedLoopProcess P xs acts ifaceDraw probes fallback)
+                        (fun st s => st.O.obs s) acceptable (fun st x => P.floor ≤ st.res) st₀ st₁
+@GenerativeViability.universal_residual_synthesis_opens_correction : ∀ {X Act : Type}
+  (P : GenerativeViability.Plant X Act) (xs : List X) (acts : List Act)
+  (ifaceDraw : GenerativeViability.Partition X → Nat) (O₀ : GenerativeViability.Partition X) (a_synth : Act)
+  (probeDraw : Nat) (fallback : Act) (x₀ : X) (res₀ : Nat) {x₁ x₂ : X} (acceptable : X → Act → Prop),
+  x₀ ∈ xs →
+    acts ≠ [] →
+      x₁ ∈ GenerativeViability.compatible xs O₀ (GenerativeViability.initClosedState O₀ x₀ res₀).hist →
+        x₂ ∈ GenerativeViability.compatible xs O₀ (GenerativeViability.initClosedState O₀ x₀ res₀).hist →
+          O₀.obs (P.next x₁ a_synth) ≠ O₀.obs (P.next x₂ a_synth) ∨ P.stepDraw x₁ a_synth ≠ P.stepDraw x₂ a_synth →
+            (have p := GenerativeViability.synthesizeResidualProbe P O₀ a_synth probeDraw;
+              have dom := GenerativeViability.compatible xs O₀ (GenerativeViability.initClosedState O₀ x₀ res₀).hist;
+              GenerativeViability.ExtLt
+                (GenerativeViability.worstTotalBurden dom acts P.stepDebit ifaceDraw (GenerativeViability.splitBy O₀ p))
+                (GenerativeViability.worstTotalBurden dom acts P.stepDebit ifaceDraw O₀)) →
+              (have p := GenerativeViability.synthesizeResidualProbe P O₀ a_synth probeDraw;
+                have dom := GenerativeViability.compatible xs O₀ (GenerativeViability.initClosedState O₀ x₀ res₀).hist;
+                Becoming.EndogenousHeadroomDP.ExtLe
+                  (Becoming.EndogenousHeadroomDP.extAdd (Becoming.EndogenousHeadroomDP.ExtNat.fin (P.floor + probeDraw))
+                    (GenerativeViability.worstTotalBurden dom acts P.stepDebit ifaceDraw
+                      (GenerativeViability.splitBy O₀ p)))
+                  (Becoming.EndogenousHeadroomDP.ExtNat.fin res₀)) →
+                (∃ y₁ y₂, O₀.obs y₁ = O₀.obs y₂ ∧ ∀ (a : Act), ¬(acceptable y₁ a ∧ acceptable y₂ a)) →
+                  (have p := GenerativeViability.synthesizeResidualProbe P O₀ a_synth probeDraw;
+                    ∃ π, ∀ (s : X), acceptable s (π ((GenerativeViability.splitBy O₀ p).obs s))) →
+                    have p := GenerativeViability.synthesizeResidualProbe P O₀ a_synth probeDraw;
+                    have st₀ := GenerativeViability.initClosedState O₀ x₀ res₀;
+                    have st₁ := GenerativeViability.closedLoopStep P xs acts ifaceDraw [p] fallback st₀;
+                    GenerativeViability.CandidateSplitProposal O₀ p x₁ x₂ ∧
+                      GenerativeViability.classCount xs O₀ <
+                          GenerativeViability.classCount xs (GenerativeViability.splitBy O₀ p) ∧
+                        GenerativeViability.RefineAdmissible (GenerativeViability.compatible xs O₀ st₀.hist) acts
+                            P.stepDebit ifaceDraw P.floor O₀ res₀ p ∧
+                          st₁.O = GenerativeViability.splitBy O₀ p ∧
+                            P.floor ≤ st₁.res ∧
+                              Becoming.OpenedCorrection.OpensAlong
+                                (GenerativeViability.closedLoopProcess P xs acts ifaceDraw [p] fallback)
+                                (fun st s => st.O.obs s) acceptable (fun st x => P.floor ≤ st.res) st₀ st₁
+GenerativeViability.xsXor : List (Bool × Bool)
+GenerativeViability.actsXor : List Bool
+GenerativeViability.xorDebit : Bool × Bool → Bool → Becoming.EndogenousHeadroomDP.ExtNat
+GenerativeViability.pXor1 : GenerativeViability.Probe (Bool × Bool)
+GenerativeViability.pXor2 : GenerativeViability.Probe (Bool × Bool)
+GenerativeViability.oConstXor : GenerativeViability.Partition (Bool × Bool)
+GenerativeViability.ifaceZeroXor : GenerativeViability.Partition (Bool × Bool) → Nat
+GenerativeViability.eqW4 : Bool × Bool → Bool × Bool → Bool
+GenerativeViability.eqBool2 : Bool → Bool → Bool
+GenerativeViability.xorTrans : Nat → List (Becoming.EndogenousHeadroomDP.TransEntry (Bool × Bool) Bool Bool)
+GenerativeViability.xorBRem : Bool → Bool × Bool → Becoming.EndogenousHeadroomDP.ExtNat
+GenerativeViability.dInitXor : Bool × Bool → Option Nat
+GenerativeViability.xor_greedy_single_probe_stalls : GenerativeViability.worstTotalBurden GenerativeViability.xsXor
+      GenerativeViability.actsXor GenerativeViability.xorDebit GenerativeViability.ifaceZeroXor
+      GenerativeViability.oConstXor =
+    Becoming.EndogenousHeadroomDP.ExtNat.fin 4 ∧
+  GenerativeViability.worstTotalBurden GenerativeViability.xsXor GenerativeViability.actsXor
+        GenerativeViability.xorDebit GenerativeViability.ifaceZeroXor
+        (GenerativeViability.splitBy GenerativeViability.oConstXor GenerativeViability.pXor1) =
+      Becoming.EndogenousHeadroomDP.ExtNat.fin 4 ∧
+    GenerativeViability.worstTotalBurden GenerativeViability.xsXor GenerativeViability.actsXor
+          GenerativeViability.xorDebit GenerativeViability.ifaceZeroXor
+          (GenerativeViability.splitBy GenerativeViability.oConstXor GenerativeViability.pXor2) =
+        Becoming.EndogenousHeadroomDP.ExtNat.fin 4 ∧
+      GenerativeViability.selectProbe GenerativeViability.xsXor GenerativeViability.actsXor GenerativeViability.xorDebit
+            GenerativeViability.ifaceZeroXor 1 GenerativeViability.oConstXor
+            [GenerativeViability.pXor1, GenerativeViability.pXor2]
+            [{ obsClass := 0, obsRes := 10, probeRead := none }] =
+          none ∧
+        Becoming.EndogenousHeadroomDP.V GenerativeViability.actsXor [false, true] GenerativeViability.actsXor
+              GenerativeViability.xsXor GenerativeViability.xorBRem (GenerativeViability.xorTrans 0)
+              GenerativeViability.eqW4 GenerativeViability.eqBool2 GenerativeViability.eqBool2 1
+              GenerativeViability.dInitXor =
+            Becoming.EndogenousHeadroomDP.ExtNat.fin 4 ∧
+          Becoming.EndogenousHeadroomDP.V GenerativeViability.actsXor [false, true] GenerativeViability.actsXor
+                GenerativeViability.xsXor GenerativeViability.xorBRem (GenerativeViability.xorTrans 0)
+                GenerativeViability.eqW4 GenerativeViability.eqBool2 GenerativeViability.eqBool2 2
+                GenerativeViability.dInitXor =
+              Becoming.EndogenousHeadroomDP.ExtNat.fin 0 ∧
+            (∃ σ,
+                Becoming.EndogenousHeadroomDP.StrategyValid GenerativeViability.actsXor GenerativeViability.actsXor σ ∧
+                  Becoming.EndogenousHeadroomDP.ExtLe
+                    (Becoming.EndogenousHeadroomDP.stratDraw [false, true] GenerativeViability.xsXor
+                      GenerativeViability.xorBRem (GenerativeViability.xorTrans 0) GenerativeViability.eqW4
+                      GenerativeViability.eqBool2 GenerativeViability.eqBool2 σ GenerativeViability.dInitXor)
+                    (Becoming.EndogenousHeadroomDP.ExtNat.fin 0)) ∧
+              Becoming.EndogenousHeadroomDP.V GenerativeViability.actsXor [false, true] GenerativeViability.actsXor
+                    GenerativeViability.xsXor GenerativeViability.xorBRem (GenerativeViability.xorTrans 1)
+                    GenerativeViability.eqW4 GenerativeViability.eqBool2 GenerativeViability.eqBool2 1
+                    GenerativeViability.dInitXor =
+                  Becoming.EndogenousHeadroomDP.ExtNat.fin 4 ∧
+                Becoming.EndogenousHeadroomDP.V GenerativeViability.actsXor [false, true] GenerativeViability.actsXor
+                      GenerativeViability.xsXor GenerativeViability.xorBRem (GenerativeViability.xorTrans 1)
+                      GenerativeViability.eqW4 GenerativeViability.eqBool2 GenerativeViability.eqBool2 2
+                      GenerativeViability.dInitXor =
+                    Becoming.EndogenousHeadroomDP.ExtNat.fin 2 ∧
+                  (∃ σ,
+                      Becoming.EndogenousHeadroomDP.StrategyValid GenerativeViability.actsXor
+                          GenerativeViability.actsXor σ ∧
+                        Becoming.EndogenousHeadroomDP.ExtLe
+                          (Becoming.EndogenousHeadroomDP.stratDraw [false, true] GenerativeViability.xsXor
+                            GenerativeViability.xorBRem (GenerativeViability.xorTrans 1) GenerativeViability.eqW4
+                            GenerativeViability.eqBool2 GenerativeViability.eqBool2 σ GenerativeViability.dInitXor)
+                          (Becoming.EndogenousHeadroomDP.ExtNat.fin 2)) ∧
+                    ∀ (σ : Becoming.EndogenousHeadroomDP.Strategy Bool Bool Bool 2),
+                      Becoming.EndogenousHeadroomDP.StrategyValid GenerativeViability.actsXor
+                          GenerativeViability.actsXor σ →
+                        ¬Becoming.EndogenousHeadroomDP.ExtLe
+                            (Becoming.EndogenousHeadroomDP.stratDraw [false, true] GenerativeViability.xsXor
+                              GenerativeViability.xorBRem (GenerativeViability.xorTrans 1) GenerativeViability.eqW4
+                              GenerativeViability.eqBool2 GenerativeViability.eqBool2 σ GenerativeViability.dInitXor)
+                            (Becoming.EndogenousHeadroomDP.ExtNat.fin 1)
+@GenerativeViability.distinct_to_pairwise_ne : ∀ {α : Type} {l : List α},
+  Becoming.Distinct l → List.Pairwise (fun a b => a ≠ b) l
+@GenerativeViability.occupiedSection : {X : Type} → List X → GenerativeViability.Partition X → X → Nat → X
+@GenerativeViability.occupiedSection_mem : ∀ {X : Type} (xs : List X) (O : GenerativeViability.Partition X) (x₀ : X)
+  (b : Nat),
+  GenerativeViability.fiber xs O b ≠ [] →
+    ∃ y, y ∈ GenerativeViability.fiber xs O b ∧ GenerativeViability.occupiedSection xs O x₀ b = y
+@GenerativeViability.fibreConsistent_commutes_and_headroom : ∀ {X Act : Type} (P : GenerativeViability.Plant X Act)
+  (xs : List X) (acts : List Act) (O : GenerativeViability.Partition X) (s : Nat → X),
+  (∀ (b : Nat), GenerativeViability.fiber xs O b ≠ [] → ∃ y, y ∈ GenerativeViability.fiber xs O b ∧ s b = y) →
+    Becoming.ProjectedLaws.FibreConsistent (fun x a => P.next x a) O.obs →
+      (∀ (x : X),
+          x ∈ xs → ∀ (y : X), y ∈ xs → O.obs x = O.obs y → ∀ (a : Act), a ∈ acts → P.stepDebit x a = P.stepDebit y a) →
+        ∀ {x : X},
+          x ∈ xs →
+            (∃ reduced,
+                (∀ (y : X), y ∈ xs → ∀ (a : Act), O.obs (P.next y a) = reduced (O.obs y) a) ∧
+                  ((∀ (y : X), y ∈ xs) → Becoming.ProjectedLaws.Commuting (fun x a => P.next x a) reduced O.obs)) ∧
+              GenerativeViability.fiberHeadroom xs acts P.stepDebit O (O.obs x) =
+                Becoming.EndogenousHeadroomDP.foldExtMin acts fun a => P.stepDebit x a
+@GenerativeViability.partition_leastThrough_optimal_and_monotone : ∀ {X : Type} (m : Becoming.HeldForReading.Model X)
+  (gain loss : X → Nat) (O O' : GenerativeViability.Partition X),
+  GenerativeViability.Refines m.listed O' O →
+    (∀ (s : Nat → Bool),
+        (Becoming.HeldForReading.shortfall m gain loss fun c =>
+            Becoming.HeldForReading.leastThrough m gain loss O.obs (O.obs c)) ≤
+          Becoming.HeldForReading.shortfall m gain loss fun c => s (O.obs c)) ∧
+      (Becoming.HeldForReading.shortfall m gain loss fun c =>
+          Becoming.HeldForReading.leastThrough m gain loss O'.obs (O'.obs c)) ≤
+        Becoming.HeldForReading.shortfall m gain loss fun c =>
+          Becoming.HeldForReading.leastThrough m gain loss O.obs (O.obs c)
+@GenerativeViability.boundary_sweet_spot_sandwich : ∀ {X Act : Type} (xs : List X),
+  xs ≠ [] →
+    ∀ (acts : List Act) (stepDebit : X → Act → Becoming.EndogenousHeadroomDP.ExtNat)
+      (ifaceDraw : GenerativeViability.Partition X → Nat),
+      (∀ (O₁ O₂ : GenerativeViability.Partition X),
+          GenerativeViability.classCount xs O₁ ≤ GenerativeViability.classCount xs O₂ → ifaceDraw O₁ ≤ ifaceDraw O₂) →
+        ∀ (O_coarse O_star O_fine : GenerativeViability.Partition X) (floor R_max : Nat),
+          (∃ x,
+              x ∈ xs ∧
+                GenerativeViability.ExtLt (Becoming.EndogenousHeadroomDP.ExtNat.fin R_max)
+                  (Becoming.EndogenousHeadroomDP.extAdd (Becoming.EndogenousHeadroomDP.ExtNat.fin floor)
+                    (GenerativeViability.fiberHeadroom xs acts stepDebit O_coarse (O_coarse.obs x)))) →
+            R_max < floor + ifaceDraw O_fine →
+              Becoming.EndogenousHeadroomDP.ExtLe
+                  (Becoming.EndogenousHeadroomDP.extAdd (Becoming.EndogenousHeadroomDP.ExtNat.fin floor)
+                    (GenerativeViability.worstTotalBurden xs acts stepDebit ifaceDraw O_star))
+                  (Becoming.EndogenousHeadroomDP.ExtNat.fin R_max) →
+                GenerativeViability.Refines xs O_star O_coarse →
+                  (∃ x,
+                      x ∈ xs ∧
+                        GenerativeViability.ExtLt (Becoming.EndogenousHeadroomDP.ExtNat.fin R_max)
+                          (Becoming.EndogenousHeadroomDP.extAdd (Becoming.EndogenousHeadroomDP.ExtNat.fin floor)
+                            (GenerativeViability.totalBurden xs acts stepDebit ifaceDraw O_coarse (O_coarse.obs x)))) ∧
+                    (∀ (x : X),
+                        x ∈ xs →
+                          GenerativeViability.ExtLt (Becoming.EndogenousHeadroomDP.ExtNat.fin R_max)
+                            (Becoming.EndogenousHeadroomDP.extAdd (Becoming.EndogenousHeadroomDP.ExtNat.fin floor)
+                              (GenerativeViability.totalBurden xs acts stepDebit ifaceDraw O_fine (O_fine.obs x)))) ∧
+                      GenerativeViability.classCount xs O_coarse < GenerativeViability.classCount xs O_star ∧
+                        GenerativeViability.classCount xs O_star < GenerativeViability.classCount xs O_fine
+@GenerativeViability.pickMin_partition_optimal : ∀ {X Act : Type} (xs : List X) (acts : List Act)
+  (stepDebit : X → Act → Becoming.EndogenousHeadroomDP.ExtNat) (ifaceDraw : GenerativeViability.Partition X → Nat)
+  (cands : List (GenerativeViability.Partition X)),
+  cands ≠ [] →
+    ∀ (fallbackO : GenerativeViability.Partition X),
+      have O_opt :=
+        Becoming.EndogenousHeadroomDP.pickMin (GenerativeViability.worstTotalBurden xs acts stepDebit ifaceDraw)
+          fallbackO cands;
+      O_opt ∈ cands ∧
+        ∀ (O : GenerativeViability.Partition X),
+          O ∈ cands →
+            Becoming.EndogenousHeadroomDP.ExtLe (GenerativeViability.worstTotalBurden xs acts stepDebit ifaceDraw O_opt)
+              (GenerativeViability.worstTotalBurden xs acts stepDebit ifaceDraw O)
+@GenerativeViability.prodOnt_jointFiberGain_nonneg : ∀ {X Act : Type} (xs : List X) (acts : List Act)
+  (stepDebit : X → Act → Becoming.EndogenousHeadroomDP.ExtNat) (O₁ O₂ : GenerativeViability.Partition X) (x : X),
+  x ∈ xs →
+    Becoming.EndogenousHeadroomDP.ExtLe
+        (GenerativeViability.fiberHeadroom xs acts stepDebit (GenerativeViability.prodOnt O₁ O₂)
+          ((GenerativeViability.prodOnt O₁ O₂).obs x))
+        (GenerativeViability.fiberHeadroom xs acts stepDebit O₁ (O₁.obs x)) ∧
+      ∀ (v₁ v₁₂ : Nat),
+        GenerativeViability.fiberHeadroom xs acts stepDebit O₁ (O₁.obs x) =
+            Becoming.EndogenousHeadroomDP.ExtNat.fin v₁ →
+          GenerativeViability.fiberHeadroom xs acts stepDebit (GenerativeViability.prodOnt O₁ O₂)
+                ((GenerativeViability.prodOnt O₁ O₂).obs x) =
+              Becoming.EndogenousHeadroomDP.ExtNat.fin v₁₂ →
+            ∃ gain, v₁₂ + gain = v₁
+@GenerativeViability.redundant_witness_worsens_burden : ∀ {X Act : Type} (xs : List X) (acts : List Act)
+  (stepDebit : X → Act → Becoming.EndogenousHeadroomDP.ExtNat) (ifaceDraw : GenerativeViability.Partition X → Nat)
+  (coordDraw : Nat) (O₁ O₂ : GenerativeViability.Partition X),
+  GenerativeViability.Refines xs O₁ O₂ →
+    ∀ (x : X),
+      x ∈ xs →
+        GenerativeViability.fiberHeadroom xs acts stepDebit (GenerativeViability.prodOnt O₁ O₂)
+              ((GenerativeViability.prodOnt O₁ O₂).obs x) =
+            GenerativeViability.fiberHeadroom xs acts stepDebit O₁ (O₁.obs x) ∧
+          Becoming.EndogenousHeadroomDP.ExtLe
+              (GenerativeViability.totalBurden xs acts stepDebit ifaceDraw O₁ (O₁.obs x))
+              (GenerativeViability.totalBurden xs acts stepDebit (fun x => ifaceDraw O₁ + coordDraw)
+                (GenerativeViability.prodOnt O₁ O₂) ((GenerativeViability.prodOnt O₁ O₂).obs x)) ∧
+            ∀ (v₁ : Nat),
+              GenerativeViability.fiberHeadroom xs acts stepDebit O₁ (O₁.obs x) =
+                  Becoming.EndogenousHeadroomDP.ExtNat.fin v₁ →
+                0 < coordDraw →
+                  GenerativeViability.ExtLt (GenerativeViability.totalBurden xs acts stepDebit ifaceDraw O₁ (O₁.obs x))
+                    (GenerativeViability.totalBurden xs acts stepDebit (fun x => ifaceDraw O₁ + coordDraw)
+                      (GenerativeViability.prodOnt O₁ O₂) ((GenerativeViability.prodOnt O₁ O₂).obs x))
+GenerativeViability.complementary_xor_strict_gain_witness : have O₁ :=
+  { obs := fun w => if w.fst = true then 1 else 0, boundarySize := 1 };
+have O₂ := { obs := fun w => if w.snd = true then 1 else 0, boundarySize := 1 };
+GenerativeViability.fiberHeadroom GenerativeViability.xsXor GenerativeViability.actsXor GenerativeViability.xorDebit O₁
+      (O₁.obs (false, false)) =
+    Becoming.EndogenousHeadroomDP.ExtNat.fin 4 ∧
+  GenerativeViability.fiberHeadroom GenerativeViability.xsXor GenerativeViability.actsXor GenerativeViability.xorDebit
+        O₂ (O₂.obs (false, false)) =
+      Becoming.EndogenousHeadroomDP.ExtNat.fin 4 ∧
+    GenerativeViability.fiberHeadroom GenerativeViability.xsXor GenerativeViability.actsXor GenerativeViability.xorDebit
+          (GenerativeViability.prodOnt O₁ O₂) ((GenerativeViability.prodOnt O₁ O₂).obs (false, false)) =
+        Becoming.EndogenousHeadroomDP.ExtNat.fin 0 ∧
+      ∀ (v₁₂ v₁ iface₁ coordDraw : Nat), v₁₂ ≤ v₁ → (v₁₂ + (iface₁ + coordDraw) < v₁ + iface₁ ↔ coordDraw < v₁ - v₁₂)
+@GenerativeViability.openComponents_compose_preserves_kernel : ∀ {S₁ S₂ Obs₁ Obs₂ Dist₁ Dist₂ Int₁ Int₂ Ext Env : Type}
+  (C₁ : Becoming.OpenComposition.OpenComponent S₁ Obs₁ Dist₁ Int₁ Ext)
+  (C₂ : Becoming.OpenComposition.OpenComponent S₂ Obs₂ Dist₂ Int₂ Ext) {init₁ : S₁} {init₂ : S₂}
+  (K₁ : Becoming.OpenComposition.InterfaceContract C₁ init₁) (K₂ : Becoming.OpenComposition.InterfaceContract C₂ init₂)
+  (obs₁ : (Ext → Nat) → Obs₁) (obs₂ : (Ext → Nat) → Obs₂) (channel : Bool → Nat → Env → Bool)
+  (G : Ext → (Ext → Nat) → Nat) (envDraw : Env → Ext → Nat) (envCap poolRenewal : Ext → Nat) (jointAdm : Env → Prop),
+  (∀ (env : Env), jointAdm env → ∀ (k : Ext), envDraw env k ≤ envCap k) →
+    ∀ (x_crit warnLevel H_safe x₀ : Ext → Nat),
+      (∀ (x : Ext → Nat) (k : Ext), x k < warnLevel k → K₁.warnObs (obs₁ x) ∨ K₂.warnObs (obs₂ x)) →
+        (∀ (load : Nat) (env : Env),
+            jointAdm env → load ≤ K₁.maxSilence + K₂.maxSilence → channel true load env = true) →
+          (∀ (k : Ext), Becoming.RegimeMargin.Coupled.Indexed.Rises Becoming.RegimeMargin.Drawn.whole (G k)) →
+            (∀ (k : Ext),
+                x_crit k ≤
+                  Becoming.RegimeMargin.Coupled.Indexed.step Becoming.RegimeMargin.Drawn.whole G H_safe x_crit k) →
+              (∀ (k : Ext), K₁.postBudgetExt k + K₂.postBudgetExt k + envCap k ≤ poolRenewal k) →
+                (∀ (k : Ext), poolRenewal k ≤ H_safe k) →
+                  (∀ (k : Ext),
+                      x_crit k +
+                          (Becoming.CoreHelpers.natMax K₁.maxLag K₂.maxLag + 1) *
+                            (K₁.preCapExt k + K₂.preCapExt k + envCap k) ≤
+                        warnLevel k) →
+                    (∀ (k : Ext),
+                        x_crit k +
+                            Becoming.CoreHelpers.natMax (K₁.eta init₁) (K₂.eta init₂) *
+                              (K₁.preCapExt k + K₂.preCapExt k + envCap k) ≤
+                          x₀ k) →
+                      (∀ (s₁ : S₁) (s₂ : S₂) (e : Ext),
+                          K₁.K s₁ → K₂.K s₂ → (C₁.compose C₂).drawExt (s₁, s₂) e ≤ K₁.preCapExt e + K₂.preCapExt e) ∧
+                        Becoming.Viability.Kernel
+                          (Becoming.OpenComposition.closedProcess (C₁.compose C₂)
+                            (Becoming.OpenComposition.composeContract K₁ K₂) (fun x => (obs₁ x, obs₂ x)) channel G
+                            envDraw jointAdm)
+                          (Becoming.OpenComposition.closedGuard (C₁.compose C₂)
+                            (Becoming.OpenComposition.composeContract K₁ K₂) x_crit)
+                          (x₀, init₁, init₂)
+@GenerativeViability.pulseProbe : {Handle Site : Type} →
+  (Site → Site → Bool) → (Handle → Site) → (Site → Nat) → Handle → Nat → GenerativeViability.Probe Handle
+@GenerativeViability.pulseProbe_separates_iff : ∀ {Handle Site : Type} (eqS : Site → Site → Bool),
+  (∀ (a b : Site), eqS a b = true ↔ a = b) →
+    ∀ (route : Handle → Site) (q : Site → Nat) (p₀ h : Handle) (probeDraw : Nat),
+      (GenerativeViability.pulseProbe eqS route q p₀ probeDraw).read h = 1 ↔ route p₀ = route h
+GenerativeViability.pulseProbe_admissible_on_coevolution : have dom :=
+  [Becoming.PulseSiteCapDiscovery.TwoPoolCoevolutionWitness.Handle4.hA,
+    Becoming.PulseSiteCapDiscovery.TwoPoolCoevolutionWitness.Handle4.hB_new];
+have O₀ := { obs := fun x => 0, boundarySize := 0 };
+have p :=
+  GenerativeViability.pulseProbe Becoming.PulseSiteCapDiscovery.TwoPoolCoevolutionWitness.eqSite3
+    Becoming.PulseSiteCapDiscovery.TwoPoolCoevolutionWitness.route4
+    Becoming.PulseSiteCapDiscovery.TwoPoolCoevolutionWitness.baseQ3
+    Becoming.PulseSiteCapDiscovery.TwoPoolCoevolutionWitness.Handle4.hA 1;
+have handleDebit := fun x x_1 =>
+  match x, x_1 with
+  | Becoming.PulseSiteCapDiscovery.TwoPoolCoevolutionWitness.Handle4.hA, false =>
+    Becoming.EndogenousHeadroomDP.ExtNat.fin 0
+  | Becoming.PulseSiteCapDiscovery.TwoPoolCoevolutionWitness.Handle4.hA, true =>
+    Becoming.EndogenousHeadroomDP.ExtNat.fin 4
+  | Becoming.PulseSiteCapDiscovery.TwoPoolCoevolutionWitness.Handle4.hB_old, x =>
+    Becoming.EndogenousHeadroomDP.ExtNat.fin 4
+  | Becoming.PulseSiteCapDiscovery.TwoPoolCoevolutionWitness.Handle4.hB_new, false =>
+    Becoming.EndogenousHeadroomDP.ExtNat.fin 4
+  | Becoming.PulseSiteCapDiscovery.TwoPoolCoevolutionWitness.Handle4.hB_new, true =>
+    Becoming.EndogenousHeadroomDP.ExtNat.fin 0
+  | Becoming.PulseSiteCapDiscovery.TwoPoolCoevolutionWitness.Handle4.hAux, x =>
+    Becoming.EndogenousHeadroomDP.ExtNat.fin 4;
+GenerativeViability.RefineAdmissible dom [false, true] handleDebit (fun x => 0) 1 O₀ 2 p ∧
+  Becoming.PulseSiteCapDiscovery.inferredClass Becoming.PulseSiteCapDiscovery.TwoPoolCoevolutionWitness.eqSite3
+      Becoming.PulseSiteCapDiscovery.TwoPoolCoevolutionWitness.route4
+      Becoming.PulseSiteCapDiscovery.TwoPoolCoevolutionWitness.baseQ3
+      Becoming.PulseSiteCapDiscovery.TwoPoolCoevolutionWitness.postHandles
+      Becoming.PulseSiteCapDiscovery.TwoPoolCoevolutionWitness.Handle4.hA ≠
+    Becoming.PulseSiteCapDiscovery.inferredClass Becoming.PulseSiteCapDiscovery.TwoPoolCoevolutionWitness.eqSite3
+      Becoming.PulseSiteCapDiscovery.TwoPoolCoevolutionWitness.route4
+      Becoming.PulseSiteCapDiscovery.TwoPoolCoevolutionWitness.baseQ3
+      Becoming.PulseSiteCapDiscovery.TwoPoolCoevolutionWitness.postHandles
+      Becoming.PulseSiteCapDiscovery.TwoPoolCoevolutionWitness.Handle4.hB_new
+@GenerativeViability.jointLoadProbeAsProbe : {Handle Site Pool : Type} →
+  (Site → Site → Bool) →
+    Becoming.DynamicSiteCapDiscovery.MultiResourceBank Site Pool →
+      (Handle → Site) → Nat → GenerativeViability.Probe (List Handle)
+GenerativeViability.dynamicProbe_admissible_and_discovers_shared_cap : have candOk :=
+  [Becoming.DynamicSiteCapDiscovery.DynHandle.hA, Becoming.DynamicSiteCapDiscovery.DynHandle.hAux];
+have candOver :=
+  [Becoming.DynamicSiteCapDiscovery.DynHandle.hA, Becoming.DynamicSiteCapDiscovery.DynHandle.hB_new,
+    Becoming.DynamicSiteCapDiscovery.DynHandle.hAux];
+have dom := [candOk, candOver];
+have O₀ := { obs := fun x => 0, boundarySize := 0 };
+have p :=
+  GenerativeViability.jointLoadProbeAsProbe Becoming.DynamicSiteCapDiscovery.eqDynSite
+    Becoming.DynamicSiteCapDiscovery.bankShared Becoming.DynamicSiteCapDiscovery.routeStatic3 1;
+have batchDebit := fun c useOk =>
+  if useOk = true then
+    if c.length.ble 2 = true then Becoming.EndogenousHeadroomDP.ExtNat.fin 0
+    else Becoming.EndogenousHeadroomDP.ExtNat.inf
+  else
+    if c.length.ble 2 = true then Becoming.EndogenousHeadroomDP.ExtNat.fin 4
+    else Becoming.EndogenousHeadroomDP.ExtNat.fin 0;
+GenerativeViability.RefineAdmissible dom [false, true] batchDebit (fun x => 0) 1 O₀ 2 p ∧
+  Becoming.DynamicSiteCapDiscovery.MultiResourceAdmits Becoming.DynamicSiteCapDiscovery.bankShared
+      (Becoming.DynamicSiteCapDiscovery.handleLoadAt Becoming.DynamicSiteCapDiscovery.eqDynSite
+        Becoming.DynamicSiteCapDiscovery.routeStatic3 candOk) ∧
+    ¬Becoming.DynamicSiteCapDiscovery.MultiResourceAdmits Becoming.DynamicSiteCapDiscovery.bankShared
+          (Becoming.DynamicSiteCapDiscovery.handleLoadAt Becoming.DynamicSiteCapDiscovery.eqDynSite
+            Becoming.DynamicSiteCapDiscovery.routeStatic3 candOver) ∧
+      ∀ (switchDraw : Bool → Bool → Unit → Nat),
+        Becoming.DynamicSiteCapDiscovery.DrawInInterval Becoming.DynamicSiteCapDiscovery.dynDrawLo
+            Becoming.DynamicSiteCapDiscovery.dynDrawHi switchDraw false true →
+          Becoming.Viability.Kernel
+            (Becoming.OpenEndedComposition.switchoverClosedProcess Becoming.DynamicSiteCapDiscovery.dynFamily
+              Becoming.DynamicSiteCapDiscovery.dynAllow switchDraw)
+            (Becoming.OpenEndedComposition.epochClosedGuard Becoming.DynamicSiteCapDiscovery.dynFamily true)
+            (Becoming.OpenEndedComposition.switchoverReserve switchDraw false true fun x => 8, ⟨true, ⟨(), 1⟩⟩)
+GenerativeViability.SharedPoolParams : Type
+GenerativeViability.SharedPoolProcess : (Nat → Nat) → Generative.Process Nat Unit
+GenerativeViability.postProposalHeadroomGate : Nat → Nat → Nat → Nat → Nat → Nat → Bool
+GenerativeViability.sharedOrbitUncond : GenerativeViability.SharedPoolParams → Nat → Nat
+GenerativeViability.sharedOrbitUncond_shift : ∀ (sp : GenerativeViability.SharedPoolParams) (t : Nat),
+  GenerativeViability.sharedOrbitUncond sp (t + 1) =
+    GenerativeViability.sharedOrbitUncond
+      { floor := sp.floor, R₀ := sp.R₀ + sp.Y + sp.c₂ - (sp.d₁ + sp.d₂), Y := sp.Y, d₁ := sp.d₁, d₂ := sp.d₂,
+        c₂ := sp.c₂ }
+      t
+GenerativeViability.sharedPool_uncond_breaches_aux : ∀ (floor Y d₁ d₂ c₂ : Nat),
+  0 < floor →
+    Y + c₂ < d₁ + d₂ →
+      ∀ (m R : Nat),
+        R < floor + m * (d₁ + d₂ - (Y + c₂)) →
+          ∃ t,
+            t ≤ m ∧
+              GenerativeViability.sharedOrbitUncond { floor := floor, R₀ := R, Y := Y, d₁ := d₁, d₂ := d₂, c₂ := c₂ }
+                  t <
+                floor
+GenerativeViability.sharedPool_uncond_breaches : ∀ (sp : GenerativeViability.SharedPoolParams),
+  0 < sp.floor →
+    sp.Y + sp.c₂ < sp.d₁ + sp.d₂ →
+      ∃ t,
+        t ≤ (sp.R₀ - sp.floor) / (sp.d₁ + sp.d₂ - (sp.Y + sp.c₂)) + 1 ∧
+          GenerativeViability.sharedOrbitUncond sp t < sp.floor
+GenerativeViability.postProposalPoolStep : Nat → Nat → Nat → Nat → Nat → Nat → Nat
+GenerativeViability.postProposalOrbit : GenerativeViability.SharedPoolParams → Nat → Nat
+GenerativeViability.postProposalHeadroomGate_preserves_floor : ∀ (sp : GenerativeViability.SharedPoolParams),
+  sp.floor ≤ sp.R₀ →
+    sp.d₁ ≤ sp.Y →
+      (∀ (R : Nat),
+          GenerativeViability.postProposalHeadroomGate R sp.floor sp.Y sp.d₁ sp.d₂ sp.c₂ = true ↔
+            sp.floor + sp.d₁ + sp.d₂ ≤ R + sp.Y + sp.c₂) ∧
+        Becoming.Viability.Kernel
+            (GenerativeViability.SharedPoolProcess
+              (GenerativeViability.postProposalPoolStep sp.floor sp.Y sp.d₁ sp.d₂ sp.c₂))
+            (fun R => sp.floor ≤ R) sp.R₀ ∧
+          ∀ (t : Nat), sp.floor ≤ GenerativeViability.postProposalOrbit sp t
+@GenerativeViability.openComponents_sharedPool_gate_bridge : ∀ {S₁ S₂ Obs₁ Obs₂ Dist₁ Dist₂ Int₁ Int₂ Ext : Type}
+  (C₁ : Becoming.OpenComposition.OpenComponent S₁ Obs₁ Dist₁ Int₁ Ext)
+  (C₂ : Becoming.OpenComposition.OpenComponent S₂ Obs₂ Dist₂ Int₂ Ext) {init₁ : S₁} {init₂ : S₂}
+  (K₁ : Becoming.OpenComposition.InterfaceContract C₁ init₁) (K₂ : Becoming.OpenComposition.InterfaceContract C₂ init₂)
+  (e : Ext) (floor R₀ Y c₂ : Nat),
+  floor ≤ R₀ →
+    K₁.preCapExt e ≤ Y →
+      have sp := { floor := floor, R₀ := R₀, Y := Y, d₁ := K₁.preCapExt e, d₂ := K₂.preCapExt e, c₂ := c₂ };
+      Becoming.Viability.Kernel
+          (GenerativeViability.SharedPoolProcess
+            (GenerativeViability.postProposalPoolStep sp.floor sp.Y sp.d₁ sp.d₂ sp.c₂))
+          (fun R => floor ≤ R) R₀ ∧
+        (∀ (R : Nat) (s₁ : S₁) (s₂ : S₂),
+            K₁.K s₁ →
+              K₂.K s₂ →
+                GenerativeViability.postProposalHeadroomGate R floor Y (K₁.preCapExt e) (K₂.preCapExt e) c₂ = true →
+                  floor ≤ R + Y + c₂ - (C₁.compose C₂).drawExt (s₁, s₂) e) ∧
+          ∀ (R : Nat) (s₁ : S₁), K₁.K s₁ → floor ≤ R → floor ≤ R + Y - C₁.drawExt s₁ e
+GenerativeViability.strictNonDrainGate : Nat → Nat → Nat → Nat → Nat → Nat → Bool
+GenerativeViability.strictNonDrainPoolStep : Nat → Nat → Nat → Nat → Nat → Nat → Nat
+GenerativeViability.strictNonDrainOrbit : GenerativeViability.SharedPoolParams → Nat → Nat
+GenerativeViability.strictNonDrainGate_rejects_net_drain : ∀ (sp : GenerativeViability.SharedPoolParams),
+  sp.floor ≤ sp.R₀ →
+    sp.d₁ ≤ sp.Y →
+      (∀ (R : Nat),
+          GenerativeViability.strictNonDrainGate R sp.floor sp.Y sp.d₁ sp.d₂ sp.c₂ = true ↔
+            sp.floor + sp.d₁ + sp.d₂ ≤ R + sp.Y + sp.c₂ ∧ sp.d₂ ≤ sp.c₂) ∧
+        (sp.c₂ < sp.d₂ →
+            ∀ (R : Nat),
+              GenerativeViability.strictNonDrainGate R sp.floor sp.Y sp.d₁ sp.d₂ sp.c₂ = false ∧
+                GenerativeViability.strictNonDrainPoolStep sp.floor sp.Y sp.d₁ sp.d₂ sp.c₂ R = R + sp.Y - sp.d₁) ∧
+          Becoming.Viability.Kernel
+              (GenerativeViability.SharedPoolProcess
+                (GenerativeViability.strictNonDrainPoolStep sp.floor sp.Y sp.d₁ sp.d₂ sp.c₂))
+              (fun R => sp.R₀ ≤ R ∧ sp.floor ≤ R) sp.R₀ ∧
+            ∀ (t : Nat),
+              sp.R₀ ≤ GenerativeViability.strictNonDrainOrbit sp t ∧
+                sp.floor ≤ GenerativeViability.strictNonDrainOrbit sp t
+GenerativeViability.GenViabilitySystem : Type → Type → Type
+@GenerativeViability.GenuineGenViabilityLaw : {X Act : Type} → GenerativeViability.GenViabilitySystem X Act → Prop
+GenerativeViability.f3_0 : Fin 3
+GenerativeViability.f3_1 : Fin 3
+GenerativeViability.f3_2 : Fin 3
+GenerativeViability.xs3 : List (Fin 3)
+GenerativeViability.acts2 : List Bool
+GenerativeViability.phasePlant : GenerativeViability.Plant (Fin 3) Bool
+GenerativeViability.phaseIface : GenerativeViability.Partition (Fin 3) → Nat
+GenerativeViability.phaseO₀ : GenerativeViability.Partition (Fin 3)
+GenerativeViability.phaseProbe : GenerativeViability.Probe (Fin 3)
+GenerativeViability.phaseOFine : GenerativeViability.Partition (Fin 3)
+GenerativeViability.phaseInv : GenerativeViability.ClosedState (Fin 3) → Prop
+GenerativeViability.phaseSys : GenerativeViability.GenViabilitySystem (Fin 3) Bool
+GenerativeViability.phase_probe_none_at_0 : ∀ (r : Nat),
+  GenerativeViability.selectProbe GenerativeViability.xs3 GenerativeViability.acts2
+      GenerativeViability.phasePlant.stepDebit GenerativeViability.phaseIface 1 GenerativeViability.phaseO₀
+      [GenerativeViability.phaseProbe] [{ obsClass := 0, obsRes := r, probeRead := none }] =
+    none
+GenerativeViability.phase_probe_some_at_1 : ∀ (r : Nat),
+  6 ≤ r →
+    ∀ (tail : GenerativeViability.ReceiptHistory),
+      GenerativeViability.selectProbe GenerativeViability.xs3 GenerativeViability.acts2
+          GenerativeViability.phasePlant.stepDebit GenerativeViability.phaseIface 1 GenerativeViability.phaseO₀
+          [GenerativeViability.phaseProbe] ({ obsClass := 1, obsRes := r, probeRead := none } :: tail) =
+        some (0, GenerativeViability.phaseProbe)
+GenerativeViability.phase_probe_none_at_fine : ∀ (x : Fin 3),
+  x = GenerativeViability.f3_1 ∨ x = GenerativeViability.f3_2 →
+    ∀ (r : Nat) (tail : GenerativeViability.ReceiptHistory),
+      GenerativeViability.selectProbe GenerativeViability.xs3 GenerativeViability.acts2
+          GenerativeViability.phasePlant.stepDebit GenerativeViability.phaseIface 1 GenerativeViability.phaseOFine
+          [GenerativeViability.phaseProbe]
+          ({ obsClass := GenerativeViability.phaseOFine.obs x, obsRes := r, probeRead := none } :: tail) =
+        none
+GenerativeViability.phaseInv_inductive : GenerativeViability.InductiveRenewSafe GenerativeViability.phasePlant
+  GenerativeViability.xs3 GenerativeViability.acts2 GenerativeViability.phaseIface [GenerativeViability.phaseProbe]
+  false GenerativeViability.phaseInv
+GenerativeViability.genuineGenViabilityLaw_inhabited : GenerativeViability.GenuineGenViabilityLaw
+    GenerativeViability.phaseSys ∧
+  (GenerativeViability.closedLoopTrace GenerativeViability.phasePlant GenerativeViability.xs3 GenerativeViability.acts2
+        GenerativeViability.phaseIface [] false GenerativeViability.phaseO₀ GenerativeViability.f3_0 4 3).res <
+    GenerativeViability.phasePlant.floor
+@GenerativeViability.generative_viability_not_entails : ∀ {F Pos : Type} (p : Pos) (f : F) (region : Pos → F → Prop),
+  (∃ p' f', ¬region p' f') →
+    (GenerativeViability.GenuineGenViabilityLaw GenerativeViability.phaseSys ∧
+        Becoming.Rival (Becoming.bounded region) ∧ ¬Becoming.Unrestricted (Becoming.bounded region)) ∧
+      ¬∀ (sys' : GenerativeViability.GenViabilitySystem (Fin 3) Bool),
+          GenerativeViability.GenuineGenViabilityLaw sys' → ∀ (sig : Pos → Nat → F → Prop), Becoming.Unrestricted sig
+GenerativeViability.f2_0 : Fin 2
+GenerativeViability.f2_1 : Fin 2
+GenerativeViability.xs2 : List (Fin 2)
+GenerativeViability.c1Debit : Fin 3 → Bool → Becoming.EndogenousHeadroomDP.ExtNat
+GenerativeViability.c1Iface : GenerativeViability.Partition (Fin 3) → Nat
+GenerativeViability.c1OCoarse : GenerativeViability.Partition (Fin 3)
+GenerativeViability.c1OStar : GenerativeViability.Partition (Fin 3)
+GenerativeViability.c1OFine : GenerativeViability.Partition (Fin 3)
+GenerativeViability.c1_coarse_viable_fine_sandwich : (∃ x,
+    x ∈ GenerativeViability.xs3 ∧
+      GenerativeViability.ExtLt (Becoming.EndogenousHeadroomDP.ExtNat.fin 4)
+        (Becoming.EndogenousHeadroomDP.extAdd (Becoming.EndogenousHeadroomDP.ExtNat.fin 1)
+          (GenerativeViability.totalBurden GenerativeViability.xs3 GenerativeViability.acts2 GenerativeViability.c1Debit
+            GenerativeViability.c1Iface GenerativeViability.c1OCoarse (GenerativeViability.c1OCoarse.obs x)))) ∧
+  (∀ (x : Fin 3),
+      x ∈ GenerativeViability.xs3 →
+        GenerativeViability.ExtLt (Becoming.EndogenousHeadroomDP.ExtNat.fin 4)
+          (Becoming.EndogenousHeadroomDP.extAdd (Becoming.EndogenousHeadroomDP.ExtNat.fin 1)
+            (GenerativeViability.totalBurden GenerativeViability.xs3 GenerativeViability.acts2
+              GenerativeViability.c1Debit GenerativeViability.c1Iface GenerativeViability.c1OFine
+              (GenerativeViability.c1OFine.obs x)))) ∧
+    GenerativeViability.classCount GenerativeViability.xs3 GenerativeViability.c1OCoarse <
+        GenerativeViability.classCount GenerativeViability.xs3 GenerativeViability.c1OStar ∧
+      GenerativeViability.classCount GenerativeViability.xs3 GenerativeViability.c1OStar <
+          GenerativeViability.classCount GenerativeViability.xs3 GenerativeViability.c1OFine ∧
+        Becoming.EndogenousHeadroomDP.extAdd (Becoming.EndogenousHeadroomDP.ExtNat.fin 1)
+            (GenerativeViability.worstTotalBurden GenerativeViability.xs3 GenerativeViability.acts2
+              GenerativeViability.c1Debit GenerativeViability.c1Iface GenerativeViability.c1OStar) =
+          Becoming.EndogenousHeadroomDP.ExtNat.fin 3
+GenerativeViability.c2Probe : GenerativeViability.Probe (Fin 2)
+GenerativeViability.c2O₀ : GenerativeViability.Partition (Fin 2)
+GenerativeViability.c2Debit : Fin 2 → Bool → Becoming.EndogenousHeadroomDP.ExtNat
+GenerativeViability.c2Iface : GenerativeViability.Partition (Fin 2) → Nat
+GenerativeViability.c2_floor_aware_gate_separates_reserves : GenerativeViability.selectProbe GenerativeViability.xs2
+      GenerativeViability.acts2 GenerativeViability.c2Debit GenerativeViability.c2Iface 1 GenerativeViability.c2O₀
+      [GenerativeViability.c2Probe] [{ obsClass := 0, obsRes := 6, probeRead := none }] =
+    some (0, GenerativeViability.c2Probe) ∧
+  GenerativeViability.selectProbe GenerativeViability.xs2 GenerativeViability.acts2 GenerativeViability.c2Debit
+        GenerativeViability.c2Iface 1 GenerativeViability.c2O₀ [GenerativeViability.c2Probe]
+        [{ obsClass := 0, obsRes := 5, probeRead := none }] =
+      none ∧
+    GenerativeViability.selectProbe GenerativeViability.xs2 GenerativeViability.acts2 GenerativeViability.c2Debit
+        GenerativeViability.c2Iface 1 GenerativeViability.c2O₀ [GenerativeViability.c2Probe]
+        [{ obsClass := 0, obsRes := 4, probeRead := none }] =
+      none
+GenerativeViability.c3Pool : GenerativeViability.SharedPoolParams
+GenerativeViability.c3_duplicate_vs_complementary_and_shared_pool_gates : have O₁ :=
+  {
+    obs := fun x =>
+      match ↑x with
+      | 0 => 0
+      | x => 1,
+    boundarySize := 1 };
+have O_dup :=
+  {
+    obs := fun x =>
+      match ↑x with
+      | 0 => 10
+      | x => 20,
+    boundarySize := 1 };
+have dupDebit := fun x x_1 => Becoming.EndogenousHeadroomDP.ExtNat.fin 1;
+(GenerativeViability.totalBurden GenerativeViability.xs2 [()] dupDebit (fun x => 1) O₁ 0 =
+      Becoming.EndogenousHeadroomDP.ExtNat.fin 2 ∧
+    GenerativeViability.totalBurden GenerativeViability.xs2 [()] dupDebit (fun x => 1 + 1)
+        (GenerativeViability.prodOnt O₁ O_dup) ((GenerativeViability.prodOnt O₁ O_dup).obs GenerativeViability.f2_0) =
+      Becoming.EndogenousHeadroomDP.ExtNat.fin 3) ∧
+  (GenerativeViability.sharedOrbitUncond GenerativeViability.c3Pool 0 = 5 ∧
+      GenerativeViability.sharedOrbitUncond GenerativeViability.c3Pool 1 = 4 ∧
+        GenerativeViability.sharedOrbitUncond GenerativeViability.c3Pool 2 = 3 ∧
+          GenerativeViability.sharedOrbitUncond GenerativeViability.c3Pool 3 = 2 ∧
+            GenerativeViability.sharedOrbitUncond GenerativeViability.c3Pool 4 = 1 ∧
+              GenerativeViability.sharedOrbitUncond GenerativeViability.c3Pool 4 < GenerativeViability.c3Pool.floor) ∧
+    (GenerativeViability.postProposalOrbit GenerativeViability.c3Pool 0 = 5 ∧
+        GenerativeViability.postProposalOrbit GenerativeViability.c3Pool 3 = 2 ∧
+          GenerativeViability.postProposalOrbit GenerativeViability.c3Pool 4 = 3 ∧
+            GenerativeViability.postProposalOrbit GenerativeViability.c3Pool 5 = 2 ∧
+              ∀ (t : Nat),
+                GenerativeViability.c3Pool.floor ≤ GenerativeViability.postProposalOrbit GenerativeViability.c3Pool t) ∧
+      GenerativeViability.strictNonDrainOrbit GenerativeViability.c3Pool 0 = 5 ∧
+        GenerativeViability.strictNonDrainOrbit GenerativeViability.c3Pool 1 = 6 ∧
+          ∀ (t : Nat),
+            GenerativeViability.c3Pool.R₀ ≤ GenerativeViability.strictNonDrainOrbit GenerativeViability.c3Pool t

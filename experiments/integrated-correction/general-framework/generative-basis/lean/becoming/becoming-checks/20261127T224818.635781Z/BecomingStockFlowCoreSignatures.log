@@ -1,0 +1,113 @@
+@Becoming.WayUnderARule.reachUnit_course : ∀ {U R : Type} {need : U → Nat} {kids : R → U → List U}
+  {next : List U → R → R} {giving : Nat → Nat} {use : U → Nat} {s : (List U × R) × Nat} (n : Nat) {u : U},
+  u ∈ (Becoming.WayUnderARule.course need kids next giving use s n).fst.fst →
+    Becoming.WayUnderARule.ReachUnit kids s.fst.fst n u
+@Becoming.WayUnderARule.taken_below : ∀ {U R : Type} {need : U → Nat} {kids : R → U → List U} {next : List U → R → R}
+  {giving : Nat → Nat} {use : U → Nat},
+  Becoming.RegimeMargin.FromNothing giving →
+    ∀ {s : (List U × R) × Nat},
+      Becoming.WayUnderARule.Needing need kids s.fst.fst →
+        ∀ {n : Nat},
+          Becoming.WayUnderARule.Goes need (Becoming.WayUnderARule.course need kids next giving use s (n + 1)) →
+            Becoming.LineOnAStock.taken use (Becoming.WayUnderARule.course need kids next giving use s n).fst.fst <
+              (Becoming.WayUnderARule.course need kids next giving use s n).snd
+Becoming.StockFlowBridge.unitFlow_taken : ∀ (takeFn giveFn : Nat → Nat) (t : Nat),
+  (Becoming.StockFlowBridge.unitFlow takeFn giveFn).taken t () = takeFn t
+Becoming.StockFlowBridge.unitFlow_given : ∀ (takeFn giveFn : Nat → Nat) (t : Nat),
+  (Becoming.StockFlowBridge.unitFlow takeFn giveFn).given t () = giveFn t
+Becoming.StockFlowBridge.unitFlow_uptake : ∀ (takeFn giveFn : Nat → Nat) (t : Nat),
+  (Becoming.StockFlowBridge.unitFlow takeFn giveFn).uptake [()] t = takeFn t
+Becoming.StockFlowBridge.unitFlow_replenishment : ∀ (takeFn giveFn : Nat → Nat) (t : Nat),
+  (Becoming.StockFlowBridge.unitFlow takeFn giveFn).replenishment [()] t = giveFn t
+Becoming.StockFlowBridge.unitWeb_stock : ∀ (levelFn : Nat → Nat) (k : Nat),
+  (Becoming.StockFlowBridge.unitWeb levelFn).stock [()] k = levelFn k
+@Becoming.StockFlowBridge.clampedStep_balance_discrepancy : ∀ {x' x d u : Nat},
+  x' = x - d + u → x' + d = x + u + (d - x)
+@Becoming.StockFlowBridge.clampedStep_balance_iff_le : ∀ {x' x d u : Nat}, x' = x - d + u → (x' + d = x + u ↔ d ≤ x)
+@Becoming.StockFlowBridge.list_clampedStep_imbalance_eq_sum_overdraw : ∀ {Site : Type} (x' x d u : Site → Nat),
+  (∀ (k : Site), x' k = x k - d k + u k) →
+    ∀ (ks : List Site),
+      (Becoming.total ks fun k => x' k + d k) =
+        (Becoming.total ks fun k => x k + u k) + Becoming.total ks fun k => d k - x k
+@Becoming.StockFlowBridge.list_clampedStep_exact_balance_iff_all_covered : ∀ {Site : Type} (x' x d u : Site → Nat),
+  (∀ (k : Site), x' k = x k - d k + u k) →
+    ∀ (ks : List Site),
+      ((Becoming.total ks fun k => x' k + d k) = Becoming.total ks fun k => x k + u k) ↔
+        ∀ (k : Site), k ∈ ks → d k ≤ x k
+@Becoming.StockFlowBridge.unitBalancesOn_of_le : ∀ {levelFn takeFn giving : Nat → Nat} {t : Nat},
+  levelFn (t + 1) = Becoming.RegimeMargin.step giving (takeFn t) (levelFn t) →
+    takeFn t ≤ levelFn t →
+      (Becoming.StockFlowBridge.unitFlow takeFn fun k => giving (levelFn k - takeFn k)).BalancesOn
+        (Becoming.StockFlowBridge.unitWeb levelFn) [()] t
+@Becoming.StockFlowBridge.line_taken_lt_of_goes : ∀ {U : Type} {need : U → Nat} {kids : U → List U} {giving : Nat → Nat}
+  {use : U → Nat} {s : List U × Nat} {T N : Nat},
+  Becoming.RegimeMargin.FromNothing giving →
+    Becoming.LineOnAStock.Needing need kids s.fst →
+      (∀ (t : Nat),
+          T ≤ t → t ≤ T + N → Becoming.LineOnAStock.Goes need (Becoming.LineOnAStock.course need kids giving use s t)) →
+        ∀ {t : Nat},
+          T ≤ t →
+            t < T + N →
+              Becoming.LineOnAStock.taken use (Becoming.LineOnAStock.course need kids giving use s t).fst <
+                (Becoming.LineOnAStock.course need kids giving use s t).snd
+@Becoming.StockFlowBridge.line_balancesOn_of_within : ∀ {U : Type} {need : U → Nat} {kids : U → List U}
+  {giving : Nat → Nat} {use : U → Nat} {s : List U × Nat} {T N : Nat},
+  (∀ (t : Nat),
+      T ≤ t →
+        t < T + N →
+          Becoming.LineOnAStock.taken use (Becoming.LineOnAStock.course need kids giving use s t).fst ≤
+            (Becoming.LineOnAStock.course need kids giving use s t).snd) →
+    ∀ (t : Nat),
+      T ≤ t →
+        t < T + N →
+          (Becoming.StockFlowBridge.lineFlow need kids giving use s).BalancesOn
+            (Becoming.StockFlowBridge.lineWeb need kids giving use s) [()] t
+@Becoming.StockFlowBridge.line_balancesOn_of_goes : ∀ {U : Type} {need : U → Nat} {kids : U → List U}
+  {giving : Nat → Nat} {use : U → Nat} {s : List U × Nat} {T N : Nat},
+  Becoming.RegimeMargin.FromNothing giving →
+    Becoming.LineOnAStock.Needing need kids s.fst →
+      (∀ (t : Nat),
+          T ≤ t → t ≤ T + N → Becoming.LineOnAStock.Goes need (Becoming.LineOnAStock.course need kids giving use s t)) →
+        ∀ (t : Nat),
+          T ≤ t →
+            t < T + N →
+              (Becoming.StockFlowBridge.lineFlow need kids giving use s).BalancesOn
+                (Becoming.StockFlowBridge.lineWeb need kids giving use s) [()] t
+@Becoming.StockFlowBridge.way_taken_lt_of_goes : ∀ {U R : Type} {need : U → Nat} {kids : R → U → List U}
+  {next : List U → R → R} {giving : Nat → Nat} {use : U → Nat} {s : (List U × R) × Nat} {T N : Nat},
+  Becoming.RegimeMargin.FromNothing giving →
+    Becoming.WayUnderARule.Needing need kids s.fst.fst →
+      (∀ (t : Nat),
+          T ≤ t →
+            t ≤ T + N →
+              Becoming.WayUnderARule.Goes need (Becoming.WayUnderARule.course need kids next giving use s t)) →
+        ∀ {t : Nat},
+          T ≤ t →
+            t < T + N →
+              Becoming.LineOnAStock.taken use (Becoming.WayUnderARule.course need kids next giving use s t).fst.fst <
+                (Becoming.WayUnderARule.course need kids next giving use s t).snd
+@Becoming.StockFlowBridge.way_balancesOn_of_within : ∀ {U R : Type} {need : U → Nat} {kids : R → U → List U}
+  {next : List U → R → R} {giving : Nat → Nat} {use : U → Nat} {s : (List U × R) × Nat} {T N : Nat},
+  (∀ (t : Nat),
+      T ≤ t →
+        t < T + N →
+          Becoming.LineOnAStock.taken use (Becoming.WayUnderARule.course need kids next giving use s t).fst.fst ≤
+            (Becoming.WayUnderARule.course need kids next giving use s t).snd) →
+    ∀ (t : Nat),
+      T ≤ t →
+        t < T + N →
+          (Becoming.StockFlowBridge.wayFlow need kids next giving use s).BalancesOn
+            (Becoming.StockFlowBridge.wayWeb need kids next giving use s) [()] t
+@Becoming.StockFlowBridge.way_balancesOn_of_goes : ∀ {U R : Type} {need : U → Nat} {kids : R → U → List U}
+  {next : List U → R → R} {giving : Nat → Nat} {use : U → Nat} {s : (List U × R) × Nat} {T N : Nat},
+  Becoming.RegimeMargin.FromNothing giving →
+    Becoming.WayUnderARule.Needing need kids s.fst.fst →
+      (∀ (t : Nat),
+          T ≤ t →
+            t ≤ T + N →
+              Becoming.WayUnderARule.Goes need (Becoming.WayUnderARule.course need kids next giving use s t)) →
+        ∀ (t : Nat),
+          T ≤ t →
+            t < T + N →
+              (Becoming.StockFlowBridge.wayFlow need kids next giving use s).BalancesOn
+                (Becoming.StockFlowBridge.wayWeb need kids next giving use s) [()] t

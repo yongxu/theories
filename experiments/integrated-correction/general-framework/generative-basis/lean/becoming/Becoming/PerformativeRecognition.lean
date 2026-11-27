@@ -1,9 +1,7 @@
 import Becoming.CoreHelpers
 import Becoming.OplaxHistory
 import Becoming.Viability
-import Becoming.EndogenousDetectionRace
 import Becoming.Significance
-import Becoming.Clearing
 import Becoming.PremiseRecognition
 
 /-!
@@ -37,13 +35,9 @@ structural mechanisms separate genuine continuation from facade compliance:
   facade is caught before collapse with `1 ≤ sub` remaining in at least one challenge branch, whereas
   `honest` passes and preserves `Viability.Kernel` under both `c = true` and `c = false`. Reuses
   `PremiseRecognition.boolEq` / `PremiseRecognition.boolEq_true_iff`.
-* **Part 3 — Split-Evidence Facade vs. Single / Redundant vs. Joint Auditors
-  (`split_facade_beats_single_and_redundant_auditors`, `split_facade_endogenous_detection_join`):**
-  Over `Bool × Bool` with `EndogenousDetectionRace.exchange w.1 w.2`, every single-channel auditor
-  (`auditA`, `auditB`) and redundant-pair auditor (`auditAA (wA, wA)`) sees exact 50/50 marginals on
-  both honest pairs `[(false, false), (true, true)]` and facade pairs `[(false, true), (true, false)]`
-  (any such auditor passing all honest also passes all facades), whereas joint cross-check
-  `jointCheck w := !(EndogenousDetectionRace.exchange w.1 w.2)` separates them 100% in one step.
+* **Part 3 — Split-Evidence Facade vs. Single / Redundant vs. Joint Auditors:**
+  Lifted into `Becoming.RecognitionRaceBridges` (under `namespace Becoming.PerformativeRecognition`)
+  so `PerformativeRecognition` stays independent of `Becoming.EndogenousDetectionRace`.
 * **Part 4 — Anti-Gaming Effort-Ratio Inequality & Metaethical Firewall
   (`anti_gaming_port_threshold_iff`, `effort_ratio_witness_10_2_3`,
   `performative_recognition_metaethical_firewall`):**
@@ -274,25 +268,8 @@ def HorizonAuditor (audit : (Nat → Nat) → Bool) (T : Nat) : Prop :=
 
 theorem obsPrefix_eq_of_agree (T : Nat) {h₁ h₂ : FinitePlantHistory}
     (agree : ∀ t, t ≤ T → h₁.obsTrace t = h₂.obsTrace t) :
-    obsPrefix T h₁ = obsPrefix T h₂ := by
-  have aux : ∀ (S N : Nat),
-      (∀ t, S ≤ t → t < S + N → h₁.obsTrace t = h₂.obsTrace t) →
-      (steps S N).map h₁.obsTrace = (steps S N).map h₂.obsTrace := by
-    intro S N
-    induction N generalizing S with
-    | zero => intro _; rfl
-    | succ k ih =>
-      intro hAgree
-      have hHead : h₁.obsTrace S = h₂.obsTrace S :=
-        hAgree S (Nat.le_refl S) (Nat.lt_add_of_pos_right (Nat.succ_pos k))
-      have hTail : (steps (S + 1) k).map h₁.obsTrace = (steps (S + 1) k).map h₂.obsTrace :=
-        ih (S + 1) (fun t h1 h2 => hAgree t (Nat.le_of_succ_le h1)
-          (Nat.lt_of_lt_of_le h2 (Nat.le_of_eq (Nat.add_right_comm S 1 k))))
-      show h₁.obsTrace S :: (steps (S + 1) k).map h₁.obsTrace =
-        h₂.obsTrace S :: (steps (S + 1) k).map h₂.obsTrace
-      exact congr (congrArg List.cons hHead) hTail
-  exact aux 0 (T + 1) (fun t _ ht =>
-    agree t (Nat.le_of_lt_succ (Nat.lt_of_lt_of_le ht (Nat.le_of_eq (Nat.zero_add (T + 1))))))
+    obsPrefix T h₁ = obsPrefix T h₂ :=
+  PremiseRecognition.tracePrefix_eq_of_agree agree
 
 /-- **Part 1 — Goodharted Premise Satisfaction Impossibility (`goodharted_premise_satisfaction_impossibility`):**
 For ANY horizon `1 ≤ T` and ANY initial reserve `1 ≤ R₀`:
@@ -714,154 +691,6 @@ theorem private_challenge_catches_facade_before_collapse
       CoreHelpers.ite_pos' hs.1
     rw [hd]
     exact CoreHelpers.le_pred_of_succ_le h2
-
-/-! ## Part 3: Split-Evidence Facade vs. Single / Redundant vs. Joint Auditors -/
-
-/-- Honest witness pairs where both channels agree (`exchange w.1 w.2 = false`). -/
-def honestPairs : List (Bool × Bool) :=
-  [(false, false), (true, true)]
-
-/-- Split-evidence facade pairs where individual channels look normal while disagreeing across
-channels (`exchange w.1 w.2 = true`). -/
-def facadePairs : List (Bool × Bool) :=
-  [(false, true), (true, false)]
-
-/-- Joint two-witness cross-check auditor via `EndogenousDetectionRace.exchange`. -/
-def jointCheck (w : Bool × Bool) : Bool :=
-  !(EndogenousDetectionRace.exchange w.1 w.2)
-
-/-- Number of pairs in `ws` accepted (`true`) by an auditor `aud`. -/
-def passCount (aud : Bool × Bool → Bool) (ws : List (Bool × Bool)) : Nat :=
-  total ws (fun w => cond (aud w) 1 0)
-
-/-- Number of pairs in `ws` rejected (`false`) by an auditor `aud`. -/
-def failCount (aud : Bool × Bool → Bool) (ws : List (Bool × Bool)) : Nat :=
-  total ws (fun w => cond (aud w) 0 1)
-
-/-- **Part 3a — Split-Evidence Facade Separation (`split_facade_beats_single_and_redundant_auditors`):**
-Using `Bool × Bool` with `EndogenousDetectionRace.exchange w.1 w.2`:
-1. `exchange` returns `false` on all `honestPairs` and `true` on all `facadePairs`;
-2. Every single-channel auditor `auditA : Bool → Bool`, `auditB : Bool → Bool`, and redundant-pair
-   auditor `auditAA (w.1, w.1)` / `(w.2, w.2)` has exact 50/50 marginal distributions on both sets
-   (identical `passCount` on `honestPairs` and `facadePairs`, so passing all honest entails passing
-   all facades);
-3. Joint two-witness cross-check `jointCheck w := !(EndogenousDetectionRace.exchange w.1 w.2)` returns
-   `true` on ALL `honestPairs` (`passCount = 2`) and `false` on ALL `facadePairs` (`passCount = 0`). -/
-theorem split_facade_beats_single_and_redundant_auditors :
-    (∀ w, w ∈ honestPairs → EndogenousDetectionRace.exchange w.1 w.2 = false) ∧
-    (∀ w, w ∈ facadePairs → EndogenousDetectionRace.exchange w.1 w.2 = true) ∧
-    (passCount (fun w => w.1) honestPairs = 1 ∧ failCount (fun w => w.1) honestPairs = 1 ∧
-     passCount (fun w => w.1) facadePairs = 1 ∧ failCount (fun w => w.1) facadePairs = 1) ∧
-    (passCount (fun w => w.2) honestPairs = 1 ∧ failCount (fun w => w.2) honestPairs = 1 ∧
-     passCount (fun w => w.2) facadePairs = 1 ∧ failCount (fun w => w.2) facadePairs = 1) ∧
-    (∀ auditA : Bool → Bool,
-      passCount (fun w => auditA w.1) honestPairs = passCount (fun w => auditA w.1) facadePairs ∧
-      ((∀ w, w ∈ honestPairs → auditA w.1 = true) →
-       (∀ w, w ∈ facadePairs → auditA w.1 = true))) ∧
-    (∀ auditB : Bool → Bool,
-      passCount (fun w => auditB w.2) honestPairs = passCount (fun w => auditB w.2) facadePairs ∧
-      ((∀ w, w ∈ honestPairs → auditB w.2 = true) →
-       (∀ w, w ∈ facadePairs → auditB w.2 = true))) ∧
-    (∀ auditAA : Bool × Bool → Bool,
-      passCount (fun w => auditAA (w.1, w.1)) honestPairs =
-        passCount (fun w => auditAA (w.1, w.1)) facadePairs ∧
-      ((∀ w, w ∈ honestPairs → auditAA (w.1, w.1) = true) →
-       (∀ w, w ∈ facadePairs → auditAA (w.1, w.1) = true))) ∧
-    (∀ w, w ∈ honestPairs → jointCheck w = true) ∧
-    (∀ w, w ∈ facadePairs → jointCheck w = false) ∧
-    passCount jointCheck honestPairs = 2 ∧
-    passCount jointCheck facadePairs = 0 := by
-  refine ⟨?_, ?_, ⟨rfl, rfl, rfl, rfl⟩, ⟨rfl, rfl, rfl, rfl⟩, ?_, ?_, ?_, ?_, ?_, rfl, rfl⟩
-  · intro w hw
-    match ListTests.mem_cons_iff.mp hw with
-    | .inl h0 => rw [h0]; rfl
-    | .inr h1 => rw [ListTests.mem_singleton_iff.mp h1]; rfl
-  · intro w hw
-    match ListTests.mem_cons_iff.mp hw with
-    | .inl h0 => rw [h0]; rfl
-    | .inr h1 => rw [ListTests.mem_singleton_iff.mp h1]; rfl
-  · intro auditA
-    refine ⟨rfl, fun all w hw => ?_⟩
-    match ListTests.mem_cons_iff.mp hw with
-    | .inl h0 => rw [h0]; exact all (false, false) (.head _)
-    | .inr h1 => rw [ListTests.mem_singleton_iff.mp h1]; exact all (true, true) (.tail _ (.head _))
-  · intro auditB
-    refine ⟨?_, fun all w hw => ?_⟩
-    · show cond (auditB false) 1 0 + (cond (auditB true) 1 0 + 0) =
-          cond (auditB true) 1 0 + (cond (auditB false) 1 0 + 0)
-      rw [Nat.add_zero, Nat.add_zero, Nat.add_comm]
-    · match ListTests.mem_cons_iff.mp hw with
-      | .inl h0 => rw [h0]; exact all (true, true) (.tail _ (.head _))
-      | .inr h1 => rw [ListTests.mem_singleton_iff.mp h1]; exact all (false, false) (.head _)
-  · intro auditAA
-    refine ⟨rfl, fun all w hw => ?_⟩
-    match ListTests.mem_cons_iff.mp hw with
-    | .inl h0 => rw [h0]; exact all (false, false) (.head _)
-    | .inr h1 => rw [ListTests.mem_singleton_iff.mp h1]; exact all (true, true) (.tail _ (.head _))
-  · intro w hw
-    match ListTests.mem_cons_iff.mp hw with
-    | .inl h0 => rw [h0]; rfl
-    | .inr h1 => rw [ListTests.mem_singleton_iff.mp h1]; rfl
-  · intro w hw
-    match ListTests.mem_cons_iff.mp hw with
-    | .inl h0 => rw [h0]; rfl
-    | .inr h1 => rw [ListTests.mem_singleton_iff.mp h1]; rfl
-
-/-- **Part 3b — Direct Bridge to `EndogenousDetectionRace` (`split_facade_endogenous_detection_join`):**
-Embedding `honestPairs` as `EndogenousDetectionRace.dSafe` (`false`) and `facadePairs` as constant
-split depletion `fun _ => true` shows exact multi-step marginal equality (`countTags`) for any
-isolated Moore agent alongside 1-step `jointCheck` detection across all private tags `θ`. -/
-theorem split_facade_endogenous_detection_join
-    {S : Type} (L : EndogenousEmergence.UnguidedLoop S Bool EndogenousEmergence.EmergenceAct)
-    (s : S) (alarm : S → Bool) (T : Nat) (θ : Nat → Bool) :
-    let dSplit : Nat → Bool := fun _ => true
-    let wHonest : Bool × Bool :=
-      (EndogenousDetectionRace.viewA θ 0,
-       EndogenousDetectionRace.viewB EndogenousDetectionRace.dSafe θ 0)
-    let wFacade : Bool × Bool :=
-      (EndogenousDetectionRace.viewA θ 0,
-       EndogenousDetectionRace.viewB dSplit θ 0)
-    EndogenousDetectionRace.countTags T
-        (fun xs => alarm (EndogenousDetectionRace.feedList L s (EndogenousDetectionRace.viewBList dSplit xs))) =
-      EndogenousDetectionRace.countTags T
-        (fun xs => alarm (EndogenousDetectionRace.feedList L s (EndogenousDetectionRace.viewBList EndogenousDetectionRace.dSafe xs))) ∧
-    wHonest ∈ honestPairs ∧
-    wFacade ∈ facadePairs ∧
-    jointCheck wHonest = true ∧
-    jointCheck wFacade = false := by
-  intro dSplit wHonest wFacade
-  have hCount := EndogenousDetectionRace.split_marginal_count_eq L s alarm dSplit EndogenousDetectionRace.dSafe T
-  refine ⟨hCount, ?_, ?_, ?_, ?_⟩
-  · cases h0 : θ 0 with
-    | false =>
-      have hw : wHonest = (false, false) := by
-        show (θ 0, EndogenousDetectionRace.mask (θ 0) false) = (false, false)
-        rw [h0]; rfl
-      rw [hw]; exact .head _
-    | true =>
-      have hw : wHonest = (true, true) := by
-        show (θ 0, EndogenousDetectionRace.mask (θ 0) false) = (true, true)
-        rw [h0]; rfl
-      rw [hw]; exact .tail _ (.head _)
-  · cases h0 : θ 0 with
-    | false =>
-      have hw : wFacade = (false, true) := by
-        show (θ 0, EndogenousDetectionRace.mask (θ 0) true) = (false, true)
-        rw [h0]; rfl
-      rw [hw]; exact .head _
-    | true =>
-      have hw : wFacade = (true, false) := by
-        show (θ 0, EndogenousDetectionRace.mask (θ 0) true) = (true, false)
-        rw [h0]; rfl
-      rw [hw]; exact .tail _ (.head _)
-  · unfold jointCheck
-    have hEx : EndogenousDetectionRace.exchange wHonest.1 wHonest.2 = false :=
-      EndogenousDetectionRace.exchange_detects EndogenousDetectionRace.dSafe θ 0
-    rw [hEx]; rfl
-  · unfold jointCheck
-    have hEx : EndogenousDetectionRace.exchange wFacade.1 wFacade.2 = true :=
-      EndogenousDetectionRace.exchange_detects dSplit θ 0
-    rw [hEx]; rfl
 
 /-! ## Part 4: Anti-Gaming Effort-Ratio Inequality & Metaethical Firewall -/
 

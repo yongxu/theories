@@ -1,0 +1,4 @@
+import Becoming.CausalConeScopeBridge
+#print axioms Becoming.CausalConeDownstream.commons_downstream_coupling
+#print axioms Becoming.CausalConeDownstream.uncoordCommonsWitness_downstream_collapses
+#print axioms Becoming.CausalConeDownstream.mediated_gate_joins_reciprocal_stability

@@ -48,20 +48,9 @@ namespace ProjectedLaws
 
 variable {S : Type u} {Q : Type v} {R : Type w} {A : Type z}
 
-/-! ## A reduced law -/
-
-/-- The projection of each step is the reduced step of the projection. -/
-def Commuting (next : S → A → S) (reduced : Q → A → Q) (p : S → Q) : Prop :=
-  ∀ s a, p (next s a) = reduced (p s) a
-
-/-- Configurations with one projection have successors with one projection. -/
-def FibreConsistent (next : S → A → S) (p : S → Q) : Prop :=
-  ∀ s t, p s = p t → ∀ a, p (next s a) = p (next t a)
-
-/-- A step of the law: its course is the fold of the law (`Assurance.trace_ofMap_iff`). -/
-theorem trace_iff {next : S → A → S} {s t : S} {word : List A} :
-    Trace (ofMap next) s word t ↔ t = word.foldl next s :=
-  Assurance.trace_ofMap_iff next
+/-! ## A reduced law (core definitions `Commuting`, `FibreConsistent`, `trace_iff`,
+`fibre_iff_goAlike`, `reduced_law_exists_iff`, `commuting_composes`
+live in `Becoming.Laws` under `Becoming.ProjectedLaws`) -/
 
 /-- **A projection commutes with a reduced law exactly where the step factors through it** into
 the reduced process. -/
@@ -69,30 +58,6 @@ theorem commuting_iff_factors {next : S → A → S} {reduced : Q → A → Q} {
     Commuting next reduced p ↔ FactorsThrough (ofMap next) p (ofMap reduced) :=
   ⟨fun commutes s a _ step => (congrArg p step).trans (commutes s a),
    fun factors s a => factors s a (next s a) rfl⟩
-
-/-- **The fibres of a projection are consistent exactly where configurations alike under it go
-alike.** -/
-theorem fibre_iff_goAlike {next : S → A → S} {p : S → Q} :
-    FibreConsistent next p ↔ GoAlike (ofMap next) p :=
-  ⟨fun consistent s s' a _ _ same step step' =>
-      (congrArg p step).trans ((consistent s s' same a).trans (congrArg p step').symm),
-   fun alike s s' same a => alike s s' a (next s a) (next s' a) same rfl rfl⟩
-
-/-- **Given an explicit section, a reduced law exists exactly where the fibres are consistent.**
-The section is a representative of each summary, supplied; no choice is used. -/
-theorem reduced_law_exists_iff (next : S → A → S) (p : S → Q) (sectionMap : Q → S)
-    (back : ∀ q, p (sectionMap q) = q) :
-    (∃ reduced : Q → A → Q, Commuting next reduced p) ↔ FibreConsistent next p :=
-  ⟨fun ⟨reduced, commutes⟩ s t same a =>
-      (commutes s a).trans ((congrArg (fun q => reduced q a) same).trans (commutes t a).symm),
-   fun consistent => ⟨fun q a => p (next (sectionMap q) a), fun s a =>
-      consistent s (sectionMap (p s)) (back (p s)).symm a⟩⟩
-
-/-- **Commuting projections compose.** -/
-theorem commuting_composes {next : S → A → S} {middle : Q → A → Q} {last : R → A → R}
-    {p : S → Q} {q : Q → R} (hp : Commuting next middle p) (hq : Commuting middle last q) :
-    Commuting next last (fun s => q (p s)) :=
-  fun s a => (congrArg q (hp s a)).trans (hq (p s) a)
 
 /-- **A projection commutes with a reduced law exactly where it takes every trace of the process
 to a trace of the reduced process** with the same word. -/

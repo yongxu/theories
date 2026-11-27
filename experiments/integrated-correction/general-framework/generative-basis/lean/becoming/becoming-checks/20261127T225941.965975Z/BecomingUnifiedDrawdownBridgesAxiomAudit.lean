@@ -1,0 +1,19 @@
+import Becoming.UnifiedDrawdownBridges
+#print axioms Becoming.Flow.held_excess_ends_within
+#print axioms Becoming.UnifiedDrawdown.eraseOne
+#print axioms Becoming.UnifiedDrawdown.mem_eraseOne_of_ne
+#print axioms Becoming.UnifiedDrawdown.total_eraseOne
+#print axioms Becoming.UnifiedDrawdown.total_map_le
+#print axioms Becoming.UnifiedDrawdown.total_only_eq
+#print axioms Becoming.UnifiedDrawdown.lookupBy
+#print axioms Becoming.UnifiedDrawdown.lookupBy_eq_of_mem
+#print axioms Becoming.UnifiedDrawdown.holdersOf
+#print axioms Becoming.UnifiedDrawdown.holdersOf_true_iff
+#print axioms Becoming.UnifiedDrawdown.holdersOf_mem
+#print axioms Becoming.UnifiedDrawdown.sumDraws_eq_total
+#print axioms Becoming.UnifiedDrawdown.localError
+#print axioms Becoming.UnifiedDrawdown.parametric_local_accounts_depletion
+#print axioms Becoming.UnifiedDrawdown.heldPair_as_parametric_instance
+#print axioms Becoming.UnifiedDrawdown.pooled_restraint_restores_viability
+#print axioms Becoming.UnifiedDrawdown.restraint_adapter_restores_viability
+#print axioms Becoming.UnifiedDrawdown.SpineHooks.JointDepletionBridge

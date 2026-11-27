@@ -523,6 +523,42 @@ theorem sub_sub_le_add_sub_nat (a b c d : Nat) : (a - c) - (b - d) ≤ (a - b) +
   rw [Naturals.sub_sub a c (b - d)]
   exact Naturals.sub_le_of_le_add (Nat.add_comm ((a - b) + (d - c)) (c + (b - d)) ▸ h5)
 
+/-- Positive floor survival under saturating subtraction (`0` axioms): when `0 < floor`,
+`floor ≤ reserve - draw ↔ floor + draw ≤ reserve`. -/
+theorem positiveFloor {floor draw reserve : Nat} (hp : 0 < floor) :
+    floor ≤ reserve - draw ↔ floor + draw ≤ reserve :=
+  ⟨fun hle =>
+     match Nat.lt_or_ge reserve draw with
+     | .inl hlt =>
+       have hz : reserve - draw = 0 := sub_eq_zero_of_le (Nat.le_of_lt hlt)
+       have hpos : 0 < reserve - draw := Nat.lt_of_lt_of_le hp hle
+       absurd (hz ▸ hpos) (Nat.lt_irrefl 0)
+     | .inr hge =>
+       (Naturals.sub_add_cancel hge) ▸ Nat.add_le_add_right hle draw,
+   fun hle => Naturals.le_sub_of_add_le (Nat.add_comm floor draw ▸ hle)⟩
+
+/-- Actual debit `r - (r - d)` under saturating subtraction never exceeds `d` (`0` axioms). -/
+theorem actual_draw_le_draw (r d : Nat) : r - (r - d) ≤ d :=
+  Naturals.sub_le_of_le_add (le_sub_add_nat r d)
+
+/-- Strict antitone subtraction below `x` (`0` axioms): `a < b → b ≤ x → x - b < x - a`. -/
+theorem sub_lt_sub_of_lt {a b x : Nat} (hlt : a < b) (hle : b ≤ x) : x - b < x - a := by
+  have hx : (x - b) + (a + 1) ≤ (x - a) + a :=
+    Nat.le_trans (Nat.add_le_add_left hlt (x - b))
+      (Nat.le_trans (Nat.le_of_eq (Naturals.sub_add_cancel hle)) (le_sub_add_nat x a))
+  have eq1 : (x - b + 1) + a = (x - b) + (a + 1) :=
+    (Nat.add_assoc (x - b) 1 a).trans (congrArg ((x - b) + ·) (Nat.add_comm 1 a))
+  exact le_of_add_le_add_right a (eq1.symm ▸ hx)
+
+/-- Telescoping saturating differences along `a ≤ b ≤ c` (`0` axioms). -/
+theorem sub_sub_cancel_mono {a b c : Nat} (hab : a ≤ b) (hbc : b ≤ c) :
+    (c - b) + (b - a) = c - a := by
+  have h1 : ((c - b) + (b - a)) + a = c :=
+    ((Nat.add_assoc (c - b) (b - a) a).trans
+      (congrArg ((c - b) + ·) (Naturals.sub_add_cancel hab))).trans
+      (Naturals.sub_add_cancel hbc)
+  exact add_right_cancel a (h1.trans (Naturals.sub_add_cancel (Nat.le_trans hab hbc)).symm)
+
 end CoreHelpers
 
 end Becoming

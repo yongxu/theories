@@ -1,4 +1,5 @@
 import Becoming.RuleCapture
+import Becoming.LumpingCore
 
 /-!
 # Closed capture: a loop whose every level reads only the share

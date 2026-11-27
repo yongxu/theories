@@ -1,12 +1,12 @@
-import Becoming.ProjectedLaws
+import Becoming.Laws
 import Becoming.Viability
-import Becoming.Tower
+import Becoming.Sampling
 import Becoming.CoreHelpers
 
 /-!
-# Multi-scale viability: lax `(π, σ)` simulations and tower composition
+# Multi-scale viability: lax `(π, σ)` simulations and vertical composition
 
-In `Becoming.ProjectedLaws`, `ProjectedLaws.reduced_law_exists_iff` proves that a commuting
+In `Becoming.Laws`, `ProjectedLaws.reduced_law_exists_iff` proves that a commuting
 reduced law exists for a projection `p : S → Q` exactly when the projection is `FibreConsistent`
 on every step. Hidden micro-phase or inter-sample oscillation breaks `FibreConsistent` while
 bounded coarse-grained dynamics can still preserve a viability kernel.
@@ -15,10 +15,11 @@ This module supplies:
 * `SlackDist` and `LaxSim`: lax `(π, σ)`-viability simulation with boundary slack `(α, ε)` and
   inter-sample excursion slack `(β, η)`, tracked against epochs `Epoch` and `EpochQ`.
 * `lax_kernel_of_certificate`, `lax_kernel_of_kernel`, and `lax_keptFor_linear`: infinite-horizon
-  and finite-horizon viability transfer for arbitrary `Becoming.Strict σ` (including `σ 0 > 0`).
+  and finite-horizon viability transfer for arbitrary `Becoming.Strict σ` (including `σ 0 > 0`),
+  specialized directly from `Becoming.Viability.{epochTrace, blockAdvance, blockTraceBound}`.
 * `LaxSim.comp` and `LaxSim.compAdditive`: vertical composition along multi-scale towers in both
-  contractive and bounded-stride additive scale-1 modes, preserving `epoch_compat`, `μ₂`, and `β`,
-  plus a recursive `Tower` adapter (`towerSim`).
+  contractive and bounded-stride additive scale-1 modes, preserving `epoch_compat`, `μ₂`, and `β`
+  (concrete `Becoming.Tower` adapters live in `Becoming.MultiScaleTowerBridge`).
 * `WitnessTwoScale`: a concrete two-scale countermodel (`S = Nat × Nat`, `Q₁ = Nat × Bool`,
   `Q₂ = Nat`) proving non-exact-lumping at both projections via `ProjectedLaws.reduced_law_exists_iff`,
   constructing `sim₁` and `sim₂`, composing them, and certifying `Viability.Kernel`.
@@ -144,43 +145,28 @@ def SlackDist.toScaleTube {S : Type u} (M : SlackDist S)
 
 section Helpers
 
-theorem strict_mono_le {σ : Nat → Nat} (strict : Strict σ) : ∀ {a b : Nat}, a ≤ b → σ a ≤ σ b
-  | _, _, le => match Nat.eq_or_lt_of_le le with
-    | .inl same => Nat.le_of_eq (congrArg σ same)
-    | .inr lt => Nat.le_of_lt (strict.lt lt)
+theorem strict_mono_le {σ : Nat → Nat} (strict : Strict σ) : ∀ {a b : Nat}, a ≤ b → σ a ≤ σ b :=
+  Viability.strict_mono_le strict
 
 theorem strict_lt_of_lt {σ : Nat → Nat} (strict : Strict σ) {a b : Nat} (lt : σ a < σ b) : a < b :=
-  match Nat.lt_or_ge a b with
-  | .inl below => below
-  | .inr above => absurd lt (Nat.not_lt_of_le (strict_mono_le strict above))
+  Viability.strict_lt_of_lt strict lt
 
 theorem strict_unbounded {σ : Nat → Nat} (strict : Strict σ) (t : Nat) : ∃ k, t < σ k :=
   ⟨t + 1, Nat.lt_of_le_of_lt (strict.le_self t) (strict t)⟩
 
-private theorem block_below {σ : Nat → Nat} (strict : Strict σ) (t : Nat) :
-    ∀ k, t < σ k → σ 0 ≤ t → ∃ j, σ j ≤ t ∧ t < σ (j + 1)
-  | 0, lt, ge => absurd (Nat.lt_of_le_of_lt ge lt) (Nat.lt_irrefl _)
-  | k + 1, lt, ge => match Nat.lt_or_ge t (σ k) with
-    | .inl lt' => block_below strict t k lt' ge
-    | .inr ge' => ⟨k, ge', lt⟩
-
 theorem block_of_strict {σ : Nat → Nat} (strict : Strict σ) {t : Nat} (ge : σ 0 ≤ t) :
     ∃ k, σ k ≤ t ∧ t < σ (k + 1) :=
-  match strict_unbounded strict t with
-  | ⟨k, lt⟩ => block_below strict t k lt ge
+  Viability.block_of_strict strict ge
 
 theorem trace_split {S : Type u} {A : Type v} {P : Process S A} :
     ∀ (m : Nat) {s t : S} {w : List A}, m ≤ w.length → Trace P s w t →
       ∃ w₁ w₂ u, w₁.length = m ∧ w₁.length + w₂.length = w.length ∧
-        Trace P s w₁ u ∧ Trace P u w₂ t
-  | 0, s, _, w, _, tr => ⟨[], w, s, rfl, Nat.zero_add w.length, .nil s, tr⟩
-  | m + 1, _, _, [], le, _ => absurd le (Nat.not_succ_le_zero m)
-  | m + 1, _, _, a :: _, le, .cons step tr =>
-    match trace_split m (Nat.le_of_succ_le_succ le) tr with
-    | ⟨w₁, w₂, u, len₁, sum_len, tr₁, tr₂⟩ =>
-      ⟨a :: w₁, w₂, u, congrArg Nat.succ len₁,
-        (Nat.succ_add w₁.length w₂.length).trans (congrArg Nat.succ sum_len),
-        .cons step tr₁, tr₂⟩
+        Trace P s w₁ u ∧ Trace P u w₂ t :=
+  fun m _ _ _ le tr =>
+    match Viability.trace_split m le tr with
+    | ⟨u, w₁, w₂, heq, hlen, tr₁, tr₂⟩ =>
+      ⟨w₁, w₂, u, hlen, (ListTests.length_append w₁ w₂).symm.trans (congrArg List.length heq.symm),
+        tr₁, tr₂⟩
 
 end Helpers
 
@@ -219,13 +205,18 @@ def slack (α : Nat → Nat) (ε : Nat) : Nat → Nat → Nat
   | 0, r => r
   | m + 1, r => slack α ε m (α r + ε)
 
+theorem slack_eq_iterMap (α : Nat → Nat) (ε : Nat) :
+    ∀ m r, slack α ε m r = Viability.iterMap (fun x => α x + ε) m r
+  | 0, _ => rfl
+  | m + 1, r => slack_eq_iterMap α ε m (α r + ε)
+
 theorem slack_le_of_absorb {α : Nat → Nat} (α_mono : ∀ {r₁ r₂}, r₁ ≤ r₂ → α r₁ ≤ α r₂)
     {ε Δ : Nat} (absorb : α Δ + ε ≤ Δ) :
-    ∀ m r, r ≤ Δ → slack α ε m r ≤ Δ
-  | 0, _, le => le
-  | m + 1, r, le =>
-    slack_le_of_absorb α_mono absorb m (α r + ε)
-      (Nat.le_trans (Nat.add_le_add_right (α_mono le) ε) absorb)
+    ∀ m r, r ≤ Δ → slack α ε m r ≤ Δ :=
+  fun m r le =>
+    slack_eq_iterMap α ε m r ▸
+      Viability.natOrderedScale.iterMap_le_of_absorb
+        (fun h => Nat.le_trans (Nat.add_le_add_right (α_mono h) ε) absorb) m le
 
 theorem slack_id (ε : Nat) : ∀ m r, slack id ε m r = r + m * ε
   | 0, r => (Nat.add_zero r).symm.trans (congrArg (r + ·) (Nat.zero_mul ε).symm)
@@ -238,12 +229,8 @@ theorem epoch_trace {S : Type u} {A : Type v} {Q : Type w} {B : Type z}
     {P : Process S A} {R : Process Q B} {π : S → Q} {σ : Nat → Nat} {M : SlackDist Q}
     (sim : LaxSim P R π σ M) :
     ∀ {t₀ : Nat} {s : S} {w : List A} {u : S},
-      sim.Epoch t₀ s → Trace P s w u → sim.Epoch (t₀ + w.length) u
-  | _, _, [], _, ep, .nil _ => ep
-  | t₀, s, _ :: rest, u, ep, .cons step tr =>
-    have ep' := sim.epoch_step t₀ s _ _ ep step
-    Eq.subst (motive := fun n => sim.Epoch n u) (Nat.add_right_comm t₀ 1 rest.length)
-      (epoch_trace sim ep' tr)
+      sim.Epoch t₀ s → Trace P s w u → sim.Epoch (t₀ + w.length) u :=
+  Viability.epochTrace (fun ep step => sim.epoch_step _ _ _ _ ep step)
 
 /-- Advance `m` coarse blocks starting from block index `j₀`. -/
 theorem advance_blocks {S : Type u} {A : Type v} {Q : Type w} {B : Type z}
@@ -259,64 +246,15 @@ theorem advance_blocks {S : Type u} {A : Type v} {Q : Type w} {B : Type z}
         Trace P u w_rem t ∧
         sim.Epoch (σ (j₀ + m)) u ∧
         sim.EpochQ (j₀ + m) q_m ∧
-        M.d (π u) q_m ≤ slack sim.α sim.ε m r
-  | 0, j₀, s, q, _, w, t, epS, epQ, d_le, _, tr =>
-    ⟨s, w, [], q, (congrArg (w.length + ·) (sub_eq_zero_of_le (Nat.le_refl (σ j₀)))).trans (Nat.add_zero w.length),
-      rfl, .nil q, tr, epS, epQ, d_le⟩
-  | m + 1, j₀, s, q, r, w, t, epS, epQ, d_le, len_ge, tr =>
-    have h_j0_le_j1 : σ j₀ ≤ σ (j₀ + 1) := Nat.le_of_lt (sim.strict j₀)
-    have h_j1_le_jm : σ (j₀ + 1) ≤ σ (j₀ + (m + 1)) :=
-      strict_mono_le sim.strict (Nat.succ_le_succ (Nat.le_add_right j₀ m))
-    have h_j0_le_jm : σ j₀ ≤ σ (j₀ + (m + 1)) := Nat.le_trans h_j0_le_j1 h_j1_le_jm
-    have step_le_block : σ (j₀ + 1) - σ j₀ ≤ σ (j₀ + (m + 1)) - σ j₀ :=
-      le_of_add_le_add_right (σ j₀)
-        (Nat.le_trans (Nat.le_of_eq ((Nat.add_comm _ (σ j₀)).trans (add_sub_of_le h_j0_le_j1)))
-          (Nat.le_trans h_j1_le_jm (Nat.le_of_eq ((Nat.add_comm _ (σ j₀)).trans (add_sub_of_le h_j0_le_jm)).symm)))
-    match trace_split (σ (j₀ + 1) - σ j₀) (Nat.le_trans step_le_block len_ge) tr with
-    | ⟨w₁, w₂, s₁, len₁, sum_len, tr₁, tr₂⟩ =>
-      match sim.sim_block j₀ s q r w₁ s₁ epS epQ d_le len₁ tr₁ with
-      | ⟨b, q₁, stepQ, epQ₁, d_le₁⟩ =>
-        have epS₁ : sim.Epoch (σ (j₀ + 1)) s₁ :=
-          Eq.subst (motive := fun n => sim.Epoch n s₁)
-            ((congrArg (σ j₀ + ·) len₁).trans (add_sub_of_le h_j0_le_j1))
-            (epoch_trace sim epS tr₁)
-        have block_split :
-            (σ (j₀ + 1) - σ j₀) + (σ ((j₀ + 1) + m) - σ (j₀ + 1)) =
-              σ (j₀ + (m + 1)) - σ j₀ := by
-          have eq_idx : (j₀ + 1) + m = j₀ + (m + 1) := Nat.add_right_comm j₀ 1 m
-          apply add_right_cancel (σ j₀)
-          calc (σ (j₀ + 1) - σ j₀) + (σ ((j₀ + 1) + m) - σ (j₀ + 1)) + σ j₀
-              = (σ (j₀ + 1) - σ j₀) + ((σ ((j₀ + 1) + m) - σ (j₀ + 1)) + σ j₀) := Nat.add_assoc _ _ _
-            _ = (σ (j₀ + 1) - σ j₀) + (σ j₀ + (σ ((j₀ + 1) + m) - σ (j₀ + 1))) :=
-                congrArg (_ + ·) (Nat.add_comm _ _)
-            _ = ((σ (j₀ + 1) - σ j₀) + σ j₀) + (σ ((j₀ + 1) + m) - σ (j₀ + 1)) :=
-                (Nat.add_assoc _ _ _).symm
-            _ = σ (j₀ + 1) + (σ ((j₀ + 1) + m) - σ (j₀ + 1)) :=
-                congrArg (· + _) (Naturals.sub_add_cancel h_j0_le_j1)
-            _ = (σ ((j₀ + 1) + m) - σ (j₀ + 1)) + σ (j₀ + 1) := Nat.add_comm _ _
-            _ = σ ((j₀ + 1) + m) := Naturals.sub_add_cancel (eq_idx ▸ h_j1_le_jm)
-            _ = σ (j₀ + (m + 1)) := congrArg σ eq_idx
-            _ = (σ (j₀ + (m + 1)) - σ j₀) + σ j₀ := (Naturals.sub_add_cancel h_j0_le_jm).symm
-        have rem_ge : σ ((j₀ + 1) + m) - σ (j₀ + 1) ≤ w₂.length :=
-          Naturals.le_of_add_le_add_left (k := σ (j₀ + 1) - σ j₀)
-            (Nat.le_trans (Nat.le_of_eq block_split)
-              (Nat.le_trans len_ge (Nat.le_of_eq (sum_len.symm.trans (congrArg (· + w₂.length) len₁)))))
-        match advance_blocks sim m (j₀ + 1) epS₁ epQ₁ d_le₁ rem_ge tr₂ with
-        | ⟨u, w_rem, wR, q_m, rem_eq, rlen, trR, tr_rem, epU, epQm, d_m⟩ =>
-          have eq_idx : (j₀ + 1) + m = j₀ + (m + 1) := Nat.add_right_comm j₀ 1 m
-          have total_rem : w_rem.length + (σ (j₀ + (m + 1)) - σ j₀) = w.length :=
-            calc w_rem.length + (σ (j₀ + (m + 1)) - σ j₀)
-                = w_rem.length + ((σ (j₀ + 1) - σ j₀) + (σ ((j₀ + 1) + m) - σ (j₀ + 1))) :=
-                    congrArg (w_rem.length + ·) block_split.symm
-              _ = w_rem.length + ((σ ((j₀ + 1) + m) - σ (j₀ + 1)) + (σ (j₀ + 1) - σ j₀)) :=
-                    congrArg (w_rem.length + ·) (Nat.add_comm _ _)
-              _ = (w_rem.length + (σ ((j₀ + 1) + m) - σ (j₀ + 1))) + (σ (j₀ + 1) - σ j₀) :=
-                    (Nat.add_assoc _ _ _).symm
-              _ = w₂.length + w₁.length := congr (congrArg (· + ·) rem_eq) len₁.symm
-              _ = w₁.length + w₂.length := Nat.add_comm _ _
-              _ = w.length := sum_len
-          ⟨u, w_rem, b :: wR, q_m, total_rem, congrArg Nat.succ rlen, .cons stepQ trR, tr_rem,
-            eq_idx ▸ epU, eq_idx ▸ epQm, d_m⟩
+        M.d (π u) q_m ≤ slack sim.α sim.ε m r :=
+  fun m j₀ _ _ _ _ _ epS epQ d_le len_ge tr =>
+    match Viability.blockAdvance
+        (near := fun s q r => M.d (π s) q ≤ r) (gain := fun x => sim.α x + sim.ε)
+        (strict_mono_le sim.strict) (fun ep step => sim.epoch_step _ _ _ _ ep step)
+        sim.sim_block m j₀ epS epQ d_le len_ge tr with
+    | ⟨u, w_rem, wR, q_m, hrem, hwR, trR, trP, epU, epQm, hd⟩ =>
+      ⟨u, w_rem, wR, q_m, hrem, hwR, trR, trP, epU, epQm,
+        (slack_eq_iterMap sim.α sim.ε m _).symm ▸ hd⟩
 
 end LaxSim
 
@@ -335,30 +273,20 @@ theorem lax_kernel_of_certificate {S : Type u} {A : Type v} {Q : Type w} {B : Ty
     {s₀ : S} (epoch₀ : sim.Epoch (σ 0) s₀) (init : K (π s₀)) :
     Viability.Kernel P guardS s₀ := by
   intro t ⟨w, tr⟩
-  obtain ⟨k, hk_le, hk_lt⟩ := block_of_strict sim.strict (Nat.le_add_right (σ 0) w.length)
-  have h0k : σ 0 ≤ σ k := strict_mono_le sim.strict (Nat.zero_le k)
-  have hlen : σ (0 + k) - σ 0 ≤ w.length := by
-    rw [Nat.zero_add]
-    exact Naturals.sub_le_of_le_add hk_le
-  have hd0 : M.d (π s₀) (π s₀) ≤ 0 := Nat.le_of_eq (M.refl (π s₀))
-  obtain ⟨u, w_rem, _, q_k, rem_eq, _, trR, tr_rem, epU, epQk, d_k⟩ :=
-    LaxSim.advance_blocks sim k 0 epoch₀ (sim.epoch_proj 0 s₀ epoch₀) hd0 hlen tr
-  rw [Nat.zero_add] at rem_eq epU epQk
-  have h_rem_lt : w_rem.length < σ (k + 1) - σ k := by
-    apply Naturals.lt_of_add_lt_add_left (k := σ k)
-    have eq1 : σ k + w_rem.length = σ 0 + w.length := by
-      calc σ k + w_rem.length
-          = (σ 0 + (σ k - σ 0)) + w_rem.length := congrArg (· + w_rem.length) (add_sub_of_le h0k).symm
-        _ = σ 0 + (σ k - σ 0 + w_rem.length) := Nat.add_assoc _ _ _
-        _ = σ 0 + (w_rem.length + (σ k - σ 0)) := congrArg (σ 0 + ·) (Nat.add_comm _ _)
-        _ = σ 0 + w.length := congrArg (σ 0 + ·) rem_eq
-    rw [eq1]
-    exact Nat.lt_of_lt_of_le hk_lt (Nat.le_of_eq (add_sub_of_le (Nat.le_of_lt (sim.strict k))).symm)
-  have d_k_le : M.d (π u) q_k ≤ Δ :=
-    Nat.le_trans d_k (LaxSim.slack_le_of_absorb sim.α_mono absorb k 0 (Nat.zero_le Δ))
-  have d_ex := sim.excursion k u q_k Δ w_rem t epU epQk d_k_le h_rem_lt tr_rem
-  have gQ : guardQ q_k := cert.within q_k (cert.closed.reach ⟨_, trR⟩ init)
-  exact margin q_k t gQ d_ex
+  obtain ⟨k, q_k, bs, _, _, _, _, trR, d_ex⟩ :=
+    Viability.blockTraceBound
+      (near := fun s q r => M.d (π s) q ≤ r) (gain := fun x => sim.α x + sim.ε)
+      (after := fun u q r => M.d (π u) q ≤ sim.β r + sim.η)
+      (strict_mono_le sim.strict)
+      (fun n => block_of_strict sim.strict (Nat.le_add_right (σ 0) n))
+      (fun ep step => sim.epoch_step _ _ _ _ ep step)
+      sim.sim_block sim.excursion epoch₀ (sim.epoch_proj 0 s₀ epoch₀)
+      (Nat.le_of_eq (M.refl (π s₀))) tr
+  have hbound : Viability.iterMap (fun x => sim.α x + sim.ε) k 0 ≤ Δ :=
+    Viability.natOrderedScale.iterMap_le_of_absorb
+      (fun h => Nat.le_trans (Nat.add_le_add_right (sim.α_mono h) sim.ε) absorb) k (Nat.zero_le Δ)
+  exact margin q_k t (cert.within q_k (cert.closed.reach ⟨bs, trR⟩ init))
+    (Nat.le_trans d_ex (Nat.add_le_add_right (sim.β_mono hbound) sim.η))
 
 /-- **Infinite-horizon kernel transfer** directly from `Viability.Kernel R guardQ (π s₀)`. -/
 theorem lax_kernel_of_kernel {S : Type u} {A : Type v} {Q : Type w} {B : Type z}
@@ -384,44 +312,27 @@ theorem lax_keptFor_linear {S : Type u} {A : Type v} {Q : Type w} {B : Type z}
     (margin : ∀ q u, guardQ q → M.d (π u) q ≤ sim.β ((N - 1) * sim.ε) + sim.η → guardS u)
     {s₀ : S} (epoch₀ : sim.Epoch (σ 0) s₀) (init : K (π s₀)) :
     ∀ w t, w.length < σ N - σ 0 → Trace P s₀ w t → guardS t := by
+  let _ := hN
   intro w t w_lt tr
-  obtain ⟨k, hk_le, hk_lt⟩ := block_of_strict sim.strict (Nat.le_add_right (σ 0) w.length)
-  have h0k : σ 0 ≤ σ k := strict_mono_le sim.strict (Nat.zero_le k)
-  have h0N : σ 0 ≤ σ N := strict_mono_le sim.strict (Nat.zero_le N)
-  have h_len_lt_N : σ 0 + w.length < σ N := by
-    have h1 := Nat.add_lt_add_left w_lt (σ 0)
-    rw [add_sub_of_le h0N] at h1
-    exact h1
-  have hk_lt_N : k < N := strict_lt_of_lt sim.strict (Nat.lt_of_le_of_lt hk_le h_len_lt_N)
-  have hk_le_N1 : k ≤ N - 1 := by
-    match N, hN with
-    | n + 1, _ => exact Nat.le_of_lt_succ hk_lt_N
-  have hlen : σ (0 + k) - σ 0 ≤ w.length := by
-    rw [Nat.zero_add]
-    exact Naturals.sub_le_of_le_add hk_le
-  have hd0 : M.d (π s₀) (π s₀) ≤ 0 := Nat.le_of_eq (M.refl (π s₀))
-  obtain ⟨u, w_rem, _, q_k, rem_eq, _, trR, tr_rem, epU, epQk, d_k⟩ :=
-    LaxSim.advance_blocks sim k 0 epoch₀ (sim.epoch_proj 0 s₀ epoch₀) hd0 hlen tr
-  rw [Nat.zero_add] at rem_eq epU epQk
-  have d_k_lin : M.d (π u) q_k ≤ k * sim.ε := by
-    have h_sl : LaxSim.slack sim.α sim.ε k 0 = k * sim.ε := by
-      rw [lin, LaxSim.slack_id, Nat.zero_add]
-    exact h_sl ▸ d_k
-  have h_rem_lt : w_rem.length < σ (k + 1) - σ k := by
-    apply Naturals.lt_of_add_lt_add_left (k := σ k)
-    have eq1 : σ k + w_rem.length = σ 0 + w.length := by
-      calc σ k + w_rem.length
-          = (σ 0 + (σ k - σ 0)) + w_rem.length := congrArg (· + w_rem.length) (add_sub_of_le h0k).symm
-        _ = σ 0 + (σ k - σ 0 + w_rem.length) := Nat.add_assoc _ _ _
-        _ = σ 0 + (w_rem.length + (σ k - σ 0)) := congrArg (σ 0 + ·) (Nat.add_comm _ _)
-        _ = σ 0 + w.length := congrArg (σ 0 + ·) rem_eq
-    rw [eq1]
-    exact Nat.lt_of_lt_of_le hk_lt (Nat.le_of_eq (add_sub_of_le (Nat.le_of_lt (sim.strict k))).symm)
-  have d_ex := sim.excursion k u q_k (k * sim.ε) w_rem t epU epQk d_k_lin h_rem_lt tr_rem
-  have d_bound : M.d (π t) q_k ≤ sim.β ((N - 1) * sim.ε) + sim.η :=
-    Nat.le_trans d_ex (Nat.add_le_add_right (sim.β_mono (Nat.mul_le_mul_right sim.ε hk_le_N1)) sim.η)
-  have gQ : guardQ q_k := cert.within q_k (cert.closed.reach ⟨_, trR⟩ init)
-  exact margin q_k t gQ d_bound
+  obtain ⟨k, q_k, bs, _, hk_le, _, _, trR, d_ex⟩ :=
+    Viability.blockTraceBound
+      (near := fun s q r => M.d (π s) q ≤ r) (gain := fun x => sim.α x + sim.ε)
+      (after := fun u q r => M.d (π u) q ≤ sim.β r + sim.η)
+      (strict_mono_le sim.strict)
+      (fun n => block_of_strict sim.strict (Nat.le_add_right (σ 0) n))
+      (fun ep step => sim.epoch_step _ _ _ _ ep step)
+      sim.sim_block sim.excursion epoch₀ (sim.epoch_proj 0 s₀ epoch₀)
+      (Nat.le_of_eq (M.refl (π s₀))) tr
+  have h_len_lt_N : σ 0 + w.length < σ N :=
+    add_sub_of_le (strict_mono_le sim.strict (Nat.zero_le N)) ▸ Nat.add_lt_add_left w_lt (σ 0)
+  have hk_le_N1 : k ≤ N - 1 :=
+    CoreHelpers.le_pred_of_succ_le (strict_lt_of_lt sim.strict (Nat.lt_of_le_of_lt hk_le h_len_lt_N))
+  have h_sl : Viability.iterMap (fun x => sim.α x + sim.ε) k 0 = k * sim.ε :=
+    (LaxSim.slack_eq_iterMap sim.α sim.ε k 0).symm.trans
+      (by rw [lin, LaxSim.slack_id, Nat.zero_add])
+  exact margin q_k t (cert.within q_k (cert.closed.reach ⟨bs, trR⟩ init))
+    (Nat.le_trans d_ex (Nat.add_le_add_right
+      (sim.β_mono (h_sl.symm ▸ Nat.mul_le_mul_right sim.ε hk_le_N1)) sim.η))
 
 /-- Finite-horizon linear-drift transfer from `Viability.Kernel R guardQ (π s₀)`. -/
 theorem lax_keptFor_linear_of_kernel {S : Type u} {A : Type v} {Q : Type w} {B : Type z}
@@ -671,76 +582,9 @@ def compAdditive {S : Type u} {A : Type v} {Q₁ : Type w} {B₁ : Type z}
           Nat.le_trans d_ex
             (Nat.add_le_add_right (sim₁.β_mono (Nat.mul_le_mul_right sim₁.ε hi_le_M1)) sim₁.η)⟩)
 
-/-! ## Tower adapter -/
-
-private theorem comp_epoch {S : Type u} {A : Type v} {Q₁ : Type w} {B₁ : Type z}
-    {Q₂ : Type u₂} {B₂ : Type v₂}
-    {P : Process S A} {R₁ : Process Q₁ B₁} {R₂ : Process Q₂ B₂}
-    {π₁ : S → Q₁} {π₂ : Q₁ → Q₂} {σ₁ σ₂ : Nat → Nat}
-    {M₁ : SlackDist Q₁} {M₂ : SlackDist Q₂}
-    (sim₁ : LaxSim P R₁ π₁ σ₁ M₁) (sim₂ : LaxSim R₁ R₂ π₂ σ₂ M₂)
-    (epoch_compat : ∀ j q₁, sim₁.EpochQ j q₁ → sim₂.Epoch j q₁)
-    (μ₂ : Nat → Nat) (μ₂_mono : ∀ {a b}, a ≤ b → μ₂ a ≤ μ₂ b)
-    (lip₂ : ∀ x y, M₂.d (π₂ x) (π₂ y) ≤ μ₂ (M₁.d x y))
-    (Δ₁ : Nat) (absorb₁ : sim₁.α Δ₁ + sim₁.ε ≤ Δ₁) :
-    (comp sim₁ sim₂ epoch_compat μ₂ μ₂_mono lip₂ Δ₁ absorb₁).Epoch = sim₁.Epoch :=
-  rfl
-
-/-- Bundled result of composing `n + 1` tower levels down to level `0`. -/
-structure TowerSimPack {F C : Type} [DecidableEq F] (T : Tower F C)
-    (S_at : Nat → Type) (A_at : Nat → Type)
-    (P_at : ∀ n, Process (S_at n) (A_at n))
-    (M_at : ∀ n, SlackDist (S_at n))
-    (epoch_at : ∀ n, Nat → S_at (n + 1) → Prop)
-    (n : Nat) where
-  π : S_at (n + 1) → S_at 0
-  sim : LaxSim (P_at (n + 1)) (P_at 0) π (T.reads (n + 1)) (M_at 0)
-  ep_eq : sim.Epoch = epoch_at n
-  μ : Nat → Nat
-  μ_mono : ∀ {a b}, a ≤ b → μ a ≤ μ b
-  lip : ∀ x y, (M_at 0).d (π x) (π y) ≤ μ ((M_at (n + 1)).d x y)
-
-/-- Recursive composition of contractive simulations along a `Becoming.Tower`, producing a
-    simulation from level `n + 1` to level `0` along `T.reads (n + 1)`. -/
-def towerSim {F C : Type} [DecidableEq F] (T : Tower F C)
-    (S_at : Nat → Type) (A_at : Nat → Type)
-    (P_at : ∀ n, Process (S_at n) (A_at n))
-    (π_step : ∀ n, S_at (n + 1) → S_at n)
-    (M_at : ∀ n, SlackDist (S_at n))
-    (sim_step : ∀ n, LaxSim (P_at (n + 1)) (P_at n) (π_step n) (T.refine n) (M_at n))
-    (compat : ∀ n j q, (sim_step (n + 1)).EpochQ j q → (sim_step n).Epoch j q)
-    (μ_step : Nat → Nat → Nat)
-    (μ_mono : ∀ n {a b}, a ≤ b → μ_step n a ≤ μ_step n b)
-    (lip : ∀ n x y, (M_at n).d (π_step n x) (π_step n y) ≤ μ_step n ((M_at (n + 1)).d x y))
-    (Δ_step : Nat → Nat)
-    (absorb : ∀ n, (sim_step (n + 1)).α (Δ_step n) + (sim_step (n + 1)).ε ≤ Δ_step n) :
-    ∀ n, TowerSimPack T S_at A_at P_at M_at (fun k => (sim_step k).Epoch) n
-  | 0 =>
-    { π := π_step 0
-      sim := sim_step 0
-      ep_eq := rfl
-      μ := μ_step 0
-      μ_mono := fun le => μ_mono 0 le
-      lip := lip 0 }
-  | n + 1 =>
-    let pack := towerSim T S_at A_at P_at π_step M_at sim_step compat μ_step μ_mono lip Δ_step absorb n
-    let compat' : ∀ j q, (sim_step (n + 1)).EpochQ j q → pack.sim.Epoch j q :=
-      fun j q hq => Eq.mpr (congrFun (congrFun pack.ep_eq j) q) (compat n j q hq)
-    let sim' := comp (sim_step (n + 1)) pack.sim compat'
-      pack.μ (fun le => pack.μ_mono le) pack.lip (Δ_step n) (absorb n)
-    { π := fun s => pack.π (π_step (n + 1) s)
-      sim := sim'
-      ep_eq := comp_epoch (sim_step (n + 1)) pack.sim compat'
-        pack.μ (fun le => pack.μ_mono le) pack.lip (Δ_step n) (absorb n)
-      μ := fun d => pack.μ (μ_step (n + 1) d)
-      μ_mono := fun le => pack.μ_mono (μ_mono (n + 1) le)
-      lip := fun x y =>
-        Nat.le_trans (pack.lip (π_step (n + 1) x) (π_step (n + 1) y))
-          (pack.μ_mono (lip (n + 1) x y)) }
-
 end LaxSim
 
-/-! ## Tower flow-stock instantiation of `LaxSim` and `TowerSimPack` -/
+/-! ## Constructive coarse-index lookup (shared with `MultiScaleTowerBridge` & `CausalAbstraction`) -/
 
 /-- Constructive largest `k ≤ t` with `σ k ≤ t` (returns `0` if `t < σ 0`). -/
 def coarsenAux (σ : Nat → Nat) (t : Nat) : Nat → Nat
@@ -773,260 +617,10 @@ theorem coarsenIndex_sample {σ : Nat → Nat} (strict : Strict σ) (k : Nat) :
     coarsenIndex σ (σ k) = k :=
   coarsenIndex_eq strict (Nat.le_refl _) (strict k)
 
-/-- Every level of a `Tower` automatically lists each relatum once (`Flow.sample_once`). -/
-theorem Tower.flow_once {F C : Type} [DecidableEq F] (T : Tower F C) (n : Nat) :
-    (T.flow n).Once :=
-  T.flow_sample n ▸ Flow.sample_once (T.refine n)
-
-/-- Coarse uptake on `cs` at level `n` equals summed fine uptake across `span (T.refine n) k`. -/
-theorem Tower.uptake_sample {F C : Type} [DecidableEq F] (T : Tower F C) (cs : List C)
-    (n k : Nat) :
-    (T.flow n).uptake cs k = total (span (T.refine n) k) ((T.flow (n + 1)).uptake cs) := by
-  change total cs ((T.flow n).taken k) =
-    total (span (T.refine n) k) (fun j => total cs ((T.flow (n + 1)).taken j))
-  rw [T.flow_sample n]
-  have hswap : total cs (fun c => total (span (T.refine n) k) (fun j => (T.flow (n + 1)).taken j c)) =
-      total (span (T.refine n) k) (fun j => total cs ((T.flow (n + 1)).taken j)) :=
-    total_swap (fun c j => (T.flow (n + 1)).taken j c) (span (T.refine n) k) cs
-  refine (total_congr_on (as := cs) fun c _ => ?_).trans hswap
-  exact Flow.sample_taken (T.refine n) (T.flow_once (n + 1)) k c
-
-private theorem sub_add_sub_cancel {a b c : Nat} (hab : a ≤ b) (hbc : b ≤ c) :
-    (b - a) + (c - b) = c - a := by
-  apply add_right_cancel a
-  calc ((b - a) + (c - b)) + a
-      = (b - a) + ((c - b) + a) := Nat.add_assoc _ _ _
-    _ = ((c - b) + a) + (b - a) := Nat.add_comm _ _
-    _ = (c - b) + (a + (b - a)) := Nat.add_assoc _ _ _
-    _ = (c - b) + b := congrArg ((c - b) + ·) (add_sub_of_le hab)
-    _ = b + (c - b) := Nat.add_comm _ _
-    _ = c := add_sub_of_le hbc
-    _ = a + (c - a) := (add_sub_of_le (Nat.le_trans hab hbc)).symm
-    _ = (c - a) + a := Nat.add_comm _ _
-
-private theorem total_span_steps (q : Nat → Nat) {σ : Nat → Nat} (strict : Strict σ) :
-    ∀ n T, total (steps T n) (fun j => total (span σ j) q) =
-      total (steps (σ T) (σ (T + n) - σ T)) q
-  | 0, T => (congrArg (fun k => total (steps (σ T) k) q)
-      (sub_eq_zero_of_le (Nat.le_refl (σ T)))).symm
-  | n + 1, T => by
-    have hT : σ T ≤ σ (T + 1) := Nat.le_of_lt (strict T)
-    have hTn : σ (T + 1) ≤ σ (T + (n + 1)) :=
-      strict_mono_le strict (Nat.succ_le_succ (Nat.le_add_right T n))
-    have split := sub_add_sub_cancel hT hTn
-    have ih := total_span_steps q strict n (T + 1)
-    have shift : T + 1 + n = T + (n + 1) := Nat.add_right_comm T 1 n
-    rw [shift] at ih
-    calc total (steps T (n + 1)) (fun j => total (span σ j) q)
-        = total (span σ T) q + total (steps (T + 1) n) (fun j => total (span σ j) q) := rfl
-      _ = total (steps (σ T) (σ (T + 1) - σ T)) q +
-            total (steps (σ (T + 1)) (σ (T + (n + 1)) - σ (T + 1))) q :=
-          congrArg (total (span σ T) q + ·) ih
-      _ = total (steps (σ T) (σ (T + 1) - σ T)) q +
-            total (steps (σ T + (σ (T + 1) - σ T)) (σ (T + (n + 1)) - σ (T + 1))) q := by
-          rw [add_sub_of_le hT]
-      _ = total (steps (σ T) ((σ (T + 1) - σ T) + (σ (T + (n + 1)) - σ (T + 1)))) q :=
-          (total_steps_add q (σ T) _ _).symm
-      _ = total (steps (σ T) (σ (T + (n + 1)) - σ T)) q :=
-          congrArg (fun m => total (steps (σ T) m) q) split
-
-private theorem total_span_comp (q : Nat → Nat) {σ τ : Nat → Nat}
-    (strictσ : Strict σ) (strictτ : Strict τ) (k : Nat) :
-    total (span (fun s => σ (τ s)) k) q = total (span τ k) (fun j => total (span σ j) q) := by
-  unfold span
-  have h := (total_span_steps q strictσ (τ (k + 1) - τ k) (τ k)).symm
-  rwa [add_sub_of_le (Nat.le_of_lt (strictτ k))] at h
-
-/-- Coarsest level-0 uptake on `cs` equals summed fine uptake across `span (T.reads (n + 1)) k`. -/
-theorem Tower.uptake_reads {F C : Type} [DecidableEq F] (T : Tower F C) (cs : List C)
-    (n k : Nat) :
-    (T.flow 0).uptake cs k = total (span (T.reads (n + 1)) k) ((T.flow (n + 1)).uptake cs) := by
-  induction n with
-  | zero => exact T.uptake_sample cs 0 k
-  | succ n ih =>
-    calc (T.flow 0).uptake cs k
-        = total (span (T.reads (n + 1)) k) ((T.flow (n + 1)).uptake cs) := ih
-      _ = total (span (T.reads (n + 1)) k)
-            (fun j => total (span (T.refine (n + 1)) j) ((T.flow (n + 2)).uptake cs)) :=
-          total_congr_on fun j _ => T.uptake_sample cs (n + 1) j
-      _ = total (span (T.reads (n + 2)) k) ((T.flow (n + 2)).uptake cs) :=
-          (total_span_comp ((T.flow (n + 2)).uptake cs)
-            (T.strict (n + 1)) (T.reads_strict (n + 1)) k).symm
-
-/-- Time-and-stock process at level `n` of a `Tower` for condition family `cs`. -/
-def towerProcess {F C : Type} [DecidableEq F] (T : Tower F C) (cs : List C) (n : Nat) :
-    Process (Nat × Nat) Unit :=
-  ⟨fun s _ s' => s'.1 = s.1 + 1 ∧ s'.2 = (T.web n).stock cs (s.1 + 1)⟩
-
-private theorem towerProcess_trace {F C : Type} [DecidableEq F] (T : Tower F C) (cs : List C)
-    (n : Nat) :
-    ∀ {w : List Unit} {t₀ : Nat} {s s' : Nat × Nat},
-      s = (t₀, (T.web n).stock cs t₀) →
-      Trace (towerProcess T cs n) s w s' →
-      s' = (t₀ + w.length, (T.web n).stock cs (t₀ + w.length))
-  | [], _, _, _, ep, .nil _ => ep
-  | _ :: rest, t₀, _, _, ep, .cons step tr => by
-    obtain ⟨h1, h2⟩ := step
-    subst ep
-    have ep' : _ = (t₀ + 1, (T.web n).stock cs (t₀ + 1)) := Prod.ext h1 h2
-    have htr := towerProcess_trace T cs n ep' tr
-    rwa [Nat.add_right_comm t₀ 1 rest.length] at htr
-
-private theorem total_steps_mono (q : Nat → Nat) {T m N : Nat} (hle : m ≤ N) :
-    total (steps T m) q ≤ total (steps T N) q := by
-  have heq : m + (N - m) = N := add_sub_of_le hle
-  rw [← heq, total_steps_add q T m (N - m)]
-  exact Nat.le_add_right _ _
-
-/-- Adjacent-level projection coarsening time via `T.refine n` while preserving stock verbatim. -/
-def towerProj {F C : Type} [DecidableEq F] (T : Tower F C) (n : Nat) (s : Nat × Nat) : Nat × Nat :=
-  (coarsenIndex (T.refine n) s.1, s.2)
-
-/-- Canonical stock-drop slack metric on `Nat × Nat`. -/
-def towerDropDist : SlackDist (Nat × Nat) :=
-  SlackDist.pullback Prod.snd SlackDist.drop
-
-private def towerSimToLevel {F C : Type} [DecidableEq F] (T : Tower F C) (cs : List C)
-    (n m : Nat) (σ : Nat → Nat) (strict : Strict σ)
-    (web_eq : T.web m = (T.web (n + 1)).sample σ)
-    (uptake_eq : ∀ k, (T.flow m).uptake cs k = total (span σ k) ((T.flow (n + 1)).uptake cs))
-    (bal : (T.flow (n + 1)).Balances (T.web (n + 1)))
-    (η : Nat) (uptakeBound : ∀ k, (T.flow m).uptake cs k ≤ η) :
-    LaxSim (towerProcess T cs (n + 1)) (towerProcess T cs m)
-      (fun s => (coarsenIndex σ s.1, s.2)) σ towerDropDist where
-  strict := strict
-  Epoch t s := s = (t, (T.web (n + 1)).stock cs t)
-  EpochQ k q := q = (k, (T.web m).stock cs k)
-  epoch_step t s a s' ep step := by
-    obtain ⟨h1, h2⟩ := step
-    subst ep
-    exact Prod.ext h1 h2
-  epoch_proj k s ep := by
-    subst ep
-    have hstock : (T.web (n + 1)).stock cs (σ k) = (T.web m).stock cs k := by
-      rw [web_eq]; rfl
-    exact Prod.ext (coarsenIndex_sample strict k) hstock
-  α _ := 0
-  β := id
-  α_mono _ := Nat.le_refl 0
-  β_mono le := le
-  β_ge_id _ := Nat.le_refl _
-  ε := 0
-  η := η
-  sim_block k s q r w s' ep epQ _ w_len tr := by
-    have hlen : σ k + w.length = σ (k + 1) :=
-      w_len.symm ▸ add_sub_of_le (Nat.le_of_lt (strict k))
-    have hs' := hlen ▸ towerProcess_trace T cs (n + 1) ep tr
-    refine ⟨(), (k + 1, (T.web m).stock cs (k + 1)), ?_, rfl, ?_⟩
-    · subst epQ; exact ⟨rfl, rfl⟩
-    have hstock : (T.web (n + 1)).stock cs (σ (k + 1)) = (T.web m).stock cs (k + 1) := by
-      rw [web_eq]; rfl
-    change (T.web m).stock cs (k + 1) - s'.2 ≤ 0
-    rw [hs', hstock, sub_eq_zero_of_le (Nat.le_refl _)]
-    exact Nat.le_refl 0
-  excursion k s q r w₁ u ep epQ _ w₁_lt tr := by
-    have hu := towerProcess_trace T cs (n + 1) ep tr
-    have hstock : (T.web m).stock cs k = (T.web (n + 1)).stock cs (σ k) := by
-      rw [web_eq]; rfl
-    have hacc := bal.accumulates cs (σ k) w₁.length
-    have hle : (T.web (n + 1)).stock cs (σ k) ≤
-        (T.web (n + 1)).stock cs (σ k + w₁.length) + total (steps (σ k) w₁.length) ((T.flow (n + 1)).uptake cs) :=
-      Nat.le_trans (Nat.le_add_right _ _) (Nat.le_of_eq hacc.symm)
-    have hdrop : (T.web (n + 1)).stock cs (σ k) - (T.web (n + 1)).stock cs (σ k + w₁.length) ≤
-        total (steps (σ k) w₁.length) ((T.flow (n + 1)).uptake cs) :=
-      Naturals.sub_le_of_le_add hle
-    have hmono : total (steps (σ k) w₁.length) ((T.flow (n + 1)).uptake cs) ≤ (T.flow m).uptake cs k := by
-      rw [uptake_eq k]
-      exact total_steps_mono ((T.flow (n + 1)).uptake cs) (Nat.le_of_lt w₁_lt)
-    change q.2 - u.2 ≤ id r + η
-    rw [epQ, hu, hstock]
-    exact Nat.le_trans hdrop (Nat.le_trans hmono (Nat.le_trans (uptakeBound k) (Nat.le_add_left η r)))
-
-/-- **Adjacent-level `LaxSim` on any balanced `Tower`**: transfers level `n + 1` to level `n`
-    along `T.refine n` with `α := fun _ => 0`, `ε := 0`, `β := id`, `η := η` from coarse uptake
-    bound `(T.flow n).uptake cs k ≤ η` (no `Once` or stride-bound premise required). -/
-def towerLevelSim {F C : Type} [DecidableEq F] (T : Tower F C) (cs : List C) (n : Nat)
-    (bal : (T.flow (n + 1)).Balances (T.web (n + 1)))
-    (η : Nat) (uptakeBound : ∀ k, (T.flow n).uptake cs k ≤ η) :
-    LaxSim (towerProcess T cs (n + 1)) (towerProcess T cs n)
-      (towerProj T n) (T.refine n) towerDropDist :=
-  towerSimToLevel T cs n n (T.refine n) (T.strict n) (T.web_sample n) (T.uptake_sample cs n)
-    bal η uptakeBound
-
-/-- **Concrete `TowerSimPack` via `LaxSim.towerSim`** from level `n + 1` to level `0` along `T.reads (n + 1)`. -/
-def towerFlowSimPack {F C : Type} [DecidableEq F] (T : Tower F C) (cs : List C)
-    (bal : ∀ n, (T.flow (n + 1)).Balances (T.web (n + 1)))
-    (η_at : Nat → Nat) (uptakeBound : ∀ n k, (T.flow n).uptake cs k ≤ η_at n)
-    (n : Nat) :
-    LaxSim.TowerSimPack T (fun _ => Nat × Nat) (fun _ => Unit)
-      (towerProcess T cs) (fun _ => towerDropDist)
-      (fun k t s => s = (t, (T.web (k + 1)).stock cs t)) n :=
-  LaxSim.towerSim T (fun _ => Nat × Nat) (fun _ => Unit)
-    (towerProcess T cs) (towerProj T) (fun _ => towerDropDist)
-    (fun k => towerLevelSim T cs k (bal k) (η_at k) (uptakeBound k))
-    (fun _ _ _ h => h) (fun _ => id) (fun _ _ _ le => le) (fun _ _ _ => Nat.le_refl _)
-    (fun _ => 0) (fun _ => Nat.le_refl 0) n
-
-/-- **Scale-invariant direct `LaxSim`** from level `n + 1` to level `0` along `T.reads (n + 1)`
-    with level-independent excursion slack `η := U₀` (mirroring `Tower.changes_within`). -/
-def towerDirectLaxSim {F C : Type} [DecidableEq F] (T : Tower F C) (cs : List C) (n : Nat)
-    (bal : (T.flow (n + 1)).Balances (T.web (n + 1)))
-    (U₀ : Nat) (coarseBound : ∀ k, (T.flow 0).uptake cs k ≤ U₀) :
-    LaxSim (towerProcess T cs (n + 1)) (towerProcess T cs 0)
-      (fun s => (coarsenIndex (T.reads (n + 1)) s.1, s.2)) (T.reads (n + 1)) towerDropDist :=
-  towerSimToLevel T cs n 0 (T.reads (n + 1)) (T.reads_strict (n + 1))
-    (T.web_zero (n + 1)) (T.uptake_reads cs n) bal U₀ coarseBound
-
-private theorem towerProcess_trace_replicate {F C : Type} [DecidableEq F]
-    (T : Tower F C) (cs : List C) (n : Nat) :
-    ∀ (d t₀ : Nat),
-      Trace (towerProcess T cs n) (t₀, (T.web n).stock cs t₀) (List.replicate d ())
-        (t₀ + d, (T.web n).stock cs (t₀ + d))
-  | 0, _ => .nil _
-  | d + 1, t₀ =>
-    .cons ⟨rfl, rfl⟩
-      (Eq.subst (motive := fun x => Trace (towerProcess T cs n)
-          (t₀ + 1, (T.web n).stock cs (t₀ + 1)) (List.replicate d ()) (x, (T.web n).stock cs x))
-        (Nat.add_right_comm t₀ 1 d) (towerProcess_trace_replicate T cs n d (t₀ + 1)))
-
-/-- **Scale-invariant downward viability transfer across a `Tower`** via `lax_kernel_of_kernel`:
-    if level `0` stays at or above `thr + U₀`, then level `n + 1` stays at or above `thr` at every
-    fine step `t ≥ T.reads (n + 1) 0` (independent of refinement depth `n`). -/
-theorem tower_kernel_transfer {F C : Type} [DecidableEq F] (T : Tower F C) (cs : List C) (n : Nat)
-    (bal : (T.flow (n + 1)).Balances (T.web (n + 1)))
-    (thr U₀ : Nat) (coarseBound : ∀ k, (T.flow 0).uptake cs k ≤ U₀)
-    (coarseSafe : ∀ s, thr + U₀ ≤ (T.web 0).stock cs s) :
-    ∀ t, T.reads (n + 1) 0 ≤ t → thr ≤ (T.web (n + 1)).stock cs t := by
-  have kernelQ : Viability.Kernel (towerProcess T cs 0) (fun q => thr + U₀ ≤ q.2)
-      (0, (T.web 0).stock cs 0) := by
-    intro q ⟨w, tr⟩
-    have hq := towerProcess_trace T cs 0 rfl tr
-    rw [hq, Nat.zero_add]
-    exact coarseSafe w.length
-  have hstart : (coarsenIndex (T.reads (n + 1)) (T.reads (n + 1) 0),
-      (T.web (n + 1)).stock cs (T.reads (n + 1) 0)) = (0, (T.web 0).stock cs 0) :=
-    Prod.ext (coarsenIndex_sample (T.reads_strict (n + 1)) 0)
-      (congrArg (fun W : Web F C => W.stock cs 0) (T.web_zero (n + 1)).symm)
-  have kernelS : Viability.Kernel (towerProcess T cs (n + 1)) (fun u => thr ≤ u.2)
-      (T.reads (n + 1) 0, (T.web (n + 1)).stock cs (T.reads (n + 1) 0)) :=
-    lax_kernel_of_kernel (towerDirectLaxSim T cs n bal U₀ coarseBound) 0 (Nat.le_refl 0)
-      (fun q u gq hd => by
-        have h1 : thr + U₀ ≤ q.2 := gq
-        have h2 : q.2 - u.2 ≤ U₀ := Nat.le_trans hd (Nat.le_of_eq (Nat.zero_add U₀))
-        exact le_of_add_le_add_right U₀
-          (Nat.le_trans h1 (Nat.le_trans (CoreHelpers.le_sub_add_nat q.2 u.2)
-            (Nat.le_trans (Nat.add_le_add_right h2 u.2) (Nat.le_of_eq (Nat.add_comm U₀ u.2))))))
-      rfl (hstart ▸ kernelQ)
-  intro t ht
-  have heq : T.reads (n + 1) 0 + (t - T.reads (n + 1) 0) = t := add_sub_of_le ht
-  have tr : Trace (towerProcess T cs (n + 1))
-      (T.reads (n + 1) 0, (T.web (n + 1)).stock cs (T.reads (n + 1) 0))
-      (List.replicate (t - T.reads (n + 1) 0) ()) (t, (T.web (n + 1)).stock cs t) :=
-    Eq.subst (motive := fun x => Trace (towerProcess T cs (n + 1))
-        (T.reads (n + 1) 0, (T.web (n + 1)).stock cs (T.reads (n + 1) 0))
-        (List.replicate (t - T.reads (n + 1) 0) ()) (x, (T.web (n + 1)).stock cs x))
-      heq (towerProcess_trace_replicate T cs (n + 1) (t - T.reads (n + 1) 0) (T.reads (n + 1) 0))
-  exact kernelS (t, (T.web (n + 1)).stock cs t) ⟨_, tr⟩
+-- `Becoming.Tower` adapters (`LaxSim.TowerSimPack`, `LaxSim.towerSim`, `Tower.flow_once`,
+-- `Tower.uptake_sample`, `Tower.uptake_reads`, `towerProcess`, `towerLevelSim`,
+-- `towerFlowSimPack`, `towerDirectLaxSim`, `tower_kernel_transfer`) live in
+-- `Becoming.MultiScaleTowerBridge` under their exact `Becoming.*` FQNs.
 
 /-! ## Concrete two-scale witness (`WitnessTwoScale`) -/
 

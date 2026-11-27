@@ -1,0 +1,27 @@
+import Becoming.StockFlowCore
+#print axioms Becoming.WayUnderARule.ReachUnit
+#print axioms Becoming.WayUnderARule.Needing
+#print axioms Becoming.WayUnderARule.reachUnit_course
+#print axioms Becoming.WayUnderARule.taken_below
+#print axioms Becoming.StockFlowBridge.unitWeb
+#print axioms Becoming.StockFlowBridge.unitFlow
+#print axioms Becoming.StockFlowBridge.unitFlow_taken
+#print axioms Becoming.StockFlowBridge.unitFlow_given
+#print axioms Becoming.StockFlowBridge.unitFlow_uptake
+#print axioms Becoming.StockFlowBridge.unitFlow_replenishment
+#print axioms Becoming.StockFlowBridge.unitWeb_stock
+#print axioms Becoming.StockFlowBridge.clampedStep_balance_discrepancy
+#print axioms Becoming.StockFlowBridge.clampedStep_balance_iff_le
+#print axioms Becoming.StockFlowBridge.list_clampedStep_imbalance_eq_sum_overdraw
+#print axioms Becoming.StockFlowBridge.list_clampedStep_exact_balance_iff_all_covered
+#print axioms Becoming.StockFlowBridge.unitBalancesOn_of_le
+#print axioms Becoming.StockFlowBridge.lineWeb
+#print axioms Becoming.StockFlowBridge.lineFlow
+#print axioms Becoming.StockFlowBridge.line_taken_lt_of_goes
+#print axioms Becoming.StockFlowBridge.line_balancesOn_of_within
+#print axioms Becoming.StockFlowBridge.line_balancesOn_of_goes
+#print axioms Becoming.StockFlowBridge.wayWeb
+#print axioms Becoming.StockFlowBridge.wayFlow
+#print axioms Becoming.StockFlowBridge.way_taken_lt_of_goes
+#print axioms Becoming.StockFlowBridge.way_balancesOn_of_within
+#print axioms Becoming.StockFlowBridge.way_balancesOn_of_goes

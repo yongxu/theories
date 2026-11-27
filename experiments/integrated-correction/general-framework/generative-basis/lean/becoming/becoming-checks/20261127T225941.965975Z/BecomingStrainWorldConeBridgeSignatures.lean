@@ -1,0 +1,6 @@
+import Becoming.StrainWorldConeBridge
+#check @Becoming.CausalConeDownstream.embedUnguided_roundTrip
+#check @Becoming.CausalConeDownstream.extractUnguided_roundTrip
+#check @Becoming.CausalConeDownstream.strainWorld_upOrbit_eq_closedOrbit
+#check @Becoming.CausalConeDownstream.strainWorld_coneOrbit_eq_closedOrbit
+#check @Becoming.EndogenousDetectionRace.loopOrbit_strainWorld

@@ -3,7 +3,8 @@ import Becoming.HandoffOptionEntry
 import Becoming.CausalConeDownstream
 import Becoming.PremiseRecognition
 import Becoming.PerformativeRecognition
-import Becoming.LabelledRoles
+import Becoming.Horizon
+import Becoming.PacedStock
 
 /-!
 # Cross-Seam Unification Loop (`Becoming.SeamLoop`)
@@ -227,16 +228,11 @@ theorem trace_zeroSwitchDraw_iff_epoch {Epoch Site Env : Type}
     {F : EpochFamily Epoch Site Env} {AllowUpgrade : Epoch → Epoch → Prop} {anchored : Bool}
     {s₀ s₁ : F.State} {acts : List (EpochAct F)} :
     Trace (switchoverEpochProcess F AllowUpgrade (fun _ _ _ => 0) anchored) s₀ acts s₁ ↔
-      Trace (epochProcess F AllowUpgrade anchored) s₀ acts s₁ := by
-  refine ⟨fun htr => ?_, fun htr => ?_⟩
-  · induction htr with
-    | nil s => exact Trace.nil s
-    | cons h _ ih =>
-      exact Trace.cons ((zeroSwitchDraw_step_iff_epochStep F AllowUpgrade anchored _ _ _).mp h) ih
-  · induction htr with
-    | nil s => exact Trace.nil s
-    | cons h _ ih =>
-      exact Trace.cons ((zeroSwitchDraw_step_iff_epochStep F AllowUpgrade anchored _ _ _).mpr h) ih
+      Trace (epochProcess F AllowUpgrade anchored) s₀ acts s₁ :=
+  ⟨Generative.trace_map (f := id) fun _ _ _ h =>
+      (zeroSwitchDraw_step_iff_epochStep F AllowUpgrade anchored _ _ _).mp h,
+   Generative.trace_map (f := id) fun _ _ _ h =>
+      (zeroSwitchDraw_step_iff_epochStep F AllowUpgrade anchored _ _ _).mpr h⟩
 
 /-- Transport `Reach` across zero-draw `switchoverEpochProcess` ↔ `epochProcess`. -/
 theorem reach_zeroSwitchDraw_iff_epoch {Epoch Site Env : Type}
@@ -925,6 +921,351 @@ theorem seamLoop_metaethical_firewall {Pos F D : Type} (p : Pos) (f : F)
     ⟨hCone.2.1.1, hCone.2.1.2, hPerf.2.2.2.2.2.2.2.2.1, hPerf.2.2.2.2.2.2.2.2.2.1⟩⟩
 
 end BackEdgeAndFirewall
+
+/-! ## Section 6: ThreePhasePlant Bridge (`section ThreePhaseBridge`, AI-written, 27 November 2026) -/
+
+section ThreePhaseBridge
+
+open PremiseRecognition
+
+/-- Autonomous step process over `(t, ls) : Nat × LoopState S Obs` for `MonitorControlledPlant`. -/
+def monitorLoopProcess {S Obs : Type} (P : MonitorControlledPlant S) (obs : S → Obs)
+    (m : PremiseMonitor Obs) : Generative.Process (Nat × LoopState S Obs) Unit :=
+  Becoming.detProcess (fun st => (st.1 + 1, monitorLoopStep P obs m st.1 st.2))
+
+def monitorLoopProcess_run {S Obs : Type} (P : MonitorControlledPlant S) (obs : S → Obs)
+    (m : PremiseMonitor Obs) (s₀ : S) : Run (monitorLoopProcess P obs m) where
+  state t := (t, monitorControlledOrbit P obs m s₀ t)
+  act _ := ()
+  step _ := rfl
+
+theorem monitorControlledOrbit_switched_persists {S Obs : Type} (P : MonitorControlledPlant S)
+    (obs : S → Obs) (m : PremiseMonitor Obs) (s₀ : S) (t₀ : Nat)
+    (hSw : (monitorControlledOrbit P obs m s₀ t₀).2.1 = true) :
+    ∀ d : Nat, (monitorControlledOrbit P obs m s₀ (t₀ + d)).2.1 = true
+  | 0 => hSw
+  | d + 1 => by
+    have ih := monitorControlledOrbit_switched_persists P obs m s₀ t₀ hSw d
+    show (monitorLoopStep P obs m (t₀ + d) (monitorControlledOrbit P obs m s₀ (t₀ + d))).2.1 = true
+    unfold monitorLoopStep
+    rw [ih]
+    rfl
+
+def monitorToThreePhaseState {S Obs : Type} (P : MonitorControlledPlant S)
+    (p : PacedStock.ThreePhaseParams) (holdEnabled : Bool)
+    (st : Nat × LoopState S Obs) : PacedStock.ThreePhaseState :=
+  match st.2.2.1 with
+  | true => ⟨PacedStock.phaseSafe, 0, st.1, P.res st.2.1⟩
+  | false =>
+    ⟨match holdEnabled with
+     | false => PacedStock.phaseGroove
+     | true =>
+       match st.1 with
+       | 0 => PacedStock.phaseGroove
+       | _ + 1 => PacedStock.phaseHold,
+     p.lag - st.1, st.1, P.res st.2.1⟩
+
+/-- **General `MonitorControlledPlant` → `ThreePhasePlant` Specialization:**
+Any `MonitorControlledPlant P` whose monitor refutes at `t_ref` with `p.lag = t_ref + 1`, whose
+pre-switch drain, switchover, and safe steps respect the `ThreePhaseParams` draws, and whose initial
+reserve satisfies `threePhaseInv` enters `Viability.Kernel (monitorLoopProcess P obs m)` via
+`PacedStock.threePhase_subsimulation_certificate` and preserves `p.floor ≤ P.res` for all `t`. -/
+theorem monitorPlant_specializes_threePhase {S Obs : Type}
+    (P : MonitorControlledPlant S) (obs : S → Obs) (m : PremiseMonitor Obs) (s₀ : S)
+    (p : PacedStock.ThreePhaseParams) (holdEnabled : Bool) (t_ref : Nat)
+    (hLag : p.lag = t_ref + 1)
+    (hSafe : p.dSafe ≤ p.renewSafe)
+    (hPrior : ∀ k, k < t_ref → m.refutes (tracePrefix (upStreamOf obs (rawDrainOrbit P s₀)) k) = false)
+    (hFire : m.refutes (tracePrefix (upStreamOf obs (rawDrainOrbit P s₀)) t_ref) = true)
+    (hDrain0 : ∀ s, P.res s - p.dFast ≤ P.res (P.drainStep 0 s))
+    (hDrainMid : ∀ t s, 0 < t → t < t_ref →
+      (match holdEnabled with
+       | false => P.res s - p.dFast
+       | true => P.res s - p.dHold) ≤ P.res (P.drainStep t s))
+    (hSwitch : ∀ s,
+      (if holdEnabled && Nat.blt 0 t_ref then P.res s - (p.dHold + p.dGate)
+       else P.res s - (p.dFast + p.dGate)) ≤ P.res (P.switchStep s))
+    (hSafeBound : ∀ s, (P.res s + p.renewSafe) - p.dSafe ≤ P.res (P.safeStep s))
+    (hHeadroom : p.floor + PacedStock.threePhaseRequired p holdEnabled
+      (PacedStock.initThreePhaseState p (P.res s₀)) ≤ P.res s₀) :
+    Viability.Kernel (monitorLoopProcess P obs m)
+      (fun st => p.floor ≤ P.res st.2.1) (0, monitorControlledOrbit P obs m s₀ 0) ∧
+    (∀ t : Nat, p.floor ≤ P.res (monitorControlledOrbit P obs m s₀ t).1) := by
+  let Side : Nat × LoopState S Obs → Prop :=
+    fun st => st.2 = monitorControlledOrbit P obs m s₀ st.1
+  have hSideClosed : Becoming.Invariant (monitorLoopProcess P obs m) Side := by
+    intro st _ st' hStep hSide
+    dsimp only [monitorLoopProcess, Becoming.detProcess] at hStep
+    rw [hStep]
+    show monitorLoopStep P obs m st.1 st.2 = monitorControlledOrbit P obs m s₀ (st.1 + 1)
+    rw [hSide]
+    rfl
+  have hAtRef := monitorControlledOrbit_before_refute P obs m s₀ t_ref hPrior
+  have hSwAtRefPlusOne : (monitorControlledOrbit P obs m s₀ (t_ref + 1)).2.1 = true := by
+    show (monitorLoopStep P obs m t_ref (monitorControlledOrbit P obs m s₀ t_ref)).2.1 = true
+    rw [hAtRef]
+    unfold monitorLoopStep
+    dsimp only
+    rw [hFire]
+    rfl
+  have hSwAfter : ∀ d : Nat, (monitorControlledOrbit P obs m s₀ (t_ref + 1 + d)).2.1 = true :=
+    monitorControlledOrbit_switched_persists P obs m s₀ (t_ref + 1) hSwAtRefPlusOne
+  have hStepMatch : ∀ st a st', Side st → (monitorLoopProcess P obs m).step st a st' →
+      ((monitorToThreePhaseState P p holdEnabled st').mode =
+        (PacedStock.threePhaseStep p holdEnabled (monitorToThreePhaseState P p holdEnabled st)).mode ∧
+       (monitorToThreePhaseState P p holdEnabled st').remLag =
+        (PacedStock.threePhaseStep p holdEnabled (monitorToThreePhaseState P p holdEnabled st)).remLag) ∧
+      (PacedStock.threePhaseStep p holdEnabled (monitorToThreePhaseState P p holdEnabled st)).res ≤
+        (monitorToThreePhaseState P p holdEnabled st').res := by
+    intro st _ st' hSide hStep
+    dsimp only [monitorLoopProcess, Becoming.detProcess] at hStep
+    rw [hStep]
+    cases Nat.lt_or_ge st.1 t_ref with
+    | inl hLt =>
+      have hBef := monitorControlledOrbit_before_refute P obs m s₀ st.1
+        (fun k hk => hPrior k (Nat.lt_trans hk hLt))
+      have hLs : st.2 = (rawDrainOrbit P s₀ st.1, false,
+          tracePrefix (upStreamOf obs (rawDrainOrbit P s₀)) st.1) := hSide.trans hBef
+      have hRefFalse : m.refutes st.2.2.2 = false := by
+        rw [hLs]
+        exact hPrior st.1 hLt
+      have hStepVal : monitorLoopStep P obs m st.1 st.2 =
+          (P.drainStep st.1 st.2.1, false, st.2.2.2 ++ [obs (P.drainStep st.1 st.2.1)]) := by
+        unfold monitorLoopStep
+        have hF : st.2.2.1 = false := by rw [hLs]
+        rw [hF, hRefFalse]
+        rfl
+      obtain ⟨d, hd⟩ := le_dest hLt
+      have hRefEq : t_ref = st.1 + (d + 1) :=
+        hd.trans ((Nat.add_assoc st.1 1 d).trans (congrArg (st.1 + ·) (Nat.add_comm 1 d)))
+      have hLagEq : p.lag = st.1 + (d + 2) := by
+        rw [hLag, hRefEq, Nat.add_assoc]
+      have hLagSub0 : p.lag - st.1 = d + 2 := by
+        rw [hLagEq, Naturals.add_sub_cancel_left]
+      have hLagSub1 : p.lag - (st.1 + 1) = d + 1 := by
+        have hEq : p.lag = (st.1 + 1) + (d + 1) := by
+          rw [hLagEq, Nat.add_assoc st.1 1 (d + 1), Nat.add_comm 1 (d + 1)]
+        rw [hEq, Naturals.add_sub_cancel_left]
+      have hSw0 : st.2.2.1 = false := by rw [hLs]
+      unfold monitorToThreePhaseState
+      dsimp only
+      rw [hSw0, hStepVal]
+      dsimp only
+      rw [hLagSub0, hLagSub1]
+      cases hT : st.1 with
+      | zero =>
+        cases holdEnabled with
+        | false =>
+          refine ⟨⟨rfl, rfl⟩, ?_⟩
+          exact hDrain0 st.2.1
+        | true =>
+          refine ⟨⟨rfl, rfl⟩, ?_⟩
+          exact hDrain0 st.2.1
+      | succ t' =>
+        have hPos : 0 < st.1 := by rw [hT]; exact Nat.succ_pos t'
+        have hDM := hDrainMid st.1 st.2.1 hPos hLt
+        rw [hT] at hDM
+        cases holdEnabled with
+        | false =>
+          exact ⟨⟨rfl, rfl⟩, hDM⟩
+        | true =>
+          exact ⟨⟨rfl, rfl⟩, hDM⟩
+    | inr hGe =>
+      cases Nat.eq_or_lt_of_le hGe with
+      | inl hEq =>
+        have hEq' : st.1 = t_ref := hEq.symm
+        have hLs : st.2 = (rawDrainOrbit P s₀ t_ref, false,
+            tracePrefix (upStreamOf obs (rawDrainOrbit P s₀)) t_ref) := by
+          rw [hSide, hEq', hAtRef]
+        have hSw0 : st.2.2.1 = false := by rw [hLs]
+        have hRefTrue : m.refutes st.2.2.2 = true := by rw [hLs]; exact hFire
+        have hStepVal : monitorLoopStep P obs m st.1 st.2 =
+            (P.switchStep st.2.1, true, st.2.2.2 ++ [obs (P.switchStep st.2.1)]) := by
+          unfold monitorLoopStep
+          rw [hSw0, hRefTrue]
+          rfl
+        have hLagSub : p.lag - st.1 = 1 := by
+          rw [hEq', hLag, Naturals.add_sub_cancel_left]
+        unfold monitorToThreePhaseState
+        dsimp only
+        rw [hSw0, hStepVal]
+        dsimp only
+        rw [hLagSub]
+        cases hT : st.1 with
+        | zero =>
+          have hRefZero : t_ref = 0 := hEq'.symm.trans hT
+          have hSwB := hSwitch st.2.1
+          rw [hRefZero] at hSwB
+          have hAndFalse : (holdEnabled && Nat.blt 0 0) = false := by
+            cases holdEnabled <;> rfl
+          rw [hAndFalse] at hSwB
+          cases holdEnabled with
+          | false => exact ⟨⟨rfl, rfl⟩, hSwB⟩
+          | true => exact ⟨⟨rfl, rfl⟩, hSwB⟩
+        | succ t' =>
+          have hRefPos : t_ref = t' + 1 := hEq'.symm.trans hT
+          have hSwB := hSwitch st.2.1
+          rw [hRefPos] at hSwB
+          have hBltTrue : Nat.blt 0 (t' + 1) = true :=
+            CoreHelpers.natBlt_true_iff.mpr (Nat.succ_pos t')
+          rw [hBltTrue] at hSwB
+          cases holdEnabled with
+          | false => exact ⟨⟨rfl, rfl⟩, hSwB⟩
+          | true => exact ⟨⟨rfl, rfl⟩, hSwB⟩
+      | inr hGt =>
+        obtain ⟨d, hd⟩ := le_dest hGt
+        have hSw1 : st.2.2.1 = true := by
+          rw [hSide, hd]
+          exact hSwAfter d
+        have hStepVal : monitorLoopStep P obs m st.1 st.2 =
+            (P.safeStep st.2.1, true, st.2.2.2 ++ [obs (P.safeStep st.2.1)]) := by
+          unfold monitorLoopStep
+          rw [hSw1]
+          rfl
+        unfold monitorToThreePhaseState
+        dsimp only
+        rw [hSw1, hStepVal]
+        dsimp only
+        exact ⟨⟨rfl, rfl⟩, hSafeBound st.2.1⟩
+  have hCert := PacedStock.threePhase_subsimulation_certificate
+    (monitorLoopProcess P obs m) p holdEnabled Side hSideClosed
+    (monitorToThreePhaseState P p holdEnabled) (fun st => P.res st.2.1)
+    (fun st => by
+      unfold monitorToThreePhaseState
+      cases st.2.2.1 <;> rfl)
+    (fun st a st' hSide hStep => (hStepMatch st a st' hSide hStep).1)
+    (fun st a st' hSide hStep => (hStepMatch st a st' hSide hStep).2)
+    hSafe
+  have hInitState : monitorToThreePhaseState P p holdEnabled (0, monitorControlledOrbit P obs m s₀ 0) =
+      PacedStock.initThreePhaseState p (P.res s₀) := by
+    cases holdEnabled <;> rfl
+  have hInitInv : PacedStock.threePhaseInv p holdEnabled
+      (monitorToThreePhaseState P p holdEnabled (0, monitorControlledOrbit P obs m s₀ 0)) := by
+    rw [hInitState]
+    exact hHeadroom
+  have hKernel : Viability.Kernel (monitorLoopProcess P obs m)
+      (fun st => p.floor ≤ P.res st.2.1) (0, monitorControlledOrbit P obs m s₀ 0) :=
+    hCert.kernel ⟨rfl, hInitInv⟩
+  refine ⟨hKernel, fun t => ?_⟩
+  exact Viability.Kernel.run (monitorLoopProcess_run P obs m s₀) hKernel t
+
+/-- **Early Inhibitory Hold vs. Blind Collapse on `MonitorControlledPlant`:**
+With `1 ≤ t_ref` (`2 ≤ p.lag`) and `p.dHold < p.dFast`, early monitor activation buys hold-rate
+steps (`dHold`) at `resCrit = p.floor + (p.dFast + ((p.lag - 1) * p.dHold + p.dGate))` and keeps
+`p.floor ≤ P.res` eternally via `ThreePhasePlant`, while any blind sound channel `obs₂` matching
+an honest run through `t_dead` crashes to `P.res = 0`. -/
+theorem monitorPlant_early_hold_vs_blind_collapse {S Obs₁ Obs₂ : Type}
+    (P : MonitorControlledPlant S) (s₀ : S)
+    (p : PacedStock.ThreePhaseParams) (t_ref t_dead : Nat)
+    (hFloor : 0 < p.floor) (hRefPos : 1 ≤ t_ref) (hLag : p.lag = t_ref + 1)
+    (hBefore : t_ref < t_dead) (hHoldLt : p.dHold < p.dFast) (hSafe : p.dSafe ≤ p.renewSafe)
+    (hRawDead : P.res (rawDrainOrbit P s₀ t_dead) = 0)
+    (Premise₁ : (Nat → S) → Prop) (obs₁ : S → Obs₁) (m₁ : PremiseMonitor Obs₁)
+    (hSound₁ : MonitorSound Premise₁ obs₁ m₁)
+    (hPrior : ∀ k, k < t_ref → m₁.refutes (tracePrefix (upStreamOf obs₁ (rawDrainOrbit P s₀)) k) = false)
+    (hFire : m₁.refutes (tracePrefix (upStreamOf obs₁ (rawDrainOrbit P s₀)) t_ref) = true)
+    (hDrain0 : ∀ s, P.res s - p.dFast ≤ P.res (P.drainStep 0 s))
+    (hDrainMid : ∀ t s, 0 < t → t < t_ref → P.res s - p.dHold ≤ P.res (P.drainStep t s))
+    (hSwitch : ∀ s, P.res s - (p.dHold + p.dGate) ≤ P.res (P.switchStep s))
+    (hSafeBound : ∀ s, (P.res s + p.renewSafe) - p.dSafe ≤ P.res (P.safeStep s))
+    (hCrit : P.res s₀ = p.floor + (p.dFast + ((p.lag - 1) * p.dHold + p.dGate)))
+    (Premise₂ : (Nat → S) → Prop) (obs₂ : S → Obs₂) (tr_hon : Nat → S)
+    (hHon : Premise₂ tr_hon)
+    (hAgree : ∀ t, t ≤ t_dead → obs₂ (tr_hon t) = obs₂ (rawDrainOrbit P s₀ t)) :
+    Viability.Kernel (monitorLoopProcess P obs₁ m₁)
+      (fun st => p.floor ≤ P.res st.2.1) (0, monitorControlledOrbit P obs₁ m₁ s₀ 0) ∧
+    (∀ t : Nat, p.floor ≤ P.res (monitorControlledOrbit P obs₁ m₁ s₀ t).1) ∧
+    (PacedStock.threePhaseOrbit (PacedStock.threePhaseStep p false)
+      (PacedStock.initThreePhaseState p (P.res s₀)) p.lag).res < p.floor ∧
+    (∀ m₂ : PremiseMonitor Obs₂, MonitorSound Premise₂ obs₂ m₂ →
+      (monitorControlledOrbit P obs₂ m₂ s₀ t_dead).2.1 = false ∧
+      P.res (monitorControlledOrbit P obs₂ m₂ s₀ t_dead).1 = 0) := by
+  have _ := Nat.le_of_lt hBefore
+  have _ : ¬ Premise₁ (rawDrainOrbit P s₀) :=
+    monitorVerdict_sound_refuted hSound₁ (by unfold monitorVerdict; rw [hFire]; rfl)
+  have hLag2 : 2 ≤ p.lag := by
+    rw [hLag]
+    exact Nat.succ_le_succ hRefPos
+  have hBlt : Nat.blt 0 t_ref = true :=
+    CoreHelpers.natBlt_true_iff.mpr (Nat.lt_of_lt_of_le Nat.zero_lt_one hRefPos)
+  have hSwitch' : ∀ s,
+      (if true && Nat.blt 0 t_ref then P.res s - (p.dHold + p.dGate)
+       else P.res s - (p.dFast + p.dGate)) ≤ P.res (P.switchStep s) := by
+    intro s
+    rw [hBlt]
+    exact hSwitch s
+  have hHeadroom : p.floor + PacedStock.threePhaseRequired p true
+      (PacedStock.initThreePhaseState p (P.res s₀)) ≤ P.res s₀ := by
+    obtain ⟨m, hm⟩ := le_dest hLag2
+    have hLagEq : p.lag = m + 2 := hm.trans (Nat.add_comm 2 m)
+    have hLagSub : p.lag - 1 = m + 1 := by rw [hLagEq]; rfl
+    unfold PacedStock.threePhaseRequired PacedStock.initThreePhaseState
+    dsimp only [PacedStock.phaseGroove]
+    rw [hCrit, hLagSub, hLagEq]
+    exact Nat.le_refl _
+  have hSpec := monitorPlant_specializes_threePhase P obs₁ m₁ s₀ p true t_ref hLag hSafe
+    hPrior hFire hDrain0 (fun t s h0 hLt => hDrainMid t s h0 hLt) hSwitch' hSafeBound hHeadroom
+  have hWiden := PacedStock.threePhase_hold_widens_viability p (P.res s₀) hFloor hLag2 hHoldLt hSafe
+  have hCrash : (PacedStock.threePhaseOrbit (PacedStock.threePhaseStep p false)
+      (PacedStock.initThreePhaseState p (P.res s₀)) p.lag).res < p.floor := by
+    rw [hCrit]
+    exact hWiden.2.2.2.2.1
+  refine ⟨hSpec.1, hSpec.2, hCrash, fun m₂ hSound₂ => ?_⟩
+  have hNoGreen := no_green_light_from_agreement Premise₂ obs₂ t_dead tr_hon
+    (rawDrainOrbit P s₀) hHon hAgree m₂ hSound₂
+  have hBlindDead := monitorControlledOrbit_before_refute P obs₂ m₂ s₀ t_dead
+    (fun k hk => (hNoGreen k (Nat.le_of_lt hk)).1)
+  refine ⟨?_, ?_⟩
+  · rw [hBlindDead]
+  · rw [hBlindDead]; exact hRawDead
+
+/-- Concrete specialization of `sharedFacadePlant` (at `initPlant 6`, `p = ⟨1, 2, 2, 2, 0, 0, 0⟩`,
+`holdEnabled = false`, `t_ref = 1`) into `ThreePhasePlant`. -/
+theorem sharedFacadePlant_threePhase_witness :
+    let s₀ := PerformativeRecognition.initPlant 6
+    let mFast := stepViolationMonitor 1
+    let p : PacedStock.ThreePhaseParams := ⟨1, 2, 2, 2, 0, 0, 0⟩
+    Viability.Kernel (monitorLoopProcess sharedFacadePlant (fun s => s.sub) mFast)
+      (fun st => p.floor ≤ sharedFacadePlant.res st.2.1)
+      (0, monitorControlledOrbit sharedFacadePlant (fun s => s.sub) mFast s₀ 0) ∧
+    (∀ t : Nat, p.floor ≤ (monitorControlledOrbit sharedFacadePlant (fun s => s.sub) mFast s₀ t).1.sub) := by
+  intro s₀ mFast p
+  have hPrior : ∀ k, k < 1 →
+      mFast.refutes (tracePrefix (upStreamOf (fun s => s.sub) (rawDrainOrbit sharedFacadePlant s₀)) k) = false :=
+    fun k hk => by cases Nat.eq_zero_of_le_zero (Nat.le_of_lt_succ hk); rfl
+  have hDrain0 : ∀ s : PerformativeRecognition.PlantState,
+      sharedFacadePlant.res s - p.dFast ≤ sharedFacadePlant.res (sharedFacadePlant.drainStep 0 s) := by
+    intro s
+    show s.sub - 2 ≤ (if 1 ≤ s.sub then (⟨1, s.sub - 2, Nat.blt 0 (s.sub - 2)⟩ : PerformativeRecognition.PlantState)
+      else ⟨0, 0, false⟩).sub
+    cases Nat.lt_or_ge s.sub 1 with
+    | inl hLt =>
+      have h0 : s.sub = 0 := Nat.eq_zero_of_le_zero (Nat.le_of_lt_succ hLt)
+      rw [h0]
+      decide
+    | inr hGe =>
+      rw [CoreHelpers.ite_pos' hGe]
+      exact Nat.le_refl _
+  have hSafeBound : ∀ s : PerformativeRecognition.PlantState,
+      (sharedFacadePlant.res s + p.renewSafe) - p.dSafe ≤
+        sharedFacadePlant.res (sharedFacadePlant.safeStep s) := by
+    intro s
+    show (s.sub + 0) - 0 ≤ (if 1 ≤ s.sub then (⟨1, s.sub, true⟩ : PerformativeRecognition.PlantState)
+      else ⟨0, 0, false⟩).sub
+    cases Nat.lt_or_ge s.sub 1 with
+    | inl hLt =>
+      have h0 : s.sub = 0 := Nat.eq_zero_of_le_zero (Nat.le_of_lt_succ hLt)
+      rw [h0]
+      decide
+    | inr hGe =>
+      rw [CoreHelpers.ite_pos' hGe]
+      exact Nat.le_refl _
+  exact monitorPlant_specializes_threePhase sharedFacadePlant (fun s => s.sub) mFast s₀ p false 1
+    rfl (Nat.le_refl 0) hPrior rfl hDrain0
+    (fun t s h0 hLt => absurd (Nat.lt_of_le_of_lt h0 hLt) (Nat.lt_irrefl 1))
+    (fun s => Nat.le_refl _) hSafeBound (by decide)
+
+end ThreePhaseBridge
 
 end SeamLoop
 
