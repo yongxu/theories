@@ -64,16 +64,16 @@ class ReviewPacketTest(unittest.TestCase):
                   '    (reads : ReadsOnlyDynamics law) (entails : ∀ d sig, law d sig → Unrestricted sig)\n'
                   '    (p : Pos) (f : F) {d : D} {sig : Pos → Nat → F → Prop} : ¬ law d sig')
         definition = ('def ReadsOnlyDynamics {D : Type} (law : D → (Pos → Nat → F → Prop) → Prop) : Prop :=\n'
-                      "  ∀ d sig sig', law d sig → law d sig'")
+                      '  EvaluativeIndependence.Independent law')
         self.assertEqual(self.check_block(stated)[0], 0)
         self.assertEqual(self.check_block(definition)[0], 0)
         for changed in (stated.replace('¬ law d sig', 'law d sig'),  # another conclusion
                         stated.split('\n    (reads')[0],  # cut before its proof
-                        definition.replace("law d sig'", 'False'),  # another body
-                        definition.rsplit(' → ', 1)[0],  # a body cut short
+                        definition.replace('EvaluativeIndependence.Independent law', 'False'),  # another body
+                        definition.rsplit(' ', 1)[0],  # a body cut short
                         'theorem seed_is_needed :\n    let V',  # cut inside its own `:=`
                         'theorem seed_is_needed :\n    let V := valuation linked (fun _ _ => False)',
-                        'partial ' + definition.replace("law d sig'", 'False'),
+                        'partial ' + definition.replace('EvaluativeIndependence.Independent law', 'False'),
                         'example : False'):
             status, said = self.check_block(changed)
             self.assertEqual(status, 1, changed)

@@ -687,7 +687,7 @@ Files: `Becoming/Reading.lean` (namespace `World`), `Becoming/ExchangePremises.l
 
 ```lean
 def ReadsOnlyDynamics {D : Type} (law : D → (Pos → Nat → F → Prop) → Prop) : Prop :=
-  ∀ d sig sig', law d sig → law d sig'
+  EvaluativeIndependence.Independent law
 
 theorem ReadsOnlyDynamics.not_entails {D : Type} {law : D → (Pos → Nat → F → Prop) → Prop}
     (reads : ReadsOnlyDynamics law) (entails : ∀ d sig, law d sig → Unrestricted sig)
