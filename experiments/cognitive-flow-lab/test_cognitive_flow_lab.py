@@ -73,6 +73,28 @@ class TestCognitiveFlowLab(unittest.TestCase):
         self.assertEqual(cf6["unguarded_parasitic_coreg_survival"], 0.0)
         self.assertEqual(cf6["strict_non_drain_gated_coreg_survival"], 1.0)
 
+    def test_cf7_skill_compilation_and_ossification(self) -> None:
+        cf7 = lab.run_cf7_skill_compilation_and_ossification()
+        self.assertEqual(cf7["uncompiled_deliberation_survival"], 0.0)
+        self.assertEqual(cf7["ossified_compiled_survival"], 0.0)
+        self.assertEqual(cf7["tripwire_compiled_survival"], 1.0)
+        self.assertEqual(cf7["over_outlay_compile_verdict"], "DEFEATED_COMPILE_OUTLAY_WALL")
+
+    def test_cf8_guardian_free_mutual_coregulation(self) -> None:
+        cf8 = lab.run_cf8_guardian_free_mutual_coregulation()
+        self.assertEqual(cf8["echo_chamber_aligned_blindness_freedom"], 0.0)
+        self.assertEqual(cf8["unscaffolded_complementary_joint_freedom"], 0.0)
+        self.assertEqual(cf8["bootstrapped_complementary_joint_freedom"], 1.0)
+
+    def test_cf9_delayed_trajectory_and_lr_sandwich(self) -> None:
+        cf9 = lab.run_cf9_delayed_trajectory_and_lr_sandwich()
+        self.assertEqual(cf9["one_step_residual_delayed_trap_survival"], 0.0)
+        self.assertEqual(cf9["two_step_trajectory_delayed_trap_survival"], 1.0)
+        self.assertEqual(cf9["tight_reserve_two_step_probe_survival"], 0.0)
+        self.assertLess(cf9["tiny_lr_0_01_mlp_survival"], 0.50)
+        self.assertGreaterEqual(cf9["interior_lr_1_60_mlp_survival"], 0.85)
+        self.assertLess(cf9["oversized_lr_14_0_mlp_survival"], 0.50)
+
     def test_full_suite_deterministic_reproducibility(self) -> None:
         r1 = lab.run_all()
         r2 = lab.run_all()

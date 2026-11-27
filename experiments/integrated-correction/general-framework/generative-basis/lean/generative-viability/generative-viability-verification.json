@@ -1,10 +1,10 @@
 {
   "status": "passed",
-  "utc": "20261127T162539.821626Z",
+  "utc": "20261127T171247.482704Z",
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
   "mathlib_revision": "ea11ccc0c5c7c4c562742e918fe2e0b2814a58aa",
   "python_optimize": true,
-  "retained_run": "generative-viability-checks/20261127T162539.821626Z",
+  "retained_run": "generative-viability-checks/20261127T171247.482704Z",
   "target_module": "GenerativeViability",
   "bridge_module": "GenerativeViability",
   "package_modules": [
@@ -835,7 +835,7 @@
     "Becoming.GuardHorizon": "f783af06a2c37b75b37ef635fc0f2efbf6468777c71767a3b96ec8a01b89d2b7",
     "Becoming.Revision": "364b4b03df4f7c539e5f56bb978962afab2d7797f481a057e136f4ca1e192caf",
     "Becoming.OpenedCorrection": "b1d5b92dd61af5a0d12d3af51902c3f1c9f0f192cac2df358d0de23c299d360d",
-    "GenerativeViability.CognitiveFlow": "85b969bac2841c7ac283faa9a0b8855da75f1e2e7a04d7e1285b3677ffe155ed",
+    "GenerativeViability.CognitiveFlow": "69d39374da40dbf72a00e06b9e839c60e29c92cf36ff5b3a278572aade4d484e",
     "FiniteProbKrylov": "b0052f7194c1a2699ca69189eb171bd80855e558ce6ab581fc4f8f1fd427a64f",
     "AlignmentReals": "aa70422f75417a56c2e23fb30009dd304395ce4f012fb2aa53a7096b53c08275",
     "Becoming.FreeEnergyCounting": "0e73703e239e2bb2a11d256b13aefe9fc2c3eb06f3be7f3041fddc8aefcf2f77",
@@ -855,14 +855,14 @@
     "QuantumOperatorLayer.IncompatibleObservables": "64a32b86903d53c7e0cdffc1548829b6867e8b99fede7dbb7b59f24b0b21f8b3",
     "QuantumOperatorLayer.SubalgebraBoundary": "082ee51e6a78610bd1f487728cd375e3f280c3c51f3a66a0471069b2517340f6",
     "GenerativeViability.DynamicSubalgebraBoundary": "ea6bac8e440f810d45c04975620d3a6ecfdd8e3888aab44bd2b4a4949e2c8aa2",
-    "GenerativeViability.CognitiveBridges": "4b4e5db439b5bb97a6afd10935b96c8712d5930096f8bc436b370c37c2b18ffc",
+    "GenerativeViability.CognitiveBridges": "6661b7e3b406b62fff0ae4ed3a572b83ee6af6a6943b0e4b9720f68cd9d2b20a",
     "GenerativeViability": "c4ddd13b70c4cd4b684dacf6e2fae47ed89b13bf6649e422b2e2300fba6c02c7"
   },
   "checker_sha256": {
     "check_generative_viability.py": "0628916e27b3fed3939560cf9c075cd76fb56eb6b4fcb7e2bd59ebe4952fd181",
     "check_becoming.py": "fc39be202ce6235ca3f315d5caca027f1ea6666091d2a1346cbd8ee4473b0ff7"
   },
-  "tamper_script_sha256": "68dc671e3a94282dd20ab404aa712cc614e3c1b9746a3dbcccf4541111ccb0a8",
+  "tamper_script_sha256": "b204f35e205a7e25288df96e20c2102aabba8466de68d1b38a04845cb72d023c",
   "source_commit": {
     "main": "921123e29a663cbe00954feffb9d39a3b8a48492",
     "copied": [
@@ -889,28 +889,28 @@
     ],
     "reused": {
       "Becoming.Prelude.log": {
-        "utc": "20261127T160155.682861Z",
-        "retained": "/Users/ren/theories/.claude/worktrees/unified-train-20261127/experiments/integrated-correction/general-framework/generative-basis/lean/alignment-reals/alignment-reals-checks/20261127T160155.682861Z"
+        "utc": "20261127T165411.066641Z",
+        "retained": "/Users/ren/tmp/not-entails-universal-20261127/experiments/integrated-correction/general-framework/generative-basis/lean/alignment-reals/alignment-reals-checks/20261127T165411.066641Z"
       },
       "Becoming.CoreHelpers.log": {
         "utc": "20261127T133752.211049Z",
         "retained": "/Users/ren/tmp/not-entails-universal-20261127/experiments/integrated-correction/general-framework/generative-basis/lean/alignment-reals/alignment-reals-checks/20261127T133752.211049Z"
       },
       "Becoming.Grammar.log": {
-        "utc": "20261127T160155.682861Z",
-        "retained": "/Users/ren/theories/.claude/worktrees/unified-train-20261127/experiments/integrated-correction/general-framework/generative-basis/lean/alignment-reals/alignment-reals-checks/20261127T160155.682861Z"
+        "utc": "20261127T165411.066641Z",
+        "retained": "/Users/ren/tmp/not-entails-universal-20261127/experiments/integrated-correction/general-framework/generative-basis/lean/alignment-reals/alignment-reals-checks/20261127T165411.066641Z"
       },
       "Becoming.GrammarMap.log": {
-        "utc": "20261127T160155.682861Z",
-        "retained": "/Users/ren/theories/.claude/worktrees/unified-train-20261127/experiments/integrated-correction/general-framework/generative-basis/lean/alignment-reals/alignment-reals-checks/20261127T160155.682861Z"
+        "utc": "20261127T165411.066641Z",
+        "retained": "/Users/ren/tmp/not-entails-universal-20261127/experiments/integrated-correction/general-framework/generative-basis/lean/alignment-reals/alignment-reals-checks/20261127T165411.066641Z"
       },
       "Becoming.GrammarLaws.log": {
-        "utc": "20261127T160155.682861Z",
-        "retained": "/Users/ren/theories/.claude/worktrees/unified-train-20261127/experiments/integrated-correction/general-framework/generative-basis/lean/alignment-reals/alignment-reals-checks/20261127T160155.682861Z"
+        "utc": "20261127T165411.066641Z",
+        "retained": "/Users/ren/tmp/not-entails-universal-20261127/experiments/integrated-correction/general-framework/generative-basis/lean/alignment-reals/alignment-reals-checks/20261127T165411.066641Z"
       },
       "GenerativeCore.log": {
-        "utc": "20261127T160155.682861Z",
-        "retained": "/Users/ren/theories/.claude/worktrees/unified-train-20261127/experiments/integrated-correction/general-framework/generative-basis/lean/alignment-reals/alignment-reals-checks/20261127T160155.682861Z"
+        "utc": "20261127T165411.066641Z",
+        "retained": "/Users/ren/tmp/not-entails-universal-20261127/experiments/integrated-correction/general-framework/generative-basis/lean/alignment-reals/alignment-reals-checks/20261127T165411.066641Z"
       },
       "Becoming.Frame.log": {
         "utc": "20261127T115035.660880Z",
@@ -921,28 +921,28 @@
         "retained": "/Users/ren/theories/.claude/worktrees/unified-train-20261127/experiments/integrated-correction/general-framework/generative-basis/lean/alignment-reals/alignment-reals-checks/20261127T115035.660880Z"
       },
       "Becoming.PredicateIteration.log": {
-        "utc": "20261127T160155.682861Z",
-        "retained": "/Users/ren/theories/.claude/worktrees/unified-train-20261127/experiments/integrated-correction/general-framework/generative-basis/lean/alignment-reals/alignment-reals-checks/20261127T160155.682861Z"
+        "utc": "20261127T165411.066641Z",
+        "retained": "/Users/ren/tmp/not-entails-universal-20261127/experiments/integrated-correction/general-framework/generative-basis/lean/alignment-reals/alignment-reals-checks/20261127T165411.066641Z"
       },
       "Becoming.CommonResponse.log": {
-        "utc": "20261127T160155.682861Z",
-        "retained": "/Users/ren/theories/.claude/worktrees/unified-train-20261127/experiments/integrated-correction/general-framework/generative-basis/lean/alignment-reals/alignment-reals-checks/20261127T160155.682861Z"
+        "utc": "20261127T165411.066641Z",
+        "retained": "/Users/ren/tmp/not-entails-universal-20261127/experiments/integrated-correction/general-framework/generative-basis/lean/alignment-reals/alignment-reals-checks/20261127T165411.066641Z"
       },
       "Becoming.Viability.log": {
         "utc": "20261127T115035.660880Z",
         "retained": "/Users/ren/theories/.claude/worktrees/unified-train-20261127/experiments/integrated-correction/general-framework/generative-basis/lean/alignment-reals/alignment-reals-checks/20261127T115035.660880Z"
       },
       "RelationalRenewal.log": {
-        "utc": "20261127T160155.682861Z",
-        "retained": "/Users/ren/theories/.claude/worktrees/unified-train-20261127/experiments/integrated-correction/general-framework/generative-basis/lean/alignment-reals/alignment-reals-checks/20261127T160155.682861Z"
+        "utc": "20261127T165411.066641Z",
+        "retained": "/Users/ren/tmp/not-entails-universal-20261127/experiments/integrated-correction/general-framework/generative-basis/lean/alignment-reals/alignment-reals-checks/20261127T165411.066641Z"
       },
       "Becoming.Amounts.log": {
-        "utc": "20261127T160155.682861Z",
-        "retained": "/Users/ren/theories/.claude/worktrees/unified-train-20261127/experiments/integrated-correction/general-framework/generative-basis/lean/alignment-reals/alignment-reals-checks/20261127T160155.682861Z"
+        "utc": "20261127T165411.066641Z",
+        "retained": "/Users/ren/tmp/not-entails-universal-20261127/experiments/integrated-correction/general-framework/generative-basis/lean/alignment-reals/alignment-reals-checks/20261127T165411.066641Z"
       },
       "Becoming.Renewal.log": {
-        "utc": "20261127T160155.682861Z",
-        "retained": "/Users/ren/theories/.claude/worktrees/unified-train-20261127/experiments/integrated-correction/general-framework/generative-basis/lean/alignment-reals/alignment-reals-checks/20261127T160155.682861Z"
+        "utc": "20261127T165411.066641Z",
+        "retained": "/Users/ren/tmp/not-entails-universal-20261127/experiments/integrated-correction/general-framework/generative-basis/lean/alignment-reals/alignment-reals-checks/20261127T165411.066641Z"
       },
       "Becoming.World.log": {
         "utc": "20261127T115035.660880Z",
@@ -1209,8 +1209,8 @@
         "retained": "/Users/ren/theories/.claude/worktrees/unified-train-20261127/experiments/integrated-correction/general-framework/generative-basis/lean/alignment-reals/alignment-reals-checks/20261127T115035.660880Z"
       },
       "Becoming.Context.log": {
-        "utc": "20261127T160155.682861Z",
-        "retained": "/Users/ren/theories/.claude/worktrees/unified-train-20261127/experiments/integrated-correction/general-framework/generative-basis/lean/alignment-reals/alignment-reals-checks/20261127T160155.682861Z"
+        "utc": "20261127T165411.066641Z",
+        "retained": "/Users/ren/tmp/not-entails-universal-20261127/experiments/integrated-correction/general-framework/generative-basis/lean/alignment-reals/alignment-reals-checks/20261127T165411.066641Z"
       },
       "Becoming.Description.log": {
         "utc": "20261127T115035.660880Z",
@@ -1221,8 +1221,8 @@
         "retained": "/Users/ren/theories/.claude/worktrees/unified-train-20261127/experiments/integrated-correction/general-framework/generative-basis/lean/alignment-reals/alignment-reals-checks/20261127T115035.660880Z"
       },
       "InquirySufficiency.log": {
-        "utc": "20261127T160155.682861Z",
-        "retained": "/Users/ren/theories/.claude/worktrees/unified-train-20261127/experiments/integrated-correction/general-framework/generative-basis/lean/alignment-reals/alignment-reals-checks/20261127T160155.682861Z"
+        "utc": "20261127T165411.066641Z",
+        "retained": "/Users/ren/tmp/not-entails-universal-20261127/experiments/integrated-correction/general-framework/generative-basis/lean/alignment-reals/alignment-reals-checks/20261127T165411.066641Z"
       },
       "Becoming.Keeping.log": {
         "utc": "20261127T115035.660880Z",
@@ -1237,8 +1237,8 @@
         "retained": "/Users/ren/theories/.claude/worktrees/unified-train-20261127/experiments/integrated-correction/general-framework/generative-basis/lean/alignment-reals/alignment-reals-checks/20261127T115035.660880Z"
       },
       "Becoming.ShownOrder.log": {
-        "utc": "20261127T160155.682861Z",
-        "retained": "/Users/ren/theories/.claude/worktrees/unified-train-20261127/experiments/integrated-correction/general-framework/generative-basis/lean/alignment-reals/alignment-reals-checks/20261127T160155.682861Z"
+        "utc": "20261127T165411.066641Z",
+        "retained": "/Users/ren/tmp/not-entails-universal-20261127/experiments/integrated-correction/general-framework/generative-basis/lean/alignment-reals/alignment-reals-checks/20261127T165411.066641Z"
       },
       "Becoming.ReadingLoop.log": {
         "utc": "20261127T115035.660880Z",
@@ -1261,8 +1261,8 @@
         "retained": "/Users/ren/theories/.claude/worktrees/unified-train-20261127/experiments/integrated-correction/general-framework/generative-basis/lean/alignment-reals/alignment-reals-checks/20261127T115035.660880Z"
       },
       "Becoming.Ideals.log": {
-        "utc": "20261127T160155.682861Z",
-        "retained": "/Users/ren/theories/.claude/worktrees/unified-train-20261127/experiments/integrated-correction/general-framework/generative-basis/lean/alignment-reals/alignment-reals-checks/20261127T160155.682861Z"
+        "utc": "20261127T165411.066641Z",
+        "retained": "/Users/ren/tmp/not-entails-universal-20261127/experiments/integrated-correction/general-framework/generative-basis/lean/alignment-reals/alignment-reals-checks/20261127T165411.066641Z"
       },
       "Becoming.Horizon.log": {
         "utc": "20261127T115035.660880Z",
@@ -1301,8 +1301,8 @@
         "retained": "/Users/ren/theories/.claude/worktrees/unified-train-20261127/experiments/integrated-correction/general-framework/generative-basis/lean/alignment-reals/alignment-reals-checks/20261127T115035.660880Z"
       },
       "Becoming.Retrodiction.log": {
-        "utc": "20261127T160155.682861Z",
-        "retained": "/Users/ren/theories/.claude/worktrees/unified-train-20261127/experiments/integrated-correction/general-framework/generative-basis/lean/alignment-reals/alignment-reals-checks/20261127T160155.682861Z"
+        "utc": "20261127T165411.066641Z",
+        "retained": "/Users/ren/tmp/not-entails-universal-20261127/experiments/integrated-correction/general-framework/generative-basis/lean/alignment-reals/alignment-reals-checks/20261127T165411.066641Z"
       },
       "Becoming.Gated.log": {
         "utc": "20261127T115035.660880Z",
@@ -1313,12 +1313,12 @@
         "retained": "/Users/ren/theories/.claude/worktrees/unified-train-20261127/experiments/integrated-correction/general-framework/generative-basis/lean/alignment-reals/alignment-reals-checks/20261127T115035.660880Z"
       },
       "Becoming.Segmentation.log": {
-        "utc": "20261127T160155.682861Z",
-        "retained": "/Users/ren/theories/.claude/worktrees/unified-train-20261127/experiments/integrated-correction/general-framework/generative-basis/lean/alignment-reals/alignment-reals-checks/20261127T160155.682861Z"
+        "utc": "20261127T165411.066641Z",
+        "retained": "/Users/ren/tmp/not-entails-universal-20261127/experiments/integrated-correction/general-framework/generative-basis/lean/alignment-reals/alignment-reals-checks/20261127T165411.066641Z"
       },
       "Becoming.CrossSituational.log": {
-        "utc": "20261127T160155.682861Z",
-        "retained": "/Users/ren/theories/.claude/worktrees/unified-train-20261127/experiments/integrated-correction/general-framework/generative-basis/lean/alignment-reals/alignment-reals-checks/20261127T160155.682861Z"
+        "utc": "20261127T165411.066641Z",
+        "retained": "/Users/ren/tmp/not-entails-universal-20261127/experiments/integrated-correction/general-framework/generative-basis/lean/alignment-reals/alignment-reals-checks/20261127T165411.066641Z"
       },
       "Becoming.Extension.log": {
         "utc": "20261127T115035.660880Z",
@@ -1357,8 +1357,8 @@
         "retained": "/Users/ren/theories/.claude/worktrees/unified-train-20261127/experiments/integrated-correction/general-framework/generative-basis/lean/alignment-reals/alignment-reals-checks/20261127T115035.660880Z"
       },
       "Becoming.Integers.log": {
-        "utc": "20261127T160155.682861Z",
-        "retained": "/Users/ren/theories/.claude/worktrees/unified-train-20261127/experiments/integrated-correction/general-framework/generative-basis/lean/alignment-reals/alignment-reals-checks/20261127T160155.682861Z"
+        "utc": "20261127T165411.066641Z",
+        "retained": "/Users/ren/tmp/not-entails-universal-20261127/experiments/integrated-correction/general-framework/generative-basis/lean/alignment-reals/alignment-reals-checks/20261127T165411.066641Z"
       },
       "Becoming.Reproduction.log": {
         "utc": "20261127T115035.660880Z",
@@ -1445,8 +1445,8 @@
         "retained": "/Users/ren/theories/.claude/worktrees/unified-train-20261127/experiments/integrated-correction/general-framework/generative-basis/lean/alignment-reals/alignment-reals-checks/20261127T115035.660880Z"
       },
       "Becoming.JointPlans.log": {
-        "utc": "20261127T160155.682861Z",
-        "retained": "/Users/ren/theories/.claude/worktrees/unified-train-20261127/experiments/integrated-correction/general-framework/generative-basis/lean/alignment-reals/alignment-reals-checks/20261127T160155.682861Z"
+        "utc": "20261127T165411.066641Z",
+        "retained": "/Users/ren/tmp/not-entails-universal-20261127/experiments/integrated-correction/general-framework/generative-basis/lean/alignment-reals/alignment-reals-checks/20261127T165411.066641Z"
       },
       "Becoming.Exclusion.log": {
         "utc": "20261127T115035.660880Z",
@@ -1485,12 +1485,12 @@
         "retained": "/Users/ren/theories/.claude/worktrees/unified-train-20261127/experiments/integrated-correction/general-framework/generative-basis/lean/alignment-reals/alignment-reals-checks/20261127T115035.660880Z"
       },
       "Becoming.GrammarCrossing.log": {
-        "utc": "20261127T160155.682861Z",
-        "retained": "/Users/ren/theories/.claude/worktrees/unified-train-20261127/experiments/integrated-correction/general-framework/generative-basis/lean/alignment-reals/alignment-reals-checks/20261127T160155.682861Z"
+        "utc": "20261127T165411.066641Z",
+        "retained": "/Users/ren/tmp/not-entails-universal-20261127/experiments/integrated-correction/general-framework/generative-basis/lean/alignment-reals/alignment-reals-checks/20261127T165411.066641Z"
       },
       "Becoming.GrammarPath.log": {
-        "utc": "20261127T160155.682861Z",
-        "retained": "/Users/ren/theories/.claude/worktrees/unified-train-20261127/experiments/integrated-correction/general-framework/generative-basis/lean/alignment-reals/alignment-reals-checks/20261127T160155.682861Z"
+        "utc": "20261127T165411.066641Z",
+        "retained": "/Users/ren/tmp/not-entails-universal-20261127/experiments/integrated-correction/general-framework/generative-basis/lean/alignment-reals/alignment-reals-checks/20261127T165411.066641Z"
       },
       "Becoming.GrammarRegularity.log": {
         "utc": "20261127T115035.660880Z",
@@ -1733,8 +1733,8 @@
         "retained": "/Users/ren/theories/.claude/worktrees/unified-train-20261127/experiments/integrated-correction/general-framework/generative-basis/lean/observational-fidelity/observational-fidelity-checks/20261127T115612.721647Z"
       },
       "Becoming.FaultEnvelopes.log": {
-        "utc": "20261127T162339.523581Z",
-        "retained": "/Users/ren/theories/.claude/worktrees/unified-train-20261127/experiments/integrated-correction/general-framework/generative-basis/lean/observational-fidelity/observational-fidelity-checks/20261127T162339.523581Z"
+        "utc": "20261127T165759.090605Z",
+        "retained": "/Users/ren/tmp/not-entails-universal-20261127/experiments/integrated-correction/general-framework/generative-basis/lean/observational-fidelity/observational-fidelity-checks/20261127T165759.090605Z"
       },
       "Becoming.Transactions.log": {
         "utc": "20261127T115612.721647Z",
@@ -1917,8 +1917,8 @@
         "retained": "generative-viability-checks/20261127T150234.039250Z"
       },
       "FiniteProbKrylov.log": {
-        "utc": "20261127T162339.523581Z",
-        "retained": "/Users/ren/theories/.claude/worktrees/unified-train-20261127/experiments/integrated-correction/general-framework/generative-basis/lean/observational-fidelity/observational-fidelity-checks/20261127T162339.523581Z"
+        "utc": "20261127T165759.090605Z",
+        "retained": "/Users/ren/tmp/not-entails-universal-20261127/experiments/integrated-correction/general-framework/generative-basis/lean/observational-fidelity/observational-fidelity-checks/20261127T165759.090605Z"
       },
       "AlignmentReals.log": {
         "utc": "20261127T123715.570117Z",
@@ -2275,7 +2275,7 @@
       "Becoming.GuardHorizon.log": "4677655a2825b0072f1d62aa6c581a45312d0acd5ae2736c6c430055c36e96ad",
       "Becoming.Revision.log": "ea5c1da6c527cd2d4e86ab898f14c2bae618ac246898037649ec79df7ae48dc4",
       "Becoming.OpenedCorrection.log": "bd6240474008ad7b7b92ef78da0ba58f41e49403ba14bada190ff154431fbbee",
-      "GenerativeViability.CognitiveFlow.log": "dbd63e4cc8b18e052ba5d0ace89bd5a3271fa13310673bab37e5a6582bd49363",
+      "GenerativeViability.CognitiveFlow.log": "d2d62168f64313f35802891144248f4369d6b594b7610f4f082f558f13d5467b",
       "FiniteProbKrylov.log": "5349965344e496980c013b20f408fe063319ee9926a89e2fefd9c94ea5e638c2",
       "AlignmentReals.log": "e669cfa94fb27fb1e8844567276c9903369dec54fa5e01c34a279b7eb9406916",
       "Becoming.FreeEnergyCounting.log": "1fc91c1598169dd0c0545d0e87c8997be2bd0bccadea4a4ef729d6e2824ca982",
@@ -2295,19 +2295,19 @@
       "QuantumOperatorLayer.IncompatibleObservables.log": "321f930e09b35753c1fb8d7c670c84bbcfc2b494625d419ae677f04e9df61fed",
       "QuantumOperatorLayer.SubalgebraBoundary.log": "e519cce0a18a6c83ec8d2060bad1767e94d4733443eb5ec81a98059ecb9310e3",
       "GenerativeViability.DynamicSubalgebraBoundary.log": "b520ecec7320c775191c8adc2b93a5df3787de807321a3a01b8cc5180646f369",
-      "GenerativeViability.CognitiveBridges.log": "264ce224ad81d17119b7b9a43b54ee7b4078f3ef36760b0a286663ca113e6ff6",
-      "GenerativeViability.log": "c77a66e12ee81deabc24828ef2734825d8f1a46211e85dbcaa373a29e5822482",
+      "GenerativeViability.CognitiveBridges.log": "5888b156b4cf38570c80cb5e86b36673a88d7763d91f0f47748671fe574ab99e",
+      "GenerativeViability.log": "250e4e92553446b3f88c0e6300fdb6de3073efed78b2fcb172dfa8856183f8c5",
       "GenerativeViabilityCoreAxiomAudit.log": "352009de5a6e15bdcf73d72c2e10bce207feda54779a9d776e23d46c47108d88",
-      "GenerativeViabilityCognitiveFlowAxiomAudit.log": "d2d8cf6d5e3aa1c45c00a92a03da35fbe4334eae2e31468c9101c83e8d97a16a",
+      "GenerativeViabilityCognitiveFlowAxiomAudit.log": "69df7b87264bfb558773058c5dbe18e48b73d81f362300e0c5a63117014387ec",
       "GenerativeViabilityContinuousFEPBridgeAxiomAudit.log": "d94110508a88f982ecbe0a7ddfb78f9e8ed08dbeedde56b9a6e130734e83b7e2",
       "GenerativeViabilityDynamicSubalgebraBoundaryAxiomAudit.log": "5691918286f17bc285105644a5cfc80aaabc4c929033d243a281eee8b4ca14e0",
-      "GenerativeViabilityCognitiveBridgesAxiomAudit.log": "8f0ce135cb143ac46fd5a7129c41328678ddd245d3230d4f258fcdb5ec34957c",
+      "GenerativeViabilityCognitiveBridgesAxiomAudit.log": "0e4ad32f80addd986702d666a4cc47651569f33bfe9ca2eecf4a9323d6cb5cee",
       "GenerativeViabilityCoreSignatures.log": "140afb4267ebd8a2280e17adc189c0a6cafc1a13f2be396bea166b1a57bf5a6c",
-      "GenerativeViabilityCognitiveFlowSignatures.log": "5fa36b5b4c2755e3036cb3e5238d0d98254d286de2b965aeca13086368bcdee8",
+      "GenerativeViabilityCognitiveFlowSignatures.log": "3e74cc7ae5620359a32d9caf5a58d730646e8019b8826035dee25e7f8542f1c5",
       "GenerativeViabilityContinuousFEPBridgeSignatures.log": "4e9c5c79ad71bbc4102709e4be88c5ff85bb9c0e4c751b177d40c24ca0a86ef9",
       "GenerativeViabilityDynamicSubalgebraBoundarySignatures.log": "0236302bbe1d8113945613df71e1d2b52546f9dbd12b35d6ac799603e86100f6",
-      "GenerativeViabilityCognitiveBridgesSignatures.log": "e1e849251189db41eccda79bf075ebe1b33b3a064f640f586f8e64f15fd26ffe",
-      "GenerativeViabilityEnvAudit.log": "048adc2c3b5d3ac139d2270b658d10099feed6e4ef43e943d3851819b7cfcb25"
+      "GenerativeViabilityCognitiveBridgesSignatures.log": "49f65be4275dac0ab78fa67cf11f381604dd09c473cb577d9c7594acb145bc84",
+      "GenerativeViabilityEnvAudit.log": "306a43bc6c529429e02fd825bfb4aff846db942ebc9a7f38ee21e76b7f01b09a"
     }
   },
   "inherited_receipts": {
@@ -60981,7 +60981,7 @@
     {
       "module": "GenerativeViability.CognitiveFlow",
       "layer": "layer1-cognitive-flow",
-      "theorems": 46,
+      "theorems": 49,
       "declarations": [
         {
           "kind": "structure",
@@ -61386,6 +61386,74 @@
         {
           "kind": "theorem",
           "name": "GenerativeViability.dyadic_coregulation_scaffolds_and_withdraws_cleanly"
+        },
+        {
+          "kind": "theorem",
+          "name": "GenerativeViability.skill_compilation_amortizes_deliberation_and_tripwire_prevents_ossification"
+        },
+        {
+          "kind": "def",
+          "name": "GenerativeViability.peerCanUnlock"
+        },
+        {
+          "kind": "def",
+          "name": "GenerativeViability.peerCoregTrajectory"
+        },
+        {
+          "kind": "def",
+          "name": "GenerativeViability.peerCoregFocus"
+        },
+        {
+          "kind": "theorem",
+          "name": "GenerativeViability.guardian_free_mutual_coregulation_echo_vs_bootstrap"
+        },
+        {
+          "kind": "def",
+          "name": "GenerativeViability.trajectorySignature"
+        },
+        {
+          "kind": "def",
+          "name": "GenerativeViability.synthesizeTrajectoryProbe"
+        },
+        {
+          "kind": "def",
+          "name": "GenerativeViability.delayedTrapPlant"
+        },
+        {
+          "kind": "def",
+          "name": "GenerativeViability.delayedO₀"
+        },
+        {
+          "kind": "def",
+          "name": "GenerativeViability.delayedIfaceZero"
+        },
+        {
+          "kind": "def",
+          "name": "GenerativeViability.pDelayed1"
+        },
+        {
+          "kind": "def",
+          "name": "GenerativeViability.pDelayed2"
+        },
+        {
+          "kind": "def",
+          "name": "GenerativeViability.oDelayedFine"
+        },
+        {
+          "kind": "def",
+          "name": "GenerativeViability.delayedReading"
+        },
+        {
+          "kind": "def",
+          "name": "GenerativeViability.delayedAcceptable"
+        },
+        {
+          "kind": "def",
+          "name": "GenerativeViability.delayedExecutable"
+        },
+        {
+          "kind": "theorem",
+          "name": "GenerativeViability.multi_step_trajectory_synthesis_resolves_delayed_trap"
         }
       ],
       "axiom_dependencies": {
@@ -61489,11 +61557,28 @@
         "GenerativeViability.natBlt_add_self_false": [],
         "GenerativeViability.coregTrajectory_after_withdrawal": [],
         "GenerativeViability.deepLockedCounts": [],
-        "GenerativeViability.dyadic_coregulation_scaffolds_and_withdraws_cleanly": []
+        "GenerativeViability.dyadic_coregulation_scaffolds_and_withdraws_cleanly": [],
+        "GenerativeViability.skill_compilation_amortizes_deliberation_and_tripwire_prevents_ossification": [],
+        "GenerativeViability.peerCanUnlock": [],
+        "GenerativeViability.peerCoregTrajectory": [],
+        "GenerativeViability.peerCoregFocus": [],
+        "GenerativeViability.guardian_free_mutual_coregulation_echo_vs_bootstrap": [],
+        "GenerativeViability.trajectorySignature": [],
+        "GenerativeViability.synthesizeTrajectoryProbe": [],
+        "GenerativeViability.delayedTrapPlant": [],
+        "GenerativeViability.delayedO₀": [],
+        "GenerativeViability.delayedIfaceZero": [],
+        "GenerativeViability.pDelayed1": [],
+        "GenerativeViability.pDelayed2": [],
+        "GenerativeViability.oDelayedFine": [],
+        "GenerativeViability.delayedReading": [],
+        "GenerativeViability.delayedAcceptable": [],
+        "GenerativeViability.delayedExecutable": [],
+        "GenerativeViability.multi_step_trajectory_synthesis_resolves_delayed_trap": []
       },
       "allowed_axioms": [],
       "env_audit": {
-        "module_constants": 241,
+        "module_constants": 263,
         "compiler_private_constants": 15,
         "env_axioms": [],
         "struct_inj_eq_propext": [
@@ -62239,7 +62324,7 @@
     {
       "module": "GenerativeViability.CognitiveBridges",
       "layer": "layer2-3-cognitive-bridges",
-      "theorems": 4,
+      "theorems": 5,
       "declarations": [
         {
           "kind": "theorem",
@@ -62252,6 +62337,10 @@
         {
           "kind": "theorem",
           "name": "GenerativeViability.l2_stochastic_hold_precision_calibration_iff"
+        },
+        {
+          "kind": "theorem",
+          "name": "GenerativeViability.l2_plasticity_learning_rate_viability_sandwich"
         },
         {
           "kind": "theorem",
@@ -62274,6 +62363,11 @@
           "Quot.sound",
           "propext"
         ],
+        "GenerativeViability.l2_plasticity_learning_rate_viability_sandwich": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
         "GenerativeViability.material_cognitive_metacognitive_periodic_table": [
           "Classical.choice",
           "Quot.sound",
@@ -62286,7 +62380,7 @@
         "propext"
       ],
       "env_audit": {
-        "module_constants": 5,
+        "module_constants": 6,
         "compiler_private_constants": 0,
         "env_axioms": [
           "Classical.choice",
@@ -62320,24 +62414,24 @@
   "tampers_checked": true,
   "tampers_exit": 0,
   "artifact_sha256": {
-    "GenerativeViability.CognitiveBridges.lean": "4b4e5db439b5bb97a6afd10935b96c8712d5930096f8bc436b370c37c2b18ffc",
+    "GenerativeViability.CognitiveBridges.lean": "6661b7e3b406b62fff0ae4ed3a572b83ee6af6a6943b0e4b9720f68cd9d2b20a",
     "GenerativeViability.CognitiveBridges.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "GenerativeViability.CognitiveFlow.lean": "85b969bac2841c7ac283faa9a0b8855da75f1e2e7a04d7e1285b3677ffe155ed",
+    "GenerativeViability.CognitiveFlow.lean": "69d39374da40dbf72a00e06b9e839c60e29c92cf36ff5b3a278572aade4d484e",
     "GenerativeViability.CognitiveFlow.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "GenerativeViability.lean": "c4ddd13b70c4cd4b684dacf6e2fae47ed89b13bf6649e422b2e2300fba6c02c7",
     "GenerativeViability.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "GenerativeViabilityCognitiveBridgesAxiomAudit.lean": "84926369de051153c021ec76a6e0630ccb2e9216e11410b7bc682b17de8e9aa9",
-    "GenerativeViabilityCognitiveBridgesAxiomAudit.log": "9146f9eb291bf7d534a2d79542369498e009be1c0f66714fdcdca35aa4930531",
-    "GenerativeViabilityCognitiveBridgesSignatures.lean": "7e3b6f937fb96a622d49e3c6000e93256b4143b29905074b5f92ca52616f9979",
-    "GenerativeViabilityCognitiveBridgesSignatures.log": "6004af9db81bdf977d195fdcac70201c36877b9255c04d6ae9dd1e8a228ad0bb",
-    "GenerativeViabilityCognitiveFlowAxiomAudit.lean": "1edc716b12e3e0825aa52f1d03ee0b7898b72797d04fbea34fd2c3cfd6c354e1",
-    "GenerativeViabilityCognitiveFlowAxiomAudit.log": "ee2bea0cdf08f368aabbb5dd60aff33a15b394b2085ea53c16c1a500f8c26712",
-    "GenerativeViabilityCognitiveFlowSignatures.lean": "1ad2fb45f786f35b7cd167a8bc397fbd0611090ad42d5a4dd2d16a6aeaf532cf",
-    "GenerativeViabilityCognitiveFlowSignatures.log": "5f67c6d4b93effc5e1a7668040c81c140764eafa6c3a67da74064ee1b6a914c3",
+    "GenerativeViabilityCognitiveBridgesAxiomAudit.lean": "eed9cde7a6761e8cb6e1133c16ee144ee19b2300a6e580edf0fd12e5ef871088",
+    "GenerativeViabilityCognitiveBridgesAxiomAudit.log": "29f82986b8aed5f8ec2dd4b6305f0961af4ab4913b6e866b9f2109665b932a3f",
+    "GenerativeViabilityCognitiveBridgesSignatures.lean": "44bbcb1a33a3b13bea3ddca7da03d35ed903e37aa1f37fc56ec34a2fc7e6a770",
+    "GenerativeViabilityCognitiveBridgesSignatures.log": "46da92a5a3fcf3f9e6bad7956915fa1b417fcf1346e192e2d542ee47a1d49d02",
+    "GenerativeViabilityCognitiveFlowAxiomAudit.lean": "bc56224d806b08ec758243a7f9ffed29687786c8fc658c91c9adef5e398de62b",
+    "GenerativeViabilityCognitiveFlowAxiomAudit.log": "6524cfc57b44431845e81870d612b2d461dc73dc384b7640a23327bf37092488",
+    "GenerativeViabilityCognitiveFlowSignatures.lean": "6ec8012df97ed5eb1ee891c51cba4b4b96ca71a9b4d22f3d505c7863dd274714",
+    "GenerativeViabilityCognitiveFlowSignatures.log": "86a2965bcef588e6d367eb26f72bc46634bff28b172d5c204ec6c7256f533967",
     "GenerativeViabilityEnvAudit.lean": "2541280818ecab48d0afa7fb1262f0149ad987560a9fc554f6fecb014bf77cd2",
-    "GenerativeViabilityEnvAudit.log": "0fe02f536b7c5d7f99c31002226a31b45e3377e182b59ff73bd8282cc4c35640",
+    "GenerativeViabilityEnvAudit.log": "03df6673c13bfcca29b27102085ecd7fbaa160bc5a35a0e7dd0ede15bd07086c",
     "check_generative_viability.py": "0628916e27b3fed3939560cf9c075cd76fb56eb6b4fcb7e2bd59ebe4952fd181",
-    "tampers.log": "bfd8ed0b01ca8c51b2f037b0e1e6f6f246498b9ae6519aa01fe3e3ead6a9ac26",
+    "tampers.log": "b905504647eb350b469c4262f4c2b089f75ad287f2be93527e25e900db891535",
     "version.log": "6b38d6160c0223bc189f88caad3d56588b06ca7af2b81d19cb4dbcef5024f387"
   }
 }

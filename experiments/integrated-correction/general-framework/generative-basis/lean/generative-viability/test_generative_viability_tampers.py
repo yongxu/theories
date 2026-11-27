@@ -628,6 +628,27 @@ class TestCognitiveFlowAndBridges(unittest.TestCase):
         res = self._compile_mutated_cog(self.cog_source.replace(old, new, 1))
         self.assertNotEqual(res.returncode, 0, "Dropping K-step crossing must fail autonomous post-withdrawal freedom")
 
+    def test_tamper_drop_tripwire_balance_from_skill_compilation_fails(self) -> None:
+        old = "(hTripwireBal : compiledUpkeep + tripwireUpkeep ≤ renewal)"
+        new = "(_hTripwireBal : True)"
+        self.assertEqual(self.cog_source.count(old), 1)
+        res = self._compile_mutated_cog(self.cog_source.replace(old, new, 1))
+        self.assertNotEqual(res.returncode, 0, "Dropping tripwire balance must fail arbitrary-horizon shift survival")
+
+    def test_tamper_drop_peer_uncaptured_from_mutual_coregulation_fails(self) -> None:
+        old = "(hB1Free : κc * xB1.carrier < κo * xB1.other)"
+        new = "(_hB1Free : True)"
+        self.assertEqual(self.cog_source.count(old), 1)
+        res = self._compile_mutated_cog(self.cog_source.replace(old, new, 1))
+        self.assertNotEqual(res.returncode, 0, "Dropping peer uncaptured margin must fail mutual bootstrap unlock")
+
+    def test_tamper_drop_traj_divergence_from_multi_step_synthesis_fails(self) -> None:
+        old = "(hTrajDiv : trajectorySignature P O₀ word x₁ ≠ trajectorySignature P O₀ word x₂)"
+        new = "(_hTrajDiv : True)"
+        self.assertEqual(self.cog_source.count(old), 1)
+        res = self._compile_mutated_cog(self.cog_source.replace(old, new, 1))
+        self.assertNotEqual(res.returncode, 0, "Dropping k-step trajectory divergence must fail multi-step synthesis")
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -41,12 +41,19 @@ introspection & subalgebra widening (`GenerativeViability.DynamicSubalgebraBound
      separating calibrated holding from both **hyper-vigilant exhaustion** (`fpr` above `(resR - resCrit) / (T_pre * dHoldR)`,
      explaining the `CF2` `fpr = 9/20 > 1/6` boundary wall at `resR = 8`) and **missed-turn groove crash** (`fnr` excess).
 
-4. **`material_cognitive_metacognitive_periodic_table`:**
+4. **`l2_plasticity_learning_rate_viability_sandwich` (`L2` Online Plasticity Step-Size Window):**
+   - Exact quadratic curvature (`0 < L`) gradient-step + metabolic-reserve law separating frozen/tiny
+     learning rates (`η = 0`, zero error drop → reserve starvation), oversized learning rates
+     (`2 < η * L`, strict error amplification `(1 - η * L)^2 > 1` → weight thrashing & reserve crash,
+     explaining `CF5`'s `lr = 14.0` wall), and interior calibrated learning rates (`0 < η * L < 2`,
+     strict error contraction `(1 - η * L)^2 < 1` inside the reserve cone).
+
+5. **`material_cognitive_metacognitive_periodic_table`:**
    - Single machine-checked synthesis across `L1` (inner ecology, flow steering, precision-calibrated
-     inhibitory hold, interoceptive triage, endogenous/relational concept synthesis, and revocable
-     dyadic co-regulation), `L2` (FEP + Dobrushin `1/8` wall + stochastic `(fpr, fnr)` hold calibration),
-     `L3` (commuting reduction vs. non-commuting introspection disturbance vs. commuting widening),
-     and the universal evaluative firewall (`not_entails`).
+     inhibitory hold, interoceptive triage, `k`-step & XOR concept synthesis, `観 → 習` compilation,
+     and guardian-free mutual co-regulation), `L2` (FEP + Dobrushin `1/8` wall + `(fpr, fnr)` hold
+     calibration + plasticity step-size sandwich), `L3` (commuting reduction vs. non-commuting
+     introspection disturbance vs. commuting widening), and the universal evaluative firewall.
 -/
 
 namespace GenerativeViability
@@ -153,6 +160,43 @@ theorem l2_stochastic_hold_precision_calibration_iff
     linarith [hId, hZero, hExc]
   · refine ⟨by norm_num, by norm_num, by norm_num⟩
 
+theorem l2_plasticity_learning_rate_viability_sandwich
+    (L w_star w₀ η floorR plastOverhead resR : ℝ)
+    (hL : 0 < L) (hNe : w₀ ≠ w_star) :
+    let err (w : ℝ) : ℝ := (L / 2) * (w - w_star) ^ 2
+    let gradStep (lr w : ℝ) : ℝ := w - lr * (L * (w - w_star))
+    (err (gradStep η w₀) = (1 - η * L) ^ 2 * err w₀) ∧
+    (err (gradStep 0 w₀) = err w₀ ∧
+      (resR < floorR + plastOverhead + err w₀ →
+        resR < floorR + plastOverhead + err (gradStep 0 w₀))) ∧
+    (2 < η * L →
+      err w₀ < err (gradStep η w₀) ∧
+      (resR ≤ floorR + plastOverhead + err w₀ →
+        resR < floorR + plastOverhead + err (gradStep η w₀))) ∧
+    (0 < η * L → η * L < 2 →
+      err (gradStep η w₀) < err w₀) ∧
+    ((3 : ℝ) < 1 + 1 + ((2 : ℝ) / 2) * ((2 - 0 * (2 * 2)) - 0) ^ 2 ∧
+     1 + 1 + ((2 : ℝ) / 2) * ((2 - (1 / 2 : ℝ) * (2 * 2)) - 0) ^ 2 ≤ (3 : ℝ) ∧
+     (3 : ℝ) < 1 + 1 + ((2 : ℝ) / 2) * ((2 - (3 / 2 : ℝ) * (2 * 2)) - 0) ^ 2) := by
+  intro err gradStep
+  have hDiffPos : 0 < (w₀ - w_star) ^ 2 := sq_pos_of_ne_zero (sub_ne_zero.mpr hNe)
+  have hErrPos : 0 < err w₀ := by
+    dsimp only [err]
+    nlinarith [hL, hDiffPos]
+  have hStepId : err (gradStep η w₀) = (1 - η * L) ^ 2 * err w₀ := by
+    dsimp only [err, gradStep]
+    ring
+  have hZeroId : err (gradStep 0 w₀) = err w₀ := by
+    dsimp only [err, gradStep]
+    ring
+  refine ⟨hStepId, ⟨hZeroId, fun hStarve => by linarith [hZeroId, hStarve]⟩,
+    fun hOvershoot => ?_, fun hPos hUnder2 => ?_, ⟨by norm_num, by norm_num, by norm_num⟩⟩
+  · have hSqGt1 : 1 < (1 - η * L) ^ 2 := by nlinarith [hOvershoot]
+    have hAmp : err w₀ < err (gradStep η w₀) := by nlinarith [hStepId, hSqGt1, hErrPos]
+    exact ⟨hAmp, fun hCap => by linarith [hAmp, hCap]⟩
+  · have hSqLt1 : (1 - η * L) ^ 2 < 1 := by nlinarith [hPos, hUnder2]
+    nlinarith [hStepId, hSqLt1, hErrPos]
+
 theorem material_cognitive_metacognitive_periodic_table
     (A_probe : StarSubalgebra ℂ (Matrix (Fin 2) (Fin 2) ℂ)) :
     (innerMetabolicOrbit 5 3 (totalMetabolicDraw [⟨2, 1, 4, 2⟩, ⟨2, 1, 4, 2⟩]) 4 < 2 ∧
@@ -160,7 +204,9 @@ theorem material_cognitive_metacognitive_periodic_table
         ReadingSchedule.Within s f3_1 3 ∧ ReadingSchedule.Within s f3_2 7)) ∧
       (∀ a : Nat, ¬ ReadingSchedule.Within
         (habitFocus 1 2 Nat.two_pos ChoiceCountCapture.Witness.counts (fun _ => true)) false a) ∧
-      (∀ u : Nat, coregFocus 1 2 Nat.two_pos deepLockedCounts 2 (fun _ => true) (2 + u) = false)) ∧
+      (∀ u : Nat, coregFocus 1 2 Nat.two_pos deepLockedCounts 2 (fun _ => true) (2 + u) = false) ∧
+      (∀ u : Nat, peerCoregFocus 1 2 Nat.two_pos deepLockedCounts ChoiceCountCapture.Witness.even
+        2 (fun _ => true) (2 + u) = false)) ∧
     ((epiphenomenalNarrativeOrbit witnessFlowParams 7 8).res < witnessFlowParams.floor ∧
       GenuineCognitiveFlowLaw witnessFlowParams 7 ∧
       Viability.Kernel (flowProcess (inhibitoryHoldStep witnessFlowParams))
@@ -179,6 +225,12 @@ theorem material_cognitive_metacognitive_periodic_table
         (initClosedState oConstXor (false, false) 5)
         (closedLoopStep xorPlant xsXor actsXor ifaceZeroXor [pXorJoint] false
           (initClosedState oConstXor (false, false) 5)) ∧
+      OpenedCorrection.OpensAlong
+        (closedLoopProcess delayedTrapPlant xs3 acts2 delayedIfaceZero [pDelayed2] false)
+        delayedReading delayedAcceptable delayedExecutable
+        (initClosedState delayedO₀ f3_1 4)
+        (closedLoopStep delayedTrapPlant xs3 acts2 delayedIfaceZero [pDelayed2] false
+          (initClosedState delayedO₀ f3_1 4)) ∧
       (∀ M : FinKernel (Fin 2) (Fin 2), ∀ α : ℝ, 0 ≤ α →
         ∃ u : Fin 3, (1 / 8 : ℝ) ≤ rowDefect coarseProj32 refinedMicroKernel M u) ∧
       ExtLt
@@ -199,6 +251,13 @@ theorem material_cognitive_metacognitive_periodic_table
   have hCoreg := (dyadic_coregulation_scaffolds_and_withdraws_cleanly
     Nat.two_pos (x := deepLockedCounts) 2 (fun _ => true) (show 1 * 5 < 2 * 3 by decide)
     c3Pool (by decide) (by decide)).2.2.2.2.2.2.2
+  have hMutual := fun u => ((guardian_free_mutual_coregulation_echo_vs_bootstrap
+    Nat.two_pos (xA1 := deepLockedCounts) (xA2 := ChoiceCountCapture.Witness.even)
+    (xB1 := ChoiceCountCapture.Witness.even) (xB2 := deepLockedCounts)
+    (show 2 * 1 ≤ 1 * 5 by decide) (show 1 * 1 < 2 * 1 by decide)
+    (show 1 * 1 < 2 * 1 by decide) (show 2 * 1 ≤ 1 * 5 by decide)
+    2 (fun _ => true) (fun _ => true)
+    (show 1 * 5 < 2 * 3 by decide) (show 1 * 5 < 2 * 3 by decide)).2.2 u).1
   have hEpi := (epiphenomenal_narrative_trajectory_equivalence_and_crash witnessFlowParams 7).2
     (by decide) (by decide)
   have hCalHold := (calibrated_hold_cap_and_two_tick_confirm_rescue witnessFlowParams 1 8
@@ -207,6 +266,9 @@ theorem material_cognitive_metacognitive_periodic_table
     cogTensionPlant cogXs cogO₀ false 1 (.head _) (.tail _ (.head _)) rfl
     (.inr (by decide))).2.2.2
   have hOpenXor := interaction_synthesis_escapes_xor_stall_and_opens_correction.2.2.2.2.2
+  have hOpenDelayed := (multi_step_trajectory_synthesis_resolves_delayed_trap
+    delayedTrapPlant xs3 delayedO₀ [false, false] 1 (.head _) (.tail _ (.head _)) rfl
+    (by decide)).2.2.2.2.2.2
   have hWall : ∀ (M : FinKernel (Fin 2) (Fin 2)) (α : ℝ), 0 ≤ α →
       ∃ u : Fin 3, (1 / 8 : ℝ) ≤ rowDefect coarseProj32 refinedMicroKernel M u :=
     fun M α hα =>
@@ -216,8 +278,8 @@ theorem material_cognitive_metacognitive_periodic_table
     A_probe (fun b => b) [plusState] (fun _ _ => 0) [plusState] (.head _) 1 (by decide)).1.2.2
   have hFw := (cognitiveFlow_evaluative_firewall () () (fun _ _ => False)
     ⟨(), (), fun h => h⟩ 0 1 1).2.1
-  exact ⟨⟨hOver.2.2.2.2, hPin, hHab, hCoreg⟩,
+  exact ⟨⟨hOver.2.2.2.2, hPin, hHab, hCoreg, hMutual⟩,
     ⟨hEpi.2.1, genuineCognitiveFlowLaw_inhabited, hCalHold⟩,
-    ⟨hOpenSynth, hOpenXor, hWall, hL3⟩, hFw⟩
+    ⟨hOpenSynth, hOpenXor, hOpenDelayed, hWall, hL3⟩, hFw⟩
 
 end GenerativeViability

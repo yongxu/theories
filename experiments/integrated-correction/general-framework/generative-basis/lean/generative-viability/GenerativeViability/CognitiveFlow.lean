@@ -78,6 +78,22 @@ and cognition about cognition (meta-cognition):
      `dyadic_coregulation_scaffolds_and_withdraws_cleanly` proves solo lock and premature-withdrawal
      relapse vs. `K`-step external scaffolding followed by complete withdrawal into autonomous
      healthy selection, guarded against parasitic drain by `strictNonDrainGate`.
+
+5. **Wave 3 — Closing the Full Cycle (`観 → 習`, Guardian-Free Mutual Unlock & `k`-Step Synthesis):**
+   - **Downward Skill Compilation vs. Ossification (`観 → 習 → 止`):**
+     `skill_compilation_amortizes_deliberation_and_tripwire_prevents_ossification` proves that
+     uncompiled conscious deliberation drains reserve when `renewal < delibUpkeep`, ossified
+     fast compilation crashes upon regime shift (`renewal < compiledUpkeep + mismatchDraw`), and
+     tripwire-guarded compilation sustains stationary viability across arbitrary horizons `T` and
+     re-enters `止` (`inhibitoryHoldStep`) across the shift.
+   - **Guardian-Free Mutual Co-Regulation:**
+     `guardian_free_mutual_coregulation_echo_vs_bootstrap` proves without any external uncaptured
+     teacher that aligned peer blind spots lock forever (`peerCanUnlock = false` for all `K`),
+     whereas complementary uncaptured margins bootstrap both peers into autonomous freedom.
+   - **Multi-Step `k`-Horizon Trajectory Synthesis (Delayed Traps):**
+     `multi_step_trajectory_synthesis_resolves_delayed_trap` defines `trajectorySignature` and
+     `synthesizeTrajectoryProbe`, proving 1-step residual blindness on `delayedTrapPlant` vs.
+     2-step trajectory separation, `OpensAlong`, and lookahead-depth reserve bounds.
 -/
 
 namespace GenerativeViability
@@ -1565,5 +1581,304 @@ theorem dyadic_coregulation_scaffolds_and_withdraws_cleanly
     fun T => ⟨0, Nat.zero_lt_one, (hPost (T + 0)).2⟩,
     ⟨fun hDr R => (hGate.2.1 hDr R).1, hGate.2.2.1⟩,
     ⟨hW0, hW1, hW2⟩⟩
+
+/-! ## 8. Wave 3A — Downward Skill Compilation (`観 → 習`) vs. Ossification -/
+
+theorem skill_compilation_amortizes_deliberation_and_tripwire_prevents_ossification
+    (fpShift : FlowParams) (res₀ renewal delibUpkeep compiledUpkeep tripwireUpkeep
+      compileOutlay mismatchDraw : Nat)
+    (hFloor : 0 < fpShift.floor)
+    (hLag : 2 ≤ fpShift.lag)
+    (hHoldLt : fpShift.dHold < fpShift.dFast)
+    (hSafe : fpShift.dSafe ≤ fpShift.renewSafe)
+    (hDelibDrain : renewal < delibUpkeep)
+    (hTripwireBal : compiledUpkeep + tripwireUpkeep ≤ renewal)
+    (hShiftCrash : renewal < compiledUpkeep + mismatchDraw)
+    (hCompileHead :
+      fpShift.floor + (compileOutlay + (fpShift.dFast + ((fpShift.lag - 1) * fpShift.dHold + fpShift.dGate))) ≤ res₀) :
+    (∃ t : Nat,
+      t ≤ (res₀ - fpShift.floor) / (delibUpkeep - renewal) + 1 ∧
+      innerMetabolicOrbit res₀ renewal delibUpkeep t < fpShift.floor) ∧
+    (∀ T : Nat,
+      res₀ - compileOutlay ≤
+        innerMetabolicOrbit (res₀ - compileOutlay) renewal (compiledUpkeep + tripwireUpkeep) T ∧
+      fpShift.floor ≤
+        innerMetabolicOrbit (res₀ - compileOutlay) renewal (compiledUpkeep + tripwireUpkeep) T) ∧
+    (∃ t : Nat,
+      t ≤ ((res₀ - compileOutlay) - fpShift.floor) / ((compiledUpkeep + mismatchDraw) - renewal) + 1 ∧
+      innerMetabolicOrbit (res₀ - compileOutlay) renewal (compiledUpkeep + mismatchDraw) t < fpShift.floor) ∧
+    (∀ T : Nat,
+      let rAtShift :=
+        innerMetabolicOrbit (res₀ - compileOutlay) renewal (compiledUpkeep + tripwireUpkeep) T
+      Viability.Kernel (flowProcess (inhibitoryHoldStep fpShift))
+        (fun st => fpShift.floor ≤ st.res) (initFlowState fpShift rAtShift)) := by
+  let holdDraw := fpShift.dFast + ((fpShift.lag - 1) * fpShift.dHold + fpShift.dGate)
+  have hPostCompileHead : fpShift.floor + holdDraw ≤ res₀ - compileOutlay := by
+    have h1 : compileOutlay + (fpShift.floor + holdDraw) ≤ res₀ := by
+      change fpShift.floor + (compileOutlay + holdDraw) ≤ res₀ at hCompileHead
+      rw [← Nat.add_assoc fpShift.floor compileOutlay holdDraw,
+          Nat.add_comm fpShift.floor compileOutlay, Nat.add_assoc] at hCompileHead
+      exact hCompileHead
+    exact Naturals.le_sub_of_add_le (Nat.add_comm (fpShift.floor + holdDraw) _ ▸ h1)
+  have hFloorPost : fpShift.floor ≤ res₀ - compileOutlay :=
+    Nat.le_trans (Nat.le_add_right fpShift.floor holdDraw) hPostCompileHead
+  have hStationary := innerMetabolic_viable_of_within_renewal fpShift.floor (res₀ - compileOutlay)
+    renewal (compiledUpkeep + tripwireUpkeep) hFloorPost hTripwireBal
+  obtain ⟨tDelib, htDelibLe, htDelibLt⟩ :=
+    sharedPool_uncond_breaches ⟨fpShift.floor, res₀, renewal, delibUpkeep, 0, 0⟩ hFloor hDelibDrain
+  rw [← innerMetabolicOrbit_eq_sharedOrbitUncond fpShift.floor res₀ renewal delibUpkeep tDelib] at htDelibLt
+  obtain ⟨tOss, htOssLe, htOssLt⟩ :=
+    sharedPool_uncond_breaches
+      ⟨fpShift.floor, res₀ - compileOutlay, renewal, compiledUpkeep + mismatchDraw, 0, 0⟩
+      hFloor hShiftCrash
+  rw [← innerMetabolicOrbit_eq_sharedOrbitUncond fpShift.floor (res₀ - compileOutlay)
+      renewal (compiledUpkeep + mismatchDraw) tOss] at htOssLt
+  refine ⟨⟨tDelib, htDelibLe, htDelibLt⟩, hStationary.2, ⟨tOss, htOssLe, htOssLt⟩, fun T => ?_⟩
+  have hGe := Nat.le_trans hPostCompileHead (hStationary.2 T).1
+  exact ((inhibitory_hold_strictly_widens_steerable_headroom fpShift
+    (innerMetabolicOrbit (res₀ - compileOutlay) renewal (compiledUpkeep + tripwireUpkeep) T)
+    hFloor hLag hHoldLt hSafe).1.1).mpr hGe
+
+/-! ## 9. Wave 3B — Guardian-Free Mutual Co-Regulation (Echo Chamber vs. Bootstrap) -/
+
+def peerCanUnlock (κc κo : Nat) (pos : 0 < κo) (xPeer : RuleCapture.CarrierCounts) : Bool :=
+  !(Nat.ble (ChoiceCountCapture.weighted κc κo pos xPeer xPeer).other
+            (ChoiceCountCapture.weighted κc κo pos xPeer xPeer).carrier)
+
+def peerCoregTrajectory (κc κo : Nat) (pos : 0 < κo)
+    (xSelf xPeer : RuleCapture.CarrierCounts) (K : Nat) (reads : Nat → Bool) (t : Nat) :
+    RuleCapture.CarrierCounts × RuleCapture.CarrierCounts :=
+  if peerCanUnlock κc κo pos xPeer then
+    coregTrajectory κc κo pos xSelf K reads t
+  else
+    Pace.paced ChoiceCountCapture.choose (ChoiceCountCapture.weighted κc κo pos) reads
+      (xSelf, ChoiceCountCapture.weighted κc κo pos xSelf xSelf) t
+
+def peerCoregFocus (κc κo : Nat) (pos : 0 < κo)
+    (xSelf xPeer : RuleCapture.CarrierCounts) (K : Nat) (reads : Nat → Bool) (t : Nat) : Bool :=
+  Nat.ble (peerCoregTrajectory κc κo pos xSelf xPeer K reads t).2.other
+          (peerCoregTrajectory κc κo pos xSelf xPeer K reads t).2.carrier
+
+theorem guardian_free_mutual_coregulation_echo_vs_bootstrap
+    {κc κo : Nat} (pos : 0 < κo)
+    {xA1 xA2 xB1 xB2 : RuleCapture.CarrierCounts}
+    (hA1Lock : κo * xA1.other ≤ κc * xA1.carrier)
+    (hA2Free : κc * xA2.carrier < κo * xA2.other)
+    (hB1Free : κc * xB1.carrier < κo * xB1.other)
+    (hB2Lock : κo * xB2.other ≤ κc * xB2.carrier)
+    (K : Nat) (readsA readsB : Nat → Bool)
+    (hCrossA1 : κc * xA1.carrier < κo * (xA1.other + K))
+    (hCrossB2 : κc * xB2.carrier < κo * (xB2.other + K)) :
+    (∀ (y1 y2 : RuleCapture.CarrierCounts),
+      κo * y1.other ≤ κc * y1.carrier →
+      κo * y2.other ≤ κc * y2.carrier →
+      ∀ (K_any t : Nat),
+        peerCoregFocus κc κo pos y1 y2 K_any readsA t = true ∧
+        peerCoregFocus κc κo pos y2 y1 K_any readsB t = true) ∧
+    (∀ t : Nat,
+      habitFocus κc κo pos xA1 readsA t = true ∧
+      habitFocus κc κo pos xB2 readsB t = true) ∧
+    (∀ u : Nat,
+      peerCoregFocus κc κo pos xA1 xB1 K readsA (K + u) = false ∧
+      habitFocus κc κo pos xB1 readsB u = false ∧
+      habitFocus κc κo pos xA2 readsA u = false ∧
+      peerCoregFocus κc κo pos xB2 xA2 K readsB (K + u) = false) := by
+  have hEcho : ∀ (y1 y2 : RuleCapture.CarrierCounts),
+      κo * y1.other ≤ κc * y1.carrier →
+      κo * y2.other ≤ κc * y2.carrier →
+      ∀ (K_any t : Nat),
+        peerCoregFocus κc κo pos y1 y2 K_any readsA t = true ∧
+        peerCoregFocus κc κo pos y2 y1 K_any readsB t = true := by
+    intro y1 y2 hy1 hy2 K_any t
+    have hBle2 : Nat.ble (ChoiceCountCapture.weighted κc κo pos y2 y2).other
+        (ChoiceCountCapture.weighted κc κo pos y2 y2).carrier = true :=
+      (CoreHelpers.natBle_true_iff _ _).mpr hy2
+    have hNoUnlock2 : peerCanUnlock κc κo pos y2 = false := by
+      unfold peerCanUnlock
+      rw [hBle2]
+      rfl
+    have hBle1 : Nat.ble (ChoiceCountCapture.weighted κc κo pos y1 y1).other
+        (ChoiceCountCapture.weighted κc κo pos y1 y1).carrier = true :=
+      (CoreHelpers.natBle_true_iff _ _).mpr hy1
+    have hNoUnlock1 : peerCanUnlock κc κo pos y1 = false := by
+      unfold peerCanUnlock
+      rw [hBle1]
+      rfl
+    refine ⟨?_, ?_⟩
+    · unfold peerCoregFocus peerCoregTrajectory
+      rw [hNoUnlock2, if_neg (fun ht => Bool.noConfusion ht)]
+      exact (sensitized_habit_hijacks_attention_and_starves_rival pos hy1 readsA).1 t
+    · unfold peerCoregFocus peerCoregTrajectory
+      rw [hNoUnlock1, if_neg (fun ht => Bool.noConfusion ht)]
+      exact (sensitized_habit_hijacks_attention_and_starves_rival pos hy2 readsB).1 t
+  have hSolo : ∀ t : Nat,
+      habitFocus κc κo pos xA1 readsA t = true ∧
+      habitFocus κc κo pos xB2 readsB t = true :=
+    fun t => ⟨(sensitized_habit_hijacks_attention_and_starves_rival pos hA1Lock readsA).1 t,
+              (sensitized_habit_hijacks_attention_and_starves_rival pos hB2Lock readsB).1 t⟩
+  have hUnlockB1 : peerCanUnlock κc κo pos xB1 = true := by
+    unfold peerCanUnlock ChoiceCountCapture.weighted
+    dsimp only
+    rw [(CoreHelpers.natBle_false_iff _ _).mpr hB1Free]
+    rfl
+  have hUnlockA2 : peerCanUnlock κc κo pos xA2 = true := by
+    unfold peerCanUnlock ChoiceCountCapture.weighted
+    dsimp only
+    rw [(CoreHelpers.natBle_false_iff _ _).mpr hA2Free]
+    rfl
+  refine ⟨hEcho, hSolo, fun u => ?_⟩
+  have hA1Post : peerCoregFocus κc κo pos xA1 xB1 K readsA (K + u) = false := by
+    unfold peerCoregFocus peerCoregTrajectory
+    rw [hUnlockB1, if_pos rfl]
+    change coregFocus κc κo pos xA1 K readsA (K + u) = false
+    unfold coregFocus
+    rw [coregTrajectory_after_withdrawal]
+    exact (CoreHelpers.natBle_false_iff _ _).mpr
+      (ChoiceCountCapture.counted_locks_down (pos := pos) (x := scaffoldCounts xA1 K)
+        hCrossA1 readsA u).1
+  have hB2Post : peerCoregFocus κc κo pos xB2 xA2 K readsB (K + u) = false := by
+    unfold peerCoregFocus peerCoregTrajectory
+    rw [hUnlockA2, if_pos rfl]
+    change coregFocus κc κo pos xB2 K readsB (K + u) = false
+    unfold coregFocus
+    rw [coregTrajectory_after_withdrawal]
+    exact (CoreHelpers.natBle_false_iff _ _).mpr
+      (ChoiceCountCapture.counted_locks_down (pos := pos) (x := scaffoldCounts xB2 K)
+        hCrossB2 readsB u).1
+  exact ⟨hA1Post,
+    (desensitized_habit_releases_attention_to_rival pos hB1Free readsB).1 u,
+    (desensitized_habit_releases_attention_to_rival pos hA2Free readsA).1 u,
+    hB2Post⟩
+
+/-! ## 10. Wave 3C — Multi-Step `k`-Horizon Trajectory Synthesis (Delayed Traps) -/
+
+def trajectorySignature {X Act : Type} (P : Plant X Act) (O : Partition X) :
+    List Act → X → Nat
+  | [], x => O.obs x
+  | a :: as, x =>
+    pairCode (pairCode (O.obs x) (P.stepDraw x a))
+             (trajectorySignature P O as (P.next x a))
+
+def synthesizeTrajectoryProbe {X Act : Type} (P : Plant X Act) (O : Partition X)
+    (word : List Act) (perStepDraw : Nat) : Probe X :=
+  ⟨trajectorySignature P O word, word.length * perStepDraw⟩
+
+def delayedTrapPlant : Plant (Fin 3) Bool where
+  next x a :=
+    match x.val with
+    | 0 => f3_0
+    | 1 =>
+      match a with
+      | false => f3_2
+      | true => f3_1
+    | _ => f3_2
+  stepDraw x a :=
+    match x.val with
+    | 0 =>
+      match a with
+      | false => 0
+      | true => 1
+    | 1 =>
+      match a with
+      | false => 0
+      | true => 0
+    | _ =>
+      match a with
+      | false => 1
+      | true => 0
+  renewal _ _ := 2
+  infeasible _ _ := false
+  floor := 1
+
+def delayedO₀ : Partition (Fin 3) := ⟨fun _ => 0, 1⟩
+def delayedIfaceZero : Partition (Fin 3) → Nat := fun _ => 0
+def pDelayed1 : Probe (Fin 3) := synthesizeResidualProbe delayedTrapPlant delayedO₀ false 1
+def pDelayed2 : Probe (Fin 3) := synthesizeTrajectoryProbe delayedTrapPlant delayedO₀ [false, false] 1
+def oDelayedFine : Partition (Fin 3) := splitBy delayedO₀ pDelayed2
+
+def delayedReading (st : ClosedState (Fin 3)) (s : Fin 3) : Nat := st.O.obs s
+def delayedAcceptable (s : Fin 3) (a : Bool) : Prop :=
+  (match s.val with | 0 => false | _ => true) = a
+def delayedExecutable (st : ClosedState (Fin 3)) (_ : Bool) : Prop :=
+  delayedTrapPlant.floor ≤ st.res
+
+theorem multi_step_trajectory_synthesis_resolves_delayed_trap {X Act : Type}
+    (P : Plant X Act) (xs : List X) (O₀ : Partition X)
+    (word : List Act) (perStepDraw : Nat)
+    {x₁ x₂ : X} (hx₁ : x₁ ∈ xs) (hx₂ : x₂ ∈ xs)
+    (hSameObs : O₀.obs x₁ = O₀.obs x₂)
+    (hTrajDiv : trajectorySignature P O₀ word x₁ ≠ trajectorySignature P O₀ word x₂) :
+    CandidateSplitProposal O₀ (synthesizeTrajectoryProbe P O₀ word perStepDraw) x₁ x₂ ∧
+    classCount xs O₀ < classCount xs (splitBy O₀ (synthesizeTrajectoryProbe P O₀ word perStepDraw)) ∧
+    (pDelayed1.read f3_0 = pDelayed1.read f3_1 ∧
+     pDelayed2.read f3_0 ≠ pDelayed2.read f3_1 ∧
+     RefineAdmissible xs3 acts2 delayedTrapPlant.stepDebit delayedIfaceZero 1 delayedO₀ 4 pDelayed2 ∧
+     ¬ RefineAdmissible xs3 acts2 delayedTrapPlant.stepDebit delayedIfaceZero 1 delayedO₀ 2 pDelayed2 ∧
+     OpenedCorrection.OpensAlong
+       (closedLoopProcess delayedTrapPlant xs3 acts2 delayedIfaceZero [pDelayed2] false)
+       delayedReading delayedAcceptable delayedExecutable
+       (initClosedState delayedO₀ f3_1 4)
+       (closedLoopStep delayedTrapPlant xs3 acts2 delayedIfaceZero [pDelayed2] false
+         (initClosedState delayedO₀ f3_1 4))) := by
+  let p := synthesizeTrajectoryProbe P O₀ word perStepDraw
+  have hDiffO : (splitBy O₀ p).obs x₁ ≠ (splitBy O₀ p).obs x₂ :=
+    fun hEq => hTrajDiv (pairCode_inj hEq).2
+  have hCount := classCount_lt_of_refines_split (splitBy_refines xs O₀ p) hx₁ hx₂ hSameObs hDiffO
+  have hAdm4 : RefineAdmissible xs3 acts2 delayedTrapPlant.stepDebit delayedIfaceZero 1 delayedO₀ 4 pDelayed2 :=
+    (refineAdmissibleBool_true_iff _ _ _ _ _ _ _ _).mp (by decide)
+  have hNotAdm2 : ¬ RefineAdmissible xs3 acts2 delayedTrapPlant.stepDebit delayedIfaceZero 1 delayedO₀ 2 pDelayed2 := by
+    intro hAdm
+    have hT := (refineAdmissibleBool_true_iff _ _ _ _ _ _ _ _).mpr hAdm
+    exact absurd hT (by decide)
+  let st₀ := initClosedState delayedO₀ f3_1 4
+  let st₁ := closedLoopStep delayedTrapPlant xs3 acts2 delayedIfaceZero [pDelayed2] false st₀
+  have hUncorr : ¬ OpenedCorrection.Correctable delayedReading delayedAcceptable delayedExecutable st₀ := by
+    intro ⟨π, hFits⟩
+    have h0 : false = π 0 := (hFits f3_0).1
+    have h1 : true = π 0 := (hFits f3_1).1
+    exact Bool.noConfusion (h0.trans h1.symm)
+  have hSt1Eq : st₁.O = oDelayedFine ∧ st₁.res = 4 := by
+    have hObs0 : delayedO₀.obs f3_1 = 0 := rfl
+    have hSel : selectProbe xs3 acts2 delayedTrapPlant.stepDebit delayedIfaceZero
+        delayedTrapPlant.floor delayedO₀ [pDelayed2] [⟨0, 4, none⟩] = some (0, pDelayed2) := rfl
+    show (closedLoopStep delayedTrapPlant xs3 acts2 delayedIfaceZero [pDelayed2] false
+      (initClosedState delayedO₀ f3_1 4)).O = oDelayedFine ∧
+      (closedLoopStep delayedTrapPlant xs3 acts2 delayedIfaceZero [pDelayed2] false
+        (initClosedState delayedO₀ f3_1 4)).res = 4
+    unfold closedLoopStep initClosedState
+    rw [hObs0]
+    dsimp only [latestObsClass]
+    rw [hSel]
+    exact ⟨rfl, by decide⟩
+  have hCorr : OpenedCorrection.Correctable delayedReading delayedAcceptable delayedExecutable st₁ := by
+    refine ⟨fun o => !(Nat.beq o 0), fun s => ?_⟩
+    unfold delayedReading delayedAcceptable delayedExecutable
+    rw [hSt1Eq.1, hSt1Eq.2]
+    rcases s with ⟨v, hv⟩
+    cases v with
+    | zero =>
+      change (match f3_0.val with | 0 => false | _ => true) = !(Nat.beq (oDelayedFine.obs f3_0) 0) ∧
+        delayedTrapPlant.floor ≤ 4
+      exact ⟨by decide, by decide⟩
+    | succ v1 =>
+      cases v1 with
+      | zero =>
+        change (match f3_1.val with | 0 => false | _ => true) = !(Nat.beq (oDelayedFine.obs f3_1) 0) ∧
+          delayedTrapPlant.floor ≤ 4
+        exact ⟨by decide, by decide⟩
+      | succ v2 =>
+        cases v2 with
+        | zero =>
+          change (match f3_2.val with | 0 => false | _ => true) = !(Nat.beq (oDelayedFine.obs f3_2) 0) ∧
+            delayedTrapPlant.floor ≤ 4
+          exact ⟨by decide, by decide⟩
+        | succ v3 =>
+          exact absurd hv (Nat.not_lt_of_le (Nat.succ_le_succ (Nat.succ_le_succ (Nat.succ_le_succ (Nat.zero_le v3)))))
+  have hTrace : Generative.Trace
+      (closedLoopProcess delayedTrapPlant xs3 acts2 delayedIfaceZero [pDelayed2] false)
+      st₀ [()] st₁ :=
+    .cons ⟨trivial, rfl⟩ (.nil st₁)
+  exact ⟨⟨hSameObs, hTrajDiv⟩, hCount,
+    ⟨rfl, by decide, hAdm4, hNotAdm2, ⟨[()], hTrace⟩, hUncorr, hCorr⟩⟩
 
 end GenerativeViability

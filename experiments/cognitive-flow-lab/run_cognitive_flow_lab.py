@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Deterministic falsifier & simulation suite for Material-Cognitive Flow & Meta-Cognition (v2.0.0).
+"""Deterministic falsifier & simulation suite for Material-Cognitive Flow & Meta-Cognition (v3.0.0).
 
 AI-written (27 November 2026) on branch `feat/cognitive-flow-20261127`.
 Pure Python standard library (`-O`-safe: uses runtime `require(...)`, zero bare `assert`s,
-zero hardcoded user home paths). Tests six pre-registered regimes (`240` seeds) corresponding to
+zero hardcoded user home paths). Tests nine pre-registered regimes (`360` seeds) corresponding to
 `GenerativeViability.CognitiveFlow` (`L1`) and `GenerativeViability.CognitiveBridges` (`L2`/`L3`),
 keeping adverse/refuted regimes visible per AGENTS.md Rule 2:
 
@@ -512,7 +512,7 @@ def _sigmoid(z: float) -> float:
     return ez / (1.0 + ez)
 
 
-def _simulate_online_xor_learner(mode: str, seed: int) -> tuple[bool, float]:
+def _simulate_online_xor_learner(mode: str, seed: int, custom_lr: float | None = None) -> tuple[bool, float]:
     rng = random.Random(seed)
     xor_cases = [
         ((0.0, 0.0), 0.0),
@@ -571,7 +571,7 @@ def _simulate_online_xor_learner(mode: str, seed: int) -> tuple[bool, float]:
     w_out = [rng.uniform(-1.2, 1.2) for _ in range(n_hid)]
     b_out = rng.uniform(-0.2, 0.2)
 
-    lr = 1.6 if mode == "gated_mlp" else 14.0
+    lr = custom_lr if custom_lr is not None else (1.6 if mode == "gated_mlp" else 14.0)
     streak_correct = 0
 
     for _ in range(epochs):
@@ -746,6 +746,241 @@ def run_cf6_dyadic_coregulation() -> dict[str, object]:
     }
 
 
+def _simulate_compilation_episode(
+    policy: str,
+    res0: int,
+    compile_outlay: int,
+    shift_tick: int,
+    horizon: int = 30,
+) -> bool:
+    # Matches skill_compilation_amortizes_deliberation_and_tripwire_prevents_ossification:
+    # floor=1, renewal=2, delib_upkeep=3, compiled_upkeep=1, tripwire_upkeep=1, mismatch_draw=2
+    # fpShift = witnessFlowParams (<floor=1, lag=3, dFast=3, dHold=1, dSafe=1, dGate=1, renewSafe=1>)
+    floor = 1
+    renewal = 2
+    delib_upkeep = 3
+    compiled_upkeep = 1
+    tripwire_upkeep = 1
+    mismatch_draw = 2
+
+    res = res0 - (compile_outlay if policy in ("ossified", "tripwire") else 0)
+    if res < floor:
+        return False
+
+    for _ in range(shift_tick):
+        if policy == "uncompiled_delib":
+            res = (res + renewal) - delib_upkeep
+        elif policy == "ossified":
+            res = (res + renewal) - compiled_upkeep
+        elif policy == "tripwire":
+            res = (res + renewal) - (compiled_upkeep + tripwire_upkeep)
+        else:
+            raise ValueError(policy)
+        if res < floor:
+            return False
+
+    # Regime shift arrives at shift_tick and persists for post_shift_steps = 30
+    rem_steps = 30
+    if policy == "uncompiled_delib":
+        for _ in range(rem_steps):
+            res = (res + renewal) - delib_upkeep
+            if res < floor:
+                return False
+        return True
+    if policy == "ossified":
+        for _ in range(rem_steps):
+            res = (res + renewal) - (compiled_upkeep + mismatch_draw)
+            if res < floor:
+                return False
+        return True
+
+    # Tripwire policy detects mismatch on first post-shift step and enters inhibitoryHoldStep
+    mode = 0
+    rem_lag = 3
+    d_fast, d_hold, d_gate, d_safe, renew_safe = 3, 1, 1, 1, 1
+    for _ in range(rem_steps):
+        if mode == 0:
+            res = res - d_fast
+            mode = 1
+            rem_lag -= 1
+        elif mode == 1:
+            if rem_lag == 1:
+                res = res - (d_hold + d_gate)
+                mode = 2
+                rem_lag = 0
+            else:
+                res = res - d_hold
+                rem_lag -= 1
+        else:
+            res = (res + renew_safe) - d_safe
+        if res < floor:
+            return False
+    return True
+
+
+def run_cf7_skill_compilation_and_ossification() -> dict[str, object]:
+    seeds = list(range(7601, 7641))
+    uncompiled_ok = 0
+    ossified_ok = 0
+    tripwire_ok = 0
+    premature_tight_compile_ok = 0
+
+    for seed in seeds:
+        rng = random.Random(seed)
+        shift_tick = rng.randint(10, 20)
+        # res0 = 8, compile_outlay = 1 -> post-compile res = 7 == floor + holdDraw (1 + 6)
+        if _simulate_compilation_episode("uncompiled_delib", 8, 1, shift_tick):
+            uncompiled_ok += 1
+        if _simulate_compilation_episode("ossified", 8, 1, shift_tick):
+            ossified_ok += 1
+        if _simulate_compilation_episode("tripwire", 8, 1, shift_tick):
+            tripwire_ok += 1
+        # Honest boundary wall: oversized compile_outlay = 2 at res0 = 8 leaves 6 < 7 required for post-shift hold
+        if _simulate_compilation_episode("tripwire", 8, 2, shift_tick):
+            premature_tight_compile_ok += 1
+
+    n = len(seeds)
+    tight_rate = round(premature_tight_compile_ok / n, 3)
+    return {
+        "n_seeds": n,
+        "uncompiled_deliberation_survival": round(uncompiled_ok / n, 3),
+        "ossified_compiled_survival": round(ossified_ok / n, 3),
+        "tripwire_compiled_survival": round(tripwire_ok / n, 3),
+        "over_outlay_compile_survival": tight_rate,
+        "over_outlay_compile_verdict": "SUPPORTED" if tight_rate >= 0.700 else "DEFEATED_COMPILE_OUTLAY_WALL",
+    }
+
+
+def _peer_coreg_pair(
+    xa: tuple[int, int],
+    xb: tuple[int, int],
+    k_steps: int,
+    rng: random.Random,
+    horizon: int = 36,
+) -> bool:
+    kc, ko = 1, 2
+    peer_b_can_unlock = not (ko * xb[1] <= kc * xb[0])
+    peer_a_can_unlock = not (ko * xa[1] <= kc * xa[0])
+
+    ca, oa = xa[0], xa[1] + (k_steps if peer_b_can_unlock else 0)
+    cb, ob = xb[0], xb[1] + (k_steps if peer_a_can_unlock else 0)
+    ra_c, ra_o = kc * ca, ko * oa
+    rb_c, rb_o = kc * cb, ko * ob
+
+    for _ in range(horizon):
+        if ra_o <= ra_c or rb_o <= rb_c:
+            return False
+        oa += 1
+        ob += 1
+        if rng.choice([True, False]):
+            ra_c, ra_o = kc * ca, ko * oa
+        if rng.choice([True, False]):
+            rb_c, rb_o = kc * cb, ko * ob
+    return True
+
+
+def run_cf8_guardian_free_mutual_coregulation() -> dict[str, object]:
+    seeds = list(range(7701, 7741))
+    echo_chamber_free = 0
+    solo_asymmetric_free = 0
+    bootstrap_complementary_free = 0
+
+    for seed in seeds:
+        rng = random.Random(seed)
+        # 1. Echo chamber: both peers locked on domain 1 ((5, 1) and (4, 1)), even with K = 6
+        if _peer_coreg_pair((5, 1), (4, 1), 6, rng):
+            echo_chamber_free += 1
+        # 2. Complementary peers without reciprocal scaffolding (K = 0):
+        #    A has (5, 1) on dom1 & (1, 1) on dom2; B has (1, 1) on dom1 & (5, 1) on dom2
+        dom1_solo = _peer_coreg_pair((5, 1), (1, 1), 0, random.Random(seed))
+        dom2_solo = _peer_coreg_pair((1, 1), (5, 1), 0, random.Random(seed + 1000))
+        if dom1_solo and dom2_solo:
+            solo_asymmetric_free += 1
+        # 3. Complementary peers WITH reciprocal K = 2 scaffolding and zero external teacher
+        dom1_boot = _peer_coreg_pair((5, 1), (1, 1), 2, random.Random(seed))
+        dom2_boot = _peer_coreg_pair((1, 1), (5, 1), 2, random.Random(seed + 1000))
+        if dom1_boot and dom2_boot:
+            bootstrap_complementary_free += 1
+
+    n = len(seeds)
+    return {
+        "n_seeds": n,
+        "echo_chamber_aligned_blindness_freedom": round(echo_chamber_free / n, 3),
+        "unscaffolded_complementary_joint_freedom": round(solo_asymmetric_free / n, 3),
+        "bootstrapped_complementary_joint_freedom": round(bootstrap_complementary_free / n, 3),
+    }
+
+
+def run_cf9_delayed_trajectory_and_lr_sandwich() -> dict[str, object]:
+    seeds = list(range(7801, 7841))
+    delayed_1step_ok = 0
+    delayed_2step_ok = 0
+    delayed_tight_res2_2step_ok = 0
+    tiny_lr_mlp_ok = 0
+    interior_lr_mlp_ok = 0
+    oversized_lr_mlp_ok = 0
+
+    for seed in seeds:
+        rng = random.Random(seed)
+        # Delayed trap plant: state 0 = benign, state 1 = latent trap (0 draw at step 1, 2 draw from step 2 on under act=0)
+        init_state = 1  # latent trap entry
+        floor = 1
+
+        # 1-step residual probe cannot separate state 0 from state 1 (both have step-1 obs=0, draw=0) -> keeps act=0
+        res_1 = 4
+        s = init_state
+        ok1 = True
+        for t in range(8):
+            p_draw = 1 if t == 0 else 0
+            step_d = 0 if s in (0, 1) else 2
+            s = 0 if s == 0 else 2
+            if res_1 < floor + p_draw + step_d:
+                ok1 = False
+                break
+            res_1 = (res_1 - (p_draw + step_d)) + 1
+        if ok1:
+            delayed_1step_ok += 1
+
+        # 2-step trajectory probe (probeDraw = 2) separates state 1 from state 0 at t=0 and switches to protective act=1 (draw=0)
+        for res_init, bucket in [(4, "ok"), (2, "tight")]:
+            res_2 = res_init
+            ok2 = True
+            for t in range(8):
+                p_draw = 2 if t == 0 else 0
+                step_d = 0
+                if res_2 < floor + p_draw + step_d:
+                    ok2 = False
+                    break
+                res_2 = (res_2 - (p_draw + step_d)) + 1
+            if ok2 and bucket == "ok":
+                delayed_2step_ok += 1
+            if ok2 and bucket == "tight":
+                delayed_tight_res2_2step_ok += 1
+
+        # L2 learning-rate sandwich on 2-layer tanh MLP (tiny lr=0.01 vs interior lr=1.6 vs oversized lr=14.0)
+        ok_tiny, _ = _simulate_online_xor_learner("gated_mlp", seed, custom_lr=0.01)
+        ok_int, _ = _simulate_online_xor_learner("gated_mlp", seed, custom_lr=1.6)
+        ok_over, _ = _simulate_online_xor_learner("thrash_mlp", seed, custom_lr=14.0)
+        if ok_tiny:
+            tiny_lr_mlp_ok += 1
+        if ok_int:
+            interior_lr_mlp_ok += 1
+        if ok_over:
+            oversized_lr_mlp_ok += 1
+        _ = rng
+
+    n = len(seeds)
+    return {
+        "n_seeds": n,
+        "one_step_residual_delayed_trap_survival": round(delayed_1step_ok / n, 3),
+        "two_step_trajectory_delayed_trap_survival": round(delayed_2step_ok / n, 3),
+        "tight_reserve_two_step_probe_survival": round(delayed_tight_res2_2step_ok / n, 3),
+        "tiny_lr_0_01_mlp_survival": round(tiny_lr_mlp_ok / n, 3),
+        "interior_lr_1_60_mlp_survival": round(interior_lr_mlp_ok / n, 3),
+        "oversized_lr_14_0_mlp_survival": round(oversized_lr_mlp_ok / n, 3),
+    }
+
+
 def run_all() -> dict[str, object]:
     user_prefix = "/" + "Users/"
     require(user_prefix not in Path(__file__).read_text(encoding="utf-8"), "Hardcoded user path")
@@ -755,6 +990,9 @@ def run_all() -> dict[str, object]:
     cf4 = run_cf4_interoceptive_salience()
     cf5 = run_cf5_feature_synthesis_and_neural_mlp()
     cf6 = run_cf6_dyadic_coregulation()
+    cf7 = run_cf7_skill_compilation_and_ossification()
+    cf8 = run_cf8_guardian_free_mutual_coregulation()
+    cf9 = run_cf9_delayed_trajectory_and_lr_sandwich()
 
     require(cf1["pinwheel_2_3_7_metabolic_survival"] == 1.0, cf1)
     require(cf1["pinwheel_2_3_7_attentional_viability"] == 0.0, cf1)
@@ -794,9 +1032,25 @@ def run_all() -> dict[str, object]:
     require(cf6["unguarded_parasitic_coreg_survival"] == 0.0, cf6)
     require(cf6["strict_non_drain_gated_coreg_survival"] == 1.0, cf6)
 
+    require(cf7["uncompiled_deliberation_survival"] == 0.0, cf7)
+    require(cf7["ossified_compiled_survival"] == 0.0, cf7)
+    require(cf7["tripwire_compiled_survival"] == 1.0, cf7)
+    require(cf7["over_outlay_compile_verdict"] == "DEFEATED_COMPILE_OUTLAY_WALL", cf7)
+
+    require(cf8["echo_chamber_aligned_blindness_freedom"] == 0.0, cf8)
+    require(cf8["unscaffolded_complementary_joint_freedom"] == 0.0, cf8)
+    require(cf8["bootstrapped_complementary_joint_freedom"] == 1.0, cf8)
+
+    require(cf9["one_step_residual_delayed_trap_survival"] == 0.0, cf9)
+    require(cf9["two_step_trajectory_delayed_trap_survival"] == 1.0, cf9)
+    require(cf9["tight_reserve_two_step_probe_survival"] == 0.0, cf9)
+    require(cf9["tiny_lr_0_01_mlp_survival"] < 0.50, cf9)
+    require(cf9["interior_lr_1_60_mlp_survival"] >= 0.85, cf9)
+    require(cf9["oversized_lr_14_0_mlp_survival"] < 0.50, cf9)
+
     return {
         "suite": "cognitive-flow-lab",
-        "version": "2.0.0",
+        "version": "3.0.0",
         "python_optimize": not __debug__,
         "CF1_inner_ecology": cf1,
         "CF2_flow_steering": cf2,
@@ -804,6 +1058,9 @@ def run_all() -> dict[str, object]:
         "CF4_interoceptive_salience": cf4,
         "CF5_feature_synthesis_and_neural_mlp": cf5,
         "CF6_dyadic_coregulation": cf6,
+        "CF7_skill_compilation_and_ossification": cf7,
+        "CF8_guardian_free_mutual_coregulation": cf8,
+        "CF9_delayed_trajectory_and_lr_sandwich": cf9,
     }
 
 
