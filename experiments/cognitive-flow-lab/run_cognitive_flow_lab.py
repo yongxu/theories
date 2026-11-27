@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Deterministic falsifier & simulation suite for Material-Cognitive Flow & Meta-Cognition (v3.0.0).
+"""Deterministic falsifier & prospective SQLite/AST suite for Material-Cognitive Flow & Meta-Cognition (v4.0.0).
 
-AI-written (27 November 2026) on branch `feat/cognitive-flow-20261127`.
+AI-written (27–28 November 2026) on branch `feat/cognitive-flow-20261127`.
 Pure Python standard library (`-O`-safe: uses runtime `require(...)`, zero bare `assert`s,
-zero hardcoded user home paths). Tests nine pre-registered regimes (`360` seeds) corresponding to
+zero hardcoded user home paths). Tests ten pre-registered regimes (`400` seeds) corresponding to
 `GenerativeViability.CognitiveFlow` (`L1`) and `GenerativeViability.CognitiveBridges` (`L2`/`L3`),
-keeping adverse/refuted regimes visible per AGENTS.md Rule 2:
+including real SQLite WAL + Python AST closed-loop controller episodes (`CF10`), while keeping
+adverse/refuted regimes visible per AGENTS.md Rule 2:
 
 - Regime CF1 (`seeds 7001..7040`): Inner Ecology of Thoughts
 - Regime CF2 (`seeds 7101..7140`): Autonomous Multi-Timescale Flow & Precision-Calibrated Hold (`止`)
@@ -33,6 +34,10 @@ import sys
 
 sys.dont_write_bytecode = True
 HERE = Path(__file__).resolve().parent
+if str(HERE) not in sys.path:
+    sys.path.insert(0, str(HERE))
+
+from prospective_runtime_controller import run_cf10_prospective_sqlite_ast_controller  # noqa: E402
 
 
 def require(cond: bool, msg: object) -> None:
@@ -993,6 +998,7 @@ def run_all() -> dict[str, object]:
     cf7 = run_cf7_skill_compilation_and_ossification()
     cf8 = run_cf8_guardian_free_mutual_coregulation()
     cf9 = run_cf9_delayed_trajectory_and_lr_sandwich()
+    cf10 = run_cf10_prospective_sqlite_ast_controller()
 
     require(cf1["pinwheel_2_3_7_metabolic_survival"] == 1.0, cf1)
     require(cf1["pinwheel_2_3_7_attentional_viability"] == 0.0, cf1)
@@ -1048,9 +1054,17 @@ def run_all() -> dict[str, object]:
     require(cf9["interior_lr_1_60_mlp_survival"] >= 0.85, cf9)
     require(cf9["oversized_lr_14_0_mlp_survival"] < 0.50, cf9)
 
+    require(cf10["unpaused_groove_survival"] == 0.0, cf10)
+    require(cf10["flat_majority_3verifier_survival"] == 0.0, cf10)
+    require(cf10["monoculture_twin_verifier_survival"] == 0.0, cf10)
+    require(cf10["complementary_cognitive_controller_survival"] >= 0.90, cf10)
+    require(cf10["complementary_controller_corrupt_commits"] == 0, cf10)
+    require(cf10["complementary_controller_mean_fast_hits"] >= 3.0, cf10)
+    require(cf10["excess_diameter_5hop_verdict"] == "DEFEATED_DIAMETER_LAG_WALL", cf10)
+
     return {
         "suite": "cognitive-flow-lab",
-        "version": "3.0.0",
+        "version": "4.0.0",
         "python_optimize": not __debug__,
         "CF1_inner_ecology": cf1,
         "CF2_flow_steering": cf2,
@@ -1061,6 +1075,7 @@ def run_all() -> dict[str, object]:
         "CF7_skill_compilation_and_ossification": cf7,
         "CF8_guardian_free_mutual_coregulation": cf8,
         "CF9_delayed_trajectory_and_lr_sandwich": cf9,
+        "CF10_prospective_sqlite_ast_controller": cf10,
     }
 
 

@@ -649,6 +649,13 @@ class TestCognitiveFlowAndBridges(unittest.TestCase):
         res = self._compile_mutated_cog(self.cog_source.replace(old, new, 1))
         self.assertNotEqual(res.returncode, 0, "Dropping k-step trajectory divergence must fail multi-step synthesis")
 
+    def test_tamper_drop_edge_from_network_wisdom_propagation_fails(self) -> None:
+        old = "(hEdge : u ∈ adj v)"
+        new = "(_hEdge : True)"
+        self.assertEqual(self.cog_source.count(old), 1)
+        res = self._compile_mutated_cog(self.cog_source.replace(old, new, 1))
+        self.assertNotEqual(res.returncode, 0, "Dropping graph trust edge must fail multi-hop network unlock")
+
 
 if __name__ == "__main__":
     unittest.main()

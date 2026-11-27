@@ -48,12 +48,20 @@ introspection & subalgebra widening (`GenerativeViability.DynamicSubalgebraBound
      explaining `CF5`'s `lr = 14.0` wall), and interior calibrated learning rates (`0 < η * L < 2`,
      strict error contraction `(1 - η * L)^2 < 1` inside the reserve cone).
 
-5. **`material_cognitive_metacognitive_periodic_table`:**
+5. **`l2_network_propagation_diameter_headroom_iff` (`L2` Multi-Hop Wisdom Propagation Deadline):**
+   - Exact real-valued equivalence `floorR + (diamR * hopLagR * netDrainR + switchDrawR) ≤ resR ↔ diamR * hopLagR * netDrainR ≤ resR - (floorR + switchDrawR)`,
+     proving strict hop-distance monotonicity (`diam1 < diam2 → diam1 * hopLagR * netDrainR < diam2 * hopLagR * netDrainR`)
+     and separating viable short-diameter peer networks (`diamR = 2`, `7 ≤ 8`) from over-deep
+     institutional relays (`diamR = 5`, `8 < 13`) that exhaust shared reserve before distributed
+     wisdom arrives.
+
+6. **`material_cognitive_metacognitive_periodic_table`:**
    - Single machine-checked synthesis across `L1` (inner ecology, flow steering, precision-calibrated
      inhibitory hold, interoceptive triage, `k`-step & XOR concept synthesis, `観 → 習` compilation,
-     and guardian-free mutual co-regulation), `L2` (FEP + Dobrushin `1/8` wall + `(fpr, fnr)` hold
-     calibration + plasticity step-size sandwich), `L3` (commuting reduction vs. non-commuting
-     introspection disturbance vs. commuting widening), and the universal evaluative firewall.
+     guardian-free mutual co-regulation, and `N`-agent network propagation vs. flat majority lock),
+     `L2` (FEP + Dobrushin `1/8` wall + `(fpr, fnr)` hold calibration + plasticity step-size sandwich
+     + network diameter deadline), `L3` (commuting reduction vs. non-commuting introspection
+     disturbance vs. commuting widening), and the universal evaluative firewall.
 -/
 
 namespace GenerativeViability
@@ -197,6 +205,28 @@ theorem l2_plasticity_learning_rate_viability_sandwich
   · have hSqLt1 : (1 - η * L) ^ 2 < 1 := by nlinarith [hPos, hUnder2]
     nlinarith [hStepId, hSqLt1, hErrPos]
 
+theorem l2_network_propagation_diameter_headroom_iff
+    (floorR resR diamR hopLagR netDrainR switchDrawR : ℝ) :
+    let propDraw : ℝ := diamR * hopLagR * netDrainR + switchDrawR
+    (floorR + propDraw ≤ resR ↔
+      diamR * hopLagR * netDrainR ≤ resR - (floorR + switchDrawR)) ∧
+    (∀ (d1 d2 : ℝ), d1 < d2 → 0 < hopLagR → 0 < netDrainR →
+      d1 * hopLagR * netDrainR < d2 * hopLagR * netDrainR) ∧
+    (resR - (floorR + switchDrawR) < diamR * hopLagR * netDrainR →
+      resR < floorR + propDraw) ∧
+    (1 + ((2 : ℝ) * 1 * 2 + 2) ≤ (8 : ℝ) ∧
+     (8 : ℝ) < 1 + ((5 : ℝ) * 1 * 2 + 2)) := by
+  intro propDraw
+  refine ⟨?_, fun d1 d2 hd hLag hDr => ?_, fun hBreach => ?_, ⟨by norm_num, by norm_num⟩⟩
+  · dsimp only [propDraw]
+    constructor <;> intro h <;> linarith
+  · have hProdPos : 0 < hopLagR * netDrainR := mul_pos hLag hDr
+    have hMul : d1 * (hopLagR * netDrainR) < d2 * (hopLagR * netDrainR) :=
+      mul_lt_mul_of_pos_right hd hProdPos
+    linarith
+  · dsimp only [propDraw]
+    linarith
+
 theorem material_cognitive_metacognitive_periodic_table
     (A_probe : StarSubalgebra ℂ (Matrix (Fin 2) (Fin 2) ℂ)) :
     (innerMetabolicOrbit 5 3 (totalMetabolicDraw [⟨2, 1, 4, 2⟩, ⟨2, 1, 4, 2⟩]) 4 < 2 ∧
@@ -206,7 +236,13 @@ theorem material_cognitive_metacognitive_periodic_table
         (habitFocus 1 2 Nat.two_pos ChoiceCountCapture.Witness.counts (fun _ => true)) false a) ∧
       (∀ u : Nat, coregFocus 1 2 Nat.two_pos deepLockedCounts 2 (fun _ => true) (2 + u) = false) ∧
       (∀ u : Nat, peerCoregFocus 1 2 Nat.two_pos deepLockedCounts ChoiceCountCapture.Witness.even
-        2 (fun _ => true) (2 + u) = false)) ∧
+        2 (fun _ => true) (2 + u) = false) ∧
+      (∀ t : Nat,
+        habitFocus 1 2 Nat.two_pos
+          (pooledSocietyCounts (specialistCounts3 0 0)
+            [specialistCounts3 0 1, specialistCounts3 0 2]) (fun _ => true) t = true ∧
+        networkNodeFocus 1 2 Nat.two_pos ringAdj3 (specialistCounts3 0)
+          2 2 2 (fun _ => true) (2 + t) = false)) ∧
     ((epiphenomenalNarrativeOrbit witnessFlowParams 7 8).res < witnessFlowParams.floor ∧
       GenuineCognitiveFlowLaw witnessFlowParams 7 ∧
       Viability.Kernel (flowProcess (inhibitoryHoldStep witnessFlowParams))
@@ -258,6 +294,12 @@ theorem material_cognitive_metacognitive_periodic_table
     (show 1 * 1 < 2 * 1 by decide) (show 2 * 1 ≤ 1 * 5 by decide)
     2 (fun _ => true) (fun _ => true)
     (show 1 * 5 < 2 * 3 by decide) (show 1 * 5 < 2 * 3 by decide)).2.2 u).1
+  have hNetBase := distributed_wisdom_majority_locks_while_scoped_network_propagates
+    (κc := 1) Nat.two_pos ringAdj3 (specialistCounts3 0) 0 0 1 2 (fun _ => true)
+    (.head _) (by decide) (by decide)
+  have hNet := fun (t : Nat) =>
+    And.intro (hNetBase.2.2.2.1 0 (.head _) t)
+      (hNetBase.2.2.2.2.2 0 (.head _) 2 (.tail _ (.tail _ (.head _))) t)
   have hEpi := (epiphenomenal_narrative_trajectory_equivalence_and_crash witnessFlowParams 7).2
     (by decide) (by decide)
   have hCalHold := (calibrated_hold_cap_and_two_tick_confirm_rescue witnessFlowParams 1 8
@@ -278,7 +320,7 @@ theorem material_cognitive_metacognitive_periodic_table
     A_probe (fun b => b) [plusState] (fun _ _ => 0) [plusState] (.head _) 1 (by decide)).1.2.2
   have hFw := (cognitiveFlow_evaluative_firewall () () (fun _ _ => False)
     ⟨(), (), fun h => h⟩ 0 1 1).2.1
-  exact ⟨⟨hOver.2.2.2.2, hPin, hHab, hCoreg, hMutual⟩,
+  exact ⟨⟨hOver.2.2.2.2, hPin, hHab, hCoreg, hMutual, hNet⟩,
     ⟨hEpi.2.1, genuineCognitiveFlowLaw_inhabited, hCalHold⟩,
     ⟨hOpenSynth, hOpenXor, hOpenDelayed, hWall, hL3⟩, hFw⟩
 

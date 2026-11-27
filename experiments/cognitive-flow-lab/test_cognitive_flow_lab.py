@@ -19,6 +19,7 @@ class TestCognitiveFlowLab(unittest.TestCase):
         user_prefix = "/" + "Users/"
         self.assertNotIn(user_prefix, Path(__file__).read_text(encoding="utf-8"))
         self.assertNotIn(user_prefix, (HERE / "run_cognitive_flow_lab.py").read_text(encoding="utf-8"))
+        self.assertNotIn(user_prefix, (HERE / "prospective_runtime_controller.py").read_text(encoding="utf-8"))
 
     def test_cf1_orthogonality_and_sensitization(self) -> None:
         cf1 = lab.run_cf1_inner_ecology()
@@ -94,6 +95,17 @@ class TestCognitiveFlowLab(unittest.TestCase):
         self.assertLess(cf9["tiny_lr_0_01_mlp_survival"], 0.50)
         self.assertGreaterEqual(cf9["interior_lr_1_60_mlp_survival"], 0.85)
         self.assertLess(cf9["oversized_lr_14_0_mlp_survival"], 0.50)
+
+    def test_cf10_prospective_sqlite_wal_and_ast_controller(self) -> None:
+        cf10 = lab.run_cf10_prospective_sqlite_ast_controller()
+        self.assertEqual(cf10["unpaused_groove_survival"], 0.0)
+        self.assertEqual(cf10["flat_majority_3verifier_survival"], 0.0)
+        self.assertEqual(cf10["monoculture_twin_verifier_survival"], 0.0)
+        self.assertGreaterEqual(cf10["complementary_cognitive_controller_survival"], 0.90)
+        self.assertEqual(cf10["complementary_controller_corrupt_commits"], 0)
+        self.assertGreaterEqual(cf10["complementary_controller_mean_fast_hits"], 3.0)
+        self.assertLess(cf10["excess_diameter_5hop_survival"], 0.30)
+        self.assertEqual(cf10["excess_diameter_5hop_verdict"], "DEFEATED_DIAMETER_LAG_WALL")
 
     def test_full_suite_deterministic_reproducibility(self) -> None:
         r1 = lab.run_all()

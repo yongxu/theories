@@ -1,6 +1,6 @@
 {
   "suite": "cognitive-flow-lab",
-  "version": "3.0.0",
+  "version": "4.0.0",
   "python_optimize": true,
   "CF1_inner_ecology": {
     "n_seeds": 40,
@@ -79,5 +79,17 @@
     "tiny_lr_0_01_mlp_survival": 0.075,
     "interior_lr_1_60_mlp_survival": 0.975,
     "oversized_lr_14_0_mlp_survival": 0.175
+  },
+  "CF10_prospective_sqlite_ast_controller": {
+    "n_seeds": 40,
+    "sqlite_version": "3.54.0",
+    "unpaused_groove_survival": 0.0,
+    "flat_majority_3verifier_survival": 0.0,
+    "monoculture_twin_verifier_survival": 0.0,
+    "complementary_cognitive_controller_survival": 1.0,
+    "complementary_controller_corrupt_commits": 0,
+    "complementary_controller_mean_fast_hits": 12.0,
+    "excess_diameter_5hop_survival": 0.0,
+    "excess_diameter_5hop_verdict": "DEFEATED_DIAMETER_LAG_WALL"
   }
 }

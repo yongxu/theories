@@ -1,12 +1,12 @@
-# Material–Cognitive Flow & Meta-Cognition Lab (`experiments/cognitive-flow-lab/`, v3.0.0)
+# Material–Cognitive Flow & Meta-Cognition Lab (`experiments/cognitive-flow-lab/`, v4.0.0)
 
-*AI-written pre-registered falsifier & simulation report (27 November 2026) on branch `feat/cognitive-flow-20261127`, paired with `GenerativeViability.CognitiveFlow` (`L1`, `0` axioms) and `GenerativeViability.CognitiveBridges` (`L2`/`L3`). Run deterministically via `python3 -B -O experiments/cognitive-flow-lab/run_cognitive_flow_lab.py` and `python3 -B -O -m unittest experiments/cognitive-flow-lab/test_cognitive_flow_lab.py -v` (`11/11` PASS across `360` seeds).*
+*AI-written pre-registered falsifier & prospective SQLite WAL / Python AST controller report (27–28 November 2026) on branch `feat/cognitive-flow-20261127`, paired with `GenerativeViability.CognitiveFlow` (`L1`, `0` axioms) and `GenerativeViability.CognitiveBridges` (`L2`/`L3`). Run deterministically via `python3 -B -O experiments/cognitive-flow-lab/run_cognitive_flow_lab.py` and `python3 -B -O -m unittest experiments/cognitive-flow-lab/test_cognitive_flow_lab.py -v` (`12/12` PASS across `400` seeds).*
 
 ---
 
 ## 1. Purpose & Rule 2 Falsifier Design
 
-Per [AGENTS.md](../../AGENTS.md) Rule 1 & Rule 2, Lean proves what follows **inside** stated hypotheses; whether an actual cognitive, neural, organizational, or AI agent trajectory meets those premises is an empirical recognition that can fail. Version `3.0.0` tests nine deterministic multi-seed regimes (`360` seeds across `CF1–CF9`, including an online gradient-trained 2-layer `tanh` MLP representation learner) covering the complete cycle `習 → 止 → 観 → 習` plus guardian-free mutual co-regulation, while **keeping defeated/adverse boundary walls visible**.
+Per [AGENTS.md](../../AGENTS.md) Rule 1 & Rule 2, Lean proves what follows **inside** stated hypotheses; whether an actual cognitive, neural, software, or institutional system meets those premises is an empirical recognition that can fail. Version `4.0.0` tests ten deterministic multi-seed regimes (`400` seeds across `CF1–CF10`, including an online gradient-trained 2-layer `tanh` MLP representation learner and `200` live SQLite `3.54.0` WAL + Python `ast` code-patch controller runs in [prospective_runtime_controller.py](prospective_runtime_controller.py)), covering the complete `習 → 止 → 観 → 習` cycle and `2`-peer to `N`-agent network co-regulation while **keeping five explicit failure walls visible**.
 
 ---
 
@@ -26,13 +26,16 @@ Per [AGENTS.md](../../AGENTS.md) Rule 1 & Rule 2, Lean proves what follows **ins
 4. **Downward Skill Compilation (`観 → 習`) vs. Ossification (`CF7`):**
    - Continuous uncompiled conscious deliberation drains reserve (`0.000`), ossified fast compilation without a residual tripwire crashes after regime shift (`0.000`), and **tripwire-guarded compilation** amortizes upkeep across arbitrary stationary horizons and re-enters `止` upon shift (**`1.000`**, `skill_compilation_amortizes_deliberation_and_tripwire_prevents_ossification`), while oversized compilation outlay hits `DEFEATED_COMPILE_OUTLAY_WALL` (`0.000`).
 
-5. **Asymmetric & Guardian-Free Mutual Co-Regulation (`CF6`, `CF8`):**
-   - Asymmetric `K = 2` co-regulation followed by complete withdrawal achieves **`1.000`** autonomous freedom vs. `0.000` solo or premature `K = 1` (`dyadic_coregulation_scaffolds_and_withdraws_cleanly`).
-   - **With zero external uncaptured guardian (`CF8`):** Aligned peer blind spots lock forever (`0.000` even at `K = 6`), whereas two partially captured peers with **complementary** uncaptured margins bootstrap **both** into **`1.000`** autonomous freedom across both domains (`guardian_free_mutual_coregulation_echo_vs_bootstrap`).
+5. **Asymmetric, Guardian-Free Mutual & `N`-Agent Network Co-Regulation on Live SQLite WAL + Python AST Pipelines (`CF6`, `CF8`, `CF10`):**
+   - Asymmetric `K = 2` co-regulation (`CF6`) and guardian-free complementary peer bootstrap (`CF8`) both achieve **`1.000`** autonomous post-withdrawal freedom vs. `0.000` solo, premature `K = 1`, or aligned echo chambers (`guardian_free_mutual_coregulation_echo_vs_bootstrap`).
+   - **Prospective SQLite `3.54.0` WAL + Python AST Controller (`CF10`, seeds `7901..7940`, `200` live DB episodes):**
+     - `unpaused_groove_pipeline` (`0.000`), `flat_majority_3verifier_pool` (`0.000`, where `2` shallow style checkers outvote the `1` domain specialist on subtle 2-step traps — matching `pooledSocietyCounts` in `distributed_wisdom_majority_locks_while_scoped_network_propagates`), and `monoculture_twin_verifiers` (`0.000`) all breach the SQLite WAL / ledger reserve floor.
+     - `cognitive_flow_complementary_controller` (combining real WAL-size `interoceptiveSalience` checkpointing, cap-calibrated `止`, 2-step `SAVEPOINT` `trajectorySignature` probing, tripwire-guarded compiled AST fast-paths averaging **`12.0`** zero-overhead hits/episode, and `2`-hop complementary co-regulation) achieves **`1.000`** survival (`40/40`) with **`0`** unguarded corrupt commits!
+     - **Diameter-Lag Boundary Wall (`DEFEATED_DIAMETER_LAG_WALL`):** Routing the exact same distributed wisdom across a `5`-hop serial relay (`excess_diameter_5hop_relay`) breaches the reserve floor before unlock arrives (`0.000 < 0.700`, matching `l2_network_propagation_diameter_headroom_iff`).
 
 ---
 
-## 3. Summary Table (`360` seeds: `7001..7840`)
+## 3. Summary Table (`400` seeds: `7001..7940`)
 
 | Regime | Metric / Condition | Rate (`40` seeds) | Lean Counterpart | Verdict |
 |---|---|---:|---|---|
@@ -46,3 +49,4 @@ Per [AGENTS.md](../../AGENTS.md) Rule 1 & Rule 2, Lean proves what follows **ins
 | **`CF7` `観 → 習` Compile** | Uncompiled (`0.000`) / ossified (`0.000`) / tripwire (`1.000`) / over-outlay (`0.000`) | `0.000` / `0.000` / `1.000` / `0.000` | `skill_compilation_amortizes_deliberation_and_tripwire_prevents_ossification` | **Supported / `OUTLAY_WALL`** |
 | **`CF8` Mutual Bootstrap** | Aligned echo chamber (`0.000`) vs. complementary peer bootstrap (`1.000`) | `0.000` vs. `1.000` | `guardian_free_mutual_coregulation_echo_vs_bootstrap` | **Guardian-Free Unlock** |
 | **`CF9` Delayed & LR** | 1-step (`0.000`) vs. 2-step (`1.000`); MLP LR `0.01` / `1.60` / `14.0` | `0.075` / `0.975` / `0.175` | `multi_step_trajectory_synthesis_resolves_delayed_trap` & `l2_plasticity_learning_rate_viability_sandwich` | **Exact Sandwich** |
+| **`CF10` Live SQLite/AST** | Groove / flat-majority / monoculture (`0.000`) vs. `2`-hop controller (`1.000`, `0` corrupt, `12.0` fast hits) vs. `5`-hop (`0.000`) | `0.000` → `1.000` / `0.000` | `distributed_wisdom_majority_locks_while_scoped_network_propagates` & `l2_network_propagation_diameter_headroom_iff` | **Supported / `DIAMETER_LAG_WALL`** |
