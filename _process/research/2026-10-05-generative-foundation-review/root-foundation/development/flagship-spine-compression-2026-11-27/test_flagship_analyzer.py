@@ -51,15 +51,15 @@ class TestFlagshipAnalyzer(unittest.TestCase):
     def test_import_graph_metrics_match_worktree(self) -> None:
         igm = self.spine_spec["import_graph_metrics"]
         self.assertEqual(igm["total_becoming_files"], 449)
-        self.assertEqual(igm["total_becoming_lines"], 375049)
-        self.assertEqual(igm["leaf_count"], 116)
-        self.assertEqual(igm["closure_MasterSpine"], 235)
+        self.assertEqual(igm["total_becoming_lines"], 375389)
+        self.assertEqual(igm["leaf_count"], 117)
+        self.assertEqual(igm["closure_MasterSpine"], 238)
         self.assertEqual(igm["closure_AlignmentSpine"], 205)
-        self.assertEqual(igm["closure_SeamLoop"], 249)
+        self.assertEqual(igm["closure_SeamLoop"], 223)
         self.assertEqual(igm["closure_union_Master_Align_Seam"], 249)
         self.assertEqual(igm["outside_spine_union_count"], 200)
         self.assertEqual(igm["bv_core_closure_count"], 452)
-        self.assertEqual(igm["bv_total_theorems"], 22636)
+        self.assertEqual(igm["bv_total_theorems"], 22642)
 
     def test_flagship_spine_modules_exist_and_pending_tags_explicit(self) -> None:
         modules = self.spine_spec["flagship_spine"]["modules"]
@@ -109,19 +109,19 @@ class TestFlagshipAnalyzer(unittest.TestCase):
 
         self.assertEqual(by_name["GenerativeViability"]["status"], "landed-on-main")
         self.assertEqual(by_name["GenerativeViability"]["periphery_manifest_number"], 21)
-        self.assertEqual(by_name["GenerativeViability"]["direct_theorems"], 182)
+        self.assertEqual(by_name["GenerativeViability"]["direct_theorems"], 202)
 
     def test_extended_ledger_accounts_for_all_remaining_modules(self) -> None:
         ext = self.spine_spec["extended_ledger"]
         summary = self.spine_spec["flagship_spine"]["summary"]
         self.assertEqual(summary["landed_core_modules"] + ext["remaining_becoming_count"], 449)
-        self.assertEqual(summary["landed_periphery_modules"] + ext["remaining_periphery_count"], 21)
+        self.assertEqual(summary["landed_periphery_modules"] + ext["remaining_periphery_count"], 22)
         self.assertEqual(sum(ext["group_counts"].values()), ext["remaining_becoming_count"])
 
     def test_leaf_and_k3_and_zero_of_five_exact_counts(self) -> None:
         audit = self.spine_spec["leaf_and_k3_audit"]
-        self.assertEqual(audit["leaf_count"], 116)
-        self.assertEqual(len(audit["leaves"]), 116)
+        self.assertEqual(audit["leaf_count"], 117)
+        self.assertEqual(len(audit["leaves"]), 117)
         comp = audit["completion_audit"]
         self.assertEqual(comp["central_shared_law_covered"], 87)
         self.assertEqual(comp["central_shared_law_total"], 126)
@@ -135,10 +135,10 @@ class TestFlagshipAnalyzer(unittest.TestCase):
 
     def test_hypothesis_counts_match_joins_and_premises_json(self) -> None:
         rs = self.hyp_clusters["record_summary"]
-        self.assertEqual(rs["total_record_json_files"], 618)
-        self.assertEqual(rs["live_records"], 610)
-        self.assertEqual(rs["live_hypotheses_count"], 1441)
-        self.assertEqual(rs["distinct_live_wordings"], 1361)
+        self.assertEqual(rs["total_record_json_files"], 619)
+        self.assertEqual(rs["live_records"], 611)
+        self.assertEqual(rs["live_hypotheses_count"], 1443)
+        self.assertEqual(rs["distinct_live_wordings"], 1363)
         self.assertEqual(len(self.hyp_clusters["top_25_templates"]), 25)
 
         premises_raw = json.loads(

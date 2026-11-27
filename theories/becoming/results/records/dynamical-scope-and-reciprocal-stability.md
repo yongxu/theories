@@ -71,6 +71,7 @@ Reading (AI-written): formalizes selective survival of wider scopes under mutual
 | receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261123T181227.411285Z/verification.json) | — |
 | review | [NOTE.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/lean-wave2-l1-l4-2026-11-24/NOTE.md) | — |
 | receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261123T234229.023849Z/verification.json) | — |
+| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T204313.731940Z/verification.json) | — |
 
 Aliases: `Becoming.ScopeDynamics.scopeLaw_cannot_entail_unrestricted`, `Becoming.ScopeDynamics.mutual_fate_selects_wide_scope`, `Becoming.ScopeDynamics.uncoordinated_myopic_invasion`, `Becoming.ScopeDynamics.reciprocal_coupling_stabilizes_scope`, `Becoming.ScopeDynamics.OpenCompositionBridge.reciprocal_open_compose_viable`, `Becoming.ScopeDynamics.OpenCompositionBridge.reciprocal_defector_replace_viable`, `Becoming.ScopeDynamics.OpenCompositionBridge.blindDefector_vs_reciprocal_open`
 

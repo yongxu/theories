@@ -3055,7 +3055,7 @@ Definitions and types:
 <a id="module-25b8be55fad8"></a>
 
 <details>
-<summary>ScopeDynamics.lean — 122 explicit declarations</summary>
+<summary>ScopeDynamics.lean — 118 explicit declarations</summary>
 
 [Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean) · [Theory](../../HUMAN-AUDIT-GUIDE.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/README.md) · Core receipt: core layer, bytes as checked
 
@@ -3087,48 +3087,44 @@ Imports: `Becoming.Significance`, `Becoming.Weightings`, `Becoming.GroupEnding`,
 | [Becoming.ScopeDynamics.poolWeb_admits_tool_self](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L406) | 406 |
 | [Becoming.ScopeDynamics.poolWeb_not_admits_tool_next](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L414) | 414 |
 | [Becoming.ScopeDynamics.poolWeb_transformsViably](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L421) | 421 |
-| [Becoming.ScopeDynamics.MutualFateWitness.narrowSub_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L453) | 453 |
-| [Becoming.ScopeDynamics.MutualFateWitness.narrowSub_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L454) | 454 |
-| [Becoming.ScopeDynamics.MutualFateWitness.narrowSub_two_plus](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L455) | 455 |
-| [Becoming.ScopeDynamics.MutualFateWitness.wideSub_const](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L462) | 462 |
-| [Becoming.ScopeDynamics.MutualFateWitness.linGen_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L558) | 558 |
-| [Becoming.ScopeDynamics.MutualFateWitness.lin_balances](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L560) | 560 |
-| [Becoming.ScopeDynamics.MutualFateWitness.lin_acting](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L574) | 574 |
-| [Becoming.ScopeDynamics.MutualFateWitness.lin_dependent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L588) | 588 |
-| [Becoming.ScopeDynamics.MutualFateWitness.linGen_two_plus](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L599) | 599 |
-| [Becoming.ScopeDynamics.MutualFateWitness.lin_descended](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L606) | 606 |
-| [Becoming.ScopeDynamics.MutualFateWitness.witness_holds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L716) | 716 |
-| [Becoming.ScopeDynamics.uncoordinated_myopic_invasion](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L797) | 797 |
-| [Becoming.ScopeDynamics.isolated_coop_would_persist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L865) | 865 |
-| [Becoming.ScopeDynamics.UncoordCommonsWitness.trajectory_step3](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L903) | 903 |
-| [Becoming.ScopeDynamics.UncoordCommonsWitness.trajectory_exact](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L910) | 910 |
-| [Becoming.ScopeDynamics.UncoordCommonsWitness.witness_holds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L920) | 920 |
-| [Becoming.ScopeDynamics.ReciprocalPoolSystem.gate_closed_from](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L1037) | 1037 |
-| [Becoming.ScopeDynamics.ReciprocalPoolSystem.gate_stays_closed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L1047) | 1047 |
-| [Becoming.ScopeDynamics.ReciprocalPoolSystem.pre_H_le_safe_or_step](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L1057) | 1057 |
-| [Becoming.ScopeDynamics.ReciprocalPoolSystem.substrate_safe_bounds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L1079) | 1079 |
-| [Becoming.ScopeDynamics.ReciprocalPoolSystem.substrate_safe](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L1145) | 1145 |
-| [Becoming.ScopeDynamics.ReciprocalPoolSystem.coopYield_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L1152) | 1152 |
-| [Becoming.ScopeDynamics.ReciprocalPoolSystem.defYield_closed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L1157) | 1157 |
-| [Becoming.ScopeDynamics.ReciprocalPoolSystem.cumDef_after](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L1163) | 1163 |
-| [Becoming.ScopeDynamics.ReciprocalPoolSystem.cumCoop_after](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L1171) | 1171 |
-| [Becoming.ScopeDynamics.reciprocal_coupling_stabilizes_scope](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L1183) | 1183 |
-| [Becoming.ScopeDynamics.reciprocalGate_of_assumeGuarantee](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L1288) | 1288 |
-| [Becoming.ScopeDynamics.ReciprocalStabilityWitness.witnessGateOpen_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L1409) | 1409 |
-| [Becoming.ScopeDynamics.ReciprocalStabilityWitness.witness_substrate_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L1420) | 1420 |
-| [Becoming.ScopeDynamics.ReciprocalStabilityWitness.witness_substrate_succ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L1421) | 1421 |
-| [Becoming.ScopeDynamics.ReciprocalStabilityWitness.witness_substrate_le_12](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L1430) | 1430 |
-| [Becoming.ScopeDynamics.ReciprocalStabilityWitness.witness_holds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L1485) | 1485 |
-| [Becoming.ScopeDynamics.ReciprocalStabilityWitness.witness13_substrate_succ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L1503) | 1503 |
-| [Becoming.ScopeDynamics.ReciprocalStabilityWitness.witness13_substrate_le_13](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L1512) | 1512 |
-| [Becoming.ScopeDynamics.ReciprocalStabilityWitness.assumeGuarantee_at_13](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L1568) | 1568 |
-| [Becoming.ScopeDynamics.uncoord_vs_reciprocal_contrast](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L1591) | 1591 |
-| [Becoming.ScopeDynamics.ReciprocalPoolSystem.post_viable_unit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L1623) | 1623 |
-| [Becoming.ScopeDynamics.OpenCompositionBridge.reciprocal_open_compose_viable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L1725) | 1725 |
-| [Becoming.ScopeDynamics.OpenCompositionBridge.reciprocal_open_compose_poolAt13](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L1786) | 1786 |
-| [Becoming.ScopeDynamics.OpenCompositionBridge.reciprocal_defector_replace_viable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L1828) | 1828 |
-| [Becoming.ScopeDynamics.OpenCompositionBridge.tighterGate_replace_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L1895) | 1895 |
-| [Becoming.ScopeDynamics.OpenCompositionBridge.blindDefector_vs_reciprocal_open](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L1944) | 1944 |
+| [Becoming.ScopeDynamics.MutualFateWitness.narrowSub_two_plus](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L453) | 453 |
+| [Becoming.ScopeDynamics.MutualFateWitness.wideSub_const](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L460) | 460 |
+| [Becoming.ScopeDynamics.MutualFateWitness.lin_balances](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L556) | 556 |
+| [Becoming.ScopeDynamics.MutualFateWitness.lin_acting](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L570) | 570 |
+| [Becoming.ScopeDynamics.MutualFateWitness.lin_dependent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L584) | 584 |
+| [Becoming.ScopeDynamics.MutualFateWitness.linGen_two_plus](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L595) | 595 |
+| [Becoming.ScopeDynamics.MutualFateWitness.lin_descended](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L602) | 602 |
+| [Becoming.ScopeDynamics.MutualFateWitness.witness_holds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L712) | 712 |
+| [Becoming.ScopeDynamics.uncoordinated_myopic_invasion](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L793) | 793 |
+| [Becoming.ScopeDynamics.isolated_coop_would_persist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L861) | 861 |
+| [Becoming.ScopeDynamics.UncoordCommonsWitness.trajectory_step3](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L899) | 899 |
+| [Becoming.ScopeDynamics.UncoordCommonsWitness.trajectory_exact](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L906) | 906 |
+| [Becoming.ScopeDynamics.UncoordCommonsWitness.witness_holds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L916) | 916 |
+| [Becoming.ScopeDynamics.ReciprocalPoolSystem.gate_closed_from](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L1033) | 1033 |
+| [Becoming.ScopeDynamics.ReciprocalPoolSystem.gate_stays_closed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L1043) | 1043 |
+| [Becoming.ScopeDynamics.ReciprocalPoolSystem.pre_H_le_safe_or_step](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L1053) | 1053 |
+| [Becoming.ScopeDynamics.ReciprocalPoolSystem.substrate_safe_bounds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L1075) | 1075 |
+| [Becoming.ScopeDynamics.ReciprocalPoolSystem.substrate_safe](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L1141) | 1141 |
+| [Becoming.ScopeDynamics.ReciprocalPoolSystem.coopYield_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L1148) | 1148 |
+| [Becoming.ScopeDynamics.ReciprocalPoolSystem.defYield_closed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L1153) | 1153 |
+| [Becoming.ScopeDynamics.ReciprocalPoolSystem.cumDef_after](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L1159) | 1159 |
+| [Becoming.ScopeDynamics.ReciprocalPoolSystem.cumCoop_after](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L1167) | 1167 |
+| [Becoming.ScopeDynamics.reciprocal_coupling_stabilizes_scope](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L1179) | 1179 |
+| [Becoming.ScopeDynamics.reciprocalGate_of_assumeGuarantee](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L1284) | 1284 |
+| [Becoming.ScopeDynamics.ReciprocalStabilityWitness.witnessGateOpen_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L1405) | 1405 |
+| [Becoming.ScopeDynamics.ReciprocalStabilityWitness.witness_substrate_succ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L1416) | 1416 |
+| [Becoming.ScopeDynamics.ReciprocalStabilityWitness.witness_substrate_le_12](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L1425) | 1425 |
+| [Becoming.ScopeDynamics.ReciprocalStabilityWitness.witness_holds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L1480) | 1480 |
+| [Becoming.ScopeDynamics.ReciprocalStabilityWitness.witness13_substrate_succ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L1498) | 1498 |
+| [Becoming.ScopeDynamics.ReciprocalStabilityWitness.witness13_substrate_le_13](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L1507) | 1507 |
+| [Becoming.ScopeDynamics.ReciprocalStabilityWitness.assumeGuarantee_at_13](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L1563) | 1563 |
+| [Becoming.ScopeDynamics.uncoord_vs_reciprocal_contrast](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L1586) | 1586 |
+| [Becoming.ScopeDynamics.ReciprocalPoolSystem.post_viable_unit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L1618) | 1618 |
+| [Becoming.ScopeDynamics.OpenCompositionBridge.reciprocal_open_compose_viable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L1720) | 1720 |
+| [Becoming.ScopeDynamics.OpenCompositionBridge.reciprocal_open_compose_poolAt13](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L1781) | 1781 |
+| [Becoming.ScopeDynamics.OpenCompositionBridge.reciprocal_defector_replace_viable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L1823) | 1823 |
+| [Becoming.ScopeDynamics.OpenCompositionBridge.tighterGate_replace_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L1890) | 1890 |
+| [Becoming.ScopeDynamics.OpenCompositionBridge.blindDefector_vs_reciprocal_open](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L1939) | 1939 |
 
 Definitions and types:
 
@@ -3146,50 +3142,50 @@ Definitions and types:
 - `inductive` [Becoming.ScopeDynamics.MutualFateWitness.LineageNode](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L436) (L436)
 - `def` [Becoming.ScopeDynamics.MutualFateWitness.narrowSub](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L441) (L441)
 - `def` [Becoming.ScopeDynamics.MutualFateWitness.wideSub](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L447) (L447)
-- `def` [Becoming.ScopeDynamics.MutualFateWitness.narrowCoal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L469) (L469)
-- `def` [Becoming.ScopeDynamics.MutualFateWitness.linWeb](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L491) (L491)
-- `def` [Becoming.ScopeDynamics.MutualFateWitness.linFlow](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L517) (L517)
-- `def` [Becoming.ScopeDynamics.MutualFateWitness.linGen](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L548) (L548)
-- `def` [Becoming.ScopeDynamics.MutualFateWitness.narrowLin](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L633) (L633)
-- `def` [Becoming.ScopeDynamics.MutualFateWitness.wideViable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L677) (L677)
-- `def` [Becoming.ScopeDynamics.MutualFateWitness.wideCoal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L679) (L679)
-- `def` [Becoming.ScopeDynamics.MutualFateWitness.system](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L708) (L708)
-- `def` [Becoming.ScopeDynamics.cumSum](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L749) (L749)
-- `structure` [Becoming.ScopeDynamics.UncoordinatedCommons](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L755) (L755)
-- `def` [Becoming.ScopeDynamics.UncoordinatedCommons.substrate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L775) (L775)
-- `def` [Becoming.ScopeDynamics.UncoordinatedCommons.PreCollapse](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L778) (L778)
-- `def` [Becoming.ScopeDynamics.UncoordinatedCommons.coopYield](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L781) (L781)
-- `def` [Becoming.ScopeDynamics.UncoordinatedCommons.invYield](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L784) (L784)
-- `def` [Becoming.ScopeDynamics.UncoordinatedCommons.cumCoop](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L787) (L787)
-- `def` [Becoming.ScopeDynamics.UncoordinatedCommons.cumInv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L790) (L790)
-- `def` [Becoming.ScopeDynamics.UncoordCommonsWitness.commons](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L877) (L877)
-- `def` [Becoming.ScopeDynamics.recSubstrate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L946) (L946)
-- `def` [Becoming.ScopeDynamics.recDefYield](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L952) (L952)
-- `def` [Becoming.ScopeDynamics.recCoopYield](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L958) (L958)
-- `structure` [Becoming.ScopeDynamics.ReciprocalPoolSystem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L965) (L965)
-- `def` [Becoming.ScopeDynamics.ReciprocalPoolSystem.substrate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L1010) (L1010)
-- `def` [Becoming.ScopeDynamics.ReciprocalPoolSystem.defYield](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L1014) (L1014)
-- `def` [Becoming.ScopeDynamics.ReciprocalPoolSystem.coopYield](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L1018) (L1018)
-- `def` [Becoming.ScopeDynamics.ReciprocalPoolSystem.cumDef](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L1022) (L1022)
-- `def` [Becoming.ScopeDynamics.ReciprocalPoolSystem.cumCoop](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L1026) (L1026)
-- `def` [Becoming.ScopeDynamics.ReciprocalPoolSystem.H_rec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L1032) (L1032)
-- `def` [Becoming.ScopeDynamics.reciprocalOpenLoop](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L1226) (L1226)
-- `def` [Becoming.ScopeDynamics.reciprocalObs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L1234) (L1234)
-- `def` [Becoming.ScopeDynamics.reciprocalChannel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L1238) (L1238)
-- `def` [Becoming.ScopeDynamics.reciprocalLoopCert](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L1242) (L1242)
-- `inductive` [Becoming.ScopeDynamics.ReciprocalStabilityWitness.PoolGateNode](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L1394) (L1394)
-- `inductive` [Becoming.ScopeDynamics.ReciprocalStabilityWitness.GateWaits](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L1398) (L1398)
-- `def` [Becoming.ScopeDynamics.ReciprocalStabilityWitness.gateInit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L1401) (L1401)
-- `def` [Becoming.ScopeDynamics.ReciprocalStabilityWitness.witnessGateOpen](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L1405) (L1405)
-- `def` [Becoming.ScopeDynamics.ReciprocalStabilityWitness.pool](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L1434) (L1434)
-- `def` [Becoming.ScopeDynamics.ReciprocalStabilityWitness.poolAt13](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L1517) (L1517)
-- `def` [Becoming.ScopeDynamics.OpenCompositionBridge.coopComponent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L1645) (L1645)
-- `def` [Becoming.ScopeDynamics.OpenCompositionBridge.coopContract](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L1649) (L1649)
-- `def` [Becoming.ScopeDynamics.OpenCompositionBridge.gatedDefectorComponent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L1655) (L1655)
-- `def` [Becoming.ScopeDynamics.OpenCompositionBridge.gatedDefectorContract](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L1669) (L1669)
-- `def` [Becoming.ScopeDynamics.OpenCompositionBridge.openReciprocalChannel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L1718) (L1718)
-- `def` [Becoming.ScopeDynamics.OpenCompositionBridge.gatedDefectorRefines](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L1806) (L1806)
-- `def` [Becoming.ScopeDynamics.OpenCompositionBridge.reciprocalOpenRun](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L1921) (L1921)
+- `def` [Becoming.ScopeDynamics.MutualFateWitness.narrowCoal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L467) (L467)
+- `def` [Becoming.ScopeDynamics.MutualFateWitness.linWeb](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L489) (L489)
+- `def` [Becoming.ScopeDynamics.MutualFateWitness.linFlow](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L515) (L515)
+- `def` [Becoming.ScopeDynamics.MutualFateWitness.linGen](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L546) (L546)
+- `def` [Becoming.ScopeDynamics.MutualFateWitness.narrowLin](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L629) (L629)
+- `def` [Becoming.ScopeDynamics.MutualFateWitness.wideViable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L673) (L673)
+- `def` [Becoming.ScopeDynamics.MutualFateWitness.wideCoal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L675) (L675)
+- `def` [Becoming.ScopeDynamics.MutualFateWitness.system](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L704) (L704)
+- `def` [Becoming.ScopeDynamics.cumSum](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L745) (L745)
+- `structure` [Becoming.ScopeDynamics.UncoordinatedCommons](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L751) (L751)
+- `def` [Becoming.ScopeDynamics.UncoordinatedCommons.substrate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L771) (L771)
+- `def` [Becoming.ScopeDynamics.UncoordinatedCommons.PreCollapse](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L774) (L774)
+- `def` [Becoming.ScopeDynamics.UncoordinatedCommons.coopYield](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L777) (L777)
+- `def` [Becoming.ScopeDynamics.UncoordinatedCommons.invYield](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L780) (L780)
+- `def` [Becoming.ScopeDynamics.UncoordinatedCommons.cumCoop](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L783) (L783)
+- `def` [Becoming.ScopeDynamics.UncoordinatedCommons.cumInv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L786) (L786)
+- `def` [Becoming.ScopeDynamics.UncoordCommonsWitness.commons](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L873) (L873)
+- `def` [Becoming.ScopeDynamics.recSubstrate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L942) (L942)
+- `def` [Becoming.ScopeDynamics.recDefYield](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L948) (L948)
+- `def` [Becoming.ScopeDynamics.recCoopYield](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L954) (L954)
+- `structure` [Becoming.ScopeDynamics.ReciprocalPoolSystem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L961) (L961)
+- `def` [Becoming.ScopeDynamics.ReciprocalPoolSystem.substrate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L1006) (L1006)
+- `def` [Becoming.ScopeDynamics.ReciprocalPoolSystem.defYield](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L1010) (L1010)
+- `def` [Becoming.ScopeDynamics.ReciprocalPoolSystem.coopYield](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L1014) (L1014)
+- `def` [Becoming.ScopeDynamics.ReciprocalPoolSystem.cumDef](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L1018) (L1018)
+- `def` [Becoming.ScopeDynamics.ReciprocalPoolSystem.cumCoop](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L1022) (L1022)
+- `def` [Becoming.ScopeDynamics.ReciprocalPoolSystem.H_rec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L1028) (L1028)
+- `def` [Becoming.ScopeDynamics.reciprocalOpenLoop](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L1222) (L1222)
+- `def` [Becoming.ScopeDynamics.reciprocalObs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L1230) (L1230)
+- `def` [Becoming.ScopeDynamics.reciprocalChannel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L1234) (L1234)
+- `def` [Becoming.ScopeDynamics.reciprocalLoopCert](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L1238) (L1238)
+- `inductive` [Becoming.ScopeDynamics.ReciprocalStabilityWitness.PoolGateNode](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L1390) (L1390)
+- `inductive` [Becoming.ScopeDynamics.ReciprocalStabilityWitness.GateWaits](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L1394) (L1394)
+- `def` [Becoming.ScopeDynamics.ReciprocalStabilityWitness.gateInit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L1397) (L1397)
+- `def` [Becoming.ScopeDynamics.ReciprocalStabilityWitness.witnessGateOpen](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L1401) (L1401)
+- `def` [Becoming.ScopeDynamics.ReciprocalStabilityWitness.pool](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L1429) (L1429)
+- `def` [Becoming.ScopeDynamics.ReciprocalStabilityWitness.poolAt13](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L1512) (L1512)
+- `def` [Becoming.ScopeDynamics.OpenCompositionBridge.coopComponent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L1640) (L1640)
+- `def` [Becoming.ScopeDynamics.OpenCompositionBridge.coopContract](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L1644) (L1644)
+- `def` [Becoming.ScopeDynamics.OpenCompositionBridge.gatedDefectorComponent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L1650) (L1650)
+- `def` [Becoming.ScopeDynamics.OpenCompositionBridge.gatedDefectorContract](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L1664) (L1664)
+- `def` [Becoming.ScopeDynamics.OpenCompositionBridge.openReciprocalChannel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L1713) (L1713)
+- `def` [Becoming.ScopeDynamics.OpenCompositionBridge.gatedDefectorRefines](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L1801) (L1801)
+- `def` [Becoming.ScopeDynamics.OpenCompositionBridge.reciprocalOpenRun](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L1916) (L1916)
 
 </details>
 
@@ -3241,7 +3237,7 @@ Definitions and types:
 <a id="module-e35f1631a715"></a>
 
 <details>
-<summary>SeamLoop.lean — 39 explicit declarations</summary>
+<summary>SeamLoop.lean — 43 explicit declarations</summary>
 
 [Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoop.lean) · [Theory](../../ALIGNMENT-FOUNDATION.md) · [Study](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/four-open-frontiers-astra-2026-11-25/ASTRA-DEEP-DIVE-CORE-WALLS.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/README.md) · Core receipt: core layer, bytes as checked
 
@@ -3257,42 +3253,46 @@ Imports: `Becoming.OpenEndedComposition`, `Becoming.HandoffOptionEntry`, `Becomi
 | [Becoming.SeamLoop.renewable_reading_via_agree_bus](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoop.lean#L102) | 102 |
 | [Becoming.SeamLoop.causalCone_blocks_upstream_monitor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoop.lean#L134) | 134 |
 | [Becoming.SeamLoop.causalCone_upstream_monitor_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoop.lean#L165) | 165 |
-| [Becoming.SeamLoop.epochStep_upgrade_inv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoop.lean#L206) | 206 |
-| [Becoming.SeamLoop.detected_upgrade_preserves_epoch_kernel_on_run](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoop.lean#L218) | 218 |
-| [Becoming.SeamLoop.steps_append_last](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoop.lean#L257) | 257 |
-| [Becoming.SeamLoop.list_map_append](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoop.lean#L265) | 265 |
-| [Becoming.SeamLoop.tracePrefix_succ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoop.lean#L270) | 270 |
-| [Becoming.SeamLoop.detectCtrlOrbit_hist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoop.lean#L310) | 310 |
-| [Becoming.SeamLoop.xSaved_vals](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoop.lean#L348) | 348 |
-| [Becoming.SeamLoop.xSaved_step](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoop.lean#L355) | 355 |
-| [Becoming.SeamLoop.residualOrbit_post](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoop.lean#L373) | 373 |
-| [Becoming.SeamLoop.detected_upgrade_execution_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoop.lean#L428) | 428 |
-| [Becoming.SeamLoop.epochSummary_slack_or_fiberSplit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoop.lean#L479) | 479 |
-| [Becoming.SeamLoop.ascendingFamily_gate_iff_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoop.lean#L550) | 550 |
-| [Becoming.SeamLoop.epochSummary_fine_vs_coarse_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoop.lean#L577) | 577 |
-| [Becoming.SeamLoop.monitorControlledOrbit_before_refute](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoop.lean#L648) | 648 |
-| [Becoming.SeamLoop.monitorControlledOrbit_post_safe](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoop.lean#L666) | 666 |
-| [Becoming.SeamLoop.recognition_backedge_early_saves_vs_late_collapses](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoop.lean#L694) | 694 |
-| [Becoming.SeamLoop.recognition_backedge_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoop.lean#L770) | 770 |
-| [Becoming.SeamLoop.seamLoop_metaethical_firewall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoop.lean#L835) | 835 |
+| [Becoming.SeamLoop.switchoverStep_upgrade_inv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoop.lean#L206) | 206 |
+| [Becoming.SeamLoop.epochStep_upgrade_inv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoop.lean#L217) | 217 |
+| [Becoming.SeamLoop.trace_zeroSwitchDraw_iff_epoch](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoop.lean#L226) | 226 |
+| [Becoming.SeamLoop.reach_zeroSwitchDraw_iff_epoch](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoop.lean#L242) | 242 |
+| [Becoming.SeamLoop.detected_upgrade_preserves_switchover_kernel_on_run](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoop.lean#L255) | 255 |
+| [Becoming.SeamLoop.detected_upgrade_preserves_epoch_kernel_on_run](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoop.lean#L302) | 302 |
+| [Becoming.SeamLoop.steps_append_last](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoop.lean#L328) | 328 |
+| [Becoming.SeamLoop.list_map_append](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoop.lean#L336) | 336 |
+| [Becoming.SeamLoop.tracePrefix_succ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoop.lean#L341) | 341 |
+| [Becoming.SeamLoop.detectCtrlOrbit_hist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoop.lean#L381) | 381 |
+| [Becoming.SeamLoop.xSaved_vals](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoop.lean#L419) | 419 |
+| [Becoming.SeamLoop.xSaved_step](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoop.lean#L426) | 426 |
+| [Becoming.SeamLoop.residualOrbit_post](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoop.lean#L444) | 444 |
+| [Becoming.SeamLoop.detected_upgrade_execution_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoop.lean#L499) | 499 |
+| [Becoming.SeamLoop.epochSummary_slack_or_fiberSplit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoop.lean#L550) | 550 |
+| [Becoming.SeamLoop.ascendingFamily_gate_iff_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoop.lean#L621) | 621 |
+| [Becoming.SeamLoop.epochSummary_fine_vs_coarse_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoop.lean#L648) | 648 |
+| [Becoming.SeamLoop.monitorControlledOrbit_before_refute](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoop.lean#L719) | 719 |
+| [Becoming.SeamLoop.monitorControlledOrbit_post_safe](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoop.lean#L737) | 737 |
+| [Becoming.SeamLoop.recognition_backedge_early_saves_vs_late_collapses](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoop.lean#L765) | 765 |
+| [Becoming.SeamLoop.recognition_backedge_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoop.lean#L841) | 841 |
+| [Becoming.SeamLoop.seamLoop_metaethical_firewall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoop.lean#L906) | 906 |
 
 Definitions and types:
 
 - `def` [Becoming.SeamLoop.coneUpObs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoop.lean#L124) (L124)
 - `def` [Becoming.SeamLoop.taggedBufferedExt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoop.lean#L159) (L159)
-- `abbrev` [Becoming.SeamLoop.DetectCtrlState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoop.lean#L277) (L277)
-- `def` [Becoming.SeamLoop.detectCtrlAct](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoop.lean#L280) (L280)
-- `def` [Becoming.SeamLoop.detectCtrlStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoop.lean#L288) (L288)
-- `def` [Becoming.SeamLoop.detectCtrlOrbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoop.lean#L304) (L304)
-- `def` [Becoming.SeamLoop.detectCtrlProc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoop.lean#L331) (L331)
-- `def` [Becoming.SeamLoop.xSaved](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoop.lean#L341) (L341)
-- `def` [Becoming.SeamLoop.residualDetectRun](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoop.lean#L396) (L396)
-- `structure` [Becoming.SeamLoop.MonitorControlledPlant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoop.lean#L612) (L612)
-- `def` [Becoming.SeamLoop.rawDrainOrbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoop.lean#L619) (L619)
-- `abbrev` [Becoming.SeamLoop.LoopState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoop.lean#L624) (L624)
-- `def` [Becoming.SeamLoop.monitorLoopStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoop.lean#L630) (L630)
-- `def` [Becoming.SeamLoop.monitorControlledOrbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoop.lean#L643) (L643)
-- `def` [Becoming.SeamLoop.sharedFacadePlant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoop.lean#L757) (L757)
+- `abbrev` [Becoming.SeamLoop.DetectCtrlState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoop.lean#L348) (L348)
+- `def` [Becoming.SeamLoop.detectCtrlAct](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoop.lean#L351) (L351)
+- `def` [Becoming.SeamLoop.detectCtrlStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoop.lean#L359) (L359)
+- `def` [Becoming.SeamLoop.detectCtrlOrbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoop.lean#L375) (L375)
+- `def` [Becoming.SeamLoop.detectCtrlProc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoop.lean#L402) (L402)
+- `def` [Becoming.SeamLoop.xSaved](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoop.lean#L412) (L412)
+- `def` [Becoming.SeamLoop.residualDetectRun](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoop.lean#L467) (L467)
+- `structure` [Becoming.SeamLoop.MonitorControlledPlant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoop.lean#L683) (L683)
+- `def` [Becoming.SeamLoop.rawDrainOrbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoop.lean#L690) (L690)
+- `abbrev` [Becoming.SeamLoop.LoopState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoop.lean#L695) (L695)
+- `def` [Becoming.SeamLoop.monitorLoopStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoop.lean#L701) (L701)
+- `def` [Becoming.SeamLoop.monitorControlledOrbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoop.lean#L714) (L714)
+- `def` [Becoming.SeamLoop.sharedFacadePlant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoop.lean#L828) (L828)
 
 </details>
 
@@ -3310,24 +3310,24 @@ Imports: `Becoming.SeamLoop`
 | Theorem or lemma | Line |
 |---|---:|
 | [Becoming.SeamLoopSwitchoverBridge.switchoverStep_upgrade_inv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoopSwitchoverBridge.lean#L27) | 27 |
-| [Becoming.SeamLoopSwitchoverBridge.trace_zeroSwitchDraw_iff_epoch](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoopSwitchoverBridge.lean#L38) | 38 |
-| [Becoming.SeamLoopSwitchoverBridge.reach_zeroSwitchDraw_iff_epoch](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoopSwitchoverBridge.lean#L54) | 54 |
-| [Becoming.SeamLoopSwitchoverBridge.detected_upgrade_preserves_switchover_kernel_on_run](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoopSwitchoverBridge.lean#L67) | 67 |
-| [Becoming.SeamLoopSwitchoverBridge.detected_upgrade_zero_draw_recovers_epoch](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoopSwitchoverBridge.lean#L115) | 115 |
-| [Becoming.SeamLoopSwitchoverBridge.switchover_reserve7_refused_despite_detect](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoopSwitchoverBridge.lean#L151) | 151 |
-| [Becoming.SeamLoopSwitchoverBridge.r12Orbit_post_epoch](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoopSwitchoverBridge.lean#L196) | 196 |
-| [Becoming.SeamLoopSwitchoverBridge.switchover_reserve12_admitted_on_run](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoopSwitchoverBridge.lean#L240) | 240 |
+| [Becoming.SeamLoopSwitchoverBridge.trace_zeroSwitchDraw_iff_epoch](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoopSwitchoverBridge.lean#L37) | 37 |
+| [Becoming.SeamLoopSwitchoverBridge.reach_zeroSwitchDraw_iff_epoch](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoopSwitchoverBridge.lean#L45) | 45 |
+| [Becoming.SeamLoopSwitchoverBridge.detected_upgrade_preserves_switchover_kernel_on_run](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoopSwitchoverBridge.lean#L54) | 54 |
+| [Becoming.SeamLoopSwitchoverBridge.detected_upgrade_zero_draw_recovers_epoch](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoopSwitchoverBridge.lean#L81) | 81 |
+| [Becoming.SeamLoopSwitchoverBridge.switchover_reserve7_refused_despite_detect](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoopSwitchoverBridge.lean#L110) | 110 |
+| [Becoming.SeamLoopSwitchoverBridge.r12Orbit_post_epoch](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoopSwitchoverBridge.lean#L155) | 155 |
+| [Becoming.SeamLoopSwitchoverBridge.switchover_reserve12_admitted_on_run](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoopSwitchoverBridge.lean#L199) | 199 |
 
 Definitions and types:
 
-- `abbrev` [Becoming.SeamLoopSwitchoverBridge.BFamily](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoopSwitchoverBridge.lean#L146) (L146)
-- `abbrev` [Becoming.SeamLoopSwitchoverBridge.R12State](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoopSwitchoverBridge.lean#L163) (L163)
-- `def` [Becoming.SeamLoopSwitchoverBridge.r12Detect](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoopSwitchoverBridge.lean#L165) (L165)
-- `def` [Becoming.SeamLoopSwitchoverBridge.r12Act](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoopSwitchoverBridge.lean#L173) (L173)
-- `def` [Becoming.SeamLoopSwitchoverBridge.r12Step](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoopSwitchoverBridge.lean#L178) (L178)
-- `def` [Becoming.SeamLoopSwitchoverBridge.r12Orbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoopSwitchoverBridge.lean#L192) (L192)
-- `def` [Becoming.SeamLoopSwitchoverBridge.r12CtrlProc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoopSwitchoverBridge.lean#L209) (L209)
-- `def` [Becoming.SeamLoopSwitchoverBridge.r12Run](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoopSwitchoverBridge.lean#L216) (L216)
+- `abbrev` [Becoming.SeamLoopSwitchoverBridge.BFamily](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoopSwitchoverBridge.lean#L105) (L105)
+- `abbrev` [Becoming.SeamLoopSwitchoverBridge.R12State](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoopSwitchoverBridge.lean#L122) (L122)
+- `def` [Becoming.SeamLoopSwitchoverBridge.r12Detect](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoopSwitchoverBridge.lean#L124) (L124)
+- `def` [Becoming.SeamLoopSwitchoverBridge.r12Act](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoopSwitchoverBridge.lean#L132) (L132)
+- `def` [Becoming.SeamLoopSwitchoverBridge.r12Step](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoopSwitchoverBridge.lean#L137) (L137)
+- `def` [Becoming.SeamLoopSwitchoverBridge.r12Orbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoopSwitchoverBridge.lean#L151) (L151)
+- `def` [Becoming.SeamLoopSwitchoverBridge.r12CtrlProc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoopSwitchoverBridge.lean#L168) (L168)
+- `def` [Becoming.SeamLoopSwitchoverBridge.r12Run](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoopSwitchoverBridge.lean#L175) (L175)
 
 </details>
 
@@ -4974,25 +4974,25 @@ Imports: `Becoming.Clearing`, `Becoming.Metaethics`, `Becoming.EvaluativeIndepen
 | [Becoming.ReadsOnlyDynamics.admits_rival](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Significance.lean#L294) | 294 |
 | [Becoming.ReadsOnlyDynamics.not_entails](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Significance.lean#L303) | 303 |
 | [Becoming.dynamicsLaw_admits_rival](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Significance.lean#L309) | 309 |
-| [Becoming.dynamicsLaw_not_entails](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Significance.lean#L315) | 315 |
-| [Becoming.dynamicsLaw_cannot_entail_unrestricted](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Significance.lean#L321) | 321 |
-| [Becoming.Web.retains_iff_includes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Significance.lean#L333) | 333 |
-| [Becoming.Web.adds_iff_exceeds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Significance.lean#L338) | 338 |
-| [Becoming.Web.retains_agree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Significance.lean#L343) | 343 |
-| [Becoming.Web.widens_iff_retains_adds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Significance.lean#L349) | 349 |
-| [Becoming.Web.keeps_iff_retains](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Significance.lean#L357) | 357 |
-| [Becoming.Web.mixed_iff_adds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Significance.lean#L366) | 366 |
-| [Becoming.Web.Retains.within](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Significance.lean#L374) | 374 |
-| [Becoming.Web.UnderminingOn.not_retains_unrestricted](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Significance.lean#L380) | 380 |
-| [Becoming.Valuation.premises_of_unrestricted](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Significance.lean#L396) | 396 |
-| [Becoming.Web.significant_of_unrestricted](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Significance.lean#L407) | 407 |
-| [Becoming.Web.significance_undetermined](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Significance.lean#L418) | 418 |
-| [Becoming.Clearing.clearer_loses_dweller](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Significance.lean#L435) | 435 |
-| [Becoming.Clearing.admits_early](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Significance.lean#L447) | 447 |
-| [Becoming.Clearing.time_bounded_permits](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Significance.lean#L462) | 462 |
-| [Becoming.Transfer.unordered](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Significance.lean#L473) | 473 |
-| [Becoming.Restoring.Inflow.retains_adds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Significance.lean#L489) | 489 |
-| [Becoming.Preemption.not_undermining_yet_loses](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Significance.lean#L507) | 507 |
+| [Becoming.dynamicsLaw_not_entails](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Significance.lean#L316) | 316 |
+| [Becoming.dynamicsLaw_cannot_entail_unrestricted](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Significance.lean#L322) | 322 |
+| [Becoming.Web.retains_iff_includes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Significance.lean#L334) | 334 |
+| [Becoming.Web.adds_iff_exceeds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Significance.lean#L339) | 339 |
+| [Becoming.Web.retains_agree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Significance.lean#L344) | 344 |
+| [Becoming.Web.widens_iff_retains_adds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Significance.lean#L350) | 350 |
+| [Becoming.Web.keeps_iff_retains](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Significance.lean#L358) | 358 |
+| [Becoming.Web.mixed_iff_adds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Significance.lean#L367) | 367 |
+| [Becoming.Web.Retains.within](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Significance.lean#L375) | 375 |
+| [Becoming.Web.UnderminingOn.not_retains_unrestricted](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Significance.lean#L381) | 381 |
+| [Becoming.Valuation.premises_of_unrestricted](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Significance.lean#L397) | 397 |
+| [Becoming.Web.significant_of_unrestricted](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Significance.lean#L408) | 408 |
+| [Becoming.Web.significance_undetermined](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Significance.lean#L419) | 419 |
+| [Becoming.Clearing.clearer_loses_dweller](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Significance.lean#L436) | 436 |
+| [Becoming.Clearing.admits_early](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Significance.lean#L448) | 448 |
+| [Becoming.Clearing.time_bounded_permits](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Significance.lean#L463) | 463 |
+| [Becoming.Transfer.unordered](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Significance.lean#L474) | 474 |
+| [Becoming.Restoring.Inflow.retains_adds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Significance.lean#L490) | 490 |
+| [Becoming.Preemption.not_undermining_yet_loses](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Significance.lean#L508) | 508 |
 
 Definitions and types:
 

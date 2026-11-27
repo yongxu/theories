@@ -74,6 +74,7 @@ Reading (AI-written): formalizes why pure self-returning dynamics leave strictly
 | receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261125T073030.514409Z/verification.json) | — |
 | review | [CONE-HANDOFF-NOTE.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/hard-unknowns-2026-11-24/CONE-HANDOFF-NOTE.md) | — |
 | integration | [test_cone_handoff_tampers.py](../../../../experiments/hard-unknowns/test_cone_handoff_tampers.py) | — |
+| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T204313.731940Z/verification.json) | — |
 
 Aliases: `Becoming.CausalConeDownstream.universal_causal_cone_invariance`, `Becoming.CausalConeDownstream.buffered_latency_iff_le_two_h`, `Becoming.CausalConeDownstream.causal_cone_metaethical_firewall`
 

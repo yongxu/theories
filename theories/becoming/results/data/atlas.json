@@ -351,7 +351,7 @@
  },
  "counts": {
   "A": 33,
-  "B": 32,
+  "B": 33,
   "C": 23,
   "D": 44,
   "E": 10,
@@ -62777,20 +62777,6 @@
      },
      {
       "used": "Becoming.ScopeDynamics.scopeLaw_cannot_entail_unrestricted",
-      "dynamic": "causal-cone-downstream-impossibility",
-      "in": [
-       "Becoming.CausalConeDownstream.causal_cone_metaethical_firewall"
-      ]
-     },
-     {
-      "used": "Becoming.ScopeDynamics.scopeLaw_cannot_entail_unrestricted",
-      "dynamic": "performative-and-goodharted-recognition",
-      "in": [
-       "Becoming.PerformativeRecognition.performative_recognition_metaethical_firewall"
-      ]
-     },
-     {
-      "used": "Becoming.ScopeDynamics.scopeLaw_cannot_entail_unrestricted",
       "dynamic": "downstream-concern-and-mediated-return",
       "in": [
        "Becoming.DownstreamConcernAndMediatedReturn.reversed_efficacy_twin_not_entails",
@@ -63986,13 +63972,6 @@
      }
     ],
     "used_by": [
-     {
-      "used": "Becoming.PolyComposition.sumPortDraws_le",
-      "dynamic": "open-ended-epoch-handoff",
-      "in": [
-       "Becoming.OpenEndedComposition.epochInv_certificate"
-      ]
-     },
      {
       "used": "Becoming.PolyComposition.DynamicPortWitness.stayBlind_crashes",
       "dynamic": "whole-becoming-master-spine",
@@ -67009,14 +66988,7 @@
       "used": "Becoming.MasterSpine.whole_architecture_viable_and_coupled",
       "dynamic": "endogenous-detection-before-capture-lock",
       "in": [
-       "Becoming.EndogenousEmergence.wholeArchitecture_oplax_guarded_bridge"
-      ]
-     },
-     {
-      "used": "Becoming.MasterSpine.wholeArchitecture_cannot_entail_unrestricted",
-      "dynamic": "endogenous-detection-before-capture-lock",
-      "in": [
-       "Becoming.EndogenousEmergence.item12_endogenous_emergence_and_oplax_master_bridge"
+       "Becoming.MasterSpine.wholeArchitecture_oplax_guarded_bridge"
       ]
      }
     ],
@@ -67681,7 +67653,7 @@
       "used": "Becoming.OplaxHistory.span_step_grammar_lumping",
       "dynamic": "endogenous-detection-before-capture-lock",
       "in": [
-       "Becoming.EndogenousEmergence.wholeArchitecture_oplax_guarded_bridge"
+       "Becoming.MasterSpine.wholeArchitecture_oplax_guarded_bridge"
       ]
      },
      {
@@ -68704,7 +68676,7 @@
     "Becoming.EndogenousEmergence.one_probe_universal_insufficiency",
     "Becoming.EndogenousEmergence.thin_strain_band_universal_collapse",
     "Becoming.EndogenousEmergence.item12_endogenous_emergence_and_oplax_master_bridge",
-    "Becoming.EndogenousEmergence.wholeArchitecture_oplax_guarded_bridge",
+    "Becoming.MasterSpine.wholeArchitecture_oplax_guarded_bridge",
     "Becoming.EndogenousEmergence.runToFlatSpanFrom_guarded_oplax_sound",
     "Becoming.EndogenousDetectionRace.watch_quiet_iff_fits",
     "Becoming.EndogenousDetectionRace.watch_earliest",
@@ -68897,21 +68869,14 @@
       "dynamic": "whole-becoming-master-spine",
       "used": "Becoming.MasterSpine.whole_architecture_viable_and_coupled",
       "in": [
-       "Becoming.EndogenousEmergence.wholeArchitecture_oplax_guarded_bridge"
-      ]
-     },
-     {
-      "dynamic": "whole-becoming-master-spine",
-      "used": "Becoming.MasterSpine.wholeArchitecture_cannot_entail_unrestricted",
-      "in": [
-       "Becoming.EndogenousEmergence.item12_endogenous_emergence_and_oplax_master_bridge"
+       "Becoming.MasterSpine.wholeArchitecture_oplax_guarded_bridge"
       ]
      },
      {
       "dynamic": "oplax-history-comparison-and-relational-loss",
       "used": "Becoming.OplaxHistory.span_step_grammar_lumping",
       "in": [
-       "Becoming.EndogenousEmergence.wholeArchitecture_oplax_guarded_bridge"
+       "Becoming.MasterSpine.wholeArchitecture_oplax_guarded_bridge"
       ]
      },
      {
@@ -69011,18 +68976,7 @@
        "open-interface-composition-and-replacement"
       ],
       "chain": [
-       "Becoming.EndogenousEmergence.item12_endogenous_emergence_and_oplax_master_bridge",
-       "Becoming.EndogenousEmergence.witnessArchitecture_sensory_fiber_split",
-       "Becoming.MasterSpine.WholeArchitecture.rOp_kernel",
-       "Becoming.OpenComposition.close_contract_kernel"
-      ]
-     },
-     {
-      "dynamics": [
-       "open-interface-composition-and-replacement"
-      ],
-      "chain": [
-       "Becoming.EndogenousEmergence.wholeArchitecture_oplax_guarded_bridge",
+       "Becoming.MasterSpine.wholeArchitecture_oplax_guarded_bridge",
        "Becoming.MasterSpine.WholeArchitecture.rOp_kernel",
        "Becoming.OpenComposition.close_contract_kernel"
       ]
@@ -69063,17 +69017,7 @@
        "whole-becoming-master-spine"
       ],
       "chain": [
-       "Becoming.EndogenousEmergence.item12_endogenous_emergence_and_oplax_master_bridge",
-       "Becoming.EndogenousEmergence.witnessArchitecture_sensory_fiber_split",
-       "Becoming.MasterSpine.postProbeRun_opInvariants"
-      ]
-     },
-     {
-      "dynamics": [
-       "whole-becoming-master-spine"
-      ],
-      "chain": [
-       "Becoming.EndogenousEmergence.wholeArchitecture_oplax_guarded_bridge",
+       "Becoming.MasterSpine.wholeArchitecture_oplax_guarded_bridge",
        "Becoming.MasterSpine.WholeArchitecture.rOp_kernel",
        "Becoming.MasterSpine.postProbeRun_opInvariants"
       ]
@@ -69405,15 +69349,7 @@
    ],
    "uses_between_proofs": {
     "read": 31,
-    "uses": [
-     {
-      "dynamic": "polynomial-dynamic-interfaces-and-coupled-laxity",
-      "used": "Becoming.PolyComposition.sumPortDraws_le",
-      "in": [
-       "Becoming.OpenEndedComposition.epochInv_certificate"
-      ]
-     }
-    ],
+    "uses": [],
     "chains": [
      {
       "dynamics": [
@@ -69421,6 +69357,7 @@
       ],
       "chain": [
        "Becoming.OpenEndedComposition.epochChain_viability_kernel_on_K",
+       "Becoming.OpenEndedComposition.switchoverChain_viability_kernel_on_K",
        "Becoming.Viability.Certificate.kernel",
        "Becoming.Viability.kernel_iff_held"
       ]
@@ -69433,6 +69370,40 @@
        "Becoming.OpenEndedComposition.UnanchoredPolyWireheading.unanchored_drains_inside_own_kernel",
        "Becoming.Viability.Certificate.kernel",
        "Becoming.Viability.kernel_iff_held"
+      ]
+     },
+     {
+      "dynamics": [
+       "polynomial-dynamic-interfaces-and-coupled-laxity"
+      ],
+      "chain": [
+       "Becoming.OpenEndedComposition.epochInv_certificate",
+       "Becoming.OpenEndedComposition.switchoverInv_certificate",
+       "Becoming.PolyComposition.sumPortDraws_le"
+      ]
+     },
+     {
+      "dynamics": [
+       "polynomial-dynamic-interfaces-and-coupled-laxity"
+      ],
+      "chain": [
+       "Becoming.OpenEndedComposition.epochChain_viability_kernel_on_K",
+       "Becoming.OpenEndedComposition.switchoverChain_viability_kernel_on_K",
+       "Becoming.OpenEndedComposition.switchoverChain_certificate",
+       "Becoming.OpenEndedComposition.switchoverInv_certificate",
+       "Becoming.PolyComposition.sumPortDraws_le"
+      ]
+     },
+     {
+      "dynamics": [
+       "polynomial-dynamic-interfaces-and-coupled-laxity"
+      ],
+      "chain": [
+       "Becoming.OpenEndedComposition.epochChain_anchor_never_weakened",
+       "Becoming.OpenEndedComposition.switchoverChain_anchor_never_weakened",
+       "Becoming.OpenEndedComposition.switchoverChain_certificate",
+       "Becoming.OpenEndedComposition.switchoverInv_certificate",
+       "Becoming.PolyComposition.sumPortDraws_le"
       ]
      },
      {
@@ -69467,22 +69438,7 @@
       ]
      }
     ],
-    "used_by": [
-     {
-      "used": "Becoming.OpenEndedComposition.epochChain_viability_kernel_on_K",
-      "dynamic": "six-seam-alignment-loop",
-      "in": [
-       "Becoming.SeamLoop.detected_upgrade_preserves_epoch_kernel_on_run"
-      ]
-     },
-     {
-      "used": "Becoming.OpenEndedComposition.epochChain_anchor_never_weakened",
-      "dynamic": "six-seam-alignment-loop",
-      "in": [
-       "Becoming.SeamLoop.detected_upgrade_preserves_epoch_kernel_on_run"
-      ]
-     }
-    ],
+    "used_by": [],
     "shared": [],
     "not_read": {
      "theorems_of_the_receipt_without_row": [],
@@ -70441,13 +70397,6 @@
     "uses": [
      {
       "dynamic": "dynamical-scope-and-reciprocal-stability",
-      "used": "Becoming.ScopeDynamics.scopeLaw_cannot_entail_unrestricted",
-      "in": [
-       "Becoming.CausalConeDownstream.causal_cone_metaethical_firewall"
-      ]
-     },
-     {
-      "dynamic": "dynamical-scope-and-reciprocal-stability",
       "used": "Becoming.ScopeDynamics.uncoordinated_myopic_invasion",
       "in": [
        "Becoming.CausalConeDownstream.commons_downstream_coupling"
@@ -70478,6 +70427,16 @@
        "Becoming.ScopeDynamics.UncoordCommonsWitness.witness_holds",
        "Becoming.ScopeDynamics.isolated_coop_would_persist",
        "Becoming.RegimeMargin.holds"
+      ]
+     },
+     {
+      "dynamics": [
+       "evaluative-independence-universal"
+      ],
+      "chain": [
+       "Becoming.CausalConeDownstream.causal_cone_metaethical_firewall",
+       "Becoming.dynamicsLaw_not_entails",
+       "Becoming.EvaluativeIndependence.Independent.not_entails"
       ]
      }
     ],
@@ -70991,51 +70950,7 @@
       ]
      }
     ],
-    "chains": [
-     {
-      "dynamics": [
-       "polynomial-dynamic-interfaces-and-coupled-laxity"
-      ],
-      "chain": [
-       "Becoming.PremiseRecognition.coarsened_distNat_sum_le",
-       "Becoming.PremiseRecognition.distNat_total_le_total_distNat",
-       "Becoming.PremiseRecognition.distNat_add_le_of_le",
-       "Becoming.PolyComposition.distNat_add_le"
-      ]
-     },
-     {
-      "dynamics": [
-       "polynomial-dynamic-interfaces-and-coupled-laxity"
-      ],
-      "chain": [
-       "Becoming.PremiseRecognition.optVal_misspec_lipschitz",
-       "Becoming.PremiseRecognition.distNat_total_le",
-       "Becoming.PremiseRecognition.distNat_add_le_of_le",
-       "Becoming.PolyComposition.distNat_add_le"
-      ]
-     },
-     {
-      "dynamics": [
-       "polynomial-dynamic-interfaces-and-coupled-laxity"
-      ],
-      "chain": [
-       "Becoming.PremiseRecognition.optVal_misspec_sum_bound",
-       "Becoming.PremiseRecognition.distNat_total_le_total_distNat",
-       "Becoming.PremiseRecognition.distNat_add_le_of_le",
-       "Becoming.PolyComposition.distNat_add_le"
-      ]
-     },
-     {
-      "dynamics": [
-       "polynomial-dynamic-interfaces-and-coupled-laxity"
-      ],
-      "chain": [
-       "Becoming.PremiseRecognition.cellOpt_misspec_lipschitz",
-       "Becoming.PremiseRecognition.distNat_sub_le_of_le",
-       "Becoming.PolyComposition.distNat_sub_le"
-      ]
-     }
-    ],
+    "chains": [],
     "used_by": [
      {
       "used": "Becoming.PremiseRecognition.handoffLoss_natBle_eq",
@@ -71283,13 +71198,6 @@
     "read": 17,
     "uses": [
      {
-      "dynamic": "dynamical-scope-and-reciprocal-stability",
-      "used": "Becoming.ScopeDynamics.scopeLaw_cannot_entail_unrestricted",
-      "in": [
-       "Becoming.PerformativeRecognition.performative_recognition_metaethical_firewall"
-      ]
-     },
-     {
       "dynamic": "oplax-history-comparison-and-relational-loss",
       "used": "Becoming.OplaxHistory.fiberSplit_refutes_macro_viability_soundness",
       "in": [
@@ -71341,6 +71249,16 @@
        "Becoming.PerformativeRecognition.honestSchedProc_kernel",
        "Becoming.Viability.Certificate.kernel",
        "Becoming.Viability.kernel_iff_held"
+      ]
+     },
+     {
+      "dynamics": [
+       "evaluative-independence-universal"
+      ],
+      "chain": [
+       "Becoming.PerformativeRecognition.performative_recognition_metaethical_firewall",
+       "Becoming.dynamicsLaw_not_entails",
+       "Becoming.EvaluativeIndependence.Independent.not_entails"
       ]
      }
     ],
@@ -71582,20 +71500,6 @@
       ]
      },
      {
-      "dynamic": "open-ended-epoch-handoff",
-      "used": "Becoming.OpenEndedComposition.epochChain_viability_kernel_on_K",
-      "in": [
-       "Becoming.SeamLoop.detected_upgrade_preserves_epoch_kernel_on_run"
-      ]
-     },
-     {
-      "dynamic": "open-ended-epoch-handoff",
-      "used": "Becoming.OpenEndedComposition.epochChain_anchor_never_weakened",
-      "in": [
-       "Becoming.SeamLoop.detected_upgrade_preserves_epoch_kernel_on_run"
-      ]
-     },
-     {
       "dynamic": "causal-cone-downstream-impossibility",
       "used": "Becoming.CausalConeDownstream.causal_cone_metaethical_firewall",
       "in": [
@@ -71677,6 +71581,44 @@
     "chains": [
      {
       "dynamics": [
+       "a-reading-kept-by-its-update"
+      ],
+      "chain": [
+       "Becoming.SeamLoop.detected_upgrade_preserves_epoch_kernel_on_run",
+       "Becoming.SeamLoop.detected_upgrade_preserves_switchover_kernel_on_run",
+       "Becoming.OpenEndedComposition.switchoverChain_viability_kernel_on_K",
+       "Becoming.Viability.Certificate.kernel",
+       "Becoming.Viability.kernel_iff_held"
+      ]
+     },
+     {
+      "dynamics": [
+       "polynomial-dynamic-interfaces-and-coupled-laxity"
+      ],
+      "chain": [
+       "Becoming.SeamLoop.detected_upgrade_preserves_epoch_kernel_on_run",
+       "Becoming.SeamLoop.detected_upgrade_preserves_switchover_kernel_on_run",
+       "Becoming.OpenEndedComposition.switchoverChain_anchor_never_weakened",
+       "Becoming.OpenEndedComposition.switchoverChain_certificate",
+       "Becoming.OpenEndedComposition.switchoverInv_certificate",
+       "Becoming.PolyComposition.sumPortDraws_le"
+      ]
+     },
+     {
+      "dynamics": [
+       "open-ended-epoch-handoff"
+      ],
+      "chain": [
+       "Becoming.SeamLoop.detected_upgrade_preserves_epoch_kernel_on_run",
+       "Becoming.SeamLoop.detected_upgrade_preserves_switchover_kernel_on_run",
+       "Becoming.OpenEndedComposition.switchoverChain_anchor_never_weakened",
+       "Becoming.OpenEndedComposition.switchoverChain_certificate",
+       "Becoming.OpenEndedComposition.switchoverInv_certificate",
+       "Becoming.OpenEndedComposition.scoped_substrate_margin_step"
+      ]
+     },
+     {
+      "dynamics": [
        "evaluative-independence-universal"
       ],
       "chain": [
@@ -71687,7 +71629,15 @@
       ]
      }
     ],
-    "used_by": [],
+    "used_by": [
+     {
+      "used": "Becoming.SeamLoop.detected_upgrade_preserves_epoch_kernel_on_run",
+      "dynamic": "seam-loop-switchover-bridge",
+      "in": [
+       "Becoming.SeamLoopSwitchoverBridge.detected_upgrade_zero_draw_recovers_epoch"
+      ]
+     }
+    ],
     "shared": [
      {
       "theorem": "Becoming.SeamLoop.agree_refutes_factorizing_cert",
@@ -73879,7 +73829,15 @@
    ],
    "uses_between_proofs": {
     "read": 7,
-    "uses": [],
+    "uses": [
+     {
+      "dynamic": "six-seam-alignment-loop",
+      "used": "Becoming.SeamLoop.detected_upgrade_preserves_epoch_kernel_on_run",
+      "in": [
+       "Becoming.SeamLoopSwitchoverBridge.detected_upgrade_zero_draw_recovers_epoch"
+      ]
+     }
+    ],
     "chains": [
      {
       "dynamics": [
@@ -73887,9 +73845,23 @@
       ],
       "chain": [
        "Becoming.SeamLoopSwitchoverBridge.detected_upgrade_preserves_switchover_kernel_on_run",
+       "Becoming.SeamLoop.detected_upgrade_preserves_switchover_kernel_on_run",
        "Becoming.OpenEndedComposition.switchoverChain_viability_kernel_on_K",
        "Becoming.Viability.Certificate.kernel",
        "Becoming.Viability.kernel_iff_held"
+      ]
+     },
+     {
+      "dynamics": [
+       "polynomial-dynamic-interfaces-and-coupled-laxity"
+      ],
+      "chain": [
+       "Becoming.SeamLoopSwitchoverBridge.detected_upgrade_preserves_switchover_kernel_on_run",
+       "Becoming.SeamLoop.detected_upgrade_preserves_switchover_kernel_on_run",
+       "Becoming.OpenEndedComposition.switchoverChain_anchor_never_weakened",
+       "Becoming.OpenEndedComposition.switchoverChain_certificate",
+       "Becoming.OpenEndedComposition.switchoverInv_certificate",
+       "Becoming.PolyComposition.sumPortDraws_le"
       ]
      },
      {
@@ -73898,10 +73870,11 @@
       ],
       "chain": [
        "Becoming.SeamLoopSwitchoverBridge.detected_upgrade_preserves_switchover_kernel_on_run",
+       "Becoming.SeamLoop.detected_upgrade_preserves_switchover_kernel_on_run",
        "Becoming.OpenEndedComposition.switchoverChain_anchor_never_weakened",
        "Becoming.OpenEndedComposition.switchoverChain_certificate",
        "Becoming.OpenEndedComposition.switchoverInv_certificate",
-       "Becoming.OpenEndedComposition.epochInv_certificate"
+       "Becoming.OpenEndedComposition.scoped_substrate_margin_step"
       ]
      }
     ],
@@ -74151,6 +74124,19 @@
      },
      {
       "dynamics": [
+       "polynomial-dynamic-interfaces-and-coupled-laxity"
+      ],
+      "chain": [
+       "Becoming.PulseSiteCapDiscovery.pulse_schedule_discharges_switchover_gate_and_kernel",
+       "Becoming.OpenEndedComposition.switchoverChain_viability_kernel",
+       "Becoming.OpenEndedComposition.switchoverChain_viability_kernel_on_K",
+       "Becoming.OpenEndedComposition.switchoverChain_certificate",
+       "Becoming.OpenEndedComposition.switchoverInv_certificate",
+       "Becoming.PolyComposition.sumPortDraws_le"
+      ]
+     },
+     {
+      "dynamics": [
        "open-ended-epoch-handoff"
       ],
       "chain": [
@@ -74159,7 +74145,7 @@
        "Becoming.OpenEndedComposition.switchoverChain_viability_kernel_on_K",
        "Becoming.OpenEndedComposition.switchoverChain_certificate",
        "Becoming.OpenEndedComposition.switchoverInv_certificate",
-       "Becoming.OpenEndedComposition.epochInv_certificate"
+       "Becoming.OpenEndedComposition.scoped_substrate_margin_step"
       ]
      }
     ],
@@ -74474,6 +74460,18 @@
      },
      {
       "dynamics": [
+       "polynomial-dynamic-interfaces-and-coupled-laxity"
+      ],
+      "chain": [
+       "Becoming.DynamicSiteCapDiscovery.minimax_discharges_switchover_gate_uniform",
+       "Becoming.OpenEndedComposition.switchoverChain_viability_kernel_on_K",
+       "Becoming.OpenEndedComposition.switchoverChain_certificate",
+       "Becoming.OpenEndedComposition.switchoverInv_certificate",
+       "Becoming.PolyComposition.sumPortDraws_le"
+      ]
+     },
+     {
+      "dynamics": [
        "open-ended-epoch-handoff"
       ],
       "chain": [
@@ -74481,7 +74479,7 @@
        "Becoming.OpenEndedComposition.switchoverChain_viability_kernel_on_K",
        "Becoming.OpenEndedComposition.switchoverChain_certificate",
        "Becoming.OpenEndedComposition.switchoverInv_certificate",
-       "Becoming.OpenEndedComposition.epochInv_certificate"
+       "Becoming.OpenEndedComposition.scoped_substrate_margin_step"
       ]
      }
     ],
@@ -74928,7 +74926,7 @@
      "record": "generative-viability-core",
      "index": 1,
      "text": {
-      "en": "Lean v4.30.0-rc2 Tier B #21 package (182 theorems / 361 declarations across 5 source submodules + root re-export): Core and CognitiveFlow have 0 axioms (compiler-generated structure .mk.injEq constants on propext unused by source declarations); ContinuousFEPBridge, DynamicSubalgebraBoundary, and CognitiveBridges import prebuilt Mathlib ea11ccc0c5c7c4c562742e918fe2e0b2814a58aa with standard axioms [Classical.choice, Quot.sound, propext]."
+      "en": "Lean v4.30.0-rc2 Tier B #21 package (202 theorems / 417 declarations across 5 source submodules + root re-export): Core and CognitiveFlow have 0 axioms (compiler-generated structure .mk.injEq constants on propext unused by source declarations); ContinuousFEPBridge, DynamicSubalgebraBoundary, and CognitiveBridges import prebuilt Mathlib ea11ccc0c5c7c4c562742e918fe2e0b2814a58aa with standard axioms [Classical.choice, Quot.sound, propext]."
      }
     },
     {
@@ -75001,6 +74999,116 @@
    }
   },
   {
+   "id": "scale-irreducibility-hierarchy",
+   "name": {
+    "en": "Scale irreducibility, contextual anti-ranking (k >= 2), and constructive recursive scale-lift hierarchy across L1-L3"
+   },
+   "family": "B",
+   "mechanism": {
+    "en": "Unifies causal cross-supply catalytic chains with constructive k -> k+1 capability lifts (generated_context_hierarchy_strict), proving total preorder collapse for k >= 2 (catalyticRate_anti_ranking), sharp m-capped (m+1)^k / k*bits(m+1) capacity jumps (including continuous epsilon < 1/2 reconstruction in L2 and Type I sector center dimension jumps in L3), static Optimum.Room scale-0 drain blockage (greedy_scale_k_drain_blocks_lift), bilateral withdrawal cascades, symmetric pooling rescue, and the 4-regime Periodic Table."
+   },
+   "records": [
+    "scale-irreducibility-hierarchy"
+   ],
+   "standing": [
+    {
+     "record": "scale-irreducibility-hierarchy",
+     "status": "recorded-checked",
+     "kind": "theorem"
+    }
+   ],
+   "declarations": [
+    "Becoming.ScaleIrreducibility.generated_context_hierarchy_strict",
+    "Becoming.ScaleIrreducibility.catalyticRate_anti_ranking",
+    "Becoming.ScaleIrreducibility.crossSupply_exact_summary_sharp_bound",
+    "Becoming.ScaleIrreducibility.greedy_scale_k_drain_blocks_lift",
+    "Becoming.ScaleIrreducibility.crossSupply_withdrawal_kills_both",
+    "Becoming.ScaleIrreducibility.symmetric_harvest_pooling_rescues",
+    "Becoming.ScaleIrreducibility.ContinuousMargin.catalytic_hierarchy_approx_card_and_bit_bound",
+    "Becoming.ScaleIrreducibility.ContinuousMargin.scale_lift_dobrushin_viability_transfer",
+    "Becoming.ScaleIrreducibility.OperatorBoundary.l3_entangled_scale_lift_strict_separation",
+    "Becoming.ScaleIrreducibility.OperatorBoundary.l3_subalgebra_center_scale_jump",
+    "Becoming.ScaleIrreducibility.OperatorBoundary.l3_commutant_blindness_and_widening",
+    "Becoming.ScaleIrreducibility.PeriodicTable.scale_irreducibility_periodic_table",
+    "Becoming.ScaleIrreducibility.scaleIrreducibility_not_entails"
+   ],
+   "base": "any type",
+   "hypotheses": [
+    {
+     "record": "scale-irreducibility-hierarchy",
+     "index": 1,
+     "text": {
+      "en": "ScaleIrreducibility (Tier B #22, L1-L3-constructive) verifies under Lean v4.30.0-rc2 + Mathlib ea11ccc via check_scale_irreducibility.py --with-tampers (receipt 20261127T171455.792574Z): Core has 0 authored axioms across 115 decls (8 compiler *.mk.injEq on propext); L2/L3 use standard axioms; 14/14 tampers pass."
+     }
+    },
+    {
+     "record": "scale-irreducibility-hierarchy",
+     "index": 2,
+     "text": {
+      "en": "Pre-registered scale-irreducibility-lab (v1.0.0, freeze 87d9abebe, seeds 6001..6040) supports H3 pooling rescue (1.000 vs 0.000 withdrawal) while keeping DEFEATED walls where k*mu > S_ext (H1, H2: 0.000) and under std=0.95 noise + 1.15/tick stealth drain (H4: 0.000)."
+     }
+    }
+   ],
+   "forbids": {
+    "en": "Claiming rank-preserving reduction at k >= 2, claiming finite (m+1)^k capacity without m-capping, asserting that oOpt = 0 entails eligible headroom oAlt exists dynamically, treating L3 sector-dimension separation as a cross-depth lifting functor, or deriving Unrestricted from dynamics."
+   },
+   "exits": [],
+   "transitions": [],
+   "tests": [],
+   "open": [
+    {
+     "en": "Pre-registered scale-irreducibility-lab (v1.0.0, seeds 6001..6040) supports H3 symmetric pooling rescue (1.000 vs 0.000 withdrawal) while honestly keeping H1, H2 (tight k*mu > S_ext inflow ceiling), and H4 (heavy aliasing + stealth drain wall) DEFEATED at 0.000.",
+     "source": "experiments/scale-irreducibility-lab/RESULTS.md#failures-and-stress-walls-first"
+    }
+   ],
+   "valence": "none asserted",
+   "beyond": {
+    "en": "Tier B #22 constructive core package unifying general scale irreducibility (#1) and recursive scale-lift hierarchy (#2) across L1 zero-authored-axiom Core, L2 Mathlib ContinuousMargin, L3 OperatorBoundary, and PeriodicTable."
+   },
+   "sources": [
+    "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/README.md#what-this-proves-together-uniting-1-and-2"
+   ],
+   "standing_without_record": null,
+   "premises": [
+    {
+     "law": "Becoming.ScaleIrreducibility.generated_context_hierarchy_strict",
+     "takes": [
+      "card-discrete-steps"
+     ]
+    }
+   ],
+   "uses_between_proofs": {
+    "read": 0,
+    "uses": [],
+    "chains": [],
+    "used_by": [],
+    "shared": [],
+    "not_read": {
+     "theorems_of_the_receipt_without_row": [],
+     "receipt_declarations_not_theorems": [],
+     "not_in_the_receipt_as_written": [
+      "Becoming.ScaleIrreducibility.generated_context_hierarchy_strict",
+      "Becoming.ScaleIrreducibility.catalyticRate_anti_ranking",
+      "Becoming.ScaleIrreducibility.crossSupply_exact_summary_sharp_bound",
+      "Becoming.ScaleIrreducibility.greedy_scale_k_drain_blocks_lift",
+      "Becoming.ScaleIrreducibility.crossSupply_withdrawal_kills_both",
+      "Becoming.ScaleIrreducibility.symmetric_harvest_pooling_rescues",
+      "Becoming.ScaleIrreducibility.ContinuousMargin.catalytic_hierarchy_approx_card_and_bit_bound",
+      "Becoming.ScaleIrreducibility.ContinuousMargin.scale_lift_dobrushin_viability_transfer",
+      "Becoming.ScaleIrreducibility.OperatorBoundary.l3_entangled_scale_lift_strict_separation",
+      "Becoming.ScaleIrreducibility.OperatorBoundary.l3_subalgebra_center_scale_jump",
+      "Becoming.ScaleIrreducibility.OperatorBoundary.l3_commutant_blindness_and_widening",
+      "Becoming.ScaleIrreducibility.PeriodicTable.scale_irreducibility_periodic_table",
+      "Becoming.ScaleIrreducibility.scaleIrreducibility_not_entails"
+     ]
+    },
+    "no_row": {
+     "in_modules_behind": [],
+     "other": []
+    }
+   }
+  },
+  {
    "id": "evaluative-independence-universal",
    "name": {
     "en": "Universal evaluative independence, coupled value dynamics, and the six-rung scope poset"
@@ -75023,9 +75131,9 @@
     "Becoming.EvaluativeIndependence.Independent.not_entails",
     "Becoming.EvaluativeIndependence.Independent.entails_iff_universal",
     "Becoming.EvaluativeIndependence.coupled_orbit_invariant_beyond_obs",
-    "Becoming.EvaluativeIndependence.mediated_return_stabilizes_wide",
+    "Becoming.EvaluativeIndependence.feedback_support_exceeds_narrow",
     "Becoming.EvaluativeIndependence.scope_ladder_strict_separations",
-    "Becoming.EvaluativeBridge.evaluative_independence_master_theorem",
+    "Becoming.EvaluativeBridge.evaluative_independence_spine_synthesis",
     "QuantumOperatorLayer.three_layer_evaluative_independence_synthesis"
    ],
    "base": "any type",
@@ -75034,16 +75142,16 @@
      "record": "evaluative-independence-universal",
      "index": 1,
      "text": {
-      "en": "Core theorems in Becoming.EvaluativeIndependence and Becoming.EvaluativeBridge use pure Lean Init + Becoming.Prelude with 0 axioms and 0 sorry; Layer 2/3 bridge theorems in QuantumOperatorLayer.EvaluativeFirewallBridge use standard Mathlib axioms [Classical.choice, Quot.sound, propext].",
-      "zh": "核心定理在 Becoming.EvaluativeIndependence 与 Becoming.EvaluativeBridge 中仅用纯 Lean Init 与 Becoming.Prelude 且零公理零 sorry；二、三层桥接定理在 QuantumOperatorLayer.EvaluativeFirewallBridge 中使用标准 Mathlib 公理。"
+      "en": "Becoming.EvaluativeIndependence is pure Lean Init + Becoming.Prelude (0 axioms, 0 sorry); Becoming.EvaluativeBridge is pure Lean Init within the Becoming core (0 axioms, 0 sorry, no Mathlib); QuantumOperatorLayer.EvaluativeFirewallBridge (L2/L3) uses standard Mathlib axioms [Classical.choice, Quot.sound, propext].",
+      "zh": "Becoming.EvaluativeIndependence 为纯 Init + Prelude 零公理 L1 模块，Becoming.EvaluativeBridge 为纯 Init Becoming 核心零公理 L1 模块（无 Mathlib）；EvaluativeFirewallBridge（L2/L3）仅用标准 Mathlib 公理。"
      }
     },
     {
      "record": "evaluative-independence-universal",
      "index": 2,
      "text": {
-      "en": "Endogenous invariance assumes observations and observational policies agree along the preserved state relation; constructive wide-scope stabilization assumes mediated return strictly exceeds care outlay; affected-party veto non-triviality assumes an unreached formation remains admitted.",
-      "zh": "内生观测不变性假设观测与观测策略在所保持的状态关系上一致；广域稳定逆定理假设介导回报严格大于关切支出；受影响者否决严格弱于无限制关切假设存在未触及且仍获准入的旁观形成。"
+      "en": "Obs-invariance assumes agreement of obs and step along R from R-related initial states (hInit : R s₁ s₂), equal policy and update, and common v₀ (so Bell action impossibility assumes hStep); cumulative continuation advantage compares stationary per-step scores when feedbackSupport > downstreamSupport; strict intermediate rung separation assumes an unreached formation requiring no drawn condition.",
+      "zh": "观测不变性假设从 R 相关初态出发（hInit : R s₁ s₂）、沿 R 的观测与步进一致（含贝尔行动不分的 hStep）及同构策略/更新/初值；累积延续差比较稳态得分当回馈支持大于下游支持；中阶分离假设存在未触及且无相关受汲依赖的旁观形成。"
      }
     }
    ],
@@ -75115,7 +75223,7 @@
    },
    "family": "D",
    "mechanism": {
-    "en": "Separates shared metabolic reserve exhaustion from attentional pinwheel bottlenecks while deriving graded interoceptive salience without panic lock; proves count-sensitized habit hijacks solo focus whereas bounded external co-regulation crosses the threshold and withdraws cleanly into autonomous selection; proves post-hoc narratives crash whereas precision-calibrated inhibitory hold (dHold < dFast, allowance-capped or two-tick confirmed) widens steerable reserve across L1 and L2; and synthesizes behavioral and XOR interaction concepts without pre-wired probe banks alongside L2 FEP/Dobrushin tubes and L3 Luders introspection."
+    "en": "Closes the full material-cognitive cycle (groove -> calibrated hold -> concept birth -> offline imagination vs. delusion & macro-option synthesis -> tripwire-guarded skill compilation) and 2-peer to N-agent network co-regulation across L1, L2, and L3: separates metabolic exhaustion from attentional pinwheel bottlenecks via graded interoceptive triage; proves aligned peer blind spots and undifferentiated majority count-pooling lock onto habit even when wisdom exists on every domain, whereas domain-scoped multi-hop co-regulation propagates uncaptured sensitivity into autonomous freedom within network diameter-headroom bounds; proves bounded-error offline world-model transfer vs. self-consistent hallucination and macro-option synthesis rescuing perfect-observation primitive deadlocks; amortizes slow deliberation into fast compiled skill while preventing post-shift ossification; and synthesizes 1-step, k-step delayed-trajectory, and XOR concepts inside L2 FEP/plasticity/horizon bounds and L3 Luders introspection."
    },
    "records": [
     "material-cognitive-flow-and-metacognition"
@@ -75135,20 +75243,31 @@
     "GenerativeViability.unbounded_salience_panic_vs_graded_triage",
     "GenerativeViability.sensitized_habit_hijacks_attention_and_starves_rival",
     "GenerativeViability.dyadic_coregulation_scaffolds_and_withdraws_cleanly",
+    "GenerativeViability.guardian_free_mutual_coregulation_echo_vs_bootstrap",
+    "GenerativeViability.distributed_wisdom_majority_locks_while_scoped_network_propagates",
     "GenerativeViability.epiphenomenal_narrative_trajectory_equivalence_and_crash",
     "GenerativeViability.direct_flow_steering_viable_iff_headroom",
     "GenerativeViability.inhibitory_hold_strictly_widens_steerable_headroom",
     "GenerativeViability.chronic_false_alarms_exhaust_rescue_headroom",
     "GenerativeViability.calibrated_hold_cap_and_two_tick_confirm_rescue",
+    "GenerativeViability.skill_compilation_amortizes_deliberation_and_tripwire_prevents_ossification",
     "GenerativeViability.inhibitory_hold_joins_heldForReading",
     "GenerativeViability.metacognitive_diagonal_tower_breaches_cone",
     "GenerativeViability.self_sealing_metacog_worsens_burden_and_opens_nothing",
     "GenerativeViability.flow_tension_metacog_births_concept_and_opens_correction",
     "GenerativeViability.endogenous_residual_synthesis_splits_without_probe_bank",
+    "GenerativeViability.multi_step_trajectory_synthesis_resolves_delayed_trap",
     "GenerativeViability.interaction_synthesis_escapes_xor_stall_and_opens_correction",
+    "GenerativeViability.offline_imagination_safe_transfer",
+    "GenerativeViability.imagination_transfer_creative_leap_and_delusion_wall",
+    "GenerativeViability.option_synthesis_certifies_macro_viability_kernel",
+    "GenerativeViability.macro_option_synthesis_rescues_perfect_observation_deadlock",
     "GenerativeViability.cognitiveFlow_evaluative_firewall",
     "GenerativeViability.l2_fep_coarse_blindness_vs_refined_flow_viability",
     "GenerativeViability.l2_stochastic_hold_precision_calibration_iff",
+    "GenerativeViability.l2_plasticity_learning_rate_viability_sandwich",
+    "GenerativeViability.l2_network_propagation_diameter_headroom_iff",
+    "GenerativeViability.l2_imagination_horizon_error_compounding_iff",
     "GenerativeViability.l3_introspection_disturbance_vs_commuting_widening",
     "GenerativeViability.material_cognitive_metacognitive_periodic_table"
    ],
@@ -75165,7 +75284,7 @@
      "record": "material-cognitive-flow-and-metacognition",
      "index": 2,
      "text": {
-      "en": "Discrete steps, natural-number reserves/draws/windows in L1, positive floor (0 < floor) and post-redirect sustainability (dSafe <= renewSafe) for exact iff flow-steering characterizations, finite-support probability distributions and real-valued expected draw margins in L2, and finite-dimensional Type I matrix subalgebras in L3."
+      "en": "Discrete steps, natural-number reserves/draws/windows in L1, positive floor (0 < floor) and post-redirect sustainability (dSafe <= renewSafe) for exact iff flow-steering characterizations, finite-support probability distributions and real-valued expected draw / smooth quadratic curvature margins in L2, and finite-dimensional Type I matrix subalgebras in L3."
      }
     }
    ],
@@ -75252,20 +75371,31 @@
       "GenerativeViability.unbounded_salience_panic_vs_graded_triage",
       "GenerativeViability.sensitized_habit_hijacks_attention_and_starves_rival",
       "GenerativeViability.dyadic_coregulation_scaffolds_and_withdraws_cleanly",
+      "GenerativeViability.guardian_free_mutual_coregulation_echo_vs_bootstrap",
+      "GenerativeViability.distributed_wisdom_majority_locks_while_scoped_network_propagates",
       "GenerativeViability.epiphenomenal_narrative_trajectory_equivalence_and_crash",
       "GenerativeViability.direct_flow_steering_viable_iff_headroom",
       "GenerativeViability.inhibitory_hold_strictly_widens_steerable_headroom",
       "GenerativeViability.chronic_false_alarms_exhaust_rescue_headroom",
       "GenerativeViability.calibrated_hold_cap_and_two_tick_confirm_rescue",
+      "GenerativeViability.skill_compilation_amortizes_deliberation_and_tripwire_prevents_ossification",
       "GenerativeViability.inhibitory_hold_joins_heldForReading",
       "GenerativeViability.metacognitive_diagonal_tower_breaches_cone",
       "GenerativeViability.self_sealing_metacog_worsens_burden_and_opens_nothing",
       "GenerativeViability.flow_tension_metacog_births_concept_and_opens_correction",
       "GenerativeViability.endogenous_residual_synthesis_splits_without_probe_bank",
+      "GenerativeViability.multi_step_trajectory_synthesis_resolves_delayed_trap",
       "GenerativeViability.interaction_synthesis_escapes_xor_stall_and_opens_correction",
+      "GenerativeViability.offline_imagination_safe_transfer",
+      "GenerativeViability.imagination_transfer_creative_leap_and_delusion_wall",
+      "GenerativeViability.option_synthesis_certifies_macro_viability_kernel",
+      "GenerativeViability.macro_option_synthesis_rescues_perfect_observation_deadlock",
       "GenerativeViability.cognitiveFlow_evaluative_firewall",
       "GenerativeViability.l2_fep_coarse_blindness_vs_refined_flow_viability",
       "GenerativeViability.l2_stochastic_hold_precision_calibration_iff",
+      "GenerativeViability.l2_plasticity_learning_rate_viability_sandwich",
+      "GenerativeViability.l2_network_propagation_diameter_headroom_iff",
+      "GenerativeViability.l2_imagination_horizon_error_compounding_iff",
       "GenerativeViability.l3_introspection_disturbance_vs_commuting_widening",
       "GenerativeViability.material_cognitive_metacognitive_periodic_table"
      ]
@@ -113700,14 +113830,20 @@
     "en": "positive viability floor, multi-step reflective lag (2 <= lag), low-draw inhibitory hold (dHold < dFast), and post-redirect sustainability (dSafe <= renewSafe)"
    },
    "statement": {
-    "en": "inhibitory_hold_strictly_widens_steerable_headroom and calibrated_hold_cap_and_two_tick_confirm_rescue assume 0 < floor, 2 <= lag, dHold < dFast, dSafe <= renewSafe, and bounded or non-adjacent pre-hazard false alarms; endogenous_residual_synthesis_splits_without_probe_bank assumes post-step transition or draw divergence; dyadic_coregulation_scaffolds_and_withdraws_cleanly assumes K-step crossing kc * carrier < ko * (other + K) and solo-sustainable shared pool d1 <= Y."
+    "en": "inhibitory_hold_strictly_widens_steerable_headroom, calibrated_hold_cap_and_two_tick_confirm_rescue, and skill_compilation_amortizes_deliberation_and_tripwire_prevents_ossification assume 0 < floor, 2 <= lag, dHold < dFast, dSafe <= renewSafe, and compiledUpkeep + tripwireUpkeep <= renewal; multi_step_trajectory_synthesis_resolves_delayed_trap assumes k-step trajectory divergence within lookahead headroom; offline_imagination_safe_transfer and option_synthesis_certifies_macro_viability_kernel assume ModelErrorOnPlan slack and micro-safe macro renewal; guardian_free_mutual_coregulation_echo_vs_bootstrap and distributed_wisdom_majority_locks_while_scoped_network_propagates assume complementary uncaptured margins and trust-graph reachability within diameter headroom."
    },
    "kind": "hypothesis of a law",
    "lean": [
     "GenerativeViability.inhibitory_hold_strictly_widens_steerable_headroom",
     "GenerativeViability.calibrated_hold_cap_and_two_tick_confirm_rescue",
+    "GenerativeViability.skill_compilation_amortizes_deliberation_and_tripwire_prevents_ossification",
     "GenerativeViability.endogenous_residual_synthesis_splits_without_probe_bank",
+    "GenerativeViability.multi_step_trajectory_synthesis_resolves_delayed_trap",
+    "GenerativeViability.offline_imagination_safe_transfer",
+    "GenerativeViability.option_synthesis_certifies_macro_viability_kernel",
     "GenerativeViability.dyadic_coregulation_scaffolds_and_withdraws_cleanly",
+    "GenerativeViability.guardian_free_mutual_coregulation_echo_vs_bootstrap",
+    "GenerativeViability.distributed_wisdom_majority_locks_while_scoped_network_propagates",
     "GenerativeViability.flow_tension_metacog_births_concept_and_opens_correction",
     "GenerativeViability.material_cognitive_metacognitive_periodic_table"
    ],
@@ -218266,18 +218402,18 @@
   "printer_sha256": "0fc888421a6cee8283a8e74f7622eeb0e9fb96a77bbeaee4cfb2cb9d5b4d48a6",
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
   "printed_from": {
-   "commit": "2a9dec41be58627c4a970c6d25d2d4e2acd093f6",
-   "core_run": "20261127T155643.471411Z"
+   "commit": "302d051adab9188eb9f73e0d32caf77787751f78",
+   "core_run": "20261127T204313.731940Z"
   },
-  "core_sources_sha256": "b95e57d1efe80823b5f73a956896fb948b06e3029dbd1b53e32ded75c925421f",
+  "core_sources_sha256": "0a3ec2de6f5d49a623214c8aaac1bd3d93bccaee24604521f0fd01fe836163a4",
   "counts": {
    "modules": 452,
-   "theorems": 23508,
+   "theorems": 23520,
    "uses_without_row": 64
   },
   "counted": {
    "modules": 452,
-   "theorems": 23508,
+   "theorems": 23520,
    "uses_without_row": 64
   },
   "binds_receipt": true,

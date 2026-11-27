@@ -66,6 +66,7 @@ The state map and its actual meaning require correspondence; this only transport
 | receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/verification.json) | — |
 | provenance | [2026-10-08-result-centered-repository.md](../../../../sources/15-codex-theory-conversations/2026-10-08-result-centered-repository.md) | — |
 | receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261014T100026.593496Z/verification.json) | — |
+| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T204313.731940Z/verification.json) | — |
 
 Aliases: `Generative.trace_map`, `Generative.projection_exact_iff`
 

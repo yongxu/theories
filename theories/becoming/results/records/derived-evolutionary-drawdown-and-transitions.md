@@ -76,6 +76,7 @@ Reading (AI-written): connects multi-level evolutionary dynamics (SelectionLevel
 | receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261124T040228.916780Z/verification.json) | — |
 | review | [NOTE.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/lean-unification-u4-2026-11-24/NOTE.md) | — |
 | receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261124T112343.843972Z/verification.json) | — |
+| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T204313.731940Z/verification.json) | — |
 
 Aliases: `Becoming.EvolutionaryDrawdown.EmbodiedConversion`, `Becoming.EvolutionaryDrawdown.derived_surplus_of_selection_within`, `Becoming.EvolutionaryDrawdown.embodied_selection_surplus_impossible_past`, `Becoming.EvolutionaryDrawdown.derived_surplus_drawdown_collapse`, `Becoming.EvolutionaryDrawdown.multiSite_run_readOffExchange`, `Becoming.EvolutionaryDrawdown.closedProcess_kernel_readOffExchange`, `Becoming.EvolutionaryDrawdown.multiSite_overdraw_separation`, `Becoming.EvolutionaryDrawdown.openComponent_hide_seals_internal_viability`, `Becoming.EvolutionaryDrawdown.compositional_transition_shifts_selection`, `Becoming.EvolutionaryDrawdown.nested_transition_raises_among`
 

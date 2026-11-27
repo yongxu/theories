@@ -68,6 +68,7 @@ Reading (AI-written): coarse oversight need not satisfy exact state lumping so l
 | receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261123T131636.294555Z/verification.json) | — |
 | review | [NOTE.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/p1c-multiscale-transformative-2026-11-23/NOTE.md) | — |
 | receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261123T234229.023849Z/verification.json) | — |
+| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T204313.731940Z/verification.json) | — |
 
 Aliases: `Becoming.SlackDist`, `Becoming.LaxSim`, `Becoming.lax_kernel_of_certificate`, `Becoming.lax_kernel_of_kernel`, `Becoming.lax_keptFor_linear`, `Becoming.LaxSim.comp`, `Becoming.LaxSim.compAdditive`, `Becoming.LaxSim.towerSim`, `Becoming.WitnessTwoScale.no_reduced_law₁₂`, `Becoming.WitnessTwoScale.viability_kernel`
 

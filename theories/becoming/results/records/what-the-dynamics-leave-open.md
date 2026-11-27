@@ -71,6 +71,7 @@ Hume's is–ought gap, stated for the represented dynamics: no statement about t
 | receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261110T172100.128611Z/verification.json) | — |
 | receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261123T234229.023849Z/verification.json) | — |
 | receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T123436.147575Z/verification.json) | — |
+| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T204313.731940Z/verification.json) | — |
 
 Aliases: `Becoming.ReadsOnlyDynamics`, `Becoming.readsOnlyDynamics_of`, `Becoming.ReadsOnlyDynamics.admits_rival`, `Becoming.ReadsOnlyDynamics.not_entails`, `Becoming.Rival`, `Becoming.rival_iff_lacks`, `Becoming.bounded_is_rival`, `Becoming.Unrestricted.not_rival`, `Becoming.not_rival_iff`, `Becoming.excludes_rivals_iff`, `Becoming.unrestricted_iff_not_rival`, `Becoming.not_rival_unrestricted_iff_stable`
 

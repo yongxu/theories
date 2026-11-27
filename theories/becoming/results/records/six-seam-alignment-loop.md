@@ -78,6 +78,7 @@ Reading (AI-written): links five cross-seam bridges (common indistinguishability
 | integration | [test_seam_loop_tampers.py](../../../../experiments/hard-unknowns/test_seam_loop_tampers.py) | — |
 | receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T123436.147575Z/verification.json) | — |
 | receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T155643.471411Z/verification.json) | — |
+| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T204313.731940Z/verification.json) | — |
 
 Aliases: `Becoming.SeamLoop.agree_refutes_factorizing_cert`, `Becoming.SeamLoop.detected_upgrade_preserves_epoch_kernel_on_run`, `Becoming.SeamLoop.recognition_backedge_early_saves_vs_late_collapses`
 

@@ -20,7 +20,7 @@
 <a id="conditions--条件"></a>
 ## Conditions
 
-- Lean v4.30.0-rc2 Tier B #21 package (182 theorems / 361 declarations across 5 source submodules + root re-export): Core and CognitiveFlow have 0 axioms (compiler-generated structure .mk.injEq constants on propext unused by source declarations); ContinuousFEPBridge, DynamicSubalgebraBoundary, and CognitiveBridges import prebuilt Mathlib ea11ccc0c5c7c4c562742e918fe2e0b2814a58aa with standard axioms [Classical.choice, Quot.sound, propext].
+- Lean v4.30.0-rc2 Tier B #21 package (202 theorems / 417 declarations across 5 source submodules + root re-export): Core and CognitiveFlow have 0 axioms (compiler-generated structure .mk.injEq constants on propext unused by source declarations); ContinuousFEPBridge, DynamicSubalgebraBoundary, and CognitiveBridges import prebuilt Mathlib ea11ccc0c5c7c4c562742e918fe2e0b2814a58aa with standard axioms [Classical.choice, Quot.sound, propext].
 - Finite state/action/probe lists in L1, discrete finite-support distributions in L2 variational bridges, and finite-dimensional Type I matrix direct-sum subalgebras in L3.
 
 <a id="does-not-show--未表明"></a>
@@ -37,7 +37,7 @@
 <a id="evidence--证据"></a>
 ## Evidence
 
-AI-written (27 November 2026); compiled cleanly under Lean v4.30.0-rc2 (check_generative_viability.py --with-tampers, 182 theorems / 361 declarations, Core and CognitiveFlow 0 axioms, 23/23 tamper/hygiene tests PASS under -B -O, receipt generative-viability-checks/20261127T162539.821626Z) and empirically tested in experiments/generative-viability-lab/ (16/16 unit tests PASS) and experiments/cognitive-flow-lab/ v2.0.0 (8/8 unit tests PASS). Isolated from frozen Tier A Becoming/*.lean. No independent human review recorded yet.
+AI-written (27-28 November 2026); compiled cleanly under Lean v4.30.0-rc2 (check_generative_viability.py --with-tampers, 202 theorems / 417 declarations, Core and CognitiveFlow 0 axioms, 29/29 tamper/hygiene tests PASS under -B -O, receipt generative-viability-checks/20261127T184257.653180Z) and empirically tested in experiments/generative-viability-lab/ (16/16 unit tests PASS) and experiments/cognitive-flow-lab/ v5.0.0 (13/13 unit tests PASS across 440 seeds). Isolated from frozen Tier A Becoming/*.lean. No independent human review recorded yet.
 
 Canonical source: [GenerativeViability.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability.lean)
 
@@ -63,7 +63,7 @@ Unifies static/dynamic boundary viability with active inference free energy (L2)
 - **formal-reuse**: [what-the-dynamics-leave-open](what-the-dynamics-leave-open.md). Instantiates Becoming.dynamicsLaw_cannot_entail_unrestricted in generative_viability_not_entails.
 - related, not a proved adapter: [material-cognitive-flow-and-metacognition](material-cognitive-flow-and-metacognition.md). Extends GenerativeViability with zero-axiom L1 CognitiveFlow and L2/L3 CognitiveBridges for inner thought ecology, autonomous flow steering with inhibitory hold, and cross-layer meta-cognition.
 
-**Used by:** [material-cognitive-flow-and-metacognition](material-cognitive-flow-and-metacognition.md)
+**Used by:** [material-cognitive-flow-and-metacognition](material-cognitive-flow-and-metacognition.md) · [scale-irreducibility-hierarchy](scale-irreducibility-hierarchy.md)
 
 <a id="sources--来源"></a>
 ### Sources
@@ -78,8 +78,7 @@ Unifies static/dynamic boundary viability with active inference free energy (L2)
 | provenance | [test_generative_viability_tampers.py](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/test_generative_viability_tampers.py) | — |
 | review | [ONE-PAGE-GENERATIVE-CORE.md](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/ONE-PAGE-GENERATIVE-CORE.md) | — |
 | review | [PAPER-ATTACK.md](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/PAPER-ATTACK.md) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/generative-viability-checks/20261127T162539.821626Z/verification.json) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/generative-viability-checks/20261127T165926.737192Z/verification.json) | — |
+| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/generative-viability-checks/20261127T201949.097802Z/verification.json) | — |
 
 Aliases: `GenerativeViability.inductiveRenewSafe_gives_certificate`, `GenerativeViability.boundary_sweet_spot_sandwich`, `GenerativeViability.refined_macro_kernel_certifies_viability`, `GenerativeViability.variational_burden_freeEnergy_and_cone_iff`, `GenerativeViability.operational_widening_qubit_witness`, `GenerativeViability.generative_viability_not_entails`
 
@@ -90,4 +89,4 @@ Aliases: `GenerativeViability.inductiveRenewSafe_gives_certificate`, `Generative
 
 </details>
 
-Documentary review UTC: `2026-11-27T11:38:24+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-27T18:42:57+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

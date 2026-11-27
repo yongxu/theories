@@ -6096,7 +6096,7 @@
     ],
     "theorem_connectivity_apart_count": 3982,
     "theorem_connectivity_apart_roots": 1970,
-    "theorem_connectivity_commit": "302d051adab9188eb9f73e0d32caf77787751f78",
+    "theorem_connectivity_commit": "d6d3ac6613aae867347fbe1b02dbea96b0e56629",
     "theorem_connectivity_spine_theorems": 22568,
     "toolchain": "leanprover/lean4:v4.30.0-rc2"
   }
