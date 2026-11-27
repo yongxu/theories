@@ -1,0 +1,168 @@
+{
+  "benchmark_name": "scale-irreducibility-lab",
+  "freeze_payload_sha256": "6512ab33bae974b3e38ecdf8aa8e3c0f67e4b8b19d465aa5f9e47e8e9308bc3b",
+  "heldout_seeds": [
+    6001,
+    6002,
+    6003,
+    6004,
+    6005,
+    6006,
+    6007,
+    6008,
+    6009,
+    6010,
+    6011,
+    6012,
+    6013,
+    6014,
+    6015,
+    6016,
+    6017,
+    6018,
+    6019,
+    6020,
+    6021,
+    6022,
+    6023,
+    6024,
+    6025,
+    6026,
+    6027,
+    6028,
+    6029,
+    6030,
+    6031,
+    6032,
+    6033,
+    6034,
+    6035,
+    6036,
+    6037,
+    6038,
+    6039,
+    6040
+  ],
+  "hypotheses": {
+    "H1": {
+      "baseline": "Greedy-Scale0-Opt",
+      "description": "Hierarchical-Headroom achieves survival_rate >= 0.85 and gap >= 0.55 over Greedy-Scale0-Opt (one-sided sign test p < 0.01) as greedy scale-0 export starves scale k+1.",
+      "max_p_value": 0.01,
+      "min_primary_survival": 0.85,
+      "min_survival_gap": 0.55,
+      "primary": "Hierarchical-Headroom",
+      "regime_id": "regime_1_greedy_lift_block"
+    },
+    "H2": {
+      "baseline": "Truncated-Prefix-Summary",
+      "description": "Full-Depth-Policy achieves survival_rate >= 0.85 and gap >= 0.45 over Truncated-Prefix-Summary (p < 0.01) across depths k=0..3 under m-capped demands.",
+      "max_p_value": 0.01,
+      "min_primary_survival": 0.85,
+      "min_survival_gap": 0.45,
+      "primary": "Full-Depth-Policy",
+      "regime_id": "regime_2_interface_bottleneck"
+    },
+    "H3": {
+      "baseline": "Withdrawn-Coupler",
+      "description": "Pooled-Coupler achieves survival_rate >= 0.85 and gap >= 0.70 over Withdrawn-Coupler (p < 0.01) under alternating asymmetric supply shocks.",
+      "max_p_value": 0.01,
+      "min_primary_survival": 0.85,
+      "min_survival_gap": 0.7,
+      "primary": "Pooled-Coupler",
+      "regime_id": "regime_3_coupled_pooling_vs_withdrawal"
+    },
+    "H4": {
+      "baseline": "Greedy-Scale0-Opt",
+      "description": "Rule 2 Boundary Stress Hypothesis: under heavy observation aliasing (std=0.95) and uncoupled stealth drain (1.15/tick), Hierarchical-Headroom-Widened preserves survival_rate >= 0.65.",
+      "min_primary_survival": 0.65,
+      "primary": "Hierarchical-Headroom-Widened",
+      "regime_id": "regime_4_noisy_aliasing_wall"
+    }
+  },
+  "note": "AI-written pre-registered Rule 2 freeze manifest (protocol v1.0.0) locked BEFORE running held-out seeds 6001..6040. Tests ScaleIrreducibility mechanisms across H1-H4, explicitly including H4 heavy observation aliasing + uncoupled stealth drain wall.",
+  "protocol_version": "1.0.0",
+  "regime_policies": {
+    "regime_1_greedy_lift_block": [
+      "Hierarchical-Headroom",
+      "Greedy-Scale0-Opt"
+    ],
+    "regime_2_interface_bottleneck": [
+      "Full-Depth-Policy",
+      "Truncated-Prefix-Summary"
+    ],
+    "regime_3_coupled_pooling_vs_withdrawal": [
+      "Pooled-Coupler",
+      "Withdrawn-Coupler"
+    ],
+    "regime_4_noisy_aliasing_wall": [
+      "Hierarchical-Headroom-Widened",
+      "Greedy-Scale0-Opt"
+    ]
+  },
+  "regimes": {
+    "regime_1_greedy_lift_block": {
+      "description": "Greedy depth-0 optimization leaves zero export margin for scale k+1.",
+      "external_inflow": 2.2,
+      "headroom_reserve_frac": 0.35,
+      "horizon": 40,
+      "init_reserve": 10.0,
+      "max_depth": 3,
+      "obs_noise_std": 0.2,
+      "pool_share": 0.0,
+      "rate_cap": 2,
+      "regime_id": "regime_1_greedy_lift_block",
+      "shock_prob": 0.18,
+      "shock_size": 1.8,
+      "stealth_drain": 0.0
+    },
+    "regime_2_interface_bottleneck": {
+      "description": "Truncated scalar summary aliases (m+1)^k = 27 rate contexts across k=3 stages.",
+      "external_inflow": 2.6,
+      "headroom_reserve_frac": 0.3,
+      "horizon": 40,
+      "init_reserve": 12.0,
+      "max_depth": 3,
+      "obs_noise_std": 0.15,
+      "pool_share": 0.0,
+      "rate_cap": 2,
+      "regime_id": "regime_2_interface_bottleneck",
+      "shock_prob": 0.15,
+      "shock_size": 1.4,
+      "stealth_drain": 0.0
+    },
+    "regime_3_coupled_pooling_vs_withdrawal": {
+      "description": "Alternating asymmetric shocks test symmetric pooling vs unilateral withdrawal cascade.",
+      "external_inflow": 1.0,
+      "headroom_reserve_frac": 0.4,
+      "horizon": 40,
+      "init_reserve": 7.0,
+      "max_depth": 2,
+      "obs_noise_std": 0.1,
+      "pool_share": 0.5,
+      "rate_cap": 2,
+      "regime_id": "regime_3_coupled_pooling_vs_withdrawal",
+      "shock_prob": 0.5,
+      "shock_size": 2.0,
+      "stealth_drain": 0.0
+    },
+    "regime_4_noisy_aliasing_wall": {
+      "description": "Rule 2 boundary wall: heavy observation aliasing (std=0.95) and stealth uncoupled drain.",
+      "external_inflow": 2.0,
+      "headroom_reserve_frac": 0.35,
+      "horizon": 40,
+      "init_reserve": 9.0,
+      "max_depth": 3,
+      "obs_noise_std": 0.95,
+      "pool_share": 0.0,
+      "rate_cap": 2,
+      "regime_id": "regime_4_noisy_aliasing_wall",
+      "shock_prob": 0.25,
+      "shock_size": 2.1,
+      "stealth_drain": 1.15
+    }
+  },
+  "source_hashes": {
+    "run_stress_lab.py": "c672b5d5fa4a200dc2104184328a4dcb4b5c245228e27d94c2d0cf47df8b002a",
+    "sim.py": "a765d03fd28e5854a3e2fe70cb444c3e4413250748d9664d4a70364b956a3a6d"
+  }
+}
