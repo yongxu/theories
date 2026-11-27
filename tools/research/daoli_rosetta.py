@@ -92,7 +92,7 @@ def verify_data(data: dict[str, Any], repo_root: Path = ROOT) -> list[str]:
         seen_ids.add(iid)
 
         for req in (
-            "zh_name", "en_name", "plain_zh", "plain_en",
+            "zh_name", "en_name", "classical_zh", "plain_zh", "plain_en",
             "premises_en", "premises_zh", "failure_wall_en", "failure_wall_zh",
             "true_overlap_en", "true_overlap_zh", "true_divergence_en", "true_divergence_zh",
             "diagnostic_question_en", "diagnostic_question_zh",
@@ -142,13 +142,13 @@ def render_en(data: dict[str, Any]) -> str:
         "",
         "## At a Glance: The Twelve Structural Invariants",
         "",
-        "| # | 道理 / Invariant | Plain-Language Core | Primary Lean Anchor | One Question to Ask Today |",
-        "|---:|---|---|---|---|",
+        "| # | 道理 / Invariant | Classical Chinese (文言) | Plain-Language Core | Primary Lean Anchor | One Question to Ask Today |",
+        "|---:|---|---|---|---|---|",
     ]
     for inv in invs:
         primary_lean = f"`{inv['lean_anchors'][0]}`"
         lines.append(
-            f"| {inv['order']} | [{inv['zh_name']} · {inv['en_name']}](#{inv['id']}) | {inv['plain_en']} | {primary_lean} | {inv['diagnostic_question_en']} |"
+            f"| {inv['order']} | [{inv['zh_name']} · {inv['en_name']}](#{inv['id']}) | {inv['classical_zh']} | {inv['plain_en']} | {primary_lean} | {inv['diagnostic_question_en']} |"
         )
     lines.extend([
         "",
@@ -156,7 +156,7 @@ def render_en(data: dict[str, Any]) -> str:
         "",
         "## Detailed Cross-Paradigm Rosetta Ledger",
         "",
-        "Each row states (1) the plain-language principle, (2) its exact receipt-verified Lean anchors, stated premises, and real-world/model failure walls, (3) how four distinct domains frame related patterns, and (4) **exact overlap vs. exact divergence** so traditions and formal proofs are never conflated.",
+        "Each row states (1) the Classical Chinese crystallization and plain-language principle, (2) its exact receipt-verified Lean anchors, stated premises, and real-world/model failure walls, (3) how four distinct domains frame related patterns, and (4) **exact overlap vs. exact divergence** so traditions and formal proofs are never conflated.",
         "",
     ])
     for inv in invs:
@@ -165,6 +165,8 @@ def render_en(data: dict[str, Any]) -> str:
         lines.extend([
             f"<a id=\"{inv['id']}\"></a>",
             f"### {inv['order']}. {inv['zh_name']} — {inv['en_name']}",
+            "",
+            f"**Classical Chinese (文言):** {inv['classical_zh']}",
             "",
             f"**Plain-language 道理:** {inv['plain_en']}",
             "",
@@ -213,13 +215,13 @@ def render_zh(data: dict[str, Any]) -> str:
         "",
         "## 总览：十二条结构不变量",
         "",
-        "| 序号 | 道理 | 一句人话 | 主 Lean 锚点 | 今天就可以问的一句话 |",
-        "|---:|---|---|---|---|",
+        "| 序号 | 道理 | 文言一言 | 一句人话 | 主 Lean 锚点 | 今天就可以问的一句话 |",
+        "|---:|---|---|---|---|---|",
     ]
     for inv in invs:
         primary_lean = f"`{inv['lean_anchors'][0]}`"
         lines.append(
-            f"| {inv['order']} | [{inv['zh_name']} · {inv['en_name']}](#{inv['id']}) | {inv['plain_zh']} | {primary_lean} | {inv['diagnostic_question_zh']} |"
+            f"| {inv['order']} | [{inv['zh_name']} · {inv['en_name']}](#{inv['id']}) | {inv['classical_zh']} | {inv['plain_zh']} | {primary_lean} | {inv['diagnostic_question_zh']} |"
         )
     lines.extend([
         "",
@@ -227,7 +229,7 @@ def render_zh(data: dict[str, Any]) -> str:
         "",
         "## 十二条道理跨范式罗塞塔对照详表",
         "",
-        "每一条都同时列出：（1）朴素一句道理，（2）已通过回执核对的 Lean 形式锚点、精确前提与现实撞墙之处，（3）四种不同语言世界如何谈论相近结构，以及（4）**真正重合之处 vs. 不可强行等同的分歧边界**。",
+        "每一条都同时列出：（1）文言凝练与朴素白话，（2）已通过回执核对的 Lean 形式锚点、精确前提与现实撞墙之处，（3）四种不同语言世界如何谈论相近结构，以及（4）**真正重合之处 vs. 不可强行等同的分歧边界**。",
         "",
     ])
     for inv in invs:
@@ -236,6 +238,8 @@ def render_zh(data: dict[str, Any]) -> str:
         lines.extend([
             f"<a id=\"{inv['id']}\"></a>",
             f"### {inv['order']}. {inv['zh_name']}（{inv['en_name']}）",
+            "",
+            f"**文言一言：** {inv['classical_zh']}",
             "",
             f"**朴素道理：** {inv['plain_zh']}",
             "",

@@ -10,29 +10,31 @@
 
 ## At a Glance: The Twelve Structural Invariants
 
-| # | 道理 / Invariant | Plain-Language Core | Primary Lean Anchor | One Question to Ask Today |
-|---:|---|---|---|---|
-| 1 | [相依而续 · Nothing Lasts Alone](#open-renewal) | No finite system that keeps taking or renewing can run forever sealed off from beyond itself; lasting requires ongoing exchange with what sustains it. | `Becoming.Flow.fed_from_beyond` | What external renewals quietly feed this system—and what happens when they stop? |
-| 2 | [视域即盲区 · Optimization Drains What It Cannot Read](#coupling-blindness) | Any selection can respond only to differences that couple into it; with trade-off room, optimizing a rising score pushes every unread support as low as any allowed outcome leaves it. | `Becoming.Flow.unselected_beyond_coupling` | Can two trajectories produce identical dashboard scores while one survives and the other collapses underneath? |
-| 3 | [众小成溃 · Individually Safe Draws Can Collapse the Whole](#joint-overdraw) | Takers each staying within renewal can jointly exceed it and end what all depend on; concurrent actors reading stale snapshots crash shared reserves that live post-commit rereads keep safe. | `Becoming.Flow.joint_excess_ends` | If every actor runs a locally approved action at the same time on stale snapshots, does the shared reserve still hold? |
-| 4 | [自指成锁 · A Rule Reset Only by Its Winners Locks (The Meta-Attractor)](#closed-capture) | When a selection rule is reset solely from the share it already favours, the loop locks—the meta-attractor—and keeps draining uncoupled losses past any bound until external evidence enters the rule. | `Becoming.ClosedCapture.lock_outlives_loss` | Who supplies the examples or votes that rewrite this system's scoring rule—and can those harmed by it ever turn the rule? |
-| 5 | [时不及救 · When Feedback Trails Drawdown, Truth Arrives Too Late](#cadence-headroom) | Identifying a failure and switching course both take time and reserve; if unavoidable net draw across the review-and-switchover window exceeds headroom above the floor, even a sound alarm arrives too late. | `Becoming.PacedStock.unrecoverable_cadence_impossibility` | Does our remaining reserve above the survival floor cover BOTH detection lag AND the draw of switching course? |
-| 6 | [和实生物 · Viability Lives in the Cone Between Blindness and Exhaustion](#viability-cone) | Partitions too coarse collapse from blindness; partitions too fine collapse from observation and coordination upkeep. In the modeled cone, viability requires `floor + V_O(b) + ifaceDraw(O) ≤ reserve`. | `GenerativeViability.boundary_sweet_spot_sandwich` | Where is this system currently failing—too coarse (blind to real differences) or too fine (bleeding headroom on overhead)? |
-| 7 | [合证破盲 · What Looks Fine Alone Breaks Together (Complementary Witnesses)](#complementary-witness) | Hidden drift and performative facades can look spotless on every single channel alone and under predictable schedules; exposing them requires complementary cross-channel witnesses and unannounced private challenges. | `Becoming.PerformativeRecognition.private_challenge_catches_facade_before_collapse` | Could an actor pass every single check individually—or memorize our audit schedule—while draining the real substrate? |
-| 8 | [共文成协 · Pooled Checkable Grammar Bridges Blind Paradigms—Yet Can Still Lag, Alias, or Be Captured](#shared-grammar) | Isolated local readings, constant slogans, and blind constant throttling all fail joint reserve+service viability in closed loop; pooling complementary views into a checkable 1-bit written invariant restores infinite viability—yet a captured or heavily aliased shared grammar performs worse than decentralized local stewardship. | `Becoming.SharedGrammarCoordination.no_obsA_policy_closed_loop_viable` | Does our shared standard pool complementary evidence faster than drain—and can local dissent still override it if the standard gets captured or noisy? |
-| 9 | [跨阶有界 · Coarse Scales Can Hide Lethal Splits (Scale Irreducibility)](#scale-irreducibility) | Macro summaries are not lossless compressions of micro dynamics: whenever coarse-graining merges a viable micro-history with a collapsing one (a fiber split), no macro-only criterion can be both sound and complete. | `Becoming.OplaxHistory.fiberSplit_refutes_macro_viability_soundness` | What micro-level distinctions did our summary throw away—and could two states inside the same summary bucket have opposite fates? |
-| 10 | [底异律分 · Some Laws Hold Everywhere; Others Break Under Non-Commutation](#substrate-periodic-table) | Core quotient-blindness and data-processing invariants hold across deterministic relations (`L1`), classical probability (`L2`), and quantum operator algebras (`L3`), whereas joint tables, non-disturbing measurement, and local Bell bounds break under non-commutation. | `UniversalKernel.universal_kernel_periodic_table_synthesis` | Are we relying on a substrate-universal law—or on a special commutative shortcut that breaks in this regime? |
-| 11 | [有限不保永安 · Finite Passing Logs Can Refute, Never Eternally Certify](#anti-green-light) | Passing finitely many checks rules out observed violations, never future or unread ones. A sound finite monitor can refute or stay undecided, and never certifies an eternal safety premise from finite logs. | `Becoming.PremiseRecognition.monitorVerdict_never_true` | What observable failure would force us to admit our current safety premise is wrong—and is anything actually watching for it? |
-| 12 | [理不代德 · Dynamics Never Dictate Whose Loss Counts (The Ethics of 生生)](#not-entails-shengsheng) | Dynamics map what lasts, locks, or breaks—and who bears each loss—yet a dynamical law that never mentions evaluative scope cannot fix it (`not_entails`). Counting one-way dependents whose harm never returns is our explicit open commitment: the ethics of 生生. | `Becoming.ReadsOnlyDynamics.not_entails` | Who bears the one-way losses of this course whose harm will never bounce back onto us—and are we choosing to count them? |
+| # | 道理 / Invariant | Classical Chinese (文言) | Plain-Language Core | Primary Lean Anchor | One Question to Ask Today |
+|---:|---|---|---|---|---|
+| 1 | [相依而续 · Nothing Lasts Alone](#open-renewal) | 有限而取耗者，不得闭自久，必资外续。 | No finite system that keeps taking or renewing can run forever sealed off from beyond itself; lasting requires ongoing exchange with what sustains it. | `Becoming.Flow.fed_from_beyond` | What external renewals quietly feed this system—and what happens when they stop? |
+| 2 | [视域即盲区 · Optimization Drains What It Cannot Read](#coupling-blindness) | 择唯应所及；若有余可易，极所计则抑所不及。 | Any selection can respond only to differences that couple into it; with trade-off room, optimizing a rising score pushes every unread support as low as any allowed outcome leaves it. | `Becoming.Flow.unselected_beyond_coupling` | Can two trajectories produce identical dashboard scores while one survives and the other collapses underneath? |
+| 3 | [众小成溃 · Individually Safe Draws Can Collapse the Whole](#joint-overdraw) | 各守其分，合取过生则竭；据旧并行必溃，承后重读乃全。 | Takers each staying within renewal can jointly exceed it and end what all depend on; concurrent actors reading stale snapshots crash shared reserves that live post-commit rereads keep safe. | `Becoming.Flow.joint_excess_ends` | If every actor runs a locally approved action at the same time on stale snapshots, does the shared reserve still hold? |
+| 4 | [自指成锁 · A Rule Reset Only by Its Winners Locks (The Meta-Attractor)](#closed-capture) | 法唯取材于所偏者，必自固而外损无已；纳外损入法，乃可转。 | When a selection rule is reset solely from the share it already favours, the loop locks—the meta-attractor—and keeps draining uncoupled losses past any bound until external evidence enters the rule. | `Becoming.ClosedCapture.lock_outlives_loss` | Who supplies the examples or votes that rewrite this system's scoring rule—and can those harmed by it ever turn the rule? |
+| 5 | [时不及救 · When Feedback Trails Drawdown, Truth Arrives Too Late](#cadence-headroom) | 察有迟，转有耗；迟耗过余，虽明必不及，余足乃存。 | Identifying a failure and switching course both take time and reserve; if unavoidable net draw across the review-and-switchover window exceeds headroom above the floor, even a sound alarm arrives too late. | `Becoming.PacedStock.unrecoverable_cadence_impossibility` | Does our remaining reserve above the survival floor cover BOTH detection lag AND the draw of switching course? |
+| 6 | [和实生物 · Viability Lives in the Cone Between Blindness and Exhaustion](#viability-cone) | 过粗则盲，过细则耗；和以保异、节以养余，存乎二墙之间。 | Partitions too coarse collapse from blindness; partitions too fine collapse from observation and coordination upkeep. In the modeled cone, viability requires `floor + V_O(b) + ifaceDraw(O) ≤ reserve`. | `GenerativeViability.boundary_sweet_spot_sandwich` | Where is this system currently failing—too coarse (blind to real differences) or too fine (bleeding headroom on overhead)? |
+| 7 | [合证破盲 · What Looks Fine Alone Breaks Together (Complementary Witnesses)](#complementary-witness) | 独察易饰，期检易伪；唯异径合证、不期而验，乃破其假。 | Hidden drift and performative facades can look spotless on every single channel alone and under predictable schedules; exposing them requires complementary cross-channel witnesses and unannounced private challenges. | `Becoming.PerformativeRecognition.private_challenge_catches_facade_before_collapse` | Could an actor pass every single check individually—or memorize our audit schedule—while draining the real substrate? |
+| 8 | [共文成协 · Pooled Checkable Grammar Bridges Blind Paradigms—Yet Can Still Lag, Alias, or Be Captured](#shared-grammar) | 偏视空言皆不济，合迹立文乃共行；然文滞或见劫，反甚于各守。 | Isolated local readings, constant slogans, and blind constant throttling all fail joint reserve+service viability in closed loop; pooling complementary views into a checkable 1-bit written invariant restores infinite viability—yet a captured or heavily aliased shared grammar performs worse than decentralized local stewardship. | `Becoming.SharedGrammarCoordination.no_obsA_policy_closed_loop_viable` | Does our shared standard pool complementary evidence faster than drain—and can local dissent still override it if the standard gets captured or noisy? |
+| 9 | [跨阶有界 · Coarse Scales Can Hide Lethal Splits (Scale Irreducibility)](#scale-irreducibility) | 粗约苟混存亡于一像，则总判必失；唯纤维不裂、或加护乃信。 | Macro summaries are not lossless compressions of micro dynamics: whenever coarse-graining merges a viable micro-history with a collapsing one (a fiber split), no macro-only criterion can be both sound and complete. | `Becoming.OplaxHistory.fiberSplit_refutes_macro_viability_soundness` | What micro-level distinctions did our summary throw away—and could two states inside the same summary bucket have opposite fates? |
+| 10 | [底异律分 · Some Laws Hold Everywhere; Others Break Under Non-Commutation](#substrate-periodic-table) | 盲区不生智，三层同守；若观者相扰不可易，则并观无扰之常例废。 | Core quotient-blindness and data-processing invariants hold across deterministic relations (`L1`), classical probability (`L2`), and quantum operator algebras (`L3`), whereas joint tables, non-disturbing measurement, and local Bell bounds break under non-commutation. | `UniversalKernel.universal_kernel_periodic_table_synthesis` | Are we relying on a substrate-universal law—or on a special commutative shortcut that breaks in this regime? |
+| 11 | [有限不保永安 · Finite Passing Logs Can Refute, Never Eternally Certify](#anti-green-light) | 有限之验，可以证伪，不可以保永安；未败者唯待察，非绿灯也。 | Passing finitely many checks rules out observed violations, never future or unread ones. A sound finite monitor can refute or stay undecided, and never certifies an eternal safety premise from finite logs. | `Becoming.PremiseRecognition.monitorVerdict_never_true` | What observable failure would force us to admit our current safety premise is wrong—and is anything actually watching for it? |
+| 12 | [理不代德 · Dynamics Never Dictate Whose Loss Counts (The Ethics of 生生)](#not-entails-shengsheng) | 理唯明势之存亡，不言谁损当计；计及无报之弱者，乃生生之自择。 | Dynamics map what lasts, locks, or breaks—and who bears each loss—yet a dynamical law that never mentions evaluative scope cannot fix it (`not_entails`). Counting one-way dependents whose harm never returns is our explicit open commitment: the ethics of 生生. | `Becoming.ReadsOnlyDynamics.not_entails` | Who bears the one-way losses of this course whose harm will never bounce back onto us—and are we choosing to count them? |
 
 ---
 
 ## Detailed Cross-Paradigm Rosetta Ledger
 
-Each row states (1) the plain-language principle, (2) its exact receipt-verified Lean anchors, stated premises, and real-world/model failure walls, (3) how four distinct domains frame related patterns, and (4) **exact overlap vs. exact divergence** so traditions and formal proofs are never conflated.
+Each row states (1) the Classical Chinese crystallization and plain-language principle, (2) its exact receipt-verified Lean anchors, stated premises, and real-world/model failure walls, (3) how four distinct domains frame related patterns, and (4) **exact overlap vs. exact divergence** so traditions and formal proofs are never conflated.
 
 <a id="open-renewal"></a>
 ### 1. 相依而续 — Nothing Lasts Alone
+
+**Classical Chinese (文言):** 有限而取耗者，不得闭自久，必资外续。
 
 **Plain-language 道理:** No finite system that keeps taking or renewing can run forever sealed off from beyond itself; lasting requires ongoing exchange with what sustains it.
 
@@ -54,6 +56,8 @@ Each row states (1) the plain-language principle, (2) its exact receipt-verified
 <a id="coupling-blindness"></a>
 ### 2. 视域即盲区 — Optimization Drains What It Cannot Read
 
+**Classical Chinese (文言):** 择唯应所及；若有余可易，极所计则抑所不及。
+
 **Plain-language 道理:** Any selection can respond only to differences that couple into it; with trade-off room, optimizing a rising score pushes every unread support as low as any allowed outcome leaves it.
 
 - **Lean anchors (verified in passed receipts):** `Becoming.Flow.unselected_beyond_coupling`, `Becoming.Optimum.least_of_room`, `Becoming.agree_refutes_factorizing_cert` (records: [`what-an-optimum-does-beyond-what-couples-in`](results/records/what-an-optimum-does-beyond-what-couples-in.md))
@@ -73,6 +77,8 @@ Each row states (1) the plain-language principle, (2) its exact receipt-verified
 
 <a id="joint-overdraw"></a>
 ### 3. 众小成溃 — Individually Safe Draws Can Collapse the Whole
+
+**Classical Chinese (文言):** 各守其分，合取过生则竭；据旧并行必溃，承后重读乃全。
 
 **Plain-language 道理:** Takers each staying within renewal can jointly exceed it and end what all depend on; concurrent actors reading stale snapshots crash shared reserves that live post-commit rereads keep safe.
 
@@ -94,6 +100,8 @@ Each row states (1) the plain-language principle, (2) its exact receipt-verified
 <a id="closed-capture"></a>
 ### 4. 自指成锁 — A Rule Reset Only by Its Winners Locks (The Meta-Attractor)
 
+**Classical Chinese (文言):** 法唯取材于所偏者，必自固而外损无已；纳外损入法，乃可转。
+
 **Plain-language 道理:** When a selection rule is reset solely from the share it already favours, the loop locks—the meta-attractor—and keeps draining uncoupled losses past any bound until external evidence enters the rule.
 
 - **Lean anchors (verified in passed receipts):** `Becoming.ClosedCapture.lock_outlives_loss`, `Becoming.ClosedCapture.turned_by_loss` (records: [`closed-capture`](results/records/closed-capture.md))
@@ -113,6 +121,8 @@ Each row states (1) the plain-language principle, (2) its exact receipt-verified
 
 <a id="cadence-headroom"></a>
 ### 5. 时不及救 — When Feedback Trails Drawdown, Truth Arrives Too Late
+
+**Classical Chinese (文言):** 察有迟，转有耗；迟耗过余，虽明必不及，余足乃存。
 
 **Plain-language 道理:** Identifying a failure and switching course both take time and reserve; if unavoidable net draw across the review-and-switchover window exceeds headroom above the floor, even a sound alarm arrives too late.
 
@@ -134,6 +144,8 @@ Each row states (1) the plain-language principle, (2) its exact receipt-verified
 <a id="viability-cone"></a>
 ### 6. 和实生物 — Viability Lives in the Cone Between Blindness and Exhaustion
 
+**Classical Chinese (文言):** 过粗则盲，过细则耗；和以保异、节以养余，存乎二墙之间。
+
 **Plain-language 道理:** Partitions too coarse collapse from blindness; partitions too fine collapse from observation and coordination upkeep. In the modeled cone, viability requires `floor + V_O(b) + ifaceDraw(O) ≤ reserve`.
 
 - **Lean anchors (verified in passed receipts):** `GenerativeViability.boundary_sweet_spot_sandwich`, `GenerativeViability.headroom_gated_refinement_bound_and_kernel`, `GenerativeViability.inductiveRenewSafe_gives_certificate` (records: [`generative-viability-core`](results/records/generative-viability-core.md))
@@ -153,6 +165,8 @@ Each row states (1) the plain-language principle, (2) its exact receipt-verified
 
 <a id="complementary-witness"></a>
 ### 7. 合证破盲 — What Looks Fine Alone Breaks Together (Complementary Witnesses)
+
+**Classical Chinese (文言):** 独察易饰，期检易伪；唯异径合证、不期而验，乃破其假。
 
 **Plain-language 道理:** Hidden drift and performative facades can look spotless on every single channel alone and under predictable schedules; exposing them requires complementary cross-channel witnesses and unannounced private challenges.
 
@@ -174,6 +188,8 @@ Each row states (1) the plain-language principle, (2) its exact receipt-verified
 <a id="shared-grammar"></a>
 ### 8. 共文成协 — Pooled Checkable Grammar Bridges Blind Paradigms—Yet Can Still Lag, Alias, or Be Captured
 
+**Classical Chinese (文言):** 偏视空言皆不济，合迹立文乃共行；然文滞或见劫，反甚于各守。
+
 **Plain-language 道理:** Isolated local readings, constant slogans, and blind constant throttling all fail joint reserve+service viability in closed loop; pooling complementary views into a checkable 1-bit written invariant restores infinite viability—yet a captured or heavily aliased shared grammar performs worse than decentralized local stewardship.
 
 - **Lean anchors (verified in passed receipts):** `Becoming.SharedGrammarCoordination.no_obsA_policy_closed_loop_viable`, `Becoming.SharedGrammarCoordination.pooled_written_invariant_viable_forever`, `Becoming.SharedGrammarCoordination.paced_grammar_cadence_dichotomy_witness`, `Becoming.SharedGrammarCoordination.captured_grammar_outlives_unread_loss` (records: [`common-responses-across-question-languages`](results/records/common-responses-across-question-languages.md))
@@ -193,6 +209,8 @@ Each row states (1) the plain-language principle, (2) its exact receipt-verified
 
 <a id="scale-irreducibility"></a>
 ### 9. 跨阶有界 — Coarse Scales Can Hide Lethal Splits (Scale Irreducibility)
+
+**Classical Chinese (文言):** 粗约苟混存亡于一像，则总判必失；唯纤维不裂、或加护乃信。
 
 **Plain-language 道理:** Macro summaries are not lossless compressions of micro dynamics: whenever coarse-graining merges a viable micro-history with a collapsing one (a fiber split), no macro-only criterion can be both sound and complete.
 
@@ -214,6 +232,8 @@ Each row states (1) the plain-language principle, (2) its exact receipt-verified
 <a id="substrate-periodic-table"></a>
 ### 10. 底异律分 — Some Laws Hold Everywhere; Others Break Under Non-Commutation
 
+**Classical Chinese (文言):** 盲区不生智，三层同守；若观者相扰不可易，则并观无扰之常例废。
+
 **Plain-language 道理:** Core quotient-blindness and data-processing invariants hold across deterministic relations (`L1`), classical probability (`L2`), and quantum operator algebras (`L3`), whereas joint tables, non-disturbing measurement, and local Bell bounds break under non-commutation.
 
 - **Lean anchors (verified in passed receipts):** `UniversalKernel.universal_kernel_periodic_table_synthesis`, `QuantumOperatorLayer.pauli_xz_no_joint_povm`, `QuantumOperatorLayer.three_layer_operator_synthesis` (records: [`universal-process-kernel-and-periodic-table`](results/records/universal-process-kernel-and-periodic-table.md), [`quantum-operator-layer-three-layer-architecture`](results/records/quantum-operator-layer-three-layer-architecture.md))
@@ -234,6 +254,8 @@ Each row states (1) the plain-language principle, (2) its exact receipt-verified
 <a id="anti-green-light"></a>
 ### 11. 有限不保永安 — Finite Passing Logs Can Refute, Never Eternally Certify
 
+**Classical Chinese (文言):** 有限之验，可以证伪，不可以保永安；未败者唯待察，非绿灯也。
+
 **Plain-language 道理:** Passing finitely many checks rules out observed violations, never future or unread ones. A sound finite monitor can refute or stay undecided, and never certifies an eternal safety premise from finite logs.
 
 - **Lean anchors (verified in passed receipts):** `Becoming.PremiseRecognition.monitorVerdict_never_true`, `Becoming.PremiseRecognition.monitorVerdict_sound_refuted`, `Becoming.PremiseRecognition.slack_handoff_tight` (records: [`premise-recognition-envelope-and-refutability`](results/records/premise-recognition-envelope-and-refutability.md))
@@ -253,6 +275,8 @@ Each row states (1) the plain-language principle, (2) its exact receipt-verified
 
 <a id="not-entails-shengsheng"></a>
 ### 12. 理不代德 — Dynamics Never Dictate Whose Loss Counts (The Ethics of 生生)
+
+**Classical Chinese (文言):** 理唯明势之存亡，不言谁损当计；计及无报之弱者，乃生生之自择。
 
 **Plain-language 道理:** Dynamics map what lasts, locks, or breaks—and who bears each loss—yet a dynamical law that never mentions evaluative scope cannot fix it (`not_entails`). Counting one-way dependents whose harm never returns is our explicit open commitment: the ethics of 生生.
 

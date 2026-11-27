@@ -37,8 +37,15 @@ class DaoliRosettaTests(unittest.TestCase):
         data = json.loads(dr.DATA_PATH.read_text(encoding="utf-8"))
         self.assertTrue(dr.OUT_EN.is_file(), "DAOLI-ROSETTA.md missing")
         self.assertTrue(dr.OUT_ZH.is_file(), "DAOLI-ROSETTA.zh.md missing")
-        self.assertEqual(dr.OUT_EN.read_text(encoding="utf-8"), dr.render_en(data))
-        self.assertEqual(dr.OUT_ZH.read_text(encoding="utf-8"), dr.render_zh(data))
+        en_text = dr.render_en(data)
+        zh_text = dr.render_zh(data)
+        self.assertIn("| Classical Chinese (文言) |", en_text)
+        self.assertIn("| 文言一言 |", zh_text)
+        for inv in data["invariants"]:
+            self.assertIn(inv["classical_zh"], zh_text)
+            self.assertIn(inv["classical_zh"], en_text)
+        self.assertEqual(dr.OUT_EN.read_text(encoding="utf-8"), en_text)
+        self.assertEqual(dr.OUT_ZH.read_text(encoding="utf-8"), zh_text)
 
 
 if __name__ == "__main__":

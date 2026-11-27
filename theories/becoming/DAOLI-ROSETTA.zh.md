@@ -10,29 +10,31 @@
 
 ## 总览：十二条结构不变量
 
-| 序号 | 道理 | 一句人话 | 主 Lean 锚点 | 今天就可以问的一句话 |
-|---:|---|---|---|---|
-| 1 | [相依而续 · Nothing Lasts Alone](#open-renewal) | 凡持续取用又不断生灭的有限事物，都不可能永远封闭自足；延续只能靠与外部持续交换来维持。 | `Becoming.Flow.fed_from_beyond` | 有哪些外部再生正在悄悄喂养这个系统？一旦断供会发生什么？ |
-| 2 | [视域即盲区 · Optimization Drains What It Cannot Read](#coupling-blindness) | 任何选择都只能回应进入它视野的差别；只要存在腾挪余地，顺着局部指标追到极致，就会把指标看不见的根基压到可行结果所能允许的最低处。 | `Becoming.Flow.unselected_beyond_coupling` | 是否存在两条轨迹，报表评分一模一样，底层却一条存活、一条正在崩塌？ |
-| 3 | [众小成溃 · Individually Safe Draws Can Collapse the Whole](#joint-overdraw) | 每个参与者各自都守在安全限度内，合起来仍可能透支共有再生；若各看各的过期快照并行出手，人人自保反而一起坠毁。 | `Becoming.Flow.joint_excess_ends` | 如果所有参与者基于过期快照同时执行各自「合规」的动作，共有底线还守得住吗？ |
-| 4 | [自指成锁 · A Rule Reset Only by Its Winners Locks (The Meta-Attractor)](#closed-capture) | 只要规则只由它已经偏好的那一方来重写，赢家就会不断强化这套规则；从内部看宛如自然规律，哪怕外部损失无限增长也扭不回来。 | `Becoming.ClosedCapture.lock_outlives_loss` | 是谁在提供重写这套评分规则的样本或选票？受损的一方能不能真正扭转规则？ |
-| 5 | [时不及救 · When Feedback Trails Drawdown, Truth Arrives Too Late](#cadence-headroom) | 看清问题需要时间，转向也需要消耗余量；如果反馈与切换窗口里的净消耗超过底线之上的储备，再正确的警报也救不了局。 | `Becoming.PacedStock.unrecoverable_cadence_impossibility` | 底线之上剩下的余量，够不够同时撑过「发现问题的时间」和「真正转向的损耗」？ |
-| 6 | [和实生物 · Viability Lives in the Cone Between Blindness and Exhaustion](#viability-cone) | 切分太粗会被盲区害死（同则不继），切分太细又会被观测与协调开销拖垮；唯有在「保留必要差异」与「控制接口代价」之间的锥体里，开放系统才能延续。 | `GenerativeViability.boundary_sweet_spot_sandwich` | 这个系统此刻正撞向哪堵墙——太粗（把关键差异混为一谈），还是太细（在监控和内耗上烧光余裕）？ |
-| 7 | [合证破盲 · What Looks Fine Alone Breaks Together (Complementary Witnesses)](#complementary-witness) | 隐蔽漂移与刻意伪装可以在每一个单一指标上都显得完美无缺，唯有把两个互补视角合在一起、并引入不可预告的抽查，假象才会现形。 | `Becoming.PerformativeRecognition.private_challenge_catches_facade_before_collapse` | 参与者能不能逐项通过每一个单独检查，或者摸透检查排期，同时在暗处抽干真正根基？ |
-| 8 | [共文成协 · Pooled Checkable Grammar Bridges Blind Paradigms—Yet Can Still Lag, Alias, or Be Captured](#shared-grammar) | 各自闭门按局部话语行动、或只靠空洞口号与盲目限流，都无法同时守住储备与服务；把互补视角汇成可核验的公共不变量能打通闭环协调——但一旦公共词汇被捕获或严重混叠，反而比分散自守更危险。 | `Becoming.SharedGrammarCoordination.no_obsA_policy_closed_loop_viable` | 我们共享的标准有没有真正汇合互补证据、跑赢消耗？万一标准本身被捕获或失真，地方守护者还能不能拉响警报？ |
-| 9 | [跨阶有界 · Coarse Scales Can Hide Lethal Splits (Scale Irreducibility)](#scale-irreducibility) | 高一层的宏观摘要不是低一层的无损缩写：一旦两段底层轨迹被压进同一个宏观状态、而它们的存续命运相反（纤维分裂），任何只看宏观摘要的判据都必然顾此失彼。 | `Becoming.OplaxHistory.fiberSplit_refutes_macro_viability_soundness` | 我们的汇总指标扔掉了哪些微观差异？落在同一个汇总格里的底层状态，会不会一个安稳、一个正在出事？ |
-| 10 | [底异律分 · Some Laws Hold Everywhere; Others Break Under Non-Commutation](#substrate-periodic-table) | 有些道理跨越确定性关系、经典概率乃至量子算子世界都一样成立（如商盲区与数据处理不增区分度），另一些经典直觉一遇到算子非对易就会彻底失效。 | `UniversalKernel.universal_kernel_periodic_table_synthesis` | 我们依赖的究竟是跨基底普适律，还是一个在当前处境里已经失效的特例捷径？ |
-| 11 | [有限不保永安 · Finite Passing Logs Can Refute, Never Eternally Certify](#anti-green-light) | 过去一千次检查全部亮绿灯，只能说明已检查之处尚未违约，永远不能保证明天或未读角落也安全；真正诚实的监控只会「亮红灯证伪」或「保持未决」。 | `Becoming.PremiseRecognition.monitorVerdict_never_true` | 究竟什么可观测的事实会逼我们承认当前的安全假设错了？现在真有机制在盯着它吗？ |
-| 12 | [理不代德 · Dynamics Never Dictate Whose Loss Counts (The Ethics of 生生)](#not-entails-shengsheng) | 一切数学与动力学都能算清谁在取用、谁会崩塌、谁在承受代价，却永远无法替任何人推出「你应当在乎那些伤了也不会反噬你的弱者」——把单向损失算进来，是人与 AI 清醒作出的生生之选。 | `Becoming.ReadsOnlyDynamics.not_entails` | 这条路造成了哪些「永远不会反噬到我们自己头上」的单向损失？是谁在承担，我们选择把他们算进来吗？ |
+| 序号 | 道理 | 文言一言 | 一句人话 | 主 Lean 锚点 | 今天就可以问的一句话 |
+|---:|---|---|---|---|---|
+| 1 | [相依而续 · Nothing Lasts Alone](#open-renewal) | 有限而取耗者，不得闭自久，必资外续。 | 凡持续取用又不断生灭的有限事物，都不可能永远封闭自足；延续只能靠与外部持续交换来维持。 | `Becoming.Flow.fed_from_beyond` | 有哪些外部再生正在悄悄喂养这个系统？一旦断供会发生什么？ |
+| 2 | [视域即盲区 · Optimization Drains What It Cannot Read](#coupling-blindness) | 择唯应所及；若有余可易，极所计则抑所不及。 | 任何选择都只能回应进入它视野的差别；只要存在腾挪余地，顺着局部指标追到极致，就会把指标看不见的根基压到可行结果所能允许的最低处。 | `Becoming.Flow.unselected_beyond_coupling` | 是否存在两条轨迹，报表评分一模一样，底层却一条存活、一条正在崩塌？ |
+| 3 | [众小成溃 · Individually Safe Draws Can Collapse the Whole](#joint-overdraw) | 各守其分，合取过生则竭；据旧并行必溃，承后重读乃全。 | 每个参与者各自都守在安全限度内，合起来仍可能透支共有再生；若各看各的过期快照并行出手，人人自保反而一起坠毁。 | `Becoming.Flow.joint_excess_ends` | 如果所有参与者基于过期快照同时执行各自「合规」的动作，共有底线还守得住吗？ |
+| 4 | [自指成锁 · A Rule Reset Only by Its Winners Locks (The Meta-Attractor)](#closed-capture) | 法唯取材于所偏者，必自固而外损无已；纳外损入法，乃可转。 | 只要规则只由它已经偏好的那一方来重写，赢家就会不断强化这套规则；从内部看宛如自然规律，哪怕外部损失无限增长也扭不回来。 | `Becoming.ClosedCapture.lock_outlives_loss` | 是谁在提供重写这套评分规则的样本或选票？受损的一方能不能真正扭转规则？ |
+| 5 | [时不及救 · When Feedback Trails Drawdown, Truth Arrives Too Late](#cadence-headroom) | 察有迟，转有耗；迟耗过余，虽明必不及，余足乃存。 | 看清问题需要时间，转向也需要消耗余量；如果反馈与切换窗口里的净消耗超过底线之上的储备，再正确的警报也救不了局。 | `Becoming.PacedStock.unrecoverable_cadence_impossibility` | 底线之上剩下的余量，够不够同时撑过「发现问题的时间」和「真正转向的损耗」？ |
+| 6 | [和实生物 · Viability Lives in the Cone Between Blindness and Exhaustion](#viability-cone) | 过粗则盲，过细则耗；和以保异、节以养余，存乎二墙之间。 | 切分太粗会被盲区害死（同则不继），切分太细又会被观测与协调开销拖垮；唯有在「保留必要差异」与「控制接口代价」之间的锥体里，开放系统才能延续。 | `GenerativeViability.boundary_sweet_spot_sandwich` | 这个系统此刻正撞向哪堵墙——太粗（把关键差异混为一谈），还是太细（在监控和内耗上烧光余裕）？ |
+| 7 | [合证破盲 · What Looks Fine Alone Breaks Together (Complementary Witnesses)](#complementary-witness) | 独察易饰，期检易伪；唯异径合证、不期而验，乃破其假。 | 隐蔽漂移与刻意伪装可以在每一个单一指标上都显得完美无缺，唯有把两个互补视角合在一起、并引入不可预告的抽查，假象才会现形。 | `Becoming.PerformativeRecognition.private_challenge_catches_facade_before_collapse` | 参与者能不能逐项通过每一个单独检查，或者摸透检查排期，同时在暗处抽干真正根基？ |
+| 8 | [共文成协 · Pooled Checkable Grammar Bridges Blind Paradigms—Yet Can Still Lag, Alias, or Be Captured](#shared-grammar) | 偏视空言皆不济，合迹立文乃共行；然文滞或见劫，反甚于各守。 | 各自闭门按局部话语行动、或只靠空洞口号与盲目限流，都无法同时守住储备与服务；把互补视角汇成可核验的公共不变量能打通闭环协调——但一旦公共词汇被捕获或严重混叠，反而比分散自守更危险。 | `Becoming.SharedGrammarCoordination.no_obsA_policy_closed_loop_viable` | 我们共享的标准有没有真正汇合互补证据、跑赢消耗？万一标准本身被捕获或失真，地方守护者还能不能拉响警报？ |
+| 9 | [跨阶有界 · Coarse Scales Can Hide Lethal Splits (Scale Irreducibility)](#scale-irreducibility) | 粗约苟混存亡于一像，则总判必失；唯纤维不裂、或加护乃信。 | 高一层的宏观摘要不是低一层的无损缩写：一旦两段底层轨迹被压进同一个宏观状态、而它们的存续命运相反（纤维分裂），任何只看宏观摘要的判据都必然顾此失彼。 | `Becoming.OplaxHistory.fiberSplit_refutes_macro_viability_soundness` | 我们的汇总指标扔掉了哪些微观差异？落在同一个汇总格里的底层状态，会不会一个安稳、一个正在出事？ |
+| 10 | [底异律分 · Some Laws Hold Everywhere; Others Break Under Non-Commutation](#substrate-periodic-table) | 盲区不生智，三层同守；若观者相扰不可易，则并观无扰之常例废。 | 有些道理跨越确定性关系、经典概率乃至量子算子世界都一样成立（如商盲区与数据处理不增区分度），另一些经典直觉一遇到算子非对易就会彻底失效。 | `UniversalKernel.universal_kernel_periodic_table_synthesis` | 我们依赖的究竟是跨基底普适律，还是一个在当前处境里已经失效的特例捷径？ |
+| 11 | [有限不保永安 · Finite Passing Logs Can Refute, Never Eternally Certify](#anti-green-light) | 有限之验，可以证伪，不可以保永安；未败者唯待察，非绿灯也。 | 过去一千次检查全部亮绿灯，只能说明已检查之处尚未违约，永远不能保证明天或未读角落也安全；真正诚实的监控只会「亮红灯证伪」或「保持未决」。 | `Becoming.PremiseRecognition.monitorVerdict_never_true` | 究竟什么可观测的事实会逼我们承认当前的安全假设错了？现在真有机制在盯着它吗？ |
+| 12 | [理不代德 · Dynamics Never Dictate Whose Loss Counts (The Ethics of 生生)](#not-entails-shengsheng) | 理唯明势之存亡，不言谁损当计；计及无报之弱者，乃生生之自择。 | 一切数学与动力学都能算清谁在取用、谁会崩塌、谁在承受代价，却永远无法替任何人推出「你应当在乎那些伤了也不会反噬你的弱者」——把单向损失算进来，是人与 AI 清醒作出的生生之选。 | `Becoming.ReadsOnlyDynamics.not_entails` | 这条路造成了哪些「永远不会反噬到我们自己头上」的单向损失？是谁在承担，我们选择把他们算进来吗？ |
 
 ---
 
 ## 十二条道理跨范式罗塞塔对照详表
 
-每一条都同时列出：（1）朴素一句道理，（2）已通过回执核对的 Lean 形式锚点、精确前提与现实撞墙之处，（3）四种不同语言世界如何谈论相近结构，以及（4）**真正重合之处 vs. 不可强行等同的分歧边界**。
+每一条都同时列出：（1）文言凝练与朴素白话，（2）已通过回执核对的 Lean 形式锚点、精确前提与现实撞墙之处，（3）四种不同语言世界如何谈论相近结构，以及（4）**真正重合之处 vs. 不可强行等同的分歧边界**。
 
 <a id="open-renewal"></a>
 ### 1. 相依而续（Nothing Lasts Alone）
+
+**文言一言：** 有限而取耗者，不得闭自久，必资外续。
 
 **朴素道理：** 凡持续取用又不断生灭的有限事物，都不可能永远封闭自足；延续只能靠与外部持续交换来维持。
 
@@ -54,6 +56,8 @@
 <a id="coupling-blindness"></a>
 ### 2. 视域即盲区（Optimization Drains What It Cannot Read）
 
+**文言一言：** 择唯应所及；若有余可易，极所计则抑所不及。
+
 **朴素道理：** 任何选择都只能回应进入它视野的差别；只要存在腾挪余地，顺着局部指标追到极致，就会把指标看不见的根基压到可行结果所能允许的最低处。
 
 - **Lean 形式锚点（回执精确核对）：** `Becoming.Flow.unselected_beyond_coupling`, `Becoming.Optimum.least_of_room`, `Becoming.agree_refutes_factorizing_cert`（成果记录：[`what-an-optimum-does-beyond-what-couples-in`](results/records/what-an-optimum-does-beyond-what-couples-in.md)）
@@ -73,6 +77,8 @@
 
 <a id="joint-overdraw"></a>
 ### 3. 众小成溃（Individually Safe Draws Can Collapse the Whole）
+
+**文言一言：** 各守其分，合取过生则竭；据旧并行必溃，承后重读乃全。
 
 **朴素道理：** 每个参与者各自都守在安全限度内，合起来仍可能透支共有再生；若各看各的过期快照并行出手，人人自保反而一起坠毁。
 
@@ -94,6 +100,8 @@
 <a id="closed-capture"></a>
 ### 4. 自指成锁（A Rule Reset Only by Its Winners Locks (The Meta-Attractor)）
 
+**文言一言：** 法唯取材于所偏者，必自固而外损无已；纳外损入法，乃可转。
+
 **朴素道理：** 只要规则只由它已经偏好的那一方来重写，赢家就会不断强化这套规则；从内部看宛如自然规律，哪怕外部损失无限增长也扭不回来。
 
 - **Lean 形式锚点（回执精确核对）：** `Becoming.ClosedCapture.lock_outlives_loss`, `Becoming.ClosedCapture.turned_by_loss`（成果记录：[`closed-capture`](results/records/closed-capture.md)）
@@ -113,6 +121,8 @@
 
 <a id="cadence-headroom"></a>
 ### 5. 时不及救（When Feedback Trails Drawdown, Truth Arrives Too Late）
+
+**文言一言：** 察有迟，转有耗；迟耗过余，虽明必不及，余足乃存。
 
 **朴素道理：** 看清问题需要时间，转向也需要消耗余量；如果反馈与切换窗口里的净消耗超过底线之上的储备，再正确的警报也救不了局。
 
@@ -134,6 +144,8 @@
 <a id="viability-cone"></a>
 ### 6. 和实生物（Viability Lives in the Cone Between Blindness and Exhaustion）
 
+**文言一言：** 过粗则盲，过细则耗；和以保异、节以养余，存乎二墙之间。
+
 **朴素道理：** 切分太粗会被盲区害死（同则不继），切分太细又会被观测与协调开销拖垮；唯有在「保留必要差异」与「控制接口代价」之间的锥体里，开放系统才能延续。
 
 - **Lean 形式锚点（回执精确核对）：** `GenerativeViability.boundary_sweet_spot_sandwich`, `GenerativeViability.headroom_gated_refinement_bound_and_kernel`, `GenerativeViability.inductiveRenewSafe_gives_certificate`（成果记录：[`generative-viability-core`](results/records/generative-viability-core.md)）
@@ -153,6 +165,8 @@
 
 <a id="complementary-witness"></a>
 ### 7. 合证破盲（What Looks Fine Alone Breaks Together (Complementary Witnesses)）
+
+**文言一言：** 独察易饰，期检易伪；唯异径合证、不期而验，乃破其假。
 
 **朴素道理：** 隐蔽漂移与刻意伪装可以在每一个单一指标上都显得完美无缺，唯有把两个互补视角合在一起、并引入不可预告的抽查，假象才会现形。
 
@@ -174,6 +188,8 @@
 <a id="shared-grammar"></a>
 ### 8. 共文成协（Pooled Checkable Grammar Bridges Blind Paradigms—Yet Can Still Lag, Alias, or Be Captured）
 
+**文言一言：** 偏视空言皆不济，合迹立文乃共行；然文滞或见劫，反甚于各守。
+
 **朴素道理：** 各自闭门按局部话语行动、或只靠空洞口号与盲目限流，都无法同时守住储备与服务；把互补视角汇成可核验的公共不变量能打通闭环协调——但一旦公共词汇被捕获或严重混叠，反而比分散自守更危险。
 
 - **Lean 形式锚点（回执精确核对）：** `Becoming.SharedGrammarCoordination.no_obsA_policy_closed_loop_viable`, `Becoming.SharedGrammarCoordination.pooled_written_invariant_viable_forever`, `Becoming.SharedGrammarCoordination.paced_grammar_cadence_dichotomy_witness`, `Becoming.SharedGrammarCoordination.captured_grammar_outlives_unread_loss`（成果记录：[`common-responses-across-question-languages`](results/records/common-responses-across-question-languages.md)）
@@ -193,6 +209,8 @@
 
 <a id="scale-irreducibility"></a>
 ### 9. 跨阶有界（Coarse Scales Can Hide Lethal Splits (Scale Irreducibility)）
+
+**文言一言：** 粗约苟混存亡于一像，则总判必失；唯纤维不裂、或加护乃信。
 
 **朴素道理：** 高一层的宏观摘要不是低一层的无损缩写：一旦两段底层轨迹被压进同一个宏观状态、而它们的存续命运相反（纤维分裂），任何只看宏观摘要的判据都必然顾此失彼。
 
@@ -214,6 +232,8 @@
 <a id="substrate-periodic-table"></a>
 ### 10. 底异律分（Some Laws Hold Everywhere; Others Break Under Non-Commutation）
 
+**文言一言：** 盲区不生智，三层同守；若观者相扰不可易，则并观无扰之常例废。
+
 **朴素道理：** 有些道理跨越确定性关系、经典概率乃至量子算子世界都一样成立（如商盲区与数据处理不增区分度），另一些经典直觉一遇到算子非对易就会彻底失效。
 
 - **Lean 形式锚点（回执精确核对）：** `UniversalKernel.universal_kernel_periodic_table_synthesis`, `QuantumOperatorLayer.pauli_xz_no_joint_povm`, `QuantumOperatorLayer.three_layer_operator_synthesis`（成果记录：[`universal-process-kernel-and-periodic-table`](results/records/universal-process-kernel-and-periodic-table.md), [`quantum-operator-layer-three-layer-architecture`](results/records/quantum-operator-layer-three-layer-architecture.md)）
@@ -234,6 +254,8 @@
 <a id="anti-green-light"></a>
 ### 11. 有限不保永安（Finite Passing Logs Can Refute, Never Eternally Certify）
 
+**文言一言：** 有限之验，可以证伪，不可以保永安；未败者唯待察，非绿灯也。
+
 **朴素道理：** 过去一千次检查全部亮绿灯，只能说明已检查之处尚未违约，永远不能保证明天或未读角落也安全；真正诚实的监控只会「亮红灯证伪」或「保持未决」。
 
 - **Lean 形式锚点（回执精确核对）：** `Becoming.PremiseRecognition.monitorVerdict_never_true`, `Becoming.PremiseRecognition.monitorVerdict_sound_refuted`, `Becoming.PremiseRecognition.slack_handoff_tight`（成果记录：[`premise-recognition-envelope-and-refutability`](results/records/premise-recognition-envelope-and-refutability.md)）
@@ -253,6 +275,8 @@
 
 <a id="not-entails-shengsheng"></a>
 ### 12. 理不代德（Dynamics Never Dictate Whose Loss Counts (The Ethics of 生生)）
+
+**文言一言：** 理唯明势之存亡，不言谁损当计；计及无报之弱者，乃生生之自择。
 
 **朴素道理：** 一切数学与动力学都能算清谁在取用、谁会崩塌、谁在承受代价，却永远无法替任何人推出「你应当在乎那些伤了也不会反噬你的弱者」——把单向损失算进来，是人与 AI 清醒作出的生生之选。
 

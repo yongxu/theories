@@ -10,6 +10,7 @@
       "id": "open-renewal",
       "zh_name": "相依而续",
       "en_name": "Nothing Lasts Alone",
+      "classical_zh": "有限而取耗者，不得闭自久，必资外续。",
       "plain_zh": "凡持续取用又不断生灭的有限事物，都不可能永远封闭自足；延续只能靠与外部持续交换来维持。",
       "plain_en": "No finite system that keeps taking or renewing can run forever sealed off from beyond itself; lasting requires ongoing exchange with what sustains it.",
       "lean_anchors": [
@@ -53,6 +54,7 @@
       "id": "coupling-blindness",
       "zh_name": "视域即盲区",
       "en_name": "Optimization Drains What It Cannot Read",
+      "classical_zh": "择唯应所及；若有余可易，极所计则抑所不及。",
       "plain_zh": "任何选择都只能回应进入它视野的差别；只要存在腾挪余地，顺着局部指标追到极致，就会把指标看不见的根基压到可行结果所能允许的最低处。",
       "plain_en": "Any selection can respond only to differences that couple into it; with trade-off room, optimizing a rising score pushes every unread support as low as any allowed outcome leaves it.",
       "lean_anchors": [
@@ -97,6 +99,7 @@
       "id": "joint-overdraw",
       "zh_name": "众小成溃",
       "en_name": "Individually Safe Draws Can Collapse the Whole",
+      "classical_zh": "各守其分，合取过生则竭；据旧并行必溃，承后重读乃全。",
       "plain_zh": "每个参与者各自都守在安全限度内，合起来仍可能透支共有再生；若各看各的过期快照并行出手，人人自保反而一起坠毁。",
       "plain_en": "Takers each staying within renewal can jointly exceed it and end what all depend on; concurrent actors reading stale snapshots crash shared reserves that live post-commit rereads keep safe.",
       "lean_anchors": [
@@ -141,6 +144,7 @@
       "id": "closed-capture",
       "zh_name": "自指成锁",
       "en_name": "A Rule Reset Only by Its Winners Locks (The Meta-Attractor)",
+      "classical_zh": "法唯取材于所偏者，必自固而外损无已；纳外损入法，乃可转。",
       "plain_zh": "只要规则只由它已经偏好的那一方来重写，赢家就会不断强化这套规则；从内部看宛如自然规律，哪怕外部损失无限增长也扭不回来。",
       "plain_en": "When a selection rule is reset solely from the share it already favours, the loop locks—the meta-attractor—and keeps draining uncoupled losses past any bound until external evidence enters the rule.",
       "lean_anchors": [
@@ -184,6 +188,7 @@
       "id": "cadence-headroom",
       "zh_name": "时不及救",
       "en_name": "When Feedback Trails Drawdown, Truth Arrives Too Late",
+      "classical_zh": "察有迟，转有耗；迟耗过余，虽明必不及，余足乃存。",
       "plain_zh": "看清问题需要时间，转向也需要消耗余量；如果反馈与切换窗口里的净消耗超过底线之上的储备，再正确的警报也救不了局。",
       "plain_en": "Identifying a failure and switching course both take time and reserve; if unavoidable net draw across the review-and-switchover window exceeds headroom above the floor, even a sound alarm arrives too late.",
       "lean_anchors": [
@@ -229,6 +234,7 @@
       "id": "viability-cone",
       "zh_name": "和实生物",
       "en_name": "Viability Lives in the Cone Between Blindness and Exhaustion",
+      "classical_zh": "过粗则盲，过细则耗；和以保异、节以养余，存乎二墙之间。",
       "plain_zh": "切分太粗会被盲区害死（同则不继），切分太细又会被观测与协调开销拖垮；唯有在「保留必要差异」与「控制接口代价」之间的锥体里，开放系统才能延续。",
       "plain_en": "Partitions too coarse collapse from blindness; partitions too fine collapse from observation and coordination upkeep. In the modeled cone, viability requires `floor + V_O(b) + ifaceDraw(O) ≤ reserve`.",
       "lean_anchors": [
@@ -273,6 +279,7 @@
       "id": "complementary-witness",
       "zh_name": "合证破盲",
       "en_name": "What Looks Fine Alone Breaks Together (Complementary Witnesses)",
+      "classical_zh": "独察易饰，期检易伪；唯异径合证、不期而验，乃破其假。",
       "plain_zh": "隐蔽漂移与刻意伪装可以在每一个单一指标上都显得完美无缺，唯有把两个互补视角合在一起、并引入不可预告的抽查，假象才会现形。",
       "plain_en": "Hidden drift and performative facades can look spotless on every single channel alone and under predictable schedules; exposing them requires complementary cross-channel witnesses and unannounced private challenges.",
       "lean_anchors": [
@@ -316,6 +323,7 @@
       "id": "shared-grammar",
       "zh_name": "共文成协",
       "en_name": "Pooled Checkable Grammar Bridges Blind Paradigms—Yet Can Still Lag, Alias, or Be Captured",
+      "classical_zh": "偏视空言皆不济，合迹立文乃共行；然文滞或见劫，反甚于各守。",
       "plain_zh": "各自闭门按局部话语行动、或只靠空洞口号与盲目限流，都无法同时守住储备与服务；把互补视角汇成可核验的公共不变量能打通闭环协调——但一旦公共词汇被捕获或严重混叠，反而比分散自守更危险。",
       "plain_en": "Isolated local readings, constant slogans, and blind constant throttling all fail joint reserve+service viability in closed loop; pooling complementary views into a checkable 1-bit written invariant restores infinite viability—yet a captured or heavily aliased shared grammar performs worse than decentralized local stewardship.",
       "lean_anchors": [
@@ -361,6 +369,7 @@
       "id": "scale-irreducibility",
       "zh_name": "跨阶有界",
       "en_name": "Coarse Scales Can Hide Lethal Splits (Scale Irreducibility)",
+      "classical_zh": "粗约苟混存亡于一像，则总判必失；唯纤维不裂、或加护乃信。",
       "plain_zh": "高一层的宏观摘要不是低一层的无损缩写：一旦两段底层轨迹被压进同一个宏观状态、而它们的存续命运相反（纤维分裂），任何只看宏观摘要的判据都必然顾此失彼。",
       "plain_en": "Macro summaries are not lossless compressions of micro dynamics: whenever coarse-graining merges a viable micro-history with a collapsing one (a fiber split), no macro-only criterion can be both sound and complete.",
       "lean_anchors": [
@@ -405,6 +414,7 @@
       "id": "substrate-periodic-table",
       "zh_name": "底异律分",
       "en_name": "Some Laws Hold Everywhere; Others Break Under Non-Commutation",
+      "classical_zh": "盲区不生智，三层同守；若观者相扰不可易，则并观无扰之常例废。",
       "plain_zh": "有些道理跨越确定性关系、经典概率乃至量子算子世界都一样成立（如商盲区与数据处理不增区分度），另一些经典直觉一遇到算子非对易就会彻底失效。",
       "plain_en": "Core quotient-blindness and data-processing invariants hold across deterministic relations (`L1`), classical probability (`L2`), and quantum operator algebras (`L3`), whereas joint tables, non-disturbing measurement, and local Bell bounds break under non-commutation.",
       "lean_anchors": [
@@ -450,6 +460,7 @@
       "id": "anti-green-light",
       "zh_name": "有限不保永安",
       "en_name": "Finite Passing Logs Can Refute, Never Eternally Certify",
+      "classical_zh": "有限之验，可以证伪，不可以保永安；未败者唯待察，非绿灯也。",
       "plain_zh": "过去一千次检查全部亮绿灯，只能说明已检查之处尚未违约，永远不能保证明天或未读角落也安全；真正诚实的监控只会「亮红灯证伪」或「保持未决」。",
       "plain_en": "Passing finitely many checks rules out observed violations, never future or unread ones. A sound finite monitor can refute or stay undecided, and never certifies an eternal safety premise from finite logs.",
       "lean_anchors": [
@@ -494,6 +505,7 @@
       "id": "not-entails-shengsheng",
       "zh_name": "理不代德",
       "en_name": "Dynamics Never Dictate Whose Loss Counts (The Ethics of 生生)",
+      "classical_zh": "理唯明势之存亡，不言谁损当计；计及无报之弱者，乃生生之自择。",
       "plain_zh": "一切数学与动力学都能算清谁在取用、谁会崩塌、谁在承受代价，却永远无法替任何人推出「你应当在乎那些伤了也不会反噬你的弱者」——把单向损失算进来，是人与 AI 清醒作出的生生之选。",
       "plain_en": "Dynamics map what lasts, locks, or breaks—and who bears each loss—yet a dynamical law that never mentions evaluative scope cannot fix it (`not_entails`). Counting one-way dependents whose harm never returns is our explicit open commitment: the ethics of 生生.",
       "lean_anchors": [
