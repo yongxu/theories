@@ -1,0 +1,264 @@
+@GenerativeViability.viable_kernel_via_slack_refinement : ∀ {U : Type u_1} {O : Type u_2} [inst : Fintype U]
+  [inst_1 : Fintype O] (f : U → O) (K : ObservationalFidelity.FinKernel U U) (L : ObservationalFidelity.FinKernel O O)
+  {α ε : ℝ},
+  0 ≤ α →
+    α < 1 →
+      0 ≤ ε →
+        (∀ (o o' : O), ObservationalFidelity.tvDist (L o) (L o') ≤ α) →
+          (∀ (u : U), ObservationalFidelity.rowDefect f K L u ≤ ε) →
+            ∀ {guardQ invQ : ObservationalFidelity.FinDist O → Prop} {guardS : ObservationalFidelity.FinDist U → Prop},
+              Becoming.Viability.Certificate
+                  (Becoming.Assurance.ofMap fun lam x => ObservationalFidelity.pushKernel L lam) guardQ invQ →
+                ∀ (Δ d₀ : ℝ),
+                  0 ≤ d₀ →
+                    d₀ ≤ Δ →
+                      ε ≤ (1 - α) * Δ →
+                        (∀ (lam : ObservationalFidelity.FinDist O) (p : ObservationalFidelity.FinDist U),
+                            guardQ lam →
+                              ObservationalFidelity.tvDist (ObservationalFidelity.pushforward f p) lam ≤ Δ → guardS p) →
+                          ∀ {p₀ : ObservationalFidelity.FinDist U} (lam₀ : ObservationalFidelity.FinDist O),
+                            ObservationalFidelity.tvDist (ObservationalFidelity.pushforward f p₀) lam₀ ≤ d₀ →
+                              invQ lam₀ →
+                                Becoming.Viability.Kernel
+                                  (Becoming.Assurance.ofMap fun p x => ObservationalFidelity.pushKernel K p) guardS p₀
+GenerativeViability.refinedMicroKernel : ObservationalFidelity.FinKernel (Fin 3) (Fin 3)
+GenerativeViability.coarseProj32 : Fin 3 → Fin 2
+GenerativeViability.fairFin2Dist : ObservationalFidelity.FinDist (Fin 2)
+GenerativeViability.coarseMacroKernel : ObservationalFidelity.FinKernel (Fin 2) (Fin 2)
+GenerativeViability.sharpMacroKernel : ObservationalFidelity.FinKernel (Fin 2) (Fin 2)
+GenerativeViability.refined_macro_kernel_certifies_viability : (ObservationalFidelity.rowDefect
+        GenerativeViability.coarseProj32 GenerativeViability.refinedMicroKernel GenerativeViability.coarseMacroKernel
+        ⟨1, ⋯⟩ =
+      1 / 4 ∧
+    ∀ (u : Fin 3),
+      ObservationalFidelity.rowDefect GenerativeViability.coarseProj32 GenerativeViability.refinedMicroKernel
+          GenerativeViability.coarseMacroKernel u ≤
+        1 / 4) ∧
+  (∀ (u : Fin 3),
+      ObservationalFidelity.rowDefect GenerativeViability.coarseProj32 GenerativeViability.refinedMicroKernel
+          GenerativeViability.sharpMacroKernel u =
+        1 / 8) ∧
+    (∀ (M : ObservationalFidelity.FinKernel (Fin 2) (Fin 2)) (α : ℝ),
+        0 ≤ α →
+          ∃ u,
+            1 / 8 ≤
+                ObservationalFidelity.rowDefect GenerativeViability.coarseProj32 GenerativeViability.refinedMicroKernel
+                  M u ∧
+              (1 - α) * (1 / 10) <
+                ObservationalFidelity.rowDefect GenerativeViability.coarseProj32 GenerativeViability.refinedMicroKernel
+                  M u) ∧
+      (∀ (u : Fin 3),
+          ObservationalFidelity.rowDefect id GenerativeViability.refinedMicroKernel
+              GenerativeViability.refinedMicroKernel u =
+            0) ∧
+        (∀ (o o' : Fin 3),
+            ObservationalFidelity.tvDist (GenerativeViability.refinedMicroKernel o)
+                (GenerativeViability.refinedMicroKernel o') ≤
+              1 / 2) ∧
+          (0 ≤ (1 - 1 / 2) * (1 / 10) ∧ ∀ (Δ : ℝ), 0 ≤ Δ → 0 ≤ (1 - 1 / 2) * Δ) ∧
+            ∀ {guardQ invQ guardS : ObservationalFidelity.FinDist (Fin 3) → Prop},
+              Becoming.Viability.Certificate
+                  (Becoming.Assurance.ofMap fun lam x =>
+                    ObservationalFidelity.pushKernel GenerativeViability.refinedMicroKernel lam)
+                  guardQ invQ →
+                ∀ (Δ d₀ : ℝ),
+                  0 ≤ d₀ →
+                    d₀ ≤ Δ →
+                      (∀ (lam p : ObservationalFidelity.FinDist (Fin 3)),
+                          guardQ lam → ObservationalFidelity.tvDist p lam ≤ Δ → guardS p) →
+                        ∀ {p₀ : ObservationalFidelity.FinDist (Fin 3)} (lam₀ : ObservationalFidelity.FinDist (Fin 3)),
+                          ObservationalFidelity.tvDist p₀ lam₀ ≤ d₀ →
+                            invQ lam₀ →
+                              Becoming.Viability.Kernel
+                                (Becoming.Assurance.ofMap fun p x =>
+                                  ObservationalFidelity.pushKernel GenerativeViability.refinedMicroKernel p)
+                                guardS p₀
+@GenerativeViability.l2Burden : {U Act : Type} →
+  Finset U →
+    (U → ℝ) →
+      (U → ℝ) → (U → Act → ℝ) → (GenerativeViability.Partition U → ℕ) → GenerativeViability.Partition U → Act → ℝ → ℝ
+@GenerativeViability.IsDistOn : {U : Type u_1} → Finset U → (U → ℝ) → Prop
+@GenerativeViability.l2Burden_zero_eq_sum : ∀ {U Act : Type} (F : Finset U) (q π : U → ℝ) (loss : U → Act → ℝ)
+  (ifaceDraw : GenerativeViability.Partition U → ℕ) (O : GenerativeViability.Partition U) (a : Act),
+  GenerativeViability.l2Burden F q π loss ifaceDraw O a 0 = ∑ u ∈ F, q u * loss u a + ↑(ifaceDraw O)
+@GenerativeViability.sum_mul_le_sup_of_dist : ∀ {U : Type u_1} (F : Finset U) (hNe : F.Nonempty) (q g : U → ℝ),
+  GenerativeViability.IsDistOn F q → ∑ u ∈ F, q u * g u ≤ F.sup' hNe g
+@GenerativeViability.exists_dirac_attains_sup : ∀ {U : Type u_1} [DecidableEq U] (F : Finset U) (hNe : F.Nonempty)
+  (g : U → ℝ), ∃ q, GenerativeViability.IsDistOn F q ∧ ∑ u ∈ F, q u * g u = F.sup' hNe g
+@GenerativeViability.l2ListToFinsetNonempty : ∀ {U : Type u_1} [inst : DecidableEq U] {l : List U},
+  l ≠ [] → l.toFinset.Nonempty
+@GenerativeViability.l2LeFoldExtMin_of_all : ∀ {α : Type} {f : α → Becoming.EndogenousHeadroomDP.ExtNat}
+  {c : Becoming.EndogenousHeadroomDP.ExtNat} {xs : List α},
+  (∀ x ∈ xs, Becoming.EndogenousHeadroomDP.ExtLe c (f x)) →
+    Becoming.EndogenousHeadroomDP.ExtLe c (Becoming.EndogenousHeadroomDP.foldExtMin xs f)
+@GenerativeViability.l2FoldExtMax_eq_fin_sup' : ∀ {U : Type} [inst : DecidableEq U] (l : List U) (hNe : l ≠ [])
+  (f : U → ℕ),
+  (Becoming.EndogenousHeadroomDP.foldExtMax l fun y => Becoming.EndogenousHeadroomDP.ExtNat.fin (f y)) =
+    Becoming.EndogenousHeadroomDP.ExtNat.fin (l.toFinset.sup' ⋯ f)
+@GenerativeViability.l2FoldExtMin_eq_fin_inf' : ∀ {Act : Type} [inst : DecidableEq Act] (l : List Act) (hNe : l ≠ [])
+  (f : Act → ℕ),
+  (Becoming.EndogenousHeadroomDP.foldExtMin l fun a => Becoming.EndogenousHeadroomDP.ExtNat.fin (f a)) =
+    Becoming.EndogenousHeadroomDP.ExtNat.fin (l.toFinset.inf' ⋯ f)
+@GenerativeViability.variational_burden_minimax_at_zero : ∀ {U Act : Type} [inst : DecidableEq U]
+  [inst_1 : DecidableEq Act] (xs : List U) (acts : List Act) (hActs : acts ≠ []) (stepDraw : U → Act → ℕ)
+  (ifaceDraw : GenerativeViability.Partition U → ℕ) (O : GenerativeViability.Partition U) (b : ℕ),
+  GenerativeViability.fiber xs O b ≠ [] →
+    ∀ (π : U → ℝ),
+      have F := (GenerativeViability.fiber xs O b).toFinset;
+      have loss := fun u a => ↑(stepDraw u a);
+      have actBurden := fun a =>
+        sSup {r | ∃ q, GenerativeViability.IsDistOn F q ∧ r = GenerativeViability.l2Burden F q π loss ifaceDraw O a 0};
+      (∀ (a : Act),
+          IsLUB
+            {r | ∃ q, GenerativeViability.IsDistOn F q ∧ r = GenerativeViability.l2Burden F q π loss ifaceDraw O a 0}
+            (actBurden a)) ∧
+        ∃ v,
+          GenerativeViability.totalBurden xs acts (fun u a => Becoming.EndogenousHeadroomDP.ExtNat.fin (stepDraw u a))
+                ifaceDraw O b =
+              Becoming.EndogenousHeadroomDP.ExtNat.fin v ∧
+            acts.toFinset.inf' ⋯ actBurden = ↑v
+@GenerativeViability.variational_burden_freeEnergy_and_cone_iff : ∀ {U Act : Type} (S : Finset U) (q π lik : U → ℝ)
+  (ifaceDraw : GenerativeViability.Partition U → ℕ) (O : GenerativeViability.Partition U) (a : Act) (floor res : ℝ),
+  (∀ u ∈ S, 0 < π u) →
+    (∀ u ∈ S, 0 ≤ lik u) →
+      (∀ u ∈ S, lik u = 0 → q u = 0) →
+        (∀ u ∈ S, 0 ≤ q u) →
+          ∑ u ∈ S, q u = 1 →
+            have loss := fun u x => -Real.log (lik u);
+            have p := fun u => π u * lik u;
+            have cO := ↑(ifaceDraw O);
+            GenerativeViability.l2Burden S q π loss ifaceDraw O a 1 = Becoming.FreeEnergy.freeEnergy S q p + cO ∧
+              0 < ∑ u ∈ S, p u ∧
+                -Real.log (∑ u ∈ S, p u) + cO ≤ GenerativeViability.l2Burden S q π loss ifaceDraw O a 1 ∧
+                  GenerativeViability.l2Burden S (Becoming.FreeEnergy.posterior S p) π loss ifaceDraw O a 1 =
+                      -Real.log (∑ u ∈ S, p u) + cO ∧
+                    ((∀ (q' : U → ℝ),
+                          (∀ u ∈ S, 0 ≤ q' u) →
+                            ∑ u ∈ S, q' u = 1 →
+                              (∀ u ∈ S, lik u = 0 → q' u = 0) →
+                                GenerativeViability.l2Burden S q π loss ifaceDraw O a 1 ≤
+                                  GenerativeViability.l2Burden S q' π loss ifaceDraw O a 1) ↔
+                        ∀ u ∈ S, q u = Becoming.FreeEnergy.posterior S p u) ∧
+                      (floor + GenerativeViability.l2Burden S q π loss ifaceDraw O a 1 ≤ res ↔
+                        Becoming.FreeEnergy.divergence S q (Becoming.FreeEnergy.posterior S p) ≤
+                          res - floor - cO + Real.log (∑ u ∈ S, p u))
+@GenerativeViability.expectedFreeEnergy_policy_compatibility : ∀ {U σ ω : Type} (S : Finset σ) (O_out : Finset ω)
+  (Qs : σ → ℝ) (A : σ → ω → ℝ) (P : ω → ℝ) (ifaceDraw : GenerativeViability.Partition U → ℕ)
+  (O : GenerativeViability.Partition U),
+  Becoming.ExpectedFreeEnergy.risk S O_out Qs A P + Becoming.ExpectedFreeEnergy.ambiguity S O_out Qs A +
+      ↑(ifaceDraw O) =
+    -Becoming.ExpectedFreeEnergy.epistemic S O_out Qs A - Becoming.ExpectedFreeEnergy.pragmatic S O_out Qs A P +
+      ↑(ifaceDraw O)
+GenerativeViability.twoWorldXs : List Bool
+GenerativeViability.twoWorldActs : List Bool
+GenerativeViability.twoWorldPlant : GenerativeViability.Plant Bool Bool
+GenerativeViability.twoWorldIface : GenerativeViability.Partition Bool → ℕ
+GenerativeViability.twoWorldO₀ : GenerativeViability.Partition Bool
+GenerativeViability.twoWorldProbe : GenerativeViability.Probe Bool
+GenerativeViability.twoWorldOFine : GenerativeViability.Partition Bool
+GenerativeViability.exteroceptiveTrace : (Fin 5 → Bool) → Bool → ℕ → ℕ
+GenerativeViability.exteroceptiveTrace_step_lt : ∀ (seq : Fin 5 → Bool) (w : Bool) (t : ℕ) (ht : t < 5),
+  GenerativeViability.exteroceptiveTrace seq w (t + 1) =
+    GenerativeViability.exteroceptiveTrace seq w t - GenerativeViability.twoWorldPlant.stepDraw w (seq ⟨t, ht⟩)
+GenerativeViability.exteroceptiveTrace_eq_six_sub : ∀ (seq : Fin 5 → Bool) (w : Bool),
+  ∀ k ≤ 5,
+    GenerativeViability.exteroceptiveTrace seq w k =
+      6 - ∑ i with ↑i < k, GenerativeViability.twoWorldPlant.stepDraw w (seq i)
+GenerativeViability.twoWorld_pigeonhole_collapse : ∀ (seq : Fin 5 → Bool),
+  ∃ w,
+    GenerativeViability.exteroceptiveTrace seq w 5 = 0 ∧
+      GenerativeViability.exteroceptiveTrace seq w 5 < GenerativeViability.twoWorldPlant.floor
+GenerativeViability.twoWorldInv : GenerativeViability.ClosedState Bool → Prop
+GenerativeViability.twoWorld_probe_some_at_0 : ∀ (r : ℕ),
+  2 ≤ r →
+    GenerativeViability.selectProbe GenerativeViability.twoWorldXs GenerativeViability.twoWorldActs
+        GenerativeViability.twoWorldPlant.stepDebit GenerativeViability.twoWorldIface
+        GenerativeViability.twoWorldPlant.floor GenerativeViability.twoWorldO₀ [GenerativeViability.twoWorldProbe]
+        [{ obsClass := 0, obsRes := r, probeRead := none }] =
+      some (0, GenerativeViability.twoWorldProbe)
+GenerativeViability.twoWorld_probe_none_at_fine : ∀ (w : Bool) (r : ℕ) (tail : GenerativeViability.ReceiptHistory),
+  GenerativeViability.selectProbe GenerativeViability.twoWorldXs GenerativeViability.twoWorldActs
+      GenerativeViability.twoWorldPlant.stepDebit GenerativeViability.twoWorldIface
+      GenerativeViability.twoWorldPlant.floor GenerativeViability.twoWorldOFine [GenerativeViability.twoWorldProbe]
+      ({ obsClass := GenerativeViability.twoWorldOFine.obs w, obsRes := r, probeRead := none } :: tail) =
+    none
+GenerativeViability.twoWorldInv_inductive : GenerativeViability.InductiveRenewSafe GenerativeViability.twoWorldPlant
+  GenerativeViability.twoWorldXs GenerativeViability.twoWorldActs GenerativeViability.twoWorldIface
+  [GenerativeViability.twoWorldProbe] false GenerativeViability.twoWorldInv
+GenerativeViability.two_world_exteroceptive_wall : have S := Finset.univ;
+have O_out := Finset.univ;
+have A := fun x x_1 => 1;
+(∀ (Qs : Bool → ℝ), ∑ w ∈ S, Qs w = 1 → Becoming.ExpectedFreeEnergy.epistemic S O_out Qs A = 0) ∧
+  (∀ (Qs Qs' : Bool → ℝ) (P : Unit → ℝ),
+      ∑ w ∈ S, Qs w = ∑ w ∈ S, Qs' w →
+        Becoming.ExpectedFreeEnergy.expectedFreeEnergy S O_out Qs A P =
+          Becoming.ExpectedFreeEnergy.expectedFreeEnergy S O_out Qs' A P) ∧
+    (∀ (seq : Fin 5 → Bool),
+        ∃ w,
+          GenerativeViability.exteroceptiveTrace seq w 5 = 0 ∧
+            GenerativeViability.exteroceptiveTrace seq w 5 < GenerativeViability.twoWorldPlant.floor) ∧
+      ∀ (w₀ : Bool),
+        Becoming.Viability.Kernel
+            (GenerativeViability.closedLoopProcess GenerativeViability.twoWorldPlant GenerativeViability.twoWorldXs
+              GenerativeViability.twoWorldActs GenerativeViability.twoWorldIface [GenerativeViability.twoWorldProbe]
+              false)
+            (fun st => GenerativeViability.twoWorldPlant.floor ≤ st.res)
+            (GenerativeViability.initClosedState GenerativeViability.twoWorldO₀ w₀ 6) ∧
+          (∀ (t : ℕ),
+              1 ≤ t →
+                (GenerativeViability.closedLoopTrace GenerativeViability.twoWorldPlant GenerativeViability.twoWorldXs
+                      GenerativeViability.twoWorldActs GenerativeViability.twoWorldIface
+                      [GenerativeViability.twoWorldProbe] false GenerativeViability.twoWorldO₀ w₀ 6 t).res =
+                  5) ∧
+            ∀ (t : ℕ),
+              GenerativeViability.twoWorldPlant.floor ≤
+                (GenerativeViability.closedLoopTrace GenerativeViability.twoWorldPlant GenerativeViability.twoWorldXs
+                    GenerativeViability.twoWorldActs GenerativeViability.twoWorldIface
+                    [GenerativeViability.twoWorldProbe] false GenerativeViability.twoWorldO₀ w₀ 6 t).res
+GenerativeViability.phase_coupled_fixed_partition_wall : (GenerativeViability.closedLoopTrace
+        GenerativeViability.phasePlant GenerativeViability.xs3 GenerativeViability.acts2 GenerativeViability.phaseIface
+        [] false GenerativeViability.phaseO₀ GenerativeViability.f3_0 4 0).res =
+    4 ∧
+  (GenerativeViability.closedLoopTrace GenerativeViability.phasePlant GenerativeViability.xs3 GenerativeViability.acts2
+          GenerativeViability.phaseIface [] false GenerativeViability.phaseO₀ GenerativeViability.f3_0 4 1).res =
+      7 ∧
+    (GenerativeViability.closedLoopTrace GenerativeViability.phasePlant GenerativeViability.xs3
+            GenerativeViability.acts2 GenerativeViability.phaseIface [] false GenerativeViability.phaseO₀
+            GenerativeViability.f3_0 4 2).res =
+        2 ∧
+      (GenerativeViability.closedLoopTrace GenerativeViability.phasePlant GenerativeViability.xs3
+              GenerativeViability.acts2 GenerativeViability.phaseIface [] false GenerativeViability.phaseO₀
+              GenerativeViability.f3_0 4 3).res =
+          0 ∧
+        (GenerativeViability.closedLoopTrace GenerativeViability.phasePlant GenerativeViability.xs3
+                GenerativeViability.acts2 GenerativeViability.phaseIface [] false GenerativeViability.phaseO₀
+                GenerativeViability.f3_0 4 3).res <
+            GenerativeViability.phasePlant.floor ∧
+          GenerativeViability.ExtLt (Becoming.EndogenousHeadroomDP.ExtNat.fin 4)
+              (Becoming.EndogenousHeadroomDP.extAdd
+                (Becoming.EndogenousHeadroomDP.ExtNat.fin GenerativeViability.phasePlant.floor)
+                (GenerativeViability.totalBurden GenerativeViability.xs3 GenerativeViability.acts2
+                  GenerativeViability.phasePlant.stepDebit GenerativeViability.phaseIface GenerativeViability.phaseOFine
+                  (GenerativeViability.phaseOFine.obs GenerativeViability.f3_0))) ∧
+            Becoming.Viability.Kernel
+                (GenerativeViability.closedLoopProcess GenerativeViability.phasePlant GenerativeViability.xs3
+                  GenerativeViability.acts2 GenerativeViability.phaseIface [GenerativeViability.phaseProbe] false)
+                (fun st => GenerativeViability.phasePlant.floor ≤ st.res)
+                (GenerativeViability.initClosedState GenerativeViability.phaseO₀ GenerativeViability.f3_0 4) ∧
+              (GenerativeViability.closedLoopTrace GenerativeViability.phasePlant GenerativeViability.xs3
+                      GenerativeViability.acts2 GenerativeViability.phaseIface [GenerativeViability.phaseProbe] false
+                      GenerativeViability.phaseO₀ GenerativeViability.f3_0 4 1).res =
+                  7 ∧
+                (GenerativeViability.closedLoopTrace GenerativeViability.phasePlant GenerativeViability.xs3
+                        GenerativeViability.acts2 GenerativeViability.phaseIface [GenerativeViability.phaseProbe] false
+                        GenerativeViability.phaseO₀ GenerativeViability.f3_0 4 2).res =
+                    6 ∧
+                  (GenerativeViability.closedLoopTrace GenerativeViability.phasePlant GenerativeViability.xs3
+                          GenerativeViability.acts2 GenerativeViability.phaseIface [GenerativeViability.phaseProbe]
+                          false GenerativeViability.phaseO₀ GenerativeViability.f3_0 4 2).O =
+                      GenerativeViability.phaseOFine ∧
+                    ∀ (t : ℕ),
+                      GenerativeViability.phasePlant.floor ≤
+                        (GenerativeViability.closedLoopTrace GenerativeViability.phasePlant GenerativeViability.xs3
+                            GenerativeViability.acts2 GenerativeViability.phaseIface [GenerativeViability.phaseProbe]
+                            false GenerativeViability.phaseO₀ GenerativeViability.f3_0 4 t).res

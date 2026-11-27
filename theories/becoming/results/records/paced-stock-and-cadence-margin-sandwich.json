@@ -7,7 +7,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-23T12:58:00+00:00",
+  "reviewed_at_utc": "2026-11-27T19:51:48+00:00",
   "statement": {
     "en": "Fine-step stock evolution under coarse Pace rule cadences satisfies intra-span block slack bounds, yields feasibility when initial buffer covers the Pace identification lag (2N - 1) plus safe-headroom, and proves unrecoverable collapse when initial margin falls short."
   },
@@ -291,9 +291,12 @@
         "Becoming.PacedStock.spanAligned_of_uniform",
         "Becoming.PacedStock.blocksLaxSim",
         "Becoming.PacedStock.slack_certifies_fine_kernel_via_laxSim",
-        "Becoming.PacedStock.SlackShortWitness.atSix_fine_kernel_via_laxSim"
+        "Becoming.PacedStock.SlackShortWitness.atSix_fine_kernel_via_laxSim",
+        "Becoming.PacedStock.threePhase_hold_widens_viability",
+        "Becoming.PacedStock.diagonal_covering_stock_le",
+        "Becoming.PacedStock.diagonal_covering_draw_ge"
       ],
-      "sha256": "1d13506157c62801714c58dbef20f01692f65f8b53175cf3c3ad73c2677edc0d"
+      "sha256": "1721f751ac742ba26160dcec69332f17303b8cf07c74c6e0541144b5dc73362e"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261123T125647.945308Z/verification.json",
@@ -310,12 +313,18 @@
       "role": "receipt",
       "sha256": "edc4bd28767ae27f9f295e5bb8cf0dcfe3c35e3a1f7ec04781814d68ac5c2883",
       "declarations": []
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T195148.966717Z/verification.json",
+      "role": "receipt",
+      "sha256": "41f6792d3565322fb99fc73be9d9cc400031e0d0d78c45b767198b2c18b5ce11",
+      "declarations": []
     }
   ],
   "proof_bindings": [
     {
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261123T234229.023849Z/verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T195148.966717Z/verification.json",
       "sha256_pointer": "/source_sha256/Becoming.PacedStock",
       "success_pointer": "/status",
       "success_value": "passed"

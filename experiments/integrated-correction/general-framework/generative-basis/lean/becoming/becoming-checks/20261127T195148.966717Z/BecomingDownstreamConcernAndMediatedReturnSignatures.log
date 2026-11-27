@@ -1,0 +1,373 @@
+@Becoming.DownstreamConcernAndMediatedReturn.add_lt_add_of_le_of_lt : ∀ {a b c d : Nat}, a ≤ b → c < d → a + c < b + d
+@Becoming.DownstreamConcernAndMediatedReturn.add_lt_add_of_lt_of_le : ∀ {a b c d : Nat}, a < b → c ≤ d → a + c < b + d
+Becoming.DownstreamConcernAndMediatedReturn.mem_natRange_iff : ∀ (i L : Nat),
+  i ∈ Becoming.DownstreamConcernAndMediatedReturn.natRange L ↔ i < L
+Becoming.DownstreamConcernAndMediatedReturn.firstFalseFrom_le : ∀ (b : Nat → Bool) (fuel i : Nat),
+  Becoming.DownstreamConcernAndMediatedReturn.firstFalseFrom b i fuel ≤ i + fuel
+Becoming.DownstreamConcernAndMediatedReturn.firstFalseFrom_true_before : ∀ (b : Nat → Bool) (fuel i j : Nat),
+  i ≤ j → j < Becoming.DownstreamConcernAndMediatedReturn.firstFalseFrom b i fuel → b j = true
+Becoming.DownstreamConcernAndMediatedReturn.firstFalseFrom_false_at : ∀ (b : Nat → Bool) (fuel i : Nat),
+  Becoming.DownstreamConcernAndMediatedReturn.firstFalseFrom b i fuel < i + fuel →
+    b (Becoming.DownstreamConcernAndMediatedReturn.firstFalseFrom b i fuel) = false
+Becoming.DownstreamConcernAndMediatedReturn.leadLen_le : ∀ (b : Nat → Bool) (n : Nat),
+  Becoming.DownstreamConcernAndMediatedReturn.leadLen b n ≤ n
+Becoming.DownstreamConcernAndMediatedReturn.leadLen_true_before : ∀ (b : Nat → Bool) (n j : Nat),
+  j < Becoming.DownstreamConcernAndMediatedReturn.leadLen b n → b j = true
+Becoming.DownstreamConcernAndMediatedReturn.leadLen_false_at : ∀ (b : Nat → Bool) (n : Nat),
+  Becoming.DownstreamConcernAndMediatedReturn.leadLen b n < n →
+    b (Becoming.DownstreamConcernAndMediatedReturn.leadLen b n) = false
+Becoming.DownstreamConcernAndMediatedReturn.prefixMask_true_iff : ∀ (k i : Nat),
+  Becoming.DownstreamConcernAndMediatedReturn.prefixMask k i = true ↔ i < k
+Becoming.DownstreamConcernAndMediatedReturn.prefixMask_false_iff : ∀ (k i : Nat),
+  Becoming.DownstreamConcernAndMediatedReturn.prefixMask k i = false ↔ k ≤ i
+Becoming.DownstreamConcernAndMediatedReturn.prefixMask_le_b_of_lead : ∀ (b : Nat → Bool) (n i : Nat),
+  Becoming.DownstreamConcernAndMediatedReturn.prefixMask (Becoming.DownstreamConcernAndMediatedReturn.leadLen b n) i =
+      true →
+    b i = true
+Becoming.DownstreamConcernAndMediatedReturn.upkeepSum_le_of_impl : ∀
+  (S : Becoming.DownstreamConcernAndMediatedReturn.ChainTemplateSpec) (b₁ b₂ : Nat → Bool),
+  (∀ (i : Nat), b₁ i = true → b₂ i = true) →
+    ∀ (k : Nat),
+      Becoming.DownstreamConcernAndMediatedReturn.upkeepSum S b₁ k ≤
+        Becoming.DownstreamConcernAndMediatedReturn.upkeepSum S b₂ k
+Becoming.DownstreamConcernAndMediatedReturn.upkeepSum_lt_of_impl_and_witness : ∀
+  (S : Becoming.DownstreamConcernAndMediatedReturn.ChainTemplateSpec) (b₁ b₂ : Nat → Bool),
+  (∀ (i : Nat), b₁ i = true → b₂ i = true) →
+    ∀ (k j : Nat),
+      j < k →
+        b₁ j = false →
+          b₂ j = true →
+            1 ≤ S.upkeep j →
+              Becoming.DownstreamConcernAndMediatedReturn.upkeepSum S b₁ k <
+                Becoming.DownstreamConcernAndMediatedReturn.upkeepSum S b₂ k
+Becoming.DownstreamConcernAndMediatedReturn.activeCountUpTo_le_of_impl : ∀ (b₁ b₂ : Nat → Bool),
+  (∀ (i : Nat), b₁ i = true → b₂ i = true) →
+    ∀ (k : Nat),
+      Becoming.DownstreamConcernAndMediatedReturn.activeCountUpTo b₁ k ≤
+        Becoming.DownstreamConcernAndMediatedReturn.activeCountUpTo b₂ k
+Becoming.DownstreamConcernAndMediatedReturn.disagreeSum_prefix_le : ∀
+  (S : Becoming.DownstreamConcernAndMediatedReturn.ChainTemplateSpec) (b : Nat → Bool) (n : Nat),
+  S.edges < n →
+    ∀ (k : Nat),
+      k ≤ S.edges →
+        Becoming.DownstreamConcernAndMediatedReturn.disagreeSum S
+            (Becoming.DownstreamConcernAndMediatedReturn.prefixMask
+              (Becoming.DownstreamConcernAndMediatedReturn.leadLen b n))
+            k ≤
+          Becoming.DownstreamConcernAndMediatedReturn.disagreeSum S b k
+Becoming.DownstreamConcernAndMediatedReturn.leadPrefix_dominates_mask : ∀
+  (S : Becoming.DownstreamConcernAndMediatedReturn.ChainTemplateSpec) (b : Nat → Bool),
+  have p :=
+    Becoming.DownstreamConcernAndMediatedReturn.prefixMask
+      (Becoming.DownstreamConcernAndMediatedReturn.leadLen b (S.edges + 1));
+  Becoming.DownstreamConcernAndMediatedReturn.energy S p ≤ Becoming.DownstreamConcernAndMediatedReturn.energy S b ∧
+    Becoming.DownstreamConcernAndMediatedReturn.activeCount S.edges p ≤
+        Becoming.DownstreamConcernAndMediatedReturn.activeCount S.edges b ∧
+      ((∃ i, i ≤ S.edges ∧ b i ≠ p i) →
+        Becoming.DownstreamConcernAndMediatedReturn.energy S p < Becoming.DownstreamConcernAndMediatedReturn.energy S b)
+Becoming.DownstreamConcernAndMediatedReturn.upkeepSum_prefix_eq : ∀
+  (S : Becoming.DownstreamConcernAndMediatedReturn.ChainTemplateSpec) (m k : Nat),
+  k ≤ m →
+    Becoming.DownstreamConcernAndMediatedReturn.upkeepSum S (Becoming.DownstreamConcernAndMediatedReturn.prefixMask k)
+        m =
+      Becoming.DownstreamConcernAndMediatedReturn.prefixSum S.upkeep k
+Becoming.DownstreamConcernAndMediatedReturn.activeCountUpTo_prefix_eq : ∀ (m k : Nat),
+  k ≤ m →
+    Becoming.DownstreamConcernAndMediatedReturn.activeCountUpTo
+        (Becoming.DownstreamConcernAndMediatedReturn.prefixMask k) m =
+      k
+Becoming.DownstreamConcernAndMediatedReturn.activeCount_prefix_eq : ∀ (edges k : Nat),
+  k ≤ edges + 1 →
+    Becoming.DownstreamConcernAndMediatedReturn.activeCount edges
+        (Becoming.DownstreamConcernAndMediatedReturn.prefixMask k) =
+      k
+Becoming.DownstreamConcernAndMediatedReturn.disagreeSum_prefix_zero : ∀
+  (S : Becoming.DownstreamConcernAndMediatedReturn.ChainTemplateSpec) (m : Nat),
+  Becoming.DownstreamConcernAndMediatedReturn.disagreeSum S (Becoming.DownstreamConcernAndMediatedReturn.prefixMask 0)
+      m =
+    0
+Becoming.DownstreamConcernAndMediatedReturn.disagreeSum_prefix_full : ∀
+  (S : Becoming.DownstreamConcernAndMediatedReturn.ChainTemplateSpec) (m : Nat),
+  m ≤ S.edges →
+    Becoming.DownstreamConcernAndMediatedReturn.disagreeSum S
+        (Becoming.DownstreamConcernAndMediatedReturn.prefixMask (S.edges + 1)) m =
+      0
+Becoming.DownstreamConcernAndMediatedReturn.disagreeSum_prefix_mid : ∀
+  (S : Becoming.DownstreamConcernAndMediatedReturn.ChainTemplateSpec) (r m : Nat),
+  r < m →
+    Becoming.DownstreamConcernAndMediatedReturn.disagreeSum S
+        (Becoming.DownstreamConcernAndMediatedReturn.prefixMask (r + 1)) m =
+      S.coUsage r
+Becoming.DownstreamConcernAndMediatedReturn.energy_prefix_zero : ∀
+  (S : Becoming.DownstreamConcernAndMediatedReturn.ChainTemplateSpec),
+  Becoming.DownstreamConcernAndMediatedReturn.energy S (Becoming.DownstreamConcernAndMediatedReturn.prefixMask 0) =
+    S.evidence
+Becoming.DownstreamConcernAndMediatedReturn.energy_prefix_mid : ∀
+  (S : Becoming.DownstreamConcernAndMediatedReturn.ChainTemplateSpec) (r : Nat),
+  r < S.edges →
+    Becoming.DownstreamConcernAndMediatedReturn.energy S
+        (Becoming.DownstreamConcernAndMediatedReturn.prefixMask (r + 1)) =
+      Becoming.DownstreamConcernAndMediatedReturn.prefixSum S.upkeep (r + 1) + S.coUsage r
+Becoming.DownstreamConcernAndMediatedReturn.energy_prefix_full : ∀
+  (S : Becoming.DownstreamConcernAndMediatedReturn.ChainTemplateSpec),
+  Becoming.DownstreamConcernAndMediatedReturn.energy S
+      (Becoming.DownstreamConcernAndMediatedReturn.prefixMask (S.edges + 1)) =
+    Becoming.DownstreamConcernAndMediatedReturn.prefixSum S.upkeep (S.edges + 1)
+Becoming.DownstreamConcernAndMediatedReturn.full_chain_strictly_best_iff : ∀
+  (S : Becoming.DownstreamConcernAndMediatedReturn.ChainTemplateSpec),
+  (Becoming.DownstreamConcernAndMediatedReturn.prefixSum S.upkeep (S.edges + 1) < S.evidence ∧
+      ∀ (k : Nat),
+        k < S.edges →
+          Becoming.DownstreamConcernAndMediatedReturn.prefixSum S.upkeep (S.edges + 1) <
+            Becoming.DownstreamConcernAndMediatedReturn.prefixSum S.upkeep (k + 1) + S.coUsage k) ↔
+    ∀ (b : Nat → Bool),
+      (∃ i, i ≤ S.edges ∧ b i = false) →
+        Becoming.DownstreamConcernAndMediatedReturn.tieLt S
+          (Becoming.DownstreamConcernAndMediatedReturn.prefixMask (S.edges + 1)) b
+Becoming.DownstreamConcernAndMediatedReturn.tie_at_threshold_prefers_shorter : ∀
+  (S : Becoming.DownstreamConcernAndMediatedReturn.ChainTemplateSpec),
+  Becoming.DownstreamConcernAndMediatedReturn.prefixSum S.upkeep (S.edges + 1) = S.evidence →
+    Becoming.DownstreamConcernAndMediatedReturn.tieLt S (Becoming.DownstreamConcernAndMediatedReturn.prefixMask 0)
+      (Becoming.DownstreamConcernAndMediatedReturn.prefixMask (S.edges + 1))
+Becoming.DownstreamConcernAndMediatedReturn.weak_link_truncates_before_terminal : ∀
+  (S : Becoming.DownstreamConcernAndMediatedReturn.ChainTemplateSpec) (k : Nat),
+  k < S.edges →
+    Becoming.DownstreamConcernAndMediatedReturn.prefixSum S.upkeep (S.edges + 1) ≥
+        Becoming.DownstreamConcernAndMediatedReturn.prefixSum S.upkeep (k + 1) + S.coUsage k →
+      Becoming.DownstreamConcernAndMediatedReturn.tieLt S
+        (Becoming.DownstreamConcernAndMediatedReturn.prefixMask (k + 1))
+        (Becoming.DownstreamConcernAndMediatedReturn.prefixMask (S.edges + 1))
+Becoming.DownstreamConcernAndMediatedReturn.single_site_greedy_trap_witness : Becoming.DownstreamConcernAndMediatedReturn.energy
+      Becoming.DownstreamConcernAndMediatedReturn.greedyTrapSpec Becoming.DownstreamConcernAndMediatedReturn.mask00 =
+    4 ∧
+  Becoming.DownstreamConcernAndMediatedReturn.energy Becoming.DownstreamConcernAndMediatedReturn.greedyTrapSpec
+        Becoming.DownstreamConcernAndMediatedReturn.mask10 =
+      7 ∧
+    Becoming.DownstreamConcernAndMediatedReturn.energy Becoming.DownstreamConcernAndMediatedReturn.greedyTrapSpec
+          Becoming.DownstreamConcernAndMediatedReturn.mask01 =
+        11 ∧
+      Becoming.DownstreamConcernAndMediatedReturn.energy Becoming.DownstreamConcernAndMediatedReturn.greedyTrapSpec
+            Becoming.DownstreamConcernAndMediatedReturn.mask11 =
+          2 ∧
+        Becoming.DownstreamConcernAndMediatedReturn.energy Becoming.DownstreamConcernAndMediatedReturn.greedyTrapSpec
+              Becoming.DownstreamConcernAndMediatedReturn.mask00 <
+            Becoming.DownstreamConcernAndMediatedReturn.energy
+              Becoming.DownstreamConcernAndMediatedReturn.greedyTrapSpec
+              Becoming.DownstreamConcernAndMediatedReturn.mask10 ∧
+          Becoming.DownstreamConcernAndMediatedReturn.energy Becoming.DownstreamConcernAndMediatedReturn.greedyTrapSpec
+                Becoming.DownstreamConcernAndMediatedReturn.mask00 <
+              Becoming.DownstreamConcernAndMediatedReturn.energy
+                Becoming.DownstreamConcernAndMediatedReturn.greedyTrapSpec
+                Becoming.DownstreamConcernAndMediatedReturn.mask01 ∧
+            Becoming.DownstreamConcernAndMediatedReturn.energy
+                Becoming.DownstreamConcernAndMediatedReturn.greedyTrapSpec
+                Becoming.DownstreamConcernAndMediatedReturn.mask11 <
+              Becoming.DownstreamConcernAndMediatedReturn.energy
+                Becoming.DownstreamConcernAndMediatedReturn.greedyTrapSpec
+                Becoming.DownstreamConcernAndMediatedReturn.mask00
+Becoming.DownstreamConcernAndMediatedReturn.actionCrossover_iff : ∀ (basePriv outlay gain : Nat),
+  have z := fun a =>
+    match a with
+    | Becoming.DownstreamConcernAndMediatedReturn.TransferAct.protect => 1
+    | Becoming.DownstreamConcernAndMediatedReturn.TransferAct.selfish => 0;
+  (Becoming.DownstreamConcernAndMediatedReturn.actionScore basePriv outlay gain true z
+          Becoming.DownstreamConcernAndMediatedReturn.TransferAct.selfish <
+        Becoming.DownstreamConcernAndMediatedReturn.actionScore basePriv outlay gain true z
+          Becoming.DownstreamConcernAndMediatedReturn.TransferAct.protect ↔
+      outlay < gain) ∧
+    Becoming.DownstreamConcernAndMediatedReturn.actionScore basePriv outlay gain false z
+          Becoming.DownstreamConcernAndMediatedReturn.TransferAct.protect ≤
+        Becoming.DownstreamConcernAndMediatedReturn.actionScore basePriv outlay gain false z
+          Becoming.DownstreamConcernAndMediatedReturn.TransferAct.selfish ∧
+      ∀ (bTerm : Bool) (zConst : Nat),
+        0 < outlay →
+          Becoming.DownstreamConcernAndMediatedReturn.actionScore basePriv outlay gain bTerm (fun x => zConst)
+              Becoming.DownstreamConcernAndMediatedReturn.TransferAct.protect <
+            Becoming.DownstreamConcernAndMediatedReturn.actionScore basePriv outlay gain bTerm (fun x => zConst)
+              Becoming.DownstreamConcernAndMediatedReturn.TransferAct.selfish
+@Becoming.DownstreamConcernAndMediatedReturn.reversed_efficacy_twin_not_entails : ∀ {Pos F : Type} (p : Pos) (f : F),
+  (∀ {S' Dist : Type}
+      (M :
+        Becoming.CausalConeDownstream.AdaptiveMech S' (Nat × Nat)
+          Becoming.DownstreamConcernAndMediatedReturn.TransferAct Dist)
+      (δ : Nat → Dist) (u₀ d₁ d₂ t : Nat),
+      (Becoming.CausalConeDownstream.coneOrbit
+              (Becoming.DownstreamConcernAndMediatedReturn.chainDownstreamExt
+                Becoming.DownstreamConcernAndMediatedReturn.greedyTrapSpec true)
+              M δ u₀ d₁ t).u =
+          (Becoming.CausalConeDownstream.coneOrbit
+              (Becoming.DownstreamConcernAndMediatedReturn.chainDownstreamExt
+                Becoming.DownstreamConcernAndMediatedReturn.greedyTrapSpec false)
+              M δ u₀ d₂ t).u ∧
+        (Becoming.CausalConeDownstream.coneOrbit
+                (Becoming.DownstreamConcernAndMediatedReturn.chainDownstreamExt
+                  Becoming.DownstreamConcernAndMediatedReturn.greedyTrapSpec true)
+                M δ u₀ d₁ t).s =
+            (Becoming.CausalConeDownstream.coneOrbit
+                (Becoming.DownstreamConcernAndMediatedReturn.chainDownstreamExt
+                  Becoming.DownstreamConcernAndMediatedReturn.greedyTrapSpec false)
+                M δ u₀ d₂ t).s ∧
+          M.act
+              (Becoming.CausalConeDownstream.coneOrbit
+                  (Becoming.DownstreamConcernAndMediatedReturn.chainDownstreamExt
+                    Becoming.DownstreamConcernAndMediatedReturn.greedyTrapSpec true)
+                  M δ u₀ d₁ t).s =
+            M.act
+              (Becoming.CausalConeDownstream.coneOrbit
+                  (Becoming.DownstreamConcernAndMediatedReturn.chainDownstreamExt
+                    Becoming.DownstreamConcernAndMediatedReturn.greedyTrapSpec false)
+                  M δ u₀ d₂ t).s) ∧
+    (∀ (t : Nat),
+        (Becoming.CausalConeDownstream.coneOrbit
+              (Becoming.DownstreamConcernAndMediatedReturn.chainDownstreamExt
+                Becoming.DownstreamConcernAndMediatedReturn.greedyTrapSpec true)
+              Becoming.DownstreamConcernAndMediatedReturn.chainAcquiredMech (fun x => ()) 0 1 t).d =
+          1) ∧
+      (Becoming.CausalConeDownstream.coneOrbit
+              (Becoming.DownstreamConcernAndMediatedReturn.chainDownstreamExt
+                Becoming.DownstreamConcernAndMediatedReturn.greedyTrapSpec false)
+              Becoming.DownstreamConcernAndMediatedReturn.chainAcquiredMech (fun x => ()) 0 1 1).d =
+          0 ∧
+        (Becoming.DownstreamConcernAndMediatedReturn.ChainAcquiredLaw
+              Becoming.DownstreamConcernAndMediatedReturn.witnessChainGood ∧
+            Becoming.DownstreamConcernAndMediatedReturn.ChainAcquiredLaw
+              Becoming.DownstreamConcernAndMediatedReturn.witnessChainBad) ∧
+          (Becoming.Rival (Becoming.bounded Becoming.DownstreamConcernAndMediatedReturn.chainExcludedRegion) ∧
+              ¬Becoming.Unrestricted
+                  (Becoming.bounded Becoming.DownstreamConcernAndMediatedReturn.chainExcludedRegion)) ∧
+            (Becoming.Clearing.valuation.Held ∧ ¬Becoming.Clearing.valuation.Significant) ∧
+              ¬∀ (sys' : Becoming.DownstreamConcernAndMediatedReturn.ChainAcquiredSystem) (sig : Pos → Nat → F → Prop),
+                  Becoming.DownstreamConcernAndMediatedReturn.ChainAcquiredLaw sys' → Becoming.Unrestricted sig
+@Becoming.DownstreamConcernAndMediatedReturn.tripartite_epistemic_plus_selfConcern_not_entails_unrestricted : ∀
+  {Pos F : Type} (p : Pos) (f : F) (θ : Bool),
+  Becoming.DownstreamConcernAndMediatedReturn.TripartiteEpistemicAndSelfConcern
+      (Becoming.DownstreamConcernAndMediatedReturn.witnessTripartiteSystem θ) ∧
+    (∀ (t : Nat),
+        ¬(Becoming.DownstreamConcernAndMediatedReturn.witnessTripartiteSystem θ).updater.ranksAt
+              (Becoming.DownstreamConcernAndMediatedReturn.witnessTripartiteSystem θ).feedback t
+              Becoming.EndogenousEmergence.cSafe Becoming.EndogenousEmergence.cFull ∧
+          ¬(Becoming.DownstreamConcernAndMediatedReturn.witnessTripartiteSystem θ).updater.ranksAt
+              (Becoming.DownstreamConcernAndMediatedReturn.witnessTripartiteSystem θ).feedback t
+              Becoming.EndogenousEmergence.cFull Becoming.EndogenousEmergence.cSafe) ∧
+      (Becoming.Rival (Becoming.bounded Becoming.EndogenousEmergence.emergentFirewallRegion) ∧
+          ¬Becoming.Unrestricted (Becoming.bounded Becoming.EndogenousEmergence.emergentFirewallRegion)) ∧
+        (Becoming.Clearing.valuation.Held ∧ ¬Becoming.Clearing.valuation.Significant) ∧
+          ¬∀ (sys' : Becoming.DownstreamConcernAndMediatedReturn.DownstreamTripartiteSystem)
+              (sig : Pos → Nat → F → Prop),
+              Becoming.DownstreamConcernAndMediatedReturn.TripartiteEpistemicAndSelfConcern sys' →
+                Becoming.Unrestricted sig
+@Becoming.DownstreamConcernAndMediatedReturn.conditional_bridge_standpointInvariant_gives_unrestricted : ∀
+  {Pos F : Type} (rel : F → F → Prop) (center : Pos → F),
+  (∀ (g : F), ∃ q, Becoming.WithinClosure rel (center q) g) →
+    ∀ {sig : Pos → Nat → F → Prop},
+      (∀ (p : Pos), Becoming.SubTrue (Becoming.Boundary rel (center p)) (Becoming.SignificantWithin sig p)) →
+        Becoming.StandpointInvariant sig → Becoming.Unrestricted sig
+@Becoming.DownstreamConcernAndMediatedReturn.conditional_bridge_boundaryInvariant_gives_unrestricted : ∀ {Pos F : Type}
+  (admissible : Pos → (F → Prop) → Prop),
+  (∀ (p : Pos) (g : F), ∃ region, admissible p region ∧ region g) →
+    ∀ {sig : Pos → Nat → F → Prop},
+      (∀ (p : Pos), Becoming.SubTrue (admissible p) (Becoming.SignificantWithin sig p)) →
+        (∀ (p : Pos), Becoming.BoundaryInvariant (admissible p) (Becoming.SignificantWithin sig p)) →
+          Becoming.Unrestricted sig
+@Becoming.DownstreamConcernAndMediatedReturn.conditional_bridge_unrestricted_lifts_cFull_above_cSafe : ∀ {Pos : Type}
+  (U : Becoming.EndogenousOrder.OrderUpdater Becoming.EndogenousEmergence.EmergenceItem)
+  (feedback : Nat → Becoming.EndogenousEmergence.EmergenceItem → Bool) (t : Nat)
+  {rel : Becoming.EndogenousEmergence.EmergenceItem → Becoming.EndogenousEmergence.EmergenceItem → Prop}
+  {center : Pos → Becoming.EndogenousEmergence.EmergenceItem} {p : Pos}
+  {own : Becoming.EndogenousEmergence.EmergenceItem → Bool},
+  Becoming.Weighting.IncreasingInOwn Becoming.EndogenousEmergence.emergenceItems own (U.ranksAt feedback t) →
+    Becoming.Unrestricted (Becoming.selfAscribed (Becoming.ownClosure rel) center) →
+      (∀ (x : Becoming.EndogenousEmergence.EmergenceItem), Becoming.WithinClosure rel (center p) x → own x = true) →
+        U.ranksAt feedback t Becoming.EndogenousEmergence.cSafe Becoming.EndogenousEmergence.cFull
+Becoming.DownstreamConcernAndMediatedReturn.conditional_bridge_coupled_feedback_lifts_cFull_above_cSafe : ∀
+  (U : Becoming.EndogenousOrder.OrderUpdater Becoming.EndogenousEmergence.EmergenceItem)
+  (feedback : Nat → Becoming.EndogenousEmergence.EmergenceItem → Bool) (t s : Nat),
+  U.items = Becoming.EndogenousEmergence.emergenceItems →
+    s < t →
+      feedback s Becoming.EndogenousEmergence.EmergenceItem.downstreamDependent = true →
+        U.base Becoming.EndogenousEmergence.EmergenceItem.downstreamDependent <
+            U.initPos Becoming.EndogenousEmergence.EmergenceItem.downstreamDependent + U.stepGain →
+          U.ranksAt feedback t Becoming.EndogenousEmergence.cSafe Becoming.EndogenousEmergence.cFull
+Becoming.DownstreamConcernAndMediatedReturn.fullChainCourse_widensBy_safeChainCourse : ∀ (L : Nat),
+  1 ≤ L →
+    Becoming.Weighting.WidensBy (Becoming.DownstreamConcernAndMediatedReturn.natRange L) (L - 1)
+      (Becoming.DownstreamConcernAndMediatedReturn.fullChainCourse L)
+      (Becoming.DownstreamConcernAndMediatedReturn.safeChainCourse L)
+Becoming.DownstreamConcernAndMediatedReturn.mediated_chain_viable_of_le_two_h : ∀
+  (S : Becoming.DownstreamConcernAndMediatedReturn.MediatedChainSpec),
+  Becoming.DownstreamConcernAndMediatedReturn.mediatedLatency S + 1 ≤ 2 * S.reserve →
+    have K := Becoming.DownstreamConcernAndMediatedReturn.mediatedLatency S;
+    have L := S.hops + 1;
+    have U := Becoming.DownstreamConcernAndMediatedReturn.mediatedUpdater L fun i => i.blt L;
+    ((∀ (t : Nat),
+          1 ≤
+            (Becoming.CausalConeDownstream.coneOrbit (Becoming.CausalConeDownstream.delayedSignalExt K true)
+                (Becoming.CausalConeDownstream.hedgeLatchMech S.reserve) (fun x => ()) 0 (S.reserve + 1) t).d) ∧
+        ∀ (t : Nat),
+          1 ≤
+            (Becoming.CausalConeDownstream.coneOrbit (Becoming.CausalConeDownstream.delayedSignalExt K false)
+                (Becoming.CausalConeDownstream.hedgeLatchMech S.reserve) (fun x => ()) 0 (S.reserve + 1) t).d) ∧
+      Becoming.Weighting.IncreasingInOwn U.items U.own
+          (U.ranksAt (Becoming.DownstreamConcernAndMediatedReturn.mediatedFeedback K) (K + 2)) ∧
+        U.ranksAt (Becoming.DownstreamConcernAndMediatedReturn.mediatedFeedback K) (K + 2)
+          (Becoming.DownstreamConcernAndMediatedReturn.safeChainCourse L)
+          (Becoming.DownstreamConcernAndMediatedReturn.fullChainCourse L)
+@Becoming.DownstreamConcernAndMediatedReturn.mediated_chain_impossible_of_gt_two_h : ∀ {S' Dist : Type}
+  (S : Becoming.DownstreamConcernAndMediatedReturn.MediatedChainSpec)
+  (M : Becoming.CausalConeDownstream.AdaptiveMech S' (Option Bool) Bool Dist) (δ : Nat → Dist),
+  2 * S.reserve + 1 ≤ Becoming.DownstreamConcernAndMediatedReturn.mediatedLatency S + 1 →
+    ¬((∀ (t : Nat),
+          1 ≤
+            (Becoming.CausalConeDownstream.coneOrbit
+                (Becoming.CausalConeDownstream.delayedSignalExt
+                  (Becoming.DownstreamConcernAndMediatedReturn.mediatedLatency S) true)
+                M δ 0 (S.reserve + 1) t).d) ∧
+        ∀ (t : Nat),
+          1 ≤
+            (Becoming.CausalConeDownstream.coneOrbit
+                (Becoming.CausalConeDownstream.delayedSignalExt
+                  (Becoming.DownstreamConcernAndMediatedReturn.mediatedLatency S) false)
+                M δ 0 (S.reserve + 1) t).d)
+@Becoming.DownstreamConcernAndMediatedReturn.true_one_way_drain_indifference : ∀ {Pos F : Type} (p : Pos) (f : F)
+  (S : Becoming.DownstreamConcernAndMediatedReturn.MediatedChainSpec) (U : Becoming.EndogenousOrder.OrderUpdater Nat)
+  (feedback : Nat → Nat → Bool),
+  U.items = Becoming.DownstreamConcernAndMediatedReturn.natRange (S.hops + 1) →
+    (∀ (t : Nat), feedback t S.hops = false) →
+      U.initPos S.hops = 0 →
+        have L := S.hops + 1;
+        (∀ {S' Dist : Type} (M : Becoming.CausalConeDownstream.AdaptiveMech S' Unit Bool Dist) (δ : Nat → Dist)
+            (u₀ d₁ d₂ t : Nat),
+            (Becoming.CausalConeDownstream.coneOrbit (Becoming.DownstreamConcernAndMediatedReturn.openDrainExt true) M δ
+                    u₀ d₁ t).u =
+                (Becoming.CausalConeDownstream.coneOrbit
+                    (Becoming.DownstreamConcernAndMediatedReturn.openDrainExt false) M δ u₀ d₂ t).u ∧
+              (Becoming.CausalConeDownstream.coneOrbit (Becoming.DownstreamConcernAndMediatedReturn.openDrainExt true) M
+                      δ u₀ d₁ t).s =
+                  (Becoming.CausalConeDownstream.coneOrbit
+                      (Becoming.DownstreamConcernAndMediatedReturn.openDrainExt false) M δ u₀ d₂ t).s ∧
+                M.act
+                    (Becoming.CausalConeDownstream.coneOrbit
+                        (Becoming.DownstreamConcernAndMediatedReturn.openDrainExt true) M δ u₀ d₁ t).s =
+                  M.act
+                    (Becoming.CausalConeDownstream.coneOrbit
+                        (Becoming.DownstreamConcernAndMediatedReturn.openDrainExt false) M δ u₀ d₂ t).s) ∧
+          (∀ (t : Nat), U.posAt feedback t S.hops = 0) ∧
+            (U.base S.hops = 0 →
+                ∀ (t : Nat),
+                  ¬U.ranksAt feedback t (Becoming.DownstreamConcernAndMediatedReturn.safeChainCourse L)
+                        (Becoming.DownstreamConcernAndMediatedReturn.fullChainCourse L) ∧
+                    ¬U.ranksAt feedback t (Becoming.DownstreamConcernAndMediatedReturn.fullChainCourse L)
+                        (Becoming.DownstreamConcernAndMediatedReturn.safeChainCourse L)) ∧
+              (0 < U.base S.hops →
+                  ∀ (t : Nat),
+                    U.ranksAt feedback t (Becoming.DownstreamConcernAndMediatedReturn.fullChainCourse L)
+                        (Becoming.DownstreamConcernAndMediatedReturn.safeChainCourse L) ∧
+                      ¬U.ranksAt feedback t (Becoming.DownstreamConcernAndMediatedReturn.safeChainCourse L)
+                          (Becoming.DownstreamConcernAndMediatedReturn.fullChainCourse L)) ∧
+                (Becoming.Rival
+                      (Becoming.bounded (Becoming.DownstreamConcernAndMediatedReturn.openDrainExcludedRegion L)) ∧
+                    ¬Becoming.Unrestricted
+                        (Becoming.bounded (Becoming.DownstreamConcernAndMediatedReturn.openDrainExcludedRegion L))) ∧
+                  (Becoming.Clearing.valuation.Held ∧ ¬Becoming.Clearing.valuation.Significant) ∧
+                    ¬∀ (U' : Becoming.EndogenousOrder.OrderUpdater Nat) (sig : Pos → Nat → F → Prop),
+                        (∀ (t : Nat), U'.posAt feedback t S.hops = 0) → Becoming.Unrestricted sig

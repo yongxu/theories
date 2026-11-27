@@ -7,7 +7,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-25T07:50:00+00:00",
+  "reviewed_at_utc": "2026-11-27T19:51:48+00:00",
   "statement": {
     "en": "One indistinguishability bus factors fiber splits, premise monitors, and finite-prefix renewal readings, while five closed-loop bridges connect causal-cone blindness, residual-triggered epoch upgrades, coarse-summary handoff slack, early-refutation plant rescue, and the metaethical firewall."
   },
@@ -159,7 +159,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoop.lean",
       "role": "proof",
-      "sha256": "a086af4de5acdbd047a12f515e71a14ef68185c2d271a0acdf078665872d4f5e",
+      "sha256": "8bb586314a697edf43cba7262ce4b35b1979a83255c0842c685bfacc3a6133e9",
       "declarations": [
         "Becoming.SeamLoop.MonitorControlledPlant",
         "Becoming.SeamLoop.agree_refutes_factorizing_cert",
@@ -179,7 +179,9 @@
         "Becoming.SeamLoop.recognition_backedge_early_saves_vs_late_collapses",
         "Becoming.SeamLoop.recognition_backedge_witness",
         "Becoming.SeamLoop.renewable_reading_via_agree_bus",
-        "Becoming.SeamLoop.seamLoop_metaethical_firewall"
+        "Becoming.SeamLoop.seamLoop_metaethical_firewall",
+        "Becoming.SeamLoop.monitorPlant_specializes_threePhase",
+        "Becoming.SeamLoop.monitorPlant_early_hold_vs_blind_collapse"
       ]
     },
     {
@@ -204,12 +206,18 @@
       "role": "receipt",
       "sha256": "9181dc647c396b87d2aaaab0a352f44515cf36c8f11d47d1f96e4fc455a79c93",
       "declarations": []
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T195148.966717Z/verification.json",
+      "role": "receipt",
+      "sha256": "41f6792d3565322fb99fc73be9d9cc400031e0d0d78c45b767198b2c18b5ce11",
+      "declarations": []
     }
   ],
   "proof_bindings": [
     {
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoop.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T155643.471411Z/verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T195148.966717Z/verification.json",
       "sha256_pointer": "/source_sha256/Becoming.SeamLoop",
       "success_pointer": "/status",
       "success_value": "passed"

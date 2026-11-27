@@ -36636,16 +36636,27 @@
       "en": "positive viability floor, multi-step reflective lag (2 <= lag), low-draw inhibitory hold (dHold < dFast), and post-redirect sustainability (dSafe <= renewSafe)"
     },
     "statement": {
-      "en": "inhibitory_hold_strictly_widens_steerable_headroom and calibrated_hold_cap_and_two_tick_confirm_rescue assume 0 < floor, 2 <= lag, dHold < dFast, dSafe <= renewSafe, and bounded or non-adjacent pre-hazard false alarms; endogenous_residual_synthesis_splits_without_probe_bank assumes post-step transition or draw divergence; dyadic_coregulation_scaffolds_and_withdraws_cleanly assumes K-step crossing kc * carrier < ko * (other + K) and solo-sustainable shared pool d1 <= Y."
+      "en": "inhibitory_hold_strictly_widens_steerable_headroom, calibrated_hold_cap_and_two_tick_confirm_rescue, and skill_compilation_amortizes_deliberation_and_tripwire_prevents_ossification assume 0 < floor, 2 <= lag, dHold < dFast, dSafe <= renewSafe, and compiledUpkeep + tripwireUpkeep <= renewal; multi_step_trajectory_synthesis_resolves_delayed_trap assumes k-step trajectory divergence within lookahead headroom; offline_imagination_safe_transfer and option_synthesis_certifies_macro_viability_kernel assume ModelErrorOnPlan slack and micro-safe macro renewal; guardian_free_mutual_coregulation_echo_vs_bootstrap and distributed_wisdom_majority_locks_while_scoped_network_propagates assume complementary uncaptured margins and trust-graph reachability within diameter headroom."
     },
     "kind": "hypothesis of a law",
     "lean": [
       "GenerativeViability.inhibitory_hold_strictly_widens_steerable_headroom",
       "GenerativeViability.calibrated_hold_cap_and_two_tick_confirm_rescue",
+      "GenerativeViability.skill_compilation_amortizes_deliberation_and_tripwire_prevents_ossification",
       "GenerativeViability.endogenous_residual_synthesis_splits_without_probe_bank",
+      "GenerativeViability.multi_step_trajectory_synthesis_resolves_delayed_trap",
+      "GenerativeViability.offline_imagination_safe_transfer",
+      "GenerativeViability.option_synthesis_certifies_macro_viability_kernel",
       "GenerativeViability.dyadic_coregulation_scaffolds_and_withdraws_cleanly",
+      "GenerativeViability.guardian_free_mutual_coregulation_echo_vs_bootstrap",
+      "GenerativeViability.distributed_wisdom_majority_locks_while_scoped_network_propagates",
       "GenerativeViability.flow_tension_metacog_births_concept_and_opens_correction",
-      "GenerativeViability.material_cognitive_metacognitive_periodic_table"
+      "GenerativeViability.material_cognitive_metacognitive_periodic_table",
+      "GenerativeViability.inhibitory_hold_buys_reading_and_avoids_debit",
+      "GenerativeViability.bidirectional_material_attentional_coupling",
+      "GenerativeViability.l2_parametric_ecology_and_fep_flow_bridge",
+      "GenerativeViability.l3_parametric_commuting_vs_pauli_wall",
+      "GenerativeViability.cf2_precision_agility_tradeoff_l2"
     ],
     "holds_in": [
       "GenerativeViability.genuineCognitiveFlowLaw_inhabited"

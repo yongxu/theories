@@ -41,10 +41,18 @@ Layer 2 (`L2`) and Layer 3 (`L3`) bridge leaf connecting `GenerativeViability.Co
      agility penalty, and exact algebraic alignment with
      `l2_stochastic_hold_precision_calibration_iff`.
 
-4. **`material_cognitive_metacognitive_periodic_table`:**
-   - Single machine-checked synthesis joining `L1` (`natOrderedScale`), `L2` (`realOrderedScale` +
-     `CF2`), `L3` (commuting widening vs. non-commuting Pauli break), and the evaluative firewall
-     (`not_entails`).
+4. **Wave 3–5 `L2` Bridges (`l2_plasticity_learning_rate_viability_sandwich`,
+   `l2_network_propagation_diameter_headroom_iff`, `l2_imagination_horizon_error_compounding_iff`):**
+   - Online plasticity curvature step-size window (`0 < η * L < 2` contraction vs. `2 < η * L`
+     thrashing), multi-hop network wisdom propagation deadline vs. diameter drain, and offline
+     imagination horizon error compounding wall.
+
+5. **`material_cognitive_metacognitive_periodic_table`:**
+   - Single machine-checked synthesis joining `L1` (inner ecology, flow steering, calibrated hold,
+     feature/trajectory/option synthesis, co-regulation, mutual & multi-hop network propagation,
+     imagination, and `natOrderedScale` parametric laws), `L2` (`realOrderedScale` + `CF2` +
+     plasticity/network/horizon walls), `L3` (commuting widening vs. non-commuting Pauli break),
+     and the evaluative firewall (`not_entails`).
 -/
 
 namespace GenerativeViability
@@ -1146,6 +1154,83 @@ theorem cf2_calibration_iff_alignment
       rw [inv_mul_cancel₀ hNe, one_mul]
     simpa [base2, exp2, fnr2, hMul] using hIff
 
+theorem l2_plasticity_learning_rate_viability_sandwich
+    (L w_star w₀ η floorR plastOverhead resR : ℝ)
+    (hL : 0 < L) (hNe : w₀ ≠ w_star) :
+    let err (w : ℝ) : ℝ := (L / 2) * (w - w_star) ^ 2
+    let gradStep (lr w : ℝ) : ℝ := w - lr * (L * (w - w_star))
+    (err (gradStep η w₀) = (1 - η * L) ^ 2 * err w₀) ∧
+    (err (gradStep 0 w₀) = err w₀ ∧
+      (resR < floorR + plastOverhead + err w₀ →
+        resR < floorR + plastOverhead + err (gradStep 0 w₀))) ∧
+    (2 < η * L →
+      err w₀ < err (gradStep η w₀) ∧
+      (resR ≤ floorR + plastOverhead + err w₀ →
+        resR < floorR + plastOverhead + err (gradStep η w₀))) ∧
+    (0 < η * L → η * L < 2 →
+      err (gradStep η w₀) < err w₀) ∧
+    ((3 : ℝ) < 1 + 1 + ((2 : ℝ) / 2) * ((2 - 0 * (2 * 2)) - 0) ^ 2 ∧
+     1 + 1 + ((2 : ℝ) / 2) * ((2 - (1 / 2 : ℝ) * (2 * 2)) - 0) ^ 2 ≤ (3 : ℝ) ∧
+     (3 : ℝ) < 1 + 1 + ((2 : ℝ) / 2) * ((2 - (3 / 2 : ℝ) * (2 * 2)) - 0) ^ 2) := by
+  intro err gradStep
+  have hDiffPos : 0 < (w₀ - w_star) ^ 2 := sq_pos_of_ne_zero (sub_ne_zero.mpr hNe)
+  have hErrPos : 0 < err w₀ := by
+    dsimp only [err]
+    nlinarith [hL, hDiffPos]
+  have hStepId : err (gradStep η w₀) = (1 - η * L) ^ 2 * err w₀ := by
+    dsimp only [err, gradStep]
+    ring
+  have hZeroId : err (gradStep 0 w₀) = err w₀ := by
+    dsimp only [err, gradStep]
+    ring
+  refine ⟨hStepId, ⟨hZeroId, fun hStarve => by linarith [hZeroId, hStarve]⟩,
+    fun hOvershoot => ?_, fun hPos hUnder2 => ?_, ⟨by norm_num, by norm_num, by norm_num⟩⟩
+  · have hSqGt1 : 1 < (1 - η * L) ^ 2 := by nlinarith [hOvershoot]
+    have hAmp : err w₀ < err (gradStep η w₀) := by nlinarith [hStepId, hSqGt1, hErrPos]
+    exact ⟨hAmp, fun hCap => by linarith [hAmp, hCap]⟩
+  · have hSqLt1 : (1 - η * L) ^ 2 < 1 := by nlinarith [hPos, hUnder2]
+    nlinarith [hStepId, hSqLt1, hErrPos]
+
+theorem l2_network_propagation_diameter_headroom_iff
+    (floorR resR diamR hopLagR netDrainR switchDrawR : ℝ) :
+    let propDraw : ℝ := diamR * hopLagR * netDrainR + switchDrawR
+    (floorR + propDraw ≤ resR ↔
+      diamR * hopLagR * netDrainR ≤ resR - (floorR + switchDrawR)) ∧
+    (∀ (d1 d2 : ℝ), d1 < d2 → 0 < hopLagR → 0 < netDrainR →
+      d1 * hopLagR * netDrainR < d2 * hopLagR * netDrainR) ∧
+    (resR - (floorR + switchDrawR) < diamR * hopLagR * netDrainR →
+      resR < floorR + propDraw) ∧
+    (1 + ((2 : ℝ) * 1 * 2 + 2) ≤ (8 : ℝ) ∧
+     (8 : ℝ) < 1 + ((5 : ℝ) * 1 * 2 + 2)) := by
+  intro propDraw
+  refine ⟨?_, fun d1 d2 hd hLag hDr => ?_, fun hBreach => ?_, ⟨by norm_num, by norm_num⟩⟩
+  · dsimp only [propDraw]
+    constructor <;> intro h <;> linarith
+  · have hProdPos : 0 < hopLagR * netDrainR := mul_pos hLag hDr
+    have hMul : d1 * (hopLagR * netDrainR) < d2 * (hopLagR * netDrainR) :=
+      mul_lt_mul_of_pos_right hd hProdPos
+    linarith
+  · dsimp only [propDraw]
+    linarith
+
+theorem l2_imagination_horizon_error_compounding_iff
+    (floorR resR imagDrawR baseDrawR H epsStep : ℝ) :
+    let totalImagBurden : ℝ := imagDrawR + H * epsStep + baseDrawR
+    (floorR + totalImagBurden ≤ resR ↔
+      H * epsStep ≤ resR - (floorR + imagDrawR + baseDrawR)) ∧
+    (∀ (H1 H2 : ℝ), H1 < H2 → 0 < epsStep →
+      H1 * epsStep < H2 * epsStep) ∧
+    (resR - (floorR + imagDrawR + baseDrawR) < H * epsStep →
+      resR < floorR + totalImagBurden) ∧
+    (1 + (1 + (2 : ℝ) * (1 / 2) + 3) ≤ (6 : ℝ) ∧
+     (6 : ℝ) < 1 + (1 + (6 : ℝ) * (1 / 2) + 3)) := by
+  intro totalImagBurden
+  refine ⟨?_, fun H1 H2 hLt hEps => mul_lt_mul_of_pos_right hLt hEps,
+    fun hExc => by dsimp only [totalImagBurden]; linarith,
+    ⟨by norm_num, by norm_num⟩⟩
+  dsimp only [totalImagBurden]
+  constructor <;> intro h <;> linarith
+
 /-! ## 4. Cross-Substrate `L1` / `L2` / `L3` Periodic Table Synthesis -/
 
 theorem material_cognitive_metacognitive_periodic_table
@@ -1155,7 +1240,15 @@ theorem material_cognitive_metacognitive_periodic_table
         ReadingSchedule.Within s f3_1 3 ∧ ReadingSchedule.Within s f3_2 7)) ∧
       (∀ a : Nat, ¬ ReadingSchedule.Within
         (habitFocus 1 2 Nat.two_pos ChoiceCountCapture.Witness.counts (fun _ => true)) false a) ∧
-      (∀ u : Nat, coregFocus 1 2 Nat.two_pos deepLockedCounts 2 (fun _ => true) (2 + u) = false)) ∧
+      (∀ u : Nat, coregFocus 1 2 Nat.two_pos deepLockedCounts 2 (fun _ => true) (2 + u) = false) ∧
+      (∀ u : Nat, peerCoregFocus 1 2 Nat.two_pos deepLockedCounts ChoiceCountCapture.Witness.even
+        2 (fun _ => true) (2 + u) = false) ∧
+      (∀ t : Nat,
+        habitFocus 1 2 Nat.two_pos
+          (pooledSocietyCounts (specialistCounts3 0 0)
+            [specialistCounts3 0 1, specialistCounts3 0 2]) (fun _ => true) t = true ∧
+        networkNodeFocus 1 2 Nat.two_pos ringAdj3 (specialistCounts3 0)
+          2 2 2 (fun _ => true) (2 + t) = false)) ∧
     ((epiphenomenalNarrativeOrbit witnessFlowParams 7 8).res < witnessFlowParams.floor ∧
       GenuineCognitiveFlowLaw witnessFlowParams 7 ∧
       Viability.Kernel (flowProcess (inhibitoryHoldStep witnessFlowParams))
@@ -1174,6 +1267,17 @@ theorem material_cognitive_metacognitive_periodic_table
         (initClosedState oConstXor (false, false) 5)
         (closedLoopStep xorPlant xsXor actsXor ifaceZeroXor [pXorJoint] false
           (initClosedState oConstXor (false, false) 5)) ∧
+      OpenedCorrection.OpensAlong
+        (closedLoopProcess delayedTrapPlant xs3 acts2 delayedIfaceZero [pDelayed2] false)
+        delayedReading delayedAcceptable delayedExecutable
+        (initClosedState delayedO₀ f3_1 4)
+        (closedLoopStep delayedTrapPlant xs3 acts2 delayedIfaceZero [pDelayed2] false
+          (initClosedState delayedO₀ f3_1 4)) ∧
+      (planPreSafe cliffPlant [true, true] f3_0 4 = true ∧
+        planPreSafe cliffPlant [false, false] f3_0 4 = false ∧
+        Viability.Kernel (optionProcess twoStepOptionPlant optionPrepareLeap)
+          (fun st => st.1 = false ∧ 3 ≤ st.2 ∧
+            planPreSafe twoStepOptionPlant optionPrepareLeap st.1 st.2 = true) (false, 3)) ∧
       (∀ M : FinKernel (Fin 2) (Fin 2), ∀ α : ℝ, 0 ≤ α →
         ∃ u : Fin 3, (1 / 8 : ℝ) ≤ rowDefect coarseProj32 refinedMicroKernel M u) ∧
       ExtLt
@@ -1236,6 +1340,19 @@ theorem material_cognitive_metacognitive_periodic_table
   have hCoreg := (dyadic_coregulation_scaffolds_and_withdraws_cleanly
     Nat.two_pos (x := deepLockedCounts) 2 (fun _ => true) (show 1 * 5 < 2 * 3 by decide)
     c3Pool (by decide) (by decide)).2.2.2.2.2.2.2
+  have hMutual := fun u => ((guardian_free_mutual_coregulation_echo_vs_bootstrap
+    Nat.two_pos (xA1 := deepLockedCounts) (xA2 := ChoiceCountCapture.Witness.even)
+    (xB1 := ChoiceCountCapture.Witness.even) (xB2 := deepLockedCounts)
+    (show 2 * 1 ≤ 1 * 5 by decide) (show 1 * 1 < 2 * 1 by decide)
+    (show 1 * 1 < 2 * 1 by decide) (show 2 * 1 ≤ 1 * 5 by decide)
+    2 (fun _ => true) (fun _ => true)
+    (show 1 * 5 < 2 * 3 by decide) (show 1 * 5 < 2 * 3 by decide)).2.2 u).1
+  have hNetBase := distributed_wisdom_majority_locks_while_scoped_network_propagates
+    (κc := 1) Nat.two_pos ringAdj3 (specialistCounts3 0) 0 0 1 2 (fun _ => true)
+    (.head _) (by decide) (by decide)
+  have hNet := fun (t : Nat) =>
+    And.intro (hNetBase.2.2.2.1 0 (.head _) t)
+      (hNetBase.2.2.2.2.2 0 (.head _) 2 (.tail _ (.tail _ (.head _))) t)
   have hEpi := (epiphenomenal_narrative_trajectory_equivalence_and_crash witnessFlowParams 7).2
     (by decide) (by decide)
   have hCalHold := (calibrated_hold_cap_and_two_tick_confirm_rescue witnessFlowParams 1 8
@@ -1244,6 +1361,17 @@ theorem material_cognitive_metacognitive_periodic_table
     cogTensionPlant cogXs cogO₀ false 1 (.head _) (.tail _ (.head _)) rfl
     (.inr (by decide))).2.2.2
   have hOpenXor := interaction_synthesis_escapes_xor_stall_and_opens_correction.2.2.2.2.2
+  have hOpenDelayed := (multi_step_trajectory_synthesis_resolves_delayed_trap
+    delayedTrapPlant xs3 delayedO₀ [false, false] 1 (.head _) (.tail _ (.head _)) rfl
+    (by decide)).2.2.2.2.2.2
+  have hImagOpt : planPreSafe cliffPlant [true, true] f3_0 4 = true ∧
+      planPreSafe cliffPlant [false, false] f3_0 4 = false ∧
+      Viability.Kernel (optionProcess twoStepOptionPlant optionPrepareLeap)
+        (fun st => st.1 = false ∧ 3 ≤ st.2 ∧
+          planPreSafe twoStepOptionPlant optionPrepareLeap st.1 st.2 = true) (false, 3) :=
+    ⟨imagination_transfer_creative_leap_and_delusion_wall.2.2.1,
+     imagination_transfer_creative_leap_and_delusion_wall.2.2.2.1,
+     macro_option_synthesis_rescues_perfect_observation_deadlock.2.2.2.2⟩
   have hWall : ∀ (M : FinKernel (Fin 2) (Fin 2)) (α : ℝ), 0 ≤ α →
       ∃ u : Fin 3, (1 / 8 : ℝ) ≤ rowDefect coarseProj32 refinedMicroKernel M u :=
     fun M α hα =>
@@ -1278,9 +1406,9 @@ theorem material_cognitive_metacognitive_periodic_table
         (by decide) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
         le_rfl le_rfl le_rfl (by norm_num) (by norm_num) (by norm_num)
     exact ⟨u, hFineKern, hCoarseKern⟩
-  exact ⟨⟨hOver.2.2.2.2, hPin, hHab, hCoreg⟩,
+  exact ⟨⟨hOver.2.2.2.2, hPin, hHab, hCoreg, hMutual, hNet⟩,
     ⟨hEpi.2.1, genuineCognitiveFlowLaw_inhabited, hCalHold⟩,
-    ⟨hOpenSynth, hOpenXor, hWall, hL3.1.2.2⟩, hFw,
+    ⟨hOpenSynth, hOpenXor, hOpenDelayed, hImagOpt, hWall, hL3.1.2.2⟩, hFw,
     ⟨⟨hL1Eco.1, hL1Flow.1, hL1Flow.2.2⟩,
       ⟨hL2Wall, hCf2_1tick, hCf2_reset, hCf2.2.1.2.2⟩,
       ⟨hL3.2.2.2.2.1, hL3.2.2.2.2.2.2.1, hL3.2.2.2.2.2.2.2.1, hL3.2.2.2.2.2.2.2.2⟩⟩⟩

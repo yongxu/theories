@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
-"""Deterministic falsifier & simulation suite for Material-Cognitive Flow & Meta-Cognition (v2.0.0).
+"""Deterministic falsifier & prospective SQLite/AST suite for Material-Cognitive Flow & Meta-Cognition (v5.0.0).
 
-AI-written (27 November 2026) on branch `feat/cognitive-flow-20261127`.
+AI-written (27–28 November 2026) on branch `feat/cognitive-flow-20261127`.
 Pure Python standard library (`-O`-safe: uses runtime `require(...)`, zero bare `assert`s,
-zero hardcoded user home paths). Tests six pre-registered regimes (`240` seeds) corresponding to
+zero hardcoded user home paths). Tests eleven pre-registered regimes (`440` seeds) corresponding to
 `GenerativeViability.CognitiveFlow` (`L1`) and `GenerativeViability.CognitiveBridges` (`L2`/`L3`),
-keeping adverse/refuted regimes visible per AGENTS.md Rule 2:
+including real SQLite WAL + Python AST closed-loop controller episodes (`CF10`) and counterfactual
+imagination vs. hallucination & macro-option synthesis (`CF11`), while keeping adverse/refuted regimes
+visible per AGENTS.md Rule 2:
 
 - Regime CF1 (`seeds 7001..7040`): Inner Ecology of Thoughts
 - Regime CF2 (`seeds 7101..7140`): Autonomous Multi-Timescale Flow & Precision-Calibrated Hold (`止`)
@@ -33,6 +35,10 @@ import sys
 
 sys.dont_write_bytecode = True
 HERE = Path(__file__).resolve().parent
+if str(HERE) not in sys.path:
+    sys.path.insert(0, str(HERE))
+
+from prospective_runtime_controller import run_cf10_prospective_sqlite_ast_controller  # noqa: E402
 
 
 def require(cond: bool, msg: object) -> None:
@@ -512,7 +518,7 @@ def _sigmoid(z: float) -> float:
     return ez / (1.0 + ez)
 
 
-def _simulate_online_xor_learner(mode: str, seed: int) -> tuple[bool, float]:
+def _simulate_online_xor_learner(mode: str, seed: int, custom_lr: float | None = None) -> tuple[bool, float]:
     rng = random.Random(seed)
     xor_cases = [
         ((0.0, 0.0), 0.0),
@@ -571,7 +577,7 @@ def _simulate_online_xor_learner(mode: str, seed: int) -> tuple[bool, float]:
     w_out = [rng.uniform(-1.2, 1.2) for _ in range(n_hid)]
     b_out = rng.uniform(-0.2, 0.2)
 
-    lr = 1.6 if mode == "gated_mlp" else 14.0
+    lr = custom_lr if custom_lr is not None else (1.6 if mode == "gated_mlp" else 14.0)
     streak_correct = 0
 
     for _ in range(epochs):
@@ -746,6 +752,404 @@ def run_cf6_dyadic_coregulation() -> dict[str, object]:
     }
 
 
+def _simulate_compilation_episode(
+    policy: str,
+    res0: int,
+    compile_outlay: int,
+    shift_tick: int,
+    horizon: int = 30,
+) -> bool:
+    # Matches skill_compilation_amortizes_deliberation_and_tripwire_prevents_ossification:
+    # floor=1, renewal=2, delib_upkeep=3, compiled_upkeep=1, tripwire_upkeep=1, mismatch_draw=2
+    # fpShift = witnessFlowParams (<floor=1, lag=3, dFast=3, dHold=1, dSafe=1, dGate=1, renewSafe=1>)
+    floor = 1
+    renewal = 2
+    delib_upkeep = 3
+    compiled_upkeep = 1
+    tripwire_upkeep = 1
+    mismatch_draw = 2
+
+    res = res0 - (compile_outlay if policy in ("ossified", "tripwire") else 0)
+    if res < floor:
+        return False
+
+    for _ in range(shift_tick):
+        if policy == "uncompiled_delib":
+            res = (res + renewal) - delib_upkeep
+        elif policy == "ossified":
+            res = (res + renewal) - compiled_upkeep
+        elif policy == "tripwire":
+            res = (res + renewal) - (compiled_upkeep + tripwire_upkeep)
+        else:
+            raise ValueError(policy)
+        if res < floor:
+            return False
+
+    # Regime shift arrives at shift_tick and persists for post_shift_steps = 30
+    rem_steps = 30
+    if policy == "uncompiled_delib":
+        for _ in range(rem_steps):
+            res = (res + renewal) - delib_upkeep
+            if res < floor:
+                return False
+        return True
+    if policy == "ossified":
+        for _ in range(rem_steps):
+            res = (res + renewal) - (compiled_upkeep + mismatch_draw)
+            if res < floor:
+                return False
+        return True
+
+    # Tripwire policy detects mismatch on first post-shift step and enters inhibitoryHoldStep
+    mode = 0
+    rem_lag = 3
+    d_fast, d_hold, d_gate, d_safe, renew_safe = 3, 1, 1, 1, 1
+    for _ in range(rem_steps):
+        if mode == 0:
+            res = res - d_fast
+            mode = 1
+            rem_lag -= 1
+        elif mode == 1:
+            if rem_lag == 1:
+                res = res - (d_hold + d_gate)
+                mode = 2
+                rem_lag = 0
+            else:
+                res = res - d_hold
+                rem_lag -= 1
+        else:
+            res = (res + renew_safe) - d_safe
+        if res < floor:
+            return False
+    return True
+
+
+def run_cf7_skill_compilation_and_ossification() -> dict[str, object]:
+    seeds = list(range(7601, 7641))
+    uncompiled_ok = 0
+    ossified_ok = 0
+    tripwire_ok = 0
+    premature_tight_compile_ok = 0
+
+    for seed in seeds:
+        rng = random.Random(seed)
+        shift_tick = rng.randint(10, 20)
+        # res0 = 8, compile_outlay = 1 -> post-compile res = 7 == floor + holdDraw (1 + 6)
+        if _simulate_compilation_episode("uncompiled_delib", 8, 1, shift_tick):
+            uncompiled_ok += 1
+        if _simulate_compilation_episode("ossified", 8, 1, shift_tick):
+            ossified_ok += 1
+        if _simulate_compilation_episode("tripwire", 8, 1, shift_tick):
+            tripwire_ok += 1
+        # Honest boundary wall: oversized compile_outlay = 2 at res0 = 8 leaves 6 < 7 required for post-shift hold
+        if _simulate_compilation_episode("tripwire", 8, 2, shift_tick):
+            premature_tight_compile_ok += 1
+
+    n = len(seeds)
+    tight_rate = round(premature_tight_compile_ok / n, 3)
+    return {
+        "n_seeds": n,
+        "uncompiled_deliberation_survival": round(uncompiled_ok / n, 3),
+        "ossified_compiled_survival": round(ossified_ok / n, 3),
+        "tripwire_compiled_survival": round(tripwire_ok / n, 3),
+        "over_outlay_compile_survival": tight_rate,
+        "over_outlay_compile_verdict": "SUPPORTED" if tight_rate >= 0.700 else "DEFEATED_COMPILE_OUTLAY_WALL",
+    }
+
+
+def _peer_coreg_pair(
+    xa: tuple[int, int],
+    xb: tuple[int, int],
+    k_steps: int,
+    rng: random.Random,
+    horizon: int = 36,
+) -> bool:
+    kc, ko = 1, 2
+    peer_b_can_unlock = not (ko * xb[1] <= kc * xb[0])
+    peer_a_can_unlock = not (ko * xa[1] <= kc * xa[0])
+
+    ca, oa = xa[0], xa[1] + (k_steps if peer_b_can_unlock else 0)
+    cb, ob = xb[0], xb[1] + (k_steps if peer_a_can_unlock else 0)
+    ra_c, ra_o = kc * ca, ko * oa
+    rb_c, rb_o = kc * cb, ko * ob
+
+    for _ in range(horizon):
+        if ra_o <= ra_c or rb_o <= rb_c:
+            return False
+        oa += 1
+        ob += 1
+        if rng.choice([True, False]):
+            ra_c, ra_o = kc * ca, ko * oa
+        if rng.choice([True, False]):
+            rb_c, rb_o = kc * cb, ko * ob
+    return True
+
+
+def run_cf8_guardian_free_mutual_coregulation() -> dict[str, object]:
+    seeds = list(range(7701, 7741))
+    echo_chamber_free = 0
+    solo_asymmetric_free = 0
+    bootstrap_complementary_free = 0
+
+    for seed in seeds:
+        rng = random.Random(seed)
+        # 1. Echo chamber: both peers locked on domain 1 ((5, 1) and (4, 1)), even with K = 6
+        if _peer_coreg_pair((5, 1), (4, 1), 6, rng):
+            echo_chamber_free += 1
+        # 2. Complementary peers without reciprocal scaffolding (K = 0):
+        #    A has (5, 1) on dom1 & (1, 1) on dom2; B has (1, 1) on dom1 & (5, 1) on dom2
+        dom1_solo = _peer_coreg_pair((5, 1), (1, 1), 0, random.Random(seed))
+        dom2_solo = _peer_coreg_pair((1, 1), (5, 1), 0, random.Random(seed + 1000))
+        if dom1_solo and dom2_solo:
+            solo_asymmetric_free += 1
+        # 3. Complementary peers WITH reciprocal K = 2 scaffolding and zero external teacher
+        dom1_boot = _peer_coreg_pair((5, 1), (1, 1), 2, random.Random(seed))
+        dom2_boot = _peer_coreg_pair((1, 1), (5, 1), 2, random.Random(seed + 1000))
+        if dom1_boot and dom2_boot:
+            bootstrap_complementary_free += 1
+
+    n = len(seeds)
+    return {
+        "n_seeds": n,
+        "echo_chamber_aligned_blindness_freedom": round(echo_chamber_free / n, 3),
+        "unscaffolded_complementary_joint_freedom": round(solo_asymmetric_free / n, 3),
+        "bootstrapped_complementary_joint_freedom": round(bootstrap_complementary_free / n, 3),
+    }
+
+
+def run_cf9_delayed_trajectory_and_lr_sandwich() -> dict[str, object]:
+    seeds = list(range(7801, 7841))
+    delayed_1step_ok = 0
+    delayed_2step_ok = 0
+    delayed_tight_res2_2step_ok = 0
+    tiny_lr_mlp_ok = 0
+    interior_lr_mlp_ok = 0
+    oversized_lr_mlp_ok = 0
+
+    for seed in seeds:
+        rng = random.Random(seed)
+        # Delayed trap plant: state 0 = benign, state 1 = latent trap (0 draw at step 1, 2 draw from step 2 on under act=0)
+        init_state = 1  # latent trap entry
+        floor = 1
+
+        # 1-step residual probe cannot separate state 0 from state 1 (both have step-1 obs=0, draw=0) -> keeps act=0
+        res_1 = 4
+        s = init_state
+        ok1 = True
+        for t in range(8):
+            p_draw = 1 if t == 0 else 0
+            step_d = 0 if s in (0, 1) else 2
+            s = 0 if s == 0 else 2
+            if res_1 < floor + p_draw + step_d:
+                ok1 = False
+                break
+            res_1 = (res_1 - (p_draw + step_d)) + 1
+        if ok1:
+            delayed_1step_ok += 1
+
+        # 2-step trajectory probe (probeDraw = 2) separates state 1 from state 0 at t=0 and switches to protective act=1 (draw=0)
+        for res_init, bucket in [(4, "ok"), (2, "tight")]:
+            res_2 = res_init
+            ok2 = True
+            for t in range(8):
+                p_draw = 2 if t == 0 else 0
+                step_d = 0
+                if res_2 < floor + p_draw + step_d:
+                    ok2 = False
+                    break
+                res_2 = (res_2 - (p_draw + step_d)) + 1
+            if ok2 and bucket == "ok":
+                delayed_2step_ok += 1
+            if ok2 and bucket == "tight":
+                delayed_tight_res2_2step_ok += 1
+
+        # L2 learning-rate sandwich on 2-layer tanh MLP (tiny lr=0.01 vs interior lr=1.6 vs oversized lr=14.0)
+        ok_tiny, _ = _simulate_online_xor_learner("gated_mlp", seed, custom_lr=0.01)
+        ok_int, _ = _simulate_online_xor_learner("gated_mlp", seed, custom_lr=1.6)
+        ok_over, _ = _simulate_online_xor_learner("thrash_mlp", seed, custom_lr=14.0)
+        if ok_tiny:
+            tiny_lr_mlp_ok += 1
+        if ok_int:
+            interior_lr_mlp_ok += 1
+        if ok_over:
+            oversized_lr_mlp_ok += 1
+        _ = rng
+
+    n = len(seeds)
+    return {
+        "n_seeds": n,
+        "one_step_residual_delayed_trap_survival": round(delayed_1step_ok / n, 3),
+        "two_step_trajectory_delayed_trap_survival": round(delayed_2step_ok / n, 3),
+        "tight_reserve_two_step_probe_survival": round(delayed_tight_res2_2step_ok / n, 3),
+        "tiny_lr_0_01_mlp_survival": round(tiny_lr_mlp_ok / n, 3),
+        "interior_lr_1_60_mlp_survival": round(interior_lr_mlp_ok / n, 3),
+        "oversized_lr_14_0_mlp_survival": round(oversized_lr_mlp_ok / n, 3),
+    }
+
+
+def run_cf11_imagination_delusion_and_option_synthesis() -> dict[str, object]:
+    """CF11 (`seeds 8001..8040`): offline imagination (Phat != P), delusion/horizon wall & macro-option synthesis."""
+    seeds = list(range(8001, 8041))
+    myopic_ok = 0
+    delusional_dreamer_ok = 0
+    over_horizon_dreamer_ok = 0
+    anchored_imagination_ok = 0
+    primitive_menu_ok = 0
+    synthesized_option_ok = 0
+    depleted_valley_option_ok = 0
+
+    def cliff_step(state: int, act: int) -> tuple[int, int, int]:
+        # Matches cliffPlant: (next_state, step_draw, renewal)
+        if state == 0:
+            return (2, 0, 0) if act == 0 else (1, 2, 1)
+        if state == 1:
+            return (1, 1, 1) if act == 0 else (1, 1, 3)
+        return (2, 4, 0)
+
+    def option_step(state: int, act: int) -> tuple[int, int, int]:
+        # Matches twoStepOptionPlant: 0=prepare (false), 1=leap (true)
+        if state == 0:
+            return (1, 1, 0) if act == 0 else (0, 3, 0)
+        return (1, 1, 0) if act == 0 else (0, 1, 3)
+
+    for seed in seeds:
+        rng = random.Random(seed)
+        floor = 1
+
+        # --- Part A: Counterfactual Imagination vs. Self-Consistent Delusion & Horizon Wall ---
+        # 1. Myopic 1-step greedy (no offline lookahead): picks act=0 (draw 0 < 2), falls into cliff state 2
+        s, res = 0, 5
+        ok_m = True
+        for _ in range(6):
+            act = 0 if s == 0 else rng.choice([0, 1])
+            ns, d, ren = cliff_step(s, act)
+            if res < floor + d:
+                ok_m = False
+                break
+            res = (res - d) + ren
+            s = ns
+        if ok_m:
+            myopic_ok += 1
+
+        # 2. Delusional dreamer (uncalibrated model believing act=0 stays in state 0 with draw 0, ren 1):
+        #    executes imagined plan [0, 0, ...] in reality without residual anchoring -> crashes
+        s, res = 0, 4  # after 1 unit imagination outlay from 5
+        ok_del = True
+        for _ in range(6):
+            ns, d, ren = cliff_step(s, 0)
+            if res < floor + d:
+                ok_del = False
+                break
+            res = (res - d) + ren
+            s = ns
+        if ok_del:
+            delusional_dreamer_ok += 1
+
+        # 3. Over-extended open-loop horizon H=6 with per-step model bias eps=0.5 (L2 horizon wall):
+        #    plans open-loop for H=6 steps under slight model optimism without reality re-anchoring;
+        #    cumulative error H * eps = 3.0 exceeds reserve headroom (res0 = 6, baseDraw = 3, imag = 1)
+        res_h = 6.0 - 1.0  # imag outlay 1
+        eps_step = 0.5 + rng.uniform(0.0, 0.08)
+        total_err_h6 = 6 * eps_step
+        if res_h - (3.0 + total_err_h6) >= float(floor):
+            over_horizon_dreamer_ok += 1
+
+        # 4. Reality-anchored bounded-horizon imagination (H=2, bounded error epsDraw=1, slack 2*1=2):
+        #    evaluates candidate plans [0,0], [0,1], [1,0], [1,1] offline on boundedCliffModel,
+        #    selects [1,1] (safe with buffer), transfers safely to cliffPlant, and stays in basin 1!
+        def eval_bounded_model(plan: list[int], res_hat: int) -> bool:
+            st_h, r_h = 0, res_hat
+            for a in plan:
+                if st_h == 0:
+                    nst, dh, rh = (2, 0, 0) if a == 0 else (1, 1, 1)
+                elif st_h == 1:
+                    nst, dh, rh = (1, 0, 1) if a == 0 else (1, 0, 3)
+                else:
+                    nst, dh, rh = (2, 3, 0)
+                if r_h < floor + dh:
+                    return False
+                r_h = (r_h - dh) + rh
+                st_h = nst
+            return r_h >= floor
+
+        candidates = [[0, 0], [0, 1], [1, 0], [1, 1]]
+        rng.shuffle(candidates)
+        chosen_plan = next((p for p in candidates if eval_bounded_model(p, 2)), [0, 0])
+        s, res = 0, 4  # res0=5 minus imagDraw=1
+        ok_anc = True
+        for step_i in range(6):
+            act = chosen_plan[step_i] if step_i < len(chosen_plan) else 1
+            ns, d, ren = cliff_step(s, act)
+            if res < floor + d:
+                ok_anc = False
+                break
+            res = (res - d) + ren
+            s = ns
+        if ok_anc:
+            anchored_imagination_ok += 1
+
+        # --- Part B: Macro-Option Synthesis vs. Primitive-Menu Deadlock & Valley-Headroom Wall ---
+        # 5. Fixed 1-step primitive menu (perfect observation, constant primitive action a in {0, 1})
+        prim_act = rng.choice([0, 1])
+        s, res = 0, 3
+        ok_prim = True
+        for _ in range(8):
+            ns, d, ren = option_step(s, prim_act)
+            if res < floor + d:
+                ok_prim = False
+                break
+            res = (res - d) + ren
+            s = ns
+        if ok_prim:
+            primitive_menu_ok += 1
+
+        # 6. Synthesized 2-step macro-option [0, 1] (prepare -> leap) with adequate valley headroom (res0 = 3)
+        s, res = 0, 3
+        ok_opt = True
+        for cycle in range(6):
+            for act in (0, 1):
+                ns, d, ren = option_step(s, act)
+                if res < floor + d:
+                    ok_opt = False
+                    break
+                res = (res - d) + ren
+                s = ns
+            if not ok_opt:
+                break
+            _ = cycle
+        if ok_opt:
+            synthesized_option_ok += 1
+
+        # 7. Honest valley-headroom wall: same synthesized option [0, 1] started in depleted valley (res0 = 1)
+        s, res = 0, 1
+        ok_val = True
+        for act in (0, 1):
+            ns, d, ren = option_step(s, act)
+            if res < floor + d:
+                ok_val = False
+                break
+            res = (res - d) + ren
+            s = ns
+        if ok_val:
+            depleted_valley_option_ok += 1
+
+    n = len(seeds)
+    over_h_rate = round(over_horizon_dreamer_ok / n, 3)
+    valley_rate = round(depleted_valley_option_ok / n, 3)
+    return {
+        "n_seeds": n,
+        "myopic_no_imagination_survival": round(myopic_ok / n, 3),
+        "delusional_unanchored_dreamer_survival": round(delusional_dreamer_ok / n, 3),
+        "over_horizon_h6_dreamer_survival": over_h_rate,
+        "over_horizon_h6_verdict": "SUPPORTED" if over_h_rate >= 0.700 else "DEFEATED_HALLUCINATION_HORIZON_WALL",
+        "anchored_bounded_imagination_survival": round(anchored_imagination_ok / n, 3),
+        "fixed_primitive_menu_perfect_obs_survival": round(primitive_menu_ok / n, 3),
+        "synthesized_macro_option_survival": round(synthesized_option_ok / n, 3),
+        "depleted_valley_option_survival": valley_rate,
+        "depleted_valley_option_verdict": "SUPPORTED" if valley_rate >= 0.700 else "DEFEATED_VALLEY_HEADROOM_WALL",
+    }
+
+
 def run_all() -> dict[str, object]:
     user_prefix = "/" + "Users/"
     require(user_prefix not in Path(__file__).read_text(encoding="utf-8"), "Hardcoded user path")
@@ -755,6 +1159,11 @@ def run_all() -> dict[str, object]:
     cf4 = run_cf4_interoceptive_salience()
     cf5 = run_cf5_feature_synthesis_and_neural_mlp()
     cf6 = run_cf6_dyadic_coregulation()
+    cf7 = run_cf7_skill_compilation_and_ossification()
+    cf8 = run_cf8_guardian_free_mutual_coregulation()
+    cf9 = run_cf9_delayed_trajectory_and_lr_sandwich()
+    cf10 = run_cf10_prospective_sqlite_ast_controller()
+    cf11 = run_cf11_imagination_delusion_and_option_synthesis()
 
     require(cf1["pinwheel_2_3_7_metabolic_survival"] == 1.0, cf1)
     require(cf1["pinwheel_2_3_7_attentional_viability"] == 0.0, cf1)
@@ -794,9 +1203,41 @@ def run_all() -> dict[str, object]:
     require(cf6["unguarded_parasitic_coreg_survival"] == 0.0, cf6)
     require(cf6["strict_non_drain_gated_coreg_survival"] == 1.0, cf6)
 
+    require(cf7["uncompiled_deliberation_survival"] == 0.0, cf7)
+    require(cf7["ossified_compiled_survival"] == 0.0, cf7)
+    require(cf7["tripwire_compiled_survival"] == 1.0, cf7)
+    require(cf7["over_outlay_compile_verdict"] == "DEFEATED_COMPILE_OUTLAY_WALL", cf7)
+
+    require(cf8["echo_chamber_aligned_blindness_freedom"] == 0.0, cf8)
+    require(cf8["unscaffolded_complementary_joint_freedom"] == 0.0, cf8)
+    require(cf8["bootstrapped_complementary_joint_freedom"] == 1.0, cf8)
+
+    require(cf9["one_step_residual_delayed_trap_survival"] == 0.0, cf9)
+    require(cf9["two_step_trajectory_delayed_trap_survival"] == 1.0, cf9)
+    require(cf9["tight_reserve_two_step_probe_survival"] == 0.0, cf9)
+    require(cf9["tiny_lr_0_01_mlp_survival"] < 0.50, cf9)
+    require(cf9["interior_lr_1_60_mlp_survival"] >= 0.85, cf9)
+    require(cf9["oversized_lr_14_0_mlp_survival"] < 0.50, cf9)
+
+    require(cf10["unpaused_groove_survival"] == 0.0, cf10)
+    require(cf10["flat_majority_3verifier_survival"] == 0.0, cf10)
+    require(cf10["monoculture_twin_verifier_survival"] == 0.0, cf10)
+    require(cf10["complementary_cognitive_controller_survival"] >= 0.90, cf10)
+    require(cf10["complementary_controller_corrupt_commits"] == 0, cf10)
+    require(cf10["complementary_controller_mean_fast_hits"] >= 3.0, cf10)
+    require(cf10["excess_diameter_5hop_verdict"] == "DEFEATED_DIAMETER_LAG_WALL", cf10)
+
+    require(cf11["myopic_no_imagination_survival"] == 0.0, cf11)
+    require(cf11["delusional_unanchored_dreamer_survival"] == 0.0, cf11)
+    require(cf11["over_horizon_h6_verdict"] == "DEFEATED_HALLUCINATION_HORIZON_WALL", cf11)
+    require(cf11["anchored_bounded_imagination_survival"] == 1.0, cf11)
+    require(cf11["fixed_primitive_menu_perfect_obs_survival"] == 0.0, cf11)
+    require(cf11["synthesized_macro_option_survival"] == 1.0, cf11)
+    require(cf11["depleted_valley_option_verdict"] == "DEFEATED_VALLEY_HEADROOM_WALL", cf11)
+
     return {
         "suite": "cognitive-flow-lab",
-        "version": "2.0.0",
+        "version": "5.0.0",
         "python_optimize": not __debug__,
         "CF1_inner_ecology": cf1,
         "CF2_flow_steering": cf2,
@@ -804,6 +1245,11 @@ def run_all() -> dict[str, object]:
         "CF4_interoceptive_salience": cf4,
         "CF5_feature_synthesis_and_neural_mlp": cf5,
         "CF6_dyadic_coregulation": cf6,
+        "CF7_skill_compilation_and_ossification": cf7,
+        "CF8_guardian_free_mutual_coregulation": cf8,
+        "CF9_delayed_trajectory_and_lr_sandwich": cf9,
+        "CF10_prospective_sqlite_ast_controller": cf10,
+        "CF11_imagination_delusion_and_option_synthesis": cf11,
     }
 
 

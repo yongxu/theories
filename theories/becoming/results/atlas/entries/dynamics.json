@@ -48244,7 +48244,8 @@
       "GenerativeViability.operational_widening_qubit_witness",
       "GenerativeViability.commutative_subalgebra_reduces_to_partition",
       "GenerativeViability.incompatible_probe_raises_l3_burden",
-      "GenerativeViability.generative_viability_not_entails"
+      "GenerativeViability.generative_viability_not_entails",
+      "GenerativeViability.universal_tension_split_opens_correction"
     ],
     "forbids": {
       "en": "Inferring strict worst-case burden drops on untried actions from finite residual triggers alone, bypassing non-commutative Luders disturbance, or deriving Unrestricted from dynamics."
@@ -48361,7 +48362,7 @@
     },
     "family": "D",
     "mechanism": {
-      "en": "Separates shared metabolic reserve exhaustion from attentional pinwheel bottlenecks while deriving graded interoceptive salience without panic lock; proves count-sensitized habit hijacks solo focus whereas bounded external co-regulation crosses the threshold and withdraws cleanly into autonomous selection; proves post-hoc narratives crash whereas precision-calibrated inhibitory hold (dHold < dFast, allowance-capped or two-tick confirmed) widens steerable reserve across L1 and L2; and synthesizes behavioral and XOR interaction concepts without pre-wired probe banks alongside L2 FEP/Dobrushin tubes and L3 Luders introspection."
+      "en": "Closes the full material-cognitive cycle (groove -> calibrated hold -> concept birth -> offline imagination vs. delusion & macro-option synthesis -> tripwire-guarded skill compilation) and 2-peer to N-agent network co-regulation across L1, L2, and L3: separates metabolic exhaustion from attentional pinwheel bottlenecks via graded interoceptive triage; proves aligned peer blind spots and undifferentiated majority count-pooling lock onto habit even when wisdom exists on every domain, whereas domain-scoped multi-hop co-regulation propagates uncaptured sensitivity into autonomous freedom within network diameter-headroom bounds; proves bounded-error offline world-model transfer vs. self-consistent hallucination and macro-option synthesis rescuing perfect-observation primitive deadlocks; amortizes slow deliberation into fast compiled skill while preventing post-shift ossification; and synthesizes 1-step, k-step delayed-trajectory, and XOR concepts inside L2 FEP/plasticity/horizon bounds and L3 Luders introspection."
     },
     "records": [
       "material-cognitive-flow-and-metacognition"
@@ -48374,22 +48375,39 @@
       "GenerativeViability.unbounded_salience_panic_vs_graded_triage",
       "GenerativeViability.sensitized_habit_hijacks_attention_and_starves_rival",
       "GenerativeViability.dyadic_coregulation_scaffolds_and_withdraws_cleanly",
+      "GenerativeViability.guardian_free_mutual_coregulation_echo_vs_bootstrap",
+      "GenerativeViability.distributed_wisdom_majority_locks_while_scoped_network_propagates",
       "GenerativeViability.epiphenomenal_narrative_trajectory_equivalence_and_crash",
       "GenerativeViability.direct_flow_steering_viable_iff_headroom",
       "GenerativeViability.inhibitory_hold_strictly_widens_steerable_headroom",
       "GenerativeViability.chronic_false_alarms_exhaust_rescue_headroom",
       "GenerativeViability.calibrated_hold_cap_and_two_tick_confirm_rescue",
+      "GenerativeViability.skill_compilation_amortizes_deliberation_and_tripwire_prevents_ossification",
       "GenerativeViability.inhibitory_hold_joins_heldForReading",
       "GenerativeViability.metacognitive_diagonal_tower_breaches_cone",
       "GenerativeViability.self_sealing_metacog_worsens_burden_and_opens_nothing",
       "GenerativeViability.flow_tension_metacog_births_concept_and_opens_correction",
       "GenerativeViability.endogenous_residual_synthesis_splits_without_probe_bank",
+      "GenerativeViability.multi_step_trajectory_synthesis_resolves_delayed_trap",
       "GenerativeViability.interaction_synthesis_escapes_xor_stall_and_opens_correction",
+      "GenerativeViability.offline_imagination_safe_transfer",
+      "GenerativeViability.imagination_transfer_creative_leap_and_delusion_wall",
+      "GenerativeViability.option_synthesis_certifies_macro_viability_kernel",
+      "GenerativeViability.macro_option_synthesis_rescues_perfect_observation_deadlock",
       "GenerativeViability.cognitiveFlow_evaluative_firewall",
       "GenerativeViability.l2_fep_coarse_blindness_vs_refined_flow_viability",
       "GenerativeViability.l2_stochastic_hold_precision_calibration_iff",
+      "GenerativeViability.l2_plasticity_learning_rate_viability_sandwich",
+      "GenerativeViability.l2_network_propagation_diameter_headroom_iff",
+      "GenerativeViability.l2_imagination_horizon_error_compounding_iff",
       "GenerativeViability.l3_introspection_disturbance_vs_commuting_widening",
-      "GenerativeViability.material_cognitive_metacognitive_periodic_table"
+      "GenerativeViability.material_cognitive_metacognitive_periodic_table",
+      "GenerativeViability.inhibitory_hold_buys_reading_and_avoids_debit",
+      "GenerativeViability.bidirectional_material_attentional_coupling",
+      "GenerativeViability.scale_inhibitory_hold_widens_headroom",
+      "GenerativeViability.l2_parametric_ecology_and_fep_flow_bridge",
+      "GenerativeViability.l3_parametric_commuting_vs_pauli_wall",
+      "GenerativeViability.cf2_precision_agility_tradeoff_l2"
     ],
     "base": "any type",
     "hypotheses": [
