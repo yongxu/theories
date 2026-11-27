@@ -1,11 +1,11 @@
 {
- "commit": "3585fa8eea4e27da4a0f53e49888ae4b32b096b0",
+ "commit": "ee854a712892363c65a4061b9111767a788081ce",
  "sources_match_commit": true,
- "core_receipt_at_commit": "20261127T021500.926859Z",
+ "core_receipt_at_commit": "20261127T121821.910420Z",
  "lean": "Lean (version 4.30.0-rc2, arm64-apple-darwin24.6.0, commit 3dc1a088b6d2d8eafe25a7cd7ec7b58d731bd7cc, Release)",
- "tracked_modules": 450,
- "constants": 74401,
- "spine_theorems": 22469,
+ "tracked_modules": 452,
+ "constants": 74806,
+ "spine_theorems": 22554,
  "base": {
   "Process family": [
    "Generative.Process",
@@ -28,27 +28,27 @@
  "classes": {
   "statement on both families": 1230,
   "statement on Process/Frame/Run/Trace": 4263,
-  "statement on World/Flow/Web": 5077,
+  "statement on World/Flow/Web": 5083,
   "statement on the base only through a law of its own module": 346,
   "proof through a base family": 346,
-  "used by a theorem on the base": 7080,
-  "instance on the base recorded": 158,
-  "apart: own vocabulary": 3736,
-  "apart: prelude-only statement": 233
+  "used by a theorem on the base": 7124,
+  "instance on the base recorded": 159,
+  "apart: own vocabulary": 3769,
+  "apart: prelude-only statement": 234
  },
- "apart": 3969,
- "apart_general_structure_by_design": 1368,
- "apart_otherwise": 2601,
+ "apart": 4003,
+ "apart_general_structure_by_design": 1369,
+ "apart_otherwise": 2634,
  "pure_forwarders": {
-  "spine theorems that are pure forwarders": 219,
-  "of them on the base": 98,
+  "spine theorems that are pure forwarders": 224,
+  "of them on the base": 101,
   "their targets, by class": {
    "statement on World/Flow/Web": 20,
    "statement on Process/Frame/Run/Trace": 26,
-   "instance on the base recorded": 11,
+   "instance on the base recorded": 12,
    "statement on the base only through a law of its own module": 3,
    "statement on both families": 1,
-   "used by a theorem on the base": 35
+   "used by a theorem on the base": 37
   }
  },
  "recorded_instances": {
@@ -80,11 +80,11 @@
   "Becoming.TurningInTime": 1,
   "Becoming.AdaptiveLoops": 1
  },
- "apart_used_by_nothing": 1962,
- "apart_roots": 1962,
+ "apart_used_by_nothing": 1987,
+ "apart_roots": 1987,
  "apart_roots_by_category": {
   "model-witness": 930,
-  "general-structure": 735,
+  "general-structure": 734,
   "support": 201,
   "calibration": 28,
   "restates": 14,
@@ -125,6 +125,28 @@
   "Becoming.EndogenousHeadroomDP.extLe_fin_iff",
   "Becoming.EndogenousHeadroomDP.extMin_le_iff",
   "Becoming.EndogenousHeadroomDP.silent_positive_debit_cycle_no_finite_headroom",
+  "Becoming.EvaluativeBridge.bystander_unreached",
+  "Becoming.EvaluativeIndependence.Independent.cannot_entail_dep",
+  "Becoming.EvaluativeIndependence.Independent.entails_iff_universal_at_dep",
+  "Becoming.EvaluativeIndependence.aggregation_rule_not_entails",
+  "Becoming.EvaluativeIndependence.context_indexed_not_entails",
+  "Becoming.EvaluativeIndependence.counterparameter_necessary_countermodel",
+  "Becoming.EvaluativeIndependence.endogenous_revision_lock",
+  "Becoming.EvaluativeIndependence.floorBetter_strictOrder",
+  "Becoming.EvaluativeIndependence.hObs_necessary_countermodel",
+  "Becoming.EvaluativeIndependence.independent_necessary_countermodel",
+  "Becoming.EvaluativeIndependence.lotteryMin_add_lotteryMax",
+  "Becoming.EvaluativeIndependence.lottery_swap_invariant",
+  "Becoming.EvaluativeIndependence.mediated_return_stabilizes_wide",
+  "Becoming.EvaluativeIndependence.nonMyopic_not_entails",
+  "Becoming.EvaluativeIndependence.nonWindowMyopic_not_entails",
+  "Becoming.EvaluativeIndependence.outlay_pos_necessary_countermodel",
+  "Becoming.EvaluativeIndependence.risk_attitude_not_entails",
+  "Becoming.EvaluativeIndependence.triangle_no_global_classical_assignment",
+  "Becoming.EvaluativeIndependence.unreturned_outlay_selected_out",
+  "Becoming.EvaluativeIndependence.value_sensitive_coupled_policy_witness",
+  "Becoming.EvaluativeIndependence.veto_free_preference_not_entails",
+  "Becoming.EvaluativeIndependence.witness_necessary_countermodel",
   "Becoming.PulseSiteCapDiscovery.TwoPoolCoevolutionWitness.coevolution_admits_new_joint_capability",
   "Becoming.PulseSiteCapDiscovery.dropped_old_rep_swaps_floored_sites",
   "Becoming.PulseSiteCapDiscovery.eqSite2_iff",
@@ -132,7 +154,11 @@
   "Becoming.PulseSiteCapDiscovery.inferredClass_bijective_on_touched",
   "Becoming.PulseSiteCapDiscovery.old_rep_preserves_site_floor",
   "Becoming.PulseSiteCapDiscovery.post_probe_rewire_double_draws",
-  "Becoming.PulseSiteCapDiscovery.same_service_receipts_different_renewal"
+  "Becoming.PulseSiteCapDiscovery.same_service_receipts_different_renewal",
+  "Becoming.ReadsOnlyDynamics.admits_rival",
+  "Becoming.ReadsOnlyDynamics.not_entails",
+  "Becoming.Unrestricted.not_rival",
+  "Becoming.not_rival_iff"
  ],
  "register_entries_not_apart_roots": [
   "Becoming.CausalConeDownstream.witness_port_care_saves_both",
@@ -140,7 +166,8 @@
   "Becoming.CoreHelpers.boolEq_refl",
   "Becoming.EndogenousDetectionRace.lockout_learner_irrelevant",
   "Becoming.EndogenousDetectionRace.multi_site_local",
-  "Becoming.Weighting.increasingInOwn_iff_increasing_of_unrestricted"
+  "Becoming.Weighting.increasingInOwn_iff_increasing_of_unrestricted",
+  "Becoming.dynamicsLaw_cannot_entail_unrestricted"
  ],
  "statements_on_both_by_module": {
   "Becoming.Counting": 172,
@@ -410,6 +437,10 @@
    32,
    32
   ],
+  "Becoming.EvaluativeIndependence": [
+   31,
+   75
+  ],
   "Becoming.RelSpan": [
    28,
    38
@@ -646,6 +677,10 @@
    9,
    78
   ],
+  "Becoming.Significance": [
+   9,
+   33
+  ],
   "Becoming.Likeness": [
    9,
    181
@@ -725,10 +760,6 @@
   "Becoming.WholeAmounts": [
    7,
    7
-  ],
-  "Becoming.Significance": [
-   7,
-   33
   ],
   "Becoming.RelativePosition": [
    7,
@@ -1194,6 +1225,10 @@
    1,
    39
   ],
+  "Becoming.EvaluativeBridge": [
+   1,
+   10
+  ],
   "Becoming.RoomRuns": [
    1,
    24
@@ -1213,19 +1248,19 @@
  },
  "rings": {
   "core": {
-   "modules": 429,
-   "theorems": 21397,
-   "apart": 3616,
+   "modules": 431,
+   "theorems": 21482,
+   "apart": 3650,
    "classes": {
     "statement on both families": 1216,
     "statement on Process/Frame/Run/Trace": 4006,
-    "statement on World/Flow/Web": 5052,
+    "statement on World/Flow/Web": 5058,
     "statement on the base only through a law of its own module": 300,
     "proof through a base family": 335,
-    "used by a theorem on the base": 6714,
-    "instance on the base recorded": 158,
-    "apart: own vocabulary": 3401,
-    "apart: prelude-only statement": 215
+    "used by a theorem on the base": 6758,
+    "instance on the base recorded": 159,
+    "apart: own vocabulary": 3434,
+    "apart: prelude-only statement": 216
    }
   },
   "instances": {
@@ -1262,7 +1297,7 @@
   }
  },
  "components": {
-  "count": 144,
+  "count": 145,
   "theorems_outside_the_main_component": [
    "Becoming.CoreHelpers.bool_or_false_left",
    "Becoming.Dispatch.add_three_assoc",
@@ -1300,6 +1335,7 @@
    "Becoming.DoubleKernel.pathComp_subst",
    "Becoming.DoubleKernel.strict_2d_3d_noncollapse_witness",
    "Becoming.EndogenousHeadroomDP.silent_positive_debit_cycle_no_finite_headroom",
+   "Becoming.EvaluativeIndependence.independent_necessary_countermodel",
    "Becoming.FaultEnvelopes.or_self",
    "Becoming.GuardHorizon.coverage_transports",
    "Becoming.GuardHorizon.empty_requirement_hides_loss",
@@ -1390,7 +1426,7 @@
  "records_by_best_alias_class": {
   "statement on both families": 104,
   "statement on Process/Frame/Run/Trace": 198,
-  "statement on World/Flow/Web": 163,
+  "statement on World/Flow/Web": 164,
   "statement on the base only through a law of its own module": 6,
   "proof through a base family": 9,
   "used by a theorem on the base": 28,
@@ -10526,6 +10562,81 @@
   "Becoming.Flow.cut_of_same": "used by a theorem on the base",
   "Becoming.Flow.boundary_crossed_listing": "statement on World/Flow/Web",
   "Becoming.Flow.region_not_a_cut_listing": "statement on World/Flow/Web",
+  "Becoming.EvaluativeIndependence.independent_of_dynamics": "used by a theorem on the base",
+  "Becoming.EvaluativeIndependence.Independent.admits_rival": "used by a theorem on the base",
+  "Becoming.EvaluativeIndependence.Independent.not_entails": "used by a theorem on the base",
+  "Becoming.EvaluativeIndependence.Independent.not_entails_dep": "apart: own vocabulary",
+  "Becoming.EvaluativeIndependence.Independent.cannot_entail": "used by a theorem on the base",
+  "Becoming.EvaluativeIndependence.Independent.cannot_entail_dep": "apart: own vocabulary",
+  "Becoming.EvaluativeIndependence.Independent.entails_iff_universal": "used by a theorem on the base",
+  "Becoming.EvaluativeIndependence.Independent.entails_iff_universal_at_dep": "apart: own vocabulary",
+  "Becoming.EvaluativeIndependence.Independent.implies_target": "used by a theorem on the base",
+  "Becoming.EvaluativeIndependence.Independent.not_strictly_weaker": "instance on the base recorded",
+  "Becoming.EvaluativeIndependence.Independent.iff_of_weaker": "used by a theorem on the base",
+  "Becoming.EvaluativeIndependence.independent_necessary_countermodel": "apart: prelude-only statement",
+  "Becoming.EvaluativeIndependence.counterparameter_necessary_countermodel": "apart: own vocabulary",
+  "Becoming.EvaluativeIndependence.witness_necessary_countermodel": "apart: own vocabulary",
+  "Becoming.EvaluativeIndependence.rivalPredicate_iff_lacks": "used by a theorem on the base",
+  "Becoming.EvaluativeIndependence.not_rivalPredicate_iff": "apart: own vocabulary",
+  "Becoming.EvaluativeIndependence.excludes_rivals_universal_iff": "apart: own vocabulary",
+  "Becoming.EvaluativeIndependence.all_iff_not_rivalPredicate_of_decidable": "apart: own vocabulary",
+  "Becoming.EvaluativeIndependence.not_rivalPredicate_implies_all_iff_dne": "apart: own vocabulary",
+  "Becoming.EvaluativeIndependence.windowSum_myopicPositiveWeightOf": "used by a theorem on the base",
+  "Becoming.EvaluativeIndependence.positive_everywhere_yet_arbitrarily_myopic": "used by a theorem on the base",
+  "Becoming.EvaluativeIndependence.positive_everywhere_yet_myopic_witness": "apart: own vocabulary",
+  "Becoming.EvaluativeIndependence.nonWindowMyopic_not_entails": "apart: own vocabulary",
+  "Becoming.EvaluativeIndependence.nonMyopic_not_entails": "apart: own vocabulary",
+  "Becoming.EvaluativeIndependence.profileMin_le_left": "used by a theorem on the base",
+  "Becoming.EvaluativeIndependence.profileMin_le_right": "used by a theorem on the base",
+  "Becoming.EvaluativeIndependence.le_profileMin": "used by a theorem on the base",
+  "Becoming.EvaluativeIndependence.profileMin_add_profileMax": "used by a theorem on the base",
+  "Becoming.EvaluativeIndependence.utilitarianBetter_strictOrder": "used by a theorem on the base",
+  "Becoming.EvaluativeIndependence.leximinBetter_strictOrder": "used by a theorem on the base",
+  "Becoming.EvaluativeIndependence.utilitarianBetter_pareto": "used by a theorem on the base",
+  "Becoming.EvaluativeIndependence.leximinBetter_pareto": "used by a theorem on the base",
+  "Becoming.EvaluativeIndependence.mixed_aggregation_reversal_witness": "used by a theorem on the base",
+  "Becoming.EvaluativeIndependence.aggregation_rule_not_entails_both": "apart: own vocabulary",
+  "Becoming.EvaluativeIndependence.veto_free_preference_not_entails": "apart: own vocabulary",
+  "Becoming.EvaluativeIndependence.aggregation_rule_not_entails": "apart: own vocabulary",
+  "Becoming.EvaluativeIndependence.lotteryMin_swap": "apart: own vocabulary",
+  "Becoming.EvaluativeIndependence.lotteryMax_swap": "apart: own vocabulary",
+  "Becoming.EvaluativeIndependence.lotteryMin_add_lotteryMax": "apart: own vocabulary",
+  "Becoming.EvaluativeIndependence.lottery_swap_invariant": "apart: own vocabulary",
+  "Becoming.EvaluativeIndependence.expectedBetter_strictOrder": "used by a theorem on the base",
+  "Becoming.EvaluativeIndependence.floorBetter_strictOrder": "apart: own vocabulary",
+  "Becoming.EvaluativeIndependence.lexiFloorBetter_strictOrder": "used by a theorem on the base",
+  "Becoming.EvaluativeIndependence.expectedBetter_stochasticMonotone": "used by a theorem on the base",
+  "Becoming.EvaluativeIndependence.lexiFloorBetter_stochasticMonotone": "used by a theorem on the base",
+  "Becoming.EvaluativeIndependence.stochastic_risk_attitude_reversal": "used by a theorem on the base",
+  "Becoming.EvaluativeIndependence.risk_attitude_not_entails_both": "apart: own vocabulary",
+  "Becoming.EvaluativeIndependence.risk_attitude_not_entails": "apart: own vocabulary",
+  "Becoming.EvaluativeIndependence.triangle_each_context_has_local_section": "used by a theorem on the base",
+  "Becoming.EvaluativeIndependence.triangle_no_global_section": "used by a theorem on the base",
+  "Becoming.EvaluativeIndependence.triangle_no_global_classical_assignment": "apart: own vocabulary",
+  "Becoming.EvaluativeIndependence.context_indexed_not_entails": "apart: own vocabulary",
+  "Becoming.EvaluativeIndependence.coupled_orbit_invariant_beyond_obs": "used by a theorem on the base",
+  "Becoming.EvaluativeIndependence.hObs_necessary_countermodel": "apart: own vocabulary",
+  "Becoming.EvaluativeIndependence.coupled_obs_only_cannot_save_both_worlds": "used by a theorem on the base",
+  "Becoming.EvaluativeIndependence.value_sensitive_coupled_policy_witness": "apart: own vocabulary",
+  "Becoming.EvaluativeIndependence.refined_obs_admits_coupled_protector": "used by a theorem on the base",
+  "Becoming.EvaluativeIndependence.PopulationScopeModel.narrowYield_eq": "used by a theorem on the base",
+  "Becoming.EvaluativeIndependence.nat_lt_of_add_lt_left": "used by a theorem on the base",
+  "Becoming.EvaluativeIndependence.nat_eq_of_add_eq_left": "used by a theorem on the base",
+  "Becoming.EvaluativeIndependence.PopulationScopeModel.yield_trichotomy": "used by a theorem on the base",
+  "Becoming.EvaluativeIndependence.unreturned_outlay_selected_out": "apart: own vocabulary",
+  "Becoming.EvaluativeIndependence.outlay_pos_necessary_countermodel": "apart: own vocabulary",
+  "Becoming.EvaluativeIndependence.mediated_return_stabilizes_wide": "apart: own vocabulary",
+  "Becoming.EvaluativeIndependence.population_scope_gap_grows": "used by a theorem on the base",
+  "Becoming.EvaluativeIndependence.endogenous_revision_lock": "apart: own vocabulary",
+  "Becoming.EvaluativeIndependence.rung0_le_rung1": "used by a theorem on the base",
+  "Becoming.EvaluativeIndependence.rung1_le_rung2": "used by a theorem on the base",
+  "Becoming.EvaluativeIndependence.rung2_le_rung3": "used by a theorem on the base",
+  "Becoming.EvaluativeIndependence.rung2_le_rung4": "used by a theorem on the base",
+  "Becoming.EvaluativeIndependence.rung4_le_rung5": "used by a theorem on the base",
+  "Becoming.EvaluativeIndependence.rung3_le_rung5": "used by a theorem on the base",
+  "Becoming.EvaluativeIndependence.affectedVeto_strictly_weaker_yet_blocks_one_way_harm": "used by a theorem on the base",
+  "Becoming.EvaluativeIndependence.reaches_ladder_iff": "used by a theorem on the base",
+  "Becoming.EvaluativeIndependence.scope_ladder_strict_separations": "used by a theorem on the base",
   "Becoming.rival_of_outside": "used by a theorem on the base",
   "Becoming.bounded_rival": "used by a theorem on the base",
   "Becoming.bounded_in_time_rival": "apart: own vocabulary",
@@ -10536,12 +10647,12 @@
   "Becoming.excludes_rivals_iff": "apart: own vocabulary",
   "Becoming.unrestricted_iff_not_rival": "apart: own vocabulary",
   "Becoming.not_rival_unrestricted_iff_stable": "apart: own vocabulary",
-  "Becoming.readsOnlyDynamics_of": "used by a theorem on the base",
-  "Becoming.ReadsOnlyDynamics.admits_rival": "used by a theorem on the base",
-  "Becoming.ReadsOnlyDynamics.not_entails": "used by a theorem on the base",
+  "Becoming.readsOnlyDynamics_of": "apart: own vocabulary",
+  "Becoming.ReadsOnlyDynamics.admits_rival": "apart: own vocabulary",
+  "Becoming.ReadsOnlyDynamics.not_entails": "apart: own vocabulary",
   "Becoming.dynamicsLaw_admits_rival": "used by a theorem on the base",
   "Becoming.dynamicsLaw_not_entails": "used by a theorem on the base",
-  "Becoming.dynamicsLaw_cannot_entail_unrestricted": "apart: own vocabulary",
+  "Becoming.dynamicsLaw_cannot_entail_unrestricted": "used by a theorem on the base",
   "Becoming.Web.retains_iff_includes": "statement on World/Flow/Web",
   "Becoming.Web.adds_iff_exceeds": "statement on World/Flow/Web",
   "Becoming.Web.retains_agree": "statement on World/Flow/Web",
@@ -23879,6 +23990,16 @@
   "Becoming.DownstreamConcernAndMediatedReturn.mediated_chain_viable_of_le_two_h": "apart: own vocabulary",
   "Becoming.DownstreamConcernAndMediatedReturn.mediated_chain_impossible_of_gt_two_h": "apart: own vocabulary",
   "Becoming.DownstreamConcernAndMediatedReturn.true_one_way_drain_indifference": "statement on World/Flow/Web",
+  "Becoming.EvaluativeBridge.webAffectedVeto_rejects_any_loss": "statement on World/Flow/Web",
+  "Becoming.EvaluativeBridge.reaches_bystanderRel_iff": "used by a theorem on the base",
+  "Becoming.EvaluativeBridge.bystander_unreached": "apart: own vocabulary",
+  "Becoming.EvaluativeBridge.clearingBystanderWeb_admits_clearer_source": "statement on World/Flow/Web",
+  "Becoming.EvaluativeBridge.clearingBystanderWeb_admits_early": "statement on World/Flow/Web",
+  "Becoming.EvaluativeBridge.clearingBystanderWeb_admits_bystander": "statement on World/Flow/Web",
+  "Becoming.EvaluativeBridge.bystander_unreached_from_clearer": "used by a theorem on the base",
+  "Becoming.EvaluativeBridge.dweller_unreached_from_clearer": "used by a theorem on the base",
+  "Becoming.EvaluativeBridge.clearing_scope_ladder_witness": "statement on World/Flow/Web",
+  "Becoming.EvaluativeBridge.evaluative_independence_master_theorem": "statement on World/Flow/Web",
   "Becoming.Hexagram.same_eq": "used by a theorem on the base",
   "Becoming.Hexagram.same_self": "used by a theorem on the base",
   "Becoming.Hexagram.eq_of_eqb": "used by a theorem on the base",
