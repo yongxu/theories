@@ -55,13 +55,20 @@ introspection & subalgebra widening (`GenerativeViability.DynamicSubalgebraBound
      institutional relays (`diamR = 5`, `8 < 13`) that exhaust shared reserve before distributed
      wisdom arrives.
 
-6. **`material_cognitive_metacognitive_periodic_table`:**
+6. **`l2_imagination_horizon_error_compounding_iff` (`L2` Offline Imagination Horizon Wall):**
+   - Exact real-valued model-error compounding bound `floorR + (imagDrawR + H * epsStep + baseDrawR) ≤ resR ↔ H * epsStep ≤ resR - (floorR + imagDrawR + baseDrawR)`,
+     proving strict horizon-error monotonicity (`H1 < H2 → 0 < epsStep → H1 * epsStep < H2 * epsStep`)
+     and separating viable short reality-reanchored imagination (`H = 2`, `6 ≤ 6`) from over-extended
+     open-loop hallucination horizons (`H = 6`, `6 < 8`).
+
+7. **`material_cognitive_metacognitive_periodic_table`:**
    - Single machine-checked synthesis across `L1` (inner ecology, flow steering, precision-calibrated
      inhibitory hold, interoceptive triage, `k`-step & XOR concept synthesis, `観 → 習` compilation,
-     guardian-free mutual co-regulation, and `N`-agent network propagation vs. flat majority lock),
+     guardian-free mutual & `N`-agent network co-regulation vs. flat majority lock, offline
+     counterfactual imagination vs. self-consistent delusion, and macro-action / option synthesis),
      `L2` (FEP + Dobrushin `1/8` wall + `(fpr, fnr)` hold calibration + plasticity step-size sandwich
-     + network diameter deadline), `L3` (commuting reduction vs. non-commuting introspection
-     disturbance vs. commuting widening), and the universal evaluative firewall.
+     + network diameter deadline + imagination horizon compounding), `L3` (commuting reduction vs.
+     non-commuting introspection disturbance vs. commuting widening), and the universal evaluative firewall.
 -/
 
 namespace GenerativeViability
@@ -227,6 +234,24 @@ theorem l2_network_propagation_diameter_headroom_iff
   · dsimp only [propDraw]
     linarith
 
+theorem l2_imagination_horizon_error_compounding_iff
+    (floorR resR imagDrawR baseDrawR H epsStep : ℝ) :
+    let totalImagBurden : ℝ := imagDrawR + H * epsStep + baseDrawR
+    (floorR + totalImagBurden ≤ resR ↔
+      H * epsStep ≤ resR - (floorR + imagDrawR + baseDrawR)) ∧
+    (∀ (H1 H2 : ℝ), H1 < H2 → 0 < epsStep →
+      H1 * epsStep < H2 * epsStep) ∧
+    (resR - (floorR + imagDrawR + baseDrawR) < H * epsStep →
+      resR < floorR + totalImagBurden) ∧
+    (1 + (1 + (2 : ℝ) * (1 / 2) + 3) ≤ (6 : ℝ) ∧
+     (6 : ℝ) < 1 + (1 + (6 : ℝ) * (1 / 2) + 3)) := by
+  intro totalImagBurden
+  refine ⟨?_, fun H1 H2 hLt hEps => mul_lt_mul_of_pos_right hLt hEps,
+    fun hExc => by dsimp only [totalImagBurden]; linarith,
+    ⟨by norm_num, by norm_num⟩⟩
+  dsimp only [totalImagBurden]
+  constructor <;> intro h <;> linarith
+
 theorem material_cognitive_metacognitive_periodic_table
     (A_probe : StarSubalgebra ℂ (Matrix (Fin 2) (Fin 2) ℂ)) :
     (innerMetabolicOrbit 5 3 (totalMetabolicDraw [⟨2, 1, 4, 2⟩, ⟨2, 1, 4, 2⟩]) 4 < 2 ∧
@@ -267,6 +292,11 @@ theorem material_cognitive_metacognitive_periodic_table
         (initClosedState delayedO₀ f3_1 4)
         (closedLoopStep delayedTrapPlant xs3 acts2 delayedIfaceZero [pDelayed2] false
           (initClosedState delayedO₀ f3_1 4)) ∧
+      (planPreSafe cliffPlant [true, true] f3_0 4 = true ∧
+        planPreSafe cliffPlant [false, false] f3_0 4 = false ∧
+        Viability.Kernel (optionProcess twoStepOptionPlant optionPrepareLeap)
+          (fun st => st.1 = false ∧ 3 ≤ st.2 ∧
+            planPreSafe twoStepOptionPlant optionPrepareLeap st.1 st.2 = true) (false, 3)) ∧
       (∀ M : FinKernel (Fin 2) (Fin 2), ∀ α : ℝ, 0 ≤ α →
         ∃ u : Fin 3, (1 / 8 : ℝ) ≤ rowDefect coarseProj32 refinedMicroKernel M u) ∧
       ExtLt
@@ -311,6 +341,14 @@ theorem material_cognitive_metacognitive_periodic_table
   have hOpenDelayed := (multi_step_trajectory_synthesis_resolves_delayed_trap
     delayedTrapPlant xs3 delayedO₀ [false, false] 1 (.head _) (.tail _ (.head _)) rfl
     (by decide)).2.2.2.2.2.2
+  have hImagOpt : planPreSafe cliffPlant [true, true] f3_0 4 = true ∧
+      planPreSafe cliffPlant [false, false] f3_0 4 = false ∧
+      Viability.Kernel (optionProcess twoStepOptionPlant optionPrepareLeap)
+        (fun st => st.1 = false ∧ 3 ≤ st.2 ∧
+          planPreSafe twoStepOptionPlant optionPrepareLeap st.1 st.2 = true) (false, 3) :=
+    ⟨imagination_transfer_creative_leap_and_delusion_wall.2.2.1,
+     imagination_transfer_creative_leap_and_delusion_wall.2.2.2.1,
+     macro_option_synthesis_rescues_perfect_observation_deadlock.2.2.2.2⟩
   have hWall : ∀ (M : FinKernel (Fin 2) (Fin 2)) (α : ℝ), 0 ≤ α →
       ∃ u : Fin 3, (1 / 8 : ℝ) ≤ rowDefect coarseProj32 refinedMicroKernel M u :=
     fun M α hα =>
@@ -322,6 +360,6 @@ theorem material_cognitive_metacognitive_periodic_table
     ⟨(), (), fun h => h⟩ 0 1 1).2.1
   exact ⟨⟨hOver.2.2.2.2, hPin, hHab, hCoreg, hMutual, hNet⟩,
     ⟨hEpi.2.1, genuineCognitiveFlowLaw_inhabited, hCalHold⟩,
-    ⟨hOpenSynth, hOpenXor, hOpenDelayed, hWall, hL3⟩, hFw⟩
+    ⟨hOpenSynth, hOpenXor, hOpenDelayed, hImagOpt, hWall, hL3⟩, hFw⟩
 
 end GenerativeViability

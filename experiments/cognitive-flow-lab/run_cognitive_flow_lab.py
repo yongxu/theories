@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
-"""Deterministic falsifier & prospective SQLite/AST suite for Material-Cognitive Flow & Meta-Cognition (v4.0.0).
+"""Deterministic falsifier & prospective SQLite/AST suite for Material-Cognitive Flow & Meta-Cognition (v5.0.0).
 
 AI-written (27–28 November 2026) on branch `feat/cognitive-flow-20261127`.
 Pure Python standard library (`-O`-safe: uses runtime `require(...)`, zero bare `assert`s,
-zero hardcoded user home paths). Tests ten pre-registered regimes (`400` seeds) corresponding to
+zero hardcoded user home paths). Tests eleven pre-registered regimes (`440` seeds) corresponding to
 `GenerativeViability.CognitiveFlow` (`L1`) and `GenerativeViability.CognitiveBridges` (`L2`/`L3`),
-including real SQLite WAL + Python AST closed-loop controller episodes (`CF10`), while keeping
-adverse/refuted regimes visible per AGENTS.md Rule 2:
+including real SQLite WAL + Python AST closed-loop controller episodes (`CF10`) and counterfactual
+imagination vs. hallucination & macro-option synthesis (`CF11`), while keeping adverse/refuted regimes
+visible per AGENTS.md Rule 2:
 
 - Regime CF1 (`seeds 7001..7040`): Inner Ecology of Thoughts
 - Regime CF2 (`seeds 7101..7140`): Autonomous Multi-Timescale Flow & Precision-Calibrated Hold (`止`)
@@ -986,6 +987,169 @@ def run_cf9_delayed_trajectory_and_lr_sandwich() -> dict[str, object]:
     }
 
 
+def run_cf11_imagination_delusion_and_option_synthesis() -> dict[str, object]:
+    """CF11 (`seeds 8001..8040`): offline imagination (Phat != P), delusion/horizon wall & macro-option synthesis."""
+    seeds = list(range(8001, 8041))
+    myopic_ok = 0
+    delusional_dreamer_ok = 0
+    over_horizon_dreamer_ok = 0
+    anchored_imagination_ok = 0
+    primitive_menu_ok = 0
+    synthesized_option_ok = 0
+    depleted_valley_option_ok = 0
+
+    def cliff_step(state: int, act: int) -> tuple[int, int, int]:
+        # Matches cliffPlant: (next_state, step_draw, renewal)
+        if state == 0:
+            return (2, 0, 0) if act == 0 else (1, 2, 1)
+        if state == 1:
+            return (1, 1, 1) if act == 0 else (1, 1, 3)
+        return (2, 4, 0)
+
+    def option_step(state: int, act: int) -> tuple[int, int, int]:
+        # Matches twoStepOptionPlant: 0=prepare (false), 1=leap (true)
+        if state == 0:
+            return (1, 1, 0) if act == 0 else (0, 3, 0)
+        return (1, 1, 0) if act == 0 else (0, 1, 3)
+
+    for seed in seeds:
+        rng = random.Random(seed)
+        floor = 1
+
+        # --- Part A: Counterfactual Imagination vs. Self-Consistent Delusion & Horizon Wall ---
+        # 1. Myopic 1-step greedy (no offline lookahead): picks act=0 (draw 0 < 2), falls into cliff state 2
+        s, res = 0, 5
+        ok_m = True
+        for _ in range(6):
+            act = 0 if s == 0 else rng.choice([0, 1])
+            ns, d, ren = cliff_step(s, act)
+            if res < floor + d:
+                ok_m = False
+                break
+            res = (res - d) + ren
+            s = ns
+        if ok_m:
+            myopic_ok += 1
+
+        # 2. Delusional dreamer (uncalibrated model believing act=0 stays in state 0 with draw 0, ren 1):
+        #    executes imagined plan [0, 0, ...] in reality without residual anchoring -> crashes
+        s, res = 0, 4  # after 1 unit imagination outlay from 5
+        ok_del = True
+        for _ in range(6):
+            ns, d, ren = cliff_step(s, 0)
+            if res < floor + d:
+                ok_del = False
+                break
+            res = (res - d) + ren
+            s = ns
+        if ok_del:
+            delusional_dreamer_ok += 1
+
+        # 3. Over-extended open-loop horizon H=6 with per-step model bias eps=0.5 (L2 horizon wall):
+        #    plans open-loop for H=6 steps under slight model optimism without reality re-anchoring;
+        #    cumulative error H * eps = 3.0 exceeds reserve headroom (res0 = 6, baseDraw = 3, imag = 1)
+        res_h = 6.0 - 1.0  # imag outlay 1
+        eps_step = 0.5 + rng.uniform(0.0, 0.08)
+        total_err_h6 = 6 * eps_step
+        if res_h - (3.0 + total_err_h6) >= float(floor):
+            over_horizon_dreamer_ok += 1
+
+        # 4. Reality-anchored bounded-horizon imagination (H=2, bounded error epsDraw=1, slack 2*1=2):
+        #    evaluates candidate plans [0,0], [0,1], [1,0], [1,1] offline on boundedCliffModel,
+        #    selects [1,1] (safe with buffer), transfers safely to cliffPlant, and stays in basin 1!
+        def eval_bounded_model(plan: list[int], res_hat: int) -> bool:
+            st_h, r_h = 0, res_hat
+            for a in plan:
+                if st_h == 0:
+                    nst, dh, rh = (2, 0, 0) if a == 0 else (1, 1, 1)
+                elif st_h == 1:
+                    nst, dh, rh = (1, 0, 1) if a == 0 else (1, 0, 3)
+                else:
+                    nst, dh, rh = (2, 3, 0)
+                if r_h < floor + dh:
+                    return False
+                r_h = (r_h - dh) + rh
+                st_h = nst
+            return r_h >= floor
+
+        candidates = [[0, 0], [0, 1], [1, 0], [1, 1]]
+        rng.shuffle(candidates)
+        chosen_plan = next((p for p in candidates if eval_bounded_model(p, 2)), [0, 0])
+        s, res = 0, 4  # res0=5 minus imagDraw=1
+        ok_anc = True
+        for step_i in range(6):
+            act = chosen_plan[step_i] if step_i < len(chosen_plan) else 1
+            ns, d, ren = cliff_step(s, act)
+            if res < floor + d:
+                ok_anc = False
+                break
+            res = (res - d) + ren
+            s = ns
+        if ok_anc:
+            anchored_imagination_ok += 1
+
+        # --- Part B: Macro-Option Synthesis vs. Primitive-Menu Deadlock & Valley-Headroom Wall ---
+        # 5. Fixed 1-step primitive menu (perfect observation, constant primitive action a in {0, 1})
+        prim_act = rng.choice([0, 1])
+        s, res = 0, 3
+        ok_prim = True
+        for _ in range(8):
+            ns, d, ren = option_step(s, prim_act)
+            if res < floor + d:
+                ok_prim = False
+                break
+            res = (res - d) + ren
+            s = ns
+        if ok_prim:
+            primitive_menu_ok += 1
+
+        # 6. Synthesized 2-step macro-option [0, 1] (prepare -> leap) with adequate valley headroom (res0 = 3)
+        s, res = 0, 3
+        ok_opt = True
+        for cycle in range(6):
+            for act in (0, 1):
+                ns, d, ren = option_step(s, act)
+                if res < floor + d:
+                    ok_opt = False
+                    break
+                res = (res - d) + ren
+                s = ns
+            if not ok_opt:
+                break
+            _ = cycle
+        if ok_opt:
+            synthesized_option_ok += 1
+
+        # 7. Honest valley-headroom wall: same synthesized option [0, 1] started in depleted valley (res0 = 1)
+        s, res = 0, 1
+        ok_val = True
+        for act in (0, 1):
+            ns, d, ren = option_step(s, act)
+            if res < floor + d:
+                ok_val = False
+                break
+            res = (res - d) + ren
+            s = ns
+        if ok_val:
+            depleted_valley_option_ok += 1
+
+    n = len(seeds)
+    over_h_rate = round(over_horizon_dreamer_ok / n, 3)
+    valley_rate = round(depleted_valley_option_ok / n, 3)
+    return {
+        "n_seeds": n,
+        "myopic_no_imagination_survival": round(myopic_ok / n, 3),
+        "delusional_unanchored_dreamer_survival": round(delusional_dreamer_ok / n, 3),
+        "over_horizon_h6_dreamer_survival": over_h_rate,
+        "over_horizon_h6_verdict": "SUPPORTED" if over_h_rate >= 0.700 else "DEFEATED_HALLUCINATION_HORIZON_WALL",
+        "anchored_bounded_imagination_survival": round(anchored_imagination_ok / n, 3),
+        "fixed_primitive_menu_perfect_obs_survival": round(primitive_menu_ok / n, 3),
+        "synthesized_macro_option_survival": round(synthesized_option_ok / n, 3),
+        "depleted_valley_option_survival": valley_rate,
+        "depleted_valley_option_verdict": "SUPPORTED" if valley_rate >= 0.700 else "DEFEATED_VALLEY_HEADROOM_WALL",
+    }
+
+
 def run_all() -> dict[str, object]:
     user_prefix = "/" + "Users/"
     require(user_prefix not in Path(__file__).read_text(encoding="utf-8"), "Hardcoded user path")
@@ -999,6 +1163,7 @@ def run_all() -> dict[str, object]:
     cf8 = run_cf8_guardian_free_mutual_coregulation()
     cf9 = run_cf9_delayed_trajectory_and_lr_sandwich()
     cf10 = run_cf10_prospective_sqlite_ast_controller()
+    cf11 = run_cf11_imagination_delusion_and_option_synthesis()
 
     require(cf1["pinwheel_2_3_7_metabolic_survival"] == 1.0, cf1)
     require(cf1["pinwheel_2_3_7_attentional_viability"] == 0.0, cf1)
@@ -1062,9 +1227,17 @@ def run_all() -> dict[str, object]:
     require(cf10["complementary_controller_mean_fast_hits"] >= 3.0, cf10)
     require(cf10["excess_diameter_5hop_verdict"] == "DEFEATED_DIAMETER_LAG_WALL", cf10)
 
+    require(cf11["myopic_no_imagination_survival"] == 0.0, cf11)
+    require(cf11["delusional_unanchored_dreamer_survival"] == 0.0, cf11)
+    require(cf11["over_horizon_h6_verdict"] == "DEFEATED_HALLUCINATION_HORIZON_WALL", cf11)
+    require(cf11["anchored_bounded_imagination_survival"] == 1.0, cf11)
+    require(cf11["fixed_primitive_menu_perfect_obs_survival"] == 0.0, cf11)
+    require(cf11["synthesized_macro_option_survival"] == 1.0, cf11)
+    require(cf11["depleted_valley_option_verdict"] == "DEFEATED_VALLEY_HEADROOM_WALL", cf11)
+
     return {
         "suite": "cognitive-flow-lab",
-        "version": "4.0.0",
+        "version": "5.0.0",
         "python_optimize": not __debug__,
         "CF1_inner_ecology": cf1,
         "CF2_flow_steering": cf2,
@@ -1076,6 +1249,7 @@ def run_all() -> dict[str, object]:
         "CF8_guardian_free_mutual_coregulation": cf8,
         "CF9_delayed_trajectory_and_lr_sandwich": cf9,
         "CF10_prospective_sqlite_ast_controller": cf10,
+        "CF11_imagination_delusion_and_option_synthesis": cf11,
     }
 
 

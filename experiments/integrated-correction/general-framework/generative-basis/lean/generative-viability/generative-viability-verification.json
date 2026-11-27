@@ -1,10 +1,10 @@
 {
   "status": "passed",
-  "utc": "20261127T175902.628136Z",
+  "utc": "20261127T184257.653180Z",
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
   "mathlib_revision": "ea11ccc0c5c7c4c562742e918fe2e0b2814a58aa",
   "python_optimize": true,
-  "retained_run": "generative-viability-checks/20261127T175902.628136Z",
+  "retained_run": "generative-viability-checks/20261127T184257.653180Z",
   "target_module": "GenerativeViability",
   "bridge_module": "GenerativeViability",
   "package_modules": [
@@ -835,7 +835,7 @@
     "Becoming.GuardHorizon": "f783af06a2c37b75b37ef635fc0f2efbf6468777c71767a3b96ec8a01b89d2b7",
     "Becoming.Revision": "364b4b03df4f7c539e5f56bb978962afab2d7797f481a057e136f4ca1e192caf",
     "Becoming.OpenedCorrection": "b1d5b92dd61af5a0d12d3af51902c3f1c9f0f192cac2df358d0de23c299d360d",
-    "GenerativeViability.CognitiveFlow": "accade7dbef2b389c9d228693cf21c146ad5fffcb8b808710aa224dc51756f86",
+    "GenerativeViability.CognitiveFlow": "7f16362a79ce30f340b09a9cc89a84d3e0d59ce1ccaf775e4ba77d0cfe328e07",
     "FiniteProbKrylov": "b0052f7194c1a2699ca69189eb171bd80855e558ce6ab581fc4f8f1fd427a64f",
     "AlignmentReals": "aa70422f75417a56c2e23fb30009dd304395ce4f012fb2aa53a7096b53c08275",
     "Becoming.FreeEnergyCounting": "0e73703e239e2bb2a11d256b13aefe9fc2c3eb06f3be7f3041fddc8aefcf2f77",
@@ -855,14 +855,14 @@
     "QuantumOperatorLayer.IncompatibleObservables": "64a32b86903d53c7e0cdffc1548829b6867e8b99fede7dbb7b59f24b0b21f8b3",
     "QuantumOperatorLayer.SubalgebraBoundary": "082ee51e6a78610bd1f487728cd375e3f280c3c51f3a66a0471069b2517340f6",
     "GenerativeViability.DynamicSubalgebraBoundary": "ea6bac8e440f810d45c04975620d3a6ecfdd8e3888aab44bd2b4a4949e2c8aa2",
-    "GenerativeViability.CognitiveBridges": "f92a32139304a00a23ec8a31d088c8e027d7712884f8b844bac09ca8b67b7353",
+    "GenerativeViability.CognitiveBridges": "850a0cc52ccf0cb4ef2f6e695e07e52e6f50ae5480f4e09a6ec86588583a4700",
     "GenerativeViability": "c4ddd13b70c4cd4b684dacf6e2fae47ed89b13bf6649e422b2e2300fba6c02c7"
   },
   "checker_sha256": {
     "check_generative_viability.py": "0628916e27b3fed3939560cf9c075cd76fb56eb6b4fcb7e2bd59ebe4952fd181",
     "check_becoming.py": "fc39be202ce6235ca3f315d5caca027f1ea6666091d2a1346cbd8ee4473b0ff7"
   },
-  "tamper_script_sha256": "f1c29d0b182b27186c8251a3363fd29e773d5e77f3eaebe9214070c1a4cecef8",
+  "tamper_script_sha256": "0e55f43332238f775e08d5edc038a7e0285e710189fdf9742aa37867f4ee2e52",
   "source_commit": {
     "main": "921123e29a663cbe00954feffb9d39a3b8a48492",
     "copied": [
@@ -878,9 +878,12 @@
     "fresh": false,
     "ran": [
       "version.log",
+      "GenerativeViability.CognitiveFlow.log",
       "GenerativeViability.CognitiveBridges.log",
       "GenerativeViability.log",
+      "GenerativeViabilityCognitiveFlowAxiomAudit.log",
       "GenerativeViabilityCognitiveBridgesAxiomAudit.log",
+      "GenerativeViabilityCognitiveFlowSignatures.log",
       "GenerativeViabilityCognitiveBridgesSignatures.log",
       "GenerativeViabilityEnvAudit.log"
     ],
@@ -1913,10 +1916,6 @@
         "utc": "20261127T150234.039250Z",
         "retained": "generative-viability-checks/20261127T150234.039250Z"
       },
-      "GenerativeViability.CognitiveFlow.log": {
-        "utc": "20261127T175124.956051Z",
-        "retained": "generative-viability-checks/20261127T175124.956051Z"
-      },
       "FiniteProbKrylov.log": {
         "utc": "20261127T165759.090605Z",
         "retained": "/Users/ren/tmp/not-entails-universal-20261127/experiments/integrated-correction/general-framework/generative-basis/lean/observational-fidelity/observational-fidelity-checks/20261127T165759.090605Z"
@@ -1997,10 +1996,6 @@
         "utc": "20261127T130016.027443Z",
         "retained": "generative-viability-checks/20261127T130016.027443Z"
       },
-      "GenerativeViabilityCognitiveFlowAxiomAudit.log": {
-        "utc": "20261127T175124.956051Z",
-        "retained": "generative-viability-checks/20261127T175124.956051Z"
-      },
       "GenerativeViabilityContinuousFEPBridgeAxiomAudit.log": {
         "utc": "20261127T130016.027443Z",
         "retained": "generative-viability-checks/20261127T130016.027443Z"
@@ -2012,10 +2007,6 @@
       "GenerativeViabilityCoreSignatures.log": {
         "utc": "20261127T130016.027443Z",
         "retained": "generative-viability-checks/20261127T130016.027443Z"
-      },
-      "GenerativeViabilityCognitiveFlowSignatures.log": {
-        "utc": "20261127T175124.956051Z",
-        "retained": "generative-viability-checks/20261127T175124.956051Z"
       },
       "GenerativeViabilityContinuousFEPBridgeSignatures.log": {
         "utc": "20261127T130016.027443Z",
@@ -2284,7 +2275,7 @@
       "Becoming.GuardHorizon.log": "4677655a2825b0072f1d62aa6c581a45312d0acd5ae2736c6c430055c36e96ad",
       "Becoming.Revision.log": "ea5c1da6c527cd2d4e86ab898f14c2bae618ac246898037649ec79df7ae48dc4",
       "Becoming.OpenedCorrection.log": "bd6240474008ad7b7b92ef78da0ba58f41e49403ba14bada190ff154431fbbee",
-      "GenerativeViability.CognitiveFlow.log": "935299ec7ce433a0347e2f00d9efde93411ad00f4323ba8140e08353e9326557",
+      "GenerativeViability.CognitiveFlow.log": "a278308517b76347662eed4159da429b2ea0cf1ae1f6fb55265a9c33cb6ccca4",
       "FiniteProbKrylov.log": "5349965344e496980c013b20f408fe063319ee9926a89e2fefd9c94ea5e638c2",
       "AlignmentReals.log": "e669cfa94fb27fb1e8844567276c9903369dec54fa5e01c34a279b7eb9406916",
       "Becoming.FreeEnergyCounting.log": "1fc91c1598169dd0c0545d0e87c8997be2bd0bccadea4a4ef729d6e2824ca982",
@@ -2304,19 +2295,19 @@
       "QuantumOperatorLayer.IncompatibleObservables.log": "321f930e09b35753c1fb8d7c670c84bbcfc2b494625d419ae677f04e9df61fed",
       "QuantumOperatorLayer.SubalgebraBoundary.log": "e519cce0a18a6c83ec8d2060bad1767e94d4733443eb5ec81a98059ecb9310e3",
       "GenerativeViability.DynamicSubalgebraBoundary.log": "b520ecec7320c775191c8adc2b93a5df3787de807321a3a01b8cc5180646f369",
-      "GenerativeViability.CognitiveBridges.log": "134a2e36acef96c7c65bcbbe245dfaa32108be82b63013a194ffb9047516c976",
-      "GenerativeViability.log": "53a04b6db28af5fe9db4b52a0db76ca0563a1fb46878de1975b84c17fbf9615e",
+      "GenerativeViability.CognitiveBridges.log": "71ef3eccef19846a4921ea12f9fa872a4534f65d7459530d2c57a73f76e52073",
+      "GenerativeViability.log": "51aa37f929d4a66034bb39a4a1682df71bff9d5f144c3c2500a6cd69832ab99a",
       "GenerativeViabilityCoreAxiomAudit.log": "352009de5a6e15bdcf73d72c2e10bce207feda54779a9d776e23d46c47108d88",
-      "GenerativeViabilityCognitiveFlowAxiomAudit.log": "2a6a6c4b8cfef4edd58002a5c8e3b84a3b88e74505355901ff8fbe20a1c505e3",
+      "GenerativeViabilityCognitiveFlowAxiomAudit.log": "5d9149106d91bf200b461eb9707c9fd8b59759b12133738496f359c8268b6af4",
       "GenerativeViabilityContinuousFEPBridgeAxiomAudit.log": "d94110508a88f982ecbe0a7ddfb78f9e8ed08dbeedde56b9a6e130734e83b7e2",
       "GenerativeViabilityDynamicSubalgebraBoundaryAxiomAudit.log": "5691918286f17bc285105644a5cfc80aaabc4c929033d243a281eee8b4ca14e0",
-      "GenerativeViabilityCognitiveBridgesAxiomAudit.log": "326abfabe2a8a698d777f9f64937ac64647c87b9461a2aae928e3b3181125616",
+      "GenerativeViabilityCognitiveBridgesAxiomAudit.log": "7cf4c91db676d06169ad35e4f8a3d386ab7a17c1c80a7f36d8e513c81d074482",
       "GenerativeViabilityCoreSignatures.log": "140afb4267ebd8a2280e17adc189c0a6cafc1a13f2be396bea166b1a57bf5a6c",
-      "GenerativeViabilityCognitiveFlowSignatures.log": "684dcf92980ea546bbab03d9422c197f66d3527c81b84fec7b0514423132a7de",
+      "GenerativeViabilityCognitiveFlowSignatures.log": "c6b950d6fa5867aa382b724c89201a6e43d6f1ae2e03653edf6743ede5e86ae2",
       "GenerativeViabilityContinuousFEPBridgeSignatures.log": "4e9c5c79ad71bbc4102709e4be88c5ff85bb9c0e4c751b177d40c24ca0a86ef9",
       "GenerativeViabilityDynamicSubalgebraBoundarySignatures.log": "0236302bbe1d8113945613df71e1d2b52546f9dbd12b35d6ac799603e86100f6",
-      "GenerativeViabilityCognitiveBridgesSignatures.log": "9561c55ba33331021d97556cc260fa341b9a131032fbf1ce6306ef91cc6bb817",
-      "GenerativeViabilityEnvAudit.log": "df46512405eab0e497730757fb7b7ab96f920be2db33f7d99ad137abb5c331fa"
+      "GenerativeViabilityCognitiveBridgesSignatures.log": "fb0fce2b515a1ca03cad9d17bceae577c4db74aadffcb032d8982c92ee6b8c16",
+      "GenerativeViabilityEnvAudit.log": "353788f5e77b85f05922a66f034620c8a080c30400c60aad850d6f9f3970aae5"
     }
   },
   "inherited_receipts": {
@@ -60990,7 +60981,7 @@
     {
       "module": "GenerativeViability.CognitiveFlow",
       "layer": "layer1-cognitive-flow",
-      "theorems": 53,
+      "theorems": 63,
       "declarations": [
         {
           "kind": "structure",
@@ -61507,6 +61498,106 @@
         {
           "kind": "theorem",
           "name": "GenerativeViability.distributed_wisdom_majority_locks_while_scoped_network_propagates"
+        },
+        {
+          "kind": "theorem",
+          "name": "GenerativeViability.nat_le_of_add_le_add_right"
+        },
+        {
+          "kind": "theorem",
+          "name": "GenerativeViability.nat_succ_sub_succ"
+        },
+        {
+          "kind": "theorem",
+          "name": "GenerativeViability.nat_sub_add_cancel"
+        },
+        {
+          "kind": "theorem",
+          "name": "GenerativeViability.nat_beq_refl"
+        },
+        {
+          "kind": "def",
+          "name": "GenerativeViability.planPreSafe"
+        },
+        {
+          "kind": "def",
+          "name": "GenerativeViability.planFinalState"
+        },
+        {
+          "kind": "def",
+          "name": "GenerativeViability.planFinalReserve"
+        },
+        {
+          "kind": "def",
+          "name": "GenerativeViability.ModelErrorOnPlan"
+        },
+        {
+          "kind": "theorem",
+          "name": "GenerativeViability.offline_imagination_safe_transfer"
+        },
+        {
+          "kind": "def",
+          "name": "GenerativeViability.modelResidualMismatch"
+        },
+        {
+          "kind": "theorem",
+          "name": "GenerativeViability.modelResidualMismatch_sound"
+        },
+        {
+          "kind": "def",
+          "name": "GenerativeViability.cliffPlant"
+        },
+        {
+          "kind": "def",
+          "name": "GenerativeViability.boundedCliffModel"
+        },
+        {
+          "kind": "def",
+          "name": "GenerativeViability.delusionalCliffModel"
+        },
+        {
+          "kind": "def",
+          "name": "GenerativeViability.cliffObs"
+        },
+        {
+          "kind": "def",
+          "name": "GenerativeViability.repeatAct"
+        },
+        {
+          "kind": "theorem",
+          "name": "GenerativeViability.delusionalCliffModel_always_self_consistent"
+        },
+        {
+          "kind": "theorem",
+          "name": "GenerativeViability.imagination_transfer_creative_leap_and_delusion_wall"
+        },
+        {
+          "kind": "def",
+          "name": "GenerativeViability.optionStep"
+        },
+        {
+          "kind": "def",
+          "name": "GenerativeViability.optionProcess"
+        },
+        {
+          "kind": "theorem",
+          "name": "GenerativeViability.option_synthesis_certifies_macro_viability_kernel"
+        },
+        {
+          "kind": "def",
+          "name": "GenerativeViability.twoStepOptionPlant"
+        },
+        {
+          "kind": "def",
+          "name": "GenerativeViability.optionPrepareLeap"
+        },
+        {
+          "kind": "def",
+          "name": "GenerativeViability.perfectBoolObs"
+        },
+        {
+          "kind": "theorem",
+          "name": "GenerativeViability.macro_option_synthesis_rescues_perfect_observation_deadlock"
         }
       ],
       "axiom_dependencies": {
@@ -61638,12 +61729,37 @@
         "GenerativeViability.ringAdj3": [],
         "GenerativeViability.specialistCounts3": [],
         "GenerativeViability.societyNodes3": [],
-        "GenerativeViability.distributed_wisdom_majority_locks_while_scoped_network_propagates": []
+        "GenerativeViability.distributed_wisdom_majority_locks_while_scoped_network_propagates": [],
+        "GenerativeViability.nat_le_of_add_le_add_right": [],
+        "GenerativeViability.nat_succ_sub_succ": [],
+        "GenerativeViability.nat_sub_add_cancel": [],
+        "GenerativeViability.nat_beq_refl": [],
+        "GenerativeViability.planPreSafe": [],
+        "GenerativeViability.planFinalState": [],
+        "GenerativeViability.planFinalReserve": [],
+        "GenerativeViability.ModelErrorOnPlan": [],
+        "GenerativeViability.offline_imagination_safe_transfer": [],
+        "GenerativeViability.modelResidualMismatch": [],
+        "GenerativeViability.modelResidualMismatch_sound": [],
+        "GenerativeViability.cliffPlant": [],
+        "GenerativeViability.boundedCliffModel": [],
+        "GenerativeViability.delusionalCliffModel": [],
+        "GenerativeViability.cliffObs": [],
+        "GenerativeViability.repeatAct": [],
+        "GenerativeViability.delusionalCliffModel_always_self_consistent": [],
+        "GenerativeViability.imagination_transfer_creative_leap_and_delusion_wall": [],
+        "GenerativeViability.optionStep": [],
+        "GenerativeViability.optionProcess": [],
+        "GenerativeViability.option_synthesis_certifies_macro_viability_kernel": [],
+        "GenerativeViability.twoStepOptionPlant": [],
+        "GenerativeViability.optionPrepareLeap": [],
+        "GenerativeViability.perfectBoolObs": [],
+        "GenerativeViability.macro_option_synthesis_rescues_perfect_observation_deadlock": []
       },
       "allowed_axioms": [],
       "env_audit": {
-        "module_constants": 287,
-        "compiler_private_constants": 18,
+        "module_constants": 335,
+        "compiler_private_constants": 21,
         "env_axioms": [],
         "struct_inj_eq_propext": [
           "GenerativeViability.FlowParams.mk.injEq",
@@ -62388,7 +62504,7 @@
     {
       "module": "GenerativeViability.CognitiveBridges",
       "layer": "layer2-3-cognitive-bridges",
-      "theorems": 6,
+      "theorems": 7,
       "declarations": [
         {
           "kind": "theorem",
@@ -62409,6 +62525,10 @@
         {
           "kind": "theorem",
           "name": "GenerativeViability.l2_network_propagation_diameter_headroom_iff"
+        },
+        {
+          "kind": "theorem",
+          "name": "GenerativeViability.l2_imagination_horizon_error_compounding_iff"
         },
         {
           "kind": "theorem",
@@ -62441,6 +62561,11 @@
           "Quot.sound",
           "propext"
         ],
+        "GenerativeViability.l2_imagination_horizon_error_compounding_iff": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
         "GenerativeViability.material_cognitive_metacognitive_periodic_table": [
           "Classical.choice",
           "Quot.sound",
@@ -62453,7 +62578,7 @@
         "propext"
       ],
       "env_audit": {
-        "module_constants": 7,
+        "module_constants": 8,
         "compiler_private_constants": 0,
         "env_axioms": [
           "Classical.choice",
@@ -62487,19 +62612,24 @@
   "tampers_checked": true,
   "tampers_exit": 0,
   "artifact_sha256": {
-    "GenerativeViability.CognitiveBridges.lean": "f92a32139304a00a23ec8a31d088c8e027d7712884f8b844bac09ca8b67b7353",
+    "GenerativeViability.CognitiveBridges.lean": "850a0cc52ccf0cb4ef2f6e695e07e52e6f50ae5480f4e09a6ec86588583a4700",
     "GenerativeViability.CognitiveBridges.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "GenerativeViability.CognitiveFlow.lean": "accade7dbef2b389c9d228693cf21c146ad5fffcb8b808710aa224dc51756f86",
+    "GenerativeViability.CognitiveFlow.lean": "7f16362a79ce30f340b09a9cc89a84d3e0d59ce1ccaf775e4ba77d0cfe328e07",
+    "GenerativeViability.CognitiveFlow.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "GenerativeViability.lean": "c4ddd13b70c4cd4b684dacf6e2fae47ed89b13bf6649e422b2e2300fba6c02c7",
     "GenerativeViability.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "GenerativeViabilityCognitiveBridgesAxiomAudit.lean": "8a1e42c88380823615a71498323fe67bc4b52f9e0c4d175e32f655d9a016b1c8",
-    "GenerativeViabilityCognitiveBridgesAxiomAudit.log": "3b9a804b0d4c6ccd03f3a467510c2070e4165e4573fe74b36bd6aa97cc20b7c2",
-    "GenerativeViabilityCognitiveBridgesSignatures.lean": "63f381dc68b6935b13b379b15f48c63eeb0bdd47a2e239861bdceae2dae801cf",
-    "GenerativeViabilityCognitiveBridgesSignatures.log": "5ae72dec299090a900367d97ff358467b8ddeccd79436aecd59879a5d4185913",
+    "GenerativeViabilityCognitiveBridgesAxiomAudit.lean": "f620e9bd852b8029a020197c78fd2f127abb827ed3e28d1bc0b1256d662e8c96",
+    "GenerativeViabilityCognitiveBridgesAxiomAudit.log": "8f56bc6c5c2dfee698a419332049ed07a52ba47c48c3524e74214f64cfaf4b6b",
+    "GenerativeViabilityCognitiveBridgesSignatures.lean": "e5665f4258fe524d1f0776c6b4428b2f062c1ebbf3211acb9158705c543a85b6",
+    "GenerativeViabilityCognitiveBridgesSignatures.log": "8eae4d9ca545c4596fb4626c56143641ec439f80c03f6cf75cd9f9d26e0b5363",
+    "GenerativeViabilityCognitiveFlowAxiomAudit.lean": "08026df5454254a3fdc9d8247ec57a57059452f9f67a68f2dbbb97b2ea5545dd",
+    "GenerativeViabilityCognitiveFlowAxiomAudit.log": "aa5b6e3828613b6e7e2c4a350cc1f1e9750e6588115ec45ae68630d1dcca26b7",
+    "GenerativeViabilityCognitiveFlowSignatures.lean": "5576e38b3555474655267a10b964e8c0f5bfc9d7b9b98552f4d3706bcecb5b61",
+    "GenerativeViabilityCognitiveFlowSignatures.log": "70d7aa6ae76c9fa501213c3a0c2b28614b587a67ed0857d63303c519798dfda7",
     "GenerativeViabilityEnvAudit.lean": "2541280818ecab48d0afa7fb1262f0149ad987560a9fc554f6fecb014bf77cd2",
-    "GenerativeViabilityEnvAudit.log": "54bfc27e838e113be71a9205badcaed2e2c6e0be22bdc4a288a5d68b516bf80d",
+    "GenerativeViabilityEnvAudit.log": "088d68773ad5db61432d1c1c4d4b8c9dcd1922f6f2a1bbce3b9b9142c5fc303c",
     "check_generative_viability.py": "0628916e27b3fed3939560cf9c075cd76fb56eb6b4fcb7e2bd59ebe4952fd181",
-    "tampers.log": "e1b36a2ca90d9ddeae28867c5a20cf8999651e290c604ad004868757e9654b64",
+    "tampers.log": "059c1cccc2405d45e2f14fd10c0dd9c514c357dbe084035e347431eeb61eb1e3",
     "version.log": "6b38d6160c0223bc189f88caad3d56588b06ca7af2b81d19cb4dbcef5024f387"
   }
 }

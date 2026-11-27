@@ -107,6 +107,18 @@ class TestCognitiveFlowLab(unittest.TestCase):
         self.assertLess(cf10["excess_diameter_5hop_survival"], 0.30)
         self.assertEqual(cf10["excess_diameter_5hop_verdict"], "DEFEATED_DIAMETER_LAG_WALL")
 
+    def test_cf11_imagination_delusion_and_option_synthesis(self) -> None:
+        cf11 = lab.run_cf11_imagination_delusion_and_option_synthesis()
+        self.assertEqual(cf11["myopic_no_imagination_survival"], 0.0)
+        self.assertEqual(cf11["delusional_unanchored_dreamer_survival"], 0.0)
+        self.assertEqual(cf11["over_horizon_h6_dreamer_survival"], 0.0)
+        self.assertEqual(cf11["over_horizon_h6_verdict"], "DEFEATED_HALLUCINATION_HORIZON_WALL")
+        self.assertEqual(cf11["anchored_bounded_imagination_survival"], 1.0)
+        self.assertEqual(cf11["fixed_primitive_menu_perfect_obs_survival"], 0.0)
+        self.assertEqual(cf11["synthesized_macro_option_survival"], 1.0)
+        self.assertEqual(cf11["depleted_valley_option_survival"], 0.0)
+        self.assertEqual(cf11["depleted_valley_option_verdict"], "DEFEATED_VALLEY_HEADROOM_WALL")
+
     def test_full_suite_deterministic_reproducibility(self) -> None:
         r1 = lab.run_all()
         r2 = lab.run_all()

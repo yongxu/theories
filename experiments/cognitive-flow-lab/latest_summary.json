@@ -1,6 +1,6 @@
 {
   "suite": "cognitive-flow-lab",
-  "version": "4.0.0",
+  "version": "5.0.0",
   "python_optimize": true,
   "CF1_inner_ecology": {
     "n_seeds": 40,
@@ -91,5 +91,17 @@
     "complementary_controller_mean_fast_hits": 12.0,
     "excess_diameter_5hop_survival": 0.0,
     "excess_diameter_5hop_verdict": "DEFEATED_DIAMETER_LAG_WALL"
+  },
+  "CF11_imagination_delusion_and_option_synthesis": {
+    "n_seeds": 40,
+    "myopic_no_imagination_survival": 0.0,
+    "delusional_unanchored_dreamer_survival": 0.0,
+    "over_horizon_h6_dreamer_survival": 0.0,
+    "over_horizon_h6_verdict": "DEFEATED_HALLUCINATION_HORIZON_WALL",
+    "anchored_bounded_imagination_survival": 1.0,
+    "fixed_primitive_menu_perfect_obs_survival": 0.0,
+    "synthesized_macro_option_survival": 1.0,
+    "depleted_valley_option_survival": 0.0,
+    "depleted_valley_option_verdict": "DEFEATED_VALLEY_HEADROOM_WALL"
   }
 }

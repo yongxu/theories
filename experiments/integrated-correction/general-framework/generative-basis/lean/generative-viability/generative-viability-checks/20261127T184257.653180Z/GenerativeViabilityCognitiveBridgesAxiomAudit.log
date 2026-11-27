@@ -1,0 +1,21 @@
+'GenerativeViability.l2_fep_coarse_blindness_vs_refined_flow_viability' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GenerativeViability.l3_introspection_disturbance_vs_commuting_widening' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GenerativeViability.l2_stochastic_hold_precision_calibration_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GenerativeViability.l2_plasticity_learning_rate_viability_sandwich' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GenerativeViability.l2_network_propagation_diameter_headroom_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GenerativeViability.l2_imagination_horizon_error_compounding_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GenerativeViability.material_cognitive_metacognitive_periodic_table' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

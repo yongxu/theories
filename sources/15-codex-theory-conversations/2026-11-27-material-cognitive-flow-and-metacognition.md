@@ -36,7 +36,41 @@
 
 > please - finish them all elegantly
 
+### Message 9 (~01:14 WIB, 28 Nov) — Asking whether the cognitive domain is complete
+
+> great - are we complete in this domain?
+
+### Message 10 (~01:18 WIB, 28 Nov) — Authorizing Wave 5 (counterfactual imagination, delusion & macro-action synthesis)
+
+> yes, let's do it:
+> Counterfactual Imagination, Delusion & Action Synthesis (
+> 𝑃
+> ^
+> ≠
+> 𝑃
+> P
+> ^
+> 
+> =P, Mathematical):
+> Right now, 観 refines state partitions (splitBy, trajectorySignature) over a fixed action menu Act and true plant dynamics P.
+> Minds also plan offline inside a learned, imperfect world-model 
+> 𝑃
+> ^
+> P
+> ^
+>  (imagination/dreaming without paying real-world plant draws—where model error 
+> ∥
+> 𝑃
+> ^
+> −
+> 𝑃
+> ∥
+> ∥
+> P
+> ^
+> −P∥ can either unlock creative leaps or trap a mind in self-consistent delusion/hallucination) and compose primitive moves into new macro-actions / options (inventing what can be done, not only what can be told apart).
+
 ## AI context (not Ren's words)
 
-- AI-written context note (Gemini 4 Carbon, 27–28 November 2026): Following an audit of what `03-KNOWING.md`, `04-LIFE.md`, `02-MAP.md`, `drives-narrative-attractors-and-mind.md`, and `GenerativeViability` already establish versus what remained open (`03-KNOWING.md#open`), Ren authorized exploring all three dimensions together in Wave 1 (`e6059fa5c`), pushing all four deeper frontiers in Wave 2 (`077f10fc2`), and closing the three cycle laws (`観 → 習` compilation vs. ossification, guardian-free 2-peer mutual unlock vs. echo chamber, and `k`-step delayed-trajectory synthesis + `L2` learning-rate sandwich) in Wave 3 (`d522751f6`).
-- On 28 November (~00:36–00:40 WIB), Ren asked for the next few significant steps from this line and authorized finishing all four elegantly (`Wave 4`): (1) `N`-agent network wisdom propagation vs. flat majority/share-pooling lock (*"The wisdom exists, but we cannot coordinate"* / 「和而不同」) across `L1` (`0` axioms) and `L2` (`Mathlib`), (2) an executable closed-loop `習 → 止 → 観 → 習` + complementary-verifier runtime controller tested prospectively on real SQLite WAL + code-patch pipelines (`experiments/guarded-alignment-runtime/` / `experiments/cognitive-flow-lab/`), (3) front-door synthesis & downward cross-chapter join in `CANONICAL-MAP.md`, `ALIGNMENT-FOUNDATION.md`, `04-LIFE.md`, and `05-COLLECTIVES.md`, and (4) anchoring the contemplative & 「和而不同」 plurality crosswalk in `THEWAY.md` and `06-CLASSICAL-TEXTS.md` beside `EvaluativeIndependence` (`not_entails`), strictly local per `AGENTS.md` Rule 7.
+- AI-written context note (27–28 November 2026): Following an audit of what `03-KNOWING.md`, `04-LIFE.md`, `02-MAP.md`, `drives-narrative-attractors-and-mind.md`, and `GenerativeViability` already establish versus what remained open (`03-KNOWING.md#open`), Ren authorized exploring all three dimensions together in Wave 1 (`e6059fa5c`), pushing all four deeper frontiers in Wave 2 (`077f10fc2`), closing the three cycle laws (`観 → 習` compilation vs. ossification, guardian-free 2-peer mutual unlock vs. echo chamber, and `k`-step delayed-trajectory synthesis + `L2` learning-rate sandwich) in Wave 3 (`d522751f6`), and finishing Wave 4 (`30d8f0ae8`: `N`-agent network wisdom propagation vs. flat majority lock, prospective SQLite `3.54.0` WAL + Python AST runtime controller `CF10`, and front-door/chapter/wisdom joins).
+- On 28 November (~01:14–01:18 WIB), Ren asked whether the domain was complete and authorized **Wave 5**: formalizing **offline counterfactual imagination vs. self-consistent delusion ($\hat{P} \neq P$)** (`offline_imagination_safe_transfer`, `imagination_transfer_creative_leap_and_delusion_wall`, `modelResidualMismatch_sound`, and `L2` `l2_imagination_horizon_error_compounding_iff`) and **macro-action / option synthesis** (`option_synthesis_certifies_macro_viability_kernel`, `macro_option_synthesis_rescues_perfect_observation_deadlock`) plus empirical benchmark `CF11` (`experiments/cognitive-flow-lab/` `v5.0.0`), strictly local per `AGENTS.md` Rule 7.
