@@ -9,8 +9,10 @@
 ---
 
 <a id="quick-tour"></a>
-## 1. The 3-Minute Hook: Why Things Persist, Collapse, or Coordinate
+## 1. The 3-Minute Hook: Mapping 道理 / Wisdom — Why Things Persist, Collapse, or Coordinate
 
+> **Position in the World (28 Nov 2026):** *We are mapping **道理 / wisdom**—structural invariants of persistence, blindness, drawdown, capture, and cross-scale composition that were already there like prime numbers, rather than invented here. Formalizing their minimal core in Lean gives different languages, disciplines, traditions, humans, and AI a checkable common ground without a guardian, while keeping the map open and revisable (`道可道，非常道`, `Rule 2`).*
+>
 > **North-Star Question (23 Nov 2026):** *Can we build a compositional mathematics of complex adaptive systems that preserves or evolves meaningful properties and future becomings across scales—from physical components and software agents to organizations, ecosystems, and societies—while allowing systems to learn, change, and coordinate?*
 
 ### The Core Idea in Plain Language

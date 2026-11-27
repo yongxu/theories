@@ -1,11 +1,11 @@
 # The direction
 
-*AI-written live front (reoriented 27 November 2026 on Ren's authorization, [his words](../sources/15-codex-theory-conversations/2026-11-27-true-objectives-and-front-reorientation.md); held loosely). Historical direction logs stand verbatim in [the dated archive](history/direction/2026-11-15_to_2026-11-23.md). Read [AGENTS.md](../AGENTS.md) for the rules.*
+*AI-written live front (world position anchored 28 November 2026 on Ren's authorization, [his words](../sources/15-codex-theory-conversations/2026-11-28-world-position-mapping-daoli-wisdom.md), building on the 27 November reorientation, [his words](../sources/15-codex-theory-conversations/2026-11-27-true-objectives-and-front-reorientation.md); held loosely). Historical direction logs stand verbatim in [the dated archive](history/direction/2026-11-15_to_2026-11-23.md). Read [AGENTS.md](../AGENTS.md) for the rules.*
 
 <a id="where-we-are-heading"></a>
-## Where we are heading — The Four True Objectives
+## Where we are heading — Mapping 道理 / Wisdom (The Four True Objectives)
 
-One unified, machine-checked theory of how complex adaptive systems form, persist, evolve, and coordinate across scales within one relational unfolding—drawn from inside what it maps, without dualism or external controllers, and paired with a clear cross-language public map.
+**Our position in the world: mapping 道理 / wisdom.** What we are studying is not an ideology or school we invented. The structural invariants of how processes sustain or drain one another, where bounded selections go blind, why self-reinforcing races lock, when turning arrives too late, and how open systems compose across scales have always been there—like prime numbers. Human traditions glimpsed them as **道理** (*dàolǐ*: the way that works and the invariant grain of things) and **wisdom**; sciences met them domain by domain. Earlier names (*Theory of Becoming*, *meta-attractor*, *alignment theory*, *meta-ethics*) each describe one face of this single terrain. Our craft is to **map 道理 / wisdom formally and openly**—proving its minimal invariants in Lean 4 so that all languages, paradigms, traditions, humans, and AI share one checkable common ground to reason and coordinate without a guardian, drawn from inside one relational unfolding without dualism or external controllers. Because a map is never the whole territory (`道可道，非常道`, `Rule 2`), we trace what can be checked, keep what reality refutes, and never claim to own or have finished "the Truth".
 
 Following Ren's 27 November correction calling out the *"Three Honest Alignment Claims"* drift, **epistemic honesty (`Rule 2`, `not_entails`, keeping failed tests) is our floor, never our objective.** Our real mission stands in four prioritized objectives:
 
