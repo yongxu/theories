@@ -36,7 +36,7 @@ The work was made with AI, and its readings are AI's unless their home says othe
 | **Tested (kept with failures)** | 33 of 36 thesis-named frozen tests (4 failed, 18 mixed, 4 passed, 7 other; 3 unrun) + neural stress labs | [Tests](TESTS.md) · [Stress lab](experiments/neural-alignment-stress-lab/RESULTS.md) |
 | **Offered & open** | Ethics of 生生 (`not_entails`), `1,183` crosswalk entries, constructive generative laws, human cold read | [Opening](theories/becoming/OPENING.md) · [Open questions](OPEN-QUESTIONS.md) |
 
-**Choose your route:** **Start with the vision (5–15 min):** [Opening](theories/becoming/OPENING.md) · [One page](theories/becoming/ONE-PAGE.md) · [Why this matters](theories/becoming/USES.md#why-this-matters) | **Unified theory (15–25 min):** [Canonical map](theories/becoming/CANONICAL-MAP.md#quick-tour) (16–21 minutes) | **AI alignment & runtime (10–30 min):** [Alignment foundation](theories/becoming/ALIGNMENT-FOUNDATION.md) · [Judge worksheet](theories/becoming/USES-EXAMPLES.md#the-judge-in-a-training-loop) · [Guarded runtime](experiments/guarded-alignment-runtime/README.md) | **Verify proofs & failures (15–60 min):** [1-hour audit guide](theories/becoming/HUMAN-AUDIT-GUIDE.md) · [Tests](TESTS.md) · [Check the proofs](MAP.md#check-the-proofs-yourself) · [Reader's site with search](https://yongxu.github.io/theories/)
+**Choose your route:** **Start with the vision (5–15 min):** [Opening](theories/becoming/OPENING.md) · [One page](theories/becoming/ONE-PAGE.md) · [Why this matters](theories/becoming/USES.md#why-this-matters) | **Unified theory (15–25 min):** [Canonical map](theories/becoming/CANONICAL-MAP.md#quick-tour) (22–28 minutes) | **AI alignment & runtime (10–30 min):** [Alignment foundation](theories/becoming/ALIGNMENT-FOUNDATION.md) · [Judge worksheet](theories/becoming/USES-EXAMPLES.md#the-judge-in-a-training-loop) · [Guarded runtime](experiments/guarded-alignment-runtime/README.md) | **Verify proofs & failures (15–60 min):** [1-hour audit guide](theories/becoming/HUMAN-AUDIT-GUIDE.md) · [Tests](TESTS.md) · [Check the proofs](MAP.md#check-the-proofs-yourself) · [Reader's site with search](https://yongxu.github.io/theories/)
 
 ## Ways in
 
@@ -60,7 +60,7 @@ For the full directory of chapters, records, experiments, and history, see [Wher
 
 ## Ongoing research
 
-The directions under way, each with its summary, its next step and the results it has established, are on [the research page](RESEARCH.md): [The aim: one map, as the direction page tells it](RESEARCH.md#theory-of-becoming) · [Mapping the relational thread in Chinese thought onto the spine](RESEARCH.md#chinese-sources-and-becoming) · [Developing significance, comparison and practical judgment](RESEARCH.md#universal-intelligence-session) · [Investigating The Theory of Evolution](RESEARCH.md#theory-of-evolution) · [Advancing AI alignment](RESEARCH.md#generative-alignment).
+The directions under way, each with its summary, its next step and the results it has established, are on [the research page](RESEARCH.md): [The aim: one map, as the direction page tells it](RESEARCH.md#theory-of-becoming) · [Advancing AI alignment](RESEARCH.md#generative-alignment).
 
 ## Research and repository
 
