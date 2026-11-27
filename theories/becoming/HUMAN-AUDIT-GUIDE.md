@@ -9,7 +9,7 @@
 | Step | Time | What You Verify Directly |
 |---|---:|---|
 | [Step 1](#step-1-10-min--core-0-axiom-receipt--authored-vs-generated-axiom-audit) | ~10 min | Core `0`-axiom receipt (`452` closure / `431` core / `32,247` decls / `22,632` thms / `0` authored axioms) + separate `generated_axiom_dependencies` audit |
-| [Step 2](#step-2-10-min--follow-one-connected-claim-end-to-end-seamlooprecognition_backedge_witness) | ~10 min | One connected claim end-to-end (`SeamLoop.recognition_backedge_witness`): record → Lean proof → tamper suites → periphery isolation (`21/21`, `0` stale) |
+| [Step 2](#step-2-10-min--follow-one-connected-claim-end-to-end-seamlooprecognition_backedge_witness) | ~10 min | One connected claim end-to-end (`SeamLoop.recognition_backedge_witness`): record → Lean proof → tamper suites → periphery isolation (`22/22`, `0` stale) |
 | [Step 3](#step-3-15-min--run-the-guarded-runtime--anti-green-light-trajectory-auditor) | ~15 min | Guarded runtime (`8` checks, `16` examples, `9` stylised proposals), Ville trajectory auditor (`NEVER_CERTIFIED_BY_FINITE_LOGS`), and `74/74` unit tests under `-O` |
 | [Step 4](#step-4-15-min--recover-a-failed-prediction--its-original-scope) | ~15 min | Failed empirical predictions & stress walls kept upfront (`UE31b`, `B4`/`B5` + `b5_controls.py`, and Prospective Real-Learner Study `chosen_m = null` / `online_passed = false`) |
 | [Step 5](#step-5-10-min--inspect-the-two-firewalls--complete-the-reviewer-scorecard) | ~10 min | Normative firewall (`not_entails`), empirical recognition boundary (Rule 2), and independent cold-read scorecard |
@@ -55,18 +55,19 @@ Rather than skimming hundreds of module summaries, trace **one** concrete cross-
 2. **Read the exact Lean proof head & witness:** open [`SeamLoop.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoop.lean#L760-L826) (`sharedFacadePlant` and `recognition_backedge_witness`, lines 760–826). Verify directly:
    - On one shared plant (`initPlant 6`, draining `2`/step, collapsing at `t_dead = 3`), the reserve-reading monitor `stepViolationMonitor 1` (sound for `BoundedLinearReserve 1`) refutes at `t_ref = 1`, switches to `safeStep`, and keeps `1 ≤ sub` for all `t : Nat`.
    - On the exact same plant, every sound `obs`-only monitor (sound for `PlantPremise`) stays undecided (`.u`) through `t = 3`, never switches, and lands at `sub = 0`.
-3. **Run the hypothesis-dropping tamper suites (`6/6` + `5/5` + `13/13` under `-O` with Lean `v4.30.0-rc2`) and check periphery isolation (`21/21`, `0` stale):**
+3. **Run the hypothesis-dropping tamper suites (`6/6` + `5/5` + `13/13` + `14/14` under `-O` with Lean `v4.30.0-rc2`) and check periphery isolation (`22/22`, `0` stale):**
 
 ```bash
 PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m unittest experiments/hard-unknowns/test_seam_loop_tampers.py -v
 PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m unittest tools/research/tests/test_universal_kernel_tampers.py -v
 PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m unittest experiments/hard-unknowns/test_evaluative_independence_tampers.py -v
+PYTHONDONTWRITEBYTECODE=1 python3 -B -O experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/test_scale_irreducibility_tampers.py
 python3 -B experiments/integrated-correction/general-framework/generative-basis/lean/check_periphery.py --check-stale
 ```
 
 **Confirm:**
-- All `6` tests in [`test_seam_loop_tampers.py`](../../experiments/hard-unknowns/test_seam_loop_tampers.py), all `5` tests in [`test_universal_kernel_tampers.py`](../../tools/research/tests/test_universal_kernel_tampers.py), and all `13` tests in [`test_evaluative_independence_tampers.py`](../../experiments/hard-unknowns/test_evaluative_independence_tampers.py) pass — confirming clean `0`-axiom baseline compilation, downward Rule 9 dependency onto `Becoming.Frame`, universal parameter-independence `not_entails`, and rejection of weakened-hypothesis tampers.
-- `check_periphery.py --check-stale` reports `"total": 21, "stale_count": 0` across all `19` Mathlib `v4.30.0-rc2` modules (`1` `L0-universal` `UniversalKernel` + `1` `L1-L3-constructive` `GenerativeViability` + `9` `L2-continuous` + `1` `L3-operator` `QuantumOperatorLayer` + `7` `bridges-domain`) and `2` non-Mathlib `v4.30.0-rc2` modules (`bridges-legacy`) in [`periphery-manifest.json`](../../experiments/integrated-correction/general-framework/generative-basis/lean/periphery-manifest.json).
+- All `6` tests in [`test_seam_loop_tampers.py`](../../experiments/hard-unknowns/test_seam_loop_tampers.py), all `5` tests in [`test_universal_kernel_tampers.py`](../../tools/research/tests/test_universal_kernel_tampers.py), all `13` tests in [`test_evaluative_independence_tampers.py`](../../experiments/hard-unknowns/test_evaluative_independence_tampers.py), and all `14` tampers in [`test_scale_irreducibility_tampers.py`](../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/test_scale_irreducibility_tampers.py) pass — confirming clean `0`-axiom baseline compilation, downward Rule 9 dependency onto `Becoming.Frame`, universal parameter-independence `not_entails`, `ScaleIrreducibility` `L1`–`L3` bounds, and rejection of weakened-hypothesis tampers.
+- `check_periphery.py --check-stale` reports `"total": 22, "stale_count": 0` across all `20` Mathlib `v4.30.0-rc2` modules (`1` `L0-universal` `UniversalKernel` + `2` `L1-L3-constructive` [`GenerativeViability`, `ScaleIrreducibility`] + `9` `L2-continuous` + `1` `L3-operator` `QuantumOperatorLayer` + `7` `bridges-domain`) and `2` non-Mathlib `v4.30.0-rc2` modules (`bridges-legacy`) in [`periphery-manifest.json`](../../experiments/integrated-correction/general-framework/generative-basis/lean/periphery-manifest.json).
 
 ---
 

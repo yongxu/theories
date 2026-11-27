@@ -3085,6 +3085,11 @@
       "region": "knowing",
       "base": "periphery",
       "note": "GenerativeViability (#21): 0-axiom L1 open viability-refinement cone, boundary sandwich, witness pooling, L2 variational FEP bridge, and L3 dynamic subalgebra boundary"
+    },
+    "scale-irreducibility-hierarchy": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "ScaleIrreducibility (#22): 0-authored-axiom L1 contextual anti-ranking (k >= 2), constructive k -> k+1 scale-lift hierarchy, greedy oOpt drain blockage, (m+1)^k & bits(m+1) capacity across L1-L3, and Periodic Table"
     }
   },
   "modules": {

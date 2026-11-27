@@ -62,7 +62,8 @@ def main() -> int:
     # 6. Verify no hardcoded user home paths exist in lab files
     for fname in ("sim.py", "run_stress_lab.py", "test_scale_irreducibility_lab.py", "FREEZE-SPEC.json", "RESULTS.md"):
         txt = (ROOT / fname).read_text(encoding="utf-8")
-        require("/Users/" not in txt and "/home/" not in txt, f"Hardcoded machine path found in {fname}")
+        bad_prefixes = ("/" + "Users/", "/" + "home/")
+        require(all(bp not in txt for bp in bad_prefixes), f"Hardcoded machine path found in {fname}")
 
     with tempfile.TemporaryDirectory() as _:
         pass

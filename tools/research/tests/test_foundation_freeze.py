@@ -178,7 +178,7 @@ def _build_synthetic_repo(root: Path, *, post_surgery_clean: bool = True) -> dic
     )
 
     periph_entries = []
-    for i in range(21):
+    for i in range(22):
         mod = f"PeriphMod{i:02d}"
         src_rel = f"periph_{i:02d}/{mod}.lean"
         rec_rel = f"periph_{i:02d}/{mod.lower()}-verification.json"
@@ -314,8 +314,8 @@ class FoundationFreezeVerifierTest(unittest.TestCase):
         )
         self.assertTrue(report["tier_a_core"]["core_compiles_from_prelude"])
         self.assertEqual(report["tier_a_core"]["remaining_unpinned_market_names"], [])
-        self.assertEqual(report["tier_b_periphery"]["total"], 21)
-        self.assertEqual(report["tier_b_periphery"]["unique_modules"], 21)
+        self.assertEqual(report["tier_b_periphery"]["total"], 22)
+        self.assertEqual(report["tier_b_periphery"]["unique_modules"], 22)
         self.assertEqual(report["tier_b_periphery"]["stale_count"], 0)
         self.assertEqual(report["tier_c"]["missing_paths"], [])
         self.assertEqual(report["open_frontier"]["ranked_open_items_missing"], [])
@@ -455,42 +455,42 @@ class FoundationFreezeVerifierTest(unittest.TestCase):
             manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
             lean_root = manifest_path.parent
 
-            src21 = "periph_21/PeriphMod21.lean"
-            rec21 = "periph_21/periphmod21-verification.json"
-            body21 = "-- PeriphMod21\ntheorem ok_21 : True := trivial\n"
-            _write_text(lean_root / src21, body21)
+            src22 = "periph_22/PeriphMod22.lean"
+            rec22 = "periph_22/periphmod22-verification.json"
+            body22 = "-- PeriphMod22\ntheorem ok_22 : True := trivial\n"
+            _write_text(lean_root / src22, body22)
             _write_json(
-                lean_root / rec21,
+                lean_root / rec22,
                 {
                     "status": "passed",
                     "utc": "20261126T161000.000000Z",
                     "toolchain": "leanprover/lean4:v4.30.0-rc2",
-                    "bridge_module": "PeriphMod21",
-                    "modules": [{"module": "PeriphMod21"}],
-                    "source_paths": {"PeriphMod21": src21},
-                    "source_sha256": {"PeriphMod21": _sha256(body21)},
+                    "bridge_module": "PeriphMod22",
+                    "modules": [{"module": "PeriphMod22"}],
+                    "source_paths": {"PeriphMod22": src22},
+                    "source_sha256": {"PeriphMod22": _sha256(body22)},
                 },
             )
             manifest["modules"].append(
                 {
-                    "module": "PeriphMod21",
+                    "module": "PeriphMod22",
                     "region": "knowing",
                     "layer": "L2-continuous",
                     "package": "BecomingMath",
                     "toolchain": "leanprover/lean4:v4.30.0-rc2",
                     "mathlib": True,
-                    "source": src21,
-                    "receipt": rec21,
-                    "checker": "periph_21/check.py",
-                    "record": "rec-21",
+                    "source": src22,
+                    "receipt": rec22,
+                    "checker": "periph_22/check.py",
+                    "record": "rec-22",
                 }
             )
             _write_json(manifest_path, manifest)
 
             rep = cff.evaluate_freeze(root, strict_post_surgery=False)
             self.assertFalse(rep["base_invariants_ok"])
-            self.assertTrue(any("expected exactly 21" in e for e in rep["base_errors"]))
-            self.assertTrue(any("expected exactly 19" in e for e in rep["base_errors"]))
+            self.assertTrue(any("expected exactly 22" in e for e in rep["base_errors"]))
+            self.assertTrue(any("expected exactly 20" in e for e in rep["base_errors"]))
 
     def test_tamper_tier_c_missing_suite_rejected(self) -> None:
         with tempfile.TemporaryDirectory(prefix="freeze-tier-c-") as tmp:

@@ -1,0 +1,292 @@
+{
+  "schema_version": 2,
+  "id": "scale-irreducibility-hierarchy",
+  "title": {
+    "en": "Scale irreducibility (#1) and recursive scale-lift hierarchy (#2) across L1–L3"
+  },
+  "kind": "theorem",
+  "status": "recorded-checked",
+  "family": "F01",
+  "reviewed_at_utc": "2026-11-27T17:14:55+00:00",
+  "statement": {
+    "en": "ScaleIrreducibility (Tier B #22, 5 files, 102 theorems) unifies general scale irreducibility (#1: k >= 2 anti-ranking, m-capped (m+1)^k interface bounds, withdrawal cascades) with a causal scale-lift hierarchy (#2: k -> k+1 lifts across L1-L3) and Periodic Table."
+  },
+  "laws": [
+    {
+      "en": "For k >= 2, no fixed total preorder reflects CatalyticRateLive viability (catalyticRate_anti_ranking). Causal cross-supply chains realize strict k -> k+1 separation (generated_context_hierarchy_strict), bounded by depth-0 inflow (q <= S_ext) and k*mu <= S_ext.",
+      "declarations": [
+        "Becoming.ScaleIrreducibility.generated_context_hierarchy_strict",
+        "Becoming.ScaleIrreducibility.catalyticRate_anti_ranking",
+        "Becoming.ScaleIrreducibility.catalytic_flow_zero_depth_supply_bound",
+        "Becoming.ScaleIrreducibility.dissipation_depth_ceiling",
+        "Becoming.ScaleIrreducibility.monotone_scalar_collapse",
+        "Becoming.ScaleIrreducibility.scaleLiftHierarchyLaw_holds"
+      ]
+    },
+    {
+      "en": "In m-capped profiles, exact indistinguishability requires at least (m+1)^k code classes, attained constructively via clampWord (crossSupply_exact_summary_sharp_bound). Optimum.Room export leaves oOpt true = 0, blocking separator k statically vs any 1 <= oAlt true allocation (greedy_scale_k_drain_blocks_lift).",
+      "declarations": [
+        "Becoming.ScaleIrreducibility.crossSupply_exact_summary_sharp_bound",
+        "Becoming.ScaleIrreducibility.greedy_scale_k_drain_blocks_lift",
+        "Becoming.ScaleIrreducibility.conservative_mfold_clone_impossible",
+        "Becoming.ScaleIrreducibility.conservative_mfold_route_inhabited"
+      ]
+    },
+    {
+      "en": "Unilateral cross-supply withdrawal drives permanent bilateral zero exhaustion under saturating Nat draw (crossSupply_withdrawal_kills_both, inhabited via crossSupply_withdrawal_witness_inhabited), whereas conserved alternating pooling keeps both systems viable (symmetric_harvest_pooling_rescues).",
+      "declarations": [
+        "Becoming.ScaleIrreducibility.crossSupply_withdrawal_kills_both",
+        "Becoming.ScaleIrreducibility.crossSupply_withdrawal_witness_inhabited",
+        "Becoming.ScaleIrreducibility.symmetric_harvest_pooling_rescues",
+        "Becoming.ScaleIrreducibility.scaleIrreducibility_not_entails"
+      ]
+    },
+    {
+      "en": "In L2, pointwise ApproxSummary matches fiber diameter and recovers L1 at epsilon = 0. Under epsilon < 1/2 approximation on m-capped profiles, code cardinality grows by (m+1)^k and bits jump by bits(m+1); convex hedging hits a <= 1/2 < 1 ceiling while alpha < 1 Dobrushin contraction transfers viability.",
+      "declarations": [
+        "Becoming.ScaleIrreducibility.ContinuousMargin.approxSummary_iff_fiber_diameter",
+        "Becoming.ScaleIrreducibility.ContinuousMargin.approxSummary_zero_recovers_exact",
+        "Becoming.ScaleIrreducibility.ContinuousMargin.catalytic_hierarchy_approx_card_and_bit_bound",
+        "Becoming.ScaleIrreducibility.ContinuousMargin.scale_lift_strict_bit_jump",
+        "Becoming.ScaleIrreducibility.ContinuousMargin.l2_probabilistic_anti_ranking",
+        "Becoming.ScaleIrreducibility.ContinuousMargin.convex_mixture_hedges_half_and_capped",
+        "Becoming.ScaleIrreducibility.ContinuousMargin.scale_k_zero_tv_hides_scale_k1_split",
+        "Becoming.ScaleIrreducibility.ContinuousMargin.scale_lift_dobrushin_viability_transfer"
+      ]
+    },
+    {
+      "en": "In L3, incompatible (Z, X) breaks joint POVMs; Bell states match under local+Z-basis summaries yet break epsilon < 1 X-X summaries and bellPhiPlus reaches CHSH 2*sqrt(2); Type I center scales from Fin ((m+1)^k) to Fin ((m+1)^(k+1)) and local widening restores alarm contrast, unified across 4 regimes.",
+      "declarations": [
+        "Becoming.ScaleIrreducibility.OperatorBoundary.l3_simultaneous_readout_break",
+        "Becoming.ScaleIrreducibility.OperatorBoundary.l3_local_and_basis_summary_fails",
+        "Becoming.ScaleIrreducibility.OperatorBoundary.l3_entangled_scale_lift_strict_separation",
+        "Becoming.ScaleIrreducibility.OperatorBoundary.l3_subalgebra_center_scale_jump",
+        "Becoming.ScaleIrreducibility.OperatorBoundary.l3_commutant_blindness_and_widening",
+        "Becoming.ScaleIrreducibility.OperatorBoundary.l3_commutative_recovers_l2",
+        "Becoming.ScaleIrreducibility.PeriodicTable.scale_irreducibility_periodic_table"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "en": "ScaleIrreducibility (Tier B #22, L1-L3-constructive) verifies under Lean v4.30.0-rc2 + Mathlib ea11ccc via check_scale_irreducibility.py --with-tampers (receipt 20261127T171455.792574Z): Core has 0 authored axioms across 115 decls (8 compiler *.mk.injEq on propext); L2/L3 use standard axioms; 14/14 tampers pass."
+    },
+    {
+      "en": "Pre-registered scale-irreducibility-lab (v1.0.0, freeze 87d9abebe, seeds 6001..6040) supports H3 pooling rescue (1.000 vs 0.000 withdrawal) while keeping DEFEATED walls where k*mu > S_ext (H1, H2: 0.000) and under std=0.95 noise + 1.15/tick stealth drain (H4: 0.000)."
+    }
+  ],
+  "not_required": [
+    {
+      "en": "Scalar injective pairing (pairCode) is not claimed impossible pointwise; obstruction holds only for rank-preserving total preorders at k >= 2 or finite m-capped summary codes."
+    },
+    {
+      "en": "Component pooling does not fail when conserved external inflows suffice and alternate symmetric deficits pool cleanly (symmetric_harvest_pooling_rescues)."
+    },
+    {
+      "en": "Global CHSH violation > 2 is not asserted symmetrically for bellPhiMinus in l3_entangled_scale_lift_strict_separation; the theorem proves 2*sqrt(2) > 2 explicitly on bellPhiPlus."
+    }
+  ],
+  "does_not_show": [
+    {
+      "kind": "scope",
+      "en": "Depth k = 1 coordinate ranking remains tractable; contextual anti-ranking begins at k >= 2, and finite (m+1)^k code bounds require m-capped rate profiles rather than unbounded Nat rates."
+    },
+    {
+      "kind": "scope",
+      "en": "greedy_scale_k_drain_blocks_lift proves static k+1 blockage when oOpt true = 0 vs reserve-keeping oAlt (1 <= oAlt true); it does not assert dynamically that an eligible oAlt exists."
+    },
+    {
+      "kind": "scope",
+      "en": "OperatorBoundary proves Type I sector-count jump Fin ((m+1)^k) -> Fin ((m+1)^(k+1)) and local widening alarm contrast in the first algebra, not an explicit cross-depth lifting functor."
+    },
+    {
+      "kind": "non-implication",
+      "en": "ScaleIrreducibility never derives Unrestricted concern or normativity from dynamics (scaleIrreducibility_not_entails); actual-world matching stays fallible under Rule 2."
+    }
+  ],
+  "standard_boundaries": [
+    "no-ethical-premise-core-axiom-free",
+    "no-evaluation",
+    "discrete-steps",
+    "formal-not-empirical",
+    "names-provisional",
+    "omission-not-refutation"
+  ],
+  "progress": [
+    {
+      "en": "Verified ScaleIrreducibility (102 theorems / 150 declarations, 0 authored Core axioms, 14/14 tampers) unifying #1 irreducibility and #2 scale-lift hierarchy across L1-L3.",
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/README.md#what-this-proves-together-uniting-1-and-2"
+    },
+    {
+      "en": "Ran pre-registered scale-irreducibility-lab (v1.0.0, SHA 87d9abebe, seeds 6001..6040): H3 pooling SUPPORTED (1.000 vs 0.000); H1, H2, and H4 stress wall DEFEATED (0.000).",
+      "source": "experiments/scale-irreducibility-lab/RESULTS.md#failures-and-stress-walls-first"
+    }
+  ],
+  "correspondence": {
+    "en": "Unites impossibility of flat scalar reductions (#1) with a constructive causal recipe (#2) requiring S_ext >= k*mu + q, preserved export margin across lifts, log_2(m+1)-bit interface growth per depth, and local operator widening."
+  },
+  "validation_scope": {
+    "en": "AI-written (27 November 2026); audited by Astra (gpt-6.2-astra/high, 01a21d93-d683-7d40-becf-adfe195a6756); verified under Lean v4.30.0-rc2 (20261127T171455.792574Z, 102 thms / 150 decls, 0 authored Core axioms, 14/14 -O tampers) and scale-irreducibility-lab (v1.0.0, H3 SUPPORTED, H1/H2/H4 DEFEATED). No independent human review yet."
+  },
+  "next_delta": {
+    "en": "Independent human cold read by Ren; study dynamic headroom-feasibility guarantees across H1/H2 inflow ceilings and explicit cross-depth Type I functorial lifts."
+  },
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility.lean",
+  "aliases": [
+    "Becoming.ScaleIrreducibility.generated_context_hierarchy_strict",
+    "Becoming.ScaleIrreducibility.catalyticRate_anti_ranking",
+    "Becoming.ScaleIrreducibility.crossSupply_exact_summary_sharp_bound",
+    "Becoming.ScaleIrreducibility.greedy_scale_k_drain_blocks_lift",
+    "Becoming.ScaleIrreducibility.ContinuousMargin.catalytic_hierarchy_approx_card_and_bit_bound",
+    "Becoming.ScaleIrreducibility.OperatorBoundary.l3_subalgebra_center_scale_jump",
+    "Becoming.ScaleIrreducibility.PeriodicTable.scale_irreducibility_periodic_table"
+  ],
+  "dependencies": [
+    {
+      "id": "generative-viability-core",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Companion L1-L3-constructive centerpiece pairing finite-cone viability refinement (GenerativeViability) with multi-depth scale-lift irreversibility and exponential interface growth (ScaleIrreducibility)."
+      }
+    },
+    {
+      "id": "universal-process-kernel-and-periodic-table",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Shares Tier 0a quotient-blindness framing (Becoming.Frame) and 4-regime Periodic Table architecture across L1, L2, and L3."
+      }
+    },
+    {
+      "id": "quantum-operator-layer-three-layer-architecture",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "ScaleIrreducibility.OperatorBoundary imports QuantumOperatorLayer.{IncompatibleObservables, SubalgebraBoundary, BellBlindness, QuantumCommutativeBridge} for L3 separations and local widening contrast."
+      }
+    },
+    {
+      "id": "observational-fidelity-and-multi-regime-error",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "ScaleIrreducibility.ContinuousMargin imports ObservationalFidelity for tvDist, Dobrushin contraction transfer, and 0-TV splits."
+      }
+    }
+  ],
+  "related": [],
+  "counterexamples": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/test_scale_irreducibility_tampers.py",
+      "detail": {
+        "en": "14 negative semantic tamper witnesses (T1-T14) across L1 Core, L2 ContinuousMargin, L3 OperatorBoundary, and PeriodicTable verifying every strict inequality, nonempty routing condition, hierarchy depth index, and CHSH > 2 threshold rejects when weakened."
+      }
+    },
+    {
+      "path": "experiments/scale-irreducibility-lab/RESULTS.md",
+      "detail": {
+        "en": "Pre-registered held-out empirical stress lab (v1.0.0, seeds 6001..6040) keeping three defeated walls unmodified: H1/H2 (0.000 survival where multi-depth step draw exceeds external inflow S_ext, matching dissipation_depth_ceiling) and H4 (0.000 survival under std=0.95 observation aliasing + 1.15/tick stealth drain)."
+      }
+    }
+  ],
+  "references": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/README.md",
+      "role": "statement",
+      "declarations": [],
+      "sha256": "2bae003d06dc3f4a5fa4d2e8298f37f98d18258495ca102856ca6527b1dc8e15"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility.lean",
+      "role": "proof",
+      "declarations": [],
+      "sha256": "19392f458fc13e4eaf02bcb536512bf0d697cdab9d0419fbe0f3f28bc8047715"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean",
+      "role": "proof",
+      "declarations": [
+        "Becoming.ScaleIrreducibility.generated_context_hierarchy_strict",
+        "Becoming.ScaleIrreducibility.catalyticRate_anti_ranking",
+        "Becoming.ScaleIrreducibility.crossSupply_exact_summary_sharp_bound",
+        "Becoming.ScaleIrreducibility.greedy_scale_k_drain_blocks_lift",
+        "Becoming.ScaleIrreducibility.catalytic_flow_zero_depth_supply_bound",
+        "Becoming.ScaleIrreducibility.dissipation_depth_ceiling",
+        "Becoming.ScaleIrreducibility.crossSupply_withdrawal_kills_both",
+        "Becoming.ScaleIrreducibility.crossSupply_withdrawal_witness_inhabited",
+        "Becoming.ScaleIrreducibility.symmetric_harvest_pooling_rescues",
+        "Becoming.ScaleIrreducibility.monotone_scalar_collapse",
+        "Becoming.ScaleIrreducibility.conservative_mfold_clone_impossible",
+        "Becoming.ScaleIrreducibility.conservative_mfold_route_inhabited",
+        "Becoming.ScaleIrreducibility.scaleLiftHierarchyLaw_holds",
+        "Becoming.ScaleIrreducibility.scaleIrreducibility_not_entails"
+      ],
+      "sha256": "9bd57ca9a74f1a1277877dd2ec9786540062857eff789e5c6f5a480a554fb18b"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/ContinuousMargin.lean",
+      "role": "proof",
+      "declarations": [
+        "Becoming.ScaleIrreducibility.ContinuousMargin.approxSummary_iff_fiber_diameter",
+        "Becoming.ScaleIrreducibility.ContinuousMargin.approxSummary_zero_recovers_exact",
+        "Becoming.ScaleIrreducibility.ContinuousMargin.catalytic_hierarchy_approx_card_and_bit_bound",
+        "Becoming.ScaleIrreducibility.ContinuousMargin.scale_lift_strict_bit_jump",
+        "Becoming.ScaleIrreducibility.ContinuousMargin.l2_probabilistic_anti_ranking",
+        "Becoming.ScaleIrreducibility.ContinuousMargin.convex_mixture_hedges_half_and_capped",
+        "Becoming.ScaleIrreducibility.ContinuousMargin.scale_k_zero_tv_hides_scale_k1_split",
+        "Becoming.ScaleIrreducibility.ContinuousMargin.scale_lift_dobrushin_viability_transfer"
+      ],
+      "sha256": "67d5037c2400f78dfdb302883781f8d6ad2683f206f1eeafb40b91d3b026aa22"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/OperatorBoundary.lean",
+      "role": "proof",
+      "declarations": [
+        "Becoming.ScaleIrreducibility.OperatorBoundary.l3_simultaneous_readout_break",
+        "Becoming.ScaleIrreducibility.OperatorBoundary.l3_local_and_basis_summary_fails",
+        "Becoming.ScaleIrreducibility.OperatorBoundary.l3_entangled_scale_lift_strict_separation",
+        "Becoming.ScaleIrreducibility.OperatorBoundary.l3_subalgebra_center_scale_jump",
+        "Becoming.ScaleIrreducibility.OperatorBoundary.l3_commutant_blindness_and_widening",
+        "Becoming.ScaleIrreducibility.OperatorBoundary.l3_commutative_recovers_l2"
+      ],
+      "sha256": "7372370df21d555f2be52a7ee5bccbaca5ad5669691a4c7410799747d99a0c09"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/PeriodicTable.lean",
+      "role": "proof",
+      "declarations": [
+        "Becoming.ScaleIrreducibility.PeriodicTable.scale_irreducibility_periodic_table"
+      ],
+      "sha256": "aa95d0c453dce34983f7da835340be17b0eb363a8680e96790842f51b19030b1"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/scale-irreducibility-verification.json",
+      "role": "receipt",
+      "declarations": [],
+      "sha256": "29b6698c58eacb570aa0efff815a407c255d01ac90288bb5085a6fd0f93cbc71"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/test_scale_irreducibility_tampers.py",
+      "role": "provenance",
+      "declarations": [],
+      "sha256": "34c7fe863c0a31934c3d6fbc5db4d9154875e41d50dbe4c49bbcbfc6da727667"
+    },
+    {
+      "path": "experiments/scale-irreducibility-lab/RESULTS.md",
+      "role": "counterexample",
+      "declarations": [],
+      "sha256": "1502d6b8d3dfb80ad0da9c51bc9adb856eb4094269acc59374151b059b9c8f52"
+    }
+  ],
+  "proof_bindings": [
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/scale-irreducibility-verification.json",
+      "sha256_pointer": "/source_sha256/ScaleIrreducibility",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    }
+  ],
+  "history": [
+    {
+      "en": "27 November 2026: Landed Tier B #22 ScaleIrreducibility (5 files, 102 theorems / 150 declarations, 0 authored Core axioms, 14/14 negative tampers, Astra P0/P1/P2 audit resolved) unified with pre-registered scale-irreducibility-lab (v1.0.0, seeds 6001..6040, H3 SUPPORTED, H1/H2/H4 DEFEATED). AI-written."
+    }
+  ]
+}

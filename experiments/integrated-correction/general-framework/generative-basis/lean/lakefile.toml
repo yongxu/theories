@@ -114,6 +114,11 @@ name = "GenerativeViability"
 srcDir = "generative-viability"
 roots = ["GenerativeViability"]
 
+[[lean_lib]]
+name = "ScaleIrreducibility"
+srcDir = "scale-irreducibility"
+roots = ["ScaleIrreducibility"]
+
 # --- Domain Bridges (Mathlib) ---
 
 [[lean_lib]]

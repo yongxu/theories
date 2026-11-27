@@ -48288,6 +48288,73 @@
     ]
   },
   {
+    "id": "scale-irreducibility-hierarchy",
+    "name": {
+      "en": "Scale irreducibility, contextual anti-ranking (k >= 2), and constructive recursive scale-lift hierarchy across L1-L3"
+    },
+    "family": "B",
+    "mechanism": {
+      "en": "Unifies causal cross-supply catalytic chains with constructive k -> k+1 capability lifts (generated_context_hierarchy_strict), proving total preorder collapse for k >= 2 (catalyticRate_anti_ranking), sharp m-capped (m+1)^k / k*bits(m+1) capacity jumps (including continuous epsilon < 1/2 reconstruction in L2 and Type I sector center dimension jumps in L3), static Optimum.Room scale-0 drain blockage (greedy_scale_k_drain_blocks_lift), bilateral withdrawal cascades, symmetric pooling rescue, and the 4-regime Periodic Table."
+    },
+    "records": [
+      "scale-irreducibility-hierarchy"
+    ],
+    "declarations": [
+      "Becoming.ScaleIrreducibility.generated_context_hierarchy_strict",
+      "Becoming.ScaleIrreducibility.catalyticRate_anti_ranking",
+      "Becoming.ScaleIrreducibility.crossSupply_exact_summary_sharp_bound",
+      "Becoming.ScaleIrreducibility.greedy_scale_k_drain_blocks_lift",
+      "Becoming.ScaleIrreducibility.crossSupply_withdrawal_kills_both",
+      "Becoming.ScaleIrreducibility.symmetric_harvest_pooling_rescues",
+      "Becoming.ScaleIrreducibility.ContinuousMargin.catalytic_hierarchy_approx_card_and_bit_bound",
+      "Becoming.ScaleIrreducibility.ContinuousMargin.scale_lift_dobrushin_viability_transfer",
+      "Becoming.ScaleIrreducibility.OperatorBoundary.l3_entangled_scale_lift_strict_separation",
+      "Becoming.ScaleIrreducibility.OperatorBoundary.l3_subalgebra_center_scale_jump",
+      "Becoming.ScaleIrreducibility.OperatorBoundary.l3_commutant_blindness_and_widening",
+      "Becoming.ScaleIrreducibility.PeriodicTable.scale_irreducibility_periodic_table",
+      "Becoming.ScaleIrreducibility.scaleIrreducibility_not_entails"
+    ],
+    "forbids": {
+      "en": "Claiming rank-preserving reduction at k >= 2, claiming finite (m+1)^k capacity without m-capping, asserting that oOpt = 0 entails eligible headroom oAlt exists dynamically, treating L3 sector-dimension separation as a cross-depth lifting functor, or deriving Unrestricted from dynamics."
+    },
+    "exits": [],
+    "transitions": [],
+    "tests": [],
+    "open": [
+      {
+        "en": "Pre-registered scale-irreducibility-lab (v1.0.0, seeds 6001..6040) supports H3 symmetric pooling rescue (1.000 vs 0.000 withdrawal) while honestly keeping H1, H2 (tight k*mu > S_ext inflow ceiling), and H4 (heavy aliasing + stealth drain wall) DEFEATED at 0.000.",
+        "source": "experiments/scale-irreducibility-lab/RESULTS.md#failures-and-stress-walls-first"
+      }
+    ],
+    "valence": "none asserted",
+    "beyond": {
+      "en": "Tier B #22 constructive core package unifying general scale irreducibility (#1) and recursive scale-lift hierarchy (#2) across L1 zero-authored-axiom Core, L2 Mathlib ContinuousMargin, L3 OperatorBoundary, and PeriodicTable."
+    },
+    "sources": [
+      "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/README.md#what-this-proves-together-uniting-1-and-2"
+    ],
+    "standing_without_record": null,
+    "premises": [
+      {
+        "law": "Becoming.ScaleIrreducibility.generated_context_hierarchy_strict",
+        "takes": [
+          "card-discrete-steps"
+        ]
+      }
+    ],
+    "base": "any type",
+    "hypotheses": [
+      {
+        "record": "scale-irreducibility-hierarchy",
+        "index": 1
+      },
+      {
+        "record": "scale-irreducibility-hierarchy",
+        "index": 2
+      }
+    ]
+  },
+  {
     "id": "evaluative-independence-universal",
     "name": {
       "en": "Universal evaluative independence, coupled value dynamics, and the six-rung scope poset"

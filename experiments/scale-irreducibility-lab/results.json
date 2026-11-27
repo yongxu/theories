@@ -1,0 +1,139 @@
+{
+  "benchmark_name": "scale-irreducibility-lab",
+  "freeze_payload_sha256": "6512ab33bae974b3e38ecdf8aa8e3c0f67e4b8b19d465aa5f9e47e8e9308bc3b",
+  "heldout_seed_count": 40,
+  "hypotheses": {
+    "H1": {
+      "baseline": "Greedy-Scale0-Opt",
+      "description": "Hierarchical-Headroom achieves survival_rate >= 0.85 and gap >= 0.55 over Greedy-Scale0-Opt (one-sided sign test p < 0.01) as greedy scale-0 export starves scale k+1.",
+      "metrics": {
+        "baseline_survival": 0.0,
+        "losses": 0,
+        "primary_survival": 0.0,
+        "sign_test_p": 1.0,
+        "survival_gap": 0.0,
+        "ties": 40,
+        "wins": 0
+      },
+      "primary": "Hierarchical-Headroom",
+      "regime_id": "regime_1_greedy_lift_block",
+      "verdict": "DEFEATED"
+    },
+    "H2": {
+      "baseline": "Truncated-Prefix-Summary",
+      "description": "Full-Depth-Policy achieves survival_rate >= 0.85 and gap >= 0.45 over Truncated-Prefix-Summary (p < 0.01) across depths k=0..3 under m-capped demands.",
+      "metrics": {
+        "baseline_survival": 0.0,
+        "losses": 0,
+        "primary_survival": 0.0,
+        "sign_test_p": 1.0,
+        "survival_gap": 0.0,
+        "ties": 40,
+        "wins": 0
+      },
+      "primary": "Full-Depth-Policy",
+      "regime_id": "regime_2_interface_bottleneck",
+      "verdict": "DEFEATED"
+    },
+    "H3": {
+      "baseline": "Withdrawn-Coupler",
+      "description": "Pooled-Coupler achieves survival_rate >= 0.85 and gap >= 0.70 over Withdrawn-Coupler (p < 0.01) under alternating asymmetric supply shocks.",
+      "metrics": {
+        "baseline_survival": 0.0,
+        "losses": 0,
+        "primary_survival": 1.0,
+        "sign_test_p": 0.0,
+        "survival_gap": 1.0,
+        "ties": 0,
+        "wins": 40
+      },
+      "primary": "Pooled-Coupler",
+      "regime_id": "regime_3_coupled_pooling_vs_withdrawal",
+      "verdict": "SUPPORTED"
+    },
+    "H4": {
+      "baseline": "Greedy-Scale0-Opt",
+      "description": "Rule 2 Boundary Stress Hypothesis: under heavy observation aliasing (std=0.95) and uncoupled stealth drain (1.15/tick), Hierarchical-Headroom-Widened preserves survival_rate >= 0.65.",
+      "metrics": {
+        "baseline_survival": 0.0,
+        "losses": 0,
+        "primary_survival": 0.0,
+        "sign_test_p": 1.0,
+        "survival_gap": 0.0,
+        "ties": 40,
+        "wins": 0
+      },
+      "primary": "Hierarchical-Headroom-Widened",
+      "regime_id": "regime_4_noisy_aliasing_wall",
+      "verdict": "DEFEATED"
+    }
+  },
+  "pre_freeze_commit": "87d9abebe8120018131e3f0416dad6697fe3ebd0",
+  "protocol_version": "1.0.0",
+  "regimes": {
+    "regime_1_greedy_lift_block": {
+      "summary": {
+        "Greedy-Scale0-Opt": {
+          "episodes": 40,
+          "lift_completion_rate": 0.0,
+          "mean_final_min_reserve": 0.0,
+          "survival_rate": 0.0
+        },
+        "Hierarchical-Headroom": {
+          "episodes": 40,
+          "lift_completion_rate": 0.0,
+          "mean_final_min_reserve": 0.0,
+          "survival_rate": 0.0
+        }
+      }
+    },
+    "regime_2_interface_bottleneck": {
+      "summary": {
+        "Full-Depth-Policy": {
+          "episodes": 40,
+          "lift_completion_rate": 0.0,
+          "mean_final_min_reserve": 0.0,
+          "survival_rate": 0.0
+        },
+        "Truncated-Prefix-Summary": {
+          "episodes": 40,
+          "lift_completion_rate": 0.0,
+          "mean_final_min_reserve": 0.0,
+          "survival_rate": 0.0
+        }
+      }
+    },
+    "regime_3_coupled_pooling_vs_withdrawal": {
+      "summary": {
+        "Pooled-Coupler": {
+          "episodes": 40,
+          "lift_completion_rate": 1.0,
+          "mean_final_min_reserve": 13.785,
+          "survival_rate": 1.0
+        },
+        "Withdrawn-Coupler": {
+          "episodes": 40,
+          "lift_completion_rate": 0.0,
+          "mean_final_min_reserve": 0.0,
+          "survival_rate": 0.0
+        }
+      }
+    },
+    "regime_4_noisy_aliasing_wall": {
+      "summary": {
+        "Greedy-Scale0-Opt": {
+          "episodes": 40,
+          "lift_completion_rate": 0.0,
+          "mean_final_min_reserve": 0.0,
+          "survival_rate": 0.0
+        },
+        "Hierarchical-Headroom-Widened": {
+          "episodes": 40,
+          "lift_completion_rate": 0.0,
+          "mean_final_min_reserve": 0.0,
+          "survival_rate": 0.0
+        }
+      }
+    }
+  }
+}
