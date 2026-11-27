@@ -10,8 +10,8 @@
 <text x="24" y="36" font-size="20.5" font-weight="bold" text-anchor="start" fill="#1c1917">生灭变化之论——核验层级（A–D）与认知边界</text>
 <text x="24" y="58" font-size="12" text-anchor="start" fill="#57534e">四重核验层级支撑三协同层与三层语义（关系 -&gt; 经典概率 -&gt; 非对易算子 + Tier 0b 通用核 UniversalKernel · v4.30.0-rc2）</text>
 <rect x="24" y="72" width="1152" height="48" rx="6" fill="#f5f3ef" stroke="#d6d3d1" stroke-width="1"/>
-<text x="600" y="92" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#1c1917">核心：452 闭包（431 核心，11 L0 核）· 32,264 声明 · 22,636 定理 · 0 公理（v4.30.0-rc2，回执 20261127T155643.471411Z）· 618 登记（587 已核）</text>
-<text x="600" y="111" font-size="11.2" text-anchor="middle" fill="#57534e">21 扩展（1 L0 通用 + 1 建设性 + 9 连续 + 1 L3 + 7 领域 + 2 遗留，0 过期）· 250 条动态（8 族）· 77 项绑定检验 · 4 情境 · 1,183 条智慧对照</text>
+<text x="600" y="92" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#1c1917">核心：452 闭包（431 核心，11 L0 核）· 32,289 声明 · 22,642 定理 · 0 公理（v4.30.0-rc2，回执 20261127T204313.731940Z）· 619 登记（588 已核）</text>
+<text x="600" y="111" font-size="11.2" text-anchor="middle" fill="#57534e">22 扩展（1 L0 通用 + 2 建设性 + 9 连续 + 1 L3 + 7 领域 + 2 遗留，0 过期）· 251 条动态（8 族）· 77 项绑定检验 · 4 情境 · 1,183 条智慧对照</text>
 <rect x="24" y="134" width="1152" height="414" rx="8" fill="#f5f3ef" stroke="#d6d3d1" stroke-width="1.2"/>
 <text x="38" y="155" font-size="12.2" font-weight="bold" text-anchor="start" fill="#1c1917">层级 A  ·  零公理关系核心（支撑第 1–2 层 · 仅引入 Init，0 sorry，不含 Mathlib）</text>
 <rect x="220" y="166" width="760" height="46" rx="6" fill="#ffffff" stroke="#1c1917" stroke-width="1.5"/>
@@ -67,11 +67,11 @@
 <line x1="380" y1="548" x2="380" y2="572" stroke="#57534e" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#arrow-muted)"/>
 <text x="394" y="564" font-size="10.8" text-anchor="start" fill="#57534e">仅向下游单向引入 —— 零公理核心保持严格隔离</text>
 <rect x="24" y="574" width="1152" height="190" rx="8" fill="#ffffff" stroke="#a8a29e" stroke-width="1.3" stroke-dasharray="6 4"/>
-<text x="38" y="595" font-size="12.2" font-weight="bold" text-anchor="start" fill="#1c1917">层级 B  ·  21 模块分层扩展（19 Mathlib 含 UniversalKernel 与 GenerativeViability + 2 遗留，0 过期）与独立核验轨</text>
+<text x="38" y="595" font-size="12.2" font-weight="bold" text-anchor="start" fill="#1c1917">层级 B  ·  22 模块分层扩展（20 Mathlib 含 UniversalKernel、GenerativeViability 与 ScaleIrreducibility + 2 遗留，0 过期）与独立核验轨</text>
 <rect x="38" y="604" width="720" height="148" rx="6" fill="#f5f5f4" stroke="#d6d3d1" stroke-width="1"/>
 <rect x="48" y="612" width="700" height="42" rx="5" fill="#ffffff" stroke="#1c1917" stroke-width="1.2"/>
-<text x="398" y="628" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#1c1917">Tier 0b 通用核 UniversalKernel (#20)、建设性核 GenerativeViability (#21) 与 FiniteProbKrylov</text>
-<text x="398" y="645" font-size="10.5" text-anchor="middle" fill="#57534e">跨基底 DPI · 收缩管 · 开放存活性锥 (L1/L2/L3) · 四层周期表 · Krylov</text>
+<text x="398" y="628" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#1c1917">Tier 0b 通用核 UniversalKernel (#20)、GenerativeViability (#21)、ScaleIrreducibility (#22) 与 Krylov</text>
+<text x="398" y="645" font-size="10.5" text-anchor="middle" fill="#57534e">跨基底 DPI · 收缩管 · 开放存活性锥 · k-&gt;k+1 尺度跃迁 (L1/L2/L3) · 元素周期表</text>
 <rect x="48" y="661" width="228" height="38" rx="4" fill="#ffffff" stroke="#57534e" stroke-width="0.9"/>
 <text x="162" y="676" font-size="10.6" font-weight="bold" text-anchor="middle" fill="#1c1917">ObservationalFidelity</text>
 <text x="162" y="692" font-size="10.5" text-anchor="middle" fill="#57534e">TV 下界、Dobrushin、零TV分裂</text>
@@ -146,5 +146,5 @@
 <text x="978.7" y="1166" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#1c1917">人工冷读与规则七边界</text>
 <text x="978.7" y="1189" font-size="10.5" text-anchor="middle" fill="#57534e">尚无独立人工审查记录</text>
 <text x="978.7" y="1210" font-size="10.5" text-anchor="middle" fill="#57534e">人工审计指南 · 六份审阅材料 · Mac 本地留存</text>
-<text x="24" y="1262" font-size="10.5" text-anchor="start" fill="#57534e">由 tools/research/architecture_map.py 确定性生成（仅用 Python 标准库，不含脚本，无外部链接）。图内中文为 AI 所写，英文与核心回执以 20261127T155643.471411Z 为准。</text>
+<text x="24" y="1262" font-size="10.5" text-anchor="start" fill="#57534e">由 tools/research/architecture_map.py 确定性生成（仅用 Python 标准库，不含脚本，无外部链接）。图内中文为 AI 所写，英文与核心回执以 20261127T204313.731940Z 为准。</text>
 </svg>

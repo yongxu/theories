@@ -5,7 +5,7 @@
   "authorship": "AI-written",
   "created_utc": "2026-11-25",
   "baseline_commit": "772ee41b0",
-  "core_receipt_utc": "20261127T123436.147575Z",
+  "core_receipt_utc": "20261127T204313.731940Z",
   "paths": {
     "charter_markdown": "_process/FOUNDATION-FREEZE-v1.md",
     "core_verification": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",

@@ -311,36 +311,36 @@
       "sha256": "af51bfd56824613d2a3ba8c283704f89953de8f476db2aa9057e6b5568d8bc86"
     },
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T164001.970702Z/verification.json",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T204313.731940Z/verification.json",
       "role": "receipt",
-      "sha256": "817b354ab66456c66001b567a854402380090c1b4d139f904d8fc475e592ec68",
+      "sha256": "0326881092b1f43b2f23855888f7d3676e774c80033e3e59ebadac2e5809bfef",
       "declarations": []
     },
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/quantum-operator-layer-checks/20261127T184432.356468Z/verification.json",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/quantum-operator-layer-checks/20261127T200437.726852Z/verification.json",
       "role": "receipt",
-      "sha256": "35869627e7082fc51293227a1a78271faffda46c95e76be10c99aa61a2891726",
+      "sha256": "5548642c9691df4ae2dba72505254937ea6df56fd51fd7acef63e8351d4b8f4c",
       "declarations": []
     }
   ],
   "proof_bindings": [
     {
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T164001.970702Z/verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T204313.731940Z/verification.json",
       "sha256_pointer": "/source_sha256/Becoming.EvaluativeIndependence",
       "success_pointer": "/status",
       "success_value": "passed"
     },
     {
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeBridge.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T164001.970702Z/verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T204313.731940Z/verification.json",
       "sha256_pointer": "/source_sha256/Becoming.EvaluativeBridge",
       "success_pointer": "/status",
       "success_value": "passed"
     },
     {
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/EvaluativeFirewallBridge.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/quantum-operator-layer-checks/20261127T184432.356468Z/verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/quantum-operator-layer-checks/20261127T200437.726852Z/verification.json",
       "sha256_pointer": "/source_sha256/QuantumOperatorLayer.EvaluativeFirewallBridge",
       "success_pointer": "/status",
       "success_value": "passed"

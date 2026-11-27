@@ -353,13 +353,19 @@
       "role": "receipt",
       "sha256": "8f1d2bed589ebd558ab122d2b21ff3e27c19916c91a47d94b4b0829f76d45192",
       "declarations": []
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T204313.731940Z/verification.json",
+      "role": "receipt",
+      "sha256": "0326881092b1f43b2f23855888f7d3676e774c80033e3e59ebadac2e5809bfef",
+      "declarations": []
     }
   ],
   "proof_bindings": [
     {
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/RelationalRenewal.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/renewal-recovery-checks/20261008T190800.542303Z/verification.json",
-      "sha256_pointer": "/modules/0/source_sha256",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T204313.731940Z/verification.json",
+      "sha256_pointer": "/source_sha256/RelationalRenewal",
       "success_pointer": "/status",
       "success_value": "passed"
     },

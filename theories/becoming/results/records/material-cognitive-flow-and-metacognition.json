@@ -216,7 +216,7 @@
         "GenerativeViability.option_synthesis_certifies_macro_viability_kernel",
         "GenerativeViability.macro_option_synthesis_rescues_perfect_observation_deadlock"
       ],
-      "sha256": "7f16362a79ce30f340b09a9cc89a84d3e0d59ce1ccaf775e4ba77d0cfe328e07"
+      "sha256": "0360173952652d845e7a2c815c260560f45db656cb62b62cc6a68be32acbfae1"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/CognitiveBridges.lean",
@@ -263,23 +263,23 @@
       "sha256": "abb5fd87a9d1cab6aa1ce8ea3a277127f6c18ffea99ed52b983f09087edc0264"
     },
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/generative-viability-checks/20261127T184257.653180Z/verification.json",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/generative-viability-checks/20261127T201949.097802Z/verification.json",
       "role": "receipt",
-      "sha256": "c2cb9d42ac963d81f1f7c35e453e0054765ba5f3f3257f00dabb6cc55eacb9f3",
+      "sha256": "6d1468269f02f5828fc5ef2234a0b9b7f2442c1af47c57fdb94b546e5a569b63",
       "declarations": []
     }
   ],
   "proof_bindings": [
     {
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/CognitiveFlow.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/generative-viability-checks/20261127T184257.653180Z/verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/generative-viability-checks/20261127T201949.097802Z/verification.json",
       "sha256_pointer": "/source_sha256/GenerativeViability.CognitiveFlow",
       "success_pointer": "/status",
       "success_value": "passed"
     },
     {
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/CognitiveBridges.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/generative-viability-checks/20261127T184257.653180Z/verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/generative-viability-checks/20261127T201949.097802Z/verification.json",
       "sha256_pointer": "/source_sha256/GenerativeViability.CognitiveBridges",
       "success_pointer": "/status",
       "success_value": "passed"

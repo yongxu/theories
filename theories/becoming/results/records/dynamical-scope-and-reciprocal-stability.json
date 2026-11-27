@@ -179,7 +179,7 @@
         "Becoming.ScopeDynamics.OpenCompositionBridge.tighterGate_replace_witness",
         "Becoming.ScopeDynamics.OpenCompositionBridge.blindDefector_vs_reciprocal_open"
       ],
-      "sha256": "c6836307de32f3e2890c4eb9d620973901b4964ec50bd4d62d38307382fca881"
+      "sha256": "f1fafe7db631df2a5fd97b4aa4ac584d3e9e104724ca8b8c9af180df41d4fb94"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261123T181227.411285Z/verification.json",
@@ -196,12 +196,18 @@
       "role": "receipt",
       "sha256": "edc4bd28767ae27f9f295e5bb8cf0dcfe3c35e3a1f7ec04781814d68ac5c2883",
       "declarations": []
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T204313.731940Z/verification.json",
+      "role": "receipt",
+      "sha256": "0326881092b1f43b2f23855888f7d3676e774c80033e3e59ebadac2e5809bfef",
+      "declarations": []
     }
   ],
   "proof_bindings": [
     {
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261123T234229.023849Z/verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T204313.731940Z/verification.json",
       "sha256_pointer": "/source_sha256/Becoming.ScopeDynamics",
       "success_pointer": "/status",
       "success_value": "passed"

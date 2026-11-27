@@ -246,7 +246,7 @@
         "Becoming.ScaleIrreducibility.OperatorBoundary.l3_commutant_blindness_and_widening",
         "Becoming.ScaleIrreducibility.OperatorBoundary.l3_commutative_recovers_l2"
       ],
-      "sha256": "7372370df21d555f2be52a7ee5bccbaca5ad5669691a4c7410799747d99a0c09"
+      "sha256": "e50ab814b766845ed22009861918100457655554197e5b811cdd3581f22c2968"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/PeriodicTable.lean",
@@ -254,19 +254,19 @@
       "declarations": [
         "Becoming.ScaleIrreducibility.PeriodicTable.scale_irreducibility_periodic_table"
       ],
-      "sha256": "aa95d0c453dce34983f7da835340be17b0eb363a8680e96790842f51b19030b1"
+      "sha256": "a26f8910ecc6fe731fa9c5be0bdcaf6ac0ca1d9b826fc74ecce11f79ef52a48d"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/scale-irreducibility-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "29b6698c58eacb570aa0efff815a407c255d01ac90288bb5085a6fd0f93cbc71"
+      "sha256": "f7f21d1a180ab9f23febb95f0826f989c92e0da701c080cf30e00cc393a11677"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/test_scale_irreducibility_tampers.py",
       "role": "provenance",
       "declarations": [],
-      "sha256": "34c7fe863c0a31934c3d6fbc5db4d9154875e41d50dbe4c49bbcbfc6da727667"
+      "sha256": "abb8fd5c8963f32e1ab5c349dcf621ee1f80fb33a188abd6be85d24560497bb4"
     },
     {
       "path": "experiments/scale-irreducibility-lab/RESULTS.md",

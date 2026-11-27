@@ -246,16 +246,16 @@
       "sha256": "242f1eb3d18983123806af4ac06e9e54781fe995b4c22a026755389866ae7a79"
     },
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/generative-viability-checks/20261127T184257.653180Z/verification.json",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/generative-viability-checks/20261127T201949.097802Z/verification.json",
       "role": "receipt",
-      "sha256": "c2cb9d42ac963d81f1f7c35e453e0054765ba5f3f3257f00dabb6cc55eacb9f3",
+      "sha256": "6d1468269f02f5828fc5ef2234a0b9b7f2442c1af47c57fdb94b546e5a569b63",
       "declarations": []
     }
   ],
   "proof_bindings": [
     {
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/generative-viability-checks/20261127T184257.653180Z/verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/generative-viability-checks/20261127T201949.097802Z/verification.json",
       "sha256_pointer": "/source_sha256/GenerativeViability",
       "success_pointer": "/status",
       "success_value": "passed"

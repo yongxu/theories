@@ -104,20 +104,26 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261014T100026.593496Z/verification.json",
       "role": "receipt",
       "sha256": "51b9fd45bff2f533ee783f79a81518580a49255bfda8a38a5859129191b3846e"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T204313.731940Z/verification.json",
+      "role": "receipt",
+      "sha256": "0326881092b1f43b2f23855888f7d3676e774c80033e3e59ebadac2e5809bfef",
+      "declarations": []
     }
   ],
   "proof_bindings": [
     {
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/GenerativeCore.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/verification.json",
-      "sha256_pointer": "/modules/0/source_sha256",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T204313.731940Z/verification.json",
+      "sha256_pointer": "/source_sha256/GenerativeCore",
       "success_pointer": "/status",
       "success_value": "passed"
     },
     {
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/GenerativeCore.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/verification.json",
-      "sha256_pointer": "/modules/0/source_sha256",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T204313.731940Z/verification.json",
+      "sha256_pointer": "/source_sha256/GenerativeCore",
       "success_pointer": "/status",
       "success_value": "passed"
     }

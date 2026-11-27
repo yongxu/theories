@@ -1,7 +1,7 @@
 {"name": "Becoming.CausalConeDownstream.buffered_flip_feasible_single", "uses": ["Becoming.CausalConeDownstream.coneOrbit_clockMech_d", "Becoming.CausalConeDownstream.openDOrbit_buffered_eq", "Becoming.CoreHelpers.ite_pos'"]}
 {"name": "Becoming.CausalConeDownstream.buffered_flip_universal_impossibility", "uses": ["Becoming.CausalConeDownstream.coneOrbit_d_eq_openDOrbit", "Becoming.CausalConeDownstream.lt_or_gt_of_sum_gt_double", "Becoming.CausalConeDownstream.mistakes_sum_eq_time", "Becoming.CausalConeDownstream.openDOrbit_buffered_eq", "Becoming.sub_eq_zero_of_le"]}
 {"name": "Becoming.CausalConeDownstream.buffered_latency_iff_le_two_h", "uses": ["Becoming.CausalConeDownstream.delayed_latency_impossible_of_gt_two_h", "Becoming.CausalConeDownstream.delayed_latency_viable_of_le_two_h"]}
-{"name": "Becoming.CausalConeDownstream.causal_cone_metaethical_firewall", "uses": ["Becoming.Clearing.center_not_derived", "Becoming.ScopeDynamics.scopeLaw_admits_rival", "Becoming.ScopeDynamics.scopeLaw_cannot_entail_unrestricted"]}
+{"name": "Becoming.CausalConeDownstream.causal_cone_metaethical_firewall", "uses": ["Becoming.Clearing.center_not_derived", "Becoming.dynamicsLaw_admits_rival", "Becoming.dynamicsLaw_not_entails"]}
 {"name": "Becoming.CausalConeDownstream.clampedExt_cum_from3", "uses": ["Becoming.CausalConeDownstream.clampedExt_zero_from3"]}
 {"name": "Becoming.CausalConeDownstream.clampedExt_zero_from3", "uses": []}
 {"name": "Becoming.CausalConeDownstream.clampedSpare_const", "uses": []}

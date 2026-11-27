@@ -7,7 +7,6 @@
 {"name": "Becoming.EndogenousTurning.OpenCompositionBridge.ReconfigWitness.turningCap_fromNothing", "uses": []}
 {"name": "Becoming.EndogenousTurning.OpenCompositionBridge.ReconfigWitness.turningCap_rises", "uses": []}
 {"name": "Becoming.EndogenousTurning.OpenCompositionBridge.ReconfigWitness.turningCap_short", "uses": ["Becoming.EndogenousTurning.OpenCompositionBridge.ReconfigWitness.turningCap.eq_1"]}
-{"name": "Becoming.EndogenousTurning.OpenCompositionBridge.ReconfigWitness.upgradedModel_B_task", "uses": []}
 {"name": "Becoming.EndogenousTurning.OpenCompositionBridge.clearing_partner_reconfig_viable", "uses": ["Becoming.EndogenousTurning.ServiceTaskModel.score_crosses_iff", "Becoming.OpenComposition.rewrite_step_viable"]}
 {"name": "Becoming.EndogenousTurning.OpenCompositionBridge.clearing_widening_heals_blindness", "uses": ["Becoming.EndogenousTurning.OpenCompositionBridge.pooled_clearing_open_compose_viable", "Becoming.EndogenousTurning.PooledClearing.unpooled_clearer_blind", "Becoming.EndogenousTurning.epistemic_silence_late_bottleneck"]}
 {"name": "Becoming.EndogenousTurning.OpenCompositionBridge.pooled_clearing_open_compose_viable", "uses": ["Becoming.EndogenousTurning.ServiceTaskModel.score_crosses_iff", "Becoming.OpenComposition.compose_close_interchange"]}
@@ -37,10 +36,8 @@
 {"name": "Becoming.EndogenousTurning.ServiceTaskModel.upkeep_lt", "uses": []}
 {"name": "Becoming.EndogenousTurning.TurningWitness.cascade_collapses", "uses": ["Becoming.EndogenousTurning.PartAWitness.wGivingCap_atMost", "Becoming.EndogenousTurning.PartAWitness.wGivingCap_fromNothing", "Becoming.EndogenousTurning.PartAWitness.wGivingCap_short", "Becoming.EndogenousTurning.TurningWitness.cascadeSel.eq_2", "Becoming.EndogenousTurning.TurningWitness.cascade_step_eq", "Becoming.EndogenousTurning.epistemic_silence_cascade", "Becoming.Turns.Copying.readsOnlyActs", "Becoming.Turns.acts_alike_of_cascade"]}
 {"name": "Becoming.EndogenousTurning.TurningWitness.cascade_step_eq", "uses": []}
-{"name": "Becoming.EndogenousTurning.TurningWitness.lateModel_B_task", "uses": []}
 {"name": "Becoming.EndogenousTurning.TurningWitness.late_collapses", "uses": ["Becoming.EndogenousTurning.PartAWitness.wGivingCap_atMost", "Becoming.EndogenousTurning.PartAWitness.wGivingCap_fromNothing", "Becoming.EndogenousTurning.PartAWitness.wGivingCap_short", "Becoming.EndogenousTurning.ServiceTaskModel.score_crosses_iff", "Becoming.EndogenousTurning.TurningWitness.lateRespond.eq_1", "Becoming.EndogenousTurning.TurningWitness.late_step_eq", "Becoming.EndogenousTurning.epistemic_silence_late_bottleneck"]}
 {"name": "Becoming.EndogenousTurning.TurningWitness.late_step_eq", "uses": []}
-{"name": "Becoming.EndogenousTurning.TurningWitness.timelyModel_B_task", "uses": []}
 {"name": "Becoming.EndogenousTurning.TurningWitness.timely_survives", "uses": ["Becoming.EndogenousTurning.PartAWitness.wGivingCap_keeps", "Becoming.EndogenousTurning.PartAWitness.wGivingCap_meets", "Becoming.EndogenousTurning.ofServiceTask_viable"]}
 {"name": "Becoming.EndogenousTurning.actualTake_le", "uses": ["Becoming.CoreHelpers.natMin_le_right"]}
 {"name": "Becoming.EndogenousTurning.cascade_twin_free", "uses": ["Becoming.Learning.twin_selected"]}

@@ -228,7 +228,7 @@
         "Becoming.MasterSpine.WholeBecomingWitness.wWideKids_below",
         "Becoming.MasterSpine.WholeBecomingWitness.wWideKids_at_run"
       ],
-      "sha256": "2bfe0c1980b1970ff6538d40793b06258f18c0490d927c07ade76f6d13c4237a"
+      "sha256": "3769c35089247ca5e823dd82256d411908a143b2e066f5d5e0f443a2c4a615f3"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261124T061916.734612Z/verification.json",
@@ -251,12 +251,18 @@
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/core-surgery-2026-11-25/AUDIT-AND-BLUEPRINT.md",
       "role": "review",
       "sha256": "6acf52150306a197af0efffdc9a3231b2e11a0755fca53169c496927364092e7"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T204313.731940Z/verification.json",
+      "role": "receipt",
+      "sha256": "0326881092b1f43b2f23855888f7d3676e774c80033e3e59ebadac2e5809bfef",
+      "declarations": []
     }
   ],
   "proof_bindings": [
     {
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261125T134442.125070Z/verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T204313.731940Z/verification.json",
       "sha256_pointer": "/source_sha256/Becoming.MasterSpine",
       "success_pointer": "/status",
       "success_value": "passed"

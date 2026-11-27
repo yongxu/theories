@@ -183,7 +183,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenEndedComposition.lean",
       "role": "proof",
-      "sha256": "77ee5c397a92156fa604ac3fc9d6f34befcee84b55bbf4dfe2cf3b21a381079d",
+      "sha256": "e3e727adabb8d7f47a60cee74e99299482c5a925c495f4412183501206a2238e",
       "declarations": [
         "Becoming.OpenEndedComposition.BlindSensorUpgradeWitness.epochChain_certifies_upgrade",
         "Becoming.OpenEndedComposition.BlindSensorUpgradeWitness.no_static_anchoredSelfMod_envelope",
@@ -262,12 +262,18 @@
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/frontier2-open-ended-composition-2026-11-24/NOTE.md",
       "role": "review",
       "sha256": "f7c7ce5ec58799475c8c86a586c1a591606309bf7fd4e07ad3fa4b503a73cd73"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T204313.731940Z/verification.json",
+      "role": "receipt",
+      "sha256": "0326881092b1f43b2f23855888f7d3676e774c80033e3e59ebadac2e5809bfef",
+      "declarations": []
     }
   ],
   "proof_bindings": [
     {
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenEndedComposition.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261125T073030.514409Z/verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T204313.731940Z/verification.json",
       "sha256_pointer": "/source_sha256/Becoming.OpenEndedComposition",
       "success_pointer": "/status",
       "success_value": "passed"

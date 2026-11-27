@@ -264,7 +264,7 @@
         "Becoming.ActiveInquiryLoop.SparseRelayBreachWitness.breach_not_blanketDetermined",
         "Becoming.ActiveInquiryLoop.SparseRelayBreachWitness.breach_crashes_at_four"
       ],
-      "sha256": "cb35d4004a733be07f5b694d68c024617d9bb4b4ea97c228d8fc9140e90bfacb"
+      "sha256": "2466cabe12f86e01e3b1e4219ef95e8d06ed628cc01bc53577a3271974735e8b"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261124T040228.916780Z/verification.json",
@@ -282,12 +282,18 @@
       "role": "receipt",
       "sha256": "9181dc647c396b87d2aaaab0a352f44515cf36c8f11d47d1f96e4fc455a79c93",
       "declarations": []
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T204313.731940Z/verification.json",
+      "role": "receipt",
+      "sha256": "0326881092b1f43b2f23855888f7d3676e774c80033e3e59ebadac2e5809bfef",
+      "declarations": []
     }
   ],
   "proof_bindings": [
     {
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ActiveInquiryLoop.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T155643.471411Z/verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T204313.731940Z/verification.json",
       "sha256_pointer": "/source_sha256/Becoming.ActiveInquiryLoop",
       "success_pointer": "/status",
       "success_value": "passed"

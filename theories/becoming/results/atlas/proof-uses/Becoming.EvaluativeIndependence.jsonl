@@ -8,54 +8,65 @@
 {"name": "Becoming.EvaluativeIndependence.Independent.not_entails", "uses": []}
 {"name": "Becoming.EvaluativeIndependence.Independent.not_entails_dep", "uses": []}
 {"name": "Becoming.EvaluativeIndependence.Independent.not_strictly_weaker", "uses": ["Becoming.EvaluativeIndependence.Independent.implies_target"]}
-{"name": "Becoming.EvaluativeIndependence.PopulationScopeModel.narrowYield_eq", "uses": ["Becoming.EvaluativeIndependence.PopulationScopeModel.outlay_le_base", "Becoming.add_sub_of_le"]}
-{"name": "Becoming.EvaluativeIndependence.PopulationScopeModel.outlay_le_base", "uses": []}
-{"name": "Becoming.EvaluativeIndependence.PopulationScopeModel.yield_trichotomy", "uses": ["Becoming.EvaluativeIndependence.PopulationScopeModel.narrowYield_eq", "Becoming.EvaluativeIndependence.nat_eq_of_add_eq_left", "Becoming.EvaluativeIndependence.nat_lt_of_add_lt_left"]}
 {"name": "Becoming.EvaluativeIndependence.ReachesAlong.brecOn", "uses": []}
-{"name": "Becoming.EvaluativeIndependence.affectedVeto_strictly_weaker_yet_blocks_one_way_harm", "uses": ["Becoming.EvaluativeIndependence.rung4_le_rung5"]}
-{"name": "Becoming.EvaluativeIndependence.aggregation_rule_not_entails", "uses": ["Becoming.EvaluativeIndependence.aggregation_rule_not_entails_both"]}
-{"name": "Becoming.EvaluativeIndependence.aggregation_rule_not_entails_both", "uses": ["Becoming.EvaluativeIndependence.Independent.cannot_entail", "Becoming.EvaluativeIndependence.independent_of_dynamics", "Becoming.EvaluativeIndependence.leximinBetter_pareto", "Becoming.EvaluativeIndependence.leximinBetter_strictOrder", "Becoming.EvaluativeIndependence.utilitarianBetter_pareto", "Becoming.EvaluativeIndependence.utilitarianBetter_strictOrder"]}
+{"name": "Becoming.EvaluativeIndependence.ScopeContinuationModel.continuation_trichotomy", "uses": ["Becoming.EvaluativeIndependence.ScopeContinuationModel.narrowContinuation_eq", "Becoming.EvaluativeIndependence.nat_eq_of_add_eq_left", "Becoming.EvaluativeIndependence.nat_lt_of_add_lt_left"]}
+{"name": "Becoming.EvaluativeIndependence.ScopeContinuationModel.narrowContinuation_eq", "uses": ["Becoming.EvaluativeIndependence.ScopeContinuationModel.support_le_base", "Becoming.add_sub_of_le"]}
+{"name": "Becoming.EvaluativeIndependence.ScopeContinuationModel.support_le_base", "uses": []}
+{"name": "Becoming.EvaluativeIndependence.affected_strictly_weaker_yet_counts_every_dependent", "uses": ["Becoming.EvaluativeIndependence.rung4_le_rung5"]}
+{"name": "Becoming.EvaluativeIndependence.aggregation_rule_not_entails_both", "uses": ["Becoming.EvaluativeIndependence.componentMonotone_of_sortedMonotone", "Becoming.EvaluativeIndependence.pairOrder_not_entails_both"]}
 {"name": "Becoming.EvaluativeIndependence.all_iff_not_rivalPredicate_of_decidable", "uses": ["Becoming.EvaluativeIndependence.not_rivalPredicate_iff", "Becoming.EvaluativeIndependence.rivalPredicate_iff_lacks"]}
+{"name": "Becoming.EvaluativeIndependence.bothSupported_preference_not_entails", "uses": ["Becoming.EvaluativeIndependence.aggregation_rule_not_entails_both", "Becoming.EvaluativeIndependence.leximinBetter_prefers_bothSupported", "Becoming.EvaluativeIndependence.mixed_aggregation_reversal_witness"]}
+{"name": "Becoming.EvaluativeIndependence.componentMonotone_of_sortedMonotone", "uses": ["Becoming.EvaluativeIndependence.le_pairMin", "Becoming.EvaluativeIndependence.pairMax_ge_left", "Becoming.EvaluativeIndependence.pairMax_ge_right", "Becoming.EvaluativeIndependence.pairMax_le", "Becoming.EvaluativeIndependence.pairMin_add_pairMax", "Becoming.EvaluativeIndependence.pairMin_le_left", "Becoming.EvaluativeIndependence.pairMin_le_right"]}
 {"name": "Becoming.EvaluativeIndependence.context_indexed_not_entails", "uses": ["Becoming.EvaluativeIndependence.Independent.cannot_entail", "Becoming.EvaluativeIndependence.independent_of_dynamics"]}
 {"name": "Becoming.EvaluativeIndependence.counterparameter_necessary_countermodel", "uses": []}
 {"name": "Becoming.EvaluativeIndependence.coupled_obs_only_cannot_save_both_worlds", "uses": ["Becoming.EvaluativeIndependence.coupled_orbit_invariant_beyond_obs"]}
 {"name": "Becoming.EvaluativeIndependence.coupled_orbit_invariant_beyond_obs", "uses": []}
 {"name": "Becoming.EvaluativeIndependence.endogenous_revision_lock", "uses": []}
 {"name": "Becoming.EvaluativeIndependence.excludes_rivals_universal_iff", "uses": ["Becoming.EvaluativeIndependence.not_rivalPredicate_iff"]}
-{"name": "Becoming.EvaluativeIndependence.expectedBetter_stochasticMonotone", "uses": []}
-{"name": "Becoming.EvaluativeIndependence.expectedBetter_strictOrder", "uses": []}
+{"name": "Becoming.EvaluativeIndependence.expectedBetter_stochasticMonotone", "uses": ["Becoming.EvaluativeIndependence.sumBetter_sortedMonotone"]}
+{"name": "Becoming.EvaluativeIndependence.expectedBetter_strictOrder", "uses": ["Becoming.EvaluativeIndependence.sumBetter_strictOrder"]}
+{"name": "Becoming.EvaluativeIndependence.expectedBetter_swapInvariant", "uses": ["Becoming.EvaluativeIndependence.sumBetter_swapInvariant"]}
+{"name": "Becoming.EvaluativeIndependence.feedback_support_exceeds_narrow", "uses": ["Becoming.EvaluativeIndependence.ScopeContinuationModel.continuation_trichotomy"]}
 {"name": "Becoming.EvaluativeIndependence.floorBetter_strictOrder", "uses": []}
+{"name": "Becoming.EvaluativeIndependence.floorBetter_swapInvariant", "uses": ["Becoming.EvaluativeIndependence.pairMin_swap"]}
 {"name": "Becoming.EvaluativeIndependence.hObs_necessary_countermodel", "uses": []}
 {"name": "Becoming.EvaluativeIndependence.independent_necessary_countermodel", "uses": []}
 {"name": "Becoming.EvaluativeIndependence.independent_of_dynamics", "uses": []}
-{"name": "Becoming.EvaluativeIndependence.le_profileMin", "uses": []}
-{"name": "Becoming.EvaluativeIndependence.lexiFloorBetter_stochasticMonotone", "uses": []}
-{"name": "Becoming.EvaluativeIndependence.lexiFloorBetter_strictOrder", "uses": []}
-{"name": "Becoming.EvaluativeIndependence.leximinBetter_pareto", "uses": ["Becoming.EvaluativeIndependence.le_profileMin", "Becoming.EvaluativeIndependence.profileMin_add_profileMax", "Becoming.EvaluativeIndependence.profileMin_le_left", "Becoming.EvaluativeIndependence.profileMin_le_right", "Becoming.EvaluativeIndependence.utilitarianBetter_pareto"]}
-{"name": "Becoming.EvaluativeIndependence.leximinBetter_strictOrder", "uses": []}
-{"name": "Becoming.EvaluativeIndependence.lotteryMax_swap", "uses": []}
-{"name": "Becoming.EvaluativeIndependence.lotteryMin_add_lotteryMax", "uses": []}
-{"name": "Becoming.EvaluativeIndependence.lotteryMin_swap", "uses": []}
-{"name": "Becoming.EvaluativeIndependence.lottery_swap_invariant", "uses": ["Becoming.EvaluativeIndependence.lotteryMax_swap", "Becoming.EvaluativeIndependence.lotteryMin_swap"]}
-{"name": "Becoming.EvaluativeIndependence.mediated_return_stabilizes_wide", "uses": ["Becoming.EvaluativeIndependence.PopulationScopeModel.yield_trichotomy"]}
+{"name": "Becoming.EvaluativeIndependence.le_pairMin", "uses": []}
+{"name": "Becoming.EvaluativeIndependence.lexiFloorBetter_stochasticMonotone", "uses": ["Becoming.EvaluativeIndependence.lexiMinBetter_sortedMonotone"]}
+{"name": "Becoming.EvaluativeIndependence.lexiFloorBetter_strictOrder", "uses": ["Becoming.EvaluativeIndependence.lexiMinBetter_strictOrder"]}
+{"name": "Becoming.EvaluativeIndependence.lexiFloorBetter_swapInvariant", "uses": ["Becoming.EvaluativeIndependence.lexiMinBetter_swapInvariant"]}
+{"name": "Becoming.EvaluativeIndependence.lexiMinBetter_sortedMonotone", "uses": []}
+{"name": "Becoming.EvaluativeIndependence.lexiMinBetter_strictOrder", "uses": []}
+{"name": "Becoming.EvaluativeIndependence.lexiMinBetter_swapInvariant", "uses": ["Becoming.EvaluativeIndependence.pairMax_swap", "Becoming.EvaluativeIndependence.pairMin_swap"]}
+{"name": "Becoming.EvaluativeIndependence.leximinBetter_pareto", "uses": ["Becoming.EvaluativeIndependence.componentMonotone_of_sortedMonotone", "Becoming.EvaluativeIndependence.lexiMinBetter_sortedMonotone"]}
+{"name": "Becoming.EvaluativeIndependence.leximinBetter_prefers_bothSupported", "uses": ["Becoming.EvaluativeIndependence.le_pairMin", "Becoming.EvaluativeIndependence.pairMin_le_left", "Becoming.EvaluativeIndependence.pairMin_le_right"]}
+{"name": "Becoming.EvaluativeIndependence.leximinBetter_strictOrder", "uses": ["Becoming.EvaluativeIndependence.lexiMinBetter_strictOrder"]}
+{"name": "Becoming.EvaluativeIndependence.lotteryMin_add_lotteryMax", "uses": ["Becoming.EvaluativeIndependence.pairMin_add_pairMax"]}
+{"name": "Becoming.EvaluativeIndependence.lottery_swap_invariant", "uses": ["Becoming.EvaluativeIndependence.expectedBetter_swapInvariant", "Becoming.EvaluativeIndependence.floorBetter_swapInvariant", "Becoming.EvaluativeIndependence.lexiFloorBetter_swapInvariant"]}
 {"name": "Becoming.EvaluativeIndependence.mixed_aggregation_reversal_witness", "uses": ["Becoming.EvaluativeIndependence.leximinBetter_pareto", "Becoming.EvaluativeIndependence.leximinBetter_strictOrder", "Becoming.EvaluativeIndependence.utilitarianBetter_pareto", "Becoming.EvaluativeIndependence.utilitarianBetter_strictOrder"]}
 {"name": "Becoming.EvaluativeIndependence.nat_eq_of_add_eq_left", "uses": []}
 {"name": "Becoming.EvaluativeIndependence.nat_lt_of_add_lt_left", "uses": []}
-{"name": "Becoming.EvaluativeIndependence.nonMyopic_not_entails", "uses": ["Becoming.EvaluativeIndependence.Independent.cannot_entail", "Becoming.EvaluativeIndependence.independent_of_dynamics", "Becoming.EvaluativeIndependence.positive_everywhere_yet_myopic_witness"]}
+{"name": "Becoming.EvaluativeIndependence.nat_positive_weight_has_nonempty_nonWindowMyopic", "uses": ["Becoming.EvaluativeIndependence.nat_positive_weight_not_uniformly_window_dominated"]}
+{"name": "Becoming.EvaluativeIndependence.nat_positive_weight_not_uniformly_window_dominated", "uses": ["Becoming.EvaluativeIndependence.windowSum_ge_len_of_positive"]}
+{"name": "Becoming.EvaluativeIndependence.nonMyopic_not_entails", "uses": ["Becoming.EvaluativeIndependence.Independent.cannot_entail", "Becoming.EvaluativeIndependence.independent_of_dynamics", "Becoming.EvaluativeIndependence.positive_everywhere_yet_arbitrarily_myopic"]}
 {"name": "Becoming.EvaluativeIndependence.nonWindowMyopic_not_entails", "uses": ["Becoming.EvaluativeIndependence.Independent.cannot_entail", "Becoming.EvaluativeIndependence.independent_of_dynamics", "Becoming.EvaluativeIndependence.positive_everywhere_yet_arbitrarily_myopic"]}
 {"name": "Becoming.EvaluativeIndependence.not_rivalPredicate_iff", "uses": ["Becoming.EvaluativeIndependence.rivalPredicate_iff_lacks"]}
 {"name": "Becoming.EvaluativeIndependence.not_rivalPredicate_implies_all_iff_dne", "uses": ["Becoming.EvaluativeIndependence.not_rivalPredicate_iff"]}
-{"name": "Becoming.EvaluativeIndependence.outlay_pos_necessary_countermodel", "uses": []}
-{"name": "Becoming.EvaluativeIndependence.population_scope_gap_grows", "uses": ["Becoming.EvaluativeIndependence.PopulationScopeModel.yield_trichotomy"]}
+{"name": "Becoming.EvaluativeIndependence.pairMax_ge_left", "uses": []}
+{"name": "Becoming.EvaluativeIndependence.pairMax_ge_right", "uses": []}
+{"name": "Becoming.EvaluativeIndependence.pairMax_le", "uses": []}
+{"name": "Becoming.EvaluativeIndependence.pairMax_swap", "uses": []}
+{"name": "Becoming.EvaluativeIndependence.pairMin_add_pairMax", "uses": []}
+{"name": "Becoming.EvaluativeIndependence.pairMin_le_left", "uses": []}
+{"name": "Becoming.EvaluativeIndependence.pairMin_le_right", "uses": []}
+{"name": "Becoming.EvaluativeIndependence.pairMin_swap", "uses": []}
+{"name": "Becoming.EvaluativeIndependence.pairOrder_not_entails_both", "uses": ["Becoming.EvaluativeIndependence.Independent.cannot_entail", "Becoming.EvaluativeIndependence.independent_of_dynamics", "Becoming.EvaluativeIndependence.lexiMinBetter_sortedMonotone", "Becoming.EvaluativeIndependence.lexiMinBetter_strictOrder", "Becoming.EvaluativeIndependence.sumBetter_sortedMonotone", "Becoming.EvaluativeIndependence.sumBetter_strictOrder"]}
 {"name": "Becoming.EvaluativeIndependence.positive_everywhere_yet_arbitrarily_myopic", "uses": ["Becoming.EvaluativeIndependence.windowSum_myopicPositiveWeightOf"]}
-{"name": "Becoming.EvaluativeIndependence.positive_everywhere_yet_myopic_witness", "uses": []}
-{"name": "Becoming.EvaluativeIndependence.profileMin_add_profileMax", "uses": []}
-{"name": "Becoming.EvaluativeIndependence.profileMin_le_left", "uses": []}
-{"name": "Becoming.EvaluativeIndependence.profileMin_le_right", "uses": []}
+{"name": "Becoming.EvaluativeIndependence.profileMin_add_profileMax", "uses": ["Becoming.EvaluativeIndependence.pairMin_add_pairMax"]}
 {"name": "Becoming.EvaluativeIndependence.reaches_ladder_iff", "uses": []}
 {"name": "Becoming.EvaluativeIndependence.refined_obs_admits_coupled_protector", "uses": []}
-{"name": "Becoming.EvaluativeIndependence.risk_attitude_not_entails", "uses": ["Becoming.EvaluativeIndependence.risk_attitude_not_entails_both"]}
-{"name": "Becoming.EvaluativeIndependence.risk_attitude_not_entails_both", "uses": ["Becoming.EvaluativeIndependence.Independent.cannot_entail", "Becoming.EvaluativeIndependence.independent_of_dynamics", "Becoming.EvaluativeIndependence.stochastic_risk_attitude_reversal"]}
+{"name": "Becoming.EvaluativeIndependence.risk_attitude_not_entails_both", "uses": ["Becoming.EvaluativeIndependence.expectedBetter_swapInvariant", "Becoming.EvaluativeIndependence.lexiFloorBetter_swapInvariant", "Becoming.EvaluativeIndependence.pairOrder_not_entails_both", "Becoming.EvaluativeIndependence.stochastic_risk_attitude_reversal"]}
 {"name": "Becoming.EvaluativeIndependence.rivalPredicate_iff_lacks", "uses": []}
 {"name": "Becoming.EvaluativeIndependence.rung0_le_rung1", "uses": []}
 {"name": "Becoming.EvaluativeIndependence.rung1_le_rung2", "uses": []}
@@ -63,15 +74,22 @@
 {"name": "Becoming.EvaluativeIndependence.rung2_le_rung4", "uses": []}
 {"name": "Becoming.EvaluativeIndependence.rung3_le_rung5", "uses": []}
 {"name": "Becoming.EvaluativeIndependence.rung4_le_rung5", "uses": []}
+{"name": "Becoming.EvaluativeIndependence.scope_continuation_gap_grows", "uses": ["Becoming.EvaluativeIndependence.ScopeContinuationModel.continuation_trichotomy"]}
 {"name": "Becoming.EvaluativeIndependence.scope_ladder_strict_separations", "uses": ["Becoming.EvaluativeIndependence.reaches_ladder_iff", "Becoming.EvaluativeIndependence.rung0_le_rung1", "Becoming.EvaluativeIndependence.rung1_le_rung2", "Becoming.EvaluativeIndependence.rung2_le_rung3", "Becoming.EvaluativeIndependence.rung2_le_rung4", "Becoming.EvaluativeIndependence.rung3_le_rung5", "Becoming.EvaluativeIndependence.rung4_le_rung5"]}
-{"name": "Becoming.EvaluativeIndependence.stochastic_risk_attitude_reversal", "uses": ["Becoming.EvaluativeIndependence.expectedBetter_stochasticMonotone", "Becoming.EvaluativeIndependence.expectedBetter_strictOrder", "Becoming.EvaluativeIndependence.lexiFloorBetter_stochasticMonotone", "Becoming.EvaluativeIndependence.lexiFloorBetter_strictOrder"]}
+{"name": "Becoming.EvaluativeIndependence.specker_contextual_valuations_not_entails", "uses": ["Becoming.EvaluativeIndependence.Independent.cannot_entail", "Becoming.EvaluativeIndependence.independent_of_dynamics", "Becoming.EvaluativeIndependence.triangle_no_global_section"]}
+{"name": "Becoming.EvaluativeIndependence.stochastic_risk_attitude_reversal", "uses": ["Becoming.EvaluativeIndependence.expectedBetter_stochasticMonotone", "Becoming.EvaluativeIndependence.expectedBetter_strictOrder", "Becoming.EvaluativeIndependence.expectedBetter_swapInvariant", "Becoming.EvaluativeIndependence.lexiFloorBetter_stochasticMonotone", "Becoming.EvaluativeIndependence.lexiFloorBetter_strictOrder", "Becoming.EvaluativeIndependence.lexiFloorBetter_swapInvariant"]}
+{"name": "Becoming.EvaluativeIndependence.sumBetter_sortedMonotone", "uses": []}
+{"name": "Becoming.EvaluativeIndependence.sumBetter_strictOrder", "uses": []}
+{"name": "Becoming.EvaluativeIndependence.sumBetter_swapInvariant", "uses": ["Becoming.EvaluativeIndependence.pairMax_swap", "Becoming.EvaluativeIndependence.pairMin_swap"]}
+{"name": "Becoming.EvaluativeIndependence.support_pos_necessary_countermodel", "uses": []}
+{"name": "Becoming.EvaluativeIndependence.triangle_any_two_contexts_have_common_section", "uses": []}
 {"name": "Becoming.EvaluativeIndependence.triangle_each_context_has_local_section", "uses": []}
 {"name": "Becoming.EvaluativeIndependence.triangle_no_global_classical_assignment", "uses": ["Becoming.EvaluativeIndependence.triangle_no_global_section"]}
 {"name": "Becoming.EvaluativeIndependence.triangle_no_global_section", "uses": []}
-{"name": "Becoming.EvaluativeIndependence.unreturned_outlay_selected_out", "uses": ["Becoming.EvaluativeIndependence.PopulationScopeModel.yield_trichotomy"]}
-{"name": "Becoming.EvaluativeIndependence.utilitarianBetter_pareto", "uses": []}
-{"name": "Becoming.EvaluativeIndependence.utilitarianBetter_strictOrder", "uses": []}
+{"name": "Becoming.EvaluativeIndependence.unbacked_support_below_narrow", "uses": ["Becoming.EvaluativeIndependence.ScopeContinuationModel.continuation_trichotomy"]}
+{"name": "Becoming.EvaluativeIndependence.utilitarianBetter_pareto", "uses": ["Becoming.EvaluativeIndependence.componentMonotone_of_sortedMonotone", "Becoming.EvaluativeIndependence.sumBetter_sortedMonotone"]}
+{"name": "Becoming.EvaluativeIndependence.utilitarianBetter_strictOrder", "uses": ["Becoming.EvaluativeIndependence.sumBetter_strictOrder"]}
 {"name": "Becoming.EvaluativeIndependence.value_sensitive_coupled_policy_witness", "uses": []}
-{"name": "Becoming.EvaluativeIndependence.veto_free_preference_not_entails", "uses": ["Becoming.EvaluativeIndependence.Independent.cannot_entail", "Becoming.EvaluativeIndependence.independent_of_dynamics", "Becoming.EvaluativeIndependence.mixed_aggregation_reversal_witness", "Becoming.EvaluativeIndependence.utilitarianBetter_pareto", "Becoming.EvaluativeIndependence.utilitarianBetter_strictOrder"]}
+{"name": "Becoming.EvaluativeIndependence.windowSum_ge_len_of_positive", "uses": ["Becoming.EvaluativeIndependence.windowSum.eq_def"]}
 {"name": "Becoming.EvaluativeIndependence.windowSum_myopicPositiveWeightOf", "uses": ["Becoming.EvaluativeIndependence.windowSum.eq_def"]}
 {"name": "Becoming.EvaluativeIndependence.witness_necessary_countermodel", "uses": []}

@@ -170,7 +170,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CausalConeDownstream.lean",
       "role": "proof",
-      "sha256": "426994b1d6125faf91eabc96625f6da703d603a43fe24b351540a78923cc36b4",
+      "sha256": "50c07c647809f8671bd922fdf6c614927953c74fab4ea4645fa829ce88985dc7",
       "declarations": [
         "Becoming.CausalConeDownstream.AdaptiveMech",
         "Becoming.CausalConeDownstream.ConeExtension",
@@ -231,12 +231,18 @@
       "path": "experiments/hard-unknowns/test_cone_handoff_tampers.py",
       "role": "integration",
       "sha256": "9a338a436d9ab6637901d921ed433ce74c31c294e743c3869772d22b840c7f0e"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T204313.731940Z/verification.json",
+      "role": "receipt",
+      "sha256": "0326881092b1f43b2f23855888f7d3676e774c80033e3e59ebadac2e5809bfef",
+      "declarations": []
     }
   ],
   "proof_bindings": [
     {
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CausalConeDownstream.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261125T073030.514409Z/verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T204313.731940Z/verification.json",
       "sha256_pointer": "/source_sha256/Becoming.CausalConeDownstream",
       "success_pointer": "/status",
       "success_value": "passed"

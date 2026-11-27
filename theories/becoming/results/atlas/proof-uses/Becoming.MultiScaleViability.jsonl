@@ -36,8 +36,10 @@
 {"name": "Becoming.block_of_strict", "uses": ["Becoming.strict_unbounded", "_private.Becoming.MultiScaleViability.0.Becoming.block_below"]}
 {"name": "Becoming.coarsenIndex_eq", "uses": ["Becoming.Strict.le_self", "_private.Becoming.MultiScaleViability.0.Becoming.coarsenAux_eq"]}
 {"name": "Becoming.coarsenIndex_sample", "uses": ["Becoming.coarsenIndex_eq"]}
+{"name": "Becoming.distNat_add_le", "uses": ["Becoming.CoreHelpers.sub_add_le_add_sub_nat"]}
 {"name": "Becoming.distNat_add_one", "uses": ["Becoming.distNat_tri", "Becoming.sub_eq_zero_of_le", "Becoming.succ_sub_self"]}
 {"name": "Becoming.distNat_self", "uses": ["Becoming.sub_eq_zero_of_le"]}
+{"name": "Becoming.distNat_sub_le", "uses": ["Becoming.CoreHelpers.sub_sub_le_add_sub_nat"]}
 {"name": "Becoming.distNat_sub_one", "uses": ["Becoming.distNat_symm", "Becoming.distNat_tri", "Becoming.sub_eq_zero_of_le", "Becoming.succ_sub_self"]}
 {"name": "Becoming.distNat_symm", "uses": []}
 {"name": "Becoming.distNat_tri", "uses": ["Becoming.CoreHelpers.sub_le_add_sub_nat", "Becoming.Naturals.add_regroup"]}

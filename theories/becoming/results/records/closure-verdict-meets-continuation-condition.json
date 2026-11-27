@@ -353,7 +353,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Significance.lean",
       "role": "proof",
-      "sha256": "2637850221b39a30ecec7a8b34b76eadf6285c9b39a509e464ec25285453add0",
+      "sha256": "596c4616498ee99ec3a75c79e788a36c241987065904e31875ee31effcb4db09",
       "declarations": [
         "Becoming.Unrestricted",
         "Becoming.Web.retains_iff_includes",
@@ -584,6 +584,12 @@
       "role": "receipt",
       "sha256": "83e8d573a1ed95f1c75387c85fbde350ae6b0aadd7f9be7b07018e5350f7e05e",
       "declarations": []
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T204313.731940Z/verification.json",
+      "role": "receipt",
+      "sha256": "0326881092b1f43b2f23855888f7d3676e774c80033e3e59ebadac2e5809bfef",
+      "declarations": []
     }
   ],
   "proof_bindings": [
@@ -596,7 +602,7 @@
     },
     {
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Significance.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T123436.147575Z/verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T204313.731940Z/verification.json",
       "sha256_pointer": "/source_sha256/Becoming.Significance",
       "success_pointer": "/status",
       "success_value": "passed"

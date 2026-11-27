@@ -2,7 +2,7 @@
   "canonical_families": [
     {
       "family": "Process & Run Structure",
-      "live_hypotheses_matching": 676
+      "live_hypotheses_matching": 675
     },
     {
       "family": "Decidability & Finiteness",
@@ -22,7 +22,7 @@
     },
     {
       "family": "Order & Quantitative Bounds",
-      "live_hypotheses_matching": 194
+      "live_hypotheses_matching": 196
     },
     {
       "family": "Time & Carrier Commitments",
@@ -66,7 +66,7 @@
     },
     {
       "family": "Periphery (L2 Reals & L3 Operator)",
-      "live_hypotheses_matching": 71
+      "live_hypotheses_matching": 72
     },
     {
       "family": "Pace, Cadence & Deadlines",
@@ -209,15 +209,15 @@
     "total_entries": 1786
   },
   "record_summary": {
-    "distinct_full_skeletons": 1359,
-    "distinct_live_wordings": 1361,
-    "distinct_normalized_clauses": 3106,
-    "live_hypotheses_count": 1441,
-    "live_records": 610,
-    "matched_by_top25_templates": 1340,
+    "distinct_full_skeletons": 1361,
+    "distinct_live_wordings": 1363,
+    "distinct_normalized_clauses": 3111,
+    "live_hypotheses_count": 1443,
+    "live_records": 611,
+    "matched_by_top25_templates": 1342,
     "non_live_records": 8,
-    "total_atomic_clauses": 3622,
-    "total_record_json_files": 618,
+    "total_atomic_clauses": 3627,
+    "total_record_json_files": 619,
     "unmatched_domain_specific_hypotheses": 101
   },
   "schema_version": 1,
@@ -326,13 +326,13 @@
   "top_25_templates": [
     {
       "canonical_prose_template": "Generic polymorphic carriers and supplied parameters (`Type u`, `Rel`, `Family`, `Situation`) with no unstated structural axioms.",
-      "distinct_wordings_matched": 491,
+      "distinct_wordings_matched": 490,
       "family": "Process & Run Structure",
       "id": "T24_supplied_parameters_and_carriers",
       "label": "Arbitrary supplied carrier types & parameters",
       "lean_binder_pattern": "{S A F C : Type*} (R : Rel ...)",
-      "matched_live_hypotheses": 503,
-      "matched_premises_json_entries": 280,
+      "matched_live_hypotheses": 502,
+      "matched_premises_json_entries": 279,
       "primary_assigned_hypotheses": 82,
       "rank": 1,
       "rule1_semantics_guard": "No hidden finiteness, decidability, or symmetry is assumed unless explicitly listed.",
@@ -406,14 +406,14 @@
     },
     {
       "canonical_prose_template": "Order & quantitative threshold premises (positivity, monotonicity, `a ≤ b` / `a < b` slack conditions).",
-      "distinct_wordings_matched": 194,
+      "distinct_wordings_matched": 196,
       "family": "Order & Quantitative Bounds",
       "id": "T25_monotone_numeric_inequalities",
       "label": "Monotonicity, positivity, and threshold inequalities",
       "lean_binder_pattern": "(hPos : 0 < x) (hLe : a ≤ b) (hMono : Monotone f)",
-      "matched_live_hypotheses": 194,
+      "matched_live_hypotheses": 196,
       "matched_premises_json_entries": 818,
-      "primary_assigned_hypotheses": 12,
+      "primary_assigned_hypotheses": 13,
       "rank": 5,
       "rule1_semantics_guard": "Strict (`<`) vs weak (`≤`) inequalities are load-bearing for termination and separation bounds.",
       "sample_records": [
@@ -512,7 +512,7 @@
       "label": "Regime margin, stock cap, and headroom bounds",
       "lean_binder_pattern": "(hFrom0 : FromNothing ...) (hKeeps : Keeps ...) (hMargin : ...)",
       "matched_live_hypotheses": 145,
-      "matched_premises_json_entries": 180,
+      "matched_premises_json_entries": 181,
       "primary_assigned_hypotheses": 50,
       "rank": 10,
       "rule1_semantics_guard": "Distinguish bounded-cap (`hi`) laws from uncapped (`taken_below`) laws.",
@@ -593,7 +593,7 @@
       "lean_binder_pattern": "(Agree : U → U → Prop) (hResp : Respects Agree cert) or (hGo : GoAlikeUnder ...)",
       "matched_live_hypotheses": 105,
       "matched_premises_json_entries": 113,
-      "primary_assigned_hypotheses": 37,
+      "primary_assigned_hypotheses": 38,
       "rank": 14,
       "rule1_semantics_guard": "Preserves equivalence-free `Respects` vs full equivalence relation requirements.",
       "sample_records": [
@@ -632,7 +632,7 @@
       "label": "Open interface composition, handoff, and revocable gates",
       "lean_binder_pattern": "(C₁ C₂ : OpenComponent ...) (hGate : ...)",
       "matched_live_hypotheses": 96,
-      "matched_premises_json_entries": 58,
+      "matched_premises_json_entries": 57,
       "primary_assigned_hypotheses": 22,
       "rank": 16,
       "rule1_semantics_guard": "Aggregate composition theorems require explicit interface/compatibility hypotheses, not component viability alone.",
@@ -726,12 +726,12 @@
     },
     {
       "canonical_prose_template": "Mathlib `ℝ`/`ℂ` periphery: finite distributions (`FinDist`), Markov kernels (`FinKernel`), Gaussian bounds, or Type I CPTP channels (`DensityState`, `KrausChannel`).",
-      "distinct_wordings_matched": 63,
+      "distinct_wordings_matched": 64,
       "family": "Periphery (L2 Reals & L3 Operator)",
       "id": "T22_mathlib_real_prob_operator",
       "label": "Mathlib ℝ, probability, FEP, and Type I operator assumptions",
       "lean_binder_pattern": "[Fintype n] (ρ : DensityState n) (K : FinKernel U V) (Φ : KrausChannel ι m n)",
-      "matched_live_hypotheses": 71,
+      "matched_live_hypotheses": 72,
       "matched_premises_json_entries": 10,
       "primary_assigned_hypotheses": 29,
       "rank": 21,
@@ -752,7 +752,7 @@
       "label": "Relational closure, reachability, and invariants",
       "lean_binder_pattern": "(hClosed : ClosedUnder rel R) or (hInv : Invariant P I)",
       "matched_live_hypotheses": 61,
-      "matched_premises_json_entries": 51,
+      "matched_premises_json_entries": 52,
       "primary_assigned_hypotheses": 22,
       "rank": 22,
       "rule1_semantics_guard": "Distinguishes finite-step `Reach` from eternal `Viability.Kernel`.",

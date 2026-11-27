@@ -150,7 +150,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PremiseRecognition.lean",
       "role": "proof",
-      "sha256": "22b9701b9a1de35c27664a3d7f168e95eb6025f3c2a6a6c418cdf697745cd4f8",
+      "sha256": "8095d0381514f8492d769cd23dc62216a1e6232052c06a9b60e6e63eacd910b3",
       "declarations": [
         "Becoming.PremiseRecognition.MonitorSound",
         "Becoming.PremiseRecognition.PremiseClass",
@@ -207,12 +207,18 @@
       "role": "receipt",
       "sha256": "be13adf45d7f84c79c8bddd7bb5f7d4f1130a149b62f0252917be99d19f27211",
       "declarations": []
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T204313.731940Z/verification.json",
+      "role": "receipt",
+      "sha256": "0326881092b1f43b2f23855888f7d3676e774c80033e3e59ebadac2e5809bfef",
+      "declarations": []
     }
   ],
   "proof_bindings": [
     {
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PremiseRecognition.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261125T134442.125070Z/verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T204313.731940Z/verification.json",
       "sha256_pointer": "/source_sha256/Becoming.PremiseRecognition",
       "success_pointer": "/status",
       "success_value": "passed"

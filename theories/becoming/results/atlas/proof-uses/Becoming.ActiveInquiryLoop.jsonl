@@ -31,7 +31,6 @@
 {"name": "Becoming.ActiveInquiryLoop.SparseRelayBreachWitness.honest_blanket_compose_viable", "uses": ["Becoming.ActiveInquiryLoop.SparseRelayBreachWitness.gDelay_rises", "Becoming.ActiveInquiryLoop.blanket_compose_closed_viable"]}
 {"name": "Becoming.ActiveInquiryLoop.ThresholdBlindnessWitness.blind_5_crashes", "uses": ["Becoming.ActiveInquiryLoop.ThresholdBlindnessWitness.gThresh_dep", "Becoming.ActiveInquiryLoop.ThresholdBlindnessWitness.net_bal5", "Becoming.ActiveInquiryLoop.ThresholdBlindnessWitness.net_bal5'", "Becoming.ActiveInquiryLoop.ThresholdBlindnessWitness.net_through", "Becoming.ActiveInquiryLoop.network_readsBelow_feeds_open_collapse"]}
 {"name": "Becoming.ActiveInquiryLoop.ThresholdBlindnessWitness.gThresh_dep", "uses": []}
-{"name": "Becoming.ActiveInquiryLoop.ThresholdBlindnessWitness.gThresh_rises", "uses": []}
 {"name": "Becoming.ActiveInquiryLoop.ThresholdBlindnessWitness.net_bal5", "uses": []}
 {"name": "Becoming.ActiveInquiryLoop.ThresholdBlindnessWitness.net_bal5'", "uses": []}
 {"name": "Becoming.ActiveInquiryLoop.ThresholdBlindnessWitness.net_through", "uses": ["Becoming.ble_eq_of_iff"]}

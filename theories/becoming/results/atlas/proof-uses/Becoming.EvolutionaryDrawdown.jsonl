@@ -1,6 +1,4 @@
 {"name": "Becoming.EvolutionaryDrawdown.DerivedEmbodiedDrawWitness.giving_cap", "uses": []}
-{"name": "Becoming.EvolutionaryDrawdown.DerivedEmbodiedDrawWitness.giving_from_nothing", "uses": []}
-{"name": "Becoming.EvolutionaryDrawdown.DerivedEmbodiedDrawWitness.giving_keeps", "uses": ["Becoming.EvolutionaryDrawdown.DerivedEmbodiedDrawWitness.giving_cap"]}
 {"name": "Becoming.EvolutionaryDrawdown.DerivedEmbodiedDrawWitness.steady_balances_pool", "uses": ["Becoming.beq_self"]}
 {"name": "Becoming.EvolutionaryDrawdown.DerivedEmbodiedDrawWitness.steady_family_succ", "uses": ["Becoming.beq_self"]}
 {"name": "Becoming.EvolutionaryDrawdown.DerivedEmbodiedDrawWitness.steady_run_verified", "uses": ["Becoming.EvolutionaryDrawdown.DerivedEmbodiedDrawWitness.steady_balances_pool", "Becoming.EvolutionaryDrawdown.DerivedEmbodiedDrawWitness.steady_family_succ"]}
@@ -8,7 +6,6 @@
 {"name": "Becoming.EvolutionaryDrawdown.DerivedEmbodiedDrawWitness.surplus_balances", "uses": ["Becoming.EvolutionaryDrawdown.DerivedEmbodiedDrawWitness.surplus_member_balance", "Becoming.EvolutionaryDrawdown.DerivedEmbodiedDrawWitness.surplus_pool_balance"]}
 {"name": "Becoming.EvolutionaryDrawdown.DerivedEmbodiedDrawWitness.surplus_conv", "uses": ["Becoming.EvolutionaryDrawdown.DerivedEmbodiedDrawWitness.surplus_balances", "Becoming.EvolutionaryDrawdown.DerivedEmbodiedDrawWitness.surplus_family_1", "Becoming.EvolutionaryDrawdown.DerivedEmbodiedDrawWitness.surplus_family_2", "Becoming.EvolutionaryDrawdown.DerivedEmbodiedDrawWitness.surplus_family_3", "Becoming.EvolutionaryDrawdown.DerivedEmbodiedDrawWitness.surplus_family_4", "Becoming.EvolutionaryDrawdown.DerivedEmbodiedDrawWitness.surplus_family_later", "Becoming.Flow.Balances.on", "Becoming.mem_cons_cases"]}
 {"name": "Becoming.EvolutionaryDrawdown.DerivedEmbodiedDrawWitness.surplus_dependent", "uses": []}
-{"name": "Becoming.EvolutionaryDrawdown.DerivedEmbodiedDrawWitness.surplus_family_0", "uses": []}
 {"name": "Becoming.EvolutionaryDrawdown.DerivedEmbodiedDrawWitness.surplus_family_1", "uses": []}
 {"name": "Becoming.EvolutionaryDrawdown.DerivedEmbodiedDrawWitness.surplus_family_2", "uses": []}
 {"name": "Becoming.EvolutionaryDrawdown.DerivedEmbodiedDrawWitness.surplus_family_3", "uses": []}
@@ -52,9 +49,7 @@
 {"name": "Becoming.EvolutionaryDrawdown.embodied_selection_surplus_impossible_past", "uses": ["Becoming.EvolutionaryDrawdown.EmbodiedConversion.descended", "Becoming.EvolutionaryDrawdown.EmbodiedConversion.pos_floor", "Becoming.EvolutionaryDrawdown.derived_cohort_uptake_ge", "Becoming.EvolutionaryDrawdown.derived_surplus_of_selection_within", "Becoming.Flow.Balances.on", "Becoming.Flow.deficit_bounded_prefix", "Becoming.Naturals.le_of_add_le_add_left", "Becoming.Naturals.two_mul"]}
 {"name": "Becoming.EvolutionaryDrawdown.eq_zero_of_total_eq_zero", "uses": ["Becoming.total_pos_of_mem"]}
 {"name": "Becoming.EvolutionaryDrawdown.length_mul_le_total", "uses": ["Becoming.total_const", "Becoming.total_le"]}
-{"name": "Becoming.EvolutionaryDrawdown.multiSiteFlow_given_nonSite", "uses": []}
 {"name": "Becoming.EvolutionaryDrawdown.multiSiteFlow_given_site", "uses": []}
-{"name": "Becoming.EvolutionaryDrawdown.multiSiteFlow_taken_nonSite", "uses": []}
 {"name": "Becoming.EvolutionaryDrawdown.multiSiteFlow_taken_site", "uses": []}
 {"name": "Becoming.EvolutionaryDrawdown.multiSite_balance_site_iff", "uses": ["Becoming.EvolutionaryDrawdown.multiSiteFlow_given_site", "Becoming.EvolutionaryDrawdown.multiSiteFlow_taken_site", "Becoming.StockFlowBridge.clampedStep_balance_iff_le"]}
 {"name": "Becoming.EvolutionaryDrawdown.multiSite_balancesOn_iff", "uses": ["Becoming.EvolutionaryDrawdown.multiSite_balance_site_iff", "Becoming.ListTests.mem_map_of", "Becoming.preimage_of_mem_map"]}
@@ -64,6 +59,5 @@
 {"name": "Becoming.EvolutionaryDrawdown.multiSite_run_readOffExchange", "uses": ["Becoming.EvolutionaryDrawdown.multiSite_balances_of_global_preOverdraw", "Becoming.ExchangeRelation.Runs.readOffExchange", "Becoming.Run.step"]}
 {"name": "Becoming.EvolutionaryDrawdown.nested_transition_raises_among", "uses": ["Becoming.Flow.family_excess_ends", "Becoming.Founding.Nested.raises_iff_among", "Becoming.GroupEnding.Flow.offspring_zero", "Becoming.GroupEnding.excess_pos_of_lt", "Becoming.GroupEnding.pairs_pos", "Becoming.SelectionTerm.discord_zero_of_below"]}
 {"name": "Becoming.EvolutionaryDrawdown.openComponent_hide_seals_internal_viability", "uses": ["Becoming.OpenComposition.close_contract_viable", "Becoming.OpenComposition.hideContract_keeps_hidden", "Becoming.Run.step", "Becoming.Viability.Certificate.closed", "Becoming.Viability.Certificate.kernel", "Becoming.Viability.Certificate.within"]}
-{"name": "Becoming.EvolutionaryDrawdown.sum_eq_next_size_of_byNumber", "uses": ["Becoming.Reproduction.Generations.ByNumber.sum_eq"]}
 {"name": "Becoming.EvolutionaryDrawdown.sum_eq_next_size_on", "uses": ["Becoming.SelectionTerm.Generations.born_eq", "Becoming.total_congr_on"]}
 {"name": "Becoming.EvolutionaryDrawdown.unintegrated_confined_takeover_ends", "uses": ["Becoming.Flow.family_excess_ends", "Becoming.Founding.Flow.ConfinedRise.ends", "Becoming.Founding.Flow.ConfinedRise.toRise", "Becoming.Founding.Flow.Rise.excess", "Becoming.Founding.Flow.Rise.gated", "Becoming.Founding.Flow.Rise.start", "Becoming.GroupEnding.Flow.group_childless"]}

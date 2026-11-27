@@ -17,7 +17,7 @@
 {"name": "Becoming.PerformativeRecognition.honestStep_of_guard", "uses": ["Becoming.CoreHelpers.ite_pos'"]}
 {"name": "Becoming.PerformativeRecognition.initPlant_guard", "uses": ["Becoming.CoreHelpers.natBlt_true_iff"]}
 {"name": "Becoming.PerformativeRecognition.obsPrefix_eq_of_agree", "uses": []}
-{"name": "Becoming.PerformativeRecognition.performative_recognition_metaethical_firewall", "uses": ["Becoming.Clearing.center_not_derived", "Becoming.PerformativeRecognition.cfgWitness10_2_3_met", "Becoming.PerformativeRecognition.effort_ratio_witness_10_2_3", "Becoming.ScopeDynamics.scopeLaw_admits_rival", "Becoming.ScopeDynamics.scopeLaw_cannot_entail_unrestricted"]}
+{"name": "Becoming.PerformativeRecognition.performative_recognition_metaethical_firewall", "uses": ["Becoming.Clearing.center_not_derived", "Becoming.PerformativeRecognition.cfgWitness10_2_3_met", "Becoming.PerformativeRecognition.effort_ratio_witness_10_2_3", "Becoming.dynamicsLaw_admits_rival", "Becoming.dynamicsLaw_not_entails"]}
 {"name": "Becoming.PerformativeRecognition.private_challenge_catches_facade_before_collapse", "uses": ["Becoming.CoreHelpers.ite_pos'", "Becoming.CoreHelpers.le_pred_of_succ_le", "Becoming.ListTests.false_iff_not", "Becoming.PerformativeRecognition.auditCatches_honest", "Becoming.PerformativeRecognition.honestChallengeProc_kernel", "Becoming.PremiseRecognition.boolEq_true_iff"]}
 {"name": "Becoming.PerformativeRecognition.runFacadeSched_reach", "uses": ["Becoming.Reach.of_step", "Becoming.Reach.refl", "Becoming.Reach.trans"]}
 {"name": "Becoming.PerformativeRecognition.runFacadeSched_step", "uses": []}

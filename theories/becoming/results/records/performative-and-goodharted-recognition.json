@@ -139,7 +139,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PerformativeRecognition.lean",
       "role": "proof",
-      "sha256": "92f8e972bd4cb1c59892de0de6b5281759c7bb4057f76550f6e04f8c92955df5",
+      "sha256": "cc377f176947d589cffe6284c961b66242bf51b55439a003103a37e23d49b2a1",
       "declarations": [
         "Becoming.PerformativeRecognition.PlantState",
         "Becoming.PerformativeRecognition.anti_gaming_port_threshold_iff",
@@ -182,12 +182,18 @@
       "role": "receipt",
       "sha256": "9181dc647c396b87d2aaaab0a352f44515cf36c8f11d47d1f96e4fc455a79c93",
       "declarations": []
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T204313.731940Z/verification.json",
+      "role": "receipt",
+      "sha256": "0326881092b1f43b2f23855888f7d3676e774c80033e3e59ebadac2e5809bfef",
+      "declarations": []
     }
   ],
   "proof_bindings": [
     {
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PerformativeRecognition.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T155643.471411Z/verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T204313.731940Z/verification.json",
       "sha256_pointer": "/source_sha256/Becoming.PerformativeRecognition",
       "success_pointer": "/status",
       "success_value": "passed"

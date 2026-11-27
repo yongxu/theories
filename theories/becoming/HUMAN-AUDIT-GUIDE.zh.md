@@ -8,7 +8,7 @@
 
 | 步骤 | 耗时 | 你将直接核验的内容 |
 |---|---:|---|
-| [第一步](#step-1) | 约 10 分钟 | 核心 `0` 公理回执（`452` 闭包／`431` 核心／`32,247` 声明／`22,632` 定理／`0` authored 公理）+ 分账审计 `generated_axiom_dependencies` |
+| [第一步](#step-1) | 约 10 分钟 | 核心 `0` 公理回执（`452` 闭包／`431` 核心／`32,289` 声明／`22,642` 定理／`0` authored 公理）+ 分账审计 `generated_axiom_dependencies` |
 | [第二步](#step-2) | 约 10 分钟 | 端到端追踪一条连通主张（`SeamLoop.recognition_backedge_witness`）：记录 → Lean 证明 → 篡改套件 → 外围隔离（`22/22`，`0` 过期） |
 | [第三步](#step-3) | 约 15 分钟 | 守卫对齐运行时（`8` 项检查、`16` 示例、`9` 份风格化方案）、Ville 轨迹审计器（`NEVER_CERTIFIED_BY_FINITE_LOGS`）与 `-O` 下 `74/74` 项单元测试 |
 | [第四步](#step-4) | 约 15 分钟 | 复查被如实置前的失效预测与压力之壁（`UE31b`、`B4`/`B5` + `b5_controls.py`，以及前瞻真实学习者研究 `chosen_m = null` / `online_passed = false`） |
@@ -41,9 +41,9 @@ assert v['status'] == 'passed' and v.get('core_compiles_from_prelude') and not b
 ```
 
 **确认：**
-- `status= passed`、`toolchain= leanprover/lean4:v4.30.0-rc2`、`retained_run= becoming-checks/20261127T123436.147575Z`、`prelude_only= True`。
-- `closure= 452`、`core= 431`、`decls= 32247`、`thms= 22632`，且 `authored_axioms= 0`。
-- `generated_axiom_entries= 408`（`['propext']`）：自动生成的 Lean `injEq`／结构辅助声明，与 authored 核心声明分开记录，且未被任何 authored 核心声明引用。
+- `status= passed`、`toolchain= leanprover/lean4:v4.30.0-rc2`、`retained_run= becoming-checks/20261127T204313.731940Z`、`prelude_only= True`。
+- `closure= 452`、`core= 431`、`decls= 32289`、`thms= 22642`，且 `authored_axioms= 0`。
+- `generated_axiom_entries= 413`（`['propext']`）：自动生成的 Lean `injEq`／结构辅助声明，与 authored 核心声明分开记录，且未被任何 authored 核心声明引用。
 - *（可选，位于 60 分钟窗口之外）*：若要在本地通过 `make lean-check` 或 `BECOMING_FRESH=1` 从头重编全部 `452` 个闭包模块（`431` 个核心），请参阅单一重编参考 [MAP.md#check-the-proofs-yourself](../../MAP.md#check-the-proofs-yourself)。
 
 ---

@@ -1,13 +1,10 @@
 {"name": "Becoming.ScopeDynamics.MutualFateSystem.shortRewardAdv", "uses": []}
-{"name": "Becoming.ScopeDynamics.MutualFateWitness.linGen_one", "uses": []}
 {"name": "Becoming.ScopeDynamics.MutualFateWitness.linGen_two_plus", "uses": []}
 {"name": "Becoming.ScopeDynamics.MutualFateWitness.lin_acting", "uses": []}
 {"name": "Becoming.ScopeDynamics.MutualFateWitness.lin_balances", "uses": ["Becoming.ScopeDynamics.MutualFateWitness.narrowSub_two_plus"]}
 {"name": "Becoming.ScopeDynamics.MutualFateWitness.lin_dependent", "uses": []}
 {"name": "Becoming.ScopeDynamics.MutualFateWitness.lin_descended", "uses": ["Becoming.ScopeDynamics.MutualFateWitness.linGen_two_plus"]}
-{"name": "Becoming.ScopeDynamics.MutualFateWitness.narrowSub_one", "uses": []}
 {"name": "Becoming.ScopeDynamics.MutualFateWitness.narrowSub_two_plus", "uses": []}
-{"name": "Becoming.ScopeDynamics.MutualFateWitness.narrowSub_zero", "uses": []}
 {"name": "Becoming.ScopeDynamics.MutualFateWitness.wideSub_const", "uses": []}
 {"name": "Becoming.ScopeDynamics.MutualFateWitness.witness_holds", "uses": ["Becoming.ScopeDynamics.MutualFateWitness.narrowSub_two_plus", "Becoming.ScopeDynamics.MutualFateWitness.wideSub_const", "Becoming.ScopeDynamics.mutual_fate_selects_wide_scope", "Becoming.le_dest"]}
 {"name": "Becoming.ScopeDynamics.NarrowCoalition.atMost", "uses": []}
@@ -66,7 +63,6 @@
 {"name": "Becoming.ScopeDynamics.ReciprocalStabilityWitness.witness_holds", "uses": ["Becoming.ScopeDynamics.ReciprocalStabilityWitness.witness_substrate_le_12", "Becoming.ScopeDynamics.reciprocal_coupling_stabilizes_scope"]}
 {"name": "Becoming.ScopeDynamics.ReciprocalStabilityWitness.witness_substrate_le_12", "uses": ["Becoming.ScopeDynamics.ReciprocalStabilityWitness.witness_substrate_succ"]}
 {"name": "Becoming.ScopeDynamics.ReciprocalStabilityWitness.witness_substrate_succ", "uses": []}
-{"name": "Becoming.ScopeDynamics.ReciprocalStabilityWitness.witness_substrate_zero", "uses": []}
 {"name": "Becoming.ScopeDynamics.SubstratePool.fromNothing", "uses": []}
 {"name": "Becoming.ScopeDynamics.SubstratePool.level_add", "uses": ["Becoming.Law.orbit_add"]}
 {"name": "Becoming.ScopeDynamics.UncoordCommonsWitness.trajectory_exact", "uses": ["Becoming.ScopeDynamics.UncoordCommonsWitness.trajectory_step3", "Becoming.le_dest"]}

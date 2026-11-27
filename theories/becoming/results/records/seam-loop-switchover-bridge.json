@@ -94,7 +94,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoopSwitchoverBridge.lean",
       "role": "proof",
-      "sha256": "46d21279a34c1c92050bd333805419c5038d0cbc53aecec724a81a51376fafe4",
+      "sha256": "3bd4c42726cd3adb8ae99a9eb4838f8791c7337b0ef67eca54a4fdc8d36e0616",
       "declarations": [
         "Becoming.SeamLoopSwitchoverBridge.switchoverStep_upgrade_inv",
         "Becoming.SeamLoopSwitchoverBridge.trace_zeroSwitchDraw_iff_epoch",
@@ -116,12 +116,18 @@
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/four-open-frontiers-astra-2026-11-25/LEAN-PROTOTYPES-VERIFICATION.md",
       "role": "review",
       "sha256": "5387b7d5e8a57d98dca82cf65dff194e0ded3fcd97c0b18807eb2401d8dc23f3"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T204313.731940Z/verification.json",
+      "role": "receipt",
+      "sha256": "0326881092b1f43b2f23855888f7d3676e774c80033e3e59ebadac2e5809bfef",
+      "declarations": []
     }
   ],
   "proof_bindings": [
     {
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoopSwitchoverBridge.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T021500.926859Z/verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T204313.731940Z/verification.json",
       "sha256_pointer": "/source_sha256/Becoming.SeamLoopSwitchoverBridge",
       "success_pointer": "/status",
       "success_value": "passed"

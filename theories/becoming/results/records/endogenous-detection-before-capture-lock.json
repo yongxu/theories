@@ -210,6 +210,14 @@
   "reviewed_at_utc": "2026-11-25T17:52:00+00:00",
   "references": [
     {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean",
+      "role": "proof",
+      "declarations": [
+        "Becoming.MasterSpine.wholeArchitecture_oplax_guarded_bridge"
+      ],
+      "sha256": "3769c35089247ca5e823dd82256d411908a143b2e066f5d5e0f443a2c4a615f3"
+    },
+    {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EndogenousDetectionRace.lean",
       "role": "proof",
       "sha256": "d1bfb3734a064d0c11d9ee67a11d010b6c08fd984d80f202d8dcfe4d32fd9b42",
@@ -294,12 +302,11 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EndogenousEmergence.lean",
       "role": "proof",
-      "sha256": "f3a30a61681c609bef30e0a15da8ef423f6d96f729300d6ff89ad661d2cd0b8d",
+      "sha256": "79cf8d9adba1fca2b97149fa058c0a1808c25fe4b22d9c888a96197224428b46",
       "declarations": [
         "Becoming.EndogenousEmergence.emergent_order_firewall",
         "Becoming.EndogenousEmergence.endogenous_emergence_sufficiency",
         "Becoming.EndogenousEmergence.item12_endogenous_emergence_and_oplax_master_bridge",
-        "Becoming.EndogenousEmergence.wholeArchitecture_oplax_guarded_bridge",
         "Becoming.EndogenousEmergence.one_probe_universal_insufficiency",
         "Becoming.EndogenousEmergence.silent_cliff_universal_collapse",
         "Becoming.EndogenousEmergence.thin_strain_band_universal_collapse",
@@ -337,6 +344,12 @@
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/endogenous-discovery-2026-11-25/PAPER-ATTACK.md",
       "role": "review",
       "sha256": "80b84c36a9b61330ca0ba834604d2737822fbbd510391b0236cfd8328e05c56f"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T204313.731940Z/verification.json",
+      "role": "receipt",
+      "sha256": "0326881092b1f43b2f23855888f7d3676e774c80033e3e59ebadac2e5809bfef",
+      "declarations": []
     }
   ],
   "proof_bindings": [
@@ -349,8 +362,15 @@
     },
     {
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EndogenousEmergence.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261125T134442.125070Z/verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T204313.731940Z/verification.json",
       "sha256_pointer": "/source_sha256/Becoming.EndogenousEmergence",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T204313.731940Z/verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.MasterSpine",
       "success_pointer": "/status",
       "success_value": "passed"
     }

@@ -219,8 +219,8 @@
     "repository": "yongxu/theories",
     "title": "The Theory of Becoming",
     "title_zh": "生灭变化之论",
-    "description": "Mapping 道理 / wisdom into a checkable common ground: a Lean-first machine-checked compositional theory of how complex adaptive systems form, persist, evolve, and coordinate across scales within one relational unfolding—uniting AI alignment architecture, a 0-axiom core with an isolated 21-module applied periphery (UniversalKernel, GenerativeViability, classical probability, and QuantumOperatorLayer), and wisdom and the ethics of 生生 held beside dynamics via not_entails.",
-    "description_zh": "把本来就在那里的道理（wisdom）测绘成跨语言、跨范式、人机可共同核验的公共地图：以 Lean 4 形式化证明为核心的耦合适应系统组合理论，涵盖 AI 对齐架构设计、零公理关系核心与横跨“关系→经典概率→有限维非对易算子代数”的 21 个隔离外围模块（含 UniversalKernel、GenerativeViability 与 QuantumOperatorLayer），以及经 not_entails 防火墙与动力学并立的智慧与生生伦理。",
+    "description": "Mapping 道理 / wisdom into a checkable common ground: a Lean-first machine-checked compositional theory of how complex adaptive systems form, persist, evolve, and coordinate across scales within one relational unfolding—uniting AI alignment architecture, a 0-axiom core with an isolated 22-module applied periphery (UniversalKernel, GenerativeViability, ScaleIrreducibility, classical probability, and QuantumOperatorLayer), and wisdom and the ethics of 生生 held beside dynamics via not_entails.",
+    "description_zh": "把本来就在那里的道理（wisdom）测绘成跨语言、跨范式、人机可共同核验的公共地图：以 Lean 4 形式化证明为核心的耦合适应系统组合理论，涵盖 AI 对齐架构设计、零公理关系核心与横跨“关系→经典概率→有限维非对易算子代数”的 22 个隔离外围模块（含 UniversalKernel、GenerativeViability、ScaleIrreducibility 与 QuantumOperatorLayer），以及经 not_entails 防火墙与动力学并立的智慧与生生伦理。",
     "pages": [
       "README.zh.md",
       "MAP.md",

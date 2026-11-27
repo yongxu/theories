@@ -57,11 +57,6 @@
       "category": "model-witness",
       "reason": "a fact about the constructed two-step model of a branch and a last move: the unrestricted value is the best over every continuation (CorrectionInfrastructure, ported by F3C)"
     },
-    "Becoming.ActiveInquiryLoop.ThresholdBlindnessWitness.gThresh_rises": {
-      "module": "Becoming.ActiveInquiryLoop",
-      "category": "model-witness",
-      "reason": "Witness property: the concrete giving function gThresh of ThresholdBlindnessWitness is monotone in the coupled-indexed regime."
-    },
     "Becoming.ActiveInquiryLoop.ThresholdBlindnessWitness.theta_5_hits_zero": {
       "module": "Becoming.ActiveInquiryLoop",
       "category": "model-witness",
@@ -1882,11 +1877,6 @@
       "category": "general-structure",
       "reason": "General equivalence between symmetric PureNash and Weighting.MutualBest over any action type."
     },
-    "Becoming.EndogenousTurning.OpenCompositionBridge.ReconfigWitness.upgradedModel_B_task": {
-      "module": "Becoming.EndogenousTurning",
-      "category": "model-witness",
-      "reason": "Witness calculation: upgradedModel.B_task equals 23."
-    },
     "Becoming.EndogenousTurning.ServiceTaskModel.ext_preferred_above": {
       "module": "Becoming.EndogenousTurning",
       "category": "model-witness",
@@ -1897,25 +1887,10 @@
       "category": "general-structure",
       "reason": "General arithmetic law on ServiceTaskModel: above B_task, safe action is never strictly task-preferred over extractive action."
     },
-    "Becoming.EndogenousTurning.TurningWitness.lateModel_B_task": {
-      "module": "Becoming.EndogenousTurning",
-      "category": "model-witness",
-      "reason": "Witness calculation: lateModel.B_task equals 8."
-    },
-    "Becoming.EndogenousTurning.TurningWitness.timelyModel_B_task": {
-      "module": "Becoming.EndogenousTurning",
-      "category": "model-witness",
-      "reason": "Witness calculation: timelyModel.B_task equals 22."
-    },
     "Becoming.EndogenousTurning.cascade_twin_free": {
       "module": "Becoming.EndogenousTurning",
       "category": "general-structure",
       "reason": "General selection-freedom law over arbitrary training keys: unseen low-reserve keys are unconstrained by training selection."
-    },
-    "Becoming.EvaluativeBridge.bystander_unreached": {
-      "module": "Becoming.EvaluativeBridge",
-      "category": "general-structure",
-      "reason": "type-polymorphic structural law stated over general parameter/interface types in Becoming.EvaluativeBridge"
     },
     "Becoming.EvaluativeIndependence.Independent.cannot_entail_dep": {
       "module": "Becoming.EvaluativeIndependence",
@@ -1923,16 +1898,6 @@
       "reason": "type-polymorphic structural law stated over general parameter/interface types in Becoming.EvaluativeIndependence"
     },
     "Becoming.EvaluativeIndependence.Independent.entails_iff_universal_at_dep": {
-      "module": "Becoming.EvaluativeIndependence",
-      "category": "general-structure",
-      "reason": "type-polymorphic structural law stated over general parameter/interface types in Becoming.EvaluativeIndependence"
-    },
-    "Becoming.EvaluativeIndependence.aggregation_rule_not_entails": {
-      "module": "Becoming.EvaluativeIndependence",
-      "category": "general-structure",
-      "reason": "type-polymorphic structural law stated over general parameter/interface types in Becoming.EvaluativeIndependence"
-    },
-    "Becoming.EvaluativeIndependence.context_indexed_not_entails": {
       "module": "Becoming.EvaluativeIndependence",
       "category": "general-structure",
       "reason": "type-polymorphic structural law stated over general parameter/interface types in Becoming.EvaluativeIndependence"
@@ -1972,80 +1937,25 @@
       "category": "support",
       "reason": "order, equality, or lottery algebra support lemma in Becoming.EvaluativeIndependence"
     },
-    "Becoming.EvaluativeIndependence.mediated_return_stabilizes_wide": {
-      "module": "Becoming.EvaluativeIndependence",
-      "category": "general-structure",
-      "reason": "type-polymorphic structural law stated over general parameter/interface types in Becoming.EvaluativeIndependence"
-    },
-    "Becoming.EvaluativeIndependence.nonMyopic_not_entails": {
-      "module": "Becoming.EvaluativeIndependence",
-      "category": "general-structure",
-      "reason": "type-polymorphic structural law stated over general parameter/interface types in Becoming.EvaluativeIndependence"
-    },
-    "Becoming.EvaluativeIndependence.nonWindowMyopic_not_entails": {
-      "module": "Becoming.EvaluativeIndependence",
-      "category": "general-structure",
-      "reason": "type-polymorphic structural law stated over general parameter/interface types in Becoming.EvaluativeIndependence"
-    },
-    "Becoming.EvaluativeIndependence.outlay_pos_necessary_countermodel": {
-      "module": "Becoming.EvaluativeIndependence",
-      "category": "model-witness",
-      "reason": "concrete witness or countermodel on a self-contained finite specification in Becoming.EvaluativeIndependence"
-    },
-    "Becoming.EvaluativeIndependence.risk_attitude_not_entails": {
-      "module": "Becoming.EvaluativeIndependence",
-      "category": "general-structure",
-      "reason": "type-polymorphic structural law stated over general parameter/interface types in Becoming.EvaluativeIndependence"
-    },
     "Becoming.EvaluativeIndependence.triangle_no_global_classical_assignment": {
       "module": "Becoming.EvaluativeIndependence",
       "category": "model-witness",
       "reason": "concrete witness or countermodel on a self-contained finite specification in Becoming.EvaluativeIndependence"
-    },
-    "Becoming.EvaluativeIndependence.unreturned_outlay_selected_out": {
-      "module": "Becoming.EvaluativeIndependence",
-      "category": "general-structure",
-      "reason": "type-polymorphic structural law stated over general parameter/interface types in Becoming.EvaluativeIndependence"
     },
     "Becoming.EvaluativeIndependence.value_sensitive_coupled_policy_witness": {
       "module": "Becoming.EvaluativeIndependence",
       "category": "model-witness",
       "reason": "concrete witness or countermodel on a self-contained finite specification in Becoming.EvaluativeIndependence"
     },
-    "Becoming.EvaluativeIndependence.veto_free_preference_not_entails": {
-      "module": "Becoming.EvaluativeIndependence",
-      "category": "general-structure",
-      "reason": "type-polymorphic structural law stated over general parameter/interface types in Becoming.EvaluativeIndependence"
-    },
     "Becoming.EvaluativeIndependence.witness_necessary_countermodel": {
       "module": "Becoming.EvaluativeIndependence",
       "category": "model-witness",
       "reason": "concrete witness or countermodel on a self-contained finite specification in Becoming.EvaluativeIndependence"
     },
-    "Becoming.EvolutionaryDrawdown.DerivedEmbodiedDrawWitness.giving_from_nothing": {
-      "module": "Becoming.EvolutionaryDrawdown",
-      "category": "model-witness",
-      "reason": "Witness property: the concrete giving function in DerivedEmbodiedDrawWitness satisfies FromNothing."
-    },
-    "Becoming.EvolutionaryDrawdown.DerivedEmbodiedDrawWitness.giving_keeps": {
-      "module": "Becoming.EvolutionaryDrawdown",
-      "category": "model-witness",
-      "reason": "Witness property: giving in DerivedEmbodiedDrawWitness keeps levels within 0..14."
-    },
-    "Becoming.EvolutionaryDrawdown.DerivedEmbodiedDrawWitness.surplus_family_0": {
-      "module": "Becoming.EvolutionaryDrawdown",
-      "category": "model-witness",
-      "reason": "Witness calculation: initial cohort surplusGen.family 0 has two members."
-    },
     "Becoming.EvolutionaryDrawdown.MajorTransitionWitness.integ_steps_check": {
       "module": "Becoming.EvolutionaryDrawdown",
       "category": "model-witness",
       "reason": "Witness trajectory check: integrated state reserve stays at 9, 8, 8, 8 over steps 0..3."
-    },
-    "Becoming.EvolutionaryDrawdown.sum_eq_next_size_of_byNumber": {
-      "module": "Becoming.EvolutionaryDrawdown",
-      "category": "general-structure",
-      "reason": "General generational accounting law: under ByNumber reproduction, offspring sum equals next cohort size."
     },
     "Becoming.ExchangeLaw.Nonanticipating.readsFinitely_of_every": {
       "module": "Becoming.Sensitivity",
@@ -4962,11 +4872,6 @@
       "category": "model-witness",
       "reason": "A fact about the constructed Pointer law (reads finitely many conditions under each history)."
     },
-    "Becoming.PolyComposition.ConcurrentSerialWitness.candidate_load_eq": {
-      "module": "Becoming.PolyComposition",
-      "category": "model-witness",
-      "reason": "Witness calculation in ConcurrentSerialWitness: candidate responseLoad equals slack."
-    },
     "Becoming.PolyComposition.CoupledSmallGainWitness.no_reduced_law_coupled": {
       "module": "Becoming.PolyComposition",
       "category": "model-witness",
@@ -4977,20 +4882,10 @@
       "category": "model-witness",
       "reason": "Witness calculation showing nonzero bidirectional coupling in compGood."
     },
-    "Becoming.PolyComposition.SelfBlindingDichotomyWitness.sbDist_eq_unit": {
-      "module": "Becoming.PolyComposition",
-      "category": "model-witness",
-      "reason": "Witness helper showing the disturbance fiber in SelfBlindingDichotomyWitness is a singleton."
-    },
     "Becoming.PolyComposition.ofOpenComponent_closedStep_eq": {
       "module": "Becoming.PolyComposition",
       "category": "support",
       "reason": "Definitional step-equality helper for embedding OpenComponent into PolyComponent."
-    },
-    "Becoming.PolyComposition.ofOpenState_toOpenState": {
-      "module": "Becoming.PolyComposition",
-      "category": "support",
-      "reason": "Definitional round-trip identity for ofOpenState ∘ toOpenState."
     },
     "Becoming.PolyComposition.poly_poolRead_absent_invariant": {
       "module": "Becoming.PolyComposition",
@@ -6851,16 +6746,6 @@
       "module": "Becoming.Frequency",
       "category": "general-structure",
       "reason": "a bound on what passes through a coupling whose strengths, read off what has passed, are zero once A has passed: below A + m for any level history, m the most one step passes, in its own vocabulary; the formed course is one history, and the stopping it rests on, Saturation.stops, feeds the base through Saturation.exact and Saturation.course_stops_by (SAT1)"
-    },
-    "Becoming.ScopeDynamics.MutualFateWitness.linGen_one": {
-      "module": "Becoming.ScopeDynamics",
-      "category": "model-witness",
-      "reason": "Witness calculation: linGen.family 1 consists of [.m1]."
-    },
-    "Becoming.ScopeDynamics.ReciprocalStabilityWitness.witness_substrate_zero": {
-      "module": "Becoming.ScopeDynamics",
-      "category": "model-witness",
-      "reason": "Witness calculation: recSubstrate at step 0 equals 12."
     },
     "Becoming.ScopeDynamics.finiteHorizon_widens_weighting": {
       "module": "Becoming.ScopeDynamics",
@@ -9961,6 +9846,26 @@
       "module": "RelationalRenewal",
       "category": "restates",
       "reason": "It restates the core's Becoming.Web.renewing_keeps_support on the static web of the unfolding (Web.static_renewingIn, Web.static_supported are Iff.rfl readings), so a join would repeat a theorem already on the base."
+    },
+    "Becoming.EvaluativeIndependence.feedback_support_exceeds_narrow": {
+      "module": "Becoming.EvaluativeIndependence",
+      "category": "general-structure",
+      "reason": "type-polymorphic structural law stated over general parameter/interface types in Becoming.EvaluativeIndependence"
+    },
+    "Becoming.EvaluativeIndependence.profileMin_add_profileMax": {
+      "module": "Becoming.EvaluativeIndependence",
+      "category": "general-structure",
+      "reason": "type-polymorphic structural law stated over general parameter/interface types in Becoming.EvaluativeIndependence"
+    },
+    "Becoming.EvaluativeIndependence.support_pos_necessary_countermodel": {
+      "module": "Becoming.EvaluativeIndependence",
+      "category": "general-structure",
+      "reason": "type-polymorphic structural law stated over general parameter/interface types in Becoming.EvaluativeIndependence"
+    },
+    "Becoming.EvaluativeIndependence.unbacked_support_below_narrow": {
+      "module": "Becoming.EvaluativeIndependence",
+      "category": "general-structure",
+      "reason": "type-polymorphic structural law stated over general parameter/interface types in Becoming.EvaluativeIndependence"
     }
   },
   "instances": {

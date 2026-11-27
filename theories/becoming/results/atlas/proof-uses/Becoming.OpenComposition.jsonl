@@ -50,12 +50,18 @@
 {"name": "Becoming.OpenComposition.LoopCertificate.eta_alarm_zero", "uses": []}
 {"name": "Becoming.OpenComposition.LoopCertificate.eta_bound", "uses": []}
 {"name": "Becoming.OpenComposition.LoopCertificate.init_in", "uses": []}
+{"name": "Becoming.OpenComposition.PortContract.cert", "uses": []}
+{"name": "Becoming.OpenComposition.PortContract.emits_on_warn", "uses": []}
+{"name": "Becoming.OpenComposition.PortContract.eta_bound", "uses": []}
+{"name": "Becoming.OpenComposition.PortContract.eta_signal_step", "uses": []}
+{"name": "Becoming.OpenComposition.PortContract.eta_signal_zero", "uses": []}
+{"name": "Becoming.OpenComposition.PortContract.init_in", "uses": []}
 {"name": "Becoming.OpenComposition.WideningWitness.gShared_rises", "uses": []}
 {"name": "Becoming.OpenComposition.WideningWitness.narrow_blind_crashes", "uses": ["Becoming.Naturals.sub_antitone", "Becoming.OpenComposition.WideningWitness.gShared_rises", "Becoming.RegimeMargin.step_mono"]}
 {"name": "Becoming.OpenComposition.WideningWitness.widened_heals_kernel", "uses": ["Becoming.CoreHelpers.natBlt_true_iff", "Becoming.OpenComposition.WideningWitness.gShared_rises", "Becoming.OpenComposition.compose_close_interchange"]}
 {"name": "Becoming.OpenComposition.close_contract_kernel", "uses": ["Becoming.OpenComposition.close_contract_viable", "Becoming.Viability.Certificate.kernel"]}
 {"name": "Becoming.OpenComposition.close_contract_viable", "uses": ["Becoming.OpenComposition.InterfaceContract.cert", "Becoming.OpenComposition.InterfaceContract.emits_on_warn", "Becoming.OpenComposition.close_contract_with_viable", "Becoming.Viability.Certificate.within"]}
-{"name": "Becoming.OpenComposition.close_contract_with_viable", "uses": ["Becoming.OpenComposition.InterfaceContract.cert", "Becoming.OpenComposition.InterfaceContract.eta_alarm_step", "Becoming.OpenComposition.InterfaceContract.eta_alarm_zero", "Becoming.OpenComposition.InterfaceContract.eta_bound", "Becoming.OpenComposition.InterfaceContract.init_in", "Becoming.OpenComposition.substrate_margin_step", "Becoming.Viability.Certificate.closed", "Becoming.Viability.Certificate.within", "Becoming.Viability.certificate_disturbed_iff"]}
+{"name": "Becoming.OpenComposition.close_contract_with_viable", "uses": ["Becoming.OpenComposition.port_close_contract_with_viable"]}
 {"name": "Becoming.OpenComposition.composeAssocContractEquiv", "uses": ["Becoming.CoreHelpers.natMax_assoc"]}
 {"name": "Becoming.OpenComposition.composeCommContractEquiv", "uses": ["Becoming.CoreHelpers.natMax_comm"]}
 {"name": "Becoming.OpenComposition.composeList_eta_eq_max", "uses": []}
@@ -74,6 +80,7 @@
 {"name": "Becoming.OpenComposition.indexedStep_antitone_H", "uses": ["Becoming.Naturals.sub_antitone"]}
 {"name": "Becoming.OpenComposition.indexedStep_ge_sub", "uses": []}
 {"name": "Becoming.OpenComposition.indexedStep_mono", "uses": ["Becoming.RegimeMargin.Coupled.Indexed.step_mono"]}
+{"name": "Becoming.OpenComposition.port_close_contract_with_viable", "uses": ["Becoming.OpenComposition.PortContract.cert", "Becoming.OpenComposition.PortContract.eta_bound", "Becoming.OpenComposition.PortContract.eta_signal_step", "Becoming.OpenComposition.PortContract.eta_signal_zero", "Becoming.OpenComposition.PortContract.init_in", "Becoming.OpenComposition.substrate_margin_step", "Becoming.Viability.Certificate.closed", "Becoming.Viability.Certificate.within", "Becoming.Viability.certificate_disturbed_iff"]}
 {"name": "Becoming.OpenComposition.prodProcess_trace_left", "uses": ["Generative.Trace.brecOn"]}
 {"name": "Becoming.OpenComposition.prodProcess_trace_right", "uses": ["Generative.Trace.brecOn"]}
 {"name": "Becoming.OpenComposition.replace_contract_viable", "uses": ["Becoming.OpenComposition.ContractRefines.init_eta_le", "Becoming.OpenComposition.ContractRefines.maxLag_le", "Becoming.OpenComposition.ContractRefines.maxSilence_le", "Becoming.OpenComposition.ContractRefines.postBudgetExt_le", "Becoming.OpenComposition.ContractRefines.preCapExt_le", "Becoming.OpenComposition.ContractRefines.warn_preserved", "Becoming.OpenComposition.close_contract_kernel"]}
