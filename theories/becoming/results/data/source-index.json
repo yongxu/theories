@@ -2688,6 +2688,7 @@
         "experiments/direction-training/README.md",
         "experiments/drain-beyond-the-reward/README.md",
         "experiments/drain-beyond-the-reward/REVIEW-FREEZE.md",
+        "experiments/empirical-closed-loop/CRACK-REPORT.md",
         "experiments/empirical-closed-loop/RESULTS.md",
         "experiments/evidence-replay/README.md",
         "experiments/evidence-replay/RESULTS.md",

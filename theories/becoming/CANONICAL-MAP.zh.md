@@ -2,9 +2,7 @@
 
 [首页](../../README.zh.md) · [English](CANONICAL-MAP.md) · [一页](ONE-PAGE.zh.md) · [对齐基础](ALIGNMENT-FOUNDATION.zh.md) · [人工审计指南](HUMAN-AUDIT-GUIDE.zh.md) · [动态图集（英文）](results/atlas/ATLAS.md) · [前提族谱](results/atlas/PREMISE-FAMILIES.md) · [结果总表](../../RESULTS.md)
 
-*本版落后于英文版：它依 2026 年 11 月 27 日的[英文版](CANONICAL-MAP.md)译出，英文版此后有改动，本版尚未随之修订；有出入处，以英文版为准。*
-
-*AI 撰写的综合总览与单一权威回执总账（2026 年 11 月 27 日 v3 统一合入版，依 [AGENTS.md](../../AGENTS.md) 与 [_process/DIRECTION.md](../../_process/DIRECTION.md) 同步至核心回执 `becoming-checks/20261127T123436.147575Z`；义以[英文版](CANONICAL-MAP.md)及各单条权威记录为准；直跳 [§1 三分钟导览](#quick-tour)）。英文版约 22–28 分钟读完。*
+*AI 撰写的综合总览与单一权威回执总账（2026 年 11 月 27 日 v3 统一合入版，依 [AGENTS.md](../../AGENTS.md) 与 [_process/DIRECTION.md](../../_process/DIRECTION.md) 同步至核心回执 `becoming-checks/20261127T123436.147575Z`；义以[英文版](CANONICAL-MAP.md)及各单条权威记录为准；直跳 [§1 三分钟导览](#quick-tour)）。英文版约 21–27 分钟读完。*
 
 > **11 月 27 日统一合入说明：** 本版已将全部五路分支统一合入 `main`：`0` 公理关系核心（`452` 闭包 / `431` 核心 / `11` `L0-kernel`，含 `Tier 0a` `Becoming.Frame`、通用参数独立防火墙 [`EvaluativeIndependence`](results/records/evaluative-independence-universal.md) 与 `6` 项 `FP` 核心模块）、`21/21` 个 `v4.30.0-rc2` 外围模块（`19` Mathlib + `2` 非 Mathlib，含 `#19` [`QuantumOperatorLayer`](results/records/quantum-operator-layer-three-layer-architecture.md)、`#20` `Tier 0b` [`UniversalKernel`](results/records/universal-process-kernel-and-periodic-table.md) 与 `#21` 建设性 [`GenerativeViability`](results/records/generative-viability-core.md)）、留出基准 [`generative-viability-lab`](../../experiments/generative-viability-lab/RESULTS.md)（`v2.3.0`，种子 `5001..5040`）、[`real-pipeline-audit`](../../experiments/real-pipeline-audit/RESULTS.md)（Phase 1 与 Phase 2），以及 [`FLAGSHIP-SPINE-SPEC.json`](../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/flagship-spine-compression-2026-11-27/FLAGSHIP-SPINE-SPEC.json) 与 [`PREMISE-NORMALIZATION-PLAN.md`](../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/flagship-spine-compression-2026-11-27/PREMISE-NORMALIZATION-PLAN.md)。
 
