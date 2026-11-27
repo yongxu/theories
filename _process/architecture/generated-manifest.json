@@ -771,7 +771,7 @@
     "theories/becoming/results/atlas/terrain.svg": "c6716692b1bd169ddd8b7db90473646df79f3f546ff3463e7e122898fdf26b21",
     "theories/becoming/results/completion/COMPLETION.md": "b0ff004cae8fd903cd3fbb6bd9ce1b80a3e5445e02a40242610ded3a285dedac",
     "theories/becoming/results/data/atlas.json": "4b5e2f0fcb1a97f5ae02ec336590f86d8e858366ba6278ec5c55f4b1a0fdae7a",
-    "theories/becoming/results/data/lean-index.json": "af990fc604641a0eb85212dae1421f12dc6b9677eb8a3565f5b7260ec8dc6bcb",
+    "theories/becoming/results/data/lean-index.json": "a71b9597c1c8c27b1ccf52f26170b78b7371befc053c2377d70fac3bbe34893d",
     "theories/becoming/results/data/source-index.json": "860b61cf4074b4d8082a9405d288dbf71ecb35664d1ab1f013c374cb2bb45ea8",
     "theories/becoming/results/data/theory-graph.json": "002edaa66457c455c0f912155776a5e78535f041fffeacf9ae2154787a29db24",
     "theories/becoming/results/lean-declarations/abstraction.md": "ba340581b509801e9301d53c97d5e60bf167b138e558da4a411e45a95600ae00",
@@ -1466,6 +1466,6 @@
     "theories/becoming/results/records/endogenous-headroom-minimax-dp.md": "578b0b92ee9f7bea5efb1eaf2666541ab781dd287d9bb27000f605cc5ef5cf94",
     "theories/becoming/results/records/pulse-site-cap-discovery.md": "ca7c159f2770ec0fd10b412669e3623c06eac75ddbdcd689042dbe02e6604fb0",
     "theories/becoming/results/records/seam-loop-switchover-bridge.md": "124110bda83253a9ff00ae74cafac867e322eea952aa096fff5bf86e001f097c",
-    "theories/becoming/results/records/evaluative-independence-universal.md": "beded69b69b382f7e86369b5ccaca467d6e51d2de8ead2efd1f63fbc8363ef1c"
+    "theories/becoming/results/records/evaluative-independence-universal.md": "b1b047ba21236e99cbc4aef98e569a9790fb07ab26bdd0f3b3b5ac66924f6793"
   }
 }

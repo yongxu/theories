@@ -354,8 +354,8 @@ noncomputable def quantumLocalMarginalSystem {V Act : Type}
 
 /-- **Quantum Local-Marginal Coupled-Value Blindness (`L3`):**
     Instantiating `CoupledValueSystem` on `DensityState (Fin 2 × Fin 2)` with
-    `obs ρ := partialTraceB ρ.mat`, for ANY `(V, v₀, Act, pol, upd)` and
-    `partialTraceB`-preserving `dynStep`, the coupled value trajectories and actions from
+    `obs ρ := partialTraceB ρ.mat`, for ANY `(V, v₀, Act, pol, upd)` and `dynStep` preserving
+    `partialTraceB` equality under common actions (`hStep`), the coupled value trajectories and actions from
     `bellPhiPlus` and `bellPhiMinus` coincide for every `t : Nat`, while globally
     `traceDist bellPhiPlus bellPhiMinus = 1` and `(bellPhiPlus.mat * bellPhiMinus.mat).trace = 0`. -/
 theorem quantum_local_marginal_coupled_value_blind {V Act : Type}

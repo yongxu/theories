@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-27T17:08:00+00:00",
+  "reviewed_at_utc": "2026-11-27T19:06:20+00:00",
   "statement": {
     "en": "Over inhabited types, a satisfiable parameter-independent law entails a target iff it holds universally (3 countermodels on Independent, 2 on coupled/scope premises), spanning myopia, pair orders, Specker contexts, obs-factored policies, and a 6-rung poset.",
     "zh": "满足且参数独立的定律推出目标当且仅当目标对所有参数成立（包含参数独立三项反例及耦合/范围两项反例）；贯通有限窗短视、帕累托与置换不变配对预序、Specker 三角语境、观测因子化耦合策略与六阶宽度为二的预序见证。"
@@ -146,13 +146,13 @@
     }
   ],
   "standard_boundaries": [
-    "no-ethical-premise",
+    "no-ethical-premise-core-axiom-free",
     "formal-not-empirical",
     "names-provisional"
   ],
   "validation_scope": {
-    "en": "Tier A Becoming: 0 nonempty authored axioms (receipt 20261127T164001.970702Z, prelude: true; lake build Becoming 454 jobs). Tier B QOL: standard Mathlib axioms only (receipt 20261127T180314.149457Z, 19/19 periphery fresh). Tamper suite: 18/18 passing under python3 -B -O -m unittest (full Lean env.constants.map₂ QOL axiom audit + protected-theorem native_decide tamper, sorryAx + char-literal + camelCase scans, exact-path coded localized QOL type mismatches, obs-only collapse, holds removal, and constant-1 control). AI-written, machine-checked.",
-    "zh": "Tier A Becoming 零自建公理（回执 20261127T164001.970702Z），Tier B QOL 仅用标准 Mathlib 公理且 19/19 外围零过期（回执 20261127T180314.149457Z），并于 -O 下通过 18/18 项含全环境公理审计、受保护定理篡改与精确路径局域诊断测试。AI 撰写并经机器核验。"
+    "en": "Tier A Becoming: check_becoming.py reports 0 nonempty authored axioms (20261127T164001.970702Z). Tier B QOL: check_quantum_operator_layer.py reports standard Mathlib axioms only (20261127T184432.356468Z); check_foundation_freeze.py --strict-post-surgery confirms 19/19 periphery fresh. Tamper suite: 18/18 under python3 -B -O -m unittest (env.constants.map₂ QOL audit + protected-theorem native_decide tamper, sorryAx/char/camelCase scans, --json localized diagnostics, obs-only collapse, holds removal, constant-1 control). AI-written, machine-checked.",
+    "zh": "check_becoming.py 核查零自建公理（20261127T164001.970702Z），check_quantum_operator_layer.py 核查仅标准 Mathlib 公理（20261127T184432.356468Z），check_foundation_freeze 确认 19/19 外围零过期，且 18/18 项篡改测试含全环境公理审计与 --json 精确诊断全部通过。AI 撰写并经机器核验。"
   },
   "next_delta": {
     "en": "Test dynamic scope-switching policies and structural drawn-condition lost-admission detection against multi-step empirical learner trajectories where feedback support varies endogenously.",
@@ -303,12 +303,12 @@
         "QuantumOperatorLayer.quantum_incompatible_povm_and_evaluative_firewall",
         "QuantumOperatorLayer.three_layer_evaluative_independence_synthesis"
       ],
-      "sha256": "e2033781ff5273c2c0dc8b1506923b8ca43e21efc014525412db54f4dce6342b"
+      "sha256": "8a859e7e7a318e007139f415f9f6160b93938397ecf2cfc9e79592a2557576d1"
     },
     {
       "path": "experiments/hard-unknowns/test_evaluative_independence_tampers.py",
       "role": "provenance",
-      "sha256": "d9b8dbb399c54d82a7ba777c0adf0f6f754aa5e7fe3921d821b6551521d060bf"
+      "sha256": "af51bfd56824613d2a3ba8c283704f89953de8f476db2aa9057e6b5568d8bc86"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T164001.970702Z/verification.json",
@@ -317,9 +317,9 @@
       "declarations": []
     },
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/quantum-operator-layer-checks/20261127T180314.149457Z/verification.json",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/quantum-operator-layer-checks/20261127T184432.356468Z/verification.json",
       "role": "receipt",
-      "sha256": "4b475c9693e7cc0bd492b5ebc8142d0fb8805a165a8afed74e332dcb0012e0ea",
+      "sha256": "35869627e7082fc51293227a1a78271faffda46c95e76be10c99aa61a2891726",
       "declarations": []
     }
   ],
@@ -340,7 +340,7 @@
     },
     {
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/EvaluativeFirewallBridge.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/quantum-operator-layer-checks/20261127T180314.149457Z/verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/quantum-operator-layer-checks/20261127T184432.356468Z/verification.json",
       "sha256_pointer": "/source_sha256/QuantumOperatorLayer.EvaluativeFirewallBridge",
       "success_pointer": "/status",
       "success_value": "passed"
@@ -348,8 +348,8 @@
   ],
   "history": [
     {
-      "en": "27 November 2026: finalized Becoming.EvaluativeIndependence (L1, 0 axioms), Becoming.EvaluativeBridge (L1, 0 axioms), and QuantumOperatorLayer.EvaluativeFirewallBridge (L2/L3, standard Mathlib axioms): obs-factored CoupledValueSystem.policy with separated universe levels, nonempty-window matched-(T, K >= 1) Nat vs real geometric weight contrast, unified TwoOutcomePair, pairwise Specker sections + LocallyValidFamily firewall, parameter-free webDrawnDependence with 3-premise Rung 5 non-vacuity on ClearingWithBystander, symmetric Bell action impossibility under hStep + commuting vs non-commuting Pauli contrast, and 18/18 -O tamper + full Lean env.constants.map₂ axiom checks. AI-written.",
-      "zh": "2026年11月27日：定稿 Becoming.EvaluativeIndependence（零公理 L1）、Becoming.EvaluativeBridge（零公理 L1）与 QuantumOperatorLayer.EvaluativeFirewallBridge（标准 Mathlib 公理 L2/L3）：分离宇宙层级的观测因子化 CoupledValueSystem.policy、匹配 (T, K >= 1) 非空窗自然数对几何实数权对比、统一 TwoOutcomePair、Specker 任二截面与局部有效族防火墙、无自由参数 webDrawnDependence 与三前提五阶非空清林见证、hStep 下对称贝尔行动不分与对易/非对易 Pauli 对比以及 18/18 项 -O 篡改与全 Lean 环境公理审计。AI 撰写。"
+      "en": "27 November 2026: finalized Becoming.EvaluativeIndependence (L1, 0 axioms), Becoming.EvaluativeBridge (L1, 0 axioms), and QuantumOperatorLayer.EvaluativeFirewallBridge (L2/L3, standard Mathlib axioms): obs-factored CoupledValueSystem.policy with separated universe levels, nonempty-window matched-(T, K >= 1) Nat vs real geometric weight contrast, unified TwoOutcomePair, pairwise Specker sections + LocallyValidFamily firewall, parameter-free webDrawnDependence with 3-premise Rung 5 non-vacuity on ClearingWithBystander, symmetric Bell action impossibility under hStep + commuting vs non-commuting Pauli contrast, and 18/18 -O tamper + full Lean env.constants.map₂ axiom + --json diagnostic checks. AI-written.",
+      "zh": "2026年11月27日：定稿 Becoming.EvaluativeIndependence（零公理 L1）、Becoming.EvaluativeBridge（零公理 L1）与 QuantumOperatorLayer.EvaluativeFirewallBridge（标准 Mathlib 公理 L2/L3）：分离宇宙层级的观测因子化 CoupledValueSystem.policy、匹配 (T, K >= 1) 非空窗自然数对几何实数权对比、统一 TwoOutcomePair、Specker 任二截面与局部有效族防火墙、无自由参数 webDrawnDependence 与三前提五阶非空清林见证、hStep 下对称贝尔行动不分与对易/非对易 Pauli 对比以及 18/18 项 -O 篡改、全环境公理审计与 --json 诊断测试。AI 撰写。"
     }
   ]
 }

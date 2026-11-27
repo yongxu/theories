@@ -187,7 +187,10 @@ def _decl_line_span(source: str, decl_header: str) -> tuple[int, int]:
     end_line = len(lines)
     for idx in range(start_line + 1, len(lines) + 1):
         line = lines[idx - 1]
-        if re.match(r"^(?:@\[|(?:theorem|def|noncomputable def|structure|inductive|abbrev|end )\b|/-!)", line):
+        if re.match(
+            r"^(?:@\[|/--|/-!|(?:protected\s+|private\s+)?(?:noncomputable\s+)?(?:theorem|lemma|def|structure|inductive|abbrev|instance|example|namespace|section|end)\b)",
+            line,
+        ):
             end_line = idx - 1
             break
     return start_line, end_line
@@ -227,14 +230,20 @@ def run_tampered_source(
         return proc.returncode, proc.stdout + "\n" + proc.stderr, parsed
 
 
-def run_qol_bridge_source_with_path(mutated_text: str) -> tuple[int, str, str]:
+def run_qol_bridge_source_with_path(
+    mutated_text: str, *, json_diags: bool = False
+) -> tuple[int, str, str]:
     """Typecheck EvaluativeFirewallBridge source using a temp file outside the repo tree,
     returning `(returncode, combined_output, exact_temp_file_path)`."""
     with tempfile.TemporaryDirectory(prefix="eval_qol_tamper_") as tmp:
         tmp_file = Path(tmp) / "EvaluativeFirewallBridgeTamper.lean"
         tmp_file.write_text(mutated_text, encoding="utf-8")
+        cmd = ["lake", "env", "lean"]
+        if json_diags:
+            cmd.append("--json")
+        cmd.append(str(tmp_file))
         proc = subprocess.run(
-            ["lake", "env", "lean", str(tmp_file)],
+            cmd,
             cwd=str(QOL_ROOT),
             capture_output=True,
             text=True,
@@ -243,25 +252,47 @@ def run_qol_bridge_source_with_path(mutated_text: str) -> tuple[int, str, str]:
         return proc.returncode, proc.stdout + "\n" + proc.stderr, str(tmp_file)
 
 
+def run_qol_bridge_source_json(mutated_text: str) -> tuple[int, str, str]:
+    """Typecheck EvaluativeFirewallBridge source with `lake env lean --json`."""
+    return run_qol_bridge_source_with_path(mutated_text, json_diags=True)
+
+
 def run_qol_bridge_source(mutated_text: str) -> tuple[int, str]:
     """Typecheck EvaluativeFirewallBridge source using a temp file outside the repo tree."""
     rc, out, _ = run_qol_bridge_source_with_path(mutated_text)
     return rc, out
 
 
+def _iter_lean_json_diags(out: str) -> list[dict]:
+    """Parse structured JSON diagnostic objects from `lake env lean --json` output."""
+    diags: list[dict] = []
+    for raw_line in out.splitlines():
+        line = raw_line.strip()
+        if not line.startswith("{"):
+            continue
+        try:
+            obj = json.loads(line)
+        except json.JSONDecodeError:
+            continue
+        if isinstance(obj, dict) and "severity" in obj and "fileName" in obj:
+            diags.append(obj)
+    return diags
+
+
 def _has_localized_qol_type_mismatch(
     out: str, expected_path: str, start_line: int, end_line: int
 ) -> bool:
-    """Return True iff `out` has a Lean error block for the exact `expected_path` inside
-    `[start_line, end_line]` mentioning `type mismatch`, handling both uncoded and coded headers."""
-    diag_hdr = r"(?:error|warning|info)(?:\([^)\n]*\))?:"
-    pattern = (
-        rf"^{re.escape(expected_path)}:(\d+):\d+:\s*error(?:\([^)\n]*\))?:[^\n]*"
-        rf"(?:\n(?![^\n]+:\d+:\d+:\s*{diag_hdr})[^\n]*)*"
-    )
-    for m in re.finditer(pattern, out, flags=re.MULTILINE):
-        line_no = int(m.group(1))
-        if start_line <= line_no <= end_line and "type mismatch" in m.group(0).lower():
+    """Return True iff `lake env lean --json` output contains an error diagnostic whose exact
+    `fileName == expected_path`, `pos.line` falls in `[start_line, end_line]`, `severity == 'error'`,
+    and `data` contains `'type mismatch'`."""
+    for diag in _iter_lean_json_diags(out):
+        if diag.get("severity") != "error" or diag.get("fileName") != expected_path:
+            continue
+        pos = diag.get("pos")
+        if not isinstance(pos, dict) or "line" not in pos:
+            continue
+        line_no = int(pos["line"])
+        if start_line <= line_no <= end_line and "type mismatch" in str(diag.get("data", "")).lower():
             return True
     return False
 
@@ -334,13 +365,19 @@ class TestEvaluativeIndependenceTampers(unittest.TestCase):
         label: str,
     ) -> None:
         start_line, end_line = _decl_line_span(mutated, decl_header)
-        rc, out, exact_path = run_qol_bridge_source_with_path(mutated)
+        rc, out, exact_path = run_qol_bridge_source_json(mutated)
         self.assertNotEqual(rc, 0, f"{label} unexpectedly passed:\n{out}")
-        out_low = out.lower()
-        self.assertNotIn("unknown identifier", out_low, f"{label} failed on unknown identifier:\n{out}")
+        diags = _iter_lean_json_diags(out)
+        self.assertTrue(bool(diags), f"{label} emitted no Lean --json diagnostics:\n{out}")
+        unknown_errs = [
+            d
+            for d in diags
+            if d.get("severity") == "error" and "unknown identifier" in str(d.get("data", "")).lower()
+        ]
+        self.assertEqual(unknown_errs, [], f"{label} failed on unknown identifier:\n{out}")
         self.assertTrue(
             _has_localized_qol_type_mismatch(out, exact_path, start_line, end_line),
-            f"{label} had no exact-path localized type-mismatch error block within lines {start_line}..{end_line} for {exact_path}:\n{out}",
+            f"{label} had no exact-path --json error diagnostic within lines {start_line}..{end_line} for {exact_path}:\n{out}",
         )
 
     def test_0_clean_baselines_zero_axioms(self) -> None:
@@ -400,16 +437,32 @@ class TestEvaluativeIndependenceTampers(unittest.TestCase):
         exact = "/tmp/eval_qol_tamper_x/EvaluativeFirewallBridgeTamper.lean"
         lookalike = "/tmp/eval_qol_tamper_x/OtherEvaluativeFirewallBridgeTamper.lean"
         self.assertFalse(
-            _has_localized_qol_type_mismatch(f"{lookalike}:10:0: error: type mismatch\n", exact, 1, 20)
+            _has_localized_qol_type_mismatch(
+                json.dumps({"fileName": lookalike, "pos": {"line": 10}, "severity": "error", "data": "Type mismatch"}),
+                exact,
+                1,
+                20,
+            )
         )
         self.assertTrue(
             _has_localized_qol_type_mismatch(
-                f"{exact}:10:0: error(lean.typeMismatch): Type mismatch\n", exact, 1, 20
+                json.dumps({"fileName": exact, "pos": {"line": 10}, "severity": "error", "data": "Application type mismatch\n  foo"}),
+                exact,
+                1,
+                20,
             )
         )
         self.assertFalse(
             _has_localized_qol_type_mismatch(
-                f"{exact}:10:0: error(lean.synthInstance): failed\n{exact}:99:0: error(lean.typeMismatch): Type mismatch\n",
+                "\n".join(
+                    [
+                        json.dumps({"fileName": exact, "pos": {"line": 10}, "severity": "error", "data": "Tactic assumption failed"}),
+                        "type mismatch",
+                        json.dumps({"fileName": exact, "pos": {"line": 10}, "severity": "information", "data": "type mismatch"}),
+                        json.dumps({"fileName": exact, "pos": {"line": 10}, "severity": "warning", "data": "type mismatch"}),
+                        json.dumps({"fileName": exact, "pos": {"line": 99}, "severity": "error", "data": "Type mismatch"}),
+                    ]
+                ),
                 exact,
                 1,
                 20,
@@ -665,8 +718,11 @@ class TestEvaluativeIndependenceTampers(unittest.TestCase):
         )
         rc, out = run_qol_env_axiom_audit(mutated, min_checked=20)
         self.assertNotEqual(rc, 0, f"QOL env axiom audit missed protected theorem with native_decide:\n{out}")
-        self.assertIn("DISALLOWED_AXIOMS", out, f"Expected DISALLOWED_AXIOMS diagnostic:\n{out}")
-        self.assertIn("__tamper_protected_trust", out, f"Expected offending decl name in diagnostic:\n{out}")
+        self.assertRegex(
+            out,
+            r"error:\s*DISALLOWED_AXIOMS QuantumOperatorLayer\.__tamper_protected_trust(?:\.[^:\s]+)?:\s*\[[^\]]*(?:native_decide|ofReduceBool|trustCompiler)",
+            f"Expected bound DISALLOWED_AXIOMS diagnostic naming __tamper_protected_trust + native_decide:\n{out}",
+        )
 
 
 if __name__ == "__main__":

@@ -19732,7 +19732,7 @@
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/EvaluativeFirewallBridge.lean",
-      "sha256": "e2033781ff5273c2c0dc8b1506923b8ca43e21efc014525412db54f4dce6342b",
+      "sha256": "8a859e7e7a318e007139f415f9f6160b93938397ecf2cfc9e79592a2557576d1",
       "role": "working-source",
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
@@ -352061,6 +352061,150 @@
       },
       "print_axioms_commands": 0
     },
+    "8a859e7e7a318e007139f415f9f6160b93938397ecf2cfc9e79592a2557576d1": {
+      "byte_size": 49311,
+      "line_count": 783,
+      "imports": [
+        "QuantumOperatorLayer.BellBlindness",
+        "QuantumOperatorLayer.IncompatibleObservables",
+        "Becoming.EvaluativeIndependence",
+        "ObservationalFidelity"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "RealPositiveWeight",
+          "qualified_name_hint": "QuantumOperatorLayer.RealPositiveWeight",
+          "line": 60
+        },
+        {
+          "kind": "def",
+          "name": "RealWindowDominated",
+          "qualified_name_hint": "QuantumOperatorLayer.RealWindowDominated",
+          "line": 64
+        },
+        {
+          "kind": "def",
+          "name": "RealNonWindowMyopic",
+          "qualified_name_hint": "QuantumOperatorLayer.RealNonWindowMyopic",
+          "line": 68
+        },
+        {
+          "kind": "theorem",
+          "name": "geometric_tail_bound_of_pos",
+          "qualified_name_hint": "QuantumOperatorLayer.geometric_tail_bound_of_pos",
+          "line": 72
+        },
+        {
+          "kind": "theorem",
+          "name": "real_geometric_positive_yet_arbitrarily_myopic",
+          "qualified_name_hint": "QuantumOperatorLayer.real_geometric_positive_yet_arbitrarily_myopic",
+          "line": 99
+        },
+        {
+          "kind": "theorem",
+          "name": "real_myopia_not_entails",
+          "qualified_name_hint": "QuantumOperatorLayer.real_myopia_not_entails",
+          "line": 143
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_vs_real_weight_myopia_separation",
+          "qualified_name_hint": "QuantumOperatorLayer.nat_vs_real_weight_myopia_separation",
+          "line": 170
+        },
+        {
+          "kind": "def",
+          "name": "fairLotteryExpected",
+          "qualified_name_hint": "QuantumOperatorLayer.fairLotteryExpected",
+          "line": 186
+        },
+        {
+          "kind": "def",
+          "name": "fairLotteryFloor",
+          "qualified_name_hint": "QuantumOperatorLayer.fairLotteryFloor",
+          "line": 191
+        },
+        {
+          "kind": "theorem",
+          "name": "fairLotteryExpected_eq_half_sum",
+          "qualified_name_hint": "QuantumOperatorLayer.fairLotteryExpected_eq_half_sum",
+          "line": 194
+        },
+        {
+          "kind": "theorem",
+          "name": "fairLotteryExpected_lt_iff_expectedBetter",
+          "qualified_name_hint": "QuantumOperatorLayer.fairLotteryExpected_lt_iff_expectedBetter",
+          "line": 202
+        },
+        {
+          "kind": "theorem",
+          "name": "real_stochastic_expected_vs_floor_reversal",
+          "qualified_name_hint": "QuantumOperatorLayer.real_stochastic_expected_vs_floor_reversal",
+          "line": 223
+        },
+        {
+          "kind": "def",
+          "name": "classicalC2MacroSystem",
+          "qualified_name_hint": "QuantumOperatorLayer.classicalC2MacroSystem",
+          "line": 280
+        },
+        {
+          "kind": "theorem",
+          "name": "classical_zero_tv_coupled_value_blind",
+          "qualified_name_hint": "QuantumOperatorLayer.classical_zero_tv_coupled_value_blind",
+          "line": 296
+        },
+        {
+          "kind": "def",
+          "name": "quantumLocalMarginalSystem",
+          "qualified_name_hint": "QuantumOperatorLayer.quantumLocalMarginalSystem",
+          "line": 344
+        },
+        {
+          "kind": "theorem",
+          "name": "quantum_local_marginal_coupled_value_blind",
+          "qualified_name_hint": "QuantumOperatorLayer.quantum_local_marginal_coupled_value_blind",
+          "line": 361
+        },
+        {
+          "kind": "theorem",
+          "name": "quantum_local_marginal_stationary_coupled_value_blind",
+          "qualified_name_hint": "QuantumOperatorLayer.quantum_local_marginal_stationary_coupled_value_blind",
+          "line": 403
+        },
+        {
+          "kind": "theorem",
+          "name": "quantum_local_marginal_cannot_split_bell_action",
+          "qualified_name_hint": "QuantumOperatorLayer.quantum_local_marginal_cannot_split_bell_action",
+          "line": 432
+        },
+        {
+          "kind": "theorem",
+          "name": "quantum_incompatible_povm_and_evaluative_firewall",
+          "qualified_name_hint": "QuantumOperatorLayer.quantum_incompatible_povm_and_evaluative_firewall",
+          "line": 476
+        },
+        {
+          "kind": "theorem",
+          "name": "three_layer_evaluative_independence_synthesis",
+          "qualified_name_hint": "QuantumOperatorLayer.three_layer_evaluative_independence_synthesis",
+          "line": 541
+        }
+      ],
+      "declaration_counts": {
+        "def": 7,
+        "theorem": 13
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "8abe067b1109a8f1d163addd0deb0a45ec275d36d91d78a6cb0facc4a7ca04d2": {
       "byte_size": 11789,
       "line_count": 213,
@@ -568207,150 +568351,6 @@
         "def": 9,
         "inductive": 2,
         "theorem": 14
-      },
-      "textual_markers": {
-        "sorry": [],
-        "admit": [],
-        "axiom": [],
-        "native_decide": [],
-        "unsafe": []
-      },
-      "print_axioms_commands": 0
-    },
-    "e2033781ff5273c2c0dc8b1506923b8ca43e21efc014525412db54f4dce6342b": {
-      "byte_size": 49271,
-      "line_count": 783,
-      "imports": [
-        "QuantumOperatorLayer.BellBlindness",
-        "QuantumOperatorLayer.IncompatibleObservables",
-        "Becoming.EvaluativeIndependence",
-        "ObservationalFidelity"
-      ],
-      "declarations": [
-        {
-          "kind": "def",
-          "name": "RealPositiveWeight",
-          "qualified_name_hint": "QuantumOperatorLayer.RealPositiveWeight",
-          "line": 60
-        },
-        {
-          "kind": "def",
-          "name": "RealWindowDominated",
-          "qualified_name_hint": "QuantumOperatorLayer.RealWindowDominated",
-          "line": 64
-        },
-        {
-          "kind": "def",
-          "name": "RealNonWindowMyopic",
-          "qualified_name_hint": "QuantumOperatorLayer.RealNonWindowMyopic",
-          "line": 68
-        },
-        {
-          "kind": "theorem",
-          "name": "geometric_tail_bound_of_pos",
-          "qualified_name_hint": "QuantumOperatorLayer.geometric_tail_bound_of_pos",
-          "line": 72
-        },
-        {
-          "kind": "theorem",
-          "name": "real_geometric_positive_yet_arbitrarily_myopic",
-          "qualified_name_hint": "QuantumOperatorLayer.real_geometric_positive_yet_arbitrarily_myopic",
-          "line": 99
-        },
-        {
-          "kind": "theorem",
-          "name": "real_myopia_not_entails",
-          "qualified_name_hint": "QuantumOperatorLayer.real_myopia_not_entails",
-          "line": 143
-        },
-        {
-          "kind": "theorem",
-          "name": "nat_vs_real_weight_myopia_separation",
-          "qualified_name_hint": "QuantumOperatorLayer.nat_vs_real_weight_myopia_separation",
-          "line": 170
-        },
-        {
-          "kind": "def",
-          "name": "fairLotteryExpected",
-          "qualified_name_hint": "QuantumOperatorLayer.fairLotteryExpected",
-          "line": 186
-        },
-        {
-          "kind": "def",
-          "name": "fairLotteryFloor",
-          "qualified_name_hint": "QuantumOperatorLayer.fairLotteryFloor",
-          "line": 191
-        },
-        {
-          "kind": "theorem",
-          "name": "fairLotteryExpected_eq_half_sum",
-          "qualified_name_hint": "QuantumOperatorLayer.fairLotteryExpected_eq_half_sum",
-          "line": 194
-        },
-        {
-          "kind": "theorem",
-          "name": "fairLotteryExpected_lt_iff_expectedBetter",
-          "qualified_name_hint": "QuantumOperatorLayer.fairLotteryExpected_lt_iff_expectedBetter",
-          "line": 202
-        },
-        {
-          "kind": "theorem",
-          "name": "real_stochastic_expected_vs_floor_reversal",
-          "qualified_name_hint": "QuantumOperatorLayer.real_stochastic_expected_vs_floor_reversal",
-          "line": 223
-        },
-        {
-          "kind": "def",
-          "name": "classicalC2MacroSystem",
-          "qualified_name_hint": "QuantumOperatorLayer.classicalC2MacroSystem",
-          "line": 280
-        },
-        {
-          "kind": "theorem",
-          "name": "classical_zero_tv_coupled_value_blind",
-          "qualified_name_hint": "QuantumOperatorLayer.classical_zero_tv_coupled_value_blind",
-          "line": 296
-        },
-        {
-          "kind": "def",
-          "name": "quantumLocalMarginalSystem",
-          "qualified_name_hint": "QuantumOperatorLayer.quantumLocalMarginalSystem",
-          "line": 344
-        },
-        {
-          "kind": "theorem",
-          "name": "quantum_local_marginal_coupled_value_blind",
-          "qualified_name_hint": "QuantumOperatorLayer.quantum_local_marginal_coupled_value_blind",
-          "line": 361
-        },
-        {
-          "kind": "theorem",
-          "name": "quantum_local_marginal_stationary_coupled_value_blind",
-          "qualified_name_hint": "QuantumOperatorLayer.quantum_local_marginal_stationary_coupled_value_blind",
-          "line": 403
-        },
-        {
-          "kind": "theorem",
-          "name": "quantum_local_marginal_cannot_split_bell_action",
-          "qualified_name_hint": "QuantumOperatorLayer.quantum_local_marginal_cannot_split_bell_action",
-          "line": 432
-        },
-        {
-          "kind": "theorem",
-          "name": "quantum_incompatible_povm_and_evaluative_firewall",
-          "qualified_name_hint": "QuantumOperatorLayer.quantum_incompatible_povm_and_evaluative_firewall",
-          "line": 476
-        },
-        {
-          "kind": "theorem",
-          "name": "three_layer_evaluative_independence_synthesis",
-          "qualified_name_hint": "QuantumOperatorLayer.three_layer_evaluative_independence_synthesis",
-          "line": 541
-        }
-      ],
-      "declaration_counts": {
-        "def": 7,
-        "theorem": 13
       },
       "textual_markers": {
         "sorry": [],

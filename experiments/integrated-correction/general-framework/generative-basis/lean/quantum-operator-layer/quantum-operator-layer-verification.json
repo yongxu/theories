@@ -1,10 +1,10 @@
 {
   "status": "passed",
-  "utc": "20261127T180314.149457Z",
+  "utc": "20261127T184432.356468Z",
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
   "mathlib_revision": "ea11ccc0c5c7c4c562742e918fe2e0b2814a58aa",
   "python_optimize": false,
-  "retained_run": "quantum-operator-layer-checks/20261127T180314.149457Z",
+  "retained_run": "quantum-operator-layer-checks/20261127T184432.356468Z",
   "target_module": "QuantumOperatorLayer",
   "bridge_module": "QuantumOperatorLayer",
   "layer3_modules": [
@@ -671,7 +671,7 @@
     "QuantumOperatorLayer.BellBlindness": "b8f2a6cf12a56963f8ed2bfe303f35ee1e1708ba70735fe495a8fd7b6e35902c",
     "QuantumOperatorLayer.PetzRecovery": "ff715c095eaa0365cb5d45c758a8846a18a67cad3aa955e4c5a97e6fba308179",
     "QuantumOperatorLayer.QuantumCommutativeBridge": "6e1e6822399e3cf447c3a34dc2173f63a0e9505372995b57800fea7696eb883a",
-    "QuantumOperatorLayer.EvaluativeFirewallBridge": "e2033781ff5273c2c0dc8b1506923b8ca43e21efc014525412db54f4dce6342b",
+    "QuantumOperatorLayer.EvaluativeFirewallBridge": "8a859e7e7a318e007139f415f9f6160b93938397ecf2cfc9e79592a2557576d1",
     "QuantumOperatorLayer": "20718b592c743c64d0d701900602f2cbf110e5485a91aac2e8fa015f90b739e8"
   },
   "checker_sha256": {
@@ -1827,22 +1827,22 @@
       "QuantumOperatorLayer.BellBlindness.log": "96a45b79193cde7fbc26ef95515b62e67991578c1eceea08c8c7308b2d52a76c",
       "QuantumOperatorLayer.PetzRecovery.log": "46c5a97879c8a10fa74c91127e35fd0cd43a622cefe126db2f272430d1e3f9ad",
       "QuantumOperatorLayer.QuantumCommutativeBridge.log": "e8262e09c7e6c9108436edbfff591c41811c1fc990420d3f75e3f709574c50a9",
-      "QuantumOperatorLayer.EvaluativeFirewallBridge.log": "c0c01022d580d505370feb05705be626070d23407d6407c999b64ce0cbe89965",
-      "QuantumOperatorLayer.log": "9d0114c64be57f0db170cea01f34908ab673718e6fe057a8f88223418e68ecb7",
+      "QuantumOperatorLayer.EvaluativeFirewallBridge.log": "c75217fc43b228e410249b27c2bd08740604b8741dd94bddbfa532dc9952ae14",
+      "QuantumOperatorLayer.log": "af4d9e1b10a5fb5ef5187cf21475f67ce4f908e671457b20d3c863fd7b4b5490",
       "QuantumOperatorLayerQuantumOperatorBaseAxiomAudit.log": "49ab3e2c838d53471b78fa734010d64f5f5464b3d3a60cb965814dc683db8590",
       "QuantumOperatorLayerIncompatibleObservablesAxiomAudit.log": "3ecac6325899efb2dd41bb815ed4d8cb2d365bad1572918388a5a80253b2902c",
       "QuantumOperatorLayerSubalgebraBoundaryAxiomAudit.log": "b17e043c060ff0465f2552e6997fb1bbad64518364df29f08056273a78c379a3",
       "QuantumOperatorLayerBellBlindnessAxiomAudit.log": "eaa605dadcd57a9c028ad46dddda89ec50ee2c8ac350b5810a563199763c14e1",
       "QuantumOperatorLayerPetzRecoveryAxiomAudit.log": "96ba493ba717948d56317b9c8f5ba7d672e31538c58abf6ef6c235610e25d5bd",
       "QuantumOperatorLayerQuantumCommutativeBridgeAxiomAudit.log": "0e5f76aa9bbcfffb4e9d0f157231693bd4822edff05b04fdad9181e9458b5cd5",
-      "QuantumOperatorLayerEvaluativeFirewallBridgeAxiomAudit.log": "abeeeb2d97565f0f722414ad65a74724db52ad705fa72a97584d3b0bae967921",
+      "QuantumOperatorLayerEvaluativeFirewallBridgeAxiomAudit.log": "4c1dc0ec951104e154c30c10ccdc817b72ab7b10cadae5078d91b21409570e52",
       "QuantumOperatorLayerQuantumOperatorBaseSignatures.log": "101be6c22fd86410620e84cebd0b68ab07774897b3a442a0689e6184c645c399",
       "QuantumOperatorLayerIncompatibleObservablesSignatures.log": "a411474cab5de8e5f7ad740776ac9a054f11e45e16c2ebf2233d8900b582eff9",
       "QuantumOperatorLayerSubalgebraBoundarySignatures.log": "4e645defcfffe192ebaac0dccf236ca7eda58e5782cf8a7bf9667cb3044650ab",
       "QuantumOperatorLayerBellBlindnessSignatures.log": "1047d0df522aff8926f5f1cd3f6ea5a52a43b4ca9c9a35337282c5f142eb57a4",
       "QuantumOperatorLayerPetzRecoverySignatures.log": "3a06f195b9044517a4810b09972ba7993d4b9e4d25ffec4cab8953951f30ec40",
       "QuantumOperatorLayerQuantumCommutativeBridgeSignatures.log": "ece2927c275da1411d65998ff1e128538221e555257b8c3f53b2d39193b191a2",
-      "QuantumOperatorLayerEvaluativeFirewallBridgeSignatures.log": "54c2535aab052f2e687d939a5d47885e6233cee9561ab3c7bb6344eaf4e55c10"
+      "QuantumOperatorLayerEvaluativeFirewallBridgeSignatures.log": "8f435142617587563aa8f8c1cf6ca493e5d704b2f604d4a66aff26aec772bae5"
     }
   },
   "inherited_receipts": {
@@ -58664,7 +58664,7 @@
     "Becoming.Significance.lean": "596c4616498ee99ec3a75c79e788a36c241987065904e31875ee31effcb4db09",
     "Becoming.Viability.lean": "1487ee72b7f744f8f803c73497dbac7dded69c6de76767575326ed0d3a6679e2",
     "Becoming.Witnesses.lean": "a9be4cf09e2d1a6a60fd88ed7a72c3799f7919e981a7e1894f4ec48b8637d6db",
-    "QuantumOperatorLayer.EvaluativeFirewallBridge.lean": "e2033781ff5273c2c0dc8b1506923b8ca43e21efc014525412db54f4dce6342b",
+    "QuantumOperatorLayer.EvaluativeFirewallBridge.lean": "8a859e7e7a318e007139f415f9f6160b93938397ecf2cfc9e79592a2557576d1",
     "QuantumOperatorLayer.EvaluativeFirewallBridge.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "QuantumOperatorLayer.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "QuantumOperatorLayerEvaluativeFirewallBridgeAxiomAudit.lean": "59b1d8d262c5df6f3f0c92d144a5c306c16caa96746c0818904ee3c28e4f8a50",
