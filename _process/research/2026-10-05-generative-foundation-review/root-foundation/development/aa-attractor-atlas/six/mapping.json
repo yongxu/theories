@@ -50908,5 +50908,13 @@
    "card-discrete-steps": "commitment",
    "downstream-chain-ordered-upkeep": "definition"
   }
+ },
+ "GenerativeViability.inductiveRenewSafe_gives_certificate": {
+  "family": "B",
+  "source": "source text",
+  "binders": [],
+  "takes_unbound": {
+   "card-discrete-steps": "commitment"
+  }
  }
 }

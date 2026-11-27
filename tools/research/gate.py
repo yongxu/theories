@@ -742,7 +742,7 @@ def entries_of(path: str, text: str) -> list[tuple[str, str]]:
     except ValueError:
         return []
     out = []
-    for files in (data.get(k) for k in ('files', 'sources', 'source_sha256')) if isinstance(data, dict) else ():
+    for files in (data.get(k) for k in ('files', 'sources', 'source_sha256', 'source_hashes')) if isinstance(data, dict) else ():
         if isinstance(files, dict):
             out += [(k, v if isinstance(v, str) else v.get('sha256')) for k, v in files.items()
                     if (isinstance(v, str) and SHA.fullmatch(v)) or (isinstance(v, dict) and isinstance(v.get('sha256'), str))]

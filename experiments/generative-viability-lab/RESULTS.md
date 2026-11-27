@@ -9,7 +9,7 @@
 
 ---
 
-## Failure-First Headline: Defeated Hypotheses (`H3`, `H5`) and Coarse-Fiber Breach
+## Failure-First Headline: Defeated Hypotheses (H3, H5) and Coarse-Fiber Breach
 
 1. **DEFEATED — `H3` (`regime_3_low_reserve_freerider`, `60` ticks):**
    - `OpenViability-J` survived **`22/40` (`0.550`)** vs `Ungated-Refine` **`0/40` (`0.000`)** (survival gap `+0.550`, paired one-sided sign test `22` wins, `0` losses, `18` ties, `p = 2.384e-7`, `mean_coalition_fraction = 0.000` vs `1.000`, `mean_physical_burden = 2.1457` vs `3.0095`).
