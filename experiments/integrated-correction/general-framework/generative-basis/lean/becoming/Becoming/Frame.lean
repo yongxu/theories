@@ -350,4 +350,114 @@ theorem widening_heals_pair_breaks_agree {U : Type u} {AgreeWide : U → U → P
     ¬ AgreeWide u₁ u₂ :=
   fun hAgree => hNo (hRespect u₁ u₂ hAgree hYes)
 
+/-! ## Deterministic Maps, Operational Maps, Contextual Summaries & Parameter Independence (`L0`) -/
+
+/-- Deterministic discrete transition process induced by a state endomap `step : S → S`. -/
+def detProcess {S : Type u} (step : S → S) : Process S Unit :=
+  ⟨fun s _ t => t = step s⟩
+
+/-- Typed operational map `S → T` whose carrier types encode state admissibility. -/
+structure AdmissibleMap (S : Type u) (T : Type v) where
+  apply : S → T
+
+/-- Identity admissible map on any carrier `S`. -/
+def AdmissibleMap.id (S : Type u) : AdmissibleMap S S :=
+  ⟨fun s => s⟩
+
+/-- Sequential composition of typed admissible maps `S → T → W`. -/
+def AdmissibleMap.comp {S : Type u} {T : Type v} {W : Type w}
+    (g : AdmissibleMap T W) (f : AdmissibleMap S T) : AdmissibleMap S W :=
+  ⟨fun s => g.apply (f.apply s)⟩
+
+/-- Contextual indistinguishability across a family of predicates `live : C → S → Prop`. -/
+def ContextEq {C : Type u} {S : Type v} (live : C → S → Prop) (s t : S) : Prop :=
+  ∀ c, live c s ↔ live c t
+
+/-- Contextual dominance: every context where `s` is live also keeps `t` live. -/
+def ContextDominates {C : Type u} {S : Type v} (live : C → S → Prop) (s t : S) : Prop :=
+  ∀ c, live c s → live c t
+
+/-- Pointwise exact summary `q : S → Q` admitting a context-indexed decoder `decode : C → Q → Prop`. -/
+def ExactSummary {C : Type u} {S : Type v} {Q : Type w}
+    (live : C → S → Prop) (q : S → Q) : Prop :=
+  ∃ decode : C → Q → Prop, ∀ c s, decode c (q s) ↔ live c s
+
+/-- Contextual equivalence `ContextEq live` forms a grammar equivalence class (`«类»`). -/
+theorem contextEq_is_grammar_class {C : Type u} {S : Type v} (live : C → S → Prop) :
+    «类» (ContextEq live) :=
+  { refl := fun _ _ => ⟨fun h => h, fun h => h⟩
+    symm := fun h c => ⟨fun hc => (h c).mpr hc, fun hc => (h c).mp hc⟩
+    trans := fun h1 h2 c => ⟨fun hc => (h2 c).mp ((h1 c).mp hc), fun hc => (h1 c).mpr ((h2 c).mpr hc)⟩ }
+
+/-- **Zero-Axiom Contextual Summary Factorization (`exactSummary_iff_fibers`):**
+`q : S → Q` admits a pointwise-exact decoder across all contexts `c : C` iff `q`-fibers preserve
+`ContextEq live` (`0` axioms, constructing `decode c z := ∃ s, q s = z ∧ live c s` without `propext`,
+`funext`, or `Quot`). -/
+theorem exactSummary_iff_fibers {C : Type u} {S : Type v} {Q : Type w}
+    (live : C → S → Prop) (q : S → Q) :
+    ExactSummary live q ↔ ∀ s t, q s = q t → ContextEq live s t :=
+  ⟨fun ⟨_, hDec⟩ s t hEq c =>
+     ⟨fun hs => (hDec c t).mp (hEq ▸ (hDec c s).mpr hs),
+      fun ht => (hDec c s).mp (hEq.symm ▸ (hDec c t).mpr ht)⟩,
+   fun hFib =>
+     ⟨fun c z => ∃ s, q s = z ∧ live c s,
+      fun c s =>
+        ⟨fun ⟨s', hEq, hLive⟩ => (hFib s' s hEq c).mp hLive,
+         fun hs => ⟨s, rfl, hs⟩⟩⟩⟩
+
+/-- Universal parameter independence (`L0` firewall primitive): a law `law : D → V → Prop` does not
+vary with the parameter `v : V`. -/
+def ParamIndependent {D : Type u} {V : Type v} (law : D → V → Prop) : Prop :=
+  ∀ d v v', law d v → law d v'
+
+/-- Any predicate over `D` alone is independent of every parameter type `V`. -/
+theorem paramIndependent_of_dynamics {D : Type u} {V : Type v} (law : D → Prop) :
+    ParamIndependent (fun d (_ : V) => law d) :=
+  fun _ _ _ holds => holds
+
+/-- Any parameter-independent law holding at `(d, v)` admits every rival parameter `v₀` violating `Target`. -/
+theorem ParamIndependent.admits_rival {D : Type u} {V : Type v} {law : D → V → Prop}
+    (ind : ParamIndependent law) {Target : V → Prop} {d : D} {v : V}
+    (holds : law d v) {v₀ : V} (fails : ¬ Target v₀) :
+    law d v₀ ∧ ¬ Target v₀ :=
+  ⟨ind d v v₀ holds, fails⟩
+
+/-- Universal `not_entails`: if `law` is independent of `V` and some `v₀` violates `Target`, then any
+`law` entailing `Target` holds of no `d` at any `v`. -/
+theorem ParamIndependent.not_entails {D : Type u} {V : Type v} {law : D → V → Prop}
+    (ind : ParamIndependent law) {Target : V → Prop}
+    (entails : ∀ d v, law d v → Target v)
+    {v₀ : V} (fails : ¬ Target v₀) {d : D} {v : V} :
+    ¬ law d v :=
+  fun holds => fails (entails d v₀ (ind d v v₀ holds))
+
+/-- Instance-dependent `not_entails` for `Target : D → V → Prop`. -/
+theorem ParamIndependent.not_entails_dep {D : Type u} {V : Type v} {law : D → V → Prop}
+    (ind : ParamIndependent law) {Target : D → V → Prop}
+    (entails : ∀ d v, law d v → Target d v)
+    {d : D} {v₀ : V} (fails : ¬ Target d v₀) {v : V} :
+    ¬ law d v :=
+  fun holds => fails (entails d v₀ (ind d v v₀ holds))
+
+/-- Refutation form: no satisfiable parameter-independent law entails `Target` when a counter-parameter exists. -/
+theorem ParamIndependent.cannot_entail {D : Type u} {V : Type v} {law : D → V → Prop}
+    (ind : ParamIndependent law) {Target : V → Prop}
+    {d : D} {v : V} (holds : law d v) {v₀ : V} (fails : ¬ Target v₀) :
+    ¬ (∀ d' v', law d' v' → Target v') :=
+  fun entails => ind.not_entails entails fails holds
+
+/-- Instance-dependent refutation form for `Target : D → V → Prop`. -/
+theorem ParamIndependent.cannot_entail_dep {D : Type u} {V : Type v} {law : D → V → Prop}
+    (ind : ParamIndependent law) {Target : D → V → Prop}
+    {d : D} {v : V} (holds : law d v) {v₀ : V} (fails : ¬ Target d v₀) :
+    ¬ (∀ d' v', law d' v' → Target d' v') :=
+  fun entails => ind.not_entails_dep entails fails holds
+
+/-- Sharp holding-witness biconditional: a satisfiable `V`-independent law entails `Target` iff `∀ v', Target v'`. -/
+theorem ParamIndependent.entails_iff_universal {D : Type u} {V : Type v} {law : D → V → Prop}
+    (ind : ParamIndependent law) {Target : V → Prop} {d : D} {v : V} (holds : law d v) :
+    (∀ d' v', law d' v' → Target v') ↔ ∀ v', Target v' :=
+  ⟨fun entails v' => entails d v' (ind d v v' holds),
+   fun univ _ v' _ => univ v'⟩
+
 end Becoming

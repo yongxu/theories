@@ -400,15 +400,13 @@ theorem lesson_foldl : ∀ (es : List Expr) (x : Teaching), lesson es x = es.fol
   | [], _ => rfl
   | e :: es, x => lesson_foldl es (send e x)
 
-/-- Every lesson is a course of the query process. -/
-theorem lesson_trace : ∀ (es : List Expr) (x : Teaching), Trace queryProcess x es (lesson es x)
-  | [], x => .nil x
-  | e :: es, x => .cons (rfl : send e x = deliver x e) (lesson_trace es (send e x))
+/-- Every lesson is a course of the query process (`Assurance.trace_ofMap_foldl`). -/
+theorem lesson_trace (es : List Expr) (x : Teaching) : Trace queryProcess x es (lesson es x) :=
+  (lesson_foldl es x).symm ▸ Assurance.trace_ofMap_foldl deliver es x
 
-/-- **The courses of the query process are exactly the lessons.** -/
+/-- **The courses of the query process are exactly the lessons** (`Assurance.trace_ofMap_iff`). -/
 theorem trace_iff {x y : Teaching} {es : List Expr} : Trace queryProcess x es y ↔ y = lesson es x :=
-  ⟨fun course => (ReducedRuns.trace_foldl course).trans (lesson_foldl es x).symm,
-   fun ends => ends ▸ lesson_trace es x⟩
+  (Assurance.trace_ofMap_iff deliver).trans ⟨fun h => h.trans (lesson_foldl es x).symm, fun h => h.trans (lesson_foldl es x)⟩
 
 /-- **The record follows the sender's program**, which is not the usual code's. -/
 theorem course_records_follow_sender {y : Teaching}

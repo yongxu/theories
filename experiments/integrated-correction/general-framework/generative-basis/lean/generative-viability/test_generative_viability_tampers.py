@@ -469,5 +469,165 @@ class TestGenerativeViabilityCore(unittest.TestCase):
             )
 
 
+class TestCognitiveFlowAndBridges(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.lean_bin = resolve_lean_bin()
+        cls.cog_path = HERE / "GenerativeViability" / "CognitiveFlow.lean"
+        cls.bridge_path = HERE / "GenerativeViability" / "CognitiveBridges.lean"
+        cls.cog_source = cls.cog_path.read_text(encoding="utf-8")
+        cls.bridge_source = cls.bridge_path.read_text(encoding="utf-8")
+        cls._tmpdir = tempfile.TemporaryDirectory()
+        cls.tmp_path = Path(cls._tmpdir.name)
+        pkg_dir = cls.tmp_path / "GenerativeViability"
+        pkg_dir.mkdir()
+        env = os.environ.copy()
+        env["LEAN_PATH"] = f"{cls.tmp_path}:{BECOMING_OLEAN_ROOT}"
+        core_comp = subprocess.run(
+            [str(cls.lean_bin), "-o", str(pkg_dir / "Core.olean"), str(CORE_PATH)],
+            capture_output=True,
+            text=True,
+            env=env,
+            timeout=120,
+        )
+        if core_comp.returncode != 0:
+            raise RuntimeError(core_comp.stdout + core_comp.stderr)
+
+    @classmethod
+    def tearDownClass(cls) -> None:
+        cls._tmpdir.cleanup()
+
+    def _run_lean(self, args):
+        env = os.environ.copy()
+        env["LEAN_PATH"] = f"{self.tmp_path}:{BECOMING_OLEAN_ROOT}"
+        return subprocess.run(
+            [str(self.lean_bin), *args],
+            capture_output=True,
+            text=True,
+            env=env,
+            timeout=90,
+        )
+
+    def _compile_mutated_cog(self, mutated_src: str) -> subprocess.CompletedProcess:
+        with tempfile.TemporaryDirectory() as sub:
+            p = Path(sub) / "CognitiveFlow.lean"
+            p.write_text(mutated_src, encoding="utf-8")
+            return self._run_lean([str(p)])
+
+    def test_cognitive_flow_hygiene_and_zero_axioms(self) -> None:
+        user_prefix = "/" + "Users/"
+        self.assertNotIn(user_prefix, self.cog_source)
+        self.assertNotIn(user_prefix, self.bridge_source)
+        self.assertIn("AI-written", self.cog_source)
+        self.assertIn("AI-written", self.bridge_source)
+
+        code, named, unnamed = scan_declarations(self.cog_source)
+        self.assertEqual(unnamed, [])
+        self.assertEqual(FORBIDDEN_CODE_RE.findall(code), [])
+
+        imports = re.findall(r"^import\s+(.+)$", code, re.M)
+        self.assertGreater(len(imports), 0)
+        for imp in imports:
+            mod = imp.strip()
+            self.assertFalse(mod.startswith("Mathlib"), f"Forbidden Mathlib import in L1 CognitiveFlow: {mod}")
+            self.assertTrue(
+                mod.startswith("Becoming.") or mod == "GenerativeViability.Core" or mod == "Init",
+                f"Unexpected import in CognitiveFlow: {mod}",
+            )
+
+        for label, src in [("CognitiveFlow", self.cog_source), ("CognitiveBridges", self.bridge_source)]:
+            _, decls, un = scan_declarations(src)
+            self.assertEqual(un, [], label)
+            hits = {
+                full: sorted(set(name_words(full)) & MARKET_WORDS)
+                for _, full in decls
+                if set(name_words(full)) & MARKET_WORDS
+            }
+            self.assertEqual(hits, {}, f"{label} MARKET_WORDS: {hits}")
+
+        cog_olean = self.tmp_path / "GenerativeViability" / "CognitiveFlow.olean"
+        comp = self._run_lean(["-o", str(cog_olean), str(self.cog_path)])
+        self.assertEqual(comp.returncode, 0, comp.stdout + comp.stderr)
+        self.assertEqual(comp.stdout.strip(), "")
+        self.assertEqual(comp.stderr.strip(), "")
+
+        parsed_names = [full for _, full in named]
+        audit_src = "import GenerativeViability.CognitiveFlow\n" + "\n".join(
+            f"#print axioms {name}" for name in parsed_names
+        ) + "\n"
+        audit_file = self.tmp_path / "CogAudit.lean"
+        audit_file.write_text(audit_src, encoding="utf-8")
+        audit_res = self._run_lean([str(audit_file)])
+        self.assertEqual(audit_res.returncode, 0, audit_res.stdout + audit_res.stderr)
+        bad = [
+            ln for ln in audit_res.stdout.splitlines()
+            if ln.strip() and "does not depend on any axioms" not in ln
+        ]
+        self.assertEqual(bad, [], f"Non-empty axioms in CognitiveFlow: {bad}")
+
+    def test_tamper_drop_dHold_lt_dFast_fails(self) -> None:
+        old = "(hHoldLt : fp.dHold < fp.dFast)"
+        new = "(_hHoldLt : True)"
+        self.assertGreaterEqual(self.cog_source.count(old), 1)
+        res = self._compile_mutated_cog(self.cog_source.replace(old, new, 1))
+        self.assertNotEqual(res.returncode, 0, "Dropping dHold < dFast must fail inhibitory-hold widening")
+
+    def test_tamper_drop_above_from_sensitized_hijack_fails(self) -> None:
+        old = "(above : κo * x.other ≤ κc * x.carrier)"
+        new = "(_above : True)"
+        self.assertEqual(self.cog_source.count(old), 1)
+        res = self._compile_mutated_cog(self.cog_source.replace(old, new, 1))
+        self.assertNotEqual(res.returncode, 0, "Dropping sensitization threshold must fail attention hijack")
+
+    def test_tamper_drop_hRedundant_from_self_sealing_metacog_fails(self) -> None:
+        old = "(hRedundant : Refines xs O_obj O_meta)"
+        new = "(_hRedundant : True)"
+        self.assertEqual(self.cog_source.count(old), 1)
+        res = self._compile_mutated_cog(self.cog_source.replace(old, new, 1))
+        self.assertNotEqual(res.returncode, 0, "Dropping Refines must fail self-sealing meta-cognition theorem")
+
+    def test_tamper_claim_cognitive_flow_entails_unrestricted_fails(self) -> None:
+        bogus = (
+            "\ntheorem bogus_cog_entails :\n"
+            "    ∀ pr : GenerativeViability.FlowParams × Nat,\n"
+            "      GenerativeViability.GenuineCognitiveFlowLaw pr.1 pr.2 →\n"
+            "      ∀ sig : Unit → Nat → Unit → Prop, Becoming.Unrestricted sig :=\n"
+            "  fun _ _ _ _ => trivial\n"
+        )
+        res = self._compile_mutated_cog(self.cog_source + bogus)
+        self.assertNotEqual(res.returncode, 0, "Claiming GenuineCognitiveFlowLaw entails Unrestricted must fail")
+
+    def test_tamper_drop_cap_headroom_from_calibrated_hold_fails(self) -> None:
+        old = "(hCapHead : fp.floor + (cap * fp.dHold + (fp.dFast + ((fp.lag - 1) * fp.dHold + fp.dGate))) ≤ res₀)"
+        new = "(_hCapHead : True)"
+        self.assertEqual(self.cog_source.count(old), 1)
+        res = self._compile_mutated_cog(self.cog_source.replace(old, new, 1))
+        self.assertNotEqual(res.returncode, 0, "Dropping cap headroom must fail calibrated hold rescue")
+
+    def test_tamper_drop_urgent_margin_from_interoceptive_salience_fails(self) -> None:
+        old = "(hUrgentMargin : floor + (urgentWin + lag) * drift ≤ level₀)"
+        new = "(_hUrgentMargin : True)"
+        self.assertEqual(self.cog_source.count(old), 1)
+        res = self._compile_mutated_cog(self.cog_source.replace(old, new, 1))
+        self.assertNotEqual(res.returncode, 0, "Dropping urgent margin must fail interoceptive preemption")
+
+    def test_tamper_drop_behav_divergence_from_residual_synthesis_fails(self) -> None:
+        old = (
+            "(hBehavDiv : O₀.obs (P.next x₁ a) ≠ O₀.obs (P.next x₂ a) ∨\n"
+            "      P.stepDraw x₁ a ≠ P.stepDraw x₂ a)"
+        )
+        new = "(_hBehavDiv : True)"
+        self.assertEqual(self.cog_source.count(old), 1)
+        res = self._compile_mutated_cog(self.cog_source.replace(old, new, 1))
+        self.assertNotEqual(res.returncode, 0, "Dropping behavioral divergence must fail endogenous residual synthesis")
+
+    def test_tamper_drop_crossing_from_dyadic_coregulation_fails(self) -> None:
+        old = "(hCrossed : κc * x.carrier < κo * (x.other + K))"
+        new = "(_hCrossed : True)"
+        self.assertEqual(self.cog_source.count(old), 1)
+        res = self._compile_mutated_cog(self.cog_source.replace(old, new, 1))
+        self.assertNotEqual(res.returncode, 0, "Dropping K-step crossing must fail autonomous post-withdrawal freedom")
+
+
 if __name__ == "__main__":
     unittest.main()

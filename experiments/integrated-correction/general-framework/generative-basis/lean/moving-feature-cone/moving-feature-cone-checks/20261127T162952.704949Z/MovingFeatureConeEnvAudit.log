@@ -1,0 +1,28 @@
+ENV_CONST	Becoming.MovingFeatureCone.two_stage_rotation_relapse	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	Becoming.MovingFeatureCone.schur_perturbation_cone_stability	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	Becoming.MovingFeatureCone.FP	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	Becoming.MovingFeatureCone.Intra	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	Becoming.MovingFeatureCone.eig2x2_latch3_iff_cone	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	Becoming.MovingFeatureCone.IsEig2x2	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	Becoming.MovingFeatureCone.fp_sandwich.match_1_1	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	Becoming.MovingFeatureCone.feature_delay_linear_fa_collapse	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	Becoming.MovingFeatureCone.intra_boundary_or_osc	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	Becoming.MovingFeatureCone.fp_sandwich	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	Becoming.MovingFeatureCone.eig2x2Top_ge_diag	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	Becoming.MovingFeatureCone.eig2x2Top._proof_1	[propext]	false	false	false
+ENV_CONST	Becoming.MovingFeatureCone.ep_implies_fp	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	Becoming.MovingFeatureCone.eig2x2_cone_tau_iff	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	Becoming.MovingFeatureCone.top_cone_iff	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	Becoming.MovingFeatureCone.eig2x2Top	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	Becoming.MovingFeatureCone.feature_delay_extra_headroom	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	Becoming.MovingFeatureCone.eig2x2Top._proof_2	[propext]	false	false	false
+ENV_CONST	Becoming.MovingFeatureCone.schur_woodbury_qr_reduction	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	Becoming.MovingFeatureCone.schur_effective_latch3_iff_cone	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	Becoming.MovingFeatureCone.Early	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	Becoming.MovingFeatureCone.schur_block_reduction	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	Becoming.MovingFeatureCone.eig2x2_cone_tau_iff.match_1_1	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	Becoming.MovingFeatureCone.eig2x2Top_char_eq	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	Becoming.MovingFeatureCone.feature_delay_headroom	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	Becoming.MovingFeatureCone.eig2x2_latch3_iff_cone.match_1_1	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	Becoming.MovingFeatureCone.EP	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_AUDIT_DONE COUNT=27

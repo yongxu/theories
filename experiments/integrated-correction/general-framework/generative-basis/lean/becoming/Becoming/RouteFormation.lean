@@ -570,15 +570,14 @@ def formationStep (s : Apparatus) : FormationMove → Apparatus
 def formationProcess : Process Apparatus FormationMove := Assurance.ofMap formationStep
 
 /-- Every list of moves is a course, ending where the moves take the start. -/
-theorem course_of_moves : ∀ (ms : List FormationMove) (s : Apparatus),
-    Trace formationProcess s ms (ms.foldl formationStep s)
-  | [], s => .nil s
-  | m :: ms, s => .cons (rfl : formationStep s m = formationStep s m) (course_of_moves ms _)
+theorem course_of_moves (ms : List FormationMove) (s : Apparatus) :
+    Trace formationProcess s ms (ms.foldl formationStep s) :=
+  Assurance.trace_ofMap_foldl formationStep ms s
 
 /-- **The courses end exactly where their moves take the start.** -/
 theorem trace_iff {s t : Apparatus} {ms : List FormationMove} :
     Trace formationProcess s ms t ↔ t = ms.foldl formationStep s :=
-  ⟨ReducedRuns.trace_foldl, fun ends => ends ▸ course_of_moves ms s⟩
+  Assurance.trace_ofMap_iff formationStep
 
 /-- **Every move keeps stock plus drawn.** -/
 theorem step_stock (s : Apparatus) :

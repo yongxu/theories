@@ -58,14 +58,10 @@ def Commuting (next : S → A → S) (reduced : Q → A → Q) (p : S → Q) : P
 def FibreConsistent (next : S → A → S) (p : S → Q) : Prop :=
   ∀ s t, p s = p t → ∀ a, p (next s a) = p (next t a)
 
-/-- A step of the law: its course is the fold of the law. -/
-theorem trace_iff {next : S → A → S} :
-    ∀ {s t : S} {word : List A}, Trace (ofMap next) s word t ↔ t = word.foldl next s
-  | _, _, [] => ⟨fun path => (trace_nil_iff.mp path).symm, fun same => trace_nil_iff.mpr same.symm⟩
-  | _, _, _ :: _ => ⟨fun path => match trace_cons_iff.mp path with
-      | ⟨_, step, rest⟩ => (trace_iff.mp rest).trans
-          (congrArg (fun x => List.foldl next x _) step),
-    fun same => .cons rfl (trace_iff.mpr same)⟩
+/-- A step of the law: its course is the fold of the law (`Assurance.trace_ofMap_iff`). -/
+theorem trace_iff {next : S → A → S} {s t : S} {word : List A} :
+    Trace (ofMap next) s word t ↔ t = word.foldl next s :=
+  Assurance.trace_ofMap_iff next
 
 /-- **A projection commutes with a reduced law exactly where the step factors through it** into
 the reduced process. -/

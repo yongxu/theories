@@ -159,15 +159,11 @@ end Branch
 
 /-- **Under a law of change, a plan completes exactly when the goal holds where the law
 takes the configuration.** -/
-theorem completes_ofMap_iff (f : S → A → S) {goal : S → Prop} :
-    ∀ (s : S) (plan : List A), Completes (ofMap f) free goal s plan ↔ goal (plan.foldl f s)
-  | _, [] => Iff.rfl
-  | s, a :: rest =>
-    ⟨fun ⟨_, every⟩ => (completes_ofMap_iff f (f s a) rest).mp (every (f s a) rfl).2,
-     fun held => ⟨⟨f s a, rfl⟩, fun t step => by
-       have moved : t = f s a := step
-       subst moved
-       exact ⟨trivial, (completes_ofMap_iff f (f s a) rest).mpr held⟩⟩⟩
+theorem completes_ofMap_iff (f : S → A → S) {goal : S → Prop} (s : S) (plan : List A) :
+    Completes (ofMap f) free goal s plan ↔ goal (plan.foldl f s) :=
+  (completes_iff_runs (ofMap_determined f)).trans
+    ⟨fun ⟨_, every⟩ => every _ (trace_ofMap_foldl f plan s),
+     fun held => ⟨⟨_, trace_ofMap_foldl f plan s⟩, fun _ path => ((trace_ofMap_iff f).mp path).symm ▸ held⟩⟩
 
 /-- **One move of a law of change secures a target exactly when the target holds at the
 successor.** -/

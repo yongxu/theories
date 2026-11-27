@@ -1414,24 +1414,6 @@ theorem evalCell3Term_endpoints {G : Double3Sig} {K : StrictTripleCat} (I : Sig3
     let eΓ := evalCell3Term_endpoints I hΓ
     ⟨eΓ.1.trans (eqCert_sound I.base hP), eΓ.2.trans (eqCert_sound I.base hQ)⟩
 
-theorem evalCell3Term_compH3_compat {G : Double3Sig} {K : StrictTripleCat} (I : Sig3Interp G K)
-    {Γ Δ : Cell3Term G} {P₁ P₂ Q₁ Q₂ : SqTerm G.toDoubleSig}
-    (h : HasEndpoints3 G (.compH3 Γ Δ) (.compH P₁ P₂) (.compH Q₁ Q₂)) :
-    K.right (K.c3Src (evalCell3Term I Γ)) = K.left (K.c3Src (evalCell3Term I Δ)) := by
-  cases h with
-  | compH3 hΓ hΔ hFP hFQ =>
-    rw [(evalCell3Term_endpoints I hΓ).1, (evalCell3Term_endpoints I hΔ).1]
-    exact (evalSqTerm_frame I.base hFP).2.2.2.trans (evalSqTerm_frame I.base hFQ).2.2.1.symm
-
-theorem evalCell3Term_compV3_compat {G : Double3Sig} {K : StrictTripleCat} (I : Sig3Interp G K)
-    {Γ Δ : Cell3Term G} {P₁ P₂ Q₁ Q₂ : SqTerm G.toDoubleSig}
-    (h : HasEndpoints3 G (.compV3 Γ Δ) (.compV P₁ P₂) (.compV Q₁ Q₂)) :
-    K.bot (K.c3Src (evalCell3Term I Γ)) = K.top (K.c3Src (evalCell3Term I Δ)) := by
-  cases h with
-  | compV3 hΓ hΔ hFP hFQ =>
-    rw [(evalCell3Term_endpoints I hΓ).1, (evalCell3Term_endpoints I hΔ).1]
-    exact (evalSqTerm_frame I.base hFP).2.1.trans (evalSqTerm_frame I.base hFQ).1.symm
-
 theorem evalCell3Term_compR_compat {G : Double3Sig} {K : StrictTripleCat} (I : Sig3Interp G K)
     {Γ Δ : Cell3Term G} {P Q Q' R : SqTerm G.toDoubleSig}
     (hΓ : HasEndpoints3 G Γ P Q) (hm : EqCert G.toDoubleSig Q Q') (hΔ : HasEndpoints3 G Δ Q' R) :

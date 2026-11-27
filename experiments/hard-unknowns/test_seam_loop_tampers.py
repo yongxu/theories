@@ -178,7 +178,8 @@ class TestSeamLoopTampers(unittest.TestCase):
     def test_tamper_5_inject_sorry_caught_by_scanner_and_audit(self) -> None:
         """Injecting `sorry` into `seamLoop_metaethical_firewall` is caught by scanner and `-O` audit."""
         target = (
-            "  have hMaster := MasterSpine.masterSpine_cannot_entail_unrestricted SeamLaw p f holds\n"
+            "  have hMaster : ¬ (∀ d' (sig' : Pos → Nat → F → Prop), SeamLaw d' → Unrestricted sig') :=\n"
+            "    fun entails => dynamicsLaw_cannot_entail_unrestricted holds p f (fun d' h sig' => entails d' sig' h)\n"
             "  have hCone := CausalConeDownstream.causal_cone_metaethical_firewall p f SeamLaw holds\n"
             "  have hPerf := PerformativeRecognition.performative_recognition_metaethical_firewall\n"
             "    p f SeamLaw holds sig outside\n"

@@ -1,0 +1,153 @@
+@GenerativeViability.l2_fep_coarse_blindness_vs_refined_flow_viability : ∀ {U Act : Type} (S : Finset U)
+  (q π lik : U → ℝ) (ifaceDraw : GenerativeViability.Partition U → ℕ) (O : GenerativeViability.Partition U) (a : Act)
+  (floorR resR : ℝ),
+  (∀ u ∈ S, 0 < π u) →
+    (∀ u ∈ S, 0 ≤ lik u) →
+      (∀ u ∈ S, lik u = 0 → q u = 0) →
+        (∀ u ∈ S, 0 ≤ q u) →
+          ∑ u ∈ S, q u = 1 →
+            (have loss := fun u x => -Real.log (lik u);
+              have p := fun u => π u * lik u;
+              have cO := ↑(ifaceDraw O);
+              GenerativeViability.l2Burden S q π loss ifaceDraw O a 1 = Becoming.FreeEnergy.freeEnergy S q p + cO ∧
+                (floorR + GenerativeViability.l2Burden S q π loss ifaceDraw O a 1 ≤ resR ↔
+                  Becoming.FreeEnergy.divergence S q (Becoming.FreeEnergy.posterior S p) ≤
+                    resR - floorR - cO + Real.log (∑ u ∈ S, p u))) ∧
+              (∀ (M : ObservationalFidelity.FinKernel (Fin 2) (Fin 2)) (α : ℝ),
+                  0 ≤ α →
+                    ∃ u,
+                      1 / 8 ≤
+                          ObservationalFidelity.rowDefect GenerativeViability.coarseProj32
+                            GenerativeViability.refinedMicroKernel M u ∧
+                        (1 - α) * (1 / 10) <
+                          ObservationalFidelity.rowDefect GenerativeViability.coarseProj32
+                            GenerativeViability.refinedMicroKernel M u) ∧
+                (∀ (u : Fin 3),
+                    ObservationalFidelity.rowDefect id GenerativeViability.refinedMicroKernel
+                        GenerativeViability.refinedMicroKernel u =
+                      0) ∧
+                  (∀ (w₀ : Bool),
+                      Becoming.Viability.Kernel
+                        (GenerativeViability.closedLoopProcess GenerativeViability.twoWorldPlant
+                          GenerativeViability.twoWorldXs GenerativeViability.twoWorldActs
+                          GenerativeViability.twoWorldIface [GenerativeViability.twoWorldProbe] false)
+                        (fun st => GenerativeViability.twoWorldPlant.floor ≤ st.res)
+                        (GenerativeViability.initClosedState GenerativeViability.twoWorldO₀ w₀ 6)) ∧
+                    GenerativeViability.GenuineCognitiveFlowLaw GenerativeViability.witnessFlowParams 7
+@GenerativeViability.l3_introspection_disturbance_vs_commuting_widening : ∀ {Rem : Type}
+  (A_probe : StarSubalgebra ℂ (Matrix (Fin 2) (Fin 2) ℂ)) (resp : Bool → Rem)
+  (states2 : List (QuantumOperatorLayer.DensityState (Fin 2)))
+  (remDebit2 : QuantumOperatorLayer.DensityState (Fin 2) → Rem → ℕ)
+  (compat2 : List (QuantumOperatorLayer.DensityState (Fin 2))),
+  QuantumOperatorLayer.plusState ∈ compat2 →
+    ∀ (scale : ℕ),
+      0 < scale →
+        (GenerativeViability.maxDisturbDraw QuantumOperatorLayer.pauliZProj
+                QuantumOperatorLayer.pauliZProj_isOrthoProjFamily QuantumOperatorLayer.pauliZ compat2 scale =
+              0 ∧
+            scale ≤
+                GenerativeViability.maxDisturbDraw QuantumOperatorLayer.pauliZProj
+                  QuantumOperatorLayer.pauliZProj_isOrthoProjFamily QuantumOperatorLayer.pauliX compat2 scale ∧
+              GenerativeViability.ExtLt
+                (GenerativeViability.projMeasTotalBurden A_probe QuantumOperatorLayer.pauliZProj
+                  QuantumOperatorLayer.pauliZProj_isOrthoProjFamily resp states2 remDebit2 QuantumOperatorLayer.pauliZ
+                  compat2 scale)
+                (GenerativeViability.projMeasTotalBurden A_probe QuantumOperatorLayer.pauliZProj
+                  QuantumOperatorLayer.pauliZProj_isOrthoProjFamily resp states2 remDebit2 QuantumOperatorLayer.pauliX
+                  compat2 scale)) ∧
+          let I := fun x => Unit;
+          let J := fun x => Bool;
+          have A₀ := QuantumOperatorLayer.localSubalgebra I J;
+          have B := QuantumOperatorLayer.drainWitnessOp I J () false true;
+          have A₁ := A₀ ⊔ StarAlgebra.adjoin ℂ {B};
+          have rhoP := QuantumOperatorLayer.drainWitnessState I J () ⋯;
+          have rhoM := GenerativeViability.drainMinusState I J () ⋯;
+          have stQ := [rhoP, rhoM];
+          have remQ := GenerativeViability.witnessRemDebit I J () false true 4;
+          let P₀ := QuantumOperatorLayer.centralProj I J;
+          have hP₀ := ⋯;
+          let P₁ := GenerativeViability.witnessProjFamily I J () false true;
+          have hP₁ := ⋯;
+          GenerativeViability.subalgebraHeadroom (↑A₀) stQ [false, true] remQ =
+              Becoming.EndogenousHeadroomDP.ExtNat.fin 4 ∧
+            GenerativeViability.subalgebraHeadroom (↑A₁) stQ [false, true] remQ =
+                Becoming.EndogenousHeadroomDP.ExtNat.fin 0 ∧
+              GenerativeViability.ExtLt
+                (GenerativeViability.projMeasTotalBurden A₁ P₁ hP₁ (fun b => !b) stQ remQ B stQ 1)
+                (GenerativeViability.projMeasTotalBurden A₀ P₀ hP₀ (fun x => false) stQ remQ B stQ 1)
+GenerativeViability.l2_stochastic_hold_precision_calibration_iff : ∀
+  (floorR resR T_pre fpr fnr lagR dFastR dHoldR dGateR : ℝ),
+  have baseHoldDraw := dFastR + (lagR - 1) * dHoldR + dGateR;
+  have expectedDraw := T_pre * fpr * dHoldR + ((1 - fnr) * baseHoldDraw + fnr * (lagR * dFastR + dGateR));
+  expectedDraw = baseHoldDraw + T_pre * fpr * dHoldR + fnr * (lagR - 1) * (dFastR - dHoldR) ∧
+    (floorR + expectedDraw ≤ resR ↔
+        T_pre * fpr * dHoldR + fnr * (lagR - 1) * (dFastR - dHoldR) ≤ resR - (floorR + baseHoldDraw)) ∧
+      (fnr = 0 → resR - (floorR + baseHoldDraw) < T_pre * fpr * dHoldR → resR < floorR + expectedDraw) ∧
+        (fpr = 0 →
+            resR - (floorR + baseHoldDraw) < fnr * (lagR - 1) * (dFastR - dHoldR) → resR < floorR + expectedDraw) ∧
+          8 < 1 + (6 * (9 / 20) * 1 + (3 + (3 - 1) * 1 + 1)) ∧
+            1 + (6 * (1 / 6) * 1 + (3 + (3 - 1) * 1 + 1)) = 8 ∧
+              1 + (6 * (11 / 20) * (9 / 20) ^ 2 * 1 + (3 + (3 - 1) * 1 + 1)) ≤ 8
+GenerativeViability.material_cognitive_metacognitive_periodic_table : ∀
+  (A_probe : StarSubalgebra ℂ (Matrix (Fin 2) (Fin 2) ℂ)),
+  (GenerativeViability.innerMetabolicOrbit 5 3
+          (GenerativeViability.totalMetabolicDraw
+            [{ metabolicDraw := 2, driftPerStep := 1, errorMargin := 4, attnWindow := 2 },
+              { metabolicDraw := 2, driftPerStep := 1, errorMargin := 4, attnWindow := 2 }])
+          4 <
+        2 ∧
+      (∀ (s : ℕ → Fin 3),
+          ¬(Becoming.ReadingSchedule.Within s GenerativeViability.f3_0 2 ∧
+              Becoming.ReadingSchedule.Within s GenerativeViability.f3_1 3 ∧
+                Becoming.ReadingSchedule.Within s GenerativeViability.f3_2 7)) ∧
+        (∀ (a : ℕ),
+            ¬Becoming.ReadingSchedule.Within
+                (GenerativeViability.habitFocus 1 2 Nat.two_pos Becoming.ChoiceCountCapture.Witness.counts fun x =>
+                  true)
+                false a) ∧
+          ∀ (u : ℕ),
+            GenerativeViability.coregFocus 1 2 Nat.two_pos GenerativeViability.deepLockedCounts 2 (fun x => true)
+                (2 + u) =
+              false) ∧
+    ((GenerativeViability.epiphenomenalNarrativeOrbit GenerativeViability.witnessFlowParams 7 8).res <
+          GenerativeViability.witnessFlowParams.floor ∧
+        GenerativeViability.GenuineCognitiveFlowLaw GenerativeViability.witnessFlowParams 7 ∧
+          Becoming.Viability.Kernel
+            (GenerativeViability.flowProcess
+              (GenerativeViability.inhibitoryHoldStep GenerativeViability.witnessFlowParams))
+            (fun st => GenerativeViability.witnessFlowParams.floor ≤ st.res)
+            (GenerativeViability.initFlowState GenerativeViability.witnessFlowParams
+              (GenerativeViability.confirmPreHoldReserve GenerativeViability.witnessFlowParams false 7
+                [true, false, true, false, true, false]))) ∧
+      (Becoming.OpenedCorrection.OpensAlong
+            (GenerativeViability.closedLoopProcess GenerativeViability.cogTensionPlant GenerativeViability.cogXs
+              GenerativeViability.cogActs GenerativeViability.cogIface [GenerativeViability.cogSynthProbe] false)
+            GenerativeViability.cogReading GenerativeViability.cogAcceptable GenerativeViability.cogExecutable
+            (GenerativeViability.initClosedState GenerativeViability.cogO₀ false 5)
+            (GenerativeViability.closedLoopStep GenerativeViability.cogTensionPlant GenerativeViability.cogXs
+              GenerativeViability.cogActs GenerativeViability.cogIface [GenerativeViability.cogSynthProbe] false
+              (GenerativeViability.initClosedState GenerativeViability.cogO₀ false 5)) ∧
+          Becoming.OpenedCorrection.OpensAlong
+              (GenerativeViability.closedLoopProcess GenerativeViability.xorPlant GenerativeViability.xsXor
+                GenerativeViability.actsXor GenerativeViability.ifaceZeroXor [GenerativeViability.pXorJoint] false)
+              GenerativeViability.xorReading GenerativeViability.xorAcceptable GenerativeViability.xorExecutable
+              (GenerativeViability.initClosedState GenerativeViability.oConstXor (false, false) 5)
+              (GenerativeViability.closedLoopStep GenerativeViability.xorPlant GenerativeViability.xsXor
+                GenerativeViability.actsXor GenerativeViability.ifaceZeroXor [GenerativeViability.pXorJoint] false
+                (GenerativeViability.initClosedState GenerativeViability.oConstXor (false, false) 5)) ∧
+            (∀ (M : ObservationalFidelity.FinKernel (Fin 2) (Fin 2)) (α : ℝ),
+                0 ≤ α →
+                  ∃ u,
+                    1 / 8 ≤
+                      ObservationalFidelity.rowDefect GenerativeViability.coarseProj32
+                        GenerativeViability.refinedMicroKernel M u) ∧
+              GenerativeViability.ExtLt
+                (GenerativeViability.projMeasTotalBurden A_probe QuantumOperatorLayer.pauliZProj
+                  QuantumOperatorLayer.pauliZProj_isOrthoProjFamily (fun b => b) [QuantumOperatorLayer.plusState]
+                  (fun x x_1 => 0) QuantumOperatorLayer.pauliZ [QuantumOperatorLayer.plusState] 1)
+                (GenerativeViability.projMeasTotalBurden A_probe QuantumOperatorLayer.pauliZProj
+                  QuantumOperatorLayer.pauliZProj_isOrthoProjFamily (fun b => b) [QuantumOperatorLayer.plusState]
+                  (fun x x_1 => 0) QuantumOperatorLayer.pauliX [QuantumOperatorLayer.plusState] 1)) ∧
+        ¬∀ (pr : GenerativeViability.FlowParams × ℕ),
+            GenerativeViability.GenuineCognitiveFlowLaw pr.1 pr.2 →
+              ∀ (sig : Unit → ℕ → Unit → Prop), Becoming.Unrestricted sig

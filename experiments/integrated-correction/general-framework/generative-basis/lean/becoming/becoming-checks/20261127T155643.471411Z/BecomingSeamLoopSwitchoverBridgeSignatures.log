@@ -1,0 +1,109 @@
+@Becoming.SeamLoopSwitchoverBridge.switchoverStep_upgrade_inv : ∀ {Epoch Site Env : Type}
+  {F : Becoming.OpenEndedComposition.EpochFamily Epoch Site Env} {AllowUpgrade : Epoch → Epoch → Prop}
+  {switchDraw : Epoch → Epoch → Site → Nat} {anchored : Bool} {st st' : F.State} {e' : Epoch}
+  {p' : (m : F.Mode e') × F.S e' m},
+  (Becoming.OpenEndedComposition.switchoverEpochProcess F AllowUpgrade switchDraw anchored).step st
+      (Becoming.OpenEndedComposition.EpochAct.upgrade e' p') st' →
+    st' = (Becoming.OpenEndedComposition.switchoverReserve switchDraw st.snd.fst e' st.fst, ⟨e', p'⟩) ∧
+      Becoming.OpenEndedComposition.SwitchoverHandoffGate F AllowUpgrade switchDraw anchored st.fst st.snd.fst e' p'
+@Becoming.SeamLoopSwitchoverBridge.trace_zeroSwitchDraw_iff_epoch : ∀ {Epoch Site Env : Type}
+  {F : Becoming.OpenEndedComposition.EpochFamily Epoch Site Env} {AllowUpgrade : Epoch → Epoch → Prop} {anchored : Bool}
+  {s₀ s₁ : F.State} {acts : List (Becoming.OpenEndedComposition.EpochAct F)},
+  Generative.Trace (Becoming.OpenEndedComposition.switchoverEpochProcess F AllowUpgrade (fun x x_1 x_2 => 0) anchored)
+      s₀ acts s₁ ↔
+    Generative.Trace (Becoming.OpenEndedComposition.epochProcess F AllowUpgrade anchored) s₀ acts s₁
+@Becoming.SeamLoopSwitchoverBridge.reach_zeroSwitchDraw_iff_epoch : ∀ {Epoch Site Env : Type}
+  {F : Becoming.OpenEndedComposition.EpochFamily Epoch Site Env} {AllowUpgrade : Epoch → Epoch → Prop} {anchored : Bool}
+  {s₀ s₁ : F.State},
+  Becoming.Reach (Becoming.OpenEndedComposition.switchoverEpochProcess F AllowUpgrade (fun x x_1 x_2 => 0) anchored) s₀
+      s₁ ↔
+    Becoming.Reach (Becoming.OpenEndedComposition.epochProcess F AllowUpgrade anchored) s₀ s₁
+@Becoming.SeamLoopSwitchoverBridge.detected_upgrade_preserves_switchover_kernel_on_run : ∀
+  {S A Obs Epoch Site Env : Type} {Ctrl : Generative.Process S A} (r : Becoming.Run Ctrl)
+  (F : Becoming.OpenEndedComposition.EpochFamily Epoch Site Env) (AllowUpgrade : Epoch → Epoch → Prop)
+  (switchDraw : Epoch → Epoch → Site → Nat),
+  (∀ (site : Site), Becoming.RegimeMargin.Coupled.Indexed.Rises Becoming.RegimeMargin.Drawn.whole (F.G site)) →
+    ∀ (π : S → F.State) (φ : A → Becoming.OpenEndedComposition.EpochAct F),
+      (∀ (x : S) (a : A) (y : S),
+          Ctrl.step x a y →
+            (Becoming.OpenEndedComposition.switchoverClosedProcess F AllowUpgrade switchDraw).step (π x) (φ a) (π y)) →
+        ∀ (obs : S → Obs) (detect : List Obs → Bool) (t_det : Nat) (e_next : Epoch)
+          (p_next : (m : F.Mode e_next) × F.S e_next m),
+          detect (Becoming.PremiseRecognition.tracePrefix (Becoming.PremiseRecognition.upStreamOf obs r.state) t_det) =
+              true →
+            (detect
+                    (Becoming.PremiseRecognition.tracePrefix (Becoming.PremiseRecognition.upStreamOf obs r.state)
+                      t_det) =
+                  true →
+                φ (r.act t_det) = Becoming.OpenEndedComposition.EpochAct.upgrade e_next p_next) →
+              Generative.Trace (Becoming.OpenEndedComposition.switchoverClosedProcess F AllowUpgrade switchDraw)
+                  (π (r.state 0)) (List.map φ (r.window 0 t_det)) (π (r.state t_det)) ∧
+                F.AnchorStep (π (r.state t_det)).snd.fst e_next ∧
+                  Becoming.Viability.Kernel
+                      (Becoming.OpenEndedComposition.switchoverClosedProcess F AllowUpgrade switchDraw)
+                      (Becoming.OpenEndedComposition.epochClosedGuard F e_next) (π (r.state (t_det + 1))) ∧
+                    (∀ (k : Nat),
+                        Generative.Trace
+                          (Becoming.OpenEndedComposition.switchoverClosedProcess F AllowUpgrade switchDraw)
+                          (π (r.state (t_det + 1))) (List.map φ (r.window (t_det + 1) k))
+                          (π (r.state (t_det + 1 + k)))) ∧
+                      ∀ (t : Nat),
+                        t_det + 1 ≤ t →
+                          Becoming.OpenEndedComposition.epochClosedGuard F e_next (π (r.state t)) ∧
+                            F.AnchorStep e_next (π (r.state t)).snd.fst
+@Becoming.SeamLoopSwitchoverBridge.detected_upgrade_zero_draw_recovers_epoch : ∀ {S A Obs Epoch Site Env : Type}
+  {Ctrl : Generative.Process S A} (r : Becoming.Run Ctrl) (F : Becoming.OpenEndedComposition.EpochFamily Epoch Site Env)
+  (AllowUpgrade : Epoch → Epoch → Prop),
+  (∀ (site : Site), Becoming.RegimeMargin.Coupled.Indexed.Rises Becoming.RegimeMargin.Drawn.whole (F.G site)) →
+    ∀ (π : S → F.State) (φ : A → Becoming.OpenEndedComposition.EpochAct F),
+      (∀ (x : S) (a : A) (y : S),
+          Ctrl.step x a y → (Becoming.OpenEndedComposition.epochClosedProcess F AllowUpgrade).step (π x) (φ a) (π y)) →
+        ∀ (obs : S → Obs) (detect : List Obs → Bool) (t_det : Nat) (e_next : Epoch)
+          (p_next : (m : F.Mode e_next) × F.S e_next m),
+          detect (Becoming.PremiseRecognition.tracePrefix (Becoming.PremiseRecognition.upStreamOf obs r.state) t_det) =
+              true →
+            (detect
+                    (Becoming.PremiseRecognition.tracePrefix (Becoming.PremiseRecognition.upStreamOf obs r.state)
+                      t_det) =
+                  true →
+                φ (r.act t_det) = Becoming.OpenEndedComposition.EpochAct.upgrade e_next p_next) →
+              Generative.Trace (Becoming.OpenEndedComposition.epochClosedProcess F AllowUpgrade) (π (r.state 0))
+                  (List.map φ (r.window 0 t_det)) (π (r.state t_det)) ∧
+                F.AnchorStep (π (r.state t_det)).snd.fst e_next ∧
+                  Becoming.Viability.Kernel (Becoming.OpenEndedComposition.epochClosedProcess F AllowUpgrade)
+                      (Becoming.OpenEndedComposition.epochClosedGuard F e_next) (π (r.state (t_det + 1))) ∧
+                    (∀ (k : Nat),
+                        Generative.Trace (Becoming.OpenEndedComposition.epochClosedProcess F AllowUpgrade)
+                          (π (r.state (t_det + 1))) (List.map φ (r.window (t_det + 1) k))
+                          (π (r.state (t_det + 1 + k)))) ∧
+                      ∀ (t : Nat),
+                        t_det + 1 ≤ t →
+                          Becoming.OpenEndedComposition.epochClosedGuard F e_next (π (r.state t)) ∧
+                            F.AnchorStep e_next (π (r.state t)).snd.fst
+Becoming.SeamLoopSwitchoverBridge.switchover_reserve7_refused_despite_detect : True →
+  (Becoming.OpenEndedComposition.SwitchoverHandoffGate Becoming.SeamLoopSwitchoverBridge.BFamily
+        Becoming.OpenEndedComposition.SwitchoverDrawWitness.allow
+        Becoming.OpenEndedComposition.SwitchoverDrawWitness.switchDraw true (fun x => 7) false true ⟨(), 1⟩ →
+      False) ∧
+    ∀ (p p' : (_ : Unit) × Nat) (st' : Becoming.SeamLoopSwitchoverBridge.BFamily.State),
+      ¬(Becoming.OpenEndedComposition.switchoverClosedProcess Becoming.SeamLoopSwitchoverBridge.BFamily
+              Becoming.OpenEndedComposition.SwitchoverDrawWitness.allow
+              Becoming.OpenEndedComposition.SwitchoverDrawWitness.switchDraw).step
+          (fun x => 7, ⟨false, p⟩) (Becoming.OpenEndedComposition.EpochAct.upgrade true p') st'
+Becoming.SeamLoopSwitchoverBridge.r12Orbit_post_epoch : ∀ (k : Nat),
+  (Becoming.SeamLoopSwitchoverBridge.r12Orbit (k + 1)).snd.snd.fst = true
+Becoming.SeamLoopSwitchoverBridge.switchover_reserve12_admitted_on_run : Becoming.SeamLoopSwitchoverBridge.r12Detect
+      (Becoming.PremiseRecognition.tracePrefix
+        (Becoming.PremiseRecognition.upStreamOf (fun cs => cs.snd.fst ())
+          Becoming.SeamLoopSwitchoverBridge.r12Run.state)
+        0) =
+    true ∧
+  Becoming.SeamLoopSwitchoverBridge.r12Run.act 0 = Becoming.OpenEndedComposition.EpochAct.upgrade true ⟨(), 1⟩ ∧
+    (Becoming.SeamLoopSwitchoverBridge.r12Run.state 1).snd.fst () = 7 ∧
+      Becoming.Viability.Kernel
+          (Becoming.OpenEndedComposition.switchoverClosedProcess Becoming.SeamLoopSwitchoverBridge.BFamily
+            Becoming.OpenEndedComposition.SwitchoverDrawWitness.allow
+            Becoming.OpenEndedComposition.SwitchoverDrawWitness.switchDraw)
+          (Becoming.OpenEndedComposition.epochClosedGuard Becoming.SeamLoopSwitchoverBridge.BFamily true)
+          (Becoming.SeamLoopSwitchoverBridge.r12Run.state 1).snd ∧
+        ∀ (t : Nat), 1 ≤ t → 3 ≤ (Becoming.SeamLoopSwitchoverBridge.r12Run.state t).snd.fst ()
