@@ -1,0 +1,316 @@
+@QuantumOperatorLayer.IsPosDef.add : ∀ {n : Type u_1} [inst : Fintype n] {A B : Matrix n n ℂ},
+  QuantumOperatorLayer.IsPosDef A → QuantumOperatorLayer.IsPosDef B → QuantumOperatorLayer.IsPosDef (A + B)
+@QuantumOperatorLayer.SpectralWitness.commute_funcApply : ∀ {n : Type u_1} [inst : Fintype n] [inst_1 : DecidableEq n]
+  {A : Matrix n n ℂ} (w : QuantumOperatorLayer.SpectralWitness A) {C : Matrix n n ℂ},
+  C * A = A * C → ∀ (f : ℝ → ℝ), C * w.funcApply f = w.funcApply f * C
+@QuantumOperatorLayer.PosSpectralWitness.sqrt_eq_of_eq : ∀ {n : Type u_1} [inst : Fintype n] [inst_1 : DecidableEq n]
+  {A : Matrix n n ℂ} (w₁ w₂ : QuantumOperatorLayer.PosSpectralWitness A), w₁.sqrt = w₂.sqrt
+@QuantumOperatorLayer.PosSpectralWitness.invSqrt_eq_of_eq : ∀ {n : Type u_1} [inst : Fintype n] [inst_1 : DecidableEq n]
+  {A : Matrix n n ℂ} (w₁ w₂ : QuantumOperatorLayer.PosSpectralWitness A), w₁.invSqrt = w₂.invSqrt
+QuantumOperatorLayer.complex_norm_sq_eq_mul_conj_re : ∀ (z : ℂ), ‖z‖ ^ 2 = (z * star z).re
+@QuantumOperatorLayer.normSq_gram_eq : ∀ {α : Type u_1} {β : Type u_2} [inst : Fintype α] [inst_1 : Fintype β]
+  (u : α → β → ℂ), ∑ p, ∑ q, ‖∑ j, u j p * star (u j q)‖ ^ 2 = ∑ j, ∑ j', ‖∑ p, u j p * star (u j' p)‖ ^ 2
+@QuantumOperatorLayer.petzChannel_apply : ∀ {ι : Type u_1} {m : Type u_2} {n : Type u_3} [inst : Fintype ι]
+  [inst_1 : Fintype m] [inst_2 : DecidableEq m] [inst_3 : Fintype n] [inst_4 : DecidableEq n]
+  (Φ : QuantumOperatorLayer.KrausChannel ι m n) {σmat : Matrix m m ℂ}
+  (σw : QuantumOperatorLayer.PosSpectralWitness σmat) (τw : QuantumOperatorLayer.PosSpectralWitness (Φ.apply σmat))
+  (Y : Matrix n n ℂ),
+  (QuantumOperatorLayer.petzChannel Φ σw τw).apply Y = σw.sqrt * Φ.adjoint (τw.invSqrt * Y * τw.invSqrt) * σw.sqrt
+@QuantumOperatorLayer.petz_is_cptp : ∀ {ι : Type u_1} {m : Type u_2} {n : Type u_3} [inst : Fintype ι]
+  [inst_1 : Fintype m] [inst_2 : DecidableEq m] [inst_3 : Fintype n] [inst_4 : DecidableEq n]
+  (Φ : QuantumOperatorLayer.KrausChannel ι m n) {σmat : Matrix m m ℂ}
+  (σw : QuantumOperatorLayer.PosSpectralWitness σmat) (τw : QuantumOperatorLayer.PosSpectralWitness (Φ.apply σmat)),
+  ∑ k, ((QuantumOperatorLayer.petzChannel Φ σw τw).K k).conjTranspose * (QuantumOperatorLayer.petzChannel Φ σw τw).K k =
+      1 ∧
+    (∀ (X : Matrix n n ℂ),
+        QuantumOperatorLayer.IsPosSemidef X →
+          QuantumOperatorLayer.IsPosSemidef ((QuantumOperatorLayer.petzChannel Φ σw τw).apply X)) ∧
+      ∀ (X : Matrix n n ℂ), ((QuantumOperatorLayer.petzChannel Φ σw τw).apply X).trace = X.trace
+@QuantumOperatorLayer.petz_fixes_reference : ∀ {ι : Type u_1} {m : Type u_2} {n : Type u_3} [inst : Fintype ι]
+  [inst_1 : Fintype m] [inst_2 : DecidableEq m] [inst_3 : Fintype n] [inst_4 : DecidableEq n]
+  (Φ : QuantumOperatorLayer.KrausChannel ι m n) {σmat : Matrix m m ℂ}
+  (σw : QuantumOperatorLayer.PosSpectralWitness σmat) (τw : QuantumOperatorLayer.PosSpectralWitness (Φ.apply σmat)),
+  (QuantumOperatorLayer.petzChannel Φ σw τw).apply (Φ.apply σmat) = σmat
+@QuantumOperatorLayer.petz_unitary_exact_recovery : ∀ {m : Type u_1} [inst : Fintype m] [inst_1 : DecidableEq m]
+  (U : Matrix m m ℂ) (hU : QuantumOperatorLayer.IsUnitary U) {σmat : Matrix m m ℂ}
+  (σw : QuantumOperatorLayer.PosSpectralWitness σmat)
+  (τw : QuantumOperatorLayer.PosSpectralWitness ((QuantumOperatorLayer.unitaryChannel U hU).apply σmat))
+  (X : Matrix m m ℂ),
+  (QuantumOperatorLayer.petzChannel (QuantumOperatorLayer.unitaryChannel U hU) σw τw).apply
+      ((QuantumOperatorLayer.unitaryChannel U hU).apply X) =
+    X
+@QuantumOperatorLayer.sectorCommUnit_apply_same : ∀ {Λ : Type u_1} [inst : DecidableEq Λ] (I : Λ → Type u_2)
+  (J : Λ → Type u_3) [inst_1 : (α : Λ) → DecidableEq (I α)] [inst_2 : (α : Λ) → DecidableEq (J α)] (α : Λ) (j k : J α)
+  (i i' : I α) (j₁ j₂ : J α),
+  QuantumOperatorLayer.sectorCommUnit I J α j k ⟨α, (i, j₁)⟩ ⟨α, (i', j₂)⟩ = if i = i' ∧ j₁ = j ∧ j₂ = k then 1 else 0
+@QuantumOperatorLayer.sectorCommUnit_apply_ne_left : ∀ {Λ : Type u_1} [inst : DecidableEq Λ] (I : Λ → Type u_2)
+  (J : Λ → Type u_3) [inst_1 : (α : Λ) → DecidableEq (I α)] [inst_2 : (α : Λ) → DecidableEq (J α)] {α β : Λ},
+  β ≠ α →
+    ∀ (j k : J α) (i : I β) (j₁ : J β) (q : QuantumOperatorLayer.PetzSectorIdx I J),
+      QuantumOperatorLayer.sectorCommUnit I J α j k ⟨β, (i, j₁)⟩ q = 0
+@QuantumOperatorLayer.sectorCommUnit_apply_ne_right : ∀ {Λ : Type u_1} [inst : DecidableEq Λ] (I : Λ → Type u_2)
+  (J : Λ → Type u_3) [inst_1 : (α : Λ) → DecidableEq (I α)] [inst_2 : (α : Λ) → DecidableEq (J α)] {α γ : Λ},
+  γ ≠ α →
+    ∀ (j k : J α) (p : QuantumOperatorLayer.PetzSectorIdx I J) (i' : I γ) (j₂ : J γ),
+      QuantumOperatorLayer.sectorCommUnit I J α j k p ⟨γ, (i', j₂)⟩ = 0
+@QuantumOperatorLayer.sectorCommUnit_conjTranspose : ∀ {Λ : Type u_1} [inst : DecidableEq Λ] (I : Λ → Type u_2)
+  (J : Λ → Type u_3) [inst_1 : (α : Λ) → DecidableEq (I α)] [inst_2 : (α : Λ) → DecidableEq (J α)] (α : Λ) (j k : J α),
+  (QuantumOperatorLayer.sectorCommUnit I J α j k).conjTranspose = QuantumOperatorLayer.sectorCommUnit I J α k j
+@QuantumOperatorLayer.mul_sectorCommUnit_same_apply : ∀ {Λ : Type u_1} [inst : Fintype Λ] [inst_1 : DecidableEq Λ]
+  (I : Λ → Type u_2) (J : Λ → Type u_3) [inst_2 : (α : Λ) → Fintype (I α)] [inst_3 : (α : Λ) → DecidableEq (I α)]
+  [inst_4 : (α : Λ) → Fintype (J α)] [inst_5 : (α : Λ) → DecidableEq (J α)]
+  (M : Matrix (QuantumOperatorLayer.PetzSectorIdx I J) (QuantumOperatorLayer.PetzSectorIdx I J) ℂ) (α : Λ) (j k : J α)
+  (p : QuantumOperatorLayer.PetzSectorIdx I J) (i₂ : I α) (j₂ : J α),
+  (M * QuantumOperatorLayer.sectorCommUnit I J α j k) p ⟨α, (i₂, j₂)⟩ = if j₂ = k then M p ⟨α, (i₂, j)⟩ else 0
+@QuantumOperatorLayer.mul_sectorCommUnit_ne_apply : ∀ {Λ : Type u_1} [inst : Fintype Λ] [inst_1 : DecidableEq Λ]
+  (I : Λ → Type u_2) (J : Λ → Type u_3) [inst_2 : (α : Λ) → Fintype (I α)] [inst_3 : (α : Λ) → DecidableEq (I α)]
+  [inst_4 : (α : Λ) → Fintype (J α)] [inst_5 : (α : Λ) → DecidableEq (J α)]
+  (M : Matrix (QuantumOperatorLayer.PetzSectorIdx I J) (QuantumOperatorLayer.PetzSectorIdx I J) ℂ) {α γ : Λ},
+  γ ≠ α →
+    ∀ (j k : J α) (p : QuantumOperatorLayer.PetzSectorIdx I J) (i₂ : I γ) (j₂ : J γ),
+      (M * QuantumOperatorLayer.sectorCommUnit I J α j k) p ⟨γ, (i₂, j₂)⟩ = 0
+@QuantumOperatorLayer.sectorCommUnit_mul_same_apply : ∀ {Λ : Type u_1} [inst : Fintype Λ] [inst_1 : DecidableEq Λ]
+  (I : Λ → Type u_2) (J : Λ → Type u_3) [inst_2 : (α : Λ) → Fintype (I α)] [inst_3 : (α : Λ) → DecidableEq (I α)]
+  [inst_4 : (α : Λ) → Fintype (J α)] [inst_5 : (α : Λ) → DecidableEq (J α)]
+  (M : Matrix (QuantumOperatorLayer.PetzSectorIdx I J) (QuantumOperatorLayer.PetzSectorIdx I J) ℂ) (α : Λ) (j k : J α)
+  (i₁ : I α) (j₁ : J α) (q : QuantumOperatorLayer.PetzSectorIdx I J),
+  (QuantumOperatorLayer.sectorCommUnit I J α j k * M) ⟨α, (i₁, j₁)⟩ q = if j₁ = j then M ⟨α, (i₁, k)⟩ q else 0
+@QuantumOperatorLayer.sectorCommUnit_mul_ne_apply : ∀ {Λ : Type u_1} [inst : Fintype Λ] [inst_1 : DecidableEq Λ]
+  (I : Λ → Type u_2) (J : Λ → Type u_3) [inst_2 : (α : Λ) → Fintype (I α)] [inst_3 : (α : Λ) → DecidableEq (I α)]
+  [inst_4 : (α : Λ) → Fintype (J α)] [inst_5 : (α : Λ) → DecidableEq (J α)]
+  (M : Matrix (QuantumOperatorLayer.PetzSectorIdx I J) (QuantumOperatorLayer.PetzSectorIdx I J) ℂ) {α β : Λ},
+  β ≠ α →
+    ∀ (j k : J α) (i₁ : I β) (j₁ : J β) (q : QuantumOperatorLayer.PetzSectorIdx I J),
+      (QuantumOperatorLayer.sectorCommUnit I J α j k * M) ⟨β, (i₁, j₁)⟩ q = 0
+@QuantumOperatorLayer.isSectorLocal_iff_commute_sectorCommUnit : ∀ {Λ : Type u_1} [inst : Fintype Λ]
+  [inst_1 : DecidableEq Λ] (I : Λ → Type u_2) (J : Λ → Type u_3) [inst_2 : (α : Λ) → Fintype (I α)]
+  [inst_3 : (α : Λ) → DecidableEq (I α)] [inst_4 : (α : Λ) → Fintype (J α)] [inst_5 : (α : Λ) → DecidableEq (J α)]
+  (M : Matrix (QuantumOperatorLayer.PetzSectorIdx I J) (QuantumOperatorLayer.PetzSectorIdx I J) ℂ),
+  QuantumOperatorLayer.IsSectorLocal I J M ↔
+    ∀ (α : Λ) (j k : J α),
+      M * QuantumOperatorLayer.sectorCommUnit I J α j k = QuantumOperatorLayer.sectorCommUnit I J α j k * M
+@QuantumOperatorLayer.IsSectorLocal.mul : ∀ {Λ : Type u_1} [inst : Fintype Λ] [DecidableEq Λ] (I : Λ → Type u_2)
+  (J : Λ → Type u_3) [inst_2 : (α : Λ) → Fintype (I α)] [(α : Λ) → DecidableEq (I α)] [inst_4 : (α : Λ) → Fintype (J α)]
+  [(α : Λ) → DecidableEq (J α)]
+  {M N : Matrix (QuantumOperatorLayer.PetzSectorIdx I J) (QuantumOperatorLayer.PetzSectorIdx I J) ℂ},
+  QuantumOperatorLayer.IsSectorLocal I J M →
+    QuantumOperatorLayer.IsSectorLocal I J N → QuantumOperatorLayer.IsSectorLocal I J (M * N)
+@QuantumOperatorLayer.IsSectorLocal.funcApply : ∀ {Λ : Type u_1} [inst : Fintype Λ] [inst_1 : DecidableEq Λ]
+  (I : Λ → Type u_2) (J : Λ → Type u_3) [inst_2 : (α : Λ) → Fintype (I α)] [inst_3 : (α : Λ) → DecidableEq (I α)]
+  [inst_4 : (α : Λ) → Fintype (J α)] [inst_5 : (α : Λ) → DecidableEq (J α)]
+  {A : Matrix (QuantumOperatorLayer.PetzSectorIdx I J) (QuantumOperatorLayer.PetzSectorIdx I J) ℂ},
+  QuantumOperatorLayer.IsSectorLocal I J A →
+    ∀ (w : QuantumOperatorLayer.SpectralWitness A) (f : ℝ → ℝ), QuantumOperatorLayer.IsSectorLocal I J (w.funcApply f)
+@QuantumOperatorLayer.sectorCondExp_adjoint_eq_apply : ∀ {Λ : Type u_1} [inst : Fintype Λ] [inst_1 : DecidableEq Λ]
+  (I : Λ → Type u_2) (J : Λ → Type u_3) [inst_2 : (α : Λ) → Fintype (I α)] [inst_3 : (α : Λ) → DecidableEq (I α)]
+  [inst_4 : (α : Λ) → Fintype (J α)] [inst_5 : (α : Λ) → DecidableEq (J α)] [inst_6 : ∀ (α : Λ), Nonempty (J α)]
+  (Y : Matrix (QuantumOperatorLayer.PetzSectorIdx I J) (QuantumOperatorLayer.PetzSectorIdx I J) ℂ),
+  (QuantumOperatorLayer.sectorCondExpKraus I J).adjoint Y = (QuantumOperatorLayer.sectorCondExpKraus I J).apply Y
+@QuantumOperatorLayer.sectorCondExp_fixes_local : ∀ {Λ : Type u_1} [inst : Fintype Λ] [inst_1 : DecidableEq Λ]
+  (I : Λ → Type u_2) (J : Λ → Type u_3) [inst_2 : (α : Λ) → Fintype (I α)] [inst_3 : (α : Λ) → DecidableEq (I α)]
+  [inst_4 : (α : Λ) → Fintype (J α)] [inst_5 : (α : Λ) → DecidableEq (J α)] [inst_6 : ∀ (α : Λ), Nonempty (J α)]
+  {M : Matrix (QuantumOperatorLayer.PetzSectorIdx I J) (QuantumOperatorLayer.PetzSectorIdx I J) ℂ},
+  QuantumOperatorLayer.IsSectorLocal I J M → (QuantumOperatorLayer.sectorCondExpKraus I J).apply M = M
+@QuantumOperatorLayer.petz_condExp_exact_recovery : ∀ {Λ : Type u_1} [inst : Fintype Λ] [inst_1 : DecidableEq Λ]
+  (I : Λ → Type u_2) (J : Λ → Type u_3) [inst_2 : (α : Λ) → Fintype (I α)] [inst_3 : (α : Λ) → DecidableEq (I α)]
+  [inst_4 : (α : Λ) → Fintype (J α)] [inst_5 : (α : Λ) → DecidableEq (J α)] [inst_6 : ∀ (α : Λ), Nonempty (J α)]
+  (σ : QuantumOperatorLayer.DensityState (QuantumOperatorLayer.PetzSectorIdx I J)),
+  QuantumOperatorLayer.IsSectorLocal I J σ.mat →
+    ∀ (σw : QuantumOperatorLayer.PosSpectralWitness σ.mat)
+      (τw : QuantumOperatorLayer.PosSpectralWitness ((QuantumOperatorLayer.sectorCondExpKraus I J).apply σ.mat))
+      {ρ : Matrix (QuantumOperatorLayer.PetzSectorIdx I J) (QuantumOperatorLayer.PetzSectorIdx I J) ℂ},
+      QuantumOperatorLayer.IsSectorLocal I J ρ →
+        (QuantumOperatorLayer.petzChannel (QuantumOperatorLayer.sectorCondExpKraus I J) σw τw).apply
+            ((QuantumOperatorLayer.sectorCondExpKraus I J).apply ρ) =
+          ρ
+QuantumOperatorLayer.petz_ampDamp_nonrecovery_witness : have σ := QuantumOperatorLayer.DensityState.maxMixed (Fin 2);
+have ρ := QuantumOperatorLayer.DensityState.pure ![0, 1] ⋯;
+∃ σw τw,
+  (QuantumOperatorLayer.petzChannel QuantumOperatorLayer.ampDampHalfChannel σw τw).apply
+        (QuantumOperatorLayer.ampDampHalfChannel.apply ρ.mat) ≠
+      ρ.mat ∧
+    QuantumOperatorLayer.traceDist
+          ((QuantumOperatorLayer.petzChannel QuantumOperatorLayer.ampDampHalfChannel σw τw).applyDensity
+            (QuantumOperatorLayer.ampDampHalfChannel.applyDensity ρ))
+          ρ =
+        1 / 3 ∧
+      0 <
+        QuantumOperatorLayer.traceDist
+          ((QuantumOperatorLayer.petzChannel QuantumOperatorLayer.ampDampHalfChannel σw τw).applyDensity
+            (QuantumOperatorLayer.ampDampHalfChannel.applyDensity ρ))
+          ρ
+@QuantumOperatorLayer.entanglementFidelity_nonneg : ∀ {ι : Type u_1} {m : Type u_2} [inst : Fintype ι]
+  [inst_1 : Fintype m] [inst_2 : DecidableEq m] (σ : Matrix m m ℂ) (Ψ : QuantumOperatorLayer.KrausChannel ι m m),
+  0 ≤ QuantumOperatorLayer.entanglementFidelity σ Ψ
+@QuantumOperatorLayer.bkZ_le_one : ∀ {ι : Type u_1} {ι' : Type u_2} {m : Type u_3} {n : Type u_4} [inst : Fintype ι]
+  [DecidableEq ι] [inst_2 : Fintype ι'] [DecidableEq ι'] [inst_4 : Fintype m] [inst_5 : DecidableEq m]
+  [inst_6 : Fintype n] [inst_7 : DecidableEq n] (Φ : QuantumOperatorLayer.KrausChannel ι m n)
+  (R : QuantumOperatorLayer.KrausChannel ι' n m) (σ : QuantumOperatorLayer.DensityState m)
+  (wσ : QuantumOperatorLayer.PosSpectralWitness σ.mat) (wτ : QuantumOperatorLayer.PosSpectralWitness (Φ.apply σ.mat)),
+  ∑ pq, ‖∑ j, QuantumOperatorLayer.bkAop wσ wτ R j pq.1 * star (QuantumOperatorLayer.bkAop wσ wτ R j pq.2)‖ ^ 2 ≤ 1
+@QuantumOperatorLayer.sum4_swap_prod : ∀ {ι' : Type u_1} {ι : Type u_2} {P : Type u_3} [inst : Fintype ι']
+  [inst_1 : Fintype ι] [inst_2 : Fintype P] (f : ι' → ι → P → P → ℂ),
+  ∑ j, ∑ k, ∑ p, ∑ q, f j k p q = ∑ p, ∑ q, ∑ j, ∑ k, f j k p q
+@QuantumOperatorLayer.bkPetzTrace_eq : ∀ {ι : Type u_1} {m : Type u_2} {n : Type u_3} [inst : Fintype ι] [DecidableEq ι]
+  [inst_2 : Fintype m] [inst_3 : DecidableEq m] [inst_4 : Fintype n] [inst_5 : DecidableEq n]
+  (Φ : QuantumOperatorLayer.KrausChannel ι m n) (σ : QuantumOperatorLayer.DensityState m)
+  (wσ : QuantumOperatorLayer.PosSpectralWitness σ.mat) (wτ : QuantumOperatorLayer.PosSpectralWitness (Φ.apply σ.mat))
+  (k₁ k₂ : ι),
+  (σ.mat * ((QuantumOperatorLayer.petzChannel Φ wσ wτ).comp Φ).K (k₂, k₁)).trace =
+    ∑ p, QuantumOperatorLayer.bkBop wσ wτ Φ k₁ p * star (QuantumOperatorLayer.bkBop wσ wτ Φ k₂ p)
+@QuantumOperatorLayer.bkX_eq : ∀ {ι : Type u_1} {m : Type u_2} {n : Type u_3} [inst : Fintype ι] [DecidableEq ι]
+  [inst_2 : Fintype m] [inst_3 : DecidableEq m] [inst_4 : Fintype n] [inst_5 : DecidableEq n]
+  (Φ : QuantumOperatorLayer.KrausChannel ι m n) (σ : QuantumOperatorLayer.DensityState m)
+  (wσ : QuantumOperatorLayer.PosSpectralWitness σ.mat) (wτ : QuantumOperatorLayer.PosSpectralWitness (Φ.apply σ.mat)),
+  ∑ pq, ‖∑ k, QuantumOperatorLayer.bkBop wσ wτ Φ k pq.1 * star (QuantumOperatorLayer.bkBop wσ wτ Φ k pq.2)‖ ^ 2 =
+    QuantumOperatorLayer.entanglementFidelity σ.mat ((QuantumOperatorLayer.petzChannel Φ wσ wτ).comp Φ)
+@QuantumOperatorLayer.barnum_knill_petz_bound : ∀ {ι : Type u_1} {ι' : Type u_2} {m : Type u_3} {n : Type u_4}
+  [inst : Fintype ι] [DecidableEq ι] [inst_2 : Fintype ι'] [DecidableEq ι'] [inst_4 : Fintype m]
+  [inst_5 : DecidableEq m] [inst_6 : Fintype n] [inst_7 : DecidableEq n] (Φ : QuantumOperatorLayer.KrausChannel ι m n)
+  (R : QuantumOperatorLayer.KrausChannel ι' n m) (σ : QuantumOperatorLayer.DensityState m)
+  (wσ : QuantumOperatorLayer.PosSpectralWitness σ.mat) (wτ : QuantumOperatorLayer.PosSpectralWitness (Φ.apply σ.mat)),
+  QuantumOperatorLayer.entanglementFidelity σ.mat (R.comp Φ) ^ 2 ≤
+    QuantumOperatorLayer.entanglementFidelity σ.mat ((QuantumOperatorLayer.petzChannel Φ wσ wτ).comp Φ)
+QuantumOperatorLayer.barnum_knill_strict_suboptimality_witness : have σ :=
+  QuantumOperatorLayer.DensityState.maxMixed (Fin 2);
+∃ σw τw,
+  QuantumOperatorLayer.entanglementFidelity σ.mat
+        ((QuantumOperatorLayer.petzChannel QuantumOperatorLayer.bitFlipQuarterChannel σw τw).comp
+          QuantumOperatorLayer.bitFlipQuarterChannel) =
+      5 / 8 ∧
+    QuantumOperatorLayer.entanglementFidelity σ.mat
+          ((QuantumOperatorLayer.KrausChannel.id (Fin 2)).comp QuantumOperatorLayer.bitFlipQuarterChannel) =
+        3 / 4 ∧
+      QuantumOperatorLayer.entanglementFidelity σ.mat
+            ((QuantumOperatorLayer.petzChannel QuantumOperatorLayer.bitFlipQuarterChannel σw τw).comp
+              QuantumOperatorLayer.bitFlipQuarterChannel) <
+          QuantumOperatorLayer.entanglementFidelity σ.mat
+            ((QuantumOperatorLayer.KrausChannel.id (Fin 2)).comp QuantumOperatorLayer.bitFlipQuarterChannel) ∧
+        QuantumOperatorLayer.entanglementFidelity σ.mat
+              ((QuantumOperatorLayer.KrausChannel.id (Fin 2)).comp QuantumOperatorLayer.bitFlipQuarterChannel) ^
+            2 ≤
+          QuantumOperatorLayer.entanglementFidelity σ.mat
+            ((QuantumOperatorLayer.petzChannel QuantumOperatorLayer.bitFlipQuarterChannel σw τw).comp
+              QuantumOperatorLayer.bitFlipQuarterChannel)
+@QuantumOperatorLayer.chi2Divergence_nonneg : ∀ {n : Type u_1} [inst : Fintype n] [inst_1 : DecidableEq n]
+  (ρ σ : QuantumOperatorLayer.DensityState n) (hσ : QuantumOperatorLayer.IsPosDef σ.mat),
+  0 ≤ QuantumOperatorLayer.chi2Divergence ρ σ hσ
+@QuantumOperatorLayer.cptp_traceDist_data_processing : ∀ {ι : Type u_1} {m : Type u_2} {n : Type u_3} [inst : Fintype ι]
+  [inst_1 : Fintype m] [inst_2 : DecidableEq m] [inst_3 : Fintype n] [inst_4 : DecidableEq n]
+  (Φ : QuantumOperatorLayer.KrausChannel ι m n) (ρ σ : QuantumOperatorLayer.DensityState m),
+  QuantumOperatorLayer.traceDist (Φ.applyDensity ρ) (Φ.applyDensity σ) ≤ QuantumOperatorLayer.traceDist ρ σ
+@QuantumOperatorLayer.chi2_data_processing : ∀ {ι : Type u_1} {m : Type u_2} {n : Type u_3} [inst : Fintype ι]
+  [inst_1 : Fintype m] [inst_2 : DecidableEq m] [inst_3 : Fintype n] [inst_4 : DecidableEq n]
+  (Φ : QuantumOperatorLayer.KrausChannel ι m n) (ρ σ : QuantumOperatorLayer.DensityState m)
+  (hσ : QuantumOperatorLayer.IsPosDef σ.mat) (hτ : QuantumOperatorLayer.IsPosDef (Φ.apply σ.mat)),
+  QuantumOperatorLayer.chi2Divergence (Φ.applyDensity ρ) (Φ.applyDensity σ) hτ ≤
+    QuantumOperatorLayer.chi2Divergence ρ σ hσ
+@QuantumOperatorLayer.sum_single_quadForm : ∀ {n : Type u_1} [inst : Fintype n] [inst_1 : DecidableEq n]
+  (M A₁ A₂ : Matrix n n ℂ),
+  ∑ i, star (A₁.mulVec (Pi.single i 1)) ⬝ᵥ M.mulVec (A₂.mulVec (Pi.single i 1)) = (A₁.conjTranspose * M * A₂).trace
+@QuantumOperatorLayer.traceNorm_sq_le_chi2 : ∀ {n : Type u_1} [inst : Fintype n] [inst_1 : DecidableEq n]
+  (ρ σ : QuantumOperatorLayer.DensityState n) (hσ : QuantumOperatorLayer.IsPosDef σ.mat)
+  (w : QuantumOperatorLayer.SpectralWitness (ρ.mat - σ.mat)),
+  QuantumOperatorLayer.traceNormSplit (ρ.mat - σ.mat) ^ 2 ≤ QuantumOperatorLayer.chi2Divergence ρ σ hσ
+@QuantumOperatorLayer.four_mul_traceDist_sq_le_chi2 : ∀ {n : Type u_1} [inst : Fintype n] [inst_1 : DecidableEq n]
+  (ρ σ : QuantumOperatorLayer.DensityState n) (hσ : QuantumOperatorLayer.IsPosDef σ.mat)
+  (w : QuantumOperatorLayer.SpectralWitness (ρ.mat - σ.mat)),
+  4 * QuantumOperatorLayer.traceDist ρ σ ^ 2 ≤ QuantumOperatorLayer.chi2Divergence ρ σ hσ
+@QuantumOperatorLayer.continuous_chi2_headroom_margin : ∀ {n : Type u_1} [inst : Fintype n] [inst_1 : DecidableEq n]
+  (ρ σ : QuantumOperatorLayer.DensityState n) (hσ : QuantumOperatorLayer.IsPosDef σ.mat)
+  (w : QuantumOperatorLayer.SpectralWitness (ρ.mat - σ.mat)) {A : Matrix n n ℂ},
+  QuantumOperatorLayer.IsHermitian A →
+    QuantumOperatorLayer.IsPosSemidef (1 - A * A) →
+      |(A * ρ.mat).trace.re - (A * σ.mat).trace.re| ≤ √(QuantumOperatorLayer.chi2Divergence ρ σ hσ) ∧
+        (∀ (margin : ℝ),
+            0 ≤ margin →
+              QuantumOperatorLayer.chi2Divergence ρ σ hσ ≤ margin ^ 2 →
+                |(A * ρ.mat).trace.re - (A * σ.mat).trace.re| ≤ margin) ∧
+          ∀ (margin thr : ℝ),
+            0 ≤ margin →
+              QuantumOperatorLayer.chi2Divergence ρ σ hσ < margin ^ 2 →
+                thr + margin ≤ (A * σ.mat).trace.re → thr < (A * ρ.mat).trace.re
+@QuantumOperatorLayer.klDiv_nonneg : ∀ {U : Type u_1} [inst : Fintype U] (p q : ObservationalFidelity.FinDist U),
+  (∀ (u : U), 0 < p.w u → 0 < q.w u) → 0 ≤ QuantumOperatorLayer.klDiv p q
+@QuantumOperatorLayer.klDiv_eq_zero_iff : ∀ {U : Type u_1} [inst : Fintype U] (p q : ObservationalFidelity.FinDist U),
+  (∀ (u : U), 0 < p.w u → 0 < q.w u) → (QuantumOperatorLayer.klDiv p q = 0 ↔ p = q)
+@QuantumOperatorLayer.log_sum_ineq : ∀ {U : Type u_1} (s : Finset U) (p q : U → ℝ),
+  (∀ u ∈ s, 0 ≤ p u) →
+    (∀ u ∈ s, 0 ≤ q u) →
+      (∀ u ∈ s, 0 < p u → 0 < q u) →
+        0 < ∑ u ∈ s, q u →
+          (if ∑ u ∈ s, p u = 0 then 0 else (∑ u ∈ s, p u) * Real.log ((∑ u ∈ s, p u) / ∑ u ∈ s, q u)) ≤
+            ∑ u ∈ s, if p u = 0 then 0 else p u * Real.log (p u / q u)
+QuantumOperatorLayer.binary_pinsker : ∀ (a b : ℝ),
+  0 ≤ a →
+    a ≤ 1 →
+      0 ≤ b →
+        b ≤ 1 →
+          (0 < a → 0 < b) →
+            (0 < 1 - a → 0 < 1 - b) →
+              2 * (a - b) ^ 2 ≤
+                (if a = 0 then 0 else a * Real.log (a / b)) +
+                  if 1 - a = 0 then 0 else (1 - a) * Real.log ((1 - a) / (1 - b))
+@QuantumOperatorLayer.classical_pinsker : ∀ {U : Type u_1} [inst : Fintype U] (p q : ObservationalFidelity.FinDist U),
+  (∀ (u : U), 0 < p.w u → 0 < q.w u) → 2 * ObservationalFidelity.tvDist p q ^ 2 ≤ QuantumOperatorLayer.klDiv p q
+@QuantumOperatorLayer.bayesKernel_apply_pos : ∀ {X : Type u_1} {Y : Type u_2} [inst : Fintype X] [inst_1 : Fintype Y]
+  (q : ObservationalFidelity.FinDist X) (K : ObservationalFidelity.FinKernel X Y) {y : Y},
+  0 < (ObservationalFidelity.pushKernel K q).w y →
+    ∀ (x : X),
+      (QuantumOperatorLayer.bayesKernel q K y).w x = q.w x * (K x).w y / (ObservationalFidelity.pushKernel K q).w y
+@QuantumOperatorLayer.classical_bayes_petz_recovery_bound : ∀ {X : Type u_1} {Y : Type u_2} [inst : Fintype X]
+  [inst_1 : Fintype Y] (p q : ObservationalFidelity.FinDist X) (K : ObservationalFidelity.FinKernel X Y),
+  (∀ (x : X), 0 < q.w x) →
+    (∀ (y : Y), 0 < (ObservationalFidelity.pushKernel K q).w y) →
+      2 *
+            ObservationalFidelity.tvDist p
+                (QuantumOperatorLayer.bayesRecover q K (ObservationalFidelity.pushKernel K p)) ^
+              2 ≤
+          QuantumOperatorLayer.klDiv p (QuantumOperatorLayer.bayesRecover q K (ObservationalFidelity.pushKernel K p)) ∧
+        QuantumOperatorLayer.klDiv p (QuantumOperatorLayer.bayesRecover q K (ObservationalFidelity.pushKernel K p)) ≤
+          QuantumOperatorLayer.klDiv p q -
+            QuantumOperatorLayer.klDiv (ObservationalFidelity.pushKernel K p) (ObservationalFidelity.pushKernel K q)
+@QuantumOperatorLayer.kl_zero_exact_reversibility : ∀ {X : Type u_1} {Y : Type u_2} [inst : Fintype X]
+  [inst_1 : Fintype Y] (p q : ObservationalFidelity.FinDist X) (K : ObservationalFidelity.FinKernel X Y),
+  (∀ (x : X), 0 < q.w x) →
+    (∀ (y : Y), 0 < (ObservationalFidelity.pushKernel K q).w y) →
+      QuantumOperatorLayer.klDiv p q -
+            QuantumOperatorLayer.klDiv (ObservationalFidelity.pushKernel K p) (ObservationalFidelity.pushKernel K q) =
+          0 →
+        p = QuantumOperatorLayer.bayesRecover q K (ObservationalFidelity.pushKernel K p)
+@QuantumOperatorLayer.kl_loss_margin_transfer : ∀ {U : Type u_1} {O : Type u_2} {Y : Type u_3} [inst : Fintype U]
+  [inst_1 : Fintype O] [inst_2 : Fintype Y] (f : U → O) (K : ObservationalFidelity.FinKernel U U)
+  (L : ObservationalFidelity.FinKernel O O) (M : ObservationalFidelity.FinKernel U Y)
+  (q : ObservationalFidelity.FinDist U),
+  (∀ (u : U), 0 < q.w u) →
+    (∀ (y : Y), 0 < (ObservationalFidelity.pushKernel M q).w y) →
+      ∀ (h : U → ℝ) (b : O → ℝ) {γ η δ : ℝ},
+        (∀ (u : U), |h u - b (f u)| ≤ γ) →
+          (∀ (o : O), 0 ≤ b o ∧ b o ≤ 1) →
+            0 ≤ δ →
+              ∀ (n : ℕ) (p0 : ObservationalFidelity.FinDist U) (lam0 : ObservationalFidelity.FinDist O),
+                QuantumOperatorLayer.klDiv (ObservationalFidelity.iterKernel K n p0) q -
+                      QuantumOperatorLayer.klDiv
+                        (ObservationalFidelity.pushKernel M (ObservationalFidelity.iterKernel K n p0))
+                        (ObservationalFidelity.pushKernel M q) ≤
+                    2 * δ ^ 2 →
+                  ObservationalFidelity.tvDist
+                        (ObservationalFidelity.pushforward f
+                          (QuantumOperatorLayer.bayesRecover q M
+                            (ObservationalFidelity.pushKernel M (ObservationalFidelity.iterKernel K n p0))))
+                        (ObservationalFidelity.iterKernel L n lam0) ≤
+                      η →
+                    |∑ u, (ObservationalFidelity.iterKernel K n p0).w u * h u -
+                          ∑ o, (ObservationalFidelity.iterKernel L n lam0).w o * b o| ≤
+                      γ + η + δ
+QuantumOperatorLayer.oplax_paced_petz_summary : (∀ (F : Becoming.OplaxHistory.SpanFunctor) {A D C : Type}
+    (H : Becoming.OplaxHistory.RelSpan A D) (K : Becoming.OplaxHistory.RelSpan D C),
+    Becoming.OplaxHistory.IsBijective (Becoming.OplaxHistory.chi F H K).map ↔
+      ∀ (E : F.obj H.W → Type) (v : F.obj K.W),
+        Becoming.OplaxHistory.IsBijective (Becoming.OplaxHistory.bcMap F H K E v)) ∧
+  ∀ {S A B C : Type} (F : Becoming.Frame S A C) (expand : B → List A) (stock : S → ℕ) (thr stepDrop L : ℕ) {s : S},
+    Becoming.PacedStock.CoveredByBlocks F expand s →
+      (∀ {u : S} {a : A} {w : S}, Becoming.Reach F.P s u → F.P.step u a w → stock u ≤ stock w + stepDrop) →
+        (∀ (blk : B), (expand blk).length ≤ L) →
+          Becoming.Viability.Kernel (F.blocks expand).P (fun v => thr + stepDrop * (L - 1) ≤ stock v) s →
+            Becoming.Viability.Kernel F.P (fun v => thr ≤ stock v) s

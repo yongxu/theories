@@ -6,10 +6,10 @@
     "en": "Scientific inquiry foundation session"
   },
   "scope_type": "authorized-session",
-  "state": "unmarked",
+  "state": "closed",
   "scope": {
-    "zh": "Ren 指令本会话持续检验科学基础，把完整核心必要性保留为可修正的强假说；不自动接管其他会话。",
-    "en": "Ren directs this session to continue testing scientific foundations, retaining full-core necessity as a revisable strong hypothesis; other sessions are not automatically assigned here."
+    "zh": "Ren 指令本会话持续检验科学基础，把完整核心必要性保留为可修正的强假说；不自动接管其他会话。2026年11月27日经 Ren 签批关闭，已被四项真实目标（`AGENTS.md` / `_process/DIRECTION.md`）取代。",
+    "en": "Ren directs this session to continue testing scientific foundations, retaining full-core necessity as a revisable strong hypothesis; other sessions are not automatically assigned here. Closed on 27 November 2026 (Ren's sign-off) as superseded by the Four True Objectives (`AGENTS.md` / `_process/DIRECTION.md`)."
   },
   "objective": {
     "zh": "从独立说明的科学成就及同一展开的真实关系，检验哪些核心承诺不可缺少、哪些只是特定表示或解释任务的条件，以及完整核心的必要性是否成立；不预定正面结论，不以接受核心定义充分性。",
@@ -26,7 +26,8 @@
   "sources": [
     "sources/15-codex-theory-conversations/2026-10-08-knowledge-content-continuation.md",
     "theories/becoming/history/SCIENTIFIC-PHILOSOPHY.md",
-    "sources/15-codex-theory-conversations/2026-10-13-scientific-foundation-as-testable-hypothesis.md"
+    "sources/15-codex-theory-conversations/2026-10-13-scientific-foundation-as-testable-hypothesis.md",
+    "sources/15-codex-theory-conversations/2026-11-27-synergy-goals-and-map-v3-signoff.md"
   ],
   "result_ids": [
     "finite-fallible-inquiry-necessity",

@@ -6,10 +6,10 @@
     "en": "Practical judgment for life, on the fewest premises"
   },
   "scope_type": "authorized-session",
-  "state": "unmarked",
+  "state": "closed",
   "scope": {
-    "zh": "后来另行授权的一条研究线；它不撤销条件对齐路线已完成的工作。",
-    "en": "A later, separately authorized line of work; it does not revoke completed work on the conditional alignment route."
+    "zh": "后来另行授权的一条研究线；它不撤销条件对齐路线已完成的工作。2026年11月27日经 Ren 签批关闭，已被四项真实目标（`AGENTS.md` / `_process/DIRECTION.md`）取代。",
+    "en": "A later, separately authorized line of work; it does not revoke completed work on the conditional alignment route. Closed on 27 November 2026 (Ren's sign-off) as superseded by the Four True Objectives (`AGENTS.md` / `_process/DIRECTION.md`)."
   },
   "objective": {
     "zh": "把实践判断说明为生命的判断（第七章 T8：为生命，我们提供一种看法，不是裁断；生生即生命之延续）：修复、开启、限制与结束的选择，有多少出于生命自身的立场与本理论之律（每一律各于所注明之基上）。立场始于行动所预设者（第七章 §4.6，P1）；凡 §4.6 之路把它带得更远之处，一并注明该路的前提 P2–P4。所择的诸进程在生成、守与退化之图（第二章）上读出：看每一个进程取用什么、靠什么更新来补充，打开什么、关上什么，什么终结、什么继续，由谁承担（第七章 T8）；一项判断比较两条进程之处，注明它所用的比较；扩大（一条进程保有另一条所保有的一切，并让更多东西形成）是两条进程之间的一种关系（第七章 §4.4）。说明经由同一活动中生活、理解、目的、评价与回应的分化，不预设独立事实、价值和行动者再求外部连接。注明判断所用的每一前提，其中有延续条件（谁的损失计入），在某条定理取用它们之处的自我关切与 C（`Comparison`），以及第七章 §5 的读法、提升与承诺。以图与立场推出其中能推出者，并说明其余各需什么：在 §4.6 之路以外，延续条件需要不变之步，而该预设与所表示的动力学都不提供它（`bounded_rival`）；自我关切是一个假设，其形成尚未表明：在“受影响”这一关系闭合之处，自我关切的次序已把有限列表上的每一个扩大都排在它所扩大者之上，这在模型上已证明（第七章 §4 给出其范围；第八章 §12 第 12 项是开放目标）。生灭变化之外没有应当，也没有凌驾其上的善与恶：是非在其中形成，伦理从延续中生出，不在生灭变化之外寻求权威（第七章）。",
@@ -30,7 +30,8 @@
     "sources/15-codex-theory-conversations/2026-10-13-nondual-normative-grounding-correction.md",
     "sources/15-codex-theory-conversations/2026-10-13-one-theory-normativity-meta-attractor.md",
     "sources/15-codex-theory-conversations/2026-10-30-no-absolute-good-the-way-for-life.md",
-    "sources/15-codex-theory-conversations/2026-10-30-goal-practical-judgment-for-life-approved.md"
+    "sources/15-codex-theory-conversations/2026-10-30-goal-practical-judgment-for-life-approved.md",
+    "sources/15-codex-theory-conversations/2026-11-27-synergy-goals-and-map-v3-signoff.md"
   ],
   "result_ids": [
     "universal-practical-warrant",

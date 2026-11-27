@@ -1,0 +1,619 @@
+ENV_CONST	GenerativeViability.DynamicSubalgebraBoundary	GenerativeViability.maxDisturbDraw	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.postProposalHeadroomGate	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.inductiveRenewSafe_gives_certificate	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.dedupNat._sunfold	[]	false	false	false
+ENV_CONST	GenerativeViability.Core	_private.GenerativeViability.Core.0.GenerativeViability.memNat.match_1.eq_1	[]	false	false	false
+ENV_CONST	GenerativeViability.DynamicSubalgebraBoundary	GenerativeViability.witnessProjPlus	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	GenerativeViability.DynamicSubalgebraBoundary	GenerativeViability.le_povmWorstDebit_of_mem	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	GenerativeViability.DynamicSubalgebraBoundary	GenerativeViability.povmStateDebit_le_iff	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.extLt_not_le	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.Partition.rec	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.extLt_of_lt_le.match_1_1	[]	false	false	false
+ENV_CONST	GenerativeViability.ContinuousFEPBridge	GenerativeViability.refinedMicroKernel	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.totalBurden	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.ClosedState.noConfusionType	[]	false	false	false
+ENV_CONST	GenerativeViability.DynamicSubalgebraBoundary	QuantumOperatorLayer.drainWitnessState.congr_simp	[propext, Classical.choice, Quot.sound]	false	false	true
+ENV_CONST	GenerativeViability.Core	GenerativeViability.GenViabilitySystem.xs	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.GenViabilitySystem.mk.noConfusion	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.SharedPoolParams.Y	[]	false	true	false
+ENV_CONST	GenerativeViability.DynamicSubalgebraBoundary	GenerativeViability.witnessProjMinus_mem_widened	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.c1Debit	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.preSafe_implies_postStep_floor	[]	false	true	false
+ENV_CONST	GenerativeViability.DynamicSubalgebraBoundary	GenerativeViability.fiberHeadroom_singleton_eq	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.redundant_witness_worsens_burden	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.Plant.noConfusionType	[]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.mem_fiber_iff.match_1_1	[]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.closedLoopProcess	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.dynamicProbe_admissible_and_discovers_shared_cap	[]	false	true	false
+ENV_CONST	GenerativeViability.ContinuousFEPBridge	GenerativeViability.refinedMicroKernel._proof_4	[propext]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.ClosedState.mk	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.Plant.mk.sizeOf_spec	[]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.pXor1	[]	false	true	false
+ENV_CONST	GenerativeViability.DynamicSubalgebraBoundary	GenerativeViability.MeasurablePOVM.sum_one	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	GenerativeViability.DynamicSubalgebraBoundary	GenerativeViability.operational_subalgebra_widening_lowers_burden	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	GenerativeViability.ContinuousFEPBridge	GenerativeViability.expectedFreeEnergy_policy_compatibility	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.noise_split_weakly_worsens_and_strict_of_fin	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.distinct_to_pairwise_ne._f	[]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.Refines	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.Partition.boundarySize	[]	false	true	false
+ENV_CONST	GenerativeViability.DynamicSubalgebraBoundary	GenerativeViability.operational_widening_qubit_witness._proof_1_6	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.memNat	[]	false	true	false
+ENV_CONST	GenerativeViability.DynamicSubalgebraBoundary	GenerativeViability.commutative_subalgebra_reduces_to_partition	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	GenerativeViability.DynamicSubalgebraBoundary	GenerativeViability.operational_subalgebra_widening_lowers_burden._proof_1_5	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.Plant.floor	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.Plant.mk.injEq	[propext]	false	false	false
+ENV_CONST	GenerativeViability.ContinuousFEPBridge	_private.GenerativeViability.ContinuousFEPBridge.0.GenerativeViability.exteroceptiveTrace.match_1.eq_2	[]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.SharedPoolParams.mk.inj	[]	false	false	false
+ENV_CONST	GenerativeViability.ContinuousFEPBridge	GenerativeViability.coarseProj32._proof_2	[]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.extLe_add_left.match_1_1	[]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.hasSplitWitness_true_exists	[]	false	true	false
+ENV_CONST	GenerativeViability.DynamicSubalgebraBoundary	GenerativeViability.drainMinusState._simp_1	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.ReceiptEntry.casesOn	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.selectProbeAux_some.match_1_3	[]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.phase_probe_none_at_fine	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.extLt	[]	false	true	false
+ENV_CONST	GenerativeViability.DynamicSubalgebraBoundary	GenerativeViability.projMeasTotalBurden	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.Plant.mk	[]	false	true	false
+ENV_CONST	GenerativeViability.DynamicSubalgebraBoundary	GenerativeViability.MeasurablePOVM.psd	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.phase_probe_none_at_0	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.dedupNat.eq_def	[]	false	false	false
+ENV_CONST	GenerativeViability.ContinuousFEPBridge	GenerativeViability.exteroceptiveTrace._f	[]	false	false	false
+ENV_CONST	GenerativeViability.DynamicSubalgebraBoundary	GenerativeViability.MeasurablePOVM._sizeOf_inst	[propext, Classical.choice, Quot.sound]	true	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.GenViabilitySystem.mk	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.length_filter_erase_lt._f	[]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.sharedPool_uncond_breaches_aux	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.Plant.rec	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.InductiveRenewSafe.preSafe	[]	false	true	false
+ENV_CONST	GenerativeViability.ContinuousFEPBridge	FiniteProb.tvDist.eq_1	[propext, Classical.choice, Quot.sound]	false	false	true
+ENV_CONST	GenerativeViability.ContinuousFEPBridge	GenerativeViability.two_world_exteroceptive_wall._proof_1_1	[propext, Quot.sound]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.mem_dedupNat_iff._f	[]	false	false	false
+ENV_CONST	GenerativeViability.DynamicSubalgebraBoundary	GenerativeViability.operational_widening_qubit_witness._proof_1_1	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.f2_0	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.Plant.renewal	[]	false	true	false
+ENV_CONST	GenerativeViability.ContinuousFEPBridge	GenerativeViability.l2LeFoldExtMin_of_all.match_1_1	[]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.f3_2	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.InductiveRenewSafe	[]	false	true	false
+ENV_STRUCT	GenerativeViability.Core	GenerativeViability.InductiveRenewSafe	[inSafe, preSafe, preserve]
+ENV_CONST	GenerativeViability.Core	GenerativeViability.strictNonDrainGate_rejects_net_drain.match_1_1	[]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.partition_leastThrough_optimal_and_monotone	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.RefineAdmissible	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.SharedPoolParams.ctorIdx	[]	false	false	false
+ENV_CONST	GenerativeViability.ContinuousFEPBridge	GenerativeViability.stepReserve.eq_1	[]	false	false	true
+ENV_CONST	GenerativeViability.ContinuousFEPBridge	GenerativeViability.twoWorld_probe_none_at_fine	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.ReceiptEntry._sizeOf_inst	[]	true	false	false
+ENV_CONST	GenerativeViability.DynamicSubalgebraBoundary	GenerativeViability.maxDisturbDraw.congr_simp	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.ReceiptEntry.mk.sizeOf_spec	[]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.dedupNat_length_le.match_1_1	[]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.Probe.probeDraw	[]	false	true	false
+ENV_CONST	GenerativeViability.DynamicSubalgebraBoundary	GenerativeViability.witnessProjMinus.eq_1	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.GenViabilitySystem._sizeOf_1	[]	false	false	false
+ENV_CONST	GenerativeViability.ContinuousFEPBridge	_private.GenerativeViability.ContinuousFEPBridge.0.GenerativeViability.refinedMicroKernel.match_1.eq_3	[propext]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.phaseProbe	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.Partition	[]	false	true	false
+ENV_STRUCT	GenerativeViability.Core	GenerativeViability.Partition	[obs, boundarySize]
+ENV_CONST	GenerativeViability.Core	GenerativeViability.ClosedState.splitsTaken	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.sharedOrbitUncond_shift._unsafe_rec	[]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.memNat.eq_def	[]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.Partition.ctorIdx	[]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.prodOnt_jointFiberGain_nonneg	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.GenViabilitySystem.probes	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.Plant.stepDebit	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.dedupNat_length_le._f	[]	false	false	false
+ENV_CONST	GenerativeViability.ContinuousFEPBridge	GenerativeViability.exteroceptiveTrace_eq_six_sub	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	GenerativeViability.ContinuousFEPBridge	GenerativeViability.exteroceptiveTrace_eq_six_sub._proof_1_10	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.GenuineGenViabilityLaw	[]	false	true	false
+ENV_CONST	GenerativeViability.ContinuousFEPBridge	GenerativeViability.twoWorldInv_inductive._proof_1_7	[propext, Quot.sound]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.SharedPoolParams.d₂	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.classCount	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.InductiveRenewSafe.mk._flat_ctor	[]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.sharedPool_uncond_breaches	[]	false	true	false
+ENV_CONST	GenerativeViability.DynamicSubalgebraBoundary	GenerativeViability.povmWorstDebit_le_iff._simp_1_1	[propext, Quot.sound]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.GenViabilitySystem.P	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.f2_0._proof_1	[]	false	false	false
+ENV_CONST	GenerativeViability.ContinuousFEPBridge	GenerativeViability.twoWorld_pigeonhole_collapse._proof_1_3	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.classCount_splitBy_gt_of_dom	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.selectProbeAux._unsafe_rec	[]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.postProposalOrbit	[]	false	true	false
+ENV_CONST	GenerativeViability.DynamicSubalgebraBoundary	GenerativeViability.witnessRemDebit	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	GenerativeViability.ContinuousFEPBridge	GenerativeViability.refined_macro_kernel_certifies_viability	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	GenerativeViability.ContinuousFEPBridge	GenerativeViability.l2FoldExtMax_eq_fin_sup'	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.extAdd_inf_left	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.xsXor	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.ClosedState.rec	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.postProposalOrbit._unsafe_rec	[]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.SharedPoolParams.mk	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.extAdd_mono.match_1_1	[]	false	false	false
+ENV_CONST	GenerativeViability.ContinuousFEPBridge	GenerativeViability.sharpMacroKernel._proof_1	[propext]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.selectProbeAux_none	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.GenViabilitySystem.res₀	[]	false	true	false
+ENV_CONST	GenerativeViability.DynamicSubalgebraBoundary	GenerativeViability.l3FoldExtMin_eq_fin_inf'	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	GenerativeViability.ContinuousFEPBridge	_private.GenerativeViability.ContinuousFEPBridge.0.GenerativeViability.refinedMicroKernel.match_1.eq_1	[propext]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.closedLoopTrace._unsafe_rec	[]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.classCount_lt_of_refines_split.match_1_1	[]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.SharedPoolParams.c₂	[]	false	true	false
+ENV_CONST	GenerativeViability.ContinuousFEPBridge	GenerativeViability.refinedMicroKernel._proof_1	[propext]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.classCount_lt_of_refines_split	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.xs2	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.strictNonDrainOrbit._unsafe_rec	[]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.selectProbeAux	[]	false	true	false
+ENV_CONST	GenerativeViability.DynamicSubalgebraBoundary	GenerativeViability.drainWitnessOp_mul_plus_trace	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	GenerativeViability.DynamicSubalgebraBoundary	GenerativeViability.witnessProjPlus.congr_simp	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.sharedOrbitUncond._unsafe_rec	[]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.GenViabilitySystem._sizeOf_inst	[]	true	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.SharedPoolParams.mk._flat_ctor	[]	false	false	false
+ENV_CONST	GenerativeViability.ContinuousFEPBridge	GenerativeViability.exteroceptiveTrace.eq_def	[]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.closedLoopTrace._f	[]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.ClosedState.mk.noConfusion	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.fibreConsistent_commutes_and_headroom	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.partition_leastThrough_optimal_and_monotone.match_1_1	[]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.Probe.ctorIdx	[]	false	false	false
+ENV_CONST	GenerativeViability.DynamicSubalgebraBoundary	GenerativeViability.povmStateDebit_le_iff._simp_1_1	[propext, Quot.sound]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.GenViabilitySystem.O₀	[]	false	true	false
+ENV_CONST	GenerativeViability.DynamicSubalgebraBoundary	GenerativeViability.povmStateDebit	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.extAdd_fin_zero_left.match_1_1	[]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.phasePlant.match_5	[]	false	false	false
+ENV_CONST	GenerativeViability.DynamicSubalgebraBoundary	GenerativeViability.MeasurablePOVM.elem	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.distinct_to_pairwise_ne	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.prodOnt	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.complementary_xor_strict_gain_witness	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.distinct_to_pairwise_ne.match_1_1	[]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.Partition.mk._flat_ctor	[]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.xorDebit	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.Probe.noConfusionType	[]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.ifaceZeroXor	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.f2_1	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.Plant.casesOn	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.initClosedState	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.c1OFine	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.ClosedState._sizeOf_inst	[]	true	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.ClosedState.mk.sizeOf_spec	[]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.phaseIface	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.selectProbeAux._sunfold	[]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.Plant.noConfusion	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.GenViabilitySystem.mk._flat_ctor	[]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.ClosedState.recOn	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.f3_1	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.phasePlant.match_3	[]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.Plant.infeasible	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.f3_1._proof_1	[]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.strictNonDrainGate_rejects_net_drain	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.phasePlant.match_7	[]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.Partition.casesOn	[]	false	true	false
+ENV_CONST	GenerativeViability.ContinuousFEPBridge	GenerativeViability.twoWorldActs	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.mem_dedupNat_iff	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.GenViabilitySystem.casesOn	[]	false	true	false
+ENV_CONST	GenerativeViability.ContinuousFEPBridge	GenerativeViability.twoWorld_pigeonhole_collapse	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.SafeConfigSet	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.Probe.mk.inj	[]	false	false	false
+ENV_CONST	GenerativeViability.DynamicSubalgebraBoundary	GenerativeViability.MeasurablePOVM._sizeOf_1	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.mem_fiber_iff	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.GenViabilitySystem.ctorIdx	[]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.openComponents_sharedPool_gate_bridge	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.Probe.casesOn	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.phaseSys	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.ReceiptEntry.mk.injEq	[propext]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.postProposalOrbit._sunfold	[]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.extLt_of_le_lt	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.foldExtMin_mono_on	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.closedLoopTrace	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.memNat._unsafe_rec	[]	false	false	false
+ENV_CONST	GenerativeViability.ContinuousFEPBridge	GenerativeViability.variational_burden_minimax_at_zero	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	GenerativeViability.DynamicSubalgebraBoundary	GenerativeViability.maxDisturbDraw_eq_zero_of_commute	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.Partition.mk.sizeOf_spec	[]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.dedupNat._f	[]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.extLt_of_le_lt.match_1_1	[]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.phasePlant.match_1	[]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.strictNonDrainOrbit	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.pairCode_inj	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.ClosedState.O	[]	false	true	false
+ENV_CONST	GenerativeViability.ContinuousFEPBridge	GenerativeViability.sharpMacroKernel	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	GenerativeViability.ContinuousFEPBridge	GenerativeViability.exteroceptiveTrace.match_1	[]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.GenViabilitySystem.noConfusion	[]	false	true	false
+ENV_CONST	GenerativeViability.ContinuousFEPBridge	GenerativeViability.twoWorldOFine	[]	false	true	false
+ENV_CONST	GenerativeViability.DynamicSubalgebraBoundary	GenerativeViability.ifaceDraw_L3._proof_2	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.SharedPoolParams.R₀	[]	false	true	false
+ENV_CONST	GenerativeViability.DynamicSubalgebraBoundary	GenerativeViability.le_povmStateDebit_of_pos	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.ClosedState.hist	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.SharedPoolParams.mk.sizeOf_spec	[]	false	false	false
+ENV_CONST	GenerativeViability.DynamicSubalgebraBoundary	GenerativeViability.MeasurablePOVM	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_STRUCT	GenerativeViability.DynamicSubalgebraBoundary	GenerativeViability.MeasurablePOVM	[elem, mem, psd, sum_one]
+ENV_CONST	GenerativeViability.ContinuousFEPBridge	GenerativeViability.sharpMacroKernel._proof_5	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.SharedPoolParams.recOn	[]	false	true	false
+ENV_CONST	GenerativeViability.ContinuousFEPBridge	GenerativeViability.exteroceptiveTrace	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.ClosedState.mk.injEq	[propext]	false	false	false
+ENV_CONST	GenerativeViability.ContinuousFEPBridge	GenerativeViability.fairFin2Dist	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	GenerativeViability.ContinuousFEPBridge	GenerativeViability.exteroceptiveTrace.eq_1	[]	false	false	false
+ENV_CONST	GenerativeViability.ContinuousFEPBridge	GenerativeViability.l2Burden_zero_eq_sum	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.extAdd_fin_zero_left	[]	false	true	false
+ENV_CONST	GenerativeViability.DynamicSubalgebraBoundary	GenerativeViability.condExpChannel_drainWitness_eq_drainMinus	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.ClosedState.ctorIdx	[]	false	false	false
+ENV_CONST	GenerativeViability.DynamicSubalgebraBoundary	GenerativeViability.witnessProjFamily_commutes_drainWitnessOp	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.Probe.mk.injEq	[propext]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.extLe_fin_zero	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.splitBy	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.empirical_residual_triggers_split_proposal	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.refineAdmissibleBool_true_iff.match_1_1	[]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.c2Debit.match_1	[]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.prodOnt_refines_right	[]	false	true	false
+ENV_CONST	GenerativeViability.ContinuousFEPBridge	GenerativeViability.exteroceptiveTrace_eq_six_sub._simp_1_7	[propext, Quot.sound]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.fiberHeadroom_eq_foldExtMin	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.SharedPoolParams._sizeOf_inst	[]	true	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.extAdd_mono	[]	false	true	false
+ENV_CONST	GenerativeViability.DynamicSubalgebraBoundary	GenerativeViability.MeasurablePOVM.casesOn	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.sharedOrbitUncond._f	[]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.closedLoopTrace.match_1	[]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.GenViabilitySystem	[]	false	true	false
+ENV_STRUCT	GenerativeViability.Core	GenerativeViability.GenViabilitySystem	[P, xs, acts, ifaceDraw, probes, fallback, O₀, x₀, res₀]
+ENV_CONST	GenerativeViability.ContinuousFEPBridge	GenerativeViability.twoWorldProbe.eq_1	[]	false	false	false
+ENV_CONST	GenerativeViability.ContinuousFEPBridge	GenerativeViability.l2LeFoldExtMin_of_all	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.ClosedState	[]	false	true	false
+ENV_STRUCT	GenerativeViability.Core	GenerativeViability.ClosedState	[x, res, O, hist, splitsTaken]
+ENV_CONST	GenerativeViability.DynamicSubalgebraBoundary	GenerativeViability.drainWitnessOp_sq_eq	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.sharedPool_uncond_breaches_aux._f	[]	false	false	false
+ENV_CONST	GenerativeViability.ContinuousFEPBridge	GenerativeViability.sharpMacroKernel._proof_3	[propext]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.extLt_not_le.match_1_1	[]	false	false	false
+ENV_CONST	GenerativeViability.ContinuousFEPBridge	GenerativeViability.twoWorld_pigeonhole_collapse._proof_1_4	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	GenerativeViability.Core	_private.GenerativeViability.Core.0.GenerativeViability.memNat.match_1.eq_2	[]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.distinct_dedupNat._f	[]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.c1Iface	[]	false	true	false
+ENV_CONST	GenerativeViability.ContinuousFEPBridge	GenerativeViability.twoWorldInv	[]	false	true	false
+ENV_CONST	GenerativeViability.DynamicSubalgebraBoundary	GenerativeViability.witnessProjFamily.eq_1	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.dedupNat	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.FiberViable	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.selectProbe	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.Plant.stepDraw	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.fiberHeadroom_mono_of_refines.match_1_1	[]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.phaseO₀	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.Plant.mk._flat_ctor	[]	false	false	false
+ENV_CONST	GenerativeViability.ContinuousFEPBridge	GenerativeViability.coarseProj32	[propext]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.strictNonDrainPoolStep	[]	false	true	false
+ENV_CONST	GenerativeViability.ContinuousFEPBridge	GenerativeViability.exteroceptiveTrace._unsafe_rec	[]	false	false	false
+ENV_CONST	GenerativeViability.ContinuousFEPBridge	GenerativeViability.twoWorldInv_inductive	[propext, Quot.sound]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.selectAction	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.ClosedState.x	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.ReceiptEntry.obsRes	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.Probe._sizeOf_1	[]	false	false	false
+ENV_CONST	GenerativeViability.ContinuousFEPBridge	GenerativeViability.refinedMicroKernel._proof_8	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.c3_duplicate_vs_complementary_and_shared_pool_gates	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.two_runs_same_post_history_agree	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.Partition.obs	[]	false	true	false
+ENV_CONST	GenerativeViability.ContinuousFEPBridge	GenerativeViability.twoWorldInv_inductive._proof_1_9	[propext, Quot.sound]	false	false	false
+ENV_CONST	GenerativeViability.ContinuousFEPBridge	GenerativeViability.twoWorldIface	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.ExtLt	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.selectProbeAux._f	[]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.Plant.mk.noConfusion	[]	false	true	false
+ENV_CONST	GenerativeViability.DynamicSubalgebraBoundary	GenerativeViability.MeasurablePOVM.mem	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.Plant.mk.inj	[]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.worstTotalBurden	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.headroom_gated_refinement_bound_and_kernel	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.SharedPoolParams	[]	false	true	false
+ENV_STRUCT	GenerativeViability.Core	GenerativeViability.SharedPoolParams	[floor, R₀, Y, d₁, d₂, c₂]
+ENV_CONST	GenerativeViability.DynamicSubalgebraBoundary	GenerativeViability.MeasurablePOVM.noConfusion	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.distinct_dedupNat	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.phaseInv_inductive	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.boundary_sweet_spot_sandwich	[]	false	true	false
+ENV_CONST	GenerativeViability.DynamicSubalgebraBoundary	GenerativeViability.ifaceDraw_L3.congr_simp	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	GenerativeViability.ContinuousFEPBridge	GenerativeViability.refinedMicroKernel._proof_2	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.mem_fiber_iff.match_1_3	[]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.Probe.recOn	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.extAdd_fin_lt_right	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.sharedOrbitUncond	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.pulseProbe	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.Probe.mk.noConfusion	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.latestObsClass	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.Probe.mk.sizeOf_spec	[]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.remedyDraw_fiberBelief_eq_foldExtMax_fiber	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.SharedPoolParams.rec	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.tri_mono._f	[]	false	false	false
+ENV_CONST	GenerativeViability.DynamicSubalgebraBoundary	GenerativeViability.subalgebraHeadroom_eq_inf_of_remedies_nil	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.Probe._sizeOf_inst	[]	true	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.hasSplitWitness	[]	false	true	false
+ENV_CONST	GenerativeViability.ContinuousFEPBridge	GenerativeViability.refinedMicroKernel._proof_5	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.eqBool2	[]	false	true	false
+ENV_CONST	GenerativeViability.ContinuousFEPBridge	GenerativeViability.twoWorldInv_inductive._proof_1_1	[propext, Quot.sound]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.SharedPoolProcess	[]	false	true	false
+ENV_CONST	GenerativeViability.ContinuousFEPBridge	GenerativeViability.twoWorld_pigeonhole_collapse._proof_1_2	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.fiberHeadroom_mono_of_subset	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.extLe_antisymm.match_1_1	[]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.InductiveRenewSafe.recOn	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.c2_floor_aware_gate_separates_reserves	[]	false	true	false
+ENV_CONST	GenerativeViability.DynamicSubalgebraBoundary	GenerativeViability.incompatible_probe_raises_l3_burden._proof_1_1	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.Partition._sizeOf_1	[]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.postProposalPoolStep	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.compatible	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.occupiedSection_mem	[]	false	true	false
+ENV_CONST	GenerativeViability.ContinuousFEPBridge	GenerativeViability.fairFin2Dist._proof_1	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	GenerativeViability.ContinuousFEPBridge	GenerativeViability.twoWorldXs	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.GenViabilitySystem.recOn	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.c3Pool	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.c1_coarse_viable_fine_sandwich	[]	false	true	false
+ENV_CONST	GenerativeViability.DynamicSubalgebraBoundary	GenerativeViability.witnessProjPlus_mem_widened	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.foldExtMin_mono_on.match_1_1	[]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.Plant.ctorIdx	[]	false	false	false
+ENV_CONST	GenerativeViability.ContinuousFEPBridge	GenerativeViability.refinedMicroKernel.eq_3	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.length_filter_erase_lt.match_1_1	[]	false	false	false
+ENV_CONST	GenerativeViability.DynamicSubalgebraBoundary	GenerativeViability.drainMinusState	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	GenerativeViability.DynamicSubalgebraBoundary	GenerativeViability.subalgebraHeadroom	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	GenerativeViability.ContinuousFEPBridge	GenerativeViability.refinedMicroKernel._proof_3	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.Partition.mk.injEq	[propext]	false	false	false
+ENV_CONST	GenerativeViability.DynamicSubalgebraBoundary	GenerativeViability.witnessProjFamily	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.SharedPoolParams.noConfusion	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.extLe_add_left	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.GenViabilitySystem.noConfusionType	[]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.fiberHeadroom_mono_of_refines	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.probeDebitOf	[]	false	true	false
+ENV_CONST	GenerativeViability.DynamicSubalgebraBoundary	GenerativeViability.MeasurablePOVM.mk.inj	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.GenViabilitySystem.mk.sizeOf_spec	[]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.length_filter_erase_lt	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.memNat_true_iff._f	[]	false	false	false
+ENV_CONST	GenerativeViability.ContinuousFEPBridge	GenerativeViability.coarseMacroKernel.eq_1	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.phase_probe_some_at_1	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.Partition.mk.noConfusion	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.c2Iface	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.InductiveRenewSafe.preserve	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.Partition.noConfusion	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.pairCode	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.extLt.match_1	[]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.extAdd_assoc	[]	false	true	false
+ENV_CONST	GenerativeViability.ContinuousFEPBridge	GenerativeViability.sharpMacroKernel.eq_1	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	GenerativeViability.ContinuousFEPBridge	GenerativeViability.exteroceptiveTrace_eq_six_sub._simp_1_8	[propext, Quot.sound]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.refineAdmissibleBool_true_iff.match_1_3	[]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.generative_viability_not_entails	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.prod_succ_even	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.ReceiptEntry.recOn	[]	false	true	false
+ENV_CONST	GenerativeViability.ContinuousFEPBridge	GenerativeViability.IsDistOn	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	GenerativeViability.DynamicSubalgebraBoundary	GenerativeViability.MeasurablePOVM.mk._flat_ctor	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.ReceiptEntry.ctorIdx	[]	false	false	false
+ENV_CONST	GenerativeViability.ContinuousFEPBridge	GenerativeViability.coarseProj32._proof_1	[]	false	false	false
+ENV_CONST	GenerativeViability.DynamicSubalgebraBoundary	GenerativeViability.edgeLaw_diagPure	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.prod_succ_even._f	[]	false	false	false
+ENV_CONST	GenerativeViability.DynamicSubalgebraBoundary	GenerativeViability.operational_widening_qubit_witness._proof_1_2	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.f2_1._proof_1	[]	false	false	false
+ENV_CONST	GenerativeViability.DynamicSubalgebraBoundary	GenerativeViability.incompatible_probe_raises_l3_burden	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	GenerativeViability.DynamicSubalgebraBoundary	GenerativeViability.witnessProjFamily_isOrthoProjFamily	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.memNat.match_1	[]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.xor_greedy_single_probe_stalls	[]	false	true	false
+ENV_CONST	GenerativeViability.ContinuousFEPBridge	GenerativeViability.exteroceptiveTrace_eq_six_sub._f	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.SharedPoolParams.noConfusionType	[]	false	false	false
+ENV_CONST	GenerativeViability.DynamicSubalgebraBoundary	GenerativeViability.diagPure._proof_1	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	GenerativeViability.ContinuousFEPBridge	GenerativeViability.exteroceptiveTrace_eq_six_sub.match_1_1	[]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.jointLoadProbeAsProbe	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.ReceiptEntry.noConfusionType	[]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.refines_of_classCount_eq	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.actsXor	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.probeDebitOf.match_1	[]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.extLe_antisymm	[]	false	true	false
+ENV_CONST	GenerativeViability.DynamicSubalgebraBoundary	GenerativeViability.MeasurablePOVM.mk.noConfusion	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	GenerativeViability.ContinuousFEPBridge	GenerativeViability.fairFin2Dist.eq_1	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.ReceiptEntry.mk	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.GenViabilitySystem.acts	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.Partition._sizeOf_inst	[]	true	false	false
+ENV_CONST	GenerativeViability.DynamicSubalgebraBoundary	GenerativeViability.MeasurablePOVM.ctorIdx	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	GenerativeViability.ContinuousFEPBridge	GenerativeViability.exteroceptiveTrace_eq_six_sub._simp_1_6	[propext, Quot.sound]	false	false	false
+ENV_CONST	GenerativeViability.ContinuousFEPBridge	GenerativeViability.viable_kernel_via_slack_refinement	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.phaseInv	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.ClosedState.casesOn	[]	false	true	false
+ENV_CONST	GenerativeViability.ContinuousFEPBridge	GenerativeViability.two_world_exteroceptive_wall	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	GenerativeViability.Core	_private.GenerativeViability.Core.0.GenerativeViability.selectProbeAux.match_1.eq_2	[]	false	false	false
+ENV_CONST	GenerativeViability.DynamicSubalgebraBoundary	GenerativeViability.ifaceDraw_L3	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.genuineGenViabilityLaw_inhabited	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.stepReserve	[]	false	true	false
+ENV_CONST	GenerativeViability.ContinuousFEPBridge	GenerativeViability.twoWorldInv_inductive._proof_1_3	[propext, Quot.sound]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.SharedPoolParams.casesOn	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.dInitXor	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.occupiedSection	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.selectProbeAux.match_1	[]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.f3_0._proof_1	[]	false	false	false
+ENV_CONST	GenerativeViability.DynamicSubalgebraBoundary	GenerativeViability.drainWitnessOp_cube_eq	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	GenerativeViability.ContinuousFEPBridge	GenerativeViability.fairFin2Dist._proof_2	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.eqW4	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.tri_succ	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.ReceiptEntry.mk.inj	[]	false	false	false
+ENV_CONST	GenerativeViability.DynamicSubalgebraBoundary	GenerativeViability.sectorPartition_separates	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	GenerativeViability.ContinuousFEPBridge	_private.GenerativeViability.ContinuousFEPBridge.0.GenerativeViability.exteroceptiveTrace.match_1.splitter	[]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.Plant.recOn	[]	false	true	false
+ENV_CONST	GenerativeViability.DynamicSubalgebraBoundary	GenerativeViability.drainMinusState._proof_1	[propext]	false	false	false
+ENV_CONST	GenerativeViability.ContinuousFEPBridge	GenerativeViability.refinedMicroKernel.eq_1	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	GenerativeViability.ContinuousFEPBridge	GenerativeViability.refinedMicroKernel._proof_7	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.c2Debit	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.closedLoopTrace._sunfold	[]	false	false	false
+ENV_CONST	GenerativeViability.DynamicSubalgebraBoundary	GenerativeViability.MeasurablePOVM.mk.injEq	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.executedAction.match_1	[]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.selectProbeAux.eq_def	[]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.Probe.mk._flat_ctor	[]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.extLt_of_lt_le	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.tri_mono.match_1_1	[]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.ClosedState.mk.inj	[]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.GenViabilitySystem.x₀	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.SharedPoolParams.mk.noConfusion	[]	false	true	false
+ENV_CONST	GenerativeViability.DynamicSubalgebraBoundary	GenerativeViability.witnessRemDebit.eq_1	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	GenerativeViability.DynamicSubalgebraBoundary	QuantumOperatorLayer.DensityState.congr_simp	[propext, Classical.choice, Quot.sound]	false	false	true
+ENV_CONST	GenerativeViability.DynamicSubalgebraBoundary	GenerativeViability.povmWorstDebit	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	GenerativeViability.DynamicSubalgebraBoundary	GenerativeViability.ifaceDraw_L3._proof_1	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.fiberHeadroom	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.Probe	[]	false	true	false
+ENV_STRUCT	GenerativeViability.Core	GenerativeViability.Probe	[read, probeDraw]
+ENV_CONST	GenerativeViability.Core	GenerativeViability.memNat._f	[]	false	false	false
+ENV_CONST	GenerativeViability.DynamicSubalgebraBoundary	GenerativeViability.MeasurablePOVM.mk	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	GenerativeViability.ContinuousFEPBridge	GenerativeViability.twoWorldO₀	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	_private.GenerativeViability.Core.0.GenerativeViability.selectProbeAux.match_1.eq_1	[]	false	false	false
+ENV_CONST	GenerativeViability.DynamicSubalgebraBoundary	GenerativeViability.drainMinusState._proof_2	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	GenerativeViability.Core	_private.GenerativeViability.Core.0.GenerativeViability.closedLoopTrace.match_1.splitter	[]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.Partition.mk.inj	[]	false	false	false
+ENV_CONST	GenerativeViability.ContinuousFEPBridge	GenerativeViability.twoWorldPlant.eq_1	[]	false	false	false
+ENV_CONST	GenerativeViability.DynamicSubalgebraBoundary	GenerativeViability.drainWitnessOp_mul_minus_trace	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	GenerativeViability.ContinuousFEPBridge	GenerativeViability.coarseProj32.eq_2	[propext]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.prodOnt_refines_left	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.strictNonDrainOrbit._sunfold	[]	false	false	false
+ENV_CONST	GenerativeViability.ContinuousFEPBridge	GenerativeViability.variational_burden_freeEnergy_and_cone_iff	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	GenerativeViability.ContinuousFEPBridge	_private.GenerativeViability.ContinuousFEPBridge.0.GenerativeViability.exteroceptiveTrace.match_1.eq_1	[]	false	false	false
+ENV_CONST	GenerativeViability.ContinuousFEPBridge	GenerativeViability.sum_mul_le_sup_of_dist	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.SharedPoolParams.floor	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.InductiveRenewSafe.rec	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.fiberBelief	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.tri	[]	false	true	false
+ENV_CONST	GenerativeViability.DynamicSubalgebraBoundary	GenerativeViability.MeasurablePOVM.rec	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	GenerativeViability.ContinuousFEPBridge	_private.GenerativeViability.ContinuousFEPBridge.0.GenerativeViability.refinedMicroKernel.match_1.eq_2	[propext]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.pulseProbe_admissible_on_coevolution	[]	false	true	false
+ENV_CONST	GenerativeViability.DynamicSubalgebraBoundary	GenerativeViability.MeasurablePOVM.noConfusionType	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.refineAdmissibleBool	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.extLe_fin_zero.match_1_1	[]	false	false	false
+ENV_CONST	GenerativeViability.DynamicSubalgebraBoundary	GenerativeViability.l3LeFoldExtMin_of_all._f	[]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.selectProbeAux_none.match_1_1	[]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.extAdd_inf_left.match_1_1	[]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.prod_succ_even.match_1_1	[]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.InductiveRenewSafe.casesOn	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.selectProbeAux_some.match_1_1	[]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.Plant._sizeOf_1	[]	false	false	false
+ENV_CONST	GenerativeViability.ContinuousFEPBridge	GenerativeViability.phase_coupled_fixed_partition_wall	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.postProposalOrbit._f	[]	false	false	false
+ENV_CONST	GenerativeViability.ContinuousFEPBridge	GenerativeViability.refinedMicroKernel.match_1	[propext]	false	false	false
+ENV_CONST	GenerativeViability.DynamicSubalgebraBoundary	GenerativeViability.MeasurablePOVM.recOn	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.Plant.next	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.ClosedState.noConfusion	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.Probe.read	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.Plant	[]	false	true	false
+ENV_STRUCT	GenerativeViability.Core	GenerativeViability.Plant	[next, stepDraw, renewal, infeasible, floor]
+ENV_CONST	GenerativeViability.Core	GenerativeViability.GenViabilitySystem.mk.injEq	[propext]	false	false	false
+ENV_CONST	GenerativeViability.ContinuousFEPBridge	GenerativeViability.twoWorld_probe_some_at_0	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	_private.GenerativeViability.Core.0.GenerativeViability.memNat.match_1.splitter	[]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.sharedPool_uncond_breaches_aux.match_1_1	[]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.ReceiptEntry._sizeOf_1	[]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.fiber	[]	false	true	false
+ENV_CONST	GenerativeViability.ContinuousFEPBridge	GenerativeViability.exists_dirac_attains_sup	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	GenerativeViability.DynamicSubalgebraBoundary	GenerativeViability.localSubalgebra_indistinguishable_plus_minus	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.ReceiptEntry.mk._flat_ctor	[]	false	false	false
+ENV_CONST	GenerativeViability.ContinuousFEPBridge	GenerativeViability.l2LeFoldExtMin_of_all._f	[]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.prod_succ_even.match_1_3	[]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.splitBy_refines	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.sharedOrbitUncond_shift.match_1	[]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.GenViabilitySystem.mk.inj	[]	false	false	false
+ENV_CONST	GenerativeViability.Core	_private.GenerativeViability.Core.0.GenerativeViability.closedLoopTrace.match_1.eq_2	[]	false	false	false
+ENV_CONST	GenerativeViability.DynamicSubalgebraBoundary	GenerativeViability.exists_pos_outcome_of_povm	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	GenerativeViability.ContinuousFEPBridge	GenerativeViability.exteroceptiveTrace._sunfold	[]	false	false	false
+ENV_CONST	GenerativeViability.ContinuousFEPBridge	GenerativeViability.twoWorldIface.eq_1	[]	false	false	false
+ENV_CONST	GenerativeViability.DynamicSubalgebraBoundary	GenerativeViability.subalgebraHeadroom_le_of_witness	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.memNat_true_iff.match_1_1	[]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.strictNonDrainGate	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.memNat_true_iff	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.ReceiptEntry.probeRead	[]	false	true	false
+ENV_CONST	GenerativeViability.DynamicSubalgebraBoundary	GenerativeViability.povmWorstDebit_le_iff	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.ClosedState._sizeOf_1	[]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.Plant._sizeOf_inst	[]	true	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.length_filter_erase_lt.match_1_3	[]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.strictNonDrainOrbit._f	[]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.dedupNat_length_le	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.openComponents_compose_preserves_kernel	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.oConstXor	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.acts2	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.postProposalOrbit.eq_def	[]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.phaseOFine	[]	false	true	false
+ENV_CONST	GenerativeViability.DynamicSubalgebraBoundary	GenerativeViability.drainWitnessOp_sq_mul_states_trace	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.InductiveRenewSafe.mk	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.closedLoopStep	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.xorTrans	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.executedAction	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.extLe_add_right	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.Probe.mk	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.foldExtMin_mono_on._f	[]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.hasSplitWitness_false_refines	[]	false	true	false
+ENV_CONST	GenerativeViability.DynamicSubalgebraBoundary	GenerativeViability.operational_widening_qubit_witness	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.Probe.rec	[]	false	true	false
+ENV_CONST	GenerativeViability.DynamicSubalgebraBoundary	GenerativeViability.l3ListToFinsetNonempty	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	GenerativeViability.ContinuousFEPBridge	GenerativeViability.twoWorldProbe	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.mem_dedupNat_iff.match_1_1	[]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.tri_mono	[]	false	true	false
+ENV_CONST	GenerativeViability.ContinuousFEPBridge	GenerativeViability.refinedMicroKernel._proof_6	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.latestObsClass.match_1	[]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.Partition.mk	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.classCount_le_of_refines.match_1_1	[]	false	false	false
+ENV_CONST	GenerativeViability.DynamicSubalgebraBoundary	GenerativeViability.l3LeFoldExtMin_of_all	[]	false	true	false
+ENV_CONST	GenerativeViability.ContinuousFEPBridge	GenerativeViability.sharpMacroKernel._proof_2	[propext]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.CandidateSplitProposal	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.xs3	[]	false	true	false
+ENV_CONST	GenerativeViability.ContinuousFEPBridge	GenerativeViability.l2ListToFinsetNonempty	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.classCount_le_length	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.ClosedState.mk._flat_ctor	[]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.sharedOrbitUncond_shift	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.pulseProbe_admissible_on_coevolution.match_1	[]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.pulseProbe_separates_iff	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.xorBRem	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.sharedOrbitUncond._sunfold	[]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.memNat_false_iff	[]	false	true	false
+ENV_CONST	GenerativeViability.DynamicSubalgebraBoundary	GenerativeViability.commutative_subalgebra_reduces_to_partition.match_1_1	[]	false	false	false
+ENV_CONST	GenerativeViability.ContinuousFEPBridge	GenerativeViability.twoWorldPlant	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.tri_twice	[]	false	true	false
+ENV_CONST	GenerativeViability.DynamicSubalgebraBoundary	GenerativeViability.luders_disturbance_enters_ifaceDraw	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	GenerativeViability.DynamicSubalgebraBoundary	GenerativeViability.l3LeFoldExtMin_of_all.match_1_1	[]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.pXor2	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.ReceiptEntry.noConfusion	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.occupiedSection.match_1	[]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.extAdd_assoc.match_1_1	[]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.closedLoop_equal_probe_residual_triggers_split	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.f3_2._proof_1	[]	false	false	false
+ENV_CONST	GenerativeViability.ContinuousFEPBridge	GenerativeViability.l2FoldExtMin_eq_fin_inf'	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.InductiveRenewSafe.inSafe	[]	false	true	false
+ENV_CONST	GenerativeViability.ContinuousFEPBridge	GenerativeViability.twoWorldInv_inductive._proof_1_2	[propext, Quot.sound]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.selectProbeAux_none._f	[]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.GenViabilitySystem.fallback	[]	false	true	false
+ENV_CONST	GenerativeViability.ContinuousFEPBridge	GenerativeViability.exteroceptiveTrace_eq_six_sub._simp_1_9	[propext]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.sharedOrbitUncond_shift._f	[]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.Partition.noConfusionType	[]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.Probe.noConfusion	[]	false	true	false
+ENV_CONST	GenerativeViability.DynamicSubalgebraBoundary	GenerativeViability.drainMinusState.congr_simp	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	GenerativeViability.DynamicSubalgebraBoundary	GenerativeViability.l3FoldExtMax_eq_fin_sup'	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.ClosedState.res	[]	false	true	false
+ENV_CONST	GenerativeViability.ContinuousFEPBridge	GenerativeViability.coarseMacroKernel	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.SharedPoolParams.mk.injEq	[propext]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.c1OStar	[]	false	true	false
+ENV_CONST	GenerativeViability.ContinuousFEPBridge	GenerativeViability.exteroceptiveTrace.eq_2	[]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.ReceiptEntry	[]	false	true	false
+ENV_STRUCT	GenerativeViability.Core	GenerativeViability.ReceiptEntry	[obsClass, obsRes, probeRead]
+ENV_CONST	GenerativeViability.ContinuousFEPBridge	GenerativeViability.exteroceptiveTrace_step_lt	[propext]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.resLB	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	_private.GenerativeViability.Core.0.GenerativeViability.closedLoopTrace.match_1.eq_1	[]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.selectProbeAux_some	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.SharedPoolParams._sizeOf_1	[]	false	false	false
+ENV_CONST	GenerativeViability.ContinuousFEPBridge	_private.GenerativeViability.ContinuousFEPBridge.0.GenerativeViability.refinedMicroKernel.match_1.splitter	[propext]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.ReceiptHistory	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.GenViabilitySystem.ifaceDraw	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.classCount_le_of_refines	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.SharedPoolParams.d₁	[]	false	true	false
+ENV_CONST	GenerativeViability.DynamicSubalgebraBoundary	GenerativeViability.witnessProjPlus_isStarProjection	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.pickMin_partition_optimal	[]	false	true	false
+ENV_CONST	GenerativeViability.DynamicSubalgebraBoundary	GenerativeViability.projMeasTotalBurden._proof_1	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.f3_0	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.c2Probe	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	_private.GenerativeViability.Core.0.GenerativeViability.selectProbeAux.match_1.splitter	[]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.postProposalHeadroomGate_preserves_floor	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.phasePlant	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.selectProbeAux_some._f	[]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.selectProbeAux_none.match_1_4	[]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.GenViabilitySystem.rec	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.refineAdmissibleBool_true_iff	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.c1OCoarse	[]	false	true	false
+ENV_CONST	GenerativeViability.DynamicSubalgebraBoundary	GenerativeViability.sectorPartition	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.Partition.recOn	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.ReceiptEntry.obsClass	[]	false	true	false
+ENV_CONST	GenerativeViability.ContinuousFEPBridge	GenerativeViability.l2Burden	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	GenerativeViability.DynamicSubalgebraBoundary	GenerativeViability.witnessProjMinus	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	GenerativeViability.ContinuousFEPBridge	GenerativeViability.coarseProj32.eq_3	[propext]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.dedupNat._unsafe_rec	[]	false	false	false
+ENV_CONST	GenerativeViability.ContinuousFEPBridge	GenerativeViability.refinedMicroKernel.eq_2	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.extLt_fin_iff	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.ReceiptEntry.rec	[]	false	true	false
+ENV_CONST	GenerativeViability.DynamicSubalgebraBoundary	GenerativeViability.diagPure	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	GenerativeViability.DynamicSubalgebraBoundary	GenerativeViability.MeasurablePOVM.mk.sizeOf_spec	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.memNat._sunfold	[]	false	false	false
+ENV_CONST	GenerativeViability.ContinuousFEPBridge	GenerativeViability.sharpMacroKernel._proof_4	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.ReceiptEntry.mk.noConfusion	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.pairCode_lt_of_sum_lt	[]	false	true	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.distinct_dedupNat.match_1_1	[]	false	false	false
+ENV_CONST	GenerativeViability.DynamicSubalgebraBoundary	GenerativeViability.le_subalgebraHeadroom_of_all	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	GenerativeViability.ContinuousFEPBridge	GenerativeViability.coarseProj32.eq_1	[propext]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.phaseProbe.match_1	[]	false	false	false
+ENV_CONST	GenerativeViability.Core	GenerativeViability.c2O₀	[]	false	true	false
+ENV_AUDIT_DONE	GenerativeViability.Core	415
+ENV_AUDIT_DONE	GenerativeViability.ContinuousFEPBridge	100
+ENV_AUDIT_DONE	GenerativeViability.DynamicSubalgebraBoundary	91
+ENV_AUDIT_DONE	GenerativeViability	0

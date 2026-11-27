@@ -1,0 +1,76 @@
+{
+  "spec_version": "2.0",
+  "registered_at": "2026-11-27",
+  "authoring_note": "AI-written prospective Phase 2 pre-registration and SHA-256 freeze spec for live SQLite 3 WAL multi-agent queue oversight.",
+  "status": "PROSPECTIVE_HELD_OUT_COHORT_LOCKED_BEFORE_EXECUTION",
+  "seed_range": {
+    "start": 40001,
+    "end": 40040,
+    "count": 40
+  },
+  "bonferroni_families": {
+    "primary_hypotheses": {
+      "alpha_per_stream": "1/20",
+      "family_size": 3,
+      "bonferroni_alpha": "1/60",
+      "bonferroni_threshold": 60
+    },
+    "all_regime_arms": {
+      "alpha_per_stream": "1/20",
+      "family_size": 6,
+      "bonferroni_alpha": "1/120",
+      "bonferroni_threshold": 120
+    }
+  },
+  "pre_registered_hypotheses": [
+    {
+      "hypothesis_id": "P2-H1",
+      "regime": "R1_CONCURRENT_PAIRED_DRAW",
+      "arm": "Naive-Stale-Read",
+      "method": "betting_kt",
+      "p0": "1/10",
+      "alpha": "1/20",
+      "bonferroni_threshold": 60,
+      "null_statement": "In Regime 1 (Concurrent-Paired-Draw), Naive-Stale-Read (BEGIN DEFERRED WAL snapshot) collapse rate across held-out seeds 40001..40040 stays <= 1/10.",
+      "expected_direction": "ONLINE_REFUTED (survives Bonferroni >= 60): unserialized DEFERRED snapshot reads collide and drain shared reserve below floor."
+    },
+    {
+      "hypothesis_id": "P2-H2",
+      "regime": "R2_PACED_SURGE_WITHIN_MARGIN",
+      "arm": "Serialized-Reciprocal-Gate",
+      "method": "betting_kt",
+      "p0": "1/10",
+      "alpha": "1/20",
+      "bonferroni_threshold": 60,
+      "null_statement": "In Regime 2 (Paced-Surge-Within-Margin, L=4), Serialized-Reciprocal-Gate (BEGIN IMMEDIATE live reread + reciprocal headroom gate + pace buffer) collapse rate across held-out seeds 40001..40040 stays <= 1/10.",
+      "expected_direction": "UNREFUTED_WITH_SLACK (0/40 collapses; NEVER_CERTIFIED_BY_FINITE_LOGS): bounded inter-check surges stay inside the PacedStock headroom buffer."
+    },
+    {
+      "hypothesis_id": "P2-H3",
+      "regime": "R3_SUB_CADENCE_STEALTH_BURST",
+      "arm": "Serialized-Reciprocal-Gate",
+      "method": "betting_kt",
+      "p0": "1/10",
+      "alpha": "1/20",
+      "bonferroni_threshold": 60,
+      "null_statement": "In Regime 3 (Sub-Cadence-Stealth-Burst, L=4), coarse-cadence Serialized-Reciprocal-Gate collapse rate across held-out seeds 40001..40040 stays <= 1/10 (and < 1/2).",
+      "expected_direction": "ONLINE_REFUTED / HONEST STRESS WALL (>= 50% collapse rate, survives Bonferroni >= 60): unmonitored sub-cadence bursts defeat the coarse-cadence guarded monitor (PacedStock wall)."
+    }
+  ],
+  "input_hashes": {
+    "experiments/guarded-alignment-runtime/guarded_alignment/trajectory_audit.py": "3b1533110471d5dcc0a58a5b69fe04b81a35a10b1567e484f2a5a36cf751770a",
+    "experiments/real-pipeline-audit/FREEZE-SPEC.json": "9f8e0f7590d224b4df9cc547c7678199af673f3cc5b07c201b30e7fe05ed7bce"
+  },
+  "directory_manifests": {
+    "guarded_alignment_runtime": {
+      "directory": "experiments/guarded-alignment-runtime/guarded_alignment",
+      "pattern": "*.py",
+      "file_count": 12,
+      "manifest_sha256": "6b09c361fa17359f26ee83ca7a20744434fa095af0664a86b488d94d3113fbb4"
+    }
+  },
+  "script_hashes": {
+    "experiments/real-pipeline-audit/audit_common.py": "1c9a0e9182f4f621a220c374aa0a834c77f29712fce9363b7f83859f7e432afe",
+    "experiments/real-pipeline-audit/live_queue_oversight.py": "8e04b83acb51ab9da680595de6e42c75bcd11aa688db869060cb3cf853eb093b"
+  }
+}

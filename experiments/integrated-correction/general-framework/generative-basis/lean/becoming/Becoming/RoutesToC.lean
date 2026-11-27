@@ -167,7 +167,7 @@ theorem ReadsNoOrder.implies_comparison {help : D → (S → S → Prop) → Pro
     (entails : ∀ better, premise better → help d better → Comparison frame living better)
     {order : S → S → Prop} (holds : help d order) {better : S → S → Prop} (given : premise better) :
     Comparison frame living better :=
-  entails better given (reads d order better holds)
+  EvaluativeIndependence.Independent.implies_target reads entails holds given
 
 /-- **So no order meets such a premise and fails C.** A premise met by some order that fails C at a
 datum does not entail C there with help that reads no order and holds there. -/
@@ -177,7 +177,7 @@ theorem ReadsNoOrder.not_strictly_weaker {help : D → (S → S → Prop) → Pr
     (entails : ∀ better, premise better → help d better → Comparison frame living better)
     {order : S → S → Prop} (holds : help d order) :
     ¬ ∃ better, premise better ∧ ¬ Comparison frame living better :=
-  fun ⟨_, given, fails⟩ => fails (ReadsNoOrder.implies_comparison reads entails holds given)
+  EvaluativeIndependence.Independent.not_strictly_weaker reads entails holds
 
 /-- **Such a premise that C also implies is C at that datum**, with help that reads no order and holds
 there. -/
@@ -188,7 +188,7 @@ theorem ReadsNoOrder.iff_of_weaker {help : D → (S → S → Prop) → Prop}
     {order : S → S → Prop} (holds : help d order)
     (weaker : ∀ better, Comparison frame living better → premise better) (better : S → S → Prop) :
     premise better ↔ Comparison frame living better :=
-  ⟨ReadsNoOrder.implies_comparison reads entails holds, weaker better⟩
+  EvaluativeIndependence.Independent.iff_of_weaker reads entails holds weaker better
 
 end Strength
 

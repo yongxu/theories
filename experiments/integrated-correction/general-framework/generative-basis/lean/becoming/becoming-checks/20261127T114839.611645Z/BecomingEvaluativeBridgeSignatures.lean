@@ -1,0 +1,7 @@
+import Becoming.EvaluativeBridge
+#check @Becoming.EvaluativeBridge.readsOnlyDynamics_eq_independent
+#check @Becoming.EvaluativeBridge.readsNoOrder_eq_independent
+#check @Becoming.EvaluativeBridge.reaches_bystanderRel_iff
+#check @Becoming.EvaluativeBridge.bystander_unreached_and_unaffected
+#check @Becoming.EvaluativeBridge.clearing_scope_ladder_witness
+#check @Becoming.EvaluativeBridge.evaluative_independence_master_theorem

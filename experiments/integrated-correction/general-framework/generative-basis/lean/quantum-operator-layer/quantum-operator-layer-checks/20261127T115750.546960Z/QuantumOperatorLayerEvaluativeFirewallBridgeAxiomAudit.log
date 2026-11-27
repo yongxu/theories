@@ -1,0 +1,20 @@
+'QuantumOperatorLayer.exp_half_tail_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumOperatorLayer.real_exponential_discounting_positive_yet_myopic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QuantumOperatorLayer.real_stochastic_expected_vs_floor_reversal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QuantumOperatorLayer.quantumLocalMarginalSystem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumOperatorLayer.quantum_local_marginal_coupled_value_blind' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QuantumOperatorLayer.quantum_local_marginal_stationary_coupled_value_blind' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QuantumOperatorLayer.quantum_incompatible_povm_and_evaluative_firewall' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QuantumOperatorLayer.three_layer_evaluative_independence_synthesis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

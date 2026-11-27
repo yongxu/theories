@@ -36569,5 +36569,65 @@
     "seeded_from": [
       "Lean"
     ]
+  },
+  {
+    "id": "uk-tier0b-typed-metric-and-contractive-tube",
+    "name": {
+      "en": "typed distinguishable carrier metric, one-step contraction alpha < 1 into guarded radius R, and finite Type I multiplicity"
+    },
+    "statement": {
+      "en": "ContractiveTube assumes a pseudometric Distinguishability S, contraction factor 0 <= alpha < 1, excursion 0 <= eps with alpha * radius + eps <= radius, and band soundness into viable; l3_commutant_drain_viability_split additionally assumes finite Type I sector multiplicity j0 != j1."
+    },
+    "kind": "hypothesis of a law",
+    "lean": [
+      "UniversalKernel.ContractiveTube.certifies_kernel",
+      "UniversalKernel.l3_commutant_drain_viability_split",
+      "UniversalKernel.universal_kernel_periodic_table_synthesis"
+    ],
+    "holds_in": [],
+    "fails_in": [],
+    "home": "theories/becoming/results/records/universal-process-kernel-and-periodic-table.md#conditions--条件",
+    "seeded_from": [
+      "Lean"
+    ]
+  },
+  {
+    "id": "gv-inductive-renew-safe-and-monotone-iface",
+    "name": {
+      "en": "pre-renewal reserve debit within reserve minus floor, monotone partition interface draw, and accurate reserve lower bound"
+    },
+    "statement": {
+      "en": "InductiveRenewSafe assumes floor + V_O(b) + ifaceDraw(O) <= reserve before step renewal, monotone partition interface draw, and sound reserve lower-bound readings."
+    },
+    "kind": "hypothesis of a law",
+    "lean": [
+      "GenerativeViability.inductiveRenewSafe_gives_certificate"
+    ],
+    "holds_in": [],
+    "fails_in": [],
+    "home": "theories/becoming/results/records/generative-viability-core.md#conditions--条件",
+    "seeded_from": [
+      "Lean"
+    ]
+  },
+  {
+    "id": "eval-ind-parameter-independent-and-counter-witness",
+    "name": {
+      "en": "parameter-independent law (forall d v v', law d v -> law d v'), holding dynamical witness, and counter-parameter"
+    },
+    "statement": {
+      "en": "EvaluativeIndependence.Independent assumes law d v -> law d v' across evaluative parameters, an inhabited holding dynamical instance d0, and a counter-parameter lacking the universal target."
+    },
+    "kind": "hypothesis of a law",
+    "lean": [
+      "Becoming.EvaluativeIndependence.Independent.entails_iff_universal",
+      "Becoming.EvaluativeIndependence.Independent.not_entails"
+    ],
+    "holds_in": [],
+    "fails_in": [],
+    "home": "theories/becoming/results/records/evaluative-independence-universal.md#conditions--条件",
+    "seeded_from": [
+      "Lean"
+    ]
   }
 ]

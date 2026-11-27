@@ -65,9 +65,7 @@ theorem agree_refutes_factorizing_cert {U : Type} {Agree : U → U → Prop} {Pr
     ((∀ u, cert u → PropU u) → ¬ cert u₁) ∧
     ((∀ u, PropU u → cert u) → cert u₂) ∧
     ¬ ((∀ u, PropU u → cert u) ∧ (∀ u, cert u → PropU u)) :=
-  ⟨fun hSound hc₁ => hNo (hSound u₂ (hResp u₁ u₂ hAgree hc₁)),
-   fun hComp => hResp u₁ u₂ hAgree (hComp u₁ hYes),
-   fun ⟨hComp, hSound⟩ => hNo (hSound u₂ (hResp u₁ u₂ hAgree (hComp u₁ hYes)))⟩
+  _root_.Becoming.agree_refutes_factorizing_cert hAgree hYes hNo cert hResp
 
 /-- Specialization of `agree_refutes_factorizing_cert` to `OplaxHistory.FiberViabilitySplit`. -/
 theorem fiberSplit_via_agree_bus {U V : Type} {chiMap : U → V} {K : U → Prop}

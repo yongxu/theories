@@ -6,10 +6,10 @@
     "en": "Generative evolution of Liangzhi"
   },
   "scope_type": "project-direction",
-  "state": "unmarked",
+  "state": "closed",
   "scope": {
-    "zh": "相关良知、发展与社会形成研究；其他独立目标保持。",
-    "en": "Relevant Liangzhi, developmental and social-formation research; independent goals remain valid."
+    "zh": "相关良知、发展与社会形成研究；其他独立目标保持。2026年11月27日经 Ren 签批关闭，已被四项真实目标（`AGENTS.md` / `_process/DIRECTION.md`）取代。",
+    "en": "Relevant Liangzhi, developmental and social-formation research; independent goals remain valid. Closed on 27 November 2026 (Ren's sign-off) as superseded by the Four True Objectives (`AGENTS.md` / `_process/DIRECTION.md`)."
   },
   "objective": {
     "zh": "说明实际形成的辨别怎样识别、校准并修正生活与依存关系。",
@@ -25,7 +25,8 @@
   },
   "sources": [
     "sources/15-codex-theory-conversations/2026-10-07-liangzhi-generative-evolution.md",
-    "theories/becoming/history/LIANGZHI-EVOLUTION.md"
+    "theories/becoming/history/LIANGZHI-EVOLUTION.md",
+    "sources/15-codex-theory-conversations/2026-11-27-synergy-goals-and-map-v3-signoff.md"
   ],
   "result_ids": []
 }

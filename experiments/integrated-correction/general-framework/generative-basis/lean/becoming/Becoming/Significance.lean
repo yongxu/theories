@@ -1,5 +1,6 @@
 import Becoming.Clearing
 import Becoming.Metaethics
+import Becoming.EvaluativeIndependence
 
 /-!
 # Significance: the continuation condition, the condition of chapter §6.15, as a hypothesis
@@ -219,15 +220,14 @@ theorem bounded_in_time_rival (T : Nat) :
 /-- A rival of the continuation condition: a significance holding exactly within a region of
 standpoints, steps and formations, with some point outside the region. -/
 def Rival (sig : Pos → Nat → F → Prop) : Prop :=
-  ∃ region : Pos × Nat × F → Prop,
-    (∀ i : Pos × Nat × F, sig i.1 i.2.1 i.2.2 ↔ region i) ∧ ∃ i, ¬ region i
+  EvaluativeIndependence.RivalPredicate fun i : Pos × Nat × F => sig i.1 i.2.1 i.2.2
 
 /-- **A rival is exactly a point lacking significance.** A significance that leaves some
 continuation without significance holds exactly within a region with a point outside, the region
 of what it gives significance; `rival_of_outside` and `bounded_rival` are its cases. -/
 theorem rival_iff_lacks {sig : Pos → Nat → F → Prop} : Rival sig ↔ ∃ p t f, ¬ sig p t f :=
-  ⟨fun ⟨_, exact, i, outside⟩ => ⟨i.1, i.2.1, i.2.2, fun holds => outside ((exact i).mp holds)⟩,
-   fun ⟨p, t, f, lacks⟩ => ⟨fun i => sig i.1 i.2.1 i.2.2, fun _ => Iff.rfl, (p, t, f), lacks⟩⟩
+  EvaluativeIndependence.rivalPredicate_iff_lacks.trans
+    ⟨fun ⟨i, lacks⟩ => ⟨i.1, i.2.1, i.2.2, lacks⟩, fun ⟨p, t, f, lacks⟩ => ⟨(p, t, f), lacks⟩⟩
 
 /-- A significance bounded by a region with a formation outside some standpoint's region is a
 rival. -/
@@ -244,24 +244,28 @@ theorem Unrestricted.not_rival {sig : Pos → Nat → F → Prop} (unrestricted 
 
 /-- **Excluding every rival is that no point lacks significance.** -/
 theorem not_rival_iff {sig : Pos → Nat → F → Prop} : ¬ Rival sig ↔ ∀ p t f, ¬ ¬ sig p t f :=
-  ⟨fun none p t f lacks => none (rival_iff_lacks.mpr ⟨p, t, f, lacks⟩),
-   fun never rival => match rival_iff_lacks.mp rival with
-    | ⟨p, t, f, lacks⟩ => never p t f lacks⟩
+  EvaluativeIndependence.not_rivalPredicate_iff.trans
+    ⟨fun all p t f => all (p, t, f), fun all i => all i.1 i.2.1 i.2.2⟩
 
 /-- **The premises that exclude every rival.** A premise on significance excludes every rival
 exactly where it implies that no point lacks significance. -/
 theorem excludes_rivals_iff {P : (Pos → Nat → F → Prop) → Prop} :
     (∀ sig, P sig → ¬ Rival sig) ↔ ∀ sig, P sig → ∀ p t f, ¬ ¬ sig p t f :=
-  ⟨fun excludes sig holds => not_rival_iff.mp (excludes sig holds),
-   fun implies sig holds => not_rival_iff.mpr (implies sig holds)⟩
+  ⟨fun h sig holds p t f =>
+     (EvaluativeIndependence.excludes_rivals_universal_iff
+       (fun P' : Pos × Nat × F → Prop => P fun p t f => P' (p, t, f))).mp
+       (fun _ hP' => h _ hP') (fun i => sig i.1 i.2.1 i.2.2) holds (p, t, f),
+   fun h sig holds =>
+     (EvaluativeIndependence.excludes_rivals_universal_iff
+       (fun P' : Pos × Nat × F → Prop => P fun p t f => P' (p, t, f))).mpr
+       (fun _ hP' i => h _ hP' i.1 i.2.1 i.2.2)
+       (fun i => sig i.1 i.2.1 i.2.2) holds⟩
 
 /-- **Where significance at each point is decided, excluding every rival is the continuation
 condition.** -/
 theorem unrestricted_iff_not_rival {sig : Pos → Nat → F → Prop}
     (decided : ∀ p t f, sig p t f ∨ ¬ sig p t f) : Unrestricted sig ↔ ¬ Rival sig :=
-  ⟨Unrestricted.not_rival, fun none i => match decided i.1 i.2.1 i.2.2 with
-    | .inl holds => holds
-    | .inr lacks => absurd lacks (not_rival_iff.mp none i.1 i.2.1 i.2.2)⟩
+  EvaluativeIndependence.all_iff_not_rivalPredicate_of_decidable fun i => decided i.1 i.2.1 i.2.2
 
 /-- **What excluding every rival leaves open.** With a standpoint and a formation, that every
 significance excluding every rival is the continuation condition is exactly that whatever is not
@@ -269,18 +273,20 @@ denied holds: the remaining step is whether a continuation that does not lack si
 it. -/
 theorem not_rival_unrestricted_iff_stable (p : Pos) (f : F) :
     (∀ sig : Pos → Nat → F → Prop, ¬ Rival sig → Unrestricted sig) ↔ ∀ q : Prop, ¬ ¬ q → q :=
-  ⟨fun closes q denied => closes (fun _ _ _ => q) (not_rival_iff.mpr fun _ _ _ => denied) (p, 0, f),
-   fun stable _ none i => stable _ (not_rival_iff.mp none i.1 i.2.1 i.2.2)⟩
+  ⟨fun closes => (EvaluativeIndependence.not_rivalPredicate_implies_all_iff_dne (p, 0, f)).mp
+     fun P none i => closes (fun p' t' f' => P (p', t', f')) none i,
+   fun stable _ none => (EvaluativeIndependence.not_rivalPredicate_implies_all_iff_dne (p, 0, f)).mpr
+     stable _ none⟩
 
 /-- A statement about a dynamics (a world, a web, a flow or any other) and a significance reads
 only the dynamics when its truth does not change with the significance. -/
 def ReadsOnlyDynamics {D : Type} (law : D → (Pos → Nat → F → Prop) → Prop) : Prop :=
-  ∀ d sig sig', law d sig → law d sig'
+  EvaluativeIndependence.Independent law
 
 /-- A statement about the dynamics alone reads only the dynamics. -/
 theorem readsOnlyDynamics_of {D : Type} (law : D → Prop) :
     ReadsOnlyDynamics (fun d (_ : Pos → Nat → F → Prop) => law d) :=
-  fun _ _ _ holds => holds
+  EvaluativeIndependence.independent_of_dynamics law
 
 /-- **No law of the dynamics excludes a rival.** A statement reading only the dynamics that holds
 of a dynamics with some significance holds of it with every significance, and so with a
@@ -289,7 +295,7 @@ theorem ReadsOnlyDynamics.admits_rival {D : Type} {law : D → (Pos → Nat → 
     (reads : ReadsOnlyDynamics law) {d : D} {sig : Pos → Nat → F → Prop} (holds : law d sig)
     {region : Pos → F → Prop} (outside : ∃ p f, ¬ region p f) :
     law d (bounded region) ∧ Rival (bounded region) ∧ ¬ Unrestricted (bounded region) :=
-  ⟨reads d sig _ holds, bounded_is_rival outside, bounded_rival.2 outside⟩
+  ⟨(EvaluativeIndependence.Independent.admits_rival reads (Target := Unrestricted) holds (bounded_rival.2 outside)).1, bounded_is_rival outside, bounded_rival.2 outside⟩
 
 /-- **No law of the dynamics entails the continuation condition.** Where there is a standpoint and
 a formation, a statement reading only the dynamics that entails the continuation condition holds of
@@ -297,26 +303,25 @@ no dynamics with any significance. -/
 theorem ReadsOnlyDynamics.not_entails {D : Type} {law : D → (Pos → Nat → F → Prop) → Prop}
     (reads : ReadsOnlyDynamics law) (entails : ∀ d sig, law d sig → Unrestricted sig)
     (p : Pos) (f : F) {d : D} {sig : Pos → Nat → F → Prop} : ¬ law d sig :=
-  fun holds => entails d _ (reads d sig (fun _ _ _ => False) holds) (p, 0, f)
+  EvaluativeIndependence.Independent.not_entails reads entails (v₀ := fun _ _ _ => False) (fun u => u (p, 0, f))
 
 /-- Canonical wrapper: any dynamics-only law admits any rival bounded significance whenever it holds. -/
 theorem dynamicsLaw_admits_rival {D : Type} {law : D → Prop}
     {d : D} (holds : law d) {region : Pos → F → Prop} (outside : ∃ p f, ¬ region p f) :
     law d ∧ Rival (bounded region) ∧ ¬ Unrestricted (bounded region) :=
-  (readsOnlyDynamics_of (F := F) law).admits_rival (sig := fun _ _ _ => True) holds outside
+  ⟨((EvaluativeIndependence.independent_of_dynamics (V := Pos → Nat → F → Prop) law).admits_rival (Target := Unrestricted) (v := fun _ _ _ => True) holds (bounded_rival.2 outside)).1, bounded_is_rival outside, bounded_rival.2 outside⟩
 
 /-- Canonical wrapper: no dynamics-only law entails the continuation condition. -/
 theorem dynamicsLaw_not_entails {D : Type} {law : D → Prop}
     (entails : ∀ d, law d → ∀ sig : Pos → Nat → F → Prop, Unrestricted sig)
     (p : Pos) (f : F) {d : D} : ¬ law d :=
-  (readsOnlyDynamics_of (F := F) law).not_entails (sig := fun _ _ _ => True)
-    (fun d sig h => entails d h sig) p f
+  (EvaluativeIndependence.independent_of_dynamics (V := Pos → Nat → F → Prop) law).not_entails (fun d sig h => entails d h sig) (v₀ := fun _ _ _ => False) (fun u => u (p, 0, f)) (v := fun _ _ _ => True)
 
 /-- Canonical wrapper: no holding dynamics-only law entails `Unrestricted`. -/
 theorem dynamicsLaw_cannot_entail_unrestricted {D : Type} {law : D → Prop}
     {d : D} (holds : law d) (p : Pos) (f : F) :
     ¬ (∀ d', law d' → ∀ sig : Pos → Nat → F → Prop, Unrestricted sig) :=
-  fun entails => dynamicsLaw_not_entails entails p f holds
+  fun entails => (EvaluativeIndependence.independent_of_dynamics (V := Pos → Nat → F → Prop) law).cannot_entail (Target := Unrestricted) (v := fun _ _ _ => True) holds (v₀ := fun _ _ _ => False) (fun u => u (p, 0, f)) fun d' sig h => entails d' h sig
 
 /-! ## Retaining under the continuation condition -/
 

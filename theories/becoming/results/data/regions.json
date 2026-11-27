@@ -3070,6 +3070,21 @@
       "region": "significance",
       "base": "general",
       "note": "Becoming.DownstreamConcernAndMediatedReturn: chain-context concern acquisition, tripartite separation, and L-hop mediated return"
+    },
+    "universal-process-kernel-and-periodic-table": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "Tier 0a Becoming.Frame + Tier 0b UniversalKernel (#20): proved-once DPI, ContractiveTube certificates, L3 commutant splits, and 4-tier Periodic Table"
+    },
+    "evaluative-independence-universal": {
+      "region": "significance",
+      "base": "general",
+      "note": "Universal parameter-independent not_entails characterization, myopic/Pareto/risk/contextual firewalls, coupled value dynamics, and 6-rung scope ladder across L1-L3"
+    },
+    "generative-viability-core": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "GenerativeViability (#21): 0-axiom L1 open viability-refinement cone, boundary sandwich, witness pooling, L2 variational FEP bridge, and L3 dynamic subalgebra boundary"
     }
   },
   "modules": {
@@ -5397,6 +5412,26 @@
       "region": "significance",
       "base": "general",
       "note": "L2 (08 §12 #12 / F5): 0-axiom chain-context concern transfer (subsuming TransferredConcernChain), tripartite not_entails, and L-hop mediated return"
+    },
+    "Becoming.EvaluativeIndependence": {
+      "region": "significance",
+      "base": "general",
+      "note": "L1 (0-axiom): polymorphic Independent parameter firewall, graded/Pareto/stochastic/contextual non-entailment witnesses, CoupledValueSystem, and 6-rung scope ladder"
+    },
+    "Becoming.EvaluativeBridge": {
+      "region": "significance",
+      "base": "general",
+      "note": "L2 (0-axiom): unifies ReadsOnlyDynamics and ReadsNoOrder under EvaluativeIndependence.Independent and joins Clearing to the 6-rung scope ladder"
+    },
+    "UniversalKernel": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "Mathlib v4.30.0-rc2 periphery #20 (Tier 0b): cross-substrate DPI, ContractiveTube viability transfer, L3 commutant splits via Frame, and 4-tier Periodic Table"
+    },
+    "GenerativeViability": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "v4.30.0-rc2 periphery #21 (L1-L3 constructive core): 0-axiom Core open viability-refinement cone, L2 ContinuousFEPBridge, and L3 DynamicSubalgebraBoundary"
     }
   }
 }

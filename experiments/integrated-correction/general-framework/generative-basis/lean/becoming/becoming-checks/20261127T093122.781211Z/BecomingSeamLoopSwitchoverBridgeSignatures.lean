@@ -1,0 +1,9 @@
+import Becoming.SeamLoopSwitchoverBridge
+#check @Becoming.SeamLoopSwitchoverBridge.switchoverStep_upgrade_inv
+#check @Becoming.SeamLoopSwitchoverBridge.trace_zeroSwitchDraw_iff_epoch
+#check @Becoming.SeamLoopSwitchoverBridge.reach_zeroSwitchDraw_iff_epoch
+#check @Becoming.SeamLoopSwitchoverBridge.detected_upgrade_preserves_switchover_kernel_on_run
+#check @Becoming.SeamLoopSwitchoverBridge.detected_upgrade_zero_draw_recovers_epoch
+#check @Becoming.SeamLoopSwitchoverBridge.switchover_reserve7_refused_despite_detect
+#check @Becoming.SeamLoopSwitchoverBridge.r12Orbit_post_epoch
+#check @Becoming.SeamLoopSwitchoverBridge.switchover_reserve12_admitted_on_run

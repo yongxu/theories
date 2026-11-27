@@ -1,0 +1,144 @@
+#!/usr/bin/env python3
+"""-O-safe negative tamper and Board Rule 9 downward-call suite for UniversalKernel.
+
+AI-written (Phase C2, 27 November 2026).
+
+Verifies:
+1. Downward call-graph proofs in Lean's compiled environment (`lake env lean`):
+   - `Becoming.SeamLoop.agree_refutes_factorizing_cert` invokes `Becoming.agree_refutes_factorizing_cert` (Frame Tier 0a)
+   - `UniversalKernel.l3_commutant_drain_viability_split` invokes `Becoming.agree_refutes_factorizing_cert`
+   - `UniversalKernel.l3_commutant_widening_heals` invokes `Becoming.widening_heals_iff`
+   - `UniversalKernel.l2_kernel_tv_dpi_from_quantum` invokes `QuantumOperatorLayer.traceDist_data_processing`
+   - `UniversalKernel.metaethical_firewall_universal` invokes `Becoming.MasterSpine.masterSpine_cannot_entail_unrestricted`
+2. Structural `L0` isolation: `Becoming.Viability` does not import `Becoming.World` or `Becoming.Witnesses`.
+3. Hypothesis-weakening negative tampers fail Lean typechecking (non-contractive `α = 1`, omitted
+   `Respects` hypothesis, false positivity on rank-deficient PSD witness).
+"""
+from __future__ import annotations
+
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import unittest
+
+sys.dont_write_bytecode = True
+
+REPO = Path(__file__).resolve().parents[3]
+LEAN_DIR = REPO / "experiments/integrated-correction/general-framework/generative-basis/lean"
+VIABILITY_FILE = LEAN_DIR / "becoming/Becoming/Viability.lean"
+
+
+def _require(cond: bool, msg: str) -> None:
+    if not cond:
+        raise AssertionError(msg)
+
+
+def _run_lean_snippet(source: str) -> subprocess.CompletedProcess[str]:
+    with tempfile.NamedTemporaryFile("w", suffix=".lean", dir=str(LEAN_DIR), delete=False, encoding="utf-8") as tmp:
+        tmp.write(source)
+        tmp_path = Path(tmp.name)
+    try:
+        return subprocess.run(
+            ["lake", "env", "lean", str(tmp_path)],
+            cwd=str(LEAN_DIR),
+            capture_output=True,
+            text=True,
+            timeout=240,
+        )
+    finally:
+        tmp_path.unlink(missing_ok=True)
+
+
+class UniversalKernelTamperTests(unittest.TestCase):
+    def test_l0_viability_excludes_world_and_witnesses(self) -> None:
+        text = VIABILITY_FILE.read_text(encoding="utf-8")
+        self.assertNotIn("import Becoming.World", text)
+        self.assertNotIn("import Becoming.Witnesses", text)
+        self.assertIn("singleProcess", text)
+
+    def test_downward_rule9_constant_dependencies(self) -> None:
+        snippet = """import Lean
+import UniversalKernel
+
+open Lean in
+#eval show MetaM Unit from do
+  let env ← getEnv
+  let checks : List (Name × Name) := [
+    (`Becoming.SeamLoop.agree_refutes_factorizing_cert, `Becoming.agree_refutes_factorizing_cert),
+    (`UniversalKernel.l3_commutant_drain_viability_split, `Becoming.agree_refutes_factorizing_cert),
+    (`UniversalKernel.l3_commutant_drain_viability_split, `QuantumOperatorLayer.commutant_drain_blind_to_local),
+    (`UniversalKernel.l3_commutant_widening_heals, `Becoming.widening_heals_iff),
+    (`UniversalKernel.l3_commutant_widening_heals, `Becoming.widening_heals_pair_breaks_agree),
+    (`UniversalKernel.l2_kernel_tv_dpi_from_quantum, `QuantumOperatorLayer.traceDist_data_processing),
+    (`UniversalKernel.l2_kernel_tv_dpi_from_quantum, `QuantumOperatorLayer.diagState_traceDist_eq_tvDist),
+    (`UniversalKernel.l2_kernel_tv_dpi_from_quantum, `QuantumOperatorLayer.kernelToKraus_applyDensity_diag),
+    (`UniversalKernel.metaethical_firewall_universal, `Becoming.MasterSpine.masterSpine_cannot_entail_unrestricted),
+    (`UniversalKernel.l3_pauli_not_joint_povm_compatible, `QuantumOperatorLayer.pauli_xz_no_joint_povm),
+    (`UniversalKernel.l3_full_quantum_violates_bell_local, `QuantumOperatorLayer.bell_chsh_eq_two_sqrt_two)
+  ]
+  for (caller, callee) in checks do
+    let some info := env.find? caller
+      | throwError "missing caller {caller}"
+    let used := info.getUsedConstantsAsSet
+    unless used.contains callee do
+      throwError "Rule 9 violation: {caller} does not directly reference {callee}"
+  IO.println "RULE9_DEPENDENCIES_OK"
+"""
+        res = _run_lean_snippet(snippet)
+        _require(res.returncode == 0, f"Lean snippet failed:\n{res.stdout}\n{res.stderr}")
+        self.assertIn("RULE9_DEPENDENCIES_OK", res.stdout)
+
+    def test_tamper_noncontractive_alpha_one_rejected(self) -> None:
+        tamper = """import UniversalKernel
+
+def badTube : UniversalKernel.ContractiveTube Bool where
+  metric := UniversalKernel.discreteDistinguishability Bool
+  step := fun b => !b
+  ref := fun _ => true
+  viable := fun b => b = true
+  α := 1
+  ε := 0
+  radius := 0
+  hAlphaNonneg := le_rfl
+  hAlphaLtOne := by norm_num
+  hEpsNonneg := le_rfl
+  hRadiusClosed := by norm_num
+  hStepContract := fun _ => by norm_num
+  hTubeSound := fun _ _ => rfl
+"""
+        res = _run_lean_snippet(tamper)
+        self.assertNotEqual(res.returncode, 0, "Expected α = 1 ContractiveTube tamper to fail")
+
+    def test_tamper_agree_refutes_without_respects_rejected(self) -> None:
+        tamper = """import Becoming.Frame
+
+theorem bad_refute {U : Type} {Agree : U → U → Prop} {PropU : U → Prop}
+    {u₁ u₂ : U} (hAgree : Agree u₁ u₂) (hYes : PropU u₁) (hNo : ¬ PropU u₂)
+    (cert : U → Prop) :
+    ¬ ((∀ u, PropU u → cert u) ∧ (∀ u, cert u → PropU u)) := by
+  exact (Becoming.agree_refutes_factorizing_cert hAgree hYes hNo cert (fun _ _ _ h => h)).2.2
+"""
+        res = _run_lean_snippet(tamper)
+        self.assertNotEqual(res.returncode, 0, "Expected omitted Respects tamper to fail")
+
+    def test_tamper_negative_clone_split_psd_rejected(self) -> None:
+        tamper = """import QuantumOperatorLayer
+
+open QuantumOperatorLayer
+
+def brokenMatrix : Matrix (Fin 2) (Fin 2) ℂ :=
+  !![(34 / 220 : ℂ), (50 / 220 : ℂ); (50 / 220 : ℂ), (10 / 220 : ℂ)]
+
+theorem broken_psd : IsPosSemidef brokenMatrix := by
+  refine ⟨?_, fun v => ?_⟩
+  · ext i j; fin_cases i <;> fin_cases j <;> simp [brokenMatrix, Matrix.conjTranspose_apply]
+  · simp [dotProduct, Matrix.mulVec, Fin.sum_univ_two, brokenMatrix]
+    nlinarith
+"""
+        res = _run_lean_snippet(tamper)
+        self.assertNotEqual(res.returncode, 0, "Expected non-PSD matrix tamper to fail")
+
+
+if __name__ == "__main__":
+    unittest.main()

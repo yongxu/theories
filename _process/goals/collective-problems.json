@@ -6,10 +6,10 @@
     "en": "Common problems and revisable purposes"
   },
   "scope_type": "authorized-session",
-  "state": "unmarked",
+  "state": "closed",
   "scope": {
-    "zh": "集体对齐会话的提醒；同时作为相关研究选题时的方法约束。",
-    "en": "The collective-alignment session’s reminder, also a methodological constraint when relevant studies choose their questions."
+    "zh": "集体对齐会话的提醒；同时作为相关研究选题时的方法约束。2026年11月27日经 Ren 签批关闭，已被四项真实目标（`AGENTS.md` / `_process/DIRECTION.md`）取代。",
+    "en": "The collective-alignment session’s reminder, also a methodological constraint when relevant studies choose their questions. Closed on 27 November 2026 (Ren's sign-off) as superseded by the Four True Objectives (`AGENTS.md` / `_process/DIRECTION.md`)."
   },
   "objective": {
     "zh": "研究共同活动如何辨明、解决问题，并修订问题、目的和组织。",
@@ -25,7 +25,8 @@
   },
   "sources": [
     "sources/15-codex-theory-conversations/2026-10-08-collective-destructive-attractors.md#common-problem-solving-and-awareness",
-    "theories/meta-attractor/COLLECTIVE-DESTRUCTIVE-ATTRACTORS.md#common-problems-and-revisable-purposes"
+    "theories/meta-attractor/COLLECTIVE-DESTRUCTIVE-ATTRACTORS.md#common-problems-and-revisable-purposes",
+    "sources/15-codex-theory-conversations/2026-11-27-synergy-goals-and-map-v3-signoff.md"
   ],
   "result_ids": []
 }

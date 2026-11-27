@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "title": "Theory of Becoming — Lean Foundation v1 Freeze Specification",
-  "status": "freeze-charter-active",
+  "title": "Theory of Becoming — Lean Kernel Interface & Repo Health Contract",
+  "status": "repo-health-contract-active",
   "authorship": "AI-written",
   "created_utc": "2026-11-25",
-  "baseline_commit": "3585fa8ee",
-  "core_receipt_utc": "20261127T021500.926859Z",
+  "baseline_commit": "772ee41b0",
+  "core_receipt_utc": "20261127T123436.147575Z",
   "paths": {
     "charter_markdown": "_process/FOUNDATION-FREEZE-v1.md",
     "core_verification": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
@@ -152,19 +152,20 @@
           "Becoming.Prelude",
           "Becoming.RelSpan",
           "Becoming.Viability",
-          "Becoming.Witnesses",
-          "Becoming.World",
           "GenerativeCore"
         ],
-        "producer_script": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/check_becoming.py"
+        "producer_script": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/check_becoming.py",
+        "expected_core_receipt_utc": "20261127T123436.147575Z"
       },
       "tier_b": {
-        "expected_entries": 19,
+        "expected_entries": 21,
         "max_stale_entries": 0,
-        "expected_mathlib_entries": 17,
+        "expected_mathlib_entries": 19,
         "expected_non_mathlib_entries": 2,
         "require_unified_toolchain": true,
         "expected_layers": {
+          "L0-universal": 1,
+          "L1-L3-constructive": 1,
           "L2-continuous": 9,
           "L3-operator": 1,
           "bridges-domain": 7,
@@ -181,7 +182,10 @@
           "experiments/hard-unknowns/test_cone_handoff_tampers.py",
           "experiments/hard-unknowns/test_rule2_recognition_tampers.py",
           "experiments/hard-unknowns/test_seam_loop_tampers.py",
-          "experiments/hard-unknowns/test_endogenous_discovery_tampers.py"
+          "experiments/hard-unknowns/test_endogenous_discovery_tampers.py",
+          "tools/research/tests/test_universal_kernel_tampers.py",
+          "experiments/hard-unknowns/test_evaluative_independence_tampers.py",
+          "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/test_generative_viability_tampers.py"
         ]
       }
     },
@@ -194,13 +198,34 @@
         "deferred_post_v1",
         "empirical_crack_maintenance_channel"
       ],
-      "required_ranked_open_items": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+      "required_ranked_open_items": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ]
     },
     {
       "id": "bar_5_full_gate_and_cross_model_verification",
       "name": "Full Gate & Cross-Model Verification",
       "summary": "All K1-K7 completion criteria report 0 findings, strict repository gate/links/catalogue checks pass, check_foundation_freeze.py passes under -O (and --strict-post-surgery at final freeze tag), independent cross-model read-only review verifies the Lean-to-prose match, and Rule 7 local-only compliance with zero local-path leaks in authored/rendered docs, specs, source, and tests holds (gate.py secrets checks credential patterns; independent /Users/ scans exclude auto-generated Lean runner cache metadata in live *-verification.json and retained */verification.json receipts).",
-      "required_k_criteria": ["K1", "K2", "K3", "K4", "K5", "K6", "K7"]
+      "required_k_criteria": [
+        "K1",
+        "K2",
+        "K3",
+        "K4",
+        "K5",
+        "K6",
+        "K7"
+      ]
     }
   ],
   "flagship_lean_files": [
@@ -222,7 +247,10 @@
           {
             "id": "A1_rule2_empirical_correspondence",
             "title": "Rule 2 empirical correspondence (whether actual systems satisfy theorem premises)",
-            "sources": ["08-METHOD.md#open-items-ranked:4", "AGENTS.md#rule-2"],
+            "sources": [
+              "08-METHOD.md#open-items-ranked:4",
+              "AGENTS.md#rule-2"
+            ],
             "witness_theorems": [
               "Becoming.PremiseRecognition.passing_finite_monitors_never_entails_eternal_premise"
             ],
@@ -369,74 +397,103 @@
         "title": "One base, and the theorems over every law of exchange",
         "class_in_08_method": "further proof",
         "primary_bucket": "deferred_post_v1",
-        "bucket_entry_ids": ["B4_world_theorems_onto_bare_grammar", "B5_infinite_state_weak_higher_categories"]
+        "bucket_entry_ids": [
+          "B4_world_theorems_onto_bare_grammar",
+          "B5_infinite_state_weak_higher_categories"
+        ]
       },
       "2": {
         "title": "One evaluative chain",
         "class_in_08_method": "further proof",
         "primary_bucket": "deferred_post_v1",
-        "bucket_entry_ids": ["B6_remaining_ranked_open_items"]
+        "bucket_entry_ids": [
+          "B6_remaining_ranked_open_items"
+        ]
       },
       "3": {
         "title": "How evaluation forms within the unfolding",
         "class_in_08_method": "further proof",
         "primary_bucket": "deferred_post_v1",
-        "bucket_entry_ids": ["B6_remaining_ranked_open_items"]
+        "bucket_entry_ids": [
+          "B6_remaining_ranked_open_items"
+        ]
       },
       "4": {
         "title": "The alignment direction on the spine",
         "class_in_08_method": "philosophical",
         "primary_bucket": "outside_lean_by_theorem",
-        "bucket_entry_ids": ["A1_rule2_empirical_correspondence", "A2_normativity_unrestricted_downstream_ethics"]
+        "bucket_entry_ids": [
+          "A1_rule2_empirical_correspondence",
+          "A2_normativity_unrestricted_downstream_ethics"
+        ]
       },
       "5": {
         "title": "What widening compares",
         "class_in_08_method": "further proof",
         "primary_bucket": "deferred_post_v1",
-        "bucket_entry_ids": ["B6_remaining_ranked_open_items"]
+        "bucket_entry_ids": [
+          "B6_remaining_ranked_open_items"
+        ]
       },
       "6": {
         "title": "Amounts that may be dense",
         "class_in_08_method": "further proof",
         "primary_bucket": "deferred_post_v1",
-        "bucket_entry_ids": ["B3_dense_continuous_lifts_of_nat_core"]
+        "bucket_entry_ids": [
+          "B3_dense_continuous_lifts_of_nat_core"
+        ]
       },
       "7": {
         "title": "Which law holds, and how a member's law comes about",
         "class_in_08_method": "further proof",
         "primary_bucket": "deferred_post_v1",
-        "bucket_entry_ids": ["B6_remaining_ranked_open_items"]
+        "bucket_entry_ids": [
+          "B6_remaining_ranked_open_items"
+        ]
       },
       "8": {
         "title": "Identity from continuity, not naming",
         "class_in_08_method": "further proof",
         "primary_bucket": "deferred_post_v1",
-        "bucket_entry_ids": ["B6_remaining_ranked_open_items"]
+        "bucket_entry_ids": [
+          "B6_remaining_ranked_open_items"
+        ]
       },
       "9": {
         "title": "Evolution's selection term",
         "class_in_08_method": "further proof",
         "primary_bucket": "deferred_post_v1",
-        "bucket_entry_ids": ["B6_remaining_ranked_open_items"]
+        "bucket_entry_ids": [
+          "B6_remaining_ranked_open_items"
+        ]
       },
       "10": {
         "title": "What a rise draws from beyond",
         "class_in_08_method": "further proof",
         "primary_bucket": "deferred_post_v1",
-        "bucket_entry_ids": ["B6_remaining_ranked_open_items"]
+        "bucket_entry_ids": [
+          "B6_remaining_ranked_open_items"
+        ]
       },
       "11": {
         "title": "The practical premises under the condition",
         "class_in_08_method": "further proof",
         "primary_bucket": "deferred_post_v1",
-        "bucket_entry_ids": ["B6_remaining_ranked_open_items"]
+        "bucket_entry_ids": [
+          "B6_remaining_ranked_open_items"
+        ]
       },
       "12": {
         "title": "How scope and order form",
         "class_in_08_method": "philosophical",
         "primary_bucket": "deferred_post_v1",
-        "secondary_buckets": ["outside_lean_by_theorem"],
-        "bucket_entry_ids": ["B1_unbounded_endogenous_scope_order", "A2_normativity_unrestricted_downstream_ethics"]
+        "secondary_buckets": [
+          "outside_lean_by_theorem"
+        ],
+        "bucket_entry_ids": [
+          "B1_unbounded_endogenous_scope_order",
+          "A2_normativity_unrestricted_downstream_ethics"
+        ]
       }
     }
   }

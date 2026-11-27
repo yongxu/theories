@@ -301,4 +301,53 @@ theorem Novel.mono {F : Frame S A C} {reading reading' : C → Prop} {before : S
     {t : S} (sub : ∀ c, reading c → reading' c) : Novel F reading before t → Novel F reading' before t
   | ⟨c, read, real, fresh⟩ => ⟨c, sub c read, real, fresh⟩
 
+/-! ## Processes and Quotient Blindness (`Tier 0a`) -/
+
+/-- The process with one step, from `a` to `b`, by any move. -/
+def singleProcess {S : Type u} (A : Type v) (a b : S) : Process S A :=
+  ⟨fun s _ t => s = a ∧ t = b⟩
+
+/-- Predicate `P` respects an agreement relation `Agree` when `Agree`-related states preserve `P`. -/
+def Respects {U : Type u} (Agree : U → U → Prop) (P : U → Prop) : Prop :=
+  ∀ x y, Agree x y → P x → P y
+
+/-- For any agreement relation, an `Agree`-respecting certificate pointwise equivalent to `PropU`
+exists iff `PropU` itself respects `Agree`. -/
+theorem factorizing_cert_iff_respects {U : Type u} {Agree : U → U → Prop} {PropU : U → Prop} :
+    (∃ cert : U → Prop, Respects Agree cert ∧ ∀ u, cert u ↔ PropU u) ↔
+    Respects Agree PropU :=
+  ⟨fun ⟨_, hResp, hEq⟩ x y hAgree hx =>
+     (hEq y).mp (hResp x y hAgree ((hEq x).mpr hx)),
+   fun hResp => ⟨PropU, hResp, fun _ => Iff.rfl⟩⟩
+
+/-- **Tier 0a Common Indistinguishability Bus (`agree_refutes_factorizing_cert`):**
+Whenever `u₁, u₂ : U` agree under `Agree` while disagreeing on `PropU`, any `Agree`-invariant
+certificate `cert : U → Prop` (1) if sound, withholds certification on `u₁`, (2) if complete,
+falsely certifies `u₂`, and (3) cannot be both complete and sound. -/
+theorem agree_refutes_factorizing_cert {U : Type u} {Agree : U → U → Prop} {PropU : U → Prop}
+    {u₁ u₂ : U} (hAgree : Agree u₁ u₂) (hYes : PropU u₁) (hNo : ¬ PropU u₂)
+    (cert : U → Prop) (hResp : ∀ x y, Agree x y → cert x → cert y) :
+    ((∀ u, cert u → PropU u) → ¬ cert u₁) ∧
+    ((∀ u, PropU u → cert u) → cert u₂) ∧
+    ¬ ((∀ u, PropU u → cert u) ∧ (∀ u, cert u → PropU u)) :=
+  ⟨fun hSound hc₁ => hNo (hSound u₂ (hResp u₁ u₂ hAgree hc₁)),
+   fun hComp => hResp u₁ u₂ hAgree (hComp u₁ hYes),
+   fun ⟨hComp, hSound⟩ => hNo (hSound u₂ (hResp u₁ u₂ hAgree (hComp u₁ hYes)))⟩
+
+/-- Quotient widening iff-law: a finer relation `AgreeWide` (refining `AgreeCoarse`) admits a
+pointwise-exact factorizing certificate iff `PropU` respects `AgreeWide`. -/
+theorem widening_heals_iff {U : Type u} {AgreeCoarse AgreeWide : U → U → Prop} {PropU : U → Prop}
+    (_hRefines : ∀ x y, AgreeWide x y → AgreeCoarse x y) :
+    (∃ cert : U → Prop, Respects AgreeWide cert ∧ ∀ u, cert u ↔ PropU u) ↔
+    Respects AgreeWide PropU :=
+  factorizing_cert_iff_respects
+
+/-- Widening separates a witnessed split `(u₁, u₂)` (`PropU u₁ ∧ ¬ PropU u₂`) only if
+`¬ AgreeWide u₁ u₂`. -/
+theorem widening_heals_pair_breaks_agree {U : Type u} {AgreeWide : U → U → Prop}
+    {PropU : U → Prop} {u₁ u₂ : U} (hYes : PropU u₁) (hNo : ¬ PropU u₂)
+    (hRespect : Respects AgreeWide PropU) :
+    ¬ AgreeWide u₁ u₂ :=
+  fun hAgree => hNo (hRespect u₁ u₂ hAgree hYes)
+
 end Becoming

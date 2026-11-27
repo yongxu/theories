@@ -1,0 +1,14 @@
+import Becoming.EvaluativeBridge
+#print axioms Becoming.EvaluativeBridge.readsOnlyDynamics_eq_independent
+#print axioms Becoming.EvaluativeBridge.readsNoOrder_eq_independent
+#print axioms Becoming.EvaluativeBridge.ClearingWithBystander
+#print axioms Becoming.EvaluativeBridge.ClearingWithBystander.ofClearing
+#print axioms Becoming.EvaluativeBridge.clearingBystanderWeb
+#print axioms Becoming.EvaluativeBridge.clearingRel
+#print axioms Becoming.EvaluativeBridge.clearingAffected
+#print axioms Becoming.EvaluativeBridge.bystanderRel
+#print axioms Becoming.EvaluativeBridge.bystanderAffected
+#print axioms Becoming.EvaluativeBridge.reaches_bystanderRel_iff
+#print axioms Becoming.EvaluativeBridge.bystander_unreached_and_unaffected
+#print axioms Becoming.EvaluativeBridge.clearing_scope_ladder_witness
+#print axioms Becoming.EvaluativeBridge.evaluative_independence_master_theorem

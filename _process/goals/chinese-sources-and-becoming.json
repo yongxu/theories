@@ -6,7 +6,7 @@
     "zh": "中国思想与生成之论"
   },
   "scope_type": "authorized-session",
-  "state": "unmarked",
+  "state": "completed",
   "scope": {
     "en": "The relational ontology of Chinese thought read against the Theory of Becoming: the 易 and 易传, the 道家, the 儒家, the script (止戈为武 among it) and other lines, mapped passage by passage onto the formal spine and integrated where the map finds a law the spine lacks. Requested by Ren on 19 October 2026 and shown in the README at his request the same day. The thesis that these lines continue one relational ontology is tested, not assumed. Extended on 21 October 2026, at his request of 19 October, to every complete judgment of 《中华思想脉络》 v1.0 and to a 中华 edition of the theory written in classical names. Extended on 22 October 2026, at his request of that day, to 文理生生 (a classical-Chinese concept grammar built apart from the 中华本), with the epistemology of 文 at the centre and 文 named the course.",
     "zh": "以生成之论读中国思想的关系本体：易与易传、道家、儒家、文字（其中有止戈为武）及其他各线，逐段对应到形式脊柱上，并在对应发现脊柱所缺之律处加以整合。Ren 于2026年10月19日提出，同日要求列入 README。诸线延续同一种关系本体之说是要检验的论题，不是前提。2026年10月21日，按 Ren 10月19日的要求，扩展到《中华思想脉络》v1.0 的全部完整判断，以及以古典之名写成的理论中华本。2026年10月22日应其当日之要求，扩展到文理生生（与中华本分开所建之古汉语概念文法），以文之认识论为中心，以文名一历逐步之值。"
@@ -32,7 +32,8 @@
     "theories/becoming/history/CIVILIZATION-THOUGHT-AND-BECOMING.md",
     "theories/becoming/history/THE-THEORY-OF-BECOMING-ZHONGHUA.md",
     "sources/15-codex-theory-conversations/2026-10-22-wenli-epistemology-centre.md",
-    "theories/becoming/history/WENLI-AND-BECOMING.md"
+    "theories/becoming/history/WENLI-AND-BECOMING.md",
+    "sources/15-codex-theory-conversations/2026-11-27-synergy-goals-and-map-v3-signoff.md"
   ],
   "result_ids": [
     "chinese-sources-on-the-spine",

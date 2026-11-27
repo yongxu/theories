@@ -270,6 +270,34 @@
       "receipt": "quantum-operator-layer/quantum-operator-layer-verification.json",
       "checker": "quantum-operator-layer/check_quantum_operator_layer.py",
       "record": "quantum-operator-layer-three-layer-architecture"
+    },
+    {
+      "module": "UniversalKernel",
+      "region": "knowing",
+      "layer": "L0-universal",
+      "package": "BecomingUniversal",
+      "role": "universal-process-kernel",
+      "axiom_policy": "standard-mathlib",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": true,
+      "source": "universal-kernel/UniversalKernel.lean",
+      "receipt": "universal-kernel/universal-kernel-verification.json",
+      "checker": "universal-kernel/check_universal_kernel.py",
+      "record": "universal-process-kernel-and-periodic-table"
+    },
+    {
+      "module": "GenerativeViability",
+      "region": "knowing",
+      "layer": "L1-L3-constructive",
+      "package": "BecomingConstructive",
+      "role": "constructive-generative-core",
+      "axiom_policy": "standard-mathlib",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": true,
+      "source": "generative-viability/GenerativeViability.lean",
+      "receipt": "generative-viability/generative-viability-verification.json",
+      "checker": "generative-viability/check_generative_viability.py",
+      "record": "generative-viability-core"
     }
   ]
 }

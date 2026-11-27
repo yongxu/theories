@@ -46,6 +46,7 @@ LAYER3_MODULES = [
     "QuantumOperatorLayer.BellBlindness",
     "QuantumOperatorLayer.PetzRecovery",
     "QuantumOperatorLayer.QuantumCommutativeBridge",
+    "QuantumOperatorLayer.EvaluativeFirewallBridge",
     "QuantumOperatorLayer",
 ]
 RECEIPT = HERE / "quantum-operator-layer-verification.json"

@@ -1,0 +1,11 @@
+import UniversalKernel.UniversalLaws
+#check @UniversalKernel.dpi_id
+#check @UniversalKernel.dpi_comp
+#check @UniversalKernel.dpi_iter
+#check @UniversalKernel.contractive_iter
+#check @UniversalKernel.ContractiveTube.toViabilityInvariant
+#check @UniversalKernel.ContractiveTube.toViabilityCertificate
+#check @UniversalKernel.ContractiveTube.certifies_kernel
+#check @UniversalKernel.l3_commutant_drain_viability_split
+#check @UniversalKernel.l3_commutant_widening_heals
+#check @UniversalKernel.metaethical_firewall_universal

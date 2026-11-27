@@ -17,29 +17,48 @@
     "Becoming.Prelude",
     "Becoming.RelSpan",
     "Becoming.Viability",
-    "Becoming.Witnesses",
-    "Becoming.World",
     "GenerativeCore"
   ],
   "layers": {
     "L0-kernel": {
       "package": "BecomingKernel",
-      "lake_libs": ["GenerativeCore", "BecomingKernel"],
+      "lake_libs": [
+        "GenerativeCore",
+        "BecomingKernel"
+      ],
       "mathlib": false,
       "axiom_policy": "zero-axiom",
-      "freeze_policy": "frozen-interface",
-      "description": "Closed 13-module Init-only kernel (Grammar, World, Frame, RelSpan, Viability) auditable independently of downstream L1 spine modules.",
-      "module_count": 13
+      "freeze_policy": "review-gated-revisable",
+      "description": "Closed 11-module Init-only kernel (Grammar, Frame, CommonResponse, PredicateIteration, RelSpan, Viability; World and Witnesses detached to L1) auditable independently of downstream L1 spine modules.",
+      "module_count": 11
     },
     "L1-discrete": {
       "package": "Becoming",
-      "lake_libs": ["GenerativeCore", "RelationalRenewal", "InquirySufficiency", "Becoming"],
+      "lake_libs": [
+        "GenerativeCore",
+        "RelationalRenewal",
+        "InquirySufficiency",
+        "Becoming"
+      ],
       "mathlib": false,
       "axiom_policy": "zero-axiom",
-      "freeze_policy": "frozen-v1-spine",
-      "description": "Full 0-axiom Init-only discrete relational spine and instance/application ring (450 closure modules, 429 core).",
-      "closure_count": 450,
-      "core_count": 429
+      "freeze_policy": "health-audited-refactorable",
+      "description": "Full 0-axiom Init-only discrete relational spine and instance/application ring (452 closure modules, 431 core).",
+      "closure_count": 452,
+      "core_count": 431
+    },
+    "L0-universal": {
+      "package": "BecomingUniversal",
+      "lake_libs": [
+        "UniversalKernel"
+      ],
+      "mathlib": true,
+      "axiom_policy": "standard-mathlib",
+      "freeze_policy": "review-gated-revisable",
+      "description": "Mathlib substrate-independent Tier 0b universal process kernel (UniversalKernel, 4 submodules + root) proving non-expansive DPI, contractive-tube viability transfer, L3 commutant-drain viability splits via Tier 0a Becoming.Frame, standalone MetaethicalFirewallWitness, and 4 separated Tier +1 classicality predicates.",
+      "modules": [
+        "UniversalKernel"
+      ]
     },
     "L2-continuous": {
       "package": "BecomingMath",
@@ -72,16 +91,25 @@
     },
     "L3-operator": {
       "package": "BecomingQuantum",
-      "lake_libs": ["QuantumOperatorLayer"],
+      "lake_libs": [
+        "QuantumOperatorLayer"
+      ],
       "mathlib": true,
       "axiom_policy": "standard-mathlib",
       "freeze_policy": "additive-extension",
-      "description": "Finite-dimensional non-commutative Type I operator algebra and CPTP quantum channel layer (QuantumOperatorLayer, 6 submodules + root) recovering classical probability via commutative subalgebras.",
-      "modules": ["QuantumOperatorLayer"]
+      "description": "Finite-dimensional non-commutative Type I operator algebra and CPTP quantum channel layer (QuantumOperatorLayer, 7 submodules + root) recovering classical probability via commutative subalgebras.",
+      "modules": [
+        "QuantumOperatorLayer"
+      ]
     },
     "bridges-domain": {
       "package": "BecomingBridges",
-      "lake_libs": ["FreeEnergy", "EntropyProduction", "Representation", "SlowingDown"],
+      "lake_libs": [
+        "FreeEnergy",
+        "EntropyProduction",
+        "Representation",
+        "SlowingDown"
+      ],
       "mathlib": true,
       "axiom_policy": "standard-mathlib",
       "freeze_policy": "additive-bridge",
@@ -98,7 +126,12 @@
     },
     "bridges-legacy": {
       "package": "BecomingLegacyBridges",
-      "lake_libs": ["ScientificInquiryNecessity", "SupportNecessity", "FallibleInquiry", "RenewalBridge"],
+      "lake_libs": [
+        "ScientificInquiryNecessity",
+        "SupportNecessity",
+        "FallibleInquiry",
+        "RenewalBridge"
+      ],
       "mathlib": false,
       "axiom_policy": "constructive-or-zero-axiom",
       "freeze_policy": "frozen-compatibility",
@@ -106,6 +139,19 @@
       "modules": [
         "Becoming.FallibleInquiry",
         "RenewalBridge"
+      ]
+    },
+    "L1-L3-constructive": {
+      "package": "BecomingConstructive",
+      "lake_libs": [
+        "GenerativeViability"
+      ],
+      "mathlib": true,
+      "axiom_policy": "zero-axiom-core-plus-standard-mathlib-bridges",
+      "freeze_policy": "additive-extension",
+      "description": "Compact constructive generative core (GenerativeViability, 3 submodules + root, 132 theorems): 0-axiom L1 open viability-refinement cone, L2 variational free-energy specialization, and L3 dynamic Type I subalgebra boundary with Luders disturbance.",
+      "modules": [
+        "GenerativeViability"
       ]
     }
   }

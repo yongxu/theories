@@ -6,7 +6,7 @@
     "en": "Connected explanation of cognition, learning and evolutionary psychology"
   },
   "scope_type": "authorized-session",
-  "state": "unmarked",
+  "state": "completed",
   "scope": {
     "zh": "本会话独立授权的完整认知目标；当前从学习和跨层次选择的连接推进。",
     "en": "This session's independently authorized full cognitive objective; the current continuation connects learning to selection across scales."
@@ -26,7 +26,8 @@
   "sources": [
     "sources/15-codex-theory-conversations/2026-10-08-cognition-learning-evolution-goal.md",
     "sources/15-codex-theory-conversations/2026-10-09-learning-recursive-selection.md",
-    "theories/becoming/history/COGNITION-LEARNING-AND-EVOLUTION.md"
+    "theories/becoming/history/COGNITION-LEARNING-AND-EVOLUTION.md",
+    "sources/15-codex-theory-conversations/2026-11-27-synergy-goals-and-map-v3-signoff.md"
   ],
   "result_ids": [
     "acquired-binding-compositional-use",

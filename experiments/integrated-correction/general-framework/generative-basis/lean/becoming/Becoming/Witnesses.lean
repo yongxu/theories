@@ -42,7 +42,7 @@ namespace Witnesses
 def halted (S : Type u) (A : Type v) : Process S A := ⟨fun _ _ _ => False⟩
 
 /-- The process with one step, from `a` to `b`, by any move. -/
-def single {S : Type u} (A : Type v) (a b : S) : Process S A := ⟨fun s _ t => s = a ∧ t = b⟩
+def single {S : Type u} (A : Type v) (a b : S) : Process S A := singleProcess A a b
 
 /-! ## Profiles -/
 

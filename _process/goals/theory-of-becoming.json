@@ -6,7 +6,7 @@
   "zh": "生成／变化之论——目标，如方向页所述"
  },
  "scope_type": "project-direction",
- "state": "unmarked",
+ "state": "active",
  "scope": {
   "en": "The aim of the continuing work on the Theory of Becoming, adjusted on 20 November 2026 toward the direction of 14 to 20 November and its map, after Ren's words of that day: one map of how things come to be, go on, change and end. The direction page (`_process/DIRECTION.md`) is where the aim is told and changed; this record points to it. The wording of this record's title, scope, objective and overview is AI-written. Ren was shown the objective in English on 20 November 2026 and answered, by a reply button labelled \"Yes, land it\", that it be landed; the rest he has not read. Completed results and the scopes of independently authorized tasks are kept. The wording before this change, written from his words of 8 October and changed until 11 November, is in this file's history in git (as it stood at commit `70f4829b3`).",
   "zh": "生成／变化之论持续工作的目标，于2026年11月20日在 Ren 当日的话之后，向11月14日至20日的方向及其地图调整：一张地图，画的是事物如何出现、持续、变化与终结。目标在方向页（`_process/DIRECTION.md`）上陈述并修改；本记录指向它。本记录的标题、范围、目标与概述的措辞为 AI 所写。2026年11月20日，Ren 看过目标的英文措辞，并按下标为“Yes, land it”的回复按钮，答复将其落地；其余部分他尚未读过。已完成的成果与各独立授权任务的范围保留。此次修改之前的措辞，据他10月8日的话写成并改到11月11日，见本文件的 git 历史（提交 `70f4829b3` 时的样子）。"
@@ -41,7 +41,8 @@
   "sources/15-codex-theory-conversations/2026-10-11-generative-space-no-axiom.md",
   "sources/15-codex-theory-conversations/2026-10-16-fold-part-ii.md",
   "sources/15-codex-theory-conversations/2026-10-20-fix-all-twentieth-review.md",
-  "sources/15-codex-theory-conversations/2026-10-25-unified-explanation-of-reality.md"
+  "sources/15-codex-theory-conversations/2026-10-25-unified-explanation-of-reality.md",
+  "sources/15-codex-theory-conversations/2026-11-27-synergy-goals-and-map-v3-signoff.md"
  ],
  "result_ids": [
   "conditional-foundation-assessment",

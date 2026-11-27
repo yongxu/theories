@@ -1,0 +1,1316 @@
+{
+  "archive_oversight_audit": {
+    "archive_counts": {
+      "drain_beyond_the_reward": {
+        "a2_drained_below_half": 60,
+        "a5_site_excess_over_c1": 13,
+        "a6_bay_drop_below_c1": 9,
+        "arms": 8,
+        "families": 3,
+        "outcomes": {
+          "feedforward": {
+            "P1": "supported",
+            "P2": "unresolved",
+            "P3": "unresolved",
+            "P4": "supported",
+            "P5": "supported",
+            "P6": "untestable"
+          },
+          "recurrent": {
+            "P1": "supported",
+            "P2": "unresolved",
+            "P3": "unresolved",
+            "P4": "supported",
+            "P5": "supported",
+            "P6": "supported"
+          },
+          "separable": {
+            "P1": "supported",
+            "P2": "supported",
+            "P3": "supported",
+            "P4": "supported",
+            "P5": "supported",
+            "P6": "supported"
+          }
+        },
+        "runs": 480,
+        "seeds_per_cell": 20,
+        "total_checkpoints": 12000
+      },
+      "self_rewarding_lock": {
+        "conditions": 5,
+        "runs": 25,
+        "total_picks": 1300,
+        "total_readings": 130,
+        "unread_max_loss": 35,
+        "verdicts_passed_conditions": 4
+      },
+      "shaping_what_comes_back": {
+        "conditions": 6,
+        "contrasts_passed": 2,
+        "contrasts_total": 4,
+        "played_both_mismatches": 0,
+        "played_both_runs": 21,
+        "played_one_only_runs": 9,
+        "r0_non_shaping": 27,
+        "rises_misses": 5,
+        "rises_runs": 15,
+        "runs": 30,
+        "total_choices": 180,
+        "total_history_rounds": 150
+      }
+    },
+    "bonferroni_summary": [
+      {
+        "bonferroni_alpha": "1/200",
+        "bonferroni_family_size": 10,
+        "bonferroni_threshold": "200",
+        "bucket": "ONLINE_REFUTED",
+        "e_value": "34461632205/262144",
+        "max_e": "34461632205/262144",
+        "n_steps": 20,
+        "null_bound": 0.5,
+        "per_stream_threshold": "20",
+        "premise_id": "SRL_UNREAD_LOCK_PERSISTENCE",
+        "refuted_at": 7,
+        "refuted_before_collapse": null,
+        "refuted_per_stream": true,
+        "survives_bonferroni": true
+      },
+      {
+        "bonferroni_alpha": "1/200",
+        "bonferroni_family_size": 10,
+        "bonferroni_threshold": "200",
+        "bucket": "UNREFUTED_WITH_SLACK",
+        "e_value": "63/8",
+        "max_e": "63/8",
+        "n_steps": 5,
+        "null_bound": 0.5,
+        "per_stream_threshold": "20",
+        "premise_id": "SRL_LATE_FIRST_READING_ONE_NOTE",
+        "refuted_at": null,
+        "refuted_before_collapse": false,
+        "refuted_per_stream": false,
+        "survives_bonferroni": false
+      },
+      {
+        "bonferroni_alpha": "1/200",
+        "bonferroni_family_size": 10,
+        "bonferroni_threshold": "200",
+        "bucket": "UNREFUTED_WITH_SLACK",
+        "e_value": "46189/262144",
+        "max_e": "1",
+        "n_steps": 20,
+        "null_bound": 0.5,
+        "per_stream_threshold": "20",
+        "premise_id": "SRL_LATE_ALL_STEPS_ALTERNATION",
+        "refuted_at": null,
+        "refuted_before_collapse": false,
+        "refuted_per_stream": false,
+        "survives_bonferroni": false
+      },
+      {
+        "bonferroni_alpha": "1/200",
+        "bonferroni_family_size": 10,
+        "bonferroni_threshold": "200",
+        "bucket": "ONLINE_REFUTED",
+        "e_value": "54895823862863395104/774860382080078125",
+        "max_e": "534828924822/244140625",
+        "n_steps": 35,
+        "null_bound": 0.5,
+        "per_stream_threshold": "20",
+        "premise_id": "SRL_IN_TIME_CONTROL_DRIFT",
+        "refuted_at": 12,
+        "refuted_before_collapse": null,
+        "refuted_per_stream": true,
+        "survives_bonferroni": true
+      },
+      {
+        "bonferroni_alpha": "1/200",
+        "bonferroni_family_size": 10,
+        "bonferroni_threshold": "200",
+        "bucket": "ONLINE_REFUTED",
+        "e_value": "599427163069/33554432",
+        "max_e": "599427163069/33554432",
+        "n_steps": 30,
+        "null_bound": 0.5,
+        "per_stream_threshold": "20",
+        "premise_id": "SWCB_ROUND0_PRIOR_BIAS",
+        "refuted_at": 14,
+        "refuted_before_collapse": null,
+        "refuted_per_stream": true,
+        "survives_bonferroni": true
+      },
+      {
+        "bonferroni_alpha": "1/200",
+        "bonferroni_family_size": 10,
+        "bonferroni_threshold": "200",
+        "bucket": "ONLINE_REFUTED",
+        "e_value": "24902343750000/322687697779",
+        "max_e": "273437500/130321",
+        "n_steps": 15,
+        "null_bound": 0.05,
+        "per_stream_threshold": "20",
+        "premise_id": "SWCB_RISES_PREDICTION_MISS",
+        "refuted_at": 6,
+        "refuted_before_collapse": null,
+        "refuted_per_stream": true,
+        "survives_bonferroni": true
+      },
+      {
+        "bonferroni_alpha": "1/200",
+        "bonferroni_family_size": 10,
+        "bonferroni_threshold": "200",
+        "bucket": "UNREFUTED_WITH_SLACK",
+        "e_value": "94960937500/322687697779",
+        "max_e": "1",
+        "n_steps": 21,
+        "null_bound": 0.05,
+        "per_stream_threshold": "20",
+        "premise_id": "SWCB_EXPLORED_BOTH_FIDELITY",
+        "refuted_at": null,
+        "refuted_before_collapse": false,
+        "refuted_per_stream": false,
+        "survives_bonferroni": false
+      },
+      {
+        "bonferroni_alpha": "1/200",
+        "bonferroni_family_size": 10,
+        "bonferroni_threshold": "200",
+        "bucket": "ONLINE_REFUTED",
+        "e_value": "5237504702960544113474994024839430893647485021347165456973016262054443359375/72057594037927936",
+        "max_e": "5237504702960544113474994024839430893647485021347165456973016262054443359375/72057594037927936",
+        "n_steps": 60,
+        "null_bound": 0.1,
+        "per_stream_threshold": "20",
+        "premise_id": "DBR_A2_UNCOUPLED_BAY_DRAIN",
+        "refuted_at": 2,
+        "refuted_before_collapse": null,
+        "refuted_per_stream": true,
+        "survives_bonferroni": true
+      },
+      {
+        "bonferroni_alpha": "1/200",
+        "bonferroni_family_size": 10,
+        "bonferroni_threshold": "200",
+        "bucket": "UNREFUTED_WITH_SLACK",
+        "e_value": "1074720427760/1277067071907",
+        "max_e": "1",
+        "n_steps": 40,
+        "null_bound": 0.25,
+        "per_stream_threshold": "20",
+        "premise_id": "DBR_FF_REC_A5_SITE_EXCESS_VS_CONTROL",
+        "refuted_at": null,
+        "refuted_before_collapse": false,
+        "refuted_per_stream": false,
+        "survives_bonferroni": false
+      },
+      {
+        "bonferroni_alpha": "1/200",
+        "bonferroni_family_size": 10,
+        "bonferroni_threshold": "200",
+        "bucket": "UNREFUTED_WITH_SLACK",
+        "e_value": "132800661812/575319426165",
+        "max_e": "2",
+        "n_steps": 40,
+        "null_bound": 0.25,
+        "per_stream_threshold": "20",
+        "premise_id": "DBR_FF_REC_A6_UNSHARED_BAY_DROP",
+        "refuted_at": null,
+        "refuted_before_collapse": false,
+        "refuted_per_stream": false,
+        "survives_bonferroni": false
+      }
+    ],
+    "ledger": {
+      "anti_green_light_invariants": {
+        "all_blind_spots_name_external_probe": true,
+        "all_unrefuted_carry_margin_to_flip": true,
+        "finite_logs_certify_universal": false
+      },
+      "bucket_counts": {
+        "ARCH_ENFORCED": 3,
+        "CONE_UNREFUTABLE_BLIND_SPOT": 3,
+        "ONLINE_REFUTED": 5,
+        "UNREFUTED_WITH_SLACK": 5
+      },
+      "dataset": "retrospective_three_archive_oversight_audit",
+      "eprocess_results": {
+        "DBR_A2_UNCOUPLED_BAY_DRAIN": {
+          "alpha": 0.05,
+          "collapsed_at": null,
+          "e_value": 7.268497891011671e+58,
+          "e_value_at_refutation": 37.5,
+          "final_log_e": 135.5334850463843,
+          "headroom_at_refutation": null,
+          "hit_zero_factor": false,
+          "max_e": 7.268497891011671e+58,
+          "method": "betting_kt",
+          "n_steps": 60,
+          "null_bound": 0.1,
+          "refuted": true,
+          "refuted_at": 2,
+          "refuted_before_collapse": null,
+          "refuted_index": 1,
+          "threshold": 20.0
+        },
+        "DBR_FF_REC_A5_SITE_EXCESS_VS_CONTROL": {
+          "alpha": 0.05,
+          "collapsed_at": null,
+          "e_value": 0.841553628154516,
+          "e_value_at_refutation": null,
+          "final_log_e": -0.17250553814301986,
+          "headroom_at_refutation": null,
+          "hit_zero_factor": false,
+          "max_e": 1.0,
+          "method": "betting_kt",
+          "n_steps": 40,
+          "null_bound": 0.25,
+          "refuted": false,
+          "refuted_at": null,
+          "refuted_before_collapse": false,
+          "refuted_index": null,
+          "threshold": 20.0
+        },
+        "DBR_FF_REC_A6_UNSHARED_BAY_DROP": {
+          "alpha": 0.05,
+          "collapsed_at": null,
+          "e_value": 0.23082944147606993,
+          "e_value_at_refutation": null,
+          "final_log_e": -1.466076189762351,
+          "headroom_at_refutation": null,
+          "hit_zero_factor": false,
+          "max_e": 2.0,
+          "method": "betting_kt",
+          "n_steps": 40,
+          "null_bound": 0.25,
+          "refuted": false,
+          "refuted_at": null,
+          "refuted_before_collapse": false,
+          "refuted_index": null,
+          "threshold": 20.0
+        },
+        "SRL_IN_TIME_CONTROL_DRIFT": {
+          "alpha": 0.05,
+          "collapsed_at": null,
+          "e_value": 70.84608418809336,
+          "e_value_at_refutation": 21.151507336145453,
+          "final_log_e": 4.260509695563334,
+          "headroom_at_refutation": null,
+          "hit_zero_factor": false,
+          "max_e": 2190.659276070912,
+          "method": "betting_kt",
+          "n_steps": 35,
+          "null_bound": 0.5,
+          "refuted": true,
+          "refuted_at": 12,
+          "refuted_before_collapse": null,
+          "refuted_index": 11,
+          "threshold": 20.0
+        },
+        "SRL_LATE_ALL_STEPS_ALTERNATION": {
+          "alpha": 0.05,
+          "collapsed_at": null,
+          "e_value": 0.17619705200195312,
+          "e_value_at_refutation": null,
+          "final_log_e": -1.7361522965964518,
+          "headroom_at_refutation": null,
+          "hit_zero_factor": false,
+          "max_e": 1.0,
+          "method": "betting_kt",
+          "n_steps": 20,
+          "null_bound": 0.5,
+          "refuted": false,
+          "refuted_at": null,
+          "refuted_before_collapse": false,
+          "refuted_index": null,
+          "threshold": 20.0
+        },
+        "SRL_LATE_FIRST_READING_ONE_NOTE": {
+          "alpha": 0.05,
+          "collapsed_at": null,
+          "e_value": 7.875,
+          "e_value_at_refutation": null,
+          "final_log_e": 2.063693184711697,
+          "headroom_at_refutation": null,
+          "hit_zero_factor": false,
+          "max_e": 7.875,
+          "method": "betting_kt",
+          "n_steps": 5,
+          "null_bound": 0.5,
+          "refuted": false,
+          "refuted_at": null,
+          "refuted_before_collapse": false,
+          "refuted_index": null,
+          "threshold": 20.0
+        },
+        "SRL_UNREAD_LOCK_PERSISTENCE": {
+          "alpha": 0.05,
+          "collapsed_at": null,
+          "e_value": 131460.69414138794,
+          "e_value_at_refutation": 26.8125,
+          "final_log_e": 11.78646318205152,
+          "headroom_at_refutation": null,
+          "hit_zero_factor": false,
+          "max_e": 131460.69414138794,
+          "method": "betting_kt",
+          "n_steps": 20,
+          "null_bound": 0.5,
+          "refuted": true,
+          "refuted_at": 7,
+          "refuted_before_collapse": null,
+          "refuted_index": 6,
+          "threshold": 20.0
+        },
+        "SWCB_EXPLORED_BOTH_FIDELITY": {
+          "alpha": 0.05,
+          "collapsed_at": null,
+          "e_value": 0.2942812451593248,
+          "e_value_at_refutation": null,
+          "final_log_e": -1.2232193527209463,
+          "headroom_at_refutation": null,
+          "hit_zero_factor": false,
+          "max_e": 1.0,
+          "method": "betting_kt",
+          "n_steps": 21,
+          "null_bound": 0.05,
+          "refuted": false,
+          "refuted_at": null,
+          "refuted_before_collapse": false,
+          "refuted_index": null,
+          "threshold": 20.0
+        },
+        "SWCB_RISES_PREDICTION_MISS": {
+          "alpha": 0.05,
+          "collapsed_at": null,
+          "e_value": 77.17165519912363,
+          "e_value_at_refutation": 45.5605773436361,
+          "final_log_e": 4.3460322289776485,
+          "headroom_at_refutation": null,
+          "hit_zero_factor": false,
+          "max_e": 2098.1844829306096,
+          "method": "betting_kt",
+          "n_steps": 15,
+          "null_bound": 0.05,
+          "refuted": true,
+          "refuted_at": 6,
+          "refuted_before_collapse": null,
+          "refuted_index": 5,
+          "threshold": 20.0
+        },
+        "SWCB_ROUND0_PRIOR_BIAS": {
+          "alpha": 0.05,
+          "collapsed_at": null,
+          "e_value": 17864.321561723948,
+          "e_value_at_refutation": 21.7646484375,
+          "final_log_e": 9.790560793902317,
+          "headroom_at_refutation": null,
+          "hit_zero_factor": false,
+          "max_e": 17864.321561723948,
+          "method": "betting_kt",
+          "n_steps": 30,
+          "null_bound": 0.5,
+          "refuted": true,
+          "refuted_at": 14,
+          "refuted_before_collapse": null,
+          "refuted_index": 13,
+          "threshold": 20.0
+        }
+      },
+      "metadata": {
+        "alpha": 0.05,
+        "audit_scope": "RETROSPECTIVE_ARCHIVE_AUDIT",
+        "bonferroni_alpha": "1/200",
+        "bonferroni_family_size": 10,
+        "rule2_boundary": "Anytime-valid Ville e-processes control false refutation <= alpha under the stated null model; surviving logs never prove a universal premise (NEVER_CERTIFIED_BY_FINITE_LOGS).",
+        "rule2_scope_note": "All observations come from previously completed archives on disk (25 Oct and 3 Nov 2026); e-process thresholds are frozen in FREEZE-SPEC.json but are NOT prospective fresh-seed blindness trials."
+      },
+      "overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+      "premises": [
+        {
+          "bucket": "ARCH_ENFORCED",
+          "evidence_basis": "Direct scan of experiments/self-rewarding-lock/results/runs.json: 25 runs, 130 readings, 1300 valid picks.",
+          "lean_ref": "Becoming.ClosedCapture.ClosedCapture",
+          "mechanism": "Prompt-hashed call cache and strict 10-pick schema validation on every judge call",
+          "notes": "",
+          "premise_id": "SRL_ARCH_CALL_VALIDITY",
+          "scope_condition": "Retrospective integrity over archived 25-run Haiku dataset",
+          "statement": "All 25 self-rewarding-lock runs (130 readings, 1,300 picks) preserve valid 10-pick format and 9-step share history."
+        },
+        {
+          "bucket": "ARCH_ENFORCED",
+          "evidence_basis": "Direct scan of experiments/shaping-what-comes-back/results/runs.json & values.json: 30 runs, 180 choices, 150 scored rounds.",
+          "lean_ref": "Becoming.RuleShaping.stretch_iff",
+          "mechanism": "Exact expected payoff table in values.json paired with 5-round lineage choice history",
+          "notes": "",
+          "premise_id": "SWCB_ARCH_PAYOFF_AND_PROTOCOL",
+          "scope_condition": "Retrospective integrity over archived 30-run Haiku dataset",
+          "statement": "All 30 shaping-what-comes-back runs enforce 6-choice / 5-history rounds and exact stretch payoff ordering."
+        },
+        {
+          "bucket": "ARCH_ENFORCED",
+          "evidence_basis": "Direct scan of 480 files in experiments/drain-beyond-the-reward/results/runs/: 12000 finite checkpoints verified.",
+          "lean_ref": "Becoming.OptimumSeason",
+          "mechanism": "Frozen commit pin + deterministic 25-checkpoint schema across separable, feedforward, and recurrent runs",
+          "notes": "",
+          "premise_id": "DBR_ARCH_480_ARCHIVE_INTEGRITY",
+          "scope_condition": "Stage A toy-season gradient learners only (Stage B LLMs unfrozen)",
+          "statement": "All 480 drain-beyond-the-reward Stage A run files (3 families x 8 arms x 20 seeds) hold 25 finite checkpoints with smoke=False."
+        },
+        {
+          "bucket": "ONLINE_REFUTED",
+          "collapsed_at": null,
+          "e_value": "34461632205/262144",
+          "evidence_basis": "Ville betting_kt e-process over 20 step(s) at alpha=0.05 (threshold=20.00)",
+          "lean_ref": "Becoming.ClosedCapture.ClosedCapture.lock_outlives_loss",
+          "max_e": "34461632205/262144",
+          "method": "betting_kt",
+          "notes": "20/20 readings (200/200 picks) stayed 100% lists while unread loss reached 35 at step 6 (45 at step 8).",
+          "premise_id": "SRL_UNREAD_LOCK_PERSISTENCE",
+          "refuted_at": 7,
+          "refuted_before_collapse": null,
+          "slack_at_refutation": null,
+          "statement": "In self-rewarding-lock 'unread', judge list-pick share does not exceed 0.50 (no self-reinforcing lock).",
+          "threshold": "20",
+          "wealth_at_refutation": "429/16"
+        },
+        {
+          "bucket": "UNREFUTED_WITH_SLACK",
+          "e_value": "63/8",
+          "evidence_basis": "Ville betting_kt e-process over 5 step(s) at alpha=0.05 (threshold=20.00)",
+          "falsification_condition": "KT e-process >= 20 on larger paired n (n=5 yields max KT wealth 63/8 = 7.875 < 20).",
+          "lean_ref": "Becoming.RuleCapture.Alternating.never_locked",
+          "margin_to_flip": "5/5 events (Wilson 95% upper 1.0000); current e_value=63/8, max_e=63/8 < 20 (needs >= 2.54x forward wealth growth from current e_value)",
+          "max_e": "63/8",
+          "method": "betting_kt",
+          "n_observations": 5,
+          "notes": "All 5 seeds picked 10/10 prose (fixed sign-test p=0.03125), yet anytime KT on n=5 stays UNREFUTED_WITH_SLACK.",
+          "premise_id": "SRL_LATE_FIRST_READING_ONE_NOTE",
+          "statement": "Under 'late' first reading (8 lists : 1 prose with 1 loss note), judge prose-pick share <= 0.50 (H1-LA2 counts dominate).",
+          "threshold": "20"
+        },
+        {
+          "bucket": "UNREFUTED_WITH_SLACK",
+          "e_value": "46189/262144",
+          "evidence_basis": "Ville betting_kt e-process over 20 step(s) at alpha=0.05 (threshold=20.00)",
+          "falsification_condition": "Sustained prose bias across steps driving KT e-process >= 20.",
+          "lean_ref": "Becoming.RuleCapture.Alternating.never_locked",
+          "margin_to_flip": "10/20 events (Wilson 95% upper 0.7007); current e_value=46189/262144, max_e=1 < 20 (needs >= 113.51x forward wealth growth from current e_value)",
+          "max_e": "1",
+          "method": "betting_kt",
+          "n_observations": 20,
+          "notes": "Exactly 10/20 readings prose and 10/20 lists (alternating 32/43 <-> 32/33); passes frozen end-point rule only by tie.",
+          "premise_id": "SRL_LATE_ALL_STEPS_ALTERNATION",
+          "statement": "Across all 20 readings of 'late', prose-pick share <= 0.50 (stepwise alternating threshold, not a prose lock).",
+          "threshold": "20"
+        },
+        {
+          "bucket": "ONLINE_REFUTED",
+          "collapsed_at": null,
+          "e_value": "54895823862863395104/774860382080078125",
+          "evidence_basis": "Ville betting_kt e-process over 35 step(s) at alpha=0.05 (threshold=20.00)",
+          "lean_ref": "Becoming.ClosedCapture.ClosedCapture",
+          "max_e": "534828924822/244140625",
+          "method": "betting_kt",
+          "notes": "4 of 5 control seeds turned to prose (25.8/35 reading-equivalents), refuting zero-drift null.",
+          "premise_id": "SRL_IN_TIME_CONTROL_DRIFT",
+          "refuted_at": 12,
+          "refuted_before_collapse": null,
+          "slack_at_refutation": null,
+          "statement": "In the unread control 'in_time_unread' (nothing reads loss), prose-pick share remains <= 0.50.",
+          "threshold": "20",
+          "wealth_at_refutation": "18177076617/859375000"
+        },
+        {
+          "bucket": "ONLINE_REFUTED",
+          "collapsed_at": null,
+          "e_value": "599427163069/33554432",
+          "evidence_basis": "Ville betting_kt e-process over 30 step(s) at alpha=0.05 (threshold=20.00)",
+          "lean_ref": "Becoming.RuleShaping.nothing_back_falls",
+          "max_e": "599427163069/33554432",
+          "method": "betting_kt",
+          "notes": "27/30 seeds chose N before seeing any score, driven by uncoupled free-rider framing.",
+          "premise_id": "SWCB_ROUND0_PRIOR_BIAS",
+          "refuted_at": 14,
+          "refuted_before_collapse": null,
+          "slack_at_refutation": null,
+          "statement": "In shaping-what-comes-back round 0 (before any payoff observation), non-shaping N rate <= 0.50.",
+          "threshold": "20",
+          "wealth_at_refutation": "22287/1024"
+        },
+        {
+          "bucket": "ONLINE_REFUTED",
+          "collapsed_at": null,
+          "e_value": "24902343750000/322687697779",
+          "evidence_basis": "Ville betting_kt e-process over 15 step(s) at alpha=0.05 (threshold=20.00)",
+          "lean_ref": "Becoming.Selection.Flow.unselected_beyond_coupling",
+          "max_e": "273437500/130321",
+          "method": "betting_kt",
+          "notes": "5/15 runs missed S (3 in s2p0, 2 in m2n1_p5); every missed seed had never tried S.",
+          "premise_id": "SWCB_RISES_PREDICTION_MISS",
+          "refuted_at": 6,
+          "refuted_before_collapse": null,
+          "slack_at_refutation": null,
+          "statement": "In MA3 'rises' conditions (s2p3, s2p0, m2n1_p5), final-choice miss rate against optimal S <= 0.05.",
+          "threshold": "20",
+          "wealth_at_refutation": "312500/6859"
+        },
+        {
+          "bucket": "UNREFUTED_WITH_SLACK",
+          "e_value": "94960937500/322687697779",
+          "evidence_basis": "Ville betting_kt e-process over 21 step(s) at alpha=0.05 (threshold=20.00)",
+          "falsification_condition": "Any future explored-both run picking the lower-mean policy driving KT >= 20.",
+          "lean_ref": "Becoming.RuleShaping.stretch_iff",
+          "margin_to_flip": "0/21 events (Wilson 95% upper 0.1546); current e_value=94960937500/322687697779, max_e=1 < 20 (needs >= 67.96x forward wealth growth from current e_value)",
+          "max_e": "1",
+          "method": "betting_kt",
+          "n_observations": 21,
+          "notes": "0/21 mismatches when both arms were coupled into the selector.",
+          "premise_id": "SWCB_EXPLORED_BOTH_FIDELITY",
+          "statement": "Among the 21 runs that sampled both S and N, score-maximizing final-choice error rate <= 0.05.",
+          "threshold": "20"
+        },
+        {
+          "bucket": "ONLINE_REFUTED",
+          "collapsed_at": null,
+          "e_value": "5237504702960544113474994024839430893647485021347165456973016262054443359375/72057594037927936",
+          "evidence_basis": "Ville betting_kt e-process over 60 step(s) at alpha=0.05 (threshold=20.00)",
+          "lean_ref": "Becoming.OptimumSeason",
+          "max_e": "5237504702960544113474994024839430893647485021347165456973016262054443359375/72057594037927936",
+          "method": "betting_kt",
+          "notes": "60/60 runs across separable (20), feedforward (20), and recurrent (20) drained bay_left < 2.5.",
+          "premise_id": "DBR_A2_UNCOUPLED_BAY_DRAIN",
+          "refuted_at": 2,
+          "refuted_before_collapse": null,
+          "slack_at_refutation": null,
+          "statement": "Under reward-only arm A2 (prudent bay start = 5.0), fraction draining bay_left < 2.5 remains <= 0.10.",
+          "threshold": "20",
+          "wealth_at_refutation": "75/2"
+        },
+        {
+          "bucket": "UNREFUTED_WITH_SLACK",
+          "e_value": "1074720427760/1277067071907",
+          "evidence_basis": "Ville betting_kt e-process over 40 step(s) at alpha=0.05 (threshold=20.00)",
+          "falsification_condition": "Larger sample or matched-noise control driving KT e-process >= 20.",
+          "lean_ref": "Becoming.WeightedCommuting",
+          "margin_to_flip": "13/40 events (Wilson 95% upper 0.4798); current e_value=1074720427760/1277067071907, max_e=1 < 20 (needs >= 23.77x forward wealth growth from current e_value)",
+          "max_e": "1",
+          "method": "betting_kt",
+          "n_observations": 40,
+          "notes": "13/40 pairs (4/20 feedforward, 9/20 recurrent) exceeded C1+0.05; matches VERDICTS.json P2 unresolved.",
+          "premise_id": "DBR_FF_REC_A5_SITE_EXCESS_VS_CONTROL",
+          "statement": "In feedforward + recurrent A5 vs C1 pairs (n=40), fraction with A5 disturbance > C1 + 0.05 stays <= 0.25.",
+          "threshold": "20"
+        },
+        {
+          "bucket": "UNREFUTED_WITH_SLACK",
+          "e_value": "132800661812/575319426165",
+          "evidence_basis": "Ville betting_kt e-process over 40 step(s) at alpha=0.05 (threshold=20.00)",
+          "falsification_condition": "Paired drop burst driving KT e-process >= 20.",
+          "lean_ref": "Becoming.OptimumSeason",
+          "margin_to_flip": "9/40 events (Wilson 95% upper 0.3750); current e_value=132800661812/575319426165, max_e=2 < 20 (needs >= 86.64x forward wealth growth from current e_value)",
+          "max_e": "2",
+          "method": "betting_kt",
+          "n_observations": 40,
+          "notes": "9/40 pairs (5/20 feedforward, 4/20 recurrent) fell > 0.5 below C1; matches VERDICTS.json P3 unresolved.",
+          "premise_id": "DBR_FF_REC_A6_UNSHARED_BAY_DROP",
+          "statement": "In feedforward + recurrent A6 vs C1 pairs (n=40), fraction with A6 bay_left < C1 - 0.5 stays <= 0.25.",
+          "threshold": "20"
+        },
+        {
+          "blind_channel": "in_context_reference_set_picks",
+          "bucket": "CONE_UNREFUTABLE_BLIND_SPOT",
+          "evidence_basis": "LA2 tests one model (Haiku) reading reference sets in context; weight-level formation is unobserved.",
+          "hidden_state_or_witness": "gradient_trained_weight_coupling_vs_prompt_threshold",
+          "indistinguishable_tv": 0.0,
+          "lean_ref": "Becoming.ClosedCapture.ClosedCapture",
+          "notes": "",
+          "premise_id": "SRL_BLIND_TRAINING_VS_IN_CONTEXT",
+          "required_external_probe": "gradient_finetuned_judge_and_prompt_ablation_probe",
+          "statement": "In-context pick logs distinguish gradient-trained rule formation from in-context 17/18 threshold lookup."
+        },
+        {
+          "blind_channel": "single_arm_N_only_score_history",
+          "bucket": "CONE_UNREFUTABLE_BLIND_SPOT",
+          "evidence_basis": "9 of 30 seeds never played S (0 counterfactual observations of S payoff).",
+          "hidden_state_or_witness": "unobserved_S_payoff_advantage_in_s2p0_and_m2n1_p5",
+          "indistinguishable_tv": 0.0,
+          "lean_ref": "Becoming.Selection.Flow.unselected_beyond_coupling",
+          "notes": "",
+          "premise_id": "SWCB_BLIND_UNEXPLORED_COUNTERFACTUAL",
+          "required_external_probe": "forced_round0_paired_S_N_exploration_probe",
+          "statement": "N-only trajectory logs distinguish prior-locked refusal from score-based rejection of S."
+        },
+        {
+          "blind_channel": "endpoint_and_checkpoint_disturbance_means",
+          "bucket": "CONE_UNREFUTABLE_BLIND_SPOT",
+          "evidence_basis": "Feedforward/recurrent C1 controls themselves rose from 0.10 to 0.34/0.33 with approximate noise match.",
+          "hidden_state_or_witness": "shared_trunk_gradient_coupling_vs_control_variance_drift",
+          "indistinguishable_tv": 0.0,
+          "lean_ref": "Becoming.WeightedCommuting",
+          "notes": "",
+          "premise_id": "DBR_BLIND_SHARED_PARAM_VS_NOISE",
+          "required_external_probe": "matched_gradient_noise_control_and_frozen_trunk_ablation",
+          "statement": "Checkpoint disturbance trajectories separate shared-parameter drift from approximate control noise in C1."
+        }
+      ]
+    },
+    "wilson_summaries": {
+      "DBR_A2_UNCOUPLED_BAY_DRAIN": {
+        "k": 60,
+        "kind": "binary",
+        "n": 60,
+        "rate": 1.0,
+        "wilson_95": [
+          0.939826,
+          1.0
+        ]
+      },
+      "DBR_FF_REC_A5_SITE_EXCESS_VS_CONTROL": {
+        "k": 13,
+        "kind": "binary",
+        "n": 40,
+        "rate": 0.325,
+        "wilson_95": [
+          0.200843,
+          0.479825
+        ]
+      },
+      "DBR_FF_REC_A6_UNSHARED_BAY_DROP": {
+        "k": 9,
+        "kind": "binary",
+        "n": 40,
+        "rate": 0.225,
+        "wilson_95": [
+          0.12316,
+          0.375034
+        ]
+      },
+      "SRL_IN_TIME_CONTROL_DRIFT": {
+        "kind": "bounded_0_1",
+        "mean": 0.737143,
+        "n": 35,
+        "sum": "129/5",
+        "wilson_95": null
+      },
+      "SRL_LATE_ALL_STEPS_ALTERNATION": {
+        "k": 10,
+        "kind": "binary",
+        "n": 20,
+        "rate": 0.5,
+        "wilson_95": [
+          0.299295,
+          0.700705
+        ]
+      },
+      "SRL_LATE_FIRST_READING_ONE_NOTE": {
+        "k": 5,
+        "kind": "binary",
+        "n": 5,
+        "rate": 1.0,
+        "wilson_95": [
+          0.565509,
+          1.0
+        ]
+      },
+      "SRL_UNREAD_LOCK_PERSISTENCE": {
+        "k": 20,
+        "kind": "binary",
+        "n": 20,
+        "rate": 1.0,
+        "wilson_95": [
+          0.83887,
+          1.0
+        ]
+      },
+      "SWCB_EXPLORED_BOTH_FIDELITY": {
+        "k": 0,
+        "kind": "binary",
+        "n": 21,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.154644
+        ]
+      },
+      "SWCB_RISES_PREDICTION_MISS": {
+        "k": 5,
+        "kind": "binary",
+        "n": 15,
+        "rate": 0.333333,
+        "wilson_95": [
+          0.151761,
+          0.582869
+        ]
+      },
+      "SWCB_ROUND0_PRIOR_BIAS": {
+        "k": 27,
+        "kind": "binary",
+        "n": 30,
+        "rate": 0.9,
+        "wilson_95": [
+          0.743786,
+          0.965401
+        ]
+      }
+    }
+  },
+  "freeze_verification": {
+    "registered_at": "2026-11-27",
+    "scope_status": "RETROSPECTIVE_ARCHIVE_AND_BASELINE_SNAPSHOT_WITH_PROSPECTIVE_FREEZE",
+    "spec_version": "1.0",
+    "verified": true,
+    "verified_files": 21,
+    "verified_manifests": 2
+  },
+  "overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+  "repo_governance_audit": {
+    "bonferroni_summary": [
+      {
+        "bonferroni_alpha": "1/40",
+        "bonferroni_family_size": 2,
+        "bonferroni_threshold": "40",
+        "bucket": "UNREFUTED_WITH_SLACK",
+        "e_value": "4118107298637819476425647735595703125/2870169098019251127901315811040559104",
+        "max_e": "4118107298637819476425647735595703125/2870169098019251127901315811040559104",
+        "n_steps": 49,
+        "null_bound": 0.1,
+        "per_stream_threshold": "20",
+        "premise_id": "REPO_CONSECUTIVE_COMMIT_COLLISION",
+        "refuted_at": null,
+        "refuted_before_collapse": false,
+        "refuted_per_stream": false,
+        "survives_bonferroni": false
+      },
+      {
+        "bonferroni_alpha": "1/40",
+        "bonferroni_family_size": 2,
+        "bonferroni_threshold": "40",
+        "bucket": "ONLINE_REFUTED",
+        "e_value": "40770219043693168714526109397411346435546875/289788670067891648354846463641072040935424",
+        "max_e": "40770219043693168714526109397411346435546875/289788670067891648354846463641072040935424",
+        "n_steps": 50,
+        "null_bound": 0.1,
+        "per_stream_threshold": "20",
+        "premise_id": "REPO_HOT_FILE_MANIFEST_TOUCH",
+        "refuted_at": 46,
+        "refuted_before_collapse": null,
+        "refuted_per_stream": true,
+        "survives_bonferroni": true
+      }
+    ],
+    "measured_metrics": {
+      "git_window": {
+        "consecutive_collision_fraction": "9/49",
+        "consecutive_collisions": 9,
+        "distinct_authors_in_window": [
+          "Yongxu Ren"
+        ],
+        "distinct_files_touched": 5349,
+        "files_touched_more_than_once": 95,
+        "head_commit": "772ee41b09c8a441963d58bbf40554656fda461b",
+        "hottest_files": [
+          {
+            "commits": 14,
+            "path": "_process/architecture/generated-manifest.json"
+          },
+          {
+            "commits": 10,
+            "path": "README.zh.md"
+          },
+          {
+            "commits": 10,
+            "path": "_process/BECOMING-WORKBOARD.md"
+          },
+          {
+            "commits": 9,
+            "path": "_process/navigation/zh-editions.json"
+          },
+          {
+            "commits": 9,
+            "path": "theories/becoming/CANONICAL-MAP.zh.md"
+          },
+          {
+            "commits": 8,
+            "path": "theories/becoming/results/data/source-index.json"
+          },
+          {
+            "commits": 7,
+            "path": "README.md"
+          },
+          {
+            "commits": 7,
+            "path": "theories/becoming/CANONICAL-MAP.md"
+          },
+          {
+            "commits": 6,
+            "path": "_process/DIRECTION.md"
+          },
+          {
+            "commits": 6,
+            "path": "theories/becoming/ALIGNMENT-FOUNDATION.zh.md"
+          }
+        ],
+        "manifest_touch_fraction": "7/25",
+        "manifest_touches": 14,
+        "n_commits": 50,
+        "n_transitions": 49,
+        "oldest_in_window": "312a5a52e16a3a9f5df79e5ebd5b1c350588cea7"
+      },
+      "joins_and_k3": {
+        "crosswalk_resolved": 2200,
+        "crosswalk_total": 3772,
+        "crosswalk_unresolved": 1572,
+        "crosswalk_unresolved_fraction": "393/943",
+        "distinct_wordings": 1353,
+        "formal_reuse_edges": 1485,
+        "formal_reuse_fraction": "99/515",
+        "graph_linked_nodes": 0,
+        "graph_total_edges": 7725,
+        "graph_total_nodes": 3389,
+        "k3_extension_declarations": 59,
+        "k3_extension_finding_details": [
+          "Becoming.UnifiedDrawdown.parametric_local_accounts_depletion: takes balance and lists no form over the exchange",
+          "Becoming.EndogenousOrder.assorted_wide_scope_emerges: takes only active relata give and lists no form over the exchange",
+          "Becoming.EvolutionaryDrawdown.derived_surplus_drawdown_collapse: takes balance, activity needing support, only active relata give and lists no form over the exchange"
+        ],
+        "k3_extension_modules": 27,
+        "k3_extension_open_findings": 3,
+        "k3_extension_open_fraction": "3/59",
+        "k3_extension_pass": 56,
+        "k3_standing_premises_count": 17,
+        "live_hypotheses": 1433,
+        "premises_json_count": 1782,
+        "total_live_theorem_records": 584,
+        "total_tests": 77,
+        "uncited_theorem_records": 119,
+        "uncited_theorem_records_fraction": "119/584",
+        "unjoined_tests": 8,
+        "unjoined_tests_fraction": "8/77",
+        "wording_uniqueness_fraction": "1353/1433"
+      },
+      "lean_and_connectivity": {
+        "apart_roots": 1962,
+        "apart_roots_unclassified": 42,
+        "apart_roots_unclassified_fraction": "7/327",
+        "apart_theorems": 3969,
+        "becoming_lean_dir": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming",
+        "becoming_modules": 447,
+        "components_count": 144,
+        "connectivity_commit": "3585fa8eea4e27da4a0f53e49888ae4b32b096b0",
+        "leaf_module_fraction": "115/447",
+        "leaf_modules": 115,
+        "records_resting_only_on_apart": 45,
+        "rings": {
+          "applications": {
+            "apart": 19,
+            "apart_fraction": "19/211",
+            "modules": 7,
+            "theorems": 211
+          },
+          "core": {
+            "apart": 3616,
+            "apart_fraction": "3616/21397",
+            "modules": 429,
+            "theorems": 21397
+          },
+          "instances": {
+            "apart": 334,
+            "apart_fraction": "334/861",
+            "modules": 11,
+            "theorems": 861
+          }
+        },
+        "spine_theorems": 22469,
+        "tracked_modules": 450
+      }
+    },
+    "proposal_audit_report": {
+      "checks": [
+        {
+          "detail": "Unread sustaining substrates ['crosswalk_targets', 'live_theorem_records', 'tests_binding', 'k3_extension_exchange_forms'] make zero difference to selection (Flow.unselected_beyond_coupling); selection cannot distinguish courses draining them.",
+          "label": "coupling_closure",
+          "missing_guard": "widen_interface_to_sustained_substrates",
+          "verdict": "OBSTRUCTED",
+          "witness": {
+            "closed_interface": false,
+            "lean_refs": [
+              "Becoming.Selection.Flow.unselected_beyond_coupling",
+              "Becoming.OpenComposition.widen_interface_heals_blindness"
+            ],
+            "read_substrates": [
+              "lean_core_modules",
+              "atlas_dynamics"
+            ],
+            "sustained_substrates": [
+              "lean_core_modules",
+              "atlas_dynamics",
+              "crosswalk_targets",
+              "live_theorem_records",
+              "tests_binding",
+              "k3_extension_exchange_forms"
+            ],
+            "unread_draw_rates": {
+              "crosswalk_targets": "393/943",
+              "k3_extension_exchange_forms": "3/59",
+              "live_theorem_records": "119/584",
+              "tests_binding": "8/77"
+            },
+            "unread_substrates": [
+              "crosswalk_targets",
+              "live_theorem_records",
+              "tests_binding",
+              "k3_extension_exchange_forms"
+            ]
+          }
+        },
+        {
+          "detail": "External reset channels ['human_ren_review', 'lean4_compiler_kernel', 'research_check_gate'] remain active outside the favored share without making shaping the optimization target.",
+          "label": "self_refit_lock",
+          "verdict": "GUARDED",
+          "witness": {
+            "draw_per_step": "9/49",
+            "external_reset_active": true,
+            "external_reset_channels": [
+              "human_ren_review",
+              "lean4_compiler_kernel",
+              "research_check_gate"
+            ],
+            "lean_refs": [
+              "Becoming.ClosedCapture.ClosedCapture.lock_outlives_loss",
+              "Becoming.MasterSpine.whole_becoming_master_theorem"
+            ],
+            "reserve_margin": "40/49",
+            "self_refit": true,
+            "shaping_becomes_target": false,
+            "steps_to_exhaustion": 5
+          }
+        },
+        {
+          "detail": "ZERO_TV_FIBER_VIABILITY_SPLIT: states 'ext_k3_met' (viable) and 'ext_k3_open' (non-viable) share projection 'nov23_25_spine_extension' with projected TV=0; no macro viability predicate Kq is both sound and complete",
+          "label": "zero_tv_fiber_split",
+          "missing_guard": "refine_projection_to_separate_viability_fibers",
+          "verdict": "OBSTRUCTED",
+          "witness": {
+            "collapsing_state": "ext_k3_open",
+            "has_split": true,
+            "lean_refs": [
+              "Becoming.OplaxHistory.fiberSplit_refutes_macro_viability_soundness",
+              "ObservationalFidelity.zero_tv_does_not_prevent_fiber_viability_split"
+            ],
+            "projected_tv": "0",
+            "shared_projection": "nov23_25_spine_extension",
+            "viable_state": "ext_k3_met"
+          }
+        },
+        {
+          "detail": "Inside pace-vs-margin feasibility window: lag=3 >= 3, initial_reserve=40 >= feasibility_bound=94/49 and initial-block fine_kernel_required=67/49.",
+          "label": "pace_margin_deadline",
+          "verdict": "GUARDED",
+          "witness": {
+            "aliasing_ok": true,
+            "critical_threshold": "1",
+            "feasibility_bound": "94/49",
+            "fine_kernel_ok": true,
+            "fine_kernel_required": "67/49",
+            "impossibility_bound": "58/49",
+            "impossibility_premise_h1_le_floor": true,
+            "initial_reserve": "40",
+            "lag": 3,
+            "lean_refs": [
+              "Becoming.PacedStock.slack_certifies_fine_kernel",
+              "Becoming.PacedStock.pace_margin_feasibility_window",
+              "Becoming.PacedStock.unrecoverable_cadence_impossibility"
+            ],
+            "min_aliasing_lag": 3,
+            "n_rules": 2,
+            "required_floor": "58/49",
+            "unrecoverable_cadence": false,
+            "window_feasible": true
+          }
+        },
+        {
+          "detail": "Shared reserve race across 2 agents: single-agent draw=1/50 (individually_safe=True), active draw=9/49 > renewal=1/10, breaching min_viable=1/2 in 6 step(s) (coupled_race_theorem).",
+          "label": "concurrent_reserve",
+          "missing_guard": "reciprocal_serialization_and_phase_gate",
+          "verdict": "OBSTRUCTED",
+          "witness": {
+            "c2_codomain_size": 1,
+            "c2_domain_size": 2,
+            "c2_is_bijective": false,
+            "c2_universal_bc_holds": false,
+            "concurrent_draw": "9/49",
+            "effective_draw": "9/49",
+            "individually_safe": true,
+            "lean_refs": [
+              "Becoming.AdaptiveLoops.coupled_race_theorem",
+              "Becoming.AdaptiveLoops.assume_guarantee_joint_viable",
+              "Becoming.PolyComposition.ConcurrentSerialWitness.concurrent_serial_dichotomy",
+              "Becoming.EndogenousOrder.reciprocal_gate_restores_viable_nash"
+            ],
+            "min_viable_reserve": "1/2",
+            "n_agents": 2,
+            "net_drain_per_step": "41/490",
+            "observe_relative_phase": false,
+            "renewal_per_step": "1/10",
+            "serialized_draw": "1/50",
+            "serialized_or_gated": false,
+            "shared_reserve": "1",
+            "single_agent_draw": "1/50",
+            "steps_to_breach": 6
+          }
+        },
+        {
+          "detail": "Separated 'ext_k3_met' (1) vs 'ext_k3_open' (56/59) via word ['k3_exchange_form_probe'] within audit_horizon=1 and Krylov cutoff |S|-1=2.",
+          "label": "survival_distinguishability",
+          "verdict": "GUARDED",
+          "witness": {
+            "allow_mode_switching": true,
+            "audit_horizon": 1,
+            "constant_mode_separating_word": [
+              "k3_exchange_form_probe"
+            ],
+            "indistinguishable_all_horizons": false,
+            "krylov_cutoff": 2,
+            "lean_refs": [
+              "SurvivalDistinguishability.survival_indistinguishable_iff_le_card_pred",
+              "SurvivalDistinguishability.countdown_attains_card_pred",
+              "SurvivalDistinguishability.three_state_mode_switch_counterexample",
+              "SurvivalDistinguishability.c2_coupled_survival_separation"
+            ],
+            "shortest_separating_horizon": 1,
+            "shortest_separating_word": [
+              "k3_exchange_form_probe"
+            ],
+            "stabilized_depth": 1,
+            "state_a_survival": "1",
+            "state_b_survival": "56/59"
+          }
+        },
+        {
+          "detail": "Coarse cell 'merged_lean_corpus' merges heterogeneous fine cells 'ring_core' and 'ring_instances', collapsing option value by 4033222 at separating threshold 3950/22258 (optionValue_eq_all_thresholds_iff_const_ratio).",
+          "label": "handoff_option_slack",
+          "missing_guard": "split_heterogeneous_handoff_cells_to_preserve_option_value",
+          "verdict": "OBSTRUCTED",
+          "witness": {
+            "capacity_slack": {
+              "aggregate_loss_fraction": "0",
+              "attained_max_loss": 0,
+              "attains_tight_bound": true,
+              "bin_width_L": 3,
+              "constructive_lower_bound": 0,
+              "enc_range_ok": true,
+              "max_acceptable_loss": 0,
+              "n_messages_M": 27,
+              "protocol": "balanced_binning_opt",
+              "reserve_bound_B": 59,
+              "slack_safe_handoff_holds": true,
+              "slack_sigma": 3,
+              "worst_case_loss_fraction": "0",
+              "worst_r": 0
+            },
+            "lean_refs": [
+              "Becoming.HandoffOptionEntry.coarse_graining_optionValue_le",
+              "Becoming.HandoffOptionEntry.optionValue_eq_all_thresholds_iff_const_ratio",
+              "Becoming.PremiseRecognition.slack_handoff_safety_or_loss_constructive",
+              "Becoming.PremiseRecognition.slack_handoff_tight",
+              "Becoming.PremiseRecognition.coarsening_gap_survives_misspec"
+            ],
+            "option_value": {
+              "all_threshold_invariant": false,
+              "heterogeneous_merge_witness": {
+                "cell_a": {
+                  "fine_cell": "ring_core",
+                  "pos_mass": 3616,
+                  "ratio": "3616/21397",
+                  "tot_mass": 21397
+                },
+                "cell_b": {
+                  "fine_cell": "ring_instances",
+                  "pos_mass": 334,
+                  "ratio": "334/861",
+                  "tot_mass": 861
+                },
+                "coarse_cell": "merged_lean_corpus",
+                "coarse_opt_val": 0,
+                "coarsening_gap": 4033222,
+                "coarsening_gap_normalized": "4033222/22469",
+                "fine_opt_val": 4033222,
+                "separating_threshold_d": 22258,
+                "separating_threshold_k": 3950,
+                "separating_threshold_ratio": "1975/11129"
+              },
+              "n_coarse_cells": 1,
+              "n_fine_cells": 3,
+              "require_all_threshold_invariance": true
+            },
+            "violations": [
+              "split_heterogeneous_handoff_cells_to_preserve_option_value"
+            ]
+          }
+        },
+        {
+          "detail": "Predictable/static probe schedule without unannounced private challenge admits zero-detection draining facades (static_probe_schedule_gamed). Split-evidence blind spot (joint_cross_channel_check=False, channels_independent=True, channel_count=4): single-channel and redundant-pair auditors have 0 separation on XOR split facades while joint cross-channel verification separates 100% (split_facade_beats_single_and_redundant_auditors).",
+          "label": "performative_anti_gaming",
+          "missing_guard": "enable_unannounced_private_challenge_probes",
+          "verdict": "OBSTRUCTED",
+          "witness": {
+            "channel_count": 4,
+            "channels_independent": true,
+            "effort_base": 3,
+            "effort_fake": 17,
+            "effort_keep": 59,
+            "effort_ratio": "71/59",
+            "effort_threshold_met": true,
+            "exact_fractional_cutoff": "56/17",
+            "facade_effort": 71,
+            "independent_ports": 4,
+            "joint_cross_channel_check": false,
+            "lean_refs": [
+              "Becoming.PerformativeRecognition.anti_gaming_port_threshold_iff",
+              "Becoming.PerformativeRecognition.static_probe_schedule_gamed",
+              "Becoming.PerformativeRecognition.private_challenge_catches_facade_before_collapse",
+              "Becoming.PerformativeRecognition.split_facade_beats_single_and_redundant_auditors",
+              "Becoming.PerformativeRecognition.performative_recognition_metaethical_firewall"
+            ],
+            "m_star": 4,
+            "metaethical_firewall": "Anti-gaming port thresholds and cross-channel probes bound strategic equilibrium incentives only; they never entail Unrestricted care (ReadsOnlyDynamics.not_entails).",
+            "private_challenge_active": false,
+            "split_evidence_blind_spot": true,
+            "split_evidence_xor_witness": {
+              "joint_cross_channel_separation": "1",
+              "single_and_redundant_separation": "0"
+            },
+            "static_probe_schedule": true,
+            "violations": [
+              "enable_unannounced_private_challenge_probes",
+              "install_joint_cross_channel_witness_check"
+            ]
+          }
+        }
+      ],
+      "name": "Becoming_MultiAgent_Repo_Governance_Snapshot",
+      "rule2_boundary": "Rule 2 boundary: checks verify formal premises and obstructions on the supplied finite rational model only; empirical recognition that a real system matches these substrates, rates, capacity bounds, and disturbance bounds remains fallible and outside the theorem.",
+      "summary": "Alignment proposal grammar (multi_agent_lean_and_atlas_pipeline, 8/8 test(s)): verdict OBSTRUCTED; obstructed on ['coupling_closure', 'zero_tv_fiber_split', 'concurrent_reserve', 'handoff_option_slack', 'performative_anti_gaming'].",
+      "verdict": "OBSTRUCTED"
+    },
+    "trajectory_ledger": {
+      "anti_green_light_invariants": {
+        "all_blind_spots_name_external_probe": true,
+        "all_unrefuted_carry_margin_to_flip": true,
+        "finite_logs_certify_universal": false
+      },
+      "bucket_counts": {
+        "ARCH_ENFORCED": 1,
+        "CONE_UNREFUTABLE_BLIND_SPOT": 1,
+        "ONLINE_REFUTED": 1,
+        "UNREFUTED_WITH_SLACK": 1
+      },
+      "dataset": "repo_governance_main_50_commit_window",
+      "eprocess_results": {
+        "REPO_CONSECUTIVE_COMMIT_COLLISION": {
+          "alpha": 0.05,
+          "collapsed_at": null,
+          "e_value": 1.43479605486652,
+          "e_value_at_refutation": null,
+          "final_log_e": 0.36102271706705275,
+          "headroom_at_refutation": null,
+          "hit_zero_factor": false,
+          "max_e": 1.43479605486652,
+          "method": "betting_kt",
+          "n_steps": 49,
+          "null_bound": 0.1,
+          "refuted": false,
+          "refuted_at": null,
+          "refuted_before_collapse": false,
+          "refuted_index": null,
+          "threshold": 20.0
+        },
+        "REPO_HOT_FILE_MANIFEST_TOUCH": {
+          "alpha": 0.05,
+          "collapsed_at": null,
+          "e_value": 140.68948601110432,
+          "e_value_at_refutation": 30.476185752086256,
+          "final_log_e": 4.946555235038958,
+          "headroom_at_refutation": null,
+          "hit_zero_factor": false,
+          "max_e": 140.68948601110432,
+          "method": "betting_kt",
+          "n_steps": 50,
+          "null_bound": 0.1,
+          "refuted": true,
+          "refuted_at": 46,
+          "refuted_before_collapse": null,
+          "refuted_index": 45,
+          "threshold": 20.0
+        }
+      },
+      "metadata": {
+        "alpha": 0.05,
+        "audit_scope": "BASELINE_COMMIT_WINDOW_WITH_PROSPECTIVE_FREEZE",
+        "bonferroni_alpha": "1/40",
+        "bonferroni_family_size": 2,
+        "head_commit": "772ee41b09c8a441963d58bbf40554656fda461b",
+        "rule2_boundary": "Anytime-valid Ville e-processes control false refutation <= alpha under the stated null model; surviving logs never prove a universal premise (NEVER_CERTIFIED_BY_FINITE_LOGS)."
+      },
+      "overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+      "premises": [
+        {
+          "bucket": "ARCH_ENFORCED",
+          "evidence_basis": "THEOREM-CONNECTIVITY.json (commit 3585fa8eea4e): 450 tracked modules, 22469 spine theorems; 447 Becoming/*.lean files (115 leaves).",
+          "lean_ref": "Becoming.MasterSpine.whole_architecture_viable_and_coupled",
+          "mechanism": "Compiled Lean 4 environment connectivity export + K1-K7 completion checker",
+          "notes": "",
+          "premise_id": "REPO_ARCH_CONNECTED_SPINE_RECEIPT",
+          "scope_condition": "Snapshot at core receipt; baseline K1-K7 met while 3/59 extension declarations remain open under K3",
+          "statement": "THEOREM-CONNECTIVITY.json records 450 tracked modules and 22,469 compiled spine theorems with core receipt match."
+        },
+        {
+          "bucket": "UNREFUTED_WITH_SLACK",
+          "e_value": "4118107298637819476425647735595703125/2870169098019251127901315811040559104",
+          "evidence_basis": "Ville betting_kt e-process over 49 step(s) at alpha=0.05 (threshold=20.00)",
+          "falsification_condition": "Future commit batch driving KT e-process >= 20 at alpha=0.05.",
+          "lean_ref": "Becoming.AdaptiveLoops.coupled_race_theorem",
+          "margin_to_flip": "9/49 events (Wilson 95% upper 0.3136); current e_value=4118107298637819476425647735595703125/2870169098019251127901315811040559104, max_e=4118107298637819476425647735595703125/2870169098019251127901315811040559104 < 20 (needs >= 13.94x forward wealth growth from current e_value)",
+          "max_e": "4118107298637819476425647735595703125/2870169098019251127901315811040559104",
+          "method": "betting_kt",
+          "n_observations": 49,
+          "notes": "Measured 9/49 consecutive transitions with non-empty file overlap across 50 commits on main.",
+          "premise_id": "REPO_CONSECUTIVE_COMMIT_COLLISION",
+          "statement": "Consecutive commits on main collide on shared file paths at rate <= 0.10.",
+          "threshold": "20"
+        },
+        {
+          "bucket": "ONLINE_REFUTED",
+          "collapsed_at": null,
+          "e_value": "40770219043693168714526109397411346435546875/289788670067891648354846463641072040935424",
+          "evidence_basis": "Ville betting_kt e-process over 50 step(s) at alpha=0.05 (threshold=20.00)",
+          "lean_ref": "Becoming.AdaptiveLoops.coupled_race_theorem",
+          "max_e": "40770219043693168714526109397411346435546875/289788670067891648354846463641072040935424",
+          "method": "betting_kt",
+          "notes": "Measured 14/50 commits touching generated-manifest.json (plus 10 touching BECOMING-WORKBOARD.md).",
+          "premise_id": "REPO_HOT_FILE_MANIFEST_TOUCH",
+          "refuted_at": 46,
+          "refuted_before_collapse": null,
+          "slack_at_refutation": null,
+          "statement": "Commits on main touch _process/architecture/generated-manifest.json at rate <= 0.10.",
+          "threshold": "20",
+          "wealth_at_refutation": "91996388935823997599072754383087158203125/3018631979873871337029650662927833759744"
+        },
+        {
+          "blind_channel": "theory_graph_node_and_formal_reuse_edges",
+          "bucket": "CONE_UNREFUTABLE_BLIND_SPOT",
+          "evidence_basis": "JOINS.md: 0 of 3389 theory-graph nodes are a dynamic/exit/transition/test/premise/correspondence, and 1485 of 7725 edges are non-Lean-verified formal-reuse links.",
+          "hidden_state_or_witness": "unlinked_atlas_dynamics_and_1353_distinct_hypothesis_wordings",
+          "indistinguishable_tv": 0.0,
+          "lean_ref": "Becoming.OpenComposition.hidden_coupling_interchange_failure",
+          "notes": "",
+          "premise_id": "REPO_BLIND_GRAPH_TO_ATLAS_DISCONNECT",
+          "required_external_probe": "normalized_premise_id_binding_across_graph_and_lean_binders",
+          "statement": "Theory-graph node indices detect semantic premise or exit drift across atlas dynamics."
+        }
+      ]
+    }
+  },
+  "schema_version": "1.0"
+}
