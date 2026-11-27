@@ -6,10 +6,10 @@
     "en": "Generative foundation and continuity"
   },
   "scope_type": "project-direction",
-  "state": "unmarked",
+  "state": "closed",
   "scope": {
-    "zh": "全项目持续研究范围；特定任务按自己的授权完成标准推进。",
-    "en": "Continuing project research scope; individual tasks retain their authorized completion standards."
+    "zh": "全项目持续研究范围；特定任务按自己的授权完成标准推进。2026年11月27日经 Ren 签批关闭，已被四项真实目标（`AGENTS.md` / `_process/DIRECTION.md`）取代。",
+    "en": "Continuing project research scope; individual tasks retain their authorized completion standards. Closed on 27 November 2026 (Ren's sign-off) as superseded by the Four True Objectives (`AGENTS.md` / `_process/DIRECTION.md`)."
   },
   "objective": {
     "zh": "在同一展开中说明组织、意义、调节、学习、选择器修订、关切与智慧。",
@@ -26,7 +26,8 @@
   "sources": [
     "sources/15-codex-theory-conversations/2026-10-06-unified-generativity-goal-and-continuity.md",
     "sources/15-codex-theory-conversations/2026-10-06-approved-derivation-path.md",
-    "theories/becoming/history/GENERATIVE-GROUNDING.md"
+    "theories/becoming/history/GENERATIVE-GROUNDING.md",
+    "sources/15-codex-theory-conversations/2026-11-27-synergy-goals-and-map-v3-signoff.md"
   ],
   "result_ids": [
     "conditional-foundation-assessment"

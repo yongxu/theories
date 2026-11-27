@@ -6,10 +6,10 @@
     "en": "How generative relations change: session objective"
   },
   "scope_type": "authorized-session",
-  "state": "unmarked",
+  "state": "closed",
   "scope": {
-    "zh": "在生成／变化之论之内完成生成关系怎样改变，并保持智慧研究与条件对齐路线各自的范围。",
-    "en": "Complete how generative relations change, within the Theory of Becoming and keeping the distinct scopes of the wisdom work and the conditional alignment route."
+    "zh": "在生成／变化之论之内完成生成关系怎样改变，并保持智慧研究与条件对齐路线各自的范围。2026年11月27日经 Ren 签批关闭，已被四项真实目标（`AGENTS.md` / `_process/DIRECTION.md`）取代。",
+    "en": "Complete how generative relations change, within the Theory of Becoming and keeping the distinct scopes of the wisdom work and the conditional alignment route. Closed on 27 November 2026 (Ren's sign-off) as superseded by the Four True Objectives (`AGENTS.md` / `_process/DIRECTION.md`)."
   },
   "objective": {
     "zh": "说明同一展开中的关系如何形成、维持、转化、退化和消失，以及这些发生怎样改变进一步活动的实际条件。",
@@ -25,7 +25,8 @@
   },
   "sources": [
     "sources/15-codex-theory-conversations/2026-10-09-generative-relation-change-goal.md",
-    "theories/becoming/history/THEORY-OF-BECOMING.md"
+    "theories/becoming/history/THEORY-OF-BECOMING.md",
+    "sources/15-codex-theory-conversations/2026-11-27-synergy-goals-and-map-v3-signoff.md"
   ],
   "result_ids": [
     "effective-capacity-and-eventual-reachability"

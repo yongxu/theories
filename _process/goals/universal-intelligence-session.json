@@ -6,10 +6,10 @@
     "zh": "生命之伦理，及在其中形成的一切智能"
   },
   "scope_type": "authorized-session",
-  "state": "unmarked",
+  "state": "closed",
   "scope": {
-    "zh": "原普遍智能会话及其明确授权接续，不自动成为每个仓库任务目标。",
-    "en": "The original universal-intelligence session and explicitly authorized continuations; not automatically every repository task’s objective."
+    "zh": "原普遍智能会话及其明确授权接续，不自动成为每个仓库任务目标。2026年11月27日经 Ren 签批关闭，已被四项真实目标（`AGENTS.md` / `_process/DIRECTION.md`）取代。",
+    "en": "The original universal-intelligence session and explicitly authorized continuations; not automatically every repository task’s objective. Closed on 27 November 2026 (Ren's sign-off) as superseded by the Four True Objectives (`AGENTS.md` / `_process/DIRECTION.md`)."
   },
   "objective": {
     "zh": "把伦理表述为生命之伦理：其律各于所注明之基上有证明；其立场是生命自身的立场，并如实言明；凡自身之线经由生命的智能，皆在其所及之内（第七章 §4.6，在 P1–P4 之下）；不主张约束一切可能之心。伦理不在生灭变化之外寻求权威（第七章）。这项工作属生成／变化之论（第七章，意义、比较与实践判断）；公开 README 以已确立的结论及其有范围的证据开头。",
@@ -34,7 +34,8 @@
     "sources/15-codex-theory-conversations/2026-10-09-one-theory-unification.md",
     "sources/15-codex-theory-conversations/2026-10-30-no-absolute-good-the-way-for-life.md",
     "sources/15-codex-theory-conversations/2026-10-30-goal-the-ethics-for-life-approved.md",
-    "sources/15-codex-theory-conversations/2026-10-30-goal-laws-on-their-bases-approved.md"
+    "sources/15-codex-theory-conversations/2026-10-30-goal-laws-on-their-bases-approved.md",
+    "sources/15-codex-theory-conversations/2026-11-27-synergy-goals-and-map-v3-signoff.md"
   ],
   "result_ids": [
     "universal-practical-warrant",

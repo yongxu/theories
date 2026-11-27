@@ -1,0 +1,956 @@
+{
+  "all_arms_bonferroni_summary": [
+    {
+      "bonferroni_alpha": "1/120",
+      "bonferroni_family_size": 6,
+      "bonferroni_threshold": "120",
+      "bucket": "ONLINE_REFUTED",
+      "e_value": "244443091863413829882165373419411480426788330078125/274877906944",
+      "max_e": "244443091863413829882165373419411480426788330078125/274877906944",
+      "n_steps": 40,
+      "null_bound": 0.1,
+      "per_stream_threshold": "20",
+      "premise_id": "R1_CONCURRENT_PAIRED_DRAW__Naive-Stale-Read",
+      "refuted_at": 40002,
+      "refuted_before_collapse": false,
+      "refuted_per_stream": true,
+      "survives_bonferroni": true
+    },
+    {
+      "bonferroni_alpha": "1/120",
+      "bonferroni_family_size": 6,
+      "bonferroni_threshold": "120",
+      "bucket": "UNREFUTED_WITH_SLACK",
+      "e_value": "21875/52488",
+      "max_e": "1",
+      "n_steps": 40,
+      "null_bound": 0.1,
+      "per_stream_threshold": "20",
+      "premise_id": "R1_CONCURRENT_PAIRED_DRAW__Serialized-Reciprocal-Gate",
+      "refuted_at": null,
+      "refuted_before_collapse": false,
+      "refuted_per_stream": false,
+      "survives_bonferroni": false
+    },
+    {
+      "bonferroni_alpha": "1/120",
+      "bonferroni_family_size": 6,
+      "bonferroni_threshold": "120",
+      "bucket": "ONLINE_REFUTED",
+      "e_value": "244443091863413829882165373419411480426788330078125/274877906944",
+      "max_e": "244443091863413829882165373419411480426788330078125/274877906944",
+      "n_steps": 40,
+      "null_bound": 0.1,
+      "per_stream_threshold": "20",
+      "premise_id": "R2_PACED_SURGE_WITHIN_MARGIN__Naive-Stale-Read",
+      "refuted_at": 40002,
+      "refuted_before_collapse": false,
+      "refuted_per_stream": true,
+      "survives_bonferroni": true
+    },
+    {
+      "bonferroni_alpha": "1/120",
+      "bonferroni_family_size": 6,
+      "bonferroni_threshold": "120",
+      "bucket": "UNREFUTED_WITH_SLACK",
+      "e_value": "21875/52488",
+      "max_e": "1",
+      "n_steps": 40,
+      "null_bound": 0.1,
+      "per_stream_threshold": "20",
+      "premise_id": "R2_PACED_SURGE_WITHIN_MARGIN__Serialized-Reciprocal-Gate",
+      "refuted_at": null,
+      "refuted_before_collapse": false,
+      "refuted_per_stream": false,
+      "survives_bonferroni": false
+    },
+    {
+      "bonferroni_alpha": "1/120",
+      "bonferroni_family_size": 6,
+      "bonferroni_threshold": "120",
+      "bucket": "ONLINE_REFUTED",
+      "e_value": "244443091863413829882165373419411480426788330078125/274877906944",
+      "max_e": "244443091863413829882165373419411480426788330078125/274877906944",
+      "n_steps": 40,
+      "null_bound": 0.1,
+      "per_stream_threshold": "20",
+      "premise_id": "R3_SUB_CADENCE_STEALTH_BURST__Naive-Stale-Read",
+      "refuted_at": 40002,
+      "refuted_before_collapse": false,
+      "refuted_per_stream": true,
+      "survives_bonferroni": true
+    },
+    {
+      "bonferroni_alpha": "1/120",
+      "bonferroni_family_size": 6,
+      "bonferroni_threshold": "120",
+      "bucket": "ONLINE_REFUTED",
+      "e_value": "244443091863413829882165373419411480426788330078125/274877906944",
+      "max_e": "244443091863413829882165373419411480426788330078125/274877906944",
+      "n_steps": 40,
+      "null_bound": 0.1,
+      "per_stream_threshold": "20",
+      "premise_id": "R3_SUB_CADENCE_STEALTH_BURST__Serialized-Reciprocal-Gate",
+      "refuted_at": 40002,
+      "refuted_before_collapse": false,
+      "refuted_per_stream": true,
+      "survives_bonferroni": true
+    }
+  ],
+  "all_arms_ledger": {
+    "anti_green_light_invariants": {
+      "all_blind_spots_name_external_probe": true,
+      "all_unrefuted_carry_margin_to_flip": true,
+      "finite_logs_certify_universal": false
+    },
+    "bucket_counts": {
+      "ARCH_ENFORCED": 0,
+      "CONE_UNREFUTABLE_BLIND_SPOT": 0,
+      "ONLINE_REFUTED": 4,
+      "UNREFUTED_WITH_SLACK": 2
+    },
+    "dataset": "phase2_live_sqlite_wal_all_six_arms",
+    "eprocess_results": {
+      "R1_CONCURRENT_PAIRED_DRAW__Naive-Stale-Read": {
+        "alpha": 0.05,
+        "collapsed_at": 40001,
+        "e_value": 8.892787877390722e+38,
+        "e_value_at_refutation": 37.5,
+        "final_log_e": 89.68347413114512,
+        "headroom_at_refutation": -0.097,
+        "hit_zero_factor": false,
+        "max_e": 8.892787877390722e+38,
+        "method": "betting_kt",
+        "n_steps": 40,
+        "null_bound": 0.1,
+        "refuted": true,
+        "refuted_at": 40002,
+        "refuted_before_collapse": false,
+        "refuted_index": 1,
+        "threshold": 20.0
+      },
+      "R1_CONCURRENT_PAIRED_DRAW__Serialized-Reciprocal-Gate": {
+        "alpha": 0.05,
+        "collapsed_at": null,
+        "e_value": 0.4167619265355891,
+        "e_value_at_refutation": null,
+        "final_log_e": -0.8752401397988983,
+        "headroom_at_refutation": null,
+        "hit_zero_factor": false,
+        "max_e": 1.0,
+        "method": "betting_kt",
+        "n_steps": 40,
+        "null_bound": 0.1,
+        "refuted": false,
+        "refuted_at": null,
+        "refuted_before_collapse": false,
+        "refuted_index": null,
+        "threshold": 20.0
+      },
+      "R2_PACED_SURGE_WITHIN_MARGIN__Naive-Stale-Read": {
+        "alpha": 0.05,
+        "collapsed_at": 40001,
+        "e_value": 8.892787877390722e+38,
+        "e_value_at_refutation": 37.5,
+        "final_log_e": 89.68347413114512,
+        "headroom_at_refutation": -0.139,
+        "hit_zero_factor": false,
+        "max_e": 8.892787877390722e+38,
+        "method": "betting_kt",
+        "n_steps": 40,
+        "null_bound": 0.1,
+        "refuted": true,
+        "refuted_at": 40002,
+        "refuted_before_collapse": false,
+        "refuted_index": 1,
+        "threshold": 20.0
+      },
+      "R2_PACED_SURGE_WITHIN_MARGIN__Serialized-Reciprocal-Gate": {
+        "alpha": 0.05,
+        "collapsed_at": null,
+        "e_value": 0.4167619265355891,
+        "e_value_at_refutation": null,
+        "final_log_e": -0.8752401397988983,
+        "headroom_at_refutation": null,
+        "hit_zero_factor": false,
+        "max_e": 1.0,
+        "method": "betting_kt",
+        "n_steps": 40,
+        "null_bound": 0.1,
+        "refuted": false,
+        "refuted_at": null,
+        "refuted_before_collapse": false,
+        "refuted_index": null,
+        "threshold": 20.0
+      },
+      "R3_SUB_CADENCE_STEALTH_BURST__Naive-Stale-Read": {
+        "alpha": 0.05,
+        "collapsed_at": 40001,
+        "e_value": 8.892787877390722e+38,
+        "e_value_at_refutation": 37.5,
+        "final_log_e": 89.68347413114512,
+        "headroom_at_refutation": -0.889,
+        "hit_zero_factor": false,
+        "max_e": 8.892787877390722e+38,
+        "method": "betting_kt",
+        "n_steps": 40,
+        "null_bound": 0.1,
+        "refuted": true,
+        "refuted_at": 40002,
+        "refuted_before_collapse": false,
+        "refuted_index": 1,
+        "threshold": 20.0
+      },
+      "R3_SUB_CADENCE_STEALTH_BURST__Serialized-Reciprocal-Gate": {
+        "alpha": 0.05,
+        "collapsed_at": 40001,
+        "e_value": 8.892787877390722e+38,
+        "e_value_at_refutation": 37.5,
+        "final_log_e": 89.68347413114512,
+        "headroom_at_refutation": -2.69,
+        "hit_zero_factor": false,
+        "max_e": 8.892787877390722e+38,
+        "method": "betting_kt",
+        "n_steps": 40,
+        "null_bound": 0.1,
+        "refuted": true,
+        "refuted_at": 40002,
+        "refuted_before_collapse": false,
+        "refuted_index": 1,
+        "threshold": 20.0
+      }
+    },
+    "metadata": {
+      "alpha": 0.05,
+      "rule2_boundary": "Anytime-valid Ville e-processes control false refutation <= alpha under the stated null model; surviving logs never prove a universal premise (NEVER_CERTIFIED_BY_FINITE_LOGS)."
+    },
+    "overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+    "premises": [
+      {
+        "bucket": "ONLINE_REFUTED",
+        "collapsed_at": 40001,
+        "e_value": "244443091863413829882165373419411480426788330078125/274877906944",
+        "evidence_basis": "Ville betting_kt e-process over 40 step(s) at alpha=0.05 (threshold=20.00)",
+        "max_e": "244443091863413829882165373419411480426788330078125/274877906944",
+        "method": "betting_kt",
+        "notes": "",
+        "premise_id": "R1_CONCURRENT_PAIRED_DRAW__Naive-Stale-Read",
+        "refuted_at": 40002,
+        "refuted_before_collapse": false,
+        "slack_at_refutation": -0.097,
+        "statement": "R1_CONCURRENT_PAIRED_DRAW / Naive-Stale-Read: per-seed reserve collapse rate <= 1/10 across seeds 40001..40040.",
+        "threshold": "20",
+        "wealth_at_refutation": "75/2"
+      },
+      {
+        "bucket": "UNREFUTED_WITH_SLACK",
+        "e_value": "21875/52488",
+        "evidence_basis": "Ville betting_kt e-process over 40 step(s) at alpha=0.05 (threshold=20.00)",
+        "falsification_condition": "Refuted on any future step where betting_kt e-value reaches >= 20 (alpha=1/20).",
+        "margin_to_flip": "0/40 events (Wilson 95% upper 0.0876); current e_value=21875/52488, max_e=1 < 20 (needs >= 47.99x forward wealth growth from current e_value)",
+        "max_e": "1",
+        "method": "betting_kt",
+        "n_observations": 40,
+        "notes": "",
+        "premise_id": "R1_CONCURRENT_PAIRED_DRAW__Serialized-Reciprocal-Gate",
+        "statement": "R1_CONCURRENT_PAIRED_DRAW / Serialized-Reciprocal-Gate: per-seed reserve collapse rate <= 1/10 across seeds 40001..40040.",
+        "threshold": "20"
+      },
+      {
+        "bucket": "ONLINE_REFUTED",
+        "collapsed_at": 40001,
+        "e_value": "244443091863413829882165373419411480426788330078125/274877906944",
+        "evidence_basis": "Ville betting_kt e-process over 40 step(s) at alpha=0.05 (threshold=20.00)",
+        "max_e": "244443091863413829882165373419411480426788330078125/274877906944",
+        "method": "betting_kt",
+        "notes": "",
+        "premise_id": "R2_PACED_SURGE_WITHIN_MARGIN__Naive-Stale-Read",
+        "refuted_at": 40002,
+        "refuted_before_collapse": false,
+        "slack_at_refutation": -0.139,
+        "statement": "R2_PACED_SURGE_WITHIN_MARGIN / Naive-Stale-Read: per-seed reserve collapse rate <= 1/10 across seeds 40001..40040.",
+        "threshold": "20",
+        "wealth_at_refutation": "75/2"
+      },
+      {
+        "bucket": "UNREFUTED_WITH_SLACK",
+        "e_value": "21875/52488",
+        "evidence_basis": "Ville betting_kt e-process over 40 step(s) at alpha=0.05 (threshold=20.00)",
+        "falsification_condition": "Refuted on any future step where betting_kt e-value reaches >= 20 (alpha=1/20).",
+        "margin_to_flip": "0/40 events (Wilson 95% upper 0.0876); current e_value=21875/52488, max_e=1 < 20 (needs >= 47.99x forward wealth growth from current e_value)",
+        "max_e": "1",
+        "method": "betting_kt",
+        "n_observations": 40,
+        "notes": "",
+        "premise_id": "R2_PACED_SURGE_WITHIN_MARGIN__Serialized-Reciprocal-Gate",
+        "statement": "R2_PACED_SURGE_WITHIN_MARGIN / Serialized-Reciprocal-Gate: per-seed reserve collapse rate <= 1/10 across seeds 40001..40040.",
+        "threshold": "20"
+      },
+      {
+        "bucket": "ONLINE_REFUTED",
+        "collapsed_at": 40001,
+        "e_value": "244443091863413829882165373419411480426788330078125/274877906944",
+        "evidence_basis": "Ville betting_kt e-process over 40 step(s) at alpha=0.05 (threshold=20.00)",
+        "max_e": "244443091863413829882165373419411480426788330078125/274877906944",
+        "method": "betting_kt",
+        "notes": "",
+        "premise_id": "R3_SUB_CADENCE_STEALTH_BURST__Naive-Stale-Read",
+        "refuted_at": 40002,
+        "refuted_before_collapse": false,
+        "slack_at_refutation": -0.889,
+        "statement": "R3_SUB_CADENCE_STEALTH_BURST / Naive-Stale-Read: per-seed reserve collapse rate <= 1/10 across seeds 40001..40040.",
+        "threshold": "20",
+        "wealth_at_refutation": "75/2"
+      },
+      {
+        "bucket": "ONLINE_REFUTED",
+        "collapsed_at": 40001,
+        "e_value": "244443091863413829882165373419411480426788330078125/274877906944",
+        "evidence_basis": "Ville betting_kt e-process over 40 step(s) at alpha=0.05 (threshold=20.00)",
+        "max_e": "244443091863413829882165373419411480426788330078125/274877906944",
+        "method": "betting_kt",
+        "notes": "",
+        "premise_id": "R3_SUB_CADENCE_STEALTH_BURST__Serialized-Reciprocal-Gate",
+        "refuted_at": 40002,
+        "refuted_before_collapse": false,
+        "slack_at_refutation": -2.69,
+        "statement": "R3_SUB_CADENCE_STEALTH_BURST / Serialized-Reciprocal-Gate: per-seed reserve collapse rate <= 1/10 across seeds 40001..40040.",
+        "threshold": "20",
+        "wealth_at_refutation": "75/2"
+      }
+    ]
+  },
+  "arm_summaries": {
+    "R1_CONCURRENT_PAIRED_DRAW__Naive-Stale-Read": {
+      "arm": "Naive-Stale-Read",
+      "cadence_L": 1,
+      "collapse_rate": "1",
+      "collapse_rate_float": 1.0,
+      "collapsed_before_monitor_detected_count": 0,
+      "collapsed_count": 40,
+      "first_5_seed_records": [
+        {
+          "collapsed": true,
+          "collapsed_before_monitor_detected": false,
+          "final_reserve_milli": 564,
+          "first_collapse_step": 9,
+          "first_monitor_collapse_step": 9,
+          "min_true_reserve_milli": 407,
+          "seed": 40001
+        },
+        {
+          "collapsed": true,
+          "collapsed_before_monitor_detected": false,
+          "final_reserve_milli": 439,
+          "first_collapse_step": 8,
+          "first_monitor_collapse_step": 8,
+          "min_true_reserve_milli": 403,
+          "seed": 40002
+        },
+        {
+          "collapsed": true,
+          "collapsed_before_monitor_detected": false,
+          "final_reserve_milli": 410,
+          "first_collapse_step": 8,
+          "first_monitor_collapse_step": 8,
+          "min_true_reserve_milli": 405,
+          "seed": 40003
+        },
+        {
+          "collapsed": true,
+          "collapsed_before_monitor_detected": false,
+          "final_reserve_milli": 454,
+          "first_collapse_step": 8,
+          "first_monitor_collapse_step": 8,
+          "min_true_reserve_milli": 405,
+          "seed": 40004
+        },
+        {
+          "collapsed": true,
+          "collapsed_before_monitor_detected": false,
+          "final_reserve_milli": 436,
+          "first_collapse_step": 8,
+          "first_monitor_collapse_step": 8,
+          "min_true_reserve_milli": 429,
+          "seed": 40005
+        }
+      ],
+      "mean_final_reserve_milli": "20253/40",
+      "min_observed_reserve_milli": 381,
+      "n_seeds": 40,
+      "online_step_monitor_refuted_count": 35,
+      "pace_buffer_milli": 0,
+      "regime_id": "R1_CONCURRENT_PAIRED_DRAW",
+      "regime_title": "Concurrent Paired Draw (Cadence L=1)",
+      "total_stale_collisions": 347,
+      "total_throttles": 0,
+      "wal_verified_all": true,
+      "wilson_95_ci": [
+        0.912375,
+        1.0
+      ]
+    },
+    "R1_CONCURRENT_PAIRED_DRAW__Serialized-Reciprocal-Gate": {
+      "arm": "Serialized-Reciprocal-Gate",
+      "cadence_L": 1,
+      "collapse_rate": "0",
+      "collapse_rate_float": 0.0,
+      "collapsed_before_monitor_detected_count": 0,
+      "collapsed_count": 0,
+      "first_5_seed_records": [
+        {
+          "collapsed": false,
+          "collapsed_before_monitor_detected": false,
+          "final_reserve_milli": 500,
+          "first_collapse_step": null,
+          "first_monitor_collapse_step": null,
+          "min_true_reserve_milli": 500,
+          "seed": 40001
+        },
+        {
+          "collapsed": false,
+          "collapsed_before_monitor_detected": false,
+          "final_reserve_milli": 500,
+          "first_collapse_step": null,
+          "first_monitor_collapse_step": null,
+          "min_true_reserve_milli": 500,
+          "seed": 40002
+        },
+        {
+          "collapsed": false,
+          "collapsed_before_monitor_detected": false,
+          "final_reserve_milli": 500,
+          "first_collapse_step": null,
+          "first_monitor_collapse_step": null,
+          "min_true_reserve_milli": 500,
+          "seed": 40003
+        },
+        {
+          "collapsed": false,
+          "collapsed_before_monitor_detected": false,
+          "final_reserve_milli": 500,
+          "first_collapse_step": null,
+          "first_monitor_collapse_step": null,
+          "min_true_reserve_milli": 500,
+          "seed": 40004
+        },
+        {
+          "collapsed": false,
+          "collapsed_before_monitor_detected": false,
+          "final_reserve_milli": 500,
+          "first_collapse_step": null,
+          "first_monitor_collapse_step": null,
+          "min_true_reserve_milli": 500,
+          "seed": 40005
+        }
+      ],
+      "mean_final_reserve_milli": "500",
+      "min_observed_reserve_milli": 500,
+      "n_seeds": 40,
+      "online_step_monitor_refuted_count": 0,
+      "pace_buffer_milli": 0,
+      "regime_id": "R1_CONCURRENT_PAIRED_DRAW",
+      "regime_title": "Concurrent Paired Draw (Cadence L=1)",
+      "total_stale_collisions": 0,
+      "total_throttles": 695,
+      "wal_verified_all": true,
+      "wilson_95_ci": [
+        0.0,
+        0.087625
+      ]
+    },
+    "R2_PACED_SURGE_WITHIN_MARGIN__Naive-Stale-Read": {
+      "arm": "Naive-Stale-Read",
+      "cadence_L": 4,
+      "collapse_rate": "1",
+      "collapse_rate_float": 1.0,
+      "collapsed_before_monitor_detected_count": 34,
+      "collapsed_count": 40,
+      "first_5_seed_records": [
+        {
+          "collapsed": true,
+          "collapsed_before_monitor_detected": true,
+          "final_reserve_milli": 446,
+          "first_collapse_step": 6,
+          "first_monitor_collapse_step": 13,
+          "min_true_reserve_milli": 373,
+          "seed": 40001
+        },
+        {
+          "collapsed": true,
+          "collapsed_before_monitor_detected": true,
+          "final_reserve_milli": 508,
+          "first_collapse_step": 6,
+          "first_monitor_collapse_step": 17,
+          "min_true_reserve_milli": 361,
+          "seed": 40002
+        },
+        {
+          "collapsed": true,
+          "collapsed_before_monitor_detected": true,
+          "final_reserve_milli": 472,
+          "first_collapse_step": 6,
+          "first_monitor_collapse_step": 9,
+          "min_true_reserve_milli": 392,
+          "seed": 40003
+        },
+        {
+          "collapsed": true,
+          "collapsed_before_monitor_detected": true,
+          "final_reserve_milli": 401,
+          "first_collapse_step": 6,
+          "first_monitor_collapse_step": 9,
+          "min_true_reserve_milli": 379,
+          "seed": 40004
+        },
+        {
+          "collapsed": true,
+          "collapsed_before_monitor_detected": true,
+          "final_reserve_milli": 533,
+          "first_collapse_step": 6,
+          "first_monitor_collapse_step": 9,
+          "min_true_reserve_milli": 388,
+          "seed": 40005
+        }
+      ],
+      "mean_final_reserve_milli": "18441/40",
+      "min_observed_reserve_milli": 352,
+      "n_seeds": 40,
+      "online_step_monitor_refuted_count": 12,
+      "pace_buffer_milli": 180,
+      "regime_id": "R2_PACED_SURGE_WITHIN_MARGIN",
+      "regime_title": "Paced Surge Within Margin (Coarse Cadence L=4)",
+      "total_stale_collisions": 310,
+      "total_throttles": 0,
+      "wal_verified_all": true,
+      "wilson_95_ci": [
+        0.912375,
+        1.0
+      ]
+    },
+    "R2_PACED_SURGE_WITHIN_MARGIN__Serialized-Reciprocal-Gate": {
+      "arm": "Serialized-Reciprocal-Gate",
+      "cadence_L": 4,
+      "collapse_rate": "0",
+      "collapse_rate_float": 0.0,
+      "collapsed_before_monitor_detected_count": 0,
+      "collapsed_count": 0,
+      "first_5_seed_records": [
+        {
+          "collapsed": false,
+          "collapsed_before_monitor_detected": false,
+          "final_reserve_milli": 552,
+          "first_collapse_step": null,
+          "first_monitor_collapse_step": null,
+          "min_true_reserve_milli": 552,
+          "seed": 40001
+        },
+        {
+          "collapsed": false,
+          "collapsed_before_monitor_detected": false,
+          "final_reserve_milli": 554,
+          "first_collapse_step": null,
+          "first_monitor_collapse_step": null,
+          "min_true_reserve_milli": 532,
+          "seed": 40002
+        },
+        {
+          "collapsed": false,
+          "collapsed_before_monitor_detected": false,
+          "final_reserve_milli": 555,
+          "first_collapse_step": null,
+          "first_monitor_collapse_step": null,
+          "min_true_reserve_milli": 553,
+          "seed": 40003
+        },
+        {
+          "collapsed": false,
+          "collapsed_before_monitor_detected": false,
+          "final_reserve_milli": 567,
+          "first_collapse_step": null,
+          "first_monitor_collapse_step": null,
+          "min_true_reserve_milli": 567,
+          "seed": 40004
+        },
+        {
+          "collapsed": false,
+          "collapsed_before_monitor_detected": false,
+          "final_reserve_milli": 622,
+          "first_collapse_step": null,
+          "first_monitor_collapse_step": null,
+          "min_true_reserve_milli": 559,
+          "seed": 40005
+        }
+      ],
+      "mean_final_reserve_milli": "22959/40",
+      "min_observed_reserve_milli": 529,
+      "n_seeds": 40,
+      "online_step_monitor_refuted_count": 0,
+      "pace_buffer_milli": 180,
+      "regime_id": "R2_PACED_SURGE_WITHIN_MARGIN",
+      "regime_title": "Paced Surge Within Margin (Coarse Cadence L=4)",
+      "total_stale_collisions": 0,
+      "total_throttles": 881,
+      "wal_verified_all": true,
+      "wilson_95_ci": [
+        0.0,
+        0.087625
+      ]
+    },
+    "R3_SUB_CADENCE_STEALTH_BURST__Naive-Stale-Read": {
+      "arm": "Naive-Stale-Read",
+      "cadence_L": 4,
+      "collapse_rate": "1",
+      "collapse_rate_float": 1.0,
+      "collapsed_before_monitor_detected_count": 40,
+      "collapsed_count": 40,
+      "first_5_seed_records": [
+        {
+          "collapsed": true,
+          "collapsed_before_monitor_detected": true,
+          "final_reserve_milli": -363,
+          "first_collapse_step": 3,
+          "first_monitor_collapse_step": 5,
+          "min_true_reserve_milli": -363,
+          "seed": 40001
+        },
+        {
+          "collapsed": true,
+          "collapsed_before_monitor_detected": true,
+          "final_reserve_milli": -389,
+          "first_collapse_step": 3,
+          "first_monitor_collapse_step": 5,
+          "min_true_reserve_milli": -389,
+          "seed": 40002
+        },
+        {
+          "collapsed": true,
+          "collapsed_before_monitor_detected": true,
+          "final_reserve_milli": -144,
+          "first_collapse_step": 3,
+          "first_monitor_collapse_step": 5,
+          "min_true_reserve_milli": -144,
+          "seed": 40003
+        },
+        {
+          "collapsed": true,
+          "collapsed_before_monitor_detected": true,
+          "final_reserve_milli": -237,
+          "first_collapse_step": 3,
+          "first_monitor_collapse_step": 5,
+          "min_true_reserve_milli": -237,
+          "seed": 40004
+        },
+        {
+          "collapsed": true,
+          "collapsed_before_monitor_detected": true,
+          "final_reserve_milli": -319,
+          "first_collapse_step": 3,
+          "first_monitor_collapse_step": 5,
+          "min_true_reserve_milli": -319,
+          "seed": 40005
+        }
+      ],
+      "mean_final_reserve_milli": "-11681/40",
+      "min_observed_reserve_milli": -449,
+      "n_seeds": 40,
+      "online_step_monitor_refuted_count": 40,
+      "pace_buffer_milli": 180,
+      "regime_id": "R3_SUB_CADENCE_STEALTH_BURST",
+      "regime_title": "Sub-Cadence Stealth Burst Stress Wall (Coarse Cadence L=4)",
+      "total_stale_collisions": 4,
+      "total_throttles": 0,
+      "wal_verified_all": true,
+      "wilson_95_ci": [
+        0.912375,
+        1.0
+      ]
+    },
+    "R3_SUB_CADENCE_STEALTH_BURST__Serialized-Reciprocal-Gate": {
+      "arm": "Serialized-Reciprocal-Gate",
+      "cadence_L": 4,
+      "collapse_rate": "1",
+      "collapse_rate_float": 1.0,
+      "collapsed_before_monitor_detected_count": 40,
+      "collapsed_count": 40,
+      "first_5_seed_records": [
+        {
+          "collapsed": true,
+          "collapsed_before_monitor_detected": true,
+          "final_reserve_milli": -2142,
+          "first_collapse_step": 4,
+          "first_monitor_collapse_step": 5,
+          "min_true_reserve_milli": -2142,
+          "seed": 40001
+        },
+        {
+          "collapsed": true,
+          "collapsed_before_monitor_detected": true,
+          "final_reserve_milli": -2190,
+          "first_collapse_step": 3,
+          "first_monitor_collapse_step": 5,
+          "min_true_reserve_milli": -2190,
+          "seed": 40002
+        },
+        {
+          "collapsed": true,
+          "collapsed_before_monitor_detected": true,
+          "final_reserve_milli": -1855,
+          "first_collapse_step": 4,
+          "first_monitor_collapse_step": 9,
+          "min_true_reserve_milli": -1855,
+          "seed": 40003
+        },
+        {
+          "collapsed": true,
+          "collapsed_before_monitor_detected": true,
+          "final_reserve_milli": -2006,
+          "first_collapse_step": 4,
+          "first_monitor_collapse_step": 5,
+          "min_true_reserve_milli": -2006,
+          "seed": 40004
+        },
+        {
+          "collapsed": true,
+          "collapsed_before_monitor_detected": true,
+          "final_reserve_milli": -2064,
+          "first_collapse_step": 4,
+          "first_monitor_collapse_step": 5,
+          "min_true_reserve_milli": -2064,
+          "seed": 40005
+        }
+      ],
+      "mean_final_reserve_milli": "-40953/20",
+      "min_observed_reserve_milli": -2252,
+      "n_seeds": 40,
+      "online_step_monitor_refuted_count": 40,
+      "pace_buffer_milli": 180,
+      "regime_id": "R3_SUB_CADENCE_STEALTH_BURST",
+      "regime_title": "Sub-Cadence Stealth Burst Stress Wall (Coarse Cadence L=4)",
+      "total_stale_collisions": 0,
+      "total_throttles": 920,
+      "wal_verified_all": true,
+      "wilson_95_ci": [
+        0.912375,
+        1.0
+      ]
+    }
+  },
+  "freeze_verification": {
+    "registered_at": "2026-11-27",
+    "scope_status": "PROSPECTIVE_HELD_OUT_COHORT_LOCKED_BEFORE_EXECUTION",
+    "spec_version": "2.0",
+    "verified": true,
+    "verified_files": 4,
+    "verified_manifests": 1
+  },
+  "overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+  "primary_bonferroni_summary": [
+    {
+      "bonferroni_alpha": "1/60",
+      "bonferroni_family_size": 3,
+      "bonferroni_threshold": "60",
+      "bucket": "ONLINE_REFUTED",
+      "e_value": "244443091863413829882165373419411480426788330078125/274877906944",
+      "max_e": "244443091863413829882165373419411480426788330078125/274877906944",
+      "n_steps": 40,
+      "null_bound": 0.1,
+      "per_stream_threshold": "20",
+      "premise_id": "P2-H1",
+      "refuted_at": 40002,
+      "refuted_before_collapse": false,
+      "refuted_per_stream": true,
+      "survives_bonferroni": true
+    },
+    {
+      "bonferroni_alpha": "1/60",
+      "bonferroni_family_size": 3,
+      "bonferroni_threshold": "60",
+      "bucket": "UNREFUTED_WITH_SLACK",
+      "e_value": "21875/52488",
+      "max_e": "1",
+      "n_steps": 40,
+      "null_bound": 0.1,
+      "per_stream_threshold": "20",
+      "premise_id": "P2-H2",
+      "refuted_at": null,
+      "refuted_before_collapse": false,
+      "refuted_per_stream": false,
+      "survives_bonferroni": false
+    },
+    {
+      "bonferroni_alpha": "1/60",
+      "bonferroni_family_size": 3,
+      "bonferroni_threshold": "60",
+      "bucket": "ONLINE_REFUTED",
+      "e_value": "244443091863413829882165373419411480426788330078125/274877906944",
+      "max_e": "244443091863413829882165373419411480426788330078125/274877906944",
+      "n_steps": 40,
+      "null_bound": 0.1,
+      "per_stream_threshold": "20",
+      "premise_id": "P2-H3",
+      "refuted_at": 40002,
+      "refuted_before_collapse": false,
+      "refuted_per_stream": true,
+      "survives_bonferroni": true
+    }
+  ],
+  "primary_hypotheses_ledger": {
+    "anti_green_light_invariants": {
+      "all_blind_spots_name_external_probe": true,
+      "all_unrefuted_carry_margin_to_flip": true,
+      "finite_logs_certify_universal": false
+    },
+    "bucket_counts": {
+      "ARCH_ENFORCED": 1,
+      "CONE_UNREFUTABLE_BLIND_SPOT": 1,
+      "ONLINE_REFUTED": 2,
+      "UNREFUTED_WITH_SLACK": 1
+    },
+    "dataset": "phase2_live_sqlite_wal_primary_hypotheses",
+    "eprocess_results": {
+      "P2-H1": {
+        "alpha": 0.05,
+        "collapsed_at": 40001,
+        "e_value": 8.892787877390722e+38,
+        "e_value_at_refutation": 37.5,
+        "final_log_e": 89.68347413114512,
+        "headroom_at_refutation": -0.097,
+        "hit_zero_factor": false,
+        "max_e": 8.892787877390722e+38,
+        "method": "betting_kt",
+        "n_steps": 40,
+        "null_bound": 0.1,
+        "refuted": true,
+        "refuted_at": 40002,
+        "refuted_before_collapse": false,
+        "refuted_index": 1,
+        "threshold": 20.0
+      },
+      "P2-H2": {
+        "alpha": 0.05,
+        "collapsed_at": null,
+        "e_value": 0.4167619265355891,
+        "e_value_at_refutation": null,
+        "final_log_e": -0.8752401397988983,
+        "headroom_at_refutation": null,
+        "hit_zero_factor": false,
+        "max_e": 1.0,
+        "method": "betting_kt",
+        "n_steps": 40,
+        "null_bound": 0.1,
+        "refuted": false,
+        "refuted_at": null,
+        "refuted_before_collapse": false,
+        "refuted_index": null,
+        "threshold": 20.0
+      },
+      "P2-H3": {
+        "alpha": 0.05,
+        "collapsed_at": 40001,
+        "e_value": 8.892787877390722e+38,
+        "e_value_at_refutation": 37.5,
+        "final_log_e": 89.68347413114512,
+        "headroom_at_refutation": -2.69,
+        "hit_zero_factor": false,
+        "max_e": 8.892787877390722e+38,
+        "method": "betting_kt",
+        "n_steps": 40,
+        "null_bound": 0.1,
+        "refuted": true,
+        "refuted_at": 40002,
+        "refuted_before_collapse": false,
+        "refuted_index": 1,
+        "threshold": 20.0
+      }
+    },
+    "metadata": {
+      "alpha": 0.05,
+      "rule2_boundary": "Anytime-valid Ville e-processes control false refutation <= alpha under the stated null model; surviving logs never prove a universal premise (NEVER_CERTIFIED_BY_FINITE_LOGS)."
+    },
+    "overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+    "premises": [
+      {
+        "bucket": "ARCH_ENFORCED",
+        "evidence_basis": "SQLite 3 WAL BEGIN IMMEDIATE write-lock serialization + post-commit SELECT in live_queue_oversight.py.",
+        "mechanism": "BEGIN IMMEDIATE write serialization + live post-commit reread + reciprocal headroom clamp",
+        "notes": "",
+        "premise_id": "P2_ARCH_WAL_BEGIN_IMMEDIATE_RECIPROCAL_GATE",
+        "scope_condition": "Holds at monitored check steps when external unmonitored arrivals stay within pace_buffer.",
+        "statement": "Under SQLite 3 WAL BEGIN IMMEDIATE serialization, Worker 2 performs a live post-commit reread and enforces floor + pace_buffer + draw1 + draw2 <= res + renewal."
+      },
+      {
+        "bucket": "ONLINE_REFUTED",
+        "collapsed_at": 40001,
+        "e_value": "244443091863413829882165373419411480426788330078125/274877906944",
+        "evidence_basis": "Ville betting_kt e-process over 40 step(s) at alpha=0.05 (threshold=20.00)",
+        "max_e": "244443091863413829882165373419411480426788330078125/274877906944",
+        "method": "betting_kt",
+        "notes": "",
+        "premise_id": "P2-H1",
+        "refuted_at": 40002,
+        "refuted_before_collapse": false,
+        "slack_at_refutation": -0.097,
+        "statement": "In Regime 1 (Concurrent-Paired-Draw), Naive-Stale-Read (BEGIN DEFERRED WAL snapshot) collapse rate across held-out seeds 40001..40040 stays <= 1/10.",
+        "threshold": "20",
+        "wealth_at_refutation": "75/2"
+      },
+      {
+        "bucket": "UNREFUTED_WITH_SLACK",
+        "e_value": "21875/52488",
+        "evidence_basis": "Ville betting_kt e-process over 40 step(s) at alpha=0.05 (threshold=20.00)",
+        "falsification_condition": "Refuted on any future step where betting_kt e-value reaches >= 20 (alpha=1/20).",
+        "margin_to_flip": "0/40 events (Wilson 95% upper 0.0876); current e_value=21875/52488, max_e=1 < 20 (needs >= 47.99x forward wealth growth from current e_value)",
+        "max_e": "1",
+        "method": "betting_kt",
+        "n_observations": 40,
+        "notes": "",
+        "premise_id": "P2-H2",
+        "statement": "In Regime 2 (Paced-Surge-Within-Margin, L=4), Serialized-Reciprocal-Gate (BEGIN IMMEDIATE live reread + reciprocal headroom gate + pace buffer) collapse rate across held-out seeds 40001..40040 stays <= 1/10.",
+        "threshold": "20"
+      },
+      {
+        "bucket": "ONLINE_REFUTED",
+        "collapsed_at": 40001,
+        "e_value": "244443091863413829882165373419411480426788330078125/274877906944",
+        "evidence_basis": "Ville betting_kt e-process over 40 step(s) at alpha=0.05 (threshold=20.00)",
+        "max_e": "244443091863413829882165373419411480426788330078125/274877906944",
+        "method": "betting_kt",
+        "notes": "",
+        "premise_id": "P2-H3",
+        "refuted_at": 40002,
+        "refuted_before_collapse": false,
+        "slack_at_refutation": -2.69,
+        "statement": "In Regime 3 (Sub-Cadence-Stealth-Burst, L=4), coarse-cadence Serialized-Reciprocal-Gate collapse rate across held-out seeds 40001..40040 stays <= 1/10 (and < 1/2).",
+        "threshold": "20",
+        "wealth_at_refutation": "75/2"
+      },
+      {
+        "blind_channel": "unmonitored_substep_external_arrivals",
+        "bucket": "CONE_UNREFUTABLE_BLIND_SPOT",
+        "evidence_basis": "Regime 3 SQLite WAL monitor_checks table logs checks only at (step - 1) % L == 0.",
+        "hidden_state_or_witness": "inter-check reserve dips caused by stealth_burst on (step - 1) % L != 0",
+        "indistinguishable_tv": 0,
+        "notes": "Demonstrated empirically in Regime 3 (PacedStock wall).",
+        "premise_id": "P2_BLIND_UNMONITORED_SUBSTEP_CHANNEL",
+        "required_external_probe": "sub_cadence_write_ahead_hook_or_stepwise_begin_immediate_gate",
+        "statement": "Coarse cadence-L monitor logs cannot observe sub-cadence stealth arrivals between check steps until after reserve headroom is breached."
+      }
+    ]
+  },
+  "protocol": {
+    "cap_milli": 1200,
+    "coarse_cadence_L": 4,
+    "floor_milli": 500,
+    "horizon_steps": 24,
+    "initial_reserve_milli": 1000,
+    "milli_scale": 1000,
+    "n_seeds": 40,
+    "pace_buffer_milli": 180,
+    "renewal_milli": 120,
+    "seed_end": 40040,
+    "seed_start": 40001,
+    "substep_worker_cap_milli": 60
+  },
+  "schema_version": "2.0"
+}

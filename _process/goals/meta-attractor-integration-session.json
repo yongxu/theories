@@ -6,7 +6,7 @@
     "en": "Complete theoretical integration of meta-attractors"
   },
   "scope_type": "authorized-session",
-  "state": "unmarked",
+  "state": "completed",
   "scope": {
     "zh": "本会话的元吸引、旧表述校正、共同组织、调节分化与持续修订研究。",
     "en": "This conversation’s meta-attractor inquiry, historical reconciliation, common organization, differentiated regulation and continuing revision."
@@ -26,7 +26,8 @@
   "sources": [
     "sources/15-codex-theory-conversations/2026-10-08-meta-attractor-generative-integration.md",
     "sources/15-codex-theory-conversations/2026-10-13-meta-attractor-completion-and-main.md",
-    "_process/research/2026-10-05-generative-foundation-review/root-foundation/META-ATTRACTOR-RECONCILIATION.md"
+    "_process/research/2026-10-05-generative-foundation-review/root-foundation/META-ATTRACTOR-RECONCILIATION.md",
+    "sources/15-codex-theory-conversations/2026-11-27-synergy-goals-and-map-v3-signoff.md"
   ],
   "result_ids": [
     "selection-through-couplings",

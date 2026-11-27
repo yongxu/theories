@@ -6,10 +6,10 @@
     "en": "Constitution and formation of wisdom"
   },
   "scope_type": "authorized-session",
-  "state": "unmarked",
+  "state": "closed",
   "scope": {
-    "zh": "Ren 明确授权的慧根研究会话及接续；不是目录维护任务。",
-    "en": "Ren’s explicitly authorized wisdom-root inquiry and its continuations; not a requirement for catalogue maintenance."
+    "zh": "Ren 明确授权的慧根研究会话及接续；不是目录维护任务。2026年11月27日经 Ren 签批关闭，已被四项真实目标（`AGENTS.md` / `_process/DIRECTION.md`）取代。",
+    "en": "Ren’s explicitly authorized wisdom-root inquiry and its continuations; not a requirement for catalogue maintenance. Closed on 27 November 2026 (Ren's sign-off) as superseded by the Four True Objectives (`AGENTS.md` / `_process/DIRECTION.md`)."
   },
   "objective": {
     "zh": "完成 core 与所讨论全部智慧的必要关系，证明这些关系不可省略，从而确立整个 core 的根基地位；全部完成后提交 main。",
@@ -27,7 +27,8 @@
     "sources/15-codex-theory-conversations/2026-10-08-wisdom-paper-direction.md",
     "_process/research/2026-10-05-generative-foundation-review/root-foundation/CORE-CONSTRAINT-AND-WISDOM.md",
     "sources/15-codex-theory-conversations/2026-10-13-wisdom-necessity-completion-and-main.md",
-    "sources/15-codex-theory-conversations/2026-10-13-wisdom-within-one-theory.md"
+    "sources/15-codex-theory-conversations/2026-10-13-wisdom-within-one-theory.md",
+    "sources/15-codex-theory-conversations/2026-11-27-synergy-goals-and-map-v3-signoff.md"
   ],
   "result_ids": [
     "wisdom-root"

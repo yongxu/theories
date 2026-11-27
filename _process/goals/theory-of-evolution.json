@@ -6,7 +6,7 @@
     "zh": "演化理论"
   },
   "scope_type": "authorized-session",
-  "state": "unmarked",
+  "state": "completed",
   "scope": {
     "en": "The separately authorized evolutionary-theory programme, shown in the shared README; its theoretical focus does not displace other sessions. Its cases of organizing variation are social and organizational systems, explained as differentiation and feedback within one system and its subsystems, without independently constituted entities connected afterward; its laws of selection are stated on the Becoming spine and read any listed generations.",
     "zh": "独立获授权的演化理论研究，展示于共同 README；其理论重点不替代其他会话范围。组织变异的案例取自社会与组织系统，以同一系统与其子系统的分化和反馈解释，不预设独立实体再接合；选择之律陈述于 Becoming 脊柱，适用于任意列出的世代。"
@@ -29,7 +29,8 @@
     "theories/becoming/history/THE-THEORY-OF-EVOLUTION.md#current-theoretical-focus",
     "sources/15-codex-theory-conversations/2026-10-08-readme-research-progress-and-push.md",
     "sources/15-codex-theory-conversations/2026-10-08-social-organizational-evolution.md",
-    "sources/15-codex-theory-conversations/2026-10-09-systems-subsystems-evolution.md"
+    "sources/15-codex-theory-conversations/2026-10-09-systems-subsystems-evolution.md",
+    "sources/15-codex-theory-conversations/2026-11-27-synergy-goals-and-map-v3-signoff.md"
   ],
   "result_ids": [
     "growth-constrained-fragmentation",

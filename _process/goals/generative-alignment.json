@@ -6,7 +6,7 @@
     "en": "Generative alignment"
   },
   "scope_type": "project-direction",
-  "state": "unmarked",
+  "state": "active",
   "scope": {
     "zh": "当前首要方向之一，适用于相关研究；不取消其他独立授权。",
     "en": "A current primary direction for relevant research; other independent authorizations remain valid."
@@ -30,7 +30,8 @@
     "sources/15-codex-theory-conversations/2026-10-24-alignment-of-the-joint-selection.md",
     "sources/15-codex-theory-conversations/2026-10-24-alignment-community-objective.md",
     "sources/15-codex-theory-conversations/2026-11-24-aim-three-honest-alignment-claims.md",
-    "sources/15-codex-theory-conversations/2026-11-25-fix-defects-and-align-docs-to-direction.md"
+    "sources/15-codex-theory-conversations/2026-11-25-fix-defects-and-align-docs-to-direction.md",
+    "sources/15-codex-theory-conversations/2026-11-27-synergy-goals-and-map-v3-signoff.md"
   ],
   "result_ids": [
     "alignment-direction-under-widening",

@@ -6,10 +6,10 @@
     "en": "Continuing normative grounding direction"
   },
   "scope_type": "project-direction",
-  "state": "unmarked",
+  "state": "closed",
   "scope": {
-    "zh": "保留7日首要方向；8日明确公理路线修正对其特定任务优先适用。",
-    "en": "Retain the 7 October priority; the 8 October explicit-axiom correction takes precedence for its specified task."
+    "zh": "保留7日首要方向；8日明确公理路线修正对其特定任务优先适用。2026年11月27日经 Ren 签批关闭，已被四项真实目标（`AGENTS.md` / `_process/DIRECTION.md`）取代。",
+    "en": "Retain the 7 October priority; the 8 October explicit-axiom correction takes precedence for its specified task. Closed on 27 November 2026 (Ren's sign-off) as superseded by the Four True Objectives (`AGENTS.md` / `_process/DIRECTION.md`)."
   },
   "objective": {
     "zh": "推进整体生成与实际实现如何具有伦理意义，并形成实际理由和约束。",
@@ -26,7 +26,8 @@
   "sources": [
     "sources/15-codex-theory-conversations/2026-10-07-normative-grounding-first-priority.md",
     "sources/15-codex-theory-conversations/2026-10-07-shengsheng-ethical-direction.md",
-    "theories/becoming/history/UNIFIED-ETHICAL-GROUNDING.md"
+    "theories/becoming/history/UNIFIED-ETHICAL-GROUNDING.md",
+    "sources/15-codex-theory-conversations/2026-11-27-synergy-goals-and-map-v3-signoff.md"
   ],
   "result_ids": []
 }
