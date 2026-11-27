@@ -386,12 +386,13 @@ class FirstScreenTests(unittest.TestCase):
         self.assertNotIn('\n#', '\n' + screen)
         for required in (
             'Lean 4 proofs as its core',
-            'compositional theory of adaptive systems across scales',
+            'Four faces of Wisdom',
+            'Compositional theory of adaptive systems across scales',
             'AI alignment and escaping the meta-attractor',
             'checkable public map with no guardian',
-            'Wisdom, shared life, and the ethics of 生生',
+            'Shared life, world traditions, and the ethics of 生生',
             'not_entails',
-            'There is no should beyond becoming',
+            'there is no should beyond becoming',
             '08-METHOD.md#known-results',
             'Rule 2',
             'TESTS.md',
