@@ -10,7 +10,7 @@ Reads `_process/FOUNDATION-FREEZE-v1.json` and inspects live repository state:
     non-private declaration coverage (including `«...»` identifiers) against live
     source; byte-exact SHA-256 hashing (`read_bytes()`); `0` nonempty authored axioms;
     flagship modules; and `market_names` debt.
-  - Tier B periphery manifest (`periphery-manifest.json`): exact 18/18 (16 Mathlib /
+  - Tier B periphery manifest (`periphery-manifest.json`): exact 19/19 (17 Mathlib /
     2 non-Mathlib) split, unique `(module, source, receipt)` 1-to-1 bindings,
     mandatory `bridge_module` + non-empty `modules[]` receipt ownership, valid
     JSON-object receipts, and exact `source_paths == source_sha256` freshness (`0` stale).
@@ -1047,9 +1047,9 @@ def check_tier_b_periphery(
     bar3 = _find_bar(spec, "bar_3_three_tier_contracts")
     tier_a_cfg = bar3.get("tier_a") if isinstance(bar3.get("tier_a"), dict) else {}
     tier_b_cfg = bar3.get("tier_b") if isinstance(bar3.get("tier_b"), dict) else {}
-    expected_exact = int(tier_b_cfg.get("expected_entries", tier_b_cfg.get("expected_min_entries", 18)))
+    expected_exact = int(tier_b_cfg.get("expected_entries", tier_b_cfg.get("expected_min_entries", 19)))
     max_stale = int(tier_b_cfg.get("max_stale_entries", 0))
-    expected_mathlib = tier_b_cfg.get("expected_mathlib_entries", 16)
+    expected_mathlib = tier_b_cfg.get("expected_mathlib_entries", 17)
     expected_non_mathlib = tier_b_cfg.get("expected_non_mathlib_entries", 2)
     require_unified_tc = bool(tier_b_cfg.get("require_unified_toolchain", False))
     expected_tc = tier_a_cfg.get("expected_toolchain", "leanprover/lean4:v4.30.0-rc2")

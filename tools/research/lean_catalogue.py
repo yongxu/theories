@@ -266,7 +266,7 @@ def periphery_paths() -> set[str]:
 def group(path: str) -> str:
     if path in receipt_layers():
         return RECEIPT_GROUPS[receipt_layers()[path][0]]
-    if path in periphery_paths():
+    if path in periphery_paths() or "/quantum-operator-layer/QuantumOperatorLayer/" in path:
         return "becoming-periphery"
     if "/universal-ethics/" in path:
         return "ethics"

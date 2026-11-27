@@ -4,7 +4,7 @@
 Reads `periphery-manifest.json` beside this script. Supports:
   --all           Run every active module checker listed in the manifest sequentially.
   --module NAME   Run only the named module(s) (repeatable).
-  --layer LAYER   Run only modules in the named layer (L2-continuous, bridges-domain, bridges-legacy).
+  --layer LAYER   Run only modules in the named layer (L2-continuous, L3-operator, bridges-domain, bridges-legacy).
   --stale-only    Run only modules whose receipt is missing, non-passed, or stale on any source/dep.
   --check-stale   Read-only audit of all manifest receipts against live file SHA-256 digests and
                   unified workspace toolchain; exits 0 iff every active receipt is `passed` with 0 stale.

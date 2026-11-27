@@ -36425,5 +36425,28 @@
   "seeded_from": [
    "Lean"
   ]
+ },
+ {
+  "id": "qol-finite-type1-posdef",
+  "name": {
+   "en": "finite-dimensional Type I matrix algebra, CPTP Kraus normalization, and positive-definite reference state"
+  },
+  "statement": {
+   "en": "QuantumOperatorLayer assumes finite Hilbert/sector dimensions, finite CPTP Kraus families (sum K_k^dagger K_k = 1), and IsPosDef reference density states where Petz inverse square roots or chi^2_1 inverses are taken."
+  },
+  "kind": "hypothesis of a law",
+  "lean": [
+   "QuantumOperatorLayer.luders_nondisturb_iff_commute",
+   "QuantumOperatorLayer.typeI_center_eq_span_centralProj",
+   "QuantumOperatorLayer.bell_local_marginals_blind_and_global_orthogonal",
+   "QuantumOperatorLayer.barnum_knill_petz_bound",
+   "QuantumOperatorLayer.three_layer_operator_synthesis"
+  ],
+  "holds_in": [],
+  "fails_in": [],
+  "home": "theories/becoming/results/records/quantum-operator-layer-three-layer-architecture.md#conditions--条件",
+  "seeded_from": [
+   "Lean"
+  ]
  }
 ]

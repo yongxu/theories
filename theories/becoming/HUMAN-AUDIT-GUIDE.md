@@ -9,7 +9,7 @@
 | Step | Time | What You Verify Directly |
 |---|---:|---|
 | [Step 1](#step-1-10-min--core-0-axiom-receipt--authored-vs-generated-axiom-audit) | ~10 min | Core `0`-axiom receipt (`444` closure / `423` core / `31,744` decls / `22,386` thms / `0` authored axioms) + separate `generated_axiom_dependencies` audit |
-| [Step 2](#step-2-10-min--follow-one-connected-claim-end-to-end-seamlooprecognition_backedge_witness) | ~10 min | One connected claim end-to-end (`SeamLoop.recognition_backedge_witness`): record → Lean proof → tamper suite → periphery isolation (`18/18`, `0` stale) |
+| [Step 2](#step-2-10-min--follow-one-connected-claim-end-to-end-seamlooprecognition_backedge_witness) | ~10 min | One connected claim end-to-end (`SeamLoop.recognition_backedge_witness`): record → Lean proof → tamper suite → periphery isolation (`19/19`, `0` stale) |
 | [Step 3](#step-3-15-min--run-the-guarded-runtime--anti-green-light-trajectory-auditor) | ~15 min | Guarded runtime (`8` checks, `16` examples, `9` stylised proposals), Ville trajectory auditor (`NEVER_CERTIFIED_BY_FINITE_LOGS`), and `74/74` unit tests under `-O` |
 | [Step 4](#step-4-15-min--recover-a-failed-prediction--its-original-scope) | ~15 min | Failed empirical predictions & stress walls kept upfront (`UE31b`, `B4`/`B5` + `b5_controls.py`, and Prospective Real-Learner Study `chosen_m = null` / `online_passed = false`) |
 | [Step 5](#step-5-10-min--inspect-the-two-firewalls--complete-the-reviewer-scorecard) | ~10 min | Normative firewall (`not_entails`), empirical recognition boundary (Rule 2), and independent cold-read scorecard |
@@ -55,7 +55,7 @@ Rather than skimming hundreds of module summaries, trace **one** concrete cross-
 2. **Read the exact Lean proof head & witness:** open [`SeamLoop.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoop.lean#L760-L826) (`sharedFacadePlant` and `recognition_backedge_witness`, lines 760–826). Verify directly:
    - On one shared plant (`initPlant 6`, draining `2`/step, collapsing at `t_dead = 3`), the reserve-reading monitor `stepViolationMonitor 1` (sound for `BoundedLinearReserve 1`) refutes at `t_ref = 1`, switches to `safeStep`, and keeps `1 ≤ sub` for all `t : Nat`.
    - On the exact same plant, every sound `obs`-only monitor (sound for `PlantPremise`) stays undecided (`.u`) through `t = 3`, never switches, and lands at `sub = 0`.
-3. **Run the hypothesis-dropping tamper suite (`6/6` under `-O`, ~37s with Lean `v4.30.0-rc2`) and check periphery isolation (`18/18`, `0` stale):**
+3. **Run the hypothesis-dropping tamper suite (`6/6` under `-O`, ~37s with Lean `v4.30.0-rc2`) and check periphery isolation (`19/19`, `0` stale):**
 
 ```bash
 PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m unittest experiments/hard-unknowns/test_seam_loop_tampers.py -v
@@ -64,7 +64,7 @@ python3 -B experiments/integrated-correction/general-framework/generative-basis/
 
 **Confirm:**
 - All `6` tests in [`test_seam_loop_tampers.py`](../../experiments/hard-unknowns/test_seam_loop_tampers.py) pass — confirming clean `0`-axiom baseline compilation and verifying that mutating `SeamLoop.lean` (including claiming the blind `obs`-only closed-loop plant survives at `t = 3`, or injecting `sorry`) is rejected.
-- `check_periphery.py --check-stale` reports `"total": 18, "stale_count": 0` across all `16` Mathlib `v4.30.0-rc2` modules (`9` `L2-continuous` + `7` `bridges-domain`) and `2` non-Mathlib `v4.30.0-rc2` modules (`bridges-legacy`) in [`periphery-manifest.json`](../../experiments/integrated-correction/general-framework/generative-basis/lean/periphery-manifest.json).
+- `check_periphery.py --check-stale` reports `"total": 19, "stale_count": 0` across all `17` Mathlib `v4.30.0-rc2` modules (`9` `L2-continuous` + `1` `L3-operator` `QuantumOperatorLayer` + `7` `bridges-domain`) and `2` non-Mathlib `v4.30.0-rc2` modules (`bridges-legacy`) in [`periphery-manifest.json`](../../experiments/integrated-correction/general-framework/generative-basis/lean/periphery-manifest.json).
 
 ---
 

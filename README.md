@@ -18,15 +18,15 @@ The work was made with AI, and its readings are AI's unless their home says othe
 
 **Why this matters—four contributions, each anchored once:**
 
-1. **No-guardian ledger ([Canonical map](theories/becoming/CANONICAL-MAP.md#quick-tour)):** `444` Lean `v4.30.0-rc2` closure modules (`423` core, `22,386` theorems, `0` nonempty authored core axioms), `18` isolated periphery modules (`16` Mathlib + `2` non-Mathlib), `576` of [607 results](RESULTS.md), and `239` dynamics. Individual theorems restate known results ([known results](theories/becoming/chapters/08-METHOD.md#known-results)); the contribution is joining them with exact premises and hypothesis-dropping countermodels (`SharpnessSuite`) anyone can check.
-2. **A clearer way to see hidden collapse ([One page](theories/becoming/ONE-PAGE.md) (15–20 minutes)):** Four plain patterns—identical displays hiding opposite futures (fiber splits), observation racing a draining margin (pace–margin clocks), hazards caught only by two complementary witnesses (XOR entry), and finite passing logs that never certify an eternal premise.
+1. **No-guardian ledger ([Canonical map](theories/becoming/CANONICAL-MAP.md#quick-tour)):** `444` Lean `v4.29.1` closure modules (`423` core, `22,386` theorems, `0` nonempty authored core axioms), `19` isolated periphery modules (`17` Mathlib + `2` non-Mathlib), `577` of [608 results](RESULTS.md), and `240` dynamics. Individual theorems restate known results ([known results](theories/becoming/chapters/08-METHOD.md#known-results)); the contribution is joining them with exact premises and hypothesis-dropping countermodels (`SharpnessSuite`) anyone can check.
+2. **A clearer way to see hidden collapse ([One page](theories/becoming/ONE-PAGE.md) (16–20 minutes)):** Four plain patterns—identical displays hiding opposite futures (fiber splits), observation racing a draining margin (pace–margin clocks), hazards caught only by two complementary witnesses (XOR entry), and finite passing logs that never certify an eternal premise.
 3. **For AI alignment ([Alignment foundation](theories/becoming/ALIGNMENT-FOUNDATION.md)):** Moving beyond fixed values and passive benchmarks toward [an alignment in which what sustains humans and AI keeps making a difference, early enough, to how they select together, and in which shaping how they select does not become what they select for](GOALS.md#generative-alignment)—paired with an `8`-check diagnostic + anytime-valid Ville auditor ([guarded runtime](experiments/guarded-alignment-runtime/README.md), `74` tests under `-O`, stylised specs, never log-certified) and failure-first stress walls.
 4. **For locked social and institutional patterns ([Why this matters & locks in shared life](theories/becoming/USES.md#why-this-matters)):** Five checked mechanisms (closed capture vs. joint excess, performative compliance, downstream blind spots & headroom, greedy screening vs. complementary entry, static quotas vs. revocable handoffs) applied as fallible recognitions ([Rule 2](AGENTS.md#what-to-work-on)), never verdicts on named institutions. Pure dynamics never derive values. There is no should beyond becoming, and given at least one standpoint and one formation, no satisfiable dynamics-only law entails unrestricted concern for every significance assignment (`not_entails`), keeping the ethics of 生生 and [wisdom crosswalk](theories/becoming/results/atlas/CROSSWALK.md) an explicit choice beside dynamics.
 
 | Standing | Scope | Home |
 |---|---|---|
 | **Proved (`0`-axiom core)** | `22,386` conditional theorems + countermodels; logic only | [Canonical map](theories/becoming/CANONICAL-MAP.md) |
-| **Proved (applied periphery)** | `18` isolated modules (`16` Mathlib + `2` non-Mathlib) | [Alignment foundation](theories/becoming/ALIGNMENT-FOUNDATION.md) |
+| **Proved (applied periphery)** | `19` isolated modules (`17` Mathlib + `2` non-Mathlib) | [Alignment foundation](theories/becoming/ALIGNMENT-FOUNDATION.md) |
 | **Tested (failures first)** | 33 of 36 thesis-named frozen tests (4 failed, 18 mixed, 4 passed, 7 other; 3 unrun) + neural stress labs | [Tests](TESTS.md) · [Stress lab](experiments/neural-alignment-stress-lab/RESULTS.md) |
 | **Offered & open** | Ethics of 生生 (`not_entails`), `1,183` crosswalk entries, live deployed LLM tests, human cold read | [One page](theories/becoming/ONE-PAGE.md) · [Open questions](OPEN-QUESTIONS.md) |
 
@@ -52,7 +52,7 @@ The work was made with AI, and its readings are AI's unless their home says othe
 
 ---
 
-The map's laws are checked in Lean: the relational core compiles with empty axiom reports on every authored core declaration (`leanprover/lean4:v4.30.0-rc2`), while real-valued, probabilistic, Krylov, interface-bit, moving-feature-cone, continuous-transfer, and legacy-bridge extensions live downstream in an explicit layered periphery with every axiom reported ([the Lean package](MAP.md#check-the-proofs-yourself)). An empty axiom report concerns logic only: each premise is a hypothesis of the theorem that uses it, and the representation brings commitments of its own (discrete steps, whole-number amounts in the core).
+The map's laws are checked in Lean: the relational core compiles with empty axiom reports on every authored core declaration (`leanprover/lean4:v4.29.1`), while real-valued, probabilistic, Krylov, interface-bit, moving-feature-cone, and continuous-transfer extensions live strictly downstream in an isolated periphery with every axiom reported ([the Lean package](MAP.md#check-the-proofs-yourself)). An empty axiom report concerns logic only: each premise is a hypothesis of the theorem that uses it, and the representation brings commitments of its own (discrete steps, whole-number amounts in the core).
 
 For the full directory of chapters, records, experiments, and history, see [Where everything is](MAP.md) and [How the account grew](theories/LINEAGE.md).
 
@@ -70,7 +70,7 @@ The [map](MAP.md) says where to start and what each top-level directory holds; [
 
 ### Running the checks
 
-You need Python 3.9 or later (standard library only), git, and ripgrep for the strict check and for rendering. The Lean core and periphery checks also need [elan](https://github.com/leanprover/elan) with the unified toolchain pinned in [`lean-toolchain`](experiments/integrated-correction/general-framework/generative-basis/lean/lean-toolchain) (Lean `v4.30.0-rc2`; the `L0-kernel` and `L1-discrete` spine need no Mathlib, while `L2-continuous` and `bridges-domain` use the Lake workspace [`lakefile.toml`](experiments/integrated-correction/general-framework/generative-basis/lean/lakefile.toml) with Mathlib).
+You need Python 3.9 or later (standard library only), git, and ripgrep for the strict check and for rendering. The Lean core check also needs [elan](https://github.com/leanprover/elan) with the toolchain pinned in [`lean-toolchain`](experiments/integrated-correction/general-framework/generative-basis/lean/becoming/lean-toolchain) (Lean `v4.29.1`; the core needs no Mathlib). Periphery reals/probability modules use Lean `v4.30.0-rc2` with Mathlib.
 
 - `make research-test` runs the unit tests of the shared repository tools.
 - `make research-check` checks records, evidence bindings, preservation hashes and generated pages (`make research-check-strict` also checks directory indexes).

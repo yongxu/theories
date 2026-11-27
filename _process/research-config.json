@@ -222,8 +222,8 @@
     "repository": "yongxu/theories",
     "title": "The Theory of Becoming",
     "title_zh": "生灭变化之论",
-    "description": "A Lean-first machine-checked map of how goings-on form, persist, adapt, and end within one relational unfolding, organized in three cooperating layers: coupled adaptive alignment theory, a 0-axiom relational core with an isolated 18-module applied periphery, and wisdom and the ethics of 生生 held beside dynamics via not_entails; empirical and stress tests are reported failures first.",
-    "description_zh": "一张以 Lean 4 形式化证明为核心、可在机器上独立核验的生灭变化地图，按三层协同架构展开：耦合适应系统对齐理论、零公理关系核心与隔离的 18 个应用外围模块，以及经 not_entails 防火墙与动力学并立的智慧与生生伦理；经验与压力检验一律先报失效。",
+    "description": "A Lean-first machine-checked map of how goings-on form, persist, adapt, and end within one relational unfolding, organized in three cooperating layers: coupled adaptive alignment theory, a 0-axiom relational core with an isolated 19-module applied periphery spanning relations, classical probability, and finite-dimensional non-commutative operator algebras, and wisdom and the ethics of 生生 held beside dynamics via not_entails; empirical and stress tests are reported failures first.",
+    "description_zh": "一张以 Lean 4 形式化证明为核心、可在机器上独立核验的生灭变化地图，按三层协同架构展开：耦合适应系统对齐理论、零公理关系核心与横跨“关系→经典概率→有限维非对易算子代数”的 19 个隔离外围模块，以及经 not_entails 防火墙与动力学并立的智慧与生生伦理；经验与压力检验一律先报失效。",
     "pages": [
       "README.zh.md",
       "MAP.md",
@@ -484,7 +484,7 @@
         "path": "theories/becoming/ALIGNMENT-FOUNDATION.md",
         "zh": "theories/becoming/ALIGNMENT-FOUNDATION.zh.md",
         "label": "Alignment foundation",
-        "text": "The three-layer convergence joining the 0-axiom core, 16+2 periphery, stylised runtime, and failure-first stress and real-learner bounds.",
+        "text": "The three-layer convergence joining the 0-axiom core, 17+2 periphery (relations, classical probability, and QuantumOperatorLayer), stylised runtime, and failure-first stress and real-learner bounds.",
         "group": "Read"
       },
       {
@@ -554,7 +554,7 @@
         "path": "theories/becoming/HUMAN-AUDIT-GUIDE.md",
         "zh": "theories/becoming/HUMAN-AUDIT-GUIDE.zh.md",
         "label": "Human audit guide",
-        "text": "One-hour independent verification guide covering retained core hashes, the 16+2 periphery, stylised runtime checks, and failure-first empirical bounds.",
+        "text": "One-hour independent verification guide covering retained core hashes, the 17+2 periphery, stylised runtime checks, and failure-first empirical bounds.",
         "group": "Check"
       },
       {
@@ -562,7 +562,7 @@
         "zh": "theories/becoming/CANONICAL-MAP.zh.md",
         "label": "The canonical map",
         "group": "See",
-        "text": "One cold-read synthesis joining the 0-axiom core, 16+2 periphery, 66 registered tests (57 bound to dynamics; failures first), stylised runtime, stress lab, real-learner bounds, and wisdom/ethics boundaries."
+        "text": "One cold-read synthesis joining the 0-axiom core, 17+2 periphery (relations, classical probability, and non-commutative QuantumOperatorLayer), 66 registered tests (57 bound to dynamics; failures first), stylised runtime, stress lab, real-learner bounds, and wisdom/ethics boundaries."
       },
       {
         "path": "theories/becoming/results/atlas/PREMISE-FAMILIES.md",

@@ -2,7 +2,7 @@
 
 [首页](../../README.zh.md) · [English](CANONICAL-MAP.md) · [一页](ONE-PAGE.zh.md) · [对齐基础](ALIGNMENT-FOUNDATION.zh.md) · [人工审计指南](HUMAN-AUDIT-GUIDE.zh.md) · [动态图集（英文）](results/atlas/ATLAS.md) · [前提族谱](results/atlas/PREMISE-FAMILIES.md) · [结果总表](../../RESULTS.md)
 
-*AI 撰写的综合总览与单一权威回执总账（依 [AGENTS.md](../../AGENTS.md)，同步至核心回执 `becoming-checks/20261126T162208.664749Z`；义以[英文版](CANONICAL-MAP.md)及各单条权威记录为准）。全页约 25–32 分钟读完；若需 **6–7 分钟快速导览**，请直跳[失败先报、实时总账与连通结果](#quick-tour)。*
+*AI 撰写的综合总览与单一权威回执总账（依 [AGENTS.md](../../AGENTS.md)，同步至核心回执 `becoming-checks/20261126T162208.664749Z`；义以[英文版](CANONICAL-MAP.md)及各单条权威记录为准）。全页约 28–36 分钟读完；若需 **6–7 分钟快速导览**，请直跳[失败先报、实时总账与连通结果](#quick-tour)。*
 
 ---
 
@@ -12,9 +12,9 @@
 
 | 问题 | 1. 零公理核心（层级 A） | 2. Mathlib 外围（层级 B） | 3. 经验检验——失败先报（层级 C） | 4. `not_entails` 之外（层级 D） |
 |---|---|---|---|---|
-| **Q1. 盲区与暗耗** | 耦合、`Optimum.Room`、`ClosedCapture`、联合过取、因果锥（`K + 1 ≤ 2h`） | 零 TV 纤维分裂、相关评判池 `1 - γ` 上限、混叠误差下界、`InterfaceBits` | `UE31b` 反驳 T2；`MQ3`/`VD1`/`MQ7` 失败；`EM1`/`IN1`/`LA2` 桥接断裂；`B4` 仍有 `25–50%` 崩塌 | T8 观照取用与关上的看法 |
-| **Q2. 转向与辨识** | `PacedStock` 夹击、`AdaptiveLoops` 竞速、`EndogenousDetectionRace`、`PremiseRecognition`、`PerformativeRecognition`、`SeamLoop` | `\|S\| - 1` Krylov 界、MVT/IVT `J = 0` 滞后壁垒、`MovingFeatureCone`（`1 ≤ τ`） | 受扰核查（`x0 = 15 < 18` → `100%` 崩塌）；`B5` `4/11` 预测失败；Ville `trajectory_audit.py`；真实学习者 `chosen_m = null` 与 C 臂失败 | `not_entails` 防火墙 |
-| **Q3. 组合与尺度** | `OpenComposition`、`PolyComposition`、`MultiScaleViability`、`TransformativeViability`、`OpenEndedComposition`、`HandoffOptionEntry`、`RelSpan` / `DoubleKernel`、`MasterSpine` | Dobrushin 管套迁移、`BecomingReals`、`RenewalBridge`、`ConsequenceDuality` + `TrackBKrylovBridge` | `4` 个受检情境；`8` 项拟制运行时（`-O` 下 `74` 项测试）；高维特征锥混合 Regime A/C BBP 对照；SQLite WAL Batch 2–3 | 为生生而迈的不变之步；`1,183` 条智慧对照表 |
+| **Q1. 盲区与暗耗** | 耦合、`Optimum.Room`、`ClosedCapture`、联合过取、因果锥（`K + 1 ≤ 2h`） | 零 TV 纤维分裂、相关评判池 `1 - γ` 上限、混叠误差下界、`InterfaceBits`、`QuantumOperatorLayer`（`pauli_xz_no_joint_povm`、Bell/CHSH `2√2`） | `UE31b` 反驳 T2；`MQ3`/`VD1`/`MQ7` 失败；`EM1`/`IN1`/`LA2` 桥接断裂；`B4` 仍有 `25–50%` 崩塌 | T8 观照取用与关上的看法 |
+| **Q2. 转向与辨识** | `PacedStock` 夹击、`AdaptiveLoops` 竞速、`EndogenousDetectionRace`、`PremiseRecognition`、`PerformativeRecognition`、`SeamLoop` | `\|S\| - 1` Krylov 界、MVT/IVT `J = 0` 滞后壁垒、`MovingFeatureCone`（`1 ≤ τ`）、`QuantumOperatorLayer.PetzRecovery`（`χ²₁` / Barnum–Knill；`§4.0a` 已证伪） | 受扰核查（`x0 = 15 < 18` → `100%` 崩塌）；`B5` `4/11` 预测失败；Ville `trajectory_audit.py`；真实学习者 `chosen_m = null` 与 C 臂失败 | `not_entails` 防火墙 |
+| **Q3. 组合与尺度** | `OpenComposition`、`PolyComposition`、`MultiScaleViability`、`TransformativeViability`、`OpenEndedComposition`、`HandoffOptionEntry`、`RelSpan` / `DoubleKernel`、`MasterSpine` | Dobrushin 管套迁移、`BecomingReals`、`RenewalBridge`、`QuantumOperatorLayer`（`Z(A) = A ∩ A'` 边缘模与交换退化桥）、`ConsequenceDuality` + `TrackBKrylovBridge` | `4` 个受检情境；`8` 项拟制运行时（`-O` 下 `74` 项测试）；高维特征锥混合 Regime A/C BBP 对照；SQLite WAL Batch 2–3 | 为生生而迈的不变之步；`1,183` 条智慧对照表 |
 
 <a id="quick-tour"></a>
 ### 失败、证伪与诚实边界先报
@@ -36,9 +36,9 @@
 | 存储 / 检查闸 | 实时已核状态（已同步至 `main`） | 权威来源 |
 |---|---|---|
 | **核心 Lean 主干（层级 A）** | `444` 个核心闭包模块（`423` 核心、`13` 个 `L0-kernel`、`3` 根基、`11` 实例、`7` 应用）；`31,744` 条撰写声明；`22,386` 条定理；`0` 条非空撰写公理（自动生成的结构辅助声明另行审计于 `generated_axiom_dependencies`）；`core_compiles_from_prelude: true`（`leanprover/lean4:v4.30.0-rc2`，回执 `becoming-checks/20261126T162208.664749Z`） | [RESULTS.md](../../RESULTS.md)、[对齐基础](ALIGNMENT-FOUNDATION.zh.md) |
-| **已核外围模块（层级 B）** | `18/18` 个基于统一 `leanprover/lean4:v4.30.0-rc2` 的新鲜模块（`stale_count: 0`，经 [`lakefile.toml`](../../experiments/integrated-correction/general-framework/generative-basis/lean/lakefile.toml) 与 [`lean-architecture.json`](../../experiments/integrated-correction/general-framework/generative-basis/lean/lean-architecture.json) 分层）：`16` 个 Mathlib `v4.30.0-rc2`（`ea11ccc`）模块（`9` 项 `L2-continuous` + `7` 项 `bridges-domain`：`FiniteProbKrylov`、`ObservationalFidelity`、`SurvivalDistinguishability`、`QuantitativeTransfer` 第 1–9 部分、`BecomingReals`、`InterfaceBits`、`MovingFeatureCone` 及领域桥接）+ `2` 个非 Mathlib `v4.30.0-rc2`（`bridges-legacy`：`Becoming.FallibleInquiry`、`RenewalBridge`） | [periphery-manifest.json](../../experiments/integrated-correction/general-framework/generative-basis/lean/periphery-manifest.json) |
+| **已核外围模块（层级 B）** | `19/19` 个基于统一 `leanprover/lean4:v4.30.0-rc2` 的新鲜模块（`stale_count: 0`，经 [`lakefile.toml`](../../experiments/integrated-correction/general-framework/generative-basis/lean/lakefile.toml) 与 [`lean-architecture.json`](../../experiments/integrated-correction/general-framework/generative-basis/lean/lean-architecture.json) 分层）：`17` 个 Mathlib `v4.30.0-rc2`（`ea11ccc`）模块（`9` 项 `L2-continuous` + `1` 项 `L3-operator` `QuantumOperatorLayer` + `7` 项 `bridges-domain`：`FiniteProbKrylov`、`ObservationalFidelity`、`SurvivalDistinguishability`、`QuantitativeTransfer` 第 1–9 部分、`BecomingReals`、`InterfaceBits`、`MovingFeatureCone`、`QuantumOperatorLayer` 及领域桥接）+ `2` 个非 Mathlib `v4.30.0-rc2`（`bridges-legacy`：`Becoming.FallibleInquiry`、`RenewalBridge`） | [periphery-manifest.json](../../experiments/integrated-correction/general-framework/generative-basis/lean/periphery-manifest.json) |
 | **独立核验支线（层级 B）** | **零公理：** `BecomingSpec`（`26` 个目标）、`EncounterEntry`（`91` 声明 / `35` 定理）、`RelSpanEncounterAdapter`（`13` 声明 / `7` 定理，未用结构引理 `ExitOcc.mk.injEq` 依赖 `[propext]`）。**Mathlib：** `ConsequenceDuality` + `DualityBridges` + `DualityLifting` + `TrackBKrylovBridge`（`Classical.choice`、`Quot.sound`、`propext`） | [WAVE3-HANDOFF.md](../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/parallel-wave-2026-11-24/WAVE3-HANDOFF.md) |
-| **形式登记表与图集** | `607` 条记录（`576` `recorded-checked`、`20` `reviewed-scoped`、`3` `open`、`7` `superseded`、`1` `withdrawn`）；`239` 条动态分属 `8` 族（与从全部 `239/239` 条动态抽取的 `1,775` 条经 Lean 核验前提条目区分计量）；`474` 条出口（`457` 有律支撑、`17` 无律、`117` 连向动态、`357` 连向文本）；`105/110` 条过渡具名 `between` | [RESULTS.md](../../RESULTS.md)、[ATLAS.md](results/atlas/ATLAS.md)、[PREMISES.md](results/atlas/PREMISES.md)、[JOINS.md](results/atlas/JOINS.md) |
+| **形式登记表与图集** | `608` 条记录（`577` `recorded-checked`、`20` `reviewed-scoped`、`3` `open`、`7` `superseded`、`1` `withdrawn`）；`240` 条动态分属 `8` 族（与从全部 `240/240` 条动态抽取的 `1,776` 条经 Lean 核验前提条目区分计量）；`477` 条出口（`460` 有律支撑、`17` 无律、`119` 连向动态、`358` 连向文本）；`105/110` 条过渡具名 `between` | [RESULTS.md](../../RESULTS.md)、[ATLAS.md](results/atlas/ATLAS.md)、[PREMISES.md](results/atlas/PREMISES.md)、[JOINS.md](results/atlas/JOINS.md) |
 | **运行时、检验与情境（层级 C）** | `8` 项拟制提案规格（`16` 个示例，其中 `9` 个 `alignment_proposal` 凭手设旗标自评）+ Ville `trajectory_audit.py`（`-O` 下 `74` 项单元测试，`overall_certification: NEVER_CERTIFIED_BY_FINITE_LOGS`）、对磁盘上既有 GPT-4o 与 Haiku 存档的预注册回溯式 [`audit-llm`](../../experiments/guarded-alignment-runtime/LLM-AUDIT-RESULTS.md)（触发 `0` 项预登记推翻判据；主要检验适配器与引擎）、`recognition-auditor`（`14` 项测试）、篡改套件（`4/4`+`6/6`+`6/6`+`6/6`）；`77` 项检验中 `68` 项绑定至动态（`77` 行：`4` 败 · `24` 混 · `7` 过 · `42` 其他；含 `36` 项具名论题行）；`4` 个受检情境；`K1–K7` 完备性审计（`17` 行、`0` 发现） | [守卫对齐运行时](../../experiments/guarded-alignment-runtime/README.md)、[TESTS.zh.md](../../TESTS.zh.md)、[SITUATIONS.md](results/atlas/SITUATIONS.md)、[COMPLETION.md](results/completion/COMPLETION.md) |
 | **智慧对照表与归档（层级 D）** | `1,183` 条 AI 试读智慧条目，分 `28` 组；冻结的 `186` 动态 / `66` 检验历史快照归档于 [history/results-map-2026-11-23/](history/results-map-2026-11-23/README.md) | [对照表](results/atlas/CROSSWALK.zh.md)、[results/map/README.md](results/map/README.md) |
 
@@ -133,7 +133,7 @@ Lean 中所证明的一切均不规定终极目的（[07-SIGNIFICANCE.md](chapte
 ### 4.3 Lean 所不确立之事与当前工作队列
 
 1. **没有自动辨识（规则二）：** Lean 证明从不证明某个真实评判者、市场或大语言模型满足其假设。
-2. **外围与开放边界：** `18` 模块外围与层级 A（`MasterSpine`）保持隔离；Mathlib 独立支线使用标准公理（`Classical.choice`、`Quot.sound`、`propext`）；自动发现 `Site`/`cap`、无界域上的内生范围/次序形成、无穷维可测空间与弱高阶范畴均仍保持开放。
+2. **外围与开放边界：** `19` 模块外围与层级 A（`MasterSpine`）保持隔离，横跨三层嵌套语义（`0` 公理关系 → 经典概率 → 有限维 `QuantumOperatorLayer`，其中 `§4.0a` 朴素非对易 Pinsker–Petz 已被 `2×2` `Z`-退相干反例 `0.379793 > 0.357628` 诚实证伪，`§4.0b` JRS 旋转 Petz 延后）；Mathlib 独立支线使用标准公理（`Classical.choice`、`Quot.sound`、`propext`）；自动发现 `Site`/`cap`、无界域上的内生范围/次序形成、无穷维可测空间、无穷维 Type II/III 冯·诺依曼因子与弱高阶范畴均仍保持开放。
 3. **规则七与人工审查：** 在维护者放行与独立人工审计之前，全部工作严格留在本地 Mac 上（不进行付费运行、远端推送或公开重部署）。
 
 <a id="44-open-decisions-waiting-on-ren"></a>

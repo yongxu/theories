@@ -256,6 +256,20 @@
       "receipt": "moving-feature-cone/moving-feature-cone-verification.json",
       "checker": "moving-feature-cone/check_moving_feature_cone.py",
       "record": "moving-feature-cone-and-delay-headroom"
+    },
+    {
+      "module": "QuantumOperatorLayer",
+      "region": "knowing",
+      "layer": "L3-operator",
+      "package": "BecomingQuantum",
+      "role": "non-commutative-operator-layer",
+      "axiom_policy": "standard-mathlib",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": true,
+      "source": "quantum-operator-layer/QuantumOperatorLayer.lean",
+      "receipt": "quantum-operator-layer/quantum-operator-layer-verification.json",
+      "checker": "quantum-operator-layer/check_quantum_operator_layer.py",
+      "record": "quantum-operator-layer-three-layer-architecture"
     }
   ]
 }

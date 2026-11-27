@@ -15,27 +15,27 @@
   },
   "theories/becoming/ALIGNMENT-FOUNDATION.zh.md": {
    "revised": "2026-11-27",
-   "english": "9645dd69e312518c63d0a11e5a5c5cb48b3080fa59f8538041ae6139aec2bbda",
-   "chinese": "75f24ef13ee0180046061558aa77016da47b0826a2f9db1eb6dfbd3529c833d2",
-   "english_commit": "64fb0f057"
+   "english": "55a00c165a7ef1922c150adb63522ebaf431898b9dfb783b7a147db6774d7852",
+   "chinese": "cd752e383f4a24cd85083ea5eb94d849d2d931733217c3c9e56d850859479e88",
+   "english_commit": "58006d233"
   },
   "theories/becoming/CANONICAL-MAP.zh.md": {
    "revised": "2026-11-27",
-   "english": "834d13b3ed400277e896a39b4f4cb2f0e6b2d948d3b5a404402fa0f643cdf965",
-   "chinese": "f2d2ec60c1868169c36d70916444a93ad665ab8758ba215cd6c5b0cca156a440",
-   "english_commit": "64fb0f057"
+   "english": "eaa21c433389bff298e6d9ba54bbd596bae2ca23ea1876c75271b63557402b52",
+   "chinese": "0a4297480909e074a0c0532dba67c7105589eb471611ca33e35506ca29987360",
+   "english_commit": "58006d233"
   },
   "theories/becoming/HUMAN-AUDIT-GUIDE.zh.md": {
    "revised": "2026-11-27",
-   "english": "bbdfed3e011f46334f4556b926ab0e5f900e0ca029ba3682a830f89a59313c03",
-   "chinese": "5176fadb05f299ccf51ff226b9476c25a2d858d11b08bef55bab67802b7df015",
-   "english_commit": "64fb0f057"
+   "english": "a0f9d9c9e13fc82873fbe0978e5e5136dfe04f391939d0759e3e0571b6bb43bd",
+   "chinese": "1f74b97a69ee754c3722ff47ed6ed5b8950647ef48d47182a3dffea422437399",
+   "english_commit": "58006d233"
   },
   "theories/becoming/ONE-PAGE.zh.md": {
-   "revised": "2026-11-26",
-   "english": "70102a0dbb536c94a6f021df9d9d5a5bdb60ebcc6300375c10c159e1e99b8e45",
-   "chinese": "d6f6486062420099aa60727e51913f3c3a61ca34baf167105dbe3e982e98ede4",
-   "english_commit": "4af691c5c"
+   "revised": "2026-11-27",
+   "english": "f38164fa1ce1057cbc7b63b5d13fb6edcf3be0271a4568c25e63e7f84ba97ec9",
+   "chinese": "7a3b2efd8be431eb479c73039f8d3bb1dce52b0030cf75a37cc435afd92cb26f",
+   "english_commit": "9a6b50c21"
   },
   "theories/becoming/OPENING.zh.md": {
    "revised": "2026-11-13",

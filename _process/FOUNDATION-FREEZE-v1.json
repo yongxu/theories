@@ -153,13 +153,14 @@
         "producer_script": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/check_becoming.py"
       },
       "tier_b": {
-        "expected_entries": 18,
+        "expected_entries": 19,
         "max_stale_entries": 0,
-        "expected_mathlib_entries": 16,
+        "expected_mathlib_entries": 17,
         "expected_non_mathlib_entries": 2,
         "require_unified_toolchain": true,
         "expected_layers": {
           "L2-continuous": 9,
+          "L3-operator": 1,
           "bridges-domain": 7,
           "bridges-legacy": 2
         }

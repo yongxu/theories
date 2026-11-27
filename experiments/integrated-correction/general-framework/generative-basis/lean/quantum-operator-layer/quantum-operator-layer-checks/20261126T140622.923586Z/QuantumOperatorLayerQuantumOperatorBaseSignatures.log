@@ -1,0 +1,339 @@
+@QuantumOperatorLayer.IsHermitian.eq : ∀ {n : Type u_1} {A : Matrix n n ℂ},
+  QuantumOperatorLayer.IsHermitian A → A.conjTranspose = A
+@QuantumOperatorLayer.IsHermitian.apply_conj : ∀ {n : Type u_1} {A : Matrix n n ℂ},
+  QuantumOperatorLayer.IsHermitian A → ∀ (i j : n), A j i = star (A i j)
+@QuantumOperatorLayer.isHermitian_zero : ∀ {n : Type u_1}, QuantumOperatorLayer.IsHermitian 0
+@QuantumOperatorLayer.isHermitian_one : ∀ {n : Type u_1} [inst : DecidableEq n], QuantumOperatorLayer.IsHermitian 1
+@QuantumOperatorLayer.IsHermitian.add : ∀ {n : Type u_1} {A B : Matrix n n ℂ},
+  QuantumOperatorLayer.IsHermitian A → QuantumOperatorLayer.IsHermitian B → QuantumOperatorLayer.IsHermitian (A + B)
+@QuantumOperatorLayer.IsHermitian.sub : ∀ {n : Type u_1} {A B : Matrix n n ℂ},
+  QuantumOperatorLayer.IsHermitian A → QuantumOperatorLayer.IsHermitian B → QuantumOperatorLayer.IsHermitian (A - B)
+@QuantumOperatorLayer.IsHermitian.neg : ∀ {n : Type u_1} {A : Matrix n n ℂ},
+  QuantumOperatorLayer.IsHermitian A → QuantumOperatorLayer.IsHermitian (-A)
+@QuantumOperatorLayer.IsHermitian.smul_real : ∀ {n : Type u_1} (r : ℝ) {A : Matrix n n ℂ},
+  QuantumOperatorLayer.IsHermitian A → QuantumOperatorLayer.IsHermitian (↑r • A)
+@QuantumOperatorLayer.IsHermitian.sum : ∀ {n : Type u_1} {ι : Type u_2} (s : Finset ι) (f : ι → Matrix n n ℂ),
+  (∀ i ∈ s, QuantumOperatorLayer.IsHermitian (f i)) → QuantumOperatorLayer.IsHermitian (∑ i ∈ s, f i)
+@QuantumOperatorLayer.IsHermitian.conj : ∀ {m : Type u_1} {n : Type u_2} [inst : Fintype m] (A : Matrix m n ℂ)
+  {M : Matrix m m ℂ}, QuantumOperatorLayer.IsHermitian M → QuantumOperatorLayer.IsHermitian (A.conjTranspose * M * A)
+@QuantumOperatorLayer.IsHermitian.conj_right : ∀ {m : Type u_1} {n : Type u_2} [inst : Fintype m] (B : Matrix n m ℂ)
+  {M : Matrix m m ℂ}, QuantumOperatorLayer.IsHermitian M → QuantumOperatorLayer.IsHermitian (B * M * B.conjTranspose)
+@QuantumOperatorLayer.isHermitian_conjTranspose_mul_self : ∀ {m : Type u_1} {n : Type u_2} [inst : Fintype m]
+  (L : Matrix m n ℂ), QuantumOperatorLayer.IsHermitian (L.conjTranspose * L)
+@QuantumOperatorLayer.isHermitian_mul_conjTranspose_self : ∀ {m : Type u_1} {n : Type u_2} [inst : Fintype n]
+  (L : Matrix m n ℂ), QuantumOperatorLayer.IsHermitian (L * L.conjTranspose)
+@QuantumOperatorLayer.isHermitian_diagonal_real : ∀ {n : Type u_1} [inst : DecidableEq n] (d : n → ℝ),
+  QuantumOperatorLayer.IsHermitian (Matrix.diagonal fun i => ↑(d i))
+@QuantumOperatorLayer.isHermitian_kronecker : ∀ {m : Type u_1} {n : Type u_2} {A : Matrix m m ℂ} {B : Matrix n n ℂ},
+  QuantumOperatorLayer.IsHermitian A →
+    QuantumOperatorLayer.IsHermitian B →
+      QuantumOperatorLayer.IsHermitian (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) A B)
+@QuantumOperatorLayer.IsHermitian.fromBlocks : ∀ {l : Type u_1} {m : Type u_2} {A : Matrix l l ℂ} {B : Matrix l m ℂ}
+  {C : Matrix m l ℂ} {D : Matrix m m ℂ},
+  QuantumOperatorLayer.IsHermitian A →
+    QuantumOperatorLayer.IsHermitian D →
+      C = B.conjTranspose → QuantumOperatorLayer.IsHermitian (Matrix.fromBlocks A B C D)
+@QuantumOperatorLayer.IsHermitian.fromBlocks_self : ∀ {l : Type u_1} {m : Type u_2} {A : Matrix l l ℂ}
+  {B : Matrix l m ℂ} {D : Matrix m m ℂ},
+  QuantumOperatorLayer.IsHermitian A →
+    QuantumOperatorLayer.IsHermitian D → QuantumOperatorLayer.IsHermitian (Matrix.fromBlocks A B B.conjTranspose D)
+@QuantumOperatorLayer.quadForm_conj : ∀ {m : Type u_1} {n : Type u_2} [inst : Fintype m] [inst_1 : Fintype n]
+  (A : Matrix m n ℂ) (M : Matrix m m ℂ) (v : n → ℂ),
+  star v ⬝ᵥ (A.conjTranspose * M * A).mulVec v = star (A.mulVec v) ⬝ᵥ M.mulVec (A.mulVec v)
+@QuantumOperatorLayer.IsHermitian.quadForm_im_zero : ∀ {n : Type u_1} [inst : Fintype n] {A : Matrix n n ℂ},
+  QuantumOperatorLayer.IsHermitian A → ∀ (v : n → ℂ), (star v ⬝ᵥ A.mulVec v).im = 0
+@QuantumOperatorLayer.IsHermitian.diag_im_zero : ∀ {n : Type u_1} {A : Matrix n n ℂ},
+  QuantumOperatorLayer.IsHermitian A → ∀ (i : n), (A i i).im = 0
+@QuantumOperatorLayer.IsHermitian.trace_im_zero : ∀ {n : Type u_1} [inst : Fintype n] {A : Matrix n n ℂ},
+  QuantumOperatorLayer.IsHermitian A → A.trace.im = 0
+@QuantumOperatorLayer.IsHermitian.trace_re_eq : ∀ {n : Type u_1} [inst : Fintype n] {A : Matrix n n ℂ},
+  QuantumOperatorLayer.IsHermitian A → ↑A.trace.re = A.trace
+@QuantumOperatorLayer.IsHermitian.eq_zero_of_quadForm_eq_zero : ∀ {n : Type u_1} [inst : Fintype n] [DecidableEq n]
+  {A : Matrix n n ℂ}, QuantumOperatorLayer.IsHermitian A → (∀ (v : n → ℂ), (star v ⬝ᵥ A.mulVec v).re = 0) → A = 0
+@QuantumOperatorLayer.IsHermitian.ext_quadForm : ∀ {n : Type u_1} [inst : Fintype n] [DecidableEq n]
+  {A B : Matrix n n ℂ},
+  QuantumOperatorLayer.IsHermitian A →
+    QuantumOperatorLayer.IsHermitian B → (∀ (v : n → ℂ), (star v ⬝ᵥ A.mulVec v).re = (star v ⬝ᵥ B.mulVec v).re) → A = B
+@QuantumOperatorLayer.isUnitary_one : ∀ {n : Type u_1} [inst : Fintype n] [inst_1 : DecidableEq n],
+  QuantumOperatorLayer.IsUnitary 1
+@QuantumOperatorLayer.IsUnitary.conjTranspose : ∀ {n : Type u_1} [inst : Fintype n] [inst_1 : DecidableEq n]
+  {U : Matrix n n ℂ}, QuantumOperatorLayer.IsUnitary U → QuantumOperatorLayer.IsUnitary U.conjTranspose
+@QuantumOperatorLayer.IsUnitary.mulVec_ne_zero : ∀ {n : Type u_1} [inst : Fintype n] [inst_1 : DecidableEq n]
+  {U : Matrix n n ℂ}, QuantumOperatorLayer.IsUnitary U → ∀ {v : n → ℂ}, v ≠ 0 → U.mulVec v ≠ 0
+@QuantumOperatorLayer.isHermitian_of_starProjection : ∀ {n : Type u_1} [inst : Fintype n] [DecidableEq n]
+  {P : Matrix n n ℂ}, IsStarProjection P → QuantumOperatorLayer.IsHermitian P
+@QuantumOperatorLayer.IsPosDef.psd : ∀ {n : Type u_1} [inst : Fintype n] {M : Matrix n n ℂ},
+  QuantumOperatorLayer.IsPosDef M → QuantumOperatorLayer.IsPosSemidef M
+@QuantumOperatorLayer.isPosSemidef_zero : ∀ {n : Type u_1} [inst : Fintype n], QuantumOperatorLayer.IsPosSemidef 0
+@QuantumOperatorLayer.isPosSemidef_one : ∀ {n : Type u_1} [inst : Fintype n] [inst_1 : DecidableEq n],
+  QuantumOperatorLayer.IsPosSemidef 1
+@QuantumOperatorLayer.isPosDef_one : ∀ {n : Type u_1} [inst : Fintype n] [inst_1 : DecidableEq n],
+  QuantumOperatorLayer.IsPosDef 1
+@QuantumOperatorLayer.IsPosSemidef.add : ∀ {n : Type u_1} [inst : Fintype n] {A B : Matrix n n ℂ},
+  QuantumOperatorLayer.IsPosSemidef A → QuantumOperatorLayer.IsPosSemidef B → QuantumOperatorLayer.IsPosSemidef (A + B)
+@QuantumOperatorLayer.IsPosSemidef.smul_nonneg : ∀ {n : Type u_1} [inst : Fintype n] {r : ℝ},
+  0 ≤ r → ∀ {A : Matrix n n ℂ}, QuantumOperatorLayer.IsPosSemidef A → QuantumOperatorLayer.IsPosSemidef (↑r • A)
+@QuantumOperatorLayer.IsPosSemidef.sum : ∀ {n : Type u_1} {ι : Type u_2} [inst : Fintype n] (s : Finset ι)
+  (f : ι → Matrix n n ℂ),
+  (∀ i ∈ s, QuantumOperatorLayer.IsPosSemidef (f i)) → QuantumOperatorLayer.IsPosSemidef (∑ i ∈ s, f i)
+@QuantumOperatorLayer.IsPosSemidef.gram : ∀ {m : Type u_1} {n : Type u_2} [inst : Fintype m] [inst_1 : Fintype n]
+  (L : Matrix m n ℂ), QuantumOperatorLayer.IsPosSemidef (L.conjTranspose * L)
+@QuantumOperatorLayer.IsPosSemidef.gram_left : ∀ {m : Type u_1} {n : Type u_2} [inst : Fintype m] [inst_1 : Fintype n]
+  (L : Matrix m n ℂ), QuantumOperatorLayer.IsPosSemidef (L * L.conjTranspose)
+@QuantumOperatorLayer.isPosSemidef_of_starProjection : ∀ {n : Type u_1} [inst : Fintype n] [DecidableEq n]
+  {P : Matrix n n ℂ}, IsStarProjection P → QuantumOperatorLayer.IsPosSemidef P
+@QuantumOperatorLayer.IsPosSemidef.conj : ∀ {m : Type u_1} {n : Type u_2} [inst : Fintype m] [inst_1 : Fintype n]
+  (A : Matrix m n ℂ) {M : Matrix m m ℂ},
+  QuantumOperatorLayer.IsPosSemidef M → QuantumOperatorLayer.IsPosSemidef (A.conjTranspose * M * A)
+@QuantumOperatorLayer.IsPosSemidef.conj_right : ∀ {m : Type u_1} {n : Type u_2} [inst : Fintype m] [inst_1 : Fintype n]
+  (B : Matrix n m ℂ) {M : Matrix m m ℂ},
+  QuantumOperatorLayer.IsPosSemidef M → QuantumOperatorLayer.IsPosSemidef (B * M * B.conjTranspose)
+@QuantumOperatorLayer.IsPosSemidef.diagonal : ∀ {n : Type u_1} [inst : Fintype n] [inst_1 : DecidableEq n] {d : n → ℝ},
+  (∀ (i : n), 0 ≤ d i) → QuantumOperatorLayer.IsPosSemidef (Matrix.diagonal fun i => ↑(d i))
+@QuantumOperatorLayer.IsPosDef.diagonal : ∀ {n : Type u_1} [inst : Fintype n] [inst_1 : DecidableEq n] {d : n → ℝ},
+  (∀ (i : n), 0 < d i) → QuantumOperatorLayer.IsPosDef (Matrix.diagonal fun i => ↑(d i))
+@QuantumOperatorLayer.IsPosSemidef.diag_nonneg : ∀ {n : Type u_1} [inst : Fintype n] [DecidableEq n] {M : Matrix n n ℂ},
+  QuantumOperatorLayer.IsPosSemidef M → ∀ (i : n), 0 ≤ (M i i).re
+@QuantumOperatorLayer.IsPosDef.diag_pos : ∀ {n : Type u_1} [inst : Fintype n] [DecidableEq n] {M : Matrix n n ℂ},
+  QuantumOperatorLayer.IsPosDef M → ∀ (i : n), 0 < (M i i).re
+@QuantumOperatorLayer.IsPosSemidef.trace_nonneg : ∀ {n : Type u_1} [inst : Fintype n] [DecidableEq n]
+  {M : Matrix n n ℂ}, QuantumOperatorLayer.IsPosSemidef M → 0 ≤ M.trace.re
+@QuantumOperatorLayer.IsPosDef.trace_pos : ∀ {n : Type u_1} [inst : Fintype n] [DecidableEq n] [Nonempty n]
+  {M : Matrix n n ℂ}, QuantumOperatorLayer.IsPosDef M → 0 < M.trace.re
+@QuantumOperatorLayer.IsPosSemidef.apply_eq_zero_of_diag_zero : ∀ {n : Type u_1} [inst : Fintype n] [DecidableEq n]
+  {M : Matrix n n ℂ}, QuantumOperatorLayer.IsPosSemidef M → ∀ {i : n}, (M i i).re = 0 → ∀ (j : n), M i j = 0 ∧ M j i = 0
+@QuantumOperatorLayer.IsPosSemidef.trace_eq_zero_iff : ∀ {n : Type u_1} [inst : Fintype n] [DecidableEq n]
+  {M : Matrix n n ℂ}, QuantumOperatorLayer.IsPosSemidef M → (M.trace.re = 0 ↔ M = 0)
+@QuantumOperatorLayer.IsPosSemidef.eq_zero_of_trace_eq_zero : ∀ {n : Type u_1} [inst : Fintype n] [DecidableEq n]
+  {M : Matrix n n ℂ}, QuantumOperatorLayer.IsPosSemidef M → M.trace = 0 → M = 0
+QuantumOperatorLayer.IsPosSemidef.exists_gram_fin : ∀ (k : ℕ) (M : Matrix (Fin k) (Fin k) ℂ),
+  QuantumOperatorLayer.IsPosSemidef M → ∃ L, M = L * L.conjTranspose
+@QuantumOperatorLayer.IsPosSemidef.exists_gram : ∀ {n : Type u_1} [inst : Fintype n] [DecidableEq n] {M : Matrix n n ℂ},
+  QuantumOperatorLayer.IsPosSemidef M → ∃ L, M = L * L.conjTranspose
+@QuantumOperatorLayer.IsPosSemidef.kronecker : ∀ {m : Type u_1} {n : Type u_2} [inst : Fintype m] [DecidableEq m]
+  [inst_2 : Fintype n] [DecidableEq n] {A : Matrix m m ℂ} {B : Matrix n n ℂ},
+  QuantumOperatorLayer.IsPosSemidef A →
+    QuantumOperatorLayer.IsPosSemidef B →
+      QuantumOperatorLayer.IsPosSemidef (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) A B)
+@QuantumOperatorLayer.IsPosSemidef.trace_mul_nonneg : ∀ {n : Type u_1} [inst : Fintype n] [DecidableEq n]
+  {A B : Matrix n n ℂ}, QuantumOperatorLayer.IsPosSemidef A → QuantumOperatorLayer.IsPosSemidef B → 0 ≤ (A * B).trace.re
+@QuantumOperatorLayer.IsPosSemidef.trace_mul_im_zero : ∀ {n : Type u_1} [inst : Fintype n] [DecidableEq n]
+  {A B : Matrix n n ℂ}, QuantumOperatorLayer.IsPosSemidef A → QuantumOperatorLayer.IsPosSemidef B → (A * B).trace.im = 0
+@QuantumOperatorLayer.IsPosSemidef.one_add_of_one_sub_sq : ∀ {n : Type u_1} [inst : Fintype n] [inst_1 : DecidableEq n]
+  {A : Matrix n n ℂ},
+  QuantumOperatorLayer.IsHermitian A →
+    QuantumOperatorLayer.IsPosSemidef (1 - A * A) → QuantumOperatorLayer.IsPosSemidef (1 + A)
+@QuantumOperatorLayer.IsPosSemidef.one_sub_of_one_sub_sq : ∀ {n : Type u_1} [inst : Fintype n] [inst_1 : DecidableEq n]
+  {A : Matrix n n ℂ},
+  QuantumOperatorLayer.IsHermitian A →
+    QuantumOperatorLayer.IsPosSemidef (1 - A * A) → QuantumOperatorLayer.IsPosSemidef (1 - A)
+@QuantumOperatorLayer.IsPosSemidef.abs_trace_mul_le_trace : ∀ {n : Type u_1} [inst : Fintype n] [inst_1 : DecidableEq n]
+  {P : Matrix n n ℂ},
+  QuantumOperatorLayer.IsPosSemidef P →
+    ∀ {A : Matrix n n ℂ},
+      QuantumOperatorLayer.IsHermitian A →
+        QuantumOperatorLayer.IsPosSemidef (1 - A * A) → |(A * P).trace.re| ≤ P.trace.re
+@QuantumOperatorLayer.IsPosDef.det_ne_zero : ∀ {n : Type u_1} [inst : Fintype n] [inst_1 : DecidableEq n]
+  {M : Matrix n n ℂ}, QuantumOperatorLayer.IsPosDef M → M.det ≠ 0
+@QuantumOperatorLayer.IsPosDef.isUnit : ∀ {n : Type u_1} [inst : Fintype n] [inst_1 : DecidableEq n] {M : Matrix n n ℂ},
+  QuantumOperatorLayer.IsPosDef M → IsUnit M
+@QuantumOperatorLayer.IsPosDef.inv_posDef : ∀ {n : Type u_1} [inst : Fintype n] [inst_1 : DecidableEq n]
+  {M : Matrix n n ℂ}, QuantumOperatorLayer.IsPosDef M → QuantumOperatorLayer.IsPosDef M⁻¹
+@QuantumOperatorLayer.IsPosSemidef.fromBlocks_diag : ∀ {l : Type u_1} {m : Type u_2} [inst : Fintype l]
+  [inst_1 : Fintype m] {A : Matrix l l ℂ} {D : Matrix m m ℂ},
+  QuantumOperatorLayer.IsPosSemidef A →
+    QuantumOperatorLayer.IsPosSemidef D → QuantumOperatorLayer.IsPosSemidef (Matrix.fromBlocks A 0 0 D)
+@QuantumOperatorLayer.IsPosSemidef.toBlocks₁₁ : ∀ {l : Type u_1} {m : Type u_2} [inst : Fintype l] [inst_1 : Fintype m]
+  {M : Matrix (l ⊕ m) (l ⊕ m) ℂ}, QuantumOperatorLayer.IsPosSemidef M → QuantumOperatorLayer.IsPosSemidef M.toBlocks₁₁
+@QuantumOperatorLayer.IsPosSemidef.toBlocks₂₂ : ∀ {l : Type u_1} {m : Type u_2} [inst : Fintype l] [inst_1 : Fintype m]
+  {M : Matrix (l ⊕ m) (l ⊕ m) ℂ}, QuantumOperatorLayer.IsPosSemidef M → QuantumOperatorLayer.IsPosSemidef M.toBlocks₂₂
+@QuantumOperatorLayer.fromBlocks_isPosSemidef_iff_schur : ∀ {l : Type u_1} {m : Type u_2} [inst : Fintype l]
+  [DecidableEq l] [inst_2 : Fintype m] [inst_3 : DecidableEq m] {A : Matrix l l ℂ} {B : Matrix l m ℂ}
+  {D : Matrix m m ℂ},
+  QuantumOperatorLayer.IsPosDef D →
+    (QuantumOperatorLayer.IsPosSemidef (Matrix.fromBlocks A B B.conjTranspose D) ↔
+      QuantumOperatorLayer.IsPosSemidef (A - B * D⁻¹ * B.conjTranspose))
+@QuantumOperatorLayer.fromBlocks_schur_factor_isPosSemidef : ∀ {l : Type u_1} {m : Type u_2} [inst : Fintype l]
+  [DecidableEq l] [inst_2 : Fintype m] [inst_3 : DecidableEq m] (B : Matrix l m ℂ) {D : Matrix m m ℂ},
+  QuantumOperatorLayer.IsPosDef D →
+    QuantumOperatorLayer.IsPosSemidef (Matrix.fromBlocks (B * D⁻¹ * B.conjTranspose) B B.conjTranspose D)
+@QuantumOperatorLayer.DensityState.ext : ∀ {n : Type u_1} [inst : Fintype n] [inst_1 : DecidableEq n]
+  {ρ σ : QuantumOperatorLayer.DensityState n}, ρ.mat = σ.mat → ρ = σ
+@QuantumOperatorLayer.DensityState.isHermitian : ∀ {n : Type u_1} [inst : Fintype n] [inst_1 : DecidableEq n]
+  (ρ : QuantumOperatorLayer.DensityState n), QuantumOperatorLayer.IsHermitian ρ.mat
+@QuantumOperatorLayer.DensityState.trace_re : ∀ {n : Type u_1} [inst : Fintype n] [inst_1 : DecidableEq n]
+  (ρ : QuantumOperatorLayer.DensityState n), ρ.mat.trace.re = 1
+@QuantumOperatorLayer.DensityState.sub_isHermitian : ∀ {n : Type u_1} [inst : Fintype n] [inst_1 : DecidableEq n]
+  (ρ σ : QuantumOperatorLayer.DensityState n), QuantumOperatorLayer.IsHermitian (ρ.mat - σ.mat)
+@QuantumOperatorLayer.DensityState.pure_mul_trace : ∀ {n : Type u_1} [inst : Fintype n] [inst_1 : DecidableEq n]
+  (A : Matrix n n ℂ) (v : n → ℂ) (hv : star v ⬝ᵥ v = 1),
+  (A * (QuantumOperatorLayer.DensityState.pure v hv).mat).trace = star v ⬝ᵥ A.mulVec v
+@QuantumOperatorLayer.SpectralWitness.funcApply_isHermitian : ∀ {n : Type u_1} [inst : Fintype n]
+  [inst_1 : DecidableEq n] {A : Matrix n n ℂ} (w : QuantumOperatorLayer.SpectralWitness A) (f : ℝ → ℝ),
+  QuantumOperatorLayer.IsHermitian (w.funcApply f)
+@QuantumOperatorLayer.SpectralWitness.isHermitian : ∀ {n : Type u_1} [inst : Fintype n] [inst_1 : DecidableEq n]
+  {A : Matrix n n ℂ} (w : QuantumOperatorLayer.SpectralWitness A), QuantumOperatorLayer.IsHermitian A
+@QuantumOperatorLayer.SpectralWitness.funcApply_psd : ∀ {n : Type u_1} [inst : Fintype n] [inst_1 : DecidableEq n]
+  {A : Matrix n n ℂ} (w : QuantumOperatorLayer.SpectralWitness A) {f : ℝ → ℝ},
+  (∀ (i : n), 0 ≤ f (w.eigs i)) → QuantumOperatorLayer.IsPosSemidef (w.funcApply f)
+@QuantumOperatorLayer.SpectralWitness.funcApply_posDef : ∀ {n : Type u_1} [inst : Fintype n] [inst_1 : DecidableEq n]
+  {A : Matrix n n ℂ} (w : QuantumOperatorLayer.SpectralWitness A) {f : ℝ → ℝ},
+  (∀ (i : n), 0 < f (w.eigs i)) → QuantumOperatorLayer.IsPosDef (w.funcApply f)
+@QuantumOperatorLayer.SpectralWitness.funcApply_mul : ∀ {n : Type u_1} [inst : Fintype n] [inst_1 : DecidableEq n]
+  {A : Matrix n n ℂ} (w : QuantumOperatorLayer.SpectralWitness A) (f g : ℝ → ℝ),
+  w.funcApply f * w.funcApply g = w.funcApply fun x => f x * g x
+@QuantumOperatorLayer.SpectralWitness.funcApply_id : ∀ {n : Type u_1} [inst : Fintype n] [inst_1 : DecidableEq n]
+  {A : Matrix n n ℂ} (w : QuantumOperatorLayer.SpectralWitness A), w.funcApply id = A
+@QuantumOperatorLayer.SpectralWitness.funcApply_one : ∀ {n : Type u_1} [inst : Fintype n] [inst_1 : DecidableEq n]
+  {A : Matrix n n ℂ} (w : QuantumOperatorLayer.SpectralWitness A), (w.funcApply fun x => 1) = 1
+@QuantumOperatorLayer.SpectralWitness.trace_funcApply : ∀ {n : Type u_1} [inst : Fintype n] [inst_1 : DecidableEq n]
+  {A : Matrix n n ℂ} (w : QuantumOperatorLayer.SpectralWitness A) (f : ℝ → ℝ),
+  (w.funcApply f).trace = ∑ i, ↑(f (w.eigs i))
+@QuantumOperatorLayer.SpectralWitness.signInvolution_isHermitian : ∀ {n : Type u_1} [inst : Fintype n]
+  [inst_1 : DecidableEq n] {A : Matrix n n ℂ} (w : QuantumOperatorLayer.SpectralWitness A),
+  QuantumOperatorLayer.IsHermitian w.signInvolution
+@QuantumOperatorLayer.SpectralWitness.signInvolution_sq : ∀ {n : Type u_1} [inst : Fintype n] [inst_1 : DecidableEq n]
+  {A : Matrix n n ℂ} (w : QuantumOperatorLayer.SpectralWitness A), w.signInvolution * w.signInvolution = 1
+@QuantumOperatorLayer.PosSpectralWitness.isPosDef : ∀ {n : Type u_1} [inst : Fintype n] [inst_1 : DecidableEq n]
+  {A : Matrix n n ℂ} (w : QuantumOperatorLayer.PosSpectralWitness A), QuantumOperatorLayer.IsPosDef A
+@QuantumOperatorLayer.PosSpectralWitness.sqrt_isPosDef : ∀ {n : Type u_1} [inst : Fintype n] [inst_1 : DecidableEq n]
+  {A : Matrix n n ℂ} (w : QuantumOperatorLayer.PosSpectralWitness A), QuantumOperatorLayer.IsPosDef w.sqrt
+@QuantumOperatorLayer.PosSpectralWitness.invSqrt_isPosDef : ∀ {n : Type u_1} [inst : Fintype n] [inst_1 : DecidableEq n]
+  {A : Matrix n n ℂ} (w : QuantumOperatorLayer.PosSpectralWitness A), QuantumOperatorLayer.IsPosDef w.invSqrt
+@QuantumOperatorLayer.PosSpectralWitness.sqrt_sq : ∀ {n : Type u_1} [inst : Fintype n] [inst_1 : DecidableEq n]
+  {A : Matrix n n ℂ} (w : QuantumOperatorLayer.PosSpectralWitness A), w.sqrt * w.sqrt = A
+@QuantumOperatorLayer.PosSpectralWitness.invSqrt_mul_sqrt : ∀ {n : Type u_1} [inst : Fintype n] [inst_1 : DecidableEq n]
+  {A : Matrix n n ℂ} (w : QuantumOperatorLayer.PosSpectralWitness A), w.invSqrt * w.sqrt = 1
+@QuantumOperatorLayer.PosSpectralWitness.sqrt_mul_invSqrt : ∀ {n : Type u_1} [inst : Fintype n] [inst_1 : DecidableEq n]
+  {A : Matrix n n ℂ} (w : QuantumOperatorLayer.PosSpectralWitness A), w.sqrt * w.invSqrt = 1
+@QuantumOperatorLayer.PosSpectralWitness.invSqrt_mul_self_mul_invSqrt : ∀ {n : Type u_1} [inst : Fintype n]
+  [inst_1 : DecidableEq n] {A : Matrix n n ℂ} (w : QuantumOperatorLayer.PosSpectralWitness A),
+  w.invSqrt * A * w.invSqrt = 1
+@QuantumOperatorLayer.PosSpectralWitness.inv_eq_funcApply : ∀ {n : Type u_1} [inst : Fintype n] [inst_1 : DecidableEq n]
+  {A : Matrix n n ℂ} (w : QuantumOperatorLayer.PosSpectralWitness A), A⁻¹ = w.funcApply fun x => x⁻¹
+@QuantumOperatorLayer.PosSpectralWitness.invSqrt_sq : ∀ {n : Type u_1} [inst : Fintype n] [inst_1 : DecidableEq n]
+  {A : Matrix n n ℂ} (w : QuantumOperatorLayer.PosSpectralWitness A), w.invSqrt * w.invSqrt = A⁻¹
+@QuantumOperatorLayer.KrausChannel.apply_zero : ∀ {ι : Type u_1} {m : Type u_2} {n : Type u_3} [inst : Fintype ι]
+  [inst_1 : Fintype m] [inst_2 : DecidableEq m] [inst_3 : Fintype n] [inst_4 : DecidableEq n]
+  (Φ : QuantumOperatorLayer.KrausChannel ι m n), Φ.apply 0 = 0
+@QuantumOperatorLayer.KrausChannel.apply_add : ∀ {ι : Type u_1} {m : Type u_2} {n : Type u_3} [inst : Fintype ι]
+  [inst_1 : Fintype m] [inst_2 : DecidableEq m] [inst_3 : Fintype n] [inst_4 : DecidableEq n]
+  (Φ : QuantumOperatorLayer.KrausChannel ι m n) (X Y : Matrix m m ℂ), Φ.apply (X + Y) = Φ.apply X + Φ.apply Y
+@QuantumOperatorLayer.KrausChannel.apply_sub : ∀ {ι : Type u_1} {m : Type u_2} {n : Type u_3} [inst : Fintype ι]
+  [inst_1 : Fintype m] [inst_2 : DecidableEq m] [inst_3 : Fintype n] [inst_4 : DecidableEq n]
+  (Φ : QuantumOperatorLayer.KrausChannel ι m n) (X Y : Matrix m m ℂ), Φ.apply (X - Y) = Φ.apply X - Φ.apply Y
+@QuantumOperatorLayer.KrausChannel.apply_smul : ∀ {ι : Type u_1} {m : Type u_2} {n : Type u_3} [inst : Fintype ι]
+  [inst_1 : Fintype m] [inst_2 : DecidableEq m] [inst_3 : Fintype n] [inst_4 : DecidableEq n]
+  (Φ : QuantumOperatorLayer.KrausChannel ι m n) (c : ℂ) (X : Matrix m m ℂ), Φ.apply (c • X) = c • Φ.apply X
+@QuantumOperatorLayer.KrausChannel.apply_isHermitian : ∀ {ι : Type u_1} {m : Type u_2} {n : Type u_3} [inst : Fintype ι]
+  [inst_1 : Fintype m] [inst_2 : DecidableEq m] [inst_3 : Fintype n] [inst_4 : DecidableEq n]
+  (Φ : QuantumOperatorLayer.KrausChannel ι m n) {X : Matrix m m ℂ},
+  QuantumOperatorLayer.IsHermitian X → QuantumOperatorLayer.IsHermitian (Φ.apply X)
+@QuantumOperatorLayer.KrausChannel.apply_psd : ∀ {ι : Type u_1} {m : Type u_2} {n : Type u_3} [inst : Fintype ι]
+  [inst_1 : Fintype m] [inst_2 : DecidableEq m] [inst_3 : Fintype n] [inst_4 : DecidableEq n]
+  (Φ : QuantumOperatorLayer.KrausChannel ι m n) {X : Matrix m m ℂ},
+  QuantumOperatorLayer.IsPosSemidef X → QuantumOperatorLayer.IsPosSemidef (Φ.apply X)
+@QuantumOperatorLayer.KrausChannel.apply_trace : ∀ {ι : Type u_1} {m : Type u_2} {n : Type u_3} [inst : Fintype ι]
+  [inst_1 : Fintype m] [inst_2 : DecidableEq m] [inst_3 : Fintype n] [inst_4 : DecidableEq n]
+  (Φ : QuantumOperatorLayer.KrausChannel ι m n) (X : Matrix m m ℂ), (Φ.apply X).trace = X.trace
+@QuantumOperatorLayer.KrausChannel.adjoint_isHermitian : ∀ {ι : Type u_1} {m : Type u_2} {n : Type u_3}
+  [inst : Fintype ι] [inst_1 : Fintype m] [inst_2 : DecidableEq m] [inst_3 : Fintype n] [inst_4 : DecidableEq n]
+  (Φ : QuantumOperatorLayer.KrausChannel ι m n) {Y : Matrix n n ℂ},
+  QuantumOperatorLayer.IsHermitian Y → QuantumOperatorLayer.IsHermitian (Φ.adjoint Y)
+@QuantumOperatorLayer.KrausChannel.adjoint_psd : ∀ {ι : Type u_1} {m : Type u_2} {n : Type u_3} [inst : Fintype ι]
+  [inst_1 : Fintype m] [inst_2 : DecidableEq m] [inst_3 : Fintype n] [inst_4 : DecidableEq n]
+  (Φ : QuantumOperatorLayer.KrausChannel ι m n) {Y : Matrix n n ℂ},
+  QuantumOperatorLayer.IsPosSemidef Y → QuantumOperatorLayer.IsPosSemidef (Φ.adjoint Y)
+@QuantumOperatorLayer.KrausChannel.adjoint_one : ∀ {ι : Type u_1} {m : Type u_2} {n : Type u_3} [inst : Fintype ι]
+  [inst_1 : Fintype m] [inst_2 : DecidableEq m] [inst_3 : Fintype n] [inst_4 : DecidableEq n]
+  (Φ : QuantumOperatorLayer.KrausChannel ι m n), Φ.adjoint 1 = 1
+@QuantumOperatorLayer.KrausChannel.trace_adjoint_eq : ∀ {ι : Type u_1} {m : Type u_2} {n : Type u_3} [inst : Fintype ι]
+  [inst_1 : Fintype m] [inst_2 : DecidableEq m] [inst_3 : Fintype n] [inst_4 : DecidableEq n]
+  (Φ : QuantumOperatorLayer.KrausChannel ι m n) (Y : Matrix n n ℂ) (X : Matrix m m ℂ),
+  (Φ.adjoint Y * X).trace = (Y * Φ.apply X).trace
+@QuantumOperatorLayer.KrausChannel.trace_mul_adjoint_eq : ∀ {ι : Type u_1} {m : Type u_2} {n : Type u_3}
+  [inst : Fintype ι] [inst_1 : Fintype m] [inst_2 : DecidableEq m] [inst_3 : Fintype n] [inst_4 : DecidableEq n]
+  (Φ : QuantumOperatorLayer.KrausChannel ι m n) (X : Matrix m m ℂ) (Y : Matrix n n ℂ),
+  (X * Φ.adjoint Y).trace = (Φ.apply X * Y).trace
+@QuantumOperatorLayer.KrausChannel.id_apply : ∀ {m : Type u_1} [inst : Fintype m] [inst_1 : DecidableEq m]
+  (X : Matrix m m ℂ), (QuantumOperatorLayer.KrausChannel.id m).apply X = X
+@QuantumOperatorLayer.KrausChannel.comp_apply : ∀ {ι : Type u_1} {ι' : Type u_2} {m : Type u_3} {n : Type u_4}
+  {p : Type u_5} [inst : Fintype ι] [inst_1 : Fintype ι'] [inst_2 : Fintype m] [inst_3 : DecidableEq m]
+  [inst_4 : Fintype n] [inst_5 : DecidableEq n] [inst_6 : Fintype p] [inst_7 : DecidableEq p]
+  (Ψ : QuantumOperatorLayer.KrausChannel ι' n p) (Φ : QuantumOperatorLayer.KrausChannel ι m n) (X : Matrix m m ℂ),
+  (Ψ.comp Φ).apply X = Ψ.apply (Φ.apply X)
+@QuantumOperatorLayer.KrausChannel.apply_fromBlocks_isPosSemidef : ∀ {ι : Type u_1} {m : Type u_2} {n : Type u_3}
+  [inst : Fintype ι] [inst_1 : Fintype m] [inst_2 : DecidableEq m] [inst_3 : Fintype n] [inst_4 : DecidableEq n]
+  (Φ : QuantumOperatorLayer.KrausChannel ι m n) {A B C D : Matrix m m ℂ},
+  QuantumOperatorLayer.IsPosSemidef (Matrix.fromBlocks A B C D) →
+    QuantumOperatorLayer.IsPosSemidef (Matrix.fromBlocks (Φ.apply A) (Φ.apply B) (Φ.apply C) (Φ.apply D))
+@QuantumOperatorLayer.traceNormSplit_bddBelow : ∀ {n : Type u_1} [inst : Fintype n] [DecidableEq n] (X : Matrix n n ℂ),
+  BddBelow
+    {r |
+      ∃ P Q,
+        QuantumOperatorLayer.IsPosSemidef P ∧
+          QuantumOperatorLayer.IsPosSemidef Q ∧ X = P - Q ∧ r = P.trace.re + Q.trace.re}
+@QuantumOperatorLayer.traceNormSplit_nonempty : ∀ {n : Type u_1} [inst : Fintype n] [DecidableEq n] {X : Matrix n n ℂ},
+  QuantumOperatorLayer.IsHermitian X →
+    {r |
+        ∃ P Q,
+          QuantumOperatorLayer.IsPosSemidef P ∧
+            QuantumOperatorLayer.IsPosSemidef Q ∧ X = P - Q ∧ r = P.trace.re + Q.trace.re}.Nonempty
+@QuantumOperatorLayer.traceNormSplit_nonneg : ∀ {n : Type u_1} [inst : Fintype n] [inst_1 : DecidableEq n]
+  (X : Matrix n n ℂ), 0 ≤ QuantumOperatorLayer.traceNormSplit X
+@QuantumOperatorLayer.traceNormSplit_le_of_split : ∀ {n : Type u_1} [inst : Fintype n] [inst_1 : DecidableEq n]
+  {X P Q : Matrix n n ℂ},
+  QuantumOperatorLayer.IsPosSemidef P →
+    QuantumOperatorLayer.IsPosSemidef Q → X = P - Q → QuantumOperatorLayer.traceNormSplit X ≤ P.trace.re + Q.trace.re
+@QuantumOperatorLayer.traceNormSplit_zero : ∀ {n : Type u_1} [inst : Fintype n] [inst_1 : DecidableEq n],
+  QuantumOperatorLayer.traceNormSplit 0 = 0
+@QuantumOperatorLayer.traceNormSplit_neg : ∀ {n : Type u_1} [inst : Fintype n] [inst_1 : DecidableEq n]
+  (X : Matrix n n ℂ), QuantumOperatorLayer.traceNormSplit (-X) = QuantumOperatorLayer.traceNormSplit X
+@QuantumOperatorLayer.traceNormSplit_add_le : ∀ {n : Type u_1} [inst : Fintype n] [inst_1 : DecidableEq n]
+  {X Y : Matrix n n ℂ},
+  QuantumOperatorLayer.IsHermitian X →
+    QuantumOperatorLayer.IsHermitian Y →
+      QuantumOperatorLayer.traceNormSplit (X + Y) ≤
+        QuantumOperatorLayer.traceNormSplit X + QuantumOperatorLayer.traceNormSplit Y
+@QuantumOperatorLayer.traceNormSplit_sub_le : ∀ {n : Type u_1} [inst : Fintype n] [inst_1 : DecidableEq n]
+  {X Y : Matrix n n ℂ},
+  QuantumOperatorLayer.IsHermitian X →
+    QuantumOperatorLayer.IsHermitian Y →
+      QuantumOperatorLayer.traceNormSplit (X - Y) ≤
+        QuantumOperatorLayer.traceNormSplit X + QuantumOperatorLayer.traceNormSplit Y
+@QuantumOperatorLayer.traceNormSplit_le_abs_trace_of_pos_bound : ∀ {n : Type u_1} [inst : Fintype n]
+  [inst_1 : DecidableEq n] {A X : Matrix n n ℂ},
+  QuantumOperatorLayer.IsHermitian A →
+    QuantumOperatorLayer.IsPosSemidef (1 - A * A) →
+      QuantumOperatorLayer.IsHermitian X → |(A * X).trace.re| ≤ QuantumOperatorLayer.traceNormSplit X
+@QuantumOperatorLayer.traceNormSplit_eq_zero_iff : ∀ {n : Type u_1} [inst : Fintype n] [inst_1 : DecidableEq n]
+  {X : Matrix n n ℂ}, QuantumOperatorLayer.IsHermitian X → (QuantumOperatorLayer.traceNormSplit X = 0 ↔ X = 0)
+@QuantumOperatorLayer.traceNormSplit_data_processing : ∀ {ι : Type u_1} {m : Type u_2} {n : Type u_3} [inst : Fintype ι]
+  [inst_1 : Fintype m] [inst_2 : DecidableEq m] [inst_3 : Fintype n] [inst_4 : DecidableEq n]
+  (Φ : QuantumOperatorLayer.KrausChannel ι m n) {X : Matrix m m ℂ},
+  QuantumOperatorLayer.IsHermitian X →
+    QuantumOperatorLayer.traceNormSplit (Φ.apply X) ≤ QuantumOperatorLayer.traceNormSplit X
+@QuantumOperatorLayer.spectral_traceNormSplit : ∀ {n : Type u_1} [inst : Fintype n] [inst_1 : DecidableEq n]
+  {X : Matrix n n ℂ} (w : QuantumOperatorLayer.SpectralWitness X),
+  QuantumOperatorLayer.traceNormSplit X = ∑ i, |w.eigs i|
+@QuantumOperatorLayer.traceDist_nonneg : ∀ {n : Type u_1} [inst : Fintype n] [inst_1 : DecidableEq n]
+  (ρ σ : QuantumOperatorLayer.DensityState n), 0 ≤ QuantumOperatorLayer.traceDist ρ σ
+@QuantumOperatorLayer.traceDist_self : ∀ {n : Type u_1} [inst : Fintype n] [inst_1 : DecidableEq n]
+  (ρ : QuantumOperatorLayer.DensityState n), QuantumOperatorLayer.traceDist ρ ρ = 0
+@QuantumOperatorLayer.traceDist_symm : ∀ {n : Type u_1} [inst : Fintype n] [inst_1 : DecidableEq n]
+  (ρ σ : QuantumOperatorLayer.DensityState n), QuantumOperatorLayer.traceDist ρ σ = QuantumOperatorLayer.traceDist σ ρ
+@QuantumOperatorLayer.traceDist_triangle : ∀ {n : Type u_1} [inst : Fintype n] [inst_1 : DecidableEq n]
+  (ρ τ σ : QuantumOperatorLayer.DensityState n),
+  QuantumOperatorLayer.traceDist ρ σ ≤ QuantumOperatorLayer.traceDist ρ τ + QuantumOperatorLayer.traceDist τ σ
+@QuantumOperatorLayer.traceDist_eq_zero_iff : ∀ {n : Type u_1} [inst : Fintype n] [inst_1 : DecidableEq n]
+  (ρ σ : QuantumOperatorLayer.DensityState n), QuantumOperatorLayer.traceDist ρ σ = 0 ↔ ρ = σ
+@QuantumOperatorLayer.traceDist_data_processing : ∀ {ι : Type u_1} {m : Type u_2} {n : Type u_3} [inst : Fintype ι]
+  [inst_1 : Fintype m] [inst_2 : DecidableEq m] [inst_3 : Fintype n] [inst_4 : DecidableEq n]
+  (Φ : QuantumOperatorLayer.KrausChannel ι m n) (ρ σ : QuantumOperatorLayer.DensityState m),
+  QuantumOperatorLayer.traceDist (Φ.applyDensity ρ) (Φ.applyDensity σ) ≤ QuantumOperatorLayer.traceDist ρ σ
+@QuantumOperatorLayer.abs_trace_mul_sub_le_traceNormSplit : ∀ {n : Type u_1} [inst : Fintype n] [inst_1 : DecidableEq n]
+  {A : Matrix n n ℂ},
+  QuantumOperatorLayer.IsHermitian A →
+    QuantumOperatorLayer.IsPosSemidef (1 - A * A) →
+      ∀ (ρ σ : QuantumOperatorLayer.DensityState n),
+        |(A * (ρ.mat - σ.mat)).trace.re| ≤ QuantumOperatorLayer.traceNormSplit (ρ.mat - σ.mat)

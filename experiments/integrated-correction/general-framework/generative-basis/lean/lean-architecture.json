@@ -72,12 +72,12 @@
     },
     "L3-operator": {
       "package": "BecomingQuantum",
-      "lake_libs": [],
+      "lake_libs": ["QuantumOperatorLayer"],
       "mathlib": true,
       "axiom_policy": "standard-mathlib",
-      "freeze_policy": "reserved-extension",
-      "description": "Reserved Lake layer for non-commutative operator algebra and quantum channel extensions.",
-      "modules": []
+      "freeze_policy": "additive-extension",
+      "description": "Finite-dimensional non-commutative Type I operator algebra and CPTP quantum channel layer (QuantumOperatorLayer, 6 submodules + root) recovering classical probability via commutative subalgebras.",
+      "modules": ["QuantumOperatorLayer"]
     },
     "bridges-domain": {
       "package": "BecomingBridges",
