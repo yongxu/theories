@@ -148,11 +148,19 @@ def main():
 
     # periphery declarations (Mathlib; axioms reported) from the periphery receipts, accepted and counted apart
     periphery = set()
-    for f in PKG.parent.glob('*/*verification.json'):
+    manifest_file = PKG.parent / 'periphery-manifest.json'
+    periph_files = [PKG.parent / e['receipt'] for e in json.loads(manifest_file.read_text()).get('modules', []) if (PKG.parent / e['receipt']).is_file()] if manifest_file.is_file() else list(PKG.parent.glob('*/*verification.json'))
+    for f in periph_files:
+        if f == receipt or f.parent == PKG and f.name == 'becoming-verification.json':
+            continue
         try:
-            for m in json.loads(f.read_text()).get('modules', []):
-                if m.get('layer') == 'periphery':
-                    periphery |= {d['name'] for d in m.get('declarations', [])}
+            data = json.loads(f.read_text())
+            for d in data.get('declarations', []):
+                if isinstance(d, dict) and 'name' in d:
+                    periphery.add(d['name'])
+            for m in data.get('modules', []):
+                if isinstance(m, dict):
+                    periphery |= {d['name'] for d in m.get('declarations', []) if isinstance(d, dict) and 'name' in d}
         except (ValueError, AttributeError):
             pass
     used_periphery = set()
