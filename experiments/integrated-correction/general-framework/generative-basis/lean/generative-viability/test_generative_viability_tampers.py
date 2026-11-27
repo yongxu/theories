@@ -568,7 +568,7 @@ class TestCognitiveFlowAndBridges(unittest.TestCase):
     def test_tamper_drop_dHold_lt_dFast_fails(self) -> None:
         old = "(hHoldLt : fp.dHold < fp.dFast)"
         new = "(_hHoldLt : True)"
-        self.assertEqual(self.cog_source.count(old), 1)
+        self.assertGreaterEqual(self.cog_source.count(old), 1)
         res = self._compile_mutated_cog(self.cog_source.replace(old, new, 1))
         self.assertNotEqual(res.returncode, 0, "Dropping dHold < dFast must fail inhibitory-hold widening")
 
@@ -596,6 +596,37 @@ class TestCognitiveFlowAndBridges(unittest.TestCase):
         )
         res = self._compile_mutated_cog(self.cog_source + bogus)
         self.assertNotEqual(res.returncode, 0, "Claiming GenuineCognitiveFlowLaw entails Unrestricted must fail")
+
+    def test_tamper_drop_cap_headroom_from_calibrated_hold_fails(self) -> None:
+        old = "(hCapHead : fp.floor + (cap * fp.dHold + (fp.dFast + ((fp.lag - 1) * fp.dHold + fp.dGate))) ≤ res₀)"
+        new = "(_hCapHead : True)"
+        self.assertEqual(self.cog_source.count(old), 1)
+        res = self._compile_mutated_cog(self.cog_source.replace(old, new, 1))
+        self.assertNotEqual(res.returncode, 0, "Dropping cap headroom must fail calibrated hold rescue")
+
+    def test_tamper_drop_urgent_margin_from_interoceptive_salience_fails(self) -> None:
+        old = "(hUrgentMargin : floor + (urgentWin + lag) * drift ≤ level₀)"
+        new = "(_hUrgentMargin : True)"
+        self.assertEqual(self.cog_source.count(old), 1)
+        res = self._compile_mutated_cog(self.cog_source.replace(old, new, 1))
+        self.assertNotEqual(res.returncode, 0, "Dropping urgent margin must fail interoceptive preemption")
+
+    def test_tamper_drop_behav_divergence_from_residual_synthesis_fails(self) -> None:
+        old = (
+            "(hBehavDiv : O₀.obs (P.next x₁ a) ≠ O₀.obs (P.next x₂ a) ∨\n"
+            "      P.stepDraw x₁ a ≠ P.stepDraw x₂ a)"
+        )
+        new = "(_hBehavDiv : True)"
+        self.assertEqual(self.cog_source.count(old), 1)
+        res = self._compile_mutated_cog(self.cog_source.replace(old, new, 1))
+        self.assertNotEqual(res.returncode, 0, "Dropping behavioral divergence must fail endogenous residual synthesis")
+
+    def test_tamper_drop_crossing_from_dyadic_coregulation_fails(self) -> None:
+        old = "(hCrossed : κc * x.carrier < κo * (x.other + K))"
+        new = "(_hCrossed : True)"
+        self.assertEqual(self.cog_source.count(old), 1)
+        res = self._compile_mutated_cog(self.cog_source.replace(old, new, 1))
+        self.assertNotEqual(res.returncode, 0, "Dropping K-step crossing must fail autonomous post-withdrawal freedom")
 
 
 if __name__ == "__main__":

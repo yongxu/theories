@@ -36636,11 +36636,14 @@
       "en": "positive viability floor, multi-step reflective lag (2 <= lag), low-draw inhibitory hold (dHold < dFast), and post-redirect sustainability (dSafe <= renewSafe)"
     },
     "statement": {
-      "en": "inhibitory_hold_strictly_widens_steerable_headroom assumes 0 < floor, 2 <= lag, dHold < dFast, and dSafe <= renewSafe; flow_tension_metacog_births_concept_and_opens_correction assumes post-step reserve divergence inside a coarse fiber and a separating probe within reserve headroom."
+      "en": "inhibitory_hold_strictly_widens_steerable_headroom and calibrated_hold_cap_and_two_tick_confirm_rescue assume 0 < floor, 2 <= lag, dHold < dFast, dSafe <= renewSafe, and bounded or non-adjacent pre-hazard false alarms; endogenous_residual_synthesis_splits_without_probe_bank assumes post-step transition or draw divergence; dyadic_coregulation_scaffolds_and_withdraws_cleanly assumes K-step crossing kc * carrier < ko * (other + K) and solo-sustainable shared pool d1 <= Y."
     },
     "kind": "hypothesis of a law",
     "lean": [
       "GenerativeViability.inhibitory_hold_strictly_widens_steerable_headroom",
+      "GenerativeViability.calibrated_hold_cap_and_two_tick_confirm_rescue",
+      "GenerativeViability.endogenous_residual_synthesis_splits_without_probe_bank",
+      "GenerativeViability.dyadic_coregulation_scaffolds_and_withdraws_cleanly",
       "GenerativeViability.flow_tension_metacog_births_concept_and_opens_correction",
       "GenerativeViability.material_cognitive_metacognitive_periodic_table"
     ],
@@ -36648,7 +36651,8 @@
       "GenerativeViability.genuineCognitiveFlowLaw_inhabited"
     ],
     "fails_in": [
-      "GenerativeViability.epiphenomenal_narrative_trajectory_equivalence_and_crash"
+      "GenerativeViability.epiphenomenal_narrative_trajectory_equivalence_and_crash",
+      "GenerativeViability.chronic_false_alarms_exhaust_rescue_headroom"
     ],
     "home": "theories/becoming/results/records/material-cognitive-flow-and-metacognition.md#conditions--条件",
     "seeded_from": [

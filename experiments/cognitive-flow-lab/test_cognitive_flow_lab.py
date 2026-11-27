@@ -35,6 +35,10 @@ class TestCognitiveFlowLab(unittest.TestCase):
         self.assertEqual(cf2["clean_rescue_inhibitory_hold_survival"], 1.0)
         self.assertLess(cf2["chronic_false_alarm_hold_survival"], 0.700)
         self.assertEqual(cf2["chronic_false_alarm_verdict"], "DEFEATED_BOUNDARY_WALL")
+        self.assertEqual(cf2["allowance_capped_hold_survival"], 1.0)
+        self.assertGreaterEqual(cf2["two_tick_confirm_hold_survival"], cf2["chronic_false_alarm_target"])
+        self.assertEqual(cf2["rapid_burst_lag2_confirm_survival"], 0.0)
+        self.assertEqual(cf2["rapid_burst_lag2_verdict"], "DEFEATED_RAPID_BURST_WALL")
 
     def test_cf3_metacognition_and_xor_stall_wall(self) -> None:
         cf3 = lab.run_cf3_metacognition()
@@ -43,6 +47,31 @@ class TestCognitiveFlowLab(unittest.TestCase):
         self.assertEqual(cf3["tension_split_metacog_survival"], 1.0)
         self.assertEqual(cf3["xor_greedy_1probe_escape_rate"], 0.0)
         self.assertEqual(cf3["xor_2probe_dp_escape_rate"], 1.0)
+
+    def test_cf4_interoceptive_salience_vs_panic_cascade(self) -> None:
+        cf4 = lab.run_cf4_interoceptive_salience()
+        self.assertEqual(cf4["exogenous_routine_silent_stock_survival"], 0.0)
+        self.assertEqual(cf4["graded_interoceptive_triage_survival"], 1.0)
+        self.assertEqual(cf4["ungraded_panic_cascade_window_viability"], 0.0)
+
+    def test_cf5_feature_synthesis_and_online_neural_mlp(self) -> None:
+        cf5 = lab.run_cf5_feature_synthesis_and_neural_mlp()
+        self.assertTrue(cf5["endogenous_residual_synthesis_separates"])
+        self.assertTrue(cf5["composite_interaction_xor_escapes"])
+        self.assertLess(cf5["linear_readout_xor_survival"], 0.50)
+        self.assertLessEqual(cf5["linear_readout_mean_xor_accuracy"], 0.75)
+        self.assertGreaterEqual(cf5["gated_mlp_xor_survival"], 0.85)
+        self.assertGreaterEqual(cf5["gated_mlp_mean_xor_accuracy"], 0.90)
+        self.assertLess(cf5["thrashing_high_lr_mlp_survival"], 0.70)
+        self.assertEqual(cf5["thrashing_high_lr_verdict"], "DEFEATED_NEURAL_THRASHING_WALL")
+
+    def test_cf6_dyadic_coregulation_and_strict_non_drain_gate(self) -> None:
+        cf6 = lab.run_cf6_dyadic_coregulation()
+        self.assertEqual(cf6["solo_k0_post_withdrawal_freedom"], 0.0)
+        self.assertEqual(cf6["premature_k1_post_withdrawal_freedom"], 0.0)
+        self.assertEqual(cf6["calibrated_k2_post_withdrawal_freedom"], 1.0)
+        self.assertEqual(cf6["unguarded_parasitic_coreg_survival"], 0.0)
+        self.assertEqual(cf6["strict_non_drain_gated_coreg_survival"], 1.0)
 
     def test_full_suite_deterministic_reproducibility(self) -> None:
         r1 = lab.run_all()

@@ -58,6 +58,26 @@ and cognition about cognition (meta-cognition):
    - `cognitiveFlow_evaluative_firewall`: inhabited `GenuineCognitiveFlowLaw` (`witnessFlowParams`)
      admits bounded rivals and never entails `Unrestricted`, `NonWindowMyopic`, `VetoFree`
      preference, or risk attitude (`Becoming.EvaluativeIndependence`).
+
+4. **Wave 2 — Four Open Frontiers (`L1`, `0` axioms):**
+   - **Frontier 1 (Precision-Calibrated `止` Under False Alarms):**
+     `chronic_false_alarms_exhaust_rescue_headroom` proves the exact multi-phase `↔` threshold
+     `floor + (alarmCount * dHold + holdDraw) ≤ res₀` and the `CF2` hyper-vigilant crash wall,
+     while `calibrated_hold_cap_and_two_tick_confirm_rescue` proves allowance-capped and 2-tick
+     confirmation-gated holding preserve the rescue band across arbitrary / isolated false alarms.
+   - **Frontier 2 (Endogenous Interoceptive Salience vs. Panic Cascade):**
+     `interoceptive_salience_preempts_silent_breach` derives attentional window compression from
+     dwindling material margin `level - floor`, while `unbounded_salience_panic_vs_graded_triage`
+     separates ungraded 3-way panic pinwheel lock `(2, 3, M)` from viable graded triage `(4, 8, 8)`.
+   - **Frontier 3 (Constructive Feature Synthesis Beyond Pre-Wired Probe Banks):**
+     `endogenous_residual_synthesis_splits_without_probe_bank` constructs behavioral `(next-class,
+     stepDraw)` probes with zero external probe bank, and
+     `interaction_synthesis_escapes_xor_stall_and_opens_correction` synthesizes relational probes
+     `synthesizeInteractionProbe` to escape the 1-probe XOR stall and open `OpensAlong`.
+   - **Frontier 4 (Inter-Mind Co-Regulation & Revocable Scaffolding):**
+     `dyadic_coregulation_scaffolds_and_withdraws_cleanly` proves solo lock and premature-withdrawal
+     relapse vs. `K`-step external scaffolding followed by complete withdrawal into autonomous
+     healthy selection, guarded against parasitic drain by `strictNonDrainGate`.
 -/
 
 namespace GenerativeViability
@@ -987,5 +1007,563 @@ theorem cognitiveFlow_evaluative_firewall {F Pos : Type}
     EvaluativeIndependence.nonWindowMyopic_not_entails (law := fun pr : FlowParams × Nat => GenuineCognitiveFlowLaw pr.1 pr.2) hInh T N K,
     EvaluativeIndependence.veto_free_preference_not_entails (law := fun pr : FlowParams × Nat => GenuineCognitiveFlowLaw pr.1 pr.2) hInh,
     EvaluativeIndependence.risk_attitude_not_entails_both (law := fun pr : FlowParams × Nat => GenuineCognitiveFlowLaw pr.1 pr.2) hInh⟩
+
+/-! ## 4. Frontier 1 — Precision-Calibrated Inhibitory Hold (`止`) Under Pre-Hazard False Alarms -/
+
+theorem nat_pred_le : ∀ n : Nat, Nat.pred n ≤ n
+  | 0 => Nat.le_refl 0
+  | n + 1 => Nat.le_succ n
+
+theorem nat_pred_mono : ∀ {a b : Nat}, a ≤ b → Nat.pred a ≤ Nat.pred b
+  | _, _, .refl => Nat.le_refl _
+  | _, b + 1, .step h => Nat.le_trans (nat_pred_mono h) (nat_pred_le b)
+
+theorem nat_sub_le (a : Nat) : ∀ b : Nat, a - b ≤ a
+  | 0 => Nat.le_refl a
+  | b + 1 => Nat.le_trans (nat_pred_le (a - b)) (nat_sub_le a b)
+
+theorem nat_sub_mono_left {a b : Nat} (h : a ≤ b) : ∀ k : Nat, a - k ≤ b - k
+  | 0 => h
+  | k + 1 => nat_pred_mono (nat_sub_mono_left h k)
+
+theorem add_sub_self_right (a d : Nat) : (a + d) - d = a :=
+  Nat.add_comm a d ▸ Naturals.add_sub_cancel_left d a
+
+def alarmCount : List Bool → Nat
+  | [] => 0
+  | b :: bs => (if b then 1 else 0) + alarmCount bs
+
+def preHoldReserve (fp : FlowParams) (res : Nat) : List Bool → Nat
+  | [] => res
+  | b :: bs =>
+    let nextRes := if b then res - fp.dHold else (res + fp.renewSafe) - fp.dSafe
+    preHoldReserve fp nextRes bs
+
+theorem preHoldReserve_balanced_eq (fp : FlowParams) (hBal : fp.renewSafe = fp.dSafe) :
+    ∀ (alarms : List Bool) (res : Nat),
+      preHoldReserve fp res alarms = res - alarmCount alarms * fp.dHold
+  | [], res => by
+    unfold preHoldReserve alarmCount
+    rw [Nat.zero_mul, Nat.sub_zero]
+  | false :: bs, res => by
+    show preHoldReserve fp ((res + fp.renewSafe) - fp.dSafe) bs =
+      res - (0 + alarmCount bs) * fp.dHold
+    rw [hBal, add_sub_self_right res fp.dSafe, Nat.zero_add]
+    exact preHoldReserve_balanced_eq fp hBal bs res
+  | true :: bs, res => by
+    show preHoldReserve fp (res - fp.dHold) bs =
+      res - (1 + alarmCount bs) * fp.dHold
+    rw [preHoldReserve_balanced_eq fp hBal bs (res - fp.dHold), sub_sub_eq]
+    have hMul : fp.dHold + alarmCount bs * fp.dHold = (1 + alarmCount bs) * fp.dHold := by
+      rw [Nat.add_comm 1 (alarmCount bs), Nat.succ_mul, Nat.add_comm]
+    rw [hMul]
+
+theorem chronic_false_alarms_exhaust_rescue_headroom
+    (fp : FlowParams) (res₀ : Nat) (alarms : List Bool)
+    (hFloor : 0 < fp.floor) (hLag : 2 ≤ fp.lag)
+    (hHoldLt : fp.dHold < fp.dFast) (hBal : fp.renewSafe = fp.dSafe) :
+    let holdDraw := fp.dFast + ((fp.lag - 1) * fp.dHold + fp.dGate)
+    (Viability.Kernel (flowProcess (inhibitoryHoldStep fp))
+      (fun st => fp.floor ≤ st.res) (initFlowState fp (preHoldReserve fp res₀ alarms)) ↔
+      fp.floor + (alarmCount alarms * fp.dHold + holdDraw) ≤ res₀) ∧
+    (res₀ < fp.floor + (alarmCount alarms * fp.dHold + holdDraw) →
+      ¬ Viability.Kernel (flowProcess (inhibitoryHoldStep fp))
+          (fun st => fp.floor ≤ st.res) (initFlowState fp (preHoldReserve fp res₀ alarms))) ∧
+    (let cf2Alarms := [true, false, true, false, true, false]
+     Viability.Kernel (flowProcess (inhibitoryHoldStep witnessFlowParams))
+       (fun st => witnessFlowParams.floor ≤ st.res) (initFlowState witnessFlowParams 8) ∧
+     ¬ Viability.Kernel (flowProcess (inhibitoryHoldStep witnessFlowParams))
+         (fun st => witnessFlowParams.floor ≤ st.res)
+         (initFlowState witnessFlowParams (preHoldReserve witnessFlowParams 8 cf2Alarms))) := by
+  intro holdDraw
+  have hSafe : fp.dSafe ≤ fp.renewSafe := Nat.le_of_eq hBal.symm
+  have hBase := (inhibitory_hold_strictly_widens_steerable_headroom fp
+    (preHoldReserve fp res₀ alarms) hFloor hLag hHoldLt hSafe).1.1
+  have hPreEq := preHoldReserve_balanced_eq fp hBal alarms res₀
+  have hPos : 0 < fp.floor + holdDraw := Nat.lt_of_lt_of_le hFloor (Nat.le_add_right _ _)
+  have hArith : fp.floor + holdDraw ≤ res₀ - alarmCount alarms * fp.dHold ↔
+      fp.floor + (alarmCount alarms * fp.dHold + holdDraw) ≤ res₀ := by
+    refine ⟨fun hLe => ?_, fun hLe => ?_⟩
+    · have h1 := add_le_of_pos_le_sub hPos hLe
+      rw [Nat.add_assoc fp.floor holdDraw (alarmCount alarms * fp.dHold),
+          Nat.add_comm holdDraw (alarmCount alarms * fp.dHold)] at h1
+      exact h1
+    · have h1 : alarmCount alarms * fp.dHold + (fp.floor + holdDraw) ≤ res₀ := by
+        rw [← Nat.add_assoc fp.floor (alarmCount alarms * fp.dHold) holdDraw,
+            Nat.add_comm fp.floor (alarmCount alarms * fp.dHold),
+            Nat.add_assoc] at hLe
+        exact hLe
+      exact Naturals.le_sub_of_add_le (Nat.add_comm (fp.floor + holdDraw) _ ▸ h1)
+  have hMainIff : Viability.Kernel (flowProcess (inhibitoryHoldStep fp))
+      (fun st => fp.floor ≤ st.res) (initFlowState fp (preHoldReserve fp res₀ alarms)) ↔
+      fp.floor + (alarmCount alarms * fp.dHold + holdDraw) ≤ res₀ := by
+    refine hBase.trans ?_
+    rw [hPreEq]
+    exact hArith
+  refine ⟨hMainIff, fun hLt hK => Nat.not_le_of_lt hLt (hMainIff.mp hK), ?_⟩
+  have hClean8 := ((inhibitory_hold_strictly_widens_steerable_headroom witnessFlowParams 8
+    (by decide) (by decide) (by decide) (by decide)).1.1).mpr (by decide)
+  have hCrash8 : ¬ Viability.Kernel (flowProcess (inhibitoryHoldStep witnessFlowParams))
+      (fun st => witnessFlowParams.floor ≤ st.res)
+      (initFlowState witnessFlowParams
+        (preHoldReserve witnessFlowParams 8 [true, false, true, false, true, false])) := by
+    intro hK
+    have hPreW := ((inhibitory_hold_strictly_widens_steerable_headroom witnessFlowParams
+      (preHoldReserve witnessFlowParams 8 [true, false, true, false, true, false])
+      (by decide) (by decide) (by decide) (by decide)).1.1).mp hK
+    exact absurd hPreW (by decide)
+  exact ⟨hClean8, hCrash8⟩
+
+def cappedPreHoldReserve (fp : FlowParams) (cap res : Nat) : List Bool → Nat
+  | [] => res
+  | b :: bs =>
+    match b with
+    | false => cappedPreHoldReserve fp cap ((res + fp.renewSafe) - fp.dSafe) bs
+    | true =>
+      match cap with
+      | 0 => cappedPreHoldReserve fp 0 ((res + fp.renewSafe) - fp.dSafe) bs
+      | c + 1 => cappedPreHoldReserve fp c (res - fp.dHold) bs
+
+theorem cappedPreHoldReserve_ge (fp : FlowParams) (hSafe : fp.dSafe ≤ fp.renewSafe) :
+    ∀ (alarms : List Bool) (cap res : Nat),
+      res - cap * fp.dHold ≤ cappedPreHoldReserve fp cap res alarms
+  | [], cap, res => nat_sub_le res (cap * fp.dHold)
+  | false :: bs, cap, res => by
+    unfold cappedPreHoldReserve
+    have hGrow : res ≤ (res + fp.renewSafe) - fp.dSafe :=
+      Naturals.le_sub_of_add_le (Nat.add_comm res fp.dSafe ▸ Nat.add_le_add (Nat.le_refl res) hSafe)
+    exact Nat.le_trans (nat_sub_mono_left hGrow (cap * fp.dHold))
+      (cappedPreHoldReserve_ge fp hSafe bs cap ((res + fp.renewSafe) - fp.dSafe))
+  | true :: bs, 0, res => by
+    unfold cappedPreHoldReserve
+    have hGrow : res ≤ (res + fp.renewSafe) - fp.dSafe :=
+      Naturals.le_sub_of_add_le (Nat.add_comm res fp.dSafe ▸ Nat.add_le_add (Nat.le_refl res) hSafe)
+    exact Nat.le_trans (nat_sub_mono_left hGrow (0 * fp.dHold))
+      (cappedPreHoldReserve_ge fp hSafe bs 0 ((res + fp.renewSafe) - fp.dSafe))
+  | true :: bs, c + 1, res => by
+    unfold cappedPreHoldReserve
+    have hih := cappedPreHoldReserve_ge fp hSafe bs c (res - fp.dHold)
+    rw [sub_sub_eq] at hih
+    have hEq : fp.dHold + c * fp.dHold = (c + 1) * fp.dHold := by
+      rw [Nat.succ_mul, Nat.add_comm]
+    rwa [hEq] at hih
+
+def isolatedAlarms : Bool → List Bool → Bool
+  | _, [] => true
+  | prev, b :: bs => (!(prev && b)) && isolatedAlarms b bs
+
+def confirmPreHoldReserve (fp : FlowParams) (prev : Bool) (res : Nat) : List Bool → Nat
+  | [] => res
+  | b :: bs =>
+    let nextRes := if prev && b then res - fp.dHold else (res + fp.renewSafe) - fp.dSafe
+    confirmPreHoldReserve fp b nextRes bs
+
+theorem confirmPreHoldReserve_isolated_ge (fp : FlowParams) (hSafe : fp.dSafe ≤ fp.renewSafe) :
+    ∀ (alarms : List Bool) (prev : Bool) (res : Nat),
+      isolatedAlarms prev alarms = true →
+      res ≤ confirmPreHoldReserve fp prev res alarms
+  | [], _, res, _ => Nat.le_refl res
+  | b :: bs, prev, res, hIso => by
+    unfold isolatedAlarms at hIso
+    obtain ⟨hNotBoth, hRest⟩ := ListTests.and_true_iff.mp hIso
+    have hFalse : (prev && b) = false := ListTests.not_true_iff.mp hNotBoth
+    unfold confirmPreHoldReserve
+    dsimp only
+    rw [hFalse, if_neg (fun ht => Bool.noConfusion ht)]
+    have hGrow : res ≤ (res + fp.renewSafe) - fp.dSafe :=
+      Naturals.le_sub_of_add_le (Nat.add_comm res fp.dSafe ▸ Nat.add_le_add (Nat.le_refl res) hSafe)
+    exact Nat.le_trans hGrow
+      (confirmPreHoldReserve_isolated_ge fp hSafe bs b ((res + fp.renewSafe) - fp.dSafe) hRest)
+
+theorem calibrated_hold_cap_and_two_tick_confirm_rescue
+    (fp : FlowParams) (cap res₀ : Nat)
+    (hFloor : 0 < fp.floor) (hLag : 2 ≤ fp.lag)
+    (hHoldLt : fp.dHold < fp.dFast) (hSafe : fp.dSafe ≤ fp.renewSafe)
+    (hCapHead : fp.floor + (cap * fp.dHold + (fp.dFast + ((fp.lag - 1) * fp.dHold + fp.dGate))) ≤ res₀) :
+    (∀ alarms : List Bool,
+      Viability.Kernel (flowProcess (inhibitoryHoldStep fp))
+        (fun st => fp.floor ≤ st.res)
+        (initFlowState fp (cappedPreHoldReserve fp cap res₀ alarms))) ∧
+    (∀ (alarms : List Bool) (prev : Bool) (r₀ : Nat),
+      isolatedAlarms prev alarms = true →
+      fp.floor + (fp.dFast + ((fp.lag - 1) * fp.dHold + fp.dGate)) ≤ r₀ →
+      Viability.Kernel (flowProcess (inhibitoryHoldStep fp))
+        (fun st => fp.floor ≤ st.res)
+        (initFlowState fp (confirmPreHoldReserve fp prev r₀ alarms))) ∧
+    (let cf2Alarms := [true, false, true, false, true, false]
+     Viability.Kernel (flowProcess (inhibitoryHoldStep witnessFlowParams))
+       (fun st => witnessFlowParams.floor ≤ st.res)
+       (initFlowState witnessFlowParams (cappedPreHoldReserve witnessFlowParams 1 8 cf2Alarms)) ∧
+     Viability.Kernel (flowProcess (inhibitoryHoldStep witnessFlowParams))
+       (fun st => witnessFlowParams.floor ≤ st.res)
+       (initFlowState witnessFlowParams (confirmPreHoldReserve witnessFlowParams false 7 cf2Alarms))) := by
+  let holdDraw := fp.dFast + ((fp.lag - 1) * fp.dHold + fp.dGate)
+  have hSubHead : fp.floor + holdDraw ≤ res₀ - cap * fp.dHold := by
+    have h1 : cap * fp.dHold + (fp.floor + holdDraw) ≤ res₀ := by
+      change fp.floor + (cap * fp.dHold + holdDraw) ≤ res₀ at hCapHead
+      rw [← Nat.add_assoc fp.floor (cap * fp.dHold) holdDraw,
+          Nat.add_comm fp.floor (cap * fp.dHold), Nat.add_assoc] at hCapHead
+      exact hCapHead
+    exact Naturals.le_sub_of_add_le (Nat.add_comm (fp.floor + holdDraw) _ ▸ h1)
+  refine ⟨fun alarms => ?_, fun alarms prev r₀ hIso hHead => ?_, ?_⟩
+  · have hGe := Nat.le_trans hSubHead (cappedPreHoldReserve_ge fp hSafe alarms cap res₀)
+    exact ((inhibitory_hold_strictly_widens_steerable_headroom fp
+      (cappedPreHoldReserve fp cap res₀ alarms) hFloor hLag hHoldLt hSafe).1.1).mpr hGe
+  · have hGe := Nat.le_trans hHead (confirmPreHoldReserve_isolated_ge fp hSafe alarms prev r₀ hIso)
+    exact ((inhibitory_hold_strictly_widens_steerable_headroom fp
+      (confirmPreHoldReserve fp prev r₀ alarms) hFloor hLag hHoldLt hSafe).1.1).mpr hGe
+  · have hCap8 := ((inhibitory_hold_strictly_widens_steerable_headroom witnessFlowParams
+      (cappedPreHoldReserve witnessFlowParams 1 8 [true, false, true, false, true, false])
+      (by decide) (by decide) (by decide) (by decide)).1.1).mpr (by decide)
+    have hConf7 := ((inhibitory_hold_strictly_widens_steerable_headroom witnessFlowParams
+      (confirmPreHoldReserve witnessFlowParams false 7 [true, false, true, false, true, false])
+      (by decide) (by decide) (by decide) (by decide)).1.1).mpr (by decide)
+    exact ⟨hCap8, hConf7⟩
+
+/-! ## 5. Frontier 2 — Endogenous Interoceptive Salience vs. Panic Cascade -/
+
+def interoceptiveSalience (warnMargin floor level : Nat) : Bool :=
+  Nat.ble level (floor + warnMargin)
+
+def effectiveAttnWindow (routineWin urgentWin warnMargin floor level : Nat) : Nat :=
+  if interoceptiveSalience warnMargin floor level then urgentWin else routineWin
+
+theorem interoceptive_salience_preempts_silent_breach
+    (routineWin urgentWin warnMargin floor level₀ routineGap lag drift : Nat)
+    (hFloor : 0 < floor)
+    (hWarn : level₀ ≤ floor + warnMargin)
+    (hRoutineMiss : level₀ < floor + (routineGap + lag) * drift)
+    (hUrgentMargin : floor + (urgentWin + lag) * drift ≤ level₀) :
+    interoceptiveSalience warnMargin floor level₀ = true ∧
+    effectiveAttnWindow routineWin urgentWin warnMargin floor level₀ = urgentWin ∧
+    level₀ - (routineGap + lag) * drift < floor ∧
+    (∀ j : Nat, j ≤ effectiveAttnWindow routineWin urgentWin warnMargin floor level₀ →
+      floor ≤ level₀ - (j + lag) * drift) := by
+  have hSal : interoceptiveSalience warnMargin floor level₀ = true :=
+    (CoreHelpers.natBle_true_iff _ _).mpr hWarn
+  have hEff : effectiveAttnWindow routineWin urgentWin warnMargin floor level₀ = urgentWin := by
+    unfold effectiveAttnWindow
+    rw [hSal, if_pos rfl]
+  have hBreach : level₀ - (routineGap + lag) * drift < floor := by
+    cases Nat.lt_or_ge (level₀ - (routineGap + lag) * drift) floor with
+    | inl hLt => exact hLt
+    | inr hGe => exact absurd (add_le_of_pos_le_sub hFloor hGe) (Nat.not_le_of_lt hRoutineMiss)
+  refine ⟨hSal, hEff, hBreach, fun j hj => ?_⟩
+  rw [hEff] at hj
+  have hMul : (j + lag) * drift ≤ (urgentWin + lag) * drift :=
+    Nat.mul_le_mul_right drift (Nat.add_le_add_right hj lag)
+  have hSum : floor + (j + lag) * drift ≤ level₀ :=
+    Nat.le_trans (Nat.add_le_add_left hMul floor) hUrgentMargin
+  exact Naturals.le_sub_of_add_le (Nat.add_comm floor _ ▸ hSum)
+
+theorem unbounded_salience_panic_vs_graded_triage (M : Nat) (hLarge : 7 ≤ M) :
+    ((3 * M + 2 * M + 6 < 6 * M) ∧
+      ∀ s : Nat → Fin 3,
+        ¬ (ReadingSchedule.Within s f3_0 (effectiveAttnWindow 8 2 10 2 5) ∧
+           ReadingSchedule.Within s f3_1 (effectiveAttnWindow 8 3 10 2 6) ∧
+           ReadingSchedule.Within s f3_2 (effectiveAttnWindow 16 M 10 2 9))) ∧
+    (let streamOf : Fin 3 → ThoughtStream := fun c =>
+       match c.val with
+       | 0 => ⟨1, 1, 5, effectiveAttnWindow 8 4 3 2 5⟩
+       | 1 => ⟨1, 1, 9, effectiveAttnWindow 8 3 3 2 6⟩
+       | _ => ⟨1, 1, 9, effectiveAttnWindow 8 M 3 2 9⟩
+     Viability.Kernel
+       (SharedPoolProcess
+         (innerMetabolicStep 4 (total xs3 (fun c => (streamOf c).metabolicDraw))))
+       (fun r => 6 ≤ r ∧ 2 ≤ r) 6 ∧
+     ∃ s : Nat → Option (Fin 3),
+       (∀ c, c ∈ xs3 → ReadingSchedule.Within s (some c) (streamOf c).attnWindow) ∧
+       (∀ c, c ∈ xs3 →
+         ReadingSchedule.Keeps s some c 1 (streamOf c).driftPerStep (streamOf c).errorMargin)) := by
+  have hPanic0 : effectiveAttnWindow 8 2 10 2 5 = 2 := rfl
+  have hPanic1 : effectiveAttnWindow 8 3 10 2 6 = 3 := rfl
+  have hPanic2 : effectiveAttnWindow 16 M 10 2 9 = M := rfl
+  refine ⟨⟨(ReadingSchedule.two_three_room hLarge).2.2.2, fun s => ?_⟩, ?_⟩
+  · rw [hPanic0, hPanic1, hPanic2]
+    exact ReadingSchedule.no_two_three (s := s) (x := f3_0) (y := f3_1) (z := f3_2)
+      (by decide) (by decide) (by decide) M
+  · let streamClean : Fin 3 → ThoughtStream := fun c =>
+      match c.val with
+      | 0 => ⟨1, 1, 5, 4⟩
+      | 1 => ⟨1, 1, 9, 8⟩
+      | _ => ⟨1, 1, 9, 8⟩
+    let q : Fin 3 → Nat := fun c => match c.val with | 0 => 2 | _ => 1
+    change Viability.Kernel
+        (SharedPoolProcess
+          (innerMetabolicStep 4 (total xs3 (fun c => (streamClean c).metabolicDraw))))
+        (fun r => 6 ≤ r ∧ 2 ≤ r) 6 ∧
+      ∃ s : Nat → Option (Fin 3),
+        (∀ c, c ∈ xs3 → ReadingSchedule.Within s (some c) (streamClean c).attnWindow) ∧
+        (∀ c, c ∈ xs3 →
+          ReadingSchedule.Keeps s some c 1 (streamClean c).driftPerStep (streamClean c).errorMargin)
+    refine constructive_inner_ecology_viable xs3 streamClean q 2 1 2 6 4
+      (by decide) (by decide) ?_ ?_ (by decide) ?_
+    · intro c hc
+      rcases ListTests.mem_cons_iff.mp hc with rfl | hc1
+      · decide
+      · rcases ListTests.mem_cons_iff.mp hc1 with rfl | hc2
+        · decide
+        · rw [ListTests.mem_singleton_iff.mp hc2]; decide
+    · intro c hc
+      rcases ListTests.mem_cons_iff.mp hc with rfl | hc1
+      · decide
+      · rcases ListTests.mem_cons_iff.mp hc1 with rfl | hc2
+        · decide
+        · rw [ListTests.mem_singleton_iff.mp hc2]; decide
+    · intro c hc
+      rcases ListTests.mem_cons_iff.mp hc with rfl | hc1
+      · decide
+      · rcases ListTests.mem_cons_iff.mp hc1 with rfl | hc2
+        · decide
+        · rw [ListTests.mem_singleton_iff.mp hc2]; decide
+
+/-! ## 6. Frontier 3 — Constructive Feature Synthesis Beyond Pre-Wired Probe Banks -/
+
+def synthesizeResidualProbe {X Act : Type} (P : Plant X Act) (O : Partition X)
+    (a : Act) (probeDraw : Nat) : Probe X :=
+  ⟨fun x => pairCode (O.obs (P.next x a)) (P.stepDraw x a), probeDraw⟩
+
+def synthesizeInteractionProbe {X : Type} (p₁ p₂ : Probe X) : Probe X :=
+  ⟨fun x => pairCode (p₁.read x) (p₂.read x), p₁.probeDraw + p₂.probeDraw⟩
+
+def cogSynthProbe : Probe Bool := synthesizeResidualProbe cogTensionPlant cogO₀ false 1
+
+theorem endogenous_residual_synthesis_splits_without_probe_bank {X Act : Type}
+    (P : Plant X Act) (xs : List X) (O₀ : Partition X) (a : Act) (probeDraw : Nat)
+    {x₁ x₂ : X} (hx₁ : x₁ ∈ xs) (hx₂ : x₂ ∈ xs)
+    (hSameObs : O₀.obs x₁ = O₀.obs x₂)
+    (hBehavDiv : O₀.obs (P.next x₁ a) ≠ O₀.obs (P.next x₂ a) ∨
+      P.stepDraw x₁ a ≠ P.stepDraw x₂ a) :
+    CandidateSplitProposal O₀ (synthesizeResidualProbe P O₀ a probeDraw) x₁ x₂ ∧
+    classCount xs O₀ < classCount xs (splitBy O₀ (synthesizeResidualProbe P O₀ a probeDraw)) ∧
+    RefineAdmissible cogXs cogActs cogTensionPlant.stepDebit cogIface
+      cogTensionPlant.floor cogO₀ 5 cogSynthProbe ∧
+    OpenedCorrection.OpensAlong
+      (closedLoopProcess cogTensionPlant cogXs cogActs cogIface [cogSynthProbe] false)
+      cogReading cogAcceptable cogExecutable
+      (initClosedState cogO₀ false 5)
+      (closedLoopStep cogTensionPlant cogXs cogActs cogIface [cogSynthProbe] false
+        (initClosedState cogO₀ false 5)) := by
+  let p := synthesizeResidualProbe P O₀ a probeDraw
+  have hSep : p.read x₁ ≠ p.read x₂ := by
+    intro hEq
+    obtain ⟨hN, hD⟩ := pairCode_inj hEq
+    exact hBehavDiv.elim (fun h => h hN) (fun h => h hD)
+  have hDiffO : (splitBy O₀ p).obs x₁ ≠ (splitBy O₀ p).obs x₂ :=
+    fun hEq => hSep (pairCode_inj hEq).2
+  have hCount := classCount_lt_of_refines_split (splitBy_refines xs O₀ p) hx₁ hx₂ hSameObs hDiffO
+  have hAdm : RefineAdmissible cogXs cogActs cogTensionPlant.stepDebit cogIface
+      cogTensionPlant.floor cogO₀ 5 cogSynthProbe :=
+    (refineAdmissibleBool_true_iff _ _ _ _ _ _ _ _).mp rfl
+  let st₀ := initClosedState cogO₀ false 5
+  let st₁ := closedLoopStep cogTensionPlant cogXs cogActs cogIface [cogSynthProbe] false st₀
+  have hUncorr : ¬ OpenedCorrection.Correctable cogReading cogAcceptable cogExecutable st₀ := by
+    intro ⟨π, hFits⟩
+    have hF : false = π 0 := (hFits false).1
+    have hT : true = π 0 := (hFits true).1
+    exact Bool.noConfusion (hF.trans hT.symm)
+  have hSt1Eq : st₁.O = splitBy cogO₀ cogSynthProbe ∧ st₁.res = 4 := by
+    have hObs0 : cogO₀.obs false = 0 := rfl
+    have hSel : selectProbe cogXs cogActs cogTensionPlant.stepDebit cogIface
+        cogTensionPlant.floor cogO₀ [cogSynthProbe] [⟨0, 5, none⟩] = some (0, cogSynthProbe) := rfl
+    show (closedLoopStep cogTensionPlant cogXs cogActs cogIface [cogSynthProbe] false
+      (initClosedState cogO₀ false 5)).O = splitBy cogO₀ cogSynthProbe ∧
+      (closedLoopStep cogTensionPlant cogXs cogActs cogIface [cogSynthProbe] false
+        (initClosedState cogO₀ false 5)).res = 4
+    unfold closedLoopStep initClosedState
+    rw [hObs0]
+    dsimp only [latestObsClass]
+    rw [hSel]
+    exact ⟨rfl, by decide⟩
+  have hCorr : OpenedCorrection.Correctable cogReading cogAcceptable cogExecutable st₁ := by
+    refine ⟨fun o => !(Nat.beq o 0), fun s => ?_⟩
+    unfold cogReading cogAcceptable cogExecutable
+    rw [hSt1Eq.1, hSt1Eq.2]
+    cases s
+    · exact ⟨rfl, by decide⟩
+    · exact ⟨rfl, by decide⟩
+  have hTrace : Generative.Trace
+      (closedLoopProcess cogTensionPlant cogXs cogActs cogIface [cogSynthProbe] false)
+      st₀ [()] st₁ :=
+    .cons ⟨trivial, rfl⟩ (.nil st₁)
+  exact ⟨⟨hSameObs, hSep⟩, hCount, hAdm, ⟨[()], hTrace⟩, hUncorr, hCorr⟩
+
+def xorPlant : Plant (Bool × Bool) Bool where
+  next w _ := w
+  stepDraw w a := if Bool.xor (Bool.xor w.1 w.2) a then 4 else 0
+  renewal _ _ := 2
+  infeasible _ _ := false
+  floor := 1
+
+def pXorJoint : Probe (Bool × Bool) := synthesizeInteractionProbe pXor1 pXor2
+def oXorFine : Partition (Bool × Bool) := splitBy oConstXor pXorJoint
+
+def xorReading (st : ClosedState (Bool × Bool)) (s : Bool × Bool) : Nat := st.O.obs s
+def xorAcceptable (s : Bool × Bool) (a : Bool) : Prop := Bool.xor s.1 s.2 = a
+def xorExecutable (st : ClosedState (Bool × Bool)) (_ : Bool) : Prop := xorPlant.floor ≤ st.res
+
+theorem interaction_synthesis_escapes_xor_stall_and_opens_correction :
+    let st₀ := initClosedState oConstXor (false, false) 5
+    let st₁ := closedLoopStep xorPlant xsXor actsXor ifaceZeroXor [pXorJoint] false st₀
+    selectProbe xsXor actsXor xorPlant.stepDebit ifaceZeroXor 1 oConstXor
+      [pXor1, pXor2] [⟨0, 5, none⟩] = none ∧
+    RefineAdmissible xsXor actsXor xorPlant.stepDebit ifaceZeroXor 1 oConstXor 5 pXorJoint ∧
+    classCount xsXor oConstXor = 1 ∧
+    classCount xsXor oXorFine = 4 ∧
+    worstTotalBurden xsXor actsXor xorPlant.stepDebit ifaceZeroXor oXorFine = .fin 0 ∧
+    OpenedCorrection.OpensAlong
+      (closedLoopProcess xorPlant xsXor actsXor ifaceZeroXor [pXorJoint] false)
+      xorReading xorAcceptable xorExecutable st₀ st₁ := by
+  intro st₀ st₁
+  have hAdm : RefineAdmissible xsXor actsXor xorPlant.stepDebit ifaceZeroXor 1 oConstXor 5 pXorJoint :=
+    (refineAdmissibleBool_true_iff _ _ _ _ _ _ _ _).mp rfl
+  have hUncorr : ¬ OpenedCorrection.Correctable xorReading xorAcceptable xorExecutable st₀ := by
+    intro ⟨π, hFits⟩
+    have hFF : false = π 0 := (hFits (false, false)).1
+    have hFT : true = π 0 := (hFits (false, true)).1
+    exact Bool.noConfusion (hFF.trans hFT.symm)
+  have hSt1Eq : st₁.O = oXorFine ∧ st₁.res = 5 := by
+    have hObs0 : oConstXor.obs (false, false) = 0 := rfl
+    have hSel : selectProbe xsXor actsXor xorPlant.stepDebit ifaceZeroXor xorPlant.floor oConstXor
+        [pXorJoint] [⟨0, 5, none⟩] = some (0, pXorJoint) := rfl
+    show (closedLoopStep xorPlant xsXor actsXor ifaceZeroXor [pXorJoint] false
+      (initClosedState oConstXor (false, false) 5)).O = oXorFine ∧
+      (closedLoopStep xorPlant xsXor actsXor ifaceZeroXor [pXorJoint] false
+        (initClosedState oConstXor (false, false) 5)).res = 5
+    unfold closedLoopStep initClosedState
+    rw [hObs0]
+    dsimp only [latestObsClass]
+    rw [hSel]
+    exact ⟨rfl, by decide⟩
+  have hCorr : OpenedCorrection.Correctable xorReading xorAcceptable xorExecutable st₁ := by
+    refine ⟨fun o => Nat.beq o (oXorFine.obs (false, true)) || Nat.beq o (oXorFine.obs (true, false)),
+      fun s => ?_⟩
+    unfold xorReading xorAcceptable xorExecutable
+    rw [hSt1Eq.1, hSt1Eq.2]
+    rcases s with ⟨b₁, b₂⟩
+    cases b₁ <;> cases b₂ <;> exact ⟨rfl, by decide⟩
+  have hTrace : Generative.Trace
+      (closedLoopProcess xorPlant xsXor actsXor ifaceZeroXor [pXorJoint] false)
+      st₀ [()] st₁ :=
+    .cons ⟨trivial, rfl⟩ (.nil st₁)
+  exact ⟨rfl, hAdm, rfl, rfl, rfl, ⟨[()], hTrace⟩, hUncorr, hCorr⟩
+
+/-! ## 7. Frontier 4 — Inter-Mind Co-Regulation & Revocable Scaffolding -/
+
+def scaffoldCounts (x : RuleCapture.CarrierCounts) (K : Nat) : RuleCapture.CarrierCounts :=
+  ⟨x.carrier, x.other + K, Nat.lt_of_lt_of_le x.other_pos (Nat.le_add_right x.other K)⟩
+
+def coregTrajectory (κc κo : Nat) (pos : 0 < κo) (x : RuleCapture.CarrierCounts)
+    (K : Nat) (reads : Nat → Bool) (t : Nat) :
+    RuleCapture.CarrierCounts × RuleCapture.CarrierCounts :=
+  if Nat.blt t K then
+    let x_t := scaffoldCounts x t
+    (x_t, ChoiceCountCapture.weighted κc κo pos x_t x_t)
+  else
+    let x_K := scaffoldCounts x K
+    Pace.paced ChoiceCountCapture.choose (ChoiceCountCapture.weighted κc κo pos) reads
+      (x_K, ChoiceCountCapture.weighted κc κo pos x_K x_K) (t - K)
+
+def coregFocus (κc κo : Nat) (pos : 0 < κo) (x : RuleCapture.CarrierCounts)
+    (K : Nat) (reads : Nat → Bool) (t : Nat) : Bool :=
+  Nat.ble (coregTrajectory κc κo pos x K reads t).2.other
+          (coregTrajectory κc κo pos x K reads t).2.carrier
+
+theorem natBlt_add_self_false (K u : Nat) : Nat.blt (K + u) K = false := by
+  cases h : Nat.blt (K + u) K with
+  | false => rfl
+  | true =>
+    exact absurd (CoreHelpers.natBlt_true_iff.mp h) (Nat.not_lt_of_le (Nat.le_add_right K u))
+
+theorem coregTrajectory_after_withdrawal (κc κo : Nat) (pos : 0 < κo)
+    (x : RuleCapture.CarrierCounts) (K : Nat) (reads : Nat → Bool) (u : Nat) :
+    coregTrajectory κc κo pos x K reads (K + u) =
+      let x_K := scaffoldCounts x K
+      Pace.paced ChoiceCountCapture.choose (ChoiceCountCapture.weighted κc κo pos) reads
+        (x_K, ChoiceCountCapture.weighted κc κo pos x_K x_K) u := by
+  unfold coregTrajectory
+  rw [natBlt_add_self_false K u, if_neg (fun ht => Bool.noConfusion ht),
+      Naturals.add_sub_cancel_left K u]
+
+def deepLockedCounts : RuleCapture.CarrierCounts := ⟨5, 1, Nat.zero_lt_one⟩
+
+theorem dyadic_coregulation_scaffolds_and_withdraws_cleanly
+    {κc κo : Nat} (pos : 0 < κo) {x : RuleCapture.CarrierCounts}
+    (K : Nat) (reads : Nat → Bool)
+    (hCrossed : κc * x.carrier < κo * (x.other + K))
+    (sp : SharedPoolParams) (hInit : sp.floor ≤ sp.R₀) (hSolo : sp.d₁ ≤ sp.Y) :
+    (∀ t : Nat, coregFocus κc κo pos x 0 reads t = habitFocus κc κo pos x reads t) ∧
+    (∀ K_short : Nat, κo * (x.other + K_short) ≤ κc * x.carrier →
+      ∀ u : Nat, coregFocus κc κo pos x K_short reads (K_short + u) = true) ∧
+    (∀ u : Nat,
+      coregTrajectory κc κo pos x K reads (K + u) =
+        Pace.paced ChoiceCountCapture.choose (ChoiceCountCapture.weighted κc κo pos) reads
+          (scaffoldCounts x K,
+           ChoiceCountCapture.weighted κc κo pos (scaffoldCounts x K) (scaffoldCounts x K)) u ∧
+      coregFocus κc κo pos x K reads (K + u) = false) ∧
+    ReadingSchedule.Within (fun u => coregFocus κc κo pos x K reads (K + u)) false 1 ∧
+    ((sp.c₂ < sp.d₂ → ∀ R, strictNonDrainGate R sp.floor sp.Y sp.d₁ sp.d₂ sp.c₂ = false) ∧
+      Viability.Kernel
+        (SharedPoolProcess (strictNonDrainPoolStep sp.floor sp.Y sp.d₁ sp.d₂ sp.c₂))
+        (fun R => sp.R₀ ≤ R ∧ sp.floor ≤ R) sp.R₀) ∧
+    ((∀ u : Nat, coregFocus 1 2 Nat.two_pos deepLockedCounts 0 reads u = true) ∧
+     (∀ u : Nat, coregFocus 1 2 Nat.two_pos deepLockedCounts 1 reads (1 + u) = true) ∧
+     (∀ u : Nat, coregFocus 1 2 Nat.two_pos deepLockedCounts 2 reads (2 + u) = false)) := by
+  have hZero : ∀ t : Nat, coregFocus κc κo pos x 0 reads t = habitFocus κc κo pos x reads t := by
+    intro t
+    have hTr := coregTrajectory_after_withdrawal κc κo pos x 0 reads t
+    rw [Nat.zero_add] at hTr
+    unfold coregFocus habitFocus
+    rw [hTr]
+    rfl
+  have hRelapse : ∀ K_short : Nat, κo * (x.other + K_short) ≤ κc * x.carrier →
+      ∀ u : Nat, coregFocus κc κo pos x K_short reads (K_short + u) = true := by
+    intro K_short hShort u
+    unfold coregFocus
+    rw [coregTrajectory_after_withdrawal]
+    exact (CoreHelpers.natBle_true_iff _ _).mpr
+      (ChoiceCountCapture.counted_locks (pos := pos) (x := scaffoldCounts x K_short)
+        hShort reads u).1.1
+  have hPost : ∀ u : Nat,
+      coregTrajectory κc κo pos x K reads (K + u) =
+        Pace.paced ChoiceCountCapture.choose (ChoiceCountCapture.weighted κc κo pos) reads
+          (scaffoldCounts x K,
+           ChoiceCountCapture.weighted κc κo pos (scaffoldCounts x K) (scaffoldCounts x K)) u ∧
+      coregFocus κc κo pos x K reads (K + u) = false := by
+    intro u
+    have hEq := coregTrajectory_after_withdrawal κc κo pos x K reads u
+    refine ⟨hEq, ?_⟩
+    unfold coregFocus
+    rw [hEq]
+    exact (CoreHelpers.natBle_false_iff _ _).mpr
+      (ChoiceCountCapture.counted_locks_down (pos := pos) (x := scaffoldCounts x K)
+        hCrossed reads u).1
+  have hGate := strictNonDrainGate_rejects_net_drain sp hInit hSolo
+  have hW0 : ∀ u : Nat, coregFocus 1 2 Nat.two_pos deepLockedCounts 0 reads u = true := by
+    intro u
+    rw [← Nat.zero_add u]
+    unfold coregFocus
+    rw [coregTrajectory_after_withdrawal]
+    exact (CoreHelpers.natBle_true_iff _ _).mpr
+      (ChoiceCountCapture.counted_locks (pos := Nat.two_pos)
+        (x := scaffoldCounts deepLockedCounts 0) (show 2 * 1 ≤ 1 * 5 by decide) reads u).1.1
+  have hW1 : ∀ u : Nat, coregFocus 1 2 Nat.two_pos deepLockedCounts 1 reads (1 + u) = true := by
+    intro u
+    unfold coregFocus
+    rw [coregTrajectory_after_withdrawal]
+    exact (CoreHelpers.natBle_true_iff _ _).mpr
+      (ChoiceCountCapture.counted_locks (pos := Nat.two_pos)
+        (x := scaffoldCounts deepLockedCounts 1) (show 2 * 2 ≤ 1 * 5 by decide) reads u).1.1
+  have hW2 : ∀ u : Nat, coregFocus 1 2 Nat.two_pos deepLockedCounts 2 reads (2 + u) = false := by
+    intro u
+    unfold coregFocus
+    rw [coregTrajectory_after_withdrawal]
+    exact (CoreHelpers.natBle_false_iff _ _).mpr
+      (ChoiceCountCapture.counted_locks_down (pos := Nat.two_pos)
+        (x := scaffoldCounts deepLockedCounts 2) (show 1 * 5 < 2 * 3 by decide) reads u).1
+  exact ⟨hZero, hRelapse, hPost,
+    fun T => ⟨0, Nat.zero_lt_one, (hPost (T + 0)).2⟩,
+    ⟨fun hDr R => (hGate.2.1 hDr R).1, hGate.2.2.1⟩,
+    ⟨hW0, hW1, hW2⟩⟩
 
 end GenerativeViability
