@@ -9254,8 +9254,7 @@
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
       "direct_documentation_links_from": [
         "RESULTS.md",
-        "theories/becoming/ALIGNMENT-FOUNDATION.md",
-        "theories/becoming/ALIGNMENT-FOUNDATION.zh.md"
+        "theories/becoming/ALIGNMENT-FOUNDATION.md"
       ],
       "proof_status": "not_assessed_by_catalogue"
     },
@@ -15561,8 +15560,6 @@
       "receipt_bytes_match": true,
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/README.md",
       "direct_documentation_links_from": [
-        "README.md",
-        "README.zh.md",
         "RESULTS.md",
         "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/four-open-frontiers-astra-2026-11-25/ASTRA-DEEP-DIVE-CORE-WALLS.md",
         "theories/becoming/ALIGNMENT-FOUNDATION.md",
@@ -19268,8 +19265,7 @@
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
       "direct_documentation_links_from": [
         "RESULTS.md",
-        "theories/becoming/ALIGNMENT-FOUNDATION.md",
-        "theories/becoming/ALIGNMENT-FOUNDATION.zh.md"
+        "theories/becoming/ALIGNMENT-FOUNDATION.md"
       ],
       "proof_status": "not_assessed_by_catalogue"
     },
@@ -19552,8 +19548,7 @@
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
       "direct_documentation_links_from": [
         "RESULTS.md",
-        "theories/becoming/ALIGNMENT-FOUNDATION.md",
-        "theories/becoming/ALIGNMENT-FOUNDATION.zh.md"
+        "theories/becoming/ALIGNMENT-FOUNDATION.md"
       ],
       "proof_status": "not_assessed_by_catalogue"
     },
@@ -19682,8 +19677,7 @@
       "direct_documentation_links_from": [
         "RESULTS.md",
         "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/four-open-frontiers-astra-2026-11-25/ASTRA-DEEP-DIVE-CORE-WALLS.md",
-        "theories/becoming/ALIGNMENT-FOUNDATION.md",
-        "theories/becoming/ALIGNMENT-FOUNDATION.zh.md"
+        "theories/becoming/ALIGNMENT-FOUNDATION.md"
       ],
       "proof_status": "not_assessed_by_catalogue"
     },

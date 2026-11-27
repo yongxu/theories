@@ -2,6 +2,7 @@
 
 *AI-written live front (reoriented 27 November 2026 on Ren's authorization, [his words](../sources/15-codex-theory-conversations/2026-11-27-true-objectives-and-front-reorientation.md); held loosely). Historical direction logs stand verbatim in [the dated archive](history/direction/2026-11-15_to_2026-11-23.md). Read [AGENTS.md](../AGENTS.md) for the rules.*
 
+<a id="where-we-are-heading"></a>
 ## Where we are heading — The Four True Objectives
 
 One unified, machine-checked theory of how complex adaptive systems form, persist, evolve, and coordinate across scales within one relational unfolding—drawn from inside what it maps, without dualism or external controllers, and paired with a clear cross-language public map.

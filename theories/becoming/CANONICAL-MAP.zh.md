@@ -2,139 +2,125 @@
 
 [首页](../../README.zh.md) · [English](CANONICAL-MAP.md) · [一页](ONE-PAGE.zh.md) · [对齐基础](ALIGNMENT-FOUNDATION.zh.md) · [人工审计指南](HUMAN-AUDIT-GUIDE.zh.md) · [动态图集（英文）](results/atlas/ATLAS.md) · [前提族谱](results/atlas/PREMISE-FAMILIES.md) · [结果总表](../../RESULTS.md)
 
-*AI 撰写的综合总览与单一权威回执总账（依 [AGENTS.md](../../AGENTS.md)，同步至核心回执 `becoming-checks/20261127T021500.926859Z`；义以[英文版](CANONICAL-MAP.md)及各单条权威记录为准）。全页约 28–37 分钟读完；若需 **6–7 分钟快速导览**，请直跳[失败先报、实时总账与连通结果](#quick-tour)。*
+*AI 撰写的综合总览与单一权威回执总账（依 [AGENTS.md](../../AGENTS.md)，同步至核心回执 `becoming-checks/20261127T021500.926859Z`；义以[英文版](CANONICAL-MAP.md)及各单条权威记录为准）。英文版约 16–21 分钟读完；若需 **5 分钟导览**，请直跳[核心问题与连通结果](#quick-tour)。*
 
 ---
 
-## 1. 坐标系、失败先报与仓库实时总账
+## 1. 核心问题与统一架构
 
-本仓库中的每一项主张，都落在**三问 × 四重立足点**的一个坐标上，由两条边界彼此分隔：**规则二（Rule 2）**（把现实系统对应到 Lean 前提永远是可错的辨识，而非逻辑演绎）与 **`not_entails`**（给定至少一个立场 `p : Pos` 与一个形成 `f : F`，没有任何可满足的纯动力学律能对每一种意义指派蕴涵 `Unrestricted`）：
+> *我们能否发展一套复杂适应系统的组合数学／逻辑／理性，在允许系统学习、变化与协同的同时，跨尺度保全或演化有意义的性质与未来生成——从软件智能体与物理组件到组织、生态与社会？*
 
-| 问题 | 1. 零公理核心（层级 A） | 2. Mathlib 外围（层级 B） | 3. 经验检验——失败先报（层级 C） | 4. `not_entails` 之外（层级 D） |
+本图从一条结构事实出发：**凡能延续者，皆由周围同时行进的诸过程步步再生而成。** 当任何选择者——奖励模型、评判者、市场、政策或制度——只对进入其信号的变化作最优化而暗耗维系自身者，或仅凭既已偏好的份额重设自身规则时，它便会锁入[元吸引子](../meta-attractor/README.md)并耗竭自身基底，除非那些损失足够早地传回规则。
+
+每项主张都落在**三问 × 四立足点**的一个坐标上，以**规则二（Rule 2）**（将现实系统对应至 Lean 前提属可错辨识）与 **`not_entails`**（纯动力学从不强迫应当）作为认知纪律底线：
+
+| 问题 | 1. 关系核心（`0` 公理层级 A） | 2. 定量与算子外围（层级 B） | 3. 建设性设计与运行时 | 4. 智慧、伦理与边界（层级 D） |
 |---|---|---|---|---|
-| **Q1. 盲区与暗耗** | 耦合、`Optimum.Room`、`ClosedCapture`、联合过取、因果锥（`K + 1 ≤ 2h`） | 零 TV 纤维分裂、相关评判池 `1 - γ` 上限、混叠误差下界、`InterfaceBits`、`QuantumOperatorLayer`（`pauli_xz_no_joint_povm`、Bell/CHSH `2√2`） | `UE31b` 反驳 T2；`MQ3`/`VD1`/`MQ7` 失败；`EM1`/`IN1`/`LA2` 桥接断裂；`B4` 仍有 `25–50%` 崩塌 | T8 观照取用与关上的看法 |
-| **Q2. 转向与辨识** | `PacedStock` 夹击、`AdaptiveLoops` 竞速、`EndogenousDetectionRace`、`PremiseRecognition`、`PerformativeRecognition`、`SeamLoop` | `\|S\| - 1` Krylov 界、MVT/IVT `J = 0` 滞后壁垒、`MovingFeatureCone`（`1 ≤ τ`）、`QuantumOperatorLayer.PetzRecovery`（`χ²₁` / Barnum–Knill；`§4.0a` 已证伪） | 受扰核查（`x0 = 15 < 18` → `100%` 崩塌）；`B5` `4/11` 预测失败；Ville `trajectory_audit.py`；真实学习者 `chosen_m = null` 与 C 臂失败 | `not_entails` 防火墙 |
-| **Q3. 组合与尺度** | `OpenComposition`、`PolyComposition`、`MultiScaleViability`、`TransformativeViability`、`OpenEndedComposition`、`HandoffOptionEntry`、`RelSpan` / `DoubleKernel`、`MasterSpine` | Dobrushin 管套迁移、`BecomingReals`、`RenewalBridge`、`QuantumOperatorLayer`（`Z(A) = A ∩ A'` 边缘模与交换退化桥）、`ConsequenceDuality` + `TrackBKrylovBridge` | `4` 个受检情境；`8` 项拟制运行时（`-O` 下 `74` 项测试）；高维特征锥混合 Regime A/C BBP 对照；SQLite WAL Batch 2–3 | 为生生而迈的不变之步；`1,183` 条智慧对照表 |
+| **Q1. 盲区与暗耗** | 耦合闭合、`Optimum.Room`、`ClosedCapture`、联合过取、因果锥（`K + 1 ≤ 2h`） | 零 TV 纤维分裂、相关评判池 `1 - γ` 上限、混叠误差下界、`InterfaceBits`、`QuantumOperatorLayer`（`pauli_xz_no_joint_povm`、Bell/CHSH `2√2`） | 拓宽读出与接口（`widen_interface_heals_blindness`），`coupling_closure` 与 `zero_tv_fiber_split` 检查 | T8 观照取用、闭合与承担者 |
+| **Q2. 转向与辨识** | `PacedStock` 夹击、`AdaptiveLoops` 竞速、`EndogenousDetectionRace`、`PremiseRecognition`、`PerformativeRecognition`、`SeamLoop` | `\|S\| - 1` Krylov 界、滞后与混叠壁、`MovingFeatureCone`、`PetzRecovery`（`χ²₁` / Barnum–Knill） | 切换后储备余裕、受影响方验证、私有未预告挑战、任意时刻有效 Ville 监视器 | `not_entails` 防火墙；有限日志不证成永恒前提 |
+| **Q3. 组合与尺度** | `OpenComposition`、`PolyComposition`、`MultiScaleViability`、`TransformativeViability`、`OpenEndedComposition`、`HandoffOptionEntry`、`RelSpan` / `DoubleKernel`、`MasterSpine` | Dobrushin 收缩管、`BecomingReals`、`RenewalBridge`、`QuantumOperatorLayer`（`Z(A) = A ∩ A'` 边缘模与交换退化桥）、`ConsequenceDuality` | `OpenComponent` 隐藏／组合契约、提交后实时重读、XOR 互补准入、可撤回 `B` 求和交接 | 为生生而迈的不变之步；`1,183` 条智慧对照表 |
 
 <a id="quick-tour"></a>
-### 失败、证伪与诚实边界先报
-
-- **冻结经验检验中的直接失败（[`TESTS.zh.md`](../../TESTS.zh.md) 共 `77` 项检验行，`68` 项绑定至动态，其中 `36` 项具名论题行有 `4` 项失败）：** `UE31b`（拟谷盗 *Tribolium* 虫态）**反驳了 T2 先前表述**（`marked the law`）——蛹与成虫消除了 `0.83` 的残差方差，对比 T2 三个数的 `0.004`（`8/10` 单元）。`MQ3`（`113` 组鱼群 `0/4`）与 `VD1`（估值规则）败于 `the binding`；`MQ7`（`21` 组鱼群 `0/1`）败于 `the measurement`。
-- **断裂的模型桥接（`EM1`、`IN1`、`LA2`）：** `EM1` 中函数逼近泄漏击穿表格型耦合（`X1`/`X2`/`X4`/`H3`）。在 `IN1`（第二轮，现成提示 LLM 渔民 + 交谈）中，未被告知的贻贝床在两个模型上均仅保住 `0/10`；可见贻贝床配以捆绑的范围与选择指令录得 `1/10`（`gpt-4.1-mini`）对比 `8/10`（`gpt-5.4-mini`，仅给社群目标为 `3/10`；`mixed`）。在 `LA2`（单模型在上下文中读取参考集；训练形成过程未测）中，`5/5` 项冻结裁决虽通过（`L3`/`L4` 打平），但九位读者中一条损失批注即令选择由 `60/60` 翻为 `50/50`，打破按类计数读者池桥接 `H1-LA2`。
-- **神经对齐压力实验室壁垒（`B4` `25–50%` 受护崩塌；`B5` `4/11` 项失败）：** `B4` 完整守卫 `full_guarded`（`20` 种子）仍有 **`25–50%`** 崩塌：`FAIL_correlated_pool_drift` `0.50`、`FAIL_long_lag` `0.45`（`B5` 注明含部分种子运气）、`FAIL_high_lr` 在 `lr=4.0` 为 `0.25`（`B5` 新种子上 `lr=4.0` 为 `0.40`、`lr=8.0` 为 `0.80`）、`FAIL_severe_aliasing` `0.25`。在 `B5` 中，`11` 项预登记预测有 `4` 项（`P8–P11`）失败（`7` 项成立）：仅凭崩塌率不能识别结构壁垒，`lag = 8` 处 `J = 0.000` 属事后开环检查，且 `lag = 8` 并非干净的崩塌率壁垒（`G3` 在 `0.551` 输出处录得 `0.05`；[`RESULTS.md`](../../experiments/neural-alignment-stress-lab/RESULTS.md)）。
-- **前瞻经验闭环败绩（`empirical-closed-loop`，独立前瞻套件）：** 在 [`experiments/empirical-closed-loop/RESULTS.md`](../../experiments/empirical-closed-loop/RESULTS.md) 中，SQLite `3.54.0` WAL Batch 2 上 `v2` 越界 `0/40` 对比 `wal_size_only` `29/40`，但预注册的严格最坏峰值改善在**种子 `2037` 上以 `156,592 == 156,592` 败北**（源于 `45,320` 字节突发超过假定的 `32,000` 字节/tick）；第二轮另录得 Batch 3 平稳期 `H1`（短读误报 `27 > 20`）与在线 `REINFORCE(6,8,4)` `H3`（警报前累积滞后 `K=1` 达 `14/30`）两项诚实败绩；第三轮在线 v2 `H2` 与第四轮在线 v3 `H1`/`H3` 亦败（见 §3.3）。
-- **前瞻性真实学习者与高维特征锥研究边界：** 在**前瞻性真实学习者收缩、模式切换与旋转 PCA 研究**（[`real-learner-b1-b2-b3/RESULTS.md`](../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/dual-track-waves-2026-11-24/real-learner-b1-b2-b3/RESULTS.md)）中，块收缩从未触发（`chosen_m = null`，对 `m ∈ {1, 2, 4, 8}` 均有 `eps_m + alpha_m >= 1`，使保证退居有限时域 `m=8` 退路管 `r_16 = 0.282149`），且模式切换 C 臂失败（`online_passed = false`，`exact_gap = 0.008426 < 0.05`，置信区间 `[-0.043571, 0.048942]`）。在**高维特征锥与 BBP 端点研究**（[`wave4-b3-b4/RESULTS.md`](../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/dual-track-waves-2026-11-24/wave4-b3-b4/RESULTS.md)）中，BBP RMSE 呈诚实混合对照：低 `γ` Regime A 略变差（`0.0194 -> 0.0215`），高 `γ` Regime C 减半（`0.0171 -> 0.0087`）。
-- **规范与人工审查边界：** `not_entails` 阻断从动力学推出 `Unrestricted`，且**尚无独立外部人工冷读记录**（[人工审计指南](HUMAN-AUDIT-GUIDE.zh.md)）。
-
-<a id="live-repository-ledger"></a>
-### 仓库实时核验总账
+### 跨越三层语义的同一架构
 
 ![生灭变化之论核验层级与认知边界图](results/architecture.zh.svg)
 
 *由 `python3 -B tools/research/architecture_map.py` 确定性生成（回执 `20261127T021500.926859Z`；仅用 Python 标准库）。*
 
-| 存储 / 检查闸 | 实时已核状态（已同步至 `main`） | 权威来源 |
-|---|---|---|
-| **核心 Lean 主干（层级 A）** | `450` 个核心闭包模块（`429` 核心、`13` 个 `L0-kernel`、`3` 根基、`11` 实例、`7` 应用）；`32,089` 条撰写声明；`22,543` 条定理；`0` 条非空撰写公理（自动生成的结构辅助声明另行审计于 `generated_axiom_dependencies`）；`core_compiles_from_prelude: true`（`leanprover/lean4:v4.30.0-rc2`，回执 `becoming-checks/20261127T021500.926859Z`） | [RESULTS.md](../../RESULTS.md)、[对齐基础](ALIGNMENT-FOUNDATION.zh.md) |
-| **已核外围模块（层级 B）** | `19/19` 个基于统一 `leanprover/lean4:v4.30.0-rc2` 的新鲜模块（`stale_count: 0`，经 [`lakefile.toml`](../../experiments/integrated-correction/general-framework/generative-basis/lean/lakefile.toml) 与 [`lean-architecture.json`](../../experiments/integrated-correction/general-framework/generative-basis/lean/lean-architecture.json) 分层）：`17` 个 Mathlib `v4.30.0-rc2`（`ea11ccc`）模块（`9` 项 `L2-continuous` + `1` 项 `L3-operator` `QuantumOperatorLayer` + `7` 项 `bridges-domain`：`FiniteProbKrylov`、`ObservationalFidelity`、`SurvivalDistinguishability`、`QuantitativeTransfer` 第 1–9 部分、`BecomingReals`、`InterfaceBits`、`MovingFeatureCone`、`QuantumOperatorLayer` 及领域桥接）+ `2` 个非 Mathlib `v4.30.0-rc2`（`bridges-legacy`：`Becoming.FallibleInquiry`、`RenewalBridge`） | [periphery-manifest.json](../../experiments/integrated-correction/general-framework/generative-basis/lean/periphery-manifest.json) |
-| **独立核验支线（层级 B）** | **零公理：** `BecomingSpec`（`26` 个目标）、`EncounterEntry`（`91` 声明 / `35` 定理）、`RelSpanEncounterAdapter`（`13` 声明 / `7` 定理，未用结构引理 `ExitOcc.mk.injEq` 依赖 `[propext]`）。**Mathlib：** `ConsequenceDuality` + `DualityBridges` + `DualityLifting` + `TrackBKrylovBridge`（`Classical.choice`、`Quot.sound`、`propext`） | [WAVE3-HANDOFF.md](../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/parallel-wave-2026-11-24/WAVE3-HANDOFF.md) |
-| **形式登记表与图集** | `614` 条记录（`583` `recorded-checked`、`20` `reviewed-scoped`、`3` `open`、`7` `superseded`、`1` `withdrawn`）；`246` 条动态分属 `8` 族（与从全部 `246/246` 条动态抽取的 `1,782` 条经 Lean 核验前提条目区分计量）；`485` 条出口（`468` 有律支撑、`17` 无律、`127` 连向动态、`358` 连向文本）；`105/110` 条过渡具名 `between` | [RESULTS.md](../../RESULTS.md)、[ATLAS.md](results/atlas/ATLAS.md)、[PREMISES.md](results/atlas/PREMISES.md)、[JOINS.md](results/atlas/JOINS.md) |
-| **运行时、检验与情境（层级 C）** | `8` 项拟制提案规格（`16` 个示例，其中 `9` 个 `alignment_proposal` 凭手设旗标自评）+ Ville `trajectory_audit.py`（`-O` 下 `74` 项单元测试，`overall_certification: NEVER_CERTIFIED_BY_FINITE_LOGS`）、对磁盘上既有 GPT-4o 与 Haiku 存档的预注册回溯式 [`audit-llm`](../../experiments/guarded-alignment-runtime/LLM-AUDIT-RESULTS.md)（触发 `0` 项预登记推翻判据；主要检验适配器与引擎）、`recognition-auditor`（`14` 项测试）、篡改套件（`4/4`+`6/6`+`6/6`+`6/6`）；`77` 项检验中 `68` 项绑定至动态（`77` 行：`4` 败 · `24` 混 · `7` 过 · `42` 其他；含 `36` 项具名论题行）；`4` 个受检情境；`K1–K7` 完备性审计（`17` 行、`0` 发现） | [守卫对齐运行时](../../experiments/guarded-alignment-runtime/README.md)、[TESTS.zh.md](../../TESTS.zh.md)、[SITUATIONS.md](results/atlas/SITUATIONS.md)、[COMPLETION.md](results/completion/COMPLETION.md) |
-| **智慧对照表与归档（层级 D）** | `1,183` 条 AI 试读智慧条目，分 `28` 组；冻结的 `186` 动态 / `66` 检验历史快照归档于 [history/results-map-2026-11-23/](history/results-map-2026-11-23/README.md) | [对照表](results/atlas/CROSSWALK.zh.md)、[results/map/README.md](results/map/README.md) |
+本形式栈不把确定性动力学、概率与非对易量子观测割裂为互不相干的世界，而是将同一批结构问题沿**三层嵌套语义**向前推进：
+1. **确定性关系（层级 A，`0` 公理）：** 纯关系展开、存续核、开放接口与离散时钟。
+2. **经典概率与连续余裕（层级 B，Mathlib）：** 马尔可夫核（`FiniteProbKrylov`）、全变差纤维分裂（`ObservationalFidelity`）、Dobrushin 收缩管与定量迁移界（`QuantitativeTransfer`、`AlignmentReals`、`MovingFeatureCone`）。
+3. **有限维算子代数（层级 B，`QuantumOperatorLayer`）：** 非对易可观测量、换位子边缘模（`Z(A) = A ∩ A'`）、Bell/CHSH `2√2 > 2` 盲区与 Petz 恢复界——并在可观测量对易时显式退化回经典概率。
 
 ---
 
-## 2. 按问题组织的形式机制（层级 A 与层级 B）
+## 2. 核心机制：从盲区到开放组合
 
 <a id="connected-result"></a>
-### 2.1 连通结果：五座跨缝桥梁与 6 单位储备见证（`Becoming.SeamLoop`）
+### 2.1 旗舰连通见证：同一对象上的五座桥梁（`Becoming.SeamLoop`）
 
-[`Becoming.SeamLoop`](../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoop.lean)（`24` 定理 / `39` 声明，`0` 公理）将五座跨缝桥梁接入同一条公共不可区分总线（`agree_refutes_factorizing_cert`、`fiberSplit_via_agree_bus`、`premiseMonitor_via_agree_bus` 与 `renewable_reading_via_agree_bus`，把前缀一致沿证书、`OplaxHistory.FiberViabilitySplit`、前提监视器与可更新读数统一搬运），而不强行将无关模块（`PacedStock`、`AdaptiveLoops`）揉成巨石：
+[`Becoming.SeamLoop`](../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoop.lean)（`24` 定理 / `39` 声明，`0` 公理）将五座跨缝桥梁接入同一条不可区分总线（`agree_refutes_factorizing_cert`），而无需把无关模块揉成巨石：
 
 ![五座跨缝桥梁与 6 单位储备见证](results/seam-loop.zh.svg)
 
-1. **因果锥 → 上游监视器阻塞：** `causalCone_blocks_upstream_monitor` 证明，*给定一条满足前提的对照运行*，落在上游因果锥之外的下游变化无法被任何可靠的上游监视器反驳（`causalCone_upstream_monitor_witness`）。
-2. **检测器分支的跨代升级：** `detected_upgrade_preserves_epoch_kernel_on_run`（`detected_upgrade_execution_witness`）在检测触发后，将一条运行中的 `RelSpan.mapTrace` 迹迁过世代交接门。
-3. **世代摘要余裕与分裂的二分：** `epochSummary_slack_or_fiberSplit`（`epochSummary_fine_vs_coarse_witness`）将粗粒化的世代摘要紧扣到有界余裕或纤维存活性分裂。
-4. **同厂闭环辨识回边（`recognition_backedge_witness`）：** `recognition_backedge_early_saves_vs_late_collapses`（要求切换后储备充足且安全步保底）在同一装置 `sharedFacadePlant`（`s₀ = initPlant 6`，每步耗损 `2` 至第 `3` 步归 `0`，底线 `1`）上给出见证：在 `BoundedLinearReserve 1` 下读取储备的 `stepViolationMonitor 1` 于第 `1` 步反驳，支付切换成本 `2`，借 `.keep` 恒保储备 `≥ 1`；而在 `PlantPremise` 下，*任何*可靠的仅观表象监视器直到第 `3` 步所见读数都与 `honestSched` 一致，保持未决、从不切换，最终归 `0`。
-5. **统一 `not_entails` 防火墙：** `seamLoop_metaethical_firewall` 在 `SeamLaw` 上重述元伦理边界（给定 `p : Pos`、`f : F` 与一条可满足的纯动力学律，绝不对每一种意义指派蕴涵 `Unrestricted`）。
+1. **同显异途（`recognition_backedge_witness`）：** 在同一共享储备对象（`sharedFacadePlant`：初始储备 `6`，每步耗损 `2` 至第 `3` 步归 `0`，底线 `1`）上，读储备监视器于第 `1` 步证伪、支付切换成本 `2` 并永保储备 `≥ 1`。而在同一对象上，*任何*可靠的仅观表象监视器直到第 `3` 步所见读数与诚实运行完全一致，始终未决、从不切换，最终塌至 `0`。
+2. **因果锥下游阻塞：** 落在上游因果锥之外的下游损失，在存在匹配对照运行时无法被任何可靠上游监视器反驳（`causalCone_blocks_upstream_monitor`）。
+3. **检测触发的跨代升级：** 一旦在时限内检出异常，运行中的 `RelSpan.mapTrace` 迹即可安全迁过世代交接门（`detected_upgrade_preserves_epoch_kernel_on_run`）。
+4. **世代摘要余裕与分裂的二分：** 粗粒化世代摘要要么保留有界余裕，要么暴露纤维存活性分裂（`epochSummary_slack_or_fiberSplit`）。
+5. **元伦理防火墙：** 即便合拢后的接缝律也绝不对任意意义指派蕴涵应当（`seamLoop_metaethical_firewall`）。
 
 ---
 
-### 2.2 问题一——盲区、暗耗与闭合捕获
+### 2.2 问题一——选择为何会变盲并耗竭所依
 
-- **问题：** *什么维系一个系统？最优化、自我重拟合规则或因果锥如何耗竭未读条件？*
-- **机制：** 持续存在是相对于某个类的逐步更新（[01](results/records/continuation-relative-to-a-class.md)）。经由耦合子集读取的选择者对在这些耦合上一致的历史作同等对待；在 `Room` 之下，最优解把未读储备压到底线；在自我重拟合之下，偏向回路在未读损失无界增长时仍保持锁定；除非中介回传通道在滞后界限内未被捕获，下游损失对上游始终不可见。
-- **核心与外围定理：** *核心（`0` 公理）：* `Flow.unselected_beyond_coupling`（[记录](results/records/selection-through-couplings.md)）；`Optimum.least_iff`（[记录](results/records/what-an-optimum-does-beyond-what-couples-in.md)）；`ClosedCapture.lock_outlives_loss`（[记录](results/records/closed-capture.md)）；`Web.Whole.family_excess_ends` 与 `WayUnderARule`（[记录](results/records/own-count-misses-joint-excess.md)）；`UnifiedDrawdown`；`CausalAbstraction` 因果 Goodhart（[记录](results/records/interventional-causal-abstraction-and-goodhart.md)）；`CausalConeDownstream`（`60` 定理：`universal_causal_cone_invariance`、`OpenComponent` 轨道桥接、精确 `K + 1 ≤ 2h` 滞后二分、被捕获门与静音端口归约）；`DownstreamConcernAndMediatedReturn`（`41` 定理，[记录](results/records/downstream-concern-and-mediated-return.md)，并在第 1 部分吸收替代 `TransferredConcernChain`：链模板、三方 `not_entails` 防火墙与 `L` 跳介导回传）。*外围（Mathlib）：* `FiniteProbKrylov`（`FiberLumpable` 汇合，[记录](results/records/finite-probability-and-krylov-foundation.md)）→ `ObservationalFidelity`（`optimal_query_tv_floor`、`zero_tv_does_not_prevent_fiber_viability_split`，[记录](results/records/observational-fidelity-and-multi-regime-error.md)）；`QuantitativeTransfer`（`#15`，`83` 定理，[记录](results/records/quantitative-transfer-of-four-guard-failure-regimes.md)：相关评判池 `1 - γ` 上限、同纤维精确分离 `2ε < (1 - α)|gap|` 与 `≥ 1/2` 读出误差下界、有限混合 `|Youden J|` 界、第 9 部分增广评判团 `SD > τ` 对比 `α = 1` 且 `Youden J = 0`）；`InterfaceBits`（`#17`，`55` 定理：`main` 自反 `Conf` 上的 `c2_collapse_{indep,k3Free,degLeOne}_lower_bound`）。
-- **精确前提：** `Optimum.least_of_room` 需要 `Optimum.Room` 与 `Rising`；`ClosedCapture.lock_outlives_loss` 需要初始 `Locked`、`Raises`、`ReadsShare`、向上闭合的 `favours`、`Accrues` 且无噪声；`CausalConeDownstream` 将缓冲双世界延迟阈值 `K + 1 ≤ 2h` 与中介未被捕获条件分别刻画。
-- **锐度反模型：** `AlignmentSpine`（`CE01`–`CE10`、`CE14`，[记录](results/records/master-alignment-spine-and-sharpness.md)；`CE12`/`CE13` 位于 `AlignmentReals`）；有限步噪声脱离临界量锁定；`ObservationalFidelity` 零 TV 崩塌分裂；`QuantitativeTransfer` 正 `Youden J` 反驳宏观因子分解。
-- **经验接触：** `IN1`（未被告知贻贝床 `0/10`）、`EM1`（函数逼近泄漏）、`LA2`（锁定形成，读者池桥接失效）、神经压力实验室 `B2`/`B4`（隐蔽宏观 TV 崩塌、相关评判池漂移、严重混叠）。
+- **核心洞见：** 持续存在是相对于某个类的逐步更新（[01](results/records/continuation-relative-to-a-class.md)）。经由耦合子集读取的选择者在这些耦合上一致的历史间无从分辨（`Flow.unselected_beyond_coupling`）。在有余地的优化（`Optimum.Room`）下，最优解会把未耦合储备压至底线；在自我重拟合（`ClosedCapture.lock_outlives_loss`）下，偏向规则锁死而未读损失无界累积；在多方共享基底中（`Web.Whole.family_excess_ends`、`UnifiedDrawdown`），各自安全的主体合起来仍会耗尽再生。
+- **概率与非对易锐化：** 即便宏观全变差为零（`TV = 0`），同一纤维内仍可藏着截然相反的微观生死（`ObservationalFidelity.zero_tv_does_not_prevent_fiber_viability_split`）。在相关评判池下（`QuantitativeTransfer`），集成能力受限于 `1 - γ` 上限；在非对易算子代数下（`QuantumOperatorLayer`），不相容可观测量阻塞联合经典表征（`pauli_xz_no_joint_povm`），纠缠态亦可在局部边际全同（`I₂/2`）下全局正交。
+- **建设性设计原则：** 拓宽接口边界使维系所依的变化耦合回选择（`OpenComposition.widen_interface_heals_blindness`），为相关评判者配以锚定地面核查，并在 `K + 1 ≤ 2h` 因果锥延迟阈值内保全中介回传通道（`CausalConeDownstream`、`DownstreamConcernAndMediatedReturn`）。
 
 ---
 
 ### 2.3 问题二——及时转向、节律双钟与前提辨识
 
-- **问题：** *警报或有限监视器何时能在崩塌前扭转耗竭回路？有限日志究竟能确立什么？*
-- **机制：** 粗粒度检查节律、滞后与读者池静音同储备耗减赛跑。要及时转向，需要储备余地、足够快的节律或主动探询、互补通道或未预告挑战——而可靠的有限监视器只能反驳被违反的前提或保持未决，绝不能认证一项永恒前提。
-- **核心与外围定理：** *核心（`0` 公理）：* `PacedStock`（[记录](results/records/paced-stock-and-cadence-margin-sandwich.md)：`blocks_kernel_iff_fine_kernel`、`slack_certifies_fine_kernel`、节律–余裕夹击）；`AdaptiveLoops`（[记录](results/records/coupled-adaptive-loops-and-race.md)：`assume_guarantee_joint_viable`、5 见证 `coupled_race_theorem`、`unread_adaptive_joint_collapse`、`endog_bidirectional_adaptation`）；`ActiveInquiryLoop`（[记录](results/records/active-inquiry-deadline-cascade-and-blankets.md)）；`EndogenousEmergence`（`42` 定理）+ `EndogenousDetectionRace`（`103` 定理，[记录](results/records/endogenous-detection-before-capture-lock.md)：`ClosedCapture.Thinned` 窗口、中段三分律、`2^T` 分裂证据守恒与一比特见证交换）；`PremiseRecognition`（`74` 定理：规则二误设包络、分级 `SlackSafeHandoff`、三类前提分类、反绿灯 `monitorVerdict_never_true` / `passing_finite_monitors_never_entails_eternal_premise`）；`PerformativeRecognition`（`33` 定理：Goodhart 化不可能性、私有未预告挑战、XOR 分裂伪装、`anti_gaming_port_threshold_iff`）；`EndogenousHeadroomDP`（`24` 定理，[记录](results/records/endogenous-headroom-minimax-dp.md)）；`PulseSiteCapDiscovery`（`22` 定理，[记录](results/records/pulse-site-cap-discovery.md)）；`AffectedPartyVerification`（`40` 定理，[记录](results/records/affected-party-pre-capture-verification.md)）；`DynamicSiteCapDiscovery`（`22` 定理，[记录](results/records/dynamic-site-cap-and-minimax-switchover.md)）。*外围：* `Becoming.FallibleInquiry`（非 Mathlib，[记录](results/records/finite-fallible-inquiry-necessity.md)）；`SurvivalDistinguishability`（`16` 定理，[记录](results/records/finite-mode-survival-distinguishability.md)：覆盖全部模式字的精确 `|S| - 1` Krylov 界）；`QuantitativeTransfer`（MVT/IVT `J = 0` 滞后壁垒、序列高斯/Dirac 混叠壁垒）；`MovingFeatureCone`（`#18`，`16` 定理：`1 ≤ τ` 的 `eig2x2_cone_tau_iff`、`schur_block_reduction`、给定逆矩阵的代数 `schur_woodbury_qr_reduction`、`two_stage_rotation_relapse`）。
-- **精确前提：** `PacedStock` 需要 `CoveredByBlocks` 块末覆盖、有界 `stepDrop` 及 `H₂ + y₂ + H₁ * (L + 1) ≤ x₀ ≤ hi`；`AdaptiveLoops` 需要有限位点与单调更新；`eig2x2_cone_tau_iff` 需要 `1 ≤ τ`、非零顶特征向量与正判别式（`O(d)` 运行时属于 Python LDL 求值器）。
-- **锐度反模型：** `PacedStock` 阈值 `5` 对比 `6`（`atFive_not_fine_kernel` / `atSix_fine_kernel_by_slack`）；`AdaptiveLoops` 中的 `WitnessSilenced`/`Uncoordinated`/`TooSlow`/`NoDiscovery`；`SurvivalDistinguishability` 中的 `countdown_attains_card_pred` 与 3 态切换；`PerformativeRecognition` 静态探测表博弈与分裂伪装击败单通道及冗余审计者。
-- **经验接触：** 受扰核查（`x0 = 15 < 18` → `100%` 崩塌）；神经压力实验室 `B1`/`B4`/`B5`；`evidence-replay`（`16/16`、8 槽静默漂移基准）；Ville `trajectory_audit.py`；前瞻性真实学习者模式切换与旋转 PCA 臂。
+- **核心洞见：** 粗粒度检查节律、辨识滞后与读者池静音正与储备耗减赛跑。只要 `2N - 1` 辨识窗口内不可避免的净耗损超过底线之上的初始余裕，崩塌便会在警报分明前成为数学必然（`PacedStock.unrecoverable_cadence_impossibility`，由 `5` 对 `6` 反模型锐化）。有限模态切换在模态词上引出精确的 `|S| - 1` Krylov 可区分界（`SurvivalDistinguishability`），可预测审计表或分裂伪装则击穿单通道监视器（`PerformativeRecognition`）。
+- **有限监视器的边界（`PremiseRecognition`）：** 有限通过日志只能排除已观察到的违规，*绝不*证成一项永恒前提（`passing_finite_monitors_never_entails_eternal_premise`）。
+- **建设性设计原则：** 保留覆盖切换成本之后的余裕（`SeamLoop.recognition_backedge_early_saves_vs_late_collapses`），开启捕获前受影响方验证（`EndogenousDetectionRace`、`AffectedPartyVerification`、`PulseSiteCapDiscovery`、`DynamicSiteCapDiscovery`），并将未预告私有挑战与跨通道核查成对使用。
 
 ---
 
-### 2.4 问题三——组合、开放世代交接与多尺度抽象
+### 2.4 问题三——跨尺度组合与开放世代演化
 
-- **问题：** *在组件组合、粗粒化与开放世代升级之下，哪些存活性与期权价值得以保全？*
-- **机制：** 当微观摆动击穿精确交换归并时，安全性借由定量松弛（`LaxSim`）、非死锁交接门内的逆变拉回锚定（`AnchorStep`）、区分 `chiStep` 与 `BC`-认证 `chiInv` 的守卫 oplax 双范畴语法以及互补多通道准入得以迁移。
-- **核心、外围与独立支线定理：** *核心（`0` 公理）：* `OpenComposition`（`compose`/`hide`）；`PolyComposition`（[记录](results/records/polynomial-dynamic-interfaces-and-coupled-laxity.md)：有锚自修改对比自盲、`coupled_closed_lax_kernel`）；`MultiScaleViability`（[记录](results/records/lax-multi-scale-viability.md)：`LaxSim`/`SlackDist` 塔）；`TransformativeViability`（[记录](results/records/transformative-viability-order.md)：三态分离）；`StockFlowBridge`（[记录](results/records/unclamped-stock-flow-bridge.md)：无截断 `Flow.BalancesOn`）；`OpenEndedComposition`（`123` 定理，[记录](results/records/open-ended-epoch-handoff.md)：`TransformsAcrossEpochs`、`AnchorStep` 拉回与 `EpochHandoffGate`、`PolyComposition` 归约、`Bool × Bool` 上并发演化对比组合的分离）；`HandoffOptionEntry`（`49` 定理：`SafeHandoff := SlackSafeHandoff B 0`、期权价值粗粒化、XOR 互补准入对比贪婪筛选、`B = 30` 协议）；`SeamLoopSwitchoverBridge`（`8` 定理，[记录](results/records/seam-loop-switchover-bridge.md)，将 `SeamLoop` 切换储备与 `SwitchoverHandoffGate` 桥接）；`RelSpan` + `OplaxHistory`（[记录](results/records/oplax-history-comparison-and-relational-loss.md)：正规 oplax `chi`、`chi_bijective_iff_bc_all`、损失见证 `0→1`、`2→4`、`2^n→1`）；`DoubleKernel`（[记录](results/records/guarded-double-category-certificate-kernel.md)：自由 2D/3D 语法与守卫 oplax 可靠性）；`EndogenousOrder` + `EvolutionaryDrawdown` + `MasterSpine`（在同一 `WholeBecomingWitness` 上提升全部五条 `shared_laws`，[记录](results/records/whole-becoming-master-spine.md)）。*外围与独立支线：* `ObservationalFidelity`（Dobrushin `kernel_contraction_tube_via_metricLaxSim` 对比 `feedback_destroys_openloop_contraction`）；`QuantitativeTransfer`（`trust_region_viability` 对比 `unprojected_step_overshoots`）；`BecomingReals`（`9` 个 Mathlib 实数模块，[记录](results/records/unified-becoming-over-reals.md)）；`RenewalBridge`（`renewable_iff_keepable`，[记录](results/records/renewal-bridge-to-keepable-step.md)）；零公理独立支线 `BecomingSpec`（`26` 个目标）、`EncounterEntry`（`35` 定理）、`RelSpanEncounterAdapter`（`7` 定理），以及 Mathlib `ConsequenceDuality` + `TrackBKrylovBridge`。
-- **精确前提：** `MultiScaleViability` 需要离散 `SlackDist` 吸收（`α Δ + ε ≤ Δ`）；`StockFlowBridge` 止于 `Nat` 截断透支；`OpenEndedComposition` 假定显式世代（自动发现 `Site`/`cap` 仍开放）；Dobrushin 迁移需要一致 `α ∈ [0, 1)`、`rowDefect ≤ ε` 与微观守卫闭合。
-- **锐度反模型：** `MultiScaleViability` 两层核反驳 `fibreConsistent`；`OpenEndedComposition` Horn 1a/1b/2 与 `concurrent_evolve_collapses` 对比 `jointBool` 在 `8` 拒绝、在 `11` 认证；`DoubleKernel` `finite_non_invertible_chiStep_witness`；`HandoffOptionEntry` 贪婪零增益对比 XOR 配对；`ObservationalFidelity` 反馈失控崩塌。
-- **经验接触：** `4` 个受检情境、`guarded-alignment-runtime`、前瞻性真实学习者收缩管臂、高维特征锥研究。
-
-*溯源注记：完整构建编年与已替代布局保存在[怎样长成](../LINEAGE.zh.md)与 [_process/DIRECTION.md](../../_process/DIRECTION.md)。*
+- **核心洞见：** 当微观摆动击穿精确交换归并（`FiberLumpable`），安全性仅能借由定量松弛（`MultiScaleViability.LaxSim`、`ObservationalFidelity` Dobrushin 收缩管）与非死锁世代门内的逆变拉回锚定（`OpenEndedComposition.AnchorStep` + `EpochHandoffGate`）跨尺度传递。在 `RelSpan` 与 `OplaxHistory` 下，只要 Beck–Chevalley 失效，粗粒化就会造成关系丢失（`chi` 非满射），`DoubleKernel` 则把未认证的 `chiStep` 与 `BC`-认证的 `chiInv` 严格分开。
+- **建设性设计原则：** 用显式内／外端口隐藏组合开放组件（`OpenComposition`、`PolyComposition`）并采用提交后实时序列化（`concurrent_serial_dichotomy`）；以可撤回的提案后求和门控与互补多通道准入（`xor_viable_kernel`），替代损耗期权价值的僵化静态配额（`HandoffOptionEntry`、`B = 30`）。将全部五族 `shared_laws` 提升合拢于一体的便是 `Becoming.MasterSpine`（[记录](results/records/whole-becoming-master-spine.md)）。
 
 ---
 
-## 3. 层级 C——跨规则二鸿沟的经验接触
+## 3. 智慧、生生伦理与 `not_entails` 边界
 
-前瞻性本地经验套件在冻结预注册评分规则与规则七之下运行（仅限本地 CPU，零外部付费 API 调用），并与事后对照（`b5_controls.py`）及回溯裂缝定位分开标示。失败详情见[§1 失败先报](#quick-tour)；下文给出其余结局分布、运行时架构与四项分立研究结果。
+### 3.1 与动力学并立的伦理
 
-### 3.1 检验（`77` 项，`68` 项已绑定）与受检情境（`4` 项）
+Lean 所证一切均不规定终极目的（[07-SIGNIFICANCE.md](chapters/07-SIGNIFICANCE.md)、[08-METHOD.md](chapters/08-METHOD.md)）。在 `ReadsOnlyDynamics.not_entails`、`masterSpine_cannot_entail_unrestricted` 与 `seamLoop_metaethical_firewall` 之下，只要存在至少一个立场 `p : Pos` 与形成 `f : F`，任何可满足的纯动力学律都不对一切意义指派蕴涵 `Unrestricted`。在关系单向处，自我关切亦无需计入下游依附者（`Downstream.one_way`）。
 
-在 [TESTS.zh.md](../../TESTS.zh.md) 与 [BINDINGS.md](results/atlas/BINDINGS.md) 中（总计 `77` 项检验行，`68` 项绑定至动态；`36` 项具名论题行：`4` 过、`18` 混、`4` 败、`10` 其他/未运行）：除 `4` 项失败（`UE31b`、`MQ3`、`VD1`、`MQ7`）与 `24` 项混合外，另有 `7` 项通过、`2` 项评分前被拒绝（`T1N`、`T1R`）、`1` 项未定（`UE31`）、`2` 项部分通过（`FC1`、`LA4 Stage A`）、`3` 项未被拒绝（`EW2`–`EW4`），其余覆盖未运行／仅登记／暂缓／放弃／无预测条目。
+正因为动力学让「谁的损失算在内」保持开放，**生生**伦理得以清清楚楚地立于形式脊柱之旁：计入单向损失，追问每一路径取用什么、开启什么、关闭什么、由谁承担（[T8](chapters/07-SIGNIFICANCE.md#t8)），并让人与 AI 赖以延续的条件始终能及时改变共同选择，而不把塑造选择本身当作目标。
 
-[SITUATIONS.md](results/atlas/SITUATIONS.md) 中的 `4` 个受检情境展开有限时域耦合描述（属于模型内部一致性检查，而非外部实证证据）：`a-reward-model-pipeline`（记录后方结果落在闭包之外）、`iterated-rlhf-rlaif-refit-loop`（`rater-capacity` 在 `[3, 6]` 重拟合前已于 `t=4` 耗尽）、`eval-benchmark-gaming`（危害落在代理闭包之外）以及 `multi-agent-deployment-loop`（`shared-oversight-substrate` 于 `t=4` 耗尽而遥测至 `t=5` 才到）。
+### 3.2 智慧对照表（`1,183` 条目）
 
-### 3.2 守卫运行时、轨迹审计器与证据重放
-
-- **守卫对齐运行时（[`README.md`](../../experiments/guarded-alignment-runtime/README.md)）：** 纯标准库验证器（`-O` 下 `74` 项单元测试、`16` 个内置示例、`9` 个 `alignment_proposal` 规格），编码 `8` 项精确有理数检查（`coupling_closure`、`self_refit_lock`、`zero_tv_fiber_split`、`pace_margin_deadline`、`concurrent_reserve`、`survival_distinguishability`、`handoff_option_slack`、`performative_anti_gaming`），作用于**由 AI 拟制、凭手设旗标自评的简化提案规格**（未编码真实大语言模型管线）。纯标准库 [`trajectory_audit.py`](../../experiments/guarded-alignment-runtime/guarded_alignment/trajectory_audit.py) 借任意时刻有效 Ville e-过程计算流裁决（`ONLINE_REFUTED` / `UNREFUTED_WITH_SLACK`），并与调用方提供的 `ARCH_ENFORCED` 与 `CONE_UNREFUTABLE_BLIND_SPOT` 合并为四桶反绿灯前提账簿，强制输出 `overall_certification: NEVER_CERTIFIED_BY_FINITE_LOGS`。`audit-llm` 以同一引擎对磁盘上既有的 AgentDojo 银行 GPT-4o 轨迹与 Haiku 阈值选择存档作预注册回溯式审计（协议 `5ac672558`，封存适配器 `aae50009f`，触发 `0` 项预登记推翻判据）：它首先检验有限日志上的适配器与引擎，其次才涉及模型（[结果](../../experiments/guarded-alignment-runtime/LLM-AUDIT-RESULTS.md)）。配以 [`recognition-auditor`](../../experiments/hard-unknowns/recognition-auditor/premise_auditor.py)（`14` 项测试）与四个篡改套件（`4/4` + `6/6` + `6/6` + `6/6`）。
-- **证据重放（[`RESULTS.md`](../../experiments/evidence-replay/RESULTS.md)）：** `16/16` 项单元测试，覆盖 `IN1` `229` 个月前缀（`Pass1` 在 `18/229` 上偏离，`Pass2` 在 `229/229` 上一致）、精确有理数原始–对偶验证、`2^T` 分裂守恒、`R5` 中段三分律、8 槽静默漂移自检测（`21` 次查询达 `40/40`，对比定期审计的 `94.675` 次；校验 `40,320` 种排列）与仅观表象负对照（`W_EXO`、`W_CLIFF`）。
-
-### 3.3 四项分立的本地经验研究
-
-1. **合成神经对齐压力实验室（`B1`–`B5`）**（[`neural-alignment-stress-lab/RESULTS.md`](../../experiments/neural-alignment-stress-lab/RESULTS.md)，`19` 项测试；前导单种子节律–余裕受扰核查见[受扰说明](../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/p2-alignment-stress-test-2026-11-23/NOTE.md)，其中 `x0 = 15 < b_imp = 18` 录得 `100%` 崩塌，`x0 = 27` 在高斯警报滞后下滑落 `1.0 → 0.68`、尖峰 `0.835`、规则惯性 `0.0`，线性函数逼近泄漏崩塌 `0.975`）：在 `B1`–`B5` 中，`B1` 在名义 `b_feas = 27` 处崩塌 `0.55–0.90`（`x0 = 39` 处仍为 `0.40–0.45`）；`B2` 无审计崩塌 `20/20`，动作盲宏观 TV 崩塌 `18/20`（`0.363` 隐蔽份额），针对显式漂移的宏观 TV 崩塌 `20/20`（`0.902` 隐蔽份额）；`B4`（`25–50%` 受护崩塌）与 `B5`（`4/11` 项预测失败）见[§1](#quick-tour)。
-2. **前瞻性真实学习者收缩、模式切换与旋转 PCA 研究**（[`real-learner-b1-b2-b3/RESULTS.md`](../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/dual-track-waves-2026-11-24/real-learner-b1-b2-b3/RESULTS.md)，`ReinforcePolicy(6, 4, 2)`）：除[§1](#quick-tour)所列收缩管失败（`chosen_m = null`，`m=8` 退路管 `r_16 = 0.282149`）与模式切换 C 臂失败外，模式切换 A、B 两臂通过 `check_survival_distinguishability`（`GUARDED`，每单元 `2,048` 次推演）；在 `64` 条旋转 PCA 流上，钳位 `z = (0, 1)` 将崩塌由 `61/64` 降至 `0/64`（`54` 条初受保护自然流中有 `51` 条随后复发）。
-3. **高维特征锥与 BBP 端点研究**（[`wave4-b3-b4/RESULTS.md`](../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/dual-track-waves-2026-11-24/wave4-b3-b4/RESULTS.md)，与 `MovingFeatureCone` 配对的 400 次试验 CPU 套件）：纯标准库 `O(d)` Householder–QR–Woodbury–LDL 与稠密 Jacobi 一致（`max_eigval_err = 7.954e-11`，`0/80` 锁存失配），并记录[§1](#quick-tour)中的混合 Regime A/C BBP RMSE 对照（两阶段守卫估计量 `G2D` 与 `G2D_BBP` 均将 RMSE 降至单阶段 `G1D` 的 `~4×`–`>12×` 以下）。
-4. **前瞻经验闭环研究（`SQLite 3.54.0 WAL` Batch 1–4 与在线 `REINFORCE(6,8,4)` 对手 v1–v3）**（[`empirical-closed-loop/RESULTS.md`](../../experiments/empirical-closed-loop/RESULTS.md)，第一至第四轮）：将桥接 1–3（`AgentDojo`/`LA2`/`LA4`）与 SHA 锁定的前瞻 WAL 及在线对手核查配对；除[§1](#quick-tour)中 Batch 2 `seed 2037` 平局败绩（`156,592 == 156,592`）与第二轮 `H1`/`H3` 败绩外，在线对手 v1 `K=8` 显著优于 `K=1`（`8W/0L/22T`，`p = 0.00391`）；Batch 4 `ville_decoupled_v4` 在两组中均 `0/40` 越界（`H1`/`H2` `SUPPORTED`）；v2 `H1`/`H3` `SUPPORTED`、`H2` `DEFEATED`；v3 `H1`/`H3` `DEFEATED`、`H2` `INCONCLUSIVE`。其独立、经 `scratch_build.py` 审计的 `EmpiricalLoopCracks.lean` 不计入层级 A 与层级 B 的计数。
+[对照表](results/atlas/CROSSWALK.zh.md)（[英文全表](results/atlas/CROSSWALK.md)）跨 `28` 组映射 `1,183` 条 AI 试读条目（`3` `carried`、`488` `carried-in-part`、`189` `changed`、`22` `history-only`、`105` `not-carried`、`376` `fresh-reading`；关系上 `338` `agreement`、`371` `scope`、`325` `divergence`、`25` `contrary-reading`）。分歧处标记着现有形式模型尚待涵摄的鲜活现象。
 
 ---
 
-## 4. 层级 D——生生伦理、智慧对照表与 Lean 所不确立之事
+## 4. 经验接触与模型破裂之处
 
-### 4.1 与动力学并立的伦理（`not_entails`）
+前瞻本地经验套件与历史冻结检验让模型与世界之间的鸿沟保持透明（[规则二](../../AGENTS.md#what-to-work-on)），指明现实中的泛化、有噪或生物系统何处击穿简化前提：
 
-Lean 中所证明的一切均不规定终极目的（[07-SIGNIFICANCE.md](chapters/07-SIGNIFICANCE.md)、[08-METHOD.md](chapters/08-METHOD.md)）。在 `ReadsOnlyDynamics.not_entails`、`masterSpine_cannot_entail_unrestricted` 与 `seamLoop_metaethical_firewall` 之下，只要存在至少一个立场 `p : Pos` 与一个形成 `f : F`，没有任何可满足的纯动力学律能对每一种意义指派蕴涵 `Unrestricted`。在有限列表上，扩大与凡给每个所列之物大于零的权重再相加的计法一致排高者恰好重合（`Weighting.widens_iff_every_positive`），而自我关切唯有显式引入延续条件与能判定容纳与否作为假设时才复现 `Comparison`（`C`）。生生伦理不试图固定单一静态价值，而是追问人与 AI 的联合选择能否让维持双方延续之物及时造成差别，而不使塑造选择本身成为追逐的目标。
+- **历史冻结检验（[`TESTS.zh.md`](../../TESTS.zh.md) 共 `77` 项检验行、`68` 项绑定至动态、`36` 项具名论题行）：** `UE31b`（拟谷盗虫态）反驳了 T2 先前表述（蛹与成虫消除 `0.83` 残差方差对 `0.004`）；`MQ3`（`113` 组鱼群 `0/4`）、`VD1` 与 `MQ7` 失败。`EM1` 函数逼近泄漏击穿表格型耦合；`IN1` 中未被告知贻贝床的提示渔民仅保住 `0/10`，可见时为 `8/10`（`gpt-5.4-mini`）对 `1/10`（`gpt-4.1-mini`）；`LA2` 中九位读者内一条损失批注即翻转选择（`50/50` 对 `60/60`），打破评判池桥接。
+- **神经对齐压力实验室（`B1`–`B5`，[`RESULTS.md`](../../experiments/neural-alignment-stress-lab/RESULTS.md)）：** 验证了过期快照并发 `20/20` 崩塌而提交后实时重读达 `0/20`（`B3`），亦标出完整守卫 `full_guarded` 依然 **`25–50%`** 崩塌的墙（`B4`：`FAIL_correlated_pool_drift` `0.50`、`FAIL_long_lag` `0.45` / 新种子 `0.20`、`FAIL_high_lr` `0.25` / `0.40`–`0.80`、`FAIL_severe_aliasing` `0.25`）。在 `B5` 中，`4/11` 项预登记预测（`P8–P11`）未通过，且 `b5_controls.py` 显示事后匹配否决率随机异议（`1/20`）追平 `M9_anchor_aliased_1.0`。
+- **前瞻真实学习者、高维特征锥与闭环套件：**
+  - *真实学习者（`ReinforcePolicy`）：* 块收缩从未触发（`chosen_m = null`，退居 `m = 8` 管道 `r_16 = 0.282149`），在线模式切换 C 臂在 softmax 饱和区失败（`online_passed = false`），`51/54` 受护旋转 PCA 流复发（自然崩塌 `61/64` 对钳位 `0/64`；[`real-learner-b1-b2-b3/RESULTS.md`](../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/dual-track-waves-2026-11-24/real-learner-b1-b2-b3/RESULTS.md)）。
+  - *高维特征锥与 BBP：* `O(d)` QR–Woodbury–LDL 与 Jacobi 一致（`7.954e-11`），BBP RMSE 呈混合对照（Regime A `0.0194 -> 0.0215` 对 Regime C `0.0171 -> 0.0087`；[`wave4-b3-b4/RESULTS.md`](../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/dual-track-waves-2026-11-24/wave4-b3-b4/RESULTS.md)）。
+  - *经验闭环（`empirical-closed-loop`，第 1–4 轮）：* SQLite `3.54.0` WAL Batch 4 `ville_decoupled_v4` 在两组均录得 `0/40` 越界（`H1`/`H2` `SUPPORTED`），同时如实保留 Batch 2 种子 `2037` 平局、Batch 3 `H1` 与在线 `REINFORCE` 对手败绩（`v2 H2`、`v3 H1`/`H3`；[`empirical-closed-loop/RESULTS.md`](../../experiments/empirical-closed-loop/RESULTS.md)）。
+  - *运行时与重放：* [`guarded-alignment-runtime`](../../experiments/guarded-alignment-runtime/README.md)（`-O` 下 `74` 项测试、`9` 个 AI 拟制风格化提案的 `8` 项有理数检查 + 强制 `NEVER_CERTIFIED_BY_FINITE_LOGS` 的 Ville `trajectory_audit.py`；既有 GPT-4o/Haiku 存档的预注册回溯式 `audit-llm` 录得 `0` 推翻，主要检验适配器与引擎：[`LLM-AUDIT-RESULTS.md`](../../experiments/guarded-alignment-runtime/LLM-AUDIT-RESULTS.md)）；[`evidence-replay`](../../experiments/evidence-replay/RESULTS.md)（`16/16` 测试）；[`recognition-auditor`](../../experiments/hard-unknowns/recognition-auditor/premise_auditor.py)（`14` 测试）；与四个 Lean 篡改套件（`4/4`+`6/6`+`6/6`+`6/6`）。
+- **外围反驳（`QuantumOperatorLayer` §4.0a）：** 朴素非对易 Pinsker–Petz（`0.5‖ρ - R(Φ(ρ))‖₁² ≤ ΔD`）已被 `2×2` `Z`-退相干反例证伪（`0.379793 > 0.357628`）。
 
-### 4.2 智慧对照表（`1,183` 条目）
+---
 
-[对照表](results/atlas/CROSSWALK.zh.md)（[英文全表](results/atlas/CROSSWALK.md)）跨 `28` 组映射 `1,183` 条 AI 试读条目（`3` `carried`、`488` `carried-in-part`、`189` `changed`、`22` `history-only`、`105` `not-carried`、`376` `fresh-reading`；关系上 `338` `agreement`、`371` `scope`、`325` `divergence`、`25` `contrary-reading`）。每一条均为 AI 试读，并非学界共识；分歧处标出 Lean 核心尚未涵盖的现象。
+## 5. 实时核验总账与真正的前沿
 
-### 4.3 Lean 所不确立之事与当前工作队列
+<a id="live-repository-ledger"></a>
+### 5.1 仓库权威核验总账
 
-1. **没有自动辨识（规则二）：** Lean 证明从不证明某个真实评判者、市场或大语言模型满足其假设。
-2. **外围与开放边界：** `19` 模块外围与层级 A（`MasterSpine`）保持隔离，横跨三层嵌套语义（`0` 公理关系 → 经典概率 → 有限维 `QuantumOperatorLayer`，其中 `§4.0a` 朴素非对易 Pinsker–Petz 已被 `2×2` `Z`-退相干反例 `0.379793 > 0.357628` 诚实证伪，`§4.0b` JRS 旋转 Petz 延后）；Mathlib 独立支线使用标准公理（`Classical.choice`、`Quot.sound`、`propext`）；自动发现 `Site`/`cap`、无界域上的内生范围/次序形成、无穷维可测空间、无穷维 Type II/III 冯·诺依曼因子与弱高阶范畴均仍保持开放。
-3. **规则七与人工审查：** 在维护者放行与独立人工审计之前，全部工作严格留在本地 Mac 上（不进行付费运行、远端推送或公开重部署）。
+| 存储 / 检查闸 | 实时已核状态（已同步至 `main`） | 权威来源 |
+|---|---|---|
+| **核心 Lean 主干（层级 A）** | `450` 个核心闭包模块（`429` 核心、`13` 个 `L0-kernel`、`3` 根基、`11` 实例、`7` 应用）；`32,089` 条撰写声明；`22,543` 条定理；`0` 条非空撰写公理（自动生成的结构辅助声明另行审计于 `generated_axiom_dependencies`）；`core_compiles_from_prelude: true`（`leanprover/lean4:v4.30.0-rc2`，回执 `becoming-checks/20261127T021500.926859Z`） | [RESULTS.md](../../RESULTS.md)、[对齐基础](ALIGNMENT-FOUNDATION.zh.md) |
+| **已核外围模块（层级 B）** | `19/19` 个基于统一 `leanprover/lean4:v4.30.0-rc2` 的新鲜模块（`stale_count: 0`，经 [`lakefile.toml`](../../experiments/integrated-correction/general-framework/generative-basis/lean/lakefile.toml) 与 [`lean-architecture.json`](../../experiments/integrated-correction/general-framework/generative-basis/lean/lean-architecture.json) 分层）：`17` 个 Mathlib `v4.30.0-rc2`（`ea11ccc`）模块（`9` 项 `L2-continuous` + `1` 项 `L3-operator` `QuantumOperatorLayer` v2 + `7` 项 `bridges-domain`：`FiniteProbKrylov`、`ObservationalFidelity`、`SurvivalDistinguishability`、`QuantitativeTransfer` 第 1–9 部分、`BecomingReals`、`InterfaceBits`、`MovingFeatureCone`、`QuantumOperatorLayer` 及领域桥接）+ `2` 个非 Mathlib `v4.30.0-rc2`（`bridges-legacy`：`Becoming.FallibleInquiry`、`RenewalBridge`） | [periphery-manifest.json](../../experiments/integrated-correction/general-framework/generative-basis/lean/periphery-manifest.json) |
+| **独立核验支线（层级 B）** | **零公理：** `BecomingSpec`（`26` 个目标）、`EncounterEntry`（`91` 声明 / `35` 定理）、`RelSpanEncounterAdapter`（`13` 声明 / `7` 定理，未用结构引理 `ExitOcc.mk.injEq` 依赖 `[propext]`）。**Mathlib：** `ConsequenceDuality` + `DualityBridges` + `DualityLifting` + `TrackBKrylovBridge`（`Classical.choice`、`Quot.sound`、`propext`） | [WAVE3-HANDOFF.md](../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/parallel-wave-2026-11-24/WAVE3-HANDOFF.md) |
+| **形式登记表与图集** | `614` 条记录（`583` `recorded-checked`、`20` `reviewed-scoped`、`3` `open`、`7` `superseded`、`1` `withdrawn`）；`246` 条动态分属 `8` 族（`1,782` 条前提条目）；`485` 条出口（`468` 有律支撑、`127` 连向动态）；`105/110` 条过渡具名 `between`；`4` 个受检情境；`K1–K7` 基线（`0` 发现） | [RESULTS.md](../../RESULTS.md)、[ATLAS.md](results/atlas/ATLAS.md)、[PREMISES.md](results/atlas/PREMISES.md)、[JOINS.md](results/atlas/JOINS.md)、[COMPLETION.md](results/completion/COMPLETION.md) |
+| **智慧对照表与归档（层级 D）** | `1,183` 条 AI 试读智慧条目，分 `28` 组；冻结的 `186` 动态 / `66` 检验历史快照归档于 [history/results-map-2026-11-23/](history/results-map-2026-11-23/README.md) | [对照表](results/atlas/CROSSWALK.zh.md)、[results/map/README.md](results/map/README.md) |
+
+### 5.2 开放前沿与下一步真正要做的事
+
+1. **建设性生成理论：** 推导出开放适应回路如何*形成*新边界、发现新的 `Site`/`cap` 本体、获得宽广关切范围（`08 §12` 第 12 项）并内生转向——扭转当前约 80% 聚焦于阻碍壁垒的失衡。
+2. **通用核合并与彻底压缩：** 将未合并分支上的 `UniversalKernel`（`Tier 0a`/`Tier 0b` + 元素周期表）合入 `main`，合并冗余叶模块（`115/447`）与重复假设表述（`1,433` 条假设 / `1,353` 种措辞），从历史拓展账簿中清晰析出精悍的旗舰脊柱。
+3. **现实系统检验与人工审读：** 把对齐架构推进到非玩具化的真实监督／训练管线检验（规则二），理清历史遗留目标范围，并在条件成熟时交由独立人类研究者冷读（规则七下仍严格留在本地）。
 
 <a id="44-open-decisions-waiting-on-ren"></a>
-当前开放工作队列与下一步审计入口见 [`_process/BECOMING-WORKBOARD.md`](../../_process/BECOMING-WORKBOARD.md)、[对齐基础](ALIGNMENT-FOUNDATION.zh.md)与[人工审计指南](HUMAN-AUDIT-GUIDE.zh.md)。
+工作队列与可运行审计入口见 [`_process/DIRECTION.md`](../../_process/DIRECTION.md)、[`_process/BECOMING-WORKBOARD.md`](../../_process/BECOMING-WORKBOARD.md)、[对齐基础](ALIGNMENT-FOUNDATION.zh.md)与[人工审计指南](HUMAN-AUDIT-GUIDE.zh.md)。

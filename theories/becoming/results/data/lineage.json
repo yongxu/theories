@@ -2187,7 +2187,7 @@
    },
    "evidence": [
     {
-     "path": "AGENTS.md",
+     "path": "_process/history/2026-11-27-instructions/AGENTS-before-27-november.md",
      "locator": "## What we are doing (line 5)",
      "quote": "We are drawing a map of how anything forms, persists, changes and ends, so that humans and AI can see the way together.",
      "private": false

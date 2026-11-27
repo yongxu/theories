@@ -262,20 +262,22 @@ class LandingPageTests(unittest.TestCase):
         self.assertIn(f'| 正文约 {zh_fronts.zh_time(body)}，注释另计 |', landing)
 
     def test_the_template_says_the_aim_and_its_governing_clauses_as_the_english_screen(self):
-        """The Chinese screen's template, aligned to _process/DIRECTION.md (25 November 2026):
-        Lean-first core, three cooperating layers, AGENTS.md aim, not_entails firewall, Rule 2 boundary,
-        and each governing clause once on the page."""
+        """The Chinese screen's template, reoriented 27 November 2026 around the four true objectives:
+        compositional theory across scales, AI alignment & escaping meta-attractor, no-guardian public map,
+        and wisdom & 生生 beside dynamics, keeping not_entails and Rule 2 as discipline floor."""
         text = re.sub(r'<!--.*?-->', '', (ROOT / zh_fronts.TEMPLATE).read_text(encoding='utf-8'), flags=re.S)
         self.assertIn('人与 AI 赖以延续的，始终及时地对他们怎样一同选择造成差别；塑造他们怎样选择，也不成为他们为之而选的', text)
         for required in (
             'Lean 4 形式化证明为核心',
-            '耦合适应系统对齐理论',
-            'Lean 4 前提与反例账簿',
-            '与动力学并立的智慧与生生伦理',
+            '跨尺度的适应系统组合理论',
+            '面向 AI 对齐与跳出元吸引子',
+            '无需守护者的可核验公共地图',
+            '智慧、共同生活与生生伦理',
             'not_entails',
             '生灭变化之外没有应当',
             '规则 2',
-            'b5_controls.py',
+            'TESTS.zh.md',
+            'neural-alignment-stress-lab/RESULTS.md',
         ):
             self.assertIn(required, text)
         self.assertEqual(text.count('义以英文版为准'), 1)
