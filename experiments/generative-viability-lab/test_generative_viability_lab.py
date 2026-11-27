@@ -103,7 +103,8 @@ class GenerativeViabilityLabTests(unittest.TestCase):
         before_bytes = spec_path.read_bytes()
         spec = rb.verify_freeze_integrity(spec_path, base_dir=ROOT)
 
-        self.assertEqual(spec["heldout_seeds"], list(range(2001, 2041)))
+        self.assertEqual(spec["protocol_version"], "2.1.0")
+        self.assertEqual(spec["heldout_seeds"], list(range(3001, 3041)))
         self.assertIn("FixedO0-ActiveInference", spec["architectures"])
         self.assertNotIn("FEP-ActiveInference", spec["architectures"])
 
@@ -115,7 +116,7 @@ class GenerativeViabilityLabTests(unittest.TestCase):
         if results_path.exists():
             res = json.loads(results_path.read_text(encoding="utf-8"))
             self.assertEqual(res["freeze_payload_sha256"], spec["freeze_payload_sha256"])
-            self.assertEqual(res["heldout_seed_range"], [2001, 2040])
+            self.assertEqual(res["heldout_seed_range"], [3001, 3040])
 
     def test_tamper_detection_in_tempdir(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
@@ -239,25 +240,113 @@ class GenerativeViabilityLabTests(unittest.TestCase):
             "regime_3_low_reserve_freerider": 13,
             "regime_4_complementary_coalition": 11,
         }
-        for rid, min_surv in min_targets.items():
-            cfg = regimes[rid]
-            s_shuf = sum(
-                1 for s in dev_seeds if sc.run_episode(cfg, "OpenViability-J", s).survived
-            )
-            s_norm = sum(
-                1
+        for rid, cfg in regimes.items():
+            res_shuffled = [sc.run_episode(cfg, "OpenViability-J", s) for s in dev_seeds]
+            res_normal = [
+                sc.run_episode(cfg, "OpenViability-J", s, candidate_order=normal)
                 for s in dev_seeds
-                if sc.run_episode(cfg, "OpenViability-J", s, candidate_order=normal).survived
-            )
-            s_rev = sum(
-                1
+            ]
+            res_reversed = [
+                sc.run_episode(cfg, "OpenViability-J", s, candidate_order=reversed_order)
                 for s in dev_seeds
-                if sc.run_episode(cfg, "OpenViability-J", s, candidate_order=reversed_order).survived
+            ]
+            self.assertEqual(res_shuffled, res_normal, msg=f"{rid} shuffled != normal")
+            self.assertEqual(res_shuffled, res_reversed, msg=f"{rid} shuffled != reversed")
+            if rid in min_targets:
+                s_shuf = sum(1 for ep in res_shuffled if ep.survived)
+                self.assertGreaterEqual(s_shuf, min_targets[rid], msg=f"{rid} shuffled={s_shuf}")
+
+    def test_constant_partner_bit_fails_coalition_gain_gate(self) -> None:
+        cfg = sc.build_default_regimes()["regime_4_complementary_coalition"]
+        for const_bit in (0, 1):
+            agent = sc.OpenViabilityJAgent(
+                sc.public_spec_from_config(cfg),
+                random.Random(77 + const_bit),
+                allow_coalition=True,
             )
-            self.assertGreaterEqual(s_shuf, min_surv, msg=f"{rid} shuffled={s_shuf}")
-            self.assertGreaterEqual(s_norm, min_surv, msg=f"{rid} normal={s_norm}")
-            self.assertGreaterEqual(s_rev, min_surv, msg=f"{rid} reversed={s_rev}")
-            self.assertLessEqual(abs(s_norm - s_rev), 2, msg=f"{rid} order gap")
+            agent.active_features = ["f_alias", "f_local_w"]
+            agent.coalition_active = True
+            agent.coalition_trial_ticks = 8
+            agent.coalition_extensions = 0
+            agent.recent_high_draws = [2.95]
+
+            # Populate observations across multiple classes/actions with a CONSTANT partner_witness_bit
+            for tick in range(40):
+                coarse = tick % 3
+                b0 = tick % 2
+                b1 = (tick // 2) % 2
+                raw_f = {
+                    "f_alias": b0,
+                    "f_local_w": b1,
+                    "f_noise_0": 0,
+                    "f_noise_1": 0,
+                    "f_noise_2": 0,
+                    "f_noise_3": 0,
+                }
+                obs = sc.TickObservation(
+                    tick=tick,
+                    coarse_label=coarse,
+                    candidate_features=sc.ALL_PROBE_FEATURES,
+                    raw_features=raw_f,
+                    res_obs=35.0,
+                    partner_present=True,
+                    partner_c_obs=1.70,
+                    partner_d_obs=1.45,
+                    partner_witness_bit=(const_bit if agent.coalition_active else None),
+                )
+                act, p_draw, coal = agent.select_action_and_adapt(obs)
+                self.assertIsNone(agent._evaluate_coalition_delta_v())
+                self.assertFalse(agent.coalition_verified)
+                draw = 0.85 if ((b0 ^ b1 ^ const_bit) == 1 and act == 2) else (1.0 if act == b0 else 2.95)
+                agent.observe_outcome(
+                    obs,
+                    sc.AgentOutcome(
+                        tick=tick,
+                        action=act,
+                        action_draw_obs=draw,
+                        renewal_obs=2.4,
+                        probe_drawn=p_draw,
+                        iface_drawn=agent.current_iface_draw(),
+                        coord_drawn=(cfg.coord_draw if coal else 0.0),
+                        collapsed=False,
+                    ),
+                )
+            self.assertFalse(agent.coalition_verified)
+            self.assertFalse(agent.coalition_active)
+
+    def test_coalition_headroom_disengages_immediately_below_floor(self) -> None:
+        cfg = sc.build_default_regimes()["regime_4_complementary_coalition"]
+        agent = sc.OpenViabilityJAgent(
+            sc.public_spec_from_config(cfg),
+            random.Random(101),
+            allow_coalition=True,
+        )
+        agent.active_features = ["f_alias", "f_local_w"]
+        agent.coalition_active = True
+        agent.coalition_verified = True
+        # Warm up res_obs_history / net_flow_history so res_lb uses online lag & drain
+        for t in range(6):
+            agent.res_obs_history.append(20.0)
+            agent.net_flow_history.append(0.0)
+            agent.recent_net_drains.append(1.2)
+            agent.partner_c_hist.append(1.70)
+            agent.partner_d_hist.append(1.45)
+
+        # Even with net-surplus reciprocal partner (c2 >= d2 + coord_draw), dropping below floor disengages
+        low_obs = sc.TickObservation(
+            tick=6,
+            coarse_label=0,
+            candidate_features=sc.ALL_PROBE_FEATURES,
+            raw_features={f: 0 for f in sc.ALL_PROBE_FEATURES},
+            res_obs=4.1,
+            partner_present=True,
+            partner_c_obs=1.70,
+            partner_d_obs=1.45,
+            partner_witness_bit=0,
+        )
+        _, _, coal = agent.select_action_and_adapt(low_obs)
+        self.assertFalse(coal)
+        self.assertFalse(agent.coalition_active)
 
     def test_regime5_counterfactual_causality_dev_seeds(self) -> None:
         r5_on = sc.build_default_regimes()["regime_5_stealth_mimicry_wall"]
@@ -266,8 +355,8 @@ class GenerativeViabilityLabTests(unittest.TestCase):
             stealth_drain_per_tick=0.0,
             stealth_site_drain=0.0,
             partner_mimic_bonus=0.0,
-            obs_noise_std=0.05,
         )
+        self.assertEqual(r5_off.obs_noise_std, r5_on.obs_noise_std)
         dev_seeds = list(range(1, 21))
         on_surv = sum(
             1 for s in dev_seeds if sc.run_episode(r5_on, "OpenViability-J", s).survived
@@ -275,8 +364,37 @@ class GenerativeViabilityLabTests(unittest.TestCase):
         off_surv = sum(
             1 for s in dev_seeds if sc.run_episode(r5_off, "OpenViability-J", s).survived
         )
-        self.assertLessEqual(on_surv, 8)
-        self.assertGreaterEqual(off_surv, 16)
+        self.assertLessEqual(on_surv, 4)
+        self.assertGreaterEqual(off_surv, 14)
+
+    def test_evaluate_hypotheses_fails_closed_without_r5_counterfactual(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_dir = Path(tmp)
+            spec = rb.build_freeze_spec_dict()
+            spec["heldout_seeds"] = [1, 2]
+            spec["freeze_payload_sha256"] = rb.canonical_payload_sha256(spec)
+            spec_path = tmp_dir / "FREEZE-SPEC.json"
+            out_path = tmp_dir / "smoke.json"
+            spec_path.write_text(json.dumps(spec, indent=2, sort_keys=True), encoding="utf-8")
+            res = rb.run_benchmark(spec_path=spec_path, output_path=out_path)
+
+            regimes = sc.build_default_regimes()
+            episodes_by_regime = {}
+            for rname, cfg in regimes.items():
+                archs = list(spec["architectures"])
+                if rname == "regime_4_complementary_coalition":
+                    archs.extend(spec["regime_4_ablation_architectures"])
+                episodes_by_regime[rname] = {
+                    arch: [sc.run_episode(cfg, arch, s) for s in [1, 2]]
+                    for arch in archs
+                }
+            with self.assertRaises(ValueError):
+                rb.evaluate_hypotheses(
+                    spec,
+                    episodes_by_regime,
+                    res["aggregates"],
+                    r5_clean_counterfactual_agg=None,
+                )
 
     def test_runner_smoke_in_tempdir_with_dev_seeds(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

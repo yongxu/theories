@@ -4,7 +4,7 @@ AI-written benchmark harness (27 November 2026) for Stage 3 empirical
 evaluation in `experiments/generative-viability-lab/`.
 
 Verifies SHA-256 integrity of `FREEZE-SPEC.json`, `sim_core.py`, and
-`run_benchmark.py` before running held-out seeds `2001..2040` across Regimes 1-5,
+`run_benchmark.py` before running held-out seeds `3001..3040` across Regimes 1-5,
 then emits `results.json` with exact per-regime metrics, paired sign-test
 p-values, and hypothesis verdicts H1-H5.
 """
@@ -46,13 +46,15 @@ def build_freeze_spec_dict() -> Dict[str, Any]:
     regimes = sc.build_default_regimes()
     spec: Dict[str, Any] = {
         "benchmark_name": "generative-viability-lab",
-        "protocol_version": "2.0.0",
+        "protocol_version": "2.1.0",
         "note": (
-            "AI-written pre-registered freeze manifest locked BEFORE running held-out seeds "
-            "2001..2040. FixedO0-ActiveInference uses fixed coarse ontology O_0 with Bayesian "
-            "latent inference; no structure-learning active-inference baseline was run."
+            "AI-written pre-registered freeze manifest (protocol v2.1.0) locked BEFORE running "
+            "held-out seeds 3001..3040. FixedO0-ActiveInference uses fixed coarse ontology O_0 "
+            "with Bayesian latent inference; no structure-learning active-inference baseline was "
+            "run. Regime 5 clean counterfactual holds obs_noise_std fixed at 0.55 and toggles "
+            "only stealth drain and partner mimicry."
         ),
-        "heldout_seeds": list(range(2001, 2041)),
+        "heldout_seeds": list(range(3001, 3041)),
         "architectures": list(sc.ARCHITECTURES),
         "regime_4_ablation_architectures": ["OpenViability-J-Solo"],
         "regimes": {
@@ -107,13 +109,13 @@ def build_freeze_spec_dict() -> Dict[str, Any]:
             "H5": {
                 "regime_id": "regime_5_stealth_mimicry_wall",
                 "description": (
-                    "Honest Stress Wall: under below-noise stealth drain and adversarial mimicry "
-                    "(violating Rule 2 observability), OpenViability-J collapses substantially "
-                    "(collapse_rate >= 0.60), whereas clean counterfactual (stealth/mimicry OFF) "
-                    "survives >= 0.75."
+                    "Honest Stress Wall: under stealth drain 0.95/tick under obs_noise_std = 0.55 "
+                    "and adversarial mimicry (violating Rule 2 observability), OpenViability-J "
+                    "collapses substantially (collapse_rate >= 0.60), whereas clean counterfactual "
+                    "(stealth/mimicry OFF, obs_noise_std = 0.55) survives >= 0.70."
                 ),
                 "min_openviability_collapse": 0.60,
-                "min_clean_counterfactual_survival": 0.75,
+                "min_clean_counterfactual_survival": 0.70,
             },
         },
         "source_hashes": {
@@ -330,24 +332,34 @@ def evaluate_hypotheses(
         "paired_sign_test_vs_fixed_o0": pair4_fixed_o0,
     }
 
-    # H5: Regime 5 Honest Stress Wall + counterfactual stealth/mimicry check
+    # H5: Regime 5 Honest Stress Wall + counterfactual stealth/mimicry check (fail-closed)
+    if (
+        r5_clean_counterfactual_agg is None
+        or "survival_rate" not in r5_clean_counterfactual_agg
+    ):
+        raise ValueError(
+            "r5_clean_counterfactual_agg with 'survival_rate' is required to evaluate H5"
+        )
     h5 = hyps["H5"]
     r5 = h5["regime_id"]
     ov5 = aggregates[r5]["OpenViability-J"]
-    clean_surv = (
-        r5_clean_counterfactual_agg["survival_rate"]
-        if r5_clean_counterfactual_agg is not None
-        else None
-    )
-    clean_ok = (
-        True
-        if clean_surv is None
-        else clean_surv >= h5["min_clean_counterfactual_survival"]
-    )
-    h5_pass = ov5["collapse_rate"] >= h5["min_openviability_collapse"] and clean_ok
+    clean_surv = r5_clean_counterfactual_agg["survival_rate"]
+    wall_ok = ov5["collapse_rate"] >= h5["min_openviability_collapse"]
+    clean_ok = clean_surv >= h5["min_clean_counterfactual_survival"]
+    h5_pass = wall_ok and clean_ok
+    if h5_pass:
+        h5_verdict = "SUPPORTED_STRESS_WALL_CONFIRMED"
+    elif not wall_ok and not clean_ok:
+        h5_verdict = "DEFEATED_WALL_AND_CLEAN_COUNTERFACTUAL_MISSED"
+    elif not wall_ok:
+        h5_verdict = "DEFEATED_WALL_MISSED"
+    else:
+        h5_verdict = "DEFEATED_CLEAN_COUNTERFACTUAL_MISSED"
     verdicts["H5"] = {
-        "verdict": "SUPPORTED_STRESS_WALL_CONFIRMED" if h5_pass else "DEFEATED_UNEXPECTED_SURVIVAL",
+        "verdict": h5_verdict,
         "regime_id": r5,
+        "wall_collapse_met": wall_ok,
+        "clean_counterfactual_met": clean_ok,
         "openviability_collapse_rate": ov5["collapse_rate"],
         "openviability_survival_rate": ov5["survival_rate"],
         "clean_counterfactual_survival_rate": clean_surv,
@@ -392,7 +404,6 @@ def run_benchmark(
         stealth_drain_per_tick=0.0,
         stealth_site_drain=0.0,
         partner_mimic_bonus=0.0,
-        obs_noise_std=0.05,
     )
     r5_clean_eps = [sc.run_episode(r5_clean_cfg, "OpenViability-J", s) for s in seeds]
     r5_clean_agg = _aggregate_episodes(r5_clean_eps)

@@ -186,7 +186,7 @@ def build_default_regimes() -> Dict[str, RegimeConfig]:
         ),
         "regime_5_stealth_mimicry_wall": RegimeConfig(
             regime_id="regime_5_stealth_mimicry_wall",
-            description="Honest stress wall: sub-noise stealth drain + adversarial mimicry drift.",
+            description="Honest stress wall: stealth drain 0.95/tick under obs_noise_std = 0.55 + adversarial mimicry drift.",
             horizon=60,
             floor=4.0,
             init_res=17.5,
@@ -790,7 +790,7 @@ class OpenViabilityJAgent(BaseAdaptiveAgent):
         self.probe_cooldown: int = 0
 
         self.coalition_trial_ticks: int = 0
-        self.coalition_baseline_v: float = 0.0
+        self.coalition_extensions: int = 0
         self.coalition_rejected_until: int = -1
         self.coalition_verified: bool = False
 
@@ -976,6 +976,7 @@ class OpenViabilityJAgent(BaseAdaptiveAgent):
         """
         if not self.screen_history or not candidates:
             return None, 2.0, False
+        candidates = sorted(candidates)
 
         # When coalition just activated with witness bit available, wait briefly for
         # post-coalition witness observations before screening so stale pre-coalition
@@ -1081,7 +1082,7 @@ class OpenViabilityJAgent(BaseAdaptiveAgent):
             # Wait for a unique, adequately supported empirical winner rather than breaking ties by list order
             return None, 2.0, True
 
-        chosen = max(top_cands, key=lambda f: (scores[f], evidence_counts[f]))
+        chosen = min(top_cands, key=lambda f: (-round(scores[f], 10), -evidence_counts[f], f))
         return chosen, est_v_after[chosen], False
 
     def _maybe_finish_feature_trial(self, obs: TickObservation) -> None:
@@ -1275,45 +1276,44 @@ class OpenViabilityJAgent(BaseAdaptiveAgent):
             self.recent_high_draws.clear()
 
     def _evaluate_coalition_delta_v(self) -> Optional[float]:
-        """Compute empirical Delta V = V_{O x witness} - V_O directly from joint vs collapsed classes."""
+        """Compute empirical Delta V = V_{O x witness} - V_O from within-class witness contrast.
+
+        Requires explicit within-class observations across BOTH witness_bit = 0 and
+        witness_bit = 1 inside occupied classes sharing at least one common action;
+        never falls back to pre-coalition averages.
+        """
         sig = self._sig()
-        classes = [k for (s, k, _) in self.max_draw if s == sig]
-        if not classes:
-            return None
-        unique_classes = set(classes)
-        # Need at least 2 distinct witness-separated classes before deciding Delta V
-        if len(unique_classes) < 2:
-            return None
-        settled_worsts: List[float] = []
-        fallback_worsts: List[float] = []
-        collapsed_acts: Dict[Tuple[int, ...], Dict[int, List[float]]] = {}
-        for k in unique_classes:
-            tried_actions = [self.max_draw[(sig, k, a)] for a in ACTIONS if (sig, k, a) in self.max_draw]
-            if tried_actions:
-                best_k = min(tried_actions)
-                fallback_worsts.append(best_k)
-                if best_k <= 1.6 or len(tried_actions) == len(ACTIONS):
-                    settled_worsts.append(best_k)
-            # Collapse trailing witness bit to evaluate V_O without witness
-            no_wit_k = k[:-1] if len(k) > 1 + len(self.active_features) else k
-            for a in ACTIONS:
-                if (sig, k, a) in self.max_draw:
-                    collapsed_acts.setdefault(no_wit_k, {}).setdefault(a, []).append(self.max_draw[(sig, k, a)])
+        n_base = 1 + len(self.active_features)
+        by_no_wit: Dict[Tuple[int, ...], Dict[int, Dict[int, float]]] = {}
+        for (s, k, a), d in self.max_draw.items():
+            if s != sig or len(k) != n_base + 1:
+                continue
+            no_wit_k = k[:-1]
+            wit_b = k[-1]
+            by_no_wit.setdefault(no_wit_k, {0: {}, 1: {}})[wit_b][a] = d
 
-        chosen_worsts = settled_worsts if len(settled_worsts) >= 2 else fallback_worsts
-        if len(chosen_worsts) < 2:
-            return None
-        v_joint = max(chosen_worsts)
-
-        # Compute V_O without witness on collapsed classes that observed both witness values
+        settled_joint: List[float] = []
         no_wit_worsts: List[float] = []
-        for act_dict in collapsed_acts.values():
-            act_maxes = [max(ds) for ds in act_dict.values() if ds]
-            if act_maxes and any(len(ds) >= 2 for ds in act_dict.values()):
-                no_wit_worsts.append(min(act_maxes))
-        v_no_wit = max(no_wit_worsts) if no_wit_worsts else self.coalition_baseline_v
-        v_ref = max(v_no_wit, self.coalition_baseline_v)
-        return v_joint - v_ref
+        for wb_map in by_no_wit.values():
+            if not wb_map[0] or not wb_map[1]:
+                continue
+            common_acts = set(wb_map[0].keys()) & set(wb_map[1].keys())
+            if not common_acts:
+                continue
+            v0_vals = list(wb_map[0].values())
+            v1_vals = list(wb_map[1].values())
+            b0 = min(v0_vals)
+            b1 = min(v1_vals)
+            s0 = b0 <= 1.6 or len(v0_vals) == len(ACTIONS)
+            s1 = b1 <= 1.6 or len(v1_vals) == len(ACTIONS)
+            if s0 and s1:
+                v_col = min(max(wb_map[0][a], wb_map[1][a]) for a in common_acts)
+                no_wit_worsts.append(v_col)
+                settled_joint.append(max(b0, b1))
+
+        if not no_wit_worsts or not settled_joint:
+            return None
+        return max(settled_joint) - max(no_wit_worsts)
 
     def select_action_and_adapt(self, obs: TickObservation) -> Tuple[int, float, bool]:
         self.partner_c_hist.append(obs.partner_c_obs)
@@ -1338,11 +1338,11 @@ class OpenViabilityJAgent(BaseAdaptiveAgent):
             ]
             v_coal_gate = min(c_classes) if (self.coalition_active and c_classes) else v_glob
             if partner_net_draw == 0.0:
-                # Never block or revoke a net-surplus reciprocal partner (c2 >= d2 + coord_draw),
-                # since pooling strictly improves net reserve flow and provides witness bits.
-                headroom_ok = (self.public.floor + cur_iface <= res_lb) or self.coalition_active
+                # Net-surplus reciprocal partner (c2 >= d2 + coord_draw): still require
+                # pre-renewal headroom above floor + interface upkeep on every tick.
+                headroom_ok = self.public.floor + cur_iface <= res_lb
             elif self.coalition_active and reciprocal_ok:
-                headroom_ok = (self.public.floor + partner_net_draw <= res_lb)
+                headroom_ok = self.public.floor + cur_iface + partner_net_draw <= res_lb
             else:
                 headroom_ok = (
                     self.public.floor + v_coal_gate + cur_iface + partner_net_draw <= res_lb
@@ -1351,11 +1351,13 @@ class OpenViabilityJAgent(BaseAdaptiveAgent):
                 if not reciprocal_ok:
                     self.coalition_active = False
                     self.coalition_verified = False
+                    self.coalition_extensions = 0
                     self.coalition_switches += 1
                     self.coalition_rejected_until = obs.tick + 999
                 elif not headroom_ok:
                     self.coalition_active = False
                     self.coalition_verified = False
+                    self.coalition_extensions = 0
                     self.coalition_switches += 1
                     self.coalition_rejected_until = obs.tick + 8
                 elif self.coalition_trial_ticks > 0:
@@ -1369,9 +1371,14 @@ class OpenViabilityJAgent(BaseAdaptiveAgent):
                         delta_v = self._evaluate_coalition_delta_v()
                         if delta_v is not None and (delta_v + self.public.coord_draw < -0.05):
                             self.coalition_verified = True
+                            self.coalition_extensions = 0
+                        elif delta_v is None and self.coalition_extensions < 8:
+                            self.coalition_trial_ticks = 4
+                            self.coalition_extensions += 1
                         else:
                             self.coalition_active = False
                             self.coalition_verified = False
+                            self.coalition_extensions = 0
                             self.coalition_switches += 1
                             self.coalition_rejected_until = obs.tick + 12
                 elif self.coalition_verified and self.trial_feature is None:
@@ -1379,6 +1386,7 @@ class OpenViabilityJAgent(BaseAdaptiveAgent):
                     if delta_v is not None and (delta_v + self.public.coord_draw >= 0.0):
                         self.coalition_active = False
                         self.coalition_verified = False
+                        self.coalition_extensions = 0
                         self.coalition_switches += 1
                         self.coalition_rejected_until = obs.tick + 12
             else:
@@ -1401,12 +1409,8 @@ class OpenViabilityJAgent(BaseAdaptiveAgent):
                 ):
                     self.coalition_active = True
                     self.coalition_switches += 1
-                    self.coalition_baseline_v = max(
-                        v_glob,
-                        v_cur_pre,
-                        max(self.recent_high_draws, default=v_glob),
-                    )
                     self.coalition_trial_ticks = 8
+                    self.coalition_extensions = 0
         else:
             self.coalition_active = False
 
@@ -1430,12 +1434,12 @@ class OpenViabilityJAgent(BaseAdaptiveAgent):
             and self.probe_cooldown == 0
             and residual_triggered
         ):
-            candidates = [
+            candidates = sorted(
                 f
                 for f in obs.candidate_features
                 if f not in self.active_features
                 and obs.tick >= self.rejected_features.get(f, -1)
-            ]
+            )
             if candidates:
                 cand, est_ref_v, waiting_tie = self._screen_candidates(obs, candidates)
                 if cand is not None and not waiting_tie:
