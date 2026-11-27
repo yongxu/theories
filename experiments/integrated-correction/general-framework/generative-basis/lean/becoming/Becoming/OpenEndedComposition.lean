@@ -203,6 +203,13 @@ theorem constantEpoch_iff_transformsViably {K : Type} (W : Web F C) (Safe : Nat 
    fun ⟨hSafe, hMacro, hTurn⟩ =>
     ⟨hSafe, fun s t hs hst k hm => ⟨k, rfl, hMacro s t hs hst k hm⟩, hTurn⟩⟩
 
+/-- `TransformsViably` keeps every realized capability under its one reading. -/
+theorem transformsViably_forbids_retirement {K : Type} {W : Web F C} {Safe : Nat → Prop}
+    {cap : F → K} {T s t : Nat} {k : K} (tv : TransformsViably W Safe cap T) (hs : T ≤ s)
+    (hst : s ≤ t) (hadm : W.MacroAdmits cap (W.level s) s k) :
+    W.MacroAdmits cap (W.level t) t k :=
+  tv.2.1 s t hs hst k hadm
+
 /-- Epoch-wise substrate conditions are anchored to `origSafe` when each implies it. -/
 def SafeAnchored (Safe : Epoch → Nat → Prop) (origSafe : Nat → Prop) : Prop :=
   ∀ e t, Safe e t → origSafe t
@@ -405,6 +412,12 @@ theorem admits_mod_some (t : Nat) :
   | false => exact ⟨.fModA, rfl, admits_modA h⟩
   | true => exact ⟨.fModB, rfl, admits_modB h⟩
 
+/-- The emergent capability is realized at epoch 1 and is the replacement of nothing. -/
+theorem emergent_not_replacement :
+    (∃ t f, epoch t = true ∧ web.Admits (web.level t) t f ∧ cap1 f = .kEmergent) ∧
+    (∀ k0 : Cap0, ¬ Preserves.replaces k0 .kEmergent) :=
+  ⟨⟨1, .fEmerg, rfl, admits_emerg 0, rfl⟩, fun k0 => by cases k0 <;> exact id⟩
+
 /-- **Horn 1a, positive side.** The retiring run satisfies `TransformsAcrossEpochs`. -/
 theorem rigidLockIn_transformsAcrossEpochs :
     TransformsAcrossEpochs web epoch Safe CapAt capAt Preserves 0 := by
@@ -446,6 +459,12 @@ theorem rigidLockIn_fails_all_separating_caps {K' : Type} (cap' : Form → K')
     | fModA => exact sepModA hcap.symm
     | fModB => exact not_admits_modB rfl hadm
     | fEmerg => exact sepEmerg hcap.symm
+
+/-- The epoch-0 reading, kept for all time, is such a separating reading. -/
+theorem epoch0_reading_frozen_fails :
+    ¬ TransformsViably web (fun t => 1 ≤ web.level t .cSub) cap0 0 :=
+  rigidLockIn_fails_all_separating_caps cap0 (fun h => Cap0.noConfusion h)
+    (fun h => Cap0.noConfusion h) (fun h => Cap0.noConfusion h)
 
 /-- The frozen notion passes only with a reading fixed in advance that already identifies the
 legacy form with its later replacement (`cap1`). -/
@@ -519,6 +538,11 @@ theorem unanchored_selfRevision_certifies_any_collapse (W : Web F C) (origSafe :
   · cases Nat.lt_or_ge t T_dead with
     | inl hlt => exact hGood.2.2 t ht hlt
     | inr hge => exact hZero.2 t ht hge
+
+/-- The revised condition is not anchored to the original one wherever the original fails. -/
+theorem revisedSafe_not_anchored {origSafe : Nat → Prop} {t : Nat} (broken : ¬ origSafe t) :
+    ¬ SafeAnchored (revisedSafe origSafe) origSafe :=
+  fun anchor => broken (anchor true t trivial)
 
 end HornTwo
 
@@ -1506,6 +1530,11 @@ def base : AnchoredBase Bool (fun _ => Nat) (fun _ => Bool) (fun _ => Unit) (fun
   eta_bound _ hK := hK
   emits_on_warn _ _ _ _ hw := hw
 
+/-- The upgrade is not a `ModeRefines` step, for any warning level. -/
+theorem not_modeRefines (warnLevel : Unit → Nat) :
+    ¬ ModeRefines base (fun _ _ => [()]) (fun m x => sensor m () x) warnLevel false true :=
+  fun href => absurd (href.pre_le ()) (by decide)
+
 /-- **No static envelope.** No floor, environment bound, draw envelope, warning level and lag
 bound satisfy `anchored_selfMod_viable`'s `pre_cap_bound`, `lag_bound`, `warn_margin` and
 `obs_detects` for this base: the second mode needs a warning level of at least `8`, which the
@@ -1597,6 +1626,26 @@ theorem cert (e : Nat) : family.Cert e where
 
 theorem total (e : Nat) : family.Total e :=
   ⟨⟨(), trivial⟩, fun _ _ => ⟨(), fun _ => trivial⟩⟩
+
+/-- Every epoch, entered with reserve `3 + (e + 1)`, keeps the floor `3` forever, with upgrades
+in either direction allowed. -/
+theorem epoch_viable_at_headroom (e : Nat) :
+    Viability.Kernel (epochClosedProcess family (fun _ _ => True))
+      (epochClosedGuard family e) (fun _ => 3 + (e + 1), ⟨e, ⟨(), (1 : Nat)⟩⟩) :=
+  epochChain_viability_kernel family _ e _ selfGain_rises (cert e)
+    (fun () _ => Nat.le_of_eq (congrArg (3 + ·) (Nat.one_mul (e + 1))))
+
+/-- An upgrade up one epoch is a step wherever the reserve covers its margin. -/
+theorem upgrade_up {e : Nat} {x : Unit → Nat} (hx : 3 + (e + 2) ≤ x ()) :
+    (epochClosedProcess family (fun _ _ => True)).step (x, ⟨e, ⟨(), (1 : Nat)⟩⟩)
+      (.upgrade (e + 1) ⟨(), (1 : Nat)⟩) (x, ⟨e + 1, ⟨(), (1 : Nat)⟩⟩) :=
+  EpochStep.upgrade x e _ (e + 1) _
+    { allow := trivial
+      anchor := fun _ => ⟨fun _ h => ⟨h, Nat.le_refl 3⟩, fun _ => Nat.le_refl 0, fun _ h => h⟩
+      cert := cert (e + 1)
+      total := total (e + 1)
+      in_K := Nat.le_refl 1
+      headroom := fun () _ => Nat.le_trans (Nat.le_of_eq (congrArg (3 + ·) (Nat.one_mul (e + 2)))) hx }
 
 /-- A downgrade to epoch `0` is a step too: the chain need not be monotone. -/
 theorem upgrade_down {e : Nat} {x : Unit → Nat} (hx : 4 ≤ x ()) :
@@ -1966,6 +2015,12 @@ theorem solo_A_evolve_viable :
     Viability.Kernel (pairProcess 4 1 13 7) (pairGuard 4 1) (pairStart 8) ∧
     (agent 4).drawExt ⟨(), 1⟩ () = 4 :=
   ⟨pair_viable_of_headroom 4 1 13 7 8 (.inl (Nat.le_refl _)) (by decide), rfl⟩
+
+/-- **Solo `B`.** The mirror image. -/
+theorem solo_B_evolve_viable :
+    Viability.Kernel (pairProcess 1 4 7 13) (pairGuard 1 4) (pairStart 8) ∧
+    (agent 4).drawExt ⟨(), 1⟩ () = 4 :=
+  ⟨pair_viable_of_headroom 1 4 7 13 8 (.inr (Nat.le_refl _)) (by decide), rfl⟩
 
 /-- **Concurrent.** At the same `x₀ = 8`, both drawing `4` leaves `0` after one step, whatever the
 sensors: the alarm comes after the draw. -/

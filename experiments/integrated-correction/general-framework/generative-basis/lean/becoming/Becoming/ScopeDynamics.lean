@@ -1560,6 +1560,21 @@ def poolAt13 : ReciprocalPoolSystem PoolForm Unit PoolCap PoolGateNode where
   T_cap := 0
   macro_of_safe safe := poolWeb_transformsViably safe witness13_substrate_le_13
 
+theorem assumeGuarantee_at_13 :
+    AdaptiveLoops.jointInv [()]
+      (fun _ => reciprocalLoopCert 5 2 1 (by decide))
+      (fun _ => 0) (fun _ => 8) (fun _ => 13, fun _ => 1) ∧
+    Viability.Kernel
+      (AdaptiveLoops.jointProcess [()] (fun _ => reciprocalOpenLoop 5 2)
+        (fun _ => reciprocalLoopCert 5 2 1 (by decide))
+        (reciprocalObs (8 + (1 + 1) * 5))
+        reciprocalChannel (fun _ e => gEx (e ())) (fun _ _ => 0) (fun _ => True))
+      (AdaptiveLoops.jointGuard [()] (fun _ => reciprocalOpenLoop 5 2)
+        (fun _ => reciprocalLoopCert 5 2 1 (by decide))
+        (fun _ => 8))
+      (fun _ => 13, fun _ => 1) :=
+  reciprocalGate_of_assumeGuarantee poolAt13 gEx_mono (by decide) (by decide)
+
 end ReciprocalStabilityWitness
 
 /-- **Head-to-head comparison at exact baseline (`S₀ = 12, d_coop = 2, d_def = 3, gEx`)**:

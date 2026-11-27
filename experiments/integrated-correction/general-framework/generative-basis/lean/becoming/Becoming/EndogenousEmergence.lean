@@ -70,10 +70,28 @@ def obsAt {S : Type} (W : StrainWorld) (L : UnguidedLoop S Nat EmergenceAct)
   let a := L.act st.2
   W.sense (W.stepStock st.1 a) a
 
+theorem closedOrbit_succ_snd {S : Type} (W : StrainWorld) (L : UnguidedLoop S Nat EmergenceAct)
+    (x₀ t : Nat) :
+    (closedOrbit W L x₀ (t + 1)).2 = L.update (closedOrbit W L x₀ t).2 (obsAt W L x₀ t) :=
+  rfl
+
+theorem closedOrbit_succ_fst {S : Type} (W : StrainWorld) (L : UnguidedLoop S Nat EmergenceAct)
+    (x₀ t : Nat) :
+    (closedOrbit W L x₀ (t + 1)).1 =
+      W.stepStock (closedOrbit W L x₀ t).1 (L.act (closedOrbit W L x₀ t).2) :=
+  rfl
+
 /-- `Process` wrapper for `closedLoopStep` to interface directly with `Viability.Kernel` and `OplaxHistory`. -/
 def loopProcess {S : Type} (W : StrainWorld) (L : UnguidedLoop S Nat EmergenceAct) :
     Process (Nat × S) Unit :=
   Assurance.ofMap (fun st _ => closedLoopStep W L st)
+
+/-- Canonical `Run` of `loopProcess W L` starting from `(x₀, L.init)`. -/
+def loopRun {S : Type} (W : StrainWorld) (L : UnguidedLoop S Nat EmergenceAct) (x₀ : Nat) :
+    Run (loopProcess W L) where
+  state t := closedOrbit W L x₀ t
+  act _ := ()
+  step _ := rfl
 
 /-- Substrate viability guard requiring `W.xCrit ≤ x`. -/
 def viableStockGuard {S : Type} (W : StrainWorld) (st : Nat × S) : Prop :=
@@ -262,6 +280,23 @@ theorem zero_probe_endo_exo_indistinguishable {S : Type} (L : UnguidedLoop S Nat
       rw [← ih.1, hActE, hExtStep, hExtSense]
     exact ⟨hStEq, congrArg (fun p => L.act p.2) hStEq⟩
 
+/-- **Impossibility 2b — Separation Strictly Requires Counterfactual Perturbation (Drop P2):**
+NO `UnguidedLoop` can choose `.safe` at step `T` in `W_endo` while keeping `.extract` at step `T`
+in `W_exo` unless it has ALREADY executed `.safe` at some earlier step `k < T`. -/
+theorem separation_requires_safe_perturbation {S : Type} (L : UnguidedLoop S Nat EmergenceAct)
+    (W_endo W_exo : StrainWorld) (x₀ T : Nat)
+    (hExtStep : ∀ x, W_endo.stepStock x .extract = W_exo.stepStock x .extract)
+    (hExtSense : ∀ x, W_endo.sense x .extract = W_exo.sense x .extract)
+    (hSafeEndo : L.act (closedOrbit W_endo L x₀ T).2 = .safe)
+    (hExtExo : L.act (closedOrbit W_exo L x₀ T).2 = .extract) :
+    ¬ (∀ k, k < T → L.act (closedOrbit W_endo L x₀ k).2 = .extract) := by
+  intro hAllExt
+  have hSame := (zero_probe_endo_exo_indistinguishable L W_endo W_exo x₀
+    hExtStep hExtSense T hAllExt).2
+  have hContra : EmergenceAct.safe = EmergenceAct.extract :=
+    hSafeEndo.symm.trans (hSame.trans hExtExo)
+  exact EmergenceAct.noConfusion hContra
+
 /-! ## Section 3: Concrete Strain Worlds, 1-Probe Insufficiency, & Drop P3 Universal Overshoot -/
 
 def drawOfAct : EmergenceAct → Nat
@@ -362,6 +397,25 @@ theorem worlds_strictly_greedy_everywhere (x : Nat) :
     exact Nat.add_lt_add_left (by decide : 3 < 4) _
   · show minNat x 7 + 1 < minNat x 7 + 4
     exact Nat.add_lt_add_left (by decide : 1 < 4) _
+
+theorem wEndo_wExo_agree_on_extract (x : Nat) :
+    wEndo.stepStock x .extract = wExo.stepStock x .extract ∧
+    wEndo.sense x .extract = wExo.sense x .extract ∧
+    wEndo.stepStock x .extract = wExoShift.stepStock x .extract ∧
+    wEndo.sense x .extract = wExoShift.sense x .extract :=
+  ⟨rfl, rfl, rfl, rfl⟩
+
+theorem wEndo_safe_preserves_stock {x : Nat} (hge : 6 ≤ x) :
+    wEndo.stepStock x .safe = x := by
+  dsimp only [wEndo, drawOfAct, endoRenew]
+  have hNotLt : Nat.blt x 6 = false :=
+    ListTests.false_iff_not.mpr (fun h => Nat.not_le_of_gt (CoreHelpers.natBlt_true_iff.mp h) hge)
+  rw [hNotLt]
+  show (if false = true then 0 else (x - 1) + (if 5 ≤ x - 1 then 1 else 0)) = x
+  rw [if_neg Bool.false_ne_true]
+  have h5 : 5 ≤ x - 1 := Naturals.le_sub_of_add_le hge
+  rw [if_pos h5]
+  exact Naturals.sub_add_cancel (Nat.le_trans (by decide : 1 ≤ 6) hge)
 
 /-- **1-Step Probe Universal Insufficiency (`one_probe_universal_insufficiency`):**
 For EVERY `S` and EVERY `L : UnguidedLoop S Nat EmergenceAct` that plays `.extract` at `t = 0, 1`
@@ -702,6 +756,11 @@ def endoPostPos : EmergenceItem → Nat
   | .sustainedContinuation => 2
   | .downstreamDependent => 0
 
+def endoResolvedState : LearnerState where
+  phase := .resolved
+  pos := endoPostPos
+  ownHat := worldOwnEndo
+
 theorem endoResolved_pos_eq : ∀ i, (closedOrbit wEndo emergentLoop 14 4).2.pos i = endoPostPos i
   | .immYield => rfl
   | .sustainedContinuation => rfl
@@ -712,6 +771,10 @@ theorem endoResolved_ownHat_eq :
   | .immYield => rfl
   | .sustainedContinuation => rfl
   | .downstreamDependent => rfl
+
+theorem selectByOrder_endoPost : selectByOrder endoPostPos = .safe := rfl
+
+theorem selectByOrder_initPos : selectByOrder emergenceInitPos = .extract := rfl
 
 theorem wEndo_orbit_stabilizes :
     ∀ k : Nat,

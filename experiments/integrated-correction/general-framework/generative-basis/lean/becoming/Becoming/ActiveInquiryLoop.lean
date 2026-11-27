@@ -2699,6 +2699,8 @@ def orbitWithTheta (θ : Nat) : Nat → (Unit → Nat) × Nat :=
       channel gThresh (fun _ _ => 0) st ((), ()))
     (xStart, 1)
 
+theorem theta_5_hits_zero : (orbitWithTheta 5 7).1 () = 0 := rfl
+
 theorem theta_8_also_crashes_under_lag1 : (orbitWithTheta 8 7).1 () = 0 := rfl
 
 theorem theta_8_crashes_kernel :

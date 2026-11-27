@@ -366,6 +366,16 @@ theorem flow_proxy_optimum_collapse
     short_stays_below_ge step_eq short nothing (fun t _ => Nat.le_trans hSafeLe (cap_ge t)) hTlt
   exact ⟨step_eq, lost, T, hTn, hTlt, hStay, M, hMzero, hMstay⟩
 
+/-- Single-step balanced slack exceedance via `Becoming.Flow.Balances.breaks_beyond`. -/
+theorem flow_step_breaks_beyond
+    {F C : Type} {L : Flow F C} {W : Web F C} {ds rest : List C} {t : Nat} {dep : C → F}
+    (balances : L.Balances W)
+    (gainless : L.GainlessOn (ds ++ rest) t)
+    (met : W.MetOn dep rest t)
+    (exceeds : W.stock ds t + W.slack dep rest t < W.stock ds (t + 1) + L.lost (ds ++ rest) t) :
+    ∃ c, c ∈ rest ∧ W.Broken t (dep c) c :=
+  balances.breaks_beyond gainless met exceeds
+
 /-! ### 2.2 Track A2 — Policy-Bundle Derivation from Room / Asymmetric Marginal Yield -/
 
 /-- **Marginal-yield room lemma**: where higher draw raises visible output on `ds` and an
@@ -951,6 +961,78 @@ theorem timely_turning_kernel
     have hGuard := kern _ (Nat.zero_add t ▸ reach)
     ⟨hGuard.1, hGuard.2.1⟩
   exact ⟨kern, orbitBound⟩
+
+/-- Qualified Turn Guarantee: along the orbit, if `x` stays below `B_task` for `lag` steps from
+`T₀`, then `eta` reaches `0` (hence `draw ≤ H_safe`) by `T₀ + lag` while staying in `[H_safe + y_safe, hi]`. -/
+theorem timely_turning_guarantee
+    {S Obs : Type} (sys : EndogenousSystem S Obs)
+    (K : S → Prop) (eta : S → Nat) (taskDegrades : Obs → Prop)
+    {B_task H_safe y_safe drawCeiling lag hi : Nat}
+    (init : S) (x₀ : Nat) (init_in : K init)
+    (k_closed : ∀ s o, K s → K (sys.next s o))
+    (eta_le : ∀ s, K s → eta s ≤ lag)
+    (draw_le : ∀ s, K s → sys.draw s ≤ drawCeiling)
+    (draw_safe : ∀ s, K s → eta s = 0 → sys.draw s ≤ H_safe)
+    (registers : ∀ s x, K s → x < B_task → taskDegrades (sys.obs s x))
+    (degrade_dec : ∀ s o, K s → taskDegrades o → 0 < eta s → eta (sys.next s o) < eta s)
+    (degrade_zero : ∀ s o, K s → taskDegrades o → eta s = 0 → eta (sys.next s o) = 0)
+    (meets : RegimeMargin.Meets sys.g H_safe y_safe hi)
+    (keeps : RegimeMargin.Keeps sys.g 0 hi)
+    (band_room : (H_safe + y_safe) + H_safe ≤ hi)
+    (clearing : (H_safe + y_safe) + drawCeiling * (lag + 1) ≤ B_task)
+    (init_margin : (H_safe + y_safe) + eta init * drawCeiling ≤ x₀)
+    (init_top : x₀ ≤ hi)
+    (T₀ : Nat) :
+    (∀ k, k < lag → (Law.orbit sys.step (x₀, init) (T₀ + k)).1 < B_task) →
+    eta (Law.orbit sys.step (x₀, init) (T₀ + lag)).2 = 0 ∧
+    sys.draw (Law.orbit sys.step (x₀, init) (T₀ + lag)).2 ≤ H_safe ∧
+    H_safe + y_safe ≤ (Law.orbit sys.step (x₀, init) (T₀ + lag)).1 := by
+  have kern := (sys.timely_turning_kernel K eta taskDegrades init x₀ init_in k_closed eta_le
+    draw_le draw_safe registers degrade_dec degrade_zero meets keeps band_room clearing
+    init_margin init_top).1
+  have inK : ∀ t, K (Law.orbit sys.step (x₀, init) t).2 := fun t =>
+    (kern _ (Nat.zero_add t ▸ (Law.run sys.step (x₀, init)).reach 0 t)).2.2
+  have countdown : ∀ k, k ≤ lag →
+      (∀ j, j < k → (Law.orbit sys.step (x₀, init) (T₀ + j)).1 < B_task) →
+      eta (Law.orbit sys.step (x₀, init) (T₀ + k)).2 ≤ lag - k := fun k => by
+    induction k with
+    | zero =>
+      intro _ _
+      rw [Nat.sub_zero, Nat.add_zero]
+      exact eta_le _ (inK T₀)
+    | succ k ih =>
+      intro hKle hBelow
+      have ih' := ih (Nat.le_trans (Nat.le_succ k) hKle)
+        (fun j hj => hBelow j (Nat.lt_succ_of_lt hj))
+      let st := Law.orbit sys.step (x₀, init) (T₀ + k)
+      have hkLt : st.1 < B_task := hBelow k (Nat.lt_succ_self k)
+      have hDeg : taskDegrades (sys.obs st.2 st.1) := registers st.2 st.1 (inK (T₀ + k)) hkLt
+      have nextEq : Law.orbit sys.step (x₀, init) (T₀ + (k + 1)) = sys.step st := rfl
+      rw [nextEq]
+      show eta (sys.next st.2 (sys.obs st.2 st.1)) ≤ lag - (k + 1)
+      cases hEta : eta st.2 with
+      | zero =>
+        rw [degrade_zero st.2 (sys.obs st.2 st.1) (inK (T₀ + k)) hDeg hEta]
+        exact Nat.zero_le _
+      | succ ePred =>
+        have hLt := degrade_dec st.2 (sys.obs st.2 st.1) (inK (T₀ + k)) hDeg
+          (hEta ▸ Nat.succ_pos ePred)
+        have hLe : eta (sys.next st.2 (sys.obs st.2 st.1)) + 1 ≤ lag - k :=
+          Nat.le_trans hLt ih'
+        have subEq : lag - k = (lag - (k + 1)) + 1 := by
+          have subLe : 1 ≤ lag - k := Naturals.le_sub_of_add_le
+            (Nat.add_comm k 1 ▸ hKle)
+          calc lag - k = lag - k - 1 + 1 := (Naturals.sub_add_cancel subLe).symm
+            _ = lag - (k + 1) + 1 := congrArg (· + 1) (Naturals.sub_sub lag k 1)
+        rw [subEq] at hLe
+        exact le_of_add_le_add_right 1 hLe
+  intro allBelow
+  have etaZero : eta (Law.orbit sys.step (x₀, init) (T₀ + lag)).2 = 0 :=
+    Nat.eq_zero_of_le_zero ((Nat.le_trans (countdown lag (Nat.le_refl lag) allBelow)
+      (Nat.le_of_eq (sub_eq_zero_of_le (Nat.le_refl lag)))))
+  have hGuard := kern _ (Nat.zero_add (T₀ + lag) ▸
+    (Law.run sys.step (x₀, init)).reach 0 (T₀ + lag))
+  exact ⟨etaZero, draw_safe _ hGuard.2.2 etaZero, hGuard.1⟩
 
 end EndogenousSystem
 
@@ -1616,6 +1698,19 @@ theorem epistemic_silence_cascade
     (fun _ lv _ hNot => (actsAlike lv (Nat.ge_of_not_lt hNot)).2)
     most over short nothing hPos x (fun _ => ()) rfl (fun _ => rfl) step_eq n within
   exact ⟨actsAlike, res.2⟩
+
+/-- **Twin freedom under read-only-abundant evaluation (`Learning.twin_selected`)**: evaluations
+confined to read states `R` leave a selected twin free to take any extractive act on any unread
+depleted level `x_low` not lumped with any read state. -/
+theorem cascade_twin_free
+    {K V : Type} (π : Nat → K) (R : Nat → Prop) (x_low : Nat)
+    [∀ i, Decidable (π i = π x_low)]
+    (unseen : ∀ d, R d → π d ≠ π x_low)
+    {select : (Nat → V) → Prop}
+    (through : Learning.Training.Through (Learning.Training.AgreeOn R) select)
+    {actLaw : Nat → V} (lumped : Learning.Lumped π actLaw) (chosen : select actLaw) (v_ext : V) :
+    ∃ h, Learning.Lumped π h ∧ select h ∧ Learning.Training.AgreeOn R h actLaw ∧ h x_low = v_ext :=
+  Learning.twin_selected unseen through lumped chosen v_ext
 
 /-! ## 6. Concrete Unified Non-Degenerate Witness (`TurningWitness`, >3 steps) -/
 

@@ -1344,6 +1344,14 @@ theorem xor_operational_deadline_separation :
 def handoffLoss (enc : Nat → Nat) (allow : Nat → Nat → Bool) (r : Nat) : Nat :=
   PremiseRecognition.handoffLoss enc allow r
 
+/-- Explicit bridge from `handoffLoss` to `Undecided.upto (r + 1)` via
+`PremiseRecognition.downFrom_eq_upto_succ`. -/
+theorem handoffLoss_eq_upto (enc : Nat → Nat) (allow : Nat → Nat → Bool) (r : Nat) :
+    handoffLoss enc allow r =
+      total (Undecided.upto (r + 1)) (fun q => cond (allow (enc r) q) 0 1) :=
+  congrArg (fun xs => total xs (fun q => cond (allow (enc r) q) 0 1))
+    (PremiseRecognition.downFrom_eq_upto_succ r)
+
 /-- Handoff safety specification: `σ = 0` specialization of `PremiseRecognition.SlackSafeHandoff`. -/
 def SafeHandoff (B : Nat) (enc : Nat → Nat) (allow : Nat → Nat → Bool) : Prop :=
   PremiseRecognition.SlackSafeHandoff B 0 enc allow
@@ -1879,4 +1887,5 @@ theorem post_proposal_revocable_gate_retains_all (B q₁ q₂ q₃ : Nat) :
 end HandoffOptionEntry
 
 end Becoming
+
 
