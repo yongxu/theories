@@ -70,12 +70,6 @@ theorem powTwo_pos : ∀ n : Nat, 0 < powTwo n
   | 0 => Nat.zero_lt_one
   | n + 1 => Nat.add_pos_left (powTwo_pos n) (powTwo n)
 
-/-- Dependent `Eq.rec` injectivity on equal indices without `propext` or `HEq`. -/
-theorem eqRec_inj {α : Type} (T : α → Type) {a b : α} (h : a = b) {x y : T a}
-    (e : (h ▸ x : T b) = (h ▸ y : T b)) : x = y := by
-  cases h
-  exact e
-
 /-! ## Part 1: Relational Spans, General Functor Oplax Comparison (`S1`, `S2`, `S5`), & Macro Refinement -/
 
 /-- A relational span `A ← W → B` over arbitrary carrier types. -/
@@ -780,12 +774,6 @@ theorem chi_bijective_iff_bc_all (F : SpanFunctor) {A D C : Type}
       have ⟨_, hsurjU⟩ := hUnit v
       obtain ⟨⟨u, hsnd, _⟩, heq⟩ := hsurjU ⟨w, hmid, ()⟩
       exact ⟨u, PullbackElem.ext (congrArg BCRight.w heq) hsnd⟩
-
-/-- Dependent cancellation for substituting inverse equalities in `E`. -/
-theorem eqRec_symm_cancel {α : Type} (E : α → Type) {a b : α} (h : a = b) (x : E b) :
-    (congrArg E h ▸ (h.symm ▸ x : E a) : E b) = x := by
-  cases h
-  rfl
 
 /-- Fiberwise Beck–Chevalley bijectivity (`IsBijective (bcMap F H K E v)`) follows unconditionally
 from ANY explicit `Bij` matching `(chi F H K).map` with zero axioms or UIP on `F.obj H.W`.

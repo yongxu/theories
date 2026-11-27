@@ -67,11 +67,13 @@ STANDARD_AXIOMS = mc.STANDARD_AXIOMS
 TIMEOUT = int(os.environ.get("LEAN_TIMEOUT", "900"))
 
 SCOPE = (
-    "UniversalKernel (Tier 0b): substrate-independent AdmissibleMap, Distinguishability, "
-    "IsNonExpansiveDPI / IsContractiveMap, constructive ContractiveTube -> Becoming.Viability.Certificate "
+    "UniversalKernel (Tier 0b, downward-inverted onto L0): substrate-independent AdmissibleMap, "
+    "Distinguishability -> L0 QuasiDist over realOrderedScale, IsNonExpansiveDPI / IsContractiveMap "
+    "(dpi_id / dpi_comp / dpi_iter derived as 1-line corollaries of 0-axiom Becoming.Viability), "
+    "constructive ContractiveTube -> Becoming.Viability.ScaleTube -> Becoming.Viability.Certificate "
     "derivation, L3 SubalgebraBoundary commutant-drain viability split & widening calling Tier 0a "
     "Becoming.agree_refutes_factorizing_cert and Becoming.widening_heals_pair_breaks_agree, standalone "
-    "MetaethicalFirewallWitness grounded in MasterSpine.masterSpine_cannot_entail_unrestricted, "
+    "MetaethicalFirewallWitness grounded in Becoming.dynamicsLaw_cannot_entail_unrestricted, "
     "four separated Tier +1 predicates (JointPOVMCompatiblePair, ProjectiveNonDisturbing, "
     "UniversalBellLocality, UniversalBroadcastable with rational no-cloning separation), and "
     "L1/L2/L3 instances including downward l2_kernel_tv_dpi_from_quantum."

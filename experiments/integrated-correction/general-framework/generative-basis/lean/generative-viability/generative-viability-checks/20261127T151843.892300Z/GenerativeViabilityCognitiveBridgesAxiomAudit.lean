@@ -1,0 +1,4 @@
+import GenerativeViability.CognitiveBridges
+#print axioms GenerativeViability.l2_fep_coarse_blindness_vs_refined_flow_viability
+#print axioms GenerativeViability.l3_introspection_disturbance_vs_commuting_widening
+#print axioms GenerativeViability.material_cognitive_metacognitive_periodic_table

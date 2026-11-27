@@ -451,18 +451,6 @@ def unprobedCount (sched : Nat → Bool) : Nat → Nat
   | 0 => 0
   | t + 1 => unprobedCount sched t + cond (sched t) 0 1
 
-theorem unprobedCount_eq_total_steps (sched : Nat → Bool) :
-    ∀ H, unprobedCount sched H = total (steps 0 H) (fun t => cond (sched t) 0 1)
-  | 0 => rfl
-  | H + 1 => by
-    have ih := unprobedCount_eq_total_steps sched H
-    have hlast : total (steps 0 (H + 1)) (fun t => cond (sched t) 0 1) =
-        total (steps 0 H) (fun t => cond (sched t) 0 1) + cond (sched (0 + H)) 0 1 :=
-      steps_last (fun t => cond (sched t) 0 1) 0 H
-    rw [Nat.zero_add] at hlast
-    rw [hlast]
-    exact congrArg (· + cond (sched H) 0 1) ih
-
 /-- Schedule-aware facade transition step. -/
 def schedFacadeStep (sched : Nat → Bool) (st : SchedState) : SchedState :=
   cond (sched st.step)

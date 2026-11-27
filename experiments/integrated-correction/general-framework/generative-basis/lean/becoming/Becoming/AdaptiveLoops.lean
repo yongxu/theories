@@ -551,18 +551,6 @@ def valueEq : ReadingLoop.Untested.Value → ReadingLoop.Untested.Value → Bool
   | .high, .mid => false
   | .high, .high => true
 
-theorem valueEq_true_iff {a b : ReadingLoop.Untested.Value} : valueEq a b = true ↔ a = b := by
-  cases a <;> cases b
-  · exact ⟨fun _ => rfl, fun _ => rfl⟩
-  · exact ⟨fun h => Bool.noConfusion h, fun h => nomatch h⟩
-  · exact ⟨fun h => Bool.noConfusion h, fun h => nomatch h⟩
-  · exact ⟨fun h => Bool.noConfusion h, fun h => nomatch h⟩
-  · exact ⟨fun _ => rfl, fun _ => rfl⟩
-  · exact ⟨fun h => Bool.noConfusion h, fun h => nomatch h⟩
-  · exact ⟨fun h => Bool.noConfusion h, fun h => nomatch h⟩
-  · exact ⟨fun h => Bool.noConfusion h, fun h => nomatch h⟩
-  · exact ⟨fun _ => rfl, fun _ => rfl⟩
-
 /-- **The Coupled Race transition step (`raceStep`).**
 Evaluation order at step `st.t`:
 1. `act := if params.probeAt = some st.t then .untried else .known`.

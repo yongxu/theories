@@ -36629,5 +36629,30 @@
     "seeded_from": [
       "Lean"
     ]
+  },
+  {
+    "id": "cf-inhibitory-hold-and-tension-refinement",
+    "name": {
+      "en": "positive viability floor, multi-step reflective lag (2 <= lag), low-draw inhibitory hold (dHold < dFast), and post-redirect sustainability (dSafe <= renewSafe)"
+    },
+    "statement": {
+      "en": "inhibitory_hold_strictly_widens_steerable_headroom assumes 0 < floor, 2 <= lag, dHold < dFast, and dSafe <= renewSafe; flow_tension_metacog_births_concept_and_opens_correction assumes post-step reserve divergence inside a coarse fiber and a separating probe within reserve headroom."
+    },
+    "kind": "hypothesis of a law",
+    "lean": [
+      "GenerativeViability.inhibitory_hold_strictly_widens_steerable_headroom",
+      "GenerativeViability.flow_tension_metacog_births_concept_and_opens_correction",
+      "GenerativeViability.material_cognitive_metacognitive_periodic_table"
+    ],
+    "holds_in": [
+      "GenerativeViability.genuineCognitiveFlowLaw_inhabited"
+    ],
+    "fails_in": [
+      "GenerativeViability.epiphenomenal_narrative_trajectory_equivalence_and_crash"
+    ],
+    "home": "theories/becoming/results/records/material-cognitive-flow-and-metacognition.md#conditions--条件",
+    "seeded_from": [
+      "Lean"
+    ]
   }
 ]

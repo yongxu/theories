@@ -66,6 +66,18 @@ def ofMap (f : S → A → S) : Process S A := ⟨fun s a t => t = f s a⟩
 theorem ofMap_determined (f : S → A → S) : Determined (ofMap f) :=
   fun _ _ _ _ step step' => step.trans step'.symm
 
+/-- Every list of moves along `ofMap f` forms a trace ending at `plan.foldl f s`. -/
+theorem trace_ofMap_foldl (f : S → A → S) :
+    ∀ (plan : List A) (s : S), Trace (ofMap f) s plan (plan.foldl f s)
+  | [], s => .nil s
+  | a :: rest, s => .cons (rfl : f s a = f s a) (trace_ofMap_foldl f rest (f s a))
+
+/-- **The traces of a total map law end exactly where its moves take the start.** -/
+theorem trace_ofMap_iff (f : S → A → S) {s t : S} {plan : List A} :
+    Trace (ofMap f) s plan t ↔ t = plan.foldl f s :=
+  ⟨fun path => Trace.determined_end (ofMap_determined f) path (trace_ofMap_foldl f plan s),
+   fun same => same ▸ trace_ofMap_foldl f plan s⟩
+
 /-- A partial law read as a process: the move `a` takes `s` to `t` where `f s a = some t`. -/
 def ofPartial (f : S → A → Option S) : Process S A := ⟨fun s a t => f s a = some t⟩
 

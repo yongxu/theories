@@ -1,16 +1,21 @@
 #!/usr/bin/env python3
 """-O-safe negative tamper and Board Rule 9 downward-call suite for UniversalKernel.
 
-AI-written (Phase C2, 27 November 2026).
+AI-written (Phase C2 + ECW1 Downward Inversion, 27 November 2026).
 
 Verifies:
 1. Downward call-graph proofs in Lean's compiled environment (`lake env lean`):
+   - `UniversalKernel.dpi_comp` invokes `Becoming.Viability.dpi_scale_comp` (`0`-axiom `L0`)
+   - `UniversalKernel.ContractiveTube.toViabilityInvariant` invokes `Becoming.Viability.ScaleTube.toViabilityInvariant` (`0`-axiom `L0`)
    - `Becoming.SeamLoop.agree_refutes_factorizing_cert` invokes `Becoming.agree_refutes_factorizing_cert` (Frame Tier 0a)
    - `UniversalKernel.l3_commutant_drain_viability_split` invokes `Becoming.agree_refutes_factorizing_cert`
    - `UniversalKernel.l3_commutant_widening_heals` invokes `Becoming.widening_heals_iff`
    - `UniversalKernel.l2_kernel_tv_dpi_from_quantum` invokes `QuantumOperatorLayer.traceDist_data_processing`
-   - `UniversalKernel.metaethical_firewall_universal` invokes `Becoming.MasterSpine.masterSpine_cannot_entail_unrestricted`
-2. Structural `L0` isolation: `Becoming.Viability` does not import `Becoming.World` or `Becoming.Witnesses`.
+   - `UniversalKernel.metaethical_firewall_universal` invokes `Becoming.dynamicsLaw_cannot_entail_unrestricted`
+2. Structural `L0` & `UniversalKernel` downward import isolation:
+   - `Becoming.Viability` does not import `Becoming.World` or `Becoming.Witnesses`.
+   - `UniversalKernel.Base` and `UniversalKernel.UniversalLaws` do not import `Becoming.MasterSpine`,
+     `Becoming.SeamLoop`, `ObservationalFidelity`, `AlignmentReals`, or `QuantumOperatorLayer`.
 3. Hypothesis-weakening negative tampers fail Lean typechecking (non-contractive `α = 1`, omitted
    `Respects` hypothesis, false positivity on rank-deficient PSD witness).
 """
@@ -27,6 +32,8 @@ sys.dont_write_bytecode = True
 REPO = Path(__file__).resolve().parents[3]
 LEAN_DIR = REPO / "experiments/integrated-correction/general-framework/generative-basis/lean"
 VIABILITY_FILE = LEAN_DIR / "becoming/Becoming/Viability.lean"
+UK_BASE_FILE = LEAN_DIR / "universal-kernel/UniversalKernel/Base.lean"
+UK_LAWS_FILE = LEAN_DIR / "universal-kernel/UniversalKernel/UniversalLaws.lean"
 
 
 def _require(cond: bool, msg: str) -> None:
@@ -56,6 +63,19 @@ class UniversalKernelTamperTests(unittest.TestCase):
         self.assertNotIn("import Becoming.World", text)
         self.assertNotIn("import Becoming.Witnesses", text)
         self.assertIn("singleProcess", text)
+        self.assertIn("ScaleTube", text)
+
+    def test_universal_base_and_laws_downward_inverted(self) -> None:
+        for path in (UK_BASE_FILE, UK_LAWS_FILE):
+            text = path.read_text(encoding="utf-8")
+            for forbidden_imp in (
+                "import Becoming.MasterSpine",
+                "import Becoming.SeamLoop",
+                "import ObservationalFidelity",
+                "import AlignmentReals",
+                "import QuantumOperatorLayer",
+            ):
+                self.assertNotIn(forbidden_imp, text, f"{path.name} must not {forbidden_imp}")
 
     def test_downward_rule9_constant_dependencies(self) -> None:
         snippet = """import Lean
@@ -65,6 +85,8 @@ open Lean in
 #eval show MetaM Unit from do
   let env ← getEnv
   let checks : List (Name × Name) := [
+    (`UniversalKernel.dpi_comp, `Becoming.Viability.dpi_scale_comp),
+    (`UniversalKernel.ContractiveTube.toViabilityInvariant, `Becoming.Viability.ScaleTube.toViabilityInvariant),
     (`Becoming.SeamLoop.agree_refutes_factorizing_cert, `Becoming.agree_refutes_factorizing_cert),
     (`UniversalKernel.l3_commutant_drain_viability_split, `Becoming.agree_refutes_factorizing_cert),
     (`UniversalKernel.l3_commutant_drain_viability_split, `QuantumOperatorLayer.commutant_drain_blind_to_local),
@@ -73,7 +95,7 @@ open Lean in
     (`UniversalKernel.l2_kernel_tv_dpi_from_quantum, `QuantumOperatorLayer.traceDist_data_processing),
     (`UniversalKernel.l2_kernel_tv_dpi_from_quantum, `QuantumOperatorLayer.diagState_traceDist_eq_tvDist),
     (`UniversalKernel.l2_kernel_tv_dpi_from_quantum, `QuantumOperatorLayer.kernelToKraus_applyDensity_diag),
-    (`UniversalKernel.metaethical_firewall_universal, `Becoming.MasterSpine.masterSpine_cannot_entail_unrestricted),
+    (`UniversalKernel.metaethical_firewall_universal, `Becoming.dynamicsLaw_cannot_entail_unrestricted),
     (`UniversalKernel.l3_pauli_not_joint_povm_compatible, `QuantumOperatorLayer.pauli_xz_no_joint_povm),
     (`UniversalKernel.l3_full_quantum_violates_bell_local, `QuantumOperatorLayer.bell_chsh_eq_two_sqrt_two)
   ]

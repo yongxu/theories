@@ -451,6 +451,78 @@ theorem add_sub_mid {m x y : Nat} (hx : x ≤ m) : (m + y) - (m - x) = x + y := 
     rw [← Nat.add_assoc, Naturals.sub_add_cancel hx]]
   exact Naturals.add_sub_cancel_left (m - x) (x + y)
 
+/-- Strict upper bound under saturating subtraction (`0` axioms). -/
+theorem sub_lt_of_lt_add {x H d y : Nat} (hHd : H ≤ d) (hdx : d ≤ x) (hlt : x < H + y) :
+    x - d < y := by
+  have hHs : H ≤ x := Nat.le_trans hHd hdx
+  have hSum : H + (x - H) = x := Naturals.add_sub_of_le hHs
+  have hltSum : H + (x - H) < H + y := by rw [hSum]; exact hlt
+  have hlt1 : H + (x - H).succ ≤ H + y := (Nat.add_succ H (x - H)).symm ▸ hltSum
+  have h1 : x - H < y := Naturals.le_of_add_le_add_left hlt1
+  exact Nat.lt_of_le_of_lt (Naturals.sub_antitone x hHd) h1
+
+/-- Left distributivity of `Nat` multiplication without `propext`. -/
+theorem mul_add_nat (a : Nat) : ∀ b c : Nat, a * (b + c) = a * b + a * c
+  | _, 0 => rfl
+  | b, c + 1 =>
+    (Nat.mul_succ a (b + c)).trans
+      ((congrArg (· + a) (mul_add_nat a b c)).trans
+        ((Nat.add_assoc (a * b) (a * c) a).trans
+          (congrArg (a * b + ·) (Nat.mul_succ a c).symm)))
+
+/-- Monotonicity of Euclidean division on `Nat` without `propext`. -/
+theorem div_mono_nat {a b : Nat} (hle : a ≤ b) : ∀ k : Nat, a / k ≤ b / k
+  | 0 => by
+    change a.div 0 ≤ b.div 0
+    rw [Nat.div.eq_1 a 0, Nat.div.eq_1 b 0,
+        dite_neg' (Nat.lt_irrefl 0), dite_neg' (Nat.lt_irrefl 0)]
+    exact Nat.le_refl 0
+  | k + 1 => by
+    have hk : 0 < k + 1 := Nat.succ_pos k
+    have da := div_mod_decomp hk a
+    have db := div_mod_decomp hk b
+    cases Nat.lt_or_ge (b / (k + 1)) (a / (k + 1)) with
+    | inr ge => exact ge
+    | inl lt =>
+      have hsucc : b / (k + 1) + 1 ≤ a / (k + 1) := lt
+      have hmul : (b / (k + 1)) * (k + 1) + (k + 1) ≤ (a / (k + 1)) * (k + 1) := by
+        rw [← Nat.succ_mul]
+        exact Nat.mul_le_mul_right (k + 1) hsucc
+      have hlt : b < a := by
+        calc b = (b / (k + 1)) * (k + 1) + b % (k + 1) := db.1
+          _ < (b / (k + 1)) * (k + 1) + (k + 1) := Nat.add_lt_add_left db.2 _
+          _ ≤ (a / (k + 1)) * (k + 1) := hmul
+          _ ≤ (a / (k + 1)) * (k + 1) + a % (k + 1) := Nat.le_add_right _ _
+          _ = a := da.1.symm
+      exact absurd hle (Nat.not_le_of_gt hlt)
+
+/-- Subadditivity of saturating subtraction over sums (`0` axioms). -/
+theorem sub_add_le_add_sub_nat (a b c d : Nat) : (a + c) - (b + d) ≤ (a - b) + (c - d) := by
+  have ha : a ≤ (a - b) + b := le_sub_add_nat a b
+  have hc : c ≤ (c - d) + d := le_sub_add_nat c d
+  have hac : a + c ≤ ((a - b) + (c - d)) + (b + d) :=
+    Nat.le_trans (Nat.add_le_add ha hc)
+      (Nat.le_of_eq (Nat.add_add_add_comm (a - b) b (c - d) d))
+  exact Naturals.sub_le_of_le_add (Nat.add_comm ((a - b) + (c - d)) (b + d) ▸ hac)
+
+/-- Difference-of-differences bound under saturating subtraction (`0` axioms). -/
+theorem sub_sub_le_add_sub_nat (a b c d : Nat) : (a - c) - (b - d) ≤ (a - b) + (d - c) := by
+  have h1 : a ≤ (a - b) + b := le_sub_add_nat a b
+  have h2 : b ≤ (b - d) + d := le_sub_add_nat b d
+  have h3 : d ≤ (d - c) + c := le_sub_add_nat d c
+  have h4 : a ≤ (a - b) + ((b - d) + ((d - c) + c)) :=
+    Nat.le_trans h1 (Nat.add_le_add_left (Nat.le_trans h2 (Nat.add_le_add_left h3 (b - d))) (a - b))
+  have h5 : a ≤ ((a - b) + (d - c)) + (c + (b - d)) := by
+    refine Nat.le_trans h4 (Nat.le_of_eq ?_)
+    calc (a - b) + ((b - d) + ((d - c) + c))
+        = (a - b) + (((b - d) + (d - c)) + c) := congrArg ((a - b) + ·) (Nat.add_assoc _ _ _).symm
+      _ = (a - b) + (((d - c) + (b - d)) + c) := congrArg (fun x => (a - b) + (x + c)) (Nat.add_comm _ _)
+      _ = (a - b) + ((d - c) + ((b - d) + c)) := congrArg ((a - b) + ·) (Nat.add_assoc _ _ _)
+      _ = ((a - b) + (d - c)) + ((b - d) + c) := (Nat.add_assoc _ _ _).symm
+      _ = ((a - b) + (d - c)) + (c + (b - d)) := congrArg (((a - b) + (d - c)) + ·) (Nat.add_comm _ _)
+  rw [Naturals.sub_sub a c (b - d)]
+  exact Naturals.sub_le_of_le_add (Nat.add_comm ((a - b) + (d - c)) (c + (b - d)) ▸ h5)
+
 end CoreHelpers
 
 end Becoming

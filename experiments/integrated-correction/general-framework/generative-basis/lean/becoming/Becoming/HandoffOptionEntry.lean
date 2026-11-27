@@ -182,30 +182,6 @@ theorem sub_sub_eq_natMin (A C : Nat) : A - (A - C) = CoreHelpers.natMin A C :=
 def sqAbsDiff (a b : Nat) : Nat :=
   (a - b) * (a - b) + (b - a) * (b - a)
 
-theorem sqAbsDiff_zero_iff (a b : Nat) : sqAbsDiff a b = 0 ↔ a = b := by
-  constructor
-  · intro h
-    cases Nat.lt_or_ge a b with
-    | inl hlt =>
-      have hPos : 0 < (b - a) * (b - a) :=
-        Nat.mul_pos (Naturals.le_sub_of_add_le hlt) (Naturals.le_sub_of_add_le hlt)
-      have hTotPos : 0 < sqAbsDiff a b := Nat.lt_of_lt_of_le hPos (Nat.le_add_left _ _)
-      rw [h] at hTotPos
-      exact absurd hTotPos (Nat.lt_irrefl 0)
-    | inr hba =>
-      cases Nat.lt_or_ge b a with
-      | inl hlt =>
-        have hPos : 0 < (a - b) * (a - b) :=
-          Nat.mul_pos (Naturals.le_sub_of_add_le hlt) (Naturals.le_sub_of_add_le hlt)
-        have hTotPos : 0 < sqAbsDiff a b := Nat.lt_of_lt_of_le hPos (Nat.le_add_right _ _)
-        rw [h] at hTotPos
-        exact absurd hTotPos (Nat.lt_irrefl 0)
-      | inr hab => exact Nat.le_antisymm hab hba
-  · intro heq
-    subst heq
-    show (a - a) * (a - a) + (a - a) * (a - a) = 0
-    rw [Nat.sub_self a]
-
 /-- Exact pure-`Nat` quadratic identity: `|a - b|² + 2 * a * b = a² + b²`. -/
 theorem sqAbsDiff_add_two_mul (a b : Nat) :
     sqAbsDiff a b + 2 * (a * b) = a * a + b * b := by

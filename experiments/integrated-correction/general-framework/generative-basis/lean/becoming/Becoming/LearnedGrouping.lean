@@ -331,16 +331,19 @@ abbrev reception : Process State (Option Sound) := Assurance.ofMap fun s e => re
 theorem step_iff {s t : State} {e : Option Sound} : reception.step s e t ↔ t = receive e s :=
   Iff.rfl
 
+theorem expose_eq_foldl : ∀ (es : List (Option Sound)) (s : State),
+    expose es s = es.foldl (fun s e => receive e s) s
+  | [], _ => rfl
+  | e :: es, s => expose_eq_foldl es (receive e s)
+
 /-- **A trace of reception ends at the exposure to its slots.** -/
-theorem trace_end : ∀ {s t : State} {es : List (Option Sound)}, Trace reception s es t →
-    t = expose es s
-  | _, _, _, .nil _ => rfl
-  | _, _, _, .cons step rest => (trace_end rest).trans (congrArg (expose _) (step_iff.mp step))
+theorem trace_end {s t : State} {es : List (Option Sound)} (path : Trace reception s es t) :
+    t = expose es s :=
+  ((Assurance.trace_ofMap_iff _).mp path).trans (expose_eq_foldl es s).symm
 
 /-- **Reception has a trace along every list of slots**, ending at the exposure to them. -/
-theorem expose_trace : ∀ (es : List (Option Sound)) (s : State), Trace reception s es (expose es s)
-  | [], s => .nil s
-  | e :: es, s => .cons (step_iff.mpr rfl) (expose_trace es (receive e s))
+theorem expose_trace (es : List (Option Sound)) (s : State) : Trace reception s es (expose es s) :=
+  (Assurance.trace_ofMap_iff _).mpr (expose_eq_foldl es s)
 
 /-- What holds at the exposure to a list of slots holds where every trace along them ends. -/
 theorem along {s : State} {es : List (Option Sound)} {Q : State → Prop} (holds : Q (expose es s)) :

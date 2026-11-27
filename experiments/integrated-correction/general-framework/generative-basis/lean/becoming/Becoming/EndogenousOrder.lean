@@ -122,20 +122,6 @@ theorem total_downFrom_le_of_after {T : Nat} {adm : Nat → Bool} {v : Nat}
         _ = (H + 1 + 1) * v := total_downFrom_const (H + 1) v
         _ ≤ (T + 1) * v := Nat.mul_le_mul_right v (Nat.succ_le_succ hle)
 
-theorem total_downFrom_eq_of_cutoff {T H : Nat} (hle : T ≤ H) {adm : Nat → Bool} {v : Nat}
-    (within : ∀ t, t ≤ T → adm t = true) (after : ∀ t, T < t → adm t = false) :
-    total (downFrom H) (fun t => cond (adm t) v 0) = (T + 1) * v :=
-  Nat.le_antisymm
-    (total_downFrom_le_of_after after H)
-    (by
-      have h1 : total (downFrom T) (fun t => cond (adm t) v 0) = (T + 1) * v := by
-        have hcongr : total (downFrom T) (fun t => cond (adm t) v 0) = total (downFrom T) (fun _ => v) :=
-          total_congr_on fun t mt => by
-            rw [within t (le_of_mem_downFrom mt)]
-            rfl
-        exact hcongr.trans (total_downFrom_const T v)
-      exact h1 ▸ total_downFrom_mono hle (fun t => cond (adm t) v 0))
-
 /-! ## 1. Target 1 — Constructive Endogenous Order Formation & Three Structural Limits -/
 
 /-- An online adaptive order updater reinforcing `initPos` by `stepGain` on coupled feedback

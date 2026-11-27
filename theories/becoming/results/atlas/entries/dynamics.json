@@ -48353,5 +48353,90 @@
         ]
       }
     ]
+  },
+  {
+    "id": "material-cognitive-flow-and-metacognition",
+    "name": {
+      "en": "Material-cognitive flow, inhibitory steering, and meta-cognition across L1, L2, and L3"
+    },
+    "family": "D",
+    "mechanism": {
+      "en": "Separates shared metabolic reserve exhaustion from single-focus attentional pinwheel bottlenecks while proving count-sensitized habit hijacks focus; proves post-hoc narratives without downward gating match unreflective habit and crash whereas early low-draw inhibitory hold (dHold < dFast) strictly widens steerable reserve headroom and joins HeldForReading; and separates self-sealing meta-partitions and unbounded diagonal self-reflection from headroom-gated tension-triggered concept splitting across L1, L2 FEP/Dobrushin tubes, and L3 Luders introspection."
+    },
+    "records": [
+      "material-cognitive-flow-and-metacognition"
+    ],
+    "declarations": [
+      "GenerativeViability.concurrent_thoughts_metabolic_overload_breaches",
+      "GenerativeViability.attentional_pinwheel_blocks_abundant_substrate",
+      "GenerativeViability.constructive_inner_ecology_viable",
+      "GenerativeViability.sensitized_habit_hijacks_attention_and_starves_rival",
+      "GenerativeViability.epiphenomenal_narrative_trajectory_equivalence_and_crash",
+      "GenerativeViability.direct_flow_steering_viable_iff_headroom",
+      "GenerativeViability.inhibitory_hold_strictly_widens_steerable_headroom",
+      "GenerativeViability.inhibitory_hold_joins_heldForReading",
+      "GenerativeViability.metacognitive_diagonal_tower_breaches_cone",
+      "GenerativeViability.self_sealing_metacog_worsens_burden_and_opens_nothing",
+      "GenerativeViability.flow_tension_metacog_births_concept_and_opens_correction",
+      "GenerativeViability.cognitiveFlow_evaluative_firewall",
+      "GenerativeViability.l2_fep_coarse_blindness_vs_refined_flow_viability",
+      "GenerativeViability.l3_introspection_disturbance_vs_commuting_widening",
+      "GenerativeViability.material_cognitive_metacognitive_periodic_table"
+    ],
+    "base": "any type",
+    "hypotheses": [
+      {
+        "record": "material-cognitive-flow-and-metacognition",
+        "index": 1
+      },
+      {
+        "record": "material-cognitive-flow-and-metacognition",
+        "index": 2
+      }
+    ],
+    "forbids": {
+      "en": "Inferring cognitive window schedulability from metabolic abundance alone, treating non-gating post-hoc narratives as trajectory-altering causes, opening corrections via self-sealing meta-partitions without executability gain, or deriving unrestricted concern from meta-cognitive viability."
+    },
+    "exits": [],
+    "transitions": [],
+    "tests": [],
+    "open": [
+      {
+        "en": "Chronic false-alarm holding under positive dHold (p_false_alarm = 0.45, survival 0.150 < 0.700 in experiments/cognitive-flow-lab/RESULTS.md) and biological neurochemistry of primary affects, perceptual binding, and phenomenal consciousness remain open.",
+        "source": "theories/becoming/chapters/03-KNOWING.md#open"
+      }
+    ],
+    "valence": "none asserted",
+    "beyond": {
+      "en": "Zero-axiom L1 CognitiveFlow + Mathlib L2/L3 CognitiveBridges inside Tier B #21 GenerativeViability."
+    },
+    "sources": [
+      "theories/becoming/chapters/03-KNOWING.md#r-material-cognitive-flow-and-metacognition"
+    ],
+    "standing_without_record": null,
+    "premises": [
+      {
+        "law": "GenerativeViability.inhibitory_hold_strictly_widens_steerable_headroom",
+        "takes": [
+          "card-discrete-steps",
+          "cf-inhibitory-hold-and-tension-refinement"
+        ]
+      },
+      {
+        "law": "GenerativeViability.flow_tension_metacog_births_concept_and_opens_correction",
+        "takes": [
+          "card-discrete-steps",
+          "gv-inductive-renew-safe-and-monotone-iface",
+          "cf-inhibitory-hold-and-tension-refinement"
+        ]
+      },
+      {
+        "law": "GenerativeViability.material_cognitive_metacognitive_periodic_table",
+        "takes": [
+          "card-discrete-steps",
+          "cf-inhibitory-hold-and-tension-refinement"
+        ]
+      }
+    ]
   }
 ]

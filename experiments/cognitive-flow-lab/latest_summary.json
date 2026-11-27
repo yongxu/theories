@@ -1,0 +1,31 @@
+{
+  "suite": "cognitive-flow-lab",
+  "version": "1.0.0",
+  "python_optimize": true,
+  "CF1_inner_ecology": {
+    "n_seeds": 40,
+    "pinwheel_2_3_7_metabolic_survival": 1.0,
+    "pinwheel_2_3_7_attentional_viability": 0.0,
+    "dyadic_2_4_4_joint_viability": 1.0,
+    "sensitized_habit_rival_starvation_rate": 1.0,
+    "posterior_two_step_unlock_rate": 1.0
+  },
+  "CF2_flow_steering": {
+    "n_seeds": 40,
+    "clean_rescue_epiphenomenal_survival": 0.0,
+    "clean_rescue_direct_steer_survival": 0.0,
+    "clean_rescue_inhibitory_hold_survival": 1.0,
+    "chronic_false_alarm_hold_survival": 0.15,
+    "chronic_false_alarm_target": 0.7,
+    "chronic_false_alarm_verdict": "DEFEATED_BOUNDARY_WALL"
+  },
+  "CF3_metacognition": {
+    "n_seeds": 40,
+    "coarse_fixed_survival": 0.5,
+    "self_sealing_metacog_survival": 0.5,
+    "unbounded_diagonal_tower_survival": 0.0,
+    "tension_split_metacog_survival": 1.0,
+    "xor_greedy_1probe_escape_rate": 0.0,
+    "xor_2probe_dp_escape_rate": 1.0
+  }
+}
