@@ -1,12 +1,12 @@
 {
  "about": "MV: the shared laws each law of a record rests on, by the Lean dependencies of its declarations, computed by tools/research/shared_laws.py from the measure (measure_grammar.py) and the checker cache. A measurement of Lean dependency only. Generated: edit nothing here; rerun the generator after a core landing or a change to a record's laws, COVERAGE.json, the measure, the dump or this generator.",
- "core_receipt": "20261126T162208.664749Z",
- "core_sources_sha256": "0bb82e505ef01dfed55dd04f6780a3cccb5d08feb7e1e9c08ea93183a805a654",
+ "core_receipt": "20261127T021500.926859Z",
+ "core_sources_sha256": "bf181ff99e05bf7843532d47e54e589e6c1d32a99799855e0e51141f50076595",
  "from_dump": false,
  "inputs_sha256": {
   "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ou3b-master-laws-on-the-grammar/measure_grammar.py": "438b65fe8bc281ab9796cfbff00af7db8441123a5aba8f3779f7c08586b443c7",
   "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ec-elegant-completion/measure.py": "336d5d75c0f0894fdb080c1af5bb4eb3ebaf0176924d52efdc17c85951724700",
-  "theories/becoming/results/completion/COVERAGE.json": "b6d4942a72b1d9e24ab02616bdee5557349fd7ce2d389c999d16d43dce83a551",
+  "theories/becoming/results/completion/COVERAGE.json": "bb532e6f0eb6e75fb0caea655c4181d676ba7a2c91b4165a3422be1eedeaca26",
   "_process/research/2026-10-05-generative-foundation-review/root-foundation/THEOREM-CONNECTIVITY.py": "627a9e9c1e497a4a0a2911c2e607b8ea092a354cd7bccb80a7a37d8bd7085629",
   "_process/research/2026-10-05-generative-foundation-review/root-foundation/THEOREM-CONNECTIVITY-DUMP.lean": "840b63c5f872025363ac5affa6c0daf7e2acc96154c5de7383f72440c6b9b597",
   "tools/research/boundary.py": "41e74846b17257318cff08381ed8b7e930685b894773d5e70457d0e8a66623d5",
@@ -58,19 +58,19 @@
   ]
  },
  "counts": {
-  "laws": 4614,
+  "laws": 4629,
   "no_declarations": 9,
   "outside": 458,
-  "grammar": 1187,
+  "grammar": 1192,
   "balance, represented": 644,
-  "anchor, not reached": 102,
-  "no shared law": 2214,
+  "anchor, not reached": 103,
+  "no shared law": 2223,
   "vocabulary_only": 106,
-  "closure": 663,
+  "closure": 668,
   "balance": 938,
   "return": 263,
   "lumping": 103,
-  "order": 120
+  "order": 122
  },
  "counts_at_model": {
   "laws": 23,
@@ -5931,6 +5931,36 @@
     "declarations": [
      "Becoming.Reproduction.Unrelated.amount",
      "Becoming.Reproduction.Unrelated.unrelated"
+    ],
+    "shared_laws": [],
+    "grammar": false,
+    "dependence": "no shared law"
+   }
+  ],
+  "affected-party-pre-capture-verification": [
+   {
+    "law": 1,
+    "declarations": [
+     "Becoming.AffectedPartyVerification.periodicAuditAt_false_before_lock",
+     "Becoming.AffectedPartyVerification.affected_party_wins_pre_capture_race",
+     "Becoming.AffectedPartyVerification.affected_party_race_two_sided",
+     "Becoming.AffectedPartyVerification.multi_site_affected_party_local_repair"
+    ],
+    "shared_laws": [],
+    "grammar": false,
+    "dependence": "no shared law"
+   },
+   {
+    "law": 2,
+    "declarations": [
+     "Becoming.AffectedPartyVerification.obs_only_varying_task_vs_drift_dichotomy",
+     "Becoming.AffectedPartyVerification.watch_first_return_false_alarms_on_varying_task",
+     "Becoming.AffectedPartyVerification.truthPortWatch_zero_false_alarms_on_intact",
+     "Becoming.AffectedPartyVerification.truthPortWatch_detects_and_rescues_pre_capture",
+     "Becoming.AffectedPartyVerification.silenced_reporter_counterfactual_collapses",
+     "Becoming.AffectedPartyVerification.multi_reporter_fallback_survives_single_silencing",
+     "Becoming.AffectedPartyVerification.multi_reporter_fallback_timing_window",
+     "Becoming.AffectedPartyVerification.exchange_fallback_restores_pre_capture_detection"
     ],
     "shared_laws": [],
     "grammar": false,
@@ -17033,6 +17063,52 @@
     "dependence": "no shared law"
    }
   ],
+  "downstream-concern-and-mediated-return": [
+   {
+    "law": 1,
+    "declarations": [
+     "Becoming.DownstreamConcernAndMediatedReturn.leadPrefix_dominates_mask",
+     "Becoming.DownstreamConcernAndMediatedReturn.full_chain_strictly_best_iff",
+     "Becoming.DownstreamConcernAndMediatedReturn.tie_at_threshold_prefers_shorter",
+     "Becoming.DownstreamConcernAndMediatedReturn.weak_link_truncates_before_terminal",
+     "Becoming.DownstreamConcernAndMediatedReturn.single_site_greedy_trap_witness",
+     "Becoming.DownstreamConcernAndMediatedReturn.actionCrossover_iff",
+     "Becoming.DownstreamConcernAndMediatedReturn.reversed_efficacy_twin_not_entails"
+    ],
+    "shared_laws": [],
+    "grammar": false,
+    "dependence": "no shared law"
+   },
+   {
+    "law": 2,
+    "declarations": [
+     "Becoming.DownstreamConcernAndMediatedReturn.tripartite_epistemic_plus_selfConcern_not_entails_unrestricted",
+     "Becoming.DownstreamConcernAndMediatedReturn.conditional_bridge_standpointInvariant_gives_unrestricted",
+     "Becoming.DownstreamConcernAndMediatedReturn.conditional_bridge_boundaryInvariant_gives_unrestricted",
+     "Becoming.DownstreamConcernAndMediatedReturn.conditional_bridge_unrestricted_lifts_cFull_above_cSafe",
+     "Becoming.DownstreamConcernAndMediatedReturn.conditional_bridge_coupled_feedback_lifts_cFull_above_cSafe"
+    ],
+    "shared_laws": [
+     "closure",
+     "order"
+    ],
+    "grammar": true,
+    "dependence": "grammar"
+   },
+   {
+    "law": 3,
+    "declarations": [
+     "Becoming.DownstreamConcernAndMediatedReturn.mediated_chain_viable_of_le_two_h",
+     "Becoming.DownstreamConcernAndMediatedReturn.mediated_chain_impossible_of_gt_two_h",
+     "Becoming.DownstreamConcernAndMediatedReturn.true_one_way_drain_indifference"
+    ],
+    "shared_laws": [
+     "order"
+    ],
+    "grammar": false,
+    "dependence": "anchor, not reached"
+   }
+  ],
   "drawers-in-turn-draw-everything": [
    {
     "law": 1,
@@ -17507,6 +17583,48 @@
     "shared_laws": [],
     "grammar": false,
     "dependence": "no shared law"
+   }
+  ],
+  "dynamic-site-cap-and-minimax-switchover": [
+   {
+    "law": 1,
+    "declarations": [
+     "Becoming.DynamicSiteCapDiscovery.probeSameSite_true_iff",
+     "Becoming.DynamicSiteCapDiscovery.leaseWindow_preserves_commit_load",
+     "Becoming.DynamicSiteCapDiscovery.confirmLeaseReprobe_catches_alias_drift",
+     "Becoming.DynamicSiteCapDiscovery.reprobe_refresh_recovers_after_precommit_rewire",
+     "Becoming.DynamicSiteCapDiscovery.rewire_outside_lease_defeats_any_precommit_verifier"
+    ],
+    "shared_laws": [],
+    "grammar": false,
+    "dependence": "no shared law"
+   },
+   {
+    "law": 2,
+    "declarations": [
+     "Becoming.DynamicSiteCapDiscovery.jointLoadProbe_true_iff_multiResourceAdmits",
+     "Becoming.DynamicSiteCapDiscovery.jointCapSpec_sound_and_complete",
+     "Becoming.DynamicSiteCapDiscovery.jointProbing_discovers_hidden_shared_cap",
+     "Becoming.DynamicSiteCapDiscovery.pairwise_only_probing_blind_to_shared_cap"
+    ],
+    "shared_laws": [],
+    "grammar": false,
+    "dependence": "no shared law"
+   },
+   {
+    "law": 3,
+    "declarations": [
+     "Becoming.DynamicSiteCapDiscovery.minimax_discharges_switchover_gate_uniform",
+     "Becoming.DynamicSiteCapDiscovery.minimax_iff_uniform_switchover_gate",
+     "Becoming.DynamicSiteCapDiscovery.dynamicDiscovery_discharges_minimax_switchover_kernel",
+     "Becoming.DynamicSiteCapDiscovery.underestimated_d_hi_breaks_switchover_gate",
+     "Becoming.DynamicSiteCapDiscovery.omitted_shared_cap_breaks_switchover_reserve"
+    ],
+    "shared_laws": [
+     "closure"
+    ],
+    "grammar": true,
+    "dependence": "grammar"
    }
   ],
   "dynamical-scope-and-reciprocal-stability": [
@@ -18336,6 +18454,32 @@
      "Becoming.EndogenousDetectionRace.capture_locks_registration",
      "Becoming.EndogenousDetectionRace.multi_site_local",
      "Becoming.EndogenousDetectionRace.watch_registration_metaethical_firewall"
+    ],
+    "shared_laws": [],
+    "grammar": false,
+    "dependence": "no shared law"
+   }
+  ],
+  "endogenous-headroom-minimax-dp": [
+   {
+    "law": 1,
+    "declarations": [
+     "Becoming.EndogenousHeadroomDP.V_le_V0",
+     "Becoming.EndogenousHeadroomDP.V_le_stratDraw",
+     "Becoming.EndogenousHeadroomDP.synthStrategy_valid",
+     "Becoming.EndogenousHeadroomDP.synthStrategy_draw_le",
+     "Becoming.EndogenousHeadroomDP.minHeadroom_le_iff_exists_strategy"
+    ],
+    "shared_laws": [],
+    "grammar": false,
+    "dependence": "no shared law"
+   },
+   {
+    "law": 2,
+    "declarations": [
+     "Becoming.EndogenousHeadroomDP.CorrelatedTwoWorldWitness.correlated_headroom_2_vs_naive_sum_4",
+     "Becoming.EndogenousHeadroomDP.silent_positive_debit_cycle_no_finite_headroom",
+     "Becoming.EndogenousHeadroomDP.captured_action_breaks_winning_strategy"
     ],
     "shared_laws": [],
     "grammar": false,
@@ -41599,6 +41743,44 @@
     "dependence": "no shared law"
    }
   ],
+  "pulse-site-cap-discovery": [
+   {
+    "law": 1,
+    "declarations": [
+     "Becoming.PulseSiteCapDiscovery.pulse_delta_eq_one_iff_route_eq",
+     "Becoming.PulseSiteCapDiscovery.inferredClass_bijective_on_touched",
+     "Becoming.PulseSiteCapDiscovery.old_rep_preserves_site_floor"
+    ],
+    "shared_laws": [],
+    "grammar": false,
+    "dependence": "no shared law"
+   },
+   {
+    "law": 2,
+    "declarations": [
+     "Becoming.PulseSiteCapDiscovery.assignValid_iff_scheduleExecutes",
+     "Becoming.PulseSiteCapDiscovery.TwoPoolCoevolutionWitness.coevolution_admits_new_joint_capability",
+     "Becoming.PulseSiteCapDiscovery.pulse_schedule_discharges_switchover_gate_and_kernel"
+    ],
+    "shared_laws": [
+     "closure"
+    ],
+    "grammar": true,
+    "dependence": "grammar"
+   },
+   {
+    "law": 3,
+    "declarations": [
+     "Becoming.PulseSiteCapDiscovery.post_probe_rewire_double_draws",
+     "Becoming.PulseSiteCapDiscovery.dropped_old_rep_swaps_floored_sites",
+     "Becoming.PulseSiteCapDiscovery.hidden_shared_cap_beats_pairwise_checks",
+     "Becoming.PulseSiteCapDiscovery.same_service_receipts_different_renewal"
+    ],
+    "shared_laws": [],
+    "grammar": false,
+    "dependence": "no shared law"
+   }
+  ],
   "quantitative-transfer-of-four-guard-failure-regimes": [
    {
     "law": 1,
@@ -48495,6 +48677,36 @@
      "DevelopedResponse.enabled_energy_balance",
      "DevelopedResponse.runnable_energy_balance"
     ]
+   }
+  ],
+  "seam-loop-switchover-bridge": [
+   {
+    "law": 1,
+    "declarations": [
+     "Becoming.SeamLoopSwitchoverBridge.switchoverStep_upgrade_inv",
+     "Becoming.SeamLoopSwitchoverBridge.trace_zeroSwitchDraw_iff_epoch",
+     "Becoming.SeamLoopSwitchoverBridge.reach_zeroSwitchDraw_iff_epoch",
+     "Becoming.SeamLoopSwitchoverBridge.detected_upgrade_preserves_switchover_kernel_on_run",
+     "Becoming.SeamLoopSwitchoverBridge.detected_upgrade_zero_draw_recovers_epoch"
+    ],
+    "shared_laws": [
+     "closure"
+    ],
+    "grammar": true,
+    "dependence": "grammar"
+   },
+   {
+    "law": 2,
+    "declarations": [
+     "Becoming.SeamLoopSwitchoverBridge.switchover_reserve7_refused_despite_detect",
+     "Becoming.SeamLoopSwitchoverBridge.r12Orbit_post_epoch",
+     "Becoming.SeamLoopSwitchoverBridge.switchover_reserve12_admitted_on_run"
+    ],
+    "shared_laws": [
+     "closure"
+    ],
+    "grammar": true,
+    "dependence": "grammar"
    }
   ],
   "seeking-boundary": [
@@ -71723,7 +71935,7 @@
   ],
   "lean_check": {
    "toolchain": "leanprover/lean4:v4.30.0-rc2",
-   "modules_sha256": "d0d2817d68415b90a5cd7a76204ab37b1c0031deaef683698ca2d5461bdf99bf",
+   "modules_sha256": "735254a0b2c7cf291bf697846ebd72c2e87ec42e35e80ab712ee5f975c880f06",
    "check_sha256": "2774f8e65f4bc3a34f6816fb469eff2975e1ef96f19edd6ad58717e7c4c9472f",
    "ran": true
   },

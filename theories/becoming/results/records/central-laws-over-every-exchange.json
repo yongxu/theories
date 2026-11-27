@@ -304,7 +304,7 @@
     {
       "path": "theories/becoming/results/completion/COVERAGE.json",
       "role": "integration",
-      "sha256": "b6d4942a72b1d9e24ab02616bdee5557349fd7ce2d389c999d16d43dce83a551"
+      "sha256": "bb532e6f0eb6e75fb0caea655c4181d676ba7a2c91b4165a3422be1eedeaca26"
     },
     {
       "path": "tools/research/completion.py",

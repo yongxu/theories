@@ -11,6 +11,78 @@ Theorems and lemmas are individually listed; definitions and type declarations s
 
 ## Becoming pure core, part 8 of 8
 
+<a id="module-dadafeb9c9af"></a>
+
+<details>
+<summary>Situations.lean — 53 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Situations.lean) · [Theory](../../history/THE-THEORY-OF-BECOMING-2026-10-20.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/README.md) · Core receipt: core layer, bytes as checked
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Situations.lean`
+
+Imports: `Becoming.Typicality`, `Becoming.Joint`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [Becoming.Situations.sum_upto](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Situations.lean#L86) | 86 |
+| [Becoming.Situations.finerLaw_determined](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Situations.lean#L104) | 104 |
+| [Becoming.Situations.finerLaw_step_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Situations.lean#L108) | 108 |
+| [Becoming.Situations.sum_finer](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Situations.lean#L135) | 135 |
+| [Becoming.Situations.finer_count](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Situations.lean#L173) | 173 |
+| [Becoming.Situations.move_underdetermines](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Situations.lean#L185) | 185 |
+| [Becoming.Situations.sum_courses_values](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Situations.lean#L197) | 197 |
+| [Becoming.Situations.situations_count](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Situations.lean#L217) | 217 |
+| [Becoming.Situations.mul_indicator](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Situations.lean#L222) | 222 |
+| [Becoming.Situations.total_only](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Situations.lean#L229) | 229 |
+| [Becoming.Situations.situations_of_course](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Situations.lean#L258) | 258 |
+| [Becoming.Situations.weight_far](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Situations.lean#L273) | 273 |
+| [Becoming.Situations.situations_typical](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Situations.lean#L280) | 280 |
+| [Becoming.Situations.keep_drop](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Situations.lean#L318) | 318 |
+| [Becoming.Situations.sum_split](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Situations.lean#L329) | 329 |
+| [Becoming.Situations.inside_add_outside](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Situations.lean#L342) | 342 |
+| [Becoming.Situations.sum_event](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Situations.lean#L361) | 361 |
+| [Becoming.Situations.event_typical](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Situations.lean#L401) | 401 |
+| [Becoming.Situations.event_concentrated](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Situations.lean#L420) | 420 |
+| [Becoming.Situations.event_count](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Situations.lean#L437) | 437 |
+| [Becoming.Situations.sum_only](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Situations.lean#L459) | 459 |
+| [Becoming.Situations.situations_take](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Situations.lean#L469) | 469 |
+| [Becoming.Situations.occ_map_cons](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Situations.lean#L479) | 479 |
+| [Becoming.Situations.occ_map_pair](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Situations.lean#L495) | 495 |
+| [Becoming.Situations.occ_openSteps](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Situations.lean#L511) | 511 |
+| [Becoming.Situations.occ_courses](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Situations.lean#L516) | 516 |
+| [Becoming.Situations.occ_courses_once](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Situations.lean#L525) | 525 |
+| [Becoming.Situations.situations_of_course_listed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Situations.lean#L537) | 537 |
+| [Becoming.Situations.sum_mul_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Situations.lean#L559) | 559 |
+| [Becoming.Situations.sum_finer_weights](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Situations.lean#L568) | 568 |
+| [Becoming.Situations.sum_adding](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Situations.lean#L627) | 627 |
+| [Becoming.Situations.sum_signed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Situations.lean#L636) | 636 |
+| [Becoming.Situations.signed_sums](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Situations.lean#L647) | 647 |
+| [Becoming.Situations.signed_situations](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Situations.lean#L653) | 653 |
+| [Becoming.Situations.signs_unit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Situations.lean#L664) | 664 |
+| [Becoming.Situations.sum_units](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Situations.lean#L679) | 679 |
+| [Becoming.Situations.signed_counts](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Situations.lean#L700) | 700 |
+| [Becoming.Situations.cancels_situations](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Situations.lean#L712) | 712 |
+
+Definitions and types:
+
+- `def` [Becoming.Situations.finerLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Situations.lean#L100) (L100)
+- `def` [Becoming.Situations.finerSteps](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Situations.lean#L115) (L115)
+- `def` [Becoming.Situations.finer](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Situations.lean#L121) (L121)
+- `def` [Becoming.Situations.coarse](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Situations.lean#L128) (L128)
+- `def` [Becoming.Situations.far](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Situations.lean#L270) (L270)
+- `def` [Becoming.Situations.keep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Situations.lean#L301) (L301)
+- `def` [Becoming.Situations.drop](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Situations.lean#L306) (L306)
+- `def` [Becoming.Situations.inside](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Situations.lean#L311) (L311)
+- `def` [Becoming.Situations.outside](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Situations.lean#L315) (L315)
+- `def` [Becoming.Situations.valueWeight](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Situations.lean#L352) (L352)
+- `def` [Becoming.Situations.seen](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Situations.lean#L355) (L355)
+- `def` [Becoming.Situations.occ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Situations.lean#L455) (L455)
+- `def` [Becoming.Situations.signs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Situations.lean#L555) (L555)
+- `def` [Becoming.Situations.sign](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Situations.lean#L620) (L620)
+- `def` [Becoming.Situations.both](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Situations.lean#L624) (L624)
+
+</details>
+
 <a id="module-716b4d991654"></a>
 
 <details>

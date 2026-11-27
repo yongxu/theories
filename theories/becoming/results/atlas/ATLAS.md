@@ -12,18 +12,18 @@ The atlas's views: **the atlas** · [the premise ledger](PREMISES.md) · [the te
 
 The account's dynamics (attractors, locks, drains, absorptions, cycles, closures and kept regions), each with the records and declarations that state it. The atlas is a curated layer beside the records ([vocabulary](vocabulary.json), [entries](entries)); it creates no result and strengthens no proof. It adds nothing to how far anything has been seen: an entry shows each of its records' status and kind as the record says, never merged into one scale, and an entry with no record says whether it is argued, conjectured, a reading or open, and cites where. Hypotheses are quoted from the records by their place in the record's list, counted from 1. The atlas maps dynamics: how what one opens or closes ranks is [chapter 7's question](../../chapters/07-SIGNIFICANCE.md), where widening and narrowing are more and less future, not good and evil, so no entry marks a dynamic good or bad, and what one does to what lies beyond its couplings is under *Beyond its couplings*. The lines on uses between proofs, last in an entry's section, are no part of the curated layer: they are computed at each render from what Lean printed of its proof terms and from the declarations the entries list, and typed by no one; they too create no result.
 
-240 dynamics, by family. It is a catalogue to look things up in, not to read through: each family has a page, which opens with its index, and an entry's section there holds the rest.
+246 dynamics, by family. It is a catalogue to look things up in, not to read through: each family has a page, which opens with its index, and an entry's section there holds the rest.
 
 | Family | Dynamics |
 |---|---:|
 | [A. Absorption and ending](families/a.md) | 33 |
-| [B. Drains beyond what couples in](families/b.md) | 30 |
-| [C. Capture of the selection](families/c.md) | 22 |
-| [D. Locks of knowing](families/d.md) | 42 |
+| [B. Drains beyond what couples in](families/b.md) | 31 |
+| [C. Capture of the selection](families/c.md) | 23 |
+| [D. Locks of knowing](families/d.md) | 43 |
 | [E. Waiting and reciprocity](families/e.md) | 10 |
 | [F. Cycles and alternation](families/f.md) | 24 |
 | [G. Closure and stagnation](families/g.md) | 18 |
-| [H. Kept regions, renewal, generation](families/h.md) | 61 |
+| [H. Kept regions, renewal, generation](families/h.md) | 64 |
 
 <a id="family-a"></a>
 ## A. Absorption and ending
@@ -103,6 +103,7 @@ The account's dynamics (attractors, locks, drains, absorptions, cycles, closures
 | <a id="unclamped-stock-flow-bridge"></a><a id="unclamped-pre-overdraw-stockflow-bridge-and-coupled-indexed-correspondence-未截断先于透支之存流桥及耦合索引相应"></a>[Unclamped pre-overdraw stock–flow bridge and coupled indexed correspondence (未截断先于透支之存流桥及耦合索引相应)](families/b.md#unclamped-stock-flow-bridge) | [unclamped-stock-flow-bridge](../records/unclamped-stock-flow-bridge.md) | any type | recorded-checked (theorem) | 1 | 1 |
 | <a id="draws-on-a-shared-stock"></a><a id="draws-on-one-shared-stock-joint-fit-versus-individual-fit"></a>[Draws on one shared stock: joint fit versus individual fit](families/b.md#draws-on-a-shared-stock) | [draws-on-a-shared-stock](../records/draws-on-a-shared-stock.md) | any type | recorded-checked (theorem) | 1 | 0 |
 | <a id="equal-totals-can-hide-what-a-capacity-carries"></a><a id="organized-scale-loop-equal-totals-hiding-carried-capacity-and-withdrawal"></a>[Organized scale-loop: equal totals hiding carried capacity and withdrawal](families/b.md#equal-totals-can-hide-what-a-capacity-carries) | [equal-totals-can-hide-what-a-capacity-carries](../records/equal-totals-can-hide-what-a-capacity-carries.md) | periphery | recorded-checked (theorem) | 1 | 0 |
+| <a id="downstream-concern-and-mediated-return"></a><a id="downstream-concern-transfer-on-template-chains-tripartite-separation-and-l-hop-mediated-return"></a>[Downstream concern transfer on template chains, tripartite separation, and L-hop mediated return](families/b.md#downstream-concern-and-mediated-return) | [downstream-concern-and-mediated-return](../records/downstream-concern-and-mediated-return.md) | any type | recorded-checked (theorem) | 2 | 1 |
 
 <a id="family-c"></a>
 ## C. Capture of the selection
@@ -133,6 +134,7 @@ The account's dynamics (attractors, locks, drains, absorptions, cycles, closures
 | <a id="a-way-of-units-under-a-rule-set-again"></a><a id="a-way-of-units-on-a-stock-under-a-rule-set-again-依复定之律而在存上之群行"></a>[A way of units on a stock under a rule set again (依复定之律而在存上之群行)](families/c.md#a-way-of-units-under-a-rule-set-again) | [a-way-of-units-under-a-rule-set-again](../records/a-way-of-units-under-a-rule-set-again.md) | any type | recorded-checked (theorem) | 2 | 1 |
 | <a id="coupled-adaptive-loops-and-race"></a><a id="open-adaptive-loops-assume-guarantee-viability-and-the-coupled-race-开放适应回路假设保证存续与耦合竞速"></a>[Open adaptive loops, assume-guarantee viability, and the coupled race (开放适应回路、假设保证存续与耦合竞速)](families/c.md#coupled-adaptive-loops-and-race) | [coupled-adaptive-loops-and-race](../records/coupled-adaptive-loops-and-race.md) | any type | recorded-checked (theorem) | 2 | 1 |
 | <a id="endogenous-detection-before-capture-lock"></a><a id="endogenous-detection-before-capture-lock-and-split-evidence-捕获锁定前之内生检测与分裂证据"></a>[Endogenous detection before capture lock and split evidence (捕获锁定前之内生检测与分裂证据)](families/c.md#endogenous-detection-before-capture-lock) | [endogenous-detection-before-capture-lock](../records/endogenous-detection-before-capture-lock.md) | any type | recorded-checked (theorem) | 3 | 4 |
+| <a id="affected-party-pre-capture-verification"></a><a id="affected-party-pre-capture-verification-race-and-truth-port-soundness-boundary"></a>[Affected-party pre-capture verification race and truth-port soundness boundary](families/c.md#affected-party-pre-capture-verification) | [affected-party-pre-capture-verification](../records/affected-party-pre-capture-verification.md) | the steps | recorded-checked (theorem) | 1 | 1 |
 
 <a id="family-d"></a>
 ## D. Locks of knowing
@@ -183,6 +185,7 @@ The account's dynamics (attractors, locks, drains, absorptions, cycles, closures
 | <a id="the-blanket-at-a-steady-state"></a><a id="the-blanket-at-a-steady-state-conditional-independence-point-weighting-and-circulation"></a>[The blanket at a steady state: conditional independence, point weighting, and circulation](families/d.md#the-blanket-at-a-steady-state) | [the-blanket-at-a-steady-state](../records/the-blanket-at-a-steady-state.md), [what-the-existence-claim-forbids](../records/what-the-existence-claim-forbids.md), [the-blanket-in-a-linear-steady-state](../records/the-blanket-in-a-linear-steady-state.md) | any type | recorded-checked (theorem); recorded-checked (theorem); recorded-checked (theorem) | 1 | 0 |
 | <a id="the-updater-line"></a><a id="the-updater-line-developmental-memory-replacement-and-drift-margins"></a>[The updater line: developmental memory, replacement, and drift margins](families/d.md#the-updater-line) | [the-updater-line](../records/the-updater-line.md) | periphery | recorded-checked (theorem) | 1 | 0 |
 | <a id="same-carrier-need-not-fix-the-response"></a><a id="same-native-carrier-developing-distinct-operational-gates-from-event-order"></a>[Same native carrier developing distinct operational gates from event order](families/d.md#same-carrier-need-not-fix-the-response) | [same-carrier-need-not-fix-the-response](../records/same-carrier-need-not-fix-the-response.md) | periphery | recorded-checked (theorem) | 1 | 0 |
+| <a id="endogenous-headroom-minimax-dp"></a><a id="exact-minimax-diagnostic-headroom-dp-and-receipt-only-strategy-synthesis"></a>[Exact minimax diagnostic headroom DP and receipt-only strategy synthesis](families/d.md#endogenous-headroom-minimax-dp) | [endogenous-headroom-minimax-dp](../records/endogenous-headroom-minimax-dp.md) | any type | recorded-checked (theorem) | 1 | 1 |
 
 <a id="family-e"></a>
 ## E. Waiting and reciprocity
@@ -328,6 +331,9 @@ The account's dynamics (attractors, locks, drains, absorptions, cycles, closures
 | <a id="groups-formed-by-bonds-share-a-founder"></a><a id="developmental-bond-association-sharing-a-founder"></a>[Developmental bond association sharing a founder](families/h.md#groups-formed-by-bonds-share-a-founder) | [groups-formed-by-bonds-share-a-founder](../records/groups-formed-by-bonds-share-a-founder.md) | periphery | recorded-checked (theorem) | 1 | 0 |
 | <a id="stronger-arrangement-formed-by-reconfiguration"></a><a id="stronger-arrangement-formed-by-reconfiguration-and-bounded-reconstruction"></a>[Stronger arrangement formed by reconfiguration and bounded reconstruction](families/h.md#stronger-arrangement-formed-by-reconfiguration) | [stronger-arrangement-formed-by-reconfiguration](../records/stronger-arrangement-formed-by-reconfiguration.md) | periphery | recorded-checked (theorem) | 1 | 0 |
 | <a id="quantum-operator-layer-three-layer-architecture"></a><a id="non-commutative-operator-algebra-blindness-subalgebra-edge-modes-bell-separation-and-petz-recovery"></a>[Non-commutative operator-algebra blindness, subalgebra edge modes, Bell separation, and Petz recovery](families/h.md#quantum-operator-layer-three-layer-architecture) | [quantum-operator-layer-three-layer-architecture](../records/quantum-operator-layer-three-layer-architecture.md) | periphery | recorded-checked (theorem) | 2 | 1 |
+| <a id="seam-loop-switchover-bridge"></a><a id="costed-switchover-seamloop-bridge-on-executed-controller-runs"></a>[Costed switchover SeamLoop bridge on executed controller runs](families/h.md#seam-loop-switchover-bridge) | [seam-loop-switchover-bridge](../records/seam-loop-switchover-bridge.md) | any process | recorded-checked (theorem) | 2 | 1 |
+| <a id="pulse-site-cap-discovery"></a><a id="single-pulse-touched-site-partition-discovery-and-derived-joint-capability"></a>[Single-pulse touched-site partition discovery and derived joint capability](families/h.md#pulse-site-cap-discovery) | [pulse-site-cap-discovery](../records/pulse-site-cap-discovery.md) | any type | recorded-checked (theorem) | 1 | 1 |
+| <a id="dynamic-site-cap-and-minimax-switchover"></a><a id="dynamic-sitecap-discovery-across-lease-windows-joint-probing-and-minimax-switchover"></a>[Dynamic site/cap discovery across lease windows, joint probing, and minimax switchover](families/h.md#dynamic-site-cap-and-minimax-switchover) | [dynamic-site-cap-and-minimax-switchover](../records/dynamic-site-cap-and-minimax-switchover.md) | any type | recorded-checked (theorem) | 1 | 1 |
 
 [Home](../../../../README.md) · [中文](../../../../README.zh.md) · **Read** · [One page](../../ONE-PAGE.md) · [The theory](../../THE-THEORY-OF-BECOMING.md) · [Chapters](../../chapters/README.md) · [Uses](../../USES.md) · **Check** · [Tests](../../../../TESTS.md) · [Results](../../../../RESULTS.md) · [Proofs](../../../../MAP.md#check-the-proofs-yourself) · [Open questions](../../../../OPEN-QUESTIONS.md) · [Reviewers](../../review/README.md) · **See** · [Atlas](ATLAS.md) · [Graph](../THEORY-GRAPH.md) · [Connections](CROSSWALK.md) · [How it grew](../../../LINEAGE.md) · [Glossary](../../../../GLOSSARY.md) · [Where everything is](../../../../MAP.md)
 

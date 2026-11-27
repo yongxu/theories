@@ -4,13 +4,13 @@
  "printer_sha256": "0fc888421a6cee8283a8e74f7622eeb0e9fb96a77bbeaee4cfb2cb9d5b4d48a6",
  "toolchain": "leanprover/lean4:v4.30.0-rc2",
  "printed_from": {
-  "commit": "1b27f378190ea75c8f715c05ceb86309fa2b39a7",
-  "core_run": "20261126T162208.664749Z"
+  "commit": "3585fa8eea4e27da4a0f53e49888ae4b32b096b0",
+  "core_run": "20261127T021500.926859Z"
  },
- "core_sources_sha256": "0bb82e505ef01dfed55dd04f6780a3cccb5d08feb7e1e9c08ea93183a805a654",
+ "core_sources_sha256": "bf181ff99e05bf7843532d47e54e589e6c1d32a99799855e0e51141f50076595",
  "modules": {
   "Becoming": {
-   "source_sha256": "aae003aee9b8bf316850af8b6f738c6fd4479df86954ef10da47806335496eaa",
+   "source_sha256": "19b92269103f299e6a61e5c6f38343af25339a5a8e642ceeec51771a4bf952ed",
    "theorems": 0
   },
   "Becoming.Acceptance": {
@@ -40,6 +40,10 @@
   "Becoming.Admission": {
    "source_sha256": "8353141c372581724c3370927c5cd9ddfed892120cc2a8874053ca83f81f3115",
    "theorems": 56
+  },
+  "Becoming.AffectedPartyVerification": {
+   "source_sha256": "af4c50b3d67c393d0209d60aaace4b1baad2b6488cc93eb887d5e0482e2042ba",
+   "theorems": 40
   },
   "Becoming.AlignmentSpine": {
    "source_sha256": "934bb44b4a6a5203a7659ba186d6f8b63e5002d6465afd113ad9031f3d536f9c",
@@ -377,6 +381,10 @@
    "source_sha256": "59676eec1c593d76d993ecb1a2d6dd92f259b32b17ced615b69eea132242f01d",
    "theorems": 128
   },
+  "Becoming.DownstreamConcernAndMediatedReturn": {
+   "source_sha256": "a811a29605e5a5541bb76e23b95220c0f739b476b5ed8d193d91516485a8931f",
+   "theorems": 52
+  },
   "Becoming.DrawHistory": {
    "source_sha256": "3ddd0fed860d4d37d2bb81333b3e0a7454606c81db1d862310f70f0c5bf6506a",
    "theorems": 18
@@ -397,6 +405,10 @@
    "source_sha256": "b7452415dcd35ae6690d2a8d3a8b01f169fcc3e171bbc960936c9fba143c1d57",
    "theorems": 127
   },
+  "Becoming.DynamicSiteCapDiscovery": {
+   "source_sha256": "8d51cdb247bfbdd0f340cabca5190f0724ef8d84a0a7ddf3c73f708f8c71b74d",
+   "theorems": 29
+  },
   "Becoming.EdgeClosure": {
    "source_sha256": "bc67b6ed7e70a6c3cec89ed790d20fb6d29a1a305ef16c3f5a845fadffb65f3b",
    "theorems": 4
@@ -408,6 +420,10 @@
   "Becoming.EndogenousEmergence": {
    "source_sha256": "f3a30a61681c609bef30e0a15da8ef423f6d96f729300d6ff89ad661d2cd0b8d",
    "theorems": 47
+  },
+  "Becoming.EndogenousHeadroomDP": {
+   "source_sha256": "7e4e7f1516529242b277c17aeb583fbb8d9336d522343d041789cfe54cf0ace5",
+   "theorems": 25
   },
   "Becoming.EndogenousOrder": {
    "source_sha256": "b3f126587bb003933e5aaf9b53c233317c223c15a46e8548fdfdd8a3b4eacc7a",
@@ -1189,6 +1205,10 @@
    "source_sha256": "24868a6344ef67d71193d8e963de346f2bc45572348e1a20b924eaafe2bfb8e5",
    "theorems": 13
   },
+  "Becoming.PulseSiteCapDiscovery": {
+   "source_sha256": "62fa119b9819630fad6f2216e5a235eae9c40dc6765ee6facfdbb0e6247061f8",
+   "theorems": 22
+  },
   "Becoming.Quantum": {
    "source_sha256": "d8cd1fe970f27c43e9953404dc6eee293cce545efb7cd2b95bf3e8d635815f12",
    "theorems": 35
@@ -1464,6 +1484,10 @@
   "Becoming.SeamLoop": {
    "source_sha256": "d12d5ff0e80f9ad04fe967dc767566aacde2c23b0103b69960d86fbb2c75cb49",
    "theorems": 24
+  },
+  "Becoming.SeamLoopSwitchoverBridge": {
+   "source_sha256": "46d21279a34c1c92050bd333805419c5038d0cbc53aecec724a81a51376fafe4",
+   "theorems": 8
   },
   "Becoming.SecuredContent": {
    "source_sha256": "1dbef098b4640337d092165e7b5477e5535baa634e4f8955428ce2148b0f62da",
@@ -1787,8 +1811,8 @@
   }
  },
  "counts": {
-  "modules": 444,
-  "theorems": 23226,
-  "uses_without_row": 60
+  "modules": 450,
+  "theorems": 23402,
+  "uses_without_row": 63
  }
 }

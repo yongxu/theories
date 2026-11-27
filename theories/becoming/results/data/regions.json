@@ -3040,6 +3040,36 @@
       "region": "knowing",
       "base": "periphery",
       "note": "QuantumOperatorLayer (Tier B #19, Mathlib v4.30.0-rc2): finite-dimensional Type I non-commutative operator algebras, subalgebra-center edge modes, Bell/CHSH three-layer separation, Petz recovery (4A-4D), and commutative degeneration bridges"
+    },
+    "seam-loop-switchover-bridge": {
+      "region": "map",
+      "base": "general",
+      "note": "Becoming.SeamLoopSwitchoverBridge: costed switchover run bridge and reserve 7 vs 12 witnesses"
+    },
+    "endogenous-headroom-minimax-dp": {
+      "region": "knowing",
+      "base": "general",
+      "note": "Becoming.EndogenousHeadroomDP: exact minimax headroom DP, 2 vs 4 sharpness, and capture obstructions"
+    },
+    "pulse-site-cap-discovery": {
+      "region": "map",
+      "base": "general",
+      "note": "Becoming.PulseSiteCapDiscovery: single-pulse aliasing bijection, multiset capability, and switchover discharge"
+    },
+    "affected-party-pre-capture-verification": {
+      "region": "knowing",
+      "base": "general",
+      "note": "Becoming.AffectedPartyVerification: affected-party pre-capture race and truth-port vs varying-task boundary"
+    },
+    "dynamic-site-cap-and-minimax-switchover": {
+      "region": "map",
+      "base": "general",
+      "note": "Becoming.DynamicSiteCapDiscovery: lease-window reprobing, 3-way shared-cap discovery, and minimax switchover"
+    },
+    "downstream-concern-and-mediated-return": {
+      "region": "significance",
+      "base": "general",
+      "note": "Becoming.DownstreamConcernAndMediatedReturn: chain-context concern acquisition, tripartite separation, and L-hop mediated return"
     }
   },
   "modules": {
@@ -5337,6 +5367,36 @@
       "region": "knowing",
       "base": "periphery",
       "note": "Mathlib v4.30.0-rc2 periphery #19 (v2 three-semantic-layer track): finite-dimensional Type I non-commutative operator algebras, subalgebra-center edge modes, Bell/CHSH blindness, Petz recovery, and commutative degeneration bridges"
+    },
+    "Becoming.SeamLoopSwitchoverBridge": {
+      "region": "map",
+      "base": "general",
+      "note": "L2 (P2/SeamLoop): 0-axiom costed switchover run bridge generalizing SeamLoop onto OpenEndedComposition.switchoverClosedProcess"
+    },
+    "Becoming.EndogenousHeadroomDP": {
+      "region": "knowing",
+      "base": "general",
+      "note": "L2 (P1): 0-axiom minimax diagnostic headroom DP, constructive synthStrategy, correlated 2 vs 4 sharpness, and obstructions"
+    },
+    "Becoming.PulseSiteCapDiscovery": {
+      "region": "map",
+      "base": "general",
+      "note": "L2 (P2): 0-axiom single-pulse touched-site partition, derived multiset capability, switchover discharge, and 4 countermodels"
+    },
+    "Becoming.AffectedPartyVerification": {
+      "region": "knowing",
+      "base": "general",
+      "note": "L2 (F1): 0-axiom affected-party pre-capture verification race, multi-site repair, and truth-port false-alarm boundary"
+    },
+    "Becoming.DynamicSiteCapDiscovery": {
+      "region": "map",
+      "base": "general",
+      "note": "L2 (F2): 0-axiom LeaseWindow pre-commit reprobe, 3-way jointLoadProbe, and minimax interval SwitchoverHandoffGate discharge"
+    },
+    "Becoming.DownstreamConcernAndMediatedReturn": {
+      "region": "significance",
+      "base": "general",
+      "note": "L2 (08 §12 #12 / F5): 0-axiom chain-context concern transfer (subsuming TransferredConcernChain), tripartite not_entails, and L-hop mediated return"
     }
   }
 }

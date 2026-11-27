@@ -8,7 +8,7 @@
 
 | Step | Time | What You Verify Directly |
 |---|---:|---|
-| [Step 1](#step-1-10-min--core-0-axiom-receipt--authored-vs-generated-axiom-audit) | ~10 min | Core `0`-axiom receipt (`444` closure / `423` core / `31,744` decls / `22,386` thms / `0` authored axioms) + separate `generated_axiom_dependencies` audit |
+| [Step 1](#step-1-10-min--core-0-axiom-receipt--authored-vs-generated-axiom-audit) | ~10 min | Core `0`-axiom receipt (`450` closure / `429` core / `32,089` decls / `22,543` thms / `0` authored axioms) + separate `generated_axiom_dependencies` audit |
 | [Step 2](#step-2-10-min--follow-one-connected-claim-end-to-end-seamlooprecognition_backedge_witness) | ~10 min | One connected claim end-to-end (`SeamLoop.recognition_backedge_witness`): record → Lean proof → tamper suite → periphery isolation (`19/19`, `0` stale) |
 | [Step 3](#step-3-15-min--run-the-guarded-runtime--anti-green-light-trajectory-auditor) | ~15 min | Guarded runtime (`8` checks, `16` examples, `9` stylised proposals), Ville trajectory auditor (`NEVER_CERTIFIED_BY_FINITE_LOGS`), and `74/74` unit tests under `-O` |
 | [Step 4](#step-4-15-min--recover-a-failed-prediction--its-original-scope) | ~15 min | Failed empirical predictions & stress walls kept upfront (`UE31b`, `B4`/`B5` + `b5_controls.py`, and Prospective Real-Learner Study `chosen_m = null` / `online_passed = false`) |
@@ -40,10 +40,10 @@ assert v['status'] == 'passed' and v.get('core_compiles_from_prelude') and not b
 ```
 
 **Confirm:**
-- `status= passed`, `toolchain= leanprover/lean4:v4.30.0-rc2`, `retained_run= becoming-checks/20261126T162208.664749Z`, `prelude_only= True`.
-- `closure= 444`, `core= 423`, `decls= 31744`, `thms= 22386`, and `authored_axioms= 0`.
-- `generated_axiom_entries= 390` (`['propext']`): auto-generated Lean `injEq`/structural helpers tracked separately from authored core declarations and unused by any authored core declaration.
-- *(Optional, outside the 60-minute window)*: to rebuild all `444` closure modules (`423` core) from scratch on your own machine via `make lean-check` or `BECOMING_FRESH=1`, follow the single rebuild reference in [MAP.md#check-the-proofs-yourself](../../MAP.md#check-the-proofs-yourself).
+- `status= passed`, `toolchain= leanprover/lean4:v4.30.0-rc2`, `retained_run= becoming-checks/20261127T021500.926859Z`, `prelude_only= True`.
+- `closure= 450`, `core= 429`, `decls= 32089`, `thms= 22543`, and `authored_axioms= 0`.
+- `generated_axiom_entries= 403` (`['propext']`): auto-generated Lean `injEq`/structural helpers tracked separately from authored core declarations and unused by any authored core declaration.
+- *(Optional, outside the 60-minute window)*: to rebuild all `450` closure modules (`429` core) from scratch on your own machine via `make lean-check` or `BECOMING_FRESH=1`, follow the single rebuild reference in [MAP.md#check-the-proofs-yourself](../../MAP.md#check-the-proofs-yourself).
 
 ---
 

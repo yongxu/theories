@@ -66,6 +66,8 @@ Reading (AI-written): links five cross-seam bridges (common indistinguishability
 - **formal-reuse**: [performative-and-goodharted-recognition](performative-and-goodharted-recognition.md). Runs closed-loop early-refutation vs observation-only monitors on PerformativeRecognition.PlantState and joins performative_recognition_metaethical_firewall.
 - **formal-reuse**: [becoming-finite-horizon](becoming-finite-horizon.md). Factors LabelledRoles.Renewable.prefix_does_not_decide through agree_refutes_factorizing_cert.
 
+**Used by:** [seam-loop-switchover-bridge](seam-loop-switchover-bridge.md)
+
 <a id="sources--来源"></a>
 ### Sources
 

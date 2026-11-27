@@ -1,0 +1,25 @@
+{"name": "Becoming.EndogenousHeadroomDP.CorrelatedTwoWorldWitness.correlated_headroom_2_vs_naive_sum_4", "uses": ["Becoming.EndogenousHeadroomDP.minHeadroom_le_iff_exists_strategy"]}
+{"name": "Becoming.EndogenousHeadroomDP.Strategy.brecOn.eq", "uses": []}
+{"name": "Becoming.EndogenousHeadroomDP.V_le_V0", "uses": ["Becoming.EndogenousHeadroomDP.extLe_refl", "Becoming.EndogenousHeadroomDP.extMin_le_left"]}
+{"name": "Becoming.EndogenousHeadroomDP.V_le_stratDraw", "uses": ["Becoming.EndogenousHeadroomDP.V_le_V0", "Becoming.EndogenousHeadroomDP.extLe_trans", "Becoming.EndogenousHeadroomDP.extMin_le_right", "Becoming.EndogenousHeadroomDP.fin_zero_le_foldExtMax", "Becoming.EndogenousHeadroomDP.foldExtMax_le_of_all", "Becoming.EndogenousHeadroomDP.foldExtMin_le_of_mem", "Becoming.EndogenousHeadroomDP.le_foldExtMax_of_mem"]}
+{"name": "Becoming.EndogenousHeadroomDP.captured_action_breaks_winning_strategy", "uses": ["Becoming.EndogenousHeadroomDP.minHeadroom_le_iff_exists_strategy"]}
+{"name": "Becoming.EndogenousHeadroomDP.extLe_fin_iff", "uses": ["Becoming.CoreHelpers.natBle_true_iff"]}
+{"name": "Becoming.EndogenousHeadroomDP.extLe_refl", "uses": ["Becoming.CoreHelpers.natBle_true_iff"]}
+{"name": "Becoming.EndogenousHeadroomDP.extLe_total", "uses": ["Becoming.CoreHelpers.natBle_true_iff"]}
+{"name": "Becoming.EndogenousHeadroomDP.extLe_trans", "uses": ["Becoming.CoreHelpers.natBle_true_iff"]}
+{"name": "Becoming.EndogenousHeadroomDP.extMax_le", "uses": []}
+{"name": "Becoming.EndogenousHeadroomDP.extMin_le_iff", "uses": ["Becoming.EndogenousHeadroomDP.extLe_trans", "Becoming.EndogenousHeadroomDP.extMin_le_left", "Becoming.EndogenousHeadroomDP.extMin_le_right"]}
+{"name": "Becoming.EndogenousHeadroomDP.extMin_le_left", "uses": ["Becoming.EndogenousHeadroomDP.extLe_refl", "Becoming.EndogenousHeadroomDP.extLe_total"]}
+{"name": "Becoming.EndogenousHeadroomDP.extMin_le_right", "uses": ["Becoming.EndogenousHeadroomDP.extLe_refl"]}
+{"name": "Becoming.EndogenousHeadroomDP.fin_zero_le_foldExtMax", "uses": ["Becoming.EndogenousHeadroomDP.extLe_refl", "Becoming.EndogenousHeadroomDP.extLe_trans", "Becoming.EndogenousHeadroomDP.le_extMax_right"]}
+{"name": "Becoming.EndogenousHeadroomDP.foldExtMax_le_of_all", "uses": ["Becoming.EndogenousHeadroomDP.extMax_le"]}
+{"name": "Becoming.EndogenousHeadroomDP.foldExtMin_le_of_mem", "uses": ["Becoming.EndogenousHeadroomDP.extLe_trans", "Becoming.EndogenousHeadroomDP.extMin_le_left", "Becoming.EndogenousHeadroomDP.extMin_le_right", "Becoming.ListTests.not_mem_nil"]}
+{"name": "Becoming.EndogenousHeadroomDP.le_extMax_left", "uses": ["Becoming.EndogenousHeadroomDP.extLe_refl"]}
+{"name": "Becoming.EndogenousHeadroomDP.le_extMax_right", "uses": ["Becoming.EndogenousHeadroomDP.extLe_refl", "Becoming.EndogenousHeadroomDP.extLe_total"]}
+{"name": "Becoming.EndogenousHeadroomDP.le_foldExtMax_of_mem", "uses": ["Becoming.EndogenousHeadroomDP.extLe_trans", "Becoming.EndogenousHeadroomDP.le_extMax_left", "Becoming.EndogenousHeadroomDP.le_extMax_right", "Becoming.ListTests.not_mem_nil"]}
+{"name": "Becoming.EndogenousHeadroomDP.minHeadroom_le_iff_exists_strategy", "uses": ["Becoming.EndogenousHeadroomDP.V_le_stratDraw", "Becoming.EndogenousHeadroomDP.extLe_trans", "Becoming.EndogenousHeadroomDP.synthStrategy_draw_le", "Becoming.EndogenousHeadroomDP.synthStrategy_valid"]}
+{"name": "Becoming.EndogenousHeadroomDP.pickMin_le", "uses": ["Becoming.EndogenousHeadroomDP.extLe_refl"]}
+{"name": "Becoming.EndogenousHeadroomDP.pickMin_mem", "uses": ["Becoming.EndogenousHeadroomDP.pickMin.eq_def"]}
+{"name": "Becoming.EndogenousHeadroomDP.silent_positive_debit_cycle_no_finite_headroom", "uses": []}
+{"name": "Becoming.EndogenousHeadroomDP.synthStrategy_draw_le", "uses": ["Becoming.EndogenousHeadroomDP.extLe_trans", "Becoming.EndogenousHeadroomDP.fin_zero_le_foldExtMax", "Becoming.EndogenousHeadroomDP.foldExtMax_le_of_all", "Becoming.EndogenousHeadroomDP.le_foldExtMax_of_mem", "Becoming.EndogenousHeadroomDP.pickMin_le", "Becoming.EndogenousHeadroomDP.synthStrategy.eq_def"]}
+{"name": "Becoming.EndogenousHeadroomDP.synthStrategy_valid", "uses": ["Becoming.EndogenousHeadroomDP.pickMin_mem", "Becoming.EndogenousHeadroomDP.synthStrategy.eq_def"]}

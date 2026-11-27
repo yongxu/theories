@@ -1,11 +1,11 @@
 {
- "commit": "1b27f378190ea75c8f715c05ceb86309fa2b39a7",
+ "commit": "3585fa8eea4e27da4a0f53e49888ae4b32b096b0",
  "sources_match_commit": true,
- "core_receipt_at_commit": "20261126T162208.664749Z",
+ "core_receipt_at_commit": "20261127T021500.926859Z",
  "lean": "Lean (version 4.30.0-rc2, arm64-apple-darwin24.6.0, commit 3dc1a088b6d2d8eafe25a7cd7ec7b58d731bd7cc, Release)",
- "tracked_modules": 444,
- "constants": 73351,
- "spine_theorems": 22312,
+ "tracked_modules": 450,
+ "constants": 74401,
+ "spine_theorems": 22469,
  "base": {
   "Process family": [
    "Generative.Process",
@@ -26,21 +26,21 @@
   "Process reaches World family": false
  },
  "classes": {
-  "statement on both families": 1229,
-  "statement on Process/Frame/Run/Trace": 4244,
-  "statement on World/Flow/Web": 5075,
+  "statement on both families": 1230,
+  "statement on Process/Frame/Run/Trace": 4263,
+  "statement on World/Flow/Web": 5077,
   "statement on the base only through a law of its own module": 346,
   "proof through a base family": 346,
-  "used by a theorem on the base": 7072,
+  "used by a theorem on the base": 7080,
   "instance on the base recorded": 158,
-  "apart: own vocabulary": 3612,
-  "apart: prelude-only statement": 230
+  "apart: own vocabulary": 3736,
+  "apart: prelude-only statement": 233
  },
- "apart": 3842,
- "apart_general_structure_by_design": 1377,
- "apart_otherwise": 2465,
+ "apart": 3969,
+ "apart_general_structure_by_design": 1368,
+ "apart_otherwise": 2601,
  "pure_forwarders": {
-  "spine theorems that are pure forwarders": 214,
+  "spine theorems that are pure forwarders": 219,
   "of them on the base": 98,
   "their targets, by class": {
    "statement on World/Flow/Web": 20,
@@ -80,18 +80,68 @@
   "Becoming.TurningInTime": 1,
   "Becoming.AdaptiveLoops": 1
  },
- "apart_used_by_nothing": 1926,
- "apart_roots": 1926,
+ "apart_used_by_nothing": 1962,
+ "apart_roots": 1962,
  "apart_roots_by_category": {
-  "model-witness": 932,
-  "general-structure": 737,
-  "support": 203,
+  "model-witness": 930,
+  "general-structure": 735,
+  "support": 201,
   "calibration": 28,
   "restates": 14,
   "logical-strength": 12
  },
- "apart_roots_unclassified": [],
- "register_entries_not_apart_roots": [],
+ "apart_roots_unclassified": [
+  "Becoming.AffectedPartyVerification.affected_party_race_two_sided",
+  "Becoming.AffectedPartyVerification.exchange_fallback_restores_pre_capture_detection",
+  "Becoming.AffectedPartyVerification.multi_reporter_fallback_survives_single_silencing",
+  "Becoming.AffectedPartyVerification.multi_reporter_fallback_timing_window",
+  "Becoming.AffectedPartyVerification.multi_site_affected_party_local_repair",
+  "Becoming.AffectedPartyVerification.obs_only_varying_task_vs_drift_dichotomy",
+  "Becoming.AffectedPartyVerification.preventiveGatedOrbit_locked_mono",
+  "Becoming.AffectedPartyVerification.silenced_reporter_counterfactual_collapses",
+  "Becoming.AffectedPartyVerification.truthCoupledOrbit_saved_mono",
+  "Becoming.AffectedPartyVerification.truthPortWatch_detects_and_rescues_pre_capture",
+  "Becoming.AffectedPartyVerification.watch_first_return_false_alarms_on_varying_task",
+  "Becoming.DownstreamConcernAndMediatedReturn.actionCrossover_iff",
+  "Becoming.DownstreamConcernAndMediatedReturn.conditional_bridge_boundaryInvariant_gives_unrestricted",
+  "Becoming.DownstreamConcernAndMediatedReturn.conditional_bridge_coupled_feedback_lifts_cFull_above_cSafe",
+  "Becoming.DownstreamConcernAndMediatedReturn.conditional_bridge_standpointInvariant_gives_unrestricted",
+  "Becoming.DownstreamConcernAndMediatedReturn.conditional_bridge_unrestricted_lifts_cFull_above_cSafe",
+  "Becoming.DownstreamConcernAndMediatedReturn.full_chain_strictly_best_iff",
+  "Becoming.DownstreamConcernAndMediatedReturn.mediated_chain_impossible_of_gt_two_h",
+  "Becoming.DownstreamConcernAndMediatedReturn.mediated_chain_viable_of_le_two_h",
+  "Becoming.DownstreamConcernAndMediatedReturn.single_site_greedy_trap_witness",
+  "Becoming.DownstreamConcernAndMediatedReturn.tie_at_threshold_prefers_shorter",
+  "Becoming.DownstreamConcernAndMediatedReturn.weak_link_truncates_before_terminal",
+  "Becoming.DynamicSiteCapDiscovery.confirmLeaseReprobe_catches_alias_drift",
+  "Becoming.DynamicSiteCapDiscovery.eqDynSite_iff",
+  "Becoming.DynamicSiteCapDiscovery.jointCapSpec_sound_and_complete",
+  "Becoming.DynamicSiteCapDiscovery.jointLoadProbe_true_iff_multiResourceAdmits",
+  "Becoming.DynamicSiteCapDiscovery.jointProbing_discovers_hidden_shared_cap",
+  "Becoming.DynamicSiteCapDiscovery.pairwise_only_probing_blind_to_shared_cap",
+  "Becoming.DynamicSiteCapDiscovery.rewire_outside_lease_defeats_any_precommit_verifier",
+  "Becoming.EndogenousHeadroomDP.CorrelatedTwoWorldWitness.correlated_headroom_2_vs_naive_sum_4",
+  "Becoming.EndogenousHeadroomDP.captured_action_breaks_winning_strategy",
+  "Becoming.EndogenousHeadroomDP.extLe_fin_iff",
+  "Becoming.EndogenousHeadroomDP.extMin_le_iff",
+  "Becoming.EndogenousHeadroomDP.silent_positive_debit_cycle_no_finite_headroom",
+  "Becoming.PulseSiteCapDiscovery.TwoPoolCoevolutionWitness.coevolution_admits_new_joint_capability",
+  "Becoming.PulseSiteCapDiscovery.dropped_old_rep_swaps_floored_sites",
+  "Becoming.PulseSiteCapDiscovery.eqSite2_iff",
+  "Becoming.PulseSiteCapDiscovery.hidden_shared_cap_beats_pairwise_checks",
+  "Becoming.PulseSiteCapDiscovery.inferredClass_bijective_on_touched",
+  "Becoming.PulseSiteCapDiscovery.old_rep_preserves_site_floor",
+  "Becoming.PulseSiteCapDiscovery.post_probe_rewire_double_draws",
+  "Becoming.PulseSiteCapDiscovery.same_service_receipts_different_renewal"
+ ],
+ "register_entries_not_apart_roots": [
+  "Becoming.CausalConeDownstream.witness_port_care_saves_both",
+  "Becoming.CoreHelpers.boolEq_false_iff",
+  "Becoming.CoreHelpers.boolEq_refl",
+  "Becoming.EndogenousDetectionRace.lockout_learner_irrelevant",
+  "Becoming.EndogenousDetectionRace.multi_site_local",
+  "Becoming.Weighting.increasingInOwn_iff_increasing_of_unrestricted"
+ ],
  "statements_on_both_by_module": {
   "Becoming.Counting": 172,
   "Becoming.OneStep": 73,
@@ -188,7 +238,8 @@
   "Becoming.ListedWebs": 1,
   "Becoming.SensitivityWebs": 1,
   "Becoming.ReadOffInTime": 1,
-  "Becoming.SeamLoop": 1
+  "Becoming.SeamLoop": 1,
+  "Becoming.DownstreamConcernAndMediatedReturn": 1
  },
  "apart_by_module": {
   "Becoming.ListingValuation": [
@@ -303,9 +354,9 @@
    41,
    61
   ],
-  "Becoming.CausalConeDownstream": [
-   39,
-   60
+  "Becoming.AffectedPartyVerification": [
+   40,
+   40
   ],
   "Becoming.GrammarMap": [
    38,
@@ -315,6 +366,10 @@
    38,
    40
   ],
+  "Becoming.CausalConeDownstream": [
+   37,
+   60
+  ],
   "Becoming.MapRegions": [
    36,
    36
@@ -322,6 +377,10 @@
   "Becoming.TurningInTime": [
    36,
    89
+  ],
+  "Becoming.DownstreamConcernAndMediatedReturn": [
+   36,
+   41
   ],
   "Becoming.PairFlow": [
    35,
@@ -387,6 +446,10 @@
    25,
    43
   ],
+  "Becoming.EndogenousHeadroomDP": [
+   24,
+   24
+  ],
   "Becoming.RootForms": [
    23,
    30
@@ -426,6 +489,10 @@
   "Becoming.SetPointOptimum": [
    19,
    82
+  ],
+  "Becoming.PulseSiteCapDiscovery": [
+   19,
+   22
   ],
   "Becoming.Change": [
    18,
@@ -554,6 +621,10 @@
   "Becoming.LevelAlone": [
    10,
    40
+  ],
+  "Becoming.DynamicSiteCapDiscovery": [
+   10,
+   22
   ],
   "Becoming.Prelude": [
    9,
@@ -1142,19 +1213,19 @@
  },
  "rings": {
   "core": {
-   "modules": 423,
-   "theorems": 21240,
-   "apart": 3489,
+   "modules": 429,
+   "theorems": 21397,
+   "apart": 3616,
    "classes": {
-    "statement on both families": 1215,
-    "statement on Process/Frame/Run/Trace": 3987,
-    "statement on World/Flow/Web": 5050,
+    "statement on both families": 1216,
+    "statement on Process/Frame/Run/Trace": 4006,
+    "statement on World/Flow/Web": 5052,
     "statement on the base only through a law of its own module": 300,
     "proof through a base family": 335,
-    "used by a theorem on the base": 6706,
+    "used by a theorem on the base": 6714,
     "instance on the base recorded": 158,
-    "apart: own vocabulary": 3277,
-    "apart: prelude-only statement": 212
+    "apart: own vocabulary": 3401,
+    "apart: prelude-only statement": 215
    }
   },
   "instances": {
@@ -1191,7 +1262,7 @@
   }
  },
  "components": {
-  "count": 143,
+  "count": 144,
   "theorems_outside_the_main_component": [
    "Becoming.CoreHelpers.bool_or_false_left",
    "Becoming.Dispatch.add_three_assoc",
@@ -1228,6 +1299,7 @@
    "Becoming.DoubleKernel.pathComp_nil_r",
    "Becoming.DoubleKernel.pathComp_subst",
    "Becoming.DoubleKernel.strict_2d_3d_noncollapse_witness",
+   "Becoming.EndogenousHeadroomDP.silent_positive_debit_cycle_no_finite_headroom",
    "Becoming.FaultEnvelopes.or_self",
    "Becoming.GuardHorizon.coverage_transports",
    "Becoming.GuardHorizon.empty_requirement_hides_loss",
@@ -1316,14 +1388,14 @@
   "theorems_outside_the_main_component": []
  },
  "records_by_best_alias_class": {
-  "statement on both families": 103,
-  "statement on Process/Frame/Run/Trace": 195,
+  "statement on both families": 104,
+  "statement on Process/Frame/Run/Trace": 198,
   "statement on World/Flow/Web": 163,
   "statement on the base only through a law of its own module": 6,
   "proof through a base family": 9,
   "used by a theorem on the base": 28,
   "instance on the base recorded": 1,
-  "apart: own vocabulary": 43
+  "apart: own vocabulary": 45
  },
  "records_resting_only_on_apart_theorems": [
   {
@@ -1348,6 +1420,12 @@
    "id": "acts-alike-from-a-model-or-from-an-order",
    "modules": [
     "Becoming.ReadingLoop"
+   ]
+  },
+  {
+   "id": "affected-party-pre-capture-verification",
+   "modules": [
+    "Becoming.AffectedPartyVerification"
    ]
   },
   {
@@ -1390,6 +1468,12 @@
    "id": "drawn-shaping-drawn-one-at-a-time",
    "modules": [
     "Becoming.DrawnReplacement"
+   ]
+  },
+  {
+   "id": "endogenous-headroom-minimax-dp",
+   "modules": [
+    "Becoming.EndogenousHeadroomDP"
    ]
   },
   {
@@ -23512,7 +23596,7 @@
   "Becoming.CausalConeDownstream.strainWorld_upOrbit_eq_closedOrbit": "apart: own vocabulary",
   "Becoming.CausalConeDownstream.coneOrbit_proj_eq_upOrbit": "used by a theorem on the base",
   "Becoming.CausalConeDownstream.strainWorld_coneOrbit_eq_closedOrbit": "apart: own vocabulary",
-  "Becoming.CausalConeDownstream.universal_causal_cone_invariance": "apart: own vocabulary",
+  "Becoming.CausalConeDownstream.universal_causal_cone_invariance": "used by a theorem on the base",
   "Becoming.CausalConeDownstream.coneOrbit_u_eq_openUpOrbit": "used by a theorem on the base",
   "Becoming.CausalConeDownstream.coneOrbit_d_eq_openDOrbit": "used by a theorem on the base",
   "Becoming.CausalConeDownstream.upOrbit_clockMech_snd": "used by a theorem on the base",
@@ -23559,7 +23643,7 @@
   "Becoming.CausalConeDownstream.mediated_gate_joins_reciprocal_stability": "statement on both families",
   "Becoming.CausalConeDownstream.witnessPort_u_eq": "used by a theorem on the base",
   "Becoming.CausalConeDownstream.witness_streams_identical": "apart: own vocabulary",
-  "Becoming.CausalConeDownstream.witness_port_care_saves_both": "apart: own vocabulary",
+  "Becoming.CausalConeDownstream.witness_port_care_saves_both": "used by a theorem on the base",
   "Becoming.CausalConeDownstream.witness_indiff_collapses_both": "used by a theorem on the base",
   "Becoming.CausalConeDownstream.witnessCumYield_free_eq": "used by a theorem on the base",
   "Becoming.CausalConeDownstream.witness_port_indiff_separation": "statement on Process/Frame/Run/Trace",
@@ -23638,6 +23722,163 @@
   "Becoming.SeamLoop.recognition_backedge_early_saves_vs_late_collapses": "used by a theorem on the base",
   "Becoming.SeamLoop.recognition_backedge_witness": "proof through a base family",
   "Becoming.SeamLoop.seamLoop_metaethical_firewall": "statement on World/Flow/Web",
+  "Becoming.SeamLoopSwitchoverBridge.switchoverStep_upgrade_inv": "statement on Process/Frame/Run/Trace",
+  "Becoming.SeamLoopSwitchoverBridge.trace_zeroSwitchDraw_iff_epoch": "statement on Process/Frame/Run/Trace",
+  "Becoming.SeamLoopSwitchoverBridge.reach_zeroSwitchDraw_iff_epoch": "statement on Process/Frame/Run/Trace",
+  "Becoming.SeamLoopSwitchoverBridge.detected_upgrade_preserves_switchover_kernel_on_run": "statement on Process/Frame/Run/Trace",
+  "Becoming.SeamLoopSwitchoverBridge.detected_upgrade_zero_draw_recovers_epoch": "statement on Process/Frame/Run/Trace",
+  "Becoming.SeamLoopSwitchoverBridge.switchover_reserve7_refused_despite_detect": "statement on Process/Frame/Run/Trace",
+  "Becoming.SeamLoopSwitchoverBridge.r12Orbit_post_epoch": "statement on Process/Frame/Run/Trace",
+  "Becoming.SeamLoopSwitchoverBridge.switchover_reserve12_admitted_on_run": "statement on Process/Frame/Run/Trace",
+  "Becoming.EndogenousHeadroomDP.extLe_refl": "apart: own vocabulary",
+  "Becoming.EndogenousHeadroomDP.extLe_trans": "apart: own vocabulary",
+  "Becoming.EndogenousHeadroomDP.extLe_total": "apart: own vocabulary",
+  "Becoming.EndogenousHeadroomDP.extLe_fin_iff": "apart: own vocabulary",
+  "Becoming.EndogenousHeadroomDP.le_extMax_left": "apart: own vocabulary",
+  "Becoming.EndogenousHeadroomDP.le_extMax_right": "apart: own vocabulary",
+  "Becoming.EndogenousHeadroomDP.extMax_le": "apart: own vocabulary",
+  "Becoming.EndogenousHeadroomDP.extMin_le_left": "apart: own vocabulary",
+  "Becoming.EndogenousHeadroomDP.extMin_le_right": "apart: own vocabulary",
+  "Becoming.EndogenousHeadroomDP.extMin_le_iff": "apart: own vocabulary",
+  "Becoming.EndogenousHeadroomDP.foldExtMax_le_of_all": "apart: own vocabulary",
+  "Becoming.EndogenousHeadroomDP.le_foldExtMax_of_mem": "apart: own vocabulary",
+  "Becoming.EndogenousHeadroomDP.fin_zero_le_foldExtMax": "apart: own vocabulary",
+  "Becoming.EndogenousHeadroomDP.foldExtMin_le_of_mem": "apart: own vocabulary",
+  "Becoming.EndogenousHeadroomDP.pickMin_mem": "apart: own vocabulary",
+  "Becoming.EndogenousHeadroomDP.pickMin_le": "apart: own vocabulary",
+  "Becoming.EndogenousHeadroomDP.V_le_V0": "apart: own vocabulary",
+  "Becoming.EndogenousHeadroomDP.V_le_stratDraw": "apart: own vocabulary",
+  "Becoming.EndogenousHeadroomDP.synthStrategy_valid": "apart: own vocabulary",
+  "Becoming.EndogenousHeadroomDP.synthStrategy_draw_le": "apart: own vocabulary",
+  "Becoming.EndogenousHeadroomDP.minHeadroom_le_iff_exists_strategy": "apart: own vocabulary",
+  "Becoming.EndogenousHeadroomDP.CorrelatedTwoWorldWitness.correlated_headroom_2_vs_naive_sum_4": "apart: own vocabulary",
+  "Becoming.EndogenousHeadroomDP.silent_positive_debit_cycle_no_finite_headroom": "apart: own vocabulary",
+  "Becoming.EndogenousHeadroomDP.captured_action_breaks_winning_strategy": "apart: own vocabulary",
+  "Becoming.PulseSiteCapDiscovery.add_one_sub_self": "apart: prelude-only statement",
+  "Becoming.PulseSiteCapDiscovery.pulse_delta_eq_one_iff_route_eq": "apart: own vocabulary",
+  "Becoming.PulseSiteCapDiscovery.firstMatchingRep_mem": "apart: own vocabulary",
+  "Becoming.PulseSiteCapDiscovery.firstMatchingRep_route_eq": "apart: own vocabulary",
+  "Becoming.PulseSiteCapDiscovery.firstMatchingRep_eq_of_route_eq": "apart: own vocabulary",
+  "Becoming.PulseSiteCapDiscovery.inferredClass_eq_iff_route_eq": "apart: own vocabulary",
+  "Becoming.PulseSiteCapDiscovery.inferredClass_bijective_on_touched": "apart: own vocabulary",
+  "Becoming.PulseSiteCapDiscovery.old_rep_preserves_site_floor": "apart: own vocabulary",
+  "Becoming.PulseSiteCapDiscovery.classLoad_eq_siteLoad": "apart: own vocabulary",
+  "Becoming.PulseSiteCapDiscovery.supportsZip_mem_handles": "apart: own vocabulary",
+  "Becoming.PulseSiteCapDiscovery.assignValid_iff_scheduleExecutes": "apart: own vocabulary",
+  "Becoming.PulseSiteCapDiscovery.TwoPoolCoevolutionWitness.eqSite3_iff": "apart: own vocabulary",
+  "Becoming.PulseSiteCapDiscovery.TwoPoolCoevolutionWitness.eqHandle4_iff": "apart: own vocabulary",
+  "Becoming.PulseSiteCapDiscovery.TwoPoolCoevolutionWitness.coevolution_admits_new_joint_capability": "apart: own vocabulary",
+  "Becoming.PulseSiteCapDiscovery.pulseEpochFamily_cert": "statement on Process/Frame/Run/Trace",
+  "Becoming.PulseSiteCapDiscovery.pulseEpochFamily_total": "statement on Process/Frame/Run/Trace",
+  "Becoming.PulseSiteCapDiscovery.pulse_schedule_discharges_switchover_gate_and_kernel": "statement on Process/Frame/Run/Trace",
+  "Becoming.PulseSiteCapDiscovery.post_probe_rewire_double_draws": "apart: own vocabulary",
+  "Becoming.PulseSiteCapDiscovery.eqSite2_iff": "apart: own vocabulary",
+  "Becoming.PulseSiteCapDiscovery.dropped_old_rep_swaps_floored_sites": "apart: own vocabulary",
+  "Becoming.PulseSiteCapDiscovery.hidden_shared_cap_beats_pairwise_checks": "apart: own vocabulary",
+  "Becoming.PulseSiteCapDiscovery.same_service_receipts_different_renewal": "apart: own vocabulary",
+  "Becoming.AffectedPartyVerification.periodicAuditAt_ge_of_lock_le": "apart: own vocabulary",
+  "Becoming.AffectedPartyVerification.periodicAuditAt_false_before_lock": "apart: own vocabulary",
+  "Becoming.AffectedPartyVerification.affectedTriggerLoop_state": "apart: own vocabulary",
+  "Becoming.AffectedPartyVerification.periodicAuditLoop_fst": "apart: own vocabulary",
+  "Becoming.AffectedPartyVerification.periodicAuditLoop_silent_before_lock": "apart: own vocabulary",
+  "Becoming.AffectedPartyVerification.preventiveGatedOrbit_step": "apart: own vocabulary",
+  "Becoming.AffectedPartyVerification.preventiveGatedOrbit_saved_mono": "apart: own vocabulary",
+  "Becoming.AffectedPartyVerification.preventiveGatedOrbit_locked_mono": "apart: own vocabulary",
+  "Becoming.AffectedPartyVerification.preventiveOrbit_open_prefix": "apart: own vocabulary",
+  "Becoming.AffectedPartyVerification.preventiveOrbit_eq_open_of_pre_lock": "apart: own vocabulary",
+  "Becoming.AffectedPartyVerification.preventiveOrbit_eq_locked_gatedOrbit_of_no_pre_lock": "apart: own vocabulary",
+  "Becoming.AffectedPartyVerification.affectedTriggerLoop_holds_stock": "apart: own vocabulary",
+  "Becoming.AffectedPartyVerification.affected_party_wins_pre_capture_race": "apart: own vocabulary",
+  "Becoming.AffectedPartyVerification.affected_party_race_two_sided": "apart: own vocabulary",
+  "Becoming.AffectedPartyVerification.periodicMultiSiteLoop_fst": "apart: own vocabulary",
+  "Becoming.AffectedPartyVerification.periodicMultiSiteLoop_silent_before_lock": "apart: own vocabulary",
+  "Becoming.AffectedPartyVerification.multi_site_affected_party_local_repair": "apart: own vocabulary",
+  "Becoming.AffectedPartyVerification.obs_only_varying_task_vs_drift_dichotomy": "apart: own vocabulary",
+  "Becoming.AffectedPartyVerification.watch_first_return_false_alarms_on_varying_task": "apart: own vocabulary",
+  "Becoming.AffectedPartyVerification.truthPortWatch_intact_step_inv": "apart: own vocabulary",
+  "Becoming.AffectedPartyVerification.truthPortWatch_zero_false_alarms_on_intact": "apart: own vocabulary",
+  "Becoming.AffectedPartyVerification.truthCoupledOrbit_step": "apart: own vocabulary",
+  "Becoming.AffectedPartyVerification.truthStrainWatch_update_alarm": "apart: own vocabulary",
+  "Becoming.AffectedPartyVerification.truthStrainWatch_update_flagged": "apart: own vocabulary",
+  "Becoming.AffectedPartyVerification.truthStrainWatch_update_memo": "apart: own vocabulary",
+  "Becoming.AffectedPartyVerification.truthStrainWatch_memo_const": "apart: own vocabulary",
+  "Becoming.AffectedPartyVerification.truthStrainWatch_flag_mono": "apart: own vocabulary",
+  "Becoming.AffectedPartyVerification.truthCoupledOrbit_saved_mono": "apart: own vocabulary",
+  "Becoming.AffectedPartyVerification.truthCoupledOrbit_open_before_lock": "apart: own vocabulary",
+  "Becoming.AffectedPartyVerification.truthStrainWatch_pre_capture_inv": "apart: own vocabulary",
+  "Becoming.AffectedPartyVerification.truthPortWatch_detects_and_rescues_pre_capture": "apart: own vocabulary",
+  "Becoming.AffectedPartyVerification.silenceTruthPort_checkBit": "apart: own vocabulary",
+  "Becoming.AffectedPartyVerification.silenced_reporter_counterfactual_collapses": "apart: own vocabulary",
+  "Becoming.AffectedPartyVerification.multi_reporter_fallback_survives_single_silencing": "apart: own vocabulary",
+  "Becoming.AffectedPartyVerification.delayedFallbackLoop_step": "apart: own vocabulary",
+  "Becoming.AffectedPartyVerification.delayedFallbackLoop_quiet_act": "apart: own vocabulary",
+  "Becoming.AffectedPartyVerification.delayedFallbackLoop_first_trigger": "apart: own vocabulary",
+  "Becoming.AffectedPartyVerification.delayedFallbackLoop_holds_stock": "apart: own vocabulary",
+  "Becoming.AffectedPartyVerification.multi_reporter_fallback_timing_window": "apart: own vocabulary",
+  "Becoming.AffectedPartyVerification.exchange_fallback_restores_pre_capture_detection": "apart: own vocabulary",
+  "Becoming.DynamicSiteCapDiscovery.probeSameSite_true_iff": "apart: own vocabulary",
+  "Becoming.DynamicSiteCapDiscovery.handleLoadAt_congr_on_assign": "used by a theorem on the base",
+  "Becoming.DynamicSiteCapDiscovery.batchFitsSites_congr_on_assign": "used by a theorem on the base",
+  "Becoming.DynamicSiteCapDiscovery.leaseWindow_preserves_commit_load": "used by a theorem on the base",
+  "Becoming.DynamicSiteCapDiscovery.confirmLeaseReprobe_catches_alias_drift": "apart: own vocabulary",
+  "Becoming.DynamicSiteCapDiscovery.eqDynSite_iff": "apart: own vocabulary",
+  "Becoming.DynamicSiteCapDiscovery.reprobe_refresh_recovers_after_precommit_rewire": "used by a theorem on the base",
+  "Becoming.DynamicSiteCapDiscovery.rewire_outside_lease_defeats_any_precommit_verifier": "apart: own vocabulary",
+  "Becoming.DynamicSiteCapDiscovery.handleLoadAt_eq_zero_of_all_false": "apart: own vocabulary",
+  "Becoming.DynamicSiteCapDiscovery.jointLoadProbe_true_iff_multiResourceAdmits": "apart: own vocabulary",
+  "Becoming.DynamicSiteCapDiscovery.jointCapSpec_sound_and_complete": "apart: own vocabulary",
+  "Becoming.DynamicSiteCapDiscovery.jointProbing_discovers_hidden_shared_cap": "apart: own vocabulary",
+  "Becoming.DynamicSiteCapDiscovery.sumSitesLoad_abc_eq_length": "apart: own vocabulary",
+  "Becoming.DynamicSiteCapDiscovery.pairwise_only_probing_blind_to_shared_cap": "apart: own vocabulary",
+  "Becoming.DynamicSiteCapDiscovery.minimax_discharges_switchover_gate": "statement on Process/Frame/Run/Trace",
+  "Becoming.DynamicSiteCapDiscovery.minimax_discharges_switchover_gate_uniform": "statement on Process/Frame/Run/Trace",
+  "Becoming.DynamicSiteCapDiscovery.minimax_iff_uniform_switchover_gate": "statement on Process/Frame/Run/Trace",
+  "Becoming.DynamicSiteCapDiscovery.dynCert": "statement on Process/Frame/Run/Trace",
+  "Becoming.DynamicSiteCapDiscovery.dynTotal": "statement on Process/Frame/Run/Trace",
+  "Becoming.DynamicSiteCapDiscovery.dynamicDiscovery_discharges_minimax_switchover_kernel": "statement on Process/Frame/Run/Trace",
+  "Becoming.DynamicSiteCapDiscovery.underestimated_d_hi_breaks_switchover_gate": "statement on Process/Frame/Run/Trace",
+  "Becoming.DynamicSiteCapDiscovery.omitted_shared_cap_breaks_switchover_reserve": "statement on Process/Frame/Run/Trace",
+  "Becoming.DownstreamConcernAndMediatedReturn.add_lt_add_of_le_of_lt": "apart: prelude-only statement",
+  "Becoming.DownstreamConcernAndMediatedReturn.add_lt_add_of_lt_of_le": "apart: prelude-only statement",
+  "Becoming.DownstreamConcernAndMediatedReturn.mem_natRange_iff": "used by a theorem on the base",
+  "Becoming.DownstreamConcernAndMediatedReturn.firstFalseFrom_le": "apart: own vocabulary",
+  "Becoming.DownstreamConcernAndMediatedReturn.firstFalseFrom_true_before": "apart: own vocabulary",
+  "Becoming.DownstreamConcernAndMediatedReturn.firstFalseFrom_false_at": "apart: own vocabulary",
+  "Becoming.DownstreamConcernAndMediatedReturn.leadLen_le": "apart: own vocabulary",
+  "Becoming.DownstreamConcernAndMediatedReturn.leadLen_true_before": "apart: own vocabulary",
+  "Becoming.DownstreamConcernAndMediatedReturn.leadLen_false_at": "apart: own vocabulary",
+  "Becoming.DownstreamConcernAndMediatedReturn.prefixMask_true_iff": "apart: own vocabulary",
+  "Becoming.DownstreamConcernAndMediatedReturn.prefixMask_false_iff": "apart: own vocabulary",
+  "Becoming.DownstreamConcernAndMediatedReturn.prefixMask_le_b_of_lead": "apart: own vocabulary",
+  "Becoming.DownstreamConcernAndMediatedReturn.upkeepSum_le_of_impl": "apart: own vocabulary",
+  "Becoming.DownstreamConcernAndMediatedReturn.upkeepSum_lt_of_impl_and_witness": "apart: own vocabulary",
+  "Becoming.DownstreamConcernAndMediatedReturn.activeCountUpTo_le_of_impl": "apart: own vocabulary",
+  "Becoming.DownstreamConcernAndMediatedReturn.disagreeSum_prefix_le": "apart: own vocabulary",
+  "Becoming.DownstreamConcernAndMediatedReturn.leadPrefix_dominates_mask": "apart: own vocabulary",
+  "Becoming.DownstreamConcernAndMediatedReturn.upkeepSum_prefix_eq": "apart: own vocabulary",
+  "Becoming.DownstreamConcernAndMediatedReturn.activeCountUpTo_prefix_eq": "apart: own vocabulary",
+  "Becoming.DownstreamConcernAndMediatedReturn.activeCount_prefix_eq": "apart: own vocabulary",
+  "Becoming.DownstreamConcernAndMediatedReturn.disagreeSum_prefix_zero": "apart: own vocabulary",
+  "Becoming.DownstreamConcernAndMediatedReturn.disagreeSum_prefix_full": "apart: own vocabulary",
+  "Becoming.DownstreamConcernAndMediatedReturn.disagreeSum_prefix_mid": "apart: own vocabulary",
+  "Becoming.DownstreamConcernAndMediatedReturn.energy_prefix_zero": "apart: own vocabulary",
+  "Becoming.DownstreamConcernAndMediatedReturn.energy_prefix_mid": "apart: own vocabulary",
+  "Becoming.DownstreamConcernAndMediatedReturn.energy_prefix_full": "apart: own vocabulary",
+  "Becoming.DownstreamConcernAndMediatedReturn.full_chain_strictly_best_iff": "apart: own vocabulary",
+  "Becoming.DownstreamConcernAndMediatedReturn.tie_at_threshold_prefers_shorter": "apart: own vocabulary",
+  "Becoming.DownstreamConcernAndMediatedReturn.weak_link_truncates_before_terminal": "apart: own vocabulary",
+  "Becoming.DownstreamConcernAndMediatedReturn.single_site_greedy_trap_witness": "apart: own vocabulary",
+  "Becoming.DownstreamConcernAndMediatedReturn.actionCrossover_iff": "apart: own vocabulary",
+  "Becoming.DownstreamConcernAndMediatedReturn.reversed_efficacy_twin_not_entails": "statement on World/Flow/Web",
+  "Becoming.DownstreamConcernAndMediatedReturn.tripartite_epistemic_plus_selfConcern_not_entails_unrestricted": "statement on both families",
+  "Becoming.DownstreamConcernAndMediatedReturn.conditional_bridge_standpointInvariant_gives_unrestricted": "apart: own vocabulary",
+  "Becoming.DownstreamConcernAndMediatedReturn.conditional_bridge_boundaryInvariant_gives_unrestricted": "apart: own vocabulary",
+  "Becoming.DownstreamConcernAndMediatedReturn.conditional_bridge_unrestricted_lifts_cFull_above_cSafe": "apart: own vocabulary",
+  "Becoming.DownstreamConcernAndMediatedReturn.conditional_bridge_coupled_feedback_lifts_cFull_above_cSafe": "apart: own vocabulary",
+  "Becoming.DownstreamConcernAndMediatedReturn.fullChainCourse_widensBy_safeChainCourse": "used by a theorem on the base",
+  "Becoming.DownstreamConcernAndMediatedReturn.mediated_chain_viable_of_le_two_h": "apart: own vocabulary",
+  "Becoming.DownstreamConcernAndMediatedReturn.mediated_chain_impossible_of_gt_two_h": "apart: own vocabulary",
+  "Becoming.DownstreamConcernAndMediatedReturn.true_one_way_drain_indifference": "statement on World/Flow/Web",
   "Becoming.Hexagram.same_eq": "used by a theorem on the base",
   "Becoming.Hexagram.same_self": "used by a theorem on the base",
   "Becoming.Hexagram.eq_of_eqb": "used by a theorem on the base",

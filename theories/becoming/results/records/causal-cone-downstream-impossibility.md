@@ -63,7 +63,7 @@ Reading (AI-written): formalizes why pure self-returning dynamics leave strictly
 - **formal-reuse**: [oplax-history-comparison-and-relational-loss](oplax-history-comparison-and-relational-loss.md). Constructs OplaxHistory.FiberViabilitySplit and invokes fiberSplit_refutes_macro_viability_soundness.
 - **formal-reuse**: [dynamical-scope-and-reciprocal-stability](dynamical-scope-and-reciprocal-stability.md). Couples UncoordinatedCommons to downstream collapse, joins mediated gates to reciprocal_coupling_stabilizes_scope, and reuses scopeLaw_cannot_entail_unrestricted.
 
-**Used by:** [six-seam-alignment-loop](six-seam-alignment-loop.md)
+**Used by:** [downstream-concern-and-mediated-return](downstream-concern-and-mediated-return.md) · [six-seam-alignment-loop](six-seam-alignment-loop.md)
 
 <a id="sources--来源"></a>
 ### Sources

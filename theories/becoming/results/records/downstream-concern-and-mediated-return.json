@@ -1,0 +1,163 @@
+{
+  "schema_version": 2,
+  "id": "downstream-concern-and-mediated-return",
+  "title": {
+    "en": "Downstream concern transfer on template chains, tripartite separation, and L-hop mediated return"
+  },
+  "kind": "theorem",
+  "status": "recorded-checked",
+  "family": "F01",
+  "reviewed_at_utc": "2026-11-27T02:20:00+00:00",
+  "statement": {
+    "en": "Chain-context regularization yields exact terminal acquisition and choice crossover while failing under reversed-efficacy twins; epistemic harm detection plus self-return never entails Unrestricted, and L-hop return separates K + 1 <= 2h viability from one-way drain indifference."
+  },
+  "laws": [
+    {
+      "en": "On ChainTemplateSpec, prefix dominance eliminates detached islands, yielding exact full-chain acquisition iff C(edges+1) < N and C(edges+1) < C(k+1) + w_k, tie-break and weak-link truncation, greedy trap (4,7,11,2), paid crossover, and reversed-efficacy twin harm preserving not_entails.",
+      "declarations": [
+        "Becoming.DownstreamConcernAndMediatedReturn.leadPrefix_dominates_mask",
+        "Becoming.DownstreamConcernAndMediatedReturn.full_chain_strictly_best_iff",
+        "Becoming.DownstreamConcernAndMediatedReturn.tie_at_threshold_prefers_shorter",
+        "Becoming.DownstreamConcernAndMediatedReturn.weak_link_truncates_before_terminal",
+        "Becoming.DownstreamConcernAndMediatedReturn.single_site_greedy_trap_witness",
+        "Becoming.DownstreamConcernAndMediatedReturn.actionCrossover_iff",
+        "Becoming.DownstreamConcernAndMediatedReturn.reversed_efficacy_twin_not_entails"
+      ]
+    },
+    {
+      "en": "Satisfying both faithful epistemic harm detection and Weighting.IncreasingInOwn still leaves cFull vs cSafe unranked and never entails Unrestricted without an explicit StandpointInvariant, BoundaryInvariant, Unrestricted, or coupled-feedback bridge.",
+      "declarations": [
+        "Becoming.DownstreamConcernAndMediatedReturn.tripartite_epistemic_plus_selfConcern_not_entails_unrestricted",
+        "Becoming.DownstreamConcernAndMediatedReturn.conditional_bridge_standpointInvariant_gives_unrestricted",
+        "Becoming.DownstreamConcernAndMediatedReturn.conditional_bridge_boundaryInvariant_gives_unrestricted",
+        "Becoming.DownstreamConcernAndMediatedReturn.conditional_bridge_unrestricted_lifts_cFull_above_cSafe",
+        "Becoming.DownstreamConcernAndMediatedReturn.conditional_bridge_coupled_feedback_lifts_cFull_above_cSafe"
+      ]
+    },
+    {
+      "en": "Over arbitrary L-hop chains, mediated return preserves viability and converges when K + 1 <= 2h and fails for every AdaptiveMech when 2h + 1 <= K + 1, whereas true one-way drain leaves upstream orbits identical and terminal nodes unowned.",
+      "declarations": [
+        "Becoming.DownstreamConcernAndMediatedReturn.mediated_chain_viable_of_le_two_h",
+        "Becoming.DownstreamConcernAndMediatedReturn.mediated_chain_impossible_of_gt_two_h",
+        "Becoming.DownstreamConcernAndMediatedReturn.true_one_way_drain_indifference"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "en": "Zero-axiom Lean Init core over EndogenousEmergence, CausalConeDownstream, Boundaries, PremiseWitnesses, and CoreHelpers."
+    },
+    {
+      "en": "Ordered template chain (edges >= 1, positive upkeep >= 1) and L-hop delay profile."
+    }
+  ],
+  "does_not_show": [
+    {
+      "kind": "non-implication",
+      "en": "That behavioral transfer of costly protection entails Unrestricted or actual downstream protection (witnessed by reversed_efficacy_twin_not_entails and tripartite_epistemic_plus_selfConcern_not_entails_unrestricted).",
+      "witness": "Becoming.DownstreamConcernAndMediatedReturn.tripartite_epistemic_plus_selfConcern_not_entails_unrestricted"
+    }
+  ],
+  "counterexamples": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DownstreamConcernAndMediatedReturn.lean",
+      "detail": {
+        "en": "reversed_efficacy_twin_not_entails turns identical acquired protection into collapse; single_site_greedy_trap_witness traps coordinate descent; true_one_way_drain_indifference proves uncoupled one-way blindness."
+      }
+    }
+  ],
+  "standard_boundaries": [
+    "no-ethical-premise",
+    "discrete-steps",
+    "formal-not-empirical",
+    "names-provisional",
+    "omission-not-refutation"
+  ],
+  "validation_scope": {
+    "en": "AI-written; promoted into 0-axiom Init-only core closure on Lean v4.30.0-rc2 (becoming-checks/20261127T021500.926859Z): 41 theorems, 84 declarations, 0 nonempty axioms, 0 market words (subsumes TransferredConcernChain Part 1 under Rule 4 / Board Rule 9); paired with f5_downstream_cpu_falsifier.py (34,560 grid + 40 seeds, 7/7 -O tests) and p4_transferred_concern (5/5)."
+  },
+  "next_delta": {
+    "en": "Human read by Ren; investigate structured representation transfer in continuous learned embeddings."
+  },
+  "correspondence": {
+    "en": "Reading (AI-written): establishes how costly concern for one-way dependents can emerge dynamically via shared upstream regularizers while proving why ethical validity and downstream efficacy still remain separate from behavioral acquisition."
+  },
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DownstreamConcernAndMediatedReturn.lean",
+  "aliases": [
+    "Becoming.DownstreamConcernAndMediatedReturn.full_chain_strictly_best_iff",
+    "Becoming.DownstreamConcernAndMediatedReturn.tripartite_epistemic_plus_selfConcern_not_entails_unrestricted"
+  ],
+  "dependencies": [
+    {
+      "id": "endogenous-detection-before-capture-lock",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Imports EndogenousEmergence items, witnesses, and emergentFirewallRegion."
+      }
+    },
+    {
+      "id": "causal-cone-downstream-impossibility",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Reuses universal_causal_cone_invariance and delayed_latency_viable/impossible bounds."
+      }
+    },
+    {
+      "id": "endogenous-order-scope-coevolution-and-nash",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Reuses OrderUpdater and uncoupled_blindness_firewall."
+      }
+    }
+  ],
+  "related": [],
+  "references": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DownstreamConcernAndMediatedReturn.lean",
+      "role": "proof",
+      "sha256": "a811a29605e5a5541bb76e23b95220c0f739b476b5ed8d193d91516485a8931f",
+      "declarations": [
+        "Becoming.DownstreamConcernAndMediatedReturn.leadPrefix_dominates_mask",
+        "Becoming.DownstreamConcernAndMediatedReturn.full_chain_strictly_best_iff",
+        "Becoming.DownstreamConcernAndMediatedReturn.tie_at_threshold_prefers_shorter",
+        "Becoming.DownstreamConcernAndMediatedReturn.weak_link_truncates_before_terminal",
+        "Becoming.DownstreamConcernAndMediatedReturn.single_site_greedy_trap_witness",
+        "Becoming.DownstreamConcernAndMediatedReturn.actionCrossover_iff",
+        "Becoming.DownstreamConcernAndMediatedReturn.reversed_efficacy_twin_not_entails",
+        "Becoming.DownstreamConcernAndMediatedReturn.tripartite_epistemic_plus_selfConcern_not_entails_unrestricted",
+        "Becoming.DownstreamConcernAndMediatedReturn.conditional_bridge_standpointInvariant_gives_unrestricted",
+        "Becoming.DownstreamConcernAndMediatedReturn.conditional_bridge_boundaryInvariant_gives_unrestricted",
+        "Becoming.DownstreamConcernAndMediatedReturn.conditional_bridge_unrestricted_lifts_cFull_above_cSafe",
+        "Becoming.DownstreamConcernAndMediatedReturn.conditional_bridge_coupled_feedback_lifts_cFull_above_cSafe",
+        "Becoming.DownstreamConcernAndMediatedReturn.mediated_chain_viable_of_le_two_h",
+        "Becoming.DownstreamConcernAndMediatedReturn.mediated_chain_impossible_of_gt_two_h",
+        "Becoming.DownstreamConcernAndMediatedReturn.true_one_way_drain_indifference"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T021500.926859Z/verification.json",
+      "role": "receipt",
+      "sha256": "a5408d1ab2c6797746a5b55f3c97473c54f02381a05613269078462ea3eca361",
+      "declarations": []
+    },
+    {
+      "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/frontiers-convergence-2026-11-25/f5-downstream-concern/RESULTS.md",
+      "role": "integration",
+      "sha256": "96c7c62471bd465d91e4679024efff4d333a93c1c3899fcb553416266afd5314"
+    }
+  ],
+  "proof_bindings": [
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DownstreamConcernAndMediatedReturn.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T021500.926859Z/verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.DownstreamConcernAndMediatedReturn",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    }
+  ],
+  "history": [
+    {
+      "en": "27 November 2026: promoted from frontiers-convergence-2026-11-25 (M3) prototype into Becoming core L2 (41 theorems, 84 declarations, 0 axioms, 0 market words; subsuming TransferredConcernChain Part 1 under Rule 4 / Board Rule 9, becoming-checks/20261127T021500.926859Z). AI-written."
+    }
+  ]
+}

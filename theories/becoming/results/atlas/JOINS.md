@@ -14,12 +14,12 @@ The map lives in five stores built apart. `tools/research/atlas_index.py` reads 
 
 | What | Measured |
 |---|---:|
-| Exits that name a destination (a dynamic, or a state in words) that a law shows | 460 of 477 |
-| Exits that name a destination no law shows (argued, conjectured, read or open) | 17 of 477 |
-| Dynamics with no exit | 43 of 240 |
+| Exits that name a destination (a dynamic, or a state in words) that a law shows | 468 of 485 |
+| Exits that name a destination no law shows (argued, conjectured, read or open) | 17 of 485 |
+| Dynamics with no exit | 43 of 246 |
 | Transitions that name what they lie between | 105 of 110 |
-| Exits that say which premise they drop (none, where they leave within the premises) | 333 of 477 |
-| Dynamics read for the premises their laws take | 240 of 240 |
+| Exits that say which premise they drop (none, where they leave within the premises) | 333 of 485 |
+| Dynamics read for the premises their laws take | 246 of 246 |
 | Tests bound to the dynamics they bear on, by the atlas's bindings (only dynamics read for their premises are bound) | 68 of 77 |
 | Tests joined to records exactly: a record cites a file in a folder holding that test alone | 11 of 77 |
 | Tests joined to records only through a folder other tests share | 31 of 77 |
@@ -28,25 +28,25 @@ The map lives in five stores built apart. `tools/research/atlas_index.py` reads 
 | Crosswalk targets that resolve to a record (named, or by its home anchor) | 2,200 of 3,772 |
 | Crosswalk entries none of whose targets resolves to a record (or with no target) | 277 of 1,183 |
 | Crosswalk entries that reach a dynamic through a record | 832 of 1,183 |
-| Live theorem records the atlas's dynamics do not cite | 119 of 578 |
-| Nodes of the theory graph that are a dynamic, exit, transition, test, premise or correspondence | 0 of 3,377 |
-| `formal-reuse` edges in the theory graph (non-Lean-verified record links) | 1,476 of 7,697 |
-| Live hypotheses, and their distinct wordings | 1,421, 1,342 |
+| Live theorem records the atlas's dynamics do not cite | 119 of 584 |
+| Nodes of the theory graph that are a dynamic, exit, transition, test, premise or correspondence | 0 of 3,389 |
+| `formal-reuse` edges in the theory graph (non-Lean-verified record links) | 1,485 of 7,725 |
+| Live hypotheses, and their distinct wordings | 1,433, 1,353 |
 
 ## Exits and transitions
 
-477 exits on 240 dynamics. 119 name another dynamic as their destination and 358 name a state in words (17 of these 477 with no law showing it: argued, conjectured, read or open); 0 name none. 192 are witnesses: a constructed example that shows a course can leave, with no condition for it. 43 dynamics have no exit. 105 of 110 transitions name what they lie between (their `between`); the rest have a kind, a condition, declarations and records, and no ends yet.
+485 exits on 246 dynamics. 127 name another dynamic as their destination and 358 name a state in words (17 of these 485 with no law showing it: argued, conjectured, read or open); 0 name none. 192 are witnesses: a constructed example that shows a course can leave, with no condition for it. 43 dynamics have no exit. 105 of 110 transitions name what they lie between (their `between`); the rest have a kind, a condition, declarations and records, and no ends yet.
 
 | Family | Dynamics | With no exit | Exits | Naming a destination | Witnesses | Transitions |
 |---|---:|---:|---:|---:|---:|---:|
 | A. Absorption and ending | 33 | 6 | 54 | 54 | 21 | 32 |
-| B. Drains beyond what couples in | 30 | 2 | 81 | 81 | 38 | 12 |
-| C. Capture of the selection | 22 | 6 | 34 | 34 | 13 | 20 |
-| D. Locks of knowing | 42 | 3 | 88 | 88 | 33 | 9 |
+| B. Drains beyond what couples in | 31 | 2 | 83 | 83 | 38 | 12 |
+| C. Capture of the selection | 23 | 6 | 35 | 35 | 13 | 20 |
+| D. Locks of knowing | 43 | 3 | 89 | 89 | 33 | 9 |
 | E. Waiting and reciprocity | 10 | 3 | 15 | 15 | 4 | 5 |
 | F. Cycles and alternation | 24 | 15 | 11 | 11 | 2 | 7 |
 | G. Closure and stagnation | 18 | 0 | 60 | 60 | 36 | 0 |
-| H. Kept regions, renewal, generation | 61 | 8 | 134 | 134 | 45 | 25 |
+| H. Kept regions, renewal, generation | 64 | 8 | 138 | 138 | 45 | 25 |
 
 **The exits that name a destination.**
 
@@ -125,6 +125,7 @@ The map lives in five stores built apart. `tools/research/atlas_index.py` reads 
 | [active-inquiry-deadline-cascade-and-blankets](families/d.md#active-inquiry-deadline-cascade-and-blankets) (exit 2) | pool drawdown collapse under shared cascade alarm synchronization or missed inquiry deadline | sufficient |
 | [active-inquiry-deadline-cascade-and-blankets](families/d.md#active-inquiry-deadline-cascade-and-blankets) (exit 3) | internal blanket isolation whenever composed subsystems screen off determined internal parts | necessary |
 | [adaptive-closure-cannot-resolve](families/d.md#adaptive-closure-cannot-resolve) (exit 1) | in the named history, after reopening, inspecting and taking up, the changed history's judgment is the present target (true), with the inspection budget and the work at nothing; reopening and taking up without inspection, or with no inspection left, leaves it not correct (a witness) | witness |
+| [affected-party-pre-capture-verification](families/c.md#affected-party-pre-capture-verification) (exit 1) | [endogenous-detection-before-capture-lock](families/c.md#endogenous-detection-before-capture-lock) | sufficient |
 | [an-arrow-leaves-change-not-recurring](families/g.md#an-arrow-leaves-change-not-recurring) (exit 1) | a witness, gathering: balanced, conserving, every step enclosed, the exchange recurring, a record's level an arrow from step 0 (never falling, and rising across every step at which the family [0] changes), the family [0] gainless at no step, and the world not finite | witness |
 | [an-arrow-leaves-change-not-recurring](families/g.md#an-arrow-leaves-change-not-recurring) (exit 2) | [lossless-exchange-continues-and-returns](families/f.md#lossless-exchange-continues-and-returns) | witness |
 | [attraction-is-not-returning](families/a.md#attraction-is-not-returning) (exit 1) | outside the region R at step n + 1 from inside it at step n: the move the run took at step n is one under which R is not absorbing (¬ AbsorbingUnder P R (r.act n)) | necessary |
@@ -182,10 +183,13 @@ The map lives in five stores built apart. `tools/research/atlas_index.py` reads 
 | [derived-evolutionary-drawdown-and-transitions](families/a.md#derived-evolutionary-drawdown-and-transitions) (exit 1) | eventual drawdown collapse once embodied positive-selection surplus pushes uptake above bounded substrate renewal | sufficient |
 | [derived-evolutionary-drawdown-and-transitions](families/a.md#derived-evolutionary-drawdown-and-transitions) (exit 2) | [open-interface-composition-and-replacement](families/h.md#open-interface-composition-and-replacement) | sufficient |
 | [dormancy-over-a-stretch](families/a.md#dormancy-over-a-stretch) (exit 1) | a witness: a formation unsupported at the first three steps and supported from step three on, with a reserve of three falling by one at each unsupported step, is active at every step: support returning within the reserve finds it | witness |
+| [downstream-concern-and-mediated-return](families/b.md#downstream-concern-and-mediated-return) (exit 1) | [causal-cone-downstream-impossibility](families/d.md#causal-cone-downstream-impossibility) | sufficient |
+| [downstream-concern-and-mediated-return](families/b.md#downstream-concern-and-mediated-return) (exit 2) | [endogenous-order-scope-coevolution-and-nash](families/h.md#endogenous-order-scope-coevolution-and-nash) | sufficient |
 | [drawers-in-turn](families/b.md#drawers-in-turn) (exit 1) | drawing at once with no floor, where at some step before the last, the others drawing everything, some drawer's portion of what stands next returns more than one for one on what it alone leaves: drawing everything is not perfect (which profiles are perfect then is not shown) | exact |
 | [drawers-in-turn](families/b.md#drawers-in-turn) (exit 2) | for one drawer given all that stands, where at some step before the last what stands from some b left exceeds what stands from nothing, and b: drawing everything is not perfect | exact |
 | [drawers-in-turn](families/b.md#drawers-in-turn) (exit 3) | witness (doubling, two drawers in turn over two steps): with a one-unit floor on the second drawer, the profile keeping is perfect and in every perfect profile the first leaves everything from three, the dweller kept; with no floor, every perfect profile breaks the dweller | witness |
 | [draws-on-a-shared-stock](families/b.md#draws-on-a-shared-stock) (exit 1) | each draw fits the bound individually while their joint draw exceeds it | witness |
+| [dynamic-site-cap-and-minimax-switchover](families/h.md#dynamic-site-cap-and-minimax-switchover) (exit 1) | [open-ended-epoch-handoff](families/h.md#open-ended-epoch-handoff) | sufficient |
 | [dynamical-scope-and-reciprocal-stability](families/h.md#dynamical-scope-and-reciprocal-stability) (exit 1) | [open-interface-composition-and-replacement](families/h.md#open-interface-composition-and-replacement) | sufficient |
 | [encounter-selection-and-revision](families/d.md#encounter-selection-and-revision) (exit 1) | the meaning is no longer a candidate after n + k steps: some bearing move between steps n and n + k does not offer it, and it stays out at every later step | exact |
 | [encounter-selection-and-revision](families/d.md#encounter-selection-and-revision) (exit 2) | after surveying the place again, the recalled access report is the current one, the earlier reports kept, and the next choice is (0, 1) where the stale report gave (2, 2) (a witness; the rearrangement and the survey are supplied interventions) | witness |
@@ -196,6 +200,7 @@ The map lives in five stores built apart. `tools/research/atlas_index.py` reads 
 | [endogenous-detection-before-capture-lock](families/c.md#endogenous-detection-before-capture-lock) (exit 1) | permanent disfavouring of target carriers and admission of alternatives (admits = true) at every step from r + 1 on iff carrier <= other at r + 1 | exact |
 | [endogenous-detection-before-capture-lock](families/c.md#endogenous-detection-before-capture-lock) (exit 2) | [closed-capture](families/c.md#closed-capture) | sufficient |
 | [endogenous-detection-before-capture-lock](families/c.md#endogenous-detection-before-capture-lock) (exit 3) | split-evidence contrast where isolated locally sound filters stay locked in carrier favour while pooled exchange turns to alternative admission | sufficient |
+| [endogenous-headroom-minimax-dp](families/d.md#endogenous-headroom-minimax-dp) (exit 1) | [endogenous-detection-before-capture-lock](families/c.md#endogenous-detection-before-capture-lock) | exact |
 | [endogenous-order-scope-coevolution-and-nash](families/h.md#endogenous-order-scope-coevolution-and-nash) (exit 1) | restored unique restrained pure Nash equilibrium (r0, r0) on the widened menu {r0, d0} | sufficient |
 | [endogenous-order-scope-coevolution-and-nash](families/h.md#endogenous-order-scope-coevolution-and-nash) (exit 2) | [polynomial-dynamic-interfaces-and-coupled-laxity](families/h.md#polynomial-dynamic-interfaces-and-coupled-laxity) | sufficient |
 | [endogenous-order-scope-coevolution-and-nash](families/h.md#endogenous-order-scope-coevolution-and-nash) (exit 3) | collapse of restrained symmetric pure Nash and non-entailment of Unrestricted under rival valuations | sufficient |
@@ -329,6 +334,7 @@ The map lives in five stores built apart. `tools/research/atlas_index.py` reads 
 | [premise-recognition-envelope-and-refutability](families/d.md#premise-recognition-envelope-and-refutability) (exit 1) | [oplax-history-comparison-and-relational-loss](families/d.md#oplax-history-comparison-and-relational-loss) | sufficient |
 | [premise-recognition-envelope-and-refutability](families/d.md#premise-recognition-envelope-and-refutability) (exit 2) | [handoff-option-value-and-entry-screening](families/d.md#handoff-option-value-and-entry-screening) | sufficient |
 | [premise-recognition-envelope-and-refutability](families/d.md#premise-recognition-envelope-and-refutability) (exit 3) | sound finite-horizon trace monitors stay undecided on prefix-agreeing failing runs and never entail eternal premise satisfaction | sufficient |
+| [pulse-site-cap-discovery](families/h.md#pulse-site-cap-discovery) (exit 1) | [open-ended-epoch-handoff](families/h.md#open-ended-epoch-handoff) | sufficient |
 | [quantitative-transfer-of-four-guard-failure-regimes](families/h.md#quantitative-transfer-of-four-guard-failure-regimes) (exit 1) | exact separation of two same-fiber states under alpha-aliased bounded-eps probes iff 2 * eps < (1 - alpha) * \|p u1 - p u2\| | exact |
 | [quantitative-transfer-of-four-guard-failure-regimes](families/h.md#quantitative-transfer-of-four-guard-failure-regimes) (exit 2) | [continuous-stochastic-alignment-reals](families/h.md#continuous-stochastic-alignment-reals) | sufficient |
 | [quantitative-transfer-of-four-guard-failure-regimes](families/h.md#quantitative-transfer-of-four-guard-failure-regimes) (exit 3) | guaranteed safety threshold crossing x_crit whenever continuous drawdown lag exceeds (x0 - x_crit) / H1 | sufficient |
@@ -386,6 +392,8 @@ The map lives in five stores built apart. `tools/research/atlas_index.py` reads 
 | [revision-with-an-undecided-value](families/f.md#revision-with-an-undecided-value) (exit 2) | with three values, from any start, the liar's revision run rests at step n (its value at n + 1 equals its value at n) exactly where the liar is undecided at n | exact |
 | [risk-minimization-on-a-shared-renewal](families/b.md#risk-minimization-on-a-shared-renewal) (exit 1) | two regulators, each reading the shared level, preferring four and counting only its own take, take within what is given each while together more at the first step, jointly within it at the second, and all three members are active and supported at every step (a witness) | witness |
 | [same-carrier-need-not-fix-the-response](families/d.md#same-carrier-need-not-fix-the-response) (exit 1) | identical native carrier state develops a blocked gate unable to capture or copy | witness |
+| [seam-loop-switchover-bridge](families/h.md#seam-loop-switchover-bridge) (exit 1) | [open-ended-epoch-handoff](families/h.md#open-ended-epoch-handoff) | sufficient |
+| [seam-loop-switchover-bridge](families/h.md#seam-loop-switchover-bridge) (exit 2) | [six-seam-alignment-loop](families/h.md#six-seam-alignment-loop) | exact |
 | [seeking-boundary](families/d.md#seeking-boundary) (exit 1) | the orbit rests with its target met from some step on, exactly where it has reached a state the law leaves unchanged that meets the target | exact |
 | [seeking-boundary](families/d.md#seeking-boundary) (exit 2) | for every condition, it is not the case that it rises at arbitrarily late steps (exhaustion, not enough); no last rise is named, and nothing is said of the seekers ending | sufficient |
 | [selection-among-groups-by-ending](families/a.md#selection-among-groups-by-ending) (exit 1) | empty next generation (G.size (t + 1) = 0), leaving no member to select among at t + 1 | sufficient |
@@ -626,7 +634,7 @@ Where a folder holds several tests, a join through it cannot tell which: 10 fold
 
 ## The crosswalk
 
-1,183 entries read against 3,772 targets. Every target resolves in its file, as the atlas render checks. In the index, 2,099 name a record and 101 name only an anchor that is a record's home (`#r-<id>`); 1,572 name a section, a heading or a page that no record or dynamic stands for, and join nothing. An entry reaches a dynamic only through a record the dynamic cites: 823 entries reach 177 dynamics through the records they name (823 and 173 counting only a dynamic's own list of records, as the joint reading counted), and 832 reach 177 counting the home anchors; 63 dynamics are reached by none. 121 entries have no target (105 not-carried, 16 history-only), and 156 have targets of which none resolves to a record.
+1,183 entries read against 3,772 targets. Every target resolves in its file, as the atlas render checks. In the index, 2,099 name a record and 101 name only an anchor that is a record's home (`#r-<id>`); 1,572 name a section, a heading or a page that no record or dynamic stands for, and join nothing. An entry reaches a dynamic only through a record the dynamic cites: 823 entries reach 177 dynamics through the records they name (823 and 173 counting only a dynamic's own list of records, as the joint reading counted), and 832 reach 177 counting the home anchors; 69 dynamics are reached by none. 121 entries have no target (105 not-carried, 16 history-only), and 156 have targets of which none resolves to a record.
 
 | Domain | Entries | Reaching a dynamic | Targets | Resolving to a record |
 |---|---:|---:|---:|---:|
@@ -646,13 +654,13 @@ Where a folder holds several tests, a join through it cannot tell which: 10 fold
 
 ## The atlas and the theory graph
 
-The theory graph has 3,377 nodes (1,724 text, 608 result, 561 section, 440 module, 41 concept, 3 dossier), and none of them is a dynamic, exit, transition, test, premise or correspondence: the atlas and the graph share no node. They meet only through records: 233 of 240 dynamics cite a record that is a result node of the graph, and 7 cite no record ([four-routes-of-transition](families/a.md#four-routes-of-transition), reading; [capture-reaching-the-routes-of-correction](families/c.md#capture-reaching-the-routes-of-correction), reading; [selection-for-narrowing-what-couples-in](families/c.md#selection-for-narrowing-what-couples-in), reading; [self-reproducing-selection-across-carriers](families/c.md#self-reproducing-selection-across-carriers), open; [locked-seeking](families/d.md#locked-seeking), reading; [obscuration-and-reopening](families/d.md#obscuration-and-reopening), reading; [cooperation-read-as-giving-that-waits](families/e.md#cooperation-read-as-giving-that-waits), reading).
+The theory graph has 3,389 nodes (1,724 text, 614 result, 561 section, 446 module, 41 concept, 3 dossier), and none of them is a dynamic, exit, transition, test, premise or correspondence: the atlas and the graph share no node. They meet only through records: 239 of 246 dynamics cite a record that is a result node of the graph, and 7 cite no record ([four-routes-of-transition](families/a.md#four-routes-of-transition), reading; [capture-reaching-the-routes-of-correction](families/c.md#capture-reaching-the-routes-of-correction), reading; [selection-for-narrowing-what-couples-in](families/c.md#selection-for-narrowing-what-couples-in), reading; [self-reproducing-selection-across-carriers](families/c.md#self-reproducing-selection-across-carriers), open; [locked-seeking](families/d.md#locked-seeking), reading; [obscuration-and-reopening](families/d.md#obscuration-and-reopening), reading; [cooperation-read-as-giving-that-waits](families/e.md#cooperation-read-as-giving-that-waits), reading).
 
-> **Honesty warning (machine-generated):** `theory-graph.json` carries 0 of 3,377 atlas nodes (atlas entities live in `atlas.json` and meet the graph through records and chapter-section anchors) and 1,476 `formal-reuse` edges (of 7,697 total edges). Those `formal-reuse` edges are non-Lean-verified record metadata links (`dependencies` fields in record JSON), not checked against Lean proof terms; for Lean-checked theorem-level connectivity and proof-use dependencies, read `THEOREM-CONNECTIVITY.json` and `theories/becoming/results/atlas/proof-uses/`.
+> **Honesty warning (machine-generated):** `theory-graph.json` carries 0 of 3,389 atlas nodes (atlas entities live in `atlas.json` and meet the graph through records and chapter-section anchors) and 1,485 `formal-reuse` edges (of 7,725 total edges). Those `formal-reuse` edges are non-Lean-verified record metadata links (`dependencies` fields in record JSON), not checked against Lean proof terms; for Lean-checked theorem-level connectivity and proof-use dependencies, read `THEOREM-CONNECTIVITY.json` and `theories/becoming/results/atlas/proof-uses/`.
 
 ## Declarations
 
-The core run lists 31,744 declarations. The atlas's dynamics name 4,020, of which 3,466 are in the core run's list and the rest in the periphery (the atlas render checks that each is declared in a live Lean file). Of the 4,135 times a dynamic names a declaration, 18 name one that none of the dynamic's own records lists, so the declaration joins the dynamic to no record; 398 of the declarations named are listed by more than one record. The records list 27,367 declarations, 24,706 of them by the core run's name. The Lean catalogue (`lean-index.json`) is loaded in the index the command writes and not read here: the same render writes it later, so a page reading it would lag a render.
+The core run lists 32,089 declarations. The atlas's dynamics name 4,082, of which 3,528 are in the core run's list and the rest in the periphery (the atlas render checks that each is declared in a live Lean file). Of the 4,197 times a dynamic names a declaration, 18 name one that none of the dynamic's own records lists, so the declaration joins the dynamic to no record; 398 of the declarations named are listed by more than one record. The records list 27,434 declarations, 24,773 of them by the core run's name. The Lean catalogue (`lean-index.json`) is loaded in the index the command writes and not read here: the same render writes it later, so a page reading it would lag a render.
 
 ## Ambiguous joins
 
@@ -663,13 +671,13 @@ The core run lists 31,744 declarations. The atlas's dynamics name 4,020, of whic
 
 ## Records the atlas does not cite
 
-600 records are live, 578 of them theorems. The atlas's dynamics cite 459 of the theorems (in their records, exits, transitions, hypotheses or standings; 457 in an entry's own list of records) and leave 119. Of those, 57 are reached by a crosswalk target, which ties them to a domain and no dynamic. 40 live theorems have no home section in a chapter in the theory graph.
+606 records are live, 584 of them theorems. The atlas's dynamics cite 465 of the theorems (in their records, exits, transitions, hypotheses or standings; 463 in an entry's own list of records) and leave 119. Of those, 57 are reached by a crosswalk target, which ties them to a domain and no dynamic. 46 live theorems have no home section in a chapter in the theory graph.
 
 **By family.** The family is the record's own field, the session map's of 8 October 2026, not the atlas's.
 
 | Family | Live theorems | Not cited |
 |---|---:|---:|
-| F01 Relational core and explanatory adequacy | 365 | 73 |
+| F01 Relational core and explanatory adequacy | 371 | 73 |
 | F02 Shared support and plan composition | 12 | 5 |
 | F03 Readiness and actual progress | 4 | 0 |
 | F04 Description and feedback reliability | 57 | 0 |
@@ -687,7 +695,7 @@ The core run lists 31,744 declarations. The atlas's dynamics name 4,020, of whic
 
 | Chapter | Live theorems | Not cited |
 |---|---:|---:|
-| no home section in a chapter | 40 | 0 |
+| no home section in a chapter | 46 | 0 |
 | [01-ROOT.md](../../chapters/01-ROOT.md) | 86 | 46 |
 | [02-MAP.md](../../chapters/02-MAP.md) | 102 | 3 |
 | [03-KNOWING.md](../../chapters/03-KNOWING.md) | 103 | 29 |
@@ -723,7 +731,7 @@ Where two rows share a folder (LA4's two stages, IN1's two rounds), only an id c
 
 ## Pilot: premise ids
 
-K3's 17 premises (`COVERAGE.json`) were the one place premises were data until step 2 of the next phase made premises entries of their own ([the premise ledger](PREMISES.md)), seeded from them and from 08's card; this pilot is still measured, at each render, on K3's patterns. For each, a proposed id, the live record hypotheses that name it in words and those its Lean pattern matches, the dynamics that quote such a hypothesis, and how many of its witnesses the core run lists. A hypothesis is text, so a match is a candidate join, not a reading of it. 457 of the 1,421 live hypotheses match some premise, and 96 match more than one.
+K3's 17 premises (`COVERAGE.json`) were the one place premises were data until step 2 of the next phase made premises entries of their own ([the premise ledger](PREMISES.md)), seeded from them and from 08's card; this pilot is still measured, at each render, on K3's patterns. For each, a proposed id, the live record hypotheses that name it in words and those its Lean pattern matches, the dynamics that quote such a hypothesis, and how many of its witnesses the core run lists. A hypothesis is text, so a match is a candidate join, not a reading of it. 458 of the 1,433 live hypotheses match some premise, and 96 match more than one.
 
 | Premise | Proposed id | Hypotheses naming it (records) | Matching its pattern (records) | Dynamics quoting one | Witnesses in the core |
 |---|---|---:|---:|---:|---:|
@@ -736,7 +744,7 @@ K3's 17 premises (`COVERAGE.json`) were the one place premises were data until s
 | a census | `k3-a-census` | 17 (13) | 3 (3) | 6 | 2 of 2 |
 | bounded transmission | `k3-bounded-transmission` | 2 (2) | 2 (2) | 1 | 1 of 1 |
 | a reserve | `k3-a-reserve` | 0 (0) | 1 (1) | 1 | 1 of 1 |
-| finite | `k3-finite` | 133 (118) | 0 (0) | 45 | 2 of 2 |
+| finite | `k3-finite` | 134 (119) | 0 (0) | 46 | 2 of 2 |
 | enclosed | `k3-enclosed` | 10 (8) | 2 (2) | 5 | 2 of 2 |
 | decided | `k3-decided` | 141 (124) | 14 (14) | 51 | 3 of 3 (logical: what meets it, that it is unrefuted, its calibration) |
 | a supplied law of exchange | `k3-a-supplied-law-of-exchange` | 0 (0) | 15 (8) | 2 | 1 of 1 |

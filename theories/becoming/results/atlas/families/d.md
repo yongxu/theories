@@ -10,7 +10,7 @@ The atlas's views: [the atlas](../ATLAS.md) · [the premise ledger](../PREMISES.
 
 The account's dynamics (attractors, locks, drains, absorptions, cycles, closures and kept regions), each with the records and declarations that state it. The atlas is a curated layer beside the records ([vocabulary](../vocabulary.json), [entries](../entries)); it creates no result and strengthens no proof. It adds nothing to how far anything has been seen: an entry shows each of its records' status and kind as the record says, never merged into one scale, and an entry with no record says whether it is argued, conjectured, a reading or open, and cites where. Hypotheses are quoted from the records by their place in the record's list, counted from 1. The atlas maps dynamics: how what one opens or closes ranks is [chapter 7's question](../../../chapters/07-SIGNIFICANCE.md), where widening and narrowing are more and less future, not good and evil, so no entry marks a dynamic good or bad, and what one does to what lies beyond its couplings is under *Beyond its couplings*. The lines on uses between proofs, last in an entry's section, are no part of the curated layer: they are computed at each render from what Lean printed of its proof terms and from the declarations the entries list, and typed by no one; they too create no result.
 
-42 of the atlas's 240 dynamics. A catalogue to look things up in, not to read through: the table is its index, and an entry's section holds the rest.
+43 of the atlas's 246 dynamics. A catalogue to look things up in, not to read through: the table is its index, and an entry's section holds the rest.
 
 | Dynamic | Records | Base | How far seen | Exits | Open |
 |---|---|---|---|---:|---:|
@@ -56,6 +56,7 @@ The account's dynamics (attractors, locks, drains, absorptions, cycles, closures
 | [The blanket at a steady state: conditional independence, point weighting, and circulation](#the-blanket-at-a-steady-state) | [the-blanket-at-a-steady-state](../../records/the-blanket-at-a-steady-state.md), [what-the-existence-claim-forbids](../../records/what-the-existence-claim-forbids.md), [the-blanket-in-a-linear-steady-state](../../records/the-blanket-in-a-linear-steady-state.md) | any type | recorded-checked (theorem); recorded-checked (theorem); recorded-checked (theorem) | 1 | 0 |
 | [The updater line: developmental memory, replacement, and drift margins](#the-updater-line) | [the-updater-line](../../records/the-updater-line.md) | periphery | recorded-checked (theorem) | 1 | 0 |
 | [Same native carrier developing distinct operational gates from event order](#same-carrier-need-not-fix-the-response) | [same-carrier-need-not-fix-the-response](../../records/same-carrier-need-not-fix-the-response.md) | periphery | recorded-checked (theorem) | 1 | 0 |
+| [Exact minimax diagnostic headroom DP and receipt-only strategy synthesis](#endogenous-headroom-minimax-dp) | [endogenous-headroom-minimax-dp](../../records/endogenous-headroom-minimax-dp.md) | any type | recorded-checked (theorem) | 1 | 1 |
 
 <a id="seeking-boundary"></a>
 ### Where seeking rests: more than now never does, above all others never for two
@@ -1385,7 +1386,9 @@ The account's dynamics (attractors, locks, drains, absorptions, cycles, closures
   - *Proofs elsewhere that directly use a theorem listed here.* Chains are shown where they start, not here.
     - `Becoming.CausalConeDownstream.causal_cone_metaethical_firewall`: in `Becoming.EndogenousDetectionRace.watch_registration_metaethical_firewall`, listed under [Endogenous detection before capture lock and split evidence (捕获锁定前之内生检测与分裂证据)](c.md#endogenous-detection-before-capture-lock); in `Becoming.SeamLoop.seamLoop_metaethical_firewall`, listed under [Six-seam alignment loop uniting indistinguishability, detection, handoffs, and recognition](h.md#six-seam-alignment-loop).
     - `Becoming.CausalConeDownstream.coneOrbit_proj_eq_upOrbit`: in `Becoming.EndogenousDetectionRace.healthy_twin_indistinguishable`, listed under [Endogenous detection before capture lock and split evidence (捕获锁定前之内生检测与分裂证据)](c.md#endogenous-detection-before-capture-lock).
-    - `Becoming.CausalConeDownstream.universal_causal_cone_invariance`: in `Becoming.SeamLoop.causalCone_blocks_upstream_monitor`, listed under [Six-seam alignment loop uniting indistinguishability, detection, handoffs, and recognition](h.md#six-seam-alignment-loop).
+    - `Becoming.CausalConeDownstream.delayed_latency_impossible_of_gt_two_h`: in `Becoming.DownstreamConcernAndMediatedReturn.mediated_chain_impossible_of_gt_two_h`, listed under [Downstream concern transfer on template chains, tripartite separation, and L-hop mediated return](b.md#downstream-concern-and-mediated-return).
+    - `Becoming.CausalConeDownstream.delayed_latency_viable_of_le_two_h`: in `Becoming.DownstreamConcernAndMediatedReturn.mediated_chain_viable_of_le_two_h`, listed under [Downstream concern transfer on template chains, tripartite separation, and L-hop mediated return](b.md#downstream-concern-and-mediated-return).
+    - `Becoming.CausalConeDownstream.universal_causal_cone_invariance`: in `Becoming.SeamLoop.causalCone_blocks_upstream_monitor`, listed under [Six-seam alignment loop uniting indistinguishability, detection, handoffs, and recognition](h.md#six-seam-alignment-loop); in `Becoming.DownstreamConcernAndMediatedReturn.reversed_efficacy_twin_not_entails` and `Becoming.DownstreamConcernAndMediatedReturn.true_one_way_drain_indifference`, listed under [Downstream concern transfer on template chains, tripartite separation, and L-hop mediated return](b.md#downstream-concern-and-mediated-return).
 
 <a id="handoff-option-value-and-entry-screening"></a>
 ### Option-value coarsening loss, complementary entry screening, and handoff bounds
@@ -1663,5 +1666,28 @@ The account's dynamics (attractors, locks, drains, absorptions, cycles, closures
 - **Beyond its couplings.** Not stated.
 - **Sources.** [same-carrier-need-not-fix-the-response.md#laws--规律](../../records/same-carrier-need-not-fix-the-response.md#laws--规律)
 - **Uses between proofs.** Not read: this entry lists no theorem of the print, so no line can be computed for it ([what a line of this kind says, and what it does not](../TERRAIN.md#uses-between-proofs)).
+
+<a id="endogenous-headroom-minimax-dp"></a>
+### Exact minimax diagnostic headroom DP and receipt-only strategy synthesis
+
+- **Mechanism.** Computes exact minimum required reserve V k d across up to k receipt-conditioned diagnostic probes via constructive synthStrategy, proving V k d <= H iff a valid strategy exists, separating correlated 2 vs additive 4 headroom, and refuting finite headroom under quiet positive-debit cycles or captured remedies.
+- **Base.** any type
+- **How far seen.** [endogenous-headroom-minimax-dp](../../records/endogenous-headroom-minimax-dp.md) recorded-checked (theorem)
+- **Declarations.** `Becoming.EndogenousHeadroomDP.minHeadroom_le_iff_exists_strategy`, `Becoming.EndogenousHeadroomDP.V_le_stratDraw`, `Becoming.EndogenousHeadroomDP.synthStrategy_valid`, `Becoming.EndogenousHeadroomDP.synthStrategy_draw_le`, `Becoming.EndogenousHeadroomDP.CorrelatedTwoWorldWitness.correlated_headroom_2_vs_naive_sum_4`, `Becoming.EndogenousHeadroomDP.silent_positive_debit_cycle_no_finite_headroom`, `Becoming.EndogenousHeadroomDP.captured_action_breaks_winning_strategy`
+- **Hypotheses, quoted from the records.**
+  - [endogenous-headroom-minimax-dp](../../records/endogenous-headroom-minimax-dp.md), hypothesis 1: Zero-axiom Lean Init core over Becoming.CoreHelpers and Becoming.EndogenousDetectionRace.
+  - [endogenous-headroom-minimax-dp](../../records/endogenous-headroom-minimax-dp.md), hypothesis 2: Finite transition table with exact public receipt labels and non-negative Nat transition debits.
+- **Premises, by law.** Every hypothesis its statement binds, and premises it takes another way: [how the lists are read](../PREMISES.md).
+  - `Becoming.EndogenousHeadroomDP.minHeadroom_le_iff_exists_strategy`: [discrete steps, one shared index](../PREMISES.md#card-discrete-steps), [finite nonempty action/remedy catalogs, decidable equality, and deterministic transition table](../premises/d.md#headroom-dp-finite-transition-table)
+- **Forbids.** Finite headroom guarantees when a quiet cycle accrues >= 1 debit/step or gate capture swaps remedies.
+- **Exits.**
+  - To [Endogenous detection before capture lock and split evidence (捕获锁定前之内生检测与分裂证据)](c.md#endogenous-detection-before-capture-lock): exact, by `Becoming.EndogenousHeadroomDP.minHeadroom_le_iff_exists_strategy`. Its edge: Exact necessary-and-sufficient reserve bound for receipt-only diagnostic probing after Watch contradiction.. Records: [endogenous-headroom-minimax-dp](../../records/endogenous-headroom-minimax-dp.md) recorded-checked (theorem). ([endogenous-headroom-minimax-dp.md#laws--规律](../../records/endogenous-headroom-minimax-dp.md#laws--规律))
+- **Transitions.** None.
+- **Tests.** None.
+- **Open.**
+  - Does not cover continuous or noisy probabilistic diagnostic receipts beyond finite tables. ([endogenous-headroom-minimax-dp.md#does-not-show--未表明](../../records/endogenous-headroom-minimax-dp.md#does-not-show--未表明))
+- **Beyond its couplings.** 0-axiom Init core L2 module extending EndogenousDetectionRace Part C.
+- **Sources.** [endogenous-headroom-minimax-dp.md#laws--规律](../../records/endogenous-headroom-minimax-dp.md#laws--规律)
+- **Uses between proofs.** None found. A use Lean's printer did not follow would not show here, and a chain that ends at a theorem listed here is shown where it starts ([what a line of this kind says, and what it does not](../TERRAIN.md#uses-between-proofs)).
 
 [The atlas](../ATLAS.md), with every family's index. Families: [A](a.md), [B](b.md), [C](c.md), **D**, [E](e.md), [F](f.md), [G](g.md), [H](h.md).

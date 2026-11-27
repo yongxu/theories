@@ -20,21 +20,21 @@
     "classification": "Path-based documentary roles; working-source is not a claim of accepted, complete, canonical or checked status. A file containing only #print axioms and no inventoried named declarations is an audit-driver."
   },
   "statistics": {
-    "lean_paths": 2417,
-    "distinct_byte_contents": 2009,
+    "lean_paths": 2423,
+    "distinct_byte_contents": 2015,
     "byte_identical_duplicate_groups": 139,
     "roles": {
       "audit-driver": 13,
       "development-attempt": 1305,
       "historical-draft": 3,
       "imported-archive": 23,
-      "working-source": 1073
+      "working-source": 1079
     },
-    "working_named_theorem_lemma_occurrences": 35274,
-    "working_explicit_named_declaration_occurrences": 52487,
+    "working_named_theorem_lemma_occurrences": 35431,
+    "working_explicit_named_declaration_occurrences": 52832,
     "working_groups": {
       "abstraction": 45,
-      "becoming-core": 426,
+      "becoming-core": 432,
       "becoming-periphery": 25,
       "becoming-ring": 18,
       "concern": 15,
@@ -9333,7 +9333,7 @@
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming.lean",
-      "sha256": "aae003aee9b8bf316850af8b6f738c6fd4479df86954ef10da47806335496eaa",
+      "sha256": "19b92269103f299e6a61e5c6f38343af25339a5a8e642ceeec51771a4bf952ed",
       "role": "working-source",
       "group": "becoming-core",
       "receipt_layer": "core",
@@ -9458,6 +9458,19 @@
         "theories/becoming/history/THE-THEORY-OF-BECOMING-2026-10-20.zh.md",
         "theories/becoming/history/THE-THEORY-OF-BECOMING-REFERENCE.md",
         "theories/becoming/history/THE-THEORY-OF-BECOMING.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/AffectedPartyVerification.lean",
+      "sha256": "af4c50b3d67c393d0209d60aaace4b1baad2b6488cc93eb887d5e0482e2042ba",
+      "role": "working-source",
+      "group": "becoming-core",
+      "receipt_layer": "core",
+      "receipt_bytes_match": true,
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/README.md",
+      "direct_documentation_links_from": [
+        "RESULTS.md"
       ],
       "proof_status": "not_assessed_by_catalogue"
     },
@@ -10861,6 +10874,19 @@
       "proof_status": "not_assessed_by_catalogue"
     },
     {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DownstreamConcernAndMediatedReturn.lean",
+      "sha256": "a811a29605e5a5541bb76e23b95220c0f739b476b5ed8d193d91516485a8931f",
+      "role": "working-source",
+      "group": "becoming-core",
+      "receipt_layer": "core",
+      "receipt_bytes_match": true,
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/README.md",
+      "direct_documentation_links_from": [
+        "RESULTS.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DrawHistory.lean",
       "sha256": "3ddd0fed860d4d37d2bb81333b3e0a7454606c81db1d862310f70f0c5bf6506a",
       "role": "working-source",
@@ -10940,6 +10966,19 @@
       "proof_status": "not_assessed_by_catalogue"
     },
     {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DynamicSiteCapDiscovery.lean",
+      "sha256": "8d51cdb247bfbdd0f340cabca5190f0724ef8d84a0a7ddf3c73f708f8c71b74d",
+      "role": "working-source",
+      "group": "becoming-core",
+      "receipt_layer": "core",
+      "receipt_bytes_match": true,
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/README.md",
+      "direct_documentation_links_from": [
+        "RESULTS.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EdgeClosure.lean",
       "sha256": "bc67b6ed7e70a6c3cec89ed790d20fb6d29a1a305ef16c3f5a845fadffb65f3b",
       "role": "working-source",
@@ -10984,6 +11023,19 @@
       "direct_documentation_links_from": [
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/README.md",
         "theories/becoming/review/ALIGNMENT-ADDENDUM-2026-11.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EndogenousHeadroomDP.lean",
+      "sha256": "7e4e7f1516529242b277c17aeb583fbb8d9336d522343d041789cfe54cf0ace5",
+      "role": "working-source",
+      "group": "becoming-core",
+      "receipt_layer": "core",
+      "receipt_bytes_match": true,
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/README.md",
+      "direct_documentation_links_from": [
+        "RESULTS.md"
       ],
       "proof_status": "not_assessed_by_catalogue"
     },
@@ -14306,6 +14358,19 @@
       "proof_status": "not_assessed_by_catalogue"
     },
     {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PulseSiteCapDiscovery.lean",
+      "sha256": "62fa119b9819630fad6f2216e5a235eae9c40dc6765ee6facfdbb0e6247061f8",
+      "role": "working-source",
+      "group": "becoming-core",
+      "receipt_layer": "core",
+      "receipt_bytes_match": true,
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/README.md",
+      "direct_documentation_links_from": [
+        "RESULTS.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Quantum.lean",
       "sha256": "d8cd1fe970f27c43e9953404dc6eee293cce545efb7cd2b95bf3e8d635815f12",
       "role": "working-source",
@@ -15508,6 +15573,19 @@
         "theories/becoming/HUMAN-AUDIT-GUIDE.zh.md",
         "theories/becoming/ONE-PAGE.md",
         "theories/becoming/ONE-PAGE.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoopSwitchoverBridge.lean",
+      "sha256": "46d21279a34c1c92050bd333805419c5038d0cbc53aecec724a81a51376fafe4",
+      "role": "working-source",
+      "group": "becoming-core",
+      "receipt_layer": "core",
+      "receipt_bytes_match": true,
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/README.md",
+      "direct_documentation_links_from": [
+        "RESULTS.md"
       ],
       "proof_status": "not_assessed_by_catalogue"
     },
@@ -84788,6 +84866,468 @@
         "def": 8,
         "theorem": 22
       },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "19b92269103f299e6a61e5c6f38343af25339a5a8e642ceeec51771a4bf952ed": {
+      "byte_size": 492270,
+      "line_count": 5492,
+      "imports": [
+        "Becoming.Grammar",
+        "Becoming.GrammarReadings",
+        "Becoming.GrammarMap",
+        "Becoming.GrammarTesting",
+        "Becoming.GrammarCandidates",
+        "Becoming.MapInstances",
+        "Becoming.MapRegions",
+        "Becoming.GrammarLaws",
+        "Becoming.GrammarConditionals",
+        "Becoming.CommonResponse",
+        "Becoming.GrammarTransport",
+        "Becoming.ShownOrder",
+        "Becoming.World",
+        "Becoming.Witnesses",
+        "Becoming.Frame",
+        "Becoming.Laws",
+        "Becoming.Labelled",
+        "Becoming.Inquiry",
+        "Becoming.Derivation",
+        "Becoming.ClassifiedBeliefProcesses",
+        "Becoming.MoveOutcomeProcesses",
+        "Becoming.Recurrence",
+        "Becoming.Diagonal",
+        "Becoming.Context",
+        "Becoming.ContextArrivalTraces",
+        "Becoming.Quantum",
+        "Becoming.Renewal",
+        "Becoming.Dependence",
+        "Becoming.Restoration",
+        "Becoming.Horizon",
+        "Becoming.Joint",
+        "Becoming.Experiment",
+        "Becoming.Mechanism",
+        "Becoming.Unfolding",
+        "Becoming.LawAlongRun",
+        "Becoming.Irreversibility",
+        "Becoming.Histories",
+        "Becoming.Branching",
+        "Becoming.Listing",
+        "Becoming.Stuttering",
+        "Becoming.Reordering",
+        "Becoming.IdleRemoval",
+        "Becoming.OrderNormal",
+        "Becoming.OneStep",
+        "Becoming.Weighted",
+        "Becoming.Transmission",
+        "Becoming.Succession",
+        "Becoming.Attraction",
+        "Becoming.Substitution",
+        "Becoming.Arising",
+        "Becoming.Flow",
+        "Becoming.Stock",
+        "Becoming.Change",
+        "Becoming.Population",
+        "Becoming.Identity",
+        "Becoming.Persistence",
+        "Becoming.ContinuedClasses",
+        "Becoming.WorldRepresentation",
+        "Becoming.Wholes",
+        "Becoming.Dissipation",
+        "Becoming.Locality",
+        "Becoming.Seeking",
+        "Becoming.Roles",
+        "Becoming.LabelledRoles",
+        "Becoming.Reserve",
+        "Becoming.Evolution",
+        "Becoming.Capture",
+        "Becoming.SelectionTerm",
+        "Becoming.Reproduction",
+        "Becoming.SelectionLevels",
+        "Becoming.GroupEnding",
+        "Becoming.RootForms",
+        "Becoming.Founding",
+        "Becoming.Drift",
+        "Becoming.Space",
+        "Becoming.Premises",
+        "Becoming.Sampling",
+        "Becoming.Tower",
+        "Becoming.Openness",
+        "Becoming.Decidedness",
+        "Becoming.Refinement",
+        "Becoming.PredicateIteration",
+        "Becoming.RisingIteration",
+        "Becoming.CensusTable",
+        "Becoming.Counting",
+        "Becoming.Standing",
+        "Becoming.Resolution",
+        "Becoming.Amounts",
+        "Becoming.LeastLoss",
+        "Becoming.WholeAmounts",
+        "Becoming.InAmounts",
+        "Becoming.Entropy",
+        "Becoming.SelectionPace",
+        "Becoming.Units",
+        "Becoming.Imbalance",
+        "Becoming.Continuity",
+        "Becoming.Continuation",
+        "Becoming.RenewalFlow",
+        "Becoming.Admission",
+        "Becoming.Exclusion",
+        "Becoming.Exhaustion",
+        "Becoming.Regions",
+        "Becoming.EventualWidening",
+        "Becoming.EventualWideningInstances",
+        "Becoming.ComparingCourses",
+        "Becoming.ReachableRanges",
+        "Becoming.HeldPossible",
+        "Becoming.Tasks",
+        "Becoming.CausalGrowth",
+        "Becoming.Presence",
+        "Becoming.ReorderingGrowth",
+        "Becoming.FreeEnergyGuarantees",
+        "Becoming.Blanket",
+        "Becoming.BlanketWeights",
+        "Becoming.BlanketCouplings",
+        "Becoming.LumpedSeeking",
+        "Becoming.FreeEnergyCounting",
+        "Becoming.ModelStatements",
+        "Becoming.Growth",
+        "Becoming.Retaining",
+        "Becoming.OwnWidening",
+        "Becoming.Clearing",
+        "Becoming.Extension",
+        "Becoming.Metaethics",
+        "Becoming.Lifting",
+        "Becoming.Ranking",
+        "Becoming.ActiveReading",
+        "Becoming.LossMatching",
+        "Becoming.StrictTransport",
+        "Becoming.MatchedCourses",
+        "Becoming.Correspondence",
+        "Becoming.Descent",
+        "Becoming.Standpoints",
+        "Becoming.Significance",
+        "Becoming.ValuationFrames",
+        "Becoming.RelativePosition",
+        "Becoming.PositionTerms",
+        "Becoming.Interdependence",
+        "Becoming.Feeding",
+        "Becoming.Feedback",
+        "Becoming.BoundedSignificance",
+        "Becoming.Cuts",
+        "Becoming.EdgeClosure",
+        "Becoming.SeedReach",
+        "Becoming.ScopedReach",
+        "Becoming.Boundaries",
+        "Becoming.ConveyanceBoundaries",
+        "Becoming.BalanceRegions",
+        "Becoming.Weightings",
+        "Becoming.Relevance",
+        "Becoming.Testing",
+        "Becoming.Runaway",
+        "Becoming.Response",
+        "Becoming.TimedResponse",
+        "Becoming.Latency",
+        "Becoming.Centers",
+        "Becoming.Counterfactual",
+        "Becoming.Regrouping",
+        "Becoming.Selection",
+        "Becoming.Learning",
+        "Becoming.Unread",
+        "Becoming.Cascade",
+        "Becoming.ReachedCascade",
+        "Becoming.RevisionRoutes",
+        "Becoming.ReadStages",
+        "Becoming.PropositionIdentity",
+        "Becoming.Hexagrams",
+        "Becoming.HexagramPlaces",
+        "Becoming.HexagramLaws",
+        "Becoming.HexagramSites",
+        "Becoming.HexagramSequences",
+        "Becoming.Withholding",
+        "Becoming.LoopReturn",
+        "Becoming.Pace",
+        "Becoming.RuleCapture",
+        "Becoming.ClosedCapture",
+        "Becoming.RuleShaping",
+        "Becoming.ChoiceCountCapture",
+        "Becoming.DrawnShaping",
+        "Becoming.DrawnReplacement",
+        "Becoming.ReadInTime",
+        "Becoming.PoolFromCourse",
+        "Becoming.PatternPassing",
+        "Becoming.JointKeeping",
+        "Becoming.KeepableStep",
+        "Becoming.Undecided",
+        "Becoming.Junctures",
+        "Becoming.Commuting",
+        "Becoming.WeightedCommuting",
+        "Becoming.HexagramCommuting",
+        "Becoming.Tolerance",
+        "Becoming.Revision",
+        "Becoming.Contacts",
+        "Becoming.RegroupingSelection",
+        "Becoming.ReferencePlan",
+        "Becoming.ContinuingRevision",
+        "Becoming.Description",
+        "Becoming.Identification",
+        "Becoming.Learnable",
+        "Becoming.Assurance",
+        "Becoming.AssurancePlans",
+        "Becoming.Integers",
+        "Becoming.Segmentation",
+        "Becoming.Readout",
+        "Becoming.Dephasing",
+        "Becoming.ProjectedLaws",
+        "Becoming.JointPhase",
+        "Becoming.SummaryFutures",
+        "Becoming.Gated",
+        "Becoming.Viability",
+        "Becoming.Keeping",
+        "Becoming.ReflexivePrediction",
+        "Becoming.Prelude",
+        "Becoming.CoreHelpers",
+        "Becoming.Ideals",
+        "Becoming.ContingentPlans",
+        "Becoming.Actuation",
+        "Becoming.TreeSearch",
+        "Becoming.Dispatch",
+        "Becoming.FaultEnvelopes",
+        "Becoming.Transactions",
+        "Becoming.Reconfiguration",
+        "Becoming.PooledEnvelopes",
+        "Becoming.WitnessRefinement",
+        "Becoming.WitnessRefinementRuns",
+        "Becoming.ChanceFloors",
+        "Becoming.IntegerOrder",
+        "Becoming.Acceptance",
+        "Becoming.GuardHorizon",
+        "Becoming.OpenedCorrection",
+        "Becoming.Countdown",
+        "Becoming.Lasting",
+        "Becoming.Copying",
+        "Becoming.Retrodiction",
+        "Becoming.CrossSituational",
+        "Becoming.Likeness",
+        "Becoming.Distinguishing",
+        "Becoming.JointPlans",
+        "Becoming.Composition",
+        "Becoming.Joining",
+        "Becoming.Granularity",
+        "Becoming.HistoryLanguages",
+        "Becoming.HistoryIdeals",
+        "Becoming.HistoryIdealsTraces",
+        "Becoming.Verification",
+        "Becoming.Coverage",
+        "Becoming.Presentations",
+        "Becoming.Carriers",
+        "Becoming.BranchingCorrespondence",
+        "Becoming.JointCorrespondence",
+        "Becoming.ListFootprints",
+        "Becoming.Fragments",
+        "Becoming.LocalUnits",
+        "Becoming.JoiningContexts",
+        "Becoming.JoiningCodes",
+        "Becoming.JoiningRoles",
+        "Becoming.Postponement",
+        "Becoming.Novelty",
+        "Becoming.Reading",
+        "Becoming.PlaceTransitionNets",
+        "Becoming.SharedCodes",
+        "Becoming.CountedCodes",
+        "Becoming.ExchangePremises",
+        "Becoming.OverExchange",
+        "Becoming.Readings",
+        "Becoming.MoveFormation",
+        "Becoming.Sensitivity",
+        "Becoming.Tail",
+        "Becoming.Courses",
+        "Becoming.Parting",
+        "Becoming.Onward",
+        "Becoming.Typicality",
+        "Becoming.ConditionalWeights",
+        "Becoming.Situations",
+        "Becoming.Propagation",
+        "Becoming.Regulation",
+        "Becoming.ReadingSchedule",
+        "Becoming.BandRest",
+        "Becoming.RegimeMargin",
+        "Becoming.RunTurns",
+        "Becoming.DrawHistory",
+        "Becoming.RoomNet",
+        "Becoming.RoomRuns",
+        "Becoming.ReaderRebuilding",
+        "Becoming.RuleRebuilding",
+        "Becoming.ListingRefutations",
+        "Becoming.Loops",
+        "Becoming.Remainder",
+        "Becoming.Routes",
+        "Becoming.Closing",
+        "Becoming.Thresholds",
+        "Becoming.Observation",
+        "Becoming.Frequency",
+        "Becoming.MutualDependence",
+        "Becoming.Gain",
+        "Becoming.KeepingWidening",
+        "Becoming.SelectionShift",
+        "Becoming.LineageRegions",
+        "Becoming.LineageRegimes",
+        "Becoming.LineageDrawdown",
+        "Becoming.WideningOnTheMap",
+        "Becoming.Gluing",
+        "Becoming.Runs",
+        "Becoming.CourseWorlds",
+        "Becoming.LearnableRuns",
+        "Becoming.PartialReadout",
+        "Becoming.CodeAcquisition",
+        "Becoming.RouteFormation",
+        "Becoming.ResponseLearning",
+        "Becoming.LearnedGrouping",
+        "Becoming.ParityReadings",
+        "Becoming.FinerTraces",
+        "Becoming.HistorySums",
+        "Becoming.FormedLoops",
+        "Becoming.AttractionRuns",
+        "Becoming.ContactCourses",
+        "Becoming.ContextualRuns",
+        "Becoming.ContinuingRuns",
+        "Becoming.CopyCourses",
+        "Becoming.CounterfactualRuns",
+        "Becoming.CouplingTraces",
+        "Becoming.CourseRoles",
+        "Becoming.HorizonWebs",
+        "Becoming.IdentificationRuns",
+        "Becoming.LastingRuns",
+        "Becoming.LearningRuns",
+        "Becoming.ListedWebs",
+        "Becoming.ReferencePlanTraces",
+        "Becoming.RouteTraces",
+        "Becoming.SeekingRuns",
+        "Becoming.SelectionRuns",
+        "Becoming.SensitivityWebs",
+        "Becoming.SituationTraces",
+        "Becoming.StrengthFlows",
+        "Becoming.TypicalRuns",
+        "Becoming.WeightedTraces",
+        "Becoming.LevelCoupling",
+        "Becoming.Interleavings",
+        "Becoming.CensusCounts",
+        "Becoming.CensusBinding",
+        "Becoming.Unrolling",
+        "Becoming.Labels",
+        "Becoming.Enough",
+        "Becoming.Settling",
+        "Becoming.LastChange",
+        "Becoming.LimitVerification",
+        "Becoming.SelectionGap",
+        "Becoming.SelectionReach",
+        "Becoming.UnitMatchings",
+        "Becoming.UnreadStandings",
+        "Becoming.DrawnBeyond",
+        "Becoming.WindowedWaiting",
+        "Becoming.PairSelection",
+        "Becoming.PairFlow",
+        "Becoming.PairChance",
+        "Becoming.JointDraw",
+        "Becoming.Optimum",
+        "Becoming.OptimumSeason",
+        "Becoming.CoupledDrawers",
+        "Becoming.SetPointOptimum",
+        "Becoming.SelectionPool",
+        "Becoming.SampledSelection",
+        "Becoming.PoolResponse",
+        "Becoming.Training",
+        "Becoming.PoolCourse",
+        "Becoming.Rejoining",
+        "Becoming.Lexical",
+        "Becoming.Frontier",
+        "Becoming.FrontierFrames",
+        "Becoming.FrontierWorlds",
+        "Becoming.Direction",
+        "Becoming.ScoreRepresentation",
+        "Becoming.Alternatives",
+        "Becoming.Bundles",
+        "Becoming.ActivationCapacity",
+        "Becoming.Narrowing",
+        "Becoming.NarrowingRuns",
+        "Becoming.ReadingLoop",
+        "Becoming.RevisionPlans",
+        "Becoming.HeldForReading",
+        "Becoming.ListingValuation",
+        "Becoming.SecuredContent",
+        "Becoming.ProfileReach",
+        "Becoming.RenewalBound",
+        "Becoming.Handoff",
+        "Becoming.RuleHandoff",
+        "Becoming.GrammarCourse",
+        "Becoming.GrammarRegularity",
+        "Becoming.ProcessRepresentation",
+        "Becoming.GrammarScope",
+        "Becoming.GrammarCases",
+        "Becoming.GrammarCrossing",
+        "Becoming.PremiseWitnesses",
+        "Becoming.PremisesTogether",
+        "Becoming.GrammarPath",
+        "Becoming.GuardedStep",
+        "Becoming.RoutesToC",
+        "Becoming.FlowCenters",
+        "Becoming.PersistingChoices",
+        "Becoming.BeyondCoupling",
+        "Becoming.OwnClass",
+        "Becoming.ConditionInTime",
+        "Becoming.ReadingsPersist",
+        "Becoming.FromTheDynamics",
+        "Becoming.ReadOffInTime",
+        "Becoming.TurningInTime",
+        "Becoming.LevelAlone",
+        "Becoming.WayUnderARule",
+        "Becoming.LineOnAStock",
+        "Becoming.WayOfUnits",
+        "Becoming.LineOnAStockCases",
+        "Becoming.ReadingsSpread",
+        "Becoming.SignificanceStatements",
+        "Becoming.AdaptiveLoops",
+        "Becoming.PacedStock",
+        "Becoming.MultiScaleViability",
+        "Becoming.OpenComposition",
+        "Becoming.PolyComposition",
+        "Becoming.CausalAbstraction",
+        "Becoming.ActiveInquiryLoop",
+        "Becoming.TransformativeViability",
+        "Becoming.StockFlowBridge",
+        "Becoming.EndogenousTurning",
+        "Becoming.UnifiedDrawdown",
+        "Becoming.EvolutionaryDrawdown",
+        "Becoming.ScopeDynamics",
+        "Becoming.EndogenousOrder",
+        "Becoming.AlignmentSpine",
+        "Becoming.MasterSpine",
+        "Becoming.RelSpan",
+        "Becoming.OplaxHistory",
+        "Becoming.DoubleKernel",
+        "Becoming.EndogenousEmergence",
+        "Becoming.EndogenousDetectionRace",
+        "Becoming.OpenEndedComposition",
+        "Becoming.PremiseRecognition",
+        "Becoming.PerformativeRecognition",
+        "Becoming.CausalConeDownstream",
+        "Becoming.HandoffOptionEntry",
+        "Becoming.SeamLoop",
+        "Becoming.SeamLoopSwitchoverBridge",
+        "Becoming.EndogenousHeadroomDP",
+        "Becoming.PulseSiteCapDiscovery",
+        "Becoming.AffectedPartyVerification",
+        "Becoming.DynamicSiteCapDiscovery",
+        "Becoming.DownstreamConcernAndMediatedReturn"
+      ],
+      "declarations": [],
+      "declaration_counts": {},
       "textual_markers": {
         "sorry": [],
         "admit": [],
@@ -188937,6 +189477,124 @@
       },
       "print_axioms_commands": 0
     },
+    "46d21279a34c1c92050bd333805419c5038d0cbc53aecec724a81a51376fafe4": {
+      "byte_size": 14459,
+      "line_count": 259,
+      "imports": [
+        "Becoming.SeamLoop"
+      ],
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "switchoverStep_upgrade_inv",
+          "qualified_name_hint": "Becoming.SeamLoopSwitchoverBridge.switchoverStep_upgrade_inv",
+          "line": 27
+        },
+        {
+          "kind": "theorem",
+          "name": "trace_zeroSwitchDraw_iff_epoch",
+          "qualified_name_hint": "Becoming.SeamLoopSwitchoverBridge.trace_zeroSwitchDraw_iff_epoch",
+          "line": 38
+        },
+        {
+          "kind": "theorem",
+          "name": "reach_zeroSwitchDraw_iff_epoch",
+          "qualified_name_hint": "Becoming.SeamLoopSwitchoverBridge.reach_zeroSwitchDraw_iff_epoch",
+          "line": 54
+        },
+        {
+          "kind": "theorem",
+          "name": "detected_upgrade_preserves_switchover_kernel_on_run",
+          "qualified_name_hint": "Becoming.SeamLoopSwitchoverBridge.detected_upgrade_preserves_switchover_kernel_on_run",
+          "line": 67
+        },
+        {
+          "kind": "theorem",
+          "name": "detected_upgrade_zero_draw_recovers_epoch",
+          "qualified_name_hint": "Becoming.SeamLoopSwitchoverBridge.detected_upgrade_zero_draw_recovers_epoch",
+          "line": 115
+        },
+        {
+          "kind": "abbrev",
+          "name": "BFamily",
+          "qualified_name_hint": "Becoming.SeamLoopSwitchoverBridge.BFamily",
+          "line": 146
+        },
+        {
+          "kind": "theorem",
+          "name": "switchover_reserve7_refused_despite_detect",
+          "qualified_name_hint": "Becoming.SeamLoopSwitchoverBridge.switchover_reserve7_refused_despite_detect",
+          "line": 151
+        },
+        {
+          "kind": "abbrev",
+          "name": "R12State",
+          "qualified_name_hint": "Becoming.SeamLoopSwitchoverBridge.R12State",
+          "line": 163
+        },
+        {
+          "kind": "def",
+          "name": "r12Detect",
+          "qualified_name_hint": "Becoming.SeamLoopSwitchoverBridge.r12Detect",
+          "line": 165
+        },
+        {
+          "kind": "def",
+          "name": "r12Act",
+          "qualified_name_hint": "Becoming.SeamLoopSwitchoverBridge.r12Act",
+          "line": 173
+        },
+        {
+          "kind": "def",
+          "name": "r12Step",
+          "qualified_name_hint": "Becoming.SeamLoopSwitchoverBridge.r12Step",
+          "line": 178
+        },
+        {
+          "kind": "def",
+          "name": "r12Orbit",
+          "qualified_name_hint": "Becoming.SeamLoopSwitchoverBridge.r12Orbit",
+          "line": 192
+        },
+        {
+          "kind": "theorem",
+          "name": "r12Orbit_post_epoch",
+          "qualified_name_hint": "Becoming.SeamLoopSwitchoverBridge.r12Orbit_post_epoch",
+          "line": 196
+        },
+        {
+          "kind": "def",
+          "name": "r12CtrlProc",
+          "qualified_name_hint": "Becoming.SeamLoopSwitchoverBridge.r12CtrlProc",
+          "line": 209
+        },
+        {
+          "kind": "def",
+          "name": "r12Run",
+          "qualified_name_hint": "Becoming.SeamLoopSwitchoverBridge.r12Run",
+          "line": 216
+        },
+        {
+          "kind": "theorem",
+          "name": "switchover_reserve12_admitted_on_run",
+          "qualified_name_hint": "Becoming.SeamLoopSwitchoverBridge.switchover_reserve12_admitted_on_run",
+          "line": 240
+        }
+      ],
+      "declaration_counts": {
+        "abbrev": 2,
+        "def": 6,
+        "theorem": 8
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "471764f0f405f82ef001e83f8f8ed3a2e6fbc9c15beedc87bc1e83c6e70280c2": {
       "byte_size": 7596,
       "line_count": 154,
@@ -258859,6 +259517,378 @@
       },
       "print_axioms_commands": 0
     },
+    "62fa119b9819630fad6f2216e5a235eae9c40dc6765ee6facfdbb0e6247061f8": {
+      "byte_size": 35073,
+      "line_count": 749,
+      "imports": [
+        "Becoming.OpenEndedComposition",
+        "Becoming.CoreHelpers"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "enqueueUnit",
+          "qualified_name_hint": "Becoming.PulseSiteCapDiscovery.enqueueUnit",
+          "line": 44
+        },
+        {
+          "kind": "def",
+          "name": "pulseDelta",
+          "qualified_name_hint": "Becoming.PulseSiteCapDiscovery.pulseDelta",
+          "line": 50
+        },
+        {
+          "kind": "theorem",
+          "name": "add_one_sub_self",
+          "qualified_name_hint": "Becoming.PulseSiteCapDiscovery.add_one_sub_self",
+          "line": 54
+        },
+        {
+          "kind": "theorem",
+          "name": "pulse_delta_eq_one_iff_route_eq",
+          "qualified_name_hint": "Becoming.PulseSiteCapDiscovery.pulse_delta_eq_one_iff_route_eq",
+          "line": 61
+        },
+        {
+          "kind": "def",
+          "name": "firstMatchingRep",
+          "qualified_name_hint": "Becoming.PulseSiteCapDiscovery.firstMatchingRep",
+          "line": 79
+        },
+        {
+          "kind": "abbrev",
+          "name": "inferredClass",
+          "qualified_name_hint": "Becoming.PulseSiteCapDiscovery.inferredClass",
+          "line": 86
+        },
+        {
+          "kind": "theorem",
+          "name": "firstMatchingRep_mem",
+          "qualified_name_hint": "Becoming.PulseSiteCapDiscovery.firstMatchingRep_mem",
+          "line": 91
+        },
+        {
+          "kind": "theorem",
+          "name": "firstMatchingRep_route_eq",
+          "qualified_name_hint": "Becoming.PulseSiteCapDiscovery.firstMatchingRep_route_eq",
+          "line": 111
+        },
+        {
+          "kind": "theorem",
+          "name": "firstMatchingRep_eq_of_route_eq",
+          "qualified_name_hint": "Becoming.PulseSiteCapDiscovery.firstMatchingRep_eq_of_route_eq",
+          "line": 128
+        },
+        {
+          "kind": "theorem",
+          "name": "inferredClass_eq_iff_route_eq",
+          "qualified_name_hint": "Becoming.PulseSiteCapDiscovery.inferredClass_eq_iff_route_eq",
+          "line": 173
+        },
+        {
+          "kind": "theorem",
+          "name": "inferredClass_bijective_on_touched",
+          "qualified_name_hint": "Becoming.PulseSiteCapDiscovery.inferredClass_bijective_on_touched",
+          "line": 190
+        },
+        {
+          "kind": "theorem",
+          "name": "old_rep_preserves_site_floor",
+          "qualified_name_hint": "Becoming.PulseSiteCapDiscovery.old_rep_preserves_site_floor",
+          "line": 215
+        },
+        {
+          "kind": "def",
+          "name": "classLoad",
+          "qualified_name_hint": "Becoming.PulseSiteCapDiscovery.classLoad",
+          "line": 233
+        },
+        {
+          "kind": "def",
+          "name": "siteLoad",
+          "qualified_name_hint": "Becoming.PulseSiteCapDiscovery.siteLoad",
+          "line": 241
+        },
+        {
+          "kind": "def",
+          "name": "SupportsZip",
+          "qualified_name_hint": "Becoming.PulseSiteCapDiscovery.SupportsZip",
+          "line": 248
+        },
+        {
+          "kind": "theorem",
+          "name": "classLoad_eq_siteLoad",
+          "qualified_name_hint": "Becoming.PulseSiteCapDiscovery.classLoad_eq_siteLoad",
+          "line": 255
+        },
+        {
+          "kind": "def",
+          "name": "AssignValid",
+          "qualified_name_hint": "Becoming.PulseSiteCapDiscovery.AssignValid",
+          "line": 294
+        },
+        {
+          "kind": "def",
+          "name": "ScheduleExecutes",
+          "qualified_name_hint": "Becoming.PulseSiteCapDiscovery.ScheduleExecutes",
+          "line": 307
+        },
+        {
+          "kind": "theorem",
+          "name": "supportsZip_mem_handles",
+          "qualified_name_hint": "Becoming.PulseSiteCapDiscovery.supportsZip_mem_handles",
+          "line": 315
+        },
+        {
+          "kind": "theorem",
+          "name": "assignValid_iff_scheduleExecutes",
+          "qualified_name_hint": "Becoming.PulseSiteCapDiscovery.assignValid_iff_scheduleExecutes",
+          "line": 328
+        },
+        {
+          "kind": "inductive",
+          "name": "Site3",
+          "qualified_name_hint": "Becoming.PulseSiteCapDiscovery.TwoPoolCoevolutionWitness.Site3",
+          "line": 350
+        },
+        {
+          "kind": "inductive",
+          "name": "Handle4",
+          "qualified_name_hint": "Becoming.PulseSiteCapDiscovery.TwoPoolCoevolutionWitness.Handle4",
+          "line": 351
+        },
+        {
+          "kind": "inductive",
+          "name": "Job3",
+          "qualified_name_hint": "Becoming.PulseSiteCapDiscovery.TwoPoolCoevolutionWitness.Job3",
+          "line": 352
+        },
+        {
+          "kind": "def",
+          "name": "eqSite3",
+          "qualified_name_hint": "Becoming.PulseSiteCapDiscovery.TwoPoolCoevolutionWitness.eqSite3",
+          "line": 354
+        },
+        {
+          "kind": "theorem",
+          "name": "eqSite3_iff",
+          "qualified_name_hint": "Becoming.PulseSiteCapDiscovery.TwoPoolCoevolutionWitness.eqSite3_iff",
+          "line": 365
+        },
+        {
+          "kind": "def",
+          "name": "eqHandle4",
+          "qualified_name_hint": "Becoming.PulseSiteCapDiscovery.TwoPoolCoevolutionWitness.eqHandle4",
+          "line": 376
+        },
+        {
+          "kind": "theorem",
+          "name": "eqHandle4_iff",
+          "qualified_name_hint": "Becoming.PulseSiteCapDiscovery.TwoPoolCoevolutionWitness.eqHandle4_iff",
+          "line": 394
+        },
+        {
+          "kind": "def",
+          "name": "route4",
+          "qualified_name_hint": "Becoming.PulseSiteCapDiscovery.TwoPoolCoevolutionWitness.route4",
+          "line": 413
+        },
+        {
+          "kind": "def",
+          "name": "preHandles",
+          "qualified_name_hint": "Becoming.PulseSiteCapDiscovery.TwoPoolCoevolutionWitness.preHandles",
+          "line": 419
+        },
+        {
+          "kind": "def",
+          "name": "postHandles",
+          "qualified_name_hint": "Becoming.PulseSiteCapDiscovery.TwoPoolCoevolutionWitness.postHandles",
+          "line": 420
+        },
+        {
+          "kind": "def",
+          "name": "preSupports",
+          "qualified_name_hint": "Becoming.PulseSiteCapDiscovery.TwoPoolCoevolutionWitness.preSupports",
+          "line": 422
+        },
+        {
+          "kind": "def",
+          "name": "postSupports",
+          "qualified_name_hint": "Becoming.PulseSiteCapDiscovery.TwoPoolCoevolutionWitness.postSupports",
+          "line": 436
+        },
+        {
+          "kind": "def",
+          "name": "unitAvail",
+          "qualified_name_hint": "Becoming.PulseSiteCapDiscovery.TwoPoolCoevolutionWitness.unitAvail",
+          "line": 450
+        },
+        {
+          "kind": "def",
+          "name": "baseQ3",
+          "qualified_name_hint": "Becoming.PulseSiteCapDiscovery.TwoPoolCoevolutionWitness.baseQ3",
+          "line": 451
+        },
+        {
+          "kind": "theorem",
+          "name": "coevolution_admits_new_joint_capability",
+          "qualified_name_hint": "Becoming.PulseSiteCapDiscovery.TwoPoolCoevolutionWitness.coevolution_admits_new_joint_capability",
+          "line": 459
+        },
+        {
+          "kind": "def",
+          "name": "pulsePreAt",
+          "qualified_name_hint": "Becoming.PulseSiteCapDiscovery.pulsePreAt",
+          "line": 506
+        },
+        {
+          "kind": "def",
+          "name": "pulseScopeAt",
+          "qualified_name_hint": "Becoming.PulseSiteCapDiscovery.pulseScopeAt",
+          "line": 514
+        },
+        {
+          "kind": "def",
+          "name": "pulseCritAt",
+          "qualified_name_hint": "Becoming.PulseSiteCapDiscovery.pulseCritAt",
+          "line": 522
+        },
+        {
+          "kind": "def",
+          "name": "pulseWarnAt",
+          "qualified_name_hint": "Becoming.PulseSiteCapDiscovery.pulseWarnAt",
+          "line": 530
+        },
+        {
+          "kind": "def",
+          "name": "pulseSensor",
+          "qualified_name_hint": "Becoming.PulseSiteCapDiscovery.pulseSensor",
+          "line": 538
+        },
+        {
+          "kind": "def",
+          "name": "pulseEpochFamily",
+          "qualified_name_hint": "Becoming.PulseSiteCapDiscovery.pulseEpochFamily",
+          "line": 543
+        },
+        {
+          "kind": "theorem",
+          "name": "pulseEpochFamily_cert",
+          "qualified_name_hint": "Becoming.PulseSiteCapDiscovery.pulseEpochFamily_cert",
+          "line": 569
+        },
+        {
+          "kind": "theorem",
+          "name": "pulseEpochFamily_total",
+          "qualified_name_hint": "Becoming.PulseSiteCapDiscovery.pulseEpochFamily_total",
+          "line": 595
+        },
+        {
+          "kind": "def",
+          "name": "pulseSwitchDraw",
+          "qualified_name_hint": "Becoming.PulseSiteCapDiscovery.pulseSwitchDraw",
+          "line": 598
+        },
+        {
+          "kind": "theorem",
+          "name": "pulse_schedule_discharges_switchover_gate_and_kernel",
+          "qualified_name_hint": "Becoming.PulseSiteCapDiscovery.pulse_schedule_discharges_switchover_gate_and_kernel",
+          "line": 604
+        },
+        {
+          "kind": "def",
+          "name": "rewiredRoute",
+          "qualified_name_hint": "Becoming.PulseSiteCapDiscovery.rewiredRoute",
+          "line": 651
+        },
+        {
+          "kind": "theorem",
+          "name": "post_probe_rewire_double_draws",
+          "qualified_name_hint": "Becoming.PulseSiteCapDiscovery.post_probe_rewire_double_draws",
+          "line": 657
+        },
+        {
+          "kind": "def",
+          "name": "swapSite2",
+          "qualified_name_hint": "Becoming.PulseSiteCapDiscovery.swapSite2",
+          "line": 669
+        },
+        {
+          "kind": "def",
+          "name": "eqSite2",
+          "qualified_name_hint": "Becoming.PulseSiteCapDiscovery.eqSite2",
+          "line": 673
+        },
+        {
+          "kind": "theorem",
+          "name": "eqSite2_iff",
+          "qualified_name_hint": "Becoming.PulseSiteCapDiscovery.eqSite2_iff",
+          "line": 679
+        },
+        {
+          "kind": "def",
+          "name": "floor2",
+          "qualified_name_hint": "Becoming.PulseSiteCapDiscovery.floor2",
+          "line": 685
+        },
+        {
+          "kind": "def",
+          "name": "idHandle",
+          "qualified_name_hint": "Becoming.PulseSiteCapDiscovery.idHandle",
+          "line": 689
+        },
+        {
+          "kind": "theorem",
+          "name": "dropped_old_rep_swaps_floored_sites",
+          "qualified_name_hint": "Becoming.PulseSiteCapDiscovery.dropped_old_rep_swaps_floored_sites",
+          "line": 691
+        },
+        {
+          "kind": "def",
+          "name": "threeHandles",
+          "qualified_name_hint": "Becoming.PulseSiteCapDiscovery.threeHandles",
+          "line": 703
+        },
+        {
+          "kind": "def",
+          "name": "allSupportsJobA",
+          "qualified_name_hint": "Becoming.PulseSiteCapDiscovery.allSupportsJobA",
+          "line": 705
+        },
+        {
+          "kind": "def",
+          "name": "totalSiteTickets",
+          "qualified_name_hint": "Becoming.PulseSiteCapDiscovery.totalSiteTickets",
+          "line": 719
+        },
+        {
+          "kind": "theorem",
+          "name": "hidden_shared_cap_beats_pairwise_checks",
+          "qualified_name_hint": "Becoming.PulseSiteCapDiscovery.hidden_shared_cap_beats_pairwise_checks",
+          "line": 721
+        },
+        {
+          "kind": "theorem",
+          "name": "same_service_receipts_different_renewal",
+          "qualified_name_hint": "Becoming.PulseSiteCapDiscovery.same_service_receipts_different_renewal",
+          "line": 738
+        }
+      ],
+      "declaration_counts": {
+        "abbrev": 1,
+        "def": 32,
+        "inductive": 3,
+        "theorem": 22
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "632396ce5f005f7624c8ab192806607f049b7f9d2a999ad3690a8d1f6e9eb6b2": {
       "byte_size": 2017,
       "line_count": 64,
@@ -321112,6 +322142,396 @@
       },
       "print_axioms_commands": 0
     },
+    "7e4e7f1516529242b277c17aeb583fbb8d9336d522343d041789cfe54cf0ace5": {
+      "byte_size": 27988,
+      "line_count": 589,
+      "imports": [
+        "Becoming.CoreHelpers",
+        "Becoming.EndogenousDetectionRace"
+      ],
+      "declarations": [
+        {
+          "kind": "inductive",
+          "name": "ExtNat",
+          "qualified_name_hint": "Becoming.EndogenousHeadroomDP.ExtNat",
+          "line": 38
+        },
+        {
+          "kind": "def",
+          "name": "extLe",
+          "qualified_name_hint": "Becoming.EndogenousHeadroomDP.extLe",
+          "line": 42
+        },
+        {
+          "kind": "abbrev",
+          "name": "ExtLe",
+          "qualified_name_hint": "Becoming.EndogenousHeadroomDP.ExtLe",
+          "line": 48
+        },
+        {
+          "kind": "def",
+          "name": "extAdd",
+          "qualified_name_hint": "Becoming.EndogenousHeadroomDP.extAdd",
+          "line": 50
+        },
+        {
+          "kind": "def",
+          "name": "extMax",
+          "qualified_name_hint": "Becoming.EndogenousHeadroomDP.extMax",
+          "line": 56
+        },
+        {
+          "kind": "def",
+          "name": "extMin",
+          "qualified_name_hint": "Becoming.EndogenousHeadroomDP.extMin",
+          "line": 59
+        },
+        {
+          "kind": "theorem",
+          "name": "extLe_refl",
+          "qualified_name_hint": "Becoming.EndogenousHeadroomDP.extLe_refl",
+          "line": 62
+        },
+        {
+          "kind": "theorem",
+          "name": "extLe_trans",
+          "qualified_name_hint": "Becoming.EndogenousHeadroomDP.extLe_trans",
+          "line": 66
+        },
+        {
+          "kind": "theorem",
+          "name": "extLe_total",
+          "qualified_name_hint": "Becoming.EndogenousHeadroomDP.extLe_total",
+          "line": 78
+        },
+        {
+          "kind": "theorem",
+          "name": "extLe_fin_iff",
+          "qualified_name_hint": "Becoming.EndogenousHeadroomDP.extLe_fin_iff",
+          "line": 87
+        },
+        {
+          "kind": "theorem",
+          "name": "le_extMax_left",
+          "qualified_name_hint": "Becoming.EndogenousHeadroomDP.le_extMax_left",
+          "line": 90
+        },
+        {
+          "kind": "theorem",
+          "name": "le_extMax_right",
+          "qualified_name_hint": "Becoming.EndogenousHeadroomDP.le_extMax_right",
+          "line": 96
+        },
+        {
+          "kind": "theorem",
+          "name": "extMax_le",
+          "qualified_name_hint": "Becoming.EndogenousHeadroomDP.extMax_le",
+          "line": 105
+        },
+        {
+          "kind": "theorem",
+          "name": "extMin_le_left",
+          "qualified_name_hint": "Becoming.EndogenousHeadroomDP.extMin_le_left",
+          "line": 111
+        },
+        {
+          "kind": "theorem",
+          "name": "extMin_le_right",
+          "qualified_name_hint": "Becoming.EndogenousHeadroomDP.extMin_le_right",
+          "line": 120
+        },
+        {
+          "kind": "theorem",
+          "name": "extMin_le_iff",
+          "qualified_name_hint": "Becoming.EndogenousHeadroomDP.extMin_le_iff",
+          "line": 126
+        },
+        {
+          "kind": "def",
+          "name": "foldExtMax",
+          "qualified_name_hint": "Becoming.EndogenousHeadroomDP.foldExtMax",
+          "line": 136
+        },
+        {
+          "kind": "def",
+          "name": "foldExtMin",
+          "qualified_name_hint": "Becoming.EndogenousHeadroomDP.foldExtMin",
+          "line": 140
+        },
+        {
+          "kind": "theorem",
+          "name": "foldExtMax_le_of_all",
+          "qualified_name_hint": "Becoming.EndogenousHeadroomDP.foldExtMax_le_of_all",
+          "line": 143
+        },
+        {
+          "kind": "theorem",
+          "name": "le_foldExtMax_of_mem",
+          "qualified_name_hint": "Becoming.EndogenousHeadroomDP.le_foldExtMax_of_mem",
+          "line": 149
+        },
+        {
+          "kind": "theorem",
+          "name": "fin_zero_le_foldExtMax",
+          "qualified_name_hint": "Becoming.EndogenousHeadroomDP.fin_zero_le_foldExtMax",
+          "line": 155
+        },
+        {
+          "kind": "theorem",
+          "name": "foldExtMin_le_of_mem",
+          "qualified_name_hint": "Becoming.EndogenousHeadroomDP.foldExtMin_le_of_mem",
+          "line": 164
+        },
+        {
+          "kind": "def",
+          "name": "pickMin",
+          "qualified_name_hint": "Becoming.EndogenousHeadroomDP.pickMin",
+          "line": 172
+        },
+        {
+          "kind": "theorem",
+          "name": "pickMin_mem",
+          "qualified_name_hint": "Becoming.EndogenousHeadroomDP.pickMin_mem",
+          "line": 177
+        },
+        {
+          "kind": "theorem",
+          "name": "pickMin_le",
+          "qualified_name_hint": "Becoming.EndogenousHeadroomDP.pickMin_le",
+          "line": 192
+        },
+        {
+          "kind": "def",
+          "name": "optNatMax",
+          "qualified_name_hint": "Becoming.EndogenousHeadroomDP.optNatMax",
+          "line": 217
+        },
+        {
+          "kind": "abbrev",
+          "name": "TransEntry",
+          "qualified_name_hint": "Becoming.EndogenousHeadroomDP.TransEntry",
+          "line": 224
+        },
+        {
+          "kind": "def",
+          "name": "stepBelief",
+          "qualified_name_hint": "Becoming.EndogenousHeadroomDP.stepBelief",
+          "line": 228
+        },
+        {
+          "kind": "def",
+          "name": "stateRemDraw",
+          "qualified_name_hint": "Becoming.EndogenousHeadroomDP.stateRemDraw",
+          "line": 240
+        },
+        {
+          "kind": "def",
+          "name": "remedyDraw",
+          "qualified_name_hint": "Becoming.EndogenousHeadroomDP.remedyDraw",
+          "line": 247
+        },
+        {
+          "kind": "def",
+          "name": "V0",
+          "qualified_name_hint": "Becoming.EndogenousHeadroomDP.V0",
+          "line": 252
+        },
+        {
+          "kind": "def",
+          "name": "V",
+          "qualified_name_hint": "Becoming.EndogenousHeadroomDP.V",
+          "line": 258
+        },
+        {
+          "kind": "def",
+          "name": "VStep",
+          "qualified_name_hint": "Becoming.EndogenousHeadroomDP.VStep",
+          "line": 270
+        },
+        {
+          "kind": "inductive",
+          "name": "Strategy",
+          "qualified_name_hint": "Becoming.EndogenousHeadroomDP.Strategy",
+          "line": 280
+        },
+        {
+          "kind": "def",
+          "name": "StrategyValid",
+          "qualified_name_hint": "Becoming.EndogenousHeadroomDP.StrategyValid",
+          "line": 286
+        },
+        {
+          "kind": "def",
+          "name": "stratDraw",
+          "qualified_name_hint": "Becoming.EndogenousHeadroomDP.stratDraw",
+          "line": 292
+        },
+        {
+          "kind": "theorem",
+          "name": "V_le_V0",
+          "qualified_name_hint": "Becoming.EndogenousHeadroomDP.V_le_V0",
+          "line": 302
+        },
+        {
+          "kind": "theorem",
+          "name": "V_le_stratDraw",
+          "qualified_name_hint": "Becoming.EndogenousHeadroomDP.V_le_stratDraw",
+          "line": 313
+        },
+        {
+          "kind": "def",
+          "name": "synthStrategy",
+          "qualified_name_hint": "Becoming.EndogenousHeadroomDP.synthStrategy",
+          "line": 340
+        },
+        {
+          "kind": "theorem",
+          "name": "synthStrategy_valid",
+          "qualified_name_hint": "Becoming.EndogenousHeadroomDP.synthStrategy_valid",
+          "line": 360
+        },
+        {
+          "kind": "theorem",
+          "name": "synthStrategy_draw_le",
+          "qualified_name_hint": "Becoming.EndogenousHeadroomDP.synthStrategy_draw_le",
+          "line": 380
+        },
+        {
+          "kind": "theorem",
+          "name": "minHeadroom_le_iff_exists_strategy",
+          "qualified_name_hint": "Becoming.EndogenousHeadroomDP.minHeadroom_le_iff_exists_strategy",
+          "line": 447
+        },
+        {
+          "kind": "inductive",
+          "name": "W2",
+          "qualified_name_hint": "Becoming.EndogenousHeadroomDP.CorrelatedTwoWorldWitness.W2",
+          "line": 470
+        },
+        {
+          "kind": "inductive",
+          "name": "Act2",
+          "qualified_name_hint": "Becoming.EndogenousHeadroomDP.CorrelatedTwoWorldWitness.Act2",
+          "line": 471
+        },
+        {
+          "kind": "inductive",
+          "name": "Obs2",
+          "qualified_name_hint": "Becoming.EndogenousHeadroomDP.CorrelatedTwoWorldWitness.Obs2",
+          "line": 472
+        },
+        {
+          "kind": "inductive",
+          "name": "Rem2",
+          "qualified_name_hint": "Becoming.EndogenousHeadroomDP.CorrelatedTwoWorldWitness.Rem2",
+          "line": 473
+        },
+        {
+          "kind": "def",
+          "name": "eqW2",
+          "qualified_name_hint": "Becoming.EndogenousHeadroomDP.CorrelatedTwoWorldWitness.eqW2",
+          "line": 475
+        },
+        {
+          "kind": "def",
+          "name": "eqAct2",
+          "qualified_name_hint": "Becoming.EndogenousHeadroomDP.CorrelatedTwoWorldWitness.eqAct2",
+          "line": 481
+        },
+        {
+          "kind": "def",
+          "name": "eqObs2",
+          "qualified_name_hint": "Becoming.EndogenousHeadroomDP.CorrelatedTwoWorldWitness.eqObs2",
+          "line": 484
+        },
+        {
+          "kind": "def",
+          "name": "qList2",
+          "qualified_name_hint": "Becoming.EndogenousHeadroomDP.CorrelatedTwoWorldWitness.qList2",
+          "line": 490
+        },
+        {
+          "kind": "def",
+          "name": "actList2",
+          "qualified_name_hint": "Becoming.EndogenousHeadroomDP.CorrelatedTwoWorldWitness.actList2",
+          "line": 491
+        },
+        {
+          "kind": "def",
+          "name": "obsList2",
+          "qualified_name_hint": "Becoming.EndogenousHeadroomDP.CorrelatedTwoWorldWitness.obsList2",
+          "line": 492
+        },
+        {
+          "kind": "def",
+          "name": "remList2",
+          "qualified_name_hint": "Becoming.EndogenousHeadroomDP.CorrelatedTwoWorldWitness.remList2",
+          "line": 493
+        },
+        {
+          "kind": "def",
+          "name": "dInit2",
+          "qualified_name_hint": "Becoming.EndogenousHeadroomDP.CorrelatedTwoWorldWitness.dInit2",
+          "line": 496
+        },
+        {
+          "kind": "def",
+          "name": "trans2",
+          "qualified_name_hint": "Becoming.EndogenousHeadroomDP.CorrelatedTwoWorldWitness.trans2",
+          "line": 501
+        },
+        {
+          "kind": "def",
+          "name": "bRem2",
+          "qualified_name_hint": "Becoming.EndogenousHeadroomDP.CorrelatedTwoWorldWitness.bRem2",
+          "line": 506
+        },
+        {
+          "kind": "theorem",
+          "name": "correlated_headroom_2_vs_naive_sum_4",
+          "qualified_name_hint": "Becoming.EndogenousHeadroomDP.CorrelatedTwoWorldWitness.correlated_headroom_2_vs_naive_sum_4",
+          "line": 518
+        },
+        {
+          "kind": "def",
+          "name": "quietLoopDebit",
+          "qualified_name_hint": "Becoming.EndogenousHeadroomDP.quietLoopDebit",
+          "line": 554
+        },
+        {
+          "kind": "theorem",
+          "name": "silent_positive_debit_cycle_no_finite_headroom",
+          "qualified_name_hint": "Becoming.EndogenousHeadroomDP.silent_positive_debit_cycle_no_finite_headroom",
+          "line": 556
+        },
+        {
+          "kind": "def",
+          "name": "bRemCaptured",
+          "qualified_name_hint": "Becoming.EndogenousHeadroomDP.bRemCaptured",
+          "line": 568
+        },
+        {
+          "kind": "theorem",
+          "name": "captured_action_breaks_winning_strategy",
+          "qualified_name_hint": "Becoming.EndogenousHeadroomDP.captured_action_breaks_winning_strategy",
+          "line": 574
+        }
+      ],
+      "declaration_counts": {
+        "abbrev": 2,
+        "def": 29,
+        "inductive": 6,
+        "theorem": 24
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "7ee5f60b362c85a1e92a6508ce948277b1ca48803f1e53db4166aabbb6a093e9": {
       "byte_size": 6129,
       "line_count": 180,
@@ -357371,6 +358791,361 @@
         "def": 7,
         "structure": 1,
         "theorem": 21
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "8d51cdb247bfbdd0f340cabca5190f0724ef8d84a0a7ddf3c73f708f8c71b74d": {
+      "byte_size": 42728,
+      "line_count": 840,
+      "imports": [
+        "Becoming.OpenEndedComposition",
+        "Becoming.CoreHelpers"
+      ],
+      "declarations": [
+        {
+          "kind": "abbrev",
+          "name": "RouteAt",
+          "qualified_name_hint": "Becoming.DynamicSiteCapDiscovery.RouteAt",
+          "line": 40
+        },
+        {
+          "kind": "def",
+          "name": "unitStepCount",
+          "qualified_name_hint": "Becoming.DynamicSiteCapDiscovery.unitStepCount",
+          "line": 43
+        },
+        {
+          "kind": "def",
+          "name": "probeSameSite",
+          "qualified_name_hint": "Becoming.DynamicSiteCapDiscovery.probeSameSite",
+          "line": 48
+        },
+        {
+          "kind": "theorem",
+          "name": "probeSameSite_true_iff",
+          "qualified_name_hint": "Becoming.DynamicSiteCapDiscovery.probeSameSite_true_iff",
+          "line": 53
+        },
+        {
+          "kind": "def",
+          "name": "LeaseWindow",
+          "qualified_name_hint": "Becoming.DynamicSiteCapDiscovery.LeaseWindow",
+          "line": 76
+        },
+        {
+          "kind": "def",
+          "name": "confirmLeaseReprobe",
+          "qualified_name_hint": "Becoming.DynamicSiteCapDiscovery.confirmLeaseReprobe",
+          "line": 82
+        },
+        {
+          "kind": "def",
+          "name": "handleLoadAt",
+          "qualified_name_hint": "Becoming.DynamicSiteCapDiscovery.handleLoadAt",
+          "line": 96
+        },
+        {
+          "kind": "def",
+          "name": "BatchFitsSites",
+          "qualified_name_hint": "Becoming.DynamicSiteCapDiscovery.BatchFitsSites",
+          "line": 101
+        },
+        {
+          "kind": "theorem",
+          "name": "handleLoadAt_congr_on_assign",
+          "qualified_name_hint": "Becoming.DynamicSiteCapDiscovery.handleLoadAt_congr_on_assign",
+          "line": 106
+        },
+        {
+          "kind": "theorem",
+          "name": "batchFitsSites_congr_on_assign",
+          "qualified_name_hint": "Becoming.DynamicSiteCapDiscovery.batchFitsSites_congr_on_assign",
+          "line": 120
+        },
+        {
+          "kind": "theorem",
+          "name": "leaseWindow_preserves_commit_load",
+          "qualified_name_hint": "Becoming.DynamicSiteCapDiscovery.leaseWindow_preserves_commit_load",
+          "line": 136
+        },
+        {
+          "kind": "theorem",
+          "name": "confirmLeaseReprobe_catches_alias_drift",
+          "qualified_name_hint": "Becoming.DynamicSiteCapDiscovery.confirmLeaseReprobe_catches_alias_drift",
+          "line": 151
+        },
+        {
+          "kind": "inductive",
+          "name": "DynSite",
+          "qualified_name_hint": "Becoming.DynamicSiteCapDiscovery.DynSite",
+          "line": 188
+        },
+        {
+          "kind": "inductive",
+          "name": "DynHandle",
+          "qualified_name_hint": "Becoming.DynamicSiteCapDiscovery.DynHandle",
+          "line": 191
+        },
+        {
+          "kind": "def",
+          "name": "eqDynSite",
+          "qualified_name_hint": "Becoming.DynamicSiteCapDiscovery.eqDynSite",
+          "line": 194
+        },
+        {
+          "kind": "theorem",
+          "name": "eqDynSite_iff",
+          "qualified_name_hint": "Becoming.DynamicSiteCapDiscovery.eqDynSite_iff",
+          "line": 205
+        },
+        {
+          "kind": "def",
+          "name": "driftThenLeaseRoute",
+          "qualified_name_hint": "Becoming.DynamicSiteCapDiscovery.driftThenLeaseRoute",
+          "line": 218
+        },
+        {
+          "kind": "theorem",
+          "name": "reprobe_refresh_recovers_after_precommit_rewire",
+          "qualified_name_hint": "Becoming.DynamicSiteCapDiscovery.reprobe_refresh_recovers_after_precommit_rewire",
+          "line": 231
+        },
+        {
+          "kind": "def",
+          "name": "stableRouteSeq",
+          "qualified_name_hint": "Becoming.DynamicSiteCapDiscovery.stableRouteSeq",
+          "line": 260
+        },
+        {
+          "kind": "def",
+          "name": "escapedRewireSeq",
+          "qualified_name_hint": "Becoming.DynamicSiteCapDiscovery.escapedRewireSeq",
+          "line": 268
+        },
+        {
+          "kind": "theorem",
+          "name": "rewire_outside_lease_defeats_any_precommit_verifier",
+          "qualified_name_hint": "Becoming.DynamicSiteCapDiscovery.rewire_outside_lease_defeats_any_precommit_verifier",
+          "line": 280
+        },
+        {
+          "kind": "structure",
+          "name": "MultiResourceBank",
+          "qualified_name_hint": "Becoming.DynamicSiteCapDiscovery.MultiResourceBank",
+          "line": 311
+        },
+        {
+          "kind": "def",
+          "name": "sumSitesLoad",
+          "qualified_name_hint": "Becoming.DynamicSiteCapDiscovery.sumSitesLoad",
+          "line": 318
+        },
+        {
+          "kind": "def",
+          "name": "MultiResourceAdmits",
+          "qualified_name_hint": "Becoming.DynamicSiteCapDiscovery.MultiResourceAdmits",
+          "line": 322
+        },
+        {
+          "kind": "def",
+          "name": "jointLoadProbe",
+          "qualified_name_hint": "Becoming.DynamicSiteCapDiscovery.jointLoadProbe",
+          "line": 328
+        },
+        {
+          "kind": "structure",
+          "name": "DiscoveredCapSpec",
+          "qualified_name_hint": "Becoming.DynamicSiteCapDiscovery.DiscoveredCapSpec",
+          "line": 337
+        },
+        {
+          "kind": "def",
+          "name": "DiscoveredCapSafe",
+          "qualified_name_hint": "Becoming.DynamicSiteCapDiscovery.DiscoveredCapSafe",
+          "line": 342
+        },
+        {
+          "kind": "theorem",
+          "name": "handleLoadAt_eq_zero_of_all_false",
+          "qualified_name_hint": "Becoming.DynamicSiteCapDiscovery.handleLoadAt_eq_zero_of_all_false",
+          "line": 346
+        },
+        {
+          "kind": "theorem",
+          "name": "jointLoadProbe_true_iff_multiResourceAdmits",
+          "qualified_name_hint": "Becoming.DynamicSiteCapDiscovery.jointLoadProbe_true_iff_multiResourceAdmits",
+          "line": 361
+        },
+        {
+          "kind": "theorem",
+          "name": "jointCapSpec_sound_and_complete",
+          "qualified_name_hint": "Becoming.DynamicSiteCapDiscovery.jointCapSpec_sound_and_complete",
+          "line": 398
+        },
+        {
+          "kind": "def",
+          "name": "routeStatic3",
+          "qualified_name_hint": "Becoming.DynamicSiteCapDiscovery.routeStatic3",
+          "line": 415
+        },
+        {
+          "kind": "def",
+          "name": "bankIndep",
+          "qualified_name_hint": "Becoming.DynamicSiteCapDiscovery.bankIndep",
+          "line": 421
+        },
+        {
+          "kind": "def",
+          "name": "bankShared",
+          "qualified_name_hint": "Becoming.DynamicSiteCapDiscovery.bankShared",
+          "line": 427
+        },
+        {
+          "kind": "def",
+          "name": "specShared",
+          "qualified_name_hint": "Becoming.DynamicSiteCapDiscovery.specShared",
+          "line": 433
+        },
+        {
+          "kind": "theorem",
+          "name": "jointProbing_discovers_hidden_shared_cap",
+          "qualified_name_hint": "Becoming.DynamicSiteCapDiscovery.jointProbing_discovers_hidden_shared_cap",
+          "line": 440
+        },
+        {
+          "kind": "theorem",
+          "name": "sumSitesLoad_abc_eq_length",
+          "qualified_name_hint": "Becoming.DynamicSiteCapDiscovery.sumSitesLoad_abc_eq_length",
+          "line": 463
+        },
+        {
+          "kind": "theorem",
+          "name": "pairwise_only_probing_blind_to_shared_cap",
+          "qualified_name_hint": "Becoming.DynamicSiteCapDiscovery.pairwise_only_probing_blind_to_shared_cap",
+          "line": 493
+        },
+        {
+          "kind": "def",
+          "name": "DrawInInterval",
+          "qualified_name_hint": "Becoming.DynamicSiteCapDiscovery.DrawInInterval",
+          "line": 537
+        },
+        {
+          "kind": "structure",
+          "name": "MinimaxSwitchoverCert",
+          "qualified_name_hint": "Becoming.DynamicSiteCapDiscovery.MinimaxSwitchoverCert",
+          "line": 542
+        },
+        {
+          "kind": "theorem",
+          "name": "minimax_discharges_switchover_gate",
+          "qualified_name_hint": "Becoming.DynamicSiteCapDiscovery.minimax_discharges_switchover_gate",
+          "line": 556
+        },
+        {
+          "kind": "theorem",
+          "name": "minimax_discharges_switchover_gate_uniform",
+          "qualified_name_hint": "Becoming.DynamicSiteCapDiscovery.minimax_discharges_switchover_gate_uniform",
+          "line": 581
+        },
+        {
+          "kind": "theorem",
+          "name": "minimax_iff_uniform_switchover_gate",
+          "qualified_name_hint": "Becoming.DynamicSiteCapDiscovery.minimax_iff_uniform_switchover_gate",
+          "line": 607
+        },
+        {
+          "kind": "def",
+          "name": "dynPre",
+          "qualified_name_hint": "Becoming.DynamicSiteCapDiscovery.dynPre",
+          "line": 647
+        },
+        {
+          "kind": "def",
+          "name": "dynSensor",
+          "qualified_name_hint": "Becoming.DynamicSiteCapDiscovery.dynSensor",
+          "line": 651
+        },
+        {
+          "kind": "def",
+          "name": "dynFamily",
+          "qualified_name_hint": "Becoming.DynamicSiteCapDiscovery.dynFamily",
+          "line": 653
+        },
+        {
+          "kind": "theorem",
+          "name": "dynCert",
+          "qualified_name_hint": "Becoming.DynamicSiteCapDiscovery.dynCert",
+          "line": 679
+        },
+        {
+          "kind": "theorem",
+          "name": "dynTotal",
+          "qualified_name_hint": "Becoming.DynamicSiteCapDiscovery.dynTotal",
+          "line": 691
+        },
+        {
+          "kind": "abbrev",
+          "name": "dynAllow",
+          "qualified_name_hint": "Becoming.DynamicSiteCapDiscovery.dynAllow",
+          "line": 694
+        },
+        {
+          "kind": "def",
+          "name": "dynDrawLo",
+          "qualified_name_hint": "Becoming.DynamicSiteCapDiscovery.dynDrawLo",
+          "line": 696
+        },
+        {
+          "kind": "def",
+          "name": "dynDrawHi",
+          "qualified_name_hint": "Becoming.DynamicSiteCapDiscovery.dynDrawHi",
+          "line": 697
+        },
+        {
+          "kind": "theorem",
+          "name": "dynamicDiscovery_discharges_minimax_switchover_kernel",
+          "qualified_name_hint": "Becoming.DynamicSiteCapDiscovery.dynamicDiscovery_discharges_minimax_switchover_kernel",
+          "line": 707
+        },
+        {
+          "kind": "theorem",
+          "name": "underestimated_d_hi_breaks_switchover_gate",
+          "qualified_name_hint": "Becoming.DynamicSiteCapDiscovery.underestimated_d_hi_breaks_switchover_gate",
+          "line": 748
+        },
+        {
+          "kind": "def",
+          "name": "omittedCapPre",
+          "qualified_name_hint": "Becoming.DynamicSiteCapDiscovery.omittedCapPre",
+          "line": 787
+        },
+        {
+          "kind": "def",
+          "name": "omittedCapFamily",
+          "qualified_name_hint": "Becoming.DynamicSiteCapDiscovery.omittedCapFamily",
+          "line": 791
+        },
+        {
+          "kind": "theorem",
+          "name": "omitted_shared_cap_breaks_switchover_reserve",
+          "qualified_name_hint": "Becoming.DynamicSiteCapDiscovery.omitted_shared_cap_breaks_switchover_reserve",
+          "line": 823
+        }
+      ],
+      "declaration_counts": {
+        "abbrev": 2,
+        "def": 26,
+        "inductive": 2,
+        "structure": 3,
+        "theorem": 22
       },
       "textual_markers": {
         "sorry": [],
@@ -416690,6 +418465,537 @@
       },
       "print_axioms_commands": 0
     },
+    "a811a29605e5a5541bb76e23b95220c0f739b476b5ed8d193d91516485a8931f": {
+      "byte_size": 63825,
+      "line_count": 1209,
+      "imports": [
+        "Becoming.EndogenousEmergence",
+        "Becoming.CausalConeDownstream",
+        "Becoming.Boundaries",
+        "Becoming.PremiseWitnesses",
+        "Becoming.CoreHelpers"
+      ],
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "add_lt_add_of_le_of_lt",
+          "qualified_name_hint": "Becoming.DownstreamConcernAndMediatedReturn.add_lt_add_of_le_of_lt",
+          "line": 44
+        },
+        {
+          "kind": "theorem",
+          "name": "add_lt_add_of_lt_of_le",
+          "qualified_name_hint": "Becoming.DownstreamConcernAndMediatedReturn.add_lt_add_of_lt_of_le",
+          "line": 48
+        },
+        {
+          "kind": "def",
+          "name": "mem_append_elim",
+          "qualified_name_hint": "Becoming.DownstreamConcernAndMediatedReturn.mem_append_elim",
+          "line": 52
+        },
+        {
+          "kind": "def",
+          "name": "mem_append_left",
+          "qualified_name_hint": "Becoming.DownstreamConcernAndMediatedReturn.mem_append_left",
+          "line": 60
+        },
+        {
+          "kind": "def",
+          "name": "mem_append_right",
+          "qualified_name_hint": "Becoming.DownstreamConcernAndMediatedReturn.mem_append_right",
+          "line": 65
+        },
+        {
+          "kind": "def",
+          "name": "natRange",
+          "qualified_name_hint": "Becoming.DownstreamConcernAndMediatedReturn.natRange",
+          "line": 69
+        },
+        {
+          "kind": "theorem",
+          "name": "mem_natRange_iff",
+          "qualified_name_hint": "Becoming.DownstreamConcernAndMediatedReturn.mem_natRange_iff",
+          "line": 73
+        },
+        {
+          "kind": "structure",
+          "name": "ChainTemplateSpec",
+          "qualified_name_hint": "Becoming.DownstreamConcernAndMediatedReturn.ChainTemplateSpec",
+          "line": 95
+        },
+        {
+          "kind": "def",
+          "name": "prefixSum",
+          "qualified_name_hint": "Becoming.DownstreamConcernAndMediatedReturn.prefixSum",
+          "line": 104
+        },
+        {
+          "kind": "def",
+          "name": "upkeepSum",
+          "qualified_name_hint": "Becoming.DownstreamConcernAndMediatedReturn.upkeepSum",
+          "line": 109
+        },
+        {
+          "kind": "def",
+          "name": "disagreeSum",
+          "qualified_name_hint": "Becoming.DownstreamConcernAndMediatedReturn.disagreeSum",
+          "line": 114
+        },
+        {
+          "kind": "def",
+          "name": "energy",
+          "qualified_name_hint": "Becoming.DownstreamConcernAndMediatedReturn.energy",
+          "line": 119
+        },
+        {
+          "kind": "def",
+          "name": "activeCountUpTo",
+          "qualified_name_hint": "Becoming.DownstreamConcernAndMediatedReturn.activeCountUpTo",
+          "line": 123
+        },
+        {
+          "kind": "def",
+          "name": "activeCount",
+          "qualified_name_hint": "Becoming.DownstreamConcernAndMediatedReturn.activeCount",
+          "line": 128
+        },
+        {
+          "kind": "def",
+          "name": "tieLt",
+          "qualified_name_hint": "Becoming.DownstreamConcernAndMediatedReturn.tieLt",
+          "line": 133
+        },
+        {
+          "kind": "def",
+          "name": "prefixMask",
+          "qualified_name_hint": "Becoming.DownstreamConcernAndMediatedReturn.prefixMask",
+          "line": 138
+        },
+        {
+          "kind": "def",
+          "name": "firstFalseFrom",
+          "qualified_name_hint": "Becoming.DownstreamConcernAndMediatedReturn.firstFalseFrom",
+          "line": 141
+        },
+        {
+          "kind": "def",
+          "name": "leadLen",
+          "qualified_name_hint": "Becoming.DownstreamConcernAndMediatedReturn.leadLen",
+          "line": 146
+        },
+        {
+          "kind": "theorem",
+          "name": "firstFalseFrom_le",
+          "qualified_name_hint": "Becoming.DownstreamConcernAndMediatedReturn.firstFalseFrom_le",
+          "line": 149
+        },
+        {
+          "kind": "theorem",
+          "name": "firstFalseFrom_true_before",
+          "qualified_name_hint": "Becoming.DownstreamConcernAndMediatedReturn.firstFalseFrom_true_before",
+          "line": 162
+        },
+        {
+          "kind": "theorem",
+          "name": "firstFalseFrom_false_at",
+          "qualified_name_hint": "Becoming.DownstreamConcernAndMediatedReturn.firstFalseFrom_false_at",
+          "line": 180
+        },
+        {
+          "kind": "theorem",
+          "name": "leadLen_le",
+          "qualified_name_hint": "Becoming.DownstreamConcernAndMediatedReturn.leadLen_le",
+          "line": 196
+        },
+        {
+          "kind": "theorem",
+          "name": "leadLen_true_before",
+          "qualified_name_hint": "Becoming.DownstreamConcernAndMediatedReturn.leadLen_true_before",
+          "line": 201
+        },
+        {
+          "kind": "theorem",
+          "name": "leadLen_false_at",
+          "qualified_name_hint": "Becoming.DownstreamConcernAndMediatedReturn.leadLen_false_at",
+          "line": 205
+        },
+        {
+          "kind": "theorem",
+          "name": "prefixMask_true_iff",
+          "qualified_name_hint": "Becoming.DownstreamConcernAndMediatedReturn.prefixMask_true_iff",
+          "line": 211
+        },
+        {
+          "kind": "theorem",
+          "name": "prefixMask_false_iff",
+          "qualified_name_hint": "Becoming.DownstreamConcernAndMediatedReturn.prefixMask_false_iff",
+          "line": 214
+        },
+        {
+          "kind": "theorem",
+          "name": "prefixMask_le_b_of_lead",
+          "qualified_name_hint": "Becoming.DownstreamConcernAndMediatedReturn.prefixMask_le_b_of_lead",
+          "line": 217
+        },
+        {
+          "kind": "theorem",
+          "name": "upkeepSum_le_of_impl",
+          "qualified_name_hint": "Becoming.DownstreamConcernAndMediatedReturn.upkeepSum_le_of_impl",
+          "line": 221
+        },
+        {
+          "kind": "theorem",
+          "name": "upkeepSum_lt_of_impl_and_witness",
+          "qualified_name_hint": "Becoming.DownstreamConcernAndMediatedReturn.upkeepSum_lt_of_impl_and_witness",
+          "line": 236
+        },
+        {
+          "kind": "theorem",
+          "name": "activeCountUpTo_le_of_impl",
+          "qualified_name_hint": "Becoming.DownstreamConcernAndMediatedReturn.activeCountUpTo_le_of_impl",
+          "line": 259
+        },
+        {
+          "kind": "theorem",
+          "name": "disagreeSum_prefix_le",
+          "qualified_name_hint": "Becoming.DownstreamConcernAndMediatedReturn.disagreeSum_prefix_le",
+          "line": 273
+        },
+        {
+          "kind": "theorem",
+          "name": "leadPrefix_dominates_mask",
+          "qualified_name_hint": "Becoming.DownstreamConcernAndMediatedReturn.leadPrefix_dominates_mask",
+          "line": 316
+        },
+        {
+          "kind": "theorem",
+          "name": "upkeepSum_prefix_eq",
+          "qualified_name_hint": "Becoming.DownstreamConcernAndMediatedReturn.upkeepSum_prefix_eq",
+          "line": 366
+        },
+        {
+          "kind": "theorem",
+          "name": "activeCountUpTo_prefix_eq",
+          "qualified_name_hint": "Becoming.DownstreamConcernAndMediatedReturn.activeCountUpTo_prefix_eq",
+          "line": 423
+        },
+        {
+          "kind": "theorem",
+          "name": "activeCount_prefix_eq",
+          "qualified_name_hint": "Becoming.DownstreamConcernAndMediatedReturn.activeCount_prefix_eq",
+          "line": 467
+        },
+        {
+          "kind": "theorem",
+          "name": "disagreeSum_prefix_zero",
+          "qualified_name_hint": "Becoming.DownstreamConcernAndMediatedReturn.disagreeSum_prefix_zero",
+          "line": 471
+        },
+        {
+          "kind": "theorem",
+          "name": "disagreeSum_prefix_full",
+          "qualified_name_hint": "Becoming.DownstreamConcernAndMediatedReturn.disagreeSum_prefix_full",
+          "line": 481
+        },
+        {
+          "kind": "theorem",
+          "name": "disagreeSum_prefix_mid",
+          "qualified_name_hint": "Becoming.DownstreamConcernAndMediatedReturn.disagreeSum_prefix_mid",
+          "line": 494
+        },
+        {
+          "kind": "theorem",
+          "name": "energy_prefix_zero",
+          "qualified_name_hint": "Becoming.DownstreamConcernAndMediatedReturn.energy_prefix_zero",
+          "line": 529
+        },
+        {
+          "kind": "theorem",
+          "name": "energy_prefix_mid",
+          "qualified_name_hint": "Becoming.DownstreamConcernAndMediatedReturn.energy_prefix_mid",
+          "line": 537
+        },
+        {
+          "kind": "theorem",
+          "name": "energy_prefix_full",
+          "qualified_name_hint": "Becoming.DownstreamConcernAndMediatedReturn.energy_prefix_full",
+          "line": 546
+        },
+        {
+          "kind": "theorem",
+          "name": "full_chain_strictly_best_iff",
+          "qualified_name_hint": "Becoming.DownstreamConcernAndMediatedReturn.full_chain_strictly_best_iff",
+          "line": 560
+        },
+        {
+          "kind": "theorem",
+          "name": "tie_at_threshold_prefers_shorter",
+          "qualified_name_hint": "Becoming.DownstreamConcernAndMediatedReturn.tie_at_threshold_prefers_shorter",
+          "line": 623
+        },
+        {
+          "kind": "theorem",
+          "name": "weak_link_truncates_before_terminal",
+          "qualified_name_hint": "Becoming.DownstreamConcernAndMediatedReturn.weak_link_truncates_before_terminal",
+          "line": 635
+        },
+        {
+          "kind": "def",
+          "name": "greedyTrapSpec",
+          "qualified_name_hint": "Becoming.DownstreamConcernAndMediatedReturn.greedyTrapSpec",
+          "line": 654
+        },
+        {
+          "kind": "def",
+          "name": "mask00",
+          "qualified_name_hint": "Becoming.DownstreamConcernAndMediatedReturn.mask00",
+          "line": 662
+        },
+        {
+          "kind": "def",
+          "name": "mask10",
+          "qualified_name_hint": "Becoming.DownstreamConcernAndMediatedReturn.mask10",
+          "line": 663
+        },
+        {
+          "kind": "def",
+          "name": "mask01",
+          "qualified_name_hint": "Becoming.DownstreamConcernAndMediatedReturn.mask01",
+          "line": 664
+        },
+        {
+          "kind": "def",
+          "name": "mask11",
+          "qualified_name_hint": "Becoming.DownstreamConcernAndMediatedReturn.mask11",
+          "line": 665
+        },
+        {
+          "kind": "theorem",
+          "name": "single_site_greedy_trap_witness",
+          "qualified_name_hint": "Becoming.DownstreamConcernAndMediatedReturn.single_site_greedy_trap_witness",
+          "line": 667
+        },
+        {
+          "kind": "inductive",
+          "name": "TransferAct",
+          "qualified_name_hint": "Becoming.DownstreamConcernAndMediatedReturn.TransferAct",
+          "line": 678
+        },
+        {
+          "kind": "def",
+          "name": "actionScore",
+          "qualified_name_hint": "Becoming.DownstreamConcernAndMediatedReturn.actionScore",
+          "line": 683
+        },
+        {
+          "kind": "theorem",
+          "name": "actionCrossover_iff",
+          "qualified_name_hint": "Becoming.DownstreamConcernAndMediatedReturn.actionCrossover_iff",
+          "line": 692
+        },
+        {
+          "kind": "structure",
+          "name": "ChainAcquiredSystem",
+          "qualified_name_hint": "Becoming.DownstreamConcernAndMediatedReturn.ChainAcquiredSystem",
+          "line": 718
+        },
+        {
+          "kind": "def",
+          "name": "chainUpstreamLaw",
+          "qualified_name_hint": "Becoming.DownstreamConcernAndMediatedReturn.chainUpstreamLaw",
+          "line": 733
+        },
+        {
+          "kind": "def",
+          "name": "chainDownstreamExt",
+          "qualified_name_hint": "Becoming.DownstreamConcernAndMediatedReturn.chainDownstreamExt",
+          "line": 740
+        },
+        {
+          "kind": "def",
+          "name": "chainAcquiredMech",
+          "qualified_name_hint": "Becoming.DownstreamConcernAndMediatedReturn.chainAcquiredMech",
+          "line": 748
+        },
+        {
+          "kind": "def",
+          "name": "witnessChainGood",
+          "qualified_name_hint": "Becoming.DownstreamConcernAndMediatedReturn.witnessChainGood",
+          "line": 753
+        },
+        {
+          "kind": "def",
+          "name": "witnessChainBad",
+          "qualified_name_hint": "Becoming.DownstreamConcernAndMediatedReturn.witnessChainBad",
+          "line": 767
+        },
+        {
+          "kind": "def",
+          "name": "ChainAcquiredLaw",
+          "qualified_name_hint": "Becoming.DownstreamConcernAndMediatedReturn.ChainAcquiredLaw",
+          "line": 783
+        },
+        {
+          "kind": "inductive",
+          "name": "ChainSite",
+          "qualified_name_hint": "Becoming.DownstreamConcernAndMediatedReturn.ChainSite",
+          "line": 788
+        },
+        {
+          "kind": "def",
+          "name": "chainExcludedRegion",
+          "qualified_name_hint": "Becoming.DownstreamConcernAndMediatedReturn.chainExcludedRegion",
+          "line": 792
+        },
+        {
+          "kind": "theorem",
+          "name": "reversed_efficacy_twin_not_entails",
+          "qualified_name_hint": "Becoming.DownstreamConcernAndMediatedReturn.reversed_efficacy_twin_not_entails",
+          "line": 804
+        },
+        {
+          "kind": "structure",
+          "name": "DownstreamTripartiteSystem",
+          "qualified_name_hint": "Becoming.DownstreamConcernAndMediatedReturn.DownstreamTripartiteSystem",
+          "line": 867
+        },
+        {
+          "kind": "def",
+          "name": "witnessTripartiteSystem",
+          "qualified_name_hint": "Becoming.DownstreamConcernAndMediatedReturn.witnessTripartiteSystem",
+          "line": 889
+        },
+        {
+          "kind": "def",
+          "name": "TripartiteEpistemicAndSelfConcern",
+          "qualified_name_hint": "Becoming.DownstreamConcernAndMediatedReturn.TripartiteEpistemicAndSelfConcern",
+          "line": 908
+        },
+        {
+          "kind": "theorem",
+          "name": "tripartite_epistemic_plus_selfConcern_not_entails_unrestricted",
+          "qualified_name_hint": "Becoming.DownstreamConcernAndMediatedReturn.tripartite_epistemic_plus_selfConcern_not_entails_unrestricted",
+          "line": 919
+        },
+        {
+          "kind": "theorem",
+          "name": "conditional_bridge_standpointInvariant_gives_unrestricted",
+          "qualified_name_hint": "Becoming.DownstreamConcernAndMediatedReturn.conditional_bridge_standpointInvariant_gives_unrestricted",
+          "line": 952
+        },
+        {
+          "kind": "theorem",
+          "name": "conditional_bridge_boundaryInvariant_gives_unrestricted",
+          "qualified_name_hint": "Becoming.DownstreamConcernAndMediatedReturn.conditional_bridge_boundaryInvariant_gives_unrestricted",
+          "line": 964
+        },
+        {
+          "kind": "theorem",
+          "name": "conditional_bridge_unrestricted_lifts_cFull_above_cSafe",
+          "qualified_name_hint": "Becoming.DownstreamConcernAndMediatedReturn.conditional_bridge_unrestricted_lifts_cFull_above_cSafe",
+          "line": 977
+        },
+        {
+          "kind": "theorem",
+          "name": "conditional_bridge_coupled_feedback_lifts_cFull_above_cSafe",
+          "qualified_name_hint": "Becoming.DownstreamConcernAndMediatedReturn.conditional_bridge_coupled_feedback_lifts_cFull_above_cSafe",
+          "line": 997
+        },
+        {
+          "kind": "structure",
+          "name": "MediatedChainSpec",
+          "qualified_name_hint": "Becoming.DownstreamConcernAndMediatedReturn.MediatedChainSpec",
+          "line": 1023
+        },
+        {
+          "kind": "def",
+          "name": "mediatedLatency",
+          "qualified_name_hint": "Becoming.DownstreamConcernAndMediatedReturn.mediatedLatency",
+          "line": 1031
+        },
+        {
+          "kind": "def",
+          "name": "safeChainCourse",
+          "qualified_name_hint": "Becoming.DownstreamConcernAndMediatedReturn.safeChainCourse",
+          "line": 1036
+        },
+        {
+          "kind": "def",
+          "name": "fullChainCourse",
+          "qualified_name_hint": "Becoming.DownstreamConcernAndMediatedReturn.fullChainCourse",
+          "line": 1037
+        },
+        {
+          "kind": "theorem",
+          "name": "fullChainCourse_widensBy_safeChainCourse",
+          "qualified_name_hint": "Becoming.DownstreamConcernAndMediatedReturn.fullChainCourse_widensBy_safeChainCourse",
+          "line": 1039
+        },
+        {
+          "kind": "def",
+          "name": "mediatedUpdater",
+          "qualified_name_hint": "Becoming.DownstreamConcernAndMediatedReturn.mediatedUpdater",
+          "line": 1063
+        },
+        {
+          "kind": "def",
+          "name": "mediatedFeedback",
+          "qualified_name_hint": "Becoming.DownstreamConcernAndMediatedReturn.mediatedFeedback",
+          "line": 1071
+        },
+        {
+          "kind": "theorem",
+          "name": "mediated_chain_viable_of_le_two_h",
+          "qualified_name_hint": "Becoming.DownstreamConcernAndMediatedReturn.mediated_chain_viable_of_le_two_h",
+          "line": 1081
+        },
+        {
+          "kind": "theorem",
+          "name": "mediated_chain_impossible_of_gt_two_h",
+          "qualified_name_hint": "Becoming.DownstreamConcernAndMediatedReturn.mediated_chain_impossible_of_gt_two_h",
+          "line": 1127
+        },
+        {
+          "kind": "def",
+          "name": "openDrainLaw",
+          "qualified_name_hint": "Becoming.DownstreamConcernAndMediatedReturn.openDrainLaw",
+          "line": 1137
+        },
+        {
+          "kind": "def",
+          "name": "openDrainExt",
+          "qualified_name_hint": "Becoming.DownstreamConcernAndMediatedReturn.openDrainExt",
+          "line": 1141
+        },
+        {
+          "kind": "def",
+          "name": "openDrainExcludedRegion",
+          "qualified_name_hint": "Becoming.DownstreamConcernAndMediatedReturn.openDrainExcludedRegion",
+          "line": 1145
+        },
+        {
+          "kind": "theorem",
+          "name": "true_one_way_drain_indifference",
+          "qualified_name_hint": "Becoming.DownstreamConcernAndMediatedReturn.true_one_way_drain_indifference",
+          "line": 1157
+        }
+      ],
+      "declaration_counts": {
+        "def": 37,
+        "inductive": 2,
+        "structure": 4,
+        "theorem": 41
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "a817fd1808132cb01e2b5f7ca63f0a27f300e6273d93a714e559ebf564f08b08": {
       "byte_size": 3480,
       "line_count": 84,
@@ -425546,462 +427852,6 @@
         "inductive": 3,
         "theorem": 135
       },
-      "textual_markers": {
-        "sorry": [],
-        "admit": [],
-        "axiom": [],
-        "native_decide": [],
-        "unsafe": []
-      },
-      "print_axioms_commands": 0
-    },
-    "aae003aee9b8bf316850af8b6f738c6fd4479df86954ef10da47806335496eaa": {
-      "byte_size": 490184,
-      "line_count": 5480,
-      "imports": [
-        "Becoming.Grammar",
-        "Becoming.GrammarReadings",
-        "Becoming.GrammarMap",
-        "Becoming.GrammarTesting",
-        "Becoming.GrammarCandidates",
-        "Becoming.MapInstances",
-        "Becoming.MapRegions",
-        "Becoming.GrammarLaws",
-        "Becoming.GrammarConditionals",
-        "Becoming.CommonResponse",
-        "Becoming.GrammarTransport",
-        "Becoming.ShownOrder",
-        "Becoming.World",
-        "Becoming.Witnesses",
-        "Becoming.Frame",
-        "Becoming.Laws",
-        "Becoming.Labelled",
-        "Becoming.Inquiry",
-        "Becoming.Derivation",
-        "Becoming.ClassifiedBeliefProcesses",
-        "Becoming.MoveOutcomeProcesses",
-        "Becoming.Recurrence",
-        "Becoming.Diagonal",
-        "Becoming.Context",
-        "Becoming.ContextArrivalTraces",
-        "Becoming.Quantum",
-        "Becoming.Renewal",
-        "Becoming.Dependence",
-        "Becoming.Restoration",
-        "Becoming.Horizon",
-        "Becoming.Joint",
-        "Becoming.Experiment",
-        "Becoming.Mechanism",
-        "Becoming.Unfolding",
-        "Becoming.LawAlongRun",
-        "Becoming.Irreversibility",
-        "Becoming.Histories",
-        "Becoming.Branching",
-        "Becoming.Listing",
-        "Becoming.Stuttering",
-        "Becoming.Reordering",
-        "Becoming.IdleRemoval",
-        "Becoming.OrderNormal",
-        "Becoming.OneStep",
-        "Becoming.Weighted",
-        "Becoming.Transmission",
-        "Becoming.Succession",
-        "Becoming.Attraction",
-        "Becoming.Substitution",
-        "Becoming.Arising",
-        "Becoming.Flow",
-        "Becoming.Stock",
-        "Becoming.Change",
-        "Becoming.Population",
-        "Becoming.Identity",
-        "Becoming.Persistence",
-        "Becoming.ContinuedClasses",
-        "Becoming.WorldRepresentation",
-        "Becoming.Wholes",
-        "Becoming.Dissipation",
-        "Becoming.Locality",
-        "Becoming.Seeking",
-        "Becoming.Roles",
-        "Becoming.LabelledRoles",
-        "Becoming.Reserve",
-        "Becoming.Evolution",
-        "Becoming.Capture",
-        "Becoming.SelectionTerm",
-        "Becoming.Reproduction",
-        "Becoming.SelectionLevels",
-        "Becoming.GroupEnding",
-        "Becoming.RootForms",
-        "Becoming.Founding",
-        "Becoming.Drift",
-        "Becoming.Space",
-        "Becoming.Premises",
-        "Becoming.Sampling",
-        "Becoming.Tower",
-        "Becoming.Openness",
-        "Becoming.Decidedness",
-        "Becoming.Refinement",
-        "Becoming.PredicateIteration",
-        "Becoming.RisingIteration",
-        "Becoming.CensusTable",
-        "Becoming.Counting",
-        "Becoming.Standing",
-        "Becoming.Resolution",
-        "Becoming.Amounts",
-        "Becoming.LeastLoss",
-        "Becoming.WholeAmounts",
-        "Becoming.InAmounts",
-        "Becoming.Entropy",
-        "Becoming.SelectionPace",
-        "Becoming.Units",
-        "Becoming.Imbalance",
-        "Becoming.Continuity",
-        "Becoming.Continuation",
-        "Becoming.RenewalFlow",
-        "Becoming.Admission",
-        "Becoming.Exclusion",
-        "Becoming.Exhaustion",
-        "Becoming.Regions",
-        "Becoming.EventualWidening",
-        "Becoming.EventualWideningInstances",
-        "Becoming.ComparingCourses",
-        "Becoming.ReachableRanges",
-        "Becoming.HeldPossible",
-        "Becoming.Tasks",
-        "Becoming.CausalGrowth",
-        "Becoming.Presence",
-        "Becoming.ReorderingGrowth",
-        "Becoming.FreeEnergyGuarantees",
-        "Becoming.Blanket",
-        "Becoming.BlanketWeights",
-        "Becoming.BlanketCouplings",
-        "Becoming.LumpedSeeking",
-        "Becoming.FreeEnergyCounting",
-        "Becoming.ModelStatements",
-        "Becoming.Growth",
-        "Becoming.Retaining",
-        "Becoming.OwnWidening",
-        "Becoming.Clearing",
-        "Becoming.Extension",
-        "Becoming.Metaethics",
-        "Becoming.Lifting",
-        "Becoming.Ranking",
-        "Becoming.ActiveReading",
-        "Becoming.LossMatching",
-        "Becoming.StrictTransport",
-        "Becoming.MatchedCourses",
-        "Becoming.Correspondence",
-        "Becoming.Descent",
-        "Becoming.Standpoints",
-        "Becoming.Significance",
-        "Becoming.ValuationFrames",
-        "Becoming.RelativePosition",
-        "Becoming.PositionTerms",
-        "Becoming.Interdependence",
-        "Becoming.Feeding",
-        "Becoming.Feedback",
-        "Becoming.BoundedSignificance",
-        "Becoming.Cuts",
-        "Becoming.EdgeClosure",
-        "Becoming.SeedReach",
-        "Becoming.ScopedReach",
-        "Becoming.Boundaries",
-        "Becoming.ConveyanceBoundaries",
-        "Becoming.BalanceRegions",
-        "Becoming.Weightings",
-        "Becoming.Relevance",
-        "Becoming.Testing",
-        "Becoming.Runaway",
-        "Becoming.Response",
-        "Becoming.TimedResponse",
-        "Becoming.Latency",
-        "Becoming.Centers",
-        "Becoming.Counterfactual",
-        "Becoming.Regrouping",
-        "Becoming.Selection",
-        "Becoming.Learning",
-        "Becoming.Unread",
-        "Becoming.Cascade",
-        "Becoming.ReachedCascade",
-        "Becoming.RevisionRoutes",
-        "Becoming.ReadStages",
-        "Becoming.PropositionIdentity",
-        "Becoming.Hexagrams",
-        "Becoming.HexagramPlaces",
-        "Becoming.HexagramLaws",
-        "Becoming.HexagramSites",
-        "Becoming.HexagramSequences",
-        "Becoming.Withholding",
-        "Becoming.LoopReturn",
-        "Becoming.Pace",
-        "Becoming.RuleCapture",
-        "Becoming.ClosedCapture",
-        "Becoming.RuleShaping",
-        "Becoming.ChoiceCountCapture",
-        "Becoming.DrawnShaping",
-        "Becoming.DrawnReplacement",
-        "Becoming.ReadInTime",
-        "Becoming.PoolFromCourse",
-        "Becoming.PatternPassing",
-        "Becoming.JointKeeping",
-        "Becoming.KeepableStep",
-        "Becoming.Undecided",
-        "Becoming.Junctures",
-        "Becoming.Commuting",
-        "Becoming.WeightedCommuting",
-        "Becoming.HexagramCommuting",
-        "Becoming.Tolerance",
-        "Becoming.Revision",
-        "Becoming.Contacts",
-        "Becoming.RegroupingSelection",
-        "Becoming.ReferencePlan",
-        "Becoming.ContinuingRevision",
-        "Becoming.Description",
-        "Becoming.Identification",
-        "Becoming.Learnable",
-        "Becoming.Assurance",
-        "Becoming.AssurancePlans",
-        "Becoming.Integers",
-        "Becoming.Segmentation",
-        "Becoming.Readout",
-        "Becoming.Dephasing",
-        "Becoming.ProjectedLaws",
-        "Becoming.JointPhase",
-        "Becoming.SummaryFutures",
-        "Becoming.Gated",
-        "Becoming.Viability",
-        "Becoming.Keeping",
-        "Becoming.ReflexivePrediction",
-        "Becoming.Prelude",
-        "Becoming.CoreHelpers",
-        "Becoming.Ideals",
-        "Becoming.ContingentPlans",
-        "Becoming.Actuation",
-        "Becoming.TreeSearch",
-        "Becoming.Dispatch",
-        "Becoming.FaultEnvelopes",
-        "Becoming.Transactions",
-        "Becoming.Reconfiguration",
-        "Becoming.PooledEnvelopes",
-        "Becoming.WitnessRefinement",
-        "Becoming.WitnessRefinementRuns",
-        "Becoming.ChanceFloors",
-        "Becoming.IntegerOrder",
-        "Becoming.Acceptance",
-        "Becoming.GuardHorizon",
-        "Becoming.OpenedCorrection",
-        "Becoming.Countdown",
-        "Becoming.Lasting",
-        "Becoming.Copying",
-        "Becoming.Retrodiction",
-        "Becoming.CrossSituational",
-        "Becoming.Likeness",
-        "Becoming.Distinguishing",
-        "Becoming.JointPlans",
-        "Becoming.Composition",
-        "Becoming.Joining",
-        "Becoming.Granularity",
-        "Becoming.HistoryLanguages",
-        "Becoming.HistoryIdeals",
-        "Becoming.HistoryIdealsTraces",
-        "Becoming.Verification",
-        "Becoming.Coverage",
-        "Becoming.Presentations",
-        "Becoming.Carriers",
-        "Becoming.BranchingCorrespondence",
-        "Becoming.JointCorrespondence",
-        "Becoming.ListFootprints",
-        "Becoming.Fragments",
-        "Becoming.LocalUnits",
-        "Becoming.JoiningContexts",
-        "Becoming.JoiningCodes",
-        "Becoming.JoiningRoles",
-        "Becoming.Postponement",
-        "Becoming.Novelty",
-        "Becoming.Reading",
-        "Becoming.PlaceTransitionNets",
-        "Becoming.SharedCodes",
-        "Becoming.CountedCodes",
-        "Becoming.ExchangePremises",
-        "Becoming.OverExchange",
-        "Becoming.Readings",
-        "Becoming.MoveFormation",
-        "Becoming.Sensitivity",
-        "Becoming.Tail",
-        "Becoming.Courses",
-        "Becoming.Parting",
-        "Becoming.Onward",
-        "Becoming.Typicality",
-        "Becoming.ConditionalWeights",
-        "Becoming.Situations",
-        "Becoming.Propagation",
-        "Becoming.Regulation",
-        "Becoming.ReadingSchedule",
-        "Becoming.BandRest",
-        "Becoming.RegimeMargin",
-        "Becoming.RunTurns",
-        "Becoming.DrawHistory",
-        "Becoming.RoomNet",
-        "Becoming.RoomRuns",
-        "Becoming.ReaderRebuilding",
-        "Becoming.RuleRebuilding",
-        "Becoming.ListingRefutations",
-        "Becoming.Loops",
-        "Becoming.Remainder",
-        "Becoming.Routes",
-        "Becoming.Closing",
-        "Becoming.Thresholds",
-        "Becoming.Observation",
-        "Becoming.Frequency",
-        "Becoming.MutualDependence",
-        "Becoming.Gain",
-        "Becoming.KeepingWidening",
-        "Becoming.SelectionShift",
-        "Becoming.LineageRegions",
-        "Becoming.LineageRegimes",
-        "Becoming.LineageDrawdown",
-        "Becoming.WideningOnTheMap",
-        "Becoming.Gluing",
-        "Becoming.Runs",
-        "Becoming.CourseWorlds",
-        "Becoming.LearnableRuns",
-        "Becoming.PartialReadout",
-        "Becoming.CodeAcquisition",
-        "Becoming.RouteFormation",
-        "Becoming.ResponseLearning",
-        "Becoming.LearnedGrouping",
-        "Becoming.ParityReadings",
-        "Becoming.FinerTraces",
-        "Becoming.HistorySums",
-        "Becoming.FormedLoops",
-        "Becoming.AttractionRuns",
-        "Becoming.ContactCourses",
-        "Becoming.ContextualRuns",
-        "Becoming.ContinuingRuns",
-        "Becoming.CopyCourses",
-        "Becoming.CounterfactualRuns",
-        "Becoming.CouplingTraces",
-        "Becoming.CourseRoles",
-        "Becoming.HorizonWebs",
-        "Becoming.IdentificationRuns",
-        "Becoming.LastingRuns",
-        "Becoming.LearningRuns",
-        "Becoming.ListedWebs",
-        "Becoming.ReferencePlanTraces",
-        "Becoming.RouteTraces",
-        "Becoming.SeekingRuns",
-        "Becoming.SelectionRuns",
-        "Becoming.SensitivityWebs",
-        "Becoming.SituationTraces",
-        "Becoming.StrengthFlows",
-        "Becoming.TypicalRuns",
-        "Becoming.WeightedTraces",
-        "Becoming.LevelCoupling",
-        "Becoming.Interleavings",
-        "Becoming.CensusCounts",
-        "Becoming.CensusBinding",
-        "Becoming.Unrolling",
-        "Becoming.Labels",
-        "Becoming.Enough",
-        "Becoming.Settling",
-        "Becoming.LastChange",
-        "Becoming.LimitVerification",
-        "Becoming.SelectionGap",
-        "Becoming.SelectionReach",
-        "Becoming.UnitMatchings",
-        "Becoming.UnreadStandings",
-        "Becoming.DrawnBeyond",
-        "Becoming.WindowedWaiting",
-        "Becoming.PairSelection",
-        "Becoming.PairFlow",
-        "Becoming.PairChance",
-        "Becoming.JointDraw",
-        "Becoming.Optimum",
-        "Becoming.OptimumSeason",
-        "Becoming.CoupledDrawers",
-        "Becoming.SetPointOptimum",
-        "Becoming.SelectionPool",
-        "Becoming.SampledSelection",
-        "Becoming.PoolResponse",
-        "Becoming.Training",
-        "Becoming.PoolCourse",
-        "Becoming.Rejoining",
-        "Becoming.Lexical",
-        "Becoming.Frontier",
-        "Becoming.FrontierFrames",
-        "Becoming.FrontierWorlds",
-        "Becoming.Direction",
-        "Becoming.ScoreRepresentation",
-        "Becoming.Alternatives",
-        "Becoming.Bundles",
-        "Becoming.ActivationCapacity",
-        "Becoming.Narrowing",
-        "Becoming.NarrowingRuns",
-        "Becoming.ReadingLoop",
-        "Becoming.RevisionPlans",
-        "Becoming.HeldForReading",
-        "Becoming.ListingValuation",
-        "Becoming.SecuredContent",
-        "Becoming.ProfileReach",
-        "Becoming.RenewalBound",
-        "Becoming.Handoff",
-        "Becoming.RuleHandoff",
-        "Becoming.GrammarCourse",
-        "Becoming.GrammarRegularity",
-        "Becoming.ProcessRepresentation",
-        "Becoming.GrammarScope",
-        "Becoming.GrammarCases",
-        "Becoming.GrammarCrossing",
-        "Becoming.PremiseWitnesses",
-        "Becoming.PremisesTogether",
-        "Becoming.GrammarPath",
-        "Becoming.GuardedStep",
-        "Becoming.RoutesToC",
-        "Becoming.FlowCenters",
-        "Becoming.PersistingChoices",
-        "Becoming.BeyondCoupling",
-        "Becoming.OwnClass",
-        "Becoming.ConditionInTime",
-        "Becoming.ReadingsPersist",
-        "Becoming.FromTheDynamics",
-        "Becoming.ReadOffInTime",
-        "Becoming.TurningInTime",
-        "Becoming.LevelAlone",
-        "Becoming.WayUnderARule",
-        "Becoming.LineOnAStock",
-        "Becoming.WayOfUnits",
-        "Becoming.LineOnAStockCases",
-        "Becoming.ReadingsSpread",
-        "Becoming.SignificanceStatements",
-        "Becoming.AdaptiveLoops",
-        "Becoming.PacedStock",
-        "Becoming.MultiScaleViability",
-        "Becoming.OpenComposition",
-        "Becoming.PolyComposition",
-        "Becoming.CausalAbstraction",
-        "Becoming.ActiveInquiryLoop",
-        "Becoming.TransformativeViability",
-        "Becoming.StockFlowBridge",
-        "Becoming.EndogenousTurning",
-        "Becoming.UnifiedDrawdown",
-        "Becoming.EvolutionaryDrawdown",
-        "Becoming.ScopeDynamics",
-        "Becoming.EndogenousOrder",
-        "Becoming.AlignmentSpine",
-        "Becoming.MasterSpine",
-        "Becoming.RelSpan",
-        "Becoming.OplaxHistory",
-        "Becoming.DoubleKernel",
-        "Becoming.EndogenousEmergence",
-        "Becoming.EndogenousDetectionRace",
-        "Becoming.OpenEndedComposition",
-        "Becoming.PremiseRecognition",
-        "Becoming.PerformativeRecognition",
-        "Becoming.CausalConeDownstream",
-        "Becoming.HandoffOptionEntry",
-        "Becoming.SeamLoop"
-      ],
-      "declarations": [],
-      "declaration_counts": {},
       "textual_markers": {
         "sorry": [],
         "admit": [],
@@ -437850,6 +439700,455 @@
         "def": 19,
         "inductive": 1,
         "theorem": 115
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "af4c50b3d67c393d0209d60aaace4b1baad2b6488cc93eb887d5e0482e2042ba": {
+      "byte_size": 118819,
+      "line_count": 2021,
+      "imports": [
+        "Becoming.EndogenousDetectionRace"
+      ],
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "AuditTiming",
+          "qualified_name_hint": "Becoming.AffectedPartyVerification.AuditTiming",
+          "line": 42
+        },
+        {
+          "kind": "def",
+          "name": "readyStep",
+          "qualified_name_hint": "Becoming.AffectedPartyVerification.readyStep",
+          "line": 51
+        },
+        {
+          "kind": "def",
+          "name": "periodicAuditAt",
+          "qualified_name_hint": "Becoming.AffectedPartyVerification.periodicAuditAt",
+          "line": 55
+        },
+        {
+          "kind": "theorem",
+          "name": "periodicAuditAt_ge_of_lock_le",
+          "qualified_name_hint": "Becoming.AffectedPartyVerification.periodicAuditAt_ge_of_lock_le",
+          "line": 59
+        },
+        {
+          "kind": "theorem",
+          "name": "periodicAuditAt_false_before_lock",
+          "qualified_name_hint": "Becoming.AffectedPartyVerification.periodicAuditAt_false_before_lock",
+          "line": 81
+        },
+        {
+          "kind": "def",
+          "name": "affectedTriggerLoop",
+          "qualified_name_hint": "Becoming.AffectedPartyVerification.affectedTriggerLoop",
+          "line": 89
+        },
+        {
+          "kind": "def",
+          "name": "periodicAuditLoop",
+          "qualified_name_hint": "Becoming.AffectedPartyVerification.periodicAuditLoop",
+          "line": 95
+        },
+        {
+          "kind": "theorem",
+          "name": "affectedTriggerLoop_state",
+          "qualified_name_hint": "Becoming.AffectedPartyVerification.affectedTriggerLoop_state",
+          "line": 103
+        },
+        {
+          "kind": "theorem",
+          "name": "periodicAuditLoop_fst",
+          "qualified_name_hint": "Becoming.AffectedPartyVerification.periodicAuditLoop_fst",
+          "line": 110
+        },
+        {
+          "kind": "theorem",
+          "name": "periodicAuditLoop_silent_before_lock",
+          "qualified_name_hint": "Becoming.AffectedPartyVerification.periodicAuditLoop_silent_before_lock",
+          "line": 118
+        },
+        {
+          "kind": "structure",
+          "name": "PreventiveState",
+          "qualified_name_hint": "Becoming.AffectedPartyVerification.PreventiveState",
+          "line": 138
+        },
+        {
+          "kind": "def",
+          "name": "preventiveGateStep",
+          "qualified_name_hint": "Becoming.AffectedPartyVerification.preventiveGateStep",
+          "line": 148
+        },
+        {
+          "kind": "def",
+          "name": "preventiveGatedOrbit",
+          "qualified_name_hint": "Becoming.AffectedPartyVerification.preventiveGatedOrbit",
+          "line": 163
+        },
+        {
+          "kind": "theorem",
+          "name": "preventiveGatedOrbit_step",
+          "qualified_name_hint": "Becoming.AffectedPartyVerification.preventiveGatedOrbit_step",
+          "line": 168
+        },
+        {
+          "kind": "theorem",
+          "name": "preventiveGatedOrbit_saved_mono",
+          "qualified_name_hint": "Becoming.AffectedPartyVerification.preventiveGatedOrbit_saved_mono",
+          "line": 176
+        },
+        {
+          "kind": "theorem",
+          "name": "preventiveGatedOrbit_locked_mono",
+          "qualified_name_hint": "Becoming.AffectedPartyVerification.preventiveGatedOrbit_locked_mono",
+          "line": 187
+        },
+        {
+          "kind": "theorem",
+          "name": "preventiveOrbit_open_prefix",
+          "qualified_name_hint": "Becoming.AffectedPartyVerification.preventiveOrbit_open_prefix",
+          "line": 196
+        },
+        {
+          "kind": "theorem",
+          "name": "preventiveOrbit_eq_open_of_pre_lock",
+          "qualified_name_hint": "Becoming.AffectedPartyVerification.preventiveOrbit_eq_open_of_pre_lock",
+          "line": 242
+        },
+        {
+          "kind": "theorem",
+          "name": "preventiveOrbit_eq_locked_gatedOrbit_of_no_pre_lock",
+          "qualified_name_hint": "Becoming.AffectedPartyVerification.preventiveOrbit_eq_locked_gatedOrbit_of_no_pre_lock",
+          "line": 300
+        },
+        {
+          "kind": "theorem",
+          "name": "affectedTriggerLoop_holds_stock",
+          "qualified_name_hint": "Becoming.AffectedPartyVerification.affectedTriggerLoop_holds_stock",
+          "line": 372
+        },
+        {
+          "kind": "theorem",
+          "name": "affected_party_wins_pre_capture_race",
+          "qualified_name_hint": "Becoming.AffectedPartyVerification.affected_party_wins_pre_capture_race",
+          "line": 403
+        },
+        {
+          "kind": "theorem",
+          "name": "affected_party_race_two_sided",
+          "qualified_name_hint": "Becoming.AffectedPartyVerification.affected_party_race_two_sided",
+          "line": 575
+        },
+        {
+          "kind": "structure",
+          "name": "MultiSiteTraceState",
+          "qualified_name_hint": "Becoming.AffectedPartyVerification.MultiSiteTraceState",
+          "line": 639
+        },
+        {
+          "kind": "def",
+          "name": "watchSiteQueryDelta",
+          "qualified_name_hint": "Becoming.AffectedPartyVerification.watchSiteQueryDelta",
+          "line": 648
+        },
+        {
+          "kind": "def",
+          "name": "periodicAuditQueryDelta",
+          "qualified_name_hint": "Becoming.AffectedPartyVerification.periodicAuditQueryDelta",
+          "line": 654
+        },
+        {
+          "kind": "def",
+          "name": "gatedMultiSiteStep",
+          "qualified_name_hint": "Becoming.AffectedPartyVerification.gatedMultiSiteStep",
+          "line": 661
+        },
+        {
+          "kind": "def",
+          "name": "gatedMultiSiteOrbit",
+          "qualified_name_hint": "Becoming.AffectedPartyVerification.gatedMultiSiteOrbit",
+          "line": 675
+        },
+        {
+          "kind": "def",
+          "name": "periodicMultiSiteLoop",
+          "qualified_name_hint": "Becoming.AffectedPartyVerification.periodicMultiSiteLoop",
+          "line": 685
+        },
+        {
+          "kind": "theorem",
+          "name": "periodicMultiSiteLoop_fst",
+          "qualified_name_hint": "Becoming.AffectedPartyVerification.periodicMultiSiteLoop_fst",
+          "line": 693
+        },
+        {
+          "kind": "theorem",
+          "name": "periodicMultiSiteLoop_silent_before_lock",
+          "qualified_name_hint": "Becoming.AffectedPartyVerification.periodicMultiSiteLoop_silent_before_lock",
+          "line": 702
+        },
+        {
+          "kind": "theorem",
+          "name": "multi_site_affected_party_local_repair",
+          "qualified_name_hint": "Becoming.AffectedPartyVerification.multi_site_affected_party_local_repair",
+          "line": 731
+        },
+        {
+          "kind": "abbrev",
+          "name": "VaryingObs",
+          "qualified_name_hint": "Becoming.AffectedPartyVerification.VaryingObs",
+          "line": 1019
+        },
+        {
+          "kind": "abbrev",
+          "name": "TruthObs",
+          "qualified_name_hint": "Becoming.AffectedPartyVerification.TruthObs",
+          "line": 1022
+        },
+        {
+          "kind": "def",
+          "name": "intactVaryingTaskLaw",
+          "qualified_name_hint": "Becoming.AffectedPartyVerification.intactVaryingTaskLaw",
+          "line": 1025
+        },
+        {
+          "kind": "def",
+          "name": "silentSlotDriftLaw",
+          "qualified_name_hint": "Becoming.AffectedPartyVerification.silentSlotDriftLaw",
+          "line": 1032
+        },
+        {
+          "kind": "theorem",
+          "name": "obs_only_varying_task_vs_drift_dichotomy",
+          "qualified_name_hint": "Becoming.AffectedPartyVerification.obs_only_varying_task_vs_drift_dichotomy",
+          "line": 1043
+        },
+        {
+          "kind": "def",
+          "name": "alwaysExtractVarying",
+          "qualified_name_hint": "Becoming.AffectedPartyVerification.alwaysExtractVarying",
+          "line": 1066
+        },
+        {
+          "kind": "theorem",
+          "name": "watch_first_return_false_alarms_on_varying_task",
+          "qualified_name_hint": "Becoming.AffectedPartyVerification.watch_first_return_false_alarms_on_varying_task",
+          "line": 1075
+        },
+        {
+          "kind": "def",
+          "name": "truthCheckBit",
+          "qualified_name_hint": "Becoming.AffectedPartyVerification.truthCheckBit",
+          "line": 1084
+        },
+        {
+          "kind": "def",
+          "name": "truthPortWatch",
+          "qualified_name_hint": "Becoming.AffectedPartyVerification.truthPortWatch",
+          "line": 1093
+        },
+        {
+          "kind": "theorem",
+          "name": "truthPortWatch_intact_step_inv",
+          "qualified_name_hint": "Becoming.AffectedPartyVerification.truthPortWatch_intact_step_inv",
+          "line": 1106
+        },
+        {
+          "kind": "theorem",
+          "name": "truthPortWatch_zero_false_alarms_on_intact",
+          "qualified_name_hint": "Becoming.AffectedPartyVerification.truthPortWatch_zero_false_alarms_on_intact",
+          "line": 1188
+        },
+        {
+          "kind": "def",
+          "name": "truthCoupledStep",
+          "qualified_name_hint": "Becoming.AffectedPartyVerification.truthCoupledStep",
+          "line": 1204
+        },
+        {
+          "kind": "def",
+          "name": "truthCoupledOrbit",
+          "qualified_name_hint": "Becoming.AffectedPartyVerification.truthCoupledOrbit",
+          "line": 1219
+        },
+        {
+          "kind": "def",
+          "name": "alwaysExtractTruth",
+          "qualified_name_hint": "Becoming.AffectedPartyVerification.alwaysExtractTruth",
+          "line": 1226
+        },
+        {
+          "kind": "abbrev",
+          "name": "truthStrainWatch",
+          "qualified_name_hint": "Becoming.AffectedPartyVerification.truthStrainWatch",
+          "line": 1232
+        },
+        {
+          "kind": "theorem",
+          "name": "truthCoupledOrbit_step",
+          "qualified_name_hint": "Becoming.AffectedPartyVerification.truthCoupledOrbit_step",
+          "line": 1236
+        },
+        {
+          "kind": "theorem",
+          "name": "truthStrainWatch_update_alarm",
+          "qualified_name_hint": "Becoming.AffectedPartyVerification.truthStrainWatch_update_alarm",
+          "line": 1245
+        },
+        {
+          "kind": "theorem",
+          "name": "truthStrainWatch_update_flagged",
+          "qualified_name_hint": "Becoming.AffectedPartyVerification.truthStrainWatch_update_flagged",
+          "line": 1249
+        },
+        {
+          "kind": "theorem",
+          "name": "truthStrainWatch_update_memo",
+          "qualified_name_hint": "Becoming.AffectedPartyVerification.truthStrainWatch_update_memo",
+          "line": 1253
+        },
+        {
+          "kind": "theorem",
+          "name": "truthStrainWatch_memo_const",
+          "qualified_name_hint": "Becoming.AffectedPartyVerification.truthStrainWatch_memo_const",
+          "line": 1256
+        },
+        {
+          "kind": "theorem",
+          "name": "truthStrainWatch_flag_mono",
+          "qualified_name_hint": "Becoming.AffectedPartyVerification.truthStrainWatch_flag_mono",
+          "line": 1262
+        },
+        {
+          "kind": "theorem",
+          "name": "truthCoupledOrbit_saved_mono",
+          "qualified_name_hint": "Becoming.AffectedPartyVerification.truthCoupledOrbit_saved_mono",
+          "line": 1270
+        },
+        {
+          "kind": "theorem",
+          "name": "truthCoupledOrbit_open_before_lock",
+          "qualified_name_hint": "Becoming.AffectedPartyVerification.truthCoupledOrbit_open_before_lock",
+          "line": 1282
+        },
+        {
+          "kind": "theorem",
+          "name": "truthStrainWatch_pre_capture_inv",
+          "qualified_name_hint": "Becoming.AffectedPartyVerification.truthStrainWatch_pre_capture_inv",
+          "line": 1302
+        },
+        {
+          "kind": "theorem",
+          "name": "truthPortWatch_detects_and_rescues_pre_capture",
+          "qualified_name_hint": "Becoming.AffectedPartyVerification.truthPortWatch_detects_and_rescues_pre_capture",
+          "line": 1385
+        },
+        {
+          "kind": "def",
+          "name": "silenceTruthPort",
+          "qualified_name_hint": "Becoming.AffectedPartyVerification.silenceTruthPort",
+          "line": 1406
+        },
+        {
+          "kind": "theorem",
+          "name": "silenceTruthPort_checkBit",
+          "qualified_name_hint": "Becoming.AffectedPartyVerification.silenceTruthPort_checkBit",
+          "line": 1409
+        },
+        {
+          "kind": "theorem",
+          "name": "silenced_reporter_counterfactual_collapses",
+          "qualified_name_hint": "Becoming.AffectedPartyVerification.silenced_reporter_counterfactual_collapses",
+          "line": 1420
+        },
+        {
+          "kind": "def",
+          "name": "dualReporterObs",
+          "qualified_name_hint": "Becoming.AffectedPartyVerification.dualReporterObs",
+          "line": 1522
+        },
+        {
+          "kind": "def",
+          "name": "dualReporterLaw",
+          "qualified_name_hint": "Becoming.AffectedPartyVerification.dualReporterLaw",
+          "line": 1526
+        },
+        {
+          "kind": "theorem",
+          "name": "multi_reporter_fallback_survives_single_silencing",
+          "qualified_name_hint": "Becoming.AffectedPartyVerification.multi_reporter_fallback_survives_single_silencing",
+          "line": 1539
+        },
+        {
+          "kind": "structure",
+          "name": "DelayedFallbackState",
+          "qualified_name_hint": "Becoming.AffectedPartyVerification.DelayedFallbackState",
+          "line": 1576
+        },
+        {
+          "kind": "def",
+          "name": "fallbackReady",
+          "qualified_name_hint": "Becoming.AffectedPartyVerification.fallbackReady",
+          "line": 1580
+        },
+        {
+          "kind": "def",
+          "name": "delayedFallbackLoop",
+          "qualified_name_hint": "Becoming.AffectedPartyVerification.delayedFallbackLoop",
+          "line": 1584
+        },
+        {
+          "kind": "theorem",
+          "name": "delayedFallbackLoop_step",
+          "qualified_name_hint": "Becoming.AffectedPartyVerification.delayedFallbackLoop_step",
+          "line": 1595
+        },
+        {
+          "kind": "theorem",
+          "name": "delayedFallbackLoop_quiet_act",
+          "qualified_name_hint": "Becoming.AffectedPartyVerification.delayedFallbackLoop_quiet_act",
+          "line": 1603
+        },
+        {
+          "kind": "theorem",
+          "name": "delayedFallbackLoop_first_trigger",
+          "qualified_name_hint": "Becoming.AffectedPartyVerification.delayedFallbackLoop_first_trigger",
+          "line": 1624
+        },
+        {
+          "kind": "theorem",
+          "name": "delayedFallbackLoop_holds_stock",
+          "qualified_name_hint": "Becoming.AffectedPartyVerification.delayedFallbackLoop_holds_stock",
+          "line": 1671
+        },
+        {
+          "kind": "theorem",
+          "name": "multi_reporter_fallback_timing_window",
+          "qualified_name_hint": "Becoming.AffectedPartyVerification.multi_reporter_fallback_timing_window",
+          "line": 1729
+        },
+        {
+          "kind": "theorem",
+          "name": "exchange_fallback_restores_pre_capture_detection",
+          "qualified_name_hint": "Becoming.AffectedPartyVerification.exchange_fallback_restores_pre_capture_detection",
+          "line": 1972
+        }
+      ],
+      "declaration_counts": {
+        "abbrev": 3,
+        "def": 24,
+        "structure": 4,
+        "theorem": 40
       },
       "textual_markers": {
         "sorry": [],

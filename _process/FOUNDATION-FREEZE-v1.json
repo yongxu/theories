@@ -4,8 +4,8 @@
   "status": "freeze-charter-active",
   "authorship": "AI-written",
   "created_utc": "2026-11-25",
-  "baseline_commit": "9a8adf4ec",
-  "core_receipt_utc": "20261126T160016.852947Z",
+  "baseline_commit": "3585fa8ee",
+  "core_receipt_utc": "20261127T021500.926859Z",
   "paths": {
     "charter_markdown": "_process/FOUNDATION-FREEZE-v1.md",
     "core_verification": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
@@ -86,7 +86,13 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EndogenousDetectionRace.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenEndedComposition.lean",
-        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EndogenousEmergence.lean"
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EndogenousEmergence.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoopSwitchoverBridge.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EndogenousHeadroomDP.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PulseSiteCapDiscovery.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/AffectedPartyVerification.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DynamicSiteCapDiscovery.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DownstreamConcernAndMediatedReturn.lean"
       ],
       "unpinned_market_names_debt": [
         "Becoming.MergeClass.spent_consumed",

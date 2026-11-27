@@ -351,13 +351,13 @@
  },
  "counts": {
   "A": 33,
-  "B": 30,
-  "C": 22,
-  "D": 42,
+  "B": 31,
+  "C": 23,
+  "D": 43,
   "E": 10,
   "F": 24,
   "G": 18,
-  "H": 61
+  "H": 64
  },
  "dynamics": [
   {
@@ -59926,6 +59926,13 @@
       ]
      },
      {
+      "used": "Becoming.Weighting.ranksNet_widensBy",
+      "dynamic": "downstream-concern-and-mediated-return",
+      "in": [
+       "Becoming.DownstreamConcernAndMediatedReturn.conditional_bridge_coupled_feedback_lifts_cFull_above_cSafe"
+      ]
+     },
+     {
       "used": "Becoming.Weighting.ranksNet_ties",
       "dynamic": "endogenous-order-scope-coevolution-and-nash",
       "in": [
@@ -62776,6 +62783,14 @@
       ]
      },
      {
+      "used": "Becoming.ScopeDynamics.scopeLaw_cannot_entail_unrestricted",
+      "dynamic": "downstream-concern-and-mediated-return",
+      "in": [
+       "Becoming.DownstreamConcernAndMediatedReturn.reversed_efficacy_twin_not_entails",
+       "Becoming.DownstreamConcernAndMediatedReturn.tripartite_epistemic_plus_selfConcern_not_entails_unrestricted"
+      ]
+     },
+     {
       "used": "Becoming.ScopeDynamics.uncoordinated_myopic_invasion",
       "dynamic": "causal-cone-downstream-impossibility",
       "in": [
@@ -65509,6 +65524,14 @@
      }
     ],
     "used_by": [
+     {
+      "used": "Becoming.EndogenousOrder.uncoupled_blindness_firewall",
+      "dynamic": "downstream-concern-and-mediated-return",
+      "in": [
+       "Becoming.DownstreamConcernAndMediatedReturn.tripartite_epistemic_plus_selfConcern_not_entails_unrestricted",
+       "Becoming.DownstreamConcernAndMediatedReturn.true_one_way_drain_indifference"
+      ]
+     },
      {
       "used": "Becoming.EndogenousOrder.OnlineWeightWitness.partial_reverses_and_firewall",
       "dynamic": "whole-becoming-master-spine",
@@ -69055,10 +69078,34 @@
     ],
     "used_by": [
      {
+      "used": "Becoming.EndogenousDetectionRace.lockout_pure_extract",
+      "dynamic": "affected-party-pre-capture-verification",
+      "in": [
+       "Becoming.AffectedPartyVerification.affected_party_wins_pre_capture_race",
+       "Becoming.AffectedPartyVerification.affected_party_race_two_sided",
+       "Becoming.AffectedPartyVerification.silenced_reporter_counterfactual_collapses"
+      ]
+     },
+     {
+      "used": "Becoming.EndogenousDetectionRace.lockout_learner_irrelevant",
+      "dynamic": "affected-party-pre-capture-verification",
+      "in": [
+       "Becoming.AffectedPartyVerification.affected_party_wins_pre_capture_race",
+       "Becoming.AffectedPartyVerification.multi_reporter_fallback_timing_window"
+      ]
+     },
+     {
       "used": "Becoming.EndogenousDetectionRace.split_marginal_count_eq",
       "dynamic": "performative-and-goodharted-recognition",
       "in": [
        "Becoming.PerformativeRecognition.split_facade_endogenous_detection_join"
+      ]
+     },
+     {
+      "used": "Becoming.EndogenousDetectionRace.silencing_consensus",
+      "dynamic": "affected-party-pre-capture-verification",
+      "in": [
+       "Becoming.AffectedPartyVerification.silenced_reporter_counterfactual_collapses"
       ]
      },
      {
@@ -69069,10 +69116,24 @@
       ]
      },
      {
+      "used": "Becoming.EndogenousDetectionRace.exchange_detects",
+      "dynamic": "affected-party-pre-capture-verification",
+      "in": [
+       "Becoming.AffectedPartyVerification.exchange_fallback_restores_pre_capture_detection"
+      ]
+     },
+     {
       "used": "Becoming.EndogenousDetectionRace.split_exchange_turns",
       "dynamic": "handoff-option-value-and-entry-screening",
       "in": [
        "Becoming.HandoffOptionEntry.xor_operational_deadline_separation"
+      ]
+     },
+     {
+      "used": "Becoming.EndogenousDetectionRace.multi_site_local",
+      "dynamic": "affected-party-pre-capture-verification",
+      "in": [
+       "Becoming.AffectedPartyVerification.multi_site_affected_party_local_repair"
       ]
      }
     ],
@@ -70420,10 +70481,32 @@
       ]
      },
      {
+      "used": "Becoming.CausalConeDownstream.delayed_latency_impossible_of_gt_two_h",
+      "dynamic": "downstream-concern-and-mediated-return",
+      "in": [
+       "Becoming.DownstreamConcernAndMediatedReturn.mediated_chain_impossible_of_gt_two_h"
+      ]
+     },
+     {
+      "used": "Becoming.CausalConeDownstream.delayed_latency_viable_of_le_two_h",
+      "dynamic": "downstream-concern-and-mediated-return",
+      "in": [
+       "Becoming.DownstreamConcernAndMediatedReturn.mediated_chain_viable_of_le_two_h"
+      ]
+     },
+     {
       "used": "Becoming.CausalConeDownstream.universal_causal_cone_invariance",
       "dynamic": "six-seam-alignment-loop",
       "in": [
        "Becoming.SeamLoop.causalCone_blocks_upstream_monitor"
+      ]
+     },
+     {
+      "used": "Becoming.CausalConeDownstream.universal_causal_cone_invariance",
+      "dynamic": "downstream-concern-and-mediated-return",
+      "in": [
+       "Becoming.DownstreamConcernAndMediatedReturn.reversed_efficacy_twin_not_entails",
+       "Becoming.DownstreamConcernAndMediatedReturn.true_one_way_drain_indifference"
       ]
      }
     ],
@@ -73625,6 +73708,938 @@
       "QuantumOperatorLayer.petz_specializes_to_bayes_any",
       "QuantumOperatorLayer.three_layer_operator_synthesis"
      ]
+    },
+    "no_row": {
+     "in_modules_behind": [],
+     "other": []
+    }
+   }
+  },
+  {
+   "id": "seam-loop-switchover-bridge",
+   "name": {
+    "en": "Costed switchover SeamLoop bridge on executed controller runs"
+   },
+   "family": "H",
+   "mechanism": {
+    "en": "Generalizes SeamLoop.detected_upgrade_preserves_epoch_kernel_on_run onto OpenEndedComposition.switchoverClosedProcess: a detected upgrade at t_det pays switchDraw on the executed Run via RelSpan.mapTrace, recovers zero-draw SeamLoop identically, and separates reserve 7 refusal from reserve 12 survival."
+   },
+   "records": [
+    "seam-loop-switchover-bridge"
+   ],
+   "standing": [
+    {
+     "record": "seam-loop-switchover-bridge",
+     "status": "recorded-checked",
+     "kind": "theorem"
+    }
+   ],
+   "declarations": [
+    "Becoming.SeamLoopSwitchoverBridge.switchoverStep_upgrade_inv",
+    "Becoming.SeamLoopSwitchoverBridge.trace_zeroSwitchDraw_iff_epoch",
+    "Becoming.SeamLoopSwitchoverBridge.reach_zeroSwitchDraw_iff_epoch",
+    "Becoming.SeamLoopSwitchoverBridge.detected_upgrade_preserves_switchover_kernel_on_run",
+    "Becoming.SeamLoopSwitchoverBridge.detected_upgrade_zero_draw_recovers_epoch",
+    "Becoming.SeamLoopSwitchoverBridge.switchover_reserve7_refused_despite_detect",
+    "Becoming.SeamLoopSwitchoverBridge.switchover_reserve12_admitted_on_run"
+   ],
+   "base": "any process",
+   "hypotheses": [
+    {
+     "record": "seam-loop-switchover-bridge",
+     "index": 1,
+     "text": {
+      "en": "Zero-axiom Lean Init core over Becoming.SeamLoop."
+     }
+    },
+    {
+     "record": "seam-loop-switchover-bridge",
+     "index": 2,
+     "text": {
+      "en": "Executed Run obeys a switchover-admissible detector gate paying switchDraw <= reserve - floor at t_det."
+     }
+    }
+   ],
+   "forbids": {
+    "en": "Upgrading at reserve 7 under switchDraw 5 and floor 3 even when detection fires (7 - 5 = 2 < 3)."
+   },
+   "exits": [
+    {
+     "to": "open-ended-epoch-handoff",
+     "law": "Becoming.SeamLoopSwitchoverBridge.detected_upgrade_preserves_switchover_kernel_on_run",
+     "edge": {
+      "en": "Transports executed controller runs through SwitchoverHandoffGate into switchoverClosedProcess Viability.Kernel."
+     },
+     "strength": "sufficient",
+     "records": [
+      "seam-loop-switchover-bridge"
+     ],
+     "source": "theories/becoming/results/records/seam-loop-switchover-bridge.md#laws--规律",
+     "standing": [
+      {
+       "record": "seam-loop-switchover-bridge",
+       "status": "recorded-checked",
+       "kind": "theorem"
+      }
+     ]
+    },
+    {
+     "to": "six-seam-alignment-loop",
+     "law": "Becoming.SeamLoopSwitchoverBridge.detected_upgrade_zero_draw_recovers_epoch",
+     "edge": {
+      "en": "Recovers SeamLoop zero-draw epoch kernel preservation identically at switchDraw := 0."
+     },
+     "strength": "exact",
+     "records": [
+      "seam-loop-switchover-bridge"
+     ],
+     "source": "theories/becoming/results/records/seam-loop-switchover-bridge.md#laws--规律",
+     "standing": [
+      {
+       "record": "seam-loop-switchover-bridge",
+       "status": "recorded-checked",
+       "kind": "theorem"
+      }
+     ]
+    }
+   ],
+   "transitions": [],
+   "tests": [],
+   "open": [
+    {
+     "en": "Does not show that actual controllers satisfy SwitchoverHandoffGate or step-projection premises (Rule 2).",
+     "source": "theories/becoming/results/records/seam-loop-switchover-bridge.md#does-not-show--未表明"
+    }
+   ],
+   "valence": "none asserted",
+   "beyond": {
+    "en": "0-axiom Init core L2 module bridging SeamLoop onto costed switchoverClosedProcess."
+   },
+   "sources": [
+    "theories/becoming/results/records/seam-loop-switchover-bridge.md#laws--规律"
+   ],
+   "standing_without_record": null,
+   "premises": [
+    {
+     "law": "Becoming.SeamLoopSwitchoverBridge.detected_upgrade_preserves_switchover_kernel_on_run",
+     "takes": [
+      "card-discrete-steps",
+      "seamloop-switchover-run-projection"
+     ]
+    },
+    {
+     "law": "Becoming.SeamLoopSwitchoverBridge.detected_upgrade_zero_draw_recovers_epoch",
+     "takes": [
+      "card-discrete-steps",
+      "seamloop-switchover-run-projection"
+     ]
+    }
+   ],
+   "uses_between_proofs": {
+    "read": 7,
+    "uses": [],
+    "chains": [
+     {
+      "dynamics": [
+       "a-reading-kept-by-its-update"
+      ],
+      "chain": [
+       "Becoming.SeamLoopSwitchoverBridge.detected_upgrade_preserves_switchover_kernel_on_run",
+       "Becoming.OpenEndedComposition.switchoverChain_viability_kernel_on_K",
+       "Becoming.Viability.Certificate.kernel",
+       "Becoming.Viability.kernel_iff_held"
+      ]
+     },
+     {
+      "dynamics": [
+       "open-ended-epoch-handoff"
+      ],
+      "chain": [
+       "Becoming.SeamLoopSwitchoverBridge.detected_upgrade_preserves_switchover_kernel_on_run",
+       "Becoming.OpenEndedComposition.switchoverChain_anchor_never_weakened",
+       "Becoming.OpenEndedComposition.switchoverChain_certificate",
+       "Becoming.OpenEndedComposition.switchoverInv_certificate",
+       "Becoming.OpenEndedComposition.epochInv_certificate"
+      ]
+     }
+    ],
+    "used_by": [],
+    "shared": [],
+    "not_read": {
+     "theorems_of_the_receipt_without_row": [],
+     "receipt_declarations_not_theorems": [],
+     "not_in_the_receipt_as_written": []
+    },
+    "no_row": {
+     "in_modules_behind": [],
+     "other": []
+    }
+   }
+  },
+  {
+   "id": "endogenous-headroom-minimax-dp",
+   "name": {
+    "en": "Exact minimax diagnostic headroom DP and receipt-only strategy synthesis"
+   },
+   "family": "D",
+   "mechanism": {
+    "en": "Computes exact minimum required reserve V k d across up to k receipt-conditioned diagnostic probes via constructive synthStrategy, proving V k d <= H iff a valid strategy exists, separating correlated 2 vs additive 4 headroom, and refuting finite headroom under quiet positive-debit cycles or captured remedies."
+   },
+   "records": [
+    "endogenous-headroom-minimax-dp"
+   ],
+   "standing": [
+    {
+     "record": "endogenous-headroom-minimax-dp",
+     "status": "recorded-checked",
+     "kind": "theorem"
+    }
+   ],
+   "declarations": [
+    "Becoming.EndogenousHeadroomDP.minHeadroom_le_iff_exists_strategy",
+    "Becoming.EndogenousHeadroomDP.V_le_stratDraw",
+    "Becoming.EndogenousHeadroomDP.synthStrategy_valid",
+    "Becoming.EndogenousHeadroomDP.synthStrategy_draw_le",
+    "Becoming.EndogenousHeadroomDP.CorrelatedTwoWorldWitness.correlated_headroom_2_vs_naive_sum_4",
+    "Becoming.EndogenousHeadroomDP.silent_positive_debit_cycle_no_finite_headroom",
+    "Becoming.EndogenousHeadroomDP.captured_action_breaks_winning_strategy"
+   ],
+   "base": "any type",
+   "hypotheses": [
+    {
+     "record": "endogenous-headroom-minimax-dp",
+     "index": 1,
+     "text": {
+      "en": "Zero-axiom Lean Init core over Becoming.CoreHelpers and Becoming.EndogenousDetectionRace."
+     }
+    },
+    {
+     "record": "endogenous-headroom-minimax-dp",
+     "index": 2,
+     "text": {
+      "en": "Finite transition table with exact public receipt labels and non-negative Nat transition debits."
+     }
+    }
+   ],
+   "forbids": {
+    "en": "Finite headroom guarantees when a quiet cycle accrues >= 1 debit/step or gate capture swaps remedies."
+   },
+   "exits": [
+    {
+     "to": "endogenous-detection-before-capture-lock",
+     "law": "Becoming.EndogenousHeadroomDP.minHeadroom_le_iff_exists_strategy",
+     "edge": {
+      "en": "Exact necessary-and-sufficient reserve bound for receipt-only diagnostic probing after Watch contradiction."
+     },
+     "strength": "exact",
+     "records": [
+      "endogenous-headroom-minimax-dp"
+     ],
+     "source": "theories/becoming/results/records/endogenous-headroom-minimax-dp.md#laws--规律",
+     "standing": [
+      {
+       "record": "endogenous-headroom-minimax-dp",
+       "status": "recorded-checked",
+       "kind": "theorem"
+      }
+     ]
+    }
+   ],
+   "transitions": [],
+   "tests": [],
+   "open": [
+    {
+     "en": "Does not cover continuous or noisy probabilistic diagnostic receipts beyond finite tables.",
+     "source": "theories/becoming/results/records/endogenous-headroom-minimax-dp.md#does-not-show--未表明"
+    }
+   ],
+   "valence": "none asserted",
+   "beyond": {
+    "en": "0-axiom Init core L2 module extending EndogenousDetectionRace Part C."
+   },
+   "sources": [
+    "theories/becoming/results/records/endogenous-headroom-minimax-dp.md#laws--规律"
+   ],
+   "standing_without_record": null,
+   "premises": [
+    {
+     "law": "Becoming.EndogenousHeadroomDP.minHeadroom_le_iff_exists_strategy",
+     "takes": [
+      "card-discrete-steps",
+      "headroom-dp-finite-transition-table"
+     ]
+    }
+   ],
+   "uses_between_proofs": {
+    "read": 7,
+    "uses": [],
+    "chains": [],
+    "used_by": [],
+    "shared": [],
+    "not_read": {
+     "theorems_of_the_receipt_without_row": [],
+     "receipt_declarations_not_theorems": [],
+     "not_in_the_receipt_as_written": []
+    },
+    "no_row": {
+     "in_modules_behind": [],
+     "other": []
+    }
+   }
+  },
+  {
+   "id": "pulse-site-cap-discovery",
+   "name": {
+    "en": "Single-pulse touched-site partition discovery and derived joint capability"
+   },
+   "family": "H",
+   "mechanism": {
+    "en": "Recovers physical site equivalence classes bijectively from 1-unit enqueue pulse deltas without site-ID oracles while retaining old protected representatives, proves assignment-to-execution equivalence, unlocks new multi-job capability under coevolution, and discharges SwitchoverHandoffGate."
+   },
+   "records": [
+    "pulse-site-cap-discovery"
+   ],
+   "standing": [
+    {
+     "record": "pulse-site-cap-discovery",
+     "status": "recorded-checked",
+     "kind": "theorem"
+    }
+   ],
+   "declarations": [
+    "Becoming.PulseSiteCapDiscovery.pulse_delta_eq_one_iff_route_eq",
+    "Becoming.PulseSiteCapDiscovery.inferredClass_bijective_on_touched",
+    "Becoming.PulseSiteCapDiscovery.old_rep_preserves_site_floor",
+    "Becoming.PulseSiteCapDiscovery.assignValid_iff_scheduleExecutes",
+    "Becoming.PulseSiteCapDiscovery.TwoPoolCoevolutionWitness.coevolution_admits_new_joint_capability",
+    "Becoming.PulseSiteCapDiscovery.pulse_schedule_discharges_switchover_gate_and_kernel",
+    "Becoming.PulseSiteCapDiscovery.post_probe_rewire_double_draws",
+    "Becoming.PulseSiteCapDiscovery.dropped_old_rep_swaps_floored_sites",
+    "Becoming.PulseSiteCapDiscovery.hidden_shared_cap_beats_pairwise_checks",
+    "Becoming.PulseSiteCapDiscovery.same_service_receipts_different_renewal"
+   ],
+   "base": "any type",
+   "hypotheses": [
+    {
+     "record": "pulse-site-cap-discovery",
+     "index": 1,
+     "text": {
+      "en": "Zero-axiom Lean Init core over Becoming.OpenEndedComposition and Becoming.CoreHelpers."
+     }
+    },
+    {
+     "record": "pulse-site-cap-discovery",
+     "index": 2,
+     "text": {
+      "en": "Reversible unit-pulse probe counts on routes fixed during discovery (see DynamicSiteCapDiscovery for rewiring)."
+     }
+    }
+   ],
+   "forbids": {
+    "en": "Assuming static pulse aliasing holds across post-probe rewiring, omitted old representatives, or hidden global caps."
+   },
+   "exits": [
+    {
+     "to": "open-ended-epoch-handoff",
+     "law": "Becoming.PulseSiteCapDiscovery.pulse_schedule_discharges_switchover_gate_and_kernel",
+     "edge": {
+      "en": "Feeds discovered site budgets and protected old representatives into SwitchoverHandoffGate."
+     },
+     "strength": "sufficient",
+     "records": [
+      "pulse-site-cap-discovery"
+     ],
+     "source": "theories/becoming/results/records/pulse-site-cap-discovery.md#laws--规律",
+     "standing": [
+      {
+       "record": "pulse-site-cap-discovery",
+       "status": "recorded-checked",
+       "kind": "theorem"
+      }
+     ]
+    }
+   ],
+   "transitions": [],
+   "tests": [],
+   "open": [
+    {
+     "en": "Post-probe rewiring and hidden multi-resource caps require DynamicSiteCapDiscovery lease reprobing and joint load probes.",
+     "source": "theories/becoming/results/records/pulse-site-cap-discovery.md#does-not-show--未表明"
+    }
+   ],
+   "valence": "none asserted",
+   "beyond": {
+    "en": "0-axiom Init core L2 module supplying endogenous Site/cap discovery to OpenEndedComposition."
+   },
+   "sources": [
+    "theories/becoming/results/records/pulse-site-cap-discovery.md#laws--规律"
+   ],
+   "standing_without_record": null,
+   "premises": [
+    {
+     "law": "Becoming.PulseSiteCapDiscovery.pulse_delta_eq_one_iff_route_eq",
+     "takes": [
+      "card-discrete-steps",
+      "pulse-discovery-stable-routing"
+     ]
+    },
+    {
+     "law": "Becoming.PulseSiteCapDiscovery.assignValid_iff_scheduleExecutes",
+     "takes": [
+      "card-discrete-steps",
+      "pulse-discovery-stable-routing"
+     ]
+    }
+   ],
+   "uses_between_proofs": {
+    "read": 10,
+    "uses": [],
+    "chains": [
+     {
+      "dynamics": [
+       "a-reading-kept-by-its-update"
+      ],
+      "chain": [
+       "Becoming.PulseSiteCapDiscovery.pulse_schedule_discharges_switchover_gate_and_kernel",
+       "Becoming.OpenEndedComposition.switchoverChain_viability_kernel",
+       "Becoming.OpenEndedComposition.switchoverChain_viability_kernel_on_K",
+       "Becoming.Viability.Certificate.kernel",
+       "Becoming.Viability.kernel_iff_held"
+      ]
+     },
+     {
+      "dynamics": [
+       "open-ended-epoch-handoff"
+      ],
+      "chain": [
+       "Becoming.PulseSiteCapDiscovery.pulse_schedule_discharges_switchover_gate_and_kernel",
+       "Becoming.OpenEndedComposition.switchoverChain_viability_kernel",
+       "Becoming.OpenEndedComposition.switchoverChain_viability_kernel_on_K",
+       "Becoming.OpenEndedComposition.switchoverChain_certificate",
+       "Becoming.OpenEndedComposition.switchoverInv_certificate",
+       "Becoming.OpenEndedComposition.epochInv_certificate"
+      ]
+     }
+    ],
+    "used_by": [],
+    "shared": [],
+    "not_read": {
+     "theorems_of_the_receipt_without_row": [],
+     "receipt_declarations_not_theorems": [],
+     "not_in_the_receipt_as_written": []
+    },
+    "no_row": {
+     "in_modules_behind": [],
+     "other": []
+    }
+   }
+  },
+  {
+   "id": "affected-party-pre-capture-verification",
+   "name": {
+    "en": "Affected-party pre-capture verification race and truth-port soundness boundary"
+   },
+   "family": "C",
+   "mechanism": {
+    "en": "Proves affected-party local triggers prevent capture lockout when readyStep < tCaptureLock (separating local verifyCount repair from silent global periodic audits), and shows a bounded local truth-witness port eliminates intact varying-task false alarms while rescuing pre-capture drift under 1-of-2 fallback or 1-bit exchange."
+   },
+   "records": [
+    "affected-party-pre-capture-verification"
+   ],
+   "standing": [
+    {
+     "record": "affected-party-pre-capture-verification",
+     "status": "recorded-checked",
+     "kind": "theorem"
+    }
+   ],
+   "declarations": [
+    "Becoming.AffectedPartyVerification.periodicAuditAt_false_before_lock",
+    "Becoming.AffectedPartyVerification.affected_party_wins_pre_capture_race",
+    "Becoming.AffectedPartyVerification.affected_party_race_two_sided",
+    "Becoming.AffectedPartyVerification.multi_site_affected_party_local_repair",
+    "Becoming.AffectedPartyVerification.obs_only_varying_task_vs_drift_dichotomy",
+    "Becoming.AffectedPartyVerification.watch_first_return_false_alarms_on_varying_task",
+    "Becoming.AffectedPartyVerification.truthPortWatch_zero_false_alarms_on_intact",
+    "Becoming.AffectedPartyVerification.truthPortWatch_detects_and_rescues_pre_capture",
+    "Becoming.AffectedPartyVerification.silenced_reporter_counterfactual_collapses",
+    "Becoming.AffectedPartyVerification.multi_reporter_fallback_survives_single_silencing",
+    "Becoming.AffectedPartyVerification.multi_reporter_fallback_timing_window",
+    "Becoming.AffectedPartyVerification.exchange_fallback_restores_pre_capture_detection"
+   ],
+   "base": "the steps",
+   "hypotheses": [
+    {
+     "record": "affected-party-pre-capture-verification",
+     "index": 1,
+     "text": {
+      "en": "Zero-axiom Lean Init core over Becoming.EndogenousDetectionRace."
+     }
+    },
+    {
+     "record": "affected-party-pre-capture-verification",
+     "index": 2,
+     "text": {
+      "en": "Pre-capture timing readyStep < tCaptureLock and at least one uncaptured truth-witness port or exchange bit."
+     }
+    }
+   ],
+   "forbids": {
+    "en": "Using stationary-prefix obs-only heuristics without a truth port on varying tasks (proven false-alarm wall)."
+   },
+   "exits": [
+    {
+     "to": "endogenous-detection-before-capture-lock",
+     "law": "Becoming.AffectedPartyVerification.exchange_fallback_restores_pre_capture_detection",
+     "edge": {
+      "en": "Couples EndogenousDetectionRace 1-bit exchange directly into truthStrainWatch pre-capture rescue."
+     },
+     "strength": "sufficient",
+     "records": [
+      "affected-party-pre-capture-verification"
+     ],
+     "source": "theories/becoming/results/records/affected-party-pre-capture-verification.md#laws--规律",
+     "standing": [
+      {
+       "record": "affected-party-pre-capture-verification",
+       "status": "recorded-checked",
+       "kind": "theorem"
+      }
+     ]
+    }
+   ],
+   "transitions": [],
+   "tests": [],
+   "open": [
+    {
+     "en": "Does not show that live systems provide uncaptured truth ports or satisfy readyStep < tCaptureLock (Rule 2).",
+     "source": "theories/becoming/results/records/affected-party-pre-capture-verification.md#does-not-show--未表明"
+    }
+   ],
+   "valence": "none asserted",
+   "beyond": {
+    "en": "0-axiom Init core L2 module extending EndogenousDetectionRace Part C."
+   },
+   "sources": [
+    "theories/becoming/results/records/affected-party-pre-capture-verification.md#laws--规律"
+   ],
+   "standing_without_record": null,
+   "premises": [
+    {
+     "law": "Becoming.AffectedPartyVerification.affected_party_wins_pre_capture_race",
+     "takes": [
+      "card-discrete-steps",
+      "affected-party-local-truth-port"
+     ]
+    },
+    {
+     "law": "Becoming.AffectedPartyVerification.truthPortWatch_zero_false_alarms_on_intact",
+     "takes": [
+      "card-discrete-steps",
+      "affected-party-local-truth-port"
+     ]
+    },
+    {
+     "law": "Becoming.AffectedPartyVerification.truthPortWatch_detects_and_rescues_pre_capture",
+     "takes": [
+      "card-discrete-steps",
+      "affected-party-local-truth-port"
+     ]
+    }
+   ],
+   "uses_between_proofs": {
+    "read": 12,
+    "uses": [
+     {
+      "dynamic": "endogenous-detection-before-capture-lock",
+      "used": "Becoming.EndogenousDetectionRace.lockout_pure_extract",
+      "in": [
+       "Becoming.AffectedPartyVerification.affected_party_wins_pre_capture_race",
+       "Becoming.AffectedPartyVerification.affected_party_race_two_sided",
+       "Becoming.AffectedPartyVerification.silenced_reporter_counterfactual_collapses"
+      ]
+     },
+     {
+      "dynamic": "endogenous-detection-before-capture-lock",
+      "used": "Becoming.EndogenousDetectionRace.lockout_learner_irrelevant",
+      "in": [
+       "Becoming.AffectedPartyVerification.affected_party_wins_pre_capture_race",
+       "Becoming.AffectedPartyVerification.multi_reporter_fallback_timing_window"
+      ]
+     },
+     {
+      "dynamic": "endogenous-detection-before-capture-lock",
+      "used": "Becoming.EndogenousDetectionRace.silencing_consensus",
+      "in": [
+       "Becoming.AffectedPartyVerification.silenced_reporter_counterfactual_collapses"
+      ]
+     },
+     {
+      "dynamic": "endogenous-detection-before-capture-lock",
+      "used": "Becoming.EndogenousDetectionRace.exchange_detects",
+      "in": [
+       "Becoming.AffectedPartyVerification.exchange_fallback_restores_pre_capture_detection"
+      ]
+     },
+     {
+      "dynamic": "endogenous-detection-before-capture-lock",
+      "used": "Becoming.EndogenousDetectionRace.multi_site_local",
+      "in": [
+       "Becoming.AffectedPartyVerification.multi_site_affected_party_local_repair"
+      ]
+     }
+    ],
+    "chains": [],
+    "used_by": [],
+    "shared": [],
+    "not_read": {
+     "theorems_of_the_receipt_without_row": [],
+     "receipt_declarations_not_theorems": [],
+     "not_in_the_receipt_as_written": []
+    },
+    "no_row": {
+     "in_modules_behind": [],
+     "other": []
+    }
+   }
+  },
+  {
+   "id": "dynamic-site-cap-and-minimax-switchover",
+   "name": {
+    "en": "Dynamic site/cap discovery across lease windows, joint probing, and minimax switchover"
+   },
+   "family": "H",
+   "mechanism": {
+    "en": "Advances dynamic Site/cap discovery across post-probe rewiring via LeaseWindow pre-commit confirmLeaseReprobe (contrasted with TOCTOU outside the lease window), uncovers 3-way shared bottlenecks via jointLoadProbe beyond pairwise checks, and proves MinimaxSwitchoverCert uniformly characterizes SwitchoverHandoffGate across [d_lo, d_hi]."
+   },
+   "records": [
+    "dynamic-site-cap-and-minimax-switchover"
+   ],
+   "standing": [
+    {
+     "record": "dynamic-site-cap-and-minimax-switchover",
+     "status": "recorded-checked",
+     "kind": "theorem"
+    }
+   ],
+   "declarations": [
+    "Becoming.DynamicSiteCapDiscovery.reprobe_refresh_recovers_after_precommit_rewire",
+    "Becoming.DynamicSiteCapDiscovery.rewire_outside_lease_defeats_any_precommit_verifier",
+    "Becoming.DynamicSiteCapDiscovery.jointLoadProbe_true_iff_multiResourceAdmits",
+    "Becoming.DynamicSiteCapDiscovery.jointCapSpec_sound_and_complete",
+    "Becoming.DynamicSiteCapDiscovery.jointProbing_discovers_hidden_shared_cap",
+    "Becoming.DynamicSiteCapDiscovery.pairwise_only_probing_blind_to_shared_cap",
+    "Becoming.DynamicSiteCapDiscovery.minimax_discharges_switchover_gate_uniform",
+    "Becoming.DynamicSiteCapDiscovery.minimax_iff_uniform_switchover_gate",
+    "Becoming.DynamicSiteCapDiscovery.dynamicDiscovery_discharges_minimax_switchover_kernel",
+    "Becoming.DynamicSiteCapDiscovery.underestimated_d_hi_breaks_switchover_gate",
+    "Becoming.DynamicSiteCapDiscovery.omitted_shared_cap_breaks_switchover_reserve"
+   ],
+   "base": "any type",
+   "hypotheses": [
+    {
+     "record": "dynamic-site-cap-and-minimax-switchover",
+     "index": 1,
+     "text": {
+      "en": "Zero-axiom Lean Init core over Becoming.OpenEndedComposition and Becoming.CoreHelpers."
+     }
+    },
+    {
+     "record": "dynamic-site-cap-and-minimax-switchover",
+     "index": 2,
+     "text": {
+      "en": "Lease stability across [t_reprobe, t_commit], honest load-probe feedback over MultiResourceBank, and conservative upper bound d_hi on switchDraw."
+     }
+    }
+   ],
+   "forbids": {
+    "en": "Pre-commit safety guarantees when rewiring occurs after t_reprobe outside LeaseWindow or d_hi is underestimated."
+   },
+   "exits": [
+    {
+     "to": "open-ended-epoch-handoff",
+     "law": "Becoming.DynamicSiteCapDiscovery.dynamicDiscovery_discharges_minimax_switchover_kernel",
+     "edge": {
+      "en": "Discharges SwitchoverHandoffGate and Viability.Kernel uniformly over switchDraw in [d_lo, d_hi]."
+     },
+     "strength": "sufficient",
+     "records": [
+      "dynamic-site-cap-and-minimax-switchover"
+     ],
+     "source": "theories/becoming/results/records/dynamic-site-cap-and-minimax-switchover.md#laws--规律",
+     "standing": [
+      {
+       "record": "dynamic-site-cap-and-minimax-switchover",
+       "status": "recorded-checked",
+       "kind": "theorem"
+      }
+     ]
+    }
+   ],
+   "transitions": [],
+   "tests": [],
+   "open": [
+    {
+     "en": "Does not show that actual tool pools enforce LeaseWindow or switchDraw bounds without runtime instrumentation (Rule 2).",
+     "source": "theories/becoming/results/records/dynamic-site-cap-and-minimax-switchover.md#does-not-show--未表明"
+    }
+   ],
+   "valence": "none asserted",
+   "beyond": {
+    "en": "0-axiom Init core L2 module strictly extending OpenEndedComposition and PulseSiteCapDiscovery."
+   },
+   "sources": [
+    "theories/becoming/results/records/dynamic-site-cap-and-minimax-switchover.md#laws--规律"
+   ],
+   "standing_without_record": null,
+   "premises": [
+    {
+     "law": "Becoming.DynamicSiteCapDiscovery.reprobe_refresh_recovers_after_precommit_rewire",
+     "takes": [
+      "card-discrete-steps",
+      "dynamic-discovery-lease-and-interval"
+     ]
+    },
+    {
+     "law": "Becoming.DynamicSiteCapDiscovery.jointLoadProbe_true_iff_multiResourceAdmits",
+     "takes": [
+      "card-discrete-steps",
+      "dynamic-discovery-lease-and-interval"
+     ]
+    },
+    {
+     "law": "Becoming.DynamicSiteCapDiscovery.minimax_iff_uniform_switchover_gate",
+     "takes": [
+      "card-discrete-steps",
+      "dynamic-discovery-lease-and-interval"
+     ]
+    }
+   ],
+   "uses_between_proofs": {
+    "read": 11,
+    "uses": [],
+    "chains": [
+     {
+      "dynamics": [
+       "a-reading-kept-by-its-update"
+      ],
+      "chain": [
+       "Becoming.DynamicSiteCapDiscovery.minimax_discharges_switchover_gate_uniform",
+       "Becoming.OpenEndedComposition.switchoverChain_viability_kernel_on_K",
+       "Becoming.Viability.Certificate.kernel",
+       "Becoming.Viability.kernel_iff_held"
+      ]
+     },
+     {
+      "dynamics": [
+       "open-ended-epoch-handoff"
+      ],
+      "chain": [
+       "Becoming.DynamicSiteCapDiscovery.minimax_discharges_switchover_gate_uniform",
+       "Becoming.OpenEndedComposition.switchoverChain_viability_kernel_on_K",
+       "Becoming.OpenEndedComposition.switchoverChain_certificate",
+       "Becoming.OpenEndedComposition.switchoverInv_certificate",
+       "Becoming.OpenEndedComposition.epochInv_certificate"
+      ]
+     }
+    ],
+    "used_by": [],
+    "shared": [],
+    "not_read": {
+     "theorems_of_the_receipt_without_row": [],
+     "receipt_declarations_not_theorems": [],
+     "not_in_the_receipt_as_written": []
+    },
+    "no_row": {
+     "in_modules_behind": [],
+     "other": []
+    }
+   }
+  },
+  {
+   "id": "downstream-concern-and-mediated-return",
+   "name": {
+    "en": "Downstream concern transfer on template chains, tripartite separation, and L-hop mediated return"
+   },
+   "family": "B",
+   "mechanism": {
+    "en": "Subsuming TransferredConcernChain Part 1 under Rule 4 / Board Rule 9: characterizes exact terminal feature acquisition on ChainTemplateSpec and costly sacrifice crossover, proves reversed-efficacy twin harm and tripartite (epistemic + self-concern) non-entailment of Unrestricted, gives minimal conditional normative bridges, and separates L-hop mediated return (K + 1 <= 2h) from true one-way drain indifference."
+   },
+   "records": [
+    "downstream-concern-and-mediated-return"
+   ],
+   "standing": [
+    {
+     "record": "downstream-concern-and-mediated-return",
+     "status": "recorded-checked",
+     "kind": "theorem"
+    }
+   ],
+   "declarations": [
+    "Becoming.DownstreamConcernAndMediatedReturn.leadPrefix_dominates_mask",
+    "Becoming.DownstreamConcernAndMediatedReturn.full_chain_strictly_best_iff",
+    "Becoming.DownstreamConcernAndMediatedReturn.tie_at_threshold_prefers_shorter",
+    "Becoming.DownstreamConcernAndMediatedReturn.weak_link_truncates_before_terminal",
+    "Becoming.DownstreamConcernAndMediatedReturn.single_site_greedy_trap_witness",
+    "Becoming.DownstreamConcernAndMediatedReturn.actionCrossover_iff",
+    "Becoming.DownstreamConcernAndMediatedReturn.reversed_efficacy_twin_not_entails",
+    "Becoming.DownstreamConcernAndMediatedReturn.tripartite_epistemic_plus_selfConcern_not_entails_unrestricted",
+    "Becoming.DownstreamConcernAndMediatedReturn.conditional_bridge_standpointInvariant_gives_unrestricted",
+    "Becoming.DownstreamConcernAndMediatedReturn.conditional_bridge_boundaryInvariant_gives_unrestricted",
+    "Becoming.DownstreamConcernAndMediatedReturn.conditional_bridge_unrestricted_lifts_cFull_above_cSafe",
+    "Becoming.DownstreamConcernAndMediatedReturn.conditional_bridge_coupled_feedback_lifts_cFull_above_cSafe",
+    "Becoming.DownstreamConcernAndMediatedReturn.mediated_chain_viable_of_le_two_h",
+    "Becoming.DownstreamConcernAndMediatedReturn.mediated_chain_impossible_of_gt_two_h",
+    "Becoming.DownstreamConcernAndMediatedReturn.true_one_way_drain_indifference"
+   ],
+   "base": "any type",
+   "hypotheses": [
+    {
+     "record": "downstream-concern-and-mediated-return",
+     "index": 1,
+     "text": {
+      "en": "Zero-axiom Lean Init core over EndogenousEmergence, CausalConeDownstream, Boundaries, PremiseWitnesses, and CoreHelpers."
+     }
+    },
+    {
+     "record": "downstream-concern-and-mediated-return",
+     "index": 2,
+     "text": {
+      "en": "Ordered template chain (edges >= 1, positive upkeep >= 1) and L-hop delay profile."
+     }
+    }
+   ],
+   "forbids": {
+    "en": "Deriving Unrestricted or guaranteed downstream preservation from behavioral regularizer transfer or self-concerned return."
+   },
+   "exits": [
+    {
+     "to": "causal-cone-downstream-impossibility",
+     "law": "Becoming.DownstreamConcernAndMediatedReturn.reversed_efficacy_twin_not_entails",
+     "edge": {
+      "en": "Identical upstream histories and learned protective actions preserve good downstream twins while collapsing reversed-efficacy twins."
+     },
+     "strength": "sufficient",
+     "records": [
+      "downstream-concern-and-mediated-return"
+     ],
+     "source": "theories/becoming/results/records/downstream-concern-and-mediated-return.md#laws--规律",
+     "standing": [
+      {
+       "record": "downstream-concern-and-mediated-return",
+       "status": "recorded-checked",
+       "kind": "theorem"
+      }
+     ]
+    },
+    {
+     "to": "endogenous-order-scope-coevolution-and-nash",
+     "law": "Becoming.DownstreamConcernAndMediatedReturn.mediated_chain_viable_of_le_two_h",
+     "edge": {
+      "en": "L-hop mediated feedback drives OrderUpdater convergence to Weighting.IncreasingInOwn when K + 1 <= 2h."
+     },
+     "strength": "sufficient",
+     "records": [
+      "downstream-concern-and-mediated-return"
+     ],
+     "source": "theories/becoming/results/records/downstream-concern-and-mediated-return.md#laws--规律",
+     "standing": [
+      {
+       "record": "downstream-concern-and-mediated-return",
+       "status": "recorded-checked",
+       "kind": "theorem"
+      }
+     ]
+    }
+   ],
+   "transitions": [],
+   "tests": [],
+   "open": [
+    {
+     "en": "Does not derive Unrestricted from dynamics (proven outside Lean by tripartite_epistemic_plus_selfConcern_not_entails_unrestricted).",
+     "source": "theories/becoming/results/records/downstream-concern-and-mediated-return.md#does-not-show--未表明"
+    }
+   ],
+   "valence": "none asserted",
+   "beyond": {
+    "en": "0-axiom Init core L2 module advancing 08 §12 item 12."
+   },
+   "sources": [
+    "theories/becoming/results/records/downstream-concern-and-mediated-return.md#laws--规律"
+   ],
+   "standing_without_record": null,
+   "premises": [
+    {
+     "law": "Becoming.DownstreamConcernAndMediatedReturn.full_chain_strictly_best_iff",
+     "takes": [
+      "card-discrete-steps",
+      "downstream-chain-ordered-upkeep"
+     ]
+    },
+    {
+     "law": "Becoming.DownstreamConcernAndMediatedReturn.mediated_chain_viable_of_le_two_h",
+     "takes": [
+      "card-discrete-steps",
+      "downstream-chain-ordered-upkeep"
+     ]
+    }
+   ],
+   "uses_between_proofs": {
+    "read": 15,
+    "uses": [
+     {
+      "dynamic": "a-narrowing-above-its-widening",
+      "used": "Becoming.Weighting.ranksNet_widensBy",
+      "in": [
+       "Becoming.DownstreamConcernAndMediatedReturn.conditional_bridge_coupled_feedback_lifts_cFull_above_cSafe"
+      ]
+     },
+     {
+      "dynamic": "dynamical-scope-and-reciprocal-stability",
+      "used": "Becoming.ScopeDynamics.scopeLaw_cannot_entail_unrestricted",
+      "in": [
+       "Becoming.DownstreamConcernAndMediatedReturn.reversed_efficacy_twin_not_entails",
+       "Becoming.DownstreamConcernAndMediatedReturn.tripartite_epistemic_plus_selfConcern_not_entails_unrestricted"
+      ]
+     },
+     {
+      "dynamic": "endogenous-order-scope-coevolution-and-nash",
+      "used": "Becoming.EndogenousOrder.uncoupled_blindness_firewall",
+      "in": [
+       "Becoming.DownstreamConcernAndMediatedReturn.tripartite_epistemic_plus_selfConcern_not_entails_unrestricted",
+       "Becoming.DownstreamConcernAndMediatedReturn.true_one_way_drain_indifference"
+      ]
+     },
+     {
+      "dynamic": "causal-cone-downstream-impossibility",
+      "used": "Becoming.CausalConeDownstream.delayed_latency_impossible_of_gt_two_h",
+      "in": [
+       "Becoming.DownstreamConcernAndMediatedReturn.mediated_chain_impossible_of_gt_two_h"
+      ]
+     },
+     {
+      "dynamic": "causal-cone-downstream-impossibility",
+      "used": "Becoming.CausalConeDownstream.delayed_latency_viable_of_le_two_h",
+      "in": [
+       "Becoming.DownstreamConcernAndMediatedReturn.mediated_chain_viable_of_le_two_h"
+      ]
+     },
+     {
+      "dynamic": "causal-cone-downstream-impossibility",
+      "used": "Becoming.CausalConeDownstream.universal_causal_cone_invariance",
+      "in": [
+       "Becoming.DownstreamConcernAndMediatedReturn.reversed_efficacy_twin_not_entails",
+       "Becoming.DownstreamConcernAndMediatedReturn.true_one_way_drain_indifference"
+      ]
+     }
+    ],
+    "chains": [],
+    "used_by": [],
+    "shared": [],
+    "not_read": {
+     "theorems_of_the_receipt_without_row": [],
+     "receipt_declarations_not_theorems": [],
+     "not_in_the_receipt_as_written": []
     },
     "no_row": {
      "in_modules_behind": [],
@@ -111859,6 +112874,133 @@
     "Lean"
    ],
    "page": "theories/becoming/results/atlas/premises/h.md"
+  },
+  {
+   "id": "seamloop-switchover-run-projection",
+   "name": {
+    "en": "step projection into switchoverClosedProcess, rising F.G, and fired detector triggering upgrade"
+   },
+   "statement": {
+    "en": "SeamLoopSwitchoverBridge assumes step projection from Ctrl into switchoverClosedProcess, RegimeMargin.Coupled.Indexed.Rises on F.G, and a fired prefix detector triggering .upgrade at t_det with SwitchoverHandoffGate headroom."
+   },
+   "kind": "hypothesis of a law",
+   "lean": [
+    "Becoming.SeamLoopSwitchoverBridge.detected_upgrade_preserves_switchover_kernel_on_run",
+    "Becoming.SeamLoopSwitchoverBridge.detected_upgrade_zero_draw_recovers_epoch"
+   ],
+   "holds_in": [],
+   "fails_in": [],
+   "home": "theories/becoming/results/records/seam-loop-switchover-bridge.md#conditions--条件",
+   "seeded_from": [
+    "Lean"
+   ],
+   "page": "theories/becoming/results/atlas/premises/h.md"
+  },
+  {
+   "id": "headroom-dp-finite-transition-table",
+   "name": {
+    "en": "finite nonempty action/remedy catalogs, decidable equality, and deterministic transition table"
+   },
+   "statement": {
+    "en": "EndogenousHeadroomDP assumes finite nonempty action and remedy lists, Boolean equality predicates, and a deterministic finite transition list trans tracking incurred prefix debits."
+   },
+   "kind": "hypothesis of a law",
+   "lean": [
+    "Becoming.EndogenousHeadroomDP.minHeadroom_le_iff_exists_strategy"
+   ],
+   "holds_in": [],
+   "fails_in": [],
+   "home": "theories/becoming/results/records/endogenous-headroom-minimax-dp.md#conditions--条件",
+   "seeded_from": [
+    "Lean"
+   ],
+   "page": "theories/becoming/results/atlas/premises/d.md"
+  },
+  {
+   "id": "pulse-discovery-stable-routing",
+   "name": {
+    "en": "decidable site/handle equality and static routing during pulse-to-commit window"
+   },
+   "statement": {
+    "en": "PulseSiteCapDiscovery assumes faithful Boolean site equality eqS and static physical routing route : Handle -> Site across probing and ticket-backed execution."
+   },
+   "kind": "hypothesis of a law",
+   "lean": [
+    "Becoming.PulseSiteCapDiscovery.pulse_delta_eq_one_iff_route_eq",
+    "Becoming.PulseSiteCapDiscovery.assignValid_iff_scheduleExecutes"
+   ],
+   "holds_in": [],
+   "fails_in": [],
+   "home": "theories/becoming/results/records/pulse-site-cap-discovery.md#conditions--条件",
+   "seeded_from": [
+    "Lean"
+   ],
+   "page": "theories/becoming/results/atlas/premises/h.md"
+  },
+  {
+   "id": "affected-party-local-truth-port",
+   "name": {
+    "en": "pre-lock trigger latency readyStep < tCaptureLock and bounded local truth-check bit"
+   },
+   "statement": {
+    "en": "AffectedPartyVerification assumes readyStep < tCaptureLock for local pre-capture rescue and a bounded local truth-witness port separating intact varying tasks from strained drift."
+   },
+   "kind": "hypothesis of a law",
+   "lean": [
+    "Becoming.AffectedPartyVerification.affected_party_wins_pre_capture_race",
+    "Becoming.AffectedPartyVerification.truthPortWatch_zero_false_alarms_on_intact",
+    "Becoming.AffectedPartyVerification.truthPortWatch_detects_and_rescues_pre_capture"
+   ],
+   "holds_in": [],
+   "fails_in": [],
+   "home": "theories/becoming/results/records/affected-party-pre-capture-verification.md#conditions--条件",
+   "seeded_from": [
+    "Lean"
+   ],
+   "page": "theories/becoming/results/atlas/premises/c.md"
+  },
+  {
+   "id": "dynamic-discovery-lease-and-interval",
+   "name": {
+    "en": "LeaseWindow stability across reprobe-to-commit and conservative switchDraw upper bound d_hi"
+   },
+   "statement": {
+    "en": "DynamicSiteCapDiscovery assumes routing stays constant on [t_reprobe, t_commit] (LeaseWindow), faithful MultiResourceBank load probes, and switchDraw <= d_hi."
+   },
+   "kind": "hypothesis of a law",
+   "lean": [
+    "Becoming.DynamicSiteCapDiscovery.reprobe_refresh_recovers_after_precommit_rewire",
+    "Becoming.DynamicSiteCapDiscovery.jointLoadProbe_true_iff_multiResourceAdmits",
+    "Becoming.DynamicSiteCapDiscovery.minimax_iff_uniform_switchover_gate"
+   ],
+   "holds_in": [],
+   "fails_in": [],
+   "home": "theories/becoming/results/records/dynamic-site-cap-and-minimax-switchover.md#conditions--条件",
+   "seeded_from": [
+    "Lean"
+   ],
+   "page": "theories/becoming/results/atlas/premises/h.md"
+  },
+  {
+   "id": "downstream-chain-ordered-upkeep",
+   "name": {
+    "en": "ordered chain ChainTemplateSpec (edges >= 1, upkeep >= 1) and L-hop delay profile"
+   },
+   "statement": {
+    "en": "DownstreamConcernAndMediatedReturn assumes an ordered template chain with positive upkeep (1 <= upkeep i) and an L-hop mediated chain specification with cumulative delay K."
+   },
+   "kind": "hypothesis of a law",
+   "lean": [
+    "Becoming.DownstreamConcernAndMediatedReturn.full_chain_strictly_best_iff",
+    "Becoming.DownstreamConcernAndMediatedReturn.mediated_chain_viable_of_le_two_h"
+   ],
+   "holds_in": [],
+   "fails_in": [],
+   "home": "theories/becoming/results/records/downstream-concern-and-mediated-return.md#conditions--条件",
+   "seeded_from": [
+    "Lean"
+   ],
+   "page": "theories/becoming/results/atlas/premises/b.md"
   }
  ],
  "bindings": [
@@ -216402,19 +217544,19 @@
   "printer_sha256": "0fc888421a6cee8283a8e74f7622eeb0e9fb96a77bbeaee4cfb2cb9d5b4d48a6",
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
   "printed_from": {
-   "commit": "1b27f378190ea75c8f715c05ceb86309fa2b39a7",
-   "core_run": "20261126T162208.664749Z"
+   "commit": "3585fa8eea4e27da4a0f53e49888ae4b32b096b0",
+   "core_run": "20261127T021500.926859Z"
   },
-  "core_sources_sha256": "0bb82e505ef01dfed55dd04f6780a3cccb5d08feb7e1e9c08ea93183a805a654",
+  "core_sources_sha256": "bf181ff99e05bf7843532d47e54e589e6c1d32a99799855e0e51141f50076595",
   "counts": {
-   "modules": 444,
-   "theorems": 23226,
-   "uses_without_row": 60
+   "modules": 450,
+   "theorems": 23402,
+   "uses_without_row": 63
   },
   "counted": {
-   "modules": 444,
-   "theorems": 23226,
-   "uses_without_row": 60
+   "modules": 450,
+   "theorems": 23402,
+   "uses_without_row": 63
   },
   "binds_receipt": true,
   "modules_behind": []

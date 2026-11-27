@@ -1,0 +1,135 @@
+{
+  "schema_version": 2,
+  "id": "seam-loop-switchover-bridge",
+  "title": {
+    "en": "Costed switchover SeamLoop bridge on executed controller runs"
+  },
+  "kind": "theorem",
+  "status": "recorded-checked",
+  "family": "F01",
+  "reviewed_at_utc": "2026-11-27T02:35:00+00:00",
+  "statement": {
+    "en": "Generalizes SeamLoop upgrade detection onto costed switchoverClosedProcess via RelSpan.mapTrace, recovering zero-draw SeamLoop identically and separating reserve 7 refusal from reserve 12 survival."
+  },
+  "laws": [
+    {
+      "en": "When a detector-branched Run triggers an admissible upgrade paying switchDraw across SwitchoverHandoffGate, the executed controller trace remains in switchoverClosedProcess Viability.Kernel, recovering SeamLoop at switchDraw := 0.",
+      "declarations": [
+        "Becoming.SeamLoopSwitchoverBridge.switchoverStep_upgrade_inv",
+        "Becoming.SeamLoopSwitchoverBridge.trace_zeroSwitchDraw_iff_epoch",
+        "Becoming.SeamLoopSwitchoverBridge.reach_zeroSwitchDraw_iff_epoch",
+        "Becoming.SeamLoopSwitchoverBridge.detected_upgrade_preserves_switchover_kernel_on_run",
+        "Becoming.SeamLoopSwitchoverBridge.detected_upgrade_zero_draw_recovers_epoch"
+      ]
+    },
+    {
+      "en": "On SwitchoverDrawWitness (draw 5, floor 3), initial reserve 7 is refused despite firing detection (7 - 5 = 2 < 3), whereas initial reserve 12 executes a concrete detector-branched Run staying viable forever.",
+      "declarations": [
+        "Becoming.SeamLoopSwitchoverBridge.switchover_reserve7_refused_despite_detect",
+        "Becoming.SeamLoopSwitchoverBridge.r12Orbit_post_epoch",
+        "Becoming.SeamLoopSwitchoverBridge.switchover_reserve12_admitted_on_run"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "en": "Zero-axiom Lean Init core over Becoming.SeamLoop."
+    },
+    {
+      "en": "Executed Run obeys a switchover-admissible detector gate paying switchDraw <= reserve - floor at t_det."
+    }
+  ],
+  "does_not_show": [
+    {
+      "kind": "correspondence",
+      "en": "That real controllers verify SwitchoverHandoffGate or step-projection premises at runtime (Rule 2)."
+    }
+  ],
+  "counterexamples": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoopSwitchoverBridge.lean",
+      "detail": {
+        "en": "switchover_reserve7_refused_despite_detect shows firing detection alone does not admit switchover when reserve 7 minus draw 5 falls below floor 3."
+      }
+    }
+  ],
+  "standard_boundaries": [
+    "no-ethical-premise",
+    "discrete-steps",
+    "formal-not-empirical",
+    "names-provisional",
+    "omission-not-refutation"
+  ],
+  "validation_scope": {
+    "en": "AI-written; promoted into 0-axiom Init-only core closure on Lean v4.30.0-rc2 (becoming-checks/20261127T021500.926859Z): 8 theorems, 16 declarations, 0 nonempty axioms, 0 market words."
+  },
+  "next_delta": {
+    "en": "Human read by Ren; couple costed switchover budgets to dynamic endpoint reprobing."
+  },
+  "correspondence": {
+    "en": "Reading (AI-written): unifies SeamLoop executed-run safety with OpenEndedComposition switchover draws."
+  },
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoopSwitchoverBridge.lean",
+  "aliases": [
+    "Becoming.SeamLoopSwitchoverBridge.detected_upgrade_preserves_switchover_kernel_on_run"
+  ],
+  "dependencies": [
+    {
+      "id": "six-seam-alignment-loop",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Extends SeamLoop.detected_upgrade_preserves_epoch_kernel_on_run to costed switchover."
+      }
+    },
+    {
+      "id": "open-ended-epoch-handoff",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Targets OpenEndedComposition.switchoverClosedProcess and SwitchoverHandoffGate."
+      }
+    }
+  ],
+  "related": [],
+  "references": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoopSwitchoverBridge.lean",
+      "role": "proof",
+      "sha256": "46d21279a34c1c92050bd333805419c5038d0cbc53aecec724a81a51376fafe4",
+      "declarations": [
+        "Becoming.SeamLoopSwitchoverBridge.switchoverStep_upgrade_inv",
+        "Becoming.SeamLoopSwitchoverBridge.trace_zeroSwitchDraw_iff_epoch",
+        "Becoming.SeamLoopSwitchoverBridge.reach_zeroSwitchDraw_iff_epoch",
+        "Becoming.SeamLoopSwitchoverBridge.detected_upgrade_preserves_switchover_kernel_on_run",
+        "Becoming.SeamLoopSwitchoverBridge.detected_upgrade_zero_draw_recovers_epoch",
+        "Becoming.SeamLoopSwitchoverBridge.switchover_reserve7_refused_despite_detect",
+        "Becoming.SeamLoopSwitchoverBridge.r12Orbit_post_epoch",
+        "Becoming.SeamLoopSwitchoverBridge.switchover_reserve12_admitted_on_run"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T021500.926859Z/verification.json",
+      "role": "receipt",
+      "sha256": "a5408d1ab2c6797746a5b55f3c97473c54f02381a05613269078462ea3eca361",
+      "declarations": []
+    },
+    {
+      "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/four-open-frontiers-astra-2026-11-25/LEAN-PROTOTYPES-VERIFICATION.md",
+      "role": "review",
+      "sha256": "5387b7d5e8a57d98dca82cf65dff194e0ded3fcd97c0b18807eb2401d8dc23f3"
+    }
+  ],
+  "proof_bindings": [
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoopSwitchoverBridge.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T021500.926859Z/verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.SeamLoopSwitchoverBridge",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    }
+  ],
+  "history": [
+    {
+      "en": "27 November 2026: promoted from four-open-frontiers-astra-2026-11-25 prototype into Becoming core L2 (8 theorems, 16 declarations, 0 axioms, 0 market words, becoming-checks/20261127T021500.926859Z). AI-written."
+    }
+  ]
+}

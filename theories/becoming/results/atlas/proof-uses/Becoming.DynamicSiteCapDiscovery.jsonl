@@ -1,0 +1,29 @@
+{"name": "Becoming.DynamicSiteCapDiscovery.MinimaxSwitchoverCert.allow", "uses": []}
+{"name": "Becoming.DynamicSiteCapDiscovery.MinimaxSwitchoverCert.anchor", "uses": []}
+{"name": "Becoming.DynamicSiteCapDiscovery.MinimaxSwitchoverCert.bounds_valid", "uses": []}
+{"name": "Becoming.DynamicSiteCapDiscovery.MinimaxSwitchoverCert.cert", "uses": []}
+{"name": "Becoming.DynamicSiteCapDiscovery.MinimaxSwitchoverCert.in_K", "uses": []}
+{"name": "Becoming.DynamicSiteCapDiscovery.MinimaxSwitchoverCert.minimax_headroom", "uses": []}
+{"name": "Becoming.DynamicSiteCapDiscovery.MinimaxSwitchoverCert.total", "uses": []}
+{"name": "Becoming.DynamicSiteCapDiscovery.batchFitsSites_congr_on_assign", "uses": ["Becoming.DynamicSiteCapDiscovery.handleLoadAt_congr_on_assign"]}
+{"name": "Becoming.DynamicSiteCapDiscovery.confirmLeaseReprobe_catches_alias_drift", "uses": ["Becoming.CoreHelpers.boolEq_true_iff", "Becoming.DynamicSiteCapDiscovery.probeSameSite_true_iff", "Becoming.ListTests.all_true_iff", "Becoming.ListTests.and_true_iff"]}
+{"name": "Becoming.DynamicSiteCapDiscovery.dynCert", "uses": ["Becoming.CoreHelpers.natBlt_true_iff", "Becoming.OpenEndedComposition.recovers_three"]}
+{"name": "Becoming.DynamicSiteCapDiscovery.dynTotal", "uses": []}
+{"name": "Becoming.DynamicSiteCapDiscovery.dynamicDiscovery_discharges_minimax_switchover_kernel", "uses": ["Becoming.DynamicSiteCapDiscovery.dynCert", "Becoming.DynamicSiteCapDiscovery.dynTotal", "Becoming.DynamicSiteCapDiscovery.minimax_discharges_switchover_gate_uniform", "Becoming.DynamicSiteCapDiscovery.reprobe_refresh_recovers_after_precommit_rewire", "Becoming.OpenEndedComposition.selfGain_rises"]}
+{"name": "Becoming.DynamicSiteCapDiscovery.eqDynSite_iff", "uses": []}
+{"name": "Becoming.DynamicSiteCapDiscovery.handleLoadAt_congr_on_assign", "uses": []}
+{"name": "Becoming.DynamicSiteCapDiscovery.handleLoadAt_eq_zero_of_all_false", "uses": []}
+{"name": "Becoming.DynamicSiteCapDiscovery.jointCapSpec_sound_and_complete", "uses": []}
+{"name": "Becoming.DynamicSiteCapDiscovery.jointLoadProbe_true_iff_multiResourceAdmits", "uses": ["Becoming.CoreHelpers.natBle_true_iff", "Becoming.DynamicSiteCapDiscovery.handleLoadAt_eq_zero_of_all_false", "Becoming.ListTests.all_true_iff", "Becoming.ListTests.and_true_iff", "Becoming.ListTests.any_true_iff"]}
+{"name": "Becoming.DynamicSiteCapDiscovery.jointProbing_discovers_hidden_shared_cap", "uses": ["Becoming.ListTests.mem_singleton_iff"]}
+{"name": "Becoming.DynamicSiteCapDiscovery.leaseWindow_preserves_commit_load", "uses": ["Becoming.DynamicSiteCapDiscovery.batchFitsSites_congr_on_assign"]}
+{"name": "Becoming.DynamicSiteCapDiscovery.minimax_discharges_switchover_gate", "uses": ["Becoming.DynamicSiteCapDiscovery.MinimaxSwitchoverCert.allow", "Becoming.DynamicSiteCapDiscovery.MinimaxSwitchoverCert.anchor", "Becoming.DynamicSiteCapDiscovery.MinimaxSwitchoverCert.cert", "Becoming.DynamicSiteCapDiscovery.MinimaxSwitchoverCert.in_K", "Becoming.DynamicSiteCapDiscovery.MinimaxSwitchoverCert.minimax_headroom", "Becoming.DynamicSiteCapDiscovery.MinimaxSwitchoverCert.total", "Becoming.Naturals.le_sub_of_add_le", "Becoming.Naturals.sub_antitone"]}
+{"name": "Becoming.DynamicSiteCapDiscovery.minimax_discharges_switchover_gate_uniform", "uses": ["Becoming.DynamicSiteCapDiscovery.MinimaxSwitchoverCert.cert", "Becoming.DynamicSiteCapDiscovery.MinimaxSwitchoverCert.in_K", "Becoming.DynamicSiteCapDiscovery.minimax_discharges_switchover_gate", "Becoming.OpenEndedComposition.SwitchoverHandoffGate.headroom_after", "Becoming.OpenEndedComposition.switchoverChain_viability_kernel_on_K"]}
+{"name": "Becoming.DynamicSiteCapDiscovery.minimax_iff_uniform_switchover_gate", "uses": ["Becoming.DynamicSiteCapDiscovery.minimax_discharges_switchover_gate", "Becoming.Naturals.add_le_of_le_sub", "Becoming.OpenEndedComposition.SwitchoverHandoffGate.allow", "Becoming.OpenEndedComposition.SwitchoverHandoffGate.anchor", "Becoming.OpenEndedComposition.SwitchoverHandoffGate.cert", "Becoming.OpenEndedComposition.SwitchoverHandoffGate.headroom_after", "Becoming.OpenEndedComposition.SwitchoverHandoffGate.in_K", "Becoming.OpenEndedComposition.SwitchoverHandoffGate.total", "Becoming.sub_eq_zero_of_le"]}
+{"name": "Becoming.DynamicSiteCapDiscovery.omitted_shared_cap_breaks_switchover_reserve", "uses": ["Becoming.OpenEndedComposition.switchover_gate_rejects_insufficient_margin"]}
+{"name": "Becoming.DynamicSiteCapDiscovery.pairwise_only_probing_blind_to_shared_cap", "uses": ["Becoming.CoreHelpers.natBle_true_iff", "Becoming.DynamicSiteCapDiscovery.sumSitesLoad_abc_eq_length", "Becoming.ListTests.not_mem_nil"]}
+{"name": "Becoming.DynamicSiteCapDiscovery.probeSameSite_true_iff", "uses": ["Becoming.sub_eq_zero_of_le", "Becoming.succ_sub_self"]}
+{"name": "Becoming.DynamicSiteCapDiscovery.reprobe_refresh_recovers_after_precommit_rewire", "uses": ["Becoming.DynamicSiteCapDiscovery.leaseWindow_preserves_commit_load", "Becoming.ListTests.mem_cons_iff", "Becoming.ListTests.mem_singleton_iff"]}
+{"name": "Becoming.DynamicSiteCapDiscovery.rewire_outside_lease_defeats_any_precommit_verifier", "uses": ["Becoming.ListTests.mem_cons_iff", "Becoming.ListTests.mem_singleton_iff"]}
+{"name": "Becoming.DynamicSiteCapDiscovery.sumSitesLoad_abc_eq_length", "uses": []}
+{"name": "Becoming.DynamicSiteCapDiscovery.underestimated_d_hi_breaks_switchover_gate", "uses": ["Becoming.DynamicSiteCapDiscovery.dynCert", "Becoming.DynamicSiteCapDiscovery.dynTotal", "Becoming.OpenEndedComposition.switchover_gate_rejects_insufficient_margin"]}
