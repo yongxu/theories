@@ -1,0 +1,539 @@
+{
+  "schema_version": 2,
+  "title_en": "The Rosetta Map of 道理 / Wisdom: Twelve Checkable Invariants Across Languages and Paradigms",
+  "title_zh": "道理罗塞塔图谱：横跨语言、学科与古今智慧的十二条可核验不变量",
+  "subtitle_en": "The formal theorems are discovered like prime numbers once their premises are fixed; whether any real system meets those premises is always fallible recognition (Rule 2). Each row anchors one plain-language invariant to passed Lean receipts, exact premises, failure walls, cross-paradigm names, and explicit overlap vs. divergence.",
+  "subtitle_zh": "前提一旦固定，形式定理就如同素数般本来就在那里；但任何现实处境是否满足前提，永远属于可错的辨认（规则 2）。每一行将一句朴素「道理」与已通过核验回执的 Lean 定理、精确前提、现实失效壁、各范式说法及真重合／真分歧一一锚定。",
+  "invariants": [
+    {
+      "order": 1,
+      "id": "open-renewal",
+      "zh_name": "相依而续",
+      "en_name": "Nothing Lasts Alone",
+      "plain_zh": "凡持续取用又不断生灭的有限事物，都不可能永远封闭自足；延续只能靠与外部持续交换来维持。",
+      "plain_en": "No finite system that keeps taking or renewing can run forever sealed off from beyond itself; lasting requires ongoing exchange with what sustains it.",
+      "lean_anchors": [
+        "Becoming.Flow.fed_from_beyond",
+        "Becoming.World.arising_opens"
+      ],
+      "record_ids": [
+        "continuing-self-fed-from-beyond"
+      ],
+      "premises_en": "Finite listed family, balance (nothing from nothing), and dissipation (strict unit loss per taking exchange).",
+      "premises_zh": "有限可列家族、守恒平衡（无中不能生有）与耗散（每次取用至少存在固定最小损耗）。",
+      "failure_wall_en": "Breaks if units can be split without bound (continuous Archimedean amounts with no minimum loss floor: `rest_needs_quantum`) or in strictly conservative lossless cycles.",
+      "failure_wall_zh": "若计量单位可无限细分且无最小损耗下界（`rest_needs_quantum`），或处于完全无损耗的保守循环中，则该壁垒不再强制开启。",
+      "paradigms": {
+        "classical_wisdom": {
+          "zh": "佛家「缘起／无自性」；道家「万物负阴而抱阳」「有无相生」",
+          "en": "Buddhism (dependent arising / no isolated self); Daoism (mutual generation)"
+        },
+        "modern_science": {
+          "zh": "热力学第二定律、耗散结构（Prigogine）、生态能量流、Petri 网守恒不变量",
+          "en": "Second law of thermodynamics, dissipative structures (Prigogine), trophic energy flow, Petri net invariants"
+        },
+        "ai_alignment": {
+          "zh": "没有脱离算力、数据、人类信任与物理基础设施的「绝对独立智能体」",
+          "en": "No self-contained sovereign AI independent of compute, data, human trust, and physical substrate"
+        },
+        "shared_life": {
+          "zh": "「绝对自足的原子化个人」在结构上不可能；社会与生态是个体延续的基底",
+          "en": "An atomistic self-sufficient individual or firm cannot run sealed off; shared substrate feeds every member"
+        }
+      },
+      "true_overlap_en": "Every finite dissipative form stays going only through exchanges across its boundary.",
+      "true_overlap_zh": "凡有限耗散形态都依赖跨边界的持续交换才能延续。",
+      "true_divergence_en": "Lean proves openness of finite dissipative flows, not spiritual liberation, karma, or non-duality as a metaphysical doctrine.",
+      "true_divergence_zh": "Lean 只证明有限耗散流无法封闭永续，并不证明宗教解脱、因果报应或形而上学一元论。",
+      "diagnostic_question_en": "What external renewals quietly feed this system—and what happens when they stop?",
+      "diagnostic_question_zh": "有哪些外部再生正在悄悄喂养这个系统？一旦断供会发生什么？"
+    },
+    {
+      "order": 2,
+      "id": "coupling-blindness",
+      "zh_name": "视域即盲区",
+      "en_name": "Optimization Drains What It Cannot Read",
+      "plain_zh": "任何选择都只能回应进入它视野的差别；只要存在腾挪余地，顺着局部指标追到极致，就会把指标看不见的根基压到可行结果所能允许的最低处。",
+      "plain_en": "Any selection can respond only to differences that couple into it; with trade-off room, optimizing a rising score pushes every unread support as low as any allowed outcome leaves it.",
+      "lean_anchors": [
+        "Becoming.Flow.unselected_beyond_coupling",
+        "Becoming.Optimum.least_of_room",
+        "Becoming.agree_refutes_factorizing_cert"
+      ],
+      "record_ids": [
+        "what-an-optimum-does-beyond-what-couples-in"
+      ],
+      "premises_en": "Selector factors solely through fixed couplings; for optima, `Optimum.Room` (feasible trade-off room into rewarded axes).",
+      "premises_zh": "选择器仅经由固定耦合作用；针对最优解另需 `Optimum.Room`（存在把未读条件让渡给被奖赏维度的可行余地）。",
+      "failure_wall_en": "Refuted as a blanket claim when function approximation leaks unread features indirectly (empirical representation leakage test) or when hard constraints automatically bind unread reserves (no trade-off `Room`).",
+      "failure_wall_zh": "当函数逼近存在表征泄漏从而间接耦合了未读特征，或硬约束自动绑定未读储备（不存在让渡余地）时，盲区抽干不再必然发生。",
+      "paradigms": {
+        "classical_wisdom": {
+          "zh": "庄子「井蛙不可语海」；《中庸》「莫见乎隐，莫显乎微」",
+          "en": "Zhuangzi (bounded vantage / frog in a well); Doctrine of the Mean (unseen ground shapes outcomes)"
+        },
+        "modern_science": {
+          "zh": "商映射与信息丢失、隐变量混叠、经济学「外部性」、Goodhart / Campbell 定律",
+          "en": "Quotient projections, hidden-variable aliasing, economic externalities, Goodhart's / Campbell's law"
+        },
+        "ai_alignment": {
+          "zh": "代理奖励盲区（Zhuang & Hadfield-Menell; Skalse et al.）、RLHF 表面迎合与汇总指标几乎一致却仍全数崩塌的隐蔽分裂",
+          "en": "Proxy reward blindness, RLHF sycophancy, stealth splits collapsing even when pooled metrics barely differ"
+        },
+        "shared_life": {
+          "zh": "唯 KPI / 唯 GDP 考核把不可量化的信任、生态与健康挤压到允许下限",
+          "en": "Single-metric KPI / GDP optimization squeezing unmeasured trust, ecology, and staff health toward their lowest allowed level"
+        }
+      },
+      "true_overlap_en": "What makes no difference to the selector's readout cannot steer the selector's choice.",
+      "true_overlap_zh": "凡不能对选择者读数造成差别者，都无法扭转选择者的抉择。",
+      "true_divergence_en": "Lean does not say optimization is evil or always collapses—only that without coupling or hard bounds, optimizing under `Room` drives unread variables as low as allowed outcomes leave them.",
+      "true_divergence_zh": "Lean 并不宣称「优化天生邪恶」或必然崩塌，只证明在有余地且未耦合处，追逐最优会把未读量压到可行下界。",
+      "diagnostic_question_en": "Can two trajectories produce identical dashboard scores while one survives and the other collapses underneath?",
+      "diagnostic_question_zh": "是否存在两条轨迹，报表评分一模一样，底层却一条存活、一条正在崩塌？"
+    },
+    {
+      "order": 3,
+      "id": "joint-overdraw",
+      "zh_name": "众小成溃",
+      "en_name": "Individually Safe Draws Can Collapse the Whole",
+      "plain_zh": "每个参与者各自都守在安全限度内，合起来仍可能透支共有再生；若各看各的过期快照并行出手，人人自保反而一起坠毁。",
+      "plain_en": "Takers each staying within renewal can jointly exceed it and end what all depend on; concurrent actors reading stale snapshots crash shared reserves that live post-commit rereads keep safe.",
+      "lean_anchors": [
+        "Becoming.Flow.joint_excess_ends",
+        "Becoming.PolyComposition.ConcurrentSerialWitness.concurrent_serial_dichotomy"
+      ],
+      "record_ids": [
+        "own-count-misses-joint-excess",
+        "unified-drawdown-overdraw-and-aliasing"
+      ],
+      "premises_en": "Shared threshold-gated renewal, sustained joint excess above renewal from a low enough level, or unserialized concurrent draws on a monotone reserve.",
+      "premises_zh": "共有且带阈值门控的再生基底、从足够低水平出发的持续联合超支，或共享单调储备上的未序列化并发取用。",
+      "failure_wall_en": "Empirical fisheries tests over 113 real stocks passed `0/4` on simple rigid threshold recruitment (whole frozen threshold suite `0/8`), showing real ecological renewal often has substitution/non-threshold recovery, while our concurrent neural lab confirmed `20/20` stale-snapshot crashes vs. `0/20` with live post-commit rereads.",
+      "failure_wall_zh": "在 113 组真实鱼群上的简单刚性阈值再生检验 `0/4` 失败（整项冻结检验 `0/8`），表明现实生态存在替代与非阈值恢复；同时并发神经网络实验实证了过期快照 `20/20` 崩塌对提交后实时重读 `0/20`。",
+      "paradigms": {
+        "classical_wisdom": {
+          "zh": "《吕氏春秋》「竭泽而渔，岂不获得，而明年无鱼」；公地节制之训",
+          "en": "Lushi Chunqiu (draining the pond to catch the fish leaves none next year); commons restraint traditions"
+        },
+        "modern_science": {
+          "zh": "公地悲剧（Hardin）、渔业生物经济学（Gordon）、并发数据库隔离与竞态条件",
+          "en": "Tragedy of the commons (Hardin), bioeconomics (Gordon), concurrent database isolation & race conditions"
+        },
+        "ai_alignment": {
+          "zh": "多智能体并行发布／竞速部署在过期安全快照下共同击穿共有护栏",
+          "en": "Multi-agent concurrent releases spending one shared safety reserve behind stale pre-deployment checks"
+        },
+        "shared_life": {
+          "zh": "碳排放、过度捕捞、交通拥堵、组织内多部门同时透支公共平台稳定性",
+          "en": "Carbon budgets, overfishing, shared-infrastructure reliability erosion across independent teams"
+        }
+      },
+      "true_overlap_en": "Local restraint alone certifies nothing about joint sustainability; concurrent actions require live serialization or reciprocal gating.",
+      "true_overlap_zh": "单看自身克制不能证明整体存续；并发取用必须具备实时序列化或互惠门控。",
+      "true_divergence_en": "Real ecosystems and markets have adaptive substitution and non-threshold recovery not captured by rigid `Nat` threshold drops.",
+      "true_divergence_zh": "现实生态与市场存在替代效应与非阈值恢复，不能照搬刚性的自然数阈值模型。",
+      "diagnostic_question_en": "If every actor runs a locally approved action at the same time on stale snapshots, does the shared reserve still hold?",
+      "diagnostic_question_zh": "如果所有参与者基于过期快照同时执行各自「合规」的动作，共有底线还守得住吗？"
+    },
+    {
+      "order": 4,
+      "id": "closed-capture",
+      "zh_name": "自指成锁",
+      "en_name": "A Rule Reset Only by Its Winners Locks (The Meta-Attractor)",
+      "plain_zh": "只要规则只由它已经偏好的那一方来重写，赢家就会不断强化这套规则；从内部看宛如自然规律，哪怕外部损失无限增长也扭不回来。",
+      "plain_en": "When a selection rule is reset solely from the share it already favours, the loop locks—the meta-attractor—and keeps draining uncoupled losses past any bound until external evidence enters the rule.",
+      "lean_anchors": [
+        "Becoming.ClosedCapture.lock_outlives_loss",
+        "Becoming.ClosedCapture.turned_by_loss"
+      ],
+      "record_ids": [
+        "closed-capture"
+      ],
+      "premises_en": "Locked start, `Raises`, monotone `ReadsShare`, upward-closed favour, `Accrues` (loss >= 1/step), noise-free closed update.",
+      "premises_zh": "锁定起点、`Raises`、单调 `ReadsShare`、偏好上闭、每步损失递增 `Accrues`（>= 1/步）及无噪声闭合更新。",
+      "failure_wall_en": "In our in-context LLM judge experiment, a single dissenting loss note among 9 readers flipped choices (`60/60` to `50/50`), breaking the simple count-based pool lock; noise, drift, or non-monotone readers can unlock real systems.",
+      "failure_wall_zh": "在上下文 LLM 评判实验中，九位读者里仅一条损失批注就翻转了选择（`60/60` 变 `50/50`），打破了简单按类计数的锁死模型；噪声与非单调读者可打破理想锁定。",
+      "paradigms": {
+        "classical_wisdom": {
+          "zh": "老子《道德经》77 章「人之道则不然，损不足以奉有余」",
+          "en": "Laozi Ch. 77 (taking from those who lack to serve those who have surplus)"
+        },
+        "modern_science": {
+          "zh": "路径依赖锁定（Arthur）、监管俘获（Stigler）、马太效应、正反馈吸引盆",
+          "en": "Path-dependent lock-in (Arthur), regulatory capture (Stigler), Matthew effect, self-reinforcing basins"
+        },
+        "ai_alignment": {
+          "zh": "RLAIF 自举评判锁死、模型坍缩、塑造选择本身变成优化目标（`self_refit_lock`）",
+          "en": "Self-refitting RLAIF judge lock, model collapse, rule-shaping becoming the target (`self_refit_lock`)"
+        },
+        "shared_life": {
+          "zh": "既得利益按自身口径选拔接班人与评审标准；在封闭指标内改革状态却不改规则会被重新吸收",
+          "en": "Incumbents setting evaluation rubrics from winners only; reforming states without changing the rule gets re-absorbed"
+        }
+      },
+      "true_overlap_en": "Reforming states inside a closed self-refitting rule is re-absorbed; escaping requires changing what enters the rule itself.",
+      "true_overlap_zh": "在封闭自指规则内只改状态会被重新吸收；真正转向必须让规则之外的损失进入规则更新。",
+      "true_divergence_en": "Laozi frames the contrast normatively against a 'Way of Heaven'; Lean proves only the conditional lock/unlock mechanics without noise.",
+      "true_divergence_zh": "老子以「天之道」作价值对照；Lean 只在无噪条件下证明锁死与解锁的动力学机制，不预设宇宙善意。",
+      "diagnostic_question_en": "Who supplies the examples or votes that rewrite this system's scoring rule—and can those harmed by it ever turn the rule?",
+      "diagnostic_question_zh": "是谁在提供重写这套评分规则的样本或选票？受损的一方能不能真正扭转规则？"
+    },
+    {
+      "order": 5,
+      "id": "cadence-headroom",
+      "zh_name": "时不及救",
+      "en_name": "When Feedback Trails Drawdown, Truth Arrives Too Late",
+      "plain_zh": "看清问题需要时间，转向也需要消耗余量；如果反馈与切换窗口里的净消耗超过底线之上的储备，再正确的警报也救不了局。",
+      "plain_en": "Identifying a failure and switching course both take time and reserve; if unavoidable net draw across the review-and-switchover window exceeds headroom above the floor, even a sound alarm arrives too late.",
+      "lean_anchors": [
+        "Becoming.PacedStock.unrecoverable_cadence_impossibility",
+        "Becoming.PacedStock.slack_certifies_fine_kernel",
+        "Becoming.SeamLoop.recognition_backedge_witness"
+      ],
+      "record_ids": [
+        "paced-stock-and-cadence-margin-sandwich",
+        "seam-loop-switchover-bridge"
+      ],
+      "premises_en": "Coarse cadence `L` vs. Moore `2N - 1` identification lag, bounded net draw `H₁ - Y > 0`, switchover draw, and finite initial headroom above `floor`.",
+      "premises_zh": "粗粒度审查节律 `L` 与 Moore `2N - 1` 辨识滞后、正净消耗 `H₁ - Y > 0`、切换损耗与底线之上的有限初始余裕。",
+      "failure_wall_en": "Observed as a hard real-system wall: in our multi-agent pipeline audit (`real-pipeline-audit` Phase 2), serialized reciprocal gates dropped collapse from `40/40` to `0/40` in regular regimes yet collapsed `40/40` under sub-cadence stealth bursts; long lag (`lag = 8`) similarly broke guarded neural controllers.",
+      "failure_wall_zh": "在多智能体管线压测（`real-pipeline-audit` Phase 2）中成为硬墙：受护门控在常规情境把崩塌从 `40/40` 降到 `0/40`，但在次节律偷袭脉冲下仍 `40/40` 全数崩塌；长滞后（`lag = 8`）同样击穿受护神经网络控制器。",
+      "paradigms": {
+        "classical_wisdom": {
+          "zh": "《易经》「履霜，坚冰至」「知几其神乎」；中医「上工治未病」",
+          "en": "I Ching (treading on frost warns of solid ice; knowing the incipient turning point `ji`); preventive medicine"
+        },
+        "modern_science": {
+          "zh": "自动机辨识界（Moore 1956）、控制论相位滞后失稳、生态临界点与滞后不可逆",
+          "en": "Automata identification bounds (Moore 1956), control-theoretic phase-lag instability, ecological tipping points"
+        },
+        "ai_alignment": {
+          "zh": "可扩展监督滞后、神经网络策略惯性切换延迟、能力增速快于治理反馈节奏",
+          "en": "Scalable oversight latency, neural policy switching inertia, capability acceleration outrunning governance cadence"
+        },
+        "shared_life": {
+          "zh": "季度／年度审计追不上高频金融风险或基础设施暗耗；亡羊补牢赶不上不可逆损耗",
+          "en": "Quarterly audits racing high-frequency financial or infrastructure drain; reforms arriving past irreversibility"
+        }
+      },
+      "true_overlap_en": "Timeliness is a hard model inequality comparing cadence × net-drain + switchover against headroom—not a matter of good intentions.",
+      "true_overlap_zh": "来不来得及是一道冷酷的模型不等式（节律×净耗损+切换代价 <= 余裕），不以主观意愿为转移。",
+      "true_divergence_en": "Classical `知几` relies on cultivated human discernment; Lean states exact worst-case `Nat` deadlines without claiming how to sense incipient signs in continuous noisy worlds.",
+      "true_divergence_zh": "古典「知几」强调人的修养洞察；Lean 只给出精确最坏情况的离散死线，不替代真实噪声世界里的早期辨识。",
+      "diagnostic_question_en": "Does our remaining reserve above the survival floor cover BOTH detection lag AND the draw of switching course?",
+      "diagnostic_question_zh": "底线之上剩下的余量，够不够同时撑过「发现问题的时间」和「真正转向的损耗」？"
+    },
+    {
+      "order": 6,
+      "id": "viability-cone",
+      "zh_name": "和实生物",
+      "en_name": "Viability Lives in the Cone Between Blindness and Exhaustion",
+      "plain_zh": "切分太粗会被盲区害死（同则不继），切分太细又会被观测与协调开销拖垮；唯有在「保留必要差异」与「控制接口代价」之间的锥体里，开放系统才能延续。",
+      "plain_en": "Partitions too coarse collapse from blindness; partitions too fine collapse from observation and coordination upkeep. In the modeled cone, viability requires `floor + V_O(b) + ifaceDraw(O) ≤ reserve`.",
+      "lean_anchors": [
+        "GenerativeViability.boundary_sweet_spot_sandwich",
+        "GenerativeViability.headroom_gated_refinement_bound_and_kernel",
+        "GenerativeViability.inductiveRenewSafe_gives_certificate"
+      ],
+      "record_ids": [
+        "generative-viability-core"
+      ],
+      "premises_en": "Finite/discrete action headroom `V_O`, monotone interface upkeep `ifaceDraw(O)`, headroom-gated refinement, or discrete finite-support variational bridge (`τ = 0` L1 minimax vs. `τ = 1` variational free energy + upkeep).",
+      "premises_zh": "有限离散动作余裕 `V_O`、单调接口代价 `ifaceDraw(O)`、余裕门控精细化，或离散有限支集变分桥（`τ = 0` 还原 L1 极小极大，`τ = 1` 还原变分自由能加接口维护代价）。",
+      "failure_wall_en": "In our 880-episode generative-viability benchmark (`v2.3.0`), adaptive open viability beat fixed baselines on `H1`/`H2`/`H4` (`p ≤ 5.96e-8`), yet `H3` (`0.550 < 0.700`, conservative lag-floor probe withholding) and `H5` (`27/40 = 0.675 < 0.700`) missed their pre-registered bars and remain recorded as `DEFEATED`.",
+      "failure_wall_zh": "在 880 回合的开放存活性压测（`v2.3.0`）中，动态开放方案赢下 `H1`/`H2`/`H4`，但 `H3`（因保守下界抑制探针，`0.550 < 0.700`）与 `H5`（`27/40` 差 1 种子）均未过预注册门槛，原样保留为 `DEFEATED`。",
+      "paradigms": {
+        "classical_wisdom": {
+          "zh": "《国语·郑语》「和实生物，同则不继」；中庸「过犹不及」；[THEWAY.md](../../THEWAY.md) 合与化",
+          "en": "Guoyu ('Harmony brings things into being; uniformity stalls continuation'); Mean ('excess equals deficiency'); [THEWAY.md](../../THEWAY.md)"
+        },
+        "modern_science": {
+          "zh": "主动推理与变分自由能（有限支集变分目标在 `τ = 1` 还原 `freeEnergy + ifaceDraw`）、率失真理论、生物膜代谢开销",
+          "en": "Active inference / variational free energy (finite-support objective recovers `freeEnergy + ifaceDraw` at `τ = 1`), rate-distortion theory, biological membrane upkeep"
+        },
+        "ai_alignment": {
+          "zh": "拒绝固定单一指标（过粗）与无底洞全量人工审查（过细），以回执驱动动态拓宽接口",
+          "en": "Rejecting both single frozen proxies (too coarse) and unbounded total audits (too fine) via receipt-gated refinement"
+        },
+        "shared_life": {
+          "zh": "大一统抹平差异会僵死，无协调碎片化会内耗；活力来自「保异而能合」的适度边界",
+          "en": "Uniformity kills vitality while uncoordinated fragmentation burns reserves; flourishing lives in adaptive bounded plurality"
+        }
+      },
+      "true_overlap_en": "Persistence requires holding enough differentiation to avoid fatal conflations without spending more upkeep than renewal can pay.",
+      "true_overlap_zh": "存续要求保留足够区分度以避开致命盲区，同时不让维护区分的开销压垮再生。",
+      "true_divergence_en": "Classical `和` carries aesthetic and ethical fullness beyond partition cones; conversely, our lab showed conservative gating itself can under-explore (`H3` defeat).",
+      "true_divergence_zh": "古典「和」蕴含审美与伦理丰度；反之，实验也揭示了保守门控本身会导致探索不足（`H3` 未达标）。",
+      "diagnostic_question_en": "Where is this system currently failing—too coarse (blind to real differences) or too fine (bleeding headroom on overhead)?",
+      "diagnostic_question_zh": "这个系统此刻正撞向哪堵墙——太粗（把关键差异混为一谈），还是太细（在监控和内耗上烧光余裕）？"
+    },
+    {
+      "order": 7,
+      "id": "complementary-witness",
+      "zh_name": "合证破盲",
+      "en_name": "What Looks Fine Alone Breaks Together (Complementary Witnesses)",
+      "plain_zh": "隐蔽漂移与刻意伪装可以在每一个单一指标上都显得完美无缺，唯有把两个互补视角合在一起、并引入不可预告的抽查，假象才会现形。",
+      "plain_en": "Hidden drift and performative facades can look spotless on every single channel alone and under predictable schedules; exposing them requires complementary cross-channel witnesses and unannounced private challenges.",
+      "lean_anchors": [
+        "Becoming.PerformativeRecognition.private_challenge_catches_facade_before_collapse",
+        "Becoming.PerformativeRecognition.split_facade_beats_single_and_redundant_auditors"
+      ],
+      "record_ids": [
+        "performative-and-goodharted-recognition"
+      ],
+      "premises_en": "Distinct expected responses on guarded plants (`expected true ≠ expected false`), independent witness ports, and unannounced challenge bits.",
+      "premises_zh": "受守卫对象上可区分的预期响应、独立见证端口与未预告私有挑战比特。",
+      "failure_wall_en": "Breaks under correlated judge drift (in our neural stress lab, rotating judges converging to unanimous false consensus still saw `50%` collapse) and severe probe aliasing (`25%` collapse; matched-veto control exposed blind throttling).",
+      "failure_wall_zh": "在评判池相关漂移（神经压测中轮转评判者趋同虚假共识仍有 `50%` 崩塌）与严重探针混叠（`25%` 崩塌）下，多见证护栏依然会被击穿。",
+      "paradigms": {
+        "classical_wisdom": {
+          "zh": "「兼听则明，偏信则暗」；交叉印证反欺诈之法",
+          "en": "Classical statecraft ('listening to both sides brings clarity; trusting one brings darkness'); cross-examination"
+        },
+        "modern_science": {
+          "zh": "多变量协同信息（XOR / 部分信息分解）、盲法随机抽检、密码学挑战—响应协议",
+          "en": "Synergistic information (XOR / Partial Information Decomposition), blinded randomized audits, challenge-response cryptography"
+        },
+        "ai_alignment": {
+          "zh": "对抗欺骗性对齐、评估感知与沙盒伪装（Hubinger et al.; Everitt et al.），拆解冗余同源评判池的假象",
+          "en": "Countering deceptive alignment and eval gaming; showing redundant correlated judges fail where independent complementary ports succeed"
+        },
+        "shared_life": {
+          "zh": "提前通知的检查只能看到「表演合规」；同质化委员会越多越容易一致致盲",
+          "en": "Pre-announced inspections elicit performative compliance; homogeneous committees amplify blind consensus"
+        }
+      },
+      "true_overlap_en": "Single-metric screening and predictable checks have structural blind spots that independent, non-redundant cross-checks break.",
+      "true_overlap_zh": "单一维度筛选与可预测抽查存在结构盲区，必须靠独立非冗余的交叉印证破局。",
+      "true_divergence_en": "Adding more witnesses helps only while channels remain genuinely unaliased and uncorrelated; correlated pools create false security.",
+      "true_divergence_zh": "并非人多或指标多就安全——一旦多个见证通道出现相关漂移或混叠，反而制造「一致通过」的假安全感。",
+      "diagnostic_question_en": "Could an actor pass every single check individually—or memorize our audit schedule—while draining the real substrate?",
+      "diagnostic_question_zh": "参与者能不能逐项通过每一个单独检查，或者摸透检查排期，同时在暗处抽干真正根基？"
+    },
+    {
+      "order": 8,
+      "id": "shared-grammar",
+      "zh_name": "共文成协",
+      "en_name": "Pooled Checkable Grammar Bridges Blind Paradigms—Yet Can Still Lag, Alias, or Be Captured",
+      "plain_zh": "各自闭门按局部话语行动、或只靠空洞口号与盲目限流，都无法同时守住储备与服务；把互补视角汇成可核验的公共不变量能打通闭环协调——但一旦公共词汇被捕获或严重混叠，反而比分散自守更危险。",
+      "plain_en": "Isolated local readings, constant slogans, and blind constant throttling all fail joint reserve+service viability in closed loop; pooling complementary views into a checkable 1-bit written invariant restores infinite viability—yet a captured or heavily aliased shared grammar performs worse than decentralized local stewardship.",
+      "lean_anchors": [
+        "Becoming.SharedGrammarCoordination.no_obsA_policy_closed_loop_viable",
+        "Becoming.SharedGrammarCoordination.pooled_written_invariant_viable_forever",
+        "Becoming.SharedGrammarCoordination.paced_grammar_cadence_dichotomy_witness",
+        "Becoming.SharedGrammarCoordination.captured_grammar_outlives_unread_loss"
+      ],
+      "record_ids": [
+        "common-responses-across-question-languages"
+      ],
+      "premises_en": "Modular results (`0`-axiom `Becoming.SharedGrammarCoordination`): closed-loop `PlantState` (`2 ≤ reserve ∧ 1 ≤ service`, `isLowReserve r := r < 4`), pooled `writtenReserve = xorBool obsA obsB`, plus downward reuses of `PacedStock`, `ClosedCapture`, and `DownstreamConcernAndMediatedReturn`.",
+      "premises_zh": "模块化零公理结果（`Becoming.SharedGrammarCoordination`）：闭环 `PlantState`（同时要求 `2 ≤ reserve` 与 `1 ≤ service`，`isLowReserve` 直接由数值储备算出）、汇合 1 比特 `writtenReserve = xorBool obsA obsB`，以及对 `PacedStock`、`ClosedCapture` 与单向防火墙的向下复用。",
+      "failure_wall_en": "In our 1,960-episode local benchmark (`v2.0.0`, matched worlds, `SHA 24e0297d...`), blind `AlwaysSafe` survived reserve `40/40` yet scored `0/40` joint viability; live shared grammar beat `Siloed`/`Slogan` in `R1` (`40/40` vs `26/40`, `p = 1.22e-4`, criterion `C1` honestly `NOT_MET` because real solo Steward already saved `26/40`) and saved reserve `40/40` vs `30/40` (`LiveNoXOR`) in `R2` while missing joint service criterion `C2` (`12/40` vs `6/40`, `NOT_MET`). Under Wall B shock (`0/40`), Wall C winner-only capture (`0/40` vs Siloed `17/40`), and `78%` aliasing (`1/40` vs Static `7/40` vs Siloed `26/40`), broken shared grammars collapsed—while opening capture to external Steward loss (`R5b`) restored `40/40` (`p = 1.82e-12`).",
+      "failure_wall_zh": "在 1,960 回合匹配世界压测（`v2.0.0`）中，盲控 `AlwaysSafe` 虽 `40/40` 保住储备却 `0/40` 满足服务底线；实时公共协议在 `R1` 胜过孤岛与空口号（`40/40` 对 `26/40`，`p = 1.22e-4`，因单干守护者已保住 `26/40`，指标 `C1` 如实记为 `NOT_MET`），在 `R2` 靠 XOR 把储备存活从 `30/40` 提到 `40/40` 但滞后释放压低服务（`12/40` 对 `6/40`，`C2` 记为 `NOT_MET`）；在次节律冲击（存活 `0/40`、崩塌 `40/40`）、赢家自指捕获（`0/40` 反逊于分散孤岛 `17/40`）和 `78%` 混叠（`1/40` 逊于静态 `7/40` 与孤岛 `26/40`）下均如实失效；唯独把外部守护者损失接回规则（`R5b`）才恢复 `40/40`（`p = 1.82e-12`）。",
+      "paradigms": {
+        "classical_wisdom": {
+          "zh": "仓颉观迹造字、伏羲画卦；孔子「正名」与老子「道可道，非常道」之间的持久张力",
+          "en": "Origin of writing & hexagrams as shared external traces; Confucius's rectification of names held in tension with 'a Way that can be fully spoken is not the enduring Way'"
+        },
+        "modern_science": {
+          "zh": "公共知识（Common Knowledge）、复式簿记与标准计量、形式化证明助手、分布式共识协议",
+          "en": "Common knowledge, double-entry accounting & metrology, formal proof assistants, distributed consensus protocols"
+        },
+        "ai_alignment": {
+          "zh": "人机之间无守门人的可核验接口（Lean + 运行时账簿），且保留去中心化异议通道以防公共协议本身被捕获",
+          "en": "Guardian-free human–AI verifiable interfaces (Lean + runtime ledgers) paired with external dissent channels so the shared standard itself cannot capture stewardship"
+        },
+        "shared_life": {
+          "zh": "「讲道理」何以可能：有能把互补视角汇成共同可验事实的接口，且定义权不被单方垄断",
+          "en": "What makes public reasoning work: checkable shared invariants pooling complementary views, whose definitions no single winner can capture"
+        }
+      },
+      "true_overlap_en": "Externalized, checkable invariants turn complementary private views into actionable shared ground—only while coupled, timely, unaliased, and open to external loss witnesses.",
+      "true_overlap_zh": "外部化、可核验的不变量能把互补的局部视角汇成可行动的公共地面——前提是它真实耦合、及时、未混叠且向外部损失敞开。",
+      "true_divergence_en": "Shared language is never a magic cure: centralizing onto a captured or corrupted standard can silence independent local stewards and perform worse than staying siloed.",
+      "true_divergence_zh": "公共语言绝非万能药：一旦把控制权集中到被捕获或严重失真的共享标准上，反而会压制原本有效的局部守护者，结果比分散孤岛更糟。",
+      "diagnostic_question_en": "Does our shared standard pool complementary evidence faster than drain—and can local dissent still override it if the standard gets captured or noisy?",
+      "diagnostic_question_zh": "我们共享的标准有没有真正汇合互补证据、跑赢消耗？万一标准本身被捕获或失真，地方守护者还能不能拉响警报？"
+    },
+    {
+      "order": 9,
+      "id": "scale-irreducibility",
+      "zh_name": "跨阶有界",
+      "en_name": "Coarse Scales Can Hide Lethal Splits (Scale Irreducibility)",
+      "plain_zh": "高一层的宏观摘要不是低一层的无损缩写：一旦两段底层轨迹被压进同一个宏观状态、而它们的存续命运相反（纤维分裂），任何只看宏观摘要的判据都必然顾此失彼。",
+      "plain_en": "Macro summaries are not lossless compressions of micro dynamics: whenever coarse-graining merges a viable micro-history with a collapsing one (a fiber split), no macro-only criterion can be both sound and complete.",
+      "lean_anchors": [
+        "Becoming.OplaxHistory.fiberSplit_refutes_macro_viability_soundness",
+        "Becoming.DoubleKernel.guarded_oplax_sound",
+        "Becoming.exactSummary_iff_fibers"
+      ],
+      "record_ids": [
+        "oplax-history-comparison-and-relational-loss"
+      ],
+      "premises_en": "`FiberViabilitySplit` (two micro-histories sharing one macro image `chiMap u₁ = chiMap u₂` with `K u₁` and `¬ K u₂`); lifting macro safety downward requires an explicit `GuardedProof` (note: failed Beck–Chevalley surjectivity alone does not create a split if viability is constant).",
+      "premises_zh": "纤维存活性分裂 `FiberViabilitySplit`（两段微观轨迹映射到同一宏观像且一存一溃）；从宏观安全逆推微观安全必须具备显式 `GuardedProof`（注：仅关系满射失效本身若遇恒常存活性并不会自动产生分裂）。",
+      "failure_wall_en": "In real *Tribolium* flour-beetle data, micro life stages (pupae + adults) removed `0.83` residual variance vs. `0.004`, refuting our earlier 3-number macro summary (`8/10` cells); in our neural-learner tests, `51/54` rotating-PCA macro projections relapsed.",
+      "failure_wall_zh": "真实拟谷盗（面粉甲虫）数据中，微观虫态（蛹+成虫）额外消除了 `0.83` 残差方差（对比 `0.004`），反驳了早期三数宏观摘要；神经网络实验中 `51/54` 旋转 PCA 宏观投影复发崩塌。",
+      "paradigms": {
+        "classical_wisdom": {
+          "zh": "《庄子》「以管窥天」；华严「一多相容而不相混」；道家「图难于其易，为大于其细」",
+          "en": "Zhuangzi (viewing the sky through a narrow tube); Huayan (part-whole non-collapse); Daoism (addressing the great in the fine)"
+        },
+        "modern_science": {
+          "zh": "范畴论 Oplax 函子与纤维分裂、统计物理重整化群与涌现、因果抽象（Causal Abstraction）",
+          "en": "Oplax functors & fiber splits, renormalization group & emergence, causal abstraction"
+        },
+        "ai_alignment": {
+          "zh": "宏观评测基准得分一致却掩盖微观致命分支；交接摘要容量过粗必丢安全选项（`slack_handoff_tight`）",
+          "en": "Macro benchmark equivalence hiding lethal micro branches; coarse epoch handoffs losing safe options"
+        },
+        "shared_life": {
+          "zh": "「平均数一切正常」掩盖局部系统性坍塌；层层汇总上报丢失一线致命信号",
+          "en": "'Averages look healthy' masking local systemic collapse; bureaucratic aggregation erasing frontline failure signals"
+        }
+      },
+      "true_overlap_en": "Macro abstractions are trustworthy only where fibers do not split viability or are explicitly guarded.",
+      "true_overlap_zh": "宏观抽象只有在纤维不分裂存活性、或被显式跨尺度护栏兜底时才可信。",
+      "true_divergence_en": "Not all coarsening is harmful—summaries whose fibers respect all queries are exact (`exactSummary_iff_fibers`), and non-surjective projections still preserve constant viability.",
+      "true_divergence_zh": "并非一切宏观抽象都有错——纤维保等价的摘要可以完全精确（`exactSummary_iff_fibers`），非满射投影若未撞上存活性分裂也不会出错。",
+      "diagnostic_question_en": "What micro-level distinctions did our summary throw away—and could two states inside the same summary bucket have opposite fates?",
+      "diagnostic_question_zh": "我们的汇总指标扔掉了哪些微观差异？落在同一个汇总格里的底层状态，会不会一个安稳、一个正在出事？"
+    },
+    {
+      "order": 10,
+      "id": "substrate-periodic-table",
+      "zh_name": "底异律分",
+      "en_name": "Some Laws Hold Everywhere; Others Break Under Non-Commutation",
+      "plain_zh": "有些道理跨越确定性关系、经典概率乃至量子算子世界都一样成立（如商盲区与数据处理不增区分度），另一些经典直觉一遇到算子非对易就会彻底失效。",
+      "plain_en": "Core quotient-blindness and data-processing invariants hold across deterministic relations (`L1`), classical probability (`L2`), and quantum operator algebras (`L3`), whereas joint tables, non-disturbing measurement, and local Bell bounds break under non-commutation.",
+      "lean_anchors": [
+        "UniversalKernel.universal_kernel_periodic_table_synthesis",
+        "QuantumOperatorLayer.pauli_xz_no_joint_povm",
+        "QuantumOperatorLayer.three_layer_operator_synthesis"
+      ],
+      "record_ids": [
+        "universal-process-kernel-and-periodic-table",
+        "quantum-operator-layer-three-layer-architecture"
+      ],
+      "premises_en": "4-Tier Periodic Table: Tier 0a (`0`-axiom `Becoming.Frame`), Tier 0b (non-expansive DPI / contractive tubes), Tier +1 (commutativity), Tier +2/+3 (metric norms and rate semigroups).",
+      "premises_zh": "四层元素周期表：Tier 0a（零公理商盲区）、Tier 0b（非扩张 DPI 与收缩管）、Tier +1（对易域）、Tier +2/+3（度量范数与速率半群）。",
+      "failure_wall_en": "Naive non-commutative Pinsker–Petz (`0.5‖ρ - R(Φ(ρ))‖₁² ≤ ΔD`) was refuted in `QuantumOperatorLayer` by an explicit 2×2 `Z`-dephasing counterexample (`0.379793 > 0.357628`); rotated Petz recovery remains open.",
+      "failure_wall_zh": "朴素非对易 Pinsker–Petz 不等式在 `QuantumOperatorLayer` 中被显式 2×2 `Z`-退相干反例证伪（`0.379793 > 0.357628`）；旋转 Petz 恢复仍属开放问题。",
+      "paradigms": {
+        "classical_wisdom": {
+          "zh": "「常道」与「因地制宜／随缘变通」之分：分清哪些是底线常理、哪些依赖特定处境",
+          "en": "Distinguishing invariant principles (`常`) from context-bound expedients (`权` / skillful means)"
+        },
+        "modern_science": {
+          "zh": "数据处理不等式（DPI）、非对易量子力学（Bell/CHSH `2√2`、Lüders 测量扰动、不可克隆定理）",
+          "en": "Data-processing inequality (DPI), non-commutative quantum mechanics (CHSH `2√2`, Lüders measurement disturbance, no-cloning)"
+        },
+        "ai_alignment": {
+          "zh": "经典 AI 审计虽不依赖量子非对易，但审计开销与观测扰动在模型上同样进入接口代价 `ifaceDraw`（属建模类比而非量子定理）",
+          "en": "Classical AI auditing is not quantum, yet probe upkeep and observer-induced behavior shifts enter `ifaceDraw` as a modeling analogy (distinct from literal `L3` Lüders disturbance)"
+        },
+        "shared_life": {
+          "zh": "分清跨领域硬边界与换个环境就失效的局部经验捷径",
+          "en": "Separating substrate-universal hard limits from local institutional shortcuts that fail when conditions shift"
+        }
+      },
+      "true_overlap_en": "Quotient blindness and information non-creation persist across every modeled substrate; non-disturbing simultaneous observation is a commutative privilege, not a universal law.",
+      "true_overlap_zh": "商盲区与信息不可无中生有跨基底普适；而「互不干扰地同时看清一切」只是对易世界的特例，而非普适铁律。",
+      "true_divergence_en": "Quantum `L3` non-commutation (`[X, Z] ≠ 0`, `luders_disturbance_enters_ifaceDraw`) is a literal finite-dimensional operator-algebra theorem, NOT a metaphor for social ambiguity or neural nets.",
+      "true_divergence_zh": "量子 `L3` 非对易（`[X, Z] ≠ 0`）是严格的有限维算子代数定理，绝不拿来玄学比附社会现象或经典神经网络。",
+      "diagnostic_question_en": "Are we relying on a substrate-universal law—or on a special commutative shortcut that breaks in this regime?",
+      "diagnostic_question_zh": "我们依赖的究竟是跨基底普适律，还是一个在当前处境里已经失效的特例捷径？"
+    },
+    {
+      "order": 11,
+      "id": "anti-green-light",
+      "zh_name": "有限不保永安",
+      "en_name": "Finite Passing Logs Can Refute, Never Eternally Certify",
+      "plain_zh": "过去一千次检查全部亮绿灯，只能说明已检查之处尚未违约，永远不能保证明天或未读角落也安全；真正诚实的监控只会「亮红灯证伪」或「保持未决」。",
+      "plain_en": "Passing finitely many checks rules out observed violations, never future or unread ones. A sound finite monitor can refute or stay undecided, and never certifies an eternal safety premise from finite logs.",
+      "lean_anchors": [
+        "Becoming.PremiseRecognition.monitorVerdict_never_true",
+        "Becoming.PremiseRecognition.monitorVerdict_sound_refuted",
+        "Becoming.PremiseRecognition.slack_handoff_tight"
+      ],
+      "record_ids": [
+        "premise-recognition-envelope-and-refutability"
+      ],
+      "premises_en": "Sound finite-prefix monitoring over infinite/unbounded runs (`PremiseRecognition`), anytime-valid Ville e-processes, and explicit `Rule 2` model-to-world gap.",
+      "premises_zh": "无限或无界运行上的可靠有限前缀监视（`PremiseRecognition`）、任意时刻有效 Ville e-过程与显式规则二模型—世界落差。",
+      "failure_wall_en": "Runtime monitors enforce `NEVER_CERTIFIED_BY_FINITE_LOGS`; in our controlled neural ablation benchmark (`B5`), `4/11` pre-registered predictions failed, showing low collapse rates alone can mask blind throttling (`J = 0.000`).",
+      "failure_wall_zh": "运行时强制输出 `NEVER_CERTIFIED_BY_FINITE_LOGS`；在神经对照消融实验中，11 项预注册预测有 4 项失效，说明单看低崩塌率也会掩盖毫无信息的盲目限流。",
+      "paradigms": {
+        "classical_wisdom": {
+          "zh": "老子「道可道，非常道」；《易经》「君子终日乾乾，夕惕若厉」；苏格拉底自知无知",
+          "en": "Laozi ('道可道，非常道' — a Way that can be fully spoken is not the enduring Way); I Ching (ongoing vigilance); Socratic epistemic humility"
+        },
+        "modern_science": {
+          "zh": "波普尔可证伪性、归纳问题（休谟）、任意时刻有效序贯检验（Ville / Shafer / Ramdas）",
+          "en": "Popperian falsifiability, Hume's problem of induction, anytime-valid e-processes (Ville / Shafer / Ramdas)"
+        },
+        "ai_alignment": {
+          "zh": "过了一百个安全基准测试≠模型永远安全；必须以持续在线证伪与可撤回门控取代一次性发证",
+          "en": "Passing 100 pre-deployment evals never certifies eternal safety; replace one-shot certificates with continuous online refutation"
+        },
+        "shared_life": {
+          "zh": "「至今没出过事」不是安全证明；任何制度地图都必须留出纠错与反驳接口",
+          "en": "'Nothing has broken so far' is not proof of safety; every map and institution must keep falsification doors open"
+        }
+      },
+      "true_overlap_en": "Finite evidence can catch real violations with precision, yet never closes the future against unread failure modes.",
+      "true_overlap_zh": "有限证据可以精准捕获真实违规，但永远无法替未来和盲区签发永久免死金牌。",
+      "true_divergence_en": "Anti-green-light humility is a discipline floor, NOT paralysis or nihilism: anytime-valid refutation still enables timely action inside the viability cone.",
+      "true_divergence_zh": "反绿灯谦卑是工作底线，绝非怀疑主义或无所作为——及时证伪恰恰让系统得以在存活性锥内果断转向。",
+      "diagnostic_question_en": "What observable failure would force us to admit our current safety premise is wrong—and is anything actually watching for it?",
+      "diagnostic_question_zh": "究竟什么可观测的事实会逼我们承认当前的安全假设错了？现在真有机制在盯着它吗？"
+    },
+    {
+      "order": 12,
+      "id": "not-entails-shengsheng",
+      "zh_name": "理不代德",
+      "en_name": "Dynamics Never Dictate Whose Loss Counts (The Ethics of 生生)",
+      "plain_zh": "一切数学与动力学都能算清谁在取用、谁会崩塌、谁在承受代价，却永远无法替任何人推出「你应当在乎那些伤了也不会反噬你的弱者」——把单向损失算进来，是人与 AI 清醒作出的生生之选。",
+      "plain_en": "Dynamics map what lasts, locks, or breaks—and who bears each loss—yet a dynamical law that never mentions evaluative scope cannot fix it (`not_entails`). Counting one-way dependents whose harm never returns is our explicit open commitment: the ethics of 生生.",
+      "lean_anchors": [
+        "Becoming.ReadsOnlyDynamics.not_entails",
+        "Becoming.EvaluativeIndependence.Independent.cannot_entail_dep",
+        "QuantumOperatorLayer.three_layer_evaluative_independence_synthesis",
+        "Becoming.SharedGrammarCoordination.shared_grammar_one_way_firewall"
+      ],
+      "record_ids": [
+        "what-the-dynamics-leave-open",
+        "evaluative-independence-universal"
+      ],
+      "premises_en": "Structural parameter independence: a satisfiable predicate over dynamics alone does not read the evaluative parameter (`Significance`, course order, weighting, or context) and therefore cannot exclude a rival assignment; proved identically across `L1`, `L2`, and `L3`.",
+      "premises_zh": "结构参数独立性：凡仅关于动力学的已满足谓词均不读取评估参数（意义、历程序、权重或语境），因而无法排除违背关切目标的对手赋值；在 `L1`、`L2` 与 `L3` 上完全一致成立。",
+      "failure_wall_en": "Illustrated (not proved—it is a logical theorem!) in our lake-fishery LLM scenario (`IN1`: fishers preserved the untold mussel bed `0/10`; told + 生生 scope `8/10` on `gpt-5.4-mini`, `1/10` on `gpt-4.1-mini`) and our stochastic `R3` coordination benchmark (`LiveDaoliProtocol` `40/40` joint / `0/40` dep vs. `LiveDaoli_ShengSheng` `40/40` both).",
+      "failure_wall_zh": "作为逻辑定理它不靠实验证明，但在湖泊渔民情景（`IN1`：未告知贻贝床保住 `0/10`；告知+生生范围下 `gpt-5.4-mini` 为 `8/10`、`gpt-4.1-mini` 仅 `1/10`）与随机 `R3` 协调压测（自保协议 `40/40` 共有/`0/40` 依存 对 生生协议 `40/40` 双保）中得到清晰映照。",
+      "paradigms": {
+        "classical_wisdom": {
+          "zh": "《易传》「生生之谓易」；《论语》「己所不欲，勿施于人」；佛家慈悲（karuṇā）；黄金律诸传统（各具独特形上根基，并非同源等价）",
+          "en": "I Ching ('生生之谓易', life generating life); Analects 15.24 (reciprocity); Buddhist compassion (karuṇā); Golden Rule traditions (each with its own distinct grounding)"
+        },
+        "modern_science": {
+          "zh": "元伦理学与形式决策论：休谟「实然—应然」鸿沟（Is–Ought）、帕累托局部序与不可比混合路径、现代元伦理学（Hare / Parfit）",
+          "en": "Meta-ethics & formal decision theory: Hume's Is–Ought gap, Pareto partial orders & mixed courses, modern meta-ethics (Hare, Parfit)"
+        },
+        "ai_alignment": {
+          "zh": "工具理性与物理存活推不出仁慈；AI 对齐不能指望能力提升自动生出善意，必须显式写入受影响方见证与生生承诺",
+          "en": "Instrumental survival never auto-generates benevolence; alignment cannot wait for intelligence to entail care—affected-party scope must be explicitly built in"
+        },
+        "shared_life": {
+          "zh": "看清道理（理）让人不自毁，选择把无力反噬的弱者与后代也算进来（生生），才让理活成了智慧（Wisdom）",
+          "en": "Seeing invariants (`理`) prevents self-ruin; choosing to count voiceless dependents and future life (`生生`) turns structure into wisdom"
+        }
+      },
+      "true_overlap_en": "Once interdependence is visible, many ethical traditions invite widening concern beyond immediate self-return to ask who else bears the cost.",
+      "true_overlap_zh": "看清万物相依之后，许多伦理传统都邀请我们把视野拓出眼前自保，追问还有谁在替我们的选择承担代价。",
+      "true_divergence_en": "Theistic traditions (e.g., Christianity, Islam) ground moral duty in transcendent command, whereas our Lean framework asserts no external 'should' above becoming (`not_entails`). Moreover, mutual reciprocity alone does not logically force counting a strictly one-way dependent who can never reciprocate—and no theorem weighs mixed courses where one life opens and another closes.",
+      "true_divergence_zh": "有神论传统（如基督教、伊斯兰教）将义务根植于超越律令，而本框架在动力学之上不设悬空「应该」（`not_entails`）；且朴素的「互惠推己」本身在逻辑上也不自动覆盖永无回馈的单向依存者；凡利弊交织的混合路径，没有任何定理替任何人强行裁决。",
+      "diagnostic_question_en": "Who bears the one-way losses of this course whose harm will never bounce back onto us—and are we choosing to count them?",
+      "diagnostic_question_zh": "这条路造成了哪些「永远不会反噬到我们自己头上」的单向损失？是谁在承担，我们选择把他们算进来吗？"
+    }
+  ]
+}
