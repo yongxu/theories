@@ -178,7 +178,7 @@ def _build_synthetic_repo(root: Path, *, post_surgery_clean: bool = True) -> dic
     )
 
     periph_entries = []
-    for i in range(19):
+    for i in range(20):
         mod = f"PeriphMod{i:02d}"
         src_rel = f"periph_{i:02d}/{mod}.lean"
         rec_rel = f"periph_{i:02d}/{mod.lower()}-verification.json"
@@ -188,8 +188,10 @@ def _build_synthetic_repo(root: Path, *, post_surgery_clean: bool = True) -> dic
             layer, pkg = "L3-operator", "BecomingQuantum"
         elif i < 17:
             layer, pkg = "bridges-domain", "BecomingBridges"
-        else:
+        elif i < 19:
             layer, pkg = "bridges-legacy", "BecomingLegacyBridges"
+        else:
+            layer, pkg = "L0-universal", "BecomingUniversal"
         src_body = f"-- {mod}\ntheorem ok_{i} : True := trivial\n"
         _write_text(lean_root / src_rel, src_body)
         _write_json(
@@ -211,7 +213,7 @@ def _build_synthetic_repo(root: Path, *, post_surgery_clean: bool = True) -> dic
                 "layer": layer,
                 "package": pkg,
                 "toolchain": expected_tc,
-                "mathlib": i < 17,
+                "mathlib": (i < 17 or i == 19),
                 "source": src_rel,
                 "receipt": rec_rel,
                 "checker": f"periph_{i:02d}/check.py",
@@ -310,8 +312,8 @@ class FoundationFreezeVerifierTest(unittest.TestCase):
         )
         self.assertTrue(report["tier_a_core"]["core_compiles_from_prelude"])
         self.assertEqual(report["tier_a_core"]["remaining_unpinned_market_names"], [])
-        self.assertEqual(report["tier_b_periphery"]["total"], 19)
-        self.assertEqual(report["tier_b_periphery"]["unique_modules"], 19)
+        self.assertEqual(report["tier_b_periphery"]["total"], 20)
+        self.assertEqual(report["tier_b_periphery"]["unique_modules"], 20)
         self.assertEqual(report["tier_b_periphery"]["stale_count"], 0)
         self.assertEqual(report["tier_c"]["missing_paths"], [])
         self.assertEqual(report["open_frontier"]["ranked_open_items_missing"], [])
@@ -437,7 +439,7 @@ class FoundationFreezeVerifierTest(unittest.TestCase):
             self.assertIn("PeriphMod01", rep_alias["tier_b_periphery"]["stale"])
 
             dup_manifest = copy.deepcopy(orig_manifest)
-            dup_manifest["modules"] = [copy.deepcopy(orig_manifest["modules"][0]) for _ in range(19)]
+            dup_manifest["modules"] = [copy.deepcopy(orig_manifest["modules"][0]) for _ in range(20)]
             _write_json(manifest_path, dup_manifest)
             rep_dup = cff.evaluate_freeze(root, strict_post_surgery=False)
             self.assertFalse(rep_dup["base_invariants_ok"])
@@ -451,42 +453,42 @@ class FoundationFreezeVerifierTest(unittest.TestCase):
             manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
             lean_root = manifest_path.parent
 
-            src19 = "periph_19/PeriphMod19.lean"
-            rec19 = "periph_19/periphmod19-verification.json"
-            body19 = "-- PeriphMod19\ntheorem ok_19 : True := trivial\n"
-            _write_text(lean_root / src19, body19)
+            src20 = "periph_20/PeriphMod20.lean"
+            rec20 = "periph_20/periphmod20-verification.json"
+            body20 = "-- PeriphMod20\ntheorem ok_20 : True := trivial\n"
+            _write_text(lean_root / src20, body20)
             _write_json(
-                lean_root / rec19,
+                lean_root / rec20,
                 {
                     "status": "passed",
                     "utc": "20261126T161000.000000Z",
                     "toolchain": "leanprover/lean4:v4.30.0-rc2",
-                    "bridge_module": "PeriphMod19",
-                    "modules": [{"module": "PeriphMod19"}],
-                    "source_paths": {"PeriphMod19": src19},
-                    "source_sha256": {"PeriphMod19": _sha256(body19)},
+                    "bridge_module": "PeriphMod20",
+                    "modules": [{"module": "PeriphMod20"}],
+                    "source_paths": {"PeriphMod20": src20},
+                    "source_sha256": {"PeriphMod20": _sha256(body20)},
                 },
             )
             manifest["modules"].append(
                 {
-                    "module": "PeriphMod19",
+                    "module": "PeriphMod20",
                     "region": "knowing",
                     "layer": "L2-continuous",
                     "package": "BecomingMath",
                     "toolchain": "leanprover/lean4:v4.30.0-rc2",
                     "mathlib": True,
-                    "source": src19,
-                    "receipt": rec19,
-                    "checker": "periph_19/check.py",
-                    "record": "rec-19",
+                    "source": src20,
+                    "receipt": rec20,
+                    "checker": "periph_20/check.py",
+                    "record": "rec-20",
                 }
             )
             _write_json(manifest_path, manifest)
 
             rep = cff.evaluate_freeze(root, strict_post_surgery=False)
             self.assertFalse(rep["base_invariants_ok"])
-            self.assertTrue(any("expected exactly 19" in e for e in rep["base_errors"]))
-            self.assertTrue(any("expected exactly 17" in e for e in rep["base_errors"]))
+            self.assertTrue(any("expected exactly 20" in e for e in rep["base_errors"]))
+            self.assertTrue(any("expected exactly 18" in e for e in rep["base_errors"]))
 
     def test_tamper_tier_c_missing_suite_rejected(self) -> None:
         with tempfile.TemporaryDirectory(prefix="freeze-tier-c-") as tmp:
@@ -2502,14 +2504,14 @@ class FoundationFreezeVerifierTest(unittest.TestCase):
             _write_text(lake_path, lake_orig)
 
             # 4. Non-closed L0 kernel (kernel module importing downstream L1 module)
-            world_path = lean_root / "becoming/Becoming/World.lean"
-            world_orig = world_path.read_text(encoding="utf-8")
-            world_bad = "import Becoming.MasterSpine\n" + world_orig
-            _write_text(world_path, world_bad)
+            frame_path = lean_root / "becoming/Becoming/Frame.lean"
+            frame_orig = frame_path.read_text(encoding="utf-8")
+            frame_bad = "import Becoming.MasterSpine\n" + frame_orig
+            _write_text(frame_path, frame_bad)
             verif_path = root / spec["paths"]["core_verification"]
             verif_orig = json.loads(verif_path.read_text(encoding="utf-8"))
             verif_bad = copy.deepcopy(verif_orig)
-            verif_bad["source_sha256"]["Becoming.World"] = _sha256(world_bad)
+            verif_bad["source_sha256"]["Becoming.Frame"] = _sha256(frame_bad)
             _write_json(verif_path, verif_bad)
             rep_kern = cff.evaluate_freeze(root, strict_post_surgery=False)
             self.assertFalse(rep_kern["base_invariants_ok"])

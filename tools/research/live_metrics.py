@@ -77,6 +77,7 @@ def periphery_metrics(root: Path = ROOT) -> dict[str, str]:
     mods = m.get('modules') or []
     mathlib = sum(1 for x in mods if x.get('mathlib') is True)
     non_mathlib = len(mods) - mathlib
+    l0_universal = sum(1 for x in mods if x.get('layer') == 'L0-universal')
     l2_continuous = sum(1 for x in mods if x.get('layer') == 'L2-continuous')
     l3_operator = sum(1 for x in mods if x.get('layer') == 'L3-operator')
     bridges_domain = sum(1 for x in mods if x.get('layer') == 'bridges-domain')
@@ -87,6 +88,7 @@ def periphery_metrics(root: Path = ROOT) -> dict[str, str]:
         'total': str(len(mods)),
         'mathlib': str(mathlib),
         'non_mathlib': str(non_mathlib),
+        'l0_universal': str(l0_universal),
         'l2_continuous': str(l2_continuous),
         'l3_operator': str(l3_operator),
         'bridges_domain': str(bridges_domain),

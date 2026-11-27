@@ -254,9 +254,9 @@ SPEC = {
             'dashed crimson not_entails firewall (given >=1 standpoint & formation, no satisfiable dynamics-only law entails Unrestricted for every significance); '
             'Tier D Layer 3 ethics of 生生, 1,183 wisdom crosswalk entries, and human cold-read boundary.'
         ),
-        'subtitle': 'Four tiers supporting 3 alignment layers & 3 semantic layers (Relations -> Classical Prob -> Non-Commutative Operators · unified v4.30.0-rc2)',
-        'metrics_1': '444 closure (423 core, 13 L0 kernel) · 31,655 decls · 22,334 thms · 0 axioms (v4.30.0-rc2) · 608 results (577 checked)',
-        'metrics_2': '19 periphery (17 Mathlib + 2 non-Mathlib, 0 stale) · 240 dynamics (8 families) · 66 bound tests · 4 situations · 1,183 crosswalk',
+        'subtitle': 'Four tiers supporting 3 alignment layers & 3 semantic layers (Relations -> Classical Prob -> Operators + Tier 0b UniversalKernel · v4.30.0-rc2)',
+        'metrics_1': '444 closure (423 core, 11 L0 kernel) · 31,750 decls · 22,390 thms · 0 axioms (v4.30.0-rc2) · 609 results (578 checked)',
+        'metrics_2': '20 extensions (1 L0-univ + 9 L2 + 1 L3 + 7 domain + 2 legacy, 0 stale) · 241 dynamics (8 families) · 68 bound tests · 4 situations · 1,183 crosswalk',
         'l1a_head': 'TIER A  ·  0-AXIOM RELATIONAL CORE (Supports Layers 1 & 2 · Init-only, 0 sorry, no Mathlib)',
         'root_title': 'One Relational Root: Condition (缘) · Class (类) · Continuation (续)',
         'root_sub': 'Grammar · World · Web · Flow · WayUnderARule — what persists is re-made step by step',
@@ -284,9 +284,9 @@ SPEC = {
         'sharp_sub1': 'CE01–CE10, CE14, WaterTank, slackDist',
         'sharp_sub2': 'separate countermodels dropping individual safeguards',
         'bridge_note': 'downstream imports only — 0-axiom core stays isolated',
-        'l1b_head': 'TIER B  ·  ISOLATED 19-MODULE PERIPHERY (17 Mathlib + 2 non-Mathlib, 0 stale) & STANDALONE TRACKS',
-        'periph_leaf_title': 'Shared Mathlib Leaf: FiniteProbKrylov (v4.30.0-rc2)',
-        'periph_leaf_sub': 'FinDist · TV metric · Krylov rank stabilization · FiberLumpable B1–B2 join',
+        'l1b_head': 'TIER B  ·  20-MODULE LAYERED STACK (18 Mathlib incl. UniversalKernel + 2 legacy, 0 stale) & STANDALONE TRACKS',
+        'periph_leaf_title': 'Tier 0b UniversalKernel (#20) & Shared Leaf FiniteProbKrylov',
+        'periph_leaf_sub': 'Universal DPI · ContractiveTube -> Viability.Kernel · 4-Tier Periodic Table · FinDist / Krylov',
         'periph_boxes': [
             ('ObservationalFidelity', 'TV floor, Dobrushin, 0-TV split'),
             ('SurvivalDistinguishability', 'All mode words <= |S|-1'),
@@ -359,9 +359,9 @@ SPEC = {
             '（66 绑定检验中 4 败 20 混 5 过 37 其他、B4 25–50% 崩溃、B5 4/11 预测失败、Wave 2 B1/B2 边界、Wave 4 BBP 对照、16/16 证据重放）；'
             '虚线深红 not_entails 防火墙（在至少一立场与一形成前提下，无只读动力学可满足律对一切意义蕴涵 Unrestricted）；层级 D 为第 3 层“生生”伦理、1,183 条智慧对照表与待人工冷读边界。'
         ),
-        'subtitle': '四重核验层级支撑三协同层与三层语义（关系 -> 经典概率 -> 非对易算子代数 QuantumOperatorLayer · 统一 v4.30.0-rc2）',
-        'metrics_1': '核心：444 闭包（423 核心，13 L0 核）· 31,655 声明 · 22,334 定理 · 0 公理（v4.30.0-rc2）· 608 登记（577 已核）',
-        'metrics_2': '19 外围（17 Mathlib + 2 非 Mathlib，0 过期）· 240 条动态（8 族）· 66 项绑定检验 · 4 情境 · 1,183 条智慧对照',
+        'subtitle': '四重核验层级支撑三协同层与三层语义（关系 -> 经典概率 -> 非对易算子 + Tier 0b 通用核 UniversalKernel · v4.30.0-rc2）',
+        'metrics_1': '核心：444 闭包（423 核心，11 L0 核）· 31,750 声明 · 22,390 定理 · 0 公理（v4.30.0-rc2）· 609 登记（578 已核）',
+        'metrics_2': '20 扩展（1 L0 通用 + 9 连续 + 1 L3 + 7 领域 + 2 遗留，0 过期）· 241 条动态（8 族）· 68 项绑定检验 · 4 情境 · 1,183 条智慧对照',
         'l1a_head': '层级 A  ·  零公理关系核心（支撑第 1–2 层 · 仅引入 Init，0 sorry，不含 Mathlib）',
         'root_title': '单一关系之根：缘（条件）· 类（同）· 续（延续）',
         'root_sub': 'Grammar · World · Web · Flow · WayUnderARule —— 凡持久者皆随步复造',
@@ -389,9 +389,9 @@ SPEC = {
         'sharp_sub1': 'CE01–CE10、CE14、WaterTank、slackDist',
         'sharp_sub2': '逐条拆去前提之分立具象反模型',
         'bridge_note': '仅向下游单向引入 —— 零公理核心保持严格隔离',
-        'l1b_head': '层级 B  ·  孤立的 19 模块外围（17 Mathlib + 2 非 Mathlib，0 过期）与独立核验轨',
-        'periph_leaf_title': '共享 Mathlib 基叶：FiniteProbKrylov（v4.30.0-rc2）',
-        'periph_leaf_sub': 'FinDist · TV 度量 · Krylov 秩稳定 · FiberLumpable B1–B2 汇合',
+        'l1b_head': '层级 B  ·  20 模块分层扩展（18 Mathlib 含通用核 UniversalKernel + 2 遗留，0 过期）与独立核验轨',
+        'periph_leaf_title': 'Tier 0b 通用过程核 UniversalKernel (#20) 与共享基叶 FiniteProbKrylov',
+        'periph_leaf_sub': '跨基底 DPI · 收缩管 -> Viability.Kernel · 四层周期表 · FinDist / Krylov',
         'periph_boxes': [
             ('ObservationalFidelity', 'TV 下界、Dobrushin、零TV分裂'),
             ('SurvivalDistinguishability', '长度 <= |S|-1 之全部模态词'),
@@ -461,14 +461,15 @@ def build_svg(lang: str) -> str:
     ln, pm, rt, at, rc = m['lean'], m['periphery'], m['runtime'], m['atlas'], m['records']
     s = dict(SPEC[lang])
     if lang == 'en':
-        kmods = ln.get('kernel_modules') or '13'
+        kmods = ln.get('kernel_modules') or '11'
         s['metrics_1'] = (
             f"{ln['closure_modules']} closure ({ln['core_modules']} core, {kmods} L0 kernel) · "
             f"{ln['declarations']} decls · {ln['theorems']} thms · {ln['axioms']} axioms "
             f"({ln['toolchain']}, run {ln['receipt']}) · {rc['registered']} results ({rc['checked']} checked)"
         )
         s['metrics_2'] = (
-            f"{pm['total']} extensions ({pm.get('l2_continuous', 9)} L2-cont + {pm.get('bridges_domain', 7)} domain + {pm.get('bridges_legacy', 2)} legacy, 0 stale) · "
+            f"{pm['total']} extensions ({pm.get('l0_universal', 1)} L0-univ + {pm.get('l2_continuous', 9)} L2 + "
+            f"{pm.get('l3_operator', 1)} L3 + {pm.get('bridges_domain', 7)} domain + {pm.get('bridges_legacy', 2)} legacy, 0 stale) · "
             f"{at['dynamics']} dynamics ({at['families']} families) · {at['bindings']} bound tests · "
             f"{at['situations']} situations · {at['crosswalk']} crosswalk"
         )
@@ -478,14 +479,15 @@ def build_svg(lang: str) -> str:
             f"(stdlib only, zero scripts, zero external URLs). Live receipt {ln['receipt']}."
         )
     else:
-        kmods = ln.get('kernel_modules') or '13'
+        kmods = ln.get('kernel_modules') or '11'
         s['metrics_1'] = (
             f"核心：{ln['closure_modules']} 闭包（{ln['core_modules']} 核心，{kmods} L0 核）· "
             f"{ln['declarations']} 声明 · {ln['theorems']} 定理 · {ln['axioms']} 公理"
             f"（{ln['toolchain']}，回执 {ln['receipt']}）· {rc['registered']} 登记（{rc['checked']} 已核）"
         )
         s['metrics_2'] = (
-            f"{pm['total']} 扩展（{pm.get('l2_continuous', 9)} 连续 + {pm.get('bridges_domain', 7)} 领域桥 + {pm.get('bridges_legacy', 2)} 遗留桥，0 过期）· "
+            f"{pm['total']} 扩展（{pm.get('l0_universal', 1)} L0 通用 + {pm.get('l2_continuous', 9)} 连续 + "
+            f"{pm.get('l3_operator', 1)} L3 + {pm.get('bridges_domain', 7)} 领域 + {pm.get('bridges_legacy', 2)} 遗留，0 过期）· "
             f"{at['dynamics']} 条动态（{at['families']} 族）· {at['bindings']} 项绑定检验 · "
             f"{at['situations']} 情境 · {at['crosswalk']} 条智慧对照"
         )

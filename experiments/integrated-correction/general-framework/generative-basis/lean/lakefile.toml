@@ -39,7 +39,7 @@ roots = ["SupportNecessity"]
 [[lean_lib]]
 name = "BecomingKernel"
 srcDir = "becoming"
-roots = ["Becoming.World", "Becoming.RelSpan", "Becoming.CoreHelpers", "Becoming.Viability"]
+roots = ["Becoming.RelSpan", "Becoming.CoreHelpers", "Becoming.Viability"]
 
 [[lean_lib]]
 name = "Becoming"
@@ -99,6 +99,13 @@ roots = ["MovingFeatureCone"]
 name = "QuantumOperatorLayer"
 srcDir = "quantum-operator-layer"
 roots = ["QuantumOperatorLayer"]
+
+# --- L0-Universal Cross-Substrate Kernel (Mathlib) ---
+
+[[lean_lib]]
+name = "UniversalKernel"
+srcDir = "universal-kernel"
+roots = ["UniversalKernel"]
 
 # --- Domain Bridges (Mathlib) ---
 

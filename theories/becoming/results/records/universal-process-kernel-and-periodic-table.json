@@ -1,0 +1,326 @@
+{
+  "schema_version": 2,
+  "id": "universal-process-kernel-and-periodic-table",
+  "title": {
+    "en": "Two-tier universal process kernel, 4-tier periodic table, and Rule-2-bounded cross-language map"
+  },
+  "kind": "theorem",
+  "status": "recorded-checked",
+  "family": "F01",
+  "reviewed_at_utc": "2026-11-27T02:36:00+00:00",
+  "statement": {
+    "en": "UniversalKernel (Tier 0b, Tier B #20, 5 modules, 34 theorems) pairs with Init-only Becoming.Frame (Tier 0a, 11-module L0 kernel) to prove substrate-universal DPI and contractive viability, separate four Tier +1 boundaries, and ground a 5-domain Rule-2 map."
+  },
+  "laws": [
+    {
+      "en": "Tier 0a (Becoming.Frame, 0-axiom Init-only below L1/L2/L3): Factorizing certificate characterization (factorizing_cert_iff_respects) and general quotient blindness (agree_refutes_factorizing_cert) prove that any guard split across an agreement relation Agree refutes every Agree-respecting monitor; widening heals iff it breaks Agree (widening_heals_iff, widening_heals_pair_breaks_agree). SeamLoop.agree_refutes_factorizing_cert and L3 commutant drains both invoke Frame downward while detaching Becoming.World and Becoming.Witnesses from BecomingKernel (13 -> 11 modules via singleProcess).",
+      "declarations": [
+        "Becoming.singleProcess",
+        "Becoming.Respects",
+        "Becoming.factorizing_cert_iff_respects",
+        "Becoming.agree_refutes_factorizing_cert",
+        "Becoming.widening_heals_iff",
+        "Becoming.widening_heals_pair_breaks_agree",
+        "Becoming.SeamLoop.agree_refutes_factorizing_cert"
+      ]
+    },
+    {
+      "en": "Tier 0b Universal Laws (UniversalKernel.Base & UniversalKernel.UniversalLaws): Typed operational maps AdmissibleMap S T and distinguishability pseudometrics satisfy identity, compositional, iterative non-expansive DPI (dpi_id, dpi_comp, dpi_iter), and strict alpha-contractive scaling (contractive_iter); ContractiveTube constructively builds Becoming.Viability.Certificate (detProcess T.step) T.viable T.tubeSet without assuming an external certificate (ContractiveTube.toViabilityInvariant, ContractiveTube.toViabilityCertificate, ContractiveTube.certifies_kernel); L3 Type I subalgebra commutant-drain splits LocalSubalgebraAgree on quantumExpectGuard B and directly calls Becoming.agree_refutes_factorizing_cert and Becoming.widening_heals_iff (l3_commutant_drain_viability_split, l3_commutant_widening_heals); standalone MetaethicalFirewallWitness pairs an inhabited descriptive law with an adverse evaluation via MasterSpine.masterSpine_cannot_entail_unrestricted (metaethical_firewall_universal).",
+      "declarations": [
+        "UniversalKernel.detProcess",
+        "UniversalKernel.AdmissibleMap",
+        "UniversalKernel.Distinguishability",
+        "UniversalKernel.IsNonExpansiveDPI",
+        "UniversalKernel.IsContractiveMap",
+        "UniversalKernel.ContractiveTube",
+        "UniversalKernel.MetaethicalFirewallWitness",
+        "UniversalKernel.dpi_id",
+        "UniversalKernel.dpi_comp",
+        "UniversalKernel.dpi_iter",
+        "UniversalKernel.contractive_iter",
+        "UniversalKernel.ContractiveTube.tubeSet",
+        "UniversalKernel.ContractiveTube.toViabilityInvariant",
+        "UniversalKernel.ContractiveTube.toViabilityCertificate",
+        "UniversalKernel.ContractiveTube.certifies_kernel",
+        "UniversalKernel.LocalSubalgebraAgree",
+        "UniversalKernel.quantumExpectGuard",
+        "UniversalKernel.WidenedSubalgebraAgree",
+        "UniversalKernel.l3_commutant_drain_viability_split",
+        "UniversalKernel.l3_commutant_widening_heals",
+        "UniversalKernel.metaethical_firewall_universal"
+      ]
+    },
+    {
+      "en": "4-Tier Periodic Table Tier +1 Separations (UniversalKernel.PeriodicTable): Separates four classical/commutative predicates cleanly without conflation via OR: (1) JointPOVMCompatiblePair (commuting observables succeed via l3_commuting_joint_compatible vs. Pauli X/Z failure l3_pauli_not_joint_povm_compatible); (2) ProjectiveNonDisturbing (l3_nondisturb_iff_commutes vs. l3_pauliZ_not_nondisturbing); (3) UniversalBellLocality (l2_lhv_bell_local, l2_diagonal_bell_local, l3_separable_bell_local vs. Bell CHSH 2*sqrt(2) > 2 in l3_full_quantum_violates_bell_local); (4) UniversalBroadcastable (l2_classical_universal_broadcastable via diagonal pushforward vs. rational trace-distance proof l3_no_universal_quantum_cloning showing no qubit CPTP KrausChannel clones |0><0| and |+><+|).",
+      "declarations": [
+        "UniversalKernel.JointPOVMCompatiblePair",
+        "UniversalKernel.l3_commuting_joint_compatible",
+        "UniversalKernel.l3_pauli_not_joint_povm_compatible",
+        "UniversalKernel.ProjectiveNonDisturbing",
+        "UniversalKernel.l3_nondisturb_iff_commutes",
+        "UniversalKernel.l3_pauliZ_not_nondisturbing",
+        "UniversalKernel.UniversalBellLocality",
+        "UniversalKernel.l2_lhv_bell_local",
+        "UniversalKernel.l2_diagonal_bell_local",
+        "UniversalKernel.l3_separable_bell_local",
+        "UniversalKernel.l3_full_quantum_violates_bell_local",
+        "UniversalKernel.UniversalBroadcastable",
+        "UniversalKernel.classicalDiagBroadcast",
+        "UniversalKernel.l2_classical_universal_broadcastable",
+        "UniversalKernel.l3_no_universal_quantum_cloning"
+      ]
+    },
+    {
+      "en": "Cross-Layer Instances, Downward TV-DPI Derivation & Root Synthesis (UniversalKernel.Instances & UniversalKernel): Embeds L1 via trivial discrete {0,1} metric and SeamLoop downward bridge (discreteDistinguishability, l1_discrete_map_trivial_dpi, l1InvariantTube, l1_seamloop_factorizing_via_frame); proves classical finite-kernel TV data processing downward from QuantumOperatorLayer.traceDist_data_processing via diagState_traceDist_eq_tvDist and kernelToKraus_applyDensity_diag (l2_kernel_tv_dpi_from_quantum); builds generic metric contraction tubes (metricLaxContractiveTube); establishes non-expansive DPI for all CPTP KrausChannels (l3_kraus_obeys_dpi) and strict (1 - lam) contractive viability tubes for depolarizing replacer maps mixDensity (l3_mixDensity_contractive, l3MixDensityContractiveTube); and unifies all components in universal_kernel_periodic_table_synthesis.",
+      "declarations": [
+        "UniversalKernel.discreteDistinguishability",
+        "UniversalKernel.l1_discrete_map_trivial_dpi",
+        "UniversalKernel.l1InvariantTube",
+        "UniversalKernel.l1_seamloop_factorizing_via_frame",
+        "UniversalKernel.l2FinDistMetric",
+        "UniversalKernel.l2FinKernelMap",
+        "UniversalKernel.l2_kernel_tv_dpi_from_quantum",
+        "UniversalKernel.metricLaxContractiveTube",
+        "UniversalKernel.l3DensityMetric",
+        "UniversalKernel.l3KrausMap",
+        "UniversalKernel.l3_kraus_obeys_dpi",
+        "UniversalKernel.mixDensity",
+        "UniversalKernel.l3_mixDensity_contractive",
+        "UniversalKernel.l3MixDensityContractiveTube",
+        "UniversalKernel.universal_kernel_periodic_table_synthesis"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "en": "Tier 0a (Becoming.Frame) is 0-axiom Init-only inside BecomingKernel (11 modules, receipt becoming-checks/20261127T014801.947152Z). Tier 0b (UniversalKernel, Tier B #20, package BecomingUniversal, layer L0-universal) compiles under unified Lean v4.30.0-rc2 + Mathlib ea11ccc0c5c7c4c562742e918fe2e0b2814a58aa using standard axioms [Classical.choice, Quot.sound, propext] across 5 modules (34 theorems, 69 declarations)."
+    },
+    {
+      "en": "ContractiveTube requires bounded one-step contraction relative to reference (0 <= alpha < 1, 0 <= eps, alpha * radius + eps <= radius) and tube soundness into viable; L3 commutant-drain split assumes finite Type I sector multiplicity (j0 != j1)."
+    }
+  ],
+  "does_not_show": [
+    {
+      "kind": "scope",
+      "en": "Lifting deterministic L1 states onto discreteDistinguishability ({0,1} via classical decidability) makes every deterministic function trivially non-expansive because x = y -> f x = f y; nontrivial quantitative DPI starts at L2 (tvDist) and L3 (traceDist). General unitary/identity CPTP channels satisfy non-expansive DPI (coeff = 1) but fail strict contraction (ContractiveTube requires alpha < 1)."
+    },
+    {
+      "kind": "correspondence",
+      "en": "Rule-2 5-domain cross-language public map (AI alignment oversight, cybernetics, statistical inference/information geometry, institutional commons, and explicit human/AI Daoist/process reading under Rule 1) specifies fallible empirical recognition criteria (Premises, Theorem, Falsifier); Lean never proves that a live system satisfies those premises."
+    },
+    {
+      "kind": "scope",
+      "en": "MetaethicalFirewallWitness proves via MasterSpine.masterSpine_cannot_entail_unrestricted that inhabited descriptive dynamics leave Becoming.Unrestricted unentailed across arbitrary evaluations; Daoist/classical 生生 / 道可道 connections remain explicit interpretive readings rather than proved equivalences."
+    }
+  ],
+  "counterexamples": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/universal-kernel/UniversalKernel/PeriodicTable.lean",
+      "detail": {
+        "en": "l3_pauli_not_joint_povm_compatible, l3_pauliZ_not_nondisturbing, l3_full_quantum_violates_bell_local, and l3_no_universal_quantum_cloning witness the four distinct Tier +1 breaks separating commutative/classical systems from full Type I operator dynamics."
+      }
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/universal-kernel/UniversalKernel/UniversalLaws.lean",
+      "detail": {
+        "en": "l3_commutant_drain_viability_split witnesses a Type I commutant-local drain invisible to all localSubalgebra observables, directly calling Tier 0a Becoming.agree_refutes_factorizing_cert."
+      }
+    },
+    {
+      "path": "tools/research/tests/test_universal_kernel_tampers.py",
+      "detail": {
+        "en": "Negative Lean tamper suite rejecting alpha = 1 non-contractive ContractiveTube, omitted Respects hypothesis in agree_refutes_factorizing_cert, and invalid rank-deficient PSD cloning witness, plus Expr.getUsedConstantsAsSet kernel verification of Rule 9 downward calls."
+      }
+    }
+  ],
+  "standard_boundaries": [
+    "no-ethical-premise-core-axiom-free",
+    "no-evaluation",
+    "discrete-steps",
+    "formal-not-empirical",
+    "names-provisional",
+    "omission-not-refutation"
+  ],
+  "validation_scope": {
+    "en": "AI-written (27 November 2026); Phase B cross-model critiques resolved + Phase C1 L0 cleanup (13 -> 11 modules) + Phase C2 UniversalKernel verified under Lean 4.30.0-rc2 (34 theorems, 69 declarations, 0 sorry/admit, standard axioms [Classical.choice, Quot.sound, propext], receipt universal-kernel-checks/20261127T023541.915974Z) + test_universal_kernel_tampers.py (5/5 -O) + test_foundation_freeze.py (75/75 -O). No independent human review recorded yet."
+  },
+  "next_delta": {
+    "en": "Independent cold read by Ren across CANONICAL-MAP.md, Periodic Table, and 5-domain Rule-2 map; extend Tier +2/+3 contractive/cadence lifts if new empirical cracks in empirical-closed-loop or neural-alignment-stress-lab require them."
+  },
+  "correspondence": {
+    "en": "Unifies Becoming across Tier 0a (0-axiom Becoming.Frame), Tier 0b (UniversalKernel), L1 (SeamLoop/MasterSpine), L2 (ObservationalFidelity/AlignmentReals), and L3 (QuantumOperatorLayer) into one Periodic Table and a 5-domain Rule-2 public map (AI oversight, cybernetics, statistical inference, institutional commons, and explicit Daoist/process reading) separated cleanly by not_entails."
+  },
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/universal-kernel/UniversalKernel.lean",
+  "aliases": [
+    "UniversalKernel.universal_kernel_periodic_table_synthesis",
+    "Becoming.agree_refutes_factorizing_cert",
+    "UniversalKernel.ContractiveTube.certifies_kernel",
+    "UniversalKernel.l3_commutant_drain_viability_split",
+    "UniversalKernel.l2_kernel_tv_dpi_from_quantum",
+    "UniversalKernel.metaethical_firewall_universal",
+    "UniversalKernel.l3_no_universal_quantum_cloning"
+  ],
+  "dependencies": [
+    {
+      "id": "six-seam-alignment-loop",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Becoming.SeamLoop.agree_refutes_factorizing_cert now invokes Becoming.agree_refutes_factorizing_cert downward, and UniversalKernel.l1_seamloop_factorizing_via_frame embeds the shared-bus obstruction."
+      }
+    },
+    {
+      "id": "quantum-operator-layer-three-layer-architecture",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "UniversalKernel derives l2_kernel_tv_dpi_from_quantum downward from QuantumOperatorLayer.traceDist_data_processing, proves l3_commutant_drain_viability_split calling Becoming.Frame, and formalizes the four Tier +1 classicality separations and rational no-cloning theorem."
+      }
+    },
+    {
+      "id": "observational-fidelity-and-multi-regime-error",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "UniversalKernel instantiates ObservationalFidelity.tvDist and pushKernel as l2FinDistMetric / l2FinKernelMap and proves classical TV-DPI downward via QuantumOperatorLayer."
+      }
+    }
+  ],
+  "related": [],
+  "references": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/universal-kernel/UniversalKernel.lean",
+      "role": "proof",
+      "declarations": [
+        "UniversalKernel.universal_kernel_periodic_table_synthesis"
+      ],
+      "sha256": "201e834e8ce600e43ea4409f7977c923f901eeb765e2bd7fed7e2918b49a47a4"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/universal-kernel/UniversalKernel/Base.lean",
+      "role": "proof",
+      "declarations": [
+        "UniversalKernel.detProcess",
+        "UniversalKernel.AdmissibleMap",
+        "UniversalKernel.Distinguishability",
+        "UniversalKernel.IsNonExpansiveDPI",
+        "UniversalKernel.IsContractiveMap",
+        "UniversalKernel.ContractiveTube",
+        "UniversalKernel.MetaethicalFirewallWitness"
+      ],
+      "sha256": "e352130fbdfabfc1f71e783bb82d913064daf94538a0a55253e79aba9f1b1d66"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/universal-kernel/UniversalKernel/UniversalLaws.lean",
+      "role": "proof",
+      "declarations": [
+        "UniversalKernel.dpi_id",
+        "UniversalKernel.dpi_comp",
+        "UniversalKernel.dpi_iter",
+        "UniversalKernel.contractive_iter",
+        "UniversalKernel.ContractiveTube.tubeSet",
+        "UniversalKernel.ContractiveTube.toViabilityInvariant",
+        "UniversalKernel.ContractiveTube.toViabilityCertificate",
+        "UniversalKernel.ContractiveTube.certifies_kernel",
+        "UniversalKernel.LocalSubalgebraAgree",
+        "UniversalKernel.quantumExpectGuard",
+        "UniversalKernel.WidenedSubalgebraAgree",
+        "UniversalKernel.l3_commutant_drain_viability_split",
+        "UniversalKernel.l3_commutant_widening_heals",
+        "UniversalKernel.metaethical_firewall_universal"
+      ],
+      "sha256": "8fcda0a6125ca8ba8554c9c8e3715a7bf15c8ca8685e57c98fad777d89b66c9a"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/universal-kernel/UniversalKernel/PeriodicTable.lean",
+      "role": "proof",
+      "declarations": [
+        "UniversalKernel.JointPOVMCompatiblePair",
+        "UniversalKernel.l3_commuting_joint_compatible",
+        "UniversalKernel.l3_pauli_not_joint_povm_compatible",
+        "UniversalKernel.ProjectiveNonDisturbing",
+        "UniversalKernel.l3_nondisturb_iff_commutes",
+        "UniversalKernel.l3_pauliZ_not_nondisturbing",
+        "UniversalKernel.UniversalBellLocality",
+        "UniversalKernel.l2_lhv_bell_local",
+        "UniversalKernel.l2_diagonal_bell_local",
+        "UniversalKernel.l3_separable_bell_local",
+        "UniversalKernel.l3_full_quantum_violates_bell_local",
+        "UniversalKernel.UniversalBroadcastable",
+        "UniversalKernel.classicalDiagBroadcast",
+        "UniversalKernel.l2_classical_universal_broadcastable",
+        "UniversalKernel.l3_no_universal_quantum_cloning"
+      ],
+      "sha256": "b73334972b55097f3d558f659a7c230b118391f486848ce83fd875b8daffa3e7"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/universal-kernel/UniversalKernel/Instances.lean",
+      "role": "proof",
+      "declarations": [
+        "UniversalKernel.discreteDistinguishability",
+        "UniversalKernel.l1_discrete_map_trivial_dpi",
+        "UniversalKernel.l1InvariantTube",
+        "UniversalKernel.l1_seamloop_factorizing_via_frame",
+        "UniversalKernel.l2FinDistMetric",
+        "UniversalKernel.l2FinKernelMap",
+        "UniversalKernel.l2_kernel_tv_dpi_from_quantum",
+        "UniversalKernel.metricLaxContractiveTube",
+        "UniversalKernel.l3DensityMetric",
+        "UniversalKernel.l3KrausMap",
+        "UniversalKernel.l3_kraus_obeys_dpi",
+        "UniversalKernel.mixDensity",
+        "UniversalKernel.l3_mixDensity_contractive",
+        "UniversalKernel.l3MixDensityContractiveTube"
+      ],
+      "sha256": "9f207eac4a51e85f3c2d93ba1298e6e35e0bcb064ed0e510067d2e129de6b843"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Frame.lean",
+      "role": "proof",
+      "declarations": [
+        "Becoming.singleProcess",
+        "Becoming.Respects",
+        "Becoming.factorizing_cert_iff_respects",
+        "Becoming.agree_refutes_factorizing_cert",
+        "Becoming.widening_heals_iff",
+        "Becoming.widening_heals_pair_breaks_agree"
+      ],
+      "sha256": "3465906719281bd52bad5485981ec668d0064b1fd453fcf2c668b3eea796195d"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoop.lean",
+      "role": "proof",
+      "declarations": [
+        "Becoming.SeamLoop.agree_refutes_factorizing_cert"
+      ],
+      "sha256": "c01858ced269763b219090b2f014ba023157d3c69a5579446aa4f7911e760859"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/universal-kernel/check_universal_kernel.py",
+      "role": "integration",
+      "sha256": "4ad9428f007593ff9cd0f6fa9b51656fa71ca69d77a68e02d58e1ee5b6b960ea"
+    },
+    {
+      "path": "tools/research/tests/test_universal_kernel_tampers.py",
+      "role": "provenance",
+      "sha256": "fbdcdd4efadd690d2f3fdc00f7b9afabfadd14b687a20c369d79ac63d3033640"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/universal-kernel/universal-kernel-checks/20261127T023541.915974Z/verification.json",
+      "role": "receipt",
+      "sha256": "85db2e3f688158d078b4e28b1a01c80277cc687897946374c6fc8f787b11cccd",
+      "declarations": []
+    }
+  ],
+  "proof_bindings": [
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/universal-kernel/UniversalKernel.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/universal-kernel/universal-kernel-checks/20261127T110110.273610Z/verification.json",
+      "sha256_pointer": "/source_sha256/UniversalKernel",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    }
+  ],
+  "history": [
+    {
+      "en": "27 November 2026 (Phase C1 + C2 Universal Kernel Unification): split Tier 0 strictly into Init-only 0-axiom Tier 0a (Becoming.Frame, reducing L0 BecomingKernel from 13 to 11 modules) and Mathlib v4.30.0-rc2 Tier 0b (UniversalKernel, Tier B #20, 5 modules, 34 theorems, 69 declarations, receipt 20261127T110110.273610Z), separated four Tier +1 classicality predicates, proved downward TV-DPI from L3 and commutant-drain split via Tier 0a, and added Rule-2-bounded 5-domain public map. AI-written."
+    }
+  ]
+}

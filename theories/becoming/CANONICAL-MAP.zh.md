@@ -2,7 +2,7 @@
 
 [首页](../../README.zh.md) · [English](CANONICAL-MAP.md) · [一页](ONE-PAGE.zh.md) · [对齐基础](ALIGNMENT-FOUNDATION.zh.md) · [人工审计指南](HUMAN-AUDIT-GUIDE.zh.md) · [动态图集（英文）](results/atlas/ATLAS.md) · [前提族谱](results/atlas/PREMISE-FAMILIES.md) · [结果总表](../../RESULTS.md)
 
-*AI 撰写的综合总览与单一权威回执总账（依 [AGENTS.md](../../AGENTS.md)，同步至核心回执 `becoming-checks/20261127T021500.926859Z`；义以[英文版](CANONICAL-MAP.md)及各单条权威记录为准）。英文版约 16–21 分钟读完；若需 **5 分钟导览**，请直跳[核心问题与连通结果](#quick-tour)。*
+*AI 撰写的综合总览与单一权威回执总账（依 [AGENTS.md](../../AGENTS.md)，同步至核心回执 `becoming-checks/20261127T093122.781211Z`；义以[英文版](CANONICAL-MAP.md)及各单条权威记录为准）。英文版约 16–21 分钟读完；若需 **5 分钟导览**，请直跳[核心问题与连通结果](#quick-tour)。*
 
 ---
 
@@ -25,7 +25,7 @@
 
 ![生灭变化之论核验层级与认知边界图](results/architecture.zh.svg)
 
-*由 `python3 -B tools/research/architecture_map.py` 确定性生成（回执 `20261127T021500.926859Z`；仅用 Python 标准库）。*
+*由 `python3 -B tools/research/architecture_map.py` 确定性生成（回执 `20261127T093122.781211Z`；仅用 Python 标准库）。*
 
 本形式栈不把确定性动力学、概率与非对易量子观测割裂为互不相干的世界，而是将同一批结构问题沿**三层嵌套语义**向前推进：
 1. **确定性关系（层级 A，`0` 公理）：** 纯关系展开、存续核、开放接口与离散时钟。
@@ -110,16 +110,16 @@ Lean 所证一切均不规定终极目的（[07-SIGNIFICANCE.md](chapters/07-SIG
 
 | 存储 / 检查闸 | 实时已核状态（已同步至 `main`） | 权威来源 |
 |---|---|---|
-| **核心 Lean 主干（层级 A）** | `450` 个核心闭包模块（`429` 核心、`13` 个 `L0-kernel`、`3` 根基、`11` 实例、`7` 应用）；`32,089` 条撰写声明；`22,543` 条定理；`0` 条非空撰写公理（自动生成的结构辅助声明另行审计于 `generated_axiom_dependencies`）；`core_compiles_from_prelude: true`（`leanprover/lean4:v4.30.0-rc2`，回执 `becoming-checks/20261127T021500.926859Z`） | [RESULTS.md](../../RESULTS.md)、[对齐基础](ALIGNMENT-FOUNDATION.zh.md) |
-| **已核外围模块（层级 B）** | `19/19` 个基于统一 `leanprover/lean4:v4.30.0-rc2` 的新鲜模块（`stale_count: 0`，经 [`lakefile.toml`](../../experiments/integrated-correction/general-framework/generative-basis/lean/lakefile.toml) 与 [`lean-architecture.json`](../../experiments/integrated-correction/general-framework/generative-basis/lean/lean-architecture.json) 分层）：`17` 个 Mathlib `v4.30.0-rc2`（`ea11ccc`）模块（`9` 项 `L2-continuous` + `1` 项 `L3-operator` `QuantumOperatorLayer` v2 + `7` 项 `bridges-domain`：`FiniteProbKrylov`、`ObservationalFidelity`、`SurvivalDistinguishability`、`QuantitativeTransfer` 第 1–9 部分、`BecomingReals`、`InterfaceBits`、`MovingFeatureCone`、`QuantumOperatorLayer` 及领域桥接）+ `2` 个非 Mathlib `v4.30.0-rc2`（`bridges-legacy`：`Becoming.FallibleInquiry`、`RenewalBridge`） | [periphery-manifest.json](../../experiments/integrated-correction/general-framework/generative-basis/lean/periphery-manifest.json) |
+| **核心 Lean 主干（层级 A）** | `450` 个核心闭包模块（`429` 核心、`11` 个 `L0-kernel`、`3` 根基、`11` 实例、`7` 应用）；`32,095` 条撰写声明；`22,547` 条定理；`0` 条非空撰写公理（自动生成的结构辅助声明另行审计于 `generated_axiom_dependencies`）；`core_compiles_from_prelude: true`（`leanprover/lean4:v4.30.0-rc2`，回执 `becoming-checks/20261127T093122.781211Z`） | [RESULTS.md](../../RESULTS.md)、[对齐基础](ALIGNMENT-FOUNDATION.zh.md) |
+| **已核外围模块（层级 B）** | `20/20` 个基于统一 `leanprover/lean4:v4.30.0-rc2` 的新鲜模块（`stale_count: 0`，经 [`lakefile.toml`](../../experiments/integrated-correction/general-framework/generative-basis/lean/lakefile.toml) 与 [`lean-architecture.json`](../../experiments/integrated-correction/general-framework/generative-basis/lean/lean-architecture.json) 分层）：`18` 个 Mathlib `v4.30.0-rc2`（`ea11ccc`）模块（`1` 项 `L0-universal` [`UniversalKernel` `#20`] + `9` 项 `L2-continuous` + `1` 项 `L3-operator` `QuantumOperatorLayer` v2 + `7` 项 `bridges-domain`：`FiniteProbKrylov`、`ObservationalFidelity`、`SurvivalDistinguishability`、`QuantitativeTransfer` 第 1–9 部分、`BecomingReals`、`InterfaceBits`、`MovingFeatureCone`、`QuantumOperatorLayer`、`UniversalKernel` 及领域桥接）+ `2` 个非 Mathlib `v4.30.0-rc2`（`bridges-legacy`：`Becoming.FallibleInquiry`、`RenewalBridge`） | [periphery-manifest.json](../../experiments/integrated-correction/general-framework/generative-basis/lean/periphery-manifest.json) |
 | **独立核验支线（层级 B）** | **零公理：** `BecomingSpec`（`26` 个目标）、`EncounterEntry`（`91` 声明 / `35` 定理）、`RelSpanEncounterAdapter`（`13` 声明 / `7` 定理，未用结构引理 `ExitOcc.mk.injEq` 依赖 `[propext]`）。**Mathlib：** `ConsequenceDuality` + `DualityBridges` + `DualityLifting` + `TrackBKrylovBridge`（`Classical.choice`、`Quot.sound`、`propext`） | [WAVE3-HANDOFF.md](../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/parallel-wave-2026-11-24/WAVE3-HANDOFF.md) |
-| **形式登记表与图集** | `614` 条记录（`583` `recorded-checked`、`20` `reviewed-scoped`、`3` `open`、`7` `superseded`、`1` `withdrawn`）；`246` 条动态分属 `8` 族（`1,782` 条前提条目）；`485` 条出口（`468` 有律支撑、`127` 连向动态）；`105/110` 条过渡具名 `between`；`4` 个受检情境；`K1–K7` 基线（`0` 发现） | [RESULTS.md](../../RESULTS.md)、[ATLAS.md](results/atlas/ATLAS.md)、[PREMISES.md](results/atlas/PREMISES.md)、[JOINS.md](results/atlas/JOINS.md)、[COMPLETION.md](results/completion/COMPLETION.md) |
+| **形式登记表与图集** | `615` 条记录（`584` `recorded-checked`、`20` `reviewed-scoped`、`3` `open`、`7` `superseded`、`1` `withdrawn`）；`247` 条动态分属 `8` 族（`1,783` 条前提条目）；`488` 条出口（`471` 有律支撑、`127` 连向动态）；`105/110` 条过渡具名 `between`；`4` 个受检情境；`K1–K7` 基线（`0` 发现） | [RESULTS.md](../../RESULTS.md)、[ATLAS.md](results/atlas/ATLAS.md)、[PREMISES.md](results/atlas/PREMISES.md)、[JOINS.md](results/atlas/JOINS.md)、[COMPLETION.md](results/completion/COMPLETION.md) |
 | **智慧对照表与归档（层级 D）** | `1,183` 条 AI 试读智慧条目，分 `28` 组；冻结的 `186` 动态 / `66` 检验历史快照归档于 [history/results-map-2026-11-23/](history/results-map-2026-11-23/README.md) | [对照表](results/atlas/CROSSWALK.zh.md)、[results/map/README.md](results/map/README.md) |
 
 ### 5.2 开放前沿与下一步真正要做的事
 
 1. **建设性生成理论：** 推导出开放适应回路如何*形成*新边界、发现新的 `Site`/`cap` 本体、获得宽广关切范围（`08 §12` 第 12 项）并内生转向——扭转当前约 80% 聚焦于阻碍壁垒的失衡。
-2. **通用核合并与彻底压缩：** 将未合并分支上的 `UniversalKernel`（`Tier 0a`/`Tier 0b` + 元素周期表）合入 `main`，合并冗余叶模块（`115/447`）与重复假设表述（`1,433` 条假设 / `1,353` 种措辞），从历史拓展账簿中清晰析出精悍的旗舰脊柱。
+2. **彻底压缩与旗舰脊柱：** `UniversalKernel`（`Tier 0a` `Becoming.Frame` + `Tier 0b` + 四层元素周期表）已并入 `main`，下一步合并冗余叶模块（`115/447`）与重复假设表述（`1,433` 条假设 / `1,353` 种措辞），从历史拓展账簿中清晰析出精悍的旗舰脊柱。
 3. **现实系统检验与人工审读：** 把对齐架构推进到非玩具化的真实监督／训练管线检验（规则二），理清历史遗留目标范围，并在条件成熟时交由独立人类研究者冷读（规则七下仍严格留在本地）。
 
 <a id="44-open-decisions-waiting-on-ren"></a>

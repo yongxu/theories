@@ -12,6 +12,16 @@
   "calibration": "the exact logical principle (excluded middle, LPO, WLPO, choice) a stated criterion needs, for a notion the base does not assert; a lemma of the item that needs it"
  },
  "roots": {
+  "Becoming.widening_heals_iff": {
+   "module": "Becoming.Frame",
+   "category": "general-structure",
+   "reason": "Tier 0a general-quotient equivalence on any carrier U and refined agreement relation AgreeWide: a widened factorizing certificate exists iff Respects AgreeWide PropU; instantiated downward in Tier 0b UniversalKernel."
+  },
+  "Becoming.widening_heals_pair_breaks_agree": {
+   "module": "Becoming.Frame",
+   "category": "general-structure",
+   "reason": "Tier 0a general-quotient corollary on any carrier U: any widened predicate-respecting split pair u1, u2 breaks AgreeWide u1 u2; instantiated downward in Tier 0b UniversalKernel.l3_commutant_widening_heals."
+  },
   "Becoming.Acceptance.accepting_optimum_can_destroy_access": {
    "module": "Becoming.Acceptance",
    "category": "model-witness",

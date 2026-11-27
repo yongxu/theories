@@ -1,5 +1,4 @@
 import Becoming.Frame
-import Becoming.Witnesses
 import Becoming.CommonResponse
 
 /-!
@@ -143,7 +142,7 @@ theorem Kernel.run {P : Process S A} {guard : S → Prop} (r : Run P)
 namespace Leaves
 
 /-- From `true` one step leads to `false`. -/
-def process : Process Bool Unit := Witnesses.single Unit true false
+def process : Process Bool Unit := singleProcess Unit true false
 
 /-- The guard holds at `true`, yet a course from `true` leaves it. -/
 theorem within_not_kernel :

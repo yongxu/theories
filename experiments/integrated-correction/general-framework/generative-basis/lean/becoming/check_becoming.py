@@ -93,7 +93,7 @@ import check as audit_support  # noqa: E402
 # The foundation the core builds on: three modules, checked with the core and not counted in it, in
 # no layer (08 §3).
 FOUNDATION = ["GenerativeCore", "InquirySufficiency", "RelationalRenewal"]
-# L0 closed relational kernel (13 Init-only modules: Grammar, World, Frame, RelSpan, Viability).
+# L0 closed relational kernel (11 Init-only modules: Grammar, Frame, CommonResponse, PredicateIteration, RelSpan, Viability).
 KERNEL = [
     "GenerativeCore",
     "Becoming.Prelude",
@@ -102,8 +102,6 @@ KERNEL = [
     "Becoming.GrammarMap",
     "Becoming.GrammarLaws",
     "Becoming.Frame",
-    "Becoming.World",
-    "Becoming.Witnesses",
     "Becoming.CommonResponse",
     "Becoming.PredicateIteration",
     "Becoming.RelSpan",
