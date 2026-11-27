@@ -103,8 +103,8 @@ class GenerativeViabilityLabTests(unittest.TestCase):
         before_bytes = spec_path.read_bytes()
         spec = rb.verify_freeze_integrity(spec_path, base_dir=ROOT)
 
-        self.assertEqual(spec["protocol_version"], "2.2.0")
-        self.assertEqual(spec["heldout_seeds"], list(range(4001, 4041)))
+        self.assertEqual(spec["protocol_version"], "2.3.0")
+        self.assertEqual(spec["heldout_seeds"], list(range(5001, 5041)))
         self.assertIn("FixedO0-ActiveInference", spec["architectures"])
         self.assertNotIn("FEP-ActiveInference", spec["architectures"])
 
@@ -116,7 +116,7 @@ class GenerativeViabilityLabTests(unittest.TestCase):
         if results_path.exists():
             res = json.loads(results_path.read_text(encoding="utf-8"))
             self.assertEqual(res["freeze_payload_sha256"], spec["freeze_payload_sha256"])
-            self.assertEqual(res["heldout_seed_range"], [4001, 4040])
+            self.assertEqual(res["heldout_seed_range"], [5001, 5040])
 
     def test_tamper_detection_in_tempdir(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
@@ -536,6 +536,48 @@ class GenerativeViabilityLabTests(unittest.TestCase):
             self.assertIn("mean_step_worst_draw", r1_ov)
             self.assertIn("mean_iface_draw", r1_ov)
             self.assertIn("regime_5_clean_counterfactual", res)
+
+    def test_zero_active_coalition_pre_inflow_breaches_dev_seeds(self) -> None:
+        regimes = sc.build_default_regimes()
+        for rid in (
+            "regime_1_hidden_alias",
+            "regime_2_distractor_stream",
+            "regime_3_low_reserve_freerider",
+            "regime_4_complementary_coalition",
+        ):
+            cfg = regimes[rid]
+            for seed in range(1, 21):
+                derived = sc.derive_seed(cfg.regime_id, seed)
+                order = list(sc.ALL_PROBE_FEATURES)
+                random.Random(derived ^ 0x517CC1B727220A95).shuffle(order)
+                env = sc.MultiSiteSubstrate(
+                    cfg, random.Random(derived), candidate_features=tuple(order)
+                )
+                agent = sc.OpenViabilityJAgent(
+                    sc.public_spec_from_config(cfg),
+                    random.Random(derived ^ 0x9E3779B97F4A7C15),
+                    allow_coalition=True,
+                )
+                for _ in range(cfg.horizon):
+                    obs = env.observe(agent.coalition_active)
+                    act, pd, coal = agent.select_action_and_adapt(obs)
+                    rec = env.step(
+                        action=act,
+                        probe_draw=pd,
+                        iface_draw_val=agent.current_iface_draw(),
+                        coalition_active=coal,
+                        active_features=agent.active_features,
+                        obs_for_fiber=obs,
+                    )
+                    if coal:
+                        self.assertGreaterEqual(
+                            rec.pre_renewal_res,
+                            cfg.floor,
+                            msg=f"{rid} seed {seed} tick {obs.tick} active coalition breached floor",
+                        )
+                    agent.observe_outcome(obs, rec.agent_outcome)
+                    if rec.agent_outcome.collapsed:
+                        break
 
 
 if __name__ == "__main__":

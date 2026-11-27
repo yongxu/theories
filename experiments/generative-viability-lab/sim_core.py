@@ -939,9 +939,12 @@ class OpenViabilityJAgent(BaseAdaptiveAgent):
     def _res_lb(self, obs: TickObservation) -> float:
         lag_est, noise_margin = self._estimate_lag_and_noise()
         window = self.recent_net_drains[-4:]
-        est_drain = (sum(window) / len(window)) if window else 1.1
-        est_drain = max(0.5, est_drain)
-        return obs.res_obs - lag_est * est_drain - noise_margin
+        est_drain = max(0.5, (sum(window) / len(window)) if window else 1.1)
+        proj_avg = obs.res_obs - lag_est * est_drain
+        if lag_est > 0 and len(self.net_flow_history) >= lag_est:
+            proj_real = obs.res_obs + sum(self.net_flow_history[-lag_est:])
+            return min(proj_avg, proj_real) - noise_margin
+        return proj_avg - noise_margin
 
     def _check_partner_reciprocal(self, obs: TickObservation) -> bool:
         if not obs.partner_present:
@@ -1479,7 +1482,13 @@ class OpenViabilityJAgent(BaseAdaptiveAgent):
                 cand, est_ref_v, waiting_tie = self._screen_candidates(obs, candidates)
                 if cand is not None and not waiting_tie:
                     next_iface = iface_draw(len(self.active_features) + 1)
-                    required = self.public.floor + self.public.probe_draw + est_ref_v + next_iface
+                    required = (
+                        self.public.floor
+                        + self.public.probe_draw
+                        + est_ref_v
+                        + next_iface
+                        + (self.public.coord_draw if self.coalition_active else 0.0)
+                    )
                     if res_lb >= required:
                         if (
                             self.coalition_active
@@ -1539,13 +1548,40 @@ class OpenViabilityJAgent(BaseAdaptiveAgent):
         elif (
             not known_safe
             and untried
-            and res_lb >= self.public.floor + 2.8 + self.current_iface_draw() + probe_draw
+            and res_lb >= self.public.floor + 2.95 + self.current_iface_draw() + (self.public.coord_draw if self.coalition_active else 0.0) + probe_draw
         ):
             action = min(untried, key=lambda a: self._prior_action_draw(key, a, obs))
         else:
             best_d = min(self._d_hat(key, a) for a in ACTIONS)
             cands = [a for a in ACTIONS if abs(self._d_hat(key, a) - best_d) < 1e-9]
             action = min(cands, key=lambda a: self._prior_action_draw(key, a, obs))
+
+        if self.coalition_active:
+            act_draw_ub = self.max_draw[(sig, key, action)] if (sig, key, action) in self.max_draw else 2.95
+            if self.public.floor + act_draw_ub + probe_draw + self.current_iface_draw() + self.public.coord_draw > res_lb:
+                affordable_tried = [
+                    a
+                    for a in tried
+                    if self.public.floor
+                    + self.max_draw[(sig, key, a)]
+                    + probe_draw
+                    + self.current_iface_draw()
+                    + self.public.coord_draw
+                    <= res_lb
+                ]
+                if affordable_tried:
+                    action = min(affordable_tried, key=lambda a: self.max_draw[(sig, key, a)])
+                else:
+                    self.coalition_active = False
+                    self.coalition_verified = False
+                    self.coalition_extensions = 0
+                    self.coalition_switches += 1
+                    self.coalition_rejected_until = obs.tick + 1
+                    key = self.ontology_key(obs)
+                    sig = self._sig()
+                    best_d = min(self._d_hat(key, a) for a in ACTIONS)
+                    cands = [a for a in ACTIONS if abs(self._d_hat(key, a) - best_d) < 1e-9]
+                    action = min(cands, key=lambda a: self._prior_action_draw(key, a, obs))
 
         return action, probe_draw, self.coalition_active
 

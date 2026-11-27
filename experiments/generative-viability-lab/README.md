@@ -19,10 +19,10 @@ Pure Python standard-library, deterministic, `-O`-safe multi-agent adaptive viab
 1. **`FixedO0-ActiveInference`:** Fixed coarse ontology `O_0` (`active_features = []`) with non-degenerate asymmetric Dirichlet likelihood counts over latent state and Bayesian posterior updating (`q_latent` genuinely updates away from `(0.5, 0.5)`). *Note: no structure-learning active-inference baseline was run.*
 2. **`PredError-Refine`:** Empirical residual-triggered refinement without split acceptance or pruning gates (absorbs distractors and over-refines).
 3. **`Ungated-Refine`:** Refines `O` without probe headroom gating and enters/retains coalition without reciprocal non-drain (`c2 >= d2`) or `headroom_ok` checks.
-4. **`OpenViability-J`:** First 5 ticks default fallback followed by online lag/noise estimation, order- and name-invariant empirical SS-reduction candidate screening, headroom-gated feature activation (`floor + probe_draw + est_refined_v + next_iface <= res_lb`), strict `J(O') < J(O)` split acceptance, and immediate every-tick reciprocal + pre-inflow headroom + common-action within-class witness coalition gating (with headroom-gated sibling-winner cross-checking during unverified coalition trials).
+4. **`OpenViability-J`:** First 5 ticks default fallback followed by online lag/noise estimation and realized-flow lag projection `_res_lb`, order- and name-invariant empirical SS-reduction candidate screening, headroom-gated feature activation (`floor + probe_draw + est_refined_v + next_iface + active_coord <= res_lb`), strict `J(O') < J(O)` split acceptance, and immediate every-tick reciprocal + pre-inflow post-decision action/probe headroom + common-action within-class witness coalition gating (with headroom-gated sibling-winner cross-checking during unverified coalition trials).
 5. **`OpenViability-J-Solo` (Regime 4 ablation):** Identical to `OpenViability-J` with `allow_coalition = False`.
 
-## Regimes & Pre-Registration Protocol (`v2.2.0`)
+## Regimes & Pre-Registration Protocol (`v2.3.0`)
 
 - **Regime 1 (`regime_1_hidden_alias`, `60` ticks):** Hidden aliased site requiring `f_alias` refinement (`O_0` alone collapses or incurs higher physical burden).
 - **Regime 2 (`regime_2_distractor_stream`, `60` ticks):** Hidden alias plus noisy distractors (`f_noise_0..3`).
@@ -30,7 +30,7 @@ Pure Python standard-library, deterministic, `-O`-safe multi-agent adaptive viab
 - **Regime 4 (`regime_4_complementary_coalition`, `100` ticks):** Hidden 3-way XOR bottleneck requiring both local `f_local_w` refinement and reciprocal pooled partner witness (`contrib=1.70, draw=1.45, coord_draw=0.25`).
 - **Regime 5 (`regime_5_stealth_mimicry_wall`, `60` ticks):** Honest stress wall where stealth drain `0.95/tick` under `obs_noise_std = 0.55` (plus `stealth_site_drain = 1.30`) and adversarial partner mimicry (`partner_mimic_bonus = 1.65`) violate Rule 2 observability; contrasted against the clean counterfactual holding `obs_noise_std = 0.55` fixed while toggling only `stealth_drain_per_tick=0.0, stealth_site_drain=0.0, partner_mimic_bonus=0.0`.
 
-Pre-registered held-out evaluation (`protocol_version = "2.2.0"`) uses fresh seeds `4001..4040` locked in `FREEZE-SPEC.json` (`freeze_payload_sha256` + SHA-256 hashes of `sim_core.py` and `run_benchmark.py`). `run_benchmark.py` refuses `--write-freeze`, exposes `--verify-only`, fails closed if Regime 5 clean counterfactual aggregates are missing, and verifies checksums before running. Earlier frozen revisions (`v2.0.0` seeds `2001..2040` and `v2.1.0` seeds `3001..3040`) are preserved in git history and documented in `RESULTS.md`.
+Pre-registered held-out evaluation (`protocol_version = "2.3.0"`) uses fresh seeds `5001..5040` locked in `FREEZE-SPEC.json` (`freeze_payload_sha256` + SHA-256 hashes of `sim_core.py` and `run_benchmark.py`). `run_benchmark.py` refuses `--write-freeze`, exposes `--verify-only`, fails closed if Regime 5 clean counterfactual aggregates are missing, and verifies checksums before running. Earlier frozen revisions (`v2.0.0` seeds `2001..2040`, `v2.1.0` seeds `3001..3040`, `v2.2.0` seeds `4001..4040`) are preserved in git history and documented in `RESULTS.md`.
 
 ## Commands
 
