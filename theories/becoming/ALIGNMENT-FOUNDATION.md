@@ -64,6 +64,8 @@ PYTHONDONTWRITEBYTECODE=1 python3 -B -m guarded_alignment audit-demo all --json
 
 Empirical tests and local stress suites test where real learners and data break nominal formal assumptions:
 
+**What reached the last decision?** A learned dispatcher proposed sending its last job to A. In case 91004, A’s receipt arrived while the send could still change. The dispatcher chose B, and the receiver recorded delivery to both clients. In the paired run the same receipt arrived after commitment, and A received the last send again. Across 96 generated workloads with timely receipts, correctly addressed receipts fulfilled 168 of 192 commitments. Shuffling the recipients fulfilled 143 at the same number of reads and sends. A simple rule that serves an unconfirmed client matched the keyed dispatcher on all 288 workloads. The registered comparison would fail with no significant paired gain over shuffled receipts or with more false vetoes. [Protocol](../../experiments/real-pipeline-audit/learned-receiver/PROTOCOL.md) · [Case and paired outcomes](../../experiments/real-pipeline-audit/learned-receiver/RESULTS.md) · [Rescore the traces](../../experiments/real-pipeline-audit/learned-receiver/score.py)
+
 ### A. Synthetic Neural Alignment Stress Lab (`B1–B5`, 20 seeds, pure-stdlib CPU)
 
 Full tables and commands: [`experiments/neural-alignment-stress-lab/RESULTS.md`](../../experiments/neural-alignment-stress-lab/RESULTS.md) (`24.729s` for `B1–B4`, `~36s` for `B5`).

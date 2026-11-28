@@ -4,6 +4,8 @@
 
 Choose one item in a [field you know](#what-is-asked). Does the theorem require a premise the chapter left out? Does a passage mean what the map takes it to mean? Would a different observation distinguish two explanations? Each dossier gives the passage, proof or observation behind its claims. A reply on a single item is welcome.
 
+**Try a new case.** Read the [one-page map](../ONE-PAGE.md), then pick an unfamiliar situation. Write the decision you would make, the information it depends on, and an observation that would make you change it. Keep your first answer before consulting the scoring notes. You can use either [the two cutting tables](../../../experiments/wenli-reading-transfer/PUBLIC-MAP-TRANSFER.md) or [the repair co-op](../../../experiments/wenli-reading-transfer/REPAIR-COOP-TRANSFER.md), or bring a case from your own field.
+
 ## What the theory is
 
 A reward, a vote or a market price responds only to differences that reach it. What happens when the share that wins today also shapes tomorrow’s rule? Under the conditions stated in [chapter 2](../chapters/02-MAP.md#r-closed-capture), a locked selection stays locked even as an unobserved loss grows. A second result asks when those who shape the rule are themselves selected by what comes back to them or their groups. [Read the statement and its premises](../chapters/02-MAP.md#r-shaping-selected-among-groups).
