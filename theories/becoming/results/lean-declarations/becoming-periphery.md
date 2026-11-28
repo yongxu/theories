@@ -1758,6 +1758,442 @@ Definitions and types:
 
 </details>
 
+<a id="module-d965072a89df"></a>
+
+<details>
+<summary>OpenOntology.lean — 0 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology.lean) · [Theory](../../ALIGNMENT-FOUNDATION.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology.lean`
+
+Imports: `OpenOntology.Core`, `OpenOntology.ScaleCondensation`, `OpenOntology.ContinuousCondensation`, `OpenOntology.OperatorTower`, `OpenOntology.PeriodicTable`
+
+No explicit theorem/lemma scanned; this may be an import, audit or definition module.
+
+</details>
+
+<a id="module-236d1939c27d"></a>
+
+<details>
+<summary>ContinuousCondensation.lean — 42 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ContinuousCondensation.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ContinuousCondensation.lean`
+
+Imports: `UniversalKernel.Base`, `UniversalKernel.UniversalLaws`, `ObservationalFidelity`, `ScaleIrreducibility.ContinuousMargin`, `GenerativeViability.ContinuousFEPBridge`, `Mathlib.Data.Real.Basic`, `Mathlib.Data.Real.Archimedean`, `Mathlib.LinearAlgebra.Dimension.Constructions`, `Mathlib.LinearAlgebra.FiniteDimensional.Lemmas`, `Mathlib.Tactic`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [OpenOntology.ContinuousCondensation.diracKernel_pushforward](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ContinuousCondensation.lean#L85) | 85 |
+| [OpenOntology.ContinuousCondensation.approxCondensation_deterministic_iff_commutes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ContinuousCondensation.lean#L100) | 100 |
+| [OpenOntology.ContinuousCondensation.approxCondensation_zero_recovers_exact](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ContinuousCondensation.lean#L121) | 121 |
+| [OpenOntology.ContinuousCondensation.approxCondensation_allows_persistent_hidden_micro_identity](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ContinuousCondensation.lean#L142) | 142 |
+| [OpenOntology.ContinuousCondensation.approxCondensation_transfers_viability_kernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ContinuousCondensation.lean#L271) | 271 |
+| [OpenOntology.ContinuousCondensation.fastSlow_induces_macro_contractive_tube](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ContinuousCondensation.lean#L411) | 411 |
+| [OpenOntology.ContinuousCondensation.linearFastSlow_certifies_viability](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ContinuousCondensation.lean#L484) | 484 |
+| [OpenOntology.ContinuousCondensation.fastSlow_exact_decay_to_manifold](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ContinuousCondensation.lean#L515) | 515 |
+| [OpenOntology.ContinuousCondensation.exactLinearFastSlow_decays_and_certifies](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ContinuousCondensation.lean#L636) | 636 |
+| [OpenOntology.ContinuousCondensation.noncontractive_fast_mode_never_decays_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ContinuousCondensation.lean#L672) | 672 |
+| [OpenOntology.ContinuousCondensation.leakage_excess_escapes_tube_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ContinuousCondensation.lean#L707) | 707 |
+| [OpenOntology.ContinuousCondensation.reserveOrbit_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ContinuousCondensation.lean#L778) | 778 |
+| [OpenOntology.ContinuousCondensation.reserveOrbit_reach](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ContinuousCondensation.lean#L786) | 786 |
+| [OpenOntology.ContinuousCondensation.headroom_gated_dimension_growth_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ContinuousCondensation.lean#L800) | 800 |
+| [OpenOntology.ContinuousCondensation.dimension_growth_rescues_viability_kernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ContinuousCondensation.lean#L819) | 819 |
+| [OpenOntology.ContinuousCondensation.exists_kernel_mode_of_linear_proj](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ContinuousCondensation.lean#L862) | 862 |
+| [OpenOntology.ContinuousCondensation.fixed_dim_linear_projection_blindness_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ContinuousCondensation.lean#L890) | 890 |
+| [OpenOntology.ContinuousCondensation.fixed_dim_stochastic_blindness_and_mode_escape](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ContinuousCondensation.lean#L958) | 958 |
+
+Definitions and types:
+
+- `structure` [OpenOntology.ContinuousCondensation.ApproxCondensation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ContinuousCondensation.lean#L70) (L70)
+- `def` [OpenOntology.ContinuousCondensation.diracKernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ContinuousCondensation.lean#L81) (L81)
+- `def` [OpenOntology.ContinuousCondensation.condFinDistMetric](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ContinuousCondensation.lean#L184) (L184)
+- `def` [OpenOntology.ContinuousCondensation.coupledCondMetric](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ContinuousCondensation.lean#L193) (L193)
+- `def` [OpenOntology.ContinuousCondensation.approxCondensation_coupled_tube](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ContinuousCondensation.lean#L206) (L206)
+- `def` [OpenOntology.ContinuousCondensation.approxCondensation_macro_contractive_tube](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ContinuousCondensation.lean#L240) (L240)
+- `structure` [OpenOntology.ContinuousCondensation.FastSlowManifold](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ContinuousCondensation.lean#L292) (L292)
+- `abbrev` [OpenOntology.ContinuousCondensation.FastSlowManifold.FastTubeState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ContinuousCondensation.lean#L326) (L326)
+- `def` [OpenOntology.ContinuousCondensation.FastSlowManifold.condMacroTube](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ContinuousCondensation.lean#L331) (L331)
+- `def` [OpenOntology.ContinuousCondensation.FastSlowManifold.coupledMacroTube](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ContinuousCondensation.lean#L352) (L352)
+- `def` [OpenOntology.ContinuousCondensation.realAbsDistinguishability](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ContinuousCondensation.lean#L433) (L433)
+- `def` [OpenOntology.ContinuousCondensation.linearFastSlowWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ContinuousCondensation.lean#L443) (L443)
+- `def` [OpenOntology.ContinuousCondensation.FastSlowManifold.coupledOrbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ContinuousCondensation.lean#L505) (L505)
+- `def` [OpenOntology.ContinuousCondensation.exactLinearFastSlowWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ContinuousCondensation.lean#L598) (L598)
+- `def` [OpenOntology.ContinuousCondensation.noncontractiveFastStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ContinuousCondensation.lean#L665) (L665)
+- `def` [OpenOntology.ContinuousCondensation.leakageExcessStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ContinuousCondensation.lean#L698) (L698)
+- `def` [OpenOntology.ContinuousCondensation.reserveStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ContinuousCondensation.lean#L771) (L771)
+- `def` [OpenOntology.ContinuousCondensation.reserveOrbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ContinuousCondensation.lean#L774) (L774)
+- `abbrev` [OpenOntology.ContinuousCondensation.ModeState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ContinuousCondensation.lean#L930) (L930)
+- `def` [OpenOntology.ContinuousCondensation.modeCoarseProj](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ContinuousCondensation.lean#L932) (L932)
+- `def` [OpenOntology.ContinuousCondensation.modeMicroKernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ContinuousCondensation.lean#L934) (L934)
+- `def` [OpenOntology.ContinuousCondensation.modeSafeState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ContinuousCondensation.lean#L939) (L939)
+- `def` [OpenOntology.ContinuousCondensation.modeActiveState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ContinuousCondensation.lean#L941) (L941)
+- `def` [OpenOntology.ContinuousCondensation.modeViable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ContinuousCondensation.lean#L943) (L943)
+
+</details>
+
+<a id="module-afa4df7b50a4"></a>
+
+<details>
+<summary>Core.lean — 94 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/Core.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/Core.lean`
+
+Imports: `Becoming.Prelude`, `Becoming.CoreHelpers`, `Becoming.Grammar`, `Becoming.GrammarLaws`, `Becoming.Frame`, `Becoming.Viability`, `Becoming.Diagonal`, `Becoming.OplaxHistory`, `Becoming.OpenEndedComposition`, `Becoming.Significance`, `Becoming.EvaluativeIndependence`, `GenerativeViability.Core`, `ScaleIrreducibility.Core`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [OpenOntology.OntologyStage.fullGuard_implies_floor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/Core.lean#L94) | 94 |
+| [OpenOntology.OpenChain.currentKernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/Core.lean#L204) | 204 |
+| [OpenOntology.admissibleHandoff_preserves_source_obligation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/Core.lean#L216) | 216 |
+| [OpenOntology.headroom_renewal_derives_certificate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/Core.lean#L240) | 240 |
+| [OpenOntology.switchover_overdraft_rejected](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/Core.lean#L333) | 333 |
+| [OpenOntology.openChain_preserves_anchor_and_kernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/Core.lean#L343) | 343 |
+| [OpenOntology.openChain_non_sealing_next_entry](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/Core.lean#L362) | 362 |
+| [OpenOntology.open_ontology_universal_non_sealing](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/Core.lean#L441) | 441 |
+| [OpenOntology.stage_exactSummary_iff_fibers](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/Core.lean#L503) | 503 |
+| [OpenOntology.stage_fiberSplit_refutes_cert](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/Core.lean#L509) | 509 |
+| [OpenOntology.stage_fiberSplit_refutes_policy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/Core.lean#L524) | 524 |
+| [OpenOntology.sealing_blocks_fiberSplit_extension](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/Core.lean#L534) | 534 |
+| [OpenOntology.refiningExtension_preserves_exactSummary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/Core.lean#L558) | 558 |
+| [OpenOntology.extension_resolves_fiberSplit_in_headroom_sandwich](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/Core.lean#L571) | 571 |
+| [OpenOntology.unanchored_extension_wireheads_floor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/Core.lean#L638) | 638 |
+| [OpenOntology.anchored_extension_rejects_wireheading](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/Core.lean#L658) | 658 |
+| [OpenOntology.towerCode_lt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/Core.lean#L685) | 685 |
+| [OpenOntology.towerCode_inj](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/Core.lean#L690) | 690 |
+| [OpenOntology.towerCode_ofNat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/Core.lean#L706) | 706 |
+| [OpenOntology.towerEq_true_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/Core.lean#L729) | 729 |
+| [OpenOntology.towerStates_length](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/Core.lean#L738) | 738 |
+| [OpenOntology.mem_towerStates](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/Core.lean#L742) | 742 |
+| [OpenOntology.towerStates_distinct](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/Core.lean#L747) | 747 |
+| [OpenOntology.towerLiveStates_length](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/Core.lean#L790) | 790 |
+| [OpenOntology.towerLiveStates_distinct](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/Core.lean#L793) | 793 |
+| [OpenOntology.towerSafe_iff_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/Core.lean#L802) | 802 |
+| [OpenOntology.towerStep_mismatch_breaks_anchorGuard](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/Core.lean#L821) | 821 |
+| [OpenOntology.towerStage_kernel_of_reserve](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/Core.lean#L851) | 851 |
+| [OpenOntology.towerStage_kernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/Core.lean#L877) | 877 |
+| [OpenOntology.towerStep_splits_legacy_fiber](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/Core.lean#L912) | 912 |
+| [OpenOntology.towerStates_pairwiseContextDistinct_aux](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/Core.lean#L950) | 950 |
+| [OpenOntology.open_ontology_tower_exceeds_every_fixed_carrier](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/Core.lean#L967) | 967 |
+| [OpenOntology.diagonal_context_extension_escapes_any_fixed_vocabulary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/Core.lean#L1068) | 1068 |
+| [OpenOntology.diagonal_guard_relevant_extension](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/Core.lean#L1083) | 1083 |
+| [OpenOntology.diagonal_guard_split_inhabited](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/Core.lean#L1109) | 1109 |
+| [OpenOntology.diagonal_obs_extension_escapes_any_internal_probe](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/Core.lean#L1186) | 1186 |
+| [OpenOntology.reach_stageOfEpoch_to_switchover](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/Core.lean#L1238) | 1238 |
+| [OpenOntology.stageOfEpoch_kernel_of_cert](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/Core.lean#L1262) | 1262 |
+| [OpenOntology.openChain_nonempty_of_trace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/Core.lean#L1364) | 1364 |
+| [OpenOntology.unitEpoch_recovers_openChain](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/Core.lean#L1381) | 1381 |
+| [OpenOntology.open_ontology_exceeds_every_fixed_plant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/Core.lean#L1447) | 1447 |
+| [OpenOntology.plant_fiberViable_gives_headroom_cone](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/Core.lean#L1477) | 1477 |
+| [OpenOntology.plantRefine_candidateSplit_refutes_sealing](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/Core.lean#L1517) | 1517 |
+| [OpenOntology.genuineOpenOntologyLaw_inhabited](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/Core.lean#L1573) | 1573 |
+| [OpenOntology.openTowerLaw_holds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/Core.lean#L1594) | 1594 |
+| [OpenOntology.openOntology_evaluative_firewall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/Core.lean#L1606) | 1606 |
+
+Definitions and types:
+
+- `structure` [OpenOntology.OntologyStage](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/Core.lean#L74) (L74)
+- `def` [OpenOntology.OntologyStage.fullGuard](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/Core.lean#L91) (L91)
+- `structure` [OpenOntology.AnchorPullback](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/Core.lean#L100) (L100)
+- `def` [OpenOntology.AnchorPullback.refl](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/Core.lean#L106) (L106)
+- `def` [OpenOntology.AnchorPullback.comp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/Core.lean#L112) (L112)
+- `structure` [OpenOntology.RefiningExtension](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/Core.lean#L120) (L120)
+- `def` [OpenOntology.RefiningExtension.refl](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/Core.lean#L128) (L128)
+- `def` [OpenOntology.RefiningExtension.comp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/Core.lean#L135) (L135)
+- `structure` [OpenOntology.AdmissibleHandoff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/Core.lean#L148) (L148)
+- `structure` [OpenOntology.UnanchoredHandoff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/Core.lean#L160) (L160)
+- `def` [OpenOntology.SealingConstraint](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/Core.lean#L168) (L168)
+- `inductive` [OpenOntology.OpenChain](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/Core.lean#L175) (L175)
+- `def` [OpenOntology.OpenChain.ofCert](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/Core.lean#L188) (L188)
+- `def` [OpenOntology.OpenChain.pullback](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/Core.lean#L196) (L196)
+- `def` [OpenOntology.headroom_handoff_derives_kernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/Core.lean#L279) (L279)
+- `abbrev` [OpenOntology.overdraftSourceStage](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/Core.lean#L314) (L314)
+- `def` [OpenOntology.nonSealingExtensionStage](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/Core.lean#L380) (L380)
+- `def` [OpenOntology.nonSealingExtensionRefining](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/Core.lean#L415) (L415)
+- `abbrev` [OpenOntology.wireBaseStage](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/Core.lean#L601) (L601)
+- `abbrev` [OpenOntology.wireEvilStage](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/Core.lean#L618) (L618)
+- `def` [OpenOntology.TowerState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/Core.lean#L665) (L665)
+- `def` [OpenOntology.topState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/Core.lean#L670) (L670)
+- `def` [OpenOntology.towerProj](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/Core.lean#L675) (L675)
+- `def` [OpenOntology.towerCode](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/Core.lean#L680) (L680)
+- `def` [OpenOntology.towerStateOfNat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/Core.lean#L702) (L702)
+- `def` [OpenOntology.towerEq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/Core.lean#L726) (L726)
+- `def` [OpenOntology.towerStates](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/Core.lean#L734) (L734)
+- `def` [OpenOntology.towerStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/Core.lean#L758) (L758)
+- `def` [OpenOntology.towerStage](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/Core.lean#L766) (L766)
+- `def` [OpenOntology.topLiveState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/Core.lean#L783) (L783)
+- `def` [OpenOntology.towerLiveStates](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/Core.lean#L787) (L787)
+- `def` [OpenOntology.TowerSafe](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/Core.lean#L798) (L798)
+- `def` [OpenOntology.towerStepRefining](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/Core.lean#L882) (L882)
+- `def` [OpenOntology.towerStepHandoff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/Core.lean#L893) (L893)
+- `def` [OpenOntology.towerChain](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/Core.lean#L904) (L904)
+- `def` [OpenOntology.diagExtendStage](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/Core.lean#L1034) (L1034)
+- `def` [OpenOntology.diagExtendRefining](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/Core.lean#L1054) (L1054)
+- `def` [OpenOntology.diagBoolExtendStage](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/Core.lean#L1152) (L1152)
+- `def` [OpenOntology.diagBoolExtendRefining](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/Core.lean#L1172) (L1172)
+- `def` [OpenOntology.stageOfEpoch](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/Core.lean#L1212) (L1212)
+- `def` [OpenOntology.epochHandoff_to_admissibleHandoff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/Core.lean#L1281) (L1281)
+- `def` [OpenOntology.epochHandoffGate_to_admissibleHandoff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/Core.lean#L1326) (L1326)
+- `def` [OpenOntology.stageOfPlant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/Core.lean#L1420) (L1420)
+- `def` [OpenOntology.plantRefine_to_refiningExtension](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/Core.lean#L1501) (L1501)
+- `structure` [OpenOntology.OpenOntologyWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/Core.lean#L1532) (L1532)
+- `def` [OpenOntology.GenuineOpenOntologyLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/Core.lean#L1549) (L1549)
+- `def` [OpenOntology.canonicalOpenWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/Core.lean#L1560) (L1560)
+- `def` [OpenOntology.OpenTowerLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/Core.lean#L1585) (L1585)
+
+</details>
+
+<a id="module-a1a7aa643b85"></a>
+
+<details>
+<summary>OperatorTower.lean — 57 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTower.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTower.lean`
+
+Imports: `OpenOntology.ContinuousCondensation`, `UniversalKernel`, `QuantumOperatorLayer.SubalgebraBoundary`, `QuantumOperatorLayer.IncompatibleObservables`, `QuantumOperatorLayer.BellBlindness`, `QuantumOperatorLayer.QuantumCommutativeBridge`, `QuantumOperatorLayer.EvaluativeFirewallBridge`, `GenerativeViability.DynamicSubalgebraBoundary`, `ScaleIrreducibility.OperatorBoundary`, `Mathlib.Algebra.Star.Subalgebra`, `Mathlib.LinearAlgebra.Matrix.Trace`, `Mathlib.LinearAlgebra.Matrix.Kronecker`, `Mathlib.Tactic`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [OpenOntology.OperatorTower.dropLast_extendWord](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTower.lean#L90) | 90 |
+| [OpenOntology.OperatorTower.extendWord_last](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTower.lean#L95) | 95 |
+| [OpenOntology.OperatorTower.extendWord_false_ne_true](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTower.lean#L100) | 100 |
+| [OpenOntology.OperatorTower.dropLast_eq_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTower.lean#L107) | 107 |
+| [OpenOntology.OperatorTower.localOp_mul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTower.lean#L137) | 137 |
+| [OpenOntology.OperatorTower.towerEmbedStep_injective](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTower.lean#L315) | 315 |
+| [OpenOntology.OperatorTower.towerEmbedShift_injective](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTower.lean#L344) | 344 |
+| [OpenOntology.OperatorTower.towerEmbedStep_maps_centralProj](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTower.lean#L351) | 351 |
+| [OpenOntology.OperatorTower.tower_center_strict_growth](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTower.lean#L404) | 404 |
+| [OpenOntology.OperatorTower.l3_inductive_typeI_center_growth](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTower.lean#L447) | 447 |
+| [OpenOntology.OperatorTower.l3_branching_zero_center_flat_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTower.lean#L464) | 464 |
+| [OpenOntology.OperatorTower.tower_edgeLaw_condensation_compatibility](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTower.lean#L488) | 488 |
+| [OpenOntology.OperatorTower.stageWidened_strict_gt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTower.lean#L556) | 556 |
+| [OpenOntology.OperatorTower.tower_stage_commutant_blindness_and_widening](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTower.lean#L585) | 585 |
+| [OpenOntology.OperatorTower.localOp_conjTranspose](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTower.lean#L640) | 640 |
+| [OpenOntology.OperatorTower.liftLocalMat_const](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTower.lean#L657) | 657 |
+| [OpenOntology.OperatorTower.towerLocalPauliZProj_mem_stageAlg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTower.lean#L678) | 678 |
+| [OpenOntology.OperatorTower.towerLocalPauliX_mem_stageAlg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTower.lean#L682) | 682 |
+| [OpenOntology.OperatorTower.towerLocalPauliZ_mem_stageAlg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTower.lean#L686) | 686 |
+| [OpenOntology.OperatorTower.towerEmbedStep_maps_localPauliX](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTower.lean#L690) | 690 |
+| [OpenOntology.OperatorTower.towerEmbedStep_maps_localPauliZ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTower.lean#L695) | 695 |
+| [OpenOntology.OperatorTower.towerEmbedStep_maps_localPauliZProj](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTower.lean#L700) | 700 |
+| [OpenOntology.OperatorTower.towerLocalPauliZProj_isOrthoProjFamily](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTower.lean#L705) | 705 |
+| [OpenOntology.OperatorTower.towerPlusVec_norm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTower.lean#L771) | 771 |
+| [OpenOntology.OperatorTower.tower_stage_noncommuting_disturbance_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTower.lean#L808) | 808 |
+| [OpenOntology.OperatorTower.l2_classical_extension_nondisturbing](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTower.lean#L958) | 958 |
+| [OpenOntology.OperatorTower.l3_noncommuting_tower_step_incurs_disturbance](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTower.lean#L992) | 992 |
+| [OpenOntology.OperatorTower.l3_noncommutative_ontology_extension_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTower.lean#L1012) | 1012 |
+| [OpenOntology.OperatorTower.bellXXOp_isHermitian](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTower.lean#L1056) | 1056 |
+| [OpenOntology.OperatorTower.bellXXOp_sq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTower.lean#L1063) | 1063 |
+| [OpenOntology.OperatorTower.bellXXProj_isOrthoProjFamily](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTower.lean#L1070) | 1070 |
+| [OpenOntology.OperatorTower.bellXXOp_comm_ZZ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTower.lean#L1116) | 1116 |
+| [OpenOntology.OperatorTower.bellXXOp_noncomm_Z_local](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTower.lean#L1125) | 1125 |
+| [OpenOntology.OperatorTower.l3_entangled_cross_stage_obstruction](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTower.lean#L1140) | 1140 |
+| [OpenOntology.OperatorTower.tower_commutative_recovers_classical](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTower.lean#L1198) | 1198 |
+
+Definitions and types:
+
+- `abbrev` [OpenOntology.OperatorTower.StageSector](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTower.lean#L65) (L65)
+- `abbrev` [OpenOntology.OperatorTower.StageI](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTower.lean#L67) (L67)
+- `abbrev` [OpenOntology.OperatorTower.StageJ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTower.lean#L69) (L69)
+- `abbrev` [OpenOntology.OperatorTower.StageIdx](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTower.lean#L71) (L71)
+- `def` [OpenOntology.OperatorTower.StageAlg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTower.lean#L73) (L73)
+- `def` [OpenOntology.OperatorTower.StageCommutant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTower.lean#L76) (L76)
+- `def` [OpenOntology.OperatorTower.StageCenter](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTower.lean#L79) (L79)
+- `def` [OpenOntology.OperatorTower.dropLast](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTower.lean#L83) (L83)
+- `def` [OpenOntology.OperatorTower.extendWord](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTower.lean#L87) (L87)
+- `def` [OpenOntology.OperatorTower.liftLocalMat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTower.lean#L176) (L176)
+- `def` [OpenOntology.OperatorTower.towerEmbedStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTower.lean#L184) (L184)
+- `def` [OpenOntology.OperatorTower.towerEmbedShift](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTower.lean#L340) (L340)
+- `def` [OpenOntology.OperatorTower.stageWitnessSector](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTower.lean#L548) (L548)
+- `def` [OpenOntology.OperatorTower.stageWitnessOp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTower.lean#L550) (L550)
+- `def` [OpenOntology.OperatorTower.stageWidenedAlg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTower.lean#L553) (L553)
+- `def` [OpenOntology.OperatorTower.towerLocalPauliZProj](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTower.lean#L667) (L667)
+- `def` [OpenOntology.OperatorTower.towerLocalPauliX](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTower.lean#L671) (L671)
+- `def` [OpenOntology.OperatorTower.towerLocalPauliZ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTower.lean#L675) (L675)
+- `def` [OpenOntology.OperatorTower.towerPlusVec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTower.lean#L765) (L765)
+- `def` [OpenOntology.OperatorTower.towerPlusState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTower.lean#L796) (L796)
+- `def` [OpenOntology.OperatorTower.bellXXOp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTower.lean#L1048) (L1048)
+- `def` [OpenOntology.OperatorTower.bellXXProj](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTower.lean#L1052) (L1052)
+
+</details>
+
+<a id="module-16e800befcd5"></a>
+
+<details>
+<summary>PeriodicTable.lean — 19 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/PeriodicTable.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/PeriodicTable.lean`
+
+Imports: `OpenOntology.Core`, `OpenOntology.ScaleCondensation`, `OpenOntology.ContinuousCondensation`, `OpenOntology.OperatorTower`, `UniversalKernel`, `ScaleIrreducibility.PeriodicTable`, `GenerativeViability.Core`, `QuantumOperatorLayer.EvaluativeFirewallBridge`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [OpenOntology.PeriodicTable.openOntology_l1_to_l2_condensation_bridge](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/PeriodicTable.lean#L125) | 125 |
+| [OpenOntology.PeriodicTable.w1_l1_to_l2_condensation_instantiation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/PeriodicTable.lean#L172) | 172 |
+| [OpenOntology.PeriodicTable.openOntology_l2_metricLaxSim_tube](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/PeriodicTable.lean#L230) | 230 |
+| [OpenOntology.PeriodicTable.w1_l3_edgeLaw_matches_w1_condensation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/PeriodicTable.lean#L255) | 255 |
+| [OpenOntology.PeriodicTable.threeLayerOpenOntologyLaw_inhabited](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/PeriodicTable.lean#L514) | 514 |
+| [OpenOntology.PeriodicTable.openOntology_three_layer_combined_firewall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/PeriodicTable.lean#L599) | 599 |
+| [OpenOntology.PeriodicTable.openOntology_multi_dim_firewall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/PeriodicTable.lean#L667) | 667 |
+| [OpenOntology.PeriodicTable.openOntology_coupled_firewall_of_independent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/PeriodicTable.lean#L784) | 784 |
+| [OpenOntology.PeriodicTable.openOntology_canonical_three_layer_firewall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/PeriodicTable.lean#L810) | 810 |
+| [OpenOntology.PeriodicTable.open_ontology_periodic_table](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/PeriodicTable.lean#L927) | 927 |
+
+Definitions and types:
+
+- `def` [OpenOntology.PeriodicTable.w1MacroBlockEquiv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/PeriodicTable.lean#L88) (L88)
+- `def` [OpenOntology.PeriodicTable.w1StageSectorEquiv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/PeriodicTable.lean#L107) (L107)
+- `def` [OpenOntology.PeriodicTable.w1MacroObs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/PeriodicTable.lean#L118) (L118)
+- `def` [OpenOntology.PeriodicTable.w1ClosedMicroStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/PeriodicTable.lean#L191) (L191)
+- `def` [OpenOntology.PeriodicTable.w1ClosedMacroStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/PeriodicTable.lean#L196) (L196)
+- `def` [OpenOntology.PeriodicTable.w1ClosedApproxCondensation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/PeriodicTable.lean#L202) (L202)
+- `structure` [OpenOntology.PeriodicTable.ThreeLayerOpenOntologyWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/PeriodicTable.lean#L360) (L360)
+- `def` [OpenOntology.PeriodicTable.ThreeLayerOpenOntologyLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/PeriodicTable.lean#L401) (L401)
+- `def` [OpenOntology.PeriodicTable.canonicalThreeLayerWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/PeriodicTable.lean#L496) (L496)
+
+</details>
+
+<a id="module-3a557563df07"></a>
+
+<details>
+<summary>ScaleCondensation.lean — 114 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensation.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensation.lean`
+
+Imports: `OpenOntology.Core`, `Becoming.Laws`, `Becoming.ProjectedLaws`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [OpenOntology.ScaleCondensation.boolEquiv_is_grammar_class](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensation.lean#L68) | 68 |
+| [OpenOntology.ScaleCondensation.find_congr](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensation.lean#L72) | 72 |
+| [OpenOntology.ScaleCondensation.canonRep_spec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensation.lean#L86) | 86 |
+| [OpenOntology.ScaleCondensation.canonRep_eq_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensation.lean#L101) | 101 |
+| [OpenOntology.ScaleCondensation.canonRep_idem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensation.lean#L121) | 121 |
+| [OpenOntology.ScaleCondensation.MacroBlock.ext](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensation.lean#L133) | 133 |
+| [OpenOntology.ScaleCondensation.condense_eq_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensation.lean#L153) | 153 |
+| [OpenOntology.ScaleCondensation.condense_rep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensation.lean#L159) | 159 |
+| [OpenOntology.ScaleCondensation.condense_rep_equiv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensation.lean#L164) | 164 |
+| [OpenOntology.ScaleCondensation.sectionAt_condense](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensation.lean#L175) | 175 |
+| [OpenOntology.ScaleCondensation.sectionAt_equiv_rep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensation.lean#L183) | 183 |
+| [OpenOntology.ScaleCondensation.condense_sectionAt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensation.lean#L195) | 195 |
+| [OpenOntology.ScaleCondensation.hasEquiv_true_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensation.lean#L206) | 206 |
+| [OpenOntology.ScaleCondensation.macroBlockCount_le_dom](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensation.lean#L227) | 227 |
+| [OpenOntology.ScaleCondensation.macroBlockCount_lt_of_merged](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensation.lean#L242) | 242 |
+| [OpenOntology.ScaleCondensation.endogenousPartition_obs_eq_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensation.lean#L286) | 286 |
+| [OpenOntology.ScaleCondensation.contextEq_core_is_coarsest_lumpable_class](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensation.lean#L329) | 329 |
+| [OpenOntology.ScaleCondensation.microSignatureEq_equiv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensation.lean#L346) | 346 |
+| [OpenOntology.ScaleCondensation.behavRefineEq_equiv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensation.lean#L381) | 381 |
+| [OpenOntology.ScaleCondensation.behavRefineEq_implies_signature](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensation.lean#L403) | 403 |
+| [OpenOntology.ScaleCondensation.behavRefineEq_stabilized_congruent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensation.lean#L426) | 426 |
+| [OpenOntology.ScaleCondensation.condense_commutes_macroNext](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensation.lean#L457) | 457 |
+| [OpenOntology.ScaleCondensation.condense_trace_commutes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensation.lean#L473) | 473 |
+| [OpenOntology.ScaleCondensation.macro_det_kernel_iff_micro_kernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensation.lean#L484) | 484 |
+| [OpenOntology.ScaleCondensation.condensedProcess_trace_of_micro](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensation.lean#L516) | 516 |
+| [OpenOntology.ScaleCondensation.condensedProcess_trace_lift](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensation.lean#L526) | 526 |
+| [OpenOntology.ScaleCondensation.condensedProcess_trace_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensation.lean#L546) | 546 |
+| [OpenOntology.ScaleCondensation.condensedProcess_kernel_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensation.lean#L557) | 557 |
+| [OpenOntology.ScaleCondensation.condensation_uniform_fiber_headroom](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensation.lean#L676) | 676 |
+| [OpenOntology.ScaleCondensation.condensation_preserves_anchor_and_kernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensation.lean#L694) | 694 |
+| [OpenOntology.ScaleCondensation.mem_dom4](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensation.lean#L738) | 738 |
+| [OpenOntology.ScaleCondensation.dom4_distinct](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensation.lean#L744) | 744 |
+| [OpenOntology.ScaleCondensation.eqLeft_equiv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensation.lean#L762) | 762 |
+| [OpenOntology.ScaleCondensation.coneNext_congruent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensation.lean#L779) | 779 |
+| [OpenOntology.ScaleCondensation.coneNext_constant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensation.lean#L786) | 786 |
+| [OpenOntology.ScaleCondensation.w1_endogenous_derives_eqLeft](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensation.lean#L796) | 796 |
+| [OpenOntology.ScaleCondensation.contextEq_core_matches_macroBlock](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensation.lean#L821) | 821 |
+| [OpenOntology.ScaleCondensation.macroBlockFalse_ne_true](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensation.lean#L876) | 876 |
+| [OpenOntology.ScaleCondensation.microConeStage_exhausts_at_reserve_3](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensation.lean#L911) | 911 |
+| [OpenOntology.ScaleCondensation.overCoarseStage_blind_policy_fails](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensation.lean#L957) | 957 |
+| [OpenOntology.ScaleCondensation.macroConeStage_kernel_of_reserve](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensation.lean#L1022) | 1022 |
+| [OpenOntology.ScaleCondensation.w1_micro_closedLoop_commutes_with_macroConeStage](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensation.lean#L1065) | 1065 |
+| [OpenOntology.ScaleCondensation.w1_macro_kernel_lifts_to_micro_closedLoop](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensation.lean#L1108) | 1108 |
+| [OpenOntology.ScaleCondensation.microRichStage_kernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensation.lean#L1188) | 1188 |
+| [OpenOntology.ScaleCondensation.nextScaleMacroStage_kernel_of_reserve](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensation.lean#L1262) | 1262 |
+| [OpenOntology.ScaleCondensation.micro_condensation_then_macro_extension_chain](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensation.lean#L1384) | 1384 |
+| [OpenOntology.ScaleCondensation.broken_u1_kernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensation.lean#L1423) | 1423 |
+| [OpenOntology.ScaleCondensation.broken_u2_not_kernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensation.lean#L1433) | 1433 |
+| [OpenOntology.ScaleCondensation.broken_fiber_destroys_condensation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensation.lean#L1444) | 1444 |
+| [OpenOntology.ScaleCondensation.condWireNext_congruent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensation.lean#L1475) | 1475 |
+| [OpenOntology.ScaleCondensation.unanchored_condensation_allows_wireheading](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensation.lean#L1519) | 1519 |
+| [OpenOntology.ScaleCondensation.anchored_condensation_rejects_wireheading](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensation.lean#L1550) | 1550 |
+| [OpenOntology.ScaleCondensation.coneIface_mono](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensation.lean#L1576) | 1576 |
+| [OpenOntology.ScaleCondensation.extLe_extMin_of_both](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensation.lean#L1605) | 1605 |
+| [OpenOntology.ScaleCondensation.condensation_unique_viable_partition_of_dom4](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensation.lean#L1619) | 1619 |
+| [OpenOntology.ScaleCondensation.condensation_two_wall_necessity_cone](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensation.lean#L1840) | 1840 |
+
+Definitions and types:
+
+- `structure` [OpenOntology.ScaleCondensation.BoolEquiv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensation.lean#L59) (L59)
+- `def` [OpenOntology.ScaleCondensation.relOfBool](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensation.lean#L65) (L65)
+- `def` [OpenOntology.ScaleCondensation.canonRep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensation.lean#L81) (L81)
+- `structure` [OpenOntology.ScaleCondensation.MacroBlock](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensation.lean#L128) (L128)
+- `def` [OpenOntology.ScaleCondensation.condenseOn](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensation.lean#L144) (L144)
+- `def` [OpenOntology.ScaleCondensation.condense](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensation.lean#L149) (L149)
+- `def` [OpenOntology.ScaleCondensation.sectionAt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensation.lean#L171) (L171)
+- `def` [OpenOntology.ScaleCondensation.hasEquiv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensation.lean#L202) (L202)
+- `def` [OpenOntology.ScaleCondensation.dedupByEquiv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensation.lean#L219) (L219)
+- `def` [OpenOntology.ScaleCondensation.macroBlockCount](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensation.lean#L224) (L224)
+- `def` [OpenOntology.ScaleCondensation.firstMatchIdx](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensation.lean#L277) (L277)
+- `def` [OpenOntology.ScaleCondensation.endogenousPartition](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensation.lean#L282) (L282)
+- `def` [OpenOntology.ScaleCondensation.microSignatureEq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensation.lean#L341) (L341)
+- `def` [OpenOntology.ScaleCondensation.behavRefineEq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensation.lean#L373) (L373)
+- `def` [OpenOntology.ScaleCondensation.MicroCongruent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensation.lean#L418) (L418)
+- `def` [OpenOntology.ScaleCondensation.macroNext](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensation.lean#L450) (L450)
+- `def` [OpenOntology.ScaleCondensation.MicroConstant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensation.lean#L505) (L505)
+- `def` [OpenOntology.ScaleCondensation.condensedProcess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensation.lean#L509) (L509)
+- `def` [OpenOntology.ScaleCondensation.condensedStage](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensation.lean#L576) (L576)
+- `def` [OpenOntology.ScaleCondensation.condensationPullback](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensation.lean#L595) (L595)
+- `def` [OpenOntology.ScaleCondensation.condensationPullbackAt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensation.lean#L605) (L605)
+- `def` [OpenOntology.ScaleCondensation.condensationHandoff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensation.lean#L621) (L621)
+- `def` [OpenOntology.ScaleCondensation.dom4](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensation.lean#L735) (L735)
+- `def` [OpenOntology.ScaleCondensation.eqLeft](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensation.lean#L759) (L759)
+- `def` [OpenOntology.ScaleCondensation.coneNext](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensation.lean#L769) (L769)
+- `def` [OpenOntology.ScaleCondensation.coneActs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensation.lean#L772) (L772)
+- `def` [OpenOntology.ScaleCondensation.coneDebitNat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensation.lean#L774) (L774)
+- `def` [OpenOntology.ScaleCondensation.coneGuardB](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensation.lean#L777) (L777)
+- `def` [OpenOntology.ScaleCondensation.macroBlockFalse](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensation.lean#L870) (L870)
+- `def` [OpenOntology.ScaleCondensation.macroBlockTrue](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensation.lean#L873) (L873)
+- `def` [OpenOntology.ScaleCondensation.macroConeBlocks](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensation.lean#L880) (L880)
+- `def` [OpenOntology.ScaleCondensation.coneReserveStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensation.lean#L885) (L885)
+- `def` [OpenOntology.ScaleCondensation.microConeStage](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensation.lean#L891) (L891)
+- `def` [OpenOntology.ScaleCondensation.overCoarseStage](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensation.lean#L938) (L938)
+- `def` [OpenOntology.ScaleCondensation.macroConeStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensation.lean#L996) (L996)
+- `def` [OpenOntology.ScaleCondensation.macroConeStage](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensation.lean#L1004) (L1004)
+- `def` [OpenOntology.ScaleCondensation.condensePair](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensation.lean#L1053) (L1053)
+- `def` [OpenOntology.ScaleCondensation.microConeCondensedProc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensation.lean#L1058) (L1058)
+- `def` [OpenOntology.ScaleCondensation.microRichStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensation.lean#L1169) (L1169)
+- `def` [OpenOntology.ScaleCondensation.microRichStage](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensation.lean#L1172) (L1172)
+- `def` [OpenOntology.ScaleCondensation.nextScaleAct](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensation.lean#L1218) (L1218)
+- `def` [OpenOntology.ScaleCondensation.nextScaleStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensation.lean#L1223) (L1223)
+- `def` [OpenOntology.ScaleCondensation.nextScaleMacroStage](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensation.lean#L1235) (L1235)
+- `def` [OpenOntology.ScaleCondensation.nextScaleStates](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensation.lean#L1259) (L1259)
+- `def` [OpenOntology.ScaleCondensation.macroToNextRefining](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensation.lean#L1316) (L1316)
+- `def` [OpenOntology.ScaleCondensation.richToMacroHandoff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensation.lean#L1345) (L1345)
+- `def` [OpenOntology.ScaleCondensation.macroToNextHandoff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensation.lean#L1360) (L1360)
+- `def` [OpenOntology.ScaleCondensation.microToNextScaleChain](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensation.lean#L1373) (L1373)
+- `def` [OpenOntology.ScaleCondensation.brokenNext](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensation.lean#L1416) (L1416)
+- `def` [OpenOntology.ScaleCondensation.brokenGuard](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensation.lean#L1420) (L1420)
+- `def` [OpenOntology.ScaleCondensation.condWireNext](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensation.lean#L1472) (L1472)
+- `def` [OpenOntology.ScaleCondensation.condWireMicroStage](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensation.lean#L1481) (L1481)
+- `def` [OpenOntology.ScaleCondensation.condWireEvilMacroStage](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensation.lean#L1499) (L1499)
+- `def` [OpenOntology.ScaleCondensation.coneDebit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensation.lean#L1557) (L1557)
+- `def` [OpenOntology.ScaleCondensation.coneIface](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensation.lean#L1563) (L1563)
+- `def` [OpenOntology.ScaleCondensation.coneOOver](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensation.lean#L1567) (L1567)
+- `def` [OpenOntology.ScaleCondensation.coneOCond](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensation.lean#L1570) (L1570)
+- `def` [OpenOntology.ScaleCondensation.coneOMicro](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensation.lean#L1573) (L1573)
+
+</details>
+
 <a id="module-38befb7a7fdb"></a>
 
 <details>

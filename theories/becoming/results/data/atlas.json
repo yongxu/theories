@@ -351,7 +351,7 @@
  },
  "counts": {
   "A": 33,
-  "B": 33,
+  "B": 34,
   "C": 23,
   "D": 44,
   "E": 10,
@@ -75587,6 +75587,170 @@
      "other": []
     }
    }
+  },
+  {
+   "id": "open-ontology-and-scale-condensation",
+   "name": {
+    "en": "Open-stage contravariant handoffs, diagonal escape beyond fixed carriers, and endogenous scale condensation across L1–L3"
+   },
+   "family": "B",
+   "mechanism": {
+    "en": "Lifts viability off fixed pre-stated state/action/observation containers onto unindexed OntologyStage morphisms linked by contravariant AnchorPullback handoffs (preserving source obligations and rejecting switchover overdrafts and floor-lowering wireheading), proves universal non-sealing and reserve-coupled finite/infinite diagonal escape beyond every fixed coding capacity or Plant partition, derives autonomous MacroBlock scale condensation via stabilized Moore/bisimulation refinement matching the Becoming.GrammarLaws core with concrete W1 closed-loop kernel lifting and uniqueness among all 15 partitions of dom4 under monotone coneIface, extends to L2 stochastic condensation and slow-manifold contraction (separating projected macro contraction from intra-fiber micro mixing) and L3 inductive Type I subalgebra towers with tower-native Pauli disturbance walls, and unites all three substrates inside one mutually coupled inhabited ThreeLayerOpenOntologyWitness under universal evaluative independence."
+   },
+   "records": [
+    "open-ontology-and-scale-condensation"
+   ],
+   "standing": [
+    {
+     "record": "open-ontology-and-scale-condensation",
+     "status": "recorded-checked",
+     "kind": "theorem"
+    }
+   ],
+   "declarations": [
+    "OpenOntology.admissibleHandoff_preserves_source_obligation",
+    "OpenOntology.headroom_handoff_derives_kernel",
+    "OpenOntology.switchover_overdraft_rejected",
+    "OpenOntology.open_ontology_universal_non_sealing",
+    "OpenOntology.unanchored_extension_wireheads_floor",
+    "OpenOntology.anchored_extension_rejects_wireheading",
+    "OpenOntology.open_ontology_tower_exceeds_every_fixed_carrier",
+    "OpenOntology.open_ontology_exceeds_every_fixed_plant",
+    "OpenOntology.diagonal_context_extension_escapes_any_fixed_vocabulary",
+    "OpenOntology.ScaleCondensation.behavRefineEq_stabilized_congruent",
+    "OpenOntology.ScaleCondensation.w1_macro_kernel_lifts_to_micro_closedLoop",
+    "OpenOntology.ScaleCondensation.condensation_unique_viable_partition_of_dom4",
+    "OpenOntology.ScaleCondensation.condensation_two_wall_necessity_cone",
+    "OpenOntology.ContinuousCondensation.approxCondensation_allows_persistent_hidden_micro_identity",
+    "OpenOntology.ContinuousCondensation.approxCondensation_transfers_viability_kernel",
+    "OpenOntology.ContinuousCondensation.fastSlow_exact_decay_to_manifold",
+    "OpenOntology.ContinuousCondensation.fixed_dim_linear_projection_blindness_wall",
+    "OpenOntology.OperatorTower.l3_inductive_typeI_center_growth",
+    "OpenOntology.OperatorTower.tower_stage_commutant_blindness_and_widening",
+    "OpenOntology.OperatorTower.tower_stage_noncommuting_disturbance_wall",
+    "OpenOntology.PeriodicTable.w1_l1_to_l2_condensation_instantiation",
+    "OpenOntology.PeriodicTable.openOntology_three_layer_combined_firewall",
+    "OpenOntology.PeriodicTable.open_ontology_periodic_table"
+   ],
+   "base": "any type",
+   "hypotheses": [
+    {
+     "record": "open-ontology-and-scale-condensation",
+     "index": 1,
+     "text": {
+      "en": "OpenOntology (Tier B #23, L1-L3-constructive) verifies under Lean v4.30.0-rc2 + Mathlib ea11ccc (receipt 20261128T100100.884063Z): L1 Core (46 thms) and ScaleCondensation (56 thms) have 0 authored axioms in a Mathlib-isolated build; L2/L3 use standard Mathlib axioms; fail-closed Tier A UTC+SHA-256 check, kernel ctorInfo provenance, 5/5+4/4 controls, 20/20 tampers, and 18/18 Rule 9 joins pass."
+     }
+    },
+    {
+     "record": "open-ontology-and-scale-condensation",
+     "index": 2,
+     "text": {
+      "en": "Held-out open-ontology-lab (v1.0.0, payload SHA dadc3d026, seeds 9001..9040, 1,080 episodes, 15/15 -O tests, 0 bypasses) supports OO1 novel-dimension escape (1.000 vs 0.000), OO2 condensation cone (0.925 vs 0.000), and OO3 AnchorPullback (1.000 vs 0.000 true) while confirming failure walls OO4-OO6 (1.000 collapse vs 0.900-1.000 clean CFs)."
+     }
+    }
+   ],
+   "forbids": {
+    "en": "Sealing an adaptive hierarchy inside one fixed finite carrier or observation partition, certifying source viability via unanchored floor-lowering extensions, equating projected macro Dobrushin contraction (lamMacro < 1) with intra-fiber micro mixing, ignoring non-commuting measurement disturbance inside L3 operator extensions, or deriving unrestricted concern from open-ontology dynamics."
+   },
+   "exits": [],
+   "transitions": [],
+   "tests": [],
+   "open": [
+    {
+     "en": "Held-out open-ontology-lab (v1.0.0, 1,080 episodes, seeds 9001..9040) supports OO1–OO3 while confirming three sharp failure walls upfront: OO4 sub-cadence novelty shocks (40/40 collapse), OO5 unbounded irreducible birth-rate upkeep ceiling (40/40 collapse), and OO6 slow non-congruent micro drift defeating both condensed and uncondensed architectures (40/40 collapse each); continuous non-convex neural feature emergence and open-ontology concern-order phase transitions remain next tracks.",
+     "source": "experiments/open-ontology-lab/RESULTS.md#failures--stress-walls-first-rule-2-empirical-boundaries"
+    }
+   ],
+   "valence": "none asserted",
+   "beyond": {
+    "en": "Tier B #23 constructive core package unifying unindexed open-ontology morphisms, diagonal escape, and endogenous scale condensation across L1 zero-authored-axiom Core & ScaleCondensation, L2 Mathlib ContinuousCondensation, L3 OperatorTower, and PeriodicTable."
+   },
+   "sources": [
+    "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/README.md#plain-language-overview"
+   ],
+   "standing_without_record": null,
+   "premises": [
+    {
+     "law": "OpenOntology.admissibleHandoff_preserves_source_obligation",
+     "takes": [
+      "card-discrete-steps",
+      "oo-open-morphism-anchor-and-condensation"
+     ]
+    },
+    {
+     "law": "OpenOntology.open_ontology_tower_exceeds_every_fixed_carrier",
+     "takes": [
+      "card-discrete-steps",
+      "oo-open-morphism-anchor-and-condensation"
+     ]
+    },
+    {
+     "law": "OpenOntology.ScaleCondensation.condensation_unique_viable_partition_of_dom4",
+     "takes": [
+      "card-discrete-steps",
+      "oo-open-morphism-anchor-and-condensation"
+     ]
+    },
+    {
+     "law": "OpenOntology.ContinuousCondensation.approxCondensation_transfers_viability_kernel",
+     "takes": [
+      "oo-open-morphism-anchor-and-condensation"
+     ]
+    },
+    {
+     "law": "OpenOntology.OperatorTower.tower_stage_noncommuting_disturbance_wall",
+     "takes": [
+      "oo-open-morphism-anchor-and-condensation"
+     ]
+    },
+    {
+     "law": "OpenOntology.PeriodicTable.open_ontology_periodic_table",
+     "takes": [
+      "card-discrete-steps",
+      "oo-open-morphism-anchor-and-condensation"
+     ]
+    }
+   ],
+   "uses_between_proofs": {
+    "read": 0,
+    "uses": [],
+    "chains": [],
+    "used_by": [],
+    "shared": [],
+    "not_read": {
+     "theorems_of_the_receipt_without_row": [],
+     "receipt_declarations_not_theorems": [],
+     "not_in_the_receipt_as_written": [
+      "OpenOntology.admissibleHandoff_preserves_source_obligation",
+      "OpenOntology.headroom_handoff_derives_kernel",
+      "OpenOntology.switchover_overdraft_rejected",
+      "OpenOntology.open_ontology_universal_non_sealing",
+      "OpenOntology.unanchored_extension_wireheads_floor",
+      "OpenOntology.anchored_extension_rejects_wireheading",
+      "OpenOntology.open_ontology_tower_exceeds_every_fixed_carrier",
+      "OpenOntology.open_ontology_exceeds_every_fixed_plant",
+      "OpenOntology.diagonal_context_extension_escapes_any_fixed_vocabulary",
+      "OpenOntology.ScaleCondensation.behavRefineEq_stabilized_congruent",
+      "OpenOntology.ScaleCondensation.w1_macro_kernel_lifts_to_micro_closedLoop",
+      "OpenOntology.ScaleCondensation.condensation_unique_viable_partition_of_dom4",
+      "OpenOntology.ScaleCondensation.condensation_two_wall_necessity_cone",
+      "OpenOntology.ContinuousCondensation.approxCondensation_allows_persistent_hidden_micro_identity",
+      "OpenOntology.ContinuousCondensation.approxCondensation_transfers_viability_kernel",
+      "OpenOntology.ContinuousCondensation.fastSlow_exact_decay_to_manifold",
+      "OpenOntology.ContinuousCondensation.fixed_dim_linear_projection_blindness_wall",
+      "OpenOntology.OperatorTower.l3_inductive_typeI_center_growth",
+      "OpenOntology.OperatorTower.tower_stage_commutant_blindness_and_widening",
+      "OpenOntology.OperatorTower.tower_stage_noncommuting_disturbance_wall",
+      "OpenOntology.PeriodicTable.w1_l1_to_l2_condensation_instantiation",
+      "OpenOntology.PeriodicTable.openOntology_three_layer_combined_firewall",
+      "OpenOntology.PeriodicTable.open_ontology_periodic_table"
+     ]
+    },
+    "no_row": {
+     "in_modules_behind": [],
+     "other": []
+    }
+   }
   }
  ],
  "premises": [
@@ -114077,6 +114241,46 @@
     "Lean"
    ],
    "page": "theories/becoming/results/atlas/premises/h.md"
+  },
+  {
+   "id": "oo-open-morphism-anchor-and-condensation",
+   "name": {
+    "en": "contravariant AnchorPullback (proj_source, additive switchover headroom), behavioral micro-congruence, monotone interface upkeep, fast-mode contraction (lamFast < 1), and Type I branching (1 <= m)"
+   },
+   "statement": {
+    "en": "AdmissibleHandoff assumes a contravariant AnchorPullback preserving source obligations (proj_source) with additive switchover affordability (floor + switchDraw <= reserve) and non-saturating post-switch reserve; endogenous scale condensation assumes stabilized behavioral micro-congruence (MicroCongruent) and guard/headroom invariance under monotone interface upkeep; L2 transfer assumes ApproxCondensation / FastSlowManifold contraction (lamMacro < 1 or lamFast < 1) with bounded leakage slack; L3 center growth assumes Type I branching 1 <= m and positive disturbance weight 1 <= scale."
+   },
+   "kind": "hypothesis of a law",
+   "lean": [
+    "OpenOntology.admissibleHandoff_preserves_source_obligation",
+    "OpenOntology.headroom_handoff_derives_kernel",
+    "OpenOntology.open_ontology_universal_non_sealing",
+    "OpenOntology.open_ontology_tower_exceeds_every_fixed_carrier",
+    "OpenOntology.ScaleCondensation.behavRefineEq_stabilized_congruent",
+    "OpenOntology.ScaleCondensation.w1_macro_kernel_lifts_to_micro_closedLoop",
+    "OpenOntology.ScaleCondensation.condensation_unique_viable_partition_of_dom4",
+    "OpenOntology.ContinuousCondensation.approxCondensation_transfers_viability_kernel",
+    "OpenOntology.ContinuousCondensation.fastSlow_exact_decay_to_manifold",
+    "OpenOntology.OperatorTower.l3_inductive_typeI_center_growth",
+    "OpenOntology.OperatorTower.tower_stage_noncommuting_disturbance_wall",
+    "OpenOntology.PeriodicTable.open_ontology_periodic_table"
+   ],
+   "holds_in": [
+    "OpenOntology.genuineOpenOntologyLaw_inhabited",
+    "OpenOntology.PeriodicTable.threeLayerOpenOntologyLaw_inhabited"
+   ],
+   "fails_in": [
+    "OpenOntology.unanchored_extension_wireheads_floor",
+    "OpenOntology.switchover_overdraft_rejected",
+    "OpenOntology.ScaleCondensation.broken_fiber_destroys_condensation",
+    "OpenOntology.ContinuousCondensation.noncontractive_fast_mode_never_decays_witness",
+    "OpenOntology.ContinuousCondensation.leakage_excess_escapes_tube_witness"
+   ],
+   "home": "theories/becoming/results/records/open-ontology-and-scale-condensation.md#conditions--条件",
+   "seeded_from": [
+    "Lean"
+   ],
+   "page": "theories/becoming/results/atlas/premises/b.md"
   }
  ],
  "bindings": [

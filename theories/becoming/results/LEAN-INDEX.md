@@ -19,7 +19,7 @@ Valid inference, recognition, motivation, implementation and universal scope are
 <a id="覆盖范围--coverage"></a>
 ## Coverage
 
-The inventory contains **2,464 `.lean` paths and 2,058 distinct byte contents**, including 137 groups of exact copies. Copies are not independent proofs, and changed bytes need not mean changed propositions.
+The inventory contains **2,470 `.lean` paths and 2,064 distinct byte contents**, including 137 groups of exact copies. Copies are not independent proofs, and changed bytes need not mean changed propositions.
 
 | File role | Paths |
 |---|---:|
@@ -27,9 +27,9 @@ The inventory contains **2,464 `.lean` paths and 2,058 distinct byte contents**,
 | Development attempt | 1,305 |
 | Historical draft | 3 |
 | Imported archive | 23 |
-| Working source | 1,120 |
+| Working source | 1,126 |
 
-The working-source and audit entries contain **36,125 explicit theorem/lemma occurrences** and 54,102 explicit named declarations. These are source-location counts, **not counts of distinct propositions, passed proofs or research contributions**.
+The working-source and audit entries contain **36,290 explicit theorem/lemma occurrences** and 54,428 explicit named declarations. These are source-location counts, **not counts of distinct propositions, passed proofs or research contributions**.
 
 Hidden, ignored and untracked files are included; `.git`, `.lake`, `.build`, `node_modules`, `.venv`, `venv`, `__pycache__` and other sessions' worktrees (`.claude/worktrees`) are excluded, and directory symlinks are not followed. Archives and attempts remain in the JSON inventory without repeating them in the main table; saved copies in run, check, snapshot and history folders are neither read nor listed, each being bound by its own run's receipt, so a checker run leaves this catalogue unchanged. Working-source is a documentary role, not acceptance or verification status.
 
@@ -42,7 +42,7 @@ The scan lists explicit theorem, lemma, def, abbrev, structure, inductive, opaqu
 |---|---:|
 | [Becoming pure core](#group-becoming-core) | 451 |
 | [Becoming instances and applications](#group-becoming-ring) | 18 |
-| [Becoming active periphery](#group-becoming-periphery) | 45 |
+| [Becoming active periphery](#group-becoming-periphery) | 51 |
 | [The ethics and the generative direction](#group-ethics) | 139 |
 | [Valuation development and liangzhi](#group-valuation) | 19 |
 | [Attainable inquiry, contact and process laws](#group-inquiry) | 71 |
@@ -575,6 +575,12 @@ Conceptual entry: [08-METHOD §pure](../chapters/08-METHOD.md#pure-core-and-peri
 | [InterfaceBits](../../../experiments/integrated-correction/general-framework/generative-basis/lean/interface-bits/InterfaceBits.lean) · [Names](lean-declarations/becoming-periphery.md#module-faea6a3ebb58) | 55 | 31 | [Theory](../ALIGNMENT-FOUNDATION.md) · [Package notes](../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) |
 | [MovingFeatureCone](../../../experiments/integrated-correction/general-framework/generative-basis/lean/moving-feature-cone/MovingFeatureCone.lean) · [Names](lean-declarations/becoming-periphery.md#module-f2e1e24a1b6a) | 16 | 6 | [Theory](../ALIGNMENT-FOUNDATION.md) · [Package notes](../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) |
 | [ObservationalFidelity](../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-fidelity/ObservationalFidelity.lean) · [Names](lean-declarations/becoming-periphery.md#module-46c8172f5cac) | 70 | 35 | [Theory](../ALIGNMENT-FOUNDATION.md) · [Study](../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/four-open-frontiers-astra-2026-11-25/ASTRA-DEEP-DIVE-CORE-WALLS.md) · [Package notes](../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) |
+| [OpenOntology](../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology.lean) · [Names](lean-declarations/becoming-periphery.md#module-d965072a89df) | 0 | 0 | [Theory](../ALIGNMENT-FOUNDATION.md) · [Package notes](../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/README.md) |
+| [ContinuousCondensation](../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ContinuousCondensation.lean) · [Names](lean-declarations/becoming-periphery.md#module-236d1939c27d) | 18 | 24 | [Package notes](../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/README.md) |
+| [Core](../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/Core.lean) · [Names](lean-declarations/becoming-periphery.md#module-afa4df7b50a4) | 46 | 48 | [Package notes](../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/README.md) |
+| [OperatorTower](../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTower.lean) · [Names](lean-declarations/becoming-periphery.md#module-a1a7aa643b85) | 35 | 22 | [Package notes](../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/README.md) |
+| [PeriodicTable](../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/PeriodicTable.lean) · [Names](lean-declarations/becoming-periphery.md#module-16e800befcd5) | 10 | 9 | [Package notes](../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/README.md) |
+| [ScaleCondensation](../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensation.lean) · [Names](lean-declarations/becoming-periphery.md#module-3a557563df07) | 56 | 58 | [Package notes](../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/README.md) |
 | [EntropyProduction](../../../experiments/integrated-correction/general-framework/generative-basis/lean/physics/EntropyProduction.lean) · [Names](lean-declarations/becoming-periphery.md#module-38befb7a7fdb) | 44 | 30 | [Package notes](../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) |
 | [QuantitativeTransfer](../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantitative-transfer/QuantitativeTransfer.lean) · [Names](lean-declarations/becoming-periphery.md#module-7b7b740a9cd0) | 83 | 23 | [Theory](../ALIGNMENT-FOUNDATION.md) · [Study](../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/four-open-frontiers-astra-2026-11-25/ASTRA-DEEP-DIVE-CORE-WALLS.md) · [Package notes](../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) |
 | [QuantumOperatorLayer](../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer.lean) · [Names](lean-declarations/becoming-periphery.md#module-8e4d817dd8b8) | 0 | 0 | [Theory](../ALIGNMENT-FOUNDATION.md) · [Package notes](../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) |

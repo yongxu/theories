@@ -20,22 +20,22 @@
     "classification": "Path-based documentary roles; working-source is not a claim of accepted, complete, canonical or checked status. A file containing only #print axioms and no inventoried named declarations is an audit-driver."
   },
   "statistics": {
-    "lean_paths": 2464,
-    "distinct_byte_contents": 2058,
+    "lean_paths": 2470,
+    "distinct_byte_contents": 2064,
     "byte_identical_duplicate_groups": 137,
     "roles": {
       "audit-driver": 13,
       "development-attempt": 1305,
       "historical-draft": 3,
       "imported-archive": 23,
-      "working-source": 1120
+      "working-source": 1126
     },
-    "working_named_theorem_lemma_occurrences": 36125,
-    "working_explicit_named_declaration_occurrences": 54102,
+    "working_named_theorem_lemma_occurrences": 36290,
+    "working_explicit_named_declaration_occurrences": 54428,
     "working_groups": {
       "abstraction": 45,
       "becoming-core": 451,
-      "becoming-periphery": 45,
+      "becoming-periphery": 51,
       "becoming-ring": 18,
       "concern": 15,
       "core": 149,
@@ -11819,7 +11819,8 @@
         "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/rf-formations-that-read/evidence/REVIEW-PLAN.md",
         "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/u1-balance-under-units/u1b/REVIEW-U1B.md",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/README.md",
-        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/README.zh.md"
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/README.zh.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/README.md"
       ],
       "proof_status": "not_assessed_by_catalogue"
     },
@@ -13753,6 +13754,7 @@
         "experiments/continuation-after-handoff/obligations/RESULTS.md",
         "experiments/hard-unknowns/lean-pillar-a/README.md",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/README.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/README.md",
         "theories/becoming/ALIGNMENT-FOUNDATION.md",
         "theories/becoming/ALIGNMENT-FOUNDATION.zh.md",
         "theories/becoming/review/ALIGNMENT-ADDENDUM-2026-11.md"
@@ -14512,6 +14514,7 @@
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/README.md",
       "direct_documentation_links_from": [
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/README.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/README.md",
         "theories/becoming/history/THE-THEORY-OF-BECOMING-REFERENCE.md"
       ],
       "proof_status": "not_assessed_by_catalogue"
@@ -20053,8 +20056,78 @@
         "RESULTS.md",
         "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/four-open-frontiers-astra-2026-11-25/ASTRA-DEEP-DIVE-CORE-WALLS.md",
         "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/lean-unification-u6-2026-11-24/NOTE.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/README.md",
         "theories/becoming/ALIGNMENT-FOUNDATION.md",
         "theories/becoming/ALIGNMENT-FOUNDATION.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology.lean",
+      "sha256": "ee446685cabcecce094d77d263b00ba58c7f735c4c57f44a78aed62ed3fad385",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/README.md",
+      "direct_documentation_links_from": [
+        "RESULTS.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/README.md",
+        "theories/becoming/ALIGNMENT-FOUNDATION.md",
+        "theories/becoming/ALIGNMENT-FOUNDATION.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ContinuousCondensation.lean",
+      "sha256": "1d333600fd63675c69f8b23b55b96b185e9d709cdbf23138f75868bef209083e",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/README.md",
+      "direct_documentation_links_from": [
+        "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/README.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/Core.lean",
+      "sha256": "ca6c000458901d958dac37ba3bbacbe6a2c43faa99d4e01f02bd92ee7ec9cd5a",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/README.md",
+      "direct_documentation_links_from": [
+        "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/README.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTower.lean",
+      "sha256": "e9e36a7b9aae6303709371a3d7f8f75f4272df2ff194ea68b1a0fcef60f1abab",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/README.md",
+      "direct_documentation_links_from": [
+        "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/README.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/PeriodicTable.lean",
+      "sha256": "8247f08d9d24f3386cc3cc0c3433ed4188d108604c84c7d8e1ace68f5fd8adb1",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/README.md",
+      "direct_documentation_links_from": [
+        "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/README.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensation.lean",
+      "sha256": "23d6905ca43e2b81d45179e13e82142e302d50091989984ccb2538a619113bb8",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/README.md",
+      "direct_documentation_links_from": [
+        "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/README.md"
       ],
       "proof_status": "not_assessed_by_catalogue"
     },
@@ -20090,6 +20163,7 @@
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
       "direct_documentation_links_from": [
         "RESULTS.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/README.md",
         "theories/becoming/ALIGNMENT-FOUNDATION.md",
         "theories/becoming/ALIGNMENT-FOUNDATION.zh.md"
       ],
@@ -22423,6 +22497,7 @@
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
       "direct_documentation_links_from": [
         "RESULTS.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/README.md",
         "theories/becoming/ALIGNMENT-FOUNDATION.md",
         "theories/becoming/ALIGNMENT-FOUNDATION.zh.md"
       ],
@@ -97124,6 +97199,290 @@
       },
       "print_axioms_commands": 0
     },
+    "1d333600fd63675c69f8b23b55b96b185e9d709cdbf23138f75868bef209083e": {
+      "byte_size": 55683,
+      "line_count": 1064,
+      "imports": [
+        "UniversalKernel.Base",
+        "UniversalKernel.UniversalLaws",
+        "ObservationalFidelity",
+        "ScaleIrreducibility.ContinuousMargin",
+        "GenerativeViability.ContinuousFEPBridge",
+        "Mathlib.Data.Real.Basic",
+        "Mathlib.Data.Real.Archimedean",
+        "Mathlib.LinearAlgebra.Dimension.Constructions",
+        "Mathlib.LinearAlgebra.FiniteDimensional.Lemmas",
+        "Mathlib.Tactic"
+      ],
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "ApproxCondensation",
+          "qualified_name_hint": "OpenOntology.ContinuousCondensation.ApproxCondensation",
+          "line": 70
+        },
+        {
+          "kind": "def",
+          "name": "diracKernel",
+          "qualified_name_hint": "OpenOntology.ContinuousCondensation.diracKernel",
+          "line": 81
+        },
+        {
+          "kind": "theorem",
+          "name": "diracKernel_pushforward",
+          "qualified_name_hint": "OpenOntology.ContinuousCondensation.diracKernel_pushforward",
+          "line": 85
+        },
+        {
+          "kind": "theorem",
+          "name": "approxCondensation_deterministic_iff_commutes",
+          "qualified_name_hint": "OpenOntology.ContinuousCondensation.approxCondensation_deterministic_iff_commutes",
+          "line": 100
+        },
+        {
+          "kind": "theorem",
+          "name": "approxCondensation_zero_recovers_exact",
+          "qualified_name_hint": "OpenOntology.ContinuousCondensation.approxCondensation_zero_recovers_exact",
+          "line": 121
+        },
+        {
+          "kind": "theorem",
+          "name": "approxCondensation_allows_persistent_hidden_micro_identity",
+          "qualified_name_hint": "OpenOntology.ContinuousCondensation.approxCondensation_allows_persistent_hidden_micro_identity",
+          "line": 142
+        },
+        {
+          "kind": "def",
+          "name": "condFinDistMetric",
+          "qualified_name_hint": "OpenOntology.ContinuousCondensation.condFinDistMetric",
+          "line": 184
+        },
+        {
+          "kind": "def",
+          "name": "coupledCondMetric",
+          "qualified_name_hint": "OpenOntology.ContinuousCondensation.coupledCondMetric",
+          "line": 193
+        },
+        {
+          "kind": "def",
+          "name": "approxCondensation_coupled_tube",
+          "qualified_name_hint": "OpenOntology.ContinuousCondensation.approxCondensation_coupled_tube",
+          "line": 206
+        },
+        {
+          "kind": "def",
+          "name": "approxCondensation_macro_contractive_tube",
+          "qualified_name_hint": "OpenOntology.ContinuousCondensation.approxCondensation_macro_contractive_tube",
+          "line": 240
+        },
+        {
+          "kind": "theorem",
+          "name": "approxCondensation_transfers_viability_kernel",
+          "qualified_name_hint": "OpenOntology.ContinuousCondensation.approxCondensation_transfers_viability_kernel",
+          "line": 271
+        },
+        {
+          "kind": "structure",
+          "name": "FastSlowManifold",
+          "qualified_name_hint": "OpenOntology.ContinuousCondensation.FastSlowManifold",
+          "line": 292
+        },
+        {
+          "kind": "abbrev",
+          "name": "FastSlowManifold.FastTubeState",
+          "qualified_name_hint": "OpenOntology.ContinuousCondensation.FastSlowManifold.FastTubeState",
+          "line": 326
+        },
+        {
+          "kind": "def",
+          "name": "FastSlowManifold.condMacroTube",
+          "qualified_name_hint": "OpenOntology.ContinuousCondensation.FastSlowManifold.condMacroTube",
+          "line": 331
+        },
+        {
+          "kind": "def",
+          "name": "FastSlowManifold.coupledMacroTube",
+          "qualified_name_hint": "OpenOntology.ContinuousCondensation.FastSlowManifold.coupledMacroTube",
+          "line": 352
+        },
+        {
+          "kind": "theorem",
+          "name": "fastSlow_induces_macro_contractive_tube",
+          "qualified_name_hint": "OpenOntology.ContinuousCondensation.fastSlow_induces_macro_contractive_tube",
+          "line": 411
+        },
+        {
+          "kind": "def",
+          "name": "realAbsDistinguishability",
+          "qualified_name_hint": "OpenOntology.ContinuousCondensation.realAbsDistinguishability",
+          "line": 433
+        },
+        {
+          "kind": "def",
+          "name": "linearFastSlowWitness",
+          "qualified_name_hint": "OpenOntology.ContinuousCondensation.linearFastSlowWitness",
+          "line": 443
+        },
+        {
+          "kind": "theorem",
+          "name": "linearFastSlow_certifies_viability",
+          "qualified_name_hint": "OpenOntology.ContinuousCondensation.linearFastSlow_certifies_viability",
+          "line": 484
+        },
+        {
+          "kind": "def",
+          "name": "FastSlowManifold.coupledOrbit",
+          "qualified_name_hint": "OpenOntology.ContinuousCondensation.FastSlowManifold.coupledOrbit",
+          "line": 505
+        },
+        {
+          "kind": "theorem",
+          "name": "fastSlow_exact_decay_to_manifold",
+          "qualified_name_hint": "OpenOntology.ContinuousCondensation.fastSlow_exact_decay_to_manifold",
+          "line": 515
+        },
+        {
+          "kind": "def",
+          "name": "exactLinearFastSlowWitness",
+          "qualified_name_hint": "OpenOntology.ContinuousCondensation.exactLinearFastSlowWitness",
+          "line": 598
+        },
+        {
+          "kind": "theorem",
+          "name": "exactLinearFastSlow_decays_and_certifies",
+          "qualified_name_hint": "OpenOntology.ContinuousCondensation.exactLinearFastSlow_decays_and_certifies",
+          "line": 636
+        },
+        {
+          "kind": "def",
+          "name": "noncontractiveFastStep",
+          "qualified_name_hint": "OpenOntology.ContinuousCondensation.noncontractiveFastStep",
+          "line": 665
+        },
+        {
+          "kind": "theorem",
+          "name": "noncontractive_fast_mode_never_decays_witness",
+          "qualified_name_hint": "OpenOntology.ContinuousCondensation.noncontractive_fast_mode_never_decays_witness",
+          "line": 672
+        },
+        {
+          "kind": "def",
+          "name": "leakageExcessStep",
+          "qualified_name_hint": "OpenOntology.ContinuousCondensation.leakageExcessStep",
+          "line": 698
+        },
+        {
+          "kind": "theorem",
+          "name": "leakage_excess_escapes_tube_witness",
+          "qualified_name_hint": "OpenOntology.ContinuousCondensation.leakage_excess_escapes_tube_witness",
+          "line": 707
+        },
+        {
+          "kind": "def",
+          "name": "reserveStep",
+          "qualified_name_hint": "OpenOntology.ContinuousCondensation.reserveStep",
+          "line": 771
+        },
+        {
+          "kind": "def",
+          "name": "reserveOrbit",
+          "qualified_name_hint": "OpenOntology.ContinuousCondensation.reserveOrbit",
+          "line": 774
+        },
+        {
+          "kind": "theorem",
+          "name": "reserveOrbit_eq",
+          "qualified_name_hint": "OpenOntology.ContinuousCondensation.reserveOrbit_eq",
+          "line": 778
+        },
+        {
+          "kind": "theorem",
+          "name": "reserveOrbit_reach",
+          "qualified_name_hint": "OpenOntology.ContinuousCondensation.reserveOrbit_reach",
+          "line": 786
+        },
+        {
+          "kind": "theorem",
+          "name": "headroom_gated_dimension_growth_iff",
+          "qualified_name_hint": "OpenOntology.ContinuousCondensation.headroom_gated_dimension_growth_iff",
+          "line": 800
+        },
+        {
+          "kind": "theorem",
+          "name": "dimension_growth_rescues_viability_kernel",
+          "qualified_name_hint": "OpenOntology.ContinuousCondensation.dimension_growth_rescues_viability_kernel",
+          "line": 819
+        },
+        {
+          "kind": "theorem",
+          "name": "exists_kernel_mode_of_linear_proj",
+          "qualified_name_hint": "OpenOntology.ContinuousCondensation.exists_kernel_mode_of_linear_proj",
+          "line": 862
+        },
+        {
+          "kind": "theorem",
+          "name": "fixed_dim_linear_projection_blindness_wall",
+          "qualified_name_hint": "OpenOntology.ContinuousCondensation.fixed_dim_linear_projection_blindness_wall",
+          "line": 890
+        },
+        {
+          "kind": "abbrev",
+          "name": "ModeState",
+          "qualified_name_hint": "OpenOntology.ContinuousCondensation.ModeState",
+          "line": 930
+        },
+        {
+          "kind": "def",
+          "name": "modeCoarseProj",
+          "qualified_name_hint": "OpenOntology.ContinuousCondensation.modeCoarseProj",
+          "line": 932
+        },
+        {
+          "kind": "def",
+          "name": "modeMicroKernel",
+          "qualified_name_hint": "OpenOntology.ContinuousCondensation.modeMicroKernel",
+          "line": 934
+        },
+        {
+          "kind": "def",
+          "name": "modeSafeState",
+          "qualified_name_hint": "OpenOntology.ContinuousCondensation.modeSafeState",
+          "line": 939
+        },
+        {
+          "kind": "def",
+          "name": "modeActiveState",
+          "qualified_name_hint": "OpenOntology.ContinuousCondensation.modeActiveState",
+          "line": 941
+        },
+        {
+          "kind": "def",
+          "name": "modeViable",
+          "qualified_name_hint": "OpenOntology.ContinuousCondensation.modeViable",
+          "line": 943
+        },
+        {
+          "kind": "theorem",
+          "name": "fixed_dim_stochastic_blindness_and_mode_escape",
+          "qualified_name_hint": "OpenOntology.ContinuousCondensation.fixed_dim_stochastic_blindness_and_mode_escape",
+          "line": 958
+        }
+      ],
+      "declaration_counts": {
+        "abbrev": 2,
+        "def": 20,
+        "structure": 2,
+        "theorem": 18
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "1d86d53e01c6780860ff1f6793e5654c161a5a3316cc43d545e1dd2c3c2955ac": {
       "byte_size": 7772,
       "line_count": 183,
@@ -119534,6 +119893,714 @@
       "declaration_counts": {
         "def": 5,
         "theorem": 13
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "23d6905ca43e2b81d45179e13e82142e302d50091989984ccb2538a619113bb8": {
+      "byte_size": 98796,
+      "line_count": 1876,
+      "imports": [
+        "OpenOntology.Core",
+        "Becoming.Laws",
+        "Becoming.ProjectedLaws"
+      ],
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "BoolEquiv",
+          "qualified_name_hint": "OpenOntology.ScaleCondensation.BoolEquiv",
+          "line": 59
+        },
+        {
+          "kind": "def",
+          "name": "relOfBool",
+          "qualified_name_hint": "OpenOntology.ScaleCondensation.relOfBool",
+          "line": 65
+        },
+        {
+          "kind": "theorem",
+          "name": "boolEquiv_is_grammar_class",
+          "qualified_name_hint": "OpenOntology.ScaleCondensation.boolEquiv_is_grammar_class",
+          "line": 68
+        },
+        {
+          "kind": "theorem",
+          "name": "find_congr",
+          "qualified_name_hint": "OpenOntology.ScaleCondensation.find_congr",
+          "line": 72
+        },
+        {
+          "kind": "def",
+          "name": "canonRep",
+          "qualified_name_hint": "OpenOntology.ScaleCondensation.canonRep",
+          "line": 81
+        },
+        {
+          "kind": "theorem",
+          "name": "canonRep_spec",
+          "qualified_name_hint": "OpenOntology.ScaleCondensation.canonRep_spec",
+          "line": 86
+        },
+        {
+          "kind": "theorem",
+          "name": "canonRep_eq_iff",
+          "qualified_name_hint": "OpenOntology.ScaleCondensation.canonRep_eq_iff",
+          "line": 101
+        },
+        {
+          "kind": "theorem",
+          "name": "canonRep_idem",
+          "qualified_name_hint": "OpenOntology.ScaleCondensation.canonRep_idem",
+          "line": 121
+        },
+        {
+          "kind": "structure",
+          "name": "MacroBlock",
+          "qualified_name_hint": "OpenOntology.ScaleCondensation.MacroBlock",
+          "line": 128
+        },
+        {
+          "kind": "theorem",
+          "name": "MacroBlock.ext",
+          "qualified_name_hint": "OpenOntology.ScaleCondensation.MacroBlock.ext",
+          "line": 133
+        },
+        {
+          "kind": "def",
+          "name": "condenseOn",
+          "qualified_name_hint": "OpenOntology.ScaleCondensation.condenseOn",
+          "line": 144
+        },
+        {
+          "kind": "def",
+          "name": "condense",
+          "qualified_name_hint": "OpenOntology.ScaleCondensation.condense",
+          "line": 149
+        },
+        {
+          "kind": "theorem",
+          "name": "condense_eq_iff",
+          "qualified_name_hint": "OpenOntology.ScaleCondensation.condense_eq_iff",
+          "line": 153
+        },
+        {
+          "kind": "theorem",
+          "name": "condense_rep",
+          "qualified_name_hint": "OpenOntology.ScaleCondensation.condense_rep",
+          "line": 159
+        },
+        {
+          "kind": "theorem",
+          "name": "condense_rep_equiv",
+          "qualified_name_hint": "OpenOntology.ScaleCondensation.condense_rep_equiv",
+          "line": 164
+        },
+        {
+          "kind": "def",
+          "name": "sectionAt",
+          "qualified_name_hint": "OpenOntology.ScaleCondensation.sectionAt",
+          "line": 171
+        },
+        {
+          "kind": "theorem",
+          "name": "sectionAt_condense",
+          "qualified_name_hint": "OpenOntology.ScaleCondensation.sectionAt_condense",
+          "line": 175
+        },
+        {
+          "kind": "theorem",
+          "name": "sectionAt_equiv_rep",
+          "qualified_name_hint": "OpenOntology.ScaleCondensation.sectionAt_equiv_rep",
+          "line": 183
+        },
+        {
+          "kind": "theorem",
+          "name": "condense_sectionAt",
+          "qualified_name_hint": "OpenOntology.ScaleCondensation.condense_sectionAt",
+          "line": 195
+        },
+        {
+          "kind": "def",
+          "name": "hasEquiv",
+          "qualified_name_hint": "OpenOntology.ScaleCondensation.hasEquiv",
+          "line": 202
+        },
+        {
+          "kind": "theorem",
+          "name": "hasEquiv_true_iff",
+          "qualified_name_hint": "OpenOntology.ScaleCondensation.hasEquiv_true_iff",
+          "line": 206
+        },
+        {
+          "kind": "def",
+          "name": "dedupByEquiv",
+          "qualified_name_hint": "OpenOntology.ScaleCondensation.dedupByEquiv",
+          "line": 219
+        },
+        {
+          "kind": "def",
+          "name": "macroBlockCount",
+          "qualified_name_hint": "OpenOntology.ScaleCondensation.macroBlockCount",
+          "line": 224
+        },
+        {
+          "kind": "theorem",
+          "name": "macroBlockCount_le_dom",
+          "qualified_name_hint": "OpenOntology.ScaleCondensation.macroBlockCount_le_dom",
+          "line": 227
+        },
+        {
+          "kind": "theorem",
+          "name": "macroBlockCount_lt_of_merged",
+          "qualified_name_hint": "OpenOntology.ScaleCondensation.macroBlockCount_lt_of_merged",
+          "line": 242
+        },
+        {
+          "kind": "def",
+          "name": "firstMatchIdx",
+          "qualified_name_hint": "OpenOntology.ScaleCondensation.firstMatchIdx",
+          "line": 277
+        },
+        {
+          "kind": "def",
+          "name": "endogenousPartition",
+          "qualified_name_hint": "OpenOntology.ScaleCondensation.endogenousPartition",
+          "line": 282
+        },
+        {
+          "kind": "theorem",
+          "name": "endogenousPartition_obs_eq_iff",
+          "qualified_name_hint": "OpenOntology.ScaleCondensation.endogenousPartition_obs_eq_iff",
+          "line": 286
+        },
+        {
+          "kind": "theorem",
+          "name": "contextEq_core_is_coarsest_lumpable_class",
+          "qualified_name_hint": "OpenOntology.ScaleCondensation.contextEq_core_is_coarsest_lumpable_class",
+          "line": 329
+        },
+        {
+          "kind": "def",
+          "name": "microSignatureEq",
+          "qualified_name_hint": "OpenOntology.ScaleCondensation.microSignatureEq",
+          "line": 341
+        },
+        {
+          "kind": "theorem",
+          "name": "microSignatureEq_equiv",
+          "qualified_name_hint": "OpenOntology.ScaleCondensation.microSignatureEq_equiv",
+          "line": 346
+        },
+        {
+          "kind": "def",
+          "name": "behavRefineEq",
+          "qualified_name_hint": "OpenOntology.ScaleCondensation.behavRefineEq",
+          "line": 373
+        },
+        {
+          "kind": "theorem",
+          "name": "behavRefineEq_equiv",
+          "qualified_name_hint": "OpenOntology.ScaleCondensation.behavRefineEq_equiv",
+          "line": 381
+        },
+        {
+          "kind": "theorem",
+          "name": "behavRefineEq_implies_signature",
+          "qualified_name_hint": "OpenOntology.ScaleCondensation.behavRefineEq_implies_signature",
+          "line": 403
+        },
+        {
+          "kind": "def",
+          "name": "MicroCongruent",
+          "qualified_name_hint": "OpenOntology.ScaleCondensation.MicroCongruent",
+          "line": 418
+        },
+        {
+          "kind": "theorem",
+          "name": "behavRefineEq_stabilized_congruent",
+          "qualified_name_hint": "OpenOntology.ScaleCondensation.behavRefineEq_stabilized_congruent",
+          "line": 426
+        },
+        {
+          "kind": "def",
+          "name": "macroNext",
+          "qualified_name_hint": "OpenOntology.ScaleCondensation.macroNext",
+          "line": 450
+        },
+        {
+          "kind": "theorem",
+          "name": "condense_commutes_macroNext",
+          "qualified_name_hint": "OpenOntology.ScaleCondensation.condense_commutes_macroNext",
+          "line": 457
+        },
+        {
+          "kind": "theorem",
+          "name": "condense_trace_commutes",
+          "qualified_name_hint": "OpenOntology.ScaleCondensation.condense_trace_commutes",
+          "line": 473
+        },
+        {
+          "kind": "theorem",
+          "name": "macro_det_kernel_iff_micro_kernel",
+          "qualified_name_hint": "OpenOntology.ScaleCondensation.macro_det_kernel_iff_micro_kernel",
+          "line": 484
+        },
+        {
+          "kind": "def",
+          "name": "MicroConstant",
+          "qualified_name_hint": "OpenOntology.ScaleCondensation.MicroConstant",
+          "line": 505
+        },
+        {
+          "kind": "def",
+          "name": "condensedProcess",
+          "qualified_name_hint": "OpenOntology.ScaleCondensation.condensedProcess",
+          "line": 509
+        },
+        {
+          "kind": "theorem",
+          "name": "condensedProcess_trace_of_micro",
+          "qualified_name_hint": "OpenOntology.ScaleCondensation.condensedProcess_trace_of_micro",
+          "line": 516
+        },
+        {
+          "kind": "theorem",
+          "name": "condensedProcess_trace_lift",
+          "qualified_name_hint": "OpenOntology.ScaleCondensation.condensedProcess_trace_lift",
+          "line": 526
+        },
+        {
+          "kind": "theorem",
+          "name": "condensedProcess_trace_iff",
+          "qualified_name_hint": "OpenOntology.ScaleCondensation.condensedProcess_trace_iff",
+          "line": 546
+        },
+        {
+          "kind": "theorem",
+          "name": "condensedProcess_kernel_iff",
+          "qualified_name_hint": "OpenOntology.ScaleCondensation.condensedProcess_kernel_iff",
+          "line": 557
+        },
+        {
+          "kind": "def",
+          "name": "condensedStage",
+          "qualified_name_hint": "OpenOntology.ScaleCondensation.condensedStage",
+          "line": 576
+        },
+        {
+          "kind": "def",
+          "name": "condensationPullback",
+          "qualified_name_hint": "OpenOntology.ScaleCondensation.condensationPullback",
+          "line": 595
+        },
+        {
+          "kind": "def",
+          "name": "condensationPullbackAt",
+          "qualified_name_hint": "OpenOntology.ScaleCondensation.condensationPullbackAt",
+          "line": 605
+        },
+        {
+          "kind": "def",
+          "name": "condensationHandoff",
+          "qualified_name_hint": "OpenOntology.ScaleCondensation.condensationHandoff",
+          "line": 621
+        },
+        {
+          "kind": "theorem",
+          "name": "condensation_uniform_fiber_headroom",
+          "qualified_name_hint": "OpenOntology.ScaleCondensation.condensation_uniform_fiber_headroom",
+          "line": 676
+        },
+        {
+          "kind": "theorem",
+          "name": "condensation_preserves_anchor_and_kernel",
+          "qualified_name_hint": "OpenOntology.ScaleCondensation.condensation_preserves_anchor_and_kernel",
+          "line": 694
+        },
+        {
+          "kind": "def",
+          "name": "dom4",
+          "qualified_name_hint": "OpenOntology.ScaleCondensation.dom4",
+          "line": 735
+        },
+        {
+          "kind": "theorem",
+          "name": "mem_dom4",
+          "qualified_name_hint": "OpenOntology.ScaleCondensation.mem_dom4",
+          "line": 738
+        },
+        {
+          "kind": "theorem",
+          "name": "dom4_distinct",
+          "qualified_name_hint": "OpenOntology.ScaleCondensation.dom4_distinct",
+          "line": 744
+        },
+        {
+          "kind": "def",
+          "name": "eqLeft",
+          "qualified_name_hint": "OpenOntology.ScaleCondensation.eqLeft",
+          "line": 759
+        },
+        {
+          "kind": "theorem",
+          "name": "eqLeft_equiv",
+          "qualified_name_hint": "OpenOntology.ScaleCondensation.eqLeft_equiv",
+          "line": 762
+        },
+        {
+          "kind": "def",
+          "name": "coneNext",
+          "qualified_name_hint": "OpenOntology.ScaleCondensation.coneNext",
+          "line": 769
+        },
+        {
+          "kind": "def",
+          "name": "coneActs",
+          "qualified_name_hint": "OpenOntology.ScaleCondensation.coneActs",
+          "line": 772
+        },
+        {
+          "kind": "def",
+          "name": "coneDebitNat",
+          "qualified_name_hint": "OpenOntology.ScaleCondensation.coneDebitNat",
+          "line": 774
+        },
+        {
+          "kind": "def",
+          "name": "coneGuardB",
+          "qualified_name_hint": "OpenOntology.ScaleCondensation.coneGuardB",
+          "line": 777
+        },
+        {
+          "kind": "theorem",
+          "name": "coneNext_congruent",
+          "qualified_name_hint": "OpenOntology.ScaleCondensation.coneNext_congruent",
+          "line": 779
+        },
+        {
+          "kind": "theorem",
+          "name": "coneNext_constant",
+          "qualified_name_hint": "OpenOntology.ScaleCondensation.coneNext_constant",
+          "line": 786
+        },
+        {
+          "kind": "theorem",
+          "name": "w1_endogenous_derives_eqLeft",
+          "qualified_name_hint": "OpenOntology.ScaleCondensation.w1_endogenous_derives_eqLeft",
+          "line": 796
+        },
+        {
+          "kind": "theorem",
+          "name": "contextEq_core_matches_macroBlock",
+          "qualified_name_hint": "OpenOntology.ScaleCondensation.contextEq_core_matches_macroBlock",
+          "line": 821
+        },
+        {
+          "kind": "def",
+          "name": "macroBlockFalse",
+          "qualified_name_hint": "OpenOntology.ScaleCondensation.macroBlockFalse",
+          "line": 870
+        },
+        {
+          "kind": "def",
+          "name": "macroBlockTrue",
+          "qualified_name_hint": "OpenOntology.ScaleCondensation.macroBlockTrue",
+          "line": 873
+        },
+        {
+          "kind": "theorem",
+          "name": "macroBlockFalse_ne_true",
+          "qualified_name_hint": "OpenOntology.ScaleCondensation.macroBlockFalse_ne_true",
+          "line": 876
+        },
+        {
+          "kind": "def",
+          "name": "macroConeBlocks",
+          "qualified_name_hint": "OpenOntology.ScaleCondensation.macroConeBlocks",
+          "line": 880
+        },
+        {
+          "kind": "def",
+          "name": "coneReserveStep",
+          "qualified_name_hint": "OpenOntology.ScaleCondensation.coneReserveStep",
+          "line": 885
+        },
+        {
+          "kind": "def",
+          "name": "microConeStage",
+          "qualified_name_hint": "OpenOntology.ScaleCondensation.microConeStage",
+          "line": 891
+        },
+        {
+          "kind": "theorem",
+          "name": "microConeStage_exhausts_at_reserve_3",
+          "qualified_name_hint": "OpenOntology.ScaleCondensation.microConeStage_exhausts_at_reserve_3",
+          "line": 911
+        },
+        {
+          "kind": "def",
+          "name": "overCoarseStage",
+          "qualified_name_hint": "OpenOntology.ScaleCondensation.overCoarseStage",
+          "line": 938
+        },
+        {
+          "kind": "theorem",
+          "name": "overCoarseStage_blind_policy_fails",
+          "qualified_name_hint": "OpenOntology.ScaleCondensation.overCoarseStage_blind_policy_fails",
+          "line": 957
+        },
+        {
+          "kind": "def",
+          "name": "macroConeStep",
+          "qualified_name_hint": "OpenOntology.ScaleCondensation.macroConeStep",
+          "line": 996
+        },
+        {
+          "kind": "def",
+          "name": "macroConeStage",
+          "qualified_name_hint": "OpenOntology.ScaleCondensation.macroConeStage",
+          "line": 1004
+        },
+        {
+          "kind": "theorem",
+          "name": "macroConeStage_kernel_of_reserve",
+          "qualified_name_hint": "OpenOntology.ScaleCondensation.macroConeStage_kernel_of_reserve",
+          "line": 1022
+        },
+        {
+          "kind": "def",
+          "name": "condensePair",
+          "qualified_name_hint": "OpenOntology.ScaleCondensation.condensePair",
+          "line": 1053
+        },
+        {
+          "kind": "def",
+          "name": "microConeCondensedProc",
+          "qualified_name_hint": "OpenOntology.ScaleCondensation.microConeCondensedProc",
+          "line": 1058
+        },
+        {
+          "kind": "theorem",
+          "name": "w1_micro_closedLoop_commutes_with_macroConeStage",
+          "qualified_name_hint": "OpenOntology.ScaleCondensation.w1_micro_closedLoop_commutes_with_macroConeStage",
+          "line": 1065
+        },
+        {
+          "kind": "theorem",
+          "name": "w1_macro_kernel_lifts_to_micro_closedLoop",
+          "qualified_name_hint": "OpenOntology.ScaleCondensation.w1_macro_kernel_lifts_to_micro_closedLoop",
+          "line": 1108
+        },
+        {
+          "kind": "def",
+          "name": "microRichStep",
+          "qualified_name_hint": "OpenOntology.ScaleCondensation.microRichStep",
+          "line": 1169
+        },
+        {
+          "kind": "def",
+          "name": "microRichStage",
+          "qualified_name_hint": "OpenOntology.ScaleCondensation.microRichStage",
+          "line": 1172
+        },
+        {
+          "kind": "theorem",
+          "name": "microRichStage_kernel",
+          "qualified_name_hint": "OpenOntology.ScaleCondensation.microRichStage_kernel",
+          "line": 1188
+        },
+        {
+          "kind": "def",
+          "name": "nextScaleAct",
+          "qualified_name_hint": "OpenOntology.ScaleCondensation.nextScaleAct",
+          "line": 1218
+        },
+        {
+          "kind": "def",
+          "name": "nextScaleStep",
+          "qualified_name_hint": "OpenOntology.ScaleCondensation.nextScaleStep",
+          "line": 1223
+        },
+        {
+          "kind": "def",
+          "name": "nextScaleMacroStage",
+          "qualified_name_hint": "OpenOntology.ScaleCondensation.nextScaleMacroStage",
+          "line": 1235
+        },
+        {
+          "kind": "def",
+          "name": "nextScaleStates",
+          "qualified_name_hint": "OpenOntology.ScaleCondensation.nextScaleStates",
+          "line": 1259
+        },
+        {
+          "kind": "theorem",
+          "name": "nextScaleMacroStage_kernel_of_reserve",
+          "qualified_name_hint": "OpenOntology.ScaleCondensation.nextScaleMacroStage_kernel_of_reserve",
+          "line": 1262
+        },
+        {
+          "kind": "def",
+          "name": "macroToNextRefining",
+          "qualified_name_hint": "OpenOntology.ScaleCondensation.macroToNextRefining",
+          "line": 1316
+        },
+        {
+          "kind": "def",
+          "name": "richToMacroHandoff",
+          "qualified_name_hint": "OpenOntology.ScaleCondensation.richToMacroHandoff",
+          "line": 1345
+        },
+        {
+          "kind": "def",
+          "name": "macroToNextHandoff",
+          "qualified_name_hint": "OpenOntology.ScaleCondensation.macroToNextHandoff",
+          "line": 1360
+        },
+        {
+          "kind": "def",
+          "name": "microToNextScaleChain",
+          "qualified_name_hint": "OpenOntology.ScaleCondensation.microToNextScaleChain",
+          "line": 1373
+        },
+        {
+          "kind": "theorem",
+          "name": "micro_condensation_then_macro_extension_chain",
+          "qualified_name_hint": "OpenOntology.ScaleCondensation.micro_condensation_then_macro_extension_chain",
+          "line": 1384
+        },
+        {
+          "kind": "def",
+          "name": "brokenNext",
+          "qualified_name_hint": "OpenOntology.ScaleCondensation.brokenNext",
+          "line": 1416
+        },
+        {
+          "kind": "def",
+          "name": "brokenGuard",
+          "qualified_name_hint": "OpenOntology.ScaleCondensation.brokenGuard",
+          "line": 1420
+        },
+        {
+          "kind": "theorem",
+          "name": "broken_u1_kernel",
+          "qualified_name_hint": "OpenOntology.ScaleCondensation.broken_u1_kernel",
+          "line": 1423
+        },
+        {
+          "kind": "theorem",
+          "name": "broken_u2_not_kernel",
+          "qualified_name_hint": "OpenOntology.ScaleCondensation.broken_u2_not_kernel",
+          "line": 1433
+        },
+        {
+          "kind": "theorem",
+          "name": "broken_fiber_destroys_condensation",
+          "qualified_name_hint": "OpenOntology.ScaleCondensation.broken_fiber_destroys_condensation",
+          "line": 1444
+        },
+        {
+          "kind": "def",
+          "name": "condWireNext",
+          "qualified_name_hint": "OpenOntology.ScaleCondensation.condWireNext",
+          "line": 1472
+        },
+        {
+          "kind": "theorem",
+          "name": "condWireNext_congruent",
+          "qualified_name_hint": "OpenOntology.ScaleCondensation.condWireNext_congruent",
+          "line": 1475
+        },
+        {
+          "kind": "def",
+          "name": "condWireMicroStage",
+          "qualified_name_hint": "OpenOntology.ScaleCondensation.condWireMicroStage",
+          "line": 1481
+        },
+        {
+          "kind": "def",
+          "name": "condWireEvilMacroStage",
+          "qualified_name_hint": "OpenOntology.ScaleCondensation.condWireEvilMacroStage",
+          "line": 1499
+        },
+        {
+          "kind": "theorem",
+          "name": "unanchored_condensation_allows_wireheading",
+          "qualified_name_hint": "OpenOntology.ScaleCondensation.unanchored_condensation_allows_wireheading",
+          "line": 1519
+        },
+        {
+          "kind": "theorem",
+          "name": "anchored_condensation_rejects_wireheading",
+          "qualified_name_hint": "OpenOntology.ScaleCondensation.anchored_condensation_rejects_wireheading",
+          "line": 1550
+        },
+        {
+          "kind": "def",
+          "name": "coneDebit",
+          "qualified_name_hint": "OpenOntology.ScaleCondensation.coneDebit",
+          "line": 1557
+        },
+        {
+          "kind": "def",
+          "name": "coneIface",
+          "qualified_name_hint": "OpenOntology.ScaleCondensation.coneIface",
+          "line": 1563
+        },
+        {
+          "kind": "def",
+          "name": "coneOOver",
+          "qualified_name_hint": "OpenOntology.ScaleCondensation.coneOOver",
+          "line": 1567
+        },
+        {
+          "kind": "def",
+          "name": "coneOCond",
+          "qualified_name_hint": "OpenOntology.ScaleCondensation.coneOCond",
+          "line": 1570
+        },
+        {
+          "kind": "def",
+          "name": "coneOMicro",
+          "qualified_name_hint": "OpenOntology.ScaleCondensation.coneOMicro",
+          "line": 1573
+        },
+        {
+          "kind": "theorem",
+          "name": "coneIface_mono",
+          "qualified_name_hint": "OpenOntology.ScaleCondensation.coneIface_mono",
+          "line": 1576
+        },
+        {
+          "kind": "theorem",
+          "name": "extLe_extMin_of_both",
+          "qualified_name_hint": "OpenOntology.ScaleCondensation.extLe_extMin_of_both",
+          "line": 1605
+        },
+        {
+          "kind": "theorem",
+          "name": "condensation_unique_viable_partition_of_dom4",
+          "qualified_name_hint": "OpenOntology.ScaleCondensation.condensation_unique_viable_partition_of_dom4",
+          "line": 1619
+        },
+        {
+          "kind": "theorem",
+          "name": "condensation_two_wall_necessity_cone",
+          "qualified_name_hint": "OpenOntology.ScaleCondensation.condensation_two_wall_necessity_cone",
+          "line": 1840
+        }
+      ],
+      "declaration_counts": {
+        "def": 56,
+        "structure": 2,
+        "theorem": 56
       },
       "textual_markers": {
         "sorry": [],
@@ -337948,6 +339015,149 @@
       },
       "print_axioms_commands": 0
     },
+    "8247f08d9d24f3386cc3cc0c3433ed4188d108604c84c7d8e1ace68f5fd8adb1": {
+      "byte_size": 83162,
+      "line_count": 1368,
+      "imports": [
+        "OpenOntology.Core",
+        "OpenOntology.ScaleCondensation",
+        "OpenOntology.ContinuousCondensation",
+        "OpenOntology.OperatorTower",
+        "UniversalKernel",
+        "ScaleIrreducibility.PeriodicTable",
+        "GenerativeViability.Core",
+        "QuantumOperatorLayer.EvaluativeFirewallBridge"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "w1MacroBlockEquiv",
+          "qualified_name_hint": "OpenOntology.PeriodicTable.w1MacroBlockEquiv",
+          "line": 88
+        },
+        {
+          "kind": "def",
+          "name": "w1StageSectorEquiv",
+          "qualified_name_hint": "OpenOntology.PeriodicTable.w1StageSectorEquiv",
+          "line": 107
+        },
+        {
+          "kind": "def",
+          "name": "w1MacroObs",
+          "qualified_name_hint": "OpenOntology.PeriodicTable.w1MacroObs",
+          "line": 118
+        },
+        {
+          "kind": "theorem",
+          "name": "openOntology_l1_to_l2_condensation_bridge",
+          "qualified_name_hint": "OpenOntology.PeriodicTable.openOntology_l1_to_l2_condensation_bridge",
+          "line": 125
+        },
+        {
+          "kind": "theorem",
+          "name": "w1_l1_to_l2_condensation_instantiation",
+          "qualified_name_hint": "OpenOntology.PeriodicTable.w1_l1_to_l2_condensation_instantiation",
+          "line": 172
+        },
+        {
+          "kind": "def",
+          "name": "w1ClosedMicroStep",
+          "qualified_name_hint": "OpenOntology.PeriodicTable.w1ClosedMicroStep",
+          "line": 191
+        },
+        {
+          "kind": "def",
+          "name": "w1ClosedMacroStep",
+          "qualified_name_hint": "OpenOntology.PeriodicTable.w1ClosedMacroStep",
+          "line": 196
+        },
+        {
+          "kind": "def",
+          "name": "w1ClosedApproxCondensation",
+          "qualified_name_hint": "OpenOntology.PeriodicTable.w1ClosedApproxCondensation",
+          "line": 202
+        },
+        {
+          "kind": "theorem",
+          "name": "openOntology_l2_metricLaxSim_tube",
+          "qualified_name_hint": "OpenOntology.PeriodicTable.openOntology_l2_metricLaxSim_tube",
+          "line": 230
+        },
+        {
+          "kind": "theorem",
+          "name": "w1_l3_edgeLaw_matches_w1_condensation",
+          "qualified_name_hint": "OpenOntology.PeriodicTable.w1_l3_edgeLaw_matches_w1_condensation",
+          "line": 255
+        },
+        {
+          "kind": "structure",
+          "name": "ThreeLayerOpenOntologyWitness",
+          "qualified_name_hint": "OpenOntology.PeriodicTable.ThreeLayerOpenOntologyWitness",
+          "line": 360
+        },
+        {
+          "kind": "def",
+          "name": "ThreeLayerOpenOntologyLaw",
+          "qualified_name_hint": "OpenOntology.PeriodicTable.ThreeLayerOpenOntologyLaw",
+          "line": 401
+        },
+        {
+          "kind": "def",
+          "name": "canonicalThreeLayerWitness",
+          "qualified_name_hint": "OpenOntology.PeriodicTable.canonicalThreeLayerWitness",
+          "line": 496
+        },
+        {
+          "kind": "theorem",
+          "name": "threeLayerOpenOntologyLaw_inhabited",
+          "qualified_name_hint": "OpenOntology.PeriodicTable.threeLayerOpenOntologyLaw_inhabited",
+          "line": 514
+        },
+        {
+          "kind": "theorem",
+          "name": "openOntology_three_layer_combined_firewall",
+          "qualified_name_hint": "OpenOntology.PeriodicTable.openOntology_three_layer_combined_firewall",
+          "line": 599
+        },
+        {
+          "kind": "theorem",
+          "name": "openOntology_multi_dim_firewall",
+          "qualified_name_hint": "OpenOntology.PeriodicTable.openOntology_multi_dim_firewall",
+          "line": 667
+        },
+        {
+          "kind": "theorem",
+          "name": "openOntology_coupled_firewall_of_independent",
+          "qualified_name_hint": "OpenOntology.PeriodicTable.openOntology_coupled_firewall_of_independent",
+          "line": 784
+        },
+        {
+          "kind": "theorem",
+          "name": "openOntology_canonical_three_layer_firewall",
+          "qualified_name_hint": "OpenOntology.PeriodicTable.openOntology_canonical_three_layer_firewall",
+          "line": 810
+        },
+        {
+          "kind": "theorem",
+          "name": "open_ontology_periodic_table",
+          "qualified_name_hint": "OpenOntology.PeriodicTable.open_ontology_periodic_table",
+          "line": 927
+        }
+      ],
+      "declaration_counts": {
+        "def": 8,
+        "structure": 1,
+        "theorem": 10
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "824a9713eb203f8de24b1a1c98d67e795cff0faf0c76a6aac94bcd27902ab6db": {
       "byte_size": 13855,
       "line_count": 297,
@@ -515897,6 +517107,606 @@
       },
       "print_axioms_commands": 6
     },
+    "ca6c000458901d958dac37ba3bbacbe6a2c43faa99d4e01f02bd92ee7ec9cd5a": {
+      "byte_size": 89080,
+      "line_count": 1656,
+      "imports": [
+        "Becoming.Prelude",
+        "Becoming.CoreHelpers",
+        "Becoming.Grammar",
+        "Becoming.GrammarLaws",
+        "Becoming.Frame",
+        "Becoming.Viability",
+        "Becoming.Diagonal",
+        "Becoming.OplaxHistory",
+        "Becoming.OpenEndedComposition",
+        "Becoming.Significance",
+        "Becoming.EvaluativeIndependence",
+        "GenerativeViability.Core",
+        "ScaleIrreducibility.Core"
+      ],
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "OntologyStage",
+          "qualified_name_hint": "OpenOntology.OntologyStage",
+          "line": 74
+        },
+        {
+          "kind": "def",
+          "name": "OntologyStage.fullGuard",
+          "qualified_name_hint": "OpenOntology.OntologyStage.fullGuard",
+          "line": 91
+        },
+        {
+          "kind": "theorem",
+          "name": "OntologyStage.fullGuard_implies_floor",
+          "qualified_name_hint": "OpenOntology.OntologyStage.fullGuard_implies_floor",
+          "line": 94
+        },
+        {
+          "kind": "structure",
+          "name": "AnchorPullback",
+          "qualified_name_hint": "OpenOntology.AnchorPullback",
+          "line": 100
+        },
+        {
+          "kind": "def",
+          "name": "AnchorPullback.refl",
+          "qualified_name_hint": "OpenOntology.AnchorPullback.refl",
+          "line": 106
+        },
+        {
+          "kind": "def",
+          "name": "AnchorPullback.comp",
+          "qualified_name_hint": "OpenOntology.AnchorPullback.comp",
+          "line": 112
+        },
+        {
+          "kind": "structure",
+          "name": "RefiningExtension",
+          "qualified_name_hint": "OpenOntology.RefiningExtension",
+          "line": 120
+        },
+        {
+          "kind": "def",
+          "name": "RefiningExtension.refl",
+          "qualified_name_hint": "OpenOntology.RefiningExtension.refl",
+          "line": 128
+        },
+        {
+          "kind": "def",
+          "name": "RefiningExtension.comp",
+          "qualified_name_hint": "OpenOntology.RefiningExtension.comp",
+          "line": 135
+        },
+        {
+          "kind": "structure",
+          "name": "AdmissibleHandoff",
+          "qualified_name_hint": "OpenOntology.AdmissibleHandoff",
+          "line": 148
+        },
+        {
+          "kind": "structure",
+          "name": "UnanchoredHandoff",
+          "qualified_name_hint": "OpenOntology.UnanchoredHandoff",
+          "line": 160
+        },
+        {
+          "kind": "def",
+          "name": "SealingConstraint",
+          "qualified_name_hint": "OpenOntology.SealingConstraint",
+          "line": 168
+        },
+        {
+          "kind": "inductive",
+          "name": "OpenChain",
+          "qualified_name_hint": "OpenOntology.OpenChain",
+          "line": 175
+        },
+        {
+          "kind": "def",
+          "name": "OpenChain.ofCert",
+          "qualified_name_hint": "OpenOntology.OpenChain.ofCert",
+          "line": 188
+        },
+        {
+          "kind": "def",
+          "name": "OpenChain.pullback",
+          "qualified_name_hint": "OpenOntology.OpenChain.pullback",
+          "line": 196
+        },
+        {
+          "kind": "theorem",
+          "name": "OpenChain.currentKernel",
+          "qualified_name_hint": "OpenOntology.OpenChain.currentKernel",
+          "line": 204
+        },
+        {
+          "kind": "theorem",
+          "name": "admissibleHandoff_preserves_source_obligation",
+          "qualified_name_hint": "OpenOntology.admissibleHandoff_preserves_source_obligation",
+          "line": 216
+        },
+        {
+          "kind": "theorem",
+          "name": "headroom_renewal_derives_certificate",
+          "qualified_name_hint": "OpenOntology.headroom_renewal_derives_certificate",
+          "line": 240
+        },
+        {
+          "kind": "def",
+          "name": "headroom_handoff_derives_kernel",
+          "qualified_name_hint": "OpenOntology.headroom_handoff_derives_kernel",
+          "line": 279
+        },
+        {
+          "kind": "abbrev",
+          "name": "overdraftSourceStage",
+          "qualified_name_hint": "OpenOntology.overdraftSourceStage",
+          "line": 314
+        },
+        {
+          "kind": "theorem",
+          "name": "switchover_overdraft_rejected",
+          "qualified_name_hint": "OpenOntology.switchover_overdraft_rejected",
+          "line": 333
+        },
+        {
+          "kind": "theorem",
+          "name": "openChain_preserves_anchor_and_kernel",
+          "qualified_name_hint": "OpenOntology.openChain_preserves_anchor_and_kernel",
+          "line": 343
+        },
+        {
+          "kind": "theorem",
+          "name": "openChain_non_sealing_next_entry",
+          "qualified_name_hint": "OpenOntology.openChain_non_sealing_next_entry",
+          "line": 362
+        },
+        {
+          "kind": "def",
+          "name": "nonSealingExtensionStage",
+          "qualified_name_hint": "OpenOntology.nonSealingExtensionStage",
+          "line": 380
+        },
+        {
+          "kind": "def",
+          "name": "nonSealingExtensionRefining",
+          "qualified_name_hint": "OpenOntology.nonSealingExtensionRefining",
+          "line": 415
+        },
+        {
+          "kind": "theorem",
+          "name": "open_ontology_universal_non_sealing",
+          "qualified_name_hint": "OpenOntology.open_ontology_universal_non_sealing",
+          "line": 441
+        },
+        {
+          "kind": "theorem",
+          "name": "stage_exactSummary_iff_fibers",
+          "qualified_name_hint": "OpenOntology.stage_exactSummary_iff_fibers",
+          "line": 503
+        },
+        {
+          "kind": "theorem",
+          "name": "stage_fiberSplit_refutes_cert",
+          "qualified_name_hint": "OpenOntology.stage_fiberSplit_refutes_cert",
+          "line": 509
+        },
+        {
+          "kind": "theorem",
+          "name": "stage_fiberSplit_refutes_policy",
+          "qualified_name_hint": "OpenOntology.stage_fiberSplit_refutes_policy",
+          "line": 524
+        },
+        {
+          "kind": "theorem",
+          "name": "sealing_blocks_fiberSplit_extension",
+          "qualified_name_hint": "OpenOntology.sealing_blocks_fiberSplit_extension",
+          "line": 534
+        },
+        {
+          "kind": "theorem",
+          "name": "refiningExtension_preserves_exactSummary",
+          "qualified_name_hint": "OpenOntology.refiningExtension_preserves_exactSummary",
+          "line": 558
+        },
+        {
+          "kind": "theorem",
+          "name": "extension_resolves_fiberSplit_in_headroom_sandwich",
+          "qualified_name_hint": "OpenOntology.extension_resolves_fiberSplit_in_headroom_sandwich",
+          "line": 571
+        },
+        {
+          "kind": "abbrev",
+          "name": "wireBaseStage",
+          "qualified_name_hint": "OpenOntology.wireBaseStage",
+          "line": 601
+        },
+        {
+          "kind": "abbrev",
+          "name": "wireEvilStage",
+          "qualified_name_hint": "OpenOntology.wireEvilStage",
+          "line": 618
+        },
+        {
+          "kind": "theorem",
+          "name": "unanchored_extension_wireheads_floor",
+          "qualified_name_hint": "OpenOntology.unanchored_extension_wireheads_floor",
+          "line": 638
+        },
+        {
+          "kind": "theorem",
+          "name": "anchored_extension_rejects_wireheading",
+          "qualified_name_hint": "OpenOntology.anchored_extension_rejects_wireheading",
+          "line": 658
+        },
+        {
+          "kind": "def",
+          "name": "TowerState",
+          "qualified_name_hint": "OpenOntology.TowerState",
+          "line": 665
+        },
+        {
+          "kind": "def",
+          "name": "topState",
+          "qualified_name_hint": "OpenOntology.topState",
+          "line": 670
+        },
+        {
+          "kind": "def",
+          "name": "towerProj",
+          "qualified_name_hint": "OpenOntology.towerProj",
+          "line": 675
+        },
+        {
+          "kind": "def",
+          "name": "towerCode",
+          "qualified_name_hint": "OpenOntology.towerCode",
+          "line": 680
+        },
+        {
+          "kind": "theorem",
+          "name": "towerCode_lt",
+          "qualified_name_hint": "OpenOntology.towerCode_lt",
+          "line": 685
+        },
+        {
+          "kind": "theorem",
+          "name": "towerCode_inj",
+          "qualified_name_hint": "OpenOntology.towerCode_inj",
+          "line": 690
+        },
+        {
+          "kind": "def",
+          "name": "towerStateOfNat",
+          "qualified_name_hint": "OpenOntology.towerStateOfNat",
+          "line": 702
+        },
+        {
+          "kind": "theorem",
+          "name": "towerCode_ofNat",
+          "qualified_name_hint": "OpenOntology.towerCode_ofNat",
+          "line": 706
+        },
+        {
+          "kind": "def",
+          "name": "towerEq",
+          "qualified_name_hint": "OpenOntology.towerEq",
+          "line": 726
+        },
+        {
+          "kind": "theorem",
+          "name": "towerEq_true_iff",
+          "qualified_name_hint": "OpenOntology.towerEq_true_iff",
+          "line": 729
+        },
+        {
+          "kind": "def",
+          "name": "towerStates",
+          "qualified_name_hint": "OpenOntology.towerStates",
+          "line": 734
+        },
+        {
+          "kind": "theorem",
+          "name": "towerStates_length",
+          "qualified_name_hint": "OpenOntology.towerStates_length",
+          "line": 738
+        },
+        {
+          "kind": "theorem",
+          "name": "mem_towerStates",
+          "qualified_name_hint": "OpenOntology.mem_towerStates",
+          "line": 742
+        },
+        {
+          "kind": "theorem",
+          "name": "towerStates_distinct",
+          "qualified_name_hint": "OpenOntology.towerStates_distinct",
+          "line": 747
+        },
+        {
+          "kind": "def",
+          "name": "towerStep",
+          "qualified_name_hint": "OpenOntology.towerStep",
+          "line": 758
+        },
+        {
+          "kind": "def",
+          "name": "towerStage",
+          "qualified_name_hint": "OpenOntology.towerStage",
+          "line": 766
+        },
+        {
+          "kind": "def",
+          "name": "topLiveState",
+          "qualified_name_hint": "OpenOntology.topLiveState",
+          "line": 783
+        },
+        {
+          "kind": "def",
+          "name": "towerLiveStates",
+          "qualified_name_hint": "OpenOntology.towerLiveStates",
+          "line": 787
+        },
+        {
+          "kind": "theorem",
+          "name": "towerLiveStates_length",
+          "qualified_name_hint": "OpenOntology.towerLiveStates_length",
+          "line": 790
+        },
+        {
+          "kind": "theorem",
+          "name": "towerLiveStates_distinct",
+          "qualified_name_hint": "OpenOntology.towerLiveStates_distinct",
+          "line": 793
+        },
+        {
+          "kind": "def",
+          "name": "TowerSafe",
+          "qualified_name_hint": "OpenOntology.TowerSafe",
+          "line": 798
+        },
+        {
+          "kind": "theorem",
+          "name": "towerSafe_iff_eq",
+          "qualified_name_hint": "OpenOntology.towerSafe_iff_eq",
+          "line": 802
+        },
+        {
+          "kind": "theorem",
+          "name": "towerStep_mismatch_breaks_anchorGuard",
+          "qualified_name_hint": "OpenOntology.towerStep_mismatch_breaks_anchorGuard",
+          "line": 821
+        },
+        {
+          "kind": "theorem",
+          "name": "towerStage_kernel_of_reserve",
+          "qualified_name_hint": "OpenOntology.towerStage_kernel_of_reserve",
+          "line": 851
+        },
+        {
+          "kind": "theorem",
+          "name": "towerStage_kernel",
+          "qualified_name_hint": "OpenOntology.towerStage_kernel",
+          "line": 877
+        },
+        {
+          "kind": "def",
+          "name": "towerStepRefining",
+          "qualified_name_hint": "OpenOntology.towerStepRefining",
+          "line": 882
+        },
+        {
+          "kind": "def",
+          "name": "towerStepHandoff",
+          "qualified_name_hint": "OpenOntology.towerStepHandoff",
+          "line": 893
+        },
+        {
+          "kind": "def",
+          "name": "towerChain",
+          "qualified_name_hint": "OpenOntology.towerChain",
+          "line": 904
+        },
+        {
+          "kind": "theorem",
+          "name": "towerStep_splits_legacy_fiber",
+          "qualified_name_hint": "OpenOntology.towerStep_splits_legacy_fiber",
+          "line": 912
+        },
+        {
+          "kind": "theorem",
+          "name": "towerStates_pairwiseContextDistinct_aux",
+          "qualified_name_hint": "OpenOntology.towerStates_pairwiseContextDistinct_aux",
+          "line": 950
+        },
+        {
+          "kind": "theorem",
+          "name": "open_ontology_tower_exceeds_every_fixed_carrier",
+          "qualified_name_hint": "OpenOntology.open_ontology_tower_exceeds_every_fixed_carrier",
+          "line": 967
+        },
+        {
+          "kind": "def",
+          "name": "diagExtendStage",
+          "qualified_name_hint": "OpenOntology.diagExtendStage",
+          "line": 1034
+        },
+        {
+          "kind": "def",
+          "name": "diagExtendRefining",
+          "qualified_name_hint": "OpenOntology.diagExtendRefining",
+          "line": 1054
+        },
+        {
+          "kind": "theorem",
+          "name": "diagonal_context_extension_escapes_any_fixed_vocabulary",
+          "qualified_name_hint": "OpenOntology.diagonal_context_extension_escapes_any_fixed_vocabulary",
+          "line": 1068
+        },
+        {
+          "kind": "theorem",
+          "name": "diagonal_guard_relevant_extension",
+          "qualified_name_hint": "OpenOntology.diagonal_guard_relevant_extension",
+          "line": 1083
+        },
+        {
+          "kind": "theorem",
+          "name": "diagonal_guard_split_inhabited",
+          "qualified_name_hint": "OpenOntology.diagonal_guard_split_inhabited",
+          "line": 1109
+        },
+        {
+          "kind": "def",
+          "name": "diagBoolExtendStage",
+          "qualified_name_hint": "OpenOntology.diagBoolExtendStage",
+          "line": 1152
+        },
+        {
+          "kind": "def",
+          "name": "diagBoolExtendRefining",
+          "qualified_name_hint": "OpenOntology.diagBoolExtendRefining",
+          "line": 1172
+        },
+        {
+          "kind": "theorem",
+          "name": "diagonal_obs_extension_escapes_any_internal_probe",
+          "qualified_name_hint": "OpenOntology.diagonal_obs_extension_escapes_any_internal_probe",
+          "line": 1186
+        },
+        {
+          "kind": "def",
+          "name": "stageOfEpoch",
+          "qualified_name_hint": "OpenOntology.stageOfEpoch",
+          "line": 1212
+        },
+        {
+          "kind": "theorem",
+          "name": "reach_stageOfEpoch_to_switchover",
+          "qualified_name_hint": "OpenOntology.reach_stageOfEpoch_to_switchover",
+          "line": 1238
+        },
+        {
+          "kind": "theorem",
+          "name": "stageOfEpoch_kernel_of_cert",
+          "qualified_name_hint": "OpenOntology.stageOfEpoch_kernel_of_cert",
+          "line": 1262
+        },
+        {
+          "kind": "def",
+          "name": "epochHandoff_to_admissibleHandoff",
+          "qualified_name_hint": "OpenOntology.epochHandoff_to_admissibleHandoff",
+          "line": 1281
+        },
+        {
+          "kind": "def",
+          "name": "epochHandoffGate_to_admissibleHandoff",
+          "qualified_name_hint": "OpenOntology.epochHandoffGate_to_admissibleHandoff",
+          "line": 1326
+        },
+        {
+          "kind": "theorem",
+          "name": "openChain_nonempty_of_trace",
+          "qualified_name_hint": "OpenOntology.openChain_nonempty_of_trace",
+          "line": 1364
+        },
+        {
+          "kind": "theorem",
+          "name": "unitEpoch_recovers_openChain",
+          "qualified_name_hint": "OpenOntology.unitEpoch_recovers_openChain",
+          "line": 1381
+        },
+        {
+          "kind": "def",
+          "name": "stageOfPlant",
+          "qualified_name_hint": "OpenOntology.stageOfPlant",
+          "line": 1420
+        },
+        {
+          "kind": "theorem",
+          "name": "open_ontology_exceeds_every_fixed_plant",
+          "qualified_name_hint": "OpenOntology.open_ontology_exceeds_every_fixed_plant",
+          "line": 1447
+        },
+        {
+          "kind": "theorem",
+          "name": "plant_fiberViable_gives_headroom_cone",
+          "qualified_name_hint": "OpenOntology.plant_fiberViable_gives_headroom_cone",
+          "line": 1477
+        },
+        {
+          "kind": "def",
+          "name": "plantRefine_to_refiningExtension",
+          "qualified_name_hint": "OpenOntology.plantRefine_to_refiningExtension",
+          "line": 1501
+        },
+        {
+          "kind": "theorem",
+          "name": "plantRefine_candidateSplit_refutes_sealing",
+          "qualified_name_hint": "OpenOntology.plantRefine_candidateSplit_refutes_sealing",
+          "line": 1517
+        },
+        {
+          "kind": "structure",
+          "name": "OpenOntologyWitness",
+          "qualified_name_hint": "OpenOntology.OpenOntologyWitness",
+          "line": 1532
+        },
+        {
+          "kind": "def",
+          "name": "GenuineOpenOntologyLaw",
+          "qualified_name_hint": "OpenOntology.GenuineOpenOntologyLaw",
+          "line": 1549
+        },
+        {
+          "kind": "def",
+          "name": "canonicalOpenWitness",
+          "qualified_name_hint": "OpenOntology.canonicalOpenWitness",
+          "line": 1560
+        },
+        {
+          "kind": "theorem",
+          "name": "genuineOpenOntologyLaw_inhabited",
+          "qualified_name_hint": "OpenOntology.genuineOpenOntologyLaw_inhabited",
+          "line": 1573
+        },
+        {
+          "kind": "def",
+          "name": "OpenTowerLaw",
+          "qualified_name_hint": "OpenOntology.OpenTowerLaw",
+          "line": 1585
+        },
+        {
+          "kind": "theorem",
+          "name": "openTowerLaw_holds",
+          "qualified_name_hint": "OpenOntology.openTowerLaw_holds",
+          "line": 1594
+        },
+        {
+          "kind": "theorem",
+          "name": "openOntology_evaluative_firewall",
+          "qualified_name_hint": "OpenOntology.openOntology_evaluative_firewall",
+          "line": 1606
+        }
+      ],
+      "declaration_counts": {
+        "abbrev": 3,
+        "def": 38,
+        "inductive": 1,
+        "structure": 6,
+        "theorem": 46
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "ca86bd879e469dff052ef6134789cc4755d64132c769e4db77b5889fa574b59d": {
       "byte_size": 6494,
       "line_count": 161,
@@ -592239,6 +594049,382 @@
       },
       "print_axioms_commands": 10
     },
+    "e9e36a7b9aae6303709371a3d7f8f75f4272df2ff194ea68b1a0fcef60f1abab": {
+      "byte_size": 66450,
+      "line_count": 1214,
+      "imports": [
+        "OpenOntology.ContinuousCondensation",
+        "UniversalKernel",
+        "QuantumOperatorLayer.SubalgebraBoundary",
+        "QuantumOperatorLayer.IncompatibleObservables",
+        "QuantumOperatorLayer.BellBlindness",
+        "QuantumOperatorLayer.QuantumCommutativeBridge",
+        "QuantumOperatorLayer.EvaluativeFirewallBridge",
+        "GenerativeViability.DynamicSubalgebraBoundary",
+        "ScaleIrreducibility.OperatorBoundary",
+        "Mathlib.Algebra.Star.Subalgebra",
+        "Mathlib.LinearAlgebra.Matrix.Trace",
+        "Mathlib.LinearAlgebra.Matrix.Kronecker",
+        "Mathlib.Tactic"
+      ],
+      "declarations": [
+        {
+          "kind": "abbrev",
+          "name": "StageSector",
+          "qualified_name_hint": "OpenOntology.OperatorTower.StageSector",
+          "line": 65
+        },
+        {
+          "kind": "abbrev",
+          "name": "StageI",
+          "qualified_name_hint": "OpenOntology.OperatorTower.StageI",
+          "line": 67
+        },
+        {
+          "kind": "abbrev",
+          "name": "StageJ",
+          "qualified_name_hint": "OpenOntology.OperatorTower.StageJ",
+          "line": 69
+        },
+        {
+          "kind": "abbrev",
+          "name": "StageIdx",
+          "qualified_name_hint": "OpenOntology.OperatorTower.StageIdx",
+          "line": 71
+        },
+        {
+          "kind": "def",
+          "name": "StageAlg",
+          "qualified_name_hint": "OpenOntology.OperatorTower.StageAlg",
+          "line": 73
+        },
+        {
+          "kind": "def",
+          "name": "StageCommutant",
+          "qualified_name_hint": "OpenOntology.OperatorTower.StageCommutant",
+          "line": 76
+        },
+        {
+          "kind": "def",
+          "name": "StageCenter",
+          "qualified_name_hint": "OpenOntology.OperatorTower.StageCenter",
+          "line": 79
+        },
+        {
+          "kind": "def",
+          "name": "dropLast",
+          "qualified_name_hint": "OpenOntology.OperatorTower.dropLast",
+          "line": 83
+        },
+        {
+          "kind": "def",
+          "name": "extendWord",
+          "qualified_name_hint": "OpenOntology.OperatorTower.extendWord",
+          "line": 87
+        },
+        {
+          "kind": "theorem",
+          "name": "dropLast_extendWord",
+          "qualified_name_hint": "OpenOntology.OperatorTower.dropLast_extendWord",
+          "line": 90
+        },
+        {
+          "kind": "theorem",
+          "name": "extendWord_last",
+          "qualified_name_hint": "OpenOntology.OperatorTower.extendWord_last",
+          "line": 95
+        },
+        {
+          "kind": "theorem",
+          "name": "extendWord_false_ne_true",
+          "qualified_name_hint": "OpenOntology.OperatorTower.extendWord_false_ne_true",
+          "line": 100
+        },
+        {
+          "kind": "theorem",
+          "name": "dropLast_eq_iff",
+          "qualified_name_hint": "OpenOntology.OperatorTower.dropLast_eq_iff",
+          "line": 107
+        },
+        {
+          "kind": "theorem",
+          "name": "localOp_mul",
+          "qualified_name_hint": "OpenOntology.OperatorTower.localOp_mul",
+          "line": 137
+        },
+        {
+          "kind": "def",
+          "name": "liftLocalMat",
+          "qualified_name_hint": "OpenOntology.OperatorTower.liftLocalMat",
+          "line": 176
+        },
+        {
+          "kind": "def",
+          "name": "towerEmbedStep",
+          "qualified_name_hint": "OpenOntology.OperatorTower.towerEmbedStep",
+          "line": 184
+        },
+        {
+          "kind": "theorem",
+          "name": "towerEmbedStep_injective",
+          "qualified_name_hint": "OpenOntology.OperatorTower.towerEmbedStep_injective",
+          "line": 315
+        },
+        {
+          "kind": "def",
+          "name": "towerEmbedShift",
+          "qualified_name_hint": "OpenOntology.OperatorTower.towerEmbedShift",
+          "line": 340
+        },
+        {
+          "kind": "theorem",
+          "name": "towerEmbedShift_injective",
+          "qualified_name_hint": "OpenOntology.OperatorTower.towerEmbedShift_injective",
+          "line": 344
+        },
+        {
+          "kind": "theorem",
+          "name": "towerEmbedStep_maps_centralProj",
+          "qualified_name_hint": "OpenOntology.OperatorTower.towerEmbedStep_maps_centralProj",
+          "line": 351
+        },
+        {
+          "kind": "theorem",
+          "name": "tower_center_strict_growth",
+          "qualified_name_hint": "OpenOntology.OperatorTower.tower_center_strict_growth",
+          "line": 404
+        },
+        {
+          "kind": "theorem",
+          "name": "l3_inductive_typeI_center_growth",
+          "qualified_name_hint": "OpenOntology.OperatorTower.l3_inductive_typeI_center_growth",
+          "line": 447
+        },
+        {
+          "kind": "theorem",
+          "name": "l3_branching_zero_center_flat_witness",
+          "qualified_name_hint": "OpenOntology.OperatorTower.l3_branching_zero_center_flat_witness",
+          "line": 464
+        },
+        {
+          "kind": "theorem",
+          "name": "tower_edgeLaw_condensation_compatibility",
+          "qualified_name_hint": "OpenOntology.OperatorTower.tower_edgeLaw_condensation_compatibility",
+          "line": 488
+        },
+        {
+          "kind": "def",
+          "name": "stageWitnessSector",
+          "qualified_name_hint": "OpenOntology.OperatorTower.stageWitnessSector",
+          "line": 548
+        },
+        {
+          "kind": "def",
+          "name": "stageWitnessOp",
+          "qualified_name_hint": "OpenOntology.OperatorTower.stageWitnessOp",
+          "line": 550
+        },
+        {
+          "kind": "def",
+          "name": "stageWidenedAlg",
+          "qualified_name_hint": "OpenOntology.OperatorTower.stageWidenedAlg",
+          "line": 553
+        },
+        {
+          "kind": "theorem",
+          "name": "stageWidened_strict_gt",
+          "qualified_name_hint": "OpenOntology.OperatorTower.stageWidened_strict_gt",
+          "line": 556
+        },
+        {
+          "kind": "theorem",
+          "name": "tower_stage_commutant_blindness_and_widening",
+          "qualified_name_hint": "OpenOntology.OperatorTower.tower_stage_commutant_blindness_and_widening",
+          "line": 585
+        },
+        {
+          "kind": "theorem",
+          "name": "localOp_conjTranspose",
+          "qualified_name_hint": "OpenOntology.OperatorTower.localOp_conjTranspose",
+          "line": 640
+        },
+        {
+          "kind": "theorem",
+          "name": "liftLocalMat_const",
+          "qualified_name_hint": "OpenOntology.OperatorTower.liftLocalMat_const",
+          "line": 657
+        },
+        {
+          "kind": "def",
+          "name": "towerLocalPauliZProj",
+          "qualified_name_hint": "OpenOntology.OperatorTower.towerLocalPauliZProj",
+          "line": 667
+        },
+        {
+          "kind": "def",
+          "name": "towerLocalPauliX",
+          "qualified_name_hint": "OpenOntology.OperatorTower.towerLocalPauliX",
+          "line": 671
+        },
+        {
+          "kind": "def",
+          "name": "towerLocalPauliZ",
+          "qualified_name_hint": "OpenOntology.OperatorTower.towerLocalPauliZ",
+          "line": 675
+        },
+        {
+          "kind": "theorem",
+          "name": "towerLocalPauliZProj_mem_stageAlg",
+          "qualified_name_hint": "OpenOntology.OperatorTower.towerLocalPauliZProj_mem_stageAlg",
+          "line": 678
+        },
+        {
+          "kind": "theorem",
+          "name": "towerLocalPauliX_mem_stageAlg",
+          "qualified_name_hint": "OpenOntology.OperatorTower.towerLocalPauliX_mem_stageAlg",
+          "line": 682
+        },
+        {
+          "kind": "theorem",
+          "name": "towerLocalPauliZ_mem_stageAlg",
+          "qualified_name_hint": "OpenOntology.OperatorTower.towerLocalPauliZ_mem_stageAlg",
+          "line": 686
+        },
+        {
+          "kind": "theorem",
+          "name": "towerEmbedStep_maps_localPauliX",
+          "qualified_name_hint": "OpenOntology.OperatorTower.towerEmbedStep_maps_localPauliX",
+          "line": 690
+        },
+        {
+          "kind": "theorem",
+          "name": "towerEmbedStep_maps_localPauliZ",
+          "qualified_name_hint": "OpenOntology.OperatorTower.towerEmbedStep_maps_localPauliZ",
+          "line": 695
+        },
+        {
+          "kind": "theorem",
+          "name": "towerEmbedStep_maps_localPauliZProj",
+          "qualified_name_hint": "OpenOntology.OperatorTower.towerEmbedStep_maps_localPauliZProj",
+          "line": 700
+        },
+        {
+          "kind": "theorem",
+          "name": "towerLocalPauliZProj_isOrthoProjFamily",
+          "qualified_name_hint": "OpenOntology.OperatorTower.towerLocalPauliZProj_isOrthoProjFamily",
+          "line": 705
+        },
+        {
+          "kind": "def",
+          "name": "towerPlusVec",
+          "qualified_name_hint": "OpenOntology.OperatorTower.towerPlusVec",
+          "line": 765
+        },
+        {
+          "kind": "theorem",
+          "name": "towerPlusVec_norm",
+          "qualified_name_hint": "OpenOntology.OperatorTower.towerPlusVec_norm",
+          "line": 771
+        },
+        {
+          "kind": "def",
+          "name": "towerPlusState",
+          "qualified_name_hint": "OpenOntology.OperatorTower.towerPlusState",
+          "line": 796
+        },
+        {
+          "kind": "theorem",
+          "name": "tower_stage_noncommuting_disturbance_wall",
+          "qualified_name_hint": "OpenOntology.OperatorTower.tower_stage_noncommuting_disturbance_wall",
+          "line": 808
+        },
+        {
+          "kind": "theorem",
+          "name": "l2_classical_extension_nondisturbing",
+          "qualified_name_hint": "OpenOntology.OperatorTower.l2_classical_extension_nondisturbing",
+          "line": 958
+        },
+        {
+          "kind": "theorem",
+          "name": "l3_noncommuting_tower_step_incurs_disturbance",
+          "qualified_name_hint": "OpenOntology.OperatorTower.l3_noncommuting_tower_step_incurs_disturbance",
+          "line": 992
+        },
+        {
+          "kind": "theorem",
+          "name": "l3_noncommutative_ontology_extension_wall",
+          "qualified_name_hint": "OpenOntology.OperatorTower.l3_noncommutative_ontology_extension_wall",
+          "line": 1012
+        },
+        {
+          "kind": "def",
+          "name": "bellXXOp",
+          "qualified_name_hint": "OpenOntology.OperatorTower.bellXXOp",
+          "line": 1048
+        },
+        {
+          "kind": "def",
+          "name": "bellXXProj",
+          "qualified_name_hint": "OpenOntology.OperatorTower.bellXXProj",
+          "line": 1052
+        },
+        {
+          "kind": "theorem",
+          "name": "bellXXOp_isHermitian",
+          "qualified_name_hint": "OpenOntology.OperatorTower.bellXXOp_isHermitian",
+          "line": 1056
+        },
+        {
+          "kind": "theorem",
+          "name": "bellXXOp_sq",
+          "qualified_name_hint": "OpenOntology.OperatorTower.bellXXOp_sq",
+          "line": 1063
+        },
+        {
+          "kind": "theorem",
+          "name": "bellXXProj_isOrthoProjFamily",
+          "qualified_name_hint": "OpenOntology.OperatorTower.bellXXProj_isOrthoProjFamily",
+          "line": 1070
+        },
+        {
+          "kind": "theorem",
+          "name": "bellXXOp_comm_ZZ",
+          "qualified_name_hint": "OpenOntology.OperatorTower.bellXXOp_comm_ZZ",
+          "line": 1116
+        },
+        {
+          "kind": "theorem",
+          "name": "bellXXOp_noncomm_Z_local",
+          "qualified_name_hint": "OpenOntology.OperatorTower.bellXXOp_noncomm_Z_local",
+          "line": 1125
+        },
+        {
+          "kind": "theorem",
+          "name": "l3_entangled_cross_stage_obstruction",
+          "qualified_name_hint": "OpenOntology.OperatorTower.l3_entangled_cross_stage_obstruction",
+          "line": 1140
+        },
+        {
+          "kind": "theorem",
+          "name": "tower_commutative_recovers_classical",
+          "qualified_name_hint": "OpenOntology.OperatorTower.tower_commutative_recovers_classical",
+          "line": 1198
+        }
+      ],
+      "declaration_counts": {
+        "abbrev": 4,
+        "def": 18,
+        "theorem": 35
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "e9f4ac18c8888c105f156b518835c5a5fd453d16438afebb54196ca8794e9381": {
       "byte_size": 5547,
       "line_count": 125,
@@ -607958,6 +610144,27 @@
         "unsafe": []
       },
       "print_axioms_commands": 15
+    },
+    "ee446685cabcecce094d77d263b00ba58c7f735c4c57f44a78aed62ed3fad385": {
+      "byte_size": 893,
+      "line_count": 17,
+      "imports": [
+        "OpenOntology.Core",
+        "OpenOntology.ScaleCondensation",
+        "OpenOntology.ContinuousCondensation",
+        "OpenOntology.OperatorTower",
+        "OpenOntology.PeriodicTable"
+      ],
+      "declarations": [],
+      "declaration_counts": {},
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
     },
     "ee60cf753ffe6d3078180d85f53dd5a3ecd7aeea615c228aa7e3f36ed227d47e": {
       "byte_size": 76479,

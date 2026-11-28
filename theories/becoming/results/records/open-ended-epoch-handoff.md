@@ -63,7 +63,7 @@ Reading (AI-written): what is evolvable (modes, sensors, capabilities, envelopes
 - **formal-reuse**: [transformative-viability-order](transformative-viability-order.md). TransformsViably is the one-epoch case of TransformsAcrossEpochs (constantEpoch_iff_transformsViably).
 - **formal-reuse**: [polynomial-dynamic-interfaces-and-coupled-laxity](polynomial-dynamic-interfaces-and-coupled-laxity.md). polyClosedStep, PolyContract, compose; anchored_selfMod_viable and monotone_selfWidening_viable recovered as single-epoch cases.
 
-**Used by:** [dynamic-site-cap-and-minimax-switchover](dynamic-site-cap-and-minimax-switchover.md) · [outstanding-commitments-through-handoff](outstanding-commitments-through-handoff.md) · [pulse-site-cap-discovery](pulse-site-cap-discovery.md) · [seam-loop-switchover-bridge](seam-loop-switchover-bridge.md) · [six-seam-alignment-loop](six-seam-alignment-loop.md)
+**Used by:** [dynamic-site-cap-and-minimax-switchover](dynamic-site-cap-and-minimax-switchover.md) · [open-ontology-and-scale-condensation](open-ontology-and-scale-condensation.md) · [outstanding-commitments-through-handoff](outstanding-commitments-through-handoff.md) · [pulse-site-cap-discovery](pulse-site-cap-discovery.md) · [seam-loop-switchover-bridge](seam-loop-switchover-bridge.md) · [six-seam-alignment-loop](six-seam-alignment-loop.md)
 
 <a id="sources--来源"></a>
 ### Sources
