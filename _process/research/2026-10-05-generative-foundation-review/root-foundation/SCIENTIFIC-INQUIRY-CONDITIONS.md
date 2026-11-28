@@ -497,7 +497,7 @@ This is an author counterreview and a formal check, not an independent philosoph
 
 ### 12.4 Evidence, completion and bearing on the foundation
 
-[Formal adapter](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FallibleInquiry.lean) · [retained check](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/fallible-inquiry-checks/20261013T110231.056199Z/verification.json) · [canonical result](../../../../theories/becoming/results/records/finite-fallible-inquiry-necessity.md).
+[Formal adapter](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FallibleInquiry.lean) · [retained check](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/becoming/fallible-inquiry/20261013T110231.056199Z/verification.json) · [canonical result](../../../../theories/becoming/results/records/finite-fallible-inquiry-necessity.md).
 
 Lean 4.29.1 checked **13 theorems / 17 source declarations** in the adapter: **11 empty axiom reports and 6 using only `propext` and `Quot.sound`**. The 38 inherited modules are separately source-bound to prior passed evidence. The adapter is peripheral: nothing in the pure core imports it, and its standard dependencies do not alter or enlarge the core's zero-axiom claim. The original 18-theorem statistical receipt remains intact. New theorem counts measure formal work, not independent discoveries.
 

@@ -100,21 +100,21 @@
       ]
     },
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T021500.926859Z/verification.json",
-      "role": "receipt",
-      "sha256": "a5408d1ab2c6797746a5b55f3c97473c54f02381a05613269078462ea3eca361",
-      "declarations": []
-    },
-    {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/four-open-frontiers-astra-2026-11-25/P1-PAPER-ATTACK.md",
       "role": "review",
       "sha256": "f7ffbd868b8ad6d530b59d4f0c734c81bea9e25fd2de01f7b40042bee0e3edfb"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "role": "receipt",
+      "sha256": "d7cec5c6878694a61b973047175fb7eaad1f8327085aac3a6f4fdc9df27e5f24",
+      "declarations": []
     }
   ],
   "proof_bindings": [
     {
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EndogenousHeadroomDP.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T021500.926859Z/verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "sha256_pointer": "/source_sha256/Becoming.EndogenousHeadroomDP",
       "success_pointer": "/status",
       "success_value": "passed"

@@ -1,7 +1,0 @@
-'Generative.RecognitionalBinding.source_free_related' does not depend on any axioms
-'Generative.RecognitionalBinding.no_closed_source_free_atom' does not depend on any axioms
-'Generative.RecognitionalBinding.closed_identity_forced' does not depend on any axioms
-'Generative.RecognitionalBinding.closed_identity_preserves' does not depend on any axioms
-'Generative.RecognitionalBinding.bound_identity_spec' does not depend on any axioms
-'Generative.RecognitionalBinding.ambient_ground_can_replace' does not depend on any axioms
-'Generative.RecognitionalBinding.introduced_ground_can_replace' does not depend on any axioms

@@ -91,12 +91,12 @@ The commons (Lloyd 1833; Hardin 1968, Science 162) and pivotality (Palfrey and R
 | proof | [Exclusion.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Exclusion.lean) | — |
 | proof | [Continuation.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Continuation.lean) | — |
 | proof | [SetPointOptimum.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SetPointOptimum.lean) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261029T153820.435638Z/verification.json) | — |
 | integration | [BECOMING-RENEWAL-READING.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/mirror/BECOMING-RENEWAL-READING/README.md) (generated mirror); its history names sections [449](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/mirror/BECOMING-RENEWAL-READING/449.md), [453](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/mirror/BECOMING-RENEWAL-READING/453.md) | — |
 | integration | [NOTE.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ue16-what-fe-does-not-guarantee/NOTE.md) | — |
 | integration | [REVIEW-UE16.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ue16-what-fe-does-not-guarantee/REVIEW-UE16.md) | — |
 | integration | [THIRD-PART-SEARCH.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ue1-fep-bridge/THIRD-PART-SEARCH.md) | — |
 | statement | [05-COLLECTIVES.md](../../chapters/05-COLLECTIVES.md) | — |
+| receipt | [becoming-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json) | — |
 
 Aliases: `Risk minimization on a shared renewal`, `共享更新上之风险最小化`, `risk minimization and needs`, `alike preferences are not one goal`, `shared generative models`, `Becoming.FreeEnergyGuarantees.RiskAndNeeds.need_ends`, `Becoming.FreeEnergyGuarantees.SharedModels.held_not_one`, `Becoming.FreeEnergyGuarantees.SharedModels.alike_not_one`
 

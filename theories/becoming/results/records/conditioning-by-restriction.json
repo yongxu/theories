@@ -377,14 +377,9 @@
       "sha256": "5e682f2cd58cc360f36b8c45e04469a49e4c0309de508afdf058632d7248b497"
     },
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261025T163242.561061Z/verification.json",
-      "role": "receipt",
-      "sha256": "8daf4987d18687825a9b30b0786f9a0349a4a901d98b25f80ace9ec43a4d7f7f"
-    },
-    {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/BECOMING-RENEWAL-READING.md",
       "role": "integration",
-      "sha256": "01cf204f7cc73950ccb8f350b07a6035bf4482de09694ad278753278efe37c96"
+      "sha256": "e79c8a6f7d26927eaf300c3ce7a673f6ade9ed6b099298791ce1166c67426c77"
     },
     {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ue2-conditional-weights/NOTE.md",
@@ -395,12 +390,18 @@
       "path": "theories/becoming/chapters/03-KNOWING.md",
       "role": "statement",
       "sha256": "b1072a44ae2f14bd2428d932c4134be6d46f990f98f5c8ab444190ebbf528eaf"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "role": "receipt",
+      "sha256": "d7cec5c6878694a61b973047175fb7eaad1f8327085aac3a6f4fdc9df27e5f24",
+      "declarations": []
     }
   ],
   "proof_bindings": [
     {
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ConditionalWeights.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261025T163242.561061Z/verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "sha256_pointer": "/source_sha256/Becoming.ConditionalWeights",
       "success_pointer": "/status",
       "success_value": "passed"

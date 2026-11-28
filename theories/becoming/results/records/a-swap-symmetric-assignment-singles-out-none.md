@@ -60,8 +60,8 @@ Social choice: the anonymity and neutrality conditions of May (1952), under whic
 | Role | Source | Declarations |
 |---|---|---|
 | proof | [PracticalPriorityIdentification.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/universal-ethics/generative-capacity/PracticalPriorityIdentification.lean) | `PracticalPriorityIdentification.SwapInvariant`, `PracticalPriorityIdentification.ExactlyOne`, `PracticalPriorityIdentification.symmetric_assignment_not_unique`, `PracticalPriorityIdentification.two_assignments_fit_one_task` |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/universal-ethics/generative-capacity/priority-identification-checks/20261007T193051.511909Z/verification.json) | — |
 | statement | [05-COLLECTIVES.md](../../chapters/05-COLLECTIVES.md) | — |
+| receipt | [priority-identification-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/universal-ethics/generative-capacity/priority-identification-verification.json) | — |
 
 Aliases: `A swap-symmetric assignment singles out no role`, `互换对称之指派不单挑一角`, `PracticalPriorityIdentification.symmetric_assignment_not_unique`, `PracticalPriorityIdentification.two_assignments_fit_one_task`
 

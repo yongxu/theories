@@ -342,11 +342,6 @@
       "sha256": "bf4c104a0676a2a359e93a6d67d14a5d9fe837c35cbe1026b086ddc079107244"
     },
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261110T132301.088622Z/verification.json",
-      "role": "receipt",
-      "sha256": "cc541772982bef767c1de523e8973e50c7cd84b7adefb5c034d94085cc952009"
-    },
-    {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/k1-readings-spread/NOTE.md",
       "role": "integration",
       "sha256": "15efaa81cc8cce754ee73dfffb95607cae5ada3cf932a42d6845c731ebb659f5"
@@ -370,12 +365,18 @@
       "path": "sources/15-codex-theory-conversations/2026-11-08-within-becoming-no-should.md",
       "role": "provenance",
       "sha256": "2f418185790a476060db26a829bb5872a32b6139b6bba71b6f9706b35aa78687"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "role": "receipt",
+      "sha256": "d7cec5c6878694a61b973047175fb7eaad1f8327085aac3a6f4fdc9df27e5f24",
+      "declarations": []
     }
   ],
   "proof_bindings": [
     {
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingsSpread.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261110T132301.088622Z/verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "sha256_pointer": "/source_sha256/Becoming.ReadingsSpread",
       "success_pointer": "/status",
       "success_value": "passed"

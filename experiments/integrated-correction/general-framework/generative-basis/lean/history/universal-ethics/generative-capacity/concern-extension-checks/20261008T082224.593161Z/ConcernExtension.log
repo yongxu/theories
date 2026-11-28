@@ -1,3 +1,0 @@
-ConcernExtension.lean:42:38: warning: unused variable `hba`
-
-Note: This linter can be disabled with `set_option linter.unusedVariables false`

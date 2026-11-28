@@ -1,7 +1,0 @@
-'InquiryRoot.WholeDischarge.emptyBasis' does not depend on any axioms
-'InquiryRoot.WholeDischarge.lowerBasis' does not depend on any axioms
-'InquiryRoot.WholeDischarge.derivation_sound_constructively' does not depend on any axioms
-'InquiryRoot.WholeDischarge.roots_discharged' does not depend on any axioms
-'InquiryRoot.WholeDischarge.whole_derivation_discharged' does not depend on any axioms
-'InquiryRoot.WholeDischarge.closed_whole_valid' does not depend on any axioms
-'InquiryRoot.WholeDischarge.self_use_is_not_uniform_discharge' does not depend on any axioms

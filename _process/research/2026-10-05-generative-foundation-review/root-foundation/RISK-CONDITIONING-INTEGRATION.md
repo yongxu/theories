@@ -106,7 +106,7 @@ The new contribution composes established results. Individually finishing rules 
 
 代码以自然数作为有限界限，不将序数进展、实际时间或风险强度暗藏其中。事件编号0..B包括 B+1个位置；当 Fₙ表示从阶段 n 到 n+1 的完成事件时，结论是至多 B+1次被表示的实际转变。一个不发生的物理步骤不能靠自然数索引变成已经发生；无限索引历史、实际执行及支持可持续性是所给对应，不是这一定理新推导的存在结论。`DecidablePred (completed h)` 明示供应。形式上允许空的所见范围，现实应用要以实际历史属于范围排除空真值。
 
-`boundedInventory` 只记录界限内出现的内容，不预先把所有完成都定义成善；`generative`、完成到生成的关系和 G0 都作为不同参数给出。`positive_ground_by_bound` 直接复用旧正面根据推论。[冻结的 Controls.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/universal-ethics/generative-capacity/open-future-revision-checks/20261008T131727.086965Z/Controls.lean)把前一生产端输出实际送入后一消费端，经 Lean 编译，故这里是正式组合而非仅有概念类比。
+`boundedInventory` 只记录界限内出现的内容，不预先把所有完成都定义成善；`generative`、完成到生成的关系和 G0 都作为不同参数给出。`positive_ground_by_bound` 直接复用旧正面根据推论。[冻结的 Controls.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/universal-ethics/generative-capacity/open-future-revision/20261008T131727.086965Z/Controls.lean)把前一生产端输出实际送入后一消费端，经 Lean 编译，故这里是正式组合而非仅有概念类比。
 
 有限反例由 `each_fixed_rule_finishes`、`each_rule_local_progress`、`revising_run_stays_unfinished`、`revised_rules_can_fail_forever` 与 `revision_resets_remaining` 检查；永久失败通过任意自然数的归纳成立，不是有限次试跑。`changed_form_with_valid_handoff` 与 `realized_form_need_not_be_fixed` 检查成果可变而交接成立，以及逐分支有内容不推出同一内容。两个终止状态的名字本身不认证其在现实中就是生，也不赋予替代权限。
 
@@ -155,7 +155,7 @@ Completed: an explicit handoff composes finite realization with the existing ope
 
 肯定论证现在可以完整地在一个接口上陈述：修订后实际接续的活动形成某项生；这同一个形成在意义条件下给出正面根据；具体形态不必预先锁死。原先的无限切换反例仍然说明局部推进不足以保证组合推进。迁移没有把目的形成史、实际损失或承担重置为零；它也没有声称原模块所有有限实例都已逐个翻写到核心。
 
-**实际检查：**共享检查器于 `20261013T102207.009826Z` 通过，[冻结回执](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261013T102207.009826Z/verification.json)逐项绑定源文。新增四项声明全部为空公理报告；Bridge 共48项定理／66项源声明审计，75个包模块合计4522项定理／6374项源声明审计。77个纯净核心闭包模块及24个继承模块按检查器口径分列，5个Lean步骤实际运行、348个复用；纯净核心源文未改。历史成果的证明引用固定到各自已经保留、字节相同的冻结回执，不把本次汇总覆盖当作旧成果的新证明。
+**实际检查：**共享检查器于 `20261013T102207.009826Z` 通过，[冻结回执](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/becoming/becoming/20261013T102207.009826Z/verification.json)逐项绑定源文。新增四项声明全部为空公理报告；Bridge 共48项定理／66项源声明审计，75个包模块合计4522项定理／6374项源声明审计。77个纯净核心闭包模块及24个继承模块按检查器口径分列，5个Lean步骤实际运行、348个复用；纯净核心源文未改。历史成果的证明引用固定到各自已经保留、字节相同的冻结回执，不把本次汇总覆盖当作旧成果的新证明。
 
 The source-bound shared check passed; the four adapters have empty axiom reports. These reports certify the checked deductions under their explicit hypotheses, not the independent warrant of those hypotheses. Historical proof bindings retain their original byte-identical receipts.
 

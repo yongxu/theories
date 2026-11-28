@@ -68,15 +68,12 @@ That a bijection of finite sets forces equal size is the pigeonhole principle, h
 | Role | Source | Declarations |
 |---|---|---|
 | proof | [UnitMatchings.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/UnitMatchings.lean) | `Becoming.UnitMatchings.FrameMatch`, `Becoming.UnitMatchings.FrameMatch.le`, `Becoming.UnitMatchings.FrameMatch.symm`, `Becoming.UnitMatchings.FrameMatch.eq`, `Becoming.UnitMatchings.FrameMatch.id`, `Becoming.UnitMatchings.FrameMatch.predecessor_unique`, `Becoming.UnitMatchings.FrameMatchings`, `Becoming.UnitMatchings.FrameMatchings.balances`, `Becoming.UnitMatchings.FrameMatchings.canonical`, `Becoming.UnitMatchings.frameMatchings_iff_balances`, `Becoming.UnitMatchings.FrameMatchings.next`, `Becoming.UnitMatchings.crossing_edge`, `Becoming.UnitMatchings.Exchange`, `Becoming.UnitMatchings.takenUnits`, `Becoming.UnitMatchings.givenUnits`, `Becoming.UnitMatchings.length_takenUnits`, `Becoming.UnitMatchings.length_givenUnits`, `Becoming.UnitMatchings.rise_crossing_weak`, `Becoming.UnitMatchings.rise_crossing_strong`, `Becoming.UnitMatchings.endings_count`, `Becoming.UnitMatchings.leaving_and_endings_count`, `Becoming.UnitMatchings.source_minimal_zero_of_dissipates`, `Becoming.UnitMatchings.residual_pos_of_dissipates`, `Becoming.UnitMatchings.lossless_not_dissipative` |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261031T152525.956467Z/verification.json) | — |
 | review | [REVIEW-U1B.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/u1-balance-under-units/u1b/REVIEW-U1B.md) | — |
 | review | [REVIEW-U1.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/u1-balance-under-units/REVIEW-U1.md) | — |
 | review | [REVIEW-U1-2.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/u1-balance-under-units/REVIEW-U1-2.md) | — |
 | integration | [DESIGN.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/u1-balance-under-units/DESIGN.md) | — |
 | statement | [01-ROOT.md](../../chapters/01-ROOT.md) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261101T033635.582311Z/verification.json) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261101T062217.665179Z/verification.json) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261106T132906.779148Z/verification.json) | — |
+| receipt | [becoming-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json) | — |
 
 Aliases: `balance by selected unit matchings`, `所选单位配对之平衡`, `the interface of amounts`, `数量之接口`, `Becoming.UnitMatchings.frameMatchings_iff_balances`, `Becoming.UnitMatchings.FrameMatch.eq`, `Becoming.UnitMatchings.crossing_edge`, `Becoming.UnitMatchings.rise_crossing_strong`, `Becoming.UnitMatchings.endings_count`
 

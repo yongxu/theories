@@ -215,11 +215,6 @@
       "sha256": "9a13040de7a80fe16f30c471a6e03fea5db9a60852b33eda881293f6e8d0029b"
     },
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261020T115028.794691Z/verification.json",
-      "role": "receipt",
-      "sha256": "f08237b758f9f912143ed178dd92bd30f31b88d1f0cd5b3614fe32577a0939ed"
-    },
-    {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/pe1-propext/stuck/StuckTransport.lean",
       "role": "review",
       "sha256": "117f783f8f9f74d576b16e0fcd62073bd85d07d3fa5577d3d4627da749c37da6"
@@ -237,7 +232,7 @@
     {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/BECOMING-RENEWAL-READING.md",
       "role": "integration",
-      "sha256": "e5f1e8b42c4c1e736b65875297cb764004d0ecab1e27a893e5c3f21cc2fb4929"
+      "sha256": "e79c8a6f7d26927eaf300c3ce7a673f6ade9ed6b099298791ce1166c67426c77"
     },
     {
       "path": "theories/becoming/history/THE-THEORY-OF-BECOMING.md",
@@ -283,12 +278,18 @@
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/pr1-periphery-receipts/pe2/summary.json",
       "role": "review",
       "sha256": "7c4e5999a38eb63729148a72b235f22f2ab932f6274c1f6a6df22c429138926d"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "role": "receipt",
+      "sha256": "d7cec5c6878694a61b973047175fb7eaad1f8327085aac3a6f4fdc9df27e5f24",
+      "declarations": []
     }
   ],
   "proof_bindings": [
     {
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PropositionIdentity.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261020T115028.794691Z/verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "sha256_pointer": "/source_sha256/Becoming.PropositionIdentity",
       "success_pointer": "/status",
       "success_value": "passed"

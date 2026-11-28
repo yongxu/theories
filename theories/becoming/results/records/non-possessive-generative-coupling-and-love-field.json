@@ -247,23 +247,23 @@
       "sha256": "bc6dcc75e9f77fd157c0168cdeeea0330476d17b56da9cac2305619b4528b7ad"
     },
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/generative-viability-checks/20261127T234025.115856Z/verification.json",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/generative-viability-verification.json",
       "role": "receipt",
-      "sha256": "2dbae30b146620db5a361341164447c37e830b01ce2bb918c754f318e0168314",
+      "sha256": "94681acb4b34facf992e2b47ef14fb3ea9774999e1ad0f8d7b4299cbc267b725",
       "declarations": []
     }
   ],
   "proof_bindings": [
     {
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/LoveField.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/generative-viability-checks/20261127T234025.115856Z/verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/generative-viability-verification.json",
       "sha256_pointer": "/source_sha256/GenerativeViability.LoveField",
       "success_pointer": "/status",
       "success_value": "passed"
     },
     {
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/LoveFieldBridges.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/generative-viability-checks/20261127T234025.115856Z/verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/generative-viability-verification.json",
       "sha256_pointer": "/source_sha256/GenerativeViability.LoveFieldBridges",
       "success_pointer": "/status",
       "success_value": "passed"

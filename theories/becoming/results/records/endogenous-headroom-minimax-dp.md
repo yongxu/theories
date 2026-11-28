@@ -61,8 +61,8 @@ Reading (AI-written): quantifies exact worst-case diagnostic reserve needed befo
 | Role | Source | Declarations |
 |---|---|---|
 | proof | [EndogenousHeadroomDP.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EndogenousHeadroomDP.lean) | `Becoming.EndogenousHeadroomDP.V_le_V0`, `Becoming.EndogenousHeadroomDP.V_le_stratDraw`, `Becoming.EndogenousHeadroomDP.synthStrategy_valid`, `Becoming.EndogenousHeadroomDP.synthStrategy_draw_le`, `Becoming.EndogenousHeadroomDP.minHeadroom_le_iff_exists_strategy`, `Becoming.EndogenousHeadroomDP.CorrelatedTwoWorldWitness.correlated_headroom_2_vs_naive_sum_4`, `Becoming.EndogenousHeadroomDP.silent_positive_debit_cycle_no_finite_headroom`, `Becoming.EndogenousHeadroomDP.captured_action_breaks_winning_strategy` |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T021500.926859Z/verification.json) | — |
 | review | [P1-PAPER-ATTACK.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/four-open-frontiers-astra-2026-11-25/P1-PAPER-ATTACK.md) | — |
+| receipt | [becoming-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json) | — |
 
 Aliases: `Becoming.EndogenousHeadroomDP.minHeadroom_le_iff_exists_strategy`
 

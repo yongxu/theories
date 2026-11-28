@@ -61,8 +61,8 @@ Reading (AI-written): supplies endogenous physical site/cap discovery to OpenEnd
 | Role | Source | Declarations |
 |---|---|---|
 | proof | [PulseSiteCapDiscovery.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PulseSiteCapDiscovery.lean) | `Becoming.PulseSiteCapDiscovery.pulse_delta_eq_one_iff_route_eq`, `Becoming.PulseSiteCapDiscovery.inferredClass_bijective_on_touched`, `Becoming.PulseSiteCapDiscovery.old_rep_preserves_site_floor`, `Becoming.PulseSiteCapDiscovery.assignValid_iff_scheduleExecutes`, `Becoming.PulseSiteCapDiscovery.TwoPoolCoevolutionWitness.coevolution_admits_new_joint_capability`, `Becoming.PulseSiteCapDiscovery.pulse_schedule_discharges_switchover_gate_and_kernel`, `Becoming.PulseSiteCapDiscovery.post_probe_rewire_double_draws`, `Becoming.PulseSiteCapDiscovery.dropped_old_rep_swaps_floored_sites`, `Becoming.PulseSiteCapDiscovery.hidden_shared_cap_beats_pairwise_checks`, `Becoming.PulseSiteCapDiscovery.same_service_receipts_different_renewal` |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T021500.926859Z/verification.json) | — |
 | review | [P2-PAPER-ATTACK.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/four-open-frontiers-astra-2026-11-25/P2-PAPER-ATTACK.md) | — |
+| receipt | [becoming-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json) | — |
 
 Aliases: `Becoming.PulseSiteCapDiscovery.pulse_schedule_discharges_switchover_gate_and_kernel`
 

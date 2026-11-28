@@ -1,1 +1,0 @@
-'UniversalKernel.universal_kernel_periodic_table_synthesis' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,8 +1,0 @@
-OperationalSpace.PeriodicTable.quadrantI_universal : OperationalSpace.PeriodicTable.QuadrantIUniversal
-OperationalSpace.PeriodicTable.quadrantII_classical : OperationalSpace.PeriodicTable.QuadrantIIClassical
-OperationalSpace.PeriodicTable.quadrantIII_quantum : OperationalSpace.PeriodicTable.QuadrantIIIQuantum
-OperationalSpace.PeriodicTable.quadrantIV_recovery : OperationalSpace.PeriodicTable.QuadrantIVRecovery
-OperationalSpace.PeriodicTable.unified_periodic_table : OperationalSpace.PeriodicTable.QuadrantIUniversal ∧
-  OperationalSpace.PeriodicTable.QuadrantIIClassical ∧
-    OperationalSpace.PeriodicTable.QuadrantIIIQuantum ∧ OperationalSpace.PeriodicTable.QuadrantIVRecovery
-OperationalSpace.PeriodicTable.coreKernelRow_holds : OperationalSpace.PeriodicTable.coreKernelRow.Holds

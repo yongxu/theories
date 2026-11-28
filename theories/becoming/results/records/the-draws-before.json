@@ -204,11 +204,6 @@
       "sha256": "3ddd0fed860d4d37d2bb81333b3e0a7454606c81db1d862310f70f0c5bf6506a"
     },
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261110T022612.306837Z/verification.json",
-      "role": "receipt",
-      "sha256": "57156163dcf57e331f4be0994d5ac1a85089179e3d451de3b7af6461d23dc6dc"
-    },
-    {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/tm-traditions-onto-the-map/readings/04-joint-reading.md",
       "role": "provenance",
       "sha256": "4dfa4cc97ed0b16f0cd8c7d1c8919a90cf9c2e7449c67215822a6e900288e675"
@@ -232,12 +227,18 @@
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/tm-traditions-onto-the-map/dh-reader-2.md",
       "role": "review",
       "sha256": "dbd13a7392953c0751829e018e494df021eeb6b4817a36ceff49d7e34c517e93"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "role": "receipt",
+      "sha256": "d7cec5c6878694a61b973047175fb7eaad1f8327085aac3a6f4fdc9df27e5f24",
+      "declarations": []
     }
   ],
   "proof_bindings": [
     {
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DrawHistory.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261110T022612.306837Z/verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "sha256_pointer": "/source_sha256/Becoming.DrawHistory",
       "success_pointer": "/status",
       "success_value": "passed"

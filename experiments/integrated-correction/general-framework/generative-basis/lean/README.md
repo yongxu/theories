@@ -38,7 +38,7 @@
 
 **Additive connected continuation:** [ConnectedGenerativeModel.lean](ConnectedGenerativeModel.lean) joins the verified root/outcome interface to the actual acquired-successor history and an equivalent constructive recipient-learning process. Its [separate combined checker and frozen closure](history/connected/README.md) explicitly disclose inherited axioms while requiring empty reports for the identified constructive definitions and direct learning statements. The existing default checker and its stronger empty-new-dependency policy are unchanged. This additive result does not complete the assumption-free foundation.
 
-**Current outcome/record extension, 6 October 2026:** the default build now checks **16 modules and 179 declarations**, including **17 new empty-dependency results** in [OutcomeContinuation](OutcomeContinuation.lean) and [GenerativeOutcomeModel](GenerativeOutcomeModel.lean). The latter imports the shared GenerativeModel unchanged. The [separate acquired-record bridge](learning/construction/prediction/AcquiredPredictionRecord.lean) adds **15 further empty-dependency results** about actual writes and executed commands under the unchanged predictor law. [Integration and scope](../../../../../_process/research/2026-10-05-generative-foundation-review/history/root-foundation/ACQUIRED-RECORD-INTEGRATION.md) preserve the stronger no-assumptions target. The [previous 14-module sources and receipt](verification-history/2026-10-06-before-acquired-record/manifest.json) remain intact.
+**Current outcome/record extension, 6 October 2026:** the default build now checks **16 modules and 179 declarations**, including **17 new empty-dependency results** in [OutcomeContinuation](OutcomeContinuation.lean) and [GenerativeOutcomeModel](GenerativeOutcomeModel.lean). The latter imports the shared GenerativeModel unchanged. The [separate acquired-record bridge](learning/construction/prediction/AcquiredPredictionRecord.lean) adds **15 further empty-dependency results** about actual writes and executed commands under the unchanged predictor law. [Integration and scope](../../../../../_process/research/2026-10-05-generative-foundation-review/history/root-foundation/ACQUIRED-RECORD-INTEGRATION.md) preserve the stronger no-assumptions target. The [previous 14-module sources and receipt](history/preserved-evidence/vh/2026-10-06-before-acquired-record/manifest.json) remain intact.
 
 **Acquired representation and actual use:** [GenerativeAcquisitionModel.lean](GenerativeAcquisitionModel.lean) composes the structural model with the existing material-backed learner and [AcquiredPerspective.lean](AcquiredPerspective.lean). Run `python3 acquired-perspective/check.py` for its separate frozen-source build and inherited dependency audit; see [the acquisition package](acquired-perspective/README.md). The existing structural checker below remains unchanged. The new result is a partial acquired model of action effects on organizational support, with an actual formation/correction/use history—not a derived body boundary, experience or ethical foundation.
 
@@ -67,19 +67,38 @@
 
 ## Reproduce
 
-Run `python3 check.py` from this directory. The script uses the [pinned Lean 4.29.1 toolchain](lean-toolchain), the standard library, and no external package. It copies the sixteen sources into a temporary build and compiles their actual dependencies there, including the public entry point. Local compiled objects are ignored and cannot substitute for those frozen sources. The command replaces only this development's verification record and compiler logs. The [original four-module checker and evidence](verification-history/2026-10-06-before-model-integration/manifest.json) retain their exact bytes and original path metadata.
+Run `make lean-check` from the repository root to check the current Becoming spine. To reproduce the October sixteen-module build, prepare the [historical Lean 4.29.1 view](#historical-replay) and run `python3 "$view/$basis/lean/check.py"`. This checker uses the standard library. It copies the sixteen sources into a temporary build and compiles their actual dependencies there, including the public entry point. Local compiled objects are ignored and cannot substitute for those frozen sources. The command replaces only this development's verification record and compiler logs. The [original four-module checker and evidence](history/preserved-evidence/vh/2026-10-06-before-model-integration/manifest.json) retain their exact bytes and original path metadata.
 
-[verification.json](verification.json) records source and compiler hashes, compiler version, audited declarations and their dependencies. The checker rejects warnings, incomplete proofs, custom axioms, unsafe declarations and native decision shortcuts. Every current audit must be empty, including direct audits of seven root definitions. All original 179 audit names are retained; fourteen modules keep their exact bytes, and the two repaired modules retain their original declaration contracts. All 200 finite law inputs and ten support/selector inputs are checked against the archived definitions. The [preservation manifest](verification-history/2026-10-06-before-axiom-removal/manifest.json) retains the exact prior sources and evidence. Each new run saves its own sources, checker, logs and receipt before updating the current receipt.
+[verification.json](verification.json) records source and compiler hashes, compiler version, audited declarations and their dependencies. The checker rejects warnings, incomplete proofs, custom axioms, unsafe declarations and native decision shortcuts. Every current audit must be empty, including direct audits of seven root definitions. All original 179 audit names are retained; fourteen modules keep their exact bytes, and the two repaired modules retain their original declaration contracts. All 200 finite law inputs and ten support/selector inputs are checked against the archived definitions. The [preservation manifest](history/preserved-evidence/vh/2026-10-06-before-axiom-removal/manifest.json) retains the exact prior sources and evidence. Each new run saves its own sources, checker, logs and receipt before updating the current receipt.
 
 The source grammar and checker are not themselves a new trusted prover. Trust rests on the recorded Lean compiler and its standard foundations. All imported project definitions are compiled from the recorded source. The formal interface has no finite-state restriction, but its general representation theorem concerns finite existential histories. The infinite claims are the separately proved reserve obstruction and the explicit supported witness.
 
-## Historical replay
+## Archived verification runs
 
-For a companion checker that pins the pre-repair structural sources, run from the repository root:
+The local salvage ref `refs/salvage/pre-run-storage-migration` preserves the original paths and bytes of retired runs at `857fc1d55`. The [31 October 2026 run summary](history/preserved-evidence/becoming/becoming/20261031T125855.282103Z/README.md) identifies `7396ceddb` as the source commit and records each source hash in the receipt. To extract the run’s receipt, audit drivers and logs into a private directory, run these commands from the repository root.
 
 ```sh
-python3 experiments/integrated-correction/general-framework/generative-basis/lean/replay_before_axiom_removal.py core-tree
+run=experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261031T125855.282103Z
+dest=$(mktemp -d)
+git archive refs/salvage/pre-run-storage-migration "$run" | tar -x -C "$dest"
+printf '%s\n' "$dest/$run"
 ```
+
+For another dated run, set `run` to its original repository-relative directory. The UE17 free-energy review cites `free-energy/free-energy-reals-checks/20261029T134610.999747Z`. The concern and open-ontology papers cite `concern-emergence/concern-emergence-checks/20261128T152717.524756Z` and `open-ontology/open-ontology-checks/20261128T100100.884063Z`. All three paths are relative to this Lean directory.
+
+## Historical replay
+
+The October checkers read frozen fixtures beside the original Lean sources. From the repository root, export the two experiment trees into a private directory. Commit `c7fca166a` contains the Lean 4.29.1 toolchain pin, the sixteen-module structural checker, both sufficiency checkers and their parent-run evidence.
+
+```sh
+revision=c7fca166a4308f646a05ad6b95838b572edcce2e
+basis=experiments/integrated-correction/general-framework/generative-basis
+view=$(mktemp -d)
+git archive "$revision" AGENTS.md "$basis" experiments/shared-renewal-capability | tar -x -C "$view"
+python3 "$view/$basis/lean/replay_before_axiom_removal.py" core-tree
+```
+
+For a later October checker, select the revision that introduced its recorded run and export that revision into a fresh directory using the same commands. For example, `74cba5b135ef9ba5f2fa586a2bf39595ad4136b5` contains `deeper/check_formation_symmetry.py` and its operation-role baseline. Running `python3 "$view/$basis/lean/deeper/check_formation_symmetry.py"` places the new evidence in that private view.
 
 The helper checks the preservation manifest, copies the Lean subtree into a temporary repository view, restores the archived files, and runs the unchanged selected checker. It saves a replay receipt and compiler logs under `legacy-replays/` and verifies that current source/checker/receipt/log bytes were not changed. It does not relax old pins or migrate the companion's proof dependencies. Supported selections are `core`, `sufficiency`, `core-tree`, `receipts`, `acquisition`, `connected`, `applicability`, `nondual` and `pretraining`; each uses its own original result scope. A changed companion source can still correctly fail its original contract.
 

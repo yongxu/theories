@@ -78,14 +78,11 @@ Reading (the AI's): the first condition of generative alignment asks that where 
 | Role | Source | Declarations |
 |---|---|---|
 | proof | [BeyondCoupling.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/BeyondCoupling.lean) | `Becoming.Clearing.clearerOrDweller`, `Becoming.Clearing.habitatGauge`, `Becoming.Clearing.read_not_direction`, `Becoming.Clearing.turned_by_dweller_read`, `Becoming.Clearing.turned_by_habitat_gauge`, `Becoming.Web.ContinuationClass`, `Becoming.Web.continuationClass_reads`, `Becoming.Web.readOffContinuations_alike_iff`, `Becoming.Web.readOffCouplings_alike_iff`, `Becoming.Web.separates_continuations` |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261109T133249.498674Z/verification.json) | — |
 | integration | [NOTE.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/zb-beyond-coupling/NOTE.md) | — |
 | review | [READER.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/zb-beyond-coupling/READER.md) | — |
 | statement | [07-SIGNIFICANCE.md](../../chapters/07-SIGNIFICANCE.md) | — |
 | provenance | [2026-11-09-route-b-ethics-forms.md](../../../../sources/15-codex-theory-conversations/2026-11-09-route-b-ethics-forms.md) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261110T144413.928617Z/verification.json) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261110T150330.459906Z/verification.json) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261110T172100.128611Z/verification.json) | — |
+| receipt | [becoming-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json) | — |
 
 Aliases: `where the blindness lifts`, `the loss coupled in`, `盲何处解除`, `Becoming.Web.readOffContinuations_alike_iff`, `Becoming.Web.readOffCouplings_alike_iff`
 

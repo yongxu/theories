@@ -178,7 +178,7 @@
   "proof_bindings": [
     {
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/quantitative-transfer/QuantitativeTransfer.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/quantitative-transfer/quantitative-transfer-checks/20261125T124952.970388Z/verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/quantitative-transfer/quantitative-transfer-verification.json",
       "sha256_pointer": "/source_sha256/QuantitativeTransfer",
       "success_pointer": "/status",
       "success_value": "passed"
@@ -282,12 +282,6 @@
       ]
     },
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantitative-transfer/quantitative-transfer-checks/20261125T000202.244531Z/verification.json",
-      "role": "receipt",
-      "sha256": "0cd49393d0f4871768a8b86c5981c013040fec56e246dae9787378841515bb04",
-      "declarations": []
-    },
-    {
       "path": "experiments/neural-alignment-stress-lab/b5_walls.py",
       "role": "integration",
       "sha256": "ef4d6c942a84d772f372b000fd72ec676907ec55c9ef01224f1406b80d46d1b0"
@@ -298,9 +292,9 @@
       "sha256": "de89fe121f83ecfd0d622629fa29ffb50cbaabac629645f81e30c982f32dfde9"
     },
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantitative-transfer/quantitative-transfer-checks/20261125T124952.970388Z/verification.json",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantitative-transfer/quantitative-transfer-verification.json",
       "role": "receipt",
-      "sha256": "4118e35c4d89811c25f9b1c472887e98ab8c228e2ac497b0114bfa1edd460582",
+      "sha256": "0bda6c9ffa6c7737f9a71a8e62ae98e9c9b78ff989b17a051c6ddd1000fc26fe",
       "declarations": []
     }
   ],

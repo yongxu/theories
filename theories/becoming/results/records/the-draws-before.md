@@ -71,12 +71,12 @@ Hysteresis in harvested and grazed systems: a larger draw causes collapse, and r
 | Role | Source | Declarations |
 |---|---|---|
 | proof | [DrawHistory.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DrawHistory.lean) | `Becoming.DrawHistory.underDraws`, `Becoming.DrawHistory.to_inflow`, `Becoming.DrawHistory.inflow_rests`, `Becoming.DrawHistory.inflow_stays`, `Becoming.DrawHistory.inflow_kept`, `Becoming.DrawHistory.leaving_needs_a_lower_draw`, `Becoming.DrawHistory.inflow_from`, `Becoming.DrawHistory.collapses`, `Becoming.DrawHistory.two_levels`, `Becoming.DrawHistory.underDraws_constant`, `Becoming.DrawHistory.history_decides`, `Becoming.DrawHistory.histories_differ`, `Becoming.DrawHistory.Loop.giving`, `Becoming.DrawHistory.Loop.below_four`, `Becoming.DrawHistory.Loop.meets_two`, `Becoming.DrawHistory.Loop.meets_three`, `Becoming.DrawHistory.Loop.keeps_two`, `Becoming.DrawHistory.Loop.keeps_three`, `Becoming.DrawHistory.Loop.draws`, `Becoming.DrawHistory.Loop.two_paths`, `Becoming.DrawHistory.Loop.bounds` |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261110T022612.306837Z/verification.json) | — |
 | provenance | [04-joint-reading.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/tm-traditions-onto-the-map/readings/04-joint-reading.md) | — |
 | provenance | [CY-RULE9.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/tm-traditions-onto-the-map/CY-RULE9.md) | — |
 | provenance | [2026-11-10-traditions-onto-the-map.md](../../../../sources/15-codex-theory-conversations/2026-11-10-traditions-onto-the-map.md) | — |
 | review | [dh-reader-1.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/tm-traditions-onto-the-map/dh-reader-1.md) | — |
 | review | [dh-reader-2.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/tm-traditions-onto-the-map/dh-reader-2.md) | — |
+| receipt | [becoming-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json) | — |
 
 Aliases: `the draws before`, `collapse and recovery thresholds`, `one draw, two levels`, `先前之汲取`, `Becoming.DrawHistory.history_decides`, `Becoming.DrawHistory.inflow_kept`, `Becoming.DrawHistory.collapses`
 

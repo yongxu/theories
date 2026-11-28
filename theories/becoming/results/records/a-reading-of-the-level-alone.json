@@ -260,26 +260,21 @@
       "sha256": "23acb62985cc6ffca325ecee7145d57dc590c516b05f3a6875bd4baec5c01176"
     },
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261122T230327.664744Z/verification.json",
-      "role": "receipt",
-      "sha256": "9a95e65e3f32b872d948dfdb4bd11d818cd355c2a6ac6342da0f02d25dae269d"
-    },
-    {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/fm-level-alone-2026-11-23/NOTE.md",
       "role": "review",
       "sha256": "aba6db28242cf41b0cfa34f43b85c3b5dd7a4d8a04164850e99d639afc41c7fc"
     },
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261123T212116.218407Z/verification.json",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "ef8b80ac778a1ca63f941503dd00ff59baa9387bbf7e237013f4cf154820d85f",
+      "sha256": "d7cec5c6878694a61b973047175fb7eaad1f8327085aac3a6f4fdc9df27e5f24",
       "declarations": []
     }
   ],
   "proof_bindings": [
     {
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LevelAlone.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261123T212116.218407Z/verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "sha256_pointer": "/source_sha256/Becoming.LevelAlone",
       "success_pointer": "/status",
       "success_value": "passed"

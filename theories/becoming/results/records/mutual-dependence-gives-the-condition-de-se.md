@@ -68,10 +68,9 @@ AI reading: read with 07 §4.3, under mutual dependence every center's closure i
 | Role | Source | Declarations |
 |---|---|---|
 | proof | [FlowCenters.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FlowCenters.lean) | `Becoming.Clearing.not_unrestricted_ownClosure`, `Becoming.Flow.mutuallyDependent_iff_unrestricted`, `Becoming.Flow.unrestricted_of_mutuallyDependent` |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261109T130231.019057Z/verification.json) | — |
 | statement | [07-SIGNIFICANCE.md](../../chapters/07-SIGNIFICANCE.md) | — |
 | integration | [NOTE.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/za-concern-formed/NOTE.md) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261109T164551.067705Z/verification.json) | — |
+| receipt | [becoming-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json) | — |
 
 Aliases: `mutual dependence gives the condition de se`, `相互依赖给出从己持有之条件`, `Becoming.Flow.unrestricted_of_mutuallyDependent`, `Becoming.Flow.mutuallyDependent_iff_unrestricted`
 

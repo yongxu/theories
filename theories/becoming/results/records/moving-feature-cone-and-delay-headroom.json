@@ -148,12 +148,6 @@
       "sha256": "acb2625dfeeb3c79cc66d3a4e9896d76483dff070851a5015c23991b907a104c"
     },
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/moving-feature-cone/moving-feature-cone-checks/20261125T073734.445535Z/verification.json",
-      "role": "receipt",
-      "sha256": "b2d9bd3f71b3f4563725b3094b6c29b4037daa0ca73fa486025d5c4dcd76b2b5",
-      "declarations": []
-    },
-    {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/dual-track-waves-2026-11-24/b3-schur-ldl/DERIVATION.md",
       "role": "review",
       "sha256": "4150f3cef0dc52ab33a1be9f113e59c02cae43d114e6020556622c13e5369db5"
@@ -192,12 +186,18 @@
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/dual-track-waves-2026-11-24/wave4-b3-b4/results.json",
       "role": "provenance",
       "sha256": "2f3bebf11bcfa15ef56e4b2a84631629b5976c407e48421ec98e2564e13f6ee0"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/moving-feature-cone/moving-feature-cone-verification.json",
+      "role": "receipt",
+      "sha256": "6d48c6ee23bac557b599a059dc29ae5b77f1a8f4458a771da51431fa9b130f53",
+      "declarations": []
     }
   ],
   "proof_bindings": [
     {
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/moving-feature-cone/MovingFeatureCone.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/moving-feature-cone/moving-feature-cone-checks/20261125T073734.445535Z/verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/moving-feature-cone/moving-feature-cone-verification.json",
       "sha256_pointer": "/source_sha256/MovingFeatureCone",
       "success_pointer": "/status",
       "success_value": "passed"

@@ -180,27 +180,21 @@
       "sha256": "f500e8c2808b7739124bda1777351f4d27cd0b87793ac5d36e81f64034bb4c04"
     },
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-reals/alignment-reals-checks/20261123T181321.317303Z/verification.json",
-      "role": "receipt",
-      "sha256": "776ecab0a8bd51630326979f8798da1ecd0c5a5b46bb1fadcde569e44123b64c",
-      "declarations": []
-    },
-    {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/lean-wave2-l1-l4-2026-11-24/NOTE.md",
       "role": "review",
       "sha256": "163d524d4585da6a46ffd32f2fed5b5c06abe5bee8cdf781ea1384ed8456a674"
     },
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-reals/alignment-reals-checks/20261127T230632.700888Z/verification.json",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-reals/alignment-reals-verification.json",
       "role": "receipt",
-      "sha256": "567233ba3e0098a5c107c422485cf857f4cf803c5899e099efe59279c0b10f68",
+      "sha256": "abc74e755043ba0714aa0730b0b0508361297d6b8e214da938b7d682c552d4eb",
       "declarations": []
     }
   ],
   "proof_bindings": [
     {
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-reals/AlignmentReals.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-reals/alignment-reals-checks/20261127T230632.700888Z/verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-reals/alignment-reals-verification.json",
       "sha256_pointer": "/source_sha256/AlignmentReals",
       "success_pointer": "/status",
       "success_value": "passed"

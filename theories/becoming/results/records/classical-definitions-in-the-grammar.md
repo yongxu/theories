@@ -72,10 +72,8 @@ Units: 墨经 MJ-J-045, MJ-J-039; 荀子 XZ-ZM-063, XZ-ZM-064; 金师子章 JSZ-
 | Role | Source | Declarations |
 |---|---|---|
 | proof | [GrammarReadings.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarReadings.lean) | `Becoming.«两向有常则通»`, `Becoming.«化»`, `Becoming.«化为有缘之成坏»`, `Becoming.«化之二说同形»`, `Becoming.«同于»`, `Becoming.«同于不必传递»`, `Becoming.«同于为类»`, `Becoming.«因灭而续»`, `Becoming.«复»`, `Becoming.«复者住»`, `Becoming.«成坏»`, `Becoming.«昼夜往来不穷»`, `Becoming.«有常则往不穷»`, `Becoming.«两向有常有前则通»`, `Becoming.«有常而不通»`, `Becoming.«相续之末有前»`, `Becoming.«通»`, `Becoming.«非一非异»` |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261023T035943.256483Z/verification.json) | — |
 | statement | [REPORT.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/one-unfolding-root/classify/REPORT.md) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261025T043938.655037Z/verification.json) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261101T094230.205342Z/verification.json) | — |
+| receipt | [becoming-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json) | — |
 
 Aliases: `Becoming.«两向有常则通»`, `Becoming.«化»`, `Becoming.«化为有缘之成坏»`, `Becoming.«化之二说同形»`, `Becoming.«同于»`, `Becoming.«同于不必传递»`, `Becoming.«同于为类»`, `Becoming.«因灭而续»`, `Becoming.«复»`, `Becoming.«复者住»`, `Becoming.«成坏»`, `Becoming.«昼夜往来不穷»`, `Becoming.«有常则往不穷»`, `Becoming.«有常而不通»`, `Becoming.«相续之末有前»`, `Becoming.«通»`, `Becoming.«非一非异»`
 

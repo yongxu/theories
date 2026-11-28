@@ -72,15 +72,10 @@ The comparisons are the theory's own. Read on all living events, neither course 
 |---|---|---|
 | proof | [Ranking.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Ranking.lean) | `Becoming.Ranking.absent_sustains`, `Becoming.Ranking.basicTier`, `Becoming.Ranking.basic_first_ranks`, `Becoming.Ranking.basic_first_relational`, `Becoming.Ranking.basic_first_stepwise`, `Becoming.Ranking.course`, `Becoming.Ranking.gainTier`, `Becoming.Ranking.relational`, `Becoming.Ranking.relational_unranked`, `Becoming.Ranking.stepwise`, `Becoming.Ranking.stepwise_unranked` |
 | proof | [Lexical.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Lexical.lean) | `Becoming.Lexical.Above`, `Becoming.Lexical.Above.anchor`, `Becoming.Lexical.BasicPriority` |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261021T170709.920612Z/verification.json) | — |
 | integration | [BECOMING-RENEWAL-READING.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/mirror/BECOMING-RENEWAL-READING/README.md) (generated mirror); its history names section [320](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/mirror/BECOMING-RENEWAL-READING/320.md) | — |
 | integration | [BECOMING-SIGNIFICANCE-REVIEW.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/BECOMING-SIGNIFICANCE-REVIEW.md) | — |
 | statement | [THE-THEORY-OF-BECOMING.md](../../history/THE-THEORY-OF-BECOMING.md) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261022T064310.304329Z/verification.json) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261102T185431.953044Z/verification.json) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261110T144413.928617Z/verification.json) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261110T150330.459906Z/verification.json) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261110T172100.128611Z/verification.json) | — |
+| receipt | [becoming-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json) | — |
 
 Aliases: `the priority of basic conditions step by step`, `J1 ranks absence above malignant growth`, `逐步的基本条件优先`, `Becoming.Ranking.basic_first_ranks`, `Becoming.Ranking.basic_first_stepwise`, `J1/J2 ranks absence above malignant growth`
 

@@ -244,27 +244,9 @@
       "sha256": "fa92ec3659d139409ae44279b232f2b6516168626005444d45c0cd57aef8822f"
     },
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-fidelity/observational-fidelity-checks/20261124T085020.963689Z/verification.json",
-      "role": "receipt",
-      "sha256": "bd5432d6c46fdc7b7173c6700b6671a3e622c2d1f97ea7dff28800eae92cacaf",
-      "declarations": []
-    },
-    {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/lean-unification-u6-2026-11-24/NOTE.md",
       "role": "review",
       "sha256": "b56d67b2a6f1391b0ab68e81b04b460d22545f6fb3e67ffba92a8e0dd979d4cb"
-    },
-    {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-fidelity/observational-fidelity-checks/20261124T172839.408876Z/verification.json",
-      "role": "receipt",
-      "sha256": "711dddd2c4a4f92b9be2dc4d974ff0840442cf1ba70067821d60d0b83e8107db",
-      "declarations": []
-    },
-    {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-fidelity/observational-fidelity-checks/20261125T124818.181422Z/verification.json",
-      "role": "receipt",
-      "sha256": "d02ce7a4c255b2a0c5ecae3cefd35b7de3c5b3986b7eaf0e114dccf4a3742912",
-      "declarations": []
     },
     {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/learner-bridge-2026-11-25/PAPER-ATTACK.md",
@@ -272,22 +254,16 @@
       "sha256": "6d256e92aab323f31be8fee2a287a97573d14666952d738a800895bb505138b4"
     },
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-fidelity/observational-fidelity-checks/20261125T172931.969604Z/verification.json",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-fidelity/observational-fidelity-verification.json",
       "role": "receipt",
-      "sha256": "1dee7f3a84b7860e4975e96045a8dd237e0f14871f598597253ef2858d0e332b",
-      "declarations": []
-    },
-    {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-fidelity/observational-fidelity-checks/20261127T232055.297429Z/verification.json",
-      "role": "receipt",
-      "sha256": "26bea45048158918efe0921238966515f3593cca62640e4486d3404f66557461",
+      "sha256": "17a221c2533e22a0346d45274762348c0346693cfb1cfa2aded9156ed876f7f4",
       "declarations": []
     }
   ],
   "proof_bindings": [
     {
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-fidelity/ObservationalFidelity.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-fidelity/observational-fidelity-checks/20261127T232055.297429Z/verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-fidelity/observational-fidelity-verification.json",
       "sha256_pointer": "/source_sha256/ObservationalFidelity",
       "success_pointer": "/status",
       "success_value": "passed"

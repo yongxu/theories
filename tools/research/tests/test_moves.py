@@ -151,6 +151,29 @@ class MoveTests(unittest.TestCase):
         self.assertEqual(moves.former_paths('_process/history/2026-09/DIGEST.md', root=self.root, settings=CONFIG),
                          ['_process/DIGEST.md'])
 
+    def test_move_uses_nearest_history_ledger_and_preserves_other_manifests(self):
+        outer = '_process/history'
+        local = outer + '/archive'
+        foreign = local + '/study'
+        for directory in (outer, local, foreign):
+            folder = self.root / directory
+            folder.mkdir(parents=True)
+            data = {'schema_version': 1, 'root': directory, 'entries': []}
+            if directory == foreign:
+                data = {'title': 'archived study', 'files': []}
+            (folder / 'MANIFEST.json').write_text(json.dumps(data))
+
+        protected = [self.root / directory / 'MANIFEST.json' for directory in (outer, foreign)]
+        before = [p.read_bytes() for p in protected]
+        target = foreign + '/DIGEST.md'
+        result = self.f.plan([('_process/DIGEST.md', target, 'superseded')]).apply()
+
+        self.assertEqual(result['history_roots'], [local])
+        self.assertEqual([p.read_bytes() for p in protected], before)
+        entries = json.loads((self.root / local / 'MANIFEST.json').read_bytes())['entries']
+        self.assertEqual([e['new_path'] for e in entries], [target])
+        self.assertIn('](study/DIGEST.md)', (self.root / local / 'INDEX.md').read_text())
+
     def test_pinned_paths_are_refused(self):
         plan = self.f.plan([('theories/becoming/OPENING.md', 'theories/becoming/history/OPENING.md', 'no'),
                             ('experiments/x/data.txt', 'experiments/history/data.txt', 'no'),

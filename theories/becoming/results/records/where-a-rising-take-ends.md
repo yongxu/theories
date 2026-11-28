@@ -68,11 +68,10 @@ The chapter's open programme (section 8.2, "Seeking, capture and runaway") named
 | Role | Source | Declarations |
 |---|---|---|
 | proof | [Exhaustion.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Exhaustion.lean) | `Becoming.Alone.takes_all`, `Becoming.Flow.beyond_given_bounded`, `Becoming.Flow.exceeds_of_more`, `Becoming.Flow.excess_of_more`, `Becoming.Flow.seeking_bounded`, `Becoming.Flow.seeking_ends`, `Becoming.Flow.seeking_exhausts`, `Becoming.Flow.seeking_not_continues`, `Becoming.Flow.take_le_taken`, `Becoming.Flow.takesAll_of_more`, `Becoming.Seeker.balances`, `Becoming.Seeker.bounded`, `Becoming.Seeker.course`, `Becoming.Seeker.dependent`, `Becoming.Seeker.ends`, `Becoming.Seeker.ends_by_law`, `Becoming.Seeker.flow`, `Becoming.Seeker.lasting`, `Becoming.Seeker.level`, `Becoming.Seeker.level_pos`, `Becoming.Seeker.present`, `Becoming.Seeker.present_first`, `Becoming.Seeker.seeks`, `Becoming.Seeker.takes_all`, `Becoming.Seeker.web`, `Becoming.all_or_below`, `Becoming.more_accumulates` |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261019T002234.676341Z/verification.json) | — |
 | integration | [BECOMING-RENEWAL-READING.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/mirror/BECOMING-RENEWAL-READING/README.md) (generated mirror); its history names sections [186](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/mirror/BECOMING-RENEWAL-READING/186.md), [221](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/mirror/BECOMING-RENEWAL-READING/221.md) | — |
 | statement | [THE-THEORY-OF-BECOMING.md](../../history/THE-THEORY-OF-BECOMING.md) | — |
 | provenance | [2026-10-18-representation-scope-go.md](../../../../sources/15-codex-theory-conversations/2026-10-18-representation-scope-go.md) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261020T051144.879480Z/verification.json) | — |
+| receipt | [becoming-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json) | — |
 
 Aliases: `where a rising take ends`, `多于此刻的取用终于何处`, `exhaustion ends the seeker`, `耗尽终结寻求者`, `a take more than now`, `多于此刻的取用`, `exhaustion of the renewal`, `更新的耗尽`
 

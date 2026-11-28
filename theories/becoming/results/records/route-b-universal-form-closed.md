@@ -91,14 +91,11 @@ Reading (the AI's): route (b)'s should, a center's boundary matching what it dep
 | Role | Source | Declarations |
 |---|---|---|
 | proof | [BeyondCoupling.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/BeyondCoupling.lean) | `Becoming.Clearing.couplingIn_leaves_dweller`, `Becoming.Clearing.dweller_beyond_every_coupling`, `Becoming.Flow.couplingIn_ownClosure_rival`, `Becoming.Flow.ownClosure_rival_of_within`, `Becoming.Flow.reachReturns_ownClosure_rival`, `Becoming.ownClosure_not_unrestricted_of_acyclic`, `Becoming.routeB_universal_closed` |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261109T133249.498674Z/verification.json) | — |
 | integration | [NOTE.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/zb-beyond-coupling/NOTE.md) | — |
 | review | [READER.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/zb-beyond-coupling/READER.md) | — |
 | statement | [07-SIGNIFICANCE.md](../../chapters/07-SIGNIFICANCE.md) | — |
 | provenance | [2026-11-09-route-b-ethics-forms.md](../../../../sources/15-codex-theory-conversations/2026-11-09-route-b-ethics-forms.md) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261110T144413.928617Z/verification.json) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261110T150330.459906Z/verification.json) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261110T172100.128611Z/verification.json) | — |
+| receipt | [becoming-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json) | — |
 
 Aliases: `route (b)'s universal form closed`, `路线 (b) 的普遍形式闭合`, `Becoming.routeB_universal_closed`, `Becoming.ownClosure_not_unrestricted_of_acyclic`, `Becoming.Flow.couplingIn_ownClosure_rival`
 

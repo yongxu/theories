@@ -70,11 +70,10 @@ Keeping exactly the candidates consistent with the observations is the version s
 | Role | Source | Declarations |
 |---|---|---|
 | proof | [Narrowing.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Narrowing.lean) | `Becoming.Narrowing.learn`, `Becoming.Narrowing.mem_learn`, `Becoming.Narrowing.narrowed_iff_fits`, `Becoming.Narrowing.actual_retained`, `Becoming.Narrowing.counterevidence_of_dropped`, `Becoming.Narrowing.revise_revise`, `Becoming.Narrowing.answer`, `Becoming.Narrowing.Safe`, `Becoming.Narrowing.Maximal`, `Becoming.Narrowing.answer_iff`, `Becoming.Narrowing.answer_safe`, `Becoming.Narrowing.safe_definite_requires_agreement`, `Becoming.Narrowing.answer_maximal`, `Becoming.Narrowing.unique_maximal_safe`, `Becoming.Narrowing.acquired_evidence_faithful`, `Becoming.Narrowing.acquired_answers_correct`, `Becoming.Narrowing.answer_transport`, `Becoming.Narrowing.learning_transport`, `Becoming.Narrowing.wrong_reencoding_breaks_transfer`, `Becoming.Narrowing.repertoire_complete`, `Becoming.Narrowing.full_repertoire_correct`, `Becoming.Narrowing.one_sample_leaves_other_case_unsettled`, `Becoming.Narrowing.contrasting_acquisition_settles_both`, `Becoming.Narrowing.learned_response_differs_from_last_report`, `Becoming.Narrowing.repeated_same_case_does_not_settle_other`, `Becoming.Narrowing.wrong_model_class_can_be_confidently_wrong`, `Becoming.Narrowing.inconsistent_evidence_yields_no_answer` |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261025T212948.819150Z/verification.json) | — |
 | provenance | [StandardsBridge.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/universal-ethics/generative-capacity/StandardsBridge.lean) | — |
 | statement | [03-KNOWING.md](../../chapters/03-KNOWING.md) | — |
 | integration | [DEFECTS-FOUND.md](../../../../_process/research/2026-10-05-repository-reconciliation/architecture/DEFECTS-FOUND.md) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261106T132906.779148Z/verification.json) | — |
+| receipt | [becoming-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json) | — |
 
 Aliases: `learning a rule by narrowing`, `经收窄学习规则`, `Becoming.Narrowing.answer_iff`, `Becoming.Narrowing.unique_maximal_safe`
 

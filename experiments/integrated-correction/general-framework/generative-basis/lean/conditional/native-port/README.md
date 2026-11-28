@@ -13,7 +13,7 @@ The Python port names its coordinates `fuel`, `spent` and `income`. Those names 
 | `income` | `arrived` | what has come in through actual contact | 来 |
 | `wasted` | `dissipated` | what left activity without becoming it | |
 
-The Python original keeps its names; the correspondence checker maps them. The full list of renamed Lean declarations, and the check that only names changed, is in the [rename record](../../verification-history/2026-10-06-before-vocabulary-rename/README.md).
+The Python original keeps its names; the correspondence checker maps them. The full list of renamed Lean declarations, and the check that only names changed, is in the [rename record](../../history/preserved-evidence/vh/2026-10-06-before-vocabulary-rename/README.md).
 
 ## What is proved
 

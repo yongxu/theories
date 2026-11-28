@@ -1,7 +1,0 @@
-import Becoming.ReconfigurationProcesses
-#check @Becoming.ReconfigurationProcesses.step_iff
-#check @Becoming.ReconfigurationProcesses.enabled_iff
-#check @Becoming.ReconfigurationProcesses.shared_cause_no_step
-#check @Becoming.ReconfigurationProcesses.separated_repair_steps
-#check @Becoming.ReconfigurationProcesses.own_cost_alone_no_step
-#check @Becoming.ReconfigurationProcesses.combined_cost_steps

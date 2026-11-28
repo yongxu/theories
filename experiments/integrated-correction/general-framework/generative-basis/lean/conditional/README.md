@@ -56,7 +56,7 @@ what was enacted.
 
 Vocabulary renamed on 6 October 2026 at [Ren's direction](../../../../../../sources/15-codex-theory-conversations/2026-10-07-market-names-and-continuation.md),
 replacing an exchange picture (account, reserve, demand, credit). Statements
-and proofs are unchanged; the [rename record](../verification-history/2026-10-06-before-vocabulary-rename/README.md)
+and proofs are unchanged; the [rename record](../history/preserved-evidence/vh/2026-10-06-before-vocabulary-rename/README.md)
 lists every old and new name and checks that only names changed.
 
 ## Realizations and boundaries

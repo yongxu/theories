@@ -72,17 +72,10 @@ Fragments, joining and its questions interpret relations within the same activit
 | provenance | [ExplanatoryContextualStructure.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryContextualStructure.lean) | `Generative.ExplanatoryContextualStructure.unique_common_operational_structure` |
 | proof | [JoiningContexts.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JoiningContexts.lean) | `Becoming.Joining.ContextSame.iff_sameTests`, `Becoming.Joining.Context`, `Becoming.Joining.Context.Realizes`, `Becoming.Joining.Context.Possible`, `Becoming.Joining.ContextSame` |
 | proof | [Presentations.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Presentations.lean) | `Becoming.Presentations.reduced_exact_kernel`, `Becoming.Presentations.Exact`, `Becoming.Presentations.Reduced` |
-| receipt | [receipt.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/explanatory-joining-contexts-checks/20261008T124028.366028Z/receipt.json) | — |
 | integration | [EXPLANATORY-JOINING-CONTEXTS-INTEGRATION.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/EXPLANATORY-JOINING-CONTEXTS-INTEGRATION.md) | — |
 | proof | [Joining.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Joining.lean) | `Becoming.Joining.common_operation`, `Becoming.Joining.Functional`, `Becoming.Joining.image`, `Becoming.Used`, `Becoming.Aligned` |
 | provenance | [JoiningBridge.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/history/becoming/Becoming/JoiningBridge.lean) | `Becoming.Joining.unique_common_operational_structure_by_core` |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261015T192014.437564Z/verification.json) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261018T222948.779875Z/verification.json) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261019T160413.543456Z/verification.json) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261019T213206.644158Z/verification.json) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261019T231053.882924Z/verification.json) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261020T051144.879480Z/verification.json) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261106T132906.779148Z/verification.json) | — |
+| receipt | [becoming-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json) | — |
 
 Aliases: `Generative.ExplanatoryContextualStructure.unique_common_operational_structure (retired module)`, `Becoming.Joining.unique_common_operational_structure_by_core (retired module)`, `Becoming.Joining.common_operation`
 

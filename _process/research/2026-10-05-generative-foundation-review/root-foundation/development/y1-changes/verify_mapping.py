@@ -455,9 +455,16 @@ def main():
             failures.append(f"{p['id']}: kind or declarations missing")
 
     # 3. declarations
-    checks = PKG / 'becoming-checks'
-    receipt = args.receipt or max(checks.glob('*/verification.json'))
-    audited = {d['name'] for m in json.loads(receipt.read_text())['modules'] for d in m['declarations']}
+    default_receipt = PKG / 'becoming-verification.json'
+    if args.receipt:
+        receipt = args.receipt
+    elif default_receipt.is_file():
+        receipt = default_receipt
+    else:
+        receipt = max((PKG / 'becoming-checks').glob('*/verification.json'))
+    receipt_data = json.loads(receipt.read_text())
+    receipt_label = receipt_data.get('utc') or receipt.parent.name
+    audited = {d['name'] for m in receipt_data['modules'] for d in m['declarations']}
     module = PKG / 'Becoming/Hexagrams.lean'
     if not module.exists():
         module = HERE / 'Becoming/Hexagrams.lean'
@@ -557,7 +564,7 @@ def main():
     decls = {d for p in passages for d in p['declarations']}
     print(f"{len(passages)} passages ({kinds['agreement']} agreement, {kinds['scope']} scope, "
           f"{kinds['divergence']} divergence), {sum(len(p['fragments']) for p in passages)} fragments, "
-          f"{len(decls)} declarations; receipt {receipt.parent.name}"
+          f"{len(decls)} declarations; receipt {receipt_label}"
           + (f'; {len(by_source)} Hexagrams names checked against the module source, not yet in the receipt' if by_source else ''))
     print(level_line(passages, KIND_ZH))
     print('censuses (listed + exceptions): ' + ', '.join(f'{k} {v[0]} + {v[1]}' for k, v in counts.items()))

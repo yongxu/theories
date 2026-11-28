@@ -85,8 +85,7 @@ Extends the Theory of Becoming formal map from two semantic layers (deterministi
 | provenance | [verify_countermodels.py](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/verify_countermodels.py) | — |
 | provenance | [diagnose_quantum_channel.py](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/diagnose_quantum_channel.py) | — |
 | review | [PAPER-ATTACK.md](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/PAPER-ATTACK.md) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/quantum-operator-layer-checks/20261126T152956.795759Z/verification.json) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/quantum-operator-layer-checks/20261127T124844.981707Z/verification.json) | — |
+| receipt | [quantum-operator-layer-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/quantum-operator-layer-verification.json) | — |
 
 Aliases: `QuantumOperatorLayer.three_layer_operator_synthesis`, `QuantumOperatorLayer.pauli_xz_no_joint_povm`, `QuantumOperatorLayer.typeI_center_eq_span_centralProj`, `QuantumOperatorLayer.three_layer_blindness_separation`, `QuantumOperatorLayer.barnum_knill_petz_bound`, `QuantumOperatorLayer.diagState_traceDist_eq_tvDist`, `QuantumOperatorLayer.petz_specializes_to_bayes_any`
 

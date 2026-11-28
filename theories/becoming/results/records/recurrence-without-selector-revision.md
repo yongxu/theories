@@ -60,7 +60,7 @@ In Ashby's (1952, Design for a Brain) terms the selector is a parameter that the
 |---|---|---|
 | proof | [BoundaryModels.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/BoundaryModels.lean) | `GenerativeBoundary.FixedSelector.returns_after_two`, `GenerativeBoundary.FixedSelector.changes_phase_every_step`, `GenerativeBoundary.FixedSelector.selector_changes_next_phase`, `GenerativeBoundary.FixedSelector.selector_preserved_by_step`, `GenerativeBoundary.FixedSelector.selector_unchanged_at_every_time`, `GenerativeBoundary.FixedSelector.recurrent_process_with_fixed_selector` |
 | provenance | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/verification.json) | — |
-| provenance | [BoundaryModels.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/verification-runs/1791274297069388000/sources/BoundaryModels.lean) | — |
+| provenance | [BoundaryModels.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/vr/1791274297069388000/sources/BoundaryModels.lean) | — |
 | statement | [04-LIFE.md](../../chapters/04-LIFE.md) | — |
 | review | [LEAN-CORE-REVIEW.md](../../../../_process/research/2026-10-05-generative-foundation-review/history/root-foundation/LEAN-CORE-REVIEW.md) | — |
 

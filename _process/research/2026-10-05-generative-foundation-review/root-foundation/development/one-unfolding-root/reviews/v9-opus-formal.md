@@ -1,6 +1,6 @@
 # Review of PLAN.md v9: formal (Claude Opus 5.5 subagent, read-only)
 
-23 October 2026. Brief: [BRIEF-v9.md](BRIEF-v9.md), formal angle (checks 1–4 and 7). Scratch Lean: [../review-checks/V9.lean](../review-checks/V9.lean) (copied from the reviewer's scratch; prelude only, every theorem with an empty axiom report, rechecked by the session). Text as returned.
+23 October 2026. Brief: [BRIEF-v9.md](BRIEF-v9.md), formal angle (checks 1–4 and 7). Scratch Lean: [../review-checks/V9.lean](../review-scripts/V9.lean) (copied from the reviewer's scratch; prelude only, every theorem with an empty axiom report, rechecked by the session). Text as returned.
 
 ---
 

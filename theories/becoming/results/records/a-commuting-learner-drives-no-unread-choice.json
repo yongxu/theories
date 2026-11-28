@@ -199,11 +199,6 @@
       "sha256": "3fe02a8b09584d4006a6053f5c24469c875527b909bfeda4d1557ba6bdba1f36"
     },
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261030T202529.410234Z/verification.json",
-      "role": "receipt",
-      "sha256": "8dfa5fc8fab0be5fa2d37601c5572779933efcd3a6a2e6ece99851c8d6ebf9ad"
-    },
-    {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/la4-formal/REVIEW-LA4-FORMAL.md",
       "role": "review",
       "sha256": "be5065726d395dd154785bee0327d1a376118e4a1f820b09b677e64344a1fdac"
@@ -221,18 +216,24 @@
     {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/BECOMING-RENEWAL-READING.md",
       "role": "integration",
-      "sha256": "9ad1aa821f8ec9c8edef4e12258a333f4d827f7c14bd7cbb7740e9b567e130c2"
+      "sha256": "e79c8a6f7d26927eaf300c3ce7a673f6ade9ed6b099298791ce1166c67426c77"
     },
     {
       "path": "theories/becoming/chapters/05-COLLECTIVES.md",
       "role": "statement",
       "sha256": "de43b80a8d97034c1e6e9f7814a9f094f0000669e32453e48db5c187f6f27883"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "role": "receipt",
+      "sha256": "d7cec5c6878694a61b973047175fb7eaad1f8327085aac3a6f4fdc9df27e5f24",
+      "declarations": []
     }
   ],
   "proof_bindings": [
     {
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WeightedCommuting.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261030T202529.410234Z/verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "sha256_pointer": "/source_sha256/Becoming.WeightedCommuting",
       "success_pointer": "/status",
       "success_value": "passed"

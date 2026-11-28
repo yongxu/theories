@@ -83,12 +83,12 @@ Reading (the AI's, from its knowledge): fixation under copying is absorbing as i
 |---|---|---|
 | proof | [ReadingsSpread.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingsSpread.lean) | `Becoming.Flow.closedFrom_of_standing`, `Becoming.ReadingsSpread.Contact.copy`, `Becoming.ReadingsSpread.Contact.met`, `Becoming.ReadingsSpread.Contact.met_replaced`, `Becoming.ReadingsSpread.Contact.met_revises`, `Becoming.ReadingsSpread.Contact.read`, `Becoming.ReadingsSpread.Contact.readMet`, `Becoming.ReadingsSpread.Contact.removed`, `Becoming.ReadingsSpread.Contact.removed_family`, `Becoming.ReadingsSpread.Contact.removed_locked`, `Becoming.ReadingsSpread.Contact.removed_revises`, `Becoming.ReadingsSpread.Contact.senseOther`, `Becoming.ReadingsSpread.Contact.senseSelf`, `Becoming.SelectionTerm.Generations.ClosedFrom`, `Becoming.SelectionTerm.Generations.fixed_of_closedFrom`, `Becoming.SelectionTerm.Generations.fixed_of_present`, `Becoming.SelectionTerm.Generations.revised_out` |
 | proof | [ReadingsPersist.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingsPersist.lean) | `Becoming.Flow.lineOf_carries`, `Becoming.SelectionTerm.Generations.descentFrom`, `Becoming.SelectionTerm.Generations.kept_iff`, `Becoming.SelectionTerm.Generations.kept_of_descent`, `Becoming.SelectionTerm.Generations.reached_from` |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261110T132301.088622Z/verification.json) | — |
 | integration | [NOTE.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/k1-readings-spread/NOTE.md) | — |
 | review | [READER.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/k1-readings-spread/READER.md) | — |
 | statement | [07-SIGNIFICANCE.md](../../chapters/07-SIGNIFICANCE.md) | — |
 | provenance | [2026-11-09-route-b-ethics-forms.md](../../../../sources/15-codex-theory-conversations/2026-11-09-route-b-ethics-forms.md) | — |
 | provenance | [2026-11-08-within-becoming-no-should.md](../../../../sources/15-codex-theory-conversations/2026-11-08-within-becoming-no-should.md) | — |
+| receipt | [becoming-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json) | — |
 
 Aliases: `where a reading locks`, `a region closed under revision`, `读法于何处锁定`, `Becoming.SelectionTerm.Generations.kept_iff`, `Becoming.SelectionTerm.Generations.fixed_of_closedFrom`, `Becoming.SelectionTerm.Generations.fixed_of_present`
 

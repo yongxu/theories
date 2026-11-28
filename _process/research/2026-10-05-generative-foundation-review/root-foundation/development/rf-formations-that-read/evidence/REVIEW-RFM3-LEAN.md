@@ -198,7 +198,7 @@ Locations use **L** for [ListingValuation.lean](../kit/round2c/tree/Becoming/Lis
 
    **Location:** L:204, L:368, L:372, L:637, L:845, L:855.
 
-   I checked the following declarations’ empty `axiom_dependencies` in the saved [verification receipt](../../../../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261030T134037.582088Z/verification.json). The relevant current source hashes match that receipt.
+   I checked the following declarations’ empty `axiom_dependencies` in the saved [verification receipt](../../../../../../../experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/becoming/becoming/20261030T134037.582088Z/verification.json). The relevant current source hashes match that receipt.
 
    | New helper | Existing declaration to reuse | Replacement |
    |---|---|---|

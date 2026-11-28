@@ -180,16 +180,16 @@
       "sha256": "ce481bd4836719fb7d931d9f3ba834838c0a057a6b07b47cc36c48e594595874"
     },
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/finite-prob-krylov/finite-prob-krylov-checks/20261124T172818.351051Z/verification.json",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/finite-prob-krylov/finite-prob-krylov-verification.json",
       "role": "receipt",
-      "sha256": "caaa99ff554e5cc60804c379edab48f00af288aa2dbd7defa7988ebb7803c513",
+      "sha256": "f10f850b7fa9585fd34f1e7e4cc003dcfa3ffb065f85714dc5bca0b601f35ccc",
       "declarations": []
     }
   ],
   "proof_bindings": [
     {
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/finite-prob-krylov/FiniteProbKrylov.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/finite-prob-krylov/finite-prob-krylov-checks/20261124T172818.351051Z/verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/finite-prob-krylov/finite-prob-krylov-verification.json",
       "sha256_pointer": "/source_sha256/FiniteProbKrylov",
       "success_pointer": "/status",
       "success_value": "passed"

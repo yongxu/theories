@@ -63,11 +63,10 @@ Chapter §8.1 item 7's "a law with noise and its course". The seen half of T6 (p
 |---|---|---|
 | proof | [OverExchange.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OverExchange.lean) | `Becoming.NoisyLaw`, `Becoming.NoisyLaw.course_runs`, `Becoming.NoisyLaw.readOffExchange`, `Becoming.NoisyLaw.realize`, `Becoming.NoisyLaw.relation` |
 | proof | [Representation.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean) | `Becoming.Representation.RandomEnd.expected`, `Becoming.Representation.RandomEnd.level`, `Becoming.Representation.RandomEnd.rest_not_in_expectation`, `Becoming.Representation.RandomEnd.rests`, `Becoming.Representation.RandomEnd.summable_weighted`, `Becoming.Representation.RandomEnd.weight`, `Becoming.Representation.expected_balance` |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261022T151214.034215Z/verification.json) | — |
 | receipt | [representation-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/representation-verification.json) | — |
 | integration | [BECOMING-RENEWAL-READING.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/mirror/BECOMING-RENEWAL-READING/README.md) (generated mirror); its history names section [369](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/mirror/BECOMING-RENEWAL-READING/369.md) | — |
 | statement | [THE-THEORY-OF-BECOMING.md](../../history/THE-THEORY-OF-BECOMING.md) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/representation-checks/20261031T134302.467521Z/verification.json) | — |
+| receipt | [becoming-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json) | — |
 
 Aliases: `laws with noise`, `带噪声的规律`, `Becoming.NoisyLaw.readOffExchange`, `Becoming.Representation.expected_balance`, `Becoming.Representation.RandomEnd.rest_not_in_expectation`
 

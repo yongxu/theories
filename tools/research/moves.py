@@ -935,6 +935,19 @@ class Plan:
         parts = path.split('/')
         for i, c in enumerate(parts[:-1]):
             if c in self.classifier.rules['history_components']:
+                # An archive can own a smaller move ledger within the history tree.
+                # Other MANIFEST.json files can be immutable evidence moved here.
+                for end in range(len(parts) - 1, i + 1, -1):
+                    candidate = '/'.join(parts[:end])
+                    manifest_path = self.root / candidate / 'MANIFEST.json'
+                    if manifest_path.is_file():
+                        try:
+                            data = json.loads(manifest_path.read_bytes())
+                        except (ValueError, UnicodeError):
+                            continue
+                        if (isinstance(data, dict) and data.get('schema_version') == 1
+                                and data.get('root') == candidate and isinstance(data.get('entries'), list)):
+                            return candidate
                 return '/'.join(parts[:i + 1])
         return None
 

@@ -423,24 +423,14 @@
       "sha256": "3bd9ed3d3a7a55cc92c1682939aefac1146656d1bf558d3c4f83eda942fc9a98"
     },
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/linear-blankets-checks/20261031T183915.457765Z/verification.json",
-      "role": "receipt",
-      "sha256": "b44abc9dab13dd22f5c6749e88f3848111181899a2a39fac3d6eb0198d93cab1"
-    },
-    {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Blanket.lean",
       "role": "proof",
       "sha256": "772cdae63f20f6ec5c42f84f090ebc4978083d4e00159e6aa9421d7b8a335458"
     },
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261031T183655.254131Z/verification.json",
-      "role": "receipt",
-      "sha256": "6804eeb6c1f2c55b6e1cea1bcf732db5fc11379402cd52e86d0a39f8f238e321"
-    },
-    {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/BECOMING-RENEWAL-READING.md",
       "role": "integration",
-      "sha256": "25b917a6a85afb9c6b4d25a1bedca69ac1afb991cbfcbde79b5a748fa4858a7d"
+      "sha256": "e79c8a6f7d26927eaf300c3ce7a673f6ade9ed6b099298791ce1166c67426c77"
     },
     {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ue26-blankets-at-a-steady-state/DESIGN.md",
@@ -478,23 +468,29 @@
       "sha256": "8c28fc56c0e9f37414e432d808b3e326b919aa827ce974ee5e219ca8425d2b7e"
     },
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261106T132906.779148Z/verification.json",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "dac80f65775ddd4cadc4f15f5eb5a29a9f0d246bf62cb7617bf0082401271366",
+      "sha256": "d7cec5c6878694a61b973047175fb7eaad1f8327085aac3a6f4fdc9df27e5f24",
+      "declarations": []
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/linear-blankets-verification.json",
+      "role": "receipt",
+      "sha256": "73dbff468b40638612ed3ed7fe0761a4cefde8cc1f5c7583c2ca113604ad6fd1",
       "declarations": []
     }
   ],
   "proof_bindings": [
     {
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/linear-blankets-checks/20261031T183915.457765Z/verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/linear-blankets-verification.json",
       "sha256_pointer": "/source_sha256/LinearBlankets",
       "success_pointer": "/status",
       "success_value": "passed"
     },
     {
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Blanket.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261106T132906.779148Z/verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "sha256_pointer": "/source_sha256/Becoming.Blanket",
       "success_pointer": "/status",
       "success_value": "passed"
