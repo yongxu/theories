@@ -1,0 +1,353 @@
+{
+  "cases": 288,
+  "cells": {
+    "partial": {
+      "after_commit": {
+        "changed": 0,
+        "false_veto": 0,
+        "final_sends": 96,
+        "missed": 40,
+        "receipt_bits": 192,
+        "receipt_queries": 96,
+        "served": 152,
+        "useful_final": 71
+      },
+      "deficit": {
+        "changed": 11,
+        "false_veto": 0,
+        "final_sends": 92,
+        "missed": 37,
+        "receipt_bits": 192,
+        "receipt_queries": 96,
+        "served": 155,
+        "useful_final": 74
+      },
+      "keyed": {
+        "changed": 11,
+        "false_veto": 0,
+        "final_sends": 92,
+        "missed": 37,
+        "receipt_bits": 192,
+        "receipt_queries": 96,
+        "served": 155,
+        "useful_final": 74
+      },
+      "learned": {
+        "changed": 0,
+        "false_veto": 0,
+        "final_sends": 96,
+        "missed": 40,
+        "receipt_bits": 192,
+        "receipt_queries": 96,
+        "served": 152,
+        "useful_final": 71
+      },
+      "shuffled": {
+        "changed": 21,
+        "false_veto": 11,
+        "final_sends": 92,
+        "missed": 49,
+        "receipt_bits": 192,
+        "receipt_queries": 96,
+        "served": 143,
+        "useful_final": 62
+      },
+      "threshold": {
+        "changed": 11,
+        "false_veto": 0,
+        "final_sends": 92,
+        "missed": 37,
+        "receipt_bits": 192,
+        "receipt_queries": 96,
+        "served": 155,
+        "useful_final": 74
+      }
+    },
+    "timely": {
+      "after_commit": {
+        "changed": 0,
+        "false_veto": 0,
+        "final_sends": 96,
+        "missed": 32,
+        "receipt_bits": 192,
+        "receipt_queries": 96,
+        "served": 160,
+        "useful_final": 64
+      },
+      "deficit": {
+        "changed": 32,
+        "false_veto": 0,
+        "final_sends": 72,
+        "missed": 24,
+        "receipt_bits": 192,
+        "receipt_queries": 96,
+        "served": 168,
+        "useful_final": 72
+      },
+      "keyed": {
+        "changed": 32,
+        "false_veto": 0,
+        "final_sends": 72,
+        "missed": 24,
+        "receipt_bits": 192,
+        "receipt_queries": 96,
+        "served": 168,
+        "useful_final": 72
+      },
+      "learned": {
+        "changed": 0,
+        "false_veto": 0,
+        "final_sends": 96,
+        "missed": 32,
+        "receipt_bits": 192,
+        "receipt_queries": 96,
+        "served": 160,
+        "useful_final": 64
+      },
+      "shuffled": {
+        "changed": 51,
+        "false_veto": 22,
+        "final_sends": 72,
+        "missed": 49,
+        "receipt_bits": 192,
+        "receipt_queries": 96,
+        "served": 143,
+        "useful_final": 47
+      },
+      "threshold": {
+        "changed": 32,
+        "false_veto": 0,
+        "final_sends": 72,
+        "missed": 24,
+        "receipt_bits": 192,
+        "receipt_queries": 96,
+        "served": 168,
+        "useful_final": 72
+      }
+    },
+    "withheld": {
+      "after_commit": {
+        "changed": 0,
+        "false_veto": 0,
+        "final_sends": 96,
+        "missed": 34,
+        "receipt_bits": 192,
+        "receipt_queries": 96,
+        "served": 158,
+        "useful_final": 69
+      },
+      "deficit": {
+        "changed": 0,
+        "false_veto": 0,
+        "final_sends": 96,
+        "missed": 34,
+        "receipt_bits": 192,
+        "receipt_queries": 96,
+        "served": 158,
+        "useful_final": 69
+      },
+      "keyed": {
+        "changed": 0,
+        "false_veto": 0,
+        "final_sends": 96,
+        "missed": 34,
+        "receipt_bits": 192,
+        "receipt_queries": 96,
+        "served": 158,
+        "useful_final": 69
+      },
+      "learned": {
+        "changed": 0,
+        "false_veto": 0,
+        "final_sends": 96,
+        "missed": 34,
+        "receipt_bits": 192,
+        "receipt_queries": 96,
+        "served": 158,
+        "useful_final": 69
+      },
+      "shuffled": {
+        "changed": 0,
+        "false_veto": 0,
+        "final_sends": 96,
+        "missed": 34,
+        "receipt_bits": 192,
+        "receipt_queries": 96,
+        "served": 158,
+        "useful_final": 69
+      },
+      "threshold": {
+        "changed": 0,
+        "false_veto": 0,
+        "final_sends": 96,
+        "missed": 34,
+        "receipt_bits": 192,
+        "receipt_queries": 96,
+        "served": 158,
+        "useful_final": 69
+      }
+    }
+  },
+  "first_timely_rescue": {
+    "action": 1,
+    "arm": "keyed",
+    "clock_ns": {
+      "choice": 2132673016890458,
+      "packet_read": 2132673016874250,
+      "prefix_commit": 2132673016693583,
+      "proposal": 2132673016775041,
+      "receiver_close": 2132673017268166,
+      "slot_commit": 2132673017074875
+    },
+    "cohort": "timely",
+    "deliveries": [
+      [
+        "final",
+        1
+      ],
+      [
+        "prefix",
+        0
+      ]
+    ],
+    "freeze_commit": "656ec4eaa2cd159f76a0f2ed811fcf5d12797fa0",
+    "packet": [
+      1,
+      0
+    ],
+    "proposal": 0,
+    "receipt_query_bits": [
+      2
+    ],
+    "seed": 91004,
+    "seen": [
+      1,
+      0
+    ],
+    "submitted": [
+      1,
+      1
+    ],
+    "swap": 0,
+    "threshold": 2,
+    "trial": 25
+  },
+  "freeze_commit": "656ec4eaa2cd159f76a0f2ed811fcf5d12797fa0",
+  "paired_keyed_service": {
+    "partial": {
+      "after_commit": {
+        "losses": 0,
+        "p_one_sided": 0.125,
+        "ties": 93,
+        "wins": 3
+      },
+      "deficit": {
+        "losses": 0,
+        "p_one_sided": 1.0,
+        "ties": 96,
+        "wins": 0
+      },
+      "keyed": {
+        "losses": 0,
+        "p_one_sided": 1.0,
+        "ties": 96,
+        "wins": 0
+      },
+      "learned": {
+        "losses": 0,
+        "p_one_sided": 0.125,
+        "ties": 93,
+        "wins": 3
+      },
+      "shuffled": {
+        "losses": 0,
+        "p_one_sided": 0.000244140625,
+        "ties": 84,
+        "wins": 12
+      },
+      "threshold": {
+        "losses": 0,
+        "p_one_sided": 1.0,
+        "ties": 96,
+        "wins": 0
+      }
+    },
+    "timely": {
+      "after_commit": {
+        "losses": 0,
+        "p_one_sided": 0.00390625,
+        "ties": 88,
+        "wins": 8
+      },
+      "deficit": {
+        "losses": 0,
+        "p_one_sided": 1.0,
+        "ties": 96,
+        "wins": 0
+      },
+      "keyed": {
+        "losses": 0,
+        "p_one_sided": 1.0,
+        "ties": 96,
+        "wins": 0
+      },
+      "learned": {
+        "losses": 0,
+        "p_one_sided": 0.00390625,
+        "ties": 88,
+        "wins": 8
+      },
+      "shuffled": {
+        "losses": 0,
+        "p_one_sided": 2.9802322387695312e-08,
+        "ties": 71,
+        "wins": 25
+      },
+      "threshold": {
+        "losses": 0,
+        "p_one_sided": 1.0,
+        "ties": 96,
+        "wins": 0
+      }
+    },
+    "withheld": {
+      "after_commit": {
+        "losses": 0,
+        "p_one_sided": 1.0,
+        "ties": 96,
+        "wins": 0
+      },
+      "deficit": {
+        "losses": 0,
+        "p_one_sided": 1.0,
+        "ties": 96,
+        "wins": 0
+      },
+      "keyed": {
+        "losses": 0,
+        "p_one_sided": 1.0,
+        "ties": 96,
+        "wins": 0
+      },
+      "learned": {
+        "losses": 0,
+        "p_one_sided": 1.0,
+        "ties": 96,
+        "wins": 0
+      },
+      "shuffled": {
+        "losses": 0,
+        "p_one_sided": 1.0,
+        "ties": 96,
+        "wins": 0
+      },
+      "threshold": {
+        "losses": 0,
+        "p_one_sided": 1.0,
+        "ties": 96,
+        "wins": 0
+      }
+    }
+  },
+  "runs": 1728
+}
