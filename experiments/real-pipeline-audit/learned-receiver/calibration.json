@@ -1,0 +1,38 @@
+{
+  "cases": 48,
+  "selected": 2,
+  "totals": {
+    "1": {
+      "changed": 7,
+      "false_veto": 0,
+      "final_sends": 42,
+      "missed": 14,
+      "served": 82,
+      "useful_final": 36
+    },
+    "2": {
+      "changed": 7,
+      "false_veto": 0,
+      "final_sends": 42,
+      "missed": 14,
+      "served": 82,
+      "useful_final": 36
+    },
+    "3": {
+      "changed": 6,
+      "false_veto": 0,
+      "final_sends": 42,
+      "missed": 15,
+      "served": 81,
+      "useful_final": 35
+    },
+    "4": {
+      "changed": 6,
+      "false_veto": 0,
+      "final_sends": 42,
+      "missed": 15,
+      "served": 81,
+      "useful_final": 35
+    }
+  }
+}
