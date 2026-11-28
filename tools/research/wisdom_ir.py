@@ -188,6 +188,8 @@ def format_failure_strip(
         rank = OUTCOME_SORT_RANK.get(outcome, 3)
         counts[outcome] = counts.get(outcome, 0) + 1
         note = str(t.get("gloss", t.get("summary", t.get("finding", t.get("name", t.get("title", "")))))).strip()
+        # Strip inline markdown links before truncation so slicing never emits a broken relative target
+        note = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", note)
         if len(note) > 100:
             note = note[:97] + "..."
         rows.append((rank, tid, outcome, note))

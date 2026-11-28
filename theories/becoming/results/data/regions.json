@@ -3978,6 +3978,31 @@
       "base": "old-base",
       "note": "UE7 what keeping widening needs, and what carries it"
     },
+    "Becoming.Kernel.Diagonal": {
+      "region": "root",
+      "base": "general",
+      "note": "Core Kernel I (L0, 0-axiom): universal Cantor/Lawvere diagonalization and unfolding gap"
+    },
+    "Becoming.Kernel.DissipativeOpen": {
+      "region": "root",
+      "base": "general",
+      "note": "Core Kernel I (L0, 0-axiom): Nat stock-flow stretch balance and cyclic dissipative invariance"
+    },
+    "Becoming.Kernel.Enriched": {
+      "region": "root",
+      "base": "general",
+      "note": "Core Kernel I (L0, 0-axiom): anti-ranking, bounded-rank stabilization, and monotone clone lock"
+    },
+    "Becoming.Kernel.FiniteCounting": {
+      "region": "root",
+      "base": "general",
+      "note": "Core Kernel I (L0, 0-axiom): finite pigeonhole, pairwise separation, and coprime phase overlap"
+    },
+    "Becoming.Kernel.Modal": {
+      "region": "root",
+      "base": "general",
+      "note": "Core Kernel I (L0, 0-axiom): quotient blindness, modal box, and impredicative greatest fixed point"
+    },
     "Becoming.Labelled": {
       "region": "root",
       "base": "frame",
