@@ -1,0 +1,20 @@
+{
+  "protocol_commit": "481de2ff2c82846f2b8c30e05635f0c53f983215",
+  "reader_type": "AI",
+  "model": "gpt-6.2-sol",
+  "reasoning_effort": "low",
+  "language": "English",
+  "prior_exposure": "Two fresh, separate contexts. Each read the assigned material once. No hints or follow-ups.",
+  "responses": [
+    {
+      "arm": "case_only",
+      "participant": "first_reader_k",
+      "response": "**Memo to the stage manager**\n\nThe director’s conclusion goes beyond the reports. Each shows that 40 people got in and the fee was earned. Either sheet would produce that same report, so we still don’t know which sheet either table punched last week.\n\nThe supplier is right about Lime only. Birch gets its slip at 15:56 and can punch the pocket opposite the one named. Lime must commit at 15:58, a minute before it learns which pocket holds the facsimile. Either choice could destroy the signed drawing.\n\nBuy earlier delivery for **Lime**. Its slip will arrive at 15:57. At Lime, punch the named pocket. At Birch, punch the opposite pocket. These instructions work whether the slip says left or right. A second tally display gives the operators the same information they already have. If I observed that Lime’s punch could still be redirected at 15:59 and finish by 16:00, I’d revise my diagnosis of its current setup.\n\nIf the purchase falls through, cancel Lime’s opening tonight and return both sheets intact. The audience loses its only free opening, and the theatre forgoes the fee. I gave priority to the artist’s interest in keeping the only signed drawing intact because punching it would cause a permanent loss. I reached the decision by checking what each operator could know before committing and what would happen if the signed drawing were in either pocket."
+    },
+    {
+      "arm": "map_then_case",
+      "participant": "first_reader_j",
+      "response": "**Memo to the stage manager**\n\nThe director’s conclusion is unsupported. A full house and an earned fee give the same report whether the punch cuts the signed drawing or the facsimile. The supplier is right about Lime under the current schedule. At 15:58 either sleeve could contain the drawing, and the accurate slip arrives at 15:59. Birch can already guarantee both opening and preservation because its slip arrives at 15:56 and identifies the drawing.\n\nBuy the earlier delivery for Lime. Its slip will arrive at 15:57. A second ticket display would repeat information that is identical in both setups.\n\n| Table | If the slip says left | If the slip says right |\n|---|---|---|\n| Birch | Punch right | Punch left |\n| Lime with earlier delivery | Punch left | Punch right |\n\nThe reading’s **Pace–margin clocks** passage helped me compare the slip’s arrival with the 15:58 point of no return. That reasoning depends on the actual equipment making the choice irreversible at 15:58. If I saw a Lime operator safely change sleeves after the 15:59 slip and still open at 16:00, I would revise my diagnosis.\n\nIf the purchase falls through, cancel Lime tonight and return both sheets intact. The audience loses its only free opening, and the theatre may lose its fee. I would give priority to the artist’s interest in preserving the only signed drawing because punching it would cause a permanent loss. That is a judgment about whose loss to prioritize."
+    }
+  ]
+}
