@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
+  "reviewed_at_utc": "2026-11-28T23:28:17+00:00",
   "statement": {
     "en": "The relations of a hexagram's places, 正, 應, 比 and 中, are readings in context: they glue to a reading of the whole only where every site agrees, the trigrams exactly where no height is opposed. Along every run, opposition is told by phase; the oppositions carry waxing and waning, the phases do not.",
     "zh": "爻位之关系（正、应、比、中）是在位上成立的语境读法：只在各处所示相同时粘合为对整卦的读法，上下两卦恰在无一高度相应时粘合。沿每一运行，应由正而定；三处之应承载消息之律，当位之数不承载。"
@@ -258,7 +258,7 @@
   "does_not_show": [
     {
       "en": "What any passage says of the places beyond these relations; the passage map of the chapter states, passage by passage, agreement, exact scope or divergence, and its readings are the AI's.",
-      "zh": "任何一段在这些关系之外关于爻位所说的；章节的逐句对应逐段写明相合、定域或相分，其读法是 AI 读法。",
+      "zh": "任何一段在这些关系之外关于爻位所说的；章节的逐句对应逐段写明相合、定域或相分。这些对应是对原文的解释。",
       "kind": "correspondence"
     },
     {

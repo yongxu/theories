@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
+  "reviewed_at_utc": "2026-11-28T23:28:17+00:00",
   "statement": {
     "en": "Every law running the received order is its table but at 未濟, reads every line for every line and commutes with none of 錯, 綜 or both. 卦變 is a step of exchange between the trigrams; the count's parity is a lumping the laws go alike across; the 雜卦 keeps the pairs; waxing and waning never rests.",
     "zh": "运行所传卦序之律，除未濟一处外即卦序之表，每一爻皆读每一爻，不与錯、綜或二者交换。卦变是上下两卦之间交换之一步；阳爻之数的奇偶是诸律同行的归并；杂卦保留同样的对；消息之律无止。"
@@ -276,7 +276,7 @@
   "does_not_show": [
     {
       "en": "What any passage says beyond these laws; the passage maps of the chapters on the 易传 and on the Chinese sources state, passage by passage, agreement, exact scope or divergence, and their readings are the AI's. The 雜卦's sequence is checked against the preserved text by verify_mapping.py, not by the Lean.",
-      "zh": "任何一段在这些律之外所说的；易传章与中国思想章的逐句对应逐段写明相合、定域或相分，其读法是 AI 读法。杂卦之序由 verify_mapping.py 对照所存之文检查，不由 Lean 检查。",
+      "zh": "任何一段在这些律之外所说的；易传章与中国思想章的逐句对应逐段写明相合、定域或相分。这些对应是对原文的解释。杂卦之序由 verify_mapping.py 对照所存之文检查，不由 Lean 检查。",
       "kind": "correspondence"
     },
     {

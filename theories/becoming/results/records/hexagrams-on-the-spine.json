@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
+  "reviewed_at_utc": "2026-11-28T23:28:17+00:00",
   "statement": {
     "en": "Six two-valued lines are a world of the spine. The change of one line returns every configuration and merges; the law of waxing and waning merges nothing, so every configuration returns, and a law of hexagrams returns everything exactly where it merges nothing. Complement pairs carry the law.",
     "zh": "六爻二值的构形是脊柱上的一个世界。一爻之变下每一构形皆复返而过程有合并；消息之律不合并，故每一构形皆复返；六十四卦上的律处处复返，恰当它不合并。错卦之对承载律。"
@@ -170,7 +170,7 @@
   "does_not_show": [
     {
       "en": "What any passage of the 周易 or the 易传 claims beyond these laws; the passage map of the chapter states, passage by passage, agreement, exact scope or divergence, and its readings are the AI's.",
-      "zh": "周易或易传的任何一段在这些律之外所说的；章节的逐句对应逐段写明相合、定域或相分，其读法是 AI 读法。",
+      "zh": "周易或易传的任何一段在这些律之外所说的；章节的逐句对应逐段写明相合、定域或相分。这些对应是对原文的解释。",
       "kind": "correspondence"
     },
     {

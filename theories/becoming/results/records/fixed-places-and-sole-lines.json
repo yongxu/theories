@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
+  "reviewed_at_utc": "2026-11-28T23:28:17+00:00",
   "statement": {
     "en": "Read with no fixed place at the bottom and top, every statement of place in the 彖 and the 小象 holds; no parity of the top place can. A line answered by all others is unique, rests on no place or phase, never lasts a step of waxing and waning, and leaves at the top to enter at the bottom.",
     "zh": "以初上无位读之，彖与小象言位之句皆成立，上位任一奇偶都不能如此。独应之爻唯一，不依位与正，在消息之律下不延续一步，自上位出、自初位入。"
@@ -256,7 +256,7 @@
   "does_not_show": [
     {
       "en": "What any passage says beyond these relations; the chapter's passage map states, passage by passage, agreement, exact scope or divergence, and its readings are the AI's. 王弼's text is quoted from the edition's paragraphs of his, not from 邢璹's notes, which the edition does not mark except in 明彖.",
-      "zh": "任何一段在这些关系之外所说的；章节的逐句对应逐段写明相合、定域或相分，其读法是 AI 读法。王弼之文引自此版中王弼之段，不引邢璹之注；此版除明彖外未标出两者。",
+      "zh": "任何一段在这些关系之外所说的；章节的逐句对应逐段写明相合、定域或相分。这些对应是对原文的解释。王弼之文引自此版中王弼之段，不引邢璹之注；此版除明彖外未标出两者。",
       "kind": "correspondence"
     },
     {

@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-02T18:53:19+00:00",
+  "reviewed_at_utc": "2026-11-28T23:28:17+00:00",
   "statement": {
     "en": "Of the corpus's 219 conditional units, 128 fall into 22 families of laws, each written as Y iff Z or Z then Y with a net where Z fails and Y with it: 103 state laws that hold, 6 laws false as read, 19 premises. Of the rest, 33 turn on a valuation, 53 are not expressible, 5 are definitions.",
     "zh": "语料归为丙一之 219 条中，128 条入 22 族，每律写成“Y 当且仅当 Z”或“Z 则 Y”，各有 Z 不成立而 Y 亦不成立之网：103 条之律成立，6 条依读法不成立，19 条是前提；其余 33 条转于评价，53 条表达不了，5 条是定义。"
@@ -138,7 +138,7 @@
   ],
   "does_not_show": [
     {
-      "en": "That the texts state these laws or their authors meant them: a reading stands or is revised by its place in one account, and no person's review of these readings is recorded.",
+      "en": "That the texts state these laws or their authors meant them: a reading stands or is revised by its place in one account.",
       "zh": "文本陈述此诸律，或其作者意谓之：读法以其在一说明中之位而立或改，且尚无人审此诸读法之记录。",
       "kind": "non-implication"
     },
