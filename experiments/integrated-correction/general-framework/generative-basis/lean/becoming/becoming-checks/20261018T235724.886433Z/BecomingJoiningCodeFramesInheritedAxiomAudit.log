@@ -1,3 +1,0 @@
-'Becoming.JoiningCodeFramesInherited.canonical_factor' depends on axioms: [propext, Quot.sound]
-'Becoming.JoiningCodeFramesInherited.common_operation' depends on axioms: [propext]
-'Becoming.JoiningCodeFramesInherited.sameTests_iff_alike' depends on axioms: [propext]

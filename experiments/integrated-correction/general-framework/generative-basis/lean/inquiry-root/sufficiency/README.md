@@ -59,20 +59,20 @@ The theorem does not infer an ethical criterion from an analyst's score. It does
 
 ## Verification and reproduction
 
-Run from the repository root:
+Prepare the [historical Lean 4.29.1 view](../../README.md#historical-replay) at `c7fca166a`, then run the checker in that view.
 
 ```sh
-python3 experiments/integrated-correction/general-framework/generative-basis/lean/inquiry-root/sufficiency/check.py
+python3 "$view/$basis/lean/inquiry-root/sufficiency/check.py"
 ```
 
 The [checker](check.py) recompiles the sixteen conservatively repaired structural modules, this module and the public import entry in a fresh temporary directory with pinned Lean 4.29.1. Local compiled imports are ignored. It pins an immutable successful structural receipt, checks current source hashes, retains every original audit name and requires every inherited and added audit to be empty. The import-only public entry contains no declarations.
 
-The [current sufficiency receipt](verification.json) records **18 modules and 212 audits, all empty**. The original inquiry source is unchanged: its 16 theorem audits and finite-list decision function are retained. The earlier 18-module/196-audit receipt and its inherited standard dependencies are preserved in the [pre-repair archive](../../verification-history/2026-10-06-before-axiom-removal/manifest.json). [Development notes](DEVELOPMENT.md) retain the original scoped implementation history.
+The [current sufficiency receipt](verification.json) records **18 modules and 212 audits, all empty**. The original inquiry source is unchanged: its 16 theorem audits and finite-list decision function are retained. The earlier 18-module/196-audit receipt and its inherited standard dependencies are preserved in the [pre-repair archive](../../history/preserved-evidence/vh/2026-10-06-before-axiom-removal/manifest.json). [Development notes](DEVELOPMENT.md) retain the original scoped implementation history.
 
 For the full finite extension, run:
 
 ```sh
-python3 experiments/integrated-correction/general-framework/generative-basis/lean/inquiry-root/sufficiency/check_finite.py
+python3 "$view/$basis/lean/inquiry-root/sufficiency/check_finite.py"
 ```
 
 The [finite checker](check_finite.py) compiles the complete **20-module public closure** from frozen source and pins an immutable successful sufficiency receipt. Its [receipt](finite-verification.json) passes **227 audits, all empty**: 212 inherited plus 15 added (12 theorems and three definitions/decision kernels). It has no allowed-axiom exceptions. Earlier narrow and intermediate builds remain in `finite-runs/`; their counts are development stages, not additional independent results. Source, checker, parent receipt, compiler logs and run receipt are preserved on every run. Empty dependency reports discharge named proof dependencies at this scope; they do not establish an assumption-free ontology or the physical and practical premises listed above.

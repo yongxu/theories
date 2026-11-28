@@ -72,12 +72,12 @@ Reading (the AI's, from its knowledge): liability and internalized externalities
 | Role | Source | Declarations |
 |---|---|---|
 | proof | [PoolFromCourse.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PoolFromCourse.lean) | `Becoming.PoolFromCourse.Borne.locked_hi`, `Becoming.PoolFromCourse.Borne.onOthers`, `Becoming.PoolFromCourse.Borne.onShapers`, `Becoming.PoolFromCourse.Borne.others_locked`, `Becoming.PoolFromCourse.Borne.shapers_left`, `Becoming.PoolFromCourse.Borne.shapers_turned`, `Becoming.PoolFromCourse.Borne.toll`, `Becoming.PoolFromCourse.bear`, `Becoming.PoolFromCourse.bear_shaped_others`, `Becoming.PoolFromCourse.bear_shaped_shapers`, `Becoming.PoolFromCourse.borneStep`, `Becoming.PoolFromCourse.borne_by_others_favours_iff`, `Becoming.PoolFromCourse.borne_by_others_raises`, `Becoming.PoolFromCourse.borne_by_shapers_favours_iff`, `Becoming.PoolFromCourse.borne_falls` |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261110T132301.088622Z/verification.json) | — |
 | integration | [NOTE.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/zk2-pool-with-course/NOTE.md) | — |
 | integration | [DESIGN.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/zk2-pool-with-course/DESIGN.md) | — |
 | review | [READER.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/zk2-pool-with-course/READER.md) | — |
 | statement | [02-MAP.md](../../chapters/02-MAP.md) | — |
 | provenance | [2026-11-09-route-b-ethics-forms.md](../../../../sources/15-codex-theory-conversations/2026-11-09-route-b-ethics-forms.md) | — |
+| receipt | [becoming-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json) | — |
 
 Aliases: `on whom the loss falls`, `a loss borne by the shapers or the others`, `损失落于谁`, `Becoming.PoolFromCourse.bear_shaped_shapers`, `Becoming.PoolFromCourse.borne_by_others_raises`
 

@@ -281,11 +281,6 @@
       "sha256": "a00b61d45ecc98de5cbc095ee1fb3eea4a0463c67178119560bafff6d396f42a"
     },
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261022T140546.324820Z/verification.json",
-      "role": "receipt",
-      "sha256": "a36d6ffd5d803a0d9f99a7905328f9a5b3b34738c793524b510353622339dfff"
-    },
-    {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/representation/representation-verification.json",
       "role": "receipt",
       "sha256": "d552a2ae7a1ddd6a43c915ff5de8a9a25127859aef6e997c3755fc586141c09d"
@@ -293,7 +288,7 @@
     {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/BECOMING-RENEWAL-READING.md",
       "role": "integration",
-      "sha256": "e5f1e8b42c4c1e736b65875297cb764004d0ecab1e27a893e5c3f21cc2fb4929"
+      "sha256": "e79c8a6f7d26927eaf300c3ce7a673f6ade9ed6b099298791ce1166c67426c77"
     },
     {
       "path": "theories/becoming/history/THE-THEORY-OF-BECOMING.md",
@@ -301,23 +296,23 @@
       "sha256": "0f0af9391df4c30ece1f642d21665f06f7128b83663fa60632e58477e6d20878"
     },
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/representation/representation-checks/20261031T134302.467521Z/verification.json",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "065823ec25ad7a9dccf93998540ae0e58ee88aae805ae53cbcae811fea733e2d",
+      "sha256": "d7cec5c6878694a61b973047175fb7eaad1f8327085aac3a6f4fdc9df27e5f24",
       "declarations": []
     }
   ],
   "proof_bindings": [
     {
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WholeAmounts.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261022T140546.324820Z/verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "sha256_pointer": "/source_sha256/Becoming.WholeAmounts",
       "success_pointer": "/status",
       "success_value": "passed"
     },
     {
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/representation/representation-checks/20261031T134302.467521Z/verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/representation/representation-verification.json",
       "sha256_pointer": "/source_sha256/Representation",
       "success_pointer": "/status",
       "success_value": "passed"

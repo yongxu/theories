@@ -79,9 +79,7 @@ Unifies Becoming across Tier 0a (0-axiom Becoming.Frame), Tier 0b (UniversalKern
 | proof | [SeamLoop.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoop.lean) | `Becoming.SeamLoop.agree_refutes_factorizing_cert` |
 | integration | [check_universal_kernel.py](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/universal-kernel/check_universal_kernel.py) | — |
 | provenance | [test_universal_kernel_tampers.py](../../../../tools/research/tests/test_universal_kernel_tampers.py) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/universal-kernel/universal-kernel-checks/20261127T125257.793170Z/verification.json) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/universal-kernel/universal-kernel-checks/20261127T163634.987961Z/verification.json) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/universal-kernel/universal-kernel-checks/20261128T092427.356817Z/verification.json) | — |
+| receipt | [universal-kernel-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/universal-kernel/universal-kernel-verification.json) | — |
 
 Aliases: `UniversalKernel.universal_kernel_periodic_table_synthesis`, `Becoming.agree_refutes_factorizing_cert`, `UniversalKernel.ContractiveTube.certifies_kernel`, `UniversalKernel.l3_commutant_drain_viability_split`, `UniversalKernel.l2_kernel_tv_dpi_from_quantum`, `UniversalKernel.metaethical_firewall_universal`, `UniversalKernel.l3_no_universal_quantum_cloning`
 

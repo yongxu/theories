@@ -1,9 +1,0 @@
-'UniversalKernel.detProcess' does not depend on any axioms
-'UniversalKernel.AdmissibleMap' does not depend on any axioms
-'UniversalKernel.AdmissibleMap.id' does not depend on any axioms
-'UniversalKernel.AdmissibleMap.comp' does not depend on any axioms
-'UniversalKernel.Distinguishability' depends on axioms: [propext, Classical.choice, Quot.sound]
-'UniversalKernel.IsNonExpansiveDPI' depends on axioms: [propext, Classical.choice, Quot.sound]
-'UniversalKernel.IsContractiveMap' depends on axioms: [propext, Classical.choice, Quot.sound]
-'UniversalKernel.ContractiveTube' depends on axioms: [propext, Classical.choice, Quot.sound]
-'UniversalKernel.MetaethicalFirewallWitness' does not depend on any axioms

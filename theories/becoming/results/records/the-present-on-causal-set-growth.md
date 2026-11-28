@@ -140,17 +140,13 @@ Causal set theory: natural labellings as linear extensions, links, partial stems
 | proof | [Reordering.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Reordering.lean) | — |
 | proof | [Grammar.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Grammar.lean) | — |
 | proof | [Decidedness.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Decidedness.lean) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261028T054831.888463Z/verification.json) | — |
 | integration | [BECOMING-RENEWAL-READING.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/mirror/BECOMING-RENEWAL-READING/README.md) (generated mirror); its history names sections [432](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/mirror/BECOMING-RENEWAL-READING/432.md), [438](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/mirror/BECOMING-RENEWAL-READING/438.md) | — |
 | integration | [NOTE.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ue14-the-present/NOTE.md) | — |
 | integration | [REVIEW-UE14.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ue14-the-present/REVIEW-UE14.md) | — |
 | statement | [01-ROOT.md](../../chapters/01-ROOT.md) | — |
 | proof | [Prelude.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Prelude.lean) | `Becoming.ListTests.beq_false_of_ne`, `Becoming.ListTests.bool_absurd`, `Becoming.ListTests.not_false_of_true` |
 | proof | [Likeness.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean) | `Becoming.LLPO.decided_true` |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261106T132906.779148Z/verification.json) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261121T212524.793950Z/verification.json) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261122T094514.036246Z/verification.json) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261123T234229.023849Z/verification.json) | — |
+| receipt | [becoming-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json) | — |
 
 Aliases: `The present on causal-set growth`, `因果集生长上之现在`, `presence in time on causal-set growth`, `natural labellings as orders of birth`, `the past as the largest relation every course respects`, `Becoming.Presence.natural_iff_course`, `Becoming.Presence.present_some_iff_link`, `Becoming.Presence.present_every_iff_only_link`, `Becoming.Presence.prec_iff_every`, `Becoming.Presence.past_every_iff`, `Becoming.Presence.present_every_course_only_link`
 

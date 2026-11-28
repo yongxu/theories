@@ -68,9 +68,9 @@ Reach from a set of initial configurations is the least invariant containing the
 | Role | Source | Declarations |
 |---|---|---|
 | proof | [SeedReach.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeedReach.lean) | `Becoming.SeedReachProcesses.Moves`, `Becoming.SeedReachProcesses.FromSeed`, `Becoming.SeedReachProcesses.FromSeed.step`, `Becoming.SeedReachProcesses.fromSeed_invariant`, `Becoming.SeedReachProcesses.fromSeed_iff_closure`, `Becoming.SeedReachProcesses.fromSeed_iff_invariant`, `Becoming.SeedReachProcesses.covers_iff_invariant`, `Becoming.SeedReachProcesses.substitute_seeds`, `Becoming.SeedReachProcesses.fromSeed_iff_seed_of_no_moves`, `Becoming.SeedReachProcesses.Separated`, `Becoming.SeedReachProcesses.unreached_has_invariant`, `Becoming.SeedReachProcesses.separated_iff_not_fromSeed`, `Becoming.SeedReachProcesses.not_not_fromSeed_of_not_separated`, `Becoming.SeedReachProcesses.not_separated_iff`, `Becoming.SeedReachProcesses.fromSeed_iff_not_separated_of_decidable`, `Becoming.SeedReach.conditional`, `Becoming.SeedReach.conditional_not_separated`, `Becoming.SeedReach.conditional_reach`, `Becoming.SeedReachProcesses.fromSeed_of_not_separated_iff_dne` |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261025T212948.819150Z/verification.json) | — |
 | statement | [01-ROOT.md](../../chapters/01-ROOT.md) | — |
 | integration | [DEFECTS-FOUND.md](../../../../_process/research/2026-10-05-repository-reconciliation/architecture/DEFECTS-FOUND.md) | — |
+| receipt | [becoming-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json) | — |
 
 Aliases: `reach from a seed`, `自种子之所及`, `reach from seeds is the least invariant`, `Becoming.SeedReachProcesses.fromSeed_iff_invariant`, `Becoming.SeedReachProcesses.separated_iff_not_fromSeed`, `Becoming.SeedReachProcesses.fromSeed_of_not_separated_iff_dne`
 

@@ -169,11 +169,6 @@
       "sha256": "cb4d03ecb9306acfa6c65bc962b5cecb48de7e1244cb6d04903e75df8bb576f5"
     },
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/universal-ethics/generative-capacity/temporal-inspection-checks/20261008T114957.579255Z/verification.json",
-      "role": "receipt",
-      "sha256": "b77a27c5f4fc4f904fc9a6e94052d0cf6098fae17f3c318fb8fa73f4560833b8"
-    },
-    {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/systems-complexity/analysis/changing-dependency-verification.json",
       "role": "receipt",
       "sha256": "7dfa3cda129221d2f561ec7810bdeac92bddd70954054b55def5c0ae87a21bcc"
@@ -187,12 +182,18 @@
       "path": "_process/research/2026-10-05-repository-reconciliation/architecture/DEFECTS-FOUND.md",
       "role": "integration",
       "sha256": "803d652a75fbb960e4c46bd34732b68ea7ce2aaa3aa9a98ff9257bed266495bb"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/universal-ethics/generative-capacity/temporal-inspection-verification.json",
+      "role": "receipt",
+      "sha256": "b77a27c5f4fc4f904fc9a6e94052d0cf6098fae17f3c318fb8fa73f4560833b8",
+      "declarations": []
     }
   ],
   "proof_bindings": [
     {
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/universal-ethics/generative-capacity/TemporalInspection.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/universal-ethics/generative-capacity/temporal-inspection-checks/20261008T114957.579255Z/verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/universal-ethics/generative-capacity/temporal-inspection-verification.json",
       "sha256_pointer": "/sources/TemporalInspection/sha256",
       "success_pointer": "/status",
       "success_value": "passed"

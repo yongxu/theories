@@ -196,7 +196,7 @@ def «位核» (R E : «际» α) : «际» α := …   -- 对 R 与 «逆» R �
 - **验**：在缘网之内说，不设外来的干预者。
   - 与之有缘的诸观察之关系，也写在同一个网中。
   - 可分（在某一有穷之步上分开）则不在核中：这是定理（`«可分则不在核»`，`Becoming.GrammarTesting`）。其逆：无条件之逆被核心驳倒（`«致诘不尽»`），有条件之逆成立（`«不可致诘而有常则混而为一»`）；二者所用之 `«诘»` 尚无定理连到 `«层»`。
-  - 反之，不在核中则可分：这是 Hennessy–Milner 之向，要求像有穷，其极限形式蕴涵 LLPO（[review-checks/HM.lean](review-checks/HM.lean)，该证明用了 `propext` 与 `Quot.sound`，是外围之果，待核心之证）。只作标定。
+  - 反之，不在核中则可分：这是 Hennessy–Milner 之向，要求像有穷，其极限形式蕴涵 LLPO（[review-checks/HM.lean](review-scripts/HM.lean)，该证明用了 `propext` 与 `Quot.sound`，是外围之果，待核心之证）。只作标定。
   - “开窗之后”是反事实，只在可能之网中有义（§4.1）。“可得之关系”改为“与之有缘之关系”。
 
 ### 4.5 自持、相须、因于
@@ -420,7 +420,7 @@ def «因于» (R E₁ E₂) : Prop := «有常» R («合» E₁ E₂) ∧ «�
 - 第六版的三份审查及其采纳，见 [reviews/](reviews/) 与 [history/PLAN-v8.md](history/PLAN-v8.md) §十二。
 - 第九版的三份审查：
   - [v9-gpt-astra.md](reviews/v9-gpt-astra.md)，十二条；
-  - [v9-opus-formal.md](reviews/v9-opus-formal.md)，十二条，附 32 条机器检查之引理，[review-checks/V9.lean](review-checks/V9.lean)；
+  - [v9-opus-formal.md](reviews/v9-opus-formal.md)，十二条，附 32 条机器检查之引理，[review-checks/V9.lean](review-scripts/V9.lean)；
   - [v9-opus-classical.md](reviews/v9-opus-classical.md)，九条及漏引之段。
 - 第十版的采纳：
   - 形式：F1→§4.3“有常则续不尽”、续之理为核、§4.5 改；F2→修正 2；F3→§二、§4.1 位；F4→§4.6 粗网；F5→§4.1 时；F6→§4.1 两种读法、§4.4 验；F7→§4.6、§七；F8→§4.6 二阶；F9→§4.3 四个位置；F10→§三；F11→§4.3 灭与补；F12→§4.4。

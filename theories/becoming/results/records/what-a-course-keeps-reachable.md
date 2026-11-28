@@ -149,17 +149,13 @@ Covering is the lower (Hoare) preorder of the families of course ranges, exactly
 | proof | [Grammar.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Grammar.lean) | — |
 | proof | [GrammarLaws.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarLaws.lean) | — |
 | proof | [LawAlongRun.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LawAlongRun.lean) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261027T050540.882212Z/verification.json) | — |
 | integration | [BECOMING-RENEWAL-READING.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/mirror/BECOMING-RENEWAL-READING/README.md) (generated mirror); its history names sections [424](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/mirror/BECOMING-RENEWAL-READING/424.md), [429](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/mirror/BECOMING-RENEWAL-READING/429.md), [430](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/mirror/BECOMING-RENEWAL-READING/430.md), [431](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/mirror/BECOMING-RENEWAL-READING/431.md) | — |
 | integration | [NOTE.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ue10-what-can-be-reached/NOTE.md) | — |
 | integration | [REVIEW-UE10.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ue10-what-can-be-reached/REVIEW-UE10.md) | — |
 | integration | [RECHECK-UE10.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ue10-what-can-be-reached/RECHECK-UE10.md) | — |
 | integration | [RECHECK2-UE10.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ue10-what-can-be-reached/RECHECK2-UE10.md) | — |
 | statement | [07-SIGNIFICANCE.md](../../chapters/07-SIGNIFICANCE.md) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261028T061626.538602Z/verification.json) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261106T132906.779148Z/verification.json) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261121T212524.793950Z/verification.json) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261121T223556.393134Z/verification.json) | — |
+| receipt | [becoming-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json) | — |
 
 Aliases: `What a course keeps reachable`, `进程保持可达者`, `covering`, `widening what can be reached`, `the whole possible`, `Becoming.Reaching.Widens`, `Becoming.Reaching.not_above_wider_now`
 

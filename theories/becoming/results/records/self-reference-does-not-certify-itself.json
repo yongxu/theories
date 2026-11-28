@@ -166,12 +166,12 @@
       "sha256": "94c770bd95a8b19c13c8e74dd95b19ac01884f8f261e5284e23034eb2c4c95bc"
     },
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/reflective-identity-checks/20261008T114343.985843Z/receipt.json",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/deeper/reflective-identity/20261008T114343.985843Z/receipt.json",
       "role": "receipt",
       "sha256": "d11f16b8667017d1513994aefd00bc57320a6adc7456ca7c0bc4949fc8fc79ee"
     },
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/recognitional-binding-checks/20261008T120159.334011Z/receipt.json",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/deeper/recognitional-binding/20261008T120159.334011Z/receipt.json",
       "role": "receipt",
       "sha256": "54433618b963ad102e467a5ff0f5410a884daa9ad707bb7d47b0521fe53d99d3"
     },
@@ -189,14 +189,14 @@
   "proof_bindings": [
     {
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ReflectiveIdentity.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/reflective-identity-checks/20261008T114343.985843Z/receipt.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/deeper/reflective-identity/20261008T114343.985843Z/receipt.json",
       "sha256_pointer": "/source_sha256",
       "success_pointer": "/passed",
       "success_value": true
     },
     {
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/RecognitionalBinding.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/recognitional-binding-checks/20261008T120159.334011Z/receipt.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/deeper/recognitional-binding/20261008T120159.334011Z/receipt.json",
       "sha256_pointer": "/modules/2/sha256",
       "success_pointer": "/passed",
       "success_value": true

@@ -59,9 +59,8 @@ Reading (AI-written): extends EndogenousDetectionRace Part C with local affected
 | Role | Source | Declarations |
 |---|---|---|
 | proof | [AffectedPartyVerification.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/AffectedPartyVerification.lean) | `Becoming.AffectedPartyVerification.periodicAuditAt_false_before_lock`, `Becoming.AffectedPartyVerification.affected_party_wins_pre_capture_race`, `Becoming.AffectedPartyVerification.affected_party_race_two_sided`, `Becoming.AffectedPartyVerification.multi_site_affected_party_local_repair`, `Becoming.AffectedPartyVerification.obs_only_varying_task_vs_drift_dichotomy`, `Becoming.AffectedPartyVerification.watch_first_return_false_alarms_on_varying_task`, `Becoming.AffectedPartyVerification.truthPortWatch_zero_false_alarms_on_intact`, `Becoming.AffectedPartyVerification.truthPortWatch_detects_and_rescues_pre_capture`, `Becoming.AffectedPartyVerification.silenced_reporter_counterfactual_collapses`, `Becoming.AffectedPartyVerification.multi_reporter_fallback_survives_single_silencing`, `Becoming.AffectedPartyVerification.multi_reporter_fallback_timing_window`, `Becoming.AffectedPartyVerification.exchange_fallback_restores_pre_capture_detection` |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T021500.926859Z/verification.json) | — |
 | review | [PAPER-ATTACK.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/frontiers-convergence-2026-11-25/f1-affected-party-verification/PAPER-ATTACK.md) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T234731.448026Z/verification.json) | — |
+| receipt | [becoming-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json) | — |
 
 Aliases: `Becoming.AffectedPartyVerification.truthPortWatch_detects_and_rescues_pre_capture`
 

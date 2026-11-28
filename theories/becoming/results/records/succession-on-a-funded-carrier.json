@@ -157,11 +157,6 @@
       "sha256": "0af531d5cd3204bb6297c21f8169a39dbdfcb5a894ede7864f09ba820f11871d"
     },
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/universal-ethics/generative-capacity/alignment-continuity-checks/20261008T085311.995516Z/verification.json",
-      "role": "receipt",
-      "sha256": "0479bf1bb448836de2c2ef3e5470c8f48a79d8a2c1d4bf42cd54e269808c2fc5"
-    },
-    {
       "path": "theories/becoming/chapters/05-COLLECTIVES.md",
       "role": "statement",
       "sha256": "de43b80a8d97034c1e6e9f7814a9f094f0000669e32453e48db5c187f6f27883"
@@ -170,12 +165,18 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/universal-ethics/generative-capacity/ALIGNMENT-CONTINUITY.md",
       "role": "integration",
       "sha256": "c2ef69b8a252eb82cb17a8e0fd70a1544c96b07e40f473ee9d7a82cf75aa8be3"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/universal-ethics/generative-capacity/alignment-continuity-verification.json",
+      "role": "receipt",
+      "sha256": "0479bf1bb448836de2c2ef3e5470c8f48a79d8a2c1d4bf42cd54e269808c2fc5",
+      "declarations": []
     }
   ],
   "proof_bindings": [
     {
       "source": "experiments/market-generativity/meta-attractor/AlignmentSuccession.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/universal-ethics/generative-capacity/alignment-continuity-checks/20261008T085311.995516Z/verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/universal-ethics/generative-capacity/alignment-continuity-verification.json",
       "sha256_pointer": "/sources/AlignmentSuccession/sha256",
       "success_pointer": "/status",
       "success_value": "passed"

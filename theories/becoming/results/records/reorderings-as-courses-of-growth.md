@@ -108,11 +108,11 @@ Trace theory: the linear extensions of a trace's dependence order are exactly it
 | proof | [OrderNormal.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OrderNormal.lean) | — |
 | proof | [Reordering.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Reordering.lean) | — |
 | proof | [Decidedness.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Decidedness.lean) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261028T083434.601834Z/verification.json) | — |
 | integration | [BECOMING-RENEWAL-READING.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/mirror/BECOMING-RENEWAL-READING/README.md) (generated mirror); its history names sections [438](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/mirror/BECOMING-RENEWAL-READING/438.md), [440](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/mirror/BECOMING-RENEWAL-READING/440.md) | — |
 | integration | [NOTE.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ue15-reorderings-as-growth/NOTE.md) | — |
 | integration | [REVIEW-UE15.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ue15-reorderings-as-growth/REVIEW-UE15.md) | — |
 | statement | [01-ROOT.md](../../chapters/01-ROOT.md) | — |
+| receipt | [becoming-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json) | — |
 
 Aliases: `A world's reorderings as courses of growth`, `世界之重排作为生长之历程`, `interleavings as causal-set growth`, `presence on the World`, `presence gives persistence`, `Becoming.ReorderingGrowth.reordering_iff_course`, `Becoming.ReorderingGrowth.persists_of_present`, `Becoming.ReorderingGrowth.present_every_reordering`, `Becoming.ReorderingGrowth.present_identity_iff`
 

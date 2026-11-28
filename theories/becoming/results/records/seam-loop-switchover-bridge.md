@@ -60,9 +60,8 @@ Reading (AI-written): unifies SeamLoop executed-run safety with OpenEndedComposi
 | Role | Source | Declarations |
 |---|---|---|
 | proof | [SeamLoopSwitchoverBridge.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoopSwitchoverBridge.lean) | `Becoming.SeamLoopSwitchoverBridge.switchoverStep_upgrade_inv`, `Becoming.SeamLoopSwitchoverBridge.trace_zeroSwitchDraw_iff_epoch`, `Becoming.SeamLoopSwitchoverBridge.reach_zeroSwitchDraw_iff_epoch`, `Becoming.SeamLoopSwitchoverBridge.detected_upgrade_preserves_switchover_kernel_on_run`, `Becoming.SeamLoopSwitchoverBridge.detected_upgrade_zero_draw_recovers_epoch`, `Becoming.SeamLoopSwitchoverBridge.switchover_reserve7_refused_despite_detect`, `Becoming.SeamLoopSwitchoverBridge.r12Orbit_post_epoch`, `Becoming.SeamLoopSwitchoverBridge.switchover_reserve12_admitted_on_run` |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T021500.926859Z/verification.json) | — |
 | review | [LEAN-PROTOTYPES-VERIFICATION.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/four-open-frontiers-astra-2026-11-25/LEAN-PROTOTYPES-VERIFICATION.md) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T204313.731940Z/verification.json) | — |
+| receipt | [becoming-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json) | — |
 
 Aliases: `Becoming.SeamLoopSwitchoverBridge.detected_upgrade_preserves_switchover_kernel_on_run`
 

@@ -133,12 +133,11 @@ Malthus (1798), the main neighbour: reproduction limited by what sustains it, re
 | proof | [Evolution.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Evolution.lean) | — |
 | proof | [Flow.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Flow.lean) | — |
 | proof | [Dependence.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Dependence.lean) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261025T174631.939884Z/verification.json) | — |
 | integration | [BECOMING-RENEWAL-READING.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/mirror/BECOMING-RENEWAL-READING/README.md) (generated mirror); its history names sections [416](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/mirror/BECOMING-RENEWAL-READING/416.md), [422](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/mirror/BECOMING-RENEWAL-READING/422.md) | — |
 | integration | [NOTE.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ue5-pace-of-selection/NOTE.md) | — |
 | review | [REVIEW-UE5.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ue5-pace-of-selection/REVIEW-UE5.md) | — |
 | statement | [04-LIFE.md](../../chapters/04-LIFE.md) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261106T132906.779148Z/verification.json) | — |
+| receipt | [becoming-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json) | — |
 
 Aliases: `The pace of selection, within what flows into the lineages carrying an amount`, `选择之速，不过流入携带该量之谱系者`, `pace of selection within the inflow`, `one substitution under a cap on each parent`, `Becoming.SelectionPace.response_within_carried`
 

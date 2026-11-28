@@ -1,2 +1,0 @@
-'Generative.Model.Receipt.partial_answer_matches_actual_receipt' does not depend on any axioms
-'Generative.Model.Receipt.actual_next_step_uses_fresh_receipt' does not depend on any axioms

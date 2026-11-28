@@ -58,8 +58,8 @@ Reading (AI-written): lands board row DJ/FM's ScratchRenewalBridge directly into
 |---|---|---|
 | proof | [RenewalBridge.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/conditional/renewal/RenewalBridge.lean) | `Becoming.Viability.RenewalBridge.historyRun`, `Becoming.Viability.RenewalBridge.runHistory`, `Becoming.Viability.RenewalBridge.runHistory_historyRun`, `Becoming.Viability.RenewalBridge.historyRun_runHistory`, `Becoming.Viability.RenewalBridge.renewable_iff_keepable`, `Becoming.Viability.RenewalBridge.renewable_iff_step`, `Becoming.Viability.RenewalBridge.renewability_not_generated`, `Becoming.Viability.RenewalBridge.renewable_iff_step_same`, `Becoming.Viability.RenewalBridge.renewability_not_generated_same` |
 | integration | [check_renewal_bridge.py](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/conditional/renewal/check_renewal_bridge.py) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/conditional/renewal/renewal-bridge-checks/20261124T062107.825558Z/verification.json) | — |
 | review | [NOTE.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/lean-unification-u5-2026-11-24/NOTE.md) | — |
+| receipt | [renewal-bridge-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/conditional/renewal/renewal-bridge-verification.json) | — |
 
 Aliases: —
 

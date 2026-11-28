@@ -199,7 +199,7 @@
       "sha256": "5e754b828bb829a48c09e3711c0633c1af9106e4464468a768ba349c4bbf6647"
     },
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/generated-contraction-checks/20261008T101759.536385Z/receipt.json",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/deeper/generated-contraction/20261008T101759.536385Z/receipt.json",
       "role": "receipt",
       "sha256": "36bb98ff82ac94fa4aaeef8311b2bff7cff2cad43626ebe8296439a1d8d6883c"
     },
@@ -217,14 +217,14 @@
   "proof_bindings": [
     {
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/GeneratedContraction.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/generated-contraction-checks/20261008T101759.536385Z/receipt.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/deeper/generated-contraction/20261008T101759.536385Z/receipt.json",
       "sha256_pointer": "/modules/2/sha256",
       "success_pointer": "/passed",
       "success_value": true
     },
     {
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ContractionMechanisms.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/generated-contraction-checks/20261008T101759.536385Z/receipt.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/deeper/generated-contraction/20261008T101759.536385Z/receipt.json",
       "sha256_pointer": "/modules/3/sha256",
       "success_pointer": "/passed",
       "success_value": true

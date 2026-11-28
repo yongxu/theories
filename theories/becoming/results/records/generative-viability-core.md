@@ -79,7 +79,7 @@ Unifies static/dynamic boundary viability with active inference free energy (L2)
 | provenance | [test_generative_viability_tampers.py](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/test_generative_viability_tampers.py) | — |
 | review | [ONE-PAGE-GENERATIVE-CORE.md](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/ONE-PAGE-GENERATIVE-CORE.md) | — |
 | review | [PAPER-ATTACK.md](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/PAPER-ATTACK.md) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/generative-viability-checks/20261127T234025.115856Z/verification.json) | — |
+| receipt | [generative-viability-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/generative-viability-verification.json) | — |
 
 Aliases: `GenerativeViability.inductiveRenewSafe_gives_certificate`, `GenerativeViability.boundary_sweet_spot_sandwich`, `GenerativeViability.refined_macro_kernel_certifies_viability`, `GenerativeViability.variational_burden_freeEnergy_and_cone_iff`, `GenerativeViability.operational_widening_qubit_witness`, `GenerativeViability.generative_viability_not_entails`
 

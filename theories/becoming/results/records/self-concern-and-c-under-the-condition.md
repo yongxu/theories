@@ -76,19 +76,11 @@ A life's order over courses is self-concerned when it ranks above what it widens
 | Role | Source | Declarations |
 |---|---|---|
 | proof | [PremiseWitnesses.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PremiseWitnesses.lean) | `Becoming.Weighting.exists_increasingInOwn_not_increasing`, `Becoming.Weighting.increasingInOwn_iff_increasing_iff_marks`, `Becoming.Weighting.increasingInOwn_iff_increasing_iff_all`, `Becoming.Weighting.increasingInOwn_iff_increasing_of_noOutside`, `Becoming.Weighting.exists_increasingInOwn_not_increasing_of_outside`, `Becoming.Weighting.increasingInOwn_iff_increasing_iff_noOutside`, `Becoming.Weighting.increasingInOwn_iff_increasing_iff_unrestricted`, `Becoming.Weighting.increasingInOwn_iff_increasing_of_unrestricted`, `Becoming.Web.admits_need`, `Becoming.Web.admits_nothing_from_of_listed`, `Becoming.Web.not_listsAdmitted_every`, `Becoming.Web.no_extension_of_listsAdmitted_every`, `Becoming.Web.extension_ranked_of_increasing`, `Becoming.Web.extension_ranked_of_increasingInOwn`, `Becoming.TwoLines.first_line_reaches_both`, `Becoming.TwoLines.first_line_reach_iff`, `Becoming.increasingInOwn_with_net`, `Becoming.increasingInOwn_with_net_converse`, `Becoming.LineOfDescent.Endless.later_outside` |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261101T000137.132110Z/verification.json) | — |
 | review | [REVIEW-LEAF.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/du-deep-unification-review/REVIEW-LEAF.md) | — |
 | review | [REVIEW-LEAF-2.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/du-deep-unification-review/REVIEW-LEAF-2.md) | — |
 | integration | [REVIEW.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/du-deep-unification-review/REVIEW.md) | — |
 | statement | [07-SIGNIFICANCE.md](../../chapters/07-SIGNIFICANCE.md) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261101T033635.582311Z/verification.json) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261101T062217.665179Z/verification.json) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261106T214533.564191Z/verification.json) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261109T164551.067705Z/verification.json) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261110T144413.928617Z/verification.json) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261110T150330.459906Z/verification.json) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261110T172100.128611Z/verification.json) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T123436.147575Z/verification.json) | — |
+| receipt | [becoming-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json) | — |
 
 Aliases: `self-concern gives what C asks between listed level paths`, `自关切于所列层径间给出 C 之所求`, `Becoming.Weighting.increasingInOwn_iff_increasing_iff_noOutside`, `Becoming.Weighting.increasingInOwn_iff_increasing_iff_unrestricted`, `Becoming.Web.extension_ranked_of_increasingInOwn`, `Becoming.increasingInOwn_with_net`
 

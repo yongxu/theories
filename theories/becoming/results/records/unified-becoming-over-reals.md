@@ -73,8 +73,8 @@ Reading (AI-written): shows the 9 real-valued periphery modules are mutually com
 |---|---|---|
 | proof | [BecomingReals.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-reals/BecomingReals.lean) | `Becoming.Reals.iterVar_eq_metricSlack`, `Becoming.Reals.metricSlack_stationaryVariance_bridge`, `Becoming.Reals.slowingDown_inertia_regime_collapse`, `Becoming.Reals.finiteLawOfMeasure`, `Becoming.Reals.fluctuation_complement_survival_ge`, `Becoming.Reals.finiteLawOfMeasure_exergy_fluctuation_survival`, `Becoming.Reals.gibbsWeight`, `Becoming.Reals.gibbs_minimizes_freeEnergy_exchangeable`, `Becoming.Reals.LocalMatrixOpNorm.linftyOpNormedRing`, `Becoming.Reals.euler_iterate_eq_pow_mulVec`, `Becoming.Reals.euler_unit_iterate_eq_drawnMultiplier`, `Becoming.Reals.emA_pow_four_norm_lt_one`, `Becoming.Reals.emA_rate_lt_one`, `Becoming.Reals.linear_blanket_vs_fa_leakage_and_damped_runaway`, `Becoming.Reals.becoming_reals_cross_module_witness` |
 | integration | [check_becoming_reals.py](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-reals/check_becoming_reals.py) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-reals/becoming-reals-checks/20261124T062021.570166Z/verification.json) | — |
 | review | [NOTE.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/lean-unification-u5-2026-11-24/NOTE.md) | — |
+| receipt | [becoming-reals-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-reals/becoming-reals-verification.json) | — |
 
 Aliases: —
 

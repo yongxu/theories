@@ -72,11 +72,11 @@ Exact abstraction by one-step preservation and fibrewise lifting is the bisimula
 | proof | [HistoryLanguages.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HistoryLanguages.lean) | `Becoming.HistoryLanguages.PrefixClosed`, `Becoming.HistoryLanguages.law`, `Becoming.HistoryLanguages.feasible_iff`, `Becoming.HistoryLanguages.feasible_prefixClosed`, `Becoming.HistoryLanguages.feasible_nil`, `Becoming.HistoryLanguages.realizes_feasible`, `Becoming.HistoryLanguages.Bounded.lang`, `Becoming.HistoryLanguages.Bounded.no_one_point_law`, `Becoming.HistoryLanguages.Bounded.history_realizes` |
 | proof | [ReconfigurableSupportLogic.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ReconfigurableSupportLogic.lean) | `Generative.ReconfigurableSupportLogic.Configuration`, `Generative.ReconfigurableSupportLogic.process`, `Generative.ReconfigurableSupportLogic.OccupancyAgrees`, `Generative.ReconfigurableSupportLogic.exact_reader_separates`, `Generative.ReconfigurableSupportLogic.unrestricted_reader_injective` |
 | provenance | [HistoryRealization.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/HistoryRealization.lean) | `Generative.Deeper.history_feasible_iff`, `Generative.Deeper.process_language_exact_history_realization` |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261025T212948.819150Z/verification.json) | — |
-| receipt | [receipt.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/reconfigurable-logic-checks/20261008T105809.742208Z/receipt.json) | — |
+| receipt | [receipt.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/deeper/reconfigurable-logic/20261008T105809.742208Z/receipt.json) | — |
 | receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/verification.json) | — |
 | statement | [08-METHOD.md](../../chapters/08-METHOD.md) | — |
 | integration | [DEFECTS-FOUND.md](../../../../_process/research/2026-10-05-repository-reconciliation/architecture/DEFECTS-FOUND.md) | — |
+| receipt | [becoming-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json) | — |
 
 Aliases: `what a summary keeps`, `摘要保留什么`, `Generative.local_exact_iff_trace_exact`, `Generative.feasible_difference_implies_projection_difference`, `Becoming.HistoryLanguages.realizes_feasible`
 

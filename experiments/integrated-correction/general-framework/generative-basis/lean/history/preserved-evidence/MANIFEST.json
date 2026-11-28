@@ -1,0 +1,636 @@
+{
+  "schema_version": 1,
+  "root": "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence",
+  "entries": [
+    {
+      "old_path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261013T094743.528770Z/verification.json",
+      "new_path": "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/becoming/becoming/20261013T094743.528770Z/verification.json",
+      "sha256": "48fd7efd02436ec3e2dfd904771bdf1a44f18edaeb55fcc23256e24523a59d19",
+      "blob": "4470ea00b570de671d7586f4145f7b2c674ff3ae",
+      "batch": "moves-2026-11-29-wave3-rescue",
+      "reason": "Wave 3: rescue cited/bound historical source or receipt out of legacy snapshot tree",
+      "plan_entry": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261013T094743.528770Z/verification.json"
+    },
+    {
+      "old_path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261013T102207.009826Z/verification.json",
+      "new_path": "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/becoming/becoming/20261013T102207.009826Z/verification.json",
+      "sha256": "b4b0d6b2ce654b05ee8b4731faee4f8332834ed22dac0de2adb9e6b1a1d14bb0",
+      "blob": "0dd1c15d954366fa393ab8c5bf092ac008531aca",
+      "batch": "moves-2026-11-29-wave3-rescue",
+      "reason": "Wave 3: rescue cited/bound historical source or receipt out of legacy snapshot tree",
+      "plan_entry": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261013T102207.009826Z/verification.json"
+    },
+    {
+      "old_path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261013T104720.812252Z/verification.json",
+      "new_path": "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/becoming/becoming/20261013T104720.812252Z/verification.json",
+      "sha256": "f4eee5e5cdb9244b1ab905e51a67a1a2f1e5930b9f03cc8dfb3a0a5344e6a032",
+      "blob": "7e2b8d7c23713f70d0ebb480473bafa717aa29af",
+      "batch": "moves-2026-11-29-wave3-rescue",
+      "reason": "Wave 3: rescue cited/bound historical source or receipt out of legacy snapshot tree",
+      "plan_entry": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261013T104720.812252Z/verification.json"
+    },
+    {
+      "old_path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261013T113031.597794Z/verification.json",
+      "new_path": "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/becoming/becoming/20261013T113031.597794Z/verification.json",
+      "sha256": "cc626367858b7a66f5f32e589de0bd47094be6b21c5b9991983eb1a82ecb6d26",
+      "blob": "9eb14579ff8e198ae75f7f22c2cdd4dc007b14a5",
+      "batch": "moves-2026-11-29-wave3-rescue",
+      "reason": "Wave 3: rescue cited/bound historical source or receipt out of legacy snapshot tree",
+      "plan_entry": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261013T113031.597794Z/verification.json"
+    },
+    {
+      "old_path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261013T120722.092811Z/verification.json",
+      "new_path": "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/becoming/becoming/20261013T120722.092811Z/verification.json",
+      "sha256": "cd9846eb8a2de8f5d9e88738de039b411d0b3cd30bc8b3c4da2fe99e2a843fdf",
+      "blob": "810abae1a85397e0169c94798d7a5b93457b688e",
+      "batch": "moves-2026-11-29-wave3-rescue",
+      "reason": "Wave 3: rescue cited/bound historical source or receipt out of legacy snapshot tree",
+      "plan_entry": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261013T120722.092811Z/verification.json"
+    },
+    {
+      "old_path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261013T122128.341270Z/verification.json",
+      "new_path": "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/becoming/becoming/20261013T122128.341270Z/verification.json",
+      "sha256": "f30fd393a060e81fd5b19bb761a565eee3ba24ae4d765e051b75b0b99e4a85e9",
+      "blob": "8deb6fbaaf1e9264936da96b4e5650eeb90053b6",
+      "batch": "moves-2026-11-29-wave3-rescue",
+      "reason": "Wave 3: rescue cited/bound historical source or receipt out of legacy snapshot tree",
+      "plan_entry": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261013T122128.341270Z/verification.json"
+    },
+    {
+      "old_path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261013T122414.398959Z/verification.json",
+      "new_path": "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/becoming/becoming/20261013T122414.398959Z/verification.json",
+      "sha256": "f3cd00d272dcaf69b53a64b189b1eb5cdb5c7672302643c581a5421de0d84db3",
+      "blob": "3c172c36db0e1f622ab81248de3f62b278566730",
+      "batch": "moves-2026-11-29-wave3-rescue",
+      "reason": "Wave 3: rescue cited/bound historical source or receipt out of legacy snapshot tree",
+      "plan_entry": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261013T122414.398959Z/verification.json"
+    },
+    {
+      "old_path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261013T125224.520783Z/verification.json",
+      "new_path": "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/becoming/becoming/20261013T125224.520783Z/verification.json",
+      "sha256": "0205856745327282355991c56a883268ff603f0c980fb7f83a03ee3d0883faf4",
+      "blob": "472cb4da112d286471161dca30c95a8c8cd82adf",
+      "batch": "moves-2026-11-29-wave3-rescue",
+      "reason": "Wave 3: rescue cited/bound historical source or receipt out of legacy snapshot tree",
+      "plan_entry": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261013T125224.520783Z/verification.json"
+    },
+    {
+      "old_path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261013T125626.097616Z/Becoming.RegroupingSelection.lean",
+      "new_path": "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/becoming/becoming/20261013T125626.097616Z/Becoming.RegroupingSelection.lean",
+      "sha256": "7a8d9601f8c22864cffdc6cac474abf21a818c6589a9ebb6564ffc6ff5e186a1",
+      "blob": "2107758e52b368156fea5f5ae033a16bff180d16",
+      "batch": "moves-2026-11-29-wave3-rescue",
+      "reason": "Wave 3: rescue cited/bound historical source or receipt out of legacy snapshot tree",
+      "plan_entry": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261013T125626.097616Z/Becoming.RegroupingSelection.lean"
+    },
+    {
+      "old_path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261013T125626.097616Z/verification.json",
+      "new_path": "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/becoming/becoming/20261013T125626.097616Z/verification.json",
+      "sha256": "80a4a7a093eff3dc2c77c70bb66d59e84b8db00ef465a805ac1465a8f889f21b",
+      "blob": "78bb30d79eb1633a69ca6c7d02263fdbe1fea917",
+      "batch": "moves-2026-11-29-wave3-rescue",
+      "reason": "Wave 3: rescue cited/bound historical source or receipt out of legacy snapshot tree",
+      "plan_entry": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261013T125626.097616Z/verification.json"
+    },
+    {
+      "old_path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261013T125907.288531Z/verification.json",
+      "new_path": "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/becoming/becoming/20261013T125907.288531Z/verification.json",
+      "sha256": "d153aa9fe9e0ea44fe32ffc8f4b17b61f549ccbf4958185bf9a6acb3be03e7dc",
+      "blob": "0bb61c20e2071c06179283c0423e06127bcd6ebc",
+      "batch": "moves-2026-11-29-wave3-rescue",
+      "reason": "Wave 3: rescue cited/bound historical source or receipt out of legacy snapshot tree",
+      "plan_entry": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261013T125907.288531Z/verification.json"
+    },
+    {
+      "old_path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261013T131556.258659Z/verification.json",
+      "new_path": "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/becoming/becoming/20261013T131556.258659Z/verification.json",
+      "sha256": "2fcc5eb6da246749b076d5251708ece2e84d060d89bf2592fa9993b5f6e0649e",
+      "blob": "bb652de9485b3950f6270acfcee65d40fd848cd9",
+      "batch": "moves-2026-11-29-wave3-rescue",
+      "reason": "Wave 3: rescue cited/bound historical source or receipt out of legacy snapshot tree",
+      "plan_entry": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261013T131556.258659Z/verification.json"
+    },
+    {
+      "old_path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261013T132140.261612Z/Becoming.RegroupingSelection.lean",
+      "new_path": "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/becoming/becoming/20261013T132140.261612Z/Becoming.RegroupingSelection.lean",
+      "sha256": "77735599f724d9061a49cde83d08ffb32f5313d4c50698ad98c0b41756913df9",
+      "blob": "2b793e71996acf6e63294d1ee2ca583b76fc941b",
+      "batch": "moves-2026-11-29-wave3-rescue",
+      "reason": "Wave 3: rescue cited/bound historical source or receipt out of legacy snapshot tree",
+      "plan_entry": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261013T132140.261612Z/Becoming.RegroupingSelection.lean"
+    },
+    {
+      "old_path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261013T132140.261612Z/verification.json",
+      "new_path": "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/becoming/becoming/20261013T132140.261612Z/verification.json",
+      "sha256": "0455824c2a71bf51745e124004e1570d7bb620e8fded613b9a746c2ad1c86b00",
+      "blob": "79c938d60ee4145d1ee33716a04b0ab6d925a5b5",
+      "batch": "moves-2026-11-29-wave3-rescue",
+      "reason": "Wave 3: rescue cited/bound historical source or receipt out of legacy snapshot tree",
+      "plan_entry": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261013T132140.261612Z/verification.json"
+    },
+    {
+      "old_path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261013T145624.509021Z/verification.json",
+      "new_path": "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/becoming/becoming/20261013T145624.509021Z/verification.json",
+      "sha256": "56724d8ceb2dbe4bf3f4e292590ac7c8e5ee9401deca7c636e4b852e44ee6f82",
+      "blob": "d808073b05a40fdbecced0c05034c01fac810d9f",
+      "batch": "moves-2026-11-29-wave3-rescue",
+      "reason": "Wave 3: rescue cited/bound historical source or receipt out of legacy snapshot tree",
+      "plan_entry": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261013T145624.509021Z/verification.json"
+    },
+    {
+      "old_path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261013T221720.428753Z/verification.json",
+      "new_path": "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/becoming/becoming/20261013T221720.428753Z/verification.json",
+      "sha256": "2feaf131081772f19c21b0a79fc68da63e9df371faec7b37ae0b927d526641d5",
+      "blob": "215891c3792f13e8eed47c02521c4e2431279d22",
+      "batch": "moves-2026-11-29-wave3-rescue-aliases",
+      "reason": "historical-alias-receipt",
+      "plan_entry": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261013T221720.428753Z/verification.json"
+    },
+    {
+      "old_path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261016T121942.514802Z/verification.json",
+      "new_path": "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/becoming/becoming/20261016T121942.514802Z/verification.json",
+      "sha256": "04b95ada137f2c932e26f3dba4eea50303af59762ab2be9f6bdd28f1649eadd9",
+      "blob": "c2e53ca148ea50f32acb3871536e814fc6c25a69",
+      "batch": "moves-2026-11-29-wave3-rescue-aliases",
+      "reason": "historical-alias-receipt",
+      "plan_entry": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261016T121942.514802Z/verification.json"
+    },
+    {
+      "old_path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261018T164220.815903Z/verification.json",
+      "new_path": "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/becoming/becoming/20261018T164220.815903Z/verification.json",
+      "sha256": "38d1aca2da2d5d115063e5b897d825ada11a0346ee2cf60a0d80ccf2cb3ba0f0",
+      "blob": "77731679341155a83e36b6bf3111f974d97568cb",
+      "batch": "moves-2026-11-29-wave3-rescue",
+      "reason": "Wave 3: rescue cited/bound historical source or receipt out of legacy snapshot tree",
+      "plan_entry": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261018T164220.815903Z/verification.json"
+    },
+    {
+      "old_path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261018T190110.587858Z/verification.json",
+      "new_path": "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/becoming/becoming/20261018T190110.587858Z/verification.json",
+      "sha256": "eaecacb9f82aa5c37e86cc3f0bf8ca3b404b7e9bd82fe75effd9691660cb0a2b",
+      "blob": "12a13178addb68bda9badfa702229a8f3bf412d3",
+      "batch": "moves-2026-11-29-wave3-rescue-aliases",
+      "reason": "historical-alias-receipt",
+      "plan_entry": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261018T190110.587858Z/verification.json"
+    },
+    {
+      "old_path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261018T201753.515165Z/verification.json",
+      "new_path": "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/becoming/becoming/20261018T201753.515165Z/verification.json",
+      "sha256": "3c40ea48ba97e221d435520ce8abbb1577b04d871cb49bfe7a7e9efd78fe9665",
+      "blob": "b6f240fff4d6ce2173426d06a10cfdd8df527baf",
+      "batch": "moves-2026-11-29-wave3-rescue-aliases",
+      "reason": "historical-alias-receipt",
+      "plan_entry": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261018T201753.515165Z/verification.json"
+    },
+    {
+      "old_path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261018T222948.779875Z/verification.json",
+      "new_path": "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/becoming/becoming/20261018T222948.779875Z/verification.json",
+      "sha256": "0a2bacf2db996d0f2da49b75bda0b985f74a5b6849be2b50ab6471033917d914",
+      "blob": "e58c19bcf6124f3fefeeb2a95d26641bc15777ed",
+      "batch": "moves-2026-11-29-wave3-rescue-aliases",
+      "reason": "historical-alias-receipt",
+      "plan_entry": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261018T222948.779875Z/verification.json"
+    },
+    {
+      "old_path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261018T234635.457051Z/verification.json",
+      "new_path": "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/becoming/becoming/20261018T234635.457051Z/verification.json",
+      "sha256": "92cab4ebbfc2d528b6ef7f154d25b4396dcdd3a3f3fc5e0825551a2d8c922679",
+      "blob": "c9be92f5c34e6a46247371b31727c12eaf8e5be2",
+      "batch": "moves-2026-11-29-wave3-rescue-aliases",
+      "reason": "historical-alias-receipt",
+      "plan_entry": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261018T234635.457051Z/verification.json"
+    },
+    {
+      "old_path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261022T040548.209667Z/Becoming.Optimum.lean",
+      "new_path": "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/becoming/becoming/20261022T040548.209667Z/Becoming.Optimum.lean",
+      "sha256": "350b9e9a3935b0aea89d896f8c95a82a43a19040d9539141879a52dc9718b87c",
+      "blob": "f9f813c6c4cb204014d51173deff5400b4b12543",
+      "batch": "moves-2026-11-29-wave3-rescue",
+      "reason": "Wave 3: rescue cited/bound historical source or receipt out of legacy snapshot tree",
+      "plan_entry": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261022T040548.209667Z/Becoming.Optimum.lean"
+    },
+    {
+      "old_path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261028T085101.429997Z/verification.json",
+      "new_path": "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/becoming/becoming/20261028T085101.429997Z/verification.json",
+      "sha256": "4d94c1b82af02e7869351aba40ea8ebaa61b5614423929afa25924281fdda97a",
+      "blob": "7294f7719cc7e28448f61637cf3c263940e4e267",
+      "batch": "moves-2026-11-29-wave3-rescue",
+      "reason": "Wave 3: rescue cited/bound historical source or receipt out of legacy snapshot tree",
+      "plan_entry": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261028T085101.429997Z/verification.json"
+    },
+    {
+      "old_path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261030T134037.582088Z/verification.json",
+      "new_path": "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/becoming/becoming/20261030T134037.582088Z/verification.json",
+      "sha256": "a8e62c95cb97a47ccd10e87e4d548b9a372af007d0785fe823aa39b08c25c51e",
+      "blob": "d51099f9688f5401fadef8b072d77a864aac8628",
+      "batch": "moves-2026-11-29-wave3-rescue",
+      "reason": "Wave 3: rescue cited/bound historical source or receipt out of legacy snapshot tree",
+      "plan_entry": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261030T134037.582088Z/verification.json"
+    },
+    {
+      "old_path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261031T125855.282103Z/README.md",
+      "new_path": "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/becoming/becoming/20261031T125855.282103Z/README.md",
+      "sha256": "a1f33ee2ebb7ba1fafa0e54d80128e784b7221aa1b8da6afa772214c75b1d880",
+      "blob": "e0b527e3d4be86302f4cc564e3f87d1bf5528a89",
+      "batch": "moves-2026-11-29-wave3-rescue",
+      "reason": "Wave 3: rescue cited/bound historical source or receipt out of legacy snapshot tree",
+      "plan_entry": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261031T125855.282103Z/README.md"
+    },
+    {
+      "old_path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261123T123041.825153Z/verification.json",
+      "new_path": "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/becoming/becoming/20261123T123041.825153Z/verification.json",
+      "sha256": "0165f79771ff7ba8f3368c9a2d4f97333e207da08f86ed28fc9ce71924bbbcea",
+      "blob": "64b9b250780a6af8dd3629cc939feacdb13e152a",
+      "batch": "moves-2026-11-29-wave3-rescue",
+      "reason": "Wave 3: rescue cited/bound historical source or receipt out of legacy snapshot tree",
+      "plan_entry": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261123T123041.825153Z/verification.json"
+    },
+    {
+      "old_path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261123T125647.945308Z/verification.json",
+      "new_path": "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/becoming/becoming/20261123T125647.945308Z/verification.json",
+      "sha256": "34f112a16bdce40ce00e3583e98a48ec9d2344b8ff9903dbd508a2523ca8bdbf",
+      "blob": "7461dcc428950727148954bbf16640ec503c0e51",
+      "batch": "moves-2026-11-29-wave3-rescue",
+      "reason": "Wave 3: rescue cited/bound historical source or receipt out of legacy snapshot tree",
+      "plan_entry": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261123T125647.945308Z/verification.json"
+    },
+    {
+      "old_path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261123T131636.294555Z/verification.json",
+      "new_path": "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/becoming/becoming/20261123T131636.294555Z/verification.json",
+      "sha256": "d766de1c0b88043c6b09bb3f73b6f3beb68817f6762eab638bb06d35be5b39b2",
+      "blob": "0fc4feda1d51e1322f8bb5a68c5854caa229bfa5",
+      "batch": "moves-2026-11-29-wave3-rescue",
+      "reason": "Wave 3: rescue cited/bound historical source or receipt out of legacy snapshot tree",
+      "plan_entry": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261123T131636.294555Z/verification.json"
+    },
+    {
+      "old_path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261123T170322.365233Z/verification.json",
+      "new_path": "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/becoming/becoming/20261123T170322.365233Z/verification.json",
+      "sha256": "05084e25706ef68380f849643056fd48816336668183f1762a1252cf60c0cd0d",
+      "blob": "22b1b6f6fd72e6ebf9656611ee479f2dd8273295",
+      "batch": "moves-2026-11-29-wave3-rescue",
+      "reason": "Wave 3: rescue cited/bound historical source or receipt out of legacy snapshot tree",
+      "plan_entry": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261123T170322.365233Z/verification.json"
+    },
+    {
+      "old_path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/fallible-inquiry-checks/20261013T110231.056199Z/verification.json",
+      "new_path": "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/becoming/fallible-inquiry/20261013T110231.056199Z/verification.json",
+      "sha256": "66492a0e15e19fe0e2e02614a9097af23a201ab3a39b497777440a9faeddb3d6",
+      "blob": "7e2c2f20edaecf931d5f2fa29c989142a8e048f5",
+      "batch": "moves-2026-11-29-wave3-rescue",
+      "reason": "Wave 3: rescue cited/bound historical source or receipt out of legacy snapshot tree",
+      "plan_entry": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/fallible-inquiry-checks/20261013T110231.056199Z/verification.json"
+    },
+    {
+      "old_path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/fallible-inquiry-checks/20261013T113924.930862Z/verification.json",
+      "new_path": "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/becoming/fallible-inquiry/20261013T113924.930862Z/verification.json",
+      "sha256": "c9bdc73b20cd5ffb3b08f0b354dd5107205cb3ed2de8399ee91a7671cb9892e0",
+      "blob": "87772b812d64a541e3fdd3bc3d87f63694c58942",
+      "batch": "moves-2026-11-29-wave3-rescue",
+      "reason": "Wave 3: rescue cited/bound historical source or receipt out of legacy snapshot tree",
+      "plan_entry": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/fallible-inquiry-checks/20261013T113924.930862Z/verification.json"
+    },
+    {
+      "old_path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/fallible-inquiry-checks/20261013T125313.109762Z/verification.json",
+      "new_path": "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/becoming/fallible-inquiry/20261013T125313.109762Z/verification.json",
+      "sha256": "27cf7417826cc785919b437d7e2708bd32672cd7ff84d57bf3cf477c0b8ce55e",
+      "blob": "15eadf0b2509ea5fb3455cd098f1ac585ad8cf19",
+      "batch": "moves-2026-11-29-wave3-rescue",
+      "reason": "Wave 3: rescue cited/bound historical source or receipt out of legacy snapshot tree",
+      "plan_entry": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/fallible-inquiry-checks/20261013T125313.109762Z/verification.json"
+    },
+    {
+      "old_path": "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/acquired-support-use-checks/20261008T112000.799032Z/receipt.json",
+      "new_path": "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/deeper/acquired-support-use/20261008T112000.799032Z/receipt.json",
+      "sha256": "01e8c4edef0f23782bd49bc8132e6630027cdf7abd5bef2f651df495094ddeaf",
+      "blob": "2e1e1d4eb49f26c8b58413ad68c6cc090e5116f4",
+      "batch": "moves-2026-11-29-wave3-rescue",
+      "reason": "Wave 3: rescue cited/bound historical source or receipt out of legacy snapshot tree",
+      "plan_entry": "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/acquired-support-use-checks/20261008T112000.799032Z/receipt.json"
+    },
+    {
+      "old_path": "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/contextual-logic-checks/20261008T103742.401003Z/receipt.json",
+      "new_path": "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/deeper/contextual-logic/20261008T103742.401003Z/receipt.json",
+      "sha256": "dccae00a40a1e777c15d248e9db63d4fc33f2ea6dbbc16c859398d116c8f8503",
+      "blob": "3766360ca5420451670e379b74e0fff84e4f825f",
+      "batch": "moves-2026-11-29-wave3-rescue",
+      "reason": "Wave 3: rescue cited/bound historical source or receipt out of legacy snapshot tree",
+      "plan_entry": "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/contextual-logic-checks/20261008T103742.401003Z/receipt.json"
+    },
+    {
+      "old_path": "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/contextual-wisdom-checks/20261008T103919.364903Z/receipt.json",
+      "new_path": "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/deeper/contextual-wisdom/20261008T103919.364903Z/receipt.json",
+      "sha256": "8d1c98300893afad189f9a8cbde803226bd263b97e81036f17db176bdd9c55c7",
+      "blob": "183de78133ac99dc774169679c16f5ad927eda18",
+      "batch": "moves-2026-11-29-wave3-rescue",
+      "reason": "Wave 3: rescue cited/bound historical source or receipt out of legacy snapshot tree",
+      "plan_entry": "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/contextual-wisdom-checks/20261008T103919.364903Z/receipt.json"
+    },
+    {
+      "old_path": "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/explanatory-granularity-checks/20261008T181446.359434Z/receipt.json",
+      "new_path": "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/deeper/explanatory-granularity/20261008T181446.359434Z/receipt.json",
+      "sha256": "26ac4c6011432c220e356eaf77c89db6481f90330790ddafa775712528e86273",
+      "blob": "efa0b516e7fafc71be98c20c5392cc0d50fe8f11",
+      "batch": "moves-2026-11-29-wave3-rescue",
+      "reason": "Wave 3: rescue cited/bound historical source or receipt out of legacy snapshot tree",
+      "plan_entry": "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/explanatory-granularity-checks/20261008T181446.359434Z/receipt.json"
+    },
+    {
+      "old_path": "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/explanatory-joining-branches-checks/20261008T130611.816353Z/receipt.json",
+      "new_path": "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/deeper/explanatory-joining-branches/20261008T130611.816353Z/receipt.json",
+      "sha256": "ee0939ec4f4f14674312e91690ccd6bf9d436dca03b0d6664ec00c5fde832533",
+      "blob": "deb0d7366941695a9d253859da6f943bdfeae824",
+      "batch": "moves-2026-11-29-wave3-rescue",
+      "reason": "Wave 3: rescue cited/bound historical source or receipt out of legacy snapshot tree",
+      "plan_entry": "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/explanatory-joining-branches-checks/20261008T130611.816353Z/receipt.json"
+    },
+    {
+      "old_path": "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/explanatory-joining-contexts-checks/20261008T124028.366028Z/receipt.json",
+      "new_path": "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/deeper/explanatory-joining-contexts/20261008T124028.366028Z/receipt.json",
+      "sha256": "26402c57ca37b8f231da0f05e992c23835ee526ff387ee13a171983b16243e4a",
+      "blob": "d0179a2acdbff1de00ed6f40984d55937fec7bda",
+      "batch": "moves-2026-11-29-wave3-rescue",
+      "reason": "Wave 3: rescue cited/bound historical source or receipt out of legacy snapshot tree",
+      "plan_entry": "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/explanatory-joining-contexts-checks/20261008T124028.366028Z/receipt.json"
+    },
+    {
+      "old_path": "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/explanatory-joining-refinement-checks/20261008T134730.060831Z/receipt.json",
+      "new_path": "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/deeper/explanatory-joining-refinement/20261008T134730.060831Z/receipt.json",
+      "sha256": "09ad7cb70e631f5bdf581ab30c2af72387b0920b174fd033415f627726127770",
+      "blob": "1815d14950cc8b8e7a0c1bd757db7ec2d2dc07a2",
+      "batch": "moves-2026-11-29-wave3-rescue",
+      "reason": "Wave 3: rescue cited/bound historical source or receipt out of legacy snapshot tree",
+      "plan_entry": "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/explanatory-joining-refinement-checks/20261008T134730.060831Z/receipt.json"
+    },
+    {
+      "old_path": "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/explanatory-resumption-checks/20261008T183544.703004Z/receipt.json",
+      "new_path": "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/deeper/explanatory-resumption/20261008T183544.703004Z/receipt.json",
+      "sha256": "48274e139ebf513fc435b9dc3433c04fc31aa9b032f5df951cb5d6e5881bc2cf",
+      "blob": "ffbe6ccb9a87ad5755c7dffddd7d8ad96e193395",
+      "batch": "moves-2026-11-29-wave3-rescue",
+      "reason": "Wave 3: rescue cited/bound historical source or receipt out of legacy snapshot tree",
+      "plan_entry": "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/explanatory-resumption-checks/20261008T183544.703004Z/receipt.json"
+    },
+    {
+      "old_path": "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/explanatory-resumption-checks/20261015T180520.693095Z/receipt.json",
+      "new_path": "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/deeper/explanatory-resumption/20261015T180520.693095Z/receipt.json",
+      "sha256": "df15fdd0d0495745206cdfd0381f2691187c9e13ad21bc5815c7ad9e118e82ba",
+      "blob": "fa2dbd7174d9c859f01944fee5c0a631f0d3a11c",
+      "batch": "moves-2026-11-29-wave3-rescue",
+      "reason": "Wave 3: rescue cited/bound historical source or receipt out of legacy snapshot tree",
+      "plan_entry": "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/explanatory-resumption-checks/20261015T180520.693095Z/receipt.json"
+    },
+    {
+      "old_path": "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/formed-effective-law-checks/20261007T231137.825236Z/receipt.json",
+      "new_path": "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/deeper/formed-effective-law/20261007T231137.825236Z/receipt.json",
+      "sha256": "dfc050b7cabc3862db0a9cbc520ed3e611f54539141b5d48e332b10c4fe4a061",
+      "blob": "1f9004544e4846675071b88abaf4732370d82fc2",
+      "batch": "moves-2026-11-29-wave3-rescue",
+      "reason": "Wave 3: rescue cited/bound historical source or receipt out of legacy snapshot tree",
+      "plan_entry": "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/formed-effective-law-checks/20261007T231137.825236Z/receipt.json"
+    },
+    {
+      "old_path": "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/generated-contraction-checks/20261008T101759.536385Z/receipt.json",
+      "new_path": "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/deeper/generated-contraction/20261008T101759.536385Z/receipt.json",
+      "sha256": "36bb98ff82ac94fa4aaeef8311b2bff7cff2cad43626ebe8296439a1d8d6883c",
+      "blob": "59a558023b19e9cf5de21cfa856b051c2172b5fb",
+      "batch": "moves-2026-11-29-wave3-rescue",
+      "reason": "Wave 3: rescue cited/bound historical source or receipt out of legacy snapshot tree",
+      "plan_entry": "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/generated-contraction-checks/20261008T101759.536385Z/receipt.json"
+    },
+    {
+      "old_path": "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/inferential-substitution-checks/20261008T181823.552825Z/receipt.json",
+      "new_path": "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/deeper/inferential-substitution/20261008T181823.552825Z/receipt.json",
+      "sha256": "8b574d92284e38f21c192d0ce2258921ca0f5d42bee254af20db5d4525bb7811",
+      "blob": "905213785230b239dd92bcab2ad00329f98ef88e",
+      "batch": "moves-2026-11-29-wave3-rescue",
+      "reason": "Wave 3: rescue cited/bound historical source or receipt out of legacy snapshot tree",
+      "plan_entry": "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/inferential-substitution-checks/20261008T181823.552825Z/receipt.json"
+    },
+    {
+      "old_path": "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/recognitional-binding-checks/20261008T120159.334011Z/receipt.json",
+      "new_path": "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/deeper/recognitional-binding/20261008T120159.334011Z/receipt.json",
+      "sha256": "54433618b963ad102e467a5ff0f5410a884daa9ad707bb7d47b0521fe53d99d3",
+      "blob": "e72b5d8b432b84e8b9fea82a09890dc7547c0308",
+      "batch": "moves-2026-11-29-wave3-rescue",
+      "reason": "Wave 3: rescue cited/bound historical source or receipt out of legacy snapshot tree",
+      "plan_entry": "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/recognitional-binding-checks/20261008T120159.334011Z/receipt.json"
+    },
+    {
+      "old_path": "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/reconfigurable-logic-checks/20261008T105809.742208Z/receipt.json",
+      "new_path": "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/deeper/reconfigurable-logic/20261008T105809.742208Z/receipt.json",
+      "sha256": "2b53c3994335fa24df27b90e8c83bd7e9f9c626d3486e02ee8d8ff4b6006e78a",
+      "blob": "a725357fd71f4859500986930107acc54f008f40",
+      "batch": "moves-2026-11-29-wave3-rescue",
+      "reason": "Wave 3: rescue cited/bound historical source or receipt out of legacy snapshot tree",
+      "plan_entry": "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/reconfigurable-logic-checks/20261008T105809.742208Z/receipt.json"
+    },
+    {
+      "old_path": "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/reflective-identity-checks/20261008T114343.985843Z/receipt.json",
+      "new_path": "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/deeper/reflective-identity/20261008T114343.985843Z/receipt.json",
+      "sha256": "d11f16b8667017d1513994aefd00bc57320a6adc7456ca7c0bc4949fc8fc79ee",
+      "blob": "cfa95dac47576fbd1ea7f8e69558a42e2a8be589",
+      "batch": "moves-2026-11-29-wave3-rescue",
+      "reason": "Wave 3: rescue cited/bound historical source or receipt out of legacy snapshot tree",
+      "plan_entry": "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/reflective-identity-checks/20261008T114343.985843Z/receipt.json"
+    },
+    {
+      "old_path": "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/relational-becoming-checks/20261008T181112.046979Z/verification.json",
+      "new_path": "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/deeper/relational-becoming/20261008T181112.046979Z/verification.json",
+      "sha256": "e610e56b6768e4861f75137df9ccca198ec350765d512d5158083d170b891e7b",
+      "blob": "eb2563c13936c03a20a651cbeda9b83ee345c54a",
+      "batch": "moves-2026-11-29-wave3-rescue",
+      "reason": "Wave 3: rescue cited/bound historical source or receipt out of legacy snapshot tree",
+      "plan_entry": "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/relational-becoming-checks/20261008T181112.046979Z/verification.json"
+    },
+    {
+      "old_path": "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/relational-reduction-checks/20261008T185413.598553Z/verification.json",
+      "new_path": "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/deeper/relational-reduction/20261008T185413.598553Z/verification.json",
+      "sha256": "6be2a6a159b4903f6495badde969dc1cb414b72e080ad1c66f1d4efb75ad0953",
+      "blob": "05f285ff30254c09a51542f863252eec4caffe29",
+      "batch": "moves-2026-11-29-wave3-rescue",
+      "reason": "Wave 3: rescue cited/bound historical source or receipt out of legacy snapshot tree",
+      "plan_entry": "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/relational-reduction-checks/20261008T185413.598553Z/verification.json"
+    },
+    {
+      "old_path": "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/renewal-recovery-checks/20261008T190800.542303Z/verification.json",
+      "new_path": "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/deeper/renewal-recovery/20261008T190800.542303Z/verification.json",
+      "sha256": "b01d0a46b0231f2316d658be5799d8aac67ec95d620d2398afcc0dce325a4f91",
+      "blob": "23b77595988f06db1c89456bb8ad211c8d1580cf",
+      "batch": "moves-2026-11-29-wave3-rescue",
+      "reason": "Wave 3: rescue cited/bound historical source or receipt out of legacy snapshot tree",
+      "plan_entry": "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/renewal-recovery-checks/20261008T190800.542303Z/verification.json"
+    },
+    {
+      "old_path": "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/unfolding-preservation-checks/20261007T225350.404286Z/receipt.json",
+      "new_path": "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/deeper/unfolding-preservation/20261007T225350.404286Z/receipt.json",
+      "sha256": "57a38f199bdfff852dd1327f7634160580e0619f2dc69de3325f77331f08d103",
+      "blob": "340578169c6b5742ff030efe3e51b8997177da0f",
+      "batch": "moves-2026-11-29-wave3-rescue",
+      "reason": "Wave 3: rescue cited/bound historical source or receipt out of legacy snapshot tree",
+      "plan_entry": "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/unfolding-preservation-checks/20261007T225350.404286Z/receipt.json"
+    },
+    {
+      "old_path": "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/wisdom-fallible-judgment-checks/20261008T122517.399770Z/receipt.json",
+      "new_path": "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/deeper/wisdom-fallible-judgment/20261008T122517.399770Z/receipt.json",
+      "sha256": "d7a472e1d2757c88c16c8678d1d35bfd40bd83aac62f5a8cc2246f471b8ecfa8",
+      "blob": "938ff05e88b2dce870d402f7196930ce9d697a5e",
+      "batch": "moves-2026-11-29-wave3-rescue",
+      "reason": "Wave 3: rescue cited/bound historical source or receipt out of legacy snapshot tree",
+      "plan_entry": "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/wisdom-fallible-judgment-checks/20261008T122517.399770Z/receipt.json"
+    },
+    {
+      "old_path": "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/wisdom-response-structure-checks/20261008T114755.558742Z/receipt.json",
+      "new_path": "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/deeper/wisdom-response-structure/20261008T114755.558742Z/receipt.json",
+      "sha256": "a0f1d21e4de2e85bb936b872f11f69358bf9f8bac192f60639b39f4a2d78e806",
+      "blob": "bfcd7f9aa4a22671aa79cb610a377f3486006256",
+      "batch": "moves-2026-11-29-wave3-rescue",
+      "reason": "Wave 3: rescue cited/bound historical source or receipt out of legacy snapshot tree",
+      "plan_entry": "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/wisdom-response-structure-checks/20261008T114755.558742Z/receipt.json"
+    },
+    {
+      "old_path": "experiments/integrated-correction/general-framework/generative-basis/lean/inquiry-root/acquired-binding-checks/20261008T125717.615564Z/verification.json",
+      "new_path": "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/inquiry-root/acquired-binding/20261008T125717.615564Z/verification.json",
+      "sha256": "397cdc260034c70c0f28aa8f5d96078fc445ffe38777edbea0bbe77f7eefa661",
+      "blob": "843c14d51f50896280e9191fb2efd397ece3b240",
+      "batch": "moves-2026-11-29-wave3-rescue",
+      "reason": "Wave 3: rescue cited/bound historical source or receipt out of legacy snapshot tree",
+      "plan_entry": "experiments/integrated-correction/general-framework/generative-basis/lean/inquiry-root/acquired-binding-checks/20261008T125717.615564Z/verification.json"
+    },
+    {
+      "old_path": "experiments/integrated-correction/general-framework/generative-basis/lean/inquiry-root/joint-interpretation-checks/20261008T114133.852211Z/receipt.json",
+      "new_path": "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/inquiry-root/joint-interpretation/20261008T114133.852211Z/receipt.json",
+      "sha256": "84ccd8f9cfbc584fdd568815f1d39f8bccf671420ec5de493a5d4492488f607a",
+      "blob": "bf3e5860aca50332c1ae31cf15b5cbd58f5e8ebf",
+      "batch": "moves-2026-11-29-wave3-rescue",
+      "reason": "Wave 3: rescue cited/bound historical source or receipt out of legacy snapshot tree",
+      "plan_entry": "experiments/integrated-correction/general-framework/generative-basis/lean/inquiry-root/joint-interpretation-checks/20261008T114133.852211Z/receipt.json"
+    },
+    {
+      "old_path": "experiments/integrated-correction/general-framework/generative-basis/lean/inquiry-root/scientific-inquiry-necessity-checks/20261008T135418.446592Z/verification.json",
+      "new_path": "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/inquiry-root/scientific-inquiry-necessity/20261008T135418.446592Z/verification.json",
+      "sha256": "bae0ba96edb44ba75ee958d8a296a4b87897fa3da54765daebde6c1d95baa04e",
+      "blob": "2233c90daf62a78a61642ac58ba35ead033f532c",
+      "batch": "moves-2026-11-29-wave3-rescue",
+      "reason": "Wave 3: rescue cited/bound historical source or receipt out of legacy snapshot tree",
+      "plan_entry": "experiments/integrated-correction/general-framework/generative-basis/lean/inquiry-root/scientific-inquiry-necessity-checks/20261008T135418.446592Z/verification.json"
+    },
+    {
+      "old_path": "experiments/integrated-correction/general-framework/generative-basis/lean/inquiry-root/verification-history/2026-10-06-before-core-tree-continuation/manifest.json",
+      "new_path": "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/inquiry-root/vh/2026-10-06-before-core-tree-continuation/manifest.json",
+      "sha256": "3f1cb5f088cfc9cdb7b92668e986a016d2bc321e9af33874fc5573fe655450ca",
+      "blob": "a9f653ee911409c7191166a44d9462944706a571",
+      "batch": "moves-2026-11-29-wave3-rescue",
+      "reason": "Wave 3: rescue cited/bound historical source or receipt out of legacy snapshot tree",
+      "plan_entry": "experiments/integrated-correction/general-framework/generative-basis/lean/inquiry-root/verification-history/2026-10-06-before-core-tree-continuation/manifest.json"
+    },
+    {
+      "old_path": "experiments/integrated-correction/general-framework/generative-basis/lean/systems-complexity/verification-history/before-core-correspondence/verification.json",
+      "new_path": "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/systems-complexity/vh/before-core-correspondence/verification.json",
+      "sha256": "a7ab2fbd68f66517c065bbb0159e4ea34ad1534b18353d34d3ceb679c2895352",
+      "blob": "e8f84ebd6e56a77ecdedd4ab4e72d49631e73abc",
+      "batch": "moves-2026-11-29-wave3-rescue",
+      "reason": "Wave 3: rescue cited/bound historical source or receipt out of legacy snapshot tree",
+      "plan_entry": "experiments/integrated-correction/general-framework/generative-basis/lean/systems-complexity/verification-history/before-core-correspondence/verification.json"
+    },
+    {
+      "old_path": "experiments/integrated-correction/general-framework/generative-basis/lean/universal-ethics/generative-capacity/correction-inquiry-checks/20261013T113252.623598Z/verification.json",
+      "new_path": "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/universal-ethics/generative-capacity/correction-inquiry/20261013T113252.623598Z/verification.json",
+      "sha256": "5c5862acdc051a22378d489fbb2b385ad1795108a903074687d19085872fe731",
+      "blob": "27f0038b1d6ee2cec77b7c9cf3609a2bf70c2f7c",
+      "batch": "moves-2026-11-29-wave3-rescue",
+      "reason": "Wave 3: rescue cited/bound historical source or receipt out of legacy snapshot tree",
+      "plan_entry": "experiments/integrated-correction/general-framework/generative-basis/lean/universal-ethics/generative-capacity/correction-inquiry-checks/20261013T113252.623598Z/verification.json"
+    },
+    {
+      "old_path": "experiments/integrated-correction/general-framework/generative-basis/lean/universal-ethics/generative-capacity/correction-inquiry-checks/20261013T121014.405728Z/verification.json",
+      "new_path": "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/universal-ethics/generative-capacity/correction-inquiry/20261013T121014.405728Z/verification.json",
+      "sha256": "b1386f69684a813f43efaead305a4d7feda0cb4daa1f999a8171dfe2fa06ac6a",
+      "blob": "2a7f3cbe12870a42e61c8b4a451b847c6775c61c",
+      "batch": "moves-2026-11-29-wave3-rescue",
+      "reason": "Wave 3: rescue cited/bound historical source or receipt out of legacy snapshot tree",
+      "plan_entry": "experiments/integrated-correction/general-framework/generative-basis/lean/universal-ethics/generative-capacity/correction-inquiry-checks/20261013T121014.405728Z/verification.json"
+    },
+    {
+      "old_path": "experiments/integrated-correction/general-framework/generative-basis/lean/universal-ethics/generative-capacity/correction-inquiry-checks/20261013T122528.526650Z/verification.json",
+      "new_path": "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/universal-ethics/generative-capacity/correction-inquiry/20261013T122528.526650Z/verification.json",
+      "sha256": "24190db2755ba951caf2dc8f8cd5973dc081d4dc1cce265b0960cdebac2473ed",
+      "blob": "9ea76d1fe1e662c5f620915fc47919c509407fbe",
+      "batch": "moves-2026-11-29-wave3-rescue",
+      "reason": "Wave 3: rescue cited/bound historical source or receipt out of legacy snapshot tree",
+      "plan_entry": "experiments/integrated-correction/general-framework/generative-basis/lean/universal-ethics/generative-capacity/correction-inquiry-checks/20261013T122528.526650Z/verification.json"
+    },
+    {
+      "old_path": "experiments/integrated-correction/general-framework/generative-basis/lean/universal-ethics/generative-capacity/correction-inquiry-checks/20261013T130233.156038Z/verification.json",
+      "new_path": "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/universal-ethics/generative-capacity/correction-inquiry/20261013T130233.156038Z/verification.json",
+      "sha256": "58e9bc38a1568c55f2a6c8ce3151ae60f8b0f645f85655cc942df1b51460f7c7",
+      "blob": "ac0fe4ed3e270da710f564f3ec9ac67b5515dfe0",
+      "batch": "moves-2026-11-29-wave3-rescue",
+      "reason": "Wave 3: rescue cited/bound historical source or receipt out of legacy snapshot tree",
+      "plan_entry": "experiments/integrated-correction/general-framework/generative-basis/lean/universal-ethics/generative-capacity/correction-inquiry-checks/20261013T130233.156038Z/verification.json"
+    },
+    {
+      "old_path": "experiments/integrated-correction/general-framework/generative-basis/lean/universal-ethics/generative-capacity/open-future-revision-checks/20261008T131727.086965Z/Controls.lean",
+      "new_path": "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/universal-ethics/generative-capacity/open-future-revision/20261008T131727.086965Z/Controls.lean",
+      "sha256": "710110a28a4e73e7bdae5d4ddf93c829a8e9bab860a25c928eebe58ad303a536",
+      "blob": "8b194cf940c5b5d20b93bf5342ff32498dd78169",
+      "batch": "moves-2026-11-29-wave3-rescue",
+      "reason": "Wave 3: rescue cited/bound historical source or receipt out of legacy snapshot tree",
+      "plan_entry": "experiments/integrated-correction/general-framework/generative-basis/lean/universal-ethics/generative-capacity/open-future-revision-checks/20261008T131727.086965Z/Controls.lean"
+    },
+    {
+      "old_path": "experiments/integrated-correction/general-framework/generative-basis/lean/universal-ethics/generative-capacity/wisdom-goal-grounds-checks/20261008T120426.039061Z/verification.json",
+      "new_path": "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/universal-ethics/generative-capacity/wisdom-goal-grounds/20261008T120426.039061Z/verification.json",
+      "sha256": "d963eb0e14e4830eefa2f7e4f92e4f589f607227b093917ac887326eec82eb6a",
+      "blob": "e58f44ec9c769702a715644c5d170c341c584299",
+      "batch": "moves-2026-11-29-wave3-rescue",
+      "reason": "Wave 3: rescue cited/bound historical source or receipt out of legacy snapshot tree",
+      "plan_entry": "experiments/integrated-correction/general-framework/generative-basis/lean/universal-ethics/generative-capacity/wisdom-goal-grounds-checks/20261008T120426.039061Z/verification.json"
+    },
+    {
+      "old_path": "experiments/integrated-correction/general-framework/generative-basis/lean/verification-history/2026-10-06-before-acquired-record/manifest.json",
+      "new_path": "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/vh/2026-10-06-before-acquired-record/manifest.json",
+      "sha256": "e9b33c34df117031ebb09ef290585200c2051807f9031de031bbf6ab30f712d5",
+      "blob": "b093a56c5fc8a288610b745a5cf4942a218b60de",
+      "batch": "moves-2026-11-29-wave3-rescue",
+      "reason": "Wave 3: rescue cited/bound historical source or receipt out of legacy snapshot tree",
+      "plan_entry": "experiments/integrated-correction/general-framework/generative-basis/lean/verification-history/2026-10-06-before-acquired-record/manifest.json"
+    },
+    {
+      "old_path": "experiments/integrated-correction/general-framework/generative-basis/lean/verification-history/2026-10-06-before-axiom-removal/manifest.json",
+      "new_path": "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/vh/2026-10-06-before-axiom-removal/manifest.json",
+      "sha256": "269635cef5f1fab71dd4d375c4a4fa93bc9b33a41bbffc1656fca00b9a6d5764",
+      "blob": "227786cc0c40de1cb97a5afc7e194f1bc746f5a1",
+      "batch": "moves-2026-11-29-wave3-rescue",
+      "reason": "Wave 3: rescue cited/bound historical source or receipt out of legacy snapshot tree",
+      "plan_entry": "experiments/integrated-correction/general-framework/generative-basis/lean/verification-history/2026-10-06-before-axiom-removal/manifest.json"
+    },
+    {
+      "old_path": "experiments/integrated-correction/general-framework/generative-basis/lean/verification-history/2026-10-06-before-model-integration/manifest.json",
+      "new_path": "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/vh/2026-10-06-before-model-integration/manifest.json",
+      "sha256": "89aa9cb4950fddf9d5081677657c643120989bd65c3ff81357d19e484231693a",
+      "blob": "b93c6127a35969c622a573893a187e3e9557683e",
+      "batch": "moves-2026-11-29-wave3-rescue",
+      "reason": "Wave 3: rescue cited/bound historical source or receipt out of legacy snapshot tree",
+      "plan_entry": "experiments/integrated-correction/general-framework/generative-basis/lean/verification-history/2026-10-06-before-model-integration/manifest.json"
+    },
+    {
+      "old_path": "experiments/integrated-correction/general-framework/generative-basis/lean/verification-history/2026-10-06-before-vocabulary-rename/README.md",
+      "new_path": "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/vh/2026-10-06-before-vocabulary-rename/README.md",
+      "sha256": "19c51f874dc13ba4138bd99801229c536d9b6f1f27c8ecaab41729d5dc8afbb8",
+      "blob": "d722575b1103b0ce8e1379b516961b5d52471af2",
+      "batch": "moves-2026-11-29-wave3-rescue",
+      "reason": "Wave 3: rescue cited/bound historical source or receipt out of legacy snapshot tree",
+      "plan_entry": "experiments/integrated-correction/general-framework/generative-basis/lean/verification-history/2026-10-06-before-vocabulary-rename/README.md"
+    },
+    {
+      "old_path": "experiments/integrated-correction/general-framework/generative-basis/lean/verification-runs/1791274297069388000/sources/BoundaryModels.lean",
+      "new_path": "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/vr/1791274297069388000/sources/BoundaryModels.lean",
+      "sha256": "a9c171e4a20857c82a7c8f6f8e4f48729f0900a671937e2421ec4c20ac69431e",
+      "blob": "d201764bcb6f351dd64c1dd3dba091facf89013f",
+      "batch": "moves-2026-11-29-wave3-rescue",
+      "reason": "Wave 3: rescue cited/bound historical source or receipt out of legacy snapshot tree",
+      "plan_entry": "experiments/integrated-correction/general-framework/generative-basis/lean/verification-runs/1791274297069388000/sources/BoundaryModels.lean"
+    }
+  ]
+}

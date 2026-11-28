@@ -150,11 +150,6 @@
       "sha256": "15105e2caa43fb9b00f228343be16a7d729ff5a3da10c506d134d07417ae622c"
     },
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/universal-ethics/generative-capacity/normative-activity-checks/20261007T204714.495458Z/verification.json",
-      "role": "receipt",
-      "sha256": "d8cdade072ae0a6e1a77ff7d66d4c7bd9b8fa6cd397e022eec509e0065bef97f"
-    },
-    {
       "path": "theories/becoming/chapters/03-KNOWING.md",
       "role": "statement",
       "sha256": "b1072a44ae2f14bd2428d932c4134be6d46f990f98f5c8ab444190ebbf528eaf"
@@ -163,12 +158,18 @@
       "path": "_process/research/2026-10-05-repository-reconciliation/architecture/DEFECTS-FOUND.md",
       "role": "integration",
       "sha256": "803d652a75fbb960e4c46bd34732b68ea7ce2aaa3aa9a98ff9257bed266495bb"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/universal-ethics/generative-capacity/normative-activity-verification.json",
+      "role": "receipt",
+      "sha256": "d8cdade072ae0a6e1a77ff7d66d4c7bd9b8fa6cd397e022eec509e0065bef97f",
+      "declarations": []
     }
   ],
   "proof_bindings": [
     {
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/universal-ethics/generative-capacity/NormativeActivity.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/universal-ethics/generative-capacity/normative-activity-checks/20261007T204714.495458Z/verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/universal-ethics/generative-capacity/normative-activity-verification.json",
       "sha256_pointer": "/source_sha256/NormativeActivity",
       "success_pointer": "/status",
       "success_value": "passed"

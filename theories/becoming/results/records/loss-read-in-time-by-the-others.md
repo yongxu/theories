@@ -107,7 +107,6 @@ Collingridge's dilemma (1980) has two horns: while change is easy its need canno
 | proof | [RuleCapture.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleCapture.lean) | — |
 | proof | [Resolution.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Resolution.lean) | — |
 | proof | [Recurrence.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Recurrence.lean) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261025T200926.001323Z/verification.json) | — |
 | integration | [BECOMING-RENEWAL-READING.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/mirror/BECOMING-RENEWAL-READING/README.md) (generated mirror); its history names section [420](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/mirror/BECOMING-RENEWAL-READING/420.md) | — |
 | integration | [NOTE.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ma4b-read-in-time/NOTE.md) | — |
 | review | [REVIEW-MA4b.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ma4b-read-in-time/REVIEW-MA4b.md) | — |
@@ -115,7 +114,7 @@ Collingridge's dilemma (1980) has two horns: while change is easy its need canno
 | statement | [02-MAP.md](../../chapters/02-MAP.md) | — |
 | statement | [THE-THEORY-OF-BECOMING.md](../../THE-THEORY-OF-BECOMING.md) | — |
 | statement | [README.md](../../../meta-attractor/README.md) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261106T132906.779148Z/verification.json) | — |
+| receipt | [becoming-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json) | — |
 
 Aliases: `The loss read in time by the others, joined to the critical mass`, `他者及时读损失，接于临界量`, `the window for reading the loss`, `Becoming.ReadInTime.deadline`
 

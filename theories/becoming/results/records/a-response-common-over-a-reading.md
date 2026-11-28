@@ -87,13 +87,7 @@ At a process's steps the kernel is what discrete-time viability theory (Aubin 19
 | provenance | [DESIGN.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/sj-edge-and-judgement/DESIGN.md) | — |
 | review | [REVIEW-2.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/sj-edge-and-judgement/REVIEW-2.md) | — |
 | review | [REVIEW-3.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/sj-edge-and-judgement/REVIEW-3.md) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261101T112708.430596Z/verification.json) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261102T051236.940686Z/verification.json) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261121T212524.793950Z/verification.json) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T123436.147575Z/verification.json) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T155643.471411Z/verification.json) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T234731.448026Z/verification.json) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261128T082552.154214Z/verification.json) | — |
+| receipt | [becoming-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json) | — |
 
 Aliases: `a response common over a reading`, `共应`, `judgment is viability indexed by acts`, `Becoming.«所闭之承最大»`, `Becoming.«共应当且仅当所闭之承遍»`, `Becoming.«遍定应共应当且仅当像定后»`
 

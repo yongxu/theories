@@ -307,23 +307,23 @@
       "sha256": "abb5fd87a9d1cab6aa1ce8ea3a277127f6c18ffea99ed52b983f09087edc0264"
     },
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/generative-viability-checks/20261127T234025.115856Z/verification.json",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/generative-viability-verification.json",
       "role": "receipt",
-      "sha256": "2dbae30b146620db5a361341164447c37e830b01ce2bb918c754f318e0168314",
+      "sha256": "94681acb4b34facf992e2b47ef14fb3ea9774999e1ad0f8d7b4299cbc267b725",
       "declarations": []
     }
   ],
   "proof_bindings": [
     {
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/CognitiveFlow.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/generative-viability-checks/20261127T234025.115856Z/verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/generative-viability-verification.json",
       "sha256_pointer": "/source_sha256/GenerativeViability.CognitiveFlow",
       "success_pointer": "/status",
       "success_value": "passed"
     },
     {
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/CognitiveBridges.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/generative-viability-checks/20261127T234025.115856Z/verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/generative-viability-verification.json",
       "sha256_pointer": "/source_sha256/GenerativeViability.CognitiveBridges",
       "success_pointer": "/status",
       "success_value": "passed"

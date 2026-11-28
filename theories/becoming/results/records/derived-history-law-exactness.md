@@ -70,27 +70,14 @@ Histories and summaries describe one unfolding; actual admissibility and the eve
 | Role | Source | Declarations |
 |---|---|---|
 | provenance | [DerivedHistoryLaw.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/DerivedHistoryLaw.lean) | `Generative.DerivedHistoryLaw.admitted_extension_projects`, `Generative.DerivedHistoryLaw.derived_trace_sound`, `Generative.DerivedHistoryLaw.exact_iff_fiber_future`, `Generative.DerivedHistoryLaw.distinguishing_merge_creates_false_continuation`, `Generative.DerivedHistoryLaw.unrestricted_summary_exact`, `Generative.DerivedHistoryLaw.exact_futures_can_change_encoded_endpoint` |
-| receipt | [receipt.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/derived-history-law-checks/20261008T181617.432149Z/receipt.json) | — |
 | integration | [DEDUCTIVE-FOUNDATION-TEST.md](../../../../_process/research/2026-10-05-generative-foundation-review/history/root-foundation/DEDUCTIVE-FOUNDATION-TEST.md) | — |
 | provenance | [check_derived_history_law.py](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/check_derived_history_law.py) | — |
 | proof | [Readout.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Readout.lean) | `Becoming.Readout.SameFutures`, `Becoming.Readout.image_feasible`, `Becoming.Readout.feasible_of_image`, `Becoming.Readout.futures_through_iff` |
 | proof | [Mechanism.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Mechanism.lean) | `Becoming.Image` |
 | proof | [SummaryFutures.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SummaryFutures.lean) | `Becoming.SummaryFutures.extend`, `Becoming.SummaryFutures.every_word`, `Becoming.SummaryFutures.futures_through`, `Becoming.SummaryFutures.code`, `Becoming.SummaryFutures.endpoint_moved` |
 | provenance | [Bridge.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/history/becoming/Becoming/Bridge.lean) | `Becoming.admittedProcess`, `Becoming.admitted_feasible_iff`, `Becoming.derived_same_steps`, `Becoming.exact_iff_fiber_future_by_core` |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261015T161154.555289Z/verification.json) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261015T163210.426211Z/verification.json) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261017T113233.209872Z/verification.json) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261018T134446.673561Z/verification.json) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261018T191422.542444Z/verification.json) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261019T160413.543456Z/verification.json) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261019T185632.962707Z/verification.json) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261019T213206.644158Z/verification.json) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261025T182341.971697Z/verification.json) | — |
 | proof | [HistoryLanguages.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HistoryLanguages.lean) | `Becoming.HistoryLanguages.PrefixClosed`, `Becoming.HistoryLanguages.law`, `Becoming.HistoryLanguages.trace_iff`, `Becoming.HistoryLanguages.realizes_feasible` |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261025T080929.528151Z/verification.json) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261029T184601.050950Z/verification.json) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261106T132906.779148Z/verification.json) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261123T234229.023849Z/verification.json) | — |
+| receipt | [becoming-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json) | — |
 
 Aliases: `Becoming.Readout.futures_through_iff`, `Becoming.SummaryFutures.endpoint_moved`
 

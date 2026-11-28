@@ -66,23 +66,11 @@ The whole/code/joint interpretation is supplied; universal physical compactness 
 |---|---|---|
 | provenance | [ExplanatoryJointness.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJointness.lean) | `Generative.ExplanatoryJointness.code_joint_lifts_from_whole` |
 | proof | [JointCorrespondence.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JointCorrespondence.lean) | `Becoming.liftsFromEach_of_exact`, `Becoming.matchesParts_of_exact` |
-| receipt | [receipt.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/explanatory-jointness-checks/20261008T082735.042695Z/receipt.json) | — |
 | provenance | [2026-10-08-result-centered-repository.md](../../../../sources/15-codex-theory-conversations/2026-10-08-result-centered-repository.md) | — |
 | proof | [Composition.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Composition.lean) | `Becoming.jointImage`, `Becoming.LiftsFromEach`, `Becoming.liftsFromEach_iff`, `Becoming.liftsFromEach_iff_of_kernel`, `Becoming.IdentifiesJointAlike`, `Becoming.IdentifiesJointAlike.lifts`, `Becoming.JointFrame.JointCompact`, `Becoming.JointFrame.TestsStable`, `Becoming.liftsFromEach_of_sameJointTests`, `Becoming.JointFrame.TestsStable.of_em`, `Becoming.matchesParts_of_compact_iff_em`, `Becoming.JointAlike`, `Becoming.SameJointTests` |
 | provenance | [CompositionBridge.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/history/becoming/Becoming/CompositionBridge.lean) | `Becoming.code_joint_lifts_from_whole_of_stable` |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261014T154159.148254Z/verification.json) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261015T192014.437564Z/verification.json) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261018T222948.779875Z/verification.json) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261019T160413.543456Z/verification.json) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261019T213206.644158Z/verification.json) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261019T231053.882924Z/verification.json) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261020T051144.879480Z/verification.json) | — |
 | proof | [Likeness.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean) | `Becoming.MatchesParts` |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261027T195912.152773Z/verification.json) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261106T132906.779148Z/verification.json) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261121T212524.793950Z/verification.json) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261122T094514.036246Z/verification.json) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261123T234229.023849Z/verification.json) | — |
+| receipt | [becoming-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json) | — |
 
 Aliases: `Becoming.liftsFromEach_iff`, `Becoming.liftsFromEach_iff_of_kernel`, `Becoming.IdentifiesJointAlike.lifts`, `Becoming.liftsFromEach_of_sameJointTests`, `Becoming.liftsFromEach_of_exact`, `Becoming.matchesParts_of_exact`, `Becoming.JointFrame.TestsStable.of_em`, `Becoming.matchesParts_of_compact_iff_em`
 

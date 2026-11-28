@@ -1,2 +1,0 @@
-import OperationalSpace
-#print axioms OperationalSpace.core_kernel_ii_master_synthesis

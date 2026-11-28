@@ -252,26 +252,21 @@
       "sha256": "934bb44b4a6a5203a7659ba186d6f8b63e5002d6465afd113ad9031f3d536f9c"
     },
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261123T195223.591569Z/verification.json",
-      "role": "receipt",
-      "sha256": "1f248ecd13035434c1a91318185fa4978a302ec4ddbc8c80fc310ef62e12b52f"
-    },
-    {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/lean-wave2-l5-alignment-spine-2026-11-24/NOTE.md",
       "role": "review",
       "sha256": "72a1ae9ba947eac043a4548864c1a9aa3f856c7924ddad555a6e045130740174"
     },
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261123T234229.023849Z/verification.json",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "edc4bd28767ae27f9f295e5bb8cf0dcfe3c35e3a1f7ec04781814d68ac5c2883",
+      "sha256": "d7cec5c6878694a61b973047175fb7eaad1f8327085aac3a6f4fdc9df27e5f24",
       "declarations": []
     }
   ],
   "proof_bindings": [
     {
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/AlignmentSpine.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261123T234229.023849Z/verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "sha256_pointer": "/source_sha256/Becoming.AlignmentSpine",
       "success_pointer": "/status",
       "success_value": "passed"

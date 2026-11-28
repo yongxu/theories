@@ -81,13 +81,12 @@ Reading (the AI's, from its knowledge): survivorship read off the survivors is s
 | Role | Source | Declarations |
 |---|---|---|
 | proof | [ReadingsPersist.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingsPersist.lean) | `Becoming.AliveIn`, `Becoming.AllPersist`, `Becoming.AllPersist.survivors`, `Becoming.ReadingsPersist.Habitat.Line`, `Becoming.ReadingsPersist.Habitat.clearedBack_dweller_gone`, `Becoming.ReadingsPersist.Habitat.clearedBack_line_gone`, `Becoming.ReadingsPersist.Habitat.clearedBack_removes_both`, `Becoming.ReadingsPersist.Habitat.clearedBack_survivors_pass`, `Becoming.ReadingsPersist.Habitat.cleared_dweller_gone`, `Becoming.ReadingsPersist.Habitat.cleared_removes_dweller`, `Becoming.ReadingsPersist.Habitat.cleared_removes_its_readers`, `Becoming.ReadingsPersist.Habitat.slotsOf`, `Becoming.RemovesItsReaders`, `Becoming.RemovesLine`, `Becoming.RemovesLine.not_standsLate`, `Becoming.SurvivorsPersist`, `Becoming.not_allPersist_of_removes`, `Becoming.reader_kept_alike`, `Becoming.survivorsPersist_of_settled` |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261109T162721.876918Z/verification.json) | — |
 | integration | [NOTE.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/zj2-readings-persist/NOTE.md) | — |
 | review | [READER.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/zj2-readings-persist/READER.md) | — |
 | statement | [07-SIGNIFICANCE.md](../../chapters/07-SIGNIFICANCE.md) | — |
 | provenance | [2026-11-09-route-b-ethics-forms.md](../../../../sources/15-codex-theory-conversations/2026-11-09-route-b-ethics-forms.md) | — |
 | provenance | [2026-11-08-within-becoming-no-should.md](../../../../sources/15-codex-theory-conversations/2026-11-08-within-becoming-no-should.md) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261110T132301.088622Z/verification.json) | — |
+| receipt | [becoming-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json) | — |
 
 Aliases: `a selection removing its own readers`, `the meta-attractor's shape, the pool read off the course`, `移除自身读者之选择`, `Becoming.RemovesItsReaders`, `Becoming.survivorsPersist_of_settled`, `Becoming.reader_kept_alike`
 

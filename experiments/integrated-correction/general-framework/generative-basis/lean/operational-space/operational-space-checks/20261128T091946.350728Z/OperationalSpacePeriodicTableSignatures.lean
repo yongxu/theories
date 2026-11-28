@@ -1,7 +1,0 @@
-import OperationalSpace.PeriodicTable
-#check @OperationalSpace.PeriodicTable.quadrantI_universal
-#check @OperationalSpace.PeriodicTable.quadrantII_classical
-#check @OperationalSpace.PeriodicTable.quadrantIII_quantum
-#check @OperationalSpace.PeriodicTable.quadrantIV_recovery
-#check @OperationalSpace.PeriodicTable.unified_periodic_table
-#check @OperationalSpace.PeriodicTable.coreKernelRow_holds

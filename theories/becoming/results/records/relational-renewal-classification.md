@@ -89,19 +89,7 @@ Formations, conditions and dependence are differentiated aspects of one unfoldin
 | integration | [THEORY-OF-BECOMING.md](../../history/THEORY-OF-BECOMING.md) | — |
 | provenance | [2026-10-09-renewing-consuming-without-axioms.md](../../../../sources/15-codex-theory-conversations/2026-10-09-renewing-consuming-without-axioms.md) | — |
 | provenance | [2026-10-07-shengsheng-ethical-direction.md](../../../../sources/15-codex-theory-conversations/2026-10-07-shengsheng-ethical-direction.md) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261014T141427.442103Z/verification.json) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261013T221720.428753Z/verification.json) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261018T134446.673561Z/verification.json) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261019T160413.543456Z/verification.json) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261019T194851.524223Z/verification.json) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261019T213206.644158Z/verification.json) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261019T231053.882924Z/verification.json) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261020T051144.879480Z/verification.json) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261020T130550.714830Z/verification.json) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261022T054058.112616Z/verification.json) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261106T132906.779148Z/verification.json) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261106T215831.788727Z/verification.json) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T234731.448026Z/verification.json) | — |
+| receipt | [becoming-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json) | — |
 
 Aliases: `RelationalRenewal.renewing_not_consuming`, `RelationalRenewal.fluctuating_neither`, `RelationalRenewal.unrenewed_drawdown_finite`, `RelationalRenewal.Law.within_renewal_renewing`, `RelationalRenewal.Law.no_return_below_support`, `RelationalRenewal.Law.overdraw_consuming`, `RelationalRenewal.Law.dependent_overdraw_ends_itself`, `RelationalRenewal.Law.independent_overdraw_persists`, `RelationalRenewal.Law.formation_does_not_decide`, `RelationalRenewal.Law.own_trajectory_does_not_decide`, `RelationalRenewal.Law.jointly_consuming`, `RelationalRenewal.Law.escalation_consumes`, `Becoming.SupportGated.below_for_good`, `Becoming.SupportGated.ends_for_good`, `Becoming.SupportGated.overdraw_ends`, `Becoming.SupportGated.jointly_ends`
 

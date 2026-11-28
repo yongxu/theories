@@ -75,12 +75,12 @@ Reading (the AI's, from its knowledge): a rule whose critics or auditors are rem
 | Role | Source | Declarations |
 |---|---|---|
 | proof | [PoolFromCourse.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PoolFromCourse.lean) | `Becoming.PoolFromCourse.Borne.shapers_left`, `Becoming.PoolFromCourse.NotReadmitted`, `Becoming.PoolFromCourse.ReadsThroughPresent`, `Becoming.PoolFromCourse.closed_stays_closed`, `Becoming.PoolFromCourse.liftShare`, `Becoming.PoolFromCourse.locked_along`, `Becoming.PoolFromCourse.locked_step`, `Becoming.PoolFromCourse.read_absent`, `Becoming.PoolFromCourse.rule_after`, `Becoming.PoolFromCourse.turn_locked_at`, `Becoming.PoolFromCourse.twoShares` |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261110T132301.088622Z/verification.json) | — |
 | integration | [NOTE.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/zk2-pool-with-course/NOTE.md) | — |
 | integration | [DESIGN.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/zk2-pool-with-course/DESIGN.md) | — |
 | review | [READER.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/zk2-pool-with-course/READER.md) | — |
 | statement | [02-MAP.md](../../chapters/02-MAP.md) | — |
 | provenance | [2026-11-09-route-b-ethics-forms.md](../../../../sources/15-codex-theory-conversations/2026-11-09-route-b-ethics-forms.md) | — |
+| receipt | [becoming-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json) | — |
 
 Aliases: `a pool read off the course`, `where a lock read off the share can be left`, `读自进程之池`, `Becoming.PoolFromCourse.locked_along`, `Becoming.PoolFromCourse.closed_stays_closed`
 

@@ -74,7 +74,7 @@ Formalizes the Moore/Krylov finite-automaton survival distinguishability bound (
 | statement | [PREDICTIONS.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/dual-track-b1-b2-2026-11-24/PREDICTIONS.md) | — |
 | review | [RESULTS.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/dual-track-b1-b2-2026-11-24/RESULTS.md) | — |
 | integration | [frozen_q_survival_test.py](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/dual-track-b1-b2-2026-11-24/frozen_q_survival_test.py) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/survival-distinguishability/survival-distinguishability-checks/20261124T172918.063622Z/verification.json) | — |
+| receipt | [survival-distinguishability-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/survival-distinguishability/survival-distinguishability-verification.json) | — |
 
 Aliases: `SurvivalDistinguishability.survival_indistinguishable_iff_le_card_pred`, `SurvivalDistinguishability.survival_indistinguishable_iff_le_obs_pred`, `SurvivalDistinguishability.countdown_attains_card_pred`, `SurvivalDistinguishability.three_state_mode_switch_counterexample`, `SurvivalDistinguishability.c2_coupled_survival_separation`
 

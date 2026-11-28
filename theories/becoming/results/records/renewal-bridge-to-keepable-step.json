@@ -96,21 +96,21 @@
       "sha256": "6a4db58c529d31fd7909609d41e4f0d6fe079ea442f5f952da0a2ea12e313d43"
     },
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/conditional/renewal/renewal-bridge-checks/20261124T062107.825558Z/verification.json",
-      "role": "receipt",
-      "sha256": "9cca3104b41f463af4b1e0929743530f211527b495961967fe4e70117c2408a8",
-      "declarations": []
-    },
-    {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/lean-unification-u5-2026-11-24/NOTE.md",
       "role": "review",
       "sha256": "bc64b515ec14accc77e1b0c450a0614410eda3a008b157739c03d225c2596d11"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/conditional/renewal/renewal-bridge-verification.json",
+      "role": "receipt",
+      "sha256": "7dd3611835f5d9bce4357bdcaa16cd8f604b7cc543234773f06d3d0cddcb32f3",
+      "declarations": []
     }
   ],
   "proof_bindings": [
     {
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/conditional/renewal/RenewalBridge.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/conditional/renewal/renewal-bridge-checks/20261124T062107.825558Z/verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/conditional/renewal/renewal-bridge-verification.json",
       "sha256_pointer": "/source_sha256/RenewalBridge",
       "success_pointer": "/status",
       "success_value": "passed"

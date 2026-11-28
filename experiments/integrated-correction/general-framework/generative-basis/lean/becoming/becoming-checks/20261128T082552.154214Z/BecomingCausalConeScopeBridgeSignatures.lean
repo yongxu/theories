@@ -1,4 +1,0 @@
-import Becoming.CausalConeScopeBridge
-#check @Becoming.CausalConeDownstream.commons_downstream_coupling
-#check @Becoming.CausalConeDownstream.uncoordCommonsWitness_downstream_collapses
-#check @Becoming.CausalConeDownstream.mediated_gate_joins_reciprocal_stability

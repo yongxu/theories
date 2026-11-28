@@ -1,6 +1,0 @@
-import Depletion
-#print axioms Generative.trace_reserve_bound
-#print axioms Generative.trace_length_bound
-#print axioms Generative.no_nonempty_cycle_under_depletion
-#print axioms Generative.infinite_execution_contradicts_depletion
-#print axioms Generative.no_infinite_execution_under_depletion

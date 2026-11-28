@@ -68,7 +68,7 @@ The member rebuilt from the level is a minimal case of self-maintenance (one con
 | Role | Source | Declarations |
 |---|---|---|
 | proof | [ReaderRebuilding.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReaderRebuilding.lean) | `Becoming.ReaderRebuilding.«一元三期之时»`, `Becoming.ReaderRebuilding.«不复建者尽»`, `Becoming.ReaderRebuilding.«以储买时当且仅当取于储»`, `Becoming.ReaderRebuilding.«供则读者不绝»`, `Becoming.ReaderRebuilding.«供则读者之域闭»`, `Becoming.ReaderRebuilding.«取于供者复»`, `Becoming.ReaderRebuilding.«取于储者绝而不复»`, `Becoming.ReaderRebuilding.«断则取于供者尽»`, `Becoming.ReaderRebuilding.«断而有储则读者存»`, `Becoming.ReaderRebuilding.«读者绝则无储»` |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261101T151111.914612Z/verification.json) | — |
+| receipt | [becoming-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json) | — |
 
 Aliases: `Becoming.ReaderRebuilding.«以储买时当且仅当取于储»`, `a reader rebuilt from the level it reads`, `取于储者以储买时`
 

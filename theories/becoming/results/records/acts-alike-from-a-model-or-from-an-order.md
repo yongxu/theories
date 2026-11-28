@@ -68,12 +68,11 @@ One observed course can leave an unresolved model and a reversed ranking indisti
 |---|---|---|
 | proof | [ReadingLoop.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingLoop.lean) | `Becoming.ReadingLoop.Untested.above`, `Becoming.ReadingLoop.Untested.apart_beyond`, `Becoming.ReadingLoop.Untested.both_accord`, `Becoming.ReadingLoop.Untested.informed_turns`, `Becoming.ReadingLoop.Untested.model_or_order`, `Becoming.ReadingLoop.Untested.orderRest`, `Becoming.ReadingLoop.Untested.order_rests`, `Becoming.ReadingLoop.Untested.rank'`, `Becoming.ReadingLoop.Untested.training`, `Becoming.ReadingLoop.observed_alike` |
 | proof | [Blanket.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Blanket.lean) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261029T191748.070149Z/verification.json) | — |
 | integration | [BECOMING-RENEWAL-READING.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/mirror/BECOMING-RENEWAL-READING/README.md) (generated mirror); its history names sections [456](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/mirror/BECOMING-RENEWAL-READING/456.md), [466](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/mirror/BECOMING-RENEWAL-READING/466.md), [473](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/mirror/BECOMING-RENEWAL-READING/473.md), [476](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/mirror/BECOMING-RENEWAL-READING/476.md) | — |
 | integration | [PLAN.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/rf-formations-that-read/PLAN.md) | — |
 | integration | [REVIEW-ROUND2.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/rf-formations-that-read/evidence/REVIEW-ROUND2.md) | — |
 | statement | [03-KNOWING.md](../../chapters/03-KNOWING.md) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261101T094230.205342Z/verification.json) | — |
+| receipt | [becoming-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json) | — |
 
 Aliases: `not knowing or not wanting`, `不知或不欲`, `a model or an order`, `模型或序`, `Becoming.ReadingLoop.observed_alike`, `Becoming.ReadingLoop.Untested.model_or_order`
 

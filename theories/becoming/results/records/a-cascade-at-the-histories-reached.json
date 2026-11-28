@@ -184,11 +184,6 @@
       "sha256": "6895594db6e8492064f71549db8457b97b29d7f3dac7379a409d56e555cee04d"
     },
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261103T211917.845905Z/verification.json",
-      "role": "receipt",
-      "sha256": "158b1951131f9bc2bf402ddb9747f8cdeb417e89a7fd8e6cf26918ddedb7890d"
-    },
-    {
       "path": "experiments/formations-that-read/REST-TR3-TR6.md",
       "role": "integration",
       "sha256": "aeaae8fcbce6fd1743a112d0710d757ddd8e7c9bbd536c891d5f51c588b1f387"
@@ -196,19 +191,19 @@
     {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/BECOMING-RENEWAL-READING.md",
       "role": "integration",
-      "sha256": "ffa98628cfa659cdc767a5bb9587703b08512390a585dcfa984f4a0f2086fcc2"
+      "sha256": "e79c8a6f7d26927eaf300c3ce7a673f6ade9ed6b099298791ce1166c67426c77"
     },
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261123T234229.023849Z/verification.json",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "edc4bd28767ae27f9f295e5bb8cf0dcfe3c35e3a1f7ec04781814d68ac5c2883",
+      "sha256": "d7cec5c6878694a61b973047175fb7eaad1f8327085aac3a6f4fdc9df27e5f24",
       "declarations": []
     }
   ],
   "proof_bindings": [
     {
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReachedCascade.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261123T234229.023849Z/verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "sha256_pointer": "/source_sha256/Becoming.ReachedCascade",
       "success_pointer": "/status",
       "success_value": "passed"

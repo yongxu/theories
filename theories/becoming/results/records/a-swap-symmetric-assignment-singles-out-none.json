@@ -112,20 +112,21 @@
       "sha256": "d7416c92ea8ff688b72d4f660e5ef592fa45287f1f964a0f52419b2ebf1a99cb"
     },
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/universal-ethics/generative-capacity/priority-identification-checks/20261007T193051.511909Z/verification.json",
-      "role": "receipt",
-      "sha256": "94ffadaeb98221d528cc73ccdd3c4ad9b3f111fd4500fdef4df128973848be6d"
-    },
-    {
       "path": "theories/becoming/chapters/05-COLLECTIVES.md",
       "role": "statement",
       "sha256": "de43b80a8d97034c1e6e9f7814a9f094f0000669e32453e48db5c187f6f27883"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/universal-ethics/generative-capacity/priority-identification-verification.json",
+      "role": "receipt",
+      "sha256": "94ffadaeb98221d528cc73ccdd3c4ad9b3f111fd4500fdef4df128973848be6d",
+      "declarations": []
     }
   ],
   "proof_bindings": [
     {
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/universal-ethics/generative-capacity/PracticalPriorityIdentification.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/universal-ethics/generative-capacity/priority-identification-checks/20261007T193051.511909Z/verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/universal-ethics/generative-capacity/priority-identification-verification.json",
       "sha256_pointer": "/source_sha256/PracticalPriorityIdentification",
       "success_pointer": "/status",
       "success_value": "passed"

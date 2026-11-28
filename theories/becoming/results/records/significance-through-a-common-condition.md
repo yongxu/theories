@@ -68,12 +68,8 @@ Read by the AI: the common condition is the shared resource of a commons (Ostrom
 |---|---|---|
 | proof | [ValuationFrames.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ValuationFrames.lean) | `Becoming.Conditions.valuation`, `Becoming.Conditions.connected_of_common`, `Becoming.Conditions.significant_iff_of_common`, `Becoming.Valuation.Connected`, `Becoming.Separate.not_connected`, `Becoming.Conditions.consumption_relates`, `Becoming.Conditions.valuing_consumption_reaches` |
 | proof | [Metaethics.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Metaethics.lean) | `Becoming.Valuation.Grounds`, `Becoming.Valuation.Significant`, `Becoming.Separate.conditions`, `Becoming.Valuation.transmits` |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261025T212948.819150Z/verification.json) | — |
 | statement | [07-SIGNIFICANCE.md](../../chapters/07-SIGNIFICANCE.md) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261106T132906.779148Z/verification.json) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261110T144413.928617Z/verification.json) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261110T150330.459906Z/verification.json) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261110T172100.128611Z/verification.json) | — |
+| receipt | [becoming-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json) | — |
 
 Aliases: `Significance through a common condition`, `经共同条件的意义`, `Becoming.Conditions.connected_of_common`, `Becoming.Conditions.significant_iff_of_common`, `Becoming.Conditions.consumption_relates`, `Becoming.Conditions.valuing_consumption_reaches`, `Becoming.Separate.not_connected`
 

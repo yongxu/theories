@@ -374,16 +374,6 @@
       "sha256": "829be4a72850ec218e919547c2bec124b8d13a78b14a0c34c891a4a0903f16d5"
     },
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/expected-free-energy-reals-checks/20261029T164946.410686Z/verification.json",
-      "role": "receipt",
-      "sha256": "e5b31122f9fe93e34b3d92ba572fa1a7c78bfab8075bf2b21969b24d66076ab7"
-    },
-    {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/free-energy-reals-checks/20261029T155901.350188Z/verification.json",
-      "role": "receipt",
-      "sha256": "8dcfa9b39752ec857d28027a8483e7502fb4fa0e1c79b8454e7006ce122cb897"
-    },
-    {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/check_expected_free_energy_reals.py",
       "role": "integration",
       "sha256": "16079ebc8e9de8fbe4d52261172a0b46cb993962bc31a131272ec3052b73dbbf"
@@ -391,7 +381,7 @@
     {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/BECOMING-RENEWAL-READING.md",
       "role": "integration",
-      "sha256": "a9f62575313222b5c7375cbde76b62b23e10a8c9dcf7a93bb20430a90d169ecc"
+      "sha256": "e79c8a6f7d26927eaf300c3ce7a673f6ade9ed6b099298791ce1166c67426c77"
     },
     {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ue19-expected-free-energy/NOTE.md",
@@ -414,25 +404,9 @@
       "sha256": "b1072a44ae2f14bd2428d932c4134be6d46f990f98f5c8ab444190ebbf528eaf"
     },
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/free-energy-reals-checks/20261030T043328.214810Z/verification.json",
-      "role": "receipt",
-      "sha256": "72f22c953104b33c0277caf5eaa1ca3f28ebd1720c3d77eb042868a3e96981d8",
-      "declarations": []
-    },
-    {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LumpedSeeking.lean",
       "role": "proof",
       "sha256": "2dd8f4c21db56595f934b8939bc58cd2921e08bcce54cdceae9d6e31dcb3aced"
-    },
-    {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/expected-free-energy-reals-checks/20261030T101649.229011Z/verification.json",
-      "role": "receipt",
-      "sha256": "faf5fa83ee108a7766cc9e6245e09723e71bc2948adf01b06b1a2607261b9880"
-    },
-    {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261029T164943.729811Z/verification.json",
-      "role": "receipt",
-      "sha256": "90045f08330f2bdf2df1d888eb17d62d7cd9c1d0546ab710bd7f5b14b3b2e7a4"
     },
     {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ue23-seeking-by-expected-free-energy/NOTE.md",
@@ -450,48 +424,42 @@
       "sha256": "ad58101a35833a4e68e8815421f90601de2f93d6ada7c03e84f0b8d59f456549"
     },
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/expected-free-energy-reals-checks/20261031T134130.030892Z/verification.json",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "e60e73fe0c207d3ee9340db5955f5eade94a163a48e6e6e119149cb958781e6c",
+      "sha256": "d7cec5c6878694a61b973047175fb7eaad1f8327085aac3a6f4fdc9df27e5f24",
       "declarations": []
     },
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/free-energy-reals-checks/20261031T134204.303683Z/verification.json",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/expected-free-energy-reals-verification.json",
       "role": "receipt",
-      "sha256": "fd2eaac4db131cff1dc110b19cff002bbc1ca4e57fd69a4a9a9134696d09b507",
+      "sha256": "7ad081f2721d8b3ae3e99482ee5ac10225440800a325a67ea4deec9362b15e22",
       "declarations": []
     },
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/free-energy-reals-checks/20261102T185502.239685Z/verification.json",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/free-energy-reals-verification.json",
       "role": "receipt",
-      "sha256": "941d449740ef5e874e7abcdb46a37f399aa846017597e26b6cae7a177276b07e",
-      "declarations": []
-    },
-    {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/expected-free-energy-reals-checks/20261102T185516.297552Z/verification.json",
-      "role": "receipt",
-      "sha256": "e11d8a46faa40bd0423186826ea51e435d61feb5dfbae3c808a568dbecebcc70",
+      "sha256": "d295bc66c3c91c068adfc3fe53b19b47c65dc4af070cd0083af8ad024266f1ff",
       "declarations": []
     }
   ],
   "proof_bindings": [
     {
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/FreeEnergyReals.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/free-energy-reals-checks/20261102T185502.239685Z/verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/free-energy-reals-verification.json",
       "sha256_pointer": "/source_sha256/FreeEnergyReals",
       "success_pointer": "/status",
       "success_value": "passed"
     },
     {
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/ExpectedFreeEnergyReals.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/expected-free-energy-reals-checks/20261102T185516.297552Z/verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/expected-free-energy-reals-verification.json",
       "sha256_pointer": "/source_sha256/ExpectedFreeEnergyReals",
       "success_pointer": "/status",
       "success_value": "passed"
     },
     {
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LumpedSeeking.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261029T164943.729811Z/verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "sha256_pointer": "/source_sha256/Becoming.LumpedSeeking",
       "success_pointer": "/status",
       "success_value": "passed"

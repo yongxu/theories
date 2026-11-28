@@ -31,7 +31,7 @@ LEAN_DIRS = [ROOT / 'experiments/integrated-correction/general-framework/generat
 QUOTE = re.compile(r'(原文|引|Source|Quote)\s*[〔\[]([^〕\]]+)[〕\]]\s*[：:]\s*[「"“]([^」"”]+)[」"”]')
 TOKEN = re.compile(r'`([^`\s]+)`')
 BLOCK_DIRS = LEAN_DIRS + [ROOT / 'experiments/integrated-correction/general-framework/generative-basis/lean/deeper',
-                          OUR.parent / 'review-checks']
+                          OUR.parent / 'review-scripts']
 DECL = r'(?:@\[[^\]]*\]\s*)?(?:private\s+|protected\s+|noncomputable\s+|partial\s+|unsafe\s+)*(?:theorem|lemma|def|abbrev|structure|inductive|class|instance|axiom|opaque|example)\s'
 
 

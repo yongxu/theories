@@ -69,10 +69,10 @@ Propagating a set of possible states through admitted transitions and filtering 
 |---|---|---|
 | proof | [TemporalInspection.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/universal-ethics/generative-capacity/TemporalInspection.lean) | `TemporalInspection.received_actual_retained`, `TemporalInspection.prediction_contains_successor`, `TemporalInspection.Known`, `TemporalInspection.lawful_history_preserves_known`, `TemporalInspection.current_pool_sound`, `TemporalInspection.history_to_current_certificate`, `TemporalInspection.predicting_change_reopens_relevant_alternatives`, `TemporalInspection.new_change_after_last_report_reopens_coverage`, `TemporalInspection.understated_change_can_leave_false_confidence` |
 | proof | [ChangingDependency.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/systems-complexity/analysis/ChangingDependency.lean) | `ChangingDependency.certified`, `ChangingDependency.certificate_transfers`, `ChangingDependency.uncertainty_requires_tolerance`, `ChangingDependency.error_growth_budget` |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/universal-ethics/generative-capacity/temporal-inspection-checks/20261008T114957.579255Z/verification.json) | — |
 | receipt | [changing-dependency-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/systems-complexity/analysis/changing-dependency-verification.json) | — |
 | statement | [03-KNOWING.md](../../chapters/03-KNOWING.md) | — |
 | integration | [DEFECTS-FOUND.md](../../../../_process/research/2026-10-05-repository-reconciliation/architecture/DEFECTS-FOUND.md) | — |
+| receipt | [temporal-inspection-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/universal-ethics/generative-capacity/temporal-inspection-verification.json) | — |
 
 Aliases: `evidence through change`, `经变化的证据`, `TemporalInspection.lawful_history_preserves_known`, `ChangingDependency.error_growth_budget`
 

@@ -322,21 +322,9 @@
       "sha256": "ecd0953d3ce68a1d1593fa634245011be9dbf3e1ab0065e59144b64fb55c3229"
     },
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/universal-kernel/universal-kernel-checks/20261127T125257.793170Z/verification.json",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/universal-kernel/universal-kernel-verification.json",
       "role": "receipt",
-      "sha256": "9d5a4e08a4c9f67de3243882291f6ab843ded7651a14ba8f1f707e16fe240277",
-      "declarations": []
-    },
-    {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/universal-kernel/universal-kernel-checks/20261127T163634.987961Z/verification.json",
-      "role": "receipt",
-      "sha256": "4c67c49e4c4556557ea8e0017080b77ef9e55fd663e961bedddcf237fa1a5fa2",
-      "declarations": []
-    },
-    {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/universal-kernel/universal-kernel-checks/20261128T092427.356817Z/verification.json",
-      "role": "receipt",
-      "sha256": "18239e46e05b0e27f6d3eb3679839bc0a68cb8c589f08d09580b675bf1cf6d9f",
+      "sha256": "de04fd07c9e937b3fe04fd0ba170a3e78756439cd7acccf26644b0223df2ed15",
       "declarations": []
     },
     {
@@ -373,7 +361,7 @@
   "proof_bindings": [
     {
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/universal-kernel/UniversalKernel.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/universal-kernel/universal-kernel-checks/20261128T092427.356817Z/verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/universal-kernel/universal-kernel-verification.json",
       "sha256_pointer": "/source_sha256/UniversalKernel",
       "success_pointer": "/status",
       "success_value": "passed"

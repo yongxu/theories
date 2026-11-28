@@ -140,8 +140,15 @@ def main():
         fail.append('coverage: %d verdicts for %d judgments' % (len(verdicts), len(rel_ids)))
 
     # 3. passages
-    receipt = args.receipt or max((PKG / 'becoming-checks').glob('*/verification.json'))
+    default_receipt = PKG / 'becoming-verification.json'
+    if args.receipt:
+        receipt = args.receipt
+    elif default_receipt.is_file():
+        receipt = default_receipt
+    else:
+        receipt = max((PKG / 'becoming-checks').glob('*/verification.json'))
     rec = json.loads(receipt.read_text())
+    receipt_label = rec.get('utc') or receipt_label
     decls = {d['name'] for m in rec['modules'] for d in m['declarations']}
     modules = {m['module'] for m in rec['modules']} | {d.rsplit('.', 1)[0] for d in decls}
     records = {p.stem for p in RECORDS.glob('*.json')}
@@ -192,7 +199,7 @@ def main():
                     fail.append('passages %s/%s: fragment not in %s: %s' % (c, e['id'], e['source_id'], fr[:30]))
             for x in e['declarations']:
                 if not decl_ok(x):
-                    fail.append('passages %s/%s: declaration %s not in receipt %s' % (c, e['id'], x, receipt.parent.name))
+                    fail.append('passages %s/%s: declaration %s not in receipt %s' % (c, e['id'], x, receipt_label))
             for x in e['records']:
                 if x not in records:
                     fail.append('passages %s/%s: record %s missing' % (c, e['id'], x))
@@ -283,7 +290,7 @@ def main():
             left_out = [s.rstrip('.') for s in re.findall(r'`(Becoming\.[A-Za-z0-9_.]+\.)`', line)] if '省去' in line else []
             for s in left_out:
                 if s not in spaces and s not in modules:
-                    fail.append('%s: the namespace it says is left out, %s, is not in receipt %s' % (ch.name, s, receipt.parent.name))
+                    fail.append('%s: the namespace it says is left out, %s, is not in receipt %s' % (ch.name, s, receipt_label))
             if line.startswith('|'):
                 if left_out:
                     table_ns = left_out[0]
@@ -297,7 +304,7 @@ def main():
                     continue
                 if '省去' in line and x + '.' == m.group(1):     # a namespace named as an example on the line that says so
                     if x not in known and 'Becoming.' + x not in known:
-                        fail.append('%s: namespace %s is not in receipt %s' % (ch.name, x, receipt.parent.name))
+                        fail.append('%s: namespace %s is not in receipt %s' % (ch.name, x, receipt_label))
                     continue
                 if x in OUTSIDE:
                     n_out += 1
@@ -308,7 +315,7 @@ def main():
                 cands = {x, 'Becoming.' + x} | {ns + '.' + x for ns in (section_ns, table_ns) if ns}
                 hits = sorted(c for c in cands if c in known)
                 if not hits:
-                    fail.append('%s: Lean name %s is not in receipt %s' % (ch.name, x, receipt.parent.name))
+                    fail.append('%s: Lean name %s is not in receipt %s' % (ch.name, x, receipt_label))
                 elif len(hits) > 1:
                     fail.append('%s: Lean name %s is ambiguous: %s' % (ch.name, x, ', '.join(hits)))
         if not n_d:
@@ -370,7 +377,7 @@ def main():
           % ('FAILED' if fail else 'ok', len(prov['files']), len(rel_ids), n['flagged'],
              n_entries, ', '.join('%s %d' % kv for kv in sorted(tot.items())), n_frag, len(e_decls), len(e_recs),
              len(rows), args.chapter.name,
-             n_q, n_d, '' if fail else ' (each exact)', n_out, n_l, n_dz, n_st, receipt.parent.name, len(used_periphery)))
+             n_q, n_d, '' if fail else ' (each exact)', n_out, n_l, n_dz, n_st, receipt_label, len(used_periphery)))
     for x in sorted(used_periphery):
         print('  periphery:', x)
     sys.exit(1 if fail else 0)

@@ -124,14 +124,12 @@ That definable properties are kept by isomorphisms of structures is standard mod
 | proof | [GrammarMap.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarMap.lean) | — |
 | proof | [Grammar.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Grammar.lean) | — |
 | proof | [Space.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Space.lean) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261029T081505.616437Z/verification.json) | — |
 | integration | [BECOMING-RENEWAL-READING.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/mirror/BECOMING-RENEWAL-READING/README.md) (generated mirror); its history names sections [440](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/mirror/BECOMING-RENEWAL-READING/440.md), [447](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/mirror/BECOMING-RENEWAL-READING/447.md), [461](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/mirror/BECOMING-RENEWAL-READING/461.md) | — |
 | integration | [DESIGN.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/world-representation/DESIGN.md) | — |
 | integration | [REVIEW-WRT.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/world-representation/REVIEW-WRT.md) | — |
 | integration | [REVIEW-WRT2.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/world-representation/REVIEW-WRT2.md) | — |
 | statement | [01-ROOT.md](../../chapters/01-ROOT.md) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261029T142634.455566Z/verification.json) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261029T184601.050950Z/verification.json) | — |
+| receipt | [becoming-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json) | — |
 
 Aliases: `The World's representation theorem`, `世界之表示定理`, `the occurrence model`, `出现模型`, `the grammar kept by correspondence`, `Becoming.World.reidentify_carries`, `Becoming.World.standingAt_alike`, `Becoming.World.balance_needs_conservation`, `Becoming.World.ofConservationForm_conserves`, `Becoming.World.falls_exhaust`
 

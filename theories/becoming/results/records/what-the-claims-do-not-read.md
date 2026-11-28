@@ -60,12 +60,12 @@ The doing/allowing and agent-relative distinctions in ethics, which outcome-only
 | Role | Source | Declarations |
 |---|---|---|
 | proof | [Lexical.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Lexical.lean) | `Becoming.Lexical.Above.agent_adjoined`, `Becoming.Lexical.Above.congr_left`, `Becoming.Lexical.Above.congr_right`, `Becoming.Lexical.BasicPriority.same_claims_alike`, `Becoming.Lexical.Included.congr`, `Becoming.Lexical.StrictIncluded.congr` |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261022T064310.304329Z/verification.json) | — |
 | integration | [BECOMING-RENEWAL-READING.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/mirror/BECOMING-RENEWAL-READING/README.md) (generated mirror); its history names section [344](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/mirror/BECOMING-RENEWAL-READING/344.md) | — |
 | integration | [BECOMING-SIGNIFICANCE-REVIEW.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/BECOMING-SIGNIFICANCE-REVIEW.md) | — |
 | integration | [passages.json](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/zhonghua/passages.json) | — |
 | statement | [CIVILIZATION-THOUGHT-AND-BECOMING.md](../../history/CIVILIZATION-THOUGHT-AND-BECOMING.md) | — |
 | statement | [THE-THEORY-OF-BECOMING.md](../../history/THE-THEORY-OF-BECOMING.md) | — |
+| receipt | [becoming-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json) | — |
 
 Aliases: `What the claims do not read, the comparison cannot weigh`, `主张所不读者，比较不能权衡`, `Becoming.Lexical.Included.congr`
 

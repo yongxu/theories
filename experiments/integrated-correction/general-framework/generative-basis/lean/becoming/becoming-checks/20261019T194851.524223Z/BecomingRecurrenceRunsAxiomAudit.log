@@ -1,9 +1,0 @@
-'Becoming.RecurrenceRuns.lossless_iff_returns' does not depend on any axioms
-'Becoming.RecurrenceRuns.merges_loses' does not depend on any axioms
-'Becoming.RecurrenceRuns.kept_lossless' does not depend on any axioms
-'Becoming.RecurrenceRuns.kept_never_returns' does not depend on any axioms
-'Becoming.RecurrenceRuns.kept_loses_beginning' does not depend on any axioms
-'Becoming.RecurrenceRuns.kept_unlisted' does not depend on any axioms
-'Becoming.RecurrenceRuns.keptRun' does not depend on any axioms
-'Becoming.RecurrenceRuns.keptRun_present' does not depend on any axioms
-'Becoming.RecurrenceRuns.return_keeps_history' does not depend on any axioms

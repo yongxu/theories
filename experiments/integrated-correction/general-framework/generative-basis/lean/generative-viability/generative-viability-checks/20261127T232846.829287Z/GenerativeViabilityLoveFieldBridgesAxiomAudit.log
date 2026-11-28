@@ -1,8 +1,0 @@
-'GenerativeViability.l2_stochastic_care_field_capacity_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GenerativeViability.l2_assimilation_coarse_defect_vs_plural_refinement' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-'GenerativeViability.l3_intrusive_definition_disturbs_other_vs_commuting_care' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-'GenerativeViability.love_field_cross_layer_periodic_table' depends on axioms: [propext, Classical.choice, Quot.sound]
