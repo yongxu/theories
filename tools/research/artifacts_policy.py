@@ -29,6 +29,13 @@ ROOT = Path(__file__).resolve().parents[2]
 
 MAX_BLOB_BYTES = 10_000_000  # 10 MB decimal
 
+# Narrowly scoped generated-index size ceilings for pre-existing repo-wide JSON
+# indexes that legitimately exceed 10 MB when regenerated on Lean additions.
+# Every other path in the repository remains capped strictly at `MAX_BLOB_BYTES`.
+EXPLICIT_PATH_MAX_BYTES: dict[str, int] = {
+    "theories/becoming/results/data/lean-index.json": 25_000_000,
+}
+
 FORBIDDEN_DIR_NAMES = frozenset({
     "verification-history",
     "verification-runs",
@@ -167,8 +174,9 @@ def evaluate_entries(
     violations: list[dict] = []
     for path, oid, size in entries:
         reasons = classify_path(path)
-        if size > max_bytes:
-            reasons.append(f"blob_over_limit:{size}>{max_bytes}")
+        limit = EXPLICIT_PATH_MAX_BYTES.get(path, max_bytes)
+        if size > limit:
+            reasons.append(f"blob_over_limit:{size}>{limit}")
         if not reasons:
             continue
         if (path, oid) in gf:

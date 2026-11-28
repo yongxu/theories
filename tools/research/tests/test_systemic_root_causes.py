@@ -53,6 +53,7 @@ class VerifierDashOSafetyTests(unittest.TestCase):
             ROOT / "tools/research/atlas_index.py",
             ROOT / "tools/research/gate.py",
             ROOT / "tools/research/artifacts_policy.py",
+            ROOT / "tools/research/evidence_migration.py",
             ROOT / "tools/research/run_experiment_tests.py",
             ROOT / "tools/research/tests/test_map_sheet.py",
             ROOT / "tools/research/tests/test_the_map.py",
@@ -271,6 +272,31 @@ class ArchitectureSvgSingleSourceTests(unittest.TestCase):
             self.assertIn(f"{rt['tests']} tests" if lang == "en" else f"{rt['tests']} 单测", svg)
             for stale in ("444 closure", "423 core", "19-module", "39 tests", "444 闭包", "423 核心", "19 模块", "39 单测"):
                 self.assertNotIn(stale, svg, f"stale count {stale!r} leaked into {lang} SVG")
+
+
+class EvidenceMigrationSafetyTests(unittest.TestCase):
+    def test_classify_snapshot_separates_authored_proof_receipt_and_disposable(self) -> None:
+        from tools.research import evidence_migration as em
+        self.assertEqual(
+            em.classify_snapshot_entry("x/review-checks/HM.lean", None),
+            "authored_or_proof_in_snapshot",
+        )
+        self.assertEqual(
+            em.classify_snapshot_entry(
+                "x/foo-checks/2026/a.json",
+                {"ref_records": ["r1"], "roles": ["receipt"], "binding_records": ["r1"], "canonical_records": []},
+            ),
+            "receipt_bound_snapshot",
+        )
+        self.assertEqual(
+            em.classify_snapshot_entry("x/foo-checks/2026/debug.log", None),
+            "disposable_snapshot_artifact",
+        )
+
+    def test_rehearse_export_refuses_destination_inside_repo(self) -> None:
+        from tools.research import evidence_migration as em
+        with self.assertRaises(ValueError):
+            em.rehearse_clean_export(ROOT, ROOT / "tmp/illegal-in-repo-export", run_checks=False)
 
 
 if __name__ == "__main__":
