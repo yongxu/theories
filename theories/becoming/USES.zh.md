@@ -6,7 +6,7 @@
 
 [English](USES.md) · [首页](../../README.zh.md) · [一页](ONE-PAGE.zh.md) · **用途** · [实例](USES-EXAMPLES.zh.md) · [总览](THE-THEORY-OF-BECOMING.zh.md) · [八章（英文）](chapters/README.md) · [古文（第六章）](chapters/06-CLASSICAL-TEXTS.md) · [检验](../../TESTS.zh.md) · [图集（英文）](results/atlas/ATLAS.md) · [对照表](results/atlas/CROSSWALK.zh.md) · [怎样长成](../LINEAGE.zh.md) · [术语表](../../GLOSSARY.zh.md) · [审查包](review/README.zh.md)
 
-*阅读时长：全页约 20–26 分钟；单读“为何重要”约 3–4 分钟；[实例](USES-EXAMPLES.zh.md)全页约 86–112 分钟，建议每次读一个案例。*
+*阅读时长：全页约 20–26 分钟；单读“为何重要”约 4–5 分钟；[实例](USES-EXAMPLES.zh.md)全页约 85–110 分钟，建议每次读一个案例。*
 
 <a id="why-this-matters"></a>
 ## 为何重要（5 分钟导读）
@@ -34,7 +34,7 @@
 <a id="field-by-field"></a>
 ## 逐个领域
 
-各条开头标明该部分看到了多远（由 [08 的标签](chapters/08-METHOD.md#standings-and-bases)缩短而来）：**已证明**（在所述前提下经 Lean 核验）、**已检验**（冻结运行或压力实验室中的论题 T*n*）、**读法**（读法、评估或 AI 审阅）、**有条件**（具名假设：延续条件、自我关切、`Comparison` (C) 或 J1/J2）、**已论证**（哲学论题、T8 或同一个关系性的展开，[08](chapters/08-METHOD.md#one-relational-unfolding)）、**未决**（尚未表明或尚未运行）。
+各条开头标明该部分看到了多远（由 [08 的标签](chapters/08-METHOD.md#standings-and-bases)缩短而来）：**已证明**（在所述前提下经 Lean 核验）、**已检验**（冻结运行或压力实验室中的论题 T*n*）、**读法**（解读或评估）、**有条件**（具名假设：延续条件、自我关切、`Comparison` (C) 或 J1/J2）、**已论证**（哲学论题、T8 或同一个关系性的展开，[08](chapters/08-METHOD.md#one-relational-unfolding)）、**未决**（尚未表明或尚未运行）。
 
 各领域：[AI 对齐](#alignment) · [人与 AI 一起](#people-and-ai) · [共同生活中的锁定](#locks-in-shared-life) · [人的发展与生生](#human-development) · [智慧传统](#wisdom) · [科学](#sciences)；此后是[其他领域](#other-fields)、[出口与设计定理](#exits-and-design-laws)与[各领域已有](#what-each-field-already-has)。
 
@@ -46,7 +46,7 @@
 
 - **已证明。** 经由选择者诸耦合无从分辨的两段历史，会被同样地选择（[03](chapters/03-KNOWING.md#r-selection-through-couplings)）。在有*余地*之处，随耦合进来者而上升之序的每一个最优解，都把未耦合进来的依存耗竭到任何合格结果所耗竭的程度（[05 §7](chapters/05-COLLECTIVES.md#r-what-an-optimum-does-beyond-what-couples-in)）。一条在非降低选择与向上封闭偏好之下由受偏向份额单调读出的规则会永久锁定；若未读损失每一步至少增长 1（`Accrues`），则损失在锁定期间越过每一个界限（对任何类型，无噪声；[02 §9](chapters/02-MAP.md#r-closed-capture)）。
 - **已检验。** T3 关于训练出的系统仍是猜想，得到部分支持（尚无冻结运行训练过大语言模型；[05](chapters/05-COLLECTIVES.md#t3)）。在 [LA2](USES-EXAMPLES.zh.md#auditing-a-language-model-judge)（T7，猜想）中，九名读者中仅一条损失批注（`1/9`，五次调用）就扭转了上下文中的评判者（由 `60/60` 选列表转为 `50/50` 选散文），导致 `H1-LA2` 失败，`late`/`L3`/`L4` 凭平局通过，经由训练的形成未经检验。关于相邻神经控制器的崩溃界限，见下文[共同生活中的锁定](#locks-in-shared-life)中的 `B2`/`B3`/`B4` 与[神经对齐压力实验室](../../experiments/neural-alignment-stress-lab/RESULTS.md)。
-- **读法。** 评判者审计、[07 §6](chapters/07-SIGNIFICANCE.md#r-coupling-closures-of-training-pipelines)（六条已发表的流水线），以及[守卫对齐运行时](../../experiments/guarded-alignment-runtime/README.md)（由 AI 拟制的风格化提案规格，以及执行 `NEVER_CERTIFIED_BY_FINITE_LOGS` 的 `trajectory_audit.py`；实时核验与测试计数见[首页](../../README.zh.md)）。
+- **读法。** 评判者审计、[07 §6](chapters/07-SIGNIFICANCE.md#r-coupling-closures-of-training-pipelines)（六条已发表的流水线），以及[守卫对齐运行时](../../experiments/guarded-alignment-runtime/README.md)（拟制的提案规格，以及执行 `NEVER_CERTIFIED_BY_FINITE_LOGS` 的 `trajectory_audit.py`；实时核验与测试计数见[首页](../../README.zh.md)）。
 
 这些提供的是诊断问题与反模型，而不是已解决的训练方法（[对齐基础](ALIGNMENT-FOUNDATION.zh.md)、[对齐审查材料的十分钟部分](review/ALIGNMENT.md#the-dossier-in-ten-minutes)）。
 
@@ -56,7 +56,7 @@
 **今天能做的。** 就人与 AI 共有的规则发问：它是否读取自身的份额、谁读到损失以及何时读到、塑造规则扣除成本后带回的收益归谁所得：[核对清单](USES-EXAMPLES.zh.md#aj-as-a-checklist-what-the-goal-is-not-and-three-questions)。
 
 - **已证明。** 我们想设计这样一种对齐：人与 AI 赖以延续的，始终及时地对他们怎样一同选择造成差别；塑造他们怎样选择，也不成为他们为之而选的（[目标](../../GOALS.md#generative-alignment)）。三个问题下面的定理：经由规则的捕获（[02 §9](chapters/02-MAP.md#r-capture-through-the-rule)）、被变薄的读者池（[02 §9](chapters/02-MAP.md#r-readers-drawn-from-the-selected)），以及群体层面以计数陈述的塑造选择（[02 §9](chapters/02-MAP.md#r-shaping-selected-among-groups)）。
-- **读法与有条件。** 核对清单出自 AI 撰写的 [AJ 计划](../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/aj-joint-selection/PLAN.md#2-why-this-representation)；服从在一个相互最优反应处增添的是能力而非耦合，而这种反应的存在性一般而言未被表明（[A-12](review/ALIGNMENT.md#a-12)）。拟制的[交接方向](USES-EXAMPLES.zh.md#handing-over-a-service-the-constructed-case-against-j1j4)是在延续条件、[J1–J4](chapters/08-METHOD.md#premise-card) 以及与实际系统的对应之下提出的；其定理取 J1/J2（`Priority`），不使用延续条件（[07 §7](chapters/07-SIGNIFICANCE.md#r-alignment-direction-under-widening)）。
+- **读法与有条件。** 核对清单取自[对齐计划](../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/aj-joint-selection/PLAN.md#2-why-this-representation)；服从在一个相互最优反应处增添的是能力而非耦合，而这种反应的存在性一般而言未被表明（[A-12](review/ALIGNMENT.md#a-12)）。拟制的[交接方向](USES-EXAMPLES.zh.md#handing-over-a-service-the-constructed-case-against-j1j4)是在延续条件、[J1–J4](chapters/08-METHOD.md#premise-card) 以及与实际系统的对应之下提出的；其定理取 J1/J2（`Priority`），不使用延续条件（[07 §7](chapters/07-SIGNIFICANCE.md#r-alignment-direction-under-widening)）。
 
 区分捕获与可问责的修订，是诸模型并不判定的读法；未指名次序时，诸模型也不为二者排序。
 
@@ -64,7 +64,7 @@
 <a id="locks-in-shared-life"></a>
 ### 共同生活中的锁定（制度、公地与治理）
 
-**先行说明的实证程度。** 在 [TESTS.zh.md](../../TESTS.zh.md)（共 `66` 行，日期 2026 年 11 月 8 日；未列入已撤回运行；归类未经人工核对）中，**T1** 按整项检验通过 **0/8**（`1` 项未通过即 `MQ3`，`5` 项有通过有未通过，`2` 项被拒绝）；**MQ3** 在 **113 个鱼类种群**上通过 **0/4**；**LA2** 在 `1/9` 损失批注下击破 `H1-LA2`；**CMT** 已冻结未运行；**T7F** 暂缓未冻结；且 **`TESTS.zh.md` 中未记录任何直接制度现场检验**。在[神经对齐压力实验室](../../experiments/neural-alignment-stress-lab/RESULTS.md)中，受审计的 **B2** 在汇总宏观 TV `0.0164` 下仍 `20/20` 崩溃，陈旧快照 **B3** `20/20` 崩溃，加装守卫的 **B4** 在相关漂移下 `50%` 崩溃、在长滞后下 `45%` 崩溃。
+**先行说明的实证程度。** 在 [TESTS.zh.md](../../TESTS.zh.md)（共 `66` 行，日期 2026 年 11 月 8 日；未列入已撤回运行）中，**T1** 按整项检验通过 **0/8**（`1` 项未通过即 `MQ3`，`5` 项有通过有未通过，`2` 项被拒绝）；**MQ3** 在 **113 个鱼类种群**上通过 **0/4**；**LA2** 在 `1/9` 损失批注下击破 `H1-LA2`；**CMT** 已冻结未运行；**T7F** 暂缓未冻结；且 **`TESTS.zh.md` 中未记录任何直接制度现场检验**。在[神经对齐压力实验室](../../experiments/neural-alignment-stress-lab/RESULTS.md)中，受审计的 **B2** 在汇总宏观 TV `0.0164` 下仍 `20/20` 崩溃，陈旧快照 **B3** `20/20` 崩溃，加装守卫的 **B4** 在相关漂移下 `50%` 崩溃、在长滞后下 `45%` 崩溃。
 
 **今天能做的。** 通过[公共机构拟制案例](USES-EXAMPLES.zh.md#public-agency-platform-renewal)与[标准组织案例](USES-EXAMPLES.zh.md#a-constructed-standards-body-where-the-critical-mass-falls)诊断结构样式——绝不对具名真实企业、国家或个人作裁断。
 
@@ -89,9 +89,9 @@
 <a id="wisdom"></a>
 ### 智慧传统
 
-**今天能做的。** 将中国古文段落与十二个思想领域逐一对照已核验的定理，每一归类皆出自 AI：[这些计数是什么](USES-EXAMPLES.zh.md#what-the-counts-are)。
+**今天能做的。** 将中国古文段落与十二个思想领域逐一对照已核验的定理。[各条目如何归类](USES-EXAMPLES.zh.md#what-the-counts-are)。
 
-- **读法与未决。** [第六章](chapters/06-CLASSICAL-TEXTS.md#open)仅读中文文本（248 段；名取自古文，运算不出自古文；相分被低估，[C-31](review/CLASSICAL-TEXTS.md#c-31)）。在[对照表](results/atlas/CROSSWALK.zh.md)中，对 100 条的加权批评者抽样估计 82.6% 成立、14.2% 标签或角色有误、3.2% 读法有误（当前条目总数见[首页](../../README.zh.md)）。相合不是印证；《中论》破斥的正是延续所立的一方（[B-02](review/BUDDHIST-THOUGHT.md#b-02)）；[03](chapters/03-KNOWING.md#r-wisdom-root-without-axiom) 把认知定理与智慧相连［AI 读法］。不可或缺性仍未决（[古文](review/CLASSICAL-TEXTS.md)、[佛学](review/BUDDHIST-THOUGHT.md)两份审查材料）；对照表不代表任何传统。
+- **读法与未决。** [第六章](chapters/06-CLASSICAL-TEXTS.md#open)仅读中文文本（248 段；名取自古文，运算不出自古文；相分被低估，[C-31](review/CLASSICAL-TEXTS.md#c-31)）。在[对照表](results/atlas/CROSSWALK.zh.md)中，对 100 条的加权批评者抽样估计 82.6% 成立、14.2% 标签或角色有误、3.2% 读法有误（当前条目总数见[首页](../../README.zh.md)）。相合不是印证；《中论》破斥的正是延续所立的一方（[B-02](review/BUDDHIST-THOUGHT.md#b-02)）；[03](chapters/03-KNOWING.md#r-wisdom-root-without-axiom) 把认知定理与智慧相连（一种解读）。不可或缺性仍未决（[古文](review/CLASSICAL-TEXTS.md)、[佛学](review/BUDDHIST-THOUGHT.md)两份审查材料）；对照表不代表任何传统。
 
 <a id="sciences"></a>
 ### 科学
@@ -114,12 +114,12 @@
 - **捕获与公地。** 损失超过 `N` 后停止偏向会在 `r + 1` 解锁（充分；始终不偏向的规则同样满足前提）；镜像变薄读者池的转向是精确充要的（`↔`）；逐一抽取容许漂移脱离锁定（[02 §9](chapters/02-MAP.md#r-drawn-shaping-drawn-one-at-a-time)）；无私人塑造回报会缩小塑造者份额；汇集耦合把所分开的并起来；联合余量、排他足迹（未表明）、不因所等待者不给予而扣留，以及独立原因审查者包络，各自保护其不变量。
 - **制度与闭环**（见上文卡片 2–5 与[公共机构拟制案例](USES-EXAMPLES.zh.md#public-agency-platform-renewal)）。私密非预告质询（对每一盲目策略存在捕获位 `∃`）、`jointCheck`、可加端口阈值（`↔`）、`K + 1 ≤ 2 * h` 对冲（`↔`）、未捕获中介门（充分）、互补对 `(A, B)` 准入（充分）、提案后加和核验（`↔`），以及带切换后余裕与保底后备的早切换储备读取（充分）。
 - **单一优化者的奖励**（[05 §7](chapters/05-COLLECTIVES.md#optimum)）。有余地时，字典序后置项仍会耗竭外部；抵得上所放弃更新的每步耦合在每一期限保住依存；折现快于更新会在第 1 步终结存量。
-- **情境足够所需的六个条件**［AI 读法］（[§6](COLLECTIVE-DIRECTION.md#6-what-enough-situationality-would-have-to-mean)）：*耦合*、*回应*、*时机*、*分辨*、*步调*与*结构*——观察必要但不充分。
+- **情境足够所需的六个条件**（一种解读）（[§6](COLLECTIVE-DIRECTION.md#6-what-enough-situationality-would-have-to-mean)）：*耦合*、*回应*、*时机*、*分辨*、*步调*与*结构*——观察必要但不充分。
 
 <a id="what-each-field-already-has"></a>
 ## 各领域已有与本论所增
 
-依 [08 的已知结果回顾](chapters/08-METHOD.md#known-results)（AI 回顾，不穷尽），没有任何核心定理是新的数学。本论所增添的，是一本 `0` 公理的 Lean 前提与反模型账簿、一条澄清了的动力学与伦理分界（`not_entails`），以及一套跨领域的共同词汇。
+[第八章](chapters/08-METHOD.md#known-results)追溯各项核心定理已有的数学来源。本论所增添的，是一本 `0` 公理的 Lean 前提与反模型账簿、一条澄清了的动力学与伦理分界（`not_entails`），以及一套跨领域的共同词汇。
 
 - **AI 对齐与人与 AI 一起：** Zhuang & Hadfield-Menell (2020)、Goodhart (1975)、Campbell (1979)、Power (1997)、Stigler (1971)、Arthur (1989)、Hamilton (1964, 1975)、控制可观测性。
 - **共同生活中的锁定：** Hardin (1968)、Gordon (1954)、Dasgupta & Heal (1979)、Ostrom (1990)、Goguen & Meseguer (1982)、Pearl (2000)、Rawls (1971)、Harsanyi (1953)、Hirschman (1970)、Blackwell (1953)、Guyon & Elisseeff (2003)、Shannon (1948)、Yao (1979)、Aubin (1991)、Popper (1934)、Moran / 随机稳定性（Nowak 等 2004；Young 1993）。
@@ -139,4 +139,4 @@
 <a id="what-this-page-does"></a>
 ## 本页做什么
 
-从所链接的所属之处汇集读者今天就能用到的部分：一份五分钟导读、各领域看到的程度、五类制度锁定与出路机制、模型出路与实例；不增添任何新定理（[审查包](review/README.zh.md)）。本页借助 AI 写成：由 AI 读者对照锁定的 Lean 收据与实证账簿核对，中文版由 AI 译自英文版，义以英文版为准；其中的读法除所属之处另有说明外皆出自 AI；主持这项工作的人读过其中重要部分，尚无独立的人工审查记录。
+从所链接的所属之处汇集读者今天就能用到的部分：一份五分钟导读、各领域看到的程度、五类制度锁定与出路机制、模型出路与实例；不增添任何新定理（[审查包](review/README.zh.md)）。

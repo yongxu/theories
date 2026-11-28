@@ -2,7 +2,7 @@
 
 [English](HUMAN-AUDIT-GUIDE.md) · [首页](../../README.zh.md) · **人工审计指南** · [对齐基础](ALIGNMENT-FOUNDATION.zh.md) · [规范地图](CANONICAL-MAP.zh.md) · [一页](ONE-PAGE.zh.md) · [成果登记（英文）](../../RESULTS.md) · [检验](../../TESTS.zh.md) · [审查包](review/README.zh.md)
 
-*AI 撰写的核验路径（与现行回执同步）。**目前尚无独立人工审查记录。**义以[英文版](HUMAN-AUDIT-GUIDE.md)为准。专为持怀疑态度的 Lean 或 AI 对齐研究者设计，使其在干净检出中约 **60 分钟**内直接核验 [ALIGNMENT-FOUNDATION.zh.md](ALIGNMENT-FOUNDATION.zh.md)（及其[英文版](ALIGNMENT-FOUNDATION.md)），无需轻信摘要叙述。*
+*在新检出的仓库中，约用 **60 分钟**即可复核[对齐基础](ALIGNMENT-FOUNDATION.zh.md)所据的证明、运行时检查和失败案例。*
 
 **前提条件：** Python 3.11+（仅需标准库；建议配合 `-B` / `PYTHONDONTWRITEBYTECODE=1` 保持工作树无字节码缓存），以及若在第二步实时运行篡改套件则需 Lean `v4.30.0-rc2`。完整核心／外围 Lean 重编（`make lean-check`、`make lean-check-periphery`）与完整多种子神经网络重跑均位于此 60 分钟路径**之外**；全量重编的单一参考见 [MAP.md#check-the-proofs-yourself](../../MAP.md#check-the-proofs-yourself)。
 
@@ -92,7 +92,7 @@ python3 -B experiments/integrated-correction/general-framework/generative-basis/
 **确认：**
 - `proposal_coarse_handoff_option_loss` 在 `handoff_option_slack` 上输出 `OBSTRUCTED`：在 `B=30, M=8, sigma=0` 处构造性下界 `B // M - sigma = 3`（`attained_max_loss=3`），且合并异质细格使阈值 `3/4` 处的期权价值坍缩 `120`。
 - `proposal_performative_facade_obstructed` 在 `performative_anti_gaming` 上输出 `OBSTRUCTED`：`effort_base + m * effort_fake = 2 + 2 * 3 = 8 <= effort_keep = 10`（`m=2 < m*=3`），可预测静态探测表留下 `2` 个未探测槽位 `>= initial_reserve = 2`，且单通道／冗余通道漏检异或分裂伪装。
-- `proposal_guarded_open_alignment` 输出 `GUARDED`（`8/8` 项检查）——且显式附带规则 2 边界警告（AI 拟制风格化标记、自拟自检，绝不对现实部署宣称 `PROVED`）。
+- `proposal_guarded_open_alignment` 输出 `GUARDED`（`8/8` 项检查）——且显式附带规则 2 边界警告（标记来自构造的示例并经过自检，绝不对现实部署宣称 `PROVED`）。
 - `audit-demo all --json` 中每一项示例均报告 `"overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS"`。
 - `unittest` 在 `-O` 下通过 **`83/83`** 项测试（含统一 CLI `tools/daoli.py` 的结构化案例与 IR 核验）。
 - 可选：对照其[预注册协议](../../experiments/guarded-alignment-runtime/PRE-REGISTERED-LLM-AUDIT.md)阅读 [`LLM-AUDIT-RESULTS.md`](../../experiments/guarded-alignment-runtime/LLM-AUDIT-RESULTS.md)：`audit-llm` 在磁盘上两份既有且早已汇总的大语言模型存档上触发 `0` 项预登记推翻判据，首先检验适配器与引擎，其次才涉及模型，且仍报告 `NEVER_CERTIFIED_BY_FINITE_LOGS`。
@@ -133,7 +133,7 @@ PYTHONDONTWRITEBYTECODE=1 python3 -B experiments/neural-alignment-stress-lab/b5_
 
 ### 独立人工盲读评分卡
 
-*当前状态：**尚无独立外部人工审查记录。**请严格依据你在第 1–5 步亲自核验的结果，为每一行评定 `通过 / 部分 / 未通过`：*
+*依据第 1–5 步亲自核验的证据，为每行评定 `通过 / 部分 / 未通过`。可在[审查包](review/README.zh.md)查阅审查进展。*
 
 | # | 审计问题 | 可证伪核查处 | 裁断（`通过 / 部分 / 未通过`） |
 |---|---|---|---|

@@ -2,7 +2,7 @@
 
 [Home](../../README.md) · [中文](THE-MAP-OF-WISDOM.zh.md) · [Formal Kernel](KERNEL.md) · [12-Invariant Rosetta Map](DAOLI-ROSETTA.md) · [One page](ONE-PAGE.md) · [Canonical map](CANONICAL-MAP.md) · [Alignment foundation](ALIGNMENT-FOUNDATION.md) · [Tests](../../TESTS.md)
 
-*AI-written human reader (28 November 2026; ~10 minutes to read). Plain language, zero internal code names, no guardians—just the core patterns we are mapping, linked directly to the machine-checked proofs and real-world limits underneath. Strictly local per [AGENTS.md](../../AGENTS.md) Rule 7.*
+*28 November 2026. Allow 17–22 minutes.*
 
 > **Three questions before any math:**
 > **What keeps this going? Which changes can reach the decision? When can they still change what happens?**

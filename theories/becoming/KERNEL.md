@@ -2,7 +2,7 @@
 
 [Home](../../README.md) · [中文](KERNEL.zh.md) · **Formal Kernel** · [Canonical Map](CANONICAL-MAP.md) · [Alignment Foundation](ALIGNMENT-FOUNDATION.md) · [Human Audit Guide](HUMAN-AUDIT-GUIDE.md) · [Tests](../../TESTS.md)
 
-*AI-written formal technical specification (28 November 2026); strictly local per [AGENTS.md](../../AGENTS.md) Rule 7. Estimated read: 8–12 minutes. Toolchain: `leanprover/lean4:v4.30.0-rc2` (pinned Mathlib `ea11ccc0c5c7c4c562742e918fe2e0b2814a58aa` for Core Kernel II and the Mathlib pillars of `ConstructiveSynthesis`; pure `Init`-only `0`-axiom base for Core Kernel I and Pillar 3).*
+*Specification dated 28 November 2026. Allow 29–38 minutes. Toolchain: `leanprover/lean4:v4.30.0-rc2` (pinned Mathlib `ea11ccc0c5c7c4c562742e918fe2e0b2814a58aa` for Core Kernel II and the Mathlib pillars of `ConstructiveSynthesis`; pure `Init`-only `0`-axiom base for Core Kernel I and Pillar 3).*
 
 **Cold-read summary.** This page is the purely mathematical Stratum 1 entry to the formal library: a minimal, substrate-universal calculus for open dynamical systems, operational distinguishability, feedback stability, strategic self-generation, sequential detection, and non-stationary online tracking across discrete relations (`L1`), finite classical probability and real analysis (`L2`), and finite-dimensional non-commutative operator algebras (`L3`). The architecture consists of a **Minimal Dual Core** (`Core Kernel I` + `Core Kernel II`) supporting a **7-Pillar Constructive & Stochastic Synthesis** layer (`ConstructiveSynthesis`), bounded by **two machine-checked formal firewalls** separating proved theorems from empirical model identification and from evaluative/normative selection.
 

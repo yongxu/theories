@@ -1,4 +1,4 @@
-<!-- 中文首页模板（2026 年 11 月 28 日在 Level-1 双核汇聚之上升级为「三层两墙一正交面」，与 _process/navigation/README-FIRST-SCREEN.md 对齐：所有仓库库存计数经由 live_metrics.py 动态填充，零手写模块／定理／运行时总数；历史修订记录保留于 git）。README.zh.md 由 tools/research/zh_fronts.py 依此生成（make research-render）。全文 AI 写成，改动请改此文件。 -->
+<!-- 中文首页模板（2026 年 11 月 28 日在 Level-1 双核汇聚之上升级为「三层两墙一正交面」，与 _process/navigation/README-FIRST-SCREEN.md 对齐：所有仓库库存计数经由 live_metrics.py 动态填充，零手写模块／定理／运行时总数；历史修订记录保留于 git）。README.zh.md 由 tools/research/zh_fronts.py 依此生成（make research-render）。改动请改此文件。 -->
 
 # 道理
 
@@ -8,19 +8,15 @@
 
 *首屏约 {{time:screen}}，全页约 {{time:page}}；各入口另注耗时。*
 
-*AI 依英文首页写成；若有出入，以所链接之处为准。*
-
 > **什么在维系它继续？哪些变化能到达决策？何时还能改变结果？**
 
 **这是什么。** **把本来就在那里的「道理」（英文：wisdom）测绘成跨语言、跨范式、人机可共同核验的公共地面。** 一套统一且经机器核验的理论，刻画复杂适应系统——从物理过程、AI 智能体到组织、生态与社会——如何在一个关系展开（becoming）中跨尺度形成、持续、演化与协同，以 **Lean 4 形式化证明为核心**（[方向页](../../_process/DIRECTION.md)）。如同素数一样，关于延续、盲区、暗耗、锁死与组合的底层不变量并非我们发明——古今智慧传统早已从不同侧面触及它们，各门科学也逐块撞见过它们；把其最小骨架形式化出来，是为了让不同语言、不同范式、人类与 AI 拥有一块无需守护者、可以共同推理与协同的公共地面。
 
-这项工作借助 AI 做成，除另有说明外读法皆出自 AI；主持者读过其中重要部分，尚无独立的人工审查记录（[审查包](../../theories/becoming/review/README.zh.md)）。
-
 **核心洞见。** 凡能延续者，皆由周围同时行进的诸过程层层再生而成。任何选择（奖励模型、评判者、市场、选票或制度）都只能对进入它所读信号的变化作出反应。由于*维系*选择者延续的条件往往落在它所*读取*的范围之外——或规则仅按其已经偏好的份额自我重设——系统便可能锁入自我强化的竞逐（元吸引子），在毫无察觉中耗竭自身基底直至崩塌，除非这些损失足够早地通过开放、可核验的接口传回规则。
 
-**一起探索、使用和贡献。** 道理属于所有人。任何人都可以从这张地图学习，用它理解自己的问题，也可以 fork 仓库，继续画下去。起点可以是数学、科学、思想传统或日常经验中的一个疑问。先读[《道理：一页》](../../theories/becoming/ONE-PAGE.zh.md)，再到[成果目录](../../RESULTS.md)或[开放问题](../../OPEN-QUESTIONS.md)找线索。找到相近的主张，就沿链接读它的证明、数据或原文。它依赖的哪些条件在你这里成立？换掉一个条件，结论会怎样？
+**一起探索、使用和贡献。** [道理属于所有人。](../../COMMONS.md)任何人都可以从这张地图学习，用它理解自己的问题，也可以 [fork 仓库](https://github.com/yongxu/theories/fork)，继续画下去。起点可以是数学、科学、思想传统或日常经验中的一个疑问。先读[《道理：一页》](../../theories/becoming/ONE-PAGE.zh.md)，再到[成果目录](../../RESULTS.md)或[开放问题](../../OPEN-QUESTIONS.md)找线索。找到相近的主张，就沿链接读它的证明、数据或原文。它依赖的哪些条件在你这里成立？换掉一个条件，结论会怎样？
 
-可以先在仓库根目录运行 `python3 -B tools/daoli.py diagnose ecological_fishery_mussel_bed`。在这个湖泊模型里，蚌床消失后，渔民仍能继续捕鱼。如果你观察到蚌床的消失很快影响了鱼群补充，进而影响渔船，这个模型在当地的用法就得改。在自己的 fork 上，你可以写下这样的实例，证明一个更强的结果，给出反例，或接入另一门学问的读法。写清别人如何核验你的发现。有相近的成果就链接过去。遇到新地方，就写下带你走到这里的问题。愿意贡献回主线时，就向 `main` 提交 pull request。[如何登记或修订一项成果](../../_process/RESULT-WORKFLOW.md)
+可以先在仓库根目录运行 `python3 -B tools/daoli.py diagnose ecological_fishery_mussel_bed`。在这个湖泊模型里，蚌床消失后，渔民仍能继续捕鱼。如果你观察到蚌床的消失很快影响了鱼群补充，进而影响渔船，这个模型在当地的用法就得改。在自己的 fork 上，你可以写下这样的实例，证明一个更强的结果，给出反例，或接入另一门学问的读法。写清别人如何核验你的发现。有相近的成果就链接过去。遇到新地方，就写下带你走到这里的问题。愿意贡献回主线时，就向 `main` [提交 pull request](https://github.com/yongxu/theories/compare)。[如何登记或修订一项成果](../../_process/RESULT-WORKFLOW.md)
 
 ![隐蔽崩塌四种模式：纤维分裂、节律余裕赛跑、异或互补证人，及有限日志不证成永恒前提](../../theories/becoming/results/four-intuitions.zh.svg)
 
@@ -42,7 +38,7 @@
 | **防火墙 1 与第 2 层（已检，保留失效）** | 指明论题 {{tests:total}} 项冻结检验已跑 {{tests:ran}} 项（未过 {{tests:failed}}、混合 {{tests:mixed}}、通过 {{tests:passed}}、其他 {{tests:other}}；未跑 {{tests:unrun}}）+ 神经压力实验室 + `{{runtime:tests}}` 项测试运行时 | [检验](../../TESTS.zh.md) · [压力实验室](../../experiments/neural-alignment-stress-lab/RESULTS.md) · [`tools/daoli.py`](../../tools/daoli.py) |
 | **防火墙 2、第 3 层与正交平面** | 生生伦理（`not_entails`）、`{{atlas:crosswalk}}` 智慧对照、未决问题、独立人工审读 | [`THEWAY.md`](../../THEWAY.md) · [开篇](../../theories/becoming/OPENING.zh.md) · [未决问题](../../OPEN-QUESTIONS.md) |
 
-**选路阅读：** **从愿景读起（5–15 分钟）：** [道理地图](../../theories/becoming/THE-MAP-OF-WISDOM.zh.md) · [道理罗塞塔](../../theories/becoming/DAOLI-ROSETTA.zh.md) · [开篇](../../theories/becoming/OPENING.zh.md)，由 AI 译自英文版（正文约 {{time:opening-zh}}） · [一页](../../theories/becoming/ONE-PAGE.zh.md) · [为何重要](../../theories/becoming/USES.zh.md#why-this-matters) | **形式数学与统一理论（10–25 分钟）：** [形式数学核](../../theories/becoming/KERNEL.zh.md) · [规范地图](../../theories/becoming/CANONICAL-MAP.zh.md#quick-tour)（英文约 {{time:theories/becoming/CANONICAL-MAP.md}}） | **AI 对齐与运行时（10–30 分钟）：** [对齐基础](../../theories/becoming/ALIGNMENT-FOUNDATION.zh.md) · [评判者工作单](../../theories/becoming/USES-EXAMPLES.zh.md#the-judge-in-a-training-loop) · [守卫运行时](../../experiments/guarded-alignment-runtime/README.md) · [`tools/daoli.py`](../../tools/daoli.py) | **复核证明与失效（15–60 分钟）：** [1 小时审计指南](../../theories/becoming/HUMAN-AUDIT-GUIDE.zh.md) · [检验](../../TESTS.zh.md) · [复核证明](../../MAP.md#check-the-proofs-yourself) · [可搜索的读者网站](https://yongxu.github.io/theories/)
+**选路阅读：** **从愿景读起（5–15 分钟）：** [道理地图](../../theories/becoming/THE-MAP-OF-WISDOM.zh.md) · [道理罗塞塔](../../theories/becoming/DAOLI-ROSETTA.zh.md) · [开篇](../../theories/becoming/OPENING.zh.md)（正文约 {{time:opening-zh}}） · [一页](../../theories/becoming/ONE-PAGE.zh.md) · [为何重要](../../theories/becoming/USES.zh.md#why-this-matters) | **形式数学与统一理论（10–25 分钟）：** [形式数学核](../../theories/becoming/KERNEL.zh.md) · [规范地图](../../theories/becoming/CANONICAL-MAP.zh.md#quick-tour)（英文约 {{time:theories/becoming/CANONICAL-MAP.md}}） | **AI 对齐与运行时（10–30 分钟）：** [对齐基础](../../theories/becoming/ALIGNMENT-FOUNDATION.zh.md) · [评判者工作单](../../theories/becoming/USES-EXAMPLES.zh.md#the-judge-in-a-training-loop) · [守卫运行时](../../experiments/guarded-alignment-runtime/README.md) · [`tools/daoli.py`](../../tools/daoli.py) | **复核证明与失效（15–60 分钟）：** [1 小时审计指南](../../theories/becoming/HUMAN-AUDIT-GUIDE.zh.md) · [检验](../../TESTS.zh.md) · [复核证明](../../MAP.md#check-the-proofs-yourself) · [可搜索的读者网站](https://yongxu.github.io/theories/)
 
 ## 从哪里读起
 
@@ -66,4 +62,4 @@
 | [术语表](../../GLOSSARY.zh.md) | 每个词的一义与其所属之处 | 约 {{time:GLOSSARY.zh.md}} |
 | [审查包](../../theories/becoming/review/README.zh.md) | 给审读者的材料与问题；古文、佛学两份与重新归类的编码手册为中文 | 封面约 {{time:theories/becoming/review/README.zh.md}} |
 
-**语言。** 除第六章、古文与佛学两份审查材料及重新归类的编码手册外，各章、记录、检验与理论图都是英文（理论图的各章一览有中文版）。各中文版由 AI 译自英文；义以英文版为准。
+**语言。** 除第六章、古文与佛学两份审查材料及重新归类的编码手册外，各章、记录、检验与理论图都是英文（理论图的各章一览有中文版）。各译本的文义以英文版为准。

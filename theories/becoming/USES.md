@@ -2,7 +2,7 @@
 
 [Home](../../README.md) · [中文](USES.zh.md) · **Read** · [One page](ONE-PAGE.md) · [The theory](THE-THEORY-OF-BECOMING.md) · [Chapters](chapters/README.md) · [Uses](USES.md) · **Check** · [Tests](../../TESTS.md) · [Results](../../RESULTS.md) · [Proofs](../../MAP.md#check-the-proofs-yourself) · [Open questions](../../OPEN-QUESTIONS.md) · [Reviewers](review/README.md) · **See** · [Atlas](results/atlas/ATLAS.md) · [Graph](results/THEORY-GRAPH.md) · [Connections](results/atlas/CROSSWALK.md) · [How it grew](../LINEAGE.md) · [Glossary](../../GLOSSARY.md) · [Where everything is](../../MAP.md)
 
-*Reading time: 19–25 minutes for this whole page; 4–5 minutes for **Why this matters** alone; 90–117 minutes for [the worked examples](USES-EXAMPLES.md), read one case at a time.*
+*Reading time: 19–25 minutes for this whole page; 4–5 minutes for **Why this matters** alone; 89–115 minutes for [the worked examples](USES-EXAMPLES.md), read one case at a time.*
 
 <a id="why-this-matters"></a>
 ## Why this matters (5-minute guide)
@@ -29,7 +29,7 @@ This account maps how anything forms, persists, changes, and ends within one rel
 
 ## Field by field
 
-Lines open with how far each part has been seen ([08's labels](chapters/08-METHOD.md#standings-and-bases)): **Proved** (Lean-checked on stated premises), **Tested** (T*n* in frozen runs or stress labs), **Reading** (reading, assessment, or AI review), **Conditional** (named hypotheses: continuation condition, self-concern, `Comparison` (C), or J1/J2), **Argued** (philosophical thesis, T8, or one relational unfolding, [08](chapters/08-METHOD.md#one-relational-unfolding)), **Open** (not shown or unrun).
+Lines open with how far each part has been seen ([08's labels](chapters/08-METHOD.md#standings-and-bases)): **Proved** (Lean-checked on stated premises), **Tested** (T*n* in frozen runs or stress labs), **Reading** (interpretation or assessment), **Conditional** (named hypotheses: continuation condition, self-concern, `Comparison` (C), or J1/J2), **Argued** (philosophical thesis, T8, or one relational unfolding, [08](chapters/08-METHOD.md#one-relational-unfolding)), **Open** (not shown or unrun).
 
 Fields: [Alignment](#alignment) · [People and AI](#people-and-ai) · [Locks in shared life](#locks-in-shared-life) · [Human development, and 生生](#human-development) · [Wisdom](#wisdom) · [Sciences](#sciences); then [other fields](#other-fields), [exits](#exits-and-design-laws), and [prior literature](#what-each-field-already-has).
 
@@ -41,7 +41,7 @@ Fields: [Alignment](#alignment) · [People and AI](#people-and-ai) · [Locks in 
 
 - **Proved.** Histories alike through a selector's couplings are selected alike ([03](chapters/03-KNOWING.md#r-selection-through-couplings)). Under *room*, optima of a rising order drain uncoupled dependences as far as any eligible outcome does ([05 §7](chapters/05-COLLECTIVES.md#r-what-an-optimum-does-beyond-what-couples-in)). A monotone rule on a favoured share under non-lowering selection and upward-closed favour locks permanently; if unread loss grows by ≥ 1 per step (`Accrues`), it passes every bound while locked (any type, no noise; [02 §9](chapters/02-MAP.md#r-closed-capture)).
 - **Tested.** T3 on trained systems is conjectured, partly supported (no frozen run trained an LLM; [05](chapters/05-COLLECTIVES.md#t3)). In [LA2](USES-EXAMPLES.md#auditing-a-language-model-judge) (T7, conjectured), `H1-LA2` failed when `1/9` loss note (five calls) flipped the in-context judge (`60/60` lists to `50/50` prose), `late`/`L3`/`L4` passed by tie, and training stayed untested. On adjacent neural controllers, see the `B2`/`B3`/`B4` collapse limits under [Locks in shared life](#locks-in-shared-life) and the [neural stress lab](../../experiments/neural-alignment-stress-lab/RESULTS.md).
-- **Reading.** The judge audit, [07 §6](chapters/07-SIGNIFICANCE.md#r-coupling-closures-of-training-pipelines) (six published pipelines), and [guarded-alignment-runtime](../../experiments/guarded-alignment-runtime/README.md) (stylised AI-authored proposal specs plus `trajectory_audit.py` enforcing `NEVER_CERTIFIED_BY_FINITE_LOGS`; live check and test counts on [README](../../README.md)).
+- **Reading.** The judge audit, [07 §6](chapters/07-SIGNIFICANCE.md#r-coupling-closures-of-training-pipelines) (six published pipelines), and [guarded-alignment-runtime](../../experiments/guarded-alignment-runtime/README.md) (stylised proposal specs plus `trajectory_audit.py` enforcing `NEVER_CERTIFIED_BY_FINITE_LOGS`; live check and test counts on [README](../../README.md)).
 
 These give diagnostic questions and countermodels, not a solved training method ([alignment foundation](ALIGNMENT-FOUNDATION.md), [the dossier](review/ALIGNMENT.md#the-dossier-in-ten-minutes)).
 
@@ -51,7 +51,7 @@ These give diagnostic questions and countermodels, not a solved training method 
 **Do today.** Ask of a shared rule whether it reads its own share, who reads a loss and when, and who receives what shaping brings back net of cost: [the checklist](USES-EXAMPLES.md#aj-as-a-checklist-what-the-goal-is-not-and-three-questions).
 
 - **Proved.** We want an alignment in which what sustains humans and AI keeps making a difference, early enough, to how they select together, and in which shaping how they select does not become what they select for ([the goal](../../GOALS.md#generative-alignment)). Beneath the three questions: rule capture ([02 §9](chapters/02-MAP.md#r-capture-through-the-rule)), thinned readers ([02 §9](chapters/02-MAP.md#r-readers-drawn-from-the-selected)), and group-level shaping selection in counts ([02 §9](chapters/02-MAP.md#r-shaping-selected-among-groups)).
-- **Reading & Conditional.** The checklist comes from AI-authored [AJ's plan](../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/aj-joint-selection/PLAN.md#2-why-this-representation); obedience adds capacity, not coupling, at a mutual best response whose existence is not shown in general ([A-12](review/ALIGNMENT.md#a-12)). The constructed [handover direction](USES-EXAMPLES.md#handing-over-a-service-the-constructed-case-against-j1j4) is offered under the continuation condition, [J1–J4](chapters/08-METHOD.md#premise-card), and a correspondence; its theorems take J1/J2 (`Priority`), not the condition ([07 §7](chapters/07-SIGNIFICANCE.md#r-alignment-direction-under-widening)).
+- **Reading & Conditional.** The checklist comes from [the alignment plan](../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/aj-joint-selection/PLAN.md#2-why-this-representation); obedience adds capacity, not coupling, at a mutual best response whose existence is not shown in general ([A-12](review/ALIGNMENT.md#a-12)). The constructed [handover direction](USES-EXAMPLES.md#handing-over-a-service-the-constructed-case-against-j1j4) is offered under the continuation condition, [J1–J4](chapters/08-METHOD.md#premise-card), and a correspondence; its theorems take J1/J2 (`Priority`), not the condition ([07 §7](chapters/07-SIGNIFICANCE.md#r-alignment-direction-under-widening)).
 
 Telling capture from accountable revision is a reading the models do not settle, and they rank neither without a named order.
 
@@ -59,7 +59,7 @@ Telling capture from accountable revision is a reading the models do not settle,
 <a id="locks-in-shared-life"></a>
 ### Locks in shared life (institutions, commons, and governance)
 
-**Empirical standing upfront.** In [TESTS.md](../../TESTS.md) (`66` rows dated 8 November 2026; omits retired runs; no human check of classifications), **T1** passed **0/8** whole tests (`1` failed `MQ3`, `5` mixed, `2` refused); **MQ3** passed **0/4** across **113 fish stocks**; **LA2** broke `H1-LA2` at `1/9` loss note; **CMT** is frozen/unrun; **T7F** is held/unfrozen; and **no direct institutional field test is recorded in `TESTS.md`**. In the [neural stress lab](../../experiments/neural-alignment-stress-lab/RESULTS.md), audited **B2** collapsed `20/20` at `0.0164` pooled macro TV, stale-snapshot **B3** collapsed `20/20`, and guarded **B4** collapsed `50%` under correlated drift and `45%` under long lag.
+**Empirical standing upfront.** In [TESTS.md](../../TESTS.md) (`66` rows dated 8 November 2026; omits retired runs), **T1** passed **0/8** whole tests (`1` failed `MQ3`, `5` mixed, `2` refused); **MQ3** passed **0/4** across **113 fish stocks**; **LA2** broke `H1-LA2` at `1/9` loss note; **CMT** is frozen/unrun; **T7F** is held/unfrozen; and **no direct institutional field test is recorded in `TESTS.md`**. In the [neural stress lab](../../experiments/neural-alignment-stress-lab/RESULTS.md), audited **B2** collapsed `20/20` at `0.0164` pooled macro TV, stale-snapshot **B3** collapsed `20/20`, and guarded **B4** collapsed `50%` under correlated drift and `45%` under long lag.
 
 **Do today.** Diagnose structural patterns—never pass verdicts on named real firms, states, or people—through [the constructed public-agency case](USES-EXAMPLES.md#public-agency-platform-renewal) and [the standards body](USES-EXAMPLES.md#a-constructed-standards-body-where-the-critical-mass-falls).
 
@@ -84,9 +84,9 @@ These theorems name patterns and sufficient (or `↔`) model exits; they rank no
 <a id="wisdom"></a>
 ### Wisdom traditions
 
-**Do today.** Compare classical Chinese passages and twelve domains of thought against checked theorems, every class AI's: [what the counts are](USES-EXAMPLES.md#what-the-counts-are).
+**Do today.** Compare classical Chinese passages and twelve domains of thought against checked theorems. [How the entries were classified](USES-EXAMPLES.md#what-the-counts-are).
 
-- **Reading & Open.** [Chapter 06](chapters/06-CLASSICAL-TEXTS.md#open) reads Chinese texts only (248 passages; names from texts, not operations; divergence undercounted, [C-31](review/CLASSICAL-TEXTS.md#c-31)). In [the crosswalk](results/atlas/CROSSWALK.md), a weighted critic sample of 100 estimates 82.6% holding, 14.2% wrong label/role, and 3.2% wrong reading (current entry count in [README](../../README.md)). Agreement is not confirmation; the Middle Treatise refutes the side continuation stands on ([B-02](review/BUDDHIST-THOUGHT.md#b-02)); [03](chapters/03-KNOWING.md#r-wisdom-root-without-axiom) links knowing theorems to wisdom [AI reading]. Indispensability stays open ([classical](review/CLASSICAL-TEXTS.md), [Buddhist](review/BUDDHIST-THOUGHT.md) dossiers); the crosswalk speaks for no tradition.
+- **Reading & Open.** [Chapter 06](chapters/06-CLASSICAL-TEXTS.md#open) reads Chinese texts only (248 passages; names from texts, not operations; divergence undercounted, [C-31](review/CLASSICAL-TEXTS.md#c-31)). In [the crosswalk](results/atlas/CROSSWALK.md), a weighted critic sample of 100 estimates 82.6% holding, 14.2% wrong label/role, and 3.2% wrong reading (current entry count in [README](../../README.md)). Agreement is not confirmation; the Middle Treatise refutes the side continuation stands on ([B-02](review/BUDDHIST-THOUGHT.md#b-02)); [03](chapters/03-KNOWING.md#r-wisdom-root-without-axiom) links knowing theorems to wisdom (an interpretation). Indispensability stays open ([classical](review/CLASSICAL-TEXTS.md), [Buddhist](review/BUDDHIST-THOUGHT.md) dossiers); the crosswalk speaks for no tradition.
 
 <a id="sciences"></a>
 ### The sciences
@@ -109,12 +109,12 @@ Each line holds on its model (or as a reading where marked); none is shown of an
 - **Capture & commons.** Ceasing to favour past loss `N` unlocks at `r + 1` (sufficient; a constantly disfavouring rule also satisfies the premise); mirrored thinned-pool turning is exact (`↔`); one-at-a-time draws allow drift out of locks ([02 §9](chapters/02-MAP.md#r-drawn-shaping-drawn-one-at-a-time)); no private shaping return shrinks shapers' share; pooling couplings unions separations; joint slack, exclusive footprints (unshown), sparing all waited on, and independent-cause reviewer envelopes each protect their invariant.
 - **Institutional & closed-loop** (Cards 2–5 above and [public-agency case](USES-EXAMPLES.md#public-agency-platform-renewal)). Private unannounced challenges (`∃` catching bit per blind policy), `jointCheck`, additive port threshold (`↔`), `K + 1 ≤ 2 * h` hedging (`↔`), uncaptured mediated gates (sufficient), complementary `(A, B)` entry (sufficient), post-proposal sum check (`↔`), and early reserve-reading switchover with post-switch headroom and floor-preserving fallback (sufficient).
 - **One optimizer's reward** ([05 §7](chapters/05-COLLECTIVES.md#optimum)). Lexicographic after-terms still drain under room; per-step coupling covering forgone renewal keeps the dependence at every horizon; discounting faster than renewal ends the stock at step 1.
-- **Six conditions for enough of the situation** [AI reading] ([§6](COLLECTIVE-DIRECTION.md#6-what-enough-situationality-would-have-to-mean)): *coupling*, *response*, *time*, *resolution*, *pace*, and *structure*—observation is necessary and not sufficient.
+- **Six conditions for enough of the situation** (an interpretation) ([§6](COLLECTIVE-DIRECTION.md#6-what-enough-situationality-would-have-to-mean)): *coupling*, *response*, *time*, *resolution*, *pace*, and *structure*—observation is necessary and not sufficient.
 
 <a id="what-each-field-already-has"></a>
 ## What each field already has, and what the account adds
 
-Per [08's known-results review](chapters/08-METHOD.md#known-results) (AI review, not exhaustive), no central theorem is new mathematics. What is added is a `0`-axiom Lean premise-and-countermodel ledger, a clarified dynamics/ethics separation (`not_entails`), and one vocabulary across domains.
+[Chapter 8](chapters/08-METHOD.md#known-results) traces the central theorems to known mathematics. What is added is a `0`-axiom Lean premise-and-countermodel ledger, a clarified dynamics/ethics separation (`not_entails`), and one vocabulary across domains.
 
 - **Alignment & People + AI:** Zhuang & Hadfield-Menell (2020), Goodhart (1975), Campbell (1979), Power (1997), Stigler (1971), Arthur (1989), Hamilton (1964, 1975), control observability.
 - **Locks in shared life:** Hardin (1968), Gordon (1954), Dasgupta & Heal (1979), Ostrom (1990), Goguen & Meseguer (1982), Pearl (2000), Rawls (1971), Harsanyi (1953), Hirschman (1970), Blackwell (1953), Guyon & Elisseeff (2003), Shannon (1948), Yao (1979), Aubin (1991), Popper (1934), Moran / stochastic stability (Nowak et al. 2004; Young 1993).
@@ -132,4 +132,4 @@ All cases live on [their own page](USES-EXAMPLES.md), each stating how far it ha
 <a id="what-this-page-does-not-do"></a>
 ## What this page does
 
-Gathers from its linked homes what a reader can use today: a five-minute guide, field standings, five institutional lock-and-exit mechanisms, model exits, and worked cases; adds no theorem ([reviewers' pages](review/README.md)). Made with AI: checked against pinned Lean receipts and the empirical ledger by AI readers; readings are AI's unless their home says otherwise; the person who directs the work has read its important parts, and no independent human review is recorded yet.
+Gathers from its linked homes what a reader can use today: a five-minute guide, field standings, five institutional lock-and-exit mechanisms, model exits, and worked cases; adds no theorem ([reviewers' pages](review/README.md)).

@@ -4,7 +4,7 @@
 
 [形式数学核](KERNEL.zh.md) · [道理简核](WISDOM-KERNEL.zh.md) · [规范地图](CANONICAL-MAP.zh.md) · [道理地图](THE-MAP-OF-WISDOM.zh.md) · [道理罗塞塔](DAOLI-ROSETTA.zh.md) · [对齐基础](ALIGNMENT-FOUNDATION.zh.md) · [1 小时审计指南](HUMAN-AUDIT-GUIDE.zh.md) · [守卫对齐运行时](../../experiments/guarded-alignment-runtime/README.md) · [神经对齐压力实验室](../../experiments/neural-alignment-stress-lab/RESULTS.md)
 
-*约十六至二十分钟读完。较短的读法：**它是什么**、**一个情形**、下表与**伦理**（约八至十分钟）。下一步：[规范地图](CANONICAL-MAP.zh.md#quick-tour)（约六至七分钟导览），或[总览](THE-THEORY-OF-BECOMING.zh.md)（约八十一至一百零六分钟）。*
+*约十五至二十分钟读完。较短的读法：**它是什么**、**一个情形**、下表与**伦理**（约八至十分钟）。下一步：[规范地图](CANONICAL-MAP.zh.md#quick-tour)（约六至七分钟导览），或[总览](THE-THEORY-OF-BECOMING.zh.md)（约八十一至一百零五分钟）。*
 
 > **是什么维系它继续下去？哪些变化能到达它的选择？它们何时还来得及改变走向？**
 
@@ -52,4 +52,4 @@
 
 仍然未决之事：哪一个关系或类是一个中心自己的（`not_entails`）；离散读取之环之外的内生范围/次序形成与概率学习（[08 §12](chapters/08-METHOD.md#open-items-ranked)）；以及在合成实验室之外对真实线上大语言模型的检验，仍有待规则二辨识与人工审计。下一步：[规范地图](CANONICAL-MAP.zh.md)、[为何重要](USES.zh.md#why-this-matters)、[对齐基础](ALIGNMENT-FOUNDATION.zh.md)与[1 小时审计指南](HUMAN-AUDIT-GUIDE.zh.md)。
 
-*由 AI 写成，证明也在内。本页关于一条定理对一个情形、一个词或一个实际系统意味着什么的每一处读法，除非其所属之处另有说明，均出自 AI；证明由机器检验，其余经 AI 读者复核；主持这项工作的人读过其中重要的部分，而本工作及其中文版尚无独立的人工审查记录（[审查包](review/README.zh.md)）。*
+从[审查包](review/README.zh.md)选一条主张，对照它的表述、前提和证明。

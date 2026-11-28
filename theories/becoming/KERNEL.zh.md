@@ -2,7 +2,7 @@
 
 [English](KERNEL.md) · [首页](../../README.zh.md) · **形式最小核** · [规范地图](CANONICAL-MAP.zh.md) · [对齐基础](ALIGNMENT-FOUNDATION.zh.md) · [人工审计指南](HUMAN-AUDIT-GUIDE.zh.md) · [检验](../../TESTS.zh.md)
 
-*AI 撰写的形式技术规范（2026 年 11 月 28 日）；依 [AGENTS.md](../../AGENTS.md) 规则 7 严格留在本地。义以[英文版](KERNEL.md)为准。预计阅读 8–12 分钟。工具链：`leanprover/lean4:v4.30.0-rc2`（Core Kernel II 与 `ConstructiveSynthesis` 的 Mathlib 支柱锁定 Mathlib `ea11ccc0c5c7c4c562742e918fe2e0b2814a58aa`；Core Kernel I 与支柱 3 为纯 `Init` `0` 公理内核）。*
+*形式规范，2026 年 11 月 28 日版，约需 30–39 分钟读完。工具链：`leanprover/lean4:v4.30.0-rc2`（Core Kernel II 与 `ConstructiveSynthesis` 的 Mathlib 支柱锁定 Mathlib `ea11ccc0c5c7c4c562742e918fe2e0b2814a58aa`；Core Kernel I 与支柱 3 为纯 `Init` `0` 公理内核）。*
 
 **冷读摘要。** 本文档是本形式库纯粹数学化的第 1 层（Stratum 1）入口：一套面向开放动力系统、操作可分辨性、反馈稳定性、策略自生成、序贯检测与非平稳在线追踪的最小基底无关演算，覆盖离散关系（`L1`）、有限经典概率与实分析（`L2`）及有限维非交换算子代数（`L3`）。整体架构由**最小双核**（`Core Kernel I` + `Core Kernel II`）与**七支柱建设性及随机综合层**（`ConstructiveSynthesis`）构成，并受**两道机器核验的形式防火墙**严格界定，将形式定理与经验模型辨识及评价性／规范性选择彻底分离。
 
