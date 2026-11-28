@@ -22,7 +22,7 @@
 <a id="what-to-work-on"></a>
 ## The rules, and why
 
-Use English for project operations and coordination. The [workboard](_process/BECOMING-WORKBOARD.md#now) names the coordinator and links the current review requirements under [Ren’s 29 November instruction](sources/15-codex-theory-conversations/2026-11-29-english-coordinator-six-reviews.md).
+Use English for project operations and coordination. Choose the simplest implementation and lightest model and reasoning effort sufficient to preserve correctness. The [workboard](_process/BECOMING-WORKBOARD.md#now) names the coordinator and links the current review requirements under [Ren’s 29 November instruction](sources/15-codex-theory-conversations/2026-11-29-english-coordinator-six-reviews.md).
 
 A rule holds while its reason does. It is a pattern within the map, not above it, and none forbids the work that would change it.
 

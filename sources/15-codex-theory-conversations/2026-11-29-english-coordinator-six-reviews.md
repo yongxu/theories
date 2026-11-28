@@ -9,3 +9,10 @@
 > everything is 9/10, which is the direction you will not stop until it is reached, beyond the existing 3 dimensions, add three more reviewer: scientist, mathematician,  alignment researcher - their review will also need to pass
 
 AI-written context. The preceding report assessed mathematical structure and unity, presentation and independent use, and engineering and empirical contact. [Coordinator's working record](../../_process/reviews/2026-11-29/COORDINATION.md).
+
+## Ren's follow-up on implementation effort
+
+> not all implementations need to be astra, or extra high, let's be smart, move fast and use token wisely without compromising on quality - everything should be elegant
+> tell all other sessions about this
+
+AI-written context. The coordinator delivered the direction to the five other recent project chats and to the implementation and review workers. The project workboard carries the instruction across sessions.
