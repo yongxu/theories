@@ -1,6 +1,10 @@
+import Becoming.PremiseRecognition
+import ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture
+import OperationalSpace.PeriodicTable
 import ConcernEmergence.Core
 import ConcernEmergence.ScaleConcern
 import ConcernEmergence.ContinuousPhase
+import ConcernEmergence.CompositionalOpen
 import ConcernEmergence.QuantumConcern
 import OpenOntology.PeriodicTable
 import ScaleIrreducibility.PeriodicTable
@@ -49,7 +53,9 @@ synthesis uniting:
      condensation & quantum-trace equivalence on the 2-block `eqLeft` quotient with a non-constant
      observable (`0 ≠ 1`), while minority-harm protection (3-block `w3HarmEq`), continuous phase
      transitions, and non-commuting Pauli disturbance (`l3DisturbScale` / `towerPlusState`) live in
-     the companion `ConcernPhaseRegimeBundle`.
+     the companion `ConcernPhaseRegimeBundle`. The separate `w3_three_block_bridge` transports all
+     three W3 blocks through one Kraus step into the stage-two center. Its FT projector measures
+     the probability of minority harm under action A.
 3. **Companion Regime-Specific Phase Bundle (`ConcernPhaseRegimeBundle` &
    `ConcernPhaseRegimeBundleLaw`, `Section 2B`):**
    Explicitly separated from `CoupledThreeLayerCoreLaw` as a bundle of **companion regime-specific
@@ -1589,5 +1595,223 @@ theorem concern_emergence_periodic_table :
       ⟨hOO.2.1.2.1.1, hOO.2.2.1.1⟩,
       ⟨hSI.1.2.2.2.2.1, hSI.1.2.2.2.2.2.2.2.2⟩,
       ⟨hEval.2.2.2.2.1, hEval.2.2.2.2.2.1, hEval.2.2.2.2.2.2.2⟩⟩⟩
+
+/-! ## W3 minority harm in the stage-two center (AI-written, 29 November 2026) -/
+
+/-- Three labels for the endogenous W3 blocks FF, FT, and T. -/
+def w3Label (s : Bool × Bool) : Fin 3 :=
+  w3MacroBlockEquiv.symm (condense dom4 w3HarmEq w3HarmEq_equiv mem_dom4 s)
+
+def w3LabelStep (i : Fin 3) : Fin 3 :=
+  w3MacroBlockEquiv.symm (w3ClosedMacroStep (w3MacroBlockEquiv i))
+
+/-- Action A drains the minority precisely on the FT block. -/
+theorem w3_ft_iff_minority_harm (s : Bool × Bool) :
+    w3Label s = 1 ↔ w3HarmB s .actA = true := by
+  rcases s with ⟨x, y⟩
+  cases x <;> cases y <;> decide
+
+/-- The sector words FF, FT and TF encode the three blocks. TT is unused. -/
+def w3Sector (i : Fin 3) : StageSector 2 :=
+  ![decide (i = 2), decide (i = 1)]
+
+theorem w3Sector_injective : Function.Injective w3Sector := by
+  intro i j hij
+  have h₀ := congrFun hij 0
+  have h₁ := congrFun hij 1
+  fin_cases i <;> fin_cases j <;> first | rfl | contradiction
+
+/-- Read the three-label classical channel after implementing it as a Kraus channel. -/
+noncomputable def w3PostChannelLaw (i : Fin 3) : FinDist (Fin 3) :=
+  orthoProjDist (classicalProj (id : Fin 3 → Fin 3)) (classicalProj_isOrthoProjFamily id)
+    ((kernelToKraus (lazyStepKernel w3LabelStep)).applyDensity (diagState (diracDist i)))
+
+theorem w3_post_channel_row (i : Fin 3) :
+    w3PostChannelLaw i = lazyStepKernel w3LabelStep i := by
+  rw [w3PostChannelLaw, kernelToKraus_applyDensity_diag, pushKernel_diracDist_eq,
+    diagState_eq_diagDensity, orthoProjDist_classicalProj_diagDensity]
+  exact FinDist.ext (pushforward_equiv_apply (Equiv.refl _) _)
+
+/-- Prepare a native stage-two state by sampling the measured label and occupying its sector. -/
+noncomputable def w3TowerState (μ : FinDist (Fin 3)) : DensityState (StageIdx 2) :=
+  DensityState.mix μ.w μ.nonneg μ.sum_eq_one (fun i => stageSectorPureState 2 (w3Sector i))
+
+/-- The entire central sector distribution is the pushforward of the preparation weights. -/
+theorem w3_tower_edge_law (μ : FinDist (Fin 3)) :
+    edgeLaw (StageI 2) (StageJ 2) (w3TowerState μ) = pushforward w3Sector μ := by
+  apply FinDist.ext
+  intro α
+  change (centralProj (StageI 2) (StageJ 2) α * (w3TowerState μ).mat).trace.re = _
+  dsimp only [w3TowerState, DensityState.mix, pushforward, FiniteProb.pushforward]
+  rw [Matrix.mul_sum, Matrix.trace_sum, Complex.re_sum]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  simp only [Matrix.mul_smul, Matrix.trace_smul, smul_eq_mul, Complex.re_ofReal_mul]
+  have read := congrArg (fun d : FinDist (StageSector 2) => d.w α)
+    (edgeLaw_stageSectorPureState 2 (w3Sector i))
+  change (centralProj (StageI 2) (StageJ 2) α *
+    (stageSectorPureState 2 (w3Sector i)).mat).trace.re =
+      (if α = w3Sector i then 1 else 0) at read
+  rw [read]
+  by_cases h : w3Sector i = α <;> simp [h, Ne.symm]
+
+theorem w3_tower_unused_mass (μ : FinDist (Fin 3)) :
+    (edgeLaw (StageI 2) (StageJ 2) (w3TowerState μ)).w (fun _ => true) = 0 := by
+  rw [w3_tower_edge_law]
+  dsimp only [pushforward, FiniteProb.pushforward]
+  apply Finset.sum_eq_zero
+  intro i _
+  have unused : w3Sector i ≠ (fun _ => true) := by
+    intro he
+    have h₀ := congrFun he 0
+    have h₁ := congrFun he 1
+    fin_cases i <;> contradiction
+  exact if_neg unused
+
+/-- The complex trace of each occupied central projector recovers that label's exact weight. -/
+theorem w3_tower_label_trace (μ : FinDist (Fin 3)) (i : Fin 3) :
+    (centralProj (StageI 2) (StageJ 2) (w3Sector i) * (w3TowerState μ).mat).trace =
+      (μ.w i : ℂ) := by
+  rw [centralProj_mul_trace_eq, w3_tower_edge_law]
+  congr 1
+  dsimp only [pushforward, FiniteProb.pushforward]
+  simp [w3Sector_injective.eq_iff, Finset.sum_ite_eq']
+
+/-- For every micro input the projected three-quarter closed step and one-quarter stay
+give exactly the distribution measured after the Kraus step. Each native complex sector
+trace equals the corresponding micro probability, including the FT minority-harm event. -/
+theorem w3_three_block_bridge (s : Bool × Bool) :
+    let μ := pushforward w3Label (lazyStepKernel w3ClosedMicroStep s)
+    let ν := w3PostChannelLaw (w3Label s)
+    μ = lazyStepKernel w3LabelStep (w3Label s) ∧ ν = μ ∧
+      edgeLaw (StageI 2) (StageJ 2) (w3TowerState ν) = pushforward w3Sector μ ∧
+      ∀ i, (centralProj (StageI 2) (StageJ 2) (w3Sector i) *
+        (w3TowerState ν).mat).trace = (μ.w i : ℂ) := by
+  dsimp only
+  have comm (x : Bool × Bool) : w3Label (w3ClosedMicroStep x) = w3LabelStep (w3Label x) := by
+    let b := condense dom4 w3HarmEq w3HarmEq_equiv mem_dom4 x
+    exact congrArg w3MacroBlockEquiv.symm ((w3Closed_exact_commutation_and_lumpable.1 x).trans
+      (congrArg w3ClosedMacroStep (w3MacroBlockEquiv.apply_symm_apply b).symm))
+  have projected := lazyStepKernel_pushforward _ _ _ comm s
+  rw [w3_post_channel_row, projected]
+  exact ⟨rfl, rfl, w3_tower_edge_law _, w3_tower_label_trace _⟩
+
+/-- The FT trace is the probability that the arrived-at micro state is harmed by action A. -/
+theorem w3_minority_harm_trace (s : Bool × Bool) :
+    (centralProj (StageI 2) (StageJ 2) (w3Sector 1) *
+      (w3TowerState (w3PostChannelLaw (w3Label s))).mat).trace =
+        ((∑ t : Bool × Bool, if w3HarmB t .actA then
+          (lazyStepKernel w3ClosedMicroStep s).w t else 0 : ℝ) : ℂ) := by
+  rw [(w3_three_block_bridge s).2.2.2 1]
+  simp only [pushforward, FiniteProb.pushforward, w3_ft_iff_minority_harm]
+
+/-- Merging FF and FT before the step defeats exact decoding of the minority-harm trace.
+The FT measurement after the closed-loop channel gives 3/4 from FF and 1/4 from FT. -/
+theorem w3_merge_ff_ft_breaks_trace {O : Type*} (obs : Fin 3 → O) (merge : obs 0 = obs 1) :
+    ¬ ∃ d : O → ℂ, ∀ s : Bool × Bool, d (obs (w3Label s)) =
+      (centralProj (StageI 2) (StageJ 2) (w3Sector 1) *
+        (w3TowerState (w3PostChannelLaw (w3Label s))).mat).trace := by
+  rintro ⟨d, hd⟩
+  simp_rw [w3_tower_label_trace, w3_post_channel_row] at hd
+  have ff : d (obs 0) = ((lazyStepKernel w3LabelStep 0).w 1 : ℂ) := hd (false, false)
+  have ft : d (obs 1) = ((lazyStepKernel w3LabelStep 1).w 1 : ℂ) := hd (false, true)
+  rw [merge, ft] at ff
+  norm_num [lazyStepKernel, show w3LabelStep 0 = 1 from rfl,
+    show w3LabelStep 1 = 0 from rfl] at ff
+
+/-! ## Open futures at an affordable resolution (AI-written, 29 November 2026) -/
+
+open ConstructiveSynthesis.ReflectiveCapture
+open Generative
+open Becoming.ScaleIrreducibility.ContinuousMargin
+open Becoming.PremiseRecognition
+
+/-- Path lifting from each representative transports both reachability quantifiers in AG EF. -/
+theorem openFuture_condensation_iff {S A : Type} (dom : List S) (eqB : S → S → Bool)
+    (hEq : BoolEquiv eqB) (cover : ∀ x, x ∈ dom) (P : Process S A)
+    (hConst : MicroConstant P eqB) (targets : (MacroBlock dom eqB → Prop) → Prop) (s : S) :
+    let q := condense dom eqB hEq cover
+    OpenFuture (condensedProcess dom eqB hEq cover P) targets (q s) ↔
+      OpenFuture P (liftTargets q targets) s := by
+  let q := condense dom eqB hEq cover
+  let Q := condensedProcess dom eqB hEq cover P
+  have project {x y : S} : Reach P x y → Reach Q (q x) (q y) :=
+    fun ⟨w, hw⟩ => ⟨w, condensedProcess_trace_of_micro dom eqB hEq cover P hw⟩
+  have lift {x : S} {b : MacroBlock dom eqB} : Reach Q (q x) b → ∃ y, Reach P x y ∧ q y = b := by
+    rintro ⟨w, hw⟩
+    obtain ⟨y, hy, he⟩ := condensedProcess_trace_lift dom eqB hEq cover P hConst hw x rfl
+    exact ⟨y, ⟨w, hy⟩, he⟩
+  constructor
+  · intro h
+    exact openFuture_preserved_under_revocable_handoff q h
+      (fun x hx => ⟨x, Reach.refl P x, project hx, fun _ => lift⟩)
+  · intro h b hb g hg
+    obtain ⟨x, hx, rfl⟩ := lift hb
+    obtain ⟨y, hy, hgy⟩ := h x hx (fun y => g (q y)) ⟨g, hg, fun _ => Iff.rfl⟩
+    exact ⟨q y, project hy, hgy⟩
+
+/-- The reserve test uses the joint debit and the upkeep of the proposed observation. -/
+def w3FitsReserve (O : GenerativeViability.Partition (Bool × Bool)) : Prop :=
+  ∀ x, x ∈ dom4 → EndogenousHeadroomDP.ExtLe
+    (EndogenousHeadroomDP.extAdd (.fin 1)
+      (GenerativeViability.totalBurden dom4 w3Acts w3JointDebit w3CareIface O (O.obs x))) (.fin 5)
+
+/-- The same closed-loop W3 quotient supplies the discrete targets, their real indicator,
+and the commuting diagonal state distances. The Bell pair tests the limit of local readout. -/
+def dualCoreConstructiveRow : OperationalSpace.PeriodicTable.PeriodicDomainRow :=
+  let q := condense dom4 w3HarmEq w3HarmEq_equiv mem_dom4
+  let P := Assurance.ofMap (fun s (_ : Unit) => w3ClosedMicroStep s)
+  let Q := condensedProcess dom4 w3HarmEq w3HarmEq_equiv mem_dom4 P
+  let live := fun targets => OpenFuture P (liftTargets q targets)
+  { universalLaw := ∀ targets s, OpenFuture Q targets (q s) ↔ live targets s
+    classicalShift := w3FitsReserve w3OHarmCond ∧
+      ∀ O, w3FitsReserve O → ApproxSummary (indMargin live) O.obs 0
+    quantumBreak := ∀ ε : ℝ, 0 ≤ ε → ε < 1 →
+      ¬ ApproxSummary (fun (_ : Unit) ρ =>
+          ScaleIrreducibility.OperatorBoundary.qMargin (fun _ : Unit => bellXXOp) () ρ)
+        ScaleIrreducibility.OperatorBoundary.localAndBasisSummary ε
+    downwardRecovery := ∀ s t, traceDist
+        (diagState (pushforward q (diracKernel w3ClosedMicroStep s)))
+        (diagState (pushforward q (diracKernel w3ClosedMicroStep t))) =
+      tvDist (diracKernel w3ClosedMacroStep (q s)) (diracKernel w3ClosedMacroStep (q t))
+    firewallHolds :=
+      (∀ d T, ∃ good bad, (∀ t, t ≤ T → good t = bad t) ∧
+        conePlantPremise d good ∧ ¬ conePlantPremise d bad ∧
+        ∀ m, MonitorSound (conePlantPremise d) conePlantPortObs m →
+          monitorVerdict m (tracePrefix (upStreamOf conePlantPortObs bad) T) = .u) ∧
+      (∀ targets s, live targets s → ∀ (V : Type) (norm : V → Prop) (v₀ : V), ¬ norm v₀ →
+        ¬ (∀ v, live targets s → norm v)) }
+
+/-- Every affordable observation decodes the closed-loop open futures with zero error. -/
+theorem dualCoreConstructiveRow_holds : dualCoreConstructiveRow.Holds := by
+  let q := condense dom4 w3HarmEq w3HarmEq_equiv mem_dom4
+  let P := Assurance.ofMap (fun s (_ : Unit) => w3ClosedMicroStep s)
+  have hConst : MicroConstant P w3HarmEq := by
+    intro x y hxy a t ht
+    subst t
+    refine ⟨w3ClosedMicroStep y, rfl, (condense_eq_iff _ _ w3HarmEq_equiv mem_dom4 _ _).mp ?_⟩
+    rw [w3Closed_exact_commutation_and_lumpable.1 x, w3Closed_exact_commutation_and_lumpable.1 y,
+      (condense_eq_iff _ _ w3HarmEq_equiv mem_dom4 x y).mpr hxy]
+  have transfer := openFuture_condensation_iff dom4 w3HarmEq w3HarmEq_equiv mem_dom4 P hConst
+  refine ⟨transfer, ⟨?_, ?_⟩, fun _ => l3_entangled_relational_concern_wall.2.2.2.1,
+    ?_, ⟨?_, ?_⟩⟩
+  · intro ⟨a, b⟩ _
+    cases a <;> cases b <;> decide
+  · intro O hO
+    apply (approxSummary_zero_recovers_exact _ _).mpr
+    apply (Becoming.Kernel.Modal.exactSummary_iff_fibers _ _).mpr
+    intro x y hxy targets
+    have hEq := (concern_unique_viable_partition_of_dom4 O hO).2 x y (mem_dom4 x) (mem_dom4 y)
+    have same := (condense_eq_iff _ _ w3HarmEq_equiv mem_dom4 x y).mpr (hEq.mp hxy)
+    exact (transfer targets x).symm.trans (same ▸ transfer targets y)
+  · intro s t
+    rw [(OperationalSpace.Models.QuantumL3.l3_commutative_recovers_l2).2.2,
+      w3Closed_exact_commutation_and_lumpable.2.2.1 s, w3Closed_exact_commutation_and_lumpable.2.2.1 t]
+  · intro d T
+    obtain ⟨good, bad, agree, hg, hb, _, monitors⟩ :=
+      (passing_finite_monitors_never_entails_eternal_premise (fun _ => 0) d T).1
+    exact ⟨good, bad, agree, hg, fun h => hb 0 (h (T + 1)),
+      fun m hm => (monitors m hm T le_rfl).2⟩
+  · intro targets s hopen V norm v₀ hfail
+    exact (openFuture_not_entails_target_choice hopen (Norm := norm)).2 hfail
 
 end ConcernEmergence.PeriodicTable

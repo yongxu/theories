@@ -1,15 +1,8 @@
 #!/usr/bin/env python3
-"""AI-written (28 November 2026) unified positive-control, countermodel & probe positive-control,
-axiom, hygiene, proof-body Rule 9 join, and ALL-diagnostic-localized 24-tamper audit suite for
-`#26 ConcernEmergence`.
-
-Pure stdlib + repo helpers, safe under `python3 -B -O` (uses explicit RuntimeError checks, never assert).
-Runs all 5 module positive controls, 14 probe positive controls (2 standalone semantic independence
-countermodel probes `CM1`/`CM2` + 12 appended-probe positive controls), exact axiom checks, 20 Rule 9
-proof-body downward join checks (`in_value: true`), and 24 ALL-diagnostic-localized negative tamper
-compilations (`all_diagnostics_localized: true`) in isolated temporary directories without modifying
-`PACKAGE_DIR/.build`. Returns a structured JSON-serializable report dict validated fail-closed by
-`check_concern_emergence.py`.
+"""AI-written. Compile the #26 modules and their semantic controls under optimized Python.
+Every tamper must fail inside its named declaration. Check the axioms of every declaration
+and inspect kernel proof bodies for the pinned dependencies. The package checker validates
+the resulting report against independent module, probe, tamper and dependency registries.
 """
 from __future__ import annotations
 
@@ -45,9 +38,10 @@ MODULES = (
     ("ConcernEmergence.ContinuousPhase", PKG_SRC_DIR / "ContinuousPhase.lean"),
     ("ConcernEmergence.QuantumConcern", PKG_SRC_DIR / "QuantumConcern.lean"),
     ("ConcernEmergence.PeriodicTable", PKG_SRC_DIR / "PeriodicTable.lean"),
+    ("ConcernEmergence.CompositionalOpen", PKG_SRC_DIR / "CompositionalOpen.lean"),
     ("ConcernEmergence", PACKAGE_DIR / "ConcernEmergence.lean"),
 )
-NON_ROOT_MODULES = MODULES[:5]
+NON_ROOT_MODULES = MODULES[:-1]
 CORE_ONLY_MODULES = frozenset({
     "ConcernEmergence.Core",
     "ConcernEmergence.ScaleConcern",
@@ -332,6 +326,9 @@ def run_negative_tamper(
         require(target in src, f"Tamper target missing for {name} in {src_path.name}: {target!r}")
         mutated = src.replace(target, replacement, 1)
         require(mutated != src, f"Tamper replacement was a no-op for {name}")
+        if "positive_snippet" in spec:
+            # Change the producer and compile the same independent consumer in both runs.
+            mutated = append_before_end_marker(mutated, spec["end_marker"], spec["positive_snippet"], name)
         line_min, line_max = locate_decl_line_span(mutated, target_decl)
     elif mode == "append_probe_replace":
         pos_snippet = spec["positive_snippet"]
@@ -517,6 +514,7 @@ def tamper_specs() -> list[dict]:
     path_cont = MODULES[2][1]
     path_quant = MODULES[3][1]
     path_pt = MODULES[4][1]
+    path_open = MODULES[5][1]
     return [
         # T1-T5: ConcernEmergence/Core.lean
         {
@@ -954,11 +952,116 @@ theorem concernEmergence_coupled_firewall_of_independent_probe
             "target": "(hInd : EvaluativeIndependence.Independent law)",
             "replacement": "(hInd : True)",
         },
+        {
+            "name": "T25_remove_verified_inflow",
+            "module": "ConcernEmergence.ContinuousPhase",
+            "src_path": path_cont,
+            "mode": "append_probe_replace",
+            "end_marker": "end ConcernEmergence.ContinuousPhase",
+            "target_decl": "verified_inflow_probe",
+            "positive_snippet": """
+theorem verified_inflow_probe (r : ℝ) :
+    MeasuredReserveHandoff r (r + 1) (r + 1) 2 1 0 ∧ r < r + 1 :=
+  verified_inflow_allows_reserve_growth r
+""",
+            "mutation_summary": "Remove the physical inflow while retaining both the switch debit and reserve growth.",
+            "target": 'MeasuredReserveHandoff r (r + 1) (r + 1) 2 1 0 ∧ r < r + 1',
+            "replacement": 'MeasuredReserveHandoff r (r + 1) (r + 1) 0 1 0 ∧ r < r + 1',
+        },
+        {
+            "name": "T26_shift_sharp_tube",
+            "module": "ConcernEmergence.ContinuousPhase",
+            "src_path": path_cont,
+            "mode": "replace",
+            "target_decl": "measured_error_tube_attained",
+            "mutation_summary": "Raise every attained product bound by one, including at the measured initial time.",
+            "target": '∀ n, E n = reserveErrorBound initial factor defect n',
+            "replacement": '∀ n, E n = reserveErrorBound initial factor defect n + 1',
+        },
+        {
+            "name": "T27_reverse_lower_basin_drift",
+            "module": "ConcernEmergence.ContinuousPhase",
+            "src_path": path_cont,
+            "mode": "replace",
+            "target_decl": "synergyODE_basin_drift",
+            "mutation_summary": "Reverse the direction of drift throughout the lower basin.",
+            "target": 'MapsTo x (Icc a b) (Icc 0 (tippingPoint S)) ∧ AntitoneOn x (Icc a b)',
+            "replacement": 'MapsTo x (Icc a b) (Icc 0 (tippingPoint S)) ∧ MonotoneOn x (Icc a b)',
+        },
+        {
+            "name": "T28_put_weight_on_fourth_sector",
+            "module": "ConcernEmergence.PeriodicTable",
+            "src_path": path_pt,
+            "mode": "replace",
+            "target_decl": "w3_tower_unused_mass",
+            "mutation_summary": "Give the unused fourth stage-2 sector unit mass.",
+            "target": '(w3TowerState μ)).w (fun _ => true) = 0 := by',
+            "replacement": '(w3TowerState μ)).w (fun _ => true) = 1 := by',
+        },
+        {
+            "name": "T29_merge_ft_with_itself",
+            "module": "ConcernEmergence.PeriodicTable",
+            "src_path": path_pt,
+            "mode": "replace",
+            "target_decl": "w3_merge_ff_ft_breaks_trace",
+            "mutation_summary": "Remove the identification of FF with FT needed to refute exact trace decoding.",
+            "target": '(obs : Fin 3 → O) (merge : obs 0 = obs 1)',
+            "replacement": '(obs : Fin 3 → O) (merge : obs 1 = obs 1)',
+        },
+        {
+            "name": "T30_hide_asynchronous_boundary_escape",
+            "module": "ConcernEmergence.CompositionalOpen",
+            "src_path": path_open,
+            "mode": "replace",
+            "target_decl": "asynchronous_boundary_step",
+            "mutation_summary": "Replace the reached energy 16 by the original boundary energy 1 at the first mixed-mode step.",
+            "target": 'storage (4, 0) = 16',
+            "replacement": 'storage (4, 0) = 1',
+        },
+        {
+            "name": "T31_forget_port_compatibility",
+            "module": "ConcernEmergence.CompositionalOpen",
+            "src_path": path_open,
+            "mode": "append_probe_replace",
+            "end_marker": "end ConcernEmergence.CompositionalOpen",
+            "target_decl": "network_wiring_probe",
+            "mutation_summary": "Require only local port matching when lifting a harm witness to the joint process.",
+            "positive_snippet": """
+def network_wiring_probe (S : ConcernInterpretation N) (T : ConcernInterpretation M)
+    (p : ∀ i, ConcernPullback (S.stage i) (T.stage i))
+    (extend : ∀ (x : ∀ j, M.X j) (i : ι) (e : (T.stage i).Entity) (a : (T.stage i).base.Act),
+      (T.stage i).harm (T.state i (x i)) a e →
+        ∃ b : ∀ j, M.U j, M.Allowed x b ∧ T.port i (b i) = a) :
+    ConcernPullback (networkStage S) (networkStage T) :=
+  networkConcernPullback S T p extend
+""",
+            "target": "M.Allowed x b ∧ T.port i (b i) = a",
+            "replacement": "T.port i (b i) = a",
+        },
+        {
+            "name": "T32_require_unaffordable_micro_for_row",
+            "module": "ConcernEmergence.PeriodicTable",
+            "src_path": path_pt,
+            "mode": "replace",
+            "end_marker": "end ConcernEmergence.PeriodicTable",
+            "target_decl": "dualCoreConstructiveRow_decoder_probe",
+            "mutation_summary": "Condition the row theorem on affordability of the full micro partition. Its proof body still checks, but an affordable observer loses its decoder.",
+            "target": "theorem dualCoreConstructiveRow_holds : dualCoreConstructiveRow.Holds",
+            "replacement": "theorem dualCoreConstructiveRow_holds (_micro : w3FitsReserve w3OMicro) : dualCoreConstructiveRow.Holds",
+            "positive_snippet": """
+theorem dualCoreConstructiveRow_decoder_probe (O : GenerativeViability.Partition (Bool × Bool))
+    (fit : w3FitsReserve O) :
+    let q := condense dom4 w3HarmEq w3HarmEq_equiv mem_dom4
+    let P := Assurance.ofMap (fun s (_ : Unit) => w3ClosedMicroStep s)
+    ApproxSummary (indMargin (fun targets => OpenFuture P (liftTargets q targets))) O.obs 0 :=
+  dualCoreConstructiveRow_holds.2.1.2 O fit
+""",
+        },
     ]
 
 
 def run_rule9_kernel_dependency_check(lean_command: list[str], lean_env: dict[str, str]) -> list[dict]:
-    """Verify 20 genuine downward proof-body joins from `ConcernEmergence.*` onto upstream packages.
+    """Verify the pinned downward proof-body joins from `ConcernEmergence.*` onto upstream packages.
 
     Inspects `ci.value? (allowOpaque := true)` (proof body) and `ci.type` separately via
     `Expr.getUsedConstantsAsSet`, requiring `in_value = True` (`in_proof_body = True`), caller owned
@@ -986,8 +1089,24 @@ def run_rule9_kernel_dependency_check(lean_command: list[str], lean_env: dict[st
         ("ConcernEmergence.PeriodicTable.concern_emergence_periodic_table", "UniversalKernel.universal_kernel_periodic_table_synthesis"),
         ("ConcernEmergence.PeriodicTable.concern_emergence_periodic_table", "OpenOntology.PeriodicTable.open_ontology_periodic_table"),
         ("ConcernEmergence.PeriodicTable.concern_emergence_periodic_table", "Becoming.ScaleIrreducibility.PeriodicTable.scale_irreducibility_periodic_table"),
+        ("ConcernEmergence.PeriodicTable.openFuture_condensation_iff", "OpenOntology.ScaleCondensation.condensedProcess_trace_lift"),
+        ("ConcernEmergence.PeriodicTable.openFuture_condensation_iff", "ConstructiveSynthesis.ReflectiveCapture.openFuture_preserved_under_revocable_handoff"),
+        ("ConcernEmergence.PeriodicTable.dualCoreConstructiveRow_holds", "Becoming.Kernel.Modal.exactSummary_iff_fibers"),
+        ("ConcernEmergence.PeriodicTable.dualCoreConstructiveRow_holds", "Becoming.ScaleIrreducibility.ContinuousMargin.approxSummary_zero_recovers_exact"),
+        ("ConcernEmergence.PeriodicTable.dualCoreConstructiveRow_holds", "OperationalSpace.Models.QuantumL3.l3_commutative_recovers_l2"),
+        ("ConcernEmergence.PeriodicTable.dualCoreConstructiveRow_holds", "Becoming.PremiseRecognition.passing_finite_monitors_never_entails_eternal_premise"),
+        ("ConcernEmergence.PeriodicTable.dualCoreConstructiveRow_holds", "ConstructiveSynthesis.ReflectiveCapture.openFuture_not_entails_target_choice"),
+        ("ConcernEmergence.ContinuousPhase.measured_error_tube", "discrete_gronwall_prod_general"),
+        ("ConcernEmergence.ContinuousPhase.replicatorODE_local_exists", "IsPicardLindelof.exists_eq_forall_mem_Icc_hasDerivWithinAt"),
+        ("ConcernEmergence.ContinuousPhase.storage_antitone_of_supply_nonpos", "antitoneOn_of_deriv_nonpos"),
+        ("ConcernEmergence.ContinuousPhase.storage_le_gronwallBound", "le_gronwallBound_of_liminf_deriv_right_le"),
+        ("ConcernEmergence.PeriodicTable.w3_post_channel_row", "QuantumOperatorLayer.kernelToKraus_applyDensity_diag"),
+        ("ConcernEmergence.CompositionalOpen.network_sublevel_and_components_certify", "OperationalSpace.Willems.CyclicNetwork.sublevel_certifies_kernel"),
+        ("ConcernEmergence.CompositionalOpen.quadratic_handoff_certifies_kernel", "OperationalSpace.Willems.quadratic_small_gain_certifies_kernel"),
+        ("ConcernEmergence.CompositionalOpen.asynchronous_small_gain_escape", "OperationalSpace.Willems.small_gain_gt_one_escapes_parametric"),
+        ("ConcernEmergence.PeriodicTable.w3_tower_label_trace", "QuantumOperatorLayer.centralProj_mul_trace_eq"),
     ]
-    require(len(joins) == 20, f"Expected 20 Rule 9 joins, found {len(joins)}")
+    require(set(joins) == checker.EXPECTED_RULE9_JOINS, "Rule 9 dependency registry mismatch")
     for caller, callee in joins:
         require(caller.startswith("ConcernEmergence."), f"Rule 9 caller must be in ConcernEmergence.*: {caller}")
         require(not callee.startswith("ConcernEmergence."), f"Rule 9 callee must be upstream: {callee}")
@@ -1045,8 +1164,7 @@ open Lean in
         if not line.startswith("RULE9_ROW\t"):
             continue
         _, caller, caller_mod, callee, callee_mod, in_body, in_type = line.split("\t", 6)
-        require(caller_mod.startswith("ConcernEmergence"), f"Unexpected caller module: {caller_mod}")
-        require(not callee_mod.startswith("ConcernEmergence"), f"Callee must be upstream: {callee_mod}")
+        checker.validate_rule9_owners((caller, callee), caller_mod, callee_mod)
         require(in_body == "true", f"Expected proof-body reference for {caller} -> {callee}")
         rows.append({
             "target": caller,
@@ -1074,12 +1192,12 @@ def run_all_tampers(build_dir: Path, lean_command: list[str], ml_libs: list[Path
 
     workers = max(1, min(4, os.cpu_count() or 2))
     specs = tamper_specs()
-    require(len(specs) == 24, f"Expected 24 tamper specs, found {len(specs)}")
+    require({spec["name"] for spec in specs} == checker.EXPECTED_TAMPERS, "Tamper registry mismatch")
     cm_specs = countermodel_probe_specs()
     require(len(cm_specs) == 2, f"Expected 2 standalone countermodel specs, found {len(cm_specs)}")
-    tamper_probe_specs = [spec for spec in specs if spec["mode"] == "append_probe_replace"]
+    tamper_probe_specs = [spec for spec in specs if "positive_snippet" in spec]
     all_probe_specs = [*cm_specs, *tamper_probe_specs]
-    require(len(all_probe_specs) == 14, f"Expected 14 probe positive controls (2 CM + 12 tamper probes), found {len(all_probe_specs)}")
+    require({spec["name"] for spec in all_probe_specs} == checker.EXPECTED_PROBE_CONTROLS, "Probe registry mismatch")
 
     # 1. Mandatory module positive controls + countermodel & appended-probe positive controls
     with ThreadPoolExecutor(max_workers=workers) as pool:
@@ -1110,21 +1228,21 @@ def run_all_tampers(build_dir: Path, lean_command: list[str], ml_libs: list[Path
         flush=True,
     )
 
-    # 2. Exact per-declaration axiom audits across all 6 modules
+    # 2. Exact per-declaration axiom audits
     axioms_by_module: dict[str, dict] = {}
     for mod_name, src in mod_srcs:
         env = core_lean_env if mod_name in CORE_ONLY_MODULES else full_lean_env
         axioms_by_module[mod_name] = audit_module_axioms_exact(mod_name, src, lean_command, env)
     print(
-        "[PASS] Exact per-declaration axiom audits verified across all 6 ConcernEmergence modules "
+        f"[PASS] Exact per-declaration axiom audits verified across all {len(MODULES)} ConcernEmergence modules "
         "(0 authored axioms in Core & ScaleConcern).",
         flush=True,
     )
 
-    # 3. Proof-body Rule 9 kernel downward join checks (20/20)
+    # 3. Proof-body Rule 9 kernel downward join checks
     rule9_joins = run_rule9_kernel_dependency_check(lean_command, full_lean_env)
 
-    # 4. 24 ALL-diagnostic-localized negative semantic tampers
+    # 4. Negative semantic tampers
     with ThreadPoolExecutor(max_workers=workers) as pool:
         futs = [
             pool.submit(

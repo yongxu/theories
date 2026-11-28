@@ -2411,4 +2411,88 @@ theorem scaleConcern_evaluative_firewall {Pos F : Type} (p : Pos) (f : F)
     hNotMyop,
     ⟨hNotBoth, hNotRisk.1, hNotRisk.2⟩⟩
 
+/-! ## W3 return paths and successor observations (AI-written, Phase L2) -/
+
+/-- Under W3's harm-aware selector a second update reverses the first. Hence every finite
+closed-loop path has a return path, including paths on which FF and FT exchange places. -/
+theorem w3_closed_paths_return (x : Bool × Bool) :
+    ReturnsAlong (fun s t => t = w3Next s (w3OptAct s)) x := by
+  intro y path
+  apply WithinClosure.symm _ path
+  intro ⟨a, b⟩ _ step
+  subst step
+  cases a <;> cases b <;> rfl
+
+/-- Actions A and C distinguish precisely the three W3 harm blocks. Reading both after a
+transition determines a unique successor block even when two micro successors share its profile. -/
+theorem w3_unique_successor_harm_profile (s : Bool × Bool) (a : W3Act) :
+    let next := w3Next s a
+    ∃ b : MacroBlock dom4 w3HarmEq,
+      (w3HarmB b.rep .actA, w3HarmB b.rep .actC) =
+        (w3HarmB next .actA, w3HarmB next .actC) ∧
+      ∀ d : MacroBlock dom4 w3HarmEq,
+        (w3HarmB d.rep .actA, w3HarmB d.rep .actC) =
+          (w3HarmB next .actA, w3HarmB next .actC) → d = b := by
+  let profile (x : Bool × Bool) := (w3HarmB x .actA, w3HarmB x .actC)
+  have identifies (x y : Bool × Bool) : profile x = profile y ↔ w3HarmEq x y = true := by
+    rcases x with ⟨p,q⟩
+    rcases y with ⟨r,t⟩
+    cases p <;> cases q <;> cases r <;> cases t <;> decide
+  let next := w3Next s a
+  let q := condense dom4 w3HarmEq w3HarmEq_equiv mem_dom4
+  refine ⟨q next, ((identifies next (q next).rep).mpr
+    (condense_rep_equiv _ _ w3HarmEq_equiv mem_dom4 next)).symm, ?_⟩
+  intro d hd
+  exact (condense_rep _ _ w3HarmEq_equiv mem_dom4 d).symm.trans
+    ((condense_eq_iff _ _ w3HarmEq_equiv mem_dom4 _ _).mpr ((identifies _ _).mp hd))
+
+/-! ## Comparing responses with several outcomes (AI-written, Phase L2) -/
+
+/-- Hoare lifting of an outcome comparison. Each outcome of b is exceeded by some outcome of a. -/
+def HoareBetter {S A C : Type} (F : Frame S A C) (better : S → S → Prop) (s : S) (a b : A) :
+    Prop := ∀ y, F.P.step s b y → ∃ x, F.P.step s a x ∧ better x y
+
+/-- Every unanimous comparison between live responses is also a Hoare comparison. -/
+theorem hoareBetter_of_unanimous {S A C : Type} {F : Frame S A C} {better : S → S → Prop}
+    {s : S} {a b : A} (live : Enabled F.P s a) (unanimous : LiftBetter F better s a b) :
+    HoareBetter F better s a b :=
+  fun y hy => match live with
+    | ⟨x, hx⟩ => ⟨x, hx, unanimous x hx y hy⟩
+
+/-- Transitivity is inherited by chaining witnesses, just as LiftBetter.trans chains through a
+live middle response. -/
+theorem HoareBetter.trans {S A C : Type} {F : Frame S A C} {better : S → S → Prop}
+    {s : S} {a b c : A} (transitive : ∀ {x y z}, better x y → better y z → better x z)
+    (ab : HoareBetter F better s a b) (bc : HoareBetter F better s b c) :
+    HoareBetter F better s a c :=
+  fun z hz => match bc z hz with
+    | ⟨y, hy, hyz⟩ => match ab y hy with
+      | ⟨x, hx, hxy⟩ => ⟨x, hx, transitive hxy hyz⟩
+
+/-- Both lifts recover the same outcome comparison for every pair of singleton responses. -/
+theorem outcome_lifts_agree_on_singletons {S A C : Type} {F : Frame S A C} (better : S → S → Prop)
+    {s x y : S} {a b : A} (ha : ∀ t, F.P.step s a t ↔ t = x)
+    (hb : ∀ t, F.P.step s b t ↔ t = y) :
+    (LiftBetter F better s a b ↔ better x y) ∧ (HoareBetter F better s a b ↔ better x y) := by
+  have ax := (ha x).2 rfl
+  have by' := (hb y).2 rfl
+  have unanimous (h : better x y) : LiftBetter F better s a b := by
+    intro u hu v hv
+    exact (ha u).1 hu ▸ (hb v).1 hv ▸ h
+  refine ⟨⟨fun all => all x ax y by', unanimous⟩, ⟨?_, fun h =>
+    hoareBetter_of_unanimous ⟨x, ax⟩ (unanimous h)⟩⟩
+  intro lifted
+  obtain ⟨u, hu, huy⟩ := lifted y by'
+  exact (ha u).1 hu ▸ huy
+
+/-- In the existing mixed/high frame, outcome 4 beats 3 while outcome 0 falls below 3.
+Singleton agreement and preservation of unanimous comparisons leave the lifts distinct. -/
+theorem mixed_high_separates_outcome_lifts :
+    HoareBetter LiftModel.frame LiftModel.larger 0 .mixed .high ∧
+    ¬ LiftBetter LiftModel.frame LiftModel.larger 0 .mixed .high := by
+  refine ⟨?_, LiftModel.some_outcome_does_not_lift.2.1⟩
+  intro y hy
+  obtain ⟨_, rfl⟩ := hy
+  exact ⟨4, ⟨rfl, Or.inr rfl⟩, Nat.lt_succ_self 3⟩
+
 end ConcernEmergence.ScaleConcern

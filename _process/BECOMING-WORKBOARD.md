@@ -35,6 +35,8 @@ Target as set from 11 to 20 October 2026 (what the work is now is said in [AGENT
 
 ## Open claims
 
+**Lean elegant completion L4** (Codex, AI-written, 29 November 2026). On `codex/lean-elegant-local-20261129`, join the L1 dual-core row, L2 handoffs, flows and quantum readouts, and L3 downward folds to the current library. Preserve the source branches and Wave 3 evidence contract. Refresh the source-bound receipts and bilingual reader map, with local landing after W3-MIG.
+
 The table holds open claims. Landed/closed October rows are in [the history file](history/workboard/BECOMING-WORKBOARD-2026-10-11_to_2026-10-17.md); full November 2026 cell logs (prior to Phase 0 compaction) and landed `L0`–`L4` rows stand verbatim in [the November 2026 archive](history/workboard/2026-11.md).
 
 | Item | Owner | State | Workspace | Needs → feeds |

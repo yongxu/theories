@@ -1,3 +1,4 @@
+import Becoming.Kernel.FiniteCounting
 import Becoming.Regulation
 import Becoming.Retaining
 
@@ -86,7 +87,7 @@ theorem ite_le (p : Prop) [Decidable p] (d : Nat) : (if p then d else 0) ≤ d :
 
 /-- The schedule `s` reads `x` within every `a` steps: every stretch of `a` steps reads it. -/
 def Within (s : Nat → X) (x : X) (a : Nat) : Prop :=
-  ∀ T, ∃ j, j < a ∧ s (T + j) = x
+  Kernel.FiniteCounting.WithinWindow s x a
 
 /-- The schedule `s` leaves `x` unread for the `k` steps from `T`. -/
 def Unread (s : Nat → X) (x : X) (T k : Nat) : Prop :=
@@ -276,24 +277,8 @@ conditions within every 2, 3 and `M` steps, whatever `M`: a reading of the third
 the first sits between two readings of the first, and the three steps hold no reading of the
 second. -/
 theorem no_two_three {s : Nat → X} {x y z : X} (xy : x ≠ y) (zy : z ≠ y) (xz : x ≠ z) (M : Nat) :
-    ¬ (Within s x 2 ∧ Within s y 3 ∧ Within s z M) := fun ⟨two, three, many⟩ =>
-  match many 1 with
-  | ⟨j, _, third⟩ =>
-    have mid : s (j + 1) = z := (Nat.add_comm 1 j) ▸ third
-    have before : s j = x := match two j with
-      | ⟨0, _, read⟩ => read
-      | ⟨1, _, read⟩ => absurd (read.symm.trans mid) xz
-      | ⟨_ + 2, lt, _⟩ => absurd lt (Nat.not_lt_zero _ ∘ Nat.lt_of_succ_lt_succ ∘ Nat.lt_of_succ_lt_succ)
-    have after : s (j + 2) = x := match two (j + 1) with
-      | ⟨0, _, read⟩ => absurd (read.symm.trans mid) xz
-      | ⟨1, _, read⟩ => read
-      | ⟨_ + 2, lt, _⟩ => absurd lt (Nat.not_lt_zero _ ∘ Nat.lt_of_succ_lt_succ ∘ Nat.lt_of_succ_lt_succ)
-    match three j with
-    | ⟨0, _, read⟩ => xy (before.symm.trans read)
-    | ⟨1, _, read⟩ => zy (mid.symm.trans read)
-    | ⟨2, _, read⟩ => xy (after.symm.trans read)
-    | ⟨_ + 3, lt, _⟩ => absurd lt
-        (Nat.not_lt_zero _ ∘ Nat.lt_of_succ_lt_succ ∘ Nat.lt_of_succ_lt_succ ∘ Nat.lt_of_succ_lt_succ)
+    ¬ (Within s x 2 ∧ Within s y 3 ∧ Within s z M) :=
+  Kernel.FiniteCounting.no_two_three_collision xy zy xz M
 
 /-- **The counts leave room.** For `M ≥ 7`, over `6 M` steps the windows 2, 3 and `M` ask
 `3 M`, `2 M` and `6` readings, `5 M + 6` in all, fewer than `6 M`: the reader would be idle at

@@ -1,5 +1,6 @@
 import QuantumOperatorLayer
 import Mathlib.Tactic
+import Mathlib.LinearAlgebra.Matrix.Rank
 
 /-!
 # Pure-Marginal Factorization & Pure-State Quantum No-Broadcasting (`OperationalSpace.PureMarginalFactorization`)
@@ -28,6 +29,9 @@ spectral theorem or `Matrix.PosDef` imports):
    (1996) no-broadcasting theorem for arbitrary non-commuting mixed pairs (without assuming a pure
    marginal) is outside this module's scope. By contrast, `zBasisBroadcastChannel` explicitly
    broadcasts the orthogonal pure pair `|0⟩⟨0|` and `|1⟩⟨1|`, confirming non-vacuity and sharpness.
+4. **Faithful mixed pair:** Exchanging the weights one third and two thirds on zero and plus gives
+   two positive definite, noncommuting densities of rank two. Fixing both forces each marginal
+   channel to fix the endpoints, so joint broadcasting is impossible.
 -/
 
 namespace OperationalSpace.Quantum
@@ -794,5 +798,116 @@ theorem zBasisBroadcast_broadcasts_orthogonal_pair :
   · rw [h0, partialTraceLeftDensity_prod]
   · rw [h1, partialTraceRightDensity_prod]
   · rw [h1, partialTraceLeftDensity_prod]
+
+/-! ## Faithful qubit mixtures (AI-written, 29 November 2026) -/
+
+/-- A binary ensemble with weights one third and two thirds. -/
+noncomputable def thirdMixture {n : Type*} [Fintype n] [DecidableEq n]
+    (ρ σ : DensityState n) : DensityState n :=
+  DensityState.mix (κ := Bool) (fun b => if b then 2 / 3 else 1 / 3)
+    (fun b => by cases b <;> norm_num) (by norm_num [Fintype.sum_bool])
+    (fun b => if b then σ else ρ)
+
+theorem thirdMixture_mat {n : Type*} [Fintype n] [DecidableEq n] (ρ σ : DensityState n) :
+    (thirdMixture ρ σ).mat = (1 / 3 : ℂ) • ρ.mat + (2 / 3 : ℂ) • σ.mat := by
+  dsimp only [thirdMixture, DensityState.mix]
+  rw [Fintype.sum_bool, add_comm]
+  norm_num only [if_true, if_false, Bool.false_eq_true, Complex.ofReal_div, Complex.ofReal_one,
+    Complex.ofReal_ofNat]
+
+/-- The two mixtures have the same strictly positive determinant, namely one ninth. -/
+theorem thirdMixture_qubit_determinants :
+    (thirdMixture zeroQubit plusState).mat.det = 1 / 9 ∧
+    (thirdMixture plusState zeroQubit).mat.det = 1 / 9 := by
+  constructor <;> norm_num [Matrix.det_fin_two, thirdMixture_mat, zeroQubit, ket0State_mat_eq,
+    plusState_mat_eq, projZ0, projXPlus]
+
+/-- Every nonzero test vector has strictly positive weight under each density. -/
+theorem thirdMixture_qubit_faithful :
+    IsPosDef (thirdMixture zeroQubit plusState).mat ∧
+    IsPosDef (thirdMixture plusState zeroQubit).mat := by
+  have faithful (ρ : DensityState (Fin 2)) (h : ρ.mat.det = 1 / 9) : IsPosDef ρ.mat := by
+    refine ⟨ρ.psd.1, fun v hv => lt_of_le_of_ne (ρ.psd.2 v) fun hz => hv ?_⟩
+    apply Matrix.eq_zero_of_mulVec_eq_zero (M := ρ.mat) (by rw [h]; norm_num)
+    exact IsPosSemidef.mulVec_eq_zero_of_quadForm_eq_zero ρ.psd hz.symm
+  exact ⟨faithful _ thirdMixture_qubit_determinants.1, faithful _ thirdMixture_qubit_determinants.2⟩
+
+/-- Both qubit densities have full matrix rank. -/
+theorem thirdMixture_qubit_full_rank :
+    (thirdMixture zeroQubit plusState).mat.rank = 2 ∧
+    (thirdMixture plusState zeroQubit).mat.rank = 2 := by
+  have full (ρ : DensityState (Fin 2)) (h : ρ.mat.det = 1 / 9) : ρ.mat.rank = 2 := by
+    apply Matrix.rank_of_isUnit
+    rw [Matrix.isUnit_iff_isUnit_det, isUnit_iff_ne_zero, h]
+    norm_num
+  exact ⟨full _ thirdMixture_qubit_determinants.1, full _ thirdMixture_qubit_determinants.2⟩
+
+/-- Neither density is any normalized vector's pure state. -/
+theorem thirdMixture_qubit_not_pure (v : Fin 2 → ℂ) (hv : star v ⬝ᵥ v = 1) :
+    thirdMixture zeroQubit plusState ≠ DensityState.pure v hv ∧
+    thirdMixture plusState zeroQubit ≠ DensityState.pure v hv := by
+  have mixed (ρ : DensityState (Fin 2)) (h : ρ.mat.det = 1 / 9) : ρ ≠ DensityState.pure v hv := by
+    rintro rfl
+    change (Matrix.vecMulVec v (star v)).det = 1 / 9 at h
+    rw [Matrix.det_vecMulVec] at h
+    norm_num at h
+  exact ⟨mixed _ thirdMixture_qubit_determinants.1, mixed _ thirdMixture_qubit_determinants.2⟩
+
+/-- The upper-right entries of the two ordered products differ by one sixth. -/
+theorem thirdMixture_qubit_noncommuting :
+    ¬ Commute (thirdMixture zeroQubit plusState).mat (thirdMixture plusState zeroQubit).mat := by
+  intro h
+  have entry := congrArg (fun M : Matrix (Fin 2) (Fin 2) ℂ => M 0 1) h.eq
+  norm_num [Matrix.mul_apply, Fin.sum_univ_two, thirdMixture_mat, zeroQubit, ket0State_mat_eq,
+    plusState_mat_eq, projZ0, projXPlus] at entry
+
+/-- A channel fixing both interchanged one-third mixtures fixes the two original states. -/
+theorem fixes_thirdMixtures_endpoints {ι n : Type*} [Fintype ι] [Fintype n] [DecidableEq n]
+    (Φ : KrausChannel ι n n) (ρ σ : DensityState n)
+    (ha : Φ.apply (thirdMixture ρ σ).mat = (thirdMixture ρ σ).mat)
+    (hb : Φ.apply (thirdMixture σ ρ).mat = (thirdMixture σ ρ).mat) :
+    Φ.apply ρ.mat = ρ.mat ∧ Φ.apply σ.mat = σ.mat := by
+  simp only [thirdMixture_mat, Φ.apply_add, Φ.apply_smul] at ha hb
+  constructor <;> ext i j
+  all_goals
+    have a := congrFun (congrFun ha i) j
+    have b := congrFun (congrFun hb i) j
+    simp only [Matrix.add_apply, Matrix.smul_apply, smul_eq_mul] at a b
+  · linear_combination 2 * b - a
+  · linear_combination 2 * a - b
+
+/-- No finite Kraus channel jointly broadcasts these two full-rank, noncommuting mixtures.
+Inverting the mixture coefficients forces each marginal channel to fix both pure endpoints.
+Necessity for an arbitrary mixed pair in the Barnum et al. theorem remains open here. -/
+theorem l3_no_faithful_qubit_pair_broadcasting {ι : Type*} [Fintype ι]
+    (Φ : KrausChannel ι (Fin 2) (Fin 2 × Fin 2)) :
+    let ρ := thirdMixture zeroQubit plusState
+    let σ := thirdMixture plusState zeroQubit
+    ¬ (partialTraceRightDensity (Φ.applyDensity ρ) = ρ ∧
+       partialTraceLeftDensity (Φ.applyDensity ρ) = ρ ∧
+       partialTraceRightDensity (Φ.applyDensity σ) = σ ∧
+       partialTraceLeftDensity (Φ.applyDensity σ) = σ) := by
+  dsimp only
+  rintro ⟨hrA, hlA, hrB, hlB⟩
+  have endpoints (T : KrausChannel (Fin 2) (Fin 2 × Fin 2) (Fin 2))
+      (ha : T.applyDensity (Φ.applyDensity (thirdMixture zeroQubit plusState)) =
+        thirdMixture zeroQubit plusState)
+      (hb : T.applyDensity (Φ.applyDensity (thirdMixture plusState zeroQubit)) =
+        thirdMixture plusState zeroQubit) :
+      T.applyDensity (Φ.applyDensity zeroQubit) = zeroQubit ∧
+      T.applyDensity (Φ.applyDensity plusState) = plusState := by
+    have h := fixes_thirdMixtures_endpoints (T.comp Φ) zeroQubit plusState
+    simp only [KrausChannel.comp_apply] at h
+    obtain ⟨hz, hp⟩ := h (congrArg DensityState.mat ha) (congrArg DensityState.mat hb)
+    exact ⟨DensityState.ext hz, DensityState.ext hp⟩
+  have hr := endpoints (partialTraceRightChannel _ _) (by simpa only
+    [partialTraceRightChannel_applyDensity] using hrA) (by simpa only
+    [partialTraceRightChannel_applyDensity] using hrB)
+  have hl := endpoints (partialTraceLeftChannel _ _) (by simpa only
+    [partialTraceLeftChannel_applyDensity] using hlA) (by simpa only
+    [partialTraceLeftChannel_applyDensity] using hlB)
+  simp only [partialTraceRightChannel_applyDensity] at hr
+  simp only [partialTraceLeftChannel_applyDensity] at hl
+  exact l3_no_universal_quantum_broadcasting Φ ⟨hr.1, hl.1, hr.2, hl.2⟩
 
 end OperationalSpace.Quantum

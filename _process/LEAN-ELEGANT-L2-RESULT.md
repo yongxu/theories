@@ -1,0 +1,55 @@
+# Phase L2 theorem index
+
+AI-written, 29 November 2026. Names below are relative to the namespace in each linked source file. The index covers each new theorem and the constructions needed to use it. [Design and prior boundaries](LEAN-ELEGANT-L2-RECON.md) · [Kernel](../theories/becoming/KERNEL.md)
+
+## Coordinated network handoffs
+
+The network state is a dependent product. Its entities form a tagged sum. A target port tuple must satisfy the actual wiring. The constructed handoff retains an allowed tuple with sufficient headroom. [CompositionalOpen.lean](../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/ConcernEmergence/CompositionalOpen.lean)
+
+| Theorems or constructions | Guarantee and boundary |
+|---|---|
+| `networkAnchorPullback`, `networkConcernPullback`, `network_reach_projects` | Every joint history projects to a local history. Preserving tagged harm requires extending a local harm witness to one allowed tuple. |
+| `network_sublevel_and_components_certify`, `coordinatedNetworkHandoff`, `quadratic_handoff_certifies_kernel` | Local certificates protect the individual floors. Membership in the target sublevel protects the joint guard. The two-port specialization needs nonnegative gains with product at most one. Each switch draw appears once in the summed balance. |
+| `synchronized_tower_handoff` | Two components sharing a port each debit one unit. Total reserve falls from eight to six and an infinite target run exists. |
+| `asynchronous_small_gain_escape`, `asynchronous_boundary_step` | Both coordinated modes have unit gain product. Sustaining the intermediate mode (2,2) lets every nonzero starting pair escape every finite positive-weight quadratic sublevel. One mixed-mode step already raises the original storage from one to sixteen. |
+
+## Measured handoffs and continuous time
+
+The reserve model uses a separate reading and true reserve. The flow theorems quantify over intervals on which solutions satisfy the indicated ODE. [ContinuousPhase.lean](../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/ConcernEmergence/ContinuousPhase.lean)
+
+| Theorems or constructions | Guarantee and boundary |
+|---|---|
+| `MeasuredReserveHandoff.floor_and_balance`, `SlackConcernPullback.toExact`, `slackConcernPullback_zero_equiv` | A meter bounded by ε certifies an actual floor F when its reading reaches F + ε. Zero inflow and error imply the old pullback even with a positive draw. The two types are equivalent when the draw also vanishes. |
+| `verified_inflow_allows_reserve_growth`, `replenishedConcernPullback`, `SlackConcernPullback.shared_inflow_balance`, `reserve_inflation_rejected` | Two units of inflow and a draw of one permit growth by one. Finite entity allocations must fit their shared supply. A reading plus draw above source reserve + inflow + error is rejected. |
+| `measured_error_tube`, `measured_error_tube_attained`, `measured_handoff_product_floor`, `measured_handoff_invariant_radius` | The exact upper envelope weights each defect by every subsequent multiplier. An equality trajectory exists for every nonnegative multiplier sequence, including zeros. For 0 ≤ λ < 1, an initial error ≤ R and λR + ε ≤ R suffice for a floor margin of R throughout the run. |
+| `storage_antitone_of_supply_nonpos`, `weighted_storage_antitone`, `storage_le_gronwallBound` | Nonpositive supply bounds signed storage on the interval. A finite network needs nonnegative weights and nonpositive weighted net supply. Affine upper drift bounds storage by the scalar Grönwall solution with the stated initial value. |
+| `replicatorODE_local_exists`, `scalarFlow_eq_of_hits_equilibrium`, `scalarFlow_equilibrium_barrier`, `replicatorODE_unit_interval` | Picard–Lindelöf gives a positive local existence interval for every affine advantage. Two-sided uniqueness for a continuously differentiable scalar field prevents crossing or reaching an equilibrium from a different initial value within a solution interval. Starting in [0,1] preserves both bounds. |
+| `assortmentODE_drift`, `synergyODE_basin_drift` | The sign of assortment advantage determines monotonicity. For admissible bistable parameters, solutions below (c − b₀)/s drift downward and those above drift upward. Endpoint and threshold starts are included. Long-time convergence would additionally need continuation. |
+
+## Broadcasting finite density states
+
+| Theorems | Guarantee and boundary |
+|---|---|
+| `commuting_density_joint_basis`, `basis_projectors_sum`, `basis_vector_normalized`, `doubleAmplitude_normalized` | A commuting density pair admits an orthonormal basis of joint eigenvectors, including degenerate eigenspaces. Its projectors sum to the identity, and its doubled vectors remain normalized. [CommutingBroadcast.lean](../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/CommutingBroadcast.lean) |
+| `basisBroadcast_marginals`, `commuting_density_broadcastable` | Measuring that basis and preparing two copies of its label gives one trace-preserving Kraus channel. Both partial traces recover each input. |
+| `thirdMixture_mat`, `thirdMixture_qubit_determinants`, `thirdMixture_qubit_faithful`, `thirdMixture_qubit_full_rank`, `thirdMixture_qubit_not_pure`, `thirdMixture_qubit_noncommuting` | Exchanging weights 1/3 and 2/3 on zero and plus gives two positive-definite rank-two states. Each determinant is 1/9. The ordered products differ in one entry, and neither state equals any normalized vector's projector. [PureMarginalFactorization.lean](../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/PureMarginalFactorization.lean) |
+| `fixes_thirdMixtures_endpoints`, `l3_no_faithful_qubit_pair_broadcasting` | A channel fixing both mixtures fixes both endpoints by linearity. Applying this to each marginal contradicts the pure-pair obstruction. The necessity direction of the Barnum theorem for arbitrary mixed pairs remains open in this development. |
+
+## Three harm blocks across L1, L2 and L3
+
+The closed micro step and its macro quotient both update with probability 3/4 and stay with probability 1/4. The quantum law uses the measured output of a Kraus realization of that kernel. [PeriodicTable.lean](../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/ConcernEmergence/PeriodicTable.lean)
+
+| Theorems | Guarantee and boundary |
+|---|---|
+| `w3_ft_iff_minority_harm`, `w3Sector_injective`, `w3_post_channel_row` | The FT label detects exactly when action A harms the minority. All three labels occupy distinct sectors. Measuring after the channel reproduces the macro transition row. |
+| `w3_tower_edge_law`, `w3_tower_unused_mass`, `w3_tower_label_trace` | For any distribution on the three labels the central tower law is its pushforward. Every occupied projector has complex trace equal to its probability, and TT has zero probability. |
+| `w3_three_block_bridge`, `w3_minority_harm_trace`, `w3_merge_ff_ft_breaks_trace` | For each of the four micro inputs the same distribution is recovered at each layer. Merging FF and FT forbids an exact decoder for the FT trace. Their post-step minority-harm probabilities differ by 1/2. |
+
+## Method §12
+
+These finite-model corollaries have empty axiom reports. [ScaleConcern.lean](../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/ConcernEmergence/ScaleConcern.lean)
+
+| Theorems | Guarantee and boundary |
+|---|---|
+| `w3_closed_paths_return`, `w3_unique_successor_harm_profile` | Under W3's selector each step can be reversed. At the next micro state, the harm readings for actions A and C identify a unique successor block. Two micro states can share that block. |
+| `hoareBetter_of_unanimous`, `HoareBetter.trans`, `outcome_lifts_agree_on_singletons`, `mixed_high_separates_outcome_lifts` | On inhabited choices, Hoare comparison preserves unanimous comparisons. It inherits transitivity and agrees with unanimity on deterministic outcomes. With outcomes {0,4} versus {3} the two extensions disagree. |

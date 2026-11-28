@@ -895,19 +895,15 @@ private theorem blocks_step_iff {s t : List Bool × Nat} :
 
 private theorem atFive_block_trace :
     ∀ {word : List Unit} {t : List Bool × Nat},
-      Trace (frame.blocks expand).P ([true], 5) word t → t = ([true], 5)
-  | [], _, .nil _ => rfl
-  | () :: _, _, .cons step tail =>
-    have eq1 : _ = ([true], 5) := (blocks_step_iff.mp step).trans rfl
-    atFive_block_trace (eq1 ▸ tail)
+      Trace (frame.blocks expand).P ([true], 5) word t → t = ([true], 5) :=
+  fun path => Invariant.trace (I := fun t => t = ([true], 5))
+    (fun s _ _ step hs => by subst s; exact blocks_step_iff.mp step) path rfl
 
 private theorem atSix_block_trace :
     ∀ {word : List Unit} {t : List Bool × Nat},
-      Trace (frame.blocks expand).P ([true], 6) word t → t = ([true], 6)
-  | [], _, .nil _ => rfl
-  | () :: _, _, .cons step tail =>
-    have eq1 : _ = ([true], 6) := (blocks_step_iff.mp step).trans rfl
-    atSix_block_trace (eq1 ▸ tail)
+      Trace (frame.blocks expand).P ([true], 6) word t → t = ([true], 6) :=
+  fun path => Invariant.trace (I := fun t => t = ([true], 6))
+    (fun s _ _ step hs => by subst s; exact blocks_step_iff.mp step) path rfl
 
 private theorem covered_pair_blocks {S : Type} (next : S → S) :
     ∀ (as : List Unit) (s t : S),
@@ -951,21 +947,13 @@ theorem atFive_not_fine_keepable :
 private theorem atSix_fine_reach_cases :
     ∀ {as : List Unit} {t : List Bool × Nat},
       Trace frame.P ([true], 6) as t → t = ([true], 6) ∨ t = ([false], 5) := by
-  have closed : ∀ u t, u = ([true], 6) ∨ u = ([false], 5) →
-      frame.P.step u () t → t = ([true], 6) ∨ t = ([false], 5) := by
-    intro u t hu step
+  have closed : Invariant frame.P (fun t => t = ([true], 6) ∨ t = ([false], 5)) := by
+    intro u _ t step hu
     rcases hu with rfl | rfl
     · exact Or.inr (step.trans step_six_true)
     · exact Or.inl (step.trans step_five_false)
-  intro as t path
-  have inv : ∀ {u t : List Bool × Nat} {ws : List Unit},
-      Trace frame.P u ws t → (u = ([true], 6) ∨ u = ([false], 5)) →
-      t = ([true], 6) ∨ t = ([false], 5) := by
-    intro u t ws tr hu
-    induction tr with
-    | nil => exact hu
-    | cons step _ ih => exact ih (closed _ _ hu step)
-  exact inv path (Or.inl rfl)
+  intro word t path
+  exact closed.trace path (Or.inl rfl)
 
 theorem atSix_fine_kernel_by_slack :
     Viability.Kernel frame.P (fun s => thr ≤ s.2) ([true], 6) :=
@@ -2423,12 +2411,9 @@ theorem kernel_threePhaseOrbit (step : ThreePhaseState → ThreePhaseState)
     (guard : ThreePhaseState → Prop) :
     ∀ (t : Nat) (s₀ : ThreePhaseState),
       Viability.Kernel (threePhaseProcess step) guard s₀ →
-      guard (threePhaseOrbit step s₀ t)
-  | 0, _, hK => (Viability.kernel_step_iff.mp hK).1
-  | t + 1, s₀, hK => by
-    rw [threePhaseOrbit_shift]
-    exact kernel_threePhaseOrbit step guard t (step s₀)
-      ((Viability.kernel_step_iff.mp hK).2 () (step s₀) ⟨trivial, rfl⟩)
+      guard (threePhaseOrbit step s₀ t) :=
+  fun t s₀ hK => Viability.Kernel.run (P := threePhaseProcess step)
+    ⟨threePhaseOrbit step s₀, fun _ => (), fun _ => ⟨trivial, rfl⟩⟩ hK t
 
 theorem threePhase_add_le_of_pos_le_sub {floor d res : Nat}
     (hPos : 0 < floor) (hLe : floor ≤ res - d) :
@@ -2916,9 +2901,8 @@ theorem upto_distinct : ∀ n : Nat, Distinct (Undecided.upto n)
   | 0 => trivial
   | n + 1 => ⟨fun mem => Nat.lt_irrefl n (upto_lt mem), upto_distinct n⟩
 
-theorem upto_length : ∀ n : Nat, (Undecided.upto n).length = n
-  | 0 => rfl
-  | n + 1 => congrArg Nat.succ (upto_length n)
+theorem upto_length : ∀ n : Nat, (Undecided.upto n).length = n :=
+  Kernel.FiniteCounting.upto_length
 
 /-- **Derived `Diagonal` covering-stock lower bound (general `Unfolds`):**
 Any finite stock `rep : List Idx` whose readings cover the first `n` gaps (`k < n`) of an

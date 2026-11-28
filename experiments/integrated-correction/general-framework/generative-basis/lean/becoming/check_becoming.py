@@ -4,8 +4,8 @@
 The package names modules by path (`Becoming/Frame.lean` is `Becoming.Frame`); other
 modules are found by file name under the Lean root. The checker resolves the import
 closure, requires every inherited module's current bytes to match a passed receipt,
-compiles the closure in dependency order with Lean 4.29.1 and audits the axioms of
-every source declaration. Inherited reports are recorded, not changed.
+compiles the closure in dependency order with the pinned Lean toolchain and audits the axioms of
+every source declaration. Receipt checks, including the source scanner, stay active under Python -O.
 
 The core is pure: its import closure is exactly the foundation, the core modules and the
 instance and application ring, which no core module but the root `Becoming` imports;
@@ -28,8 +28,8 @@ be audited by name, are listed in the receipt (`not_audited_by_name`) and, in th
 (and a bridge, were there one), covered by the environment audits. An inherited module is recorded with the
 passed receipts that map its name or path to its current sha256 (`inherited_receipts`).
 
-Lean is `LEAN` if set, else what `elan which lean` finds in this folder (its `lean-toolchain`
-names v4.29.1), else elan's default path; the version is asserted and the binary's sha256
+Lean is `LEAN` if set, else what `elan which lean` finds in this folder, else elan's default
+path. The version must match `lean-toolchain`, and the binary's sha256 is
 recorded and keyed. `BECOMING_OUT=<dir>` writes the run folder and the receipt under that
 directory and leaves the repository untouched; `BECOMING_LEAN_CACHE` moves the cache.
 Spine names that contain a word of exchange (cost, charge, credit and the like) are listed
@@ -4262,7 +4262,7 @@ def closure(index, roots=CHECKED):
         if name in seen:
             return
         paths = index.get(name, [])
-        _require(len(paths) == 1, (name, [str(p) for p in paths]))
+        _require(len(paths) == 1, ("module must resolve exactly once", name, [str(p) for p in paths]))
         for dependency in imports_of(paths[0].read_bytes()):
             visit(dependency, stack + [name])
         seen.add(name)
@@ -5107,10 +5107,13 @@ def main():
         kernel_closure = closure(index, KERNEL)
         _require(sorted(kernel_closure) == sorted(KERNEL), ("L0 kernel imports outside KERNEL", kernel_closure))
         _require(sorted(core_closure) == sorted(PURE), ("core imports outside the core", core_closure))
-        _require(not set(CORE) & set(RING) and len(set(RING)) == len(RING), ("ring lists overlap", sorted(set(CORE) & set(RING))))
-        _require(not ring_direction(index), ("import against the ring's direction", ring_direction(index)))
+        overlap = set(CORE) & set(RING)
+        _require(not overlap and len(set(RING)) == len(RING), ("overlapping or duplicate ring modules", sorted(overlap)))
+        wrong = ring_direction(index)
+        _require(not wrong, ("import against the ring's direction", wrong))
         # A superseded module stays out of the run, and the core modules said to state it are core.
-        _require(not set(SUPERSEDED) & set(order), ("superseded module in the run", sorted(set(SUPERSEDED) & set(order))))
+        superseded = set(SUPERSEDED) & set(order)
+        _require(not superseded, ("superseded module in the run", sorted(superseded)))
         for name, stated_by in SUPERSEDED.items():
             _require(len(index.get(name, [])) == 1, ("superseded module not found once", name))
             _require(stated_by and all(m in PURE for m in stated_by), ("superseded module not stated by the core", name, stated_by))
@@ -5160,15 +5163,15 @@ def main():
                     steps["reused"][step.log] = outcome.reused_from
                     return outcome.output
                 (retained / step.log).write_text(outcome.output)
-                _require(outcome.returncode == 0, outcome.output)
-                _require(not re.search(r"\b(?:error|warning):", outcome.output), outcome.output)
+                _require(outcome.passed, (step.log, outcome.returncode, outcome.output))
                 steps["ran"].append(step.log)
                 steps["seconds"][step.log] = outcome.seconds
                 return outcome.output
 
             started = time.perf_counter()
             receipt["lean_version"] = run(Step("version", [], ["--version"], "version.log", "", None, [], None, None)).strip()
-            _require(f"version {TOOLCHAIN.split(':')[-1].lstrip('v')}" in receipt["lean_version"],
+            expected_version = TOOLCHAIN.split(":")[-1].lstrip("v")
+            _require(f"version {expected_version}," in receipt["lean_version"],
                      ("unexpected lean version", receipt["lean_version"], TOOLCHAIN))
             # Constants Lean generates are not source declarations; audit them as well, and the
             # bridge's own constants by the same driver: its imports may use axioms.
@@ -5202,7 +5205,7 @@ def main():
                         axioms = []
                     else:
                         match = re.search(r"'" + re.escape(full) + r"' depends on axioms:\s*\[([^]]*)\]", output)
-                        _require(match, (full, output))
+                        _require(match, ("missing axiom report", full, output))
                         axioms = [a.strip() for a in match[1].split(",") if a.strip()]
                     _require(set(axioms) <= {"propext", "Quot.sound", "Classical.choice"}, (full, axioms))
                     _require(name not in SPINE + PURE or not axioms, (full, axioms))
@@ -5221,13 +5224,13 @@ def main():
                 """Every constant of `modules` has an empty axiom report, apart from generated
                 injectivity lemmas (`injEq`) on `propext` that no source declaration is."""
                 constants = {m: int(n) for m, n in re.findall(r"CONSTANTS (\S+) (\d+)", output)}
-                _require(sorted(constants) == sorted(modules), (constants, modules))
+                _require(sorted(constants) == sorted(modules), ("incomplete environment audit", constants, modules))
                 generated = {n: [a.strip() for a in axs.split(",") if a.strip()]
                              for n, axs in re.findall(r"AXIOMS (\S+) \[([^]]*)\]", output)}
                 sources_named = {item["name"] for name in modules for item in registry[name]}
                 for full, axioms in generated.items():
                     _require(full.endswith(".injEq") and axioms == ["propext"], (full, axioms))
-                    _require(full not in sources_named, full)
+                    _require(full not in sources_named, ("authored constant depends on axioms", full, axioms))
                 return constants, generated
 
             constants, generated = environment_audit(outputs["environment"], core_closure)
@@ -5248,8 +5251,8 @@ def main():
         receipt["source_unchanged_during_check"] = all(
             paths[name].read_bytes() == data for name, data in sources.items())
         _require(receipt["source_unchanged_during_check"], "Source changed; only snapshot checked")
-        _require(all((retained / name).read_bytes() == data for name, data in copied.items()),
-                 "Copied source snapshot differed from checked source")
+        for name, data in copied.items():
+            _require((retained / name).read_bytes() == data, ("retained copy changed", name))
         receipt["modules"] = records
         receipt["artifact_sha256"] = {
             p.name: audit_support.digest(p.read_bytes()) for p in sorted(retained.iterdir()) if p.is_file()

@@ -136,9 +136,8 @@ section Unfolding
 variable {same : B → B → Prop} {f : B → B} {φ : Nat → A → A → B}
 
 theorem Unfolds.keeps_on (U : Unfolds same f φ) {g : A → B} :
-    ∀ n k, Says same (φ n) g → Says same (φ (n + k)) g
-  | _, 0, h => h
-  | n, k + 1, h => U.keeps (n + k) g (U.keeps_on n k h)
+    ∀ n k, Says same (φ n) g → Says same (φ (n + k)) g :=
+  Kernel.Diagonal.Unfolds.keeps_on (f := f) ⟨U.keeps, U.chases⟩
 
 /-- At every step something is missing: that step's own gap. This is `gap_unsaid` at step `n`, and
 holds for every sequence of families, unfolding or not; the unfolding is taken so that
@@ -150,18 +149,18 @@ theorem Unfolds.incomplete (_ : Unfolds same f φ) (moves : Moves same f) (n : N
 /-- A gap is said at no step up to its own. -/
 theorem Unfolds.gap_new (U : Unfolds same f φ) (moves : Moves same f) (m k : Nat) :
     ¬ Says same (φ m) (gap f (φ (m + k))) :=
-  fun h => gap_unsaid moves (φ (m + k)) (U.keeps_on m k h)
+  Kernel.Diagonal.Unfolds.gap_new ⟨U.keeps, U.chases⟩ moves m k
 
 /-- No two gaps are alike: what is missed is new each time. -/
 theorem Unfolds.gaps_differ (U : Unfolds same f φ) (moves : Moves same f)
     (trans : ∀ b b' b'', same b b' → same b' b'' → same b b'') (m k : Nat) :
     ¬ ∀ x, same (gap f (φ m) x) (gap f (φ (m + 1 + k)) x) :=
-  fun e => gap_unsaid moves (φ (m + 1 + k)) ((U.keeps_on (m + 1) k (U.chases m)).congr trans e)
+  Kernel.Diagonal.Unfolds.gaps_differ ⟨U.keeps, U.chases⟩ moves trans m k
 
 /-- The family never returns: every later step says something no earlier step did. -/
 theorem Unfolds.never_returns (U : Unfolds same f φ) (moves : Moves same f) (n k : Nat) :
     ¬ ∀ g, Says same (φ (n + 1 + k)) g → Says same (φ n) g :=
-  fun back => gap_unsaid moves (φ n) (back _ (U.keeps_on (n + 1) k (U.chases n)))
+  Kernel.Diagonal.Unfolds.never_returns ⟨U.keeps, U.chases⟩ moves n k
 
 end Unfolding
 
